@@ -1,5 +1,18 @@
 # Midnight Helper — waar we staan
 
+## ▶▶ 28 nov avond (Bouwchat 28-11 (2)): situatieknoppen uit de Order now-rij (`/reload`; geen tag)
+
+Rob via Sparring, letterlijk *"ja"* op: Mend Pet (BM 12) en Concussive Shot (MM 30) als losse regel zoals "Low on health",
+en de andere rol-volgordes nalopen. Alle rol-volgordes gelezen (GEMETEN). ORDER_EXTRA situ erbij: Hunter Mend Pet
+(PETHEAL) + Concussive Shot (SLOW), Warrior Taunt (TAUNT) + Victory Rush (AFTERKILL), Druid Growl (TAUNT) + Innervate
+(MANA) + Hurricane (AOE), Mage Ice Block (TROUBLE), Priest Fade (AGGRO), Rogue Evasion (TROUBLE), Shaman Mana Tide Totem
+(MANA), Warlock Health Funnel (DEMONHEAL), Paladin Hammer of Justice (INTERRUPT) + Exorcism (UNDEAD). NIET verplaatst:
+knoppen die een stap zijn als ze oplichten (Mongoose Bite, Counterattack, Riposte, Revenge, Overpower) en Cleave/Swipe/
+Multi-Shot (in de tekst door een gewone stap gemengd). 9 nieuwe FHOWTO_EARLY_*_FMT in 7 packs (esMX via es).
+keep_test (scratch, uitgebreid) + live_test ALL PASSED. ⚠️ Taunt (Prot) kwam in de test nergens (ook vóór deze ronde niet
+in de rij): het blok koppelt die toets anders — niet uitgezocht, testpunt voor Rob. Een situatieregel staat er zodra een
+bloktoets die spell nu cast, ook als de rol-tekst hem niet noemt (zelfde gedrag als Thunder Clap al had).
+
 ## ▶▶ 28 nov avond (Bouwchat 28-11 (2)): "Keep on"-regel boven Order now (`/reload`; geen tag)
 
 Rob via Sparring (Hunter 10, screenshot), letterlijk: *"Aspect of the hawk is niet wat je elke keer moet gebruiken eerst.

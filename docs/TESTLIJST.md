@@ -35,6 +35,12 @@ PASSED), NIET in het spel.
 - [ ] Een Warrior (Arms) onder 10: "Keep on: Battle Stance (…), Battle Shout (…)." en de rij begint met Charge.
 - [ ] Een Shaman met Lightning Shield: die staat in "Keep on", niet in de rij.
 - [ ] Een Paladin: de Seal staat WEL nog vooraan in de rij (een stap vóór Judgement).
+- [ ] Situatieknoppen los (Rob via Sparring: *"ja"*), elk een eigen regel onder de rij: Hunter 12+ "Pet almost dead? Mend
+      Pet (…)." en "Enemy coming at you? Concussive Shot (…) slows it." (en niet meer in de rij); Warrior 20+ "After a
+      kill, low on health? Victory Rush (…)."; ook (wie het heeft): Druid Growl/Innervate/Hurricane, Mage Ice Block,
+      Priest Fade, Rogue Evasion, Shaman Mana Tide Totem, Warlock Health Funnel, Paladin Hammer of Justice/Exorcism.
+- [ ] Protection Warrior: staat Taunt ergens (in de regel "Enemy attacks someone else? Taunt …")? In de offline test
+      kwam Taunt nergens (ook vóór deze ronde niet in de rij); zeg wat je ziet.
 
 ## 28 nov (avond, laat) — FOREVER pagina "What is what" (`/reload`)
 

@@ -8278,6 +8278,16 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_AUTO_FMT = "%s starts by itself when you press %s. Stopped? %s.",
 	-- 28 Nov 2026 (Rob: Aspect of the Hawk "is gewoon een buff die je aan moet hebben staan"): above Order now.
 	FHOWTO_EARLY_KEEP_FMT = "Keep on (switch on once, not every fight): %s.",
+	-- 28 Nov 2026 (Rob: "ja"): situation buttons out of Order now, each its own line (ORDER_EXTRA situ).
+	FHOWTO_EARLY_PETHEAL_FMT = "Pet almost dead? %s (%s).",
+	FHOWTO_EARLY_DEMONHEAL_FMT = "Demon almost dead? %s (%s): it costs your own health.",
+	FHOWTO_EARLY_SLOW_FMT = "Enemy coming at you? %s (%s) slows it.",
+	FHOWTO_EARLY_TAUNT_FMT = "Enemy attacks someone else? %s (%s) makes it attack you.",
+	FHOWTO_EARLY_AFTERKILL_FMT = "After a kill, low on health? %s (%s).",
+	FHOWTO_EARLY_MANA_FMT = "Low on mana? %s (%s).",
+	FHOWTO_EARLY_TROUBLE_FMT = "In trouble? %s (%s).",
+	FHOWTO_EARLY_AGGRO_FMT = "An enemy attacks you? %s (%s).",
+	FHOWTO_EARLY_UNDEAD_FMT = "Undead or Demon? %s (%s).",
 	FHOWTO_EARLY_MELEE_FMT = "Enemy next to you? %s (%s), with a melee weapon in your hand.",
 	FHOWTO_EARLY_NEAR_FMT = "Enemy close to you? %s (%s), then step away.",
 	FHOWTO_EARLY_HEAL_FMT = "Low on health? %s.",

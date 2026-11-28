@@ -2050,19 +2050,32 @@ local ROLE_FROM_OVERRIDE = { HUNTER = { [2] = 10, [3] = 10 } }
 -- auto = starts by itself when you press one of `by` (Hunter: GEMETEN by Rob in the game, 28 Nov); close = only for an
 -- enemy up close, melee = needs a melee weapon (Hunter: DB2 71139 SpellEquippedItems, see the 28 Nov melee check).
 -- heal = the "Low on health?" spells of that class's Simple order (28 Nov, Rob: "en ja voor low on health").
+-- 28 Nov 2026 (Rob via Sparring, "ja", on the advice to set Mend Pet and Concussive Shot apart like "Low on health"; then
+-- every role order read for buttons that only belong to one situation, each with its own line): Hunter Mend Pet +
+-- Concussive Shot, Warrior Taunt + Victory Rush, Druid Growl + Innervate + Hurricane, Mage Ice Block, Priest Fade,
+-- Rogue Evasion, Shaman Mana Tide Totem, Warlock Health Funnel, Paladin Hammer of Justice + Exorcism. NOT moved: buttons
+-- that are a step when they light up (Mongoose Bite, Counterattack, Riposte, Revenge, Overpower) and Cleave / Swipe /
+-- Multi-Shot, which the texts mix into a normal step.
 local ORDER_EXTRA = {
-	HUNTER = { auto = "Auto Shot", by = { "Serpent Sting", "Arcane Shot" }, close = "Raptor Strike", melee = true },
-	MAGE = { close = "Frost Nova", wand = "Shoot" },
-	PRIEST = { heal = { "Renew", "Lesser Heal" }, wand = "Shoot" },
-	PALADIN = { heal = { "Holy Light" } },
-	DRUID = { heal = { "Rejuvenation", "Healing Touch" } },
+	HUNTER = { auto = "Auto Shot", by = { "Serpent Sting", "Arcane Shot" }, close = "Raptor Strike", melee = true,
+		situ = { { "Mend Pet", "FHOWTO_EARLY_PETHEAL_FMT" }, { "Concussive Shot", "FHOWTO_EARLY_SLOW_FMT" } } },
+	MAGE = { close = "Frost Nova", wand = "Shoot", situ = { { "Ice Block", "FHOWTO_EARLY_TROUBLE_FMT" } } },
+	PRIEST = { heal = { "Renew", "Lesser Heal" }, wand = "Shoot", situ = { { "Fade", "FHOWTO_EARLY_AGGRO_FMT" } } },
+	PALADIN = { heal = { "Holy Light" }, situ = { { "Hammer of Justice", "FHOWTO_EARLY_INTERRUPT_FMT" },
+		{ "Exorcism", "FHOWTO_EARLY_UNDEAD_FMT" } } },
+	DRUID = { heal = { "Rejuvenation", "Healing Touch" }, situ = { { "Growl", "FHOWTO_EARLY_TAUNT_FMT" },
+		{ "Innervate", "FHOWTO_EARLY_MANA_FMT" }, { "Hurricane", "FHOWTO_EARLY_AOE_FMT" } } },
+	ROGUE = { situ = { { "Evasion", "FHOWTO_EARLY_TROUBLE_FMT" } } },
 	-- situ = other "only in this situation" buttons of the Simple order, each with its own line (Rob's Warlock, 28 Nov:
 	-- "life tap staat ook in de volgorde, en eigenlijk moet je die gebruiken als je low op mana bent toch?"); the
 	-- Warrior's Thunder Clap ("Several enemies?") and the Shaman's Earth Shock ("for when the enemy casts") the same way.
-	SHAMAN = { heal = { "Healing Wave" }, situ = { { "Earth Shock", "FHOWTO_EARLY_INTERRUPT_FMT" } } },
-	WARRIOR = { situ = { { "Thunder Clap", "FHOWTO_EARLY_AOE_FMT" } } },
+	SHAMAN = { heal = { "Healing Wave" }, situ = { { "Earth Shock", "FHOWTO_EARLY_INTERRUPT_FMT" },
+		{ "Mana Tide Totem", "FHOWTO_EARLY_MANA_FMT" } } },
+	WARRIOR = { situ = { { "Thunder Clap", "FHOWTO_EARLY_AOE_FMT" }, { "Taunt", "FHOWTO_EARLY_TAUNT_FMT" },
+		{ "Victory Rush", "FHOWTO_EARLY_AFTERKILL_FMT" } } },
 	-- The Warlock's Shoot is not on the block (its own Beginner mistakes say so), so its wand line never shows: no guess.
-	WARLOCK = { heal = { "Drain Life" }, wand = "Shoot", situ = { { "Life Tap", "FHOWTO_EARLY_LIFETAP_FMT" } } },
+	WARLOCK = { heal = { "Drain Life" }, wand = "Shoot", situ = { { "Life Tap", "FHOWTO_EARLY_LIFETAP_FMT" },
+		{ "Health Funnel", "FHOWTO_EARLY_DEMONHEAL_FMT" } } },
 }
 
 -- 28 Nov 2026 (Rob via Sparring, Hunter 10: "Aspect of the hawk is niet wat je elke keer moet gebruiken eerst. Maar dat
