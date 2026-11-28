@@ -25,8 +25,8 @@ mee … ja, nu doen". Inhoud: alles sinds v5.12.0 (b3ae7d3 + 331fe1b leeg scherm
 docs), GEEN Writ-code. Beide toc's 5.12.1; CHANGELOG_5121_1/_2; RELEASE_NOTES = docs/CURSEFORGE_5.12.1.md (cmp: gelijk);
 CHANGELOG.md; SITE_SEIN (getagd). Robs test van 331fe1b was een VOLLEDIGE herstart (*"Ik had wel helemaal afgesloten en
 toen opnieuw opgestart."*). Tag v5.12.1 op cb2886b; run 46170108465 groen; log: beide zips "Success!" naar CurseForge,
-Wago en GitHub (GEMETEN). CF-API toonde om ~17:26 UTC nog 5.12.0 (verwerking); SITE_SEIN staat op "getagd" tot de API het
-bestand toont — volgende chat: `scratch cfcheck.py` en dan op "staat op CurseForge" zetten.
+Wago en GitHub (GEMETEN). ✅ STAAT OP CURSEFORGE (CF-API, GEMETEN): 9873560 (12.x) en 9873575 (Forever), release;
+SITE_SEIN bijgewerkt.
 WRITS meetronde a-e (mh-research 28 nov, alleen lezen): ATT `.contrib/.db/forever/expansion features/craftsman's writs.lua`
 (commit 61f8b93), 150 = 45/60/45, 5 beroepen; DB2 ItemSparse 264011-264160; quest = item-169800 (264011→94004), elke writ
 isDaily; beloning 75/125/200 rep (Azeroth Commerce Authority / Durotar Supply and Logistics) + Coin Pouch 284584 = alleen
