@@ -1,5 +1,23 @@
 # Midnight Helper — waar we staan
 
+## ▶▶ 28 nov (Bouwchat 28-11): het volgorde-schermpje (`/reload`)
+
+Rob via Sparring 28-11, letterlijk: *"Kan er een klein schermpje komen wat links in de hoek komt of zo, wat we zelf
+kunnen slepen, wat het te adviseren volgorde is? En dan vooral voor de lagere levels natuurlijk."* → *"Ja, tegen het
+schermpje en eerst het schermpje."* Eerst gecheckt: geen bestaand volgorde-venster (31 Forever-vensters, GEMETEN).
+ForeverHowToPlay.lua onderaan: MidnightHelperForeverOrderPanel (tekst, geen secure knoppen; MakeMidnightWindowScalable =
+Shift+scroll + plek onthouden in dialogPos), standaard LEFT 30,80. Inhoud = EarlyBlock(token, { compact }) (geen intro,
+geen Now-regel); boven het blokniveau met de schakelaar aan EarlyBlock(token, { compact, secs }) met de Simple order van
+de rol van je richting (RoleOrderSecs: bij twee rollen in één richting de hoogste die je al bereikt, AFGELEID Bear/Cat),
+anders de class-order. db.foreverOrderPanel nil = automatisch (aan zolang het blok er is), true/false = keuze speler;
+db.foreverOrderPanelLocked = niet slepen, klikken erdoorheen. Ververst mee met elk blok-verversen, 3 s na inloggen en elke
+5 s zolang zichtbaar. `/mh order` (lijst), `order why/lock/unlock/auto` (unlisted). Schakelaars FORDER_SW / FORDER_LOCK_SW
+op Keys & macros. 11 sleutels in 7 talen (it = Engels).
+BIJVANGST (gerepareerd): Quiet helpers pakte KEY_SWITCHES[1]/[2]/[3] op nummer; door de invoegingen van 27-28 nov toonde
+"bar layout" de Rogue-Stealth-schakelaar en "old-rank edge" die van de Druid-vormen. Nu KeySwitch(titel).
+Offline: live_test (paneel hunter 6 / warrior 2 / hunter 12 aan, keuze wint beide kanten op, 1080 panelen), early_test 8/8.
+Niet in het spel getest.
+
 ## ▶▶ 28 nov (Bouwchat 28-11): levend blok — "Learn now at your trainer" + geld (`/reload`)
 
 Rob via Sparring 28-11 (screenshot: nieuwe Troll Warrior 1, Protection, 0 koper; Battle Shout stond nergens, GEMETEN),

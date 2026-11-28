@@ -122,6 +122,8 @@ ns.MH_UNLISTED_ON_PURPOSE = {
 	"walkrec", "walkrec on", "walkrec off", "walkrec clear",
 	-- 26 Nov 2026: the after-death window's diagnosis and test (ForeverTravel.lua); the switch is in Quiet helpers.
 	"ghost", "ghost why", "ghost test",
+	-- 28 Nov 2026: the order panel's diagnosis and its lock (ForeverHowToPlay.lua); /mh order itself is listed.
+	"order why", "order lock", "order unlock", "order auto",
 }
 
 --- Grouped so it can be scanned, not alphabetical so it can be searched. Someone
@@ -171,6 +173,8 @@ ns.MH_COMMANDS = {
 		{ cmd = "/mh move", descKey = "CMDLIST_MOVE" },
 		-- 12 Nov 2026, WoW Forever: "Do this now" (ForeverDoNow.lua).
 		{ cmd = "/mh donow", descKey = "CMDLIST_DONOW", foreverOnly = true },
+		-- 28 Nov 2026, WoW Forever: the small order panel (ForeverHowToPlay.lua).
+		{ cmd = "/mh order", descKey = "CMDLIST_ORDER", foreverOnly = true },
 		-- 17 Nov 2026, WoW Forever: the overview (ForeverOverview.lua) — also what /mh and Alt+M open there.
 		{ cmd = "/mh overview", descKey = "CMDLIST_OVERVIEW", foreverOnly = true },
 		-- 12 Nov 2026: "New in this version: your choice" (NewChoices.lua).

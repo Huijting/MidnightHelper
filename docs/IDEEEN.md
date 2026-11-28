@@ -1046,6 +1046,13 @@ gebruiken."* Uitslag (bouwchat 15-11, alleen op main, NIET in het spel gezien):
 Hier komt wat Rob goedkeurt, ook wat hij rechtstreeks in de bouwchat vraagt (Rob, 10 nov: *"ja we willen het op 1
 lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met de commit erbij. Na zijn test naar **Af**.
 
+### Forever: klein sleepbaar schermpje met je volgorde (vooral lage levels) — ✅ JA + GEBOUWD 28 nov
+- Bron: Rob 28 nov (via Sparring 28-11), letterlijk: *"Kan er een klein schermpje komen wat links in de hoek komt of zo,
+  wat we zelf kunnen slepen, wat het te adviseren volgorde is? En dan vooral voor de lagere levels natuurlijk."* → op het
+  voorstel: *"Ja, tegen het schermpje en eerst het schermpje."* Spel: F. Voor wie: N.
+- Gebouwd: ForeverHowToPlay.lua (het levende blok compact), schakelaars op Keys & macros, `/mh order` (+ why/lock/
+  unlock/auto), 8 talen. Wacht op Robs test.
+
 ### Forever: "Simple order" noemt geen spells meer die je nog niet hebt (bugmelding) — GEREPAREERD 19 nov
 - Bron: Rob 19 nov (via Sparring 19-11), letterlijk: *"... doe Nova. Frost Nova. Maar dat krijg ik pas als ik level 54
   ben. Dus ik denk dat dit soort uitleg niet helemaal goed gaat."* Gemeten: Frost Nova = level 10 (DB2 + trainerdata).

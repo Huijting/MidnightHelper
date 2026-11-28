@@ -25,6 +25,28 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 28 nov — FOREVER het volgorde-schermpje (`/reload` is genoeg)
+
+Offline getest (live_test: hunter 6, warrior 2, hunter 12 met de schakelaar aan; 1080 schermpjes zonder fout), NIET in
+het spel. Het schermpje staat standaard links op je scherm, iets boven het midden.
+- [ ] Je hunter op level 6-7: links een klein schermpje "What to press (level 6)". Daarin: "Order now: Hunter's Mark
+      (**1**) → Serpent Sting (**2**) → Arcane Shot (**3**)", de Auto Shot-regel, de Raptor Strike-regel en één
+      "Next:"-regel. Géén "Now (level 6)"-regel en geen intro (die staan alleen in Zo speel je).
+- [ ] Een warrior op level 2-3: "Order now: Battle Stance (**Ctrl-1**) → Battle Shout (…) → Heroic Strike (**1**)",
+      en zolang je iets nog kunt leren de "Learn now"-regel (met geldzin bij te weinig koper).
+- [ ] Slepen: pak het schermpje en zet het ergens anders. `/reload`: het staat weer op dezelfde plek.
+- [ ] Shift+scroll boven het schermpje: het wordt groter of kleiner.
+- [ ] In gevecht: het blijft staan, geen foutmelding.
+- [ ] Keys & macros → schakelaar "Lock the order panel" aan: je kunt het niet meer slepen. Weer uit: wel.
+- [ ] Keys & macros → schakelaar "Order panel on your screen" uit: het schermpje is weg (ook na `/reload`). Weer aan: terug.
+- [ ] Het kruisje op het schermpje: weg, en in de chat staat hoe je het terugzet.
+- [ ] Een character van level 10 of hoger: standaard géén schermpje. Zet je het aan, dan toont het de volgorde van je
+      richting, met alleen spells die je kent.
+- [ ] `/mh order why` zegt in één regel waarom het schermpje er wel of niet is.
+- [ ] Quiet helpers: "Offer the MH bar layout", "Edge on buttons with an old rank" en "Mouseover on the key block"
+      staan er weer met hun eigen naam (ze toonden sinds 27 nov twee verkeerde schakelaars: Rogue Stealth en Druid
+      vormen).
+
 ## 28 nov — FOREVER het levende blok: "Learn now at your trainer" + geld
 
 `/reload` is genoeg. Offline getest (live_test: Robs warrior-situatie, oude indeling én 12x4), NIET in het spel.

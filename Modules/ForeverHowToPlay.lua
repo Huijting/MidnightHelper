@@ -1981,7 +1981,7 @@ end
 ns.ForeverHowToRoleFrom = RoleFrom -- the offline check reads it
 
 --- Title and raw body of the "Until level X" block, or nil (at or above the start level, or nothing to show).
-local function EarlyBlock(token)
+local function EarlyBlock(token, opt)
 	local lvl = UnitLevel and UnitLevel("player")
 	if type(lvl) ~= "number" or lvl < 1 then
 		return nil
@@ -2008,11 +2008,15 @@ local function EarlyBlock(token)
 	-- "your role starts at level X" line only where that is true (the role is not playable yet).
 	from = from or 1
 	local untilLv = math.max(from, 10)
-	if lvl >= untilLv then
+	-- 28 Nov 2026: opt = the order panel (OrderPanel below): `compact` leaves out the intro and the "Now" line;
+	-- `secs` = other Simple order texts ({ title, English text }), for a character above the block's level.
+	if lvl >= untilLv and not (opt and opt.secs) then
 		return nil
 	end
 	local parts = {}
-	if from > lvl then
+	if opt and opt.compact then
+		-- no intro: the panel's title says the level
+	elseif from > lvl then
 		parts[1] = band and name and ns:L("FHOWTO_EARLY_ROLE_FMT"):format(name, from)
 			or ns:L("FHOWTO_EARLY_CLASS_FMT"):format(from)
 	else
@@ -2026,11 +2030,13 @@ local function EarlyBlock(token)
 	--   Next: the next NEW trainer spell (not a higher rank), with the key the block puts it on.
 	local now = LiveNow(token)
 	if now and #now.list > 0 then
-		local items = {}
-		for _, k in ipairs(now.list) do
-			items[#items + 1] = "**" .. k.label .. "** = " .. k.name
+		if not (opt and opt.compact) then
+			local items = {}
+			for _, k in ipairs(now.list) do
+				items[#items + 1] = "**" .. k.label .. "** = " .. k.name
+			end
+			parts[#parts + 1] = "**" .. ns:L("FHOWTO_EARLY_NOW_FMT"):format(lvl) .. "** " .. table.concat(items, " · ")
 		end
-		parts[#parts + 1] = "**" .. ns:L("FHOWTO_EARLY_NOW_FMT"):format(lvl) .. "** " .. table.concat(items, " · ")
 		-- 28 Nov 2026 (Rob's screenshot of the block, via Sparring 28-11; "Ja, dat mag."): a spell that is no real STEP
 		-- leaves the row and gets its own short line: Auto Shot (Serpent Sting and Arcane Shot start it, Rob measured)
 		-- and the up-close emergency (Raptor Strike, with a melee weapon; the Mage's Frost Nova).
@@ -2052,7 +2058,7 @@ local function EarlyBlock(token)
 			skip[s[1]] = true
 		end
 		local seq = {}
-		for _, sec in ipairs(en) do
+		for _, sec in ipairs((opt and opt.secs) or en) do
 			if OrderPart(sec[1], sec[2]) then
 				for _, enName in ipairs(SpellsIn(token, sec[2])) do
 					local k = now.byEn[enName]
@@ -2522,3 +2528,290 @@ lvlEv:SetScript("OnEvent", function(_, event)
 		end
 	end)
 end)
+
+--------------------------------------------------------------------------------
+-- 28 Nov 2026: the ORDER PANEL. Rob via Sparring 28-11, letterlijk: "Kan er een klein schermpje komen wat links in de
+-- hoek komt of zo, wat we zelf kunnen slepen, wat het te adviseren volgorde is? En dan vooral voor de lagere levels
+-- natuurlijk." On the proposal: "Ja, tegen het schermpje en eerst het schermpje."
+-- A small text panel, left on the screen by default, that you drag; place and Shift+scroll size are remembered
+-- (DialogPopup.lua, by its name). Content = the living block without its intro and "Now" line (EarlyBlock compact):
+-- Order now with keys, the situation lines, Learn now (+ money) and Next. Same refresh as the block.
+-- Default ON while the "Until level X" block is there (under 10, or under the role's start level); OFF after that. A
+-- player's own choice (the switch on the Keys tab, /mh order) wins both ways; switched on above the block's level it shows
+-- the Simple order of your direction (the role text), with only the spells you know, each with its key.
+-- Text only, no secure buttons: it stays visible in combat and can never taint. Lock = no dragging, clicks go through.
+-- /mh order why says why it is or is not there (silence rule).
+--------------------------------------------------------------------------------
+local op, opWhy = nil, "not looked yet"
+
+--- "Order panel off. Back on: tab <Keys & macros> -> <the switch>, or /mh order." with the names the player sees.
+local function OffHint()
+	return ns:L("FORDER_OFF_HINT_FMT"):format(ns:L("FOV_TAB_KEYS"), ns:L("FORDER_SW"))
+end
+
+--- nil = automatic (on while the early block is there), true = always, false = never.
+local function OrderPanelMode()
+	local v = type(ns.db) == "table" and ns.db.foreverOrderPanel
+	if v == true or v == false then
+		return v
+	end
+	return nil
+end
+
+local function PlayerToken()
+	local _, token = UnitClass("player")
+	return token
+end
+
+local function IsEarly(token)
+	local ok, t = pcall(EarlyBlock, token)
+	return ok and t ~= nil
+end
+
+--- Is the panel on for this character right now (the switch shows this).
+function ns.IsForeverOrderPanelOn()
+	local mode = OrderPanelMode()
+	if mode ~= nil then
+		return mode
+	end
+	local token = PlayerToken()
+	return token ~= nil and IsEarly(token)
+end
+
+function ns.IsForeverOrderPanelLocked()
+	return type(ns.db) == "table" and ns.db.foreverOrderPanelLocked == true
+end
+
+--- The Simple order of the role you play now, as { { title, English text } }, or nil. A direction with two roles (the
+--- Druid's Bear and Cat) uses the one with the highest start level you have reached (AFGELEID: Bear 10-19, Cat from 20).
+local function RoleOrderSecs(token, lvl)
+	local band = ns.GetForeverDirection and ns.GetForeverDirection()
+	local list = ROLES[token]
+	if not (band and list) then
+		return nil
+	end
+	local pick, pickFrom, low, lowFrom
+	for i, r in ipairs(list) do
+		if r.band == band then
+			local f = RoleFrom(token, i)
+			if f <= lvl and (not pickFrom or f > pickFrom) then
+				pick, pickFrom = r, f
+			end
+			if not lowFrom or f < lowFrom then
+				low, lowFrom = r, f
+			end
+		end
+	end
+	pick = pick or low
+	local text = pick and type(pick.body) == "string" and pick.body:match("%*%*Simple order[^\n]-%*%*\n(.-)\n%*%*")
+	if not text then
+		return nil
+	end
+	return { { "Simple order", text } }
+end
+
+local function ClassOrderSecs(token)
+	local out = {}
+	for _, sec in ipairs(CLASSES[token] or {}) do
+		if OrderPart(sec[1], sec[2]) then
+			out[#out + 1] = sec
+		end
+	end
+	return #out > 0 and out or nil
+end
+
+--- The panel's lines for this character, or nil with the reason.
+local function OrderPanelLines(token)
+	local lvl = UnitLevel and UnitLevel("player") or 1
+	local body
+	if IsEarly(token) then
+		local _, b = EarlyBlock(token, { compact = true })
+		body = b
+	else
+		local secs = RoleOrderSecs(token, lvl) or ClassOrderSecs(token)
+		if not secs then
+			return nil, "no Simple order for this class"
+		end
+		local _, b = EarlyBlock(token, { compact = true, secs = secs })
+		body = b
+	end
+	if type(body) ~= "string" or body == "" then
+		return nil, "nothing readable yet (no spell of the order known, or the key block has no table)"
+	end
+	return body
+end
+ns.ForeverOrderPanelLines = OrderPanelLines -- the offline check calls it
+
+local OP_W = 300
+
+local function BuildOrderPanel()
+	if op then
+		return op
+	end
+	local Style = ns.ForeverStyle
+	local f = CreateFrame("Frame", "MidnightHelperForeverOrderPanel", UIParent, "BackdropTemplate")
+	f:SetSize(OP_W, 60)
+	f:SetFrameStrata("MEDIUM")
+	f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1 })
+	f:SetBackdropColor(0.05, 0.05, 0.08, 0.85)
+	f:SetBackdropBorderColor(0.3, 0.3, 0.35, 1)
+	f:SetPoint("LEFT", UIParent, "LEFT", 30, 80)
+	f:SetMovable(true)
+	f:SetClampedToScreen(true)
+	f:RegisterForDrag("LeftButton")
+	f:SetScript("OnDragStart", function(self)
+		if not ns.IsForeverOrderPanelLocked() then
+			self:StartMoving()
+		end
+	end)
+	f:SetScript("OnDragStop", function(self)
+		self:StopMovingOrSizing()
+	end)
+	local t = Style and Style.T and Style.T() or { gold = { 1, 0.82, 0 }, text = { 1, 1, 1 } }
+	f.head = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+	f.head:SetPoint("TOPLEFT", 10, -8)
+	f.head:SetWidth(OP_W - 40)
+	f.head:SetJustifyH("LEFT")
+	f.head:SetTextColor(t.gold[1], t.gold[2], t.gold[3])
+	f.body = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+	f.body:SetPoint("TOPLEFT", f.head, "BOTTOMLEFT", 0, -5)
+	f.body:SetWidth(OP_W - 20)
+	f.body:SetJustifyH("LEFT")
+	f.body:SetSpacing(2)
+	f.body:SetWordWrap(true)
+	-- The cross switches the panel off (your choice, kept); the way back is said in chat and on the Keys tab.
+	local close = CreateFrame("Button", nil, f, "UIPanelCloseButton")
+	close:SetPoint("TOPRIGHT", 2, 2)
+	close:SetScale(0.7)
+	close:SetScript("OnClick", function()
+		ns.SetForeverOrderPanel(false)
+		print("|cffffcc00Midnight Helper:|r " .. OffHint())
+	end)
+	if ns.MakeMidnightWindowScalable then
+		ns.MakeMidnightWindowScalable(f, "MidnightHelperForeverOrderPanel") -- Shift+scroll = size; place remembered
+	end
+	f:Hide()
+	op = f
+	return f
+end
+
+local function OrderPanelUpdate()
+	if not ns.IS_FOREVER then
+		opWhy = "Forever only"
+		return
+	end
+	local token = PlayerToken()
+	if not token then
+		opWhy = "no class yet"
+		return
+	end
+	if not ns.IsForeverOrderPanelOn() then
+		opWhy = OrderPanelMode() == false and "switched off (your choice)"
+			or "automatic: off above the 'Until level' block (switch it on yourself on the Keys tab or with /mh order)"
+		if op then
+			op:Hide()
+		end
+		return
+	end
+	local body, why = OrderPanelLines(token)
+	if not body then
+		opWhy = "on, but " .. tostring(why)
+		if op then
+			op:Hide()
+		end
+		return
+	end
+	local f = BuildOrderPanel()
+	f:EnableMouse(not ns.IsForeverOrderPanelLocked())
+	local lvl = UnitLevel and UnitLevel("player") or 1
+	f.head:SetText(ns:L("FORDER_TITLE_FMT"):format(lvl))
+	f.body:SetText(Format(body))
+	f:SetHeight(math.max(40, (f.head:GetStringHeight() or 12) + (f.body:GetStringHeight() or 12) + 22))
+	f:Show()
+	opWhy = ("shown (%s, %s)"):format(OrderPanelMode() == nil and "automatic" or "your choice",
+		ns.IsForeverOrderPanelLocked() and "locked" or "can be dragged")
+end
+
+function ns.SetForeverOrderPanel(on)
+	if type(ns.db) ~= "table" then
+		return
+	end
+	ns.db.foreverOrderPanel = on and true or false
+	pcall(OrderPanelUpdate)
+end
+
+function ns.SetForeverOrderPanelLocked(on)
+	if type(ns.db) ~= "table" then
+		return
+	end
+	if on then
+		ns.db.foreverOrderPanelLocked = true
+	else
+		ns.db.foreverOrderPanelLocked = nil
+	end
+	pcall(OrderPanelUpdate)
+end
+
+function ns.ForeverOrderPanelRefresh()
+	local ok, err = pcall(OrderPanelUpdate)
+	if not ok then
+		opWhy = "error: " .. tostring(err)
+	end
+end
+
+--- /mh order [why|lock|unlock|auto]
+function ns.ForeverOrderSlash(arg)
+	arg = (arg or ""):lower()
+	local P = "|cffffcc00Midnight Helper:|r "
+	if not ns.IS_FOREVER then
+		print(P .. "/mh order is for WoW: Forever.")
+		return
+	end
+	if arg == "why" then
+		ns.ForeverOrderPanelRefresh()
+		local mode = OrderPanelMode()
+		print(P .. ("order panel: %s (setting: %s); %s"):format(ns.IsForeverOrderPanelOn() and "on" or "off",
+			mode == nil and "automatic" or (mode and "always on" or "off"), opWhy))
+		return
+	elseif arg == "lock" or arg == "unlock" then
+		ns.SetForeverOrderPanelLocked(arg == "lock")
+		print(P .. ns:L(arg == "lock" and "FORDER_LOCKED" or "FORDER_UNLOCKED"))
+		return
+	elseif arg == "auto" then
+		if type(ns.db) == "table" then
+			ns.db.foreverOrderPanel = nil
+		end
+		ns.ForeverOrderPanelRefresh()
+		print(P .. ns:L("FORDER_AUTO"))
+		return
+	end
+	local on = not ns.IsForeverOrderPanelOn()
+	ns.SetForeverOrderPanel(on)
+	print(P .. (on and ns:L("FORDER_ON") or OffHint()))
+end
+
+do
+	-- Every refresh of the block also refreshes the panel; plus the moment you log in (spells and keys are readable a
+	-- few seconds later) and a slow 5-second look while it is shown (a key swap, a new direction, the layout).
+	local prev = ns.ForeverHowToPlayRefreshDirection
+	ns.ForeverHowToPlayRefreshDirection = function(...)
+		if prev then
+			prev(...)
+		end
+		ns.ForeverOrderPanelRefresh()
+	end
+	local pe = CreateFrame("Frame")
+	pcall(pe.RegisterEvent, pe, "PLAYER_ENTERING_WORLD")
+	pe:SetScript("OnEvent", function()
+		if C_Timer and C_Timer.After then
+			C_Timer.After(3, ns.ForeverOrderPanelRefresh)
+		end
+	end)
+	if C_Timer and C_Timer.NewTicker then
+		C_Timer.NewTicker(5, function()
+			if op and op:IsShown() then
+				ns.ForeverOrderPanelRefresh()
+			end
+		end)
+	end
+end

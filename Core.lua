@@ -2967,6 +2967,16 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		return
 	end
 	-- 10 Nov 2026, WoW Forever: the travel planner's decision for the arrow's target (ForeverTravel.lua).
+	-- 28 Nov 2026: the small order panel (ForeverHowToPlay.lua): /mh order [why|lock|unlock|auto]. Forever only.
+	if msg:lower() == "order" or msg:lower() == "order why" or msg:lower() == "order lock"
+		or msg:lower() == "order unlock" or msg:lower() == "order auto" then
+		if ns.ForeverOrderSlash then
+			ns.ForeverOrderSlash(msg:lower():match("^order%s*(.*)$"))
+		else
+			print("|cffffcc00Midnight Helper:|r /mh order is for WoW: Forever.")
+		end
+		return
+	end
 	if msg:lower() == "travel" then
 		if ns.ForeverTravelSlash then
 			ns.ForeverTravelSlash()

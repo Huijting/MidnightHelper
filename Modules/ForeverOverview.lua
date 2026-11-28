@@ -785,6 +785,21 @@ local KEY_SWITCHES = {
 				ns.SetForeverKeySwap(on)
 			end
 		end },
+	-- 28 Nov 2026 (Rob: "Ja, tegen het schermpje en eerst het schermpje."): the small order panel (ForeverHowToPlay.lua).
+	{ title = "FORDER_SW", tip = "FORDER_SW_DESC",
+		get = function() return ns.IsForeverOrderPanelOn and ns.IsForeverOrderPanelOn() end,
+		set = function(on)
+			if ns.SetForeverOrderPanel then
+				ns.SetForeverOrderPanel(on)
+			end
+		end },
+	{ title = "FORDER_LOCK_SW", tip = "FORDER_LOCK_SW_DESC",
+		get = function() return ns.IsForeverOrderPanelLocked and ns.IsForeverOrderPanelLocked() end,
+		set = function(on)
+			if ns.SetForeverOrderPanelLocked then
+				ns.SetForeverOrderPanelLocked(on)
+			end
+		end },
 	{ title = "SET_FOREVER_RANKGLOW_TITLE", tip = "SET_FOREVER_RANKGLOW_DESC",
 		get = function() return ns.IsForeverRankGlowOn and ns.IsForeverRankGlowOn() end,
 		set = function(on)
@@ -800,6 +815,18 @@ local KEY_SWITCHES = {
 			end
 		end },
 }
+
+--- 28 Nov 2026: a switch of the list above by its title. Quiet helpers used KEY_SWITCHES[1]/[2]/[3]; every switch added
+--- in the middle (27 and 28 Nov) moved them, so "offer the MH bar layout" showed the Rogue's Stealth switch and the
+--- old-rank edge the Druid's form switch (found while adding the order panel). By name, that cannot happen again.
+local function KeySwitch(title)
+	for _, s in ipairs(KEY_SWITCHES) do
+		if s.title == title then
+			return s
+		end
+	end
+	error("KEY_SWITCHES has no " .. tostring(title))
+end
 
 --- A switch row: the setting's name (hover = what it does) and an ON/OFF chip; a click on the chip flips it.
 --- def = { title, tip, get, set }. Used on the Keys and Professions tabs (and the gear page later).
@@ -1373,7 +1400,7 @@ local QUIET = {
 	Q("SET_FOREVER_DIRECTION_TITLE", "SET_FOREVER_DIRECTION_DESC", {
 		get = function() return ns.IsForeverDirectionAskOn and ns.IsForeverDirectionAskOn() end,
 		set = function(on) if ns.SetForeverDirectionAsk then ns.SetForeverDirectionAsk(on) end end }),
-	KEY_SWITCHES[3], -- offer the MH bar layout
+	KeySwitch("SET_FOREVER_BARLAYOUT_TITLE"), -- offer the MH bar layout
 	-- 19 Nov 2026 (Rob: a smaller screen when he targets a boss, "Ja, dat klopt uiteindelijk wel."): the small boss card
 	-- (ForeverDungeonGuide.lua). On by default; players choose.
 	Q("FDG_CARD_SW", "FDG_CARD_SW_DESC", {
@@ -1571,7 +1598,7 @@ local QUIET = {
 	-- 18 Nov 2026: the moving 3D portrait at the top left. OFF by default since the same evening (Rob via sparring:
 	-- "Ja, zet hem standaard op uit" - he finds the round picture nicer); on = the 3D model.
 	Q("FOV_Q_PORTRAIT3D", "FOV_Q_PORTRAIT3D_DESC", DbFlag("foreverPortrait3D", false)),
-	KEY_SWITCHES[2], -- old-rank edge
+	KeySwitch("SET_FOREVER_RANKGLOW_TITLE"), -- old-rank edge
 	-- 19 Nov 2026 (Rob: "volg het maar en doe het maar"): the "just learned" list after the trainer (ForeverRanks.lua).
 	Q("FRANK_LIST_SW", "FRANK_LIST_SW_DESC", {
 		get = function() return ns.IsForeverLearnListOn and ns.IsForeverLearnListOn() end,
@@ -1581,7 +1608,7 @@ local QUIET = {
 	-- bar opens the window itself.
 	{ action = true, title = "FRANK_CHOOSE_TITLE", tip = "FRANK_CHOOSE_DESC", keys = "FRANK_CHOOSE_KEYS",
 		fn = function() if ns.ShowForeverRanks then ns.ShowForeverRanks() end end },
-	KEY_SWITCHES[1], -- mouseover on the key block
+	KeySwitch("FOV_KEYS_SW_MO"), -- mouseover on the key block
 	GROUP_SWITCHES[1], -- group panel
 	GROUP_SWITCHES[2], -- marker bar
 	Q("SET_FIREWORKS_TITLE", "SET_FIREWORKS_DESC", {

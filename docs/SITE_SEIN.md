@@ -28,6 +28,18 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 28 nov — Forever: het volgorde-schermpje
+- Tag + commit:   geen tag (commit: zie git log, "order panel")
+- Status:         alleen op main
+- Mag op de site: nee (nog niet getest, niet uit)
+- Speler ziet:    Een klein schermpje links op je scherm met wat je indrukt: je volgorde met de toetsen, wat je doet bij
+                  weinig health of mana, wat je nu bij je trainer kunt leren en wat je hierna krijgt. Zelf te slepen,
+                  vast te zetten en met Shift+scroll groter of kleiner. Vanzelf aan onder level 10, daarboven zelf aan
+                  te zetten. Alleen tekst, ook in gevecht.
+- Knoplabels:     FORDER_SW, FORDER_LOCK_SW
+- Commando's:     /mh order
+- Spel:           Forever
+
 ## 28 nov — Forever toetsenblok: Hunter's Mark op 1 vanaf level 6
 - Tag + commit:   geen tag (commit: zie git log, "key swap")
 - Status:         alleen op main
