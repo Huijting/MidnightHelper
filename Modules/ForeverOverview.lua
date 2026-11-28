@@ -252,6 +252,8 @@ local GROUPS = {
 		{ page = "quiet", key = "FOV_SUB_QUIET", tip = "FOV_TIP_CARD_QUIET" },
 		{ page = "tools", key = "FOV_SUB_TOOLS", tip = "FOV_TIP_SUB_TOOLS" },
 		{ page = "cmds", key = "CMDLIST_TITLE", tip = "FOV_TIP_SUB_CMDS" },
+		-- 28 Nov 2026 (Rob via Sparring: "beide ja"): one short explanation per Forever system (BuildWiwPage).
+		{ page = "wiw", key = "FOV_SUB_WIW", tip = "FOV_TIP_SUB_WIW" },
 	},
 }
 local PAGE_GROUP = {}
@@ -1792,6 +1794,108 @@ local function BuildCmdsPage(f, x0, rightW)
 	card.search = box
 end
 
+--- Gear → What is what (28 Nov 2026; Rob via Sparring: "... een soort info-pagina maken voor het forever-gedeelte ..."
+--- → "allebei", and on the plan "beide ja, en dus ook de pet advies :)"). One short explanation per Forever system, a
+--- "Show me" button to the place in MH that belongs to it, and a search box. The facts are only what two independent
+--- research rounds agreed on (C:\Users\RobHu\Tools\verhuizing\whatiswhat-beide-eens-28-11.md); texts FWIW_<id>_T/_B/_K.
+--- show = a page key, { find = shop key } (Find → In town), { slash = "/mh" sub-command }, or a function.
+local function WiwReagentKey()
+	local _, cls = UnitClass("player")
+	if cls == "HUNTER" or cls == "WARRIOR" then
+		return "arrows"
+	elseif cls == "ROGUE" then
+		return "thief"
+	end
+	return "reagent"
+end
+local WIW_TOPICS = {
+	{ id = "WRITS", show = { find = "writs" } },
+	{ id = "CRATES", show = { find = "crates" } },
+	{ id = "FAVOR", show = "rep" },
+	{ id = "TRADE", show = "rep" },
+	{ id = "POUCH", show = { find = "writs" } },
+	{ id = "LEGACY", show = "legacy" },
+	{ id = "CAMP", show = "camp" },
+	{ id = "DUALSPEC", show = "play" },
+	{ id = "RANKS", show = "trainer" },
+	{ id = "REAGENTS", show = function()
+		ns.ShowForeverFind("shop", WiwReagentKey())
+	end },
+	{ id = "TALENTED", show = "legacy" },
+	{ id = "REST", show = { slash = "rest go" } },
+	{ id = "SICK", show = { slash = "ghost test" } },
+	{ id = "CQ", show = "cq" },
+	{ id = "COMP", show = "profs" },
+	{ id = "PETS", show = "cq" },
+}
+
+local function WiwShow(t)
+	local s = t.show
+	if type(s) == "function" then
+		s()
+	elseif type(s) == "string" then
+		ns.ShowForeverOverviewPage(s)
+	elseif type(s) == "table" and s.find and ns.ShowForeverFind then
+		ns.ShowForeverFind("shop", s.find)
+	elseif type(s) == "table" and s.slash and SlashCmdList and SlashCmdList["MIDNIGHTHELPER"] then
+		SlashCmdList["MIDNIGHTHELPER"](s.slash)
+	end
+end
+
+local function BuildWiwPage(f, x0, rightW)
+	local card = BuildListPage(f, "wiw", x0, rightW, "FOV_SUB_WIW", "FOV_TIP_SUB_WIW")
+	local box = CreateFrame("EditBox", nil, card, "InputBoxTemplate")
+	box:SetSize(200, 20)
+	box:SetPoint("TOPRIGHT", -16, -9)
+	box:SetAutoFocus(false)
+	box:SetScript("OnTextChanged", function()
+		ns.ForeverOverviewFill(true)
+	end)
+	box:SetScript("OnEscapePressed", function(self)
+		self:ClearFocus()
+	end)
+	box.hint = Text(card, "text", 11, A.later)
+	box.hint:SetPoint("RIGHT", box, "LEFT", -10, 0)
+	box.hint:SetText(ns:L("FOV_CMDS_SEARCH"))
+	card.search = box
+end
+
+local function WiwRow(card, i)
+	local r = card.rows[i]
+	if r then
+		return r
+	end
+	r = CreateFrame("Frame", nil, card.child)
+	r:SetWidth(card.rowW)
+	local sep = r:CreateTexture(nil, "ARTWORK")
+	sep:SetColorTexture(A.edge[1], A.edge[2], A.edge[3], 0.35)
+	sep:SetHeight(1)
+	sep:SetPoint("BOTTOMLEFT")
+	sep:SetPoint("BOTTOMRIGHT")
+	-- A soft light behind the row a search hit jumps to (as Quiet helpers does).
+	r.flash = r:CreateTexture(nil, "BACKGROUND")
+	r.flash:SetAllPoints()
+	r.flash:SetColorTexture(1, 1, 1, 0.10)
+	r.flash:Hide()
+	r.go = Button(r, 96)
+	r.go:SetHeight(22)
+	r.go:SetPoint("TOPRIGHT", -2, -6)
+	r.go:SetLabel(ns:L("FWIW_SHOWME"))
+	Tip(r.go, ns:L("FWIW_SHOWME"), ns:L("FWIW_TIP_SHOWME"))
+	r.name = Text(r, "textB", 14, A.gold)
+	r.name:SetPoint("TOPLEFT", 4, -8)
+	r.name:SetWidth(card.rowW - 120)
+	r.name:SetWordWrap(false)
+	r.body = Text(r, "text", 13, A.text)
+	r.body:SetPoint("TOPLEFT", r.name, "BOTTOMLEFT", 0, -6)
+	r.body:SetWidth(card.rowW - 12)
+	if r.body.SetSpacing then
+		r.body:SetSpacing(2)
+	end
+	card.rows[i] = r
+	return r
+end
+
 local function CmdRow(card, i)
 	local r = card.rows[i]
 	if r then
@@ -2110,7 +2214,7 @@ local function Build()
 	f.page = "now"
 	f.lastInGroup = {}
 	f.pages = {}
-	for _, key in ipairs({ "now", "play", "cq", "camp", "legacy", "trainer", "find", "keys", "profs", "dungeons", "chars", "week", "rep", "quiet", "tools", "cmds" }) do
+	for _, key in ipairs({ "now", "play", "cq", "camp", "legacy", "trainer", "find", "keys", "profs", "dungeons", "chars", "week", "rep", "quiet", "tools", "cmds", "wiw" }) do
 		local p = CreateFrame("Frame", nil, f)
 		p:SetAllPoints(f)
 		p:Hide()
@@ -2413,6 +2517,7 @@ local function Build()
 	BuildQuietPage(f, x0, rightW)
 	BuildListPage(f, "tools", x0, rightW, "FOV_SUB_TOOLS", "FOV_TIP_SUB_TOOLS")
 	BuildCmdsPage(f, x0, rightW)
+	BuildWiwPage(f, x0, rightW)
 	-- Find and Professions: distances, names, skills and the tool in your bags change when you change zone, the client
 	-- loads an item name, a skill goes up or your bags change; fill again then (not every 2 s: the order of the list
 	-- must not jump under your mouse).
@@ -4775,6 +4880,107 @@ local function FillCmdsPage(f, refresh)
 	end
 end
 
+--- The words a topic is found by: its title, its text and its extra search words (FWIW_<id>_K), in lower case.
+local function WiwWords(t)
+	return (ns:L("FWIW_" .. t.id .. "_T") .. " " .. ns:L("FWIW_" .. t.id .. "_B") .. " "
+		.. ns:L("FWIW_" .. t.id .. "_K")):lower()
+end
+
+local function FillWiwPage(f, refresh)
+	local card = f.pages.wiw.card
+	local q = (card.search:GetText() or ""):lower():gsub("^%s+", ""):gsub("%s+$", "")
+	local list = {}
+	for _, t in ipairs(WIW_TOPICS) do
+		if q == "" or WiwWords(t):find(q, 1, true) then
+			list[#list + 1] = t
+		end
+	end
+	card.items = {}
+	local y = 0
+	for i, t in ipairs(list) do
+		local r = WiwRow(card, i)
+		r:ClearAllPoints()
+		r:SetPoint("TOPLEFT", card.child, "TOPLEFT", 0, -y)
+		r.name:SetText(ns:L("FWIW_" .. t.id .. "_T"))
+		r.body:SetText(ns:L("FWIW_" .. t.id .. "_B"))
+		r.go:SetScript("OnClick", function()
+			WiwShow(t)
+		end)
+		r.flash:Hide()
+		local h = 8 + (r.name:GetStringHeight() or 16) + 6 + (r.body:GetStringHeight() or 14) + 12
+		r:SetHeight(h)
+		r:Show()
+		r._y, r._id = y, t.id
+		card.items[t.id] = r
+		y = y + h + 2
+	end
+	-- Nothing matches the word: say so in the first row's place (no empty card).
+	if #list == 0 then
+		local r = WiwRow(card, 1)
+		r:ClearAllPoints()
+		r:SetPoint("TOPLEFT", card.child, "TOPLEFT", 0, 0)
+		r.name:SetText(ns:L("FWIW_NONE"))
+		r.body:SetText("")
+		r.go:Hide()
+		r.flash:Hide()
+		r:SetHeight(32)
+		r:Show()
+		y = 32
+	else
+		for i = 1, #list do
+			card.rows[i].go:Show()
+		end
+	end
+	for i = math.max(#list, 1) + 1, #card.rows do
+		card.rows[i]:Hide()
+	end
+	card.child:SetHeight(math.max(10, y))
+	if refresh then
+		card.sf.UpdateThumb()
+	else
+		card.sf.Reset()
+	end
+end
+
+--- Open What is what on one topic (a search hit): empty the search box, scroll the topic a third from the top and
+--- light it up for a moment (the same way FocusQuietRow does it).
+local function FocusWiwTopic(id)
+	local f = Build()
+	if f.pages.wiw and f.pages.wiw.card and f.pages.wiw.card.search then
+		f.pages.wiw.card.search:SetText("")
+	end
+	ns.ShowForeverOverviewPage("wiw")
+	local tries = 0
+	local function go()
+		local card = f.pages.wiw and f.pages.wiw.card
+		local r = card and card.items and card.items[id]
+		if not (r and r._y and f.page == "wiw") then
+			return
+		end
+		local sf = card.sf
+		local max = sf:GetVerticalScrollRange() or 0
+		local view = sf:GetHeight() or 0
+		if max < 1 and r._y > view / 3 and tries < 1 and C_Timer and C_Timer.After then
+			tries = tries + 1
+			C_Timer.After(0.05, go)
+			return
+		end
+		sf:SetVerticalScroll(math.min(max, math.max(0, r._y - math.floor(view / 3))))
+		sf.UpdateThumb()
+		r.flash:Show()
+		if C_Timer and C_Timer.After then
+			C_Timer.After(1.5, function()
+				r.flash:Hide()
+			end)
+		end
+	end
+	if C_Timer and C_Timer.After then
+		C_Timer.After(0, go)
+	else
+		go()
+	end
+end
+
 function ns.HideForeverOverview()
 	if win then
 		win:Hide()
@@ -5019,6 +5225,14 @@ local function SearchRows()
 		end
 	end
 
+	-- What is what (28 Nov 2026): every topic by its title and its own search words; a hit opens the page on it.
+	for _, t in ipairs(WIW_TOPICS) do
+		local id = t.id
+		row(ns:L("FWIW_" .. id .. "_T"), "what is info explain " .. WiwWords(t), function()
+			FocusWiwTopic(id)
+		end, "content", ns:L("FOV_SUB_WIW"), "tab")
+	end
+
 	-- /mh commands (the same "is it for this player" rule as the Commands page).
 	for _, group in ipairs(ns.MH_COMMANDS or {}) do
 		for _, item in ipairs(group.items or {}) do
@@ -5179,6 +5393,9 @@ function ns.ForeverOverviewFill(refresh)
 		return f
 	elseif f.page == "cmds" then
 		FillCmdsPage(f, refresh)
+		return f
+	elseif f.page == "wiw" then
+		FillWiwPage(f, refresh)
 		return f
 	elseif f.page == "cq" then
 		FillClassQuestPage(f, level)

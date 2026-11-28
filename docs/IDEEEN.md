@@ -1059,6 +1059,8 @@ lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met d
 - Feiten: twee onafhankelijke rondes (mh-research + Fable), vergelijken, verschil = weglaten of eerst meten; daarna
   mh-writer (eenvoudig + 7 talen, spelnamen = clientnaam). Site volgt via SITE_SEIN (site-chat).
 - Stand: opzet bij Sparring; nog niets gebouwd.
+- Stand 28 nov avond: GEBOUWD (Bouwchat 28-11 (2), `/reload`), 16 onderwerpen (+ Hunter-pets, Rob: *"beide ja, en dus ook
+  de pet advies :)"*) en het pet-advies in How you play; 8 talen. Wacht op Robs test (TESTLIJST 28 nov "What is what").
 
 ### Forever: Craftsman's Writs — welke writ, wat maken, voor wie, waar (idee 1 uit Gulli_by) — ✅ JA + GEBOUWD 28 nov
 - Bron: Rob 28 nov (via Sparring 28-11), letterlijk: *"Ja, ik begin met 1 en met 2 en 3 gaan we zeker nog doen."* Spel: F.

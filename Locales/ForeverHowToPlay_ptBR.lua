@@ -196,6 +196,7 @@ Marca do Caçador (1), Picada de Serpente (2), depois Tiro Arcano (3) quando est
 		{ "O que vem depois", [[
 - 6: Marca do Caçador fica com a tecla 1, e Tiro Automático vai para o Shift-Z. O MH avisa você uma vez quando isso acontece.
 - 10: Alimentar Ajudante e Dispensar Ajudante não estão no bloco (você usa fora de combate); coloque-os numa barra sua. O mesmo vale para Assustar Fera (14).
+- 10, qual ajudante: dome um gato (ele tem Garra); em Mulgore, por exemplo, O Estraçalhador ou um Predador das Estepes. Quer outro animal depois? Primeiro deixe o seu ajudante no estábulo com um Mestre de estábulo (Dispensar Ajudante não basta). Alimente o seu ajudante fora de combate: assim ele fica feliz e causa mais dano.
 - 12: Tiro Distrativo no F (faz o inimigo atacar você), Curar Ajudante no F2 (cura seu ajudante), Cortar Asas no Shift-F.
 - 16: Armadilha Imolante no Shift-2, Mordida de Mangusto no Shift-C (só depois de você se esquivar). 18: Tiro Múltiplo no Shift-1.
 - 20: Tiro Certo no 4 (seu tiro grande), Aspecto do Guepardo no R (correr rápido), Desvencilhar no Z, Armadilha Congelante no V.

@@ -197,6 +197,7 @@ Mal des Jägers (1), Schlangenbiss (2), dann Arkaner Schuss (3), wenn er bereit 
 		{ "Was später kommt", [[
 - 6: Mal des Jägers bekommt die Taste 1, und Automatischer Schuss wandert auf Shift-Z. MH sagt es dir einmal, wenn es passiert.
 - 10: Tier füttern und Tier freigeben liegen nicht auf dem Block (du nutzt sie außerhalb eines Kampfes); leg sie auf deine eigene Leiste. Dasselbe gilt für Wildtier ängstigen (14).
+- 10, welcher Begleiter: Zähm eine Katze (sie hat Klaue); in Mulgore zum Beispiel Der Kratzer oder einen Flachlandstreuner. Willst du später ein anderes Tier? Stell deinen Begleiter zuerst beim Stallmeister in den Stall (Tier freigeben reicht nicht). Füttere deinen Begleiter außerhalb eines Kampfes: Dann bleibt er glücklich und macht mehr Schaden.
 - 12: Ablenkender Schuss auf F (der Gegner greift dich an), Tier heilen auf F2 (heilt deinen Begleiter), Zurechtstutzen auf Shift-F.
 - 16: Feuerbrandfalle auf Shift-2, Mungobiss auf Shift-C (nur nachdem du ausgewichen bist). 18: Mehrfachschuss auf Shift-1.
 - 20: Gezielter Schuss auf 4 (dein großer Schuss), Aspekt des Geparden auf R (schnell laufen), Rückzug auf Z, Eiskältefalle auf V.

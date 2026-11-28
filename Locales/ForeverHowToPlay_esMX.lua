@@ -198,6 +198,7 @@ Marca del cazador (1), Picadura de serpiente (2), y luego Disparo Arcano (3) cua
 		{ "Lo que llega después", [[
 - 6: Marca del cazador ocupa la tecla 1, y Disparo automático pasa a Shift-Z. MH te lo dice una vez cuando ocurre.
 - 10: Alimentar mascota y Retirar mascota no están en el bloque (los usas fuera de combate); ponlos en tu propia barra. Lo mismo con Asustar bestia (14).
+- 10, qué mascota: domestica un felino (tiene Zarpa); en Mulgore, por ejemplo, El Despedazador o un Merodeador de las estepas. ¿Quieres otro animal más adelante? Deja primero tu mascota en el establo con un Maestro de establos (Retirar mascota no basta). Alimenta a tu mascota fuera de combate: así sigue feliz y hace más daño.
 - 12: Disparo de distracción en F (hace que el enemigo te ataque), Aliviar mascota en F2 (cura a tu mascota), Cortar alas en Shift-F.
 - 16: Trampa de inmolación en Shift-2, Mordedura de mangosta en Shift-C (solo después de esquivar). 18: Multidisparo en Shift-1.
 - 20: Disparo de puntería en 4 (tu gran disparo), Aspecto del guepardo en R (corres rápido), Separación en Z, Trampa congelante en V.

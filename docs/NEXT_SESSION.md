@@ -1,5 +1,27 @@
 # Midnight Helper — waar we staan
 
+## ▶▶ 28 nov avond (Bouwchat 28-11 (2)): Forever-pagina "What is what" GEBOUWD (`/reload`; geen tag)
+
+Rob via Sparring, letterlijk: *"... een soort info-pagina maken voor het forever-gedeelte ..."* → *"allebei"* → *"beide
+ja, en dus ook de pet advies :)"*.
+- Feiten: twee onafhankelijke rondes (mh-research Opus = `C:\Users\RobHu\Tools\verhuizing\whatiswhat-ronde-A-28-11.md`,
+  Fable = `…-ronde-B-28-11.md`), door mij vergeleken → `…\whatiswhat-beide-eens-28-11.md` (alleen "beide eens";
+  verschil/één bron = weggelaten, lijst onderaan dat bestand). Onderwerp 16 uit `pets-forever-28-11.md` ("Beide eens").
+- Code: `Modules/ForeverOverview.lua` — GROUPS.gear krijgt "wiw" (FOV_SUB_WIW); WIW_TOPICS (16, elk een "Show me": pagina,
+  Find-winkel, /mh-subcommando of functie), BuildWiwPage/WiwRow/FillWiwPage (zoekvak, "Nothing found"), FocusWiwTopic
+  (zoekbalk-treffer: scrollt + licht op), rijen in SearchRows. Teksten (mh-writer): FWIW_<id>_T/_B/_K + FOV_TIP_SUB_WIW in
+  enUS/nlNL/ForeverClassQuests_{de,fr,es,pt,ru} (53 keys), esMX 24 overlay-keys; clientnamen GEMETEN in DB2 per locale
+  (zie zijn verslag; NIET gemeten: "The Great Outdoors", "trade hub" (de/fr/es/pt/ru gewone woorden), Seikwa/Bulrug →
+  weggelaten). Pet-advies: Hunter "What comes later" regel "- 10, which pet …" in ForeverHowToPlay.lua + 7 ForeverHowToPlay_*.
+- Controles: luac -p OK; lint 0 HARD; wiw_probe_forever (kopie locale_probe met IS_FOREVER): alle talen vertaald (nl
+  12 titels bewust Engels, fr "Camping"); live_test ALL PASSED. NIET in het spel getest.
+- ⚠️ Gevonden, NIET gerepareerd (eerst meten / Robs keuze): `ForeverHowToPlay.lua:40` kampregel "elke soort feature één
+  keer per kamp" vs Blizzard "elke speler één feature"; `FREP_HOW_MERCHANT` "filled crates after Friendly" (gewone kratten
+  geven volgens CC géén reputatie, Method wel). esES DB2 noemt Diplomat (1225485) "Estudio dedicado" (Blizzard-fout?).
+- ⚠️ Twee helpers tegelijk delen `probe_job.txt` (één sessie-id): jobs kruisten. Volgende keer helpers na elkaar, of
+  laat elke helper de `job:`-regel controleren.
+- Site: SITE_SEIN-regel (alleen op main, nog niet op de site).
+
 ## ▶▶▶ STAND 28 nov avond (Bouwchat 28-11, context bijna vol → OPVOLGER)
 
 Laatste commit: zie git log (alles gepusht, geen open werk op main). Uit: 5.12.0 en hotfix 5.12.1 staan op CurseForge.

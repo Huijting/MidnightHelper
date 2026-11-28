@@ -28,6 +28,20 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 28 nov 2026 — Forever: pagina "What is what"
+- Tag + commit:   geen tag (commit: zie git log, "What is what")
+- Status:         alleen op main
+- Mag op de site: nee (nog niet getest, niet uit). Rob wil het daarna OOK op de site (*"allebei"*, via Sparring 28 nov).
+- Speler ziet:    Onder het tandwiel van het overzicht een pagina die elk Forever-systeem in een paar zinnen uitlegt
+                  (Craftsman's Writs, Waylaid Crates, Merchant's Favor, de handelsgroepen, Coin Pouch, Legacy Points,
+                  Camping, Dual Spec, spell ranks, reagents en munitie, Talented en perks, Rested XP, Resurrection
+                  Sickness, class quests, Comprehension, Hunter-pets), elk met een knop "Show me" naar de plek in MH,
+                  een zoekvak, en vindbaar in de zoekbalk. In How you play (Hunter) een regel welk pet je het best temt.
+                  Feiten: alleen wat twee onafhankelijke onderzoeksrondes allebei zeiden.
+- Knoplabels:     FOV_SUB_WIW, FWIW_SHOWME (teksten FWIW_<onderwerp>_T/_B)
+- Commando's:     geen
+- Spel:           Forever
+
 ## 28 nov 2026 — Forever: hulp bij Craftsman's Writs
 - Tag + commit:   geen tag (commit: zie git log, "Craftsman's Writs")
 - Status:         alleen op main

@@ -198,6 +198,7 @@ Marque du chasseur (1), Morsure de serpent (2), puis Tir des arcanes (3) quand i
 		{ "Ce qui vient plus tard", [[
 - 6 : Marque du chasseur prend la touche 1, et Tir automatique passe sur Shift-Z. MH te le dit une fois quand ça arrive.
 - 10 : Nourrir le familier et Renvoyer le familier ne sont pas sur le bloc (tu les utilises hors combat) ; mets-les sur ta propre barre. Pareil pour Effrayer une bête (14).
+- 10, quel familier : apprivoise un félin (il a Griffe) ; en Mulgore par exemple Le Rake ou un Rôdeur des basses plaines. Tu veux un autre animal plus tard ? Mets d’abord ton familier à l’écurie chez un Maître des écuries (Renvoyer le familier ne suffit pas). Nourris ton familier hors combat : il reste heureux et fait plus de dégâts.
 - 12 : Trait provocateur sur F (pousse l'ennemi à t'attaquer), Guérison du familier sur F2 (soigne ton familier), Coupure d'ailes sur Shift-F.
 - 16 : Piège d'Immolation sur Shift-2, Morsure de la mangouste sur Shift-C (seulement après une esquive de ta part). 18 : Flèches multiples sur Shift-1.
 - 20 : Visée sur 4 (ton gros tir), Aspect du guépard sur R (pour courir vite), Désengagement sur Z, Piège givrant sur V.

@@ -189,6 +189,7 @@ Hunter's Mark (1), Serpent Sting (2), dan Arcane Shot (3) als hij klaar is. Serp
 		{ "Wat er later komt", [[
 - 6: Hunter's Mark neemt toets 1 over, en Auto Shot gaat naar Shift-Z. MH zegt het één keer als het gebeurt.
 - 10: Feed Pet en Dismiss Pet staan niet op het blok (je gebruikt ze buiten een gevecht); zet ze op je eigen balk. Hetzelfde voor Scare Beast (14).
+- 10, welke pet: tem een kat (die heeft Claw); in Mulgore bijvoorbeeld The Rake of een Flatland Prowler. Wil je later een ander dier? Zet je pet eerst in de stal bij een Stable Master (Dismiss Pet is niet genoeg). Voer je pet buiten een gevecht: dan blijft hij blij en doet hij meer schade.
 - 12: Distracting Shot op F (laat de vijand jou aanvallen), Mend Pet op F2 (healt je pet), Wing Clip op Shift-F.
 - 16: Immolation Trap op Shift-2, Mongoose Bite op Shift-C (alleen nadat jij een dodge doet). 18: Multi-Shot op Shift-1.
 - 20: Aimed Shot op 4 (je grote schot), Aspect of the Cheetah op R (snel rennen), Disengage op Z, Freezing Trap op V.

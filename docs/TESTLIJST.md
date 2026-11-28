@@ -25,6 +25,24 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 28 nov (avond, laat) — FOREVER pagina "What is what" (`/reload`)
+
+Offline: syntax en lint goed, teksten in 8 talen geladen (scratch wiw_probe_forever), NIET in het spel. Een `/reload` is
+genoeg (geen nieuwe bestanden).
+- [ ] Overzicht → tandwiel: een vierde knop "What is what" (onder Quiet helpers, Tools, Commands).
+- [ ] De pagina toont 16 onderwerpen, elk met een gouden titel, een paar zinnen uitleg en rechts een knop "Show me".
+      Niets loopt over de rand of over de knop heen.
+- [ ] "Show me" doet het: Writs → Find, Writ customers; Waylaid Crates → Find, Deliver crates; Merchant's Favor →
+      Reputations; Legacy → Legacy; Camping → Camping; Dual Spec → How you play; Spell ranks → Trainer; Reagents → Find
+      (je class-winkel: munitie als hunter); Rested XP → pijl naar een inn; Resurrection Sickness → het "After you die"-
+      venster (test); Class quests en Hunter pets → Class quests; Comprehension → Professions.
+- [ ] Zoekvak op de pagina: typ "writ" → alleen de onderwerpen met writ; typ "xyz" → "Nothing found for that word."
+- [ ] De grote zoekbalk bovenaan: typ "favor" of "pet" → een regel "… · What is what"; klik → de pagina springt naar
+      dat onderwerp en het licht even op.
+- [ ] Hunter, How you play → What comes later: een regel "- 10, which pet: tame a cat …" (stal, Dismiss is niet genoeg,
+      voeren).
+- [ ] (Wie kan) een Duitse/Franse/Spaanse client: de pagina in die taal, met de spelnamen van die client.
+
 ## 28 nov (avond) — FOREVER Craftsman's Writs (HERSTART: nieuwe bestanden)
 
 Offline getest (writ_test: 150 writs, tooltip, onbekende klant, de kist als klant, Do this now maken/brengen, Find,

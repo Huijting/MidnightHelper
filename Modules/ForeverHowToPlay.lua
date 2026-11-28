@@ -190,6 +190,7 @@ Hunter's Mark (1), Serpent Sting (2), then Arcane Shot (3) when it is ready. Ser
 		{ "What comes later", [[
 - 6: Hunter's Mark takes key 1, and Auto Shot moves to Shift-Z. MH tells you once when it happens.
 - 10: Feed Pet and Dismiss Pet are not on the block (you use them outside a fight); put them on your own bar. The same for Scare Beast (14).
+- 10, which pet: tame a cat (it has Claw); in Mulgore for example The Rake or a Flatland Prowler. Want another animal later? Put your pet in the stable at a Stable Master first (Dismiss Pet is not enough). Feed your pet outside a fight: then it stays happy and does more damage.
 - 12: Distracting Shot on F (makes the enemy attack you), Mend Pet on F2 (heals your pet), Wing Clip on Shift-F.
 - 16: Immolation Trap on Shift-2, Mongoose Bite on Shift-C (only after you dodge). 18: Multi-Shot on Shift-1.
 - 20: Aimed Shot on 4 (your big shot), Aspect of the Cheetah on R (run fast), Disengage on Z, Freezing Trap on V.
