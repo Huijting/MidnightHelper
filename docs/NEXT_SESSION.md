@@ -3,12 +3,24 @@
 ## ▶▶▶ STAND 28 nov avond (Bouwchat 28-11, context bijna vol → OPVOLGER)
 
 Laatste commit: zie git log (alles gepusht, geen open werk op main). Uit: 5.12.0 en hotfix 5.12.1 staan op CurseForge.
-VOLGENDE OPDRACHT (Rob, via Sparring: *"... een soort info-pagina maken voor het forever-gedeelte ..."* → *"allebei"*):
-pagina "What is what" in het Forever-overzicht — opzet staat in IDEEEN.md (bovenaan "Ja"): plek = groep tandwiel naast
-Tools/Commands, per onderwerp 2-3 zinnen (wat, hoe kom je eraan, wat levert het op) + knop "Show me" naar de plek in MH +
-zoekbalk; 15 onderwerpen voorgesteld. Werkwijze (huisregel): twee ONAFHANKELIJKE onderzoeksrondes (mh-research, en Fable
-mag voor feitenteksten), vergelijken, verschil = weglaten of eerst meten; dan mh-writer (eenvoudig + 7 talen, clientnamen).
-Wacht op Sparrings ok op de opzet vóór het bouwen. Site: SITE_SEIN-regel, de site-chat bouwt.
+VOLGENDE OPDRACHT — voor de opvolger "Bouwchat 28-11 (2)". Rob, via Sparring, letterlijk: *"... een soort info-pagina
+maken voor het forever-gedeelte ..."* → *"allebei"*, en op de opzet + opvolger + pet-advies: *"beide ja, en dus ook de pet
+advies :)"*. GOEDGEKEURD, begin met het uitzoeken:
+- Pagina "What is what" in het Forever-overzicht: groep tandwiel naast Tools/Commands; per onderwerp 2-3 zinnen (wat, hoe
+  kom je eraan, wat levert het op) + knop "Show me" naar de plek in MH + vindbaar in de zoekbalk.
+- 16 onderwerpen: Craftsman's Writs + Sealed Writs; Waylaid Crates + Shipping Label; Merchant's Favor; handelsgroepen
+  (Azeroth Commerce Authority / Durotar Supply and Logistics) + handelskamp; Coin Pouch; Legacy Points; Camping + camp
+  features; Dual Spec; spell ranks; class reagents + munitie; Talented + perks; Rested XP; Resurrection Sickness + Spirit
+  Healer; class quests; Comprehend Scroll (mage); 16 = Hunter-pets (happiness, loyalty, voeren, stal 1 buiten + 2 in de
+  stal, Seikwa/Bulrug, wisselen, Claw-families, beste levelpet = kat; The Rake / Flatland Prowler in Mulgore), "Show me"
+  naar de class-quest-pagina.
+- Onderwerp 16 is AL UITGEZOCHT (2 onafhankelijke mh-research-rondes, door Sparring vergeleken):
+  `C:\Users\RobHu\Tools\verhuizing\pets-forever-28-11.md`. Alleen de "Beide eens"-punten opnemen; "één bron" niet of als
+  onzeker. Ook (Rob: "en dus ook de pet advies"): kort pet-advies in How you play (Hunter, What comes later / lvl 10): welk
+  dier (kat met Claw) en dat je je huidige pet eerst in de stal zet — alleen "Beide eens", in 8 talen.
+- Werkwijze (huisregel) voor onderwerp 1-15: twee ONAFHANKELIJKE onderzoeksrondes (mh-research + Fable, de vaste afspraak
+  "Fable voor feitenteksten"), vergelijken, verschil = weglaten of eerst meten; dan mh-writer (eenvoudig + 7 talen,
+  spelnamen = clientnaam, gemeten in DB2). Site: SITE_SEIN-regel, de site-chat bouwt. Geen tag, geen release.
 Nog open bij Rob (TESTLIJST): Craftsman's Writs (8 punten, HERSTART), schermpje warrior 2-3/schakelaar/level 10+/why/
 slotje, Quiet helpers-namen, Druid 18 lvl-check, de 7 Fable-fixpunten.
 Bekende niet-gebouwde punten: Fable B6 (Stormstrike 25 vs 40: uitzoeken), B7 (Enchanting-route), B8 (toets van een nog
