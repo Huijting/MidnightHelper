@@ -323,6 +323,8 @@ for k, v in pairs({
 	FORDER_OFF_HINT_FMT = "Janela de ordem desligada. Para ligar de novo: aba %s -> %s, ou /mh order.",
 	FORDER_LOCKED = "Janela de ordem travada: fica onde está. /mh order unlock para movê-la de novo.",
 	FORDER_UNLOCKED = "Janela de ordem destravada: você pode arrastá-la de novo.",
+	FORDER_LOCK_TIP_OFF = "Clique para travar a janela: ela fica onde está, e os cliques passam por ela.",
+	FORDER_LOCK_TIP_ON = "Travada. Clique para destravar e poder arrastá-la de novo.",
 	FORDER_AUTO = "Janela de ordem automática de novo: ligada enquanto você estiver abaixo do nível 10 (ou do nível em que sua função começa).",
 	CMDLIST_ORDER = "A janela pequena de ordem: qual tecla, em que ordem (ligada ou não).",
 	FHOWTO_EARLY_LEARN_HEAD = "Aprenda agora com seu instrutor:",

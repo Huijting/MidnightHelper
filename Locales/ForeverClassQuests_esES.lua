@@ -353,6 +353,8 @@ for k, v in pairs({
 	FORDER_OFF_HINT_FMT = "Ventana de orden desactivada. Para volver a activarla: pestaña %s -> %s, o /mh order.",
 	FORDER_LOCKED = "Ventana de orden fijada: se queda donde está. /mh order unlock para moverla otra vez.",
 	FORDER_UNLOCKED = "Ventana de orden suelta: puedes arrastrarla otra vez.",
+	FORDER_LOCK_TIP_OFF = "Haz clic para fijar la ventana: se queda donde está y los clics la atraviesan.",
+	FORDER_LOCK_TIP_ON = "Fijada. Haz clic para soltarla y poder arrastrarla otra vez.",
 	FORDER_AUTO = "Ventana de orden otra vez automática: activa mientras estés por debajo del nivel 10 (o del nivel en que empieza tu rol).",
 	CMDLIST_ORDER = "La ventana pequeña de orden: qué tecla, en qué orden (activada o no).",
 	FHOWTO_EARLY_LEARN_HEAD = "Aprende ahora con tu instructor:",

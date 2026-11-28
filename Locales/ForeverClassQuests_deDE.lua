@@ -316,6 +316,8 @@ for k, v in pairs({
 	FORDER_OFF_HINT_FMT = "Reihenfolge-Fenster aus. Wieder an: Tab %s -> %s, oder /mh order.",
 	FORDER_LOCKED = "Reihenfolge-Fenster festgesetzt: es bleibt, wo es ist. /mh order unlock, um es wieder zu ziehen.",
 	FORDER_UNLOCKED = "Reihenfolge-Fenster gelöst: du kannst es wieder ziehen.",
+	FORDER_LOCK_TIP_OFF = "Klicken, um das Fenster festzusetzen: es bleibt, wo es ist, und Klicks gehen hindurch.",
+	FORDER_LOCK_TIP_ON = "Festgesetzt. Klicken, um es zu lösen, dann kannst du es wieder ziehen.",
 	FORDER_AUTO = "Reihenfolge-Fenster wieder automatisch: an, solange du unter Stufe 10 bist (oder unter der Stufe, auf der deine Rolle beginnt).",
 	CMDLIST_ORDER = "Das kleine Reihenfolge-Fenster: welche Taste, in welcher Reihenfolge (an oder aus).",
 	FHOWTO_EARLY_LEARN_HEAD = "Jetzt bei deinem Lehrer lernen:",

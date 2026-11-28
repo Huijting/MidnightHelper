@@ -1351,6 +1351,19 @@ local function LiveKeys(token, text, simpleOrder)
 	end)
 	return text
 end
+-- 28 Nov 2026: the text before LiveKeys changed its keys, so LevelMarks can find the English text of the same section
+-- (see LevelEnglish below). Bounded: one entry per text and layout.
+local liveSrc = {}
+do
+	local raw = LiveKeys
+	LiveKeys = function(token, text, simpleOrder)
+		local out = raw(token, text, simpleOrder)
+		if type(out) == "string" and out ~= text then
+			liveSrc[out] = text
+		end
+		return out
+	end
+end
 ns.ForeverHowToLiveKeys = LiveKeys -- the offline check calls it
 
 --------------------------------------------------------------------------------
@@ -1368,12 +1381,235 @@ local LVL_SHORT = { enUS = "lvl", enGB = "lvl", nlNL = "lvl", deDE = "Stufe", fr
 local LVL_LONG = { enUS = "level", enGB = "level", nlNL = "level", deDE = "Stufe", frFR = "niveau", esES = "nivel",
 	esMX = "nivel", ptBR = "nível", ruRU = "уровень" }
 
+--------------------------------------------------------------------------------
+-- 28 Nov 2026 (Rob via Sparring 28-11, Druid 18 Bear: "ik zie dat er, ook als je wat hoger komt, dat hier geen LVL staat
+-- bij de dingen die we eerder afgesproken hebben" → "Yep."): EVERY level in the texts gets the short word, not only the
+-- ones in brackets: "from 18" → "from lvl 18", "at 12" → "at lvl 12", "- 10:" → "- lvl 10:", "20 at the earliest" →
+-- "lvl 20 at the earliest". Read from the words around the number, per language (GEMETEN in the 8 files: which word
+-- stands in front of a level there). A number counts only when it is 1-60 (Forever's top level; the profession skill
+-- numbers 75/150/225/300 never), is a whole number (not "1.5", "F1", "Shift-1", "4-5", "15-second"), and is not followed
+-- by a unit (seconds, %, yards, points, Energy ...). The check counts per class and language the same number of marks as
+-- English (scratch lvl2_test).
+--------------------------------------------------------------------------------
+local LVL_BEFORE = {
+	enUS = { "at", "from", "until", "before", "after", "about", "around" },
+	nlNL = { "vanaf", "vroegst", "voor", "vóór", "na", "tot", "van", "ongeveer", "rond" }, -- "op": LVL_AMBIG
+	deDE = { "mit", "ab", "frühestens", "vor", "nach", "bis", "von", "etwa", "ungefähr" },
+	frFR = { "au", "dès", "avant", "après", "du", "jusqu'à", "environ", "vers" },
+	esES = { "el", "del" },
+	ptBR = { "do", "mínimo" }, -- "no": LVL_AMBIG ("no mínimo 20" = at the earliest)
+	ruRU = { "с", "С", "до", "До", "примерно", "около" }, -- "на": LVL_AMBIG
+}
+LVL_BEFORE.enGB, LVL_BEFORE.esMX = LVL_BEFORE.enUS, LVL_BEFORE.esES
+-- A level written AFTER its word: "20 at the earliest" (en). The other languages put the word in front (above).
+local LVL_AFTER = { enUS = { " at the earliest" } }
+LVL_AFTER.enGB = LVL_AFTER.enUS
+-- Two levels in a row: "at 44 and 52", "from 10 to 20", "at 25, 45 and 60".
+local LVL_CHAIN = {
+	enUS = { " and ", " to ", " or ", ", " }, nlNL = { " en ", " tot ", " of ", ", " },
+	deDE = { " und ", " bis ", " oder ", ", " }, frFR = { " et ", " à ", " ou ", ", " },
+	esES = { " y ", " a ", " o ", ", " }, ptBR = { " e ", " a ", " até ", " ou ", ", " },
+	ruRU = { " и ", " до ", " или ", ", " },
+}
+LVL_CHAIN.enGB, LVL_CHAIN.esMX = LVL_CHAIN.enUS, LVL_CHAIN.esES
+-- After a word from LVL_BEFORE these are no level: units, and the level word itself already after the number (ru "6-го").
+local LVL_UNIT = {
+	enUS = { "second", "minute", "yard", "point", "stack", "energy", "rage", "combo", "mana", "health", "level", "times",
+		"enem", "target", "%" },
+	nlNL = { "seconde", "minuut", "minuten", "yard", "punt", "stack", "energy", "rage", "combo", "mana", "health",
+		"level", "keer", "vijand", "%" },
+	deDE = { "sekunde", "minute", "meter", "yard", "punkt", "stapel", "energie", "wut", "combo", "mana", "gesundheit",
+		"stufe", "mal", "gegner", "%" },
+	frFR = { "seconde", "minute", "mètre", "yard", "point", "cumul", "énergie", "rage", "combo", "mana", "vie", "niveau",
+		"fois", "ennemi", "%" },
+	esES = { "segundo", "minuto", "metro", "yarda", "punto", "acumulaci", "energía", "ira", "combo", "maná", "salud",
+		"nivel", "vez", "veces", "enemigo", "%" },
+	ptBR = { "segundo", "minuto", "metro", "jarda", "ponto", "acúmulo", "energia", "raiva", "combo", "mana", "vida",
+		"nível", "vez", "vezes", "inimigo", "%" },
+	ruRU = { "сек", "мин", "метр", "ярд", "очк", "заряд", "энерг", "ярост", "комбо", "ман", "здоров", "уров", "раз",
+		"враг", "-го", "%" },
+}
+-- and hours in every language ("a buff of 2 hours": de "von 2 Stunden" read as a level in the first check run)
+for loc, w in pairs({ enUS = "hour", nlNL = "uur", deDE = "stunde", frFR = "heure", esES = "hora", ptBR = "hora",
+	ruRU = "час" }) do
+	table.insert(LVL_UNIT[loc], w)
+end
+LVL_UNIT.enGB, LVL_UNIT.esMX = LVL_UNIT.enUS, LVL_UNIT.esES
+
+--- A role body cut at its bold sub-head lines ("**Simple order:**" ...): 1 = intro, 2 = order, 3 = per 10 levels,
+--- 4 = mistakes. Every role in every language has those three (GEMETEN 25 Nov: 84 = 28 roles x 3 in each file).
+local function RoleChunks(body)
+	local chunks, cur = {}, {}
+	for line in ((body or "") .. "\n"):gmatch("([^\n]*)\n") do
+		if line:find("^%*%*[^*]+%*%*%s*$") and #cur > 0 then
+			chunks[#chunks + 1] = table.concat(cur, "\n")
+			cur = {}
+		end
+		cur[#cur + 1] = line
+	end
+	if #cur > 0 then
+		chunks[#chunks + 1] = table.concat(cur, "\n")
+	end
+	return chunks
+end
+
+-- In nl "op", pt "no" and ru "на" stand in front of a level AND of a key ("Overpower op 2 (Battle Stance)"). A number
+-- of 10 or more is never a key (a key is one sign), so it is a level. For 1-9 the English text of the same section
+-- decides: a value is marked only as often as English marks it (English writes "at 4" for a level and "on 2" for a key).
+local LVL_AMBIG = { nlNL = { op = true }, ptBR = { no = true }, ruRU = { ["на"] = true } }
+
+--- Translated text (as in the language tables, before LiveKeys) -> the English text of the same section; built once
+--- per language from the tables, which have the same sections in the same order.
+local enOf, enOfLoc = nil, nil
+local function LevelEnglish(text)
+	local tr = Translated()
+	if not tr then
+		return nil
+	end
+	local loc = ns.GetEffectiveLocaleCode and ns:GetEffectiveLocaleCode()
+	if enOfLoc ~= loc or not enOf then
+		enOf, enOfLoc = {}, loc
+		local function add(t, e)
+			if type(t) == "string" and type(e) == "string" then
+				enOf[t] = e
+			end
+		end
+		for token, list in pairs(CLASSES) do
+			for i, sec in ipairs(list) do
+				add(tr[token] and tr[token][i] and tr[token][i][2], sec[2])
+			end
+		end
+		for token, list in pairs(ROLES) do
+			for i, r in ipairs(list) do
+				local t = tr.ROLES and tr.ROLES[token] and tr.ROLES[token][i]
+				if t and t.body then
+					add(t.body, r.body)
+					local tc, ec = RoleChunks(t.body), RoleChunks(r.body)
+					for k = 1, math.min(#tc, #ec) do
+						add(tc[k], ec[k])
+					end
+					if #tc == 4 and #ec == 4 then
+						add(tc[1] .. "\n" .. tc[2] .. "\n" .. tc[4], ec[1] .. "\n" .. ec[2] .. "\n" .. ec[4])
+					end
+				end
+			end
+		end
+		for token, p in pairs(PLANS) do
+			add(tr.PLANS and tr.PLANS[token] and tr.PLANS[token].body, p.body)
+		end
+		for i, sec in ipairs(COMMON) do
+			add(tr.COMMON and tr.COMMON[i] and tr.COMMON[i][2], sec[2])
+		end
+	end
+	return enOf[liveSrc[text] or text]
+end
+
+local function StartsWithAny(s, list)
+	for _, w in ipairs(list or {}) do
+		if s:sub(1, #w) == w then
+			return true
+		end
+	end
+	return false
+end
+
+--- Put the short level word in front of every level the sentence names by its words (see above). `short` = "lvl" etc.
+--- `budget` = { [value] = how often English marks it }, for the words of LVL_AMBIG (nil = none known: 1-9 not marked).
+--- Returns the text and the list of marked values.
+local function MarkLevelWords(text, loc, short, budget)
+	local before, after, chain = {}, LVL_AFTER[loc] or {}, LVL_CHAIN[loc] or LVL_CHAIN.enUS
+	for _, w in ipairs(LVL_BEFORE[loc] or LVL_BEFORE.enUS) do
+		before[w] = true
+	end
+	local ambig = LVL_AMBIG[loc] or {}
+	local units = LVL_UNIT[loc] or LVL_UNIT.enUS
+	local out, pos, lastEnd, values, used = {}, 1, nil, {}, {}
+	while true do
+		local s, e = text:find("%d+", pos)
+		if not s then
+			break
+		end
+		local n = tonumber(text:sub(s, e))
+		local from = math.max(1, s - 40)
+		local pre = text:sub(from, s - 1)
+		local atStart = from == 1
+		local prev1 = pre:sub(-1)
+		local nxt = text:sub(e + 1, e + 24)
+		local mark = false
+		-- not part of a key, a decimal, a range or a talent rank ("F1", "1.5", "4-5", "2/2")
+		local whole = not prev1:find("[%w%-%./]") and not nxt:find("^[%-%.]%d") and not nxt:find("^%-")
+			and not nxt:find("^%w") and not nxt:find("^/")
+		if whole and n and n >= 1 and n <= 60 then
+			local rest = nxt:gsub("^%s+", ""):lower()
+			local unit = StartsWithAny(rest, units) or nxt:find("^%s?%%") ~= nil
+			local word = pre:match("([^%s%(%*]+)%s$")
+			-- "- 12:" / "- 12 :" at a line start, and a head inside a line after a full stop ("Shift-C. 44: Hammer")
+			local head = false
+			if nxt:find("^%s?:") and (pre:find("\n%- $") or (atStart and pre:find("^%- $")) or pre:find("%. $")
+				or pre:find("\n$") or (atStart and pre == "")) then
+				head = true
+			end
+			-- the text's own level word already in front ("level 40 at the earliest", "nivel 20"): leave it
+			local own = word and (word:lower() == short:lower() or word:lower() == (LVL_LONG[loc] or "level"):lower()
+				or word:lower() == "level")
+			if own then
+				mark = false
+			elseif head then
+				mark = true
+			elseif not unit and word and (before[word] or before[word:lower()]) then
+				mark = true
+			elseif not unit and word and ambig[word] then
+				-- a key or a level: 10+ is a level; 1-9 only as often as the English text marks that value
+				mark = n >= 10 or (budget ~= nil and (budget[n] or 0) > (used[n] or 0))
+			elseif not unit and lastEnd then
+				for _, c in ipairs(chain) do
+					if text:sub(lastEnd + 1, s - 1) == c then
+						mark = true
+					end
+				end
+			end
+			if not mark and not own then
+				for _, a in ipairs(after) do
+					if nxt:sub(1, #a) == a then
+						mark = true
+					end
+				end
+			end
+		end
+		out[#out + 1] = text:sub(pos, s - 1)
+		if mark then
+			out[#out + 1] = short .. " "
+			lastEnd = e
+			values[#values + 1] = n
+			used[n] = (used[n] or 0) + 1
+		else
+			lastEnd = nil
+		end
+		out[#out + 1] = text:sub(s, e)
+		pos = e + 1
+	end
+	out[#out + 1] = text:sub(pos)
+	return table.concat(out), values
+end
+
 local function LevelMarks(text, keysInParens)
 	if type(text) ~= "string" then
 		return text
 	end
 	local loc = (ns.GetEffectiveLocaleCode and ns:GetEffectiveLocaleCode()) or "enUS"
 	local short, long = LVL_SHORT[loc] or LVL_SHORT.enUS, LVL_LONG[loc] or LVL_LONG.enUS
+	local budget
+	if LVL_AMBIG[loc] then
+		local en = LevelEnglish(text)
+		if en then
+			budget = {}
+			local _, vals = MarkLevelWords(en, "enUS", "lvl")
+			for _, v in ipairs(vals) do
+				budget[v] = (budget[v] or 0) + 1
+			end
+		end
+	end
+	text = MarkLevelWords(text, loc, short, budget)
 	if long ~= short then
 		text = text:gsub("%(" .. long .. " (%d)", function(d)
 			return "(" .. short .. " " .. d
@@ -1665,22 +1901,7 @@ local function ClassTab(en)
 	return "keys" -- "Levels 1-10: your buttons" and the class's own (Stances, Seals and auras, Your demon ...)
 end
 
---- A role body cut at its bold sub-head lines ("**Simple order:**" ...): 1 = intro, 2 = order, 3 = per 10 levels,
---- 4 = mistakes. Every role in every language has those three (GEMETEN 25 Nov: 84 = 28 roles x 3 in each file).
-local function RoleChunks(body)
-	local chunks, cur = {}, {}
-	for line in ((body or "") .. "\n"):gmatch("([^\n]*)\n") do
-		if line:find("^%*%*[^*]+%*%*%s*$") and #cur > 0 then
-			chunks[#chunks + 1] = table.concat(cur, "\n")
-			cur = {}
-		end
-		cur[#cur + 1] = line
-	end
-	if #cur > 0 then
-		chunks[#chunks + 1] = table.concat(cur, "\n")
-	end
-	return chunks
-end
+-- RoleChunks: defined above LevelMarks since 28 Nov 2026 (the English lookup there uses it).
 
 --[[
 	26 Nov 2026 — "Your race: <race>" in the Start tab (Rob via Sparring: "misschien is dat een goed idee om dat uit te
@@ -2668,12 +2889,22 @@ local function BuildOrderPanel()
 		self:StopMovingOrSizing()
 	end)
 	local t = Style and Style.T and Style.T() or { gold = { 1, 0.82, 0 }, text = { 1, 1, 1 } }
-	f.head = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+	-- 28 Nov 2026 (Rob's screenshot, hunter 7, via Sparring 28-11): with the game's GameFontHighlightSmall the "→" of
+	-- Order now drew as empty squares. The overview's own font (ForeverStyle "text", AlegreyaSans) has it, and also
+	-- "·", "—" and Cyrillic (GEMETEN in the TTF cmap, scratch glyphs.py; a Chinese sign as counter-check: not in it).
+	local function fs(role, size, color, fallbackTemplate)
+		if Style and Style.Text then
+			return Style.Text(f, role, size, color)
+		end
+		local s = f:CreateFontString(nil, "OVERLAY", fallbackTemplate)
+		s:SetTextColor(color[1], color[2], color[3])
+		return s
+	end
+	f.head = fs("head2", 14, t.gold, "GameFontNormal")
 	f.head:SetPoint("TOPLEFT", 10, -8)
 	f.head:SetWidth(OP_W - 40)
 	f.head:SetJustifyH("LEFT")
-	f.head:SetTextColor(t.gold[1], t.gold[2], t.gold[3])
-	f.body = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+	f.body = fs("text", 13, t.text, "GameFontHighlightSmall")
 	f.body:SetPoint("TOPLEFT", f.head, "BOTTOMLEFT", 0, -5)
 	f.body:SetWidth(OP_W - 20)
 	f.body:SetJustifyH("LEFT")
@@ -2687,6 +2918,34 @@ local function BuildOrderPanel()
 		ns.SetForeverOrderPanel(false)
 		print("|cffffcc00Midnight Helper:|r " .. OffHint())
 	end)
+	-- 28 Nov 2026 (Rob: "Ik weet niet hoe ik hem vast moet zetten" → "Ja, goed idee, dat slotje erbij."): a lock next to
+	-- the cross, the same setting as the Keys & macros switch and /mh order lock. Its own button, so it can still be
+	-- clicked while the locked panel lets clicks through (the panel's EnableMouse goes off, the buttons' stays on).
+	-- Textures GEMETEN in Forever's ManifestInterfaceData 1.60.1.71139: Interface\BUTTONS\LockButton-Locked-Up and
+	-- LockButton-Unlocked-Up.
+	local lock = CreateFrame("Button", nil, f)
+	lock:SetSize(18, 18)
+	lock:SetPoint("RIGHT", close, "LEFT", 4, 0)
+	lock:EnableMouse(true)
+	lock:SetScript("OnClick", function()
+		local on = not ns.IsForeverOrderPanelLocked()
+		ns.SetForeverOrderPanelLocked(on)
+		print("|cffffcc00Midnight Helper:|r " .. ns:L(on and "FORDER_LOCKED" or "FORDER_UNLOCKED"))
+	end)
+	lock:SetScript("OnEnter", function(self)
+		if GameTooltip then
+			GameTooltip:SetOwner(self, "ANCHOR_TOP")
+			GameTooltip:SetText(ns:L(ns.IsForeverOrderPanelLocked() and "FORDER_LOCK_TIP_ON" or "FORDER_LOCK_TIP_OFF"),
+				1, 1, 1, 1, true)
+			GameTooltip:Show()
+		end
+	end)
+	lock:SetScript("OnLeave", function()
+		if GameTooltip then
+			GameTooltip:Hide()
+		end
+	end)
+	f.lock = lock
 	if ns.MakeMidnightWindowScalable then
 		ns.MakeMidnightWindowScalable(f, "MidnightHelperForeverOrderPanel") -- Shift+scroll = size; place remembered
 	end
@@ -2722,7 +2981,12 @@ local function OrderPanelUpdate()
 		return
 	end
 	local f = BuildOrderPanel()
-	f:EnableMouse(not ns.IsForeverOrderPanelLocked())
+	local locked = ns.IsForeverOrderPanelLocked()
+	f:EnableMouse(not locked)
+	if f.lock then
+		f.lock:SetNormalTexture(locked and "Interface\\Buttons\\LockButton-Locked-Up"
+			or "Interface\\Buttons\\LockButton-Unlocked-Up")
+	end
 	local lvl = UnitLevel and UnitLevel("player") or 1
 	f.head:SetText(ns:L("FORDER_TITLE_FMT"):format(lvl))
 	f.body:SetText(Format(body))

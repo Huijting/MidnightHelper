@@ -25,21 +25,38 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 28 nov (later) — FOREVER "lvl" bij élk level in Zo speel je, en het slotje op het schermpje (`/reload`)
+
+Offline getest (lvl2_test: alle 8 talen, per deel vergeleken met het Engels; geen dubbel levelwoord, alle "- 10:"-koppen
+gemarkeerd, de toetsen in "op 2 (Battle Stance)" blijven toetsen), NIET apart in het spel.
+- [x] Overal "lvl": "from lvl 18", "at lvl 12", "- lvl 10:", "lvl 20 at the earliest". ✅ Rob in-game, 28 nov: *"Ik zag
+      ook overigens al dat ik overal die LVL voorbij zag komen."* (welke class/sectie niet genoemd)
+- [ ] Je Druid 18 (Bear: tank): "Faerie Fire (**Shift-F**, from lvl 18)", "Feral Charge (**E**, from lvl 20)", en in
+      "Per 10 levels" de koppen "- lvl 10:", "- lvl 20:". Toetsen en seconden zonder "lvl" ("Cooldown 15 seconds").
+- [ ] Het slotje naast het kruisje op het schermpje: muis erop = uitleg; klik = vast (dicht slotje, klikken gaan door het
+      schermpje heen, het slotje en het kruisje blijven klikbaar); nog eens klikken = los (open slotje, weer slepen).
+
 ## 28 nov — FOREVER het volgorde-schermpje (`/reload` is genoeg)
 
-Offline getest (live_test: hunter 6, warrior 2, hunter 12 met de schakelaar aan; 1080 schermpjes zonder fout), NIET in
-het spel. Het schermpje staat standaard links op je scherm, iets boven het midden.
-- [ ] Je hunter op level 6-7: links een klein schermpje "What to press (level 6)". Daarin: "Order now: Hunter's Mark
+Offline getest (live_test: hunter 6, warrior 2, hunter 12 met de schakelaar aan; 1080 schermpjes zonder fout). Het
+schermpje staat standaard links op je scherm, iets boven het midden.
+- [x] Je hunter op level 6-7: links een klein schermpje "What to press (level 6)". Daarin: "Order now: Hunter's Mark
       (**1**) → Serpent Sting (**2**) → Arcane Shot (**3**)", de Auto Shot-regel, de Raptor Strike-regel en één
-      "Next:"-regel. Géén "Now (level 6)"-regel en geen intro (die staan alleen in Zo speel je).
+      "Next:"-regel. Géén "Now (level 6)"-regel en geen intro (die staan alleen in Zo speel je). ✅ Rob in-game, 28 nov
+      (hunter 7, screenshot via Sparring).
+- [x] De pijltjes "→" in "Order now" (eerst lege vierkantjes: het lettertype had ze niet; nu het lettertype van het
+      overzicht). ✅ Rob in-game, 28 nov.
 - [ ] Een warrior op level 2-3: "Order now: Battle Stance (**Ctrl-1**) → Battle Shout (…) → Heroic Strike (**1**)",
       en zolang je iets nog kunt leren de "Learn now"-regel (met geldzin bij te weinig koper).
-- [ ] Slepen: pak het schermpje en zet het ergens anders. `/reload`: het staat weer op dezelfde plek.
-- [ ] Shift+scroll boven het schermpje: het wordt groter of kleiner.
-- [ ] In gevecht: het blijft staan, geen foutmelding.
-- [ ] Keys & macros → schakelaar "Lock the order panel" aan: je kunt het niet meer slepen. Weer uit: wel.
+- [x] Slepen: pak het schermpje en zet het ergens anders. `/reload`: het staat weer op dezelfde plek. ✅ Rob in-game, 28 nov.
+- [x] Shift+scroll boven het schermpje: het wordt groter of kleiner. ✅ Rob in-game, 28 nov.
+- [x] In gevecht: het blijft staan, geen foutmelding. ✅ Rob in-game, 28 nov: *"in een gevecht blijft hij keurig staan."*
+- [x] Vastzetten: je kunt het niet meer slepen, klikken gaan erdoorheen. ✅ Rob in-game, 28 nov, met `/mh order lock`
+      (niet via de schakelaar): *"Ik kan inderdaad daarna ook keurig dingen selecteren en dwars doorheen."*
 - [ ] Keys & macros → schakelaar "Order panel on your screen" uit: het schermpje is weg (ook na `/reload`). Weer aan: terug.
-- [ ] Het kruisje op het schermpje: weg, en in de chat staat hoe je het terugzet.
+      (Rob gebruikte het kruisje, niet de schakelaar.)
+- [x] Het kruisje op het schermpje: weg, en in de chat staat hoe je het terugzet. ✅ Rob in-game, 28 nov (en `/mh order`
+      zet het terug).
 - [ ] Een character van level 10 of hoger: standaard géén schermpje. Zet je het aan, dan toont het de volgorde van je
       richting, met alleen spells die je kent.
 - [ ] `/mh order why` zegt in één regel waarom het schermpje er wel of niet is.

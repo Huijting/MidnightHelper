@@ -1,5 +1,28 @@
 # Midnight Helper — waar we staan
 
+## ▶▶ 28 nov (Bouwchat 28-11): "lvl" bij élk level, het slotje, het lettertype van het schermpje (`/reload`)
+
+(1) Rob via Sparring (Druid 18 Bear, screenshot), letterlijk: *"ik zie dat er, ook als je wat hoger komt, dat hier geen
+LVL staat bij de dingen die we eerder afgesproken hebben"* → *"Yep."* ForeverHowToPlay.lua MarkLevelWords (in
+LevelMarks, dus overal waar Zo speel je tekst toont): het korte woord vóór elk level dat de zin met woorden noemt,
+per taal: LVL_BEFORE (en at/from/until/before/after/about/around; nl vanaf/vroegst/voor/vóór/na/tot/van/ongeveer/rond;
+de mit/ab/frühestens/vor/nach/bis/von/etwa/ungefähr; fr au/dès/avant/après/du/jusqu'à/environ/vers; es el/del; pt
+do/mínimo; ru с/С/до/До/примерно/около), LVL_AFTER (en "N at the earliest"), LVL_CHAIN ("at 44 and 52", "from 10 to 20",
+"25 or 30"), koppen "- 10:" en ". 44:" → "- lvl 10:" (gekozen: zo leest de kop als "vanaf level 10"). Alleen 1-60, hele
+getallen (niet F1, 1.5, 4-5, 2/2), geen eenheid erna (LVL_UNIT: seconden, minuten, uren, %, yards, punten, Energy …),
+niet als het levelwoord er al staat. nl "op", pt "no", ru "на" zijn óók het woord voor een toets ("Overpower op 2"):
+LVL_AMBIG — 10+ is altijd een level, 1-9 alleen zo vaak als het Engels van datzelfde deel die waarde markeert
+(LevelEnglish: vertaalde tekst → Engelse tekst, via liveSrc in LiveKeys; RoleChunks staat daarom nu boven LevelMarks).
+Test scratch lvl2_test: per deel en taal vergeleken met het Engels (en 1004 markeringen; nl 1016, de 1001, fr 1004, es
+1011, pt 998, ru 1052; de rest-verschillen zijn tekstverschillen: de vertaling zegt zelf "level 2", ru "Уровень" =
+rang en "14-го уровня"), 0 dubbele levelwoorden, 0 kop zonder lvl, foute "op lvl 2 (Battle Stance)" weg. ✅ Rob zag
+"lvl" overal in het spel (28 nov).
+(2) Rob: de "→" in het schermpje waren vierkantjes → het schermpje gebruikt nu ForeverStyle-lettertypes (AlegreyaSans:
+→ · — en Cyrillisch GEMETEN in de TTF, scratch glyphs.py). ✅ Rob in-game.
+(3) Rob: *"Ja, goed idee, dat slotje erbij."* Slotje naast het kruisje (eigen knop, blijft klikbaar als het paneel
+vastzit), tooltip, zelfde instelling als FORDER_LOCK_SW en /mh order lock. Textures GEMETEN in Forever
+ManifestInterfaceData 1.60.1.71139: LockButton-Locked-Up / -Unlocked-Up. 2 sleutels in 7 talen. Niet in het spel getest.
+
 ## ▶▶ 28 nov (Bouwchat 28-11): het volgorde-schermpje (`/reload`)
 
 Rob via Sparring 28-11, letterlijk: *"Kan er een klein schermpje komen wat links in de hoek komt of zo, wat we zelf

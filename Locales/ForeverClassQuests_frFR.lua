@@ -332,6 +332,8 @@ for k, v in pairs({
 	FORDER_OFF_HINT_FMT = "Fenêtre d'ordre désactivée. Pour la remettre : onglet %s -> %s, ou /mh order.",
 	FORDER_LOCKED = "Fenêtre d'ordre verrouillée : elle reste où elle est. /mh order unlock pour la déplacer de nouveau.",
 	FORDER_UNLOCKED = "Fenêtre d'ordre déverrouillée : tu peux de nouveau la déplacer.",
+	FORDER_LOCK_TIP_OFF = "Clique pour verrouiller la fenêtre : elle reste où elle est, et les clics passent à travers.",
+	FORDER_LOCK_TIP_ON = "Verrouillée. Clique pour la déverrouiller et pouvoir de nouveau la déplacer.",
 	FORDER_AUTO = "Fenêtre d'ordre de nouveau automatique : active tant que tu es sous le niveau 10 (ou sous le niveau où ton rôle commence).",
 	CMDLIST_ORDER = "La petite fenêtre d'ordre : quelle touche, dans quel ordre (activée ou non).",
 	FHOWTO_EARLY_LEARN_HEAD = "À apprendre maintenant chez ton maître :",
