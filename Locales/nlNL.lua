@@ -6154,6 +6154,7 @@ ns._mhLocales.nlNL = {
 	FHOWTO_EARLY_LEARN_HEAD = "Leer nu bij je trainer:",
 	FHOWTO_EARLY_MONEY_FMT = "Daarvoor heb je nog %s nodig: versla een paar vijanden en loot ze (en verkoop grijze spullen bij een verkoper).",
 	FHOWTO_EARLY_AUTO_FMT = "%s gaat vanzelf aan als je %s indrukt. Gestopt? %s.",
+	FHOWTO_EARLY_KEEP_FMT = "Laat aan staan (één keer aanzetten, niet elk gevecht): %s.",
 	FHOWTO_EARLY_MELEE_FMT = "Vijand naast je? %s (%s), met een melee weapon in je hand.",
 	FHOWTO_EARLY_NEAR_FMT = "Vijand dichtbij? %s (%s), en stap dan achteruit.",
 	FHOWTO_EARLY_HEAL_FMT = "Weinig health? %s.",

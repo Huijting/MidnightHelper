@@ -25,6 +25,17 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 28 nov (avond, laat) — FOREVER "Keep on"-regel boven Order now (`/reload`)
+
+Offline getest (keep_test: hunter 10/30, warrior 6, shaman 8, paladin, priest; 1440 schermpjes zonder fout; live_test ALL
+PASSED), NIET in het spel.
+- [ ] Je Hunter 10 (schermpje of How you play, "Until level"-blok): bovenaan "Keep on (switch on once, not every fight):
+      Aspect of the Hawk (**Shift-R**)." en daaronder "Order now: Hunter's Mark (1) → Serpent Sting (2) → Arcane Shot (3)"
+      — Aspect of the Hawk staat NIET meer vooraan in de rij.
+- [ ] Een Warrior (Arms) onder 10: "Keep on: Battle Stance (…), Battle Shout (…)." en de rij begint met Charge.
+- [ ] Een Shaman met Lightning Shield: die staat in "Keep on", niet in de rij.
+- [ ] Een Paladin: de Seal staat WEL nog vooraan in de rij (een stap vóór Judgement).
+
 ## 28 nov (avond, laat) — FOREVER pagina "What is what" (`/reload`)
 
 Offline: syntax en lint goed, teksten in 8 talen geladen (scratch wiw_probe_forever), NIET in het spel. Een `/reload` is

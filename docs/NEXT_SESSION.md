@@ -1,5 +1,19 @@
 # Midnight Helper — waar we staan
 
+## ▶▶ 28 nov avond (Bouwchat 28-11 (2)): "Keep on"-regel boven Order now (`/reload`; geen tag)
+
+Rob via Sparring (Hunter 10, screenshot), letterlijk: *"Aspect of the hawk is niet wat je elke keer moet gebruiken eerst.
+Maar dat is gewoon een buff die je aan moet hebben staan. ... Kijk ook of dat bij anderen het geval is."*
+- `ForeverHowToPlay.lua` KEEP_ON (Engelse namen) + EarlyBlock: zo'n spell gaat uit de Order now-rij naar één regel
+  FHOWTO_EARLY_KEEP_FMT erboven ("Keep on (switch on once, not every fight): …"); geldt voor het levende blok én het
+  schermpje (beide EarlyBlock). Nagelopen in alle Simple order-teksten (GEMETEN): verplaatst = Hunter Aspect of the Hawk +
+  Trueshot Aura, Warrior Battle/Defensive Stance + Battle Shout, Shaman Lightning/Water Shield (+ een vangnet-lijst
+  buffs die nu in geen tekst staan). BLIJFT in de rij (gevechtsstap): Paladin Seal, Stealth/Prowl, Slice and Dice,
+  Searing Totem, Power Word: Shield. Geen aura-meting: de regel staat er altijd (niet gokken).
+- De teksten zelf ("Before you start: Aspect of the Hawk on") onveranderd. FHOWTO_EARLY_KEEP_FMT in 7 packs (esMX via es).
+- keep_test (scratch) ALL PASSED; live_test ALL PASSED. NIET in het spel.
+- Gezien, niet aangeraakt: in de rol-volgorde Hunter BM 12 staat Mend Pet in de rij, MM 30 ook Concussive Shot.
+
 ## ▶▶ 28 nov avond (Bouwchat 28-11 (2)): reputatie-uitleg kratten voorzichtiger (`/reload`; geen tag)
 
 Rob via Sparring, letterlijk *"ja"* op: "Zeg ja op 2 als de bouwchat die zin voorzichtiger mag maken. Punt 1 hoef je pas

@@ -8276,6 +8276,8 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_LEARN_HEAD = "Learn now at your trainer:",
 	FHOWTO_EARLY_MONEY_FMT = "You still need %s for that: kill a few enemies and loot them (and sell grey items to a vendor).",
 	FHOWTO_EARLY_AUTO_FMT = "%s starts by itself when you press %s. Stopped? %s.",
+	-- 28 Nov 2026 (Rob: Aspect of the Hawk "is gewoon een buff die je aan moet hebben staan"): above Order now.
+	FHOWTO_EARLY_KEEP_FMT = "Keep on (switch on once, not every fight): %s.",
 	FHOWTO_EARLY_MELEE_FMT = "Enemy next to you? %s (%s), with a melee weapon in your hand.",
 	FHOWTO_EARLY_NEAR_FMT = "Enemy close to you? %s (%s), then step away.",
 	FHOWTO_EARLY_HEAL_FMT = "Low on health? %s.",

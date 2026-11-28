@@ -2065,6 +2065,23 @@ local ORDER_EXTRA = {
 	WARLOCK = { heal = { "Drain Life" }, wand = "Shoot", situ = { { "Life Tap", "FHOWTO_EARLY_LIFETAP_FMT" } } },
 }
 
+-- 28 Nov 2026 (Rob via Sparring, Hunter 10: "Aspect of the hawk is niet wat je elke keer moet gebruiken eerst. Maar dat
+-- is gewoon een buff die je aan moet hebben staan ... Kijk ook of dat bij anderen het geval is."): things you switch on
+-- and leave on (aspects, stances, shouts, self-buffs) leave the Order now row and get one "Keep on:" line above it.
+-- English names; only those a Simple order names AND a block key casts now ever show. Measured in the order texts that
+-- day: Hunter Aspect of the Hawk + Trueshot Aura, Warrior Battle/Defensive Stance + Battle Shout, Shaman Lightning/Water
+-- Shield. The rest is here so a later text cannot put a buff back in the row. NOT on this list, because they are a
+-- step of the fight: the Paladin's Seal (before Judgement), Stealth/Prowl (the opener), Slice and Dice, Searing Totem,
+-- Power Word: Shield. Always shown (no aura reading: a line that hides on a misread buff is worse than one too many).
+local KEEP_ON = {}
+for _, n in ipairs({ "Aspect of the Hawk", "Aspect of the Monkey", "Trueshot Aura", "Battle Stance", "Defensive Stance",
+	"Berserker Stance", "Battle Shout", "Lightning Shield", "Water Shield", "Rockbiter Weapon", "Flametongue Weapon",
+	"Frostbrand Weapon", "Windfury Weapon", "Mark of the Wild", "Thorns", "Arcane Intellect", "Frost Armor", "Ice Armor",
+	"Mage Armor", "Power Word: Fortitude", "Inner Fire", "Demon Skin", "Demon Armor", "Devotion Aura",
+	"Retribution Aura", "Blessing of Might", "Blessing of Wisdom" }) do
+	KEEP_ON[n] = true
+end
+
 -- 28 Nov 2026 (Fable check B3): a word in a Simple order that is no spell name but stands for the spell a block key casts
 -- now: the Paladin's "Seal (3)" = the "Seal of ..." on the block (English name pattern).
 local ORDER_ALIAS = { PALADIN = { Seal = "^Seal of " } }
@@ -2330,7 +2347,7 @@ local function EarlyBlock(token, opt)
 		for _, s in ipairs(extra.situ or {}) do
 			skip[s[1]] = true
 		end
-		local seq = {}
+		local seq, keep = {}, {}
 		for _, sec in ipairs((opt and opt.secs) or en) do
 			if OrderPart(sec[1], sec[2]) then
 				-- the spells where the text names them, plus a word that stands for "whichever one the block casts"
@@ -2361,10 +2378,17 @@ local function EarlyBlock(token, opt)
 					local k = now.byEn[s.en]
 					if k and not skip[s.en] and not seen[k.code] then
 						seen[k.code] = true
-						seq[#seq + 1] = k.name .. " (**" .. k.label .. "**)"
+						if KEEP_ON[s.en] then
+							keep[#keep + 1] = k.name .. " (**" .. k.label .. "**)"
+						else
+							seq[#seq + 1] = k.name .. " (**" .. k.label .. "**)"
+						end
 					end
 				end
 			end
+		end
+		if #keep > 0 then
+			parts[#parts + 1] = ns:L("FHOWTO_EARLY_KEEP_FMT"):format(table.concat(keep, ", "))
 		end
 		if #seq > 0 then
 			parts[#parts + 1] = "**" .. ns:L("FHOWTO_EARLY_ORDER") .. "** " .. table.concat(seq, " → ")

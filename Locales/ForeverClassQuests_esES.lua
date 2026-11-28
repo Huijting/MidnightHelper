@@ -360,6 +360,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_LEARN_HEAD = "Aprende ahora con tu instructor:",
 	FHOWTO_EARLY_MONEY_FMT = "Para eso aún te faltan %s: derrota a unos enemigos y despójalos (y vende los objetos grises a un vendedor).",
 	FHOWTO_EARLY_AUTO_FMT = "%s empieza solo cuando pulsas %s. ¿Se ha parado? %s.",
+	FHOWTO_EARLY_KEEP_FMT = "Mantén activo (una vez, no en cada combate): %s.",
 	FHOWTO_EARLY_MELEE_FMT = "¿El enemigo está a tu lado? %s (%s), con un arma cuerpo a cuerpo en la mano.",
 	FHOWTO_EARLY_NEAR_FMT = "¿El enemigo está cerca? %s (%s), y luego retrocede.",
 	FHOWTO_EARLY_HEAL_FMT = "¿Poca salud? %s.",
