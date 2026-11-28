@@ -30,7 +30,522 @@ Split again on this run: 844 lines moved here from the live file (it had 1754).
 
 Split again on this run: 395 lines moved here from the live file (it had 1589).
 
+Split again on this run: 513 lines moved here from the live file (it had 1478).
+
 ---
+
+## ▶▶ 25 nov (Bouwchat 25-11): Warlock-stats = keuze (a) — GEBOUWD, wacht op test (`/reload`)
+
+Sparring (a): *"Voor alle drie de richtingen hetzelfde: spell damage eerst, dan Intellect en Spirit even belangrijk.
+Stamina noemen we niet meer als hoofd-stat."* Rob: *"Ik volg jouw advies."* → open punt Warlock-Stamina GESLOTEN.
+- ForeverMainStats WARLOCK klasse-rij + BY_TREE [1]/[2]/[3] = {INTELLECT, SPIRIT}, `equal`, lead "spell", spellW 1,
+  stamTie true. Bronnen in de comment: dev notes 3 nov (demon 2 HP per Stamina, was 7,5), Life Tap 1454 schaalt met Spirit
+  (DB2 + Blizzard 24 sep/7 okt), alle gidsen spell power eerst (BRON, niet door mij nagemeten).
+- Tooltip-rekensom (AFGELEID uit Score()): was klasse-rij Int 1 + Stamina 0,5, Demo/Destro Int 1 + Stamina 1, Affliction
+  Spi 1 + Int 1. Nu overal Int 1 + Spi 1 + spell damage ×1; Stamina telt alleen bij gelijke score. Gevolg: een
+  Stamina-item zonder Int/Spi/spell damage heet niet meer "better"; een Spirit-item kan dat nu wel.
+- FWADV_WLK_7 (8 talen): "Stamina … more health, but it only decides between two equal items: spell damage, Intellect and
+  Spirit come first." wadv_test 107/107, gearench_test 25/25.
+
+## ▶▶ 25 nov (Bouwchat 25-11): "How you play" in tabbladen — ✅ GETEST door Rob (5d0f24e)
+
+✅ Rob via Sparring (Druid 12 Feral, 2 screenshots): tabs + kopjes te zien, laatste tab blijft na `/reload`, `/mh howtotabs
+mine` = "DRUID: OK, role lines 72/72, total 127 lines, 0 double … nothing missing". *"Wat minder druk voor mijn gevoel."*
+Niet apart genoemd: alle tabs langs, kopje klikken, Your direction/All roles, Shift+scroll, andere ingangen.
+🔴 BESLIST: NIET inkorten (Rob: *"dan gaan we misschien weer heel veel informatie missen"*) — het open punt "blokken 10-13
+regels" hieronder is daarmee dicht.
+
+Rob via Sparring: *"zo'n lange lap tekst … Met tabbladen van mijn part"* → *"Ja, je mag het zo sturen."*
+- ForeverHowToPlay.lua: `ns.ForeverHowToSections` geeft elk blok een `tab` (start/keys/gear/group/levels, volgorde
+  `ns.FOREVER_HOWTO_TABS`) en sorteert erop. Klasse-blokken op hun ENGELSE titel (ClassTab); COMMON via COMMON_TAB.
+  Rol-teksten geknipt op hun 3 vette subkopjes (RoleChunks; GEMETEN 84 = 28 rollen × 3 in alle 8 bestanden): intro +
+  volgorde + fouten → Start, per 10 levels → Levels. Andere vorm = heel laten + `uncut` gemeld. Nieuwe kinds: `plan`
+  (Group), `weapon` en `stats` (Weapon & stats; stats = `ns.ForeverStatLines` uit ForeverDoNow). Dir-blok → Weapon & stats.
+- `ns.ShowPlayCardWindow`/`Toggle` openen nu de overzichtspagina "play" (oude losse venster = reserve zonder overzicht).
+- ForeverOverview.lua FillPlayPage: links eerst de tabs (gekozen = goud + balk `row.sel`), dan 8 px lager de kopjes van
+  dat tabblad (ingesprongen, klik = springen). `f.playTab` + `ns.db.foreverPlayTab` onthouden.
+- `/mh howtotabs [mine]` (Core.lua) → `ns.ForeverHowToTabsReport`: per klas per tab de blokken + regels, "role lines
+  X/Y" (moet gelijk), dubbele lange regels (rol-tegen-rol telt niet). Let op: weapon/stats/dir zijn van JOUW character,
+  ook in de regels van andere klassen.
+- tabs_test (scratch) 153/153: 9 klassen × 8 talen, rolregels vóór = na, elk blok een tab, gesorteerd.
+- Open: blokken "Levels 1-10" zijn 10-13 regels (spec zei ±5): inkorten = herschrijven = vraag aan Rob. (Beslist: niet
+  inkorten, zie boven.)
+
+## ▶▶ 25 nov (Bouwchat 25-11): spell-rekensom AF met Robs 4 dumps — healing, scholen, mp5 (`/reload`)
+
+GEMETEN door Rob (GetItemStats, 2e run; 1e run nil = item nog niet geladen): 7049 SPELL_HEALING_DONE 15 + SPELL_DAMAGE_DONE 5;
+19395 SPELL_HEALING_DONE 66 + MANA_REGENERATION 9; 2231 FIRE_DAMAGE_DONE 23; 2311 SPELL_POWER 2 (type 45 op leer = echt).
+Scholen-keys GEMETEN in GlobalStrings (HOLY/FIRE/NATURE/FROST/SHADOW/ARCANE/PHYSICAL_DAMAGE_DONE_SHORT).
+ForeverQuestHint: SpellValue = healers SPELL + HEAL + 0,5·MP5, damage-rollen SPELL + SDMG + de scholen van de spec;
+SpellUnweighable = onbekende key, een school die de spec niet cast, of een school-regel voor een healer → geen oordeel.
+Explain noemt het clientwoord ("Spell Healing" / "Spell Damage"). ForeverMainStats `schools` (AFGELEID): Mage Arcane/Fire/
+Frost per boom (zonder richting geen lijst = zwijgen), Warlock Shadow (+Fire Destruction), Priest Shadow+Holy / Shadow,
+Elemental Nature+Fire, Balance Nature+Arcane, Paladin Holy. gearench_test 25/25. Volgende: "How you play" in tabbladen.
+
+## ▶▶ 25 nov (Bouwchat 25-11): spell damage telt mee in de gear-vergelijking — GEBOUWD, wacht op test (`/reload`)
+
+GEMETEN door Rob: `/dump C_Item.GetItemStats("item:9513")` (Ley Staff) = INTELLECT 1, SPELL_POWER 2, DPS 5.34, SPIRIT 1;
+de kale GetItemStats is nil in Forever. GEMETEN in DB2: 9513 heeft in ItemSparse alleen Spirit/Intellect (de client maakt de
+spell power: caster-wapen). Stattypes in ItemSparse: 45 spell power (1078 items, ook op leer: 2311), 41 healing, 42 spell
+damage, 85/87/88… school.
+- ForeverQuestHint.lua: Stats() → `out.SPELL`; andere SPELL/HEAL-keys → `out.spellUnknown` (lijst); Score telt
+  `SPELL × curSpellW` (MainFor zet curSpellW uit def.spellW); IsBetter = false als een van beide items `spellUnknown` heeft
+  (liever zwijgen); Explain noemt "+/-N spell damage"; `/mh questhint check` en `/mh geartip` tonen de som. Sum() geeft
+  spellUnknown door.
+- ForeverMainStats.lua `spellW`: 1 voor Mage/Priest/Warlock (klasse + bomen), Holy Paladin, Resto/Elemental Shaman,
+  Balance/Resto Druid; 0,5 voor Paladin-klasse-rij, Ret, Prot. AFGELEID (voorzichtig).
+- 🔵 Nog te meten (Rob, /dump): 7049 Truefaith Gloves (41+42), 19395 Rejuvenating Gem (41), 2231 Inferno Robe (85), 2311
+  White Leather Jerkin (45 op leer). Tot dan: healing-only/school = geen oordeel.
+gearench_test 20/20.
+
+✅ 25 nov: restjes clientnaam (Sparring: valt onder "clientnaam wint altijd"). GEMETEN: frFR ItemSubClass 2.3 DisplayName
+"Arme à feu" (VerboseName "Fusils") → fr WAR_8, ROG_7, HUN_1, PAL_5 "arme(s) à feu" (FDIRB_W_RANGED had het al; PLAYCARD_255
+"coups de fusil" = schoten, retail, gelaten); ptBR item 2862 "Pedra de Afiar Rústica" → FPROFG_DOES_BLACKSMITHING "pedras de
+afiar"; esMX ItemSubClass 2.4 "Maza" = esES → geen overlay nodig.
+🔵 Gemeten voor Sparring (niets veranderd): Prot Paladin `BY_TREE.PALADIN[2]` = {Stamina} → de tooltip-rekensom weegt alleen
+Stamina. `Stats()` (ForeverQuestHint.lua:182) leest alleen STAT_KEY (5 hoofdstats) + armor + DPS; "SPELL_POWER" komt in dat
+bestand niet voor. Gevolg: een item met MINDER Stamina en veel spell damage krijgt geen regel (MH zegt nooit "worse", hij
+zwijgt); een item met iets MEER Stamina krijgt "better", ook als wat je draagt veel spell damage heeft → mogelijk verkeerd
+upgrade-advies. Dat gold vóór vandaag ook al (Intellect telde, spell damage nooit). Of GetItemStats op Forever spell power
+teruggeeft: NIET gemeten.
+
+## ▶▶ 25 nov (Bouwchat 25-11): "Which weapon?" — Fable-controle VERWERKT (alle 9), wacht op test (`/reload`)
+
+Rob via Sparring: *"Maak ze maar een voor een compleet af daarna de controle"* — dit is die controle.
+CODE (ForeverWeapons.lua): token `<GF:NAME|n|en>` (clientstring met voorbeeldgetal via gsub, dus %1$d werkt ook) en
+`<W:c.s|en>` (item-subklasse); ru-override FWADV_DPS_WORD (ruRU ITEM_MOD_DAMAGE_PER_SECOND_SHORT = "к урону в секунду",
+GEMETEN); Wands (5009) in "already use" voor casters; regels met `maxLvl` (First wand tot 20); titel via UnitClass (eerste
+waarde) voor alle 9; items 247789/11287/263412/274947/20750/5175-5178 bij het laden opgevraagd; Druid Dire Bear (9634) vanaf
+40, beer-armorregel pas vanaf 10; DirNoneText: Feral krijgt FWEAP_DIR_FORM_FMT. Comments: datums (Paladin 15 okt, Mage &
+Shaman 7 okt), Shaman Dual Wield rij 2455 bestaat wel (overblijfsel), talentlevels "at the earliest".
+STATS: Druid-klasse-rij {Strength, Agility} equal (was Agi 1 / Str 0,5 in de tooltip-rekensom; nu allebei 1); TANK.WARRIOR
+en TANK.DRUID zonder DPS-lead (A7: tanks = Stamina eerst, overal); Paladin tank (TANK + BY_TREE[2]) = {Stamina} + `spell`
+("Stamina, then spell damage"; Blizzard hotfix-thread 2403040 post 12, 17 nov) — Intellect weg, open punt "Prot Intellect"
+OPGELOST, en de tooltip-rekensom voor Prot weegt nu alleen Stamina; Survival lead "survival" (ranged <30, melee ≥30).
+TEKST (enUS): CAST_1/_2/_4, MAG_7 (Scroll of Imbue Lesser Flame 274947), WLK_7 (Wizard Oil 20750 als token), PAL_3/_4/_6/_7,
+WAR_5, ROG_4/_5/_8, HUN_6/_8/_9, SHA_2/_8 (Totem-items 5175-5178), FWEAP_DIR_NONE/FORM_FMT, FDONOW_STAT_SPELLDMG; vertalingen
+door mh-writer (zie de commit). wadv_test 104/104. Nog open voor Rob: Warlock-Stamina.
+
+## ▶▶ 25 nov (Bouwchat 25-11): de ochtendwachters bewaken het wapenadvies (register + vaste stap)
+
+Rob via Sparring: *"Zorg er ook voor dat in onze controlerondes elke dag gecontroleerd wordt of er wijzigingen zijn die hier
+invloed op hebben."* + *"En dat bedoel ik natuurlijk bij patch notes en dat soort dingen allemaal."* (ook zijn ja voor
+WATCHER_FOREVER.md).
+- Nieuw: `docs/forever/WAPENADVIES_FEITEN.md` — per bewering bron, meetpunt, plek in de code (key/bestand) en status
+  (GEMETEN/BRON/GIDS/🟠 BETWIST of NIET GEMETEN), per class, plus de trefwoorden.
+- `docs/WATCHER_FOREVER.md` sectie "Weapon advice — every run": content- en datawachter lezen alle Blizzard-bronnen (patch
+  notes, hotfixes, dev/beta notes, deep dives, blue posts/known issues); de API-wachter legt bij een nieuwe `wowf`-build de
+  GEMETEN DB2-rijen naast de vorige; uitvoer = één regel `⚔️ Wapenadvies:` per treffer, niets zelf aanpassen.
+- GEMETEN (get_trigger, alleen gelezen): de content- en datawachter eindigen met "read docs/WATCHER_FOREVER.md and do the
+  section 'For all four' plus the section for YOUR file"; alle vier schrijven dagelijks een **Forever:**-regel (API_WATCH
+  25 nov meldde build 71091). Ze lezen het bestand dus al; geen prompt-wijziging nodig. ⚠️ De nieuwe sectie heet niet "For
+  all four" maar staat ernaast en noemt elke wachter bij naam — AFGELEID dat ze hem lezen (ze lezen het hele bestand); de
+  eerste run (26 nov) laat het zien: zoek `⚔️ Wapenadvies:`.
+- REGIE.md tabel 2 bijgewerkt.
+
+## ▶▶ 25 nov (Bouwchat 25-11): "Which weapon?" — Warlock GEBOUWD: alle 9 classes klaar. Volgende: Fable-controle (Sparring) + wapenadvies-wacht
+
+FWADV_WLK_5/_7 (8 talen). GEMETEN: Create Firestone 6366 (lvl 28), Create Spellstone 2362 (lvl 36), Life Tap 1454.
+Stats: WARLOCK lead "spell" (basis + 3 bomen); Affliction {SPIRIT, INTELLECT} nu `equal` (guides verschillen; ook de
+tooltip-rekensom). Life Tap-comment bijgewerkt. ForeverDirection WARLOCK = FDIRB_W_CASTER.
+✅ GESLOTEN 25 nov (zie bovenaan): Warlock-Stamina = keuze (a), Rob: *"Ik volg jouw advies."* (was: klasse-rij {Intellect,
+Stamina}, Demonology/Destruction {Intellect, Stamina} equal). wadv_test 92/92, tokcheck 68 sleutels 0 fouten.
+
+## ▶▶ 25 nov (Bouwchat 25-11): "Which weapon?" — Priest GEBOUWD, wacht op test. Volgende: Warlock, dan de wapenadvies-wacht
+
+FWADV_PRI_5/_7 (8 talen) + de gedeelde CAST-regels. Stats: PRIEST lead "spell" (basis + Shadow), Holy "heal",
+Discipline "heal" (keuze bouwchat: de rij is al een healrol). ForeverDirection PRIEST = FDIRB_W_CASTER. wadv_test 87/87,
+tokcheck 66 sleutels 0 fouten.
+
+## ▶▶ 25 nov (Bouwchat 25-11): "Which weapon?" — Mage GEBOUWD (+ gedeelde caster-regels), wacht op test. Volgende: Priest, Warlock
+
+Gedeeld FWADV_CAST_1..4 en _6, Mage FWADV_MAG_5/_7 (8 talen). GEMETEN (DB2 71091): Shoot 5019, Wand Specialization 6057,
+Wands 5009; items Novice's Practice Wand 247789 (lvl 1), Lesser Magic Wand 11287 (lvl 5); GlobalStrings INVTYPE_HOLDABLE
+"Held In Off-hand", ITEM_SPELL_TRIGGER_ONEQUIP "Equip:". De rest van de item-regel ("Increases damage and healing done by
+magical spells") is in de/fr/es/pt/it/ru door mij vertaald, NIET de exacte clienttekst (AFGELEID) — Fable-ronde. Bronnen in
+de code (Blizzard dev notes 24 sep/16 okt, DB2; Icy Veins Frost wijkt af en is niet gevolgd). Stats: MAGE lead "spell"
+(basis + 3 bomen). ForeverDirection MAGE = FDIRB_W_CASTER (game, geen fit); FWEAP_DIR_NONE_FMT nieuwe tekst ("the weapon
+kind matters little here; look at what is on it"). wadv_test 79/79, tokcheck 64 sleutels 0 fouten.
+
+## ▶▶ 25 nov (Bouwchat 25-11): Druid "Which weapon?" — caster-staf-regel GEREPAREERD (`/reload`)
+
+🔴 FWADV_STAFF_FMT zei "a caster staff hits about as hard in a form" — FOUT (ook in de opdracht van toen). De DB2-tabellen
+ItemDamage*Caster zijn gelijk aan de gewone, maar echte caster-items (ItemSparse Flags_4 0x100) tonen ~74% DPS (staven) en
+~66% (daggers): Sparring mat 120 staven + 31 daggers op Wowhead Forever (Ley Staff 5.34 vs 7.14 ilvl 10, Icicle Rod 12.5 vs
+16.9, Staff of the Deeproar 33.48 vs 45.0); Blizzard hotfix 17 nov (Kaivax, thread 2403040). Nieuwe tekst in 8 talen; de
+"(GEMETEN)"-comment in ForeverWeapons.lua gecorrigeerd. Les: een DB2-tabel is geen bewijs van wat het item toont.
+Tooltip-check (alleen gelezen, niets veranderd): ForeverQuestHint `Stats()` leest alleen de 5 hoofdstats, armor en DPS
+(GetItemStats + tooltipregels "%s Armor" / DPS) — spell damage/healing van een wapen telt NIET mee in "beter dan wat je
+draagt" (AFGELEID uit de code; GetItemStats op Forever voor zo'n item niet gemeten). Tool-bug (Sparring): `run gamedata
+item` laat tooltipregels weg (Whiteout Staff 19101: "+25 Intellect", "Equip: … spell damage"); de ruwe JSON heeft ze.
+
+## ▶▶ 25 nov (Bouwchat 25-11): "Which weapon?" — Rogue GEBOUWD, wacht op test (`/reload`). Volgende: Mage, Priest, Warlock
+
+FWADV_ROG_1..8 (8 talen), CLASS_LINES.ROGUE. GEMETEN (DB2 SpellName 71091): Backstab 53, Ambush 8676, Shank 1329283
+(spelersversie; 15248/15617 zijn NPC-id's, AFGELEID), Stealth 1784, Mutilate 399956 (zelfde id als ForeverDirection),
+Hemorrhage 16511, Ghostly Strike 14278, Hack and Slash 13960, Poisons 2842, Throw 2764. "Mutilate from 40" en "Shank from
+24" uit het onderzoek (Beta Dev Notes 3 nov), niet uit de Talent-tabel. Stats: ROGUE lead "mhdps" ("main-hand weapon damage
+per second first"), Agi/Str ongewijzigd. Bijvangst: How you play Subtlety-rol, Hemorrhage "… but with a dagger it hits
+harder" in en + 8 vertaalbestanden (nl de fr es esMX pt ru; it heeft geen eigen bestand). wadv_test 72/72, tokcheck 57
+sleutels 0 fouten.
+
+## ▶▶ 25 nov (Bouwchat 25-11): "Which weapon?" — Hunter GEBOUWD, wacht op test (`/reload`). Volgende: Rogue, casters
+
+FWADV_HUN_1..9 (8 talen), CLASS_LINES.HUNTER. GEMETEN (DB2 SpellName 71091): Auto Shot 75, Arcane Shot 3044, Aimed Shot
+19434, Multi-Shot 2643, Raptor Strike 2973, Mongoose Bite 1495, Strider Kick 1317257, Careful Aim 1223984, Bows 264 /
+Guns 266 / Crossbows 5011; GlobalStrings AMMOSLOT "Ammo", INVTYPE_QUIVER "Quiver", ENERGY "Energy". Bronnen van Sparring
+in de code (DB2 SpellEquippedItems 262156, Beta Dev Notes 24 sep/16 okt, Wowhead tooltips, Icy Veins Survival 20 nov).
+"Strider Kick from level 30" komt uit het onderzoek, niet uit de (verouderde) Talent-tabel.
+Stats: HUNTER lead "rdps" ("ranged weapon damage per second first"), Agi/Spi + Careful Aim ongewijzigd; BY_TREE.HUNTER[3]
+Survival = melee {AGILITY, STRENGTH} lead dps (nieuw: ook de tooltip-rekensom voor Survival). FDIRB_W_SURVIVAL nieuwe
+tekst (8 talen, it valt terug op en); fit = ranged + axe/axe2/sword/sword2/polearm/staff/dagger/fist (geen maces).
+FDONOW_STAT_RDPS_FMT en (voor de Rogue) FDONOW_STAT_MHDPS_FMT in 8 talen. wadv_test 64/64, tokcheck 49 sleutels 0 fouten.
+
+## ▶▶ 25 nov (Bouwchat 25-11): "Which weapon?" — Shaman GEBOUWD, wacht op test (`/reload`). Volgende: Hunter, Rogue, casters
+
+FWADV_SHA_1..8 (8 talen), CLASS_LINES.SHAMAN (`learn` = staff/mace2/axe2: alleen tweehanders). GEMETEN (DB2 71091):
+Stormstrike 17364, Windfury Weapon 8232, Flametongue Weapon 8024, Rockbiter Weapon 8017, Frostbrand Weapon 8033, Mental
+Dexterity 415140, Mail 8737, Totem 27763, Staves 227 / 2H Axes 197 / 2H Maces 199; item 263412 Totem of Charged Flames
+(ItemSparse; naam via C_Item.GetItemNameByID, Engels zolang de client het item niet heeft). NIET gemeten: waar talent
+16269 "Two-Handed Axes and Maces" vandaan komt → de regel zegt "rood? ga naar je class trainer en een weapon master".
+Wapenbuff-levels 1/10/20/30 uit het onderzoek. Windshaper Skyborne-regel = de dynamische "already use".
+Stats: standaard + Enhancement lead dps, Elemental spell, Restoration heal én Intellect boven Spirit (`equal` weg — dit
+verandert ook de tooltip-rekensom voor Resto: Spirit telt nu half). ForeverDirection SHAMAN[1]/[3] = FDIRB_W_SHIELD (1H:
+mace/axe/dagger/fist + shield), [2] fit + staff. wadv_test 54/54, tokcheck 40 sleutels 0 fouten.
+
+## ▶▶ 25 nov (Bouwchat 25-11): "Which weapon?" — Paladin GEBOUWD, wacht op test (`/reload`)
+
+FWADV_PAL_1..8 (8 talen), CLASS_LINES.PALADIN in ForeverWeapons.lua. Spell-id's GEMETEN (DB2 SpellName 71091): Seal of
+Command 20375, Holy Strike 678, Seal of Righteousness 20154, Righteous Fury 25780, Seal of Fury 20163, Holy Shield 20925,
+Judgement 20271, Two-Handed Weapon Specialization 20111, Libram 27762. De ras-regel van het onderzoek = de dynamische
+"You can already use / still learn" (client + leraren). Stats: standaard en Retribution lead = "dpsspell" ("weapon damage
+per second and spell damage first"), Holy lead = "heal". ForeverDirection GUIDE.PALADIN[1] (Holy) = FDIRB_W_ONEHAND_OFF,
+fit 1H, shield.
+🔵 OPEN VOOR ROB: Protection-stats staan op Stamina, dan Intellect (21 nov). Intellect als tweede is twijfelachtig (guides
+verschillen: wowforeverbuilder Spell power/Int, Mobalytics ook Strength). NIET veranderd; Rob beslist.
+wadv_test 42/42, tokcheck 32 sleutels 0 fouten.
+
+## ▶▶ 25 nov (Bouwchat 25-11): "Which weapon?" — Warrior GEBOUWD (1 van 8 na de Druid), wacht op test (`/reload`)
+
+Rob via Sparring: *"Maak ze maar een voor een compleet af daarna de controle"*; volgorde Warrior → Paladin → Shaman →
+Hunter → Rogue → casters, één commit per class, Fable-controle als alle 9 klaar zijn. Tekst = Sparring's verbeterde
+versie (mh-research + tweede check, 25 nov).
+- Algemene motor in `ForeverWeapons.lua`: CLASS_LINES[class].lines = locale-keys met tokens die de client invult:
+  `<S:id>` spellnaam, `<G:NAME|en>` Blizzard-global, `<I:id|en>` itemnaam, `<T:n>` talent-boom (ns.ForeverSpecName,
+  DB2 TalentTab). Daarna "You can already use" + "Weapons you can still learn" (FWADV_LEARNANY_FMT; `learn` = alleen
+  bepaalde soorten). Titel FWADV_TITLE_FMT met de client-classnaam. Druid blijft zijn eigen code.
+- Warrior: FWADV_WAR_1..8 (8 talen). Spell-id's GEMETEN in DB2 SpellName 71091: Mortal Strike 12294, Overpower 7384,
+  Slam 1464, Dual Wield 674, Defensive Stance 71, Shield Bash 72, Shield Block 2565, Shield Slam 23922, Revenge 6572,
+  Shield 9116, Weaponmaster 12281, Two-Handed Weapon Specialization 12163; RAGE, SPELL_STAT1..5 (GlobalStrings).
+- Stats: WARRIOR lead = dps; TANK.WARRIOR = Stamina, Armor, Agility (was Stamina = Strength "equal"; Icy Veins Prot 4 nov +
+  wowhandbook: Agi vóór Str). Tooltip-rekensom ongewijzigd (TANK wordt alleen als tekst gebruikt).
+- Scratch-controle `tokcheck.py`: elke FWADV-sleutel in 8 talen met dezelfde tokens en ** als het Engels (24 sleutels, 0
+  fouten). wadv_test 30/30.
+
+## ▶▶ 25 nov (Bouwchat 25-11): Forever "Which weapon?" voor de Druid + stats-zin — GEBOUWD, wacht op test (`/reload`)
+
+Rob via Sparring: *"… begin maar met de Druid inderdaad"* → *"Ja"*. Feiten van Sparring (mh-research + tweede check, 25 nov;
+Blizzard Forever Class Deep Dive Hunter & Druid 30 sep 2026 + DB2 1.60.1.71091), staan in de kop van het nieuwe stuk in
+`ForeverWeapons.lua`. Zelf GEMETEN vandaag: SpellName 5487 Bear Form / 768 Cat Form / 9634 Dire Bear Form; GlobalStrings
+STAT_ATTACK_POWER "Attack Power", ITEM_MOD_DAMAGE_PER_SECOND_SHORT "damage per second", ARMOR, STAT_DODGE.
+- `ns.ForeverWeaponAdvice()` (ForeverWeapons.lua): titel + regels, alleen DRUID. <10 "from level 10 (Bear Form)", 10-19
+  alleen Bear (geen Cat-tekst), 20+ Bear + Cat. Wat je al kunt (IsPlayerSpell op de wapenskill) en welke tweehanders je
+  nog kunt leren bij de leraren van JOUW kant (TRAINERS-tabel) → volgt het ras vanzelf. Spelwoorden uit de client
+  (spellnaam, item-subklasse, stat-globals) via %s; zinnen in 8 talen (FWADV_*).
+- How you play: blok na "Level and tank" (venster Body() én overzicht-pagina ForeverHowToSections), via de locale-keys,
+  NIET in de vertaalde lestabellen (die hebben vaste volgorde per taal).
+- ForeverDirection GUIDE.DRUID: wapenregel per richting (FDIRB_W_DRUIDFORM / _DRUIDCAST), `game = true` → "Weapon: …" en
+  bronregel FDIRB_SOURCE_GAME. GEEN `fit`: in een form telt het type niet, alleen DPS → tooltip zegt niets over "fits".
+- Stats (ForeverMainStats `lead`/`armor`, ForeverDoNow StatSentence): Feral/standaard "weapon damage per second first,
+  then …"; Bear-tank "… then Stamina, then Armor, then Agility"; Balance "bonus damage and healing for spells first";
+  Resto "bonus healing for spells first". De tooltip-rekensom (`main`) is NIET veranderd.
+- Niet gebouwd: Do this now-hint 1H→2H (niet zeker te meten). Fable-ronde vóór de volgende release.
+Offline: wadv_test 20/20; locale-probe OK in 8 talen.
+
+✅ 25 nov: Forever-post naar de andere factie kan NIET — GEMETEN door Rob (Horde → Ima Bankgirl): *"target is unfriendly
+:)"* = ERR_PLAYER_WRONG_FACTION "Target is unfriendly." (GlobalStrings Forever 71091). FALT_OTHERFAC_FMT zegt nu "other
+faction, can't mail" in 8 talen (was "probably not possible"); Reach()-reden en commentaar in AltProfTip.lua bijgewerkt;
+splitsing ongewijzigd. altprof_test 55/55.
+
+✅ 25 nov: recept-tooltip (95108e3) GETEST door Rob (screenshot via Sparring: "MH: your other characters with Alchemy:
+Ima Warlocky (18, needs 50)"). Nog open: "knows it"/"can learn it", de gear-regel na 7734a0d/3c08cb6, bank-knop.
+
+## ▶▶ 25 nov (Bouwchat 25-11): bank-characters uit de gear-regel — GEBOUWD, wacht op test (`/reload`)
+
+Rob via Sparring: *"Wat betreft de bankkarakters ga ik mee met je advies. A."* (voorstel: één keer markeren, weg bij
+gear, wel bij recepten/materialen). Opslag `ns.db.altBankChars[guid] = true` (NIET in het character-record: Midnight's
+AltOverview.lua bouwt dat record bij elke snapshot opnieuw op, de vlag zou verdwijnen). AltProfTip: ns.IsAltBankChar /
+ns.SetAltBankChar; OthersGear slaat ze over; `/mh alttip bank <naam>` (naam hoofdletterongevoelig) wisselt; `/mh alttip`
+noemt "bank character, skipped for gear". Forever: knop "Bank: no/yes" (84 px, links van het kruisje) per rij in het
+overzicht → Characters (ForeverOverview CharRow, via ForeverCharsViews v.bank/v.toggleBank). Het oude losse venster
+(ForeverChars Row) heeft GEEN knop (iedereen landt op de overzicht-tab). Midnight: alleen het commando (keuze bouwchat).
+Nieuwe sleutels (8 talen): FCHARS_BANK_OFF/ON/TIP, FALT_BANK_SET/UNSET/NONE_FMT. altprof_test 55/55; de knop zelf niet
+offline getest.
+
+## ▶▶ 25 nov (Bouwchat 25-11): enchant telt mee in "beter dan wat je draagt" + alt-regel alleen naar wie je kunt mailen — GEREPAREERD, wacht op test (`/reload`)
+
+Robs screenshot (Druid): Nomadic Gloves 21 armor + Light Armor Kit (enchant 15) aan, grijze Worn Leather Gloves 22 armor
+in de tas → "MH: +1 Armor over what you wear". GEMETEN op die screenshot: de item-armor (GetItemStats/tooltipregel) laat
+de kit weg. Rob: *"Ja, op 1 en 2."*
+1. `ForeverEnchantData.lua` krijgt `FOREVER_ENCH_STATS` (280 id's; 83 helemaal te wegen, 197 met een deel dat MH niet kan
+   wegen = x). GEMETEN in DB2 SpellItemEnchantment: Effect 4 arg 0 = armor, Effect 5 = stat (3 agi, 4 str, 5 int, 6 spi,
+   7 sta); Effect 3 = equip spell → SpellEffect aura 29 (stat; misc 3 = Int GEMETEN op 13825 "Intellect +7") of aura 22
+   misc 1 (armor). Enchant 15 = Armor 8 + Stamina 1. `ForeverQuestHint.lua` Stats(): enchant (veld 2 van de link) telt
+   mee; Lost()/LoseText(): " You lose the enchant on what you wear: …"; IsBetter: een verloren x-enchant = geen "beter".
+   Eén functie (ns.ForeverGearTipText) voedt tooltip, oppak-melding (6e return), quest-tip, ForeverWear en ForeverBagFull:
+   allemaal mee. Midnight PickupUpgrade = item level + score, andere code, niet aangeraakt. Alt-gear-regel (item level
+   x → y) zegt alleen item level; enchant van het alt niet meegeteld (melding aan Sparring).
+2. Geen alt-gear-regel bij grijs (quality 0); wit blijft (Robs Nomadic Gloves zijn wit, |cnIQ1 in zijn SV).
+3. "(empty slot)" bij Banklady/Hunterdude/Roquedude: GEMETEN in Robs Forever-SV (met Lua geladen): gear opgeslagen,
+   handen-vakje echt leeg (level 1-2). Klopt; niets veranderd.
+4. Mailen (Rob: *"kan ik überhaupt wel sturen?"*). GEMETEN in de SV: één realm (CAMWOW EU4 Realm 10 RP); Alliance =
+   Ima Bankgirl, Ima Tinyroque, Inchy Shootalot, Joey Whatever; zonder factie = Ima Lockie, Ima Magymage, Ima Warman; 2
+   zonder realm (GUID-server 6944 beslist). AltProfTip Reach(): andere realm = weg; andere factie = apart achteraan
+   "· other faction, mail probably not possible" (cross-faction mail in Forever NIET gemeten; in Classic niet mogelijk);
+   factie onbekend = "(faction ?)". Recept, materiaal en gear. Midnight niet gefilterd (Warband bank, AFGELEID).
+   Soulbound/BoP-check bestond al (ITEM_SOULBOUND-regel; een gedragen BoE toont "Soulbound", AFGELEID).
+Nieuwe sleutels (8 talen): FGEAR_LOSE_FMT, FALT_FACQ_FMT, FALT_OTHERFAC_FMT. Offline: gearench_test 14/14,
+altprof_test 48/48, ench_test 24/24. Volgende: bank-characters markeren (Rob: *"… ga ik mee met je advies. A."*).
+
+## ▶▶ 25 nov (Bouwchat 25-11): taint van de knop Character GEREPAREERD + armor kits hebben een naam — ✅ GETEST (a178459)
+
+✅ Rob via Sparring: *"Ja, test is goed gegaan."* + screenshot: Hands/Feet "Armor +8, Stamina +1" (groen), Back/Chest/
+Wrist/Main Hand "no enchant". NIET apart gemeld: de Now-regel "Character window: C." en geen BugSack-fout meer. Nog open
+(niet getest): recept- en gear-tooltip, "you can make this yourself" op de enchanter, de buff-fixes.
+
+Robs BugSack (via Sparring): `TextStatusBar.lua:110: attempt to compare a secret number value (execution tainted by
+'MidnightHelper')`, stack ShowUIPanel ← CharacterFrame.lua:25 ← pcall ← ForeverEnchantCheck.lua:376 ForeverOpenCharacter ←
+ForeverDoNow.lua:343 ← ForeverOverview.lua:2278. Oorzaak (GEMETEN in de stack): ToggleCharacter vanuit onze knop opent het
+paneel tainted; de PlayerFrame-balken vergelijken dan secret values. pcall helpt niet. Mijn eerdere "AFGELEID dat het mag"
+(hieronder) was dus fout.
+Fix: geen knop meer. `ns.ForeverOpenCharacter` weg; nieuw `ns.ForeverCharacterKeyText()` (GetBindingKey TOGGLECHARACTER0
+→ GetBindingText); de Now-regel krijgt "Character window: C." (FENCH_KEY_FMT, 8 talen; FENCH_BTN/FENCH_COMBAT weg). MH
+opent CharacterFrame nergens meer. SecureActionButton type=click overwogen en NIET gedaan: secure knop in de overzichtskaart,
+offline niet te meten, meer risico.
+Elders in MH (GEMETEN, grep): `Achievements.lua:340` ShowUIPanel(AchievementFrame) en `Delves.lua:3842`
+ShowUIPanel(DelvesDashboardFrame), beide alleen Midnight, geen meldingen; niet aangeraakt. ToggleCharacter nergens meer.
+"enchanted" op handen/voeten van de Druid lvl 11: GEMETEN in Robs SV: enchant 15 = spell 2831 "Armor +8, Stamina +1"
+(Light Armor Kit; Druid heeft Leatherworking). `ForeverEnchantData.lua` mapt nu elke ENCHANT_ITEM-spell: 280 id's
+(Enchanting eerst). Scratch `ench_test.lua` 24/24. Materiaal-tooltip GETEST door Rob (TESTLIJST/IDEEEN afgevinkt);
+recept- en gear-tooltip nog open.
+
+## ▶▶ 25 nov (Bouwchat 25-11): Forever Gear check: enchants naast het character-venster — GEBOUWD, wacht op test
+
+Rob via Sparring, letterlijk: *"ik heb ook enchanting, maar ik zie helemaal niet of ik al iets enchant heb, ja of nee, in
+mijn overzichtje."* → *"Ja, het gaat om forever. En het is goed zo met 1, 2 en 3."*
+Nieuw: `Modules/ForeverEnchantData.lua` (gegenereerd) + `Modules/ForeverEnchantCheck.lua`, in beide toc's (herstart).
+GEMETEN in wago DB2 Forever 1.60.1.71091: SkillLineAbility 333 = 273 spells, 180 met SpellEffect 53 (ENCHANT_ITEM);
+SpellEquippedItems → vakjes nek (5, nieuw in Forever), borst/robe, voeten, pols, handen, mantel, schild, off-hand-item,
+wapens (masker per subklasse; 2H apart). Geen hoofd/schouders/benen/ringen/trinkets/ranged. 147 enchant-id's →
+recept-spell. Naam = het deel na de laatste " - " van de client-spellnaam (deDE "Armschiene - Große Willenskraft", GEMETEN);
+een id zonder Enchanting-spell = "enchanted". Enchant = 2e veld van de itemlink.
+Venster: eigen frame op UIParent (naam MidnightHelperForeverEnchantPanel, RegisterMidnightDialogPopup = Shift+scroll +
+Escape), bij openen rechts naast CharacterFrame gezet via een HookScript OnShow/OnHide; raakt CharacterFrame zelf en
+CharacterScape niet aan; niet bijgewerkt in een gevecht. (2) Do this now: tip "N slots … no enchant" (soort "enchant"; het
+overzicht maakt de knop Character uit ACTS: ToggleCharacter("PaperDollFrame"), niet in een gevecht; of dat taint geeft is
+NIET te meten offline, AFGELEID dat het mag; in de TESTLIJST gezet). (3) enchanter: bekende recepten (foreverKnownRecipes
+of IsPlayerSpell) die op een leeg vakje passen. `/mh enchant` doet nu in Forever wat (was leeg: GearEnchantCheck laadt daar
+niet). Schakelaar foreverEnchantCheck (aan) in de stille helpers. Teksten 8 talen. Offline: scratch `ench_test.lua` 19/19.
+
+## ▶▶ 25 nov (Bouwchat 25-11): toetsenblok-intro klopt nu als het blok geplaatst is — GEREPAREERD, wacht op test
+
+Robs screenshot (Midnight, 12 × 4, blok geplaatst): bovenin "This is a picture … Nothing on your bars changes until you
+choose to place it.", onderin "The key block is on your bars." Rob via Sparring: *"ja dat mag de bouwchat"*.
+`KeyBlock.lua` Refresh: geplaatst (GetSnap) → nieuwe tekst KEYBLOCK_INTRO_PLACED ("… This is the block as it is on your
+bars now."), anders de oude KEYBLOCK_INTRO. 8 talen (de eerste zin per taal ongewijzigd overgenomen); locale-probe OK in
+alle 8; check_drift alleen de 2 oude punten (GEARLADDER_FOOT, MBUFF_EUI_OVERLAP_HINT). `/reload` genoeg.
+
+## ▶▶ 25 nov (Bouwchat 25-11): gear-tooltip "wie van je andere characters kan dit dragen" (beide games) — GEBOUWD, wacht op test
+
+Rob plakte het advies van Sparring terug: *"Mijn advies: in beide games eerst "kan dragen + hoger item level". Forever gaat
+dan ook de gear onthouden. Echte stats-vergelijking doen we later, als je het nog wilt."* — en schreef: *"Zeg je ja? JA"*.
+`AltProfTip.lua` deel Gear: bij een te versturen wapen of harnas (Sendable() als bij recepten) de andere characters die
+het kunnen dragen, max 3 (grootste winst eerst) + "and N more"; per character "(item level X -> Y)" als het hoger is dan
+wat hij in dat vakje draagt (ring/trinket: de laagste van de twee; leeg vakje = "(empty slot)"), of "(from level N)"
+(item-minlevel, Polearms 20, Forever Mail/Plate 40). Nooit "beter". Zelfde schakelaar altProfTip.
+GEMETEN 25 nov in wago DB2 SkillRaceClassInfo (Forever 1.60.1.71091, Midnight 12.1.5.70961), unie van ClassMask per skill:
+harnas Cloth/Leather/Mail/Plate/Shield, wapens per subklasse, Wands; Forever Mail (Hunter/Shaman) en Plate (Warrior/
+Paladin) MinLevel 40; Forever-wapenmaskers = die van ForeverWeapons.lua (zelfde tabel, eerder gemeten). Midnight-bit 16384
+hoort bij geen van de 13 classes (weggelaten). AFGELEID: libram/idol/totem = Paladin/Druid/Shaman (niet in die tabel).
+Forever slaat nu de gear op: `ForeverChars.lua` Snap → `rec.gear[slot] = { l, i }` (slots 1-18 behalve 4/19, net als
+Midnight), ook op PLAYER_EQUIPMENT_CHANGED. Midnight gebruikt `charCurrencies[guid].gear` (bestond al).
+Fout gevangen in de offline test: `local _, link = a and t:GetItem()` geeft geen link (een `and` houdt één waarde) →
+herschreven. Offline: scratch `altprof_test.lua` 36/36 (Forever + Midnight). NIET in het spel. Teksten 8 talen.
+
+## ▶▶ 25 nov (Bouwchat 25-11): tooltip noemt je ANDERE characters bij recept/materiaal (beide games) — GEBOUWD, wacht op test
+
+Rob via Sparring, letterlijk: *"Kunnen wij dat niet hier vermelden in de tooltip, zodat ik weet naar wie ik het moet gaan
+sturen?"* → *"Ja, dat klopt zo. Kun je het voor beide versies maken, Forever en Midnight?"*
+Nieuw `Modules/AltProfTip.lua` (beide toc's, na ReagentUse.lua: herstart nodig). GEMETEN vóór het bouwen:
+- Recept-item = class 9, subclass → beroep (wago DB2 ItemSubClass ClassID=9: Forever 71091 0-9, Midnight 70961 0-11;
+  0 = Book). Benodigde skill = de tooltipregel zelf via ITEM_MIN_SKILL (ook de vorm met positie %1$s, offline getest).
+- Andere characters: Forever `foreverChars[guid].profs` {key, name, rank, max}; Midnight `charCurrencies[guid].profs`
+  {n, r, m, s}; allebei gevuld in Robs SV (Midnight m = 100: de Midnight-skill). Bekende recepten alleen in Forever
+  (`foreverKnownRecipes[guid]`, sleutels = GUID, gezien in Robs SV) + de spell die het item leert (nieuw:
+  ns.ForeverRecipeTeaches in ForeverSkillup.lua). Materiaal: nieuw ns.ReagentUseKeys in ReagentUse.lua.
+- Niet versturen = geen regel: tooltipregel ITEM_SOULBOUND / ITEM_BIND_ON_PICKUP, of bindType 1 (BoP) / 4 (quest).
+  Account-/warbound mag (kan naar een eigen character). Midnight: alleen naam + skill, geen "can learn" (skill per
+  uitbreiding; het recept kan van een andere zijn).
+Schakelaar `altProfTip` (aan): Forever stille helpers, Midnight instellingen (SettingsDefs, alleen retail); `/mh alttip
+on|off`, kaal = de laatste beslissing. Teksten 8 talen. Lint-vondst van de site-chat verwerkt (`x and false or nil`).
+Offline: scratch `altprof_test.lua` 27/27 (Forever + Midnight: needs/can/knows, niet jezelf, soulbound/BoP/boek/niemand =
+geen regel, materiaal, schakelaar, slash). NIET in het spel.
+**Stap 2 (gear), alleen uitgezocht:** Forever bewaart per ander character class + level, GEEN gear (`foreverChars` heeft
+geen gear-veld); "kan dragen" (class/harnastype/level) is te bepalen, "beter dan wat hij draagt" niet zonder eerst gear op
+te slaan. Midnight bewaart per character class + `gear` (link + ilvl per slot, 19 records in Robs SV), maar geen spec;
+"hoger item level dan wat hij draagt" kan, "beter" met stat-weights pas als we ook de spec opslaan. Rob beslist.
+
+## ▶▶ 25 nov (Bouwchat 25-11): taunts op de muis + spiekbrief-code met de indeling — GEBOUWD; taunts ✅ GETEST
+
+✅ Taunts: Rob via Sparring, letterlijk: *"De tangtesten is gelukt."* (class niet genoemd; de test was Druid in beervorm).
+Spiekbrief-code: nog niet getest. Buff-fixes (hogere rank / groepsbuff): nog niet getest (Rob kreeg nog geen sterkere buff).
+
+**Taunts** (Rob via Sparring: *"We hebben dingen als Taunt en Growl. Ik zou graag ook een macro van willen hebben voor een
+mouse over."* → *"ja graag"*): `ForeverBlock.lua` MO_HARM + Growl, Taunt, Mocking Blow, Distracting Shot (de taunts op één
+doel in de 9 blokken, GEMETEN: Druid F, Warrior F, Hunter F / 12×4 Ctrl-E). Niet: Challenging Roar/Shout (groep). Geen
+Paladin- of Warlock-taunt in de blokken. Offline (scratch `taunt_mo_test.lua`): 9 classes × oud/12×4 × enUS/ruRU (ruRU-namen
+uit DB2 SpellName Forever), 1128 toetsen allemaal ≤ 255 bytes, langste 195 (ruRU Paladin Shift-Z); de taunt-toetsen
+krijgen `[@mouseover,harm,nodead,…]`; mouseover uit = zonder. Bijvangst (alleen gemeld): de Handy macro Growl staat alleen
+bij spec 2 (Feral), omdat de Handy macros per spec een top 3 zijn (ForeverMacros.lua "DX3 #2"); lijkt bewust.
+**Spiekbrief-code** (Rob via Sparring: *"ja op mijn advies bij 1 tot en met 4"*; contract met de site-chat, die akkoord
+gaf): `KeyBlock.lua` BuildKeyBlockExport zet achteraan regel 2 `;layout=old|12x4;game=midnight|forever` (eerste regel blijft
+"MH-KEYBLOCK 1"); SyncLayout() vóór de export. De rijen kwamen al uit de actieve indeling (GEMETEN in een echte
+Forever-12×4-code in Robs SV, Druid Ima: A|Q, C|CTRL-F|KEYBLOCK_T_BANDAGE …). Uitleg in KeyBlock.lua: codes van 5.9.x
+zonder `layout=` herkent de site aan A|Q/E/R/F of een CTRL-key behalve 1/2/3 (NIET aan Z X C V op A: die heeft het oude
+blok ook — correctie op het voorstel van de site-chat). Site-chat bouwt het 12×4-raster + deel-link en leest beide
+formaten, dus de site mag live vóór onze release. Een code mét layout= is offline niet gemaakt: komt na Robs /reload.
+
+## ▶▶ 25 nov (Bouwchat 25-11): CURSEFORGE_DESCRIPTION.md herschreven na de Fable-review — Rob plakt hem op CF
+
+Rob via Sparring, letterlijk: *"Ik zeg ja op jouw advies."* (1 Beta-zin weg, 2 Forever onder 6 kopjes en dubbele regels
+samen, 3 ontbrekende functies invoegen zonder dat het langer wordt) en eerder *"indien nodig verbeteren"*.
+Elk punt eerst zelf nagemeten in de code. Verbeterd: de "turning 3D figure" bij de trainer is weg (ForeverTrainer.lua:854-860:
+het venster met model opent alleen nog met een level-argument, "none left in MH"; level-up opent de trainerpagina in het
+overzicht, ForeverOverview.lua:450-452); "about 70 more" → *All commands* (Midnight: Tools, Forever: tandwiel); Beta-zin weg;
+Midnight-healers: normale heals op 1-3, noodheal op C (enUS KEYGUIDE_INTRO_MN); E = interrupt "or the nearest thing";
+missing-buff Midnight eigen regel zonder "now"; "New:" weg; eerste keer "Midnight Helper (MH)"; zoekkop "Midnight: …";
+regel naar THIRD_PARTY.txt. Forever nu onder 6 kopjes (17 regels, was 29), plus een blok "In both games" (12 × 4,
+upgrade-melding, macro's). Ingevoegd, allemaal GEMETEN in enUS/de code: Forever no-XP-waarschuwing, You just learned,
+rested-XP-tip (standaard aan), worn gear + repairer (aan), MH: sell junk, tooltipregels class/quest, reputatie/valuta +
+deze week, uitleg Dungeons & group, smart buff/bless (standaard UIT: "can switch on"); Midnight groepshulp, /mh map,
+/mh export + /mh raidbots, account snapshot, /mh achlist, het level-90-venster, de play card-onderdelen. Waylaid Crates
+en de Mage Study-tip bewust weggelaten (Robs keuze). Midnight-extra's (5 / Shift+Spatie) GEMETEN in de code: werken in
+Midnight (ForeverKeyExtras.lua in de Midnight-toc, eigen Midnight-tak; Robs Midnight-SV keyExtras.on = true).
+`MidnightHelper_Camelot.toc` Notes bijgewerkt (was nog de 5.0.x-lijst; zichtbaar na een herstart in de addonlijst).
+📌 Voor de volgende release: RELEASE_NOTES.md regel 3 zegt "We put out betas regularly" (laatste beta 4.14.0-beta2,
+29 okt). In 5.9.1 bewust niet aangepast (al uitgebracht); in de volgende notitie anders zeggen of weglaten.
+✅ Daarna ook gedaan (Rob via Sparring: *"En ja op het opknappen van de 3 zinnetjes in de commandolijst."*): CMDLIST_LANG
++ "ru" (`/mh lang ru` bestaat, Locale.lua:81), CMDLIST_OVERVIEW noemt de 7 tabs met de tabnamen van elk pack (FOV_TAB_*;
+esMX "Calabozos y grupo"), CMDLIST_BLOCK "opent het venster: neerzetten, nieuwe spells, terugdraaien". enUS, nlNL,
+Translations2026 (de/fr/es/pt/it), ruRU.lua, ForeverClassQuests_de/fr/es/esMX/pt/ru. check_drift: CMDLIST_BLOCK +
+CMDLIST_LANG gemarkeerd (7 talen); GEARLADDER_FOOT en MBUFF_EUI_OVERLAP_HINT stonden al gedrift, niet aangeraakt.
+locale_probe: LANG en BLOCK in alle 8 talen OK. ⚠️ Blinde vlek van de probe: hij zet geen IS_FOREVER, dus de
+ForeverClassQuests_*-packs laden niet (controle: FOV_TAB_NOW geeft hetzelfde "still English"). CMDLIST_OVERVIEW is daar
+dus niet meetbaar, alleen syntax-gecontroleerd. Nog open: KEYBLOCK_STYLE_FOREVER_ONLY is verouderd (alleen een
+terugval, komt nooit in beeld).
+
+## ▶▶ 25 nov (Bouwchat 25-11): RELEASE 5.9.1 (Rob via Sparring, letterlijk: "release 5.9.1")
+
+Geen beta. Versie 5.9.1 in beide toc's; CHANGELOG_591_1 t/m _6 (enUS) + Changelog.lua; `RELEASE_NOTES.md` byte-gelijk aan
+`docs/CURSEFORGE_5.9.1.md` (cmp: gelijk); CHANGELOG.md; SITE_SEIN: de regels van 24-25 nov op "getagd" + een
+release-regel. Alleen spelersdingen in de tekst. Bewust NIET in de spelerstekst: de InterruptMacros-icoonfix (Midnight
+"MH+"; die fout is daar nooit gezien, alleen afgeleid), /mh disenchant en /mh buffs als diagnose.
+NIET in het spel getest maar wel in de release (Sparring noemde het): de twee buff-fixes (offline 12/12 + 18/18) en het
+trainervenster met toetsen + vorm.
+✅ Tag v5.9.1 op f372713. Release-run 45578909374 geslaagd (Retail, Forever, verify). GEMETEN in de CF-API (25 nov
+~08:55 UTC): v5.9.1 (id 9807222, 12.0.7-12.1.7) en v5.9.1-forever (id 9807230, 1.60.1), allebei Release, status 4; de
+GitHub-release heeft beide zips. Wago: "Success!" in het run-log, niet apart nagemeten. SITE_SEIN op "staat op CurseForge".
+🔴 Nog open voor Rob: kijken of de changelog op CurseForge netjes rendert (Files → het bestand → Changelog).
+✅ `CURSEFORGE_DESCRIPTION.md` daarna bijgewerkt (Rob via Sparring: *"ja doe maar"*): Midnight 12 × 4 bij "Your keys",
+Forever Layout-knop + iconen volgen de vorm, nieuwe regel "For enchanters" (tooltip, tas-icoon, Ctrl+Shift+klik), buffs
+op jezelf + geen "runs out soon" onder een sterkere buff. 5.9.0-punten nagelopen: stonden er al. 🔴 Rob plakt hem op de
+CF-projectpagina (de packager doet dat niet). Sparring laat daarna twee helpers beschrijving + site + screenshots nalopen.
+
+## ▶▶ 25 nov (Bouwchat 25-11): Forever-buffs — geen "runs out soon" bij een HOGERE rank van een ander — GEREPAREERD, wacht op test
+
+Rob (Forever Mage, screenshot "Arcane Intellect (1 min left) runs out soon"), via Sparring letterlijk: *"ik had van een
+andere mage al een hogere rank gekregen die dus nog 2 minuten actief is, en dan blijft dit irritant in beeld, dat moet
+natuurlijk niet"*; op het voorstel: *"ja"*. Voor 5.9.1.
+Oorzaak GEMETEN in de code: `ForeverBuffs.lua` ExpiringLeft keek alleen naar de tijd, niet naar de rank. Fix: zit de
+buff op je als rank hoger dan je eigen BestRank (positie in IDS[name], ranks van laag naar hoog: GEMETEN in
+ForeverSpellIds.lua, bv. Mark of the Wild 6756 vóór 5234 = rankvolgorde), dan geen "runs out soon"; is hij op, dan de
+gewone "ontbreekt"-melding met je eigen rank. Geldt voor alle Forever-buffs (buff en choice). `/mh buffs` zegt dan
+"runs out soon, but a higher rank from someone else is on you (rank X, you know rank Y), N s left: wait until it is
+gone". Offline: scratch `buff_rank_test.lua` 12/12 (hoger stil, eigen/lager/gelijk wel, lang geldig niets, op → missing,
+alle ranks gekend → wel).
+AFGELEID, niet gemeten in Forever: dat het spel je lagere rank weigert zolang een hogere actief is (klassieke regel).
+✅ Daarna ook de covers-tak (groepsbuff van een ander), Rob via Sparring op (a): *"Ik volg uiteraard jouw advies"*. GEMETEN
+in wago DB2 SpellEffect (Forever 1.60.1.71091, EffectBasePointsF): Arcane Brilliance 23028 = 31 Int = Arcane Intellect
+rank 5; Prayer of Fortitude 21562/21564 = 56/70 = PW: Fortitude rank 5/6; Gift of the Wild 21849/21850 = Mark of the
+Wild rank 6/7 (armor, stats, alle vijf resistances gelijk). Tabel COVER_EQUIV: is je eigen hoogste single rank zwakker
+dan de groepsbuff, dan stil tot hij op is; even sterk of sterker = de knop biedt je single buff zoals eerst. Paladin
+Greater Blessings: die tak bood al nooit iets (geen `buff` in de def, GEMETEN in de code). Offline 18/18 (ook: elk id
+van de tabel staat in de spell-id-lijsten).
+
+## ▶▶ 25 nov (Bouwchat 25-11): Forever — Ctrl+Shift+klik in de tas = Disenchant GEBOUWD — ✅ GETEST
+
+✅ Rob via Sparring, letterlijk (ruw, Willow; "mates" = zijn Mage): *"de disenchanten met mijn mates. Ik kon gelukkig wat
+zelf maken. Dat werkt ook. Shift-Ctrl ingedrukt houden en dan klikken naar het disenchant en dan gooit het netjes in mijn
+tas. Dus daar ben ik blij mee."* Niet apart genoemd: Baganator of Blizzard-tas, gewone klik zonder Ctrl+Shift, de
+schakelaar, gevecht, character zonder Enchanting.
+
+Rob via Sparring, letterlijk: *"Kunnen wij een knop in de tooltip bouwen als we een item kunnen disenchanten? Zodat ik
+niet eerst disenchant moet drukken, dan het ding wat ik wil disenchanten, maar dat we gewoon de tooltip daarvan kunnen
+gebruiken."*; op het voorstel (Ctrl+Shift+klik, Blizzard-tassen + Baganator, eerst alleen Disenchant): *"Ja … En we
+beginnen inderdaad met digijant eerst. En dan kunnen we prospecting en mailing later kijken."* Gezien in ForeverForge
+Bags (niet geïnstalleerd, licentie onbekend): niets overgenomen.
+Gebouwd in `ForeverDisenchant.lua` deel 4: één secure knop op UIParent (nooit aan een tasknop gehangen). Toont de tooltip
+een "yes"-item in je eigen tassen (bag 0..NUM_BAG_SLOTS, link op die plek = tooltip-link), dan zet MH die knop buiten een
+gevecht op schermpositie over het vakje (type spell, 13262, target-bag/slot), met state driver
+`[combat] hide; [mod:ctrl,mod:shift] show; hide`: alleen zichtbaar zolang Ctrl én Shift ingedrukt zijn, dus een gewone klik
+komt altijd bij de tas. Weg bij: muis van het vakje, tas dicht, ander item op die plek, BAG_UPDATE_DELAYED, begin gevecht.
+Tooltipregel FDE_CLICK_HINT (alleen als het kan); tooltip op de knop FDE_CLICK_ARMED. Schakelaar foreverDisenchantClick
+(aan; overzicht → stille helpers, en `/mh disenchant click on|off`); `/mh disenchant` print de laatste beslissing.
+Teksten 7 talen (geen itIT: Forever heeft geen it-client).
+GEMETEN: Baganator live-knoppen hebben GetBagID()/GetID() (ItemViewCommon/ItemButton.lua:628); de classic-variant houdt de
+tas op de parent (:1286), daarom parent-ID alleen bij een knop met `.BGR`. Offline: scratch `de_click_test.lua` 36/36
+(Blizzard + Baganator-knop, bank/bag -1 nee, ander item nee, combat nee, schaal ×2, tas veranderd, muis weg, schakelaar,
+geen Enchanting, characterscherm-vakje nee). NIET in het spel getest.
+NIET gemeten: of Blizzards Forever-tasknop GetBagID heeft (AFGELEID: het tas-icoontje van 18 nov gebruikt hetzelfde en
+werkt); of Shift bij het openen van het lootvenster autoloot omdraait (Disenchant duurt even, dan heb je meestal al
+losgelaten; AFGELEID); of de server bij een BoP-item een bevestiging vraagt.
+Rob ook (via Sparring): **Sunder Armor = (a)**, niets doen en wachten op Blizzard (*"Wat Sunday Arbor betreft doe ik jou
+volgen."*). Komt er Blizzard-nieuws (hotfix of bevestiging): melden aan Sparring. **5.9.1 wacht tot Disenchant erbij zit**
+(*"we wachten nog heel eventjes met 5.9.1 totdat we deze ook erbij hebben"*); release blijft alleen op "release 5.9.1".
+📌 Handoff gesplitst (1700 → 1176 regels) bij "20 nov — drie testpunten goedgekeurd".
+
+## ✅ Het vorige lijstje 'Ouder, maar nog niet af' (vervangen bij deze splitsing)
+
+De historie is afgesplitst (2 sep en 6 nov). Deze secties lezen daar nog als OPEN, dus ze
+staan hier bij naam — een openstaand punt mag niet verdwijnen door oud te zijn.
+
+⚠️ Bewust te ruim: de lijst kijkt alleen naar de kop. Is een punt af, zet een stukje van de
+kop met de reden in `KNOWN_DONE` in `tools/split_handoff.py` en draai
+`python "<repo>/tools/_probe.py" run split_handoff --reindex --write`. Niet met de hand
+bewerken: dan loopt de lijst binnen een week uit de pas met het archief.
+
+- ▶▶ VOLGENDE BOUWCHAT (21 nov, avond): nieuwe Forever-reeks "leren van Polestar/FlowUp" — punt 4 en 2 GEBOUWD, 1 = B, 3 rust
+- ▶▶ VOLGENDE BOUWCHAT: Forever-overzicht "D" — stap 1 en 3 gebouwd; stap 2 wacht op Robs screenshots (20 nov, avond)
+- ⏭️ VOLGENDE BOUWCHAT (Bouwchat 17-11 (3) draagt over; laatste commit 542715e, alles gepusht, geen release)
+- ▶ OPEN OPDRACHT: `/mh selftest` + vensterlijst (opdracht 7, sparring-chat; Rob: "niks later", dus al op 11 nov)
+- 🔜 OPEN na 28 okt (overdracht naar de bouwchat van 29 okt)
+- 🔜 OPEN na 26 okt (overdracht naar de bouwchat van 27 okt)
+- 🔜 OPEN na 23 okt (overdracht naar de bouwchat van 24 okt)
+- 🌅 VOLGENDE CHAT EERST (stand eind 16 okt; bouwchat gearchiveerd door Rob)
+- 🌅 16 okt — MORGEN EERST (Rob, 15 okt nacht: "onthoud dit dan kunnen we morgen verder")
+- (verslag) 🔴 VOOR MORGEN — Venom Lancer Ori'kassi is geen rare maar een SCENARIO
+- 🔴 9 sep — de weekly-vinkjes rusten op bewijs dat niets waard is (OPEN)
+- 🆕 30 aug — waar komen onaangeleerde recepten vandaan? (OPEN)
+- 🔵 OPEN 29 aug — de SMC-pin zet TWEE waypoints, plus één die niemand vroeg
+- 💡 ROB-VERZOEK 19 AUG — "dit soort info moeten wij ook gaan bieden!!!"
+- 🎯 MORGEN 19 AUG — PRIORITEIT: de EU-seizoensstart
+- ⚠️ OPEN, en het raakt alle vertaalwerk
+- 🌅 MORGENVROEG — twee dingen, en Rob brengt data mee
+- 🔴 De grootste openstaande vraag (Rob, 11 aug)
+- ⏳ Wacht op Rob
+
+📌 Al het afgeronde werk staat in het archief; daar wordt niets meer aan
+toegevoegd. Nieuwe regels horen bovenaan dit bestand.
 
 ## ▶▶ 25 nov nacht (Bouwchat 24-11): Midnight 12 × 4 op Robs Prot Paladin — UITKOMST (vóór 5.9.1 nog testen)
 

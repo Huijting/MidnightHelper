@@ -16,6 +16,8 @@ for k, v in pairs({
 	-- is not measured: the esES name stays in the line.
 	-- 23 Nov 2026, QuestieDB switch: dungeon = "calabozo" on esMX (esES: "mazmorra"), same measurement as this file's header.
 	SET_FOREVER_QDB_DESC = "WoW Forever: cuando el addon QuestieDB está instalado y activado, MH lo lee mientras juegas, solo donde MH no tiene un lugar propio: a quién entregar una misión terminada (con \"Muéstrame el camino\"), y quién da las misiones en la lista de misiones de calabozo. Esas líneas dicen (QuestieDB). MH no incluye nada de sus datos. /mh questiedb muestra lo que encuentra.",
+	-- 28 Nov 2026 (Fable check B9): spell 75 = "Disparo automático" on esMX (esES "Tiro automático"), DB2 SpellName 71139.
+	FBLOCK_SWAP_SW_DESC = "Activado: cuando aprendes un hechizo que va en una tecla principal, dos hechizos intercambian sus teclas. Cazador: desde Marca del cazador (nivel 6), la tecla 1 es Marca del cazador y Disparo automático pasa a Shift-Z. Mago: Explosión Arcana ocupa la 1, Bola de Fuego pasa a Ctrl-2; con la dirección Escarcha, Descarga de Escarcha ocupa la 1 y Bola de Fuego pasa a 2. Pícaro: Mutilar o Hemorragia ocupa la 1, Golpe siniestro pasa a 3. Chamán: Golpe de tormenta ocupa la 1, Descarga de relámpagos pasa a 3. MH te lo dice una vez cuando ocurre. Desactivado: las teclas se quedan como estaban.",
 	-- 21 Nov 2026, Waylaid Crates: esMX client says Cajón arrebatado / Etiqueta de envío (DB2 esMX 1.60.1.71037).
 	FCITY_SUB_CRATES = "Los cajones sellados y las etiquetas de envío se entregan al representante comercial de tu bando.",
 	FCRATE_SW = "Ayuda con los Cajones arrebatados",

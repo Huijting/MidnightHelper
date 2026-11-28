@@ -25,6 +25,19 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 28 nov (avond) — FOREVER fixes uit de Fable-controle (`/reload`)
+
+Offline getest (live_test + lvl2_test, alle 8 talen), NIET in het spel.
+- [ ] Open het overzicht op Professions of Trainer, scroll naar beneden, en leer een spell of loot geld: de pagina blijft
+      waar hij stond (sprong eerst naar boven).
+- [ ] Schermpje vastgezet (slotje dicht): scrollen met het muiswiel boven het schermpje zoomt de camera, net als ernaast.
+- [ ] Een Paladin op level 4-9: "Order now" begint met je Seal: "Seal of Righteousness (**3**) → Holy Strike (**1**) →
+      Judgement (**2**)".
+- [ ] Een nieuwe Hunter op level 1-3: "Order now: Auto Shot (**1**)" (eerst stond er alleen de Raptor Strike-regel).
+- [ ] Een Frost-mage met het OUDE toetsenblok: in Zo speel je staat "Frostbolt (**1**)" (eerst "(2)", terwijl hij op 1 zit).
+- [ ] Nederlands: "combo points (tot 5)", "tot 4 totems", "een cast van 1,5 seconde" zonder "lvl"; "(… tot lvl 40)" wel.
+- [ ] "Talents:"-regels in What comes later: "…, lvl 25." en "…, lvl 40." aan het eind.
+
 ## 28 nov (later) — FOREVER "lvl" bij élk level in Zo speel je, en het slotje op het schermpje (`/reload`)
 
 Offline getest (lvl2_test: alle 8 talen, per deel vergeleken met het Engels; geen dubbel levelwoord, alle "- 10:"-koppen

@@ -1179,7 +1179,12 @@ local function KeyMap(token)
 	-- "Swap keys" switch and the direction have them (ForeverBlock.lua KeysFor). So "Frostbolt (2)" reads "(1)" for a
 	-- Frost mage, and "Hunter's Mark (1)" reads "(Shift-Z)" with the switch off.
 	local KF = ns.ForeverBlockKeysFor
-	local keysOld, keys12 = cls.keys, KF and KF(cls, true) or cls.keys12
+	-- 28 Nov 2026 (Fable check B1): with the OLD block too, the target is where the spell is now in that layout (the
+	-- switch off, a Frost mage's direction: ForeverBlock.lua KeysFor(cls, false)); before, only 12 x 4 was translated,
+	-- so "Frostbolt (2)" stayed 2 for a Frost mage on the old block, where Frostbolt is on 1.
+	local twelve = ns.KeyBlockLayoutName and ns.KeyBlockLayoutName() == "12x4"
+	local keysOld = cls.keys
+	local keys12 = KF and KF(cls, twelve) or (twelve and cls.keys12 or cls.keys)
 	cls = setmetatable({ keys = keysOld, keys12 = keys12 }, { __index = cls })
 	local primary, any = {}, {}
 	for k12, def in pairs(cls.keys12) do
@@ -1239,10 +1244,12 @@ local function KeyMap(token)
 			end
 		end
 	end
-	for k, v in pairs(OLD_FIXED) do
-		map[k] = map[k] or v
+	if twelve then
+		for k, v in pairs(OLD_FIXED) do
+			map[k] = map[k] or v
+		end
 	end
-	return map, split
+	return map, split, twelve
 end
 ns.ForeverHowToKeyMap = KeyMap -- the offline check calls it
 
@@ -1265,14 +1272,27 @@ local function ClientName(en)
 	return en
 end
 
---- The text with its block keys in the layout this character uses. Unchanged with the old block.
+--- The text with its block keys in the layout this character uses. With the old block only where a key really moved
+--- (the "Swap keys" switch off, a direction such as Frost; Fable check B1, 28 Nov 2026), otherwise unchanged.
 local function LiveKeys(token, text, simpleOrder)
-	if type(text) ~= "string" or not (ns.KeyBlockLayoutName and ns.KeyBlockLayoutName() == "12x4") then
+	if type(text) ~= "string" then
 		return text
 	end
-	local map, split = KeyMap(token)
+	local map, split, twelve = KeyMap(token)
 	if not map then
 		return text
+	end
+	if not twelve then
+		local moved = next(split) ~= nil
+		for k, v in pairs(map) do
+			if v ~= k then
+				moved = true
+				break
+			end
+		end
+		if not moved then
+			return text
+		end
 	end
 	local loc = (ns.GetEffectiveLocaleCode and ns:GetEffectiveLocaleCode()) or "enUS"
 	-- pos/stop = where the token stands in `src`, so a split key can read the spell name written next to it
@@ -1393,12 +1413,12 @@ local LVL_LONG = { enUS = "level", enGB = "level", nlNL = "level", deDE = "Stufe
 --------------------------------------------------------------------------------
 local LVL_BEFORE = {
 	enUS = { "at", "from", "until", "before", "after", "about", "around" },
-	nlNL = { "vanaf", "vroegst", "voor", "vóór", "na", "tot", "van", "ongeveer", "rond" }, -- "op": LVL_AMBIG
-	deDE = { "mit", "ab", "frühestens", "vor", "nach", "bis", "von", "etwa", "ungefähr" },
-	frFR = { "au", "dès", "avant", "après", "du", "jusqu'à", "environ", "vers" },
+	nlNL = { "vanaf", "vroegst", "voor", "vóór", "na", "ongeveer", "rond" }, -- "op", "tot", "van": LVL_AMBIG
+	deDE = { "mit", "ab", "frühestens", "vor", "nach", "etwa", "ungefähr" }, -- "bis", "von": LVL_AMBIG
+	frFR = { "au", "dès", "avant", "après", "du", "environ", "vers" }, -- "jusqu'à": LVL_AMBIG
 	esES = { "el", "del" },
 	ptBR = { "do", "mínimo" }, -- "no": LVL_AMBIG ("no mínimo 20" = at the earliest)
-	ruRU = { "с", "С", "до", "До", "примерно", "около" }, -- "на": LVL_AMBIG
+	ruRU = { "с", "С", "примерно", "около" }, -- "на", "до": LVL_AMBIG
 }
 LVL_BEFORE.enGB, LVL_BEFORE.esMX = LVL_BEFORE.enUS, LVL_BEFORE.esES
 -- A level written AFTER its word: "20 at the earliest" (en). The other languages put the word in front (above).
@@ -1420,14 +1440,14 @@ local LVL_UNIT = {
 		"level", "keer", "vijand", "%" },
 	deDE = { "sekunde", "minute", "meter", "yard", "punkt", "stapel", "energie", "wut", "combo", "mana", "gesundheit",
 		"stufe", "mal", "gegner", "%" },
-	frFR = { "seconde", "minute", "mètre", "yard", "point", "cumul", "énergie", "rage", "combo", "mana", "vie", "niveau",
-		"fois", "ennemi", "%" },
+	frFR = { "seconde", "minute", "mètre", "yard", "point", "cumul", "énergie", "Énergie", "rage", "combo", "mana", "vie",
+		"niveau", "fois", "ennemi", "%" },
 	esES = { "segundo", "minuto", "metro", "yarda", "punto", "acumulaci", "energía", "ira", "combo", "maná", "salud",
 		"nivel", "vez", "veces", "enemigo", "%" },
 	ptBR = { "segundo", "minuto", "metro", "jarda", "ponto", "acúmulo", "energia", "raiva", "combo", "mana", "vida",
 		"nível", "vez", "vezes", "inimigo", "%" },
-	ruRU = { "сек", "мин", "метр", "ярд", "очк", "заряд", "энерг", "ярост", "комбо", "ман", "здоров", "уров", "раз",
-		"враг", "-го", "%" },
+	ruRU = { "сек", "мин", "метр", "ярд", "очк", "заряд", "энерг", "Энерг", "ярост", "комбо", "ман", "здоров", "уров",
+		"раз", "враг", "-го", "м ", "м.", "м,", "м)", "%" },
 }
 -- and hours in every language ("a buff of 2 hours": de "von 2 Stunden" read as a level in the first check run)
 for loc, w in pairs({ enUS = "hour", nlNL = "uur", deDE = "stunde", frFR = "heure", esES = "hora", ptBR = "hora",
@@ -1456,7 +1476,15 @@ end
 -- In nl "op", pt "no" and ru "на" stand in front of a level AND of a key ("Overpower op 2 (Battle Stance)"). A number
 -- of 10 or more is never a key (a key is one sign), so it is a level. For 1-9 the English text of the same section
 -- decides: a value is marked only as often as English marks it (English writes "at 4" for a level and "on 2" for a key).
-local LVL_AMBIG = { nlNL = { op = true }, ptBR = { no = true }, ruRU = { ["на"] = true } }
+-- 28 Nov 2026 (Fable check B2): "all" = a word that also counts things ("tot 5" combo points, "tot 4 totems", "in
+-- plaats van 15" Energy, fr "jusqu'à 15 Énergie", ru "до 45 м"): there EVERY value needs the English text's say-so.
+local LVL_AMBIG = {
+	nlNL = { op = true, tot = "all", van = "all" },
+	deDE = { bis = "all", von = "all" },
+	frFR = { ["jusqu'à"] = "all" },
+	ptBR = { no = true },
+	ruRU = { ["на"] = true, ["до"] = "all", ["До"] = "all" },
+}
 
 --- Translated text (as in the language tables, before LiveKeys) -> the English text of the same section; built once
 --- per language from the tables, which have the same sections in the same order.
@@ -1537,7 +1565,8 @@ local function MarkLevelWords(text, loc, short, budget)
 		local nxt = text:sub(e + 1, e + 24)
 		local mark = false
 		-- not part of a key, a decimal, a range or a talent rank ("F1", "1.5", "4-5", "2/2")
-		local whole = not prev1:find("[%w%-%./]") and not nxt:find("^[%-%.]%d") and not nxt:find("^%-")
+		-- and a decimal comma (nl/de/fr/es/pt/ru "1,5 seconde", Fable check B2)
+		local whole = not prev1:find("[%w%-%./,]") and not nxt:find("^[%-%.,]%d") and not nxt:find("^%-")
 			and not nxt:find("^%w") and not nxt:find("^/")
 		if whole and n and n >= 1 and n <= 60 then
 			local rest = nxt:gsub("^%s+", ""):lower()
@@ -1552,15 +1581,25 @@ local function MarkLevelWords(text, loc, short, budget)
 			-- the text's own level word already in front ("level 40 at the earliest", "nivel 20"): leave it
 			local own = word and (word:lower() == short:lower() or word:lower() == (LVL_LONG[loc] or "level"):lower()
 				or word:lower() == "level")
+			-- "- Talents: ... on Shift-F1, 25. ... on 3, 40." (Fable check B5): a number of 10+ (never a key) right after
+			-- ", " that ends the sentence is the level the list of spells comes at, in every language.
+			local tail = n >= 10 and pre:sub(-2) == ", " and (nxt == "" or nxt:find("^%.%s") or nxt:find("^%.$")
+				or nxt:find("^%.\n") or nxt:find("^%.%]"))
 			if own then
 				mark = false
-			elseif head then
+			elseif head or tail then
 				mark = true
 			elseif not unit and word and (before[word] or before[word:lower()]) then
 				mark = true
 			elseif not unit and word and ambig[word] then
 				-- a key or a level: 10+ is a level; 1-9 only as often as the English text marks that value
-				mark = n >= 10 or (budget ~= nil and (budget[n] or 0) > (used[n] or 0))
+				-- ("all": every value only as often as English marks it)
+				local byEnglish = budget ~= nil and (budget[n] or 0) > (used[n] or 0)
+				if ambig[word] == "all" then
+					mark = byEnglish
+				else
+					mark = n >= 10 or byEnglish
+				end
 			elseif not unit and lastEnd then
 				for _, c in ipairs(chain) do
 					if text:sub(lastEnd + 1, s - 1) == c then
@@ -2025,6 +2064,10 @@ local ORDER_EXTRA = {
 	WARLOCK = { heal = { "Drain Life" }, wand = "Shoot", situ = { { "Life Tap", "FHOWTO_EARLY_LIFETAP_FMT" } } },
 }
 
+-- 28 Nov 2026 (Fable check B3): a word in a Simple order that is no spell name but stands for the spell a block key casts
+-- now: the Paladin's "Seal (3)" = the "Seal of ..." on the block (English name pattern).
+local ORDER_ALIAS = { PALADIN = { Seal = "^Seal of " } }
+
 --- The spell names (English, as in ns.FOREVER_SPELL_IDS) an English text names, in the order it names them (the same
 --- whole-name rules as the grey "Not learned yet" line).
 local function SpellsIn(token, english)
@@ -2263,7 +2306,15 @@ local function EarlyBlock(token, opt)
 		-- and the up-close emergency (Raptor Strike, with a melee weapon; the Mage's Frost Nova).
 		local extra = ORDER_EXTRA[token] or {}
 		local skip = {}
-		if extra.auto then
+		-- 28 Nov 2026 (Fable check B4): only when a spell that starts it is known; a Hunter under 4 (no Serpent Sting,
+		-- no Arcane Shot) keeps Auto Shot as the step it is.
+		local autoBy = false
+		for _, s in ipairs(extra.by or {}) do
+			if now.byEn[s] then
+				autoBy = true
+			end
+		end
+		if extra.auto and autoBy then
 			skip[extra.auto] = true
 		end
 		if extra.close then
@@ -2281,9 +2332,34 @@ local function EarlyBlock(token, opt)
 		local seq = {}
 		for _, sec in ipairs((opt and opt.secs) or en) do
 			if OrderPart(sec[1], sec[2]) then
+				-- the spells where the text names them, plus a word that stands for "whichever one the block casts"
+				-- (ORDER_ALIAS: the Paladin's "Seal (3)", Fable check B3), sorted by their place in the text
+				local spots = {}
 				for _, enName in ipairs(SpellsIn(token, sec[2])) do
-					local k = now.byEn[enName]
-					if k and not skip[enName] then
+					spots[#spots + 1] = { pos = FindWord(sec[2], enName) or 0, en = enName }
+				end
+				for word, pat in pairs(ORDER_ALIAS[token] or {}) do
+					local p = FindWord(sec[2], word)
+					while p and sec[2]:sub(p + #word, p + #word + 2) == " of" do -- "Seal of ..." is a name, not the word
+						p = FindWord(sec[2], word, p + 1)
+					end
+					if p then
+						for _, k in ipairs(now.list) do
+							if k.en and k.en:find(pat) then
+								spots[#spots + 1] = { pos = p, en = k.en }
+								break
+							end
+						end
+					end
+				end
+				table.sort(spots, function(a, b)
+					return a.pos < b.pos
+				end)
+				local seen = {}
+				for _, s in ipairs(spots) do
+					local k = now.byEn[s.en]
+					if k and not skip[s.en] and not seen[k.code] then
+						seen[k.code] = true
 						seq[#seq + 1] = k.name .. " (**" .. k.label .. "**)"
 					end
 				end
@@ -2744,11 +2820,28 @@ lvlEv:SetScript("OnEvent", function(_, event)
 	lvlQueued = true
 	C_Timer.After(1, function()
 		lvlQueued = false
-		if ns.ForeverHowToPlayRefreshDirection then
-			pcall(ns.ForeverHowToPlayRefreshDirection)
+		if ns.ForeverHowToPlayRefreshLive then
+			pcall(ns.ForeverHowToPlayRefreshLive)
 		end
 	end)
 end)
+
+--- 28 Nov 2026 (Fable check A1): after a new spell, a level or money, only the How you play page is filled again, and
+--- with refresh = true so it keeps its scroll place. It used to call the whole overview's fill without it, which reset
+--- the scroll of whatever page was open (Professions, Trainer ...) on every SPELLS_CHANGED.
+function ns.ForeverHowToPlayRefreshLive()
+	RefreshDirection()
+	if ns.ForeverOverviewRefreshPage then
+		ns.ForeverOverviewRefreshPage("play")
+	end
+	if win and win:IsShown() and shown then
+		win.body:SetText(Body(shown))
+		win.child:SetHeight(win.body:GetStringHeight() + 20)
+	end
+	if ns.ForeverOrderPanelRefresh then
+		ns.ForeverOrderPanelRefresh()
+	end
+end
 
 --------------------------------------------------------------------------------
 -- 28 Nov 2026: the ORDER PANEL. Rob via Sparring 28-11, letterlijk: "Kan er een klein schermpje komen wat links in de
@@ -2842,10 +2935,13 @@ local function ClassOrderSecs(token)
 end
 
 --- The panel's lines for this character, or nil with the reason.
-local function OrderPanelLines(token)
+local function OrderPanelLines(token, early)
 	local lvl = UnitLevel and UnitLevel("player") or 1
 	local body
-	if IsEarly(token) then
+	if early == nil then
+		early = IsEarly(token)
+	end
+	if early then
 		local _, b = EarlyBlock(token, { compact = true })
 		body = b
 	else
@@ -2964,15 +3060,22 @@ local function OrderPanelUpdate()
 		opWhy = "no class yet"
 		return
 	end
-	if not ns.IsForeverOrderPanelOn() then
-		opWhy = OrderPanelMode() == false and "switched off (your choice)"
+	-- 28 Nov 2026 (Fable check A2): the early block once per update (it was worked out three times).
+	local mode = OrderPanelMode()
+	local early = IsEarly(token)
+	local on = mode
+	if on == nil then
+		on = early
+	end
+	if not on then
+		opWhy = mode == false and "switched off (your choice)"
 			or "automatic: off above the 'Until level' block (switch it on yourself on the Keys tab or with /mh order)"
 		if op then
 			op:Hide()
 		end
 		return
 	end
-	local body, why = OrderPanelLines(token)
+	local body, why = OrderPanelLines(token, early)
 	if not body then
 		opWhy = "on, but " .. tostring(why)
 		if op then
@@ -2983,14 +3086,22 @@ local function OrderPanelUpdate()
 	local f = BuildOrderPanel()
 	local locked = ns.IsForeverOrderPanelLocked()
 	f:EnableMouse(not locked)
+	-- 28 Nov 2026 (Fable check A3): locked = the wheel goes through too (camera zoom); Shift+scroll only when unlocked.
+	if f.EnableMouseWheel then
+		f:EnableMouseWheel(not locked)
+	end
 	if f.lock then
 		f.lock:SetNormalTexture(locked and "Interface\\Buttons\\LockButton-Locked-Up"
 			or "Interface\\Buttons\\LockButton-Unlocked-Up")
 	end
 	local lvl = UnitLevel and UnitLevel("player") or 1
-	f.head:SetText(ns:L("FORDER_TITLE_FMT"):format(lvl))
-	f.body:SetText(Format(body))
-	f:SetHeight(math.max(40, (f.head:GetStringHeight() or 12) + (f.body:GetStringHeight() or 12) + 22))
+	local head, text = ns:L("FORDER_TITLE_FMT"):format(lvl), Format(body)
+	if f._mhHead ~= head or f._mhText ~= text then -- only when it changed
+		f._mhHead, f._mhText = head, text
+		f.head:SetText(head)
+		f.body:SetText(text)
+		f:SetHeight(math.max(40, (f.head:GetStringHeight() or 12) + (f.body:GetStringHeight() or 12) + 22))
+	end
 	f:Show()
 	opWhy = ("shown (%s, %s)"):format(OrderPanelMode() == nil and "automatic" or "your choice",
 		ns.IsForeverOrderPanelLocked() and "locked" or "can be dragged")
@@ -3073,7 +3184,8 @@ do
 	end)
 	if C_Timer and C_Timer.NewTicker then
 		C_Timer.NewTicker(5, function()
-			if op and op:IsShown() then
+			-- not in combat: nothing on the panel changes in a fight, and the events refresh it right after
+			if op and op:IsShown() and not (InCombatLockdown and InCombatLockdown()) then
 				ns.ForeverOrderPanelRefresh()
 			end
 		end)
