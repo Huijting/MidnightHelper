@@ -370,7 +370,7 @@ for k, v in pairs({
 	FREP_R_CENARION_5 = "patrones de sastrería y diseños de herrería",
 	FREP_HOW_NIGHTCLAW = "Entrega orejas de cultistas en Isla Zephras.",
 	FREP_R_NIGHTCLAW_7 = "Ardilla Ventarrosombra (una mascota)",
-	FREP_HOW_MERCHANT = "Libranzas del artesano (cada una una vez al día), la misión de la Etiqueta de envío (2000 puntos) y cajas llenas a partir de Amistoso.",
+	FREP_HOW_MERCHANT = "Libranzas del artesano (cada una una vez al día), la misión de la Etiqueta de envío (2000 puntos) y, a partir de Amistoso, una caja vacía con un Recibo de entrega falsificado.",
 	FREP_R_MERCHANT_5 = "recetas por Favor del mercader",
 	FOV_FIND_SEC_RARE = "Criaturas raras",
 	FRARE_SUB = "Criaturas raras con un motivo para ir: una mascota, una misión, una receta o buen botín. Solo las que tu bando puede atacar, la más cercana primero. No se marca nada: el juego no nos dice a quién has matado.",

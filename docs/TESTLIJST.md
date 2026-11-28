@@ -42,6 +42,13 @@ genoeg (geen nieuwe bestanden).
 - [ ] Hunter, How you play → What comes later: een regel "- 10, which pet: tame a cat …" (stal, Dismiss is niet genoeg,
       voeren).
 - [ ] (Wie kan) een Duitse/Franse/Spaanse client: de pagina in die taal, met de spelnamen van die client.
+- [ ] Characters → Reputations, de uitleg bij Azeroth Commerce Authority / Durotar Supply and Logistics: "…, the Shipping
+      Label quest (2000 points), and from Friendly an empty crate with a Forged Delivery Receipt." (was: "filled crates
+      after Friendly"; Rob via Sparring: *"ja"*).
+- [ ] Alleen als het zo uitkomt (Rob via Sparring: *"Punt 1 hoef je pas te doen als het zo uitkomt in het spel"*): bij een
+      kampvuur met TWEE spelers — mag elke speler een camp feature zetten, ook twee van dezelfde soort? MH's How you play
+      zegt "each kind of feature only once per camp", Blizzards artikel zegt "each player may add one feature". Zeg wat je
+      ziet; dan passen we de tekst aan.
 
 ## 28 nov (avond) — FOREVER Craftsman's Writs (HERSTART: nieuwe bestanden)
 

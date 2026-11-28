@@ -2138,7 +2138,7 @@ for k, v in pairs({
 	FREP_HOW_NIGHTCLAW = "Rends des oreilles de cultistes sur l'Île de Zéphras.",
 	FREP_R_NIGHTCLAW_7 = "Écureuil trombenoire (une mascotte)",
 	FREP_R_NIGHTCLAW_8 = "Nightclaw Mantle",
-	FREP_HOW_MERCHANT = "Des Commissions d'artisan (chacune une fois par jour), la quête de l'Étiquette d’envoi (2000 points), et des caisses remplies après Amical.",
+	FREP_HOW_MERCHANT = "Des Commissions d'artisan (chacune une fois par jour), la quête de l'Étiquette d’envoi (2000 points), et, à partir d'Amical, une caisse vide avec un Faux reçu de livraison.",
 	FREP_R_MERCHANT_5 = "des recettes contre de la Faveur marchande",
 	FREP_HOW_BG = "Joue ce champ de bataille.",
 	FREP_R_BG_8 = "1 Point d’héritage pour ton compte",

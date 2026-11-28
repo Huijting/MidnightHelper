@@ -1049,7 +1049,7 @@ for k, v in pairs({
 	FREP_HOW_NIGHTCLAW = "Entrega orejas de cultistas en Isla de Zephras.",
 	FREP_R_NIGHTCLAW_7 = "Ardilla ventosombra (una mascota)",
 	FREP_R_NIGHTCLAW_8 = "Nightclaw Mantle",
-	FREP_HOW_MERCHANT = "Libranzas del artesano (cada una una vez al día), la misión de la Etiqueta de envíos (2000 puntos) y cajas llenas a partir de Amistoso.",
+	FREP_HOW_MERCHANT = "Libranzas del artesano (cada una una vez al día), la misión de la Etiqueta de envíos (2000 puntos) y, a partir de Amistoso, una caja vacía con un Albarán falsificado.",
 	FREP_R_MERCHANT_5 = "recetas por Favor de mercader",
 	FREP_HOW_BG = "Juega este campo de batalla.",
 	FREP_R_BG_8 = "1 Punto de legado para tu cuenta",

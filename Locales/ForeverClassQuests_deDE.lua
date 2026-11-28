@@ -2124,7 +2124,7 @@ for k, v in pairs({
 	FREP_HOW_NIGHTCLAW = "Gib Ohren von Kultisten auf der Insel Zephras ab.",
 	FREP_R_NIGHTCLAW_7 = "Schattenwindeichhörnchen (ein Haustier)",
 	FREP_R_NIGHTCLAW_8 = "Nightclaw Mantle",
-	FREP_HOW_MERCHANT = "Handwerksverfügungen (jede einmal am Tag), die Quest mit dem Versandetikett (2000 Punkte) und gefüllte Kisten ab Freundlich.",
+	FREP_HOW_MERCHANT = "Handwerksverfügungen (jede einmal am Tag), die Quest mit dem Versandetikett (2000 Punkte) und ab Freundlich eine leere Kiste mit einem Gefälschten Lieferbeleg.",
 	FREP_R_MERCHANT_5 = "Rezepte für Händlergunst",
 	FREP_HOW_BG = "Spiel dieses Schlachtfeld.",
 	FREP_R_BG_8 = "1 Vermächtnispunkt für deinen Account",

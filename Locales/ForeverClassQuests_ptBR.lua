@@ -933,7 +933,7 @@ for k, v in pairs({
 	FREP_HOW_NIGHTCLAW = "Entregue orelhas de cultistas na Ilha de Zefras.",
 	FREP_R_NIGHTCLAW_7 = "Esquilo Umbréolo (uma mascote)",
 	FREP_R_NIGHTCLAW_8 = "Nightclaw Mantle",
-	FREP_HOW_MERCHANT = "Escrituras do Artífice (cada uma uma vez por dia), a missão da Etiqueta de Envio (2000 pontos) e caixas cheias depois de Respeitado.",
+	FREP_HOW_MERCHANT = "Escrituras do Artífice (cada uma uma vez por dia), a missão da Etiqueta de Envio (2000 pontos) e, a partir de Respeitado, uma caixa vazia com um Recibo de Entrega Forjado.",
 	FREP_R_MERCHANT_5 = "receitas por Favor Mercantil",
 	FREP_HOW_BG = "Jogue neste campo de batalha.",
 	FREP_R_BG_8 = "1 Ponto de Legado para a sua conta",

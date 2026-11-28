@@ -1,5 +1,14 @@
 # Midnight Helper — waar we staan
 
+## ▶▶ 28 nov avond (Bouwchat 28-11 (2)): reputatie-uitleg kratten voorzichtiger (`/reload`; geen tag)
+
+Rob via Sparring, letterlijk *"ja"* op: "Zeg ja op 2 als de bouwchat die zin voorzichtiger mag maken. Punt 1 hoef je pas
+te doen als het zo uitkomt in het spel." → FREP_HOW_MERCHANT in 8 talen: "filled crates after Friendly" vervangen door
+"from Friendly an empty crate with a Forged Delivery Receipt" (beide rondes: Receipt vanaf Friendly → +reputatie).
+Itemnaam 262902 GEMETEN (DB2 Forever 71139): de Gefälschter Lieferbeleg, fr Faux reçu de livraison, es Albarán
+falsificado, esMX Recibo de entrega falsificado, pt Recibo de Entrega Forjado, ru Поддельная накладная на доставку.
+Kampregel (`ForeverHowToPlay.lua:40`): NIET veranderd; testpunt voor Rob (kampvuur met twee spelers) in TESTLIJST.
+
 ## ▶▶ 28 nov avond (Bouwchat 28-11 (2)): Forever-pagina "What is what" GEBOUWD (`/reload`; geen tag)
 
 Rob via Sparring, letterlijk: *"... een soort info-pagina maken voor het forever-gedeelte ..."* → *"allebei"* → *"beide
