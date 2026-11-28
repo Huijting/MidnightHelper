@@ -31,9 +31,12 @@ Offline getest (login_test: nep-lettertype dat pas na een tweede keer tekent, en
 test FAALT op het v5.12.0-bestand en SLAAGT nu), NIET in het spel. Testen kan alleen met een volledige HERSTART van het
 spel (het gebeurt alleen bij de eerste start, niet na `/reload`).
 - [ ] ❌ b3ae7d3 werkte NIET (Rob, 28 nov: *"WEER BLANCO SCHERM, NA OPNIEUW OPSTARTEN"*; why zei "shown").
-- [ ] Tweede poging (blind opnieuw zetten na 0,5/1/2/4/8/15/30/60/120 s): spel helemaal afsluiten en opnieuw starten,
+- [x] Tweede poging (blind opnieuw zetten na 0,5/1/2/4/8/15/30/60/120 s): spel helemaal afsluiten en opnieuw starten,
       inloggen. Het schermpje "What to press" toont de volgorde binnen een paar seconden, geen lege doos. (Rob zag met
-      b3ae7d3 dat het zich na een tijdje vanzelf vulde.)
+      b3ae7d3 dat het zich na een tijdje vanzelf vulde.) ✅ Rob in-game, 28 nov, 331fe1b: *"ik ben net weer even helemaal
+      uitgelogd en opnieuw ingelogd. En mijn hunt erop gestart en ik kreeg nu in één keer het goede schermpje ingevuld
+      met de order nou dat ik moet drukken."* (of het een volledige spelherstart was of uitloggen naar het
+      characterscherm, zei hij niet precies)
 - [ ] Is de doos na 20 seconden nog leeg: typ `/mh order why` en stuur de regel. Daarin staat "font and text set again N
       of 9 times since login" en "body N characters" (of er tekst is die niet tekent).
 

@@ -21,7 +21,10 @@ naar de repo, dus Forever laadde wel b3ae7d3. Rob daarna, letterlijk: *"dat blan
 (na seconden tot minuten, zonder /reload; AFGELEID: een latere tekstwijziging zette de tekst opnieuw). FIX 2: na het
 eerste tonen in een sessie BLIND font + tekst opnieuw op 0,5/1/2/4/8/15/30/60/120 s (REFONT_AT; zoals S.RefreshFonts het
 overzicht herstelt; AFGELEID dat het hier ook helpt); why toont "font and text set again N of 9 times since login" en
-"body N characters". login_test 3/3 (ook "lies": een breedte maar niets getekend). Rob: één volledige herstart.
+"body N characters". login_test 3/3 (ook "lies": een breedte maar niets getekend). ✅ Rob in-game (331fe1b): *"ik ben
+net weer even helemaal uitgelogd en opnieuw ingelogd ... ik kreeg nu in één keer het goede schermpje ingevuld"* (volledige
+herstart of alleen uitloggen: niet precies gezegd). Hotfix 5.12.1: wacht op Robs go (Sparring vraagt het); GEEN tag.
+Writs (idee 1): Rob *"Ja, ik volg je advies"* → meetronde a-e loopt (mh-research), nog niet bouwen.
 
 ## ▶▶ 28 nov avond (Bouwchat 28-11): RELEASE 5.12.0 (Rob via Sparring, letterlijk: "Go")
 
