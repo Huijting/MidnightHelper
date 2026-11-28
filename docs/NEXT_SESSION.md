@@ -1,5 +1,19 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ STAND 28 nov avond (Bouwchat 28-11, context bijna vol → OPVOLGER)
+
+Laatste commit: zie git log (alles gepusht, geen open werk op main). Uit: 5.12.0 en hotfix 5.12.1 staan op CurseForge.
+VOLGENDE OPDRACHT (Rob, via Sparring: *"... een soort info-pagina maken voor het forever-gedeelte ..."* → *"allebei"*):
+pagina "What is what" in het Forever-overzicht — opzet staat in IDEEEN.md (bovenaan "Ja"): plek = groep tandwiel naast
+Tools/Commands, per onderwerp 2-3 zinnen (wat, hoe kom je eraan, wat levert het op) + knop "Show me" naar de plek in MH +
+zoekbalk; 15 onderwerpen voorgesteld. Werkwijze (huisregel): twee ONAFHANKELIJKE onderzoeksrondes (mh-research, en Fable
+mag voor feitenteksten), vergelijken, verschil = weglaten of eerst meten; dan mh-writer (eenvoudig + 7 talen, clientnamen).
+Wacht op Sparrings ok op de opzet vóór het bouwen. Site: SITE_SEIN-regel, de site-chat bouwt.
+Nog open bij Rob (TESTLIJST): Craftsman's Writs (8 punten, HERSTART), schermpje warrior 2-3/schakelaar/level 10+/why/
+slotje, Quiet helpers-namen, Druid 18 lvl-check, de 7 Fable-fixpunten.
+Bekende niet-gebouwde punten: Fable B6 (Stormstrike 25 vs 40: uitzoeken), B7 (Enchanting-route), B8 (toets van een nog
+niet gekende spell), B10 (ontwerp boven 10, Robs keuze); kratten-idee 2 en dungeon-idee 3 (IDEEEN, "ja, later").
+
 ## ▶▶ 28 nov avond (Bouwchat 28-11): Craftsman's Writs GEBOUWD (HERSTART: nieuwe bestanden; geen tag)
 
 Rob via Sparring, letterlijk: *"Ja, op A en B."* (A = beloningregel met "(Wowhead)", B = klant + plek uit ATT, ontbrekend

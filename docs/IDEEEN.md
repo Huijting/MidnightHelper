@@ -1046,6 +1046,20 @@ gebruiken."* Uitslag (bouwchat 15-11, alleen op main, NIET in het spel gezien):
 Hier komt wat Rob goedkeurt, ook wat hij rechtstreeks in de bouwchat vraagt (Rob, 10 nov: *"ja we willen het op 1
 lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met de commit erbij. Na zijn test naar **Af**.
 
+### Forever: pagina "What is what" — elk Forever-woord in 2-3 zinnen, met een knop naar de plek in MH — ✅ JA, NU (28 nov)
+- Bron: Rob 28 nov (via Sparring 28-11), letterlijk: *"misschien moeten we inmiddels ook weer een soort info-pagina maken
+  voor het forever-gedeelte. Met wat het allemaal is eigenlijk. Want ik heb werkelijk geen idee wat die writs zijn."* →
+  op "eerst in het spel, daarna de site": *"allebei"*. Spel: F. Voor wie: N.
+- Opzet (naar Sparring 28 nov): nieuwe pagina in het Forever-overzicht, groep tandwiel (naast Tools en Commands), per
+  onderwerp: wat het is, hoe je eraan komt, wat het oplevert, en een knop "Show me" naar die plek in MH; elk onderwerp ook
+  vindbaar in de zoekbalk. Onderwerpen (voorstel, 15): Craftsman's Writs + Sealed Writs; Waylaid Crates + Shipping Label;
+  Merchant's Favor; de handelsgroepen (Azeroth Commerce Authority / Durotar Supply and Logistics) en het handelskamp;
+  Coin Pouch; Legacy Points; Camping + camp features; Dual Spec; spell ranks; class reagents en munitie; Talented en
+  perks; Rested XP; Resurrection Sickness + Spirit Healer; class quests; Comprehend Scroll (mage).
+- Feiten: twee onafhankelijke rondes (mh-research + Fable), vergelijken, verschil = weglaten of eerst meten; daarna
+  mh-writer (eenvoudig + 7 talen, spelnamen = clientnaam). Site volgt via SITE_SEIN (site-chat).
+- Stand: opzet bij Sparring; nog niets gebouwd.
+
 ### Forever: Craftsman's Writs — welke writ, wat maken, voor wie, waar (idee 1 uit Gulli_by) — ✅ JA + GEBOUWD 28 nov
 - Bron: Rob 28 nov (via Sparring 28-11), letterlijk: *"Ja, ik begin met 1 en met 2 en 3 gaan we zeker nog doen."* Spel: F.
   Voor wie: N. Gulli's 9 addons zijn GPLv3 (GEMETEN door mh-research): GEEN code of data van Gulli, alleen het idee.
