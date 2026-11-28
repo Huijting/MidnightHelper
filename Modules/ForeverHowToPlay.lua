@@ -2960,6 +2960,8 @@ end
 ns.ForeverOrderPanelLines = OrderPanelLines -- the offline check calls it
 
 local OP_W = 300
+-- seconds after the panel first shows in a session at which font and text are set again (see OrderPanelUpdate)
+local REFONT_AT = { 0.5, 1, 2, 4, 8, 15, 30, 60, 120 }
 
 local function BuildOrderPanel()
 	if op then
@@ -3137,6 +3139,32 @@ local function OrderPanelUpdate()
 			C_Timer.After(1, ns.ForeverOrderPanelRefresh)
 		end
 	end
+	-- 28 Nov 2026, second round (Rob after a full restart with b3ae7d3: "WEER BLANCO SCHERM, NA OPNIEUW OPSTARTEN"; /mh
+	-- order why said "shown": the width check saw a width while nothing was drawn). So do not trust a measurement: the
+	-- first time the panel shows in a session, set font and text again BLINDLY at 0.5, 1, 2, 4, 8 and 15 s, the way the
+	-- overview cures the same first-start fault (ForeverStyle.lua S.RefreshFonts) and the old 5 s look did by accident.
+	if not f._mhRefontPlan and C_Timer and C_Timer.After then
+		f._mhRefontPlan, f._mhRefonts = true, 0
+		local Style2 = ns.ForeverStyle
+		-- 30/60/120 too: Rob, with b3ae7d3, saw the empty panel fill by itself after "a while" (he looked away; seconds to
+		-- minutes), AFGELEID when a later change of the text set it again.
+		for _, sec in ipairs(REFONT_AT) do
+			C_Timer.After(sec, function()
+				local th = Style2 and Style2.T and Style2.T()
+				if not f._mhGameFont and th and Style2.Font then
+					Style2.Font(f.body, th.fonts.text, 13, th.fallback.text)
+					Style2.Font(f.head, th.fonts.head2, 14, th.fallback.head2)
+				end
+				local h, b = f.head:GetText() or "", f.body:GetText() or ""
+				f.head:SetText("")
+				f.head:SetText(h)
+				f.body:SetText("")
+				f.body:SetText(b)
+				f:SetHeight(math.max(40, (f.head:GetStringHeight() or 12) + (f.body:GetStringHeight() or 12) + 22))
+				f._mhRefonts = (f._mhRefonts or 0) + 1
+			end)
+		end
+	end
 	f:SetHeight(math.max(40, (f.head:GetStringHeight() or 12) + (f.body:GetStringHeight() or 12) + 22))
 	if drawn then
 		f._mhTries = 0
@@ -3147,6 +3175,8 @@ local function OrderPanelUpdate()
 		opWhy = ("shown, but the text draws nothing yet (MH's font not loaded after a fresh login): try %d, again in 1 s")
 			:format(f._mhTries or 0)
 	end
+	opWhy = opWhy .. ("; font and text set again %d of %d times since login%s; body %d characters"):format(
+		f._mhRefonts or 0, #REFONT_AT, f._mhGameFont and ", now the game font" or "", #(f.body:GetText() or ""))
 end
 
 function ns.SetForeverOrderPanel(on)

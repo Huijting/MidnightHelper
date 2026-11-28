@@ -14,6 +14,14 @@ nothing yet … try N" (zei eerst ten onrechte "shown"). Test scratch login_test
 SetFont / nooit; geen spells bij login, later SPELLS_CHANGED): 2/2; tegenproef login_old: het v5.12.0-bestand FAALT op
 "the body DRAWS". live_test ALL PASSED. Niet in het spel getest (kan alleen met een volledige herstart). GEEN tag:
 hotfix-release alleen op Robs go (Sparring vraagt het).
+❌ TWEEDE RONDE: b3ae7d3 werkte NIET in het spel. Rob, letterlijk: *"WEER BLANCO SCHERM, NA OPNIEUW OPSTARTEN"*; `/mh order
+why` (screenshot, GEMETEN door Sparring): "order panel: on (setting: always on); shown (your choice, locked)" = de
+breedtemeting zag een breedte terwijl er niets tekende. GEMETEN: `_forever_/Interface/AddOns/MidnightHelper` is een symlink
+naar de repo, dus Forever laadde wel b3ae7d3. Rob daarna, letterlijk: *"dat blanke schermpje werd in 1 keer wel gevuld"*
+(na seconden tot minuten, zonder /reload; AFGELEID: een latere tekstwijziging zette de tekst opnieuw). FIX 2: na het
+eerste tonen in een sessie BLIND font + tekst opnieuw op 0,5/1/2/4/8/15/30/60/120 s (REFONT_AT; zoals S.RefreshFonts het
+overzicht herstelt; AFGELEID dat het hier ook helpt); why toont "font and text set again N of 9 times since login" en
+"body N characters". login_test 3/3 (ook "lies": een breedte maar niets getekend). Rob: één volledige herstart.
 
 ## ▶▶ 28 nov avond (Bouwchat 28-11): RELEASE 5.12.0 (Rob via Sparring, letterlijk: "Go")
 
