@@ -6,7 +6,14 @@ Op het advies "5.12.1 met alleen de reparatie van het lege schermpje. Ook de kle
 mee … ja, nu doen". Inhoud: alles sinds v5.12.0 (b3ae7d3 + 331fe1b leeg schermpje, e0d6396 esMX, d8769c5 CF-beschrijving,
 docs), GEEN Writ-code. Beide toc's 5.12.1; CHANGELOG_5121_1/_2; RELEASE_NOTES = docs/CURSEFORGE_5.12.1.md (cmp: gelijk);
 CHANGELOG.md; SITE_SEIN (getagd). Robs test van 331fe1b was een VOLLEDIGE herstart (*"Ik had wel helemaal afgesloten en
-toen opnieuw opgestart."*). Upload: zie de regel hieronder zodra gemeten.
+toen opnieuw opgestart."*). Tag v5.12.1 op cb2886b; run 46170108465 groen; log: beide zips "Success!" naar CurseForge,
+Wago en GitHub (GEMETEN). CF-API toonde om ~17:26 UTC nog 5.12.0 (verwerking); SITE_SEIN staat op "getagd" tot de API het
+bestand toont — volgende chat: `scratch cfcheck.py` en dan op "staat op CurseForge" zetten.
+WRITS meetronde a-e (mh-research 28 nov, alleen lezen): ATT `.contrib/.db/forever/expansion features/craftsman's writs.lua`
+(commit 61f8b93), 150 = 45/60/45, 5 beroepen; DB2 ItemSparse 264011-264160; quest = item-169800 (264011→94004), elke writ
+isDaily; beloning 75/125/200 rep (Azeroth Commerce Authority / Durotar Supply and Logistics) + Coin Pouch 284584 = alleen
+Wowhead + guides (ATT mist het); GEEN Merchant's Favor. Klant/plek: ATT = overgenomen van Wowhead (één bron); 22 zonder
+klant in ATT. Keuze A (beloningregel) en B (ATT/Wowhead als één bron) ligt bij Rob via Sparring. NOG NIET GEBOUWD.
 
 ## ▶▶ 28 nov avond (Bouwchat 28-11): BUG in 5.12.0 — leeg volgorde-schermpje na een verse login → GEREPAREERD (geen tag)
 
