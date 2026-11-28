@@ -9,7 +9,10 @@ GEMETEN, 5691 bytes, zonder beta-zin zoals 5.10/5.11); CHANGELOG.md; SITE_SEIN (
 "restart once" in de notitie. ✅ STAAT OP CURSEFORGE (GEMETEN, CF-API): 9870104 MidnightHelper-v5.12.0.zip (12.x) en
 9870179 MidnightHelper-v5.12.0-forever.zip (1.60.1), release; run 46152707584 groen; log: CurseForge/Wago/GitHub "Success!"
 voor beide zips. Site-chat: site live op 5.12.0 (built_from 4c7eb22).
-Rob zelf: CURSEFORGE_DESCRIPTION.md is NIET bijgewerkt (het volgorde-schermpje staat er nog niet in) — optioneel.
+CURSEFORGE_DESCRIPTION.md BIJGEWERKT na de release (Rob via Sparring, letterlijk: *"Ik volg je advies en [als] alles klaar
+is"*): Forever "A start that grows with you" + "What to press, on your screen" (Your class), toetswissel + Druid/Rogue
+in de key block-regel, *Route to 300* + "Reagents, ammo and bags" (Gear, bags and professions), "One window at a time"
+(In both games). Plakken op CF = Robs werk (Edit Project → Description, Markdown).
 NA de release (komt mee in de volgende): esMX.lua FMAC_S_ROGUE_BLADEFLURRY "Aluvión de acero" (GEMETEN SpellName 13877:
 esES "Ráfaga con espada" = pack klopt, esMX "Aluvión de acero"; How you play esMX had het al, de Stealth-schakelaar noemt
 de spell niet). fr "Mutiler" = Maul (6807), staat alleen bij de druid-beer: klopt; Mutilate = "Estropier" (399956).

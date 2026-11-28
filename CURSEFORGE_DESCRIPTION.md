@@ -37,6 +37,13 @@ from Retail to **Forever** and install it there as well. You get help made for l
   beginners make, with the keys of your own key block. Pick one of your three talent trees, each in one plain
   sentence: *How you play* then names your armour, your weapon and which spells need a shield, and *Do this now* names
   your next talent point.
+- **A start that grows with you**: under level 10, *How you play* begins with a block that grows level by level: the
+  keys you can press now, the order to press them in, what to learn at your trainer right now (and how much money you
+  still need), and your next new spell with its key. Every level in the texts reads "lvl", so you see at a glance when a
+  spell comes.
+- **What to press, on your screen**: a small panel with that same order and the lines for low health or mana. Drag it
+  where you like, size it with Shift+scroll, lock it with the lock. On by itself under level 10; switch it on for any
+  level on the *Keys & macros* tab or with `/mh order`.
 - **Which weapon?** for every class: which weapon kinds suit you, which you can already use, and where you learn the
   others, for your level and race. The stats line says what counts most for you first: weapon damage per second, or
   spell damage and healing.
@@ -56,7 +63,9 @@ from Retail to **Forever** and install it there as well. You get help made for l
 - **A key block for every class**: the same task on the same key on every character, the old block or **12 x 4** (see
   *In both games* below). In Forever, Ctrl holds your bandage, health and mana potion, healthstone and trinket,
   Shift-Space can call your fastest mount, and the buttons show what the key does right now, also in Bear Form or Cat
-  Form. A new character gets your bar layout with one click.
+  Form. A new character gets your bar layout with one click. A better spell takes the main key when you learn it
+  (Hunter's Mark, Arcane Blast, Frostbolt for Frost, Stormstrike, Mutilate or Hemorrhage), and MH tells you once. Druid
+  caster keys do nothing in Bear or Cat Form, and a Rogue's cooldowns do not break Stealth.
 - **Missing buffs, in words**: *Blessing of Might is not on you. Click the icon to cast it.* One click casts it on you
   in your highest rank, whatever you target, and small icons show the other buffs you miss. It also warns when a buff
   runs out soon, but not while a stronger one from another player is still on you. Buffing others? Mage, Priest,
@@ -79,7 +88,9 @@ from Retail to **Forever** and install it there as well. You get help made for l
 - **Professions**: where you get a recipe or an ingredient (and a warning when the answer may be old Classic data),
   what to make for your next skill point, an arrow to your profession trainer, and a card per profession: what it
   does, the tool it needs and where to buy it. Forgot your Skinning Knife? MH names the nearest vendor the moment the
-  game says you need it.
+  game says you need it. *Route to 300* shows the whole way up for each profession, with one shopping list.
+- **Reagents, ammo and bags**: MH tells you when you run short of a class reagent or of ammo, with the nearest seller
+  and a big alert before you run out, and when there is a usable or bigger bag in your bags.
 
 #### Dungeons and groups
 
@@ -113,6 +124,8 @@ from Retail to **Forever** and install it there as well. You get help made for l
 - **You picked up an upgrade**: when gear that clearly beats what you wear lands in your bags, a short message on your
   screen says so.
 - **Top macros per class and spec**, ready to make with one click.
+- **One window at a time**: opening a Midnight Helper window closes the others, with **Back** and **Home** to go
+  where you were. Rather keep several open? There is a setting for that.
 - **Which click heals what**: a big card with a drawn mouse shows the heals on your group frames, layer by layer, live.
   Print it with your key block from midnighthelper.com. In Forever, MH can also put the heals, dispels and res your
   character knows on your DandersFrames group frames, and keep them up to date (Druid, Priest, Paladin, Shaman).
