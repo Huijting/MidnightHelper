@@ -4,6 +4,14 @@ local changelogFrame
 
 local CHANGELOG_ENTRIES = {
 	{
+		version = "5.12.1",
+		lines = {
+			-- 28 Nov 2026, hotfix on Rob's "En ik volg ook hier uiteraard weer je advies." (via Sparring 28-11).
+			"CHANGELOG_5121_1",
+			"CHANGELOG_5121_2",
+		},
+	},
+	{
 		version = "5.12.0",
 		lines = {
 			-- 28 Nov 2026, released on Rob's "Go" (via Sparring 28-11).

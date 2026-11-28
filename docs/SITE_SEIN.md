@@ -28,6 +28,17 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 28 nov 2026 — HOTFIX 5.12.1 — GETAGD
+- Tag + commit:   v5.12.1 / (de release-commit, zie git log "Release 5.12.1")
+- Status:         getagd ("staat op CurseForge" zodra de CF-API het bestand toont)
+- Mag op de site: ja zodra het op CurseForge staat (Rob via Sparring: *"En ik volg ook hier uiteraard weer je advies."*).
+                  Cijferstrook: versie 5.12.1, datum 28 nov 2026. Nieuws hoeft niet: alleen reparaties.
+- Speler ziet:    het "What to press"-schermpje (Forever) is na het starten van het spel niet meer leeg; esMX: Blade
+                  Flurry heet in de macrotekst "Aluvión de acero".
+- Knoplabels:     geen nieuwe
+- Commando's:     geen nieuwe
+- Spel:           Forever
+
 ## 28 nov 2026 — RELEASE 5.12.0 (alle regels van 27 en 28 nov hieronder) — STAAT OP CURSEFORGE
 - Tag + commit:   v5.12.0 / 4c7eb22 (run 46152707584 groen)
 - Status:         staat op CurseForge (bestanden 9870104 Midnight, 9870179 Forever; Release; GEMETEN via de CF-API)

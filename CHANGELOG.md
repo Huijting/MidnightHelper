@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file.
 
+## 5.12.1
+
+📌 **2026-11-28, HOTFIX (Rob via Sparring 28-11, letterlijk: "Ik had wel helemaal afgesloten en toen opnieuw opgestart. En
+ik volg ook hier uiteraard weer je advies.", op het advies "5.12.1 met alleen de reparatie van het lege schermpje … ja, nu
+doen"; geen beta).** Commits v5.12.0..HEAD: b3ae7d3 + 331fe1b (leeg volgorde-schermpje na een verse start: meten, daarna
+blind font + tekst opnieuw op 0,5-120 s), e0d6396 (esMX Blade Flurry "Aluvión de acero"), d8769c5 (CF-beschrijving),
+docs. In-game: CHANGELOG_5121_1 en _2. `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.12.1.md` (byte-gelijk). Geen nieuwe
+bestanden. Getest door Rob in het spel: het schermpje na een volledige herstart gevuld (331fe1b). Geen Writ-code.
+
 ## 5.12.0
 
 📌 **2026-11-28, RELEASE (Rob via Sparring 28-11, letterlijk: "Go", op de vraag "Zodra jij go zegt, maakt de bouwchat het

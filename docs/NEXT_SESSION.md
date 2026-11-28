@@ -1,5 +1,13 @@
 # Midnight Helper — waar we staan
 
+## ▶▶ 28 nov avond (Bouwchat 28-11): HOTFIX 5.12.1 (Rob via Sparring, letterlijk: "En ik volg ook hier uiteraard weer je advies.")
+
+Op het advies "5.12.1 met alleen de reparatie van het lege schermpje. Ook de kleine Spaanse fix voor Blade Flurry gaat
+mee … ja, nu doen". Inhoud: alles sinds v5.12.0 (b3ae7d3 + 331fe1b leeg schermpje, e0d6396 esMX, d8769c5 CF-beschrijving,
+docs), GEEN Writ-code. Beide toc's 5.12.1; CHANGELOG_5121_1/_2; RELEASE_NOTES = docs/CURSEFORGE_5.12.1.md (cmp: gelijk);
+CHANGELOG.md; SITE_SEIN (getagd). Robs test van 331fe1b was een VOLLEDIGE herstart (*"Ik had wel helemaal afgesloten en
+toen opnieuw opgestart."*). Upload: zie de regel hieronder zodra gemeten.
+
 ## ▶▶ 28 nov avond (Bouwchat 28-11): BUG in 5.12.0 — leeg volgorde-schermpje na een verse login → GEREPAREERD (geen tag)
 
 Rob via Sparring, letterlijk: *"Toen ik net inlogde op mijn karakter, kreeg ik dit scherm. Ik moet eerst reload doen voor

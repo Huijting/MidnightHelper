@@ -4235,7 +4235,9 @@ ns._mhLocales.enUS = {
 	CHANGELOG_580_9 = "Midnight: the Platynator page is gone from the Addons tab. The Details! page stays.",
 	-- 5.9.0, 24 Nov 2026 (Rob via Sparring 24-11: "release 5.9.0").
 	-- 5.9.1, 25 Nov 2026 (Rob via Sparring: "release 5.9.1"). Player things only.
-	CHANGELOG_5120_1 = "Forever: How you play starts a new character with a block that grows with you: your keys now, Order now with a key per step, Next, and what you can learn at your trainer now (and how much money you still need). Restart the game once after updating.",
+	CHANGELOG_5121_1 = "Forever: the What to press panel is no longer empty after you start the game; it fills by itself within a few seconds.",
+	CHANGELOG_5121_2 = "Forever, Mexican Spanish: the Blade Flurry macro text uses the name your client shows.",
+	CHANGELOG_5120_1 ="Forever: How you play starts a new character with a block that grows with you: your keys now, Order now with a key per step, Next, and what you can learn at your trainer now (and how much money you still need). Restart the game once after updating.",
 	CHANGELOG_5120_2 = "Forever: a small order panel on your screen with what to press. Drag it, size it with Shift+scroll, lock it. On by itself under level 10; /mh order to switch it on or off.",
 	CHANGELOG_5120_3 = "Forever: every level in How you play says \"lvl\", and How you play names the key where the spell is now.",
 	CHANGELOG_5120_4 = "Forever key block: a better spell takes the main key (Hunter's Mark, Arcane Blast, Frostbolt for Frost, Mutilate or Hemorrhage, Stormstrike). Druid caster keys do nothing in Bear and Cat Form; Rogue Evasion, Blade Flurry and Adrenaline Rush do nothing in Stealth.",
