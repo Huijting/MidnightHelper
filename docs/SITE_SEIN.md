@@ -28,9 +28,9 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
-## 28 nov 2026 — RELEASE 5.12.0 (alle regels van 27 en 28 nov hieronder) — GETAGD
-- Tag + commit:   v5.12.0 / (de release-commit, zie git log "Release 5.12.0")
-- Status:         getagd (upload loopt; "staat op CurseForge" zodra de CF-API het bestand toont)
+## 28 nov 2026 — RELEASE 5.12.0 (alle regels van 27 en 28 nov hieronder) — STAAT OP CURSEFORGE
+- Tag + commit:   v5.12.0 / 4c7eb22 (run 46152707584 groen)
+- Status:         staat op CurseForge (bestanden 9870104 Midnight, 9870179 Forever; Release; GEMETEN via de CF-API)
 - Mag op de site: ja zodra het op CurseForge staat (Rob via Sparring: *"Go"*). Nieuws voor de homepage:
                   `docs/CURSEFORGE_5.12.0.md` (= `RELEASE_NOTES.md`). Cijferstrook: versie 5.12.0, datum 28 nov 2026.
 - Speler ziet:    alles van 27 en 28 nov hieronder (levend blok + volgorde-schermpje, "lvl" overal, toetswissel,

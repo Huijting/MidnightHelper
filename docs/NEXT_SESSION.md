@@ -6,8 +6,13 @@ Op de vraag van Sparring *"Zodra jij go zegt, maakt de bouwchat het versienummer
 spelers) en de tag."* antwoordde Rob letterlijk *"Go"*. Gewone release, geen beta. 5.12.0 (minor: nieuwe functies) in
 beide toc's; Changelog.lua + CHANGELOG_5120_1 t/m _7 (enUS); `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.12.0.md` (byte-gelijk,
 GEMETEN, 5691 bytes, zonder beta-zin zoals 5.10/5.11); CHANGELOG.md; SITE_SEIN (getagd). Nieuwe bestanden sinds 5.11.0 →
-"restart once" in de notitie. Stand van de upload: zie de regel hieronder zodra gemeten.
+"restart once" in de notitie. ✅ STAAT OP CURSEFORGE (GEMETEN, CF-API): 9870104 MidnightHelper-v5.12.0.zip (12.x) en
+9870179 MidnightHelper-v5.12.0-forever.zip (1.60.1), release; run 46152707584 groen; log: CurseForge/Wago/GitHub "Success!"
+voor beide zips. Site-chat: site live op 5.12.0 (built_from 4c7eb22).
 Rob zelf: CURSEFORGE_DESCRIPTION.md is NIET bijgewerkt (het volgorde-schermpje staat er nog niet in) — optioneel.
+NA de release (komt mee in de volgende): esMX.lua FMAC_S_ROGUE_BLADEFLURRY "Aluvión de acero" (GEMETEN SpellName 13877:
+esES "Ráfaga con espada" = pack klopt, esMX "Aluvión de acero"; How you play esMX had het al, de Stealth-schakelaar noemt
+de spell niet). fr "Mutiler" = Maul (6807), staat alleen bij de druid-beer: klopt; Mutilate = "Estropier" (399956).
 
 ## ▶▶ 28 nov avond (Bouwchat 28-11): Fable-controle 7a311de..45a5847 verwerkt (`/reload`) — handoff eerst gesplitst
 
