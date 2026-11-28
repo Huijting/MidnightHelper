@@ -4,6 +4,19 @@ local changelogFrame
 
 local CHANGELOG_ENTRIES = {
 	{
+		version = "5.12.0",
+		lines = {
+			-- 28 Nov 2026, released on Rob's "Go" (via Sparring 28-11).
+			"CHANGELOG_5120_1",
+			"CHANGELOG_5120_2",
+			"CHANGELOG_5120_3",
+			"CHANGELOG_5120_4",
+			"CHANGELOG_5120_5",
+			"CHANGELOG_5120_6",
+			"CHANGELOG_5120_7",
+		},
+	},
+	{
 		version = "5.11.0",
 		lines = {
 			-- 26 Nov 2026, prepared on Rob's "Zet maar vast klaar dan test ik midnight vanavond na het diner" (via

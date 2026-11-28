@@ -2,6 +2,29 @@
 
 All notable changes to this project are documented in this file.
 
+## 5.12.0
+
+📌 **2026-11-28, RELEASE (Rob via Sparring 28-11, letterlijk: "Go", op de vraag "Zodra jij go zegt, maakt de bouwchat het
+versienummer, de release-tekst (alleen dingen voor spelers) en de tag"; geen beta).** Commits v5.11.0..974fcd3. In-game:
+CHANGELOG_5120_1 t/m _7. `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.12.0.md` (byte-gelijk, zonder beta-zin zoals 5.10/5.11).
+Nieuwe bestanden (WindowStack.lua, ForeverClassVendors.lua, ForeverClassVendorData.lua, ForeverSkillRouteData.lua) →
+herstart. Getest door Rob in het spel: levend blok (hunter, priest, warlock, warrior + Learn now/geld), toetswissel
+hunter, het volgorde-schermpje (hunter 7: pijltjes, slepen + /reload, Shift+scroll, gevecht, /mh order lock, kruisje),
+"lvl" overal gezien. NIET in het spel getest (offline wel): het slotje, Fable-fixes van 28 nov avond (scroll houden,
+Paladin Seal, Hunter <4, Frost op het oude blok), Mage/Rogue/Shaman-wissel, Druid/Rogue/Warrior-toetsen, Skill up-route,
+reagents/munitie + melding, tassen, één venster tegelijk, Venomstones, Cenarion-tip.
+
+- **Forever:** How you play levend blok (Now / Order now / Next / Learn now + geld / situatieregels), "lvl" bij elk level,
+  LiveKeys ook voor het oude blok; volgorde-schermpje (`/mh order`, slotje, schakelaars); toetswissel (Hunter's Mark,
+  Arcane Blast, Frostbolt Frost, Mutilate/Hemorrhage, Stormstrike); Druid form guard, Swipe 4, Ferocious Bite C; Rogue
+  Stealth guard, Death Mark in Stealth; Warrior Sunder 4; Skill up route 1-300 + balk + Enchanting 1-5; class reagents en
+  munitie + opraak-melding; tassen; "about equal"; Dual Spec-waarschuwing; Cenarion-tip; Lacerate-talent; Prayer of
+  Fortitude-rangen; alle munitie.
+- **Beide games:** één venster tegelijk met Back/Home (Settings: Keep several windows open).
+- **Midnight:** Codex Venomstone-aantallen.
+- **Fix:** gedeelde account-macro's (Forever) — elk character eigen MH-macro's.
+- **Alleen voor ons (niet in de spelerstekst):** /mh order why, /mh windows (rapport), de offline tests.
+
 ## 5.11.0
 
 📌 **2026-11-26, RELEASE (Rob via Sparring 26-11, letterlijk: "release 5.11.0 en duidelijk maken als mensen de eerste

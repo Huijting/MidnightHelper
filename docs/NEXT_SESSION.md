@@ -1,5 +1,14 @@
 # Midnight Helper — waar we staan
 
+## ▶▶ 28 nov avond (Bouwchat 28-11): RELEASE 5.12.0 (Rob via Sparring, letterlijk: "Go")
+
+Op de vraag van Sparring *"Zodra jij go zegt, maakt de bouwchat het versienummer, de release-tekst (alleen dingen voor
+spelers) en de tag."* antwoordde Rob letterlijk *"Go"*. Gewone release, geen beta. 5.12.0 (minor: nieuwe functies) in
+beide toc's; Changelog.lua + CHANGELOG_5120_1 t/m _7 (enUS); `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.12.0.md` (byte-gelijk,
+GEMETEN, 5691 bytes, zonder beta-zin zoals 5.10/5.11); CHANGELOG.md; SITE_SEIN (getagd). Nieuwe bestanden sinds 5.11.0 →
+"restart once" in de notitie. Stand van de upload: zie de regel hieronder zodra gemeten.
+Rob zelf: CURSEFORGE_DESCRIPTION.md is NIET bijgewerkt (het volgorde-schermpje staat er nog niet in) — optioneel.
+
 ## ▶▶ 28 nov avond (Bouwchat 28-11): Fable-controle 7a311de..45a5847 verwerkt (`/reload`) — handoff eerst gesplitst
 
 Sparring 28-11 met Robs vooraf-ja, letterlijk: *"Je weet dat ik toch je advies volg, dus op het moment dat die binnenkomt,

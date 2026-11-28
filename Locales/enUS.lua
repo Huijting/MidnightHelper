@@ -4235,7 +4235,14 @@ ns._mhLocales.enUS = {
 	CHANGELOG_580_9 = "Midnight: the Platynator page is gone from the Addons tab. The Details! page stays.",
 	-- 5.9.0, 24 Nov 2026 (Rob via Sparring 24-11: "release 5.9.0").
 	-- 5.9.1, 25 Nov 2026 (Rob via Sparring: "release 5.9.1"). Player things only.
-	CHANGELOG_5110_1 = "Both games: a big click card shows which click heals what on your group frames, live (/mh clickcard). Its Print (website) button puts your clicks on the key block sheet on midnighthelper.com. Restart the game once after updating.",
+	CHANGELOG_5120_1 = "Forever: How you play starts a new character with a block that grows with you: your keys now, Order now with a key per step, Next, and what you can learn at your trainer now (and how much money you still need). Restart the game once after updating.",
+	CHANGELOG_5120_2 = "Forever: a small order panel on your screen with what to press. Drag it, size it with Shift+scroll, lock it. On by itself under level 10; /mh order to switch it on or off.",
+	CHANGELOG_5120_3 = "Forever: every level in How you play says \"lvl\", and How you play names the key where the spell is now.",
+	CHANGELOG_5120_4 = "Forever key block: a better spell takes the main key (Hunter's Mark, Arcane Blast, Frostbolt for Frost, Mutilate or Hemorrhage, Stormstrike). Druid caster keys do nothing in Bear and Cat Form; Rogue Evasion, Blade Flurry and Adrenaline Rush do nothing in Stealth.",
+	CHANGELOG_5120_5 = "Forever: Skill up has the whole route to 300 with one shopping list. Do this now and Find show class reagents and ammo with the nearest seller, with a big alert when they run low, and a usable or bigger bag.",
+	CHANGELOG_5120_6 = "Both games: one Midnight Helper window at a time, with Back and Home (Settings: Keep several windows open).",
+	CHANGELOG_5120_7 = "Midnight: the Codex card for Ascendant Venomstones shows how many you get from each kind of content.",
+	CHANGELOG_5110_1 ="Both games: a big click card shows which click heals what on your group frames, live (/mh clickcard). Its Print (website) button puts your clicks on the key block sheet on midnighthelper.com. Restart the game once after updating.",
 	CHANGELOG_5110_2 = "Forever: heals on a click on your DandersFrames group frames, kept up to date when you learn a spell or rank. Druid, Priest, Paladin and Shaman. Left-click can stay for targeting.",
 	CHANGELOG_5110_3 = "Forever: the arrow and the way there use your flight paths, boats, zeppelins and teleports, with a route panel of every step and its time. The trainer arrow picks the trainer you reach quickest.",
 	CHANGELOG_5110_4 = "Forever: class quest steps point at the nearest place to kill or collect, say when someone stands upstairs, and show which of your characters have the item. Curing the Sick counts your salve doses.",
