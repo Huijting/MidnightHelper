@@ -28,6 +28,18 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 28 nov 2026 — Forever: hulp bij Craftsman's Writs
+- Tag + commit:   geen tag (commit: zie git log, "Craftsman's Writs")
+- Status:         alleen op main
+- Mag op de site: nee (nog niet getest, niet uit)
+- Speler ziet:    Op een writ: wat een writ is (een opdracht van een klant: maak het item, breng het, krijg reputatie en
+                  een Coin Pouch; uit Sealed Writs; één keer per dag), wat je moet maken en of je het hebt, de klant en
+                  waar die staat, en wat het oplevert (Wowhead). Een venster met de pijl als je een writ krijgt, een regel
+                  in Do this now, en in Find de lijst Writ customers. Gegevens: AllTheThings (MIT).
+- Knoplabels:     FWRIT_SW, FCITY_CAT_WRITS
+- Commando's:     geen voor spelers (/mh writs is onvermeld)
+- Spel:           Forever
+
 ## 28 nov 2026 — HOTFIX 5.12.1 — GETAGD
 - Tag + commit:   v5.12.1 / (de release-commit, zie git log "Release 5.12.1")
 - Status:         getagd ("staat op CurseForge" zodra de CF-API het bestand toont)

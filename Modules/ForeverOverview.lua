@@ -1452,6 +1452,10 @@ local QUIET = {
 	Q("FCRATE_SW", "FCRATE_SW_DESC", {
 		get = function() return ns.IsForeverCratesOn and ns.IsForeverCratesOn() end,
 		set = function(on) if ns.SetForeverCrates then ns.SetForeverCrates(on) end end }),
+	-- 28 Nov 2026 (Rob: "Ja, op A en B."): help with Craftsman's Writs (ForeverWrits.lua). On by default.
+	Q("FWRIT_SW", "FWRIT_SW_DESC", {
+		get = function() return ns.IsForeverWritsOn and ns.IsForeverWritsOn() end,
+		set = function(on) if ns.SetForeverWrits then ns.SetForeverWrits(on) end end }),
 	Q("FLS_SW", "FLS_SW_DESC", {
 		get = function() return ns.IsLootSparkleOn and ns.IsLootSparkleOn() end,
 		set = function(on) if ns.SetLootSparkle then ns.SetLootSparkle(on) end end }),
@@ -3589,6 +3593,13 @@ local function FindPlaces(it, dirText)
 				sub = sub .. "  " .. extra
 			end
 		end
+		-- 28 Nov 2026 (Craftsman's Writs): how many writs you hold, or where writs come from (ForeverWrits.lua).
+		if it.svc == "writs" and ns.ForeverWritFindSub then
+			local ok, extra = pcall(ns.ForeverWritFindSub)
+			if ok and type(extra) == "string" and extra ~= "" then
+				sub = sub .. "  " .. extra
+			end
+		end
 		if #rows == 0 then
 			sub = sub .. "  " .. ns:L(it.svc and "FCITY_EMPTY" or "FVEND_EMPTY")
 		end
@@ -4818,6 +4829,8 @@ local CITY_WORDS = {
 	flight = "travel flight master fp taxi gryphon wind rider hippogryph bat fly",
 	-- 21 Nov 2026 (Waylaid Crates).
 	crates = "crate crates waylaid sealed shipping label favor merchant deliver trade",
+	-- 28 Nov 2026 (Craftsman's Writs).
+	writs = "writ writs craftsman craftsmans order customer sealed journeyman expert artisan deliver trade",
 }
 local SEARCH_TTL = 15 -- seconds: NavSearch asks on every keystroke; the lists change only with level, bags or a zone
 

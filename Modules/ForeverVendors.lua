@@ -57,6 +57,9 @@ local CATS = {
 	-- 21 Nov 2026 (Rob on Waylaid Crates: "Ja doe maar"): where you deliver a sealed crate or a Shipping Label — your
 	-- side's trade representative (ForeverCrates.lua ns.FOREVER_CRATE_SPOTS). item = the empty crate, for its tooltip.
 	{ key = "crates", svc = "crates", item = 248549, label = "FCITY_CAT_CRATES" },
+	-- 28 Nov 2026 (Rob: "Ja, op A en B."): the customers of the Craftsman's Writs in your bags (ForeverWrits.lua).
+	-- item = the Sealed Journeyman's Writ, for its tooltip (what a writ is).
+	{ key = "writs", svc = "writs", item = 262888, label = "FCITY_CAT_WRITS" },
 	-- 21 Nov 2026 (Rob: "Ja, graag"): the library where a mage can cast Study (ForeverProfGuide.lua FOREVER_LIBRARY_SPOTS).
 	{ key = "library", svc = "library", mage = true, label = "FCITY_CAT_LIBRARY" },
 	-- 18 Nov 2026 (Rob: "ik ben nu op zoek naar de zeppelins in ogrimar … net zoals flight masters … HELP !!!" → "ja"):
@@ -71,7 +74,7 @@ for _, c in ipairs(CATS) do
 end
 local ALIASES = { pole = "fishing", fish = "fishing", pick = "mining", knife = "skinning", smith = "hammer",
 	blacksmithing = "hammer", flint = "tinder", tools = "thief", goods = "general", ah = "auction",
-	mailbox = "mail", innkeeper = "inn", reagents = "reagent", arrow = "arrows", bullet = "bullets" }
+	mailbox = "mail", innkeeper = "inn", reagents = "reagent", arrow = "arrows", bullet = "bullets", writ = "writs" }
 
 local function ItemName(id)
 	if C_Item and C_Item.GetItemNameByID then
@@ -180,6 +183,7 @@ local function List(c)
 	local rows = c.rows or (c.svc == "transport" and ns.ForeverTravelTransportSpots and ns.ForeverTravelTransportSpots())
 		or (c.svc == "repair" and RepairSpots())
 		or (c.svc == "crates" and ns.FOREVER_CRATE_SPOTS)
+		or (c.svc == "writs" and ns.ForeverWritSpots and ns.ForeverWritSpots())
 		or (c.svc == "library" and ns.FOREVER_LIBRARY_SPOTS)
 		or ((c.svc == "reagent" or c.svc == "arrows" or c.svc == "bullets") and ns.FOREVER_CLASS_VENDORS)
 		or (c.svc and ns.FOREVER_CITY_SPOTS) or (c.kind and ns.FOREVER_GOODS_VENDORS) or ns.FOREVER_TOOL_VENDORS

@@ -1046,11 +1046,12 @@ gebruiken."* Uitslag (bouwchat 15-11, alleen op main, NIET in het spel gezien):
 Hier komt wat Rob goedkeurt, ook wat hij rechtstreeks in de bouwchat vraagt (Rob, 10 nov: *"ja we willen het op 1
 lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met de commit erbij. Na zijn test naar **Af**.
 
-### Forever: Craftsman's Writs — welke writ, wat maken, voor wie, waar (idee 1 uit Gulli_by) — ✅ JA, EERST PLAN (28 nov)
+### Forever: Craftsman's Writs — welke writ, wat maken, voor wie, waar (idee 1 uit Gulli_by) — ✅ JA + GEBOUWD 28 nov
 - Bron: Rob 28 nov (via Sparring 28-11), letterlijk: *"Ja, ik begin met 1 en met 2 en 3 gaan we zeker nog doen."* Spel: F.
   Voor wie: N. Gulli's 9 addons zijn GPLv3 (GEMETEN door mh-research): GEEN code of data van Gulli, alleen het idee.
   Data rechtstreeks uit AllTheThings (MIT, staat al in THIRD_PARTY.txt A7/E4).
-- Stand: plan naar Sparring (28 nov), nog niet gebouwd.
+- Stand: meetronde a-e (mh-research), Rob *"Ja, op A en B."*, GEBOUWD 28 nov (ForeverWritData.lua + ForeverWrits.lua).
+  Wacht op Robs test.
 
 ### Forever: kratten — Favor per krat en "welke bundel kun je nu al vullen" (idee 2 uit Gulli_by) — ✅ JA, LATER
 - Bron: Rob 28 nov (via Sparring 28-11), letterlijk: *"Ja, ik begin met 1 en met 2 en 3 gaan we zeker nog doen."* Spel: F.

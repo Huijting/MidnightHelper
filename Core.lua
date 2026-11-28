@@ -4619,6 +4619,15 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		return
 	end
 
+	-- 28 Nov 2026: Craftsman's Writs (Forever only, ForeverWrits.lua): /mh writs [test|on|off].
+	if msg:lower() == "writs" or msg:lower() == "writs test" or msg:lower() == "writs on" or msg:lower() == "writs off" then
+		if ns.ForeverWritsSlash then
+			ns.ForeverWritsSlash(msg:lower():match("^writs%s+(%S+)"))
+		else
+			print("|cffffcc00Midnight Helper:|r /mh writs is for WoW Forever.")
+		end
+		return
+	end
 	-- 21 Nov 2026: Waylaid Crates (Forever only, ForeverCrates.lua).
 	if msg:lower() == "crates" or msg:lower():match("^crates%s") then
 		if ns.ForeverCratesSlash then

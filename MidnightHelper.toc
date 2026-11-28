@@ -302,6 +302,8 @@ Modules\ForeverBagFull.lua
 Modules\ForeverDurability.lua
 Modules\ForeverCratesData.lua
 Modules\ForeverCrates.lua
+Modules\ForeverWritData.lua
+Modules\ForeverWrits.lua
 Modules\ForeverPartyProbe.lua
 Modules\ForeverQuestieDB.lua
 Modules\ForeverWear.lua

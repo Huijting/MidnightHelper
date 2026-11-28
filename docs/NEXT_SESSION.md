@@ -1,5 +1,23 @@
 # Midnight Helper — waar we staan
 
+## ▶▶ 28 nov avond (Bouwchat 28-11): Craftsman's Writs GEBOUWD (HERSTART: nieuwe bestanden; geen tag)
+
+Rob via Sparring, letterlijk: *"Ja, op A en B."* (A = beloningregel met "(Wowhead)", B = klant + plek uit ATT, ontbrekend
+= "customer not known yet"); eerder *"ik heb werkelijk geen idee wat die writs zijn"* → elke tooltip en het venster
+zeggen in één zin wat een writ is. NIETS van Gulli_by (GPLv3).
+- `tools/forever_writs.py` (nieuw) leest ATT `.contrib/.db/forever/expansion features/craftsman's writs.lua` @ 61f8b93
+  (cache), haalt klantnamen per taal uit Wowhead Forever-tooltips ([haakjes]-namen = niet vertaald → weg; esMX valt terug
+  op esES), vergelijkt elke plek met Wowhead's spawns (0 verschillen > 1,0) → `Modules/ForeverWritData.lua` (150 writs,
+  89 klanten incl. de Battered Trunk-kist, 21 zonder klant; MIT-tekst en "ATT nam het van Wowhead" bovenaan).
+- `Modules/ForeverWrits.lua` (nieuw, beide toc's na ForeverCrates): tooltip op writ + Sealed Writ, venster bij een nieuwe
+  writ in je tassen (Show the way), ns.ForeverWritLines voor Doe dit nu (key "writs" → /mh vendor writs), ns.ForeverWritSpots
+  voor Find → In town → Writ customers (ForeverVendors.lua CATS + List), zoekwoorden, Quiet helpers FWRIT_SW, `/mh writs
+  [test|on|off]` (unlisted). Beloning 75/125/200 + Coin Pouch (Wowhead), done today via IsQuestFlaggedCompleted (AFGELEID
+  dat dat de daily leest), andere factie = regel, geen pijl.
+- Spelnamen GEMETEN in DB2 ItemSparse 71139 per taal (Handwerksverfügung, Commission d'artisan, Libranza del artesano,
+  Escritura do Artífice, Задание мастера; esMX "lacrada" + "Bolsa de monedas" in ForeverClassQuests_esMX.lua).
+- THIRD_PARTY.txt A7 aangevuld. writ_test 5/5 talen. Niet in het spel getest.
+
 ## ▶▶ 28 nov avond (Bouwchat 28-11): HOTFIX 5.12.1 (Rob via Sparring, letterlijk: "En ik volg ook hier uiteraard weer je advies.")
 
 Op het advies "5.12.1 met alleen de reparatie van het lege schermpje. Ook de kleine Spaanse fix voor Blade Flurry gaat

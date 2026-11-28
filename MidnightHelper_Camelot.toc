@@ -211,6 +211,9 @@ Modules\ForeverDurability.lua
 # Waylaid Crates: bundles, where to deliver, Find (Rob, 21 Nov 2026: "Ja doe maar").
 Modules\ForeverCratesData.lua
 Modules\ForeverCrates.lua
+# Craftsman's Writs: what to make, for whom, where (Rob, 28 Nov 2026: "Ja, op A en B."; data from AllTheThings, MIT).
+Modules\ForeverWritData.lua
+Modules\ForeverWrits.lua
 # Measurement only: what a party panel would need in Forever (Rob, 11 Nov 2026: "maak die meting maar").
 Modules\ForeverPartyProbe.lua
 # Measurement only: can MH read QuestieDB while you play (Rob, 23 Nov 2026: "quest a", "Ik volg jullie advies.").

@@ -636,6 +636,21 @@ function Collect()
 			end
 		end
 	end
+	-- 28 Nov 2026 (Rob: "Ja, op A en B."): Craftsman's Writs in your bags (ForeverWrits.lua). Holding the item = a to-do
+	-- ("bring it to …"), still to make = a tip; the card's button opens "Writ customers" with the arrow (/mh vendor writs).
+	if ns.ForeverWritLines then
+		local okW2, rows = pcall(ns.ForeverWritLines)
+		if okW2 and type(rows) == "table" then
+			for _, r in ipairs(rows) do
+				local list = r.now and out.now or out.tips
+				list[#list + 1] = r.text
+				item(r.text, "tool", not r.now, r.key)
+				if r.now then
+					out.actions.tool = out.actions.tool or r.key
+				end
+			end
+		end
+	end
 	-- 23 Nov 2026 (Rob via sparring: "Ja, doe maar OR-B. Maar dan moet je wel opvallen dat hij erin staat. En als er
 	-- meerdere zijn in je tas, dan moet het ook blijven staan."): every upgrade in your bags, one line each, shown at the
 	-- top (Render), green with an arrow, with [Wear it] and [Not this one] (ForeverWear.lua). out.wear = those lines.

@@ -25,6 +25,23 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 28 nov (avond) — FOREVER Craftsman's Writs (HERSTART: nieuwe bestanden)
+
+Offline getest (writ_test: 150 writs, tooltip, onbekende klant, de kist als klant, Do this now maken/brengen, Find,
+vandaag gedaan, andere factie, schakelaar; namen in en/fr/es/esMX/de), NIET in het spel. Spel één keer helemaal herstarten
+(nieuwe bestanden ForeverWritData.lua en ForeverWrits.lua).
+- [ ] Muis op een Sealed Journeyman's (of Expert's / Artisan's) Writ: een regel wat een writ is, en "Open it: you get one
+      random writ of this rank."
+- [ ] Open er een, muis op de writ: wat een writ is; "Make: 1 x <item> (you have N)" met een vinkje of kruisje; "Made with
+      <beroep>"; "Bring it to: <klant>, <zone> (x, y)"; "Gives: 75 reputation with <jouw handelsfactie>, and a Coin Pouch
+      (Wowhead)" (Expert 125, Artisan 200).
+- [ ] Bij het openen verschijnt een klein venster "New writ: make 1 x …" met Show the way: de pijl gaat naar de klant.
+- [ ] Do this now: "Writ: make 1 x … for <klant> (<zone>)"; heb je het item al: "Writ: bring 1 x … to …".
+- [ ] Find → In town → Writ customers: de klant van je writ, met de afstand en de pijl.
+- [ ] Ingeleverd: op de writ staat (als je er nog een hebt) "You did this writ today".
+- [ ] Een Artisan-writ zonder klant in de gegevens: "Customer: not known yet." (en geen pijl).
+- [ ] Quiet helpers → "Help with Craftsman's Writs" uit: geen regels en geen venster meer.
+
 ## 28 nov (na 5.12.0) — FOREVER BUG leeg volgorde-schermpje na een verse login (`/reload` om het te laden)
 
 Offline getest (login_test: nep-lettertype dat pas na een tweede keer tekent, en een lettertype dat nooit tekent; de
