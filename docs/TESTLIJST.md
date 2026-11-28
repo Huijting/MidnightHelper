@@ -25,6 +25,16 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 28 nov (na 5.12.0) — FOREVER BUG leeg volgorde-schermpje na een verse login (`/reload` om het te laden)
+
+Offline getest (login_test: nep-lettertype dat pas na een tweede keer tekent, en een lettertype dat nooit tekent; de
+test FAALT op het v5.12.0-bestand en SLAAGT nu), NIET in het spel. Testen kan alleen met een volledige HERSTART van het
+spel (het gebeurt alleen bij de eerste start, niet na `/reload`).
+- [ ] Spel helemaal afsluiten en opnieuw starten, inloggen op een character onder 10: het schermpje "What to press" toont
+      meteen (of binnen een paar seconden) de volgorde, geen lege doos.
+- [ ] Zie je toch een lege doos: typ `/mh order why`. Er staat "the text draws nothing yet … try N" en na een paar seconden
+      verschijnt de tekst vanzelf (desnoods in het lettertype van het spel, met "->" tussen de stappen).
+
 ## 28 nov (avond) — FOREVER fixes uit de Fable-controle (`/reload`)
 
 Offline getest (live_test + lvl2_test, alle 8 talen), NIET in het spel.

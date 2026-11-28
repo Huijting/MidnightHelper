@@ -1,5 +1,20 @@
 # Midnight Helper — waar we staan
 
+## ▶▶ 28 nov avond (Bouwchat 28-11): BUG in 5.12.0 — leeg volgorde-schermpje na een verse login → GEREPAREERD (geen tag)
+
+Rob via Sparring, letterlijk: *"Toen ik net inlogde op mijn karakter, kreeg ik dit scherm. Ik moet eerst reload doen voor
+ik het weer zie."* Screenshot (GEMETEN door Sparring): titel + slotje + kruisje, de tekst leeg; na /reload goed.
+OORZAAK (AFGELEID uit de code + de bekende eerste-start-fontfout, ForeverStyle.lua fontOf/RefreshFonts 17 nov): bij de
+eerste start na een volledige herstart tekent een string in MH's eigen font soms niets tot font en tekst opnieuw gezet
+worden. Vóór 974fcd3 zette de 5 s-tik de tekst steeds opnieuw (= vanzelf hersteld); 974fcd3 (Fable A2: "alleen bij
+verandering") nam dat weg. FIX ForeverHowToPlay.lua OrderPanelUpdate: na Show meten (GetStringWidth van body en titel);
+0 → font + tekst opnieuw, cache leeg, elke 1 s opnieuw (max 15); na 5 pogingen het spelfont (GameFontHighlightSmall/
+GameFontNormal) met "->" i.p.v. "→" (dat font heeft geen pijl). `/mh order why` zegt in die toestand "the text draws
+nothing yet … try N" (zei eerst ten onrechte "shown"). Test scratch login_test (nep-frames: font tekent pas na een 2e
+SetFont / nooit; geen spells bij login, later SPELLS_CHANGED): 2/2; tegenproef login_old: het v5.12.0-bestand FAALT op
+"the body DRAWS". live_test ALL PASSED. Niet in het spel getest (kan alleen met een volledige herstart). GEEN tag:
+hotfix-release alleen op Robs go (Sparring vraagt het).
+
 ## ▶▶ 28 nov avond (Bouwchat 28-11): RELEASE 5.12.0 (Rob via Sparring, letterlijk: "Go")
 
 Op de vraag van Sparring *"Zodra jij go zegt, maakt de bouwchat het versienummer, de release-tekst (alleen dingen voor

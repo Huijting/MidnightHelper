@@ -3096,15 +3096,57 @@ local function OrderPanelUpdate()
 	end
 	local lvl = UnitLevel and UnitLevel("player") or 1
 	local head, text = ns:L("FORDER_TITLE_FMT"):format(lvl), Format(body)
+	if f._mhGameFont then
+		text = text:gsub("→", "->") -- the game's font has no arrow (Rob's empty squares, 28 Nov)
+	end
 	if f._mhHead ~= head or f._mhText ~= text then -- only when it changed
 		f._mhHead, f._mhText = head, text
 		f.head:SetText(head)
 		f.body:SetText(text)
-		f:SetHeight(math.max(40, (f.head:GetStringHeight() or 12) + (f.body:GetStringHeight() or 12) + 22))
 	end
 	f:Show()
-	opWhy = ("shown (%s, %s)"):format(OrderPanelMode() == nil and "automatic" or "your choice",
-		ns.IsForeverOrderPanelLocked() and "locked" or "can be dragged")
+	-- 28 Nov 2026 (5.12.0 bug, Rob: "Toen ik net inlogde op mijn karakter, kreeg ik dit scherm. Ik moet eerst reload doen
+	-- voor ik het weer zie." — title and lock, an EMPTY body): the first time after a full restart, a string in MH's own
+	-- font can draw nothing until its font and text are set again (ForeverStyle.lua, fontOf / RefreshFonts, 17 Nov). Since
+	-- 974fcd3 the panel only set its text when it changed, so it never got that second set. Now: measure that the body
+	-- really draws; if not, set font and text again and look again every second; after 5 tries use the game's own font.
+	local drawn = (f.body:GetStringWidth() or 0) > 0 and (f.head:GetStringWidth() or 0) > 0
+	if not drawn then
+		f._mhTries = (f._mhTries or 0) + 1
+		local Style = ns.ForeverStyle
+		local th = Style and Style.T and Style.T()
+		if f._mhTries >= 5 and not f._mhGameFont then
+			f._mhGameFont = true
+			if GameFontHighlightSmall and f.body.SetFontObject then
+				f.body:SetFontObject(GameFontHighlightSmall)
+			end
+			if GameFontNormal and f.head.SetFontObject then
+				f.head:SetFontObject(GameFontNormal)
+			end
+		elseif th and Style.Font then
+			Style.Font(f.body, th.fonts.text, 13, th.fallback.text)
+			Style.Font(f.head, th.fonts.head2, 14, th.fallback.head2)
+		end
+		f._mhHead, f._mhText = nil, nil -- the next update sets both again
+		f.head:SetText("")
+		f.head:SetText(head)
+		f.body:SetText("")
+		f.body:SetText(f._mhGameFont and text:gsub("→", "->") or text)
+		drawn = (f.body:GetStringWidth() or 0) > 0
+		if not drawn and f._mhTries < 15 and C_Timer and C_Timer.After then
+			C_Timer.After(1, ns.ForeverOrderPanelRefresh)
+		end
+	end
+	f:SetHeight(math.max(40, (f.head:GetStringHeight() or 12) + (f.body:GetStringHeight() or 12) + 22))
+	if drawn then
+		f._mhTries = 0
+		opWhy = ("shown (%s, %s%s)"):format(OrderPanelMode() == nil and "automatic" or "your choice",
+			ns.IsForeverOrderPanelLocked() and "locked" or "can be dragged",
+			f._mhGameFont and ", game font: MH's own font never drew" or "")
+	else
+		opWhy = ("shown, but the text draws nothing yet (MH's font not loaded after a fresh login): try %d, again in 1 s")
+			:format(f._mhTries or 0)
+	end
 end
 
 function ns.SetForeverOrderPanel(on)
