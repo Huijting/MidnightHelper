@@ -1046,6 +1046,28 @@ gebruiken."* Uitslag (bouwchat 15-11, alleen op main, NIET in het spel gezien):
 Hier komt wat Rob goedkeurt, ook wat hij rechtstreeks in de bouwchat vraagt (Rob, 10 nov: *"ja we willen het op 1
 lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met de commit erbij. Na zijn test naar **Af**.
 
+### Forever: Craftsman's Writs — welke writ, wat maken, voor wie, waar (idee 1 uit Gulli_by) — ✅ JA, EERST PLAN (28 nov)
+- Bron: Rob 28 nov (via Sparring 28-11), letterlijk: *"Ja, ik begin met 1 en met 2 en 3 gaan we zeker nog doen."* Spel: F.
+  Voor wie: N. Gulli's 9 addons zijn GPLv3 (GEMETEN door mh-research): GEEN code of data van Gulli, alleen het idee.
+  Data rechtstreeks uit AllTheThings (MIT, staat al in THIRD_PARTY.txt A7/E4).
+- Stand: plan naar Sparring (28 nov), nog niet gebouwd.
+
+### Forever: kratten — Favor per krat en "welke bundel kun je nu al vullen" (idee 2 uit Gulli_by) — ✅ JA, LATER
+- Bron: Rob 28 nov (via Sparring 28-11), letterlijk: *"Ja, ik begin met 1 en met 2 en 3 gaan we zeker nog doen."* Spel: F.
+  Voor wie: N. Alleen het idee van Gulli (GPLv3); Favor-waarde per krat uit AllTheThings (MIT).
+- Wat: ForeverCrates uitbreiden met de Merchant's Favor die elke krat oplevert, en een lijst "deze bundels kun je nu al
+  vullen uit tas en bank" (zonder AH-prijzen). Let op: het tooltip van een getypte krat toont al elke bundel en hoeveel je
+  hebt (tas + bank, ForeverCrates.lua punt 1); nieuw is het overzicht over álle kratten en de Favor.
+- Stand: wacht tot idee 1 af is.
+
+### Forever: dungeon-ingang — "je hebt nog N quests hier" + eigen dropteller (idee 3 uit Gulli_by) — ✅ JA, LATER
+- Bron: Rob 28 nov (via Sparring 28-11), letterlijk: *"Ja, ik begin met 1 en met 2 en 3 gaan we zeker nog doen."* Spel: F.
+  Voor wie: N. Alleen het idee van Gulli (GPLv3).
+- Wat: bij de ingang van een dungeon een melding "je hebt nog N quests voor deze dungeon" (MH kent de dungeonquests al:
+  Dungeons & group → Quests), en een eigen dropteller: hoe vaak een item viel uit jouw eigen kills (geen dropkans van een
+  ander, zoals "Your loot (N kills)" bij rares).
+- Stand: wacht tot idee 1 af is.
+
 ### Forever: klein sleepbaar schermpje met je volgorde (vooral lage levels) — ✅ JA + GEBOUWD 28 nov
 - Bron: Rob 28 nov (via Sparring 28-11), letterlijk: *"Kan er een klein schermpje komen wat links in de hoek komt of zo,
   wat we zelf kunnen slepen, wat het te adviseren volgorde is? En dan vooral voor de lagere levels natuurlijk."* → op het
