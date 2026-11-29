@@ -423,12 +423,13 @@ Sors ton démon (bloc D ; tous sauf le Diablotin demandent un Fragment d'âme), 
 			{ band = 2, title = "Ours : tank", body = [[
 Dès le niveau 10 (Forme d’ours, via une quête). Le **tank**, c'est celui que les ennemis frappent, pour que le reste du groupe reste à l'abri. Pour monter de niveau, les guides trouvent le félin plus agréable ; l'ours est pratique de 10 à 20, et pour tanker en donjon. L'ours utilise la **Rage** : tu en gagnes quand tu frappes et quand on te frappe.
 **Ordre simple :**
-1. Attire avec Lucioles (**5**, dès 18) ou Charge farouche (**E**, dès 20). **Attirer** = frapper un ennemi de loin, pour qu'il vienne vers toi.
-2. Rugissement démoralisant (**Shift-2**) une fois.
-3. Morsure primordiale (**3**, dès 40) dès qu'elle est prête.
-4. Lacérer (**2**, dès 25) jusqu'à 5 cumuls.
-5. Rage en trop : Mutiler (**1**) sur un ou deux ennemis, Balayage (**4**, dès 16) sur trois ennemis ou plus.
-6. Grondement (**F**) quand un ennemi frappe quelqu'un d'autre.
+1. Enrager (**Q**, dès 12) juste avant d'attirer : de la Rage tout de suite, et plus pendant 10 secondes, pour que tes attaques à Rage puissent commencer aussitôt. Cooldown 1 minute.
+2. Attire avec Lucioles (**5**, dès 18) ou Charge farouche (**E**, dès 20). **Attirer** = frapper un ennemi de loin, pour qu'il vienne vers toi.
+3. Rugissement démoralisant (**Shift-2**) une fois.
+4. Morsure primordiale (**3**, dès 40) dès qu'elle est prête.
+5. Lacérer (**2**, dès 25) jusqu'à 5 cumuls.
+6. Rage en trop : Mutiler (**1**) sur un ou deux ennemis, Balayage (**4**, dès 16) sur trois ennemis ou plus.
+7. Grondement (**F**) quand un ennemi frappe quelqu'un d'autre.
 **Tous les 10 niveaux :**
 - 10 : Forme d’ours (**Ctrl-1**), Mutiler (**1**), Grondement (**F**), Rugissement démoralisant (**Shift-2**). Puis Enrager (**Q**) au niveau 12, Sonner (**V**) au 14, Balayage (**4**) au 16, Lucioles (**5**) au 18.
 - 20 : Charge farouche (**E**, un talent) : tu charges l'ennemi, il ne peut ni bouger ni lancer de sort pendant 4 secondes. Cooldown 15 secondes. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.

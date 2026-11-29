@@ -422,12 +422,13 @@ Dämon heraus (Block D; alle außer dem Wichtel brauchen einen Seelensplitter), 
 			{ band = 2, title = "Bär: Tank", body = [[
 Ab Stufe 10 (Bärengestalt, aus einer Quest). Ein **Tank** ist der, den die Gegner schlagen, damit der Rest der Gruppe sicher bleibt. Zum Leveln nennen die Guides die Katze angenehmer; der Bär ist praktisch von 10 bis 20 und zum Tanken in Dungeons. Der Bär nutzt **Wut**: Du bekommst sie, wenn du triffst und wenn du getroffen wirst.
 **Einfache Reihenfolge:**
-1. Pullen mit Feenfeuer (**5**, ab 18) oder Wilde Attacke (**E**, ab 20). **Pullen** = einen Gegner aus der Ferne treffen, damit er zu dir kommt.
-2. Demoralisierendes Gebrüll (**Shift-2**) einmal.
-3. Urtümlicher Biss (**3**, ab 40), sobald er bereit ist.
-4. Aufschlitzen (**2**, ab 25), bis es 5-mal gestapelt ist.
-5. Wut übrig: Zermalmen (**1**) auf einen oder zwei Gegner, Prankenhieb (**4**, ab 16) auf drei oder mehr.
-6. Knurren (**F**), wenn ein Gegner jemand anderen schlägt.
+1. Wutanfall (**Q**, ab 12) kurz vor dem Pullen: sofort Wut und 10 Sekunden lang mehr davon, damit deine Wut-Angriffe gleich starten können. Abklingzeit 1 Minute.
+2. Pullen mit Feenfeuer (**5**, ab 18) oder Wilde Attacke (**E**, ab 20). **Pullen** = einen Gegner aus der Ferne treffen, damit er zu dir kommt.
+3. Demoralisierendes Gebrüll (**Shift-2**) einmal.
+4. Urtümlicher Biss (**3**, ab 40), sobald er bereit ist.
+5. Aufschlitzen (**2**, ab 25), bis es 5-mal gestapelt ist.
+6. Wut übrig: Zermalmen (**1**) auf einen oder zwei Gegner, Prankenhieb (**4**, ab 16) auf drei oder mehr.
+7. Knurren (**F**), wenn ein Gegner jemand anderen schlägt.
 **Alle 10 Stufen:**
 - 10: Bärengestalt (**Ctrl-1**), Zermalmen (**1**), Knurren (**F**), Demoralisierendes Gebrüll (**Shift-2**). Danach Wutanfall (**Q**) mit 12, Hieb (**V**) mit 14, Prankenhieb (**4**) mit 16, Feenfeuer (**5**) mit 18.
 - 20: Wilde Attacke (**E**, ein Talent): Du stürmst auf den Gegner zu, er kann sich 4 Sekunden nicht bewegen und nicht zaubern. Abklingzeit 15 Sekunden. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.

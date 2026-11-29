@@ -37,6 +37,9 @@ Rob via Sparring: optie B (C = heal-knop) en optie A ("Ja, ik volg je advies.").
       Touch. Back in Bear Form with Ctrl-1." Muis op het C-icoontje: ook "In a group, the healer heals you. Out of Bear
       Form you are weak … From 36: Frenzied Regeneration (C) …". Bij Cat: de Cat-versie, en Ferocious Bite (X) in de rij.
 - [ ] Zie je op C nog Ferocious Bite of de oude macro? Zet het blok één keer opnieuw neer (Keys-tab).
+- [ ] **Enrage in de Bear-rij** (Rob: X kost Rage, na het wisselen heb je niets): What to press op je Bear 18 zegt nu
+      Enrage (**Q**) → Faerie Fire (**Shift-F**) → Demoralizing Roar (**X**) → Maul (**1**). Druk Q vlak vóór de pull: je
+      krijgt meteen 10 Rage (en 20 erbij in 10 s), dus X werkt meteen. Cooldown 1 minuut. How you play (Bear): stap 1.
 
 ## 29 nov (nacht) — FOREVER `/mh order hp`: kan het spel je health lezen in een gevecht? (`/reload`)
 

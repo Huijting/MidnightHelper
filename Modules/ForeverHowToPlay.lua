@@ -424,12 +424,13 @@ local ROLES = {
 		{ band = 2, title = "Bear: tank", form = "bear", body = [[
 From level 10 (Bear Form, from a quest). A **tank** is the one the enemies hit, so the rest of the group stays safe. For levelling the guides call the cat smoother; the bear is handy from 10 to 20, and for tanking in dungeons. The bear uses **Rage**: you get it when you hit and when you are hit.
 **Simple order:**
-1. Pull with Faerie Fire (**5**, from 18) or Feral Charge (**E**, from 20). **Pull** = hit one enemy from a distance so it comes to you.
-2. Demoralizing Roar (**Shift-2**) once.
-3. Primal Bite (**3**, from 40) whenever it is ready.
-4. Lacerate (**2**, from 25) until it has 5 stacks.
-5. Rage left over: Maul (**1**) on one or two enemies, Swipe (**4**, from 16) on three or more.
-6. Growl (**F**) when an enemy hits someone else.
+1. Enrage (**Q**, from 12) just before the pull: Rage at once and more for 10 seconds, so your Rage attacks can start right away. Cooldown 1 minute.
+2. Pull with Faerie Fire (**5**, from 18) or Feral Charge (**E**, from 20). **Pull** = hit one enemy from a distance so it comes to you.
+3. Demoralizing Roar (**Shift-2**) once.
+4. Primal Bite (**3**, from 40) whenever it is ready.
+5. Lacerate (**2**, from 25) until it has 5 stacks.
+6. Rage left over: Maul (**1**) on one or two enemies, Swipe (**4**, from 16) on three or more.
+7. Growl (**F**) when an enemy hits someone else.
 **Per 10 levels:**
 - 10: Bear Form (**Ctrl-1**), Maul (**1**), Growl (**F**), Demoralizing Roar (**Shift-2**). Then Enrage (**Q**) at 12, Bash (**V**) at 14, Swipe (**4**) at 16, Faerie Fire (**5**) at 18.
 - 20: Feral Charge (**E**, a talent): you charge the enemy, it cannot move and cannot cast for 4 seconds. Cooldown 15 seconds. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.

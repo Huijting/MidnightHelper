@@ -425,12 +425,13 @@ Saca al demonio (bloque D; todos menos el Diablillo necesitan un Fragmento de al
 			{ band = 2, title = "Oso: tanque", body = [[
 Desde el nivel 10 (Forma de oso, de una misión). El **tanque** es al que golpean los enemigos, para que el resto del grupo esté a salvo. Para subir de nivel, las guías dicen que el felino es más cómodo; el oso es útil del 10 al 20, y para tanquear en mazmorras. El oso usa **Ira**: la consigues cuando golpeas y cuando te golpean.
 **Orden sencillo:**
-1. Haz **pull** con Fuego feérico (**5**, desde el 18) o Carga feral (**E**, desde el 20). **Pull** = golpear a un enemigo desde lejos, para que venga hacia ti.
-2. Clamor desmoralizador (**Shift-2**) una vez.
-3. Mordisco primigenio (**3**, desde el 40) cada vez que esté listo.
-4. Lacerar (**2**, desde el 25) hasta que tenga 5 acumulaciones.
-5. Ira de sobra: Machaque (**1**) contra uno o dos enemigos, Flagelo (**4**, desde el 16) contra tres o más.
-6. Bramido (**F**) cuando un enemigo golpea a otra persona.
+1. Enfurecer (**Q**, desde el 12) justo antes del pull: Ira al instante y más durante 10 segundos, para que tus ataques de Ira puedan empezar enseguida. Reutilización de 1 minuto.
+2. Haz **pull** con Fuego feérico (**5**, desde el 18) o Carga feral (**E**, desde el 20). **Pull** = golpear a un enemigo desde lejos, para que venga hacia ti.
+3. Clamor desmoralizador (**Shift-2**) una vez.
+4. Mordisco primigenio (**3**, desde el 40) cada vez que esté listo.
+5. Lacerar (**2**, desde el 25) hasta que tenga 5 acumulaciones.
+6. Ira de sobra: Machaque (**1**) contra uno o dos enemigos, Flagelo (**4**, desde el 16) contra tres o más.
+7. Bramido (**F**) cuando un enemigo golpea a otra persona.
 **Cada 10 niveles:**
 - 10: Forma de oso (**Ctrl-1**), Machaque (**1**), Bramido (**F**), Clamor desmoralizador (**Shift-2**). Luego Enfurecer (**Q**) en el 12, Azote (**V**) en el 14, Flagelo (**4**) en el 16, Fuego feérico (**5**) en el 18.
 - 20: Carga feral (**E**, un talento): cargas contra el enemigo y no puede moverse ni lanzar hechizos durante 4 segundos. Reutilización de 15 segundos. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.

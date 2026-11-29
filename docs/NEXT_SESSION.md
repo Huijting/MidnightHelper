@@ -15,8 +15,14 @@ de/fr/es/pt/ru (zelf vertaald, niet door een moedertaalspreker nagekeken; Wut/Ir
 GEMETEN offline: macro's per level/rol/indeling (scratch heal_test, sessie d39f29b7: 151-162 tekens), 1440 schermpjes
 vóór/na: 31 anders, alleen DRUID (21 Cat oude heal-regel → nieuwe, 10 Bear nieuw, 17 Ferocious Bite C→X). Lint 0 HARD.
 ⚠️ AFGELEID, niet gemeten: dat `/cancelform` + `/cast Rejuvenation` in Forever in één druk werkt → TESTLIJST.
-OPEN hierna (Sparring 29-11): (1) Enrage (Q) in de Bear-volgorde (Rob: X kost Rage, na het wisselen heb je niets) — eerst
-meten in wowf; (2) Bear-opener 10-17 + kosten vormwissel (ronde B, dan tekst); (3) `/mh order hp` gaf 3× secret=true, ook
+✅ Daarna ook Enrage (Q) als stap 1 van de Bear-volgorde (Rob via Sparring, na zijn test: X kost Rage, na het wisselen heb
+je niets). GEMETEN Wowhead Forever-tooltips 29 nov: Enrage 5229 level 12, 1 min cooldown, 10 Rage meteen + 20 in 10 s,
+-27% basis-armor in Bear Form (de "Beginner mistakes"-regel blijft: niet als je harde klappen krijgt); Demoralizing Roar
+10 Rage, Maul 15 Rage; Faerie Fire 770 kost 55 mana; Bear Form 55% basismana. Gekozen: stap in de volgorde, niet een
+situatieregel, want 1 min cooldown = bijna elk gevecht klaar. Stap 1 noemt geen andere spell (de rij sorteert op de eerste
+plek in de tekst). Q = Enrage in beide indelingen. 8 talen (mh-writer). Snap: Bear 12-17 "Enrage → Demoralizing Roar →
+Maul", vanaf 18 met Faerie Fire na Enrage; alleen DRUID.
+OPEN hierna (Sparring 29-11): (1) drink-knop voor mana-classes (Rob: "doe die knop ook maar voor Carola"); (2) Bear-opener 10-17 + kosten vormwissel (ronde B, dan tekst); (3) `/mh order hp` gaf 3× secret=true, ook
 buiten gevecht: probe zelf nakijken, alleen melden.
 
 ## ▶▶▶ STAND 29 nov nacht (Bouwchat 29-11, context vol → OPVOLGER via de ingang)

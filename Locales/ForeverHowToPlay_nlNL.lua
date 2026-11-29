@@ -413,12 +413,13 @@ Demon erbij (blok D; alle behalve de Imp hebben een Soul Shard nodig), stuur hem
 			{ band = 2, title = "Beer: tank", body = [[
 Vanaf level 10 (Bear Form, uit een quest). Een **tank** is degene die de vijanden slaan, zodat de rest van de groep veilig blijft. Om te levelen noemen de gidsen de kat soepeler; de beer is handig van 10 tot 20, en om te tanken in dungeons. De beer gebruikt **Rage**: die krijg je als je slaat en als je geslagen wordt.
 **Simpele volgorde:**
-1. Pull met Faerie Fire (**5**, vanaf 18) of Feral Charge (**E**, vanaf 20). **Pullen** = één vijand van een afstand raken, zodat hij naar jou toe komt.
-2. Demoralizing Roar (**Shift-2**) één keer.
-3. Primal Bite (**3**, vanaf 40) steeds als hij klaar is.
-4. Lacerate (**2**, vanaf 25) tot hij 5 stacks heeft.
-5. Rage over: Maul (**1**) op één of twee vijanden, Swipe (**4**, vanaf 16) op drie of meer.
-6. Growl (**F**) als een vijand iemand anders slaat.
+1. Enrage (**Q**, vanaf 12) vlak voor de pull: meteen Rage en 10 seconden lang meer, zodat je Rage-aanvallen direct kunnen beginnen. Cooldown 1 minuut.
+2. Pull met Faerie Fire (**5**, vanaf 18) of Feral Charge (**E**, vanaf 20). **Pullen** = één vijand van een afstand raken, zodat hij naar jou toe komt.
+3. Demoralizing Roar (**Shift-2**) één keer.
+4. Primal Bite (**3**, vanaf 40) steeds als hij klaar is.
+5. Lacerate (**2**, vanaf 25) tot hij 5 stacks heeft.
+6. Rage over: Maul (**1**) op één of twee vijanden, Swipe (**4**, vanaf 16) op drie of meer.
+7. Growl (**F**) als een vijand iemand anders slaat.
 **Per 10 levels:**
 - 10: Bear Form (**Ctrl-1**), Maul (**1**), Growl (**F**), Demoralizing Roar (**Shift-2**). Daarna Enrage (**Q**) op 12, Bash (**V**) op 14, Swipe (**4**) op 16, Faerie Fire (**5**) op 18.
 - 20: Feral Charge (**E**, een talent): je stormt op de vijand af, hij kan 4 seconden niet bewegen en niet casten. Cooldown 15 seconden. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
