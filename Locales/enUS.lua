@@ -5930,6 +5930,10 @@ ns._mhLocales.enUS = {
 	-- 17 Nov 2026: the ten macro ideas (ForeverMacros.lua). Ctrl everywhere.
 	FMAC_EAT_TITLE = "Eat and drink",
 	FMAC_EAT_DESC = "Eats your best food and drinks your best water at once, skipping what you are too low for. Mage: Ctrl + press makes water.",
+	-- 29 Nov 2026 (Rob: "doe die knop ook maar voor Carola"): the "Drinking" row; _MSG is what the group reads in chat.
+	FMAC_DRINKCALL_TITLE = "Out of mana: tell the group",
+	FMAC_DRINKCALL_DESC = "One press tells your group you are out of mana and drinking (raid, party, or say when you are alone). Out of a fight it also drinks your best water.",
+	FMAC_DRINKCALL_MSG = "Out of mana - drinking, please wait!",
 	FMAC_WHY_NO_FOOD = "No food or water in your bags that you can use at your level.",
 	FMAC_WHY_NO_CATFORM = "Cat Form is not on your form bar yet.",
 	FMAC_C_MAGE_INTELLECT = "Arcane Intellect on the friend under your mouse, else your friendly target, else you. Ctrl = Arcane Brilliance for the whole group (level 56, needs Arcane Powder).",

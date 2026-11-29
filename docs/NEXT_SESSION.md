@@ -22,7 +22,13 @@ je niets). GEMETEN Wowhead Forever-tooltips 29 nov: Enrage 5229 level 12, 1 min 
 situatieregel, want 1 min cooldown = bijna elk gevecht klaar. Stap 1 noemt geen andere spell (de rij sorteert op de eerste
 plek in de tekst). Q = Enrage in beide indelingen. 8 talen (mh-writer). Snap: Bear 12-17 "Enrage → Demoralizing Roar →
 Maul", vanaf 18 met Faerie Fire na Enrage; alleen DRUID.
-OPEN hierna (Sparring 29-11): (1) drink-knop voor mana-classes (Rob: "doe die knop ook maar voor Carola"); (2) Bear-opener 10-17 + kosten vormwissel (ronde B, dan tekst); (3) `/mh order hp` gaf 3× secret=true, ook
+✅ Daarna de drink-knop (Rob: *"Ja, doe die knop ook maar voor Carola. En kunnen we die macro standaard in onze macro's
+zetten"*): `ForeverMacros.lua` DEFS-rij `drinkcall` ("MH+ Drinking", auto, niet voor WARRIOR/ROGUE via `noClass`) =
+`/mh macros drink` + `/use [nocombat] item:<beste water>`. De melding (FMAC_DRINKCALL_MSG, 7 packs) gaat via DrinkCall:
+raid → party → say, met terugvallen, want IsInGroup/IsInRaid staan NIET in Blizzards Forever-API-docs (GEMETEN,
+wow-ui-source forever 1.60.1 PartyInfoDocumentation; C_ChatInfo.SendChatMessage wel). Offline getest (scratch drink_test,
+sessie d39f29b7): 4 kanaalgevallen goed, 55 tekens, Warrior zonder rij. NIET in het spel.
+OPEN hierna (Sparring 29-11): (1) Fable-ronde + release-werk (geen tag); (2) Bear-opener 10-17 + kosten vormwissel (ronde B, dan tekst); (3) `/mh order hp` gaf 3× secret=true, ook
 buiten gevecht: probe zelf nakijken, alleen melden.
 
 ## ▶▶▶ STAND 29 nov nacht (Bouwchat 29-11, context vol → OPVOLGER via de ingang)

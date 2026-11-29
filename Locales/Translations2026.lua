@@ -22278,6 +22278,9 @@ if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 	-- 17 Nov 2026: the ten macro ideas. Spell/item/class names measured: wago SpellName/ItemSparse/ChrClasses deDE, wowf 1.60.1.70938. "Mana-Edelstein" is a plain word, not a measured name.
 	FMAC_EAT_TITLE = "Essen und trinken",
 	FMAC_EAT_DESC = "Isst dein bestes Essen und trinkt dein bestes Wasser auf einmal und überspringt, wofür deine Stufe zu niedrig ist. Magier: Strg + drücken erschafft Wasser.",
+	FMAC_DRINKCALL_TITLE = "Kein Mana: der Gruppe sagen",
+	FMAC_DRINKCALL_DESC = "Ein Druck sagt deiner Gruppe, dass du kein Mana hast und trinkst (Schlachtzug, Gruppe oder Sagen, wenn du allein bist). Außerhalb eines Kampfes trinkst du auch gleich dein bestes Wasser.",
+	FMAC_DRINKCALL_MSG = "Kein Mana mehr – ich trinke, bitte wartet!",
 	FMAC_WHY_NO_FOOD = "Kein Essen oder Wasser in deinen Taschen, das du auf deiner Stufe benutzen kannst.",
 	FMAC_WHY_NO_CATFORM = "Katzengestalt ist noch nicht auf deiner Gestaltleiste.",
 	FMAC_C_MAGE_INTELLECT = "Arkane Intelligenz auf den Freund unter deiner Maus, sonst dein freundliches Ziel, sonst dich. Strg = Arkane Brillanz für die ganze Gruppe (Stufe 56, braucht Arkanes Pulver).",
@@ -22567,6 +22570,9 @@ if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 	-- 17 Nov 2026: the ten macro ideas. Spell/item/class names measured: wago SpellName/ItemSparse/ChrClasses frFR, wowf 1.60.1.70938. "gemme de mana" is a plain word, not a measured name.
 	FMAC_EAT_TITLE = "Manger et boire",
 	FMAC_EAT_DESC = "Mange ta meilleure nourriture et bois ta meilleure eau en même temps, en sautant ce qui demande un niveau plus élevé que le tien. Mage : Ctrl + appui crée de l'eau.",
+	FMAC_DRINKCALL_TITLE = "Plus de mana : prévenir le groupe",
+	FMAC_DRINKCALL_DESC = "Un appui prévient ton groupe que tu n'as plus de mana et que tu bois (raid, groupe, ou dire si tu es seul). Hors combat, tu bois aussi ta meilleure eau.",
+	FMAC_DRINKCALL_MSG = "Plus de mana – je bois, attendez s'il vous plaît !",
 	FMAC_WHY_NO_FOOD = "Aucune nourriture ni eau dans tes sacs que tu peux utiliser à ton niveau.",
 	FMAC_WHY_NO_CATFORM = "Forme de félin n'est pas encore sur ta barre de formes.",
 	FMAC_C_MAGE_INTELLECT = "Intelligence des arcanes sur l'allié sous ta souris, sinon ta cible amie, sinon toi. Ctrl = Illumination des arcanes pour tout le groupe (niveau 56, demande de la Poudre des arcanes).",
@@ -22856,6 +22862,9 @@ if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 	-- 17 Nov 2026: the ten macro ideas. Spell/item/class names measured: wago SpellName/ItemSparse/ChrClasses esES, wowf 1.60.1.70938. "gema de maná" is a plain word, not a measured name.
 	FMAC_EAT_TITLE = "Comer y beber",
 	FMAC_EAT_DESC = "Come tu mejor comida y bebe tu mejor agua a la vez, saltándose lo que pide más nivel del que tienes. Mago: Ctrl + pulsar crea agua.",
+	FMAC_DRINKCALL_TITLE = "Sin maná: avisar al grupo",
+	FMAC_DRINKCALL_DESC = "Una pulsación avisa a tu grupo de que no tienes maná y estás bebiendo (banda, grupo, o decir si estás solo). Fuera de combate también bebes tu mejor agua.",
+	FMAC_DRINKCALL_MSG = "Sin maná: estoy bebiendo, ¡esperad, por favor!",
 	FMAC_WHY_NO_FOOD = "No hay comida ni agua en tus bolsas que puedas usar a tu nivel.",
 	FMAC_WHY_NO_CATFORM = "Forma felina aún no está en tu barra de formas.",
 	FMAC_C_MAGE_INTELLECT = "Intelecto Arcano sobre el aliado bajo tu ratón; si no, tu objetivo aliado; si no, tú. Ctrl = Resplandor Arcano para todo el grupo (nivel 56, necesita Partículas Arcanas).",
@@ -23146,6 +23155,9 @@ if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 	-- Arcane Brilliance (23028) is "Inteligência Arcana" in ptBR, the same name as Arcane Intellect (1459): measured, so the group version is described. "gema de mana" is a plain word.
 	FMAC_EAT_TITLE = "Comer e beber",
 	FMAC_EAT_DESC = "Come a sua melhor comida e bebe a sua melhor água de uma vez, pulando o que pede um nível maior que o seu. Mago: Ctrl + apertar cria água.",
+	FMAC_DRINKCALL_TITLE = "Sem mana: avisar o grupo",
+	FMAC_DRINKCALL_DESC = "Um aperto avisa o seu grupo que você está sem mana e bebendo (raide, grupo, ou dizer se estiver sozinho). Fora de combate, você também bebe a sua melhor água.",
+	FMAC_DRINKCALL_MSG = "Sem mana – bebendo, esperem, por favor!",
 	FMAC_WHY_NO_FOOD = "Nenhuma comida ou água nas suas bolsas que você possa usar no seu nível.",
 	FMAC_WHY_NO_CATFORM = "Forma de Felino ainda não está na sua barra de formas.",
 	FMAC_C_MAGE_INTELLECT = "Inteligência Arcana no aliado sob o seu mouse; se não houver, no seu alvo aliado; se não, em você. Ctrl = a versão para o grupo todo, também chamada Inteligência Arcana (nível 56, precisa de Pó Arcano).",

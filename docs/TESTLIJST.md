@@ -25,6 +25,15 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 29 nov (nacht, laat) — FOREVER drink-knop "MH+ Drinking" voor Carola (`/reload`)
+
+Rob: *"Ja, doe die knop ook maar voor Carola."* Voor elke class met mana (niet Warrior, niet Rogue).
+- [ ] `/mh macros` → rij **"Out of mana: tell the group"** → Make. Sleep "MH+ Drinking" naar een balk.
+- [ ] In een groep: één druk → in party-chat "Out of mana - drinking, please wait!" (in je eigen taal). In een raid: raid-chat.
+      Alleen: in say.
+- [ ] Buiten een gevecht drink je meteen je beste water. In een gevecht alleen de melding.
+- [ ] Geen water in je tassen? Dan alleen de melding. Krijg je water, dan past MH de macro zelf aan (buiten een gevecht).
+
 ## 29 nov (nacht, laat) — FOREVER Druid: heal-knop op C, Ferocious Bite naar X (`/reload`)
 
 Rob via Sparring: optie B (C = heal-knop) en optie A ("Ja, ik volg je advies."). Op je Druid (Bear 18 en later Cat).

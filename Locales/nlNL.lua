@@ -4912,6 +4912,9 @@ ns._mhLocales.nlNL = {
 	-- 17 nov 2026: de tien macro-ideeën (ForeverMacros.lua). Overal Ctrl.
 	FMAC_EAT_TITLE = "Eten en drinken",
 	FMAC_EAT_DESC = "Eet je beste eten en drinkt je beste water tegelijk, en slaat over waar je level te laag voor is. Mage: Ctrl + druk maakt water.",
+	FMAC_DRINKCALL_TITLE = "Geen mana: zeg het je groep",
+	FMAC_DRINKCALL_DESC = "Eén druk zegt je groep dat je geen mana hebt en drinkt (raid, party, of say als je alleen bent). Buiten een gevecht drink je ook meteen je beste water.",
+	FMAC_DRINKCALL_MSG = "Geen mana meer - ik drink even, wacht alsjeblieft!",
 	FMAC_WHY_NO_FOOD = "Geen eten of water in je tassen dat je op jouw level mag gebruiken.",
 	FMAC_WHY_NO_CATFORM = "Cat Form staat nog niet op je formbalk.",
 	FMAC_C_MAGE_INTELLECT = "Arcane Intellect op de vriend onder je muis, anders je vriendelijke target, anders jezelf. Ctrl = Arcane Brilliance voor de hele groep (level 56, kost Arcane Powder).",

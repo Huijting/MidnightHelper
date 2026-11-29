@@ -248,6 +248,23 @@ local DEFS = {
 		end,
 	},
 	{
+		-- 29 Nov 2026 (Rob via Sparring 29-11: "Ja, doe die knop ook maar voor Carola. En kunnen we die macro standaard in
+		-- onze macro's zetten"): a healer out of mana tells the group with one press, and out of a fight drinks her best
+		-- water too. The message goes through "/mh macros drink" (DrinkCall below), not a /run line: IsInGroup/IsInRaid
+		-- are NOT in Blizzard's Forever API docs (GEMETEN 29 Nov, wow-ui-source forever 1.60.1, PartyInfoDocumentation),
+		-- so MH picks the channel with fallbacks, and the text is in the player's language without the 255 limit.
+		-- "/use [nocombat] item:<id>" = AFGELEID (the same /use syntax as the other rows). Not for Warrior or Rogue (no mana).
+		key = "drinkcall", name = "Drinking", title = "FMAC_DRINKCALL_TITLE", desc = "FMAC_DRINKCALL_DESC", auto = true,
+		noClass = { WARRIOR = true, ROGUE = true },
+		build = function()
+			local water = BestEdible(WATER)
+			if water then
+				return ("#showtooltip\n/mh macros drink\n/use [nocombat] item:%d"):format(water)
+			end
+			return "/mh macros drink"
+		end,
+	},
+	{
 		-- Rob, 9 Nov 2026: tested it, the target worked but "/startattack" only swings the weapon; he expected a ranged
 		-- attack → "ja doe maar" on: Hunter = Auto Shot, Mage/Priest/Warlock with a wand = Shoot, everyone else melee.
 		-- Rebuilt when the bags change (`auto`), so equipping a wand later updates it.
@@ -1063,8 +1080,11 @@ end
 --- The rows for this character: the fixed ones, one per active racial it knows, then its class macros.
 local function Rows()
 	local rows = {}
+	local _, myClass = UnitClass("player")
 	for _, d in ipairs(DEFS) do
-		rows[#rows + 1] = d
+		if not (d.noClass and d.noClass[myClass]) then
+			rows[#rows + 1] = d
+		end
 	end
 	for _, r in ipairs(RACIALS) do
 		if KnownSpell(r.id) then
@@ -1792,8 +1812,49 @@ local function KeysCheck()
 	end
 end
 
+--- 29 Nov 2026: the "Drinking" row's message. Raid, else party, else say; each test only when the client has it.
+local lastDrinkCall = 0
+local function GroupChannel()
+	local function yes(fn, ...)
+		if not fn then
+			return false
+		end
+		local ok, v = pcall(fn, ...)
+		return ok and v and v ~= 0 and true or false
+	end
+	if yes(IsInRaid) or yes(UnitInRaid, "player") then
+		return "RAID"
+	end
+	local n = GetNumGroupMembers and select(2, pcall(GetNumGroupMembers))
+	if yes(IsInGroup) or (type(n) == "number" and n > 0) or yes(UnitInParty, "party1") or yes(UnitExists, "party1") then
+		return "PARTY"
+	end
+	return "SAY"
+end
+local function DrinkCall()
+	local now = GetTime and GetTime() or 0
+	if now - lastDrinkCall < 3 then -- one message per press, not a spam line from a held key
+		return
+	end
+	lastDrinkCall = now
+	local send = (C_ChatInfo and C_ChatInfo.SendChatMessage) or SendChatMessage
+	if not send then
+		print(PREFIX .. ns:L("FMAC_DRINKCALL_MSG"))
+		return
+	end
+	local ch = GroupChannel()
+	local ok = pcall(send, ns:L("FMAC_DRINKCALL_MSG"), ch)
+	if not ok then
+		print(PREFIX .. ns:L("FMAC_DRINKCALL_MSG"))
+	end
+end
+
 function ns.ForeverMacrosSlash(arg)
 	arg = (arg or ""):lower()
+	if arg == "drink" then
+		DrinkCall()
+		return
+	end
 	if arg == "keys" then
 		KeysCheck()
 		return
