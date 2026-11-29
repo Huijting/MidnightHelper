@@ -2147,9 +2147,13 @@ local function LiveNow(token)
 		return nil
 	end
 	local out = { list = {}, byEn = {} }
+	local others = {} -- code -> the other spells that key casts (another stance/form), for the second pass below
 	for code, def in pairs(cls.keys) do
 		if not def.cmd then -- the pet's Attack/Follow/Stay keys are commands, not spells
-			local ok, body, _, show = pcall(ns.ForeverMacroBody, code)
+			local ok, body, ids, show = pcall(ns.ForeverMacroBody, code)
+			if ok and body and type(ids) == "table" then
+				others[code] = ids
+			end
 			if ok and body and show then
 				local en = EnglishOf(show)
 				local name = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(show)) or en
@@ -2167,6 +2171,29 @@ local function LiveNow(token)
 	table.sort(out.list, function(a, b)
 		return KeySortValue(a.code) < KeySortValue(b.code)
 	end)
+	-- 29 Nov 2026 (open test point "Prot Warrior Taunt comes nowhere"; Rob via Sparring, his pre-approved yes of 28 Nov):
+	-- a key casts a different spell per stance or form (the Warrior's F: Mocking Blow in Battle, Taunt in Defensive), but
+	-- only its PICTURE spell was known here, so from level 16 (Mocking Blow) Taunt vanished from every line. Second pass:
+	-- the other spells of each key go into out.alt (NOT byEn: measured the same day, byEn made the Rogue's Ambush/Garrote
+	-- push Backstab/Sinister Strike out of the row, one step per key). EarlyBlock uses alt only for a situation line whose
+	-- spell your role's own text names (Prot names Taunt; Balance does not name Growl). Sorted codes: same key every time.
+	out.alt = {}
+	local codes = {}
+	for code in pairs(others) do
+		codes[#codes + 1] = code
+	end
+	table.sort(codes, function(a, b)
+		return KeySortValue(a) < KeySortValue(b)
+	end)
+	for _, code in ipairs(codes) do
+		for _, id in ipairs(others[code]) do
+			local en = EnglishOf(id)
+			if en and not out.byEn[en] and not out.alt[en] then
+				local name = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(id)) or en
+				out.alt[en] = { code = code, label = KeyText(code), name = name, en = en, show = id }
+			end
+		end
+	end
 	return out
 end
 
@@ -2369,8 +2396,12 @@ local function EarlyBlock(token, opt)
 			skip[s[1]] = true
 		end
 		local seq, keep = {}, {}
+		local named = {} -- spells your role's own order text names (29 Nov 2026: the alt lookup for situation lines)
 		for _, sec in ipairs((opt and opt.secs) or en) do
 			if OrderPart(sec[1], sec[2]) then
+				for _, enName in ipairs(SpellsIn(token, sec[2])) do
+					named[enName] = true
+				end
 				-- the spells where the text names them, plus a word that stands for "whichever one the block casts"
 				-- (ORDER_ALIAS: the Paladin's "Seal (3)", Fable check B3), sorted by their place in the text
 				local spots = {}
@@ -2466,7 +2497,8 @@ local function EarlyBlock(token, opt)
 			Situ(ns:L("FHOWTO_EARLY_WAND_FMT"):format(wand.name, "**" .. wand.label .. "**"), { wand })
 		end
 		for _, s in ipairs(extra.situ or {}) do
-			local k = now.byEn[s[1]]
+			-- the key's picture spell, or (29 Nov 2026) the same key's other-stance spell when your role's text names it
+			local k = now.byEn[s[1]] or (named[s[1]] and now.alt and now.alt[s[1]])
 			if k then
 				Situ(ns:L(s[2]):format(k.name, "**" .. k.label .. "**"), { k })
 			end

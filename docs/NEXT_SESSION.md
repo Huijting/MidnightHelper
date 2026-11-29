@@ -1,5 +1,16 @@
 # Midnight Helper — waar we staan
 
+## ▶▶ 29 nov avond (Bouwchat 29-11): Taunt-regel Prot Warrior OPGELOST (offline; `/reload`; geen tag)
+
+Open testpunt 28 nov. Oorzaak GEMETEN (scratch taunt_test): F = Mocking Blow/Taunt per stance; LiveNow kende per toets
+alleen het "beeld" (eerste bekende state = Battle), vanaf 16 Mocking Blow → geen Taunt. Fix (Sparring: Robs vooraf-ja 28
+nov) in `ForeverHowToPlay.lua`: LiveNow zet de andere spells van een toets in `out.alt` (niet in byEn: eerste poging zette
+ze in byEn en dan duwden Ambush/Garrote Backstab/Sinister Strike uit de Rogue-rij, GEMETEN in de voor/na-dump);
+EarlyBlock gebruikt alt alleen voor een situatieregel als de rol-tekst de spell noemt (`named`). Voor/na-dump 1440
+schermpjes (scratch snap.py): 35 veranderd, alleen +TAUNT-regel (Prot 10-40, Feral Druid 10-19 Growl), 0 rijen anders.
+Rare-lijst: telling klaar (386 gelijk, 8 plek, 5 eruit, alleen Broken Tooth level fout); plan "13 regels via het script"
+wacht op Robs woorden (via Sparring).
+
 ## ▶▶ 29 nov avond (Bouwchat 29-11): 3 hunter-pet-onderwerpen in What is what (`/reload`; geen tag)
 
 Rob via Sparring (letterlijk in IDEEEN.md). Rondes: stuk 1 A = Sparring (`pet-training-ronde-A-29-11.md`), stuk 2-3 A =

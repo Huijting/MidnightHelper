@@ -25,6 +25,18 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 29 nov (avond) — FOREVER Taunt-regel voor de Prot Warrior (en Growl voor de Bear-Druid) (`/reload`)
+
+Open testpunt van 28 nov ("Taunt komt nergens"). Oorzaak GEMETEN (offline): toets F = Mocking Blow (Battle) / Taunt
+(Defensive); de regels keken alleen naar het "beeld" van een toets, en vanaf 16 is dat Mocking Blow. Nu: een situatieregel
+mag ook de spell van een andere stance/form op die toets nemen, als jouw rol-tekst die spell noemt. Offline (1440
+schermpjes, voor/na): alleen de Taunt-regel komt erbij, bij Prot 10-40 (was 10-15) en bij een Feral Druid 10-19 (Growl, was
+nergens); geen enkele volgorde-rij veranderd; panel/keep/live-test ALL PASSED. NIET in het spel.
+- [ ] Een Prot Warrior vanaf level 16 (jouw Prot is nog level 2: later): schermpje What to press / How you play →
+      onder "When needed" een icoon Taunt (**F**) met "Enemy attacks someone else?".
+- [ ] Een Feral Druid (Bear) 10-19: idem met Growl.
+- [ ] Een Arms/Fury Warrior en een Balance Druid: GEEN Taunt-/Growl-regel (onveranderd).
+
 ## 29 nov (avond) — FOREVER What is what: 3 hunter-pet-onderwerpen (`/reload`)
 
 Rob via Sparring: *"ja leg ook uit hoe ik de pets trucs leer , ... welke pets we eigenlijk het beste kunnen gebruiken, ook
