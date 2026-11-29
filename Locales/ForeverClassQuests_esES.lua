@@ -795,6 +795,8 @@ for k, v in pairs({
 	-- Note: esES SpellName 1225485 (Diplomat) reads "Estudio dedicado" in DB2; used as measured.
 	FOV_SUB_WIW = "Qué es qué",
 	FOV_TIP_SUB_WIW = "Una explicación corta de cada sistema de Forever, cada una con un botón a su lugar en Midnight Helper.",
+	FOV_BACK = "Volver",
+	FOV_TIP_BACK_FMT = "Vuelve a %s, donde estabas.",
 	FWIW_SHOWME = "Muéstramelo",
 	FWIW_TIP_SHOWME = "Abre el lugar de Midnight Helper que va con esto.",
 	FWIW_NONE = "No se encontró nada para esa palabra.",

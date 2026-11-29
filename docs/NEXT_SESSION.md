@@ -1,5 +1,17 @@
 # Midnight Helper — waar we staan
 
+## ▶▶ 29 nov (Bouwchat 29-11): knop "Back" na een sprong in het overzicht (`/reload`; geen tag)
+
+Rob via Sparring: *"ik koos iets in what is what en mis een back knop :)"*. AFGELEID uit de code: de enige knop op What is
+what die springt is "Show me" (onderwerpen zelf zijn niet klikbaar). `ForeverOverview.lua`: module-local `backTo`
+({page, wiw}); gezet door Show me (WiwShow), een zoektreffer naar What is what, en de Now-knop; gewist door tab/subtab/
+tandwiel-klik, sluiten en Back zelf. Knop `f.backBtn` in de linkerkolom boven het zegel; ForeverOverviewFill toont hem
+als backTo naar een andere pagina wijst. Back naar een onderwerp = `ns.ForeverFocusWiwTopic` (scrolt + licht op; leegt het
+zoekvak). Nieuwe keys FOV_BACK / FOV_TIP_BACK_FMT in enUS, nlNL, ForeverClassQuests_{de,fr,es,pt,ru} (esMX via es);
+probe 8/8 OK. NIET in het spel; TESTLIJST 29 nov.
+Rob koos daarna uit de woordenlijst *"ik wil alles :)"*: 15 nieuwe What is what-onderwerpen + hover/klik alleen in
+"Do this now" (lijst staat in het bericht aan Sparring; nog niet begonnen). Volgorde: plan What to press, dan dit.
+
 ## ▶▶ 29 nov (Bouwchat 29-11): knop "What is what" op de tab Now (`/reload`; geen tag)
 
 Rob via Sparring: *"op de hoofd pagina en niet verstopt in settings"* → *"vraag 2, optie B"* (B = knop op Now, geen 8e tab).

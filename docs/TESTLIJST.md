@@ -25,6 +25,20 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 29 nov — FOREVER knop "Back" na een sprong (`/reload`)
+
+Rob via Sparring: *"ik koos iets in what is what en mis een back knop :)"*. Offline: luac, lint, de teksten in 8 talen
+(locale-probe OK). NIET in het spel.
+- [ ] What is what → bij een onderwerp **Show me** (bv. Legacy Points of Craftsman's Writs). Je springt naar die pagina.
+      In de linkerkolom, boven het level-zegel, staat nu een knop **Back**. Muis erop: "Back to What is what, where you
+      were before."
+- [ ] Klik **Back**: je bent terug in What is what, het onderwerp waar je op klikte staat in beeld en licht even op.
+      De knop is weer weg. (Had je iets in het zoekvak getypt, dan is dat leeg; het onderwerp staat wel in beeld.)
+- [ ] Bovenaan in de zoekbalk iets uit What is what zoeken (bv. "writ") en de treffer kiezen, vanaf bv. Find: **Back**
+      brengt je terug naar Find.
+- [ ] Op de tab Now de knop **What is what** → **Back** brengt je terug naar Now.
+- [ ] Na een sprong zelf een tab kiezen (of het venster sluiten): de knop Back is weg.
+
 ## 29 nov — FOREVER knop "What is what" op de tab Now (`/reload`)
 
 Rob via Sparring: *"vraag 2, optie B"* (knop op Now; de pagina blijft ook onder het tandwiel). Offline alleen syntax en

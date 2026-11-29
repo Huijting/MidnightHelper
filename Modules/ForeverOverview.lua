@@ -257,9 +257,17 @@ local GROUPS = {
 	},
 }
 local PAGE_GROUP = {}
+-- The name of each page as its tab or switch shows it (the "Back" tooltip says where it goes).
+local PAGE_LABEL = {}
+for _, t in ipairs(TABS) do
+	if t.page then
+		PAGE_LABEL[t.page] = t.key
+	end
+end
 for g, list in pairs(GROUPS) do
 	for _, p in ipairs(list) do
 		PAGE_GROUP[p.page] = g
+		PAGE_LABEL[p.page] = p.key
 	end
 end
 -- Pages in a group start lower: their switch row sits at TOP_Y.
@@ -1829,8 +1837,15 @@ local WIW_TOPICS = {
 	{ id = "PETS", show = "cq" },
 }
 
+-- 29 Nov 2026 (Rob, testing What is what: "ik koos iets in what is what en mis een back knop :)"): where "Back" goes.
+-- { page = the page you came from, wiw = the What is what topic to scroll to } or nil. Set by a jump (Show me, a search
+-- hit into What is what, the Now button), cleared by a tab click, closing the window, or using Back.
+local backTo = nil
+
 local function WiwShow(t)
 	local s = t.show
+	-- Every Show me (a /mh one leaves the window on What is what, so Back simply stays hidden then).
+	backTo = { page = "wiw", wiw = t.id }
 	if type(s) == "function" then
 		s()
 	elseif type(s) == "string" then
@@ -2095,6 +2110,7 @@ local function Build()
 	gear.icon:SetTexture("Interface\\Icons\\INV_Misc_Gear_01")
 	gear.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
 	gear:SetScript("OnClick", function()
+		backTo = nil
 		if PAGE_GROUP[f.page] == "gear" then
 			f.page = "now"
 		else
@@ -2196,6 +2212,7 @@ local function Build()
 		end
 		b:SetLabel(ns:L(t.key))
 		b:SetScript("OnClick", function()
+			backTo = nil -- you chose a tab yourself: no way back to show
 			if t.group then
 				f.page = f.lastInGroup[t.group] or GROUPS[t.group][1].page
 				ns.ForeverOverviewFill()
@@ -2238,6 +2255,7 @@ local function Build()
 			b:SetLabel(ns:L(p.key))
 			Tip(b, ns:L(p.key), ns:L(p.tip))
 			b:SetScript("OnClick", function()
+				backTo = nil
 				f.page = p.page
 				ns.ForeverOverviewFill()
 			end)
@@ -2349,6 +2367,30 @@ local function Build()
 	f.sealLevel = Text(left, "head", 26, { 1, 0.95, 0.85 })
 	f.sealLevel:SetPoint("CENTER", seal, "CENTER", 0, -6)
 	f.sealLevel:SetJustifyH("CENTER")
+	-- 29 Nov 2026 (Rob: "ik koos iets in what is what en mis een back knop :)"): "Back" after a jump (Show me, a search hit
+	-- into What is what, the Now button). In the left column, so it stands in the same place on every page and covers
+	-- nothing of the page itself. Shown by ForeverOverviewFill only while backTo points at another page.
+	f.backBtn = Button(left, LEFT_W - 32)
+	f.backBtn:SetHeight(24)
+	f.backBtn:SetPoint("BOTTOM", sealRing, "TOP", 0, 14)
+	f.backBtn:SetLabel(ns:L("FOV_BACK"))
+	-- S.Button owns OnEnter (its hover colour): the tooltip goes through Tip, its text is set in ForeverOverviewFill.
+	Tip(f.backBtn, ns:L("FOV_BACK"), "")
+	f.backBtn:SetScript("OnClick", function()
+		local b = backTo
+		backTo = nil
+		if not b then
+			ns.ForeverOverviewFill()
+		elseif b.wiw and ns.ForeverFocusWiwTopic then
+			ns.ForeverFocusWiwTopic(b.wiw)
+		else
+			ns.ShowForeverOverviewPage(b.page)
+		end
+	end)
+	f.backBtn:Hide()
+	f:HookScript("OnHide", function()
+		backTo = nil
+	end)
 
 	local x0 = 16 + LEFT_W + 12
 	local rightW = W - x0 - RIGHT_PAD
@@ -2511,6 +2553,7 @@ local function Build()
 	f.path.wiw:SetLabel(ns:L("FOV_SUB_WIW"))
 	Tip(f.path.wiw, ns:L("FOV_SUB_WIW"), ns:L("FOV_TIP_SUB_WIW"))
 	f.path.wiw:SetScript("OnClick", function()
+		backTo = { page = "now" }
 		ns.ShowForeverOverviewPage("wiw")
 	end)
 
@@ -4990,6 +5033,7 @@ local function FocusWiwTopic(id)
 		go()
 	end
 end
+ns.ForeverFocusWiwTopic = FocusWiwTopic -- the "Back" button (built earlier in this file) calls it
 
 function ns.HideForeverOverview()
 	if win then
@@ -5239,6 +5283,9 @@ local function SearchRows()
 	for _, t in ipairs(WIW_TOPICS) do
 		local id = t.id
 		row(ns:L("FWIW_" .. id .. "_T"), "what is info explain " .. WiwWords(t), function()
+			-- 29 Nov 2026: a search hit is a jump too; "Back" returns to the page you searched from.
+			local ff = Build()
+			backTo = (ff:IsShown() and ff.page ~= "wiw") and { page = ff.page } or nil
 			FocusWiwTopic(id)
 		end, "content", ns:L("FOV_SUB_WIW"), "tab")
 	end
@@ -5374,6 +5421,14 @@ function ns.ForeverOverviewFill(refresh)
 		end
 	end
 	f.gear:SetActive(group == "gear")
+	-- "Back" only while a jump brought you here from another page.
+	if f.backBtn then
+		local show = backTo ~= nil and backTo.page ~= f.page and f.pages[backTo.page] ~= nil
+		if show then
+			f.backBtn.tipBody = ns:L("FOV_TIP_BACK_FMT"):format(ns:L(PAGE_LABEL[backTo.page] or "FOV_TAB_NOW"))
+		end
+		f.backBtn:SetShown(show)
+	end
 	if f.page == "find" then
 		FillFindPage(f, refresh)
 		return f

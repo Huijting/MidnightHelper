@@ -5298,6 +5298,8 @@ ns._mhLocales.nlNL = {
 	-- 28 Nov 2026: "What is what" page (ForeverWhatIsWhat.lua). Game names stay English (no Dutch client).
 	FOV_SUB_WIW = "Wat is wat",
 	FOV_TIP_SUB_WIW = "Korte uitleg van elk Forever-systeem, elk met een knop naar zijn plek in Midnight Helper.",
+	FOV_BACK = "Terug",
+	FOV_TIP_BACK_FMT = "Terug naar %s, waar je net was.",
 	FWIW_SHOWME = "Laat zien",
 	FWIW_TIP_SHOWME = "Opent de plek in Midnight Helper die hierbij hoort.",
 	FWIW_NONE = "Niets gevonden voor dat woord.",

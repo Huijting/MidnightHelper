@@ -28,6 +28,16 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 29 nov 2026 — Forever: knop "Back" in het overzicht
+- Tag + commit:   geen tag (commit: zie git log, "Back button")
+- Status:         alleen op main
+- Mag op de site: nee (nog niet getest, niet uit)
+- Speler ziet:    Na "Show me" in What is what (of een zoektreffer, of de Now-knop) een knop "Back" links in het
+                  overzicht, die je terugbrengt naar waar je was.
+- Knoplabels:     FOV_BACK
+- Commando's:     geen
+- Spel:           Forever
+
 ## 29 nov 2026 — Forever: knop "What is what" op de tab Now
 - Tag + commit:   geen tag (commit: zie git log, "What is what button")
 - Status:         alleen op main

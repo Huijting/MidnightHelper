@@ -1960,6 +1960,8 @@ for k, v in pairs({
 	-- 1.60.1.71139 and Wowhead Forever ruRU (NPCs). Not measured: The Great Outdoors (quest), "trade hub" (no client word).
 	FOV_SUB_WIW = "Что есть что",
 	FOV_TIP_SUB_WIW = "Короткое объяснение каждой системы Forever, у каждого кнопка к его месту в Midnight Helper.",
+	FOV_BACK = "Назад",
+	FOV_TIP_BACK_FMT = "Назад: «%s», где вы были до этого.",
 	FWIW_SHOWME = "Показать",
 	FWIW_TIP_SHOWME = "Открывает место в Midnight Helper, которое к этому относится.",
 	FWIW_NONE = "По этому слову ничего не найдено.",

@@ -6472,6 +6472,9 @@ ns._mhLocales.enUS = {
 	FOV_CMDS_SEARCH = "Search:",
 	-- 28 Nov 2026: the gear → What is what page (ForeverOverview.lua BuildWiwPage); its topic texts sit after FWRIT_*.
 	FOV_SUB_WIW = "What is what",
+	-- 29 Nov 2026: "Back" after a jump (Show me, a search hit, the Now button); %s = the page it returns to.
+	FOV_BACK = "Back",
+	FOV_TIP_BACK_FMT = "Back to %s, where you were before.",
 	FWIW_SHOWME = "Show me",
 	FWIW_TIP_SHOWME = "Opens the place in Midnight Helper that belongs to this.",
 	FWIW_NONE = "Nothing found for that word.",
