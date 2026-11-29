@@ -370,6 +370,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_MELEE_FMT = "Враг рядом с вами? %s (%s), с оружием ближнего боя в руке.",
 	FHOWTO_EARLY_NEAR_FMT = "Враг близко? %s (%s), затем отойдите.",
 	FHOWTO_EARLY_HEAL_FMT = "Мало здоровья? %s.",
+	FHOWTO_EARLY_HEAL_LEAVE_FMT = "Мало здоровья? %s (сначала выйдите из облика «%s»: лечение его снимает).",
 	FHOWTO_EARLY_OR = " или ",
 	FHOWTO_EARLY_WAND_FMT = "Мало маны? %s (%s) жезлом.",
 	FHOWTO_EARLY_LIFETAP_FMT = "Мало маны? %s (%s): превращает здоровье в ману. Только когда здоровья много.",

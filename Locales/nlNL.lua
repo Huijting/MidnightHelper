@@ -6231,6 +6231,7 @@ ns._mhLocales.nlNL = {
 	FHOWTO_EARLY_MELEE_FMT = "Vijand naast je? %s (%s), met een melee weapon in je hand.",
 	FHOWTO_EARLY_NEAR_FMT = "Vijand dichtbij? %s (%s), en stap dan achteruit.",
 	FHOWTO_EARLY_HEAL_FMT = "Weinig health? %s.",
+	FHOWTO_EARLY_HEAL_LEAVE_FMT = "Weinig health? %s (eerst uit %s: een heal haalt je eruit).",
 	FHOWTO_EARLY_OR = " of ",
 	FHOWTO_EARLY_WAND_FMT = "Weinig mana? %s (%s) met je wand.",
 	FHOWTO_EARLY_LIFETAP_FMT = "Weinig mana? %s (%s): maakt van health mana. Alleen als je health hoog is.",

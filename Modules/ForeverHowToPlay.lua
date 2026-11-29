@@ -2551,7 +2551,14 @@ local function EarlyBlock(token, opt)
 		end
 		-- 29 Nov 2026 (Rob via Sparring: "weglaten"): no caster heal line for a Bear tank (casting it ends Bear Form).
 		if #heals > 0 and form ~= "bear" then
-			Situ(ns:L("FHOWTO_EARLY_HEAL_FMT"):format(table.concat(heals, ns:L("FHOWTO_EARLY_OR"))), healKs)
+			local list = table.concat(heals, ns:L("FHOWTO_EARLY_OR"))
+			local text = ns:L("FHOWTO_EARLY_HEAL_FMT"):format(list)
+			-- 29 Nov 2026 (Rob: "keuze b"): a Cat keeps the heal line, with "leave Cat Form first" (casting it ends the form).
+			local fk = form == "cat" and (now.byEn["Cat Form"] or (now.alt and now.alt["Cat Form"]))
+			if fk then
+				text = ns:L("FHOWTO_EARLY_HEAL_LEAVE_FMT"):format(list, fk.name)
+			end
+			Situ(text, healKs)
 		end
 		-- 28 Nov 2026 (Rob: "ja"): the wand, only when a key of the block casts Shoot right now.
 		local wand = extra.wand and now.byEn[extra.wand]

@@ -8359,6 +8359,7 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_MELEE_FMT = "Enemy next to you? %s (%s), with a melee weapon in your hand.",
 	FHOWTO_EARLY_NEAR_FMT = "Enemy close to you? %s (%s), then step away.",
 	FHOWTO_EARLY_HEAL_FMT = "Low on health? %s.",
+	FHOWTO_EARLY_HEAL_LEAVE_FMT = "Low on health? %s (leave %s first: a heal ends it).",
 	FHOWTO_EARLY_OR = " or ",
 	FHOWTO_EARLY_WAND_FMT = "Low on mana? %s (%s) with your wand.",
 	FHOWTO_EARLY_LIFETAP_FMT = "Low on mana? %s (%s): turns health into mana. Only when your health is high.",

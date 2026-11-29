@@ -30,7 +30,11 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 Rob (Druid 18, Bear-tank, via Sparring): *"moest ik nou eerst in beervorm? ... swipe doen we eigenlijk alleen maar met 3 of
 meer ... dat er een tooltip komt ... Hoe zet ik hem aan?"* Offline: 1440 schermpjes voor/na (63 veranderd, alleen Warrior en
 Druid; Rogue en de rest gelijk), panel/keep/live ALL PASSED, teksten 8 talen OK. NIET in het spel.
-- [ ] **Je Druid 18 (Feral), schermpje What to press:** bovenaan "Keep on" met **Bear Form** (Ctrl-1). Order now:
+- [x] GEZIEN door Rob, 29 nov (Druid 18, Nederlands, via Sparring): "Laat aan staan Bear Form (c-1); Volgorde s-F → X → 1;
+      Als het nodig is: Growl (F) en Swipe (4)". Tooltip-op-slot nog niet gemeld.
+- [ ] Cat-Druid 20+ (Rob: *"keuze b"*): "Low on health? … (leave Cat Form first: a heal ends it)" — in het Nederlands
+      "(eerst uit Cat Form: een heal haalt je eruit)".
+- [x] **Je Druid 18 (Feral), schermpje What to press:** bovenaan "Keep on" met **Bear Form** (Ctrl-1). Order now:
       **Faerie Fire** (s-F) → **Demoralizing Roar** (X) → **Maul** (1). When needed: **Growl** (F) "Enemy attacks someone
       else?" en **Swipe** (4) "Three or more enemies?". GEEN "Low on health?" met Rejuvenation/Healing Touch meer.
 - [ ] How you play → Bear: stap 5 zegt nu "Maul (1) on one or two enemies, Swipe (4, from 16) on three or more".

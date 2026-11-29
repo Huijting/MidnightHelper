@@ -2,6 +2,9 @@
 
 ## ▶▶ 29 nov avond laat (Bouwchat 29-11): What to press voor vorm-rollen + Swipe 3+ + tooltip op slot + knop (`/reload`)
 
+GEZIEN door Rob (Druid 18 Bear, nl): klopt. Daarna Rob *"keuze b"*: Cat houdt de heal-regel met
+FHOWTO_EARLY_HEAL_LEAVE_FMT ("leave Cat Form first", vormnaam uit de client), 7 packs; voor/na: alleen 21 Cat-schermpjes.
+
 Rob (Druid 18 Bear-tank, screenshot via Sparring): verwarrend (geen Bear Form, Swipe als stap, heal-regel), geen tooltip
 (slotje dicht), "Hoe zet ik hem aan?". Sparring: "je mag 1 tot en met 6 doen" (Robs "ik volg jouw advies" + vooraf-ja).
 `ForeverHowToPlay.lua`: ROLES[].form (bear, cat, defensive, battle, berserker); RoleOrderSecs geeft form; LiveNow

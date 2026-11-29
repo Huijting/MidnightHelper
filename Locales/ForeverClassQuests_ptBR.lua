@@ -348,6 +348,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_MELEE_FMT = "Inimigo do seu lado? %s (%s), com uma arma corpo a corpo na mão.",
 	FHOWTO_EARLY_NEAR_FMT = "Inimigo perto de você? %s (%s), e depois afaste-se.",
 	FHOWTO_EARLY_HEAL_FMT = "Pouca vida? %s.",
+	FHOWTO_EARLY_HEAL_LEAVE_FMT = "Pouca vida? %s (saia antes de %s: uma cura a encerra).",
 	FHOWTO_EARLY_OR = " ou ",
 	FHOWTO_EARLY_WAND_FMT = "Pouca mana? %s (%s) com sua varinha.",
 	FHOWTO_EARLY_LIFETAP_FMT = "Pouca mana? %s (%s): transforma vida em mana. Só quando sua vida está alta.",
