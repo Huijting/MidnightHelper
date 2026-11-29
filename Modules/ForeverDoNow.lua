@@ -936,6 +936,10 @@ local function Build()
 			if ns.ForeverWearLinkEnter and ns.ForeverWearLinkEnter(self, link) then
 				return
 			end
+			-- 29 Nov 2026: the "[?]" link to What is what (ForeverOverview.lua ns.ForeverWiwLink).
+			if ns.ForeverWiwLinkEnter and ns.ForeverWiwLinkEnter(self, link) then
+				return
+			end
 			GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
 			pcall(GameTooltip.SetHyperlink, GameTooltip, link)
 			GameTooltip:Show()
@@ -947,6 +951,9 @@ local function Build()
 		end)
 		f:SetScript("OnHyperlinkClick", function(_, link)
 			if ns.ForeverWearLinkClick and ns.ForeverWearLinkClick(link) then
+				return
+			end
+			if ns.ForeverWiwLinkClick and ns.ForeverWiwLinkClick(link) then
 				return
 			end
 			local id = type(link) == "string" and tonumber(link:match("^spell:(%d+)"))
@@ -1119,9 +1126,29 @@ local function DurText(f)
 end
 ns.ForeverDoNowDurText = DurText -- offline test
 
+-- 29 Nov 2026 (Rob via Sparring: "ik wil alles :)"): the kind of a line → its What is what topic; such a line gets a small
+-- "[?]" link at the end (hover = one sentence, click = What is what on that topic). Only kinds whose topic matches the
+-- line's subject; the rest stays as it was.
+local WIW_FOR_KIND = { weapons = "WEAPONSKILL", stats = "STATS", comp = "COMP", dualspec = "DUALSPEC", legacy = "LEGACY",
+	camp = "CAMP", tool = "TOOLS", ranks = "RANKS", classquest = "CQ" }
+
 local function Render(info)
 	local f = Build()
 	f.title:SetText(ns:L("FDONOW_TITLE"))
+	-- line text → " [?]" for the lines whose kind has a topic (the window's own lists hold the same strings as items)
+	local wiw = {}
+	if ns.ForeverWiwLink then
+		for _, it in ipairs(info.items or {}) do
+			local id = WIW_FOR_KIND[it.kind]
+			local link = id and ns.ForeverWiwLink(id)
+			if link and type(it.text) == "string" then
+				wiw[it.text] = " " .. link
+			end
+		end
+	end
+	local function Q(s)
+		return s .. (wiw[s] or "")
+	end
 	local lines = {}
 	local wear = info.wear or {}
 	if #info.now > 0 or #wear > 0 then
@@ -1142,14 +1169,14 @@ local function Render(info)
 		-- No "Do this now" heading under the "Do this now" title (Rob via sparring: "Ja, alle drie").
 		for _, s in ipairs(info.now) do
 			if s ~= info.talent then
-				lines[#lines + 1] = "- " .. s
+				lines[#lines + 1] = "- " .. Q(s)
 			end
 		end
 	else
 		lines[#lines + 1] = GOOD .. ns:L("FDONOW_HEAD_DONE") .. "|r"
 	end
 	for _, s in ipairs(info.tips or {}) do
-		lines[#lines + 1] = "- " .. s
+		lines[#lines + 1] = "- " .. Q(s)
 	end
 	lines[#lines + 1] = " "
 	lines[#lines + 1] = HEAD .. ns:L("FDONOW_HEAD_SOON") .. "|r"

@@ -28,6 +28,19 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 29 nov 2026 — Forever: What is what +15 onderwerpen, [?] in Do this now
+- Tag + commit:   geen tag (commit: zie git log, "What is what: 15 more topics")
+- Status:         alleen op main
+- Mag op de site: nee (nog niet getest, niet uit). Hoort bij de regel van 28 nov ("What is what").
+- Speler ziet:    What is what legt nu ook uit: stats, weapon skill, reputatie, PvP (Honor/Rank Points), raids en de
+                  weekreset, Darkmoon tickets en Undermine Reals, groepswoorden (threat, taunt, interrupt), de Tribute run,
+                  elite, dispel, durability, Hearthstone/flight masters, gereedschap en skill-ups, Attack/Shoot/Auto Shot,
+                  Rogue poisons. In "Do this now" staat een klein [?] achter regels die erbij horen (muis = één zin,
+                  klik = de uitleg).
+- Knoplabels:     FOV_SUB_WIW (teksten FWIW_<onderwerp>_T/_B)
+- Commando's:     geen
+- Spel:           Forever
+
 ## 29 nov 2026 — Forever: "What to press" met icoontjes
 - Tag + commit:   geen tag (commit: zie git log, "What to press icons")
 - Status:         alleen op main

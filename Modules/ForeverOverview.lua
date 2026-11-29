@@ -1835,7 +1835,40 @@ local WIW_TOPICS = {
 	{ id = "CQ", show = "cq" },
 	{ id = "COMP", show = "profs" },
 	{ id = "PETS", show = "cq" },
+	-- 29 Nov 2026 (Rob via Sparring: "ik wil alles :)"): 15 more, the game words MH names without explaining them. Facts =
+	-- only what two independent rounds agreed on (C:\Users\RobHu\Tools\verhuizing\whatiswhat2-beide-eens-29-11.md).
+	{ id = "STATS", show = function()
+		ns.ShowForeverFind("weapon")
+	end },
+	{ id = "WEAPONSKILL", show = function()
+		ns.ShowForeverFind("weapon")
+	end },
+	{ id = "REPUTATION", show = "rep" },
+	{ id = "PVP", show = "rep" },
+	{ id = "RAIDS", show = "week" },
+	{ id = "COINS", show = "rep" },
+	{ id = "DUNGEONWORDS", show = "dungeons" },
+	{ id = "TRIBUTE", show = "dungeons" },
+	{ id = "ELITE", show = function()
+		ns.ShowForeverFind("rare", "worth")
+	end },
+	{ id = "DISPEL", show = "quiet" },
+	{ id = "DURABILITY", show = { find = "repair" } },
+	{ id = "TRAVEL", show = { find = "flight" } },
+	{ id = "TOOLS", show = "profs" },
+	{ id = "AUTOATTACK", show = "keys" },
+	{ id = "POISONS", show = { find = "thief" } },
 }
+-- 29 Nov 2026: Do this now names some of these words; its hover and click find the topic by id (ns.ForeverWiwTopic).
+local WIW_BY_ID = {}
+for _, t in ipairs(WIW_TOPICS) do
+	WIW_BY_ID[t.id] = t
+end
+--- A topic only shows once its text exists (ns:L returns the key itself when enUS lacks it): never a raw key on screen.
+local function WiwReady(t)
+	local k = "FWIW_" .. t.id .. "_T"
+	return ns:L(k) ~= k
+end
 
 -- 29 Nov 2026 (Rob, testing What is what: "ik koos iets in what is what en mis een back knop :)"): where "Back" goes.
 -- { page = the page you came from, wiw = the What is what topic to scroll to } or nil. Set by a jump (Show me, a search
@@ -4944,7 +4977,7 @@ local function FillWiwPage(f, refresh)
 	local q = (card.search:GetText() or ""):lower():gsub("^%s+", ""):gsub("%s+$", "")
 	local list = {}
 	for _, t in ipairs(WIW_TOPICS) do
-		if q == "" or WiwWords(t):find(q, 1, true) then
+		if WiwReady(t) and (q == "" or WiwWords(t):find(q, 1, true)) then
 			list[#list + 1] = t
 		end
 	end
@@ -5034,6 +5067,46 @@ local function FocusWiwTopic(id)
 	end
 end
 ns.ForeverFocusWiwTopic = FocusWiwTopic -- the "Back" button (built earlier in this file) calls it
+
+--------------------------------------------------------------------------------
+-- 29 Nov 2026 (Rob via Sparring: "ik wil alles :)", with the advice "alleen in Do this now: hover = één zin, klik = What
+-- is what op dat onderwerp"): a small "[?]" link after a Do this now line. A link at the end, not a coloured word inside
+-- the sentence: the word sits elsewhere in every language, and the line itself already carries spell links.
+--------------------------------------------------------------------------------
+--- "|Hmhwiw:ID|h[?]|h" in the game's link blue, or nil for an unknown topic.
+function ns.ForeverWiwLink(id)
+	if not (WIW_BY_ID[id] and WiwReady(WIW_BY_ID[id])) then
+		return nil
+	end
+	return ("|cff71d5ff|Hmhwiw:%s|h[?]|h|r"):format(id)
+end
+
+--- Hover on such a link: the topic's title and its first sentence. true = it was ours.
+function ns.ForeverWiwLinkEnter(owner, link)
+	local id = type(link) == "string" and link:match("^mhwiw:(%u+)$")
+	if not (id and WIW_BY_ID[id] and GameTooltip) then
+		return false
+	end
+	local body = ns:L("FWIW_" .. id .. "_B")
+	local first = body:match("^(.-[%.!%?])%s") or body
+	GameTooltip:SetOwner(owner, "ANCHOR_CURSOR")
+	GameTooltip:SetText(ns:L("FWIW_" .. id .. "_T"), 1, 0.82, 0, 1, true)
+	GameTooltip:AddLine(first, 1, 1, 1, true)
+	GameTooltip:AddLine(ns:L("FWIW_LINK_HINT"), 0.6, 0.8, 1, true)
+	GameTooltip:Show()
+	return true
+end
+
+--- Click on such a link: What is what, on that topic. true = it was ours.
+function ns.ForeverWiwLinkClick(link)
+	local id = type(link) == "string" and link:match("^mhwiw:(%u+)$")
+	if not (id and WIW_BY_ID[id]) then
+		return false
+	end
+	backTo = nil -- you came from another window, not from a page of the overview
+	FocusWiwTopic(id)
+	return true
+end
 
 function ns.HideForeverOverview()
 	if win then
@@ -5282,12 +5355,14 @@ local function SearchRows()
 	-- What is what (28 Nov 2026): every topic by its title and its own search words; a hit opens the page on it.
 	for _, t in ipairs(WIW_TOPICS) do
 		local id = t.id
-		row(ns:L("FWIW_" .. id .. "_T"), "what is info explain " .. WiwWords(t), function()
-			-- 29 Nov 2026: a search hit is a jump too; "Back" returns to the page you searched from.
-			local ff = Build()
-			backTo = (ff:IsShown() and ff.page ~= "wiw") and { page = ff.page } or nil
-			FocusWiwTopic(id)
-		end, "content", ns:L("FOV_SUB_WIW"), "tab")
+		if WiwReady(t) then
+			row(ns:L("FWIW_" .. id .. "_T"), "what is info explain " .. WiwWords(t), function()
+				-- 29 Nov 2026: a search hit is a jump too; "Back" returns to the page you searched from.
+				local ff = Build()
+				backTo = (ff:IsShown() and ff.page ~= "wiw") and { page = ff.page } or nil
+				FocusWiwTopic(id)
+			end, "content", ns:L("FOV_SUB_WIW"), "tab")
+		end
 	end
 
 	-- /mh commands (the same "is it for this player" rule as the Commands page).

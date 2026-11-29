@@ -25,11 +25,28 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 29 nov — FOREVER What is what: 15 nieuwe onderwerpen + [?] in Do this now (`/reload`)
+
+Rob via Sparring: *"ik wil alles :)"*. Feiten = alleen wat twee onafhankelijke rondes zeiden; teksten mh-writer, 8 talen
+(clientnamen gemeten in DB2 Forever). Offline: luac, lint, locale-probe 8 talen OK. NIET in het spel.
+- [ ] What is what (tandwiel of de knop op Now): na de oude 16 nu ook Stats, Weapon skill, Reputation, PvP, Raids,
+      Darkmoon tickets/Reals, Group words, Tribute run, Elite, Dispel, Durability, Hearthstone/flight, Tools,
+      Attack/Shoot/Auto Shot, Rogue poisons. Elk 2-3 zinnen; geen kale sleutel (FWIW_…) te zien.
+- [ ] Bij elk nieuw onderwerp **Show me**: springt naar de juiste plek (bv. Durability → Find, repair; Raids → This week;
+      Dispel → Quiet helpers), en **Back** brengt je terug.
+- [ ] Zoekbalk bovenaan: "dispel" of "durability" vindt het onderwerp.
+- [ ] Venster "Do this now": achter een regel over weapon skill, stats, ranks, Dual Spec, Legacy, camp, tools of class
+      quest staat een klein lichtblauw **[?]**. Muis erop = titel + één zin + "Click: open it in What is what." Klik =
+      What is what op dat onderwerp.
+- [ ] Reputations-tab, uitleg bovenaan (muis op de kop): nu "Honor Points" en "Darkmoon Prize Tickets".
+
 ## 29 nov — FOREVER schermpje "What to press" met icoontjes, optie B (`/reload`)
 
 Rob via Sparring: *"het is te druk, eentonig"* → *"Volg even je advies. Dus begin daar maar mee."* Offline: panel_test
 (1440 schermpjes: de tekst onveranderd, de icoontjes zeggen hetzelfde als de tekst), keep_test en live_test ALL PASSED;
 de kopjes in 8 talen OK. NIET in het spel.
+- [x] GEZIEN door Rob, 29 nov (Hunter 10, via Sparring): *"stukken beter"*. (Sparring zag op de screenshot: Auto Shot-zin
+      en Next niet duidelijk kleiner/grijzer; geen opdracht.)
 - [ ] Je Hunter 10, schermpje What to press: bovenaan de titel. Daaronder in goud **Keep on** met één icoontje (Aspect
       of the Hawk) en daarop klein **s-R** (= Shift-R).
 - [ ] **Order now**: drie icoontjes met pijltjes ertussen: Hunter's Mark **1** → Serpent Sting **2** → Arcane Shot **3**.

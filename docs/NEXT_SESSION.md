@@ -1,5 +1,20 @@
 # Midnight Helper — waar we staan
 
+## ▶▶ 29 nov (Bouwchat 29-11): What is what +15 onderwerpen, [?] in Do this now (`/reload`; geen tag)
+
+Rob via Sparring: *"ik wil alles :)"* (lijst van 15 woorden die MH noemt zonder uitleg) + klik/tooltip-advies (alleen Do
+this now). Feiten: ronde A (mh-research) + B (Fable) → `C:\Users\RobHu\Tools\verhuizing\whatiswhat2-beide-eens-29-11.md`
+(alleen "beide eens"; weggelaten-lijst onderaan). Zes keuzes, Sparring: "volg je adviezen" (Rob kan nog anders kiezen):
+geen poison-BoP, wel "Honored 10%", Tribute zonder kistgetallen, FWEEK_PVP_FMT en FDG_DIRE_12_D3 ongewijzigd, geen
+weapon-trainlevel, pull/trash als spelerswoord. Teksten mh-writer: FWIW_<ID>_T/_B/_K × 15 in enUS, nlNL,
+ForeverClassQuests_{de,fr,es,esMX(31 overlay),pt,ru}; clientnamen gemeten (DB2 71139 + Wowhead per locale); NIET gemeten
+→ weggelaten: Barrow Deeps/Hyjal Summit in de/fr/es/pt/ru, "Bane". Code `ForeverOverview.lua`: 15 WIW_TOPICS met Show me,
+WiwReady (onderwerp zonder tekst = verborgen), ns.ForeverWiwLink/LinkEnter/LinkClick (|Hmhwiw:ID|h[?]|h);
+`ForeverDoNow.lua`: WIW_FOR_KIND + "[?]" achter die regels. Afwijking: [?] achter de regel i.p.v. het woord kleuren
+(gemeld aan Sparring). Naamfix FOV_TIP_SUB_REP (Honor Points / Darkmoon Prize Ticket, 8 talen). nlNL "poppetje" →
+"figuurtje" (lint [30]). Probe 8 talen OK; NIET in het spel; TESTLIJST 29 nov. Opvallend (writer): esES Diplomat =
+"Estudio dedicado" (DB2), ptBR Slip'kik = "Guarda Kishutt". Niet gedaan: regel in IDEEEN.md.
+
 ## ▶▶ 29 nov (Bouwchat 29-11): What to press als icoontjes, optie B (`/reload`; geen tag)
 
 Rob via Sparring: *"het is te druk, eentonig"* (Hunter 10 screenshot) → plan A/B/C → *"Volg even je advies. Dus begin daar
