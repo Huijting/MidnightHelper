@@ -1,5 +1,13 @@
 # Midnight Helper — waar we staan
 
+## ▶▶ 29 nov ochtend (Bouwchat 29-11): ochtendronde + Forever-deel in SURVEY_RESULTS (alleen docs)
+
+Ochtendronde: niets dringends (wachters 0 MOET GEFIKST; CF/GitHub 0 open; HandyNotes Midnight/Zygor ongewijzigd; site
+staat op 5.12.0 = site-chat). Rob via Sparring, letterlijk *"ja forever deel in survey_results"* → `docs/SURVEY_RESULTS.md`
+heeft onderaan een eigen deel "Forever" (F1 FI Druid cijfer 3, F2 CA zonder cijfer; site-chat-test niet geteld).
+Open daaruit: F1 wil zelf kiezen welke balk-spells een hogere rank krijgen (Rob kiest of het een idee wordt); F2's mail
+noemt "handige macro's" maar het DATA-blok heeft geen sleutel ervoor (site-kant, niet onderzocht).
+
 ## ▶▶ 28 nov avond (Bouwchat 28-11 (2)): situatieknoppen uit de Order now-rij (`/reload`; geen tag)
 
 Rob via Sparring, letterlijk *"ja"* op: Mend Pet (BM 12) en Concussive Shot (MM 30) als losse regel zoals "Low on health",

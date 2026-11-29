@@ -156,3 +156,33 @@ leestekens. Vermoedelijk heeft de speler de link uit het spel geplakt achter een
 - **Wensen:** (1) een **vrij opmerkingenvak** onderaan de vragenlijst (#10, gebouwd); (2) het **weekplan
   beknopter en op maat**, bijv. voor solospelers (#11, gebouwd: "I mostly play solo"); (3) **de achievements die je
   nog niet hebt** (#16, fr). Rob kiest of en wat.
+
+---
+
+# Forever — de antwoorden (apart van Midnight)
+
+Bron: de mails `[MH Forever-vragenlijst]` van `feedback@midnighthelper.com` (pagina `midnighthelper.com/survey/forever/`,
+uitnodiging via `/mh survey` in Forever sinds 15 nov). Eigen nummering (F1, F2 …) en eigen cijfer: niet optellen bij de
+Midnight-cijfers hierboven. Ook hier is het `DATA:`-blok de bron. Robs eigen tests en die van de site-chat tellen niet.
+Aangelegd 29 nov, Rob (via Sparring 29-11): *"ja forever deel in survey_results"*.
+
+Sleutels in `use` / `never` (zoals ze in de mails staan): `now` = Wat nu te doen, `road` = Kleine helpers onderweg,
+`route` = De weg vinden, `gear` = Betere gear, `trainer` = Nieuw bij je trainer, `play` = Zo speel je, `site` = Deze
+website. AFGELEID uit de twee mails (leesbare regel naast het DATA-blok), niet uit de code van de site.
+
+| # | ontvangen (UTC) | land / taal | class / level | sinds | cijfer | gebruikt vaak | nooit / onbekend | verder nog |
+|---|---|---|---|---|---|---|---|---|
+| F1 | 18 nov 09:33 | FI / en | Druid / 20-39 | een paar dagen | **3** | now, road | trainer, play | 💬 wens, zie onder |
+| F2 | 28 nov 07:43 | CA / en | — / 20-39 | net geïnstalleerd | — | route, gear, road (+ "handige macro's", zie ⚠️) | site | — |
+
+- **F1, de wens (letterlijk):** *"at Shaman we got rank 1 earth shock in different action bar and many ranks healing
+  spells as all healers got, I would like to choose which action bar spells I want to upgrade."* Dus: zelf kiezen
+  welke spells op je balken naar een hogere rank gaan. Speelt Druid, schrijft over zijn Shaman. Nog NIET uitgezocht
+  wat MH nu met ranks op de balken doet; Rob kiest of het een idee wordt.
+- **F2:** geen cijfer en alle vrije vakken leeg; logisch voor iemand die net begint (AFGELEID).
+- ⚠️ **F2: de leesbare regel noemt 4 onderdelen, het DATA-blok maar 3.** "Gebruikt vaak: De weg vinden, Betere gear,
+  handige macro's, Kleine helpers onderweg" tegenover `"use":["route","gear","road"]`. "handige macro's" ontbreekt in
+  DATA. GEMETEN in de mail; oorzaak NIET onderzocht (site-kant: vermoedelijk een vinkje zonder eigen sleutel). Tot dat
+  uitgezocht is telt F2 hier met de 3 DATA-sleutels.
+- **Niet meegeteld:** 16 nov 10:42, nl/NL, Paladin, `from: sitechattest`, "Verder nog: TEST" — test van de site-chat.
+- **Cijfer Forever nu:** **3,0** (1 cijfer: 1× 3). Te weinig om iets over te zeggen.
