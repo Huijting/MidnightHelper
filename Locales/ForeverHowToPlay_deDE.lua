@@ -426,7 +426,7 @@ Ab Stufe 10 (Bärengestalt, aus einer Quest). Ein **Tank** ist der, den die Gegn
 2. Demoralisierendes Gebrüll (**Shift-2**) einmal.
 3. Urtümlicher Biss (**3**, ab 40), sobald er bereit ist.
 4. Aufschlitzen (**2**, ab 25), bis es 5-mal gestapelt ist.
-5. Wut übrig: Zermalmen (**1**) auf einen Gegner, Prankenhieb (**4**, ab 16) auf zwei oder mehr.
+5. Wut übrig: Zermalmen (**1**) auf einen oder zwei Gegner, Prankenhieb (**4**, ab 16) auf drei oder mehr.
 6. Knurren (**F**), wenn ein Gegner jemand anderen schlägt.
 **Alle 10 Stufen:**
 - 10: Bärengestalt (**Ctrl-1**), Zermalmen (**1**), Knurren (**F**), Demoralisierendes Gebrüll (**Shift-2**). Danach Wutanfall (**Q**) mit 12, Hieb (**V**) mit 14, Prankenhieb (**4**) mit 16, Feenfeuer (**5**) mit 18.

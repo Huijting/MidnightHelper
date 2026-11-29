@@ -429,7 +429,7 @@ Desde el nivel 10 (Forma de oso, de una misión). El **tanque** es al que golpea
 2. Clamor desmoralizador (**Shift-2**) una vez.
 3. Mordisco primigenio (**3**, desde el 40) cada vez que esté listo.
 4. Lacerar (**2**, desde el 25) hasta que tenga 5 acumulaciones.
-5. Ira de sobra: Machaque (**1**) contra un enemigo, Flagelo (**4**, desde el 16) contra dos o más.
+5. Ira de sobra: Machaque (**1**) contra uno o dos enemigos, Flagelo (**4**, desde el 16) contra tres o más.
 6. Bramido (**F**) cuando un enemigo golpea a otra persona.
 **Cada 10 niveles:**
 - 10: Forma de oso (**Ctrl-1**), Machaque (**1**), Bramido (**F**), Clamor desmoralizador (**Shift-2**). Luego Enfurecer (**Q**) en el 12, Azote (**V**) en el 14, Flagelo (**4**) en el 16, Fuego feérico (**5**) en el 18.

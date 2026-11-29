@@ -28,6 +28,17 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 29 nov 2026 — Forever: What to press voor beren, katten en stances; knop om hem aan te zetten
+- Tag + commit:   geen tag (commit: zie git log, "What to press for form roles")
+- Status:         alleen op main
+- Mag op de site: nee (nog niet getest, niet uit)
+- Speler ziet:    Een Druid-tank ziet nu "Bear Form aan" en Maul als gewone aanval (Swipe pas bij drie of meer vijanden);
+                  een Cat-Druid zijn Cat-volgorde; Warriors hun stance-aanvallen. Tooltips ook als het schermpje op slot
+                  staat. Op How you play een knop "What to press" om het schermpje aan of uit te zetten.
+- Knoplabels:     FORDER_BTN
+- Commando's:     /mh order (bestond al)
+- Spel:           Forever
+
 ## 29 nov 2026 — Forever: What is what +3 hunter-pet-onderwerpen
 - Tag + commit:   geen tag (commit: zie git log, "hunter-pet topics")
 - Status:         alleen op main

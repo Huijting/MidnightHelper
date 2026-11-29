@@ -417,7 +417,7 @@ Vanaf level 10 (Bear Form, uit een quest). Een **tank** is degene die de vijande
 2. Demoralizing Roar (**Shift-2**) één keer.
 3. Primal Bite (**3**, vanaf 40) steeds als hij klaar is.
 4. Lacerate (**2**, vanaf 25) tot hij 5 stacks heeft.
-5. Rage over: Maul (**1**) op één vijand, Swipe (**4**, vanaf 16) op twee of meer.
+5. Rage over: Maul (**1**) op één of twee vijanden, Swipe (**4**, vanaf 16) op drie of meer.
 6. Growl (**F**) als een vijand iemand anders slaat.
 **Per 10 levels:**
 - 10: Bear Form (**Ctrl-1**), Maul (**1**), Growl (**F**), Demoralizing Roar (**Shift-2**). Daarna Enrage (**Q**) op 12, Bash (**V**) op 14, Swipe (**4**) op 16, Faerie Fire (**5**) op 18.

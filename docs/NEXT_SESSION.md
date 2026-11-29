@@ -1,5 +1,19 @@
 # Midnight Helper — waar we staan
 
+## ▶▶ 29 nov avond laat (Bouwchat 29-11): What to press voor vorm-rollen + Swipe 3+ + tooltip op slot + knop (`/reload`)
+
+Rob (Druid 18 Bear-tank, screenshot via Sparring): verwarrend (geen Bear Form, Swipe als stap, heal-regel), geen tooltip
+(slotje dicht), "Hoe zet ik hem aan?". Sparring: "je mag 1 tot en met 6 doen" (Robs "ik volg jouw advies" + vooraf-ja).
+`ForeverHowToPlay.lua`: ROLES[].form (bear, cat, defensive, battle, berserker); RoleOrderSecs geeft form; LiveNow
+`out.state[state][en]` (wat een toets IN die vorm cast, uit cls.keys[code][state]/all); EarlyBlock K() leest eerst de vorm;
+"Keep on" krijgt de vorm-spell vooraan (FORM_SPELL); heal-regel weg voor form bear (Cat houdt hem nog: niet gevraagd);
+ORDER_EXTRA.DRUID situ Swipe → FHOWTO_EARLY_AOE3_FMT, alleen form bear (GEMETEN 779 "Swipe 3 nearby enemies"); Bear-tekst
+stap 5 "Maul one or two, Swipe three or more" in enUS + 7 ForeverHowToPlay_*; SetIcon: muis-bewegen aan, klik uit op slot
+(SetMouseClickEnabled, anders als eerst) + `/mh order why` "tooltips while locked"; chatregel FORDER_AUTO_OFF_FMT bij
+automatisch uitgaan (1× per sessie); `ForeverOverview.lua` knop body.order "What to press" op How you play. Nieuwe keys
+FHOWTO_EARLY_AOE3_FMT, FORDER_BTN, FORDER_TIP_BTN, FORDER_AUTO_OFF_FMT (7 packs, esMX via es). Voor/na 1440: 63 anders
+(Druid Bear/Cat, Warrior Prot Revenge, Fury Whirlwind); Rogue gelijk. NIET in het spel; TESTLIJST 29 nov laat.
+
 ## ▶▶ 29 nov avond (Bouwchat 29-11): Taunt-regel Prot Warrior OPGELOST (offline; `/reload`; geen tag)
 
 Open testpunt 28 nov. Oorzaak GEMETEN (scratch taunt_test): F = Mocking Blow/Taunt per stance; LiveNow kende per toets

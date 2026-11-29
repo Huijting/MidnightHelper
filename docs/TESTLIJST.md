@@ -25,6 +25,24 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 29 nov (avond, laat) — FOREVER What to press: vorm-rollen (Bear/Cat/stances), Swipe 3+, tooltip op slot, knop (`/reload`)
+
+Rob (Druid 18, Bear-tank, via Sparring): *"moest ik nou eerst in beervorm? ... swipe doen we eigenlijk alleen maar met 3 of
+meer ... dat er een tooltip komt ... Hoe zet ik hem aan?"* Offline: 1440 schermpjes voor/na (63 veranderd, alleen Warrior en
+Druid; Rogue en de rest gelijk), panel/keep/live ALL PASSED, teksten 8 talen OK. NIET in het spel.
+- [ ] **Je Druid 18 (Feral), schermpje What to press:** bovenaan "Keep on" met **Bear Form** (Ctrl-1). Order now:
+      **Faerie Fire** (s-F) → **Demoralizing Roar** (X) → **Maul** (1). When needed: **Growl** (F) "Enemy attacks someone
+      else?" en **Swipe** (4) "Three or more enemies?". GEEN "Low on health?" met Rejuvenation/Healing Touch meer.
+- [ ] How you play → Bear: stap 5 zegt nu "Maul (1) on one or two enemies, Swipe (4, from 16) on three or more".
+- [ ] Muis op een icoon terwijl het slotje DICHT is: je ziet nu toch de tooltip, en klikken gaan door het schermpje heen.
+      `/mh order why` zegt aan het eind "tooltips while locked: yes" (of "no": dan kent de client het niet).
+- [ ] How you play: rechtsboven in de kaart een knop **What to press**: aan/uit voor het schermpje (licht op als het aan
+      staat). Ook voor Carola's character boven 10.
+- [ ] Een nieuw character dat level 10 haalt terwijl het schermpje (automatisch) aan stond: één chatregel "The What to
+      press panel switches off now ... Tab How you play -> What to press, or /mh order."
+- [ ] Ook veranderd (offline gezien): Cat-Druid 20+ krijgt "Keep on: Cat Form" en Shred → Faerie Fire → Rake → Ferocious
+      Bite (was alleen Faerie Fire); Prot Warrior krijgt Revenge in de rij, Fury Whirlwind. Klopt dat in het spel?
+
 ## 29 nov (avond) — FOREVER Taunt-regel voor de Prot Warrior (en Growl voor de Bear-Druid) (`/reload`)
 
 Open testpunt van 28 nov ("Taunt komt nergens"). Oorzaak GEMETEN (offline): toets F = Mocking Blow (Battle) / Taunt

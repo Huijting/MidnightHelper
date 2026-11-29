@@ -421,14 +421,14 @@ ns.FOREVER_HOWTOPLAY = CLASSES -- the offline check reads it
 local ROLES = {
 	-- Druid: written 16 Nov 2026 by mh-writer from docs/forever/DRUID_ROLES_2026-11-16.md (DB2 1.60.1.70938 + guides).
 	DRUID = {
-		{ band = 2, title = "Bear: tank", body = [[
+		{ band = 2, title = "Bear: tank", form = "bear", body = [[
 From level 10 (Bear Form, from a quest). A **tank** is the one the enemies hit, so the rest of the group stays safe. For levelling the guides call the cat smoother; the bear is handy from 10 to 20, and for tanking in dungeons. The bear uses **Rage**: you get it when you hit and when you are hit.
 **Simple order:**
 1. Pull with Faerie Fire (**5**, from 18) or Feral Charge (**E**, from 20). **Pull** = hit one enemy from a distance so it comes to you.
 2. Demoralizing Roar (**Shift-2**) once.
 3. Primal Bite (**3**, from 40) whenever it is ready.
 4. Lacerate (**2**, from 25) until it has 5 stacks.
-5. Rage left over: Maul (**1**) on one enemy, Swipe (**4**, from 16) on two or more.
+5. Rage left over: Maul (**1**) on one or two enemies, Swipe (**4**, from 16) on three or more.
 6. Growl (**F**) when an enemy hits someone else.
 **Per 10 levels:**
 - 10: Bear Form (**Ctrl-1**), Maul (**1**), Growl (**F**), Demoralizing Roar (**Shift-2**). Then Enrage (**Q**) at 12, Bash (**V**) at 14, Swipe (**4**) at 16, Faerie Fire (**5**) at 18.
@@ -440,7 +440,7 @@ From level 10 (Bear Form, from a quest). A **tank** is the one the enemies hit, 
 **Beginner mistakes:**
 - Feral Charge when the enemy is closer than 8 yards. It does not work there.
 - Enrage (**Q**) while you take heavy hits. It gives Rage, but you get 27% less armor.]] },
-		{ band = 2, title = "Cat: damage up close", body = [[
+		{ band = 2, title = "Cat: damage up close", form = "cat", body = [[
 From level 20 (Cat Form, from a quest; Prowl comes with it). For levelling it is the guides' first choice: they call it the fastest and the smoothest. The cat uses **Energy**, which fills up by itself. Your hits give **combo points** (up to 5); a **finisher** spends them all.
 **Simple order:**
 1. Prowl (**Shift-R**), then open with Shred (**3**) from behind. **Prowl** = sneak, so the enemy does not see you.
@@ -500,7 +500,7 @@ From level 1: Healing Touch is there from the start. The guides do not advise he
 	},
 	-- Warrior, Mage, Priest: written 17 Nov 2026 by mh-writer from docs/forever/<CLASS>_ROLES_2026-11-17.md (DB2 1.60.1.70938 + guides).
 	WARRIOR = {
-		{ band = 3, title = "Protection: tank", body = [[
+		{ band = 3, title = "Protection: tank", form = "defensive", body = [[
 From level 10 (Defensive Stance, from a quest; the same quest gives Taunt and Sunder Armor). A **tank** is the one the enemies hit, so the rest of the group stays safe. You carry a one-handed weapon and a shield. **Threat** = how much an enemy wants to attack you; as a tank you need it on every enemy. The guides disagree on which tree levels fastest alone: some call Protection the fastest, others say it is slower alone. It gets going around level 16, once you have Shield Block next to Revenge.
 **Simple order:**
 1. Defensive Stance (**Ctrl-2**), Battle Shout (**Shift-X**). Bloodrage (**F1**) for Rage to start with.
@@ -522,7 +522,7 @@ From level 10 (Defensive Stance, from a quest; the same quest gives Taunt and Su
 - Thinking Thunder Clap hits the whole pack. It hits 4 enemies; a fifth can run to the healer.
 - Leaving enemies behind you. From behind you cannot block, dodge or parry, and Revenge does not light up.
 - Taunt on an enemy that already attacks you. It does nothing then.]] },
-		{ band = 1, title = "Arms: damage with one big weapon", body = [[
+		{ band = 1, title = "Arms: damage with one big weapon", form = "battle", body = [[
 From level 1. You carry one big two-handed weapon and almost always stand in Battle Stance. The big steps are Sweeping Strikes at 30 and Mortal Strike at 40. A new weapon is your biggest gain. You have no heal of your own except Victory Rush (from 20), so food and bandages stay handy. The guides disagree on which tree levels fastest; all three work.
 **Simple order:**
 1. Battle Stance (**Ctrl-1**), Battle Shout (**Shift-X**).
@@ -544,7 +544,7 @@ From level 1. You carry one big two-handed weapon and almost always stand in Bat
 - Pressing Heroic Strike (**1**) all the time. That swing gives no Rage, so nothing is left for Mortal Strike or Overpower.
 - Slam (**Shift-C**) before the Improved Slam talent: a 1.5-second cast that delays your normal swing. Most guides skip it until then.
 - Looking for an interrupt on **E** with a two-handed weapon. Shield Bash needs a shield; your interrupt is Pummel (38, Berserker Stance).]] },
-		{ band = 2, title = "Fury: damage with two weapons", body = [[
+		{ band = 2, title = "Fury: damage with two weapons", form = "berserker", body = [[
 A weapon in each hand, from level 20 (Dual Wield at the trainer). Until then, use your best weapon (a two-handed one is fine) and play as Arms. Fury gets really strong with Whirlwind (36) and Bloodthirst (40). You need two good weapons. Whirlwind, Pummel, Intercept and Berserker Rage only work in Berserker Stance, so you change stance often.
 **Simple order (from 36; before that, play as Arms):**
 1. Battle Shout (**Shift-X**). Bloodrage (**F1**) for Rage.
@@ -2064,7 +2064,10 @@ local ORDER_EXTRA = {
 	PALADIN = { heal = { "Holy Light" }, situ = { { "Hammer of Justice", "FHOWTO_EARLY_INTERRUPT_FMT" },
 		{ "Exorcism", "FHOWTO_EARLY_UNDEAD_FMT" } } },
 	DRUID = { heal = { "Rejuvenation", "Healing Touch" }, situ = { { "Growl", "FHOWTO_EARLY_TAUNT_FMT" },
-		{ "Innervate", "FHOWTO_EARLY_MANA_FMT" }, { "Hurricane", "FHOWTO_EARLY_AOE_FMT" } } },
+		{ "Innervate", "FHOWTO_EARLY_MANA_FMT" }, { "Hurricane", "FHOWTO_EARLY_AOE_FMT" },
+		-- 29 Nov 2026 (Rob: "swipe doen we eigenlijk alleen maar met 3 of meer"; GEMETEN Forever 779: "Swipe 3 nearby
+		-- enemies"): out of the Bear's row, its own line, only for the Bear role.
+		{ "Swipe", "FHOWTO_EARLY_AOE3_FMT", form = "bear" } } },
 	ROGUE = { situ = { { "Evasion", "FHOWTO_EARLY_TROUBLE_FMT" } } },
 	-- situ = other "only in this situation" buttons of the Simple order, each with its own line (Rob's Warlock, 28 Nov:
 	-- "life tap staat ook in de volgorde, en eigenlijk moet je die gebruiken als je low op mana bent toch?"); the
@@ -2185,12 +2188,38 @@ local function LiveNow(token)
 	table.sort(codes, function(a, b)
 		return KeySortValue(a) < KeySortValue(b)
 	end)
+	-- 29 Nov 2026 (Rob's Druid 18, Bear tank: "moest ik nou eerst in beervorm?"): out.state[<state>][en] = what a key
+	-- casts IN that stance/form (cls.states: bear, cat, battle, defensive, berserker …). A role that plays in one form
+	-- (ROLES[].form) looks there first, so the Bear order reads Maul (1), not the caster picture Wrath (1).
+	out.state = {}
+	local function wants(w, en)
+		if type(w) == "string" then
+			return w == en
+		elseif type(w) == "table" then
+			for _, n in ipairs(w) do
+				if n == en then
+					return true
+				end
+			end
+		end
+		return false
+	end
 	for _, code in ipairs(codes) do
+		local def = cls.keys[code] or {}
 		for _, id in ipairs(others[code]) do
 			local en = EnglishOf(id)
-			if en and not out.byEn[en] and not out.alt[en] then
+			if en then
 				local name = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(id)) or en
-				out.alt[en] = { code = code, label = KeyText(code), name = name, en = en, show = id }
+				local e = { code = code, label = KeyText(code), name = name, en = en, show = id }
+				if not out.byEn[en] and not out.alt[en] then
+					out.alt[en] = e
+				end
+				for _, st in ipairs(cls.states or {}) do
+					if wants(def[st.name], en) or wants(def.all, en) then
+						out.state[st.name] = out.state[st.name] or {}
+						out.state[st.name][en] = out.state[st.name][en] or e
+					end
+				end
 			end
 		end
 	end
@@ -2360,6 +2389,13 @@ local function EarlyBlock(token, opt)
 		if data then
 			data.keep, data.seq, data.situ = {}, {}, {}
 		end
+		-- 29 Nov 2026: a role that plays in one stance/form (opt.form) reads that form's spell of a key first (the Bear's
+		-- Maul on 1, not the caster picture Wrath); everything else exactly as before.
+		local form = opt and opt.form
+		local formBy = form and now.state and now.state[form]
+		local function K(en)
+			return (formBy and formBy[en]) or now.byEn[en]
+		end
 		if not (opt and opt.compact) then
 			local items = {}
 			for _, k in ipairs(now.list) do
@@ -2427,7 +2463,7 @@ local function EarlyBlock(token, opt)
 				end)
 				local seen = {}
 				for _, s in ipairs(spots) do
-					local k = now.byEn[s.en]
+					local k = K(s.en)
 					if k and not skip[s.en] and not seen[k.code] then
 						seen[k.code] = true
 						if KEEP_ON[s.en] then
@@ -2442,6 +2478,31 @@ local function EarlyBlock(token, opt)
 							end
 						end
 					end
+				end
+			end
+		end
+		-- 29 Nov 2026 (Rob, Druid 18 Bear: "moest ik nou eerst in beervorm?"): a role that plays in one form/stance gets
+		-- that form first in "Keep on" (Bear Form, Cat Form, Defensive Stance …), when a key of the block casts it.
+		local FORM_SPELL = { bear = { "Dire Bear Form", "Bear Form" }, cat = { "Cat Form" }, defensive = { "Defensive Stance" },
+			battle = { "Battle Stance" }, berserker = { "Berserker Stance" } }
+		if form and FORM_SPELL[form] then
+			for _, fs in ipairs(FORM_SPELL[form]) do
+				local k = now.byEn[fs] or (now.alt and now.alt[fs])
+				if k then
+					local txt = k.name .. " (**" .. k.label .. "**)"
+					local dup = false
+					for _, x in ipairs(keep) do
+						if x == txt then
+							dup = true
+						end
+					end
+					if not dup then
+						table.insert(keep, 1, txt)
+						if data then
+							table.insert(data.keep, 1, k)
+						end
+					end
+					break
 				end
 			end
 		end
@@ -2488,7 +2549,8 @@ local function EarlyBlock(token, opt)
 				healKs[#healKs + 1] = k
 			end
 		end
-		if #heals > 0 then
+		-- 29 Nov 2026 (Rob via Sparring: "weglaten"): no caster heal line for a Bear tank (casting it ends Bear Form).
+		if #heals > 0 and form ~= "bear" then
 			Situ(ns:L("FHOWTO_EARLY_HEAL_FMT"):format(table.concat(heals, ns:L("FHOWTO_EARLY_OR"))), healKs)
 		end
 		-- 28 Nov 2026 (Rob: "ja"): the wand, only when a key of the block casts Shoot right now.
@@ -2497,8 +2559,9 @@ local function EarlyBlock(token, opt)
 			Situ(ns:L("FHOWTO_EARLY_WAND_FMT"):format(wand.name, "**" .. wand.label .. "**"), { wand })
 		end
 		for _, s in ipairs(extra.situ or {}) do
-			-- the key's picture spell, or (29 Nov 2026) the same key's other-stance spell when your role's text names it
-			local k = now.byEn[s[1]] or (named[s[1]] and now.alt and now.alt[s[1]])
+			-- the key's picture spell (or your role's form's spell), or (29 Nov 2026) the same key's other-stance spell when
+			-- your role's text names it. s.form = only for a role in that form (the Bear's Swipe).
+			local k = (not s.form or s.form == form) and (K(s[1]) or (named[s[1]] and now.alt and now.alt[s[1]]))
 			if k then
 				Situ(ns:L(s[2]):format(k.name, "**" .. k.label .. "**"), { k })
 			end
@@ -2958,6 +3021,7 @@ end
 -- /mh order why says why it is or is not there (silence rule).
 --------------------------------------------------------------------------------
 local op, opWhy = nil, "not looked yet"
+local opOffSaid = false -- the "it switches off now" chat line, once per session
 
 --- "Order panel off. Back on: tab <Keys & macros> -> <the switch>, or /mh order." with the names the player sees.
 local function OffHint()
@@ -3022,7 +3086,8 @@ local function RoleOrderSecs(token, lvl)
 	if not text then
 		return nil
 	end
-	return { { "Simple order", text } }
+	-- 29 Nov 2026: and the shape/stance that role plays in (ROLES[].form), for the order panel's lookups.
+	return { { "Simple order", text } }, pick.form
 end
 
 local function ClassOrderSecs(token)
@@ -3046,11 +3111,12 @@ local function OrderPanelLines(token, early, data)
 		local _, b = EarlyBlock(token, { compact = true, data = data })
 		body = b
 	else
-		local secs = RoleOrderSecs(token, lvl) or ClassOrderSecs(token)
+		local secs, form = RoleOrderSecs(token, lvl)
+		secs = secs or ClassOrderSecs(token)
 		if not secs then
 			return nil, "no Simple order for this class"
 		end
-		local _, b = EarlyBlock(token, { compact = true, secs = secs, data = data })
+		local _, b = EarlyBlock(token, { compact = true, secs = secs, data = data, form = form })
 		body = b
 	end
 	if type(body) ~= "string" or body == "" then
@@ -3247,7 +3313,16 @@ local function SetIcon(b, k, body, locked)
 	b.tipTitle = k.name
 	b.tipBody = body
 	b.key:SetText(ShortKey(k.code))
-	b:EnableMouse(not locked)
+	-- 29 Nov 2026 (Rob: "wanneer ik met mijn muis op zo'n spel gaat staan, dat er een tooltip komt" — his panel was
+	-- locked): locked = hover still shows the tooltip, but clicks go through (the lock's promise), where the client has
+	-- SetMouseClickEnabled. Without it: no mouse when locked, as before (the lock's tooltip says so).
+	if b.SetMouseClickEnabled and b.SetMouseMotionEnabled then
+		b:EnableMouse(true)
+		b:SetMouseMotionEnabled(true)
+		b:SetMouseClickEnabled(not locked)
+	else
+		b:EnableMouse(not locked)
+	end
 end
 
 local function HidePool(f)
@@ -3420,6 +3495,13 @@ local function OrderPanelUpdate()
 	if not on then
 		opWhy = mode == false and "switched off (your choice)"
 			or "automatic: off above the 'Until level' block (switch it on yourself on the Keys tab or with /mh order)"
+		-- 29 Nov 2026 (Rob: "Hoe zet ik hem aan? ... ze ziet hem niet"): when the AUTOMATIC panel goes away (you passed
+		-- the early levels while it was up), say once how to keep it, in chat. Not when you closed it yourself.
+		if mode == nil and op and op:IsShown() and not opOffSaid then
+			opOffSaid = true
+			print("|cffffcc00Midnight Helper:|r " .. ns:L("FORDER_AUTO_OFF_FMT"):format(ns:L("FOV_TAB_PLAY"),
+				ns:L("FORDER_BTN")))
+		end
 		if op then
 			op:Hide()
 		end
@@ -3544,6 +3626,9 @@ local function OrderPanelUpdate()
 	-- 29 Nov 2026: say which look it has (silence rule: icons vs the text fallback must be tellable apart).
 	opWhy = opWhy .. (f._mhIconMode and ("; icons: %d keep, %d order, %d situations"):format(#data.keep, #data.seq,
 		#data.situ) or "; text (no keys readable as icons)")
+	local ic = f.pic and f.pic[1]
+	opWhy = opWhy .. ("; tooltips while locked: %s"):format((ic and ic.SetMouseClickEnabled) and "yes"
+		or "no (this client has no SetMouseClickEnabled)")
 end
 
 function ns.SetForeverOrderPanel(on)

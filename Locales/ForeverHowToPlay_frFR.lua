@@ -427,7 +427,7 @@ Dès le niveau 10 (Forme d’ours, via une quête). Le **tank**, c'est celui que
 2. Rugissement démoralisant (**Shift-2**) une fois.
 3. Morsure primordiale (**3**, dès 40) dès qu'elle est prête.
 4. Lacérer (**2**, dès 25) jusqu'à 5 cumuls.
-5. Rage en trop : Mutiler (**1**) sur un ennemi, Balayage (**4**, dès 16) sur deux ennemis ou plus.
+5. Rage en trop : Mutiler (**1**) sur un ou deux ennemis, Balayage (**4**, dès 16) sur trois ennemis ou plus.
 6. Grondement (**F**) quand un ennemi frappe quelqu'un d'autre.
 **Tous les 10 niveaux :**
 - 10 : Forme d’ours (**Ctrl-1**), Mutiler (**1**), Grondement (**F**), Rugissement démoralisant (**Shift-2**). Puis Enrager (**Q**) au niveau 12, Sonner (**V**) au 14, Balayage (**4**) au 16, Lucioles (**5**) au 18.

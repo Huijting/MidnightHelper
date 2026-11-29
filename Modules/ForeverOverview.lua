@@ -2031,6 +2031,25 @@ local function BuildPlayPage(f, x0, rightW)
 	body:SetPoint("TOPLEFT", toc, "TOPRIGHT", 12, 0)
 	body:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -RIGHT_PAD, 16)
 	body.label = Label(body, "", "FOV_TIP_TAB_PLAY")
+	-- 29 Nov 2026 (Rob: "Hoe zet ik hem aan? Mijn what to press. Ik vraag Carola, zie hem staan en ze ziet hem niet."):
+	-- the What to press panel on/off right here, where the order is explained (it is off by itself above the early levels).
+	body.order = Button(body, 140)
+	body.order:SetHeight(20)
+	body.order:SetPoint("TOPRIGHT", -10, -8)
+	body.order:SetLabel(ns:L("FORDER_BTN"))
+	Tip(body.order, ns:L("FORDER_BTN"), ns:L("FORDER_TIP_BTN"))
+	local function OrderBtnState()
+		body.order:SetActive(ns.IsForeverOrderPanelOn and ns.IsForeverOrderPanelOn() or false)
+	end
+	body.order:SetScript("OnClick", function()
+		if ns.SetForeverOrderPanel and ns.IsForeverOrderPanelOn then
+			ns.SetForeverOrderPanel(not ns.IsForeverOrderPanelOn())
+		end
+		OrderBtnState()
+	end)
+	body.order:HookScript("OnShow", OrderBtnState)
+	body.label:SetPoint("RIGHT", body.order, "LEFT", -6, 0)
+	body.label:SetWordWrap(false)
 	body.sf, body.child = S.Scroll(body, 34, 10, 60)
 	body.textW = (rightW - tocW - 12) - 22 - 12
 	body.secs = {}
