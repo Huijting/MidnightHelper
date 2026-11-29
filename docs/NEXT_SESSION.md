@@ -20,6 +20,8 @@ OPEN — voor de opvolger, in deze volgorde:
    (Bear nu GEEN heal-regel, Cat FHOWTO_EARLY_HEAL_LEAVE_FMT); tooltip: "in a group the healer heals you; out of Bear Form
    you are weak; from 36 Frenzied Regeneration (C)". Daarna voor/na 1440 (scratch snap.py: `snap before|after|diff`),
    panel/keep/live (scratch panel_test), 8 talen, lint, TESTLIJST.
+   ⚠️ `/mh order hp` gaf eerst "Unknown command": `Core.lua` (~2971) liet "order hp" niet door. GEREPAREERD 29 nov nacht
+   (Sparring GEMETEN, Robs vooraf-ja); lint [16]/[10] zag het niet (stond alleen in de "bewust niet getoond"-lijst).
 2. **Stap 2: "Low on health?" laten oplichten** onder een grens (35%?). Eerst Robs uitkomst van `/mh order hp` in een
    gevecht (SV `foreverHpProbe`). Leesbaar → bouwen, met schakelaar (standaard aan). Niet leesbaar/secret → melden, niets bouwen.
 3. **Tooltip-op-slot**: wacht op Robs melding of `/mh order why` ("tooltips while locked: yes/no").

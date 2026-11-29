@@ -2967,9 +2967,10 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		return
 	end
 	-- 10 Nov 2026, WoW Forever: the travel planner's decision for the arrow's target (ForeverTravel.lua).
-	-- 28 Nov 2026: the small order panel (ForeverHowToPlay.lua): /mh order [why|lock|unlock|auto]. Forever only.
+	-- 28 Nov 2026: the small order panel (ForeverHowToPlay.lua): /mh order [why|lock|unlock|auto|hp]. Forever only.
+	-- 29 Nov 2026: "order hp" (the health probe) was missing here, so Rob got "Unknown command" (Sparring, GEMETEN).
 	if msg:lower() == "order" or msg:lower() == "order why" or msg:lower() == "order lock"
-		or msg:lower() == "order unlock" or msg:lower() == "order auto" then
+		or msg:lower() == "order unlock" or msg:lower() == "order auto" or msg:lower() == "order hp" then
 		if ns.ForeverOrderSlash then
 			ns.ForeverOrderSlash(msg:lower():match("^order%s*(.*)$"))
 		else
