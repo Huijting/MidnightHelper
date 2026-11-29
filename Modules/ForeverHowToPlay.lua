@@ -3690,6 +3690,32 @@ function ns.ForeverOrderSlash(arg)
 		ns.ForeverOrderPanelRefresh()
 		print(P .. ns:L("FORDER_AUTO"))
 		return
+	elseif arg == "hp" then
+		-- 29 Nov 2026 (Sparring, step 2 of the low-health line: "Meet eerst ... of de Forever-client UnitHealth("player")
+		-- in combat gewoon laat lezen"): one reading, said in chat and kept in SavedVariables (ns.db.foreverHpProbe,
+		-- newest 10) so the build chat can read it after a /reload. Run it once in a fight and once outside.
+		local okH, hp = pcall(UnitHealth, "player")
+		local okM, hpMax = pcall(UnitHealthMax, "player")
+		local sec = issecretvalue and ((okH and issecretvalue(hp)) or (okM and issecretvalue(hpMax))) or false
+		local combat = InCombatLockdown and InCombatLockdown() or false
+		local pct
+		if okH and okM and not sec and type(hp) == "number" and type(hpMax) == "number" and hpMax > 0 then
+			pct = math.floor(hp / hpMax * 100 + 0.5)
+		end
+		local line = ("hp probe: in combat %s, UnitHealth %s, UnitHealthMax %s, secret %s, readable %s%s"):format(
+			tostring(combat), okH and (sec and "(secret)" or tostring(hp)) or "error",
+			okM and (sec and "(secret)" or tostring(hpMax)) or "error", tostring(sec), tostring(pct ~= nil),
+			pct and (" = " .. pct .. "%") or "")
+		print(P .. line)
+		if type(ns.db) == "table" then
+			ns.db.foreverHpProbe = ns.db.foreverHpProbe or {}
+			table.insert(ns.db.foreverHpProbe, 1, { t = time and time() or 0, combat = combat, readable = pct ~= nil,
+				secret = sec and true or false, pct = pct })
+			while #ns.db.foreverHpProbe > 10 do
+				table.remove(ns.db.foreverHpProbe)
+			end
+		end
+		return
 	end
 	local on = not ns.IsForeverOrderPanelOn()
 	ns.SetForeverOrderPanel(on)

@@ -25,6 +25,13 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 29 nov (nacht) — FOREVER `/mh order hp`: kan het spel je health lezen in een gevecht? (`/reload`)
+
+Voor de "weinig health"-waarschuwing (stap 2). Niets zichtbaars, alleen een meting.
+- [ ] Buiten een gevecht: `/mh order hp` → een chatregel "hp probe: in combat false, UnitHealth …, readable true = …%".
+- [ ] IN een gevecht (een monster slaat je): nog een keer `/mh order hp`. Staat er "readable true"? Of "secret true"?
+      Daarna `/reload`, dan leest de bouwchat de uitkomst uit je SavedVariables (`foreverHpProbe`).
+
 ## 29 nov (avond, laat) — FOREVER What to press: vorm-rollen (Bear/Cat/stances), Swipe 3+, tooltip op slot, knop (`/reload`)
 
 Rob (Druid 18, Bear-tank, via Sparring): *"moest ik nou eerst in beervorm? ... swipe doen we eigenlijk alleen maar met 3 of

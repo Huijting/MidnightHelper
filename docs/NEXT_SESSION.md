@@ -1,5 +1,35 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ STAND 29 nov nacht (Bouwchat 29-11, context vol → OPVOLGER via de ingang)
+
+Laatste commit: zie git log (alles gepusht). Op main, NIET gereleased sinds 5.12.1 (allemaal `/reload`, niets getagd):
+What is what (knop op Now, Back, +15 onderwerpen, +3 pet-onderwerpen, [?] in Do this now), What to press met icoontjes +
+vorm-rollen (Bear/Cat/stances) + Swipe 3+ + Cat-heal "leave Cat Form first" + tooltip op slot + knop op How you play +
+chatregel bij uitgaan, Taunt-regel Prot, rare-lijst opnieuw (394), Forever-deel SURVEY_RESULTS, `/mh order hp`.
+GEZIEN door Rob: What to press optie B ("stukken beter"), Druid 18 Bear-schermpje (klopt).
+
+OPEN — voor de opvolger, in deze volgorde:
+1. **Feral heal-knop (Rob via Sparring: "Ik volg uiteraard jouw advies weer").** Eerst voorgesteld op C, maar C is GEEN vrije
+   toets (12x4 `ForeverBlock_Druid.lua:93`: Cat = Ferocious Bite, Bear 36+ = Frenzied Regeneration). Gecorrigeerd voorstel
+   aan Sparring: **Shift-C** (nu alleen caster Regrowth, `:105`). WACHT op Robs woorden voor Shift-C. Ontwerp:
+   in Bear/Cat (bonusbar:1/2/3) → `/cancelform` + Rejuvenation @player; tweede druk binnen 10 s terug in de vorm
+   (`/castsequence [@player] reset=10 Rejuvenation, <vorm>`); kan "de vorm waar je in zat" niet met één macro, dan de
+   vorm van je rol (Feral: Bear onder 20, Cat vanaf 20; Sparring keurde die terugval goed). Als caster blijft Shift-C
+   Regrowth. Nodig: BodyRaw (`ForeverBlock.lua:556`) moet een "verlaat vorm"-regel vóór de /cast kunnen zetten, met
+   spellnamen via FirstFor/ClientName (gelokaliseerd); LiveNow/EarlyBlock: heal-regel voor form bear/cat noemt die toets
+   (Bear nu GEEN heal-regel, Cat FHOWTO_EARLY_HEAL_LEAVE_FMT); tooltip: "in a group the healer heals you; out of Bear Form
+   you are weak; from 36 Frenzied Regeneration (C)". Daarna voor/na 1440 (scratch snap.py: `snap before|after|diff`),
+   panel/keep/live (scratch panel_test), 8 talen, lint, TESTLIJST.
+2. **Stap 2: "Low on health?" laten oplichten** onder een grens (35%?). Eerst Robs uitkomst van `/mh order hp` in een
+   gevecht (SV `foreverHpProbe`). Leesbaar → bouwen, met schakelaar (standaard aan). Niet leesbaar/secret → melden, niets bouwen.
+3. **Tooltip-op-slot**: wacht op Robs melding of `/mh order why` ("tooltips while locked: yes/no").
+4. **Rob test** (TESTLIJST 29 nov): What is what-onderwerpen + Back + [?], pet-onderwerpen, Taunt Prot (Rob's Prot is lvl 2),
+   Cat-Druid volgorde/heal-regel, Fury Whirlwind / Prot Revenge, knop "What to press", rares.
+Hulpmiddelen (scratchpad sessie 98cb22e6, `C:\Users\RobHu\AppData\Local\Temp\claude\E--World-of-Warcraft--retail--Interface-
+AddOns\98cb22e6-…\scratchpad`): snap.py/snap_test.lua (alle 1440 schermpjes dumpen + vergelijken), panel_test.py
+(+keep_test.lua kopie), back_check.py (taal-probe), rares_build.py/rares_check.py, taunt_test.lua. Feiten-bestanden:
+`C:\Users\RobHu\Tools\verhuizing\whatiswhat2-*`, `pets2-*`.
+
 ## ▶▶ 29 nov avond laat (Bouwchat 29-11): What to press voor vorm-rollen + Swipe 3+ + tooltip op slot + knop (`/reload`)
 
 GEZIEN door Rob (Druid 18 Bear, nl): klopt. Daarna Rob *"keuze b"*: Cat houdt de heal-regel met
