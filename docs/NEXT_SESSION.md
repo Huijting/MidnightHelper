@@ -8,8 +8,10 @@ nov) in `ForeverHowToPlay.lua`: LiveNow zet de andere spells van een toets in `o
 ze in byEn en dan duwden Ambush/Garrote Backstab/Sinister Strike uit de Rogue-rij, GEMETEN in de voor/na-dump);
 EarlyBlock gebruikt alt alleen voor een situatieregel als de rol-tekst de spell noemt (`named`). Voor/na-dump 1440
 schermpjes (scratch snap.py): 35 veranderd, alleen +TAUNT-regel (Prot 10-40, Feral Druid 10-19 Growl), 0 rijen anders.
-Rare-lijst: telling klaar (386 gelijk, 8 plek, 5 eruit, alleen Broken Tooth level fout); plan "13 regels via het script"
-wacht op Robs woorden (via Sparring).
+Rare-lijst: OPNIEUW GEMAAKT 29 nov (Rob: *"Wat betreft de rijlijst bijwerken. Je weet het, ik volg jouw advies."*),
+`ForeverRaresAll.lua` 399 → 394 regels via rares_build.py (scratchpad sessie 98cb22e6): 8 grote + ~30 kleine
+plekverschuivingen (0,1-0,8, Wowhead), 5 weggelaten (Broken Tooth, Rekk'tilac, Giggler, Legion Hulk, Lyn the Ignored);
+lijst in `docs/forever/RARES_2026-11-18.md` (29 nov). NIET in het spel.
 
 ## ▶▶ 29 nov avond (Bouwchat 29-11): 3 hunter-pet-onderwerpen in What is what (`/reload`; geen tag)
 
