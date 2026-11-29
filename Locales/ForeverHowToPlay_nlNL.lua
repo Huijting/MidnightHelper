@@ -102,9 +102,9 @@ Eerst Moonfire (2), dan Wrath (1) tot de vijand dood is. Weinig health? Rejuvena
 - 30: Travel Form op R (om je te verplaatsen), Tranquility op Q. 40: Dire Bear Form (vervangt Bear Form op Ctrl-1), Innervate op F1.
 - 44: Barkskin op Z, in elke form.]] },
 		{ "Beginnersfouten", [[
-- Een heal indrukken terwijl je in een form zit. Je heals werken alleen in je gewone vorm, niet in Bear, Cat, Aquatic of Travel Form. Ga eerst uit de form: druk dezelfde form-toets nog eens in (Ctrl-1 voor de beer, Ctrl-2 voor de kat).
+- Een heal indrukken terwijl je in een form zit. Je heals werken alleen in je gewone vorm, niet in Bear, Cat, Aquatic of Travel Form. Ga eerst uit de form: druk dezelfde form-toets nog eens in (Ctrl-1 voor de beer, Ctrl-2 voor de kat). Of druk op **C**: in Bear of Cat Form ga je dan uit de form en zet je Rejuvenation op jezelf.
 - In Moonkin Form (een talent, op z'n vroegst level 40) werken je aanvalsspells wel, maar je heals niet.
-- Wat wél werkt in een form: potions, Barkskin, Nature's Grasp, Faerie Fire en je race-spell.]] },
+- Wat wél werkt in een form: potions, Barkskin, Faerie Fire en je race-spell.]] },
 	},
 	PALADIN = {
 		{ "Wat hij doet", [[

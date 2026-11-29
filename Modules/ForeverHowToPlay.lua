@@ -103,9 +103,9 @@ Moonfire (2) first, then Wrath (1) until the enemy is dead. Low on health? Rejuv
 - 30: Travel Form on R (for moving around), Tranquility on Q. 40: Dire Bear Form (replaces Bear Form on Ctrl-1), Innervate on F1.
 - 44: Barkskin on Z, in every form.]] },
 		{ "Beginner mistakes", [[
-- Pressing a heal while you are in a form. Your heals only work in your normal shape, not in Bear, Cat, Aquatic or Travel Form. Leave the form first: press the same form key again (Ctrl-1 for the bear, Ctrl-2 for the cat).
+- Pressing a heal while you are in a form. Your heals only work in your normal shape, not in Bear, Cat, Aquatic or Travel Form. Leave the form first: press the same form key again (Ctrl-1 for the bear, Ctrl-2 for the cat). Or press **C**: in Bear or Cat Form it leaves the form and puts Rejuvenation on you.
 - In Moonkin Form (a talent, level 40 at the earliest) your attack spells work, but your heals do not.
-- What does work in a form: potions, Barkskin, Nature's Grasp, Faerie Fire and your race spell.]] },
+- What does work in a form: potions, Barkskin, Faerie Fire and your race spell.]] },
 	},
 	PALADIN = {
 		{ "What it does", [[
@@ -3314,7 +3314,9 @@ end
 
 --- The short question of a situation sentence ("Enemy next to you?"); the whole sentence when it has no question.
 local function ShortSitu(text)
-	return text:match("^(.-[%?？])") or text
+	-- 29 Nov 2026 (Fable check): no fullwidth "？" in the set. A Lua set works per byte, so its bytes BC/9F also matched
+	-- the second byte of Cyrillic м and П and cut 9 of 19 ruRU labels ("Мало маны?" showed "Мало м"). No pack uses "？".
+	return text:match("^(.-%?)") or text
 end
 
 local function PoolFS(f, i, role, size, color)

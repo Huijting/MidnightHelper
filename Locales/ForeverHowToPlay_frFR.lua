@@ -19,10 +19,10 @@ ns.FOREVER_HOWTOPLAY_L.frFR = {
 - **Mana** : c'est la barre bleue sous ta vie. La plupart des sorts coûtent du mana. Quand elle est vide, tu ne peux plus lancer de sorts.
 - **Cooldown** = le temps d'attente avant de pouvoir relancer un sort.
 - Touches fixes, les mêmes pour chaque classe : **T** = potion, **Shift-T** = Pierre de soins, **G** = bijou.]] },
-		-- not measured: The Great Outdoors (no QuestV2.frFR in the gamedata cache)
+		-- The Great Outdoors = Wowhead quest 95998 frFR (measured)
 		{ "Camping", [[
 - Le **camping** n'est pas un métier. Chaque métier peut fabriquer un **élément de camp**. La Cuisine fabrique le feu.
-- **Commence** par la quête **The Great Outdoors**, dans chaque zone de départ.
+- **Commence** par la quête **Les grands espaces sauvages**, dans chaque zone de départ.
 - **1. Le feu.** Avec la Cuisine, fabrique un **Kit de feu de camp basique** : 1 Bois simple, avec **Silex et amadou** comme outil (tu le gardes). Utilise le kit en extérieur, pas en combat. Le feu a de la place pour 3 éléments (Feu de camp de compagnon 5, Feu de camp de spécialiste 10). Cooldown : 5 minutes.
 - **2. Un élément.** Fabrique-le avec ton métier. Il te faut la compétence 20 pour le poser. Pose-le près du feu. L'objet est consommé.
 - **3. Assieds-toi** près du feu. Tu reçois **Feu de camp accueillant** pendant 60 secondes. Tu peux fabriquer, mais ne marche pas. Ensuite, tu reçois **Avantages du camp** pendant 1 heure, avec une ligne par élément.
@@ -111,9 +111,9 @@ D'abord Eclat lunaire (2), puis Colère (1) jusqu'à ce que l'ennemi soit mort. 
 - 30 : Forme de voyage sur R (pour te déplacer), Tranquillité sur Q. 40 : Forme d’ours redoutable (remplace Forme d’ours sur Ctrl-1), Innervation sur F1.
 - 44 : Ecorce sur Z, dans toutes les formes.]] },
 		{ "Erreurs de débutant", [[
-- Appuyer sur un soin alors que tu es dans une forme. Tes soins ne marchent que sous ta forme normale, pas en Forme d’ours, Forme de félin, Forme aquatique ou Forme de voyage. Quitte d'abord la forme : appuie encore une fois sur la même touche de forme (Ctrl-1 pour l'ours, Ctrl-2 pour le félin).
+- Appuyer sur un soin alors que tu es dans une forme. Tes soins ne marchent que sous ta forme normale, pas en Forme d’ours, Forme de félin, Forme aquatique ou Forme de voyage. Quitte d'abord la forme : appuie encore une fois sur la même touche de forme (Ctrl-1 pour l'ours, Ctrl-2 pour le félin). Ou appuie sur **C** : en Forme d’ours ou Forme de félin, tu quittes la forme et tu te mets Récupération.
 - En Forme de sélénien (un talent, au plus tôt au niveau 40), tes sorts d'attaque marchent, mais pas tes soins.
-- Ce qui marche dans une forme : les potions, Ecorce, Emprise de la nature, Lucioles et ton sort racial.]] },
+- Ce qui marche dans une forme : les potions, Ecorce, Lucioles et ton sort racial.]] },
 	},
 	PALADIN = {
 		{ "Ce qu'il fait", [[

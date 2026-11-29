@@ -18,10 +18,10 @@ ns.FOREVER_HOWTOPLAY_L.ptBR = {
 - **Mana** é a barra azul embaixo da sua vida. A maioria dos feitiços custa mana. Quando ela acaba, você não pode lançar feitiços.
 - **Tempo de recarga** = a espera antes de você poder apertar um feitiço de novo.
 - Teclas fixas, iguais para toda classe: **T** = poção, **Shift-T** = Pedra de Vida, **G** = Berloque.]] },
-		-- not measured: The Great Outdoors (no ptBR quest title in the DB2 cache)
+		-- The Great Outdoors = Wowhead quest 95998 ptBR (measured)
 		{ "Acampamento", [[
 - **Acampamento** não é uma profissão. Cada profissão pode fazer um **objeto de acampamento**. Culinária faz a fogueira.
-- **Comece** com a missão **The Great Outdoors**, em toda zona inicial.
+- **Comece** com a missão **Vida ao ar livre**, em toda zona inicial.
 - **1. A fogueira.** Com Culinária, faça um **Kit de Fogueira Básica**: 1 Madeira Simples, com **Pederneira e Lenha** como ferramenta (você fica com ela). Use o kit ao ar livre, fora de combate. A fogueira tem espaço para 3 objetos (Fogueira Profissional 5, Fogueira do Especialista 10). Tempo de recarga: 5 minutos.
 - **2. Um objeto.** Faça com a sua profissão. Você precisa de perícia 20 para colocá-lo. Coloque perto da fogueira. O item é gasto.
 - **3. Sente-se** perto da fogueira. Você ganha **Fogueira Acolhedora** por 60 segundos. Você pode fabricar, mas não ande. Depois você ganha **Benefícios de Acampamento** por 1 hora, com uma linha por objeto.
@@ -109,9 +109,9 @@ Primeiro Fogo Lunar (2), depois Ira (1) até o inimigo morrer. Pouca vida? Rejuv
 - 30: Forma de Viagem no R (para se deslocar), Tranquilidade no Q. 40: Forma de Urso Hediondo (substitui a Forma de Urso no Ctrl-1), Avivar no F1.
 - 44: Pele de Árvore no Z, em toda forma.]] },
 		{ "Erros de iniciante", [[
-- Apertar uma cura enquanto está numa forma. Suas curas só funcionam na sua forma normal, não na Forma de Urso, Forma de Felino, Forma Aquática ou Forma de Viagem. Saia da forma primeiro: aperte de novo a mesma tecla da forma (Ctrl-1 para o urso, Ctrl-2 para o felino).
+- Apertar uma cura enquanto está numa forma. Suas curas só funcionam na sua forma normal, não na Forma de Urso, Forma de Felino, Forma Aquática ou Forma de Viagem. Saia da forma primeiro: aperte de novo a mesma tecla da forma (Ctrl-1 para o urso, Ctrl-2 para o felino). Ou aperte **C**: na Forma de Urso ou Forma de Felino, você sai da forma e põe Rejuvenescer em você.
 - Na Forma de Luniscante (um talento, no mínimo nível 40) seus feitiços de ataque funcionam, mas suas curas não.
-- O que funciona numa forma: poções, Pele de Árvore, Enredamento, Fogo Feérico e o feitiço da sua raça.]] },
+- O que funciona numa forma: poções, Pele de Árvore, Fogo Feérico e o feitiço da sua raça.]] },
 	},
 	PALADIN = {
 		{ "O que ele faz", [[

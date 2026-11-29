@@ -18,10 +18,10 @@ ns.FOREVER_HOWTOPLAY_L.deDE = {
 - **Mana** ist der blaue Balken unter deiner Gesundheit. Die meisten Zauber kosten Mana. Ist er leer, kannst du nicht zaubern.
 - **Abklingzeit** = die Wartezeit, bevor du einen Zauber wieder drücken kannst.
 - Feste Tasten, für jede Klasse gleich: **T** = Trank, **Shift-T** = Gesundheitsstein, **G** = Schmuck.]] },
-		-- not measured: The Great Outdoors
+		-- The Great Outdoors = Wowhead quest 95998 deDE (measured)
 		{ "Lager aufschlagen", [[
 - **Lager aufschlagen** ist kein Beruf. Jeder Beruf kann ein **Lagerelement** herstellen. Kochkunst stellt das Feuer her.
-- **Los geht's** mit der Quest **The Great Outdoors**, in jedem Startgebiet.
+- **Los geht's** mit der Quest **Die große weite Welt**, in jedem Startgebiet.
 - **1. Das Feuer.** Stell mit Kochkunst ein **Einfaches Lagerfeuerset** her: 1 Einfaches Holz, mit **Feuerstein und Zunder** als Werkzeug (das behältst du). Benutze das Set im Freien, nicht im Kampf. Das Feuer hat Platz für 3 Elemente (Lagerfeuer des Gesellen 5, Expertenlagerfeuer 10). Abklingzeit: 5 Minuten.
 - **2. Ein Element.** Stell es mit deinem Beruf her. Du brauchst Fertigkeit 20, um es aufzustellen. Stell es in der Nähe des Feuers auf. Der Gegenstand wird verbraucht.
 - **3. Setz dich** in die Nähe des Feuers. Du bekommst **Einladendes Lagerfeuer** für 60 Sekunden. Du darfst herstellen, aber nicht laufen. Danach bekommst du **Lagervorteile** für 1 Stunde, mit einer Zeile pro Element.
@@ -110,9 +110,9 @@ Mondfeuer (2) zuerst, dann Zorn (1), bis der Gegner tot ist. Wenig Gesundheit? V
 - 30: Reisegestalt auf R (zum Reisen), Gelassenheit auf Q. 40: Terrorbärengestalt (ersetzt Bärengestalt auf Ctrl-1), Anregen auf F1.
 - 44: Baumrinde auf Z, in jeder Gestalt.]] },
 		{ "Anfängerfehler", [[
-- Eine Heilung drücken, während du in einer Gestalt bist. Deine Heilungen wirken nur in deiner normalen Gestalt, nicht in Bärengestalt, Katzengestalt, Wassergestalt oder Reisegestalt. Verlass zuerst die Gestalt: Drück dieselbe Gestalt-Taste noch einmal (Ctrl-1 für den Bären, Ctrl-2 für die Katze).
+- Eine Heilung drücken, während du in einer Gestalt bist. Deine Heilungen wirken nur in deiner normalen Gestalt, nicht in Bärengestalt, Katzengestalt, Wassergestalt oder Reisegestalt. Verlass zuerst die Gestalt: Drück dieselbe Gestalt-Taste noch einmal (Ctrl-1 für den Bären, Ctrl-2 für die Katze). Oder drück **C**: In Bärengestalt oder Katzengestalt verlässt du damit die Gestalt und bekommst Verjüngung.
 - In Moonkingestalt (ein Talent, frühestens Stufe 40) wirken deine Angriffszauber, deine Heilungen aber nicht.
-- Was in einer Gestalt funktioniert: Tränke, Baumrinde, Griff der Natur, Feenfeuer und der Zauber deines Volkes.]] },
+- Was in einer Gestalt funktioniert: Tränke, Baumrinde, Feenfeuer und der Zauber deines Volkes.]] },
 	},
 	PALADIN = {
 		{ "Was er kann", [[

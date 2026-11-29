@@ -20,10 +20,10 @@ ns.FOREVER_HOWTOPLAY_L.esES = {
 - **Maná** es la barra azul debajo de tu salud. La mayoría de los hechizos cuestan maná. Cuando se vacía, no puedes lanzar hechizos.
 - **Reutilización** = la espera antes de poder pulsar un hechizo otra vez.
 - Teclas fijas, iguales para todas las clases: **T** = poción, **Shift-T** = piedra de salud, **G** = alhaja.]] },
-		-- not measured: The Great Outdoors
+		-- The Great Outdoors = Wowhead quest 95998 esES (measured)
 		{ "Acampar", [[
 - **Acampar** no es una profesión. Cada profesión puede fabricar un **objeto de campamento**. Cocina fabrica la hoguera.
-- **Empieza** con la misión **The Great Outdoors**, en cada zona de inicio.
+- **Empieza** con la misión **El gran mundo exterior**, en cada zona de inicio.
 - **1. La hoguera.** Con Cocina, fabrica un **Equipo de hoguera básica**: 1 Madera simple, con **Sílex y Yesca** como herramienta (te lo quedas). Usa el equipo al aire libre, no en combate. La hoguera tiene sitio para 3 objetos (Hoguera de oficial 5, Hoguera de experto 10). Reutilización: 5 minutos.
 - **2. Un objeto.** Fabrícalo con tu profesión. Necesitas habilidad 20 para colocarlo. Colócalo cerca de la hoguera. El objeto se gasta.
 - **3. Siéntate** cerca de la hoguera. Recibes **Hoguera agradable** durante 60 segundos. Puedes fabricar, pero no camines. Después recibes **Beneficios de campamento** durante 1 hora, con una línea por objeto.
@@ -113,9 +113,9 @@ Primero Fuegolunar (2), luego Cólera (1) hasta que el enemigo muera. ¿Poca sal
 - 30: Forma de viaje en R (para desplazarte), Tranquilidad en Q. 40: Forma de oso nefasto (sustituye a Forma de oso en Ctrl-1), Enervar en F1.
 - 44: Pielcorteza en Z, en todas las formas.]] },
 		{ "Errores de principiante", [[
-- Pulsar una cura mientras estás en una forma. Tus curas solo funcionan en tu forma normal, no en Forma de oso, Forma felina, Forma acuática ni Forma de viaje. Sal primero de la forma: pulsa otra vez la misma tecla de forma (Ctrl-1 para el oso, Ctrl-2 para el felino).
+- Pulsar una cura mientras estás en una forma. Tus curas solo funcionan en tu forma normal, no en Forma de oso, Forma felina, Forma acuática ni Forma de viaje. Sal primero de la forma: pulsa otra vez la misma tecla de forma (Ctrl-1 para el oso, Ctrl-2 para el felino). O pulsa **C**: en Forma de oso o Forma felina sales de la forma y te pones Rejuvenecimiento.
 - En Forma de lechúcico lunar (un talento, como pronto en el nivel 40) tus hechizos de ataque funcionan, pero tus curas no.
-- Lo que sí funciona en una forma: pociones, Pielcorteza, Gracia de la naturaleza, Fuego feérico y el hechizo de tu raza.]] },
+- Lo que sí funciona en una forma: pociones, Pielcorteza, Fuego feérico y el hechizo de tu raza.]] },
 	},
 	PALADIN = {
 		{ "Qué hace", [[

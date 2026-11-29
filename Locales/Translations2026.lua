@@ -22864,7 +22864,7 @@ if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 	FMAC_EAT_DESC = "Come tu mejor comida y bebe tu mejor agua a la vez, saltándose lo que pide más nivel del que tienes. Mago: Ctrl + pulsar crea agua.",
 	FMAC_DRINKCALL_TITLE = "Sin maná: avisar al grupo",
 	FMAC_DRINKCALL_DESC = "Una pulsación avisa a tu grupo de que no tienes maná y estás bebiendo (banda, grupo, o decir si estás solo). Fuera de combate también bebes tu mejor agua.",
-	FMAC_DRINKCALL_MSG = "Sin maná: estoy bebiendo, ¡esperad, por favor!",
+	FMAC_DRINKCALL_MSG = "Sin maná: estoy bebiendo, ¡un momento, por favor!",
 	FMAC_WHY_NO_FOOD = "No hay comida ni agua en tus bolsas que puedas usar a tu nivel.",
 	FMAC_WHY_NO_CATFORM = "Forma felina aún no está en tu barra de formas.",
 	FMAC_C_MAGE_INTELLECT = "Intelecto Arcano sobre el aliado bajo tu ratón; si no, tu objetivo aliado; si no, tú. Ctrl = Resplandor Arcano para todo el grupo (nivel 56, necesita Partículas Arcanas).",

@@ -272,8 +272,22 @@ end
 --------------------------------------------------------------------------------
 local win, shownId
 local function GoTo(w)
+	-- 29 Nov 2026 (Fable check): the Find list's own row first (real distance, seen place, stands down for a guide addon),
+	-- like ForeverCrates.lua. Before, the chat line always said "other continent". The old way stays as the fallback.
+	if w and w.map and ns.ForeverVendorFindRows then
+		local ok, rows = pcall(ns.ForeverVendorFindRows, "writs")
+		if ok and type(rows) == "table" then
+			for _, r in ipairs(rows) do
+				if r.go and r.map == w.map and r.x == w.x and r.y == w.y then
+					return r.go()
+				end
+			end
+		end
+	end
 	if not (w and w.map and ns.SetBlizzardUserWaypoint and ns.SetBlizzardUserWaypoint(w.map, w.x, w.y)) then
-		print(PREFIX .. ns:L("FVEND_NO_WAYPOINT"))
+		if not ns._mhWaypointYielded then
+			print(PREFIX .. ns:L("FVEND_NO_WAYPOINT"))
+		end
 		return false
 	end
 	local who = CustomerName(w) or "?"

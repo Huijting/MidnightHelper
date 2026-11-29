@@ -390,8 +390,10 @@ function Collect()
 	local out = { now = {}, actions = {}, soon = {}, tips = {}, items = {} }
 	-- spells: the spell ids the line names (19 Nov 2026): the overview's Now card shows them as icons with the game's
 	-- tooltip (its list scrolls, so links in the text could not answer the mouse there).
-	local function item(text, kind, tip, key, spells)
-		out.items[#out.items + 1] = { text = text, kind = kind, tip = tip, key = key, spells = spells }
+	-- wiw (29 Nov 2026, Fable check): the What is what topic of this line when its kind's topic does not fit (the writ and
+	-- reagent lines are kind "tool", which would link "Profession tools").
+	local function item(text, kind, tip, key, spells, wiw)
+		out.items[#out.items + 1] = { text = text, kind = kind, tip = tip, key = key, spells = spells, wiw = wiw }
 	end
 	-- 12 Nov 2026 (O26, Rob via sparring: "A, eerst klein"): room for a main profession. Only when both readings of
 	-- ns.ForeverPrimaryCount agree. A tip, not a to-do: it does NOT make the window appear by itself (most new
@@ -629,7 +631,7 @@ function Collect()
 			for _, r in ipairs(rows) do
 				local list = r.now and out.now or out.tips
 				list[#list + 1] = r.text
-				item(r.text, "tool", not r.now, r.key)
+				item(r.text, "tool", not r.now, r.key, nil, "REAGENTS")
 				if r.now then
 					out.actions.tool = out.actions.tool or r.key
 				end
@@ -644,7 +646,7 @@ function Collect()
 			for _, r in ipairs(rows) do
 				local list = r.now and out.now or out.tips
 				list[#list + 1] = r.text
-				item(r.text, "tool", not r.now, r.key)
+				item(r.text, "tool", not r.now, r.key, nil, "WRITS")
 				if r.now then
 					out.actions.tool = out.actions.tool or r.key
 				end
@@ -1139,7 +1141,7 @@ local function Render(info)
 	local wiw = {}
 	if ns.ForeverWiwLink then
 		for _, it in ipairs(info.items or {}) do
-			local id = WIW_FOR_KIND[it.kind]
+			local id = it.wiw or WIW_FOR_KIND[it.kind]
 			local link = id and ns.ForeverWiwLink(id)
 			if link and type(it.text) == "string" then
 				wiw[it.text] = " " .. link

@@ -111,9 +111,9 @@ Primero Fuego lunar (2), luego Cólera (1) hasta que el enemigo muera. ¿Poca sa
 - 30: Forma de viaje en R (para desplazarte), Tranquilidad en Q. 40: Forma de oso temible (sustituye a Forma de oso en Ctrl-1), Estimular en F1.
 - 44: Piel de corteza en Z, en todas las formas.]] },
 		{ "Errores de principiante", [[
-- Pulsar una cura mientras estás en una forma. Tus curas solo funcionan en tu forma normal, no en Forma de oso, Forma felina, Forma acuática ni Forma de viaje. Sal primero de la forma: pulsa otra vez la misma tecla de forma (Ctrl-1 para el oso, Ctrl-2 para el felino).
+- Pulsar una cura mientras estás en una forma. Tus curas solo funcionan en tu forma normal, no en Forma de oso, Forma felina, Forma acuática ni Forma de viaje. Sal primero de la forma: pulsa otra vez la misma tecla de forma (Ctrl-1 para el oso, Ctrl-2 para el felino). O pulsa **C**: en Forma de oso o Forma felina sales de la forma y te pones Rejuvenecimiento.
 - En Forma de lechúcico lunar (un talento, como pronto en el nivel 40) tus hechizos de ataque funcionan, pero tus curas no.
-- Lo que sí funciona en una forma: pociones, Piel de corteza, Trabazón con la Naturaleza, Fuego feérico y el hechizo de tu raza.]] },
+- Lo que sí funciona en una forma: pociones, Piel de corteza, Fuego feérico y el hechizo de tu raza.]] },
 	},
 	PALADIN = {
 		{ "Qué hace", [[

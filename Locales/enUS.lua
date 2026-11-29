@@ -6369,7 +6369,7 @@ ns._mhLocales.enUS = {
 	FWIW_REST_B = "When your XP bar is light blue, you are rested: you get double XP for killing monsters. You become rested by spending time in an inn or a city, also when you log out there. Extra in Forever: the perk Well Rested and the Camp Tent.",
 	FWIW_REST_K = "rested, rested xp, rest, xp, experience, inn, city, double xp, blue bar, well rested, camp tent",
 	FWIW_SICK_T = "Resurrection Sickness",
-	FWIW_SICK_B = "When you die, you are a ghost. Walk back to your corpse (your body) and there is no penalty. If you let the Spirit Healer bring you back, all your gear takes 25% durability damage (durability = how worn your gear is) and you get Resurrection Sickness: 75% weaker (attributes, damage, armor) for 1 minute plus 1 minute per level, at most 10 minutes.",
+	FWIW_SICK_B = "When you die, you are a ghost. Walk back to your corpse (your body): then you get no Resurrection Sickness. If you let the Spirit Healer bring you back, all your gear takes 25% durability damage (durability = how worn your gear is) and you get Resurrection Sickness: 75% weaker (attributes, damage, armor) for up to 10 minutes (shorter at low levels).",
 	FWIW_SICK_K = "death, die, dead, ghost, corpse, spirit healer, resurrection sickness, durability, release spirit",
 	FWIW_CQ_T = "Class quests",
 	FWIW_CQ_B = "Some spells (or ranks) do not come from the trainer but from a quest for your class: only reaching the level is not enough. Examples: Bear Form (druid, 10), the warlock demons, Defensive Stance (warrior, 10) and Tame Beast (hunter, 10).",
@@ -8349,7 +8349,9 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_MONEY_FMT = "You still need %s for that: kill a few enemies and loot them (and sell grey items to a vendor).",
 	FHOWTO_EARLY_AUTO_FMT = "%s starts by itself when you press %s. Stopped? %s.",
 	-- 28 Nov 2026 (Rob: Aspect of the Hawk "is gewoon een buff die je aan moet hebben staan"): above Order now.
-	FHOWTO_EARLY_KEEP_FMT = "Keep on (switch on once, not every fight): %s.",
+	-- 29 Nov 2026 (Fable check): was "switch on once, not every fight"; Lightning Shield (3 charges) and Battle Shout (3 min)
+	-- run out in a fight.
+	FHOWTO_EARLY_KEEP_FMT = "Keep on (put it back on when it is gone): %s.",
 	-- 28 Nov 2026 (Rob: "ja"): situation buttons out of Order now, each its own line (ORDER_EXTRA situ).
 	FHOWTO_EARLY_PETHEAL_FMT = "Pet almost dead? %s (%s).",
 	FHOWTO_EARLY_DEMONHEAL_FMT = "Demon almost dead? %s (%s): it costs your own health.",

@@ -28,7 +28,19 @@ zetten"*): `ForeverMacros.lua` DEFS-rij `drinkcall` ("MH+ Drinking", auto, niet 
 raid → party → say, met terugvallen, want IsInGroup/IsInRaid staan NIET in Blizzards Forever-API-docs (GEMETEN,
 wow-ui-source forever 1.60.1 PartyInfoDocumentation; C_ChatInfo.SendChatMessage wel). Offline getest (scratch drink_test,
 sessie d39f29b7): 4 kanaalgevallen goed, 55 tekens, Warrior zonder rij. NIET in het spel.
-OPEN hierna (Sparring 29-11): (1) Fable-ronde + release-werk (geen tag); (2) Bear-opener 10-17 + kosten vormwissel (ronde B, dan tekst); (3) `/mh order hp` gaf 3× secret=true, ook
+✅ Fable-controleronde vóór 5.13.0 (2 helpers, Fable, alleen lezen; Robs go via Sparring met deze voorwaarde). Code,
+gerepareerd: (1) ShortSitu knipte 9/19 ruRU-labels af (fullwidth "？" in een byte-set) → `^(.-%?)`; (2) ForeverTrainer
+KeyFor telde `formHeal` mee (Rejuvenation "op C") → overgeslagen; (3) [?] bij writ-/reagent-regels opende "Profession
+tools" → `item(..., wiw)` WRITS/REAGENTS; (4) writ-venster "Show the way" zei altijd "other continent" → eerst de Find-rij
+(`go()`), yield-test op de terugval. Teksten, gerepareerd (mh-writer, 7 talen): Keep on-zin ("zet het opnieuw aan als het
+weg is"; Lightning Shield/Battle Shout lopen af), Resurrection Sickness "tot 10 minuten (korter op laag level)" + "geen
+Sickness bij teruglopen", Druid-beginnersfout noemt C, Nature's Grasp weg uit "werkt in een vorm", knopnaam in
+FWRIT_SW_DESC (nl Wijs de weg; de/fr/es/pt/ru eigen FVEND_TIP_WAY), es geen vosotros in de drinkmelding, ru "смотритель
+стойл" (GEMETEN npc 10050), "The Great Outdoors" in de/fr/es/pt/ru (GEMETEN quest 95998; esMX niet gemeten, blijft
+Engels), pt/es "saia/sal primero", es/pt cajón/caixote, fr "Après un ennemi tué", pt "Pouca mana". NIET gedaan (twijfel of
+bewuste keuze, staat in het rapport): raidnamen en Ta'shkal in sommige packs weggelaten (niet gemeten), Fade-zin solo,
+"Bane"-woord, fr Secourisme/Premiers soins, es "élite poco común", groupfinder-chat (INSTANCE_CHAT) voor de drinkmelding.
+OPEN hierna (Sparring 29-11): (1) release 5.13.0 (Robs go); (2) Bear-opener 10-17 + kosten vormwissel (ronde B, dan tekst); (3) `/mh order hp` gaf 3× secret=true, ook
 buiten gevecht: probe zelf nakijken, alleen melden.
 
 ## ▶▶▶ STAND 29 nov nacht (Bouwchat 29-11, context vol → OPVOLGER via de ingang)

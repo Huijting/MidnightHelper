@@ -163,7 +163,9 @@ local function KeyFor(token, name)
 				if has(v.first) or has(v.second) then
 					plain = true
 				end
-			elseif field ~= "cmd" and field ~= "open" and field ~= "bang" and field ~= "why" and has(v) then
+			-- formHeal (29 Nov 2026, Fable check): the Druid's C only borrows Rejuvenation in a form; its key is F4/F.
+			elseif field ~= "cmd" and field ~= "open" and field ~= "bang" and field ~= "why" and field ~= "formHeal"
+				and has(v) then
 				if STATE_SPELL[field] then
 					forms[#forms + 1] = StateName(field)
 				else
