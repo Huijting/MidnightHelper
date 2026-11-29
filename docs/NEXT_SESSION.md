@@ -1,5 +1,13 @@
 # Midnight Helper — waar we staan
 
+## ▶▶ 29 nov (Bouwchat 29-11): knop "What is what" op de tab Now (`/reload`; geen tag)
+
+Rob via Sparring: *"op de hoofd pagina en niet verstopt in settings"* → *"vraag 2, optie B"* (B = knop op Now, geen 8e tab).
+`ForeverOverview.lua`: `f.path.wiw` in de kop van de kaart "Your path", links van de chips; opent
+`ns.ShowForeverOverviewPage("wiw")`. Bestaande teksten FOV_SUB_WIW / FOV_TIP_SUB_WIW (al in 8 talen; esMX via es), dus
+geen nieuwe keys. Geen nieuw venster (lint [25] n.v.t.). Pagina blijft ook onder het tandwiel. NIET in het spel; TESTLIJST 29 nov.
+Daarna (Sparring): opdracht 2 = lijst spelwoorden zonder uitleg (alleen lijst), opdracht 3 = plan How you play (alleen plan).
+
 ## ▶▶ 29 nov ochtend (Bouwchat 29-11): ochtendronde + Forever-deel in SURVEY_RESULTS (alleen docs)
 
 Ochtendronde: niets dringends (wachters 0 MOET GEFIKST; CF/GitHub 0 open; HandyNotes Midnight/Zygor ongewijzigd; site

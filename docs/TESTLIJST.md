@@ -25,6 +25,17 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 29 nov — FOREVER knop "What is what" op de tab Now (`/reload`)
+
+Rob via Sparring: *"vraag 2, optie B"* (knop op Now; de pagina blijft ook onder het tandwiel). Offline alleen syntax en
+lint, NIET in het spel.
+- [ ] Forever, open MH (tab **Now**). In de onderste kaart "YOUR PATH · LEVEL …", rechtsboven, links van de chips NOW en
+      LATER: een knop **What is what**. Hij ligt niet over de chips of over de titel "YOUR PATH".
+- [ ] Muis erop: uitleg "A short explanation of every Forever system …". Klik: de pagina What is what opent (16
+      onderwerpen, met zoekvak) — dezelfde pagina als via het tandwiel.
+- [ ] In een andere taal (bv. Duits "Was ist was", Frans "Qu’est-ce que c’est"): de tekst past in de knop (krimpt
+      zo nodig).
+
 ## 28 nov (avond, laat) — FOREVER "Keep on"-regel boven Order now (`/reload`)
 
 Offline getest (keep_test: hunter 10/30, warrior 6, shaman 8, paladin, priest; 1440 schermpjes zonder fout; live_test ALL

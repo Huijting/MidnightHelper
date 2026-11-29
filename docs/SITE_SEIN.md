@@ -28,6 +28,16 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 29 nov 2026 — Forever: knop "What is what" op de tab Now
+- Tag + commit:   geen tag (commit: zie git log, "What is what button")
+- Status:         alleen op main
+- Mag op de site: nee (nog niet getest, niet uit). Hoort bij de regel van 28 nov hieronder.
+- Speler ziet:    Op de tab Now (de eerste pagina van het overzicht) een knop "What is what" die de uitlegpagina opent;
+                  die staat dus niet meer alleen onder het tandwiel.
+- Knoplabels:     FOV_SUB_WIW
+- Commando's:     geen
+- Spel:           Forever
+
 ## 28 nov 2026 — Forever: pagina "What is what"
 - Tag + commit:   geen tag (commit: zie git log, "What is what")
 - Status:         alleen op main

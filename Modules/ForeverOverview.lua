@@ -2503,6 +2503,16 @@ local function Build()
 		Tip(c, ns:L(key), ns:L(i == 1 and "FOV_TIP_CHIP_NOW" or "FOV_TIP_CHIP_LATER"))
 		f.path.chips[i] = c
 	end
+	-- 29 Nov 2026 (Rob via Sparring: "op de hoofd pagina en niet verstopt in settings" → "vraag 2, optie B"): a button to
+	-- "What is what" on the Now page, left of the legend. The page itself stays under the gear; same label and tooltip.
+	f.path.wiw = Button(f.path, 130)
+	f.path.wiw:SetHeight(20)
+	f.path.wiw:SetPoint("RIGHT", f.path.chips[1], "LEFT", -10, 0)
+	f.path.wiw:SetLabel(ns:L("FOV_SUB_WIW"))
+	Tip(f.path.wiw, ns:L("FOV_SUB_WIW"), ns:L("FOV_TIP_SUB_WIW"))
+	f.path.wiw:SetScript("OnClick", function()
+		ns.ShowForeverOverviewPage("wiw")
+	end)
 
 	BuildClassQuestPage(f, x0, rightW)
 	BuildPlayPage(f, x0, rightW)
