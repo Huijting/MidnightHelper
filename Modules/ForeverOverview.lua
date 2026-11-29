@@ -1835,6 +1835,15 @@ local WIW_TOPICS = {
 	{ id = "CQ", show = "cq" },
 	{ id = "COMP", show = "profs" },
 	{ id = "PETS", show = "cq" },
+	-- 29 Nov 2026 (Rob via Sparring: "ja leg ook uit hoe ik de pets trucs leer, ... welke pets we eigenlijk het beste
+	-- kunnen gebruiken, ook een apart stuk over bv rare pets"): three hunter-pet topics next to PETS. Facts: only what two
+	-- rounds agreed on (C:\Users\RobHu\Tools\verhuizing\pets2-beide-eens-29-11.md); no coordinates in the text (HandyNotes
+	-- is All Rights Reserved): the rare list has MH's own places with the arrow.
+	{ id = "PETTRICKS", show = "cq" },
+	{ id = "PETBEST", show = "play" },
+	{ id = "PETRARE", show = function()
+		ns.ShowForeverFind("rare", "worth")
+	end },
 	-- 29 Nov 2026 (Rob via Sparring: "ik wil alles :)"): 15 more, the game words MH names without explaining them. Facts =
 	-- only what two independent rounds agreed on (C:\Users\RobHu\Tools\verhuizing\whatiswhat2-beide-eens-29-11.md).
 	{ id = "STATS", show = function()

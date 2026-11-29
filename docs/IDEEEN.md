@@ -1062,6 +1062,24 @@ lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met d
 - Stand 28 nov avond: GEBOUWD (Bouwchat 28-11 (2), `/reload`), 16 onderwerpen (+ Hunter-pets, Rob: *"beide ja, en dus ook
   de pet advies :)"*) en het pet-advies in How you play; 8 talen. Wacht op Robs test (TESTLIJST 28 nov "What is what").
 
+### Forever: What is what — 15 spelwoorden erbij + [?] in Do this now — ✅ JA + GEBOUWD 29 nov
+- Bron: Rob 29 nov (via Sparring 29-11), letterlijk: *"leggen we verder ook uit wat iets werkeijk is, bv wat is een writs en
+  wat oeten we ermee enz enz en dat voor andere dingen die we ook vernoemen en nog niet :)"* → op de lijst van 15:
+  *"ik wil alles :)"*. Spel: F. Voor wie: N.
+- Stand: GEBOUWD 29 nov (Bouwchat 29-11, `af75e17`), 8 talen; wacht op Robs test (TESTLIJST 29 nov).
+
+### Forever: hunter-pets — trucs leren, welke pet het best, zeldzame dieren om te temmen — ✅ JA, NU (29 nov)
+- Bron: Rob 29 nov (via Sparring 29-11), letterlijk: *"ja leg ook uit hoe ik de pets trucs leer , en ook advies wat we
+  gevonden hebben online (of gaan vionden) over welke pets we eigenlijk het beste kunnen gebruiken, ook een apart stuk over
+  bv rare pets ed die we kunnen tamen lijkt me oook leuk :)"*. Spel: F. Voor wie: N (hunters).
+- Wat: drie stukken in What is what: (1) trucs leren (Beast Training, training points, pet trainer, leren van een wild
+  dier); (2) welke pet het best is en waarom (nu kort in FWIW_PETS_B); (3) zeldzame/bijzondere dieren om te temmen, per
+  dier wat, level, waar (coördinaten: Rob gemeten > HandyNotes > Zygor > gids, één waarde per plek).
+- Feiten: twee onafhankelijke rondes per stuk (stuk 1 ronde A al door Sparring: `…\verhuizing\pet-training-ronde-A-29-11.md`),
+  alleen "beide eens".
+- Stand: GEBOUWD 29 nov avond (Bouwchat 29-11, `/reload`): PETTRICKS, PETBEST, PETRARE in 8 talen, zonder coördinaten
+  (HandyNotes = ARR). Wacht op Robs test (TESTLIJST 29 nov avond).
+
 ### Forever: Craftsman's Writs — welke writ, wat maken, voor wie, waar (idee 1 uit Gulli_by) — ✅ JA + GEBOUWD 28 nov
 - Bron: Rob 28 nov (via Sparring 28-11), letterlijk: *"Ja, ik begin met 1 en met 2 en 3 gaan we zeker nog doen."* Spel: F.
   Voor wie: N. Gulli's 9 addons zijn GPLv3 (GEMETEN door mh-research): GEEN code of data van Gulli, alleen het idee.

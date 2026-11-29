@@ -28,6 +28,16 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 29 nov 2026 — Forever: What is what +3 hunter-pet-onderwerpen
+- Tag + commit:   geen tag (commit: zie git log, "hunter-pet topics")
+- Status:         alleen op main
+- Mag op de site: nee (nog niet getest, niet uit)
+- Speler ziet:    Drie nieuwe uitleg-onderwerpen voor hunters: hoe je je pet trucs leert, welke pet het best is (kat,
+                  beer met Swipe), en zeldzame dieren om te temmen (zoals The Rake), met een knop naar de rare-lijst.
+- Knoplabels:     FOV_SUB_WIW (titels FWIW_PETTRICKS_T, FWIW_PETBEST_T, FWIW_PETRARE_T)
+- Commando's:     geen
+- Spel:           Forever
+
 ## 29 nov 2026 — Forever: What is what +15 onderwerpen, [?] in Do this now
 - Tag + commit:   geen tag (commit: zie git log, "What is what: 15 more topics")
 - Status:         alleen op main

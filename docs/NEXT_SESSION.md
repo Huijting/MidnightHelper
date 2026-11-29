@@ -1,5 +1,18 @@
 # Midnight Helper — waar we staan
 
+## ▶▶ 29 nov avond (Bouwchat 29-11): 3 hunter-pet-onderwerpen in What is what (`/reload`; geen tag)
+
+Rob via Sparring (letterlijk in IDEEEN.md). Rondes: stuk 1 A = Sparring (`pet-training-ronde-A-29-11.md`), stuk 2-3 A =
+mh-research (`pets2-ronde-A-29-11.md`), B = Fable voor alle drie (`pets2-ronde-B-29-11.md`); vergeleken door een losse
+helper → `C:\Users\RobHu\Tools\verhuizing\pets2-beide-eens-29-11.md`. Adviezen (Sparring: "ga door"): geen "snelle pet =
+meer schade", kat + beer (Swipe), dieren rond 10 per kant + Mystmane + 3 "voor later", geen goudbedragen, GEEN
+coördinaten (HandyNotes = ARR). Code: WIW_TOPICS PETTRICKS (→ cq), PETBEST (→ play), PETRARE (→ Find rare). Teksten
+mh-writer, 8 talen, namen gemeten; Ta'shkal in es/esMX/pt niet gemeten → weggelaten. Probe 8 talen OK. NIET in het spel.
+⚠️ Gevonden, NIET gerepareerd: `ForeverRaresAll.lua:98` Broken Tooth level 60, Wowhead Forever zegt vandaag 37 (GEMETEN)
+en zijn MH-punt 52.8,28.4 staat niet meer in Wowheads spawns. Bestand = gegenereerd 18 nov (rares_build.py): advies aan
+Sparring = hele lijst opnieuw naast Wowhead + HandyNotes leggen (wacht op ja). Ook: SURVEY_RESULTS F2-melding rechtgezet
+(site-chat: één vinkje met komma, geen sleutel mist).
+
 ## ▶▶ 29 nov (Bouwchat 29-11): What is what +15 onderwerpen, [?] in Do this now (`/reload`; geen tag)
 
 Rob via Sparring: *"ik wil alles :)"* (lijst van 15 woorden die MH noemt zonder uitleg) + klik/tooltip-advies (alleen Do

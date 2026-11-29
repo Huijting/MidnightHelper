@@ -25,6 +25,20 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 29 nov (avond) — FOREVER What is what: 3 hunter-pet-onderwerpen (`/reload`)
+
+Rob via Sparring: *"ja leg ook uit hoe ik de pets trucs leer , ... welke pets we eigenlijk het beste kunnen gebruiken, ook
+een apart stuk over bv rare pets"*. Feiten = alleen "beide eens" (2 rondes per stuk). Offline: luac, lint, probe 8 talen.
+NIET in het spel.
+- [ ] What is what, na "Hunter pets": **Teaching your pet tricks** (Beast Training, training points, Pet Trainer Reban
+      Freerunner in Bloodhoof Village / Hesuwa Thunderhorn in Thunder Bluff, trucs van wilde dieren). Show me → class
+      quests.
+- [ ] **Which pet is best?** (elke familie Bite/Claw, Dash/Dive + eigen truc; gidsen: kat, beer met Swipe). Show me → How
+      you play.
+- [ ] **Rare beasts to tame** (Horde/Alliance-dieren rond level 10, Mystmane, drie "voor later"). Geen coördinaten in de
+      tekst; Show me → de rare-lijst in Find (met pijl).
+- [ ] Klopt het in het spel? Bv. The Rake in Mulgore te temmen, Swipe bij een beer in Beast Training.
+
 ## 29 nov — FOREVER What is what: 15 nieuwe onderwerpen + [?] in Do this now (`/reload`)
 
 Rob via Sparring: *"ik wil alles :)"*. Feiten = alleen wat twee onafhankelijke rondes zeiden; teksten mh-writer, 8 talen

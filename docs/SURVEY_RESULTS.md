@@ -173,16 +173,16 @@ website. AFGELEID uit de twee mails (leesbare regel naast het DATA-blok), niet u
 | # | ontvangen (UTC) | land / taal | class / level | sinds | cijfer | gebruikt vaak | nooit / onbekend | verder nog |
 |---|---|---|---|---|---|---|---|---|
 | F1 | 18 nov 09:33 | FI / en | Druid / 20-39 | een paar dagen | **3** | now, road | trainer, play | 💬 wens, zie onder |
-| F2 | 28 nov 07:43 | CA / en | — / 20-39 | net geïnstalleerd | — | route, gear, road (+ "handige macro's", zie ⚠️) | site | — |
+| F2 | 28 nov 07:43 | CA / en | — / 20-39 | net geïnstalleerd | — | route, gear, road | site | — |
 
 - **F1, de wens (letterlijk):** *"at Shaman we got rank 1 earth shock in different action bar and many ranks healing
   spells as all healers got, I would like to choose which action bar spells I want to upgrade."* Dus: zelf kiezen
   welke spells op je balken naar een hogere rank gaan. Speelt Druid, schrijft over zijn Shaman. Nog NIET uitgezocht
   wat MH nu met ranks op de balken doet; Rob kiest of het een idee wordt.
 - **F2:** geen cijfer en alle vrije vakken leeg; logisch voor iemand die net begint (AFGELEID).
-- ⚠️ **F2: de leesbare regel noemt 4 onderdelen, het DATA-blok maar 3.** "Gebruikt vaak: De weg vinden, Betere gear,
-  handige macro's, Kleine helpers onderweg" tegenover `"use":["route","gear","road"]`. "handige macro's" ontbreekt in
-  DATA. GEMETEN in de mail; oorzaak NIET onderzocht (site-kant: vermoedelijk een vinkje zonder eigen sleutel). Tot dat
-  uitgezocht is telt F2 hier met de 3 DATA-sleutels.
+- ✅ **F2: geen sleutel mist** (site-chat 29 nov). "Betere gear, handige macro's" is één vinkje (`gear`) met een komma in
+  zijn naam; de leesbare regel leek daardoor 4 onderdelen. De mail zet sinds 29 nov " · " tussen de antwoorden. Mijn
+  eerdere melding hier ("macro's ontbreekt in DATA") was dus fout.
+  Sleutels dus: `gear` = Betere gear, handige macro's.
 - **Niet meegeteld:** 16 nov 10:42, nl/NL, Paladin, `from: sitechattest`, "Verder nog: TEST" — test van de site-chat.
 - **Cijfer Forever nu:** **3,0** (1 cijfer: 1× 3). Te weinig om iets over te zeggen.
