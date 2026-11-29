@@ -447,12 +447,12 @@ From level 20 (Cat Form, from a quest; Prowl comes with it). For levelling it is
 2. Faerie Fire (**5**) on tough enemies.
 3. Rake (**2**, from 24), but not when the enemy is almost dead.
 4. Claw (**1**) for combo points; Shred (**3**) when you stand behind the enemy.
-5. At 4-5 combo points: Rip (**4**) if the enemy will live long, otherwise Ferocious Bite (**C**, from 24).
+5. At 4-5 combo points: Rip (**4**) if the enemy will live long, otherwise Ferocious Bite (**X**, from 24).
 6. Shifting Power (**Q**, from 40) when your Energy is under 50.
 **Per 10 levels:**
 - 10: nothing new for this role (the cat comes at 20).
 - 20: Cat Form (**Ctrl-2**), Claw (**1**), Shred (**3**, from behind), Rip (**4**), Prowl (**Shift-R**). Feral Charge (**E**, a talent): as a cat you leap behind the enemy. Omen of Clarity is passive: no key.
-- 30: Leader of the Pack (a talent). Before that: Rake (**2**) and Ferocious Bite (**C**) at 24, Dash (**R**) at 26, Cower (**F**) at 28.
+- 30: Leader of the Pack (a talent). Before that: Rake (**2**) and Ferocious Bite (**X**) at 24, Dash (**R**) at 26, Cower (**F**) at 28.
 - 40: Shifting Power (**Q**, a talent): 40 Energy for mana, cooldown 8 seconds, cat only. Before that: Ravage (block D) at 32, Pounce (**V**, from Prowl, a stun) at 36. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
 - 50: stronger ranks of Ferocious Bite, Rip and Shred; nothing new for this role.
 - 60: stronger ranks again; nothing new for this role.
@@ -2156,6 +2156,26 @@ local function LiveNow(token)
 			local ok, body, ids, show = pcall(ns.ForeverMacroBody, code)
 			if ok and body and type(ids) == "table" then
 				others[code] = ids
+				-- 29 Nov 2026 (Rob, option A: "Ja, ik volg je advies."): the Druid's heal key (def.formHeal, C) leaves a form
+				-- and casts Rejuvenation on you. out.formHeal = that key, its heal, and the forms it leaves (read from the
+				-- macro's own /cancelform line, so the text says what the key really does).
+				local cancel = def.formHeal and body:match("/cancelform ([^\n]*)")
+				if cancel and not out.formHeal then
+					for _, id in ipairs(ids) do
+						if EnglishOf(id) == def.formHeal then
+							local leaves = {}
+							for _, st in ipairs(cls.states or {}) do
+								if cancel:find(st.cond, 1, true) then
+									leaves[st.name] = true
+								end
+							end
+							local name = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(id)) or def.formHeal
+							out.formHeal = { code = code, label = KeyText(code), name = name, en = def.formHeal, show = id,
+								leaves = leaves }
+							break
+						end
+					end
+				end
 			end
 			if ok and body and show then
 				local en = EnglishOf(show)
@@ -2530,10 +2550,11 @@ local function EarlyBlock(token, opt)
 			end
 		end
 		-- One situation line: the text as before; for the panel also its key(s) and the sentence it belongs to.
-		local function Situ(text, ks)
+		local function Situ(text, ks, tip)
 			parts[#parts + 1] = text
 			if data then
-				data.situ[#data.situ + 1] = { ks = ks, text = text }
+				-- tip (29 Nov 2026): more for the icon's tooltip only, not for the line itself
+				data.situ[#data.situ + 1] = { ks = ks, text = text, tip = tip }
 			end
 		end
 		local close = extra.close and now.byEn[extra.close]
@@ -2549,8 +2570,42 @@ local function EarlyBlock(token, opt)
 				healKs[#healKs + 1] = k
 			end
 		end
+		-- 29 Nov 2026 (Rob via Sparring 29-11, option A: "Ja, ik volg je advies."): a Bear or Cat role with the heal key
+		-- (C: out of the form + Rejuvenation on you) gets that key: "C: leaves Bear Form and puts Rejuvenation on you. C
+		-- again: Healing Touch. Back in Bear Form with Ctrl-1." A Bear that has Frenzied Regeneration gets that instead
+		-- (it heals without leaving the form). The icon's tooltip adds: in a group the healer heals you; out of Bear Form
+		-- you are weak; from 36 Frenzied Regeneration.
+		local fh = now.formHeal
+		local FORM_SPELLS = { bear = { "Dire Bear Form", "Bear Form" }, cat = { "Cat Form" } }
+		local healDone = false
+		if fh and FORM_SPELLS[form] then
+			local fr = form == "bear" and formBy and formBy["Frenzied Regeneration"]
+			local fk, ht = nil, now.byEn["Healing Touch"]
+			for _, n in ipairs(FORM_SPELLS[form]) do
+				fk = fk or now.byEn[n] or (now.alt and now.alt[n])
+			end
+			if fr then
+				Situ(ns:L("FHOWTO_EARLY_HEAL_FMT"):format(fr.name .. " (**" .. fr.label .. "**)"), { fr },
+					ns:L("FHOWTO_EARLY_HEAL_GROUP"))
+				healDone = true
+			elseif fh.leaves[form] and fk and ht then
+				local key = "**" .. fh.label .. "**"
+				local tip = ns:L("FHOWTO_EARLY_HEAL_GROUP")
+				if form == "bear" then
+					tip = tip .. " " .. ns:L("FHOWTO_EARLY_HEAL_WEAK_FMT"):format(fk.name)
+					local frKey = KeyOfMap()["Frenzied Regeneration"]
+					if frKey then
+						tip = tip .. " " .. ns:L("FHOWTO_EARLY_HEAL_FR_FMT"):format(ClientName("Frenzied Regeneration"),
+							KeyText(frKey.code))
+					end
+				end
+				Situ(ns:L("FHOWTO_EARLY_HEAL_FORM_FMT"):format(key, fk.name, fh.name, key, ht.name, fk.name,
+					"**" .. fk.label .. "**"), { fh }, tip)
+				healDone = true
+			end
+		end
 		-- 29 Nov 2026 (Rob via Sparring: "weglaten"): no caster heal line for a Bear tank (casting it ends Bear Form).
-		if #heals > 0 and form ~= "bear" then
+		if #heals > 0 and form ~= "bear" and not healDone then
 			local list = table.concat(heals, ns:L("FHOWTO_EARLY_OR"))
 			local text = ns:L("FHOWTO_EARLY_HEAL_FMT"):format(list)
 			-- 29 Nov 2026 (Rob: "keuze b"): a Cat keeps the heal line, with "leave Cat Form first" (casting it ends the form).
@@ -3420,7 +3475,7 @@ local function LayoutIcons(f, data)
 			for _, k in ipairs(s.ks) do
 				local b = icon()
 				b:SetPoint("TOPLEFT", x, y)
-				SetIcon(b, k, clean, locked)
+				SetIcon(b, k, s.tip and (clean .. "\n\n" .. Clean(s.tip)) or clean, locked)
 				x, last = x + OP_ICON + 4, b
 			end
 			local lab = fs("text", 13, th.text)

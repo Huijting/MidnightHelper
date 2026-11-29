@@ -42,7 +42,7 @@ local MACRO_ICON = "INV_MISC_QUESTIONMARK"
 --- keys12 keeps its old keys (the switch refuses 12x4 for it, so this is only a safety net).
 --- Every spell name a keys table names, in a stable order (fields that are not spells are skipped).
 local SKIP_FIELD = { open = true, bang = true, why = true, cmd = true, pair = true, swapNote = true, guardFree = true,
-	guard = true }
+	guard = true, formHeal = true } -- formHeal: its spell has its own key (Rejuvenation), C only borrows it in a form
 local function KeyNames(keys)
 	local list, seen = {}, {}
 	local function add(v)
@@ -629,6 +629,25 @@ BodyRaw = function(cls, key)
 			end
 		end
 	end
+	-- 29 Nov 2026 (Rob via Sparring 29-11, option B: "En inderdaad, de healgroep op C, optie B."): def.formHeal = the
+	-- Druid's heal key. In a form that has no spell of its own on this key (Cat; Bear until Frenzied Regeneration at 36 in
+	-- 12 x 4), the key leaves the form and casts the heal on yourself: "/cancelform [bonusbar:1/2]" before the /cast.
+	-- AFGELEID (not measured in Forever): the conditions after /cancelform still see the old form in the same press (the
+	-- form change arrives later), as in the classic "/cancelform + /cast" macros; if not, the press casts the base heal.
+	local leave = {}
+	if def.formHeal then
+		local hName, hId, hEn = First(def.formHeal)
+		if hName then
+			for _, st in ipairs(cls.states or {}) do
+				local inner = st.guards and st.cond:match("^%[(.-)%]$")
+				if inner and not FirstFor(cls, key, def[st.name]) then
+					clauses[#clauses + 1] = "[" .. inner .. ",@player] " .. use(hName, hId, hEn)
+					leave[#leave + 1] = st.cond
+					guarded = true
+				end
+			end
+		end
+	end
 	local base, baseId, baseEn = FirstFor(cls, key, def.base)
 	if base then
 		-- 28 Nov 2026 (Fable check via Sparring 28-11): def.guardFree = spells on a guarded key that do NOT break Stealth,
@@ -644,7 +663,8 @@ BodyRaw = function(cls, key)
 	end
 	-- The base spell first on the picture: that is the button's everyday meaning.
 	show = baseId or show
-	return "#showtooltip\n/cast " .. table.concat(clauses, "; "), ids, show
+	local pre = #leave > 0 and ("/cancelform " .. table.concat(leave) .. "\n") or ""
+	return "#showtooltip\n" .. pre .. "/cast " .. table.concat(clauses, "; "), ids, show
 end
 ns.ForeverMacroBody = function(key)
 	return Body(ClassTable(), key)

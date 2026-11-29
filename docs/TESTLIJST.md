@@ -25,6 +25,19 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 29 nov (nacht, laat) — FOREVER Druid: heal-knop op C, Ferocious Bite naar X (`/reload`)
+
+Rob via Sparring: optie B (C = heal-knop) en optie A ("Ja, ik volg je advies."). Op je Druid (Bear 18 en later Cat).
+- [ ] In **Bear Form**: druk **C**. Je gaat uit Bear Form én je krijgt Rejuvenation op jezelf, in één druk.
+      (Niet zeker of dat in Forever in één druk lukt. Gaat alleen de vorm eraf, zeg het: dan pas ik het aan.)
+- [ ] Druk daarna nog eens **C**: nu Healing Touch. Terug in de beer met **Ctrl-1**.
+- [ ] In **Cat Form** (vanaf 20): **C** doet hetzelfde; terug met **Ctrl-2**. Ferocious Bite zit nu op **X**.
+- [ ] Zonder vorm: **C** = Healing Touch, zoals altijd.
+- [ ] What to press (Bear): regel "Low on health? C: leaves Bear Form and puts Rejuvenation on you. C again: Healing
+      Touch. Back in Bear Form with Ctrl-1." Muis op het C-icoontje: ook "In a group, the healer heals you. Out of Bear
+      Form you are weak … From 36: Frenzied Regeneration (C) …". Bij Cat: de Cat-versie, en Ferocious Bite (X) in de rij.
+- [ ] Zie je op C nog Ferocious Bite of de oude macro? Zet het blok één keer opnieuw neer (Keys-tab).
+
 ## 29 nov (nacht) — FOREVER `/mh order hp`: kan het spel je health lezen in een gevecht? (`/reload`)
 
 Voor de "weinig health"-waarschuwing (stap 2). Niets zichtbaars, alleen een meting.

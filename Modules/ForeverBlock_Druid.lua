@@ -60,8 +60,11 @@ ns.FOREVER_BLOCK_CLASSES.DRUID = {
 		["SHIFT-R"] = { cat = "Prowl" },
 		["F"] = { bear = "Growl", cat = "Cower" },
 		["Z"] = { all = "Barkskin" },
-		["X"] = { bear = "Frenzied Regeneration", base = "Nature's Grasp", open = true },
-		["C"] = { cat = "Ferocious Bite", base = "Healing Touch" },
+		-- 29 Nov 2026 (Rob via Sparring 29-11, option B: "En inderdaad, de healgroep op C, optie B."): C is the heal key in
+		-- every class, so the cat's Ferocious Bite moved to X (next to C, no Shift; the cat loses only Nature's Grasp there)
+		-- and C in Bear and Cat Form leaves the form and casts Rejuvenation on you (formHeal, ForeverBlock.lua BodyRaw).
+		["X"] = { bear = "Frenzied Regeneration", cat = "Ferocious Bite", base = "Nature's Grasp", open = true },
+		["C"] = { base = "Healing Touch", formHeal = "Rejuvenation" },
 		["F2"] = { base = "Regrowth" },
 		["F4"] = { base = "Rejuvenation" },
 		["SHIFT-Z"] = { base = "Thorns" },
@@ -87,15 +90,19 @@ ns.FOREVER_BLOCK_CLASSES.DRUID = {
 		["Z"] = { all = "Barkskin", why = "small defensive, works in every form" },
 		-- 27 Nov 2026 (Rob via Sparring 27-11: "Ik volg uiteraard je advies."): the bear's pull button without Shift
 		-- (Demoralizing Roar was on Shift-2); cat and caster keep Nature's Grasp (open: it works in a form).
-		["X"] = { bear = "Demoralizing Roar", base = "Nature's Grasp", open = true,
-			why = "Demoralizing Roar as bear (pull); otherwise Nature's Grasp, roots what hits you, also in a form" },
+		-- 29 Nov 2026 (option B, see the old block's C): the cat's Ferocious Bite from C to X.
+		["X"] = { bear = "Demoralizing Roar", cat = "Ferocious Bite", base = "Nature's Grasp", open = true,
+			why = "Demoralizing Roar as bear (pull), Ferocious Bite finishes as cat; otherwise Nature's Grasp, roots what hits you" },
 		-- 27 Nov 2026 (Rob: "ja ja" on "Ferocious Bite als kat van Shift-4 naar C?"): the cat's finisher without Shift.
-		["C"] = { bear = "Frenzied Regeneration", cat = "Ferocious Bite", base = "Healing Touch", why = "Frenzied Regeneration as bear, Ferocious Bite finishes as cat, else Healing Touch" },
+		-- 29 Nov 2026 (Rob, option B): C is the heal key again; in Cat Form, and in Bear Form until Frenzied Regeneration
+		-- (36), it leaves the form and casts Rejuvenation on you (formHeal).
+		["C"] = { bear = "Frenzied Regeneration", base = "Healing Touch", formHeal = "Rejuvenation",
+			why = "heal: Healing Touch; in Bear or Cat Form it leaves the form for Rejuvenation on you; Frenzied Regeneration as bear from 36" },
 		["V"] = { bear = "Bash", cat = "Pounce", base = "Entangling Roots", why = "crowd control: Roots, Bash as bear, Pounce from Prowl" },
 		["SHIFT-1"] = { base = "Hurricane", why = "AoE as caster: Hurricane (the bear's Swipe is on 4)" },
 		["SHIFT-2"] = { base = "Wild Growth", why = "group heal: Wild Growth (the bear's Demoralizing Roar is on X)" },
 		["SHIFT-3"] = { base = "Nature's Swiftness", why = "cooldown: next nature spell is instant, then Healing Touch (C)" },
-		["SHIFT-4"] = { base = "Swiftmend", why = "Swiftmend eats your HoT for an instant heal (the cat's Ferocious Bite is on C)" },
+		["SHIFT-4"] = { base = "Swiftmend", why = "Swiftmend eats your HoT for an instant heal (the cat's Ferocious Bite is on X)" },
 		["SHIFT-Q"] = { bear = "Challenging Roar", base = { "Abolish Poison", "Cure Poison" }, why = "bear: group taunt cooldown; caster: remove poison" },
 		["SHIFT-E"] = { all = { "Shadowmeld", "War Stomp", "Walk on Air" }, why = "your race spell" },
 		["SHIFT-R"] = { cat = "Prowl", base = "Soothe Animal", why = "get past enemies: Prowl as cat, Soothe Animal on a beast" },

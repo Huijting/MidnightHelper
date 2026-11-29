@@ -1,5 +1,24 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 29 nov nacht, laat (Bouwchat 29-11 (2)): Druid heal-knop op C, Ferocious Bite naar X (`/reload`; geen tag)
+
+Rob via Sparring: optie B *"En inderdaad, de healgroep op C, optie B."*, daarna optie A *"Ja, ik volg je advies."*
+(Shift-C VERVALT). `ForeverBlock.lua` BodyRaw: nieuw veld `def.formHeal` (in SKIP_FIELD): in een vorm zonder eigen spell
+op die toets `/cancelform [bonusbar:…]` + `[…,@player] Rejuvenation`; base blijft Healing Touch. `ForeverBlock_Druid.lua`:
+C = formHeal Rejuvenation (12x4: bear Frenzied Regeneration blijft, dus Bear vanaf 36 = FR), X cat = Ferocious Bite (beide
+indelingen; de kat verliest daar alleen Nature's Grasp). "Tweede druk terug in de vorm" kan NIET samen met "caster C =
+Healing Touch" (AFGELEID: een macro ziet niet of je net uit je vorm kwam) → optie A: nog eens C = Healing Touch, terug met
+Ctrl-1/Ctrl-2. `ForeverHowToPlay.lua`: LiveNow `out.formHeal` (uit de eigen /cancelform-regel), EarlyBlock regel
+FHOWTO_EARLY_HEAL_FORM_FMT voor Bear/Cat + tooltip (FHOWTO_EARLY_HEAL_GROUP/_WEAK_FMT/_FR_FMT, Situ `tip`), Bear met FR =
+"Low on health? FR (key)"; teksten "Ferocious Bite (**C**" → X in 8 talen. Nieuwe keys in enUS, nlNL, ForeverClassQuests
+de/fr/es/pt/ru (zelf vertaald, niet door een moedertaalspreker nagekeken; Wut/Ira/Raiva/Rage zoals de packs al zeggen).
+GEMETEN offline: macro's per level/rol/indeling (scratch heal_test, sessie d39f29b7: 151-162 tekens), 1440 schermpjes
+vóór/na: 31 anders, alleen DRUID (21 Cat oude heal-regel → nieuwe, 10 Bear nieuw, 17 Ferocious Bite C→X). Lint 0 HARD.
+⚠️ AFGELEID, niet gemeten: dat `/cancelform` + `/cast Rejuvenation` in Forever in één druk werkt → TESTLIJST.
+OPEN hierna (Sparring 29-11): (1) Enrage (Q) in de Bear-volgorde (Rob: X kost Rage, na het wisselen heb je niets) — eerst
+meten in wowf; (2) Bear-opener 10-17 + kosten vormwissel (ronde B, dan tekst); (3) `/mh order hp` gaf 3× secret=true, ook
+buiten gevecht: probe zelf nakijken, alleen melden.
+
 ## ▶▶▶ STAND 29 nov nacht (Bouwchat 29-11, context vol → OPVOLGER via de ingang)
 
 Laatste commit: zie git log (alles gepusht). Op main, NIET gereleased sinds 5.12.1 (allemaal `/reload`, niets getagd):
@@ -9,7 +28,8 @@ chatregel bij uitgaan, Taunt-regel Prot, rare-lijst opnieuw (394), Forever-deel 
 GEZIEN door Rob: What to press optie B ("stukken beter"), Druid 18 Bear-schermpje (klopt).
 
 OPEN — voor de opvolger, in deze volgorde:
-1. **Feral heal-knop (Rob via Sparring: "Ik volg uiteraard jouw advies weer").** Eerst voorgesteld op C, maar C is GEEN vrije
+1. ✅ GEBOUWD 29 nov laat, als optie B+A op C (zie de sectie hierboven; Shift-C vervallen). Oude tekst:
+   **Feral heal-knop (Rob via Sparring: "Ik volg uiteraard jouw advies weer").** Eerst voorgesteld op C, maar C is GEEN vrije
    toets (12x4 `ForeverBlock_Druid.lua:93`: Cat = Ferocious Bite, Bear 36+ = Frenzied Regeneration). Gecorrigeerd voorstel
    aan Sparring: **Shift-C** (nu alleen caster Regrowth, `:105`). WACHT op Robs woorden voor Shift-C. Ontwerp:
    in Bear/Cat (bonusbar:1/2/3) → `/cancelform` + Rejuvenation @player; tweede druk binnen 10 s terug in de vorm
