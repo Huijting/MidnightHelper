@@ -28,9 +28,9 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
-## 29 nov 2026 — RELEASE 5.13.0 (alle regels van 28 en 29 nov hieronder, plus de drie hieronder) — GETAGD
-- Tag + commit:   v5.13.0 / (zie git log, "Release 5.13.0")
-- Status:         getagd
+## 29 nov 2026 — RELEASE 5.13.0 (alle regels van 28 en 29 nov hieronder, plus de drie hieronder) — STAAT OP CURSEFORGE
+- Tag + commit:   v5.13.0 / aa08df3 (run 46258515258 groen)
+- Status:         staat op CurseForge (bestanden 9887667 Midnight, 9887706 Forever; Release; GEMETEN via de CF-API)
 - Mag op de site: ja zodra het op CurseForge staat (Rob via Sparring: *"Go voor een release."*). Nieuws voor de
                   homepage: `docs/CURSEFORGE_5.13.0.md` (= `RELEASE_NOTES.md`). Cijferstrook: versie 5.13.0, datum 29 nov 2026.
 - Speler ziet:    alles van 28 en 29 nov hieronder (writs, What is what, What to press met icoontjes en vormen, Back, [?]),
@@ -43,7 +43,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 29 nov 2026 — Forever: What to press voor beren, katten en stances; knop om hem aan te zetten
 - Tag + commit:   geen tag (commit: zie git log, "What to press for form roles")
-- Status:         getagd (v5.13.0)
+- Status:         staat op CurseForge (v5.13.0)
 - Mag op de site: nee (nog niet getest, niet uit)
 - Speler ziet:    Een Druid-tank ziet nu "Bear Form aan" en Maul als gewone aanval (Swipe pas bij drie of meer vijanden);
                   een Cat-Druid zijn Cat-volgorde; Warriors hun stance-aanvallen. Tooltips ook als het schermpje op slot
@@ -54,7 +54,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 29 nov 2026 — Forever: What is what +3 hunter-pet-onderwerpen
 - Tag + commit:   geen tag (commit: zie git log, "hunter-pet topics")
-- Status:         getagd (v5.13.0)
+- Status:         staat op CurseForge (v5.13.0)
 - Mag op de site: nee (nog niet getest, niet uit)
 - Speler ziet:    Drie nieuwe uitleg-onderwerpen voor hunters: hoe je je pet trucs leert, welke pet het best is (kat,
                   beer met Swipe), en zeldzame dieren om te temmen (zoals The Rake), met een knop naar de rare-lijst.
@@ -64,7 +64,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 29 nov 2026 — Forever: What is what +15 onderwerpen, [?] in Do this now
 - Tag + commit:   geen tag (commit: zie git log, "What is what: 15 more topics")
-- Status:         getagd (v5.13.0)
+- Status:         staat op CurseForge (v5.13.0)
 - Mag op de site: nee (nog niet getest, niet uit). Hoort bij de regel van 28 nov ("What is what").
 - Speler ziet:    What is what legt nu ook uit: stats, weapon skill, reputatie, PvP (Honor/Rank Points), raids en de
                   weekreset, Darkmoon tickets en Undermine Reals, groepswoorden (threat, taunt, interrupt), de Tribute run,
@@ -77,7 +77,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 29 nov 2026 — Forever: "What to press" met icoontjes
 - Tag + commit:   geen tag (commit: zie git log, "What to press icons")
-- Status:         getagd (v5.13.0)
+- Status:         staat op CurseForge (v5.13.0)
 - Mag op de site: nee (nog niet getest, niet uit)
 - Speler ziet:    Het schermpje "What to press" lijkt nu op een actiebalk: kopjes (Keep on / Order now / When needed),
                   elke spell als icoontje met de toets erop, de volgorde met pijltjes, per situatie een icoon met een
@@ -88,7 +88,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 29 nov 2026 — Forever: knop "Back" in het overzicht
 - Tag + commit:   geen tag (commit: zie git log, "Back button")
-- Status:         getagd (v5.13.0)
+- Status:         staat op CurseForge (v5.13.0)
 - Mag op de site: nee (nog niet getest, niet uit)
 - Speler ziet:    Na "Show me" in What is what (of een zoektreffer, of de Now-knop) een knop "Back" links in het
                   overzicht, die je terugbrengt naar waar je was.
@@ -98,7 +98,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 29 nov 2026 — Forever: knop "What is what" op de tab Now
 - Tag + commit:   geen tag (commit: zie git log, "What is what button")
-- Status:         getagd (v5.13.0)
+- Status:         staat op CurseForge (v5.13.0)
 - Mag op de site: nee (nog niet getest, niet uit). Hoort bij de regel van 28 nov hieronder.
 - Speler ziet:    Op de tab Now (de eerste pagina van het overzicht) een knop "What is what" die de uitlegpagina opent;
                   die staat dus niet meer alleen onder het tandwiel.
@@ -108,7 +108,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 28 nov 2026 — Forever: pagina "What is what"
 - Tag + commit:   geen tag (commit: zie git log, "What is what")
-- Status:         getagd (v5.13.0)
+- Status:         staat op CurseForge (v5.13.0)
 - Mag op de site: nee (nog niet getest, niet uit). Rob wil het daarna OOK op de site (*"allebei"*, via Sparring 28 nov).
 - Speler ziet:    Onder het tandwiel van het overzicht een pagina die elk Forever-systeem in een paar zinnen uitlegt
                   (Craftsman's Writs, Waylaid Crates, Merchant's Favor, de handelsgroepen, Coin Pouch, Legacy Points,
@@ -122,7 +122,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 28 nov 2026 — Forever: hulp bij Craftsman's Writs
 - Tag + commit:   geen tag (commit: zie git log, "Craftsman's Writs")
-- Status:         getagd (v5.13.0)
+- Status:         staat op CurseForge (v5.13.0)
 - Mag op de site: nee (nog niet getest, niet uit)
 - Speler ziet:    Op een writ: wat een writ is (een opdracht van een klant: maak het item, breng het, krijg reputatie en
                   een Coin Pouch; uit Sealed Writs; één keer per dag), wat je moet maken en of je het hebt, de klant en

@@ -43,7 +43,9 @@ bewuste keuze, staat in het rapport): raidnamen en Ta'shkal in sommige packs weg
 ✅ RELEASE 5.13.0 voorbereid en getagd (Robs go via Sparring: *"Go voor een release."*): beide .toc 5.13.0,
 Changelog.lua + CHANGELOG_5130_1..6, `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.13.0.md` (byte-gelijk GEMETEN), CHANGELOG.md,
 SITE_SEIN (release-regel + 8 regels op "getagd"). Na de tag: Actions-run en CF-bestanden nameten (zie de commit hierna).
-OPEN hierna (Sparring 29-11): (1) na de upload: SITE_SEIN op "staat op CurseForge"; (2) Bear-opener 10-17 + kosten vormwissel (ronde B, dan tekst); (3) `/mh order hp` gaf 3× secret=true, ook
+✅ 5.13.0 STAAT OP CURSEFORGE (GEMETEN CF-API 29 nov): 9887667 (12.x) en 9887706 (-forever, 1.60.1), Release; run
+46258515258 groen; GitHub-release met beide zips. SITE_SEIN bijgewerkt.
+OPEN hierna (Sparring 29-11): (2) Bear-opener 10-17 + kosten vormwissel (ronde B, dan tekst); (3) `/mh order hp` gaf 3× secret=true, ook
 buiten gevecht: probe zelf nakijken, alleen melden.
 
 ## ▶▶▶ STAND 29 nov nacht (Bouwchat 29-11, context vol → OPVOLGER via de ingang)
