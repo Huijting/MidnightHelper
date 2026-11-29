@@ -4,6 +4,18 @@ local changelogFrame
 
 local CHANGELOG_ENTRIES = {
 	{
+		version = "5.13.0",
+		lines = {
+			-- 29 Nov 2026, release on Rob's "Go voor een release." (via Sparring 29-11, after the Fable check).
+			"CHANGELOG_5130_1",
+			"CHANGELOG_5130_2",
+			"CHANGELOG_5130_3",
+			"CHANGELOG_5130_4",
+			"CHANGELOG_5130_5",
+			"CHANGELOG_5130_6",
+		},
+	},
+	{
 		version = "5.12.1",
 		lines = {
 			-- 28 Nov 2026, hotfix on Rob's "En ik volg ook hier uiteraard weer je advies." (via Sparring 28-11).

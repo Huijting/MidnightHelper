@@ -40,7 +40,10 @@ FWRIT_SW_DESC (nl Wijs de weg; de/fr/es/pt/ru eigen FVEND_TIP_WAY), es geen voso
 Engels), pt/es "saia/sal primero", es/pt cajón/caixote, fr "Après un ennemi tué", pt "Pouca mana". NIET gedaan (twijfel of
 bewuste keuze, staat in het rapport): raidnamen en Ta'shkal in sommige packs weggelaten (niet gemeten), Fade-zin solo,
 "Bane"-woord, fr Secourisme/Premiers soins, es "élite poco común", groupfinder-chat (INSTANCE_CHAT) voor de drinkmelding.
-OPEN hierna (Sparring 29-11): (1) release 5.13.0 (Robs go); (2) Bear-opener 10-17 + kosten vormwissel (ronde B, dan tekst); (3) `/mh order hp` gaf 3× secret=true, ook
+✅ RELEASE 5.13.0 voorbereid en getagd (Robs go via Sparring: *"Go voor een release."*): beide .toc 5.13.0,
+Changelog.lua + CHANGELOG_5130_1..6, `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.13.0.md` (byte-gelijk GEMETEN), CHANGELOG.md,
+SITE_SEIN (release-regel + 8 regels op "getagd"). Na de tag: Actions-run en CF-bestanden nameten (zie de commit hierna).
+OPEN hierna (Sparring 29-11): (1) na de upload: SITE_SEIN op "staat op CurseForge"; (2) Bear-opener 10-17 + kosten vormwissel (ronde B, dan tekst); (3) `/mh order hp` gaf 3× secret=true, ook
 buiten gevecht: probe zelf nakijken, alleen melden.
 
 ## ▶▶▶ STAND 29 nov nacht (Bouwchat 29-11, context vol → OPVOLGER via de ingang)

@@ -2,6 +2,24 @@
 
 All notable changes to this project are documented in this file.
 
+## 5.13.0
+
+📌 **2026-11-29, RELEASE (Rob via Sparring 29-11, letterlijk: "Oké, als die zo meteen klaar is, dan krijg je bij deze een
+go voor de release. ... Dus gauw die klaar is, doe dan de controller onder een Fable en ga go voor een release. Go voor een
+release."; geen beta).** Commits v5.12.1..HEAD, laatste functie ac12d95, Fable-fixes e23deec. In-game: CHANGELOG_5130_1
+t/m _6. `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.13.0.md` (byte-gelijk, sha256 04c3f62f…; zonder beta-zin zoals 5.10-5.12).
+Nieuwe bestanden (ForeverWrits.lua, ForeverWritData.lua) → herstart. Fable-controleronde (2 helpers, alleen lezen): 4
+codefouten + tekstfouten in 7 talen gerepareerd (e23deec). Getest door Rob in het spel: What to press met icoontjes,
+het Druid 18 Bear-schermpje (Growl F, Swipe 4), What is what (16 oude onderwerpen, Show me). NIET in het spel getest
+(offline wel): writs, Back-knop, 15+3 nieuwe onderwerpen, [?], Cat/stances, Taunt-regel, rare-lijst, Druid C/X, Enrage,
+drink-knop.
+
+- **Forever:** Craftsman's Writs-hulp (venster, Do this now, Find *Writ customers*; data AllTheThings MIT); What is what
+  (34 onderwerpen, Show me, Back, zoeken, [?] in Do this now, knop op Now); What to press met icoontjes, vorm-rollen,
+  Swipe 3+, Taunt/Growl, tooltip op slot, knop op How you play; Druid C = heal-knop (formHeal), Ferocious Bite X, Enrage
+  stap 1; drink-macro; rare-lijst 394; reputatie-regel handelsgroep.
+- Diagnose (niet voor spelers): `/mh order hp`, `/mh writs`, `/mh writs test`.
+
 ## 5.12.1
 
 📌 **2026-11-28, HOTFIX (Rob via Sparring 28-11, letterlijk: "Ik had wel helemaal afgesloten en toen opnieuw opgestart. En

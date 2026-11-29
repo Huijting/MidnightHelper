@@ -4235,7 +4235,14 @@ ns._mhLocales.enUS = {
 	CHANGELOG_580_9 = "Midnight: the Platynator page is gone from the Addons tab. The Details! page stays.",
 	-- 5.9.0, 24 Nov 2026 (Rob via Sparring 24-11: "release 5.9.0").
 	-- 5.9.1, 25 Nov 2026 (Rob via Sparring: "release 5.9.1"). Player things only.
-	CHANGELOG_5121_1 = "Forever: the What to press panel is no longer empty after you start the game; it fills by itself within a few seconds.",
+	-- 5.13.0, 29 Nov 2026 (Rob via Sparring 29-11: "Go voor een release."). Player things only.
+	CHANGELOG_5130_1 = "Forever: help with Craftsman's Writs: what to make, whether you have it, the customer and where they stand, and what it gives. Do this now has a line per writ; Find has Writ customers. Restart the game once after updating.",
+	CHANGELOG_5130_2 = "Forever: What is what, a page that explains every Forever system in a few sentences, each with Show me. Open it with the button on Now or under the gear; Do this now has a [?] behind lines with a topic.",
+	CHANGELOG_5130_3 = "Forever: What to press looks like an action bar (Keep on, order, When needed), with tooltips also when locked, and knows Bear, Cat and stances. Button on How you play.",
+	CHANGELOG_5130_4 = "Forever Druid: C is your heal key. In Bear or Cat Form it leaves the form and puts Rejuvenation on you; C again = Healing Touch. Ferocious Bite moved to X. The Bear's order starts with Enrage.",
+	CHANGELOG_5130_5 = "Forever: new handy macro Out of mana: tell the group (and drink your best water out of a fight).",
+	CHANGELOG_5130_6 = "Forever: the rare list is updated; the Taunt line for a Protection Warrior is back from level 16.",
+	CHANGELOG_5121_1 ="Forever: the What to press panel is no longer empty after you start the game; it fills by itself within a few seconds.",
 	CHANGELOG_5121_2 = "Forever, Mexican Spanish: the Blade Flurry macro text uses the name your client shows.",
 	CHANGELOG_5120_1 ="Forever: How you play starts a new character with a block that grows with you: your keys now, Order now with a key per step, Next, and what you can learn at your trainer now (and how much money you still need). Restart the game once after updating.",
 	CHANGELOG_5120_2 = "Forever: a small order panel on your screen with what to press. Drag it, size it with Shift+scroll, lock it. On by itself under level 10; /mh order to switch it on or off.",
