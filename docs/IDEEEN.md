@@ -2216,3 +2216,80 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
                  Positieve controle zelfde ronde: `UnitLevel("player")` gevonden in `ForeverDungeons.lua:149`. Uitkomst:
                  bestaat niet.
 - Rob zegt:      (open)
+
+- [2026-11-29] 💡 **Ideeënbus** — 3 voorstellen; gelezen: CurseForge-reacties (API via Exa, nieuwste 7 okt: niets
+  binnen 14 dagen), GitHub-issues Huijting/MidnightHelper (0 sinds 15 nov), Wowhead Blue Tracker (Forever-hotfixes
+  16-25 nov, Midnight-hotfix 24 nov), Blizzard-forum Forever (EU 18 nov, US 25 nov). Geen Reddit-pagina zelf geopend;
+  de zoekronde gaf alleen forum- en gidspagina's. Afgevallen na meting: Venomstone-tabel van 24 nov (staat al in
+  `MidnightCodexData.lua:528`), Mortal Strike zonder talent (23 nov, al gerepareerd in `ForeverBlock.lua:251`),
+  Cozy Sleeping Bag-Resting (17 nov, al in `ForeverCamp.lua:39`).
+
+### Forever: Paladin/Warlock — "haal je gratis Journeyman Riding op"
+- Voor wie:      veteraan (wie zijn class-mount al had vóór 25 nov) en allebei voor wie hem nu haalt
+- Moment:        bij inloggen of in "Do this now", als de Charger- of Dreadsteed-keten klaar is maar Journeyman Riding
+                 ontbreekt; ook in het class-questkaartje na de laatste stap
+- Spel:          Forever
+- Bron:          Blizzard, WoW: Forever Hotfixes 25 nov 2026,
+                 https://www.wowhead.com/forever/blue-tracker/news/us/wow-forever-hotfixes-november-25-2026-world-of-warcraft-blizzard-news-24315281
+                 (25 nov 2026), kopje Riding: "Justice and Retribution", "Judgment and Redemption" en "Dreadsteed of
+                 Xoroth" geven nu Journeyman Riding; wie ze al deed, krijgt het gratis via een gossip-optie bij Danitha
+                 Morr, Lord Grayson Shadowbreaker, Zevrost of Ursula Deline.
+- Bouwt op:      `Modules/ForeverClassQuests.lua` (Charger-keten r. 1335 met 7647, Dreadsteed r. 364, NPC `danitha` r. 1238)
+                 + `Modules/ForeverTrainerSpots.lua` (Grayson r. 119, Ursula r. 219, Zevrost r. 223) voor de pijl
+- Data:          regel GEMETEN (Blizzards tekst; ook vastgelegd in `PTR_12.0.7_DATA.md` en `API_WATCH.md` [2026-11-26]).
+                 Nog te meten: de spell-id van Journeyman Riding in Forever (wago wowf), de quest-id's van "Justice and
+                 Retribution" (Forsaken-keten is in MH niet gebouwd, r. 1203) en of de gossip-optie blijft staan.
+- Vindbaar:      vanzelf: één regel in "Do this now" ("Free Journeyman Riding waits at Lord Grayson Shadowbreaker,
+                 Stormwind Cathedral" + pijl), alleen als het speelt; `/mh classquest why` zegt waarom wel of niet
+- Werk:          klein
+- Site:          nee
+- Bestaat al?:   grep `journeyman riding|Dreadsteed|Shadowbreaker|Danitha|Zevrost|Ursula Deline` in `Modules/`,
+                 `Locales/enUS.lua`, `docs/IDEEEN.md`: wel de NPC's en de Dreadsteed-keten (positieve controle, 11×
+                 "Dreadsteed" in `ForeverClassQuests.lua`), maar "Journeyman Riding" nul keer in `Modules/Forever*.lua`
+                 en "Riding" nul keer in `enUS.lua`. `API_WATCH.md:12097` noemde het "[RAAKT ONS NIET]" (geen bestaande
+                 tekst fout), niet gebouwd. Uitkomst: bestaat niet.
+- Rob zegt:      (open)
+
+### Forever: "nieuwe Forever-quests in deze zone die je nog niet deed"
+- Voor wie:      allebei (veteraan die Classic kent en het nieuwe zoekt; nieuweling die een lege hub tegenkomt)
+- Moment:        bij het binnenkomen van een zone, en in "Do this now" als er in je zone nieuwe quests open staan
+- Spel:          Forever
+- Bron:          Blizzard-forum US, "Where's the new content?",
+                 https://us.forums.blizzard.com/en/wow/t/wheres-the-new-content/2428731 (25 nov 2026): spelers vinden de
+                 nieuwe quests niet; post 8: "They're everywhere. Unfortunately they're not routed into your arrow so
+                 it can be easy to miss."; post 20 (level 55) zag er "maybe 30-40" in totaal.
+- Bouwt op:      `Modules/ForeverQuestieDB.lua` (deel B leest QuestieDB live, alleen als de speler het heeft) en
+                 "Do this now" (`ForeverDoNow.lua`) met de bestaande pijl
+- Data:          nog te meten: hoe je een Forever-nieuwe quest herkent (eigen tabelvlag in wago wowf, of een id-bereik —
+                 de "NEW in Forever"-ketens in `ForeverClassQuests.lua` liggen rond 78000-97000, dat is AFGELEID), en of
+                 QuestieDB hun gever en zone kent. Zonder QuestieDB: niet te meten (MH levert geen questdata mee).
+- Vindbaar:      vanzelf: één regel bij zone-binnenkomst ("Ashenvale has 4 quests new in Forever you haven't done —
+                 nearest: X") en in "Do this now", met de pijl naar de gever
+- Werk:          middel
+- Site:          ja, als het uit is
+- Bestaat al?:   grep `QuestLine|storyline|new quests?|new in forever|forever-only` in `Modules/Forever*.lua`: alleen
+                 bouwcommentaar "NEW in Forever" in `ForeverClassQuests.lua` (positieve controle: het patroon vindt
+                 wél iets, 13×), geen spelersregel. `ForeverQuestieDB.lua` gebruikt QuestieDB voor plekken van
+                 voltooide quests, niet voor nieuwe. Uitkomst: bestaat niet.
+- Rob zegt:      (open)
+
+### Forever: "stap 3 van 7" bij een queststap die bij een langere keten hoort
+- Voor wie:      vooral nieuweling (wil een verhaal volgen en weet niet welke quest ergens toe leidt)
+- Moment:        bij het aannemen van een quest en in de quest-tooltip, als die quest deel is van een keten
+- Spel:          Forever
+- Bron:          Blizzard-forum EU, "There is no story telling",
+                 https://eu.forums.blizzard.com/en/wow/t/there-is-no-story-telling/643907 (18 nov 2026): een nieuwe
+                 speler (level 30) mist "a clearer way to follow the different storylines" en "you never really know
+                 where you are in the overall narrative or whether you're making any progress in it".
+- Bouwt op:      quest-tooltip-hulp (`Modules/ForeverQuestHint.lua`) en, voor Midnight al gebruikt, de
+                 QuestLineXQuest-aanpak van `Modules/CampaignLeadIn.lua:168`
+- Data:          nog te meten: of Forever's DB2 QuestLine/QuestLineXQuest vult voor de oude en nieuwe ketens (wago wowf);
+                 "belangrijk voor de lore" is NIET te meten en bouwen we dus niet — alleen "deel van keten X, stap n van m"
+- Vindbaar:      vanzelf, één regel in de tooltip van de quest: "Part of 'The Tome of Divinity', step 3 of 7"
+- Werk:          middel
+- Site:          nee
+- Bestaat al?:   grep `QuestLine|QuestLineXQuest` in `Modules/` en `docs/forever/`: alleen Midnight
+                 (`CampaignLeadIn.lua:149-173`, `Achievements.lua:1309`) = positieve controle, gevonden; niets in
+                 `Forever*.lua`. grep `step %d of %d` in enUS: alleen MOUNTRUN/TRAVEL/PGUIDE, geen questketen.
+                 Uitkomst: bestaat niet voor Forever.
+- Rob zegt:      (open)
