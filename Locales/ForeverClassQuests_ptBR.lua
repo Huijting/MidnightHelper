@@ -326,6 +326,8 @@ for k, v in pairs({
 	FORDER_LOCK_TIP_OFF = "Clique para travar a janela: ela fica onde está, e os cliques passam por ela.",
 	FORDER_LOCK_TIP_ON = "Travada. Clique para destravar e poder arrastá-la de novo.",
 	FORDER_AUTO = "Janela de ordem automática de novo: ligada enquanto você estiver abaixo do nível 10 (ou do nível em que sua função começa).",
+	FORDER_H_KEEP = "Mantenha ligado",
+	FORDER_H_SITU = "Quando precisar",
 	CMDLIST_ORDER = "A janela pequena de ordem: qual tecla, em que ordem (ligada ou não).",
 	FHOWTO_EARLY_LEARN_HEAD = "Aprenda agora com seu instrutor:",
 	FHOWTO_EARLY_MONEY_FMT = "Para isso você ainda precisa de %s: derrote alguns inimigos e saqueie-os (e venda os itens cinza a um vendedor).",

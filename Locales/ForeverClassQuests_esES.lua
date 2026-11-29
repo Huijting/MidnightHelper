@@ -356,6 +356,8 @@ for k, v in pairs({
 	FORDER_LOCK_TIP_OFF = "Haz clic para fijar la ventana: se queda donde está y los clics la atraviesan.",
 	FORDER_LOCK_TIP_ON = "Fijada. Haz clic para soltarla y poder arrastrarla otra vez.",
 	FORDER_AUTO = "Ventana de orden otra vez automática: activa mientras estés por debajo del nivel 10 (o del nivel en que empieza tu rol).",
+	FORDER_H_KEEP = "Mantén activo",
+	FORDER_H_SITU = "Cuando haga falta",
 	CMDLIST_ORDER = "La ventana pequeña de orden: qué tecla, en qué orden (activada o no).",
 	FHOWTO_EARLY_LEARN_HEAD = "Aprende ahora con tu instructor:",
 	FHOWTO_EARLY_MONEY_FMT = "Para eso aún te faltan %s: derrota a unos enemigos y despójalos (y vende los objetos grises a un vendedor).",

@@ -25,6 +25,26 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 29 nov — FOREVER schermpje "What to press" met icoontjes, optie B (`/reload`)
+
+Rob via Sparring: *"het is te druk, eentonig"* → *"Volg even je advies. Dus begin daar maar mee."* Offline: panel_test
+(1440 schermpjes: de tekst onveranderd, de icoontjes zeggen hetzelfde als de tekst), keep_test en live_test ALL PASSED;
+de kopjes in 8 talen OK. NIET in het spel.
+- [ ] Je Hunter 10, schermpje What to press: bovenaan de titel. Daaronder in goud **Keep on** met één icoontje (Aspect
+      of the Hawk) en daarop klein **s-R** (= Shift-R).
+- [ ] **Order now**: drie icoontjes met pijltjes ertussen: Hunter's Mark **1** → Serpent Sting **2** → Arcane Shot **3**.
+      Eronder klein en grijs: "Auto Shot starts by itself when you press 2, 3. Stopped? Shift-Z."
+- [ ] **When needed**: een icoon Raptor Strike (**s-X**) met "Enemy next to you?", en een icoon Concussive Shot
+      (**s-Q**) met "Enemy coming at you?".
+- [ ] Onderaan klein en grijs: "Next: at level 12 you get Distracting Shot (key Ctrl-E), Wing Clip (key Shift-F)."
+- [ ] Muis op een icoon (schermpje NIET op slot): de tooltip van de spell uit het spel, en daaronder onze zin (bv. "Enemy
+      next to you? Raptor Strike (Shift-X), with a melee weapon in your hand."). ⚠️ Op slot werken de tooltips niet:
+      dan gaan klikken door het schermpje heen, zoals het slotje belooft.
+- [ ] Slotje, kruisje, slepen en Shift+scroll (groter/kleiner) werken zoals eerst.
+- [ ] Na een volledige herstart van het spel (niet alleen /reload): het schermpje is niet leeg. `/mh order why` zegt aan
+      het eind "icons: 1 keep, 3 order, 2 situations".
+- [ ] Een ander character (bv. je Priest of Warrior): icoontjes met de juiste toetsen; geen lege of rare plekken.
+
 ## 29 nov — FOREVER knop "Back" na een sprong (`/reload`)
 
 Rob via Sparring: *"ik koos iets in what is what en mis een back knop :)"*. Offline: luac, lint, de teksten in 8 talen

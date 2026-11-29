@@ -1,5 +1,19 @@
 # Midnight Helper — waar we staan
 
+## ▶▶ 29 nov (Bouwchat 29-11): What to press als icoontjes, optie B (`/reload`; geen tag)
+
+Rob via Sparring: *"het is te druk, eentonig"* (Hunter 10 screenshot) → plan A/B/C → *"Volg even je advies. Dus begin daar
+maar mee."* (B nu, alleen de toets op het icoon, naam in de tooltip; C = oplichten als het geldt, LATER, eerst meten).
+`ForeverHowToPlay.lua`: LiveNow geeft `show` (spell-id) mee; EarlyBlock vult `opt.data` (keep, seq, situ {ks,text}, auto,
+learn, next) naast de ongewijzigde tekst; OrderPanelLines(token, early, data); nieuw LayoutIcons/PoolFS/PoolIcon/SetIcon
+(S.SpellButton + key "s-R" in de spelfont met outline), PanelDrawn/RefontPool/PanelHeight voor de eerste-start-fontfout.
+Tekst blijft de terugval als er geen toetsen leesbaar zijn. `/mh order why` zegt "icons: N keep, N order, N situations"
+of "text". Op slot: icoontjes zonder muis (geen tooltip). Nieuwe keys FORDER_H_KEEP / FORDER_H_SITU in 7 packs (esMX
+via es); "Order now" = FHOWTO_EARLY_ORDER; korte situatie = de zin tot en met "?". Offline panel_test 1440 OK
+(scratchpad sessie 98cb22e6), keep_test + live_test ALL PASSED. NIET in het spel; TESTLIJST 29 nov.
+Onderzoek 15 onderwerpen: ronde A (`…\verhuizing\whatiswhat2-ronde-A-29-11.md`) en B (`…-ronde-B-29-11.md`) klaar,
+nog niet vergeleken.
+
 ## ▶▶ 29 nov (Bouwchat 29-11): knop "Back" na een sprong in het overzicht (`/reload`; geen tag)
 
 Rob via Sparring: *"ik koos iets in what is what en mis een back knop :)"*. AFGELEID uit de code: de enige knop op What is

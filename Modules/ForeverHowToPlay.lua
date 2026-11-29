@@ -2154,7 +2154,8 @@ local function LiveNow(token)
 				local en = EnglishOf(show)
 				local name = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(show)) or en
 				if name then
-					local e = { code = code, label = KeyText(code), name = name, en = en }
+					-- show = the spell on the button's picture (an id; the order panel's icons use it, 29 Nov 2026)
+					local e = { code = code, label = KeyText(code), name = name, en = en, show = show }
 					out.list[#out.list + 1] = e
 					if en and not out.byEn[en] then
 						out.byEn[en] = e
@@ -2324,7 +2325,14 @@ local function EarlyBlock(token, opt)
 	--   Order now: the spells of the class's Simple order that you already know, in that order, each with its key.
 	--   Next: the next NEW trainer spell (not a higher rank), with the key the block puts it on.
 	local now = LiveNow(token)
+	-- 29 Nov 2026 (Rob: What to press is "te druk, eentonig" → option B, "Volg even je advies"): opt.data, when given, gets
+	-- the same content as parts, but as keys ({ code, label, name, en, show }), so the order panel can draw icons. The text
+	-- (How you play, and the panel's fallback) is built exactly as before.
+	local data = opt and opt.data
 	if now and #now.list > 0 then
+		if data then
+			data.keep, data.seq, data.situ = {}, {}, {}
+		end
 		if not (opt and opt.compact) then
 			local items = {}
 			for _, k in ipairs(now.list) do
@@ -2393,8 +2401,14 @@ local function EarlyBlock(token, opt)
 						seen[k.code] = true
 						if KEEP_ON[s.en] then
 							keep[#keep + 1] = k.name .. " (**" .. k.label .. "**)"
+							if data then
+								data.keep[#data.keep + 1] = k
+							end
 						else
 							seq[#seq + 1] = k.name .. " (**" .. k.label .. "**)"
+							if data then
+								data.seq[#data.seq + 1] = k
+							end
 						end
 					end
 				end
@@ -2418,41 +2432,58 @@ local function EarlyBlock(token, opt)
 			if #by > 0 then
 				parts[#parts + 1] = ns:L("FHOWTO_EARLY_AUTO_FMT"):format(auto.name, table.concat(by, ", "),
 					"**" .. auto.label .. "**")
+				if data then
+					data.auto = parts[#parts]
+				end
+			end
+		end
+		-- One situation line: the text as before; for the panel also its key(s) and the sentence it belongs to.
+		local function Situ(text, ks)
+			parts[#parts + 1] = text
+			if data then
+				data.situ[#data.situ + 1] = { ks = ks, text = text }
 			end
 		end
 		local close = extra.close and now.byEn[extra.close]
 		if close then
-			parts[#parts + 1] = ns:L(extra.melee and "FHOWTO_EARLY_MELEE_FMT" or "FHOWTO_EARLY_NEAR_FMT")
-				:format(close.name, "**" .. close.label .. "**")
+			Situ(ns:L(extra.melee and "FHOWTO_EARLY_MELEE_FMT" or "FHOWTO_EARLY_NEAR_FMT")
+				:format(close.name, "**" .. close.label .. "**"), { close })
 		end
-		local heals = {}
+		local heals, healKs = {}, {}
 		for _, h in ipairs(extra.heal or {}) do
 			local k = now.byEn[h]
 			if k then
 				heals[#heals + 1] = k.name .. " (**" .. k.label .. "**)"
+				healKs[#healKs + 1] = k
 			end
 		end
 		if #heals > 0 then
-			parts[#parts + 1] = ns:L("FHOWTO_EARLY_HEAL_FMT"):format(table.concat(heals, ns:L("FHOWTO_EARLY_OR")))
+			Situ(ns:L("FHOWTO_EARLY_HEAL_FMT"):format(table.concat(heals, ns:L("FHOWTO_EARLY_OR"))), healKs)
 		end
 		-- 28 Nov 2026 (Rob: "ja"): the wand, only when a key of the block casts Shoot right now.
 		local wand = extra.wand and now.byEn[extra.wand]
 		if wand then
-			parts[#parts + 1] = ns:L("FHOWTO_EARLY_WAND_FMT"):format(wand.name, "**" .. wand.label .. "**")
+			Situ(ns:L("FHOWTO_EARLY_WAND_FMT"):format(wand.name, "**" .. wand.label .. "**"), { wand })
 		end
 		for _, s in ipairs(extra.situ or {}) do
 			local k = now.byEn[s[1]]
 			if k then
-				parts[#parts + 1] = ns:L(s[2]):format(k.name, "**" .. k.label .. "**")
+				Situ(ns:L(s[2]):format(k.name, "**" .. k.label .. "**"), { k })
 			end
 		end
 		local learn = LearnNow(lvl, now)
 		if learn then
 			parts[#parts + 1] = learn
+			if data then
+				data.learn = learn
+			end
 		end
 		local nxt = LiveNext(token, lvl, now)
 		if nxt then
 			parts[#parts + 1] = nxt
+			if data then
+				data.next = nxt
+			end
 		end
 	else
 		-- Nothing readable yet (a login moment, or no block table): the class's own Simple order, as before.
@@ -2973,21 +3004,21 @@ local function ClassOrderSecs(token)
 end
 
 --- The panel's lines for this character, or nil with the reason.
-local function OrderPanelLines(token, early)
+local function OrderPanelLines(token, early, data)
 	local lvl = UnitLevel and UnitLevel("player") or 1
 	local body
 	if early == nil then
 		early = IsEarly(token)
 	end
 	if early then
-		local _, b = EarlyBlock(token, { compact = true })
+		local _, b = EarlyBlock(token, { compact = true, data = data })
 		body = b
 	else
 		local secs = RoleOrderSecs(token, lvl) or ClassOrderSecs(token)
 		if not secs then
 			return nil, "no Simple order for this class"
 		end
-		local _, b = EarlyBlock(token, { compact = true, secs = secs })
+		local _, b = EarlyBlock(token, { compact = true, secs = secs, data = data })
 		body = b
 	end
 	if type(body) ~= "string" or body == "" then
@@ -3090,6 +3121,253 @@ local function BuildOrderPanel()
 	return f
 end
 
+--------------------------------------------------------------------------------
+-- 29 Nov 2026, option B (Rob, Hunter 10 screenshot: "het is te druk, eentonig" → "Volg even je advies. Dus begin daar
+-- maar mee."): the panel as an action bar instead of one block of text. Small gold headers (Keep on / Order now / When
+-- needed), each spell as its icon with the key on it (the name and the sentence in the tooltip), the order as icons with
+-- arrows, a situation as icon + its short question ("Enemy next to you?"), Learn and Next small and grey at the bottom.
+-- The data is EarlyBlock's own (opt.data), so it says exactly what the text says. Nothing readable as keys yet → the
+-- old text. Icons take the mouse only while unlocked (locked = clicks go through, as the lock promises).
+--------------------------------------------------------------------------------
+local OP_ICON, OP_PAD = 28, 10
+
+local function OpTheme()
+	local Style = ns.ForeverStyle
+	return Style and Style.T and Style.T()
+		or { gold = { 1, 0.82, 0 }, text = { 1, 1, 1 }, dim = { 0.7, 0.7, 0.7 }, fonts = {}, fallback = {} }
+end
+
+--- "Shift-R" on a 28 px icon is too wide: the action bar's own short form, "s-R".
+local function ShortKey(code)
+	local m, k = tostring(code or ""):match("^(%u+)%-(.+)$")
+	if m then
+		return m:sub(1, 1):lower() .. "-" .. k
+	end
+	return tostring(code or "")
+end
+
+--- A sentence without its ** gold marks (for tooltips).
+local function Clean(text)
+	return (tostring(text or ""):gsub("%*%*", ""))
+end
+
+--- The short question of a situation sentence ("Enemy next to you?"); the whole sentence when it has no question.
+local function ShortSitu(text)
+	return text:match("^(.-[%?？])") or text
+end
+
+local function PoolFS(f, i, role, size, color)
+	f.pfs = f.pfs or {}
+	local s = f.pfs[i]
+	if not s then
+		local Style = ns.ForeverStyle
+		if Style and Style.Text then
+			s = Style.Text(f, role, size, color)
+		else
+			s = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+		end
+		f.pfs[i] = s
+	end
+	local th = OpTheme()
+	if f._mhGameFont then
+		if s.SetFontObject and GameFontHighlightSmall then
+			s:SetFontObject(GameFontHighlightSmall)
+		end
+	elseif s._role ~= role or s._size ~= size then
+		if ns.ForeverStyle and ns.ForeverStyle.Font and th.fonts[role] then
+			ns.ForeverStyle.Font(s, th.fonts[role], size, th.fallback[role] or th.fallback.text)
+		end
+	end
+	s._role, s._size = role, size
+	s:SetTextColor(color[1], color[2], color[3])
+	s:ClearAllPoints()
+	s:SetJustifyH("LEFT")
+	s:SetWordWrap(true)
+	s:Show()
+	return s
+end
+
+local function PoolIcon(f, i)
+	f.pic = f.pic or {}
+	local b = f.pic[i]
+	if not b then
+		local Style = ns.ForeverStyle
+		b = Style.SpellButton(f, OP_ICON)
+		-- the key, as on an action button: the game's own font with an outline (always loaded, unlike MH's own fonts)
+		b.key = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+		local file = b.key:GetFont()
+		if file then
+			b.key:SetFont(file, 10, "OUTLINE")
+		end
+		b.key:SetPoint("BOTTOMRIGHT", -1, 2)
+		b.key:SetJustifyH("RIGHT")
+		f.pic[i] = b
+	end
+	b:ClearAllPoints()
+	b:Show()
+	return b
+end
+
+local function SetIcon(b, k, body, locked)
+	local Style = ns.ForeverStyle
+	b.tex:SetTexture(Style.SpellIcon(k.show or k.name))
+	b.tipSpell = type(k.show) == "number" and k.show or nil
+	b.tipTitle = k.name
+	b.tipBody = body
+	b.key:SetText(ShortKey(k.code))
+	b:EnableMouse(not locked)
+end
+
+local function HidePool(f)
+	for _, b in ipairs(f.pic or {}) do
+		b:Hide()
+	end
+	for _, s in ipairs(f.pfs or {}) do
+		s:Hide()
+	end
+end
+
+--- Draws data under the title; returns the panel height.
+local function LayoutIcons(f, data)
+	local th = OpTheme()
+	local locked = ns.IsForeverOrderPanelLocked()
+	local nI, nF = 0, 0
+	local W = OP_W - 2 * OP_PAD
+	local y = -(8 + math.max(12, f.head:GetStringHeight() or 12) + 7)
+	local function fs(role, size, color)
+		nF = nF + 1
+		return PoolFS(f, nF, role, size, color)
+	end
+	local function icon()
+		nI = nI + 1
+		return PoolIcon(f, nI)
+	end
+	local function header(text)
+		local s = fs("head2", 12, th.gold)
+		s:SetPoint("TOPLEFT", OP_PAD, y)
+		s:SetWidth(W)
+		s:SetText(text)
+		y = y - (math.max(12, s:GetStringHeight() or 12) + 3)
+	end
+	local function para(text, size, color)
+		local s = fs("text", size, color)
+		s:SetPoint("TOPLEFT", OP_PAD, y)
+		s:SetWidth(W)
+		s:SetText(text)
+		y = y - (math.max(size, s:GetStringHeight() or size) + 3)
+	end
+	local keyFmt = ns:L("FHOWTO_EARLY_NEXT_KEY_FMT")
+	if #data.keep > 0 then
+		header(ns:L("FORDER_H_KEEP"))
+		local x = OP_PAD
+		for _, k in ipairs(data.keep) do
+			if x + OP_ICON > OP_PAD + W then
+				x, y = OP_PAD, y - (OP_ICON + 4)
+			end
+			local b = icon()
+			b:SetPoint("TOPLEFT", x, y)
+			SetIcon(b, k, Clean(ns:L("FHOWTO_EARLY_KEEP_FMT"):format(keyFmt:format(k.name, k.label))), locked)
+			x = x + OP_ICON + 6
+		end
+		y = y - (OP_ICON + 7)
+	end
+	if #data.seq > 0 then
+		header((Clean(ns:L("FHOWTO_EARLY_ORDER")):gsub("%s*:%s*$", "")))
+		local arrow = f._mhGameFont and "->" or "→"
+		local x = OP_PAD
+		for i, k in ipairs(data.seq) do
+			if x + OP_ICON > OP_PAD + W then
+				x, y = OP_PAD, y - (OP_ICON + 4)
+			end
+			local b = icon()
+			b:SetPoint("TOPLEFT", x, y)
+			SetIcon(b, k, keyFmt:format(k.name, k.label), locked)
+			x = x + OP_ICON
+			if i < #data.seq then
+				local a = fs("text", 15, th.dim)
+				a:SetWidth(18)
+				a:SetJustifyH("CENTER")
+				a:SetPoint("LEFT", b, "RIGHT", 0, 0)
+				a:SetText(arrow)
+				x = x + 18
+			end
+		end
+		y = y - (OP_ICON + 4)
+		if data.auto then
+			para(Clean(data.auto), 11, th.dim)
+		end
+		y = y - 3
+	end
+	if #data.situ > 0 then
+		header(ns:L("FORDER_H_SITU"))
+		for _, s in ipairs(data.situ) do
+			local clean = Clean(s.text)
+			local x, last = OP_PAD, nil
+			for _, k in ipairs(s.ks) do
+				local b = icon()
+				b:SetPoint("TOPLEFT", x, y)
+				SetIcon(b, k, clean, locked)
+				x, last = x + OP_ICON + 4, b
+			end
+			local lab = fs("text", 13, th.text)
+			lab:SetWidth(OP_PAD + W - x - 2)
+			lab:SetPoint("LEFT", last, "RIGHT", 6, 0)
+			lab:SetText(ShortSitu(clean))
+			y = y - (math.max(OP_ICON, lab:GetStringHeight() or 0) + 4)
+		end
+		y = y - 3
+	end
+	if data.learn then
+		para(Format(data.learn), 11, th.dim)
+	end
+	if data.next then
+		para(Format(data.next), 11, th.dim)
+	end
+	for i = nI + 1, #(f.pic or {}) do
+		f.pic[i]:Hide()
+	end
+	for i = nF + 1, #(f.pfs or {}) do
+		f.pfs[i]:Hide()
+	end
+	return math.max(40, -y + 6)
+end
+
+--- Does the panel's text really draw (the first-start font fault, see below)? In icon mode: the title and the first line.
+local function PanelDrawn(f)
+	if (f.head:GetStringWidth() or 0) <= 0 then
+		return false
+	end
+	if f._mhIconMode then
+		local s = f.pfs and f.pfs[1]
+		return s ~= nil and (s:GetStringWidth() or 0) > 0
+	end
+	return (f.body:GetStringWidth() or 0) > 0
+end
+
+--- Set MH's font again on every line of the icon layout (the same cure as for title and body).
+local function RefontPool(f)
+	local Style, th = ns.ForeverStyle, OpTheme()
+	if f._mhGameFont or not (Style and Style.Font) then
+		return
+	end
+	for _, s in ipairs(f.pfs or {}) do
+		if s._role and th.fonts[s._role] then
+			Style.Font(s, th.fonts[s._role], s._size, th.fallback[s._role] or th.fallback.text)
+			local t = s:GetText() or ""
+			s:SetText("")
+			s:SetText(t)
+		end
+	end
+end
+
+--- The panel's height; in icon mode this lays the icons out again (string heights can change after a refont).
+local function PanelHeight(f)
+	if f._mhIconMode and f._mhData then
+		return LayoutIcons(f, f._mhData)
+	end
+	return math.max(40, (f.head:GetStringHeight() or 12) + (f.body:GetStringHeight() or 12) + 22)
+end
+
 local function OrderPanelUpdate()
 	if not ns.IS_FOREVER then
 		opWhy = "Forever only"
@@ -3115,7 +3393,8 @@ local function OrderPanelUpdate()
 		end
 		return
 	end
-	local body, why = OrderPanelLines(token, early)
+	local data = {}
+	local body, why = OrderPanelLines(token, early, data)
 	if not body then
 		opWhy = "on, but " .. tostring(why)
 		if op then
@@ -3144,13 +3423,22 @@ local function OrderPanelUpdate()
 		f.head:SetText(head)
 		f.body:SetText(text)
 	end
+	-- 29 Nov 2026, option B: icons when the content is readable as keys; the text body only as the fallback.
+	local iconMode = data.seq ~= nil and (#data.seq + #data.keep + #data.situ) > 0
+	f._mhIconMode, f._mhData = iconMode, iconMode and data or nil
+	f.body:SetShown(not iconMode)
+	if iconMode then
+		f._mhIconH = LayoutIcons(f, data)
+	else
+		HidePool(f)
+	end
 	f:Show()
 	-- 28 Nov 2026 (5.12.0 bug, Rob: "Toen ik net inlogde op mijn karakter, kreeg ik dit scherm. Ik moet eerst reload doen
 	-- voor ik het weer zie." — title and lock, an EMPTY body): the first time after a full restart, a string in MH's own
 	-- font can draw nothing until its font and text are set again (ForeverStyle.lua, fontOf / RefreshFonts, 17 Nov). Since
 	-- 974fcd3 the panel only set its text when it changed, so it never got that second set. Now: measure that the body
 	-- really draws; if not, set font and text again and look again every second; after 5 tries use the game's own font.
-	local drawn = (f.body:GetStringWidth() or 0) > 0 and (f.head:GetStringWidth() or 0) > 0
+	local drawn = PanelDrawn(f)
 	if not drawn then
 		f._mhTries = (f._mhTries or 0) + 1
 		local Style = ns.ForeverStyle
@@ -3172,7 +3460,11 @@ local function OrderPanelUpdate()
 		f.head:SetText(head)
 		f.body:SetText("")
 		f.body:SetText(f._mhGameFont and text:gsub("→", "->") or text)
-		drawn = (f.body:GetStringWidth() or 0) > 0
+		RefontPool(f)
+		if f._mhIconMode then
+			PanelHeight(f) -- lays the icons out again (game font: PoolFS switches every line over)
+		end
+		drawn = PanelDrawn(f)
 		if not drawn and f._mhTries < 15 and C_Timer and C_Timer.After then
 			C_Timer.After(1, ns.ForeverOrderPanelRefresh)
 		end
@@ -3198,12 +3490,14 @@ local function OrderPanelUpdate()
 				f.head:SetText(h)
 				f.body:SetText("")
 				f.body:SetText(b)
-				f:SetHeight(math.max(40, (f.head:GetStringHeight() or 12) + (f.body:GetStringHeight() or 12) + 22))
+				RefontPool(f)
+				f:SetHeight(PanelHeight(f))
 				f._mhRefonts = (f._mhRefonts or 0) + 1
 			end)
 		end
 	end
-	f:SetHeight(math.max(40, (f.head:GetStringHeight() or 12) + (f.body:GetStringHeight() or 12) + 22))
+	f:SetHeight(f._mhIconMode and (f._mhIconH or 40)
+		or math.max(40, (f.head:GetStringHeight() or 12) + (f.body:GetStringHeight() or 12) + 22))
 	if drawn then
 		f._mhTries = 0
 		opWhy = ("shown (%s, %s%s)"):format(OrderPanelMode() == nil and "automatic" or "your choice",
@@ -3215,6 +3509,9 @@ local function OrderPanelUpdate()
 	end
 	opWhy = opWhy .. ("; font and text set again %d of %d times since login%s; body %d characters"):format(
 		f._mhRefonts or 0, #REFONT_AT, f._mhGameFont and ", now the game font" or "", #(f.body:GetText() or ""))
+	-- 29 Nov 2026: say which look it has (silence rule: icons vs the text fallback must be tellable apart).
+	opWhy = opWhy .. (f._mhIconMode and ("; icons: %d keep, %d order, %d situations"):format(#data.keep, #data.seq,
+		#data.situ) or "; text (no keys readable as icons)")
 end
 
 function ns.SetForeverOrderPanel(on)

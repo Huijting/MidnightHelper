@@ -28,6 +28,17 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 29 nov 2026 — Forever: "What to press" met icoontjes
+- Tag + commit:   geen tag (commit: zie git log, "What to press icons")
+- Status:         alleen op main
+- Mag op de site: nee (nog niet getest, niet uit)
+- Speler ziet:    Het schermpje "What to press" lijkt nu op een actiebalk: kopjes (Keep on / Order now / When needed),
+                  elke spell als icoontje met de toets erop, de volgorde met pijltjes, per situatie een icoon met een
+                  korte vraag ("Enemy next to you?"); de uitleg in de tooltip. Next klein en grijs onderaan.
+- Knoplabels:     FORDER_H_KEEP, FORDER_H_SITU
+- Commando's:     /mh order (bestond al)
+- Spel:           Forever
+
 ## 29 nov 2026 — Forever: knop "Back" in het overzicht
 - Tag + commit:   geen tag (commit: zie git log, "Back button")
 - Status:         alleen op main

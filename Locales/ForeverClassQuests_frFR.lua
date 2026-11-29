@@ -335,6 +335,8 @@ for k, v in pairs({
 	FORDER_LOCK_TIP_OFF = "Clique pour verrouiller la fenêtre : elle reste où elle est, et les clics passent à travers.",
 	FORDER_LOCK_TIP_ON = "Verrouillée. Clique pour la déverrouiller et pouvoir de nouveau la déplacer.",
 	FORDER_AUTO = "Fenêtre d'ordre de nouveau automatique : active tant que tu es sous le niveau 10 (ou sous le niveau où ton rôle commence).",
+	FORDER_H_KEEP = "À garder actif",
+	FORDER_H_SITU = "Si besoin",
 	CMDLIST_ORDER = "La petite fenêtre d'ordre : quelle touche, dans quel ordre (activée ou non).",
 	FHOWTO_EARLY_LEARN_HEAD = "À apprendre maintenant chez ton maître :",
 	FHOWTO_EARLY_MONEY_FMT = "Pour cela, il te manque encore %s : tue quelques ennemis et fouille-les (et vends les objets gris à un marchand).",

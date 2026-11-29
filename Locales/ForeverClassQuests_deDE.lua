@@ -319,6 +319,8 @@ for k, v in pairs({
 	FORDER_LOCK_TIP_OFF = "Klicken, um das Fenster festzusetzen: es bleibt, wo es ist, und Klicks gehen hindurch.",
 	FORDER_LOCK_TIP_ON = "Festgesetzt. Klicken, um es zu lösen, dann kannst du es wieder ziehen.",
 	FORDER_AUTO = "Reihenfolge-Fenster wieder automatisch: an, solange du unter Stufe 10 bist (oder unter der Stufe, auf der deine Rolle beginnt).",
+	FORDER_H_KEEP = "Angeschaltet lassen",
+	FORDER_H_SITU = "Wenn nötig",
 	CMDLIST_ORDER = "Das kleine Reihenfolge-Fenster: welche Taste, in welcher Reihenfolge (an oder aus).",
 	FHOWTO_EARLY_LEARN_HEAD = "Jetzt bei deinem Lehrer lernen:",
 	FHOWTO_EARLY_MONEY_FMT = "Dafür brauchst du noch %s: besiege ein paar Gegner und plündere sie (und verkaufe graue Gegenstände bei einem Händler).",
