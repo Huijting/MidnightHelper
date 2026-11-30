@@ -5736,14 +5736,16 @@ ns._mhLocales.enUS = {
 	FWARN_BAGS_ON = "you get a message when your bags are almost full.",
 	FWARN_BAGS_OFF = "no more message when your bags are almost full. /mh bags on brings it back.",
 	FWARN_BAGS_AT_FMT = "you now get a message at %d free bag slots.",
-	FWARN_REST_MANA_FMT = "Only %d%% mana. Drink first",
-	FWARN_REST_HEALTH_FMT = "Only %d%% health. Eat first",
-	FWARN_REST_BOTH_FMT = "Only %d%% mana and %d%% health. Rest first",
+	-- 30 Nov 2026 (Rob via Sparring: "Ja, jouw advies."): it shows when you target an enemy, so "Only 20% mana" read as the
+	-- ENEMY's mana (fr/es/pt/ru worst). Now it says "your" everywhere.
+	FWARN_REST_MANA_FMT = "Your mana is only %d%%. Drink first",
+	FWARN_REST_HEALTH_FMT = "Your health is only %d%%. Eat first",
+	FWARN_REST_BOTH_FMT = "Your mana is %d%% and your health %d%%. Rest first",
 	-- Without a number: Forever hides your mana and health from addons, so the game itself shows or hides these.
-	FWARN_REST_LOW_MANA = "Low mana: drink first",
-	FWARN_REST_LOW_HEALTH = "Low health: eat first",
+	FWARN_REST_LOW_MANA = "Your mana is low: drink first",
+	FWARN_REST_LOW_HEALTH = "Your health is low: eat first",
 	FWARN_REST_OFF_HINT = "(/mh rest off turns this off)",
-	FWARN_REST_ON = "you get a message when you target an enemy with low mana or health.",
+	FWARN_REST_ON = "you get a message when you target an enemy while your own mana or health is low.",
 	FWARN_REST_OFF = "no more message about low mana or health. /mh rest on brings it back.",
 	FWARN_REST_MANA_AT_FMT = "you now get a message under %d%% mana.",
 	FWARN_REST_HEALTH_AT_FMT = "you now get a message under %d%% health.",

@@ -1,5 +1,14 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): Forever "Rest first"-melding zegt nu "jouw" mana/leven (`/reload`; geen tag)
+
+Rob via Sparring: *"Ja, jouw advies."* De melding komt als je een VIJAND aanklikt; "20% mana. Drink first" las (vooral
+fr/es/pt/ru) als de mana van de vijand. FWARN_REST_MANA/HEALTH/BOTH_FMT, LOW_MANA/LOW_HEALTH en ON nu met "your" in enUS,
+nlNL, de/fr/es/pt (Translations2026.lua) en ruRU (mh-writer, niet nagekeken). itIT heeft deze keys niet (GEMETEN: alleen
+in enUS/nlNL/ruRU/Translations2026) → toont het nieuwe Engels. check_drift: alleen de 2 al bekende (GEARLADDER_FOOT,
+MBUFF_EUI_OVERLAP_HINT); deze keys hebben geen vastgelegde herkomst ("ONBEKEND").
+Draaiboek 12.1.7: datum GEMETEN bij Blizzard (1 dec; EU 2 dec AFGELEID), commit 8bc067c.
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): Bear-beginnersregel + "mana komt terug" (GEMETEN door Rob; `/reload`, geen tag)
 
 Rob, in Bear Form buiten gevecht, `/run print(UnitPower("player",0))` 2× met ~10 s: *"de eerste keer 511 en bij de tweede
