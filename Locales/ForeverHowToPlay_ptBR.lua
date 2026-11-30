@@ -427,10 +427,10 @@ Antes da luta, como conjurador: Marca do Indomado (**Shift-X**) e Espinhos (**Sh
 3. Rugido Desmoralizante (**Shift-2**) uma vez.
 4. Mordida Primeva (**3**, a partir do 40, um talento) sempre que estiver pronta.
 5. Lacerar (**2**, a partir do 25, um talento) até ter 5 acúmulos. O conselho de talentos do MH segue o felino: se você tanqueia, escolha Lacerar e Mordida Primeva você mesmo.
-6. Raiva sobrando: Malho (**1**) em um inimigo, Revés (**4**, a partir do 16) em dois ou mais.
+6. Raiva sobrando: Malho (**1**) em um inimigo, Patada (**4**, a partir do 16; do grau 2 em diante o jogo a chama de Revés) em dois ou mais.
 7. Rosnar (**F**) quando um inimigo bate em outra pessoa.
 **A cada 10 níveis:**
-- 10: Forma de Urso (**Ctrl-1**), Malho (**1**) e Rosnar (**F**) com a missão; Rugido Desmoralizante (**Shift-2**) com o treinador da sua classe. Depois Enfurecer (**Q**) no 12, Trombar (**V**) no 14, Revés (**4**) no 16, Fogo Feérico (**5**) no 18. Malho ganha um grau mais forte a cada 8 níveis (18, 26, 34, 42, 50, 58).
+- 10: Forma de Urso (**Ctrl-1**), Malho (**1**) e Rosnar (**F**) com a missão; Rugido Desmoralizante (**Shift-2**) com o treinador da sua classe. Depois Enfurecer (**Q**) no 12, Trombar (**V**) no 14, Patada (**4**; mais tarde Revés) no 16, Fogo Feérico (**5**) no 18. Malho ganha um grau mais forte a cada 8 níveis (18, 26, 34, 42, 50, 58).
 - 20: Investida Feral (**E**, um talento): você avança no inimigo, e ele não pode se mover nem lançar feitiços por 4 segundos. Recarga de 15 segundos. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis.
 - 30: Líder do Bando (um talento). Antes disso: Lacerar (**2**, um talento) no 25, Rugido Desafiador (**Shift-F**) no 28.
 - 40: Forma de Urso Hediondo substitui a Forma de Urso no **Ctrl-1**. Mordida Primeva (**3**, um talento). Antes disso: Regeneração Frenética (**X**) no 36: transforma Raiva em vida.

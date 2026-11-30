@@ -17,7 +17,8 @@ Beast and Strider Kick now have their own key.* (Volley NIET: die blijft op blok
 Volley per abuis.)
 Vertaling (mh-writer, 7 + 5 packs). Nagemeten (DB2 SpellName per locale): pet-Swipe (skill lines 210/261) heet in ptBR
 "Patada" (writer had "Revés", de Druid-naam van de hogere rangen) → gerepareerd; de/fr/es/ru één naam voor alle Swipes.
-Open klein: ptBR Druid Swipe rang 1 (779, level 16) heet "Patada", rang 2+ "Revés"; de Bear-tekst zegt "Revés (from 16)".
+ptBR Druid Swipe rang 1 (779, level 16) heet "Patada", rang 2+ "Revés" (GEMETEN): de Bear-tekst zegt nu "Patada (… do grau 2
+em diante o jogo a chama de Revés)" (Sparring: "meteen gelijktrekken").
 GEMETEN na de bouw: `hunterB_out.txt` 0 fouten (SV 30: Keep on Aspect of the Beast, rij met Raptor Strike/Strider
 Kick; BM/MM 20: Multi-Shot alleen in de 2+-rij); class_check Hunter 0 FOUT na IGNORE.
 
