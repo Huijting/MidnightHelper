@@ -210,22 +210,22 @@ The Warrior has **Rage** instead of mana. You get Rage when you hit and when you
 A **stance** is a way of fighting that you switch on with a key. You are always in one stance. Some spells only work in one or two stances. MH's keys switch by themselves: in another stance, the same key casts another spell. If a key has nothing for your stance, it does nothing (no error).
 - **Battle Stance** (1): your stance for normal fighting.
 - **Defensive Stance** (10, from a quest): the stance for tanking. Only here you have Taunt.
-- **Berserker Stance** (30, from the quest "The Affray"). Here E becomes Pummel and R becomes Intercept.
+- **Berserker Stance** (30, from the quest "The Affray"). Here R becomes Intercept, and from 38 E becomes Pummel.
 - **Tactical Mastery** (14, passive, you do nothing): you keep up to 10 Rage when you change stance.
 - No key changes your stance by itself. You pick the stance; the keys follow.]] },
 		{ "Levels 1-10: your buttons", [[
-- **1** = Heroic Strike (level 1): your main hit, in every stance.
+- **1** = Heroic Strike (level 1): for Rage you have left over, in every stance. It costs 15 Rage and replaces your next normal swing, and that swing then gives no Rage. A fight starts with 0 Rage: your normal swings give it.
 - **Ctrl-1** = Battle Stance (1): turn it on and leave it on.
-- **Shift-X** = Battle Shout (1): a buff. A **buff** is a good effect on you or a friend. Put it on before a fight.
+- **Shift-X** = Battle Shout (1): a buff. A **buff** is a good effect on you or a friend. Put it on before a fight if you still have Rage; if not, early in the fight.
 - **R** = Charge (4): run to an enemy to start a fight. It works in Battle Stance only, and not once you are already fighting.
 - **Shift-Z** = Rend (4): a **bleed**: damage over a few seconds. Battle and Defensive Stance.
 - **Shift-1** = Thunder Clap (6): hits several enemies at once. Battle and Defensive Stance. Cooldown 6 seconds.
 - **V** = Hamstring (8): slows the enemy a lot for 15 seconds. Battle and Berserker Stance.
-- **F1** = Bloodrage (10): gives you Rage right away and a bit more over a few seconds. It costs a little health. Cooldown 1 minute.
+- **F1** = Bloodrage (10): gives you Rage right away and a bit more over a few seconds. It costs about a fifth of your health. Cooldown 1 minute.
 - **Level 10, Defensive Stance** (from a quest): **Ctrl-2** turns it on. The same quest gives **5** = Sunder Armor and, in Defensive Stance, **F** = Taunt. **Taunt** = make the enemy attack you. Cooldown 8 seconds.
 - Shoot Bow, Shoot Gun, Shoot Crossbow and Throw go on your own Alt keys (block D). You get the one that fits your ranged weapon. Use it to **pull**: hit one enemy from far away, so it comes to you.]] },
 		{ "Simple order", [[
-Battle Stance on (Ctrl-1), Battle Shout (Shift-X). Charge (R) in. Rend (Shift-Z), then Heroic Strike (1) again and again. Several enemies? Thunder Clap (Shift-1).]] },
+Battle Stance on (Ctrl-1), Battle Shout (Shift-X). Charge (R) in. Rend (Shift-Z). Rage left over? Heroic Strike (1). Several enemies? Thunder Clap (Shift-1).]] },
 		{ "What comes later", [[
 - 12: Overpower on 2 (Battle Stance; after the enemy dodges), Shield Bash on E: your **interrupt** (it stops an enemy's spell).
 - 14: Revenge on 2 (Defensive Stance), Demoralizing Shout on Shift-2. 16: Mocking Blow on F (Battle Stance), Shield Block on Z (Defensive Stance). 18: Disarm on V (Defensive Stance).
@@ -509,14 +509,15 @@ Before the fight: Mark of the Wild (**Shift-X**; Gift of the Wild in a group) an
 		{ band = 3, title = "Protection: tank", form = "defensive", body = [[
 From level 10 (Defensive Stance, from a quest; the same quest gives Taunt and Sunder Armor). A **tank** is the one the enemies hit, so the rest of the group stays safe. You carry a one-handed weapon and a shield. **Threat** = how much an enemy wants to attack you; as a tank you need it on every enemy. The guides disagree on which tree levels fastest alone: some call Protection the fastest, others say it is slower alone. It gets going around level 16, once you have Shield Block next to Revenge.
 **Simple order:**
-1. Defensive Stance (**Ctrl-2**), Battle Shout (**Shift-X**). Bloodrage (**F1**) for Rage to start with.
-2. Pull. **Pull** = hit one enemy from a distance so it comes to you. Charge (**R**) only works in Battle Stance (**Ctrl-1**); go back to Defensive Stance (**Ctrl-2**) after it. With Vanguard (from 25) Charge works in Defensive Stance too. Or pull with your ranged weapon (block D).
-3. Several enemies: Demoralizing Shout (**Shift-2**, from 14) once, Thunder Clap (**Shift-1**) whenever it is ready.
-4. Shield Block (**Z**, from 16), and Revenge (**2**, from 14) as soon as it lights up.
-5. Shield Slam (**3**, from 40) whenever it is ready.
-6. Sunder Armor (**5**) on your main target; up to 5 stacks on a boss.
-7. Taunt (**F**) when an enemy attacks someone else.
-8. Rage left over: Heroic Strike (**1**) on one enemy, Cleave (**Shift-4**, from 20) on two or more.
+1. Defensive Stance (**Ctrl-2**), Battle Shout (**Shift-X**) if you have the Rage. Bloodrage (**F1**) for Rage to start with.
+2. Pull. **Pull** = hit one enemy from a distance so it comes to you. Charge (**R**) only works in Battle Stance (**Ctrl-1**); go back to Defensive Stance (**Ctrl-2**) after it. Before 14 (Tactical Mastery) that switch throws away your Rage, so pull with your ranged weapon (block D) then. With Vanguard (a talent, from 25) Charge works in Defensive Stance too.
+3. Demoralizing Shout (**Shift-2**, from 14) early in a fight, also on one enemy that hits hard. Several enemies: Thunder Clap (**Shift-1**) whenever it is ready.
+4. Rend (**Shift-Z**) if the enemy will live a while.
+5. Shield Block (**Z**, from 16), and Revenge (**2**, from 14) as soon as it lights up.
+6. Shield Slam (**3**, from 40) whenever it is ready.
+7. Sunder Armor (**5**) on your main target; up to 5 stacks on a boss.
+8. Taunt (**F**) when an enemy attacks someone else.
+9. Rage left over: Heroic Strike (**1**) on one enemy, Cleave (**Shift-4**, from 20) on two or more.
 **Per 10 levels:**
 - 10: Defensive Stance (**Ctrl-2**), Taunt (**F**), Sunder Armor (**5**), Bloodrage (**F1**). Then Shield Bash (**E**) at 12, Revenge (**2**) and Demoralizing Shout (**Shift-2**) at 14, Shield Block (**Z**) at 16, Disarm (**V**) at 18.
 - 20: Last Stand (**X**, a talent): 30% more max health for 20 seconds. Victory Rush (**F2**), Cleave (**Shift-4**). Then Intimidating Shout (**Shift-Q**) at 22, Vanguard (a talent, passive) at 25, Challenging Shout (**Shift-F**) at 26, Shield Wall (**C**) at 28. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
@@ -531,14 +532,16 @@ From level 10 (Defensive Stance, from a quest; the same quest gives Taunt and Su
 		{ band = 1, title = "Arms: damage with one big weapon", form = "battle", body = [[
 From level 1. You carry one big two-handed weapon and almost always stand in Battle Stance. The big steps are Sweeping Strikes at 30 and Mortal Strike at 40. A new weapon is your biggest gain. You have no heal of your own except Victory Rush (from 20), so food and bandages stay handy. The guides disagree on which tree levels fastest; all three work.
 **Simple order:**
-1. Battle Stance (**Ctrl-1**), Battle Shout (**Shift-X**).
-2. Charge (**R**) to start.
+1. Battle Stance (**Ctrl-1**), Battle Shout (**Shift-X**) if you have the Rage.
+2. Charge (**R**) to start. Bloodrage (**F1**, from 10) when you are low on Rage.
 3. Rend (**Shift-Z**), if the enemy will live a while.
 4. Overpower (**2**, from 12) as soon as it lights up.
 5. Mortal Strike (**3**, from 40) whenever it is ready; keep 30 Rage for it.
-6. Victory Rush (**F2**, from 20) after a kill, when you miss health.
-7. Two enemies: Sweeping Strikes (**Q**, from 30), then Cleave (**Shift-4**, from 20). Before 30: Thunder Clap (**Shift-1**).
-8. Rage left over: Heroic Strike (**1**).
+6. Slam (**Shift-C**, from 20) right after a normal swing.
+7. Enemy below 20% health: Execute (**4**, from 24), when you do not need the Rage for the next enemy.
+8. Victory Rush (**F2**, from 20) after a kill, when you miss health.
+9. Two enemies: Sweeping Strikes (**Q**, from 30), then Cleave (**Shift-4**, from 20). Before 30: Thunder Clap (**Shift-1**).
+10. Rage left over: Heroic Strike (**1**).
 **Per 10 levels:**
 - 10: Heroic Strike (**1**), Charge (**R**), Rend (**Shift-Z**), Thunder Clap (**Shift-1**), Hamstring (**V**), Battle Shout (**Shift-X**), Bloodrage (**F1**). Then Overpower (**2**) at 12, Demoralizing Shout (**Shift-2**) at 14.
 - 20: Victory Rush (**F2**), Cleave (**Shift-4**), Slam (**Shift-C**), Retaliation (**C**). Then Execute (**4**) at 24, Spearing Strike (**F3**, a talent) at 25: an extra hard hit on Giants and Dragonkin. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
@@ -548,19 +551,21 @@ From level 1. You carry one big two-handed weapon and almost always stand in Bat
 - 60: stronger ranks again; nothing new for this role.
 **Beginner mistakes:**
 - Pressing Heroic Strike (**1**) all the time. That swing gives no Rage, so nothing is left for Mortal Strike or Overpower.
-- Slam (**Shift-C**) before the Improved Slam talent: a 1.5-second cast that delays your normal swing. Most guides skip it until then.
+- Slam (**Shift-C**) at a random moment before the Improved Slam talent (35): a 1.5-second cast that delays your normal swing. The guides disagree; Icy Veins uses it right after a normal swing.
 - Looking for an interrupt on **E** with a two-handed weapon. Shield Bash needs a shield; your interrupt is Pummel (38, Berserker Stance).]] },
-		{ band = 2, title = "Fury: damage with two weapons", form = "berserker", body = [[
+		-- playAs (30 Nov 2026, Warrior check F1): until you know playAsUntil, the panel shows the order of that band
+		{ band = 2, title = "Fury: damage with two weapons", form = "berserker", playAs = 1, playAsUntil = "Whirlwind", body = [[
 A weapon in each hand, from level 20 (Dual Wield at the trainer). Until then, use your best weapon (a two-handed one is fine) and play as Arms. Fury gets really strong with Whirlwind (36) and Bloodthirst (40). You need two good weapons. Whirlwind, Pummel, Intercept and Berserker Rage only work in Berserker Stance, so you change stance often.
 **Simple order (from 36; before that, play as Arms):**
-1. Battle Shout (**Shift-X**). Bloodrage (**F1**) for Rage.
-2. Charge (**R**) in Battle Stance (**Ctrl-1**).
+1. Battle Shout (**Shift-X**) if you have the Rage.
+2. Charge (**R**) in Battle Stance (**Ctrl-1**), then Bloodrage (**F1**) for Rage.
 3. Death Wish (**Shift-3**, from 30) on a strong enemy.
-4. Berserker Stance (**Ctrl-3**): Whirlwind (**2**, from 36) whenever it is ready.
+4. Berserker Stance (**Ctrl-3**, from 30): Whirlwind (**2**, from 36) whenever it is ready.
 5. Bloodthirst (**3**, from 40) whenever it is ready. The guides differ on which of these two comes first.
-6. Victory Rush (**F2**) after a kill, when you miss health.
-7. Rage left over: Heroic Strike (**1**); on two enemies Cleave (**Shift-4**).
-8. Low on Rage: Reckless Swings (**Shift-F1**, from 25; it costs health).
+6. Enemy below 20% health: Execute (**4**, from 24).
+7. Victory Rush (**F2**, from 20) after a kill, when you miss health.
+8. Rage left over: Heroic Strike (**1**); on two enemies Cleave (**Shift-4**, from 20).
+9. Low on Rage and health to spare: Reckless Swings (**Shift-F1**, from 25; it costs health).
 **Per 10 levels:**
 - 10: nothing new for this role: you play as Arms, with one weapon.
 - 20: Dual Wield at the trainer: now a weapon can go in your other hand. Piercing Howl (**Shift-R**, a talent): slows all enemies near you. Victory Rush (**F2**), Cleave (**Shift-4**). Then Execute (**4**) at 24, Reckless Swings (**Shift-F1**, a talent) at 25. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
@@ -2053,7 +2058,9 @@ end
 	and the pet (both level 10), so they count as 10. No direction chosen: the lowest start level of the class's roles
 	(so a Warrior or a Druid without a direction gets no block: Arms and Balance start at 1).
 ]]
-local ROLE_FROM_OVERRIDE = { HUNTER = { [2] = 10, [3] = 10 } }
+-- 30 Nov 2026 (Warrior check F1): Fury (3rd Warrior role) counts from 10 like every class block; until Whirlwind it
+-- shows the Arms order (playAs in ROLES), so 10-19 no longer keep the bare class order (no Overpower, no Bloodrage).
+local ROLE_FROM_OVERRIDE = { HUNTER = { [2] = 10, [3] = 10 }, WARRIOR = { [3] = 10 } }
 
 -- 28 Nov 2026: spells of a class's Simple order that are no step of the row in the living block (English names).
 -- auto = starts by itself when you press one of `by` (Hunter: GEMETEN by Rob in the game, 28 Nov); close = only for an
@@ -2107,7 +2114,9 @@ local AOE_ORDER = {
 		{ form = "defensive", min = 2, need = { "Thunder Clap", "Cleave" }, drop1 = { "Cleave" },
 			order = { "Demoralizing Shout", "Thunder Clap", "Revenge", "Shield Slam", "Cleave" } },
 		-- 2 for Sweeping Strikes / Cleave (Icy Veins); Whirlwind 3+ in a group only, so not in this row
-		{ form = "battle", min = 2, need = { "Thunder Clap", "Cleave", "Sweeping Strikes" }, drop1 = { "Cleave" },
+		-- 30 Nov 2026 (Warrior check N2): Sweeping Strikes (30 Rage) leaves the 1-enemy row too
+		{ form = "battle", min = 2, need = { "Thunder Clap", "Cleave", "Sweeping Strikes" },
+			drop1 = { "Cleave", "Sweeping Strikes" },
 			order = { "Demoralizing Shout", "Sweeping Strikes", "Thunder Clap", "Rend", "Mortal Strike", "Cleave" } },
 		-- 2 for Cleave; Whirlwind always from 36 (Icy Veins)
 		{ form = "berserker", min = 2, need = { "Cleave", "Whirlwind" }, drop1 = { "Cleave" },
@@ -2197,8 +2206,20 @@ local ORDER_EXTRA = {
 	-- Warrior's Thunder Clap ("Several enemies?") and the Shaman's Earth Shock ("for when the enemy casts") the same way.
 	SHAMAN = { heal = { "Healing Wave" }, situ = { { "Earth Shock", "FHOWTO_EARLY_INTERRUPT_FMT" },
 		{ "Mana Tide Totem", "FHOWTO_EARLY_MANA_FMT" } } },
-	WARRIOR = { situ = { { "Thunder Clap", "FHOWTO_EARLY_AOE_FMT" }, { "Taunt", "FHOWTO_EARLY_TAUNT_FMT" },
-		{ "Victory Rush", "FHOWTO_EARLY_AFTERKILL_FMT" } } },
+	-- 30 Nov 2026 (Warrior check A+B, Rob via Sparring: "Ik volg uiteraard weer jouw advies"): noform = not for a role in
+	-- that stance. Thunder Clap not in Berserker Stance (F6, DB2 6343 Battle+Defensive); Taunt only for the tank (N1: on F
+	-- in Battle Stance it does nothing); Execute a line, not a step (F4, Icy Veins Arms: "not into a weak mob"), not in
+	-- Defensive Stance (key 4 is Sunder there); Shield Bash / Pummel the interrupt (T5, DB2 72 Battle+Defensive, 6552
+	-- Berserker only); Death Wish and Reckless Swings situations, not steps (F1, N3); Spearing Strike a line (T4).
+	WARRIOR = { situ = { { "Thunder Clap", "FHOWTO_EARLY_AOE_FMT", noform = "berserker" },
+		{ "Taunt", "FHOWTO_EARLY_TAUNT_FMT", form = "defensive" },
+		{ "Victory Rush", "FHOWTO_EARLY_AFTERKILL_FMT" },
+		{ "Execute", "FHOWTO_EARLY_EXECUTE_FMT", noform = "defensive" },
+		{ "Shield Bash", "FHOWTO_EARLY_INTERRUPT_FMT", form = "defensive" },
+		{ "Pummel", "FHOWTO_EARLY_INTERRUPT_FMT", form = "berserker" },
+		{ "Death Wish", "FHOWTO_EARLY_STRONG_FMT" },
+		{ "Reckless Swings", "FHOWTO_EARLY_RAGEHEALTH_FMT" },
+		{ "Spearing Strike", "FHOWTO_EARLY_GIANT_FMT", form = "battle" } } },
 	-- The Warlock's Shoot is not on the block (its own Beginner mistakes say so), so its wand line never shows: no guess.
 	WARLOCK = { heal = { "Drain Life" }, wand = "Shoot", situ = { { "Life Tap", "FHOWTO_EARLY_LIFETAP_FMT" },
 		{ "Health Funnel", "FHOWTO_EARLY_DEMONHEAL_FMT" } } },
@@ -2664,7 +2685,7 @@ local function EarlyBlock(token, opt)
 		local healer = opt and opt.healer
 		local roleBand = opt and opt.band
 		local function SituActive(s)
-			return (not s.form or s.form == form) and (not s.caster or not form)
+			return (not s.form or s.form == form) and (not s.noform or s.noform ~= form) and (not s.caster or not form)
 				and (not s.band or (s.band == roleBand and not form)) and (not s.healer or healer)
 		end
 		-- s.needs = a spell id (a talent: Eclipse) the line only makes sense with; the row skip above does not wait for it
@@ -2698,6 +2719,23 @@ local function EarlyBlock(token, opt)
 			-- cat, a step of the bear's pull); the same for a line of one direction, a caster or a healer
 			if SituActive(s) then
 				skip[s[1]] = true
+			end
+		end
+		-- 30 Nov 2026 (Warrior check F5/N4, Rob: "Ik volg uiteraard weer jouw advies"): Charge works in Battle Stance only
+		-- (DB2 SpellShapeshift 100 = 65536); the Vanguard talent (1310317) makes it work in Defensive Stance too. A role
+		-- in Defensive Stance without Vanguard, or in Berserker Stance (R is Intercept there), gets a pull line instead.
+		local pullCharge = token == "WARRIOR" and ((form == "defensive" and not KnownAny({ 1310317 }))
+			or form == "berserker")
+		if pullCharge then
+			skip["Charge"] = true
+		end
+		-- F2: a stance in the text that is not your role's own (a side remark: "Charge only works in Battle Stance") gets
+		-- no place in the row and none in Keep on: you are always in exactly one stance. No role: Battle Stance.
+		local STANCE_OF = { ["Battle Stance"] = "battle", ["Defensive Stance"] = "defensive",
+			["Berserker Stance"] = "berserker" }
+		for st, f in pairs(STANCE_OF) do
+			if token == "WARRIOR" and f ~= (form or "battle") then
+				skip[st] = true
 			end
 		end
 		local seq, keep = {}, {}
@@ -2885,6 +2923,32 @@ local function EarlyBlock(token, opt)
 		-- explanation, not a situation, so on the panel it goes into the tooltip of that icon in the order row(s)
 		-- (data.tips, by English name), not into "When needed". The text (How you play) keeps the sentence.
 		-- Klus 7: a next-swing attack only in the AoE row (Cleave) gets it too.
+		-- 30 Nov 2026 (Warrior check F3 + class checker C1): Heroic Strike costs 15 Rage (DB2 SpellPower 78) and a fight
+		-- starts with 0; every guide says "only with Rage left over" (Icy Veins, foreverwow, Wowhead). One line when it is
+		-- in the row.
+		for _, k in ipairs(seqK) do
+			if k.en == "Heroic Strike" then
+				Situ(ns:L("FHOWTO_EARLY_HS_RAGE_FMT"):format(k.name, "**" .. k.label .. "**"), { k })
+				break
+			end
+		end
+		-- F5/N4: the pull line (see pullCharge above). Before Tactical Mastery (1310185, trainer 14) the stance switch
+		-- back throws your Rage away (Icy Veins Prot), so a tank pulls with the ranged weapon then.
+		if pullCharge then
+			local ch = now.byEn["Charge"] or (now.alt and now.alt["Charge"])
+			local bs = now.byEn["Battle Stance"] or (now.alt and now.alt["Battle Stance"])
+			local own = form == "defensive" and "Defensive Stance" or "Berserker Stance"
+			local ost = now.byEn[own] or (now.alt and now.alt[own])
+			if ch and bs and ost then
+				local text = ns:L("FHOWTO_EARLY_PULL_STANCE_FMT"):format(ch.name, "**" .. ch.label .. "**", bs.name,
+					"**" .. bs.label .. "**", ost.name, "**" .. ost.label .. "**")
+				if form == "defensive" and not KnownAny({ 1310185 }) then
+					local tm = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(1310185)) or "Tactical Mastery"
+					text = text .. " " .. ns:L("FHOWTO_EARLY_PULL_RAGE_FMT"):format(tm)
+				end
+				Situ(text, { ch, bs, ost })
+			end
+		end
 		local swingDone = {}
 		for _, list in ipairs({ seqK, aoeRow and aoeRow.ks or {} }) do
 			for _, k in ipairs(list) do
@@ -3532,6 +3596,11 @@ local function RoleOrderSecs(token, lvl)
 			end
 		end
 	end
+	-- 30 Nov 2026 (Warrior check T14, Rob via Sparring: "Ik volg uiteraard weer jouw advies"): a Warrior without a
+	-- direction gets the Arms order (band 1), not the bare class order (Charge, Rend, Heroic Strike and nothing else).
+	if list and not band and token == "WARRIOR" then
+		band = 1
+	end
 	if not (band and list) then
 		return nil
 	end
@@ -3548,6 +3617,19 @@ local function RoleOrderSecs(token, lvl)
 		end
 	end
 	pick = pick or low
+	-- 30 Nov 2026 (Warrior check F1): Fury before Whirlwind (36) plays as Arms (its own text says so; Icy Veins Fury:
+	-- "Before Level 36, fight in Battle Stance"). Death Wish and Reckless Swings keep their own lines (ORDER_EXTRA).
+	if pick and pick.playAs and pick.playAsUntil then
+		local okK, kn = pcall(ns.ForeverKnownSpell or function() return nil end, pick.playAsUntil)
+		if not (okK and kn) then
+			for _, r in ipairs(list) do
+				if r.band == pick.playAs then
+					pick, band = r, r.band
+					break
+				end
+			end
+		end
+	end
 	-- 30 Nov 2026 (Rob: "Ik wil als kat gaan levelen, maar als ik een dungeon ga, wil ik als beer gaan tanken" → "Ja"): a
 	-- direction with two forms shows the role of the form you are IN now (Bear Form → Bear, Cat Form → Cat), when you have
 	-- reached that role's level; as a caster it stays as above. Bonus bar 3 = Bear, 1/2 = Cat (ForeverBlock_Druid.lua).

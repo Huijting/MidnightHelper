@@ -1,5 +1,24 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): Warrior-controleronde gebouwd (F1-F6, N1-N3, tekstronde) (`/reload`; geen tag)
+
+Rob via Sparring: *"Ik volg uiteraard weer jouw advies, dus wat dat betreft kan je ook de volgende keer gewoon doorgaan
+op het moment dat je dit allemaal vraagt."* → **VASTE JA voor de rest van de controleronde** (Paladin t/m Warlock): na
+ronde A + B de bevestigde vondsten met mijn advies meteen bouwen; per class een korte lijst naar Sparring; twijfel of
+een echte spelerskeuze → eerst Sparring. Geen release/tag.
+`ForeverHowToPlay.lua`: F1 Fury (`playAs`/`playAsUntil = "Whirlwind"`, `ROLE_FROM_OVERRIDE` Fury 10) speelt tot
+Whirlwind de Arms-volgorde; F2 een stance die niet de eigen vorm is gaat uit rij én Keep on; F3 tekst "Rage over" +
+regel `FHOWTO_EARLY_HS_RAGE_FMT` (lost C1 op); F4 Execute regel; F5/N4 `pullCharge`: Prot zonder Vanguard (1310317)
+en Fury in Berserker krijgen een pull-regel (`PULL_STANCE_FMT`, + `PULL_RAGE_FMT` zonder Tactical Mastery 1310185);
+F6/N1 situ-veld `noform` (Thunder Clap niet in Berserker), Taunt alleen Defensive; N2 Sweeping Strikes in drop1; N3
+Reckless Swings + Death Wish regels; T5 Shield Bash/Pummel; T4 Spearing Strike-regel + Slam in Arms; T14 Warrior
+zonder richting = Arms. Tekst: T1 Prot Rend, T3 Bloodrage, T6 Battle Shout "if you have the Rage", T7 "a fifth", T8
+Demo Shout, N7 Pummel 38, Fury "from N". Checker: T13 stop-woorden (Vanguard …) in C10; T12 auto-spell zonder
+SpellLevels maar op de trainerlijst = trainer (`forever_spellsource.py`, data opnieuw). Clientnamen Giant/Dragonkin
+GEMETEN (DB2 CreatureType 5/2, per taal). GEMETEN na de bouw: class_check Warrior 0 FOUT (was 12), totaal 3 FOUT
+(Lacerate, Paladin HoW, Shaman Mana Tide: alle drie bekend), dump `warriorB_out.txt` 0 fouten; lint 0 HARD.
+Paladin ronde A: `Tools\verhuizing\controleronde-paladin-30-11.md` (9 FOUT, 12 TWIJFEL); ronde B volgt.
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): class_check N6 — trainerspells met een voorwaarde (alleen de checker)
 
 `tools/class_check_dump.lua`: een trainerspell telt in de checker pas als "bekend" als zijn `req` (een andere spell)

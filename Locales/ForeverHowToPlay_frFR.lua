@@ -218,22 +218,22 @@ Le Guerrier a de la **Rage** au lieu du mana. Tu gagnes de la Rage quand tu frap
 Une **posture** est une façon de se battre que tu actives avec une touche. Tu es toujours dans une posture. Certains sorts ne marchent que dans une ou deux postures. Les touches de MH changent toutes seules : dans une autre posture, la même touche lance un autre sort. Si une touche n'a rien pour ta posture, elle ne fait rien (pas d'erreur).
 - **Posture de combat** (1) : ta posture pour le combat normal.
 - **Posture défensive** (10, via une quête) : la posture pour tanker. C'est seulement ici que tu as Provocation.
-- **Posture berserker** (30, via la quête « La Dispute »). Ici, E devient Volée de coups et R devient Interception.
+- **Posture berserker** (30, via la quête « La Dispute »). Ici, R devient Interception et, dès 38, E devient Volée de coups.
 - **Maîtrise tactique** (14, passif, tu n'as rien à faire) : tu gardes jusqu'à 10 de Rage quand tu changes de posture.
 - Aucune touche ne change ta posture toute seule. Tu choisis la posture ; les touches suivent.]] },
 		{ "Niveaux 1-10 : tes boutons", [[
-- **1** = Frappe héroïque (niveau 1) : ton coup principal, dans toutes les postures.
+- **1** = Frappe héroïque (niveau 1) : pour la Rage que tu as en trop, dans toutes les postures. Elle coûte 15 de Rage et remplace ton prochain coup normal, et ce coup ne donne alors pas de Rage. Un combat commence avec 0 de Rage : ce sont tes coups normaux qui t'en donnent.
 - **Ctrl-1** = Posture de combat (1) : active-la et laisse-la active.
-- **Shift-X** = Cri de guerre (1) : un buff. Un **buff** est un effet positif sur toi ou sur un ami. Mets-le avant un combat.
+- **Shift-X** = Cri de guerre (1) : un buff. Un **buff** est un effet positif sur toi ou sur un ami. Mets-le avant un combat si tu as encore de la Rage ; sinon, tôt dans le combat.
 - **R** = Charge (4) : cours vers un ennemi pour commencer un combat. Ne marche qu'en Posture de combat, et plus du tout une fois que tu es déjà en combat.
 - **Shift-Z** = Pourfendre (4) : un **saignement** : des dégâts pendant quelques secondes. Posture de combat et Posture défensive.
 - **Shift-1** = Coup de tonnerre (6) : frappe plusieurs ennemis à la fois. Posture de combat et Posture défensive. Cooldown de 6 secondes.
 - **V** = Brise-genou (8) : ralentit beaucoup l'ennemi pendant 15 secondes. Posture de combat et Posture berserker.
-- **F1** = Rage sanguinaire (10) : te donne de la Rage tout de suite, et encore un peu pendant quelques secondes. Elle coûte un peu de vie. Cooldown de 1 minute.
+- **F1** = Rage sanguinaire (10) : te donne de la Rage tout de suite, et encore un peu pendant quelques secondes. Elle coûte environ un cinquième de ta vie. Cooldown de 1 minute.
 - **Niveau 10, Posture défensive** (via une quête) : **Ctrl-2** l'active. La même quête donne **5** = Fracasser armure et, en Posture défensive, **F** = Provocation. **Provocation** = forcer l'ennemi à t'attaquer. Cooldown de 8 secondes.
 - Tir à l'arc, Tir avec une arme à feu, Tir à l’arbalète et Lancer vont sur tes propres touches Alt (bloc D). Tu reçois celui qui va avec ton arme à distance. Sers-t'en pour **attirer** : frappe un ennemi de loin, pour qu'il vienne vers toi.]] },
 		{ "Ordre simple", [[
-Posture de combat active (Ctrl-1), Cri de guerre (Shift-X). Charge (R) pour entrer. Pourfendre (Shift-Z), puis Frappe héroïque (1) encore et encore. Plusieurs ennemis ? Coup de tonnerre (Shift-1).]] },
+Posture de combat active (Ctrl-1), Cri de guerre (Shift-X). Charge (R) pour entrer. Pourfendre (Shift-Z). De la Rage en trop ? Frappe héroïque (1). Plusieurs ennemis ? Coup de tonnerre (Shift-1).]] },
 		{ "Ce qui vient plus tard", [[
 - 12 : Fulgurance sur 2 (Posture de combat ; après une esquive de l'ennemi), Coup de bouclier sur E : ton **interruption** (elle arrête le sort d'un ennemi).
 - 14 : Vengeance sur 2 (Posture défensive), Cri démoralisant sur Shift-2. 16 : Coup railleur sur F (Posture de combat), Maîtrise du blocage sur Z (Posture défensive). 18 : Désarmement sur V (Posture défensive).
@@ -508,14 +508,15 @@ Avant le combat : Marque du fauve (**Shift-X** ; Don du fauve en groupe) et Epin
 			{ band = 3, title = "Protection : tank", body = [[
 Dès le niveau 10 (Posture défensive, via une quête ; la même quête donne Provocation et Fracasser armure). Le **tank**, c'est celui que les ennemis frappent, pour que le reste du groupe reste à l'abri. Tu portes une arme à une main et un bouclier. **Menace** = à quel point un ennemi veut t'attaquer ; comme tank, il t'en faut sur chaque ennemi. Les guides ne sont pas d'accord sur l'arbre le plus rapide pour monter de niveau seul : certains disent Protection, d'autres disent qu'elle est plus lente seul. Elle démarre vraiment vers le niveau 16, quand tu as Maîtrise du blocage en plus de Vengeance.
 **Ordre simple :**
-1. Posture défensive (**Ctrl-2**), Cri de guerre (**Shift-X**). Rage sanguinaire (**F1**) pour avoir de la Rage au départ.
-2. Attire. **Attirer** = frapper un ennemi de loin, pour qu'il vienne vers toi. Charge (**R**) ne marche qu'en Posture de combat (**Ctrl-1**) ; reviens ensuite en Posture défensive (**Ctrl-2**). Avec Avant-garde (dès 25), Charge marche aussi en Posture défensive. Ou attire avec ton arme à distance (bloc D).
-3. Plusieurs ennemis : Cri démoralisant (**Shift-2**, dès 14) une fois, Coup de tonnerre (**Shift-1**) dès qu'il est prêt.
-4. Maîtrise du blocage (**Z**, dès 16), et Vengeance (**2**, dès 14) dès qu'elle s'illumine.
-5. Heurt de bouclier (**3**, dès 40) dès qu'il est prêt.
-6. Fracasser armure (**5**) sur ta cible principale ; jusqu'à 5 cumuls sur un boss.
-7. Provocation (**F**) quand un ennemi attaque quelqu'un d'autre.
-8. Rage en trop : Frappe héroïque (**1**) sur un ennemi, Enchaînement (**Shift-4**, dès 20) sur deux ennemis ou plus.
+1. Posture défensive (**Ctrl-2**), Cri de guerre (**Shift-X**) si tu as la Rage. Rage sanguinaire (**F1**) pour avoir de la Rage au départ.
+2. Attire. **Attirer** = frapper un ennemi de loin, pour qu'il vienne vers toi. Charge (**R**) ne marche qu'en Posture de combat (**Ctrl-1**) ; reviens ensuite en Posture défensive (**Ctrl-2**). Avant 14 (Maîtrise tactique), ce changement te fait perdre ta Rage, donc attire alors avec ton arme à distance (bloc D). Avec Avant-garde (un talent, dès 25), Charge marche aussi en Posture défensive.
+3. Cri démoralisant (**Shift-2**, dès 14) tôt dans le combat, aussi sur un seul ennemi qui frappe fort. Plusieurs ennemis : Coup de tonnerre (**Shift-1**) dès qu'il est prêt.
+4. Pourfendre (**Shift-Z**) si l'ennemi va vivre un moment.
+5. Maîtrise du blocage (**Z**, dès 16), et Vengeance (**2**, dès 14) dès qu'elle s'illumine.
+6. Heurt de bouclier (**3**, dès 40) dès qu'il est prêt.
+7. Fracasser armure (**5**) sur ta cible principale ; jusqu'à 5 cumuls sur un boss.
+8. Provocation (**F**) quand un ennemi attaque quelqu'un d'autre.
+9. Rage en trop : Frappe héroïque (**1**) sur un ennemi, Enchaînement (**Shift-4**, dès 20) sur deux ennemis ou plus.
 **Tous les 10 niveaux :**
 - 10 : Posture défensive (**Ctrl-2**), Provocation (**F**), Fracasser armure (**5**), Rage sanguinaire (**F1**). Puis Coup de bouclier (**E**) au 12, Vengeance (**2**) et Cri démoralisant (**Shift-2**) au 14, Maîtrise du blocage (**Z**) au 16, Désarmement (**V**) au 18.
 - 20 : Dernier rempart (**X**, un talent) : 30 % de vie maximum en plus pendant 20 secondes. Ivresse de la victoire (**F2**), Enchaînement (**Shift-4**). Puis Cri d’intimidation (**Shift-Q**) au 22, Avant-garde (un talent, passif) au 25, Cri de défi (**Shift-F**) au 26, Mur protecteur (**C**) au 28. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.
@@ -530,14 +531,16 @@ Dès le niveau 10 (Posture défensive, via une quête ; la même quête donne Pr
 			{ band = 1, title = "Armes : dégâts avec une grande arme", body = [[
 Dès le niveau 1. Tu portes une grande arme à deux mains et tu es presque toujours en Posture de combat. Les grandes étapes sont Attaques circulaires au 30 et Frappe mortelle au 40. Une nouvelle arme est ton plus gros gain. Tu n'as pas de soin à toi, sauf Ivresse de la victoire (dès 20), donc garde de la nourriture et des bandages sous la main. Les guides ne sont pas d'accord sur l'arbre le plus rapide pour monter de niveau ; les trois marchent.
 **Ordre simple :**
-1. Posture de combat (**Ctrl-1**), Cri de guerre (**Shift-X**).
-2. Charge (**R**) pour commencer.
+1. Posture de combat (**Ctrl-1**), Cri de guerre (**Shift-X**) si tu as la Rage.
+2. Charge (**R**) pour commencer. Rage sanguinaire (**F1**, dès 10) quand tu manques de Rage.
 3. Pourfendre (**Shift-Z**), si l'ennemi va vivre un moment.
 4. Fulgurance (**2**, dès 12) dès qu'elle s'illumine.
 5. Frappe mortelle (**3**, dès 40) dès qu'elle est prête ; garde 30 de Rage pour elle.
-6. Ivresse de la victoire (**F2**, dès 20) après avoir tué un ennemi, quand il te manque de la vie.
-7. Deux ennemis : Attaques circulaires (**Q**, dès 30), puis Enchaînement (**Shift-4**, dès 20). Avant 30 : Coup de tonnerre (**Shift-1**).
-8. Rage en trop : Frappe héroïque (**1**).
+6. Heurtoir (**Shift-C**, dès 20) juste après un coup normal.
+7. Ennemi sous 20 % de vie : Exécution (**4**, dès 24), quand tu n'as pas besoin de la Rage pour l'ennemi suivant.
+8. Ivresse de la victoire (**F2**, dès 20) après avoir tué un ennemi, quand il te manque de la vie.
+9. Deux ennemis : Attaques circulaires (**Q**, dès 30), puis Enchaînement (**Shift-4**, dès 20). Avant 30 : Coup de tonnerre (**Shift-1**).
+10. Rage en trop : Frappe héroïque (**1**).
 **Tous les 10 niveaux :**
 - 10 : Frappe héroïque (**1**), Charge (**R**), Pourfendre (**Shift-Z**), Coup de tonnerre (**Shift-1**), Brise-genou (**V**), Cri de guerre (**Shift-X**), Rage sanguinaire (**F1**). Puis Fulgurance (**2**) au 12, Cri démoralisant (**Shift-2**) au 14.
 - 20 : Ivresse de la victoire (**F2**), Enchaînement (**Shift-4**), Heurtoir (**Shift-C**), Représailles (**C**). Puis Exécution (**4**) au 24, Frappe transperçante (**F3**, un talent) au 25 : un coup plus fort en plus sur les Géants et les Draconiens. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.
@@ -547,19 +550,20 @@ Dès le niveau 1. Tu portes une grande arme à deux mains et tu es presque toujo
 - 60 : encore des rangs plus forts ; rien de nouveau pour ce rôle.
 **Erreurs de débutant :**
 - Appuyer tout le temps sur Frappe héroïque (**1**). Ce coup ne donne pas de Rage, donc il n'en reste plus pour Frappe mortelle ou Fulgurance.
-- Heurtoir (**Shift-C**) avant le talent Heurtoir amélioré : 1,5 seconde d'incantation, qui retarde ton coup normal. La plupart des guides ne l'utilisent pas avant ça.
+- Heurtoir (**Shift-C**) à n'importe quel moment avant le talent Heurtoir amélioré (35) : 1,5 seconde d'incantation, qui retarde ton coup normal. Les guides ne sont pas d'accord ; Icy Veins l'utilise juste après un coup normal.
 - Chercher une interruption sur **E** avec une arme à deux mains. Coup de bouclier a besoin d'un bouclier ; ton interruption, c'est Volée de coups (38, Posture berserker).]] },
 			{ band = 2, title = "Fureur : dégâts avec deux armes", body = [[
 Une arme dans chaque main, dès le niveau 20 (Ambidextrie chez le maître de classe). Jusque-là, utilise ta meilleure arme (une arme à deux mains, c'est bien) et joue comme Armes. Fureur devient vraiment forte avec Tourbillon (36) et Sanguinaire (40). Il te faut deux bonnes armes. Tourbillon, Volée de coups, Interception et Rage berserker ne marchent qu'en Posture berserker, donc tu changes souvent de posture.
 **Ordre simple (dès 36 ; avant, joue comme Armes) :**
-1. Cri de guerre (**Shift-X**). Rage sanguinaire (**F1**) pour la Rage.
-2. Charge (**R**) en Posture de combat (**Ctrl-1**).
+1. Cri de guerre (**Shift-X**) si tu as la Rage.
+2. Charge (**R**) en Posture de combat (**Ctrl-1**), puis Rage sanguinaire (**F1**) pour la Rage.
 3. Souhait mortel (**Shift-3**, dès 30) sur un ennemi fort.
-4. Posture berserker (**Ctrl-3**) : Tourbillon (**2**, dès 36) dès qu'il est prêt.
+4. Posture berserker (**Ctrl-3**, dès 30) : Tourbillon (**2**, dès 36) dès qu'il est prêt.
 5. Sanguinaire (**3**, dès 40) dès qu'elle est prête. Les guides ne sont pas d'accord sur lequel des deux passe en premier.
-6. Ivresse de la victoire (**F2**) après avoir tué un ennemi, quand il te manque de la vie.
-7. Rage en trop : Frappe héroïque (**1**) ; sur deux ennemis, Enchaînement (**Shift-4**).
-8. Peu de Rage : Frappes téméraires (**Shift-F1**, dès 25 ; ça coûte de la vie).
+6. Ennemi sous 20 % de vie : Exécution (**4**, dès 24).
+7. Ivresse de la victoire (**F2**, dès 20) après avoir tué un ennemi, quand il te manque de la vie.
+8. Rage en trop : Frappe héroïque (**1**) ; sur deux ennemis, Enchaînement (**Shift-4**, dès 20).
+9. Peu de Rage et de la vie à revendre : Frappes téméraires (**Shift-F1**, dès 25 ; ça coûte de la vie).
 **Tous les 10 niveaux :**
 - 10 : rien de nouveau pour ce rôle : tu joues comme Armes, avec une seule arme.
 - 20 : Ambidextrie chez le maître de classe : maintenant, une arme peut aller dans ton autre main. Hurlement perçant (**Shift-R**, un talent) : ralentit tous les ennemis près de toi. Ivresse de la victoire (**F2**), Enchaînement (**Shift-4**). Puis Exécution (**4**) au 24, Frappes téméraires (**Shift-F1**, un talent) au 25. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.

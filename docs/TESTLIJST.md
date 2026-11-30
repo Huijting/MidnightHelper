@@ -25,6 +25,17 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 30 nov — FOREVER Warrior-controleronde (`/reload`)
+
+- [ ] Warrior level 1-3 (Warriordude of Warman), volgorde-paneel, bij "When needed": "No Rage yet? A fight starts with 0:
+      your normal swings give Rage. Heroic Strike (1) only with Rage left over."
+- [ ] Zelfde Warrior, How you play → Warrior: bij toets 1 staat "for Rage you have left over", bij Shift-X "if you still
+      have Rage".
+- [ ] LATER (Warrior 10+, met Defensive Stance en richting Protection): Keep on toont alleen Defensive Stance en Battle
+      Shout (geen Battle Stance), en er staat een regel "Pulling? Charge (R) only works in Battle Stance (Ctrl-1) …".
+- [ ] LATER (Warrior 10-35, richting Fury): de rij is die van Arms (Charge, Bloodrage, Rend, Overpower …), niet alleen
+      Bloodrage → Charge → Heroic Strike.
+
 ## 30 nov — FOREVER Druid-controleronde (`/reload`)
 
 - [ ] Druid, Keep on: Mark of the Wild (Shift-X) en Thorns (Shift-Z); als Bear/Cat met "(as a caster, before Bear or Cat

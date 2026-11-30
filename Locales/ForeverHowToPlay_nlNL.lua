@@ -209,22 +209,22 @@ De Warrior heeft **Rage** in plaats van mana. Je krijgt Rage als je slaat en als
 Een **stance** is een manier van vechten die je met een toets aanzet. Je staat altijd in één stance. Sommige spells werken alleen in één of twee stances. MH's toetsen wisselen vanzelf: in een andere stance cast dezelfde toets een andere spell. Heeft een toets niets voor je stance, dan doet hij niets (geen foutmelding).
 - **Battle Stance** (1): je stance om gewoon te vechten.
 - **Defensive Stance** (10, uit een quest): de stance om te tanken. Alleen hier heb je Taunt.
-- **Berserker Stance** (30, uit de quest "The Affray"). Hier wordt E Pummel en R Intercept.
+- **Berserker Stance** (30, uit de quest "The Affray"). Hier wordt R Intercept, en vanaf 38 wordt E Pummel.
 - **Tactical Mastery** (14, passief, je doet niets): je houdt tot 10 Rage als je van stance wisselt.
 - Geen enkele toets wisselt vanzelf van stance. Jij kiest de stance; de toetsen volgen.]] },
 		{ "Level 1-10: je knoppen", [[
-- **1** = Heroic Strike (level 1): je belangrijkste klap, in elke stance.
+- **1** = Heroic Strike (level 1): voor Rage die je over hebt, in elke stance. Hij kost 15 Rage en vervangt je volgende gewone klap, en die klap geeft dan geen Rage. Een gevecht begint met 0 Rage: je gewone klappen geven het.
 - **Ctrl-1** = Battle Stance (1): zet hem aan en laat hem aan.
-- **Shift-X** = Battle Shout (1): een buff. Een **buff** is een goed effect op jou of een vriend. Zet hem op voor een gevecht.
+- **Shift-X** = Battle Shout (1): een buff. Een **buff** is een goed effect op jou of een vriend. Zet hem op voor een gevecht als je nog Rage hebt; zo niet, vroeg in het gevecht.
 - **R** = Charge (4): ren naar een vijand om een gevecht te beginnen. Werkt alleen in Battle Stance, en niet als je al vecht.
 - **Shift-Z** = Rend (4): een **bleed**: schade over een paar seconden. Battle en Defensive Stance.
 - **Shift-1** = Thunder Clap (6): raakt meerdere vijanden tegelijk. Battle en Defensive Stance. Cooldown 6 seconden.
 - **V** = Hamstring (8): vertraagt de vijand flink, 15 seconden lang. Battle en Berserker Stance.
-- **F1** = Bloodrage (10): geeft je meteen Rage en nog wat meer over een paar seconden. Het kost een beetje health. Cooldown 1 minuut.
+- **F1** = Bloodrage (10): geeft je meteen Rage en nog wat meer over een paar seconden. Het kost ongeveer een vijfde van je health. Cooldown 1 minuut.
 - **Level 10, Defensive Stance** (uit een quest): **Ctrl-2** zet hem aan. Dezelfde quest geeft **5** = Sunder Armor en, in Defensive Stance, **F** = Taunt. **Taunt** = de vijand jou laten aanvallen. Cooldown 8 seconden.
 - Shoot Bow, Shoot Gun, Shoot Crossbow en Throw komen op je eigen Alt-toetsen (blok D). Je krijgt degene die bij je ranged wapen past. Gebruik hem om te **pullen**: raak één vijand van ver weg, zodat hij naar jou toe komt.]] },
 		{ "Simpele volgorde", [[
-Battle Stance aan (Ctrl-1), Battle Shout (Shift-X). Charge (R) erin. Rend (Shift-Z), dan steeds weer Heroic Strike (1). Meerdere vijanden? Thunder Clap (Shift-1).]] },
+Battle Stance aan (Ctrl-1), Battle Shout (Shift-X). Charge (R) erin. Rend (Shift-Z). Rage over? Heroic Strike (1). Meerdere vijanden? Thunder Clap (Shift-1).]] },
 		{ "Wat er later komt", [[
 - 12: Overpower op 2 (Battle Stance; nadat de vijand een dodge doet), Shield Bash op E: je **interrupt** (hij stopt de spell van een vijand).
 - 14: Revenge op 2 (Defensive Stance), Demoralizing Shout op Shift-2. 16: Mocking Blow op F (Battle Stance), Shield Block op Z (Defensive Stance). 18: Disarm op V (Defensive Stance).
@@ -498,14 +498,15 @@ Vóór het gevecht: Mark of the Wild (**Shift-X**; Gift of the Wild in een groep
 			{ band = 3, title = "Protection: tank", body = [[
 Vanaf level 10 (Defensive Stance, uit een quest; dezelfde quest geeft Taunt en Sunder Armor). Een **tank** is degene die de vijanden slaan, zodat de rest van de groep veilig blijft. Je draagt een eenhandig wapen en een schild. **Threat** = hoe graag een vijand jou wil aanvallen; als tank heb je die op elke vijand nodig. De gidsen zijn het oneens over welke boom alleen het snelst levelt: sommige noemen Protection de snelste, andere zeggen dat hij alleen trager is. Hij komt op gang rond level 16, als je Shield Block naast Revenge hebt.
 **Simpele volgorde:**
-1. Defensive Stance (**Ctrl-2**), Battle Shout (**Shift-X**). Bloodrage (**F1**) voor Rage om mee te beginnen.
-2. Pull. **Pullen** = één vijand van een afstand raken, zodat hij naar jou toe komt. Charge (**R**) werkt alleen in Battle Stance (**Ctrl-1**); ga daarna terug naar Defensive Stance (**Ctrl-2**). Met Vanguard (vanaf 25) werkt Charge ook in Defensive Stance. Of pull met je ranged wapen (blok D).
-3. Meerdere vijanden: Demoralizing Shout (**Shift-2**, vanaf 14) één keer, Thunder Clap (**Shift-1**) steeds als hij klaar is.
-4. Shield Block (**Z**, vanaf 16), en Revenge (**2**, vanaf 14) zodra hij oplicht.
-5. Shield Slam (**3**, vanaf 40) steeds als hij klaar is.
-6. Sunder Armor (**5**) op je hoofddoel; tot 5 stacks op een baas.
-7. Taunt (**F**) als een vijand iemand anders aanvalt.
-8. Rage over: Heroic Strike (**1**) op één vijand, Cleave (**Shift-4**, vanaf 20) op twee of meer.
+1. Defensive Stance (**Ctrl-2**), Battle Shout (**Shift-X**) als je de Rage hebt. Bloodrage (**F1**) voor Rage om mee te beginnen.
+2. Pull. **Pullen** = één vijand van een afstand raken, zodat hij naar jou toe komt. Charge (**R**) werkt alleen in Battle Stance (**Ctrl-1**); ga daarna terug naar Defensive Stance (**Ctrl-2**). Vóór 14 (Tactical Mastery) gooit die wissel je Rage weg, dus pull dan met je ranged wapen (blok D). Met Vanguard (een talent, vanaf 25) werkt Charge ook in Defensive Stance.
+3. Demoralizing Shout (**Shift-2**, vanaf 14) vroeg in een gevecht, ook op één vijand die hard slaat. Meerdere vijanden: Thunder Clap (**Shift-1**) steeds als hij klaar is.
+4. Rend (**Shift-Z**) als de vijand nog even leeft.
+5. Shield Block (**Z**, vanaf 16), en Revenge (**2**, vanaf 14) zodra hij oplicht.
+6. Shield Slam (**3**, vanaf 40) steeds als hij klaar is.
+7. Sunder Armor (**5**) op je hoofddoel; tot 5 stacks op een baas.
+8. Taunt (**F**) als een vijand iemand anders aanvalt.
+9. Rage over: Heroic Strike (**1**) op één vijand, Cleave (**Shift-4**, vanaf 20) op twee of meer.
 **Per 10 levels:**
 - 10: Defensive Stance (**Ctrl-2**), Taunt (**F**), Sunder Armor (**5**), Bloodrage (**F1**). Daarna Shield Bash (**E**) op 12, Revenge (**2**) en Demoralizing Shout (**Shift-2**) op 14, Shield Block (**Z**) op 16, Disarm (**V**) op 18.
 - 20: Last Stand (**X**, een talent): 30% meer max health, 20 seconden lang. Victory Rush (**F2**), Cleave (**Shift-4**). Daarna Intimidating Shout (**Shift-Q**) op 22, Vanguard (een talent, passief) op 25, Challenging Shout (**Shift-F**) op 26, Shield Wall (**C**) op 28. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
@@ -520,14 +521,16 @@ Vanaf level 10 (Defensive Stance, uit een quest; dezelfde quest geeft Taunt en S
 			{ band = 1, title = "Arms: schade met één groot wapen", body = [[
 Vanaf level 1. Je draagt één groot tweehandig wapen en staat bijna altijd in Battle Stance. De grote stappen zijn Sweeping Strikes op 30 en Mortal Strike op 40. Een nieuw wapen is je grootste winst. Je hebt geen eigen heal behalve Victory Rush (vanaf 20), dus eten en verband blijven handig. De gidsen zijn het oneens over welke boom het snelst levelt; alle drie werken.
 **Simpele volgorde:**
-1. Battle Stance (**Ctrl-1**), Battle Shout (**Shift-X**).
-2. Charge (**R**) om te beginnen.
+1. Battle Stance (**Ctrl-1**), Battle Shout (**Shift-X**) als je de Rage hebt.
+2. Charge (**R**) om te beginnen. Bloodrage (**F1**, vanaf 10) als je weinig Rage hebt.
 3. Rend (**Shift-Z**), als de vijand nog even leeft.
 4. Overpower (**2**, vanaf 12) zodra hij oplicht.
 5. Mortal Strike (**3**, vanaf 40) steeds als hij klaar is; houd er 30 Rage voor over.
-6. Victory Rush (**F2**, vanaf 20) na een kill, als je health mist.
-7. Twee vijanden: Sweeping Strikes (**Q**, vanaf 30), dan Cleave (**Shift-4**, vanaf 20). Vóór 30: Thunder Clap (**Shift-1**).
-8. Rage over: Heroic Strike (**1**).
+6. Slam (**Shift-C**, vanaf 20) direct na een gewone klap.
+7. Vijand onder 20% health: Execute (**4**, vanaf 24), als je de Rage niet nodig hebt voor de volgende vijand.
+8. Victory Rush (**F2**, vanaf 20) na een kill, als je health mist.
+9. Twee vijanden: Sweeping Strikes (**Q**, vanaf 30), dan Cleave (**Shift-4**, vanaf 20). Vóór 30: Thunder Clap (**Shift-1**).
+10. Rage over: Heroic Strike (**1**).
 **Per 10 levels:**
 - 10: Heroic Strike (**1**), Charge (**R**), Rend (**Shift-Z**), Thunder Clap (**Shift-1**), Hamstring (**V**), Battle Shout (**Shift-X**), Bloodrage (**F1**). Daarna Overpower (**2**) op 12, Demoralizing Shout (**Shift-2**) op 14.
 - 20: Victory Rush (**F2**), Cleave (**Shift-4**), Slam (**Shift-C**), Retaliation (**C**). Daarna Execute (**4**) op 24, Spearing Strike (**F3**, een talent) op 25: een extra harde klap op Giants en Dragonkin. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
@@ -537,19 +540,20 @@ Vanaf level 1. Je draagt één groot tweehandig wapen en staat bijna altijd in B
 - 60: weer sterkere ranks; niets nieuws voor deze rol.
 **Beginnersfouten:**
 - Steeds Heroic Strike (**1**) indrukken. Die klap geeft geen Rage, dus er blijft niets over voor Mortal Strike of Overpower.
-- Slam (**Shift-C**) vóór het talent Improved Slam: een cast van 1,5 seconde die je gewone klap vertraagt. De meeste gidsen slaan hem tot dan over.
+- Slam (**Shift-C**) op een willekeurig moment vóór het talent Improved Slam (35): een cast van 1,5 seconde die je gewone klap vertraagt. De gidsen zijn het oneens; Icy Veins gebruikt hem direct na een gewone klap.
 - Een interrupt zoeken op **E** met een tweehandig wapen. Shield Bash heeft een schild nodig; jouw interrupt is Pummel (38, Berserker Stance).]] },
 			{ band = 2, title = "Fury: schade met twee wapens", body = [[
 Een wapen in elke hand, vanaf level 20 (Dual Wield bij de trainer). Tot dan gebruik je je beste wapen (een tweehandig wapen is prima) en speel je als Arms. Fury wordt pas echt sterk met Whirlwind (36) en Bloodthirst (40). Je hebt twee goede wapens nodig. Whirlwind, Pummel, Intercept en Berserker Rage werken alleen in Berserker Stance, dus je wisselt vaak van stance.
 **Simpele volgorde (vanaf 36; daarvoor speel je als Arms):**
-1. Battle Shout (**Shift-X**). Bloodrage (**F1**) voor Rage.
-2. Charge (**R**) in Battle Stance (**Ctrl-1**).
+1. Battle Shout (**Shift-X**) als je de Rage hebt.
+2. Charge (**R**) in Battle Stance (**Ctrl-1**), dan Bloodrage (**F1**) voor Rage.
 3. Death Wish (**Shift-3**, vanaf 30) op een sterke vijand.
-4. Berserker Stance (**Ctrl-3**): Whirlwind (**2**, vanaf 36) steeds als hij klaar is.
+4. Berserker Stance (**Ctrl-3**, vanaf 30): Whirlwind (**2**, vanaf 36) steeds als hij klaar is.
 5. Bloodthirst (**3**, vanaf 40) steeds als hij klaar is. De gidsen verschillen over welke van deze twee eerst komt.
-6. Victory Rush (**F2**) na een kill, als je health mist.
-7. Rage over: Heroic Strike (**1**); op twee vijanden Cleave (**Shift-4**).
-8. Weinig Rage: Reckless Swings (**Shift-F1**, vanaf 25; kost health).
+6. Vijand onder 20% health: Execute (**4**, vanaf 24).
+7. Victory Rush (**F2**, vanaf 20) na een kill, als je health mist.
+8. Rage over: Heroic Strike (**1**); op twee vijanden Cleave (**Shift-4**, vanaf 20).
+9. Weinig Rage en health over: Reckless Swings (**Shift-F1**, vanaf 25; kost health).
 **Per 10 levels:**
 - 10: niets nieuws voor deze rol: je speelt als Arms, met één wapen.
 - 20: Dual Wield bij de trainer: nu kan er een wapen in je andere hand. Piercing Howl (**Shift-R**, een talent): vertraagt alle vijanden bij je. Victory Rush (**F2**), Cleave (**Shift-4**). Daarna Execute (**4**) op 24, Reckless Swings (**Shift-F1**, een talent) op 25. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.

@@ -424,7 +424,10 @@ def main():
     # names of 3 letters too (Rip). The level: the first "from N"/"at N" after the name, before the next spell name.
     c10_checked = 0
     if ctl["C10"]:
-        allnames = sorted(ids, key=len, reverse=True)
+        # 30 Nov 2026 (Warrior check T13): passive talents the texts name but ForeverSpellIds does not know. They only end
+        # the span of the name before them ("Defensive Stance … With Vanguard (from 25)" is Vanguard's 25, not the stance's).
+        stop_words = {"Vanguard", "Bastion", "Improved Slam", "Tactical Mastery", "Eclipse"}
+        allnames = sorted(set(ids) | stop_words, key=len, reverse=True)
         for r in roles:
             m = re.search(r"\*\*Simple order[^\n]*\*\*\n(.*?)\n\*\*", r["body"], re.S)
             if not m:
@@ -442,6 +445,8 @@ def main():
             spots.sort()
             fake = {"lay": "text", "cls": r["cls"], "band": r["band"], "lv": r["from"]}
             for j, (a, z, nm) in enumerate(spots):
+                if nm in stop_words:
+                    continue
                 lv = earliest(nm, r["cls"])
                 if lv is None:
                     continue  # not this class's spell (a pet's, an item, another class's name in a sentence)

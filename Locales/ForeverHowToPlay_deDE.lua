@@ -217,22 +217,22 @@ Der Krieger hat **Wut** statt Mana. Du bekommst Wut, wenn du triffst und wenn du
 Eine **Haltung** ist eine Kampfweise, die du mit einer Taste einschaltest. Du bist immer in einer Haltung. Manche Zauber wirken nur in einer oder zwei Haltungen. MHs Tasten wechseln von selbst: In einer anderen Haltung wirkt dieselbe Taste einen anderen Zauber. Hat eine Taste nichts für deine Haltung, macht sie nichts (keine Fehlermeldung).
 - **Kampfhaltung** (1): deine Haltung für den normalen Kampf.
 - **Verteidigungshaltung** (10, aus einer Quest): die Haltung zum Tanken. Nur hier hast du Spott.
-- **Berserkerhaltung** (30, aus der Quest „Der Ringkampf“). Hier wird E zu Zuschlagen und R zu Abfangen.
+- **Berserkerhaltung** (30, aus der Quest „Der Ringkampf“). Hier wird R zu Abfangen, und ab 38 wird E zu Zuschlagen.
 - **Taktiker** (14, passiv, du tust nichts): Du behältst bis zu 10 Wut, wenn du die Haltung wechselst.
 - Keine Taste wechselt deine Haltung von selbst. Du wählst die Haltung; die Tasten folgen.]] },
 		{ "Stufe 1-10: deine Tasten", [[
-- **1** = Heldenhafter Stoß (Stufe 1): dein wichtigster Treffer, in jeder Haltung.
+- **1** = Heldenhafter Stoß (Stufe 1): für Wut, die du übrig hast, in jeder Haltung. Er kostet 15 Wut und ersetzt deinen nächsten normalen Schlag, und dieser Schlag gibt dann keine Wut. Ein Kampf beginnt mit 0 Wut: Deine normalen Schläge geben sie dir.
 - **Ctrl-1** = Kampfhaltung (1): einschalten und anlassen.
-- **Shift-X** = Schlachtruf (1): ein Buff. Ein **Buff** ist ein guter Effekt auf dir oder einem Freund. Leg ihn vor einem Kampf an.
+- **Shift-X** = Schlachtruf (1): ein Buff. Ein **Buff** ist ein guter Effekt auf dir oder einem Freund. Leg ihn vor einem Kampf an, wenn du noch Wut hast; sonst früh im Kampf.
 - **R** = Sturmangriff (4): Lauf zu einem Gegner, um einen Kampf zu beginnen. Er wirkt nur in Kampfhaltung, und nicht mehr, wenn du schon kämpfst.
 - **Shift-Z** = Verwunden (4): ein **Blutungseffekt**: Schaden über ein paar Sekunden. Kampfhaltung und Verteidigungshaltung.
 - **Shift-1** = Donnerknall (6): trifft mehrere Gegner auf einmal. Kampfhaltung und Verteidigungshaltung. Abklingzeit 6 Sekunden.
 - **V** = Kniesehne (8): verlangsamt den Gegner 15 Sekunden lang stark. Kampfhaltung und Berserkerhaltung.
-- **F1** = Blutrausch (10): gibt dir sofort Wut und über ein paar Sekunden noch etwas mehr. Es kostet ein wenig Gesundheit. Abklingzeit 1 Minute.
+- **F1** = Blutrausch (10): gibt dir sofort Wut und über ein paar Sekunden noch etwas mehr. Es kostet etwa ein Fünftel deiner Gesundheit. Abklingzeit 1 Minute.
 - **Stufe 10, Verteidigungshaltung** (aus einer Quest): **Ctrl-2** schaltet sie ein. Dieselbe Quest gibt dir **5** = Rüstung zerreißen und, in Verteidigungshaltung, **F** = Spott. **Spott** = den Gegner dazu bringen, dich anzugreifen. Abklingzeit 8 Sekunden.
 - Bogenschuss, Schusswaffe abfeuern, Armbrust abschießen und Werfen kommen auf deine eigenen Alt-Tasten (Block D). Du bekommst den, der zu deiner Fernkampfwaffe passt. Nutz ihn zum **Pullen**: einen Gegner aus der Ferne treffen, damit er zu dir kommt.]] },
 		{ "Einfache Reihenfolge", [[
-Kampfhaltung an (Ctrl-1), Schlachtruf (Shift-X). Mit Sturmangriff (R) hinein. Verwunden (Shift-Z), dann immer wieder Heldenhafter Stoß (1). Mehrere Gegner? Donnerknall (Shift-1).]] },
+Kampfhaltung an (Ctrl-1), Schlachtruf (Shift-X). Mit Sturmangriff (R) hinein. Verwunden (Shift-Z). Wut übrig? Heldenhafter Stoß (1). Mehrere Gegner? Donnerknall (Shift-1).]] },
 		{ "Was später kommt", [[
 - 12: Überwältigen auf 2 (Kampfhaltung; nachdem der Gegner ausgewichen ist), Schildhieb auf E: deine **Unterbrechung** (sie stoppt den Zauber eines Gegners).
 - 14: Rache auf 2 (Verteidigungshaltung), Demoralisierender Ruf (ab Rang 2: Demoralisierungsruf) auf Shift-2. 16: Spöttischer Schlag auf F (Kampfhaltung), Schildblock auf Z (Verteidigungshaltung). 18: Entwaffnen auf V (Verteidigungshaltung).
@@ -508,14 +508,15 @@ Vor dem Kampf: Mal der Wildnis (**Shift-X**; Gabe der Wildnis in einer Gruppe) u
 			{ band = 3, title = "Schutz: Tank", body = [[
 Ab Stufe 10 (Verteidigungshaltung, aus einer Quest; dieselbe Quest gibt Spott und Rüstung zerreißen). Ein **Tank** ist der, den die Gegner schlagen, damit der Rest der Gruppe sicher bleibt. Du trägst eine Einhandwaffe und einen Schild. **Bedrohung** = wie sehr ein Gegner dich angreifen will; als Tank brauchst du sie auf jedem Gegner. Die Guides sind sich nicht einig, welcher Baum allein am schnellsten levelt: Manche nennen Schutz den schnellsten, andere sagen, er ist allein langsamer. Er kommt um Stufe 16 in Fahrt, sobald du Schildblock neben Rache hast.
 **Einfache Reihenfolge:**
-1. Verteidigungshaltung (**Ctrl-2**), Schlachtruf (**Shift-X**). Blutrausch (**F1**) für Wut zum Start.
-2. Pullen. **Pullen** = einen Gegner aus der Ferne treffen, damit er zu dir kommt. Sturmangriff (**R**) wirkt nur in Kampfhaltung (**Ctrl-1**); geh danach zurück in Verteidigungshaltung (**Ctrl-2**). Mit Frontkämpfer (ab 25) wirkt Sturmangriff auch in Verteidigungshaltung. Oder pulle mit deiner Fernkampfwaffe (Block D).
-3. Mehrere Gegner: Demoralisierender Ruf (**Shift-2**, ab 14) einmal, Donnerknall (**Shift-1**), sobald er bereit ist.
-4. Schildblock (**Z**, ab 16), und Rache (**2**, ab 14), sobald sie aufleuchtet.
-5. Schildschlag (**3**, ab 40), sobald er bereit ist.
-6. Rüstung zerreißen (**5**) auf dein Hauptziel; bis zu 5 Stapel auf einem Boss.
-7. Spott (**F**), wenn ein Gegner jemand anderen angreift.
-8. Wut übrig: Heldenhafter Stoß (**1**) auf einen Gegner, Spalten (**Shift-4**, ab 20) auf zwei oder mehr.
+1. Verteidigungshaltung (**Ctrl-2**), Schlachtruf (**Shift-X**), wenn du die Wut hast. Blutrausch (**F1**) für Wut zum Start.
+2. Pullen. **Pullen** = einen Gegner aus der Ferne treffen, damit er zu dir kommt. Sturmangriff (**R**) wirkt nur in Kampfhaltung (**Ctrl-1**); geh danach zurück in Verteidigungshaltung (**Ctrl-2**). Vor 14 (Taktiker) wirft dieser Wechsel deine Wut weg, also pulle dann mit deiner Fernkampfwaffe (Block D). Mit Frontkämpfer (ein Talent, ab 25) wirkt Sturmangriff auch in Verteidigungshaltung.
+3. Demoralisierender Ruf (**Shift-2**, ab 14) früh im Kampf, auch auf einen einzelnen Gegner, der hart zuschlägt. Mehrere Gegner: Donnerknall (**Shift-1**), sobald er bereit ist.
+4. Verwunden (**Shift-Z**), wenn der Gegner eine Weile lebt.
+5. Schildblock (**Z**, ab 16), und Rache (**2**, ab 14), sobald sie aufleuchtet.
+6. Schildschlag (**3**, ab 40), sobald er bereit ist.
+7. Rüstung zerreißen (**5**) auf dein Hauptziel; bis zu 5 Stapel auf einem Boss.
+8. Spott (**F**), wenn ein Gegner jemand anderen angreift.
+9. Wut übrig: Heldenhafter Stoß (**1**) auf einen Gegner, Spalten (**Shift-4**, ab 20) auf zwei oder mehr.
 **Alle 10 Stufen:**
 - 10: Verteidigungshaltung (**Ctrl-2**), Spott (**F**), Rüstung zerreißen (**5**), Blutrausch (**F1**). Danach Schildhieb (**E**) mit 12, Rache (**2**) und Demoralisierender Ruf (**Shift-2**) mit 14, Schildblock (**Z**) mit 16, Entwaffnen (**V**) mit 18.
 - 20: Letztes Gefecht (**X**, ein Talent): 20 Sekunden lang 30% mehr maximale Gesundheit. Siegesrausch (**F2**), Spalten (**Shift-4**). Danach Drohruf (**Shift-Q**) mit 22, Frontkämpfer (ein Talent, passiv) mit 25, Herausforderungsruf (**Shift-F**) mit 26, Schildwall (**C**) mit 28. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
@@ -530,14 +531,16 @@ Ab Stufe 10 (Verteidigungshaltung, aus einer Quest; dieselbe Quest gibt Spott un
 			{ band = 1, title = "Waffen: Schaden mit einer großen Waffe", body = [[
 Ab Stufe 1. Du trägst eine große Zweihandwaffe und stehst fast immer in Kampfhaltung. Die großen Schritte sind Weitreichende Stöße mit 30 und Tödlicher Stoß mit 40. Eine neue Waffe ist dein größter Gewinn. Du hast keine eigene Heilung außer Siegesrausch (ab 20), also halt Essen und Verbände bereit. Die Guides sind sich nicht einig, welcher Baum am schnellsten levelt; alle drei funktionieren.
 **Einfache Reihenfolge:**
-1. Kampfhaltung (**Ctrl-1**), Schlachtruf (**Shift-X**).
-2. Sturmangriff (**R**) zum Start.
+1. Kampfhaltung (**Ctrl-1**), Schlachtruf (**Shift-X**), wenn du die Wut hast.
+2. Sturmangriff (**R**) zum Start. Blutrausch (**F1**, ab 10), wenn du wenig Wut hast.
 3. Verwunden (**Shift-Z**), wenn der Gegner eine Weile lebt.
 4. Überwältigen (**2**, ab 12), sobald es aufleuchtet.
 5. Tödlicher Stoß (**3**, ab 40), sobald er bereit ist; heb 30 Wut dafür auf.
-6. Siegesrausch (**F2**, ab 20), nachdem du einen Gegner getötet hast, wenn dir Gesundheit fehlt.
-7. Zwei Gegner: Weitreichende Stöße (**Q**, ab 30), dann Spalten (**Shift-4**, ab 20). Vor 30: Donnerknall (**Shift-1**).
-8. Wut übrig: Heldenhafter Stoß (**1**).
+6. Zerschmettern (**Shift-C**, ab 20) direkt nach einem normalen Schlag.
+7. Gegner unter 20 % Gesundheit: Hinrichten (**4**, ab 24), wenn du die Wut nicht für den nächsten Gegner brauchst.
+8. Siegesrausch (**F2**, ab 20), nachdem du einen Gegner getötet hast, wenn dir Gesundheit fehlt.
+9. Zwei Gegner: Weitreichende Stöße (**Q**, ab 30), dann Spalten (**Shift-4**, ab 20). Vor 30: Donnerknall (**Shift-1**).
+10. Wut übrig: Heldenhafter Stoß (**1**).
 **Alle 10 Stufen:**
 - 10: Heldenhafter Stoß (**1**), Sturmangriff (**R**), Verwunden (**Shift-Z**), Donnerknall (**Shift-1**), Kniesehne (**V**), Schlachtruf (**Shift-X**), Blutrausch (**F1**). Danach Überwältigen (**2**) mit 12, Demoralisierender Ruf (**Shift-2**) mit 14.
 - 20: Siegesrausch (**F2**), Spalten (**Shift-4**), Zerschmettern (**Shift-C**), Gegenschlag (**C**). Danach Hinrichten (**4**) mit 24, Aufspießender Stoß (**F3**, ein Talent) mit 25: ein besonders harter Treffer gegen Riesen und Drachkin. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
@@ -547,19 +550,20 @@ Ab Stufe 1. Du trägst eine große Zweihandwaffe und stehst fast immer in Kampfh
 - 60: wieder stärkere Ränge; nichts Neues für diese Rolle.
 **Anfängerfehler:**
 - Die ganze Zeit Heldenhafter Stoß (**1**) drücken. Dieser Schlag gibt keine Wut, also bleibt nichts für Tödlicher Stoß oder Überwältigen übrig.
-- Zerschmettern (**Shift-C**) vor dem Talent Verbessertes Zerschmettern: 1,5 Sekunden Zauberzeit, die deinen normalen Schlag verzögert. Die meisten Guides lassen es bis dahin weg.
+- Zerschmettern (**Shift-C**) zu einem beliebigen Zeitpunkt vor dem Talent Verbessertes Zerschmettern (35): 1,5 Sekunden Zauberzeit, die deinen normalen Schlag verzögert. Die Guides sind sich nicht einig; Icy Veins nutzt es direkt nach einem normalen Schlag.
 - Mit einer Zweihandwaffe eine Unterbrechung auf **E** suchen. Schildhieb braucht einen Schild; deine Unterbrechung ist Zuschlagen (38, Berserkerhaltung).]] },
 			{ band = 2, title = "Furor: Schaden mit zwei Waffen", body = [[
 Eine Waffe in jeder Hand, ab Stufe 20 (Beidhändigkeit beim Lehrer). Bis dahin nimm deine beste Waffe (eine Zweihandwaffe ist in Ordnung) und spiel wie Waffen. Furor wird richtig stark mit Wirbelwind (36) und Blutdurst (40). Du brauchst zwei gute Waffen. Wirbelwind, Zuschlagen, Abfangen und Berserkerwut wirken nur in Berserkerhaltung, also wechselst du oft die Haltung.
 **Einfache Reihenfolge (ab 36; davor spiel wie Waffen):**
-1. Schlachtruf (**Shift-X**). Blutrausch (**F1**) für Wut.
-2. Sturmangriff (**R**) in Kampfhaltung (**Ctrl-1**).
+1. Schlachtruf (**Shift-X**), wenn du die Wut hast.
+2. Sturmangriff (**R**) in Kampfhaltung (**Ctrl-1**), dann Blutrausch (**F1**) für Wut.
 3. Todeswunsch (**Shift-3**, ab 30) auf einen starken Gegner.
-4. Berserkerhaltung (**Ctrl-3**): Wirbelwind (**2**, ab 36), sobald er bereit ist.
+4. Berserkerhaltung (**Ctrl-3**, ab 30): Wirbelwind (**2**, ab 36), sobald er bereit ist.
 5. Blutdurst (**3**, ab 40), sobald er bereit ist. Die Guides sind sich uneinig, welcher der beiden zuerst kommt.
-6. Siegesrausch (**F2**), nachdem du einen Gegner getötet hast, wenn dir Gesundheit fehlt.
-7. Wut übrig: Heldenhafter Stoß (**1**); auf zwei Gegner Spalten (**Shift-4**).
-8. Wenig Wut: Tollkühne Schwünge (**Shift-F1**, ab 25; kostet Gesundheit).
+6. Gegner unter 20 % Gesundheit: Hinrichten (**4**, ab 24).
+7. Siegesrausch (**F2**, ab 20), nachdem du einen Gegner getötet hast, wenn dir Gesundheit fehlt.
+8. Wut übrig: Heldenhafter Stoß (**1**); auf zwei Gegner Spalten (**Shift-4**, ab 20).
+9. Wenig Wut und Gesundheit übrig: Tollkühne Schwünge (**Shift-F1**, ab 25; kostet Gesundheit).
 **Alle 10 Stufen:**
 - 10: nichts Neues für diese Rolle: Du spielst wie Waffen, mit einer Waffe.
 - 20: Beidhändigkeit beim Lehrer: Jetzt kann eine Waffe in deine andere Hand. Durchdringendes Heulen (**Shift-R**, ein Talent): verlangsamt alle Gegner in deiner Nähe. Siegesrausch (**F2**), Spalten (**Shift-4**). Danach Hinrichten (**4**) mit 24, Tollkühne Schwünge (**Shift-F1**, ein Talent) mit 25. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.

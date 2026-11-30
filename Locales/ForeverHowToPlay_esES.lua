@@ -220,22 +220,22 @@ El Guerrero tiene **Ira** en lugar de maná. Ganas Ira cuando golpeas y cuando t
 Una **actitud** es una forma de luchar que activas con una tecla. Siempre estás en una actitud. Algunos hechizos solo funcionan en una o dos actitudes. Las teclas de MH cambian solas: en otra actitud, la misma tecla lanza otro hechizo. Si una tecla no tiene nada para tu actitud, no hace nada (sin error).
 - **Actitud de batalla** (1): tu actitud para luchar normalmente.
 - **Actitud defensiva** (10, de una misión): la actitud para tanquear. Solo aquí tienes Irritar.
-- **Actitud rabiosa** (30, de la misión "La Reyerta"). Aquí E pasa a ser Zurrar y R pasa a ser Interceptar.
+- **Actitud rabiosa** (30, de la misión "La Reyerta"). Aquí R pasa a ser Interceptar y, desde el 38, E pasa a ser Zurrar.
 - **Maestría táctica** (14, pasiva, no haces nada): conservas hasta 10 de Ira al cambiar de actitud.
 - Ninguna tecla cambia tu actitud por sí sola. Tú eliges la actitud; las teclas la siguen.]] },
 		{ "Niveles 1-10: tus botones", [[
-- **1** = Golpe heroico (nivel 1): tu golpe principal, en todas las actitudes.
+- **1** = Golpe heroico (nivel 1): para la Ira que te sobra, en todas las actitudes. Cuesta 15 de Ira y sustituye a tu siguiente golpe normal, y ese golpe entonces no da Ira. Un combate empieza con 0 de Ira: te la dan tus golpes normales.
 - **Ctrl-1** = Actitud de batalla (1): actívala y déjala activa.
-- **Shift-X** = Grito de guerra (1): un buff. Un **buff** es un efecto bueno sobre ti o sobre un amigo. Póntelo antes de un combate.
+- **Shift-X** = Grito de guerra (1): un buff. Un **buff** es un efecto bueno sobre ti o sobre un amigo. Póntelo antes de un combate si todavía tienes Ira; si no, al principio del combate.
 - **R** = Embestir (4): corres hacia un enemigo para empezar un combate. Solo funciona en Actitud de batalla, y no cuando ya estás luchando.
 - **Shift-Z** = Desgarrar (4): un **sangrado**: daño durante unos segundos. Actitud de batalla y Actitud defensiva.
 - **Shift-1** = Trueno (6): golpea a varios enemigos a la vez. Actitud de batalla y Actitud defensiva. Reutilización de 6 segundos.
 - **V** = Seccionar (8): ralentiza mucho al enemigo durante 15 segundos. Actitud de batalla y Actitud rabiosa.
-- **F1** = Sanguinario (10): te da Ira enseguida y un poco más durante unos segundos. Cuesta un poco de salud. Reutilización de 1 minuto.
+- **F1** = Sanguinario (10): te da Ira enseguida y un poco más durante unos segundos. Cuesta más o menos una quinta parte de tu salud. Reutilización de 1 minuto.
 - **Nivel 10, Actitud defensiva** (de una misión): **Ctrl-2** la activa. La misma misión da **5** = Hender armadura y, en Actitud defensiva, **F** = Irritar. **Provocar** = hacer que el enemigo te ataque a ti. Reutilización de 8 segundos.
 - Disparar arco, Disparar arma de fuego, Disparar ballesta y Lanzar van en tus propias teclas Alt (bloque D). Recibes el que va con tu arma a distancia. Úsalo para hacer **pull**: golpear a un enemigo desde lejos, para que venga hacia ti.]] },
 		{ "Orden sencillo", [[
-Activa Actitud de batalla (Ctrl-1), Grito de guerra (Shift-X). Entra con Embestir (R). Desgarrar (Shift-Z), y luego Golpe heroico (1) una y otra vez. ¿Varios enemigos? Trueno (Shift-1).]] },
+Activa Actitud de batalla (Ctrl-1), Grito de guerra (Shift-X). Entra con Embestir (R). Desgarrar (Shift-Z). ¿Te sobra Ira? Golpe heroico (1). ¿Varios enemigos? Trueno (Shift-1).]] },
 		{ "Lo que llega después", [[
 - 12: Abrumar en 2 (Actitud de batalla; después de que el enemigo esquive), Azote de escudo en E: tu **interrupción** (detiene el hechizo de un enemigo).
 - 14: Revancha en 2 (Actitud defensiva), Grito desmoralizador en Shift-2. 16: Falsa arremetida en F (Actitud de batalla), Bloquear con escudo en Z (Actitud defensiva). 18: Desactivar en V (Actitud defensiva).
@@ -510,14 +510,15 @@ Antes del combate: Marca de lo salvaje (**Shift-X**; Regalo de lo salvaje en gru
 			{ band = 3, title = "Protección: tanque", body = [[
 Desde el nivel 10 (Actitud defensiva, de una misión; la misma misión da Irritar y Hender armadura). El **tanque** es al que golpean los enemigos, para que el resto del grupo esté a salvo. Llevas un arma de una mano y un escudo. **Amenaza** = las ganas que tiene un enemigo de atacarte; como tanque la necesitas en cada enemigo. Las guías no se ponen de acuerdo sobre qué árbol sube de nivel más rápido en solitario: algunas dicen que Protección es el más rápido, otras dicen que en solitario es más lento. Empieza a funcionar hacia el nivel 16, cuando tienes Bloquear con escudo junto a Revancha.
 **Orden sencillo:**
-1. Actitud defensiva (**Ctrl-2**), Grito de guerra (**Shift-X**). Sanguinario (**F1**) para tener Ira al empezar.
-2. Haz **pull**. **Pull** = golpear a un enemigo desde lejos, para que venga hacia ti. Embestir (**R**) solo funciona en Actitud de batalla (**Ctrl-1**); después vuelve a Actitud defensiva (**Ctrl-2**). Con Vanguardia (desde el 25) Embestir también funciona en Actitud defensiva. O haz pull con tu arma a distancia (bloque D).
-3. Varios enemigos: Grito desmoralizador (**Shift-2**, desde el 14) una vez, Trueno (**Shift-1**) cada vez que esté listo.
-4. Bloquear con escudo (**Z**, desde el 16), y Revancha (**2**, desde el 14) en cuanto se ilumine.
-5. Embate con escudo (**3**, desde el 40) cada vez que esté listo.
-6. Hender armadura (**5**) en tu objetivo principal; hasta 5 acumulaciones en un jefe.
-7. Irritar (**F**) cuando un enemigo ataca a otra persona.
-8. Ira de sobra: Golpe heroico (**1**) contra un enemigo, Mellar (**Shift-4**, desde el 20) contra dos o más.
+1. Actitud defensiva (**Ctrl-2**), Grito de guerra (**Shift-X**) si tienes la Ira. Sanguinario (**F1**) para tener Ira al empezar.
+2. Haz **pull**. **Pull** = golpear a un enemigo desde lejos, para que venga hacia ti. Embestir (**R**) solo funciona en Actitud de batalla (**Ctrl-1**); después vuelve a Actitud defensiva (**Ctrl-2**). Antes del 14 (Maestría táctica) ese cambio te hace perder la Ira, así que entonces haz pull con tu arma a distancia (bloque D). Con Vanguardia (un talento, desde el 25) Embestir también funciona en Actitud defensiva.
+3. Grito desmoralizador (**Shift-2**, desde el 14) al principio del combate, también contra un solo enemigo que pegue fuerte. Varios enemigos: Trueno (**Shift-1**) cada vez que esté listo.
+4. Desgarrar (**Shift-Z**) si el enemigo va a vivir un rato.
+5. Bloquear con escudo (**Z**, desde el 16), y Revancha (**2**, desde el 14) en cuanto se ilumine.
+6. Embate con escudo (**3**, desde el 40) cada vez que esté listo.
+7. Hender armadura (**5**) en tu objetivo principal; hasta 5 acumulaciones en un jefe.
+8. Irritar (**F**) cuando un enemigo ataca a otra persona.
+9. Ira de sobra: Golpe heroico (**1**) contra un enemigo, Mellar (**Shift-4**, desde el 20) contra dos o más.
 **Cada 10 niveles:**
 - 10: Actitud defensiva (**Ctrl-2**), Irritar (**F**), Hender armadura (**5**), Sanguinario (**F1**). Luego Azote de escudo (**E**) en el 12, Revancha (**2**) y Grito desmoralizador (**Shift-2**) en el 14, Bloquear con escudo (**Z**) en el 16, Desactivar (**V**) en el 18.
 - 20: Última posición (**X**, un talento): un 30% más de salud máxima durante 20 segundos. Ataque de la victoria (**F2**), Mellar (**Shift-4**). Luego Grito intimidador (**Shift-Q**) en el 22, Vanguardia (un talento, pasivo) en el 25, Grito desafiante (**Shift-F**) en el 26, Muro de escudo (**C**) en el 28. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
@@ -532,14 +533,16 @@ Desde el nivel 10 (Actitud defensiva, de una misión; la misma misión da Irrita
 			{ band = 1, title = "Armas: daño con una gran arma", body = [[
 Desde el nivel 1. Llevas una gran arma de dos manos y casi siempre estás en Actitud de batalla. Los grandes pasos son Golpes de barrido en el 30 y Golpe mortal en el 40. Un arma nueva es tu mayor mejora. No tienes cura propia, salvo Ataque de la victoria (desde el 20), así que ten a mano comida y vendas. Las guías no se ponen de acuerdo sobre qué árbol sube de nivel más rápido; los tres funcionan.
 **Orden sencillo:**
-1. Actitud de batalla (**Ctrl-1**), Grito de guerra (**Shift-X**).
-2. Embestir (**R**) para empezar.
+1. Actitud de batalla (**Ctrl-1**), Grito de guerra (**Shift-X**) si tienes la Ira.
+2. Embestir (**R**) para empezar. Sanguinario (**F1**, desde el 10) cuando te falte Ira.
 3. Desgarrar (**Shift-Z**), si el enemigo va a vivir un rato.
 4. Abrumar (**2**, desde el 12) en cuanto se ilumine.
 5. Golpe mortal (**3**, desde el 40) cada vez que esté listo; guarda 30 de Ira para él.
-6. Ataque de la victoria (**F2**, desde el 20) después de matar a un enemigo, cuando te falta salud.
-7. Dos enemigos: Golpes de barrido (**Q**, desde el 30), y luego Mellar (**Shift-4**, desde el 20). Antes del 30: Trueno (**Shift-1**).
-8. Ira de sobra: Golpe heroico (**1**).
+6. Embate (**Shift-C**, desde el 20) justo después de un golpe normal.
+7. Enemigo por debajo del 20% de salud: Ejecutar (**4**, desde el 24), cuando no necesites la Ira para el siguiente enemigo.
+8. Ataque de la victoria (**F2**, desde el 20) después de matar a un enemigo, cuando te falta salud.
+9. Dos enemigos: Golpes de barrido (**Q**, desde el 30), y luego Mellar (**Shift-4**, desde el 20). Antes del 30: Trueno (**Shift-1**).
+10. Ira de sobra: Golpe heroico (**1**).
 **Cada 10 niveles:**
 - 10: Golpe heroico (**1**), Embestir (**R**), Desgarrar (**Shift-Z**), Trueno (**Shift-1**), Seccionar (**V**), Grito de guerra (**Shift-X**), Sanguinario (**F1**). Luego Abrumar (**2**) en el 12, Grito desmoralizador (**Shift-2**) en el 14.
 - 20: Ataque de la victoria (**F2**), Mellar (**Shift-4**), Embate (**Shift-C**), Represalias (**C**). Luego Ejecutar (**4**) en el 24, Lanzazo (**F3**, un talento) en el 25: un golpe fuerte extra contra Giants y Dragonkin. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
@@ -549,19 +552,20 @@ Desde el nivel 1. Llevas una gran arma de dos manos y casi siempre estás en Act
 - 60: otra vez rangos más fuertes; nada nuevo para este rol.
 **Errores de principiante:**
 - Pulsar Golpe heroico (**1**) todo el rato. Ese golpe no da Ira, así que no te queda nada para Golpe mortal ni para Abrumar.
-- Embate (**Shift-C**) antes del talento Embate mejorado: 1,5 segundos de lanzamiento que retrasan tu golpe normal. La mayoría de las guías no lo usan hasta entonces.
+- Embate (**Shift-C**) en cualquier momento antes del talento Embate mejorado (35): 1,5 segundos de lanzamiento que retrasan tu golpe normal. Las guías no se ponen de acuerdo; Icy Veins lo usa justo después de un golpe normal.
 - Buscar una interrupción en **E** con un arma de dos manos. Azote de escudo necesita un escudo; tu interrupción es Zurrar (38, Actitud rabiosa).]] },
 			{ band = 2, title = "Furia: daño con dos armas", body = [[
 Un arma en cada mano, desde el nivel 20 (Doble empuñadura en el instructor). Hasta entonces, usa tu mejor arma (una de dos manos está bien) y juega como Armas. Furia se vuelve fuerte de verdad con Huracán (36) y Sed de sangre (40). Necesitas dos armas buenas. Huracán, Zurrar, Interceptar e Ira rabiosa solo funcionan en Actitud rabiosa, así que cambias de actitud a menudo.
 **Orden sencillo (desde el 36; antes, juega como Armas):**
-1. Grito de guerra (**Shift-X**). Sanguinario (**F1**) para tener Ira.
-2. Embestir (**R**) en Actitud de batalla (**Ctrl-1**).
+1. Grito de guerra (**Shift-X**) si tienes la Ira.
+2. Embestir (**R**) en Actitud de batalla (**Ctrl-1**), y luego Sanguinario (**F1**) para tener Ira.
 3. Deseo de la Muerte (**Shift-3**, desde el 30) contra un enemigo fuerte.
-4. Actitud rabiosa (**Ctrl-3**): Huracán (**2**, desde el 36) cada vez que esté listo.
+4. Actitud rabiosa (**Ctrl-3**, desde el 30): Huracán (**2**, desde el 36) cada vez que esté listo.
 5. Sed de sangre (**3**, desde el 40) cada vez que esté lista. Las guías no coinciden en cuál de estos dos va primero.
-6. Ataque de la victoria (**F2**) después de matar a un enemigo, cuando te falta salud.
-7. Ira de sobra: Golpe heroico (**1**); contra dos enemigos, Mellar (**Shift-4**).
-8. Poca Ira: Golpes temerarios (**Shift-F1**, desde el 25; cuesta salud).
+6. Enemigo por debajo del 20% de salud: Ejecutar (**4**, desde el 24).
+7. Ataque de la victoria (**F2**, desde el 20) después de matar a un enemigo, cuando te falta salud.
+8. Ira de sobra: Golpe heroico (**1**); contra dos enemigos, Mellar (**Shift-4**, desde el 20).
+9. Poca Ira y salud de sobra: Golpes temerarios (**Shift-F1**, desde el 25; cuesta salud).
 **Cada 10 niveles:**
 - 10: nada nuevo para este rol: juegas como Armas, con un arma.
 - 20: Doble empuñadura en el instructor: ahora puedes llevar un arma en la otra mano. Aullido penetrante (**Shift-R**, un talento): ralentiza a todos los enemigos cerca de ti. Ataque de la victoria (**F2**), Mellar (**Shift-4**). Luego Ejecutar (**4**) en el 24, Golpes temerarios (**Shift-F1**, un talento) en el 25. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.

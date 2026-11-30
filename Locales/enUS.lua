@@ -8432,6 +8432,14 @@ ns._mhLocales.enUS = {
 	-- 30 Nov 2026 (Rob via Sparring: "Ja"): Swipe from two enemies (was AOE3, "three or more").
 	FHOWTO_EARLY_AOE2_FMT = "Two or more enemies? %s (%s) hits up to three at once, so use it instead of a one-target attack.",
 	FHOWTO_EARLY_INTERRUPT_FMT = "Enemy casting a spell? %s (%s) stops it.",
+	-- 30 Nov 2026 (Warrior check, Rob via Sparring: "Ik volg uiteraard weer jouw advies")
+	FHOWTO_EARLY_EXECUTE_FMT = "Enemy below 20%% health? %s (%s), when you do not need the Rage for the next enemy.",
+	FHOWTO_EARLY_STRONG_FMT = "A strong enemy? %s (%s).",
+	FHOWTO_EARLY_RAGEHEALTH_FMT = "Low on Rage and health to spare? %s (%s): it costs health.",
+	FHOWTO_EARLY_GIANT_FMT = "A Giant, a Dragonkin or a mounted enemy? %s (%s) hits it extra hard.",
+	FHOWTO_EARLY_HS_RAGE_FMT = "No Rage yet? A fight starts with 0: your normal swings give Rage. %s (%s) only with Rage left over.",
+	FHOWTO_EARLY_PULL_STANCE_FMT = "Pulling? %s (%s) only works in %s (%s). Use it there, then back to %s (%s).",
+	FHOWTO_EARLY_PULL_RAGE_FMT = "Before %s (14) that switch throws away your Rage: pull with your ranged weapon instead.",
 	-- 30 Nov 2026 (Rob via Sparring 30-11: "ja op je advies"): the Bear at 10-17 (ForeverHowToPlay.lua EarlyBlock).
 	FHOWTO_EARLY_BEAR_PULL_FMT = "Pulling? %s (%s) as a caster, then %s (%s) when the enemy reaches you.",
 	FHOWTO_EARLY_BEAR_RAGE = "No Rage yet? In Bear Form you start with 0: hit 1-2 times first (your normal attack gives Rage), then the order above.",

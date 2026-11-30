@@ -216,22 +216,22 @@ O Guerreiro tem **Raiva** em vez de mana. Você ganha Raiva quando bate e quando
 Uma **postura** é um jeito de lutar que você liga com uma tecla. Você está sempre numa postura. Alguns feitiços só funcionam em uma ou duas posturas. As teclas do MH trocam sozinhas: em outra postura, a mesma tecla lança outro feitiço. Se uma tecla não tem nada para a sua postura, ela não faz nada (sem erro).
 - **Postura de Batalha** (1): sua postura para lutar normalmente.
 - **Postura de Defesa** (10, de uma missão): a postura para tanquear. Só nela você tem Provocar.
-- **Postura de Berserker** (30, da missão "A contenda"). Nela o E vira Murro e o R vira Interceptar.
+- **Postura de Berserker** (30, da missão "A contenda"). Nela o R vira Interceptar e, a partir do 38, o E vira Murro.
 - **Proficiência Tática** (14, passiva, você não faz nada): você guarda até 10 de Raiva ao trocar de postura.
 - Nenhuma tecla troca sua postura sozinha. Você escolhe a postura; as teclas acompanham.]] },
 		{ "Níveis 1-10: seus botões", [[
-- **1** = Golpe Heroico (nível 1): seu golpe principal, em toda postura.
+- **1** = Golpe Heroico (nível 1): para a Raiva que está sobrando, em toda postura. Custa 15 de Raiva e substitui seu próximo golpe normal, e esse golpe então não dá Raiva. Uma luta começa com 0 de Raiva: são seus golpes normais que dão Raiva.
 - **Ctrl-1** = Postura de Batalha (1): ligue e deixe ligada.
-- **Shift-X** = Brado de Batalha (1): um buff. Um **buff** é um efeito bom em você ou num amigo. Coloque antes de uma luta.
+- **Shift-X** = Brado de Batalha (1): um buff. Um **buff** é um efeito bom em você ou num amigo. Coloque antes de uma luta se você ainda tiver Raiva; se não, no começo da luta.
 - **R** = Investida (4): corre até um inimigo para começar uma luta. Só funciona na Postura de Batalha, e não quando você já está lutando.
 - **Shift-Z** = Dilacerar (4): um **sangramento**: dano ao longo de alguns segundos. Postura de Batalha e Postura de Defesa.
 - **Shift-1** = Trovoada (6): atinge vários inimigos de uma vez. Postura de Batalha e Postura de Defesa. Recarga de 6 segundos.
 - **V** = Cortar Tendão (8): deixa o inimigo bem lento por 15 segundos. Postura de Batalha e Postura de Berserker.
-- **F1** = Fúria Sanguinária (10): dá Raiva na hora e mais um pouco ao longo de alguns segundos. Custa um pouco de vida. Recarga de 1 minuto.
+- **F1** = Fúria Sanguinária (10): dá Raiva na hora e mais um pouco ao longo de alguns segundos. Custa mais ou menos um quinto da sua vida. Recarga de 1 minuto.
 - **Nível 10, Postura de Defesa** (de uma missão): **Ctrl-2** liga essa postura. A mesma missão dá **5** = Fender Armadura e, na Postura de Defesa, **F** = Provocar. **Provocar** = fazer o inimigo atacar você. Recarga de 8 segundos.
 - Disparar Arco, Disparar Pistola, Disparar Besta e Lançar vão em teclas Alt suas (bloco D). Você recebe o que combina com sua arma de longo alcance. Use para **puxar**: acertar um inimigo de longe, para ele vir até você.]] },
 		{ "Ordem simples", [[
-Postura de Batalha ligada (Ctrl-1), Brado de Batalha (Shift-X). Investida (R) para entrar. Dilacerar (Shift-Z), depois Golpe Heroico (1) de novo e de novo. Vários inimigos? Trovoada (Shift-1).]] },
+Postura de Batalha ligada (Ctrl-1), Brado de Batalha (Shift-X). Investida (R) para entrar. Dilacerar (Shift-Z). Raiva sobrando? Golpe Heroico (1). Vários inimigos? Trovoada (Shift-1).]] },
 		{ "O que vem depois", [[
 - 12: Subjugar no 2 (Postura de Batalha; depois que o inimigo se esquiva), Trombada com Escudo no E: sua **interrupção** (ela para o feitiço de um inimigo).
 - 14: Revanche no 2 (Postura de Defesa), Brado Desmoralizador no Shift-2. 16: Golpe Zombeteiro no F (Postura de Batalha), Levantar Escudo no Z (Postura de Defesa). 18: Desarmar no V (Postura de Defesa).
@@ -507,14 +507,15 @@ Antes da luta: Marca do Indomado (**Shift-X**; Dádiva do Indomado em grupo) e E
 			{ band = 3, title = "Proteção: tanque", body = [[
 A partir do nível 10 (Postura de Defesa, de uma missão; a mesma missão dá Provocar e Fender Armadura). O **tanque** é quem os inimigos atacam, para o resto do grupo ficar seguro. Você usa uma arma de uma mão e um escudo. **Ameaça** = o quanto um inimigo quer atacar você; como tanque, você precisa dela em cada inimigo. Os guias não concordam sobre qual árvore sobe de nível mais rápido sozinha: alguns dizem que Proteção é a mais rápida, outros dizem que ela é mais lenta sozinha. Ela pega ritmo por volta do nível 16, quando você tem Levantar Escudo junto com Revanche.
 **Ordem simples:**
-1. Postura de Defesa (**Ctrl-2**), Brado de Batalha (**Shift-X**). Fúria Sanguinária (**F1**) para ter Raiva no começo.
-2. Puxe. **Puxar** = acertar um inimigo de longe, para ele vir até você. Investida (**R**) só funciona na Postura de Batalha (**Ctrl-1**); volte para a Postura de Defesa (**Ctrl-2**) depois. Com Vanguarda (a partir do 25), Investida também funciona na Postura de Defesa. Ou puxe com sua arma de longo alcance (bloco D).
-3. Vários inimigos: Brado Desmoralizador (**Shift-2**, a partir do 14) uma vez, Trovoada (**Shift-1**) sempre que estiver pronta.
-4. Levantar Escudo (**Z**, a partir do 16), e Revanche (**2**, a partir do 14) assim que acender.
-5. Escudada (**3**, a partir do 40) sempre que estiver pronta.
-6. Fender Armadura (**5**) no seu alvo principal; até 5 acúmulos num chefe.
-7. Provocar (**F**) quando um inimigo ataca outra pessoa.
-8. Raiva sobrando: Golpe Heroico (**1**) em um inimigo, Cutilada (**Shift-4**, a partir do 20) em dois ou mais.
+1. Postura de Defesa (**Ctrl-2**), Brado de Batalha (**Shift-X**) se você tiver a Raiva. Fúria Sanguinária (**F1**) para ter Raiva no começo.
+2. Puxe. **Puxar** = acertar um inimigo de longe, para ele vir até você. Investida (**R**) só funciona na Postura de Batalha (**Ctrl-1**); volte para a Postura de Defesa (**Ctrl-2**) depois. Antes do 14 (Proficiência Tática) essa troca joga sua Raiva fora, então puxe com sua arma de longo alcance (bloco D) nessa fase. Com Vanguarda (um talento, a partir do 25), Investida também funciona na Postura de Defesa.
+3. Brado Desmoralizador (**Shift-2**, a partir do 14) no começo da luta, também contra um único inimigo que bate forte. Vários inimigos: Trovoada (**Shift-1**) sempre que estiver pronta.
+4. Dilacerar (**Shift-Z**) se o inimigo vai viver um tempo.
+5. Levantar Escudo (**Z**, a partir do 16), e Revanche (**2**, a partir do 14) assim que acender.
+6. Escudada (**3**, a partir do 40) sempre que estiver pronta.
+7. Fender Armadura (**5**) no seu alvo principal; até 5 acúmulos num chefe.
+8. Provocar (**F**) quando um inimigo ataca outra pessoa.
+9. Raiva sobrando: Golpe Heroico (**1**) em um inimigo, Cutilada (**Shift-4**, a partir do 20) em dois ou mais.
 **A cada 10 níveis:**
 - 10: Postura de Defesa (**Ctrl-2**), Provocar (**F**), Fender Armadura (**5**), Fúria Sanguinária (**F1**). Depois Trombada com Escudo (**E**) no 12, Revanche (**2**) e Brado Desmoralizador (**Shift-2**) no 14, Levantar Escudo (**Z**) no 16, Desarmar (**V**) no 18.
 - 20: Último Recurso (**X**, um talento): 30% mais vida máxima por 20 segundos. Ímpeto da Vitória (**F2**), Cutilada (**Shift-4**). Depois Brado Intimidador (**Shift-Q**) no 22, Vanguarda (um talento, passivo) no 25, Brado Desafiador (**Shift-F**) no 26, Muralha de Escudos (**C**) no 28. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis.
@@ -529,14 +530,16 @@ A partir do nível 10 (Postura de Defesa, de uma missão; a mesma missão dá Pr
 			{ band = 1, title = "Armas: dano com uma arma grande", body = [[
 A partir do nível 1. Você usa uma arma grande de duas mãos e quase sempre fica na Postura de Batalha. Os grandes passos são Golpes a Esmo no 30 e Golpe Mortal no 40. Uma arma nova é o seu maior ganho. Você não tem cura própria, a não ser Ímpeto da Vitória (a partir do 20), então comida e ataduras continuam úteis. Os guias não concordam sobre qual árvore sobe de nível mais rápido; as três funcionam.
 **Ordem simples:**
-1. Postura de Batalha (**Ctrl-1**), Brado de Batalha (**Shift-X**).
-2. Investida (**R**) para começar.
+1. Postura de Batalha (**Ctrl-1**), Brado de Batalha (**Shift-X**) se você tiver a Raiva.
+2. Investida (**R**) para começar. Fúria Sanguinária (**F1**, a partir do 10) quando estiver com pouca Raiva.
 3. Dilacerar (**Shift-Z**), se o inimigo vai viver um tempo.
 4. Subjugar (**2**, a partir do 12) assim que acender.
 5. Golpe Mortal (**3**, a partir do 40) sempre que estiver pronto; guarde 30 de Raiva para ele.
-6. Ímpeto da Vitória (**F2**, a partir do 20) depois de matar, quando falta vida.
-7. Dois inimigos: Golpes a Esmo (**Q**, a partir do 30), depois Cutilada (**Shift-4**, a partir do 20). Antes do 30: Trovoada (**Shift-1**).
-8. Raiva sobrando: Golpe Heroico (**1**).
+6. Batida (**Shift-C**, a partir do 20) logo depois de um golpe normal.
+7. Inimigo abaixo de 20% de vida: Executar (**4**, a partir do 24), quando você não precisa da Raiva para o próximo inimigo.
+8. Ímpeto da Vitória (**F2**, a partir do 20) depois de matar, quando falta vida.
+9. Dois inimigos: Golpes a Esmo (**Q**, a partir do 30), depois Cutilada (**Shift-4**, a partir do 20). Antes do 30: Trovoada (**Shift-1**).
+10. Raiva sobrando: Golpe Heroico (**1**).
 **A cada 10 níveis:**
 - 10: Golpe Heroico (**1**), Investida (**R**), Dilacerar (**Shift-Z**), Trovoada (**Shift-1**), Cortar Tendão (**V**), Brado de Batalha (**Shift-X**), Fúria Sanguinária (**F1**). Depois Subjugar (**2**) no 12, Brado Desmoralizador (**Shift-2**) no 14.
 - 20: Ímpeto da Vitória (**F2**), Cutilada (**Shift-4**), Batida (**Shift-C**), Retaliação (**C**). Depois Executar (**4**) no 24, Golpe Lanceador (**F3**, um talento) no 25: um golpe extra forte em Gigantes e Draconianos. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis.
@@ -546,19 +549,20 @@ A partir do nível 1. Você usa uma arma grande de duas mãos e quase sempre fic
 - 60: graus mais fortes de novo; nada novo para esta função.
 **Erros de iniciante:**
 - Apertar Golpe Heroico (**1**) o tempo todo. Esse golpe não dá Raiva, então não sobra nada para Golpe Mortal ou Subjugar.
-- Batida (**Shift-C**) antes do talento Batida Aprimorada: 1,5 segundo de conjuração, que atrasa seu golpe normal. A maioria dos guias pula ela até lá.
+- Batida (**Shift-C**) num momento qualquer antes do talento Batida Aprimorada (35): 1,5 segundo de conjuração, que atrasa seu golpe normal. Os guias não concordam; o Icy Veins usa logo depois de um golpe normal.
 - Procurar uma interrupção no **E** com uma arma de duas mãos. Trombada com Escudo precisa de um escudo; sua interrupção é Murro (38, Postura de Berserker).]] },
 			{ band = 2, title = "Fúria: dano com duas armas", body = [[
 Uma arma em cada mão, a partir do nível 20 (Empunhar Duas Armas no treinador). Até lá, use sua melhor arma (uma de duas mãos serve) e jogue como Armas. Fúria fica forte de verdade com Redemoinho (36) e Sede de Sangue (40). Você precisa de duas armas boas. Redemoinho, Murro, Interceptar e Raiva Incontrolada só funcionam na Postura de Berserker, então você troca de postura muitas vezes.
 **Ordem simples (a partir do 36; antes disso, jogue como Armas):**
-1. Brado de Batalha (**Shift-X**). Fúria Sanguinária (**F1**) para ter Raiva.
-2. Investida (**R**) na Postura de Batalha (**Ctrl-1**).
+1. Brado de Batalha (**Shift-X**) se você tiver a Raiva.
+2. Investida (**R**) na Postura de Batalha (**Ctrl-1**), depois Fúria Sanguinária (**F1**) para ter Raiva.
 3. Desejo de Matar (**Shift-3**, a partir do 30) num inimigo forte.
-4. Postura de Berserker (**Ctrl-3**): Redemoinho (**2**, a partir do 36) sempre que estiver pronto.
+4. Postura de Berserker (**Ctrl-3**, a partir do 30): Redemoinho (**2**, a partir do 36) sempre que estiver pronto.
 5. Sede de Sangue (**3**, a partir do 40) sempre que estiver pronta. Os guias divergem sobre qual dos dois vem primeiro.
-6. Ímpeto da Vitória (**F2**) depois de matar, quando falta vida.
-7. Raiva sobrando: Golpe Heroico (**1**); em dois inimigos, Cutilada (**Shift-4**).
-8. Pouca Raiva: Golpes Imprudentes (**Shift-F1**, a partir do 25; custa vida).
+6. Inimigo abaixo de 20% de vida: Executar (**4**, a partir do 24).
+7. Ímpeto da Vitória (**F2**, a partir do 20) depois de matar, quando falta vida.
+8. Raiva sobrando: Golpe Heroico (**1**); em dois inimigos, Cutilada (**Shift-4**, a partir do 20).
+9. Pouca Raiva e vida de sobra: Golpes Imprudentes (**Shift-F1**, a partir do 25; custa vida).
 **A cada 10 níveis:**
 - 10: nada novo para esta função: você joga como Armas, com uma arma.
 - 20: Empunhar Duas Armas no treinador: agora uma arma pode ir na sua outra mão. Uivo Perfurante (**Shift-R**, um talento): deixa lentos todos os inimigos perto de você. Ímpeto da Vitória (**F2**), Cutilada (**Shift-4**). Depois Executar (**4**) no 24, Golpes Imprudentes (**Shift-F1**, um talento) no 25. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis.

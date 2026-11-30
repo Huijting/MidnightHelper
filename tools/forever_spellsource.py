@@ -69,6 +69,8 @@ def main():
     # (RaceMasks set: the Priest's race spells, Berserking ...). Printed as a count, never silently.
     skip = re.compile(r"^(Engrave |Journeyman Riding|Secrets of |Activate (Primary|Secondary) Spec|Equip Transmog)")
     dropped = 0
+    tr = trainer_ids()
+    trainer_auto = 0
     for r in fr.rows(b, "SkillLineAbility"):
         sp, mask = I(r["Spell"]), I(r["ClassMask"])
         if skip.match(names.get(sp, "")) or I(r.get("RaceMasks_0")) or I(r.get("RaceMasks_1")):
@@ -78,13 +80,18 @@ def main():
             if mask & bit:
                 cls_of[sp].add(c)
                 if I(r["AcquireMethod"]) == 2:
+                    # 30 Nov 2026 (Warrior check T12): no SpellLevels row and on the trainer list (Dual Wield 20,
+                    # Plate Mail 40) = a trainer spell, not "auto at level 1"
+                    if sp not in level and sp in tr.get(c, {}):
+                        trainer_auto += 1
+                        continue
                     auto[c][sp] = level.get(sp) or 1
+    print("auto rows without a level that the trainer teaches (left to the trainer): %d" % trainer_auto)
     learned_by = defaultdict(set)  # spell -> learn spells that teach it
     for r in fr.rows(b, "SpellEffect"):
         if I(r["Effect"]) == 36 and I(r["EffectTriggerSpell"]) > 0:
             learned_by[I(r["EffectTriggerSpell"])].add(I(r["SpellID"]))
     print("left out (runes, riding, spec switch, transmog, race-only rows): %d SkillLineAbility rows" % dropped)
-    tr = trainer_ids()
     quest = defaultdict(dict)
     for sp, learners in learned_by.items():
         for c in cls_of.get(sp, ()):
