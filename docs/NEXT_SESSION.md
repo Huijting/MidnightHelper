@@ -1,5 +1,17 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): class-controleur stap 1 gebouwd (`run class_check`; alleen melden)
+
+Rob via Sparring: *"Ja, jouw advies."* (plan stap 1: controles 2, 4, 6 en 1). `tools/class_check_dump.lua` (offline alle
+Forever-schermen: 2 indelingen × 9 classes × 3 richtingen × level 1-60 = 3240) + `tools/class_check.py` (DB2 wowf):
+C1 eerste stap kost Rage/combo points zonder uitleg (SpellPower; + NAKIJKEN: Keep-on die Rage kost), C2 next-swing zonder
+uitlegregel (SpellMisc Attributes_0 0x4), C4 macro leest vorm-voorwaarde na een vormwissel / castsequence naar een vorm
+zonder "!", C6 "Spell (**Key**)" en die toets castt hem niet. Elke controle met tegencontrole (Maul/Wrath, Eviscerate/
+Sinister Strike, Heroic Strike, synthetische macro's); IGNORE-lijst leeg. Eerste run 30 nov: alle controles OK, 0
+paneelfouten, 22565 C6-paren: 12 FOUT (Warrior Heroic Strike vanaf 8, Cleave vanaf 20: geen "next swing"-regel; alle
+richtingen/indelingen) en 6 NAKIJKEN (Warrior Battle Shout bij "Keep on" kost Rage). Meldingen + advies bij Sparring;
+NIETS gerepareerd. Controles 3 en 5 nog niet. Niet in de lint (eerst Robs ja op het advies).
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): Forever "Rest first"-melding zegt nu "jouw" mana/leven (`/reload`; geen tag)
 
 Rob via Sparring: *"Ja, jouw advies."* De melding komt als je een VIJAND aanklikt; "20% mana. Drink first" las (vooral

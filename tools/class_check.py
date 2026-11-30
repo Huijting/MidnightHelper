@@ -1,0 +1,259 @@
+# -*- coding: utf-8 -*-
+"""The Forever class checker: every class / direction / level / layout of "What to press", against Blizzard's data.
+
+Rob, 30 Nov 2026, via Sparring 30-11: "Nu passen we elke keer dingen aan die ik aan het spelen ben, maar hoe doen we dat
+met andere klasses die ik niet speel? … Anders dan moet ik echt alles gaan spelen" → plan → "Ja, jouw advies." (step 1:
+checks 2, 4, 6 and 1 of the plan; 3 and 5 later). It only REPORTS. Nothing is changed by it.
+
+Each check is a kind of mistake found by playing (30 Nov 2026), now looked for in every class:
+  C1  the first step of the order costs something you do not have when a fight starts (Rage, combo points), and no line
+      explains it and nothing before it gives Rage            DB2 SpellPower (PowerType 1 Rage in tenths, 4 combo points)
+  C2  a "next swing" attack (Maul, Heroic Strike, Raptor Strike, Cleave …) in the order without a line that says it lands
+      on your next swing                                        DB2 SpellMisc Attributes_0 bit 0x4
+  C4  a macro that changes form / stance / stealth and then reads a form condition in the same press (the /cancelform
+      bug: Rob measured "T1 0 0"), or a castsequence into a form without "!"                text of the macros only
+  C6  a "Spell (**Key**)" on the panel whose key's macro does not cast that spell                text of the macros only
+Every DB2 check first proves itself on spells that are sure to be in and out (positive and negative control). A failed
+control = that check says nothing ("control broken"), never a silent pass.
+
+Usage (front door):  run class_check            report (FOUT = a real mistake of a known kind, NAKIJKEN = look at it)
+                     run class_check --keep     also keep the raw dump (tools' cache folder) for reading
+"""
+import io
+import os
+import re
+import shutil
+import subprocess
+import sys
+from collections import OrderedDict, defaultdict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import gamedata as gd  # noqa: E402
+import forever_reagents as fr  # noqa: E402
+
+LUA_DEFAULT = r"C:\Users\RobHu\AppData\Local\Programs\Lua\bin\lua.exe"
+DUMP = os.path.join(gd.CACHE, "class_check_dump.txt")
+
+# Numbers / cases that are right on purpose, with the reason. Printed, never silently dropped.
+# key: (check, class, English spell name)
+IGNORE = {
+}
+
+# Spells that give Rage at once: a Rage step after one of these is fine (Enrage, GEMETEN ronde B 30 Nov; Bloodrage and
+# Charge: their own tooltips, AFGELEID until a control measures them).
+RAGE_GIVERS = {"Enrage", "Bloodrage", "Charge"}
+# Form / stance / stealth spells (English names), for C4.
+FORMS = ["Bear Form", "Dire Bear Form", "Cat Form", "Travel Form", "Aquatic Form", "Moonkin Form", "Battle Stance",
+         "Defensive Stance", "Berserker Stance", "Stealth", "Prowl", "Shadowform", "Ghost Wolf"]
+COND = re.compile(r"\[[^\]]*(bonusbar|stance|form|stealth)[^\]]*\]")
+
+
+def lua_exe():
+    return shutil.which("lua") or shutil.which("lua5.1") or (LUA_DEFAULT if os.path.isfile(LUA_DEFAULT) else None)
+
+
+def dump():
+    exe = lua_exe()
+    if not exe:
+        gd.die("no Lua found (PATH or %s)" % LUA_DEFAULT)
+    os.makedirs(os.path.dirname(DUMP), exist_ok=True)
+    r = subprocess.run([exe, os.path.join(HERE, "class_check_dump.lua"), ROOT.replace("\\", "/") + "/", DUMP],
+                       capture_output=True)
+    out = (r.stdout + r.stderr).decode("utf-8", "replace").strip()
+    if r.returncode != 0:
+        gd.die("dump failed: " + out)
+    print("dump: " + out)
+    ids, screens, cur = {}, [], None
+    with io.open(DUMP, encoding="utf-8") as f:
+        for line in f:
+            p = line.rstrip("\n").split("\t")
+            t = p[0]
+            if t == "I":
+                ids[p[1]] = [int(x) for x in p[2].split(",") if x]
+            elif t == "S":
+                cur = {"lay": p[1], "cls": p[2], "band": int(p[3]), "lv": int(p[4]), "seq": [], "keep": [], "situ": [],
+                       "macro": {}, "text": "", "err": None}
+                screens.append(cur)
+            elif t == "Q":
+                cur["seq"].append({"en": p[2], "code": p[3], "label": p[4]})
+            elif t == "K":
+                cur["keep"].append({"en": p[1], "code": p[2]})
+            elif t == "U":
+                cur["situ"].append({"text": p[1], "ens": [x for x in p[2].split(",") if x]})
+            elif t == "M":
+                cur["macro"][p[1]] = p[2]
+            elif t == "X":
+                cur["text"] = p[1]
+            elif t == "E":
+                cur["err"] = p[1]
+    return ids, screens
+
+
+def db2(build):
+    power = defaultdict(list)  # spell -> [(type, cost)]
+    for r in fr.rows(build, "SpellPower"):
+        power[fr.I(r["SpellID"])].append((fr.I(r["PowerType"]), fr.I(r["ManaCost"])))
+    attr0 = {fr.I(r["SpellID"]): fr.I(r["Attributes_0"]) for r in fr.rows(build, "SpellMisc")}
+    return power, attr0
+
+
+def first_id(ids, en):
+    lst = ids.get(en) or []
+    return lst[0] if lst else None
+
+
+class Report:
+    def __init__(self):
+        self.items = OrderedDict()  # (kind, check, cls, band, lay, msg) -> levels
+
+    def add(self, kind, check, s, msg):
+        key = (kind, check, s["cls"], s["band"], s["lay"], msg)
+        self.items.setdefault(key, []).append(s["lv"])
+
+    @staticmethod
+    def ranges(lvs):
+        lvs = sorted(set(lvs))
+        out, a = [], lvs[0]
+        for i in range(1, len(lvs) + 1):
+            if i == len(lvs) or lvs[i] != lvs[i - 1] + 1:
+                out.append("%d" % a if a == lvs[i - 1] else "%d-%d" % (a, lvs[i - 1]))
+                if i < len(lvs):
+                    a = lvs[i]
+        return ",".join(out)
+
+    def show(self):
+        by = defaultdict(list)
+        for (kind, check, cls, band, lay, msg), lvs in self.items.items():
+            by[cls].append((kind, check, band, lay, msg, lvs))
+        n = {"FOUT": 0, "NAKIJKEN": 0}
+        for cls in sorted(by):
+            print("\n== %s" % cls)
+            for kind, check, band, lay, msg, lvs in sorted(by[cls], key=lambda x: (x[0] != "FOUT", x[1], x[2], x[3])):
+                n[kind] += 1
+                print("  %-8s %s  richting %d  %-4s  level %s: %s" % (kind, check, band, lay, self.ranges(lvs), msg))
+        return n
+
+
+def main():
+    b = gd.latest_build("wowf")
+    print("forever build %s" % b)
+    ids, screens = dump()
+    power, attr0 = db2(b)
+    rep = Report()
+    errs = [s for s in screens if s["err"]]
+    print("screens %d, panel errors %d" % (len(screens), len(errs)))
+    for s in errs[:5]:
+        print("  ERROR %s %s %d %d: %s" % (s["lay"], s["cls"], s["band"], s["lv"], s["err"][:160]))
+
+    def rage(en):
+        sid = first_id(ids, en)
+        return sid and any(t == 1 and c > 0 for t, c in power.get(sid, []))
+
+    def combo(en):
+        sid = first_id(ids, en)
+        return sid and any(t == 4 for t, c in power.get(sid, []))
+
+    def nextswing(en):
+        sid = first_id(ids, en)
+        return sid is not None and bool(attr0.get(sid, 0) & 0x4)
+
+    # ---- controls (GEMETEN 30 Nov 2026: Maul 6807 Rage 150 + bit 0x4; Eviscerate 2098 a combo-point row; Wrath 5176,
+    # Sinister Strike 1752 neither)
+    ctl = {
+        "C1 rage": rage("Maul") and not rage("Wrath"),
+        "C1 combo": combo("Eviscerate") and not combo("Sinister Strike"),
+        "C2": nextswing("Maul") and nextswing("Heroic Strike") and not nextswing("Wrath"),
+    }
+    synth_bad = "#showtooltip | /cancelform [bonusbar:3] | /cast [bonusbar:3,@player] Rejuvenation; Healing Touch"
+    synth_ok = "#showtooltip | /cast [bonusbar:3,@player] Rejuvenation; [nobonusbar:1/2/3] Healing Touch"
+
+    def c4(body):
+        lines = [l.strip() for l in body.split(" | ")]
+        changed = False
+        for l in lines:
+            if changed and COND.search(l):
+                return "after a form/stance change in the same press it reads %s" % COND.search(l).group(0)
+            if l.startswith("/cancelform") or l.startswith("/cancelaura"):
+                changed = True
+            m = re.match(r"/cast(?:sequence)?\s+(?:\[[^\]]*\]\s*)?(?:reset=\S+\s+)?(.*)$", l)
+            if m:
+                for part in re.split(r"[;,]", m.group(1)):
+                    name = re.sub(r"^\s*(\[[^\]]*\]\s*)*", "", part).strip()
+                    if l.startswith("/castsequence") and name.lstrip("!") in FORMS and not name.startswith("!"):
+                        return "castsequence into %s without \"!\" (a press while in it switches it off)" % name
+                    if name.lstrip("!") in FORMS and l.startswith("/cast ") and len(lines) > lines.index(l) + 1:
+                        changed = True
+        return None
+
+    ctl["C4"] = c4(synth_bad) is not None and c4(synth_ok) is None
+    # C6 is a plain "does the key's macro name the spell" test: proven on one pair that is in and one that is not.
+    ctl["C6"] = ("Maul" in "#showtooltip | /cast [bonusbar:3] Maul; Wrath") and not ("Maul" in "#showtooltip | /cast Wrath")
+    for k, v in ctl.items():
+        print("  control %-9s -> %s" % (k, "OK" if v else "FAIL (this check says nothing)"))
+
+    label_pat = re.compile(r"([A-Z][A-Za-z' :-]+?) \(\*\*([^*]+)\*\*\)")
+    c6_checked = 0
+    for s in screens:
+        if s["err"]:
+            continue
+        cls = s["cls"]
+        seq = s["seq"]
+        situ_text = " ".join(u["text"] for u in s["situ"])
+        # C1: first step needs Rage / combo points
+        if seq and ctl["C1 rage"] and ctl["C1 combo"]:
+            first = seq[0]["en"]
+            before = {k["en"] for k in s["keep"]}
+            explained = "No Rage yet?" in situ_text
+            if rage(first) and not explained and not (before & RAGE_GIVERS) and ("C1", cls, first) not in IGNORE:
+                rep.add("FOUT", "C1", s, "first step %s costs Rage (SpellPower, type 1) and a fight starts with 0; "
+                        "no line explains it and nothing before it gives Rage" % first)
+            # NAKIJKEN, not FOUT: a "Keep on" spell that costs Rage — out of a fight you have 0 (ronde B, 30 Nov: Rage runs
+            # away outside a fight), so "switch it on before" cannot work; in a fight it can.
+            for k in s["keep"]:
+                if rage(k["en"]) and ("C1", cls, k["en"]) not in IGNORE:
+                    rep.add("NAKIJKEN", "C1", s, "Keep on: %s costs Rage, and out of a fight you have 0 — "
+                            "the line reads as 'before the fight'" % k["en"])
+            if combo(first) and ("C1", cls, first) not in IGNORE:
+                rep.add("FOUT", "C1", s, "first step %s needs combo points (SpellPower type 4) and a fight starts "
+                        "with 0" % first)
+        # C2: next-swing attack without a "next swing" line
+        if ctl["C2"]:
+            for k in seq:
+                if nextswing(k["en"]) and ("C2", cls, k["en"]) not in IGNORE:
+                    said = any(k["en"] in u["text"] and "next swing" in u["text"] for u in s["situ"])
+                    if not said:
+                        rep.add("FOUT", "C2", s, "%s (%s) is a next-swing attack (SpellMisc bit 0x4) and no line "
+                                "says it lands on your next swing" % (k["en"], k["label"]))
+        # C4: macro reads a form condition after changing form
+        if ctl["C4"]:
+            for code, body in s["macro"].items():
+                why = c4(body)
+                if why:
+                    rep.add("FOUT", "C4", s, "macro %s: %s  [%s]" % (code, why, body[:140]))
+        # C6: "Spell (**Key**)" on the panel whose key does not cast it
+        lab2code = {k["label"]: k["code"] for k in seq}
+        for m in label_pat.finditer(s["text"]):
+            name, label = m.group(1).strip(), m.group(2)
+            code = lab2code.get(label) or label.upper()
+            body = s["macro"].get(code)
+            if body is None or not ctl["C6"]:
+                continue
+            c6_checked += 1
+            if name not in body and ("C6", cls, name) not in IGNORE:
+                rep.add("FOUT", "C6", s, "the panel says %s (%s), but key %s casts: %s" % (name, label, code, body[:120]))
+    print("  C6 checked %d spell+key pairs" % c6_checked)
+    for k, why in IGNORE.items():
+        print("  on purpose %s: %s" % ("/".join(k), why))
+    n = rep.show()
+    print("\nRESULT: %d FOUT, %d NAKIJKEN (grouped by class/direction/layout; levels as ranges)" % (n["FOUT"], n["NAKIJKEN"]))
+    if "--keep" not in sys.argv:
+        try:
+            os.remove(DUMP)
+        except OSError:
+            pass
+
+
+if __name__ == "__main__":
+    main()
