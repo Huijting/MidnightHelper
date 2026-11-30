@@ -41,21 +41,27 @@ from Retail to **Forever** and install it there as well. You get help made for l
   keys you can press now, the order to press them in, what to learn at your trainer right now (and how much money you
   still need), and your next new spell with its key. Every level in the texts reads "lvl", so you see at a glance when a
   spell comes.
-- **What to press, on your screen**: a small panel with that same order and the lines for low health or mana. Drag it
-  where you like, size it with Shift+scroll, lock it with the lock. On by itself under level 10; switch it on for any
-  level on the *Keys & macros* tab or with `/mh order`.
+- **What to press, on your screen**: a small panel that looks like an action bar, checked for every class, level by
+  level. *Keep on* shows your aura, aspect, armor or buff; the order shows what you press against one enemy, with a
+  second row for several enemies; *When needed* has a line for every situation: an enemy casting (your interrupt),
+  low health or mana, trouble, a strong enemy. Hover an icon for the explanation. When a class quest gives a spell you
+  need now (pet, poisons, totems, demons, Cat Form), the panel says so, with *Show the way*. Drag it where you like,
+  size it with Shift+scroll, lock it with the lock. On by itself under level 10; switch it on for any level on the
+  *Keys & macros* tab or with `/mh order`.
 - **Which weapon?** for every class: which weapon kinds suit you, which you can already use, and where you learn the
   others, for your level and race. The stats line says what counts most for you first: weapon damage per second, or
   spell damage and healing.
 - **Class quests for all nine classes**, step by step with the arrow: from the level 1 note that sends you to your
-  trainer to druid forms, warlock demons, shaman totems, hunter pets, weapon quests and more. *Do this now* tells you
+  trainer to druid forms, warlock demons, shaman totems, hunter pets, weapon quests and more; the arrow moves on to the
+  next step by itself. *Do this now* tells you
   what to bring before the trip, and a card you can move shows the step you are on, in your class colour: how you get
   there, the nearest place to kill or collect, and which of your other characters have the item you need.
 - **Your race**: what your race gives you, for your own class.
 - **Your trainer**: when you level up, the trainer page in the overview shows every new spell with its rank, its price
   and the key it lands on; *Show the way* points the arrow to your nearest class trainer who can teach you something
-  (218 trainers known). At the trainer: *Train all*, a cross above your trainer, spells from a class quest marked as
-  such, and *You just learned*, a short list that asks per spell: on your bars now, later or never. A button that still
+  (218 trainers known). Learn a spell that opens new trainer spells (Cat Form opens Shred) and MH tells you at once.
+  At the trainer: *Train all* (it asks for a second click), a cross above your trainer, spells from a class quest marked
+  as such, and *You just learned*, a short list that asks per spell: on your bars now, later or never. A button that still
   casts an old rank gets a calm orange edge. Which weapons you may learn and where: `/mh weapons`.
 
 #### Keys, macros and buffs
@@ -88,7 +94,8 @@ from Retail to **Forever** and install it there as well. You get help made for l
 - **Professions**: where you get a recipe or an ingredient (and a warning when the answer may be old Classic data),
   what to make for your next skill point, an arrow to your profession trainer, and a card per profession: what it
   does, the tool it needs and where to buy it. Forgot your Skinning Knife? MH names the nearest vendor the moment the
-  game says you need it. *Route to 300* shows the whole way up for each profession, with one shopping list.
+  game says you need it. *Route to 300* shows the whole way up for each profession, with one shopping list; a tool it
+  needs is bought or made once, right before the step that needs it.
 - **Reagents, ammo and bags**: MH tells you when you run short of a class reagent or of ammo, with the nearest seller
   and a big alert before you run out, and when there is a usable or bigger bag in your bags.
 

@@ -1,5 +1,10 @@
 # Midnight Helper — waar we staan
 
+🔴 **Rob: CF-description plakken (Markdown, hele tekst vervangen)** — `CURSEFORGE_DESCRIPTION.md` is bijgewerkt voor
+5.14.0 (30 nov, op Robs vraag "is er een nieuwe description ??" via Sparring): What to press per klasse (Keep on, rij voor
+meer vijanden, When needed, class-quest-regel), pijl volgt de keten, trainer-melding (Cat Form → Shred), Train all tweede
+klik, beroepen-tools één keer. CurseForge → project → Description → Markdown → alles vervangen → opslaan.
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): RELEASE 5.14.0 (Rob via Sparring 30-11: *"Go"*)
 
 Beide .toc 5.14.0, Changelog.lua + CHANGELOG_5140_1.._6 (enUS), `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.14.0.md`
