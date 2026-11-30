@@ -4235,6 +4235,13 @@ ns._mhLocales.enUS = {
 	CHANGELOG_580_9 = "Midnight: the Platynator page is gone from the Addons tab. The Details! page stays.",
 	-- 5.9.0, 24 Nov 2026 (Rob via Sparring 24-11: "release 5.9.0").
 	-- 5.9.1, 25 Nov 2026 (Rob via Sparring: "release 5.9.1"). Player things only.
+	-- 5.14.0, 30 Nov 2026 (Rob via Sparring 30-11: "Go"). Player things only.
+	CHANGELOG_5140_1 = "Forever: What to press checked for every class, level by level: situation spells are lines under When needed, not steps; a row for several enemies; Keep on holds your auras, aspects, armors and buffs.",
+	CHANGELOG_5140_2 = "Forever: the panel names the class quest you need now (pet, poisons, totems, demons, race spells, Cat Form) with Show the way, and Show the way follows the whole chain.",
+	CHANGELOG_5140_3 = "Forever: per class: Shaman totems need their Totem item, Warlock and Mage cooldowns as lines, Hunter pet first, Rogue Stealth openers, Priest healer orders, Druid Bear and Cat orders that follow your form.",
+	CHANGELOG_5140_4 = "Forever: when you learn a spell that opens new trainer spells (Cat Form opens Shred), MH tells you in chat.",
+	CHANGELOG_5140_5 = "Forever: Train all asks for a second click; professions buy or make a tool once, right before the route needs it.",
+	CHANGELOG_5140_6 = "Forever fixes: the Druid's C key in Bear and Cat Form, no teleport advice to the place you are already in (Moonglade), the wand line only with a wand, the rest warning says your mana.",
 	-- 5.13.0, 29 Nov 2026 (Rob via Sparring 29-11: "Go voor een release."). Player things only.
 	CHANGELOG_5130_1 = "Forever: help with Craftsman's Writs: what to make, whether you have it, the customer and where they stand, and what it gives. Do this now has a line per writ; Find has Writ customers. Restart the game once after updating.",
 	CHANGELOG_5130_2 = "Forever: What is what, a page that explains every Forever system in a few sentences, each with Show me. Open it with the button on Now or under the gear; Do this now has a [?] behind lines with a topic.",

@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented in this file.
 
+## 5.14.0
+
+📌 **2026-11-30, RELEASE (Rob via Sparring 30-11, letterlijk: "Go", op de vraag "Zeg 'go', dan zet de bouwchat de release
+5.14.0 in gang"; geen beta).** Commits v5.13.0..HEAD (aa08df3..3e9d30c + deze release-commit). In-game: CHANGELOG_5140_1
+t/m _6. `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.14.0.md` (byte-gelijk; zonder beta-zin zoals 5.10-5.13). Geen nieuwe
+bestanden (GEMETEN: `git diff --name-status aa08df3` alleen M in Modules) → `/reload` genoeg. Controlerondes A+B per
+klasse (alle 9), twee Fable-releasechecks (code + teksten, ronde 1 en 2), alle bewezen fouten gerepareerd. Getest door Rob
+in het spel: Druid heal-toets C als Bear (castsequence). NIET in het spel getest (offline wel: klasse-dumps, macrotest,
+planner-test): de rest.
+
+- **Forever:** What to press per klasse nagelopen (situatie-regels, AoE-rij, Keep on, class-quest-regels, interrupts,
+  standaardrichting); per klasse Warrior/Paladin/Hunter/Rogue/Priest/Shaman/Warlock/Mage/Druid; trainer-melding na een
+  nieuw geleerde req-spell; Train all tweede klik; reisplanner geen teleport naar de kaart waar je staat; class-quest-pijl
+  volgt de keten; beroepen-gereedschap één keer; Enchanting-kaart; Druid C in een gevecht terug naar je vorm.
+- Diagnose (niet voor spelers): `/mh travel` (reden "already on its landing map"), class_check-uitbreidingen.
+
 ## 5.13.0
 
 📌 **2026-11-29, RELEASE (Rob via Sparring 29-11, letterlijk: "Oké, als die zo meteen klaar is, dan krijg je bij deze een

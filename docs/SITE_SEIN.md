@@ -28,6 +28,19 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 30 nov 2026 — RELEASE 5.14.0 (What to press per klasse nagelopen, Moonglade, Train all, Cat → Shred) — GETAGD
+- Tag + commit:   v5.14.0 / (de release-commit van 30 nov, zie git log "Release 5.14.0")
+- Status:         getagd (upload bezig; de bouwchat zet dit op "staat op CurseForge" zodra de CF-API het toont)
+- Mag op de site: ja zodra het op CurseForge staat (Rob via Sparring 30-11: *"Go"*). Nieuws voor de homepage:
+                  `docs/CURSEFORGE_5.14.0.md` (= `RELEASE_NOTES.md`). Cijferstrook: versie 5.14.0, datum 30 nov 2026.
+- Speler ziet:    What to press voor alle 9 klassen nagelopen (situatie-regels i.p.v. stappen, AoE-rij, Keep on,
+                  class-quest-regels met Show the way, interrupts); chatmelding "nieuwe trainer-spells" (Cat Form → Shred);
+                  Train all vraagt een tweede klik; geen teleport-advies naar de plek waar je al bent (Moonglade);
+                  Druid C in een gevecht terug naar je vorm. *(getest door Rob: Druid C als Bear)*
+- Knoplabels:     FORDER_H_KEEP, FORDER_H_SITU, FTRAIN_ALL_CONFIRM_FMT
+- Commando's:     geen nieuwe voor spelers
+- Spel:           Forever
+
 ## 29 nov 2026 — RELEASE 5.13.0 (alle regels van 28 en 29 nov hieronder, plus de drie hieronder) — STAAT OP CURSEFORGE
 - Tag + commit:   v5.13.0 / aa08df3 (run 46258515258 groen)
 - Status:         staat op CurseForge (bestanden 9887667 Midnight, 9887706 Forever; Release; GEMETEN via de CF-API)
