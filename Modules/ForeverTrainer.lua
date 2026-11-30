@@ -418,9 +418,21 @@ local function TotemNote(token, id)
 	if not it or HasItem(it) then
 		return nil
 	end
-	local s = ns:L("FTRAIN_TOTEM_FMT"):format(TotemItemName(it) or "?", TOTEM_LEVEL[it])
+	-- 30 Nov 2026 (Shaman check N7, ronde B): the class quest data (17 Nov) knows every race's chain and its starter, in
+	-- the client's own names; TOTEM_FROM (7 Nov, English only, part of the races) is the fallback.
+	local CHAIN_OF = { [5175] = "earth", [5176] = "fire", [5177] = "water", [5178] = "air" }
+	local ch
+	if ns.ForeverClassQuestList then
+		local okQ, list = pcall(ns.ForeverClassQuestList)
+		for _, e in ipairs(okQ and type(list) == "table" and list or {}) do
+			if e.key == CHAIN_OF[it] and not ch then
+				ch = e
+			end
+		end
+	end
+	local s = ns:L("FTRAIN_TOTEM_FMT"):format(TotemItemName(it) or "?", (ch and ch.level) or TOTEM_LEVEL[it])
 	local race = select(2, UnitRace("player"))
-	local from = GetLocale() == "enUS" and TOTEM_FROM[it] and TOTEM_FROM[it][race]
+	local from = (ch and ch.startAt) or (GetLocale() == "enUS" and TOTEM_FROM[it] and TOTEM_FROM[it][race])
 	if from then
 		s = s .. " " .. ns:L("FTRAIN_TOTEM_FROM_FMT"):format(from)
 	end

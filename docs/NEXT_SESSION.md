@@ -1,5 +1,28 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): Shaman-controleronde gebouwd (A 8 FOUT/12 TWIJFEL, B 19 bevestigd + N1-N9) + wand-regel (`/reload`; geen tag)
+
+Vaste ja (Sparring) op B's adviezen. `ForeverHowToPlay.lua`: `TOTEM_ITEM` + `HasTotemItem` (5175-5178; K geeft geen
+toets voor een totem zonder item, F2), `TotemNeeds` in Learn now/Next (N6), `QUEST_WANT.SHAMAN` (Stoneskin/Searing/
+Healing Stream, poort ook onder 10, F1) + `want["chain:air"]` zolang 5178 ontbreekt (N8; `ForeverClassQuestList` geeft
+nu `key` en `startAt`). AoE: Ele `drop1` Fire Nova/Chain Lightning (F3); Enh Lightning Bolt alleen met Maelstrom
+Weapon 408498 (`ifKnown`, N2; id uit ForeverTalentNext, niet apart in DB2 gemeten). ORDER_EXTRA: `step` (Earth Shock blijft
+Enh-stap, F5), `pair` (één regel twee iconen: Earthbind/Frost Shock band 1, Cure Poison/Cure Disease healer; F4/N3/N4),
+Flame Shock = Enh-groepsregel (N1), LM/RotF "A strong enemy?" (T1), NS "Emergency?" (T2), LHW in heal (F6), Resto
+solo-regel `soloKey` (T3). `ORDER_ALIAS` Lightning↔Water Shield (F8). `KEEP_ALWAYS` wapenbuff met `word`/`notBand`
+(Windfury vanaf 30, anders Rockbiter; niet voor Ele/Resto, ook onder 10 via `band`; F7/N9), Rockbiter-noot "in a
+group: Flametongue" (`KEEP_NOTE` met client-naam). Tooltips: Enh Lightning Bolt (T6), shock-cooldown op Flame Shock
+(T8), Magma op Searing in de AoE-rij (T12). `DEFAULT_BAND.SHAMAN = 2` (T5). Resto-tekst alleen Call of the Elements (T4),
+Ghost Wolf "casts faster" (T11), 6 macro's "(from level N)" (T10/N5). `ForeverTrainer.lua` TotemNote: starter + level uit
+de class-quest-data, alle rassen/talen (N7). T7/T9: zo gelaten. 8 talen (mh-writer, eigen vertalingen).
+Dump (B's eigen dump op de nieuwe code, 2040 schermen): 0 fouten, 0 dubbele labels, nooit twee shocks na elkaar.
+**Wand-regel (Mage F4 via Sparring):** alleen met een wand in slot 18 (zelfde check als ForeverMacros AttackKind);
+raakte ook de Priest. Niet in het spel gezien. 📣 Release-tekst: *Shaman: the panel now sends you to your totem quests.*
+
+**Warlock:** ronde B klaar (`C:\Users\RobHu\Tools\verhuizing\controleronde-warlock-30-11-B.md`, 24 bevestigd, N1-N7).
+Bouw volgt. Losse vondst van B: de Rogue-tekst met "Swap keys" wisselt "**1** becomes Garrote" / "**3** …" per run
+(volgorde van `pairs()`, AFGELEID) — nog niet bekeken.
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): Train all weg van de Train-knop + tweede klik (`/reload`; geen tag)
 
 Bron: Forever-vragenlijst 30 nov (Druid 20-39): "The location makes it easy to accidentally press it." Rob via

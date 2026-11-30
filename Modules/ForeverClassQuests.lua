@@ -3751,8 +3751,14 @@ function ns.ForeverClassQuestList()
 	end
 	for _, c in ipairs(chains) do
 		local s = Step(c)
-		local e = { chain = ChainName(c), level = c.level, spell = c.spell,
+		local e = { chain = ChainName(c), level = c.level, spell = c.spell, key = c.key,
 			state = (not s and "done") or (not Ready(c, level) and "later") or "now" }
+		-- 30 Nov 2026 (Shaman check N7/N8): the chain key ("air") and where the chain STARTS, in the client's own names,
+		-- for the trainer's totem note and the order panel (the Air chain has no spell).
+		local p1 = LivePlace(c.quests[1] and c.quests[1].from)
+		if p1 and p1.npc then
+			e.startAt = ("%s, %s"):format(NpcName(p1), ZoneName(p1.m))
+		end
 		-- Same parts as ForeverClassQuestNowParts: kind, npc, and `what` only for a step that is not "go to someone"
 		-- (the place is its own line on the page, so it is not in the sentence).
 		local p

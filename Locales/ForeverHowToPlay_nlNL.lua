@@ -875,7 +875,7 @@ Vooraf: weapon buff aan (blok D), Lightning Shield (**Shift-Z**), Searing Totem 
 Na het gevecht: Healing Wave (**C**). In nood tijdens het gevecht: Lesser Healing Wave (**F2**, vanaf 20).
 **Per 10 levels:**
 - 10: Rockbiter Weapon (blok D), Lightning Bolt (**1**), Earth Shock (**E**, vanaf 4), Lightning Shield (**Shift-Z**, vanaf 8). Flame Shock (**2**), Searing Totem (**5**), Strength of Earth Totem (**Shift-X**), Flametongue Weapon (blok D). Eerste talenten: Thundering Strikes en andere (passief); Mental Dexterity (passief) vanaf 15. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken. Daarna Fire Nova (**Shift-4**) op 12.
-- 20: Ghost Wolf (**R**), Frost Shock (**4**), Lesser Healing Wave (**F2**), Call of the Elements (**Ctrl-1**). Shamanistic Focus (een talent, passief): Shocks en Lightning Shield kosten 45% minder mana. Daarna Stormstrike (**1**, een talent) op 25. Flurry (een talent, passief) vanaf 25. Improved Ghost Wolf (een talent) vanaf 25: Ghost Wolf gaat sneller (direct met beide punten) en werkt ook binnen; de gidsen nemen hem op heel verschillende levels. Magma Totem (blok D) op 26.
+- 20: Ghost Wolf (**R**), Frost Shock (**4**), Lesser Healing Wave (**F2**), Call of the Elements (**Ctrl-1**). Shamanistic Focus (een talent, passief): Shocks en Lightning Shield kosten 45% minder mana. Daarna Stormstrike (**1**, een talent) op 25. Flurry (een talent, passief) vanaf 25. Improved Ghost Wolf (een talent) vanaf 25: Ghost Wolf cast sneller (direct met beide punten) en werkt ook binnen; de gidsen nemen hem op heel verschillende levels. Magma Totem (blok D) op 26.
 - 30: Windfury Weapon (blok D). Improved Stormstrike en Spirit Weapons (talenten). Grounding Totem (**X**), Call of the Ancestors (**Ctrl-2**). Daarna Windfury Totem op 32 (geen toets: gebruik de totem-balk), Chain Lightning (**Shift-1**) op 32, Maelstrom Weapon (een talent, passief) op 35.
 - 40: Rage of the Farseer (**Q**, een talent): je slaat 25 seconden lang 30% sneller; alleen je wapenklappen, niet je spells. Cooldown 3 minuten. Niet elke gids neemt hem op 40: sommige gaan eerst in Restoration voor mana. Call of the Spirits (**Ctrl-3**), mail-armor, een sterkere Windfury Weapon. Daarna Grace of Air Totem op 42 (geen toets: gebruik de totem-balk).
 - 50: sterkere ranks van Windfury Weapon, Rockbiter Weapon, Earth Shock, Lightning Bolt en Strength of Earth Totem; niets nieuws voor deze rol.
@@ -887,7 +887,7 @@ Na het gevecht: Healing Wave (**C**). In nood tijdens het gevecht: Lesser Healin
 			{ band = 3, title = "Restoration: healer", body = [[
 Vanaf level 1: Healing Wave heb je vanaf het begin, en het is je hoofd-heal tijdens het levelen. De gidsen raden niet aan om alleen als Restoration te levelen (vijanden gaan langzaam dood), maar in een groep is hij goed. Tussen dungeons door quest je met Lightning Bolt en Flame Shock. Riptide is een talent, op z'n vroegst 40. Een Shaman kan Poison en Disease weghalen, maar geen curses en geen magie.
 **Simpele volgorde (in een groep):**
-Vooraf: Water Shield (**Shift-Z**, vanaf 20). Totems neer: Call of the Elements (**Ctrl-1**, vanaf 20) of Healing Stream Totem (**F4**, vanaf 20).
+Vooraf: Water Shield (**Shift-Z**, vanaf 20). Totems neer: Call of the Elements (**Ctrl-1**, vanaf 20), vóór de pull.
 1. Riptide (**Shift-F1**, vanaf 40) op de tank of op wie schade krijgt.
 2. Chain Heal (**Shift-2**, vanaf 40) op datzelfde doel als meer mensen gewond zijn.
 3. Healing Wave (**C**) voor één persoon of de tank.

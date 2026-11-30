@@ -25,6 +25,26 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 30 nov — FOREVER Shaman-controleronde + wand-regel (`/reload`)
+
+- [ ] Shaman level 4-9 zonder Earth-quest gedaan: in het paneel "You get Stoneskin Totem from a class quest: do it now."
+      met Show the way. Hetzelfde later voor Fire (10) en Water (20); op 30 zonder Air Totem: "You get Air Totem …".
+- [ ] Shaman zonder Fire Totem in je tassen: Searing Totem en Fire Nova staan NIET in de rij; "Learn now"/"Next" zegt
+      bij een totem "(needs the Fire Totem)".
+- [ ] Enhancement: Keep on = Rockbiter Weapon (block D) "(in a group: Flametongue Weapon)", vanaf 30 Windfury Weapon.
+      Elemental/Restoration: géén wapenbuff in Keep on.
+- [ ] Enhancement 10+: in de rij Earth Shock (E), geen Flame Shock; bij "When needed" "In a group? Flame Shock (2) one
+      time, Earth Shock the next: take turns."
+- [ ] Elemental 20+: één regel "Enemy coming at you? Earthbind Totem (V) or Frost Shock (4) slows it." met twee iconen.
+      Elemental 12+: Fire Nova staat alleen in de rij "3 or more enemies".
+- [ ] Restoration 22+: "A bad effect on a friend? Cure Poison … or Cure Disease … removes it." (twee iconen);
+      30+: "Emergency? Nature's Swiftness (Shift-3), then Healing Wave."
+- [ ] Shaman met Water Shield (talent): Keep on toont Water Shield (Shift-Z).
+- [ ] Trainer-venster, Shaman zonder Totem-item: de regel zegt bij wie de quest begint, ook als je Dwarf of Skyborne bent
+      en ook op een niet-Engelse client.
+- [ ] Mage of Priest zonder wand: géén regel "Enemy almost dead, or low on mana? Shoot …". Met wand in het
+      ranged-slot: de regel is er weer.
+
 ## 30 nov — FOREVER Train all: weg van de Train-knop, tweede klik (`/reload`)
 
 - [ ] Open je class trainer: de knop **Train all** staat nu linksonder ónder het venster (niet meer onder Train).

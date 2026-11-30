@@ -887,7 +887,7 @@ Before you start: weapon buff on (block D), Lightning Shield (**Shift-Z**), Sear
 After the fight: Healing Wave (**C**). Emergency during a fight: Lesser Healing Wave (**F2**, from 20).
 **Per 10 levels:**
 - 10: Rockbiter Weapon (block D), Lightning Bolt (**1**), Earth Shock (**E**, from 4), Lightning Shield (**Shift-Z**, from 8). Flame Shock (**2**), Searing Totem (**5**), Strength of Earth Totem (**Shift-X**), Flametongue Weapon (block D). First talents: Thundering Strikes and others (passive); Mental Dexterity (passive) from 15. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner. Then Fire Nova (**Shift-4**) at 12.
-- 20: Ghost Wolf (**R**), Frost Shock (**4**), Lesser Healing Wave (**F2**), Call of the Elements (**Ctrl-1**). Shamanistic Focus (a talent, passive): Shocks and Lightning Shield cost 45% less mana. Then Stormstrike (**1**, a talent) at 25. Flurry (a talent, passive) from 25. Improved Ghost Wolf (a talent) from 25: Ghost Wolf is faster (instant with both points) and works indoors too; the guides take it at very different levels. Magma Totem (block D) at 26.
+- 20: Ghost Wolf (**R**), Frost Shock (**4**), Lesser Healing Wave (**F2**), Call of the Elements (**Ctrl-1**). Shamanistic Focus (a talent, passive): Shocks and Lightning Shield cost 45% less mana. Then Stormstrike (**1**, a talent) at 25. Flurry (a talent, passive) from 25. Improved Ghost Wolf (a talent) from 25: Ghost Wolf casts faster (instant with both points) and works indoors too; the guides take it at very different levels. Magma Totem (block D) at 26.
 - 30: Windfury Weapon (block D). Improved Stormstrike and Spirit Weapons (talents). Grounding Totem (**X**), Call of the Ancestors (**Ctrl-2**). Then Windfury Totem at 32 (no key: use the totem bar), Chain Lightning (**Shift-1**) at 32, Maelstrom Weapon (a talent, passive) at 35.
 - 40: Rage of the Farseer (**Q**, a talent): you hit 30% faster for 25 seconds; only your weapon hits, not your spells. Cooldown 3 minutes. Not every guide takes it at 40: some first go into Restoration for mana. Call of the Spirits (**Ctrl-3**), mail armor, a stronger Windfury Weapon. Then Grace of Air Totem at 42 (no key: use the totem bar).
 - 50: stronger ranks of Windfury Weapon, Rockbiter Weapon, Earth Shock, Lightning Bolt and Strength of Earth Totem; nothing new for this role.
@@ -899,7 +899,7 @@ After the fight: Healing Wave (**C**). Emergency during a fight: Lesser Healing 
 		{ band = 3, title = "Restoration: healer", healer = true, body = [[
 From level 1: Healing Wave is there from the start, and it is your main heal while levelling. The guides do not advise levelling alone as Restoration (enemies die slowly), but it is good in a group. Between dungeons you quest with Lightning Bolt and Flame Shock. Riptide is a talent, 40 at the earliest. A Shaman can remove Poison and Disease, but no curses and no magic.
 **Simple order (in a group):**
-Before you start: Water Shield (**Shift-Z**, from 20). Totems down: Call of the Elements (**Ctrl-1**, from 20) or Healing Stream Totem (**F4**, from 20).
+Before you start: Water Shield (**Shift-Z**, from 20). Totems down: Call of the Elements (**Ctrl-1**, from 20), before the pull.
 1. Riptide (**Shift-F1**, from 40) on the tank or on whoever takes damage.
 2. Chain Heal (**Shift-2**, from 40) on that same target when more people are hurt.
 3. Healing Wave (**C**) for one person or the tank.
@@ -2078,10 +2078,16 @@ local NEXT_SWING = { ["Maul"] = true, ["Heroic Strike"] = true, ["Cleave"] = tru
 local KEEP_NOTE = { ["Battle Shout"] = "FHOWTO_EARLY_KEEP_RAGE",
 	-- 30 Nov 2026 (Druid check T1): the Druid's buffs work only as a caster, so before Bear/Cat Form
 	["Mark of the Wild"] = "FHOWTO_EARLY_KEEP_CASTER", ["Gift of the Wild"] = "FHOWTO_EARLY_KEEP_CASTER",
-	["Thorns"] = "FHOWTO_EARLY_KEEP_CASTER" }
+	["Thorns"] = "FHOWTO_EARLY_KEEP_CASTER",
+	-- 30 Nov 2026 (Shaman F7): Icy Veins Enh "Rockbiter Weapon when solo, Flametongue Weapon in groups" (8024, client name)
+	["Rockbiter Weapon"] = { "FHOWTO_EARLY_KEEP_FLAME_FMT", 8024 } }
 --- The note of a Keep on spell for this role (" (…)" or ""): the caster note only for a role in Bear/Cat Form.
 local function KeepNoteText(en, form)
 	local key = KEEP_NOTE[en]
+	if type(key) == "table" then
+		local nm = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(key[2])) or "?"
+		return " " .. ns:L(key[1]):format(nm)
+	end
 	if not key or (key == "FHOWTO_EARLY_KEEP_CASTER" and not form) then
 		return ""
 	end
@@ -2149,10 +2155,14 @@ local AOE_ORDER = {
 	},
 	-- Shaman 3+ (Mobalytics, stillsixty). Fire Nova (12) bursts from your Fire totem, so a Fire totem goes first. Magma
 	-- Totem has no key of its own (block D), so the row names Searing Totem, which has one.
+	-- 30 Nov 2026 (Shaman check F3/N2, Rob's standing yes via Sparring): Fire Nova and Chain Lightning leave Elemental's
+	-- 1-enemy row (Icy Veins Ele: "on cooldown when fighting 3+ enemies"); Enhancement's Lightning Bolt only with the talent
+	-- Maelstrom Weapon (408498, as in ForeverTalentNext; Icy Veins Enh / Mobalytics: "at 5 stacks"), else a hard cast that
+	-- resets your swing. ifKnown = { [name] = spell id }: that step only once the id is known.
 	SHAMAN = {
-		{ band = 1, min = 3, need = { "Fire Nova", "Chain Lightning" },
+		{ band = 1, min = 3, need = { "Fire Nova", "Chain Lightning" }, drop1 = { "Fire Nova", "Chain Lightning" },
 			order = { "Searing Totem", "Fire Nova", "Chain Lightning" } },
-		{ band = 2, min = 3, need = { "Fire Nova" },
+		{ band = 2, min = 3, need = { "Fire Nova" }, ifKnown = { ["Lightning Bolt"] = 408498 },
 			order = { "Searing Totem", "Fire Nova", "Flame Shock", "Stormstrike", "Lightning Bolt" } },
 	},
 	-- Mage 3+ (Icy Veins Fire/Frost, conquestcapped)
@@ -2263,8 +2273,22 @@ local ORDER_EXTRA = {
 	-- situ = other "only in this situation" buttons of the Simple order, each with its own line (Rob's Warlock, 28 Nov:
 	-- "life tap staat ook in de volgorde, en eigenlijk moet je die gebruiken als je low op mana bent toch?"); the
 	-- Warrior's Thunder Clap ("Several enemies?") and the Shaman's Earth Shock ("for when the enemy casts") the same way.
-	SHAMAN = { heal = { "Healing Wave" }, situ = { { "Earth Shock", "FHOWTO_EARLY_INTERRUPT_FMT" },
-		{ "Mana Tide Totem", "FHOWTO_EARLY_MANA_FMT" } } },
+	-- 30 Nov 2026 (Shaman check A+B, Rob's standing yes via Sparring, ronde B's tested form): step = also a STEP of the
+	-- row for that direction (Earth Shock is Enhancement's main shock, Icy Veins Enh "Cast Earth Shock on cooldown");
+	-- pair = a second spell on the SAME line (two icons, one label: Earthbind/Frost Shock, Cure Poison/Cure Disease).
+	-- Flame Shock is for Enhancement a group line (Icy Veins Enh: "Alternate Flame Shock & Earth Shock in groups"; the
+	-- shocks share one 6 s cooldown, DB2 Category 19). Lightning Mastery / Rage of the Farseer (3 min) and Nature's
+	-- Swiftness are lines, not steps (T1/T2). Lesser Healing Wave is a heal (F6). A Resto Shaman alone: Flame Shock,
+	-- then Lightning Bolt (T3; no wand).
+	SHAMAN = { heal = { "Healing Wave", "Lesser Healing Wave" }, solo = { "Flame Shock", "Lightning Bolt" },
+		soloKey = "FHOWTO_EARLY_SOLOSH_FMT",
+		situ = { { "Earth Shock", "FHOWTO_EARLY_INTERRUPT_FMT", step = 2 },
+			{ "Earthbind Totem", "FHOWTO_EARLY_SLOW_FMT", band = 1, pair = { "Frost Shock", "FHOWTO_EARLY_SLOW2_FMT" } },
+			{ "Flame Shock", "FHOWTO_EARLY_FSHOCK_GRP_FMT", band = 2, after = { 8042 } }, -- Earth Shock
+			{ "Lightning Mastery", "FHOWTO_EARLY_STRONG_FMT" }, { "Rage of the Farseer", "FHOWTO_EARLY_STRONG_FMT" },
+			{ "Nature's Swiftness", "FHOWTO_EARLY_NSWIFT_FMT", healer = true, after = { 331 } }, -- Healing Wave
+			{ "Cure Poison", "FHOWTO_EARLY_DISPEL_FMT", healer = true, pair = { "Cure Disease", "FHOWTO_EARLY_DISPEL2_FMT" } },
+			{ "Mana Tide Totem", "FHOWTO_EARLY_MANA_FMT" } } },
 	-- 30 Nov 2026 (Warrior check A+B, Rob via Sparring: "Ik volg uiteraard weer jouw advies"): noform = not for a role in
 	-- that stance. Thunder Clap not in Berserker Stance (F6, DB2 6343 Battle+Defensive); Taunt only for the tank (N1: on F
 	-- in Battle Stance it does nothing); Execute a line, not a step (F4, Icy Veins Arms: "not into a weak mob"), not in
@@ -2324,11 +2348,19 @@ local KEEP_ONE = {
 -- 28 Nov 2026 (Fable check B3): a word in a Simple order that is no spell name but stands for the spell a block key casts
 -- now: the Paladin's "Seal (3)" = the "Seal of ..." on the block (English name pattern).
 -- 30 Nov 2026 (Priest F1): "Your big heal (C)" = whichever "... Heal" key C casts (Lesser Heal, Heal, Greater Heal).
-local ORDER_ALIAS = { PALADIN = { Seal = "^Seal of " }, PRIEST = { ["big heal"] = "Heal$" } }
+-- 30 Nov 2026 (Shaman F8): Water Shield takes over Shift-Z from Lightning Shield (a talent; DB2 408510 "Only one
+-- Elemental Shield can be active"), so a text that names one stands for whichever the key casts now.
+local ORDER_ALIAS = { PALADIN = { Seal = "^Seal of " }, PRIEST = { ["big heal"] = "Heal$" },
+	SHAMAN = { ["Lightning Shield"] = "^Water Shield$", ["Water Shield"] = "^Lightning Shield$" } }
 -- 30 Nov 2026 (Priest F3, ronde B's tested form): buffs to keep on that no Simple order names, per class; per group the
 -- first one a key casts (or the other state's spell), else known → "(block D)". Icy Veins (all three Priest guides):
 -- Fortitude and Inner Fire before every fight.
-local KEEP_ALWAYS = { PRIEST = { { "Power Word: Fortitude", "Prayer of Fortitude" }, { "Inner Fire" } } }
+-- Shaman F7/N9 (30 Nov 2026): the weapon buff the texts call "weapon buff" (no name, so it never showed). word = only
+-- when the role's order text says that word; notBand = not for those directions (Rockbiter only adds melee power and
+-- threat, DB2 8017: nothing for Elemental or Restoration; Icy Veins Ele/Resto name no weapon buff). Windfury from 30,
+-- before that Rockbiter (Mobalytics; Icy Veins Enh: "Rockbiter Weapon when solo, Flametongue Weapon in groups").
+local KEEP_ALWAYS = { PRIEST = { { "Power Word: Fortitude", "Prayer of Fortitude" }, { "Inner Fire" } },
+	SHAMAN = { { "Windfury Weapon", "Rockbiter Weapon", word = "weapon buff", notBand = { [1] = true, [3] = true } } } }
 
 --- The spell names (English, as in ns.FOREVER_SPELL_IDS) an English text names, in the order it names them (the same
 --- whole-name rules as the grey "Not learned yet" line).
@@ -2499,6 +2531,43 @@ local function KeyOfMap()
 	return keyOf
 end
 
+-- 30 Nov 2026 (Shaman check F2/N6, Rob's standing yes via Sparring; ronde B's tested table): a totem needs its element's
+-- Totem item in your bags. GEMETEN DB2 Forever 71139 SpellTotems/TotemCategory + ItemSparse 5175-5178 (Earth, Fire,
+-- Water, Air). Fire Nova bursts from your Fire totem (AFGELEID from its tooltip). A key whose totem cannot be placed is
+-- no step and no line; "Learn now" / "Next" say which item it needs.
+local TOTEM_ITEM = { ["Earthbind Totem"] = 5175, ["Stoneskin Totem"] = 5175, ["Stoneclaw Totem"] = 5175,
+	["Strength of Earth Totem"] = 5175, ["Tremor Totem"] = 5175, ["Searing Totem"] = 5176, ["Magma Totem"] = 5176,
+	["Fire Nova"] = 5176, ["Healing Stream Totem"] = 5177, ["Mana Tide Totem"] = 5177, ["Mana Spring Totem"] = 5177,
+	["Grounding Totem"] = 5178, ["Windfury Totem"] = 5178 }
+if C_Item and C_Item.RequestLoadItemDataByID then
+	for _, it in ipairs({ 5175, 5176, 5177, 5178 }) do
+		pcall(C_Item.RequestLoadItemDataByID, it)
+	end
+end
+local function HasTotemItem(it)
+	local fn = (C_Item and C_Item.GetItemCount) or GetItemCount
+	if not fn then
+		return true -- cannot tell: say nothing rather than claim it is missing
+	end
+	local ok, n = pcall(fn, it)
+	return not ok or (tonumber(n) or 0) > 0
+end
+local function TotemItemName(it)
+	local ok, n = pcall(function()
+		return (C_Item and C_Item.GetItemNameByID and C_Item.GetItemNameByID(it)) or (GetItemInfo and GetItemInfo(it))
+	end)
+	return ok and type(n) == "string" and n ~= "" and n or nil
+end
+--- " (needs the Earth Totem)" for a Shaman totem spell whose item is not in your bags, else "".
+local function TotemNeeds(token, en)
+	local it = token == "SHAMAN" and TOTEM_ITEM[en]
+	if not it or HasTotemItem(it) then
+		return ""
+	end
+	local n = TotemItemName(it)
+	return n and ns:L("FHOWTO_EARLY_NEEDS_ITEM_FMT"):format(n) or ""
+end
+
 -- 30 Nov 2026 (Rob via Sparring: "Ja, voor die kat-volgorde"): `req` means two things in the trainer data. A higher
 -- rank needs its previous rank (same name): not new, skip as before. A NEW spell can need ANOTHER spell (Shred, Rake,
 -- Ferocious Bite need Cat Form 768): new, shown once you know that spell (before, they never showed in Learn now / Next).
@@ -2541,11 +2610,13 @@ local function LearnNow(lvl, now)
 	end
 	local keyOf = KeyOfMap()
 	local items, cost = {}, 0
+	local token = UnitClass and select(2, UnitClass("player"))
 	for _, e in ipairs(out.now or {}) do
 		if NewSpell(e, now) then
 			local name = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(e.id)) or e.n
 			local k = keyOf[e.n]
-			items[#items + 1] = k and ns:L("FHOWTO_EARLY_NEXT_KEY_FMT"):format(name, KeyText(k.code)) or name
+			items[#items + 1] = (k and ns:L("FHOWTO_EARLY_NEXT_KEY_FMT"):format(name, KeyText(k.code)) or name)
+				.. TotemNeeds(token, e.n) -- Shaman N6
 			cost = cost + (tonumber(e.c) or 0)
 		end
 	end
@@ -2580,8 +2651,12 @@ local function QuestNow(lvl, want)
 	for _, e in ipairs(okQ and type(list) == "table" and list or {}) do
 		local en = e.spell and EnglishOf(e.spell)
 		local known = en and ns.ForeverKnownSpell and select(2, pcall(ns.ForeverKnownSpell, en))
-		if en and want[en] and e.level and e.level <= lvl and e.state ~= "done" and not known then
-			local name = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(e.spell)) or en
+		-- 30 Nov 2026 (Shaman check N8): a chain without a spell (the Air Totem) through want[{ item id }] by its key:
+		-- want["chain:air"] = 5178, named after that item
+		local item = e.key and want["chain:" .. e.key]
+		if ((en and want[en] and not known) or item) and e.level and e.level <= lvl and e.state ~= "done" then
+			local name = (e.spell and C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(e.spell)) or en
+				or (type(item) == "number" and TotemItemName(item)) or e.chain
 			local line = ns:L("FHOWTO_EARLY_CQ_FMT"):format(name)
 			if e.npc and e.zone then
 				line = line .. " " .. ns:L("FHOWTO_EARLY_CQ_AT_FMT"):format(e.npc, e.zone)
@@ -2659,7 +2734,8 @@ local function LiveNext(token, lvl, now)
 					if #items < 3 then
 						local name = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(e.id)) or e.n
 						local k = keyOf[e.n]
-						items[#items + 1] = k and ns:L("FHOWTO_EARLY_NEXT_KEY_FMT"):format(name, KeyText(k.code)) or name
+						items[#items + 1] = (k and ns:L("FHOWTO_EARLY_NEXT_KEY_FMT"):format(name, KeyText(k.code)) or name)
+							.. TotemNeeds(token, e.n) -- Shaman N6
 					end
 				end
 			end
@@ -2749,7 +2825,12 @@ local function EarlyBlock(token, opt)
 		local form = opt and opt.form
 		local formBy = form and now.state and now.state[form]
 		local function K(en)
-			return (formBy and formBy[en]) or now.byEn[en]
+			local kk = (formBy and formBy[en]) or now.byEn[en]
+			-- Shaman F2 (30 Nov 2026): a totem without its Totem item in your bags is no step and no line
+			if kk and token == "SHAMAN" and TOTEM_ITEM[en] and not HasTotemItem(TOTEM_ITEM[en]) then
+				return nil
+			end
+			return kk
 		end
 		if not (opt and opt.compact) then
 			local items = {}
@@ -2803,8 +2884,12 @@ local function EarlyBlock(token, opt)
 		for _, s in ipairs(extra.situ or {}) do
 			-- 30 Nov 2026: a line for one form only takes the spell out of THAT form's row (Faerie Fire: a line for the
 			-- cat, a step of the bear's pull); the same for a line of one direction, a caster or a healer
-			if SituActive(s) then
+			-- s.step (Shaman F5): for that direction the spell stays a step too; s.pair: its second spell leaves the row too
+			if SituActive(s) and not (s.step and s.step == roleBand) then
 				skip[s[1]] = true
+			end
+			if SituActive(s) and s.pair then
+				skip[s.pair[1]] = true
 			end
 		end
 		-- 30 Nov 2026 (Warrior check F5/N4, Rob: "Ik volg uiteraard weer jouw advies"): Charge works in Battle Stance only
@@ -2962,11 +3047,22 @@ local function EarlyBlock(token, opt)
 		-- Priest F3 (30 Nov 2026, ronde B's tested code): KEEP_ALWAYS, also when no order text names them
 		for _, grp in ipairs(KEEP_ALWAYS[token] or {}) do
 			local k
-			for _, n in ipairs(grp) do
+			-- Shaman F7/N9: grp.word = only when the order text says it; grp.notBand = not for those directions
+			-- (roleBand or band): under 10 the class block has no role yet, but your chosen direction counts too
+			local use = not (grp.notBand and (roleBand or band) and grp.notBand[roleBand or band])
+			if use and grp.word then
+				use = false
+				for _, sec in ipairs((opt and opt.secs) or en) do
+					if OrderPart(sec[1], sec[2]) and sec[2]:lower():find(grp.word, 1, true) then
+						use = true
+					end
+				end
+			end
+			for _, n in ipairs(use and grp or {}) do
 				k = k or K(n) or (now.alt and now.alt[n])
 			end
 			if not k then
-				for _, n in ipairs(grp) do
+				for _, n in ipairs(use and grp or {}) do
 					local ids = ns.FOREVER_SPELL_IDS and ns.FOREVER_SPELL_IDS[n]
 					if not k and ids and KnownAny(ids) then
 						local nm = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(ids[1])) or n
@@ -2978,12 +3074,12 @@ local function EarlyBlock(token, opt)
 				local txt = k.name .. " (**" .. k.label .. "**)"
 				local dup = false
 				for _, x in ipairs(keep) do
-					if x == txt then
+					if x:sub(1, #txt) == txt then
 						dup = true
 					end
 				end
 				if not dup then
-					keep[#keep + 1] = txt
+					keep[#keep + 1] = txt .. KeepNoteText(k.en, form)
 					if data then
 						data.keep[#data.keep + 1] = k
 					end
@@ -3034,6 +3130,10 @@ local function EarlyBlock(token, opt)
 				local row, rowK, seen = {}, {}, {}
 				for _, n in ipairs(a.order) do
 					local k = K(n)
+					local gate = a.ifKnown and a.ifKnown[n]
+					if gate and not KnownAny({ gate }) then
+						k = nil
+					end
 					if k and not seen[k.code] then
 						seen[k.code] = true
 						row[#row + 1] = k.name .. " (**" .. k.label .. "**)"
@@ -3202,6 +3302,40 @@ local function EarlyBlock(token, opt)
 				end
 			end
 		end
+		-- Shaman T6/T8/T12 (30 Nov 2026, ronde B: tooltips, not lines): Enhancement's Lightning Bolt is the pull (Icy
+		-- Veins Enh: "to pull enemies out of range", then "Auto-attack until the enemy dies"); the shocks share one 6 s
+		-- cooldown (DB2 Category 19); Magma Totem (block D) against several enemies (Icy Veins, Mobalytics). Client names.
+		if data and token == "SHAMAN" then
+			local function SN(id)
+				return (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(id)) or EnglishOf(id) or "?"
+			end
+			local magma = ns.FOREVER_SPELL_IDS and ns.FOREVER_SPELL_IDS["Magma Totem"]
+			local TIPS = {
+				{ en = "Lightning Bolt", ok = roleBand == 2 and not healer,
+					text = function() return ns:L("FHOWTO_EARLY_LBOLT_ENH_TIP_FMT"):format(SN(408498)) end },
+				{ en = "Flame Shock", ok = true,
+					text = function() return ns:L("FHOWTO_EARLY_SHOCKCD_TIP_FMT"):format(SN(8042), SN(8056)) end },
+				{ en = "Searing Totem", ok = aoeRow ~= nil and magma and KnownAny(magma) and HasTotemItem(5176),
+					text = function() return ns:L("FHOWTO_EARLY_MAGMA_TIP_FMT"):format(SN(8190)) end },
+			}
+			for _, t in ipairs(TIPS) do
+				local inRow = false
+				for _, list in ipairs({ seqK, aoeRow and aoeRow.ks or {} }) do
+					for _, k in ipairs(list) do
+						if k.en == t.en then
+							inRow = true
+						end
+					end
+				end
+				if t.ok and inRow then
+					local tip = t.text()
+					data.tips = data.tips or {}
+					if not (data.tips[t.en] or ""):find(tip, 1, true) then
+						data.tips[t.en] = data.tips[t.en] and (data.tips[t.en] .. " " .. tip) or tip
+					end
+				end
+			end
+		end
 		local close = extra.close and not closeIsStep and now.byEn[extra.close]
 		if close then
 			Situ(ns:L(extra.melee and "FHOWTO_EARLY_MELEE_FMT" or "FHOWTO_EARLY_NEAR_FMT")
@@ -3279,7 +3413,27 @@ local function EarlyBlock(token, opt)
 			end
 		end
 		-- 28 Nov 2026 (Rob: "ja"): the wand, only when a key of the block casts Shoot right now.
-		local wand = extra.wand and now.byEn[extra.wand]
+		-- 30 Nov 2026 (Mage check F4 via Sparring, also Priest): Shoot is known from 1, a wand is not. Only with a wand in
+		-- the ranged slot (18): weapon class 2, subclass Wand (the same check as ForeverMacros.lua AttackKind; not seen
+		-- in the game yet). Cannot tell (no API) → show it, as before.
+		local function HasWand()
+			if not (GetInventoryItemID and C_Item and C_Item.GetItemInfoInstant) then
+				return true
+			end
+			local okI, id = pcall(GetInventoryItemID, "player", 18)
+			if not okI then
+				return true
+			end
+			if not id then
+				return false
+			end
+			local okC, _, _, _, _, _, classID, subID = pcall(C_Item.GetItemInfoInstant, id)
+			if not okC or classID == nil then
+				return true
+			end
+			return classID == 2 and subID == ((Enum and Enum.ItemWeaponSubclass and Enum.ItemWeaponSubclass.Wand) or 19)
+		end
+		local wand = extra.wand and now.byEn[extra.wand] and HasWand() and now.byEn[extra.wand]
 		if wand then
 			Situ(ns:L(extra.wandKey or "FHOWTO_EARLY_WAND_FMT"):format(wand.name, "**" .. wand.label .. "**"), { wand })
 		end
@@ -3288,6 +3442,15 @@ local function EarlyBlock(token, opt)
 			-- your role's text names it. s.form = only for a role in that form (the Bear's Swipe).
 			local k = SituShown(s) and not aoeSkip[s[1]]
 				and (K(s[1]) or (named[s[1]] and now.alt and now.alt[s[1]]))
+			-- s.pair = { spell, key } (Shaman N3/N4): both known → one line, two icons, the pair's key; only the second
+			-- known (Earthbind without its Earth Totem) → that one with the line's own key
+			local k2 = s.pair and SituShown(s) and K(s.pair[1])
+			if k and k2 then
+				Situ(ns:L(s.pair[2]):format(k.name, "**" .. k.label .. "**", k2.name, "**" .. k2.label .. "**"), { k, k2 })
+				k = nil
+			elseif k2 then
+				Situ(ns:L(s[2]):format(k2.name, "**" .. k2.label .. "**"), { k2 })
+			end
 			if k then
 				-- 30 Nov 2026: s.names = spell ids whose CLIENT name goes first in the sentence (Eclipse, Wrath, Moonfire),
 				-- so no language pack hard-codes a spell name (the client-name rule)
@@ -3320,11 +3483,18 @@ local function EarlyBlock(token, opt)
 		local QUEST_WANT = { HUNTER = { "Tame Beast" }, ROGUE = { "Poisons" },
 			PRIEST = { "Desperate Prayer", "Chastise", "Divine Grace", "Feedback", "Starshards", "Elune's Grace",
 				"Hex of Weakness", "Shadowguard", "Touch of Weakness", "Dark Sacrifice", "Confounding Flash",
-				"Contingency Plan" } }
-		if lvl >= 10 then
+				"Contingency Plan" },
+			-- Shaman F1 (30 Nov 2026, ronde B): the totem quests (Earth 4, or 3 for the Skyborne; Fire 10; Water 20). Icy
+			-- Veins Enh: "Call of Fire. Complete ASAP for your Fire Totem." The Earth quest comes before 10, so no gate.
+			SHAMAN = { "Stoneskin Totem", "Searing Totem", "Healing Stream Totem" } }
+		if lvl >= 10 or token == "SHAMAN" then
 			for _, n in ipairs(QUEST_WANT[token] or {}) do
 				want[n] = true
 			end
+		end
+		-- N8: the Air quest (30) gives no spell, only the Air Totem: wanted while that item is not in your bags
+		if token == "SHAMAN" and not HasTotemItem(5178) then
+			want["chain:air"] = 5178
 		end
 		local cqLine, cqE = QuestNow(lvl, want)
 		-- Priest F2/K1 (30 Nov 2026): a healer alone gets one line with its attacks. Sparring: at most 3 icons (MEASURED in
@@ -3339,7 +3509,7 @@ local function EarlyBlock(token, opt)
 				end
 			end
 			if #ks > 0 then
-				Situ(ns:L("FHOWTO_EARLY_SOLOB_FMT"):format(table.concat(nm, " → ")), ks)
+				Situ(ns:L(extra.soloKey or "FHOWTO_EARLY_SOLOB_FMT"):format(table.concat(nm, " → ")), ks)
 			end
 		end
 		if cqLine then
@@ -3881,7 +4051,8 @@ local function RoleOrderSecs(token, lvl)
 	-- direction gets the Arms order (band 1), not the bare class order (Charge, Rend, Heroic Strike and nothing else).
 	-- Same day (Paladin check N6, Rob's choice 6 via Sparring: "jouw advies"): a Paladin without a direction gets Ret;
 	-- a Hunter BM (Hunter K9, as ForeverTalentNext already does).
-	local DEFAULT_BAND = { WARRIOR = 1, PALADIN = 3, HUNTER = 1, ROGUE = 2, PRIEST = 3 } -- Rogue Combat, Priest Shadow
+	-- Shaman T5 (30 Nov 2026): Enhancement (the guides level as Enhancement; MH's own texts say so)
+	local DEFAULT_BAND = { WARRIOR = 1, PALADIN = 3, HUNTER = 1, ROGUE = 2, PRIEST = 3, SHAMAN = 2 } -- Rogue Combat, Priest Shadow
 	if list and not band and DEFAULT_BAND[token] then
 		band = DEFAULT_BAND[token]
 	end
