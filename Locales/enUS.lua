@@ -6371,7 +6371,7 @@ ns._mhLocales.enUS = {
 	FWIW_LEGACY_B = "Legacy Points belong to your whole account: each of the 65 Legacy Challenges gives 1 point (gathering professions, Cooking, First Aid and Fishing give none). The Legacy button (key Y) opens when your first character reaches level 25. Each character spends its own points, up to 16 for now, in three trees (Professions, Adventure, Resourcefulness); in a tree, a new row opens after 5 and after 10 spent points. You unlearn them at your class trainer.",
 	FWIW_LEGACY_K = "legacy, legacy points, legacy challenge, legacy challenges, perk, perks, tree, professions, adventure, resourcefulness",
 	FWIW_CAMP_T = "Camping",
-	FWIW_CAMP_B = "Camping starts with the quest The Great Outdoors in your starting zone: sit at the fire until you get Boosted Rest. You make the fire with Cooking: a Basic Campfire Kit (Cooking 1, room for 3 camp features), a Journeyman Campfire Kit (Cooking 90, 5) or an Expert Campfire Kit (Cooking 220, 10). A camp feature is made with another profession, for example a Sharpening Wheel with Blacksmithing or a Mana Well with Alchemy. Sit at the fire for 1 minute (or craft there) for the buff (a good effect on you) Camp Benefits: 1 hour, one bonus per feature; resting at a Camp Tent gives extra rested XP, once per hour.",
+	FWIW_CAMP_B = "Camping starts with the quest The Great Outdoors in your starting zone: sit at the fire until you get Boosted Rest. You make the fire with Cooking: a Basic Campfire Kit (Cooking 1, room for 3 camp features), a Journeyman Campfire Kit (Cooking 90, 5) or an Expert Campfire Kit (Cooking 220, 10; you learn it at 200). A camp feature is made with another profession, for example a Sharpening Wheel with Blacksmithing, a Mana Well with Alchemy, or an Enchanted Lute (skill 20), Arcane Salvager (140) or Arcane Forge (300) with Enchanting. Sit at the fire for 1 minute (or craft there) for the buff (a good effect on you) Camp Benefits: 1 hour, one bonus per feature; resting at a Camp Tent gives extra rested XP, once per hour.",
 	FWIW_CAMP_K = "camp, camping, campfire, fire, camp feature, camp benefits, boosted rest, camp tent, the great outdoors, cooking, campfire kit",
 	FWIW_DUALSPEC_T = "Dual Spec",
 	FWIW_DUALSPEC_B = "Dual Spec is a second set of talents (the game calls it Secondary Talents). From level 40 your class trainer sells it. Switching takes 5 seconds of casting, and the second set starts empty.",
@@ -7876,6 +7876,14 @@ ns._mhLocales.enUS = {
 	FPROFG_DOES_ALCHEMY = "Makes potions, elixirs, flasks and weapon oils, and transmutes.",
 	FPROFG_DOES_BLACKSMITHING = "Forges weapons, mail and plate armor, and sharpening and weight stones.",
 	FPROFG_DOES_ENCHANTING = "Enchants your gear, and breaks green items down into enchanting materials.",
+	-- 30 Nov 2026 (Rob via Sparring: "Ja, jouw advies."). GEMETEN DB2 1.60.1.71139: Enchanted Lute 279976 skill 20 (Simple
+	-- Wood + Strange Dust), Blueprint: Arcane Salvager 273103 skill 140 (needs a Runed Golden Rod, category 375), Blueprint:
+	-- Arcane Forge 273116 skill 300 (Maker's Spark, 2 Large Brilliant Shard, 4 Greater Eternal Essence), Enchanting
+	-- Certification 271624 skill 300, achievements 62018-62020 "Earn 1 Legacy Point" at 150/225/300, Runed Arcanite Rod
+	-- (category 377) asked for by 78 recipes. OVERGENOMEN (helper report via Sparring, Wowhead): the quest name, Boosted
+	-- Stats, who drops the blueprints, the shared 1-hour cooldown, the Certification's price, sellers and account title.
+	FPROFG_CAMP_ENCHANTING = "Camp features (put one next to your campfire): Enchanted Lute from skill 20 (quest Camping 101: Enchanting; everyone at the fire gets Boosted Stats for 1 hour), Arcane Salvager from 140 (Blueprint: Arcane Salvager drops from Shade of the Archmage in Dalaran or Charlga Razorflank in Razorfen Kraul; it needs a Runed Golden Rod; more chance of extra materials when you disenchant) and Arcane Forge at 300 (blueprint from Nanaya in Un'Goro Crater; some top recipes need it). Camp features share a 1-hour cooldown.",
+	FPROFG_LATER_ENCHANTING = "A Legacy Point at skill 150, 225 and 300. At 300: Enchanting Certification costs 1000 Merchant's Favor (sold in Redridge Mountains and the Barrens) and gives the title \"the Enchanter\" to your whole account. Also at 300: make a Runed Arcanite Rod, which 78 recipes ask for.",
 	FPROFG_DOES_ENGINEERING = "Makes bombs, bullets, gadgets and bots.",
 	FPROFG_DOES_HERBALISM = "Picks herbs in the world.",
 	FPROFG_DOES_LEATHERWORKING = "Makes leather and mail armor, and armor kits.",

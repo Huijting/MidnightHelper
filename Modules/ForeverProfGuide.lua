@@ -35,7 +35,9 @@ local PRIMARY = { ALCHEMY = true, BLACKSMITHING = true, ENCHANTING = true, ENGIN
 local INFO = {
 	ALCHEMY = { pairs = { "HERBALISM" }, toolText = "FPROFG_TOOL_NONE_FIXED" },
 	BLACKSMITHING = { pairs = { "MINING" }, tool = "hammer" },
-	ENCHANTING = { pairs = { "TAILORING" }, toolText = "FPROFG_TOOL_SOME" },
+	-- 30 Nov 2026 (Rob via Sparring: "Ja, jouw advies."): camp features and what comes at 150/225/300 (extra lines below).
+	ENCHANTING = { pairs = { "TAILORING" }, toolText = "FPROFG_TOOL_SOME", extra = { "FPROFG_CAMP_ENCHANTING",
+		"FPROFG_LATER_ENCHANTING" } },
 	ENGINEERING = { pairs = { "MINING" }, toolText = "FPROFG_TOOL_SOME" },
 	HERBALISM = { pairs = { "ALCHEMY" }, toolText = "FPROFG_TOOL_NONE" },
 	LEATHERWORKING = { pairs = { "SKINNING" } },
@@ -279,6 +281,9 @@ function ns.ForeverProfCard(key)
 			names[#names + 1] = ns.ForeverProfName and ns.ForeverProfName(p, mine) or p
 		end
 		L[#L + 1] = ns:L("FPROFG_PAIRS_FMT"):format(table.concat(names, " / "))
+	end
+	for _, k in ipairs(info.extra or {}) do
+		L[#L + 1] = ns:L(k)
 	end
 	if not info.noCaps then
 		L[#L + 1] = ns:L("FPROFG_CAPS")

@@ -25,6 +25,12 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 30 nov — FOREVER Enchanting: kampspullen op de beroepskaart (`/reload`)
+
+- [ ] Overzicht → Professions → Enchanting: twee nieuwe regels: "Camp features …" (Enchanted Lute 20, Arcane Salvager 140,
+      Arcane Forge 300) en "A Legacy Point at skill 150, 225 and 300 …" (Certification, Runed Arcanite Rod).
+- [ ] What is what → Camping: noemt nu ook de drie Enchanting-features en "you learn it at 200" bij de Expert Campfire Kit.
+
 ## 30 nov — FOREVER Druid: MH volgt je vorm, Bear of Cat (`/reload`)
 
 Rob: *"er moet eigenlijk niet één vaste regel zijn"* → *"Ja"*. Op een Druid met richting Feral, level 20+:

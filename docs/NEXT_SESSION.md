@@ -1,5 +1,18 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): Enchanting-kampspullen op de beroepskaart + Camping-uitleg (`/reload`; geen tag)
+
+Rob via Sparring: *"Ja, jouw advies."* (punten 4 en 6). `ForeverProfGuide.lua`: INFO.ENCHANTING.extra = twee regels
+FPROFG_CAMP_ENCHANTING (Lute 20, Salvager 140, Forge 300, gedeelde cooldown 1 uur) en FPROFG_LATER_ENCHANTING (Legacy Point
+150/225/300, Certification op 300, Runed Arcanite Rod 78 recepten). FWIW_CAMP_B noemt de drie Enchanting-features en
+"Expert Campfire Kit (Cooking 220, 10; you learn it at 200)". GEMETEN DB2 71139: blauwdrukken 273103=140, 273116=300,
+273101 Expert Campfire=200 (de KIT 279974 vraagt 220: de oude tekst klopte dus, punt 6 = geen fout), Lute 279976 skill 20,
+reagents, Salvager vraagt Runed Golden Rod (375), achievements 62018-62020, Arcanite Rod 377 = 78 recepten. Clientnamen
+per taal GEMETEN (ItemSparse/AreaTable/CharTitles/SpellName per locale + Wowhead-tooltip quest 97917) en ingezet (ook esMX-
+overlay). NIET gemeten en dus weggelaten: Shaper's Terrace, Alynsia, Beneris. OVERGENOMEN (helper via Sparring): drops van
+de blauwdrukken, Boosted Stats-effect, gedeelde cooldown, prijs Certification, titel voor het hele account. Open (oud):
+esMX FWIW_CAMP_B zegt "The Great Outdoors" in het Engels; Merchant's Favor-namen niet gemeten.
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): class-controleur stap 1 gebouwd (`run class_check`; alleen melden)
 
 Rob via Sparring: *"Ja, jouw advies."* (plan stap 1: controles 2, 4, 6 en 1). `tools/class_check_dump.lua` (offline alle
