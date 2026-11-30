@@ -1,5 +1,35 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): Forever beroepen — een tool (rod) maar 1× maken (`/reload`; geen tag)
+
+Opdracht van Sparring 30-11, Robs woorden op "mag ik dit naar de bouwchat sturen?": *"klinkt goed"*. Bron: mh-research-
+rapport 30 nov (video Enchanting 1-300). GEMETEN vóór: `ForeverSkillRouteData.lua` had m7421>7, m7795>130, m13628>180,
+m13702>220 (Runed Copper/Silver/Golden/Truesilver Rod als skill-stap; ~36 parels, rods BoP).
+- `tools/forever_skillroute.py`: een recept dat een tool maakt (ItemSparse.TotemCategoryID > 0) is nooit een skill-stap.
+  Twee passes: eerst zonder tools, dan de tools die de stappen vragen (SpellTotems; plus tools die nodig zijn om die te
+  maken) als nieuwe stap `o<spell>:<item>/…` op het leermoment; een stap stopt waar zo'n tool leerbaar wordt. Een tool-
+  categorie met een item dat niemand maakt = kopen (Blacksmith Hammer 162; Forever heeft ook een gemaakte hamer 1317963 rond
+  195, die nemen we dus NIET). De items achter `:` tellen allemaal als die tool (TotemCategory type + masker: rods 1/3/7/15,
+  Truesilver telt als Copper; Runed Arcanite Rod 16207 ook). Controles in `--report`: Enchanting maakt de 4 rods 1×, geen
+  rod als stap, haalt 300, Truesilver telt als Copper; elke stap heeft zijn tool vóór zich. Alle OK.
+- GEMETEN na (zelfde schatting als in het spel, scratch `tool_cost.py`, sessie 844fe08b): Enchanting parels 36 → 2,
+  rods-materiaal 48 → 4, gewone crafts iets meer (Inferior Stamina 16 → 22, Greater Magic Wand +9, Strength 6× op 200-205).
+  Engineering: Arclight Spanner 1× op 50 (stond er eerst niet in), Gyromatic Micro-Adjustor 16× → 1× (op 175); 185-195 nu
+  Explosive Sheep 4×, Advanced Target Dummy 4×, Big Iron Bomb 6× (60 Steel Bar minder; nieuw 16 Heavy Leather, 18 Iron
+  Bar, 4 Gyrochronatom). Tussenvraag over Engineering ligt bij Sparring (mijn advies: zo laten). Alchemy, Blacksmithing,
+  Leatherworking, Tailoring, Cooking, First Aid: route byte-gelijk.
+- `ForeverSkillup.lua`: RouteSteps leest `o`; HaveTool (bags + bank); RouteText "Make X once…" (weg zodra je hem hebt),
+  RouteSimple "Now: make X once" / "Then make X once"; Next step (`Surest`) slaat tool-recepten over (TOOL uit de routedata).
+  4 nieuwe keys FSROUTE_ONCE_FMT/_NOW_ONCE_FMT/_ONCE_WHY/_THEN_ONCE_FMT in enUS, nlNL, ForeverClassQuests de/es/fr/pt/ru
+  (mh-writer; zelf vertaald, niet nagekeken; woord "tool" GEKOZEN, niet gemeten in de client).
+- Offline getest (scratch `toolroute_test.lua`, sessie 844fe08b): 9/9 OK (skill 1 zonder rods, 120 met alleen Copper,
+  250 met Truesilver = geen rod-regel, Next step op 150 geen rod, Engineering spanner + adjustor 1×). Lint 0 HARD.
+  ⚠️ AFGELEID: dat Next step op 150 vóór de fix een rod koos (de test bewijst alleen dat hij het nu niet doet).
+- NIET gedaan (Rob: later): verkoper-recepten, disenchant als eerste stap, kampspullen, Legacy-punt op 150/225/300. Ook niet:
+  de route zegt niet dat je een Blacksmith Hammer moet kopen (Engineering/Blacksmithing hebben hem nodig) — kandidaat.
+- Open uit de ochtendronde: Zygor Forever heeft een nieuwe Horde-gids Krol'dok Stronghold Quests; MH heeft daar alleen
+  Alliance (`ForeverDungeonQuestsData.lua` KROLDOK). Kandidaat, niet begonnen. 12.1.7 1 dec (VS) / 2 dec (EU): draaiboek.
+
 ## ▶▶▶ 29 nov nacht, laat (Bouwchat 29-11 (2)): Druid heal-knop op C, Ferocious Bite naar X (`/reload`; geen tag)
 
 Rob via Sparring: optie B *"En inderdaad, de healgroep op C, optie B."*, daarna optie A *"Ja, ik volg je advies."*

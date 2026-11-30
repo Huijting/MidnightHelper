@@ -26,6 +26,18 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever beroepen: een tool (rod) maar 1× maken, nooit als skill-stap (30 nov) — ✅ JA, GEBOUWD 30 nov, wacht op test
+- Bron: Sparring 30-11 (mh-research-rapport: video-vergelijking Enchanting 1-300). Robs woorden op "mag ik dit naar de
+  bouwchat sturen?": *"klinkt goed"*.
+- Gebouwd: een recept dat een tool maakt (DB2 TotemCategory, bv. de Runed rods) is nooit meer een "maak ongeveer Nx"-stap,
+  in de route én in Next step. Het wordt "maak 1× (je houdt het)" op het moment dat je het kunt leren, alleen als een
+  stap in de route die tool vraagt (DB2 SpellTotems). Een tool die een verkoper verkoopt (Blacksmith Hammer) niet. Een
+  hogere rod telt als elke lagere (TotemCategory-masker), dus met een Truesilver Rod vraagt MH geen Copper Rod meer.
+- GEMETEN (generator, dezelfde schatting als in het spel): Enchanting parels 36 → 2; Engineering Gyromatic
+  Micro-Adjustor 16× → 1×, Arclight Spanner nu 1× op 50. De andere zes beroepen ongewijzigd.
+- NIET in deze ronde (Rob: later): verkoper-recepten, disenchant als eerste stap, kampspullen, Legacy-punt op 150/225/300.
+- Spel: F. Voor wie: N (AFGELEID).
+
 ### Forever Skill up: de route eenvoudiger uitleggen (wens van Rob, 27 nov) — ✅ JA, GEBOUWD 27 nov, wacht op test
 - Bron: Rob via Sparring 27-11, letterlijk: *"Kunnen we dat eenvoudiger uitleggen?"* → op het plan (5 punten):
   *"Ja, das klappt so."*

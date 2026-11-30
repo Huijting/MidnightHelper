@@ -25,6 +25,16 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 30 nov — FOREVER beroepen: een rod maar 1× maken (`/reload`)
+
+Op een Enchanter in Forever. Open Skill up → "Route to 300" → "Show the whole route".
+- [ ] Nergens staat nog "Make about 16x Runed Golden Rod" of zoiets. Wel: **"Make Runed Golden Rod once. It is a tool: you
+      keep it…"**, maar alleen zolang je die rod (of een betere) nog niet in je tassen of bank hebt.
+- [ ] Heb je een Runed Truesilver Rod? Dan staat er geen enkele rod-regel meer in de lijst (die telt als elke lagere rod).
+- [ ] De boodschappenlijst vraagt veel minder parels dan eerst (Iridescent Pearl en Black Pearl: elk ongeveer 1).
+- [ ] Knop "Next step": hij zegt nooit "maak ongeveer Nx" van een rod.
+- [ ] Op een Engineer in Forever: de route noemt de **Arclight Spanner** 1× en de **Gyromatic Micro-Adjustor** 1×, niet 16×.
+
 ## 29 nov (nacht, laat) — FOREVER drink-knop "MH+ Drinking" voor Carola (`/reload`)
 
 Rob: *"Ja, doe die knop ook maar voor Carola."* Voor elke class met mana (niet Warrior, niet Rogue).

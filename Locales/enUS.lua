@@ -6167,6 +6167,12 @@ ns._mhLocales.enUS = {
 	FSROUTE_ALSO_FMT = "Also missing: %s.",
 	FSROUTE_THEN_MAKE_FMT = "Then make about %dx %s (skill %d to %d).",
 	FSROUTE_NOW_LEARN_FMT = "Now: learn the recipe %s first.",
+	-- 30 Nov 2026 (Rob via Sparring 30-11: "klinkt goed"): a tool (the Runed rods of Enchanting) is made once, never
+	-- as a step for skill points.
+	FSROUTE_ONCE_FMT = "Make %s once. It is a tool: you keep it, and the next recipes need it.",
+	FSROUTE_NOW_ONCE_FMT = "Now: make %s once. You have everything for it.",
+	FSROUTE_ONCE_WHY = "It is a tool: you keep it, and the next recipes need it. Making more gives you nothing.",
+	FSROUTE_THEN_ONCE_FMT = "Then make %s once (a tool you keep).",
 	FSROUTE_NOW_RANK_FMT = "Now: visit your trainer and learn the next rank. Your skill cannot go above %d until you do.",
 	FSROUTE_NOW_BOOK_FMT = "Now: get the next rank. Your skill cannot go above %d until you do. Player guides say it comes from a book or a quest, not a trainer.",
 	FSROUTE_NEXT_HEAD = "What comes next:",

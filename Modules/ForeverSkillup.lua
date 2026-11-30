@@ -50,12 +50,19 @@ local STEP_MAX = 10 -- skill points per "next step"
 --------------------------------------------------------------------------------
 -- Data
 --------------------------------------------------------------------------------
-local REC, MADE, TEACH, USEDIN -- parsed on first use
+local REC, MADE, TEACH, USEDIN, TOOL -- parsed on first use
 local function Parse()
 	if REC then
 		return
 	end
-	REC, MADE, TEACH, USEDIN = {}, {}, {}, {}
+	REC, MADE, TEACH, USEDIN, TOOL = {}, {}, {}, {}, {}
+	-- 30 Nov 2026: recipes that make a tool (the "o" steps of ForeverSkillRouteData.lua) are never a "make about Nx"
+	-- step, in the route nor in Next step: you need one, and the Runed rods are soulbound.
+	for _, packed in pairs(ns.SKILLROUTE_PACKED or {}) do
+		for s in tostring(packed):gmatch("o(%d+)") do
+			TOOL[tonumber(s)] = true
+		end
+	end
 	for entry in (ns.SKILLUP_PACKED or ""):gmatch("[^,%s]+") do
 		local s, p, y, g, made, reag = entry:match("^(%d+):(%d+):(%d+):(%d+):([%d*]+):(.*)$")
 		if s then
@@ -445,7 +452,7 @@ local function Surest(key, skill)
 	Parse()
 	local out = {}
 	for s, r in pairs(REC) do
-		if ProfKey(r) == key and Knows(s) then
+		if ProfKey(r) == key and Knows(s) and not TOOL[s] then
 			local c, ch = Colour(r, skill)
 			if ch > 0 then
 				local have = true
@@ -1055,7 +1062,16 @@ local function RouteSteps(key)
 	for part in (packed or ""):gmatch("[^,]+") do
 		local t, a, b = part:match("^(%a)(%d+)>?(%d*)$")
 		a = tonumber(a)
-		if t == "r" then
+		-- 30 Nov 2026 (Rob via Sparring 30-11: "klinkt goed"): o<spell>:<item>/<item> = make this TOOL once (the
+		-- Runed rods of Enchanting); any of those items counts as having it (a Truesilver Rod is also a Copper Rod).
+		local os, oi = part:match("^o(%d+):?([%d/]*)$")
+		if os then
+			local items = {}
+			for id in oi:gmatch("%d+") do
+				items[#items + 1] = tonumber(id)
+			end
+			out[#out + 1] = { t = "o", spell = tonumber(os), items = items }
+		elseif t == "r" then
 			out[#out + 1] = { t = "r", cap = a }
 		elseif t == "l" then
 			out[#out + 1] = { t = "l", spell = a }
@@ -1067,6 +1083,21 @@ local function RouteSteps(key)
 	end
 	ROUTES[key] = (#out > 0) and out or false
 	return ROUTES[key] or nil
+end
+
+--- A tool step ("o") is done when you have any item that counts as that tool (bags and bank, as Count reads them).
+local function HaveTool(st)
+	local items = st.items
+	if not (items and items[1]) then
+		local r = REC[st.spell]
+		items = { r and r.made }
+	end
+	for _, id in ipairs(items) do
+		if id and Count(id) > 0 then
+			return true
+		end
+	end
+	return false
 end
 
 --- About how many crafts of r from skill `from` up to `to` (1 / chance per point, the same estimate as NextStep).
@@ -1130,6 +1161,8 @@ local function RouteText(key, mine)
 				for _, s2 in ipairs(steps) do
 					if s2.t == "m" and s2.spell == st.spell and s2.to > skill then
 						later = true
+					elseif s2.t == "o" and s2.spell == st.spell and not HaveTool(s2) then
+						later = true
 					end
 				end
 				if later then
@@ -1145,6 +1178,26 @@ local function RouteText(key, mine)
 				add("  |cff9d9d9d" .. ns:L("FSROUTE_HOLE_FMT"):format(math.max(from, skill), st.to) .. "|r")
 			end
 			from = math.max(from, st.to)
+		elseif st.t == "o" then
+			-- A tool: once, never as a step for points (30 Nov 2026). Gone from the list as soon as you have it.
+			local r = REC[st.spell]
+			if r and not HaveTool(st) then
+				local line = ns:L("FSROUTE_ONCE_FMT"):format(RecipeLink(r))
+				if not marked then
+					marked = true
+					line = "|cff40ff40>>|r " .. line
+				else
+					line = "  " .. line
+				end
+				add(line)
+				for _, rg in ipairs(r.r) do
+					if not need[rg[1]] then
+						order[#order + 1] = rg[1]
+						need[rg[1]] = 0
+					end
+					need[rg[1]] = need[rg[1]] + rg[2]
+				end
+			end
 		elseif st.t == "m" then
 			local r = REC[st.spell]
 			local start = math.max(from, skill)
@@ -1249,6 +1302,13 @@ local function RouteSimple(key, mine)
 				cur = { t = "g", from = math.max(from, skill), to = st.to }
 			end
 			from = math.max(from, st.to)
+		elseif st.t == "o" then
+			-- A tool you do not have yet, at a point of the route you reached: make it once, now (30 Nov 2026).
+			local r = REC[st.spell]
+			if not cur and r and not HaveTool(st) then
+				cur = { t = "o", r = r, spell = st.spell, from = math.max(from, skill), to = math.max(from, skill),
+					crafts = 1 }
+			end
 		elseif st.t == "m" then
 			local r = REC[st.spell]
 			local start = math.max(from, skill)
@@ -1269,6 +1329,12 @@ local function RouteSimple(key, mine)
 		end
 	end
 	local stuck = cap > 0 and cap < 300 and skill >= cap
+	local function ThenLine(c)
+		if c.t == "o" then
+			return ns:L("FSROUTE_THEN_ONCE_FMT"):format(RecipeLink(c.r))
+		end
+		return ns:L("FSROUTE_THEN_MAKE_FMT"):format(c.crafts, RecipeLink(c.r), c.from, c.to)
+	end
 	if KnownCount(key) == 0 then
 		-- MH has not read your recipes yet: every step would say "learn" (Next step says the same, FSKILL_OPEN_WINDOW_FMT).
 		out.now = ns:L("FSKILL_OPEN_WINDOW_FMT"):format(ProfName(key, mine))
@@ -1289,7 +1355,7 @@ local function RouteSimple(key, mine)
 			add("|cff99ccff" .. Plain(lines[1]) .. "|r")
 		end
 		out.seller = row
-		add(ns:L("FSROUTE_THEN_MAKE_FMT"):format(cur.crafts, RecipeLink(cur.r), cur.from, cur.to))
+		add(ThenLine(cur))
 	else
 		local missing = {}
 		for _, rg in ipairs(cur.r.r) do
@@ -1298,7 +1364,10 @@ local function RouteSimple(key, mine)
 				missing[#missing + 1] = { id = rg[1], n = need - have }
 			end
 		end
-		if #missing == 0 then
+		if #missing == 0 and cur.t == "o" then
+			out.now = ns:L("FSROUTE_NOW_ONCE_FMT"):format(RecipeLink(cur.r))
+			add(ns:L("FSROUTE_ONCE_WHY"))
+		elseif #missing == 0 then
 			out.now = ns:L("FSROUTE_NOW_MAKE_FMT"):format(cur.crafts, RecipeLink(cur.r))
 			add(ns:L("FSROUTE_NOW_RANGE_FMT"):format(cur.from, cur.to))
 		else
@@ -1323,7 +1392,7 @@ local function RouteSimple(key, mine)
 				end
 				add(ns:L("FSROUTE_ALSO_FMT"):format(table.concat(parts, ", ")))
 			end
-			add(ns:L("FSROUTE_THEN_MAKE_FMT"):format(cur.crafts, RecipeLink(cur.r), cur.from, cur.to))
+			add(ThenLine(cur))
 		end
 	end
 	-- What comes next: the next rank first (that is where players get stuck), else the next recipe.

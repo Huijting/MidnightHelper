@@ -242,10 +242,53 @@ def tier(r, s):
     return 1 if s < (r[1] + r[2]) // 2 else 2  # yellow, green
 
 
-def simulate(key, rec, src, prefer):
-    """[("r", cap) | ("l", spell) | ("m", spell, to) | ("g", to)] from skill 1 to 300."""
+def tool_items(b):
+    """{item id: tool category} for every tool (ItemSparse.TotemCategoryID > 0). GEMETEN 30 Nov 2026 (1.60.1.71139):
+    Runed Copper/Silver/Golden/Truesilver Rod 373-376, Arclight Spanner 14, Blacksmith Hammer 162."""
+    out = {}
+    for r in fr.rows(b, "ItemSparse"):
+        c = fr.I(r.get("TotemCategoryID") or 0)
+        if c > 0:
+            out[fr.I(r["ID"])] = c
+    return out
+
+
+def tool_counts(b, tools):
+    """{category: sorted item ids that count as that tool}. GEMETEN 30 Nov 2026 (TotemCategory): an item counts when its
+    category has the same TotemCategoryType and a mask that holds the whole mask asked for - Runed Copper/Silver/Golden/
+    Truesilver Rod are type 3 with mask 1/3/7/15, so a Truesilver Rod is also a Copper Rod. Spanner (24, 1) and Blacksmith
+    Hammer (24, 4) are different tools."""
+    cat = {fr.I(r["ID"]): (fr.I(r["TotemCategoryType"]), fr.I(r["TotemCategoryMask"])) for r in fr.rows(b, "TotemCategory")}
+    out = {}
+    for want, (t, m) in cat.items():
+        out[want] = sorted(i for i, c in tools.items() if c in cat and cat[c][0] == t and cat[c][1] & m == m)
+    return out
+
+
+def spell_tools(b):
+    """{spell: {tool categories it needs}} from SpellTotems. GEMETEN 30 Nov 2026: 7418/14293/7457/14807 need 373
+    (copper rod), 13501 374, 13642/13661 375, 13746 ... 20015 376; Rough Copper Bomb 3923 needs 162 (Blacksmith Hammer)."""
+    out = {}
+    for r in fr.rows(b, "SpellTotems"):
+        for k in ("RequiredTotemCategoryID_0", "RequiredTotemCategoryID_1"):
+            c = fr.I(r.get(k) or 0)
+            if c > 0:
+                out.setdefault(fr.I(r["SpellID"]), set()).add(c)
+    return out
+
+
+def simulate(key, rec, src, prefer, tools=None, make=frozenset()):
+    """[("r", cap) | ("l", spell) | ("m", spell, to) | ("o", spell) | ("g", to)] from skill 1 to 300.
+
+    30 Nov 2026 (Rob via Sparring 30-11: "klinkt goed"): a recipe that makes a TOOL (an item with a TotemCategory, e.g.
+    the Runed rods of Enchanting) is never a skill step: you keep a tool, and the rods are BoP, so 16 Golden Rods were
+    16 useless rods. The tools in `make` (the ones the route needs, see ours()) become ("o", spell) = make it once, at
+    the skill where you can learn it."""
     pidx = [i + 1 for i, (k, _) in enumerate(fs.PROFS) if k == key][0]
     mine = {s: r for s, r in rec.items() if r[0] == pidx and s in src}
+    tool = {s for s, r in mine.items() if r[3] and r[3][0] in (tools or {})}
+    once = sorted((sp for sp in tool if sp in make), key=lambda sp: (1 if src[sp][0] == "K" else src[sp][1], sp))
+    placed = set()
 
     def at(sp):
         # K = comes with the profession: you know it from skill 1 (its "at" is its yellow value, not a learn skill).
@@ -263,7 +306,14 @@ def simulate(key, rec, src, prefer):
             cap += 75
             steps.append(("r", cap))
             continue
-        cands = [(sp, r) for sp, r in mine.items() if at(sp) <= s and chance(r, s) > 0]
+        for sp in once:
+            if sp not in placed and at(sp) <= s:
+                placed.add(sp)
+                if src[sp][0] != "K" and sp not in learned:
+                    steps.append(("l", sp))
+                    learned.add(sp)
+                steps.append(("o", sp))
+        cands = [(sp, r) for sp, r in mine.items() if sp not in tool and at(sp) <= s and chance(r, s) > 0]
         if not cands:
             nxt = min([at(sp) for sp, r in mine.items() if at(sp) > s and r[2] > at(sp)] or [TOP])
             nxt = min(nxt, cap)
@@ -278,6 +328,10 @@ def simulate(key, rec, src, prefer):
         # Stop where a better recipe becomes learnable (higher in the same order), so the route can switch to it.
         for sp2, r2 in mine.items():
             a = at(sp2)
+            if sp2 in tool:
+                if sp2 in once and sp2 not in placed and s < a < to:
+                    to = a  # stop where a tool becomes learnable: make it once there
+                continue
             if sp2 != sp and s < a < to and chance(r2, a) > 0 and rank((sp2, r2), a) < rank((sp, r), a):
                 to = a
         to = min(to, cap, TOP)
@@ -303,22 +357,80 @@ def pack_ours(steps):
             parts.append("l%d" % st[1])
         elif st[0] == "g":
             parts.append("g%d" % st[1])
+        elif st[0] == "o":
+            # o<spell>:<item>/<item>... = make once; done when you have any of those items (they all count as the tool)
+            parts.append("o%d" % st[1] + (":" + "/".join("%d" % i for i in st[2]) if len(st) > 2 and st[2] else ""))
         else:
             parts.append("m%d>%d" % (st[1], st[2]))
     return ",".join(parts)
 
 
-def ours(rec, routes):
+def needed_tools(steps, rec, tools, needs):
+    """The tool recipes this route needs: the ones whose tool a make step asks for (SpellTotems), plus the tools you
+    need to make those (the Silver Rod is made from a Copper Rod). Also the tool categories nobody in the route makes
+    (bought, e.g. the Blacksmith Hammer)."""
+    maker, crafted = {}, set()
+    for s, r in sorted(rec.items()):
+        if r[3] and r[3][0] in tools:
+            maker.setdefault(tools[r[3][0]], s)
+            crafted.add(r[3][0])
+    # A category with an item nobody crafts is one you buy (GEMETEN 30 Nov 2026: Blacksmith Hammer 5956, category 162,
+    # is crafted by no recipe, while Forever also has a crafted item in 162, recipe 1317963, learned near 195). Never
+    # send a player to make what a vendor sells from skill 1.
+    for item, c in tools.items():
+        if item not in crafted:
+            maker.pop(c, None)
+    want = set()
+    for st in steps:
+        if st[0] == "m":
+            want |= needs.get(st[1], set())
+    make, bought, todo = set(), set(), list(want)
+    while todo:
+        c = todo.pop()
+        sp = maker.get(c)
+        if sp is None:
+            bought.add(c)
+            continue
+        if sp in make:
+            continue
+        make.add(sp)
+        for item, _ in rec[sp][4]:
+            if item in tools:
+                todo.append(tools[item])
+        todo.extend(needs.get(sp, set()))
+    return make, bought
+
+
+def ours(rec, routes, b):
     src = sources()
-    out = OrderedDict()
+    tools, needs = tool_items(b), spell_tools(b)
+    counts = tool_counts(b, tools)
+    out, info = OrderedDict(), OrderedDict()
     for key in GUIDES.values():
         prefer = set()
         for side in routes:
             for st in routes[side].get(key, []):
                 if st[0] in ("l", "m"):
                     prefer.add(st[1])
-        out[key] = simulate(key, rec, src, prefer)
-    return out, src
+        # Pass 1 without tools, to see which tools the steps ask for; pass 2 makes those once. Then check that every
+        # step's tool is made before it (a split at a tool's learn skill can change a step).
+        first = simulate(key, rec, src, prefer, tools)
+        make, bought = needed_tools(first, rec, tools, needs)
+        steps = simulate(key, rec, src, prefer, tools, make)
+        have, late = set(), []
+        made_cat = {tools[rec[sp][3][0]]: sp for sp in make}
+        for st in steps:
+            if st[0] == "o":
+                have.add(tools[rec[st[1]][3][0]])
+            elif st[0] == "m":
+                for c in needs.get(st[1], set()):
+                    if c in made_cat and c not in have:
+                        late.append((st[1], c))
+        steps = [("o", st[1], counts.get(tools[rec[st[1]][3][0]]) or [rec[st[1]][3][0]]) if st[0] == "o" else st
+                 for st in steps]
+        out[key] = steps
+        info[key] = (bought, late)
+    return out, src, info
 
 
 def control(routes):
@@ -355,6 +467,7 @@ def emit(b, mine):
         "--   rN    train the next rank, up to N (possible from skill 50 / 125 / 200)",
         "--   lS    learn recipe S at a trainer",
         "--   mS>X  make recipe S up to skill X",
+        "--   oS:I/I  make tool recipe S once; done when you have any of the items I (they all count as that tool)",
         "--   gX    up to skill X MH has no trainer recipe that still gives points",
         "",
         "if not ns.IS_FOREVER then",
@@ -409,13 +522,18 @@ def main():
     for x in bad:
         print("     " + x)
     ok = control(routes)
-    mine, src = ours(rec, routes)
+    mine, src, info = ours(rec, routes, b)
     print("OUR route (DB2 colours, Zygor recipes preferred):")
+    late_any = False
     for key, steps in mine.items():
         holes = [st for st in steps if st[0] == "g"]
         makes = [st for st in steps if st[0] == "m"]
+        tools = [st[1] for st in steps if st[0] == "o"]
         reach = max([st[1] if st[0] == "g" else st[2] for st in steps if st[0] in "gm"] or [0])
-        print("  %-15s steps %d, make %d, holes %s, reaches %d" % (key, len(steps), len(makes), holes, reach))
+        bought, late = info[key]
+        late_any = late_any or bool(late)
+        print("  %-15s steps %d, make %d, holes %s, tools once %s, tool categories bought %s, tool too late %s, "
+              "reaches %d" % (key, len(steps), len(makes), holes, tools, sorted(bought), late, reach))
         if "--steps" in args:
             print("     " + pack_ours(steps))
     # Control on our own route: Blacksmithing starts with Rough Sharpening Stone (DB2 15/55, comes with the profession).
@@ -423,6 +541,20 @@ def main():
     ok2 = bool(bs) and bs[0][:2] == ("m", 2660) and any(st == ("r", 150) for st in bs) and \
         max(st[2] for st in bs if st[0] == "m") == TOP
     print("  control BLACKSMITHING starts with 2660, has rank 150, reaches 300 -> %s" % ("OK" if ok2 else "FAIL"))
+    # 30 Nov 2026: the four Runed rods (Copper 7421, Silver 7795, Golden 13628, Truesilver 13702) are made once, never
+    # as a skill step (GEMETEN before the fix: m7421>7, m7795>130, m13628>180, m13702>220).
+    en = mine.get("ENCHANTING", [])
+    rods = (7421, 7795, 13628, 13702)
+    ok3 = all(("o", r) in [st[:2] for st in en] for r in rods) and \
+        not any(st[0] == "m" and st[1] in rods for st in en) and max(st[2] for st in en if st[0] == "m") == TOP
+    # and a Truesilver Rod (11145) counts as the Copper Rod (mask 15 holds 1)
+    cu = [st for st in en if st[:2] == ("o", 7421)]
+    ok3 = ok3 and bool(cu) and 11145 in cu[0][2] and 6218 in cu[0][2]
+    print("  control ENCHANTING makes the 4 rods once, none as a step, reaches 300, Truesilver Rod counts as Copper "
+          "-> %s" % ("OK" if ok3 else "FAIL"))
+    if late_any:
+        print("  control every step's tool made before it -> FAIL")
+    ok2 = ok2 and ok3 and not late_any
     if "--emit" in args:
         if not (ok and ok2):
             gd.die("a positive control failed; nothing written")
