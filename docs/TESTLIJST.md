@@ -25,6 +25,12 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 30 nov — FOREVER spellbook per character opslaan (controleplan stap 1, `/reload`)
+
+- [ ] Log op elk Forever-alt ~10 seconden in (niets doen), en log daarna uit. MH bewaart vanzelf welke spells elk
+      character kent; de bouwchat leest dat uit het SavedVariables-bestand.
+- [ ] Bij de druid-trainer (na de Cat-quest): staat **Shred** erbij om te leren? (Ja/nee + wat er rood staat.)
+
 ## 30 nov — FOREVER dungeon-quests: de pijl gaat vanzelf mee (`/reload`)
 
 - [ ] Dungeon-lijst → "quests to pick up first" → **Show the way** bij één quest. Pak hem op: de pijl wijst vanzelf naar

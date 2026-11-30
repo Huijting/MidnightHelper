@@ -129,6 +129,31 @@ for c, byLv in pairs(QUEST) do
 end
 -- Spells a character starts with that the trainer list does not hold (Battle Stance 2457: the Warrior's first stance).
 local START = { WARRIOR = { "Battle Stance" } }
+-- 30 Nov 2026 (step 1, Rob: "Doen we 1, 2 en 3 tot level 60"): the one source of spells you get WITHOUT the trainer
+-- list, from DB2 (tools/forever_spellsource.py → forever_spellsource_data.lua): quest/learned spells (Claw, Prowl, Rip
+-- with Cat Form; Taunt and Sunder Armor with Defensive Stance …) join QUEST at their level; auto spells (by themselves,
+-- level 1 mostly) join START_LV. Missing file = the hand lists above only (said in the output).
+local SRC_OK, SRC = pcall(dofile, R .. "tools/forever_spellsource_data.lua")
+local START_LV = {}
+if SRC_OK and type(SRC) == "table" then
+	for c, t in pairs(SRC) do
+		QUEST[c] = QUEST[c] or {}
+		for id, lv in pairs(t.quest or {}) do
+			if NAMES[id] then
+				QUEST[c][lv] = QUEST[c][lv] or {}
+				local dup = false
+				for _, n in ipairs(QUEST[c][lv]) do dup = dup or n == NAMES[id] end
+				if not dup then table.insert(QUEST[c][lv], NAMES[id]) end
+			end
+		end
+		START_LV[c] = {}
+		for id, lv in pairs(t.auto or {}) do
+			if NAMES[id] then
+				START_LV[c][#START_LV[c] + 1] = { n = NAMES[id], l = lv }
+			end
+		end
+	end
+end
 local function esc(s) return (tostring(s or ""):gsub("\t", " "):gsub("\n", " || ")) end
 local f = assert(io.open(OUT, "w"))
 for en, ids in pairs(ns.FOREVER_SPELL_IDS) do
@@ -147,6 +172,7 @@ for _, lay in ipairs({ "12x4", "old" }) do
 				for _, e in ipairs(ns.FOREVER_TRAINER_SPELLS[c] or {}) do if e.l <= lv then KNOWN[e.n] = true end end
 				for ql, list in pairs(QUEST[c] or {}) do if lv >= ql then for _, n in ipairs(list) do KNOWN[n] = true end end end
 				for _, n in ipairs(START[c] or {}) do KNOWN[n] = true end
+				for _, s in ipairs(START_LV[c] or {}) do if s.l <= lv then KNOWN[s.n] = true end end
 				local data = {}
 				local ok, text = pcall(ns.ForeverOrderPanelLines, c, nil, data)
 				screens = screens + 1
@@ -223,4 +249,5 @@ for _, lay in ipairs({ "12x4", "old" }) do
 	end
 end
 f:close()
-print(("screens %d, errors %d"):format(screens, errors))
+print(("screens %d, errors %d; spell source (forever_spellsource_data.lua): %s"):format(screens, errors,
+	SRC_OK and "used" or ("MISSING: " .. tostring(SRC))))

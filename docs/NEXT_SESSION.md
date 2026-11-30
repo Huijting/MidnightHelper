@@ -1,5 +1,26 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): controleplan stap 1 — welke spells heb je echt per level (`/reload`; geen tag)
+
+Rob via Sparring: *"We maken trouwens nu heel veel van dit soort kleine foutjes … Dit moeten we voor zijn"* → *"Doen we
+1, 2 en 3 tot level 60 … Geen klasteksten meer naar spelers zonder een schone controleur die de controleronde gedaan
+heeft."* De release met de Druid-fixes WACHT hierop.
+- **DB2-bron** `tools/forever_spellsource.py` → `tools/forever_spellsource_data.lua` (niet in de addon): per class `auto`
+  (SkillLineAbility AcquireMethod 2, met ClassMask; Heroic Strike/Battle Stance/Wrath op 1) en `quest` (leerspells:
+  SpellEffect 36, class-spell, niet in de trainerlijst; bv. Cat Form-leerspell 1309050 → 768/5215/1082/1079 op 20,
+  Defensive Stance-quest → 71 + Taunt + Sunder Armor op 10). Weggelaten (met telling): SoD-runes, riding, spec-switch,
+  transmog, ras-rijen (464). Controles OK (Robs Druid 20 Claw/Prowl/Rip/Cat = quest 20; Shred NIET quest; HS/BS/Wrath auto 1).
+  Welke quest de leerspell geeft = serverdata (niet in DB2).
+- **class_check-dump** gebruikt die bron (quest per level; auto als startspells). Eerste run: 6× FOUT C1 Warrior level 1-3:
+  eerste stap Heroic Strike kost Rage, geen uitleg (eerder onzichtbaar: dump kende HS op 1 niet). Gemeld, NIET gerepareerd.
+- **Grondwaarheid in het spel**: `SpellbookDump.lua` bewaart nu bij elke login (Forever, 5 s na laden; ook bij
+  SPELLS_CHANGED/level-up en `/mh spellbook`) per character het spellbook (alleen echt geleerde spells,
+  Enum.SpellBookItemType.Spell) in `MidnightHelperDB.foreverSpellbooks["Naam-Realm"]` = { class, race, faction, level,
+  spells = "id|naam|rang" }. Rob: elk alt ~10 s inloggen, daarna uitloggen (SV wordt bij uitloggen geschreven).
+- Gevonden in de code (Cat 20, gemeld aan Sparring, NIET gerepareerd): `SpellsIn` leest alleen namen ≥ 4 letters (Rip
+  komt nooit in een rij, ForeverHowToPlay.lua:1744); `NewSpell` laat trainer-spells met `req` weg uit Leer nu/Next (Shred,
+  Rake, Ferocious Bite). Shred = trainer 20 met Cat Form (Blizzard 15 okt, was 22).
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): dungeon-quests — de pijl volgt de lijst vanzelf (`/reload`; geen tag)
 
 Rob via Sparring: *"ja"* (dungeon-quests ook laten volgen, zoals klus 11). `ForeverDungeonQuests.lua`: "Show the way" op

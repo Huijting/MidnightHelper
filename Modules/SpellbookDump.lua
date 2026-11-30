@@ -112,8 +112,71 @@ local function ReadAutoMap()
 	return { class = class, specID = specID, count = #names, spells = names }
 end
 
+--[[
+	30 Nov 2026 (Rob via Sparring 30-11: "We maken trouwens nu heel veel van dit soort kleine foutjes … Dit moeten we voor
+	zijn" → "Doen we 1, 2 en 3 tot level 60"): step 1 needs the GROUND TRUTH of which spells a character really has at a
+	level (Claw, Prowl and Rip rank 1 are in no trainer list). Forever only: every login (and when your spells change),
+	5 s later, this character's spellbook goes compactly into ns.db.foreverSpellbooks["Name-Realm"] = { class, race,
+	faction, level, at, spells = { "id|name|rank", … } } (one entry per character, overwritten each time). Rob logs into
+	each alt for ~10 s; tools/forever_spellsource.py reads the SavedVariables file afterwards. Reads only; no chat.
+]]
+local function CaptureForever()
+	if not ns.IS_FOREVER or type(ns.db) ~= "table" then
+		return
+	end
+	local name = UnitName and Plain(UnitName("player"))
+	local realm = GetRealmName and Plain(GetRealmName())
+	if not name or name == "" or name == UNKNOWNOBJECT then
+		return
+	end
+	local _, classFile = UnitClass("player")
+	local _, race = UnitRace("player")
+	local lines = ReadSpellbook()
+	local spells, seen = {}, {}
+	-- only learned spells: Enum.SpellBookItemType.Spell (a FutureSpell is shown greyed but not known; flyouts are no spell)
+	local SPELL = Enum and Enum.SpellBookItemType and Enum.SpellBookItemType.Spell or 1
+	for _, l in ipairs(lines) do
+		for _, s in ipairs(l.spells) do
+			if s.id and not seen[s.id] and s.type == SPELL then
+				seen[s.id] = true
+				spells[#spells + 1] = ("%s|%s|%s"):format(tostring(s.id), tostring(s.name or ""), tostring(s.rank or ""))
+			end
+		end
+	end
+	if #spells == 0 then
+		return -- the spellbook is not there yet: the next event tries again
+	end
+	table.sort(spells)
+	ns.db.foreverSpellbooks = ns.db.foreverSpellbooks or {}
+	ns.db.foreverSpellbooks[name .. "-" .. tostring(realm or "?")] = {
+		class = classFile, race = race, faction = UnitFactionGroup and UnitFactionGroup("player"),
+		level = UnitLevel and UnitLevel("player"), at = time and time() or 0,
+		build = select(4, GetBuildInfo()), spells = spells,
+	}
+end
+ns.ForeverCaptureSpellbook = CaptureForever
+
+if ns.IS_FOREVER and CreateFrame and C_Timer and C_Timer.After then
+	local pending = false
+	local ev = CreateFrame("Frame")
+	for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "SPELLS_CHANGED", "PLAYER_LEVEL_UP" }) do
+		pcall(ev.RegisterEvent, ev, e)
+	end
+	ev:SetScript("OnEvent", function()
+		if pending then
+			return
+		end
+		pending = true
+		C_Timer.After(5, function()
+			pending = false
+			pcall(CaptureForever)
+		end)
+	end)
+end
+
 function ns.DumpSpellbook()
 	ns.db = ns.db or {}
+	pcall(CaptureForever) -- 30 Nov 2026: /mh spellbook also stores this character for step 1
 	local _, classFile, classID = UnitClass("player")
 	local specIndex = ns.GetSpecialization and ns.GetSpecialization()
 	local specID, specName
