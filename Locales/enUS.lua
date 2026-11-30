@@ -8427,7 +8427,8 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_HEAL_FR_FMT = "From 36: %s (%s) heals you and keeps you in the form.",
 	FHOWTO_EARLY_OR = " or ",
 	FHOWTO_EARLY_WAND_FMT = "Low on mana? %s (%s) with your wand.",
-	FHOWTO_EARLY_LIFETAP_FMT = "Low on mana? %s (%s): turns health into mana. Only when your health is high.",
+	-- 30 Nov 2026 (Warlock check F10): the label says the condition too
+	FHOWTO_EARLY_LIFETAP_FMT = "Low on mana, health still high? %s (%s): turns health into mana.",
 	FHOWTO_EARLY_AOE_FMT = "Several enemies? %s (%s).",
 	-- 30 Nov 2026 (Rob via Sparring: "Ja"): Swipe from two enemies (was AOE3, "three or more").
 	FHOWTO_EARLY_AOE2_FMT = "Two or more enemies? %s (%s) hits up to three at once, so use it instead of a one-target attack.",
@@ -8484,6 +8485,15 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_LBOLT_ENH_TIP_FMT = "Pull with it, then hit with your weapon. With the talent %s: also at 5 stacks.",
 	FHOWTO_EARLY_SHOCKCD_TIP_FMT = "Shares one 6-second cooldown with %s and %s: keep one free to stop a cast.",
 	FHOWTO_EARLY_MAGMA_TIP_FMT = "Against several enemies: %s (block D) instead, if your mana allows.",
+	-- 30 Nov 2026 (Warlock check A+B, Rob's standing yes via Sparring; ronde B's tested sentences).
+	FHOWTO_EARLY_SHARD_FMT = "Need a Soul Shard? %s (%s) as the last hit: a kill with it always gives one.",
+	FHOWTO_EARLY_FEAR2_FMT = "Two enemies? DoTs on the first, then %s (%s) on it, and fight the second. Damage can break it.",
+	FHOWTO_EARLY_TRANCE_FMT = "%s lit up? %s (%s): it is instant now.",
+	FHOWTO_EARLY_SBURN_FMT = "Enemy dies within 8 seconds? %s (%s): you get the Soul Shard back. With %s 5/5: every time it is ready.",
+	FHOWTO_EARLY_DSAC_FMT = "No Sacrifice buff? %s (%s) on one demon, then summon a different one: with %s the buff stays 2 hours.",
+	FHOWTO_EARLY_DECIM_FMT = "Enemy below 35%% health? %s (%s) right after %s or %s: faster, and no Soul Shard (%s).",
+	FHOWTO_EARLY_PETFIRST_WL_FMT = "Demon in first: press %s, and cast when your demon has the enemy.",
+	FHOWTO_EARLY_CONFLAG_TIP_FMT = "Until %s 5/5 (39 at the earliest) it eats your %s: use it at the end of %s, or as the last hit.",
 	FHOWTO_EARLY_PULL_RAGE_FMT = "Before %s (14) that switch throws away your Rage: pull with your ranged weapon instead.",
 	-- 30 Nov 2026 (Rob via Sparring 30-11: "ja op je advies"): the Bear at 10-17 (ForeverHowToPlay.lua EarlyBlock).
 	FHOWTO_EARLY_BEAR_PULL_FMT = "Pulling? %s (%s) as a caster, then %s (%s) when the enemy reaches you.",

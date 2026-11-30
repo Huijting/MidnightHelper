@@ -915,10 +915,10 @@ Antes de começar: Escudo de Água (**Shift-Z**, a partir do 20). Totens no chã
 		},
 		WARLOCK = {
 			{ band = 1, title = "Suplício: dano ao longo do tempo", body = [[
-A partir do nível 4 (Corrupção) e 8 (Ruína da Agonia). Você coloca DoTs no inimigo e deixa seu demônio segurá-lo. A maioria dos guias sobe de nível como Suplício. Sifão de Vida é um talento, no mínimo nível 30. Destruição é um talento, no mínimo nível 40: enquanto você o canaliza, seu Sifão de Vida, sua Corrupção e sua Ruína da Agonia nesse inimigo tiquetam 100% mais rápido. Destruição não cura você.
+A partir do nível 4 (Corrupção) e 8 (Ruína da Agonia). Você coloca DoTs no inimigo e deixa seu demônio segurá-lo. A maioria dos guias sobe de nível como Suplício. Sifão de Vida é um talento, no mínimo nível 30. Destruição é um talento, no mínimo nível 40: enquanto você o canaliza, seu Sifão de Vida, sua Corrupção e sua Ruína da Agonia nesse inimigo tiquetam 100% mais rápido. Destruição não cura você. Um guia pega Sacrifício Demoníaco (**Shift-C**, um talento) no 41 e sacrifica o Caçador Vil: vida de volta por 2 horas, e você joga sem demônio. Evocar qualquer demônio remove esse buff.
 **Ordem simples:**
 1. Mande seu demônio entrar (**Ctrl-1**).
-2. Ruína da Agonia (**5**) para puxar. O dano dela começa baixo, então seu demônio pega o inimigo.
+2. Ruína da Agonia (**5**, a partir do 8) para puxar. O dano dela começa baixo, então seu demônio pega o inimigo.
 3. Corrupção (**2**). Com Corrupção Aprimorada 5/5 ela é instantânea (no mínimo 14).
 4. Sifão de Vida (**F4**, a partir do 30), só num inimigo que vai viver muito.
 5. Imolação (**3**) só num inimigo difícil.
@@ -926,9 +926,9 @@ A partir do nível 4 (Corrupção) e 8 (Ruína da Agonia). Você coloca DoTs no 
 7. Para preencher: até mais ou menos o nível 30, sua varinha (Atirar; não está no bloco, coloque numa barra sua), depois Drenar Vida (**C**). Os guias divergem um pouco sobre quando trocar.
 8. Transe Sombrio acendeu (Martelo do Ocaso, a partir do 25)? Seta Sombria (**1**): aí ela é instantânea.
 9. A partir do 40: Destruição (bloco D) em vez de Drenar Vida quando sua vida está boa. Coloque seus DoTs primeiro.
-10. Mais vida que mana? Conversão de Vida (**F**).
-11. Precisa de um Estilhaço de Alma? Termine o inimigo com Drenar Alma (**4**).
-Dois inimigos: DoTs no primeiro, Medo (**V**) nele, depois lute com o segundo. Dano pode quebrar o Medo, e os guias divergem sobre DoTs antes do Medo.
+10. Mais vida que mana? Conversão de Vida (**F**, a partir do 6).
+11. Precisa de um Estilhaço de Alma? Drenar Alma (**4**, a partir do 10) como último golpe.
+Dois inimigos: DoTs no primeiro, Medo (**V**, a partir do 8) nele, depois lute com o segundo. Dano pode quebrar o Medo, e os guias divergem sobre DoTs antes do Medo.
 **A cada 10 níveis:**
 - 10: Drenar Alma (**4**), Criar Pedra de Vida (bloco D), o Emissário do Caos (missão). Você já tem Seta Sombria (**1**), Imolação (**3**), Corrupção (**2**, 4), Maldição da Fraqueza (**Shift-V**, 4), Conversão de Vida (**F**, 6), Ruína da Agonia (**5**, 8) e Medo (**V**, 8). Primeiro talento: Corrupção Aprimorada ou Supressão (os guias divergem). Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis. Depois Funil de Vida (**F2**) no 12; Drenar Vida (**C**) e Corrupção Grau 2 (15 segundos) no 14; Drenagens Aprimoradas e Colheita de Almas (talentos, passivos) a partir do 15; Dor Lancinante (bloco D) e Criar Pedra da Alma no 18.
 - 20: Amplificar Maldição (**Shift-3**, um talento): sua próxima Maldição da Fraqueza ou Ruína da Agonia é 50% mais forte; recarga de 3 minutos. Maldição dos Elementos (**Shift-V**), Armadura Demoníaca (**Shift-Z**), Chuva de Fogo (**Shift-1**), o Súcubo ou Íncubo (missão). Depois Corrupção Grau 3 (18 segundos) e Drenar Mana no 24. Maldição da Exaustão (**R**, um talento; você precisa de Amplificar Maldição antes) no 25: o inimigo fica 30% mais lento por 12 segundos. Martelo do Ocaso (um talento, passivo) no 25: uma pequena chance de sua próxima Seta Sombria ser instantânea. Banir (**Shift-Q**) no 28.
@@ -946,10 +946,10 @@ A partir do nível 1 (o Diabrete), de verdade a partir do 10 (o Emissário do Ca
 1. Mande seu demônio entrar (**Ctrl-1**), e deixe ele bater primeiro.
 2. A partir do 30: Vínculo Anímico (**Shift-X**) ligado, e de novo depois de cada evocação.
 3. A partir do 25 (Marca Demoníaca): Dor Lancinante (bloco D) no inimigo do seu demônio. De novo quando a marca acabar (10 segundos). Antes de Marca Demoníaca: nada de Dor Lancinante.
-4. Ruína da Agonia (**5**) e Corrupção (**2**) em inimigos que vivem o bastante. Corrupção tem 2 segundos de conjuração aqui.
-5. Para preencher: sua varinha (não está no bloco, coloque numa barra sua) ou Seta Sombria (**1**). Drenar Vida (**C**) quando você precisa de vida.
-6. Demônio quase morto: Funil de Vida (**F2**). Ele custa sua própria vida.
-7. Conversão de Vida (**F**). Com Energias Demoníacas, seu demônio também ganha mana.
+4. Ruína da Agonia (**5**, a partir do 8) e Corrupção (**2**, a partir do 4) em inimigos que vivem o bastante. Corrupção tem 2 segundos de conjuração aqui.
+5. Para preencher: sua varinha (não está no bloco, coloque numa barra sua) ou Seta Sombria (**1**). Drenar Vida (**C**, a partir do 14) quando você precisa de vida.
+6. Demônio quase morto: Funil de Vida (**F2**, a partir do 12). Ele custa sua própria vida.
+7. Conversão de Vida (**F**, a partir do 6). Com Energias Demoníacas, seu demônio também ganha mana.
 8. A partir do 40 (Pacto Demoníaco): Sacrifício Demoníaco (**Shift-C**) num demônio, depois evoque um diferente (bloco D). O buff dura 2 horas. Os guias divergem sobre qual demônio sacrificar.
 9. A partir do 48, com Dizimação: inimigo abaixo de 35% de vida? Seta Sombria ou Dor Lancinante, depois Fogo d'Alma (**Q**): mais rápido, e sem Estilhaço de Alma.
 **A cada 10 níveis:**
@@ -968,12 +968,12 @@ A partir do nível 1 (Seta Sombria e Imolação). Golpes grandes de fogo e de so
 **Ordem simples:**
 1. Mande seu demônio entrar (**Ctrl-1**).
 2. Imolação (**3**). Um guia abre com Seta Sombria de longe, com Imolação logo depois.
-3. Inimigo difícil: Ruína da Agonia (**5**) e sua maldição (**Shift-V**).
+3. Inimigo difícil: Ruína da Agonia (**5**, a partir do 8) e sua maldição (**Shift-V**).
 4. A partir do 25: Conflagrar (bloco D). Antes de Sombra e Chama 5/5 ele consome sua Imolação: use no fim da Imolação, ou como último golpe. Depois disso: toda vez que estiver pronto.
 5. Para preencher: Seta Sombria (**1**). A partir do 40, Incinerar (bloco D), com Imolação no inimigo.
 6. A partir do 20: Sombra Ardente (**Shift-4**) como último golpe. Aí você recebe o Estilhaço de Alma de volta.
-7. Conversão de Vida (**F**) entre as lutas. Pouca mana: sua varinha (não está no bloco, coloque numa barra sua).
-8. Mais inimigos: a partir do 30, Ruína Devastadora (bloco D) num inimigo difícil, depois ataque o resto. Chuva de Fogo (**Shift-1**). Fogo do Inferno (**Shift-2**, a partir do 30) só com vida suficiente.
+7. Conversão de Vida (**F**, a partir do 6) entre as lutas. Pouca mana: sua varinha (não está no bloco, coloque numa barra sua).
+8. Mais inimigos: a partir do 30, Ruína Devastadora (bloco D) num inimigo difícil, depois ataque o resto. Chuva de Fogo (**Shift-1**, a partir do 20). Fogo do Inferno (**Shift-2**, a partir do 30) só com vida suficiente.
 **A cada 10 níveis:**
 - 10: Seta Sombria (**1**) e Imolação (**3**; Grau 2 no 10). Primeiro talento: Ruína (conjurações mais rápidas) ou Seta Sombria Aprimorada. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis. Depois Seta Sombria Grau 3 no 12 (2,8 segundos de conjuração); Consequência e Cataclismo (talentos, passivos) a partir do 15; Dor Lancinante (bloco D) no 18.
 - 20: Sombra Ardente (**Shift-4**, um talento): um golpe de Sombra instantâneo; custa 1 Estilhaço de Alma; recarga de 15 segundos. Se o inimigo (um que dá EXP) morrer em 8 segundos, você recebe um estilhaço de volta. Ruína (um talento, passivo): seus críticos de Destruição batem mais forte. Chuva de Fogo (**Shift-1**). Seta Sombria Grau 4 (3 segundos de conjuração). Depois Sombra Ardente Grau 2 no 24. Conflagrar (bloco D, um talento) no 25: um golpe de Fogo instantâneo num inimigo com sua Imolação; essa Imolação então some; recarga de 10 segundos. Chamas Agonizantes e Intensidade (talentos, passivos) a partir do 25.

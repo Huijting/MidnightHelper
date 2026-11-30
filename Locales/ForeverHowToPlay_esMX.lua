@@ -916,10 +916,10 @@ Antes de empezar: Escudo de agua (**Shift-Z**, desde el 20). Tótems al suelo: L
 		},
 		WARLOCK = {
 			{ band = 1, title = "Aflicción: daño con el tiempo", body = [[
-Desde el nivel 4 (Corrupción) y el 8 (Terror de agonía). Pones DoTs sobre el enemigo y dejas que tu demonio lo retenga. La mayoría de las guías suben de nivel como Aflicción. Succionar vida es un talento, como pronto en el 30. Arruinar es un talento, como pronto en el 40: mientras lo canalizas, tus Succionar vida, Corrupción y Terror de agonía sobre ese enemigo hacen daño un 100% más rápido. Arruinar no te cura.
+Desde el nivel 4 (Corrupción) y el 8 (Terror de agonía). Pones DoTs sobre el enemigo y dejas que tu demonio lo retenga. La mayoría de las guías suben de nivel como Aflicción. Succionar vida es un talento, como pronto en el 30. Arruinar es un talento, como pronto en el 40: mientras lo canalizas, tus Succionar vida, Corrupción y Terror de agonía sobre ese enemigo hacen daño un 100% más rápido. Arruinar no te cura. Una guía elige Sacrificio demoníaco (**Shift-C**, un talento) en el 41 y sacrifica al Manáfago: recuperas salud durante 2 horas, y juegas sin demonio. Invocar cualquier demonio quita ese buff.
 **Orden sencillo:**
 1. Manda a tu demonio al ataque (**Ctrl-1**).
-2. Terror de agonía (**5**) para hacer pull. Su daño empieza bajo, así que tu demonio se queda con el enemigo.
+2. Terror de agonía (**5**, desde el 8) para hacer pull. Su daño empieza bajo, así que tu demonio se queda con el enemigo.
 3. Corrupción (**2**). Con Corrupción mejorada 5/5 es instantánea (como pronto en el 14).
 4. Succionar vida (**F4**, desde el 30), solo contra un enemigo que va a vivir mucho.
 5. Inmolar (**3**) solo contra un enemigo duro.
@@ -927,9 +927,9 @@ Desde el nivel 4 (Corrupción) y el 8 (Terror de agonía). Pones DoTs sobre el e
 7. Relleno: hasta el nivel 30, más o menos, tu varita (Disparar; no está en el bloque, ponla en tu propia barra), y luego Drenar vida (**C**). Las guías no coinciden del todo en cuándo cambiar.
 8. ¿Se ilumina Trance de las Sombras (Ocaso, desde el 25)? Descarga de las Sombras (**1**): entonces es instantánea.
 9. Desde el 40: Arruinar (bloque D) en lugar de Drenar vida cuando tu salud está bien. Pon primero tus DoTs.
-10. ¿Más salud que maná? Transfusión de vida (**F**).
-11. ¿Necesitas un Fragmento de alma? Remata al enemigo con Drenar alma (**4**).
-Dos enemigos: DoTs sobre el primero, Miedo (**V**) sobre él, y luego lucha contra el segundo. El daño puede romper Miedo, y las guías no coinciden en poner DoTs antes de Miedo.
+10. ¿Más salud que maná? Transfusión de vida (**F**, desde el 6).
+11. ¿Necesitas un Fragmento de alma? Drenar alma (**4**, desde el 10) como último golpe.
+Dos enemigos: DoTs sobre el primero, Miedo (**V**, desde el 8) sobre él, y luego lucha contra el segundo. El daño puede romper Miedo, y las guías no coinciden en poner DoTs antes de Miedo.
 **Cada 10 niveles:**
 - 10: Drenar alma (**4**), Crear piedra de salud (bloque D), el Abisario (misión). Ya tienes Descarga de las Sombras (**1**), Inmolar (**3**), Corrupción (**2**, 4), Maldición de debilidad (**Shift-V**, 4), Transfusión de vida (**F**, 6), Terror de agonía (**5**, 8) y Miedo (**V**, 8). Primer talento: Corrupción mejorada o Supresión (las guías no coinciden). Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles. Luego Cauce de salud (**F2**) en el 12; Drenar vida (**C**) y Corrupción rango 2 (15 segundos) en el 14; Drenajes mejorados y Cosecha de almas (talentos, pasivos) desde el 15; Dolor abrasador (bloque D) y Crear piedra de alma en el 18.
 - 20: Amplificar maldición (**Shift-3**, un talento): tu siguiente Maldición de debilidad o Terror de agonía es un 50% más fuerte; reutilización de 3 minutos. Maldición de los Elementos (**Shift-V**), Armadura demoníaca (**Shift-Z**), Lluvia de Fuego (**Shift-1**), el Súcubo o el Íncubo (misión). Luego Corrupción rango 3 (18 segundos) y Drenar maná en el 24. Maldición de agotamiento (**R**, un talento; necesitas Amplificar maldición antes) en el 25: el enemigo va un 30% más lento durante 12 segundos. Ocaso (un talento, pasivo) en el 25: una pequeña probabilidad de que tu siguiente Descarga de las Sombras sea instantánea. Desterrar (**Shift-Q**) en el 28.
@@ -947,10 +947,10 @@ Desde el nivel 1 (el Diablillo), de verdad desde el 10 (el Abisario). Tu demonio
 1. Manda a tu demonio al ataque (**Ctrl-1**), y deja que golpee primero.
 2. Desde el 30: activa Enlace de alma (**Shift-X**), y otra vez después de cada invocación.
 3. Desde el 25 (Marca demoníaca): Dolor abrasador (bloque D) sobre el enemigo de tu demonio. Otra vez cuando la marca desaparece (10 segundos). Antes de Marca demoníaca: nada de Dolor abrasador.
-4. Terror de agonía (**5**) y Corrupción (**2**) sobre enemigos que viven lo suficiente. Aquí Corrupción tiene 2 segundos de lanzamiento.
-5. Relleno: tu varita (no está en el bloque, ponla en tu propia barra) o Descarga de las Sombras (**1**). Drenar vida (**C**) cuando necesitas salud.
-6. Demonio casi muerto: Cauce de salud (**F2**). Cuesta tu propia salud.
-7. Transfusión de vida (**F**). Con Energías demoníacas tu demonio también recibe maná.
+4. Terror de agonía (**5**, desde el 8) y Corrupción (**2**, desde el 4) sobre enemigos que viven lo suficiente. Aquí Corrupción tiene 2 segundos de lanzamiento.
+5. Relleno: tu varita (no está en el bloque, ponla en tu propia barra) o Descarga de las Sombras (**1**). Drenar vida (**C**, desde el 14) cuando necesitas salud.
+6. Demonio casi muerto: Cauce de salud (**F2**, desde el 12). Cuesta tu propia salud.
+7. Transfusión de vida (**F**, desde el 6). Con Energías demoníacas tu demonio también recibe maná.
 8. Desde el 40 (Pacto demoníaco): Sacrificio demoníaco (**Shift-C**) sobre un demonio, y luego invoca a otro distinto (bloque D). El buff dura 2 horas. Las guías no coinciden en qué demonio sacrificar.
 9. Desde el 48, con Exterminación: ¿enemigo por debajo del 35% de salud? Descarga de las Sombras o Dolor abrasador, y luego Fuego de alma (**Q**): más rápido, y sin Fragmento de alma.
 **Cada 10 niveles:**
@@ -969,12 +969,12 @@ Desde el nivel 1 (Descarga de las Sombras e Inmolar). Grandes golpes de fuego y 
 **Orden sencillo:**
 1. Manda a tu demonio al ataque (**Ctrl-1**).
 2. Inmolar (**3**). Una guía abre con Descarga de las Sombras desde lejos, con Inmolar justo después.
-3. Enemigo duro: Terror de agonía (**5**) y tu maldición (**Shift-V**).
+3. Enemigo duro: Terror de agonía (**5**, desde el 8) y tu maldición (**Shift-V**).
 4. Desde el 25: Conflagrar (bloque D). Antes de Sombras y llamas 5/5 se come tu Inmolar: úsalo al final de Inmolar, o como último golpe. Después: cada vez que esté listo.
 5. Relleno: Descarga de las Sombras (**1**). Desde el 40, Incinerar (bloque D), con Inmolar sobre el enemigo.
 6. Desde el 20: Quemadura de las Sombras (**Shift-4**) como último golpe. Así recuperas el Fragmento de alma.
-7. Transfusión de vida (**F**) entre combates. Poco maná: tu varita (no está en el bloque, ponla en tu propia barra).
-8. Más enemigos: desde el 30, Terror de caos (bloque D) sobre un enemigo duro, y luego ataca al resto. Lluvia de Fuego (**Shift-1**). Llamas infernales (**Shift-2**, desde el 30) solo con salud suficiente.
+7. Transfusión de vida (**F**, desde el 6) entre combates. Poco maná: tu varita (no está en el bloque, ponla en tu propia barra).
+8. Más enemigos: desde el 30, Terror de caos (bloque D) sobre un enemigo duro, y luego ataca al resto. Lluvia de Fuego (**Shift-1**, desde el 20). Llamas infernales (**Shift-2**, desde el 30) solo con salud suficiente.
 **Cada 10 niveles:**
 - 10: Descarga de las Sombras (**1**) e Inmolar (**3**; rango 2 en el 10). Primer talento: Aterrar (lanzamientos más rápidos) o Descarga de las sombras mejorada. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles. Luego Descarga de las Sombras rango 3 en el 12 (2,8 segundos de lanzamiento); Secuelas y Cataclismo (talentos, pasivos) desde el 15; Dolor abrasador (bloque D) en el 18.
 - 20: Quemadura de las Sombras (**Shift-4**, un talento): un golpe de Sombras instantáneo; cuesta 1 Fragmento de alma; reutilización de 15 segundos. Si el enemigo (uno que da PE) muere en 8 segundos, recuperas un fragmento. Ruina (un talento, pasivo): tus críticos de Destrucción golpean más fuerte. Lluvia de Fuego (**Shift-1**). Descarga de las Sombras rango 4 (3 segundos de lanzamiento). Luego Quemadura de las Sombras rango 2 en el 24. Conflagrar (bloque D, un talento) en el 25: un golpe de Fuego instantáneo contra un enemigo con tu Inmolar; ese Inmolar desaparece entonces; reutilización de 10 segundos. Llamas agonizantes e Intensidad (talentos, pasivos) desde el 25.

@@ -916,10 +916,10 @@ Avant de commencer : Bouclier d’eau (**Shift-Z**, dès 20). Totems posés : Ap
 		},
 		WARLOCK = {
 			{ band = 1, title = "Affliction : dégâts sur la durée", body = [[
-Dès le niveau 4 (Corruption) et 8 (Plaie d'agonie). Tu poses des DoT sur l'ennemi et tu laisses ton démon le tenir. La plupart des guides montent de niveau en Affliction. Siphon de vie est un talent, au plus tôt au niveau 30. Calvaire est un talent, au plus tôt au niveau 40 : pendant que tu le canalises, ton Siphon de vie, ta Corruption et ta Plaie d'agonie sur cet ennemi font leurs dégâts 100 % plus vite. Calvaire ne te soigne pas.
+Dès le niveau 4 (Corruption) et 8 (Plaie d'agonie). Tu poses des DoT sur l'ennemi et tu laisses ton démon le tenir. La plupart des guides montent de niveau en Affliction. Siphon de vie est un talent, au plus tôt au niveau 30. Calvaire est un talent, au plus tôt au niveau 40 : pendant que tu le canalises, ton Siphon de vie, ta Corruption et ta Plaie d'agonie sur cet ennemi font leurs dégâts 100 % plus vite. Calvaire ne te soigne pas. Un guide prend Sacrifice démoniaque (**Shift-C**, un talent) au 41 et sacrifie le Chasseur corrompu : de la vie rendue pendant 2 heures, et tu joues sans démon. Invoquer n'importe quel démon retire ce buff.
 **Ordre simple :**
 1. Envoie ton démon (**Ctrl-1**).
-2. Plaie d'agonie (**5**) pour attirer. Ses dégâts commencent bas, donc ton démon prend l'ennemi.
+2. Plaie d'agonie (**5**, dès 8) pour attirer. Ses dégâts commencent bas, donc ton démon prend l'ennemi.
 3. Corruption (**2**). Avec Corruption améliorée 5/5, elle est instantanée (au plus tôt au 14).
 4. Siphon de vie (**F4**, dès 30), seulement sur un ennemi qui va vivre longtemps.
 5. Immolation (**3**) seulement sur un ennemi coriace.
@@ -927,9 +927,9 @@ Dès le niveau 4 (Corruption) et 8 (Plaie d'agonie). Tu poses des DoT sur l'enne
 7. Pour remplir : jusque vers le niveau 30, ta baguette (Tir ; pas sur le bloc, mets-le sur ta propre barre), puis Drain de vie (**C**). Les guides ne sont pas tout à fait d'accord sur le moment de changer.
 8. Transe de l'ombre s'illumine (Crépuscule, dès 25) ? Trait de l'ombre (**1**) : il est alors instantané.
 9. Dès 40 : Calvaire (bloc D) au lieu de Drain de vie quand ta vie va bien. Pose d'abord tes DoT.
-10. Plus de vie que de mana ? Connexion (**F**).
-11. Besoin d'un Fragment d'âme ? Achève l'ennemi avec Siphon d'âme (**4**).
-Deux ennemis : des DoT sur le premier, Peur (**V**) sur lui, puis bats-toi contre le second. Les dégâts peuvent briser la Peur, et les guides ne sont pas d'accord sur les DoT avant la Peur.
+10. Plus de vie que de mana ? Connexion (**F**, dès 6).
+11. Besoin d'un Fragment d'âme ? Siphon d'âme (**4**, dès 10) comme dernier coup.
+Deux ennemis : des DoT sur le premier, Peur (**V**, dès 8) sur lui, puis bats-toi contre le second. Les dégâts peuvent briser la Peur, et les guides ne sont pas d'accord sur les DoT avant la Peur.
 **Tous les 10 niveaux :**
 - 10 : Siphon d'âme (**4**), Création de Pierre de soins (bloc D), le Marcheur du Vide (quête). Tu as déjà Trait de l'ombre (**1**), Immolation (**3**), Corruption (**2**, 4), Malédiction de faiblesse (**Shift-V**, 4), Connexion (**F**, 6), Plaie d'agonie (**5**, 8) et Peur (**V**, 8). Premier talent : Corruption améliorée ou Suppression (les guides ne sont pas d'accord). Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux. Puis Captation de vie (**F2**) au 12 ; Drain de vie (**C**) et Corruption Rang 2 (15 secondes) au 14 ; Drains améliorés et Récolte d’âmes (des talents, passifs) dès 15 ; Douleur brûlante (bloc D) et Création de pierre d'âme au 18.
 - 20 : Malédiction amplifiée (**Shift-3**, un talent) : ta prochaine Malédiction de faiblesse ou Plaie d'agonie est 50 % plus forte ; cooldown 3 minutes. Malédiction des éléments (**Shift-V**), Armure démoniaque (**Shift-Z**), Pluie de feu (**Shift-1**), la Succube ou l'Incube (quête). Puis Corruption Rang 3 (18 secondes) et Drain de mana au 24. Malédiction de fatigue (**R**, un talent ; il te faut d'abord Malédiction amplifiée) au 25 : l'ennemi est 30 % plus lent pendant 12 secondes. Crépuscule (un talent, passif) au 25 : une petite chance que ton prochain Trait de l'ombre soit instantané. Bannir (**Shift-Q**) au 28.
@@ -947,10 +947,10 @@ Dès le niveau 1 (le Diablotin), vraiment dès 10 (le Marcheur du Vide). Ton dé
 1. Envoie ton démon (**Ctrl-1**), et laisse-le frapper en premier.
 2. Dès 30 : Lien spirituel (**Shift-X**) actif, et de nouveau après chaque invocation.
 3. Dès 25 (Marque démoniaque) : Douleur brûlante (bloc D) sur l'ennemi de ton démon. De nouveau quand la marque est partie (10 secondes). Avant Marque démoniaque : pas de Douleur brûlante.
-4. Plaie d'agonie (**5**) et Corruption (**2**) sur les ennemis qui vivent assez longtemps. Corruption a ici 2 secondes d'incantation.
-5. Pour remplir : ta baguette (pas sur le bloc, mets-la sur ta propre barre) ou Trait de l'ombre (**1**). Drain de vie (**C**) quand tu as besoin de vie.
-6. Démon presque mort : Captation de vie (**F2**). Elle coûte ta propre vie.
-7. Connexion (**F**). Avec Énergie démoniaque, ton démon reçoit aussi du mana.
+4. Plaie d'agonie (**5**, dès 8) et Corruption (**2**, dès 4) sur les ennemis qui vivent assez longtemps. Corruption a ici 2 secondes d'incantation.
+5. Pour remplir : ta baguette (pas sur le bloc, mets-la sur ta propre barre) ou Trait de l'ombre (**1**). Drain de vie (**C**, dès 14) quand tu as besoin de vie.
+6. Démon presque mort : Captation de vie (**F2**, dès 12). Elle coûte ta propre vie.
+7. Connexion (**F**, dès 6). Avec Énergie démoniaque, ton démon reçoit aussi du mana.
 8. Dès 40 (Pacte démoniaque) : Sacrifice démoniaque (**Shift-C**) sur un démon, puis invoque un autre démon (bloc D). Le buff dure 2 heures. Les guides ne sont pas d'accord sur le démon à sacrifier.
 9. Dès 48, avec Décimation : ennemi sous 35 % de vie ? Trait de l'ombre ou Douleur brûlante, puis Feu de l'âme (**Q**) : plus rapide, et sans Fragment d'âme.
 **Tous les 10 niveaux :**
@@ -969,12 +969,12 @@ Dès le niveau 1 (Trait de l'ombre et Immolation). De gros coups de feu et d'omb
 **Ordre simple :**
 1. Envoie ton démon (**Ctrl-1**).
 2. Immolation (**3**). Un guide ouvre avec Trait de l'ombre de loin, avec Immolation juste après.
-3. Ennemi coriace : Plaie d'agonie (**5**) et ta malédiction (**Shift-V**).
+3. Ennemi coriace : Plaie d'agonie (**5**, dès 8) et ta malédiction (**Shift-V**).
 4. Dès 25 : Conflagration (bloc D). Avant Ombre et flammes 5/5, elle consomme ton Immolation : utilise-la à la fin d'Immolation, ou comme dernier coup. Après : chaque fois qu'elle est prête.
 5. Pour remplir : Trait de l'ombre (**1**). Dès 40, Incinérer (bloc D), avec Immolation sur l'ennemi.
 6. Dès 20 : Brûlure de l'ombre (**Shift-4**) comme dernier coup. Tu récupères alors le Fragment d'âme.
-7. Connexion (**F**) entre les combats. Peu de mana : ta baguette (pas sur le bloc, mets-la sur ta propre barre).
-8. Plus d'ennemis : dès 30, Plaie de tumulte (bloc D) sur un ennemi coriace, puis attaque les autres. Pluie de feu (**Shift-1**). Flammes infernales (**Shift-2**, dès 30) seulement avec assez de vie.
+7. Connexion (**F**, dès 6) entre les combats. Peu de mana : ta baguette (pas sur le bloc, mets-la sur ta propre barre).
+8. Plus d'ennemis : dès 30, Plaie de tumulte (bloc D) sur un ennemi coriace, puis attaque les autres. Pluie de feu (**Shift-1**, dès 20). Flammes infernales (**Shift-2**, dès 30) seulement avec assez de vie.
 **Tous les 10 niveaux :**
 - 10 : Trait de l'ombre (**1**) et Immolation (**3** ; Rang 2 au 10). Premier talent : Fléau (des incantations plus rapides) ou Trait de l'ombre amélioré. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux. Puis Trait de l'ombre Rang 3 au 12 (2,8 secondes d'incantation) ; Conséquences et Cataclysme (des talents, passifs) dès 15 ; Douleur brûlante (bloc D) au 18.
 - 20 : Brûlure de l'ombre (**Shift-4**, un talent) : un coup d'ombre instantané ; coûte 1 Fragment d'âme ; cooldown 15 secondes. Si l'ennemi (un qui rapporte des PX) meurt dans les 8 secondes, tu récupères un fragment. Ruine (un talent, passif) : tes critiques de Destruction frappent plus fort. Pluie de feu (**Shift-1**). Trait de l'ombre Rang 4 (3 secondes d'incantation). Puis Brûlure de l'ombre Rang 2 au 24. Conflagration (bloc D, un talent) au 25 : un coup de feu instantané sur un ennemi qui a ton Immolation ; cette Immolation disparaît alors ; cooldown 10 secondes. Flammes déchirantes et Intensité (des talents, passifs) dès 25.

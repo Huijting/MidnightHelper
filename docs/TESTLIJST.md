@@ -25,6 +25,23 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 30 nov — FOREVER Warlock-controleronde (`/reload`)
+
+- [ ] Warlock level 1-9 zonder Imp: "You get Summon Imp from a class quest: do it now." met Show the way.
+- [ ] Warlock met demon: bij "When needed" bovenaan "Demon in first: press Ctrl-1, and cast when your demon has the enemy."
+- [ ] Keep on: Demon Skin (onder 20), Demon Armor (20+).
+- [ ] Life Tap-regel heet nu "Low on mana, health still high?"; Drain Soul: "Need a Soul Shard? Drain Soul (4) as the last hit …".
+- [ ] Zonder demon: géén regel "Demon almost dead?".
+- [ ] LATER (Affliction 10+): Fear niet meer in de rij, wel "Two enemies? … Fear (V) …". Vanaf 25: Shadow Bolt uit de rij,
+      regel "Shadow Trance lit up?".
+- [ ] LATER (20+, 3 vijanden): rij "3 or more enemies" zonder Hellfire.
+- [ ] LATER (Destruction 20+): Shadowburn als regel "Enemy dies within 8 seconds?"; 25+: Conflagrate (block D) in de rij,
+      met tooltip; 40+: Incinerate (block D) i.p.v. Shadow Bolt.
+- [ ] LATER (Demonology 30+): Keep on = Soul Link + Demon Armor; 25+: Searing Pain (block D) vooraan in de rij.
+- [ ] LATER (Demonology 40, Demonic Pact): verschijnt "No Sacrifice buff? …"? Zo niet: `/run print(IsPlayerSpell(425464))`
+      en het antwoord doorgeven (passief talent; zonder "true" zwijgt de regel).
+- [ ] Rogue met "Swap keys" uit: How you play zegt steeds "**1** becomes Garrote" (niet soms 3).
+
 ## 30 nov — FOREVER Shaman-controleronde + wand-regel (`/reload`)
 
 - [ ] Shaman level 4-9 zonder Earth-quest gedaan: in het paneel "You get Stoneskin Totem from a class quest: do it now."

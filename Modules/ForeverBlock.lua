@@ -62,7 +62,15 @@ local function KeyNames(keys)
 	table.sort(order)
 	for _, k in ipairs(order) do
 		local def = keys[k]
-		for field, v in pairs(def) do
+		-- 30 Nov 2026 (Warlock ronde B, N7): the FIELDS too in a fixed order. pairs(def) gave "stealth" or "base" first
+		-- per run, so the Rogue's "**1** becomes Garrote" read "**3**" in 1 of 4 runs (HowToPlay KeyMap uses names[1]).
+		local fields = {}
+		for field in pairs(def) do
+			fields[#fields + 1] = field
+		end
+		table.sort(fields)
+		for _, field in ipairs(fields) do
+			local v = def[field]
 			if field == "pair" then
 				add(v.first)
 				add(v.second)

@@ -922,10 +922,10 @@ Before you start: Water Shield (**Shift-Z**, from 20). Totems down: Call of the 
 	-- Warlock: written 17 Nov 2026 by mh-writer from docs/forever/WARLOCK_ROLES_2026-11-17.md (DB2 1.60.1.70938 + guides).
 	WARLOCK = {
 		{ band = 1, title = "Affliction: damage over time", body = [[
-From level 4 (Corruption) and 8 (Bane of Agony). You put DoTs on the enemy and let your demon hold it. Most guides level as Affliction. Siphon Life is a talent, 30 at the earliest. Wrack is a talent, 40 at the earliest: while you channel it, your Siphon Life, Corruption and Bane of Agony on that enemy tick 100% faster. Wrack does not heal you.
+From level 4 (Corruption) and 8 (Bane of Agony). You put DoTs on the enemy and let your demon hold it. Most guides level as Affliction. Siphon Life is a talent, 30 at the earliest. Wrack is a talent, 40 at the earliest: while you channel it, your Siphon Life, Corruption and Bane of Agony on that enemy tick 100% faster. Wrack does not heal you. One guide takes Demonic Sacrifice (**Shift-C**, a talent) at 41 and sacrifices the Felhunter: health back for 2 hours, and you play without a demon. Summoning any demon removes that buff.
 **Simple order:**
 1. Send your demon in (**Ctrl-1**).
-2. Bane of Agony (**5**) to pull. Its damage starts low, so your demon gets the enemy.
+2. Bane of Agony (**5**, from 8) to pull. Its damage starts low, so your demon gets the enemy.
 3. Corruption (**2**). With Improved Corruption 5/5 it is instant (14 at the earliest).
 4. Siphon Life (**F4**, from 30), only on an enemy that will live long.
 5. Immolate (**3**) only on a tough enemy.
@@ -933,9 +933,9 @@ From level 4 (Corruption) and 8 (Bane of Agony). You put DoTs on the enemy and l
 7. Filler: until about level 30 your wand (Shoot; not on the block, put it on your own bar), then Drain Life (**C**). The guides differ a little on when to switch.
 8. Shadow Trance lights up (Nightfall, from 25)? Shadow Bolt (**1**): it is instant then.
 9. From 40: Wrack (block D) instead of Drain Life when your health is fine. Put your DoTs on first.
-10. More health than mana? Life Tap (**F**).
-11. Need a Soul Shard? Finish the enemy with Drain Soul (**4**).
-Two enemies: DoTs on the first, Fear (**V**) on it, then fight the second. Damage can break Fear, and the guides differ on DoTs before Fear.
+10. More health than mana? Life Tap (**F**, from 6).
+11. Need a Soul Shard? Drain Soul (**4**, from 10) as the last hit.
+Two enemies: DoTs on the first, Fear (**V**, from 8) on it, then fight the second. Damage can break Fear, and the guides differ on DoTs before Fear.
 **Per 10 levels:**
 - 10: Drain Soul (**4**), Create Healthstone (block D), the Voidwalker (quest). You already have Shadow Bolt (**1**), Immolate (**3**), Corruption (**2**, 4), Curse of Weakness (**Shift-V**, 4), Life Tap (**F**, 6), Bane of Agony (**5**, 8) and Fear (**V**, 8). First talent: Improved Corruption or Suppression (the guides differ). Talent levels here are the earliest; a perk can bring them up to 5 levels sooner. Then Health Funnel (**F2**) at 12; Drain Life (**C**) and Corruption rank 2 (15 seconds) at 14; Improved Drains and Soul Harvest (talents, passive) from 15; Searing Pain (block D) and Create Soulstone at 18.
 - 20: Amplify Curse (**Shift-3**, a talent): your next Curse of Weakness or Bane of Agony is 50% stronger; cooldown 3 minutes. Curse of the Elements (**Shift-V**), Demon Armor (**Shift-Z**), Rain of Fire (**Shift-1**), the Succubus or Incubus (quest). Then Corruption rank 3 (18 seconds) and Drain Mana at 24. Curse of Exhaustion (**R**, a talent; you need Amplify Curse first) at 25: the enemy is 30% slower for 12 seconds. Nightfall (a talent, passive) at 25: a small chance that your next Shadow Bolt is instant. Banish (**Shift-Q**) at 28.
@@ -953,10 +953,10 @@ From level 1 (the Imp), really from 10 (the Voidwalker). Your demon does much of
 1. Send your demon in (**Ctrl-1**), and let it hit first.
 2. From 30: Soul Link (**Shift-X**) on, and again after every summon.
 3. From 25 (Demonic Brand): Searing Pain (block D) on your demon's enemy. Again when the brand is gone (10 seconds). Before Demonic Brand: no Searing Pain.
-4. Bane of Agony (**5**) and Corruption (**2**) on enemies that live long enough. Corruption has a 2-second cast here.
-5. Filler: your wand (not on the block, put it on your own bar) or Shadow Bolt (**1**). Drain Life (**C**) when you need health.
-6. Demon almost dead: Health Funnel (**F2**). It costs your own health.
-7. Life Tap (**F**). With Demonic Energies your demon gets mana too.
+4. Bane of Agony (**5**, from 8) and Corruption (**2**, from 4) on enemies that live long enough. Corruption has a 2-second cast here.
+5. Filler: your wand (not on the block, put it on your own bar) or Shadow Bolt (**1**). Drain Life (**C**, from 14) when you need health.
+6. Demon almost dead: Health Funnel (**F2**, from 12). It costs your own health.
+7. Life Tap (**F**, from 6). With Demonic Energies your demon gets mana too.
 8. From 40 (Demonic Pact): Demonic Sacrifice (**Shift-C**) on one demon, then summon a different one (block D). The buff lasts 2 hours. The guides differ on which demon to sacrifice.
 9. From 48, with Decimation: enemy under 35% health? Shadow Bolt or Searing Pain, then Soul Fire (**Q**): faster, and no Soul Shard.
 **Per 10 levels:**
@@ -975,12 +975,12 @@ From level 1 (Shadow Bolt and Immolate). Big fire and shadow hits, and it costs 
 **Simple order:**
 1. Send your demon in (**Ctrl-1**).
 2. Immolate (**3**). One guide opens with Shadow Bolt from far away, with Immolate right after.
-3. Tough enemy: Bane of Agony (**5**) and your curse (**Shift-V**).
+3. Tough enemy: Bane of Agony (**5**, from 8) and your curse (**Shift-V**).
 4. From 25: Conflagrate (block D). Before Shadow and Flame 5/5 it eats your Immolate: use it at the end of Immolate, or as the last hit. After that: every time it is ready.
 5. Filler: Shadow Bolt (**1**). From 40 Incinerate (block D), with Immolate on the enemy.
 6. From 20: Shadowburn (**Shift-4**) as the last hit. Then you get the Soul Shard back.
-7. Life Tap (**F**) between fights. Low on mana: your wand (not on the block, put it on your own bar).
-8. More enemies: from 30 Bane of Havoc (block D) on one tough enemy, then attack the rest. Rain of Fire (**Shift-1**). Hellfire (**Shift-2**, from 30) only with enough health.
+7. Life Tap (**F**, from 6) between fights. Low on mana: your wand (not on the block, put it on your own bar).
+8. More enemies: from 30 Bane of Havoc (block D) on one tough enemy, then attack the rest. Rain of Fire (**Shift-1**, from 20). Hellfire (**Shift-2**, from 30) only with enough health.
 **Per 10 levels:**
 - 10: Shadow Bolt (**1**) and Immolate (**3**; rank 2 at 10). First talent: Bane (faster casts) or Improved Shadow Bolt. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner. Then Shadow Bolt rank 3 at 12 (2.8-second cast); Aftermath and Cataclysm (talents, passive) from 15; Searing Pain (block D) at 18.
 - 20: Shadowburn (**Shift-4**, a talent): an instant Shadow hit; costs 1 Soul Shard; cooldown 15 seconds. If the enemy (one that gives XP) dies within 8 seconds, you get a shard back. Ruin (a talent, passive): your Destruction crits hit harder. Rain of Fire (**Shift-1**). Shadow Bolt rank 4 (3-second cast). Then Shadowburn rank 2 at 24. Conflagrate (block D, a talent) at 25: an instant Fire hit on an enemy with your Immolate; that Immolate is then gone; cooldown 10 seconds. Agonizing Flames and Intensity (talents, passive) from 25.
@@ -1197,7 +1197,13 @@ local function KeyMap(token)
 	local keys12 = KF and KF(cls, twelve) or (twelve and cls.keys12 or cls.keys)
 	cls = setmetatable({ keys = keysOld, keys12 = keys12 }, { __index = cls })
 	local primary, any = {}, {}
-	for k12, def in pairs(cls.keys12) do
+	local order12 = {} -- 30 Nov 2026: a fixed order, so a name on two keys always gets the same one
+	for k12 in pairs(cls.keys12) do
+		order12[#order12 + 1] = k12
+	end
+	table.sort(order12)
+	for _, k12 in ipairs(order12) do
+		local def = cls.keys12[k12]
 		-- 28 Nov 2026 (offline check of "Until level X"): a command key (the pet's Attack/Follow/Stay) names its `needs`
 		-- spell (Call Pet), so pairs() could put "Call Pet" on Ctrl-2 instead of Ctrl-4 — different per run. A command
 		-- key holds no spell of its own: it never decides where a spell is.
@@ -1248,6 +1254,15 @@ local function KeyMap(token)
 		else
 			local names = ns.ForeverBlockKeyNames({ [kOld] = def })
 			local first = names[1]
+			-- 30 Nov 2026 (Rogue "**1** becomes Garrote", ronde B N7): when one of this key's spells is still on this
+			-- same key, the key did not move (Garrote stays on 1 while Mutilate goes to 3); a name next to the key in the
+			-- text still decides through `split`.
+			for _, en in ipairs(names) do
+				if (held[en] or primary[en] or any[en]) == kOld then
+					first = en
+					break
+				end
+			end
 			if first then
 				-- Right now on a fallback key (Immolate on the Warlock's 3 until Agony)? Then that key.
 				map[kOld] = held[first] or primary[first] or any[first] or "D"
@@ -2180,12 +2195,12 @@ local AOE_ORDER = {
 	-- Warlock 3+ (ForeverDB, Mobalytics); on 2 enemies: your DoTs on both, no AoE (Warcraft Tavern). Forever calls the
 	-- curse Bane of Agony.
 	WARLOCK = {
-		{ band = 1, min = 3, need = { "Rain of Fire", "Hellfire" }, drop1 = { "Rain of Fire", "Hellfire" },
-			order = { "Corruption", "Bane of Agony", "Rain of Fire", "Hellfire" } },
-		{ band = 2, min = 3, need = { "Rain of Fire", "Hellfire" }, drop1 = { "Rain of Fire", "Hellfire" },
-			order = { "Corruption", "Bane of Agony", "Rain of Fire", "Hellfire" } },
-		{ band = 3, min = 3, need = { "Rain of Fire", "Hellfire" }, drop1 = { "Rain of Fire", "Hellfire" },
-			order = { "Immolate", "Rain of Fire", "Hellfire" } },
+		{ band = 1, min = 3, need = { "Rain of Fire" }, drop1 = { "Rain of Fire", "Hellfire" },
+			order = { "Corruption", "Bane of Agony", "Rain of Fire" } },
+		{ band = 2, min = 3, need = { "Rain of Fire" }, drop1 = { "Rain of Fire", "Hellfire" },
+			order = { "Corruption", "Bane of Agony", "Rain of Fire" } },
+		{ band = 3, min = 3, need = { "Rain of Fire" }, drop1 = { "Rain of Fire", "Hellfire" },
+			order = { "Immolate", "Rain of Fire" } },
 	},
 }
 
@@ -2304,8 +2319,26 @@ local ORDER_EXTRA = {
 		{ "Reckless Swings", "FHOWTO_EARLY_RAGEHEALTH_FMT" },
 		{ "Spearing Strike", "FHOWTO_EARLY_GIANT_FMT", form = "battle" } } },
 	-- The Warlock's Shoot is not on the block (its own Beginner mistakes say so), so its wand line never shows: no guess.
-	WARLOCK = { heal = { "Drain Life" }, wand = "Shoot", situ = { { "Life Tap", "FHOWTO_EARLY_LIFETAP_FMT" },
-		{ "Health Funnel", "FHOWTO_EARLY_DEMONHEAL_FMT" } } },
+	-- 30 Nov 2026 (Warlock check A+B, Rob's standing yes via Sparring, ronde B's tested form): situation buttons were steps
+	-- of the row. Fear (Affliction: a second enemy, WH 5782 "Damage caused may interrupt"), Shadowburn (Destro: an enemy
+	-- that dies within 8 s, IV-Destro), Demonic Sacrifice (Demo with Demonic Pact; IV-Demo), Soul Fire (Demo with
+	-- Decimation), Drain Soul (a Soul Shard, all three IV guides), Shadow Bolt only on Shadow Trance once Nightfall is
+	-- known (IV-Aff; skipNeeds = stays a step until then). Health Funnel only with a demon. blockD = main spells without a
+	-- key (block D) that ARE a step: Conflagrate (tooltip), Incinerate (replaces Shadow Bolt), Wrack, Searing Pain (with
+	-- Demonic Brand). Hellfire left the AoE rows (it burns you, 645 mana; IV: "dungeon pulls").
+	WARLOCK = { heal = { "Drain Life" }, wand = "Shoot",
+		blockD = { { "Conflagrate", tip = "FHOWTO_EARLY_CONFLAG_TIP_FMT", tipNames = { 426316, 348, 348 } }, -- Shadow and Flame, Immolate
+			{ "Incinerate" }, { "Wrack" },
+			{ "Searing Pain", needs = 1293695 } },
+		replaces = { ["Incinerate"] = { "Shadow Bolt" } },
+		situ = { { "Life Tap", "FHOWTO_EARLY_LIFETAP_FMT" },
+		{ "Health Funnel", "FHOWTO_EARLY_DEMONHEAL_FMT", needs = { 688, 697, 712, 713, 691 } },
+		{ "Drain Soul", "FHOWTO_EARLY_SHARD_FMT" },
+		{ "Fear", "FHOWTO_EARLY_FEAR2_FMT", band = 1 },
+		{ "Shadow Bolt", "FHOWTO_EARLY_TRANCE_FMT", band = 1, names = { 17941 }, needs = 18094, skipNeeds = true },
+		{ "Shadowburn", "FHOWTO_EARLY_SBURN_FMT", band = 3, after = { 426316 } },
+		{ "Demonic Sacrifice", "FHOWTO_EARLY_DSAC_FMT", band = 2, needs = 425464, after = { 425464 } },
+		{ "Soul Fire", "FHOWTO_EARLY_DECIM_FMT", band = 2, needs = 440870, after = { 686, 5676, 440870 } } } },
 }
 
 -- 28 Nov 2026 (Rob via Sparring, Hunter 10: "Aspect of the hawk is niet wat je elke keer moet gebruiken eerst. Maar dat
@@ -2325,7 +2358,7 @@ for _, n in ipairs({ "Aspect of the Hawk", "Aspect of the Monkey", "Trueshot Aur
 	-- 30 Nov 2026 (Paladin check F1/F2: 1-hour buffs and an aura, not steps of a fight)
 	"Blessing of Kings", "Oath of Light", "Concentration Aura",
 	-- 30 Nov 2026 (Hunter K5: Survival has a key for it now; Priest F4: Shadowform was the last step of the row)
-	"Aspect of the Beast", "Shadowform" }) do
+	"Aspect of the Beast", "Shadowform", "Soul Link" }) do
 	KEEP_ON[n] = true
 end
 -- 30 Nov 2026 (Paladin check F1/F2, Rob's choice 1 via Sparring: "jouw advies"): groups of which only ONE stays in Keep
@@ -2360,7 +2393,8 @@ local ORDER_ALIAS = { PALADIN = { Seal = "^Seal of " }, PRIEST = { ["big heal"] 
 -- threat, DB2 8017: nothing for Elemental or Restoration; Icy Veins Ele/Resto name no weapon buff). Windfury from 30,
 -- before that Rockbiter (Mobalytics; Icy Veins Enh: "Rockbiter Weapon when solo, Flametongue Weapon in groups").
 local KEEP_ALWAYS = { PRIEST = { { "Power Word: Fortitude", "Prayer of Fortitude" }, { "Inner Fire" } },
-	SHAMAN = { { "Windfury Weapon", "Rockbiter Weapon", word = "weapon buff", notBand = { [1] = true, [3] = true } } } }
+	SHAMAN = { { "Windfury Weapon", "Rockbiter Weapon", word = "weapon buff", notBand = { [1] = true, [3] = true } } },
+	WARLOCK = { { "Demon Armor", "Demon Skin" } } }
 
 --- The spell names (English, as in ns.FOREVER_SPELL_IDS) an English text names, in the order it names them (the same
 --- whole-name rules as the grey "Not learned yet" line).
@@ -2855,7 +2889,7 @@ local function EarlyBlock(token, opt)
 		end
 		-- s.needs = a spell id (a talent: Eclipse) the line only makes sense with; the row skip above does not wait for it
 		local function SituShown(s)
-			return SituActive(s) and (not s.needs or KnownAny({ s.needs }))
+			return SituActive(s) and (not s.needs or KnownAny(type(s.needs) == "table" and s.needs or { s.needs }))
 		end
 		-- 28 Nov 2026 (Fable check B4): only when a spell that starts it is known; a Hunter under 4 (no Serpent Sting,
 		-- no Arcane Shot) keeps Auto Shot as the step it is.
@@ -2885,7 +2919,8 @@ local function EarlyBlock(token, opt)
 			-- 30 Nov 2026: a line for one form only takes the spell out of THAT form's row (Faerie Fire: a line for the
 			-- cat, a step of the bear's pull); the same for a line of one direction, a caster or a healer
 			-- s.step (Shaman F5): for that direction the spell stays a step too; s.pair: its second spell leaves the row too
-			if SituActive(s) and not (s.step and s.step == roleBand) then
+			if SituActive(s) and not (s.step and s.step == roleBand)
+				and (not s.skipNeeds or KnownAny({ s.needs })) then
 				skip[s[1]] = true
 			end
 			if SituActive(s) and s.pair then
@@ -2913,6 +2948,26 @@ local function EarlyBlock(token, opt)
 		local keepC = {} -- Keep on candidates { k, en }, filtered by KEEP_ONE below (30 Nov 2026)
 		local keepAlt = {} -- dropped alternatives that have their own line (KEEP_ONE)
 		local seqK = {} -- the key entries of the row, for the next-swing lines below (30 Nov 2026)
+		local function BlockDKey(en)
+			for _, e in ipairs(extra.blockD or {}) do
+				if e[1] == en and (not e.needs or KnownAny({ e.needs })) then
+					local ids = ns.FOREVER_SPELL_IDS and ns.FOREVER_SPELL_IDS[en]
+					if ids and KnownAny(ids) then
+						local nm = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(ids[1])) or en
+						if data and e.tip then
+							data.tips = data.tips or {}
+							local args = {}
+							for _, id in ipairs(e.tipNames or {}) do -- client names (the client-name rule)
+								args[#args + 1] = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(id))
+									or EnglishOf(id) or "?"
+							end
+							data.tips[en] = ns:L(e.tip):format((unpack or table.unpack)(args))
+						end
+						return { name = nm, en = en, show = ids[1], code = "D", label = ns:L("FTRAIN_BLOCK_D") }
+					end
+				end
+			end
+		end
 		local named = {} -- spells your role's own order text names (29 Nov 2026: the alt lookup for situation lines)
 		for _, sec in ipairs((opt and opt.secs) or en) do
 			if OrderPart(sec[1], sec[2]) then
@@ -2944,9 +2999,10 @@ local function EarlyBlock(token, opt)
 				end)
 				local seen = {}
 				for _, s in ipairs(spots) do
-					local k = K(s.en)
-					if k and not skip[s.en] and not seen[k.code] then
-						seen[k.code] = true
+					local k = K(s.en) or BlockDKey(s.en)
+					local sk = k and (k.code == "D" and ("D:" .. s.en) or k.code)
+					if k and not skip[s.en] and not seen[sk] then
+						seen[sk] = true
 						if KEEP_ON[s.en] then
 							keepC[#keepC + 1] = { k = k, en = s.en }
 						else
@@ -3240,6 +3296,15 @@ local function EarlyBlock(token, opt)
 		-- command key (LiveNow skips those), so the "send your pet in first" step never showed. Icy Veins BM/MM: "Always
 		-- start out fights by sending your pet in first". One line once Call Pet (883) is known; no "Name (key)" pattern
 		-- in the sentence (the class checker's C6 would read "Pet in first" as a spell).
+		if token == "WARLOCK" and KnownAny({ 688, 697, 712, 713, 691 }) then
+			local lab = (ns.KeyBlockKeyLabel and ns.KeyBlockKeyLabel("CTRL-1")) or KeyText("CTRL-1")
+			local show
+			for _, id in ipairs({ 697, 688, 712, 713, 691 }) do
+				show = show or (KnownAny({ id }) and id) or nil
+			end
+			Situ(ns:L("FHOWTO_EARLY_PETFIRST_WL_FMT"):format("**" .. lab .. "**"),
+				{ { name = ns:L("FHOWTO_EARLY_PETATTACK_NAME"), en = "Pet: Attack", show = show, code = "CTRL-1", label = lab } })
+		end
 		if token == "HUNTER" and KnownAny({ 883 }) then
 			local lab = (ns.KeyBlockKeyLabel and ns.KeyBlockKeyLabel("CTRL-1")) or KeyText("CTRL-1")
 			Situ(ns:L("FHOWTO_EARLY_PETFIRST_FMT"):format("**" .. lab .. "**"),
@@ -3481,13 +3546,14 @@ local function EarlyBlock(token, opt)
 		-- role with a form loses its band lines and AoE row (ronde B).
 		-- Rogue K4: the Poisons quest (20); Priest K4: the race quests (ronde B's list, all 12 race spells)
 		local QUEST_WANT = { HUNTER = { "Tame Beast" }, ROGUE = { "Poisons" },
+			WARLOCK = { "Summon Imp", "Summon Voidwalker" },
 			PRIEST = { "Desperate Prayer", "Chastise", "Divine Grace", "Feedback", "Starshards", "Elune's Grace",
 				"Hex of Weakness", "Shadowguard", "Touch of Weakness", "Dark Sacrifice", "Confounding Flash",
 				"Contingency Plan" },
 			-- Shaman F1 (30 Nov 2026, ronde B): the totem quests (Earth 4, or 3 for the Skyborne; Fire 10; Water 20). Icy
 			-- Veins Enh: "Call of Fire. Complete ASAP for your Fire Totem." The Earth quest comes before 10, so no gate.
 			SHAMAN = { "Stoneskin Totem", "Searing Totem", "Healing Stream Totem" } }
-		if lvl >= 10 or token == "SHAMAN" then
+		if lvl >= 10 or token == "SHAMAN" or token == "WARLOCK" then
 			for _, n in ipairs(QUEST_WANT[token] or {}) do
 				want[n] = true
 			end
@@ -4052,7 +4118,7 @@ local function RoleOrderSecs(token, lvl)
 	-- Same day (Paladin check N6, Rob's choice 6 via Sparring: "jouw advies"): a Paladin without a direction gets Ret;
 	-- a Hunter BM (Hunter K9, as ForeverTalentNext already does).
 	-- Shaman T5 (30 Nov 2026): Enhancement (the guides level as Enhancement; MH's own texts say so)
-	local DEFAULT_BAND = { WARRIOR = 1, PALADIN = 3, HUNTER = 1, ROGUE = 2, PRIEST = 3, SHAMAN = 2 } -- Rogue Combat, Priest Shadow
+	local DEFAULT_BAND = { WARRIOR = 1, PALADIN = 3, HUNTER = 1, ROGUE = 2, PRIEST = 3, SHAMAN = 2, WARLOCK = 1 } -- Rogue Combat, Priest Shadow
 	if list and not band and DEFAULT_BAND[token] then
 		band = DEFAULT_BAND[token]
 	end

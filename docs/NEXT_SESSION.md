@@ -1,5 +1,23 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): Warlock-controleronde gebouwd (A 12 FOUT/12 TWIJFEL, B 24 bevestigd + N1-N7) + Rogue-toetsvolgorde (`/reload`; geen tag)
+
+Vaste ja (Sparring, K1-K14 "prima"). B's geteste variant B letterlijk toegepast (`warlockBuild_apply.py`, 14 ankers
+elk precies goed). `ForeverHowToPlay.lua`: ORDER_EXTRA.WARLOCK situ Fear (Aff), Shadowburn (Destro), Demonic Sacrifice
+(Demo, needs 425464), Soul Fire (Demo, needs 440870), Drain Soul (`SHARD_FMT`, C6-veilig), Shadow Bolt → "Shadow Trance
+lit up?" vanaf Nightfall (`skipNeeds`), Health Funnel alleen met demon (`needs` als lijst), `blockD` (Conflagrate met
+tooltip in client-namen `CONFLAG_TIP_FMT`/`tipNames`, Incinerate vervangt Shadow Bolt, Wrack, Searing Pain met Demonic
+Brand) als "(block D)"; Soul Link in KEEP_ON; KEEP_ALWAYS Demon Armor/Skin; "Demon in first"-regel; QUEST_WANT Imp/
+Voidwalker + poort onder 10; Hellfire uit de AoE-rijen; DEFAULT_BAND Affliction. Life Tap-label aangepast (bestaande
+sleutel). Tekst: from-N (F12), Affliction-zin Demonic Sacrifice (K14). 8 talen (mh-writer). Open: T12 (12x4 "takes over
+this key" bij blok D, algemene tekstomzetting) niet gedaan. Passieve talenten via IsPlayerSpell NIET gemeten (Robs
+Warlocks zijn 8 en 1) → LATER in TESTLIJST; zonder true zwijgen die regels.
+Dump (B's eigen dump op de gebouwde code, 1920 schermen): 0 fouten, cijfers = B's variant, 0 C6; andere klassen 0 verschil.
+**Rogue "Swap keys" (B N7):** `ForeverBlock.lua` KeyNames liep met `pairs` over de velden (stealth/base) → "**1** becomes
+Garrote" las soms "**3**". Velden nu gesorteerd; KeyMap houdt een toets op zijn plek als een van zijn spells daar nog
+staat, en loopt `keys12` gesorteerd af. Alle 8 klassen-dumps 0 verschil, 4 Rogue- en 4 Druid-runs gelijk (GEMETEN).
+📣 Release-tekst: *Warlock: the panel no longer lists Fear, Hellfire and other situation spells as steps.*
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): Shaman-controleronde gebouwd (A 8 FOUT/12 TWIJFEL, B 19 bevestigd + N1-N9) + wand-regel (`/reload`; geen tag)
 
 Vaste ja (Sparring) op B's adviezen. `ForeverHowToPlay.lua`: `TOTEM_ITEM` + `HasTotemItem` (5175-5178; K geeft geen
@@ -20,8 +38,7 @@ Dump (B's eigen dump op de nieuwe code, 2040 schermen): 0 fouten, 0 dubbele labe
 raakte ook de Priest. Niet in het spel gezien. 📣 Release-tekst: *Shaman: the panel now sends you to your totem quests.*
 
 **Warlock:** ronde B klaar (`C:\Users\RobHu\Tools\verhuizing\controleronde-warlock-30-11-B.md`, 24 bevestigd, N1-N7).
-Bouw volgt. Losse vondst van B: de Rogue-tekst met "Swap keys" wisselt "**1** becomes Garrote" / "**3** …" per run
-(volgorde van `pairs()`, AFGELEID) — nog niet bekeken.
+Gebouwd, zie de sectie hierboven (ook de Rogue "Swap keys"-wisseling).
 
 ## ▶▶▶ 30 nov (Bouwchat 30-11): Train all weg van de Train-knop + tweede klik (`/reload`; geen tag)
 

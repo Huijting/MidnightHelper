@@ -916,10 +916,10 @@ Bevor du anfängst: Wasserschild (**Shift-Z**, ab 20). Totems aufstellen: Ruf de
 		},
 		WARLOCK = {
 			{ band = 1, title = "Gebrechen: Schaden über Zeit", body = [[
-Ab Stufe 4 (Verderbnis) und 8 (Omen der Pein). Du legst DoTs auf den Gegner und lässt deinen Dämon ihn halten. Die meisten Guides leveln als Gebrechen. Lebensentzug ist ein Talent, frühestens 30. Zermürben ist ein Talent, frühestens 40: Während du es kanalisierst, ticken dein Lebensentzug, deine Verderbnis und dein Omen der Pein auf diesem Gegner 100% schneller. Zermürben heilt dich nicht.
+Ab Stufe 4 (Verderbnis) und 8 (Omen der Pein). Du legst DoTs auf den Gegner und lässt deinen Dämon ihn halten. Die meisten Guides leveln als Gebrechen. Lebensentzug ist ein Talent, frühestens 30. Zermürben ist ein Talent, frühestens 40: Während du es kanalisierst, ticken dein Lebensentzug, deine Verderbnis und dein Omen der Pein auf diesem Gegner 100% schneller. Zermürben heilt dich nicht. Ein Guide nimmt mit 41 Dämonische Opferung (**Shift-C**, ein Talent) und opfert den Teufelsjäger: 2 Stunden lang Gesundheit zurück, und du spielst ohne Dämon. Jeder Dämon, den du beschwörst, entfernt diesen Buff.
 **Einfache Reihenfolge:**
 1. Schick deinen Dämon hinein (**Ctrl-1**).
-2. Omen der Pein (**5**) zum Pullen. Sein Schaden beginnt niedrig, also bekommt dein Dämon den Gegner.
+2. Omen der Pein (**5**, ab 8) zum Pullen. Sein Schaden beginnt niedrig, also bekommt dein Dämon den Gegner.
 3. Verderbnis (**2**). Mit Verbesserte Verderbnis 5/5 ist sie spontan (frühestens 14).
 4. Lebensentzug (**F4**, ab 30), nur auf einen Gegner, der lange lebt.
 5. Feuerbrand (**3**) nur auf einen zähen Gegner.
@@ -927,9 +927,9 @@ Ab Stufe 4 (Verderbnis) und 8 (Omen der Pein). Du legst DoTs auf den Gegner und 
 7. Füller: bis etwa Stufe 30 dein Zauberstab (Schießen; nicht auf dem Block, leg es auf deine eigene Leiste), dann Blutsauger (**C**). Die Guides sind sich etwas uneinig, wann du wechselst.
 8. Schattentrance leuchtet auf (Einbruch der Nacht, ab 25)? Schattenblitz (**1**): Er ist dann spontan.
 9. Ab 40: Zermürben (Block D) statt Blutsauger, wenn deine Gesundheit in Ordnung ist. Leg zuerst deine DoTs an.
-10. Mehr Gesundheit als Mana? Aderlass (**F**).
-11. Brauchst du einen Seelensplitter? Erledige den Gegner mit Seelendieb (**4**).
-Zwei Gegner: DoTs auf den ersten, Furcht (**V**) auf ihn, dann bekämpf den zweiten. Schaden kann Furcht brechen, und die Guides sind sich uneinig über DoTs vor Furcht.
+10. Mehr Gesundheit als Mana? Aderlass (**F**, ab 6).
+11. Brauchst du einen Seelensplitter? Seelendieb (**4**, ab 10) als letzter Treffer.
+Zwei Gegner: DoTs auf den ersten, Furcht (**V**, ab 8) auf ihn, dann bekämpf den zweiten. Schaden kann Furcht brechen, und die Guides sind sich uneinig über DoTs vor Furcht.
 **Alle 10 Stufen:**
 - 10: Seelendieb (**4**), Gesundheitsstein herstellen (Block D), der Leerwandler (Quest). Du hast schon Schattenblitz (**1**), Feuerbrand (**3**), Verderbnis (**2**, 4), Fluch der Schwäche (**Shift-V**, 4), Aderlass (**F**, 6), Omen der Pein (**5**, 8) und Furcht (**V**, 8). Erstes Talent: Verbesserte Verderbnis oder Unterdrückung (die Guides sind sich uneinig). Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen. Danach Lebenslinie (**F2**) mit 12; Blutsauger (**C**) und Verderbnis Rang 2 (15 Sekunden) mit 14; Verbessertes Entziehen und Seelenernte (Talente, passiv) ab 15; Sengender Schmerz (Block D) und Seelenstein herstellen mit 18.
 - 20: Fluch verstärken (**Shift-3**, ein Talent): Dein nächster Fluch der Schwäche oder dein nächstes Omen der Pein ist 50% stärker; Abklingzeit 3 Minuten. Fluch der Elemente (**Shift-V**), Dämonenrüstung (**Shift-Z**), Feuerregen (**Shift-1**), der Sukkubus oder Inkubus (Quest). Danach Verderbnis Rang 3 (18 Sekunden) und Mana entziehen mit 24. Fluch der Erschöpfung (**R**, ein Talent; du brauchst zuerst Fluch verstärken) mit 25: Der Gegner ist 12 Sekunden lang 30% langsamer. Einbruch der Nacht (ein Talent, passiv) mit 25: eine kleine Chance, dass dein nächster Schattenblitz spontan ist. Verbannen (**Shift-Q**) mit 28.
@@ -947,10 +947,10 @@ Ab Stufe 1 (der Wichtel), richtig ab 10 (der Leerwandler). Dein Dämon macht vie
 1. Schick deinen Dämon hinein (**Ctrl-1**) und lass ihn zuerst zuschlagen.
 2. Ab 30: Seelenverbindung (**Shift-X**) an, und wieder nach jeder Beschwörung.
 3. Ab 25 (Dämonisches Brandmal): Sengender Schmerz (Block D) auf den Gegner deines Dämons. Wieder, wenn das Brandmal weg ist (10 Sekunden). Vor Dämonisches Brandmal: kein Sengender Schmerz.
-4. Omen der Pein (**5**) und Verderbnis (**2**) auf Gegner, die lange genug leben. Verderbnis hat hier 2 Sekunden Zauberzeit.
-5. Füller: dein Zauberstab (nicht auf dem Block, leg ihn auf deine eigene Leiste) oder Schattenblitz (**1**). Blutsauger (**C**), wenn du Gesundheit brauchst.
-6. Dämon fast tot: Lebenslinie (**F2**). Sie kostet deine eigene Gesundheit.
-7. Aderlass (**F**). Mit Dämonische Energien bekommt auch dein Dämon Mana.
+4. Omen der Pein (**5**, ab 8) und Verderbnis (**2**, ab 4) auf Gegner, die lange genug leben. Verderbnis hat hier 2 Sekunden Zauberzeit.
+5. Füller: dein Zauberstab (nicht auf dem Block, leg ihn auf deine eigene Leiste) oder Schattenblitz (**1**). Blutsauger (**C**, ab 14), wenn du Gesundheit brauchst.
+6. Dämon fast tot: Lebenslinie (**F2**, ab 12). Sie kostet deine eigene Gesundheit.
+7. Aderlass (**F**, ab 6). Mit Dämonische Energien bekommt auch dein Dämon Mana.
 8. Ab 40 (Dämonischer Pakt): Dämonische Opferung (**Shift-C**) auf einen Dämon, dann beschwör einen anderen (Block D). Der Buff hält 2 Stunden. Die Guides sind sich uneinig, welchen Dämon du opferst.
 9. Ab 48, mit Dezimierung: Gegner unter 35% Gesundheit? Schattenblitz oder Sengender Schmerz, dann Seelenfeuer (**Q**): schneller und ohne Seelensplitter.
 **Alle 10 Stufen:**
@@ -969,12 +969,12 @@ Ab Stufe 1 (Schattenblitz und Feuerbrand). Große Feuer- und Schattentreffer, un
 **Einfache Reihenfolge:**
 1. Schick deinen Dämon hinein (**Ctrl-1**).
 2. Feuerbrand (**3**). Ein Guide eröffnet mit Schattenblitz aus der Ferne, mit Feuerbrand direkt danach.
-3. Zäher Gegner: Omen der Pein (**5**) und dein Fluch (**Shift-V**).
+3. Zäher Gegner: Omen der Pein (**5**, ab 8) und dein Fluch (**Shift-V**).
 4. Ab 25: Feuersbrunst (Block D). Vor Schatten und Flamme 5/5 frisst sie deinen Feuerbrand: Nutz sie am Ende von Feuerbrand oder als letzten Treffer. Danach: jedes Mal, wenn sie bereit ist.
 5. Füller: Schattenblitz (**1**). Ab 40 Verbrennen (Block D), mit Feuerbrand auf dem Gegner.
 6. Ab 20: Schattenbrand (**Shift-4**) als letzter Treffer. Dann bekommst du den Seelensplitter zurück.
-7. Aderlass (**F**) zwischen Kämpfen. Wenig Mana: dein Zauberstab (nicht auf dem Block, leg ihn auf deine eigene Leiste).
-8. Mehr Gegner: ab 30 Omen der Verwüstung (Block D) auf einen zähen Gegner, dann greif den Rest an. Feuerregen (**Shift-1**). Höllenfeuer (**Shift-2**, ab 30) nur mit genug Gesundheit.
+7. Aderlass (**F**, ab 6) zwischen Kämpfen. Wenig Mana: dein Zauberstab (nicht auf dem Block, leg ihn auf deine eigene Leiste).
+8. Mehr Gegner: ab 30 Omen der Verwüstung (Block D) auf einen zähen Gegner, dann greif den Rest an. Feuerregen (**Shift-1**, ab 20). Höllenfeuer (**Shift-2**, ab 30) nur mit genug Gesundheit.
 **Alle 10 Stufen:**
 - 10: Schattenblitz (**1**) und Feuerbrand (**3**; Rang 2 mit 10). Erstes Talent: Dunkle Macht (schnellere Zauber) oder Verbesserter Schattenblitz. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen. Danach Schattenblitz Rang 3 mit 12 (2,8 Sekunden Zauberzeit); Nachwirkung und Katastrophe (Talente, passiv) ab 15; Sengender Schmerz (Block D) mit 18.
 - 20: Schattenbrand (**Shift-4**, ein Talent): ein spontaner Schattentreffer; kostet 1 Seelensplitter; Abklingzeit 15 Sekunden. Stirbt der Gegner (einer, der EP gibt) innerhalb von 8 Sekunden, bekommst du einen Splitter zurück. Verderben (ein Talent, passiv): Deine kritischen Zerstörungstreffer treffen härter. Feuerregen (**Shift-1**). Schattenblitz Rang 4 (3 Sekunden Zauberzeit). Danach Schattenbrand Rang 2 mit 24. Feuersbrunst (Block D, ein Talent) mit 25: ein spontaner Feuertreffer auf einen Gegner mit deinem Feuerbrand; dieser Feuerbrand ist dann weg; Abklingzeit 10 Sekunden. Peinigende Flammen und Intensität (Talente, passiv) ab 25.

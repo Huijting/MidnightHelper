@@ -910,10 +910,10 @@ Vooraf: Water Shield (**Shift-Z**, vanaf 20). Totems neer: Call of the Elements 
 		-- Warlock (17 nov 2026), zelfde band en volgorde als in Modules/ForeverHowToPlay.lua.
 		WARLOCK = {
 			{ band = 1, title = "Affliction: schade over tijd", body = [[
-Vanaf level 4 (Corruption) en 8 (Bane of Agony). Je zet DoTs op de vijand en laat je demon hem vasthouden. De meeste gidsen levelen als Affliction. Siphon Life is een talent, op z'n vroegst 30. Wrack is een talent, op z'n vroegst 40: zolang je hem kanaliseert, tikken je Siphon Life, Corruption en Bane of Agony op die vijand 100% sneller. Wrack heelt je niet.
+Vanaf level 4 (Corruption) en 8 (Bane of Agony). Je zet DoTs op de vijand en laat je demon hem vasthouden. De meeste gidsen levelen als Affliction. Siphon Life is een talent, op z'n vroegst 30. Wrack is een talent, op z'n vroegst 40: zolang je hem kanaliseert, tikken je Siphon Life, Corruption en Bane of Agony op die vijand 100% sneller. Wrack heelt je niet. Eén gids neemt op 41 Demonic Sacrifice (**Shift-C**, een talent) en offert de Felhunter: 2 uur lang health terug, en je speelt zonder demon. Elke demon die je oproept haalt die buff weg.
 **Simpele volgorde:**
 1. Stuur je demon erop af (**Ctrl-1**).
-2. Bane of Agony (**5**) om te pullen. De schade begint laag, dus je demon pakt de vijand.
+2. Bane of Agony (**5**, vanaf 8) om te pullen. De schade begint laag, dus je demon pakt de vijand.
 3. Corruption (**2**). Met Improved Corruption 5/5 is hij direct (op z'n vroegst 14).
 4. Siphon Life (**F4**, vanaf 30), alleen op een vijand die lang leeft.
 5. Immolate (**3**) alleen op een taaie vijand.
@@ -921,9 +921,9 @@ Vanaf level 4 (Corruption) en 8 (Bane of Agony). Je zet DoTs op de vijand en laa
 7. Opvuller: tot ongeveer level 30 je wand (Shoot; niet op het blok, zet hem op je eigen balk), daarna Drain Life (**C**). De gidsen verschillen een beetje over wanneer je wisselt.
 8. Licht Shadow Trance op (Nightfall, vanaf 25)? Shadow Bolt (**1**): die is dan direct.
 9. Vanaf 40: Wrack (blok D) in plaats van Drain Life als je health goed is. Zet eerst je DoTs erop.
-10. Meer health dan mana? Life Tap (**F**).
-11. Soul Shard nodig? Maak de vijand af met Drain Soul (**4**).
-Twee vijanden: DoTs op de eerste, Fear (**V**) erop, vecht dan met de tweede. Schade kan Fear breken, en de gidsen verschillen over eerst DoTs of eerst Fear.
+10. Meer health dan mana? Life Tap (**F**, vanaf 6).
+11. Soul Shard nodig? Drain Soul (**4**, vanaf 10) als laatste klap.
+Twee vijanden: DoTs op de eerste, Fear (**V**, vanaf 8) erop, vecht dan met de tweede. Schade kan Fear breken, en de gidsen verschillen over eerst DoTs of eerst Fear.
 **Per 10 levels:**
 - 10: Drain Soul (**4**), Create Healthstone (blok D), de Voidwalker (quest). Je had al Shadow Bolt (**1**), Immolate (**3**), Corruption (**2**, 4), Curse of Weakness (**Shift-V**, 4), Life Tap (**F**, 6), Bane of Agony (**5**, 8) en Fear (**V**, 8). Eerste talent: Improved Corruption of Suppression (de gidsen verschillen). Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken. Daarna Health Funnel (**F2**) op 12; Drain Life (**C**) en Corruption rank 2 (15 seconden) op 14; Improved Drains en Soul Harvest (talenten, passief) vanaf 15; Searing Pain (blok D) en Create Soulstone op 18.
 - 20: Amplify Curse (**Shift-3**, een talent): je volgende Curse of Weakness of Bane of Agony is 50% sterker; cooldown 3 minuten. Curse of the Elements (**Shift-V**), Demon Armor (**Shift-Z**), Rain of Fire (**Shift-1**), de Succubus of Incubus (quest). Daarna Corruption rank 3 (18 seconden) en Drain Mana op 24. Curse of Exhaustion (**R**, een talent; je hebt eerst Amplify Curse nodig) op 25: de vijand is 12 seconden lang 30% trager. Nightfall (een talent, passief) op 25: een kleine kans dat je volgende Shadow Bolt direct is. Banish (**Shift-Q**) op 28.
@@ -941,10 +941,10 @@ Vanaf level 1 (de Imp), echt vanaf 10 (de Voidwalker). Je demon doet veel van he
 1. Stuur je demon erop af (**Ctrl-1**), en laat hem eerst raken.
 2. Vanaf 30: Soul Link (**Shift-X**) aan, en opnieuw na elke oproep.
 3. Vanaf 25 (Demonic Brand): Searing Pain (blok D) op de vijand van je demon. Opnieuw als het merk weg is (10 seconden). Vóór Demonic Brand: geen Searing Pain.
-4. Bane of Agony (**5**) en Corruption (**2**) op vijanden die lang genoeg leven. Corruption heeft hier een cast van 2 seconden.
-5. Opvuller: je wand (niet op het blok, zet hem op je eigen balk) of Shadow Bolt (**1**). Drain Life (**C**) als je health nodig hebt.
-6. Demon bijna dood: Health Funnel (**F2**). Het kost je eigen health.
-7. Life Tap (**F**). Met Demonic Energies krijgt je demon ook mana.
+4. Bane of Agony (**5**, vanaf 8) en Corruption (**2**, vanaf 4) op vijanden die lang genoeg leven. Corruption heeft hier een cast van 2 seconden.
+5. Opvuller: je wand (niet op het blok, zet hem op je eigen balk) of Shadow Bolt (**1**). Drain Life (**C**, vanaf 14) als je health nodig hebt.
+6. Demon bijna dood: Health Funnel (**F2**, vanaf 12). Het kost je eigen health.
+7. Life Tap (**F**, vanaf 6). Met Demonic Energies krijgt je demon ook mana.
 8. Vanaf 40 (Demonic Pact): Demonic Sacrifice (**Shift-C**) op de ene demon, roep daarna een andere op (blok D). De buff duurt 2 uur. De gidsen verschillen over welke demon je offert.
 9. Vanaf 48, met Decimation: vijand onder 35% health? Shadow Bolt of Searing Pain, dan Soul Fire (**Q**): sneller, en zonder Soul Shard.
 **Per 10 levels:**
@@ -963,12 +963,12 @@ Vanaf level 1 (Shadow Bolt en Immolate). Grote vuur- en shadow-klappen, en hij k
 **Simpele volgorde:**
 1. Stuur je demon erop af (**Ctrl-1**).
 2. Immolate (**3**). Eén gids opent met Shadow Bolt van ver, met Immolate er direct achteraan.
-3. Taaie vijand: Bane of Agony (**5**) en je curse (**Shift-V**).
+3. Taaie vijand: Bane of Agony (**5**, vanaf 8) en je curse (**Shift-V**).
 4. Vanaf 25: Conflagrate (blok D). Vóór Shadow and Flame 5/5 eet hij je Immolate op: gebruik hem aan het eind van Immolate, of als laatste klap. Daarna: steeds als hij klaar is.
 5. Opvuller: Shadow Bolt (**1**). Vanaf 40 Incinerate (blok D), met Immolate op de vijand.
 6. Vanaf 20: Shadowburn (**Shift-4**) als laatste klap. Dan krijg je de Soul Shard terug.
-7. Life Tap (**F**) tussen gevechten. Weinig mana: je wand (niet op het blok, zet hem op je eigen balk).
-8. Meer vijanden: vanaf 30 Bane of Havoc (blok D) op één taaie vijand, val dan de rest aan. Rain of Fire (**Shift-1**). Hellfire (**Shift-2**, vanaf 30) alleen met genoeg health.
+7. Life Tap (**F**, vanaf 6) tussen gevechten. Weinig mana: je wand (niet op het blok, zet hem op je eigen balk).
+8. Meer vijanden: vanaf 30 Bane of Havoc (blok D) op één taaie vijand, val dan de rest aan. Rain of Fire (**Shift-1**, vanaf 20). Hellfire (**Shift-2**, vanaf 30) alleen met genoeg health.
 **Per 10 levels:**
 - 10: Shadow Bolt (**1**) en Immolate (**3**; rank 2 op 10). Eerste talent: Bane (snellere casts) of Improved Shadow Bolt. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken. Daarna Shadow Bolt rank 3 op 12 (cast van 2,8 seconden); Aftermath en Cataclysm (talenten, passief) vanaf 15; Searing Pain (blok D) op 18.
 - 20: Shadowburn (**Shift-4**, een talent): een directe Shadow-klap; kost 1 Soul Shard; cooldown 15 seconden. Gaat de vijand (een die XP geeft) binnen 8 seconden dood, dan krijg je een shard terug. Ruin (een talent, passief): je Destruction-crits slaan harder. Rain of Fire (**Shift-1**). Shadow Bolt rank 4 (cast van 3 seconden). Daarna Shadowburn rank 2 op 24. Conflagrate (blok D, een talent) op 25: een directe Fire-klap op een vijand met jouw Immolate; die Immolate is dan weg; cooldown 10 seconden. Agonizing Flames en Intensity (talenten, passief) vanaf 25.
