@@ -1,5 +1,18 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): klus 10 vervolg — beeldnaam per taal, opnieuw sluipen, deur-stop Agamand-crypte (`/reload`; geen tag)
+
+Sparring 30-11, onder Robs vaste clientnaam-regel (20 okt) en zijn *"Ja, dat is een goed idee"* / *"Misschien dat jij
+andere goede ideeën hebt?"*: (a) "Great Cat Spirit Statue" = object **673394**, namen GEMETEN per taal (Wowhead Forever-
+tooltip, mh-research): de Statue des großen Katzengeists, fr Statue d’esprit du Grand félin, es/esMX Estatua de gran
+espíritu felino, pt Estátua do Espírito do Grande Felino, ru Статуя духа Великой Кошки; enUS/nlNL Engels. (b) Relikwie
+pakken beëindigt sluipen → "walk back to the statue at the door and click it again (out of a fight)". GEMETEN: 2 spawns,
+71.7,61.9 en 72.1,62.6 (bij de deur, geen bij de relikwieën); buff 1309054 = 5 min, alleen buiten gevecht. Dat opnieuw
+klikken weer sluipen geeft = alleen gidsen (AFGELEID) → testpunt voor Rob. (5) Agamand Family Crypt (AreaTable 158,
+GEMETEN per taal): de 4 wapenrekken (Warrior Undead, 1821) hebben nu de deur-stop, deur = Zygor 52.25, 26.86 (Rob en
+HandyNotes niet gemeten). Overgeslagen: Ur'endra's grot (Skyborne Bear, `P.urendra`): geen deur-coördinaat, alleen "van
+boven" (Wowhead-commentaar) — open. door_test ALL OK (ook de crypte-plekken uit de module zelf).
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): klus 10 — Cat-quest: pijl eerst naar de deur van de Barrow Dens, label, weg-tip (`/reload`; geen tag)
 
 Rob (Tauren Druid 20, bij de ingang): *"ons pijltje reist naar 116 meter verder. Dat zou best wel eens verwarrend kunnen

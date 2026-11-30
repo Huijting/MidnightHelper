@@ -7364,8 +7364,8 @@ ns._mhLocales.ruRU = {
 	FTRAIN_BLOCK_D = "блок D",
 	-- 16 Nov 2026: druid class quests (ForeverClassQuests.lua, ForeverHowToPlay.lua); our own translation (mh-writer),
 	-- not native-checked. Game names = Forever ruRU client, build 1.60.1.70938: items ItemSparse, places AreaTable, spells
-	-- SpellName, Auction House GlobalStrings 20327, NPCs/objects Wowhead Forever tooltips. "Great Cat Spirit Statue" not
-	-- measured: English.
+	-- SpellName, Auction House GlobalStrings 20327, NPCs/objects Wowhead Forever tooltips. "Great Cat Spirit Statue" =
+	-- object 673394, «Статуя духа Великой Кошки» GEMETEN 30 Nov 2026 (Wowhead Forever tooltip ruRU).
 	FCQ_LINE_FMT = "%s (с %d-го уровня), классовое задание: %s",
 	FCQ_GET_FMT = "возьмите задание у %s, %s.",
 	FCQ_TURN_FMT = "идите к %s, %s.",
@@ -7389,13 +7389,14 @@ ns._mhLocales.ruRU = {
 	FCQ_OBJ_BLOODCAP = "соберите «Кровошляпочник» (8 шт.): шар из лоз, по всему кратеру",
 	FCQ_OBJ_DEVILSAUR = "используйте «Шип девизавра» из сумок на девизавре, затем бегите",
 	FCQ_OBJ_SUNKEN = "в подземелье Затонувший храм (нужна группа) победите Атал'алариона, чтобы получить «Гнилая лоза»",
-	FCQ_OBJ_RELIC_CLAW = "войдите в Кельи Малфуриона (дверь на 71.4, 61.6). Враги там 23-го уровня. Сначала нажмите на Great Cat Spirit Statue, не в Облике медведя: вы будете красться 5 минут. «Реликвия когтя»: за мостом в первом зале",
-	FCQ_OBJ_RELIC_FANG = "«Реликвия клыка»: на уровень ниже в Кельях Малфуриона. Если взять реликвию, скрытность пропадет; статуя возвращает ее",
+	FCQ_OBJ_RELIC_CLAW = "войдите в Кельи Малфуриона (дверь на 71.4, 61.6). Враги там 23-го уровня. Сначала нажмите на «Статуя духа Великой Кошки», не в Облике медведя: вы будете красться 5 минут. «Реликвия когтя»: за мостом в первом зале",
+	FCQ_OBJ_RELIC_FANG = "«Реликвия клыка»: на уровень ниже в Кельях Малфуриона. Если взять реликвию, скрытность пропадет: вернитесь к статуе у двери и нажмите на нее снова (вне боя)",
 	FCQ_OBJ_RELIC_SHADOW = "«Реликвия тихой тени»: в самом низу Келий Малфуриона. Все три? Враги внутри быстро вас замечают, поэтому уходите с помощью «Телепортация: Лунная поляна» (или Камня возвращения), а не пешком наверх",
 	FCQ_CHAIN_TORWA = "Задания Землепроходца Торвы (предметы в награду)",
 	FCQ_MOONGLADE_TIP = " (Телепортация: Лунная поляна в книге заклинаний перенесет вас туда)",
 	FCQ_UPSTAIRS = "наверху, внутри",
 	FCQ_AREA_BARROW = "Кельи Малфуриона",
+	FCQ_AREA_AGAMAND = "Семейная усыпальница Агамондов",
 	FCQ_ARROW_DOOR_FMT = "%s (вход)",
 	FCQ_DOOR_SAY_FMT = "Стрелка сначала показывает вход в %s; у двери она показывает внутрь.",
 	FCQ_AREAS_FMT = "мест: %d, это ближайшее",

@@ -33,6 +33,10 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 - [ ] Al binnen en opnieuw **Show the way**: meteen naar het relikwie (geen deur).
 - [ ] Bleef de pijl binnen op de deur staan? Typ `/mh classquest` en stuur de regel "door:".
 - [ ] De stap voor het laatste relikwie noemt Teleport: Moonglade (of je Hearthstone) om eruit te komen.
+- [ ] Pak een relikwie: is je sluipen weg? Loop terug naar het beeld bij de deur en klik het nog eens: sluip je weer?
+      (MH zegt dat nu; alleen gidsen beweren het, niet gemeten.)
+- [ ] (Warrior Undead, wapenrekken bij Agamand Mills) **Show the way**: eerst "Agamand Family Crypt (way in)", bij de
+      deur naar het rek.
 
 ## 30 nov — FOREVER Druid 20 zonder Cat-quest (`/reload`)
 

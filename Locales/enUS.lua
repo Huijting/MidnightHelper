@@ -7955,7 +7955,7 @@ ns._mhLocales.enUS = {
 	FCQ_OBJ_DEVILSAUR = "use the Devilsaur Barb from your bags on a Devilsaur, then run",
 	FCQ_OBJ_SUNKEN = "in the dungeon Sunken Temple (you need a group), defeat Atal'alarion for the Putrid Vine",
 	FCQ_OBJ_RELIC_CLAW = "go into the Stormrage Barrow Dens (door at 71.4, 61.6). The enemies there are level 23. Click the Great Cat Spirit Statue first, out of Bear Form: you sneak for 5 minutes. Relic of the Claw: across the bridge in the first room",
-	FCQ_OBJ_RELIC_FANG = "Relic of the Fang: one level down in the Barrow Dens. Taking a relic ends your sneaking; the statue gives it back",
+	FCQ_OBJ_RELIC_FANG = "Relic of the Fang: one level down in the Barrow Dens. Taking a relic ends your sneaking: walk back to the statue at the door and click it again (out of a fight)",
 	FCQ_OBJ_RELIC_SHADOW = "Relic of the Silent Shadow: at the bottom of the Barrow Dens. All three? The enemies inside notice you quickly, so leave with Teleport: Moonglade (or your Hearthstone) instead of walking back up",
 	FCQ_OBJ_URENDRA = "defeat Ur'endra in the small cave at the top of the mountain. The way in is from above, not at the bottom (the path up starts near 57.7, 60.9)",
 	-- 17 Nov 2026: the rewards of the level 50 Sunken Temple chains are missing from the local ItemSparse 70938 (1885 other
@@ -7969,6 +7969,8 @@ ns._mhLocales.enUS = {
 	-- 30 Nov 2026 (klus 10): a place inside a cave or barrow: the arrow goes to the door first. Area name = client
 	-- (AreaTable 2363, GEMETEN wowf 71139).
 	FCQ_AREA_BARROW = "Stormrage Barrow Dens",
+	-- AreaTable 158, GEMETEN wowf 71139
+	FCQ_AREA_AGAMAND = "Agamand Family Crypt",
 	FCQ_ARROW_DOOR_FMT = "%s (way in)",
 	FCQ_DOOR_SAY_FMT = "The arrow first points at the way into %s; at the door it points inside.",
 	FCQ_AREAS_FMT = "%d areas, this one is nearest",

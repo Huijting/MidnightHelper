@@ -1676,10 +1676,14 @@ local WQ_P = {
 	shadeElura = { m = 1439, x = 31.5, y = 44.8 }, -- Shade of Elura, npc 6133, level 11 normal: WH-F; QF item 6809 (2)
 	mathiel = { npc = "Mathiel", id = 6142, m = 1457, x = 59.2, y = 45.5 }, -- WH-F spawns 59.2,45.4-45.6 (1 source)
 	coleman = { npc = "Coleman Farthing", id = 1500, m = 1420, x = 61.72, y = 52.29 }, -- ZY H 23588; WH-F 61.8,52.4-52.6 (2)
-	rackAxe = { m = 1420, x = 51.70, y = 25.69 }, -- Agamand Weapon Rack 105169, ZY H 23608-23611 (1 source)
-	rackSword = { m = 1420, x = 52.65, y = 25.86 }, -- rack 105170, ZY H 23614-23617
-	rackMace = { m = 1420, x = 52.66, y = 27.04 }, -- rack 105172, ZY H 23596-23599
-	rackDagger = { m = 1420, x = 51.89, y = 27.12 }, -- rack 105171, ZY H 23602-23605
+	-- 30 Nov 2026 (klus 10, the door stop of the Barrow Dens, Sparring 30-11 for Rob: "dezelfde deur-stop"): the racks
+	-- stand INSIDE the Agamand Family Crypt (AreaTable 158, GEMETEN wowf 71139). Door = Zygor's "crypt door" 52.25,26.86
+	-- (coordinate rule: Rob > HandyNotes > Zygor; neither of the first two measured here).
+	cryptDoor = { m = 1420, x = 52.25, y = 26.86, label = "FCQ_AREA_AGAMAND" },
+	rackAxe = { m = 1420, x = 51.70, y = 25.69, label = "FCQ_AREA_AGAMAND" }, -- Agamand Weapon Rack 105169, ZY H 23608-23611 (1 source)
+	rackSword = { m = 1420, x = 52.65, y = 25.86, label = "FCQ_AREA_AGAMAND" }, -- rack 105170, ZY H 23614-23617
+	rackMace = { m = 1420, x = 52.66, y = 27.04, label = "FCQ_AREA_AGAMAND" }, -- rack 105172, ZY H 23596-23599
+	rackDagger = { m = 1420, x = 51.89, y = 27.12, label = "FCQ_AREA_AGAMAND" }, -- rack 105171, ZY H 23602-23605
 	-- Warlock
 	doan = { npc = "Doan Karhan", id = 6247, m = 1413, x = 49.2, y = 57.2 }, -- WH-F spawn; FQL 49.3,57.2 (2)
 	menara = { npc = "Menara Voidrender", id = 6266, m = 1413, x = 62.5, y = 35.4 }, -- WH-F 62.4-62.6,35.4; FQL 62.5,35.5 (2)
@@ -1704,6 +1708,9 @@ local WQ_P = {
 	steamPools = { m = 1441, x = 36.8, y = 39.2 },
 }
 local Q = WQ_P
+for _, k in ipairs({ "rackAxe", "rackSword", "rackMace", "rackDagger" }) do
+	Q[k].door = Q.cryptDoor
+end
 
 --------------------------------------------------------------------------------
 -- WARRIOR: the first weapon (level 10), one route per starting zone. Opens after that route's Defensive Stance quest
@@ -3608,6 +3615,9 @@ local function GoPlace(p, line)
 end
 
 ns.ForeverCQGoPlace = GoPlace -- for the scratch test (door first, 30 Nov 2026)
+ns.ForeverCQTestPlace = function(k) -- same: a place by its key (P, then the Warrior/other places)
+	return P[k] or WQ_P[k]
+end
 
 --- The arrow to the current step.
 function ns.ForeverClassQuestGo()
