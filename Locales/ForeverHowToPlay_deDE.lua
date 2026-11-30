@@ -117,7 +117,7 @@ Mal der Wildnis (Shift-X) und Dornen (Shift-Z, ab 6) vor einem Kampf anlegen. Mo
 	PALADIN = {
 		{ "Was er kann", [[
 Der Paladin ist ein heiliger Kämpfer. Er schlägt im Nahkampf zu, heilt sich und andere und beschützt Freunde. Er hat keine Gestalten und keine Haltungen, also macht jede Taste immer dasselbe.
-Ein **Siegel** ist eine heilige Kraft, die du auf dich legst. Es hält 30 Sekunden, und du kannst nur eins gleichzeitig haben. Eine **Aura** ist eine Kraft, die du einschaltest und anlässt; sie hilft deiner ganzen Gruppe. Ein **Segen** ist ein Buff, den du auf dich oder einen Freund legst; er hält 60 Minuten. Ein **Buff** ist ein guter Effekt.]] },
+Ein **Siegel** ist eine heilige Kraft, die du auf dich legst. Es hält 30 Sekunden, und du kannst nur eins gleichzeitig haben. Eine **Aura** ist eine Kraft, die du einschaltest und anlässt; sie hilft deiner ganzen Gruppe. Du kannst nur eine Aura gleichzeitig anhaben. Ein **Segen** ist ein Buff, den du auf dich oder einen Freund legst; er hält 60 Minuten, und ein Spieler kann nur einen Segen von dir haben. Ein **Buff** ist ein guter Effekt.]] },
 		{ "Siegel und Auren", [[
 - **Siegel der Rechtschaffenheit** (1): Jeder Treffer macht zusätzlichen Heiligschaden. Eine langsame Waffe macht mehr pro Treffer.
 - **Siegel des Kreuzfahrers** (6, eigene Alt-Taste): Du schlägst schneller zu, aber jeder Treffer macht weniger.
@@ -135,17 +135,17 @@ Ein **Siegel** ist eine heilige Kraft, die du auf dich legst. Es hält 30 Sekund
 - **Z** = Göttlicher Schutz (6): 6 Sekunden lang kann dir nichts schaden, aber du kannst auch nicht angreifen. Abklingzeit 5 Minuten.
 - **E** = Hammer der Gerechtigkeit (8): betäubt den Gegner. Eine **Betäubung** heißt: Der Gegner kann sich ein paar Sekunden lang nicht bewegen und nicht zaubern. Der Paladin hat keine echte Unterbrechung, also ist das deine „Stopp diesen Zauber“-Taste.
 - **Shift-C** = Läutern (8): entfernt einen schlechten Effekt von einem Freund.
-- **Q** = Handauflegung (10): dein Notfallknopf. Es heilt einen Freund (oder dich) auf volle Gesundheit, verbraucht aber dein ganzes restliches Mana. Abklingzeit 20 Minuten.
+- **Q** = Handauflegung (10): dein Notfallknopf. Es heilt einen Freund (oder dich) um so viel, wie deine eigene maximale Gesundheit beträgt, verbraucht aber dein ganzes restliches Mana. Abklingzeit 20 Minuten.
 - **Shift-F** = Segen des Schutzes (10): rettet einen Freund, der in Not ist.
 - **F** = Siegel des Furors (10): ein Siegel zum Tanken. Sein Richturteil wirkt als Spott. **Spott** = den Gegner dazu bringen, dich anzugreifen.]] },
 		{ "Einfache Reihenfolge", [[
-Siegel (3) vor dem Kampf. Dann Heiliger Stoß (1) und Richturteil (2), sobald sie bereit sind. Leg das Siegel neu an, wenn es ausläuft (es hält 30 Sekunden). Wenig Gesundheit? Heiliges Licht (C).]] },
+Aura der Hingabe (Ctrl-1) an, und Segen der Macht (Shift-Z) auf dich selbst. Siegel (3) vor dem Kampf. Dann Richturteil (2), während du auf den Gegner zuläufst, und Heiliger Stoß (1), sobald er bereit ist. Leg das Siegel neu an, wenn es ausläuft (es hält 30 Sekunden). Wenig Gesundheit? Heiliges Licht (C).]] },
 		{ "Was später kommt", [[
 - 12: Erlösung (aus einer Quest) auf F3 (holt einen toten Freund zurück; nicht im Kampf). 14: Segen der Weisheit auf Shift-V.
 - 18: Segen der Freiheit auf R (eine Weile kann dich nichts verlangsamen). 20: Weihe auf Shift-1 (trifft mehrere Gegner auf einmal), Exorzismus auf 5, Lichtblitz auf F2 (schnelle Heilung), Segen der Könige auf Shift-X.
-- 30: Göttliches Eingreifen: Im Kampf wirkt F3 dieses statt Erlösung. Achtung: Du stirbst dabei selbst; der Freund, den du wählst, ist kurz vor allen Angriffen sicher. 34: Gottesschild auf Z: 10 Sekunden, in denen dir nichts schaden kann, und du kannst trotzdem kämpfen (mit halbem Schaden).
+- 30: Göttliches Eingreifen: Im Kampf wirkt **F3** dieses statt Erlösung. Achtung: Du stirbst dabei selbst. Der Freund, den du wählst, kann 3 Minuten lang keinen Schaden nehmen, aber auch nichts tun. Es kostet ein Symbol der Offenbarung; Abklingzeit 1 Stunde. 34: Gottesschild auf Z: 10 Sekunden, in denen dir nichts schaden kann, und du kannst trotzdem kämpfen (mit halbem Schaden).
 - 42: Reinigung des Glaubens ersetzt Läutern auf Shift-C. 44: Hammer des Zorns auf 4 (nur wenn der Gegner 20 % Gesundheit oder weniger hat).
-- 52-60: In einer Gruppe wirken die Segen-Tasten den Großen Segen für die ganze Gruppe; allein wirken sie den normalen.]] },
+- 52-60: die Großen Segen, auf Block D. Sie halten länger, aber nur Spieler derselben Klasse wie dein Ziel bekommen sie, und jeder kostet ein Symbol der Könige. Du brauchst sie in Schlachtzügen, nicht beim Leveln; deine Segen-Tasten behalten den normalen.]] },
 		{ "Anfängerfehler", [[
 - Exorzismus (5) auf einen normalen Gegner drücken. Er wirkt nur auf Untote und Dämonen. Untote vertreiben (Shift-Q, 24) wirkt nur auf Untote.
 - Hammer des Zorns (4) früh im Kampf drücken. Er wirkt nur, wenn der Gegner fast tot ist (20 % Gesundheit oder weniger).
@@ -993,18 +993,18 @@ Ab Stufe 1 (Schattenblitz und Feuerbrand). Große Feuer- und Schattentreffer, un
 		},
 		PALADIN = {
 			{ band = 1, title = "Heilig: Heiler", body = [[
-Ab Stufe 1: Heiliges Licht hast du von Anfang an. Ein **Heiler** hält die Gruppe am Leben. Die Guides nennen Heilig den langsamsten Baum, um allein zu leveln: Level als Vergeltung und heile in Dungeons, oder spiel Heilig mit einem Freund. Die eigenen Tasten des Baums kommen mit 20 (Göttliche Gunst), 25 (Eid des Lichts), 30 (Heiliger Schock) und 40 (Lichtwacht).
+Ab Stufe 1: Heiliges Licht hast du von Anfang an. Ein **Heiler** hält die Gruppe am Leben. Die Guides sind sich uneinig, wie gut Heilig allein levelt: Manche sagen, level als Vergeltung und heile in Dungeons, andere nennen Heilig einen recht soliden Baum zum Leveln, am besten mit einem Freund. Die eigenen Tasten des Baums kommen mit 20 (Göttliche Gunst), 25 (Eid des Lichts), 30 (Heiliger Schock) und 40 (Lichtwacht).
 **Einfache Reihenfolge (in einer Gruppe):**
-Vor dem Pull: Segen der Weisheit (**Shift-V**, ab 14) auf dich, Segen der Könige (**Shift-X**, ab 20) auf die anderen. Aura: Aura der Hingabe (**Ctrl-1**), oder Aura der Konzentration (**Ctrl-3**, ab 22), wenn Zauberwirker oft getroffen werden.
+Vor dem Pull: Segen der Weisheit (**Shift-V**, ab 14) auf dich, Segen der Könige (**Shift-X**, ab 20) auf die anderen. Aura: Aura der Vergeltung (**Ctrl-2**, ab 16) beim Leveln; vor 16 Aura der Hingabe (**Ctrl-1**). Aura der Konzentration (**Ctrl-3**, ab 22), wenn Zauberwirker oft getroffen werden.
 1. Eid des Lichts (**Shift-R**, ab 25) auf den Tank. Er hält 1 Stunde, und nur ein Spieler kann ihn haben.
 2. Lichtblitz (**F2**, ab 20) ist deine normale Heilung. Vor 20: Heiliges Licht (**C**).
-3. Heiliges Licht (**C**) für einen großen Treffer. Ab 25 (Lichtinfusion) wird es schneller gewirkt, direkt nach einem kritischen Treffer von Heiliger Schock oder Lichtblitz. **Kritischer Treffer** = ein glücklicher, stärkerer Treffer oder eine stärkere Heilung.
+3. Heiliges Licht (**C**) für einen großen Treffer. Ab 25 (Lichtinfusion) wird es schneller gewirkt, direkt nach einem kritischen Treffer von Lichtblitz (ab 20) oder von Heiliger Schock (ab 30). **Kritischer Treffer** = ein glücklicher, stärkerer Treffer oder eine stärkere Heilung.
 4. Heiliger Schock (**F4**, ab 30), wenn keine Zeit zum Zaubern ist, oder während du dich bewegst.
-5. Die ganze Gruppe verletzt, ab 40: Lichtwacht (**Shift-F1**) auf einen Spieler, dann Heiliger Schock (**F4**) auf denselben Spieler.
+5. Die ganze Gruppe verletzt: Lichtwacht (**Shift-F1**, ab 40) auf einen Spieler, dann Heiliger Schock (**F4**) auf denselben Spieler.
 6. Göttliche Gunst (**Shift-3**, ab 20) vor einer Heilung, die groß sein muss.
-7. Ein schlechter Effekt auf einem Freund: Läutern, später Reinigung des Glaubens (**Shift-C**).
-8. Notfall: Handauflegung (**Q**). Sie verbraucht dein ganzes restliches Mana.
-Nichts zu heilen: dein Siegel (**3**), Richturteil (**2**) und Heiliger Stoß (**1**) aus der Nähe. Allein: Spiel wie ein Vergeltungspaladin; ab 30 ist Heiliger Schock (**F4**) auf den Gegner deine eine starke Schadenstaste.
+7. Ein schlechter Effekt auf einem Freund: Läutern (**Shift-C**, ab 8), später Reinigung des Glaubens (ab 42).
+8. Notfall: Handauflegung (**Q**, ab 10). Sie verbraucht dein ganzes restliches Mana.
+Nichts zu heilen: dein Siegel (**3**), Richturteil (**2**, ab 4) und Heiliger Stoß (**1**, ab 6) aus der Nähe. Allein: Spiel wie ein Vergeltungspaladin; ab 30 ist Heiliger Schock (**F4**) auf den Gegner deine eine starke Schadenstaste.
 **Alle 10 Stufen:**
 - 10: Du hast schon Heiliges Licht (**C**), Aura der Hingabe (**Ctrl-1**), Segen der Macht (**Shift-Z**), Göttlicher Schutz (**Z**), Hammer der Gerechtigkeit (**E**) und Läutern (**Shift-C**). Neu mit 10: Handauflegung (**Q**), Segen des Schutzes (**Shift-F**). Erstes Talent: Spiritueller Fokus (passiv). Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen. Danach Erlösung (**F3**, aus einer Quest) mit 12, Segen der Weisheit (**Shift-V**) mit 14, Andacht und Heilendes Licht (Talente, passiv) ab 15, Segen der Freiheit (**R**) mit 18.
 - 20: Lichtblitz (**F2**), Segen der Könige (**Shift-X**). Göttliche Gunst (**Shift-3**, ein Talent): Dein nächster Lichtblitz, dein nächstes Heiliges Licht oder dein nächster Heiliger Schock ist sicher kritisch; Abklingzeit 2 Minuten. Illumination (ein Talent, passiv; du brauchst zuerst Andacht). Danach Aura der Konzentration (**Ctrl-3**) mit 22. Eid des Lichts (**Shift-R**, ein Talent) und Lichtinfusion (ein Talent, passiv) mit 25.
@@ -1015,18 +1015,18 @@ Nichts zu heilen: dein Siegel (**3**), Richturteil (**2**) und Heiliger Stoß (*
 **Anfängerfehler:**
 - Heiliges Licht für jeden kleinen Treffer. Lichtblitz (**F2**, ab 20) ist die billige normale Heilung.
 - Lichtwacht auf einen Spieler und Heiliger Schock auf einen anderen. Die Gruppenheilung kommt nur von Heiliger Schock auf DENSELBEN Spieler.
-- Im Kampf aus Versehen F3 drücken. Dann wirkt es Göttliches Eingreifen, und du stirbst selbst. Außerhalb eines Kampfes ist F3 Erlösung.]] },
+- Im Kampf aus Versehen **F3** drücken. Dann wirkt es Göttliches Eingreifen, und du stirbst selbst. Außerhalb eines Kampfes ist **F3** Erlösung.]] },
 			{ band = 2, title = "Schutz: Tank", body = [[
 Ab Stufe 10 (Zorn der Gerechtigkeit und Siegel des Furors beim Lehrer). Ein **Tank** ist der, den die Gegner schlagen, damit der Rest der Gruppe sicher bleibt. **Bedrohung** = wie sehr ein Gegner dich angreifen will. Du trägst eine Einhandwaffe und einen Schild. Die Guides sind sich uneinig, wie gut Schutz allein levelt. Die Tasten des Baums: Bollwerk des Templers mit 20, Schnelles Richturteil mit 25, Heiliger Schild mit 30.
 **Einfache Reihenfolge:**
-1. Vor dem Pull: Zorn der Gerechtigkeit an (keine feste Taste: Er liegt auf Block D, oder leg ihn auf deine eigene Leiste; er hält 30 Minuten). Siegel des Furors (**F**), ein Segen, eine Aura. Die Guides sind sich uneinig über die Aura: Aura der Hingabe (**Ctrl-1**) oder Aura der Vergeltung (**Ctrl-2**).
-2. Ab 30: Heiliger Schild (**Shift-4**), kurz bevor die Gegner dich erreichen. Drück ihn wieder jedes Mal, wenn er bereit ist.
+1. Vor dem Pull: Zorn der Gerechtigkeit an (keine feste Taste: Er liegt auf Block D, oder leg ihn auf deine eigene Leiste; er hält 30 Minuten). Siegel des Furors (**F**). Segen der Könige (**Shift-X**, ab 20); vor 20 Segen der Macht (**Shift-Z**). Aura: Aura der Vergeltung (**Ctrl-2**, ab 16); vor 16, oder wenn ein anderer Paladin sie schon anhat, Aura der Hingabe (**Ctrl-1**).
+2. Heiliger Schild (**Shift-4**, ab 30), kurz bevor die Gegner dich erreichen. Drück ihn wieder jedes Mal, wenn er bereit ist.
 3. Richturteil (**2**) auf den ersten Gegner. Mit Siegel des Furors ist Richturteil dein Spott (3 Sekunden). **Spott** = den Gegner dazu bringen, dich anzugreifen.
-4. Zwei oder mehr Gegner, ab 20: Weihe (**Shift-1**) unter ihnen. Nur die ersten 4 nehmen den zusätzlichen Schaden.
+4. Weihe (**Shift-1**, ab 20) unter die Gegner, auch unter einen einzelnen Gegner, solange du das Mana hast. Nur die ersten 4 nehmen den zusätzlichen Schaden.
 5. Heiliger Stoß (**1**) jedes Mal, wenn er bereit ist.
 6. Ein Gegner läuft zu jemand anderem: Richturteil (**2**). Nicht bereit? Ab 25: Schnelles Richturteil (**F1**), ein zweites Richturteil mit seiner eigenen Abklingzeit von 1 Minute.
 7. Ein Gegner wirkt einen Zauber: Hammer der Gerechtigkeit (**E**). Der Paladin hat keine Unterbrechung.
-8. Exorzismus (**5**, ab 20) auf Untote und Dämonen. Hammer des Zorns (**4**, ab 44).
+8. Exorzismus (**5**, ab 20) auf Untote und Dämonen. Hammer des Zorns (**4**, ab 44), wenn der Gegner 20% Gesundheit oder weniger hat.
 9. Großer Schaden kommt, ab 20: Bollwerk des Templers (**X**). Letzter Ausweg: Handauflegung (**Q**).
 Wenig Mana: Lass zuerst Weihe weg. Ab 40 (Schildgeschworen): zuerst Heiliger Schild, dann Heiliger Stoß. Nicht der Tank (allein, oder jemand anderes tankt): Nutz dein Siegel auf **3**, nicht Siegel des Furors.
 **Alle 10 Stufen:**
@@ -1043,28 +1043,28 @@ Wenig Mana: Lass zuerst Weihe weg. Ab 40 (Schildgeschworen): zuerst Heiliger Sch
 			{ band = 3, title = "Vergeltung: Schaden aus der Nähe", body = [[
 Ab Stufe 1 (Siegel der Rechtschaffenheit); Richturteil kommt mit 4, Heiliger Stoß mit 6. Die Guides nennen Vergeltung den schnellsten Baum, um allein zu leveln, mit einer langsamen Zweihandwaffe. Die Klassenquest mit 20 gibt dir eine. Die Tasten des Baums: Siegel des Befehls mit 20, Buße mit 30.
 **Einfache Reihenfolge:**
-1. Vor dem Kampf: Segen der Macht (**Shift-Z**) bis 20, dann Segen der Könige (**Shift-X**).
-2. Aura: Aura der Hingabe (**Ctrl-1**); Aura der Vergeltung (**Ctrl-2**, ab 16) gegen mehrere Gegner.
-3. Siegel an (**3**): Siegel der Rechtschaffenheit, bis du Siegel des Befehls kennst (ab 20). Dann wirkt Taste 3 Siegel des Befehls.
-4. Richturteil (**2**) jedes Mal, wenn es bereit ist. Es verbraucht das Siegel nicht.
-5. Heiliger Stoß (**1**) jedes Mal, wenn er bereit ist.
-6. Untoter oder Dämon, ab 20: Exorzismus (**5**).
-7. Zwei oder mehr Gegner, ab 20: Weihe (**Shift-1**). Nicht auf einen Gegner: Sie kostet zu viel Mana.
-8. Ab 44: Hammer des Zorns (**4**), wenn der Gegner 20% Gesundheit oder weniger hat.
-9. Starker Gegner: Hammer der Gerechtigkeit (**E**), dann Richturteil (**2**). Mit Siegel des Befehls macht Richturteil doppelten Schaden an einem betäubten Gegner.
+1. Vor dem Kampf: Segen der Macht (**Shift-Z**, ab 4) bis 20, dann Segen der Könige (**Shift-X**, ab 20).
+2. Aura: Aura der Vergeltung (**Ctrl-2**, ab 16); vor 16 Aura der Hingabe (**Ctrl-1**). Nimmst du viel Schaden? Dann Aura der Hingabe.
+3. Siegel an (**3**): Siegel der Rechtschaffenheit, bis du Siegel des Befehls kennst (ab 20). Dann wirkt Taste 3 Siegel des Befehls, und Siegel der Rechtschaffenheit wandert auf Block D.
+4. Richturteil (**2**, ab 4) jedes Mal, wenn es bereit ist. Es verbraucht das Siegel nicht.
+5. Heiliger Stoß (**1**, ab 6) jedes Mal, wenn er bereit ist.
+6. Untoter oder Dämon: Exorzismus (**5**, ab 20).
+7. Drei oder mehr Gegner: Weihe (**Shift-1**, ab 20). Nicht auf einen oder zwei: Sie kostet zu viel Mana.
+8. Hammer des Zorns (**4**, ab 44), wenn der Gegner 20% Gesundheit oder weniger hat.
+9. Starker Gegner: Hammer der Gerechtigkeit (**E**, ab 8), dann Richturteil (**2**). Mit Siegel des Befehls macht Richturteil doppelten Schaden an einem betäubten Gegner.
 10. Ein zweiter Humanoid, ab 30: Buße (**V**), und schlag ihn nicht.
 11. Leg das Siegel neu an, wenn es ausläuft (30 Sekunden). Wenig Gesundheit: Heiliges Licht (**C**) zwischen Kämpfen.
 **Alle 10 Stufen:**
 - 10: Du hast schon Siegel der Rechtschaffenheit (**3**), Richturteil (**2**), Heiliger Stoß (**1**), Segen der Macht (**Shift-Z**) und Hammer der Gerechtigkeit (**E**). Neu mit 10: Handauflegung (**Q**). Erstes Talent: Segnung (die meisten Guides) oder Abwehr (ein Guide), beide passiv. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen. Danach Verbessertes Richturteil, Überzeugung oder Gesegnetes Richturteil (Talente, passiv) ab 15, Aura der Vergeltung (**Ctrl-2**) mit 16.
 - 20: Siegel des Befehls (**3**, ein Talent): Deine Treffer machen manchmal einen zusätzlichen Heiligtreffer. Ab dann wirkt Taste 3 es statt Siegel der Rechtschaffenheit. Weihe (**Shift-1**), Exorzismus (**5**), Segen der Könige (**Shift-X**), Lichtblitz (**F2**). Streben nach Gerechtigkeit (ein Talent, passiv: Du bewegst dich bei 2/2 15% schneller). Die Klassenquest für eine Zweihandwaffe. Danach Heiliger Richter und Zweihandwaffen-Spezialisierung (Talente, passiv) mit 25.
 - 30: Buße (**V**, ein Talent): nimmt einen Humanoiden bis zu 6 Sekunden lang aus dem Kampf; jeder Schaden weckt ihn; Abklingzeit 1 Minute. Rache (ein Talent, passiv; du brauchst zuerst Siegel des Befehls): Nach einem kritischen Treffer machst du 30 Sekunden lang mehr Schaden; es stapelt sich 5-mal. Siegel des Befehls Rang 2. Danach Gottesschild (**Z**) mit 34, Champion des Lichts (ein Talent, passiv) mit 35.
-- 40: Entfesselter Zorn (ein Talent, passiv; du brauchst zuerst Buße): Deine Treffer speichern Kopien deines Siegels, und ein Treffer mit einem anderen Siegel verbraucht sie. Plattenpanzer: Du kannst Platte tragen. Die Quest für das Schlachtross. Danach Hammer des Zorns (**4**) mit 44.
+- 40: Entfesselter Zorn (ein Talent, passiv; du brauchst zuerst Buße): Deine Treffer speichern Kopien deines Siegels, und ein Treffer mit einem anderen Siegel verbraucht sie. Dein zweites Siegel dafür, Siegel der Rechtschaffenheit, liegt auf Block D. Plattenpanzer: Du kannst Platte tragen. Die Quest für das Schlachtross. Danach Hammer des Zorns (**4**) mit 44.
 - 50: Siegel des Befehls Rang 4, Heiliger Zorn (Block D), Hammer des Zorns Rang 2 mit 52; nichts Neues für diese Rolle.
 - 60: Siegel des Befehls Rang 5 und stärkere Ränge; die Quest für das Streitross (Allianz); nichts Neues für diese Rolle.
 **Anfängerfehler:**
 - Das Siegel nach jedem Richturteil neu anlegen. Richturteil verbraucht es nicht; ein Siegel hält 30 Sekunden.
 - Siegel des Befehls mit einer schnellen Waffe. Es will eine langsame Zweihandwaffe.
-- Weihe auf einen Gegner. Dafür kostet sie zu viel Mana.]] },
+- Weihe auf einen oder zwei Gegner. Dafür kostet sie zu viel Mana.]] },
 			-- derived, not measured as a standalone name: Schlachtross (from SpellName 13819 "Schlachtross beschwören"),
 			-- Streitross (from 23214 "Streitross beschwören").
 		},

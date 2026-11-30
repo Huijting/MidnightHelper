@@ -118,7 +118,7 @@ Marque du fauve (Shift-X) et Epines (Shift-Z, dès 6) avant un combat. D'abord E
 	PALADIN = {
 		{ "Ce qu'il fait", [[
 Le Paladin est un combattant sacré. Il frappe au corps à corps, se soigne lui-même et soigne les autres, et protège ses amis. Il n'a ni formes ni postures, donc chaque touche fait toujours la même chose.
-Un **sceau** est un pouvoir sacré que tu poses sur toi. Il dure 30 secondes, et tu ne peux en avoir qu'un à la fois. Une **aura** est un pouvoir que tu actives et que tu laisses actif ; elle aide tout ton groupe. Une **bénédiction** est un buff que tu poses sur toi ou sur un ami ; elle dure 60 minutes. Un **buff** est un effet positif.]] },
+Un **sceau** est un pouvoir sacré que tu poses sur toi. Il dure 30 secondes, et tu ne peux en avoir qu'un à la fois. Une **aura** est un pouvoir que tu actives et que tu laisses actif ; elle aide tout ton groupe. Tu ne peux avoir qu'une aura active à la fois. Une **bénédiction** est un buff que tu poses sur toi ou sur un ami ; elle dure 60 minutes, et un joueur ne peut avoir qu'une seule bénédiction de toi. Un **buff** est un effet positif.]] },
 		{ "Sceaux et auras", [[
 - **Sceau de piété** (1) : chaque coup inflige des dégâts sacrés en plus. Une arme lente en inflige plus par coup.
 - **Sceau du Croisé** (6, sur ta propre touche Alt) : tu frappes plus vite, mais chaque coup fait moins de dégâts.
@@ -136,17 +136,17 @@ Un **sceau** est un pouvoir sacré que tu poses sur toi. Il dure 30 secondes, et
 - **Z** = Protection divine (6) : pendant 6 secondes, rien ne peut te blesser, mais tu ne peux pas attaquer non plus. Cooldown de 5 minutes.
 - **E** = Marteau de la justice (8) : étourdit l'ennemi. Un **étourdissement** veut dire que l'ennemi ne peut ni bouger ni lancer de sort pendant quelques secondes. Le Paladin n'a pas de vraie interruption, donc c'est ta touche « arrête ce sort ».
 - **Shift-C** = Purification (8) : retire un effet négatif d'un ami.
-- **Q** = Imposition des mains (10) : ton bouton d'urgence. Il rend toute sa vie à un ami (ou à toi), mais consomme tout le mana qu'il te reste. Cooldown de 20 minutes.
+- **Q** = Imposition des mains (10) : ton bouton d'urgence. Il soigne un ami (ou toi) d'autant que ta propre vie maximum, mais consomme tout le mana qu'il te reste. Cooldown de 20 minutes.
 - **Shift-F** = Bénédiction de protection (10) : sauve un ami en difficulté.
 - **F** = Sceau de fureur (10) : un sceau pour tanker. Son Jugement provoque. **Provocation** = forcer l'ennemi à t'attaquer.]] },
 		{ "Ordre simple", [[
-Sceau (3) avant le combat. Ensuite Frappe sacrée (1) et Jugement (2) dès qu'ils sont prêts. Remets le sceau quand il s'arrête (il dure 30 secondes). Peu de vie ? Lumière sacrée (C).]] },
+Aura de dévotion (Ctrl-1) active, et Bénédiction de puissance (Shift-Z) sur toi. Sceau (3) avant le combat. Ensuite Jugement (2) pendant que tu cours vers l'ennemi, et Frappe sacrée (1) chaque fois qu'elle est prête. Remets le sceau quand il s'arrête (il dure 30 secondes). Peu de vie ? Lumière sacrée (C).]] },
 		{ "Ce qui vient plus tard", [[
 - 12 : Rédemption (via une quête) sur F3 (ramène un ami mort ; pas en combat). 14 : Bénédiction de sagesse sur Shift-V.
 - 18 : Bénédiction de liberté sur R (rien ne peut te ralentir pendant un moment). 20 : Consécration sur Shift-1 (frappe plusieurs ennemis à la fois), Exorcisme sur 5, Eclair lumineux sur F2 (soin rapide), Bénédiction des rois sur Shift-X.
-- 30 : Intervention divine : en combat, F3 lance celle-ci au lieu de Rédemption. Attention : tu meurs toi-même ; l'ami que tu choisis est à l'abri de toutes les attaques pendant un court moment. 34 : Bouclier divin sur Z : 10 secondes pendant lesquelles rien ne peut te blesser, et tu peux quand même te battre (avec la moitié des dégâts).
+- 30 : Intervention divine : en combat, **F3** lance celle-ci au lieu de Rédemption. Attention : tu meurs toi-même. L'ami que tu choisis ne peut pas être blessé pendant 3 minutes, mais ne peut rien faire non plus. Elle coûte un Symbole de divinité ; cooldown 1 heure. 34 : Bouclier divin sur Z : 10 secondes pendant lesquelles rien ne peut te blesser, et tu peux quand même te battre (avec la moitié des dégâts).
 - 42 : Epuration remplace Purification sur Shift-C. 44 : Marteau de courroux sur 4 (seulement quand l'ennemi a 20 % de vie ou moins).
-- 52-60 : en groupe, les touches de bénédiction lancent la version supérieure pour tout le groupe ; en solo, elles lancent la normale.]] },
+- 52-60 : les Bénédictions supérieures, sur le bloc D. Elles durent plus longtemps, mais seuls les joueurs de la même classe que ta cible les reçoivent, et chacune coûte un Symbole des rois. Tu en as besoin en raid, pas pendant que tu montes de niveau ; tes touches de bénédiction gardent la normale.]] },
 		{ "Erreurs de débutant", [[
 - Appuyer sur Exorcisme (5) contre un ennemi normal. Il ne marche que sur les ennemis de type Mort-vivant et Démon. Renvoi des morts-vivants (Shift-Q, 24) ne marche que sur le type Mort-vivant.
 - Appuyer sur Marteau de courroux (4) tôt dans le combat. Il ne marche que quand l'ennemi est presque mort (20 % de vie ou moins).
@@ -991,18 +991,18 @@ Dès le niveau 1 (Trait de l'ombre et Immolation). De gros coups de feu et d'omb
 		},
 		PALADIN = {
 			{ band = 1, title = "Sacré : soigneur", body = [[
-Dès le niveau 1 : Lumière sacrée est là dès le début. Un **soigneur** garde le groupe en vie. Les guides disent que Sacré est l'arbre le plus lent pour monter de niveau seul : monte de niveau en Vindicte et soigne en donjon, ou joue Sacré avec un ami. Les boutons propres à l'arbre arrivent au 20 (Faveur divine), au 25 (Serment de lumière), au 30 (Horion sacré) et au 40 (Vigile de Lumière).
+Dès le niveau 1 : Lumière sacrée est là dès le début. Un **soigneur** garde le groupe en vie. Les guides ne sont pas d'accord sur le fait que Sacré monte bien de niveau seul : certains disent de monter en Vindicte et de soigner en donjon, d'autres disent que Sacré est un arbre assez solide pour monter de niveau, de préférence avec un ami. Les boutons propres à l'arbre arrivent au 20 (Faveur divine), au 25 (Serment de lumière), au 30 (Horion sacré) et au 40 (Vigile de Lumière).
 **Ordre simple (en groupe) :**
-Avant d'attirer : Bénédiction de sagesse (**Shift-V**, dès 14) sur toi, Bénédiction des rois (**Shift-X**, dès 20) sur les autres. Aura : Aura de dévotion (**Ctrl-1**), ou Aura de concentration (**Ctrl-3**, dès 22) quand les lanceurs de sorts sont souvent frappés.
+Avant d'attirer : Bénédiction de sagesse (**Shift-V**, dès 14) sur toi, Bénédiction des rois (**Shift-X**, dès 20) sur les autres. Aura : Aura de vindicte (**Ctrl-2**, dès 16) pendant que tu montes de niveau ; avant 16, Aura de dévotion (**Ctrl-1**). Aura de concentration (**Ctrl-3**, dès 22) quand les lanceurs de sorts sont souvent frappés.
 1. Serment de lumière (**Shift-R**, dès 25) sur le tank. Il dure 1 heure, et un seul joueur peut l'avoir.
 2. Eclair lumineux (**F2**, dès 20) est ton soin normal. Avant 20 : Lumière sacrée (**C**).
-3. Lumière sacrée (**C**) pour un gros coup. Dès 25 (Imprégnation de lumière), elle s'incante plus vite juste après un critique d'Horion sacré ou d'Eclair lumineux. **Critique** = un coup ou un soin chanceux, plus fort.
+3. Lumière sacrée (**C**) pour un gros coup. Dès 25 (Imprégnation de lumière), elle s'incante plus vite juste après un critique d'Eclair lumineux (dès 20) ou d'Horion sacré (dès 30). **Critique** = un coup ou un soin chanceux, plus fort.
 4. Horion sacré (**F4**, dès 30) quand il n'y a pas le temps d'incanter, ou pendant que tu bouges.
-5. Tout le groupe blessé, dès 40 : Vigile de Lumière (**Shift-F1**) sur un joueur, puis Horion sacré (**F4**) sur ce même joueur.
+5. Tout le groupe blessé : Vigile de Lumière (**Shift-F1**, dès 40) sur un joueur, puis Horion sacré (**F4**) sur ce même joueur.
 6. Faveur divine (**Shift-3**, dès 20) avant un soin qui doit être gros.
-7. Un effet négatif sur un ami : Purification, plus tard Epuration (**Shift-C**).
-8. Urgence : Imposition des mains (**Q**). Elle consomme tout le mana qu'il te reste.
-Rien à soigner : ton sceau (**3**), Jugement (**2**) et Frappe sacrée (**1**) au corps à corps. Seul : joue comme un Paladin Vindicte ; dès 30, Horion sacré (**F4**) sur l'ennemi est ton seul bouton de dégâts fort.
+7. Un effet négatif sur un ami : Purification (**Shift-C**, dès 8), plus tard Epuration (dès 42).
+8. Urgence : Imposition des mains (**Q**, dès 10). Elle consomme tout le mana qu'il te reste.
+Rien à soigner : ton sceau (**3**), Jugement (**2**, dès 4) et Frappe sacrée (**1**, dès 6) au corps à corps. Seul : joue comme un Paladin Vindicte ; dès 30, Horion sacré (**F4**) sur l'ennemi est ton seul bouton de dégâts fort.
 **Tous les 10 niveaux :**
 - 10 : tu as déjà Lumière sacrée (**C**), Aura de dévotion (**Ctrl-1**), Bénédiction de puissance (**Shift-Z**), Protection divine (**Z**), Marteau de la justice (**E**) et Purification (**Shift-C**). Nouveau au 10 : Imposition des mains (**Q**), Bénédiction de protection (**Shift-F**). Premier talent : Focalisation spirituelle (passif). Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux. Puis Rédemption (**F3**, via une quête) au 12, Bénédiction de sagesse (**Shift-V**) au 14, Révérence et Lumière guérisseuse (des talents, passifs) dès 15, Bénédiction de liberté (**R**) au 18.
 - 20 : Eclair lumineux (**F2**), Bénédiction des rois (**Shift-X**). Faveur divine (**Shift-3**, un talent) : ton prochain Eclair lumineux, Lumière sacrée ou Horion sacré fait à coup sûr un critique ; cooldown 2 minutes. Illumination (un talent, passif ; il te faut d'abord Révérence). Puis Aura de concentration (**Ctrl-3**) au 22. Serment de lumière (**Shift-R**, un talent) et Imprégnation de lumière (un talent, passif) au 25.
@@ -1013,18 +1013,18 @@ Rien à soigner : ton sceau (**3**), Jugement (**2**) et Frappe sacrée (**1**) 
 **Erreurs de débutant :**
 - Lumière sacrée pour chaque petit coup. Eclair lumineux (**F2**, dès 20) est le soin normal, pas cher.
 - Vigile de Lumière sur un joueur et Horion sacré sur un autre. Le soin de groupe ne vient que d'Horion sacré sur le MÊME joueur.
-- Appuyer sur F3 en combat par erreur. Elle lance alors Intervention divine, et tu meurs toi-même. Hors combat, F3 est Rédemption.]] },
+- Appuyer sur **F3** en combat par erreur. Elle lance alors Intervention divine, et tu meurs toi-même. Hors combat, **F3** est Rédemption.]] },
 			{ band = 2, title = "Protection : tank", body = [[
 Dès le niveau 10 (Fureur vertueuse et Sceau de fureur chez le maître de classe). Le **tank**, c'est celui que les ennemis frappent, pour que le reste du groupe reste à l'abri. **Menace** = à quel point un ennemi veut t'attaquer. Tu portes une arme à une main et un bouclier. Les guides ne sont pas d'accord sur le fait que Protection monte bien de niveau seul. Les boutons de l'arbre : Rempart de templier au 20, Jugement rapide au 25, Bouclier sacré au 30.
 **Ordre simple :**
-1. Avant d'attirer : Fureur vertueuse active (pas de touche fixe : elle est sur le bloc D, ou mets-la sur ta propre barre ; elle dure 30 minutes). Sceau de fureur (**F**), une bénédiction, une aura. Les guides ne sont pas d'accord sur l'aura : Aura de dévotion (**Ctrl-1**) ou Aura de vindicte (**Ctrl-2**).
-2. Dès 30 : Bouclier sacré (**Shift-4**) juste avant que les ennemis t'atteignent. Appuie de nouveau dessus chaque fois qu'il est prêt.
+1. Avant d'attirer : Fureur vertueuse active (pas de touche fixe : elle est sur le bloc D, ou mets-la sur ta propre barre ; elle dure 30 minutes). Sceau de fureur (**F**). Bénédiction des rois (**Shift-X**, dès 20) ; avant 20, Bénédiction de puissance (**Shift-Z**). Aura : Aura de vindicte (**Ctrl-2**, dès 16) ; avant 16, ou quand un autre Paladin l'a déjà active, Aura de dévotion (**Ctrl-1**).
+2. Bouclier sacré (**Shift-4**, dès 30) juste avant que les ennemis t'atteignent. Appuie de nouveau dessus chaque fois qu'il est prêt.
 3. Jugement (**2**) sur le premier ennemi. Avec Sceau de fureur actif, Jugement est ta provocation (3 secondes). **Provocation** = forcer l'ennemi à t'attaquer.
-4. Deux ennemis ou plus, dès 20 : Consécration (**Shift-1**) sous eux. Seuls les 4 premiers prennent les dégâts en plus.
+4. Consécration (**Shift-1**, dès 20) sous les ennemis, aussi sous un seul ennemi tant que tu as le mana. Seuls les 4 premiers prennent les dégâts en plus.
 5. Frappe sacrée (**1**) chaque fois qu'elle est prête.
 6. Un ennemi court vers quelqu'un d'autre : Jugement (**2**). Pas prêt ? Dès 25 : Jugement rapide (**F1**), un deuxième Jugement avec son propre cooldown de 1 minute.
 7. Un ennemi lance un sort : Marteau de la justice (**E**). Le Paladin n'a pas d'interruption.
-8. Exorcisme (**5**, dès 20) sur les Morts-vivants et les Démons. Marteau de courroux (**4**, dès 44).
+8. Exorcisme (**5**, dès 20) sur les Morts-vivants et les Démons. Marteau de courroux (**4**, dès 44) quand l'ennemi a 20 % de vie ou moins.
 9. De gros dégâts arrivent, dès 20 : Rempart de templier (**X**). Dernier recours : Imposition des mains (**Q**).
 Peu de mana : arrête d'abord Consécration. Dès 40 (Serment du bouclier) : Bouclier sacré d'abord, puis Frappe sacrée. Tu n'es pas le tank (seul, ou quelqu'un d'autre tanke) : utilise ton sceau sur **3**, pas Sceau de fureur.
 **Tous les 10 niveaux :**
@@ -1041,28 +1041,28 @@ Peu de mana : arrête d'abord Consécration. Dès 40 (Serment du bouclier) : Bou
 			{ band = 3, title = "Vindicte : dégâts au corps à corps", body = [[
 Dès le niveau 1 (Sceau de piété) ; Jugement arrive au 4, Frappe sacrée au 6. Les guides disent que Vindicte est l'arbre le plus rapide pour monter de niveau seul, avec une arme lente à deux mains. La quête de classe du niveau 20 t'en donne une. Les boutons de l'arbre : Sceau d'autorité au 20, Repentir au 30.
 **Ordre simple :**
-1. Avant le combat : Bénédiction de puissance (**Shift-Z**) jusqu'au 20, puis Bénédiction des rois (**Shift-X**).
-2. Aura : Aura de dévotion (**Ctrl-1**) ; Aura de vindicte (**Ctrl-2**, dès 16) contre plusieurs ennemis.
-3. Sceau actif (**3**) : Sceau de piété, jusqu'à ce que tu connaisses Sceau d'autorité (dès 20). Ensuite, la touche 3 lance Sceau d'autorité.
-4. Jugement (**2**) chaque fois qu'il est prêt. Il ne consomme pas le sceau.
-5. Frappe sacrée (**1**) chaque fois qu'elle est prête.
-6. Mort-vivant ou Démon, dès 20 : Exorcisme (**5**).
-7. Deux ennemis ou plus, dès 20 : Consécration (**Shift-1**). Pas sur un seul ennemi : elle coûte trop de mana.
-8. Dès 44 : Marteau de courroux (**4**) quand l'ennemi a 20 % de vie ou moins.
-9. Ennemi fort : Marteau de la justice (**E**), puis Jugement (**2**). Avec Sceau d'autorité, Jugement fait le double de dégâts sur un ennemi étourdi.
+1. Avant le combat : Bénédiction de puissance (**Shift-Z**, dès 4) jusqu'au 20, puis Bénédiction des rois (**Shift-X**, dès 20).
+2. Aura : Aura de vindicte (**Ctrl-2**, dès 16) ; avant 16, Aura de dévotion (**Ctrl-1**). Tu prends beaucoup de dégâts ? Aura de dévotion à la place.
+3. Sceau actif (**3**) : Sceau de piété, jusqu'à ce que tu connaisses Sceau d'autorité (dès 20). Ensuite, la touche 3 lance Sceau d'autorité, et Sceau de piété passe sur le bloc D.
+4. Jugement (**2**, dès 4) chaque fois qu'il est prêt. Il ne consomme pas le sceau.
+5. Frappe sacrée (**1**, dès 6) chaque fois qu'elle est prête.
+6. Mort-vivant ou Démon : Exorcisme (**5**, dès 20).
+7. Trois ennemis ou plus : Consécration (**Shift-1**, dès 20). Pas sur un ou deux : elle coûte trop de mana.
+8. Marteau de courroux (**4**, dès 44) quand l'ennemi a 20 % de vie ou moins.
+9. Ennemi fort : Marteau de la justice (**E**, dès 8), puis Jugement (**2**). Avec Sceau d'autorité, Jugement fait le double de dégâts sur un ennemi étourdi.
 10. Un deuxième Humanoïde, dès 30 : Repentir (**V**), et ne le frappe pas.
 11. Remets le sceau quand il s'arrête (30 secondes). Peu de vie : Lumière sacrée (**C**) entre les combats.
 **Tous les 10 niveaux :**
 - 10 : tu as déjà Sceau de piété (**3**), Jugement (**2**), Frappe sacrée (**1**), Bénédiction de puissance (**Shift-Z**) et Marteau de la justice (**E**). Nouveau au 10 : Imposition des mains (**Q**). Premier talent : Bénédiction (la plupart des guides) ou Déviation (un guide), les deux passifs. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux. Puis Jugement amélioré, Conviction ou Jugement sanctifié (des talents, passifs) dès 15, Aura de vindicte (**Ctrl-2**) au 16.
 - 20 : Sceau d'autorité (**3**, un talent) : tes coups font parfois un coup sacré en plus. À partir de là, la touche 3 lance celui-ci au lieu de Sceau de piété. Consécration (**Shift-1**), Exorcisme (**5**), Bénédiction des rois (**Shift-X**), Eclair lumineux (**F2**). Poursuite de la justice (un talent, passif : tu te déplaces 15 % plus vite à 2/2). La quête de classe pour une arme à deux mains. Puis Sentence sacrée et Spécialisation Arme 2M (des talents, passifs) au 25.
 - 30 : Repentir (**V**, un talent) : met un Humanoïde hors jeu jusqu'à 6 secondes ; le moindre dégât le réveille ; cooldown 1 minute. Vengeance (un talent, passif ; il te faut d'abord Sceau d'autorité) : après un critique, tu fais plus de dégâts pendant 30 secondes ; ça se cumule 5 fois. Sceau d'autorité Rang 2. Puis Bouclier divin (**Z**) au 34, Champion de la lumière (un talent, passif) au 35.
-- 40 : Courroux descellé (un talent, passif ; il te faut d'abord Repentir) : tes coups gardent des copies de ton sceau, et un coup avec un autre sceau les utilise. Armure en plaques : tu peux porter des plaques. La quête du cheval de guerre. Puis Marteau de courroux (**4**) au 44.
+- 40 : Courroux descellé (un talent, passif ; il te faut d'abord Repentir) : tes coups gardent des copies de ton sceau, et un coup avec un autre sceau les utilise. Ton deuxième sceau pour ça, Sceau de piété, est sur le bloc D. Armure en plaques : tu peux porter des plaques. La quête du cheval de guerre. Puis Marteau de courroux (**4**) au 44.
 - 50 : Sceau d'autorité Rang 4, Colère divine (bloc D), Marteau de courroux Rang 2 au 52 ; rien de nouveau pour ce rôle.
 - 60 : Sceau d'autorité Rang 5 et des rangs plus forts ; la quête du destrier (Alliance) ; rien de nouveau pour ce rôle.
 **Erreurs de débutant :**
 - Remettre le sceau après chaque Jugement. Jugement ne le consomme pas ; un sceau dure 30 secondes.
 - Sceau d'autorité avec une arme rapide. Il veut une arme lente à deux mains.
-- Consécration sur un seul ennemi. Elle coûte trop de mana pour ça.]] },
+- Consécration sur un ou deux ennemis. Elle coûte trop de mana pour ça.]] },
 		},
 	},
 }

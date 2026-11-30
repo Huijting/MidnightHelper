@@ -1,5 +1,27 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): Paladin-controleronde gebouwd (A 9 FOUT/12 TWIJFEL, B 21 bevestigd + N1-N10) (`/reload`; geen tag)
+
+Vaste ja (Rob 30 nov, via Sparring) + Robs keuzes 1-7 "jouw advies": (1) Retribution Aura voor alle drie, Devotion als
+regel; (2a) Ret Consecration alleen in de 3+-rij (`drop1`); (3) Prot Consecration ook op één vijand met mana (tekst);
+(4) Greater Blessings naar blok D, gewone blessing op de toets (`ForeverBlock_Paladin.lua`); (5) Seal of Righteousness
+naar blok D zodra Seal of Command bekend is (nieuw: toBlockD-item `{ naam, ifKnown = … }`, `ForeverBlock.lua` +
+`ForeverTrainer.lua`); (6) Paladin zonder richting = Ret (`DEFAULT_BAND`); (7) Seal of the Crusader niet in de volgorde.
+`ForeverHowToPlay.lua`: `KEEP_ONE` (één aura, één blessing in Keep on; verliezer met regel `DEVOTION_FMT`/`CONC_FMT`),
+Kings/Oath of Light/Concentration in `KEEP_ON`, Righteous Fury in Keep on voor Prot (blok D, nep-k met code "D");
+situ-regels Hammer of Wrath, Lay on Hands, Templar's Bulwark, Swift Judgement, Purify/Cleanse, Divine Favor, Light's
+Vigil, Repentance (nieuw situ-veld `after` = clientnamen ná spell+toets); AoE `formOk` gebruikt nu `roleBand`.
+Tekst: één aura/blessing, Lay on Hands, class-volgorde met aura+blessing, Divine Intervention, Greater Blessing, F3 vet
+(12x4), Holy "guides disagree", Seal met hoofdletter, levels. Checker: T10 "at 20%" geen level; Holy Light 635 in de
+bron (spellbook GEMETEN). Clientnamen Humanoid/Symbol of Kings/Symbol of Divinity GEMETEN per taal (DB2).
+GEMETEN na de bouw: Paladin 0 FOUT (was 1), totaal 2 FOUT (Lacerate, Mana Tide: bekend); `paladinB_out.txt` 0 fouten.
+Open: N7 rest (controleur simuleert geen talenten); blok D kan op 60 te vol zijn (Greater + SoR staan achteraan).
+Vertaling (mh-writer): 7 packs + 5 ClassQuests-packs. Nagemeten: RAID = Schlachtzug/Raid/Banda/Raide/Рейд (ok);
+ruRU "Улучшенное провосудие" is Blizzards eigen spelling (SpellName, laten staan). Open klein: esMX-pack schrijft
+"Sello de rectitud" (esES), de esMX-client zegt "Sello de Rectitud". "Greater Blessings" meervoud AFGELEID.
+Spellbook-vergelijking (18 chars): alleen Holy Light echt gemist; Shaman Dual Wield/Parry "quest op 1" = AFGELEID fout,
+raakt geen volgorde.
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): Warrior-controleronde gebouwd (F1-F6, N1-N3, tekstronde) (`/reload`; geen tag)
 
 Rob via Sparring: *"Ik volg uiteraard weer jouw advies, dus wat dat betreft kan je ook de volgende keer gewoon doorgaan

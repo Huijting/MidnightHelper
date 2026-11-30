@@ -8439,6 +8439,16 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_GIANT_FMT = "A Giant, a Dragonkin or a mounted enemy? %s (%s) hits it extra hard.",
 	FHOWTO_EARLY_HS_RAGE_FMT = "No Rage yet? A fight starts with 0: your normal swings give Rage. %s (%s) only with Rage left over.",
 	FHOWTO_EARLY_PULL_STANCE_FMT = "Pulling? %s (%s) only works in %s (%s). Use it there, then back to %s (%s).",
+	-- 30 Nov 2026 (Paladin check, Rob via Sparring: "Ik volg uiteraard weer jouw advies")
+	FHOWTO_EARLY_HOW_FMT = "Enemy at 20%% health or less, or running away? %s (%s).",
+	FHOWTO_EARLY_BIGHIT_FMT = "Big damage coming? %s (%s).",
+	FHOWTO_EARLY_TAUNT2_FMT = "Enemy runs to someone else and %s is not ready? %s (%s).",
+	FHOWTO_EARLY_DISPEL_FMT = "A bad effect on a friend? %s (%s) removes it.",
+	FHOWTO_EARLY_BIGHEAL_FMT = "A heal that must be big? %s (%s) first: your next heal is a sure crit.",
+	FHOWTO_EARLY_VIGIL_FMT = "Whole party hurt? %s (%s) on one player, then %s on that same player.",
+	FHOWTO_EARLY_REPENT_FMT = "A second Humanoid? %s (%s), and do not hit it. Or on your own enemy, then %s at once: double damage.",
+	FHOWTO_EARLY_DEVOTION_FMT = "Taking a lot of damage? %s (%s) instead.",
+	FHOWTO_EARLY_CONC_FMT = "Casters get hit a lot? %s (%s) instead.",
 	FHOWTO_EARLY_PULL_RAGE_FMT = "Before %s (14) that switch throws away your Rage: pull with your ranged weapon instead.",
 	-- 30 Nov 2026 (Rob via Sparring 30-11: "ja op je advies"): the Bear at 10-17 (ForeverHowToPlay.lua EarlyBlock).
 	FHOWTO_EARLY_BEAR_PULL_FMT = "Pulling? %s (%s) as a caster, then %s (%s) when the enemy reaches you.",

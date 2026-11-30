@@ -87,6 +87,12 @@ def main():
                         continue
                     auto[c][sp] = level.get(sp) or 1
     print("auto rows without a level that the trainer teaches (left to the trainer): %d" % trainer_auto)
+    # 30 Nov 2026: GEMETEN in Rob's spellbooks (SavedVariables foreverSpellbooks, Human Paladin level 2 and Undead
+    # Paladin level 15 both have 635 Holy Light Rank 1; Paladin check B N7): its SkillLineAbility rows are race-masked
+    # (6501: RaceMasks 5 = Human/Dwarf, AcquireMethod 2; 59546: Undead, AcquireMethod 0), so the race filter above drops
+    # them. Auto at 1 here = the Human/Dwarf start (the offline check simulates one race).
+    for c, sp, lv in (("PALADIN", 635, 1),):
+        auto[c][sp] = lv
     learned_by = defaultdict(set)  # spell -> learn spells that teach it
     for r in fr.rows(b, "SpellEffect"):
         if I(r["Effect"]) == 36 and I(r["EffectTriggerSpell"]) > 0:

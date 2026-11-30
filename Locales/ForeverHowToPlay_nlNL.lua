@@ -109,7 +109,7 @@ Mark of the Wild (Shift-X) en Thorns (Shift-Z, vanaf 6) op vóór een gevecht. E
 	PALADIN = {
 		{ "Wat hij doet", [[
 De Paladin is een heilige vechter. Hij slaat van dichtbij, healt zichzelf en anderen, en beschermt vrienden. Hij heeft geen vormen en geen stances, dus elke toets doet altijd hetzelfde.
-Een **seal** is een heilige kracht die je op jezelf zet. Hij duurt 30 seconden, en je kunt er maar één tegelijk hebben. Een **aura** is een kracht die je aanzet en aan laat staan; hij helpt je hele groep. Een **blessing** is een buff die je op jezelf of een vriend zet; hij duurt 60 minuten. Een **buff** is een goed effect.]] },
+Een **seal** is een heilige kracht die je op jezelf zet. Hij duurt 30 seconden, en je kunt er maar één tegelijk hebben. Een **aura** is een kracht die je aanzet en aan laat staan; hij helpt je hele groep. Je kunt één aura tegelijk aan hebben. Een **blessing** is een buff die je op jezelf of een vriend zet; hij duurt 60 minuten, en een speler kan maar één blessing van jou hebben. Een **buff** is een goed effect.]] },
 		{ "Seals en aura's", [[
 - **Seal of Righteousness** (1): elke klap doet extra holy-schade. Een traag wapen doet meer per klap.
 - **Seal of the Crusader** (6, eigen Alt-toets): je slaat sneller, maar elke klap doet minder.
@@ -127,17 +127,17 @@ Een **seal** is een heilige kracht die je op jezelf zet. Hij duurt 30 seconden, 
 - **Z** = Divine Protection (6): 6 seconden lang kan niets je pijn doen, maar jij kunt ook niet aanvallen. Cooldown 5 minuten.
 - **E** = Hammer of Justice (8): geeft de vijand een stun. Een **stun** betekent dat de vijand een paar seconden niet kan bewegen of casten. De Paladin heeft geen echte interrupt, dus dit is je "stop die spell"-toets.
 - **Shift-C** = Purify (8): haalt een slecht effect weg bij een vriend.
-- **Q** = Lay on Hands (10): je noodknop. Hij healt een vriend (of jou) helemaal vol, maar gebruikt alle mana op die je nog hebt. Cooldown 20 minuten.
+- **Q** = Lay on Hands (10): je noodknop. Hij healt een vriend (of jou) met zoveel als je eigen maximale health, maar gebruikt alle mana op die je nog hebt. Cooldown 20 minuten.
 - **Shift-F** = Blessing of Protection (10): redt een vriend die in de problemen zit.
 - **F** = Seal of Fury (10): een seal om te tanken. Zijn Judgement is een taunt. **Taunt** = de vijand jou laten aanvallen.]] },
 		{ "Simpele volgorde", [[
-Seal (3) voor het gevecht. Dan Holy Strike (1) en Judgement (2) zodra ze klaar zijn. Zet de seal opnieuw op als hij afloopt (hij duurt 30 seconden). Weinig health? Holy Light (C).]] },
+Devotion Aura (Ctrl-1) aan, en Blessing of Might (Shift-Z) op jezelf. Seal (3) voor het gevecht. Dan Judgement (2) terwijl je naar de vijand toe loopt, en Holy Strike (1) steeds als hij klaar is. Zet de seal opnieuw op als hij afloopt (hij duurt 30 seconden). Weinig health? Holy Light (C).]] },
 		{ "Wat er later komt", [[
 - 12: Redemption (uit een quest) op F3 (brengt een dode vriend terug; niet in een gevecht). 14: Blessing of Wisdom op Shift-V.
 - 18: Blessing of Freedom op R (een tijdje kan niets je vertragen). 20: Consecration op Shift-1 (raakt meerdere vijanden tegelijk), Exorcism op 5, Flash of Light op F2 (snelle heal), Blessing of Kings op Shift-X.
-- 30: Divine Intervention: in een gevecht cast F3 deze in plaats van Redemption. Let op: je gaat zelf dood; de vriend die je kiest kan even door niets geraakt worden. 34: Divine Shield op Z: 10 seconden waarin niets je pijn kan doen, en je kunt nog steeds vechten (met de helft van je schade).
+- 30: Divine Intervention: in een gevecht cast **F3** deze in plaats van Redemption. Let op: je gaat zelf dood. De vriend die je kiest kan 3 minuten lang door niets geraakt worden, maar kan ook zelf niets doen. Hij kost een Symbol of Divinity; cooldown 1 uur. 34: Divine Shield op Z: 10 seconden waarin niets je pijn kan doen, en je kunt nog steeds vechten (met de helft van je schade).
 - 42: Cleanse vervangt Purify op Shift-C. 44: Hammer of Wrath op 4 (alleen als de vijand op 20% health of minder staat).
-- 52-60: in een groep casten de blessing-toetsen de Greater Blessing voor de hele groep; alleen casten ze de gewone.]] },
+- 52-60: de Greater Blessings, op blok D. Ze duren langer, maar alleen spelers van dezelfde class als je doel krijgen ze, en elke kost een Symbol of Kings. Je hebt ze nodig in raids, niet tijdens het levelen; je blessing-toetsen houden de gewone.]] },
 		{ "Beginnersfouten", [[
 - Exorcism (5) indrukken op een gewone vijand. Hij werkt alleen op Undead en Demons. Turn Undead (Shift-Q, 24) werkt alleen op Undead.
 - Hammer of Wrath (4) vroeg in het gevecht indrukken. Hij werkt alleen als de vijand bijna dood is (20% health of minder).
@@ -986,18 +986,18 @@ Vanaf level 1 (Shadow Bolt en Immolate). Grote vuur- en shadow-klappen, en hij k
 		-- Paladin (17 nov 2026), zelfde band en volgorde als in Modules/ForeverHowToPlay.lua.
 		PALADIN = {
 			{ band = 1, title = "Holy: healer", body = [[
-Vanaf level 1: Holy Light heb je vanaf het begin. Een **healer** houdt de groep in leven. De gidsen noemen Holy de traagste boom om alleen te levelen: level als Retribution en heal in dungeons, of speel Holy samen met een vriend. De eigen knoppen van de boom komen op 20 (Divine Favor), 25 (Oath of Light), 30 (Holy Shock) en 40 (Light's Vigil).
+Vanaf level 1: Holy Light heb je vanaf het begin. Een **healer** houdt de groep in leven. De gidsen zijn het oneens over hoe goed Holy alleen levelt: sommige zeggen level als Retribution en heal in dungeons, andere noemen Holy een vrij stevige boom om te levelen, het best met een vriend. De eigen knoppen van de boom komen op 20 (Divine Favor), 25 (Oath of Light), 30 (Holy Shock) en 40 (Light's Vigil).
 **Simpele volgorde (in een groep):**
-Vóór de pull: Blessing of Wisdom (**Shift-V**, vanaf 14) op jezelf, Blessing of Kings (**Shift-X**, vanaf 20) op de anderen. Aura: Devotion Aura (**Ctrl-1**), of Concentration Aura (**Ctrl-3**, vanaf 22) als casters veel geraakt worden.
+Vóór de pull: Blessing of Wisdom (**Shift-V**, vanaf 14) op jezelf, Blessing of Kings (**Shift-X**, vanaf 20) op de anderen. Aura: Retribution Aura (**Ctrl-2**, vanaf 16) tijdens het levelen; vóór 16 Devotion Aura (**Ctrl-1**). Concentration Aura (**Ctrl-3**, vanaf 22) als casters veel geraakt worden.
 1. Oath of Light (**Shift-R**, vanaf 25) op de tank. Hij duurt 1 uur, en maar één speler kan hem hebben.
 2. Flash of Light (**F2**, vanaf 20) is je gewone heal. Vóór 20: Holy Light (**C**).
-3. Holy Light (**C**) voor een grote klap. Vanaf 25 (Infusion of Light) cast hij sneller vlak na een crit van Holy Shock of Flash of Light. **Crit** = een sterkere geluksklap of geluksheal.
+3. Holy Light (**C**) voor een grote klap. Vanaf 25 (Infusion of Light) cast hij sneller vlak na een crit van Flash of Light (vanaf 20) of van Holy Shock (vanaf 30). **Crit** = een sterkere geluksklap of geluksheal.
 4. Holy Shock (**F4**, vanaf 30) als er geen tijd is om te casten, of terwijl je loopt.
-5. De hele groep gewond, vanaf 40: Light's Vigil (**Shift-F1**) op één speler, dan Holy Shock (**F4**) op diezelfde speler.
+5. De hele groep gewond: Light's Vigil (**Shift-F1**, vanaf 40) op één speler, dan Holy Shock (**F4**) op diezelfde speler.
 6. Divine Favor (**Shift-3**, vanaf 20) vóór een heal die groot moet zijn.
-7. Een slecht effect op een vriend: Purify, later Cleanse (**Shift-C**).
-8. Nood: Lay on Hands (**Q**). Hij gebruikt alle mana op die je nog hebt.
-Niets te healen: je seal (**3**), Judgement (**2**) en Holy Strike (**1**) van dichtbij. Alleen: speel zoals een Retribution Paladin; vanaf 30 is Holy Shock (**F4**) op de vijand je ene sterke schadeknop.
+7. Een slecht effect op een vriend: Purify (**Shift-C**, vanaf 8), later Cleanse (vanaf 42).
+8. Nood: Lay on Hands (**Q**, vanaf 10). Hij gebruikt alle mana op die je nog hebt.
+Niets te healen: je seal (**3**), Judgement (**2**, vanaf 4) en Holy Strike (**1**, vanaf 6) van dichtbij. Alleen: speel zoals een Retribution Paladin; vanaf 30 is Holy Shock (**F4**) op de vijand je ene sterke schadeknop.
 **Per 10 levels:**
 - 10: je had al Holy Light (**C**), Devotion Aura (**Ctrl-1**), Blessing of Might (**Shift-Z**), Divine Protection (**Z**), Hammer of Justice (**E**) en Purify (**Shift-C**). Nieuw op 10: Lay on Hands (**Q**), Blessing of Protection (**Shift-F**). Eerste talent: Spiritual Focus (passief). Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken. Daarna Redemption (**F3**, uit een quest) op 12, Blessing of Wisdom (**Shift-V**) op 14, Reverence en Healing Light (talenten, passief) vanaf 15, Blessing of Freedom (**R**) op 18.
 - 20: Flash of Light (**F2**), Blessing of Kings (**Shift-X**). Divine Favor (**Shift-3**, een talent): je volgende Flash of Light, Holy Light of Holy Shock is zeker een crit; cooldown 2 minuten. Illumination (een talent, passief; je hebt eerst Reverence nodig). Daarna Concentration Aura (**Ctrl-3**) op 22. Oath of Light (**Shift-R**, een talent) en Infusion of Light (een talent, passief) op 25.
@@ -1008,18 +1008,18 @@ Niets te healen: je seal (**3**), Judgement (**2**) en Holy Strike (**1**) van d
 **Beginnersfouten:**
 - Holy Light voor elke kleine klap. Flash of Light (**F2**, vanaf 20) is de goedkope gewone heal.
 - Light's Vigil op de ene speler en Holy Shock op een andere. De groepsheal komt alleen van Holy Shock op DEZELFDE speler.
-- Per ongeluk F3 indrukken in een gevecht. Dan cast hij Divine Intervention, en ga je zelf dood. Buiten een gevecht is F3 Redemption.]] },
+- Per ongeluk **F3** indrukken in een gevecht. Dan cast hij Divine Intervention, en ga je zelf dood. Buiten een gevecht is **F3** Redemption.]] },
 			{ band = 2, title = "Protection: tank", body = [[
 Vanaf level 10 (Righteous Fury en Seal of Fury bij de trainer). Een **tank** is degene die de vijanden slaan, zodat de rest van de groep veilig blijft. **Threat** = hoe graag een vijand jou wil aanvallen. Je draagt een eenhandig wapen en een schild. De gidsen zijn het oneens over hoe goed Protection alleen levelt. De knoppen van de boom: Templar's Bulwark op 20, Swift Judgement op 25, Holy Shield op 30.
 **Simpele volgorde:**
-1. Vóór de pull: Righteous Fury aan (geen vaste toets: hij staat in blok D, of zet hem op je eigen balk; hij duurt 30 minuten). Seal of Fury (**F**), een blessing, een aura. De gidsen zijn het oneens over de aura: Devotion Aura (**Ctrl-1**) of Retribution Aura (**Ctrl-2**).
-2. Vanaf 30: Holy Shield (**Shift-4**) vlak voordat de vijanden bij je zijn. Druk hem opnieuw steeds als hij klaar is.
+1. Vóór de pull: Righteous Fury aan (geen vaste toets: hij staat in blok D, of zet hem op je eigen balk; hij duurt 30 minuten). Seal of Fury (**F**). Blessing of Kings (**Shift-X**, vanaf 20); vóór 20 Blessing of Might (**Shift-Z**). Aura: Retribution Aura (**Ctrl-2**, vanaf 16); vóór 16, of als een andere Paladin hem al aan heeft, Devotion Aura (**Ctrl-1**).
+2. Holy Shield (**Shift-4**, vanaf 30) vlak voordat de vijanden bij je zijn. Druk hem opnieuw steeds als hij klaar is.
 3. Judgement (**2**) op de eerste vijand. Met Seal of Fury aan is Judgement je taunt (3 seconden). **Taunt** = de vijand jou laten aanvallen.
-4. Twee of meer vijanden, vanaf 20: Consecration (**Shift-1**) onder ze. Alleen de eerste 4 krijgen de extra schade.
+4. Consecration (**Shift-1**, vanaf 20) onder de vijanden, ook onder één vijand zolang je de mana hebt. Alleen de eerste 4 krijgen de extra schade.
 5. Holy Strike (**1**) steeds als hij klaar is.
 6. Een vijand loopt naar iemand anders: Judgement (**2**). Niet klaar? Vanaf 25: Swift Judgement (**F1**), een tweede Judgement met een eigen cooldown van 1 minuut.
 7. Een vijand cast een spell: Hammer of Justice (**E**). De Paladin heeft geen interrupt.
-8. Exorcism (**5**, vanaf 20) op Undead en Demons. Hammer of Wrath (**4**, vanaf 44).
+8. Exorcism (**5**, vanaf 20) op Undead en Demons. Hammer of Wrath (**4**, vanaf 44) als de vijand op 20% health of minder staat.
 9. Er komt veel schade aan, vanaf 20: Templar's Bulwark (**X**). Laatste redmiddel: Lay on Hands (**Q**).
 Weinig mana: laat eerst Consecration weg. Vanaf 40 (Shieldsworn): eerst Holy Shield, dan Holy Strike. Ben je niet de tank (alleen, of iemand anders tankt): gebruik je seal op **3**, niet Seal of Fury.
 **Per 10 levels:**
@@ -1036,28 +1036,28 @@ Weinig mana: laat eerst Consecration weg. Vanaf 40 (Shieldsworn): eerst Holy Shi
 			{ band = 3, title = "Retribution: schade van dichtbij", body = [[
 Vanaf level 1 (Seal of Righteousness); Judgement komt op 4, Holy Strike op 6. De gidsen noemen Retribution de snelste boom om alleen te levelen, met één traag tweehandig wapen. De class-quest op 20 geeft je er een. De knoppen van de boom: Seal of Command op 20, Repentance op 30.
 **Simpele volgorde:**
-1. Vóór het gevecht: Blessing of Might (**Shift-Z**) tot 20, daarna Blessing of Kings (**Shift-X**).
-2. Aura: Devotion Aura (**Ctrl-1**); Retribution Aura (**Ctrl-2**, vanaf 16) tegen meerdere vijanden.
-3. Seal aan (**3**): Seal of Righteousness, tot je Seal of Command kent (vanaf 20). Dan cast toets 3 Seal of Command.
-4. Judgement (**2**) steeds als hij klaar is. Hij gebruikt de seal niet op.
-5. Holy Strike (**1**) steeds als hij klaar is.
-6. Undead of Demon, vanaf 20: Exorcism (**5**).
-7. Twee of meer vijanden, vanaf 20: Consecration (**Shift-1**). Niet op één vijand: hij kost te veel mana.
-8. Vanaf 44: Hammer of Wrath (**4**) als de vijand op 20% health of minder staat.
-9. Sterke vijand: Hammer of Justice (**E**), dan Judgement (**2**). Met Seal of Command doet Judgement dubbele schade op een vijand met een stun.
+1. Vóór het gevecht: Blessing of Might (**Shift-Z**, vanaf 4) tot 20, daarna Blessing of Kings (**Shift-X**, vanaf 20).
+2. Aura: Retribution Aura (**Ctrl-2**, vanaf 16); vóór 16 Devotion Aura (**Ctrl-1**). Krijg je veel schade? Dan Devotion Aura.
+3. Seal aan (**3**): Seal of Righteousness, tot je Seal of Command kent (vanaf 20). Dan cast toets 3 Seal of Command, en Seal of Righteousness verhuist naar blok D.
+4. Judgement (**2**, vanaf 4) steeds als hij klaar is. Hij gebruikt de seal niet op.
+5. Holy Strike (**1**, vanaf 6) steeds als hij klaar is.
+6. Undead of Demon: Exorcism (**5**, vanaf 20).
+7. Drie of meer vijanden: Consecration (**Shift-1**, vanaf 20). Niet op één of twee: hij kost te veel mana.
+8. Hammer of Wrath (**4**, vanaf 44) als de vijand op 20% health of minder staat.
+9. Sterke vijand: Hammer of Justice (**E**, vanaf 8), dan Judgement (**2**). Met Seal of Command doet Judgement dubbele schade op een vijand met een stun.
 10. Een tweede Humanoid, vanaf 30: Repentance (**V**), en sla hem niet.
 11. Zet de seal opnieuw op als hij afloopt (30 seconden). Weinig health: Holy Light (**C**) tussen gevechten.
 **Per 10 levels:**
 - 10: je had al Seal of Righteousness (**3**), Judgement (**2**), Holy Strike (**1**), Blessing of Might (**Shift-Z**) en Hammer of Justice (**E**). Nieuw op 10: Lay on Hands (**Q**). Eerste talent: Benediction (de meeste gidsen) of Deflection (één gids), allebei passief. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken. Daarna Improved Judgement, Conviction of Sanctified Judgement (talenten, passief) vanaf 15, Retribution Aura (**Ctrl-2**) op 16.
 - 20: Seal of Command (**3**, een talent): je klappen doen soms een extra Holy-klap. Vanaf dan cast toets 3 deze in plaats van Seal of Righteousness. Consecration (**Shift-1**), Exorcism (**5**), Blessing of Kings (**Shift-X**), Flash of Light (**F2**). Pursuit of Justice (een talent, passief: je loopt 15% sneller bij 2/2). De class-quest voor een tweehandig wapen. Daarna Sacred Arbiter en Two-Handed Weapon Specialization (talenten, passief) op 25.
 - 30: Repentance (**V**, een talent): haalt één Humanoid tot 6 seconden uit het gevecht; elke schade maakt hem wakker; cooldown 1 minuut. Vengeance (een talent, passief; je hebt eerst Seal of Command nodig): na een crit doe je 30 seconden lang meer schade; stapelt tot 5 keer. Seal of Command rank 2. Daarna Divine Shield (**Z**) op 34, Champion of the Light (een talent, passief) op 35.
-- 40: Unsealed Wrath (een talent, passief; je hebt eerst Repentance nodig): je klappen bewaren kopieën van je seal, en een klap met een andere seal gebruikt ze. Plate Mail: je kunt plate dragen. De Warhorse-quest. Daarna Hammer of Wrath (**4**) op 44.
+- 40: Unsealed Wrath (een talent, passief; je hebt eerst Repentance nodig): je klappen bewaren kopieën van je seal, en een klap met een andere seal gebruikt ze. Je tweede seal daarvoor, Seal of Righteousness, staat op blok D. Plate Mail: je kunt plate dragen. De Warhorse-quest. Daarna Hammer of Wrath (**4**) op 44.
 - 50: Seal of Command rank 4, Holy Wrath (blok D), Hammer of Wrath rank 2 op 52; niets nieuws voor deze rol.
 - 60: Seal of Command rank 5 en sterkere ranks; de Charger-quest (Alliance); niets nieuws voor deze rol.
 **Beginnersfouten:**
 - Na elke Judgement de seal opnieuw opzetten. Judgement gebruikt hem niet op; een seal duurt 30 seconden.
 - Seal of Command met een snel wapen. Hij wil een traag tweehandig wapen.
-- Consecration op één vijand. Daarvoor kost hij te veel mana.]] },
+- Consecration op één of twee vijanden. Daarvoor kost hij te veel mana.]] },
 		},
 	},
 }

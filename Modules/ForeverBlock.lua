@@ -152,8 +152,12 @@ function ClassTableRaw()
 			local _, in12 = KeyNames(cls.keys12)
 			local toD, seenD = {}, {}
 			local inOrigD = {}
+			-- an entry can be { name, ifKnown = ... } (30 Nov 2026): compare by its name, keep the entry itself
+			local function DName(e)
+				return type(e) == "table" and e[1] or e
+			end
 			for _, n in ipairs(cls.toBlockD or {}) do
-				inOrigD[n] = true
+				inOrigD[DName(n)] = true
 			end
 			for _, n in ipairs((KeyNames(cls.keys))) do
 				if not in12[n] and not seenD[n] and not inOrigD[n] then
@@ -162,9 +166,9 @@ function ClassTableRaw()
 				end
 			end
 			for _, n in ipairs(cls.toBlockD or {}) do
-				if not seenD[n] then
+				if not seenD[DName(n)] then
 					toD[#toD + 1] = n
-					seenD[n] = true
+					seenD[DName(n)] = true
 				end
 			end
 			v = setmetatable({ keys = cls.keys12, toBlockD = toD, _src = cls, twelve = true }, { __index = cls })
@@ -1004,8 +1008,18 @@ function ns.ForeverKeyBlockBuild()
 		trace[#trace + 1] = { key = "talent", why = ("%s: talent %s"):format(name, tostring(said)) }
 	end
 	local unplaced = {}
-	for _, name in ipairs(cls.toBlockD or {}) do
+	-- 30 Nov 2026 (Paladin check N2, Rob via Sparring: "Ik volg uiteraard weer jouw advies"): an entry can be
+	-- { name, ifKnown = other }: on block D only once you know `other` (Seal of Righteousness once Seal of Command took
+	-- key 3 from it).
+	for _, e in ipairs(cls.toBlockD or {}) do
+		local name, need = e, nil
+		if type(e) == "table" then
+			name, need = e[1], e.ifKnown
+		end
 		local id = Known(name)
+		if id and need and not Known(need) then
+			id = nil
+		end
 		if id then
 			unplaced[#unplaced + 1] = { id = id, name = ClientName(id, name) }
 		end
@@ -1031,7 +1045,7 @@ function ns.ForeverBlockUnlisted()
 	local function add(v)
 		if type(v) == "table" then
 			for _, n in ipairs(v) do
-				listed[n] = true
+				listed[type(n) == "table" and n[1] or n] = true -- a toBlockD entry can be { name, ifKnown = ... }
 			end
 		elseif type(v) == "string" then
 			listed[v] = true

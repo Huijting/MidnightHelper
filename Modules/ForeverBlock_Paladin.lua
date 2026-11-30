@@ -7,7 +7,7 @@ local _, ns = ...
 	proposal from docs/forever/FOREVER_PALADIN_2026-11-06.md as written, with one change: Sense Undead moved from
 	toBlockD to listed, because block D was one place too full at level 60 (13 for 12; the proposal's own suggestion).
 	The Paladin has no form or stance that pages the bar (DB2 SpellShapeshiftForm 70790), so there are no states.
-	Blessings are pairs: in a group the Greater version, solo the normal one.
+	Blessings: the normal one on its key; since 30 Nov 2026 the Greater ones are on block D (see SHIFT-Z below).
 ]]
 
 if not ns.IS_FOREVER then
@@ -44,9 +44,13 @@ ns.FOREVER_BLOCK_CLASSES.PALADIN = {
 		["V"] = { base = "Repentance" },
 		["SHIFT-Q"] = { base = "Turn Undead" },
 		["SHIFT-F"] = { base = "Blessing of Protection" },
-		["SHIFT-Z"] = { pair = { cond = "[group]", first = "Greater Blessing of Might", second = "Blessing of Might" } },
-		["SHIFT-X"] = { pair = { cond = "[group]", first = "Greater Blessing of Kings", second = "Blessing of Kings" } },
-		["SHIFT-V"] = { pair = { cond = "[group]", first = "Greater Blessing of Wisdom", second = "Blessing of Wisdom" } },
+		-- 30 Nov 2026 (Paladin check F8/T4, Rob via Sparring: "Ik volg uiteraard weer jouw advies"): the normal blessing
+		-- on its key, always. The Greater one (52-60) only works on players of your target's class and costs a Symbol of
+		-- Kings (DB2 SpellReagents 21177); Warcraft Tavern: "you won't need to cast Greater Blessings until you are
+		-- raiding". It goes to block D (toBlockD, last).
+		["SHIFT-Z"] = { base = "Blessing of Might" },
+		["SHIFT-X"] = { base = "Blessing of Kings" },
+		["SHIFT-V"] = { base = "Blessing of Wisdom" },
 		["SHIFT-C"] = { base = { "Cleanse", "Purify" } },
 		["SHIFT-E"] = { all = { "Stoneform", "Will to Survive", "Will of the Forsaken" } },
 		["CTRL-1"] = { base = "Devotion Aura" },
@@ -57,6 +61,10 @@ ns.FOREVER_BLOCK_CLASSES.PALADIN = {
 		"Righteous Fury", "Seal of the Crusader", "Seal of Justice", "Seal of Light", "Seal of Wisdom",
 		"Blessing of Sacrifice", "Holy Wrath", "Voice of Truth", "Shadow Resistance Aura", "Frost Resistance Aura",
 		"Fire Resistance Aura", "Perception", "Find Treasure", "Cannibalize",
+		-- 30 Nov 2026 (Paladin check N2): key 3 casts Seal of Command once you know it; Seal of Righteousness then goes
+		-- here, for Unsealed Wrath (switch seals) and a fast weapon (Icy Veins Ret FAQ). F8: the Greater Blessings.
+		{ "Seal of Righteousness", ifKnown = "Seal of Command" },
+		"Greater Blessing of Kings", "Greater Blessing of Might", "Greater Blessing of Wisdom",
 	},
 	listed = { "Sense Undead" },
 	-- 12 x 4 (Forever, 24 Nov 2026; /mh block style 12x4). From docs/forever/KEYBLOCK12_PALADIN.md (mh-research,
@@ -94,9 +102,9 @@ ns.FOREVER_BLOCK_CLASSES.PALADIN = {
 		["CTRL-1"] = { base = "Devotion Aura", why = "aura 1: more armor; switch on and leave on" },
 		["CTRL-2"] = { base = "Retribution Aura", why = "aura 2: holy damage to what hits your group" },
 		["CTRL-3"] = { base = "Concentration Aura", why = "aura 3: casters get interrupted less" },
-		["CTRL-4"] = { pair = { cond = "[group]", first = "Greater Blessing of Wisdom", second = "Blessing of Wisdom" }, why = "Blessing of Wisdom (60 min), the Greater one in a group" },
-		["CTRL-Q"] = { pair = { cond = "[group]", first = "Greater Blessing of Might", second = "Blessing of Might" }, why = "Blessing of Might (60 min), the Greater one in a group" },
-		["CTRL-E"] = { pair = { cond = "[group]", first = "Greater Blessing of Kings", second = "Blessing of Kings" }, why = "Blessing of Kings (60 min), the Greater one in a group" },
+		["CTRL-4"] = { base = "Blessing of Wisdom", why = "Blessing of Wisdom (60 min); the Greater one is on block D" },
+		["CTRL-Q"] = { base = "Blessing of Might", why = "Blessing of Might (60 min); the Greater one is on block D" },
+		["CTRL-E"] = { base = "Blessing of Kings", why = "Blessing of Kings (60 min); the Greater one is on block D" },
 		["CTRL-R"] = { pair = { cond = "[combat]", first = "Divine Intervention", second = "Redemption" }, why = "Redemption brings a friend back; in a fight Divine Intervention" },
 	},
 }

@@ -148,7 +148,7 @@ local function KeyFor(token, name)
 			return v == name
 		elseif type(v) == "table" then
 			for _, n in ipairs(v) do
-				if n == name then
+				if (type(n) == "table" and n[1] or n) == name then -- a toBlockD entry can be { name, ifKnown = ... }
 					return true
 				end
 			end

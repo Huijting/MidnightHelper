@@ -116,7 +116,7 @@ Marca do Indomado (Shift-X) e Espinhos (Shift-Z, a partir do 6) antes de uma lut
 	PALADIN = {
 		{ "O que ele faz", [[
 O Paladino é um lutador sagrado. Ele bate de perto, cura a si mesmo e aos outros, e protege os amigos. Ele não tem formas nem posturas, então cada tecla sempre faz a mesma coisa.
-Um **selo** é um poder sagrado que você coloca em si mesmo. Dura 30 segundos, e você só pode ter um por vez. Uma **aura** é um poder que você liga e deixa ligado; ela ajuda o seu grupo inteiro. Uma **bênção** é um buff que você coloca em si mesmo ou num amigo; dura 60 minutos. Um **buff** é um efeito bom.]] },
+Um **selo** é um poder sagrado que você coloca em si mesmo. Dura 30 segundos, e você só pode ter um por vez. Uma **aura** é um poder que você liga e deixa ligado; ela ajuda o seu grupo inteiro. Você só pode ter uma aura ligada por vez. Uma **bênção** é um buff que você coloca em si mesmo ou num amigo; dura 60 minutos, e um jogador só pode ter uma bênção sua. Um **buff** é um efeito bom.]] },
 		{ "Selos e auras", [[
 - **Selo da Retidão** (1): cada golpe causa dano sagrado extra. Uma arma lenta causa mais por golpe.
 - **Selo do Cruzado** (6, numa tecla Alt sua): você ataca mais rápido, mas cada golpe causa menos.
@@ -134,17 +134,17 @@ Um **selo** é um poder sagrado que você coloca em si mesmo. Dura 30 segundos, 
 - **Z** = Proteção Divina (6): por 6 segundos nada pode ferir você, mas você também não pode atacar. Recarga de 5 minutos.
 - **E** = Martelo da Justiça (8): atordoa o inimigo. Um **atordoamento** quer dizer que o inimigo não pode se mover nem lançar feitiços por alguns segundos. O Paladino não tem uma interrupção de verdade, então esta é a sua tecla de "pare esse feitiço".
 - **Shift-C** = Purificar (8): remove um efeito ruim de um amigo.
-- **Q** = Impor as Mãos (10): seu botão de emergência. Cura um amigo (ou você) até a vida cheia, mas gasta toda a mana que ainda resta. Recarga de 20 minutos.
+- **Q** = Impor as Mãos (10): seu botão de emergência. Cura um amigo (ou você) em tanto quanto a sua própria vida máxima, mas gasta toda a mana que ainda resta. Recarga de 20 minutos.
 - **Shift-F** = Bênção de Proteção (10): salva um amigo em apuros.
 - **F** = Selo da Fúria (10): um selo para tanquear. O Julgamento dele provoca. **Provocar** = fazer o inimigo atacar você.]] },
 		{ "Ordem simples", [[
-Selo (3) antes da luta. Depois Golpe Sagrado (1) e Julgamento (2) sempre que estiverem prontos. Coloque o selo de novo quando ele acabar (dura 30 segundos). Pouca vida? Luz Sagrada (C).]] },
+Aura de Devoção (Ctrl-1) ligada, e Bênção do Poder (Shift-Z) em você mesmo. Selo (3) antes da luta. Depois Julgamento (2) enquanto você corre até o inimigo, e Golpe Sagrado (1) sempre que estiver pronto. Coloque o selo de novo quando ele acabar (dura 30 segundos). Pouca vida? Luz Sagrada (C).]] },
 		{ "O que vem depois", [[
 - 12: Redenção (de uma missão) no F3 (traz um amigo morto de volta; não em combate). 14: Bênção de Sabedoria no Shift-V.
 - 18: Bênção da Liberdade no R (nada pode deixar você lento por um tempo). 20: Consagração no Shift-1 (atinge vários inimigos de uma vez), Exorcismo no 5, Clarão de Luz no F2 (cura rápida), Bênção dos Reis no Shift-X.
-- 30: Intervenção Divina: em combate, o F3 lança esta em vez de Redenção. Cuidado: você mesmo morre; o amigo que você escolhe fica a salvo de todos os ataques por um tempo curto. 34: Escudo Divino no Z: 10 segundos em que nada pode ferir você, e você ainda pode lutar (com metade do dano).
+- 30: Intervenção Divina: em combate, o **F3** lança esta em vez de Redenção. Cuidado: você mesmo morre. O amigo que você escolhe não pode ser ferido por 3 minutos, mas também não pode fazer nada. Custa um Símbolo da Divindade; recarga de 1 hora. 34: Escudo Divino no Z: 10 segundos em que nada pode ferir você, e você ainda pode lutar (com metade do dano).
 - 42: Purificação substitui Purificar no Shift-C. 44: Martelo da Ira no 4 (só quando o inimigo está com 20% de vida ou menos).
-- 52-60: num grupo, as teclas de bênção lançam a Bênção Maior para o grupo inteiro; sozinho, elas lançam a normal.]] },
+- 52-60: as Bênçãos Maiores, no bloco D. Elas duram mais, mas só os jogadores da mesma classe que o seu alvo recebem, e cada uma custa um Símbolo dos Reis. Você precisa delas em raides, não enquanto sobe de nível; suas teclas de bênção ficam com a normal.]] },
 		{ "Erros de iniciante", [[
 - Apertar Exorcismo (5) num inimigo normal. Só funciona em inimigos Morto-vivo e Demônio. Esconjurar Morto-vivo (Shift-Q, 24) só funciona em Morto-vivo.
 - Apertar Martelo da Ira (4) no começo da luta. Só funciona quando o inimigo está quase morto (20% de vida ou menos).
@@ -990,18 +990,18 @@ A partir do nível 1 (Seta Sombria e Imolação). Golpes grandes de fogo e de so
 		},
 		PALADIN = {
 			{ band = 1, title = "Sagrado: curandeiro", body = [[
-A partir do nível 1: Luz Sagrada está lá desde o começo. Um **curandeiro** mantém o grupo vivo. Os guias dizem que Sagrado é a árvore mais lenta para subir de nível sozinho: suba de nível como Retribuição e cure em masmorras, ou jogue Sagrado com um amigo. Os botões próprios da árvore vêm no 20 (Favorecimento Divino), 25 (Juramento de Luz), 30 (Choque Sagrado) e 40 (Luz Zelosa).
+A partir do nível 1: Luz Sagrada está lá desde o começo. Um **curandeiro** mantém o grupo vivo. Os guias não concordam sobre quão bem Sagrado sobe de nível sozinho: alguns dizem para subir como Retribuição e curar em masmorras, outros chamam Sagrado de uma árvore bem sólida para subir de nível, de preferência com um amigo. Os botões próprios da árvore vêm no 20 (Favorecimento Divino), 25 (Juramento de Luz), 30 (Choque Sagrado) e 40 (Luz Zelosa).
 **Ordem simples (em grupo):**
-Antes de puxar: Bênção de Sabedoria (**Shift-V**, a partir do 14) em você mesmo, Bênção dos Reis (**Shift-X**, a partir do 20) nos outros. Aura: Aura de Devoção (**Ctrl-1**), ou Aura de Concentração (**Ctrl-3**, a partir do 22) quando os conjuradores levam muitos golpes.
+Antes de puxar: Bênção de Sabedoria (**Shift-V**, a partir do 14) em você mesmo, Bênção dos Reis (**Shift-X**, a partir do 20) nos outros. Aura: Aura da Retribuição (**Ctrl-2**, a partir do 16) enquanto sobe de nível; antes do 16, Aura de Devoção (**Ctrl-1**). Aura de Concentração (**Ctrl-3**, a partir do 22) quando os conjuradores levam muitos golpes.
 1. Juramento de Luz (**Shift-R**, a partir do 25) no tanque. Dura 1 hora, e só um jogador pode ter.
 2. Clarão de Luz (**F2**, a partir do 20) é sua cura normal. Antes do 20: Luz Sagrada (**C**).
-3. Luz Sagrada (**C**) para um golpe grande. A partir do 25 (Infusão de Luz), ela é lançada mais rápido logo depois de um crítico de Choque Sagrado ou Clarão de Luz. **Crítico** = um golpe ou uma cura de sorte, mais forte.
+3. Luz Sagrada (**C**) para um golpe grande. A partir do 25 (Infusão de Luz), ela é lançada mais rápido logo depois de um crítico de Clarão de Luz (a partir do 20) ou de Choque Sagrado (a partir do 30). **Crítico** = um golpe ou uma cura de sorte, mais forte.
 4. Choque Sagrado (**F4**, a partir do 30) quando não há tempo para lançar, ou enquanto você se move.
-5. O grupo inteiro ferido, a partir do 40: Luz Zelosa (**Shift-F1**) em um jogador, depois Choque Sagrado (**F4**) nesse mesmo jogador.
+5. O grupo inteiro ferido: Luz Zelosa (**Shift-F1**, a partir do 40) em um jogador, depois Choque Sagrado (**F4**) nesse mesmo jogador.
 6. Favorecimento Divino (**Shift-3**, a partir do 20) antes de uma cura que precisa ser grande.
-7. Um efeito ruim num amigo: Purificar, depois Purificação (**Shift-C**).
-8. Emergência: Impor as Mãos (**Q**). Ele gasta toda a mana que ainda resta.
-Nada para curar: seu selo (**3**), Julgamento (**2**) e Golpe Sagrado (**1**) de perto. Sozinho: jogue como um Paladino de Retribuição; a partir do 30, Choque Sagrado (**F4**) no inimigo é o seu único botão forte de dano.
+7. Um efeito ruim num amigo: Purificar (**Shift-C**, a partir do 8), depois Purificação (a partir do 42).
+8. Emergência: Impor as Mãos (**Q**, a partir do 10). Ele gasta toda a mana que ainda resta.
+Nada para curar: seu selo (**3**), Julgamento (**2**, a partir do 4) e Golpe Sagrado (**1**, a partir do 6) de perto. Sozinho: jogue como um Paladino de Retribuição; a partir do 30, Choque Sagrado (**F4**) no inimigo é o seu único botão forte de dano.
 **A cada 10 níveis:**
 - 10: você já tem Luz Sagrada (**C**), Aura de Devoção (**Ctrl-1**), Bênção do Poder (**Shift-Z**), Proteção Divina (**Z**), Martelo da Justiça (**E**) e Purificar (**Shift-C**). Novo no 10: Impor as Mãos (**Q**), Bênção de Proteção (**Shift-F**). Primeiro talento: Foco Espiritual (passivo). Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis. Depois Redenção (**F3**, de uma missão) no 12, Bênção de Sabedoria (**Shift-V**) no 14, Reverência e Luz Curativa (talentos, passivos) a partir do 15, Bênção da Liberdade (**R**) no 18.
 - 20: Clarão de Luz (**F2**), Bênção dos Reis (**Shift-X**). Favorecimento Divino (**Shift-3**, um talento): seu próximo Clarão de Luz, Luz Sagrada ou Choque Sagrado com certeza é crítico; recarga de 2 minutos. Iluminação (um talento, passivo; você precisa de Reverência antes). Depois Aura de Concentração (**Ctrl-3**) no 22. Juramento de Luz (**Shift-R**, um talento) e Infusão de Luz (um talento, passivo) no 25.
@@ -1012,18 +1012,18 @@ Nada para curar: seu selo (**3**), Julgamento (**2**) e Golpe Sagrado (**1**) de
 **Erros de iniciante:**
 - Luz Sagrada para cada golpe pequeno. Clarão de Luz (**F2**, a partir do 20) é a cura normal barata.
 - Luz Zelosa em um jogador e Choque Sagrado em outro. A cura de grupo só vem de Choque Sagrado no MESMO jogador.
-- Apertar F3 em combate sem querer. Aí ele lança Intervenção Divina, e você mesmo morre. Fora de combate, F3 é Redenção.]] },
+- Apertar **F3** em combate sem querer. Aí ele lança Intervenção Divina, e você mesmo morre. Fora de combate, **F3** é Redenção.]] },
 			{ band = 2, title = "Proteção: tanque", body = [[
 A partir do nível 10 (Fúria Íntegra e Selo da Fúria no treinador). O **tanque** é quem os inimigos atacam, para o resto do grupo ficar seguro. **Ameaça** = o quanto um inimigo quer atacar você. Você usa uma arma de uma mão e um escudo. Os guias não concordam sobre quão bem Proteção sobe de nível sozinho. Os botões da árvore: Baluarte do Templário no 20, Julgamento Célere no 25, Escudo Sagrado no 30.
 **Ordem simples:**
-1. Antes de puxar: Fúria Íntegra ligada (sem tecla fixa: está no bloco D, ou coloque numa barra sua; dura 30 minutos). Selo da Fúria (**F**), uma bênção, uma aura. Os guias não concordam sobre a aura: Aura de Devoção (**Ctrl-1**) ou Aura da Retribuição (**Ctrl-2**).
-2. A partir do 30: Escudo Sagrado (**Shift-4**) logo antes de os inimigos chegarem até você. Aperte de novo toda vez que estiver pronto.
+1. Antes de puxar: Fúria Íntegra ligada (sem tecla fixa: está no bloco D, ou coloque numa barra sua; dura 30 minutos). Selo da Fúria (**F**). Bênção dos Reis (**Shift-X**, a partir do 20); antes do 20, Bênção do Poder (**Shift-Z**). Aura: Aura da Retribuição (**Ctrl-2**, a partir do 16); antes do 16, ou quando outro Paladino já está com ela ligada, Aura de Devoção (**Ctrl-1**).
+2. Escudo Sagrado (**Shift-4**, a partir do 30) logo antes de os inimigos chegarem até você. Aperte de novo toda vez que estiver pronto.
 3. Julgamento (**2**) no primeiro inimigo. Com Selo da Fúria ativo, Julgamento é sua provocação (3 segundos). **Provocar** = fazer o inimigo atacar você.
-4. Dois ou mais inimigos, a partir do 20: Consagração (**Shift-1**) embaixo deles. Só os 4 primeiros levam o dano extra.
+4. Consagração (**Shift-1**, a partir do 20) embaixo dos inimigos, também embaixo de um inimigo só enquanto você tiver mana. Só os 4 primeiros levam o dano extra.
 5. Golpe Sagrado (**1**) toda vez que estiver pronto.
 6. Um inimigo corre para outra pessoa: Julgamento (**2**). Não está pronto? A partir do 25: Julgamento Célere (**F1**), um segundo Julgamento com sua própria recarga de 1 minuto.
 7. Um inimigo lança um feitiço: Martelo da Justiça (**E**). O Paladino não tem interrupção.
-8. Exorcismo (**5**, a partir do 20) em inimigos Morto-vivo e Demônio. Martelo da Ira (**4**, a partir do 44).
+8. Exorcismo (**5**, a partir do 20) em inimigos Morto-vivo e Demônio. Martelo da Ira (**4**, a partir do 44) quando o inimigo está com 20% de vida ou menos.
 9. Muito dano chegando, a partir do 20: Baluarte do Templário (**X**). Último recurso: Impor as Mãos (**Q**).
 Pouca mana: largue Consagração primeiro. A partir do 40 (Juramentado do Escudo): Escudo Sagrado primeiro, depois Golpe Sagrado. Não é o tanque (sozinho, ou outra pessoa tanqueia): use seu selo no **3**, não o Selo da Fúria.
 **A cada 10 níveis:**
@@ -1040,28 +1040,28 @@ Pouca mana: largue Consagração primeiro. A partir do 40 (Juramentado do Escudo
 			{ band = 3, title = "Retribuição: dano corpo a corpo", body = [[
 A partir do nível 1 (Selo da Retidão); Julgamento vem no 4, Golpe Sagrado no 6. Os guias dizem que Retribuição é a árvore mais rápida para subir de nível sozinho, com uma arma lenta de duas mãos. A missão de classe no 20 dá uma. Os botões da árvore: Selo de Comando no 20, Contrição no 30.
 **Ordem simples:**
-1. Antes da luta: Bênção do Poder (**Shift-Z**) até o 20, depois Bênção dos Reis (**Shift-X**).
-2. Aura: Aura de Devoção (**Ctrl-1**); Aura da Retribuição (**Ctrl-2**, a partir do 16) contra vários inimigos.
-3. Selo ligado (**3**): Selo da Retidão, até você conhecer Selo de Comando (a partir do 20). Aí a tecla 3 lança Selo de Comando.
-4. Julgamento (**2**) toda vez que estiver pronto. Ele não gasta o selo.
-5. Golpe Sagrado (**1**) toda vez que estiver pronto.
-6. Morto-vivo ou Demônio, a partir do 20: Exorcismo (**5**).
-7. Dois ou mais inimigos, a partir do 20: Consagração (**Shift-1**). Não em um inimigo só: custa mana demais.
-8. A partir do 44: Martelo da Ira (**4**) quando o inimigo está com 20% de vida ou menos.
-9. Inimigo forte: Martelo da Justiça (**E**), depois Julgamento (**2**). Com Selo de Comando, Julgamento causa dano em dobro num inimigo atordoado.
+1. Antes da luta: Bênção do Poder (**Shift-Z**, a partir do 4) até o 20, depois Bênção dos Reis (**Shift-X**, a partir do 20).
+2. Aura: Aura da Retribuição (**Ctrl-2**, a partir do 16); antes do 16, Aura de Devoção (**Ctrl-1**). Levando muito dano? Aura de Devoção no lugar.
+3. Selo ligado (**3**): Selo da Retidão, até você conhecer Selo de Comando (a partir do 20). Aí a tecla 3 lança Selo de Comando, e Selo da Retidão vai para o bloco D.
+4. Julgamento (**2**, a partir do 4) toda vez que estiver pronto. Ele não gasta o selo.
+5. Golpe Sagrado (**1**, a partir do 6) toda vez que estiver pronto.
+6. Morto-vivo ou Demônio: Exorcismo (**5**, a partir do 20).
+7. Três ou mais inimigos: Consagração (**Shift-1**, a partir do 20). Não em um ou dois: custa mana demais.
+8. Martelo da Ira (**4**, a partir do 44) quando o inimigo está com 20% de vida ou menos.
+9. Inimigo forte: Martelo da Justiça (**E**, a partir do 8), depois Julgamento (**2**). Com Selo de Comando, Julgamento causa dano em dobro num inimigo atordoado.
 10. Um segundo Humanoide, a partir do 30: Contrição (**V**), e não bata nele.
 11. Coloque o selo de novo quando ele acabar (30 segundos). Pouca vida: Luz Sagrada (**C**) entre as lutas.
 **A cada 10 níveis:**
 - 10: você já tem Selo da Retidão (**3**), Julgamento (**2**), Golpe Sagrado (**1**), Bênção do Poder (**Shift-Z**) e Martelo da Justiça (**E**). Novo no 10: Impor as Mãos (**Q**). Primeiro talento: Bênção (a maioria dos guias) ou Deflexão (um guia), ambos passivos. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis. Depois Julgamento Aprimorado, Convicção ou Julgamento Santificado (talentos, passivos) a partir do 15, Aura da Retribuição (**Ctrl-2**) no 16.
 - 20: Selo de Comando (**3**, um talento): seus golpes às vezes dão um golpe Sagrado extra. A partir daí a tecla 3 lança ele em vez de Selo da Retidão. Consagração (**Shift-1**), Exorcismo (**5**), Bênção dos Reis (**Shift-X**), Clarão de Luz (**F2**). Busca de Justiça (um talento, passivo: você se move 15% mais rápido com 2/2). A missão de classe para uma arma de duas mãos. Depois Arbítrio Sagrado e Especialização em Arma de Duas Mãos (talentos, passivos) no 25.
 - 30: Contrição (**V**, um talento): tira um Humanoide da luta por até 6 segundos; qualquer dano acorda ele; recarga de 1 minuto. Vingança (um talento, passivo; você precisa de Selo de Comando antes): depois de um crítico você causa mais dano por 30 segundos; acumula 5 vezes. Selo de Comando Grau 2. Depois Escudo Divino (**Z**) no 34, Campeão da Luz (um talento, passivo) no 35.
-- 40: Ira Desatada (um talento, passivo; você precisa de Contrição antes): seus golpes guardam cópias do seu selo, e um golpe com um selo diferente usa elas. Armadura de Placa: você pode usar placa. A missão do Cavalo de Guerra. Depois Martelo da Ira (**4**) no 44.
+- 40: Ira Desatada (um talento, passivo; você precisa de Contrição antes): seus golpes guardam cópias do seu selo, e um golpe com um selo diferente usa elas. Seu segundo selo para isso, Selo da Retidão, fica no bloco D. Armadura de Placa: você pode usar placa. A missão do Cavalo de Guerra. Depois Martelo da Ira (**4**) no 44.
 - 50: Selo de Comando Grau 4, Ira Sagrada (bloco D), Martelo da Ira Grau 2 no 52; nada novo para esta função.
 - 60: Selo de Comando Grau 5 e graus mais fortes; a missão do Corcel (Aliança); nada novo para esta função.
 **Erros de iniciante:**
 - Colocar o selo de novo depois de cada Julgamento. Julgamento não gasta o selo; um selo dura 30 segundos.
 - Selo de Comando com uma arma rápida. Ele quer uma arma lenta de duas mãos.
-- Consagração em um inimigo só. Custa mana demais para isso.]] },
+- Consagração em um ou dois inimigos. Custa mana demais para isso.]] },
 		},
 	},
 }

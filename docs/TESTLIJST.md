@@ -25,6 +25,15 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 30 nov — FOREVER Paladin-controleronde (`/reload`)
+
+- [ ] Paladin level 2 (Alliance): volgorde-paneel "Keep on" toont Devotion Aura (Ctrl-1) en Blessing of Might (Shift-Z).
+- [ ] Paladin level 15 (Horde), richting Holy of Protection: in de rij geen Lay on Hands meer; bij "When needed" staat
+      "In trouble? Lay on Hands (Q)."
+- [ ] LATER (Paladin 16+): Keep on toont maar één aura (Retribution Aura) en een regel "Taking a lot of damage?
+      Devotion Aura (Ctrl-1) instead." Prot ook "Righteous Fury (block D)".
+- [ ] LATER (Paladin 20+, Ret met Seal of Command): Seal of Righteousness staat op blok D.
+
 ## 30 nov — FOREVER Warrior-controleronde (`/reload`)
 
 - [ ] Warrior level 1-3 (Warriordude of Warman), volgorde-paneel, bij "When needed": "No Rage yet? A fight starts with 0:

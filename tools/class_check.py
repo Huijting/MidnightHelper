@@ -454,7 +454,8 @@ def main():
                 end = spots[j + 1][0] if j + 1 < len(spots) else len(text)
                 line_end = text.find("\n", z)
                 end = min(end, line_end if line_end >= 0 else len(text))
-                said = re.search(r"\b(?:from|at)\s+(\d+)", text[z:end])
+                # (?![\d%]): "at 20% health" is no level (Paladin check T10, 30 Nov 2026)
+                said = re.search(r"\b(?:from|at)\s+(\d+)(?![\d%])", text[z:end])
                 said = int(said.group(1)) if said else None
                 # FOUT = the text promises the spell EARLIER than anyone can have it; NAKIJKEN = no "from N" (the row
                 # shows only what you know, so this is text hygiene) or a later N than the data
