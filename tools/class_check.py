@@ -51,6 +51,12 @@ IGNORE = {
     # SpellLevels and Wowhead say 30; the text says "from 25 or 30 (the sources differ)" on purpose. The checker
     # simulates no talents (open gap), so it only sees 30.
     ("C10", "HUNTER", "Counterattack"): "talent tree 25 vs SpellLevels 30; the text names both on purpose",
+    # Druid check ronde B (30 Nov 2026, GEMETEN): Lacerate is a Feral talent, 15 points = level 25 (TraitCond); the
+    # trainer/SpellLevels row says 34. The checker simulates no talents (open gap), so it only sees 34.
+    ("C10", "DRUID", "Lacerate"): "talent at 25 (TraitCond 15 points); the checker sees only the trainer/SpellLevels 34",
+    # 30 Nov 2026 (GEMETEN, bouwchat): Mana Tide Totem 16190 is a Restoration talent, TraitCond 42810 = 15 points
+    # (tree 1082) = level 25; SpellLevels 17354 (rank 2, trainer) = 38. The text's "from 25" is right.
+    ("C10", "SHAMAN", "Mana Tide Totem"): "talent at 25 (TraitCond 42810, 15 points); rank 2 at the trainer is 38",
 }
 
 # Spells that give Rage at once: a Rage step after one of these is fine (Enrage, GEMETEN ronde B 30 Nov; Bloodrage and

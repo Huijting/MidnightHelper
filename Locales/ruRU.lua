@@ -7350,6 +7350,7 @@ ns._mhLocales.ruRU = {
 	FTRAIN_ALL = "Выучить всё",
 	FTRAIN_ALL_FMT = "Выучить всё (%d, %s)",
 	FTRAIN_ALL_BUSY = "Обучение...",
+	FTRAIN_ALL_CONFIRM_FMT = "Нажмите ещё раз: %d заклинаний, %s",
 	FTRAIN_ALL_NONE = "Сейчас здесь нечего выучить за ваши деньги.",
 	FTRAIN_ALL_SHORT_FMT = "Ещё %d: не хватает денег.",
 	FTRAIN_ALL_DONE_FMT = "выучено у учителя: %d, за %s.",

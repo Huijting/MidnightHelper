@@ -25,6 +25,23 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 30 nov — FOREVER Train all: weg van de Train-knop, tweede klik (`/reload`)
+
+- [ ] Open je class trainer: de knop **Train all** staat nu linksonder ónder het venster (niet meer onder Train).
+- [ ] Klik Train all één keer: de tekst wordt "Click again: N spells, kosten". Na 3 seconden niets: terug naar normaal.
+- [ ] Klik binnen 3 seconden nog eens: alles wordt geleerd zoals vroeger.
+- [ ] Rank-knop (als je die ziet) staat er netjes onder, niet eroverheen.
+
+## 30 nov — FOREVER Priest-controleronde (`/reload`)
+
+- [ ] Priest level 4 of 6: Keep on toont Power Word: Fortitude en (vanaf 12) Inner Fire.
+- [ ] Priest 6, richting Holy of Disc: in de rij staat je heal op C; bij "When needed" "Alone, nobody to heal?" met
+      maximaal 3 aanvals-iconen (Smite, Shadow Word: Pain …). Past het label op één of twee regels?
+- [ ] LATER (Priest 10+ met ras-quest niet gedaan): de regel "You get <ras-spell> from a class quest" met Show the way.
+- [ ] LATER (Shadow 25-30): krijg je Vampiric Embrace op 25 of pas op 30?
+- [ ] LATER (Shadow 40, in Shadowform): druk C (een heal): weigert het spel, of haalt het je uit Shadowform?
+- [ ] LATER (Priest 48+ in een groep): Shift-X cast Prayer of Fortitude (kost een Holy Candle), alleen Power Word: Fortitude.
+
 ## 30 nov — FOREVER Rogue-controleronde (`/reload`)
 
 - [ ] Rogue level 4 (Alliance): "Order now" = Stealth → Sinister Strike → Backstab → Eviscerate (Backstab vóór Eviscerate).

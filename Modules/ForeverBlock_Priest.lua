@@ -40,7 +40,9 @@ ns.FOREVER_BLOCK_CLASSES.PRIEST = {
 		["X"] = { base = { "Desperate Prayer", "Elune's Grace", "Feedback", "Shadowguard", "Touch of Weakness", "Contingency Plan" } },
 		["C"] = { base = { "Greater Heal", "Heal", "Lesser Heal" } },
 		["SHIFT-Z"] = { base = "Inner Fire" },
-		["SHIFT-X"] = { base = { "Prayer of Fortitude", "Power Word: Fortitude" } },
+		-- 30 Nov 2026 (Priest check N1, Rob's choice 2 via Sparring: "jouw advies"): as the Druid's Gift of the Wild fix:
+		-- Prayer of Fortitude (a Holy Candle and 2600 mana, DB2) only in a group; alone Power Word: Fortitude.
+		["SHIFT-X"] = { pair = { cond = "[group]", first = "Prayer of Fortitude", second = "Power Word: Fortitude" } },
 		["SHIFT-C"] = { base = { "Abolish Disease", "Cure Disease" } },
 		["V"] = { base = "Psychic Scream" },
 		["SHIFT-Q"] = { base = "Shackle Undead" },

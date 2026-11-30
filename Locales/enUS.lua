@@ -8463,6 +8463,16 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_PREP_FMT = "Need %s or %s again right away? %s (%s) makes them ready.",
 	FHOWTO_EARLY_COLDBLOOD_FMT = "%s (%s) ready? Use it just before %s with 5 combo points.",
 	FHOWTO_EARLY_FINISHER_TIP = "A finisher: build combo points first (5 is best).",
+	-- 30 Nov 2026 (Priest check, Rob via Sparring: "jouw advies"; ronde B's sentences, two rewritten so no word before
+	-- "(key)" reads as a spell name for the class checker's C6)
+	FHOWTO_EARLY_AGGRO_PRI_FMT = "In a group, an enemy attacks you instead of the tank? %s (%s). Alone it does not help.",
+	FHOWTO_EARLY_IFOCUS_FMT = "Expensive heal coming? %s (%s) first: it costs no mana.",
+	FHOWTO_EARLY_PINF_FMT = "Hard fight? %s (%s) on yourself or a caster.",
+	FHOWTO_EARLY_WAND_PRI_FMT = "Enemy almost dead, or low on mana? %s (%s) with your wand to finish it.",
+	FHOWTO_EARLY_WSOUL_TIP = "Weakened Soul: the same player can get a new shield only after 15 seconds.",
+	FHOWTO_EARLY_HEAL_SFB_FMT = "Low on health, in %s? Press %s again to leave it: no heal works in it. Then %s.",
+	FHOWTO_EARLY_SWDB_FMT = "Sure the enemy dies from one more hit? %s (%s). If it lives, you lose 30%% of your own health.",
+	FHOWTO_EARLY_SOLOB_FMT = "Alone, nobody to heal? %s, then finish with your wand.",
 	FHOWTO_EARLY_PULL_RAGE_FMT = "Before %s (14) that switch throws away your Rage: pull with your ranged weapon instead.",
 	-- 30 Nov 2026 (Rob via Sparring 30-11: "ja op je advies"): the Bear at 10-17 (ForeverHowToPlay.lua EarlyBlock).
 	FHOWTO_EARLY_BEAR_PULL_FMT = "Pulling? %s (%s) as a caster, then %s (%s) when the enemy reaches you.",
@@ -8738,6 +8748,7 @@ ns._mhLocales.enUS = {
 	FTRAIN_ALL = "Train all",
 	FTRAIN_ALL_FMT = "Train all (%d, %s)",
 	FTRAIN_ALL_BUSY = "Training...",
+	FTRAIN_ALL_CONFIRM_FMT = "Click again: %d spells, %s",
 	FTRAIN_ALL_NONE = "Nothing here right now that you can learn and pay for.",
 	FTRAIN_ALL_SHORT_FMT = "%d more than your money covers.",
 	FTRAIN_ALL_DONE_FMT = "learned %d at the trainer for %s.",

@@ -315,7 +315,7 @@ Power Word: Shield (Z) on yourself. Shadow Word: Pain (2), Mind Blast (3), then 
 		{ "What comes later", [[
 - 12: Inner Fire on Shift-Z. 14: Cure Disease on Shift-C, Psychic Scream on V (a few enemies around you run away in fear for up to 8 seconds; damage can end it; cooldown 30 seconds).
 - 18: Dispel Magic on Shift-V. 20: Flash Heal on F2 (quick heal), Holy Fire on 4, Shackle Undead on Shift-Q, Devouring Plague on Shift-3, your race spell of level 20, Fear Ward (block D).
-- 30: Prayer of Healing on Shift-2 (heals your group), Mind Control on Shift-F. 32: Shadow Word: Death on Shift-4, Abolish Disease takes over Shift-C. 34: Levitate on R (costs a Light Feather). 48: Prayer of Fortitude takes over Shift-X (costs a Holy Candle).
+- 30: Prayer of Healing on Shift-2 (heals your group), Mind Control on Shift-F. 32: Shadow Word: Death on Shift-4, Abolish Disease on Shift-C (instead of Cure Disease). 34: Levitate on R (costs a Light Feather). 48: Prayer of Fortitude on Shift-X in a group (from a rare book, not the trainer; costs a Holy Candle).
 - Talents: Mind Flay (takes over key 1), Holy Nova on Shift-1 and Inner Focus on F1, 20 at the earliest. Vampiric Embrace on Ctrl-3, 25. Penance on Shift-F1 and Silence on E (your **interrupt**: it stops an enemy's spell), 30. Power Infusion on Q, Shadowform on Ctrl-1, Prayer of Mending on Ctrl-2, 40.]] },
 		{ "Beginner mistakes", [[
 - Healing in Shadowform. No healing spell works in Shadowform. Fear Ward does not work in it either. Leave it first: press Ctrl-1 again.
@@ -647,22 +647,21 @@ Several enemies (from 20): Frost Nova (**V**), step away, Blizzard (**Shift-1**)
 	},
 	PRIEST = {
 		{ band = 1, title = "Discipline: healer", healer = true, body = [[
-From level 1: Lesser Heal is there from the start. Its own spells come later: Soul Warding at 25 and Penance at 30, both at the earliest. In a group it is strongest at healing one person, the tank. Levelling alone works with Smite, Holy Fire and your wand, later Penance; the guides disagree on whether it is faster than Shadow. **Weakened Soul**: after a Power Word: Shield, the same person cannot get a new shield for 15 seconds.
+From level 1: Lesser Heal is there from the start. Its own spells come later: Soul Warding at 25 and Penance at 30, both at the earliest. In a group it is strongest at healing one person, the tank. Levelling alone works with Smite, Holy Fire and your wand, later Penance; the guides disagree on whether it is faster than Shadow. **Weakened Soul**: after a Power Word: Shield, the same person cannot get a new shield for 15 seconds. Alone: Shield (**Z**), Holy Fire (**4**, from 20), Smite (**1**), Mind Blast (**3**), Shadow Word: Pain (**2**), Penance if you do not need it to heal, then your wand (**5**).
 **Simple order (in a group):**
-1. Power Word: Shield (**Z**) on the tank, just before the pull. **Pull** = the first hit that starts a fight.
-2. Renew (**F4**) on the tank.
+1. Power Word: Shield (**Z**, from 6) on the tank, just before the pull. **Pull** = the first hit that starts a fight.
+2. Renew (**F4**, from 8) on the tank.
 3. Penance (**Shift-F1**, from 30) on whoever is hurt, every time it is ready.
 4. Your big heal (**C**) for normal damage.
 5. Flash Heal (**F2**, from 20) when C is too slow.
 6. More people hurt: Prayer of Healing (**Shift-2**, from 30).
 7. Inner Focus (**F1**, from 20) before an expensive heal. Power Infusion (**Q**, from 40) on yourself or a caster.
-Alone: Shield (**Z**), Holy Fire (**4**, from 20), Smite (**1**), Mind Blast (**3**), Shadow Word: Pain (**2**), Penance if you do not need it to heal, then your wand (**5**).
 **Per 10 levels:**
 - 10: Lesser Heal (**C**), Power Word: Shield (**Z**), Renew (**F4**), Resurrection (**F3**, outside a fight only), Smite (**1**). Then Inner Fire (**Shift-Z**) at 12, Cure Disease (**Shift-C**) at 14, Heal (**C**) at 16, Dispel Magic (**Shift-V**) at 18.
 - 20: Flash Heal (**F2**), Holy Fire (**4**), Fear Ward (block D). Inner Focus (**F1**, a talent): your next spell costs no mana and crits more often; cooldown 3 minutes. Then Soul Warding (a talent, passive) at 25: Shield has no cooldown and costs less. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
 - 30: Penance (**Shift-F1**, a talent): heals a friend or hurts an enemy; cooldown 12 seconds. Prayer of Healing (**Shift-2**), Divine Spirit (block D). Then Abolish Disease (**Shift-C**) at 32, Divine Aegis (a talent, passive) at 35.
 - 40: Power Infusion (**Q**, a talent; you need Penance first): 20% more spell damage and healing; cooldown 3 minutes. Greater Heal takes over **C**.
-- 50: stronger ranks of Penance, Prayer of Healing, Flash Heal and Renew. Prayer of Fortitude (**Shift-X**) at 48.
+- 50: stronger ranks of Penance, Prayer of Healing, Flash Heal and Renew. Prayer of Fortitude (**Shift-X** in a group) at 48, from a rare book, not the trainer.
 - 60: stronger ranks again; nothing new for this role.
 **Beginner mistakes:**
 - Shielding the same player twice in a row. Weakened Soul stops it. It is per player: someone else can get a shield right away.
@@ -671,19 +670,19 @@ Alone: Shield (**Z**), Holy Fire (**4**, from 20), Smite (**1**), Mind Blast (**
 		{ band = 2, title = "Holy: healer", healer = true, body = [[
 From level 1: Lesser Heal is there from the start. Holy is the group healer. Alone it levels slowly: the guides advise questing with Smite and your wand, and healing in dungeons. Its own spells come late: Holy Nova at 20 and Prayer of Mending at 40, both at the earliest.
 **Simple order (in a group):**
-1. Renew (**F4**) on the tank as the pull starts. **Pull** = the first hit that starts a fight.
+1. Renew (**F4**, from 8) on the tank as the pull starts. **Pull** = the first hit that starts a fight.
 2. Prayer of Mending (**Ctrl-2**, from 40) on the tank before the pull, and again every time it is ready.
 3. Your big heal (**C**) for normal damage.
 4. Flash Heal (**F2**, from 20) when C would come too late.
 5. Whole group hurt: Prayer of Healing (**Shift-2**, from 30). Holy Nova (**Shift-1**, from 20) only when everyone stands right next to you; it costs a lot of mana.
-6. Power Word: Shield (**Z**) to win time.
-7. An enemy attacks you: Fade (**F**).
+6. Power Word: Shield (**Z**, from 6) to win time.
+7. An enemy attacks you: Fade (**F**, from 8).
 **Per 10 levels:**
 - 10: Lesser Heal (**C**), Power Word: Shield (**Z**), Renew (**F4**), Resurrection (**F3**, outside a fight only). Then Inner Fire (**Shift-Z**) at 12, Cure Disease (**Shift-C**) at 14, Heal (**C**) at 16, Dispel Magic (**Shift-V**) at 18.
 - 20: Holy Nova (**Shift-1**, a talent): instant; hurts enemies around you and heals your group, without threat. Flash Heal (**F2**), Holy Fire (**4**), Fear Ward (block D). Then Holy Binding (a talent, passive) at 25: Flash Heal on someone else heals you for half. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
 - 30: Prayer of Healing (**Shift-2**), Divine Spirit (block D). Spirit of Redemption (a talent, passive). Then Abolish Disease (**Shift-C**) at 32, Spiritual Healing (a talent, passive) at 35.
 - 40: Prayer of Mending (**Ctrl-2**, a talent; you need Spirit of Redemption first): it heals as soon as the target takes damage, then jumps to another group member, up to 5 times; cooldown 10 seconds. Greater Heal takes over **C**.
-- 50: stronger ranks of Prayer of Mending, Holy Nova, Prayer of Healing and Renew. Prayer of Fortitude (**Shift-X**) at 48.
+- 50: stronger ranks of Prayer of Mending, Holy Nova, Prayer of Healing and Renew. Prayer of Fortitude (**Shift-X** in a group) at 48, from a rare book, not the trainer.
 - 60: stronger ranks again; nothing new for this role.
 **Beginner mistakes:**
 - Prayer of Healing on the wrong player. It heals the group of the player you pick, not your own.
@@ -692,19 +691,19 @@ From level 1: Lesser Heal is there from the start. Holy is the group healer. Alo
 		{ band = 3, title = "Shadow: damage from a distance", body = [[
 From level 4 (Shadow Word: Pain); Mind Blast comes at 10. Mind Flay is a talent, 20 at the earliest; Shadowform at 40. Most guides level as Shadow; some play Discipline until 40. Early on, your wand does much of the work. Shadow has no spell that hits many enemies at once. A **DoT** is damage in small bits over a few seconds. A **channel** is a spell that runs while you stand still.
 **Simple order:**
-1. Power Word: Shield (**Z**) on yourself, if the enemy will reach you.
-2. Mind Blast (**3**) from far away, to start.
+1. Power Word: Shield (**Z**, from 6) on yourself, if the enemy will reach you.
+2. Mind Blast (**3**, from 10) from far away, to start.
 3. Shadow Word: Pain (**2**).
 4. Devouring Plague (**Shift-3**, from 20) on an enemy that will live a while.
 5. Mind Flay (**1**, from 20), and let it run to the end. Before that: Smite (**1**).
 6. Finish with your wand (**5**).
-Low on mana? Skip Devouring Plague and Mind Flay, and use your wand sooner. From 32: Shadow Word: Death (**Shift-4**) only when it will kill the enemy. From 40: Shadowform (**Ctrl-1**) on before the first pull, and leave it on.
+Low on mana? Skip Devouring Plague and Mind Flay, and use your wand sooner. Shadow Word: Death (**Shift-4**, from 32) only when it will kill the enemy: if it lives, you lose 30% of your own health. From 40: Shadowform (**Ctrl-1**) on before the first pull, and leave it on.
 **Per 10 levels:**
 - 10: Mind Blast (**3**), cooldown 8 seconds. You already have Smite (**1**), Shadow Word: Pain (**2**), Power Word: Shield (**Z**), Fade (**F**) and your wand (**5**). Then Inner Fire (**Shift-Z**) at 12, Psychic Scream (**V**) at 14.
-- 20: Mind Flay (a talent): takes over key **1** from Smite. Devouring Plague (**Shift-3**): a DoT that also heals you; cooldown 24 seconds. Then Vampiric Embrace (**Ctrl-3**, a talent) at 25 or 30: your group is healed for 20% of your Shadow damage. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
+- 20: Mind Flay (a talent): takes over key **1** from Smite. Devouring Plague (**Shift-3**): a DoT that also heals you; cooldown 24 seconds. Then Vampiric Embrace (**Ctrl-3**, a talent) at 25 or 30: you are healed for 20% of your Shadow damage, and the rest of your group for 10%. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
 - 30: Silence (**E**, a talent): your **interrupt** (it stops an enemy's spell); cooldown 45 seconds. Mind Control (**Shift-F**). Then Shadow Word: Death (**Shift-4**) at 32, Levitate (**R**) at 34.
 - 40: Shadowform (**Ctrl-1**, a talent; you need Vampiric Embrace first): 10% more Shadow damage, Shadow spells cost half, 15% less physical damage taken, but no healing spells. Before that: Darkness (a talent, passive) at 35.
-- 50: stronger ranks of Mind Flay, Mind Blast, Shadow Word: Pain, Devouring Plague and Shadow Word: Death. Prayer of Fortitude (**Shift-X**) at 48.
+- 50: stronger ranks of Mind Flay, Mind Blast, Shadow Word: Pain, Devouring Plague and Shadow Word: Death. Prayer of Fortitude (**Shift-X** in a group) at 48, from a rare book, not the trainer.
 - 60: stronger ranks of Mind Flay and Devouring Plague; nothing new for this role.
 **Beginner mistakes:**
 - Shadow Word: Death on an enemy with lots of health. If it does not die, you lose 30% of your own health.
@@ -2195,7 +2194,17 @@ local ORDER_EXTRA = {
 			{ "Bestial Wrath", "FHOWTO_EARLY_STRONG_FMT" }, { "Rapid Fire", "FHOWTO_EARLY_STRONG_FMT" },
 			{ "Wing Clip", "FHOWTO_EARLY_RUNAWAY_FMT", band = 3 } } },
 	MAGE = { close = "Frost Nova", wand = "Shoot", situ = { { "Ice Block", "FHOWTO_EARLY_TROUBLE_FMT" } } },
-	PRIEST = { heal = { "Renew", "Lesser Heal" }, wand = "Shoot", situ = { { "Fade", "FHOWTO_EARLY_AGGRO_FMT" } } },
+	-- 30 Nov 2026 (Priest check A+B, Rob via Sparring: "Ik volg uiteraard weer jouw advies"; ronde B's tested form):
+	-- heal = also Greater Heal / Heal (C fell out of the line from 16); wandKey = the Priest's own wand sentence ("finish
+	-- with your wand", Icy Veins); solo = a healer's "Alone, nobody to heal?" line with these attack icons (Icy Veins
+	-- Disc/Holy 16 Nov); Fade only helps in a group (Icy Veins Holy); Silence = the interrupt; Inner Focus / Power
+	-- Infusion (3 min cooldowns) and Shadow Word: Death (30% of your own health if the enemy lives, Wowhead) are lines.
+	PRIEST = { heal = { "Renew", "Greater Heal", "Heal", "Lesser Heal" }, wand = "Shoot",
+		wandKey = "FHOWTO_EARLY_WAND_PRI_FMT",
+		solo = { "Holy Fire", "Smite", "Penance", "Mind Blast", "Shadow Word: Pain" },
+		situ = { { "Fade", "FHOWTO_EARLY_AGGRO_PRI_FMT" }, { "Silence", "FHOWTO_EARLY_INTERRUPT_FMT" },
+			{ "Inner Focus", "FHOWTO_EARLY_IFOCUS_FMT" }, { "Power Infusion", "FHOWTO_EARLY_PINF_FMT" },
+			{ "Shadow Word: Death", "FHOWTO_EARLY_SWDB_FMT", band = 3 } } },
 	-- 30 Nov 2026 (Paladin check A+B, Rob via Sparring: "Ik volg uiteraard weer jouw advies"): emergency and situation
 	-- buttons were steps of the row (F3, N4, F4, N1). Lay on Hands (20 min, all your mana: Wowhead 633), Templar's
 	-- Bulwark (5 min) for the tank, Purify/Cleanse and Divine Favor for the healer, Repentance (Humanoids only; Icy Veins
@@ -2291,8 +2300,8 @@ for _, n in ipairs({ "Aspect of the Hawk", "Aspect of the Monkey", "Trueshot Aur
 	"Retribution Aura", "Blessing of Might", "Blessing of Wisdom",
 	-- 30 Nov 2026 (Paladin check F1/F2: 1-hour buffs and an aura, not steps of a fight)
 	"Blessing of Kings", "Oath of Light", "Concentration Aura",
-	-- 30 Nov 2026 (Hunter K5: Survival has a key for it now)
-	"Aspect of the Beast" }) do
+	-- 30 Nov 2026 (Hunter K5: Survival has a key for it now; Priest F4: Shadowform was the last step of the row)
+	"Aspect of the Beast", "Shadowform" }) do
 	KEEP_ON[n] = true
 end
 -- 30 Nov 2026 (Paladin check F1/F2, Rob's choice 1 via Sparring: "jouw advies"): groups of which only ONE stays in Keep
@@ -2314,7 +2323,12 @@ local KEEP_ONE = {
 
 -- 28 Nov 2026 (Fable check B3): a word in a Simple order that is no spell name but stands for the spell a block key casts
 -- now: the Paladin's "Seal (3)" = the "Seal of ..." on the block (English name pattern).
-local ORDER_ALIAS = { PALADIN = { Seal = "^Seal of " } }
+-- 30 Nov 2026 (Priest F1): "Your big heal (C)" = whichever "... Heal" key C casts (Lesser Heal, Heal, Greater Heal).
+local ORDER_ALIAS = { PALADIN = { Seal = "^Seal of " }, PRIEST = { ["big heal"] = "Heal$" } }
+-- 30 Nov 2026 (Priest F3, ronde B's tested form): buffs to keep on that no Simple order names, per class; per group the
+-- first one a key casts (or the other state's spell), else known → "(block D)". Icy Veins (all three Priest guides):
+-- Fortitude and Inner Fire before every fight.
+local KEEP_ALWAYS = { PRIEST = { { "Power Word: Fortitude", "Prayer of Fortitude" }, { "Inner Fire" } } }
 
 --- The spell names (English, as in ns.FOREVER_SPELL_IDS) an English text names, in the order it names them (the same
 --- whole-name rules as the grey "Not learned yet" line).
@@ -2945,6 +2959,37 @@ local function EarlyBlock(token, opt)
 				data.keep[#data.keep + 1] = k
 			end
 		end
+		-- Priest F3 (30 Nov 2026, ronde B's tested code): KEEP_ALWAYS, also when no order text names them
+		for _, grp in ipairs(KEEP_ALWAYS[token] or {}) do
+			local k
+			for _, n in ipairs(grp) do
+				k = k or K(n) or (now.alt and now.alt[n])
+			end
+			if not k then
+				for _, n in ipairs(grp) do
+					local ids = ns.FOREVER_SPELL_IDS and ns.FOREVER_SPELL_IDS[n]
+					if not k and ids and KnownAny(ids) then
+						local nm = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(ids[1])) or n
+						k = { name = nm, en = n, show = ids[1], code = "D", label = ns:L("FTRAIN_BLOCK_D") }
+					end
+				end
+			end
+			if k then
+				local txt = k.name .. " (**" .. k.label .. "**)"
+				local dup = false
+				for _, x in ipairs(keep) do
+					if x == txt then
+						dup = true
+					end
+				end
+				if not dup then
+					keep[#keep + 1] = txt
+					if data then
+						data.keep[#data.keep + 1] = k
+					end
+				end
+			end
+		end
 		-- 29 Nov 2026 (Rob, Druid 18 Bear: "moest ik nou eerst in beervorm?"): a role that plays in one form/stance gets
 		-- that form first in "Keep on" (Bear Form, Cat Form, Defensive Stance …), when a key of the block casts it.
 		local FORM_SPELL = { bear = { "Dire Bear Form", "Bear Form" }, cat = { "Cat Form" }, defensive = { "Defensive Stance" },
@@ -3148,6 +3193,15 @@ local function EarlyBlock(token, opt)
 				end
 			end
 		end
+		-- Priest K5 (30 Nov 2026): Weakened Soul in the Shield icon's tooltip
+		if data and token == "PRIEST" then
+			for _, k in ipairs(seqK) do
+				if k.en == "Power Word: Shield" then
+					data.tips = data.tips or {}
+					data.tips[k.en] = ns:L("FHOWTO_EARLY_WSOUL_TIP")
+				end
+			end
+		end
 		local close = extra.close and not closeIsStep and now.byEn[extra.close]
 		if close then
 			Situ(ns:L(extra.melee and "FHOWTO_EARLY_MELEE_FMT" or "FHOWTO_EARLY_NEAR_FMT")
@@ -3211,12 +3265,23 @@ local function EarlyBlock(token, opt)
 			if fk then
 				text = ns:L("FHOWTO_EARLY_HEAL_LEAVE_FMT"):format(list, fk.name)
 			end
-			Situ(text, healKs)
+			-- Priest F5 (30 Nov 2026, ronde B's form): with Shadowform known, its icon first and "leave it first" in the
+			-- label (DB2: no heal works in Shadowform; refused or taken out of the form: not measured in the game).
+			local sf = token == "PRIEST" and now.byEn["Shadowform"]
+			if sf then
+				local ks = { sf }
+				for _, h in ipairs(healKs) do
+					ks[#ks + 1] = h
+				end
+				Situ(ns:L("FHOWTO_EARLY_HEAL_SFB_FMT"):format(sf.name, "**" .. sf.label .. "**", list), ks)
+			else
+				Situ(text, healKs)
+			end
 		end
 		-- 28 Nov 2026 (Rob: "ja"): the wand, only when a key of the block casts Shoot right now.
 		local wand = extra.wand and now.byEn[extra.wand]
 		if wand then
-			Situ(ns:L("FHOWTO_EARLY_WAND_FMT"):format(wand.name, "**" .. wand.label .. "**"), { wand })
+			Situ(ns:L(extra.wandKey or "FHOWTO_EARLY_WAND_FMT"):format(wand.name, "**" .. wand.label .. "**"), { wand })
 		end
 		for _, s in ipairs(extra.situ or {}) do
 			-- the key's picture spell (or your role's form's spell), or (29 Nov 2026) the same key's other-stance spell when
@@ -3251,13 +3316,32 @@ local function EarlyBlock(token, opt)
 		end
 		-- Hunter K12/T5 (30 Nov 2026): the pet quest (Tame Beast) from 10, for every direction. Not through `form`: a
 		-- role with a form loses its band lines and AoE row (ronde B).
-		local QUEST_WANT = { HUNTER = { "Tame Beast" }, ROGUE = { "Poisons" } } -- Rogue K4: the Poisons quest (20)
+		-- Rogue K4: the Poisons quest (20); Priest K4: the race quests (ronde B's list, all 12 race spells)
+		local QUEST_WANT = { HUNTER = { "Tame Beast" }, ROGUE = { "Poisons" },
+			PRIEST = { "Desperate Prayer", "Chastise", "Divine Grace", "Feedback", "Starshards", "Elune's Grace",
+				"Hex of Weakness", "Shadowguard", "Touch of Weakness", "Dark Sacrifice", "Confounding Flash",
+				"Contingency Plan" } }
 		if lvl >= 10 then
 			for _, n in ipairs(QUEST_WANT[token] or {}) do
 				want[n] = true
 			end
 		end
 		local cqLine, cqE = QuestNow(lvl, want)
+		-- Priest F2/K1 (30 Nov 2026): a healer alone gets one line with its attacks. Sparring: at most 3 icons (MEASURED in
+		-- this layout: 5 icons leave the label ~118 of 280 px, too narrow in de/fr); the first 3 known in extra.solo order.
+		if healer and extra.solo then
+			local ks, nm = {}, {}
+			for _, n in ipairs(extra.solo) do
+				local k = now.byEn[n]
+				if k and #ks < 3 then
+					ks[#ks + 1] = k
+					nm[#nm + 1] = k.name .. " (**" .. k.label .. "**)"
+				end
+			end
+			if #ks > 0 then
+				Situ(ns:L("FHOWTO_EARLY_SOLOB_FMT"):format(table.concat(nm, " → ")), ks)
+			end
+		end
 		if cqLine then
 			parts[#parts + 1] = cqLine
 			if data then
@@ -3797,7 +3881,7 @@ local function RoleOrderSecs(token, lvl)
 	-- direction gets the Arms order (band 1), not the bare class order (Charge, Rend, Heroic Strike and nothing else).
 	-- Same day (Paladin check N6, Rob's choice 6 via Sparring: "jouw advies"): a Paladin without a direction gets Ret;
 	-- a Hunter BM (Hunter K9, as ForeverTalentNext already does).
-	local DEFAULT_BAND = { WARRIOR = 1, PALADIN = 3, HUNTER = 1, ROGUE = 2 } -- Rogue: Combat (Rogue K3)
+	local DEFAULT_BAND = { WARRIOR = 1, PALADIN = 3, HUNTER = 1, ROGUE = 2, PRIEST = 3 } -- Rogue Combat, Priest Shadow
 	if list and not band and DEFAULT_BAND[token] then
 		band = DEFAULT_BAND[token]
 	end

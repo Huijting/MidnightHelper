@@ -323,7 +323,7 @@ Palabra de poder: escudo (Z) sobre ti. Palabra de las Sombras: dolor (2), Explos
 		{ "Lo que llega después", [[
 - 12: Fuego interno en Shift-Z. 14: Curar enfermedad en Shift-C, Alarido psíquico en V (unos cuantos enemigos a tu alrededor huyen con miedo hasta 8 segundos; el daño puede terminarlo; reutilización de 30 segundos).
 - 18: Disipar magia en Shift-V. 20: Sanación relámpago en F2 (cura rápida), Fuego Sagrado en 4, Encadenar no-muerto en Shift-Q, Peste devoradora en Shift-3, el hechizo de tu raza de nivel 20, Resguardo de miedo (bloque D).
-- 30: Rezo de sanación en Shift-2 (cura a tu grupo), Control mental en Shift-F. 32: Palabra de las Sombras: muerte en Shift-4, Suprimir enfermedad pasa a ocupar Shift-C. 34: Levitar en R (gasta una Pluma ligera). 48: Rezo de entereza pasa a ocupar Shift-X (gasta una Vela Sagrada).
+- 30: Rezo de sanación en Shift-2 (cura a tu grupo), Control mental en Shift-F. 32: Palabra de las Sombras: muerte en Shift-4, Suprimir enfermedad en Shift-C (en lugar de Curar enfermedad). 34: Levitar en R (gasta una Pluma ligera). 48: Rezo de entereza en Shift-X en grupo (de un libro raro, no del instructor; gasta una Vela Sagrada).
 - Talentos: Tortura mental (ocupa la tecla 1), Nova Sagrada en Shift-1 y Enfoque interno en F1, como pronto en el 20. Abrazo vampírico en Ctrl-3, 25. Penitencia en Shift-F1 y Silencio en E (tu **interrupción**: detiene el hechizo de un enemigo), 30. Infusión de poder en Q, Forma de las Sombras en Ctrl-1, Rezo de alivio en Ctrl-2, 40.]] },
 		{ "Errores de principiante", [[
 - Curar en Forma de las Sombras. Ningún hechizo de curación funciona en Forma de las Sombras. Resguardo de miedo tampoco funciona en ella. Sal primero: pulsa otra vez Ctrl-1.
@@ -645,22 +645,21 @@ Varios enemigos (desde el 20): Nova de Escarcha (**V**), apártate, Ventisca (**
 		},
 		PRIEST = {
 			{ band = 1, title = "Disciplina: sanador", body = [[
-Desde el nivel 1: Sanación inferior la tienes desde el principio. Sus hechizos propios llegan más tarde: Amparo de alma en el 25 y Penitencia en el 30, los dos como pronto. En un grupo es el más fuerte curando a una persona: el tanque. Subir de nivel en solitario funciona con Punición, Fuego Sagrado y tu varita, más tarde Penitencia; las guías no coinciden en si es más rápido que Sombra. **Alma debilitada**: después de un Palabra de poder: escudo, la misma persona no puede recibir un escudo nuevo durante 15 segundos.
+Desde el nivel 1: Sanación inferior la tienes desde el principio. Sus hechizos propios llegan más tarde: Amparo de alma en el 25 y Penitencia en el 30, los dos como pronto. En un grupo es el más fuerte curando a una persona: el tanque. Subir de nivel en solitario funciona con Punición, Fuego Sagrado y tu varita, más tarde Penitencia; las guías no coinciden en si es más rápido que Sombra. **Alma debilitada**: después de un Palabra de poder: escudo, la misma persona no puede recibir un escudo nuevo durante 15 segundos. En solitario: Escudo (**Z**), Fuego Sagrado (**4**, desde el 20), Punición (**1**), Explosión mental (**3**), Palabra de las Sombras: dolor (**2**), Penitencia si no la necesitas para curar, y luego tu varita (**5**).
 **Orden sencillo (en grupo):**
-1. Palabra de poder: escudo (**Z**) en el tanque, justo antes del pull. **Pull** = el primer golpe que empieza un combate.
-2. Renovar (**F4**) en el tanque.
+1. Palabra de poder: escudo (**Z**, desde el 6) en el tanque, justo antes del pull. **Pull** = el primer golpe que empieza un combate.
+2. Renovar (**F4**, desde el 8) en el tanque.
 3. Penitencia (**Shift-F1**, desde el 30) en quien esté herido, cada vez que esté lista.
 4. Tu gran cura (**C**) contra el daño normal.
 5. Sanación relámpago (**F2**, desde el 20) cuando C es demasiado lenta.
 6. Más gente herida: Rezo de sanación (**Shift-2**, desde el 30).
 7. Enfoque interno (**F1**, desde el 20) antes de una cura cara. Infusión de poder (**Q**, desde el 40) en ti o en un lanzador.
-En solitario: Escudo (**Z**), Fuego Sagrado (**4**, desde el 20), Punición (**1**), Explosión mental (**3**), Palabra de las Sombras: dolor (**2**), Penitencia si no la necesitas para curar, y luego tu varita (**5**).
 **Cada 10 niveles:**
 - 10: Sanación inferior (**C**), Palabra de poder: escudo (**Z**), Renovar (**F4**), Resurrección (**F3**, solo fuera de combate), Punición (**1**). Luego Fuego interno (**Shift-Z**) en el 12, Curar enfermedad (**Shift-C**) en el 14, Sanar (**C**) en el 16, Disipar magia (**Shift-V**) en el 18.
 - 20: Sanación relámpago (**F2**), Fuego Sagrado (**4**), Resguardo de miedo (bloque D). Enfoque interno (**F1**, un talento): tu siguiente hechizo no cuesta maná y es crítico más a menudo; reutilización de 3 minutos. Luego Amparo de alma (un talento, pasivo) en el 25: Escudo no tiene reutilización y cuesta menos. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
 - 30: Penitencia (**Shift-F1**, un talento): cura a un amigo o daña a un enemigo; reutilización de 12 segundos. Rezo de sanación (**Shift-2**), Espíritu divino (bloque D). Luego Suprimir enfermedad (**Shift-C**) en el 32, Égida divina (un talento, pasivo) en el 35.
 - 40: Infusión de poder (**Q**, un talento; necesitas Penitencia antes): un 20% más de daño y curación con hechizos; reutilización de 3 minutos. Sanación superior ocupa **C**.
-- 50: rangos más fuertes de Penitencia, Rezo de sanación, Sanación relámpago y Renovar. Rezo de entereza (**Shift-X**) en el 48.
+- 50: rangos más fuertes de Penitencia, Rezo de sanación, Sanación relámpago y Renovar. Rezo de entereza (**Shift-X** en grupo) en el 48, de un libro raro, no del instructor.
 - 60: otra vez rangos más fuertes; nada nuevo para este rol.
 **Errores de principiante:**
 - Escudar al mismo jugador dos veces seguidas. Alma debilitada lo impide. Es por jugador: otra persona puede recibir un escudo enseguida.
@@ -669,19 +668,19 @@ En solitario: Escudo (**Z**), Fuego Sagrado (**4**, desde el 20), Punición (**1
 			{ band = 2, title = "Sagrado: sanador", body = [[
 Desde el nivel 1: Sanación inferior la tienes desde el principio. Sagrado es el sanador de grupo. En solitario sube de nivel despacio: las guías aconsejan hacer misiones con Punición y tu varita, y curar en calabozos. Sus hechizos propios llegan tarde: Nova Sagrada en el 20 y Rezo de alivio en el 40, los dos como pronto.
 **Orden sencillo (en grupo):**
-1. Renovar (**F4**) en el tanque cuando empieza el pull. **Pull** = el primer golpe que empieza un combate.
+1. Renovar (**F4**, desde el 8) en el tanque cuando empieza el pull. **Pull** = el primer golpe que empieza un combate.
 2. Rezo de alivio (**Ctrl-2**, desde el 40) en el tanque antes del pull, y otra vez cada vez que esté listo.
 3. Tu gran cura (**C**) contra el daño normal.
 4. Sanación relámpago (**F2**, desde el 20) cuando C llegaría demasiado tarde.
 5. Todo el grupo herido: Rezo de sanación (**Shift-2**, desde el 30). Nova Sagrada (**Shift-1**, desde el 20) solo cuando todos están justo a tu lado; cuesta mucho maná.
-6. Palabra de poder: escudo (**Z**) para ganar tiempo.
-7. Un enemigo te ataca: Desvanecerse (**F**).
+6. Palabra de poder: escudo (**Z**, desde el 6) para ganar tiempo.
+7. Un enemigo te ataca: Desvanecerse (**F**, desde el 8).
 **Cada 10 niveles:**
 - 10: Sanación inferior (**C**), Palabra de poder: escudo (**Z**), Renovar (**F4**), Resurrección (**F3**, solo fuera de combate). Luego Fuego interno (**Shift-Z**) en el 12, Curar enfermedad (**Shift-C**) en el 14, Sanar (**C**) en el 16, Disipar magia (**Shift-V**) en el 18.
 - 20: Nova Sagrada (**Shift-1**, un talento): instantánea; daña a los enemigos a tu alrededor y cura a tu grupo, sin amenaza. Sanación relámpago (**F2**), Fuego Sagrado (**4**), Resguardo de miedo (bloque D). Luego Vinculación sagrada (un talento, pasivo) en el 25: Sanación relámpago sobre otra persona te cura a ti la mitad. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
 - 30: Rezo de sanación (**Shift-2**), Espíritu divino (bloque D). Espíritu redentor (un talento, pasivo). Luego Suprimir enfermedad (**Shift-C**) en el 32, Sanación espiritual (un talento, pasivo) en el 35.
 - 40: Rezo de alivio (**Ctrl-2**, un talento; necesitas Espíritu redentor antes): cura en cuanto el objetivo recibe daño, y luego salta a otro miembro del grupo, hasta 5 veces; reutilización de 10 segundos. Sanación superior ocupa **C**.
-- 50: rangos más fuertes de Rezo de alivio, Nova Sagrada, Rezo de sanación y Renovar. Rezo de entereza (**Shift-X**) en el 48.
+- 50: rangos más fuertes de Rezo de alivio, Nova Sagrada, Rezo de sanación y Renovar. Rezo de entereza (**Shift-X** en grupo) en el 48, de un libro raro, no del instructor.
 - 60: otra vez rangos más fuertes; nada nuevo para este rol.
 **Errores de principiante:**
 - Rezo de sanación en el jugador equivocado. Cura al grupo del jugador que eliges, no al tuyo.
@@ -690,19 +689,19 @@ Desde el nivel 1: Sanación inferior la tienes desde el principio. Sagrado es el
 			{ band = 3, title = "Sombra: daño a distancia", body = [[
 Desde el nivel 4 (Palabra de las Sombras: dolor); Explosión mental llega en el 10. Tortura mental es un talento, como pronto en el 20; Forma de las Sombras en el 40. La mayoría de las guías sube de nivel como Sombra; algunas juegan Disciplina hasta el 40. Al principio, tu varita hace gran parte del trabajo. Sombra no tiene ningún hechizo que golpee a muchos enemigos a la vez. Un **DoT** es daño en pequeñas partes durante unos segundos. Un **canalizado** es un hechizo que dura mientras estás quieto.
 **Orden sencillo:**
-1. Palabra de poder: escudo (**Z**) sobre ti, si el enemigo va a llegar hasta ti.
-2. Explosión mental (**3**) desde lejos, para empezar.
+1. Palabra de poder: escudo (**Z**, desde el 6) sobre ti, si el enemigo va a llegar hasta ti.
+2. Explosión mental (**3**, desde el 10) desde lejos, para empezar.
 3. Palabra de las Sombras: dolor (**2**).
 4. Peste devoradora (**Shift-3**, desde el 20) contra un enemigo que va a vivir un rato.
 5. Tortura mental (**1**, desde el 20), y déjala llegar hasta el final. Antes: Punición (**1**).
 6. Remata con tu varita (**5**).
-¿Poco maná? Sáltate Peste devoradora y Tortura mental, y usa tu varita antes. Desde el 32: Palabra de las Sombras: muerte (**Shift-4**) solo cuando vaya a matar al enemigo. Desde el 40: activa Forma de las Sombras (**Ctrl-1**) antes del primer pull, y déjala activa.
+¿Poco maná? Sáltate Peste devoradora y Tortura mental, y usa tu varita antes. Palabra de las Sombras: muerte (**Shift-4**, desde el 32) solo cuando vaya a matar al enemigo: si sobrevive, pierdes un 30% de tu propia salud. Desde el 40: activa Forma de las Sombras (**Ctrl-1**) antes del primer pull, y déjala activa.
 **Cada 10 niveles:**
 - 10: Explosión mental (**3**), reutilización de 8 segundos. Ya tienes Punición (**1**), Palabra de las Sombras: dolor (**2**), Palabra de poder: escudo (**Z**), Desvanecerse (**F**) y tu varita (**5**). Luego Fuego interno (**Shift-Z**) en el 12, Alarido psíquico (**V**) en el 14.
-- 20: Tortura mental (un talento): ocupa la tecla **1** en lugar de Punición. Peste devoradora (**Shift-3**): un DoT que también te cura; reutilización de 24 segundos. Luego Abrazo vampírico (**Ctrl-3**, un talento) en el 25 o el 30: tu grupo se cura un 20% de tu daño de Sombras. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
+- 20: Tortura mental (un talento): ocupa la tecla **1** en lugar de Punición. Peste devoradora (**Shift-3**): un DoT que también te cura; reutilización de 24 segundos. Luego Abrazo vampírico (**Ctrl-3**, un talento) en el 25 o el 30: tú te curas un 20% de tu daño de Sombras, y el resto de tu grupo un 10%. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
 - 30: Silencio (**E**, un talento): tu **interrupción** (detiene el hechizo de un enemigo); reutilización de 45 segundos. Control mental (**Shift-F**). Luego Palabra de las Sombras: muerte (**Shift-4**) en el 32, Levitar (**R**) en el 34.
 - 40: Forma de las Sombras (**Ctrl-1**, un talento; necesitas Abrazo vampírico antes): un 10% más de daño de Sombras, los hechizos de Sombras cuestan la mitad, recibes un 15% menos de daño físico, pero no hay hechizos de curación. Antes: Oscuridad (un talento, pasivo) en el 35.
-- 50: rangos más fuertes de Tortura mental, Explosión mental, Palabra de las Sombras: dolor, Peste devoradora y Palabra de las Sombras: muerte. Rezo de entereza (**Shift-X**) en el 48.
+- 50: rangos más fuertes de Tortura mental, Explosión mental, Palabra de las Sombras: dolor, Peste devoradora y Palabra de las Sombras: muerte. Rezo de entereza (**Shift-X** en grupo) en el 48, de un libro raro, no del instructor.
 - 60: rangos más fuertes de Tortura mental y Peste devoradora; nada nuevo para este rol.
 **Errores de principiante:**
 - Palabra de las Sombras: muerte contra un enemigo con mucha salud. Si no muere, pierdes un 30% de tu propia salud.

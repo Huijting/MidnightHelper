@@ -323,7 +323,7 @@ Mot de pouvoir : Bouclier (Z) sur toi. Mot de l'ombre : Douleur (2), Attaque me
 		{ "Ce qui vient plus tard", [[
 - 12 : Feu intérieur sur Shift-Z. 14 : Guérison des maladies sur Shift-C, Cri psychique sur V (quelques ennemis autour de toi s'enfuient de peur, jusqu'à 8 secondes ; les dégâts peuvent y mettre fin ; cooldown de 30 secondes).
 - 18 : Dissipation de la magie sur Shift-V. 20 : Soins rapides sur F2 (soin rapide), Flammes sacrées sur 4, Entraves des morts-vivants sur Shift-Q, Peste dévorante sur Shift-3, ton sort racial de niveau 20, Gardien de peur (bloc D).
-- 30 : Prière de soins sur Shift-2 (soigne ton groupe), Contrôle mental sur Shift-F. 32 : Mot de l’ombre : Mort sur Shift-4, Abolir maladie prend Shift-C. 34 : Lévitation sur R (coûte une Plume légère). 48 : Prière de robustesse prend Shift-X (coûte une Bougie sanctifiée).
+- 30 : Prière de soins sur Shift-2 (soigne ton groupe), Contrôle mental sur Shift-F. 32 : Mot de l’ombre : Mort sur Shift-4, Abolir maladie sur Shift-C (à la place de Guérison des maladies). 34 : Lévitation sur R (coûte une Plume légère). 48 : Prière de robustesse sur Shift-X en groupe (dans un livre rare, pas chez le maître de classe ; coûte une Bougie sanctifiée).
 - Talents : Fouet mental (prend la touche 1), Nova sacrée sur Shift-1 et Focalisation améliorée sur F1, au plus tôt au niveau 20. Etreinte vampirique sur Ctrl-3, 25. Pénitence sur Shift-F1 et Silence sur E (ton **interruption** : elle arrête le sort d'un ennemi), 30. Infusion de puissance sur Q, Forme d'Ombre sur Ctrl-1, Prière de guérison sur Ctrl-2, 40.]] },
 		{ "Erreurs de débutant", [[
 - Soigner en Forme d'Ombre. Aucun sort de soin ne marche en Forme d'Ombre. Gardien de peur n'y marche pas non plus. Quitte-la d'abord : appuie encore sur Ctrl-1.
@@ -645,22 +645,21 @@ Plusieurs ennemis (dès 20) : Nova de givre (**V**), recule, Blizzard (**Shift-1
 		},
 		PRIEST = {
 			{ band = 1, title = "Discipline : soigneur", body = [[
-Dès le niveau 1 : Soins inférieurs est là dès le début. Ses propres sorts arrivent plus tard : Protection de l’âme au 25 et Pénitence au 30, les deux au plus tôt. En groupe, elle est la plus forte pour soigner une seule personne, le tank. Monter de niveau seul marche avec Châtiment, Flammes sacrées et ta baguette, plus tard Pénitence ; les guides ne sont pas d'accord pour dire si c'est plus rapide qu'Ombre. **Ame affaiblie** : après un Mot de pouvoir : Bouclier, la même personne ne peut pas recevoir de nouveau bouclier pendant 15 secondes.
+Dès le niveau 1 : Soins inférieurs est là dès le début. Ses propres sorts arrivent plus tard : Protection de l’âme au 25 et Pénitence au 30, les deux au plus tôt. En groupe, elle est la plus forte pour soigner une seule personne, le tank. Monter de niveau seul marche avec Châtiment, Flammes sacrées et ta baguette, plus tard Pénitence ; les guides ne sont pas d'accord pour dire si c'est plus rapide qu'Ombre. **Ame affaiblie** : après un Mot de pouvoir : Bouclier, la même personne ne peut pas recevoir de nouveau bouclier pendant 15 secondes. Seul : Bouclier (**Z**), Flammes sacrées (**4**, dès 20), Châtiment (**1**), Attaque mentale (**3**), Mot de l'ombre : Douleur (**2**), Pénitence si tu n'en as pas besoin pour soigner, puis ta baguette (**5**).
 **Ordre simple (en groupe) :**
-1. Mot de pouvoir : Bouclier (**Z**) sur le tank, juste avant d'attirer. **Attirer** = le premier coup qui commence un combat.
-2. Rénovation (**F4**) sur le tank.
+1. Mot de pouvoir : Bouclier (**Z**, dès 6) sur le tank, juste avant d'attirer. **Attirer** = le premier coup qui commence un combat.
+2. Rénovation (**F4**, dès 8) sur le tank.
 3. Pénitence (**Shift-F1**, dès 30) sur celui qui est blessé, chaque fois qu'elle est prête.
 4. Ton gros soin (**C**) pour les dégâts normaux.
 5. Soins rapides (**F2**, dès 20) quand C est trop lent.
 6. Plus de gens blessés : Prière de soins (**Shift-2**, dès 30).
 7. Focalisation améliorée (**F1**, dès 20) avant un soin cher. Infusion de puissance (**Q**, dès 40) sur toi ou sur un lanceur de sorts.
-Seul : Bouclier (**Z**), Flammes sacrées (**4**, dès 20), Châtiment (**1**), Attaque mentale (**3**), Mot de l'ombre : Douleur (**2**), Pénitence si tu n'en as pas besoin pour soigner, puis ta baguette (**5**).
 **Tous les 10 niveaux :**
 - 10 : Soins inférieurs (**C**), Mot de pouvoir : Bouclier (**Z**), Rénovation (**F4**), Résurrection (**F3**, seulement hors combat), Châtiment (**1**). Puis Feu intérieur (**Shift-Z**) au 12, Guérison des maladies (**Shift-C**) au 14, Soins (**C**) au 16, Dissipation de la magie (**Shift-V**) au 18.
 - 20 : Soins rapides (**F2**), Flammes sacrées (**4**), Gardien de peur (bloc D). Focalisation améliorée (**F1**, un talent) : ton prochain sort ne coûte pas de mana et fait plus souvent un critique ; cooldown 3 minutes. Puis Protection de l’âme (un talent, passif) au 25 : Bouclier n'a plus de cooldown et coûte moins. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.
 - 30 : Pénitence (**Shift-F1**, un talent) : soigne un ami ou blesse un ennemi ; cooldown 12 secondes. Prière de soins (**Shift-2**), Esprit divin (bloc D). Puis Abolir maladie (**Shift-C**) au 32, Égide divine (un talent, passif) au 35.
 - 40 : Infusion de puissance (**Q**, un talent ; il te faut d'abord Pénitence) : 20 % de dégâts et de soins des sorts en plus ; cooldown 3 minutes. Soins supérieurs prend la touche **C**.
-- 50 : rangs plus forts de Pénitence, Prière de soins, Soins rapides et Rénovation. Prière de robustesse (**Shift-X**) au 48.
+- 50 : rangs plus forts de Pénitence, Prière de soins, Soins rapides et Rénovation. Prière de robustesse (**Shift-X** en groupe) au 48, dans un livre rare, pas chez le maître de classe.
 - 60 : encore des rangs plus forts ; rien de nouveau pour ce rôle.
 **Erreurs de débutant :**
 - Mettre un bouclier deux fois de suite sur le même joueur. Ame affaiblie l'empêche. C'est par joueur : quelqu'un d'autre peut recevoir un bouclier tout de suite.
@@ -669,19 +668,19 @@ Seul : Bouclier (**Z**), Flammes sacrées (**4**, dès 20), Châtiment (**1**), 
 			{ band = 2, title = "Sacré : soigneur", body = [[
 Dès le niveau 1 : Soins inférieurs est là dès le début. Sacré est le soigneur de groupe. Seul, il monte lentement de niveau : les guides conseillent de faire tes quêtes avec Châtiment et ta baguette, et de soigner en donjon. Ses propres sorts arrivent tard : Nova sacrée au 20 et Prière de guérison au 40, les deux au plus tôt.
 **Ordre simple (en groupe) :**
-1. Rénovation (**F4**) sur le tank au moment où il attire. **Attirer** = le premier coup qui commence un combat.
+1. Rénovation (**F4**, dès 8) sur le tank au moment où il attire. **Attirer** = le premier coup qui commence un combat.
 2. Prière de guérison (**Ctrl-2**, dès 40) sur le tank avant d'attirer, et de nouveau chaque fois qu'elle est prête.
 3. Ton gros soin (**C**) pour les dégâts normaux.
 4. Soins rapides (**F2**, dès 20) quand C arriverait trop tard.
 5. Tout le groupe blessé : Prière de soins (**Shift-2**, dès 30). Nova sacrée (**Shift-1**, dès 20) seulement quand tout le monde est juste à côté de toi ; elle coûte beaucoup de mana.
-6. Mot de pouvoir : Bouclier (**Z**) pour gagner du temps.
-7. Un ennemi t'attaque : Oubli (**F**).
+6. Mot de pouvoir : Bouclier (**Z**, dès 6) pour gagner du temps.
+7. Un ennemi t'attaque : Oubli (**F**, dès 8).
 **Tous les 10 niveaux :**
 - 10 : Soins inférieurs (**C**), Mot de pouvoir : Bouclier (**Z**), Rénovation (**F4**), Résurrection (**F3**, seulement hors combat). Puis Feu intérieur (**Shift-Z**) au 12, Guérison des maladies (**Shift-C**) au 14, Soins (**C**) au 16, Dissipation de la magie (**Shift-V**) au 18.
 - 20 : Nova sacrée (**Shift-1**, un talent) : instantanée ; blesse les ennemis autour de toi et soigne ton groupe, sans menace. Soins rapides (**F2**), Flammes sacrées (**4**), Gardien de peur (bloc D). Puis Lien sacré (un talent, passif) au 25 : Soins rapides sur quelqu'un d'autre te soigne de la moitié. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.
 - 30 : Prière de soins (**Shift-2**), Esprit divin (bloc D). Esprit de rédemption (un talent, passif). Puis Abolir maladie (**Shift-C**) au 32, Soins spirituels (un talent, passif) au 35.
 - 40 : Prière de guérison (**Ctrl-2**, un talent ; il te faut d'abord Esprit de rédemption) : elle soigne dès que la cible prend des dégâts, puis saute vers un autre membre du groupe, jusqu'à 5 fois ; cooldown 10 secondes. Soins supérieurs prend la touche **C**.
-- 50 : rangs plus forts de Prière de guérison, Nova sacrée, Prière de soins et Rénovation. Prière de robustesse (**Shift-X**) au 48.
+- 50 : rangs plus forts de Prière de guérison, Nova sacrée, Prière de soins et Rénovation. Prière de robustesse (**Shift-X** en groupe) au 48, dans un livre rare, pas chez le maître de classe.
 - 60 : encore des rangs plus forts ; rien de nouveau pour ce rôle.
 **Erreurs de débutant :**
 - Prière de soins sur le mauvais joueur. Elle soigne le groupe du joueur que tu choisis, pas le tien.
@@ -690,19 +689,19 @@ Dès le niveau 1 : Soins inférieurs est là dès le début. Sacré est le soign
 			{ band = 3, title = "Ombre : dégâts à distance", body = [[
 Dès le niveau 4 (Mot de l'ombre : Douleur) ; Attaque mentale arrive au 10. Fouet mental est un talent, au plus tôt au niveau 20 ; Forme d'Ombre au 40. La plupart des guides montent de niveau en Ombre ; certains jouent Discipline jusqu'au 40. Au début, ta baguette fait une grande partie du travail. Ombre n'a pas de sort qui frappe beaucoup d'ennemis à la fois. Un **DoT**, ce sont des dégâts en petits morceaux pendant quelques secondes. Un **sort canalisé** est un sort qui continue tant que tu restes immobile.
 **Ordre simple :**
-1. Mot de pouvoir : Bouclier (**Z**) sur toi, si l'ennemi va t'atteindre.
-2. Attaque mentale (**3**) de loin, pour commencer.
+1. Mot de pouvoir : Bouclier (**Z**, dès 6) sur toi, si l'ennemi va t'atteindre.
+2. Attaque mentale (**3**, dès 10) de loin, pour commencer.
 3. Mot de l'ombre : Douleur (**2**).
 4. Peste dévorante (**Shift-3**, dès 20) sur un ennemi qui va vivre un moment.
 5. Fouet mental (**1**, dès 20), et laisse-le aller jusqu'au bout. Avant ça : Châtiment (**1**).
 6. Achève avec ta baguette (**5**).
-Peu de mana ? Saute Peste dévorante et Fouet mental, et utilise ta baguette plus tôt. Dès 32 : Mot de l’ombre : Mort (**Shift-4**) seulement quand il va tuer l'ennemi. Dès 40 : Forme d'Ombre (**Ctrl-1**) active avant d'attirer le premier ennemi, et laisse-la active.
+Peu de mana ? Saute Peste dévorante et Fouet mental, et utilise ta baguette plus tôt. Mot de l’ombre : Mort (**Shift-4**, dès 32) seulement quand il va tuer l'ennemi : s'il survit, tu perds 30 % de ta propre vie. Dès 40 : Forme d'Ombre (**Ctrl-1**) active avant d'attirer le premier ennemi, et laisse-la active.
 **Tous les 10 niveaux :**
 - 10 : Attaque mentale (**3**), cooldown 8 secondes. Tu as déjà Châtiment (**1**), Mot de l'ombre : Douleur (**2**), Mot de pouvoir : Bouclier (**Z**), Oubli (**F**) et ta baguette (**5**). Puis Feu intérieur (**Shift-Z**) au 12, Cri psychique (**V**) au 14.
-- 20 : Fouet mental (un talent) : prend la touche **1** à la place de Châtiment. Peste dévorante (**Shift-3**) : un DoT qui te soigne aussi ; cooldown 24 secondes. Puis Etreinte vampirique (**Ctrl-3**, un talent) au 25 ou au 30 : ton groupe est soigné de 20 % de tes dégâts d'ombre. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.
+- 20 : Fouet mental (un talent) : prend la touche **1** à la place de Châtiment. Peste dévorante (**Shift-3**) : un DoT qui te soigne aussi ; cooldown 24 secondes. Puis Etreinte vampirique (**Ctrl-3**, un talent) au 25 ou au 30 : tu es soigné de 20 % de tes dégâts d'ombre, et le reste de ton groupe de 10 %. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.
 - 30 : Silence (**E**, un talent) : ton **interruption** (elle arrête le sort d'un ennemi) ; cooldown 45 secondes. Contrôle mental (**Shift-F**). Puis Mot de l’ombre : Mort (**Shift-4**) au 32, Lévitation (**R**) au 34.
 - 40 : Forme d'Ombre (**Ctrl-1**, un talent ; il te faut d'abord Etreinte vampirique) : 10 % de dégâts d'ombre en plus, tes sorts d'ombre coûtent moitié moins, tu subis 15 % de dégâts physiques en moins, mais aucun sort de soin. Avant ça : Ténèbres (un talent, passif) au 35.
-- 50 : rangs plus forts de Fouet mental, Attaque mentale, Mot de l'ombre : Douleur, Peste dévorante et Mot de l’ombre : Mort. Prière de robustesse (**Shift-X**) au 48.
+- 50 : rangs plus forts de Fouet mental, Attaque mentale, Mot de l'ombre : Douleur, Peste dévorante et Mot de l’ombre : Mort. Prière de robustesse (**Shift-X** en groupe) au 48, dans un livre rare, pas chez le maître de classe.
 - 60 : rangs plus forts de Fouet mental et Peste dévorante ; rien de nouveau pour ce rôle.
 **Erreurs de débutant :**
 - Mot de l’ombre : Mort sur un ennemi qui a beaucoup de vie. S'il ne meurt pas, tu perds 30 % de ta propre vie.

@@ -26,6 +26,13 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever Train all: per ongeluk geklikt, knop te dicht bij Train (vragenlijst 30 nov) — ✅ JA, GEBOUWD 30 nov, wacht op test
+- Bron: Forever-vragenlijst 30 nov (Druid 20-39, en/BR): *"The location makes it easy to accidentally press it."*;
+  Rob via Sparring: *"kan je die nakijken en evt behandelen"* + vaste ja op het advies.
+- Gebouwd: knop linksonder onder het venster (niet meer 6 px onder Train), eerste klik "Click again: N spells, kosten"
+  (3 s), tweede klik leert. Uitzetknop blijft.
+- Spel: F. Voor wie: N + V (AFGELEID).
+
 ### Forever Druid: met de heal-knop C ook weer terug in je vorm (vraag van Rob, 30 nov) — ✅ JA (B), GEBOUWD 30 nov, wacht op test
 - Bron: Rob, *"kan ik ook met deze ene knop weer in beer vorm ?"* → *"eerst B proberen"* → zijn test: *"ja dit werkt :)"*.
 - Gebouwd: alleen richting Feral, in een gevecht: C = Rejuvenation (uit de vorm), C nog eens = terug in je rol-vorm.

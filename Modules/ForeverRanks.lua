@@ -353,10 +353,13 @@ Refresh = function()
 		btn:SetParent(tf)
 	end
 	btn:ClearAllPoints()
-	-- Under our Train all button (or the game's Train button), on the left so the two never overlap.
-	local anchor = (_G.MidnightHelperTrainAll and _G.MidnightHelperTrainAll:IsShown() and _G.MidnightHelperTrainAll)
-		or _G.ClassTrainerTrainButton or tf.TrainButton
-	if anchor then
+	-- Under our Train all button (or the game's Train button), so the two never overlap. 30 Nov 2026: Train all moved
+	-- to the bottom LEFT of the window (ForeverTrainAll.lua), so under it this one is left-aligned too.
+	local ours = _G.MidnightHelperTrainAll and _G.MidnightHelperTrainAll:IsShown() and _G.MidnightHelperTrainAll
+	local anchor = ours or _G.ClassTrainerTrainButton or tf.TrainButton
+	if ours then
+		btn:SetPoint("TOPLEFT", ours, "BOTTOMLEFT", 0, -4)
+	elseif anchor then
 		btn:SetPoint("TOPRIGHT", anchor, "BOTTOMRIGHT", 0, -4)
 	else
 		btn:SetPoint("TOPLEFT", tf, "BOTTOMLEFT", 0, -4)

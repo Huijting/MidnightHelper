@@ -1,5 +1,27 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): Train all weg van de Train-knop + tweede klik (`/reload`; geen tag)
+
+Bron: Forever-vragenlijst 30 nov (Druid 20-39): "The location makes it easy to accidentally press it." Rob via
+Sparring: *"kan je die nakijken en evt behandelen"* + vaste ja op het advies. `ForeverTrainAll.lua`: knop
+`TOPLEFT` van het venster `BOTTOMLEFT` (+8, -4) i.p.v. 6 px onder ClassTrainerTrainButton; eerste klik zet `btn.armed`
+(tekst `FTRAIN_ALL_CONFIRM_FMT`, 3 s), tweede klik leert. `ForeverRanks.lua`: onder onze knop nu links uitgelijnd.
+8 talen (de/fr/es/pt in Translations2026, ru in ruRU.lua). Uitzetknop blijft. Niet in het spel gezien.
+📣 Voor de release-tekst: *Train all is no longer right under the Train button and asks for a second click.*
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): Priest-controleronde gebouwd (A 14 FOUT/12 TWIJFEL, B 26 bevestigd + N1-N7) + Lacerate/Mana Tide (`/reload`; geen tag)
+
+Vaste ja + Robs keuzes 1-7 "jouw advies" (Sparring; bij 1: "meet of vijf iconen passen, anders max 3"). GEMETEN in
+de paneelcode: 280 px breed, icoon 28 + 4 → met 5 iconen ~118 px voor het label (te smal in de/fr, AFGELEID uit
+tekenbreedte) → max 3 iconen (de eerste drie bekende uit `solo`). `ForeverHowToPlay.lua`: `ORDER_ALIAS.PRIEST` "big
+heal" → C ("Heal$"), `KEEP_ALWAYS` (Fortitude, Inner Fire; anders blok D), Shadowform in `KEEP_ON`, heal-regel met
+Greater Heal/Heal + Shadowform-variant (`HEAL_SFB_FMT`), `wandKey`, `solo`-regel voor healers (`SOLOB_FMT`), situ Fade
+(`AGGRO_PRI_FMT`), Silence, Inner Focus, Power Infusion, Shadow Word: Death (band 3), Weakened Soul-tooltip,
+`DEFAULT_BAND.PRIEST = 3`, `QUEST_WANT.PRIEST` (12 ras-spells). Disc "Alone:" naar de intro. `ForeverBlock_Priest.lua`
+Shift-X pair (Prayer in een groep). Tekst: VE 10/20%, 12x4-toetsen, from N, Prayer of Fortitude uit een boek.
+Twee zinnen van ronde B herschreven zodat C6 ze niet als spellnaam leest. Vampiric Embrace-/Psychic Scream-regels:
+NIET (keuze 6). Checker IGNORE: Lacerate (talent 25) en Mana Tide (GEMETEN TraitCond 42810 = 15 punten = 25).
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): Rogue-controleronde gebouwd (A 9 FOUT/9 TWIJFEL, B 18 bevestigd + N1-N5) (`/reload`; geen tag)
 
 Vaste ja + Robs keuzes 1-13 "jouw advies" in B's vorm (Sparring). `ForeverHowToPlay.lua` `ORDER_EXTRA.ROGUE`:

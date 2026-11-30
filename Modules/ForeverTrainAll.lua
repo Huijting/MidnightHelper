@@ -170,6 +170,9 @@ local function Refresh()
 	btn.plan = p
 	if run then
 		btn:SetText(ns:L("FTRAIN_ALL_BUSY"))
+	elseif btn.armed and #p.rows > 0 then
+		-- 30 Nov 2026: waiting for the second click (see Start)
+		btn:SetText(ns:L("FTRAIN_ALL_CONFIRM_FMT"):format(#p.rows, Money(p.cost)))
 	elseif #p.rows > 0 then
 		btn:SetText(ns:L("FTRAIN_ALL_FMT"):format(#p.rows, Money(p.cost)))
 	else
@@ -244,6 +247,22 @@ local function Start()
 		print(PREFIX .. ns:L("FTRAIN_ALL_NONE"))
 		return
 	end
+	-- 30 Nov 2026 (Forever survey, a Druid 20-39: "The location makes it easy to accidentally press it"; Rob via
+	-- Sparring: "kan je die nakijken en evt behandelen" + his standing yes on the advice): the first click only arms
+	-- the button ("Click again: N spells, cost") for 3 seconds; the second click trains. No popup.
+	if not btn.armed then
+		local mark = GetTime()
+		btn.armed = mark
+		Refresh()
+		C_Timer.After(3, function()
+			if btn.armed == mark then
+				btn.armed = nil
+				Refresh()
+			end
+		end)
+		return
+	end
+	btn.armed = nil
 	run = { bought = 0, spent = 0, tries = 0 }
 	Refresh()
 	Step()
@@ -291,14 +310,11 @@ local function MakeButton()
 		btn:SetParent(tf)
 	end
 	btn:ClearAllPoints()
-	-- Under the window, below its own Train button; under Talents Forever's button when both are asked for.
-	local other = _G.TalentsForeverBookTrainAll
-	local anchor = (other and other.IsShown and other:IsShown() and other) or _G.ClassTrainerTrainButton or tf.TrainButton
-	if anchor then
-		btn:SetPoint("TOPRIGHT", anchor, "BOTTOMRIGHT", 0, -6)
-	else
-		btn:SetPoint("TOP", tf, "BOTTOM", 0, -4)
-	end
+	-- 30 Nov 2026 (same survey answer): no longer right under the game's Train button (it sat 6 px below it, same right
+	-- edge, so a quick double click on Train hit it). Now under the window, on the LEFT, far from Train. Talents
+	-- Forever's own button (TalentsForeverBookTrainAll) sits under Train; ours no longer stacks under it.
+	btn:SetPoint("TOPLEFT", tf, "BOTTOMLEFT", 8, -4)
+	btn.armed = nil
 end
 
 local ev = CreateFrame("Frame")
