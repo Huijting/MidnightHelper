@@ -93,9 +93,9 @@ A **form** is one of those shapes. In a form, many of your keys do something els
 - **V** = Entangling Roots (8): holds an enemy in place.
 - **X** = Nature's Grasp (10).
 - **Shift-E** = your race spell (Shadowmeld for a Night Elf, War Stomp for a Tauren).
-- **Level 10, Bear Form** (from a quest): **Ctrl-1** turns you into a bear. As a bear: **1** = Maul, **F** = Growl, **Shift-2** = Demoralizing Roar.]] },
+- **Level 10, Bear Form** (from a quest, with Maul and Growl): **Ctrl-1** turns you into a bear. As a bear: **1** = Maul, **F** = Growl. Buy Demoralizing Roar (**Shift-2**) at your trainer.]] },
 		{ "Simple order (caster)", [[
-Moonfire (2) first, then Wrath (1) until the enemy is dead. Low on health? Rejuvenation (F4) or Healing Touch (C).]] },
+Mark of the Wild (Shift-X) and Thorns (Shift-Z, from 6) on before a fight. Moonfire (2) first, then Wrath (1) until the enemy is dead. Low on health? Rejuvenation (F4) or Healing Touch (C).]] },
 		{ "What comes later", [[
 - 12: Regrowth on F2 (quick heal). Revive on F3: brings a dead friend back, outside a fight only.
 - 16: Aquatic Form (from a quest) on R while you swim. 18: Faerie Fire on 5 (works in most forms, but not in Travel or Aquatic Form), Hibernate on Shift-Q.
@@ -103,7 +103,7 @@ Moonfire (2) first, then Wrath (1) until the enemy is dead. Low on health? Rejuv
 - 30: Travel Form on R (for moving around), Tranquility on Q. 40: Dire Bear Form (replaces Bear Form on Ctrl-1), Innervate on F1.
 - 44: Barkskin on Z, in every form.]] },
 		{ "Beginner mistakes", [[
-- Pressing a heal while you are in a form. Your heals only work in your normal shape, not in Bear, Cat, Aquatic or Travel Form. Leave the form first: press the same form key again (Ctrl-1 for the bear, Ctrl-2 for the cat). Or press **C**: in Bear or Cat Form it leaves the form and puts Rejuvenation on you.
+- Pressing a heal while you are in a form. Your heals only work in your normal shape, not in Bear, Cat, Aquatic or Travel Form. Leave the form first: press the same form key again (Ctrl-1 for the bear, Ctrl-2 for the cat). Or press **C**: in Bear or Cat Form it leaves the form and puts Rejuvenation on you (on the 12 x 4 layout, from level 36 in Bear Form **C** is Frenzied Regeneration: you stay a bear).
 - In Moonkin Form (a talent, level 40 at the earliest) your attack spells work, but your heals do not.
 - What does work in a form: potions, Barkskin, Faerie Fire and your race spell.]] },
 	},
@@ -424,15 +424,16 @@ local ROLES = {
 		{ band = 2, title = "Bear: tank", form = "bear", body = [[
 From level 10 (Bear Form, from a quest). A **tank** is the one the enemies hit, so the rest of the group stays safe. For levelling the guides call the cat smoother; the bear is handy from 10 to 20, and for tanking in dungeons. The bear uses **Rage**: you get it when you hit and when you are hit.
 **Simple order:**
+Before the fight, as a caster: Mark of the Wild (**Shift-X**) and Thorns (**Shift-Z**).
 1. Enrage (**Q**, from 12) just before the pull: Rage at once and more for 10 seconds, so your Rage attacks can start right away. Cooldown 1 minute.
-2. Pull with Faerie Fire (**5**, from 18) or Feral Charge (**E**, from 20). **Pull** = hit one enemy from a distance so it comes to you.
+2. Pull with Faerie Fire (**5**, from 18). **Pull** = hit one enemy from a distance so it comes to you.
 3. Demoralizing Roar (**Shift-2**) once.
-4. Primal Bite (**3**, from 40) whenever it is ready.
-5. Lacerate (**2**, from 25) until it has 5 stacks.
+4. Primal Bite (**3**, from 40, a talent) whenever it is ready.
+5. Lacerate (**2**, from 25, a talent) until it has 5 stacks. MH's talent advice follows the cat: if you tank, pick Lacerate and Primal Bite yourself.
 6. Rage left over: Maul (**1**) on one enemy, Swipe (**4**, from 16) on two or more.
 7. Growl (**F**) when an enemy hits someone else.
 **Per 10 levels:**
-- 10: Bear Form (**Ctrl-1**), Maul (**1**), Growl (**F**), Demoralizing Roar (**Shift-2**). Then Enrage (**Q**) at 12, Bash (**V**) at 14, Swipe (**4**) at 16, Faerie Fire (**5**) at 18. Maul gets a stronger rank every 8 levels (18, 26, 34, 42, 50, 58).
+- 10: Bear Form (**Ctrl-1**), Maul (**1**) and Growl (**F**) with the quest; Demoralizing Roar (**Shift-2**) at your trainer. Then Enrage (**Q**) at 12, Bash (**V**) at 14, Swipe (**4**) at 16, Faerie Fire (**5**) at 18. Maul gets a stronger rank every 8 levels (18, 26, 34, 42, 50, 58).
 - 20: Feral Charge (**E**, a talent): you charge the enemy, it cannot move and cannot cast for 4 seconds. Cooldown 15 seconds. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
 - 30: Leader of the Pack (a talent). Before that: Lacerate (**2**, a talent) at 25, Challenging Roar (**Shift-F**) at 28.
 - 40: Dire Bear Form replaces Bear Form on **Ctrl-1**. Primal Bite (**3**, a talent). Before that: Frenzied Regeneration (**X**) at 36: turns Rage into health.
@@ -440,12 +441,13 @@ From level 10 (Bear Form, from a quest). A **tank** is the one the enemies hit, 
 - 60: stronger ranks again; nothing new for this role.
 **Beginner mistakes:**
 - Feral Charge when the enemy is closer than 8 yards. It does not work there.
-- Enrage (**Q**) while you take heavy hits. It gives Rage, but you get 27% less armor.
-- Switching forms back and forth in a fight. Every switch to Bear or Cat Form costs a good half of your base mana, and you start with 0 Rage. Leave the form and your Rage is gone. Out of a fight your mana does come back while you stay in the form. To see your mana in the form: Esc > Options > Combat > Personal Resource Display. Under your character you then see your Rage with your mana below it; Edit Mode moves it.]] },
+- Enrage (**Q**) while you take heavy hits. It gives Rage, but you get 27% less base armor (16% in Dire Bear Form).
+- Switching forms back and forth in a fight. Every switch to Bear or Cat Form costs a good half of your base mana, and you start with 0 Rage (10 with the talent Furor). Leave the form and your Rage is gone. Out of a fight your mana does come back while you stay in the form. To see your mana in the form: Esc > Options > Combat > Personal Resource Display. Under your character you then see your Rage with your mana below it; Edit Mode moves it.]] },
 		{ band = 2, title = "Cat: damage up close", form = "cat", body = [[
 From level 20 (Cat Form, from a quest; Claw, Prowl and Rip come with it, Shred you buy at your trainer). For levelling it is the guides' first choice: they call it the fastest and the smoothest. The cat uses **Energy**, which fills up by itself. Your hits give **combo points** (up to 5); a **finisher** spends them all.
 **Simple order:**
-1. Prowl (**Shift-R**), then open with Shred (**3**) from behind, or Claw (**1**) from the front. **Prowl** = sneak, so the enemy does not see you.
+Before the fight, as a caster: Mark of the Wild (**Shift-X**) and Thorns (**Shift-Z**).
+1. Prowl (**Shift-R**), then open with Shred (**3**) from behind, or Claw (**1**) from the front. From 32: Ravage (block D) from behind instead of Shred. **Prowl** = sneak, so the enemy does not see you.
 2. Rake (**2**, from 24), but not when the enemy is almost dead.
 3. Claw (**1**) for combo points; Shred (**3**) when you stand behind the enemy.
 4. At 4-5 combo points: Rip (**4**) if the enemy will live long, otherwise Ferocious Bite (**X**, from 24).
@@ -463,37 +465,40 @@ From level 20 (Cat Form, from a quest; Claw, Prowl and Rip come with it, Shred y
 		{ band = 1, title = "Balance: damage from a distance", body = [[
 From level 1: Wrath is there from the start, Moonfire comes at 4. Moonkin Form is a talent, 40 at the earliest. The guides say levelling as Balance works, but it is slower than the cat. Some guides take Moonkin Form later (Zygor at 53): 40 is not a rule.
 **Simple order:**
-1. Starfire (**3**, from 20) as the opener on one enemy.
+Before the fight: Mark of the Wild (**Shift-X**) and Thorns (**Shift-Z**).
+1. Wrath (**1**) to pull, or Moonfire (**2**) where many players are.
 2. Moonfire (**2**).
 3. Insect Swarm (**4**, from 25).
-4. Wrath (**1**) as your filler. With Eclipse (from 30): Wrath builds charges, then Starfire (**3**).
-5. Hurricane (**Shift-1**, from 40) on groups.
+4. Wrath (**1**) as your filler.
+5. Hurricane (**Shift-1**, from 40) on 3 or more.
+With Eclipse (3 points, from 32): one Wrath, then two Starfire (**3**, from 20). Before Eclipse, leave Starfire alone.
 Low on mana? Keep using Wrath: it is cheap.
 **Per 10 levels:**
 - 10: Wrath (**1**), Moonfire (**2**), Thorns (**Shift-Z**), Entangling Roots (**V**), Nature's Grasp (**X**).
 - 20: Starfire (**3**). Omen of Clarity is passive: no key.
-- 30: Eclipse (a talent): Wrath makes your next 2 Starfires faster. Before that: Insect Swarm (**4**, a talent) at 25. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
+- 30: Eclipse (a talent, 3 points, all 3 at 32 at the earliest): Wrath makes your next 2 Starfires faster. Before that: Insect Swarm (**4**, a talent) at 25. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
 - 40: Moonkin Form (**Ctrl-3**, a talent): costs mana, gives your group +3% crit (**crit** = a lucky, stronger hit), but no heals in it. Hurricane (**Shift-1**), Innervate (**F1**).
 - 50: stronger ranks of Hurricane and Starfire. Barkskin (**Z**) at 44.
 - 60: stronger ranks again; nothing new for this role.
 **Beginner mistakes:**
 - Healing in Moonkin Form. It cannot be done, and going back into the form costs mana.
 - Looking for an Omen of Clarity key. It is passive: it works by itself.]] },
-		{ band = 3, title = "Restoration: healer", body = [[
+		{ band = 3, title = "Restoration: healer", healer = true, body = [[
 From level 1: Healing Touch is there from the start. The guides do not advise healing for solo levelling (enemies die slowly): level with Wrath and Moonfire, and heal in dungeons. A **HoT** is a heal that heals a little at a time.
 **Simple order (in a group):**
+Before the fight: Mark of the Wild (**Shift-X**; Gift of the Wild in a group) and Thorns (**Shift-Z**) on the tank.
 1. Rejuvenation (**F4**) on the tank.
-2. Regrowth (**F2**) on someone who is low.
+2. Regrowth (**F2**, from 12) on someone who is low.
 3. Swiftmend (**Shift-F1**, from 25): only on someone who has your Rejuvenation or Regrowth.
 4. Wild Growth (**Shift-2**, from 40) when more people take damage.
 5. Healing Touch (**C**) for big damage. Emergency: Nature's Swiftness (**Shift-3**, from 30), then Healing Touch.
 6. Innervate (**F1**, from 40) when your mana is low.
 **Per 10 levels:**
-- 10: Healing Touch (**C**), Rejuvenation (**F4**). Then Regrowth (**F2**) and Revive (**F3**, outside a fight) at 12, Cure Poison (**Shift-C**) at 14.
+- 10: Healing Touch (**C**), Rejuvenation (**F4**). Then Regrowth (**F2**) and Revive (**F3**, outside a fight) at 12, Cure Poison (**Shift-C**, from a quest) at 14.
 - 20: Rebirth (**F3**, in a fight). Then Remove Curse (**Shift-V**) at 24, Abolish Poison (**Shift-C**) at 26.
 - 30: Nature's Swiftness (**Shift-3**, a talent), Tranquility (**Q**). Before that: Swiftmend (**Shift-F1**, a talent) at 25. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
 - 40: Wild Growth (**Shift-2**, a talent), Innervate (**F1**).
-- 50: Gift of the Wild (**Shift-X**), a stronger Wild Growth.
+- 50: Gift of the Wild (**Shift-X** in a group): from a book (Book: Gift of the Wild, a rare dungeon drop or the Auction House), not from the trainer; it needs Wild Berries. A stronger Wild Growth.
 - 60: stronger ranks again; nothing new for this role.
 **Beginner mistakes:**
 - Healing in a form. Heals only work in your normal shape.
@@ -636,7 +641,7 @@ Several enemies (from 20): Frost Nova (**V**), step away, Blizzard (**Shift-1**)
 - Using Cold Snap for nothing. It has a 10-minute cooldown: keep it for when things go wrong.]] },
 	},
 	PRIEST = {
-		{ band = 1, title = "Discipline: healer", body = [[
+		{ band = 1, title = "Discipline: healer", healer = true, body = [[
 From level 1: Lesser Heal is there from the start. Its own spells come later: Soul Warding at 25 and Penance at 30, both at the earliest. In a group it is strongest at healing one person, the tank. Levelling alone works with Smite, Holy Fire and your wand, later Penance; the guides disagree on whether it is faster than Shadow. **Weakened Soul**: after a Power Word: Shield, the same person cannot get a new shield for 15 seconds.
 **Simple order (in a group):**
 1. Power Word: Shield (**Z**) on the tank, just before the pull. **Pull** = the first hit that starts a fight.
@@ -658,7 +663,7 @@ Alone: Shield (**Z**), Holy Fire (**4**, from 20), Smite (**1**), Mind Blast (**
 - Shielding the same player twice in a row. Weakened Soul stops it. It is per player: someone else can get a shield right away.
 - Penance on an enemy to heal your group. It heals or hurts, not both.
 - Prayer of Healing on the wrong player. It heals the group of the player you pick.]] },
-		{ band = 2, title = "Holy: healer", body = [[
+		{ band = 2, title = "Holy: healer", healer = true, body = [[
 From level 1: Lesser Heal is there from the start. Holy is the group healer. Alone it levels slowly: the guides advise questing with Smite and your wand, and healing in dungeons. Its own spells come late: Holy Nova at 20 and Prayer of Mending at 40, both at the earliest.
 **Simple order (in a group):**
 1. Renew (**F4**) on the tank as the pull starts. **Pull** = the first hit that starts a fight.
@@ -888,7 +893,7 @@ After the fight: Healing Wave (**C**). Emergency during a fight: Lesser Healing 
 - Lightning Bolt with fewer than 5 stacks of Maelstrom Weapon. It resets your swing timer. And Maelstrom Weapon only helps Lightning Bolt: not heals, not Chain Lightning.
 - Rockbiter Weapon in a group while you deal the damage, once you have Spirit Weapons. With Rockbiter you make 30% more threat, without it 30% less. Use Flametongue or Windfury.
 - Looking for a taunt. The Shaman has none. Stoneclaw Totem (**F**) makes enemies attack the totem, not you.]] },
-		{ band = 3, title = "Restoration: healer", body = [[
+		{ band = 3, title = "Restoration: healer", healer = true, body = [[
 From level 1: Healing Wave is there from the start, and it is your main heal while levelling. The guides do not advise levelling alone as Restoration (enemies die slowly), but it is good in a group. Between dungeons you quest with Lightning Bolt and Flame Shock. Riptide is a talent, 40 at the earliest. A Shaman can remove Poison and Disease, but no curses and no magic.
 **Simple order (in a group):**
 Before you start: Water Shield (**Shift-Z**, from 20). Totems down: Call of the Elements (**Ctrl-1**, from 20) or Healing Stream Totem (**F4**, from 20).
@@ -987,7 +992,7 @@ From level 1 (Shadow Bolt and Immolate). Big fire and shadow hits, and it costs 
 	},
 	-- Paladin: written 17 Nov 2026 by mh-writer from docs/forever/PALADIN_ROLES_2026-11-17.md (DB2 1.60.1.70938 + guides).
 	PALADIN = {
-		{ band = 1, title = "Holy: healer", body = [[
+		{ band = 1, title = "Holy: healer", healer = true, body = [[
 From level 1: Holy Light is there from the start. A **healer** keeps the group alive. The guides call Holy the slowest tree to level alone: level as Retribution and heal in dungeons, or play Holy with a friend. The tree's own buttons come at 20 (Divine Favor), 25 (Oath of Light), 30 (Holy Shock) and 40 (Light's Vigil).
 **Simple order (in a group):**
 Before the pull: Blessing of Wisdom (**Shift-V**, from 14) on yourself, Blessing of Kings (**Shift-X**, from 20) on the others. Aura: Devotion Aura (**Ctrl-1**), or Concentration Aura (**Ctrl-3**, from 22) when casters get hit a lot.
@@ -1089,7 +1094,7 @@ local PLANS = {
 	DRUID = { title = "Level and tank as a Druid", body = [[
 - **Levelling:** the guides pick Feral: the bear from level 10, the cat from 20. Feral talents work for both, so you level as a cat and tank as a bear with the same talents. You need no shield and no second weapon.
 - **Your weapon counts in a form.** Blizzard: in Bear and Cat Form your normal hits do the damage of the weapon you hold. So keep the best two-handed staff or mace, also for tanking.
-- **Tanking a dungeon** works from your first one: Ragefire Chasm for the Horde (from level 13), the Hall of Thanes for the Alliance (about 13). Bear Form comes from the class quest at 10, with Growl and Maul (one guide says only Maul: check your spells). In Forever, Bear Form makes a lot more threat than in the old game.
+- **Tanking a dungeon** works from your first one: Ragefire Chasm for the Horde (from level 13), the Hall of Thanes for the Alliance (about 13). Bear Form comes from the class quest at 10, with Growl and Maul. In Forever, Bear Form makes a lot more threat than in the old game.
 - **When it gets easy:** Swipe at 16 (more enemies at once), Lacerate at 25 (a talent), and properly at 40 with Dire Bear Form and Primal Bite (a talent).
 - **Healing in a group?** That needs Restoration talents and Intellect gear: **Dual Spec** (from 40) gives you a second set. See "Talents: reset and Dual Spec" below.
 - **Stats for tanking:** the guides disagree. For surviving: armor, then Defense up to 440, then Stamina, then Agility. For threat: weapon damage, then Agility, then Strength. Another guide says weapon damage, Strength, Agility while you level.]] },
@@ -2065,7 +2070,18 @@ local ROLE_FROM_OVERRIDE = { HUNTER = { [2] = 10, [3] = 10 } }
 local NEXT_SWING = { ["Maul"] = true, ["Heroic Strike"] = true, ["Cleave"] = true, ["Raptor Strike"] = true }
 -- Same day: a "Keep on" spell that costs Rage (out of a fight you have 0, so it cannot go on before the pull).
 -- GEMETEN: SpellPower PowerType 1 (tools/class_check.py C1). Rob: "a en be ja".
-local KEEP_NOTE = { ["Battle Shout"] = "FHOWTO_EARLY_KEEP_RAGE" }
+local KEEP_NOTE = { ["Battle Shout"] = "FHOWTO_EARLY_KEEP_RAGE",
+	-- 30 Nov 2026 (Druid check T1): the Druid's buffs work only as a caster, so before Bear/Cat Form
+	["Mark of the Wild"] = "FHOWTO_EARLY_KEEP_CASTER", ["Gift of the Wild"] = "FHOWTO_EARLY_KEEP_CASTER",
+	["Thorns"] = "FHOWTO_EARLY_KEEP_CASTER" }
+--- The note of a Keep on spell for this role (" (…)" or ""): the caster note only for a role in Bear/Cat Form.
+local function KeepNoteText(en, form)
+	local key = KEEP_NOTE[en]
+	if not key or (key == "FHOWTO_EARLY_KEEP_CASTER" and not form) then
+		return ""
+	end
+	return " " .. ns:L(key)
+end
 -- 30 Nov 2026, klus 7 (Rob via Sparring 30-11: "is het niet handiger om dan 2 soorten lijnen te maken met een volgorde bij
 -- 1 vijand en een volgorde bij meerdere vijanden?" → "doe maar klus 7"): a second row "N or more enemies" under the
 -- normal order, only when `need` (the role's AoE spell) is known. min = from how many enemies (source per entry). The
@@ -2075,7 +2091,9 @@ local AOE_ORDER = {
 		-- Bear (Rob: "Enrage → Demoralizing Roar → Swipe → Maul"; Swipe from 2, Rob "Ja" 30 Nov). GEMETEN DB2 71139
 		-- SpellEffect: Swipe 779 EffectChainTargets 3, Demoralizing Roar 99 ImplicitTarget 22/15 (area round you), Faerie
 		-- Fire 770 ImplicitTarget 6 and no chain = one target, so it stays out of this row.
-		{ form = "bear", min = 2, need = { "Swipe" }, order = { "Enrage", "Demoralizing Roar", "Swipe", "Maul" } },
+		-- 30 Nov 2026 (T5, Icy Veins Feral 15 Nov: Swipe fills when Primal Bite is on cooldown): Primal Bite (40) first
+		{ form = "bear", min = 2, need = { "Swipe" },
+			order = { "Enrage", "Demoralizing Roar", "Primal Bite", "Swipe", "Maul" } },
 		-- Cat: no row. Every Cat Form spell hits one target (mh-research 30 Nov, DB2: Swipe needs Bear Form; Icy Veins).
 		-- Balance: Hurricane (40); 3+ while levelling (Icy Veins).
 		{ band = 1, min = 3, need = { "Hurricane" }, order = { "Moonfire", "Insect Swarm", "Hurricane", "Wrath" } },
@@ -2151,8 +2169,15 @@ local ORDER_EXTRA = {
 	PRIEST = { heal = { "Renew", "Lesser Heal" }, wand = "Shoot", situ = { { "Fade", "FHOWTO_EARLY_AGGRO_FMT" } } },
 	PALADIN = { heal = { "Holy Light" }, situ = { { "Hammer of Justice", "FHOWTO_EARLY_INTERRUPT_FMT" },
 		{ "Exorcism", "FHOWTO_EARLY_UNDEAD_FMT" } } },
-	DRUID = { heal = { "Rejuvenation", "Healing Touch" }, situ = { { "Growl", "FHOWTO_EARLY_TAUNT_FMT" },
-		{ "Innervate", "FHOWTO_EARLY_MANA_FMT" }, { "Hurricane", "FHOWTO_EARLY_AOE_FMT" },
+	-- 30 Nov 2026 (Druid check A+B, Rob: "ik volg uiteraard je advies"): Growl only for the Bear (F6: on the old layout F
+	-- is Cower as a cat); Innervate and Hurricane only as a caster (F5: DB2 SpellShapeshift, not in Bear/Cat Form);
+	-- Starfire a Balance line with Eclipse, not its opener (F4, Icy Veins Balance 4 Nov, Warcraft Tavern); Feral Charge a
+	-- bear line for a far enemy, not a second pull step (T11); a Resto Druid alone levels with Wrath and Moonfire (F3).
+	DRUID = { heal = { "Rejuvenation", "Healing Touch" }, situ = { { "Growl", "FHOWTO_EARLY_TAUNT_FMT", form = "bear" },
+		{ "Innervate", "FHOWTO_EARLY_MANA_FMT", caster = true }, { "Hurricane", "FHOWTO_EARLY_AOE_FMT", caster = true },
+		{ "Starfire", "FHOWTO_EARLY_ECLIPSE_FMT", band = 1, names = { 408248, 5176 }, needs = 408248 }, -- Eclipse (talent), Wrath
+		{ "Feral Charge", "FHOWTO_EARLY_FAR_FMT", form = "bear" },
+		{ "Wrath", "FHOWTO_EARLY_SOLO_FMT", healer = true, names = { 8921 } }, -- Moonfire
 		-- 29 Nov 2026 (Rob: "swipe doen we eigenlijk alleen maar met 3 of meer"; GEMETEN Forever 779: "Swipe 3 nearby
 		-- enemies"): out of the Bear's row, its own line, only for the Bear role.
 		-- 30 Nov 2026 (Rob via Sparring: "Ja", replacing "3 of meer"): Swipe from TWO enemies, instead of Maul. Two research
@@ -2612,6 +2637,7 @@ local function EarlyBlock(token, opt)
 			data.keep, data.seq, data.situ = {}, {}, {}
 			data.seq2, data.seq2min, data.tips = nil, nil, nil
 			data.cq, data.cqGo = nil, nil
+			data.form = opt and opt.form -- 30 Nov 2026: the Keep on note in the panel's tooltips (KeepNoteText)
 		end
 		-- 29 Nov 2026: a role that plays in one stance/form (opt.form) reads that form's spell of a key first (the Bear's
 		-- Maul on 1, not the caster picture Wrath); everything else exactly as before.
@@ -2632,6 +2658,19 @@ local function EarlyBlock(token, opt)
 		-- and the up-close emergency (Raptor Strike, with a melee weapon; the Mage's Frost Nova).
 		local extra = ORDER_EXTRA[token] or {}
 		local skip = {}
+		-- 30 Nov 2026 (Druid check, Rob: "ik volg uiteraard je advies"): F3 a healer role keeps its heals in the row and
+		-- gets no "Low on health?" line (healer); F4/F5 a situation line can be for one direction only (s.band, no form)
+		-- or for a caster only (s.caster: not in Bear/Cat Form, where that key does nothing), or for a healer (s.healer).
+		local healer = opt and opt.healer
+		local roleBand = opt and opt.band
+		local function SituActive(s)
+			return (not s.form or s.form == form) and (not s.caster or not form)
+				and (not s.band or (s.band == roleBand and not form)) and (not s.healer or healer)
+		end
+		-- s.needs = a spell id (a talent: Eclipse) the line only makes sense with; the row skip above does not wait for it
+		local function SituShown(s)
+			return SituActive(s) and (not s.needs or KnownAny({ s.needs }))
+		end
 		-- 28 Nov 2026 (Fable check B4): only when a spell that starts it is known; a Hunter under 4 (no Serpent Sting,
 		-- no Arcane Shot) keeps Auto Shot as the step it is.
 		local autoBy = false
@@ -2646,16 +2685,18 @@ local function EarlyBlock(token, opt)
 		if extra.close then
 			skip[extra.close] = true
 		end
-		for _, h in ipairs(extra.heal or {}) do
-			skip[h] = true
+		if not healer then
+			for _, h in ipairs(extra.heal or {}) do
+				skip[h] = true
+			end
 		end
 		if extra.wand then
 			skip[extra.wand] = true
 		end
 		for _, s in ipairs(extra.situ or {}) do
 			-- 30 Nov 2026: a line for one form only takes the spell out of THAT form's row (Faerie Fire: a line for the
-			-- cat, a step of the bear's pull)
-			if not s.form or s.form == form then
+			-- cat, a step of the bear's pull); the same for a line of one direction, a caster or a healer
+			if SituActive(s) then
 				skip[s[1]] = true
 			end
 		end
@@ -2697,7 +2738,7 @@ local function EarlyBlock(token, opt)
 						seen[k.code] = true
 						if KEEP_ON[s.en] then
 							keep[#keep + 1] = k.name .. " (**" .. k.label .. "**)"
-								.. (KEEP_NOTE[s.en] and (" " .. ns:L(KEEP_NOTE[s.en])) or "")
+								.. KeepNoteText(s.en, form)
 							if data then
 								data.keep[#data.keep + 1] = k
 							end
@@ -2912,7 +2953,8 @@ local function EarlyBlock(token, opt)
 			end
 		end
 		-- 29 Nov 2026 (Rob via Sparring: "weglaten"): no caster heal line for a Bear tank (casting it ends Bear Form).
-		if #heals > 0 and form ~= "bear" and not healDone then
+		-- 30 Nov 2026 (F3): nor for a healer: its heals are its order.
+		if #heals > 0 and form ~= "bear" and not healDone and not healer then
 			local list = table.concat(heals, ns:L("FHOWTO_EARLY_OR"))
 			local text = ns:L("FHOWTO_EARLY_HEAL_FMT"):format(list)
 			-- 29 Nov 2026 (Rob: "keuze b"): a Cat keeps the heal line, with "leave Cat Form first" (casting it ends the form).
@@ -2930,10 +2972,18 @@ local function EarlyBlock(token, opt)
 		for _, s in ipairs(extra.situ or {}) do
 			-- the key's picture spell (or your role's form's spell), or (29 Nov 2026) the same key's other-stance spell when
 			-- your role's text names it. s.form = only for a role in that form (the Bear's Swipe).
-			local k = (not s.form or s.form == form) and not aoeSkip[s[1]]
+			local k = SituShown(s) and not aoeSkip[s[1]]
 				and (K(s[1]) or (named[s[1]] and now.alt and now.alt[s[1]]))
 			if k then
-				Situ(ns:L(s[2]):format(k.name, "**" .. k.label .. "**"), { k })
+				-- 30 Nov 2026: s.names = spell ids whose CLIENT name goes first in the sentence (Eclipse, Wrath, Moonfire),
+				-- so no language pack hard-codes a spell name (the client-name rule)
+				local args = {}
+				for _, id in ipairs(s.names or {}) do
+					args[#args + 1] = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(id)) or EnglishOf(id) or "?"
+				end
+				args[#args + 1] = k.name
+				args[#args + 1] = "**" .. k.label .. "**"
+				Situ(ns:L(s[2]):format((unpack or table.unpack)(args)), { k })
 			end
 		end
 		-- 30 Nov 2026 (Rob, Druid 20 without the Cat quest): the class quest that gives a form of your direction you
@@ -3470,6 +3520,18 @@ end
 local function RoleOrderSecs(token, lvl)
 	local band = ns.GetForeverDirection and ns.GetForeverDirection()
 	local list = ROLES[token]
+	-- 30 Nov 2026 (Druid check T10, Rob: "ik volg uiteraard je advies"): no direction chosen, but you ARE in Bear or Cat
+	-- Form: the role of that form (before: always the caster order, also as a bear).
+	if list and not band then
+		local okF, of = pcall(GetBonusBarOffset or function() return 0 end)
+		local inForm = okF and type(of) == "number" and not (issecretvalue and issecretvalue(of))
+			and ((of == 3 and "bear") or ((of == 1 or of == 2) and "cat")) or nil
+		for i, r in ipairs(inForm and list or {}) do
+			if r.form == inForm and RoleFrom(token, i) <= lvl then
+				band = r.band
+			end
+		end
+	end
 	if not (band and list) then
 		return nil
 	end
@@ -3504,7 +3566,8 @@ local function RoleOrderSecs(token, lvl)
 		return nil
 	end
 	-- 29 Nov 2026: and the shape/stance that role plays in (ROLES[].form), for the order panel's lookups.
-	return { { "Simple order", text } }, pick.form
+	-- 30 Nov 2026 (F3): and whether that role is a healer (its heals are its order, not a "Low on health?" line)
+	return { { "Simple order", text } }, pick.form, pick.healer, band
 end
 
 --- 30 Nov 2026: the form your role plays in now ("bear" / "cat" / nil), for the Druid's heal key (ForeverBlock.lua BodyRaw).
@@ -3539,12 +3602,13 @@ local function OrderPanelLines(token, early, data)
 		local _, b = EarlyBlock(token, { compact = true, data = data })
 		body = b
 	else
-		local secs, form = RoleOrderSecs(token, lvl)
+		local secs, form, healer, roleBand = RoleOrderSecs(token, lvl)
 		secs = secs or ClassOrderSecs(token)
 		if not secs then
 			return nil, "no Simple order for this class"
 		end
-		local _, b = EarlyBlock(token, { compact = true, secs = secs, data = data, form = form })
+		local _, b = EarlyBlock(token, { compact = true, secs = secs, data = data, form = form, healer = healer,
+			band = roleBand })
 		body = b
 	end
 	if type(body) ~= "string" or body == "" then
@@ -3807,7 +3871,7 @@ local function LayoutIcons(f, data)
 			local b = icon()
 			b:SetPoint("TOPLEFT", x, y)
 			SetIcon(b, k, Clean(ns:L("FHOWTO_EARLY_KEEP_FMT"):format(keyFmt:format(k.name, k.label)
-			.. (KEEP_NOTE[k.en] and (" " .. ns:L(KEEP_NOTE[k.en])) or ""))), locked)
+			.. KeepNoteText(k.en, data.form))), locked)
 			x = x + OP_ICON + 6
 		end
 		y = y - (OP_ICON + 7)

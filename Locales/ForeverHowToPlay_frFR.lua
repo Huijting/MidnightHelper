@@ -82,7 +82,7 @@ ns.FOREVER_HOWTOPLAY_L.frFR = {
 		DRUID = { title = "Monter de niveau et tanker en Druide", body = [[
 - **Monter de niveau :** les guides choisissent Combat farouche : l'ours dès le niveau 10, le félin dès 20. Les talents Combat farouche servent aux deux, donc tu montes en félin et tu tankes en ours avec les mêmes talents. Il ne te faut ni bouclier ni deuxième arme.
 - **Ton arme compte en forme.** Blizzard : en Forme d’ours et en Forme de félin, tes coups normaux font les dégâts de l'arme que tu tiens. Garde donc le meilleur bâton ou la meilleure masse à deux mains, aussi pour tanker.
-- **Tanker un donjon** marche dès ton premier : Gouffre de Ragefeu pour la Horde (dès le niveau 13), la salle des Thanes pour l'Alliance (vers 13). Forme d’ours vient de la quête de classe du 10, avec Grondement et Mutiler (un guide dit seulement Mutiler : vérifie tes sorts). Dans Forever, Forme d’ours crée beaucoup plus de menace que dans l'ancien jeu.
+- **Tanker un donjon** marche dès ton premier : Gouffre de Ragefeu pour la Horde (dès le niveau 13), la salle des Thanes pour l'Alliance (vers 13). Forme d’ours vient de la quête de classe du 10, avec Grondement et Mutiler. Dans Forever, Forme d’ours crée beaucoup plus de menace que dans l'ancien jeu.
 - **Quand ça devient facile :** Balayage au 16 (plus d'ennemis à la fois), Lacérer au 25 (un talent), et vraiment au 40 avec Forme d’ours redoutable et Morsure primordiale (un talent).
 - **Soigner en groupe ?** Il te faut des talents Restauration et de l'équipement avec de l'Intelligence : la **seconde spécialisation des talents** (dès 40) te donne un deuxième jeu. Voir « Talents : réinitialiser et seconde spécialisation » plus bas.
 - **Caractéristiques pour tanker :** les guides ne sont pas d'accord. Pour survivre : Armure, puis Défense jusqu'à 440, puis Endurance, puis Agilité. Pour la menace : dégâts de l'arme, puis Agilité, puis Force. Un autre guide dit dégâts de l'arme, Force, Agilité pendant que tu montes.]] },
@@ -101,9 +101,9 @@ Une **forme** est l'une de ces apparences. Dans une forme, beaucoup de tes touch
 - **V** = Sarments (8) : immobilise un ennemi sur place.
 - **X** = Emprise de la nature (10).
 - **Shift-E** = ton sort racial (Camouflage dans l'ombre pour un Elfe de la nuit, Choc martial pour un Tauren).
-- **Niveau 10, Forme d’ours** (via une quête) : **Ctrl-1** te transforme en ours. En ours : **1** = Mutiler, **F** = Grondement, **Shift-2** = Rugissement démoralisant.]] },
+- **Niveau 10, Forme d’ours** (via une quête, avec Mutiler et Grondement) : **Ctrl-1** te transforme en ours. En ours : **1** = Mutiler, **F** = Grondement. Rugissement démoralisant (**Shift-2**), tu l'achètes chez ton maître de classe.]] },
 		{ "Ordre simple (forme normale)", [[
-D'abord Eclat lunaire (2), puis Colère (1) jusqu'à ce que l'ennemi soit mort. Peu de vie ? Récupération (F4) ou Toucher guérisseur (C).]] },
+Marque du fauve (Shift-X) et Epines (Shift-Z, dès 6) avant un combat. D'abord Eclat lunaire (2), puis Colère (1) jusqu'à ce que l'ennemi soit mort. Peu de vie ? Récupération (F4) ou Toucher guérisseur (C).]] },
 		{ "Ce qui vient plus tard", [[
 - 12 : Rétablissement sur F2 (soin rapide). Ressusciter sur F3 : ramène un ami mort, seulement hors combat.
 - 16 : Forme aquatique (via une quête) sur R quand tu nages. 18 : Lucioles sur 5 (marche dans la plupart des formes, mais pas en Forme de voyage ni en Forme aquatique), Hibernation sur Shift-Q.
@@ -111,7 +111,7 @@ D'abord Eclat lunaire (2), puis Colère (1) jusqu'à ce que l'ennemi soit mort. 
 - 30 : Forme de voyage sur R (pour te déplacer), Tranquillité sur Q. 40 : Forme d’ours redoutable (remplace Forme d’ours sur Ctrl-1), Innervation sur F1.
 - 44 : Ecorce sur Z, dans toutes les formes.]] },
 		{ "Erreurs de débutant", [[
-- Appuyer sur un soin alors que tu es dans une forme. Tes soins ne marchent que sous ta forme normale, pas en Forme d’ours, Forme de félin, Forme aquatique ou Forme de voyage. Quitte d'abord la forme : appuie encore une fois sur la même touche de forme (Ctrl-1 pour l'ours, Ctrl-2 pour le félin). Ou appuie sur **C** : en Forme d’ours ou Forme de félin, tu quittes la forme et tu te mets Récupération.
+- Appuyer sur un soin alors que tu es dans une forme. Tes soins ne marchent que sous ta forme normale, pas en Forme d’ours, Forme de félin, Forme aquatique ou Forme de voyage. Quitte d'abord la forme : appuie encore une fois sur la même touche de forme (Ctrl-1 pour l'ours, Ctrl-2 pour le félin). Ou appuie sur **C** : en Forme d’ours ou Forme de félin, tu quittes la forme et tu te mets Récupération (sur la disposition 12 x 4, dès le niveau 36 en Forme d’ours, **C** est Régénération frénétique : tu restes en ours).
 - En Forme de sélénien (un talent, au plus tôt au niveau 40), tes sorts d'attaque marchent, mais pas tes soins.
 - Ce qui marche dans une forme : les potions, Ecorce, Lucioles et ton sort racial.]] },
 	},
@@ -423,15 +423,16 @@ Sors ton démon (bloc D ; tous sauf le Diablotin demandent un Fragment d'âme), 
 			{ band = 2, title = "Ours : tank", body = [[
 Dès le niveau 10 (Forme d’ours, via une quête). Le **tank**, c'est celui que les ennemis frappent, pour que le reste du groupe reste à l'abri. Pour monter de niveau, les guides trouvent le félin plus agréable ; l'ours est pratique de 10 à 20, et pour tanker en donjon. L'ours utilise la **Rage** : tu en gagnes quand tu frappes et quand on te frappe.
 **Ordre simple :**
+Avant le combat, sous ta forme normale : Marque du fauve (**Shift-X**) et Epines (**Shift-Z**).
 1. Enrager (**Q**, dès 12) juste avant d'attirer : de la Rage tout de suite, et plus pendant 10 secondes, pour que tes attaques à Rage puissent commencer aussitôt. Cooldown 1 minute.
-2. Attire avec Lucioles (**5**, dès 18) ou Charge farouche (**E**, dès 20). **Attirer** = frapper un ennemi de loin, pour qu'il vienne vers toi.
+2. Attire avec Lucioles (**5**, dès 18). **Attirer** = frapper un ennemi de loin, pour qu'il vienne vers toi.
 3. Rugissement démoralisant (**Shift-2**) une fois.
-4. Morsure primordiale (**3**, dès 40) dès qu'elle est prête.
-5. Lacérer (**2**, dès 25) jusqu'à 5 cumuls.
+4. Morsure primordiale (**3**, dès 40, un talent) dès qu'elle est prête.
+5. Lacérer (**2**, dès 25, un talent) jusqu'à 5 cumuls. Les conseils de talents de MH suivent le félin : si tu tankes, choisis toi-même Lacérer et Morsure primordiale.
 6. Rage en trop : Mutiler (**1**) sur un seul ennemi, Balayage (**4**, dès 16) sur deux ennemis ou plus.
 7. Grondement (**F**) quand un ennemi frappe quelqu'un d'autre.
 **Tous les 10 niveaux :**
-- 10 : Forme d’ours (**Ctrl-1**), Mutiler (**1**), Grondement (**F**), Rugissement démoralisant (**Shift-2**). Puis Enrager (**Q**) au niveau 12, Sonner (**V**) au 14, Balayage (**4**) au 16, Lucioles (**5**) au 18. Mutiler gagne un rang plus puissant tous les 8 niveaux (18, 26, 34, 42, 50, 58).
+- 10 : Forme d’ours (**Ctrl-1**), Mutiler (**1**) et Grondement (**F**) avec la quête ; Rugissement démoralisant (**Shift-2**) chez ton maître de classe. Puis Enrager (**Q**) au niveau 12, Sonner (**V**) au 14, Balayage (**4**) au 16, Lucioles (**5**) au 18. Mutiler gagne un rang plus puissant tous les 8 niveaux (18, 26, 34, 42, 50, 58).
 - 20 : Charge farouche (**E**, un talent) : tu charges l'ennemi, il ne peut ni bouger ni lancer de sort pendant 4 secondes. Cooldown 15 secondes. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.
 - 30 : Chef de la meute (un talent). Avant ça : Lacérer (**2**, un talent) au 25, Rugissement provocateur (**Shift-F**) au 28.
 - 40 : Forme d’ours redoutable remplace Forme d’ours sur **Ctrl-1**. Morsure primordiale (**3**, un talent). Avant ça : Régénération frénétique (**X**) au 36 : transforme la Rage en vie.
@@ -439,12 +440,13 @@ Dès le niveau 10 (Forme d’ours, via une quête). Le **tank**, c'est celui que
 - 60 : encore des rangs plus forts ; rien de nouveau pour ce rôle.
 **Erreurs de débutant :**
 - Charge farouche quand l'ennemi est à moins de 8 mètres. Elle ne marche pas à cette distance.
-- Enrager (**Q**) pendant que tu prends de gros coups. Ça donne de la Rage, mais tu as 27 % d'armure en moins.
-- Changer de forme sans arrêt pendant un combat. Chaque passage en Forme d’ours ou en Forme de félin coûte un peu plus de la moitié de ton mana de base, et tu commences avec 0 Rage. Quitte la forme et ta Rage disparaît. Hors combat, ton mana revient bien pendant que tu restes dans la forme. Pour voir ton mana dans la forme : Échap > Options > Combat > Affichage de la ressource personnelle. Sous ton personnage, tu vois alors ta Rage et, en dessous, ton mana ; le Mode Édition permet de le déplacer.]] },
+- Enrager (**Q**) pendant que tu prends de gros coups. Ça donne de la Rage, mais tu as 27 % d'armure de base en moins (16 % en Forme d’ours redoutable).
+- Changer de forme sans arrêt pendant un combat. Chaque passage en Forme d’ours ou en Forme de félin coûte un peu plus de la moitié de ton mana de base, et tu commences avec 0 Rage (10 avec le talent Fureur). Quitte la forme et ta Rage disparaît. Hors combat, ton mana revient bien pendant que tu restes dans la forme. Pour voir ton mana dans la forme : Échap > Options > Combat > Affichage de la ressource personnelle. Sous ton personnage, tu vois alors ta Rage et, en dessous, ton mana ; le Mode Édition permet de le déplacer.]] },
 			{ band = 2, title = "Félin : dégâts au corps à corps", body = [[
 Dès le niveau 20 (Forme de félin, via une quête ; Griffe, Rôder et Déchirure viennent avec, et tu achètes Lambeau chez ton maître de classe). Pour monter de niveau, c'est le premier choix des guides : ils le disent le plus rapide et le plus agréable. Le félin utilise l'**Énergie**, qui se remplit toute seule. Tes coups te donnent des **points de combo** (jusqu'à 5) ; un **coup de grâce** les utilise tous.
 **Ordre simple :**
-1. Rôder (**Shift-R**), puis ouvre avec Lambeau (**3**) par derrière, ou avec Griffe (**1**) de face. **Rôder** = avancer en douce, pour que l'ennemi ne te voie pas.
+Avant le combat, sous ta forme normale : Marque du fauve (**Shift-X**) et Epines (**Shift-Z**).
+1. Rôder (**Shift-R**), puis ouvre avec Lambeau (**3**) par derrière, ou avec Griffe (**1**) de face. Dès 32 : Ravage (bloc D) par derrière au lieu de Lambeau. **Rôder** = avancer en douce, pour que l'ennemi ne te voie pas.
 2. Griffure (**2**, dès 24), mais pas quand l'ennemi est presque mort.
 3. Griffe (**1**) pour les points de combo ; Lambeau (**3**) quand tu es derrière l'ennemi.
 4. À 4-5 points de combo : Déchirure (**4**) si l'ennemi va vivre longtemps, sinon Morsure féroce (**X**, dès 24).
@@ -462,16 +464,18 @@ Dès le niveau 20 (Forme de félin, via une quête ; Griffe, Rôder et Déchirur
 			{ band = 1, title = "Equilibre : dégâts à distance", body = [[
 Dès le niveau 1 : Colère est là dès le début, Eclat lunaire arrive au niveau 4. Forme de sélénien est un talent, au plus tôt au niveau 40. Les guides disent que monter de niveau en Equilibre marche, mais plus lentement qu'en félin. Certains guides prennent Forme de sélénien plus tard (Zygor au 53) : 40 n'est pas une règle.
 **Ordre simple :**
-1. Feu stellaire (**3**, dès 20) pour ouvrir sur un ennemi.
+Avant le combat : Marque du fauve (**Shift-X**) et Epines (**Shift-Z**).
+1. Colère (**1**) pour attirer, ou Eclat lunaire (**2**) là où il y a beaucoup de joueurs.
 2. Eclat lunaire (**2**).
 3. Essaim d'insectes (**4**, dès 25).
-4. Colère (**1**) pour remplir. Avec Éclipse (dès 30) : Colère accumule des charges, puis Feu stellaire (**3**).
-5. Ouragan (**Shift-1**, dès 40) sur les groupes.
+4. Colère (**1**) pour remplir.
+5. Ouragan (**Shift-1**, dès 40) sur 3 ennemis ou plus.
+Avec Éclipse (3 points, dès 32) : une Colère, puis deux Feu stellaire (**3**, dès 20). Avant Éclipse, laisse Feu stellaire de côté.
 Peu de mana ? Continue avec Colère : ce sort coûte peu.
 **Tous les 10 niveaux :**
 - 10 : Colère (**1**), Eclat lunaire (**2**), Epines (**Shift-Z**), Sarments (**V**), Emprise de la nature (**X**).
 - 20 : Feu stellaire (**3**). Augure de clarté est passif : pas de touche.
-- 30 : Éclipse (un talent) : Colère rend tes 2 prochains sorts Feu stellaire plus rapides. Avant ça : Essaim d'insectes (**4**, un talent) au 25. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.
+- 30 : Éclipse (un talent, 3 points, les 3 au plus tôt au 32) : Colère rend tes 2 prochains sorts Feu stellaire plus rapides. Avant ça : Essaim d'insectes (**4**, un talent) au 25. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.
 - 40 : Forme de sélénien (**Ctrl-3**, un talent) : coûte du mana, donne +3 % de critique à ton groupe (**critique** = un coup chanceux, plus fort), mais pas de soins dans cette forme. Ouragan (**Shift-1**), Innervation (**F1**).
 - 50 : rangs plus forts d'Ouragan et de Feu stellaire. Ecorce (**Z**) au 44.
 - 60 : encore des rangs plus forts ; rien de nouveau pour ce rôle.
@@ -481,18 +485,19 @@ Peu de mana ? Continue avec Colère : ce sort coûte peu.
 			{ band = 3, title = "Restauration : soigneur", body = [[
 Dès le niveau 1 : Toucher guérisseur est là dès le début. Les guides déconseillent de soigner pour monter de niveau en solo (les ennemis meurent lentement) : monte de niveau avec Colère et Eclat lunaire, et soigne en donjon. Un **HoT** est un soin qui soigne petit à petit.
 **Ordre simple (en groupe) :**
+Avant le combat : Marque du fauve (**Shift-X** ; Don du fauve en groupe) et Epines (**Shift-Z**) sur le tank.
 1. Récupération (**F4**) sur le tank.
-2. Rétablissement (**F2**) sur quelqu'un qui a peu de vie.
+2. Rétablissement (**F2**, dès 12) sur quelqu'un qui a peu de vie.
 3. Prompte guérison (**Shift-F1**, dès 25) : seulement sur quelqu'un qui a ta Récupération ou ton Rétablissement.
 4. Croissance sauvage (**Shift-2**, dès 40) quand plusieurs personnes prennent des dégâts.
 5. Toucher guérisseur (**C**) pour les gros dégâts. Urgence : Rapidité de la nature (**Shift-3**, dès 30), puis Toucher guérisseur.
 6. Innervation (**F1**, dès 40) quand ton mana est bas.
 **Tous les 10 niveaux :**
-- 10 : Toucher guérisseur (**C**), Récupération (**F4**). Puis Rétablissement (**F2**) et Ressusciter (**F3**, hors combat) au 12, Guérison du poison (**Shift-C**) au 14.
+- 10 : Toucher guérisseur (**C**), Récupération (**F4**). Puis Rétablissement (**F2**) et Ressusciter (**F3**, hors combat) au 12, Guérison du poison (**Shift-C**, via une quête) au 14.
 - 20 : Renaissance (**F3**, en combat). Puis Délivrance de la malédiction (**Shift-V**) au 24, Abolir le poison (**Shift-C**) au 26.
 - 30 : Rapidité de la nature (**Shift-3**, un talent), Tranquillité (**Q**). Avant ça : Prompte guérison (**Shift-F1**, un talent) au 25. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.
 - 40 : Croissance sauvage (**Shift-2**, un talent), Innervation (**F1**).
-- 50 : Don du fauve (**Shift-X**), une Croissance sauvage plus forte.
+- 50 : Don du fauve (**Shift-X** en groupe) : via un livre (Livre : Don du fauve, un butin rare de donjon, ou à l'Hôtel des ventes), pas chez le maître de classe ; il lui faut des Baies sauvages. Une Croissance sauvage plus forte.
 - 60 : encore des rangs plus forts ; rien de nouveau pour ce rôle.
 **Erreurs de débutant :**
 - Soigner dans une forme. Les soins ne marchent que sous ta forme normale.

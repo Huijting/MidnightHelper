@@ -68,7 +68,9 @@ ns.FOREVER_BLOCK_CLASSES.DRUID = {
 		["F2"] = { base = "Regrowth" },
 		["F4"] = { base = "Rejuvenation" },
 		["SHIFT-Z"] = { base = "Thorns" },
-		["SHIFT-X"] = { base = { "Gift of the Wild", "Mark of the Wild" } },
+		-- 30 Nov 2026 (Druid check T8, Rob: "ik volg uiteraard je advies"): Gift of the Wild (a book, Wild Berries) only
+		-- in a group; alone Mark of the Wild. Before, Shift-X cast Gift of the Wild always once you had read the book.
+		["SHIFT-X"] = { pair = { cond = "[group]", first = "Gift of the Wild", second = "Mark of the Wild" } },
 		-- 26 Nov 2026 (Fable check): + Walk on Air, so a Skyborne Druid gets a race spell here too.
 		["SHIFT-E"] = { all = { "Shadowmeld", "War Stomp", "Walk on Air" } },
 		["CTRL-1"] = { open = true, base = { "Dire Bear Form", "Bear Form" } },
@@ -108,7 +110,8 @@ ns.FOREVER_BLOCK_CLASSES.DRUID = {
 		["SHIFT-R"] = { cat = "Prowl", base = "Soothe Animal", why = "get past enemies: Prowl as cat, Soothe Animal on a beast" },
 		["SHIFT-F"] = { all = "Faerie Fire", why = "pull and weaken, next to Growl; works in almost every form" },
 		["SHIFT-Z"] = { base = "Thorns", why = "buff that hurts what hits you: second small defensive" },
-		["SHIFT-X"] = { base = { "Gift of the Wild", "Mark of the Wild" }, why = "armor and stats buff, before a fight" },
+		["SHIFT-X"] = { pair = { cond = "[group]", first = "Gift of the Wild", second = "Mark of the Wild" },
+			why = "armor and stats buff, before a fight: Gift of the Wild in a group, Mark of the Wild alone" },
 		["SHIFT-C"] = { base = "Regrowth", why = "quick heal, next to Healing Touch on C" },
 		["SHIFT-V"] = { base = "Hibernate", why = "second crowd control: puts a beast or dragonkin to sleep" },
 		["CTRL-1"] = { open = true, base = { "Dire Bear Form", "Bear Form" }, why = "Bear Form: the same key in and out" },

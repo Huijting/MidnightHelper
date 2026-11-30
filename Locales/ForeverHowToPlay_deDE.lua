@@ -81,7 +81,7 @@ ns.FOREVER_HOWTOPLAY_L.deDE = {
 		DRUID = { title = "Als Druide leveln und tanken", body = [[
 - **Leveln:** Die Guides nehmen Wilder Kampf: den Bären ab Stufe 10, die Katze ab 20. Talente in Wilder Kampf wirken für beide, also levelst du als Katze und tankst als Bär mit denselben Talenten. Du brauchst keinen Schild und keine zweite Waffe.
 - **Deine Waffe zählt in einer Gestalt.** Blizzard: In Bärengestalt und Katzengestalt machen deine normalen Treffer den Schaden der Waffe, die du hältst. Behalte also den besten zweihändigen Stab oder Streitkolben, auch zum Tanken.
-- **Einen Dungeon tanken** geht ab deinem ersten: Ragefireabgrund für die Horde (ab Stufe 13), die Halle der Thanen für die Allianz (etwa 13). Bärengestalt kommt aus der Klassenquest mit 10, mit Knurren und Zermalmen (ein Guide sagt nur Zermalmen: Prüf deine Zauber). In Forever macht Bärengestalt viel mehr Bedrohung als im alten Spiel.
+- **Einen Dungeon tanken** geht ab deinem ersten: Ragefireabgrund für die Horde (ab Stufe 13), die Halle der Thanen für die Allianz (etwa 13). Bärengestalt kommt aus der Klassenquest mit 10, mit Knurren und Zermalmen. In Forever macht Bärengestalt viel mehr Bedrohung als im alten Spiel.
 - **Wann es leicht wird:** Prankenhieb mit 16 (mehr Gegner auf einmal), Aufschlitzen mit 25 (ein Talent), und richtig mit 40 durch Terrorbärengestalt und Urtümlicher Biss (ein Talent).
 - **Heilen in einer Gruppe?** Dafür brauchst du Wiederherstellungs-Talente und Ausrüstung mit Intelligenz: Die **Zweite Talentspezialisierung** (ab 40) gibt dir einen zweiten Satz. Siehe „Talente: zurücksetzen und zweite Spezialisierung“ unten.
 - **Werte zum Tanken:** Die Guides sind sich uneinig. Zum Überleben: Rüstung, dann Verteidigung bis 440, dann Ausdauer, dann Beweglichkeit. Für Bedrohung: Waffenschaden, dann Beweglichkeit, dann Stärke. Ein anderer Guide sagt beim Leveln: Waffenschaden, Stärke, Beweglichkeit.]] },
@@ -100,9 +100,9 @@ Eine **Gestalt** ist eine dieser Formen. In einer Gestalt machen viele deiner Ta
 - **V** = Wucherwurzeln (8): hält einen Gegner an seinem Platz fest.
 - **X** = Griff der Natur (10).
 - **Shift-E** = der Zauber deines Volkes (Nachtelf: Schattenmimik, Tauren: Kriegsdonner).
-- **Stufe 10, Bärengestalt** (aus einer Quest): **Ctrl-1** verwandelt dich in einen Bären. Als Bär: **1** = Zermalmen, **F** = Knurren, **Shift-2** = Demoralisierendes Gebrüll.]] },
+- **Stufe 10, Bärengestalt** (aus einer Quest, mit Zermalmen und Knurren): **Ctrl-1** verwandelt dich in einen Bären. Als Bär: **1** = Zermalmen, **F** = Knurren. Demoralisierendes Gebrüll (**Shift-2**) kaufst du bei deinem Lehrer.]] },
 		{ "Einfache Reihenfolge (Zauberwirker)", [[
-Mondfeuer (2) zuerst, dann Zorn (1), bis der Gegner tot ist. Wenig Gesundheit? Verjüngung (F4) oder Heilende Berührung (C).]] },
+Mal der Wildnis (Shift-X) und Dornen (Shift-Z, ab 6) vor einem Kampf anlegen. Mondfeuer (2) zuerst, dann Zorn (1), bis der Gegner tot ist. Wenig Gesundheit? Verjüngung (F4) oder Heilende Berührung (C).]] },
 		{ "Was später kommt", [[
 - 12: Nachwachsen auf F2 (schnelle Heilung). Wiederbelebung (ab Rang 2: Wiederbeleben) auf F3: holt einen toten Freund zurück, nur außerhalb eines Kampfes.
 - 16: Wassergestalt (aus einer Quest) auf R, während du schwimmst. 18: Feenfeuer auf 5 (wirkt in den meisten Gestalten, aber nicht in Reisegestalt oder Wassergestalt), Winterschlaf auf Shift-Q.
@@ -110,7 +110,7 @@ Mondfeuer (2) zuerst, dann Zorn (1), bis der Gegner tot ist. Wenig Gesundheit? V
 - 30: Reisegestalt auf R (zum Reisen), Gelassenheit auf Q. 40: Terrorbärengestalt (ersetzt Bärengestalt auf Ctrl-1), Anregen auf F1.
 - 44: Baumrinde auf Z, in jeder Gestalt.]] },
 		{ "Anfängerfehler", [[
-- Eine Heilung drücken, während du in einer Gestalt bist. Deine Heilungen wirken nur in deiner normalen Gestalt, nicht in Bärengestalt, Katzengestalt, Wassergestalt oder Reisegestalt. Verlass zuerst die Gestalt: Drück dieselbe Gestalt-Taste noch einmal (Ctrl-1 für den Bären, Ctrl-2 für die Katze). Oder drück **C**: In Bärengestalt oder Katzengestalt verlässt du damit die Gestalt und bekommst Verjüngung.
+- Eine Heilung drücken, während du in einer Gestalt bist. Deine Heilungen wirken nur in deiner normalen Gestalt, nicht in Bärengestalt, Katzengestalt, Wassergestalt oder Reisegestalt. Verlass zuerst die Gestalt: Drück dieselbe Gestalt-Taste noch einmal (Ctrl-1 für den Bären, Ctrl-2 für die Katze). Oder drück **C**: In Bärengestalt oder Katzengestalt verlässt du damit die Gestalt und bekommst Verjüngung (im 12 x 4-Layout ist **C** ab Stufe 36 in Bärengestalt Rasende Regeneration: Du bleibst ein Bär).
 - In Moonkingestalt (ein Talent, frühestens Stufe 40) wirken deine Angriffszauber, deine Heilungen aber nicht.
 - Was in einer Gestalt funktioniert: Tränke, Baumrinde, Feenfeuer und der Zauber deines Volkes.]] },
 	},
@@ -422,15 +422,16 @@ Dämon heraus (Block D; alle außer dem Wichtel brauchen einen Seelensplitter), 
 			{ band = 2, title = "Bär: Tank", body = [[
 Ab Stufe 10 (Bärengestalt, aus einer Quest). Ein **Tank** ist der, den die Gegner schlagen, damit der Rest der Gruppe sicher bleibt. Zum Leveln nennen die Guides die Katze angenehmer; der Bär ist praktisch von 10 bis 20 und zum Tanken in Dungeons. Der Bär nutzt **Wut**: Du bekommst sie, wenn du triffst und wenn du getroffen wirst.
 **Einfache Reihenfolge:**
+Vor dem Kampf, als Zauberwirker: Mal der Wildnis (**Shift-X**) und Dornen (**Shift-Z**).
 1. Wutanfall (**Q**, ab 12) kurz vor dem Pullen: sofort Wut und 10 Sekunden lang mehr davon, damit deine Wut-Angriffe gleich starten können. Abklingzeit 1 Minute.
-2. Pullen mit Feenfeuer (**5**, ab 18) oder Wilde Attacke (**E**, ab 20). **Pullen** = einen Gegner aus der Ferne treffen, damit er zu dir kommt.
+2. Pullen mit Feenfeuer (**5**, ab 18). **Pullen** = einen Gegner aus der Ferne treffen, damit er zu dir kommt.
 3. Demoralisierendes Gebrüll (**Shift-2**) einmal.
-4. Urtümlicher Biss (**3**, ab 40), sobald er bereit ist.
-5. Aufschlitzen (**2**, ab 25), bis es 5-mal gestapelt ist.
+4. Urtümlicher Biss (**3**, ab 40, ein Talent), sobald er bereit ist.
+5. Aufschlitzen (**2**, ab 25, ein Talent), bis es 5-mal gestapelt ist. MHs Talentrat folgt der Katze: Wenn du tankst, wähl Aufschlitzen und Urtümlicher Biss selbst.
 6. Wut übrig: Zermalmen (**1**) auf einen Gegner, Prankenhieb (**4**, ab 16) auf zwei oder mehr.
 7. Knurren (**F**), wenn ein Gegner jemand anderen schlägt.
 **Alle 10 Stufen:**
-- 10: Bärengestalt (**Ctrl-1**), Zermalmen (**1**), Knurren (**F**), Demoralisierendes Gebrüll (**Shift-2**). Danach Wutanfall (**Q**) mit 12, Hieb (**V**) mit 14, Prankenhieb (**4**) mit 16, Feenfeuer (**5**) mit 18. Zermalmen bekommt alle 8 Stufen einen stärkeren Rang (18, 26, 34, 42, 50, 58).
+- 10: Bärengestalt (**Ctrl-1**), Zermalmen (**1**) und Knurren (**F**) mit der Quest; Demoralisierendes Gebrüll (**Shift-2**) bei deinem Lehrer. Danach Wutanfall (**Q**) mit 12, Hieb (**V**) mit 14, Prankenhieb (**4**) mit 16, Feenfeuer (**5**) mit 18. Zermalmen bekommt alle 8 Stufen einen stärkeren Rang (18, 26, 34, 42, 50, 58).
 - 20: Wilde Attacke (**E**, ein Talent): Du stürmst auf den Gegner zu, er kann sich 4 Sekunden nicht bewegen und nicht zaubern. Abklingzeit 15 Sekunden. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
 - 30: Rudelführer (ein Talent). Davor: Aufschlitzen (**2**, ein Talent) mit 25, Herausforderndes Gebrüll (**Shift-F**) mit 28.
 - 40: Terrorbärengestalt ersetzt Bärengestalt auf **Ctrl-1**. Urtümlicher Biss (**3**, ein Talent). Davor: Rasende Regeneration (**X**) mit 36: macht aus Wut Gesundheit.
@@ -438,12 +439,13 @@ Ab Stufe 10 (Bärengestalt, aus einer Quest). Ein **Tank** ist der, den die Gegn
 - 60: wieder stärkere Ränge; nichts Neues für diese Rolle.
 **Anfängerfehler:**
 - Wilde Attacke, wenn der Gegner näher als 8 Meter ist. Dort wirkt sie nicht.
-- Wutanfall (**Q**), während du harte Treffer bekommst. Er gibt Wut, aber du hast 27% weniger Rüstung.
-- Im Kampf die Gestalt hin und her wechseln. Jeder Wechsel in Bärengestalt oder Katzengestalt kostet gut die Hälfte deines Grundmanas, und du startest mit 0 Wut. Verlässt du die Gestalt, ist deine Wut weg. Außerhalb eines Kampfes kommt dein Mana aber zurück, während du in der Gestalt bleibst. Dein Mana in der Gestalt sehen: Esc > Optionen > Kampf > Persönliche Ressourcenanzeige. Unter deinem Charakter siehst du dann deine Wut und darunter dein Mana; im Bearbeitungsmodus verschiebst du sie.]] },
+- Wutanfall (**Q**), während du harte Treffer bekommst. Er gibt Wut, aber du hast 27% weniger Grundrüstung (16% in Terrorbärengestalt).
+- Im Kampf die Gestalt hin und her wechseln. Jeder Wechsel in Bärengestalt oder Katzengestalt kostet gut die Hälfte deines Grundmanas, und du startest mit 0 Wut (10 mit dem Talent Ingrimm). Verlässt du die Gestalt, ist deine Wut weg. Außerhalb eines Kampfes kommt dein Mana aber zurück, während du in der Gestalt bleibst. Dein Mana in der Gestalt sehen: Esc > Optionen > Kampf > Persönliche Ressourcenanzeige. Unter deinem Charakter siehst du dann deine Wut und darunter dein Mana; im Bearbeitungsmodus verschiebst du sie.]] },
 			{ band = 2, title = "Katze: Schaden aus der Nähe", body = [[
 Ab Stufe 20 (Katzengestalt, aus einer Quest; Klaue, Schleichen und Zerfetzen bekommst du dazu, Schreddern kaufst du bei deinem Lehrer). Zum Leveln ist sie die erste Wahl der Guides: Sie nennen sie die schnellste und die angenehmste. Die Katze nutzt **Energie**, die sich von selbst füllt. Deine Treffer geben **Combopunkte** (bis zu 5); ein **Finisher** verbraucht sie alle.
 **Einfache Reihenfolge:**
-1. Schleichen (**Shift-R**), dann von hinten mit Schreddern (**3**) eröffnen, oder von vorn mit Klaue (**1**). **Schleichen** = sich anschleichen, damit der Gegner dich nicht sieht.
+Vor dem Kampf, als Zauberwirker: Mal der Wildnis (**Shift-X**) und Dornen (**Shift-Z**).
+1. Schleichen (**Shift-R**), dann von hinten mit Schreddern (**3**) eröffnen, oder von vorn mit Klaue (**1**). Ab 32: Verheeren (Block D) von hinten statt Schreddern. **Schleichen** = sich anschleichen, damit der Gegner dich nicht sieht.
 2. Krallenhieb (**2**, ab 24), aber nicht, wenn der Gegner fast tot ist.
 3. Klaue (**1**) für Combopunkte; Schreddern (**3**), wenn du hinter dem Gegner stehst.
 4. Bei 4-5 Combopunkten: Zerfetzen (**4**), wenn der Gegner noch lange lebt, sonst Wilder Biss (**X**, ab 24).
@@ -461,16 +463,18 @@ Ab Stufe 20 (Katzengestalt, aus einer Quest; Klaue, Schleichen und Zerfetzen bek
 			{ band = 1, title = "Gleichgewicht: Schaden aus der Ferne", body = [[
 Ab Stufe 1: Zorn hast du von Anfang an, Mondfeuer kommt mit 4. Moonkingestalt ist ein Talent, frühestens 40. Die Guides sagen, Leveln als Gleichgewicht klappt, ist aber langsamer als die Katze. Manche Guides nehmen Moonkingestalt später (Zygor mit 53): 40 ist keine Regel.
 **Einfache Reihenfolge:**
-1. Sternenfeuer (**3**, ab 20) als Eröffner auf einen Gegner.
+Vor dem Kampf: Mal der Wildnis (**Shift-X**) und Dornen (**Shift-Z**).
+1. Zorn (**1**) zum Pullen, oder Mondfeuer (**2**), wo viele Spieler sind.
 2. Mondfeuer (**2**).
 3. Insektenschwarm (**4**, ab 25).
-4. Zorn (**1**) als Füller. Mit Finsternis (ab 30): Zorn baut Ladungen auf, dann Sternenfeuer (**3**).
-5. Hurrikan (**Shift-1**, ab 40) auf Gruppen.
+4. Zorn (**1**) als Füller.
+5. Hurrikan (**Shift-1**, ab 40) auf 3 oder mehr.
+Mit Finsternis (3 Punkte, ab 32): ein Zorn, dann zwei Sternenfeuer (**3**, ab 20). Vor Finsternis lässt du Sternenfeuer weg.
 Wenig Mana? Bleib bei Zorn: Er ist billig.
 **Alle 10 Stufen:**
 - 10: Zorn (**1**), Mondfeuer (**2**), Dornen (**Shift-Z**), Wucherwurzeln (**V**), Griff der Natur (**X**).
 - 20: Sternenfeuer (**3**). Omen der Klarsicht ist passiv: keine Taste.
-- 30: Finsternis (ein Talent): Zorn macht deine nächsten 2 Sternenfeuer schneller. Davor: Insektenschwarm (**4**, ein Talent) mit 25. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
+- 30: Finsternis (ein Talent, 3 Punkte, alle 3 frühestens mit 32): Zorn macht deine nächsten 2 Sternenfeuer schneller. Davor: Insektenschwarm (**4**, ein Talent) mit 25. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
 - 40: Moonkingestalt (**Ctrl-3**, ein Talent): kostet Mana, gibt deiner Gruppe +3% kritische Trefferchance (**kritischer Treffer** = ein glücklicher, stärkerer Treffer), aber darin keine Heilungen. Hurrikan (**Shift-1**), Anregen (**F1**).
 - 50: stärkere Ränge von Hurrikan und Sternenfeuer. Baumrinde (**Z**) mit 44.
 - 60: wieder stärkere Ränge; nichts Neues für diese Rolle.
@@ -480,18 +484,19 @@ Wenig Mana? Bleib bei Zorn: Er ist billig.
 			{ band = 3, title = "Wiederherstellung: Heiler", body = [[
 Ab Stufe 1: Heilende Berührung hast du von Anfang an. Die Guides raten vom Heilen beim Leveln allein ab (Gegner sterben langsam): Level mit Zorn und Mondfeuer und heile in Dungeons. Ein **HoT** ist eine Heilung, die nach und nach heilt.
 **Einfache Reihenfolge (in einer Gruppe):**
+Vor dem Kampf: Mal der Wildnis (**Shift-X**; Gabe der Wildnis in einer Gruppe) und Dornen (**Shift-Z**) auf den Tank.
 1. Verjüngung (**F4**) auf den Tank.
-2. Nachwachsen (**F2**) auf jemanden mit wenig Gesundheit.
+2. Nachwachsen (**F2**, ab 12) auf jemanden mit wenig Gesundheit.
 3. Rasche Heilung (**Shift-F1**, ab 25): nur auf jemanden, der deine Verjüngung oder dein Nachwachsen hat.
 4. Wildwuchs (**Shift-2**, ab 40), wenn mehrere Leute Schaden nehmen.
 5. Heilende Berührung (**C**) bei großem Schaden. Notfall: Schnelligkeit der Natur (**Shift-3**, ab 30), dann Heilende Berührung.
 6. Anregen (**F1**, ab 40), wenn dein Mana knapp ist.
 **Alle 10 Stufen:**
-- 10: Heilende Berührung (**C**), Verjüngung (**F4**). Danach Nachwachsen (**F2**) und Wiederbelebung (**F3**, außerhalb eines Kampfes) mit 12, Vergiftung heilen (**Shift-C**) mit 14.
+- 10: Heilende Berührung (**C**), Verjüngung (**F4**). Danach Nachwachsen (**F2**) und Wiederbelebung (**F3**, außerhalb eines Kampfes) mit 12, Vergiftung heilen (**Shift-C**, aus einer Quest) mit 14.
 - 20: Wiedergeburt (**F3**, im Kampf). Danach Fluch aufheben (**Shift-V**) mit 24, Vergiftung aufheben (**Shift-C**) mit 26.
 - 30: Schnelligkeit der Natur (**Shift-3**, ein Talent), Gelassenheit (**Q**). Davor: Rasche Heilung (**Shift-F1**, ein Talent) mit 25. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
 - 40: Wildwuchs (**Shift-2**, ein Talent), Anregen (**F1**).
-- 50: Gabe der Wildnis (**Shift-X**), ein stärkerer Wildwuchs.
+- 50: Gabe der Wildnis (**Shift-X** in einer Gruppe): aus einem Buch (Buch: Gabe der Wildnis, ein seltener Dungeon-Drop oder aus dem Auktionshaus), nicht vom Lehrer; sie braucht Wilde Beeren. Ein stärkerer Wildwuchs.
 - 60: wieder stärkere Ränge; nichts Neues für diese Rolle.
 **Anfängerfehler:**
 - Heilen in einer Gestalt. Heilungen wirken nur in deiner normalen Gestalt.

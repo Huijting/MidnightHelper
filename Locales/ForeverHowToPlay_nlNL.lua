@@ -73,7 +73,7 @@ ns.FOREVER_HOWTOPLAY_L.nlNL = {
 		DRUID = { title = "Levelen en tanken als Druid", body = [[
 - **Levelen:** de gidsen kiezen Feral: de beer vanaf level 10, de kat vanaf 20. Feral-talenten werken voor allebei, dus je levelt als kat en tankt als beer met dezelfde talenten. Je hebt geen schild en geen tweede wapen nodig.
 - **Je wapen telt in een form.** Blizzard: in Bear Form en Cat Form doen je gewone klappen de schade van het wapen dat je vasthoudt. Houd dus de beste tweehandige staf of mace, ook om te tanken.
-- **Een dungeon tanken** gaat vanaf je eerste: Ragefire Chasm voor de Horde (vanaf level 13), de Hall of Thanes voor de Alliance (rond 13). Bear Form komt uit de class-quest op 10, met Growl en Maul (één gids zegt alleen Maul: kijk je spells na). In Forever maakt Bear Form veel meer threat dan in het oude spel.
+- **Een dungeon tanken** gaat vanaf je eerste: Ragefire Chasm voor de Horde (vanaf level 13), de Hall of Thanes voor de Alliance (rond 13). Bear Form komt uit de class-quest op 10, met Growl en Maul. In Forever maakt Bear Form veel meer threat dan in het oude spel.
 - **Wanneer het makkelijk wordt:** Swipe op 16 (meer vijanden tegelijk), Lacerate op 25 (een talent), en echt op 40 met Dire Bear Form en Primal Bite (een talent).
 - **Healen in een groep?** Daarvoor heb je Restoration-talenten en Intellect-gear nodig: **Dual Spec** (vanaf 40) geeft je een tweede set. Zie "Talenten: resetten en Dual Spec" hieronder.
 - **Stats om te tanken:** de gidsen zijn het oneens. Om te overleven: armor, dan Defense tot 440, dan Stamina, dan Agility. Voor threat: wapenschade, dan Agility, dan Strength. Een andere gids zegt wapenschade, Strength, Agility terwijl je levelt.]] },
@@ -92,9 +92,9 @@ Een **form** is zo'n vorm. In een form doen veel van je toetsen iets anders. MH'
 - **V** = Entangling Roots (8): houdt een vijand op zijn plek.
 - **X** = Nature's Grasp (10).
 - **Shift-E** = je race-spell (Shadowmeld voor een Night Elf, War Stomp voor een Tauren).
-- **Level 10, Bear Form** (uit een quest): **Ctrl-1** maakt je een beer. Als beer: **1** = Maul, **F** = Growl, **Shift-2** = Demoralizing Roar.]] },
+- **Level 10, Bear Form** (uit een quest, met Maul en Growl): **Ctrl-1** maakt je een beer. Als beer: **1** = Maul, **F** = Growl. Demoralizing Roar (**Shift-2**) koop je bij je trainer.]] },
 		{ "Simpele volgorde (caster)", [[
-Eerst Moonfire (2), dan Wrath (1) tot de vijand dood is. Weinig health? Rejuvenation (F4) of Healing Touch (C).]] },
+Mark of the Wild (Shift-X) en Thorns (Shift-Z, vanaf 6) op vóór een gevecht. Eerst Moonfire (2), dan Wrath (1) tot de vijand dood is. Weinig health? Rejuvenation (F4) of Healing Touch (C).]] },
 		{ "Wat er later komt", [[
 - 12: Regrowth op F2 (snelle heal). Revive op F3: brengt een dode vriend terug, alleen buiten een gevecht.
 - 16: Aquatic Form (uit een quest) op R als je zwemt. 18: Faerie Fire op 5 (werkt in de meeste forms, maar niet in Travel of Aquatic Form), Hibernate op Shift-Q.
@@ -102,7 +102,7 @@ Eerst Moonfire (2), dan Wrath (1) tot de vijand dood is. Weinig health? Rejuvena
 - 30: Travel Form op R (om je te verplaatsen), Tranquility op Q. 40: Dire Bear Form (vervangt Bear Form op Ctrl-1), Innervate op F1.
 - 44: Barkskin op Z, in elke form.]] },
 		{ "Beginnersfouten", [[
-- Een heal indrukken terwijl je in een form zit. Je heals werken alleen in je gewone vorm, niet in Bear, Cat, Aquatic of Travel Form. Ga eerst uit de form: druk dezelfde form-toets nog eens in (Ctrl-1 voor de beer, Ctrl-2 voor de kat). Of druk op **C**: in Bear of Cat Form ga je dan uit de form en zet je Rejuvenation op jezelf.
+- Een heal indrukken terwijl je in een form zit. Je heals werken alleen in je gewone vorm, niet in Bear, Cat, Aquatic of Travel Form. Ga eerst uit de form: druk dezelfde form-toets nog eens in (Ctrl-1 voor de beer, Ctrl-2 voor de kat). Of druk op **C**: in Bear of Cat Form ga je dan uit de form en zet je Rejuvenation op jezelf (op de 12 x 4-indeling is **C** vanaf level 36 in Bear Form Frenzied Regeneration: je blijft een beer).
 - In Moonkin Form (een talent, op z'n vroegst level 40) werken je aanvalsspells wel, maar je heals niet.
 - Wat wél werkt in een form: potions, Barkskin, Faerie Fire en je race-spell.]] },
 	},
@@ -413,15 +413,16 @@ Demon erbij (blok D; alle behalve de Imp hebben een Soul Shard nodig), stuur hem
 			{ band = 2, title = "Beer: tank", body = [[
 Vanaf level 10 (Bear Form, uit een quest). Een **tank** is degene die de vijanden slaan, zodat de rest van de groep veilig blijft. Om te levelen noemen de gidsen de kat soepeler; de beer is handig van 10 tot 20, en om te tanken in dungeons. De beer gebruikt **Rage**: die krijg je als je slaat en als je geslagen wordt.
 **Simpele volgorde:**
+Vóór het gevecht, als caster: Mark of the Wild (**Shift-X**) en Thorns (**Shift-Z**).
 1. Enrage (**Q**, vanaf 12) vlak voor de pull: meteen Rage en 10 seconden lang meer, zodat je Rage-aanvallen direct kunnen beginnen. Cooldown 1 minuut.
-2. Pull met Faerie Fire (**5**, vanaf 18) of Feral Charge (**E**, vanaf 20). **Pullen** = één vijand van een afstand raken, zodat hij naar jou toe komt.
+2. Pull met Faerie Fire (**5**, vanaf 18). **Pullen** = één vijand van een afstand raken, zodat hij naar jou toe komt.
 3. Demoralizing Roar (**Shift-2**) één keer.
-4. Primal Bite (**3**, vanaf 40) steeds als hij klaar is.
-5. Lacerate (**2**, vanaf 25) tot hij 5 stacks heeft.
+4. Primal Bite (**3**, vanaf 40, een talent) steeds als hij klaar is.
+5. Lacerate (**2**, vanaf 25, een talent) tot hij 5 stacks heeft. Het talentadvies van MH volgt de kat: tank je, kies Lacerate en Primal Bite dan zelf.
 6. Rage over: Maul (**1**) op één vijand, Swipe (**4**, vanaf 16) op twee of meer.
 7. Growl (**F**) als een vijand iemand anders slaat.
 **Per 10 levels:**
-- 10: Bear Form (**Ctrl-1**), Maul (**1**), Growl (**F**), Demoralizing Roar (**Shift-2**). Daarna Enrage (**Q**) op 12, Bash (**V**) op 14, Swipe (**4**) op 16, Faerie Fire (**5**) op 18. Maul krijgt elke 8 levels een sterkere rank (18, 26, 34, 42, 50, 58).
+- 10: Bear Form (**Ctrl-1**), Maul (**1**) en Growl (**F**) met de quest; Demoralizing Roar (**Shift-2**) bij je trainer. Daarna Enrage (**Q**) op 12, Bash (**V**) op 14, Swipe (**4**) op 16, Faerie Fire (**5**) op 18. Maul krijgt elke 8 levels een sterkere rank (18, 26, 34, 42, 50, 58).
 - 20: Feral Charge (**E**, een talent): je stormt op de vijand af, hij kan 4 seconden niet bewegen en niet casten. Cooldown 15 seconden. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
 - 30: Leader of the Pack (een talent). Daarvoor: Lacerate (**2**, een talent) op 25, Challenging Roar (**Shift-F**) op 28.
 - 40: Dire Bear Form vervangt Bear Form op **Ctrl-1**. Primal Bite (**3**, een talent). Daarvoor: Frenzied Regeneration (**X**) op 36: maakt van Rage health.
@@ -429,12 +430,13 @@ Vanaf level 10 (Bear Form, uit een quest). Een **tank** is degene die de vijande
 - 60: weer sterkere ranks; niets nieuws voor deze rol.
 **Beginnersfouten:**
 - Feral Charge als de vijand dichterbij is dan 8 yards. Daar werkt hij niet.
-- Enrage (**Q**) terwijl je harde klappen krijgt. Hij geeft Rage, maar je krijgt 27% minder armor.
-- In een gevecht steeds van form wisselen. Elke wissel naar Bear Form of Cat Form kost ruim de helft van je basismana, en je begint met 0 Rage. Ga je uit de form, dan is je Rage weg. Buiten een gevecht komt je mana wel terug terwijl je in de form blijft. Je mana zien in de form: Esc > Options > Combat > Personal Resource Display. Onder je character zie je dan je Rage met je mana eronder; met Edit Mode zet je hem ergens anders.]] },
+- Enrage (**Q**) terwijl je harde klappen krijgt. Hij geeft Rage, maar je krijgt 27% minder basis-armor (16% in Dire Bear Form).
+- In een gevecht steeds van form wisselen. Elke wissel naar Bear Form of Cat Form kost ruim de helft van je basismana, en je begint met 0 Rage (10 met het talent Furor). Ga je uit de form, dan is je Rage weg. Buiten een gevecht komt je mana wel terug terwijl je in de form blijft. Je mana zien in de form: Esc > Options > Combat > Personal Resource Display. Onder je character zie je dan je Rage met je mana eronder; met Edit Mode zet je hem ergens anders.]] },
 			{ band = 2, title = "Kat: schade van dichtbij", body = [[
 Vanaf level 20 (Cat Form, uit een quest; Claw, Prowl en Rip krijg je erbij, Shred koop je bij je trainer). Om te levelen is dit de eerste keus van de gidsen: ze noemen hem de snelste en de soepelste. De kat gebruikt **Energy**, die vanzelf vol loopt. Je klappen geven **combo points** (tot 5); een **finisher** gebruikt ze allemaal.
 **Simpele volgorde:**
-1. Prowl (**Shift-R**), open dan met Shred (**3**) van achteren, of met Claw (**1**) van voren. **Prowl** = sluipen, zodat de vijand je niet ziet.
+Vóór het gevecht, als caster: Mark of the Wild (**Shift-X**) en Thorns (**Shift-Z**).
+1. Prowl (**Shift-R**), open dan met Shred (**3**) van achteren, of met Claw (**1**) van voren. Vanaf 32: Ravage (blok D) van achteren in plaats van Shred. **Prowl** = sluipen, zodat de vijand je niet ziet.
 2. Rake (**2**, vanaf 24), maar niet als de vijand bijna dood is.
 3. Claw (**1**) voor combo points; Shred (**3**) als je achter de vijand staat.
 4. Bij 4-5 combo points: Rip (**4**) als de vijand nog lang leeft, anders Ferocious Bite (**X**, vanaf 24).
@@ -452,16 +454,18 @@ Vanaf level 20 (Cat Form, uit een quest; Claw, Prowl en Rip krijg je erbij, Shre
 			{ band = 1, title = "Balance: schade van een afstand", body = [[
 Vanaf level 1: Wrath heb je vanaf het begin, Moonfire komt op 4. Moonkin Form is een talent, op z'n vroegst 40. De gidsen zeggen dat levelen als Balance werkt, maar trager is dan de kat. Sommige gidsen nemen Moonkin Form later (Zygor op 53): 40 is geen regel.
 **Simpele volgorde:**
-1. Starfire (**3**, vanaf 20) als opener op één vijand.
+Vóór het gevecht: Mark of the Wild (**Shift-X**) en Thorns (**Shift-Z**).
+1. Wrath (**1**) om te pullen, of Moonfire (**2**) waar veel spelers zijn.
 2. Moonfire (**2**).
 3. Insect Swarm (**4**, vanaf 25).
-4. Wrath (**1**) als opvuller. Met Eclipse (vanaf 30): Wrath bouwt ladingen op, dan Starfire (**3**).
-5. Hurricane (**Shift-1**, vanaf 40) op groepen.
+4. Wrath (**1**) als opvuller.
+5. Hurricane (**Shift-1**, vanaf 40) op 3 of meer.
+Met Eclipse (3 punten, vanaf 32): één Wrath, dan twee Starfire (**3**, vanaf 20). Vóór Eclipse laat je Starfire liggen.
 Weinig mana? Blijf Wrath gebruiken: die is goedkoop.
 **Per 10 levels:**
 - 10: Wrath (**1**), Moonfire (**2**), Thorns (**Shift-Z**), Entangling Roots (**V**), Nature's Grasp (**X**).
 - 20: Starfire (**3**). Omen of Clarity is passief: geen toets.
-- 30: Eclipse (een talent): Wrath maakt je volgende 2 Starfires sneller. Daarvoor: Insect Swarm (**4**, een talent) op 25. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
+- 30: Eclipse (een talent, 3 punten, alle 3 op z'n vroegst op 32): Wrath maakt je volgende 2 Starfires sneller. Daarvoor: Insect Swarm (**4**, een talent) op 25. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
 - 40: Moonkin Form (**Ctrl-3**, een talent): kost mana, geeft je groep +3% crit (**crit** = een sterkere geluksklap), maar geen heals erin. Hurricane (**Shift-1**), Innervate (**F1**).
 - 50: sterkere ranks van Hurricane en Starfire. Barkskin (**Z**) op 44.
 - 60: weer sterkere ranks; niets nieuws voor deze rol.
@@ -471,18 +475,19 @@ Weinig mana? Blijf Wrath gebruiken: die is goedkoop.
 			{ band = 3, title = "Restoration: healer", body = [[
 Vanaf level 1: Healing Touch heb je vanaf het begin. De gidsen raden healen niet aan om alleen te levelen (vijanden gaan langzaam dood): level met Wrath en Moonfire, en heal in dungeons. Een **HoT** is een heal die beetje bij beetje healt.
 **Simpele volgorde (in een groep):**
+Vóór het gevecht: Mark of the Wild (**Shift-X**; Gift of the Wild in een groep) en Thorns (**Shift-Z**) op de tank.
 1. Rejuvenation (**F4**) op de tank.
-2. Regrowth (**F2**) op iemand die laag staat.
+2. Regrowth (**F2**, vanaf 12) op iemand die laag staat.
 3. Swiftmend (**Shift-F1**, vanaf 25): alleen op iemand die jouw Rejuvenation of Regrowth heeft.
 4. Wild Growth (**Shift-2**, vanaf 40) als meer mensen schade krijgen.
 5. Healing Touch (**C**) bij grote schade. Nood: Nature's Swiftness (**Shift-3**, vanaf 30), dan Healing Touch.
 6. Innervate (**F1**, vanaf 40) als je mana laag is.
 **Per 10 levels:**
-- 10: Healing Touch (**C**), Rejuvenation (**F4**). Daarna Regrowth (**F2**) en Revive (**F3**, buiten een gevecht) op 12, Cure Poison (**Shift-C**) op 14.
+- 10: Healing Touch (**C**), Rejuvenation (**F4**). Daarna Regrowth (**F2**) en Revive (**F3**, buiten een gevecht) op 12, Cure Poison (**Shift-C**, uit een quest) op 14.
 - 20: Rebirth (**F3**, in een gevecht). Daarna Remove Curse (**Shift-V**) op 24, Abolish Poison (**Shift-C**) op 26.
 - 30: Nature's Swiftness (**Shift-3**, een talent), Tranquility (**Q**). Daarvoor: Swiftmend (**Shift-F1**, een talent) op 25. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
 - 40: Wild Growth (**Shift-2**, een talent), Innervate (**F1**).
-- 50: Gift of the Wild (**Shift-X**), een sterkere Wild Growth.
+- 50: Gift of the Wild (**Shift-X** in een groep): uit een boek (Book: Gift of the Wild, een zeldzame drop in dungeons of uit het Auction House), niet van de trainer; hij heeft Wild Berries nodig. Een sterkere Wild Growth.
 - 60: weer sterkere ranks; niets nieuws voor deze rol.
 **Beginnersfouten:**
 - Healen in een form. Heals werken alleen in je gewone vorm.

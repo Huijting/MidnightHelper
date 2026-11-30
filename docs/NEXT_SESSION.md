@@ -1,5 +1,24 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): Druid-controleronde gebouwd (punten 1-8) + healer-rij voor álle healers (`/reload`; geen tag)
+
+Rob via Sparring: *"ik volg uiteraard je advies"* op "ja op alles" (rapporten A + B in `Tools\verhuizing\`).
+`ForeverHowToPlay.lua`: (1) F3 `healer = true` op Resto Druid, Holy Paladin, Disc/Holy Priest, Resto Shaman → geen
+heal-filter, geen "Low on health?"-regel; Resto Druid alleen-regel (`FHOWTO_EARLY_SOLO_FMT`). (2) F4 Balance: opener
+Wrath/Moonfire, Starfire uit de rij → regel met Eclipse (`FHOWTO_EARLY_ECLIPSE_FMT`, alleen band 1, pas met het
+Eclipse-talent 408248 bekend). (3) F5 Hurricane/Innervate `caster = true` (niet in Bear/Cat). (4) F6 Growl alleen Bear.
+(5) F7 Demoralizing Roar = trainer. (6) F8 C-zin (12x4, Bear 36+ = Frenzied Regeneration). (7) T8 Shift-X `pair [group]`:
+Gift of the Wild in een groep, solo Mark of the Wild (`ForeverBlock_Druid.lua`); tekst "uit een boek, Wild Berries".
+(8) T1 Mark/Thorns in elke Druid-volgorde (→ Keep on; noot "as a caster" alleen voor Bear/Cat), T2 talent-zin, T3 Furor,
+T5 Primal Bite in de beer-AoE-rij, T6 Ravage 32, T7 Eclipse 3 punten/32, T9 Cure Poison quest, T10 zonder richting de
+rol van je vorm, T11 Feral Charge als regel (`FHOWTO_EARLY_FAR_FMT`), T16 Regrowth 12, T17 armor, N3 zin weg.
+Nieuwe situ-velden: `caster`, `band`, `healer`, `needs`, `names` (clientnamen in de zin via GetSpellName).
+8 talen: keys zelf; How you play-packs mh-writer; daarna Furor/Book/Wild Berries GEMETEN per taal (SpellName 17056,
+ItemSparse 17682/17021) en vervangen (es/esMX/pt heten echt "Furor"). Voor/na-dump: Druid 320, Paladin 62, Priest 124,
+Shaman 62 schermen (healer-rijen houden nu Holy Light/Renew/Healing Wave); healback_test ALL OK; class_check geen nieuwe
+fouten (Lacerate "25" = bekend vals alarm van C10, talent via TraitCond: nog in de checker repareren).
+Warrior ronde A: `Tools\verhuizing\controleronde-warrior-30-11.md` (6 FOUT, 14 TWIJFEL); ronde B volgt.
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): FOUT spellbook-opslag per character (sleutel) GEREPAREERD (`/reload`)
 
 GEMETEN door Sparring in Robs SavedVariables: `foreverSpellbooks` had maar 5 sleutels: Forever-namen met een spatie gaven

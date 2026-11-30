@@ -25,6 +25,15 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 30 nov — FOREVER Druid-controleronde (`/reload`)
+
+- [ ] Druid, Keep on: Mark of the Wild (Shift-X) en Thorns (Shift-Z); als Bear/Cat met "(as a caster, before Bear or Cat
+      Form)".
+- [ ] In een groep: Shift-X = Gift of the Wild (als je het boek hebt), solo Mark of the Wild.
+- [ ] Bear/Cat: geen "Several enemies? Hurricane" en geen "Low on mana? Innervate" meer. Bear: "Enemy 8 to 25 yards away?
+      Feral Charge". Oude indeling: Growl-regel alleen als Bear.
+- [ ] (Iemand met een healer) Resto Druid / Holy Paladin / Holy of Disc Priest / Resto Shaman: de heals staan in de rij.
+
 ## 30 nov — FOREVER Cat 20: nieuwe volgorde (`/reload`)
 
 - [ ] In Cat Form, Shred nog niet gekocht: "Order now" = Prowl (Shift-R) → Claw (1) → Rip (4). Faerie Fire staat er niet

@@ -80,7 +80,7 @@ ns.FOREVER_HOWTOPLAY_L.ptBR = {
 		DRUID = { title = "Suba de nível e tanqueie como Druida", body = [[
 - **Subir de nível:** os guias escolhem Combate Feral: o urso a partir do nível 10, o felino a partir do 20. Talentos de Combate Feral servem para os dois, então você sobe de nível como felino e tanqueia como urso com os mesmos talentos. Você não precisa de escudo nem de uma segunda arma.
 - **Sua arma conta numa forma.** Blizzard: em Forma de Urso e Forma de Felino, seus golpes normais causam o dano da arma que você segura. Então fique com o melhor cajado ou maça de duas mãos, também para tanquear.
-- **Tanquear uma masmorra** funciona desde a primeira: Cavernas Ígneas para a Horda (a partir do nível 13), Salão dos Thanes para a Aliança (por volta do 13). Forma de Urso vem da missão de classe do 10, com Rosnar e Malho (um guia diz só Malho: confira seus feitiços). No Forever, Forma de Urso gera muito mais ameaça do que no jogo antigo.
+- **Tanquear uma masmorra** funciona desde a primeira: Cavernas Ígneas para a Horda (a partir do nível 13), Salão dos Thanes para a Aliança (por volta do 13). Forma de Urso vem da missão de classe do 10, com Rosnar e Malho. No Forever, Forma de Urso gera muito mais ameaça do que no jogo antigo.
 - **Quando fica fácil:** Patada no 16 (mais inimigos de uma vez), Lacerar no 25 (um talento), e de verdade no 40 com Forma de Urso Hediondo e Mordida Primeva (um talento).
 - **Curar em grupo?** Isso precisa de talentos de Restauração e equipamento com Intelecto: a **Segunda Especialização de Talentos** (a partir do 40) lhe dáum segundo conjunto. Veja "Talentos: redefinir e segunda especialização" abaixo.
 - **Atributos para tanquear:** os guias não concordam. Para sobreviver: Armadura, depois Defesa até 440, depois Vigor, depois Agilidade. Para ameaça: dano da arma, depois Agilidade, depois Força. Outro guia diz dano da arma, Força, Agilidade enquanto você sobe de nível.]] },
@@ -99,9 +99,9 @@ Uma **forma** é cada um desses corpos. Numa forma, muitas das suas teclas fazem
 - **V** = Raízes Enredantes (8): prende um inimigo no lugar.
 - **X** = Enredamento (10).
 - **Shift-E** = o feitiço da sua raça (Fusão Sombria para um Elfo Noturno, Pisada de Guerra para um Tauren).
-- **Nível 10, Forma de Urso** (de uma missão): **Ctrl-1** transforma você em urso. Como urso: **1** = Malho, **F** = Rosnar, **Shift-2** = Rugido Desmoralizante.]] },
+- **Nível 10, Forma de Urso** (de uma missão, com Malho e Rosnar): **Ctrl-1** transforma você em urso. Como urso: **1** = Malho, **F** = Rosnar. Rugido Desmoralizante (**Shift-2**) você compra com o treinador da sua classe.]] },
 		{ "Ordem simples (conjurador)", [[
-Primeiro Fogo Lunar (2), depois Ira (1) até o inimigo morrer. Pouca vida? Rejuvenescer (F4) ou Toque de Cura (C).]] },
+Marca do Indomado (Shift-X) e Espinhos (Shift-Z, a partir do 6) antes de uma luta. Primeiro Fogo Lunar (2), depois Ira (1) até o inimigo morrer. Pouca vida? Rejuvenescer (F4) ou Toque de Cura (C).]] },
 		{ "O que vem depois", [[
 - 12: Recrescimento no F2 (cura rápida). Reviver no F3: traz um amigo morto de volta, só fora de combate.
 - 16: Forma Aquática (de uma missão) no R enquanto você nada. 18: Fogo Feérico no 5 (funciona na maioria das formas, mas não na Forma de Viagem nem na Forma Aquática), Hibernar no Shift-Q.
@@ -109,7 +109,7 @@ Primeiro Fogo Lunar (2), depois Ira (1) até o inimigo morrer. Pouca vida? Rejuv
 - 30: Forma de Viagem no R (para se deslocar), Tranquilidade no Q. 40: Forma de Urso Hediondo (substitui a Forma de Urso no Ctrl-1), Avivar no F1.
 - 44: Pele de Árvore no Z, em toda forma.]] },
 		{ "Erros de iniciante", [[
-- Apertar uma cura enquanto está numa forma. Suas curas só funcionam na sua forma normal, não na Forma de Urso, Forma de Felino, Forma Aquática ou Forma de Viagem. Saia da forma primeiro: aperte de novo a mesma tecla da forma (Ctrl-1 para o urso, Ctrl-2 para o felino). Ou aperte **C**: na Forma de Urso ou Forma de Felino, você sai da forma e põe Rejuvenescer em você.
+- Apertar uma cura enquanto está numa forma. Suas curas só funcionam na sua forma normal, não na Forma de Urso, Forma de Felino, Forma Aquática ou Forma de Viagem. Saia da forma primeiro: aperte de novo a mesma tecla da forma (Ctrl-1 para o urso, Ctrl-2 para o felino). Ou aperte **C**: na Forma de Urso ou Forma de Felino, você sai da forma e põe Rejuvenescer em você (no layout 12 x 4, a partir do nível 36 na Forma de Urso, **C** é Regeneração Frenética: você continua urso).
 - Na Forma de Luniscante (um talento, no mínimo nível 40) seus feitiços de ataque funcionam, mas suas curas não.
 - O que funciona numa forma: poções, Pele de Árvore, Fogo Feérico e o feitiço da sua raça.]] },
 	},
@@ -421,15 +421,16 @@ Demônio fora (bloco D; todos menos o Diabrete precisam de um Estilhaço de Alma
 			{ band = 2, title = "Urso: tanque", body = [[
 A partir do nível 10 (Forma de Urso, de uma missão). O **tanque** é quem os inimigos atacam, para o resto do grupo ficar seguro. Para subir de nível, os guias acham o felino mais tranquilo; o urso é útil do 10 ao 20, e para tanquear em masmorras. O urso usa **Raiva**: você ganha Raiva quando bate e quando apanha.
 **Ordem simples:**
+Antes da luta, como conjurador: Marca do Indomado (**Shift-X**) e Espinhos (**Shift-Z**).
 1. Enfurecer (**Q**, a partir do 12) logo antes de puxar: Raiva na hora e mais por 10 segundos, para seus ataques de Raiva começarem logo. Recarga de 1 minuto.
-2. Puxe com Fogo Feérico (**5**, a partir do 18) ou Investida Feral (**E**, a partir do 20). **Puxar** = acertar um inimigo de longe, para ele vir até você.
+2. Puxe com Fogo Feérico (**5**, a partir do 18). **Puxar** = acertar um inimigo de longe, para ele vir até você.
 3. Rugido Desmoralizante (**Shift-2**) uma vez.
-4. Mordida Primeva (**3**, a partir do 40) sempre que estiver pronta.
-5. Lacerar (**2**, a partir do 25) até ter 5 acúmulos.
+4. Mordida Primeva (**3**, a partir do 40, um talento) sempre que estiver pronta.
+5. Lacerar (**2**, a partir do 25, um talento) até ter 5 acúmulos. O conselho de talentos do MH segue o felino: se você tanqueia, escolha Lacerar e Mordida Primeva você mesmo.
 6. Raiva sobrando: Malho (**1**) em um inimigo, Revés (**4**, a partir do 16) em dois ou mais.
 7. Rosnar (**F**) quando um inimigo bate em outra pessoa.
 **A cada 10 níveis:**
-- 10: Forma de Urso (**Ctrl-1**), Malho (**1**), Rosnar (**F**), Rugido Desmoralizante (**Shift-2**). Depois Enfurecer (**Q**) no 12, Trombar (**V**) no 14, Revés (**4**) no 16, Fogo Feérico (**5**) no 18. Malho ganha um grau mais forte a cada 8 níveis (18, 26, 34, 42, 50, 58).
+- 10: Forma de Urso (**Ctrl-1**), Malho (**1**) e Rosnar (**F**) com a missão; Rugido Desmoralizante (**Shift-2**) com o treinador da sua classe. Depois Enfurecer (**Q**) no 12, Trombar (**V**) no 14, Revés (**4**) no 16, Fogo Feérico (**5**) no 18. Malho ganha um grau mais forte a cada 8 níveis (18, 26, 34, 42, 50, 58).
 - 20: Investida Feral (**E**, um talento): você avança no inimigo, e ele não pode se mover nem lançar feitiços por 4 segundos. Recarga de 15 segundos. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis.
 - 30: Líder do Bando (um talento). Antes disso: Lacerar (**2**, um talento) no 25, Rugido Desafiador (**Shift-F**) no 28.
 - 40: Forma de Urso Hediondo substitui a Forma de Urso no **Ctrl-1**. Mordida Primeva (**3**, um talento). Antes disso: Regeneração Frenética (**X**) no 36: transforma Raiva em vida.
@@ -437,12 +438,13 @@ A partir do nível 10 (Forma de Urso, de uma missão). O **tanque** é quem os i
 - 60: graus mais fortes de novo; nada novo para esta função.
 **Erros de iniciante:**
 - Investida Feral quando o inimigo está a menos de 8 jardas. Ali ela não funciona.
-- Enfurecer (**Q**) enquanto você leva golpes pesados. Ele dá Raiva, mas você fica com 27% menos armadura.
-- Trocar de forma toda hora numa luta. Cada troca para a Forma de Urso ou a Forma de Felino custa um pouco mais da metade da sua mana base, e você começa com 0 de Raiva. Saiu da forma, sua Raiva some. Fora de combate, sua mana volta sim enquanto você fica na forma. Para ver sua mana na forma: Esc > Opções > Combate > Exibir recursos pessoais. Embaixo do seu personagem aparecem sua Raiva e, abaixo dela, sua mana; no Modo de edição você muda o lugar.]] },
+- Enfurecer (**Q**) enquanto você leva golpes pesados. Ele dá Raiva, mas você fica com 27% menos armadura base (16% na Forma de Urso Hediondo).
+- Trocar de forma toda hora numa luta. Cada troca para a Forma de Urso ou a Forma de Felino custa um pouco mais da metade da sua mana base, e você começa com 0 de Raiva (10 com o talento Furor). Saiu da forma, sua Raiva some. Fora de combate, sua mana volta sim enquanto você fica na forma. Para ver sua mana na forma: Esc > Opções > Combate > Exibir recursos pessoais. Embaixo do seu personagem aparecem sua Raiva e, abaixo dela, sua mana; no Modo de edição você muda o lugar.]] },
 			{ band = 2, title = "Felino: dano corpo a corpo", body = [[
 A partir do nível 20 (Forma de Felino, de uma missão; Garra, Espreitar e Rasgar vêm junto, Despedaçar você compra com o treinador da sua classe). Para subir de nível, é a primeira escolha dos guias: eles dizem que é a mais rápida e a mais tranquila. O felino usa **Energia**, que enche sozinha. Seus golpes dão **Pontos de Combo** (até 5); um **finalizador** gasta todos eles.
 **Ordem simples:**
-1. Espreitar (**Shift-R**), depois abra com Despedaçar (**3**) por trás, ou com Garra (**1**) pela frente. **Espreitar** = andar escondido, para o inimigo não ver você.
+Antes da luta, como conjurador: Marca do Indomado (**Shift-X**) e Espinhos (**Shift-Z**).
+1. Espreitar (**Shift-R**), depois abra com Despedaçar (**3**) por trás, ou com Garra (**1**) pela frente. A partir do 32: Assolar (bloco D) por trás em vez de Despedaçar. **Espreitar** = andar escondido, para o inimigo não ver você.
 2. Estraçalhar (**2**, a partir do 24), mas não quando o inimigo está quase morto.
 3. Garra (**1**) para Pontos de Combo; Despedaçar (**3**) quando você está atrás do inimigo.
 4. Com 4-5 Pontos de Combo: Rasgar (**4**) se o inimigo ainda vai viver muito; senão, Mordida Feroz (**X**, a partir do 24).
@@ -460,16 +462,18 @@ A partir do nível 20 (Forma de Felino, de uma missão; Garra, Espreitar e Rasga
 			{ band = 1, title = "Equilíbrio: dano à distância", body = [[
 A partir do nível 1: Ira está lá desde o começo, Fogo Lunar vem no 4. Forma de Luniscante é um talento, no mínimo nível 40. Os guias dizem que subir de nível como Equilíbrio funciona, mas é mais lento que o felino. Alguns guias pegam a Forma de Luniscante mais tarde (Zygor no 53): 40 não é regra.
 **Ordem simples:**
-1. Fogo Estelar (**3**, a partir do 20) para abrir em um inimigo.
+Antes da luta: Marca do Indomado (**Shift-X**) e Espinhos (**Shift-Z**).
+1. Ira (**1**) para puxar, ou Fogo Lunar (**2**) onde há muitos jogadores.
 2. Fogo Lunar (**2**).
 3. Nuvem de Insetos (**4**, a partir do 25).
-4. Ira (**1**) para preencher. Com Eclipse (a partir do 30): Ira acumula cargas, depois Fogo Estelar (**3**).
-5. Furacão (**Shift-1**, a partir do 40) em grupos.
+4. Ira (**1**) para preencher.
+5. Furacão (**Shift-1**, a partir do 40) em 3 ou mais.
+Com Eclipse (3 pontos, a partir do 32): uma Ira, depois dois Fogo Estelar (**3**, a partir do 20). Antes do Eclipse, deixe Fogo Estelar de lado.
 Pouca mana? Continue com Ira: é barata.
 **A cada 10 níveis:**
 - 10: Ira (**1**), Fogo Lunar (**2**), Espinhos (**Shift-Z**), Raízes Enredantes (**V**), Enredamento (**X**).
 - 20: Fogo Estelar (**3**). Presságio de Clareza é passivo: não tem tecla.
-- 30: Eclipse (um talento): Ira deixa seus próximos 2 Fogo Estelar mais rápidos. Antes disso: Nuvem de Insetos (**4**, um talento) no 25. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis.
+- 30: Eclipse (um talento, 3 pontos, os 3 no mínimo no 32): Ira deixa seus próximos 2 Fogo Estelar mais rápidos. Antes disso: Nuvem de Insetos (**4**, um talento) no 25. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis.
 - 40: Forma de Luniscante (**Ctrl-3**, um talento): custa mana, dá +3% de crítico ao seu grupo (**crítico** = um golpe de sorte, mais forte), mas nela não há curas. Furacão (**Shift-1**), Avivar (**F1**).
 - 50: graus mais fortes de Furacão e Fogo Estelar. Pele de Árvore (**Z**) no 44.
 - 60: graus mais fortes de novo; nada novo para esta função.
@@ -479,18 +483,19 @@ Pouca mana? Continue com Ira: é barata.
 			{ band = 3, title = "Restauração: curandeiro", body = [[
 A partir do nível 1: Toque de Cura está lá desde o começo. Os guias não recomendam curar para subir de nível sozinho (os inimigos morrem devagar): suba de nível com Ira e Fogo Lunar, e cure em masmorras. Um **HoT** é uma cura que cura aos poucos.
 **Ordem simples (em grupo):**
+Antes da luta: Marca do Indomado (**Shift-X**; Dádiva do Indomado em grupo) e Espinhos (**Shift-Z**) no tanque.
 1. Rejuvenescer (**F4**) no tanque.
-2. Recrescimento (**F2**) em alguém com pouca vida.
+2. Recrescimento (**F2**, a partir do 12) em alguém com pouca vida.
 3. Recomposição Rápida (**Shift-F1**, a partir do 25): só em alguém que tem seu Rejuvenescer ou seu Recrescimento.
 4. Crescimento Silvestre (**Shift-2**, a partir do 40) quando mais pessoas levam dano.
 5. Toque de Cura (**C**) para dano grande. Emergência: Rapidez da Natureza (**Shift-3**, a partir do 30), depois Toque de Cura.
 6. Avivar (**F1**, a partir do 40) quando sua mana está baixa.
 **A cada 10 níveis:**
-- 10: Toque de Cura (**C**), Rejuvenescer (**F4**). Depois Recrescimento (**F2**) e Reviver (**F3**, fora de combate) no 12, Curar Veneno (**Shift-C**) no 14.
+- 10: Toque de Cura (**C**), Rejuvenescer (**F4**). Depois Recrescimento (**F2**) e Reviver (**F3**, fora de combate) no 12, Curar Veneno (**Shift-C**, de uma missão) no 14.
 - 20: Renascimento (**F3**, em combate). Depois Remover Maldição (**Shift-V**) no 24, Abolir Veneno (**Shift-C**) no 26.
 - 30: Rapidez da Natureza (**Shift-3**, um talento), Tranquilidade (**Q**). Antes disso: Recomposição Rápida (**Shift-F1**, um talento) no 25. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis.
 - 40: Crescimento Silvestre (**Shift-2**, um talento), Avivar (**F1**).
-- 50: Dádiva do Indomado (**Shift-X**), um Crescimento Silvestre mais forte.
+- 50: Dádiva do Indomado (**Shift-X** em grupo): de um livro (Livro: Dádiva do Indomado, um saque raro de masmorra ou da Casa de leilões), não do treinador; ela precisa de Frutas do Bosque. Um Crescimento Silvestre mais forte.
 - 60: graus mais fortes de novo; nada novo para esta função.
 **Erros de iniciante:**
 - Curar numa forma. As curas só funcionam na sua forma normal.

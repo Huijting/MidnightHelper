@@ -82,7 +82,7 @@ ns.FOREVER_HOWTOPLAY_L.esMX = {
 		DRUID = { title = "Sube de nivel y tanquea como Druida", body = [[
 - **Subir de nivel:** las guías eligen Combate feral: el oso desde el nivel 10, el felino desde el 20. Los talentos de Combate feral sirven para los dos, así que subes de nivel como felino y tanqueas como oso con los mismos talentos. No necesitas escudo ni una segunda arma.
 - **Tu arma cuenta en una forma.** Blizzard: en Forma de oso y Forma felina, tus golpes normales hacen el daño del arma que llevas. Así que quédate con el mejor bastón o maza de dos manos, también para tanquear.
-- **Tanquear un calabozo** funciona desde el primero: Sima Ígnea para la Horda (desde el nivel 13), el Salón de Señores Feudales para la Alianza (hacia el 13). Forma de oso llega con la misión de clase del 10, con Bramido y Magullar (una guía dice que solo Magullar: revisa tus hechizos). En Forever, Forma de oso genera mucha más amenaza que en el juego antiguo.
+- **Tanquear un calabozo** funciona desde el primero: Sima Ígnea para la Horda (desde el nivel 13), el Salón de Señores Feudales para la Alianza (hacia el 13). Forma de oso llega con la misión de clase del 10, con Bramido y Magullar. En Forever, Forma de oso genera mucha más amenaza que en el juego antiguo.
 - **Cuándo se vuelve fácil:** Flagelo en el 16 (más enemigos a la vez), Lacerar en el 25 (un talento), y de verdad en el 40 con Forma de oso temible y Mordedura primigenia (un talento).
 - **¿Curar en grupo?** Para eso necesitas talentos de Restauración y equipo con Intelecto: la **segunda especialización de talentos** (desde el 40) te da un segundo juego. Mira "Talentos: reiniciar y segunda especialización" más abajo.
 - **Estadísticas para tanquear:** las guías no se ponen de acuerdo. Para sobrevivir: Armadura, luego Defensa hasta 440, luego Aguante, luego Agilidad. Para la amenaza: daño del arma, luego Agilidad, luego Fuerza. Otra guía dice daño del arma, Fuerza, Agilidad mientras subes de nivel.]] },
@@ -101,9 +101,9 @@ Una **forma** es una de esas figuras. En una forma, muchas de tus teclas hacen o
 - **V** = Raíces enredadoras (8): deja a un enemigo quieto en su sitio.
 - **X** = Trabazón con la Naturaleza (10).
 - **Shift-E** = el hechizo de tu raza (Fusión de las Sombras para un Elfo de la noche, Pisotón de guerra para un Tauren).
-- **Nivel 10, Forma de oso** (de una misión): **Ctrl-1** te convierte en oso. Como oso: **1** = Magullar, **F** = Bramido, **Shift-2** = Rugido desmoralizador.]] },
+- **Nivel 10, Forma de oso** (de una misión, con Magullar y Bramido): **Ctrl-1** te convierte en oso. Como oso: **1** = Magullar, **F** = Bramido. Rugido desmoralizador (**Shift-2**) lo compras a tu instructor.]] },
 		{ "Orden sencillo (lanzador)", [[
-Primero Fuego lunar (2), luego Cólera (1) hasta que el enemigo muera. ¿Poca salud? Rejuvenecimiento (F4) o Toque de sanación (C).]] },
+Marca de lo Salvaje (Shift-X) y Espinas (Shift-Z, desde el 6) puestas antes de un combate. Primero Fuego lunar (2), luego Cólera (1) hasta que el enemigo muera. ¿Poca salud? Rejuvenecimiento (F4) o Toque de sanación (C).]] },
 		{ "Lo que llega después", [[
 - 12: Recrecimiento en F2 (cura rápida). Revivir en F3: trae de vuelta a un amigo muerto, solo fuera de combate.
 - 16: Forma acuática (de una misión) en R mientras nadas. 18: Fuego feérico en 5 (funciona en casi todas las formas, pero no en Forma de viaje ni en Forma acuática), Hibernar en Shift-Q.
@@ -111,7 +111,7 @@ Primero Fuego lunar (2), luego Cólera (1) hasta que el enemigo muera. ¿Poca sa
 - 30: Forma de viaje en R (para desplazarte), Tranquilidad en Q. 40: Forma de oso temible (sustituye a Forma de oso en Ctrl-1), Estimular en F1.
 - 44: Piel de corteza en Z, en todas las formas.]] },
 		{ "Errores de principiante", [[
-- Pulsar una cura mientras estás en una forma. Tus curas solo funcionan en tu forma normal, no en Forma de oso, Forma felina, Forma acuática ni Forma de viaje. Sal primero de la forma: pulsa otra vez la misma tecla de forma (Ctrl-1 para el oso, Ctrl-2 para el felino). O pulsa **C**: en Forma de oso o Forma felina sales de la forma y te pones Rejuvenecimiento.
+- Pulsar una cura mientras estás en una forma. Tus curas solo funcionan en tu forma normal, no en Forma de oso, Forma felina, Forma acuática ni Forma de viaje. Sal primero de la forma: pulsa otra vez la misma tecla de forma (Ctrl-1 para el oso, Ctrl-2 para el felino). O pulsa **C**: en Forma de oso o Forma felina sales de la forma y te pones Rejuvenecimiento (en la distribución 12 x 4, desde el nivel 36 en Forma de oso **C** es Regeneración frenética: sigues siendo oso).
 - En Forma de lechúcico lunar (un talento, como pronto en el nivel 40) tus hechizos de ataque funcionan, pero tus curas no.
 - Lo que sí funciona en una forma: pociones, Piel de corteza, Fuego feérico y el hechizo de tu raza.]] },
 	},
@@ -423,15 +423,16 @@ Saca al demonio (bloque D; todos menos el Diablillo necesitan un Fragmento de al
 			{ band = 2, title = "Oso: tanque", body = [[
 Desde el nivel 10 (Forma de oso, de una misión). El **tanque** es al que golpean los enemigos, para que el resto del grupo esté a salvo. Para subir de nivel, las guías dicen que el felino es más cómodo; el oso es útil del 10 al 20, y para tanquear en calabozos. El oso usa **Ira**: la consigues cuando golpeas y cuando te golpean.
 **Orden sencillo:**
+Antes del combate, como lanzador: Marca de lo Salvaje (**Shift-X**) y Espinas (**Shift-Z**).
 1. Enfurecer (**Q**, desde el 12) justo antes del pull: Ira al instante y más durante 10 segundos, para que tus ataques de Ira puedan empezar enseguida. Reutilización de 1 minuto.
-2. Haz **pull** con Fuego feérico (**5**, desde el 18) o Carga feral (**E**, desde el 20). **Pull** = golpear a un enemigo desde lejos, para que venga hacia ti.
+2. Haz **pull** con Fuego feérico (**5**, desde el 18). **Pull** = golpear a un enemigo desde lejos, para que venga hacia ti.
 3. Rugido desmoralizador (**Shift-2**) una vez.
-4. Mordedura primigenia (**3**, desde el 40) cada vez que esté lista.
-5. Lacerar (**2**, desde el 25) hasta que tenga 5 acumulaciones.
+4. Mordedura primigenia (**3**, desde el 40, un talento) cada vez que esté lista.
+5. Lacerar (**2**, desde el 25, un talento) hasta que tenga 5 acumulaciones. El consejo de talentos de MH sigue al felino: si tanqueas, elige tú mismo Lacerar y Mordedura primigenia.
 6. Ira de sobra: Magullar (**1**) contra un enemigo, Flagelo (**4**, desde el 16) contra dos o más.
 7. Bramido (**F**) cuando un enemigo golpea a otra persona.
 **Cada 10 niveles:**
-- 10: Forma de oso (**Ctrl-1**), Magullar (**1**), Bramido (**F**), Rugido desmoralizador (**Shift-2**). Luego Enfurecer (**Q**) en el 12, Azote (**V**) en el 14, Flagelo (**4**) en el 16, Fuego feérico (**5**) en el 18. Magullar gana un rango más fuerte cada 8 niveles (18, 26, 34, 42, 50, 58).
+- 10: Forma de oso (**Ctrl-1**), Magullar (**1**) y Bramido (**F**) con la misión; Rugido desmoralizador (**Shift-2**) de tu instructor. Luego Enfurecer (**Q**) en el 12, Azote (**V**) en el 14, Flagelo (**4**) en el 16, Fuego feérico (**5**) en el 18. Magullar gana un rango más fuerte cada 8 niveles (18, 26, 34, 42, 50, 58).
 - 20: Carga feral (**E**, un talento): cargas contra el enemigo y no puede moverse ni lanzar hechizos durante 4 segundos. Reutilización de 15 segundos. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
 - 30: Líder de la manada (un talento). Antes: Lacerar (**2**, un talento) en el 25, Rugido desafiante (**Shift-F**) en el 28.
 - 40: Forma de oso temible sustituye a Forma de oso en **Ctrl-1**. Mordedura primigenia (**3**, un talento). Antes: Regeneración frenética (**X**) en el 36: convierte la Ira en salud.
@@ -439,12 +440,13 @@ Desde el nivel 10 (Forma de oso, de una misión). El **tanque** es al que golpea
 - 60: otra vez rangos más fuertes; nada nuevo para este rol.
 **Errores de principiante:**
 - Carga feral cuando el enemigo está a menos de 8 metros. Ahí no funciona.
-- Enfurecer (**Q**) mientras recibes golpes fuertes. Te da Ira, pero tienes un 27% menos de armadura.
-- Cambiar de forma una y otra vez en combate. Cada cambio a Forma de oso o Forma felina cuesta algo más de la mitad de tu maná base, y empiezas con 0 de Ira. Si sales de la forma, pierdes tu Ira. Fuera de combate, tu maná sí vuelve mientras sigues en la forma. Para ver tu maná en la forma: Esc > Opciones > Combate > Demostración de recursos personal. Debajo de tu personaje verás tu Ira y, debajo, tu maná; con el Modo de edición puedes moverlo.]] },
+- Enfurecer (**Q**) mientras recibes golpes fuertes. Te da Ira, pero tienes un 27% menos de armadura base (un 16% en Forma de oso temible).
+- Cambiar de forma una y otra vez en combate. Cada cambio a Forma de oso o Forma felina cuesta algo más de la mitad de tu maná base, y empiezas con 0 de Ira (10 con el talento Furor). Si sales de la forma, pierdes tu Ira. Fuera de combate, tu maná sí vuelve mientras sigues en la forma. Para ver tu maná en la forma: Esc > Opciones > Combate > Demostración de recursos personal. Debajo de tu personaje verás tu Ira y, debajo, tu maná; con el Modo de edición puedes moverlo.]] },
 			{ band = 2, title = "Felino: daño cuerpo a cuerpo", body = [[
 Desde el nivel 20 (Forma felina, de una misión; Zarpa, Acechar y Destripar vienen con ella, Triturar lo compras a tu instructor). Para subir de nivel es la primera opción de las guías: dicen que es la más rápida y la más cómoda. El felino usa **Energía**, que se rellena sola. Tus golpes te dan **puntos de combo** (hasta 5); un **remate** los gasta todos.
 **Orden sencillo:**
-1. Acechar (**Shift-R**), y luego abre con Triturar (**3**) por la espalda, o con Zarpa (**1**) de frente. **Acechar** = moverte a escondidas, para que el enemigo no te vea.
+Antes del combate, como lanzador: Marca de lo Salvaje (**Shift-X**) y Espinas (**Shift-Z**).
+1. Acechar (**Shift-R**), y luego abre con Triturar (**3**) por la espalda, o con Zarpa (**1**) de frente. Desde el 32: Devastar (bloque D) por la espalda en lugar de Triturar. **Acechar** = moverte a escondidas, para que el enemigo no te vea.
 2. Arañazo (**2**, desde el 24), pero no cuando el enemigo está casi muerto.
 3. Zarpa (**1**) para puntos de combo; Triturar (**3**) cuando estás detrás del enemigo.
 4. Con 4-5 puntos de combo: Destripar (**4**) si el enemigo va a vivir mucho; si no, Mordedura feroz (**X**, desde el 24).
@@ -462,16 +464,18 @@ Desde el nivel 20 (Forma felina, de una misión; Zarpa, Acechar y Destripar vien
 			{ band = 1, title = "Equilibrio: daño a distancia", body = [[
 Desde el nivel 1: Cólera la tienes desde el principio, Fuego lunar llega en el 4. Forma de lechúcico lunar es un talento, como pronto en el 40. Las guías dicen que subir de nivel como Equilibrio funciona, pero es más lento que el felino. Algunas guías toman Forma de lechúcico lunar más tarde (Zygor en el 53): el 40 no es una regla.
 **Orden sencillo:**
-1. Fuego estelar (**3**, desde el 20) para abrir contra un enemigo.
+Antes del combate: Marca de lo Salvaje (**Shift-X**) y Espinas (**Shift-Z**).
+1. Cólera (**1**) para hacer pull, o Fuego lunar (**2**) donde hay muchos jugadores.
 2. Fuego lunar (**2**).
 3. Enjambre de insectos (**4**, desde el 25).
-4. Cólera (**1**) como relleno. Con Eclipse (desde el 30): Cólera acumula cargas, y luego Fuego estelar (**3**).
-5. Huracán (**Shift-1**, desde el 40) contra grupos.
+4. Cólera (**1**) como relleno.
+5. Huracán (**Shift-1**, desde el 40) contra 3 o más.
+Con Eclipse (3 puntos, desde el 32): una Cólera, y luego dos Fuego estelar (**3**, desde el 20). Antes de Eclipse, deja Fuego estelar de lado.
 ¿Poco maná? Sigue con Cólera: es barata.
 **Cada 10 niveles:**
 - 10: Cólera (**1**), Fuego lunar (**2**), Espinas (**Shift-Z**), Raíces enredadoras (**V**), Trabazón con la Naturaleza (**X**).
 - 20: Fuego estelar (**3**). Augurio de claridad es pasivo: no tiene tecla.
-- 30: Eclipse (un talento): Cólera hace más rápidos tus 2 siguientes Fuego estelar. Antes: Enjambre de insectos (**4**, un talento) en el 25. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
+- 30: Eclipse (un talento, 3 puntos, los 3 como pronto en el 32): Cólera hace más rápidos tus 2 siguientes Fuego estelar. Antes: Enjambre de insectos (**4**, un talento) en el 25. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
 - 40: Forma de lechúcico lunar (**Ctrl-3**, un talento): cuesta maná, da a tu grupo +3% de crítico (**crítico** = un golpe de suerte, más fuerte), pero en ella no hay curas. Huracán (**Shift-1**), Estimular (**F1**).
 - 50: rangos más fuertes de Huracán y Fuego estelar. Piel de corteza (**Z**) en el 44.
 - 60: otra vez rangos más fuertes; nada nuevo para este rol.
@@ -481,18 +485,19 @@ Desde el nivel 1: Cólera la tienes desde el principio, Fuego lunar llega en el 
 			{ band = 3, title = "Restauración: sanador", body = [[
 Desde el nivel 1: Toque de sanación lo tienes desde el principio. Las guías no aconsejan curar para subir de nivel en solitario (los enemigos mueren despacio): sube de nivel con Cólera y Fuego lunar, y cura en calabozos. Un **HoT** es una cura que cura poco a poco.
 **Orden sencillo (en grupo):**
+Antes del combate: Marca de lo Salvaje (**Shift-X**; Don de lo Salvaje en grupo) y Espinas (**Shift-Z**) en el tanque.
 1. Rejuvenecimiento (**F4**) en el tanque.
-2. Recrecimiento (**F2**) en alguien con poca salud.
+2. Recrecimiento (**F2**, desde el 12) en alguien con poca salud.
 3. Alivio presto (**Shift-F1**, desde el 25): solo en alguien que tiene tu Rejuvenecimiento o tu Recrecimiento.
 4. Crecimiento salvaje (**Shift-2**, desde el 40) cuando varias personas reciben daño.
 5. Toque de sanación (**C**) contra mucho daño. Emergencia: Presteza de la Naturaleza (**Shift-3**, desde el 30), y luego Toque de sanación.
 6. Estimular (**F1**, desde el 40) cuando te queda poco maná.
 **Cada 10 niveles:**
-- 10: Toque de sanación (**C**), Rejuvenecimiento (**F4**). Luego Recrecimiento (**F2**) y Revivir (**F3**, fuera de combate) en el 12, Curar envenenamiento (**Shift-C**) en el 14.
+- 10: Toque de sanación (**C**), Rejuvenecimiento (**F4**). Luego Recrecimiento (**F2**) y Revivir (**F3**, fuera de combate) en el 12, Curar envenenamiento (**Shift-C**, de una misión) en el 14.
 - 20: Renacer (**F3**, en combate). Luego Eliminar maldición (**Shift-V**) en el 24, Suprimir veneno (**Shift-C**) en el 26.
 - 30: Presteza de la Naturaleza (**Shift-3**, un talento), Tranquilidad (**Q**). Antes: Alivio presto (**Shift-F1**, un talento) en el 25. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
 - 40: Crecimiento salvaje (**Shift-2**, un talento), Estimular (**F1**).
-- 50: Don de lo Salvaje (**Shift-X**), un Crecimiento salvaje más fuerte.
+- 50: Don de lo Salvaje (**Shift-X** en grupo): de un libro (Libro: Don de lo Salvaje, un botín raro de calabozo o de la Casa de subastas), no de tu instructor; necesita Frutos silvestres. Un Crecimiento salvaje más fuerte.
 - 60: otra vez rangos más fuertes; nada nuevo para este rol.
 **Errores de principiante:**
 - Curar en una forma. Las curas solo funcionan en tu forma normal.

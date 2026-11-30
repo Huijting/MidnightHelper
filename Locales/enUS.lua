@@ -8361,6 +8361,13 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_ORDER1 = "Order now, 1 enemy:",
 	-- 30 Nov 2026: the cat's Faerie Fire is a line, not a step (it breaks Prowl; Rob GEMETEN)
 	FHOWTO_EARLY_FF_CAT_FMT = "Tough enemy? %s (%s) after your opener: cast before it, it breaks Prowl.",
+	-- 30 Nov 2026 (Druid check, Rob: "ik volg uiteraard je advies"): Balance Starfire with Eclipse (F4), Bear Feral
+	-- Charge on a far enemy (T11), Resto alone (F3), the Druid's buffs only as a caster (T1)
+	-- the spell names in ECLIPSE (Eclipse, Wrath) and SOLO (Moonfire) come from the client (ORDER_EXTRA `names`)
+	FHOWTO_EARLY_ECLIPSE_FMT = "%s (3 points)? One %s, then two %s (%s).",
+	FHOWTO_EARLY_FAR_FMT = "Enemy 8 to 25 yards away? %s (%s): you charge it, it cannot move or cast for 4 seconds.",
+	FHOWTO_EARLY_SOLO_FMT = "Alone, nobody to heal? Level as a caster: %s, then %s (%s).",
+	FHOWTO_EARLY_KEEP_CASTER = "(as a caster, before Bear or Cat Form)",
 	-- 30 Nov 2026: a form you reached by level but get from a class quest (Rob, Druid 20 without Cat Form)
 	FHOWTO_EARLY_CQ_FMT = "**You get %s from a class quest: do it now.** Until then you play as before.",
 	FHOWTO_EARLY_CQ_AT_FMT = "Next step: %s, %s.",
