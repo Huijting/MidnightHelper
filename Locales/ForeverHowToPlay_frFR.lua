@@ -107,7 +107,7 @@ D'abord Eclat lunaire (2), puis Colère (1) jusqu'à ce que l'ennemi soit mort. 
 		{ "Ce qui vient plus tard", [[
 - 12 : Rétablissement sur F2 (soin rapide). Ressusciter sur F3 : ramène un ami mort, seulement hors combat.
 - 16 : Forme aquatique (via une quête) sur R quand tu nages. 18 : Lucioles sur 5 (marche dans la plupart des formes, mais pas en Forme de voyage ni en Forme aquatique), Hibernation sur Shift-Q.
-- 20 : Forme de félin (via une quête) sur Ctrl-2, avec Griffe, Lambeau, Déchirure et Rôder. Charge farouche sur E (un talent, au plus tôt au niveau 20). Feu stellaire sur 3. En combat, F3 devient Renaissance.
+- 20 : Forme de félin (via une quête) sur Ctrl-2, avec Griffe, Déchirure et Rôder ; Lambeau, tu l'achètes chez ton maître de classe. Charge farouche sur E (un talent, au plus tôt au niveau 20). Feu stellaire sur 3. En combat, F3 devient Renaissance.
 - 30 : Forme de voyage sur R (pour te déplacer), Tranquillité sur Q. 40 : Forme d’ours redoutable (remplace Forme d’ours sur Ctrl-1), Innervation sur F1.
 - 44 : Ecorce sur Z, dans toutes les formes.]] },
 		{ "Erreurs de débutant", [[
@@ -442,17 +442,16 @@ Dès le niveau 10 (Forme d’ours, via une quête). Le **tank**, c'est celui que
 - Enrager (**Q**) pendant que tu prends de gros coups. Ça donne de la Rage, mais tu as 27 % d'armure en moins.
 - Changer de forme sans arrêt pendant un combat. Chaque passage en Forme d’ours ou en Forme de félin coûte un peu plus de la moitié de ton mana de base, et tu commences avec 0 Rage. Quitte la forme et ta Rage disparaît. Hors combat, ton mana revient bien pendant que tu restes dans la forme. Pour voir ton mana dans la forme : Échap > Options > Combat > Affichage de la ressource personnelle. Sous ton personnage, tu vois alors ta Rage et, en dessous, ton mana ; le Mode Édition permet de le déplacer.]] },
 			{ band = 2, title = "Félin : dégâts au corps à corps", body = [[
-Dès le niveau 20 (Forme de félin, via une quête ; Rôder vient avec). Pour monter de niveau, c'est le premier choix des guides : ils le disent le plus rapide et le plus agréable. Le félin utilise l'**Énergie**, qui se remplit toute seule. Tes coups te donnent des **points de combo** (jusqu'à 5) ; un **coup de grâce** les utilise tous.
+Dès le niveau 20 (Forme de félin, via une quête ; Griffe, Rôder et Déchirure viennent avec, et tu achètes Lambeau chez ton maître de classe). Pour monter de niveau, c'est le premier choix des guides : ils le disent le plus rapide et le plus agréable. Le félin utilise l'**Énergie**, qui se remplit toute seule. Tes coups te donnent des **points de combo** (jusqu'à 5) ; un **coup de grâce** les utilise tous.
 **Ordre simple :**
-1. Rôder (**Shift-R**), puis ouvre avec Lambeau (**3**) par derrière. **Rôder** = avancer en douce, pour que l'ennemi ne te voie pas.
-2. Lucioles (**5**) sur les ennemis coriaces.
-3. Griffure (**2**, dès 24), mais pas quand l'ennemi est presque mort.
-4. Griffe (**1**) pour les points de combo ; Lambeau (**3**) quand tu es derrière l'ennemi.
-5. À 4-5 points de combo : Déchirure (**4**) si l'ennemi va vivre longtemps, sinon Morsure féroce (**X**, dès 24).
-6. Puissance fluctuante (**Q**, dès 40) quand ton Énergie est sous 50.
+1. Rôder (**Shift-R**), puis ouvre avec Lambeau (**3**) par derrière, ou avec Griffe (**1**) de face. **Rôder** = avancer en douce, pour que l'ennemi ne te voie pas.
+2. Griffure (**2**, dès 24), mais pas quand l'ennemi est presque mort.
+3. Griffe (**1**) pour les points de combo ; Lambeau (**3**) quand tu es derrière l'ennemi.
+4. À 4-5 points de combo : Déchirure (**4**) si l'ennemi va vivre longtemps, sinon Morsure féroce (**X**, dès 24).
+5. Puissance fluctuante (**Q**, dès 40) quand ton Énergie est sous 50.
 **Tous les 10 niveaux :**
 - 10 : rien de nouveau pour ce rôle (le félin arrive au 20).
-- 20 : Forme de félin (**Ctrl-2**), Griffe (**1**), Lambeau (**3**, par derrière), Déchirure (**4**), Rôder (**Shift-R**). Charge farouche (**E**, un talent) : en félin, tu bondis derrière l'ennemi. Augure de clarté est passif : pas de touche.
+- 20 : Forme de félin (**Ctrl-2**), Griffe (**1**), Déchirure (**4**), Rôder (**Shift-R**) avec la quête ; Lambeau (**3**, par derrière) chez ton maître de classe. Charge farouche (**E**, un talent) : en félin, tu bondis derrière l'ennemi. Augure de clarté est passif : pas de touche.
 - 30 : Chef de la meute (un talent). Avant ça : Griffure (**2**) et Morsure féroce (**X**) au 24, Célérité (**R**) au 26, Dérobade (**F**) au 28.
 - 40 : Puissance fluctuante (**Q**, un talent) : 40 Énergie contre du mana, cooldown 8 secondes, en félin seulement. Avant ça : Ravage (bloc D) au 32, Traquenard (**V**, depuis Rôder, un étourdissement) au 36. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.
 - 50 : rangs plus forts de Morsure féroce, Déchirure et Lambeau ; rien de nouveau pour ce rôle.

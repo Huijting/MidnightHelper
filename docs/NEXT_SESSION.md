@@ -1,5 +1,25 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): Cat 20-23-volgorde + 3 reparaties; class_check-variant "vers" (`/reload`; geen tag)
+
+Rob via Sparring: *"Ja, voor die kat-volgorde met thread [= Shred], die nog open stond."* (a) `NotYetLine`/`SpellsIn`
+leest spellnamen vanaf 3 letters (GEMETEN: 2 van 487 = Rip, Sap; Rip kwam nooit in de rij). (b) `NewSpell`: een `req`
+die een vorige rank is = overslaan (zoals eerst); een `req` op een ANDERE spell (Shred/Rake/FB → Cat Form; Bear-spells →
+Bear Form) = tonen zodra je die kent. Voor/na-dump: "Next" verandert bij alle classes (meer echte nieuwe spells, bv.
+Nature's Grasp 10, Create Soulstone 18); twijfel: Mage "Conjure Mana Jade" (req Agate) telt nu als nieuw. (c) Cat-tekst:
+Shred "bij je trainer" (intro, klassetekst level 20, Per 10 levels), stap 1 "of Claw van voren", Faerie Fire uit de
+volgorde → situatieregel alleen voor de Cat (`FHOWTO_EARLY_FF_CAT_FMT`, 7 packs; skip nu per vorm, de Bear houdt Faerie
+Fire als pull). How you play in 7 ForeverHowToPlay-packs (mh-writer, niet nagekeken; twijfel es "de tu instructor", fr
+lange intro). Offline (Robs spellbook): Cat 20 = Prowl → Claw → Rip + FF-regel + "Learn now: Shred"; met Shred Prowl →
+Shred → Claw → Rip; Bear houdt FF. class_check: nieuwe variant **"vers"** (net gelevelled, trainer niet bezocht; C1/C8/C9)
+vond vóór de fix precies Robs Prowl → Faerie Fire (C8 Druid 20 vers); na de fix weg, Druid C9 weg. Nu 15 FOUT (Warrior C1
+1-4 ook "vers", 3× C10-tekst) + 113 NAKIJKEN.
+Controleronde Druid (stap 3, eerste helper): `C:\Users\RobHu\Tools\verhuizing\controleronde-druid-30-11.md`, 8 FOUT + 13
+TWIJFEL (F1/F2 = deze Cat-fix; F3 Resto-rij zonder heals, F4 Balance Starfire-opener, F5 Hurricane/Innervate bij
+vormen, F6 Growl bij niet-Bear (oude indeling), F7 Demo Roar "met de Bear-quest", F8 C-tekst Bear 36+). Lacerate/Insect
+Swarm "25" = talent 15 punten (TraitCond): class_check-C10 vals alarm, nog repareren. Tweede, onafhankelijke helper: nog
+te doen; reparaties pas na ja.
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): controleplan stap 2 — class_check C8, C9, C10 (alleen melden, niets gerepareerd)
 
 `tools/class_check.py` + dump: **C8** afstand-cast direct na Prowl/Stealth in de rij (DB2 SpellMisc RangeIndex ≠ 2 en geen

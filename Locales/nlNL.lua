@@ -6212,6 +6212,7 @@ ns._mhLocales.nlNL = {
 	FHOWTO_EARLY_NOW_FMT = "Nu (level %d):",
 	FHOWTO_EARLY_ORDER = "Volgorde nu:",
 	FHOWTO_EARLY_ORDER1 = "Volgorde nu, 1 vijand:",
+	FHOWTO_EARLY_FF_CAT_FMT = "Taaie vijand? %s (%s) na je opener: ervoor haalt hij je uit Prowl.",
 	FHOWTO_EARLY_CQ_FMT = "**%s krijg je met een class quest: doe die nu.** Tot dan speel je zoals eerst.",
 	FHOWTO_EARLY_CQ_AT_FMT = "Volgende stap: %s, %s.",
 	FHOWTO_EARLY_ORDER_AOE_FMT = "%d of meer vijanden:",

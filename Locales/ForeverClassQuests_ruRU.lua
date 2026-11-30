@@ -334,6 +334,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_NOW_FMT = "Сейчас (%d-й уровень):",
 	FHOWTO_EARLY_ORDER = "Порядок сейчас:",
 	FHOWTO_EARLY_ORDER1 = "Порядок сейчас, 1 враг:",
+	FHOWTO_EARLY_FF_CAT_FMT = "Сильный враг? %s (%s) после первого удара: раньше он снимает крадущийся режим.",
 	FHOWTO_EARLY_CQ_FMT = "**%s вы получите за классовое задание: выполните его сейчас.** До тех пор играйте как раньше.",
 	FHOWTO_EARLY_CQ_AT_FMT = "Следующий шаг: %s, %s.",
 	FHOWTO_EARLY_ORDER_AOE_FMT = "%d врага или больше:",

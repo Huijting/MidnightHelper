@@ -107,7 +107,7 @@ Primero Fuego lunar (2), luego Cólera (1) hasta que el enemigo muera. ¿Poca sa
 		{ "Lo que llega después", [[
 - 12: Recrecimiento en F2 (cura rápida). Revivir en F3: trae de vuelta a un amigo muerto, solo fuera de combate.
 - 16: Forma acuática (de una misión) en R mientras nadas. 18: Fuego feérico en 5 (funciona en casi todas las formas, pero no en Forma de viaje ni en Forma acuática), Hibernar en Shift-Q.
-- 20: Forma felina (de una misión) en Ctrl-2, con Zarpa, Triturar, Destripar y Acechar. Carga feral en E (un talento, como pronto en el nivel 20). Fuego estelar en 3. En combate, F3 pasa a ser Renacer.
+- 20: Forma felina (de una misión) en Ctrl-2, con Zarpa, Destripar y Acechar; Triturar lo compras a tu instructor. Carga feral en E (un talento, como pronto en el nivel 20). Fuego estelar en 3. En combate, F3 pasa a ser Renacer.
 - 30: Forma de viaje en R (para desplazarte), Tranquilidad en Q. 40: Forma de oso temible (sustituye a Forma de oso en Ctrl-1), Estimular en F1.
 - 44: Piel de corteza en Z, en todas las formas.]] },
 		{ "Errores de principiante", [[
@@ -442,17 +442,16 @@ Desde el nivel 10 (Forma de oso, de una misión). El **tanque** es al que golpea
 - Enfurecer (**Q**) mientras recibes golpes fuertes. Te da Ira, pero tienes un 27% menos de armadura.
 - Cambiar de forma una y otra vez en combate. Cada cambio a Forma de oso o Forma felina cuesta algo más de la mitad de tu maná base, y empiezas con 0 de Ira. Si sales de la forma, pierdes tu Ira. Fuera de combate, tu maná sí vuelve mientras sigues en la forma. Para ver tu maná en la forma: Esc > Opciones > Combate > Demostración de recursos personal. Debajo de tu personaje verás tu Ira y, debajo, tu maná; con el Modo de edición puedes moverlo.]] },
 			{ band = 2, title = "Felino: daño cuerpo a cuerpo", body = [[
-Desde el nivel 20 (Forma felina, de una misión; Acechar viene con ella). Para subir de nivel es la primera opción de las guías: dicen que es la más rápida y la más cómoda. El felino usa **Energía**, que se rellena sola. Tus golpes te dan **puntos de combo** (hasta 5); un **remate** los gasta todos.
+Desde el nivel 20 (Forma felina, de una misión; Zarpa, Acechar y Destripar vienen con ella, Triturar lo compras a tu instructor). Para subir de nivel es la primera opción de las guías: dicen que es la más rápida y la más cómoda. El felino usa **Energía**, que se rellena sola. Tus golpes te dan **puntos de combo** (hasta 5); un **remate** los gasta todos.
 **Orden sencillo:**
-1. Acechar (**Shift-R**), y luego abre con Triturar (**3**) por la espalda. **Acechar** = moverte a escondidas, para que el enemigo no te vea.
-2. Fuego feérico (**5**) contra enemigos duros.
-3. Arañazo (**2**, desde el 24), pero no cuando el enemigo está casi muerto.
-4. Zarpa (**1**) para puntos de combo; Triturar (**3**) cuando estás detrás del enemigo.
-5. Con 4-5 puntos de combo: Destripar (**4**) si el enemigo va a vivir mucho; si no, Mordedura feroz (**X**, desde el 24).
-6. Poder cambiante (**Q**, desde el 40) cuando tu Energía está por debajo de 50.
+1. Acechar (**Shift-R**), y luego abre con Triturar (**3**) por la espalda, o con Zarpa (**1**) de frente. **Acechar** = moverte a escondidas, para que el enemigo no te vea.
+2. Arañazo (**2**, desde el 24), pero no cuando el enemigo está casi muerto.
+3. Zarpa (**1**) para puntos de combo; Triturar (**3**) cuando estás detrás del enemigo.
+4. Con 4-5 puntos de combo: Destripar (**4**) si el enemigo va a vivir mucho; si no, Mordedura feroz (**X**, desde el 24).
+5. Poder cambiante (**Q**, desde el 40) cuando tu Energía está por debajo de 50.
 **Cada 10 niveles:**
 - 10: nada nuevo para este rol (el felino llega en el 20).
-- 20: Forma felina (**Ctrl-2**), Zarpa (**1**), Triturar (**3**, por la espalda), Destripar (**4**), Acechar (**Shift-R**). Carga feral (**E**, un talento): como felino saltas detrás del enemigo. Augurio de claridad es pasivo: no tiene tecla.
+- 20: Forma felina (**Ctrl-2**), Zarpa (**1**), Destripar (**4**), Acechar (**Shift-R**) con la misión; Triturar (**3**, por la espalda) de tu instructor. Carga feral (**E**, un talento): como felino saltas detrás del enemigo. Augurio de claridad es pasivo: no tiene tecla.
 - 30: Líder de la manada (un talento). Antes: Arañazo (**2**) y Mordedura feroz (**X**) en el 24, Carrerilla (**R**) en el 26, Agazapar (**F**) en el 28.
 - 40: Poder cambiante (**Q**, un talento): 40 de Energía a cambio de maná, reutilización de 8 segundos, solo como felino. Antes: Devastar (bloque D) en el 32, Abalanzarse (**V**, desde Acechar, un aturdimiento) en el 36. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
 - 50: rangos más fuertes de Mordedura feroz, Destripar y Triturar; nada nuevo para este rol.

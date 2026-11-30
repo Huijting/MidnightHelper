@@ -106,7 +106,7 @@ Mondfeuer (2) zuerst, dann Zorn (1), bis der Gegner tot ist. Wenig Gesundheit? V
 		{ "Was später kommt", [[
 - 12: Nachwachsen auf F2 (schnelle Heilung). Wiederbelebung (ab Rang 2: Wiederbeleben) auf F3: holt einen toten Freund zurück, nur außerhalb eines Kampfes.
 - 16: Wassergestalt (aus einer Quest) auf R, während du schwimmst. 18: Feenfeuer auf 5 (wirkt in den meisten Gestalten, aber nicht in Reisegestalt oder Wassergestalt), Winterschlaf auf Shift-Q.
-- 20: Katzengestalt (aus einer Quest) auf Ctrl-2, mit Klaue, Schreddern, Zerfetzen und Schleichen. Wilde Attacke auf E (ein Talent, frühestens 20). Sternenfeuer auf 3. Im Kampf wird F3 zu Wiedergeburt.
+- 20: Katzengestalt (aus einer Quest) auf Ctrl-2, mit Klaue, Zerfetzen und Schleichen; Schreddern kaufst du bei deinem Lehrer. Wilde Attacke auf E (ein Talent, frühestens 20). Sternenfeuer auf 3. Im Kampf wird F3 zu Wiedergeburt.
 - 30: Reisegestalt auf R (zum Reisen), Gelassenheit auf Q. 40: Terrorbärengestalt (ersetzt Bärengestalt auf Ctrl-1), Anregen auf F1.
 - 44: Baumrinde auf Z, in jeder Gestalt.]] },
 		{ "Anfängerfehler", [[
@@ -441,17 +441,16 @@ Ab Stufe 10 (Bärengestalt, aus einer Quest). Ein **Tank** ist der, den die Gegn
 - Wutanfall (**Q**), während du harte Treffer bekommst. Er gibt Wut, aber du hast 27% weniger Rüstung.
 - Im Kampf die Gestalt hin und her wechseln. Jeder Wechsel in Bärengestalt oder Katzengestalt kostet gut die Hälfte deines Grundmanas, und du startest mit 0 Wut. Verlässt du die Gestalt, ist deine Wut weg. Außerhalb eines Kampfes kommt dein Mana aber zurück, während du in der Gestalt bleibst. Dein Mana in der Gestalt sehen: Esc > Optionen > Kampf > Persönliche Ressourcenanzeige. Unter deinem Charakter siehst du dann deine Wut und darunter dein Mana; im Bearbeitungsmodus verschiebst du sie.]] },
 			{ band = 2, title = "Katze: Schaden aus der Nähe", body = [[
-Ab Stufe 20 (Katzengestalt, aus einer Quest; Schleichen bekommst du dazu). Zum Leveln ist sie die erste Wahl der Guides: Sie nennen sie die schnellste und die angenehmste. Die Katze nutzt **Energie**, die sich von selbst füllt. Deine Treffer geben **Combopunkte** (bis zu 5); ein **Finisher** verbraucht sie alle.
+Ab Stufe 20 (Katzengestalt, aus einer Quest; Klaue, Schleichen und Zerfetzen bekommst du dazu, Schreddern kaufst du bei deinem Lehrer). Zum Leveln ist sie die erste Wahl der Guides: Sie nennen sie die schnellste und die angenehmste. Die Katze nutzt **Energie**, die sich von selbst füllt. Deine Treffer geben **Combopunkte** (bis zu 5); ein **Finisher** verbraucht sie alle.
 **Einfache Reihenfolge:**
-1. Schleichen (**Shift-R**), dann von hinten mit Schreddern (**3**) eröffnen. **Schleichen** = sich anschleichen, damit der Gegner dich nicht sieht.
-2. Feenfeuer (**5**) auf zähe Gegner.
-3. Krallenhieb (**2**, ab 24), aber nicht, wenn der Gegner fast tot ist.
-4. Klaue (**1**) für Combopunkte; Schreddern (**3**), wenn du hinter dem Gegner stehst.
-5. Bei 4-5 Combopunkten: Zerfetzen (**4**), wenn der Gegner noch lange lebt, sonst Wilder Biss (**X**, ab 24).
-6. Machtverschiebung (**Q**, ab 40), wenn deine Energie unter 50 ist.
+1. Schleichen (**Shift-R**), dann von hinten mit Schreddern (**3**) eröffnen, oder von vorn mit Klaue (**1**). **Schleichen** = sich anschleichen, damit der Gegner dich nicht sieht.
+2. Krallenhieb (**2**, ab 24), aber nicht, wenn der Gegner fast tot ist.
+3. Klaue (**1**) für Combopunkte; Schreddern (**3**), wenn du hinter dem Gegner stehst.
+4. Bei 4-5 Combopunkten: Zerfetzen (**4**), wenn der Gegner noch lange lebt, sonst Wilder Biss (**X**, ab 24).
+5. Machtverschiebung (**Q**, ab 40), wenn deine Energie unter 50 ist.
 **Alle 10 Stufen:**
 - 10: nichts Neues für diese Rolle (die Katze kommt mit 20).
-- 20: Katzengestalt (**Ctrl-2**), Klaue (**1**), Schreddern (**3**, von hinten), Zerfetzen (**4**), Schleichen (**Shift-R**). Wilde Attacke (**E**, ein Talent): Als Katze springst du hinter den Gegner. Omen der Klarsicht ist passiv: keine Taste.
+- 20: Katzengestalt (**Ctrl-2**), Klaue (**1**), Zerfetzen (**4**), Schleichen (**Shift-R**) mit der Quest; Schreddern (**3**, von hinten) bei deinem Lehrer. Wilde Attacke (**E**, ein Talent): Als Katze springst du hinter den Gegner. Omen der Klarsicht ist passiv: keine Taste.
 - 30: Rudelführer (ein Talent). Davor: Krallenhieb (**2**) und Wilder Biss (**X**) mit 24, Spurt (**R**) mit 26, Ducken (**F**) mit 28.
 - 40: Machtverschiebung (**Q**, ein Talent): 40 Energie für Mana, Abklingzeit 8 Sekunden, nur als Katze. Davor: Verheeren (Block D) mit 32, Anspringen (**V**, aus Schleichen, eine Betäubung) mit 36. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
 - 50: stärkere Ränge von Wilder Biss, Zerfetzen und Schreddern; nichts Neues für diese Rolle.

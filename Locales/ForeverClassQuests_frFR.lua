@@ -321,6 +321,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_NOW_FMT = "Maintenant (niveau %d) :",
 	FHOWTO_EARLY_ORDER = "Ordre maintenant :",
 	FHOWTO_EARLY_ORDER1 = "Ordre maintenant, 1 ennemi :",
+	FHOWTO_EARLY_FF_CAT_FMT = "Ennemi coriace ? %s (%s) après ton ouverture : avant, il met fin à ta furtivité.",
 	FHOWTO_EARLY_CQ_FMT = "**Tu obtiens %s avec une quête de classe : fais-la maintenant.** D'ici là, tu joues comme avant.",
 	FHOWTO_EARLY_CQ_AT_FMT = "Étape suivante : %s, %s.",
 	FHOWTO_EARLY_ORDER_AOE_FMT = "%d ennemis ou plus :",

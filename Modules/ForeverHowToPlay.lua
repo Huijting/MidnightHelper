@@ -99,7 +99,7 @@ Moonfire (2) first, then Wrath (1) until the enemy is dead. Low on health? Rejuv
 		{ "What comes later", [[
 - 12: Regrowth on F2 (quick heal). Revive on F3: brings a dead friend back, outside a fight only.
 - 16: Aquatic Form (from a quest) on R while you swim. 18: Faerie Fire on 5 (works in most forms, but not in Travel or Aquatic Form), Hibernate on Shift-Q.
-- 20: Cat Form (from a quest) on Ctrl-2, with Claw, Shred, Rip and Prowl. Feral Charge on E (a talent, 20 at the earliest). Starfire on 3. In a fight, F3 becomes Rebirth.
+- 20: Cat Form (from a quest) on Ctrl-2, with Claw, Rip and Prowl; Shred you buy at your trainer. Feral Charge on E (a talent, 20 at the earliest). Starfire on 3. In a fight, F3 becomes Rebirth.
 - 30: Travel Form on R (for moving around), Tranquility on Q. 40: Dire Bear Form (replaces Bear Form on Ctrl-1), Innervate on F1.
 - 44: Barkskin on Z, in every form.]] },
 		{ "Beginner mistakes", [[
@@ -443,17 +443,16 @@ From level 10 (Bear Form, from a quest). A **tank** is the one the enemies hit, 
 - Enrage (**Q**) while you take heavy hits. It gives Rage, but you get 27% less armor.
 - Switching forms back and forth in a fight. Every switch to Bear or Cat Form costs a good half of your base mana, and you start with 0 Rage. Leave the form and your Rage is gone. Out of a fight your mana does come back while you stay in the form. To see your mana in the form: Esc > Options > Combat > Personal Resource Display. Under your character you then see your Rage with your mana below it; Edit Mode moves it.]] },
 		{ band = 2, title = "Cat: damage up close", form = "cat", body = [[
-From level 20 (Cat Form, from a quest; Prowl comes with it). For levelling it is the guides' first choice: they call it the fastest and the smoothest. The cat uses **Energy**, which fills up by itself. Your hits give **combo points** (up to 5); a **finisher** spends them all.
+From level 20 (Cat Form, from a quest; Claw, Prowl and Rip come with it, Shred you buy at your trainer). For levelling it is the guides' first choice: they call it the fastest and the smoothest. The cat uses **Energy**, which fills up by itself. Your hits give **combo points** (up to 5); a **finisher** spends them all.
 **Simple order:**
-1. Prowl (**Shift-R**), then open with Shred (**3**) from behind. **Prowl** = sneak, so the enemy does not see you.
-2. Faerie Fire (**5**) on tough enemies.
-3. Rake (**2**, from 24), but not when the enemy is almost dead.
-4. Claw (**1**) for combo points; Shred (**3**) when you stand behind the enemy.
-5. At 4-5 combo points: Rip (**4**) if the enemy will live long, otherwise Ferocious Bite (**X**, from 24).
-6. Shifting Power (**Q**, from 40) when your Energy is under 50.
+1. Prowl (**Shift-R**), then open with Shred (**3**) from behind, or Claw (**1**) from the front. **Prowl** = sneak, so the enemy does not see you.
+2. Rake (**2**, from 24), but not when the enemy is almost dead.
+3. Claw (**1**) for combo points; Shred (**3**) when you stand behind the enemy.
+4. At 4-5 combo points: Rip (**4**) if the enemy will live long, otherwise Ferocious Bite (**X**, from 24).
+5. Shifting Power (**Q**, from 40) when your Energy is under 50.
 **Per 10 levels:**
 - 10: nothing new for this role (the cat comes at 20).
-- 20: Cat Form (**Ctrl-2**), Claw (**1**), Shred (**3**, from behind), Rip (**4**), Prowl (**Shift-R**). Feral Charge (**E**, a talent): as a cat you leap behind the enemy. Omen of Clarity is passive: no key.
+- 20: Cat Form (**Ctrl-2**), Claw (**1**), Rip (**4**), Prowl (**Shift-R**) with the quest; Shred (**3**, from behind) at your trainer. Feral Charge (**E**, a talent): as a cat you leap behind the enemy. Omen of Clarity is passive: no key.
 - 30: Leader of the Pack (a talent). Before that: Rake (**2**) and Ferocious Bite (**X**) at 24, Dash (**R**) at 26, Cower (**F**) at 28.
 - 40: Shifting Power (**Q**, a talent): 40 Energy for mana, cooldown 8 seconds, cat only. Before that: Ravage (block D) at 32, Pounce (**V**, from Prowl, a stun) at 36. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
 - 50: stronger ranks of Ferocious Bite, Rip and Shred; nothing new for this role.
@@ -1740,8 +1739,11 @@ local function NotYetLine(token, english)
 		-- Every whole-name place of every name; then a shorter name that only stands INSIDE a longer one found here
 		-- ("Heal" in "Lesser Heal", "Shield" in "Power Word: Shield") is dropped.
 		local spots = {} -- { name, s, e }
+		-- 30 Nov 2026 (Rob via Sparring: "Ja, voor die kat-volgorde"): from 3 letters, not 4. GEMETEN: 2 of the 487 names
+		-- have 3 (Rip, Sap), and both were never found, so Rip never reached the Cat's row (class_check C9). FindWord keeps
+		-- a whole-word match ("Rip" is not found inside "Ripple").
 		for name in pairs(ns.FOREVER_SPELL_IDS) do
-			if #name >= 4 then
+			if #name >= 3 then
 				local from = 1
 				while true do
 					local s = FindWord(english, name, from)
@@ -2159,7 +2161,11 @@ local ORDER_EXTRA = {
 		{ "Swipe", "FHOWTO_EARLY_AOE2_FMT", form = "bear" },
 		-- 30 Nov 2026 (Rob via Sparring 30-11: "ja op je advies"; Bash 2 s stun from 14, GEMETEN DB2 71139 in ronde B):
 		-- only for the Bear role, like Swipe. That a stun stops a cast is AFGELEID (as for the Paladin's Hammer of Justice).
-		{ "Bash", "FHOWTO_EARLY_INTERRUPT_FMT", form = "bear" } } },
+		{ "Bash", "FHOWTO_EARLY_INTERRUPT_FMT", form = "bear" },
+		-- 30 Nov 2026 (Rob via Sparring: "Ja, voor die kat-volgorde"; Rob GEMETEN: Prowl → Faerie Fire breaks Prowl): for
+		-- the cat Faerie Fire is no step of the row (it stood right after Prowl when Shred was not bought yet) but a line:
+		-- after your opener. The bear keeps it as its pull (this skip is per form, see `skip` in EarlyBlock).
+		{ "Faerie Fire", "FHOWTO_EARLY_FF_CAT_FMT", form = "cat" } } },
 	ROGUE = { situ = { { "Evasion", "FHOWTO_EARLY_TROUBLE_FMT" } } },
 	-- situ = other "only in this situation" buttons of the Simple order, each with its own line (Rob's Warlock, 28 Nov:
 	-- "life tap staat ook in de volgorde, en eigenlijk moet je die gebruiken als je low op mana bent toch?"); the
@@ -2363,8 +2369,26 @@ local function KeyOfMap()
 	return keyOf
 end
 
+-- 30 Nov 2026 (Rob via Sparring: "Ja, voor die kat-volgorde"): `req` means two things in the trainer data. A higher
+-- rank needs its previous rank (same name): not new, skip as before. A NEW spell can need ANOTHER spell (Shred, Rake,
+-- Ferocious Bite need Cat Form 768): new, shown once you know that spell (before, they never showed in Learn now / Next).
 local function NewSpell(e, now)
-	return not (e.req and #e.req > 0) and not KnownAny({ e.id }) and not (now and now.byEn[e.n])
+	if KnownAny({ e.id }) or (now and now.byEn[e.n]) then
+		return false
+	end
+	if e.req and #e.req > 0 then
+		local ranks = {}
+		for _, id in ipairs(ns.FOREVER_SPELL_IDS and ns.FOREVER_SPELL_IDS[e.n] or {}) do
+			ranks[id] = true
+		end
+		for _, r in ipairs(e.req) do
+			if ranks[r] then
+				return false -- a higher rank
+			end
+		end
+		return KnownAny(e.req) -- another spell first (Cat Form): only once you know it
+	end
+	return true
 end
 
 -- Last "Learn now" sum and whether the purse was short, so PLAYER_MONEY only refreshes the page when it matters.
@@ -2612,7 +2636,11 @@ local function EarlyBlock(token, opt)
 			skip[extra.wand] = true
 		end
 		for _, s in ipairs(extra.situ or {}) do
-			skip[s[1]] = true
+			-- 30 Nov 2026: a line for one form only takes the spell out of THAT form's row (Faerie Fire: a line for the
+			-- cat, a step of the bear's pull)
+			if not s.form or s.form == form then
+				skip[s[1]] = true
+			end
 		end
 		local seq, keep = {}, {}
 		local seqK = {} -- the key entries of the row, for the next-swing lines below (30 Nov 2026)

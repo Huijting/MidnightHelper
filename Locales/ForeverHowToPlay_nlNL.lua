@@ -98,7 +98,7 @@ Eerst Moonfire (2), dan Wrath (1) tot de vijand dood is. Weinig health? Rejuvena
 		{ "Wat er later komt", [[
 - 12: Regrowth op F2 (snelle heal). Revive op F3: brengt een dode vriend terug, alleen buiten een gevecht.
 - 16: Aquatic Form (uit een quest) op R als je zwemt. 18: Faerie Fire op 5 (werkt in de meeste forms, maar niet in Travel of Aquatic Form), Hibernate op Shift-Q.
-- 20: Cat Form (uit een quest) op Ctrl-2, met Claw, Shred, Rip en Prowl. Feral Charge op E (een talent, op z'n vroegst 20). Starfire op 3. In een gevecht wordt F3 Rebirth.
+- 20: Cat Form (uit een quest) op Ctrl-2, met Claw, Rip en Prowl; Shred koop je bij je trainer. Feral Charge op E (een talent, op z'n vroegst 20). Starfire op 3. In een gevecht wordt F3 Rebirth.
 - 30: Travel Form op R (om je te verplaatsen), Tranquility op Q. 40: Dire Bear Form (vervangt Bear Form op Ctrl-1), Innervate op F1.
 - 44: Barkskin op Z, in elke form.]] },
 		{ "Beginnersfouten", [[
@@ -432,17 +432,16 @@ Vanaf level 10 (Bear Form, uit een quest). Een **tank** is degene die de vijande
 - Enrage (**Q**) terwijl je harde klappen krijgt. Hij geeft Rage, maar je krijgt 27% minder armor.
 - In een gevecht steeds van form wisselen. Elke wissel naar Bear Form of Cat Form kost ruim de helft van je basismana, en je begint met 0 Rage. Ga je uit de form, dan is je Rage weg. Buiten een gevecht komt je mana wel terug terwijl je in de form blijft. Je mana zien in de form: Esc > Options > Combat > Personal Resource Display. Onder je character zie je dan je Rage met je mana eronder; met Edit Mode zet je hem ergens anders.]] },
 			{ band = 2, title = "Kat: schade van dichtbij", body = [[
-Vanaf level 20 (Cat Form, uit een quest; Prowl krijg je erbij). Om te levelen is dit de eerste keus van de gidsen: ze noemen hem de snelste en de soepelste. De kat gebruikt **Energy**, die vanzelf vol loopt. Je klappen geven **combo points** (tot 5); een **finisher** gebruikt ze allemaal.
+Vanaf level 20 (Cat Form, uit een quest; Claw, Prowl en Rip krijg je erbij, Shred koop je bij je trainer). Om te levelen is dit de eerste keus van de gidsen: ze noemen hem de snelste en de soepelste. De kat gebruikt **Energy**, die vanzelf vol loopt. Je klappen geven **combo points** (tot 5); een **finisher** gebruikt ze allemaal.
 **Simpele volgorde:**
-1. Prowl (**Shift-R**), open dan met Shred (**3**) van achteren. **Prowl** = sluipen, zodat de vijand je niet ziet.
-2. Faerie Fire (**5**) op taaie vijanden.
-3. Rake (**2**, vanaf 24), maar niet als de vijand bijna dood is.
-4. Claw (**1**) voor combo points; Shred (**3**) als je achter de vijand staat.
-5. Bij 4-5 combo points: Rip (**4**) als de vijand nog lang leeft, anders Ferocious Bite (**X**, vanaf 24).
-6. Shifting Power (**Q**, vanaf 40) als je Energy onder de 50 is.
+1. Prowl (**Shift-R**), open dan met Shred (**3**) van achteren, of met Claw (**1**) van voren. **Prowl** = sluipen, zodat de vijand je niet ziet.
+2. Rake (**2**, vanaf 24), maar niet als de vijand bijna dood is.
+3. Claw (**1**) voor combo points; Shred (**3**) als je achter de vijand staat.
+4. Bij 4-5 combo points: Rip (**4**) als de vijand nog lang leeft, anders Ferocious Bite (**X**, vanaf 24).
+5. Shifting Power (**Q**, vanaf 40) als je Energy onder de 50 is.
 **Per 10 levels:**
 - 10: niets nieuws voor deze rol (de kat komt op 20).
-- 20: Cat Form (**Ctrl-2**), Claw (**1**), Shred (**3**, van achteren), Rip (**4**), Prowl (**Shift-R**). Feral Charge (**E**, een talent): als kat spring je achter de vijand. Omen of Clarity is passief: geen toets.
+- 20: Cat Form (**Ctrl-2**), Claw (**1**), Rip (**4**), Prowl (**Shift-R**) met de quest; Shred (**3**, van achteren) bij je trainer. Feral Charge (**E**, een talent): als kat spring je achter de vijand. Omen of Clarity is passief: geen toets.
 - 30: Leader of the Pack (een talent). Daarvoor: Rake (**2**) en Ferocious Bite (**X**) op 24, Dash (**R**) op 26, Cower (**F**) op 28.
 - 40: Shifting Power (**Q**, een talent): 40 Energy voor mana, cooldown 8 seconden, alleen als kat. Daarvoor: Ravage (blok D) op 32, Pounce (**V**, vanuit Prowl, een stun) op 36. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
 - 50: sterkere ranks van Ferocious Bite, Rip en Shred; niets nieuws voor deze rol.

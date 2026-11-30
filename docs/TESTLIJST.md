@@ -25,6 +25,13 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 30 nov — FOREVER Cat 20: nieuwe volgorde (`/reload`)
+
+- [ ] In Cat Form, Shred nog niet gekocht: "Order now" = Prowl (Shift-R) → Claw (1) → Rip (4). Faerie Fire staat er niet
+      meer in, maar als regel: "Tough enemy? Faerie Fire … after your opener".
+- [ ] "Learn now at your trainer" noemt **Shred**. Na het kopen: Prowl → Shred → Claw → Rip.
+- [ ] In Bear Form staat Faerie Fire nog wel in de rij (pull).
+
 ## 30 nov — FOREVER spellbook per character opslaan (controleplan stap 1, `/reload`)
 
 - [ ] Log op elk Forever-alt ~10 seconden in (niets doen), en log daarna uit. MH bewaart vanzelf welke spells elk

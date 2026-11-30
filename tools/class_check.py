@@ -86,6 +86,19 @@ def dump():
                               "body": p[5].replace(" || ", "\n")})
             elif t == "N":  # 30 Nov 2026 (step 2, C9): spells known on this screen
                 cur["known"] = set(x for x in p[1].split(",") if x)
+            elif t == "F":  # 30 Nov 2026: the same screen just after levelling, before the trainer
+                cur["fresh"] = {"lay": cur["lay"] + " vers", "cls": cur["cls"], "band": cur["band"], "lv": cur["lv"],
+                                "seq": [], "seq2": [], "keep": [], "situ": [], "known": set(), "dropped": int(p[1])}
+            elif t == "FQ":
+                cur["fresh"]["seq"].append({"en": p[2], "code": p[3], "label": p[4]})
+            elif t == "FP":
+                cur["fresh"]["seq2"].append({"en": p[2], "code": p[3], "label": p[4]})
+            elif t == "FK":
+                cur["fresh"]["keep"].append({"en": p[1], "code": p[2]})
+            elif t == "FU":
+                cur["fresh"]["situ"].append({"text": p[1], "ens": []})
+            elif t == "FN":
+                cur["fresh"]["known"] = set(x for x in p[1].split(",") if x)
             elif t == "S":
                 cur = {"lay": p[1], "cls": p[2], "band": int(p[3]), "lv": int(p[4]), "seq": [], "keep": [], "situ": [],
                        "seq2": [], "tips": {}, "macro": {}, "text": "", "err": None}
@@ -357,6 +370,32 @@ def main():
                 if known_sp and ("C9", cls, "") not in IGNORE:
                     rep.add("FOUT", "C9", s, "builds combo points (%s) but no finisher in the row, while you know %s"
                             % (", ".join(e for e in rows_en if is_builder(e)), ", ".join(known_sp)))
+        # 30 Nov 2026 (Sparring for Rob: "Ja op de extra variant zonder trainerbezoek"): C1, C8, C9 again on the same
+        # screen just after levelling, before the trainer (layout "<lay> vers"; Rob's Druid at 20 without Shred)
+        fs = s.get("fresh")
+        if fs:
+            fseq = fs["seq"]
+            fsitu = " ".join(u["text"] for u in fs["situ"])
+            if fseq and ctl["C1 rage"] and ctl["C1 combo"]:
+                first = fseq[0]["en"]
+                if rage(first) and "No Rage yet?" not in fsitu and not ({k["en"] for k in fs["keep"]} & RAGE_GIVERS) \
+                        and ("C1", cls, first) not in IGNORE:
+                    rep.add("FOUT", "C1", fs, "first step %s costs Rage and a fight starts with 0; no line explains it"
+                            % first)
+                if combo(first) and ("C1", cls, first) not in IGNORE:
+                    rep.add("FOUT", "C1", fs, "first step %s needs combo points and a fight starts with 0" % first)
+            if ctl["C8"]:
+                for row in (fseq, fs["seq2"]):
+                    why = c8([k["en"] for k in row])
+                    if why and ("C8", cls, "") not in IGNORE:
+                        rep.add("FOUT", "C8", fs, why)
+            if ctl["C9"]:
+                rows_en = [k["en"] for k in fseq + fs["seq2"]]
+                if any(is_builder(e) for e in rows_en) and not any(is_spender(e) for e in rows_en):
+                    known_sp = sorted(e for e in fs["known"] if is_spender(e))
+                    if known_sp and ("C9", cls, "") not in IGNORE:
+                        rep.add("FOUT", "C9", fs, "builds combo points (%s) but no finisher in the row, while you "
+                                "know %s" % (", ".join(e for e in rows_en if is_builder(e)), ", ".join(known_sp)))
         # C7: empty order without the class-quest spells
         for v in s.get("nq", []) if ctl["C7"] else []:
             why = c7(v)

@@ -17,6 +17,9 @@
 --   I<TAB>en<TAB>id,id                                 spell name -> ids (once, at the top)
 --   R<TAB>class<TAB>band<TAB>from<TAB>title<TAB>body   a role text (once per role; step 2 C10, 30 Nov 2026)
 --   N<TAB>name,name,…                                  the spells known on this screen (step 2 C9)
+--   F<TAB>n, then FQ/FP/FK/FU/FN                       the same screen just after levelling, before the trainer (n new
+--                                                      trainer spells of this level not known yet); same fields as
+--                                                      Q/P/K/U/N (30 Nov 2026, C1/C8/C9 "fresh")
 -- arg[1] = repo path with a trailing slash, arg[2] = output file. Only reads; never part of the addon (not in a .toc).
 local R, OUT = arg[1], arg[2]
 local any
@@ -214,6 +217,53 @@ for _, lay in ipairs({ "12x4", "old" }) do
 					for n in pairs(KNOWN) do kn[#kn + 1] = n end
 					table.sort(kn)
 					f:write("N\t" .. esc(table.concat(kn, ",")) .. "\n")
+					-- 30 Nov 2026 (Sparring 30-11 for Rob: "Ja op de extra variant zonder trainerbezoek"): the same screen
+					-- just after levelling, before the trainer: every NEW spell of the trainer at exactly this level is not
+					-- known yet (a name that you already had from a lower rank, a quest or by itself stays). Rob's Druid at
+					-- 20: Claw, Prowl, Rip (quest) yes, Shred (trainer 20) no.
+					local full = KNOWN
+					local older = {}
+					for _, e in ipairs(ns.FOREVER_TRAINER_SPELLS[c] or {}) do
+						if e.l < lv then older[e.n] = true end
+					end
+					for ql, list in pairs(QUEST[c] or {}) do
+						if lv >= ql then for _, n in ipairs(list) do older[n] = true end end
+					end
+					for _, n in ipairs(START[c] or {}) do older[n] = true end
+					for _, s in ipairs(START_LV[c] or {}) do if s.l <= lv then older[s.n] = true end end
+					KNOWN = {}
+					for n in pairs(full) do KNOWN[n] = full[n] end
+					local dropped = 0
+					for _, e in ipairs(ns.FOREVER_TRAINER_SPELLS[c] or {}) do
+						if e.l == lv and not older[e.n] and KNOWN[e.n] then
+							KNOWN[e.n] = nil
+							dropped = dropped + 1
+						end
+					end
+					if dropped > 0 then
+						local d3 = {}
+						local ok3 = pcall(ns.ForeverOrderPanelLines, c, nil, d3)
+						if ok3 then
+							f:write("F\t" .. dropped .. "\n")
+							for i, k in ipairs(d3.seq or {}) do
+								f:write(("FQ\t%d\t%s\t%s\t%s\n"):format(i, esc(k.en), esc(k.code), esc(k.label)))
+							end
+							for i, k in ipairs(d3.seq2 or {}) do
+								f:write(("FP\t%d\t%s\t%s\t%s\n"):format(i, esc(k.en), esc(k.code), esc(k.label)))
+							end
+							for _, k in ipairs(d3.keep or {}) do
+								f:write(("FK\t%s\t%s\n"):format(esc(k.en), esc(k.code)))
+							end
+							for _, s2 in ipairs(d3.situ or {}) do
+								f:write(("FU\t%s\n"):format(esc(s2.text)))
+							end
+							local kn2 = {}
+							for n in pairs(KNOWN) do kn2[#kn2 + 1] = n end
+							table.sort(kn2)
+							f:write("FN\t" .. esc(table.concat(kn2, ",")) .. "\n")
+						end
+					end
+					KNOWN = full
 					-- C7: the same screen once per class-quest FORM you could have by now, for a player who has not done
 					-- that one quest (Rob had Bear Form, not Cat Form). Which role does MH pick, do you know its form, does
 					-- the panel name the quest, and do you know the form of another role of this direction you reached?

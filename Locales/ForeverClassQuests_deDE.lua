@@ -305,6 +305,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_NOW_FMT = "Jetzt (Stufe %d):",
 	FHOWTO_EARLY_ORDER = "Reihenfolge jetzt:",
 	FHOWTO_EARLY_ORDER1 = "Reihenfolge jetzt, 1 Gegner:",
+	FHOWTO_EARLY_FF_CAT_FMT = "Zäher Gegner? %s (%s) nach deinem Eröffner: davor beendet er dein Schleichen.",
 	FHOWTO_EARLY_CQ_FMT = "**%s bekommst du durch eine Klassenquest: mach sie jetzt.** Bis dahin spielst du wie bisher.",
 	FHOWTO_EARLY_CQ_AT_FMT = "Nächster Schritt: %s, %s.",
 	FHOWTO_EARLY_ORDER_AOE_FMT = "%d oder mehr Gegner:",

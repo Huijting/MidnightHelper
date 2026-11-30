@@ -8359,6 +8359,8 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_ORDER = "Order now:",
 	-- 30 Nov 2026, klus 7: with a second row for several enemies, the first one says it is for one
 	FHOWTO_EARLY_ORDER1 = "Order now, 1 enemy:",
+	-- 30 Nov 2026: the cat's Faerie Fire is a line, not a step (it breaks Prowl; Rob GEMETEN)
+	FHOWTO_EARLY_FF_CAT_FMT = "Tough enemy? %s (%s) after your opener: cast before it, it breaks Prowl.",
 	-- 30 Nov 2026: a form you reached by level but get from a class quest (Rob, Druid 20 without Cat Form)
 	FHOWTO_EARLY_CQ_FMT = "**You get %s from a class quest: do it now.** Until then you play as before.",
 	FHOWTO_EARLY_CQ_AT_FMT = "Next step: %s, %s.",

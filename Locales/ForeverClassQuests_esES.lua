@@ -342,6 +342,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_NOW_FMT = "Ahora (nivel %d):",
 	FHOWTO_EARLY_ORDER = "Orden ahora:",
 	FHOWTO_EARLY_ORDER1 = "Orden ahora, 1 enemigo:",
+	FHOWTO_EARLY_FF_CAT_FMT = "¿Enemigo duro? %s (%s) después de tu apertura: antes, rompe tu sigilo.",
 	FHOWTO_EARLY_CQ_FMT = "**%s lo consigues con una misión de clase: hazla ahora.** Hasta entonces, juegas como antes.",
 	FHOWTO_EARLY_CQ_AT_FMT = "Siguiente paso: %s, %s.",
 	FHOWTO_EARLY_ORDER_AOE_FMT = "%d enemigos o más:",

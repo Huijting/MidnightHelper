@@ -105,7 +105,7 @@ Primeiro Fogo Lunar (2), depois Ira (1) até o inimigo morrer. Pouca vida? Rejuv
 		{ "O que vem depois", [[
 - 12: Recrescimento no F2 (cura rápida). Reviver no F3: traz um amigo morto de volta, só fora de combate.
 - 16: Forma Aquática (de uma missão) no R enquanto você nada. 18: Fogo Feérico no 5 (funciona na maioria das formas, mas não na Forma de Viagem nem na Forma Aquática), Hibernar no Shift-Q.
-- 20: Forma de Felino (de uma missão) no Ctrl-2, com Garra, Despedaçar, Rasgar e Espreitar. Investida Feral no E (um talento, no mínimo nível 20). Fogo Estelar no 3. Em combate, o F3 vira Renascimento.
+- 20: Forma de Felino (de uma missão) no Ctrl-2, com Garra, Rasgar e Espreitar; Despedaçar você compra com o treinador da sua classe. Investida Feral no E (um talento, no mínimo nível 20). Fogo Estelar no 3. Em combate, o F3 vira Renascimento.
 - 30: Forma de Viagem no R (para se deslocar), Tranquilidade no Q. 40: Forma de Urso Hediondo (substitui a Forma de Urso no Ctrl-1), Avivar no F1.
 - 44: Pele de Árvore no Z, em toda forma.]] },
 		{ "Erros de iniciante", [[
@@ -440,17 +440,16 @@ A partir do nível 10 (Forma de Urso, de uma missão). O **tanque** é quem os i
 - Enfurecer (**Q**) enquanto você leva golpes pesados. Ele dá Raiva, mas você fica com 27% menos armadura.
 - Trocar de forma toda hora numa luta. Cada troca para a Forma de Urso ou a Forma de Felino custa um pouco mais da metade da sua mana base, e você começa com 0 de Raiva. Saiu da forma, sua Raiva some. Fora de combate, sua mana volta sim enquanto você fica na forma. Para ver sua mana na forma: Esc > Opções > Combate > Exibir recursos pessoais. Embaixo do seu personagem aparecem sua Raiva e, abaixo dela, sua mana; no Modo de edição você muda o lugar.]] },
 			{ band = 2, title = "Felino: dano corpo a corpo", body = [[
-A partir do nível 20 (Forma de Felino, de uma missão; Espreitar vem junto). Para subir de nível, é a primeira escolha dos guias: eles dizem que é a mais rápida e a mais tranquila. O felino usa **Energia**, que enche sozinha. Seus golpes dão **Pontos de Combo** (até 5); um **finalizador** gasta todos eles.
+A partir do nível 20 (Forma de Felino, de uma missão; Garra, Espreitar e Rasgar vêm junto, Despedaçar você compra com o treinador da sua classe). Para subir de nível, é a primeira escolha dos guias: eles dizem que é a mais rápida e a mais tranquila. O felino usa **Energia**, que enche sozinha. Seus golpes dão **Pontos de Combo** (até 5); um **finalizador** gasta todos eles.
 **Ordem simples:**
-1. Espreitar (**Shift-R**), depois abra com Despedaçar (**3**) por trás. **Espreitar** = andar escondido, para o inimigo não ver você.
-2. Fogo Feérico (**5**) em inimigos difíceis.
-3. Estraçalhar (**2**, a partir do 24), mas não quando o inimigo está quase morto.
-4. Garra (**1**) para Pontos de Combo; Despedaçar (**3**) quando você está atrás do inimigo.
-5. Com 4-5 Pontos de Combo: Rasgar (**4**) se o inimigo ainda vai viver muito; senão, Mordida Feroz (**X**, a partir do 24).
-6. Poder Cambiante (**Q**, a partir do 40) quando sua Energia está abaixo de 50.
+1. Espreitar (**Shift-R**), depois abra com Despedaçar (**3**) por trás, ou com Garra (**1**) pela frente. **Espreitar** = andar escondido, para o inimigo não ver você.
+2. Estraçalhar (**2**, a partir do 24), mas não quando o inimigo está quase morto.
+3. Garra (**1**) para Pontos de Combo; Despedaçar (**3**) quando você está atrás do inimigo.
+4. Com 4-5 Pontos de Combo: Rasgar (**4**) se o inimigo ainda vai viver muito; senão, Mordida Feroz (**X**, a partir do 24).
+5. Poder Cambiante (**Q**, a partir do 40) quando sua Energia está abaixo de 50.
 **A cada 10 níveis:**
 - 10: nada novo para esta função (o felino chega no 20).
-- 20: Forma de Felino (**Ctrl-2**), Garra (**1**), Despedaçar (**3**, por trás), Rasgar (**4**), Espreitar (**Shift-R**). Investida Feral (**E**, um talento): como felino, você salta para trás do inimigo. Presságio de Clareza é passivo: não tem tecla.
+- 20: Forma de Felino (**Ctrl-2**), Garra (**1**), Rasgar (**4**), Espreitar (**Shift-R**) com a missão; Despedaçar (**3**, por trás) com o treinador da sua classe. Investida Feral (**E**, um talento): como felino, você salta para trás do inimigo. Presságio de Clareza é passivo: não tem tecla.
 - 30: Líder do Bando (um talento). Antes disso: Estraçalhar (**2**) e Mordida Feroz (**X**) no 24, Arremetida (**R**) no 26, Acovardar (**F**) no 28.
 - 40: Poder Cambiante (**Q**, um talento): 40 de Energia por mana, recarga de 8 segundos, só como felino. Antes disso: Assolar (bloco D) no 32, Pulo do Gato (**V**, a partir de Espreitar, um atordoamento) no 36. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis.
 - 50: graus mais fortes de Mordida Feroz, Rasgar e Despedaçar; nada novo para esta função.
