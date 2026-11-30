@@ -12,8 +12,11 @@ Bronnen (15 nov, PTR 12.1.7.70892 tegen live 12.1.5.70783), elk met GEMETEN/AFGE
 
 ## 1. Wat er komt (kort)
 
-- **Datum:** Blizzard noemde er geen. De testdata zetten Turbulent Timeways op **di 1 dec (VS) / wo 2 dec 05:00 (EU)**,
-  en Blizzard zegt dat Timeways begint bij de patch. Dus waarschijnlijk 1/2 dec (AFGELEID).
+- **Datum: di 1 dec (VS) / wo 2 dec (EU).** GEMETEN 30 nov 2026 op Blizzards eigen nieuwspagina
+  (worldofwarcraft.blizzard.com/en-us/news): *"Midnight: Echoes of the Worldcore Arrives on December 1"* (aangekondigd 17
+  nov), *"with regional maintenance"*. De EU-dag 2 dec staat niet letterlijk bij Blizzard: AFGELEID uit "regional
+  maintenance" (EU-onderhoud op woensdag) en zo genoemd door wowarmory.gg (19 nov). Geen tijdstip genoemd: na het
+  onderhoud. (Tot 30 nov stond hier "Blizzard noemde er geen; de testdata …" — vervallen.)
 - **Geen Season 3.** Mythic+, dungeons, raid, delves, crests en Great Vault blijven Season 2 (GEMETEN: 0 rijen anders in
   de M+- en dungeon-tabellen). Season 3 komt kort na 12.2.
 - **Geen enkele klassen-spell verandert** (GEMETEN, alle spell-tabellen). Alle 1053 spell-id's van MH bestaan nog.
