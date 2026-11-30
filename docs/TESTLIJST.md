@@ -25,6 +25,12 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 30 nov — FOREVER dungeon-quests: de pijl gaat vanzelf mee (`/reload`)
+
+- [ ] Dungeon-lijst → "quests to pick up first" → **Show the way** bij één quest. Pak hem op: de pijl wijst vanzelf naar
+      de volgende quest uit de lijst (ook met het venster dicht).
+- [ ] Alles opgepakt: de pijl is weg. Werkt het niet? `/mh dungeons quests check` en stuur de regel "follow:".
+
 ## 30 nov — FOREVER class-quest: de pijl gaat vanzelf mee (`/reload`)
 
 - [ ] Druk één keer **Show the way** voor je class quest. Neem de quest aan / lever hem in: de pijl wijst vanzelf naar de

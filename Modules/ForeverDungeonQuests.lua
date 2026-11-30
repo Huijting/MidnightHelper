@@ -268,6 +268,74 @@ local function GoTo(e)
 	return true
 end
 
+-- 30 Nov 2026 (Rob via Sparring: "ja", the same as the class quests in klus 11): after "Show the way" on a quest of a
+-- dungeon's list, the arrow FOLLOWS the list: once that quest is picked up (in the log or done), it points at the next
+-- quest to pick up now (list order, with a place). It stops when none is left, when another route took the arrow
+-- (ns.lastTarget from someone else; ns.lastTarget nil alone does NOT stop it: the arrow lets go on arrival), or the next
+-- has no place. In a fight it waits. ns.db.fdqFollow = the last decision, for /mh dungeons quests check.
+local follow -- { key = dungeon key, q = quest id we point at }
+local function FollowWhy(t)
+	if type(ns.db) == "table" then
+		ns.db.fdqFollow = t
+	end
+end
+
+function ns.ForeverDungeonQuestGo(e, key)
+	local ok = GoTo(e)
+	follow = (ok and key) and { key = key, q = e.q } or nil
+	FollowWhy(follow and ("following %s from quest %d"):format(key, e.q) or "not following: no arrow set")
+	return ok
+end
+
+--- After quest events: on to the next quest to pick up, when the one we point at is taken.
+local function FollowNext()
+	if not follow then
+		return
+	end
+	local lt = ns.lastTarget
+	if lt and lt.via ~= "/mh dungeons quests" then
+		follow = nil
+		FollowWhy("stopped: another route took the arrow (" .. tostring(lt.via) .. ")")
+		return
+	end
+	local list = Collect(follow.key)
+	local cur, nextE
+	for _, it in ipairs(list or {}) do
+		if it.e.q == follow.q then
+			cur = it
+		end
+		if not nextE and it.st == "now" and Place(it.e) then
+			nextE = it.e
+		end
+	end
+	if cur and cur.st == "now" then
+		return -- not picked up yet: keep pointing
+	end
+	if not nextE then
+		FollowWhy(("stopped: nothing left to pick up for %s"):format(follow.key))
+		follow = nil
+		if lt and lt.via == "/mh dungeons quests" then
+			ns.lastTarget = nil
+			if ns._mhRouteOwner == "waypoint" then
+				ns._mhRouteOwner = nil
+			end
+		end
+		return
+	end
+	if InCombatLockdown and InCombatLockdown() then
+		FollowWhy(("waiting: in combat (next quest %d)"):format(nextE.q))
+		return
+	end
+	if GoTo(nextE) then
+		follow.q = nextE.q
+		FollowWhy(("moved on to quest %d"):format(nextE.q))
+	else
+		follow = nil
+		FollowWhy(("stopped: could not set the arrow for quest %d"):format(nextE.q))
+	end
+end
+ns.ForeverDungeonQuestFollow = FollowNext -- for the scratch test
+
 --- The second line of a row: who and where, or why there is no place.
 local function Where(it)
 	local e = it.e
@@ -334,7 +402,7 @@ local function Row(f, i)
 	r.go:SetPoint("TOPRIGHT", 0, 0)
 	r.go:SetScript("OnClick", function(self)
 		if self.e then
-			GoTo(self.e)
+			ns.ForeverDungeonQuestGo(self.e, self.key)
 		end
 	end)
 	r.go:SetScript("OnEnter", function(self)
@@ -466,7 +534,7 @@ Fill = function()
 						r.text:SetText((COLORS[st] or "") .. Title(e.q, e.en) .. "|r" .. tag)
 						r.sub:SetText(Where(it))
 						if st == "now" and Place(e) then
-							r.go.e = e
+							r.go.e, r.go.key = e, key
 							r.go:SetText(ns:L("FOV_GO_SHORT"))
 							r.go:Show()
 						else
@@ -532,16 +600,21 @@ end
 local ev = CreateFrame("Frame")
 local pending = false
 local function Later()
-	if pending or not (win and win:IsShown()) then
+	-- 30 Nov 2026: also when the window is closed, while the arrow follows a list (FollowNext)
+	if pending or not ((win and win:IsShown()) or follow) then
 		return
 	end
 	pending = true
 	C_Timer.After(0.5, function()
 		pending = false
-		Fill()
+		if win and win:IsShown() then
+			Fill()
+		end
+		pcall(FollowNext)
 	end)
 end
-for _, e in ipairs({ "QUEST_DATA_LOAD_RESULT", "QUEST_LOG_UPDATE", "QUEST_TURNED_IN", "QUEST_ACCEPTED" }) do
+for _, e in ipairs({ "QUEST_DATA_LOAD_RESULT", "QUEST_LOG_UPDATE", "QUEST_TURNED_IN", "QUEST_ACCEPTED",
+	"PLAYER_REGEN_ENABLED" }) do
 	pcall(ev.RegisterEvent, ev, e)
 end
 ev:SetScript("OnEvent", Later)
@@ -589,4 +662,6 @@ function ns.ForeverDungeonQuestsSlash(arg)
 		print(("  %s %d %s: %s%s"):format(it.st or "skip", e.q, Title(e.q, e.en), it.why,
 			e.m and (" · map %d %.1f,%.1f"):format(e.m, e.x, e.y) or ""))
 	end
+	-- 30 Nov 2026: does the arrow follow the list, and why not
+	print("  follow: " .. tostring(type(ns.db) == "table" and ns.db.fdqFollow or "never started (press Show the way)"))
 end

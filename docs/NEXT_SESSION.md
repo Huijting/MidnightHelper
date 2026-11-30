@@ -1,5 +1,18 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): dungeon-quests — de pijl volgt de lijst vanzelf (`/reload`; geen tag)
+
+Rob via Sparring: *"ja"* (dungeon-quests ook laten volgen, zoals klus 11). `ForeverDungeonQuests.lua`: "Show the way" op
+een rij → `ns.ForeverDungeonQuestGo(e, key)`, `follow = { key, q }`. Bij quest-events (ook met het venster dicht, + na
+een gevecht) `FollowNext`: is die quest opgepakt (log/klaar), dan vanzelf naar de volgende "now"-quest met een plek
+(lijstvolgorde). Stopt bij: een andere route (via ≠ "/mh dungeons quests"), niets meer op te pakken (pijl los), geen plek.
+Diagnose: `/mh dungeons quests check` → regel "follow:" (`ns.db.fdqFollow`). Offline fdq_test ALL OK (A opgepakt → B;
+gevecht wacht → E; leeg → los; trainer → stop; Alliance-quest nooit). Niet in het spel gezien.
+Cat 20 (Rob's screenshot, alleen GEMETEN en gemeld aan Sparring, niets gerepareerd): Shift-R in Cat = Prowl (geen Rip;
+ForeverBlock_Druid.lua:108); Rip rank 1 (1079) = level 20, Ferocious Bite 24 (DB2 SpellLevels), Rip 1079 staat NIET in de
+trainerlijst; Robs rij had geen finisher → wacht op Rob (Rip in spellbook?). class_check-dump kent Claw/Prowl/Rip niet
+(geen trainer-spells) = blinde vlek voor Cat 20.
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): klus 11 — de pijl volgt de class-questketen vanzelf (`/reload`; geen tag)
 
 Rob: *"de pijl gaat automatisch verder, maar dat is niet zo. Ik moet elke keer weer opnieuw drukken op wijs de weg."*
