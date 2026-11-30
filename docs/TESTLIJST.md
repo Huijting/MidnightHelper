@@ -25,6 +25,15 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 30 nov — FOREVER Druid: heal-knop C opnieuw (`/reload`)
+
+Rob: *"Nee hij doet healing toch … dat duurt te lang midden in een gevecht"* → zijn test: `/cast [@player] Rejuvenation`
+in Bear Form werkt in één druk. Daarom staat er geen `/cancelform` meer in de macro "MH C".
+- [ ] `/reload`, ga in **Bear Form** (of Cat Form) en druk **C**: in één druk ben je uit de vorm én krijg je
+      **Rejuvenation** op jezelf (geen Healing Touch meer).
+- [ ] Als caster (geen vorm) doet C nog steeds Healing Touch.
+- [ ] Vanaf level 36 in 12 × 4: in Bear Form doet C Frenzied Regeneration (je blijft beer).
+
 ## 30 nov — FOREVER beroepen: een rod maar 1× maken (`/reload`)
 
 Op een Enchanter in Forever. Open Skill up → "Route to 300" → "Show the whole route".

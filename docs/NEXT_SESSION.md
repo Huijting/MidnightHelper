@@ -18,7 +18,14 @@ Rejuvenation; […nobonusbar:1/2/3] Healing Touch` (zoals bedoeld). AFGELEID: na
 al "geen vorm" → Healing Touch (de bouw nam het omgekeerde aan, NIET gemeten, `ForeverBlock.lua:635`). Test T1/T2 voor Rob
 via Sparring gevraagd (T1 = `/cancelform` + `/run print(GetBonusBarOffset(), GetShapeshiftForm())`; T2 = `/cast [@player]
 Rejuvenation` in Bear Form: één druk uit de vorm + Rejuvenation?). Reparatie hangt daarvan af: T2 ja → /cancelform weg;
-T2 nee → keuze Rob (advies: C in een gevecht altijd Rejuvenation). NOG NIET gerepareerd.
+T2 nee → keuze Rob (advies: C in een gevecht altijd Rejuvenation).
+✅ GEREPAREERD (zelfde dag): Rob op T2 (level 19, Bear Form), via Sparring: *"ja dat werkt"*. T1 GEMETEN door Rob (2e
+poging, met /run): *"hij geeft trouwens dan T1 0 0"* = na /cancelform ziet dezelfde druk al geen vorm meer (de oorzaak). `ForeverBlock.lua` BodyRaw: geen /cancelform meer, C =
+`/cast [bonusbar:3,@player] Rejuvenation; [bonusbar:1/2,@player] Rejuvenation; [nobonusbar:1/2/3] Healing Touch` (Forever
+haalt je zelf uit de vorm). `ForeverHowToPlay.lua` LiveNow leest de vormen nu uit de `[<vorm>,@player]`-stukken. Offline
+heal_test (sessie 844fe08b) 48 gevallen: 0× /cancelform, 0 ERROR, heal-tip 10× (gelijk aan 29 nov). Bestaande macro's
+worden bij SPELLS_CHANGED (o.a. /reload) herschreven (AFGELEID). Open: Robs vraag "kan ik met deze ene knop weer in
+beer vorm?" — opties bij Sparring, niet gebouwd.
 
 **`/mh order hp` = VERKLAARD, niets gebouwd** (Rob via Sparring: *"doe maar"*). GEMETEN: Forever-SV `foreverHpProbe` 3×
 secret=true (1× buiten gevecht). Blizzards Forever-API-docs (Gethe wow-ui-source `forever`, UnitDocumentation.lua; scratch

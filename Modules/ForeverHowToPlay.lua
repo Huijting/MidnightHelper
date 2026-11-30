@@ -2159,16 +2159,21 @@ local function LiveNow(token)
 				others[code] = ids
 				-- 29 Nov 2026 (Rob, option A: "Ja, ik volg je advies."): the Druid's heal key (def.formHeal, C) leaves a form
 				-- and casts Rejuvenation on you. out.formHeal = that key, its heal, and the forms it leaves (read from the
-				-- macro's own /cancelform line, so the text says what the key really does).
-				local cancel = def.formHeal and body:match("/cancelform ([^\n]*)")
-				if cancel and not out.formHeal then
+				-- macro itself, so the text says what the key really does). 30 Nov 2026: no /cancelform line any more (it broke
+				-- the key, ForeverBlock.lua BodyRaw); the forms are the "[<form>,@player]" clauses of the /cast line.
+				if def.formHeal and not out.formHeal then
 					for _, id in ipairs(ids) do
 						if EnglishOf(id) == def.formHeal then
-							local leaves = {}
+							local leaves, any = {}, false
 							for _, st in ipairs(cls.states or {}) do
-								if cancel:find(st.cond, 1, true) then
+								local inner = st.guards and st.cond:match("^%[(.-)%]$")
+								if inner and body:find("[" .. inner .. ",@player]", 1, true) then
 									leaves[st.name] = true
+									any = true
 								end
+							end
+							if not any then
+								break
 							end
 							local name = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(id)) or def.formHeal
 							out.formHeal = { code = code, label = KeyText(code), name = name, en = def.formHeal, show = id,

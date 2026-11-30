@@ -631,10 +631,12 @@ BodyRaw = function(cls, key)
 	end
 	-- 29 Nov 2026 (Rob via Sparring 29-11, option B: "En inderdaad, de healgroep op C, optie B."): def.formHeal = the
 	-- Druid's heal key. In a form that has no spell of its own on this key (Cat; Bear until Frenzied Regeneration at 36 in
-	-- 12 x 4), the key leaves the form and casts the heal on yourself: "/cancelform [bonusbar:1/2]" before the /cast.
-	-- AFGELEID (not measured in Forever): the conditions after /cancelform still see the old form in the same press (the
-	-- form change arrives later), as in the classic "/cancelform + /cast" macros; if not, the press casts the base heal.
-	local leave = {}
+	-- 12 x 4), the key leaves the form and casts the heal on yourself.
+	-- 🔴 30 Nov 2026, FIXED (in 5.13.0): this first put "/cancelform [bonusbar:…]" before the /cast, assuming the next line
+	-- still saw the form. Rob's test: it did not — C cast Healing Touch ("dat duurt te lang midden in een gevecht"); MEASURED
+	-- by him: "/cancelform" then "/run print(GetBonusBarOffset(), GetShapeshiftForm())" in one press prints "0 0". His
+	-- second test (via Sparring, "ja dat werkt"): a plain "/cast [@player] Rejuvenation" in Bear Form leaves the form AND
+	-- casts it in one press (Forever unshifts for you). So now only "[bonusbar:3,@player] Rejuvenation", no /cancelform.
 	if def.formHeal then
 		local hName, hId, hEn = First(def.formHeal)
 		if hName then
@@ -642,7 +644,6 @@ BodyRaw = function(cls, key)
 				local inner = st.guards and st.cond:match("^%[(.-)%]$")
 				if inner and not FirstFor(cls, key, def[st.name]) then
 					clauses[#clauses + 1] = "[" .. inner .. ",@player] " .. use(hName, hId, hEn)
-					leave[#leave + 1] = st.cond
 					guarded = true
 				end
 			end
@@ -663,8 +664,7 @@ BodyRaw = function(cls, key)
 	end
 	-- The base spell first on the picture: that is the button's everyday meaning.
 	show = baseId or show
-	local pre = #leave > 0 and ("/cancelform " .. table.concat(leave) .. "\n") or ""
-	return "#showtooltip\n" .. pre .. "/cast " .. table.concat(clauses, "; "), ids, show
+	return "#showtooltip\n/cast " .. table.concat(clauses, "; "), ids, show
 end
 ns.ForeverMacroBody = function(key)
 	return Body(ClassTable(), key)
