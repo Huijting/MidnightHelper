@@ -25,6 +25,11 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 30 nov — FOREVER What to press: volgende-klap-uitleg in de tooltip (`/reload`)
+
+- [ ] Druid in Bear Form (of Warrior 8+): bij "When needed" staat "Maul (1) not hitting at once?" niet meer. Ga met de muis
+      op het Maul-icoon in de volgorde-rij: daar staat de uitleg. Warrior 20+: ook op het Cleave-icoon in de tweede rij.
+
 ## 30 nov — FOREVER What to press: tweede rij voor meer vijanden (`/reload`)
 
 - [ ] Druid in Bear Form, level 16+: "Order now, 1 enemy" en daaronder "2 or more enemies: Enrage → Demoralizing Roar →

@@ -3,6 +3,8 @@
 -- offline (stubs for the client) and writes, per layout / class / direction / level 1-60, what the order panel says:
 --   S<TAB>layout<TAB>class<TAB>band<TAB>level        a screen starts
 --   Q<TAB>pos<TAB>en<TAB>code<TAB>label               a step of "Order now" (English spell name, key code, key label)
+--   P<TAB>pos<TAB>en<TAB>code<TAB>label               a step of the "N or more enemies" row (30 Nov 2026)
+--   T<TAB>en<TAB>text                                  the tooltip note of that spell's icon in the order rows
 --   K<TAB>en<TAB>code                                  a "Keep on" spell
 --   U<TAB>text<TAB>en,en<TAB>code,code                 a situation line (When needed) with its keys
 --   M<TAB>code<TAB>label<TAB>body                      every block key's macro (newlines as " | ")
@@ -90,6 +92,13 @@ for _, lay in ipairs({ "12x4", "old" }) do
 				else
 					for i, k in ipairs(data.seq or {}) do
 						f:write(("Q\t%d\t%s\t%s\t%s\n"):format(i, esc(k.en), esc(k.code), esc(k.label)))
+					end
+					-- 30 Nov 2026 (klus 7 + 9): the "N or more enemies" row, and icon tooltips (next-swing explanation)
+					for i, k in ipairs(data.seq2 or {}) do
+						f:write(("P\t%d\t%s\t%s\t%s\n"):format(i, esc(k.en), esc(k.code), esc(k.label)))
+					end
+					for en, tip in pairs(data.tips or {}) do
+						f:write(("T\t%s\t%s\n"):format(esc(en), esc(tip)))
 					end
 					for _, k in ipairs(data.keep or {}) do
 						f:write(("K\t%s\t%s\n"):format(esc(k.en), esc(k.code)))

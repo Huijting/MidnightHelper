@@ -1,5 +1,14 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): klus 9 — volgende-klap-uitleg in de tooltip van het icoon (`/reload`; geen tag)
+
+Rob via Sparring: *"Uiteraard volg ik je advies weer."* (optie C). "Maul (1) not hitting at once? …" (en Heroic Strike,
+Cleave) staat op het paneel niet meer bij "When needed", maar in de tooltip van dat icoon in de volgorde-rij(en)
+(`data.tips`, ook rij 2: Cleave). How you play (tekst) houdt de zin. `class_check` C2 telt de tooltip als uitgelegd en
+kijkt nu ook naar rij 2 (dump: regels `P` en `T`). GEMETEN offline: volgende-klap-regels in "When needed" 410 → 0,
+Cleave-tooltip 126×; tekst 0 schermen gewijzigd; class_check 0 FOUT met controles OK (dus de tooltip telt echt mee).
+Geen nieuwe teksten, dus geen vertaling nodig.
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): klus 7 — tweede rij "2+/3+ vijanden" in What to press + klus 8 mana-tip Bear (`/reload`; geen tag)
 
 Klus 7, Rob via Sparring: *"is het niet handiger om dan 2 soorten lijnen te maken met een volgorde bij 1 vijand en een

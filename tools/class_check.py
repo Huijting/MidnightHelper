@@ -74,10 +74,14 @@ def dump():
                 ids[p[1]] = [int(x) for x in p[2].split(",") if x]
             elif t == "S":
                 cur = {"lay": p[1], "cls": p[2], "band": int(p[3]), "lv": int(p[4]), "seq": [], "keep": [], "situ": [],
-                       "macro": {}, "text": "", "err": None}
+                       "seq2": [], "tips": {}, "macro": {}, "text": "", "err": None}
                 screens.append(cur)
             elif t == "Q":
                 cur["seq"].append({"en": p[2], "code": p[3], "label": p[4]})
+            elif t == "P":  # 30 Nov 2026: the "N or more enemies" row
+                cur["seq2"].append({"en": p[2], "code": p[3], "label": p[4]})
+            elif t == "T":  # 30 Nov 2026 (klus 9): an icon's tooltip note in the order rows
+                cur["tips"][p[1]] = p[2]
             elif t == "K":
                 cur["keep"].append({"en": p[1], "code": p[2]})
             elif t == "U":
@@ -220,11 +224,13 @@ def main():
             if combo(first) and ("C1", cls, first) not in IGNORE:
                 rep.add("FOUT", "C1", s, "first step %s needs combo points (SpellPower type 4) and a fight starts "
                         "with 0" % first)
-        # C2: next-swing attack without a "next swing" line
+        # C2: next-swing attack without a "next swing" line. 30 Nov 2026 (klus 9, Rob: "Uiteraard volg ik je advies
+        # weer."): the explanation moved into the icon's tooltip, which counts as explained; both order rows are checked.
         if ctl["C2"]:
-            for k in seq:
+            for k in seq + s["seq2"]:
                 if nextswing(k["en"]) and ("C2", cls, k["en"]) not in IGNORE:
-                    said = any(k["en"] in u["text"] and "next swing" in u["text"] for u in s["situ"])
+                    said = any(k["en"] in u["text"] and "next swing" in u["text"] for u in s["situ"]) or \
+                        "next swing" in s["tips"].get(k["en"], "")
                     if not said:
                         rep.add("FOUT", "C2", s, "%s (%s) is a next-swing attack (SpellMisc bit 0x4) and no line "
                                 "says it lands on your next swing" % (k["en"], k["label"]))

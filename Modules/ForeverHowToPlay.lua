@@ -2540,7 +2540,7 @@ local function EarlyBlock(token, opt)
 	if now and #now.list > 0 then
 		if data then
 			data.keep, data.seq, data.situ = {}, {}, {}
-			data.seq2, data.seq2min = nil, nil
+			data.seq2, data.seq2min, data.tips = nil, nil, nil
 		end
 		-- 29 Nov 2026: a role that plays in one stance/form (opt.form) reads that form's spell of a key first (the Bear's
 		-- Maul on 1, not the caster picture Wrath); everything else exactly as before.
@@ -2765,18 +2765,22 @@ local function EarlyBlock(token, opt)
 		-- in the row gets one line saying it lands on your next swing (GEMETEN DB2 71139 SpellMisc Attributes_0 bit 0x4: Maul,
 		-- Heroic Strike, Cleave, Raptor Strike; tools/class_check.py C2 looks for this line). NOT "pressing it again cancels
 		-- it": not tested in the game yet.
+		-- 30 Nov 2026, klus 9 (Rob via Sparring 30-11: "Uiteraard volg ik je advies weer.", option C): it is an
+		-- explanation, not a situation, so on the panel it goes into the tooltip of that icon in the order row(s)
+		-- (data.tips, by English name), not into "When needed". The text (How you play) keeps the sentence.
+		-- Klus 7: a next-swing attack only in the AoE row (Cleave) gets it too.
 		local swingDone = {}
-		for _, k in ipairs(seqK) do
-			if NEXT_SWING[k.en] then
-				swingDone[k.en] = true
-				Situ(ns:L("FHOWTO_EARLY_MAUL_FMT"):format(k.name, "**" .. k.label .. "**"), { k })
-			end
-		end
-		-- 30 Nov 2026, klus 7: a next-swing attack only in the AoE row (Cleave) keeps its line
-		for _, k in ipairs(aoeRow and aoeRow.ks or {}) do
-			if NEXT_SWING[k.en] and not swingDone[k.en] then
-				swingDone[k.en] = true
-				Situ(ns:L("FHOWTO_EARLY_MAUL_FMT"):format(k.name, "**" .. k.label .. "**"), { k })
+		for _, list in ipairs({ seqK, aoeRow and aoeRow.ks or {} }) do
+			for _, k in ipairs(list) do
+				if NEXT_SWING[k.en] and not swingDone[k.en] then
+					swingDone[k.en] = true
+					local line = ns:L("FHOWTO_EARLY_MAUL_FMT"):format(k.name, "**" .. k.label .. "**")
+					parts[#parts + 1] = line
+					if data then
+						data.tips = data.tips or {}
+						data.tips[k.en] = line
+					end
+				end
 			end
 		end
 		local close = extra.close and now.byEn[extra.close]
@@ -3705,7 +3709,9 @@ local function LayoutIcons(f, data)
 			end
 			local b = icon()
 			b:SetPoint("TOPLEFT", x, y)
-			SetIcon(b, k, keyFmt:format(k.name, k.label), locked)
+			-- klus 9: the next-swing explanation lives in this icon's tooltip
+			local note = data.tips and data.tips[k.en]
+			SetIcon(b, k, keyFmt:format(k.name, k.label) .. (note and ("\n\n" .. Clean(note)) or ""), locked)
 			x = x + OP_ICON
 			if i < #list then
 				local a = fs("text", 15, th.dim)
