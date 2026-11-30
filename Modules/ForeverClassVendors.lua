@@ -179,7 +179,9 @@ end
 function ns.ForeverAmmoTier(kind)
 	local list = ns.FOREVER_AMMO and ns.FOREVER_AMMO[kind or ns.ForeverAmmoKind() or "arrows"] or {}
 	local level = (UnitLevel and UnitLevel("player")) or 1
-	local tier, item = 1, list[1] and list[1][1]
+	-- Two lines on purpose (30 Nov 2026): `local tier, item = 1, …` read as "item id 1" to the C2 check (data_check.py).
+	local tier = 1
+	local item = list[1] and list[1][1]
 	for i, row in ipairs(list) do
 		if level >= row[2] then
 			tier, item = i, row[1]

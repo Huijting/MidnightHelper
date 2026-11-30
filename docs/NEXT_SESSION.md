@@ -1,5 +1,14 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): nachtcontrole C2 "item 1" (ForeverClassVendors.lua:182) = loos alarm, GESLOTEN
+
+Rob (Notion-bord, via Sparring 30-11): *"Kijk na en als loos alarm sluit dit topic dan"*. GEMETEN: `local tier, item = 1,
+list[1] and list[1][1]` geeft in Lua de 1 aan `tier`; `item` = `list[1][1]`, een echt item-id uit FOREVER_AMMO. Het
+C2-patroon `\bitem(?:ID|Id)?\s*=\s*(\d+)` (`tools/data_check.py:49`) leest de tekst "item = 1". Het stond ook als Forever-item
+"1" in `Modules/SelftestData.lua` (dus ook in `/mh selftest`). Gesloten door de regel te splitsen (`local tier = 1` /
+`local item = …`, gedrag gelijk) + `run data_check --emit`: item 566 → 565, `run data_check` C2: 0 nakijken. NACHTCONTROLE.md
+en REGIE.md niet aangeraakt (eigen schrijvers); de nachtcontrole van 1 dec hoort 0 te zeggen.
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): Forever beroepen — een tool (rod) maar 1× maken (`/reload`; geen tag)
 
 Opdracht van Sparring 30-11, Robs woorden op "mag ik dit naar de bouwchat sturen?": *"klinkt goed"*. Bron: mh-research-
