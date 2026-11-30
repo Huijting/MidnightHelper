@@ -1,5 +1,27 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): Mage-controleronde gebouwd + releasecheck (code + teksten, Fable) verwerkt + Cat → Shred (`/reload`; geen tag)
+
+**Mage** (Sparring: vaste ja, B's set D): `ORDER_EXTRA.MAGE` Counterspell, Evocation, PoM+AP (`pair`, STRONG2), Combustion,
+Ice Block+Blink alleen Frost (`pair`, TROUBLE2), `wandKey`, Ice Lance vervangt Fire Blast (tooltip `ICELANCE_TIP`), Cone of
+Cold-tooltip; KEEP_ALWAYS armor / Arcane Intellect / Ice Barrier; DEFAULT_BAND Frost; Arcane AoE vanaf 4 zonder
+Flamestrike, Fire Blast Wave `drop1`; Shift-X `[group]`-paar Arcane Brilliance (N1); Fire `dirKeys[2]` (T7); `low` uit
+Next (F9); HasWand-terugval (N2); teleports/portals met rune en niet in het geld (N7); teksten F10, N3-N6, N8, N9, T3.
+T13/T14 (wand op Ctrl-3 vanaf 40) ZO GELATEN: keuze voor Rob, door Sparring genoteerd. Dump (B's eigen, 1885 schermen):
+0 fouten, max 5 regels, 0 dubbele labels.
+**Releasecheck code** (`C:\Users\RobHu\Tools\verhuizing\releasecheck-code-30-11.md`): A1 Druid C gaf na één keer Cat/Bear
+nooit meer Healing Touch in een gevecht voor Resto/Balance → `ForeverHealBackForm` alleen bij een rol met vorm; A2
+class-quest-pijl/chat sprong bij gebied-stappen → `StepId` met `p.static`; A3 C-macro te lang met mouseover → heal-vormen
+in één `[bonusbar:1/2/3]`; A4 Paladin Resistance Auras naar `listed` (Greater Blessings passen weer op D, AFGELEID 12/12);
+B1 paneel noemt de vorm waar C heen gaat; B2 "Show the way" op paneel/overzicht volgt de keten; B4 Survival-tekst "met
+Swap keys aan"; C1 elke macro ≤ 255 BYTES: eerst zonder mouseover, dan zonder castsequence, met één chatregel
+(`FBLOCK_MACRO_SHORT_*`). Open: B3 (paneel volgt vorm niet in gevecht), B5 "Ctrl 1"/"Ctrl-1", B6, B7 (spellbook-opname
+altijd aan), een lint/class_check-controle per taal op macrolengte (Sparring vroeg erom; nog niet gebouwd).
+**Releasecheck teksten** (`...\releasecheck-teksten-30-11.md`): bewezen fouten (esMX Shaman-macro's, RAGEHEALTH de/nl,
+Prowl fr/es/pt/ru, ECLIPSE-lidwoord, ru AUTO, nl yards, Judgement-zin in 6 talen) door mh-writer verwerkt. Open: Oath
+of Light 1 uur (Wowhead) of 5 min (DB2) → TESTLIJST.
+**Cat → Shred** (IDEEEN): `CheckReqLearned` meldt één keer in chat welke trainer-spells een nieuw geleerde spell opent.
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): Warlock-controleronde gebouwd (A 12 FOUT/12 TWIJFEL, B 24 bevestigd + N1-N7) + Rogue-toetsvolgorde (`/reload`; geen tag)
 
 Vaste ja (Sparring, K1-K14 "prima"). B's geteste variant B letterlijk toegepast (`warlockBuild_apply.py`, 14 ankers
@@ -90,7 +112,7 @@ andere-boom-talenten). `ForeverBlock.lua`: een spell op een dirKeys-toets gaat n
 keys-zinnen, pet-advies zonder zone, Deadly Aspects, from-levels, MM Serpent Sting eerst + Rapid Killing, Summon Hawk na
 15 BM, SV "From level 10", Deterrence eerst. Checker: IGNORE Counterattack (25 of 30, bewust).
 📣 **Voor de release-tekst** (Sparring 30 nov: "noteer het … als iets voor spelers"): *Survival Hunters: Aspect of the
-Beast and Strider Kick now have their own key.* (Volley NIET: die blijft op blok D; mijn bericht aan Sparring noemde
+Beast and Strider Kick now have their own key (with Swap keys on).* (Volley NIET: die blijft op blok D; mijn bericht aan Sparring noemde
 Volley per abuis.)
 Vertaling (mh-writer, 7 + 5 packs). Nagemeten (DB2 SpellName per locale): pet-Swipe (skill lines 210/261) heet in ptBR
 "Patada" (writer had "Revés", de Druid-naam van de hogere rangen) → gerepareerd; de/fr/es/ru één naam voor alle Swipes.

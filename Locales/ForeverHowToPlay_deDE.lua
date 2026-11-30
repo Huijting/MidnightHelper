@@ -129,7 +129,7 @@ Ein **Siegel** ist eine heilige Kraft, die du auf dich legst. Es hält 30 Sekund
 - **3** = Siegel der Rechtschaffenheit (Stufe 1): dein Siegel.
 - **C** = Heiliges Licht (1): deine große Heilung. Untote Paladine bekommen es aus der Quest „Das Licht wiederentdecken“ auf Stufe 2.
 - **Ctrl-1** = Aura der Hingabe (1, vom Lehrer): einschalten und anlassen.
-- **2** = Richturteil (4): Abklingzeit 10 Sekunden. Es verbraucht dein Siegel nicht. Es wirkt nur, solange ein Siegel aktiv ist: leg zuerst dein Siegel an (**3**).
+- **2** = Richturteil (4): Abklingzeit 10 Sekunden. Es verbraucht dein Siegel nicht. Es wirkt nur, solange ein Siegel aktiv ist: leg zuerst dein Siegel an (**3**). Ohne Siegel meldet das Spiel „Das könnt Ihr noch nicht.“
 - **Shift-Z** = Segen der Macht (4): Leg ihn auf dich selbst.
 - **1** = Heiliger Stoß (6): dein wichtigster Treffer im Nahkampf.
 - **Z** = Göttlicher Schutz (6): 6 Sekunden lang kann dir nichts schaden, aber du kannst auch nicht angreifen. Abklingzeit 5 Minuten.
@@ -155,7 +155,7 @@ Aura der Hingabe (Ctrl-1) an, und Segen der Macht (Shift-Z) auf dich selbst. Sie
 		{ "Was er kann", [[
 Der Magier steht hinten und wirkt Feuer-, Frost- und Arkanmagie. Er hält Gegner auf Abstand, mit Zaubern, die sie festhalten oder verlangsamen. Der Magier hat keine Gestalten und keine Haltungen, also macht jede Taste immer dasselbe.]] },
 		{ "Stufe 1-10: deine Tasten", [[
-- **1** = Feuerball (Stufe 1): dein wichtigster Angriffszauber. Mit dem Talent Arkanschlag (frühestens 20) bekommt Arkanschlag die Taste 1, und Feuerball wandert auf Ctrl-2.
+- **1** = Feuerball (Stufe 1): dein wichtigster Angriffszauber. Mit dem Talent Arkanschlag (frühestens 20) bekommt Arkanschlag die Taste 1, und Feuerball wandert auf Ctrl-2 (außer du hast „Tasten tauschen“ ausgeschaltet oder die Richtung Feuer oder Frost gewählt: Dann kommt Arkanschlag nach Ctrl-2).
 - **Shift-Z** = Frostrüstung (1): ein Buff auf dir selbst. Leg ihn vor einem Kampf an. Du kannst nur eine Rüstung gleichzeitig aktiv haben.
 - **Shift-X** = Arkane Intelligenz (1): ein Buff für dich oder einen Freund.
 - **Ctrl-3** = Schießen: dein **Zauberstab** (ein kleiner magischer Stab, der von selbst schießt), sobald du einen hast. Praktisch, wenn dein Mana knapp ist. Wenn du Frostfeuerblitz lernst, nimmt er Ctrl-3; leg Schießen auf eine deiner eigenen Alt-Tasten, wenn du es noch willst.
@@ -164,15 +164,15 @@ Der Magier steht hinten und wirkt Feuer-, Frost- und Arkanmagie. Er hält Gegner
 - **3** = Arkane Geschosse (8): Arkanschaden.
 - **Shift-Q** = Verwandlung (8): nimmt einen Gegner eine Weile aus dem Kampf. So ein Zauber heißt **CC** (Crowd Control).
 - **V** = Frostnova (10): friert jeden Gegner im Umkreis von 10 Metern um dich ein, bis zu 8 Sekunden lang. Schaden kann es brechen. Abklingzeit 25 Sekunden.
-- Wasser herbeizaubern (4) und Essen herbeizaubern (6) liegen nicht auf dem Block. Sie kommen auf deine eigenen Alt-Tasten (Block D).]] },
+- Wasser herbeizaubern (4) und Essen herbeizaubern (6) liegen nicht auf dem Block. Sie kommen auf deine eigenen Alt-Tasten (Block D). Mach Wasser und Essen zwischen den Kämpfen; was du herbeizauberst, ist weg, wenn du länger als 15 Minuten ausgeloggt bist.]] },
 		{ "Einfache Reihenfolge", [[
 Frostblitz (2) oder Feuerball (1), während der Gegner herankommt. Feuerschlag (5), wenn er bereit ist. Gegner nah bei dir? Frostnova (V), geh ein Stück weg, zaubere weiter.]] },
 		{ "Was später kommt", [[
-- 12: Langsamer Fall auf Shift-R. 14: Arkane Explosion auf Shift-2 (trifft mehrere Gegner). 16: Flammenstoß auf Shift-4.
+- 12: Langsamer Fall auf Shift-R (kostet eine Leichte Feder). 14: Arkane Explosion auf Shift-2 (trifft mehrere Gegner). 16: Flammenstoß auf Shift-4.
 - 18: Geringen Fluch aufheben auf Shift-V. 20: Blinzeln auf R (dein Bewegungszauber), Blizzard auf Shift-1, Hervorrufung auf F1 (holt Mana zurück), Manaschild auf Z, Feuerzauberschutz auf F4. Außerdem die Teleports (und später Portale): Reisezauber, nicht auf dem Block. Leg sie auf deine eigene Leiste oder nutz sie aus deinem Zauberbuch.
 - 22: Versengen auf Ctrl-1, Frostzauberschutz auf F2. 24: Gegenzauber auf E: deine **Unterbrechung** (sie stoppt den Zauber eines Gegners).
-- 26: Kältekegel auf Shift-F. 30: Eisrüstung: Shift-Z wirkt ab dann diese statt Frostrüstung (sie schützt dich auch gegen Frost).
-- Talente ab Stufe 20: Pyroschlag auf 4, Eislanze auf F, Arkanschlag auf 1 (Feuerball wandert dann auf Ctrl-2), Eisblock auf C (frühestens 25).]] },
+- 26: Kältekegel auf Shift-F. 28: Manaachat herbeizaubern (Block D): ein Manaedelstein, der dir Mana zurückgibt; nutz ihn vor Hervorrufung. Bessere Edelsteine mit 38, 48 und 58. 30: Eisrüstung auf Shift-Z, statt Frostrüstung (sie schützt dich auch gegen Frost).
+- Talente ab Stufe 20: Pyroschlag auf 4, Eislanze auf F, Arkanschlag (siehe Taste 1 oben), Eisblock auf C (frühestens 25).]] },
 		{ "Anfängerfehler", [[
 - Beide Zauberschutze gleichzeitig erwarten. Feuerzauberschutz (F4) und Frostzauberschutz (F2) teilen sich eine Abklingzeit von 30 Sekunden, also nur einer auf einmal.
 - Magische Rüstung und Eisrüstung zusammen tragen. Nur eine Rüstung kann gleichzeitig aktiv sein. Magische Rüstung (34) liegt auf Block D.]] },
@@ -563,7 +563,7 @@ Eine Waffe in jeder Hand, ab Stufe 20 (Beidhändigkeit beim Lehrer). Bis dahin n
 6. Gegner unter 20 % Gesundheit: Hinrichten (**4**, ab 24).
 7. Siegesrausch (**F2**, ab 20), nachdem du einen Gegner getötet hast, wenn dir Gesundheit fehlt.
 8. Wut übrig: Heldenhafter Stoß (**1**); auf zwei Gegner Spalten (**Shift-4**, ab 20).
-9. Wenig Wut und Gesundheit übrig: Tollkühne Schwünge (**Shift-F1**, ab 25; kostet Gesundheit).
+9. Wenig Wut, aber Gesundheit übrig: Tollkühne Schwünge (**Shift-F1**, ab 25; kostet Gesundheit).
 **Alle 10 Stufen:**
 - 10: nichts Neues für diese Rolle: Du spielst wie Waffen, mit einer Waffe.
 - 20: Beidhändigkeit beim Lehrer: Jetzt kann eine Waffe in deine andere Hand. Durchdringendes Heulen (**Shift-R**, ein Talent): verlangsamt alle Gegner in deiner Nähe. Siegesrausch (**F2**), Spalten (**Shift-4**). Danach Hinrichten (**4**) mit 24, Tollkühne Schwünge (**Shift-F1**, ein Talent) mit 25. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
@@ -581,9 +581,9 @@ Eine Waffe in jeder Hand, ab Stufe 20 (Beidhändigkeit beim Lehrer). Bis dahin n
 Ab Stufe 8 (Arkane Geschosse). Arkanschlag ist ein Talent, frühestens 20; bis dahin spielst du wie jeder Magier, mit Frostblitz, Feuerball und Arkane Geschosse. Die Guides sind sich uneinig: Manche nennen Arkan stark zum Leveln, die meisten raten zu Frost und nennen Arkan hungrig nach Mana. Sein Baum hat keine Verlangsamungen, also hält er Gegner am schlechtesten auf Abstand. Ein **kanalisierter Zauber** ist ein Zauber, der läuft, während du stillstehst; Bewegen stoppt ihn. Arkane Geschosse ist einer.
 **Einfache Reihenfolge:**
 1. Eröffne mit Frostblitz (**2**): Der Gegner kommt dann langsam.
-2. Arkanschlag (**1**, ab 20): einer oder zwei, auf einem Boss bis zu vier. Jeder macht den nächsten teurer an Mana.
-3. Geschosssalve (ab 15) leuchtet auf? Sofort Arkane Geschosse (**3**): kostenlos und doppelt so schnell.
-4. Arkaner Zorn (**Shift-F1**, ab 25), sobald er bereit ist.
+2. Arkaner Zorn (**Shift-F1**, ab 25), sobald er bereit ist.
+3. Arkanschlag (**1**, ab 20): einer oder zwei, auf einem Boss bis zu vier. Jeder macht den nächsten teurer an Mana.
+4. Geschosssalve (ab 15) leuchtet auf? Sofort Arkane Geschosse (**3**): kostenlos und doppelt so schnell.
 5. Gegner nah bei dir? Frostnova (**V**), geh ein Stück weg.
 6. Fast tot: dein Zauberstab (**Ctrl-3**, bis 40) oder Feuerschlag (**5**).
 7. Zäher Gegner oder Boss: Geistesgegenwart (**Shift-3**, ab 30), dann Arkaner Zorn für einen großen spontanen Treffer. Ab 40 auch Arkane Macht (**Q**).
@@ -593,7 +593,7 @@ Mehrere Gegner: Frostnova (**V**), dann Arkane Explosion (**Shift-2**, ab 14). W
 - 20: Arkanschlag (**1**, ein Talent). Blinzeln (**R**), Hervorrufung (**F1**), Manaschild (**Z**). Danach Gegenzauber (**E**) mit 24, Arkaner Zorn (**Shift-F1**, ein Talent; du brauchst zuerst Arkanschlag) mit 25.
 - 30: Geistesgegenwart (**Shift-3**, ein Talent): Dein nächster Zauber mit einer Zauberzeit unter 10 Sekunden ist spontan. Eisrüstung (**Shift-Z**). Danach Magische Rüstung (Block D) mit 34.
 - 40: Arkane Macht (**Q**, ein Talent; du brauchst zuerst Geistesgegenwart): 15 Sekunden lang machen deine Zauber 30% mehr Schaden, kosten aber 30% mehr Mana. Frostfeuerblitz nimmt **Ctrl-3**: Leg deinen Zauberstab (Schießen) auf deine eigene Alt-Taste.
-- 50: stärkere Ränge von Arkanschlag, Arkaner Zorn und Arkane Geschosse; nichts Neues für diese Rolle.
+- 50: stärkere Ränge von Arkanschlag und Arkane Geschosse; nichts Neues für diese Rolle.
 - 60: wieder stärkere Ränge; nichts Neues für diese Rolle.
 **Anfängerfehler:**
 - Arkanschlag immer wieder drücken. Jeder macht den nächsten 100% teurer an Mana; du bist schnell leer.
@@ -605,7 +605,7 @@ Ab Stufe 1 (Feuerball). Pyroschlag ist ein Talent, frühestens 20. Das echte Feu
 1. Eröffne aus der Ferne mit Pyroschlag (**4**, ab 20). Davor: Feuerball (**1**).
 2. Feuerball (**1**) als dein normaler Zauber.
 3. Feuerschlag (**5**), sobald er bereit ist. Ab 25 gibt jeder Feuerschlag einen Stapel Aufwärmen.
-4. Zwei oder drei Stapel Aufwärmen (ab 25)? Pyroschlag (**4**).
+4. Drei Stapel Aufwärmen (ab 25)? Pyroschlag (**4**).
 5. Gegner nah: Versengen (**Ctrl-1**, ab 22) statt Feuerball, oder Frostnova (**V**) und geh ein Stück weg. Ab 30 danach Druckwelle (**F3**).
 6. Fast tot: dein Zauberstab (**Ctrl-3**, bis 40) oder Feuerschlag.
 7. Elitegegner oder Boss, ab 40: Verbrennung (**Q**).
@@ -630,7 +630,7 @@ Ab Stufe 4 (Frostblitz); Frostnova kommt mit 10. Eislanze ist ein Talent, frühe
 4. Eisige Finger leuchtet auf (ab 30)? Eislanze.
 5. Eislanze nicht bereit und der Gegner ist nah: Kältekegel (**Shift-F**, ab 26).
 6. Fast tot: dein Zauberstab (**Ctrl-3**, bis 40) oder Feuerschlag (**5**).
-Mehrere Gegner (ab 20): Frostnova (**V**), geh ein Stück weg, Blizzard (**Shift-1**), dann Kältekegel (**Shift-F**). In Not: Eisblock (**C**, ab 25), Blinzeln (**R**).
+Mehrere Gegner (ab 14): Frostnova (**V**), Kältekegel (**Shift-F**, ab 26), Blizzard (**Shift-1**, ab 20), Arkane Explosion (**Shift-2**). In Not: Eisblock (**C**, ab 25), Blinzeln (**R**).
 **Alle 10 Stufen:**
 - 10: Frostnova (**V**). Erstes Talent: Verbesserter Frostblitz (eine kürzere Zauberzeit). Danach Erfrierung (ein Talent) mit 15: Deine Verlangsamungen können den Gegner 5 Sekunden lang einfrieren. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
 - 20: Eislanze (**F**, ein Talent): 300% mehr Schaden auf einen eingefrorenen Gegner. Blizzard (**Shift-1**), Blinzeln (**R**), Hervorrufung (**F1**), Manaschild (**Z**). Danach Frostzauberschutz (**F2**) mit 22, Gegenzauber (**E**) mit 24, Eisblock (**C**, ein Talent) mit 25, Kältekegel (**Shift-F**) mit 26.
@@ -836,7 +836,7 @@ Bevor du anfängst: Aspekt des Falken (**Shift-R**), während du schießt. Ab 30
 **Alle 10 Stufen:**
 - 10: dein Begleiter, aus den Klassenquests. Raptorstoß (**5**) hast du ab Stufe 1. Erste Talente: Verbessertes Fährtenlesen, Abwehr; ab 15: Wilde Schläge, Überlebenskünstler, Einfangen, Verbessertes Zurechtstutzen. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen. Danach Zurechtstutzen (**Shift-F**) mit 12, Mungobiss (**Shift-C**) und Feuerbrandfalle (**Shift-2**) mit 16.
 - 20: Abschreckung (**C**, ein Talent): 10 Sekunden lang 25% mehr Ausweichen und Parieren; Abklingzeit 5 Minuten. Eiskältefalle (**V**), Gezielter Schuss (**4**), Beidhändigkeit (passiv, Lehrer). Rückzug (**Z**): kein Sprung; er senkt deine **Bedrohung** (wie sehr ein Gegner dich angreifen will) aus der Nähe und stoppt deinen automatischen Angriff. Talente: Sicherer Stand, Falleneffizienz.
-- 30: Streichertritt (ein Talent): 100% Waffenschaden, dann läufst du 3 Sekunden lang 30% schneller; Abklingzeit 8 Sekunden. Aspekt des Wildtiers (Lehrer): mehr Nahkampfangriffskraft. Mit gewähltem Überleben haben beide eine eigene Taste. Totstellen (**X**). Davor: Gegenangriff (**Shift-V**, ein Talent; du brauchst zuerst Abschreckung), ab 25 oder 30 (die Quellen sind sich uneinig): Er wird aktiv, nachdem du parierst, und hält den Gegner 5 Sekunden lang an seinem Platz fest. Vorteil des Raubtiers (ein Talent, passiv) ab 25. Auch in dieser Reihe: Beute aufspüren, Einfallsreichtum, Disziplin des Überlebenskünstlers.
+- 30: Streichertritt (ein Talent): 100% Waffenschaden, dann läufst du 3 Sekunden lang 30% schneller; Abklingzeit 8 Sekunden. Aspekt des Wildtiers (Lehrer): mehr Nahkampfangriffskraft. Mit gewähltem Überleben und eingeschaltetem „Tasten tauschen“ haben beide eine eigene Taste, sonst liegen sie auf Block D. Totstellen (**X**). Davor: Gegenangriff (**Shift-V**, ein Talent; du brauchst zuerst Abschreckung), ab 25 oder 30 (die Quellen sind sich uneinig): Er wird aktiv, nachdem du parierst, und hält den Gegner 5 Sekunden lang an seinem Platz fest. Vorteil des Raubtiers (ein Talent, passiv) ab 25. Auch in dieser Reihe: Beute aufspüren, Einfallsreichtum, Disziplin des Überlebenskünstlers.
 - 40: Aufschlitzende Schläge (ein Talent, passiv; du brauchst zuerst Beute aufspüren): Mungobiss lässt den Gegner auch bluten. Davor: Sprengfalle übernimmt **Shift-2** mit 34, Blitzartige Reflexe (ein Talent, passiv) mit 35.
 - 50: stärkere Ränge: Gegenangriff mit 42 und 54, Mungobiss mit 44, Sprengfalle mit 44 und 54, Raptorstoß mit 48, Aspekt des Wildtiers mit 50. Die Guides sind sich uneinig, wohin deine Punkte nach 40 gehen.
 - 60: wieder stärkere Ränge; nichts Neues für diese Rolle.
@@ -1042,7 +1042,7 @@ Wenig Mana: Lass zuerst Weihe weg. Ab 40 (Schildgeschworen): zuerst Heiliger Sch
 Ab Stufe 1 (Siegel der Rechtschaffenheit); Richturteil kommt mit 4, Heiliger Stoß mit 6. Die Guides nennen Vergeltung den schnellsten Baum, um allein zu leveln, mit einer langsamen Zweihandwaffe. Die Klassenquest mit 20 gibt dir eine. Die Tasten des Baums: Siegel des Befehls mit 20, Buße mit 30.
 **Einfache Reihenfolge:**
 1. Vor dem Kampf: Segen der Macht (**Shift-Z**, ab 4) bis 20, dann Segen der Könige (**Shift-X**, ab 20).
-2. Aura: Aura der Vergeltung (**Ctrl-2**, ab 16); vor 16 Aura der Hingabe (**Ctrl-1**). Nimmst du viel Schaden? Dann Aura der Hingabe.
+2. Aura: Aura der Vergeltung (**Ctrl-2**, ab 16); vor 16 Aura der Hingabe (**Ctrl-1**). Nimmst du viel Schaden? Stattdessen Aura der Hingabe.
 3. Siegel an (**3**): Siegel der Rechtschaffenheit, bis du Siegel des Befehls kennst (ab 20). Dann wirkt Taste 3 Siegel des Befehls, und Siegel der Rechtschaffenheit wandert auf Block D.
 4. Richturteil (**2**, ab 4) jedes Mal, wenn es bereit ist. Es verbraucht das Siegel nicht.
 5. Heiliger Stoß (**1**, ab 6) jedes Mal, wenn er bereit ist.

@@ -7350,7 +7350,10 @@ ns._mhLocales.ruRU = {
 	FTRAIN_ALL = "Выучить всё",
 	FTRAIN_ALL_FMT = "Выучить всё (%d, %s)",
 	FTRAIN_ALL_BUSY = "Обучение...",
-	FTRAIN_ALL_CONFIRM_FMT = "Нажмите ещё раз: %d заклинаний, %s",
+	FTRAIN_ALL_CONFIRM_FMT = "Нажмите ещё раз: заклинаний: %d, %s",
+	-- 30 Nov 2026 (release check C1): a key macro over 255 bytes (ForeverBlock.lua Body), said once per key and session.
+	FBLOCK_MACRO_SHORT_MO_FMT = "Клавиша %s: ее макрос с mouseover был слишком длинным, поэтому он собран без mouseover.",
+	FBLOCK_MACRO_SHORT_SEQ_FMT = "Клавиша %s: ее макрос был слишком длинным, поэтому в бою он больше не возвращает вас в облик. Для этого используйте клавишу облика.",
 	FTRAIN_ALL_NONE = "Сейчас здесь нечего выучить за ваши деньги.",
 	FTRAIN_ALL_SHORT_FMT = "Ещё %d: не хватает денег.",
 	FTRAIN_ALL_DONE_FMT = "выучено у учителя: %d, за %s.",

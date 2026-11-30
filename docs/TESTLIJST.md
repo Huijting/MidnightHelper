@@ -25,6 +25,30 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 30 nov — FOREVER releasecheck-reparaties + Cat → Shred (`/reload`)
+
+- [ ] Druid Resto of Balance: één keer in Cat Form buiten een gevecht, dan als caster in een gevecht C: Healing Touch
+      (niet Rejuvenation + Cat Form).
+- [ ] Class quest met een gebied-stap (bv. gazelles), "Show the way": de pijl blijft rustig en de chat herhaalt de regel
+      niet na elk gevecht.
+- [ ] "Show the way" op het What to press-paneel bij een class quest: de pijl gaat na elke stap vanzelf door.
+- [ ] Paladin 60 (blok neerzetten): de drie Greater Blessings krijgen een plek op blok D.
+- [ ] Druid leert Cat Form (quest): in chat "Now that you know Cat Form, your class trainer has new spells for you: Shred."
+- [ ] LATER (Paladin 25+): duurt Oath of Light 1 uur of 5 minuten? (Wowhead zegt 1 uur, de spelbestanden 5 min.)
+
+## 30 nov — FOREVER Mage-controleronde (`/reload`)
+
+- [ ] Mage level 1+: Keep on = Frost Armor (30+: Ice Armor) en Arcane Intellect. Nooit twee armors.
+- [ ] Mage alleen, 56+ met het boek: Shift-X cast Arcane Intellect; in een groep Arcane Brilliance.
+- [ ] Mage zonder wand: geen wand-regel; met wand: "Enemy almost dead, or low on mana? Shoot … to finish it."
+- [ ] Mage 20+: "Low on mana? Evocation (F1)." 24+: "Enemy casting a spell? Counterspell (E) stops it."
+- [ ] Mage 4-5: "Next" noemt Fire Blast (6), niet Study.
+- [ ] LATER (Frost 20+): Ice Lance in de rij zonder Fire Blast; tooltip op Ice Lance noemt Fire Blast als afmaker.
+      Frost 25+: "In trouble? Ice Block (C) or Blink (R)." (Arcane/Fire: geen Blink-regel).
+- [ ] LATER (Arcane 30+): "A strong enemy? Presence of Mind …" (40+: "… and Arcane Power (Q)"); Evocation niet meer in de rij.
+- [ ] LATER (Fire 20+ met Arcane Blast): Fireball blijft op 1, Arcane Blast op Ctrl-2.
+- [ ] LATER (Frost 40+): Keep on toont ook Ice Barrier (X).
+
 ## 30 nov — FOREVER Warlock-controleronde (`/reload`)
 
 - [ ] Warlock level 1-9 zonder Imp: "You get Summon Imp from a class quest: do it now." met Show the way.

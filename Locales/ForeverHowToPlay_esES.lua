@@ -132,7 +132,7 @@ Un **sello** es un poder sagrado que te pones a ti mismo. Dura 30 segundos, y so
 - **3** = Sello de rectitud (nivel 1): tu sello.
 - **C** = Luz Sagrada (1): tu gran cura. Los Paladines No-muertos la consiguen con la misión de nivel 2 "Redescubriendo la Luz".
 - **Ctrl-1** = Aura de devoción (1, del instructor): actívala y déjala activa.
-- **2** = Sentencia (4): reutilización de 10 segundos. No gasta tu sello. Solo funciona si tienes un sello puesto: ponte primero tu sello (**3**).
+- **2** = Sentencia (4): reutilización de 10 segundos. No gasta tu sello. Solo funciona si tienes un sello puesto: ponte primero tu sello (**3**). Sin sello, el juego dice "Aún no puedes hacer eso".
 - **Shift-Z** = Bendición del poderío (4): póntela a ti mismo.
 - **1** = Golpe Sagrado (6): tu golpe principal, cuerpo a cuerpo.
 - **Z** = Protección divina (6): durante 6 segundos nada puede hacerte daño, pero tú tampoco puedes atacar. Reutilización de 5 minutos.
@@ -158,7 +158,7 @@ Aura de devoción (Ctrl-1) activa, y Bendición del poderío (Shift-Z) sobre ti.
 		{ "Qué hace", [[
 El Mago se queda atrás y lanza magia de fuego, de escarcha y arcana. Mantiene a los enemigos lejos con hechizos que los dejan quietos o los ralentizan. El Mago no tiene formas ni actitudes, así que cada tecla hace siempre lo mismo.]] },
 		{ "Niveles 1-10: tus botones", [[
-- **1** = Bola de Fuego (nivel 1): tu hechizo de ataque principal. Con el talento Explosión Arcana (como pronto en el 20), Explosión Arcana ocupa la tecla 1, y Bola de Fuego pasa a Ctrl-2.
+- **1** = Bola de Fuego (nivel 1): tu hechizo de ataque principal. Con el talento Explosión Arcana (como pronto en el 20), Explosión Arcana ocupa la tecla 1, y Bola de Fuego pasa a Ctrl-2 (salvo que hayas desactivado "Intercambiar teclas" o elegido la dirección Fuego o Escarcha: entonces Explosión Arcana pasa a Ctrl-2).
 - **Shift-Z** = Armadura de Escarcha (1): un buff sobre ti mismo. Póntelo antes de un combate. Solo puedes llevar una armadura.
 - **Shift-X** = Intelecto Arcano (1): un buff para ti o para un amigo.
 - **Ctrl-3** = Disparar: tu **varita** (un pequeño palo mágico que dispara solo), en cuanto tengas una. Útil cuando te queda poco maná. Cuando aprendes Descarga de Pirofrío, esa ocupa Ctrl-3; pon Disparar en una de tus propias teclas Alt si todavía la quieres.
@@ -167,15 +167,15 @@ El Mago se queda atrás y lanza magia de fuego, de escarcha y arcana. Mantiene a
 - **3** = Misiles Arcanos (8): daño arcano.
 - **Shift-Q** = Polimorfia (8): saca del combate a un enemigo durante un rato. Ese tipo de hechizo se llama **CC** (control de masas).
 - **V** = Nova de Escarcha (10): congela a todos los enemigos a menos de 10 metros a tu alrededor, hasta 8 segundos. El daño puede romperlo. Reutilización de 25 segundos.
-- Conjurar agua (4) y Conjurar comida (6) no están en el bloque. Van en tus propias teclas Alt (bloque D).]] },
+- Conjurar agua (4) y Conjurar comida (6) no están en el bloque. Van en tus propias teclas Alt (bloque D). Haz agua y comida entre combates; lo que conjuras desaparece si pasas más de 15 minutos desconectado.]] },
 		{ "Orden sencillo", [[
 Descarga de Escarcha (2) o Bola de Fuego (1) mientras el enemigo se acerca. Explosión de Fuego (5) cuando esté lista. ¿El enemigo está cerca de ti? Nova de Escarcha (V), apártate y sigue lanzando.]] },
 		{ "Lo que llega después", [[
-- 12: Caída lenta en Shift-R. 14: Deflagración Arcana en Shift-2 (golpea a varios enemigos). 16: Fogonazo en Shift-4.
+- 12: Caída lenta en Shift-R (gasta una Pluma ligera). 14: Deflagración Arcana en Shift-2 (golpea a varios enemigos). 16: Fogonazo en Shift-4.
 - 18: Deshacer maldición inferior en Shift-V. 20: Traslación en R (tu hechizo de movimiento), Ventisca en Shift-1, Evocación en F1 (recupera maná), Escudo de maná en Z, Custodia de Fuego en F4. También los teletransportes (y más tarde los portales): hechizos de viaje, no están en el bloque. Ponlos en tu propia barra, o úsalos desde tu libro de hechizos (Hechizos).
 - 22: Chamuscar en Ctrl-1, Custodia de Escarcha en F2. 24: Contrahechizo en E: tu **interrupción** (detiene el hechizo de un enemigo).
-- 26: Cono de frío en Shift-F. 30: Armadura de hielo: a partir de entonces Shift-Z lanza esta en lugar de Armadura de Escarcha (también te protege contra la escarcha).
-- Talentos a partir del nivel 20: Piroexplosión en 4, Lanza de hielo en F, Explosión Arcana en 1 (Bola de Fuego pasa entonces a Ctrl-2), Bloqueo de hielo en C (como pronto en el 25).]] },
+- 26: Cono de frío en Shift-F. 28: Conjurar ágata de maná (bloque D): una gema de maná que te devuelve maná; úsala antes de Evocación. Gemas mejores en el 38, el 48 y el 58. 30: Armadura de hielo en Shift-Z, en lugar de Armadura de Escarcha (también te protege contra la escarcha).
+- Talentos a partir del nivel 20: Piroexplosión en 4, Lanza de hielo en F, Explosión Arcana (mira la tecla 1 más arriba), Bloqueo de hielo en C (como pronto en el 25).]] },
 		{ "Errores de principiante", [[
 - Esperar las dos custodias a la vez. Custodia de Fuego (F4) y Custodia de Escarcha (F2) comparten una reutilización de 30 segundos, así que solo una a la vez.
 - Llevar Armadura de mago y Armadura de hielo juntas. Solo puedes llevar una armadura a la vez. Armadura de mago (34) está en el bloque D.]] },
@@ -545,7 +545,7 @@ Desde el nivel 1. Llevas una gran arma de dos manos y casi siempre estás en Act
 10. Ira de sobra: Golpe heroico (**1**).
 **Cada 10 niveles:**
 - 10: Golpe heroico (**1**), Embestir (**R**), Desgarrar (**Shift-Z**), Trueno (**Shift-1**), Seccionar (**V**), Grito de guerra (**Shift-X**), Sanguinario (**F1**). Luego Abrumar (**2**) en el 12, Grito desmoralizador (**Shift-2**) en el 14.
-- 20: Ataque de la victoria (**F2**), Mellar (**Shift-4**), Embate (**Shift-C**), Represalias (**C**). Luego Ejecutar (**4**) en el 24, Lanzazo (**F3**, un talento) en el 25: un golpe fuerte extra contra Giants y Dragonkin. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
+- 20: Ataque de la victoria (**F2**), Mellar (**Shift-4**), Embate (**Shift-C**), Represalias (**C**). Luego Ejecutar (**4**) en el 24, Lanzazo (**F3**, un talento) en el 25: un golpe fuerte extra contra Gigantes y Dragonantes. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
 - 30: Golpes de barrido (**Q**, un talento, solo en Actitud de batalla): tus 5 siguientes golpes también golpean a un enemigo junto a tu objetivo. Actitud rabiosa (**Ctrl-3**, de una misión) con Interceptar (**R**) e Ira rabiosa (**Shift-V**). Luego Embate mejorado (un talento, pasivo) en el 35, Huracán (**2** en Actitud rabiosa) en el 36, Zurrar (**E** en Actitud rabiosa) en el 38.
 - 40: Golpe mortal (**3**, un talento): el enemigo recibe un 50% menos de curación durante 10 segundos. Peto de malla en el instructor.
 - 50: Temeridad (**Q** en Actitud rabiosa). Rangos más fuertes de Golpe mortal.
@@ -577,16 +577,16 @@ Un arma en cada mano, desde el nivel 20 (Doble empuñadura en el instructor). Ha
 - Jugar como Furia con un arma buena y una segunda mala.
 - Buscar Huracán (**2**) en Actitud de batalla. Solo funciona en Actitud rabiosa, y allí Desgarrar y Trueno no funcionan.
 - Deseo de la Muerte (**Shift-3**) en un combate que podrías perder. Durante 30 segundos también recibes un 5% más de daño.]] },
-			-- not measured: Giants, Dragonkin (creature types, kept English)
+			-- Giants, Dragonkin: CreatureType 5/2 esES = Gigante/Dragonante (Forever DB2 1.60.1.71139, measured 30 Nov 2026)
 		},
 		MAGE = {
 			{ band = 1, title = "Arcano: daño a distancia", body = [[
 Desde el nivel 8 (Misiles Arcanos). Explosión Arcana es un talento, como pronto en el 20; hasta entonces juegas como cualquier mago, con Descarga de Escarcha, Bola de Fuego y Misiles Arcanos. Las guías no coinciden: algunas dicen que Arcano es fuerte para subir de nivel, la mayoría aconseja Escarcha y dice que Arcano gasta mucho maná. Su árbol no tiene ralentizaciones, así que es el más débil para mantener lejos a los enemigos. Una **canalización** es un hechizo que dura mientras estás quieto; si te mueves, se detiene. Misiles Arcanos es una.
 **Orden sencillo:**
 1. Abre con Descarga de Escarcha (**2**): así el enemigo llega despacio.
-2. Explosión Arcana (**1**, desde el 20): una o dos, contra un jefe hasta cuatro. Cada una hace que la siguiente cueste más maná.
-3. ¿Se ilumina Tromba de misiles (desde el 15)? Misiles Arcanos (**3**) enseguida: gratis y el doble de rápido.
-4. Cólera Arcana (**Shift-F1**, desde el 25) cada vez que esté lista.
+2. Cólera Arcana (**Shift-F1**, desde el 25) cada vez que esté lista.
+3. Explosión Arcana (**1**, desde el 20): una o dos, contra un jefe hasta cuatro. Cada una hace que la siguiente cueste más maná.
+4. ¿Se ilumina Tromba de misiles (desde el 15)? Misiles Arcanos (**3**) enseguida: gratis y el doble de rápido.
 5. ¿El enemigo está cerca de ti? Nova de Escarcha (**V**), apártate.
 6. Casi muerto: tu varita (**Ctrl-3**, hasta el 40) o Explosión de Fuego (**5**).
 7. Enemigo duro o jefe: Presencia mental (**Shift-3**, desde el 30), y luego Cólera Arcana para un gran golpe instantáneo. Desde el 40 también Poder Arcano (**Q**).
@@ -596,7 +596,7 @@ Varios enemigos: Nova de Escarcha (**V**), y luego Deflagración Arcana (**Shift
 - 20: Explosión Arcana (**1**, un talento). Traslación (**R**), Evocación (**F1**), Escudo de maná (**Z**). Luego Contrahechizo (**E**) en el 24, Cólera Arcana (**Shift-F1**, un talento; antes necesitas Explosión Arcana) en el 25.
 - 30: Presencia mental (**Shift-3**, un talento): tu siguiente hechizo con menos de 10 segundos de lanzamiento es instantáneo. Armadura de hielo (**Shift-Z**). Luego Armadura de mago (bloque D) en el 34.
 - 40: Poder Arcano (**Q**, un talento; antes necesitas Presencia mental): durante 15 segundos tus hechizos hacen un 30% más de daño, pero cuestan un 30% más de maná. Descarga de Pirofrío ocupa **Ctrl-3**: pon tu varita (Disparar) en una de tus propias teclas Alt.
-- 50: rangos más fuertes de Explosión Arcana, Cólera Arcana y Misiles Arcanos; nada nuevo para este rol.
+- 50: rangos más fuertes de Explosión Arcana y Misiles Arcanos; nada nuevo para este rol.
 - 60: otra vez rangos más fuertes; nada nuevo para este rol.
 **Errores de principiante:**
 - Pulsar Explosión Arcana una y otra vez. Cada una hace que la siguiente cueste un 100% más de maná; te quedas sin maná muy rápido.
@@ -608,7 +608,7 @@ Desde el nivel 1 (Bola de Fuego). Piroexplosión es un talento, como pronto en e
 1. Abre desde lejos con Piroexplosión (**4**, desde el 20). Antes: Bola de Fuego (**1**).
 2. Bola de Fuego (**1**) como tu hechizo normal.
 3. Explosión de Fuego (**5**) cada vez que esté lista. Desde el 25, cada Explosión de Fuego te da una acumulación de Calentamiento.
-4. ¿Dos o tres acumulaciones de Calentamiento (desde el 25)? Piroexplosión (**4**).
+4. ¿Tres acumulaciones de Calentamiento (desde el 25)? Piroexplosión (**4**).
 5. Enemigo cerca: Chamuscar (**Ctrl-1**, desde el 22) en lugar de Bola de Fuego, o Nova de Escarcha (**V**) y apártate. Desde el 30, Ola explosiva (**F3**) después.
 6. Casi muerto: tu varita (**Ctrl-3**, hasta el 40) o Explosión de Fuego.
 7. Élite o jefe, desde el 40: Combustión (**Q**).
@@ -633,7 +633,7 @@ Desde el nivel 4 (Descarga de Escarcha); Nova de Escarcha llega en el 10. Lanza 
 4. ¿Se ilumina Dedos de Escarcha (desde el 30)? Lanza de hielo.
 5. Lanza de hielo no está lista y el enemigo está cerca: Cono de frío (**Shift-F**, desde el 26).
 6. Casi muerto: tu varita (**Ctrl-3**, hasta el 40) o Explosión de Fuego (**5**).
-Varios enemigos (desde el 20): Nova de Escarcha (**V**), apártate, Ventisca (**Shift-1**), y luego Cono de frío (**Shift-F**). En apuros: Bloqueo de hielo (**C**, desde el 25), Traslación (**R**).
+Varios enemigos (desde el 14): Nova de Escarcha (**V**), Cono de frío (**Shift-F**, desde el 26), Ventisca (**Shift-1**, desde el 20), Deflagración Arcana (**Shift-2**). En apuros: Bloqueo de hielo (**C**, desde el 25), Traslación (**R**).
 **Cada 10 niveles:**
 - 10: Nova de Escarcha (**V**). Primer talento: Descarga de Escarcha mejorada (menos tiempo de lanzamiento). Luego Mordiescarcha (un talento) en el 15: tus ralentizaciones pueden congelar al enemigo durante 5 segundos. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
 - 20: Lanza de hielo (**F**, un talento): un 300% más de daño contra un enemigo Congelado. Ventisca (**Shift-1**), Traslación (**R**), Evocación (**F1**), Escudo de maná (**Z**). Luego Custodia de Escarcha (**F2**) en el 22, Contrahechizo (**E**) en el 24, Bloqueo de hielo (**C**, un talento) en el 25, Cono de frío (**Shift-F**) en el 26.
@@ -839,7 +839,7 @@ Antes de empezar: Aspecto del halcón (**Shift-R**) mientras disparas. Desde el 
 **Cada 10 niveles:**
 - 10: tu mascota, de las misiones de clase. Golpe de raptor (**5**) lo tienes desde el nivel 1. Primeros talentos: Rastreo mejorado, Desvío; desde el 15: Golpes salvajes, Sobrevividor, Atrapamiento, Cortar alas mejorado. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles. Luego Cortar alas (**Shift-F**) en el 12, Mordedura de mangosta (**Shift-C**) y Trampa de inmolación (**Shift-2**) en el 16.
 - 20: Disuasión (**C**, un talento): un 25% más de esquivar y parar durante 10 segundos; reutilización de 5 minutos. Trampa congelante (**V**), Tiro de puntería (**4**), Doble empuñadura (pasivo, instructor). Separación (**Z**): no es un salto; baja tu **amenaza** (las ganas que tiene un enemigo de atacarte) de cerca, y detiene tu ataque automático. Talentos: Pies de plomo, Trampas inteligentes.
-- 30: Patada de zancudo (un talento): un 100% del daño del arma, y luego corres un 30% más rápido durante 3 segundos; reutilización de 8 segundos. Aspecto de la bestia (instructor): más Poder de ataque cuerpo a cuerpo. Con Supervivencia elegida, los dos tienen su propia tecla. Fingir muerte (**X**). Antes: Contraataque (**Shift-V**, un talento; antes necesitas Disuasión), desde el 25 o el 30 (las fuentes no coinciden): se activa después de que paras un ataque, y deja al enemigo quieto en su sitio durante 5 segundos. Filo de depredador (un talento, pasivo) desde el 25. También en esta fila: Exponer presa, Ingenio, Disciplina de superviviente.
+- 30: Patada de zancudo (un talento): un 100% del daño del arma, y luego corres un 30% más rápido durante 3 segundos; reutilización de 8 segundos. Aspecto de la bestia (instructor): más Poder de ataque cuerpo a cuerpo. Con Supervivencia elegida e "Intercambiar teclas" activado, los dos tienen su propia tecla; si no, están en el bloque D. Fingir muerte (**X**). Antes: Contraataque (**Shift-V**, un talento; antes necesitas Disuasión), desde el 25 o el 30 (las fuentes no coinciden): se activa después de que paras un ataque, y deja al enemigo quieto en su sitio durante 5 segundos. Filo de depredador (un talento, pasivo) desde el 25. También en esta fila: Exponer presa, Ingenio, Disciplina de superviviente.
 - 40: Golpes lacerantes (un talento, pasivo; antes necesitas Exponer presa): Mordedura de mangosta también hace sangrar al enemigo. Antes: Trampa explosiva ocupa **Shift-2** en el 34, Reflejos de relámpago (un talento, pasivo) en el 35.
 - 50: rangos más fuertes: Contraataque en el 42 y el 54, Mordedura de mangosta en el 44, Trampa explosiva en el 44 y el 54, Golpe de raptor en el 48, Aspecto de la bestia en el 50. Las guías no se ponen de acuerdo sobre dónde van tus puntos después del 40.
 - 60: otra vez rangos más fuertes; nada nuevo para este rol.
@@ -1043,7 +1043,7 @@ Poco maná: deja primero Consagración. Desde el 40 (Juramento de escudo): prime
 Desde el nivel 1 (Sello de rectitud); Sentencia llega en el 4, Golpe Sagrado en el 6. Las guías dicen que Reprensión es el árbol más rápido para subir de nivel en solitario, con un arma lenta de dos manos. La misión de clase del 20 te da una. Los botones del árbol: Sello de orden en el 20, Arrepentimiento en el 30.
 **Orden sencillo:**
 1. Antes del combate: Bendición del poderío (**Shift-Z**, desde el 4) hasta el 20, luego Bendición de los Reyes (**Shift-X**, desde el 20).
-2. Aura: Aura de castigo (**Ctrl-2**, desde el 16); antes del 16, Aura de devoción (**Ctrl-1**). ¿Recibes mucho daño? Entonces Aura de devoción.
+2. Aura: Aura de castigo (**Ctrl-2**, desde el 16); antes del 16, Aura de devoción (**Ctrl-1**). ¿Recibes mucho daño? Aura de devoción en su lugar.
 3. Ponte el sello (**3**): Sello de rectitud, hasta que conozcas Sello de orden (desde el 20). Entonces la tecla 3 lanza Sello de orden, y Sello de rectitud pasa al bloque D.
 4. Sentencia (**2**, desde el 4) cada vez que esté lista. No gasta el sello.
 5. Golpe Sagrado (**1**, desde el 6) cada vez que esté listo.

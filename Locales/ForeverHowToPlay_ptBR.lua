@@ -128,7 +128,7 @@ Um **selo** é um poder sagrado que você coloca em si mesmo. Dura 30 segundos, 
 - **3** = Selo da Retidão (nível 1): seu selo.
 - **C** = Luz Sagrada (1): sua cura grande. Um Paladino Morto-vivo ganha ela na missão de nível 2 "Redescobrindo a Luz".
 - **Ctrl-1** = Aura de Devoção (1, do treinador): ligue e deixe ligada.
-- **2** = Julgamento (4): recarga de 10 segundos. Não gasta o seu selo. Só funciona com um selo ativo: coloque o seu selo primeiro (**3**).
+- **2** = Julgamento (4): recarga de 10 segundos. Não gasta o seu selo. Só funciona com um selo ativo: coloque o seu selo primeiro (**3**). Sem selo, o jogo diz "Você ainda não pode fazer isso".
 - **Shift-Z** = Bênção do Poder (4): coloque em você mesmo.
 - **1** = Golpe Sagrado (6): seu golpe principal, de perto.
 - **Z** = Proteção Divina (6): por 6 segundos nada pode ferir você, mas você também não pode atacar. Recarga de 5 minutos.
@@ -154,7 +154,7 @@ Aura de Devoção (Ctrl-1) ligada, e Bênção do Poder (Shift-Z) em você mesmo
 		{ "O que ele faz", [[
 O Mago fica atrás e lança magia de fogo, de gelo e arcana. Ele mantém os inimigos longe com feitiços que os prendem no lugar ou os deixam lentos. O Mago não tem formas nem posturas, então cada tecla sempre faz a mesma coisa.]] },
 		{ "Níveis 1-10: seus botões", [[
-- **1** = Bola de Fogo (nível 1): seu principal feitiço de ataque. Com o talento Impacto Arcano (no mínimo 20), Impacto Arcano fica com a tecla 1, e Bola de Fogo vai para o Ctrl-2.
+- **1** = Bola de Fogo (nível 1): seu principal feitiço de ataque. Com o talento Impacto Arcano (no mínimo 20), Impacto Arcano fica com a tecla 1, e Bola de Fogo vai para o Ctrl-2 (a não ser que você tenha desligado "Trocar teclas" ou escolhido a direção Fogo ou Gelo: então Impacto Arcano vai para o Ctrl-2).
 - **Shift-Z** = Armadura Gélida (1): um buff em você mesmo. Coloque antes de uma luta. Você só pode ter uma armadura ativa.
 - **Shift-X** = Inteligência Arcana (1; a partir do Grau 2: Intelecto Arcano): um buff para você ou um amigo.
 - **Ctrl-3** = Atirar: sua **varinha** (um pequeno bastão mágico que atira sozinho), assim que você tiver uma. Útil quando a sua mana está baixa. Quando você aprende Seta de Fogofrio, ela fica com o Ctrl-3; coloque Atirar numa tecla Alt sua se ainda quiser.
@@ -163,15 +163,15 @@ O Mago fica atrás e lança magia de fogo, de gelo e arcana. Ele mantém os inim
 - **3** = Mísseis Arcanos (8): dano arcano.
 - **Shift-Q** = Polimorfia (8): tira um inimigo da luta por um tempo. Esse tipo de feitiço se chama **CC** (controle de grupo).
 - **V** = Nova Congelante (10): congela todo inimigo a até 10 jardas ao seu redor, por até 8 segundos. Dano pode quebrar o efeito. Recarga de 25 segundos.
-- Conjurar Água (4) e Conjurar Comida (6) não estão no bloco. Elas vão em teclas Alt suas (bloco D).]] },
+- Conjurar Água (4) e Conjurar Comida (6) não estão no bloco. Elas vão em teclas Alt suas (bloco D). Faça água e comida entre as lutas; o que você conjura some quando você fica deslogado por mais de 15 minutos.]] },
 		{ "Ordem simples", [[
 Seta de Gelo (2) ou Bola de Fogo (1) enquanto o inimigo vem. Impacto de Fogo (5) quando estiver pronto. Inimigo perto de você? Nova Congelante (V), afaste-se, continue lançando.]] },
 		{ "O que vem depois", [[
-- 12: Queda Lenta no Shift-R. 14: Explosão Arcana no Shift-2 (atinge vários inimigos). 16: Golpe Flamejante no Shift-4.
+- 12: Queda Lenta no Shift-R (custa uma Pluma). 14: Explosão Arcana no Shift-2 (atinge vários inimigos). 16: Golpe Flamejante no Shift-4.
 - 18: Remover Maldição Inferior no Shift-V. 20: Lampejo no R (seu feitiço de movimento), Nevasca no Shift-1, Evocação no F1 (recupera mana), Escudo de Mana no Z, Proteção contra Fogo no F4. Também os teleportes (e depois os portais): feitiços de viagem, fora do bloco. Coloque-os numa barra sua, ou use-os pelo Grimório.
 - 22: Calcinar no Ctrl-1, Proteção contra Gelo no F2. 24: Contrafeitiço no E: sua **interrupção** (ela para o feitiço de um inimigo).
-- 26: Cone de Frio no Shift-F. 30: Armadura de Gelo: a partir daí o Shift-Z lança esta em vez de Armadura Gélida (ela também protege você contra gelo).
-- Talentos a partir do nível 20: Ignimpacto no 4, Lança de Gelo no F, Impacto Arcano no 1 (Bola de Fogo então vai para o Ctrl-2), Bloco de Gelo no C (no mínimo 25).]] },
+- 26: Cone de Frio no Shift-F. 28: Conjurar Ágata de Mana (bloco D): uma gema de mana que devolve mana; use antes de Evocação. Gemas melhores no 38, 48 e 58. 30: Armadura de Gelo no Shift-Z, em vez de Armadura Gélida (ela também protege você contra gelo).
+- Talentos a partir do nível 20: Ignimpacto no 4, Lança de Gelo no F, Impacto Arcano (veja a tecla 1 acima), Bloco de Gelo no C (no mínimo 25).]] },
 		{ "Erros de iniciante", [[
 - Esperar as duas proteções ao mesmo tempo. Proteção contra Fogo (F4) e Proteção contra Gelo (F2) compartilham um tempo de recarga de 30 segundos, então só uma por vez.
 - Usar Armadura de Mago e Armadura de Gelo juntas. Só uma armadura pode estar ativa por vez. Armadura de Mago (34) está no bloco D.]] },
@@ -580,9 +580,9 @@ Uma arma em cada mão, a partir do nível 20 (Empunhar Duas Armas no treinador).
 A partir do nível 8 (Mísseis Arcanos). Impacto Arcano é um talento, no mínimo nível 20; até lá você joga como qualquer mago, com Seta de Gelo, Bola de Fogo e Mísseis Arcanos. Os guias divergem: alguns dizem que Arcano é forte para subir de nível, a maioria aconselha Gelo e diz que Arcano gasta muita mana. A árvore dele não tem lentidões, então é a mais fraca para manter os inimigos longe. Um **feitiço canalizado** continua enquanto você fica parado; se você se mover, ele para. Mísseis Arcanos é um deles.
 **Ordem simples:**
 1. Abra com Seta de Gelo (**2**): o inimigo então vem devagar.
-2. Impacto Arcano (**1**, a partir do 20): um ou dois, num chefe até quatro. Cada um faz o próximo custar mais mana.
-3. Salva de Mísseis (a partir do 15) acendeu? Mísseis Arcanos (**3**) na hora: de graça e duas vezes mais rápido.
-4. Ira Arcana (**Shift-F1**, a partir do 25) sempre que estiver pronta.
+2. Ira Arcana (**Shift-F1**, a partir do 25) sempre que estiver pronta.
+3. Impacto Arcano (**1**, a partir do 20): um ou dois, num chefe até quatro. Cada um faz o próximo custar mais mana.
+4. Salva de Mísseis (a partir do 15) acendeu? Mísseis Arcanos (**3**) na hora: de graça e duas vezes mais rápido.
 5. Inimigo perto de você? Nova Congelante (**V**), afaste-se.
 6. Quase morto: sua varinha (**Ctrl-3**, até o 40) ou Impacto de Fogo (**5**).
 7. Inimigo difícil ou chefe: Presença de Espírito (**Shift-3**, a partir do 30), depois Ira Arcana para um grande golpe instantâneo. A partir do 40, também Poder Arcano (**Q**).
@@ -592,7 +592,7 @@ Vários inimigos: Nova Congelante (**V**), depois Explosão Arcana (**Shift-2**,
 - 20: Impacto Arcano (**1**, um talento). Lampejo (**R**), Evocação (**F1**), Escudo de Mana (**Z**). Depois Contrafeitiço (**E**) no 24, Ira Arcana (**Shift-F1**, um talento; você precisa de Impacto Arcano antes) no 25.
 - 30: Presença de Espírito (**Shift-3**, um talento): seu próximo feitiço com conjuração abaixo de 10 segundos é instantâneo. Armadura de Gelo (**Shift-Z**). Depois Armadura de Mago (bloco D) no 34.
 - 40: Poder Arcano (**Q**, um talento; você precisa de Presença de Espírito antes): por 15 segundos seus feitiços causam 30% mais dano, mas custam 30% mais mana. Seta de Fogofrio assume o **Ctrl-3**: coloque sua varinha (Atirar) numa tecla Alt sua.
-- 50: graus mais fortes de Impacto Arcano, Ira Arcana e Mísseis Arcanos; nada novo para esta função.
+- 50: graus mais fortes de Impacto Arcano e Mísseis Arcanos; nada novo para esta função.
 - 60: graus mais fortes de novo; nada novo para esta função.
 **Erros de iniciante:**
 - Apertar Impacto Arcano de novo e de novo. Cada um faz o próximo custar 100% mais mana; sua mana acaba rápido.
@@ -604,7 +604,7 @@ A partir do nível 1 (Bola de Fogo). Ignimpacto é um talento, no mínimo nível
 1. Abra de longe com Ignimpacto (**4**, a partir do 20). Antes disso: Bola de Fogo (**1**).
 2. Bola de Fogo (**1**) como seu feitiço normal.
 3. Impacto de Fogo (**5**) sempre que estiver pronto. A partir do 25, cada Impacto de Fogo dá um acúmulo de Aquecendo.
-4. Dois ou três acúmulos de Aquecendo (a partir do 25)? Ignimpacto (**4**).
+4. Três acúmulos de Aquecendo (a partir do 25)? Ignimpacto (**4**).
 5. Inimigo perto: Calcinar (**Ctrl-1**, a partir do 22) em vez de Bola de Fogo, ou Nova Congelante (**V**) e afaste-se. A partir do 30, Onda de Impacto (**F3**) depois disso.
 6. Quase morto: sua varinha (**Ctrl-3**, até o 40) ou Impacto de Fogo.
 7. Elite ou chefe, a partir do 40: Combustão (**Q**).
@@ -629,7 +629,7 @@ A partir do nível 4 (Seta de Gelo); Nova Congelante vem no 10. Lança de Gelo �
 4. Dedos Glaciais acendeu (a partir do 30)? Lança de Gelo.
 5. Lança de Gelo não está pronta e o inimigo está perto: Cone de Frio (**Shift-F**, a partir do 26).
 6. Quase morto: sua varinha (**Ctrl-3**, até o 40) ou Impacto de Fogo (**5**).
-Vários inimigos (a partir do 20): Nova Congelante (**V**), afaste-se, Nevasca (**Shift-1**), depois Cone de Frio (**Shift-F**). Em apuros: Bloco de Gelo (**C**, a partir do 25), Lampejo (**R**).
+Vários inimigos (a partir do 14): Nova Congelante (**V**), Cone de Frio (**Shift-F**, a partir do 26), Nevasca (**Shift-1**, a partir do 20), Explosão Arcana (**Shift-2**). Em apuros: Bloco de Gelo (**C**, a partir do 25), Lampejo (**R**).
 **A cada 10 níveis:**
 - 10: Nova Congelante (**V**). Primeiro talento: Seta de Gelo Aprimorada (conjuração mais curta). Depois Queimadura de Frio (um talento) no 15: suas lentidões podem congelar o inimigo por 5 segundos. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis.
 - 20: Lança de Gelo (**F**, um talento): 300% mais dano num inimigo Congelado. Nevasca (**Shift-1**), Lampejo (**R**), Evocação (**F1**), Escudo de Mana (**Z**). Depois Proteção contra Gelo (**F2**) no 22, Contrafeitiço (**E**) no 24, Bloco de Gelo (**C**, um talento) no 25, Cone de Frio (**Shift-F**) no 26.
@@ -835,7 +835,7 @@ Antes de começar: Aspecto do Falcão (**Shift-R**) enquanto você atira. A part
 **A cada 10 níveis:**
 - 10: seu ajudante, das missões de classe. Golpe do Raptor (**5**) você tem desde o nível 1. Primeiros talentos: Rastreamento Aprimorado, Deflexão; a partir do 15: Golpes Selvagens, Sobrevivencialista, Cilada, Tosquiar Asas Aprimorado. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis. Depois Cortar Asas (**Shift-F**) no 12, Mordida de Mangusto (**Shift-C**) e Armadilha Imolante (**Shift-2**) no 16.
 - 20: Coibição (**C**, um talento): 25% mais esquiva e aparo por 10 segundos; recarga de 5 minutos. Armadilha Congelante (**V**), Tiro Certo (**4**), Empunhar Duas Armas (passivo, treinador). Desvencilhar (**Z**): não é um salto; ele diminui sua **ameaça** (o quanto um inimigo quer atacar você) de perto, e para seu ataque automático. Talentos: Firmeza, Armadilhas Espertas.
-- 30: Chute de Moa (um talento): 100% de dano da arma, depois você corre 30% mais rápido por 3 segundos; recarga de 8 segundos. Aspecto da Fera (treinador): mais Poder de ataque corpo a corpo. Com Sobrevivência escolhida, os dois têm tecla própria. Fingir de Morto (**X**). Antes disso: Contra-ataque (**Shift-V**, um talento; você precisa de Coibição antes), a partir do 25 ou 30 (as fontes divergem): ele fica ativo depois de você aparar, e prende o inimigo no lugar por 5 segundos. Gume do Predador (um talento, passivo) a partir do 25. Também nesta fileira: Expor Presa, Desenvoltura, Disciplina de Sobrevivencialista.
+- 30: Chute de Moa (um talento): 100% de dano da arma, depois você corre 30% mais rápido por 3 segundos; recarga de 8 segundos. Aspecto da Fera (treinador): mais Poder de ataque corpo a corpo. Com Sobrevivência escolhida e "Trocar teclas" ligado, os dois têm tecla própria; senão, ficam no bloco D. Fingir de Morto (**X**). Antes disso: Contra-ataque (**Shift-V**, um talento; você precisa de Coibição antes), a partir do 25 ou 30 (as fontes divergem): ele fica ativo depois de você aparar, e prende o inimigo no lugar por 5 segundos. Gume do Predador (um talento, passivo) a partir do 25. Também nesta fileira: Expor Presa, Desenvoltura, Disciplina de Sobrevivencialista.
 - 40: Ataques Lacerantes (um talento, passivo; você precisa de Expor Presa antes): Mordida de Mangusto também faz o inimigo sangrar. Antes disso: Armadilha Explosiva assume o **Shift-2** no 34, Reflexo Relâmpago (um talento, passivo) no 35.
 - 50: graus mais fortes: Contra-ataque no 42 e no 54, Mordida de Mangusto no 44, Armadilha Explosiva no 44 e no 54, Golpe do Raptor no 48, Aspecto da Fera no 50. Os guias não concordam sobre onde vão seus pontos depois do 40.
 - 60: graus mais fortes de novo; nada novo para esta função.

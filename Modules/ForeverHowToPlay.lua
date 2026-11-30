@@ -148,7 +148,7 @@ Devotion Aura (Ctrl-1) on, and Blessing of Might (Shift-Z) on yourself. Seal (3)
 		{ "What it does", [[
 The Mage stands back and casts fire, frost and arcane magic. It keeps enemies away with spells that hold them in place or slow them. The Mage has no shapes and no stances, so every key always does the same thing.]] },
 		{ "Levels 1-10: your buttons", [[
-- **1** = Fireball (level 1): your main attack spell. With the Arcane Blast talent (20 at the earliest), Arcane Blast takes key 1 and Fireball moves to Ctrl-2.
+- **1** = Fireball (level 1): your main attack spell. With the Arcane Blast talent (20 at the earliest), Arcane Blast takes key 1 and Fireball moves to Ctrl-2 (unless you switched "Swap keys" off or chose the direction Fire or Frost: then Arcane Blast goes to Ctrl-2).
 - **Shift-Z** = Frost Armor (1): a buff on yourself. Put it on before a fight. You can only have one armor on.
 - **Shift-X** = Arcane Intellect (1): a buff for you or a friend.
 - **Ctrl-3** = Shoot: your **wand** (a small magic stick that shoots by itself), once you have one. Handy when your mana is low. When you learn Frostfire Bolt, that takes Ctrl-3; put Shoot on one of your own Alt keys if you still want it.
@@ -157,15 +157,15 @@ The Mage stands back and casts fire, frost and arcane magic. It keeps enemies aw
 - **3** = Arcane Missiles (8): arcane damage.
 - **Shift-Q** = Polymorph (8): takes one enemy out of the fight for a while. That kind of spell is called **CC** (crowd control).
 - **V** = Frost Nova (10): freezes every enemy within 10 yards around you, for up to 8 seconds. Damage can break it. Cooldown 25 seconds.
-- Conjure Water (4) and Conjure Food (6) are not on the block. They go on your own Alt keys (block D).]] },
+- Conjure Water (4) and Conjure Food (6) are not on the block. They go on your own Alt keys (block D). Make water and food between fights; what you conjure is gone when you are logged out for more than 15 minutes.]] },
 		{ "Simple order", [[
 Frostbolt (2) or Fireball (1) as the enemy comes in. Fire Blast (5) when it is ready. Enemy close to you? Frost Nova (V), step away, keep casting.]] },
 		{ "What comes later", [[
-- 12: Slow Fall on Shift-R. 14: Arcane Explosion on Shift-2 (hits several enemies). 16: Flamestrike on Shift-4.
+- 12: Slow Fall on Shift-R (costs a Light Feather). 14: Arcane Explosion on Shift-2 (hits several enemies). 16: Flamestrike on Shift-4.
 - 18: Remove Lesser Curse on Shift-V. 20: Blink on R (your movement spell), Blizzard on Shift-1, Evocation on F1 (gets mana back), Mana Shield on Z, Fire Ward on F4. Also the teleports (and later portals): travel spells, not on the block. Put them on your own bar, or use them from your spellbook.
 - 22: Scorch on Ctrl-1, Frost Ward on F2. 24: Counterspell on E: your **interrupt** (it stops an enemy's spell).
-- 26: Cone of Cold on Shift-F. 30: Ice Armor: Shift-Z casts it from then on instead of Frost Armor (it also protects you against frost).
-- Talents from level 20: Pyroblast on 4, Ice Lance on F, Arcane Blast on 1 (Fireball then moves to Ctrl-2), Ice Block on C (25 at the earliest).]] },
+- 26: Cone of Cold on Shift-F. 28: Conjure Mana Agate (block D): a mana gem that gives mana back; use it before Evocation. Better gems at 38, 48 and 58. 30: Ice Armor on Shift-Z, instead of Frost Armor (it also protects you against frost).
+- Talents from level 20: Pyroblast on 4, Ice Lance on F, Arcane Blast (see key 1 above), Ice Block on C (25 at the earliest).]] },
 		{ "Beginner mistakes", [[
 - Expecting both wards at once. Fire Ward (F4) and Frost Ward (F2) share one 30-second cooldown, so only one at a time.
 - Wearing Mage Armor and Ice Armor together. Only one armor can be on at a time. Mage Armor (34) is on block D.]] },
@@ -583,9 +583,9 @@ A weapon in each hand, from level 20 (Dual Wield at the trainer). Until then, us
 From level 8 (Arcane Missiles). Arcane Blast is a talent, 20 at the earliest; until then you play like any mage, with Frostbolt, Fireball and Arcane Missiles. The guides differ: some call Arcane strong for levelling, most advise Frost and call Arcane hungry for mana. Its tree has no slows, so it is the weakest at keeping enemies away. A **channel** is a spell that runs while you stand still; moving stops it. Arcane Missiles is one.
 **Simple order:**
 1. Open with Frostbolt (**2**): the enemy then comes slowly.
-2. Arcane Blast (**1**, from 20): one or two, on a boss up to four. Each one makes the next cost more mana.
-3. Missile Barrage (from 15) lights up? Arcane Missiles (**3**) right away: free and twice as fast.
-4. Arcane Wrath (**Shift-F1**, from 25) whenever it is ready.
+2. Arcane Wrath (**Shift-F1**, from 25) whenever it is ready.
+3. Arcane Blast (**1**, from 20): one or two, on a boss up to four. Each one makes the next cost more mana.
+4. Missile Barrage (from 15) lights up? Arcane Missiles (**3**) right away: free and twice as fast.
 5. Enemy close to you? Frost Nova (**V**), step away.
 6. Almost dead: your wand (**Ctrl-3**, until 40) or Fire Blast (**5**).
 7. Tough enemy or boss: Presence of Mind (**Shift-3**, from 30), then Arcane Wrath for a big instant hit. From 40 also Arcane Power (**Q**).
@@ -595,7 +595,7 @@ Several enemies: Frost Nova (**V**), then Arcane Explosion (**Shift-2**, from 14
 - 20: Arcane Blast (**1**, a talent). Blink (**R**), Evocation (**F1**), Mana Shield (**Z**). Then Counterspell (**E**) at 24, Arcane Wrath (**Shift-F1**, a talent; you need Arcane Blast first) at 25.
 - 30: Presence of Mind (**Shift-3**, a talent): your next spell with a cast under 10 seconds is instant. Ice Armor (**Shift-Z**). Then Mage Armor (block D) at 34.
 - 40: Arcane Power (**Q**, a talent; you need Presence of Mind first): for 15 seconds your spells do 30% more damage, but cost 30% more mana. Frostfire Bolt takes **Ctrl-3**: put your wand (Shoot) on your own Alt key.
-- 50: stronger ranks of Arcane Blast, Arcane Wrath and Arcane Missiles; nothing new for this role.
+- 50: stronger ranks of Arcane Blast and Arcane Missiles; nothing new for this role.
 - 60: stronger ranks again; nothing new for this role.
 **Beginner mistakes:**
 - Pressing Arcane Blast again and again. Each one makes the next cost 100% more mana; you run dry fast.
@@ -607,7 +607,7 @@ From level 1 (Fireball). Pyroblast is a talent, 20 at the earliest. The real Fir
 1. Open from far away with Pyroblast (**4**, from 20). Before that: Fireball (**1**).
 2. Fireball (**1**) as your normal spell.
 3. Fire Blast (**5**) whenever it is ready. From 25 each Fire Blast gives a Heating Up stack.
-4. Two or three Heating Up stacks (from 25)? Pyroblast (**4**).
+4. Three Heating Up stacks (from 25)? Pyroblast (**4**).
 5. Enemy close: Scorch (**Ctrl-1**, from 22) instead of Fireball, or Frost Nova (**V**) and step away. From 30, Blast Wave (**F3**) after it.
 6. Almost dead: your wand (**Ctrl-3**, until 40) or Fire Blast.
 7. Elite or boss, from 40: Combustion (**Q**).
@@ -632,7 +632,7 @@ From level 4 (Frostbolt); Frost Nova comes at 10. Ice Lance is a talent, 20 at t
 4. Fingers of Frost lights up (from 30)? Ice Lance.
 5. Ice Lance not ready and the enemy is close: Cone of Cold (**Shift-F**, from 26).
 6. Almost dead: your wand (**Ctrl-3**, until 40) or Fire Blast (**5**).
-Several enemies (from 20): Frost Nova (**V**), step away, Blizzard (**Shift-1**), then Cone of Cold (**Shift-F**). In trouble: Ice Block (**C**, from 25), Blink (**R**).
+Several enemies (from 14): Frost Nova (**V**), Cone of Cold (**Shift-F**, from 26), Blizzard (**Shift-1**, from 20), Arcane Explosion (**Shift-2**). In trouble: Ice Block (**C**, from 25), Blink (**R**).
 **Per 10 levels:**
 - 10: Frost Nova (**V**). First talent: Improved Frostbolt (a shorter cast). Then Frostbite (a talent) at 15: your slows can freeze the enemy for 5 seconds. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
 - 20: Ice Lance (**F**, a talent): 300% more damage on a Frozen enemy. Blizzard (**Shift-1**), Blink (**R**), Evocation (**F1**), Mana Shield (**Z**). Then Frost Ward (**F2**) at 22, Counterspell (**E**) at 24, Ice Block (**C**, a talent) at 25, Cone of Cold (**Shift-F**) at 26.
@@ -840,7 +840,7 @@ Before you start: Aspect of the Hawk (**Shift-R**) while you shoot. From 30, Asp
 **Per 10 levels:**
 - 10: your pet, from the class quests. Raptor Strike (**5**) you have from level 1. First talents: Improved Tracking, Deflection; from 15: Savage Strikes, Survivalist, Entrapment, Improved Wing Clip. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner. Then Wing Clip (**Shift-F**) at 12, Mongoose Bite (**Shift-C**) and Immolation Trap (**Shift-2**) at 16.
 - 20: Deterrence (**C**, a talent): 25% more dodge and parry for 10 seconds; cooldown 5 minutes. Freezing Trap (**V**), Aimed Shot (**4**), Dual Wield (passive, trainer). Disengage (**Z**): no jump; it lowers your **threat** (how much an enemy wants to attack you) up close, and stops your auto-attack. Talents: Surefooted, Clever Traps.
-- 30: Strider Kick (a talent): 100% weapon damage, then you run 30% faster for 3 seconds; cooldown 8 seconds. Aspect of the Beast (trainer): more Melee Attack Power. With Survival chosen, both have their own key. Feign Death (**X**). Before that: Counterattack (**Shift-V**, a talent; you need Deterrence first), from 25 or 30 (the sources differ): it becomes active after you parry, and holds the enemy in place for 5 seconds. Predator's Edge (a talent, passive) from 25. Also in this row: Expose Prey, Resourcefulness, Survivalist's Discipline.
+- 30: Strider Kick (a talent): 100% weapon damage, then you run 30% faster for 3 seconds; cooldown 8 seconds. Aspect of the Beast (trainer): more Melee Attack Power. With Survival chosen and "Swap keys" on, both have their own key; otherwise they are on block D. Feign Death (**X**). Before that: Counterattack (**Shift-V**, a talent; you need Deterrence first), from 25 or 30 (the sources differ): it becomes active after you parry, and holds the enemy in place for 5 seconds. Predator's Edge (a talent, passive) from 25. Also in this row: Expose Prey, Resourcefulness, Survivalist's Discipline.
 - 40: Lacerating Strikes (a talent, passive; you need Expose Prey first): Mongoose Bite also makes the enemy bleed. Before that: Explosive Trap takes **Shift-2** at 34, Lightning Reflexes (a talent, passive) at 35.
 - 50: stronger ranks: Counterattack at 42 and 54, Mongoose Bite at 44, Explosive Trap at 44 and 54, Raptor Strike at 48, Aspect of the Beast at 50. The guides disagree on where your points go after 40.
 - 60: stronger ranks again; nothing new for this role.
@@ -2181,12 +2181,14 @@ local AOE_ORDER = {
 			order = { "Searing Totem", "Fire Nova", "Flame Shock", "Stormstrike", "Lightning Bolt" } },
 	},
 	-- Mage 3+ (Icy Veins Fire/Frost, conquestcapped)
+	-- 30 Nov 2026 (Mage check T2/T6, ronde B): Arcane from 4 enemies, without Flamestrike (Icy Veins Arcane: "3 or fewer
+	-- mobs, it's usually not worth it"; solo Frost Nova, Cone of Cold, Arcane Explosion); Fire's Blast Wave only here.
 	MAGE = {
-		{ band = 1, min = 3, need = { "Arcane Explosion", "Flamestrike", "Blizzard" },
+		{ band = 1, min = 4, need = { "Arcane Explosion", "Flamestrike", "Blizzard" },
 			drop1 = { "Arcane Explosion", "Flamestrike", "Blizzard" },
-			order = { "Frost Nova", "Flamestrike", "Blast Wave", "Cone of Cold", "Arcane Explosion" } },
+			order = { "Frost Nova", "Cone of Cold", "Arcane Explosion" } },
 		{ band = 2, min = 3, need = { "Arcane Explosion", "Flamestrike", "Blizzard" },
-			drop1 = { "Arcane Explosion", "Flamestrike", "Blizzard" },
+			drop1 = { "Arcane Explosion", "Flamestrike", "Blizzard", "Blast Wave" },
 			order = { "Frost Nova", "Flamestrike", "Blast Wave", "Cone of Cold", "Arcane Explosion" } },
 		{ band = 3, min = 3, need = { "Arcane Explosion", "Flamestrike", "Blizzard" },
 			drop1 = { "Arcane Explosion", "Flamestrike", "Blizzard" },
@@ -2218,7 +2220,17 @@ local ORDER_EXTRA = {
 			{ "Intimidation", "FHOWTO_EARLY_AGGRO_FMT" },
 			{ "Bestial Wrath", "FHOWTO_EARLY_STRONG_FMT" }, { "Rapid Fire", "FHOWTO_EARLY_STRONG_FMT" },
 			{ "Wing Clip", "FHOWTO_EARLY_RUNAWAY_FMT", band = 3 } } },
-	MAGE = { close = "Frost Nova", wand = "Shoot", situ = { { "Ice Block", "FHOWTO_EARLY_TROUBLE_FMT" } } },
+	-- 30 Nov 2026 (Mage check A+B, Rob's standing yes via Sparring; ronde B's set D): Counterspell the interrupt (F2),
+	-- Evocation for mana (F3; 8 min, Icy Veins "Important Abilities"), Presence of Mind + Arcane Power on ONE line and
+	-- Combustion (3 min cooldowns; Icy Veins Arcane/Fire: not in the rotation; F5), Ice Block + Blink on one line, only
+	-- for Frost (F6; Icy Veins Arcane/Fire: "don't waste Mana Blinking away"). The wand line says "finish it" (F4).
+	-- Ice Lance replaces Fire Blast in the row (shared 8 s cooldown, F7); its tooltip names Fire Blast as the finisher.
+	MAGE = { close = "Frost Nova", wand = "Shoot", wandKey = "FHOWTO_EARLY_WAND_PRI_FMT",
+		situ = { { "Ice Block", "FHOWTO_EARLY_TROUBLE_FMT", band = 3, pair = { "Blink", "FHOWTO_EARLY_TROUBLE2_FMT" } },
+			{ "Counterspell", "FHOWTO_EARLY_INTERRUPT_FMT" }, { "Evocation", "FHOWTO_EARLY_MANA_FMT" },
+			{ "Presence of Mind", "FHOWTO_EARLY_STRONG_FMT", pair = { "Arcane Power", "FHOWTO_EARLY_STRONG2_FMT" } },
+			{ "Combustion", "FHOWTO_EARLY_STRONG_FMT" } },
+		replaces = { ["Ice Lance"] = { "Fire Blast" } } },
 	-- 30 Nov 2026 (Priest check A+B, Rob via Sparring: "Ik volg uiteraard weer jouw advies"; ronde B's tested form):
 	-- heal = also Greater Heal / Heal (C fell out of the line from 16); wandKey = the Priest's own wand sentence ("finish
 	-- with your wand", Icy Veins); solo = a healer's "Alone, nobody to heal?" line with these attack icons (Icy Veins
@@ -2358,7 +2370,7 @@ for _, n in ipairs({ "Aspect of the Hawk", "Aspect of the Monkey", "Trueshot Aur
 	-- 30 Nov 2026 (Paladin check F1/F2: 1-hour buffs and an aura, not steps of a fight)
 	"Blessing of Kings", "Oath of Light", "Concentration Aura",
 	-- 30 Nov 2026 (Hunter K5: Survival has a key for it now; Priest F4: Shadowform was the last step of the row)
-	"Aspect of the Beast", "Shadowform", "Soul Link" }) do
+	"Aspect of the Beast", "Shadowform", "Soul Link", "Ice Barrier" }) do
 	KEEP_ON[n] = true
 end
 -- 30 Nov 2026 (Paladin check F1/F2, Rob's choice 1 via Sparring: "jouw advies"): groups of which only ONE stays in Keep
@@ -2394,7 +2406,10 @@ local ORDER_ALIAS = { PALADIN = { Seal = "^Seal of " }, PRIEST = { ["big heal"] 
 -- before that Rockbiter (Mobalytics; Icy Veins Enh: "Rockbiter Weapon when solo, Flametongue Weapon in groups").
 local KEEP_ALWAYS = { PRIEST = { { "Power Word: Fortitude", "Prayer of Fortitude" }, { "Inner Fire" } },
 	SHAMAN = { { "Windfury Weapon", "Rockbiter Weapon", word = "weapon buff", notBand = { [1] = true, [3] = true } } },
-	WARLOCK = { { "Demon Armor", "Demon Skin" } } }
+	WARLOCK = { { "Demon Armor", "Demon Skin" } },
+	-- Mage F1/F8 (30 Nov 2026): one armor (DB2 168/7302/6117 "Only one type of Armor"), Arcane Intellect (Brilliance only
+	-- in a group, Shift-X pair) and, for Frost 40+, Ice Barrier (Icy Veins Frost: "Keep this bonus active while you grind")
+	MAGE = { { "Ice Armor", "Frost Armor" }, { "Arcane Intellect", "Arcane Brilliance" }, { "Ice Barrier" } } }
 
 --- The spell names (English, as in ns.FOREVER_SPELL_IDS) an English text names, in the order it names them (the same
 --- whole-name rules as the grey "Not learned yet" line).
@@ -2460,7 +2475,22 @@ local function LiveNow(token)
 							local leaves, any = {}, false
 							for _, st in ipairs(cls.states or {}) do
 								local inner = st.guards and st.cond:match("^%[(.-)%]$")
-								if inner and body:find(inner .. ",@player]", 1, true) then -- also "[nocombat,…" (30 Nov)
+								-- release check A3 (30 Nov 2026): the forms may share ONE clause, "[bonusbar:1/2/3,@player]"
+								local hit = inner and body:find(inner .. ",@player]", 1, true) -- also "[nocombat,…" (30 Nov)
+								local mine = inner and inner:match("^bonusbar:([%d/]+)$")
+								if inner and not hit and mine then
+									for list in body:gmatch("bonusbar:([%d/]+),@player%]") do
+										local set, all = {}, true
+										for n in list:gmatch("%d+") do
+											set[n] = true
+										end
+										for n in mine:gmatch("%d+") do
+											all = all and set[n] or false
+										end
+										hit = hit or all
+									end
+								end
+								if hit then
 									leaves[st.name] = true
 									any = true
 								end
@@ -2574,7 +2604,7 @@ local TOTEM_ITEM = { ["Earthbind Totem"] = 5175, ["Stoneskin Totem"] = 5175, ["S
 	["Fire Nova"] = 5176, ["Healing Stream Totem"] = 5177, ["Mana Tide Totem"] = 5177, ["Mana Spring Totem"] = 5177,
 	["Grounding Totem"] = 5178, ["Windfury Totem"] = 5178 }
 if C_Item and C_Item.RequestLoadItemDataByID then
-	for _, it in ipairs({ 5175, 5176, 5177, 5178 }) do
+	for _, it in ipairs({ 5175, 5176, 5177, 5178, 17031, 17032 }) do -- + the Mage's runes (N7)
 		pcall(C_Item.RequestLoadItemDataByID, it)
 	end
 end
@@ -2627,6 +2657,61 @@ end
 -- Last "Learn now" sum and whether the purse was short, so PLAYER_MONEY only refreshes the page when it matters.
 local learnNeed, learnShort = nil, false
 
+-- 30 Nov 2026 (Rob via Sparring: "als je Cat Form geleerd hebt ... dat je op een gegeven moment ook Shred nog apart moest
+-- gaan leren. Dan melden wij dat ook in onze addon"; vaste ja): when you learn a spell that NEW trainer spells need
+-- (Cat Form → Shred; the same for any class, from the trainer data's `req`), one chat line names them at once. "Learn
+-- now" on the panel already lists them; this is for a player who does not have the panel open.
+local reqSeen -- [spell id] = true: the `req` spells you knew at the last look (nil until the first look after login)
+local function NewTrainerSpellsByReq(lvl)
+	if not ns.ForeverTrainerCompute then
+		return {}
+	end
+	local ok, out = pcall(ns.ForeverTrainerCompute, lvl)
+	local by = {}
+	for _, e in ipairs(ok and type(out) == "table" and out.now or {}) do
+		if e.req and #e.req > 0 and NewSpell(e) then
+			for _, r in ipairs(e.req) do
+				if KnownAny({ r }) then
+					by[r] = by[r] or {}
+					local list = by[r]
+					list[#list + 1] = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(e.id)) or e.n
+				end
+			end
+		end
+	end
+	return by
+end
+local function CheckReqLearned()
+	local lvl = UnitLevel and UnitLevel("player")
+	if type(lvl) ~= "number" then
+		return
+	end
+	local by = NewTrainerSpellsByReq(lvl)
+	local first = reqSeen == nil
+	reqSeen = reqSeen or {}
+	for r, names in pairs(by) do
+		if not reqSeen[r] then
+			reqSeen[r] = true
+			if not first then
+				local rn = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(r)) or EnglishOf(r) or "?"
+				table.sort(names)
+				print("|cff4fc3f7Midnight Helper|r: " .. ns:L("FHOWTO_REQ_LEARNED_FMT"):format(rn, table.concat(names, ", ")))
+			end
+		end
+	end
+end
+if ns.IS_FOREVER and CreateFrame then
+	local reqEv = CreateFrame("Frame")
+	reqEv:RegisterEvent("PLAYER_ENTERING_WORLD")
+	reqEv:RegisterEvent("SPELLS_CHANGED")
+	reqEv:RegisterEvent("PLAYER_LEVEL_UP")
+	reqEv:SetScript("OnEvent", function()
+		C_Timer.After(1, function()
+			pcall(CheckReqLearned)
+		end)
+	end)
+end
+
 --- 28 Nov 2026 (Rob's new Troll Warrior, level 1, 0 copper, via Sparring 28-11: "Ja, dat is een goed idee. Maar dan moet
 --- je wel vertellen dat ze eerst ... even 10 koper moeten verzamelen door wat te killen."). Battle Shout (level 1, 10c)
 --- was nowhere: "Next" only looks above your level. So: "Learn now at your trainer: <spell> (key Y)." for every NEW
@@ -2649,9 +2734,16 @@ local function LearnNow(lvl, now)
 		if NewSpell(e, now) then
 			local name = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(e.id)) or e.n
 			local k = keyOf[e.n]
+			-- Mage N7 (30 Nov 2026): a teleport or portal needs its rune (DB2 SpellReagents: 17031 Rune of Teleportation,
+			-- 17032 Rune of Portals) and is a travel spell, not for the fight: named with its rune, left out of the money
+			local rune = (e.n:find("^Teleport: ") and 17031) or (e.n:find("^Portal: ") and 17032) or nil
+			local runeName = rune and TotemItemName(rune)
 			items[#items + 1] = (k and ns:L("FHOWTO_EARLY_NEXT_KEY_FMT"):format(name, KeyText(k.code)) or name)
 				.. TotemNeeds(token, e.n) -- Shaman N6
-			cost = cost + (tonumber(e.c) or 0)
+				.. (runeName and ns:L("FHOWTO_EARLY_NEEDS_ITEM_FMT"):format(runeName) or "")
+			if not rune then
+				cost = cost + (tonumber(e.c) or 0)
+			end
 		end
 	end
 	if #items == 0 then
@@ -2715,7 +2807,9 @@ local function LiveNext(token, lvl, now)
 	if ns.ForeverClassQuestList then
 		local okQ, list = pcall(ns.ForeverClassQuestList)
 		for _, e in ipairs(okQ and type(list) == "table" and list or {}) do
-			if e.spell and e.level and e.level > lvl and e.state ~= "done" then
+			-- Mage F9 (30 Nov 2026): a chain marked `low` (a small side quest, the Mage's Study) does not take one of the
+			-- three places before a real spell (Fire Blast at 6)
+			if e.spell and e.level and e.level > lvl and e.state ~= "done" and not e.low then
 				quest[#quest + 1] = e
 			end
 		end
@@ -3401,6 +3495,26 @@ local function EarlyBlock(token, opt)
 				end
 			end
 		end
+		-- Mage F7/T5 (30 Nov 2026, ronde B): Ice Lance took Fire Blast's place in the row (shared 8 s cooldown); Fire Blast
+		-- stays the finisher on an enemy that is not Frozen (Icy Veins Frost, Warcraft Tavern). Cone of Cold: up close,
+		-- when Frost Nova is not ready (Warcraft Tavern Frost). Tooltips only; client names.
+		if data and token == "MAGE" then
+			local fb, fn = now.byEn["Fire Blast"], now.byEn["Frost Nova"]
+			for _, k in ipairs(seqK) do
+				local tip
+				if k.en == "Ice Lance" and fb then
+					tip = ns:L("FHOWTO_EARLY_ICELANCE_TIP_FMT"):format(fb.name, fb.label)
+				elseif k.en == "Cone of Cold" and fn then
+					tip = ns:L("FHOWTO_EARLY_COC_TIP_FMT"):format(fn.name)
+				end
+				if tip then
+					data.tips = data.tips or {}
+					if not (data.tips[k.en] or ""):find(tip, 1, true) then
+						data.tips[k.en] = data.tips[k.en] and (data.tips[k.en] .. " " .. tip) or tip
+					end
+				end
+			end
+		end
 		local close = extra.close and not closeIsStep and now.byEn[extra.close]
 		if close then
 			Situ(ns:L(extra.melee and "FHOWTO_EARLY_MELEE_FMT" or "FHOWTO_EARLY_NEAR_FMT")
@@ -3425,8 +3539,12 @@ local function EarlyBlock(token, opt)
 		if fh and FORM_SPELLS[form] then
 			local fr = form == "bear" and formBy and formBy["Frenzied Regeneration"]
 			local fk, ht = nil, now.byEn["Healing Touch"]
-			for _, n in ipairs(FORM_SPELLS[form]) do
-				fk = fk or now.byEn[n] or (now.alt and now.alt[n])
+			-- release check B1 (30 Nov 2026): name the form the key really goes back to (the last one you were in)
+			local back = fh.back and ns.ForeverHealBackForm and ns.ForeverHealBackForm()
+			for _, f in ipairs({ back and FORM_SPELLS[back] and back or form, form }) do
+				for _, n in ipairs(FORM_SPELLS[f]) do
+					fk = fk or now.byEn[n] or (now.alt and now.alt[n])
+				end
 			end
 			if fr then
 				Situ(ns:L("FHOWTO_EARLY_HEAL_FMT"):format(fr.name .. " (**" .. fr.label .. "**)"), { fr },
@@ -3482,7 +3600,9 @@ local function EarlyBlock(token, opt)
 		-- the ranged slot (18): weapon class 2, subclass Wand (the same check as ForeverMacros.lua AttackKind; not seen
 		-- in the game yet). Cannot tell (no API) → show it, as before.
 		local function HasWand()
-			if not (GetInventoryItemID and C_Item and C_Item.GetItemInfoInstant) then
+			-- Mage N2: the old global as a fallback, as ForeverMacros AttackKind and 15 other modules do
+			local info = (C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant
+			if not (GetInventoryItemID and info) then
 				return true
 			end
 			local okI, id = pcall(GetInventoryItemID, "player", 18)
@@ -3492,7 +3612,7 @@ local function EarlyBlock(token, opt)
 			if not id then
 				return false
 			end
-			local okC, _, _, _, _, _, classID, subID = pcall(C_Item.GetItemInfoInstant, id)
+			local okC, _, _, _, _, _, classID, subID = pcall(info, id)
 			if not okC or classID == nil then
 				return true
 			end
@@ -4118,7 +4238,8 @@ local function RoleOrderSecs(token, lvl)
 	-- Same day (Paladin check N6, Rob's choice 6 via Sparring: "jouw advies"): a Paladin without a direction gets Ret;
 	-- a Hunter BM (Hunter K9, as ForeverTalentNext already does).
 	-- Shaman T5 (30 Nov 2026): Enhancement (the guides level as Enhancement; MH's own texts say so)
-	local DEFAULT_BAND = { WARRIOR = 1, PALADIN = 3, HUNTER = 1, ROGUE = 2, PRIEST = 3, SHAMAN = 2, WARLOCK = 1 } -- Rogue Combat, Priest Shadow
+	local DEFAULT_BAND = { WARRIOR = 1, PALADIN = 3, HUNTER = 1, ROGUE = 2, PRIEST = 3, SHAMAN = 2, WARLOCK = 1,
+		MAGE = 3 } -- Rogue Combat, Priest Shadow; Mage Frost (T1: most guides level as Frost, MH's own text too)
 	if list and not band and DEFAULT_BAND[token] then
 		band = DEFAULT_BAND[token]
 	end

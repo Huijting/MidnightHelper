@@ -26,6 +26,14 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever: na Cat Form ook Shred bij de trainer melden (Rob, 30 nov) — ✅ JA, GEBOUWD 30 nov, wacht op test
+- Bron: Rob via Sparring: *"als je Cat Form geleerd hebt voor een Druid, dat je op een gegeven moment ook Shred nog apart
+  moest gaan leren. Dan melden wij dat ook in onze addon, zodat zometeen mijn zusje Carola niet voor de verrassing staat."*
+- Gebouwd: één chatregel zodra je een spell kent die nieuwe trainer-spells nodig hebben ("Now that you know Cat Form,
+  your class trainer has new spells for you: Shred."). Algemeen, uit de `req` van de trainerdata, dus elke klasse.
+  "Learn now" in het paneel noemde het al.
+- Spel: F. Voor wie: N (AFGELEID).
+
 ### Forever Train all: per ongeluk geklikt, knop te dicht bij Train (vragenlijst 30 nov) — ✅ JA, GEBOUWD 30 nov, wacht op test
 - Bron: Forever-vragenlijst 30 nov (Druid 20-39, en/BR): *"The location makes it easy to accidentally press it."*;
   Rob via Sparring: *"kan je die nakijken en evt behandelen"* + vaste ja op het advies.

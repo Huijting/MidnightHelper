@@ -147,7 +147,7 @@ Devotion Aura (Ctrl-1) aan, en Blessing of Might (Shift-Z) op jezelf. Seal (3) v
 		{ "Wat hij doet", [[
 De Mage staat achteraan en cast fire-, frost- en arcane-magie. Hij houdt vijanden op afstand met spells die ze op hun plek houden of vertragen. De Mage heeft geen vormen en geen stances, dus elke toets doet altijd hetzelfde.]] },
 		{ "Level 1-10: je knoppen", [[
-- **1** = Fireball (level 1): je belangrijkste aanvalsspell. Met het talent Arcane Blast (op z'n vroegst 20) neemt Arcane Blast toets 1 over, en gaat Fireball naar Ctrl-2.
+- **1** = Fireball (level 1): je belangrijkste aanvalsspell. Met het talent Arcane Blast (op z'n vroegst 20) neemt Arcane Blast toets 1 over, en gaat Fireball naar Ctrl-2 (tenzij je "Toetsen ruilen" hebt uitgezet of de richting Fire of Frost hebt gekozen: dan gaat Arcane Blast naar Ctrl-2).
 - **Shift-Z** = Frost Armor (1): een buff op jezelf. Zet hem op voor een gevecht. Je kunt maar één armor tegelijk ophebben.
 - **Shift-X** = Arcane Intellect (1): een buff voor jou of een vriend.
 - **Ctrl-3** = Shoot: je **wand** (een klein toverstokje dat vanzelf schiet), zodra je er een hebt. Handig als je mana laag is. Leer je Frostfire Bolt, dan neemt die Ctrl-3; zet Shoot op een van je eigen Alt-toetsen als je hem nog wilt.
@@ -156,15 +156,15 @@ De Mage staat achteraan en cast fire-, frost- en arcane-magie. Hij houdt vijande
 - **3** = Arcane Missiles (8): arcane-schade.
 - **Shift-Q** = Polymorph (8): haalt één vijand een tijdje uit het gevecht. Zo'n spell heet **CC** (crowd control).
 - **V** = Frost Nova (10): bevriest elke vijand binnen 10 yards om je heen, tot 8 seconden lang. Schade kan het breken. Cooldown 25 seconden.
-- Conjure Water (4) en Conjure Food (6) staan niet op het blok. Ze komen op je eigen Alt-toetsen (blok D).]] },
+- Conjure Water (4) en Conjure Food (6) staan niet op het blok. Ze komen op je eigen Alt-toetsen (blok D). Maak water en eten tussen gevechten; wat je zo maakt is weg als je langer dan 15 minuten uitgelogd bent.]] },
 		{ "Simpele volgorde", [[
 Frostbolt (2) of Fireball (1) terwijl de vijand aankomt. Fire Blast (5) als hij klaar is. Vijand dicht bij je? Frost Nova (V), stap weg, en cast verder.]] },
 		{ "Wat er later komt", [[
-- 12: Slow Fall op Shift-R. 14: Arcane Explosion op Shift-2 (raakt meerdere vijanden). 16: Flamestrike op Shift-4.
+- 12: Slow Fall op Shift-R (kost een Light Feather). 14: Arcane Explosion op Shift-2 (raakt meerdere vijanden). 16: Flamestrike op Shift-4.
 - 18: Remove Lesser Curse op Shift-V. 20: Blink op R (je bewegingsspell), Blizzard op Shift-1, Evocation op F1 (geeft mana terug), Mana Shield op Z, Fire Ward op F4. Ook de teleports (en later portals): reisspells, niet op het blok. Zet ze op je eigen balk, of gebruik ze uit je spellbook.
 - 22: Scorch op Ctrl-1, Frost Ward op F2. 24: Counterspell op E: je **interrupt** (hij stopt de spell van een vijand).
-- 26: Cone of Cold op Shift-F. 30: Ice Armor: Shift-Z cast vanaf dan deze in plaats van Frost Armor (hij beschermt je ook tegen frost).
-- Talents vanaf level 20: Pyroblast op 4, Ice Lance op F, Arcane Blast op 1 (Fireball gaat dan naar Ctrl-2), Ice Block op C (op z'n vroegst 25).]] },
+- 26: Cone of Cold op Shift-F. 28: Conjure Mana Agate (blok D): een mana gem die mana teruggeeft; gebruik hem vóór Evocation. Betere gems op 38, 48 en 58. 30: Ice Armor op Shift-Z, in plaats van Frost Armor (hij beschermt je ook tegen frost).
+- Talents vanaf level 20: Pyroblast op 4, Ice Lance op F, Arcane Blast (zie toets 1 hierboven), Ice Block op C (op z'n vroegst 25).]] },
 		{ "Beginnersfouten", [[
 - Beide wards tegelijk verwachten. Fire Ward (F4) en Frost Ward (F2) delen één cooldown van 30 seconden, dus maar één tegelijk.
 - Mage Armor en Ice Armor samen dragen. Je kunt maar één armor tegelijk ophebben. Mage Armor (34) staat op blok D.]] },
@@ -553,7 +553,7 @@ Een wapen in elke hand, vanaf level 20 (Dual Wield bij de trainer). Tot dan gebr
 6. Vijand onder 20% health: Execute (**4**, vanaf 24).
 7. Victory Rush (**F2**, vanaf 20) na een kill, als je health mist.
 8. Rage over: Heroic Strike (**1**); op twee vijanden Cleave (**Shift-4**, vanaf 20).
-9. Weinig Rage en health over: Reckless Swings (**Shift-F1**, vanaf 25; kost health).
+9. Weinig Rage, maar genoeg health: Reckless Swings (**Shift-F1**, vanaf 25; kost health).
 **Per 10 levels:**
 - 10: niets nieuws voor deze rol: je speelt als Arms, met één wapen.
 - 20: Dual Wield bij de trainer: nu kan er een wapen in je andere hand. Piercing Howl (**Shift-R**, een talent): vertraagt alle vijanden bij je. Victory Rush (**F2**), Cleave (**Shift-4**). Daarna Execute (**4**) op 24, Reckless Swings (**Shift-F1**, een talent) op 25. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
@@ -571,9 +571,9 @@ Een wapen in elke hand, vanaf level 20 (Dual Wield bij de trainer). Tot dan gebr
 Vanaf level 8 (Arcane Missiles). Arcane Blast is een talent, op z'n vroegst 20; tot dan speel je zoals elke mage, met Frostbolt, Fireball en Arcane Missiles. De gidsen verschillen: sommige noemen Arcane sterk om te levelen, de meeste raden Frost aan en noemen Arcane hongerig naar mana. De boom heeft geen vertragingen, dus Arcane houdt vijanden het slechtst op afstand. Een **channel** is een spell die loopt zolang je stilstaat; bewegen stopt hem. Arcane Missiles is er een.
 **Simpele volgorde:**
 1. Open met Frostbolt (**2**): de vijand komt dan langzaam.
-2. Arcane Blast (**1**, vanaf 20): één of twee, op een baas tot vier. Elke Arcane Blast maakt de volgende duurder in mana.
-3. Licht Missile Barrage op (vanaf 15)? Meteen Arcane Missiles (**3**): gratis en twee keer zo snel.
-4. Arcane Wrath (**Shift-F1**, vanaf 25) steeds als hij klaar is.
+2. Arcane Wrath (**Shift-F1**, vanaf 25) steeds als hij klaar is.
+3. Arcane Blast (**1**, vanaf 20): één of twee, op een baas tot vier. Elke Arcane Blast maakt de volgende duurder in mana.
+4. Licht Missile Barrage op (vanaf 15)? Meteen Arcane Missiles (**3**): gratis en twee keer zo snel.
 5. Vijand dicht bij je? Frost Nova (**V**), stap weg.
 6. Bijna dood: je wand (**Ctrl-3**, tot 40) of Fire Blast (**5**).
 7. Taaie vijand of baas: Presence of Mind (**Shift-3**, vanaf 30), dan Arcane Wrath voor een grote instant klap. Vanaf 40 ook Arcane Power (**Q**).
@@ -583,7 +583,7 @@ Meerdere vijanden: Frost Nova (**V**), dan Arcane Explosion (**Shift-2**, vanaf 
 - 20: Arcane Blast (**1**, een talent). Blink (**R**), Evocation (**F1**), Mana Shield (**Z**). Daarna Counterspell (**E**) op 24, Arcane Wrath (**Shift-F1**, een talent; je hebt eerst Arcane Blast nodig) op 25.
 - 30: Presence of Mind (**Shift-3**, een talent): je volgende spell met een cast korter dan 10 seconden is instant. Ice Armor (**Shift-Z**). Daarna Mage Armor (blok D) op 34.
 - 40: Arcane Power (**Q**, een talent; je hebt eerst Presence of Mind nodig): 15 seconden lang doen je spells 30% meer schade, maar kosten ze 30% meer mana. Frostfire Bolt neemt **Ctrl-3**: zet je wand (Shoot) op je eigen Alt-toets.
-- 50: sterkere ranks van Arcane Blast, Arcane Wrath en Arcane Missiles; niets nieuws voor deze rol.
+- 50: sterkere ranks van Arcane Blast en Arcane Missiles; niets nieuws voor deze rol.
 - 60: weer sterkere ranks; niets nieuws voor deze rol.
 **Beginnersfouten:**
 - Steeds weer Arcane Blast indrukken. Elke Arcane Blast maakt de volgende 100% duurder; je mana is zo op.
@@ -595,7 +595,7 @@ Vanaf level 1 (Fireball). Pyroblast is een talent, op z'n vroegst 20. Het echte 
 1. Open van ver met Pyroblast (**4**, vanaf 20). Daarvoor: Fireball (**1**).
 2. Fireball (**1**) als je gewone spell.
 3. Fire Blast (**5**) steeds als hij klaar is. Vanaf 25 geeft elke Fire Blast een Heating Up-stack.
-4. Twee of drie Heating Up-stacks (vanaf 25)? Pyroblast (**4**).
+4. Drie Heating Up-stacks (vanaf 25)? Pyroblast (**4**).
 5. Vijand dichtbij: Scorch (**Ctrl-1**, vanaf 22) in plaats van Fireball, of Frost Nova (**V**) en stap weg. Vanaf 30 daarna Blast Wave (**F3**).
 6. Bijna dood: je wand (**Ctrl-3**, tot 40) of Fire Blast.
 7. Elite of baas, vanaf 40: Combustion (**Q**).
@@ -620,7 +620,7 @@ Vanaf level 4 (Frostbolt); Frost Nova komt op 10. Ice Lance is een talent, op z'
 4. Licht Fingers of Frost op (vanaf 30)? Ice Lance.
 5. Ice Lance niet klaar en de vijand is dichtbij: Cone of Cold (**Shift-F**, vanaf 26).
 6. Bijna dood: je wand (**Ctrl-3**, tot 40) of Fire Blast (**5**).
-Meerdere vijanden (vanaf 20): Frost Nova (**V**), stap weg, Blizzard (**Shift-1**), dan Cone of Cold (**Shift-F**). In nood: Ice Block (**C**, vanaf 25), Blink (**R**).
+Meerdere vijanden (vanaf 14): Frost Nova (**V**), Cone of Cold (**Shift-F**, vanaf 26), Blizzard (**Shift-1**, vanaf 20), Arcane Explosion (**Shift-2**). In nood: Ice Block (**C**, vanaf 25), Blink (**R**).
 **Per 10 levels:**
 - 10: Frost Nova (**V**). Eerste talent: Improved Frostbolt (een kortere cast). Daarna Frostbite (een talent) op 15: je vertragingen kunnen de vijand 5 seconden bevriezen. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
 - 20: Ice Lance (**F**, een talent): 300% meer schade op een Frozen vijand. Blizzard (**Shift-1**), Blink (**R**), Evocation (**F1**), Mana Shield (**Z**). Daarna Frost Ward (**F2**) op 22, Counterspell (**E**) op 24, Ice Block (**C**, een talent) op 25, Cone of Cold (**Shift-F**) op 26.
@@ -828,7 +828,7 @@ Vooraf: Aspect of the Hawk (**Shift-R**) zolang je schiet. Vanaf 30 Aspect of th
 **Per 10 levels:**
 - 10: je pet, uit de class-quests. Raptor Strike (**5**) heb je vanaf level 1. Eerste talenten: Improved Tracking, Deflection; vanaf 15: Savage Strikes, Survivalist, Entrapment, Improved Wing Clip. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken. Daarna Wing Clip (**Shift-F**) op 12, Mongoose Bite (**Shift-C**) en Immolation Trap (**Shift-2**) op 16.
 - 20: Deterrence (**C**, een talent): 10 seconden lang 25% meer dodge en parry; cooldown 5 minuten. Freezing Trap (**V**), Aimed Shot (**4**), Dual Wield (passief, trainer). Disengage (**Z**): geen sprong; hij verlaagt je **threat** (hoe graag een vijand jou wil aanvallen) van dichtbij, en stopt je auto-attack. Talenten: Surefooted, Clever Traps.
-- 30: Strider Kick (een talent): 100% wapenschade, daarna loop je 3 seconden lang 30% sneller; cooldown 8 seconden. Aspect of the Beast (trainer): meer Melee Attack Power. Met Survival gekozen hebben ze allebei een eigen toets. Feign Death (**X**). Daarvoor: Counterattack (**Shift-V**, een talent; je hebt eerst Deterrence nodig), vanaf 25 of 30 (de bronnen verschillen): hij wordt actief nadat je pareert, en zet de vijand 5 seconden vast. Predator's Edge (een talent, passief) vanaf 25. Ook in deze rij: Expose Prey, Resourcefulness, Survivalist's Discipline.
+- 30: Strider Kick (een talent): 100% wapenschade, daarna loop je 3 seconden lang 30% sneller; cooldown 8 seconden. Aspect of the Beast (trainer): meer Melee Attack Power. Met Survival gekozen en "Toetsen ruilen" aan hebben ze allebei een eigen toets; anders staan ze op blok D. Feign Death (**X**). Daarvoor: Counterattack (**Shift-V**, een talent; je hebt eerst Deterrence nodig), vanaf 25 of 30 (de bronnen verschillen): hij wordt actief nadat je pareert, en zet de vijand 5 seconden vast. Predator's Edge (een talent, passief) vanaf 25. Ook in deze rij: Expose Prey, Resourcefulness, Survivalist's Discipline.
 - 40: Lacerating Strikes (een talent, passief; je hebt eerst Expose Prey nodig): Mongoose Bite laat de vijand ook bloeden. Daarvoor: Explosive Trap neemt **Shift-2** over op 34, Lightning Reflexes (een talent, passief) op 35.
 - 50: sterkere ranks: Counterattack op 42 en 54, Mongoose Bite op 44, Explosive Trap op 44 en 54, Raptor Strike op 48, Aspect of the Beast op 50. De gidsen zijn het oneens over waar je punten na 40 heen gaan.
 - 60: weer sterkere ranks; niets nieuws voor deze rol.
@@ -1035,7 +1035,7 @@ Weinig mana: laat eerst Consecration weg. Vanaf 40 (Shieldsworn): eerst Holy Shi
 Vanaf level 1 (Seal of Righteousness); Judgement komt op 4, Holy Strike op 6. De gidsen noemen Retribution de snelste boom om alleen te levelen, met één traag tweehandig wapen. De class-quest op 20 geeft je er een. De knoppen van de boom: Seal of Command op 20, Repentance op 30.
 **Simpele volgorde:**
 1. Vóór het gevecht: Blessing of Might (**Shift-Z**, vanaf 4) tot 20, daarna Blessing of Kings (**Shift-X**, vanaf 20).
-2. Aura: Retribution Aura (**Ctrl-2**, vanaf 16); vóór 16 Devotion Aura (**Ctrl-1**). Krijg je veel schade? Dan Devotion Aura.
+2. Aura: Retribution Aura (**Ctrl-2**, vanaf 16); vóór 16 Devotion Aura (**Ctrl-1**). Krijg je veel schade? Dan liever Devotion Aura.
 3. Seal aan (**3**): Seal of Righteousness, tot je Seal of Command kent (vanaf 20). Dan cast toets 3 Seal of Command, en Seal of Righteousness verhuist naar blok D.
 4. Judgement (**2**, vanaf 4) steeds als hij klaar is. Hij gebruikt de seal niet op.
 5. Holy Strike (**1**, vanaf 6) steeds als hij klaar is.

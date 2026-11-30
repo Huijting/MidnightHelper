@@ -59,14 +59,16 @@ ns.FOREVER_BLOCK_CLASSES.PALADIN = {
 	},
 	toBlockD = {
 		"Righteous Fury", "Seal of the Crusader", "Seal of Justice", "Seal of Light", "Seal of Wisdom",
-		"Blessing of Sacrifice", "Holy Wrath", "Voice of Truth", "Shadow Resistance Aura", "Frost Resistance Aura",
-		"Fire Resistance Aura", "Perception", "Find Treasure", "Cannibalize",
+		"Blessing of Sacrifice", "Holy Wrath", "Voice of Truth", "Perception", "Find Treasure", "Cannibalize",
 		-- 30 Nov 2026 (Paladin check N2): key 3 casts Seal of Command once you know it; Seal of Righteousness then goes
 		-- here, for Unsealed Wrath (switch seals) and a fast weapon (Icy Veins Ret FAQ). F8: the Greater Blessings.
 		{ "Seal of Righteousness", ifKnown = "Seal of Command" },
 		"Greater Blessing of Kings", "Greater Blessing of Might", "Greater Blessing of Wisdom",
 	},
-	listed = { "Sense Undead" },
+	-- 30 Nov 2026 (release check A4, Rob's standing yes via Sparring: option a): block D has 12 places and was full before
+	-- 51 (GEMETEN, trainer levels), so the Greater Blessings at the end never got one (KeyBlock skips silently). The three
+	-- Resistance Auras (28/32/36, for one fight type) go to the player's own bar instead.
+	listed = { "Sense Undead", "Shadow Resistance Aura", "Frost Resistance Aura", "Fire Resistance Aura" },
 	-- 12 x 4 (Forever, 24 Nov 2026; /mh block style 12x4). From docs/forever/KEYBLOCK12_PALADIN.md (mh-research,
 	-- checked by a second helper). Rob via Sparring 24-11: "laat een agent uitzoeken welke spells logisch zijn per class".
 	keys12 = {

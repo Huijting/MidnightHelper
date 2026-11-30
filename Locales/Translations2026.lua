@@ -21742,6 +21742,9 @@ if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 	FTRAIN_ALL_FMT = "Alles lernen (%d, %s)",
 	FTRAIN_ALL_BUSY = "Lerne...",
 	FTRAIN_ALL_CONFIRM_FMT = "Noch einmal klicken: %d Zauber, %s",
+	-- 30 Nov 2026 (release check C1).
+	FBLOCK_MACRO_SHORT_MO_FMT = "Taste %s: Ihr Makro war mit Mouseover zu lang, deshalb ist es ohne Mouseover gebaut.",
+	FBLOCK_MACRO_SHORT_SEQ_FMT = "Taste %s: Ihr Makro war zu lang, deshalb bringt es dich im Kampf nicht mehr in deine Gestalt zurück. Nimm dafür deine Gestalt-Taste.",
 	FTRAIN_ALL_NONE = "Hier gibt es gerade nichts, das du lernen und bezahlen kannst.",
 	FTRAIN_ALL_SHORT_FMT = "Für %d weitere reicht dein Geld nicht.",
 	FTRAIN_ALL_DONE_FMT = "%d bei deinem Lehrer gelernt, für %s.",
@@ -21765,6 +21768,9 @@ if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 	FTRAIN_ALL_FMT = "Tout apprendre (%d, %s)",
 	FTRAIN_ALL_BUSY = "Apprentissage...",
 	FTRAIN_ALL_CONFIRM_FMT = "Clique encore : %d sorts, %s",
+	-- 30 Nov 2026 (release check C1).
+	FBLOCK_MACRO_SHORT_MO_FMT = "Touche %s : sa macro était trop longue avec le survol, elle est donc faite sans survol.",
+	FBLOCK_MACRO_SHORT_SEQ_FMT = "Touche %s : sa macro était trop longue, donc en combat elle ne te remet plus dans ta forme. Utilise ta touche de forme pour ça.",
 	FTRAIN_ALL_NONE = "Rien ici pour l'instant que tu puisses apprendre et payer.",
 	FTRAIN_ALL_SHORT_FMT = "%d de plus que ce que ton argent permet.",
 	FTRAIN_ALL_DONE_FMT = "%d appris chez ton maître de classe, pour %s.",
@@ -21788,6 +21794,9 @@ if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 	FTRAIN_ALL_FMT = "Aprender todo (%d, %s)",
 	FTRAIN_ALL_BUSY = "Aprendiendo...",
 	FTRAIN_ALL_CONFIRM_FMT = "Haz clic otra vez: %d hechizos, %s",
+	-- 30 Nov 2026 (release check C1).
+	FBLOCK_MACRO_SHORT_MO_FMT = "Tecla %s: su macro era demasiado larga con mouseover, así que se ha hecho sin mouseover.",
+	FBLOCK_MACRO_SHORT_SEQ_FMT = "Tecla %s: su macro era demasiado larga, así que en combate ya no te devuelve a tu forma. Usa tu tecla de forma para eso.",
 	FTRAIN_ALL_NONE = "Ahora no hay nada aquí que puedas aprender y pagar.",
 	FTRAIN_ALL_SHORT_FMT = "%d más de lo que cubre tu dinero.",
 	FTRAIN_ALL_DONE_FMT = "%d aprendidos con tu instructor, por %s.",
@@ -21811,6 +21820,9 @@ if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 	FTRAIN_ALL_FMT = "Aprender tudo (%d, %s)",
 	FTRAIN_ALL_BUSY = "Aprendendo...",
 	FTRAIN_ALL_CONFIRM_FMT = "Clique de novo: %d feitiços, %s",
+	-- 30 Nov 2026 (release check C1).
+	FBLOCK_MACRO_SHORT_MO_FMT = "Tecla %s: a macro dela ficou longa demais com mouseover, então foi feita sem mouseover.",
+	FBLOCK_MACRO_SHORT_SEQ_FMT = "Tecla %s: a macro dela ficou longa demais, então em combate ela não coloca mais você de volta na sua forma. Use a sua tecla de forma para isso.",
 	FTRAIN_ALL_NONE = "Nada aqui agora que você possa aprender e pagar.",
 	FTRAIN_ALL_SHORT_FMT = "%d a mais do que o seu dinheiro cobre.",
 	FTRAIN_ALL_DONE_FMT = "%d aprendidos no seu treinador, por %s.",
@@ -22360,7 +22372,7 @@ if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 	FMAC_S_SHAMAN_STORMSTRIKE = "Sturmschlag mit automatischem Angriff; dein nächster Blitzschlag, Kettenblitzschlag oder Erdschock auf dieses Ziel trifft härter.",
 	FMAC_S_SHAMAN_SHOCKSWING = "Flammenschock mit automatischem Angriff, damit du weiterschlägst; halte Shift für Frostschock (ab Stufe 20), um den Gegner zu verlangsamen.",
 	FMAC_S_SHAMAN_FARSEER = "Burst: beide Schmuckstücke und Zorn des Scharfsehers (schnellere Angriffe), dann Sturmschlag, mit automatischem Angriff.",
-	FMAC_S_SHAMAN_SWIFTWAVE = "Schnelligkeit der Natur, dann sofort Welle der Heilung auf die Maus, sonst das Ziel, sonst dich; Shift = Kettenheilung (ab Stufe 40).",
+	FMAC_S_SHAMAN_SWIFTWAVE = "Schnelligkeit der Natur, dann eine spontane Welle der Heilung auf den Freund unter deiner Maus, sonst dein Ziel, sonst dich; Shift = Kettenheilung (ab Stufe 40).",
 	FMAC_S_SHAMAN_RIPTIDE = "Springflut auf den Freund unter deiner Maus, sonst dein Ziel, sonst dich; deine nächste Kettenheilung auf diesen Freund heilt mehr.",
 	FMAC_S_SHAMAN_CHAINHEAL = "Kettenheilung auf den Freund unter deiner Maus, sonst dein freundliches Ziel, sonst dich; sie springt auf weitere Freunde über.",
 	FMAC_S_MAGE_ARCANEPOWER = "Burst: beide Schmuckstücke und Arkane Macht, dann Arkanschlag; bricht nie eine Kanalisierung ab.",

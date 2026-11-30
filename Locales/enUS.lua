@@ -8493,7 +8493,17 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_DSAC_FMT = "No Sacrifice buff? %s (%s) on one demon, then summon a different one: with %s the buff stays 2 hours.",
 	FHOWTO_EARLY_DECIM_FMT = "Enemy below 35%% health? %s (%s) right after %s or %s: faster, and no Soul Shard (%s).",
 	FHOWTO_EARLY_PETFIRST_WL_FMT = "Demon in first: press %s, and cast when your demon has the enemy.",
-	FHOWTO_EARLY_CONFLAG_TIP_FMT = "Until %s 5/5 (39 at the earliest) it eats your %s: use it at the end of %s, or as the last hit.",
+	-- 30 Nov 2026 (Rob via Sparring: Cat Form, then Shred apart at the trainer): ForeverHowToPlay.lua CheckReqLearned.
+	FHOWTO_REQ_LEARNED_FMT = "Now that you know %s, your class trainer has new spells for you: %s.",
+	-- 30 Nov 2026 (release check C1): a key macro over 255 bytes (ForeverBlock.lua Body), said once per key and session.
+	FBLOCK_MACRO_SHORT_MO_FMT = "Key %s: its macro was too long with mouseover, so it is built without mouseover.",
+	FBLOCK_MACRO_SHORT_SEQ_FMT = "Key %s: its macro was too long, so in a fight it no longer takes you back into your form. Use your form key for that.",
+	-- 30 Nov 2026 (Mage check A+B, Rob's standing yes via Sparring; ronde B's set D).
+	FHOWTO_EARLY_STRONG2_FMT = "A strong enemy? %s (%s) and %s (%s).",
+	FHOWTO_EARLY_TROUBLE2_FMT = "In trouble? %s (%s) or %s (%s).",
+	FHOWTO_EARLY_ICELANCE_TIP_FMT = "Enemy not Frozen and almost dead? %s (%s) instead: they share one 8-second cooldown.",
+	FHOWTO_EARLY_COC_TIP_FMT = "Up close, when %s is not ready.",
+	FHOWTO_EARLY_CONFLAG_TIP_FMT ="Until %s 5/5 (39 at the earliest) it eats your %s: use it at the end of %s, or as the last hit.",
 	FHOWTO_EARLY_PULL_RAGE_FMT = "Before %s (14) that switch throws away your Rage: pull with your ranged weapon instead.",
 	-- 30 Nov 2026 (Rob via Sparring 30-11: "ja op je advies"): the Bear at 10-17 (ForeverHowToPlay.lua EarlyBlock).
 	FHOWTO_EARLY_BEAR_PULL_FMT = "Pulling? %s (%s) as a caster, then %s (%s) when the enemy reaches you.",

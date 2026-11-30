@@ -52,6 +52,17 @@ for k, v in pairs({
 	-- 28 Nov 2026, Forever: spell 13877 Blade Flurry is "Aluvión de acero" on the esMX client (esES: "Ráfaga con espada"),
 	-- DB2 SpellName 1.60.1.71139 both locales (asked by the site chat via Sparring 28-11).
 	FMAC_S_ROGUE_BLADEFLURRY = "Aluvión de acero con ataque automático; mantén Shift para cancelarlo y no romper un control de masas cercano.",
+	-- 30 Nov 2026 (release check 2.1), Forever esMX client names (DB2 SpellName/ItemSparse 1.60.1.71139, esMX column):
+	-- 331 Ola de sanación, 8004 Ola de sanación inferior, 1064 Sanación en cadena, 16188/17116 Presteza de la Naturaleza,
+	-- 36936 Regreso totémico, 437009 Llamado totémico, 408521 Mareas Vivas, 5185 Toque de sanación, 8936 Recrecimiento,
+	-- item 22444 Vid pútrida; and "calabozo". Same texts as the esES lines in Translations2026.lua otherwise.
+	FMAC_C_SHAMAN_HEALWAVE = "Ola de sanación sobre el aliado bajo tu ratón; si no, tu objetivo aliado; si no, tú; Shift = Ola de sanación inferior (desde el nivel 20).",
+	FMAC_C_SHAMAN_TOTEMS = "Coloca los tótems de tu barra de tótems; Shift = Regreso totémico (recogerlos), Ctrl = Llamado totémico (traerlos hacia ti, desde el nivel 22).",
+	FMAC_S_SHAMAN_SWIFTWAVE = "Presteza de la Naturaleza y luego una Ola de sanación instantánea bajo tu ratón; si no, tu objetivo; si no, tú; Shift = Sanación en cadena (desde el nivel 40).",
+	FMAC_S_SHAMAN_RIPTIDE = "Mareas Vivas sobre el aliado bajo tu ratón; si no, tu objetivo; si no, tú; tu próxima Sanación en cadena sobre él cura más.",
+	FMAC_S_SHAMAN_CHAINHEAL = "Sanación en cadena sobre el aliado bajo tu ratón; si no, tu objetivo aliado; si no, tú; salta a más aliados.",
+	FMAC_S_DRUID_SWIFTTOUCH = "Sale de la forma, Presteza de la Naturaleza y luego Toque de sanación instantáneo en ratón/objetivo/tú; Shift = Recrecimiento.",
+	FCQ_OBJ_SUNKEN = "en el calabozo Templo Sumergido (necesitas un grupo), derrota a Atal'alarion para conseguir la Vid pútrida",
 	-- 9 Nov 2026, Forever: spell 75 is "Disparo automático" on the esMX client (esES: "Tiro automático"), wago 70862.
 	FMAC_ATTACK_DESC_SHOT = "Sin enemigo como objetivo (o está muerto): elige el más cercano y empieza tu Disparo automático a distancia. Pulsar otra vez no lo detiene.",
 	ABOUT_WINDOW_BODY = "Autores: TwelveInchy & Claude\n\nTu compañero todo en uno de Midnight, organizado en cuatro salas — Me, Codex, Tools y Settings. Fija favoritos bajo la barra de búsqueda y escribe para saltar a cualquier sitio. Incluye Esta semana, Abismos & Bóveda, coaches de Abismos y Rituales, el asesor de Encantamientos y Gemas, instantánea de cuenta, guías del Codex, profesiones y herramientas integradas — EN / NL / DE / FR / ES / PT / IT.\n\nGracias a los addons y guías con los que comprobamos nuestros datos: DBM (habilidades de jefes e ID de hechizos), HandyNotes_Midnight (ubicaciones de raros y tesoros), GTFO (ID de hechizos de peligros), RareScanner (manejo de viñetas) y Wowhead, Icy Veins, Method y wowcarry. Tomamos los ID y los números como pistas y los comprobamos en el propio juego siempre que podemos; no usamos código de estos addons.",

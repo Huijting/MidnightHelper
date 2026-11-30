@@ -54,7 +54,10 @@ ns.FOREVER_BLOCK_CLASSES.MAGE = {
 		["SHIFT-F"] = { base = "Cone of Cold" },
 		["SHIFT-V"] = { base = "Remove Lesser Curse" },
 		["SHIFT-Z"] = { base = { "Ice Armor", "Frost Armor" } },
-		["SHIFT-X"] = { base = { "Arcane Brilliance", "Arcane Intellect" } },
+		-- 30 Nov 2026 (Mage check N1, Rob's standing yes via Sparring): as the Priest and the Druid: Arcane Brilliance (56,
+		-- a book, Arcane Powder: DB2 23028 reagent 17020) only in a group; alone Arcane Intellect. Before, Shift-X cast
+		-- Arcane Brilliance always once you knew it.
+		["SHIFT-X"] = { pair = { cond = "[group]", first = "Arcane Brilliance", second = "Arcane Intellect" } },
 		["SHIFT-E"] = { base = { "Blood Fury", "Berserking", "Eureka!", "Will of the Forsaken", "Will to Survive",
 			"Read Leyline" } },
 	},
@@ -118,6 +121,18 @@ ns.FOREVER_BLOCK_CLASSES.MAGE = {
 	-- once learned (level 4) and Fireball moves to 2; before 4, Fireball stays on 1 and 2 is empty. Ctrl-2 keeps Arcane
 	-- Blast (a Frost mage does not have it), so Fireball is not on two keys. Same in both layouts.
 	dirKeys = {
+		-- 30 Nov 2026 (Mage check T7, Rob's standing yes via Sparring): Fire keeps Fireball on 1 (a Fire mage with Arcane
+		-- Blast from the Arcane tree, as Icy Veins Fire plays, had Fireball on Ctrl-2); Arcane Blast then sits on Ctrl-2.
+		[2] = {
+			keys = {
+				["1"] = { base = "Fireball" },
+				["CTRL-2"] = { base = "Arcane Blast" },
+			},
+			keys12 = {
+				["1"] = { base = "Fireball", why = "Fire: Fireball is your main nuke" },
+				["CTRL-2"] = { base = "Arcane Blast", why = "Arcane's talent nuke" },
+			},
+		},
 		[3] = {
 			keys = {
 				["1"] = { base = { "Frostbolt", "Fireball" }, swapNote = { moved = "Fireball", movedKey = "2" } },

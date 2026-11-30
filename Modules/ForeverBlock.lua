@@ -555,12 +555,31 @@ local BodyRaw
 --- A macro may hold 255 characters (GEMETEN: client string MACROFRAME_CHAR_LIMIT "%d/255", Forever 70862). When the
 --- mouseover parts make a key longer than that, that key is built without them.
 local MACRO_MAX = 255
+-- 30 Nov 2026 (release check C1, Sparring: "behandel de grens als 255 BYTES"): #body in Lua counts BYTES, so a Russian
+-- name (2 bytes a letter) counts double: safe whichever way the client counts. Still too long without mouseover (the
+-- Druid's C with its castsequence: 295 bytes in ruRU, GEMETEN by the release check)? Then without the castsequence:
+-- C then heals as before and you go back into your form with Ctrl-1/Ctrl-2. One chat line per key and session.
+local seqSuppressed = false
+local shortSaid = {}
 local function Body(cls, key)
 	local body, ids, show = BodyRaw(cls, key)
+	local dropped
 	if body and #body > MACRO_MAX and MouseoverOn() then
 		moSuppressed = true
 		body, ids, show = BodyRaw(cls, key)
 		moSuppressed = false
+		dropped = "mouseover"
+	end
+	if body and #body > MACRO_MAX then
+		seqSuppressed = true
+		body, ids, show = BodyRaw(cls, key)
+		seqSuppressed = false
+		dropped = "sequence"
+	end
+	if dropped and not shortSaid[key] then
+		shortSaid[key] = true
+		print("|cff4fc3f7Midnight Helper|r: " .. ns:L(dropped == "sequence" and "FBLOCK_MACRO_SHORT_SEQ_FMT"
+			or "FBLOCK_MACRO_SHORT_MO_FMT"):format((ns.KeyBlockKeyLabel and ns.KeyBlockKeyLabel(key)) or key))
 	end
 	return body, ids, show
 end
@@ -654,14 +673,38 @@ BodyRaw = function(cls, key)
 		local hId, hEn
 		hName, hId, hEn = First(def.formHeal)
 		if hName then
+			-- 30 Nov 2026 (release check A3): the forms the heal leaves go into ONE clause when they are all bonus bars
+			-- ("[bonusbar:1/2/3,@player] Rejuvenation"), not one per form: with the castsequence and mouseover the macro was
+			-- 269 characters (limit 255) and Body dropped mouseover for the whole key.
+			local inners, bars, allBars = {}, {}, true
 			for _, st in ipairs(cls.states or {}) do
 				local inner = st.guards and st.cond:match("^%[(.-)%]$")
 				if inner and not FirstFor(cls, key, def[st.name]) then
-					clauses[#clauses + 1] = "[" .. inner .. ",@player] " .. use(hName, hId, hEn)
+					inners[#inners + 1] = inner
+					local b = inner:match("^bonusbar:([%d/]+)$")
+					if b then
+						for n in b:gmatch("%d+") do
+							bars[#bars + 1] = tonumber(n)
+						end
+					else
+						allBars = false
+					end
 					left[st.name] = true
 					guarded = true
 				elseif inner then
 					own[#own + 1] = st
+				end
+			end
+			if #inners > 1 and allBars then
+				table.sort(bars)
+				local s = {}
+				for _, n in ipairs(bars) do
+					s[#s + 1] = tostring(n)
+				end
+				clauses[#clauses + 1] = "[bonusbar:" .. table.concat(s, "/") .. ",@player] " .. use(hName, hId, hEn)
+			else
+				for _, inner in ipairs(inners) do
+					clauses[#clauses + 1] = "[" .. inner .. ",@player] " .. use(hName, hId, hEn)
 				end
 			end
 		end
@@ -690,7 +733,7 @@ BodyRaw = function(cls, key)
 	-- last, out of a fight (ns.ForeverHealBackForm below); never in one yet since login = your role's form by level.
 	local roleForm = hName and ns.ForeverHealBackForm and ns.ForeverHealBackForm()
 	local FORM_OF = { bear = { "Dire Bear Form", "Bear Form" }, cat = { "Cat Form" } }
-	local fName = roleForm and left[roleForm] and FORM_OF[roleForm] and First(FORM_OF[roleForm])
+	local fName = not seqSuppressed and roleForm and left[roleForm] and FORM_OF[roleForm] and First(FORM_OF[roleForm])
 	if fName then
 		local cond, skipOwn = "combat", {}
 		for _, st in ipairs(own) do
@@ -1283,7 +1326,14 @@ local function AnimalForm()
 end
 
 function ns.ForeverHealBackForm()
-	return lastForm or (ns.ForeverRoleForm and ns.ForeverRoleForm()) or nil
+	-- 30 Nov 2026 (release check A1, GEMETEN in the code): only for a role that plays in a form. Before, one look at Cat
+	-- Form out of a fight set lastForm for EVERY Druid, so a Restoration or Balance Druid's C never cast Healing Touch in
+	-- a fight again (Rejuvenation, then Cat Form).
+	local role = ns.ForeverRoleForm and ns.ForeverRoleForm()
+	if not role then
+		return nil
+	end
+	return lastForm or role
 end
 
 local function RewriteHealKeys(why)

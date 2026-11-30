@@ -130,7 +130,7 @@ Un **sceau** est un pouvoir sacré que tu poses sur toi. Il dure 30 secondes, et
 - **3** = Sceau de piété (niveau 1) : ton sceau.
 - **C** = Lumière sacrée (1) : ton gros soin. Les Paladins Mort-vivant l'obtiennent avec la quête de niveau 2 « Redécouverte de la Lumière ».
 - **Ctrl-1** = Aura de dévotion (1, chez le maître de classe) : active-la et laisse-la active.
-- **2** = Jugement (4) : cooldown de 10 secondes. Il ne consomme pas ton sceau. Il ne marche que si un sceau est actif : mets d'abord ton sceau (**3**).
+- **2** = Jugement (4) : cooldown de 10 secondes. Il ne consomme pas ton sceau. Il ne marche que si un sceau est actif : mets d'abord ton sceau (**3**). Sans sceau, le jeu dit « Vous ne pouvez pas encore faire cela ».
 - **Shift-Z** = Bénédiction de puissance (4) : mets-la sur toi.
 - **1** = Frappe sacrée (6) : ton coup principal, au corps à corps.
 - **Z** = Protection divine (6) : pendant 6 secondes, rien ne peut te blesser, mais tu ne peux pas attaquer non plus. Cooldown de 5 minutes.
@@ -156,7 +156,7 @@ Aura de dévotion (Ctrl-1) active, et Bénédiction de puissance (Shift-Z) sur t
 		{ "Ce qu'il fait", [[
 Le Mage reste à distance et lance de la magie de feu, de givre et des arcanes. Il tient les ennemis à l'écart avec des sorts qui les immobilisent ou les ralentissent. Le Mage n'a ni formes ni postures, donc chaque touche fait toujours la même chose.]] },
 		{ "Niveaux 1-10 : tes boutons", [[
-- **1** = Boule de feu (niveau 1) : ton principal sort d'attaque. Avec le talent Déflagration des arcanes (au plus tôt au niveau 20), Déflagration des arcanes prend la touche 1, et Boule de feu passe sur Ctrl-2.
+- **1** = Boule de feu (niveau 1) : ton principal sort d'attaque. Avec le talent Déflagration des arcanes (au plus tôt au niveau 20), Déflagration des arcanes prend la touche 1, et Boule de feu passe sur Ctrl-2 (sauf si tu as désactivé « Échanger les touches » ou choisi la direction Feu ou Givre : alors Déflagration des arcanes va en Ctrl-2).
 - **Shift-Z** = Armure de givre (1) : un buff sur toi. Mets-le avant un combat. Tu ne peux avoir qu'une seule armure à la fois.
 - **Shift-X** = Intelligence des arcanes (1) : un buff pour toi ou pour un ami.
 - **Ctrl-3** = Tir : ta **baguette** (un petit bâton magique qui tire tout seul), dès que tu en as une. Pratique quand ton mana est bas. Quand tu apprends Éclair de givrefeu, il prend Ctrl-3 ; mets Tir sur une de tes propres touches Alt si tu le veux encore.
@@ -165,15 +165,15 @@ Le Mage reste à distance et lance de la magie de feu, de givre et des arcanes. 
 - **3** = Projectiles des arcanes (8) : des dégâts des arcanes.
 - **Shift-Q** = Métamorphose (8) : met un ennemi hors du combat pendant un moment. Ce genre de sort s'appelle du **CC** (contrôle de foule).
 - **V** = Nova de givre (10) : gèle chaque ennemi à 10 mètres autour de toi, jusqu'à 8 secondes. Les dégâts peuvent la briser. Cooldown de 25 secondes.
-- Invocation d'eau (4) et Invocation de nourriture (6) ne sont pas sur le bloc. Elles vont sur tes propres touches Alt (bloc D).]] },
+- Invocation d'eau (4) et Invocation de nourriture (6) ne sont pas sur le bloc. Elles vont sur tes propres touches Alt (bloc D). Fais de l'eau et de la nourriture entre les combats ; ce que tu invoques disparaît quand tu restes déconnecté plus de 15 minutes.]] },
 		{ "Ordre simple", [[
 Eclair de givre (2) ou Boule de feu (1) pendant que l'ennemi approche. Trait de feu (5) quand il est prêt. L'ennemi est près de toi ? Nova de givre (V), recule, et continue à lancer tes sorts.]] },
 		{ "Ce qui vient plus tard", [[
-- 12 : Chute lente sur Shift-R. 14 : Explosion des arcanes sur Shift-2 (frappe plusieurs ennemis). 16 : Choc de flammes sur Shift-4.
+- 12 : Chute lente sur Shift-R (coûte une Plume légère). 14 : Explosion des arcanes sur Shift-2 (frappe plusieurs ennemis). 16 : Choc de flammes sur Shift-4.
 - 18 : Délivrance de la malédiction mineure sur Shift-V. 20 : Transfert sur R (ton sort de déplacement), Blizzard sur Shift-1, Evocation sur F1 (te rend du mana), Bouclier de mana sur Z, Gardien de feu sur F4. Aussi les téléportations (et plus tard les portails) : des sorts de voyage, pas sur le bloc. Mets-les sur ta propre barre, ou lance-les depuis ton Grimoire.
 - 22 : Brûlure sur Ctrl-1, Gardien de givre sur F2. 24 : Contresort sur E : ton **interruption** (elle arrête le sort d'un ennemi).
-- 26 : Cône de froid sur Shift-F. 30 : Armure de glace : à partir de là, Shift-Z lance celle-ci au lieu d'Armure de givre (elle te protège aussi contre le givre).
-- Talents à partir du niveau 20 : Explosion pyrotechnique sur 4, Javelot de glace sur F, Déflagration des arcanes sur 1 (Boule de feu passe alors sur Ctrl-2), Bloc de glace sur C (au plus tôt au niveau 25).]] },
+- 26 : Cône de froid sur Shift-F. 28 : Invocation d'une agate de mana (bloc D) : une gemme de mana qui te rend du mana ; utilise-la avant Evocation. De meilleures gemmes aux niveaux 38, 48 et 58. 30 : Armure de glace sur Shift-Z, au lieu d'Armure de givre (elle te protège aussi contre le givre).
+- Talents à partir du niveau 20 : Explosion pyrotechnique sur 4, Javelot de glace sur F, Déflagration des arcanes (voir la touche 1 plus haut), Bloc de glace sur C (au plus tôt au niveau 25).]] },
 		{ "Erreurs de débutant", [[
 - Attendre les deux gardiens en même temps. Gardien de feu (F4) et Gardien de givre (F2) partagent un même cooldown de 30 secondes, donc un seul à la fois.
 - Porter Armure du mage et Armure de glace ensemble. Une seule armure peut être active à la fois. Armure du mage (34) est sur le bloc D.]] },
@@ -581,9 +581,9 @@ Une arme dans chaque main, dès le niveau 20 (Ambidextrie chez le maître de cla
 Dès le niveau 8 (Projectiles des arcanes). Déflagration des arcanes est un talent, au plus tôt au niveau 20 ; jusque-là, tu joues comme n'importe quel mage, avec Eclair de givre, Boule de feu et Projectiles des arcanes. Les guides ne sont pas d'accord : certains disent qu'Arcanes est fort pour monter de niveau, la plupart conseillent Givre et disent qu'Arcanes demande beaucoup de mana. Son arbre n'a pas de ralentissements, donc c'est le plus faible pour tenir les ennemis à l'écart. Un **sort canalisé** est un sort qui continue tant que tu restes immobile ; bouger l'arrête. Projectiles des arcanes en est un.
 **Ordre simple :**
 1. Ouvre avec Eclair de givre (**2**) : l'ennemi arrive alors lentement.
-2. Déflagration des arcanes (**1**, dès 20) : une ou deux, sur un boss jusqu'à quatre. Chacune fait coûter plus de mana à la suivante.
-3. Barrage de projectiles (dès 15) s'illumine ? Projectiles des arcanes (**3**) tout de suite : gratuit et deux fois plus rapide.
-4. Colère des arcanes (**Shift-F1**, dès 25) dès qu'elle est prête.
+2. Colère des arcanes (**Shift-F1**, dès 25) dès qu'elle est prête.
+3. Déflagration des arcanes (**1**, dès 20) : une ou deux, sur un boss jusqu'à quatre. Chacune fait coûter plus de mana à la suivante.
+4. Barrage de projectiles (dès 15) s'illumine ? Projectiles des arcanes (**3**) tout de suite : gratuit et deux fois plus rapide.
 5. L'ennemi est près de toi ? Nova de givre (**V**), recule.
 6. Presque mort : ta baguette (**Ctrl-3**, jusqu'au 40) ou Trait de feu (**5**).
 7. Ennemi coriace ou boss : Présence spirituelle (**Shift-3**, dès 30), puis Colère des arcanes pour un gros coup instantané. Dès 40, aussi Pouvoir des arcanes (**Q**).
@@ -593,7 +593,7 @@ Plusieurs ennemis : Nova de givre (**V**), puis Explosion des arcanes (**Shift-2
 - 20 : Déflagration des arcanes (**1**, un talent). Transfert (**R**), Evocation (**F1**), Bouclier de mana (**Z**). Puis Contresort (**E**) au 24, Colère des arcanes (**Shift-F1**, un talent ; il te faut d'abord Déflagration des arcanes) au 25.
 - 30 : Présence spirituelle (**Shift-3**, un talent) : ton prochain sort avec moins de 10 secondes d'incantation est instantané. Armure de glace (**Shift-Z**). Puis Armure du mage (bloc D) au 34.
 - 40 : Pouvoir des arcanes (**Q**, un talent ; il te faut d'abord Présence spirituelle) : pendant 15 secondes, tes sorts font 30 % de dégâts en plus, mais coûtent 30 % de mana en plus. Éclair de givrefeu prend **Ctrl-3** : mets ta baguette (Tir) sur une de tes propres touches Alt.
-- 50 : rangs plus forts de Déflagration des arcanes, Colère des arcanes et Projectiles des arcanes ; rien de nouveau pour ce rôle.
+- 50 : rangs plus forts de Déflagration des arcanes et Projectiles des arcanes ; rien de nouveau pour ce rôle.
 - 60 : encore des rangs plus forts ; rien de nouveau pour ce rôle.
 **Erreurs de débutant :**
 - Appuyer sur Déflagration des arcanes encore et encore. Chacune fait coûter 100 % de mana en plus à la suivante ; tu es vite à sec.
@@ -605,7 +605,7 @@ Dès le niveau 1 (Boule de feu). Explosion pyrotechnique est un talent, au plus 
 1. Ouvre de loin avec Explosion pyrotechnique (**4**, dès 20). Avant ça : Boule de feu (**1**).
 2. Boule de feu (**1**) comme sort normal.
 3. Trait de feu (**5**) dès qu'il est prêt. Dès 25, chaque Trait de feu donne un cumul de Réchauffement.
-4. Deux ou trois cumuls de Réchauffement (dès 25) ? Explosion pyrotechnique (**4**).
+4. Trois cumuls de Réchauffement (dès 25) ? Explosion pyrotechnique (**4**).
 5. Ennemi proche : Brûlure (**Ctrl-1**, dès 22) au lieu de Boule de feu, ou Nova de givre (**V**) et recule. Dès 30, Vague explosive (**F3**) après.
 6. Presque mort : ta baguette (**Ctrl-3**, jusqu'au 40) ou Trait de feu.
 7. Elite ou boss, dès 40 : Combustion (**Q**).
@@ -630,7 +630,7 @@ Dès le niveau 4 (Eclair de givre) ; Nova de givre arrive au 10. Javelot de glac
 4. Doigts de givre s'illumine (dès 30) ? Javelot de glace.
 5. Javelot de glace pas prêt et l'ennemi est proche : Cône de froid (**Shift-F**, dès 26).
 6. Presque mort : ta baguette (**Ctrl-3**, jusqu'au 40) ou Trait de feu (**5**).
-Plusieurs ennemis (dès 20) : Nova de givre (**V**), recule, Blizzard (**Shift-1**), puis Cône de froid (**Shift-F**). En difficulté : Bloc de glace (**C**, dès 25), Transfert (**R**).
+Plusieurs ennemis (dès 14) : Nova de givre (**V**), Cône de froid (**Shift-F**, dès 26), Blizzard (**Shift-1**, dès 20), Explosion des arcanes (**Shift-2**). En difficulté : Bloc de glace (**C**, dès 25), Transfert (**R**).
 **Tous les 10 niveaux :**
 - 10 : Nova de givre (**V**). Premier talent : Eclair de givre amélioré (une incantation plus courte). Puis Morsure de givre (un talent) au 15 : tes ralentissements peuvent geler l'ennemi pendant 5 secondes. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.
 - 20 : Javelot de glace (**F**, un talent) : 300 % de dégâts en plus sur un ennemi Gelé. Blizzard (**Shift-1**), Transfert (**R**), Evocation (**F1**), Bouclier de mana (**Z**). Puis Gardien de givre (**F2**) au 22, Contresort (**E**) au 24, Bloc de glace (**C**, un talent) au 25, Cône de froid (**Shift-F**) au 26.
@@ -836,7 +836,7 @@ Avant de commencer : Aspect du faucon (**Shift-R**) pendant que tu tires. Dès 3
 **Tous les 10 niveaux :**
 - 10 : ton familier, via les quêtes de classe. Attaque du raptor (**5**), tu l'as dès le niveau 1. Premiers talents : Pistage amélioré, Déviation ; dès 15 : Frappes sauvages, Survivant, Piège, Coupure d'ailes améliorée. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux. Puis Coupure d'ailes (**Shift-F**) au 12, Morsure de la mangouste (**Shift-C**) et Piège d'Immolation (**Shift-2**) au 16.
 - 20 : Dissuasion (**C**, un talent) : 25 % d'esquive et de parade en plus pendant 10 secondes ; cooldown 5 minutes. Piège givrant (**V**), Visée (**4**), Ambidextrie (passif, chez le maître de classe). Désengagement (**Z**) : pas un saut ; de près, il baisse ta **menace** (à quel point un ennemi veut t'attaquer), et ton attaque automatique s'arrête. Talents : Pied sûr, Pièges astucieux.
-- 30 : Coup de trotteur (un talent) : 100 % des dégâts de l'arme, puis tu cours 30 % plus vite pendant 3 secondes ; cooldown 8 secondes. Aspect de la bête (chez le maître de classe) : plus de Puissance d’attaque. Avec Survie choisie, les deux ont leur propre touche. Feindre la mort (**X**). Avant ça : Contre-attaque (**Shift-V**, un talent ; il te faut d'abord Dissuasion), dès 25 ou 30 (les sources ne sont pas d'accord) : elle devient active après une parade, et immobilise l'ennemi pendant 5 secondes. Tranchant de prédateur (un talent, passif) dès 25. Aussi dans cette rangée : Exposition de proie, Ingéniosité, Discipline de survivaliste.
+- 30 : Coup de trotteur (un talent) : 100 % des dégâts de l'arme, puis tu cours 30 % plus vite pendant 3 secondes ; cooldown 8 secondes. Aspect de la bête (chez le maître de classe) : plus de Puissance d’attaque. Avec Survie choisie et « Échanger les touches » activé, les deux ont leur propre touche ; sinon, ils sont dans le bloc D. Feindre la mort (**X**). Avant ça : Contre-attaque (**Shift-V**, un talent ; il te faut d'abord Dissuasion), dès 25 ou 30 (les sources ne sont pas d'accord) : elle devient active après une parade, et immobilise l'ennemi pendant 5 secondes. Tranchant de prédateur (un talent, passif) dès 25. Aussi dans cette rangée : Exposition de proie, Ingéniosité, Discipline de survivaliste.
 - 40 : Frappes lacérantes (un talent, passif ; il te faut d'abord Exposition de proie) : Morsure de la mangouste fait aussi saigner l'ennemi. Avant ça : Piège explosif prend **Shift-2** au 34, Réflexes éclairs (un talent, passif) au 35.
 - 50 : rangs plus forts : Contre-attaque au 42 et au 54, Morsure de la mangouste au 44, Piège explosif au 44 et au 54, Attaque du raptor au 48, Aspect de la bête au 50. Les guides ne sont pas d'accord sur où mettre tes points après 40.
 - 60 : encore des rangs plus forts ; rien de nouveau pour ce rôle.

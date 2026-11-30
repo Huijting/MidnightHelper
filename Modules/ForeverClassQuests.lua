@@ -3628,6 +3628,9 @@ end
 local follow -- { id = step id } while following
 local function StepId(c, s)
 	local p = s and s.place
+	-- 30 Nov 2026 (release check A2): an area step's nearest spot moves with you; the fixed spot keeps the id the same,
+	-- as the card does (p.static), so following does not reset the arrow and repeat the chat line after every fight
+	p = p and (p.static or p)
 	return ("%s:%s:%s:%s"):format(tostring(c and (c.key or c.nameKey)), tostring(s and s.q), tostring(s and s.kind),
 		p and (tostring(p.m) .. "," .. tostring(p.x) .. "," .. tostring(p.y)) or "-")
 end
@@ -3751,7 +3754,7 @@ function ns.ForeverClassQuestList()
 	end
 	for _, c in ipairs(chains) do
 		local s = Step(c)
-		local e = { chain = ChainName(c), level = c.level, spell = c.spell, key = c.key,
+		local e = { chain = ChainName(c), level = c.level, spell = c.spell, key = c.key, low = c.low,
 			state = (not s and "done") or (not Ready(c, level) and "later") or "now" }
 		-- 30 Nov 2026 (Shaman check N7/N8): the chain key ("air") and where the chain STARTS, in the client's own names,
 		-- for the trainer's totem note and the order panel (the Air chain has no spell).
@@ -3776,6 +3779,12 @@ function ns.ForeverClassQuestList()
 			end
 			local line = StepText(c, s)
 			e.go = function()
+				-- 30 Nov 2026 (release check B2): the step "Do this now" picks follows the chain from here too (the order
+				-- panel's and the overview's "Show the way"), as the card does (klus 11)
+				local nc = NowPick()
+				if nc == c and ns.ForeverClassQuestGo then
+					return ns.ForeverClassQuestGo()
+				end
 				return GoPlace(p, line)
 			end
 		elseif e.state == "later" then
