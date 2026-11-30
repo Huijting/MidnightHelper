@@ -8387,7 +8387,7 @@ ns._mhLocales.enUS = {
 	-- 29 Nov 2026 (Rob, option A): the Druid's heal key C in Bear/Cat Form. key, form, heal, key, Healing Touch, form, form key.
 	FHOWTO_EARLY_HEAL_FORM_FMT = "Low on health? %s: leaves %s and puts %s on you. %s again: %s. Back in %s with %s.",
 	-- 30 Nov 2026 (Rob's option B, his test: "ja dit werkt :)"): in a fight the heal key takes you back into the form.
-	FHOWTO_EARLY_HEAL_BACK_FMT = "Low on health? %s: leaves %s and puts %s on you. In a fight, %s again takes you back into %s (if that does not work: %s). Out of a fight, %s again: %s.",
+	FHOWTO_EARLY_HEAL_BACK_FMT = "Low on health? %s: leaves %s and puts %s on you. In a fight, %s again takes you back into %s (changed form during the fight, or it does not work: %s). Out of a fight, %s again: %s.",
 	FHOWTO_EARLY_HEAL_GROUP = "In a group, the healer heals you.",
 	FHOWTO_EARLY_HEAL_WEAK_FMT = "Out of %s you are weak: less armor and no Rage.",
 	FHOWTO_EARLY_HEAL_FR_FMT = "From 36: %s (%s) heals you and keeps you in the form.",
@@ -8395,11 +8395,14 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_WAND_FMT = "Low on mana? %s (%s) with your wand.",
 	FHOWTO_EARLY_LIFETAP_FMT = "Low on mana? %s (%s): turns health into mana. Only when your health is high.",
 	FHOWTO_EARLY_AOE_FMT = "Several enemies? %s (%s).",
-	FHOWTO_EARLY_AOE3_FMT = "Three or more enemies? %s (%s). On one or two, keep using your normal attack.",
+	-- 30 Nov 2026 (Rob via Sparring: "Ja"): Swipe from two enemies (was AOE3, "three or more").
+	FHOWTO_EARLY_AOE2_FMT = "Two or more enemies? %s (%s) hits up to three at once, so use it instead of a one-target attack.",
 	FHOWTO_EARLY_INTERRUPT_FMT = "Enemy casting a spell? %s (%s) stops it.",
 	-- 30 Nov 2026 (Rob via Sparring 30-11: "ja op je advies"): the Bear at 10-17 (ForeverHowToPlay.lua EarlyBlock).
-	FHOWTO_EARLY_BEAR_PULL_FMT = "Pull with %s (%s) as a caster. Go into %s (%s) when the enemy reaches you.",
-	FHOWTO_EARLY_BEAR_RAGE = "In Bear Form you start with 0 Rage: hit 1-2 times first (your normal attack gives Rage), then the order above.",
+	FHOWTO_EARLY_BEAR_PULL_FMT = "Pulling? %s (%s) as a caster, then %s (%s) when the enemy reaches you.",
+	FHOWTO_EARLY_BEAR_RAGE = "No Rage yet? In Bear Form you start with 0: hit 1-2 times first (your normal attack gives Rage), then the order above.",
+	-- Same day (Rob via Sparring: "Ja"): Maul replaces your next swing (GEMETEN, no GCD).
+	FHOWTO_EARLY_MAUL_FMT = "%s (%s) not hitting at once? It lands on your next swing: press it once and wait.",
 	FHOWTO_NOTYET_LV_FMT = "%s (level %d)",
 	FHOWTO_TALENTED_RANK_FMT = "The talent levels above count your first talent point at level 10. You have the Legacy perk Talented at rank %d: your talents come that many levels sooner.",
 	FDONOW_TOOL_FMT = "%s: you have no %s yet (%s).",

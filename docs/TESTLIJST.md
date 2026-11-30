@@ -25,6 +25,27 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 30 nov — FOREVER Druid: MH volgt je vorm, Bear of Cat (`/reload`)
+
+Rob: *"er moet eigenlijk niet één vaste regel zijn"* → *"Ja"*. Op een Druid met richting Feral, level 20+:
+- [ ] Ga in **Bear Form** (buiten een gevecht): What to press toont de **Bear**-volgorde (Enrage …). In **Cat Form**: de
+      **Cat**-volgorde (Shred …). Als caster: zoals eerst.
+- [ ] Ga in Bear Form, begin een gevecht, druk **C** (Rejuvenation), druk **C** nog eens: je gaat terug in **Bear** Form.
+      Doe hetzelfde vanuit Cat Form: C brengt je terug in **Cat** Form.
+- [ ] Trek als caster (Wrath) na eerder in Bear te zijn geweest: C brengt je nog steeds terug in Bear.
+- [ ] Wissel MIDDEN in een gevecht van vorm: C gaat nog naar de vorm van vóór het gevecht (de tip zegt: dan Ctrl-1/Ctrl-2).
+- [ ] Na `/reload` kan de bouwchat in `MidnightHelperDB.foreverHealBack` lezen wat MH koos (back/seen/why).
+
+## 30 nov — FOREVER Druid Bear: Maul en Swipe (`/reload`)
+
+Rob: *"Ja"* (via Sparring, na 2 onderzoeksrondes). Op een Druid met richting Feral, level 10-19, in What to press:
+- [ ] Nieuwe regel: **"Maul (1) not hitting at once? It lands on your next swing: press it once and wait."**
+      Rob test zelf nog: haalt een tweede druk Maul weer weg? (Staat NIET in de tekst tot dat gemeten is.)
+- [ ] Vanaf 16: **"Two or more enemies? Swipe (4) hits up to three at once…"** (was "three or more").
+- [ ] De pull- en rage-regels beginnen nu met een vraag ("Pulling? …", "No Rage yet? …"), zoals de andere regels; het
+      label naast het icoontje is alleen dat vraagje.
+- [ ] How you play → Bear-rol: stap 6 "Swipe on two or more"; bij "10:" "Maul gets a stronger rank every 8 levels".
+
 ## 30 nov — FOREVER Druid heal-knop C: in een gevecht weer terug in je vorm (optie B, `/reload`)
 
 Rob: *"eerst B proberen"* → zijn test: *"ja dit werkt :)"*. Alleen met richting Feral (Bear tot 19, Cat vanaf 20).

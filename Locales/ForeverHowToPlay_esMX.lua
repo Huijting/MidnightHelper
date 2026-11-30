@@ -428,10 +428,10 @@ Desde el nivel 10 (Forma de oso, de una misión). El **tanque** es al que golpea
 3. Rugido desmoralizador (**Shift-2**) una vez.
 4. Mordedura primigenia (**3**, desde el 40) cada vez que esté lista.
 5. Lacerar (**2**, desde el 25) hasta que tenga 5 acumulaciones.
-6. Ira de sobra: Magullar (**1**) contra uno o dos enemigos, Flagelo (**4**, desde el 16) contra tres o más.
+6. Ira de sobra: Magullar (**1**) contra un enemigo, Flagelo (**4**, desde el 16) contra dos o más.
 7. Bramido (**F**) cuando un enemigo golpea a otra persona.
 **Cada 10 niveles:**
-- 10: Forma de oso (**Ctrl-1**), Magullar (**1**), Bramido (**F**), Rugido desmoralizador (**Shift-2**). Luego Enfurecer (**Q**) en el 12, Azote (**V**) en el 14, Flagelo (**4**) en el 16, Fuego feérico (**5**) en el 18.
+- 10: Forma de oso (**Ctrl-1**), Magullar (**1**), Bramido (**F**), Rugido desmoralizador (**Shift-2**). Luego Enfurecer (**Q**) en el 12, Azote (**V**) en el 14, Flagelo (**4**) en el 16, Fuego feérico (**5**) en el 18. Magullar gana un rango más fuerte cada 8 niveles (18, 26, 34, 42, 50, 58).
 - 20: Carga feral (**E**, un talento): cargas contra el enemigo y no puede moverse ni lanzar hechizos durante 4 segundos. Reutilización de 15 segundos. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
 - 30: Líder de la manada (un talento). Antes: Lacerar (**2**, un talento) en el 25, Rugido desafiante (**Shift-F**) en el 28.
 - 40: Forma de oso temible sustituye a Forma de oso en **Ctrl-1**. Mordedura primigenia (**3**, un talento). Antes: Regeneración frenética (**X**) en el 36: convierte la Ira en salud.

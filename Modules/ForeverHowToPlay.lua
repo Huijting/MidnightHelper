@@ -429,10 +429,10 @@ From level 10 (Bear Form, from a quest). A **tank** is the one the enemies hit, 
 3. Demoralizing Roar (**Shift-2**) once.
 4. Primal Bite (**3**, from 40) whenever it is ready.
 5. Lacerate (**2**, from 25) until it has 5 stacks.
-6. Rage left over: Maul (**1**) on one or two enemies, Swipe (**4**, from 16) on three or more.
+6. Rage left over: Maul (**1**) on one enemy, Swipe (**4**, from 16) on two or more.
 7. Growl (**F**) when an enemy hits someone else.
 **Per 10 levels:**
-- 10: Bear Form (**Ctrl-1**), Maul (**1**), Growl (**F**), Demoralizing Roar (**Shift-2**). Then Enrage (**Q**) at 12, Bash (**V**) at 14, Swipe (**4**) at 16, Faerie Fire (**5**) at 18.
+- 10: Bear Form (**Ctrl-1**), Maul (**1**), Growl (**F**), Demoralizing Roar (**Shift-2**). Then Enrage (**Q**) at 12, Bash (**V**) at 14, Swipe (**4**) at 16, Faerie Fire (**5**) at 18. Maul gets a stronger rank every 8 levels (18, 26, 34, 42, 50, 58).
 - 20: Feral Charge (**E**, a talent): you charge the enemy, it cannot move and cannot cast for 4 seconds. Cooldown 15 seconds. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
 - 30: Leader of the Pack (a talent). Before that: Lacerate (**2**, a talent) at 25, Challenging Roar (**Shift-F**) at 28.
 - 40: Dire Bear Form replaces Bear Form on **Ctrl-1**. Primal Bite (**3**, a talent). Before that: Frenzied Regeneration (**X**) at 36: turns Rage into health.
@@ -2069,7 +2069,10 @@ local ORDER_EXTRA = {
 		{ "Innervate", "FHOWTO_EARLY_MANA_FMT" }, { "Hurricane", "FHOWTO_EARLY_AOE_FMT" },
 		-- 29 Nov 2026 (Rob: "swipe doen we eigenlijk alleen maar met 3 of meer"; GEMETEN Forever 779: "Swipe 3 nearby
 		-- enemies"): out of the Bear's row, its own line, only for the Bear role.
-		{ "Swipe", "FHOWTO_EARLY_AOE3_FMT", form = "bear" },
+		-- 30 Nov 2026 (Rob via Sparring: "Ja", replacing "3 of meer"): Swipe from TWO enemies, instead of Maul. Two research
+		-- rounds: Maul 15 Rage on one target (next swing), Swipe 20 Rage on up to 3, so on 2 it is about twice as much per
+		-- Rage (AFGELEID from those numbers). The threshold lives only in this text key (FHOWTO_EARLY_AOE3_FMT is gone).
+		{ "Swipe", "FHOWTO_EARLY_AOE2_FMT", form = "bear" },
 		-- 30 Nov 2026 (Rob via Sparring 30-11: "ja op je advies"; Bash 2 s stun from 14, GEMETEN DB2 71139 in ronde B):
 		-- only for the Bear role, like Swipe. That a stun stops a cast is AFGELEID (as for the Paladin's Hammer of Justice).
 		{ "Bash", "FHOWTO_EARLY_INTERRUPT_FMT", form = "bear" } } },
@@ -2583,6 +2586,12 @@ local function EarlyBlock(token, opt)
 			end
 			if not (formBy["Enrage"] or now.byEn["Enrage"]) and formBy["Maul"] then
 				Situ(ns:L("FHOWTO_EARLY_BEAR_RAGE"), { formBy["Maul"] })
+			end
+			-- 30 Nov 2026 (Rob via Sparring: "Ja"; GEMETEN DB2 71139 + Wowhead 6807: Maul replaces your next swing, no GCD).
+			-- NOT "pressing it again cancels it": not tested in the game yet.
+			local maul = formBy["Maul"]
+			if maul then
+				Situ(ns:L("FHOWTO_EARLY_MAUL_FMT"):format(maul.name, "**" .. maul.label .. "**"), { maul })
 			end
 		end
 		local close = extra.close and now.byEn[extra.close]
@@ -3178,6 +3187,19 @@ local function RoleOrderSecs(token, lvl)
 		end
 	end
 	pick = pick or low
+	-- 30 Nov 2026 (Rob: "Ik wil als kat gaan levelen, maar als ik een dungeon ga, wil ik als beer gaan tanken" → "Ja"): a
+	-- direction with two forms shows the role of the form you are IN now (Bear Form → Bear, Cat Form → Cat), when you have
+	-- reached that role's level; as a caster it stays as above. Bonus bar 3 = Bear, 1/2 = Cat (ForeverBlock_Druid.lua).
+	local okO, o = pcall(GetBonusBarOffset or function() return 0 end)
+	local now = okO and type(o) == "number" and not (issecretvalue and issecretvalue(o))
+		and ((o == 3 and "bear") or ((o == 1 or o == 2) and "cat")) or nil
+	if now then
+		for i, r in ipairs(list) do
+			if r.band == band and r.form == now and RoleFrom(token, i) <= lvl then
+				pick = r
+			end
+		end
+	end
 	local text = pick and type(pick.body) == "string" and pick.body:match("%*%*Simple order[^\n]-%*%*\n(.-)\n%*%*")
 	if not text then
 		return nil
@@ -3836,7 +3858,15 @@ do
 	end
 	local pe = CreateFrame("Frame")
 	pcall(pe.RegisterEvent, pe, "PLAYER_ENTERING_WORLD")
-	pe:SetScript("OnEvent", function()
+	-- 30 Nov 2026: the row follows the form you are in (RoleOrderSecs) — redraw right after a form change, out of a fight.
+	pcall(pe.RegisterEvent, pe, "UPDATE_SHAPESHIFT_FORM")
+	pe:SetScript("OnEvent", function(_, event)
+		if event == "UPDATE_SHAPESHIFT_FORM" then
+			if not (InCombatLockdown and InCombatLockdown()) and C_Timer and C_Timer.After then
+				C_Timer.After(0.2, ns.ForeverOrderPanelRefresh)
+			end
+			return
+		end
 		if C_Timer and C_Timer.After then
 			C_Timer.After(3, ns.ForeverOrderPanelRefresh)
 		end

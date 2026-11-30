@@ -1,5 +1,30 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): Druid — MH volgt je vorm (Bear/Cat) voor C en de volgorde (`/reload`; geen tag)
+
+Rob: *"Ik wil als kat gaan levelen, maar als ik een dungeon ga, wil ik als beer gaan tanken … er moet eigenlijk niet één
+vaste regel zijn."* → op "MH volgt wat de speler doet": *"Ja"*. Vervangt de keuze (a)/(b) "Feral-rol na 20".
+`ForeverBlock.lua`: `lastForm` = laatste dier-vorm buiten een gevecht (GetBonusBarOffset 3 Bear, 1/2 Cat); bij
+UPDATE_SHAPESHIFT_FORM / PLAYER_REGEN_ENABLED / PLAYER_ENTERING_WORLD meteen (geen timer) de formHeal-macro's herschrijven
+(EnsureMacro, alleen buiten een gevecht, alleen als de macro al bestaat); `ns.ForeverHealBackForm()` = lastForm, anders de
+rol per level. Diagnose: `ns.db.foreverHealBack` {back, seen, why, at, keys}. `ForeverHowToPlay.lua` RoleOrderSecs: een
+richting met twee vormen kiest de rol van de vorm waarin je NU zit (als je dat level hebt); paneel ververst 0,2 s na een
+vormwissel (buiten een gevecht). Tip HEAL_BACK: "(changed form during the fight, or it does not work: Ctrl-1)" (8 talen).
+GEMETEN: UPDATE_SHAPESHIFT_FORM in Blizzards Forever-eventlijst; EditMacro vanuit een event buiten gevecht doet MH al
+(Robs macros-cache). AFGELEID: dat het event direct vóór een pull op tijd komt. Offline healback_test 10/10 (sessie
+844fe08b); voor/na-dump: alleen DRUID anders.
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): Druid Bear — Maul-regel, Swipe vanaf 2 (`/reload`; geen tag)
+
+Rob via Sparring: *"Ja"* (op 3 tekstregels; bron 2 mh-research-rondes, eens: DB2 71139 + Wowhead 6807/6808/779). Vervangt
+Robs eerdere "swipe … alleen maar met 3 of meer" (29 nov). `ForeverHowToPlay.lua`: ORDER_EXTRA Swipe → nieuwe key
+FHOWTO_EARLY_AOE2_FMT (AOE3 verwijderd; de drempel zat alleen in die tekst); Bear-blok in EarlyBlock + situatie-regel
+FHOWTO_EARLY_MAUL_FMT (zolang Maul op een Bear-toets staat; NIET "nog eens drukken annuleert": ongetest); roltekst stap 6
+"Swipe on two or more", "10:" + "Maul gets a stronger rank every 8 levels (18 … 58)" (GEMETEN ForeverTrainerData:
+6808/6809/8972/9745/9880/9881). De pull/rage-regels van vanmiddag beginnen nu met een vraag (ShortSitu-label; vóór: 20
+regels zonder "?"). Voor/na-dump (scratch dump_test, sessie 844fe08b): 2880 schermen, alleen DRUID anders (36), 0 fouten,
+0 situatieregels zonder vraag. 8 talen (mh-writer, niet nagekeken).
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): Druid heal-knop C optie B — in een gevecht weer terug in je vorm (`/reload`; geen tag)
 
 Rob via Sparring: *"eerst B proberen"* → GEMETEN door Rob met `/castsequence reset=combat Rejuvenation, Bear Form`, 2× in

@@ -674,7 +674,9 @@ BodyRaw = function(cls, key)
 	-- first press Rejuvenation (leaves the form), next press back into your role's form. Out of a fight, as before.
 	-- "!" before the form: a press while already in it does not switch it off (AFGELEID, not measured in a castsequence).
 	-- A form with its own spell on this key (the Bear's Frenzied Regeneration from 36 in 12 x 4) keeps that spell.
-	local roleForm = hName and ns.ForeverRoleForm and ns.ForeverRoleForm()
+	-- Same day, later (Rob: "er moet eigenlijk niet één vaste regel zijn" → "Ja"): back into the animal form you were in
+	-- last, out of a fight (ns.ForeverHealBackForm below); never in one yet since login = your role's form by level.
+	local roleForm = hName and ns.ForeverHealBackForm and ns.ForeverHealBackForm()
 	local FORM_OF = { bear = { "Dire Bear Form", "Bear Form" }, cat = { "Cat Form" } }
 	local fName = roleForm and left[roleForm] and FORM_OF[roleForm] and First(FORM_OF[roleForm])
 	if fName then
@@ -1221,6 +1223,68 @@ function ns.SetForeverKeySwap(on)
 		RefreshExisting()
 	end
 end
+
+--------------------------------------------------------------------------------
+-- 30 Nov 2026 (Rob via Sparring 30-11: "Ik wil als kat gaan levelen, maar als ik een dungeon ga, wil ik als beer gaan
+-- tanken … Dus er moet eigenlijk niet één vaste regel zijn." → on "MH follows what you do": "Ja"). The Druid's heal key
+-- C goes back, in a fight, into the animal form you were in LAST before it: every form change out of a fight rewrites
+-- "MH C" at once (EditMacro, out of combat only, as RefreshExisting does since 24 Nov). A change IN a fight cannot
+-- (EditMacro is not allowed then): C keeps the form you started in; the tip says Ctrl-1/Ctrl-2.
+-- GEMETEN: UPDATE_SHAPESHIFT_FORM is in Blizzard's Forever event list (tools/blizzard_events_snapshot.json); Rob's T1
+-- (30 Nov) read GetBonusBarOffset/GetShapeshiftForm as plain numbers. Bonus bar 3 = Bear, 1/2 = Cat (ForeverBlock_Druid).
+--------------------------------------------------------------------------------
+local lastForm -- "bear" / "cat": the last animal form seen out of a fight (not saved: a login starts from the role)
+
+local function AnimalForm()
+	if not GetBonusBarOffset then
+		return nil
+	end
+	local ok, o = pcall(GetBonusBarOffset)
+	if not ok or type(o) ~= "number" or (issecretvalue and issecretvalue(o)) then
+		return nil
+	end
+	return (o == 3 and "bear") or ((o == 1 or o == 2) and "cat") or nil
+end
+
+function ns.ForeverHealBackForm()
+	return lastForm or (ns.ForeverRoleForm and ns.ForeverRoleForm()) or nil
+end
+
+local function RewriteHealKeys(why)
+	local cls = ClassTable()
+	if not cls or (InCombatLockdown and InCombatLockdown()) then
+		return
+	end
+	local f = AnimalForm()
+	if f then
+		lastForm = f
+	end
+	local done = {}
+	for key, def in pairs(cls.keys or {}) do
+		if def.formHeal and OwnMacro(key) then
+			pcall(ns.ForeverEnsureMacro, key)
+			done[#done + 1] = key
+		end
+	end
+	if #done > 0 and type(ns.db) == "table" then
+		-- for the build chat after a /reload (a module whose result is silence needs a way to see it, CLAUDE.md)
+		ns.db.foreverHealBack = { back = ns.ForeverHealBackForm(), seen = lastForm, why = why, at = time and time() or 0,
+			keys = table.concat(done, ",") }
+	end
+end
+
+local hb = CreateFrame("Frame")
+pcall(hb.RegisterEvent, hb, "UPDATE_SHAPESHIFT_FORM")
+hb:RegisterEvent("PLAYER_REGEN_ENABLED")
+hb:RegisterEvent("PLAYER_ENTERING_WORLD")
+hb:SetScript("OnEvent", function(_, event)
+	local _, token = UnitClass("player")
+	if token ~= "DRUID" then
+		return
+	end
+	-- at once, not after a timer: a form change right before a pull should still make it in before the fight starts
+	RewriteHealKeys(event)
+end)
 
 -- New spell or rank → rewrite the macros, out of combat, once things settle.
 local pending = false
