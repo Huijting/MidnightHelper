@@ -181,10 +181,24 @@ for _, lay in ipairs({ "12x4", "old" }) do
 			for lv = 1, 60 do
 				layout, class, level, band = lay, c, lv, bb
 				KNOWN = {}
-				for _, e in ipairs(ns.FOREVER_TRAINER_SPELLS[c] or {}) do if e.l <= lv then KNOWN[e.n] = true end end
 				for ql, list in pairs(QUEST[c] or {}) do if lv >= ql then for _, n in ipairs(list) do KNOWN[n] = true end end end
 				for _, n in ipairs(START[c] or {}) do KNOWN[n] = true end
 				for _, s in ipairs(START_LV[c] or {}) do if s.l <= lv then KNOWN[s.n] = true end end
+				-- 30 Nov 2026 (Warrior check round B, N6): a trainer spell with a `req` is known only when its req is:
+				-- rank 2 of a TALENT (req = the talent's rank 1, which no trainer teaches) is not, Shred is once you have
+				-- Cat Form. Before, every trainer name up to your level counted, so the 48-60 screens had talents you
+				-- never picked. Trainer data is in level order; two passes catch a req taught at the same level.
+				for _ = 1, 2 do
+					for _, e in ipairs(ns.FOREVER_TRAINER_SPELLS[c] or {}) do
+						if e.l <= lv and not KNOWN[e.n] then
+							local ok = not e.req or #e.req == 0
+							for _, r in ipairs(e.req or {}) do
+								ok = ok or (NAMES[r] and KNOWN[NAMES[r]]) or false
+							end
+							if ok then KNOWN[e.n] = true end
+						end
+					end
+				end
 				local data = {}
 				local ok, text = pcall(ns.ForeverOrderPanelLines, c, nil, data)
 				screens = screens + 1

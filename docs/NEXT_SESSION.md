@@ -1,5 +1,11 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): class_check N6 — trainerspells met een voorwaarde (alleen de checker)
+
+`tools/class_check_dump.lua`: een trainerspell telt in de checker pas als "bekend" als zijn `req` (een andere spell)
+ook bekend is (2 rondes). GEMETEN na de run: uitslag gelijk (15 FOUT, 117 NAKIJKEN), controles OK, lint 0 HARD.
+Nog niet aangepast: de "vers"-lus en C7 gebruiken de oude trainerlogica.
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): Druid-controleronde gebouwd (punten 1-8) + healer-rij voor álle healers (`/reload`; geen tag)
 
 Rob via Sparring: *"ik volg uiteraard je advies"* op "ja op alles" (rapporten A + B in `Tools\verhuizing\`).
