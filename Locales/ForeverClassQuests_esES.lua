@@ -389,6 +389,8 @@ for k, v in pairs({
 	FHOWTO_EARLY_AOE_FMT = "¿Varios enemigos? %s (%s).",
 	FHOWTO_EARLY_AOE3_FMT = "¿Tres enemigos o más? %s (%s). Contra uno o dos: tu ataque normal.",
 	FHOWTO_EARLY_INTERRUPT_FMT = "¿El enemigo lanza un hechizo? %s (%s) lo interrumpe.",
+	FHOWTO_EARLY_BEAR_PULL_FMT = "Haz pull con %s (%s) como lanzador. Entra en %s (%s) cuando el enemigo llegue hasta ti.",
+	FHOWTO_EARLY_BEAR_RAGE = "En Forma de oso empiezas con 0 de Ira: golpea primero 1-2 veces (tu ataque normal da Ira) y luego sigue el orden de arriba.",
 	FHOWTO_NOTYET_LV_FMT = "%s (nivel %d)",
 	FHOWTO_TALENTED_RANK_FMT = "Los niveles de talento de arriba cuentan tu primer punto de talento en el nivel 10. Tienes la ventaja de legado Talentoso en rango %d: tus talentos llegan esos niveles antes.",
 	-- 17 Nov 2026: the overview (/mh overview, ForeverOverview.lua): FOV_*, FDUNG_IN_ENEMY_FMT

@@ -439,7 +439,8 @@ Desde el nivel 10 (Forma de oso, de una misión). El **tanque** es al que golpea
 - 60: otra vez rangos más fuertes; nada nuevo para este rol.
 **Errores de principiante:**
 - Carga feral cuando el enemigo está a menos de 8 metros. Ahí no funciona.
-- Enfurecer (**Q**) mientras recibes golpes fuertes. Te da Ira, pero tienes un 27% menos de armadura.]] },
+- Enfurecer (**Q**) mientras recibes golpes fuertes. Te da Ira, pero tienes un 27% menos de armadura.
+- Cambiar de forma una y otra vez en combate. Cada cambio a Forma de oso o Forma felina cuesta algo más de la mitad de tu maná base, y empiezas con 0 de Ira. Si sales de la forma, pierdes tu Ira.]] },
 			{ band = 2, title = "Felino: daño cuerpo a cuerpo", body = [[
 Desde el nivel 20 (Forma felina, de una misión; Acechar viene con ella). Para subir de nivel es la primera opción de las guías: dicen que es la más rápida y la más cómoda. El felino usa **Energía**, que se rellena sola. Tus golpes te dan **puntos de combo** (hasta 5); un **remate** los gasta todos.
 **Orden sencillo:**

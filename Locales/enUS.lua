@@ -8395,6 +8395,9 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_AOE_FMT = "Several enemies? %s (%s).",
 	FHOWTO_EARLY_AOE3_FMT = "Three or more enemies? %s (%s). On one or two, keep using your normal attack.",
 	FHOWTO_EARLY_INTERRUPT_FMT = "Enemy casting a spell? %s (%s) stops it.",
+	-- 30 Nov 2026 (Rob via Sparring 30-11: "ja op je advies"): the Bear at 10-17 (ForeverHowToPlay.lua EarlyBlock).
+	FHOWTO_EARLY_BEAR_PULL_FMT = "Pull with %s (%s) as a caster. Go into %s (%s) when the enemy reaches you.",
+	FHOWTO_EARLY_BEAR_RAGE = "In Bear Form you start with 0 Rage: hit 1-2 times first (your normal attack gives Rage), then the order above.",
 	FHOWTO_NOTYET_LV_FMT = "%s (level %d)",
 	FHOWTO_TALENTED_RANK_FMT = "The talent levels above count your first talent point at level 10. You have the Legacy perk Talented at rank %d: your talents come that many levels sooner.",
 	FDONOW_TOOL_FMT = "%s: you have no %s yet (%s).",

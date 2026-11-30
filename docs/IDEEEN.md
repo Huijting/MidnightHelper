@@ -26,6 +26,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever Druid Bear 10-17: eerst trekken als caster, eerst slaan (30 nov) — ✅ JA, GEBOUWD 30 nov, wacht op test
+- Bron: Rob via Sparring 30-11, letterlijk: *"ja op je advies"* (op het advies na ronde A + B).
+- Gebouwd: onder 18 "Pull with Wrath … Go into Bear Form when the enemy reaches you"; onder 12 "0 Rage: hit 1-2 times
+  first"; Bash vanaf 14 als regel; beginnersfout over wisselen. 18+ ongewijzigd.
+- Spel: F. Voor wie: N (AFGELEID).
+
 ### Forever beroepen: een tool (rod) maar 1× maken, nooit als skill-stap (30 nov) — ✅ JA, GEBOUWD 30 nov, wacht op test
 - Bron: Sparring 30-11 (mh-research-rapport: video-vergelijking Enchanting 1-300). Robs woorden op "mag ik dit naar de
   bouwchat sturen?": *"klinkt goed"*.

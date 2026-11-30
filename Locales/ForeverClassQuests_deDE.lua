@@ -352,6 +352,8 @@ for k, v in pairs({
 	FHOWTO_EARLY_AOE_FMT = "Mehrere Gegner? %s (%s).",
 	FHOWTO_EARLY_AOE3_FMT = "Drei oder mehr Gegner? %s (%s). Bei einem oder zwei: einfach dein normaler Angriff.",
 	FHOWTO_EARLY_INTERRUPT_FMT = "Gegner wirkt einen Zauber? %s (%s) unterbricht ihn.",
+	FHOWTO_EARLY_BEAR_PULL_FMT = "Pullen als Zauberwirker mit %s (%s). Geh in %s (%s), wenn der Gegner bei dir ist.",
+	FHOWTO_EARLY_BEAR_RAGE = "In Bärengestalt startest du mit 0 Wut: erst 1-2 Mal schlagen (dein normaler Angriff gibt Wut), dann die Reihenfolge oben.",
 	FHOWTO_NOTYET_LV_FMT = "%s (Stufe %d)",
 	FHOWTO_TALENTED_RANK_FMT = "Die Talentstufen oben rechnen mit deinem ersten Talentpunkt auf Stufe 10. Du hast Talentiert aus dem Vermächtnisbaum auf Rang %d: deine Talente kommen so viele Stufen früher.",
 	-- 17 Nov 2026: the overview (/mh overview, ForeverOverview.lua): FOV_*, FDUNG_IN_ENEMY_FMT

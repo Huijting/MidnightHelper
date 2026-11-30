@@ -368,6 +368,8 @@ for k, v in pairs({
 	FHOWTO_EARLY_AOE_FMT = "Plusieurs ennemis ? %s (%s).",
 	FHOWTO_EARLY_AOE3_FMT = "Trois ennemis ou plus ? %s (%s). Contre un ou deux : ton attaque normale.",
 	FHOWTO_EARLY_INTERRUPT_FMT = "L'ennemi lance un sort ? %s (%s) l'interrompt.",
+	FHOWTO_EARLY_BEAR_PULL_FMT = "Attire avec %s (%s) sous ta forme normale. Passe en %s (%s) quand l'ennemi arrive sur toi.",
+	FHOWTO_EARLY_BEAR_RAGE = "En Forme d’ours, tu commences avec 0 Rage : frappe d'abord 1 ou 2 fois (ton attaque normale donne de la Rage), puis suis l'ordre ci-dessus.",
 	FHOWTO_NOTYET_LV_FMT = "%s (niveau %d)",
 	FHOWTO_TALENTED_RANK_FMT = "Les niveaux de talent ci-dessus comptent ton premier point de talent au niveau 10. Tu as le avantage d'Héritage Talent au rang %d : tes talents arrivent autant de niveaux plus tôt.",
 	-- 17 Nov 2026: the overview (/mh overview, ForeverOverview.lua): FOV_*, FDUNG_IN_ENEMY_FMT

@@ -440,7 +440,8 @@ From level 10 (Bear Form, from a quest). A **tank** is the one the enemies hit, 
 - 60: stronger ranks again; nothing new for this role.
 **Beginner mistakes:**
 - Feral Charge when the enemy is closer than 8 yards. It does not work there.
-- Enrage (**Q**) while you take heavy hits. It gives Rage, but you get 27% less armor.]] },
+- Enrage (**Q**) while you take heavy hits. It gives Rage, but you get 27% less armor.
+- Switching forms back and forth in a fight. Every switch to Bear or Cat Form costs a good half of your base mana, and you start with 0 Rage. Leave the form and your Rage is gone.]] },
 		{ band = 2, title = "Cat: damage up close", form = "cat", body = [[
 From level 20 (Cat Form, from a quest; Prowl comes with it). For levelling it is the guides' first choice: they call it the fastest and the smoothest. The cat uses **Energy**, which fills up by itself. Your hits give **combo points** (up to 5); a **finisher** spends them all.
 **Simple order:**
@@ -2068,7 +2069,10 @@ local ORDER_EXTRA = {
 		{ "Innervate", "FHOWTO_EARLY_MANA_FMT" }, { "Hurricane", "FHOWTO_EARLY_AOE_FMT" },
 		-- 29 Nov 2026 (Rob: "swipe doen we eigenlijk alleen maar met 3 of meer"; GEMETEN Forever 779: "Swipe 3 nearby
 		-- enemies"): out of the Bear's row, its own line, only for the Bear role.
-		{ "Swipe", "FHOWTO_EARLY_AOE3_FMT", form = "bear" } } },
+		{ "Swipe", "FHOWTO_EARLY_AOE3_FMT", form = "bear" },
+		-- 30 Nov 2026 (Rob via Sparring 30-11: "ja op je advies"; Bash 2 s stun from 14, GEMETEN DB2 71139 in ronde B):
+		-- only for the Bear role, like Swipe. That a stun stops a cast is AFGELEID (as for the Paladin's Hammer of Justice).
+		{ "Bash", "FHOWTO_EARLY_INTERRUPT_FMT", form = "bear" } } },
 	ROGUE = { situ = { { "Evasion", "FHOWTO_EARLY_TROUBLE_FMT" } } },
 	-- situ = other "only in this situation" buttons of the Simple order, each with its own line (Rob's Warlock, 28 Nov:
 	-- "life tap staat ook in de volgorde, en eigenlijk moet je die gebruiken als je low op mana bent toch?"); the
@@ -2561,6 +2565,23 @@ local function EarlyBlock(token, opt)
 			if data then
 				-- tip (29 Nov 2026): more for the icon's tooltip only, not for the line itself
 				data.situ[#data.situ + 1] = { ks = ks, text = text, tip = tip }
+			end
+		end
+		-- 30 Nov 2026 (Rob via Sparring 30-11: "ja op je advies", the Bear at 10-17; facts in ronde A + B, both agree:
+		-- Bear Form gives no Rage, Demoralizing Roar costs 10 and Maul 15, Enrage comes at 12, Faerie Fire at 18): until
+		-- Faerie Fire, pull as a caster (Wrath) and go bear when the enemy is there; until Enrage, hit first (0 Rage).
+		-- Lines, not steps: Wrath and Maul share key 1, so Wrath in the row would push Maul out (one step per key).
+		if form == "bear" and formBy then
+			local ff = now.byEn["Faerie Fire"] or formBy["Faerie Fire"]
+			local wr = now.byEn["Wrath"]
+			local bf = now.byEn["Dire Bear Form"] or now.byEn["Bear Form"] or (now.alt and (now.alt["Dire Bear Form"]
+				or now.alt["Bear Form"]))
+			if not ff and wr and bf then
+				Situ(ns:L("FHOWTO_EARLY_BEAR_PULL_FMT"):format(wr.name, "**" .. wr.label .. "**", bf.name,
+					"**" .. bf.label .. "**"), { wr, bf })
+			end
+			if not (formBy["Enrage"] or now.byEn["Enrage"]) and formBy["Maul"] then
+				Situ(ns:L("FHOWTO_EARLY_BEAR_RAGE"), { formBy["Maul"] })
 			end
 		end
 		local close = extra.close and now.byEn[extra.close]

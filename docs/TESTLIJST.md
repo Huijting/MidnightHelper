@@ -25,6 +25,16 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 30 nov — FOREVER Druid Bear level 10-17: eerst trekken, eerst slaan (`/reload`)
+
+Rob: *"ja op je advies"*. Op een Druid met richting Feral, level 10-17, in What to press / How you play:
+- [ ] Onder level 18: regel **"Pull with Wrath (1) as a caster. Go into Bear Form (Ctrl-1) when the enemy reaches you."**
+- [ ] Onder level 12 ook: **"In Bear Form you start with 0 Rage: hit 1-2 times first …"** (de volgorde blijft Demoralizing
+      Roar → Maul). Vanaf 12: Enrage → Demoralizing Roar → Maul, zonder die 0-Rage-regel.
+- [ ] Vanaf 14: **"Enemy casting a spell? Bash (V) stops it."** Vanaf 16 de Swipe-regel (3 of meer).
+- [ ] Vanaf 18 is de volgorde zoals eerst (Enrage → Faerie Fire → …) en is de pull-regel weg.
+- [ ] How you play → Bear-rol → Beginner mistakes: nieuwe regel over heen en weer wisselen.
+
 ## 30 nov — FOREVER Druid: heal-knop C opnieuw (`/reload`)
 
 Rob: *"Nee hij doet healing toch … dat duurt te lang midden in een gevecht"* → zijn test: `/cast [@player] Rejuvenation`

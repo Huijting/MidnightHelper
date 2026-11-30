@@ -1,5 +1,16 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): Druid Bear level 10-17 — eerst trekken, eerst slaan (`/reload`; geen tag)
+
+Rob via Sparring: *"ja op je advies"*. Feiten: ronde A (29 nov, Wowhead) + ronde B (30 nov, mh-research, DB2 71139;
+`C:\Users\RobHu\Tools\verhuizing\bear-opener-ronde-B-30-11.md`), eens over Enrage 12 / Roar 10 Rage / Maul 15 / Bear 55%
+basismana; B: Bash 14, Swipe 16, FF in Bear 18. `ForeverHowToPlay.lua` EarlyBlock (Bear-rol): regel FHOWTO_EARLY_BEAR_PULL_FMT
+zolang je geen Faerie Fire hebt, FHOWTO_EARLY_BEAR_RAGE zolang je geen Enrage hebt (regels, geen stappen: Wrath en Maul
+delen toets 1); ORDER_EXTRA DRUID + Bash (INTERRUPT, alleen Bear). Bear-rol "Beginner mistakes" + regel over wisselen
+("ruim de helft van je basismana", Sparring). 8 talen (mh-writer, niet nagekeken). Offline bear_test (sessie 844fe08b)
+level 10/11/12/14/16/18/20, beide indelingen: zoals bedoeld; 18+ rij ongewijzigd. Robs "mana komt in beervorm terug": NIET
+gemeten (ronde B: overgenomen) → weggelaten; meting voor Rob voorgesteld via Sparring.
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): Blacksmith Hammer "koop 1×" in de route + Druid heal-knop C kapot (`/reload`; geen tag)
 
 **Hamer** (Rob via Sparring, Notion-bord: *"toevoegen dan"*). `tools/forever_skillroute.py`: een tool-categorie die je
