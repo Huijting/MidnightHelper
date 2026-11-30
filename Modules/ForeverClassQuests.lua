@@ -63,9 +63,14 @@ local P = {
 	-- Cat Form (level 20): a NEW Forever chain, not in Zygor. Spawns from Wowhead Forever tooltips (zone map space; equal
 	-- to UiMap AFGELEID, cross-checked against Zygor on 4 NPCs). Givers/enders from the Spoken addon data (third party).
 	catspirit = { npc = "Great Cat Spirit", id = 11957, m = 1450, x = 54.50, y = 75.00 },
-	relicClaw = { m = 1450, x = 75.25, y = 67.45 },
-	relicFang = { m = 1450, x = 72.45, y = 66.00 },
-	relicShadow = { m = 1450, x = 74.50, y = 65.40 },
+	-- 30 Nov 2026 (klus 10, Rob at the door, Tauren Druid 20: "ons pijltje reist naar 116 meter verder. Dat zou best wel
+	-- eens verwarrend kunnen zijn"): the relics lie INSIDE the Stormrage Barrow Dens (AreaTable 2363, GEMETEN wowf 71139);
+	-- the arrow first points at the door (71.40, 61.59 GEMETEN by Rob, his screenshot), then at the relic. label = what the
+	-- arrow calls it (the area's client name) instead of just "Moonglade".
+	barrowDoor = { m = 1450, x = 71.40, y = 61.59, label = "FCQ_AREA_BARROW" },
+	relicClaw = { m = 1450, x = 75.25, y = 67.45, label = "FCQ_AREA_BARROW" },
+	relicFang = { m = 1450, x = 72.45, y = 66.00, label = "FCQ_AREA_BARROW" },
+	relicShadow = { m = 1450, x = 74.50, y = 65.40, label = "FCQ_AREA_BARROW" },
 	-- Skyborne (16 Nov 2026, mh-research): Cat Form via the Avatar (Wowhead spawn 43.9-44.0, 73.4-73.6); Bear Form on
 	-- Zephras Isle (UiMap 2521 GEMETEN in DB2; "Zephras Isle/0" = 2521 AFGELEID), coordinates Zygor
 	-- ZygorLevelingCommonCLASSIC.lua:1142-1344. Ur'endra's cave: entered from the top (Wowhead comments).
@@ -80,6 +85,8 @@ local P = {
 	devilsaur = { m = 1449, x = 67.31, y = 33.89 },
 	sunken = { m = 1435, x = 69.36, y = 56.89 },
 }
+-- the door in front of each relic (one shared door)
+P.relicClaw.door, P.relicFang.door, P.relicShadow.door = P.barrowDoor, P.barrowDoor, P.barrowDoor
 
 -- q = quest id; alt = other quest ids that count as this step (another starter NPC); from/to = places.
 -- objs = what to do between taking and handing in, in order. Each: { place (or nil), textKey, idx = objective index in
@@ -3475,6 +3482,92 @@ function ns.ForeverCQItemBody(item, need)
 	return table.concat(out, "\n")
 end
 
+-- 30 Nov 2026 (klus 10): yards between two map points on one continent (nil when it cannot be measured).
+local function WorldXY(m, x, y)
+	if not (C_Map and C_Map.GetWorldPosFromMapPos and CreateVector2D and m) then
+		return nil
+	end
+	local ok, cont, w = pcall(C_Map.GetWorldPosFromMapPos, m, CreateVector2D(x / 100, y / 100))
+	if ok and type(w) == "table" then
+		if w.GetXY then
+			local wx, wy = w:GetXY()
+			return wx, wy, cont
+		end
+		return w.x, w.y, cont
+	end
+	return nil
+end
+local function PlayerXY()
+	local pm = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
+	local pos = pm and C_Map.GetPlayerMapPosition and C_Map.GetPlayerMapPosition(pm, "player")
+	if not pos then
+		return nil
+	end
+	local px, py = pos:GetXY()
+	if not (px and py) then
+		return nil
+	end
+	return WorldXY(pm, px * 100, py * 100)
+end
+local function Yards(ax, ay, ac, bx, by, bc)
+	if not (ax and bx) or (ac and bc and ac ~= bc) then
+		return nil
+	end
+	return math.sqrt((ax - bx) ^ 2 + (ay - by) ^ 2)
+end
+
+local function PlaceName(p)
+	return (p.npc and NpcName(p)) or (p.label and ns:L(p.label)) or ZoneName(p.m)
+end
+
+--- Point the arrow at p (name = its label). false when the waypoint could not be set.
+local function PointAt(p, name, arrive)
+	if not (ns.SetBlizzardUserWaypoint and ns.SetBlizzardUserWaypoint(p.m, p.x, p.y)) then
+		if not ns._mhWaypointYielded then -- the Forever Leveling Guide steers: Core already said why
+			print(PREFIX .. ns:L("FVEND_NO_WAYPOINT"))
+		end
+		return false
+	end
+	ns.lastTarget = { mapID = p.m, x = p.x, y = p.y, name = name, via = "/mh classquest", arriveYards = arrive or 15 }
+	ns._mhRouteOwner = "waypoint"
+	return true
+end
+
+-- 30 Nov 2026 (klus 10): a place inside a cave or barrow (p.door): first the door, then (within 10 yd of it, or once you
+-- are nearer the place than the door is) the place itself. Checked once a second; stops when another route takes the
+-- arrow. ns.db.fcqDoor keeps the last decision for /mh classquest (silence rule).
+local doorTicker
+local function WatchDoor(p, doorTarget)
+	if doorTicker then
+		doorTicker:Cancel()
+		doorTicker = nil
+	end
+	if not (C_Timer and C_Timer.NewTicker) then
+		return
+	end
+	local tx, ty, tc = WorldXY(p.m, p.x, p.y)
+	local dx, dy, dc = WorldXY(p.door.m, p.door.x, p.door.y)
+	doorTicker = C_Timer.NewTicker(1, function(self)
+		if ns.lastTarget ~= doorTarget then -- another route (or the place itself) has the arrow
+			self:Cancel()
+			doorTicker = nil
+			return
+		end
+		local px, py, pc = PlayerXY()
+		local toDoor = Yards(px, py, pc, dx, dy, dc)
+		local toPlace = Yards(px, py, pc, tx, ty, tc)
+		local doorToPlace = Yards(dx, dy, dc, tx, ty, tc)
+		if (toDoor and toDoor <= 10) or (toPlace and doorToPlace and toPlace < doorToPlace) then
+			self:Cancel()
+			doorTicker = nil
+			if type(ns.db) == "table" then
+				ns.db.fcqDoor = ("through the door (%.0f yd from it) -> %s"):format(toDoor or -1, PlaceName(p))
+			end
+			PointAt(p, PlaceName(p))
+		end
+	end)
+end
+
 --- Route to a place of a chain and say `line` in chat. Shared by "Do this now" and the overview page (17 Nov 2026).
 local function GoPlace(p, line)
 	if not p then
@@ -3482,14 +3575,29 @@ local function GoPlace(p, line)
 		print(PREFIX .. line)
 		return false
 	end
-	if not (ns.SetBlizzardUserWaypoint and ns.SetBlizzardUserWaypoint(p.m, p.x, p.y)) then
-		if not ns._mhWaypointYielded then -- the Forever Leveling Guide steers: Core already said why
-			print(PREFIX .. ns:L("FVEND_NO_WAYPOINT"))
+	-- 30 Nov 2026 (klus 10): through the door first, unless you are already nearer the place than the door is (inside)
+	if p.door then
+		local px, py, pc = PlayerXY()
+		local tx, ty, tc = WorldXY(p.m, p.x, p.y)
+		local dx, dy, dc = WorldXY(p.door.m, p.door.x, p.door.y)
+		local toPlace, doorToPlace = Yards(px, py, pc, tx, ty, tc), Yards(dx, dy, dc, tx, ty, tc)
+		local inside = toPlace and doorToPlace and toPlace < doorToPlace
+		if type(ns.db) == "table" then
+			ns.db.fcqDoor = inside and "already inside: straight to the place" or "door first"
 		end
+		if not inside then
+			if not PointAt(p.door, ns:L("FCQ_ARROW_DOOR_FMT"):format(PlaceName(p)), 5) then
+				return false
+			end
+			WatchDoor(p, ns.lastTarget)
+			print(PREFIX .. line)
+			print(PREFIX .. ns:L("FCQ_DOOR_SAY_FMT"):format(PlaceName(p)))
+			return true
+		end
+	end
+	if not PointAt(p, PlaceName(p)) then
 		return false
 	end
-	ns.lastTarget = { mapID = p.m, x = p.x, y = p.y, name = p.npc and NpcName(p) or ZoneName(p.m), via = "/mh classquest", arriveYards = 15 }
-	ns._mhRouteOwner = "waypoint"
 	print(PREFIX .. line)
 	-- 26 Nov 2026: and how you get there (the arrow follows the same plan step by step).
 	local way = ns.ForeverWayLine and ns.ForeverWayLine(p.m, p.x, p.y)
@@ -3498,6 +3606,8 @@ local function GoPlace(p, line)
 	end
 	return true
 end
+
+ns.ForeverCQGoPlace = GoPlace -- for the scratch test (door first, 30 Nov 2026)
 
 --- The arrow to the current step.
 function ns.ForeverClassQuestGo()
@@ -3541,6 +3651,8 @@ function ns.ForeverClassQuestSlash(arg)
 	end
 	local line = ns.ForeverClassQuestNow()
 	print("  line in Do this now: " .. (line or "none"))
+	-- 30 Nov 2026 (klus 10): the last door decision (a place inside a cave: door first, then the place)
+	print("  door: " .. tostring(type(ns.db) == "table" and ns.db.fcqDoor or "no door step yet"))
 	if ns.ForeverCQWindowLine then
 		print("  " .. ns.ForeverCQWindowLine())
 	end

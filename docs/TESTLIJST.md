@@ -25,6 +25,15 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 30 nov — FOREVER Cat-quest: pijl eerst naar de ingang (`/reload`)
+
+- [ ] Relikwie-stap, buiten de Barrow Dens: **Show the way** → de pijl heet "Stormrage Barrow Dens (way in)" en wijst naar
+      de deur (71.4, 61.6). In chat: "The arrow first points at the way into …".
+- [ ] Loop tot de deur: de pijl wijst nu naar binnen, naar het relikwie, en heet "Stormrage Barrow Dens".
+- [ ] Al binnen en opnieuw **Show the way**: meteen naar het relikwie (geen deur).
+- [ ] Bleef de pijl binnen op de deur staan? Typ `/mh classquest` en stuur de regel "door:".
+- [ ] De stap voor het laatste relikwie noemt Teleport: Moonglade (of je Hearthstone) om eruit te komen.
+
 ## 30 nov — FOREVER Druid 20 zonder Cat-quest (`/reload`)
 
 - [ ] Druid 20, Cat-quest nog niet gedaan, als caster: What to press toont de **Bear**-volgorde (Enrage …), Keep on met

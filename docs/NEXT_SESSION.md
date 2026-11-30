@@ -1,5 +1,22 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): klus 10 — Cat-quest: pijl eerst naar de deur van de Barrow Dens, label, weg-tip (`/reload`; geen tag)
+
+Rob (Tauren Druid 20, bij de ingang): *"ons pijltje reist naar 116 meter verder. Dat zou best wel eens verwarrend kunnen
+zijn"* → *"Ja, dat is een goed idee."* + zijn tip: onderin weg met de Moonglade-teleport, *"je wordt vrij snel toch al in
+de gaten gehouden"*. Gebouwd (`ForeverClassQuests.lua`): een plek kan `door` hebben; `GoPlace` zet de pijl eerst op de
+deur ("Stormrage Barrow Dens (way in)") en schakelt binnen 10 yd van de deur, of als je al dichter bij het doel bent dan
+de deur, door naar het doel (ticker 1 s; stopt als een andere route de pijl neemt). `label` = naam op de pijl i.p.v.
+alleen "Moonglade". Diagnose: `/mh classquest` → regel "door:" (`ns.db.fcqDoor`). Deur 71.40, 61.59 = GEMETEN door Rob
+(was 71.2, 61.5 uit de tekst; coördinaat-regel: Rob wint), ook in de 7 FCQ_OBJ_RELIC_CLAW-teksten. Gebiedsnaam GEMETEN
+AreaTable 2363 per taal (de Sturmgrimms Grabhügel, fr Refuge des saisons de Malfurion, es/esMX Túmulo de Tempestira, pt
+Templos de Tempesfúria, ru Кельи Малфуриона). Weg-tip achter het laatste relikwie (FCQ_OBJ_RELIC_SHADOW): Teleport:
+Moonglade of Hearthstone, namen GEMETEN SpellName 18960 / item 6948 (esES spell 8690 heet raar "Descorazonado", dus het
+item genomen). Offline door_test ALL OK (buiten/halverwege/bij de deur/al binnen/andere route/zonder deur). NIET gemeten:
+of GetBestMapForUnit binnen de Barrow Dens een kaart geeft (anders blijft de pijl op de deur staan tot je hem opnieuw zet).
+Open voor Sparring: andere class-quests met een doel binnen (Agamand-crypte Warrior: Zygor-deur 52.25, 26.86; Ur'endra's
+grot Skyborne "van boven"); "Great Cat Spirit Statue" staat in alle talen nog Engels (clientnaam niet gemeten).
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): FOUT Druid 20 zonder Cat-quest → lege Cat-volgorde, GEREPAREERD + class_check C7 (`/reload`; geen tag)
 
 Rob via Sparring: *"ik ding net 20 en krijg gelijk dit, ik heb nog geen cat class quest gedaan"* (paneel: alleen Faerie
