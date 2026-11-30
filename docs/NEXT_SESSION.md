@@ -1,6 +1,6 @@
 # Midnight Helper — waar we staan
 
-🔴 **Rob: CF-description plakken (Markdown, hele tekst vervangen)** — `CURSEFORGE_DESCRIPTION.md` is bijgewerkt voor
+✅ **Rob: CF-description plakken — GEDAAN 30 nov (via Sparring)** — `CURSEFORGE_DESCRIPTION.md` is bijgewerkt voor
 5.14.0 (30 nov, op Robs vraag "is er een nieuwe description ??" via Sparring): What to press per klasse (Keep on, rij voor
 meer vijanden, When needed, class-quest-regel), pijl volgt de keten, trainer-melding (Cat Form → Shred), Train all tweede
 klik, beroepen-tools één keer. CurseForge → project → Description → Markdown → alles vervangen → opslaan.
@@ -9,8 +9,13 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
 
 Beide .toc 5.14.0, Changelog.lua + CHANGELOG_5140_1.._6 (enUS), `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.14.0.md`
 (byte-gelijk, uit het concept in `C:\Users\RobHu\Tools\verhuizing\release-concept-30-11.md` zonder HTML-kop), CHANGELOG.md,
-SITE_SEIN (release-regel "getagd"). Geen nieuwe bestanden → `/reload`. Na de tag: Actions-run en CF-bestanden nameten
-(Midnight + Forever) en SITE_SEIN op "staat op CurseForge" zetten.
+SITE_SEIN. Geen nieuwe bestanden → `/reload`. ✅ Getagd bfc36c0, run 46519829073 groen; ✅ STAAT OP CURSEFORGE (GEMETEN
+CF-API 30 nov): 9938917 (12.x) en 9938943 (-forever, 1.60.1), Release; ook Wago + GitHub ("Success!" in de log).
+SITE_SEIN op "staat op CurseForge". CF-description: Rob heeft hem geplakt (via Sparring 30-11).
+**Volgende sessie, open (na de release):** N6 (12x4 + Frenzied Regeneration + mouseover), T3 (Paladin Voice of Truth
+13/12), lint-check per taal op macrolengte, Engelse twijfels (Ice Lance-rang in Frost "50", Frost-richting-zin zonder
+Swap keys, Improved Channeling 5 punten), pt "jardas", Rob: Oath of Light 1 uur/5 min, wand Ctrl-3 vanaf 40 (keuze),
+Demo-40 IsPlayerSpell (LATER), en de TESTLIJST-punten van 30 nov.
 
 ## ▶▶▶ 30 nov (Bouwchat 30-11): Moonglade-fout (Rob) — geen teleport naar de kaart waar je al staat (`/reload`; geen tag)
 

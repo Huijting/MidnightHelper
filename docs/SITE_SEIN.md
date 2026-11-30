@@ -28,9 +28,9 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
-## 30 nov 2026 — RELEASE 5.14.0 (What to press per klasse nagelopen, Moonglade, Train all, Cat → Shred) — GETAGD
-- Tag + commit:   v5.14.0 / (de release-commit van 30 nov, zie git log "Release 5.14.0")
-- Status:         getagd (upload bezig; de bouwchat zet dit op "staat op CurseForge" zodra de CF-API het toont)
+## 30 nov 2026 — RELEASE 5.14.0 (What to press per klasse nagelopen, Moonglade, Train all, Cat → Shred) — STAAT OP CURSEFORGE
+- Tag + commit:   v5.14.0 / bfc36c0 (run 46519829073 groen)
+- Status:         staat op CurseForge (bestanden 9938917 Midnight, 9938943 Forever; Release; GEMETEN via de CF-API)
 - Mag op de site: ja zodra het op CurseForge staat (Rob via Sparring 30-11: *"Go"*). Nieuws voor de homepage:
                   `docs/CURSEFORGE_5.14.0.md` (= `RELEASE_NOTES.md`). Cijferstrook: versie 5.14.0, datum 30 nov 2026.
 - Speler ziet:    What to press voor alle 9 klassen nagelopen (situatie-regels i.p.v. stappen, AoE-rij, Keep on,
