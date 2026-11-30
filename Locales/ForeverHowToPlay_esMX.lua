@@ -68,7 +68,7 @@ ns.FOREVER_HOWTOPLAY_L.esMX = {
 	-- 1.60.1.71037 (SpellName, TalentTab, Map, GlobalStrings); Aterralobos (item 267369) and Archibald from Wowhead Forever esMX.
 	PLANS = {
 		PALADIN = { title = "Sube de nivel como Reprensión, tanquea como Protección", body = [[
-- **Subir de nivel:** las guías dicen que Reprensión es la forma más rápida de subir de nivel en solitario: un **arma de dos manos** lenta y Sello de rectitud, más tarde Sello de orden (20, un talento). Gasta tus puntos de talento en Reprensión.
+- **Subir de nivel:** las guías dicen que Reprensión es la forma más rápida de subir de nivel en solitario: un **arma de dos manos** lenta y Sello de Rectitud, más tarde Sello de orden (20, un talento). Gasta tus puntos de talento en Reprensión.
 - **Tanquear un calabozo** funciona desde el primero, sin cambiar de talentos: Sima Ígnea para la Horda (desde el nivel 13), el Salón de Señores Feudales para la Alianza (hacia el 13). Furia recta y Sello de furia llegan los dos en el 10. Lleva un **arma de una mano y un escudo en tus bolsas**. Antes del calabozo: equípatelos, activa Furia recta (bloque D) y Sello de furia (**F**). Después: vuelve al arma de dos manos y quita Furia recta (clic derecho sobre ella, arriba a la derecha). Con Furia recta activa, apartas a los enemigos de tu grupo.
 - **Cuándo se vuelve fácil:** en el 30 con Escudo Sagrado (un talento de Protección), y de verdad en el 40 con Escudo juramentado. Para eso necesitas talentos de Protección: la **segunda especialización de talentos** (desde el 40) te da un segundo juego, así subes de nivel como Reprensión y tanqueas como Protección. Mira "Talentos: reiniciar y segunda especialización" más abajo.
 - **Estadísticas para tanquear:** primero Aguante. Las guías no se ponen de acuerdo en lo que sigue: wowforeverbuilder dice Defensa, Aguante, Poder con hechizos, Intelecto (nada de Fuerza), otra guía pone Poder con hechizos e Intelecto por encima de Fuerza. Con Poder con hechizos, Consagración y Escudo Sagrado retienen mejor a los enemigos.
@@ -123,7 +123,7 @@ Un **sello** es un poder sagrado que te pones a ti mismo. Dura 30 segundos, y so
 - **Sello de Rectitud** (1): cada golpe hace daño sagrado extra. Un arma lenta hace más por golpe.
 - **Sello del cruzado** (6, en su propia tecla Alt): golpeas más rápido, pero cada golpe hace menos.
 - **Sello de furia** (10): el sello para tanquear. Con un escudo, cada golpe también te da un pequeño escudo.
-- **Sello de orden** (talento, como pronto en el nivel 20): a veces los golpes hacen un gran golpe sagrado extra. En cuanto lo tienes, la tecla 3 lanza este en lugar de Sello de rectitud.
+- **Sello de orden** (talento, como pronto en el nivel 20): a veces los golpes hacen un gran golpe sagrado extra. En cuanto lo tienes, la tecla 3 lanza este en lugar de Sello de Rectitud.
 - **Sello de Justicia** (22), **Sello de Luz** (30), **Sello de sabiduría** (38), todos en sus propias teclas Alt: a veces los golpes aturden, te curan o te dan maná.
 - **Aura de devoción** (1): más armadura para tu grupo. **Aura de reprensión** (16): daño sagrado a todo lo que golpea a tu grupo. **Aura de concentración** (22): a los lanzadores de tu grupo se les interrumpe menos cuando reciben golpes.]] },
 		{ "Niveles 1-10: tus botones", [[
@@ -1039,11 +1039,11 @@ Poco maná: deja primero Consagración. Desde el 40 (Escudo juramentado): primer
 - Sello de furia puesto cuando no eres el tanque. Entonces cada Sentencia provoca.
 - Sin escudo. Escudo Sagrado no funciona sin uno, y Sello de furia no da absorción.]] },
 			{ band = 3, title = "Reprensión: daño cuerpo a cuerpo", body = [[
-Desde el nivel 1 (Sello de rectitud); Sentencia llega en el 4, Golpe Sagrado en el 6. Las guías dicen que Reprensión es el árbol más rápido para subir de nivel en solitario, con un arma lenta de dos manos. La misión de clase del 20 te da una. Los botones del árbol: Sello de orden en el 20, Arrepentimiento en el 30.
+Desde el nivel 1 (Sello de Rectitud); Sentencia llega en el 4, Golpe Sagrado en el 6. Las guías dicen que Reprensión es el árbol más rápido para subir de nivel en solitario, con un arma lenta de dos manos. La misión de clase del 20 te da una. Los botones del árbol: Sello de orden en el 20, Arrepentimiento en el 30.
 **Orden sencillo:**
 1. Antes del combate: Bendición de poderío (**Shift-Z**, desde el 4) hasta el 20, luego Bendición de reyes (**Shift-X**, desde el 20).
 2. Aura: Aura de reprensión (**Ctrl-2**, desde el 16); antes del 16, Aura de devoción (**Ctrl-1**). ¿Recibes mucho daño? Entonces Aura de devoción.
-3. Sello puesto (**3**): Sello de rectitud, hasta que conozcas Sello de orden (desde el 20). Entonces la tecla 3 lanza Sello de orden, y Sello de rectitud pasa al bloque D.
+3. Sello puesto (**3**): Sello de Rectitud, hasta que conozcas Sello de orden (desde el 20). Entonces la tecla 3 lanza Sello de orden, y Sello de Rectitud pasa al bloque D.
 4. Sentencia (**2**, desde el 4) cada vez que esté lista. No gasta el sello.
 5. Golpe Sagrado (**1**, desde el 6) cada vez que esté listo.
 6. No-muerto o Demonio: Exorcismo (**5**, desde el 20).
@@ -1053,10 +1053,10 @@ Desde el nivel 1 (Sello de rectitud); Sentencia llega en el 4, Golpe Sagrado en 
 10. Un segundo Humanoide, desde el 30: Arrepentimiento (**V**), y no lo golpees.
 11. Vuelve a ponerte el sello cuando se acabe (30 segundos). Poca salud: Luz Sagrada (**C**) entre combates.
 **Cada 10 niveles:**
-- 10: ya tienes Sello de rectitud (**3**), Sentencia (**2**), Golpe Sagrado (**1**), Bendición de poderío (**Shift-Z**) y Martillo de Justicia (**E**). Nuevo en el 10: Imposición de manos (**Q**). Primer talento: Oración (la mayoría de las guías) o Desvío (una guía), los dos pasivos. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles. Luego Sentencia mejorada, Convicción o Sentencia santificada (talentos, pasivos) desde el 15, Aura de reprensión (**Ctrl-2**) en el 16.
-- 20: Sello de orden (**3**, un talento): a veces tus golpes hacen un golpe Sagrado extra. Desde entonces la tecla 3 lo lanza en lugar de Sello de rectitud. Consagración (**Shift-1**), Exorcismo (**5**), Bendición de reyes (**Shift-X**), Destello de Luz (**F2**). Búsqueda de justicia (un talento, pasivo: te mueves un 15% más rápido con 2/2). La misión de clase para un arma de dos manos. Luego Árbitro sagrado y Especialización en armas de dos manos (talentos, pasivos) en el 25.
+- 10: ya tienes Sello de Rectitud (**3**), Sentencia (**2**), Golpe Sagrado (**1**), Bendición de poderío (**Shift-Z**) y Martillo de Justicia (**E**). Nuevo en el 10: Imposición de manos (**Q**). Primer talento: Oración (la mayoría de las guías) o Desvío (una guía), los dos pasivos. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles. Luego Sentencia mejorada, Convicción o Sentencia santificada (talentos, pasivos) desde el 15, Aura de reprensión (**Ctrl-2**) en el 16.
+- 20: Sello de orden (**3**, un talento): a veces tus golpes hacen un golpe Sagrado extra. Desde entonces la tecla 3 lo lanza en lugar de Sello de Rectitud. Consagración (**Shift-1**), Exorcismo (**5**), Bendición de reyes (**Shift-X**), Destello de Luz (**F2**). Búsqueda de justicia (un talento, pasivo: te mueves un 15% más rápido con 2/2). La misión de clase para un arma de dos manos. Luego Árbitro sagrado y Especialización en armas de dos manos (talentos, pasivos) en el 25.
 - 30: Arrepentimiento (**V**, un talento): saca del combate a un Humanoide hasta 6 segundos; cualquier daño lo despierta; reutilización de 1 minuto. Venganza (un talento, pasivo; necesitas Sello de orden antes): después de un crítico haces más daño durante 30 segundos; se acumula 5 veces. Sello de orden rango 2. Luego Escudo divino (**Z**) en el 34, Campeón de la Luz (un talento, pasivo) en el 35.
-- 40: Furia desatada (un talento, pasivo; necesitas Arrepentimiento antes): tus golpes guardan copias de tu sello, y un golpe con un sello distinto las usa. Tu segundo sello para eso, Sello de rectitud, está en el bloque D. Malla de placas: puedes llevar placas. La misión del caballo de guerra. Luego Martillo de cólera (**4**) en el 44.
+- 40: Furia desatada (un talento, pasivo; necesitas Arrepentimiento antes): tus golpes guardan copias de tu sello, y un golpe con un sello distinto las usa. Tu segundo sello para eso, Sello de Rectitud, está en el bloque D. Malla de placas: puedes llevar placas. La misión del caballo de guerra. Luego Martillo de cólera (**4**) en el 44.
 - 50: Sello de orden rango 4, Cólera Sagrada (bloque D), Martillo de cólera rango 2 en el 52; nada nuevo para este rol.
 - 60: Sello de orden rango 5 y rangos más fuertes; la misión del destrero (Alianza); nada nuevo para este rol.
 **Errores de principiante:**

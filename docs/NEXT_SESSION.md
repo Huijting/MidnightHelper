@@ -17,8 +17,12 @@ bron (spellbook GEMETEN). Clientnamen Humanoid/Symbol of Kings/Symbol of Divinit
 GEMETEN na de bouw: Paladin 0 FOUT (was 1), totaal 2 FOUT (Lacerate, Mana Tide: bekend); `paladinB_out.txt` 0 fouten.
 Open: N7 rest (controleur simuleert geen talenten); blok D kan op 60 te vol zijn (Greater + SoR staan achteraan).
 Vertaling (mh-writer): 7 packs + 5 ClassQuests-packs. Nagemeten: RAID = Schlachtzug/Raid/Banda/Raide/Рейд (ok);
-ruRU "Улучшенное провосудие" is Blizzards eigen spelling (SpellName, laten staan). Open klein: esMX-pack schrijft
-"Sello de rectitud" (esES), de esMX-client zegt "Sello de Rectitud". "Greater Blessings" meervoud AFGELEID.
+ruRU "Улучшенное провосудие" is Blizzards eigen spelling (SpellName, laten staan). esMX-pack: "Sello de rectitud" →
+"Sello de Rectitud" (esMX-client, GEMETEN SpellName 20154; Sparring: "gewoon meenemen"). "Greater Blessings" meervoud
+AFGELEID.
+🔴 OPEN GAT controleur (Sparring 30 nov: "noteer het als open gat"): `class_check_dump.lua` simuleert GEEN talenten.
+Gevolg: een schone class_check bewijst niets over talent-knoppen (Paladin Holy Shock/Light's Vigil/Templar's Bulwark,
+Warrior Mortal Strike enz.). De controlerondes per class gebruiken daarom een eigen dump mét talenten (`*B_dump.lua`).
 Spellbook-vergelijking (18 chars): alleen Holy Light echt gemist; Shaman Dual Wield/Parry "quest op 1" = AFGELEID fout,
 raakt geen volgorde.
 
