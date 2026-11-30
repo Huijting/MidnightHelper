@@ -1,5 +1,13 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): Forever "Next: at level N" noemt nu ook class-quest-spells (Cat Form) (`/reload`; geen tag)
+
+Bijvangst bij klus 7 (Sparring 30-11). GEMETEN: "Next" kwam alleen uit de trainerlijst, dus een Druid op 19 las "at level
+20 you get Omen of Clarity, Rebirth" zonder Cat Form (768, questbeloning, "Requires level 20" GEMETEN). `LiveNext` in
+`ForeverHowToPlay.lua` voegt nu de spells uit `ns.ForeverClassQuestList()` toe (niet `done`, level > jouw level); het
+eerstvolgende level = het laagste van trainer en quest. Offline-test (healback_test): op 19 staat Cat Form erin, met de
+quest `done` niet. In het spel nog niet gezien.
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): Krol'dok Stronghold Horde-quests (Zygor) + dungeon-quests opnieuw gegenereerd
 
 Rob via Sparring: *"Ja, jouw advies."* (punt 5). Zygor (toegestane bron, Rob 22 nov) hernoemde de Krol'dok-gids naar

@@ -25,6 +25,11 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 30 nov — FOREVER Druid: "Next" noemt Cat Form (`/reload`)
+
+- [ ] Druid level 18-19, Cat Form-quest nog niet gedaan: What to press → "Next: at level 20 you get **Cat Form** …".
+      Heb je de Cat Form-quest al gedaan, dan staat Cat Form er niet meer in.
+
 ## 30 nov — FOREVER Krol'dok Stronghold: quests voor de Horde (`/reload`)
 
 - [ ] Op een Horde-character (level 39+): de dungeon-lijst → Krol'dok Stronghold → "quests to pick up first" noemt nu

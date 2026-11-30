@@ -2340,25 +2340,59 @@ local function LiveNext(token, lvl, now)
 		return nil
 	end
 	local keyOf = KeyOfMap()
+	-- 30 Nov 2026 (Rob's screenshot, Druid 19: "Next: at level 20 … Omen of Clarity, Rebirth, Starfire", no Cat Form):
+	-- a spell from a class quest (Cat Form 768 at 20, GEMETEN "Requires level 20", ForeverClassQuests.lua) is no trainer
+	-- spell, so it never showed here. Now the next level is the lower of the trainer's and the class quests'.
+	local quest = {}
+	if ns.ForeverClassQuestList then
+		local okQ, list = pcall(ns.ForeverClassQuestList)
+		for _, e in ipairs(okQ and type(list) == "table" and list or {}) do
+			if e.spell and e.level and e.level > lvl and e.state ~= "done" then
+				quest[#quest + 1] = e
+			end
+		end
+	end
 	local at = lvl
 	for _ = 1, 6 do
 		local ok, out = pcall(ns.ForeverTrainerCompute, at)
-		if not ok or type(out) ~= "table" or not out.nextLevel then
+		if not ok or type(out) ~= "table" then
+			return nil
+		end
+		local qNext
+		for _, e in ipairs(quest) do
+			if e.level > at and (not qNext or e.level < qNext) then
+				qNext = e.level
+			end
+		end
+		local target = out.nextLevel
+		if qNext and (not target or qNext < target) then
+			target = qNext
+		end
+		if not target then
 			return nil
 		end
 		local items = {}
-		for _, e in ipairs(out.next or {}) do
-			if NewSpell(e, now) and #items < 3 then
-				local name = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(e.id)) or e.n
-				local k = keyOf[e.n]
+		for _, e in ipairs(quest) do
+			if e.level == target and #items < 3 then
+				local name = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(e.spell)) or e.chain
+				local k = keyOf[EnglishOf(e.spell) or ""]
 				items[#items + 1] = k and ns:L("FHOWTO_EARLY_NEXT_KEY_FMT"):format(name, KeyText(k.code)) or name
+			end
+		end
+		if target == out.nextLevel then
+			for _, e in ipairs(out.next or {}) do
+				if NewSpell(e, now) and #items < 3 then
+					local name = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(e.id)) or e.n
+					local k = keyOf[e.n]
+					items[#items + 1] = k and ns:L("FHOWTO_EARLY_NEXT_KEY_FMT"):format(name, KeyText(k.code)) or name
+				end
 			end
 		end
 		if #items > 0 then
 			return "**" .. ns:L("FHOWTO_EARLY_NEXT_HEAD") .. "** "
-				.. ns:L("FHOWTO_EARLY_NEXT_FMT"):format(out.nextLevel, table.concat(items, ", "))
+				.. ns:L("FHOWTO_EARLY_NEXT_FMT"):format(target, table.concat(items, ", "))
 		end
-		at = out.nextLevel
+		at = target
 	end
 	return nil
 end
