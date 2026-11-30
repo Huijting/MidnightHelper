@@ -3619,15 +3619,81 @@ ns.ForeverCQTestPlace = function(k) -- same: a place by its key (P, then the War
 	return P[k] or WQ_P[k]
 end
 
+-- 30 Nov 2026 (klus 11, Rob: "de pijl gaat automatisch verder, maar dat is niet zo. Ik moet elke keer weer opnieuw drukken
+-- op wijs de weg"): after "Show the way" the arrow FOLLOWS the chain: when the step changes (quest accepted, objective
+-- done, turned in) it points at the new step by itself. It stops when the chains are done, when another route took the
+-- arrow (ns.lastTarget from someone else), or when the new step has no place. The arrow rules (CLAUDE.md): we never
+-- decide on ns.lastTarget alone being nil (the arrow releases it on arrival, and that is normal here); only a target of
+-- ANOTHER route ends the follow. ns.db.fcqFollow = the last decision, for /mh classquest.
+local follow -- { id = step id } while following
+local function StepId(c, s)
+	local p = s and s.place
+	return ("%s:%s:%s:%s"):format(tostring(c and (c.key or c.nameKey)), tostring(s and s.q), tostring(s and s.kind),
+		p and (tostring(p.m) .. "," .. tostring(p.x) .. "," .. tostring(p.y)) or "-")
+end
+local function FollowWhy(t)
+	if type(ns.db) == "table" then
+		ns.db.fcqFollow = t
+	end
+end
+
 --- The arrow to the current step.
 function ns.ForeverClassQuestGo()
 	local line, s = ns.ForeverClassQuestNow()
 	if not s then
+		follow = nil
 		print(PREFIX .. ns:L("FCQ_NOTHING"))
 		return false
 	end
-	return GoPlace(s.place, line)
+	local ok = GoPlace(s.place, line)
+	local c = NowPick()
+	follow = ok and { id = StepId(c, s) } or nil
+	FollowWhy(ok and ("following from " .. follow.id) or "not following: the arrow could not be set")
+	return ok
 end
+
+--- Called after quest events: move the arrow on when the step changed (klus 11).
+local function FollowStep()
+	if not follow then
+		return
+	end
+	local lt = ns.lastTarget
+	if lt and lt.via ~= "/mh classquest" then
+		follow = nil
+		FollowWhy("stopped: another route took the arrow (" .. tostring(lt.via) .. ")")
+		return
+	end
+	local c, s = NowPick()
+	if not c then
+		follow = nil
+		FollowWhy("stopped: no class quest step left")
+		if lt and lt.via == "/mh classquest" then
+			ns.lastTarget = nil
+			if ns._mhRouteOwner == "waypoint" then
+				ns._mhRouteOwner = nil
+			end
+		end
+		return
+	end
+	local id = StepId(c, s)
+	if id == follow.id then
+		return
+	end
+	if InCombatLockdown and InCombatLockdown() then
+		FollowWhy("waiting: in combat (next step " .. id .. ")")
+		return -- the next event after the fight tries again
+	end
+	if not s.place then
+		follow = nil
+		FollowWhy("stopped: the next step has no place (" .. id .. ")")
+		print(PREFIX .. StepText(c, s))
+		return
+	end
+	follow.id = id
+	FollowWhy("moved on to " .. id)
+	GoPlace(s.place, StepText(c, s))
+end
+ns.ForeverCQFollowStep = FollowStep -- for the scratch test
 
 --- /mh classquest [go]: per chain and quest what the client says, and the step MH picks (silence rule).
 function ns.ForeverClassQuestSlash(arg)
@@ -3663,6 +3729,8 @@ function ns.ForeverClassQuestSlash(arg)
 	print("  line in Do this now: " .. (line or "none"))
 	-- 30 Nov 2026 (klus 10): the last door decision (a place inside a cave: door first, then the place)
 	print("  door: " .. tostring(type(ns.db) == "table" and ns.db.fcqDoor or "no door step yet"))
+	-- 30 Nov 2026 (klus 11): does the arrow follow the chain, and why not
+	print("  follow: " .. tostring(type(ns.db) == "table" and ns.db.fcqFollow or "never started (press Show the way)"))
 	if ns.ForeverCQWindowLine then
 		print("  " .. ns.ForeverCQWindowLine())
 	end
@@ -3972,13 +4040,16 @@ do
 		C_Timer.After(0.5, function()
 			pending = false
 			CQWUpdate()
+			pcall(FollowStep) -- 30 Nov 2026 (klus 11): the arrow follows the chain
 		end)
 	end
 	local ev = CreateFrame("Frame")
 	for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "QUEST_LOG_UPDATE", "QUEST_ACCEPTED", "QUEST_TURNED_IN",
 		"PLAYER_LEVEL_UP", "SPELLS_CHANGED", "BAG_UPDATE_DELAYED", "QUEST_DATA_LOAD_RESULT",
 		-- 26 Nov 2026: the way-there line depends on where you stand, a new zone can change it.
-		"ZONE_CHANGED_NEW_AREA", "ZONE_CHANGED", "TAXIMAP_CLOSED" }) do
+		"ZONE_CHANGED_NEW_AREA", "ZONE_CHANGED", "TAXIMAP_CLOSED",
+		-- 30 Nov 2026 (klus 11): a step that changed during a fight is followed after it
+		"PLAYER_REGEN_ENABLED" }) do
 		pcall(ev.RegisterEvent, ev, e)
 	end
 	ev:SetScript("OnEvent", Soon)

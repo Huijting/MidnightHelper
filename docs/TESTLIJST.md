@@ -25,6 +25,13 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 30 nov — FOREVER class-quest: de pijl gaat vanzelf mee (`/reload`)
+
+- [ ] Druk één keer **Show the way** voor je class quest. Neem de quest aan / lever hem in: de pijl wijst vanzelf naar de
+      volgende stap (zonder opnieuw te drukken).
+- [ ] Kies daarna iets anders met een pijl (bv. de trainer): de class-quest-pijl komt niet terug.
+- [ ] Werkt het niet? `/mh classquest` en stuur de regel "follow:".
+
 ## 30 nov — FOREVER Cat-quest: pijl eerst naar de ingang (`/reload`)
 
 - [ ] Relikwie-stap, buiten de Barrow Dens: **Show the way** → de pijl heet "Stormrage Barrow Dens (way in)" en wijst naar

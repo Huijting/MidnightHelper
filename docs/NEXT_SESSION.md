@@ -1,5 +1,20 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): klus 11 — de pijl volgt de class-questketen vanzelf (`/reload`; geen tag)
+
+Rob: *"de pijl gaat automatisch verder, maar dat is niet zo. Ik moet elke keer weer opnieuw drukken op wijs de weg."*
+GEMETEN in de code: "Show the way" (`ns.ForeverClassQuestGo`, ook Home-kaartje en Do this now) zette één pin; niets ging
+mee met de volgende stap. Nu (`ForeverClassQuests.lua`): na "Show the way" `follow = { id = stap }`; de bestaande
+event-lus (QUEST_LOG_UPDATE/ACCEPTED/TURNED_IN …, + PLAYER_REGEN_ENABLED) roept `FollowStep`: andere stap → pijl
+vanzelf naar de nieuwe stap (via GoPlace, dus ook de deur-stop). Stopt als: een ANDERE route `ns.lastTarget` zette (via ≠
+"/mh classquest"), de ketens klaar zijn (dan pijl losgelaten: lastTarget nil, owner nil), of de nieuwe stap geen plek
+heeft. `ns.lastTarget == nil` alleen stopt NIET (de pijl laat los bij aankomst; CLAUDE.md-pijlregel). In een gevecht:
+wachten tot erna. Diagnose: `/mh classquest` → regel "follow:" (`ns.db.fcqFollow`). Offline follow_test ALL OK (Tauren
+Druid 20, Cat-keten: aangenomen → vanzelf naar Dendrite; gevecht wacht; trainer-route stopt het volgen; keten klaar →
+pijl los). Andere routes (AFGELEID, alleen code gelezen, NIET gerepareerd): trainer/verkoper = één plek (geen keten);
+writs = één klant per writ; **dungeon-quests ("quests to pick up first") = lijst, één pin per klik → waarschijnlijk
+hetzelfde probleem**; voorgelegd aan Sparring.
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): klus 10 vervolg — beeldnaam per taal, opnieuw sluipen, deur-stop Agamand-crypte (`/reload`; geen tag)
 
 Sparring 30-11, onder Robs vaste clientnaam-regel (20 okt) en zijn *"Ja, dat is een goed idee"* / *"Misschien dat jij
