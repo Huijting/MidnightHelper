@@ -1,5 +1,16 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): Druid-controle ronde B + reparatie N1 ("Next" vormspells achteraan)
+
+Ronde B (`C:\Users\RobHu\Tools\verhuizing\controleronde-druid-30-11-B.md`, onafhankelijk, probeerde te weerleggen):
+19 BEVESTIGD (F3-F8, T1-T3, T5-T12, T16, T17), 0 weerlegd; oneens over aanpak: F3 (healer-rij) speelt ook bij Holy
+Paladin/Priest/Resto Shaman → healer-vlag per rol; F4 Balance-Starfire: rij kan Eclipse niet zien; F5 Innervate/Hurricane
+kun je in vormen niet casten (DB2) → "verlaat je vorm" of weg; T8 Gift of the Wild = boek (item 17682), Shift-X cast
+dan altijd GotW (reagens). Nieuw N1 (door mijn K2-fix): Balance/Resto zagen beer/kat-spells in "Next" (max 3) en verloren
+Innervate → GEREPAREERD (duidelijke fout, eigen regressie): spells met een vorm-req (5487/9634/768) die niet bij je rol
+horen gaan achteraan. Voor/na: alleen Druid, 68 schermen; Balance 39: "Hurricane, Innervate, Dire Bear Form".
+Overige Druid-vondsten wachten op Robs ja (advies naar Sparring).
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): Cat 20-23-volgorde + 3 reparaties; class_check-variant "vers" (`/reload`; geen tag)
 
 Rob via Sparring: *"Ja, voor die kat-volgorde met thread [= Shred], die nog open stond."* (a) `NotYetLine`/`SpellsIn`

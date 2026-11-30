@@ -2509,11 +2509,28 @@ local function LiveNext(token, lvl, now)
 			end
 		end
 		if target == out.nextLevel then
+			-- 30 Nov 2026 (Druid check, round B N1): since a spell that needs a FORM shows once you know that form, a
+			-- Balance/Resto Druid saw bear and cat spells here and lost Innervate from the 3 places. Spells of a form your
+			-- role does not play in go last (Bear Form 5487, Dire Bear Form 9634, Cat Form 768).
+			local FORM_OF = { [5487] = "bear", [9634] = "bear", [768] = "cat" }
+			local mine = ns.ForeverRoleForm and ns.ForeverRoleForm()
+			local main, other = {}, {}
 			for _, e in ipairs(out.next or {}) do
-				if NewSpell(e, now) and #items < 3 then
-					local name = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(e.id)) or e.n
-					local k = keyOf[e.n]
-					items[#items + 1] = k and ns:L("FHOWTO_EARLY_NEXT_KEY_FMT"):format(name, KeyText(k.code)) or name
+				if NewSpell(e, now) then
+					local f
+					for _, r in ipairs(e.req or {}) do
+						f = f or FORM_OF[r]
+					end
+					table.insert((f and f ~= mine) and other or main, e)
+				end
+			end
+			for _, list in ipairs({ main, other }) do
+				for _, e in ipairs(list) do
+					if #items < 3 then
+						local name = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(e.id)) or e.n
+						local k = keyOf[e.n]
+						items[#items + 1] = k and ns:L("FHOWTO_EARLY_NEXT_KEY_FMT"):format(name, KeyText(k.code)) or name
+					end
 				end
 			end
 		end
