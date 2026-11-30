@@ -6232,6 +6232,7 @@ ns._mhLocales.nlNL = {
 	FHOWTO_EARLY_MONEY_FMT = "Daarvoor heb je nog %s nodig: versla een paar vijanden en loot ze (en verkoop grijze spullen bij een verkoper).",
 	FHOWTO_EARLY_AUTO_FMT = "%s gaat vanzelf aan als je %s indrukt. Gestopt? %s.",
 	FHOWTO_EARLY_KEEP_FMT = "Laat aan staan (zet het opnieuw aan als het weg is): %s.",
+	FHOWTO_EARLY_KEEP_RAGE = "(kost Rage: gebruik het vroeg in het gevecht)",
 	FHOWTO_EARLY_PETHEAL_FMT = "Pet bijna dood? %s (%s).",
 	FHOWTO_EARLY_DEMONHEAL_FMT = "Demon bijna dood? %s (%s): het kost je eigen health.",
 	FHOWTO_EARLY_SLOW_FMT = "Komt een vijand op je af? %s (%s) maakt hem langzaam.",

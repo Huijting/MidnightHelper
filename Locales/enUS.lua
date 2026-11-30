@@ -8380,6 +8380,8 @@ ns._mhLocales.enUS = {
 	-- 29 Nov 2026 (Fable check): was "switch on once, not every fight"; Lightning Shield (3 charges) and Battle Shout (3 min)
 	-- run out in a fight.
 	FHOWTO_EARLY_KEEP_FMT = "Keep on (put it back on when it is gone): %s.",
+	-- 30 Nov 2026 (Rob: "a en be ja", class checker): after a Keep-on spell that costs Rage (Battle Shout).
+	FHOWTO_EARLY_KEEP_RAGE = "(costs Rage: use it early in the fight)",
 	-- 28 Nov 2026 (Rob: "ja"): situation buttons out of Order now, each its own line (ORDER_EXTRA situ).
 	FHOWTO_EARLY_PETHEAL_FMT = "Pet almost dead? %s (%s).",
 	FHOWTO_EARLY_DEMONHEAL_FMT = "Demon almost dead? %s (%s): it costs your own health.",

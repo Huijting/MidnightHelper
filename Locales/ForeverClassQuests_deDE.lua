@@ -329,6 +329,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_MONEY_FMT = "Dafür brauchst du noch %s: besiege ein paar Gegner und plündere sie (und verkaufe graue Gegenstände bei einem Händler).",
 	FHOWTO_EARLY_AUTO_FMT = "%s startet von selbst, wenn du %s drückst. Aufgehört? %s.",
 	FHOWTO_EARLY_KEEP_FMT = "Angeschaltet lassen (wieder anschalten, wenn es weg ist): %s.",
+	FHOWTO_EARLY_KEEP_RAGE = "(kostet Wut: früh im Kampf nutzen)",
 	FHOWTO_EARLY_PETHEAL_FMT = "Begleiter fast tot? %s (%s).",
 	FHOWTO_EARLY_DEMONHEAL_FMT = "Dämon fast tot? %s (%s): es kostet deine eigene Gesundheit.",
 	FHOWTO_EARLY_SLOW_FMT = "Ein Gegner kommt auf dich zu? %s (%s) verlangsamt ihn.",

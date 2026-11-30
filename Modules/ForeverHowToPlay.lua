@@ -2058,6 +2058,13 @@ local ROLE_FROM_OVERRIDE = { HUNTER = { [2] = 10, [3] = 10 } }
 -- Rogue Evasion, Shaman Mana Tide Totem, Warlock Health Funnel, Paladin Hammer of Justice + Exorcism. NOT moved: buttons
 -- that are a step when they light up (Mongoose Bite, Counterattack, Riposte, Revenge, Overpower) and Cleave / Swipe /
 -- Multi-Shot, which the texts mix into a normal step.
+-- 30 Nov 2026: attacks that replace your next swing (GEMETEN DB2 71139 SpellMisc Attributes_0 bit 0x4; the class checker
+-- found Heroic Strike and Cleave without a line, Rob: "a en be ja").
+local NEXT_SWING = { ["Maul"] = true, ["Heroic Strike"] = true, ["Cleave"] = true, ["Raptor Strike"] = true }
+-- Same day: a "Keep on" spell that costs Rage (out of a fight you have 0, so it cannot go on before the pull).
+-- GEMETEN: SpellPower PowerType 1 (tools/class_check.py C1). Rob: "a en be ja".
+local KEEP_NOTE = { ["Battle Shout"] = "FHOWTO_EARLY_KEEP_RAGE" }
+
 local ORDER_EXTRA = {
 	HUNTER = { auto = "Auto Shot", by = { "Serpent Sting", "Arcane Shot" }, close = "Raptor Strike", melee = true,
 		situ = { { "Mend Pet", "FHOWTO_EARLY_PETHEAL_FMT" }, { "Concussive Shot", "FHOWTO_EARLY_SLOW_FMT" } } },
@@ -2466,6 +2473,7 @@ local function EarlyBlock(token, opt)
 			skip[s[1]] = true
 		end
 		local seq, keep = {}, {}
+		local seqK = {} -- the key entries of the row, for the next-swing lines below (30 Nov 2026)
 		local named = {} -- spells your role's own order text names (29 Nov 2026: the alt lookup for situation lines)
 		for _, sec in ipairs((opt and opt.secs) or en) do
 			if OrderPart(sec[1], sec[2]) then
@@ -2502,11 +2510,13 @@ local function EarlyBlock(token, opt)
 						seen[k.code] = true
 						if KEEP_ON[s.en] then
 							keep[#keep + 1] = k.name .. " (**" .. k.label .. "**)"
+								.. (KEEP_NOTE[s.en] and (" " .. ns:L(KEEP_NOTE[s.en])) or "")
 							if data then
 								data.keep[#data.keep + 1] = k
 							end
 						else
 							seq[#seq + 1] = k.name .. " (**" .. k.label .. "**)"
+							seqK[#seqK + 1] = k
 							if data then
 								data.seq[#data.seq + 1] = k
 							end
@@ -2587,11 +2597,14 @@ local function EarlyBlock(token, opt)
 			if not (formBy["Enrage"] or now.byEn["Enrage"]) and formBy["Maul"] then
 				Situ(ns:L("FHOWTO_EARLY_BEAR_RAGE"), { formBy["Maul"] })
 			end
-			-- 30 Nov 2026 (Rob via Sparring: "Ja"; GEMETEN DB2 71139 + Wowhead 6807: Maul replaces your next swing, no GCD).
-			-- NOT "pressing it again cancels it": not tested in the game yet.
-			local maul = formBy["Maul"]
-			if maul then
-				Situ(ns:L("FHOWTO_EARLY_MAUL_FMT"):format(maul.name, "**" .. maul.label .. "**"), { maul })
+		end
+		-- 30 Nov 2026 (Rob via Sparring: "Ja" for Maul, then "a en be ja" from the class checker): every next-swing attack
+		-- in the row gets one line saying it lands on your next swing (GEMETEN DB2 71139 SpellMisc Attributes_0 bit 0x4: Maul,
+		-- Heroic Strike, Cleave, Raptor Strike; tools/class_check.py C2 looks for this line). NOT "pressing it again cancels
+		-- it": not tested in the game yet.
+		for _, k in ipairs(seqK) do
+			if NEXT_SWING[k.en] then
+				Situ(ns:L("FHOWTO_EARLY_MAUL_FMT"):format(k.name, "**" .. k.label .. "**"), { k })
 			end
 		end
 		local close = extra.close and now.byEn[extra.close]
@@ -3504,7 +3517,8 @@ local function LayoutIcons(f, data)
 			end
 			local b = icon()
 			b:SetPoint("TOPLEFT", x, y)
-			SetIcon(b, k, Clean(ns:L("FHOWTO_EARLY_KEEP_FMT"):format(keyFmt:format(k.name, k.label))), locked)
+			SetIcon(b, k, Clean(ns:L("FHOWTO_EARLY_KEEP_FMT"):format(keyFmt:format(k.name, k.label)
+			.. (KEEP_NOTE[k.en] and (" " .. ns:L(KEEP_NOTE[k.en])) or ""))), locked)
 			x = x + OP_ICON + 6
 		end
 		y = y - (OP_ICON + 7)

@@ -1,5 +1,16 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): class-controleur A+B gerepareerd, en in de lint als [31] (`/reload`; geen tag)
+
+Rob via Sparring: *"a en be ja"*. A: `ForeverHowToPlay.lua` NEXT_SWING (Maul, Heroic Strike, Cleave, Raptor Strike; DB2
+bit 0x4) → elke next-swing-aanval in de volgorde krijgt de regel FHOWTO_EARLY_MAUL_FMT (algemeen; de Bear-tekst gelijk).
+B: KEEP_NOTE Battle Shout → "(costs Rage: use it early in the fight)" achter de Keep-on-regel én in de tooltip van het
+icoon (FHOWTO_EARLY_KEEP_RAGE, 7 talen, zelf vertaald). Voor/na-dump: WARRIOR 320 schermen anders (zoals bedoeld); 16
+DRUID-schermen (oud, level 4-7) = test-artefact: de test kent Healing Touch rang 1 (startspell 5185) niet, dus C en F4
+delen dan het Rejuvenation-plaatje en pairs-volgorde beslist (AFGELEID; in het spel is C dan Healing Touch).
+`run class_check` daarna: 0 FOUT, 0 NAKIJKEN. `tools/lint_addon.py` [31]: draait class_check (SOFT) alleen als git status
+een Forever-bestand (of class_check) noemt.
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): Enchanting-kampspullen op de beroepskaart + Camping-uitleg (`/reload`; geen tag)
 
 Rob via Sparring: *"Ja, jouw advies."* (punten 4 en 6). `ForeverProfGuide.lua`: INFO.ENCHANTING.extra = twee regels

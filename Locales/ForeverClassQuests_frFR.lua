@@ -345,6 +345,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_MONEY_FMT = "Pour cela, il te manque encore %s : tue quelques ennemis et fouille-les (et vends les objets gris à un marchand).",
 	FHOWTO_EARLY_AUTO_FMT = "%s démarre tout seul quand tu appuies sur %s. Arrêté ? %s.",
 	FHOWTO_EARLY_KEEP_FMT = "À garder actif (remets-le quand il a disparu) : %s.",
+	FHOWTO_EARLY_KEEP_RAGE = "(coûte de la Rage : utilise-le tôt dans le combat)",
 	FHOWTO_EARLY_PETHEAL_FMT = "Familier presque mort ? %s (%s).",
 	FHOWTO_EARLY_DEMONHEAL_FMT = "Démon presque mort ? %s (%s) : cela coûte ta propre vie.",
 	FHOWTO_EARLY_SLOW_FMT = "Un ennemi fonce sur toi ? %s (%s) le ralentit.",

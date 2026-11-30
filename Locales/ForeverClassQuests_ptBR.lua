@@ -336,6 +336,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_MONEY_FMT = "Para isso você ainda precisa de %s: derrote alguns inimigos e saqueie-os (e venda os itens cinza a um vendedor).",
 	FHOWTO_EARLY_AUTO_FMT = "%s começa sozinho quando você aperta %s. Parou? %s.",
 	FHOWTO_EARLY_KEEP_FMT = "Mantenha ligado (ligue de novo quando sumir): %s.",
+	FHOWTO_EARLY_KEEP_RAGE = "(custa Raiva: use no começo da luta)",
 	FHOWTO_EARLY_PETHEAL_FMT = "Ajudante quase morto? %s (%s).",
 	FHOWTO_EARLY_DEMONHEAL_FMT = "Demônio quase morto? %s (%s): custa a sua própria vida.",
 	FHOWTO_EARLY_SLOW_FMT = "Um inimigo vem até você? %s (%s) deixa ele lento.",

@@ -1183,6 +1183,42 @@ def check_private_names(root: str):
     return hits, info
 
 
+def check_class(root) -> int:
+    """[31] Run tools/class_check.py when a Forever file changed (git status); return the number of SOFT notes."""
+    import subprocess
+    try:
+        st = subprocess.run(["git", "-C", root, "status", "--porcelain"], capture_output=True, timeout=60)
+        changed = [l[3:].strip() for l in st.stdout.decode("utf-8", "replace").splitlines() if len(l) > 3]
+    except Exception as e:  # noqa: BLE001
+        print(f"\n[31] Forever class checker: NOT CHECKED — git status failed ({e})")
+        return 1
+    forever = [p for p in changed if "Forever" in p or "class_check" in p]
+    if not forever:
+        print("\n[31] Forever class checker: not run (no Forever file changed; `run class_check` runs it by hand)")
+        return 0
+    try:
+        r = subprocess.run([sys.executable, os.path.join(root, "tools", "class_check.py")], capture_output=True,
+                           timeout=600)
+        out = r.stdout.decode("utf-8", "replace")
+    except Exception as e:  # noqa: BLE001
+        print(f"\n[31] Forever class checker: NOT CHECKED — {e}")
+        return 1
+    m = re.search(r"RESULT: (\d+) FOUT, (\d+) NAKIJKEN", out)
+    bad_ctl = [l.strip() for l in out.splitlines() if l.strip().startswith("control") and "FAIL" in l]
+    if not m:
+        print("\n[31] Forever class checker: NOT CHECKED — no result line (exit %s)" % r.returncode)
+        for l in (out + r.stderr.decode("utf-8", "replace")).splitlines()[-5:]:
+            print("     " + l[:140])
+        return 1
+    fout, nak = int(m.group(1)), int(m.group(2))
+    print(f"\n[31] Forever class checker: {fout} FOUT, {nak} NAKIJKEN  (SOFT; {len(forever)} Forever file(s) changed; "
+          f"controls {'OK' if not bad_ctl else 'FAILED: ' + '; '.join(bad_ctl)})")
+    for l in out.splitlines():
+        if l.startswith("  FOUT") or l.startswith("  NAKIJKEN"):
+            print("     SOFT " + l.strip()[:150])
+    return fout + nak + (1 if bad_ctl else 0)
+
+
 def main() -> int:
     root = repo_root()
     args = sys.argv[1:]
@@ -1899,6 +1935,10 @@ def main() -> int:
         for rel, n, name, text in pv[:40]:
             print(f"     HARD  {rel}:{n}  {text[:110]}")
         hard += len(pv) + (0 if pv_info["control_ok"] else 1)
+
+    # [31] The Forever class checker (tools/class_check.py; Rob via Sparring 30 Nov 2026: "a en be ja", then "class_check
+    # in de lint als SOFT [31], alleen bij Forever-bestanden in de commit"). SOFT: it reports kinds of mistakes, never blocks.
+    soft += check_class(root)
 
     print("=" * 70)
     print(f"HARD issues: {hard}   SOFT notes: {soft}")

@@ -212,7 +212,9 @@ def main():
             # NAKIJKEN, not FOUT: a "Keep on" spell that costs Rage — out of a fight you have 0 (ronde B, 30 Nov: Rage runs
             # away outside a fight), so "switch it on before" cannot work; in a fight it can.
             for k in s["keep"]:
-                if rage(k["en"]) and ("C1", cls, k["en"]) not in IGNORE:
+                # explained when the Keep-on line carries the note (FHOWTO_EARLY_KEEP_RAGE, 30 Nov 2026)
+                said = "costs Rage" in s["text"]
+                if rage(k["en"]) and not said and ("C1", cls, k["en"]) not in IGNORE:
                     rep.add("NAKIJKEN", "C1", s, "Keep on: %s costs Rage, and out of a fight you have 0 — "
                             "the line reads as 'before the fight'" % k["en"])
             if combo(first) and ("C1", cls, first) not in IGNORE:

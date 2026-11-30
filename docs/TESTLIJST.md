@@ -25,6 +25,13 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 30 nov — FOREVER Warrior: Heroic Strike/Cleave en Battle Shout (`/reload`)
+
+Rob: *"a en be ja"* (uit de class-controleur). Op een Warrior in Forever, What to press:
+- [ ] Vanaf 8: "Heroic Strike (1) not hitting at once? It lands on your next swing: press it once and wait." Vanaf 20 ook
+      voor Cleave.
+- [ ] Keep on: "Battle Shout (…) (costs Rage: use it early in the fight)" — ook in de tooltip van het icoontje.
+
 ## 30 nov — FOREVER Enchanting: kampspullen op de beroepskaart (`/reload`)
 
 - [ ] Overzicht → Professions → Enchanting: twee nieuwe regels: "Camp features …" (Enchanted Lute 20, Arcane Salvager 140,
