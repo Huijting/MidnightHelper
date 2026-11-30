@@ -1,5 +1,17 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): controleplan stap 2 — class_check C8, C9, C10 (alleen melden, niets gerepareerd)
+
+`tools/class_check.py` + dump: **C8** afstand-cast direct na Prowl/Stealth in de rij (DB2 SpellMisc RangeIndex ≠ 2 en geen
+Attributes_1 0x20; controle Faerie Fire ja / Claw nee). **C9** builders (SpellEffect 30, MiscValue 4) in de rij, geen
+finisher, terwijl je er een kent (SpellPower type 4). **C10** spell in een Simple order later dan de rol begint: FOUT als de
+tekst "from N" zegt met N < data (belooft te vroeg), NAKIJKEN zonder "from" of met N > data; talent-rank 1 via SpellLevels
+(> 1). Uitslag (alle controles OK): **11 FOUT, 113 NAKIJKEN**. FOUT: Warrior 1-3 Heroic Strike eerst zonder Rage (C1, 6×);
+Druid Cat 20-23 geen finisher terwijl Rip bekend (C9, 2× = Robs geval; oorzaak SpellsIn ≥ 4 letters); C10 Lacerate "from
+25" vs data 34 (waarschijnlijk talent: te checken), Paladin Hammer of Wrath "from 20" vs 44, Shaman Mana Tide "from 25" vs
+38. NAKIJKEN = vooral "geen (from N)" in de Simple orders (alle classes). C8 vond 0: de dump kent Shred op 20 (trainer),
+Rob had hem nog niet → Prowl → Faerie Fire alleen zonder Shred; de dump test "alles van de trainer gekocht".
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): controleplan stap 1 — welke spells heb je echt per level (`/reload`; geen tag)
 
 Rob via Sparring: *"We maken trouwens nu heel veel van dit soort kleine foutjes … Dit moeten we voor zijn"* → *"Doen we

@@ -15,6 +15,8 @@
 --                                                      another role of this direction that you reached,
 --                                                      1 = that form can be had at this level at all
 --   I<TAB>en<TAB>id,id                                 spell name -> ids (once, at the top)
+--   R<TAB>class<TAB>band<TAB>from<TAB>title<TAB>body   a role text (once per role; step 2 C10, 30 Nov 2026)
+--   N<TAB>name,name,…                                  the spells known on this screen (step 2 C9)
 -- arg[1] = repo path with a trailing slash, arg[2] = output file. Only reads; never part of the addon (not in a .toc).
 local R, OUT = arg[1], arg[2]
 local any
@@ -161,6 +163,13 @@ for en, ids in pairs(ns.FOREVER_SPELL_IDS) do
 	for _, id in ipairs(ids) do t[#t + 1] = tostring(id) end
 	f:write("I\t" .. en .. "\t" .. table.concat(t, ",") .. "\n")
 end
+-- 30 Nov 2026 (step 2, C10): every role's text once, with its band and start level.
+for _, c in ipairs(CLASSES) do
+	for i, r in ipairs((ns.FOREVER_HOWTO_ROLES or {})[c] or {}) do
+		local from = ns.ForeverHowToRoleFrom and ns.ForeverHowToRoleFrom(c, i) or 1
+		f:write(("R\t%s\t%d\t%d\t%s\t%s\n"):format(c, r.band or 0, from, esc(r.title), esc(r.body)))
+	end
+end
 local screens, errors = 0, 0
 for _, lay in ipairs({ "12x4", "old" }) do
 	for _, c in ipairs(CLASSES) do
@@ -200,6 +209,11 @@ for _, lay in ipairs({ "12x4", "old" }) do
 						f:write(("U\t%s\t%s\t%s\n"):format(esc(s.text), table.concat(ens, ","), table.concat(codes, ",")))
 					end
 					f:write("X\t" .. esc(text) .. "\n")
+					-- 30 Nov 2026 (step 2, C9): every spell this character knows on this screen
+					local kn = {}
+					for n in pairs(KNOWN) do kn[#kn + 1] = n end
+					table.sort(kn)
+					f:write("N\t" .. esc(table.concat(kn, ",")) .. "\n")
 					-- C7: the same screen once per class-quest FORM you could have by now, for a player who has not done
 					-- that one quest (Rob had Bear Form, not Cat Form). Which role does MH pick, do you know its form, does
 					-- the panel name the quest, and do you know the form of another role of this direction you reached?

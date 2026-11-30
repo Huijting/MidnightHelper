@@ -13,6 +13,12 @@ Each check is a kind of mistake found by playing (30 Nov 2026), now looked for i
   C4  a macro that changes form / stance / stealth and then reads a form condition in the same press (the /cancelform
       bug: Rob measured "T1 0 0"), or a castsequence into a form without "!"                text of the macros only
   C6  a "Spell (**Key**)" on the panel whose key's macro does not cast that spell                text of the macros only
+  C8  a spell cast from range right after Prowl/Stealth in the order (Prowl -> Faerie Fire, Rob GEMETEN 30 Nov: it breaks
+      Prowl before any opener)                       DB2 SpellMisc RangeIndex (2 = melee) and Attributes_1 0x20
+  C9  combo-point builders in the rows and no finisher, while you know one (Rob's Cat 20: Claw, Rip known, no Rip)
+                                                     DB2 SpellEffect 30/MiscValue 4, SpellPower type 4
+  C10 a spell in a role's Simple order that comes later than the role starts, without "from N" (or another N)
+                                                     trainer list + tools/forever_spellsource_data.lua
   C7  for a player who has not done the class quests yet, MH picks a role whose form/stance you do not know and does not
       name the class quest (30 Nov 2026: Rob's Druid at 20 without the Cat quest)   the same screen, only trainer spells
 Every DB2 check first proves itself on spells that are sure to be in and out (positive and negative control). A failed
@@ -68,12 +74,18 @@ def dump():
         gd.die("dump failed: " + out)
     print("dump: " + out)
     ids, screens, cur = {}, [], None
+    roles = []
     with io.open(DUMP, encoding="utf-8") as f:
         for line in f:
             p = line.rstrip("\n").split("\t")
             t = p[0]
             if t == "I":
                 ids[p[1]] = [int(x) for x in p[2].split(",") if x]
+            elif t == "R":  # 30 Nov 2026 (step 2, C10): a role text
+                roles.append({"cls": p[1], "band": int(p[2]), "from": int(p[3]), "title": p[4],
+                              "body": p[5].replace(" || ", "\n")})
+            elif t == "N":  # 30 Nov 2026 (step 2, C9): spells known on this screen
+                cur["known"] = set(x for x in p[1].split(",") if x)
             elif t == "S":
                 cur = {"lay": p[1], "cls": p[2], "band": int(p[3]), "lv": int(p[4]), "seq": [], "keep": [], "situ": [],
                        "seq2": [], "tips": {}, "macro": {}, "text": "", "err": None}
@@ -97,15 +109,24 @@ def dump():
                 cur["text"] = p[1]
             elif t == "E":
                 cur["err"] = p[1]
-    return ids, screens
+    return ids, screens, roles
 
 
 def db2(build):
     power = defaultdict(list)  # spell -> [(type, cost)]
     for r in fr.rows(build, "SpellPower"):
         power[fr.I(r["SpellID"])].append((fr.I(r["PowerType"]), fr.I(r["ManaCost"])))
-    attr0 = {fr.I(r["SpellID"]): fr.I(r["Attributes_0"]) for r in fr.rows(build, "SpellMisc")}
-    return power, attr0
+    attr0, attr1, rng = {}, {}, {}
+    for r in fr.rows(build, "SpellMisc"):
+        sid = fr.I(r["SpellID"])
+        attr0[sid], attr1[sid], rng[sid] = fr.I(r["Attributes_0"]), fr.I(r["Attributes_1"]), fr.I(r["RangeIndex"])
+    # 30 Nov 2026 (step 2, C9): a builder gives combo points (Effect 30 Energize, MiscValue 4 = combo points; GEMETEN
+    # Claw 1082: 30/4/1, Enrage 5229: 30/1 = Rage)
+    builder = set()
+    for r in fr.rows(build, "SpellEffect"):
+        if fr.I(r["Effect"]) == 30 and fr.I(r["EffectMiscValue_0"]) == 4:
+            builder.add(fr.I(r["SpellID"]))
+    return power, attr0, attr1, rng, builder
 
 
 def first_id(ids, en):
@@ -148,8 +169,8 @@ class Report:
 def main():
     b = gd.latest_build("wowf")
     print("forever build %s" % b)
-    ids, screens = dump()
-    power, attr0 = db2(b)
+    ids, screens, roles = dump()
+    power, attr0, attr1, rng, builder = db2(b)
     rep = Report()
     errs = [s for s in screens if s["err"]]
     print("screens %d, panel errors %d" % (len(screens), len(errs)))
@@ -216,6 +237,65 @@ def main():
             return "MH picks the %s role and does not name the class quest for its form" % v["form"]
         return None
 
+    # ---- step 2 (30 Nov 2026, Rob: "Doen we 1, 2 en 3 tot level 60"): C8, C9, C10
+    def anyid(en, test):
+        return any(test(i) for i in ids.get(en, []))
+
+    def is_builder(en):
+        return anyid(en, lambda i: i in builder)
+
+    def is_spender(en):
+        return anyid(en, lambda i: any(t == 4 for t, c in power.get(i, [])))
+
+    def ranged(en):  # cast from range (not RangeIndex 2 = melee) and not "does not break stealth" (Attributes_1 0x20)
+        i = first_id(ids, en)
+        return i is not None and rng.get(i, 2) != 2 and not (attr1.get(i, 0) & 0x20)
+
+    STEALTH = {"Prowl", "Stealth"}
+
+    def c8(seq_en):
+        for a, b2 in zip(seq_en, seq_en[1:]):
+            if a in STEALTH and ranged(b2):
+                return "%s right after %s: cast from range, it breaks %s before any opener (Rob GEMETEN for Faerie " \
+                       "Fire)" % (b2, a, a)
+        return None
+
+    # earliest level per spell name and class: trainer list, auto, quest (tools/forever_spellsource_data.lua)
+    import forever_spellsource as fss
+    tr = fss.trainer_ids()
+    src = defaultdict(dict)
+    try:
+        t = io.open(fss.OUT, encoding="utf-8").read()
+        for blk in re.finditer(r"\t([A-Z]+) = \{\n\t\tauto = \{([^}]*)\},\n\t\tquest = \{([^}]*)\}", t):
+            for part in (blk.group(2), blk.group(3)):
+                for sid, lv in re.findall(r"\[(\d+)\] = (\d+)", part):
+                    src[blk.group(1)][int(sid)] = int(lv)
+    except OSError:
+        print("  C10: no spell source file (run forever_spellsource --write)")
+
+    splv = {}
+    for r in fr.rows(b, "SpellLevels"):
+        splv.setdefault(fr.I(r["SpellID"]), fr.I(r["BaseLevel"]) or fr.I(r["SpellLevel"]))
+
+    def earliest(en, cls):
+        lv = [tr.get(cls, {}).get(i) for i in ids.get(en, [])] + [src[cls].get(i) for i in ids.get(en, [])]
+        lv = [x for x in lv if x]
+        if not lv:
+            return None  # not this class's spell
+        # rank 1 from a talent (Mortal Strike 12294): not in the trainer list or the source, only its higher ranks are;
+        # then rank 1's own DB2 level (SpellLevels), when it has one
+        r1 = (ids.get(en) or [None])[0]
+        if r1 and r1 not in tr.get(cls, {}) and r1 not in src[cls] and splv.get(r1, 0) > 1:
+            lv.append(splv[r1])
+        return min(lv)
+
+    ctl["C8"] = ranged("Faerie Fire") and not ranged("Claw") and c8(["Prowl", "Faerie Fire"]) is not None \
+        and c8(["Prowl", "Claw"]) is None
+    ctl["C9"] = is_builder("Claw") and is_builder("Sinister Strike") and not is_builder("Wrath") \
+        and is_spender("Rip") and is_spender("Eviscerate") and not is_spender("Claw")
+    ctl["C10"] = earliest("Rake", "DRUID") == 24 and earliest("Claw", "DRUID") == 20 and \
+        earliest("Wrath", "DRUID") == 1 and earliest("Wrath", "WARRIOR") is None
+    print("  C10 talent rank 1: Mortal Strike earliest %s (talent 40 expected)" % earliest("Mortal Strike", "WARRIOR"))
     variants = sum(len(s.get("nq", [])) for s in screens)
     ctl["C7"] = variants > 0 and bool(c7({"form": "cat", "known": False, "cq": True, "alt": True})) \
         and bool(c7({"form": "cat", "known": False, "cq": False, "alt": False})) \
@@ -263,6 +343,20 @@ def main():
                     if not said:
                         rep.add("FOUT", "C2", s, "%s (%s) is a next-swing attack (SpellMisc bit 0x4) and no line "
                                 "says it lands on your next swing" % (k["en"], k["label"]))
+        # C8: a ranged cast right after Prowl/Stealth in the order row
+        if ctl["C8"]:
+            for row in (seq, s.get("seq2", [])):
+                why = c8([k["en"] for k in row])
+                if why and ("C8", cls, "") not in IGNORE:
+                    rep.add("FOUT", "C8", s, why)
+        # C9: combo builders in the rows, a spender you know, and no spender in the rows
+        if ctl["C9"]:
+            rows_en = [k["en"] for k in seq + s.get("seq2", [])]
+            if any(is_builder(e) for e in rows_en) and not any(is_spender(e) for e in rows_en):
+                known_sp = sorted(e for e in s.get("known", ()) if is_spender(e))
+                if known_sp and ("C9", cls, "") not in IGNORE:
+                    rep.add("FOUT", "C9", s, "builds combo points (%s) but no finisher in the row, while you know %s"
+                            % (", ".join(e for e in rows_en if is_builder(e)), ", ".join(known_sp)))
         # C7: empty order without the class-quest spells
         for v in s.get("nq", []) if ctl["C7"] else []:
             why = c7(v)
@@ -286,6 +380,49 @@ def main():
             if name not in body and ("C6", cls, name) not in IGNORE:
                 rep.add("FOUT", "C6", s, "the panel says %s (%s), but key %s casts: %s" % (name, label, code, body[:120]))
     print("  C6 checked %d spell+key pairs" % c6_checked)
+    # C10 (step 2, 30 Nov 2026): a spell in a role's "Simple order" that comes later than the role starts, without (or
+    # with another) "from N". Names: every spell name, longest match wins ("Shield" inside "Shield Block" is not counted);
+    # names of 3 letters too (Rip). The level: the first "from N"/"at N" after the name, before the next spell name.
+    c10_checked = 0
+    if ctl["C10"]:
+        allnames = sorted(ids, key=len, reverse=True)
+        for r in roles:
+            m = re.search(r"\*\*Simple order[^\n]*\*\*\n(.*?)\n\*\*", r["body"], re.S)
+            if not m:
+                continue
+            text = m.group(1)
+            spots = []
+            taken = [False] * len(text)
+            for nm in allnames:
+                for mm in re.finditer(r"(?<![A-Za-z])%s(?![A-Za-z])" % re.escape(nm), text):
+                    a, z = mm.span()
+                    if not any(taken[a:z]):
+                        spots.append((a, z, nm))
+                        for i in range(a, z):
+                            taken[i] = True
+            spots.sort()
+            fake = {"lay": "text", "cls": r["cls"], "band": r["band"], "lv": r["from"]}
+            for j, (a, z, nm) in enumerate(spots):
+                lv = earliest(nm, r["cls"])
+                if lv is None:
+                    continue  # not this class's spell (a pet's, an item, another class's name in a sentence)
+                c10_checked += 1
+                end = spots[j + 1][0] if j + 1 < len(spots) else len(text)
+                line_end = text.find("\n", z)
+                end = min(end, line_end if line_end >= 0 else len(text))
+                said = re.search(r"\b(?:from|at)\s+(\d+)", text[z:end])
+                said = int(said.group(1)) if said else None
+                # FOUT = the text promises the spell EARLIER than anyone can have it; NAKIJKEN = no "from N" (the row
+                # shows only what you know, so this is text hygiene) or a later N than the data
+                if lv > r["from"] and said is None and ("C10", r["cls"], nm) not in IGNORE:
+                    rep.add("NAKIJKEN", "C10", fake, "%s: %s comes at %d (data), the role starts at %d, the text says no "
+                            "'from %d'" % (r["title"], nm, lv, r["from"], lv))
+                elif said is not None and said < lv and ("C10", r["cls"], nm) not in IGNORE:
+                    rep.add("FOUT", "C10", fake, "%s: %s says 'from %d', but nobody has it before %d (data)"
+                            % (r["title"], nm, said, lv))
+                elif said is not None and said > lv and ("C10", r["cls"], nm) not in IGNORE:
+                    rep.add("NAKIJKEN", "C10", fake, "%s: %s says 'from %d', the data says %d" % (r["title"], nm, said, lv))
+    print("  C10 checked %d spell names in the role orders" % c10_checked)
     for k, why in IGNORE.items():
         print("  on purpose %s: %s" % ("/".join(k), why))
     n = rep.show()
