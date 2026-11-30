@@ -13,6 +13,8 @@ Each check is a kind of mistake found by playing (30 Nov 2026), now looked for i
   C4  a macro that changes form / stance / stealth and then reads a form condition in the same press (the /cancelform
       bug: Rob measured "T1 0 0"), or a castsequence into a form without "!"                text of the macros only
   C6  a "Spell (**Key**)" on the panel whose key's macro does not cast that spell                text of the macros only
+  C7  for a player who has not done the class quests yet, MH picks a role whose form/stance you do not know and does not
+      name the class quest (30 Nov 2026: Rob's Druid at 20 without the Cat quest)   the same screen, only trainer spells
 Every DB2 check first proves itself on spells that are sure to be in and out (positive and negative control). A failed
 control = that check says nothing ("control broken"), never a silent pass.
 
@@ -82,6 +84,9 @@ def dump():
                 cur["seq2"].append({"en": p[2], "code": p[3], "label": p[4]})
             elif t == "T":  # 30 Nov 2026 (klus 9): an icon's tooltip note in the order rows
                 cur["tips"][p[1]] = p[2]
+            elif t == "W":  # 30 Nov 2026 (C7): the same screen without one class-quest form
+                cur.setdefault("nq", []).append({"removed": p[1], "form": p[2], "known": p[3] == "1",
+                                                 "cq": p[4] == "1", "alt": p[5] == "1", "avail": p[6] == "1"})
             elif t == "K":
                 cur["keep"].append({"en": p[1], "code": p[2]})
             elif t == "U":
@@ -194,6 +199,30 @@ def main():
     ctl["C4"] = c4(synth_bad) is not None and c4(synth_ok) is None
     # C6 is a plain "does the key's macro name the spell" test: proven on one pair that is in and one that is not.
     ctl["C6"] = ("Maul" in "#showtooltip | /cast [bonusbar:3] Maul; Wrath") and not ("Maul" in "#showtooltip | /cast Wrath")
+    # C7 (30 Nov 2026, Rob's Druid at 20 without the Cat class quest: the Cat order with only Faerie Fire left): for a
+    # player who has not done the class quests, MH picks a role whose form/stance you do not know yet, and the panel does
+    # not name the class quest that gives it. (A first version looked for an EMPTY row and missed Rob's case: Faerie Fire
+    # stayed. Proven by switching the fix off.) Control: the no-quest run must really differ somewhere, and the rule must
+    # fire on a made-up bad screen and not on good ones.
+    def c7(v):
+        """None, or why: the picked role's form is unknown and (another reached role's form IS known, or the panel
+        does not name the class quest)."""
+        if v["form"] == "-" or v["known"]:
+            return None
+        if v["alt"]:
+            return "MH picks the %s role while you have the form of another role of this direction" % v["form"]
+        # a form nobody can have yet at this level (Fury 20-29: Berserker Stance comes at 30) has no quest to name
+        if not v["cq"] and v.get("avail", True):
+            return "MH picks the %s role and does not name the class quest for its form" % v["form"]
+        return None
+
+    variants = sum(len(s.get("nq", [])) for s in screens)
+    ctl["C7"] = variants > 0 and bool(c7({"form": "cat", "known": False, "cq": True, "alt": True})) \
+        and bool(c7({"form": "cat", "known": False, "cq": False, "alt": False})) \
+        and not c7({"form": "bear", "known": False, "cq": True, "alt": False}) \
+        and not c7({"form": "bear", "known": True, "cq": False, "alt": True}) \
+        and not c7({"form": "berserker", "known": False, "cq": False, "alt": False, "avail": False})
+    print("  C7: %d screen variants without one class-quest form" % variants)
     for k, v in ctl.items():
         print("  control %-9s -> %s" % (k, "OK" if v else "FAIL (this check says nothing)"))
 
@@ -234,6 +263,11 @@ def main():
                     if not said:
                         rep.add("FOUT", "C2", s, "%s (%s) is a next-swing attack (SpellMisc bit 0x4) and no line "
                                 "says it lands on your next swing" % (k["en"], k["label"]))
+        # C7: empty order without the class-quest spells
+        for v in s.get("nq", []) if ctl["C7"] else []:
+            why = c7(v)
+            if why and ("C7", cls, v["removed"]) not in IGNORE:
+                rep.add("FOUT", "C7", s, "without %s (class quest): %s" % (v["removed"], why))
         # C4: macro reads a form condition after changing form
         if ctl["C4"]:
             for code, body in s["macro"].items():

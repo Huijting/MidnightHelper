@@ -2410,6 +2410,34 @@ local function LearnNow(lvl, now)
 	return line
 end
 
+-- 30 Nov 2026: the spell(s) of each role form (ROLES[].form), for RoleFormKnown and QuestNow.
+local ROLE_FORM_SPELLS = { bear = { "Dire Bear Form", "Bear Form" }, cat = { "Cat Form" },
+	defensive = { "Defensive Stance" }, battle = { "Battle Stance" }, berserker = { "Berserker Stance" } }
+
+--- 30 Nov 2026 (Rob, Druid 20 without the Cat class quest: the panel said nothing about Cat Form): a class quest you can
+--- do now whose spell is the form of a role of your direction you have reached by level (Cat Form, Bear Form, Defensive
+--- Stance …) and that you do not know yet. One line, plus the quest list entry (its `go` sets the arrow). nil when none.
+--- want = { [English spell name] = true }, built by EarlyBlock from ROLE_FORM_SPELLS and the roles you reached.
+local function QuestNow(lvl, want)
+	if not ns.ForeverClassQuestList then
+		return nil
+	end
+	local okQ, list = pcall(ns.ForeverClassQuestList)
+	for _, e in ipairs(okQ and type(list) == "table" and list or {}) do
+		local en = e.spell and EnglishOf(e.spell)
+		local known = en and ns.ForeverKnownSpell and select(2, pcall(ns.ForeverKnownSpell, en))
+		if en and want[en] and e.level and e.level <= lvl and e.state ~= "done" and not known then
+			local name = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(e.spell)) or en
+			local line = ns:L("FHOWTO_EARLY_CQ_FMT"):format(name)
+			if e.npc and e.zone then
+				line = line .. " " .. ns:L("FHOWTO_EARLY_CQ_AT_FMT"):format(e.npc, e.zone)
+			end
+			return line, e
+		end
+	end
+	return nil
+end
+
 --- "Next: at level X you get <spell> (key Y)." — the next NEW trainer spells (no higher ranks of a spell you have),
 --- from the trainer data and its own rules (race, faction, talent: ns.ForeverTrainerCompute). nil when none is known.
 local function LiveNext(token, lvl, now)
@@ -2483,6 +2511,7 @@ local function RoleFrom(token, i)
 	return (en and tonumber((en.body or ""):match("[Ff]rom level (%d+)"))) or 1
 end
 ns.ForeverHowToRoleFrom = RoleFrom -- the offline check reads it
+ns.FOREVER_HOWTO_ROLES = ROLES -- read only, for tools/class_check (C7, 30 Nov 2026)
 
 --- Title and raw body of the "Until level X" block, or nil (at or above the start level, or nothing to show).
 local function EarlyBlock(token, opt)
@@ -2541,6 +2570,7 @@ local function EarlyBlock(token, opt)
 		if data then
 			data.keep, data.seq, data.situ = {}, {}, {}
 			data.seq2, data.seq2min, data.tips = nil, nil, nil
+			data.cq, data.cqGo = nil, nil
 		end
 		-- 29 Nov 2026: a role that plays in one stance/form (opt.form) reads that form's spell of a key first (the Bear's
 		-- Maul on 1, not the caster picture Wrath); everything else exactly as before.
@@ -2859,6 +2889,23 @@ local function EarlyBlock(token, opt)
 				and (K(s[1]) or (named[s[1]] and now.alt and now.alt[s[1]]))
 			if k then
 				Situ(ns:L(s[2]):format(k.name, "**" .. k.label .. "**"), { k })
+			end
+		end
+		-- 30 Nov 2026 (Rob, Druid 20 without the Cat quest): the class quest that gives a form of your direction you
+		-- reached by level but do not know yet, with "Show the way" on the panel.
+		local want = {}
+		for i, r in ipairs(ROLES[token] or {}) do
+			if r.band == band and r.form and ROLE_FORM_SPELLS[r.form] and RoleFrom(token, i) <= lvl then
+				for _, n in ipairs(ROLE_FORM_SPELLS[r.form]) do
+					want[n] = true
+				end
+			end
+		end
+		local cqLine, cqE = QuestNow(lvl, want)
+		if cqLine then
+			parts[#parts + 1] = cqLine
+			if data then
+				data.cq, data.cqGo = cqLine, cqE and cqE.go
 			end
 		end
 		local learn = LearnNow(lvl, now)
@@ -3358,6 +3405,23 @@ end
 
 --- The Simple order of the role you play now, as { { title, English text } }, or nil. A direction with two roles (the
 --- Druid's Bear and Cat) uses the one with the highest start level you have reached (AFGELEID: Bear 10-19, Cat from 20).
+-- 30 Nov 2026 (Rob, Druid just 20, no Cat class quest yet: "ik ding net 20 en krijg gelijk dit"): a role whose form you
+-- do not know yet (Cat Form comes from a class quest, GEMETEN 768 "Requires level 20") is not reached, so the direction
+-- keeps the role before it (the Bear) instead of an empty Cat order.
+local function RoleFormKnown(r)
+	local need = r and r.form and ROLE_FORM_SPELLS[r.form]
+	if not need or not ns.ForeverKnownSpell then
+		return true
+	end
+	for _, n in ipairs(need) do
+		local ok, id = pcall(ns.ForeverKnownSpell, n)
+		if ok and id then
+			return true
+		end
+	end
+	return false
+end
+
 local function RoleOrderSecs(token, lvl)
 	local band = ns.GetForeverDirection and ns.GetForeverDirection()
 	local list = ROLES[token]
@@ -3368,7 +3432,7 @@ local function RoleOrderSecs(token, lvl)
 	for i, r in ipairs(list) do
 		if r.band == band then
 			local f = RoleFrom(token, i)
-			if f <= lvl and (not pickFrom or f > pickFrom) then
+			if f <= lvl and (not pickFrom or f > pickFrom) and RoleFormKnown(r) then
 				pick, pickFrom = r, f
 			end
 			if not lowFrom or f < lowFrom then
@@ -3653,6 +3717,9 @@ local function HidePool(f)
 	for _, s in ipairs(f.pfs or {}) do
 		s:Hide()
 	end
+	if f.cqBtn then
+		f.cqBtn:Hide()
+	end
 end
 
 --- Draws data under the title; returns the panel height.
@@ -3756,6 +3823,29 @@ local function LayoutIcons(f, data)
 			y = y - (math.max(OP_ICON, lab:GetStringHeight() or 0) + 4)
 		end
 		y = y - 3
+	end
+	-- 30 Nov 2026: the class quest for a form you do not have yet, with its own "Show the way" (never in combat)
+	if data.cq then
+		para(Format(data.cq), 12, th.text)
+		if data.cqGo then
+			if not f.cqBtn then
+				f.cqBtn = ns.ForeverStyle.Button(f, 120)
+				f.cqBtn:SetScript("OnClick", function(self)
+					if not InCombatLockdown() and self.go then
+						pcall(self.go)
+					end
+				end)
+			end
+			f.cqBtn.go = data.cqGo
+			f.cqBtn:ClearAllPoints()
+			f.cqBtn:SetPoint("TOPLEFT", OP_PAD, y)
+			f.cqBtn:SetLabel(ns:L("FCQ_BTN"))
+			f.cqBtn:Show()
+			y = y - 28
+		end
+	end
+	if f.cqBtn and not (data.cq and data.cqGo) then
+		f.cqBtn:Hide()
 	end
 	if data.learn then
 		para(Format(data.learn), 11, th.dim)

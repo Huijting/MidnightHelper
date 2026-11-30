@@ -25,6 +25,14 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 30 nov — FOREVER Druid 20 zonder Cat-quest (`/reload`)
+
+- [ ] Druid 20, Cat-quest nog niet gedaan, als caster: What to press toont de **Bear**-volgorde (Enrage …), Keep on met
+      Bear Form, en de regel "You get Cat Form from a class quest: do it now." met een knop **Show the way**.
+- [ ] Klik **Show the way**: de pijl wijst naar de eerste stap van de Cat-quest.
+- [ ] Druk C (Rejuvenation) in een gevecht, nog eens C: je gaat terug in **Bear** Form (niet Cat).
+- [ ] Na de Cat-quest: de regel en de knop zijn weg; in Cat Form de Cat-volgorde.
+
 ## 30 nov — FOREVER What to press: volgende-klap-uitleg in de tooltip (`/reload`)
 
 - [ ] Druid in Bear Form (of Warrior 8+): bij "When needed" staat "Maul (1) not hitting at once?" niet meer. Ga met de muis

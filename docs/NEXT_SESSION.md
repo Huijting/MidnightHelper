@@ -1,5 +1,24 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): FOUT Druid 20 zonder Cat-quest → lege Cat-volgorde, GEREPAREERD + class_check C7 (`/reload`; geen tag)
+
+Rob via Sparring: *"ik ding net 20 en krijg gelijk dit, ik heb nog geen cat class quest gedaan"* (paneel: alleen Faerie
+Fire, geen Keep on, geen hint). Oorzaak GEMETEN in de code: `RoleOrderSecs` koos de rol op level alleen (Cat vanaf 20).
+Reparatie (`ForeverHowToPlay.lua`): (1) een rol telt pas als je zijn vorm kent (`RoleFormKnown`, `ROLE_FORM_SPELLS`);
+zonder Cat Form blijft het de Bear (volgorde, Keep on, C-terugvorm via `ns.ForeverRoleForm`). (2) `QuestNow`: "You get
+Cat Form from a class quest: do it now. Until then you play as before. Next step: <npc>, <zone>." + knop "Show the way"
+op het paneel (`data.cq`/`cqGo`, de `go` van `ns.ForeverClassQuestList`), voor elke vorm van een rol van jouw richting
+die je op level bereikt maar niet kent (ook Bear Form 10, Defensive Stance 10). Quest-ids: al in ForeverClassQuests.lua
+(A 98393…98397, H 98340…98362, mh-research 16 nov). Nieuwe keys `FHOWTO_EARLY_CQ_FMT`/`_AT_FMT` in 7 packs (zelf vertaald).
+(3) `class_check` C7: per class-quest-vorm een variant zónder die ene quest; FOUT als MH een rol kiest waarvan je de vorm
+niet kent terwijl je de vorm van een andere bereikte rol wél hebt, of de quest niet noemt (alleen als de vorm op dat level
+al te halen is). Dump kent nu ook de quest-spells van de andere classes en Battle Stance (startspell). BEWEZEN: met de
+reparatie tijdelijk uit gaf C7 precies "Druid richting 2 level 20-60: picks the cat role while you have …"; met de
+reparatie 0 FOUT. Eerste C7-versie ("lege rij") miste Robs geval (Faerie Fire bleef staan) — daarom de vorm-vraag.
+Warrior: alleen één rol per richting, dus niets om op terug te vallen; Fury 20-29 zonder Berserker Stance (quest 30) is
+geen fout. Offline: healback_test ALL OK (20 zonder Cat: Bear-volgorde + quest-regel + knop, C → Bear; met Cat: Cat),
+voor/na-dump 0 schermen gewijzigd voor spelers mét quests.
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): heal-knop C als Bear GETEST door Rob; volgende release pas op zijn level 20
 
 Rob via Sparring: heal-knop C in Bear Form in een gevecht werkt (*"sorry je had gelijk, we laten het zo"*). Release:

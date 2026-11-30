@@ -9,6 +9,11 @@
 --   U<TAB>text<TAB>en,en<TAB>code,code                 a situation line (When needed) with its keys
 --   M<TAB>code<TAB>label<TAB>body                      every block key's macro (newlines as " | ")
 --   X<TAB>text                                         the whole panel text (newlines as " || ")
+--   W<TAB>removed<TAB>form<TAB>known<TAB>cq<TAB>alt    the same screen without one class-quest form (C7, 30 Nov):
+--                                                      the form of the role MH picks, 1 = you know it, 1 = the
+--                                                      panel names the class quest, 1 = you know the form of
+--                                                      another role of this direction that you reached,
+--                                                      1 = that form can be had at this level at all
 --   I<TAB>en<TAB>id,id                                 spell name -> ids (once, at the top)
 -- arg[1] = repo path with a trailing slash, arg[2] = output file. Only reads; never part of the addon (not in a .toc).
 local R, OUT = arg[1], arg[2]
@@ -65,6 +70,65 @@ end
 ns.ForeverKnownSpell = ns.ForeverKnownSpell or function(n) return KNOWN[n] == true end
 -- Spells a class gets from a quest, not a trainer (the same list the other offline checks use).
 local QUEST = { DRUID = { [10] = { "Bear Form", "Growl", "Maul" }, [20] = { "Cat Form" } } }
+-- 30 Nov 2026 (C7, Rob's Druid at 20 without the Cat quest): the other classes' class-quest spells too, by spell id and
+-- level as in ForeverClassQuests.lua's CHAINS (names from the spell table; an id without a name is skipped).
+local QUEST_IDS = {
+	DRUID = { [14] = { 8946 }, [16] = { 1066 } },
+	WARRIOR = { [10] = { 71 }, [30] = { 2458 } },
+	WARLOCK = { [1] = { 688 }, [10] = { 697 }, [20] = { 712 }, [30] = { 691 } },
+	HUNTER = { [10] = { 1515, 5149 } },
+	SHAMAN = { [4] = { 8071 }, [10] = { 3599 }, [20] = { 5394 } },
+	PALADIN = { [12] = { 7328 } },
+	ROGUE = { [20] = { 2842 } },
+}
+QUEST_IDS.DRUID[10], QUEST_IDS.DRUID[20] = { 5487 }, { 768 }
+for c, byLv in pairs(QUEST_IDS) do
+	QUEST[c] = QUEST[c] or {}
+	for lv, list in pairs(byLv) do
+		QUEST[c][lv] = QUEST[c][lv] or {}
+		for _, id in ipairs(list) do
+			if NAMES[id] then
+				local dup = false
+				for _, n in ipairs(QUEST[c][lv]) do dup = dup or n == NAMES[id] end
+				if not dup then table.insert(QUEST[c][lv], NAMES[id]) end
+			end
+		end
+	end
+end
+-- The class-quest list the panel reads (ForeverClassQuests.lua is not loaded here): done when you know the spell.
+ns.ForeverClassQuestList = function()
+	local out = {}
+	for lv, list in pairs(QUEST_IDS[class] or {}) do
+		for _, id in ipairs(list) do
+			if NAMES[id] then
+				out[#out + 1] = { spell = id, level = lv, chain = NAMES[id],
+					state = (KNOWN[NAMES[id]] and "done") or (lv <= level and "now") or "later" }
+			end
+		end
+	end
+	return out
+end
+-- The spell(s) of a role form, as in ForeverHowToPlay.lua ROLE_FORM_SPELLS.
+local FORM_SPELLS = { bear = { "Dire Bear Form", "Bear Form" }, cat = { "Cat Form" }, defensive = { "Defensive Stance" },
+	battle = { "Battle Stance" }, berserker = { "Berserker Stance" } }
+-- Class-quest spells that are a role form (C7 takes them away one at a time).
+local QFORMS = {}
+for c, byLv in pairs(QUEST) do
+	for _, list in pairs(byLv) do
+		for _, n in ipairs(list) do
+			for _, fsList in pairs(FORM_SPELLS) do
+				for _, fsn in ipairs(fsList) do
+					if fsn == n then
+						QFORMS[c] = QFORMS[c] or {}
+						table.insert(QFORMS[c], n)
+					end
+				end
+			end
+		end
+	end
+end
+-- Spells a character starts with that the trainer list does not hold (Battle Stance 2457: the Warrior's first stance).
+local START = { WARRIOR = { "Battle Stance" } }
 local function esc(s) return (tostring(s or ""):gsub("\t", " "):gsub("\n", " || ")) end
 local f = assert(io.open(OUT, "w"))
 for en, ids in pairs(ns.FOREVER_SPELL_IDS) do
@@ -82,6 +146,7 @@ for _, lay in ipairs({ "12x4", "old" }) do
 				KNOWN = {}
 				for _, e in ipairs(ns.FOREVER_TRAINER_SPELLS[c] or {}) do if e.l <= lv then KNOWN[e.n] = true end end
 				for ql, list in pairs(QUEST[c] or {}) do if lv >= ql then for _, n in ipairs(list) do KNOWN[n] = true end end end
+				for _, n in ipairs(START[c] or {}) do KNOWN[n] = true end
 				local data = {}
 				local ok, text = pcall(ns.ForeverOrderPanelLines, c, nil, data)
 				screens = screens + 1
@@ -109,6 +174,43 @@ for _, lay in ipairs({ "12x4", "old" }) do
 						f:write(("U\t%s\t%s\t%s\n"):format(esc(s.text), table.concat(ens, ","), table.concat(codes, ",")))
 					end
 					f:write("X\t" .. esc(text) .. "\n")
+					-- C7: the same screen once per class-quest FORM you could have by now, for a player who has not done
+					-- that one quest (Rob had Bear Form, not Cat Form). Which role does MH pick, do you know its form, does
+					-- the panel name the quest, and do you know the form of another role of this direction you reached?
+					local full = KNOWN
+					for _, qn in ipairs(QFORMS[c] or {}) do
+						if full[qn] then
+							KNOWN = {}
+							for n in pairs(full) do KNOWN[n] = n ~= qn or nil end
+							local d2 = {}
+							local ok2 = pcall(ns.ForeverOrderPanelLines, c, nil, d2)
+							local okF, form = pcall(ns.ForeverRoleForm)
+							form = okF and form or nil
+							local fk = form == nil or FORM_SPELLS[form] == nil
+							for _, n in ipairs(form and FORM_SPELLS[form] or {}) do fk = fk or KNOWN[n] == true end
+							local alt = false
+							for i, r in ipairs((ns.FOREVER_HOWTO_ROLES or {})[c] or {}) do
+								if r.band == bb and r.form and r.form ~= form and FORM_SPELLS[r.form]
+									and ns.ForeverHowToRoleFrom(c, i) <= lv then
+									for _, n in ipairs(FORM_SPELLS[r.form]) do alt = alt or KNOWN[n] == true end
+								end
+							end
+							-- can you have that form at this level at all (quest or trainer level reached)?
+							local avail = false
+							for _, n in ipairs(form and FORM_SPELLS[form] or {}) do
+								for ql, list in pairs(QUEST[c] or {}) do
+									for _, qn2 in ipairs(list) do avail = avail or (qn2 == n and ql <= lv) end
+								end
+								for _, e in ipairs(ns.FOREVER_TRAINER_SPELLS[c] or {}) do
+									avail = avail or (e.n == n and e.l <= lv)
+								end
+								for _, sn in ipairs(START[c] or {}) do avail = avail or sn == n end
+							end
+							f:write(("W\t%s\t%s\t%d\t%d\t%d\t%d\n"):format(qn, form or "-", fk and 1 or 0,
+								(ok2 and d2.cq) and 1 or 0, alt and 1 or 0, avail and 1 or 0))
+						end
+					end
+					KNOWN = full
 				end
 				for code in pairs((cls and cls.keys) or {}) do
 					local okb, body = pcall(ns.ForeverMacroBody, code)

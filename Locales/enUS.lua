@@ -8352,6 +8352,9 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_ORDER = "Order now:",
 	-- 30 Nov 2026, klus 7: with a second row for several enemies, the first one says it is for one
 	FHOWTO_EARLY_ORDER1 = "Order now, 1 enemy:",
+	-- 30 Nov 2026: a form you reached by level but get from a class quest (Rob, Druid 20 without Cat Form)
+	FHOWTO_EARLY_CQ_FMT = "**You get %s from a class quest: do it now.** Until then you play as before.",
+	FHOWTO_EARLY_CQ_AT_FMT = "Next step: %s, %s.",
 	FHOWTO_EARLY_ORDER_AOE_FMT = "%d or more enemies:",
 	FHOWTO_EARLY_NEXT_HEAD = "Next:",
 	FHOWTO_EARLY_NEXT_FMT = "at level %d you get %s.",
