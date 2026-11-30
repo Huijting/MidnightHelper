@@ -1,5 +1,11 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): heal-knop C als Bear GETEST door Rob; volgende release pas op zijn level 20
+
+Rob via Sparring: heal-knop C in Bear Form in een gevecht werkt (*"sorry je had gelijk, we laten het zo"*). Release:
+*"een release doen we weer als ik 20 ben zodat we de cat versie ook kunnen testen"*. Dus nu GEEN release-voorbereiding.
+Open voor die release: C vanuit Cat Form, Cat-volgorde, en de rest van de 30-nov-punten in TESTLIJST.
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): klus 9 — volgende-klap-uitleg in de tooltip van het icoon (`/reload`; geen tag)
 
 Rob via Sparring: *"Uiteraard volg ik je advies weer."* (optie C). "Maul (1) not hitting at once? …" (en Heroic Strike,

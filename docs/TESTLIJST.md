@@ -73,8 +73,9 @@ Rob: *"a en be ja"* (uit de class-controleur). Op een Warrior in Forever, What t
 Rob: *"er moet eigenlijk niet één vaste regel zijn"* → *"Ja"*. Op een Druid met richting Feral, level 20+:
 - [ ] Ga in **Bear Form** (buiten een gevecht): What to press toont de **Bear**-volgorde (Enrage …). In **Cat Form**: de
       **Cat**-volgorde (Shred …). Als caster: zoals eerst.
-- [ ] Ga in Bear Form, begin een gevecht, druk **C** (Rejuvenation), druk **C** nog eens: je gaat terug in **Bear** Form.
-      Doe hetzelfde vanuit Cat Form: C brengt je terug in **Cat** Form.
+- [x] Ga in Bear Form, begin een gevecht, druk **C** (Rejuvenation), druk **C** nog eens: je gaat terug in **Bear** Form.
+      ✅ Bear: Rob 30 nov via Sparring, *"sorry je had gelijk, we laten het zo"*.
+- [ ] Doe hetzelfde vanuit Cat Form: C brengt je terug in **Cat** Form (Rob test dit op level 20).
 - [ ] Trek als caster (Wrath) na eerder in Bear te zijn geweest: C brengt je nog steeds terug in Bear.
 - [ ] Wissel MIDDEN in een gevecht van vorm: C gaat nog naar de vorm van vóór het gevecht (de tip zegt: dan Ctrl-1/Ctrl-2).
 - [ ] Na `/reload` kan de bouwchat in `MidnightHelperDB.foreverHealBack` lezen wat MH koos (back/seen/why).
