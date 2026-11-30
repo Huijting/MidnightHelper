@@ -20,6 +20,13 @@ via Sparring gevraagd (T1 = `/cancelform` + `/run print(GetBonusBarOffset(), Get
 Rejuvenation` in Bear Form: één druk uit de vorm + Rejuvenation?). Reparatie hangt daarvan af: T2 ja → /cancelform weg;
 T2 nee → keuze Rob (advies: C in een gevecht altijd Rejuvenation). NOG NIET gerepareerd.
 
+**`/mh order hp` = VERKLAARD, niets gebouwd** (Rob via Sparring: *"doe maar"*). GEMETEN: Forever-SV `foreverHpProbe` 3×
+secret=true (1× buiten gevecht). Blizzards Forever-API-docs (Gethe wow-ui-source `forever`, UnitDocumentation.lua; scratch
+`hp_doc.py`, sessie 844fe08b): UnitHealth `SecretReturns = true` (altijd, ook buiten een gevecht; live gelijk),
+UnitHealthMax alleen `SecretWhenUnitHealthMaxRestricted`, UnitHealthPercent ook `SecretReturns`. De probe klopt (OR van de
+twee). Geen andere addon (in Forever alleen Details' `issecretvalue`, die geeft false). Gevolg (AFGELEID): een "weinig
+leven"-regel kan MH niet zelf beslissen; alleen tonen (balk/kleurcurve) zou kunnen — nieuw onderzoek, alleen op Robs vraag.
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): nachtcontrole C2 "item 1" (ForeverClassVendors.lua:182) = loos alarm, GESLOTEN
 
 Rob (Notion-bord, via Sparring 30-11): *"Kijk na en als loos alarm sluit dit topic dan"*. GEMETEN: `local tier, item = 1,
