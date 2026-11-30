@@ -25,6 +25,12 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 30 nov — FOREVER Krol'dok Stronghold: quests voor de Horde (`/reload`)
+
+- [ ] Op een Horde-character (level 39+): de dungeon-lijst → Krol'dok Stronghold → "quests to pick up first" noemt nu
+      o.a. Krom'rosh (A Message in Blood, Food for the Taking) en Da'grosh, met "Show the way".
+- [ ] Op een Alliance-character: Krol'dok noemt nu ook A Small Favor, No Soldier Left Behind, Carving a Path, A Miner Problem.
+
 ## 30 nov — FOREVER Warrior: Heroic Strike/Cleave en Battle Shout (`/reload`)
 
 Rob: *"a en be ja"* (uit de class-controleur). Op een Warrior in Forever, What to press:

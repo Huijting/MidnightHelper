@@ -1,5 +1,15 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): Krol'dok Stronghold Horde-quests (Zygor) + dungeon-quests opnieuw gegenereerd
+
+Rob via Sparring: *"Ja, jouw advies."* (punt 5). Zygor (toegestane bron, Rob 22 nov) hernoemde de Krol'dok-gids naar
+"Krol'dok Stronghold Quests" en voegde een Horde-gids toe; `tools/build_dungeon_quests.py` herkende de naam niet meer
+(KROLDOK zou bij een volgende run verdwenen zijn) en weigerde te schrijven door de zone "Arathi Highlands" (UiMap 1417,
+GEMETEN wowf 71139). Beide gerepareerd, `--write`: KROLDOK 12 → 40 rijen (24 Horde, Alliance bijgewerkt: A Small Favor,
+No Soldier Left Behind, Carving a Path, A Miner Problem; Eye of Mugg nu `inside`), plus 3 nieuwe Alliance-rijen uit eerdere
+Zygor-updates (98824 Prehistoric Prism, 94789 Call of Air, 96264 Elemental Aid) en hun NPC-namen per taal. Andere dungeons:
+aantallen ongewijzigd. Coördinaten = Zygor (niet in het spel gezien).
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): class-controleur A+B gerepareerd, en in de lint als [31] (`/reload`; geen tag)
 
 Rob via Sparring: *"a en be ja"*. A: `ForeverHowToPlay.lua` NEXT_SWING (Maul, Heroic Strike, Cleave, Raptor Strike; DB2

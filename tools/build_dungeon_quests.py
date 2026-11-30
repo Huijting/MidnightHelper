@@ -54,6 +54,8 @@ GUIDE_KEY = {
     "The Drowned City Quests": "DROWNED",
     "Uldaman Quests": "ULDA",
     "Krol'dok Stronghold": "KROLDOK",
+    # 30 Nov 2026: Zygor renamed the guide (and added a Horde one); both names map to the same dungeon.
+    "Krol'dok Stronghold Quests": "KROLDOK",
     "Zul'Farrak Quests": "ZF",
     "Maraudon Quests": "MARA",
     "Temple of Atal'Hakkar Quests": "ST",
@@ -72,6 +74,7 @@ GUIDE_KEY = {
 # GEMETEN 21 Nov 2026: `run gamedata db2 UiMap Name_lang=... --game forever`, build 1.60.1.71037, all Type 3 (zone).
 ZONES = {
     "Durotar": 1411, "Mulgore": 1412, "The Barrens": 1413, "Alterac Mountains": 1416, "Badlands": 1418,
+    "Arathi Highlands": 1417,  # 30 Nov 2026, GEMETEN wowf 71139 UiMap 1417 (Type 3, parent 1415)
     "Blasted Lands": 1419, "Tirisfal Glades": 1420, "Silverpine Forest": 1421, "Western Plaguelands": 1422,
     "Eastern Plaguelands": 1423, "Hillsbrad Foothills": 1424, "The Hinterlands": 1425, "Dun Morogh": 1426,
     "Searing Gorge": 1427, "Burning Steppes": 1428, "Elwynn Forest": 1429, "Duskwood": 1431, "Loch Modan": 1432,
