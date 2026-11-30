@@ -1,5 +1,13 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): FOUT spellbook-opslag per character (sleutel) GEREPAREERD (`/reload`)
+
+GEMETEN door Sparring in Robs SavedVariables: `foreverSpellbooks` had maar 5 sleutels: Forever-namen met een spatie gaven
+alleen het eerste woord en de realm was leeg, dus alle alts met hetzelfde eerste woord overschreven elkaar. Nu: sleutel
+= `UnitGUID("player")`, velden `guid`, `name` (GetUnitName met realm), `realm`; oude sleutels zonder `guid` worden bij de
+eerste opslag weggegooid (onbetrouwbaar). `/mh spellbook` print nu "stored characters: N: naam (class level, spells) …".
+Rob moet alle alts opnieuw ~10 s inloggen. Syntax OK (luac), niet in het spel gezien.
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): Druid-controle ronde B + reparatie N1 ("Next" vormspells achteraan)
 
 Ronde B (`C:\Users\RobHu\Tools\verhuizing\controleronde-druid-30-11-B.md`, onafhankelijk, probeerde te weerleggen):

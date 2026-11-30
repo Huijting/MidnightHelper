@@ -129,6 +129,14 @@ local function CaptureForever()
 	if not name or name == "" or name == UNKNOWNOBJECT then
 		return
 	end
+	-- 30 Nov 2026 (GEMETEN by Sparring in Rob's SavedVariables): Forever names can have a space ("Ann Example") and the
+	-- key "Name-Realm" became "Ann-" for all of them, each login overwriting the last. The key is now the character's
+	-- GUID (unique per character); name and realm are fields.
+	local guid = UnitGUID and Plain(UnitGUID("player"))
+	if not guid or guid == "" then
+		return
+	end
+	local fullName = GetUnitName and Plain(GetUnitName("player", true)) or name
 	local _, classFile = UnitClass("player")
 	local _, race = UnitRace("player")
 	local lines = ReadSpellbook()
@@ -148,7 +156,14 @@ local function CaptureForever()
 	end
 	table.sort(spells)
 	ns.db.foreverSpellbooks = ns.db.foreverSpellbooks or {}
-	ns.db.foreverSpellbooks[name .. "-" .. tostring(realm or "?")] = {
+	-- the old "Name-Realm" keys (wrong, see above) go: they hold one random character each
+	for k, v in pairs(ns.db.foreverSpellbooks) do
+		if type(v) == "table" and not v.guid then
+			ns.db.foreverSpellbooks[k] = nil
+		end
+	end
+	ns.db.foreverSpellbooks[guid] = {
+		guid = guid, name = fullName, realm = realm,
 		class = classFile, race = race, faction = UnitFactionGroup and UnitFactionGroup("player"),
 		level = UnitLevel and UnitLevel("player"), at = time and time() or 0,
 		build = select(4, GetBuildInfo()), spells = spells,
@@ -207,4 +222,16 @@ function ns.DumpSpellbook()
 	end
 	print(("|cffe8c36aMidnight Helper|r — %s"):format(ns:L("SPELLBOOK_DUMP_DONE_FMT"):format(spellCount, #lines,
 		#actions, dump.automap.count or 0)))
+	-- 30 Nov 2026: which characters are stored for the class check (one per GUID), so a wrong key shows at once
+	if ns.IS_FOREVER and type(ns.db.foreverSpellbooks) == "table" then
+		local list = {}
+		for _, v in pairs(ns.db.foreverSpellbooks) do
+			if type(v) == "table" then
+				list[#list + 1] = ("%s (%s %s, %d spells)"):format(tostring(v.name), tostring(v.class), tostring(v.level),
+					#(v.spells or {}))
+			end
+		end
+		table.sort(list)
+		print(("|cffe8c36aMidnight Helper|r — stored characters: %d: %s"):format(#list, table.concat(list, "; ")))
+	end
 end
