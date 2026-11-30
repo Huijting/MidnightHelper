@@ -644,7 +644,7 @@ Varios enemigos (desde el 14): Nova de Escarcha (**V**), Cono de frío (**Shift-
 **Errores de principiante:**
 - Lanza de hielo contra un enemigo que no está Congelado. Entonces es un golpe pequeño.
 - Pulsar Explosión de Fuego justo antes de congelar. Explosión de Fuego y Lanza de hielo comparten una reutilización de 8 segundos.
-- Usar Mordedura helada para nada. Tiene una reutilización de 10 minutos: guárdala para cuando las cosas salen mal.]] },
+- Usar Mordedura helada para nada. Tiene una reutilización de 10 minutos: guárdala para cuando las cosas salgan mal.]] },
 		},
 		PRIEST = {
 			{ band = 1, title = "Disciplina: sanador", body = [[
@@ -827,7 +827,7 @@ Antes de empezar: activa Aspecto del halcón (**Shift-R**) y Aura de disparo cer
 			{ band = 3, title = "Supervivencia: daño cuerpo a cuerpo, con trampas", body = [[
 Desde el nivel 10 (tu mascota); Golpe de raptor lo tienes desde el nivel 1. El juego de Supervivencia de verdad empieza hacia el 30. En Forever este es el Cazador cuerpo a cuerpo: Golpe de raptor, Mordedura de mangosta, Contraataque y Patada de zancudo, más trampas. Conservas tu mascota y tu arma a distancia: abre desde lejos, y luego acércate. Las guías dicen que es el más lento de los tres para subir de nivel; hasta más o menos el 30 juegas como cualquier Cazador (entra la mascota, dispara). Cuesta mucho maná, y un gran golpe tuyo puede quitarle el enemigo a tu mascota. Las guías no se ponen de acuerdo sobre qué arma cuerpo a cuerpo es la mejor.
 **Orden sencillo:**
-Antes de empezar: Aspecto del halcón (**Shift-R**) mientras disparas. Desde el 30, Aspecto de la bestia para luchar de cerca; con Supervivencia elegida tiene su propia tecla.
+Antes de empezar: Aspecto del halcón (**Shift-R**) mientras disparas. Desde el 30, Aspecto de la bestia para luchar de cerca; con Supervivencia elegida e "Intercambiar teclas" activado tiene su propia tecla.
 1. Marca del cazador (**1**). Sin la Marca, Exponer presa no funciona.
 2. Entra la mascota (**Ctrl-1**).
 3. Aguijón de serpiente (**2**), y luego Tiro Arcano (**3**) mientras el enemigo viene, o mientras tú vas hacia él.

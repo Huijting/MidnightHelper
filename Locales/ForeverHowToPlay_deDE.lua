@@ -824,7 +824,7 @@ Bevor du anfängst: Aspekt des Falken (**Shift-R**) und Aura des Volltreffers (*
 			{ band = 3, title = "Überleben: Schaden aus der Nähe, mit Fallen", body = [[
 Ab Stufe 10 (dein Begleiter); Raptorstoß hast du ab Stufe 1. Das echte Überleben-Spiel beginnt um 30. In Forever ist das der Nahkampf-Jäger: Raptorstoß, Mungobiss, Gegenangriff und Streichertritt, dazu Fallen. Du behältst deinen Begleiter und deine Fernkampfwaffe: Eröffne aus der Ferne, dann geh nah heran. Die Guides nennen es den langsamsten der drei Bäume zum Leveln; bis etwa 30 spielst du wie jeder Jäger (Begleiter hinein, schießen). Es kostet viel Mana, und ein großer Treffer von dir kann den Gegner von deinem Begleiter wegziehen. Die Guides sind sich uneinig, welche Nahkampfwaffe am besten ist.
 **Einfache Reihenfolge:**
-Bevor du anfängst: Aspekt des Falken (**Shift-R**), während du schießt. Ab 30 Aspekt des Wildtiers für den Kampf aus der Nähe; mit gewähltem Überleben hat er eine eigene Taste.
+Bevor du anfängst: Aspekt des Falken (**Shift-R**), während du schießt. Ab 30 Aspekt des Wildtiers für den Kampf aus der Nähe; mit gewähltem Überleben und eingeschaltetem „Tasten tauschen“ hat er eine eigene Taste.
 1. Mal des Jägers (**1**). Ohne das Mal wirkt Beute aufspüren nicht.
 2. Begleiter hinein (**Ctrl-1**).
 3. Schlangenbiss (**2**), dann Arkaner Schuss (**3**), während der Gegner kommt oder während du zu ihm gehst.

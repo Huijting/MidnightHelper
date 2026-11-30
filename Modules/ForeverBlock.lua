@@ -560,7 +560,7 @@ local MACRO_MAX = 255
 -- Druid's C with its castsequence: 295 bytes in ruRU, GEMETEN by the release check)? Then without the castsequence:
 -- C then heals as before and you go back into your form with Ctrl-1/Ctrl-2. One chat line per key and session.
 local seqSuppressed = false
-local shortSaid = {}
+local shortSaid, lastDropped = {}, {}
 local function Body(cls, key)
 	local body, ids, show = BodyRaw(cls, key)
 	local dropped
@@ -576,12 +576,18 @@ local function Body(cls, key)
 		seqSuppressed = false
 		dropped = "sequence"
 	end
-	if dropped and not shortSaid[key] then
-		shortSaid[key] = true
+	-- release check 2 N4/N5: remembered here, said by ForeverEnsureMacro (only when a macro is really written), once per
+	-- key AND kind
+	lastDropped[key] = dropped
+	return body, ids, show
+end
+local function SayShortened(key)
+	local dropped = lastDropped[key]
+	if dropped and not shortSaid[key .. ":" .. dropped] then
+		shortSaid[key .. ":" .. dropped] = true
 		print("|cff4fc3f7Midnight Helper|r: " .. ns:L(dropped == "sequence" and "FBLOCK_MACRO_SHORT_SEQ_FMT"
 			or "FBLOCK_MACRO_SHORT_MO_FMT"):format((ns.KeyBlockKeyLabel and ns.KeyBlockKeyLabel(key)) or key))
 	end
-	return body, ids, show
 end
 
 BodyRaw = function(cls, key)
@@ -840,6 +846,7 @@ function ns.ForeverEnsureMacro(key)
 	if not body then
 		return nil, "nothing known for " .. tostring(key)
 	end
+	SayShortened(key)
 	local idx, name = OwnMacro(key)
 	name = name or MacroName(key)
 	idx = idx or 0

@@ -641,7 +641,7 @@ Plusieurs ennemis (dès 14) : Nova de givre (**V**), Cône de froid (**Shift-F**
 **Erreurs de débutant :**
 - Javelot de glace sur un ennemi qui n'est pas Gelé. C'est alors un petit coup.
 - Appuyer sur Trait de feu juste avant un gel. Trait de feu et Javelot de glace partagent un même cooldown de 8 secondes.
-- Utiliser Morsure du froid pour rien. Il a un cooldown de 10 minutes : garde-le pour quand ça tourne mal.]] },
+- Utiliser Morsure du froid pour rien. Elle a un cooldown de 10 minutes : garde-la pour quand ça tourne mal.]] },
 		},
 		PRIEST = {
 			{ band = 1, title = "Discipline : soigneur", body = [[
@@ -824,7 +824,7 @@ Avant de commencer : Aspect du faucon (**Shift-R**) et Aura de précision (**Shi
 			{ band = 3, title = "Survie : dégâts au corps à corps, avec des pièges", body = [[
 Dès le niveau 10 (ton familier) ; Attaque du raptor, tu l'as dès le niveau 1. Le vrai jeu Survie commence vers le 30. Dans Forever, c'est le Chasseur de corps à corps : Attaque du raptor, Morsure de la mangouste, Contre-attaque et Coup de trotteur, plus les pièges. Tu gardes ton familier et ton arme à distance : ouvre de loin, puis approche. Les guides la disent la plus lente des trois pour monter de niveau ; jusque vers le 30, tu joues comme n'importe quel Chasseur (le familier d'abord, puis tirer). Elle coûte beaucoup de mana, et un gros coup de ta part peut prendre l'ennemi à ton familier. Les guides ne sont pas d'accord sur la meilleure arme de corps à corps.
 **Ordre simple :**
-Avant de commencer : Aspect du faucon (**Shift-R**) pendant que tu tires. Dès 30, Aspect de la bête pour te battre de près ; avec Survie choisie, il a sa propre touche.
+Avant de commencer : Aspect du faucon (**Shift-R**) pendant que tu tires. Dès 30, Aspect de la bête pour te battre de près ; avec Survie choisie et « Échanger les touches » activé, il a sa propre touche.
 1. Marque du chasseur (**1**). Sans la Marque, Exposition de proie ne marche pas.
 2. Le familier d'abord (**Ctrl-1**).
 3. Morsure de serpent (**2**), puis Tir des arcanes (**3**) pendant que l'ennemi arrive, ou pendant que tu marches vers lui.

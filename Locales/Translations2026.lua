@@ -21743,8 +21743,8 @@ if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 	FTRAIN_ALL_BUSY = "Lerne...",
 	FTRAIN_ALL_CONFIRM_FMT = "Noch einmal klicken: %d Zauber, %s",
 	-- 30 Nov 2026 (release check C1).
-	FBLOCK_MACRO_SHORT_MO_FMT = "Taste %s: Ihr Makro war mit Mouseover zu lang, deshalb ist es ohne Mouseover gebaut.",
-	FBLOCK_MACRO_SHORT_SEQ_FMT = "Taste %s: Ihr Makro war zu lang, deshalb bringt es dich im Kampf nicht mehr in deine Gestalt zurück. Nimm dafür deine Gestalt-Taste.",
+	FBLOCK_MACRO_SHORT_MO_FMT = "Taste %s: Das Makro war mit Mouseover zu lang, deshalb ist es ohne Mouseover gebaut.",
+	FBLOCK_MACRO_SHORT_SEQ_FMT = "Taste %s: Das Makro war zu lang, deshalb bringt es dich im Kampf nicht mehr in deine Gestalt zurück. Nimm dafür deine Gestalt-Taste.",
 	FTRAIN_ALL_NONE = "Hier gibt es gerade nichts, das du lernen und bezahlen kannst.",
 	FTRAIN_ALL_SHORT_FMT = "Für %d weitere reicht dein Geld nicht.",
 	FTRAIN_ALL_DONE_FMT = "%d bei deinem Lehrer gelernt, für %s.",
@@ -21769,7 +21769,7 @@ if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 	FTRAIN_ALL_BUSY = "Apprentissage...",
 	FTRAIN_ALL_CONFIRM_FMT = "Clique encore : %d sorts, %s",
 	-- 30 Nov 2026 (release check C1).
-	FBLOCK_MACRO_SHORT_MO_FMT = "Touche %s : sa macro était trop longue avec le survol, elle est donc faite sans survol.",
+	FBLOCK_MACRO_SHORT_MO_FMT = "Touche %s : sa macro était trop longue avec le mouseover, elle est donc faite sans mouseover.",
 	FBLOCK_MACRO_SHORT_SEQ_FMT = "Touche %s : sa macro était trop longue, donc en combat elle ne te remet plus dans ta forme. Utilise ta touche de forme pour ça.",
 	FTRAIN_ALL_NONE = "Rien ici pour l'instant que tu puisses apprendre et payer.",
 	FTRAIN_ALL_SHORT_FMT = "%d de plus que ce que ton argent permet.",

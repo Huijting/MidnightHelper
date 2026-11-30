@@ -613,7 +613,7 @@ Varios enemigos: Nova de Escarcha (**V**), Fogonazo (**Shift-4**, desde el 16), 
 **Cada 10 niveles:**
 - 10: Nova de Escarcha (**V**). Primer talento: Acelerante (Bola de Fuego se lanza más rápido). Luego Ignición e Impacto (talentos) en el 15, Fogonazo (**Shift-4**) en el 16. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
 - 20: Piroexplosión (**4**, un talento): 6 segundos de lanzamiento, así que solo para abrir. Traslación (**R**), Evocación (**F1**), Resguardo contra el Fuego (**F4**), Escudo de maná (**Z**). Luego Agostar (**Ctrl-1**) en el 22, Contrahechizo (**E**) en el 24, Calentamiento (un talento, pasivo; necesitas Piroexplosión antes) en el 25: un crítico con Bola de Fuego, Descarga de Pirofrío, Explosión de Fuego o Agostar hace tu siguiente Piroexplosión un 25% más rápida, hasta 3 acumulaciones.
-- 30: Ola explosiva (**F3**, un talento): instantánea, a tu alrededor; los enemigos van un 50% más lentos durante 6 segundos. Masa crítica (un talento). Armadura de hielo (**Shift-Z**). Luego Poder de Fuego (un talento) en el 35.
+- 30: Ola explosiva (**F3**, un talento): instantánea, a tu alrededor; los enemigos van un 50% más lentos durante 6 segundos. Masa crítica (un talento). Armadura de hielo (**Shift-Z**). Luego Poder de fuego (un talento) en el 35.
 - 40: Combustión (**Q**, un talento; necesitas Masa crítica antes). Descarga de Pirofrío ocupa **Ctrl-3**: pon tu varita (Disparar) en tu propia tecla Alt.
 - 50: rangos más fuertes de Bola de Fuego, Piroexplosión, Ola explosiva y Descarga de Pirofrío; nada nuevo para este rol.
 - 60: otra vez rangos más fuertes; nada nuevo para este rol.
@@ -824,7 +824,7 @@ Antes de empezar: activa Aspecto del halcón (**Shift-R**) y Aura de disparo cer
 			{ band = 3, title = "Supervivencia: daño cuerpo a cuerpo, con trampas", body = [[
 Desde el nivel 10 (tu mascota); Golpe de raptor lo tienes desde el nivel 1. El juego de verdad de Supervivencia empieza hacia el 30. En Forever este es el Cazador cuerpo a cuerpo: Golpe de raptor, Mordedura de mangosta, Contraataque y Patada de zancudo, más trampas. Conservas tu mascota y tu arma a distancia: abre desde lejos, y luego acércate. Las guías dicen que es el más lento de los tres para subir de nivel; hasta el 30, más o menos, juegas como cualquier Cazador (mascota al ataque, disparar). Cuesta mucho maná, y un gran golpe tuyo puede quitarle el enemigo a tu mascota. Las guías no se ponen de acuerdo sobre cuál es la mejor arma cuerpo a cuerpo.
 **Orden sencillo:**
-Antes de empezar: Aspecto del halcón (**Shift-R**) mientras disparas. Desde el 30, Aspecto de la bestia para luchar de cerca; con Supervivencia elegida tiene su propia tecla.
+Antes de empezar: Aspecto del halcón (**Shift-R**) mientras disparas. Desde el 30, Aspecto de la bestia para luchar de cerca; con Supervivencia elegida e "Intercambiar teclas" activado tiene su propia tecla.
 1. Marca del cazador (**1**). Sin la Marca, Exponer presa no funciona.
 2. Mascota al ataque (**Ctrl-1**).
 3. Picadura de serpiente (**2**), y luego Disparo Arcano (**3**) mientras el enemigo se acerca, o mientras caminas hacia él.

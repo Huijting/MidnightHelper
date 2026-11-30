@@ -21,6 +21,15 @@ altijd aan), een lint/class_check-controle per taal op macrolengte (Sparring vro
 Prowl fr/es/pt/ru, ECLIPSE-lidwoord, ru AUTO, nl yards, Judgement-zin in 6 talen) door mh-writer verwerkt. Open: Oath
 of Light 1 uur (Wowhead) of 5 min (DB2) → TESTLIJST.
 **Cat → Shred** (IDEEEN): `CheckReqLearned` meldt één keer in chat welke trainer-spells een nieuw geleerde spell opent.
+**Releasecheck ronde 2** (`...\releasecheck2-code-30-11.md`, `...\releasecheck2-teksten-30-11.md`, Fable): geen Lua-fout.
+Gerepareerd: N1 Cat→Shred-regel ook bij level-up (nu alleen bij een req-spell die je NET leerde: `AllReq`), N2 "Show the
+way" volgt ook een andere keten (`follow.chain`), N3 heal-regel: rij-vorm voor "leaves", terug-vorm voor "back", N4/N5
+macro-te-lang-regel per soort en alleen bij echt schrijven (`SayShortened` in ForeverEnsureMacro); tekst: ru Ignite
+(Воспламенение, GEMETEN), esMX Poder de fuego, fr Morsure du froid (elle), es "salgan", de "Das Makro", fr mouseover,
+Hunter regel 831 "Swap keys on" (8 talen). Open: N6 (12x4 + Frenzied Regeneration + mouseover: mouseover valt weg, keuze),
+T3 Paladin met Voice of Truth 13 voor 12 plekken, Engelse twijfels (Ice Lance in de Frost "50"-regel, Frost-richting-zin
+zonder "Swap keys", Improved Channeling pas met 5 punten), pt "jardas". De lint gaf één keer 2 FOUT met Warrior-macro's in
+een Druid-scherm terwijl de stop-hook van de sparring-chat tegelijk lintte; los en opnieuw: 0 FOUT (AFGELEID: gelijktijdig).
 
 ## ▶▶▶ 30 nov (Bouwchat 30-11): Warlock-controleronde gebouwd (A 12 FOUT/12 TWIJFEL, B 24 bevestigd + N1-N7) + Rogue-toetsvolgorde (`/reload`; geen tag)
 

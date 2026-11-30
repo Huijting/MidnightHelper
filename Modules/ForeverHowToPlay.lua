@@ -828,7 +828,7 @@ Before you start: Aspect of the Hawk (**Shift-R**) and Trueshot Aura (**Shift-X*
 		{ band = 3, title = "Survival: damage up close, with traps", body = [[
 From level 10 (your pet); Raptor Strike you have from level 1. The real Survival play starts around 30. In Forever this is the melee Hunter: Raptor Strike, Mongoose Bite, Counterattack and Strider Kick, plus traps. You keep your pet and your ranged weapon: open from a distance, then step in. The guides call it the slowest of the three to level; until about 30 you play like any Hunter (pet in, shoot). It costs a lot of mana, and a big hit from you can pull the enemy off your pet. The guides disagree on which melee weapon is best.
 **Simple order:**
-Before you start: Aspect of the Hawk (**Shift-R**) while you shoot. From 30, Aspect of the Beast for fighting up close; with Survival chosen it has its own key.
+Before you start: Aspect of the Hawk (**Shift-R**) while you shoot. From 30, Aspect of the Beast for fighting up close; with Survival chosen and "Swap keys" on it has its own key.
 1. Hunter's Mark (**1**). Without the Mark, Expose Prey does not work.
 2. Pet in (**Ctrl-1**).
 3. Serpent Sting (**2**), then Arcane Shot (**3**) while the enemy comes, or while you walk to it.
@@ -2681,22 +2681,48 @@ local function NewTrainerSpellsByReq(lvl)
 	end
 	return by
 end
+-- Release check 2 N1: every `req` spell of the class's trainer data (all levels), so a level-up that opens a spell
+-- behind a req you knew long ago (Whirlwind behind Berserker Stance) says nothing: only a req you just LEARNED counts.
+local allReq
+local function AllReq()
+	if allReq then
+		return allReq
+	end
+	local ok, out = pcall(ns.ForeverTrainerCompute or function() end, 60)
+	if not (ok and type(out) == "table") then
+		return {}
+	end
+	allReq = {}
+	for _, e in ipairs(out.now or {}) do
+		for _, r in ipairs(e.req or {}) do
+			allReq[r] = true
+		end
+	end
+	return allReq
+end
 local function CheckReqLearned()
 	local lvl = UnitLevel and UnitLevel("player")
-	if type(lvl) ~= "number" then
+	if type(lvl) ~= "number" or lvl < 1 then
 		return
 	end
 	local by = NewTrainerSpellsByReq(lvl)
 	local first = reqSeen == nil
 	reqSeen = reqSeen or {}
-	for r, names in pairs(by) do
-		if not reqSeen[r] then
-			reqSeen[r] = true
-			if not first then
-				local rn = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(r)) or EnglishOf(r) or "?"
-				table.sort(names)
-				print("|cff4fc3f7Midnight Helper|r: " .. ns:L("FHOWTO_REQ_LEARNED_FMT"):format(rn, table.concat(names, ", ")))
-			end
+	local learned = {}
+	for r in pairs(AllReq()) do
+		local known = KnownAny({ r }) and true or false
+		if known and reqSeen[r] == false then
+			learned[#learned + 1] = r
+		end
+		reqSeen[r] = known
+	end
+	table.sort(learned)
+	for _, r in ipairs(learned) do
+		local names = by[r]
+		if names and not first then
+			local rn = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(r)) or EnglishOf(r) or "?"
+			table.sort(names)
+			print("|cff4fc3f7Midnight Helper|r: " .. ns:L("FHOWTO_REQ_LEARNED_FMT"):format(rn, table.concat(names, ", ")))
 		end
 	end
 end
@@ -3540,12 +3566,16 @@ local function EarlyBlock(token, opt)
 			local fr = form == "bear" and formBy and formBy["Frenzied Regeneration"]
 			local fk, ht = nil, now.byEn["Healing Touch"]
 			-- release check B1 (30 Nov 2026): name the form the key really goes back to (the last one you were in)
+			-- Release check 2 N3: fk = the form of this row (what C leaves, the "weak" tip); fb = where C goes back.
 			local back = fh.back and ns.ForeverHealBackForm and ns.ForeverHealBackForm()
-			for _, f in ipairs({ back and FORM_SPELLS[back] and back or form, form }) do
-				for _, n in ipairs(FORM_SPELLS[f]) do
-					fk = fk or now.byEn[n] or (now.alt and now.alt[n])
-				end
+			local fb
+			for _, n in ipairs(FORM_SPELLS[form]) do
+				fk = fk or now.byEn[n] or (now.alt and now.alt[n])
 			end
+			for _, n in ipairs((back and FORM_SPELLS[back]) or {}) do
+				fb = fb or now.byEn[n] or (now.alt and now.alt[n])
+			end
+			fb = fb or fk
 			if fr then
 				Situ(ns:L("FHOWTO_EARLY_HEAL_FMT"):format(fr.name .. " (**" .. fr.label .. "**)"), { fr },
 					ns:L("FHOWTO_EARLY_HEAL_GROUP"))
@@ -3563,8 +3593,8 @@ local function EarlyBlock(token, opt)
 				end
 				if fh.back then
 					-- 30 Nov 2026 (Rob's option B): in a fight C again = back into the form; if not, Ctrl-1/Ctrl-2.
-					Situ(ns:L("FHOWTO_EARLY_HEAL_BACK_FMT"):format(key, fk.name, fh.name, key, fk.name,
-						"**" .. fk.label .. "**", key, ht.name), { fh }, tip)
+					Situ(ns:L("FHOWTO_EARLY_HEAL_BACK_FMT"):format(key, fk.name, fh.name, key, fb.name,
+						"**" .. fb.label .. "**", key, ht.name), { fh }, tip)
 				else
 					Situ(ns:L("FHOWTO_EARLY_HEAL_FORM_FMT"):format(key, fk.name, fh.name, key, ht.name, fk.name,
 						"**" .. fk.label .. "**"), { fh }, tip)

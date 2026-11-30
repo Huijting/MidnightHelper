@@ -823,7 +823,7 @@ Antes de começar: Aspecto do Falcão (**Shift-R**) e Aura de Tiro Certeiro (**S
 			{ band = 3, title = "Sobrevivência: dano de perto, com armadilhas", body = [[
 A partir do nível 10 (seu ajudante); Golpe do Raptor você tem desde o nível 1. O jogo de Sobrevivência de verdade começa por volta do 30. No Forever, este é o Caçador corpo a corpo: Golpe do Raptor, Mordida de Mangusto, Contra-ataque e Chute de Moa, mais armadilhas. Você fica com seu ajudante e sua arma de longo alcance: abra de longe, depois chegue perto. Os guias dizem que é a mais lenta das três para subir de nível; até mais ou menos o 30 você joga como qualquer Caçador (ajudante na frente, atirar). Ela custa muita mana, e um golpe grande seu pode tirar o inimigo do seu ajudante. Os guias não concordam sobre qual arma corpo a corpo é a melhor.
 **Ordem simples:**
-Antes de começar: Aspecto do Falcão (**Shift-R**) enquanto você atira. A partir do 30, Aspecto da Fera para lutar de perto; com Sobrevivência escolhida, ele tem tecla própria.
+Antes de começar: Aspecto do Falcão (**Shift-R**) enquanto você atira. A partir do 30, Aspecto da Fera para lutar de perto; com Sobrevivência escolhida e "Trocar teclas" ligado, ele tem tecla própria.
 1. Marca do Caçador (**1**). Sem a Marca, Expor Presa não funciona.
 2. Ajudante na frente (**Ctrl-1**).
 3. Picada de Serpente (**2**), depois Tiro Arcano (**3**) enquanto o inimigo vem, ou enquanto você anda até ele.

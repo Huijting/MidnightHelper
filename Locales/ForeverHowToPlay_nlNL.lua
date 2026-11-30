@@ -816,7 +816,7 @@ Vooraf: Aspect of the Hawk (**Shift-R**) en Trueshot Aura (**Shift-X**, vanaf 25
 			{ band = 3, title = "Survival: schade van dichtbij, met traps", body = [[
 Vanaf level 10 (je pet); Raptor Strike heb je vanaf level 1. Het echte Survival-spel begint rond 30. In Forever is dit de melee-Hunter: Raptor Strike, Mongoose Bite, Counterattack en Strider Kick, plus traps. Je houdt je pet en je schietwapen: open van een afstand, stap dan in. De gidsen noemen hem de traagste van de drie om te levelen; tot ongeveer 30 speel je als elke andere Hunter (pet erop, schieten). Hij kost veel mana, en een grote klap van jou kan de vijand van je pet af trekken. De gidsen zijn het oneens over welk melee-wapen het best is.
 **Simpele volgorde:**
-Vooraf: Aspect of the Hawk (**Shift-R**) zolang je schiet. Vanaf 30 Aspect of the Beast om van dichtbij te vechten; met Survival gekozen heeft hij een eigen toets.
+Vooraf: Aspect of the Hawk (**Shift-R**) zolang je schiet. Vanaf 30 Aspect of the Beast om van dichtbij te vechten; met Survival gekozen en "Toetsen ruilen" aan heeft hij een eigen toets.
 1. Hunter's Mark (**1**). Zonder de Mark werkt Expose Prey niet.
 2. Pet erop (**Ctrl-1**).
 3. Serpent Sting (**2**), dan Arcane Shot (**3**) terwijl de vijand komt, of terwijl jij erheen loopt.

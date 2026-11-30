@@ -3666,7 +3666,15 @@ local function FollowStep()
 		FollowWhy("stopped: another route took the arrow (" .. tostring(lt.via) .. ")")
 		return
 	end
+	-- release check 2 N2: a chain picked by its own "Show the way" is followed by its own steps
 	local c, s = NowPick()
+	if follow.chain then
+		c = follow.chain
+		s = Step(c)
+		if not s then
+			c = nil
+		end
+	end
 	if not c then
 		follow = nil
 		FollowWhy("stopped: no class quest step left")
@@ -3785,7 +3793,11 @@ function ns.ForeverClassQuestList()
 				if nc == c and ns.ForeverClassQuestGo then
 					return ns.ForeverClassQuestGo()
 				end
-				return GoPlace(p, line)
+				-- release check 2 N2: another chain (the Cat Form row while an older chain is open) is followed too
+				local ok = GoPlace(p, line)
+				follow = ok and { id = StepId(c, s), chain = c } or nil
+				FollowWhy(ok and ("following " .. tostring(c.key) .. " from " .. follow.id) or "not following")
+				return ok
 			end
 		elseif e.state == "later" then
 			p = LivePlace(c.quests[1] and c.quests[1].from)
