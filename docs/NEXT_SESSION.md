@@ -1,5 +1,20 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): Rogue-controleronde gebouwd (A 9 FOUT/9 TWIJFEL, B 18 bevestigd + N1-N5) (`/reload`; geen tag)
+
+Vaste ja + Robs keuzes 1-13 "jouw advies" in B's vorm (Sparring). `ForeverHowToPlay.lua` `ORDER_EXTRA.ROGUE`:
+opener-regels Garrote (Assa/Combat "from behind"; Sub `GARROTE_SUB_FMT` met Dirty Deeds via `after = { 14082 }`, esMX
+heeft een eigen naam), Ambush (Assa), Cheap Shot ("from Stealth"; buiten Stealth is V Kidney Shot), Sap; Kick
+(interrupt); Vanish (trouble), Adrenaline Rush (strong, uit de AoE-rij), Preparation (`PREP_FMT`, names Vanish/Evasion),
+Cold Blood (`COLDBLOOD_FMT`, after Eviscerate); nieuw veld `replaces` (Mutilate/Hemorrhage → weg met Backstab en
+Sinister Strike, code van ronde B); `FINISHER`-tooltip "build combo points first" (`FINISHER_TIP`, alleen data.tips);
+AoE Combat `drop1` Blade Flurry; `DEFAULT_BAND.ROGUE = 2`; `QUEST_WANT.ROGUE = Poisons`. `ForeverTrainerData.lua`:
+Mutilate rang 2 `req = { 399956 }` (was 1310706, geen SpellName). Tekst: Swap keys, klasse-volgorde Backstab vóór
+Eviscerate, Garrote van achteren, from N, Sub Garrote-opener (Icy Veins), Ghostly Strike → Garrote, Death Mark
+hoofd-finisher, Sprint uit Sub stap 8. GEMETEN: `rogueB_counts.txt` (2400 schermen, 0 fouten): openers 0x in een rij,
+Kick 1568 schermen, Mutilate/Hemorrhage + Backstab 0 rijen, Blade Flurry 1 vijand 0, max 7 regels onder "When needed";
+class_check Rogue 0 FOUT. Clientnamen Dirty Deeds/Garrote/Ambush GEMETEN per taal.
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): Hunter-controleronde gebouwd (A 5 FOUT/12 TWIJFEL, B 17 bevestigd + N1-N4) (`/reload`; geen tag)
 
 Vaste ja + Robs keuzes 1-12 "jouw advies" (Sparring). `ForeverHowToPlay.lua`: situ-regels Feign Death/Deterrence

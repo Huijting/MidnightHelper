@@ -964,7 +964,9 @@ ns.FOREVER_TRAINER_SPELLS = {
 		{ l = 50, id = 11268, c = 44000, n = "Ambush", req = { 11267 } },
 		{ l = 50, id = 3421, c = 44000, n = "Crippling Poison II" },
 		{ l = 50, id = 8643, c = 44000, n = "Kidney Shot", req = { 408 } },
-		{ l = 50, id = 1241582, c = 44000, n = "Mutilate", req = { 1310706 } },
+		-- 30 Nov 2026 (Rogue check F7, both rounds GEMETEN): the source had req 1310706, which has no SpellName row
+		-- (SkillLineAbility AcquireMethod 3); DB2 SkillLineAbility 1241582 SupercedesSpell = 399956 (Mutilate rank 1).
+		{ l = 50, id = 1241582, c = 44000, n = "Mutilate", req = { 399956 } },
 		{ l = 52, id = 11280, c = 45000, n = "Backstab", req = { 11279 } },
 		{ l = 52, id = 11303, c = 45000, n = "Feint", req = { 8637 } },
 		{ l = 52, id = 11342, c = 45000, n = "Instant Poison V" },

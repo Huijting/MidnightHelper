@@ -262,7 +262,7 @@ El Pícaro tiene **Energía** en lugar de maná. La Energía se rellena sola, y 
 - Antes de conocer el hechizo Sigilo, la tecla simplemente mantiene su hechizo normal.
 Golpes como Golpe siniestro te dan **puntos de combo** (hasta 5). Un **remate** es un golpe que gasta todos tus puntos de combo: Eviscerar (**4**), Hacer picadillo (**Shift-4**) y Ruptura (**5**). Más puntos lo hacen más fuerte.]] },
 		{ "Niveles 1-10: tus botones", [[
-- **1** = Golpe siniestro (nivel 1): tu golpe principal. Con Hemorragia (Sutileza, como pronto en el 30) o Mutilar (Asesinato, como pronto en el 40), los dos talentos, ese ocupa la tecla 1, y Golpe siniestro pasa a 3.
+- **1** = Golpe siniestro (nivel 1): tu golpe principal. Con Hemorragia (Sutileza, como pronto en el 30) o Mutilar (Asesinato, como pronto en el 40), los dos talentos, ese ocupa la tecla 1, y Golpe siniestro pasa a 3 (salvo que hayas desactivado "Intercambiar teclas").
 - **4** = Eviscerar (1): tu remate principal.
 - **Shift-R** = Sigilo (1): avanzar a escondidas. Púlsalo otra vez para salir de Sigilo. Después de salir de Sigilo, no puedes volver a entrar durante 10 segundos.
 - **Shift-2** = Lanzar (1): un lanzamiento a distancia. Necesitas un arma arrojadiza (como cuchillos arrojadizos) en tu ranura de arma a distancia. Con un arma de fuego, un arco o una ballesta equipados, la tecla dispara con eso.
@@ -276,19 +276,19 @@ Golpes como Golpe siniestro te dan **puntos de combo** (hasta 5). Un **remate** 
 - **F4** = la cura con el tiempo de tu raza, si tiene una: Canibalizar (No-muerto; solo cerca de un cadáver Humanoide o No-muerto), Regeneración rápida (Trol; se detiene cuando te mueves, actúas o recibes daño), Leer línea Ley (Cielonato de la Orden Eminente).
 - **Shift-E** = el hechizo de tu raza (por ejemplo Fusión de las Sombras para un Elfo de la noche, Furia sangrienta para un Orco).]] },
 		{ "Orden sencillo", [[
-Sigilo (Shift-R) y acércate al enemigo. Golpe siniestro (1) unas cuantas veces, y luego Eviscerar (4). Con una daga y detrás del enemigo: Puñalada (2). A partir del nivel 10: mantén activo Hacer picadillo (Shift-4).]] },
+Sigilo (Shift-R) y acércate al enemigo. Golpe siniestro (1) unas cuantas veces (con una daga y detrás del enemigo: Puñalada (2) en su lugar), y luego Eviscerar (4). A partir del nivel 10: mantén activo Hacer picadillo (Shift-4).]] },
 		{ "Lo que llega después", [[
 - 12: Patada en E: tu **interrupción** (detiene el hechizo de un enemigo). 14: Exponer armadura en Shift-Z, Garrote en 1 en Sigilo.
 - 16: Amago en F (fuera de Sigilo). Baja tu **amenaza**: las ganas que tiene el enemigo de atacarte. Ganzúa (bloque D).
 - 18: Emboscada en 2 en Sigilo (daga, desde detrás). 20: Ruptura en 5. Venenos (de una misión; mira más abajo).
 - 22: Distraer en Shift-F, Esfumar en X (tu huida; cada uso gasta unas Partículas cegadoras, un objeto de tus bolsas). 24: Apuñalar en Shift-3 (un golpe con tu arma de la mano izquierda, así que necesitas un arma en cada mano; reutilización de 10 segundos; te devuelve 15 de Energía).
 - 26: Golpe bajo en V en Sigilo: un **aturdimiento** (el enemigo no puede moverse ni actuar durante unos segundos). 30: Golpe a los riñones en V fuera de Sigilo. Desactivar trampa (bloque D). 34: Ceguera en Shift-V (gasta un Polvo cegador).
-- Talentos: Estocada en Shift-F1 y Premeditación en Shift-C, como pronto en el 20. Sangre fría en F1 y Golpe fantasmal en Shift-X, 25. Ráfaga con espada en Shift-1 (golpea a más enemigos), Preparación en F3 (reinicia la reutilización de tus otros hechizos de Pícaro, como Evasión, Correr y Esfumar), Hemorragia en 1, 30. Mutilar en 1, Subidón de adrenalina o Marca de muerte (a partir del Rango 2: Marca de la muerte) en Q, 40. Con Hemorragia o Mutilar en 1, Golpe siniestro pasa a 3.]] },
+- Talentos: Estocada en Shift-F1 y Premeditación en Shift-C, como pronto en el 20. Sangre fría en F1 y Golpe fantasmal en Shift-X, 25. Ráfaga con espada en Shift-1 (golpea a más enemigos), Preparación en F3 (reinicia la reutilización de tus otros hechizos de Pícaro, como Evasión, Correr y Esfumar), Hemorragia en 1, 30. Mutilar en 1, Subidón de adrenalina o Marca de muerte (a partir del Rango 2: Marca de la muerte) en Q, 40. Con Hemorragia o Mutilar en 1, Golpe siniestro pasa a 3 (salvo que hayas desactivado "Intercambiar teclas").]] },
 		{ "Errores de principiante", [[
 - Pulsar una apertura fuera de Sigilo. Garrote, Emboscada, Golpe bajo, Zapar y Robar necesitan Sigilo. Fuera de Sigilo, la misma tecla lanza su hechizo normal.
 - Pulsar Sigilo otra vez sin querer. Eso termina el Sigilo, y no puedes volver a entrar durante 10 segundos.
 - Elfo de la noche: Fusión de las Sombras es el hechizo de tu raza, no el Sigilo de tu clase. Para tus aperturas, usa Sigilo (Shift-R).
-- Puñalada y Emboscada de frente, o sin daga. Las dos necesitan una daga, y tienes que estar detrás del enemigo.
+- Puñalada, Emboscada o Garrote de frente, o Puñalada y Emboscada sin daga. Puñalada y Emboscada necesitan una daga, y para las tres tienes que estar detrás del enemigo (con el talento de Sutileza Trabajos sucios, Garrote funciona también de frente).
 - Golpear a un enemigo que sacaste del combate con Incapacitación o Zapar. Cualquier daño lo despierta.
 - Zapar contra una bestia o contra un enemigo que ya está luchando. Zapar solo funciona contra humanoides, antes del combate.
 - Esfumar o Ceguera sin polvo en tus bolsas. Esfumar necesita unas Partículas cegadoras, Ceguera necesita un Polvo cegador.
@@ -718,11 +718,11 @@ Desde el nivel 1 (Golpe siniestro y Eviscerar). Luchas cuerpo a cuerpo, con daga
 **Orden sencillo:**
 1. Desde el 20: veneno en las dos armas (objetos, en el bloque D).
 2. Espera a tener la Energía llena. Desde el 18 (Disposición) tu primer ataque cuesta entonces 10 de Energía menos.
-3. Sigilo (**Shift-R**), ponte detrás del enemigo. **Sigilo** = avanzar a escondidas, para que el enemigo no te vea. Abre con Emboscada (**2**, desde el 18, daga en tu mano principal) o Garrote (**1**, desde el 14). Enemigo fuerte, desde el 26: Golpe bajo (**V**), un aturdimiento de 4 segundos.
-4. Puntos de combo: Puñalada (**2**) cuando estás detrás del enemigo; si no, Golpe siniestro (**1**). Desde el 40: Mutilar (**1**), 2 puntos cada vez.
+3. Sigilo (**Shift-R**), ponte detrás del enemigo. **Sigilo** = avanzar a escondidas, para que el enemigo no te vea. Abre con Emboscada (**2**, desde el 18, daga en tu mano principal) o Garrote (**1**, desde el 14). Enemigo fuerte: Golpe bajo (**V**, desde el 26), un aturdimiento de 4 segundos.
+4. Puntos de combo: Puñalada (**2**, desde el 4) cuando estás detrás del enemigo; si no, Golpe siniestro (**1**). Mutilar (**1**, desde el 40), 2 puntos cada vez; desde entonces es tu único golpe para puntos de combo.
 5. Apuñalar (**Shift-3**, desde el 24) cada vez que esté listo. Con Veneno (desde el 30), cada Apuñalar hace tu veneno más fuerte durante 6 segundos.
-6. Remate: Hacer picadillo (**Shift-4**) en un combate largo; si no, Eviscerar (**4**) con 5 puntos. Ruptura (**5**, desde el 20) contra un enemigo que va a vivir mucho (un élite, un jefe).
-7. Sangre fría (**F1**, desde el 25) justo antes de un Eviscerar con 5 puntos.
+6. Remate: Hacer picadillo (**Shift-4**, desde el 10) en un combate largo; si no, Eviscerar (**4**) con 5 puntos de combo. Ruptura (**5**, desde el 20) contra un enemigo que va a vivir mucho (un élite, un jefe).
+7. Sangre fría (**F1**, desde el 25) cada vez que esté lista, justo antes de un Eviscerar con 5 puntos de combo.
 **Cada 10 niveles:**
 - 10: ya tienes Golpe siniestro (**1**), Eviscerar (**4**), Puñalada (**2**), Sigilo (**Shift-R**), Incapacitación (**Shift-Q**) y Evasión (**Z**). Nuevo en el 10: Hacer picadillo (**Shift-4**), Correr (**R**), Zapar (**Shift-Q** en Sigilo), y un arma en cada mano (Doble empuñadura). Luego Patada (**E**) en el 12, Garrote (**1** en Sigilo) y Exponer armadura (**Shift-Z**) en el 14, Amago (**F**) en el 16, Emboscada (**2** en Sigilo) y Disposición (pasivo) en el 18.
 - 20: Ruptura (**5**). Venenos, de una misión. Luego Esfumar (**X**) en el 22, Apuñalar (**Shift-3**) en el 24, Sangre fría (**F1**, un talento) en el 25: tu siguiente Golpe siniestro, Puñalada, Emboscada, Eviscerar o Mutilar es crítico seguro (**crítico** = un golpe de suerte, más fuerte); reutilización de 3 minutos. Golpe bajo (**V** en Sigilo) en el 26. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
@@ -738,12 +738,12 @@ Desde el nivel 1 (Golpe siniestro y Eviscerar). Luchas cuerpo a cuerpo, con daga
 Desde el nivel 1 (Golpe siniestro y Eviscerar). No tienes que estar detrás del enemigo: tu golpe principal es Golpe siniestro. Funciona con cualquier arma de una mano: una espada, un hacha, una maza, un arma de puño o una daga. Varias guías dicen que Combate es el árbol más fácil para subir de nivel en solitario. Aconsejan un arma lenta en tu mano principal y una rápida en la otra mano. Usas **Energía**, que se rellena sola; tus golpes dan **puntos de combo**, y un **remate** los gasta. Ráfaga con espada (como pronto en el 30) es lo único que tiene un Pícaro contra dos enemigos a la vez.
 **Orden sencillo:**
 1. Espera a tener la Energía llena (Disposición, desde el 18).
-2. Abre desde Sigilo (**Shift-R**) con Garrote (**1**, desde el 14), o desde el 26 con Golpe bajo (**V**). También está bien acercarte y atacar sin más.
+2. Abre desde Sigilo (**Shift-R**) con Garrote (**1**, desde el 14) desde detrás del enemigo, o con Golpe bajo (**V**, desde el 26). También está bien acercarte y atacar sin más.
 3. Golpe siniestro (**1**) para puntos de combo.
 4. Estocada (**Shift-F1**, desde el 20) en cuanto se ilumine: eso pasa después de que pares un ataque.
 5. Apuñalar (**Shift-3**, desde el 24) cuando esté listo.
-6. Remate: Hacer picadillo (**Shift-4**) en un combate largo; si no, Eviscerar (**4**) con 5 puntos. Las guías no coinciden en lo pronto que hay que mantener activo Hacer picadillo.
-7. Dos enemigos: Ráfaga con espada (**Shift-1**, desde el 30). Desde el 40, junto con Subidón de adrenalina (**Q**) para un combate duro. ¿Vas perdiendo? Evasión (**Z**).
+6. Remate: Hacer picadillo (**Shift-4**, desde el 10) en un combate largo; si no, Eviscerar (**4**) con 5 puntos de combo. Las guías no coinciden en lo pronto que hay que mantener activo Hacer picadillo.
+7. Dos enemigos: Ráfaga con espada (**Shift-1**, desde el 30). Un combate duro: Subidón de adrenalina (**Q**, desde el 40). ¿Vas perdiendo? Evasión (**Z**, desde el 8).
 **Cada 10 niveles:**
 - 10: ya tienes Golpe siniestro (**1**), Eviscerar (**4**), Sigilo (**Shift-R**), Incapacitación (**Shift-Q**) y Evasión (**Z**). Nuevo en el 10: Hacer picadillo (**Shift-4**), Correr (**R**), Zapar (**Shift-Q** en Sigilo), y un arma en cada mano. Luego Patada (**E**) en el 12, Garrote (**1** en Sigilo) y Exponer armadura (**Shift-Z**) en el 14, Amago (**F**) en el 16, Disposición (pasivo) en el 18.
 - 20: Estocada (**Shift-F1**, un talento; antes necesitas Desvío): solo funciona justo después de parar un ataque. 10 de Energía, y el enemigo queda desarmado durante 6 segundos. Ruptura (**5**), y Venenos de una misión. Luego Esfumar (**X**) en el 22, Apuñalar (**Shift-3**) en el 24, Ejecución impecable (un talento, pasivo) en el 25: Eviscerar cuesta 15 de Energía menos. Golpe bajo (**V** en Sigilo) en el 26. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
@@ -756,16 +756,15 @@ Desde el nivel 1 (Golpe siniestro y Eviscerar). No tienes que estar detrás del 
 - Pulsar Estocada cuando no has parado nada. Solo funciona justo después de parar.
 - Puñalada o Emboscada con una espada, un hacha o una maza. Las dos necesitan una daga en tu mano principal.]] },
 			{ band = 3, title = "Sutileza: golpear desde Sigilo", body = [[
-Desde el nivel 1 (Golpe siniestro y Sigilo). Este árbol lucha desde Sigilo: un primer golpe fuerte, y muchos puntos de combo antes de que el combate empiece de verdad. **Sigilo** = avanzar a escondidas, para que el enemigo no te vea. Las guías dicen que subir de nivel en solitario va más lento que con Combate. Hemorragia es un talento, como pronto en el 30: barato, de frente, con cualquier arma, pero con una daga pega más fuerte.Marca de muerte es un talento, como pronto en el 40. Emboscada y Puñalada necesitan una daga en tu mano principal; Hemorragia y Golpe fantasmal no.
+Desde el nivel 1 (Golpe siniestro y Sigilo). Este árbol lucha desde Sigilo: un primer golpe fuerte, y muchos puntos de combo antes de que el combate empiece de verdad. **Sigilo** = avanzar a escondidas, para que el enemigo no te vea. Las guías dicen que subir de nivel en solitario va más lento que con Combate. Hemorragia es un talento, como pronto en el 30: barato, de frente, con cualquier arma, pero con una daga pega más fuerte. Marca de muerte es un talento, como pronto en el 40. Emboscada y Puñalada necesitan una daga en tu mano principal; Hemorragia y Golpe fantasmal no.
 **Orden sencillo:**
-1. Sigilo (**Shift-R**). ¿Otro humanoide cerca? Zapar (**Shift-Q**). Zapar no rompe el Sigilo.
+1. Sigilo (**Shift-R**). ¿Otro humanoide cerca? Zapar (**Shift-Q**, desde el 10). Zapar no rompe el Sigilo.
 2. Premeditación (**Shift-C**, desde el 20): 2 puntos de combo en el enemigo. Luego tu primer golpe.
-3. Primer golpe por la espalda: Emboscada (**2**, desde el 18, daga en tu mano principal). Enemigo fuerte, desde el 26: Golpe bajo (**V**), un aturdimiento de 4 segundos. Las guías no coinciden en la mejor apertura.
-4. Golpe fantasmal (**Shift-X**, desde el 25) y Apuñalar (**Shift-3**, desde el 24) cada vez que estén listos.
-5. Puntos de combo: desde el 30, Hemorragia (**1**). Antes: Puñalada (**2**) cuando estás detrás del enemigo; si no, Golpe siniestro (**1**).
-6. Remate: Eviscerar (**4**) cuando el enemigo está casi muerto; Ruptura (**5**) contra un enemigo que va a vivir mucho; Hacer picadillo (**Shift-4**) en un combate largo.
-7. Desde el 40: Marca de muerte (**Q**) en el enemigo más fuerte, mejor mientras Ruptura o Garrote están activos.
-8. Emergencia: Esfumar (**X**). Preparación (**F3**, desde el 30) deja Esfumar, Evasión y Correr listos otra vez enseguida.
+3. Primer golpe: Garrote (**1**, desde el 14), por la espalda hasta que tengas el talento Trabajos sucios. Icy Veins: abre siempre con Garrote; no necesita daga. Con una daga, también sirve Emboscada (**2**, desde el 18) por la espalda. Enemigo fuerte: Golpe bajo (**V**, desde el 26), un aturdimiento de 4 segundos.
+4. Golpe fantasmal (**Shift-X**, desde el 25) y Apuñalar (**Shift-3**, desde el 24) cada vez que estén listos. Después de Golpe fantasmal, Garrote funciona durante 7 segundos sin Sigilo; la tecla 1 de MH no cambia para eso, así que lánzalo desde tu propia barra.
+5. Puntos de combo: Hemorragia (**1**, desde el 30); desde entonces es tu único golpe para puntos de combo. Antes: Puñalada (**2**, desde el 4) cuando estás detrás del enemigo; si no, Golpe siniestro (**1**).
+6. Remate: Marca de muerte (**Q**, desde el 40) es tu remate principal, mejor mientras Ruptura o Garrote están activos. Antes del 40, o mientras está en reutilización: Eviscerar (**4**) cuando el enemigo está casi muerto; Ruptura (**5**, desde el 20) contra un enemigo que va a vivir mucho; Hacer picadillo (**Shift-4**, desde el 10) en un combate largo.
+7. Emergencia: Esfumar (**X**, desde el 22). Preparación (**F3**, desde el 30) deja Esfumar y Evasión listos otra vez enseguida.
 **Cada 10 niveles:**
 - 10: ya tienes Golpe siniestro (**1**), Eviscerar (**4**), Puñalada (**2**), Sigilo (**Shift-R**), Incapacitación (**Shift-Q**) y Evasión (**Z**). Nuevo en el 10: Zapar (**Shift-Q** en Sigilo), Hacer picadillo (**Shift-4**), Correr (**R**), y un arma en cada mano. Luego Patada (**E**) en el 12, Garrote (**1** en Sigilo) en el 14, Amago (**F**) en el 16, Emboscada (**2** en Sigilo) y Disposición (pasivo) en el 18.
 - 20: Premeditación (**Shift-C**, un talento): 2 puntos de combo en tu objetivo; úsalos en 20 segundos, o se pierden; reutilización de 2 minutos. Ruptura (**5**), y Venenos de una misión. Luego Esfumar (**X**) en el 22, Apuñalar (**Shift-3**) en el 24, Golpe fantasmal (**Shift-X**, un talento) en el 25: 40 de Energía, 1 punto de combo, un 15% más de esquivar durante 7 segundos; reutilización de 20 segundos. Golpe bajo (**V** en Sigilo) en el 26. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.

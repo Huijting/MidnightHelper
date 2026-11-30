@@ -258,7 +258,7 @@ O Ladino tem **Energia** em vez de mana. A Energia enche sozinha, rápido: uma b
 - Antes de você conhecer o feitiço Furtividade, a tecla só mantém o feitiço normal dela.
 Golpes como Golpe Sinistro dão **Pontos de Combo** (até 5). Um **finalizador** é um golpe que gasta todos os seus Pontos de Combo: Eviscerar (**4**), Retalhar (**Shift-4**) e Ruptura (**5**). Mais pontos deixam ele mais forte.]] },
 		{ "Níveis 1-10: seus botões", [[
-- **1** = Golpe Sinistro (nível 1): seu golpe principal. Com Hemorragia (Subterfúgio, no mínimo 30) ou Mutilar (Assassinato, no mínimo 40), os dois talentos, esse fica com a tecla 1, e Golpe Sinistro vai para o 3.
+- **1** = Golpe Sinistro (nível 1): seu golpe principal. Com Hemorragia (Subterfúgio, no mínimo 30) ou Mutilar (Assassinato, no mínimo 40), os dois talentos, esse fica com a tecla 1, e Golpe Sinistro vai para o 3 (a não ser que você tenha desligado "Trocar teclas").
 - **4** = Eviscerar (1): seu finalizador principal.
 - **Shift-R** = Furtividade (1): andar escondido. Aperte de novo para sair da Furtividade. Depois de sair da Furtividade, você não pode voltar a ela por 10 segundos.
 - **Shift-2** = Lançar (1): um arremesso de longe. Você precisa de uma arma de arremesso (como facas de arremesso) no espaço de longo alcance. Com arma de fogo, arco ou besta equipado, a tecla atira com ele em vez disso.
@@ -272,19 +272,19 @@ Golpes como Golpe Sinistro dão **Pontos de Combo** (até 5). Um **finalizador**
 - **F4** = a cura ao longo do tempo da sua raça, se ela tiver uma: Canibalizar (Morto-vivo; só perto de um cadáver Humanoide ou Morto-vivo), Regeneração Rápida (Troll; para quando você se move, age ou leva dano), Ler Meridiano (Celonato da Alta Ordem).
 - **Shift-E** = o feitiço da sua raça (por exemplo Fusão Sombria para um Elfo Noturno, Fúria Sangrenta para um Orc).]] },
 		{ "Ordem simples", [[
-Furtividade (Shift-R) e vá até o inimigo. Golpe Sinistro (1) algumas vezes, depois Eviscerar (4). Com uma adaga e atrás do inimigo: Punhalada pelas Costas (2). A partir do nível 10: mantenha Retalhar (Shift-4) ativo.]] },
+Furtividade (Shift-R) e vá até o inimigo. Golpe Sinistro (1) algumas vezes (com uma adaga e atrás do inimigo: Punhalada pelas Costas (2) no lugar), depois Eviscerar (4). A partir do nível 10: mantenha Retalhar (Shift-4) ativo.]] },
 		{ "O que vem depois", [[
 - 12: Chute no E: sua **interrupção** (ela para o feitiço de um inimigo). 14: Expor Armadura no Shift-Z, Garrote no 1 na Furtividade.
 - 16: Finta no F (fora da Furtividade). Ela diminui sua **ameaça**: o quanto o inimigo quer atacar você. Abrir Fechadura (bloco D).
 - 18: Emboscar no 2 na Furtividade (adaga, por trás). 20: Ruptura no 5. Venenos (de uma missão; veja abaixo).
 - 22: Distração no Shift-F, Sumir no X (sua fuga; cada uso custa um Pó de Clarão, um item nas suas bolsas). 24: Estocar no Shift-3 (um golpe com a arma da mão secundária, então você precisa de uma arma em cada mão; recarga de 10 segundos; devolve 15 de Energia).
 - 26: Golpe Baixo no V na Furtividade: um **atordoamento** (o inimigo não pode se mover nem agir por alguns segundos). 30: Golpe no Rim no V fora da Furtividade. Desarmar Armadilha (bloco D). 34: Cegar no Shift-V (custa um Pó Cegante).
-- Talentos: Ripostar no Shift-F1 e Premeditação no Shift-C, no mínimo 20. Sangue Frio no F1 e Golpe Fantasmagórico no Shift-X, 25. Rajada de Lâminas no Shift-1 (atinge mais inimigos), Preparação no F3 (zera o tempo de recarga dos seus outros feitiços de Ladino, como Evasão, Disparada e Sumir), Hemorragia no 1, 30. Mutilar no 1, Adrenalina ou Marca da Morte no Q, 40. Com Hemorragia ou Mutilar no 1, Golpe Sinistro vai para o 3.]] },
+- Talentos: Ripostar no Shift-F1 e Premeditação no Shift-C, no mínimo 20. Sangue Frio no F1 e Golpe Fantasmagórico no Shift-X, 25. Rajada de Lâminas no Shift-1 (atinge mais inimigos), Preparação no F3 (zera o tempo de recarga dos seus outros feitiços de Ladino, como Evasão, Disparada e Sumir), Hemorragia no 1, 30. Mutilar no 1, Adrenalina ou Marca da Morte no Q, 40. Com Hemorragia ou Mutilar no 1, Golpe Sinistro vai para o 3 (a não ser que você tenha desligado "Trocar teclas").]] },
 		{ "Erros de iniciante", [[
 - Apertar um abridor fora da Furtividade. Garrote, Emboscar, Golpe Baixo, Aturdir e Bater Carteira precisam de Furtividade. Fora da Furtividade, a mesma tecla lança o feitiço normal dela.
 - Apertar Furtividade de novo sem querer. Isso encerra a Furtividade, e você não pode voltar a ela por 10 segundos.
 - Elfo Noturno: Fusão Sombria é o feitiço da sua raça, não a Furtividade da sua classe. Para os seus abridores, use Furtividade (Shift-R).
-- Punhalada pelas Costas e Emboscar pela frente, ou sem adaga. Os dois precisam de uma adaga, e você tem que estar atrás do inimigo.
+- Punhalada pelas Costas, Emboscar ou Garrote pela frente, ou Punhalada pelas Costas e Emboscar sem adaga. Punhalada pelas Costas e Emboscar precisam de uma adaga, e para os três você tem que estar atrás do inimigo (com o talento de Subterfúgio Vigarice, Garrote funciona também pela frente).
 - Bater num inimigo que você tirou da luta com Esfaquear ou Aturdir. Qualquer dano acorda ele.
 - Aturdir num inimigo Fera ou num inimigo que já está lutando. Aturdir só funciona em Humanoide, antes da luta.
 - Sumir ou Cegar sem pó nas bolsas. Sumir precisa de um Pó de Clarão, Cegar precisa de um Pó Cegante.
@@ -714,11 +714,11 @@ A partir do nível 1 (Golpe Sinistro e Eviscerar). Você luta de perto, com adag
 **Ordem simples:**
 1. A partir do 20: veneno nas duas armas (itens, no bloco D).
 2. Espere a Energia cheia. A partir do 18 (Presteza), seu primeiro ataque então custa 10 de Energia a menos.
-3. Furtividade (**Shift-R**), vá para trás do inimigo. **Furtividade** = andar escondido, para o inimigo não ver você. Abra com Emboscar (**2**, a partir do 18, adaga na mão principal) ou Garrote (**1**, a partir do 14). Inimigo forte, a partir do 26: Golpe Baixo (**V**), um atordoamento de 4 segundos.
-4. Pontos de Combo: Punhalada pelas Costas (**2**) quando você está atrás do inimigo, senão Golpe Sinistro (**1**). A partir do 40: Mutilar (**1**), 2 pontos cada vez.
+3. Furtividade (**Shift-R**), vá para trás do inimigo. **Furtividade** = andar escondido, para o inimigo não ver você. Abra com Emboscar (**2**, a partir do 18, adaga na mão principal) ou Garrote (**1**, a partir do 14). Inimigo forte: Golpe Baixo (**V**, a partir do 26), um atordoamento de 4 segundos.
+4. Pontos de Combo: Punhalada pelas Costas (**2**, a partir do 4) quando você está atrás do inimigo, senão Golpe Sinistro (**1**). Mutilar (**1**, a partir do 40), 2 pontos cada vez; daí em diante é seu único golpe para Pontos de Combo.
 5. Estocar (**Shift-3**, a partir do 24) sempre que estiver pronto. Com Peçonha (a partir do 30), cada Estocar deixa seu veneno mais forte por 6 segundos.
-6. Finalizador: Retalhar (**Shift-4**) numa luta longa; senão Eviscerar (**4**) com 5 pontos. Ruptura (**5**, a partir do 20) num inimigo que vai viver muito (um elite, um chefe).
-7. Sangue Frio (**F1**, a partir do 25) logo antes de um Eviscerar com 5 pontos.
+6. Finalizador: Retalhar (**Shift-4**, a partir do 10) numa luta longa; senão Eviscerar (**4**) com 5 Pontos de Combo. Ruptura (**5**, a partir do 20) num inimigo que vai viver muito (um elite, um chefe).
+7. Sangue Frio (**F1**, a partir do 25) sempre que estiver pronto, logo antes de um Eviscerar com 5 Pontos de Combo.
 **A cada 10 níveis:**
 - 10: você já tem Golpe Sinistro (**1**), Eviscerar (**4**), Punhalada pelas Costas (**2**), Furtividade (**Shift-R**), Esfaquear (**Shift-Q**) e Evasão (**Z**). Novo no 10: Retalhar (**Shift-4**), Disparada (**R**), Aturdir (**Shift-Q** na Furtividade), e uma arma em cada mão (Empunhar Duas Armas). Depois Chute (**E**) no 12, Garrote (**1** na Furtividade) e Expor Armadura (**Shift-Z**) no 14, Finta (**F**) no 16, Emboscar (**2** na Furtividade) e Presteza (passivo) no 18.
 - 20: Ruptura (**5**). Venenos, de uma missão. Depois Sumir (**X**) no 22, Estocar (**Shift-3**) no 24, Sangue Frio (**F1**, um talento) no 25: seu próximo Golpe Sinistro, Punhalada pelas Costas, Emboscar, Eviscerar ou Mutilar com certeza é crítico (**crítico** = um golpe de sorte, mais forte); recarga de 3 minutos. Golpe Baixo (**V** na Furtividade) no 26. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis.
@@ -734,12 +734,12 @@ A partir do nível 1 (Golpe Sinistro e Eviscerar). Você luta de perto, com adag
 A partir do nível 1 (Golpe Sinistro e Eviscerar). Você não precisa ficar atrás do inimigo: seu golpe principal é Golpe Sinistro. Ele funciona com qualquer arma de uma mão: espada, machado, maça, arma de punho ou adaga. Vários guias dizem que Combate é a árvore mais fácil para subir de nível sozinho. Eles aconselham uma arma lenta na mão principal e uma rápida na outra mão. Você usa **Energia**, que enche sozinha; seus golpes dão **Pontos de Combo**, e um **finalizador** gasta eles. Rajada de Lâminas (no mínimo 30) é a única coisa que um Ladino tem contra dois inimigos de uma vez.
 **Ordem simples:**
 1. Espere a Energia cheia (Presteza, a partir do 18).
-2. Abra da Furtividade (**Shift-R**) com Garrote (**1**, a partir do 14), ou a partir do 26 com Golpe Baixo (**V**). Só chegar e atacar também serve.
+2. Abra da Furtividade (**Shift-R**) com Garrote (**1**, a partir do 14) por trás do inimigo, ou com Golpe Baixo (**V**, a partir do 26). Só chegar e atacar também serve.
 3. Golpe Sinistro (**1**) para Pontos de Combo.
 4. Ripostar (**Shift-F1**, a partir do 20) assim que acender: isso acontece depois de você aparar um ataque.
 5. Estocar (**Shift-3**, a partir do 24) quando estiver pronto.
-6. Finalizador: Retalhar (**Shift-4**) numa luta longa; senão Eviscerar (**4**) com 5 pontos. Os guias divergem sobre quão cedo manter Retalhar ativo.
-7. Dois inimigos: Rajada de Lâminas (**Shift-1**, a partir do 30). A partir do 40, junto com Adrenalina (**Q**) para uma luta difícil. Perdendo? Evasão (**Z**).
+6. Finalizador: Retalhar (**Shift-4**, a partir do 10) numa luta longa; senão Eviscerar (**4**) com 5 Pontos de Combo. Os guias divergem sobre quão cedo manter Retalhar ativo.
+7. Dois inimigos: Rajada de Lâminas (**Shift-1**, a partir do 30). Uma luta difícil: Adrenalina (**Q**, a partir do 40). Perdendo? Evasão (**Z**, a partir do 8).
 **A cada 10 níveis:**
 - 10: você já tem Golpe Sinistro (**1**), Eviscerar (**4**), Furtividade (**Shift-R**), Esfaquear (**Shift-Q**) e Evasão (**Z**). Novo no 10: Retalhar (**Shift-4**), Disparada (**R**), Aturdir (**Shift-Q** na Furtividade), e uma arma em cada mão. Depois Chute (**E**) no 12, Garrote (**1** na Furtividade) e Expor Armadura (**Shift-Z**) no 14, Finta (**F**) no 16, Presteza (passivo) no 18.
 - 20: Ripostar (**Shift-F1**, um talento; você precisa de Deflexão antes): só funciona logo depois de você aparar um ataque. 10 de Energia, e o inimigo fica desarmado por 6 segundos. Ruptura (**5**), e Venenos de uma missão. Depois Sumir (**X**) no 22, Estocar (**Shift-3**) no 24, Execução Impecável (um talento, passivo) no 25: Eviscerar custa 15 de Energia a menos. Golpe Baixo (**V** na Furtividade) no 26. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis.
@@ -752,16 +752,15 @@ A partir do nível 1 (Golpe Sinistro e Eviscerar). Você não precisa ficar atr�
 - Apertar Ripostar quando nada foi aparado. Só funciona logo depois de aparar.
 - Punhalada pelas Costas ou Emboscar com espada, machado ou maça. Os dois precisam de uma adaga na mão principal.]] },
 			{ band = 3, title = "Subterfúgio: atacar da Furtividade", body = [[
-A partir do nível 1 (Golpe Sinistro e Furtividade). Esta árvore luta a partir da Furtividade: um primeiro golpe forte, e muitos Pontos de Combo antes de a luta começar de verdade. **Furtividade** = andar escondido, para o inimigo não ver você. Os guias dizem que subir de nível sozinho é mais lento que com Combate. Hemorragia é um talento, no mínimo nível 30: barato, pela frente, com qualquer arma, mas com uma adaga bate mais forte.Marca da Morte é um talento, no mínimo nível 40. Emboscar e Punhalada pelas Costas precisam de uma adaga na mão principal; Hemorragia e Golpe Fantasmagórico não.
+A partir do nível 1 (Golpe Sinistro e Furtividade). Esta árvore luta a partir da Furtividade: um primeiro golpe forte, e muitos Pontos de Combo antes de a luta começar de verdade. **Furtividade** = andar escondido, para o inimigo não ver você. Os guias dizem que subir de nível sozinho é mais lento que com Combate. Hemorragia é um talento, no mínimo nível 30: barato, pela frente, com qualquer arma, mas com uma adaga bate mais forte. Marca da Morte é um talento, no mínimo nível 40. Emboscar e Punhalada pelas Costas precisam de uma adaga na mão principal; Hemorragia e Golpe Fantasmagórico não.
 **Ordem simples:**
-1. Furtividade (**Shift-R**). Um segundo Humanoide por perto? Aturdir (**Shift-Q**). Aturdir não quebra a Furtividade.
+1. Furtividade (**Shift-R**). Um segundo Humanoide por perto? Aturdir (**Shift-Q**, a partir do 10). Aturdir não quebra a Furtividade.
 2. Premeditação (**Shift-C**, a partir do 20): 2 Pontos de Combo no inimigo. Depois seu primeiro golpe.
-3. Primeiro golpe por trás: Emboscar (**2**, a partir do 18, adaga na mão principal). Inimigo forte, a partir do 26: Golpe Baixo (**V**), um atordoamento de 4 segundos. Os guias divergem sobre a melhor abertura.
-4. Golpe Fantasmagórico (**Shift-X**, a partir do 25) e Estocar (**Shift-3**, a partir do 24) sempre que estiverem prontos.
-5. Pontos de Combo: a partir do 30, Hemorragia (**1**). Antes disso: Punhalada pelas Costas (**2**) quando você está atrás do inimigo, senão Golpe Sinistro (**1**).
-6. Finalizador: Eviscerar (**4**) quando o inimigo está quase morto; Ruptura (**5**) num inimigo que vai viver muito; Retalhar (**Shift-4**) numa luta longa.
-7. A partir do 40: Marca da Morte (**Q**) no inimigo mais forte, de preferência enquanto Ruptura ou Garrote está ativo.
-8. Emergência: Sumir (**X**). Preparação (**F3**, a partir do 30) deixa Sumir, Evasão e Disparada prontos de novo na hora.
+3. Primeiro golpe: Garrote (**1**, a partir do 14), por trás até você ter o talento Vigarice. Icy Veins: abra sempre com Garrote; ele não precisa de adaga. Com uma adaga, Emboscar (**2**, a partir do 18) por trás também funciona. Inimigo forte: Golpe Baixo (**V**, a partir do 26), um atordoamento de 4 segundos.
+4. Golpe Fantasmagórico (**Shift-X**, a partir do 25) e Estocar (**Shift-3**, a partir do 24) sempre que estiverem prontos. Depois de Golpe Fantasmagórico, Garrote funciona por 7 segundos sem Furtividade; a tecla 1 do MH não muda para isso, então lance-o da sua própria barra.
+5. Pontos de Combo: Hemorragia (**1**, a partir do 30); daí em diante é seu único golpe para Pontos de Combo. Antes disso: Punhalada pelas Costas (**2**, a partir do 4) quando você está atrás do inimigo, senão Golpe Sinistro (**1**).
+6. Finalizador: Marca da Morte (**Q**, a partir do 40) é seu finalizador principal, de preferência enquanto Ruptura ou Garrote está ativo. Antes do 40, ou enquanto está em recarga: Eviscerar (**4**) quando o inimigo está quase morto; Ruptura (**5**, a partir do 20) num inimigo que vai viver muito; Retalhar (**Shift-4**, a partir do 10) numa luta longa.
+7. Emergência: Sumir (**X**, a partir do 22). Preparação (**F3**, a partir do 30) deixa Sumir e Evasão prontos de novo na hora.
 **A cada 10 níveis:**
 - 10: você já tem Golpe Sinistro (**1**), Eviscerar (**4**), Punhalada pelas Costas (**2**), Furtividade (**Shift-R**), Esfaquear (**Shift-Q**) e Evasão (**Z**). Novo no 10: Aturdir (**Shift-Q** na Furtividade), Retalhar (**Shift-4**), Disparada (**R**), e uma arma em cada mão. Depois Chute (**E**) no 12, Garrote (**1** na Furtividade) no 14, Finta (**F**) no 16, Emboscar (**2** na Furtividade) e Presteza (passivo) no 18.
 - 20: Premeditação (**Shift-C**, um talento): 2 Pontos de Combo no seu alvo; use-os em 20 segundos, ou eles somem; recarga de 2 minutos. Ruptura (**5**), e Venenos de uma missão. Depois Sumir (**X**) no 22, Estocar (**Shift-3**) no 24, Golpe Fantasmagórico (**Shift-X**, um talento) no 25: 40 de Energia, 1 Ponto de Combo, 15% mais esquiva por 7 segundos; recarga de 20 segundos. Golpe Baixo (**V** na Furtividade) no 26. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis.

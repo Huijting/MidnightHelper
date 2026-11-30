@@ -8454,6 +8454,15 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_RUNAWAY_FMT = "Enemy runs away, or you want distance? %s (%s) slows it.",
 	FHOWTO_EARLY_PETFIRST_FMT = "Pet in first: press %s, and shoot when your pet has the enemy.",
 	FHOWTO_EARLY_PETATTACK_NAME = "Pet: attack",
+	-- 30 Nov 2026 (Rogue check, Rob via Sparring: "jouw advies")
+	FHOWTO_EARLY_GARROTE_FMT = "Opening from Stealth? %s (%s), from behind the enemy.",
+	FHOWTO_EARLY_GARROTE_SUB_FMT = "Opening from Stealth? %s (%s): from behind, until you have the talent %s.",
+	FHOWTO_EARLY_AMBUSH_FMT = "Opening from Stealth with a dagger? %s (%s), from behind the enemy.",
+	FHOWTO_EARLY_CHEAPSHOT_FMT = "Strong enemy? %s (%s) from Stealth: a 4-second stun.",
+	FHOWTO_EARLY_SAP_FMT = "A second Humanoid nearby? %s (%s) from Stealth; it does not break your Stealth.",
+	FHOWTO_EARLY_PREP_FMT = "Need %s or %s again right away? %s (%s) makes them ready.",
+	FHOWTO_EARLY_COLDBLOOD_FMT = "%s (%s) ready? Use it just before %s with 5 combo points.",
+	FHOWTO_EARLY_FINISHER_TIP = "A finisher: build combo points first (5 is best).",
 	FHOWTO_EARLY_PULL_RAGE_FMT = "Before %s (14) that switch throws away your Rage: pull with your ranged weapon instead.",
 	-- 30 Nov 2026 (Rob via Sparring 30-11: "ja op je advies"): the Bear at 10-17 (ForeverHowToPlay.lua EarlyBlock).
 	FHOWTO_EARLY_BEAR_PULL_FMT = "Pulling? %s (%s) as a caster, then %s (%s) when the enemy reaches you.",

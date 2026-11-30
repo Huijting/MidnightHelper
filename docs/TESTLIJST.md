@@ -25,6 +25,17 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 30 nov — FOREVER Rogue-controleronde (`/reload`)
+
+- [ ] Rogue level 4 (Alliance): "Order now" = Stealth → Sinister Strike → Backstab → Eviscerate (Backstab vóór Eviscerate).
+- [ ] LATER (Rogue 12+): bij "When needed": "Enemy casting a spell? Kick (E) stops it."
+- [ ] LATER (Rogue 14+): "Opening from Stealth? Garrote (1), from behind the enemy." (Sub: "… until you have the talent
+      Dirty Deeds").
+- [ ] LATER (Rogue 20+ zonder Poisons-quest): de regel "You get Poisons from a class quest" met **Show the way**. En bij
+      de trainer: krijg je de poison-recepten (Crippling, Deadly, Instant II…) zonder de quest, of weigert hij? (Ronde B
+      N5; MH zet ze nu wel in "Learn now".)
+- [ ] LATER (Sub 30+ / alle Rogues met veel knoppen): tot 7 regels onder "When needed". Voelt dat te vol? (Rob kiest.)
+
 ## 30 nov — FOREVER Hunter-controleronde (`/reload`)
 
 - [ ] Hunter level 4 (Alliance) of 11 (Horde): Keep on toont Aspect of the Monkey (block D) zolang je de Hawk niet hebt.

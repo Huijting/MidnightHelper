@@ -260,7 +260,7 @@ Le Voleur a de l'**Énergie** au lieu du mana. L'Énergie se remplit toute seule
 - Tant que tu ne connais pas le sort Camouflage, la touche garde simplement son sort normal.
 Des coups comme Attaque pernicieuse te donnent des **points de combo** (jusqu'à 5). Un **coup de grâce** est un coup qui utilise tous tes points de combo : Eviscération (**4**), Débiter (**Shift-4**) et Rupture (**5**). Plus tu as de points, plus il est fort.]] },
 		{ "Niveaux 1-10 : tes boutons", [[
-- **1** = Attaque pernicieuse (niveau 1) : ton coup principal. Avec Hémorragie (Finesse, au plus tôt au niveau 30) ou Estropier (Assassinat, au plus tôt au niveau 40), deux talents, celui-ci prend la touche 1, et Attaque pernicieuse passe sur 3.
+- **1** = Attaque pernicieuse (niveau 1) : ton coup principal. Avec Hémorragie (Finesse, au plus tôt au niveau 30) ou Estropier (Assassinat, au plus tôt au niveau 40), deux talents, celui-ci prend la touche 1, et Attaque pernicieuse passe sur 3 (sauf si tu as désactivé « Échanger les touches »).
 - **4** = Eviscération (1) : ton coup de grâce principal.
 - **Shift-R** = Camouflage (1) : avance sans être vu. Appuie encore une fois pour sortir du Camouflage. Après être sorti du Camouflage, tu ne peux pas y retourner pendant 10 secondes.
 - **Shift-2** = Lancer (1) : un lancer à distance. Il te faut une arme de jet (comme des couteaux de lancer) dans ton emplacement à distance. Avec une arme à feu, un arc ou une arbalète équipé, la touche tire avec celle-ci à la place.
@@ -274,19 +274,19 @@ Des coups comme Attaque pernicieuse te donnent des **points de combo** (jusqu'à
 - **F4** = le soin sur la durée de ta race, si elle en a un : Cannibalisme (Mort-vivant ; seulement près d'un cadavre Humanoïde ou Mort-vivant), Régénération rapide (Troll ; s'arrête quand tu bouges, agis ou prends des dégâts), Lecture des lignes telluriques (Éolide de l’Ordre suprême).
 - **Shift-E** = ton sort racial (par exemple Camouflage dans l'ombre pour un Elfe de la nuit, Fureur sanguinaire pour un Orc).]] },
 		{ "Ordre simple", [[
-Camouflage (Shift-R) et approche-toi de l'ennemi. Attaque pernicieuse (1) quelques fois, puis Eviscération (4). Avec une dague et derrière l'ennemi : Attaque sournoise (2). À partir du niveau 10 : garde Débiter (Shift-4) actif.]] },
+Camouflage (Shift-R) et approche-toi de l'ennemi. Attaque pernicieuse (1) quelques fois (avec une dague et derrière l'ennemi : Attaque sournoise (2) à la place), puis Eviscération (4). À partir du niveau 10 : garde Débiter (Shift-4) actif.]] },
 		{ "Ce qui vient plus tard", [[
 - 12 : Coup de pied sur E : ton **interruption** (elle arrête le sort d'un ennemi). 14 : Exposer l'armure sur Shift-Z, Garrot sur 1 en Camouflage.
 - 16 : Feinte sur F (hors Camouflage). Elle baisse ta **menace** : à quel point l'ennemi veut t'attaquer. Crochetage (bloc D).
 - 18 : Embuscade sur 2 en Camouflage (dague, par derrière). 20 : Rupture sur 5. Poisons (via une quête ; voir plus bas).
 - 22 : Distraction sur Shift-F, Disparition sur X (ta fuite ; chaque utilisation coûte une Poudre éclipsante, un objet dans tes sacs). 24 : Surin sur Shift-3 (un coup avec ton arme de main gauche, donc il te faut une arme dans chaque main ; cooldown de 10 secondes ; te rend 15 d'Énergie).
 - 26 : Coup bas sur V en Camouflage : un **étourdissement** (l'ennemi ne peut ni bouger ni agir pendant quelques secondes). 30 : Aiguillon perfide sur V hors Camouflage. Désarmement de piège (bloc D). 34 : Cécité sur Shift-V (coûte une Poudre aveuglante).
-- Talents : Riposte sur Shift-F1 et Préméditation sur Shift-C, au plus tôt au niveau 20. Sang froid sur F1 et Frappe fantomatique sur Shift-X, 25. Déluge de lames sur Shift-1 (frappe plus d'ennemis), Préparation sur F3 (remet à zéro le cooldown de tes autres sorts de Voleur, comme Evasion, Sprint et Disparition), Hémorragie sur 1, 30. Estropier sur 1, Poussée d'adrénaline ou Marque de mort sur Q, 40. Avec Hémorragie ou Estropier sur 1, Attaque pernicieuse passe sur 3.]] },
+- Talents : Riposte sur Shift-F1 et Préméditation sur Shift-C, au plus tôt au niveau 20. Sang froid sur F1 et Frappe fantomatique sur Shift-X, 25. Déluge de lames sur Shift-1 (frappe plus d'ennemis), Préparation sur F3 (remet à zéro le cooldown de tes autres sorts de Voleur, comme Evasion, Sprint et Disparition), Hémorragie sur 1, 30. Estropier sur 1, Poussée d'adrénaline ou Marque de mort sur Q, 40. Avec Hémorragie ou Estropier sur 1, Attaque pernicieuse passe sur 3 (sauf si tu as désactivé « Échanger les touches »).]] },
 		{ "Erreurs de débutant", [[
 - Appuyer sur une ouverture hors Camouflage. Garrot, Embuscade, Coup bas, Assommer et Vol à la tire ont besoin du Camouflage. Hors Camouflage, la même touche lance son sort normal.
 - Appuyer encore sur Camouflage par accident. Ça met fin au Camouflage, et tu ne peux pas y retourner pendant 10 secondes.
 - Elfe de la nuit : Camouflage dans l'ombre est ton sort racial, pas le Camouflage de ta classe. Pour tes ouvertures, utilise Camouflage (Shift-R).
-- Attaque sournoise et Embuscade de face, ou sans dague. Les deux ont besoin d'une dague, et tu dois être derrière l'ennemi.
+- Attaque sournoise, Embuscade ou Garrot de face, ou Attaque sournoise et Embuscade sans dague. Attaque sournoise et Embuscade ont besoin d'une dague, et pour les trois tu dois être derrière l'ennemi (le talent de Finesse Coups fourrés permet à Garrot de marcher de face).
 - Frapper un ennemi que tu as mis hors jeu avec Suriner ou Assommer. Le moindre dégât le réveille.
 - Assommer sur un ennemi de type Bête ou sur un ennemi déjà en combat. Assommer ne marche que sur le type Humanoïde, avant le combat.
 - Disparition ou Cécité sans poudre dans tes sacs. Disparition a besoin d'une Poudre éclipsante, Cécité d'une Poudre aveuglante.
@@ -715,11 +715,11 @@ Dès le niveau 1 (Attaque pernicieuse et Eviscération). Tu te bats au corps à 
 **Ordre simple :**
 1. Dès 20 : du poison sur tes deux armes (des objets, sur le bloc D).
 2. Attends d'avoir toute ton Énergie. Dès 18 (En garde), ta première attaque coûte alors 10 Énergie de moins.
-3. Camouflage (**Shift-R**), passe derrière l'ennemi. **Camouflage** = avancer en douce, pour que l'ennemi ne te voie pas. Ouvre avec Embuscade (**2**, dès 18, une dague en main droite) ou Garrot (**1**, dès 14). Ennemi fort, dès 26 : Coup bas (**V**), un étourdissement de 4 secondes.
-4. Points de combo : Attaque sournoise (**2**) quand tu es derrière l'ennemi, sinon Attaque pernicieuse (**1**). Dès 40 : Estropier (**1**), 2 points à chaque fois.
+3. Camouflage (**Shift-R**), passe derrière l'ennemi. **Camouflage** = avancer en douce, pour que l'ennemi ne te voie pas. Ouvre avec Embuscade (**2**, dès 18, une dague en main droite) ou Garrot (**1**, dès 14). Ennemi fort : Coup bas (**V**, dès 26), un étourdissement de 4 secondes.
+4. Points de combo : Attaque sournoise (**2**, dès 4) quand tu es derrière l'ennemi, sinon Attaque pernicieuse (**1**). Estropier (**1**, dès 40), 2 points à chaque fois ; ensuite c'est ton seul coup pour les points de combo.
 5. Surin (**Shift-3**, dès 24) dès qu'il est prêt. Avec Toxine (dès 30), chaque Surin rend ton poison plus fort pendant 6 secondes.
-6. Coup de grâce : Débiter (**Shift-4**) dans un long combat ; sinon Eviscération (**4**) à 5 points. Rupture (**5**, dès 20) sur un ennemi qui va vivre longtemps (un élite, un boss).
-7. Sang froid (**F1**, dès 25) juste avant une Eviscération à 5 points.
+6. Coup de grâce : Débiter (**Shift-4**, dès 10) dans un long combat ; sinon Eviscération (**4**) à 5 points de combo. Rupture (**5**, dès 20) sur un ennemi qui va vivre longtemps (un élite, un boss).
+7. Sang froid (**F1**, dès 25) dès qu'il est prêt, juste avant une Eviscération à 5 points de combo.
 **Tous les 10 niveaux :**
 - 10 : tu as déjà Attaque pernicieuse (**1**), Eviscération (**4**), Attaque sournoise (**2**), Camouflage (**Shift-R**), Suriner (**Shift-Q**) et Evasion (**Z**). Nouveau au 10 : Débiter (**Shift-4**), Sprint (**R**), Assommer (**Shift-Q** en Camouflage), et une arme dans chaque main (Ambidextrie). Puis Coup de pied (**E**) au 12, Garrot (**1** en Camouflage) et Exposer l'armure (**Shift-Z**) au 14, Feinte (**F**) au 16, Embuscade (**2** en Camouflage) et En garde (passif) au 18.
 - 20 : Rupture (**5**). Poisons, via une quête. Puis Disparition (**X**) au 22, Surin (**Shift-3**) au 24, Sang froid (**F1**, un talent) au 25 : ta prochaine Attaque pernicieuse, Attaque sournoise, Embuscade, Eviscération ou Estropier fait à coup sûr un critique (**critique** = un coup chanceux, plus fort) ; cooldown 3 minutes. Coup bas (**V** en Camouflage) au 26. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.
@@ -735,12 +735,12 @@ Dès le niveau 1 (Attaque pernicieuse et Eviscération). Tu te bats au corps à 
 Dès le niveau 1 (Attaque pernicieuse et Eviscération). Tu n'as pas besoin d'être derrière l'ennemi : ton coup principal est Attaque pernicieuse. Elle marche avec n'importe quelle arme à une main : une épée, une hache, une masse, une arme de pugilat ou une dague. Plusieurs guides disent que Combat est l'arbre le plus facile pour monter de niveau seul. Ils conseillent une arme lente en main droite et une arme rapide dans ton autre main. Tu utilises l'**Énergie**, qui se remplit toute seule ; tes coups donnent des **points de combo**, et un **coup de grâce** les utilise. Déluge de lames (au plus tôt au niveau 30) est la seule chose qu'un Voleur a contre deux ennemis à la fois.
 **Ordre simple :**
 1. Attends d'avoir toute ton Énergie (En garde, dès 18).
-2. Ouvre depuis le Camouflage (**Shift-R**) avec Garrot (**1**, dès 14), ou dès 26 avec Coup bas (**V**). Marcher vers l'ennemi et attaquer, c'est bien aussi.
+2. Ouvre depuis le Camouflage (**Shift-R**) avec Garrot (**1**, dès 14) par derrière l'ennemi, ou avec Coup bas (**V**, dès 26). Marcher vers l'ennemi et attaquer, c'est bien aussi.
 3. Attaque pernicieuse (**1**) pour les points de combo.
 4. Riposte (**Shift-F1**, dès 20) dès qu'elle s'illumine : ça arrive après que tu as paré une attaque.
 5. Surin (**Shift-3**, dès 24) quand il est prêt.
-6. Coup de grâce : Débiter (**Shift-4**) dans un long combat ; sinon Eviscération (**4**) à 5 points. Les guides ne sont pas d'accord sur le moment où garder Débiter actif.
-7. Deux ennemis : Déluge de lames (**Shift-1**, dès 30). Dès 40, avec Poussée d'adrénaline (**Q**) pour un combat difficile. Tu perds ? Evasion (**Z**).
+6. Coup de grâce : Débiter (**Shift-4**, dès 10) dans un long combat ; sinon Eviscération (**4**) à 5 points de combo. Les guides ne sont pas d'accord sur le moment où garder Débiter actif.
+7. Deux ennemis : Déluge de lames (**Shift-1**, dès 30). Un combat difficile : Poussée d'adrénaline (**Q**, dès 40). Tu perds ? Evasion (**Z**, dès 8).
 **Tous les 10 niveaux :**
 - 10 : tu as déjà Attaque pernicieuse (**1**), Eviscération (**4**), Camouflage (**Shift-R**), Suriner (**Shift-Q**) et Evasion (**Z**). Nouveau au 10 : Débiter (**Shift-4**), Sprint (**R**), Assommer (**Shift-Q** en Camouflage), et une arme dans chaque main. Puis Coup de pied (**E**) au 12, Garrot (**1** en Camouflage) et Exposer l'armure (**Shift-Z**) au 14, Feinte (**F**) au 16, En garde (passif) au 18.
 - 20 : Riposte (**Shift-F1**, un talent ; il te faut d'abord Déviation) : ne marche que juste après que tu as paré une attaque. 10 Énergie, et l'ennemi est désarmé pendant 6 secondes. Rupture (**5**), et Poisons via une quête. Puis Disparition (**X**) au 22, Surin (**Shift-3**) au 24, Exécution parfaite (un talent, passif) au 25 : Eviscération coûte 15 Énergie de moins. Coup bas (**V** en Camouflage) au 26. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.
@@ -753,16 +753,15 @@ Dès le niveau 1 (Attaque pernicieuse et Eviscération). Tu n'as pas besoin d'ê
 - Appuyer sur Riposte alors que rien n'a été paré. Elle ne marche que juste après une parade.
 - Attaque sournoise ou Embuscade avec une épée, une hache ou une masse. Les deux ont besoin d'une dague en main droite.]] },
 			{ band = 3, title = "Finesse : frapper depuis le Camouflage", body = [[
-Dès le niveau 1 (Attaque pernicieuse et Camouflage). Cet arbre se bat depuis le Camouflage : un premier coup fort, et beaucoup de points de combo avant que le combat commence vraiment. **Camouflage** = avancer en douce, pour que l'ennemi ne te voie pas. Les guides disent que monter de niveau seul est plus lent qu'avec Combat. Hémorragie est un talent, au plus tôt au niveau 30 : pas cher, de face, avec n'importe quelle arme, mais avec une dague elle frappe plus fort.Marque de mort est un talent, au plus tôt au niveau 40. Embuscade et Attaque sournoise ont besoin d'une dague en main droite ; Hémorragie et Frappe fantomatique, non.
+Dès le niveau 1 (Attaque pernicieuse et Camouflage). Cet arbre se bat depuis le Camouflage : un premier coup fort, et beaucoup de points de combo avant que le combat commence vraiment. **Camouflage** = avancer en douce, pour que l'ennemi ne te voie pas. Les guides disent que monter de niveau seul est plus lent qu'avec Combat. Hémorragie est un talent, au plus tôt au niveau 30 : pas cher, de face, avec n'importe quelle arme, mais avec une dague elle frappe plus fort. Marque de mort est un talent, au plus tôt au niveau 40. Embuscade et Attaque sournoise ont besoin d'une dague en main droite ; Hémorragie et Frappe fantomatique, non.
 **Ordre simple :**
-1. Camouflage (**Shift-R**). Un deuxième Humanoïde à côté ? Assommer (**Shift-Q**). Assommer ne brise pas le Camouflage.
+1. Camouflage (**Shift-R**). Un deuxième Humanoïde à côté ? Assommer (**Shift-Q**, dès 10). Assommer ne brise pas le Camouflage.
 2. Préméditation (**Shift-C**, dès 20) : 2 points de combo sur l'ennemi. Puis ton premier coup.
-3. Premier coup par derrière : Embuscade (**2**, dès 18, une dague en main droite). Ennemi fort, dès 26 : Coup bas (**V**), un étourdissement de 4 secondes. Les guides ne sont pas d'accord sur la meilleure ouverture.
-4. Frappe fantomatique (**Shift-X**, dès 25) et Surin (**Shift-3**, dès 24) dès qu'ils sont prêts.
-5. Points de combo : dès 30, Hémorragie (**1**). Avant ça : Attaque sournoise (**2**) quand tu es derrière l'ennemi, sinon Attaque pernicieuse (**1**).
-6. Coup de grâce : Eviscération (**4**) quand l'ennemi est presque mort ; Rupture (**5**) sur un ennemi qui va vivre longtemps ; Débiter (**Shift-4**) dans un long combat.
-7. Dès 40 : Marque de mort (**Q**) sur l'ennemi le plus fort, de préférence pendant que Rupture ou Garrot agit.
-8. Urgence : Disparition (**X**). Préparation (**F3**, dès 30) rend Disparition, Evasion et Sprint de nouveau prêts tout de suite.
+3. Premier coup : Garrot (**1**, dès 14), par derrière tant que tu n'as pas le talent Coups fourrés. Icy Veins : ouvre toujours avec Garrot ; il n'a pas besoin de dague. Avec une dague, Embuscade (**2**, dès 18) par derrière marche aussi. Ennemi fort : Coup bas (**V**, dès 26), un étourdissement de 4 secondes.
+4. Frappe fantomatique (**Shift-X**, dès 25) et Surin (**Shift-3**, dès 24) dès qu'ils sont prêts. Après Frappe fantomatique, Garrot marche pendant 7 secondes sans Camouflage ; la touche 1 de MH ne change pas pour ça, alors lance-le depuis ta propre barre.
+5. Points de combo : Hémorragie (**1**, dès 30) ; ensuite c'est ton seul coup pour les points de combo. Avant ça : Attaque sournoise (**2**, dès 4) quand tu es derrière l'ennemi, sinon Attaque pernicieuse (**1**).
+6. Coup de grâce : Marque de mort (**Q**, dès 40) est ton coup de grâce principal, de préférence pendant que Rupture ou Garrot agit. Avant 40, ou pendant son cooldown : Eviscération (**4**) quand l'ennemi est presque mort ; Rupture (**5**, dès 20) sur un ennemi qui va vivre longtemps ; Débiter (**Shift-4**, dès 10) dans un long combat.
+7. Urgence : Disparition (**X**, dès 22). Préparation (**F3**, dès 30) rend Disparition et Evasion de nouveau prêts tout de suite.
 **Tous les 10 niveaux :**
 - 10 : tu as déjà Attaque pernicieuse (**1**), Eviscération (**4**), Attaque sournoise (**2**), Camouflage (**Shift-R**), Suriner (**Shift-Q**) et Evasion (**Z**). Nouveau au 10 : Assommer (**Shift-Q** en Camouflage), Débiter (**Shift-4**), Sprint (**R**), et une arme dans chaque main. Puis Coup de pied (**E**) au 12, Garrot (**1** en Camouflage) au 14, Feinte (**F**) au 16, Embuscade (**2** en Camouflage) et En garde (passif) au 18.
 - 20 : Préméditation (**Shift-C**, un talent) : 2 points de combo sur ta cible ; utilise-les dans les 20 secondes, sinon ils disparaissent ; cooldown 2 minutes. Rupture (**5**), et Poisons via une quête. Puis Disparition (**X**) au 22, Surin (**Shift-3**) au 24, Frappe fantomatique (**Shift-X**, un talent) au 25 : 40 Énergie, 1 point de combo, 15 % d'esquive en plus pendant 7 secondes ; cooldown 20 secondes. Coup bas (**V** en Camouflage) au 26. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.

@@ -252,7 +252,7 @@ The Rogue has **Energy** instead of mana. Energy fills up by itself, fast: an em
 - Before you know the Stealth spell, the key just keeps its normal spell.
 Hits like Sinister Strike give you **combo points** (up to 5). A **finisher** is a hit that uses all your combo points: Eviscerate (**4**), Slice and Dice (**Shift-4**) and Rupture (**5**). More points make it stronger.]] },
 		{ "Levels 1-10: your buttons", [[
-- **1** = Sinister Strike (level 1): your main hit. With Hemorrhage (Subtlety, 30 at the earliest) or Mutilate (Assassination, 40 at the earliest), both talents, that one takes key 1 and Sinister Strike moves to 3.
+- **1** = Sinister Strike (level 1): your main hit. With Hemorrhage (Subtlety, 30 at the earliest) or Mutilate (Assassination, 40 at the earliest), both talents, that one takes key 1 and Sinister Strike moves to 3 (unless you switched "Swap keys" off).
 - **4** = Eviscerate (1): your main finisher.
 - **Shift-R** = Stealth (1): sneak. Press it again to leave Stealth. After you leave Stealth, you cannot go back in for 10 seconds.
 - **Shift-2** = Throw (1): a ranged throw. You need a throwing weapon (like throwing knives) in your ranged slot. With a gun, bow or crossbow equipped, the key shoots that instead.
@@ -266,19 +266,19 @@ Hits like Sinister Strike give you **combo points** (up to 5). A **finisher** is
 - **F4** = your race's heal over time, if it has one: Cannibalize (Undead; only near a Humanoid or Undead corpse), Rapid Regeneration (Troll; stops when you move, act or take damage), Read Leyline (High Order Skyborne).
 - **Shift-E** = your race spell (for example Shadowmeld for a Night Elf, Blood Fury for an Orc).]] },
 		{ "Simple order", [[
-Stealth (Shift-R) and walk up to the enemy. Sinister Strike (1) a few times, then Eviscerate (4). With a dagger and behind the enemy: Backstab (2). From level 10: keep Slice and Dice (Shift-4) up.]] },
+Stealth (Shift-R) and walk up to the enemy. Sinister Strike (1) a few times (with a dagger and behind the enemy: Backstab (2) instead), then Eviscerate (4). From level 10: keep Slice and Dice (Shift-4) up.]] },
 		{ "What comes later", [[
 - 12: Kick on E: your **interrupt** (it stops an enemy's spell). 14: Expose Armor on Shift-Z, Garrote on 1 in Stealth.
 - 16: Feint on F (outside Stealth). It lowers your **threat**: how much the enemy wants to attack you. Pick Lock (block D).
 - 18: Ambush on 2 in Stealth (dagger, from behind). 20: Rupture on 5. Poisons (from a quest; see below).
 - 22: Distract on Shift-F, Vanish on X (your escape; each use costs a Flash Powder, an item in your bags). 24: Shank on Shift-3 (a hit with your off-hand weapon, so you need a weapon in each hand; cooldown 10 seconds; gives 15 Energy back).
 - 26: Cheap Shot on V in Stealth: a **stun** (the enemy cannot move or act for a few seconds). 30: Kidney Shot on V outside Stealth. Disarm Trap (block D). 34: Blind on Shift-V (costs a Blinding Powder).
-- Talents: Riposte on Shift-F1 and Premeditation on Shift-C, 20 at the earliest. Cold Blood on F1 and Ghostly Strike on Shift-X, 25. Blade Flurry on Shift-1 (hits more enemies), Preparation on F3 (resets the cooldown of your other Rogue spells, like Evasion, Sprint and Vanish), Hemorrhage on 1, 30. Mutilate on 1, Adrenaline Rush or Death Mark on Q, 40. With Hemorrhage or Mutilate on 1, Sinister Strike moves to 3.]] },
+- Talents: Riposte on Shift-F1 and Premeditation on Shift-C, 20 at the earliest. Cold Blood on F1 and Ghostly Strike on Shift-X, 25. Blade Flurry on Shift-1 (hits more enemies), Preparation on F3 (resets the cooldown of your other Rogue spells, like Evasion, Sprint and Vanish), Hemorrhage on 1, 30. Mutilate on 1, Adrenaline Rush or Death Mark on Q, 40. With Hemorrhage or Mutilate on 1, Sinister Strike moves to 3 (unless you switched "Swap keys" off).]] },
 		{ "Beginner mistakes", [[
 - Pressing an opener outside Stealth. Garrote, Ambush, Cheap Shot, Sap and Pick Pocket need Stealth. Outside Stealth, the same key casts its normal spell.
 - Pressing Stealth again by accident. That ends Stealth, and you cannot go back in for 10 seconds.
 - Night Elf: Shadowmeld is your race spell, not your class Stealth. For your openers, use Stealth (Shift-R).
-- Backstab and Ambush from the front, or without a dagger. Both need a dagger, and you must stand behind the enemy.
+- Backstab, Ambush or Garrote from the front, or Backstab and Ambush without a dagger. Backstab and Ambush need a dagger, and all three need you behind the enemy (the Subtlety talent Dirty Deeds lets Garrote work from the front).
 - Hitting an enemy you took out with Gouge or Sap. Any damage wakes it up.
 - Sap on a beast or on an enemy that is already fighting. Sap only works on humanoids, before the fight.
 - Vanish or Blind with no powder in your bags. Vanish needs a Flash Powder, Blind needs a Blinding Powder.
@@ -718,11 +718,11 @@ From level 1 (Sinister Strike and Eviscerate). You fight up close, with daggers 
 **Simple order:**
 1. From 20: poison on both weapons (items, on block D).
 2. Wait for full Energy. From 18 (Poised) your first attack then costs 10 Energy less.
-3. Stealth (**Shift-R**), walk behind the enemy. **Stealth** = sneak, so the enemy does not see you. Open with Ambush (**2**, from 18, dagger in your main hand) or Garrote (**1**, from 14). Strong enemy, from 26: Cheap Shot (**V**), a 4-second stun.
-4. Combo points: Backstab (**2**) when you stand behind the enemy, otherwise Sinister Strike (**1**). From 40: Mutilate (**1**), 2 points each time.
+3. Stealth (**Shift-R**), walk behind the enemy. **Stealth** = sneak, so the enemy does not see you. Open with Ambush (**2**, from 18, dagger in your main hand) or Garrote (**1**, from 14). Strong enemy: Cheap Shot (**V**, from 26), a 4-second stun.
+4. Combo points: Backstab (**2**, from 4) when you stand behind the enemy, otherwise Sinister Strike (**1**). Mutilate (**1**, from 40), 2 points each time; then it is your only builder.
 5. Shank (**Shift-3**, from 24) whenever it is ready. With Venom (from 30) each Shank makes your poison stronger for 6 seconds.
-6. Finisher: Slice and Dice (**Shift-4**) in a long fight; otherwise Eviscerate (**4**) at 5 points. Rupture (**5**, from 20) on an enemy that will live long (an elite, a boss).
-7. Cold Blood (**F1**, from 25) just before an Eviscerate with 5 points.
+6. Finisher: Slice and Dice (**Shift-4**, from 10) in a long fight; otherwise Eviscerate (**4**) with 5 combo points. Rupture (**5**, from 20) on an enemy that will live long (an elite, a boss).
+7. Cold Blood (**F1**, from 25) whenever it is ready, just before an Eviscerate with 5 combo points.
 **Per 10 levels:**
 - 10: you already have Sinister Strike (**1**), Eviscerate (**4**), Backstab (**2**), Stealth (**Shift-R**), Gouge (**Shift-Q**) and Evasion (**Z**). New at 10: Slice and Dice (**Shift-4**), Sprint (**R**), Sap (**Shift-Q** in Stealth), and a weapon in each hand (Dual Wield). Then Kick (**E**) at 12, Garrote (**1** in Stealth) and Expose Armor (**Shift-Z**) at 14, Feint (**F**) at 16, Ambush (**2** in Stealth) and Poised (passive) at 18.
 - 20: Rupture (**5**). Poisons, from a quest. Then Vanish (**X**) at 22, Shank (**Shift-3**) at 24, Cold Blood (**F1**, a talent) at 25: your next Sinister Strike, Backstab, Ambush, Eviscerate or Mutilate is sure to crit (**crit** = a lucky, stronger hit); cooldown 3 minutes. Cheap Shot (**V** in Stealth) at 26. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
@@ -738,12 +738,12 @@ From level 1 (Sinister Strike and Eviscerate). You fight up close, with daggers 
 From level 1 (Sinister Strike and Eviscerate). You do not need to stand behind the enemy: your main hit is Sinister Strike. It works with any one-handed weapon: a sword, axe, mace, fist weapon or dagger. Several guides call Combat the easiest tree to level alone. They advise a slow weapon in your main hand and a fast one in your other hand. You use **Energy**, which fills up by itself; your hits give **combo points**, and a **finisher** spends them. Blade Flurry (30 at the earliest) is the only thing a Rogue has against two enemies at once.
 **Simple order:**
 1. Wait for full Energy (Poised, from 18).
-2. Open from Stealth (**Shift-R**) with Garrote (**1**, from 14), or from 26 with Cheap Shot (**V**). Just walking up and attacking is fine too.
+2. Open from Stealth (**Shift-R**) with Garrote (**1**, from 14) from behind the enemy, or with Cheap Shot (**V**, from 26). Just walking up and attacking is fine too.
 3. Sinister Strike (**1**) for combo points.
 4. Riposte (**Shift-F1**, from 20) as soon as it lights up: that happens after you parry an attack.
 5. Shank (**Shift-3**, from 24) when it is ready.
-6. Finisher: Slice and Dice (**Shift-4**) in a long fight; otherwise Eviscerate (**4**) at 5 points. The guides differ on how early to keep Slice and Dice up.
-7. Two enemies: Blade Flurry (**Shift-1**, from 30). From 40 together with Adrenaline Rush (**Q**) for a hard fight. Losing? Evasion (**Z**).
+6. Finisher: Slice and Dice (**Shift-4**, from 10) in a long fight; otherwise Eviscerate (**4**) with 5 combo points. The guides differ on how early to keep Slice and Dice up.
+7. Two enemies: Blade Flurry (**Shift-1**, from 30). A hard fight: Adrenaline Rush (**Q**, from 40). Losing? Evasion (**Z**, from 8).
 **Per 10 levels:**
 - 10: you already have Sinister Strike (**1**), Eviscerate (**4**), Stealth (**Shift-R**), Gouge (**Shift-Q**) and Evasion (**Z**). New at 10: Slice and Dice (**Shift-4**), Sprint (**R**), Sap (**Shift-Q** in Stealth), and a weapon in each hand. Then Kick (**E**) at 12, Garrote (**1** in Stealth) and Expose Armor (**Shift-Z**) at 14, Feint (**F**) at 16, Poised (passive) at 18.
 - 20: Riposte (**Shift-F1**, a talent; you need Deflection first): only works right after you parry an attack. 10 Energy, and the enemy is disarmed for 6 seconds. Rupture (**5**), and Poisons from a quest. Then Vanish (**X**) at 22, Shank (**Shift-3**) at 24, Flawless Execution (a talent, passive) at 25: Eviscerate costs 15 Energy less. Cheap Shot (**V** in Stealth) at 26. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
@@ -758,14 +758,13 @@ From level 1 (Sinister Strike and Eviscerate). You do not need to stand behind t
 		{ band = 3, title = "Subtlety: strike from Stealth", body = [[
 From level 1 (Sinister Strike and Stealth). This tree fights from Stealth: a strong first hit, and many combo points before the fight really starts. **Stealth** = sneak, so the enemy does not see you. The guides say levelling alone goes slower than with Combat. Hemorrhage is a talent, 30 at the earliest: cheap, from the front, with any weapon, but with a dagger it hits harder. Death Mark is a talent, 40 at the earliest. Ambush and Backstab need a dagger in your main hand; Hemorrhage and Ghostly Strike do not.
 **Simple order:**
-1. Stealth (**Shift-R**). A second Humanoid nearby? Sap (**Shift-Q**). Sap does not break Stealth.
+1. Stealth (**Shift-R**). A second Humanoid nearby? Sap (**Shift-Q**, from 10). Sap does not break Stealth.
 2. Premeditation (**Shift-C**, from 20): 2 combo points on the enemy. Then your first hit.
-3. First hit from behind: Ambush (**2**, from 18, dagger in your main hand). Strong enemy, from 26: Cheap Shot (**V**), a 4-second stun. The guides differ on the best opener.
-4. Ghostly Strike (**Shift-X**, from 25) and Shank (**Shift-3**, from 24) whenever they are ready.
-5. Combo points: from 30 Hemorrhage (**1**). Before that: Backstab (**2**) when you stand behind the enemy, otherwise Sinister Strike (**1**).
-6. Finisher: Eviscerate (**4**) when the enemy is almost dead; Rupture (**5**) on an enemy that will live long; Slice and Dice (**Shift-4**) in a long fight.
-7. From 40: Death Mark (**Q**) on the strongest enemy, best while Rupture or Garrote is running.
-8. Emergency: Vanish (**X**). Preparation (**F3**, from 30) makes Vanish, Evasion and Sprint ready again right away.
+3. First hit: Garrote (**1**, from 14), from behind until you have the Dirty Deeds talent. Icy Veins: always open with Garrote; it needs no dagger. With a dagger, Ambush (**2**, from 18) from behind works too. Strong enemy: Cheap Shot (**V**, from 26), a 4-second stun.
+4. Ghostly Strike (**Shift-X**, from 25) and Shank (**Shift-3**, from 24) whenever they are ready. After Ghostly Strike, Garrote works for 7 seconds without Stealth; MH's key 1 does not switch for that, so cast it from your own bar.
+5. Combo points: Hemorrhage (**1**, from 30); then it is your only builder. Before that: Backstab (**2**, from 4) when you stand behind the enemy, otherwise Sinister Strike (**1**).
+6. Finisher: Death Mark (**Q**, from 40) is your main finisher, best while Rupture or Garrote is running. Before 40, or while it is on cooldown: Eviscerate (**4**) when the enemy is almost dead; Rupture (**5**, from 20) on an enemy that will live long; Slice and Dice (**Shift-4**, from 10) in a long fight.
+7. Emergency: Vanish (**X**, from 22). Preparation (**F3**, from 30) makes Vanish and Evasion ready again right away.
 **Per 10 levels:**
 - 10: you already have Sinister Strike (**1**), Eviscerate (**4**), Backstab (**2**), Stealth (**Shift-R**), Gouge (**Shift-Q**) and Evasion (**Z**). New at 10: Sap (**Shift-Q** in Stealth), Slice and Dice (**Shift-4**), Sprint (**R**), and a weapon in each hand. Then Kick (**E**) at 12, Garrote (**1** in Stealth) at 14, Feint (**F**) at 16, Ambush (**2** in Stealth) and Poised (passive) at 18.
 - 20: Premeditation (**Shift-C**, a talent): 2 combo points on your target; use them within 20 seconds, or they are gone; cooldown 2 minutes. Rupture (**5**), and Poisons from a quest. Then Vanish (**X**) at 22, Shank (**Shift-3**) at 24, Ghostly Strike (**Shift-X**, a talent) at 25: 40 Energy, 1 combo point, 15% more dodge for 7 seconds; cooldown 20 seconds. Cheap Shot (**V** in Stealth) at 26. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
@@ -2144,8 +2143,10 @@ local AOE_ORDER = {
 	},
 	-- Combat: Blade Flurry (talent 30), 2+ (Icy Veins)
 	ROGUE = {
-		{ band = 2, min = 2, need = { "Blade Flurry" },
-			order = { "Blade Flurry", "Adrenaline Rush", "Slice and Dice", "Sinister Strike", "Eviscerate" } },
+		-- 30 Nov 2026 (Rogue check F6/F2, Rob's choice 2: "jouw advies"): Blade Flurry leaves the 1-enemy row (Icy Veins
+		-- Combat: "to kill two mobs at once"); Adrenaline Rush is a line now ("A strong enemy?"), not in this row too.
+		{ band = 2, min = 2, need = { "Blade Flurry" }, drop1 = { "Blade Flurry" },
+			order = { "Blade Flurry", "Slice and Dice", "Sinister Strike", "Eviscerate" } },
 	},
 	-- Shaman 3+ (Mobalytics, stillsixty). Fire Nova (12) bursts from your Fire totem, so a Fire totem goes first. Magma
 	-- Totem has no key of its own (block D), so the row names Searing Totem, which has one.
@@ -2233,7 +2234,23 @@ local ORDER_EXTRA = {
 		-- the cat Faerie Fire is no step of the row (it stood right after Prowl when Shred was not bought yet) but a line:
 		-- after your opener. The bear keeps it as its pull (this skip is per form, see `skip` in EarlyBlock).
 		{ "Faerie Fire", "FHOWTO_EARLY_FF_CAT_FMT", form = "cat" } } },
-	ROGUE = { situ = { { "Evasion", "FHOWTO_EARLY_TROUBLE_FMT" } } },
+	-- 30 Nov 2026 (Rogue check A+B, Rob via Sparring: "Ik volg uiteraard weer jouw advies" + choices 1-13 "jouw advies",
+	-- in ronde B's form): the Stealth openers never showed (their keys show the normal spell; they live in now.alt and
+	-- need the role text to name them). Lines: Garrote (from behind; Sub: until Dirty Deeds, Icy Veins Sub "always use
+	-- Garrote"), Ambush (Assa), Cheap Shot (from Stealth, not "A strong enemy?" alone: outside Stealth V is Kidney Shot),
+	-- Sap; Kick (interrupt, none before); Vanish (trouble, Warcraft Tavern all builds), Adrenaline Rush (strong),
+	-- Preparation, Cold Blood (Icy Veins Assa: keep it on cooldown, just before an Eviscerate). replaces = a builder
+	-- that takes over from the old ones (Icy Veins Assa/Sub: Mutilate / Hemorrhage are then your only builder).
+	ROGUE = { situ = { { "Evasion", "FHOWTO_EARLY_TROUBLE_FMT" },
+		{ "Garrote", "FHOWTO_EARLY_GARROTE_FMT", band = 1 }, { "Garrote", "FHOWTO_EARLY_GARROTE_FMT", band = 2 },
+		{ "Garrote", "FHOWTO_EARLY_GARROTE_SUB_FMT", band = 3, after = { 14082 } }, -- Dirty Deeds (esMX differs: client name)
+		{ "Ambush", "FHOWTO_EARLY_AMBUSH_FMT", band = 1 },
+		{ "Cheap Shot", "FHOWTO_EARLY_CHEAPSHOT_FMT" }, { "Sap", "FHOWTO_EARLY_SAP_FMT" },
+		{ "Kick", "FHOWTO_EARLY_INTERRUPT_FMT" }, { "Vanish", "FHOWTO_EARLY_TROUBLE_FMT" },
+		{ "Adrenaline Rush", "FHOWTO_EARLY_STRONG_FMT" },
+		{ "Preparation", "FHOWTO_EARLY_PREP_FMT", names = { 1856, 5277 } }, -- Vanish, Evasion
+		{ "Cold Blood", "FHOWTO_EARLY_COLDBLOOD_FMT", after = { 2098 } } }, -- Eviscerate
+		replaces = { ["Mutilate"] = { "Backstab", "Sinister Strike" }, ["Hemorrhage"] = { "Backstab", "Sinister Strike" } } },
 	-- situ = other "only in this situation" buttons of the Simple order, each with its own line (Rob's Warlock, 28 Nov:
 	-- "life tap staat ook in de volgorde, en eigenlijk moet je die gebruiken als je low op mana bent toch?"); the
 	-- Warrior's Thunder Clap ("Several enemies?") and the Shaman's Earth Shock ("for when the enemy casts") the same way.
@@ -2844,6 +2861,32 @@ local function EarlyBlock(token, opt)
 				end
 			end
 		end
+		-- 30 Nov 2026 (Rogue check F5, tested by ronde B in a patched copy): extra.replaces = { [winner] = { losers } }:
+		-- once the winner is a step of the row, the losers leave it (Mutilate / Hemorrhage take over from Backstab and
+		-- Sinister Strike). seq, seqK and data.seq are built side by side.
+		for winner, losers in pairs(extra.replaces or {}) do
+			local has = false
+			for _, k in ipairs(seqK) do
+				if k.en == winner then
+					has = true
+				end
+			end
+			if has then
+				local drop = {}
+				for _, n in ipairs(losers) do
+					drop[n] = true
+				end
+				for i = #seqK, 1, -1 do
+					if drop[seqK[i].en] then
+						table.remove(seq, i)
+						table.remove(seqK, i)
+						if data then
+							table.remove(data.seq, i)
+						end
+					end
+				end
+			end
+		end
 		-- 30 Nov 2026 (Paladin check F1/F2, Rob via Sparring: "Ik volg uiteraard weer jouw advies"): one aura and one
 		-- blessing per Paladin on a player (Wowhead 465/7294/19746 and 19740/20217: "only one Aura/Blessing on them per
 		-- Paladin"). Of each KEEP_ONE group only the first one named AND known stays in Keep on; an alternative with a
@@ -3088,6 +3131,23 @@ local function EarlyBlock(token, opt)
 				end
 			end
 		end
+		-- 30 Nov 2026 (Rogue K5, Rob via Sparring: "jouw advies"): a finisher icon in a row gets "build combo points
+		-- first" in its tooltip (tooltip only, like the next-swing line; Icy Veins: "Eviscerate upon reaching 5 Combo Points").
+		local FINISHER = { ["Eviscerate"] = true, ["Rupture"] = true, ["Slice and Dice"] = true, ["Kidney Shot"] = true,
+			["Death Mark"] = true }
+		if data then
+			for _, list in ipairs({ seqK, aoeRow and aoeRow.ks or {} }) do
+				for _, k in ipairs(list) do
+					if FINISHER[k.en] then
+						data.tips = data.tips or {}
+						local tip = ns:L("FHOWTO_EARLY_FINISHER_TIP")
+						if not (data.tips[k.en] or ""):find(tip, 1, true) then
+							data.tips[k.en] = data.tips[k.en] and (data.tips[k.en] .. " " .. tip) or tip
+						end
+					end
+				end
+			end
+		end
 		local close = extra.close and not closeIsStep and now.byEn[extra.close]
 		if close then
 			Situ(ns:L(extra.melee and "FHOWTO_EARLY_MELEE_FMT" or "FHOWTO_EARLY_NEAR_FMT")
@@ -3191,7 +3251,7 @@ local function EarlyBlock(token, opt)
 		end
 		-- Hunter K12/T5 (30 Nov 2026): the pet quest (Tame Beast) from 10, for every direction. Not through `form`: a
 		-- role with a form loses its band lines and AoE row (ronde B).
-		local QUEST_WANT = { HUNTER = { "Tame Beast" } }
+		local QUEST_WANT = { HUNTER = { "Tame Beast" }, ROGUE = { "Poisons" } } -- Rogue K4: the Poisons quest (20)
 		if lvl >= 10 then
 			for _, n in ipairs(QUEST_WANT[token] or {}) do
 				want[n] = true
@@ -3737,7 +3797,7 @@ local function RoleOrderSecs(token, lvl)
 	-- direction gets the Arms order (band 1), not the bare class order (Charge, Rend, Heroic Strike and nothing else).
 	-- Same day (Paladin check N6, Rob's choice 6 via Sparring: "jouw advies"): a Paladin without a direction gets Ret;
 	-- a Hunter BM (Hunter K9, as ForeverTalentNext already does).
-	local DEFAULT_BAND = { WARRIOR = 1, PALADIN = 3, HUNTER = 1 }
+	local DEFAULT_BAND = { WARRIOR = 1, PALADIN = 3, HUNTER = 1, ROGUE = 2 } -- Rogue: Combat (Rogue K3)
 	if list and not band and DEFAULT_BAND[token] then
 		band = DEFAULT_BAND[token]
 	end

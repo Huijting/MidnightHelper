@@ -251,7 +251,7 @@ De Rogue heeft **Energy** in plaats van mana. Energy vult zich vanzelf, en snel:
 - Ken je de spell Stealth nog niet, dan houdt de toets gewoon zijn normale spell.
 Klappen zoals Sinister Strike geven je **combo points** (tot 5). Een **finisher** is een klap die al je combo points gebruikt: Eviscerate (**4**), Slice and Dice (**Shift-4**) en Rupture (**5**). Meer points maken hem sterker.]] },
 		{ "Level 1-10: je knoppen", [[
-- **1** = Sinister Strike (level 1): je belangrijkste klap. Met Hemorrhage (Subtlety, op z'n vroegst 30) of Mutilate (Assassination, op z'n vroegst 40), allebei talents, neemt die toets 1 over, en gaat Sinister Strike naar 3.
+- **1** = Sinister Strike (level 1): je belangrijkste klap. Met Hemorrhage (Subtlety, op z'n vroegst 30) of Mutilate (Assassination, op z'n vroegst 40), allebei talents, neemt die toets 1 over, en gaat Sinister Strike naar 3 (tenzij je "Toetsen ruilen" hebt uitgezet).
 - **4** = Eviscerate (1): je belangrijkste finisher.
 - **Shift-R** = Stealth (1): sluipen. Druk nog eens om uit Stealth te gaan. Daarna kun je 10 seconden lang niet terug in Stealth.
 - **Shift-2** = Throw (1): een worp van een afstand. Je hebt een werpwapen (zoals werpmessen) in je ranged-slot nodig. Draag je een geweer, boog of kruisboog, dan schiet de toets daarmee.
@@ -265,19 +265,19 @@ Klappen zoals Sinister Strike geven je **combo points** (tot 5). Een **finisher*
 - **F4** = de heal over tijd van je race, als die er een heeft: Cannibalize (Undead; alleen bij een lijk van een Humanoid of Undead), Rapid Regeneration (Troll; stopt als je beweegt, iets doet of schade krijgt), Read Leyline (High Order Skyborne).
 - **Shift-E** = je race-spell (bijvoorbeeld Shadowmeld voor een Night Elf, Blood Fury voor een Orc).]] },
 		{ "Simpele volgorde", [[
-Stealth (Shift-R) en loop naar de vijand. Een paar keer Sinister Strike (1), dan Eviscerate (4). Met een dagger en achter de vijand: Backstab (2). Vanaf level 10: houd Slice and Dice (Shift-4) aan.]] },
+Stealth (Shift-R) en loop naar de vijand. Een paar keer Sinister Strike (1) (met een dagger en achter de vijand: Backstab (2) in plaats daarvan), dan Eviscerate (4). Vanaf level 10: houd Slice and Dice (Shift-4) aan.]] },
 		{ "Wat er later komt", [[
 - 12: Kick op E: je **interrupt** (hij stopt de spell van een vijand). 14: Expose Armor op Shift-Z, Garrote op 1 in Stealth.
 - 16: Feint op F (buiten Stealth). Hij verlaagt je **threat**: hoe graag de vijand jou wil aanvallen. Pick Lock (blok D).
 - 18: Ambush op 2 in Stealth (dagger, van achteren). 20: Rupture op 5. Poisons (uit een quest; zie hieronder).
 - 22: Distract op Shift-F, Vanish op X (je ontsnapping; elke keer kost het een Flash Powder, een item in je tassen). 24: Shank op Shift-3 (een klap met je off-hand wapen, dus je hebt in elke hand een wapen nodig; cooldown 10 seconden; geeft 15 Energy terug).
 - 26: Cheap Shot op V in Stealth: een **stun** (de vijand kan een paar seconden niet bewegen of iets doen). 30: Kidney Shot op V buiten Stealth. Disarm Trap (blok D). 34: Blind op Shift-V (kost een Blinding Powder).
-- Talents: Riposte op Shift-F1 en Premeditation op Shift-C, op z'n vroegst 20. Cold Blood op F1 en Ghostly Strike op Shift-X, 25. Blade Flurry op Shift-1 (raakt meer vijanden), Preparation op F3 (zet de cooldown van je andere Rogue-spells terug, zoals Evasion, Sprint en Vanish), Hemorrhage op 1, 30. Mutilate op 1, Adrenaline Rush of Death Mark op Q, 40. Met Hemorrhage of Mutilate op 1 gaat Sinister Strike naar 3.]] },
+- Talents: Riposte op Shift-F1 en Premeditation op Shift-C, op z'n vroegst 20. Cold Blood op F1 en Ghostly Strike op Shift-X, 25. Blade Flurry op Shift-1 (raakt meer vijanden), Preparation op F3 (zet de cooldown van je andere Rogue-spells terug, zoals Evasion, Sprint en Vanish), Hemorrhage op 1, 30. Mutilate op 1, Adrenaline Rush of Death Mark op Q, 40. Met Hemorrhage of Mutilate op 1 gaat Sinister Strike naar 3 (tenzij je "Toetsen ruilen" hebt uitgezet).]] },
 		{ "Beginnersfouten", [[
 - Een opener indrukken buiten Stealth. Garrote, Ambush, Cheap Shot, Sap en Pick Pocket hebben Stealth nodig. Buiten Stealth cast dezelfde toets zijn normale spell.
 - Per ongeluk nog eens op Stealth drukken. Dan stopt Stealth, en kun je 10 seconden lang niet terug.
 - Night Elf: Shadowmeld is je race-spell, niet de Stealth van je class. Gebruik voor je openers Stealth (Shift-R).
-- Backstab en Ambush van voren, of zonder dagger. Allebei hebben een dagger nodig, en je moet achter de vijand staan.
+- Backstab, Ambush of Garrote van voren, of Backstab en Ambush zonder dagger. Backstab en Ambush hebben een dagger nodig, en voor alle drie moet je achter de vijand staan (met het Subtlety-talent Dirty Deeds werkt Garrote ook van voren).
 - Een vijand slaan die je met Gouge of Sap hebt stilgezet. Elke schade maakt hem wakker.
 - Sap op een beast of op een vijand die al vecht. Sap werkt alleen op humanoids, voor het gevecht.
 - Vanish of Blind zonder powder in je tassen. Vanish heeft een Flash Powder nodig, Blind een Blinding Powder.
@@ -706,11 +706,11 @@ Vanaf level 1 (Sinister Strike en Eviscerate). Je vecht van dichtbij, met dolken
 **Simpele volgorde:**
 1. Vanaf 20: gif op beide wapens (items, op blok D).
 2. Wacht op volle Energy. Vanaf 18 (Poised) kost je eerste aanval dan 10 Energy minder.
-3. Stealth (**Shift-R**), loop achter de vijand. **Stealth** = sluipen, zodat de vijand je niet ziet. Open met Ambush (**2**, vanaf 18, dolk in je hoofdhand) of Garrote (**1**, vanaf 14). Sterke vijand, vanaf 26: Cheap Shot (**V**), een stun van 4 seconden.
-4. Combo points: Backstab (**2**) als je achter de vijand staat, anders Sinister Strike (**1**). Vanaf 40: Mutilate (**1**), 2 punten per keer.
+3. Stealth (**Shift-R**), loop achter de vijand. **Stealth** = sluipen, zodat de vijand je niet ziet. Open met Ambush (**2**, vanaf 18, dolk in je hoofdhand) of Garrote (**1**, vanaf 14). Sterke vijand: Cheap Shot (**V**, vanaf 26), een stun van 4 seconden.
+4. Combo points: Backstab (**2**, vanaf 4) als je achter de vijand staat, anders Sinister Strike (**1**). Mutilate (**1**, vanaf 40), 2 punten per keer; daarna is dat je enige klap voor combo points.
 5. Shank (**Shift-3**, vanaf 24) steeds als hij klaar is. Met Venom (vanaf 30) maakt elke Shank je gif 6 seconden lang sterker.
-6. Finisher: Slice and Dice (**Shift-4**) in een lang gevecht; anders Eviscerate (**4**) bij 5 punten. Rupture (**5**, vanaf 20) op een vijand die lang leeft (een elite, een baas).
-7. Cold Blood (**F1**, vanaf 25) vlak voor een Eviscerate met 5 punten.
+6. Finisher: Slice and Dice (**Shift-4**, vanaf 10) in een lang gevecht; anders Eviscerate (**4**) bij 5 combo points. Rupture (**5**, vanaf 20) op een vijand die lang leeft (een elite, een baas).
+7. Cold Blood (**F1**, vanaf 25) steeds als hij klaar is, vlak voor een Eviscerate met 5 combo points.
 **Per 10 levels:**
 - 10: je hebt al Sinister Strike (**1**), Eviscerate (**4**), Backstab (**2**), Stealth (**Shift-R**), Gouge (**Shift-Q**) en Evasion (**Z**). Nieuw op 10: Slice and Dice (**Shift-4**), Sprint (**R**), Sap (**Shift-Q** in Stealth), en een wapen in elke hand (Dual Wield). Daarna Kick (**E**) op 12, Garrote (**1** in Stealth) en Expose Armor (**Shift-Z**) op 14, Feint (**F**) op 16, Ambush (**2** in Stealth) en Poised (passief) op 18.
 - 20: Rupture (**5**). Poisons, uit een quest. Daarna Vanish (**X**) op 22, Shank (**Shift-3**) op 24, Cold Blood (**F1**, een talent) op 25: je volgende Sinister Strike, Backstab, Ambush, Eviscerate of Mutilate is zeker een crit (**crit** = een sterkere geluksklap); cooldown 3 minuten. Cheap Shot (**V** in Stealth) op 26. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
@@ -726,12 +726,12 @@ Vanaf level 1 (Sinister Strike en Eviscerate). Je vecht van dichtbij, met dolken
 Vanaf level 1 (Sinister Strike en Eviscerate). Je hoeft niet achter de vijand te staan: je hoofdklap is Sinister Strike. Hij werkt met elk eenhandig wapen: een zwaard, bijl, knots, vuistwapen of dolk. Een aantal gidsen noemt Combat de makkelijkste boom om alleen mee te levelen. Ze raden een langzaam wapen in je hoofdhand aan en een snel wapen in je andere hand. Je gebruikt **Energy**, die vanzelf vol loopt; je klappen geven **combo points**, en een **finisher** gebruikt ze. Blade Flurry (op z'n vroegst 30) is het enige wat een Rogue heeft tegen twee vijanden tegelijk.
 **Simpele volgorde:**
 1. Wacht op volle Energy (Poised, vanaf 18).
-2. Open uit Stealth (**Shift-R**) met Garrote (**1**, vanaf 14), of vanaf 26 met Cheap Shot (**V**). Gewoon naar de vijand lopen en aanvallen mag ook.
+2. Open uit Stealth (**Shift-R**) met Garrote (**1**, vanaf 14) van achter de vijand, of met Cheap Shot (**V**, vanaf 26). Gewoon naar de vijand lopen en aanvallen mag ook.
 3. Sinister Strike (**1**) voor combo points.
 4. Riposte (**Shift-F1**, vanaf 20) zodra hij oplicht: dat gebeurt nadat je een aanval pareert.
 5. Shank (**Shift-3**, vanaf 24) als hij klaar is.
-6. Finisher: Slice and Dice (**Shift-4**) in een lang gevecht; anders Eviscerate (**4**) bij 5 punten. De gidsen verschillen over hoe vroeg je Slice and Dice aan houdt.
-7. Twee vijanden: Blade Flurry (**Shift-1**, vanaf 30). Vanaf 40 samen met Adrenaline Rush (**Q**) voor een zwaar gevecht. Verlies je? Evasion (**Z**).
+6. Finisher: Slice and Dice (**Shift-4**, vanaf 10) in een lang gevecht; anders Eviscerate (**4**) bij 5 combo points. De gidsen verschillen over hoe vroeg je Slice and Dice aan houdt.
+7. Twee vijanden: Blade Flurry (**Shift-1**, vanaf 30). Een zwaar gevecht: Adrenaline Rush (**Q**, vanaf 40). Verlies je? Evasion (**Z**, vanaf 8).
 **Per 10 levels:**
 - 10: je hebt al Sinister Strike (**1**), Eviscerate (**4**), Stealth (**Shift-R**), Gouge (**Shift-Q**) en Evasion (**Z**). Nieuw op 10: Slice and Dice (**Shift-4**), Sprint (**R**), Sap (**Shift-Q** in Stealth), en een wapen in elke hand. Daarna Kick (**E**) op 12, Garrote (**1** in Stealth) en Expose Armor (**Shift-Z**) op 14, Feint (**F**) op 16, Poised (passief) op 18.
 - 20: Riposte (**Shift-F1**, een talent; je hebt eerst Deflection nodig): werkt alleen vlak nadat je een aanval pareert. 10 Energy, en de vijand is 6 seconden ontwapend. Rupture (**5**), en Poisons uit een quest. Daarna Vanish (**X**) op 22, Shank (**Shift-3**) op 24, Flawless Execution (een talent, passief) op 25: Eviscerate kost 15 Energy minder. Cheap Shot (**V** in Stealth) op 26. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
@@ -746,14 +746,13 @@ Vanaf level 1 (Sinister Strike en Eviscerate). Je hoeft niet achter de vijand te
 			{ band = 3, title = "Subtlety: toeslaan uit Stealth", body = [[
 Vanaf level 1 (Sinister Strike en Stealth). Deze boom vecht vanuit Stealth: een sterke eerste klap, en veel combo points nog vóór het gevecht echt begint. **Stealth** = sluipen, zodat de vijand je niet ziet. De gidsen zeggen dat alleen levelen trager gaat dan met Combat. Hemorrhage is een talent, op z'n vroegst 30: goedkoop, van voren, met elk wapen, maar met een dolk slaat hij harder. Death Mark is een talent, op z'n vroegst 40. Ambush en Backstab hebben een dolk in je hoofdhand nodig; Hemorrhage en Ghostly Strike niet.
 **Simpele volgorde:**
-1. Stealth (**Shift-R**). Staat er een tweede Humanoid bij? Sap (**Shift-Q**). Sap breekt Stealth niet.
+1. Stealth (**Shift-R**). Staat er een tweede Humanoid bij? Sap (**Shift-Q**, vanaf 10). Sap breekt Stealth niet.
 2. Premeditation (**Shift-C**, vanaf 20): 2 combo points op de vijand. Daarna je eerste klap.
-3. Eerste klap van achteren: Ambush (**2**, vanaf 18, dolk in je hoofdhand). Sterke vijand, vanaf 26: Cheap Shot (**V**), een stun van 4 seconden. De gidsen verschillen over de beste opener.
-4. Ghostly Strike (**Shift-X**, vanaf 25) en Shank (**Shift-3**, vanaf 24) steeds als ze klaar zijn.
-5. Combo points: vanaf 30 Hemorrhage (**1**). Daarvoor: Backstab (**2**) als je achter de vijand staat, anders Sinister Strike (**1**).
-6. Finisher: Eviscerate (**4**) als de vijand bijna dood is; Rupture (**5**) op een vijand die lang leeft; Slice and Dice (**Shift-4**) in een lang gevecht.
-7. Vanaf 40: Death Mark (**Q**) op de sterkste vijand, het liefst terwijl Rupture of Garrote loopt.
-8. Nood: Vanish (**X**). Preparation (**F3**, vanaf 30) maakt Vanish, Evasion en Sprint meteen weer klaar.
+3. Eerste klap: Garrote (**1**, vanaf 14), van achteren tot je het talent Dirty Deeds hebt. Icy Veins: open altijd met Garrote; hij heeft geen dolk nodig. Met een dolk werkt Ambush (**2**, vanaf 18) van achteren ook. Sterke vijand: Cheap Shot (**V**, vanaf 26), een stun van 4 seconden.
+4. Ghostly Strike (**Shift-X**, vanaf 25) en Shank (**Shift-3**, vanaf 24) steeds als ze klaar zijn. Na Ghostly Strike werkt Garrote 7 seconden lang zonder Stealth; MH's toets 1 wisselt daar niet voor, dus cast hem vanaf je eigen balk.
+5. Combo points: Hemorrhage (**1**, vanaf 30); daarna is dat je enige klap voor combo points. Daarvoor: Backstab (**2**, vanaf 4) als je achter de vijand staat, anders Sinister Strike (**1**).
+6. Finisher: Death Mark (**Q**, vanaf 40) is je belangrijkste finisher, het best terwijl Rupture of Garrote loopt. Vóór 40, of als hij op cooldown is: Eviscerate (**4**) als de vijand bijna dood is; Rupture (**5**, vanaf 20) op een vijand die lang leeft; Slice and Dice (**Shift-4**, vanaf 10) in een lang gevecht.
+7. Nood: Vanish (**X**, vanaf 22). Preparation (**F3**, vanaf 30) maakt Vanish en Evasion meteen weer klaar.
 **Per 10 levels:**
 - 10: je hebt al Sinister Strike (**1**), Eviscerate (**4**), Backstab (**2**), Stealth (**Shift-R**), Gouge (**Shift-Q**) en Evasion (**Z**). Nieuw op 10: Sap (**Shift-Q** in Stealth), Slice and Dice (**Shift-4**), Sprint (**R**), en een wapen in elke hand. Daarna Kick (**E**) op 12, Garrote (**1** in Stealth) op 14, Feint (**F**) op 16, Ambush (**2** in Stealth) en Poised (passief) op 18.
 - 20: Premeditation (**Shift-C**, een talent): 2 combo points op je doel; gebruik ze binnen 20 seconden, anders zijn ze weg; cooldown 2 minuten. Rupture (**5**), en Poisons uit een quest. Daarna Vanish (**X**) op 22, Shank (**Shift-3**) op 24, Ghostly Strike (**Shift-X**, een talent) op 25: 40 Energy, 1 combo point, 7 seconden lang 15% meer dodge; cooldown 20 seconden. Cheap Shot (**V** in Stealth) op 26. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.

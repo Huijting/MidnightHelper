@@ -259,7 +259,7 @@ Der Schurke hat **Energie** statt Mana. Energie füllt sich von selbst, und zwar
 - Bevor du den Zauber Verstohlenheit kennst, behält die Taste einfach ihren normalen Zauber.
 Treffer wie Finsterer Stoß geben dir **Combopunkte** (bis zu 5). Ein **Finisher** ist ein Treffer, der alle deine Combopunkte verbraucht: Ausweiden (**4**), Zerhäckseln (**Shift-4**) und Blutung (**5**). Mehr Punkte machen ihn stärker.]] },
 		{ "Stufe 1-10: deine Tasten", [[
-- **1** = Finsterer Stoß (Stufe 1): dein wichtigster Treffer. Mit Blutsturz (Täuschung, frühestens 30) oder Verstümmeln (Meucheln, frühestens 40), beides Talente, bekommt dieser Zauber die Taste 1, und Finsterer Stoß wandert auf 3.
+- **1** = Finsterer Stoß (Stufe 1): dein wichtigster Treffer. Mit Blutsturz (Täuschung, frühestens 30) oder Verstümmeln (Meucheln, frühestens 40), beides Talente, bekommt dieser Zauber die Taste 1, und Finsterer Stoß wandert auf 3 (außer du hast „Tasten tauschen“ ausgeschaltet).
 - **4** = Ausweiden (1): dein wichtigster Finisher.
 - **Shift-R** = Verstohlenheit (1): schleichen. Drück es noch einmal, um die Verstohlenheit zu verlassen. Danach kannst du 10 Sekunden lang nicht wieder hinein.
 - **Shift-2** = Werfen (1): ein Wurf auf Entfernung. Du brauchst eine Wurfwaffe (zum Beispiel Wurfmesser) in deinem Fernkampfplatz. Hast du eine Schusswaffe, einen Bogen oder eine Armbrust angelegt, schießt die Taste stattdessen damit.
@@ -273,19 +273,19 @@ Treffer wie Finsterer Stoß geben dir **Combopunkte** (bis zu 5). Ein **Finisher
 - **F4** = die Heilung über Zeit deines Volkes, falls es eine hat: Kannibalismus (Untoter; nur in der Nähe einer Leiche vom Typ Humanoid oder Untoter), Rasche Regeneration (Troll; endet, wenn du dich bewegst, etwas tust oder Schaden nimmst), Leylinie lesen (Himmelsgeborener des Hohen Ordens).
 - **Shift-E** = der Zauber deines Volkes (zum Beispiel Nachtelf: Schattenmimik, Orc: Kochendes Blut).]] },
 		{ "Einfache Reihenfolge", [[
-Verstohlenheit (Shift-R) und geh zum Gegner. Ein paar Mal Finsterer Stoß (1), dann Ausweiden (4). Mit Dolch und hinter dem Gegner: Meucheln (2). Ab Stufe 10: Halt Zerhäckseln (Shift-4) aufrecht.]] },
+Verstohlenheit (Shift-R) und geh zum Gegner. Ein paar Mal Finsterer Stoß (1) (mit Dolch und hinter dem Gegner: stattdessen Meucheln (2)), dann Ausweiden (4). Ab Stufe 10: Halt Zerhäckseln (Shift-4) aufrecht.]] },
 		{ "Was später kommt", [[
 - 12: Tritt auf E: deine **Unterbrechung** (sie stoppt den Zauber eines Gegners). 14: Rüstung schwächen auf Shift-Z, Erdrosseln auf 1 in Verstohlenheit.
 - 16: Finte auf F (außerhalb der Verstohlenheit). Sie senkt deine **Bedrohung**: wie sehr der Gegner dich angreifen will. Schloss knacken (Block D).
 - 18: Hinterhalt auf 2 in Verstohlenheit (Dolch, von hinten). 20: Blutung auf 5. Gifte (aus einer Quest; siehe unten).
 - 22: Ablenken auf Shift-F, Verschwinden auf X (deine Flucht; jede Nutzung kostet ein Blitzstrahlpulver, einen Gegenstand in deinen Taschen). 24: Scharfe Klinge auf Shift-3 (ein Treffer mit deiner Nebenhandwaffe, also brauchst du in jeder Hand eine Waffe; Abklingzeit 10 Sekunden; gibt 15 Energie zurück).
 - 26: Fieser Trick auf V in Verstohlenheit: eine **Betäubung** (der Gegner kann sich ein paar Sekunden lang nicht bewegen und nichts tun). 30: Nierenhieb auf V außerhalb der Verstohlenheit. Falle entschärfen (Block D). 34: Blenden auf Shift-V (kostet ein Blendungspulver).
-- Talente: Riposte auf Shift-F1 und Konzentration auf Shift-C, frühestens 20. Kaltblütigkeit auf F1 und Geisterhafter Stoß auf Shift-X, 25. Klingenwirbel auf Shift-1 (trifft mehr Gegner), Vorbereitung auf F3 (setzt die Abklingzeit deiner anderen Schurkenzauber zurück, wie Entrinnen, Sprinten und Verschwinden), Blutsturz auf 1, 30. Verstümmeln auf 1, Adrenalinrausch oder Todesmal auf Q, 40. Mit Blutsturz oder Verstümmeln auf 1 wandert Finsterer Stoß auf 3.]] },
+- Talente: Riposte auf Shift-F1 und Konzentration auf Shift-C, frühestens 20. Kaltblütigkeit auf F1 und Geisterhafter Stoß auf Shift-X, 25. Klingenwirbel auf Shift-1 (trifft mehr Gegner), Vorbereitung auf F3 (setzt die Abklingzeit deiner anderen Schurkenzauber zurück, wie Entrinnen, Sprinten und Verschwinden), Blutsturz auf 1, 30. Verstümmeln auf 1, Adrenalinrausch oder Todesmal auf Q, 40. Mit Blutsturz oder Verstümmeln auf 1 wandert Finsterer Stoß auf 3 (außer du hast „Tasten tauschen“ ausgeschaltet).]] },
 		{ "Anfängerfehler", [[
 - Einen Eröffner außerhalb der Verstohlenheit drücken. Erdrosseln, Hinterhalt, Fieser Trick, Kopfnuss und Taschendiebstahl brauchen Verstohlenheit. Außerhalb der Verstohlenheit wirkt dieselbe Taste ihren normalen Zauber.
 - Verstohlenheit aus Versehen noch einmal drücken. Das beendet die Verstohlenheit, und du kannst 10 Sekunden lang nicht wieder hinein.
 - Nachtelf: Schattenmimik ist der Zauber deines Volkes, nicht die Verstohlenheit deiner Klasse. Für deine Eröffner nutz Verstohlenheit (Shift-R).
-- Meucheln und Hinterhalt von vorn oder ohne Dolch. Beide brauchen einen Dolch, und du musst hinter dem Gegner stehen.
+- Meucheln, Hinterhalt oder Erdrosseln von vorn, oder Meucheln und Hinterhalt ohne Dolch. Meucheln und Hinterhalt brauchen einen Dolch, und für alle drei musst du hinter dem Gegner stehen (mit dem Täuschung-Talent Gemeinheiten wirkt Erdrosseln auch von vorn).
 - Einen Gegner treffen, den du mit Solarplexus oder Kopfnuss ausgeschaltet hast. Jeder Schaden weckt ihn auf.
 - Kopfnuss auf ein Wildtier oder auf einen Gegner, der schon kämpft. Kopfnuss wirkt nur auf Gegner vom Typ Humanoid, vor dem Kampf.
 - Verschwinden oder Blenden ohne Pulver in den Taschen. Verschwinden braucht ein Blitzstrahlpulver, Blenden ein Blendungspulver.
@@ -715,11 +715,11 @@ Ab Stufe 1 (Finsterer Stoß und Ausweiden). Du kämpfst aus der Nähe, mit Dolch
 **Einfache Reihenfolge:**
 1. Ab 20: Gift auf beide Waffen (Gegenstände, auf Block D).
 2. Warte auf volle Energie. Ab 18 (Bereitschaft) kostet dein erster Angriff dann 10 Energie weniger.
-3. Verstohlenheit (**Shift-R**), geh hinter den Gegner. **Verstohlenheit** = schleichen, damit der Gegner dich nicht sieht. Eröffne mit Hinterhalt (**2**, ab 18, Dolch in deiner Haupthand) oder Erdrosseln (**1**, ab 14). Starker Gegner, ab 26: Fieser Trick (**V**), eine Betäubung von 4 Sekunden.
-4. Combopunkte: Meucheln (**2**), wenn du hinter dem Gegner stehst, sonst Finsterer Stoß (**1**). Ab 40: Verstümmeln (**1**), jedes Mal 2 Punkte.
+3. Verstohlenheit (**Shift-R**), geh hinter den Gegner. **Verstohlenheit** = schleichen, damit der Gegner dich nicht sieht. Eröffne mit Hinterhalt (**2**, ab 18, Dolch in deiner Haupthand) oder Erdrosseln (**1**, ab 14). Starker Gegner: Fieser Trick (**V**, ab 26), eine Betäubung von 4 Sekunden.
+4. Combopunkte: Meucheln (**2**, ab 4), wenn du hinter dem Gegner stehst, sonst Finsterer Stoß (**1**). Verstümmeln (**1**, ab 40), jedes Mal 2 Punkte; danach ist das dein einziger Treffer für Combopunkte.
 5. Scharfe Klinge (**Shift-3**, ab 24), sobald sie bereit ist. Mit Toxin (ab 30) macht jede Scharfe Klinge dein Gift 6 Sekunden lang stärker.
-6. Finisher: Zerhäckseln (**Shift-4**) in einem langen Kampf; sonst Ausweiden (**4**) bei 5 Punkten. Blutung (**5**, ab 20) auf einen Gegner, der lange lebt (ein Elitegegner, ein Boss).
-7. Kaltblütigkeit (**F1**, ab 25) kurz vor einem Ausweiden mit 5 Punkten.
+6. Finisher: Zerhäckseln (**Shift-4**, ab 10) in einem langen Kampf; sonst Ausweiden (**4**) bei 5 Combopunkten. Blutung (**5**, ab 20) auf einen Gegner, der lange lebt (ein Elitegegner, ein Boss).
+7. Kaltblütigkeit (**F1**, ab 25), sobald sie bereit ist, kurz vor einem Ausweiden mit 5 Combopunkten.
 **Alle 10 Stufen:**
 - 10: Du hast schon Finsterer Stoß (**1**), Ausweiden (**4**), Meucheln (**2**), Verstohlenheit (**Shift-R**), Solarplexus (**Shift-Q**) und Entrinnen (**Z**). Neu mit 10: Zerhäckseln (**Shift-4**), Sprinten (**R**), Kopfnuss (**Shift-Q** in Verstohlenheit) und eine Waffe in jeder Hand (Beidhändigkeit). Danach Tritt (**E**) mit 12, Erdrosseln (**1** in Verstohlenheit) und Rüstung schwächen (**Shift-Z**) mit 14, Finte (**F**) mit 16, Hinterhalt (**2** in Verstohlenheit) und Bereitschaft (passiv) mit 18.
 - 20: Blutung (**5**). Gifte, aus einer Quest. Danach Verschwinden (**X**) mit 22, Scharfe Klinge (**Shift-3**) mit 24, Kaltblütigkeit (**F1**, ein Talent) mit 25: Dein nächster Finsterer Stoß, Meucheln, Hinterhalt, Ausweiden oder Verstümmeln trifft sicher kritisch (**kritischer Treffer** = ein glücklicher, stärkerer Treffer); Abklingzeit 3 Minuten. Fieser Trick (**V** in Verstohlenheit) mit 26. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
@@ -735,12 +735,12 @@ Ab Stufe 1 (Finsterer Stoß und Ausweiden). Du kämpfst aus der Nähe, mit Dolch
 Ab Stufe 1 (Finsterer Stoß und Ausweiden). Du musst nicht hinter dem Gegner stehen: Dein wichtigster Treffer ist Finsterer Stoß. Er funktioniert mit jeder Einhandwaffe: Schwert, Axt, Streitkolben, Faustwaffe oder Dolch. Mehrere Guides nennen Kampf den leichtesten Baum, um allein zu leveln. Sie raten zu einer langsamen Waffe in deiner Haupthand und einer schnellen in deiner Nebenhand. Du nutzt **Energie**, die sich von selbst füllt; deine Treffer geben **Combopunkte**, und ein **Finisher** verbraucht sie. Klingenwirbel (frühestens 30) ist das Einzige, was ein Schurke gegen zwei Gegner auf einmal hat.
 **Einfache Reihenfolge:**
 1. Warte auf volle Energie (Bereitschaft, ab 18).
-2. Eröffne aus der Verstohlenheit (**Shift-R**) mit Erdrosseln (**1**, ab 14), oder ab 26 mit Fieser Trick (**V**). Einfach hingehen und angreifen ist auch in Ordnung.
+2. Eröffne aus der Verstohlenheit (**Shift-R**) mit Erdrosseln (**1**, ab 14) von hinter dem Gegner, oder mit Fieser Trick (**V**, ab 26). Einfach hingehen und angreifen ist auch in Ordnung.
 3. Finsterer Stoß (**1**) für Combopunkte.
 4. Riposte (**Shift-F1**, ab 20), sobald sie aufleuchtet: Das passiert, nachdem du einen Angriff parierst.
 5. Scharfe Klinge (**Shift-3**, ab 24), wenn sie bereit ist.
-6. Finisher: Zerhäckseln (**Shift-4**) in einem langen Kampf; sonst Ausweiden (**4**) bei 5 Punkten. Die Guides sind sich uneinig, wie früh du Zerhäckseln aufrechthalten sollst.
-7. Zwei Gegner: Klingenwirbel (**Shift-1**, ab 30). Ab 40 zusammen mit Adrenalinrausch (**Q**) für einen harten Kampf. Du verlierst? Entrinnen (**Z**).
+6. Finisher: Zerhäckseln (**Shift-4**, ab 10) in einem langen Kampf; sonst Ausweiden (**4**) bei 5 Combopunkten. Die Guides sind sich uneinig, wie früh du Zerhäckseln aufrechthalten sollst.
+7. Zwei Gegner: Klingenwirbel (**Shift-1**, ab 30). Ein harter Kampf: Adrenalinrausch (**Q**, ab 40). Du verlierst? Entrinnen (**Z**, ab 8).
 **Alle 10 Stufen:**
 - 10: Du hast schon Finsterer Stoß (**1**), Ausweiden (**4**), Verstohlenheit (**Shift-R**), Solarplexus (**Shift-Q**) und Entrinnen (**Z**). Neu mit 10: Zerhäckseln (**Shift-4**), Sprinten (**R**), Kopfnuss (**Shift-Q** in Verstohlenheit) und eine Waffe in jeder Hand. Danach Tritt (**E**) mit 12, Erdrosseln (**1** in Verstohlenheit) und Rüstung schwächen (**Shift-Z**) mit 14, Finte (**F**) mit 16, Bereitschaft (passiv) mit 18.
 - 20: Riposte (**Shift-F1**, ein Talent; du brauchst zuerst Abwehr): wirkt nur direkt, nachdem du einen Angriff parierst. 10 Energie, und der Gegner ist 6 Sekunden lang entwaffnet. Blutung (**5**) und Gifte aus einer Quest. Danach Verschwinden (**X**) mit 22, Scharfe Klinge (**Shift-3**) mit 24, Perfekte Ausführung (ein Talent, passiv) mit 25: Ausweiden kostet 15 Energie weniger. Fieser Trick (**V** in Verstohlenheit) mit 26. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
@@ -753,16 +753,15 @@ Ab Stufe 1 (Finsterer Stoß und Ausweiden). Du musst nicht hinter dem Gegner ste
 - Riposte drücken, wenn nichts pariert wurde. Sie wirkt nur direkt nach einer Parade.
 - Meucheln oder Hinterhalt mit Schwert, Axt oder Streitkolben. Beide brauchen einen Dolch in deiner Haupthand.]] },
 			{ band = 3, title = "Täuschung: aus der Verstohlenheit zuschlagen", body = [[
-Ab Stufe 1 (Finsterer Stoß und Verstohlenheit). Dieser Baum kämpft aus der Verstohlenheit: ein starker erster Treffer und viele Combopunkte, bevor der Kampf richtig beginnt. **Verstohlenheit** = schleichen, damit der Gegner dich nicht sieht. Die Guides sagen, allein leveln geht langsamer als mit Kampf. Blutsturz ist ein Talent, frühestens 30: billig, von vorn, mit jeder Waffe, aber mit einem Dolch trifft er härter.Todesmal ist ein Talent, frühestens 40. Hinterhalt und Meucheln brauchen einen Dolch in deiner Haupthand; Blutsturz und Geisterhafter Stoß nicht.
+Ab Stufe 1 (Finsterer Stoß und Verstohlenheit). Dieser Baum kämpft aus der Verstohlenheit: ein starker erster Treffer und viele Combopunkte, bevor der Kampf richtig beginnt. **Verstohlenheit** = schleichen, damit der Gegner dich nicht sieht. Die Guides sagen, allein leveln geht langsamer als mit Kampf. Blutsturz ist ein Talent, frühestens 30: billig, von vorn, mit jeder Waffe, aber mit einem Dolch trifft er härter. Todesmal ist ein Talent, frühestens 40. Hinterhalt und Meucheln brauchen einen Dolch in deiner Haupthand; Blutsturz und Geisterhafter Stoß nicht.
 **Einfache Reihenfolge:**
-1. Verstohlenheit (**Shift-R**). Ein zweiter Humanoid in der Nähe? Kopfnuss (**Shift-Q**). Kopfnuss bricht die Verstohlenheit nicht.
+1. Verstohlenheit (**Shift-R**). Ein zweiter Humanoid in der Nähe? Kopfnuss (**Shift-Q**, ab 10). Kopfnuss bricht die Verstohlenheit nicht.
 2. Konzentration (**Shift-C**, ab 20): 2 Combopunkte auf dem Gegner. Dann dein erster Treffer.
-3. Erster Treffer von hinten: Hinterhalt (**2**, ab 18, Dolch in deiner Haupthand). Starker Gegner, ab 26: Fieser Trick (**V**), eine Betäubung von 4 Sekunden. Die Guides sind sich uneinig über den besten Eröffner.
-4. Geisterhafter Stoß (**Shift-X**, ab 25) und Scharfe Klinge (**Shift-3**, ab 24), sobald sie bereit sind.
-5. Combopunkte: ab 30 Blutsturz (**1**). Davor: Meucheln (**2**), wenn du hinter dem Gegner stehst, sonst Finsterer Stoß (**1**).
-6. Finisher: Ausweiden (**4**), wenn der Gegner fast tot ist; Blutung (**5**) auf einen Gegner, der lange lebt; Zerhäckseln (**Shift-4**) in einem langen Kampf.
-7. Ab 40: Todesmal (**Q**) auf den stärksten Gegner, am besten, während Blutung oder Erdrosseln läuft.
-8. Notfall: Verschwinden (**X**). Vorbereitung (**F3**, ab 30) macht Verschwinden, Entrinnen und Sprinten sofort wieder bereit.
+3. Erster Treffer: Erdrosseln (**1**, ab 14), von hinten, bis du das Talent Gemeinheiten hast. Icy Veins: Eröffne immer mit Erdrosseln; es braucht keinen Dolch. Mit Dolch geht auch Hinterhalt (**2**, ab 18) von hinten. Starker Gegner: Fieser Trick (**V**, ab 26), eine Betäubung von 4 Sekunden.
+4. Geisterhafter Stoß (**Shift-X**, ab 25) und Scharfe Klinge (**Shift-3**, ab 24), sobald sie bereit sind. Nach Geisterhafter Stoß wirkt Erdrosseln 7 Sekunden lang ohne Verstohlenheit; MHs Taste 1 wechselt dafür nicht, also wirk es von deiner eigenen Leiste.
+5. Combopunkte: Blutsturz (**1**, ab 30); danach ist das dein einziger Treffer für Combopunkte. Davor: Meucheln (**2**, ab 4), wenn du hinter dem Gegner stehst, sonst Finsterer Stoß (**1**).
+6. Finisher: Todesmal (**Q**, ab 40) ist dein wichtigster Finisher, am besten, während Blutung oder Erdrosseln läuft. Vor 40 oder während seiner Abklingzeit: Ausweiden (**4**), wenn der Gegner fast tot ist; Blutung (**5**, ab 20) auf einen Gegner, der lange lebt; Zerhäckseln (**Shift-4**, ab 10) in einem langen Kampf.
+7. Notfall: Verschwinden (**X**, ab 22). Vorbereitung (**F3**, ab 30) macht Verschwinden und Entrinnen sofort wieder bereit.
 **Alle 10 Stufen:**
 - 10: Du hast schon Finsterer Stoß (**1**), Ausweiden (**4**), Meucheln (**2**), Verstohlenheit (**Shift-R**), Solarplexus (**Shift-Q**) und Entrinnen (**Z**). Neu mit 10: Kopfnuss (**Shift-Q** in Verstohlenheit), Zerhäckseln (**Shift-4**), Sprinten (**R**) und eine Waffe in jeder Hand. Danach Tritt (**E**) mit 12, Erdrosseln (**1** in Verstohlenheit) mit 14, Finte (**F**) mit 16, Hinterhalt (**2** in Verstohlenheit) und Bereitschaft (passiv) mit 18.
 - 20: Konzentration (**Shift-C**, ein Talent): 2 Combopunkte auf deinem Ziel; nutz sie innerhalb von 20 Sekunden, sonst sind sie weg; Abklingzeit 2 Minuten. Blutung (**5**) und Gifte aus einer Quest. Danach Verschwinden (**X**) mit 22, Scharfe Klinge (**Shift-3**) mit 24, Geisterhafter Stoß (**Shift-X**, ein Talent) mit 25: 40 Energie, 1 Combopunkt, 7 Sekunden lang 15% mehr Ausweichen; Abklingzeit 20 Sekunden. Fieser Trick (**V** in Verstohlenheit) mit 26. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
