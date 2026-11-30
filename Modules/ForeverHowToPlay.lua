@@ -441,7 +441,7 @@ From level 10 (Bear Form, from a quest). A **tank** is the one the enemies hit, 
 **Beginner mistakes:**
 - Feral Charge when the enemy is closer than 8 yards. It does not work there.
 - Enrage (**Q**) while you take heavy hits. It gives Rage, but you get 27% less armor.
-- Switching forms back and forth in a fight. Every switch to Bear or Cat Form costs a good half of your base mana, and you start with 0 Rage. Leave the form and your Rage is gone.]] },
+- Switching forms back and forth in a fight. Every switch to Bear or Cat Form costs a good half of your base mana, and you start with 0 Rage. Leave the form and your Rage is gone. Out of a fight your mana does come back while you stay in the form.]] },
 		{ band = 2, title = "Cat: damage up close", form = "cat", body = [[
 From level 20 (Cat Form, from a quest; Prowl comes with it). For levelling it is the guides' first choice: they call it the fastest and the smoothest. The cat uses **Energy**, which fills up by itself. Your hits give **combo points** (up to 5); a **finisher** spends them all.
 **Simple order:**

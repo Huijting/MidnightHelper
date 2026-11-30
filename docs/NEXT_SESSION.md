@@ -1,5 +1,12 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): Bear-beginnersregel + "mana komt terug" (GEMETEN door Rob; `/reload`, geen tag)
+
+Rob, in Bear Form buiten gevecht, `/run print(UnitPower("player",0))` 2× met ~10 s: *"de eerste keer 511 en bij de tweede
+keer 649"* → mana komt in Bear Form terug (buiten een gevecht; in een gevecht NIET gemeten, dus de zin zegt "out of a
+fight"). Bear-rol beginnersregel over wisselen + "Out of a fight your mana does come back while you stay in the form."
+(ForeverHowToPlay.lua + 7 ForeverHowToPlay_*-packs, mh-writer, niet nagekeken).
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): Druid — MH volgt je vorm (Bear/Cat) voor C en de volgorde (`/reload`; geen tag)
 
 Rob: *"Ik wil als kat gaan levelen, maar als ik een dungeon ga, wil ik als beer gaan tanken … er moet eigenlijk niet één

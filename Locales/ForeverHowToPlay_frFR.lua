@@ -440,7 +440,7 @@ Dès le niveau 10 (Forme d’ours, via une quête). Le **tank**, c'est celui que
 **Erreurs de débutant :**
 - Charge farouche quand l'ennemi est à moins de 8 mètres. Elle ne marche pas à cette distance.
 - Enrager (**Q**) pendant que tu prends de gros coups. Ça donne de la Rage, mais tu as 27 % d'armure en moins.
-- Changer de forme sans arrêt pendant un combat. Chaque passage en Forme d’ours ou en Forme de félin coûte un peu plus de la moitié de ton mana de base, et tu commences avec 0 Rage. Quitte la forme et ta Rage disparaît.]] },
+- Changer de forme sans arrêt pendant un combat. Chaque passage en Forme d’ours ou en Forme de félin coûte un peu plus de la moitié de ton mana de base, et tu commences avec 0 Rage. Quitte la forme et ta Rage disparaît. Hors combat, ton mana revient bien pendant que tu restes dans la forme.]] },
 			{ band = 2, title = "Félin : dégâts au corps à corps", body = [[
 Dès le niveau 20 (Forme de félin, via une quête ; Rôder vient avec). Pour monter de niveau, c'est le premier choix des guides : ils le disent le plus rapide et le plus agréable. Le félin utilise l'**Énergie**, qui se remplit toute seule. Tes coups te donnent des **points de combo** (jusqu'à 5) ; un **coup de grâce** les utilise tous.
 **Ordre simple :**

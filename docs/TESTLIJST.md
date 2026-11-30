@@ -64,7 +64,8 @@ Rob: *"ja op je advies"*. Op een Druid met richting Feral, level 10-17, in What 
       Roar → Maul). Vanaf 12: Enrage → Demoralizing Roar → Maul, zonder die 0-Rage-regel.
 - [ ] Vanaf 14: **"Enemy casting a spell? Bash (V) stops it."** Vanaf 16 de Swipe-regel (3 of meer).
 - [ ] Vanaf 18 is de volgorde zoals eerst (Enrage → Faerie Fire → …) en is de pull-regel weg.
-- [ ] How you play → Bear-rol → Beginner mistakes: nieuwe regel over heen en weer wisselen.
+- [ ] How you play → Bear-rol → Beginner mistakes: nieuwe regel over heen en weer wisselen, met aan het eind "Out of a
+      fight your mana does come back while you stay in the form." (jouw meting: 511 → 649).
 
 ## 30 nov — FOREVER Druid: heal-knop C opnieuw (`/reload`)
 

@@ -430,7 +430,7 @@ Vanaf level 10 (Bear Form, uit een quest). Een **tank** is degene die de vijande
 **Beginnersfouten:**
 - Feral Charge als de vijand dichterbij is dan 8 yards. Daar werkt hij niet.
 - Enrage (**Q**) terwijl je harde klappen krijgt. Hij geeft Rage, maar je krijgt 27% minder armor.
-- In een gevecht steeds van form wisselen. Elke wissel naar Bear Form of Cat Form kost ruim de helft van je basismana, en je begint met 0 Rage. Ga je uit de form, dan is je Rage weg.]] },
+- In een gevecht steeds van form wisselen. Elke wissel naar Bear Form of Cat Form kost ruim de helft van je basismana, en je begint met 0 Rage. Ga je uit de form, dan is je Rage weg. Buiten een gevecht komt je mana wel terug terwijl je in de form blijft.]] },
 			{ band = 2, title = "Kat: schade van dichtbij", body = [[
 Vanaf level 20 (Cat Form, uit een quest; Prowl krijg je erbij). Om te levelen is dit de eerste keus van de gidsen: ze noemen hem de snelste en de soepelste. De kat gebruikt **Energy**, die vanzelf vol loopt. Je klappen geven **combo points** (tot 5); een **finisher** gebruikt ze allemaal.
 **Simpele volgorde:**

@@ -438,7 +438,7 @@ A partir do nível 10 (Forma de Urso, de uma missão). O **tanque** é quem os i
 **Erros de iniciante:**
 - Investida Feral quando o inimigo está a menos de 8 jardas. Ali ela não funciona.
 - Enfurecer (**Q**) enquanto você leva golpes pesados. Ele dá Raiva, mas você fica com 27% menos armadura.
-- Trocar de forma toda hora numa luta. Cada troca para a Forma de Urso ou a Forma de Felino custa um pouco mais da metade da sua mana base, e você começa com 0 de Raiva. Saiu da forma, sua Raiva some.]] },
+- Trocar de forma toda hora numa luta. Cada troca para a Forma de Urso ou a Forma de Felino custa um pouco mais da metade da sua mana base, e você começa com 0 de Raiva. Saiu da forma, sua Raiva some. Fora de combate, sua mana volta sim enquanto você fica na forma.]] },
 			{ band = 2, title = "Felino: dano corpo a corpo", body = [[
 A partir do nível 20 (Forma de Felino, de uma missão; Espreitar vem junto). Para subir de nível, é a primeira escolha dos guias: eles dizem que é a mais rápida e a mais tranquila. O felino usa **Energia**, que enche sozinha. Seus golpes dão **Pontos de Combo** (até 5); um **finalizador** gasta todos eles.
 **Ordem simples:**

@@ -439,7 +439,7 @@ Ab Stufe 10 (Bärengestalt, aus einer Quest). Ein **Tank** ist der, den die Gegn
 **Anfängerfehler:**
 - Wilde Attacke, wenn der Gegner näher als 8 Meter ist. Dort wirkt sie nicht.
 - Wutanfall (**Q**), während du harte Treffer bekommst. Er gibt Wut, aber du hast 27% weniger Rüstung.
-- Im Kampf die Gestalt hin und her wechseln. Jeder Wechsel in Bärengestalt oder Katzengestalt kostet gut die Hälfte deines Grundmanas, und du startest mit 0 Wut. Verlässt du die Gestalt, ist deine Wut weg.]] },
+- Im Kampf die Gestalt hin und her wechseln. Jeder Wechsel in Bärengestalt oder Katzengestalt kostet gut die Hälfte deines Grundmanas, und du startest mit 0 Wut. Verlässt du die Gestalt, ist deine Wut weg. Außerhalb eines Kampfes kommt dein Mana aber zurück, während du in der Gestalt bleibst.]] },
 			{ band = 2, title = "Katze: Schaden aus der Nähe", body = [[
 Ab Stufe 20 (Katzengestalt, aus einer Quest; Schleichen bekommst du dazu). Zum Leveln ist sie die erste Wahl der Guides: Sie nennen sie die schnellste und die angenehmste. Die Katze nutzt **Energie**, die sich von selbst füllt. Deine Treffer geben **Combopunkte** (bis zu 5); ein **Finisher** verbraucht sie alle.
 **Einfache Reihenfolge:**
