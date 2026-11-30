@@ -320,6 +320,8 @@ for k, v in pairs({
 	FHOWTO_EARLY_BASICS = "Tes touches maintenant, et ce qui vient ensuite :",
 	FHOWTO_EARLY_NOW_FMT = "Maintenant (niveau %d) :",
 	FHOWTO_EARLY_ORDER = "Ordre maintenant :",
+	FHOWTO_EARLY_ORDER1 = "Ordre maintenant, 1 ennemi :",
+	FHOWTO_EARLY_ORDER_AOE_FMT = "%d ennemis ou plus :",
 	FHOWTO_EARLY_NEXT_HEAD = "Ensuite :",
 	FHOWTO_EARLY_NEXT_FMT = "au niveau %d, tu obtiens %s.",
 	FHOWTO_EARLY_NEXT_KEY_FMT = "%s (touche %s)",

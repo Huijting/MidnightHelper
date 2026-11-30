@@ -1,5 +1,25 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): klus 7 — tweede rij "2+/3+ vijanden" in What to press + klus 8 mana-tip Bear (`/reload`; geen tag)
+
+Klus 7, Rob via Sparring: *"is het niet handiger om dan 2 soorten lijnen te maken met een volgorde bij 1 vijand en een
+volgorde bij meerdere vijanden?"* → *"doe maar klus 7 (en hou ook rekening met de cat vorm …)"*. `AOE_ORDER` in
+`ForeverHowToPlay.lua`: rij 1 heet "Order now, 1 enemy", rij 2 "N or more enemies", alleen als de AoE-spell van die rol nu
+bekend is; de "Several enemies?"-regel van die spell valt dan weg; pure AoE-spells (`drop1`: Rain of Fire, Hellfire,
+Blizzard, Flamestrike, Arcane Explosion, Cleave) gaan uit rij 1 (AFGELEID: op één vijand alleen een zwakkere klap).
+GEMETEN (DB2 71139): Faerie Fire 1 doel (dus niet in rij 2), Swipe chain 3, Demoralizing Roar gebied; Thunder Clap mag in
+Battle+Defensive, Whirlwind alleen Berserker, Revenge alleen Defensive. Drempels en volgordes: mh-research
+`C:\Users\RobHu\Tools\verhuizing\aoe-per-class-30-11.md` (bron per regel in de code-comment). Drempel 2+: Bear, Warrior
+(alle 3), Paladin Prot. 3+: Balance, Paladin Ret (bronnen 2+/3+, gekozen 3+), Hunter (Icy Veins 2+, twee andere 3+),
+Shaman Ele/Enh, Mage, Warlock, Rogue Combat 2+ (Blade Flurry, talent: offline niet te zien). Geen rij: Cat (alle Cat-spells
+1 doel), healers, Assassination, Subtlety, Shadow. Magma Totem heeft geen toets (blok D) → Shaman-rij noemt Searing Totem.
+Voor/na-dump (2880 schermen, 1-40, beide indelingen): Warrior 166, Paladin 84, Hunter 138, Shaman 116, Mage 162, Warlock
+126, Druid 10, Rogue 0, Priest 0 gewijzigd; 0 fouten, 0 situatieregels zonder vraag. Rob zag de twee rijen al (level 19).
+Klus 8 (Rob: *"Ja, dat is een goed idee voor jou."*): Bear-beginnersfout over wisselen + "Esc > Options > Combat >
+Personal Resource Display … Rage met je mana eronder; Edit Mode verplaatst hem" (Rob GEMETEN met screenshot). Menunamen
+GEMETEN per taal (GlobalStrings wowf: GAMEOPTIONS_MENU, COMBAT_LABEL, DISPLAY_PERSONAL_RESOURCE, HUD_EDIT_MODE_MENU);
+7 ForeverHowToPlay-packs + enUS. Vertalingen zelf gemaakt, niet nagekeken.
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): Forever "Next: at level N" noemt nu ook class-quest-spells (Cat Form) (`/reload`; geen tag)
 
 Bijvangst bij klus 7 (Sparring 30-11). GEMETEN: "Next" kwam alleen uit de trainerlijst, dus een Druid op 19 las "at level

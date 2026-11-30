@@ -304,6 +304,8 @@ for k, v in pairs({
 	FHOWTO_EARLY_BASICS = "Deine Tasten jetzt, und was als Nächstes kommt:",
 	FHOWTO_EARLY_NOW_FMT = "Jetzt (Stufe %d):",
 	FHOWTO_EARLY_ORDER = "Reihenfolge jetzt:",
+	FHOWTO_EARLY_ORDER1 = "Reihenfolge jetzt, 1 Gegner:",
+	FHOWTO_EARLY_ORDER_AOE_FMT = "%d oder mehr Gegner:",
 	FHOWTO_EARLY_NEXT_HEAD = "Als Nächstes:",
 	FHOWTO_EARLY_NEXT_FMT = "auf Stufe %d bekommst du %s.",
 	FHOWTO_EARLY_NEXT_KEY_FMT = "%s (Taste %s)",

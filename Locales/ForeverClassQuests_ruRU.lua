@@ -333,6 +333,8 @@ for k, v in pairs({
 	FHOWTO_EARLY_BASICS = "Ваши клавиши сейчас и что будет дальше:",
 	FHOWTO_EARLY_NOW_FMT = "Сейчас (%d-й уровень):",
 	FHOWTO_EARLY_ORDER = "Порядок сейчас:",
+	FHOWTO_EARLY_ORDER1 = "Порядок сейчас, 1 враг:",
+	FHOWTO_EARLY_ORDER_AOE_FMT = "%d врага или больше:",
 	FHOWTO_EARLY_NEXT_HEAD = "Дальше:",
 	FHOWTO_EARLY_NEXT_FMT = "на %d-м уровне вы получите %s.",
 	FHOWTO_EARLY_NEXT_KEY_FMT = "%s (клавиша %s)",

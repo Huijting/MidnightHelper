@@ -441,7 +441,7 @@ From level 10 (Bear Form, from a quest). A **tank** is the one the enemies hit, 
 **Beginner mistakes:**
 - Feral Charge when the enemy is closer than 8 yards. It does not work there.
 - Enrage (**Q**) while you take heavy hits. It gives Rage, but you get 27% less armor.
-- Switching forms back and forth in a fight. Every switch to Bear or Cat Form costs a good half of your base mana, and you start with 0 Rage. Leave the form and your Rage is gone. Out of a fight your mana does come back while you stay in the form.]] },
+- Switching forms back and forth in a fight. Every switch to Bear or Cat Form costs a good half of your base mana, and you start with 0 Rage. Leave the form and your Rage is gone. Out of a fight your mana does come back while you stay in the form. To see your mana in the form: Esc > Options > Combat > Personal Resource Display. Under your character you then see your Rage with your mana below it; Edit Mode moves it.]] },
 		{ band = 2, title = "Cat: damage up close", form = "cat", body = [[
 From level 20 (Cat Form, from a quest; Prowl comes with it). For levelling it is the guides' first choice: they call it the fastest and the smoothest. The cat uses **Energy**, which fills up by itself. Your hits give **combo points** (up to 5); a **finisher** spends them all.
 **Simple order:**
@@ -2064,6 +2064,83 @@ local NEXT_SWING = { ["Maul"] = true, ["Heroic Strike"] = true, ["Cleave"] = tru
 -- Same day: a "Keep on" spell that costs Rage (out of a fight you have 0, so it cannot go on before the pull).
 -- GEMETEN: SpellPower PowerType 1 (tools/class_check.py C1). Rob: "a en be ja".
 local KEEP_NOTE = { ["Battle Shout"] = "FHOWTO_EARLY_KEEP_RAGE" }
+-- 30 Nov 2026, klus 7 (Rob via Sparring 30-11: "is het niet handiger om dan 2 soorten lijnen te maken met een volgorde bij
+-- 1 vijand en een volgorde bij meerdere vijanden?" → "doe maar klus 7"): a second row "N or more enemies" under the
+-- normal order, only when `need` (the role's AoE spell) is known. min = from how many enemies (source per entry). The
+-- `need` spells leave their "Several enemies?" line when the row shows. English names; one step per key, like row 1.
+local AOE_ORDER = {
+	DRUID = {
+		-- Bear (Rob: "Enrage → Demoralizing Roar → Swipe → Maul"; Swipe from 2, Rob "Ja" 30 Nov). GEMETEN DB2 71139
+		-- SpellEffect: Swipe 779 EffectChainTargets 3, Demoralizing Roar 99 ImplicitTarget 22/15 (area round you), Faerie
+		-- Fire 770 ImplicitTarget 6 and no chain = one target, so it stays out of this row.
+		{ form = "bear", min = 2, need = { "Swipe" }, order = { "Enrage", "Demoralizing Roar", "Swipe", "Maul" } },
+		-- Cat: no row. Every Cat Form spell hits one target (mh-research 30 Nov, DB2: Swipe needs Bear Form; Icy Veins).
+		-- Balance: Hurricane (40); 3+ while levelling (Icy Veins).
+		{ band = 1, min = 3, need = { "Hurricane" }, order = { "Moonfire", "Insect Swarm", "Hurricane", "Wrath" } },
+	},
+	-- The rest: mh-research 30 Nov 2026 (C:\Users\RobHu\Tools\verhuizing\aoe-per-class-30-11.md): spell levels GEMETEN in
+	-- ForeverTrainerData, thresholds and order from the guides named per line (O). Healers (Holy/Disc/Resto) and
+	-- Assassination, Subtlety, Shadow get no row: no AoE of their own (Shadow: no Mind Sear in Forever, GEMETEN).
+	WARRIOR = {
+		-- 2+ (warcraftmaps, Mobalytics, Icy Veins)
+		-- drop1 = leaves the "1 enemy" row when this row shows (on one enemy it is just a weaker hit; AFGELEID)
+		{ form = "defensive", min = 2, need = { "Thunder Clap", "Cleave" }, drop1 = { "Cleave" },
+			order = { "Demoralizing Shout", "Thunder Clap", "Revenge", "Shield Slam", "Cleave" } },
+		-- 2 for Sweeping Strikes / Cleave (Icy Veins); Whirlwind 3+ in a group only, so not in this row
+		{ form = "battle", min = 2, need = { "Thunder Clap", "Cleave", "Sweeping Strikes" }, drop1 = { "Cleave" },
+			order = { "Demoralizing Shout", "Sweeping Strikes", "Thunder Clap", "Rend", "Mortal Strike", "Cleave" } },
+		-- 2 for Cleave; Whirlwind always from 36 (Icy Veins)
+		{ form = "berserker", min = 2, need = { "Cleave", "Whirlwind" }, drop1 = { "Cleave" },
+			order = { "Demoralizing Shout", "Whirlwind", "Bloodthirst", "Cleave" } },
+	},
+	PALADIN = {
+		-- Protection 2+ (Mobalytics, road-to.pro); Consecration full effect on 4 (Blizzard, 15 Oct)
+		{ band = 2, min = 2, need = { "Consecration" }, order = { "Holy Shield", "Consecration", "Judgement", "Holy Strike" } },
+		-- Retribution: sources differ (road-to.pro 2+, Mobalytics 3+); 3+ because Consecration costs a lot of mana
+		{ band = 3, min = 3, need = { "Consecration" }, order = { "Consecration", "Judgement", "Holy Strike" } },
+	},
+	-- Hunter: Icy Veins 2+, warcraftmaps and Overgear 3+; 3+ (Multi-Shot is already in the normal order)
+	HUNTER = {
+		{ band = 1, min = 3, need = { "Multi-Shot" }, order = { "Multi-Shot", "Explosive Trap", "Volley" } },
+		{ band = 2, min = 3, need = { "Multi-Shot" }, order = { "Multi-Shot", "Explosive Trap", "Volley" } },
+		{ band = 3, min = 3, need = { "Multi-Shot" }, order = { "Multi-Shot", "Explosive Trap", "Volley" } },
+	},
+	-- Combat: Blade Flurry (talent 30), 2+ (Icy Veins)
+	ROGUE = {
+		{ band = 2, min = 2, need = { "Blade Flurry" },
+			order = { "Blade Flurry", "Adrenaline Rush", "Slice and Dice", "Sinister Strike", "Eviscerate" } },
+	},
+	-- Shaman 3+ (Mobalytics, stillsixty). Fire Nova (12) bursts from your Fire totem, so a Fire totem goes first. Magma
+	-- Totem has no key of its own (block D), so the row names Searing Totem, which has one.
+	SHAMAN = {
+		{ band = 1, min = 3, need = { "Fire Nova", "Chain Lightning" },
+			order = { "Searing Totem", "Fire Nova", "Chain Lightning" } },
+		{ band = 2, min = 3, need = { "Fire Nova" },
+			order = { "Searing Totem", "Fire Nova", "Flame Shock", "Stormstrike", "Lightning Bolt" } },
+	},
+	-- Mage 3+ (Icy Veins Fire/Frost, conquestcapped)
+	MAGE = {
+		{ band = 1, min = 3, need = { "Arcane Explosion", "Flamestrike", "Blizzard" },
+			drop1 = { "Arcane Explosion", "Flamestrike", "Blizzard" },
+			order = { "Frost Nova", "Flamestrike", "Blast Wave", "Cone of Cold", "Arcane Explosion" } },
+		{ band = 2, min = 3, need = { "Arcane Explosion", "Flamestrike", "Blizzard" },
+			drop1 = { "Arcane Explosion", "Flamestrike", "Blizzard" },
+			order = { "Frost Nova", "Flamestrike", "Blast Wave", "Cone of Cold", "Arcane Explosion" } },
+		{ band = 3, min = 3, need = { "Arcane Explosion", "Flamestrike", "Blizzard" },
+			drop1 = { "Arcane Explosion", "Flamestrike", "Blizzard" },
+			order = { "Frost Nova", "Cone of Cold", "Blizzard", "Arcane Explosion" } },
+	},
+	-- Warlock 3+ (ForeverDB, Mobalytics); on 2 enemies: your DoTs on both, no AoE (Warcraft Tavern). Forever calls the
+	-- curse Bane of Agony.
+	WARLOCK = {
+		{ band = 1, min = 3, need = { "Rain of Fire", "Hellfire" }, drop1 = { "Rain of Fire", "Hellfire" },
+			order = { "Corruption", "Bane of Agony", "Rain of Fire", "Hellfire" } },
+		{ band = 2, min = 3, need = { "Rain of Fire", "Hellfire" }, drop1 = { "Rain of Fire", "Hellfire" },
+			order = { "Corruption", "Bane of Agony", "Rain of Fire", "Hellfire" } },
+		{ band = 3, min = 3, need = { "Rain of Fire", "Hellfire" }, drop1 = { "Rain of Fire", "Hellfire" },
+			order = { "Immolate", "Rain of Fire", "Hellfire" } },
+	},
+}
 
 local ORDER_EXTRA = {
 	HUNTER = { auto = "Auto Shot", by = { "Serpent Sting", "Arcane Shot" }, close = "Raptor Strike", melee = true,
@@ -2463,6 +2540,7 @@ local function EarlyBlock(token, opt)
 	if now and #now.list > 0 then
 		if data then
 			data.keep, data.seq, data.situ = {}, {}, {}
+			data.seq2, data.seq2min = nil, nil
 		end
 		-- 29 Nov 2026: a role that plays in one stance/form (opt.form) reads that form's spell of a key first (the Bear's
 		-- Maul on 1, not the caster picture Wrath); everything else exactly as before.
@@ -2587,8 +2665,59 @@ local function EarlyBlock(token, opt)
 		if #keep > 0 then
 			parts[#parts + 1] = ns:L("FHOWTO_EARLY_KEEP_FMT"):format(table.concat(keep, ", "))
 		end
+		-- 30 Nov 2026, klus 7: the "N or more enemies" row (AOE_ORDER), only when its AoE spell is known now.
+		local aoeRow, aoeSkip = nil, {}
+		for _, a in ipairs(AOE_ORDER[token] or {}) do
+			local formOk = (a.form == nil and a.band == nil) or (a.form and a.form == form) or (a.band and a.band == band
+				and not form)
+			local has = false
+			for _, n in ipairs(a.need) do
+				if K(n) then
+					has = true
+				end
+			end
+			if formOk and has and not aoeRow then
+				local row, rowK, seen = {}, {}, {}
+				for _, n in ipairs(a.order) do
+					local k = K(n)
+					if k and not seen[k.code] then
+						seen[k.code] = true
+						row[#row + 1] = k.name .. " (**" .. k.label .. "**)"
+						rowK[#rowK + 1] = k
+					end
+				end
+				if #row > 0 then
+					aoeRow = { text = row, ks = rowK, min = a.min }
+					for _, n in ipairs(a.need) do
+						aoeSkip[n] = true
+					end
+					-- drop1: AoE-only spells leave the "1 enemy" row (seq, seqK and data.seq are built side by side)
+					local drop = {}
+					for _, n in ipairs(a.drop1 or {}) do
+						drop[n] = true
+					end
+					for i = #seqK, 1, -1 do
+						if drop[seqK[i].en] then
+							table.remove(seq, i)
+							table.remove(seqK, i)
+							if data then
+								table.remove(data.seq, i)
+							end
+						end
+					end
+				end
+			end
+		end
 		if #seq > 0 then
-			parts[#parts + 1] = "**" .. ns:L("FHOWTO_EARLY_ORDER") .. "** " .. table.concat(seq, " → ")
+			parts[#parts + 1] = "**" .. ns:L(aoeRow and "FHOWTO_EARLY_ORDER1" or "FHOWTO_EARLY_ORDER") .. "** "
+				.. table.concat(seq, " → ")
+		end
+		if aoeRow then
+			parts[#parts + 1] = "**" .. ns:L("FHOWTO_EARLY_ORDER_AOE_FMT"):format(aoeRow.min) .. "** "
+				.. table.concat(aoeRow.text, " → ")
+			if data then
+				data.seq2, data.seq2min = aoeRow.ks, aoeRow.min
+			end
 		end
 		local auto = extra.auto and now.byEn[extra.auto]
 		if auto then
@@ -2636,8 +2765,17 @@ local function EarlyBlock(token, opt)
 		-- in the row gets one line saying it lands on your next swing (GEMETEN DB2 71139 SpellMisc Attributes_0 bit 0x4: Maul,
 		-- Heroic Strike, Cleave, Raptor Strike; tools/class_check.py C2 looks for this line). NOT "pressing it again cancels
 		-- it": not tested in the game yet.
+		local swingDone = {}
 		for _, k in ipairs(seqK) do
 			if NEXT_SWING[k.en] then
+				swingDone[k.en] = true
+				Situ(ns:L("FHOWTO_EARLY_MAUL_FMT"):format(k.name, "**" .. k.label .. "**"), { k })
+			end
+		end
+		-- 30 Nov 2026, klus 7: a next-swing attack only in the AoE row (Cleave) keeps its line
+		for _, k in ipairs(aoeRow and aoeRow.ks or {}) do
+			if NEXT_SWING[k.en] and not swingDone[k.en] then
+				swingDone[k.en] = true
 				Situ(ns:L("FHOWTO_EARLY_MAUL_FMT"):format(k.name, "**" .. k.label .. "**"), { k })
 			end
 		end
@@ -2713,7 +2851,8 @@ local function EarlyBlock(token, opt)
 		for _, s in ipairs(extra.situ or {}) do
 			-- the key's picture spell (or your role's form's spell), or (29 Nov 2026) the same key's other-stance spell when
 			-- your role's text names it. s.form = only for a role in that form (the Bear's Swipe).
-			local k = (not s.form or s.form == form) and (K(s[1]) or (named[s[1]] and now.alt and now.alt[s[1]]))
+			local k = (not s.form or s.form == form) and not aoeSkip[s[1]]
+				and (K(s[1]) or (named[s[1]] and now.alt and now.alt[s[1]]))
 			if k then
 				Situ(ns:L(s[2]):format(k.name, "**" .. k.label .. "**"), { k })
 			end
@@ -3557,11 +3696,10 @@ local function LayoutIcons(f, data)
 		end
 		y = y - (OP_ICON + 7)
 	end
-	if #data.seq > 0 then
-		header((Clean(ns:L("FHOWTO_EARLY_ORDER")):gsub("%s*:%s*$", "")))
-		local arrow = f._mhGameFont and "->" or "→"
+	local arrow = f._mhGameFont and "->" or "→"
+	local function iconRow(list)
 		local x = OP_PAD
-		for i, k in ipairs(data.seq) do
+		for i, k in ipairs(list) do
 			if x + OP_ICON > OP_PAD + W then
 				x, y = OP_PAD, y - (OP_ICON + 4)
 			end
@@ -3569,7 +3707,7 @@ local function LayoutIcons(f, data)
 			b:SetPoint("TOPLEFT", x, y)
 			SetIcon(b, k, keyFmt:format(k.name, k.label), locked)
 			x = x + OP_ICON
-			if i < #data.seq then
+			if i < #list then
 				local a = fs("text", 15, th.dim)
 				a:SetWidth(18)
 				a:SetJustifyH("CENTER")
@@ -3579,9 +3717,19 @@ local function LayoutIcons(f, data)
 			end
 		end
 		y = y - (OP_ICON + 4)
+	end
+	if #data.seq > 0 then
+		-- 30 Nov 2026, klus 7: with a second row the first one says "1 enemy"
+		header((Clean(ns:L(data.seq2 and "FHOWTO_EARLY_ORDER1" or "FHOWTO_EARLY_ORDER")):gsub("%s*:%s*$", "")))
+		iconRow(data.seq)
 		if data.auto then
 			para(Clean(data.auto), 11, th.dim)
 		end
+		y = y - 3
+	end
+	if data.seq2 and #data.seq2 > 0 then
+		header((Clean(ns:L("FHOWTO_EARLY_ORDER_AOE_FMT"):format(data.seq2min or 2)):gsub("%s*:%s*$", "")))
+		iconRow(data.seq2)
 		y = y - 3
 	end
 	if #data.situ > 0 then

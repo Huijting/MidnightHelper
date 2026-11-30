@@ -25,6 +25,20 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 30 nov — FOREVER What to press: tweede rij voor meer vijanden (`/reload`)
+
+- [ ] Druid in Bear Form, level 16+: "Order now, 1 enemy" en daaronder "2 or more enemies: Enrage → Demoralizing Roar →
+      Swipe → Maul". De regel "Two or more enemies? Swipe …" staat er niet meer. In Cat Form: maar één rij.
+- [ ] Warrior (level 10+): "2 or more enemies" met Thunder Clap; Cleave (20+) staat alleen in die tweede rij.
+- [ ] Mage 14+ / Warlock 20+ / Hunter 18+: "3 or more enemies" (Arcane Explosion, Rain of Fire, Multi-Shot).
+      Rain of Fire en Blizzard staan niet meer in de "1 enemy"-rij.
+- [ ] Een Priest of Rogue (Assassination/Subtlety): niets veranderd, één rij.
+
+## 30 nov — FOREVER Druid Bear: zo zie je je mana (`/reload`)
+
+- [ ] How you play → Bear → Beginner mistakes: de laatste zin noemt "Esc > Options > Combat > Personal Resource Display".
+      Klopt dat pad in jouw menu?
+
 ## 30 nov — FOREVER Druid: "Next" noemt Cat Form (`/reload`)
 
 - [ ] Druid level 18-19, Cat Form-quest nog niet gedaan: What to press → "Next: at level 20 you get **Cat Form** …".
