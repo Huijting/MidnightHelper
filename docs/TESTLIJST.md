@@ -25,6 +25,15 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 30 nov — FOREVER Hunter-controleronde (`/reload`)
+
+- [ ] Hunter level 4 (Alliance) of 11 (Horde): Keep on toont Aspect of the Monkey (block D) zolang je de Hawk niet hebt.
+- [ ] Hunter 10+ met pet: bij "When needed": "Pet in first: press Ctrl-1, and shoot when your pet has the enemy."
+- [ ] Hunter 10+ zonder pet-quest: de regel "You get Tame Beast from a class quest: do it now." met **Show the way**.
+- [ ] LATER (Hunter 20+): Multi-Shot staat niet meer in de rij voor 1 vijand, wel bij "2 or more enemies".
+- [ ] LATER (Survival 30+): Strider Kick en Aspect of the Beast hebben een eigen toets (oud F1/Shift-4; 12x4
+      Shift-4/Ctrl-Q) en Keep on toont Aspect of the Beast.
+
 ## 30 nov — FOREVER Paladin-controleronde (`/reload`)
 
 - [ ] Paladin level 2 (Alliance): volgorde-paneel "Keep on" toont Devotion Aura (Ctrl-1) en Blessing of Might (Shift-Z).
@@ -56,6 +65,8 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 
 ## 30 nov — FOREVER Cat 20: nieuwe volgorde (`/reload`)
 
+✅ Rob 30 nov (Notion, via Sparring): *"ja werkt en goed gekeurd"* voor de Cat-test (de sectie als geheel).
+
 - [ ] In Cat Form, Shred nog niet gekocht: "Order now" = Prowl (Shift-R) → Claw (1) → Rip (4). Faerie Fire staat er niet
       meer in, maar als regel: "Tough enemy? Faerie Fire … after your opener".
 - [ ] "Learn now at your trainer" noemt **Shred**. Na het kopen: Prowl → Shred → Claw → Rip.
@@ -82,6 +93,9 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 
 ## 30 nov — FOREVER Cat-quest: pijl eerst naar de ingang (`/reload`)
 
+⏹️ Rob 30 nov (Notion): *"ik kan dit niet meer testen verder, ik heb de quest al gedaan"* — de Barrow Dens-punten
+hieronder zijn [vervallen, niet getest]. Het Undead-Warrior-punt (Agamand) staat nog open.
+
 - [ ] Relikwie-stap, buiten de Barrow Dens: **Show the way** → de pijl heet "Stormrage Barrow Dens (way in)" en wijst naar
       de deur (71.4, 61.6). In chat: "The arrow first points at the way into …".
 - [ ] Loop tot de deur: de pijl wijst nu naar binnen, naar het relikwie, en heet "Stormrage Barrow Dens".
@@ -95,6 +109,9 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 
 ## 30 nov — FOREVER Druid 20 zonder Cat-quest (`/reload`)
 
+✅ Rob 30 nov (Notion, via Sparring): *"ja goed gekeurd"* voor lvl 20 zonder Cat Form (de sectie als geheel; welke
+punten precies is niet per regel gemeld).
+
 - [ ] Druid 20, Cat-quest nog niet gedaan, als caster: What to press toont de **Bear**-volgorde (Enrage …), Keep on met
       Bear Form, en de regel "You get Cat Form from a class quest: do it now." met een knop **Show the way**.
 - [ ] Klik **Show the way**: de pijl wijst naar de eerste stap van de Cat-quest.
@@ -103,8 +120,9 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 
 ## 30 nov — FOREVER What to press: volgende-klap-uitleg in de tooltip (`/reload`)
 
-- [ ] Druid in Bear Form (of Warrior 8+): bij "When needed" staat "Maul (1) not hitting at once?" niet meer. Ga met de muis
+- [x] Druid in Bear Form (of Warrior 8+): bij "When needed" staat "Maul (1) not hitting at once?" niet meer. Ga met de muis
       op het Maul-icoon in de volgorde-rij: daar staat de uitleg. Warrior 20+: ook op het Cleave-icoon in de tweede rij.
+      ✅ Rob 30 nov (Notion, via Sparring): *"Ja werkt, dus goed gekeurd"* (Druid).
 
 ## 30 nov — FOREVER What to press: tweede rij voor meer vijanden (`/reload`)
 
@@ -147,8 +165,8 @@ Rob: *"a en be ja"* (uit de class-controleur). Op een Warrior in Forever, What t
 ## 30 nov — FOREVER Druid: MH volgt je vorm, Bear of Cat (`/reload`)
 
 Rob: *"er moet eigenlijk niet één vaste regel zijn"* → *"Ja"*. Op een Druid met richting Feral, level 20+:
-- [ ] Ga in **Bear Form** (buiten een gevecht): What to press toont de **Bear**-volgorde (Enrage …). In **Cat Form**: de
-      **Cat**-volgorde (Shred …). Als caster: zoals eerst.
+- [x] Ga in **Bear Form** (buiten een gevecht): What to press toont de **Bear**-volgorde (Enrage …). In **Cat Form**: de
+      **Cat**-volgorde (Shred …). Als caster: zoals eerst. ✅ Rob 30 nov (Notion, via Sparring): *"werkt, goed gekeurd"*.
 - [x] Ga in Bear Form, begin een gevecht, druk **C** (Rejuvenation), druk **C** nog eens: je gaat terug in **Bear** Form.
       ✅ Bear: Rob 30 nov via Sparring, *"sorry je had gelijk, we laten het zo"*.
 - [ ] Doe hetzelfde vanuit Cat Form: C brengt je terug in **Cat** Form (Rob test dit op level 20).
@@ -161,6 +179,8 @@ Rob: *"er moet eigenlijk niet één vaste regel zijn"* → *"Ja"*. Op een Druid 
 Rob: *"Ja"* (via Sparring, na 2 onderzoeksrondes). Op een Druid met richting Feral, level 10-19, in What to press:
 - [ ] Nieuwe regel: **"Maul (1) not hitting at once? It lands on your next swing: press it once and wait."**
       Rob test zelf nog: haalt een tweede druk Maul weer weg? (Staat NIET in de tekst tot dat gemeten is.)
+      ⚠️ Rob 30 nov (Notion): *"er brand nergens een lampje ?!?"* — op "MH 1" licht een klaargezette Maul niet op.
+      Bouwchat zoekt uit waarom (na de Hunter); nog niets gebouwd.
 - [ ] Vanaf 16: **"Two or more enemies? Swipe (4) hits up to three at once…"** (was "three or more").
 - [ ] De pull- en rage-regels beginnen nu met een vraag ("Pulling? …", "No Rage yet? …"), zoals de andere regels; het
       label naast het icoontje is alleen dat vraagje.

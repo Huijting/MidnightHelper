@@ -181,26 +181,26 @@ Seta de Gelo (2) ou Bola de Fogo (1) enquanto o inimigo vem. Impacto de Fogo (5)
 O Caçador atira de longe com uma arma de longo alcance, e a partir do nível 10 tem um **ajudante**: um animal que você doma e que luta ao seu lado. De perto ele tem alguns golpes corpo a corpo.
 **Tiro Automático** = sua arma continua atirando sozinha até você parar. **Corpo a corpo** = lutar de perto. O Caçador não tem formas nem posturas, então cada tecla sempre faz a mesma coisa.]] },
 		{ "Níveis 1-10: seus botões", [[
-- **1** = Tiro Automático (nível 1): começa a atirar. A tecla do MH é feita para que um segundo toque não pare o tiro. A partir do nível 6, Marca do Caçador fica com a tecla 1, e Tiro Automático vai para o Shift-Z. Picada de Serpente e Tiro Arcano iniciam o Tiro Automático sozinhos.
+- **1** = Tiro Automático (nível 1): começa a atirar. A tecla do MH é feita para que um segundo toque não pare o tiro. A partir do nível 6, Marca do Caçador fica com a tecla 1, e Tiro Automático vai para o Shift-Z (a não ser que você tenha desligado "Trocar teclas"). Picada de Serpente e Tiro Arcano iniciam o Tiro Automático sozinhos.
 - **5** = Golpe do Raptor (1): seu golpe quando o inimigo está do seu lado. Ele precisa de uma **arma corpo a corpo** (uma arma para lutar de perto) na sua mão principal: o machado ou a adaga com que você começa conta, uma Faca de Esfolamento não.
 - **2** = Picada de Serpente (4): dano ao longo de alguns segundos.
 - Aspecto do Macaco (4) vai numa tecla Alt sua (bloco D). Um **aspecto** é um buff em você mesmo, parecido com uma postura. Só um aspecto pode estar ativo por vez.
 - **3** = Tiro Arcano (6): tiro instantâneo. Recarga de 6 segundos.
-- **1** = Marca do Caçador (6): coloque no inimigo uma vez, como o primeiro toque de uma luta. A partir daí ela fica na tecla 1 (veja Tiro Automático acima).
+- **1** = Marca do Caçador (6): coloque no inimigo uma vez, como o primeiro toque de uma luta. A partir daí ela fica na tecla 1 (veja Tiro Automático acima; com "Trocar teclas" desligado, ela fica no Shift-Z).
 - **Shift-Q** = Tiro de Concussão (8): deixa o inimigo lento.
 - **Shift-R** = Aspecto do Falcão (10): seu aspecto principal.
 - **Nível 10, missões do ajudante:** você aprende Domar Fera, Chamar Ajudante e Dispensar Ajudante; a missão seguinte dá Reviver Ajudante e Alimentar Ajudante. **F4** = Chamar Ajudante (traz seu ajudante), **F3** = Reviver Ajudante (traz um ajudante morto de volta). Domar Fera não tem tecla; você usa fora de combate.
 - A partir daí seu ajudante tem três teclas: **Ctrl-1** = atacar seu alvo, **Ctrl-2** = seguir você, **Ctrl-3** = ficar onde está.]] },
 		{ "Ordem simples", [[
-Marca do Caçador (1), Picada de Serpente (2), depois Tiro Arcano (3) quando estiver pronto. Picada de Serpente e Tiro Arcano iniciam o Tiro Automático sozinhos; se ele parou, Tiro Automático (Shift-Z). Antes do nível 6 você ainda não tem Marca do Caçador, e a tecla 1 é Tiro Automático. Inimigo do seu lado? Golpe do Raptor (5), com uma arma corpo a corpo na mão. A partir do nível 10: primeiro Aspecto do Falcão ligado (Shift-R), e mande seu ajudante (Ctrl-1) antes de atirar.]] },
+Aspecto do Macaco ligado (a partir do 4, bloco D) até você ter Aspecto do Falcão. Marca do Caçador (1), Picada de Serpente (2), depois Tiro Arcano (3) quando estiver pronto. Picada de Serpente e Tiro Arcano iniciam o Tiro Automático sozinhos; se ele parou, Tiro Automático (Shift-Z). Antes do nível 6 você ainda não tem Marca do Caçador, e a tecla 1 é Tiro Automático. Inimigo do seu lado? Golpe do Raptor (5), com uma arma corpo a corpo na mão. A partir do nível 10: primeiro Aspecto do Falcão ligado (Shift-R), e mande seu ajudante (Ctrl-1) antes de atirar.]] },
 		{ "O que vem depois", [[
-- 6: Marca do Caçador fica com a tecla 1, e Tiro Automático vai para o Shift-Z. O MH avisa você uma vez quando isso acontece.
+- 6: Marca do Caçador fica com a tecla 1, e Tiro Automático vai para o Shift-Z (a não ser que você tenha desligado "Trocar teclas"). O MH avisa você uma vez quando isso acontece.
 - 10: Alimentar Ajudante e Dispensar Ajudante não estão no bloco (você usa fora de combate); coloque-os numa barra sua. O mesmo vale para Assustar Fera (14).
-- 10, qual ajudante: dome um gato (ele tem Garra); em Mulgore, por exemplo, O Estraçalhador ou um Predador das Estepes. Quer outro animal depois? Primeiro deixe o seu ajudante no estábulo com um Mestre de estábulo (Dispensar Ajudante não basta). Alimente o seu ajudante fora de combate: assim ele fica feliz e causa mais dano.
+- 10, qual ajudante: um gato (ele tem Garra); para Domínio das Feras e Precisão, um urso (ele tem Patada) também é bom. Quer outro animal depois? Primeiro deixe o seu ajudante no estábulo com um Mestre de estábulo (Dispensar Ajudante não basta). Alimente o seu ajudante fora de combate: assim ele fica feliz e causa mais dano.
 - 12: Tiro Distrativo no F (faz o inimigo atacar você), Curar Ajudante no F2 (cura seu ajudante), Cortar Asas no Shift-F.
 - 16: Armadilha Imolante no Shift-2, Mordida de Mangusto no Shift-C (só depois de você se esquivar). 18: Tiro Múltiplo no Shift-1.
 - 20: Tiro Certo no 4 (seu tiro grande), Aspecto do Guepardo no R (correr rápido), Desvencilhar no Z, Armadilha Congelante no V.
-- 26: Tiro Rápido no Q. 30: Fingir de Morto no X, Aspecto da Fera (bloco D). 34: Armadilha Explosiva assume o Shift-2.
+- 26: Tiro Rápido no Q. 30: Fingir de Morto no X, Aspecto da Fera (bloco D; um Caçador de Sobrevivência tem ele numa tecla). 34: Armadilha Explosiva assume o Shift-2.
 - As quatro armadilhas compartilham um tempo de recarga de 30 segundos.]] },
 		{ "Erros de iniciante", [[
 - Atirar num inimigo bem do seu lado. Sua arma de fogo ou arco não funciona a menos de 8 jardas (a "zona morta"): use Golpe do Raptor (5), ou dê um passo para trás.
@@ -778,15 +778,15 @@ A partir do nível 1 (Golpe Sinistro e Furtividade). Esta árvore luta a partir 
 			{ band = 1, title = "Domínio das Feras: dano com seu ajudante", body = [[
 A partir do nível 10 (seu ajudante, das missões de classe). Seu ajudante faz a maior parte do trabalho: ele mantém o inimigo ocupado enquanto você atira de longe. A maioria dos guias escolhe Domínio das Feras para subir de nível: eles dizem que é o mais fácil e o mais rápido. O Wowhead acrescenta que as três árvores funcionam. Novo no Forever: Evocar Falcão (um talento, no mínimo nível 25) manda pássaros extras no seu alvo. Ponto fraco: grupos de inimigos. Seu ajudante só consegue segurar um.
 **Ordem simples:**
-Antes de começar: Aspecto do Falcão ligado (**Shift-R**). O talento Aspectos Mortais só funciona assim.
+Antes de começar: Aspecto do Falcão ligado (**Shift-R**). O talento Aspectos Mortais só ajuda seus tiros com o Falcão ligado.
 1. Marca do Caçador (**1**).
 2. Ajudante na frente (**Ctrl-1**), e espere até ele pegar o inimigo.
 3. Picada de Serpente (**2**).
 4. Evocar Falcão (**Shift-F1**, a partir do 25): mantenha 2 falcões o tempo todo.
-5. Tiro Certo (**4**, a partir do 20) enquanto você fica parado. Dois ou mais inimigos: Tiro Múltiplo (**Shift-1**) em vez disso. Eles compartilham uma recarga.
+5. Tiro Certo (**4**, a partir do 20) enquanto você fica parado. Dois ou mais inimigos: Tiro Múltiplo (**Shift-1**, a partir do 18) em vez disso. Eles compartilham uma recarga.
 6. Tiro Automático (**Shift-Z**) continua. Tiro Arcano (**3**): antes do 25, é só usar. A partir do 25, só quando você já tem 2 falcões: ele compartilha uma recarga com Evocar Falcão.
-7. Ajudante quase morto: Curar Ajudante (**F2**). Inimigo em você: Intimidação (**Shift-3**, a partir do 30) ou Desvencilhar (**Z**, a partir do 20). Desvencilhar não é um salto: ele faz o inimigo querer menos você, de perto, e para seu ataque automático. Apuros de verdade: Fingir de Morto (**X**, a partir do 30).
-8. Inimigo difícil: Ira Bestial (**F1**, a partir do 40) junto com Tiro Rápido (**Q**, a partir do 26).
+7. Ajudante quase morto: Curar Ajudante (**F2**, a partir do 12). Inimigo em você: Intimidação (**Shift-3**, a partir do 30) ou Desvencilhar (**Z**, a partir do 20). Desvencilhar não é um salto: ele faz o inimigo querer menos você, de perto, e para seu ataque automático. Apuros de verdade: Fingir de Morto (**X**, a partir do 30).
+8. Inimigo difícil: Ira Bestial (**F1**, a partir do 40) junto com Tiro Rápido (**Q**, a partir do 26; recarga de 5 minutos).
 **A cada 10 níveis:**
 - 10: seu ajudante, das missões de classe. Aspecto do Falcão (**Shift-R**). Primeiros talentos: Aspectos Mortais, Treinamento de Resistência. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis. Depois Curar Ajudante (**F2**) no 12, Tiro Múltiplo (**Shift-1**) no 18.
 - 20: Tiro Certo (**4**, do treinador), Aspecto do Guepardo (**R**), Desvencilhar (**Z**), Armadilha Congelante (**V**). Talentos: Rapidez Bestial (seu ajudante corre 30% mais rápido; você precisa dela para Intimidação), Fúria Liberada, Desbravamento.
@@ -797,47 +797,47 @@ Antes de começar: Aspecto do Falcão ligado (**Shift-R**). O talento Aspectos M
 **Erros de iniciante:**
 - Atirar antes de o seu ajudante pegar o inimigo. Aí o inimigo vem até você.
 - Ver Evocar Falcão e Tiro Arcano como dois botões separados. Eles compartilham uma recarga: falcões primeiro.
-- Lutar no Aspecto do Guepardo ou do Macaco. Aspectos Mortais só funciona com o Falcão ligado.]] },
+- Lutar no Aspecto do Guepardo ou do Macaco. Aspectos Mortais só ajuda seus tiros com o Falcão ligado.]] },
 			{ band = 2, title = "Precisão: dano à distância", body = [[
-A partir do nível 1 (Tiro Automático). Seus próprios tiros fazem o trabalho, de longe. Tiro Certo vem no 20 do treinador: não é um talento. Tiro de Franco-atirador é um talento, no mínimo nível 40: 4 segundos de conjuração, com alcance de até 45 jardas. Os guias dizem que subir de nível funciona, mas mais devagar que Domínio das Feras: seu ajudante segura o inimigo pior, porque você causa mais dano. Em grupos ele é forte: Aura de Tiro Certeiro ajuda seu grupo ou raide inteiro. Lobo Solitário (um talento, no mínimo nível 20) dá 20% mais dano enquanto você não tem ajudante; para subir de nível, os guias ficam com o ajudante.
+A partir do nível 10 (seu ajudante e Aspecto do Falcão); Tiro Automático você tem desde o nível 1. Seus próprios tiros fazem o trabalho, de longe. Tiro Certo vem no 20 do treinador: não é um talento. Tiro de Franco-atirador é um talento, no mínimo nível 40: 4 segundos de conjuração, com alcance de até 45 jardas. Os guias dizem que subir de nível funciona, mas mais devagar que Domínio das Feras: seu ajudante segura o inimigo pior, porque você causa mais dano. Em grupos ele é forte: Aura de Tiro Certeiro ajuda seu grupo ou raide inteiro. Lobo Solitário (um talento, no mínimo nível 20) dá 20% mais dano enquanto você não tem ajudante; para subir de nível, os guias ficam com o ajudante.
 **Ordem simples:**
 Antes de começar: Aspecto do Falcão (**Shift-R**) e Aura de Tiro Certeiro (**Shift-X**, a partir do 25) ligados.
 1. Marca do Caçador (**1**). Com ajudante: ajudante na frente (**Ctrl-1**).
-2. Inimigo ainda longe: Tiro de Franco-atirador (**Shift-4**, a partir do 40) para abrir.
-3. Picada de Serpente (**2**). Alguns guias pulam ela em lutas curtas.
+2. Picada de Serpente (**2**). A partir do 20 (Matança Veloz): o inimigo deve morrer com a sua Picada nele.
+3. Inimigo ainda longe: Tiro de Franco-atirador (**Shift-4**, a partir do 40) para abrir.
 4. Tiro Certo (**4**, a partir do 20) toda vez que estiver pronto. Fique parado.
 5. Tiro Arcano (**3**) no meio, se sua mana permitir.
 6. Tiro Automático (**Shift-Z**) continua.
-7. Um grupo de inimigos: Tiro Múltiplo (**Shift-1**) em vez de Tiro Certo. Um grupo grande: Salva (bloco D, a partir do 40).
+7. Dois ou mais inimigos: Tiro Múltiplo (**Shift-1**, a partir do 18) em vez de Tiro Certo. Um grupo grande: Salva (bloco D, a partir do 40).
 8. Inimigo em você: Tiro de Dispersão (**E**, a partir do 30), depois afaste-se. Tiro de Concussão (**Shift-Q**) deixa ele lento.
-9. Inimigo difícil: Tiro Rápido (**Q**, a partir do 26) no começo.
+9. Inimigo difícil: Tiro Rápido (**Q**, a partir do 26; recarga de 5 minutos) no começo.
 **A cada 10 níveis:**
 - 10: seu ajudante, das missões de classe. Aspecto do Falcão (**Shift-R**). Primeiros talentos: Ataques Letais, Olho de Águia, Tiro de Concussão Aprimorado; a partir do 15: Mira Cuidadosa, Eficiência, Picadas Aprimoradas. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis. Depois Tiro Múltiplo (**Shift-1**) no 18.
 - 20: Tiro Certo (**4**), do treinador: 2 segundos de conjuração, recarga de 6 segundos, compartilhada com Tiro Múltiplo. Talentos: Matança Veloz, Tiro Arcano Aprimorado, Lobo Solitário. Aspecto do Guepardo (**R**), Desvencilhar (**Z**), Armadilha Congelante (**V**).
 - 30: Tiro de Dispersão (**E**, um talento): o inimigo fica confuso por 4 segundos, e qualquer dano quebra o efeito; recarga de 30 segundos. Fingir de Morto (**X**). Antes disso: Aura de Tiro Certeiro (**Shift-X**, um talento) no 25: mais Poder de Ataque de Longo Alcance para o seu grupo, por 30 minutos. Tiro Rápido (**Q**) no 26.
 - 40: Tiro de Franco-atirador (**Shift-4**, um talento; você precisa de Aura de Tiro Certeiro antes): recarga de 15 segundos, e seus próximos 3 tiros alcançam 10 jardas mais longe. Salva (bloco D). Antes disso: Aura de Tiro Certeiro Grau 2 no treinador no 32, Especialização em Arma de Longo Alcance (um talento, passivo) no 35.
-- 50: graus mais fortes: Tiro Certo no 44 e no 52, Tiro de Franco-atirador no 48, Aura de Tiro Certeiro e Salva no 50. Depois do 40, os guias colocam seus pontos em Domínio das Feras.
+- 50: graus mais fortes: Tiro Certo no 44 e no 52, Tiro de Franco-atirador no 48, Aura de Tiro Certeiro e Salva no 50. Depois do 40, os guias colocam seus pontos em Domínio das Feras: Evocar Falcão (**Shift-F1**) assim que você tiver 15 pontos lá.
 - 60: graus mais fortes de novo; nada novo para esta função.
 **Erros de iniciante:**
 - Se mover durante Tiro Certo ou Tiro de Franco-atirador. Eles têm 2 e 4 segundos de conjuração.
 - Tiro Múltiplo em um inimigo. Aí Tiro Certo também fica fora por 6 segundos.
 - Tiro de Franco-atirador quando o inimigo já está em você. São 4 segundos de conjuração, e ele não funciona a menos de 8 jardas.]] },
 			{ band = 3, title = "Sobrevivência: dano de perto, com armadilhas", body = [[
-A partir do nível 1 (Golpe do Raptor), mas o jogo de Sobrevivência de verdade começa por volta do 30. No Forever, este é o Caçador corpo a corpo: Golpe do Raptor, Mordida de Mangusto, Contra-ataque e Chute de Moa, mais armadilhas. Você fica com seu ajudante e sua arma de longo alcance: abra de longe, depois chegue perto. Os guias dizem que é a mais lenta das três para subir de nível; até mais ou menos o 30 você joga como qualquer Caçador (ajudante na frente, atirar). Ela custa muita mana, e um golpe grande seu pode tirar o inimigo do seu ajudante. Os guias não concordam sobre qual arma corpo a corpo é a melhor.
+A partir do nível 10 (seu ajudante); Golpe do Raptor você tem desde o nível 1. O jogo de Sobrevivência de verdade começa por volta do 30. No Forever, este é o Caçador corpo a corpo: Golpe do Raptor, Mordida de Mangusto, Contra-ataque e Chute de Moa, mais armadilhas. Você fica com seu ajudante e sua arma de longo alcance: abra de longe, depois chegue perto. Os guias dizem que é a mais lenta das três para subir de nível; até mais ou menos o 30 você joga como qualquer Caçador (ajudante na frente, atirar). Ela custa muita mana, e um golpe grande seu pode tirar o inimigo do seu ajudante. Os guias não concordam sobre qual arma corpo a corpo é a melhor.
 **Ordem simples:**
-Antes de começar: Aspecto do Falcão (**Shift-R**) enquanto você atira. A partir do 30, Aspecto da Fera para lutar de perto; ele não tem tecla fixa, então coloque numa barra sua.
+Antes de começar: Aspecto do Falcão (**Shift-R**) enquanto você atira. A partir do 30, Aspecto da Fera para lutar de perto; com Sobrevivência escolhida, ele tem tecla própria.
 1. Marca do Caçador (**1**). Sem a Marca, Expor Presa não funciona.
 2. Ajudante na frente (**Ctrl-1**).
 3. Picada de Serpente (**2**), depois Tiro Arcano (**3**) enquanto o inimigo vem, ou enquanto você anda até ele.
 4. Uma armadilha aos seus pés: Armadilha Imolante (**Shift-2**, a partir do 16). A partir do 34 essa tecla é Armadilha Explosiva, e Armadilha Imolante não tem tecla: coloque numa barra sua se quiser.
-5. De perto: Mordida de Mangusto (**Shift-C**, a partir do 16) assim que acender. Golpe do Raptor (**5**) toda vez que estiver pronto. Chute de Moa (a partir do 30) toda vez que estiver pronto; coloque numa barra sua. Os guias divergem: alguns se afastam para atirar depois de Chute de Moa, outros ficam perto.
-6. Contra-ataque (**Shift-V**) logo depois de aparar.
-7. O inimigo foge, ou você quer distância de novo: Cortar Asas (**Shift-F**).
+5. De perto: Mordida de Mangusto (**Shift-C**, a partir do 16) assim que acender. Golpe do Raptor (**5**) toda vez que estiver pronto. Chute de Moa (a partir do 30) toda vez que estiver pronto. Os guias divergem: alguns se afastam para atirar depois de Chute de Moa, outros ficam perto.
+6. Contra-ataque (**Shift-V**, a partir do 25 ou 30; você precisa de Coibição antes) logo depois de aparar.
+7. O inimigo foge, ou você quer distância de novo: Cortar Asas (**Shift-F**, a partir do 12).
 8. Em apuros: Coibição (**C**, a partir do 20), Fingir de Morto (**X**, a partir do 30).
 **A cada 10 níveis:**
 - 10: seu ajudante, das missões de classe. Golpe do Raptor (**5**) você tem desde o nível 1. Primeiros talentos: Rastreamento Aprimorado, Deflexão; a partir do 15: Golpes Selvagens, Sobrevivencialista, Cilada, Tosquiar Asas Aprimorado. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis. Depois Cortar Asas (**Shift-F**) no 12, Mordida de Mangusto (**Shift-C**) e Armadilha Imolante (**Shift-2**) no 16.
 - 20: Coibição (**C**, um talento): 25% mais esquiva e aparo por 10 segundos; recarga de 5 minutos. Armadilha Congelante (**V**), Tiro Certo (**4**), Empunhar Duas Armas (passivo, treinador). Desvencilhar (**Z**): não é um salto; ele diminui sua **ameaça** (o quanto um inimigo quer atacar você) de perto, e para seu ataque automático. Talentos: Firmeza, Armadilhas Espertas.
-- 30: Chute de Moa (um talento; sem tecla fixa, coloque numa barra sua): 100% de dano da arma, depois você corre 30% mais rápido por 3 segundos; recarga de 8 segundos. Aspecto da Fera (treinador; coloque numa barra sua): mais Poder de ataque corpo a corpo. Fingir de Morto (**X**). Antes disso: Contra-ataque (**Shift-V**, um talento), a partir do 25 ou 30 (as fontes divergem): ele fica ativo depois de você aparar, e prende o inimigo no lugar por 5 segundos. Gume do Predador (um talento, passivo) a partir do 25. Também nesta fileira: Expor Presa, Desenvoltura, Disciplina de Sobrevivencialista.
+- 30: Chute de Moa (um talento): 100% de dano da arma, depois você corre 30% mais rápido por 3 segundos; recarga de 8 segundos. Aspecto da Fera (treinador): mais Poder de ataque corpo a corpo. Com Sobrevivência escolhida, os dois têm tecla própria. Fingir de Morto (**X**). Antes disso: Contra-ataque (**Shift-V**, um talento; você precisa de Coibição antes), a partir do 25 ou 30 (as fontes divergem): ele fica ativo depois de você aparar, e prende o inimigo no lugar por 5 segundos. Gume do Predador (um talento, passivo) a partir do 25. Também nesta fileira: Expor Presa, Desenvoltura, Disciplina de Sobrevivencialista.
 - 40: Ataques Lacerantes (um talento, passivo; você precisa de Expor Presa antes): Mordida de Mangusto também faz o inimigo sangrar. Antes disso: Armadilha Explosiva assume o **Shift-2** no 34, Reflexo Relâmpago (um talento, passivo) no 35.
 - 50: graus mais fortes: Contra-ataque no 42 e no 54, Mordida de Mangusto no 44, Armadilha Explosiva no 44 e no 54, Golpe do Raptor no 48, Aspecto da Fera no 50. Os guias não concordam sobre onde vão seus pontos depois do 40.
 - 60: graus mais fortes de novo; nada novo para esta função.

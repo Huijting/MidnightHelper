@@ -120,6 +120,23 @@ ns.FOREVER_BLOCK_CLASSES.HUNTER = {
 		["CTRL-E"] = { base = "Distracting Shot", why = "taunt: Distracting Shot, rarely needed" },
 		["CTRL-R"] = { base = "Revive Pet", why = "your dead pet back: Revive Pet" },
 	},
+	-- 30 Nov 2026 (Hunter check F4/N1, Rob's choice 5 via Sparring: "jouw advies"; "alleen op plekken die SV nu niet
+	-- gebruikt"): Survival (band 3) gets real keys for Strider Kick and Aspect of the Beast, which sat on block D and so
+	-- never showed in the order panel. The places hold a 30-point talent of another tree (Bestial Wrath, Sniper Shot)
+	-- or the Marksmanship Trueshot Aura, which a Survival Hunter does not take. ForeverBlock.lua leaves a spell that
+	-- has a key off block D.
+	dirKeys = {
+		[3] = {
+			keys = {
+				["F1"] = { base = "Strider Kick" },
+				["SHIFT-4"] = { base = "Aspect of the Beast" },
+			},
+			keys12 = {
+				["SHIFT-4"] = { base = "Strider Kick", why = "Survival: Strider Kick, your third melee hit" },
+				["CTRL-Q"] = { base = "Aspect of the Beast", why = "Survival: Aspect of the Beast for fighting up close" },
+			},
+		},
+	},
 	-- 28 Nov 2026: the layout of the swapped keys when the player switches "Swap keys" off (the old behaviour).
 	noSwap = {
 		keys = {

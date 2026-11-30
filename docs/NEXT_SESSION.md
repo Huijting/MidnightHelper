@@ -1,5 +1,26 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): Hunter-controleronde gebouwd (A 5 FOUT/12 TWIJFEL, B 17 bevestigd + N1-N4) (`/reload`; geen tag)
+
+Vaste ja + Robs keuzes 1-12 "jouw advies" (Sparring). `ForeverHowToPlay.lua`: situ-regels Feign Death/Deterrence
+(trouble), Disengage/Scatter Shot/Intimidation (aggro), Bestial Wrath/Rapid Fire (strong), Wing Clip (SV, `RUNAWAY_FMT`);
+pet-regel `PETFIRST_FMT` (Call Pet 883 bekend; geen /petattack in toets 1, keuze 3); `closeBand = 3`: SV houdt Raptor
+Strike als stap (+ next-swing-uitleg); AoE BM/MM `min = 2` + `drop1` Multi-Shot, SV `drop1` Explosive Trap;
+`KEEP_ONE.HUNTER` Beast boven Hawk (`HAWK_FMT`); Aspect of the Monkey (blok D) in Keep on tot de Hawk; pet-quest
+`QUEST_WANT` (Tame Beast) vanaf 10; `DEFAULT_BAND.HUNTER = 1`. `ForeverBlock_Hunter.lua` `dirKeys[3]`: SV oud F1 =
+Strider Kick, Shift-4 = Aspect of the Beast; 12x4 Shift-4 = Strider Kick, Ctrl-Q = Aspect of the Beast (plekken van
+andere-boom-talenten). `ForeverBlock.lua`: een spell op een dirKeys-toets gaat niet ook naar blok D. Tekst: Swap
+keys-zinnen, pet-advies zonder zone, Deadly Aspects, from-levels, MM Serpent Sting eerst + Rapid Killing, Summon Hawk na
+15 BM, SV "From level 10", Deterrence eerst. Checker: IGNORE Counterattack (25 of 30, bewust).
+📣 **Voor de release-tekst** (Sparring 30 nov: "noteer het … als iets voor spelers"): *Survival Hunters: Aspect of the
+Beast and Strider Kick now have their own key.* (Volley NIET: die blijft op blok D; mijn bericht aan Sparring noemde
+Volley per abuis.)
+Vertaling (mh-writer, 7 + 5 packs). Nagemeten (DB2 SpellName per locale): pet-Swipe (skill lines 210/261) heet in ptBR
+"Patada" (writer had "Revés", de Druid-naam van de hogere rangen) → gerepareerd; de/fr/es/ru één naam voor alle Swipes.
+Open klein: ptBR Druid Swipe rang 1 (779, level 16) heet "Patada", rang 2+ "Revés"; de Bear-tekst zegt "Revés (from 16)".
+GEMETEN na de bouw: `hunterB_out.txt` 0 fouten (SV 30: Keep on Aspect of the Beast, rij met Raptor Strike/Strider
+Kick; BM/MM 20: Multi-Shot alleen in de 2+-rij); class_check Hunter 0 FOUT na IGNORE.
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): Paladin-controleronde gebouwd (A 9 FOUT/12 TWIJFEL, B 21 bevestigd + N1-N10) (`/reload`; geen tag)
 
 Vaste ja (Rob 30 nov, via Sparring) + Robs keuzes 1-7 "jouw advies": (1) Retribution Aura voor alle drie, Devotion als

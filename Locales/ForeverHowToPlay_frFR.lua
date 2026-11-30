@@ -183,26 +183,26 @@ Eclair de givre (2) ou Boule de feu (1) pendant que l'ennemi approche. Trait de 
 Le Chasseur tire de loin avec une arme à distance et, à partir du niveau 10, il a un **familier** : un animal que tu apprivoises et qui se bat à côté de toi. Au corps à corps, il a quelques coups.
 **Tir automatique** = ton arme continue de tirer toute seule jusqu'à ce que tu arrêtes. **Corps à corps** = se battre de près. Le Chasseur n'a ni formes ni postures, donc chaque touche fait toujours la même chose.]] },
 		{ "Niveaux 1-10 : tes boutons", [[
-- **1** = Tir automatique (niveau 1) : commence à tirer. La touche de MH est faite pour qu'un second appui ne l'arrête pas. À partir du niveau 6, Marque du chasseur prend la touche 1, et Tir automatique passe sur Shift-Z. Morsure de serpent et Tir des arcanes lancent Tir automatique tout seuls.
+- **1** = Tir automatique (niveau 1) : commence à tirer. La touche de MH est faite pour qu'un second appui ne l'arrête pas. À partir du niveau 6, Marque du chasseur prend la touche 1, et Tir automatique passe sur Shift-Z (sauf si tu as désactivé « Échanger les touches »). Morsure de serpent et Tir des arcanes lancent Tir automatique tout seuls.
 - **5** = Attaque du raptor (1) : ton coup quand l'ennemi est juste à côté de toi. Elle a besoin d'une **arme de corps à corps** (une arme pour frapper de près) en main droite : la hache ou la dague avec laquelle tu commences compte, un Couteau à dépecer non.
 - **2** = Morsure de serpent (4) : des dégâts pendant quelques secondes.
 - Aspect du singe (4) va sur tes propres touches Alt (bloc D). Un **aspect** est un buff sur toi, un peu comme une posture. Un seul aspect peut être actif à la fois.
 - **3** = Tir des arcanes (6) : un tir instantané. Cooldown de 6 secondes.
-- **1** = Marque du chasseur (6) : pose-la une fois sur l'ennemi, comme premier appui d'un combat. Ensuite, elle est sur la touche 1 (voir Tir automatique plus haut).
+- **1** = Marque du chasseur (6) : pose-la une fois sur l'ennemi, comme premier appui d'un combat. Ensuite, elle est sur la touche 1 (voir Tir automatique plus haut ; avec « Échanger les touches » désactivé, elle reste sur Shift-Z).
 - **Shift-Q** = Trait de choc (8) : ralentit l'ennemi.
 - **Shift-R** = Aspect du faucon (10) : ton aspect principal.
 - **Niveau 10, quêtes du familier :** tu apprends Apprivoise une bête, Appel du familier et Renvoyer le familier ; la quête suivante donne Ressusciter le familier et Nourrir le familier. **F4** = Appel du familier (fait venir ton familier), **F3** = Ressusciter le familier (ramène un familier mort). Apprivoise une bête n'a pas de touche ; tu l'utilises hors combat.
 - Ensuite, ton familier a trois touches : **Ctrl-1** = attaquer ta cible, **Ctrl-2** = te suivre, **Ctrl-3** = rester où il est.]] },
 		{ "Ordre simple", [[
-Marque du chasseur (1), Morsure de serpent (2), puis Tir des arcanes (3) quand il est prêt. Morsure de serpent et Tir des arcanes lancent Tir automatique tout seuls ; s'il s'est arrêté, Tir automatique (Shift-Z). Avant le niveau 6, tu n'as pas encore Marque du chasseur, et la touche 1 est Tir automatique. L'ennemi est à côté de toi ? Attaque du raptor (5), avec une arme de corps à corps en main. À partir du niveau 10 : d'abord Aspect du faucon actif (Shift-R), et envoie ton familier (Ctrl-1) avant de tirer.]] },
+Aspect du singe actif (dès 4, bloc D) jusqu'à ce que tu aies Aspect du faucon. Marque du chasseur (1), Morsure de serpent (2), puis Tir des arcanes (3) quand il est prêt. Morsure de serpent et Tir des arcanes lancent Tir automatique tout seuls ; s'il s'est arrêté, Tir automatique (Shift-Z). Avant le niveau 6, tu n'as pas encore Marque du chasseur, et la touche 1 est Tir automatique. L'ennemi est à côté de toi ? Attaque du raptor (5), avec une arme de corps à corps en main. À partir du niveau 10 : d'abord Aspect du faucon actif (Shift-R), et envoie ton familier (Ctrl-1) avant de tirer.]] },
 		{ "Ce qui vient plus tard", [[
-- 6 : Marque du chasseur prend la touche 1, et Tir automatique passe sur Shift-Z. MH te le dit une fois quand ça arrive.
+- 6 : Marque du chasseur prend la touche 1, et Tir automatique passe sur Shift-Z (sauf si tu as désactivé « Échanger les touches »). MH te le dit une fois quand ça arrive.
 - 10 : Nourrir le familier et Renvoyer le familier ne sont pas sur le bloc (tu les utilises hors combat) ; mets-les sur ta propre barre. Pareil pour Effrayer une bête (14).
-- 10, quel familier : apprivoise un félin (il a Griffe) ; en Mulgore par exemple Le Rake ou un Rôdeur des basses plaines. Tu veux un autre animal plus tard ? Mets d’abord ton familier à l’écurie chez un Maître des écuries (Renvoyer le familier ne suffit pas). Nourris ton familier hors combat : il reste heureux et fait plus de dégâts.
+- 10, quel familier : un félin (il a Griffe) ; pour Maîtrise des bêtes et Précision, un ours (il a Balayage) est bien aussi. Tu veux un autre animal plus tard ? Mets d’abord ton familier à l’écurie chez un Maître des écuries (Renvoyer le familier ne suffit pas). Nourris ton familier hors combat : il reste heureux et fait plus de dégâts.
 - 12 : Trait provocateur sur F (pousse l'ennemi à t'attaquer), Guérison du familier sur F2 (soigne ton familier), Coupure d'ailes sur Shift-F.
 - 16 : Piège d'Immolation sur Shift-2, Morsure de la mangouste sur Shift-C (seulement après une esquive de ta part). 18 : Flèches multiples sur Shift-1.
 - 20 : Visée sur 4 (ton gros tir), Aspect du guépard sur R (pour courir vite), Désengagement sur Z, Piège givrant sur V.
-- 26 : Tir rapide sur Q. 30 : Feindre la mort sur X, Aspect de la bête (bloc D). 34 : Piège explosif prend Shift-2.
+- 26 : Tir rapide sur Q. 30 : Feindre la mort sur X, Aspect de la bête (bloc D ; un Chasseur Survie l'a sur une touche). 34 : Piège explosif prend Shift-2.
 - Les quatre pièges partagent un même cooldown de 30 secondes.]] },
 		{ "Erreurs de débutant", [[
 - Tirer sur un ennemi juste à côté de toi. Ton arme à feu ou ton arc ne marche pas à moins de 8 mètres (la « zone morte ») : utilise Attaque du raptor (5), ou recule.
@@ -779,15 +779,15 @@ Dès le niveau 1 (Attaque pernicieuse et Camouflage). Cet arbre se bat depuis le
 			{ band = 1, title = "Maîtrise des bêtes : dégâts avec ton familier", body = [[
 Dès le niveau 10 (ton familier, via les quêtes de classe). Ton familier fait la plus grande partie du travail : il occupe l'ennemi pendant que tu tires de loin. La plupart des guides choisissent Maîtrise des bêtes pour monter de niveau : ils la disent la plus facile et la plus rapide. Wowhead ajoute que les trois arbres fonctionnent. Nouveau dans Forever : Invocation de faucon (un talent, au plus tôt au niveau 25) envoie des oiseaux en plus sur ta cible. Point faible : les groupes d'ennemis. Ton familier ne peut en tenir qu'un.
 **Ordre simple :**
-Avant de commencer : Aspect du faucon actif (**Shift-R**). Le talent Aspects mortels ne marche qu'avec lui.
+Avant de commencer : Aspect du faucon actif (**Shift-R**). Le talent Aspects mortels n'aide tes tirs qu'avec le Faucon actif.
 1. Marque du chasseur (**1**).
 2. Le familier d'abord (**Ctrl-1**), et attends qu'il ait l'ennemi.
 3. Morsure de serpent (**2**).
 4. Invocation de faucon (**Shift-F1**, dès 25) : garde 2 faucons tout le temps.
-5. Visée (**4**, dès 20) pendant que tu restes immobile. Deux ennemis ou plus : Flèches multiples (**Shift-1**) à la place. Elles partagent un même cooldown.
+5. Visée (**4**, dès 20) pendant que tu restes immobile. Deux ennemis ou plus : Flèches multiples (**Shift-1**, dès 18) à la place. Elles partagent un même cooldown.
 6. Tir automatique (**Shift-Z**) continue. Tir des arcanes (**3**) : avant 25, utilise-le simplement. Dès 25, seulement quand tu as déjà 2 faucons : il partage un cooldown avec Invocation de faucon.
-7. Familier presque mort : Guérison du familier (**F2**). Ennemi sur toi : Intimidation (**Shift-3**, dès 30) ou Désengagement (**Z**, dès 20). Désengagement n'est pas un saut : de près, l'ennemi a moins envie de t'attaquer, et ton attaque automatique s'arrête. Vrai problème : Feindre la mort (**X**, dès 30).
-8. Ennemi coriace : Courroux bestial (**F1**, dès 40) avec Tir rapide (**Q**, dès 26).
+7. Familier presque mort : Guérison du familier (**F2**, dès 12). Ennemi sur toi : Intimidation (**Shift-3**, dès 30) ou Désengagement (**Z**, dès 20). Désengagement n'est pas un saut : de près, l'ennemi a moins envie de t'attaquer, et ton attaque automatique s'arrête. Vrai problème : Feindre la mort (**X**, dès 30).
+8. Ennemi coriace : Courroux bestial (**F1**, dès 40) avec Tir rapide (**Q**, dès 26 ; cooldown 5 minutes).
 **Tous les 10 niveaux :**
 - 10 : ton familier, via les quêtes de classe. Aspect du faucon (**Shift-R**). Premiers talents : Aspects mortels, Entraînement à l'Endurance. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux. Puis Guérison du familier (**F2**) au 12, Flèches multiples (**Shift-1**) au 18.
 - 20 : Visée (**4**, chez le maître de classe), Aspect du guépard (**R**), Désengagement (**Z**), Piège givrant (**V**). Talents : Rapidité bestiale (ton familier court 30 % plus vite ; il te la faut pour Intimidation), Fureur libérée, Science des chemins.
@@ -798,47 +798,47 @@ Avant de commencer : Aspect du faucon actif (**Shift-R**). Le talent Aspects mor
 **Erreurs de débutant :**
 - Tirer avant que ton familier ait l'ennemi. L'ennemi vient alors vers toi.
 - Voir Invocation de faucon et Tir des arcanes comme deux boutons séparés. Ils partagent un même cooldown : les faucons d'abord.
-- Te battre en Aspect du guépard ou du singe. Aspects mortels ne marche qu'avec le Faucon actif.]] },
+- Te battre en Aspect du guépard ou du singe. Aspects mortels n'aide tes tirs qu'avec le Faucon actif.]] },
 			{ band = 2, title = "Précision : dégâts à distance", body = [[
-Dès le niveau 1 (Tir automatique). Tes propres tirs font le travail, de loin. Visée arrive au 20 chez le maître de classe : ce n'est pas un talent. Tir de précision est un talent, au plus tôt au niveau 40 : 4 secondes d'incantation, et une portée jusqu'à 45 mètres. Les guides disent que monter de niveau marche, mais plus lentement qu'en Maîtrise des bêtes : ton familier tient moins bien l'ennemi, parce que tu fais plus de dégâts. En groupe, c'est fort : Aura de précision aide tout ton groupe ou ton raid. Loup solitaire (un talent, au plus tôt au niveau 20) donne 20 % de dégâts en plus quand tu n'as pas de familier ; pour monter de niveau, les guides gardent le familier.
+Dès le niveau 10 (ton familier et Aspect du faucon) ; Tir automatique, tu l'as dès le niveau 1. Tes propres tirs font le travail, de loin. Visée arrive au 20 chez le maître de classe : ce n'est pas un talent. Tir de précision est un talent, au plus tôt au niveau 40 : 4 secondes d'incantation, et une portée jusqu'à 45 mètres. Les guides disent que monter de niveau marche, mais plus lentement qu'en Maîtrise des bêtes : ton familier tient moins bien l'ennemi, parce que tu fais plus de dégâts. En groupe, c'est fort : Aura de précision aide tout ton groupe ou ton raid. Loup solitaire (un talent, au plus tôt au niveau 20) donne 20 % de dégâts en plus quand tu n'as pas de familier ; pour monter de niveau, les guides gardent le familier.
 **Ordre simple :**
 Avant de commencer : Aspect du faucon (**Shift-R**) et Aura de précision (**Shift-X**, dès 25) actifs.
 1. Marque du chasseur (**1**). Avec un familier : le familier d'abord (**Ctrl-1**).
-2. Ennemi encore loin : Tir de précision (**Shift-4**, dès 40) pour ouvrir.
-3. Morsure de serpent (**2**). Certains guides la sautent dans les combats courts.
+2. Morsure de serpent (**2**). Dès 20 (Tueur rapide) : l'ennemi doit mourir avec ta Morsure de serpent sur lui.
+3. Ennemi encore loin : Tir de précision (**Shift-4**, dès 40) pour ouvrir.
 4. Visée (**4**, dès 20) chaque fois qu'elle est prête. Reste immobile.
 5. Tir des arcanes (**3**) entre les deux, si ton mana le permet.
 6. Tir automatique (**Shift-Z**) continue.
-7. Un groupe d'ennemis : Flèches multiples (**Shift-1**) au lieu de Visée. Un grand groupe : Salve (bloc D, dès 40).
+7. Deux ennemis ou plus : Flèches multiples (**Shift-1**, dès 18) au lieu de Visée. Un grand groupe : Salve (bloc D, dès 40).
 8. Ennemi sur toi : Flèche de dispersion (**E**, dès 30), puis recule. Trait de choc (**Shift-Q**) le ralentit.
-9. Ennemi coriace : Tir rapide (**Q**, dès 26) au début.
+9. Ennemi coriace : Tir rapide (**Q**, dès 26 ; cooldown 5 minutes) au début.
 **Tous les 10 niveaux :**
 - 10 : ton familier, via les quêtes de classe. Aspect du faucon (**Shift-R**). Premiers talents : Attaques mortelles, Oeil de faucon, Trait de choc amélioré ; dès 15 : Visée minutieuse, Efficacité, Morsures et piqûres améliorées. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux. Puis Flèches multiples (**Shift-1**) au 18.
 - 20 : Visée (**4**), chez le maître de classe : 2 secondes d'incantation, cooldown 6 secondes, partagé avec Flèches multiples. Talents : Tueur rapide, Tir des arcanes amélioré, Loup solitaire. Aspect du guépard (**R**), Désengagement (**Z**), Piège givrant (**V**).
 - 30 : Flèche de dispersion (**E**, un talent) : l'ennemi est désorienté pendant 4 secondes, et le moindre dégât le libère ; cooldown 30 secondes. Feindre la mort (**X**). Avant ça : Aura de précision (**Shift-X**, un talent) au 25 : plus de Puissance d'attaque à distance pour ton groupe, pendant 30 minutes. Tir rapide (**Q**) au 26.
 - 40 : Tir de précision (**Shift-4**, un talent ; il te faut d'abord Aura de précision) : cooldown 15 secondes, et tes 3 prochains tirs portent 10 mètres plus loin. Salve (bloc D). Avant ça : Aura de précision Rang 2 chez le maître de classe au 32, Spécialisation Armes à distance (un talent, passif) au 35.
-- 50 : rangs plus forts : Visée au 44 et au 52, Tir de précision au 48, Aura de précision et Salve au 50. Après 40, les guides mettent tes points en Maîtrise des bêtes.
+- 50 : rangs plus forts : Visée au 44 et au 52, Tir de précision au 48, Aura de précision et Salve au 50. Après 40, les guides mettent tes points en Maîtrise des bêtes : Invocation de faucon (**Shift-F1**) dès que tu as 15 points là-bas.
 - 60 : encore des rangs plus forts ; rien de nouveau pour ce rôle.
 **Erreurs de débutant :**
 - Bouger pendant Visée ou Tir de précision. Ils ont 2 et 4 secondes d'incantation.
 - Flèches multiples sur un seul ennemi. Visée est alors bloquée elle aussi pendant 6 secondes.
 - Tir de précision quand l'ennemi est déjà sur toi. C'est 4 secondes d'incantation, et ça ne marche pas à moins de 8 mètres.]] },
 			{ band = 3, title = "Survie : dégâts au corps à corps, avec des pièges", body = [[
-Dès le niveau 1 (Attaque du raptor), mais le vrai jeu Survie commence vers le 30. Dans Forever, c'est le Chasseur de corps à corps : Attaque du raptor, Morsure de la mangouste, Contre-attaque et Coup de trotteur, plus les pièges. Tu gardes ton familier et ton arme à distance : ouvre de loin, puis approche. Les guides la disent la plus lente des trois pour monter de niveau ; jusque vers le 30, tu joues comme n'importe quel Chasseur (le familier d'abord, puis tirer). Elle coûte beaucoup de mana, et un gros coup de ta part peut prendre l'ennemi à ton familier. Les guides ne sont pas d'accord sur la meilleure arme de corps à corps.
+Dès le niveau 10 (ton familier) ; Attaque du raptor, tu l'as dès le niveau 1. Le vrai jeu Survie commence vers le 30. Dans Forever, c'est le Chasseur de corps à corps : Attaque du raptor, Morsure de la mangouste, Contre-attaque et Coup de trotteur, plus les pièges. Tu gardes ton familier et ton arme à distance : ouvre de loin, puis approche. Les guides la disent la plus lente des trois pour monter de niveau ; jusque vers le 30, tu joues comme n'importe quel Chasseur (le familier d'abord, puis tirer). Elle coûte beaucoup de mana, et un gros coup de ta part peut prendre l'ennemi à ton familier. Les guides ne sont pas d'accord sur la meilleure arme de corps à corps.
 **Ordre simple :**
-Avant de commencer : Aspect du faucon (**Shift-R**) pendant que tu tires. Dès 30, Aspect de la bête pour te battre de près ; il n'a pas de touche fixe, donc mets-le sur ta propre barre.
+Avant de commencer : Aspect du faucon (**Shift-R**) pendant que tu tires. Dès 30, Aspect de la bête pour te battre de près ; avec Survie choisie, il a sa propre touche.
 1. Marque du chasseur (**1**). Sans la Marque, Exposition de proie ne marche pas.
 2. Le familier d'abord (**Ctrl-1**).
 3. Morsure de serpent (**2**), puis Tir des arcanes (**3**) pendant que l'ennemi arrive, ou pendant que tu marches vers lui.
 4. Un piège à tes pieds : Piège d'Immolation (**Shift-2**, dès 16). Dès 34, cette touche est Piège explosif, et Piège d'Immolation n'a pas de touche : mets-le sur ta propre barre si tu le veux.
-5. De près : Morsure de la mangouste (**Shift-C**, dès 16) dès qu'elle s'illumine. Attaque du raptor (**5**) chaque fois qu'elle est prête. Coup de trotteur (dès 30) chaque fois qu'il est prêt ; mets-le sur ta propre barre. Les guides ne sont pas d'accord : certains reculent pour tirer après Coup de trotteur, d'autres restent près.
-6. Contre-attaque (**Shift-V**) juste après une parade.
-7. L'ennemi s'enfuit, ou tu veux reprendre de la distance : Coupure d'ailes (**Shift-F**).
+5. De près : Morsure de la mangouste (**Shift-C**, dès 16) dès qu'elle s'illumine. Attaque du raptor (**5**) chaque fois qu'elle est prête. Coup de trotteur (dès 30) chaque fois qu'il est prêt. Les guides ne sont pas d'accord : certains reculent pour tirer après Coup de trotteur, d'autres restent près.
+6. Contre-attaque (**Shift-V**, dès 25 ou 30 ; il te faut d'abord Dissuasion) juste après une parade.
+7. L'ennemi s'enfuit, ou tu veux reprendre de la distance : Coupure d'ailes (**Shift-F**, dès 12).
 8. En difficulté : Dissuasion (**C**, dès 20), Feindre la mort (**X**, dès 30).
 **Tous les 10 niveaux :**
 - 10 : ton familier, via les quêtes de classe. Attaque du raptor (**5**), tu l'as dès le niveau 1. Premiers talents : Pistage amélioré, Déviation ; dès 15 : Frappes sauvages, Survivant, Piège, Coupure d'ailes améliorée. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux. Puis Coupure d'ailes (**Shift-F**) au 12, Morsure de la mangouste (**Shift-C**) et Piège d'Immolation (**Shift-2**) au 16.
 - 20 : Dissuasion (**C**, un talent) : 25 % d'esquive et de parade en plus pendant 10 secondes ; cooldown 5 minutes. Piège givrant (**V**), Visée (**4**), Ambidextrie (passif, chez le maître de classe). Désengagement (**Z**) : pas un saut ; de près, il baisse ta **menace** (à quel point un ennemi veut t'attaquer), et ton attaque automatique s'arrête. Talents : Pied sûr, Pièges astucieux.
-- 30 : Coup de trotteur (un talent ; pas de touche fixe, mets-le sur ta propre barre) : 100 % des dégâts de l'arme, puis tu cours 30 % plus vite pendant 3 secondes ; cooldown 8 secondes. Aspect de la bête (chez le maître de classe ; mets-le sur ta propre barre) : plus de Puissance d’attaque. Feindre la mort (**X**). Avant ça : Contre-attaque (**Shift-V**, un talent), dès 25 ou 30 (les sources ne sont pas d'accord) : elle devient active après une parade, et immobilise l'ennemi pendant 5 secondes. Tranchant de prédateur (un talent, passif) dès 25. Aussi dans cette rangée : Exposition de proie, Ingéniosité, Discipline de survivaliste.
+- 30 : Coup de trotteur (un talent) : 100 % des dégâts de l'arme, puis tu cours 30 % plus vite pendant 3 secondes ; cooldown 8 secondes. Aspect de la bête (chez le maître de classe) : plus de Puissance d’attaque. Avec Survie choisie, les deux ont leur propre touche. Feindre la mort (**X**). Avant ça : Contre-attaque (**Shift-V**, un talent ; il te faut d'abord Dissuasion), dès 25 ou 30 (les sources ne sont pas d'accord) : elle devient active après une parade, et immobilise l'ennemi pendant 5 secondes. Tranchant de prédateur (un talent, passif) dès 25. Aussi dans cette rangée : Exposition de proie, Ingéniosité, Discipline de survivaliste.
 - 40 : Frappes lacérantes (un talent, passif ; il te faut d'abord Exposition de proie) : Morsure de la mangouste fait aussi saigner l'ennemi. Avant ça : Piège explosif prend **Shift-2** au 34, Réflexes éclairs (un talent, passif) au 35.
 - 50 : rangs plus forts : Contre-attaque au 42 et au 54, Morsure de la mangouste au 44, Piège explosif au 44 et au 54, Attaque du raptor au 48, Aspect de la bête au 50. Les guides ne sont pas d'accord sur où mettre tes points après 40.
 - 60 : encore des rangs plus forts ; rien de nouveau pour ce rôle.

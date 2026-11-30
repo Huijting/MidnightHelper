@@ -47,6 +47,10 @@ DUMP = os.path.join(gd.CACHE, "class_check_dump.txt")
 # Numbers / cases that are right on purpose, with the reason. Printed, never silently dropped.
 # key: (check, class, English spell name)
 IGNORE = {
+    # 30 Nov 2026 (Hunter check T2, both rounds GEMETEN): the talent tree says 25 (TraitCond 42836, after Deterrence),
+    # SpellLevels and Wowhead say 30; the text says "from 25 or 30 (the sources differ)" on purpose. The checker
+    # simulates no talents (open gap), so it only sees 30.
+    ("C10", "HUNTER", "Counterattack"): "talent tree 25 vs SpellLevels 30; the text names both on purpose",
 }
 
 # Spells that give Rage at once: a Rage step after one of these is fine (Enrage, GEMETEN ronde B 30 Nov; Bloodrage and

@@ -175,26 +175,26 @@ Frostbolt (2) or Fireball (1) as the enemy comes in. Fire Blast (5) when it is r
 The Hunter shoots from a distance with a ranged weapon, and from level 10 has a **pet**: an animal you tame that fights next to you. Up close it has a few melee hits.
 **Auto Shot** = your weapon keeps shooting by itself until you stop. **Melee** = fighting up close. The Hunter has no shapes and no stances, so every key always does the same thing.]] },
 		{ "Levels 1-10: your buttons", [[
-- **1** = Auto Shot (level 1): starts shooting. MH's key is made so a second press does not stop it. From level 6 Hunter's Mark takes key 1, and Auto Shot moves to Shift-Z. Serpent Sting and Arcane Shot start Auto Shot by themselves.
+- **1** = Auto Shot (level 1): starts shooting. MH's key is made so a second press does not stop it. From level 6 Hunter's Mark takes key 1, and Auto Shot moves to Shift-Z (unless you switched "Swap keys" off). Serpent Sting and Arcane Shot start Auto Shot by themselves.
 - **5** = Raptor Strike (1): your hit when the enemy is next to you. It needs a **melee weapon** (a weapon for up close) in your main hand: the axe or dagger you start with counts, a Skinning Knife does not.
 - **2** = Serpent Sting (4): damage over a few seconds.
 - Aspect of the Monkey (4) goes on your own Alt keys (block D). An **aspect** is a stance-like buff on yourself. Only one aspect can be on at a time.
 - **3** = Arcane Shot (6): instant shot. Cooldown 6 seconds.
-- **1** = Hunter's Mark (6): put it on the enemy once, as the first press of a fight. From then on it is on key 1 (see Auto Shot above).
+- **1** = Hunter's Mark (6): put it on the enemy once, as the first press of a fight. From then on it is on key 1 (see Auto Shot above; with "Swap keys" off it stays on Shift-Z).
 - **Shift-Q** = Concussive Shot (8): slows the enemy.
 - **Shift-R** = Aspect of the Hawk (10): your main aspect.
 - **Level 10, pet quests:** you learn Tame Beast, Call Pet and Dismiss Pet; the quest after them (Training the Beast) gives Revive Pet and Feed Pet. **F4** = Call Pet (brings your pet), **F3** = Revive Pet (brings a dead pet back). Tame Beast has no key; you use it outside a fight.
 - From then on your pet has three keys: **Ctrl-1** = attack your target, **Ctrl-2** = follow you, **Ctrl-3** = stay where it is.]] },
 		{ "Simple order", [[
-Hunter's Mark (1), Serpent Sting (2), then Arcane Shot (3) when it is ready. Serpent Sting and Arcane Shot start Auto Shot by themselves; if it stopped, Auto Shot (Shift-Z). Before level 6 you have no Hunter's Mark yet, and key 1 is Auto Shot. Enemy next to you? Raptor Strike (5), with a melee weapon in your hand. From level 10: Aspect of the Hawk on (Shift-R) first, and send your pet in (Ctrl-1) before you shoot.]] },
+Aspect of the Monkey on (from 4, block D) until you have Aspect of the Hawk. Hunter's Mark (1), Serpent Sting (2), then Arcane Shot (3) when it is ready. Serpent Sting and Arcane Shot start Auto Shot by themselves; if it stopped, Auto Shot (Shift-Z). Before level 6 you have no Hunter's Mark yet, and key 1 is Auto Shot. Enemy next to you? Raptor Strike (5), with a melee weapon in your hand. From level 10: Aspect of the Hawk on (Shift-R) first, and send your pet in (Ctrl-1) before you shoot.]] },
 		{ "What comes later", [[
-- 6: Hunter's Mark takes key 1, and Auto Shot moves to Shift-Z. MH tells you once when it happens.
+- 6: Hunter's Mark takes key 1, and Auto Shot moves to Shift-Z (unless you switched "Swap keys" off). MH tells you once when it happens.
 - 10: Feed Pet and Dismiss Pet are not on the block (you use them outside a fight); put them on your own bar. The same for Scare Beast (14).
-- 10, which pet: tame a cat (it has Claw); in Mulgore for example The Rake or a Flatland Prowler. Want another animal later? Put your pet in the stable at a Stable Master first (Dismiss Pet is not enough). Feed your pet outside a fight: then it stays happy and does more damage.
+- 10, which pet: a cat (it has Claw); for Beast Mastery and Marksmanship a bear (it has Swipe) is also good. Want another animal later? Put your pet in the stable at a Stable Master first (Dismiss Pet is not enough). Feed your pet outside a fight: then it stays happy and does more damage.
 - 12: Distracting Shot on F (makes the enemy attack you), Mend Pet on F2 (heals your pet), Wing Clip on Shift-F.
 - 16: Immolation Trap on Shift-2, Mongoose Bite on Shift-C (only after you dodge). 18: Multi-Shot on Shift-1.
 - 20: Aimed Shot on 4 (your big shot), Aspect of the Cheetah on R (run fast), Disengage on Z, Freezing Trap on V.
-- 26: Rapid Fire on Q. 30: Feign Death on X, Aspect of the Beast (block D). 34: Explosive Trap takes over Shift-2.
+- 26: Rapid Fire on Q. 30: Feign Death on X, Aspect of the Beast (block D; a Survival Hunter gets it on a key). 34: Explosive Trap takes over Shift-2.
 - All four traps share one 30-second cooldown.]] },
 		{ "Beginner mistakes", [[
 - Shooting at an enemy right next to you. Your gun or bow does not work within 8 yards (the "dead zone"): use Raptor Strike (5), or step back.
@@ -783,15 +783,15 @@ From level 1 (Sinister Strike and Stealth). This tree fights from Stealth: a str
 		{ band = 1, title = "Beast Mastery: damage with your pet", body = [[
 From level 10 (your pet, from the class quests). Your pet does most of the work: it keeps the enemy busy while you shoot from a distance. Most guides pick Beast Mastery for levelling: they call it the easiest and the fastest. Wowhead adds that all three trees work. New in Forever: Summon Hawk (a talent, 25 at the earliest) sends extra birds at your target. Weak spot: groups of enemies. Your pet can hold only one.
 **Simple order:**
-Before you start: Aspect of the Hawk on (**Shift-R**). The Deadly Aspects talent only works then.
+Before you start: Aspect of the Hawk on (**Shift-R**). The Deadly Aspects talent helps your shots only with the Hawk on.
 1. Hunter's Mark (**1**).
 2. Pet in (**Ctrl-1**), and wait until it has the enemy.
 3. Serpent Sting (**2**).
 4. Summon Hawk (**Shift-F1**, from 25): keep 2 hawks up all the time.
-5. Aimed Shot (**4**, from 20) while you stand still. Two or more enemies: Multi-Shot (**Shift-1**) instead. They share one cooldown.
+5. Aimed Shot (**4**, from 20) while you stand still. Two or more enemies: Multi-Shot (**Shift-1**, from 18) instead. They share one cooldown.
 6. Auto Shot (**Shift-Z**) keeps going. Arcane Shot (**3**): before 25, just use it. From 25 only when you already have 2 hawks: it shares a cooldown with Summon Hawk.
-7. Pet almost dead: Mend Pet (**F2**). Enemy on you: Intimidation (**Shift-3**, from 30) or Disengage (**Z**, from 20). Disengage is no jump: it makes the enemy want you less, up close, and stops your auto-attack. Real trouble: Feign Death (**X**, from 30).
-8. Tough enemy: Bestial Wrath (**F1**, from 40) together with Rapid Fire (**Q**, from 26).
+7. Pet almost dead: Mend Pet (**F2**, from 12). Enemy on you: Intimidation (**Shift-3**, from 30) or Disengage (**Z**, from 20). Disengage is no jump: it makes the enemy want you less, up close, and stops your auto-attack. Real trouble: Feign Death (**X**, from 30).
+8. Tough enemy: Bestial Wrath (**F1**, from 40) together with Rapid Fire (**Q**, from 26; cooldown 5 minutes).
 **Per 10 levels:**
 - 10: your pet, from the class quests. Aspect of the Hawk (**Shift-R**). First talents: Deadly Aspects, Endurance Training. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner. Then Mend Pet (**F2**) at 12, Multi-Shot (**Shift-1**) at 18.
 - 20: Aimed Shot (**4**, from the trainer), Aspect of the Cheetah (**R**), Disengage (**Z**), Freezing Trap (**V**). Talents: Bestial Swiftness (your pet runs 30% faster; you need it for Intimidation), Unleashed Fury, Pathfinding.
@@ -802,47 +802,47 @@ Before you start: Aspect of the Hawk on (**Shift-R**). The Deadly Aspects talent
 **Beginner mistakes:**
 - Shooting before your pet has the enemy. Then the enemy comes to you.
 - Seeing Summon Hawk and Arcane Shot as two separate buttons. They share one cooldown: hawks first.
-- Fighting in Aspect of the Cheetah or the Monkey. Deadly Aspects only works with the Hawk on.]] },
+- Fighting in Aspect of the Cheetah or the Monkey. Deadly Aspects only helps your shots with the Hawk on.]] },
 		{ band = 2, title = "Marksmanship: damage from a distance", body = [[
-From level 1 (Auto Shot). Your own shots do the work, from far away. Aimed Shot comes at 20 from the trainer: it is not a talent. Sniper Shot is a talent, 40 at the earliest: a 4-second cast that reaches up to 45 yards. The guides say levelling works, but slower than Beast Mastery: your pet holds the enemy less well, because you do more damage. In groups it is strong: Trueshot Aura helps your whole party or raid. Lone Wolf (a talent, 20 at the earliest) gives 20% more damage while you have no pet; for levelling, the guides keep the pet.
+From level 10 (your pet and Aspect of the Hawk); Auto Shot you have from level 1. Your own shots do the work, from far away. Aimed Shot comes at 20 from the trainer: it is not a talent. Sniper Shot is a talent, 40 at the earliest: a 4-second cast that reaches up to 45 yards. The guides say levelling works, but slower than Beast Mastery: your pet holds the enemy less well, because you do more damage. In groups it is strong: Trueshot Aura helps your whole party or raid. Lone Wolf (a talent, 20 at the earliest) gives 20% more damage while you have no pet; for levelling, the guides keep the pet.
 **Simple order:**
 Before you start: Aspect of the Hawk (**Shift-R**) and Trueshot Aura (**Shift-X**, from 25) on.
 1. Hunter's Mark (**1**). With a pet: pet in (**Ctrl-1**).
-2. Enemy still far away: Sniper Shot (**Shift-4**, from 40) to open.
-3. Serpent Sting (**2**). Some guides skip it in short fights.
+2. Serpent Sting (**2**). From 20 (Rapid Killing): the enemy should die with your Sting on it.
+3. Enemy still far away: Sniper Shot (**Shift-4**, from 40) to open.
 4. Aimed Shot (**4**, from 20) every time it is ready. Stand still.
 5. Arcane Shot (**3**) in between, if your mana allows it.
 6. Auto Shot (**Shift-Z**) keeps going.
-7. A group of enemies: Multi-Shot (**Shift-1**) instead of Aimed Shot. A big group: Volley (block D, from 40).
+7. Two or more enemies: Multi-Shot (**Shift-1**, from 18) instead of Aimed Shot. A big group: Volley (block D, from 40).
 8. Enemy at you: Scatter Shot (**E**, from 30), then step away. Concussive Shot (**Shift-Q**) slows it.
-9. Tough enemy: Rapid Fire (**Q**, from 26) at the start.
+9. Tough enemy: Rapid Fire (**Q**, from 26; cooldown 5 minutes) at the start.
 **Per 10 levels:**
 - 10: your pet, from the class quests. Aspect of the Hawk (**Shift-R**). First talents: Lethal Attacks, Hawk Eye, Improved Concussive Shot; from 15: Careful Aim, Efficiency, Improved Stings. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner. Then Multi-Shot (**Shift-1**) at 18.
 - 20: Aimed Shot (**4**), from the trainer: a 2-second cast, cooldown 6 seconds, shared with Multi-Shot. Talents: Rapid Killing, Improved Arcane Shot, Lone Wolf. Aspect of the Cheetah (**R**), Disengage (**Z**), Freezing Trap (**V**).
 - 30: Scatter Shot (**E**, a talent): the enemy is confused for 4 seconds, and any damage breaks it; cooldown 30 seconds. Feign Death (**X**). Before that: Trueshot Aura (**Shift-X**, a talent) at 25: more Ranged Attack Power for your party, for 30 minutes. Rapid Fire (**Q**) at 26.
 - 40: Sniper Shot (**Shift-4**, a talent; you need Trueshot Aura first): cooldown 15 seconds, and your next 3 shots reach 10 yards further. Volley (block D). Before that: Trueshot Aura rank 2 at the trainer at 32, Ranged Weapon Specialization (a talent, passive) at 35.
-- 50: stronger ranks: Aimed Shot at 44 and 52, Sniper Shot at 48, Trueshot Aura and Volley at 50. After 40 the guides put your points in Beast Mastery.
+- 50: stronger ranks: Aimed Shot at 44 and 52, Sniper Shot at 48, Trueshot Aura and Volley at 50. After 40 the guides put your points in Beast Mastery: Summon Hawk (**Shift-F1**) once you have 15 points there.
 - 60: stronger ranks again; nothing new for this role.
 **Beginner mistakes:**
 - Moving during Aimed Shot or Sniper Shot. They have a cast of 2 and 4 seconds.
 - Multi-Shot on one enemy. Then Aimed Shot is gone for 6 seconds too.
 - Sniper Shot when the enemy is already at you. It is a 4-second cast, and it does not work within 8 yards.]] },
 		{ band = 3, title = "Survival: damage up close, with traps", body = [[
-From level 1 (Raptor Strike), but the real Survival play starts around 30. In Forever this is the melee Hunter: Raptor Strike, Mongoose Bite, Counterattack and Strider Kick, plus traps. You keep your pet and your ranged weapon: open from a distance, then step in. The guides call it the slowest of the three to level; until about 30 you play like any Hunter (pet in, shoot). It costs a lot of mana, and a big hit from you can pull the enemy off your pet. The guides disagree on which melee weapon is best.
+From level 10 (your pet); Raptor Strike you have from level 1. The real Survival play starts around 30. In Forever this is the melee Hunter: Raptor Strike, Mongoose Bite, Counterattack and Strider Kick, plus traps. You keep your pet and your ranged weapon: open from a distance, then step in. The guides call it the slowest of the three to level; until about 30 you play like any Hunter (pet in, shoot). It costs a lot of mana, and a big hit from you can pull the enemy off your pet. The guides disagree on which melee weapon is best.
 **Simple order:**
-Before you start: Aspect of the Hawk (**Shift-R**) while you shoot. From 30, Aspect of the Beast for fighting up close; it has no fixed key, so put it on your own bar.
+Before you start: Aspect of the Hawk (**Shift-R**) while you shoot. From 30, Aspect of the Beast for fighting up close; with Survival chosen it has its own key.
 1. Hunter's Mark (**1**). Without the Mark, Expose Prey does not work.
 2. Pet in (**Ctrl-1**).
 3. Serpent Sting (**2**), then Arcane Shot (**3**) while the enemy comes, or while you walk to it.
 4. A trap at your feet: Immolation Trap (**Shift-2**, from 16). From 34 that key is Explosive Trap, and Immolation Trap has no key: put it on your own bar if you want it.
-5. Up close: Mongoose Bite (**Shift-C**, from 16) as soon as it lights up. Raptor Strike (**5**) every time it is ready. Strider Kick (from 30) every time it is ready; put it on your own bar. The guides differ: some step back to shoot after Strider Kick, others stay close.
-6. Counterattack (**Shift-V**) right after a parry.
-7. The enemy runs, or you want distance again: Wing Clip (**Shift-F**).
+5. Up close: Mongoose Bite (**Shift-C**, from 16) as soon as it lights up. Raptor Strike (**5**) every time it is ready. Strider Kick (from 30) every time it is ready. The guides differ: some step back to shoot after Strider Kick, others stay close.
+6. Counterattack (**Shift-V**, from 25 or 30; you need Deterrence first) right after a parry.
+7. The enemy runs, or you want distance again: Wing Clip (**Shift-F**, from 12).
 8. In trouble: Deterrence (**C**, from 20), Feign Death (**X**, from 30).
 **Per 10 levels:**
 - 10: your pet, from the class quests. Raptor Strike (**5**) you have from level 1. First talents: Improved Tracking, Deflection; from 15: Savage Strikes, Survivalist, Entrapment, Improved Wing Clip. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner. Then Wing Clip (**Shift-F**) at 12, Mongoose Bite (**Shift-C**) and Immolation Trap (**Shift-2**) at 16.
 - 20: Deterrence (**C**, a talent): 25% more dodge and parry for 10 seconds; cooldown 5 minutes. Freezing Trap (**V**), Aimed Shot (**4**), Dual Wield (passive, trainer). Disengage (**Z**): no jump; it lowers your **threat** (how much an enemy wants to attack you) up close, and stops your auto-attack. Talents: Surefooted, Clever Traps.
-- 30: Strider Kick (a talent; no fixed key, put it on your own bar): 100% weapon damage, then you run 30% faster for 3 seconds; cooldown 8 seconds. Aspect of the Beast (trainer; put it on your own bar): more Melee Attack Power. Feign Death (**X**). Before that: Counterattack (**Shift-V**, a talent), from 25 or 30 (the sources differ): it becomes active after you parry, and holds the enemy in place for 5 seconds. Predator's Edge (a talent, passive) from 25. Also in this row: Expose Prey, Resourcefulness, Survivalist's Discipline.
+- 30: Strider Kick (a talent): 100% weapon damage, then you run 30% faster for 3 seconds; cooldown 8 seconds. Aspect of the Beast (trainer): more Melee Attack Power. With Survival chosen, both have their own key. Feign Death (**X**). Before that: Counterattack (**Shift-V**, a talent; you need Deterrence first), from 25 or 30 (the sources differ): it becomes active after you parry, and holds the enemy in place for 5 seconds. Predator's Edge (a talent, passive) from 25. Also in this row: Expose Prey, Resourcefulness, Survivalist's Discipline.
 - 40: Lacerating Strikes (a talent, passive; you need Expose Prey first): Mongoose Bite also makes the enemy bleed. Before that: Explosive Trap takes **Shift-2** at 34, Lightning Reflexes (a talent, passive) at 35.
 - 50: stronger ranks: Counterattack at 42 and 54, Mongoose Bite at 44, Explosive Trap at 44 and 54, Raptor Strike at 48, Aspect of the Beast at 50. The guides disagree on where your points go after 40.
 - 60: stronger ranks again; nothing new for this role.
@@ -2130,11 +2130,17 @@ local AOE_ORDER = {
 		{ band = 3, min = 3, need = { "Consecration" }, drop1 = { "Consecration" },
 			order = { "Consecration", "Judgement", "Holy Strike" } },
 	},
-	-- Hunter: Icy Veins 2+, warcraftmaps and Overgear 3+; 3+ (Multi-Shot is already in the normal order)
+	-- Hunter. 30 Nov 2026 (Hunter check F3/T3, Rob's choices 4 and 7 via Sparring: "jouw advies"): BM and MM from 2
+	-- enemies, and Multi-Shot leaves the 1-enemy row (it shares its cooldown with Aimed Shot, Wowhead 2643; Icy Veins
+	-- BM/MM: "never used in single-target combat … against 2 or more targets, this should always be used"). Survival:
+	-- Explosive Trap leaves the 1-enemy row (Icy Veins SV uses no trap on one enemy; Warcraft Tavern Immolation).
 	HUNTER = {
-		{ band = 1, min = 3, need = { "Multi-Shot" }, order = { "Multi-Shot", "Explosive Trap", "Volley" } },
-		{ band = 2, min = 3, need = { "Multi-Shot" }, order = { "Multi-Shot", "Explosive Trap", "Volley" } },
-		{ band = 3, min = 3, need = { "Multi-Shot" }, order = { "Multi-Shot", "Explosive Trap", "Volley" } },
+		{ band = 1, min = 2, need = { "Multi-Shot" }, drop1 = { "Multi-Shot" },
+			order = { "Multi-Shot", "Explosive Trap", "Volley" } },
+		{ band = 2, min = 2, need = { "Multi-Shot" }, drop1 = { "Multi-Shot" },
+			order = { "Multi-Shot", "Explosive Trap", "Volley" } },
+		{ band = 3, min = 3, need = { "Multi-Shot" }, drop1 = { "Explosive Trap" },
+			order = { "Multi-Shot", "Explosive Trap", "Volley" } },
 	},
 	-- Combat: Blade Flurry (talent 30), 2+ (Icy Veins)
 	ROGUE = {
@@ -2174,8 +2180,19 @@ local AOE_ORDER = {
 }
 
 local ORDER_EXTRA = {
+	-- 30 Nov 2026 (Hunter check A+B, Rob via Sparring: "Ik volg uiteraard weer jouw advies" + choices 1-12 "jouw
+	-- advies"): emergency and situation buttons were steps of the row (F1: Feign Death in 248 rows). Lines now: Feign
+	-- Death / Deterrence (trouble), Disengage / Scatter Shot / Intimidation (an enemy on you; Icy Veins: Disengage
+	-- "useful anytime you are in melee"), Bestial Wrath / Rapid Fire (a strong enemy: Rapid Fire has a 5 min cooldown,
+	-- Wowhead 3045), Wing Clip for Survival. closeBand (K6/F5): for Survival, Raptor Strike stays a STEP of the row.
 	HUNTER = { auto = "Auto Shot", by = { "Serpent Sting", "Arcane Shot" }, close = "Raptor Strike", melee = true,
-		situ = { { "Mend Pet", "FHOWTO_EARLY_PETHEAL_FMT" }, { "Concussive Shot", "FHOWTO_EARLY_SLOW_FMT" } } },
+		closeBand = 3,
+		situ = { { "Mend Pet", "FHOWTO_EARLY_PETHEAL_FMT" }, { "Concussive Shot", "FHOWTO_EARLY_SLOW_FMT" },
+			{ "Feign Death", "FHOWTO_EARLY_TROUBLE_FMT" }, { "Deterrence", "FHOWTO_EARLY_TROUBLE_FMT" },
+			{ "Disengage", "FHOWTO_EARLY_AGGRO_FMT" }, { "Scatter Shot", "FHOWTO_EARLY_AGGRO_FMT" },
+			{ "Intimidation", "FHOWTO_EARLY_AGGRO_FMT" },
+			{ "Bestial Wrath", "FHOWTO_EARLY_STRONG_FMT" }, { "Rapid Fire", "FHOWTO_EARLY_STRONG_FMT" },
+			{ "Wing Clip", "FHOWTO_EARLY_RUNAWAY_FMT", band = 3 } } },
 	MAGE = { close = "Frost Nova", wand = "Shoot", situ = { { "Ice Block", "FHOWTO_EARLY_TROUBLE_FMT" } } },
 	PRIEST = { heal = { "Renew", "Lesser Heal" }, wand = "Shoot", situ = { { "Fade", "FHOWTO_EARLY_AGGRO_FMT" } } },
 	-- 30 Nov 2026 (Paladin check A+B, Rob via Sparring: "Ik volg uiteraard weer jouw advies"): emergency and situation
@@ -2256,7 +2273,9 @@ for _, n in ipairs({ "Aspect of the Hawk", "Aspect of the Monkey", "Trueshot Aur
 	"Mage Armor", "Power Word: Fortitude", "Inner Fire", "Demon Skin", "Demon Armor", "Devotion Aura",
 	"Retribution Aura", "Blessing of Might", "Blessing of Wisdom",
 	-- 30 Nov 2026 (Paladin check F1/F2: 1-hour buffs and an aura, not steps of a fight)
-	"Blessing of Kings", "Oath of Light", "Concentration Aura" }) do
+	"Blessing of Kings", "Oath of Light", "Concentration Aura",
+	-- 30 Nov 2026 (Hunter K5: Survival has a key for it now)
+	"Aspect of the Beast" }) do
 	KEEP_ON[n] = true
 end
 -- 30 Nov 2026 (Paladin check F1/F2, Rob's choice 1 via Sparring: "jouw advies"): groups of which only ONE stays in Keep
@@ -2268,6 +2287,11 @@ local KEEP_ONE = {
 	PALADIN = {
 		{ "Retribution Aura", { "Devotion Aura", "FHOWTO_EARLY_DEVOTION_FMT" }, { "Concentration Aura", "FHOWTO_EARLY_CONC_FMT" } },
 		{ "Blessing of Kings", "Blessing of Might" },
+	},
+	-- Hunter K5 (F4): one aspect at a time (Wowhead 13161). Only the Survival text names the Beast; up close it is the
+	-- Beast, the Hawk gets a line for shooting.
+	HUNTER = {
+		{ "Aspect of the Beast", { "Aspect of the Hawk", "FHOWTO_EARLY_HAWK_FMT" } },
 	},
 }
 
@@ -2732,7 +2756,9 @@ local function EarlyBlock(token, opt)
 		if extra.auto and autoBy then
 			skip[extra.auto] = true
 		end
-		if extra.close then
+		-- closeBand (30 Nov 2026, Hunter K6): for that direction the up-close spell is a step (Survival's Raptor Strike)
+		local closeIsStep = extra.closeBand and roleBand == extra.closeBand
+		if extra.close and not closeIsStep then
 			skip[extra.close] = true
 		end
 		if not healer then
@@ -2864,6 +2890,16 @@ local function EarlyBlock(token, opt)
 					end
 					break
 				end
+			end
+		end
+		-- Hunter K8 (30 Nov 2026): Aspect of the Monkey (block D, 4) in Keep on until you know Aspect of the Hawk (10)
+		-- (Warcraft Tavern: "Maintain Aspect of the Monkey on yourself as soon as you learn it"; +8% dodge, Wowhead 13163).
+		if token == "HUNTER" and KnownAny({ 13163 }) and not KnownAny({ 13165 }) then
+			local nm = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(13163)) or "Aspect of the Monkey"
+			local k = { name = nm, en = "Aspect of the Monkey", show = 13163, code = "D", label = ns:L("FTRAIN_BLOCK_D") }
+			keep[#keep + 1] = k.name .. " (**" .. k.label .. "**)"
+			if data then
+				data.keep[#data.keep + 1] = k
 			end
 		end
 		-- 29 Nov 2026 (Rob, Druid 18 Bear: "moest ik nou eerst in beervorm?"): a role that plays in one form/stance gets
@@ -3012,6 +3048,15 @@ local function EarlyBlock(token, opt)
 		for _, a in ipairs(keepAlt) do
 			Situ(ns:L(a.key):format(a.k.name, "**" .. a.k.label .. "**"), { a.k })
 		end
+		-- Hunter F2/K3 (30 Nov 2026; Rob via Sparring: the line, NOT /petattack in key 1): the pet-attack key is a
+		-- command key (LiveNow skips those), so the "send your pet in first" step never showed. Icy Veins BM/MM: "Always
+		-- start out fights by sending your pet in first". One line once Call Pet (883) is known; no "Name (key)" pattern
+		-- in the sentence (the class checker's C6 would read "Pet in first" as a spell).
+		if token == "HUNTER" and KnownAny({ 883 }) then
+			local lab = (ns.KeyBlockKeyLabel and ns.KeyBlockKeyLabel("CTRL-1")) or KeyText("CTRL-1")
+			Situ(ns:L("FHOWTO_EARLY_PETFIRST_FMT"):format("**" .. lab .. "**"),
+				{ { name = ns:L("FHOWTO_EARLY_PETATTACK_NAME"), en = "Pet: Attack", show = 883, code = "CTRL-1", label = lab } })
+		end
 		-- F5/N4: the pull line (see pullCharge above). Before Tactical Mastery (1310185, trainer 14) the stance switch
 		-- back throws your Rage away (Icy Veins Prot), so a tank pulls with the ranged weapon then.
 		if pullCharge then
@@ -3043,7 +3088,7 @@ local function EarlyBlock(token, opt)
 				end
 			end
 		end
-		local close = extra.close and now.byEn[extra.close]
+		local close = extra.close and not closeIsStep and now.byEn[extra.close]
 		if close then
 			Situ(ns:L(extra.melee and "FHOWTO_EARLY_MELEE_FMT" or "FHOWTO_EARLY_NEAR_FMT")
 				:format(close.name, "**" .. close.label .. "**"), { close })
@@ -3142,6 +3187,14 @@ local function EarlyBlock(token, opt)
 				for _, n in ipairs(ROLE_FORM_SPELLS[r.form]) do
 					want[n] = true
 				end
+			end
+		end
+		-- Hunter K12/T5 (30 Nov 2026): the pet quest (Tame Beast) from 10, for every direction. Not through `form`: a
+		-- role with a form loses its band lines and AoE row (ronde B).
+		local QUEST_WANT = { HUNTER = { "Tame Beast" } }
+		if lvl >= 10 then
+			for _, n in ipairs(QUEST_WANT[token] or {}) do
+				want[n] = true
 			end
 		end
 		local cqLine, cqE = QuestNow(lvl, want)
@@ -3682,8 +3735,9 @@ local function RoleOrderSecs(token, lvl)
 	end
 	-- 30 Nov 2026 (Warrior check T14, Rob via Sparring: "Ik volg uiteraard weer jouw advies"): a Warrior without a
 	-- direction gets the Arms order (band 1), not the bare class order (Charge, Rend, Heroic Strike and nothing else).
-	-- Same day (Paladin check N6, Rob's choice 6 via Sparring: "jouw advies"): a Paladin without a direction gets Ret.
-	local DEFAULT_BAND = { WARRIOR = 1, PALADIN = 3 }
+	-- Same day (Paladin check N6, Rob's choice 6 via Sparring: "jouw advies"): a Paladin without a direction gets Ret;
+	-- a Hunter BM (Hunter K9, as ForeverTalentNext already does).
+	local DEFAULT_BAND = { WARRIOR = 1, PALADIN = 3, HUNTER = 1 }
 	if list and not band and DEFAULT_BAND[token] then
 		band = DEFAULT_BAND[token]
 	end

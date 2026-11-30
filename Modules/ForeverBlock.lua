@@ -1011,6 +1011,17 @@ function ns.ForeverKeyBlockBuild()
 	-- 30 Nov 2026 (Paladin check N2, Rob via Sparring: "Ik volg uiteraard weer jouw advies"): an entry can be
 	-- { name, ifKnown = other }: on block D only once you know `other` (Seal of Righteousness once Seal of Command took
 	-- key 3 from it).
+	-- 30 Nov 2026 (Hunter K5): a spell that a key of the chosen direction's dirKeys casts is not on block D too. Only
+	-- dirKeys: a fallback name in a key's list (Seal of Righteousness behind Seal of Command) must stay possible on D.
+	local onKey
+	do
+		local band = DirBand()
+		local d = SwapOn() and band and cls.dirKeys and cls.dirKeys[band]
+		if d then
+			local _, s = KeyNames((cls.twelve and d.keys12) or d.keys or {})
+			onKey = s
+		end
+	end
 	for _, e in ipairs(cls.toBlockD or {}) do
 		local name, need = e, nil
 		if type(e) == "table" then
@@ -1018,6 +1029,9 @@ function ns.ForeverKeyBlockBuild()
 		end
 		local id = Known(name)
 		if id and need and not Known(need) then
+			id = nil
+		end
+		if id and onKey and onKey[name] then
 			id = nil
 		end
 		if id then

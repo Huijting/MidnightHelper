@@ -8449,6 +8449,11 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_REPENT_FMT = "A second Humanoid? %s (%s), and do not hit it. Or on your own enemy, then %s at once: double damage.",
 	FHOWTO_EARLY_DEVOTION_FMT = "Taking a lot of damage? %s (%s) instead.",
 	FHOWTO_EARLY_CONC_FMT = "Casters get hit a lot? %s (%s) instead.",
+	-- 30 Nov 2026 (Hunter check, Rob via Sparring: "jouw advies")
+	FHOWTO_EARLY_HAWK_FMT = "Shooting from a distance? %s (%s) instead.",
+	FHOWTO_EARLY_RUNAWAY_FMT = "Enemy runs away, or you want distance? %s (%s) slows it.",
+	FHOWTO_EARLY_PETFIRST_FMT = "Pet in first: press %s, and shoot when your pet has the enemy.",
+	FHOWTO_EARLY_PETATTACK_NAME = "Pet: attack",
 	FHOWTO_EARLY_PULL_RAGE_FMT = "Before %s (14) that switch throws away your Rage: pull with your ranged weapon instead.",
 	-- 30 Nov 2026 (Rob via Sparring 30-11: "ja op je advies"): the Bear at 10-17 (ForeverHowToPlay.lua EarlyBlock).
 	FHOWTO_EARLY_BEAR_PULL_FMT = "Pulling? %s (%s) as a caster, then %s (%s) when the enemy reaches you.",

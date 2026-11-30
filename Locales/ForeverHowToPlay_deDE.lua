@@ -182,26 +182,26 @@ Frostblitz (2) oder Feuerball (1), während der Gegner herankommt. Feuerschlag (
 Der Jäger schießt aus der Ferne mit einer Fernkampfwaffe und hat ab Stufe 10 einen **Begleiter**: ein Tier, das du zähmst und das neben dir kämpft. Aus der Nähe hat er ein paar Nahkampftreffer.
 **Automatischer Schuss** = deine Waffe schießt von selbst weiter, bis du aufhörst. **Nahkampf** = Kämpfen aus der Nähe. Der Jäger hat keine Gestalten und keine Haltungen, also macht jede Taste immer dasselbe.]] },
 		{ "Stufe 1-10: deine Tasten", [[
-- **1** = Automatischer Schuss (Stufe 1): fängt an zu schießen. MHs Taste ist so gebaut, dass ein zweiter Druck ihn nicht stoppt. Ab Stufe 6 bekommt Mal des Jägers die Taste 1, und Automatischer Schuss wandert auf Shift-Z. Schlangenbiss und Arkaner Schuss starten Automatischer Schuss von selbst.
+- **1** = Automatischer Schuss (Stufe 1): fängt an zu schießen. MHs Taste ist so gebaut, dass ein zweiter Druck ihn nicht stoppt. Ab Stufe 6 bekommt Mal des Jägers die Taste 1, und Automatischer Schuss wandert auf Shift-Z (außer du hast „Tasten tauschen“ ausgeschaltet). Schlangenbiss und Arkaner Schuss starten Automatischer Schuss von selbst.
 - **5** = Raptorstoß (1): dein Treffer, wenn der Gegner direkt neben dir steht. Er braucht eine **Nahkampfwaffe** (eine Waffe für die Nähe) in deiner Haupthand: Die Axt oder der Dolch, mit dem du anfängst, zählt, ein Kürschnermesser nicht.
 - **2** = Schlangenbiss (4): Schaden über ein paar Sekunden.
 - Aspekt des Affen (4) kommt auf deine eigenen Alt-Tasten (Block D). Ein **Aspekt** ist ein haltungsähnlicher Buff auf dir selbst. Nur ein Aspekt kann gleichzeitig aktiv sein.
 - **3** = Arkaner Schuss (6): spontaner Schuss. Abklingzeit 6 Sekunden.
-- **1** = Mal des Jägers (6): Leg es einmal auf den Gegner, als ersten Tastendruck eines Kampfes. Ab dann liegt es auf Taste 1 (siehe Automatischer Schuss oben).
+- **1** = Mal des Jägers (6): Leg es einmal auf den Gegner, als ersten Tastendruck eines Kampfes. Ab dann liegt es auf Taste 1 (siehe Automatischer Schuss oben; mit „Tasten tauschen“ aus bleibt es auf Shift-Z).
 - **Shift-Q** = Erschütternder Schuss (8): verlangsamt den Gegner.
 - **Shift-R** = Aspekt des Falken (10): dein Hauptaspekt.
 - **Stufe 10, Begleiter-Quests:** Du lernst Wildtier zähmen, Tier rufen und Tier freigeben; die Quest danach gibt Tier wiederbeleben und Tier füttern. **F4** = Tier rufen (holt deinen Begleiter), **F3** = Tier wiederbeleben (holt einen toten Begleiter zurück). Wildtier zähmen hat keine Taste; du nutzt es außerhalb eines Kampfes.
 - Ab dann hat dein Begleiter drei Tasten: **Ctrl-1** = dein Ziel angreifen, **Ctrl-2** = dir folgen, **Ctrl-3** = bleiben, wo er ist.]] },
 		{ "Einfache Reihenfolge", [[
-Mal des Jägers (1), Schlangenbiss (2), dann Arkaner Schuss (3), wenn er bereit ist. Schlangenbiss und Arkaner Schuss starten Automatischer Schuss von selbst; falls er aufgehört hat, Automatischer Schuss (Shift-Z). Vor Stufe 6 hast du noch kein Mal des Jägers, und Taste 1 ist Automatischer Schuss. Gegner direkt neben dir? Raptorstoß (5), mit einer Nahkampfwaffe in der Hand. Ab Stufe 10: zuerst Aspekt des Falken an (Shift-R), und schick deinen Begleiter hinein (Ctrl-1), bevor du schießt.]] },
+Aspekt des Affen an (ab 4, Block D), bis du Aspekt des Falken hast. Mal des Jägers (1), Schlangenbiss (2), dann Arkaner Schuss (3), wenn er bereit ist. Schlangenbiss und Arkaner Schuss starten Automatischer Schuss von selbst; falls er aufgehört hat, Automatischer Schuss (Shift-Z). Vor Stufe 6 hast du noch kein Mal des Jägers, und Taste 1 ist Automatischer Schuss. Gegner direkt neben dir? Raptorstoß (5), mit einer Nahkampfwaffe in der Hand. Ab Stufe 10: zuerst Aspekt des Falken an (Shift-R), und schick deinen Begleiter hinein (Ctrl-1), bevor du schießt.]] },
 		{ "Was später kommt", [[
-- 6: Mal des Jägers bekommt die Taste 1, und Automatischer Schuss wandert auf Shift-Z. MH sagt es dir einmal, wenn es passiert.
+- 6: Mal des Jägers bekommt die Taste 1, und Automatischer Schuss wandert auf Shift-Z (außer du hast „Tasten tauschen“ ausgeschaltet). MH sagt es dir einmal, wenn es passiert.
 - 10: Tier füttern und Tier freigeben liegen nicht auf dem Block (du nutzt sie außerhalb eines Kampfes); leg sie auf deine eigene Leiste. Dasselbe gilt für Wildtier ängstigen (14).
-- 10, welcher Begleiter: Zähm eine Katze (sie hat Klaue); in Mulgore zum Beispiel Der Kratzer oder einen Flachlandstreuner. Willst du später ein anderes Tier? Stell deinen Begleiter zuerst beim Stallmeister in den Stall (Tier freigeben reicht nicht). Füttere deinen Begleiter außerhalb eines Kampfes: Dann bleibt er glücklich und macht mehr Schaden.
+- 10, welcher Begleiter: eine Katze (sie hat Klaue); für Tierherrschaft und Treffsicherheit ist auch ein Bär (er hat Prankenhieb) gut. Willst du später ein anderes Tier? Stell deinen Begleiter zuerst beim Stallmeister in den Stall (Tier freigeben reicht nicht). Füttere deinen Begleiter außerhalb eines Kampfes: Dann bleibt er glücklich und macht mehr Schaden.
 - 12: Ablenkender Schuss auf F (der Gegner greift dich an), Tier heilen auf F2 (heilt deinen Begleiter), Zurechtstutzen auf Shift-F.
 - 16: Feuerbrandfalle auf Shift-2, Mungobiss auf Shift-C (nur nachdem du ausgewichen bist). 18: Mehrfachschuss auf Shift-1.
 - 20: Gezielter Schuss auf 4 (dein großer Schuss), Aspekt des Geparden auf R (schnell laufen), Rückzug auf Z, Eiskältefalle auf V.
-- 26: Schnellfeuer auf Q. 30: Totstellen auf X, Aspekt des Wildtiers (Block D). 34: Sprengfalle übernimmt Shift-2.
+- 26: Schnellfeuer auf Q. 30: Totstellen auf X, Aspekt des Wildtiers (Block D; ein Überleben-Jäger bekommt ihn auf eine Taste). 34: Sprengfalle übernimmt Shift-2.
 - Alle vier Fallen teilen sich eine Abklingzeit von 30 Sekunden.]] },
 		{ "Anfängerfehler", [[
 - Auf einen Gegner direkt neben dir schießen. Deine Schusswaffe oder dein Bogen funktioniert innerhalb von 8 Metern nicht (die „tote Zone“): Nutz Raptorstoß (5) oder geh einen Schritt zurück.
@@ -779,15 +779,15 @@ Ab Stufe 1 (Finsterer Stoß und Verstohlenheit). Dieser Baum kämpft aus der Ver
 			{ band = 1, title = "Tierherrschaft: Schaden mit deinem Begleiter", body = [[
 Ab Stufe 10 (dein Begleiter, aus den Klassenquests). Dein Begleiter macht die meiste Arbeit: Er beschäftigt den Gegner, während du aus der Ferne schießt. Die meisten Guides nehmen Tierherrschaft zum Leveln: Sie nennen sie die leichteste und die schnellste. Wowhead fügt hinzu, dass alle drei Bäume funktionieren. Neu in Forever: Falke beschwören (ein Talent, frühestens 25) schickt zusätzliche Vögel auf dein Ziel. Schwachpunkt: Gruppen von Gegnern. Dein Begleiter kann nur einen halten.
 **Einfache Reihenfolge:**
-Bevor du anfängst: Aspekt des Falken an (**Shift-R**). Das Talent Tödliche Aspekte wirkt nur dann.
+Bevor du anfängst: Aspekt des Falken an (**Shift-R**). Das Talent Tödliche Aspekte hilft deinen Schüssen nur mit dem Falken.
 1. Mal des Jägers (**1**).
 2. Begleiter hinein (**Ctrl-1**), und warte, bis er den Gegner hat.
 3. Schlangenbiss (**2**).
 4. Falke beschwören (**Shift-F1**, ab 25): Halt die ganze Zeit 2 Falken aufrecht.
-5. Gezielter Schuss (**4**, ab 20), während du stillstehst. Zwei oder mehr Gegner: stattdessen Mehrfachschuss (**Shift-1**). Sie teilen sich eine Abklingzeit.
+5. Gezielter Schuss (**4**, ab 20), während du stillstehst. Zwei oder mehr Gegner: stattdessen Mehrfachschuss (**Shift-1**, ab 18). Sie teilen sich eine Abklingzeit.
 6. Automatischer Schuss (**Shift-Z**) läuft weiter. Arkaner Schuss (**3**): vor 25 einfach nutzen. Ab 25 nur, wenn du schon 2 Falken hast: Er teilt sich eine Abklingzeit mit Falke beschwören.
-7. Begleiter fast tot: Tier heilen (**F2**). Gegner bei dir: Einschüchterung (**Shift-3**, ab 30) oder Rückzug (**Z**, ab 20). Rückzug ist kein Sprung: Er sorgt dafür, dass der Gegner dich aus der Nähe weniger angreifen will, und stoppt deinen automatischen Angriff. Echte Not: Totstellen (**X**, ab 30).
-8. Zäher Gegner: Zorn des Wildtiers (**F1**, ab 40) zusammen mit Schnellfeuer (**Q**, ab 26).
+7. Begleiter fast tot: Tier heilen (**F2**, ab 12). Gegner bei dir: Einschüchterung (**Shift-3**, ab 30) oder Rückzug (**Z**, ab 20). Rückzug ist kein Sprung: Er sorgt dafür, dass der Gegner dich aus der Nähe weniger angreifen will, und stoppt deinen automatischen Angriff. Echte Not: Totstellen (**X**, ab 30).
+8. Zäher Gegner: Zorn des Wildtiers (**F1**, ab 40) zusammen mit Schnellfeuer (**Q**, ab 26; Abklingzeit 5 Minuten).
 **Alle 10 Stufen:**
 - 10: dein Begleiter, aus den Klassenquests. Aspekt des Falken (**Shift-R**). Erste Talente: Tödliche Aspekte, Belastbarkeit-Ausbildung. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen. Danach Tier heilen (**F2**) mit 12, Mehrfachschuss (**Shift-1**) mit 18.
 - 20: Gezielter Schuss (**4**, vom Lehrer), Aspekt des Geparden (**R**), Rückzug (**Z**), Eiskältefalle (**V**). Talente: Erhöhte Tiergeschwindigkeit (dein Begleiter läuft 30% schneller; du brauchst es für Einschüchterung), Entfesselter Zorn, Orientierung.
@@ -798,47 +798,47 @@ Bevor du anfängst: Aspekt des Falken an (**Shift-R**). Das Talent Tödliche Asp
 **Anfängerfehler:**
 - Schießen, bevor dein Begleiter den Gegner hat. Dann kommt der Gegner zu dir.
 - Falke beschwören und Arkaner Schuss als zwei getrennte Tasten sehen. Sie teilen sich eine Abklingzeit: Falken zuerst.
-- Kämpfen in Aspekt des Geparden oder Aspekt des Affen. Tödliche Aspekte wirkt nur mit dem Falken.]] },
+- Kämpfen in Aspekt des Geparden oder Aspekt des Affen. Tödliche Aspekte hilft deinen Schüssen nur mit dem Falken.]] },
 			{ band = 2, title = "Treffsicherheit: Schaden aus der Ferne", body = [[
-Ab Stufe 1 (Automatischer Schuss). Deine eigenen Schüsse machen die Arbeit, aus großer Entfernung. Gezielter Schuss kommt mit 20 vom Lehrer: Er ist kein Talent. Heckenschützenschuss ist ein Talent, frühestens 40: 4 Sekunden Zauberzeit und bis zu 45 Meter Reichweite. Die Guides sagen, Leveln klappt, aber langsamer als Tierherrschaft: Dein Begleiter hält den Gegner schlechter, weil du mehr Schaden machst. In Gruppen ist es stark: Aura des Volltreffers hilft deiner ganzen Gruppe oder deinem Schlachtzug. Einsamer Wolf (ein Talent, frühestens 20) gibt 20% mehr Schaden, solange du keinen Begleiter hast; zum Leveln behalten die Guides den Begleiter.
+Ab Stufe 10 (dein Begleiter und Aspekt des Falken); Automatischer Schuss hast du ab Stufe 1. Deine eigenen Schüsse machen die Arbeit, aus großer Entfernung. Gezielter Schuss kommt mit 20 vom Lehrer: Er ist kein Talent. Heckenschützenschuss ist ein Talent, frühestens 40: 4 Sekunden Zauberzeit und bis zu 45 Meter Reichweite. Die Guides sagen, Leveln klappt, aber langsamer als Tierherrschaft: Dein Begleiter hält den Gegner schlechter, weil du mehr Schaden machst. In Gruppen ist es stark: Aura des Volltreffers hilft deiner ganzen Gruppe oder deinem Schlachtzug. Einsamer Wolf (ein Talent, frühestens 20) gibt 20% mehr Schaden, solange du keinen Begleiter hast; zum Leveln behalten die Guides den Begleiter.
 **Einfache Reihenfolge:**
 Bevor du anfängst: Aspekt des Falken (**Shift-R**) und Aura des Volltreffers (**Shift-X**, ab 25) an.
 1. Mal des Jägers (**1**). Mit Begleiter: Begleiter hinein (**Ctrl-1**).
-2. Gegner noch weit weg: Heckenschützenschuss (**Shift-4**, ab 40) zum Eröffnen.
-3. Schlangenbiss (**2**). Manche Guides lassen ihn in kurzen Kämpfen weg.
+2. Schlangenbiss (**2**). Ab 20 (Schneller Tod): Der Gegner sollte mit deinem Schlangenbiss darauf sterben.
+3. Gegner noch weit weg: Heckenschützenschuss (**Shift-4**, ab 40) zum Eröffnen.
 4. Gezielter Schuss (**4**, ab 20) jedes Mal, wenn er bereit ist. Bleib stehen.
 5. Arkaner Schuss (**3**) dazwischen, wenn dein Mana es erlaubt.
 6. Automatischer Schuss (**Shift-Z**) läuft weiter.
-7. Eine Gruppe von Gegnern: Mehrfachschuss (**Shift-1**) statt Gezielter Schuss. Eine große Gruppe: Salve (Block D, ab 40).
+7. Zwei oder mehr Gegner: Mehrfachschuss (**Shift-1**, ab 18) statt Gezielter Schuss. Eine große Gruppe: Salve (Block D, ab 40).
 8. Gegner bei dir: Streuschuss (**E**, ab 30), dann geh ein Stück weg. Erschütternder Schuss (**Shift-Q**) verlangsamt ihn.
-9. Zäher Gegner: Schnellfeuer (**Q**, ab 26) am Anfang.
+9. Zäher Gegner: Schnellfeuer (**Q**, ab 26; Abklingzeit 5 Minuten) am Anfang.
 **Alle 10 Stufen:**
 - 10: dein Begleiter, aus den Klassenquests. Aspekt des Falken (**Shift-R**). Erste Talente: Tödliche Angriffe, Falkenauge, Verbesserter erschütternder Schuss; ab 15: Sorgfältiges Zielen, Effizienz, Verbesserte Stiche und Bisse. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen. Danach Mehrfachschuss (**Shift-1**) mit 18.
 - 20: Gezielter Schuss (**4**), vom Lehrer: 2 Sekunden Zauberzeit, Abklingzeit 6 Sekunden, geteilt mit Mehrfachschuss. Talente: Schneller Tod, Verbesserter arkaner Schuss, Einsamer Wolf. Aspekt des Geparden (**R**), Rückzug (**Z**), Eiskältefalle (**V**).
 - 30: Streuschuss (**E**, ein Talent): Der Gegner ist 4 Sekunden lang verwirrt, und jeder Schaden bricht es; Abklingzeit 30 Sekunden. Totstellen (**X**). Davor: Aura des Volltreffers (**Shift-X**, ein Talent) mit 25: mehr Distanzangriffskraft für deine Gruppe, 30 Minuten lang. Schnellfeuer (**Q**) mit 26.
 - 40: Heckenschützenschuss (**Shift-4**, ein Talent; du brauchst zuerst Aura des Volltreffers): Abklingzeit 15 Sekunden, und deine nächsten 3 Schüsse reichen 10 Meter weiter. Salve (Block D). Davor: Aura des Volltreffers Rang 2 beim Lehrer mit 32, Distanzwaffen-Spezialisierung (ein Talent, passiv) mit 35.
-- 50: stärkere Ränge: Gezielter Schuss mit 44 und 52, Heckenschützenschuss mit 48, Aura des Volltreffers und Salve mit 50. Nach 40 stecken die Guides deine Punkte in Tierherrschaft.
+- 50: stärkere Ränge: Gezielter Schuss mit 44 und 52, Heckenschützenschuss mit 48, Aura des Volltreffers und Salve mit 50. Nach 40 stecken die Guides deine Punkte in Tierherrschaft: Falke beschwören (**Shift-F1**), sobald du dort 15 Punkte hast.
 - 60: wieder stärkere Ränge; nichts Neues für diese Rolle.
 **Anfängerfehler:**
 - Bewegen während Gezielter Schuss oder Heckenschützenschuss. Sie haben 2 und 4 Sekunden Zauberzeit.
 - Mehrfachschuss auf einen Gegner. Dann ist auch Gezielter Schuss 6 Sekunden lang weg.
 - Heckenschützenschuss, wenn der Gegner schon bei dir ist. Er hat 4 Sekunden Zauberzeit und wirkt nicht innerhalb von 8 Metern.]] },
 			{ band = 3, title = "Überleben: Schaden aus der Nähe, mit Fallen", body = [[
-Ab Stufe 1 (Raptorstoß), aber das echte Überleben-Spiel beginnt um 30. In Forever ist das der Nahkampf-Jäger: Raptorstoß, Mungobiss, Gegenangriff und Streichertritt, dazu Fallen. Du behältst deinen Begleiter und deine Fernkampfwaffe: Eröffne aus der Ferne, dann geh nah heran. Die Guides nennen es den langsamsten der drei Bäume zum Leveln; bis etwa 30 spielst du wie jeder Jäger (Begleiter hinein, schießen). Es kostet viel Mana, und ein großer Treffer von dir kann den Gegner von deinem Begleiter wegziehen. Die Guides sind sich uneinig, welche Nahkampfwaffe am besten ist.
+Ab Stufe 10 (dein Begleiter); Raptorstoß hast du ab Stufe 1. Das echte Überleben-Spiel beginnt um 30. In Forever ist das der Nahkampf-Jäger: Raptorstoß, Mungobiss, Gegenangriff und Streichertritt, dazu Fallen. Du behältst deinen Begleiter und deine Fernkampfwaffe: Eröffne aus der Ferne, dann geh nah heran. Die Guides nennen es den langsamsten der drei Bäume zum Leveln; bis etwa 30 spielst du wie jeder Jäger (Begleiter hinein, schießen). Es kostet viel Mana, und ein großer Treffer von dir kann den Gegner von deinem Begleiter wegziehen. Die Guides sind sich uneinig, welche Nahkampfwaffe am besten ist.
 **Einfache Reihenfolge:**
-Bevor du anfängst: Aspekt des Falken (**Shift-R**), während du schießt. Ab 30 Aspekt des Wildtiers für den Kampf aus der Nähe; er hat keine feste Taste, also leg ihn auf deine eigene Leiste.
+Bevor du anfängst: Aspekt des Falken (**Shift-R**), während du schießt. Ab 30 Aspekt des Wildtiers für den Kampf aus der Nähe; mit gewähltem Überleben hat er eine eigene Taste.
 1. Mal des Jägers (**1**). Ohne das Mal wirkt Beute aufspüren nicht.
 2. Begleiter hinein (**Ctrl-1**).
 3. Schlangenbiss (**2**), dann Arkaner Schuss (**3**), während der Gegner kommt oder während du zu ihm gehst.
 4. Eine Falle zu deinen Füßen: Feuerbrandfalle (**Shift-2**, ab 16). Ab 34 ist diese Taste Sprengfalle, und Feuerbrandfalle hat keine Taste: Leg sie auf deine eigene Leiste, wenn du sie willst.
-5. Aus der Nähe: Mungobiss (**Shift-C**, ab 16), sobald er aufleuchtet. Raptorstoß (**5**) jedes Mal, wenn er bereit ist. Streichertritt (ab 30) jedes Mal, wenn er bereit ist; leg ihn auf deine eigene Leiste. Die Guides sind sich uneinig: Manche gehen nach Streichertritt zurück, um zu schießen, andere bleiben nah.
-6. Gegenangriff (**Shift-V**) direkt nach einer Parade.
-7. Der Gegner läuft weg, oder du willst wieder Abstand: Zurechtstutzen (**Shift-F**).
+5. Aus der Nähe: Mungobiss (**Shift-C**, ab 16), sobald er aufleuchtet. Raptorstoß (**5**) jedes Mal, wenn er bereit ist. Streichertritt (ab 30) jedes Mal, wenn er bereit ist. Die Guides sind sich uneinig: Manche gehen nach Streichertritt zurück, um zu schießen, andere bleiben nah.
+6. Gegenangriff (**Shift-V**, ab 25 oder 30; du brauchst zuerst Abschreckung) direkt nach einer Parade.
+7. Der Gegner läuft weg, oder du willst wieder Abstand: Zurechtstutzen (**Shift-F**, ab 12).
 8. In Not: Abschreckung (**C**, ab 20), Totstellen (**X**, ab 30).
 **Alle 10 Stufen:**
 - 10: dein Begleiter, aus den Klassenquests. Raptorstoß (**5**) hast du ab Stufe 1. Erste Talente: Verbessertes Fährtenlesen, Abwehr; ab 15: Wilde Schläge, Überlebenskünstler, Einfangen, Verbessertes Zurechtstutzen. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen. Danach Zurechtstutzen (**Shift-F**) mit 12, Mungobiss (**Shift-C**) und Feuerbrandfalle (**Shift-2**) mit 16.
 - 20: Abschreckung (**C**, ein Talent): 10 Sekunden lang 25% mehr Ausweichen und Parieren; Abklingzeit 5 Minuten. Eiskältefalle (**V**), Gezielter Schuss (**4**), Beidhändigkeit (passiv, Lehrer). Rückzug (**Z**): kein Sprung; er senkt deine **Bedrohung** (wie sehr ein Gegner dich angreifen will) aus der Nähe und stoppt deinen automatischen Angriff. Talente: Sicherer Stand, Falleneffizienz.
-- 30: Streichertritt (ein Talent; keine feste Taste, leg ihn auf deine eigene Leiste): 100% Waffenschaden, dann läufst du 3 Sekunden lang 30% schneller; Abklingzeit 8 Sekunden. Aspekt des Wildtiers (Lehrer; leg ihn auf deine eigene Leiste): mehr Nahkampfangriffskraft. Totstellen (**X**). Davor: Gegenangriff (**Shift-V**, ein Talent), ab 25 oder 30 (die Quellen sind sich uneinig): Er wird aktiv, nachdem du parierst, und hält den Gegner 5 Sekunden lang an seinem Platz fest. Vorteil des Raubtiers (ein Talent, passiv) ab 25. Auch in dieser Reihe: Beute aufspüren, Einfallsreichtum, Disziplin des Überlebenskünstlers.
+- 30: Streichertritt (ein Talent): 100% Waffenschaden, dann läufst du 3 Sekunden lang 30% schneller; Abklingzeit 8 Sekunden. Aspekt des Wildtiers (Lehrer): mehr Nahkampfangriffskraft. Mit gewähltem Überleben haben beide eine eigene Taste. Totstellen (**X**). Davor: Gegenangriff (**Shift-V**, ein Talent; du brauchst zuerst Abschreckung), ab 25 oder 30 (die Quellen sind sich uneinig): Er wird aktiv, nachdem du parierst, und hält den Gegner 5 Sekunden lang an seinem Platz fest. Vorteil des Raubtiers (ein Talent, passiv) ab 25. Auch in dieser Reihe: Beute aufspüren, Einfallsreichtum, Disziplin des Überlebenskünstlers.
 - 40: Aufschlitzende Schläge (ein Talent, passiv; du brauchst zuerst Beute aufspüren): Mungobiss lässt den Gegner auch bluten. Davor: Sprengfalle übernimmt **Shift-2** mit 34, Blitzartige Reflexe (ein Talent, passiv) mit 35.
 - 50: stärkere Ränge: Gegenangriff mit 42 und 54, Mungobiss mit 44, Sprengfalle mit 44 und 54, Raptorstoß mit 48, Aspekt des Wildtiers mit 50. Die Guides sind sich uneinig, wohin deine Punkte nach 40 gehen.
 - 60: wieder stärkere Ränge; nichts Neues für diese Rolle.

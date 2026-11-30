@@ -183,26 +183,26 @@ Descarga de Escarcha (2) o Bola de Fuego (1) mientras el enemigo se acerca. Expl
 El Cazador dispara desde lejos con un arma a distancia, y desde el nivel 10 tiene una **mascota**: un animal que domesticas y que lucha a tu lado. De cerca tiene unos pocos golpes cuerpo a cuerpo.
 **Disparo automático** = tu arma sigue disparando sola hasta que paras. **Cuerpo a cuerpo** = luchar de cerca. El Cazador no tiene formas ni actitudes, así que cada tecla hace siempre lo mismo.]] },
 		{ "Niveles 1-10: tus botones", [[
-- **1** = Disparo automático (nivel 1): empieza a disparar. La tecla de MH está hecha para que una segunda pulsación no lo detenga. Desde el nivel 6, Marca del cazador ocupa la tecla 1, y Disparo automático pasa a Shift-Z. Picadura de serpiente y Disparo Arcano inician Disparo automático por sí solos.
+- **1** = Disparo automático (nivel 1): empieza a disparar. La tecla de MH está hecha para que una segunda pulsación no lo detenga. Desde el nivel 6, Marca del cazador ocupa la tecla 1, y Disparo automático pasa a Shift-Z (salvo que hayas desactivado "Intercambiar teclas"). Picadura de serpiente y Disparo Arcano inician Disparo automático por sí solos.
 - **5** = Golpe de raptor (1): tu golpe cuando el enemigo está a tu lado. Necesita un **arma cuerpo a cuerpo** (un arma para luchar de cerca) en tu mano principal: el hacha o la daga con la que empiezas cuenta; un Cuchillo para desollar, no.
 - **2** = Picadura de serpiente (4): daño durante unos segundos.
 - Aspecto del mono (4) va en tus propias teclas Alt (bloque D). Un **aspecto** es un buff sobre ti mismo, parecido a una actitud. Solo puedes tener un aspecto a la vez.
 - **3** = Disparo Arcano (6): disparo instantáneo. Reutilización de 6 segundos.
-- **1** = Marca del cazador (6): pónsela al enemigo una vez, como primera pulsación de un combate. A partir de entonces está en la tecla 1 (mira Disparo automático más arriba).
+- **1** = Marca del cazador (6): pónsela al enemigo una vez, como primera pulsación de un combate. A partir de entonces está en la tecla 1 (mira Disparo automático más arriba; con "Intercambiar teclas" desactivado, se queda en Shift-Z).
 - **Shift-Q** = Disparo de conmoción (8): ralentiza al enemigo.
 - **Shift-R** = Aspecto del halcón (10): tu aspecto principal.
 - **Nivel 10, misiones de mascota:** aprendes Domesticar bestia, Llamar a mascota y Retirar mascota; la misión siguiente da Revivir mascota y Alimentar mascota. **F4** = Llamar a mascota (trae a tu mascota), **F3** = Revivir mascota (trae de vuelta a una mascota muerta). Domesticar bestia no tiene tecla; la usas fuera de combate.
 - A partir de entonces tu mascota tiene tres teclas: **Ctrl-1** = atacar a tu objetivo, **Ctrl-2** = seguirte, **Ctrl-3** = quedarse donde está.]] },
 		{ "Orden sencillo", [[
-Marca del cazador (1), Picadura de serpiente (2), y luego Disparo Arcano (3) cuando esté listo. Picadura de serpiente y Disparo Arcano inician Disparo automático por sí solos; si se detuvo, Disparo automático (Shift-Z). Antes del nivel 6 aún no tienes Marca del cazador, y la tecla 1 es Disparo automático. ¿El enemigo está a tu lado? Golpe de raptor (5), con un arma cuerpo a cuerpo en la mano. A partir del nivel 10: primero activa Aspecto del halcón (Shift-R) y manda a tu mascota (Ctrl-1) antes de disparar.]] },
+Aspecto del mono activo (desde el 4, bloque D) hasta que tengas Aspecto del halcón. Marca del cazador (1), Picadura de serpiente (2), y luego Disparo Arcano (3) cuando esté listo. Picadura de serpiente y Disparo Arcano inician Disparo automático por sí solos; si se detuvo, Disparo automático (Shift-Z). Antes del nivel 6 aún no tienes Marca del cazador, y la tecla 1 es Disparo automático. ¿El enemigo está a tu lado? Golpe de raptor (5), con un arma cuerpo a cuerpo en la mano. A partir del nivel 10: primero activa Aspecto del halcón (Shift-R) y manda a tu mascota (Ctrl-1) antes de disparar.]] },
 		{ "Lo que llega después", [[
-- 6: Marca del cazador ocupa la tecla 1, y Disparo automático pasa a Shift-Z. MH te lo dice una vez cuando ocurre.
+- 6: Marca del cazador ocupa la tecla 1, y Disparo automático pasa a Shift-Z (salvo que hayas desactivado "Intercambiar teclas"). MH te lo dice una vez cuando ocurre.
 - 10: Alimentar mascota y Retirar mascota no están en el bloque (los usas fuera de combate); ponlos en tu propia barra. Lo mismo con Asustar bestia (14).
-- 10, qué mascota: domestica un felino (tiene Zarpa); en Mulgore, por ejemplo, El Despedazador o un Merodeador de las estepas. ¿Quieres otro animal más adelante? Deja primero tu mascota en el establo con un Maestro de establos (Retirar mascota no basta). Alimenta a tu mascota fuera de combate: así sigue feliz y hace más daño.
+- 10, qué mascota: un felino (tiene Zarpa); para Bestias y Puntería, un oso (tiene Flagelo) también va bien. ¿Quieres otro animal más adelante? Deja primero tu mascota en el establo con un Maestro de establos (Retirar mascota no basta). Alimenta a tu mascota fuera de combate: así sigue feliz y hace más daño.
 - 12: Disparo de distracción en F (hace que el enemigo te ataque), Aliviar mascota en F2 (cura a tu mascota), Cortar alas en Shift-F.
 - 16: Trampa de inmolación en Shift-2, Mordedura de mangosta en Shift-C (solo después de esquivar). 18: Multidisparo en Shift-1.
 - 20: Disparo de puntería en 4 (tu gran disparo), Aspecto del guepardo en R (corres rápido), Separación en Z, Trampa congelante en V.
-- 26: Fuego rápido en Q. 30: Fingir muerte en X, Aspecto de la bestia (bloque D). 34: Trampa explosiva pasa a ocupar Shift-2.
+- 26: Fuego rápido en Q. 30: Fingir muerte en X, Aspecto de la bestia (bloque D; un Cazador de Supervivencia lo tiene en una tecla). 34: Trampa explosiva pasa a ocupar Shift-2.
 - Las cuatro trampas comparten una reutilización de 30 segundos.]] },
 		{ "Errores de principiante", [[
 - Disparar a un enemigo que está justo a tu lado. Tu arma de fuego o tu arco no funciona a menos de 8 metros (la "zona muerta"): usa Golpe de raptor (5), o da un paso atrás.
@@ -779,15 +779,15 @@ Desde el nivel 1 (Golpe siniestro y Sigilo). Este árbol lucha desde Sigilo: un 
 			{ band = 1, title = "Bestias: daño con tu mascota", body = [[
 Desde el nivel 10 (tu mascota, de las misiones de clase). Tu mascota hace la mayor parte del trabajo: mantiene ocupado al enemigo mientras tú disparas desde lejos. La mayoría de las guías eligen Bestias para subir de nivel: dicen que es el más fácil y el más rápido. Wowhead añade que los tres árboles funcionan. Nuevo en Forever: Invocar halcón (un talento, como pronto en el 25) manda pájaros extra a tu objetivo. Punto débil: los grupos de enemigos. Tu mascota solo puede retener a uno.
 **Orden sencillo:**
-Antes de empezar: activa Aspecto del halcón (**Shift-R**). El talento Aspectos mortales solo funciona entonces.
+Antes de empezar: activa Aspecto del halcón (**Shift-R**). El talento Aspectos mortales solo ayuda a tus disparos con Aspecto del halcón activo.
 1. Marca del cazador (**1**).
 2. Mascota al ataque (**Ctrl-1**), y espera hasta que tenga al enemigo.
 3. Picadura de serpiente (**2**).
 4. Invocar halcón (**Shift-F1**, desde el 25): mantén 2 halcones todo el tiempo.
-5. Disparo de puntería (**4**, desde el 20) mientras estás quieto. Dos o más enemigos: Multidisparo (**Shift-1**) en su lugar. Comparten una reutilización.
+5. Disparo de puntería (**4**, desde el 20) mientras estás quieto. Dos o más enemigos: Multidisparo (**Shift-1**, desde el 18) en su lugar. Comparten una reutilización.
 6. Disparo automático (**Shift-Z**) sigue disparando. Disparo Arcano (**3**): antes del 25, úsalo sin más. Desde el 25, solo cuando ya tienes 2 halcones: comparte reutilización con Invocar halcón.
-7. Mascota casi muerta: Aliviar mascota (**F2**). Enemigo encima de ti: Intimidación (**Shift-3**, desde el 30) o Separación (**Z**, desde el 20). Separación no es un salto: hace que el enemigo tenga menos ganas de atacarte, de cerca, y detiene tu ataque automático. Apuros de verdad: Fingir muerte (**X**, desde el 30).
-8. Enemigo duro: Cólera de las bestias (**F1**, desde el 40) junto con Fuego rápido (**Q**, desde el 26).
+7. Mascota casi muerta: Aliviar mascota (**F2**, desde el 12). Enemigo encima de ti: Intimidación (**Shift-3**, desde el 30) o Separación (**Z**, desde el 20). Separación no es un salto: hace que el enemigo tenga menos ganas de atacarte, de cerca, y detiene tu ataque automático. Apuros de verdad: Fingir muerte (**X**, desde el 30).
+8. Enemigo duro: Cólera de las bestias (**F1**, desde el 40) junto con Fuego rápido (**Q**, desde el 26; reutilización de 5 minutos).
 **Cada 10 niveles:**
 - 10: tu mascota, de las misiones de clase. Aspecto del halcón (**Shift-R**). Primeros talentos: Aspectos mortales, Entrenamiento de robustez. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles. Luego Aliviar mascota (**F2**) en el 12, Multidisparo (**Shift-1**) en el 18.
 - 20: Disparo de puntería (**4**, del instructor), Aspecto del guepardo (**R**), Separación (**Z**), Trampa congelante (**V**). Talentos: Presteza bestial (tu mascota corre un 30% más rápido; la necesitas para Intimidación), Furia desatada, Encontrar camino.
@@ -798,47 +798,47 @@ Antes de empezar: activa Aspecto del halcón (**Shift-R**). El talento Aspectos 
 **Errores de principiante:**
 - Disparar antes de que tu mascota tenga al enemigo. Entonces el enemigo viene hacia ti.
 - Ver Invocar halcón y Disparo Arcano como dos botones separados. Comparten una reutilización: primero los halcones.
-- Luchar en Aspecto del guepardo o en Aspecto del mono. Aspectos mortales solo funciona con Aspecto del halcón activo.]] },
+- Luchar en Aspecto del guepardo o en Aspecto del mono. Aspectos mortales solo ayuda a tus disparos con Aspecto del halcón activo.]] },
 			{ band = 2, title = "Puntería: daño a distancia", body = [[
-Desde el nivel 1 (Disparo automático). Tus propios disparos hacen el trabajo, desde lejos. Disparo de puntería llega en el 20, del instructor: no es un talento. Disparo de francotirador es un talento, como pronto en el 40: 4 segundos de lanzamiento, y llega hasta 45 metros. Las guías dicen que subir de nivel funciona, pero más lento que con Bestias: tu mascota retiene peor al enemigo, porque tú haces más daño. En grupos es fuerte: Aura de disparo certero ayuda a todo tu grupo o tu banda. Lobo solitario (un talento, como pronto en el 20) da un 20% más de daño mientras no tienes mascota; para subir de nivel, las guías se quedan con la mascota.
+Desde el nivel 10 (tu mascota y Aspecto del halcón); Disparo automático lo tienes desde el nivel 1. Tus propios disparos hacen el trabajo, desde lejos. Disparo de puntería llega en el 20, del instructor: no es un talento. Disparo de francotirador es un talento, como pronto en el 40: 4 segundos de lanzamiento, y llega hasta 45 metros. Las guías dicen que subir de nivel funciona, pero más lento que con Bestias: tu mascota retiene peor al enemigo, porque tú haces más daño. En grupos es fuerte: Aura de disparo certero ayuda a todo tu grupo o tu banda. Lobo solitario (un talento, como pronto en el 20) da un 20% más de daño mientras no tienes mascota; para subir de nivel, las guías se quedan con la mascota.
 **Orden sencillo:**
 Antes de empezar: activa Aspecto del halcón (**Shift-R**) y Aura de disparo certero (**Shift-X**, desde el 25).
 1. Marca del cazador (**1**). Con mascota: mascota al ataque (**Ctrl-1**).
-2. Enemigo todavía lejos: Disparo de francotirador (**Shift-4**, desde el 40) para abrir.
-3. Picadura de serpiente (**2**). Algunas guías se la saltan en combates cortos.
+2. Picadura de serpiente (**2**). Desde el 20 (Matanza rápida): el enemigo debe morir con tu Picadura puesta.
+3. Enemigo todavía lejos: Disparo de francotirador (**Shift-4**, desde el 40) para abrir.
 4. Disparo de puntería (**4**, desde el 20) cada vez que esté listo. Quédate quieto.
 5. Disparo Arcano (**3**) entre medias, si tu maná lo permite.
 6. Disparo automático (**Shift-Z**) sigue disparando.
-7. Un grupo de enemigos: Multidisparo (**Shift-1**) en lugar de Disparo de puntería. Un grupo grande: Salva (bloque D, desde el 40).
+7. Dos o más enemigos: Multidisparo (**Shift-1**, desde el 18) en lugar de Disparo de puntería. Un grupo grande: Salva (bloque D, desde el 40).
 8. Enemigo encima de ti: Disparo de dispersión (**E**, desde el 30), y luego apártate. Disparo de conmoción (**Shift-Q**) lo ralentiza.
-9. Enemigo duro: Fuego rápido (**Q**, desde el 26) al principio.
+9. Enemigo duro: Fuego rápido (**Q**, desde el 26; reutilización de 5 minutos) al principio.
 **Cada 10 niveles:**
 - 10: tu mascota, de las misiones de clase. Aspecto del halcón (**Shift-R**). Primeros talentos: Ataques letales, Ojo de halcón, Disparo de conmoción mejorado; desde el 15: Afinar la puntería, Eficacia, Picaduras mejoradas. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles. Luego Multidisparo (**Shift-1**) en el 18.
 - 20: Disparo de puntería (**4**), del instructor: 2 segundos de lanzamiento, reutilización de 6 segundos, compartida con Multidisparo. Talentos: Matanza rápida, Disparo arcano mejorado, Lobo solitario. Aspecto del guepardo (**R**), Separación (**Z**), Trampa congelante (**V**).
 - 30: Disparo de dispersión (**E**, un talento): el enemigo queda desorientado durante 4 segundos, y cualquier daño lo rompe; reutilización de 30 segundos. Fingir muerte (**X**). Antes: Aura de disparo certero (**Shift-X**, un talento) en el 25: más Poder de ataque a distancia para tu grupo, durante 30 minutos. Fuego rápido (**Q**) en el 26.
 - 40: Disparo de francotirador (**Shift-4**, un talento; necesitas Aura de disparo certero antes): reutilización de 15 segundos, y tus 3 disparos siguientes llegan 10 metros más lejos. Salva (bloque D). Antes: Aura de disparo certero rango 2 en el instructor en el 32, Especialización en armas a distancia (un talento, pasivo) en el 35.
-- 50: rangos más fuertes: Disparo de puntería en el 44 y el 52, Disparo de francotirador en el 48, Aura de disparo certero y Salva en el 50. Después del 40, las guías ponen tus puntos en Bestias.
+- 50: rangos más fuertes: Disparo de puntería en el 44 y el 52, Disparo de francotirador en el 48, Aura de disparo certero y Salva en el 50. Después del 40, las guías ponen tus puntos en Bestias: Invocar halcón (**Shift-F1**) en cuanto tengas 15 puntos ahí.
 - 60: otra vez rangos más fuertes; nada nuevo para este rol.
 **Errores de principiante:**
 - Moverte durante Disparo de puntería o Disparo de francotirador. Tienen 2 y 4 segundos de lanzamiento.
 - Multidisparo contra un solo enemigo. Entonces tampoco tienes Disparo de puntería durante 6 segundos.
 - Disparo de francotirador cuando el enemigo ya está encima de ti. Tiene 4 segundos de lanzamiento, y no funciona a menos de 8 metros.]] },
 			{ band = 3, title = "Supervivencia: daño cuerpo a cuerpo, con trampas", body = [[
-Desde el nivel 1 (Golpe de raptor), pero el juego de verdad de Supervivencia empieza hacia el 30. En Forever este es el Cazador cuerpo a cuerpo: Golpe de raptor, Mordedura de mangosta, Contraataque y Patada de zancudo, más trampas. Conservas tu mascota y tu arma a distancia: abre desde lejos, y luego acércate. Las guías dicen que es el más lento de los tres para subir de nivel; hasta el 30, más o menos, juegas como cualquier Cazador (mascota al ataque, disparar). Cuesta mucho maná, y un gran golpe tuyo puede quitarle el enemigo a tu mascota. Las guías no se ponen de acuerdo sobre cuál es la mejor arma cuerpo a cuerpo.
+Desde el nivel 10 (tu mascota); Golpe de raptor lo tienes desde el nivel 1. El juego de verdad de Supervivencia empieza hacia el 30. En Forever este es el Cazador cuerpo a cuerpo: Golpe de raptor, Mordedura de mangosta, Contraataque y Patada de zancudo, más trampas. Conservas tu mascota y tu arma a distancia: abre desde lejos, y luego acércate. Las guías dicen que es el más lento de los tres para subir de nivel; hasta el 30, más o menos, juegas como cualquier Cazador (mascota al ataque, disparar). Cuesta mucho maná, y un gran golpe tuyo puede quitarle el enemigo a tu mascota. Las guías no se ponen de acuerdo sobre cuál es la mejor arma cuerpo a cuerpo.
 **Orden sencillo:**
-Antes de empezar: Aspecto del halcón (**Shift-R**) mientras disparas. Desde el 30, Aspecto de la bestia para luchar de cerca; no tiene tecla fija, así que ponlo en tu propia barra.
+Antes de empezar: Aspecto del halcón (**Shift-R**) mientras disparas. Desde el 30, Aspecto de la bestia para luchar de cerca; con Supervivencia elegida tiene su propia tecla.
 1. Marca del cazador (**1**). Sin la Marca, Exponer presa no funciona.
 2. Mascota al ataque (**Ctrl-1**).
 3. Picadura de serpiente (**2**), y luego Disparo Arcano (**3**) mientras el enemigo se acerca, o mientras caminas hacia él.
 4. Una trampa a tus pies: Trampa de inmolación (**Shift-2**, desde el 16). Desde el 34 esa tecla es Trampa explosiva, y Trampa de inmolación no tiene tecla: ponla en tu propia barra si la quieres.
-5. De cerca: Mordedura de mangosta (**Shift-C**, desde el 16) en cuanto se ilumine. Golpe de raptor (**5**) cada vez que esté listo. Patada de zancudo (desde el 30) cada vez que esté lista; ponla en tu propia barra. Las guías no coinciden: algunas se apartan para disparar después de Patada de zancudo, otras se quedan cerca.
-6. Contraataque (**Shift-V**) justo después de parar un ataque.
-7. El enemigo huye, o quieres distancia otra vez: Cortar alas (**Shift-F**).
+5. De cerca: Mordedura de mangosta (**Shift-C**, desde el 16) en cuanto se ilumine. Golpe de raptor (**5**) cada vez que esté listo. Patada de zancudo (desde el 30) cada vez que esté lista. Las guías no coinciden: algunas se apartan para disparar después de Patada de zancudo, otras se quedan cerca.
+6. Contraataque (**Shift-V**, desde el 25 o el 30; necesitas Disuasión antes) justo después de parar un ataque.
+7. El enemigo huye, o quieres distancia otra vez: Cortar alas (**Shift-F**, desde el 12).
 8. En apuros: Disuasión (**C**, desde el 20), Fingir muerte (**X**, desde el 30).
 **Cada 10 niveles:**
 - 10: tu mascota, de las misiones de clase. Golpe de raptor (**5**) lo tienes desde el nivel 1. Primeros talentos: Rastreo mejorado, Desvío; desde el 15: Golpes salvajes, Superviviente, Atrapar, Cortar alas mejorado. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles. Luego Cortar alas (**Shift-F**) en el 12, Mordedura de mangosta (**Shift-C**) y Trampa de inmolación (**Shift-2**) en el 16.
 - 20: Disuasión (**C**, un talento): un 25% más de esquiva y de parada durante 10 segundos; reutilización de 5 minutos. Trampa congelante (**V**), Disparo de puntería (**4**), Doble empuñadura (pasiva, del instructor). Separación (**Z**): no es un salto; baja tu **amenaza** (las ganas que tiene un enemigo de atacarte) de cerca, y detiene tu ataque automático. Talentos: Pies de plomo, Trampas inteligentes.
-- 30: Patada de zancudo (un talento; sin tecla fija, ponla en tu propia barra): 100% del daño del arma, y luego corres un 30% más rápido durante 3 segundos; reutilización de 8 segundos. Aspecto de la bestia (del instructor; ponlo en tu propia barra): más Poder de ataque. Fingir muerte (**X**). Antes: Contraataque (**Shift-V**, un talento), desde el 25 o el 30 (las fuentes no coinciden): se activa después de que paras, y retiene al enemigo en su sitio durante 5 segundos. Filo de depredador (un talento, pasivo) desde el 25. También en esta fila: Exponer presa, Inventiva, Disciplina de superviviente.
+- 30: Patada de zancudo (un talento): 100% del daño del arma, y luego corres un 30% más rápido durante 3 segundos; reutilización de 8 segundos. Aspecto de la bestia (del instructor): más Poder de ataque. Con Supervivencia elegida, los dos tienen su propia tecla. Fingir muerte (**X**). Antes: Contraataque (**Shift-V**, un talento; necesitas Disuasión antes), desde el 25 o el 30 (las fuentes no coinciden): se activa después de que paras, y retiene al enemigo en su sitio durante 5 segundos. Filo de depredador (un talento, pasivo) desde el 25. También en esta fila: Exponer presa, Inventiva, Disciplina de superviviente.
 - 40: Golpes cortantes (un talento, pasivo; necesitas Exponer presa antes): Mordedura de mangosta también hace sangrar al enemigo. Antes: Trampa explosiva ocupa **Shift-2** en el 34, Reflejos de relámpago (un talento, pasivo) en el 35.
 - 50: rangos más fuertes: Contraataque en el 42 y el 54, Mordedura de mangosta en el 44, Trampa explosiva en el 44 y el 54, Golpe de raptor en el 48, Aspecto de la bestia en el 50. Las guías no coinciden en dónde van tus puntos después del 40.
 - 60: otra vez rangos más fuertes; nada nuevo para este rol.
