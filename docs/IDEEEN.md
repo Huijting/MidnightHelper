@@ -26,6 +26,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever: in Moonglade geen "cast Teleport: Moonglade" naar de trainer (Rob, 30 nov) — ✅ JA, GEBOUWD 30 nov, wacht op test
+- Bron: Rob via Sparring: *"Wanneer ik in Moonglade sta en ik wil naar mijn trainer toe gaan, dan zegt hij cast teleport
+  naar Moonglade, terwijl ik er al ben. ... Dat moet nog even aangepast worden voor een release doen."*
+- Gebouwd: de reisplanner slaat een teleport/Hearthstone over die landt op de kaart waar je al staat (algemeen).
+- Spel: F. Voor wie: N + V (AFGELEID).
+
 ### Forever: na Cat Form ook Shred bij de trainer melden (Rob, 30 nov) — ✅ JA, GEBOUWD 30 nov, wacht op test
 - Bron: Rob via Sparring: *"als je Cat Form geleerd hebt voor een Druid, dat je op een gegeven moment ook Shred nog apart
   moest gaan leren. Dan melden wij dat ook in onze addon, zodat zometeen mijn zusje Carola niet voor de verrassing staat."*

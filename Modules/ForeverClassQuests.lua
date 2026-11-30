@@ -3220,10 +3220,16 @@ local function UpNote(p)
 end
 ns.ForeverCQUpNote = UpNote -- for the scratch test
 
+--- 30 Nov 2026 (Rob in Moonglade: "cast teleport naar Moonglade, terwijl ik er al ben"): true when you stand in Moonglade.
+local function InMoonglade()
+	local m = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
+	return m == MOONGLADE
+end
+
 local function Where(p)
 	local s = ("%s (%.1f, %.1f)"):format(ZoneName(p.m), p.x, p.y) .. UpNote(p)
 	-- Moonglade is far for everyone; the druid's own teleport goes there (level 10, GEMETEN SpellLevels 70938).
-	if p.m == MOONGLADE and Known(TELEPORT_MOONGLADE) then
+	if p.m == MOONGLADE and Known(TELEPORT_MOONGLADE) and not InMoonglade() then
 		s = s .. ns:L("FCQ_MOONGLADE_TIP")
 	end
 	if p.areas then
@@ -3365,7 +3371,7 @@ local function CardData()
 		end
 	end
 	local where = p and (ZoneName(p.m) .. UpNote(p)) or nil
-	if p and p.m == MOONGLADE and Known(TELEPORT_MOONGLADE) then
+	if p and p.m == MOONGLADE and Known(TELEPORT_MOONGLADE) and not InMoonglade() then
 		where = where .. ns:L("FCQ_MOONGLADE_TIP")
 	end
 	if p and p.areas then

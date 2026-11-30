@@ -1,5 +1,16 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): Moonglade-fout (Rob) — geen teleport naar de kaart waar je al staat (`/reload`; geen tag)
+
+Rob (via Sparring): *"Wanneer ik in Moonglade sta en ik wil naar mijn trainer toe gaan, dan zegt hij cast teleport naar
+Moonglade, terwijl ik er al ben."* Oorzaak GEMETEN in de code: `ForeverTravel.lua` Plan voegde elke teleport als start
+toe; Teleport: Moonglade (geen cooldown, ~0,5 min) won van lopen binnen Moonglade (~2 min). Loganaar staat wél in
+`ForeverTrainerSpots.lua` en wás het doel. Fix: een teleport die landt op de kaart waar je staat wordt overgeslagen
+(algemeen: Moonglade, Mage-steden, Hearthstone), reden in `tpWhy` ("you are already on its landing map", `/mh travel`).
+Ook de class-quest-tip "FCQ_MOONGLADE_TIP" niet meer als je in Moonglade staat. Offline test (`moonglade_test.lua`,
+scratchpad): fix = lopen, vanuit Thunder Bluff nog wel de teleport; tegenproef op HEAD gaf precies Robs fout. Zat al in
+5.13.0 (GEMETEN: `pcall(Teleports)` in aa08df3) → release-tekst onder Fixed.
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): Mage-controleronde gebouwd + releasecheck (code + teksten, Fable) verwerkt + Cat → Shred (`/reload`; geen tag)
 
 **Mage** (Sparring: vaste ja, B's set D): `ORDER_EXTRA.MAGE` Counterspell, Evocation, PoM+AP (`pair`, STRONG2), Combustion,

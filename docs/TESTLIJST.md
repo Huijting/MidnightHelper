@@ -25,6 +25,13 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 30 nov — FOREVER Moonglade: geen teleport als je er al bent (`/reload`)
+
+- [ ] Druid in Moonglade, trainer-pijl / "The way there": Loganaar, lopen (geen "cast Teleport: Moonglade", geen Hearthstone).
+- [ ] Dezelfde Druid in Thunder Bluff: de weg naar Loganaar zegt nog wel "cast Teleport: Moonglade".
+- [ ] LATER (Mage in Orgrimmar/Stormwind, of iemand in zijn Hearthstone-stad): geen teleport of Hearthstone naar de
+      stad waar je al staat.
+
 ## 30 nov — FOREVER releasecheck-reparaties + Cat → Shred (`/reload`)
 
 - [ ] Druid Resto of Balance: één keer in Cat Form buiten een gevecht, dan als caster in een gevecht C: Healing Touch

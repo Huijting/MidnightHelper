@@ -1115,7 +1115,19 @@ local function Plan(tmap, tx, ty)
 	-- Teleports (20 Nov 2026): from where you stand to their landing place, then walking from there to the target or to
 	-- any link end. Added after the target, so `it` stays the target.
 	local okT, tps = pcall(Teleports)
+	-- 30 Nov 2026 (Rob in Moonglade, Druid 20: "dan zegt hij cast teleport naar Moonglade, terwijl ik er al ben"): a
+	-- teleport that lands on the map you are already on is never a step (Teleport: Moonglade in Moonglade, a Mage city
+	-- teleport in that city, the Hearthstone in its town): walking there is the way. Cheap teleports (no cooldown) beat a
+	-- long walk inside the same map before. Bug since the planner got teleports (20 Nov), also in 5.13.0.
+	local useTps = {}
 	for _, tp in ipairs(okT and tps or {}) do
+		if tp.dest[1] == pmap then
+			tpWhy[tp.t.id] = "you are already on its landing map"
+		else
+			useTps[#useTps + 1] = tp
+		end
+	end
+	for _, tp in ipairs(useTps) do
 		local p = Point(tp.dest[1], tp.dest[2], tp.dest[3])
 		nodes[#nodes + 1] = p
 		local ip = #nodes
