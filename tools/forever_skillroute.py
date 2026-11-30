@@ -357,9 +357,9 @@ def pack_ours(steps):
             parts.append("l%d" % st[1])
         elif st[0] == "g":
             parts.append("g%d" % st[1])
-        elif st[0] == "o":
-            # o<spell>:<item>/<item>... = make once; done when you have any of those items (they all count as the tool)
-            parts.append("o%d" % st[1] + (":" + "/".join("%d" % i for i in st[2]) if len(st) > 2 and st[2] else ""))
+        elif st[0] in ("o", "b"):
+            # o<spell>:<item>/... = make once; b<item>:<item>/... = buy once; done when you have any of those items
+            parts.append("%s%d" % st[:2] + (":" + "/".join("%d" % i for i in st[2]) if len(st) > 2 and st[2] else ""))
         else:
             parts.append("m%d>%d" % (st[1], st[2]))
     return ",".join(parts)
@@ -398,7 +398,7 @@ def needed_tools(steps, rec, tools, needs):
             if item in tools:
                 todo.append(tools[item])
         todo.extend(needs.get(sp, set()))
-    return make, bought
+    return make, bought, crafted
 
 
 def ours(rec, routes, b):
@@ -415,7 +415,7 @@ def ours(rec, routes, b):
         # Pass 1 without tools, to see which tools the steps ask for; pass 2 makes those once. Then check that every
         # step's tool is made before it (a split at a tool's learn skill can change a step).
         first = simulate(key, rec, src, prefer, tools)
-        make, bought = needed_tools(first, rec, tools, needs)
+        make, bought, crafted = needed_tools(first, rec, tools, needs)
         steps = simulate(key, rec, src, prefer, tools, make)
         have, late = set(), []
         made_cat = {tools[rec[sp][3][0]]: sp for sp in make}
@@ -428,6 +428,16 @@ def ours(rec, routes, b):
                         late.append((st[1], c))
         steps = [("o", st[1], counts.get(tools[rec[st[1]][3][0]]) or [rec[st[1]][3][0]]) if st[0] == "o" else st
                  for st in steps]
+        # 30 Nov 2026 (Rob via Sparring 30-11, on the Blacksmith Hammer: "toevoegen dan"): a tool you BUY gets its own
+        # step ("b", item, items that count) right before the first step that needs it (before that step's learn line).
+        for c in sorted(bought):
+            buy = min([i for i, cc in tools.items() if cc == c and i not in crafted] or [0])
+            at = next((i for i, st in enumerate(steps) if st[0] == "m" and c in needs.get(st[1], set())), None)
+            if not buy or at is None:
+                continue
+            if at > 0 and steps[at - 1] == ("l", steps[at][1]):
+                at -= 1
+            steps.insert(at, ("b", buy, counts.get(c) or [buy]))
         out[key] = steps
         info[key] = (bought, late)
     return out, src, info
@@ -468,6 +478,7 @@ def emit(b, mine):
         "--   lS    learn recipe S at a trainer",
         "--   mS>X  make recipe S up to skill X",
         "--   oS:I/I  make tool recipe S once; done when you have any of the items I (they all count as that tool)",
+        "--   bT:I/I  buy tool item T once (a vendor sells it); done when you have any of the items I",
         "--   gX    up to skill X MH has no trainer recipe that still gives points",
         "",
         "if not ns.IS_FOREVER then",
@@ -552,6 +563,19 @@ def main():
     ok3 = ok3 and bool(cu) and 11145 in cu[0][2] and 6218 in cu[0][2]
     print("  control ENCHANTING makes the 4 rods once, none as a step, reaches 300, Truesilver Rod counts as Copper "
           "-> %s" % ("OK" if ok3 else "FAIL"))
+    # 30 Nov 2026: the Blacksmith Hammer (5956, bought) comes right before the first Blacksmithing/Engineering step that
+    # needs it, once, and a crafted hammer counts too.
+    needs = spell_tools(b)
+    ok4 = True
+    for key in ("BLACKSMITHING", "ENGINEERING"):
+        st = mine.get(key, [])
+        bi = [i for i, x in enumerate(st) if x[:2] == ("b", 5956)]
+        first = next((i for i, x in enumerate(st) if x[0] == "m" and 162 in needs.get(x[1], set())), None)
+        good = len(bi) == 1 and first is not None and bi[0] < first and len(st[bi[0]][2]) > 1
+        print("  control %s buys the Blacksmith Hammer once, before its first step (%s) -> %s" % (
+            key, st[first][1] if first is not None else None, "OK" if good else "FAIL"))
+        ok4 = ok4 and good
+    ok2 = ok2 and ok4
     if late_any:
         print("  control every step's tool made before it -> FAIL")
     ok2 = ok2 and ok3 and not late_any

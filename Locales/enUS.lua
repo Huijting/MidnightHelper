@@ -6173,6 +6173,11 @@ ns._mhLocales.enUS = {
 	FSROUTE_NOW_ONCE_FMT = "Now: make %s once. You have everything for it.",
 	FSROUTE_ONCE_WHY = "It is a tool: you keep it, and the next recipes need it. Making more gives you nothing.",
 	FSROUTE_THEN_ONCE_FMT = "Then make %s once (a tool you keep).",
+	-- Same day (Rob via Sparring 30-11, on the Blacksmith Hammer: "toevoegen dan"): a tool you buy, once.
+	FSROUTE_BUY_FMT = "Buy %s once. It is a tool: you keep it, and the next recipes need it.",
+	FSROUTE_NOW_BUY_FMT = "Now: buy %s first.",
+	FSROUTE_BUY_WHY = "It is a tool: you keep it in your bags, and the next recipes need it. One is enough.",
+	FSROUTE_THEN_BUY_FMT = "Then buy %s once (a tool you keep).",
 	FSROUTE_NOW_RANK_FMT = "Now: visit your trainer and learn the next rank. Your skill cannot go above %d until you do.",
 	FSROUTE_NOW_BOOK_FMT = "Now: get the next rank. Your skill cannot go above %d until you do. Player guides say it comes from a book or a quest, not a trainer.",
 	FSROUTE_NEXT_HEAD = "What comes next:",

@@ -34,6 +34,10 @@ Op een Enchanter in Forever. Open Skill up → "Route to 300" → "Show the whol
 - [ ] De boodschappenlijst vraagt veel minder parels dan eerst (Iridescent Pearl en Black Pearl: elk ongeveer 1).
 - [ ] Knop "Next step": hij zegt nooit "maak ongeveer Nx" van een rod.
 - [ ] Op een Engineer in Forever: de route noemt de **Arclight Spanner** 1× en de **Gyromatic Micro-Adjustor** 1×, niet 16×.
+- [ ] **Blacksmith Hammer** (Rob: *"toevoegen dan"*): op een Blacksmith (vanaf skill 45) of Engineer (vanaf 30) zonder
+      hamer zegt Skill up **"Now: buy Blacksmith Hammer first."**, met de dichtstbijzijnde verkoper en een knop "The way to
+      …". In de hele route: "Buy Blacksmith Hammer once…". Zit er een hamer in je tas of bank (ook een Mithril of Arcanite
+      Blacksmith Hammer of een Gnomish Army Knife)? Dan staat er niets over.
 
 ## 29 nov (nacht, laat) — FOREVER drink-knop "MH+ Drinking" voor Carola (`/reload`)
 

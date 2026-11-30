@@ -1064,13 +1064,18 @@ local function RouteSteps(key)
 		a = tonumber(a)
 		-- 30 Nov 2026 (Rob via Sparring 30-11: "klinkt goed"): o<spell>:<item>/<item> = make this TOOL once (the
 		-- Runed rods of Enchanting); any of those items counts as having it (a Truesilver Rod is also a Copper Rod).
-		local os, oi = part:match("^o(%d+):?([%d/]*)$")
-		if os then
+		-- Same day, the Blacksmith Hammer ("toevoegen dan"): b<item>:<item>/<item> = BUY this tool once.
+		local ot, os, oi = part:match("^([ob])(%d+):?([%d/]*)$")
+		if ot then
 			local items = {}
 			for id in oi:gmatch("%d+") do
 				items[#items + 1] = tonumber(id)
 			end
-			out[#out + 1] = { t = "o", spell = tonumber(os), items = items }
+			if ot == "o" then
+				out[#out + 1] = { t = "o", spell = tonumber(os), items = items }
+			else
+				out[#out + 1] = { t = "b", item = tonumber(os), items = items }
+			end
 		elseif t == "r" then
 			out[#out + 1] = { t = "r", cap = a }
 		elseif t == "l" then
@@ -1089,8 +1094,8 @@ end
 local function HaveTool(st)
 	local items = st.items
 	if not (items and items[1]) then
-		local r = REC[st.spell]
-		items = { r and r.made }
+		local r = st.spell and REC[st.spell]
+		items = { st.item or (r and r.made) }
 	end
 	for _, id in ipairs(items) do
 		if id and Count(id) > 0 then
@@ -1098,6 +1103,21 @@ local function HaveTool(st)
 		end
 	end
 	return false
+end
+
+--- The nearest seller of a tool you buy (the Find tab's category for that item, e.g. "hammer"), or nil.
+local function ToolSeller(item)
+	if not (ns.ForeverVendorFindCats and ns.ForeverVendorFindRows) then
+		return nil
+	end
+	local ok, cats = pcall(ns.ForeverVendorFindCats)
+	for _, c in ipairs(ok and cats or {}) do
+		if c.item == item then
+			local ok2, rows = pcall(ns.ForeverVendorFindRows, c.key)
+			return ok2 and type(rows) == "table" and rows[1] or nil
+		end
+	end
+	return nil
 end
 
 --- About how many crafts of r from skill `from` up to `to` (1 / chance per point, the same estimate as NextStep).
@@ -1144,8 +1164,26 @@ local function RouteText(key, mine)
 	add(" ")
 	local from, marked = 1, false
 	local need, made, order = {}, {}, {}
+	local toolSeller
 	for _, st in ipairs(steps) do
-		if st.t == "r" then
+		if st.t == "b" then
+			-- A tool you buy (the Blacksmith Hammer), once; gone from the list as soon as you have it (30 Nov 2026).
+			if not HaveTool(st) then
+				local line = ns:L("FSROUTE_BUY_FMT"):format(ItemLink(st.item))
+				if not marked then
+					marked = true
+					line = "|cff40ff40>>|r " .. line
+				else
+					line = "  " .. line
+				end
+				add(line)
+				local row = ToolSeller(st.item)
+				if row then
+					add("     |cff99ccff" .. ns:L("FSRC_BUY_FMT"):format(row.name, row.zone or "?") .. "|r")
+					toolSeller = toolSeller or row
+				end
+			end
+		elseif st.t == "r" then
 			if cap < st.cap then
 				if SECONDARY[key] and st.cap > 150 then
 					add("|cffffcc66" .. ns:L("FSROUTE_RANK_BOOK_FMT"):format(st.cap) .. "|r")
@@ -1252,7 +1290,7 @@ local function RouteText(key, mine)
 	end
 	add(" ")
 	add("|cff9d9d9d" .. ns:L("FSROUTE_NOTE") .. "|r")
-	return table.concat(L, "\n"), seller
+	return table.concat(L, "\n"), toolSeller or seller
 end
 ns.ForeverSkillRouteText = RouteText -- for the offline check
 
@@ -1302,6 +1340,11 @@ local function RouteSimple(key, mine)
 				cur = { t = "g", from = math.max(from, skill), to = st.to }
 			end
 			from = math.max(from, st.to)
+		elseif st.t == "b" then
+			-- A tool you buy and do not have yet (the Blacksmith Hammer): buy it, now (30 Nov 2026).
+			if not cur and not HaveTool(st) then
+				cur = { t = "b", item = st.item, from = math.max(from, skill), to = math.max(from, skill) }
+			end
 		elseif st.t == "o" then
 			-- A tool you do not have yet, at a point of the route you reached: make it once, now (30 Nov 2026).
 			local r = REC[st.spell]
@@ -1330,7 +1373,9 @@ local function RouteSimple(key, mine)
 	end
 	local stuck = cap > 0 and cap < 300 and skill >= cap
 	local function ThenLine(c)
-		if c.t == "o" then
+		if c.t == "b" then
+			return ns:L("FSROUTE_THEN_BUY_FMT"):format(ItemLink(c.item))
+		elseif c.t == "o" then
 			return ns:L("FSROUTE_THEN_ONCE_FMT"):format(RecipeLink(c.r))
 		end
 		return ns:L("FSROUTE_THEN_MAKE_FMT"):format(c.crafts, RecipeLink(c.r), c.from, c.to)
@@ -1345,6 +1390,14 @@ local function RouteSimple(key, mine)
 		return nil
 	elseif cur.t == "g" then
 		out.now = ns:L("FSROUTE_HOLE_FMT"):format(cur.from, cur.to)
+	elseif cur.t == "b" then
+		out.now = ns:L("FSROUTE_NOW_BUY_FMT"):format(ItemLink(cur.item))
+		local row = ToolSeller(cur.item)
+		if row then
+			add("|cff99ccff" .. Plain(ns:L("FSRC_BUY_FMT"):format(row.name, row.zone or "?")) .. "|r")
+			out.seller = row
+		end
+		add(ns:L("FSROUTE_BUY_WHY"))
 	elseif not Knows(cur.spell) then
 		out.now = ns:L("FSROUTE_NOW_LEARN_FMT"):format(RecipeLink(cur.r))
 		local lines, row = nil, nil

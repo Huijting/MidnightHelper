@@ -36,6 +36,9 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - GEMETEN (generator, dezelfde schatting als in het spel): Enchanting parels 36 → 2; Engineering Gyromatic
   Micro-Adjustor 16× → 1×, Arclight Spanner nu 1× op 50. De andere zes beroepen ongewijzigd.
 - NIET in deze ronde (Rob: later): verkoper-recepten, disenchant als eerste stap, kampspullen, Legacy-punt op 150/225/300.
+- ✅ Erbij, 30 nov (Rob via Sparring, op het Notion-bord: *"toevoegen dan"*): de **Blacksmith Hammer** die je koopt staat
+  nu als "koop 1×" in de route van Blacksmithing (vóór skill 45) en Engineering (vóór 30), met de verkoper uit Find;
+  weg als je al een hamer hebt (ook een gemaakte of de Gnomish Army Knife).
 - Spel: F. Voor wie: N (AFGELEID).
 
 ### Forever Skill up: de route eenvoudiger uitleggen (wens van Rob, 27 nov) — ✅ JA, GEBOUWD 27 nov, wacht op test

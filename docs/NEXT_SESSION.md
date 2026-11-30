@@ -1,5 +1,25 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): Blacksmith Hammer "koop 1×" in de route + Druid heal-knop C kapot (`/reload`; geen tag)
+
+**Hamer** (Rob via Sparring, Notion-bord: *"toevoegen dan"*). `tools/forever_skillroute.py`: een tool-categorie die je
+koopt (een item dat niemand maakt; GEMETEN 162 = 5956) krijgt een stap `b<item>:<items>` vlak vóór de eerste stap die hem
+vraagt (vóór diens leer-regel). GEMETEN: Blacksmithing vóór 2666 (skill 45), Engineering vóór 3922 (30); items die tellen
+5956/260811/285280/285281 = precies de `have`-lijst van de Find-categorie "hammer" (`ForeverVendors.lua:34`). Nieuwe
+controle in `--report` OK; andere routes ongewijzigd. `ForeverSkillup.lua`: `b` in RouteSteps/RouteText/RouteSimple;
+verkoper = eerste rij van de Find-categorie met dat item (`ToolSeller`), ook voor de knop "The way to …". 4 keys
+FSROUTE_BUY_FMT/_NOW_BUY_FMT/_BUY_WHY/_THEN_BUY_FMT in 7 talen (de/es/fr/pt/ru mh-writer, niet nagekeken). Offline
+`toolroute_test.lua` 12/12, 9 bestanden compileren.
+
+**Druid heal-knop C — FOUT, zit in 5.13.0** (Rob, Notion 07:31 UTC: *"Nee hij doet healing toch, wat ook op c staat
+natuurlijk, maar dat duurt te lang midden in een gevecht"*). GEMETEN in Forever `WTF/…/<zijn Druid>/macros-cache.txt`:
+"MH C" = `/cancelform [bonusbar:3][bonusbar:1/2]` + `/cast [bonusbar:3,@player] Rejuvenation; [bonusbar:1/2,@player]
+Rejuvenation; […nobonusbar:1/2/3] Healing Touch` (zoals bedoeld). AFGELEID: na /cancelform ziet de /cast-regel in Forever
+al "geen vorm" → Healing Touch (de bouw nam het omgekeerde aan, NIET gemeten, `ForeverBlock.lua:635`). Test T1/T2 voor Rob
+via Sparring gevraagd (T1 = `/cancelform` + `/run print(GetBonusBarOffset(), GetShapeshiftForm())`; T2 = `/cast [@player]
+Rejuvenation` in Bear Form: één druk uit de vorm + Rejuvenation?). Reparatie hangt daarvan af: T2 ja → /cancelform weg;
+T2 nee → keuze Rob (advies: C in een gevecht altijd Rejuvenation). NOG NIET gerepareerd.
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): nachtcontrole C2 "item 1" (ForeverClassVendors.lua:182) = loos alarm, GESLOTEN
 
 Rob (Notion-bord, via Sparring 30-11): *"Kijk na en als loos alarm sluit dit topic dan"*. GEMETEN: `local tier, item = 1,
