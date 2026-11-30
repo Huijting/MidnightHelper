@@ -6244,6 +6244,7 @@ ns._mhLocales.nlNL = {
 	FHOWTO_EARLY_HEAL_FMT = "Weinig health? %s.",
 	FHOWTO_EARLY_HEAL_LEAVE_FMT = "Weinig health? %s (eerst uit %s: een heal haalt je eruit).",
 	FHOWTO_EARLY_HEAL_FORM_FMT = "Weinig health? %s: haalt je uit %s en zet %s op jezelf. Nog eens %s: %s. Terug in %s met %s.",
+	FHOWTO_EARLY_HEAL_BACK_FMT = "Weinig health? %s: haalt je uit %s en zet %s op jezelf. In een gevecht brengt nog eens %s je terug in %s (lukt dat niet: %s). Buiten een gevecht nog eens %s: %s.",
 	FHOWTO_EARLY_HEAL_GROUP = "In een groep heelt de healer je.",
 	FHOWTO_EARLY_HEAL_WEAK_FMT = "Buiten %s ben je zwak: minder armor en geen Rage.",
 	FHOWTO_EARLY_HEAL_FR_FMT = "Vanaf 36: %s (%s) heelt je en je blijft in de vorm.",

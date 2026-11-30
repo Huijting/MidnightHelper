@@ -25,6 +25,16 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 30 nov — FOREVER Druid heal-knop C: in een gevecht weer terug in je vorm (optie B, `/reload`)
+
+Rob: *"eerst B proberen"* → zijn test: *"ja dit werkt :)"*. Alleen met richting Feral (Bear tot 19, Cat vanaf 20).
+- [ ] In een **gevecht**, in Bear Form: druk **C** → uit de vorm + Rejuvenation. Druk **C** nog eens → weer in Bear Form.
+- [ ] Ben je al terug met Ctrl-1 en druk je dan C: je gaat NIET uit Bear Form (de "!" in de macro). Gaat hij toch uit
+      de vorm? Meld het: dan werkt "!" niet in een castsequence.
+- [ ] **Buiten een gevecht**: C in Bear Form = Rejuvenation; C als caster = Healing Touch (zoals eerst).
+- [ ] Na het gevecht begint de reeks opnieuw (eerst weer Rejuvenation).
+- [ ] What to press: "Low on health? C: … In a fight, C again takes you back into Bear Form (if that does not work: Ctrl-1)."
+
 ## 30 nov — FOREVER Druid Bear level 10-17: eerst trekken, eerst slaan (`/reload`)
 
 Rob: *"ja op je advies"*. Op een Druid met richting Feral, level 10-17, in What to press / How you play:

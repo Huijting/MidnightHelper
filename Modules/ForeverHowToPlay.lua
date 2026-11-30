@@ -2171,7 +2171,7 @@ local function LiveNow(token)
 							local leaves, any = {}, false
 							for _, st in ipairs(cls.states or {}) do
 								local inner = st.guards and st.cond:match("^%[(.-)%]$")
-								if inner and body:find("[" .. inner .. ",@player]", 1, true) then
+								if inner and body:find(inner .. ",@player]", 1, true) then -- also "[nocombat,…" (30 Nov)
 									leaves[st.name] = true
 									any = true
 								end
@@ -2180,8 +2180,9 @@ local function LiveNow(token)
 								break
 							end
 							local name = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(id)) or def.formHeal
+							-- back = in a fight the same key takes you back into the form (the castsequence, 30 Nov 2026)
 							out.formHeal = { code = code, label = KeyText(code), name = name, en = def.formHeal, show = id,
-								leaves = leaves }
+								leaves = leaves, back = body:find("/castsequence", 1, true) ~= nil }
 							break
 						end
 					end
@@ -2626,8 +2627,14 @@ local function EarlyBlock(token, opt)
 							KeyText(frKey.code))
 					end
 				end
-				Situ(ns:L("FHOWTO_EARLY_HEAL_FORM_FMT"):format(key, fk.name, fh.name, key, ht.name, fk.name,
-					"**" .. fk.label .. "**"), { fh }, tip)
+				if fh.back then
+					-- 30 Nov 2026 (Rob's option B): in a fight C again = back into the form; if not, Ctrl-1/Ctrl-2.
+					Situ(ns:L("FHOWTO_EARLY_HEAL_BACK_FMT"):format(key, fk.name, fh.name, key, fk.name,
+						"**" .. fk.label .. "**", key, ht.name), { fh }, tip)
+				else
+					Situ(ns:L("FHOWTO_EARLY_HEAL_FORM_FMT"):format(key, fk.name, fh.name, key, ht.name, fk.name,
+						"**" .. fk.label .. "**"), { fh }, tip)
+				end
 				healDone = true
 			end
 		end
@@ -3177,6 +3184,17 @@ local function RoleOrderSecs(token, lvl)
 	end
 	-- 29 Nov 2026: and the shape/stance that role plays in (ROLES[].form), for the order panel's lookups.
 	return { { "Simple order", text } }, pick.form
+end
+
+--- 30 Nov 2026: the form your role plays in now ("bear" / "cat" / nil), for the Druid's heal key (ForeverBlock.lua BodyRaw).
+function ns.ForeverRoleForm()
+	local _, token = UnitClass("player")
+	local lvl = UnitLevel and UnitLevel("player")
+	if type(token) ~= "string" or type(lvl) ~= "number" then
+		return nil
+	end
+	local ok, _, form = pcall(RoleOrderSecs, token, lvl)
+	return ok and form or nil
 end
 
 local function ClassOrderSecs(token)

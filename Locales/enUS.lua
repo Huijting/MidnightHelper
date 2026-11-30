@@ -8386,6 +8386,8 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_HEAL_LEAVE_FMT = "Low on health? %s (leave %s first: a heal ends it).",
 	-- 29 Nov 2026 (Rob, option A): the Druid's heal key C in Bear/Cat Form. key, form, heal, key, Healing Touch, form, form key.
 	FHOWTO_EARLY_HEAL_FORM_FMT = "Low on health? %s: leaves %s and puts %s on you. %s again: %s. Back in %s with %s.",
+	-- 30 Nov 2026 (Rob's option B, his test: "ja dit werkt :)"): in a fight the heal key takes you back into the form.
+	FHOWTO_EARLY_HEAL_BACK_FMT = "Low on health? %s: leaves %s and puts %s on you. In a fight, %s again takes you back into %s (if that does not work: %s). Out of a fight, %s again: %s.",
 	FHOWTO_EARLY_HEAL_GROUP = "In a group, the healer heals you.",
 	FHOWTO_EARLY_HEAL_WEAK_FMT = "Out of %s you are weak: less armor and no Rage.",
 	FHOWTO_EARLY_HEAL_FR_FMT = "From 36: %s (%s) heals you and keeps you in the form.",

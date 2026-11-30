@@ -380,6 +380,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_HEAL_FMT = "¿Poca salud? %s.",
 	FHOWTO_EARLY_HEAL_LEAVE_FMT = "¿Poca salud? %s (sal primero de %s: una sanación la quita).",
 	FHOWTO_EARLY_HEAL_FORM_FMT = "¿Poca salud? %s: sales de %s y te lanzas %s. Otra vez %s: %s. Vuelve a %s con %s.",
+	FHOWTO_EARLY_HEAL_BACK_FMT = "¿Poca salud? %s: sales de %s y te lanzas %s. En combate, otra vez %s te devuelve a %s (si no funciona: %s). Fuera de combate, otra vez %s: %s.",
 	FHOWTO_EARLY_HEAL_GROUP = "En grupo, el sanador te cura.",
 	FHOWTO_EARLY_HEAL_WEAK_FMT = "Fuera de %s eres débil: menos armadura y sin Ira.",
 	FHOWTO_EARLY_HEAL_FR_FMT = "Desde el 36: %s (%s) te cura sin salir de la forma.",

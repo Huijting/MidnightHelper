@@ -26,6 +26,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever Druid: met de heal-knop C ook weer terug in je vorm (vraag van Rob, 30 nov) — ✅ JA (B), GEBOUWD 30 nov, wacht op test
+- Bron: Rob, *"kan ik ook met deze ene knop weer in beer vorm ?"* → *"eerst B proberen"* → zijn test: *"ja dit werkt :)"*.
+- Gebouwd: alleen richting Feral, in een gevecht: C = Rejuvenation (uit de vorm), C nog eens = terug in je rol-vorm.
+  Buiten een gevecht zoals eerst. Open keuze: Feral 20+ = Cat volgens MH (zie NEXT_SESSION).
+- Spel: F. Voor wie: N (AFGELEID).
+
 ### Forever Druid Bear 10-17: eerst trekken als caster, eerst slaan (30 nov) — ✅ JA, GEBOUWD 30 nov, wacht op test
 - Bron: Rob via Sparring 30-11, letterlijk: *"ja op je advies"* (op het advies na ronde A + B).
 - Gebouwd: onder 18 "Pull with Wrath … Go into Bear Form when the enemy reaches you"; onder 12 "0 Rage: hit 1-2 times

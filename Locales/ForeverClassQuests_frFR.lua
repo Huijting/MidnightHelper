@@ -359,6 +359,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_HEAL_FMT = "Peu de vie ? %s.",
 	FHOWTO_EARLY_HEAL_LEAVE_FMT = "Peu de vie ? %s (quitte d’abord %s : un soin y met fin).",
 	FHOWTO_EARLY_HEAL_FORM_FMT = "Peu de vie ? %s : quitte %s et lance %s sur toi. Encore %s : %s. Retour en %s avec %s.",
+	FHOWTO_EARLY_HEAL_BACK_FMT = "Peu de vie ? %s : quitte %s et lance %s sur toi. En combat, encore %s te ramène en %s (si ça ne marche pas : %s). Hors combat, encore %s : %s.",
 	FHOWTO_EARLY_HEAL_GROUP = "En groupe, le soigneur te soigne.",
 	FHOWTO_EARLY_HEAL_WEAK_FMT = "Hors de %s, tu es faible : moins d’armure et pas de Rage.",
 	FHOWTO_EARLY_HEAL_FR_FMT = "Dès 36 : %s (%s) te soigne sans quitter la forme.",

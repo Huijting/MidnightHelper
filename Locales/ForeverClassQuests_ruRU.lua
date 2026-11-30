@@ -372,6 +372,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_HEAL_FMT = "Мало здоровья? %s.",
 	FHOWTO_EARLY_HEAL_LEAVE_FMT = "Мало здоровья? %s (сначала выйдите из облика «%s»: лечение его снимает).",
 	FHOWTO_EARLY_HEAL_FORM_FMT = "Мало здоровья? %s: выход из облика «%s» и %s на себя. Ещё раз %s: %s. Обратно в «%s» — %s.",
+	FHOWTO_EARLY_HEAL_BACK_FMT = "Мало здоровья? %s: выход из облика «%s» и %s на себя. В бою ещё раз %s — обратно в «%s» (если не сработало: %s). Вне боя ещё раз %s: %s.",
 	FHOWTO_EARLY_HEAL_GROUP = "В группе вас лечит лекарь.",
 	FHOWTO_EARLY_HEAL_WEAK_FMT = "Вне облика «%s» вы слабы: меньше брони и нет ярости.",
 	FHOWTO_EARLY_HEAL_FR_FMT = "С 36: %s (%s) лечит вас, не выводя из облика.",

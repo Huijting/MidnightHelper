@@ -350,6 +350,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_HEAL_FMT = "Pouca vida? %s.",
 	FHOWTO_EARLY_HEAL_LEAVE_FMT = "Pouca vida? %s (saia primeiro de %s: uma cura a encerra).",
 	FHOWTO_EARLY_HEAL_FORM_FMT = "Pouca vida? %s: sai de %s e lança %s em você. De novo %s: %s. Volte para %s com %s.",
+	FHOWTO_EARLY_HEAL_BACK_FMT = "Pouca vida? %s: sai de %s e lança %s em você. Em combate, de novo %s te leva de volta para %s (se não funcionar: %s). Fora de combate, de novo %s: %s.",
 	FHOWTO_EARLY_HEAL_GROUP = "Em grupo, o curador cura você.",
 	FHOWTO_EARLY_HEAL_WEAK_FMT = "Fora de %s você fica fraco: menos armadura e nada de Raiva.",
 	FHOWTO_EARLY_HEAL_FR_FMT = "A partir do 36: %s (%s) cura você sem sair da forma.",

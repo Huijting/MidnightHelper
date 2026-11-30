@@ -637,14 +637,19 @@ BodyRaw = function(cls, key)
 	-- by him: "/cancelform" then "/run print(GetBonusBarOffset(), GetShapeshiftForm())" in one press prints "0 0". His
 	-- second test (via Sparring, "ja dat werkt"): a plain "/cast [@player] Rejuvenation" in Bear Form leaves the form AND
 	-- casts it in one press (Forever unshifts for you). So now only "[bonusbar:3,@player] Rejuvenation", no /cancelform.
+	local hName, left, own = nil, {}, {}
 	if def.formHeal then
-		local hName, hId, hEn = First(def.formHeal)
+		local hId, hEn
+		hName, hId, hEn = First(def.formHeal)
 		if hName then
 			for _, st in ipairs(cls.states or {}) do
 				local inner = st.guards and st.cond:match("^%[(.-)%]$")
 				if inner and not FirstFor(cls, key, def[st.name]) then
 					clauses[#clauses + 1] = "[" .. inner .. ",@player] " .. use(hName, hId, hEn)
+					left[st.name] = true
 					guarded = true
+				elseif inner then
+					own[#own + 1] = st
 				end
 			end
 		end
@@ -664,6 +669,35 @@ BodyRaw = function(cls, key)
 	end
 	-- The base spell first on the picture: that is the button's everyday meaning.
 	show = baseId or show
+	-- 30 Nov 2026 (Rob via Sparring 30-11: "eerst B proberen" → his test of "/castsequence reset=combat Rejuvenation, Bear
+	-- Form", 2 presses in Bear Form: "ja dit werkt :)"): for a Bear or Cat role, IN A FIGHT the heal key alternates —
+	-- first press Rejuvenation (leaves the form), next press back into your role's form. Out of a fight, as before.
+	-- "!" before the form: a press while already in it does not switch it off (AFGELEID, not measured in a castsequence).
+	-- A form with its own spell on this key (the Bear's Frenzied Regeneration from 36 in 12 x 4) keeps that spell.
+	local roleForm = hName and ns.ForeverRoleForm and ns.ForeverRoleForm()
+	local FORM_OF = { bear = { "Dire Bear Form", "Bear Form" }, cat = { "Cat Form" } }
+	local fName = roleForm and left[roleForm] and FORM_OF[roleForm] and First(FORM_OF[roleForm])
+	if fName then
+		local cond, skipOwn = "combat", {}
+		for _, st in ipairs(own) do
+			local inner = st.cond:match("^%[(.-)%]$")
+			cond = cond .. ",no" .. inner
+			skipOwn[st.cond] = true
+		end
+		for i, c in ipairs(clauses) do
+			local isOwn = false
+			for sc in pairs(skipOwn) do
+				if c:sub(1, #sc) == sc then
+					isOwn = true
+				end
+			end
+			if not isOwn then
+				clauses[i] = c:gsub("%[", "[nocombat,")
+			end
+		end
+		return "#showtooltip\n/castsequence [" .. cond .. ",@player] reset=combat " .. hName .. ", !" .. fName
+			.. "\n/cast " .. table.concat(clauses, "; "), ids, show
+	end
 	return "#showtooltip\n/cast " .. table.concat(clauses, "; "), ids, show
 end
 ns.ForeverMacroBody = function(key)

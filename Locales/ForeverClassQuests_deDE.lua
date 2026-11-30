@@ -343,6 +343,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_HEAL_FMT = "Wenig Gesundheit? %s.",
 	FHOWTO_EARLY_HEAL_LEAVE_FMT = "Wenig Gesundheit? %s (erst %s verlassen: eine Heilung beendet sie).",
 	FHOWTO_EARLY_HEAL_FORM_FMT = "Wenig Gesundheit? %s: verlässt %s und wirkt %s auf dich. Noch einmal %s: %s. Zurück in %s mit %s.",
+	FHOWTO_EARLY_HEAL_BACK_FMT = "Wenig Gesundheit? %s: verlässt %s und wirkt %s auf dich. Im Kampf bringt dich %s noch einmal zurück in %s (klappt das nicht: %s). Außerhalb des Kampfes noch einmal %s: %s.",
 	FHOWTO_EARLY_HEAL_GROUP = "In einer Gruppe heilt dich der Heiler.",
 	FHOWTO_EARLY_HEAL_WEAK_FMT = "Außerhalb von %s bist du schwach: weniger Rüstung und keine Wut.",
 	FHOWTO_EARLY_HEAL_FR_FMT = "Ab 36: %s (%s) heilt dich, und du bleibst in der Gestalt.",

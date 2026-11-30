@@ -1,5 +1,17 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 nov (Bouwchat 30-11): Druid heal-knop C optie B — in een gevecht weer terug in je vorm (`/reload`; geen tag)
+
+Rob via Sparring: *"eerst B proberen"* → GEMETEN door Rob met `/castsequence reset=combat Rejuvenation, Bear Form`, 2× in
+Bear Form: *"ja dit werkt :)"* (in of buiten gevecht onbekend). `ForeverBlock.lua` BodyRaw: is je rol-vorm (nieuw
+`ns.ForeverRoleForm()` in ForeverHowToPlay.lua = de vorm van RoleOrderSecs: Feral Bear 10-19, Cat vanaf 20, AFGELEID zoals
+voorheen) een vorm die C verlaat, dan eerst `/castsequence [combat(,no<eigen vorm>),@player] reset=combat Rejuvenation,
+!<vorm>` en de /cast-regel met `nocombat`; een vorm met een eigen spell op C (Bear FR 36+ in 12×4) houdt die spell en zit
+niet in de reeks. Balance/Resto ongewijzigd. "!" in een castsequence: AFGELEID, niet gemeten (TESTLIJST). How you play: nieuwe
+key FHOWTO_EARLY_HEAL_BACK_FMT als de macro een /castsequence heeft (8 talen; de/es/fr/pt/ru mh-writer). Offline bear_test
+(sessie 844fe08b): 3 richtingen × 6 levels × 2 indelingen, max 223 tekens. ⚠️ Keuze bij Sparring: Feral 20+ = Cat volgens MH;
+tankt Rob op 20+ als beer, dan zet C hem in een gevecht in Cat Form.
+
 ## ▶▶▶ 30 nov (Bouwchat 30-11): Druid Bear level 10-17 — eerst trekken, eerst slaan (`/reload`; geen tag)
 
 Rob via Sparring: *"ja op je advies"*. Feiten: ronde A (29 nov, Wowhead) + ronde B (30 nov, mh-research, DB2 71139;
