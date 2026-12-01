@@ -136,13 +136,19 @@ function ns.ForeverAmmoHave(kind)
 		return 0
 	end
 	local info = (C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant
-	local seen, have = {}, 0
+	-- 2nd return (1 Dec 2026, controleronde Hunter A T5 + B T6, Sparring for Rob: option a): the ammo you actually use, for
+	-- the supplies line's name and icon: what sits in the ammo slot, else the kind you carry most of. nil = none at all.
+	local seen, have, slotId, mostId, mostN = {}, 0, nil, nil, 0
 	local function add(id)
 		if type(id) ~= "number" or seen[id] then
 			return
 		end
 		seen[id] = true
-		have = have + Count(id)
+		local n = Count(id)
+		have = have + n
+		if n > mostN then
+			mostId, mostN = id, n
+		end
 	end
 	local numSlots = (C_Container and C_Container.GetContainerNumSlots) or GetContainerNumSlots
 	local itemId = (C_Container and C_Container.GetContainerItemID) or GetContainerItemID
@@ -165,6 +171,7 @@ function ns.ForeverAmmoHave(kind)
 		if okA and type(id) == "number" and Readable(id) then
 			local okX, _, _, _, _, _, class, sub = pcall(info, id)
 			if okX and class == 6 and sub == want then
+				slotId = id
 				add(id)
 			end
 		end
@@ -172,7 +179,10 @@ function ns.ForeverAmmoHave(kind)
 	for _, row in ipairs((ns.FOREVER_AMMO or {})[kind] or {}) do
 		add(row[1])
 	end
-	return have
+	if slotId and Count(slotId) == 0 then
+		slotId = nil -- the slot keeps showing a stack you used up
+	end
+	return have, slotId or mostId
 end
 
 --- The tier (1-4) of the best ammo your level can use, and that item.
@@ -313,8 +323,10 @@ function ns.ForeverClassSupplies()
 	end
 	local kind = ns.ForeverAmmoKind()
 	if kind then
-		local have = ns.ForeverAmmoHave(kind)
+		local have, using = ns.ForeverAmmoHave(kind)
 		local _, best = ns.ForeverAmmoTier(kind)
+		-- The ammo you use (ammo slot, else the kind you carry most of); only with none at all the best for your level.
+		best = using or best
 		out[#out + 1] = { item = best, name = best and (ItemName(best) or ("#" .. best)) or kind, have = have,
 			state = (have < STACK) and "red" or "ok", key = kind, kind = "ammo" }
 	end

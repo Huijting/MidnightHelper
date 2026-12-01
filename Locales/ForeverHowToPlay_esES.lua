@@ -17,7 +17,7 @@ ns.FOREVER_HOWTOPLAY_L.esES = {
 - **Rangos de hechizo.** La mayoría de los hechizos tienen rangos: Rango 1, Rango 2, etc. Un rango más alto es el mismo hechizo, solo que más fuerte. Compras los rangos nuevos a tu instructor de clase a medida que subes de nivel. No tienes que cambiar nada: las teclas de MH lanzan un hechizo por su nombre, y el juego usa el rango más alto que conoces.
 - **Una tecla que todavía no tiene nada** conserva su sitio. Se llena cuando aprendes el hechizo. Si un hechizo nuevo no aparece, abre el bloque de teclas (/mh block) y pulsa **Actualizar (hechizos nuevos)**.
 - **Los hechizos de talento** también tienen tecla. Si nunca eliges ese talento, la tecla se queda vacía. No pasa nada.
-- **Maná** es la barra azul debajo de tu salud. La mayoría de los hechizos cuestan maná. Cuando se vacía, no puedes lanzar hechizos. Tu maná solo se recupera por sí mismo cuando llevas unos 5 segundos sin lanzar ningún hechizo. Por eso las guías dicen: con poco maná, usa tu varita un rato.
+- **Maná** es la barra azul debajo de tu salud. La mayoría de los hechizos cuestan maná. Cuando se vacía, no puedes lanzar hechizos. Tu maná solo se recupera por sí mismo cuando llevas unos 5 segundos sin gastar maná. Así que, con poco maná, ataca un rato con algo que no cueste maná: una varita (Mago, Sacerdote, Brujo), Tiro automático y tu mascota (Cazador), o tu arma.
 - **Reutilización** = la espera antes de poder pulsar un hechizo otra vez.
 - Teclas fijas, iguales para todas las clases: **T** = poción, **Shift-T** = piedra de salud, **G** = alhaja.
 - **Pociones de curación:** en Forever puedes fabricarlas con **Primeros auxilios**, no solo vendas. El instructor de Primeros auxilios enseña las recetas.]] },
@@ -209,10 +209,10 @@ Tu **mascota** es un animal que domesticas desde el nivel 10 (misiones de clase)
 - ¿Qué animal? Tú eliges: las guías no coinciden. Un felino (Zarpa): el que más daño hace. Un jabalí o un oso: lo más seguro, aguantan muchos golpes. Un lobo (Aullido furioso): bueno en grupo.
 - Domestica un animal cercano a tu propio nivel. Una mascota recibe el 25% de tu XP, solo de enemigos que te dan XP (verdes o más), y nada de las misiones.
 - Domesticar sin riesgo: Domesticar bestia dura 20 segundos. Todo ese tiempo no tienes armadura, y cuesta el 60% de tu maná base. Si el animal deja de prestarte atención (por ejemplo porque otra cosa lo golpea), la doma falla. Empieza con el maná lleno y sin otro enemigo cerca.
-- Aliméntala (Alimentar mascota, fuera de combate) justo después de domesticarla, porque una mascota nueva está muy descontenta, y otra vez después de que muera. Una mascota contenta hace más daño. Retirar mascota la pone bastante menos contenta.
+- Aliméntala (Alimentar mascota, fuera de combate) justo después de domesticarla, porque una mascota nueva está muy descontenta, y otra vez después de que muera. Una mascota contenta hace más daño. Retirar mascota la pone un poco menos contenta.
 - ¿Mascota muerta? Revivir mascota dura 10 segundos y cuesta todo tu maná base, y la mascota vuelve con el 15% de salud. Hazlo después del combate y luego aliméntala.
 - Enseñarle habilidades: con Doma de bestias, en tu libro de hechizos, en la pestaña General.
-- Una segunda mascota: compra un hueco en el establo con un Maestro de establos, y deja un hueco libre. Necesitas un hueco libre para aprender una habilidad de un animal salvaje.
+- Una segunda mascota: compra un hueco en el establo con un Maestro de establos. Y deja un hueco libre: para aprender una habilidad de un animal salvaje, tu propia mascota espera en el establo mientras domesticas a ese animal.
 - En grupo con un tanque: desactiva el Bramido de tu mascota (clic derecho en su icono en la barra de mascota), o quitará enemigos al tanque. Solo, deja Bramido activado.]] },
 		{ "Orden sencillo", [[
 Aspecto del mono activo (desde el 4, bloque D) hasta que tengas Aspecto del halcón. Marca del cazador (1), Aguijón de serpiente (2), y luego Tiro Arcano (3) cuando esté listo. Aguijón de serpiente y Tiro Arcano inician Tiro automático por sí solos; si se ha parado, Tiro automático (Shift-Z). Antes del nivel 6 aún no tienes Marca del cazador, y la tecla 1 es Tiro automático. ¿El enemigo está a tu lado? Golpe de raptor (5), con un arma cuerpo a cuerpo en la mano. A partir del nivel 10: primero activa Aspecto del halcón (Shift-R) y manda a tu mascota (Ctrl-1) antes de disparar.]] },
@@ -223,8 +223,9 @@ Aspecto del mono activo (desde el 4, bloque D) hasta que tengas Aspecto del halc
 - 12: Disparo de distracción en F (hace que el enemigo te ataque), Sanar mascota en F2 (cura a tu mascota), Cortar alas en Shift-F.
 - 16: Trampa de inmolación en Shift-2, Mordedura de mangosta en Shift-C (solo después de esquivar). 18: Multidisparo en Shift-1.
 - 20: Tiro de puntería en 4 (tu gran disparo), Aspecto del guepardo en R (corres rápido; solo para viajar: si algo te golpea, quedas atontado 4 segundos), Separación en Z, Trampa congelante en V.
-- El rastreo (desde el 1, más tipos después) muestra enemigos en tu minimapa. Solo puede haber un rastreo activo a la vez.
+- El rastreo (Rastrear bestias desde el 1, más tipos después) muestra todas las criaturas de un tipo en tu minimapa. Solo puede haber un rastreo activo a la vez.
 - 26: Fuego rápido en Q. 30: Fingir muerte en X (levántate antes de 6 minutos, o mueres de verdad), Aspecto de la bestia (bloque D; un Cazador de Supervivencia lo tiene en una tecla). 34: Trampa explosiva pasa a ocupar Shift-2.
+- 40: Mallas: apréndelo con tu instructor de clase, y entonces puedes llevar armaduras de mallas.
 - Las cuatro trampas comparten una reutilización de 30 segundos.]] },
 		{ "Errores de principiante", [[
 - Disparar a un enemigo que está justo a tu lado. Tu arma de fuego o tu arco no funciona a menos de 8 metros (la "zona muerta"): usa Golpe de raptor (5), o da un paso atrás.

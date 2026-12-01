@@ -16,7 +16,7 @@ ns.FOREVER_HOWTOPLAY_L.frFR = {
 - **Rangs des sorts.** La plupart des sorts existent en plusieurs rangs : Rang 1, Rang 2, et ainsi de suite. Un rang plus élevé, c'est le même sort, juste plus fort. Tu achètes les nouveaux rangs chez ton maître de classe quand tu montes de niveau. Tu n'as rien à échanger : les touches de MH lancent un sort par son nom, et le jeu prend le rang le plus élevé que tu connais.
 - **Une touche encore vide** garde sa place. Elle se remplit quand tu apprends le sort. Si un nouveau sort n'apparaît pas, ouvre le bloc de touches (/mh block) et appuie sur **Mettre à jour (nouveaux sorts)**.
 - **Les sorts de talent** ont aussi une touche. Si tu ne prends jamais ce talent, la touche reste vide. C'est normal.
-- **Mana** : c'est la barre bleue sous ta vie. La plupart des sorts coûtent du mana. Quand elle est vide, tu ne peux plus lancer de sorts. Ton mana ne revient tout seul que si tu n'as lancé aucun sort depuis environ 5 secondes. C'est pour ça que les guides disent : peu de mana, utilise ta baguette un moment.
+- **Mana** : c'est la barre bleue sous ta vie. La plupart des sorts coûtent du mana. Quand elle est vide, tu ne peux plus lancer de sorts. Ton mana ne revient tout seul que si tu n'as dépensé aucun mana depuis environ 5 secondes. Donc, quand il t'en reste peu, attaque un moment avec quelque chose qui ne coûte pas de mana : une baguette (Mage, Prêtre, Démoniste), Tir automatique et ton familier (Chasseur), ou ton arme.
 - **Cooldown** = le temps d'attente avant de pouvoir relancer un sort.
 - Touches fixes, les mêmes pour chaque classe : **T** = potion, **Shift-T** = Pierre de soins, **G** = bijou.
 - **Potions de soins :** dans Forever, tu peux les fabriquer avec le **Secourisme**, pas seulement des bandages. Le maître de Secourisme t'apprend les recettes.]] },
@@ -207,10 +207,10 @@ Ton **familier** est un animal que tu apprivoises à partir du niveau 10 (quête
 - Quel animal ? À toi de choisir : les guides ne sont pas d'accord. Un félin (Griffe) : le plus de dégâts. Un sanglier ou un ours : le plus sûr, ils encaissent beaucoup de coups. Un loup (Hurlement furieux) : bien en groupe.
 - Apprivoise un animal proche de ton propre niveau. Un familier reçoit 25 % de ton XP, seulement sur les ennemis qui te donnent de l'XP (verts ou plus), et rien des quêtes.
 - Apprivoiser sans risque : Apprivoise une bête dure 20 secondes. Pendant tout ce temps, tu n'as pas d'armure, et ça coûte 60 % de ton mana de base. Si l'animal ne fait plus attention à toi (par exemple parce que quelque chose d'autre le frappe), l'apprivoisement échoue. Commence avec tout ton mana et sans autre ennemi à proximité.
-- Nourris-le (Nourrir le familier, hors combat) juste après l'avoir apprivoisé, car un nouveau familier est très malheureux, et de nouveau après sa mort. Un familier heureux fait plus de dégâts. Renvoyer le familier le rend nettement moins heureux.
+- Nourris-le (Nourrir le familier, hors combat) juste après l'avoir apprivoisé, car un nouveau familier est très malheureux, et de nouveau après sa mort. Un familier heureux fait plus de dégâts. Renvoyer le familier le rend un peu moins heureux.
 - Familier mort ? Ressusciter le familier dure 10 secondes et coûte tout ton mana de base, et le familier revient avec 15 % de vie. Fais-le après le combat, puis nourris-le.
 - Lui apprendre des techniques : avec Dressage des bêtes, dans ton grimoire, onglet Général.
-- Un deuxième familier : achète une place à l'écurie chez un Maître des écuries, et garde une place libre. Il te faut une place libre pour apprendre une technique d'un animal sauvage.
+- Un deuxième familier : achète une place à l'écurie chez un Maître des écuries. Et garde une place libre : pour apprendre une technique d'un animal sauvage, ton propre familier attend à l'écurie pendant que tu apprivoises cet animal.
 - En groupe avec un tank : désactive le Grondement de ton familier (clic droit sur son icône dans la barre du familier), sinon il arrache les ennemis au tank. Seul, laisse Grondement actif.]] },
 		{ "Ordre simple", [[
 Aspect du singe actif (dès 4, bloc D) jusqu'à ce que tu aies Aspect du faucon. Marque du chasseur (1), Morsure de serpent (2), puis Tir des arcanes (3) quand il est prêt. Morsure de serpent et Tir des arcanes lancent Tir automatique tout seuls ; s'il s'est arrêté, Tir automatique (Shift-Z). Avant le niveau 6, tu n'as pas encore Marque du chasseur, et la touche 1 est Tir automatique. L'ennemi est à côté de toi ? Attaque du raptor (5), avec une arme de corps à corps en main. À partir du niveau 10 : d'abord Aspect du faucon actif (Shift-R), et envoie ton familier (Ctrl-1) avant de tirer.]] },
@@ -221,8 +221,9 @@ Aspect du singe actif (dès 4, bloc D) jusqu'à ce que tu aies Aspect du faucon.
 - 12 : Trait provocateur sur F (pousse l'ennemi à t'attaquer), Guérison du familier sur F2 (soigne ton familier), Coupure d'ailes sur Shift-F.
 - 16 : Piège d'Immolation sur Shift-2, Morsure de la mangouste sur Shift-C (seulement après une esquive de ta part). 18 : Flèches multiples sur Shift-1.
 - 20 : Visée sur 4 (ton gros tir), Aspect du guépard sur R (pour courir vite ; seulement pour voyager : si quelque chose te frappe, tu es hébété pendant 4 secondes), Désengagement sur Z, Piège givrant sur V.
-- Le pistage (dès 1, d'autres types plus tard) montre les ennemis sur ta minicarte. Un seul pistage peut être actif à la fois.
+- Le pistage (Pistage des bêtes dès 1, d'autres types plus tard) montre toutes les créatures d'un type sur ta minicarte. Un seul pistage peut être actif à la fois.
 - 26 : Tir rapide sur Q. 30 : Feindre la mort sur X (relève-toi dans les 6 minutes, sinon tu meurs vraiment), Aspect de la bête (bloc D ; un Chasseur Survie l'a sur une touche). 34 : Piège explosif prend Shift-2.
+- 40 : Mailles : apprends-les chez ton maître de classe, ensuite tu peux porter des armures de mailles.
 - Les quatre pièges partagent un même cooldown de 30 secondes.]] },
 		{ "Erreurs de débutant", [[
 - Tirer sur un ennemi juste à côté de toi. Ton arme à feu ou ton arc ne marche pas à moins de 8 mètres (la « zone morte ») : utilise Attaque du raptor (5), ou recule.

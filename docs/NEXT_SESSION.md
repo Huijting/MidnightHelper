@@ -5,6 +5,36 @@
 meer vijanden, When needed, class-quest-regel), pijl volgt de keten, trainer-melding (Cat Form → Shred), Train all tweede
 klik, beroepen-tools één keer. CurseForge → project → Description → Markdown → alles vervangen → opslaan.
 
+## ▶▶▶ 1 dec avond (Bouwchat 01-12 (5)): controleronde op de delta sinds v5.14.0 (bfc36c0), per class A+B
+
+Opdracht Sparring 01-12 (onder Robs go): alleen de tekst die sinds 5.14.0 bij kwam; A (met voordeur) en B (zonder,
+leest A niet) per class; eens = repareren, oneens of keuze = naar Sparring. Diff: `C:\Users\RobHu\Tools\verhuizing\
+delta-01-12.diff`. Rapporten: `...\verhuizing\controleronde-<class>-01-12.md` en `-B.md`.
+Stand per class:
+- ✅ Hunter (A 2F/8T, B 2F/9T). Gerepareerd: mana-regel COMMON (wand alleen Mage/Priest/Warlock, DB2 SkillRaceClassInfo
+  228 ClassMask 400), pet trainers +Harruk/Keldas/Quel'dora (FWIW_PETTRICKS_B/_K), Tracking "all creatures of one kind",
+  stal-reden, FCITY_SUB_PETTRAINER (jij leert, dan Beast Training), Trueshot Aura kop "put back on" (KeepIsToggle;
+  DB2 30 min), en op Sparrings keuze: voorraadregel munitie = wat in je ammo-vak zit (anders meest in tassen; anders
+  beste voor je level; ForeverAmmoHave 2e return), "40: Mail" bij de Hunter, Dismiss Pet "a little less happy".
+  Vertaald door mh-writer (7 packs). Open: Harruk (npc 3620) in ruRU niet gemeten (staat Latijns); deDE/esES
+  Shaman-tekst zegt "Panzer"/"Armadura de mallas" voor Mail, de client zegt "Schwere Rüstung"/"Mallas" (SkillLine 413,
+  cache 71139) → in de Shaman-ronde meenemen.
+- ⏳ Warlock loopt. Daarna Paladin, Mage, Priest, Warrior, Rogue, Shaman, Druid.
+
+### 🗳️ Keuzes voor Rob (controleronde) — Sparring legt ze hem voor
+Hunter (elk door één helper gevonden, niet gerepareerd):
+- Pet laten afleren kan ook zijn aanvalssnelheid wissen (A T4; Warcraft Tavern beta, launch-fix alleen tweedehands).
+  a) laten; b) zin "Check your pet's attack speed in its tooltip before and after."; c) één keer laten meten.
+- Hunter's Mark "enemies that need 3 or 4 shots" staat in geen gids (A T3). Voorstel: "others skip it on enemies that
+  will die soon (it costs mana)".
+- Kat is niet als enige het sterkst: raptor doet even veel (B T8).
+- "Do not sell the quiver or pouch you start with" is als vaste regel te streng (B T7).
+- Geen dier boven je eigen level temmen ontbreekt (B T5).
+- Slaapzak (Cozy Sleeping Bag): laatste stap aan de Hillsbrad-kant van Thoradin's Wall; één bron noemt twee tassen (B T9).
+- "see Your pet" op tabblad Levels verwijst naar tabblad Your keys (A T7): a) tekst "(on the Your keys tab)"; b) de
+  sectie naar het eerste tabblad.
+- Munitie wordt rood onder 200 (één stapel), dus na het eerste schot al (B T6, deel 2). Niet aangepast.
+
 ## ▶▶▶ 1 dec middag (Bouwchat 01-12): WACHTRIJ beginnersvragen Forever — Robs go (via Sparring), geen tag
 
 Rob (voor de lunch, via Sparring): *"Zoek eens even goed rond ... dat als ik volgende keer weer een andere ga proberen te

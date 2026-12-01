@@ -15,7 +15,7 @@ ns.FOREVER_HOWTOPLAY_L.ptBR = {
 - **Graus dos feitiços.** A maioria dos feitiços vem em graus: Grau 1, Grau 2, e assim por diante. Um grau mais alto é o mesmo feitiço, só que mais forte. Você compra graus novos com o treinador da sua classe conforme sobe de nível. Você não precisa trocar nada: as teclas do MH lançam um feitiço pelo nome, e o jogo usa o grau mais alto que você conhece.
 - **Uma tecla ainda vazia** guarda o lugar dela. Ela se preenche quando você aprende o feitiço. Se um feitiço novo não aparecer, abra o bloco de teclas (/mh block) e aperte **Atualizar (feitiços novos)**.
 - **Feitiços de talento** também ganham uma tecla. Se você nunca escolher esse talento, a tecla fica vazia. Tudo bem.
-- **Mana** é a barra azul embaixo da sua vida. A maioria dos feitiços custa mana. Quando ela acaba, você não pode lançar feitiços. Sua mana só volta sozinha quando você passa uns 5 segundos sem lançar nenhum feitiço. Por isso os guias dizem: com pouca mana, use sua varinha por um tempo.
+- **Mana** é a barra azul embaixo da sua vida. A maioria dos feitiços custa mana. Quando ela acaba, você não pode lançar feitiços. Sua mana só volta sozinha quando você passa uns 5 segundos sem gastar mana. Então, com pouca mana, ataque por um tempo com algo que não custa mana: uma varinha (Mago, Sacerdote, Bruxo), Tiro Automático e o seu ajudante (Caçador), ou a sua arma.
 - **Tempo de recarga** = a espera antes de você poder apertar um feitiço de novo.
 - Teclas fixas, iguais para toda classe: **T** = poção, **Shift-T** = Pedra de Vida, **G** = Berloque.
 - **Poções de cura:** no Forever você pode fazer essas poções com **Primeiros Socorros**, não só ataduras. O treinador de Primeiros Socorros ensina as receitas.]] },
@@ -205,10 +205,10 @@ Seu **ajudante** é um animal que você doma a partir do nível 10 (missões de 
 - Qual animal? Você escolhe: os guias não concordam. Um gato (Garra): o que causa mais dano. Um javali ou um urso: os mais seguros, aguentam muitos golpes. Um lobo (Uivo Furioso): bom em grupo.
 - Dome um animal perto do seu próprio nível. Um ajudante ganha 25% da sua XP, só de inimigos que dão XP para você (verdes ou mais), e nada de missões.
 - Domar com segurança: Domar Fera leva 20 segundos. Durante todo esse tempo você fica sem armadura, e custa 60% da sua mana base. Se o animal parar de prestar atenção em você (por exemplo porque outra coisa o atinge), a doma falha. Comece com a mana cheia e sem outro inimigo por perto.
-- Alimente-o (Alimentar Ajudante, fora de combate) logo depois de domar, porque um ajudante novo está muito infeliz, e de novo depois que ele morrer. Um ajudante feliz causa mais dano. Dispensar Ajudante o deixa bem menos feliz.
+- Alimente-o (Alimentar Ajudante, fora de combate) logo depois de domar, porque um ajudante novo está muito infeliz, e de novo depois que ele morrer. Um ajudante feliz causa mais dano. Dispensar Ajudante o deixa um pouco menos feliz.
 - Ajudante morto? Reviver Ajudante leva 10 segundos e custa toda a sua mana base, e o ajudante volta com 15% de vida. Faça isso depois da luta, e depois alimente-o.
 - Ensinar habilidades a ele: com Treinamento de Feras, no seu Grimório, na aba Geral.
-- Um segundo ajudante: compre uma vaga no estábulo com um Mestre de Estábulo, e deixe uma vaga livre. Você precisa de uma vaga livre para aprender uma habilidade de um animal selvagem.
+- Um segundo ajudante: compre uma vaga no estábulo com um Mestre de Estábulo. E deixe uma vaga livre: para aprender uma habilidade de um animal selvagem, o seu próprio ajudante espera no estábulo enquanto você doma esse animal.
 - Num grupo com um tanque: desligue o Rosnar do seu ajudante (clique com o botão direito no ícone dele na barra do ajudante), senão ele tira inimigos do tanque. Sozinho, deixe Rosnar ligado.]] },
 		{ "Ordem simples", [[
 Aspecto do Macaco ligado (a partir do 4, bloco D) até você ter Aspecto do Falcão. Marca do Caçador (1), Picada de Serpente (2), depois Tiro Arcano (3) quando estiver pronto. Picada de Serpente e Tiro Arcano iniciam o Tiro Automático sozinhos; se ele parou, Tiro Automático (Shift-Z). Antes do nível 6 você ainda não tem Marca do Caçador, e a tecla 1 é Tiro Automático. Inimigo do seu lado? Golpe do Raptor (5), com uma arma corpo a corpo na mão. A partir do nível 10: primeiro Aspecto do Falcão ligado (Shift-R), e mande seu ajudante (Ctrl-1) antes de atirar.]] },
@@ -219,8 +219,9 @@ Aspecto do Macaco ligado (a partir do 4, bloco D) até você ter Aspecto do Falc
 - 12: Tiro Distrativo no F (faz o inimigo atacar você), Curar Ajudante no F2 (cura seu ajudante), Cortar Asas no Shift-F.
 - 16: Armadilha Imolante no Shift-2, Mordida de Mangusto no Shift-C (só depois de você se esquivar). 18: Tiro Múltiplo no Shift-1.
 - 20: Tiro Certo no 4 (seu tiro grande), Aspecto do Guepardo no R (correr rápido; só para viajar: se algo atingir você, fica Estonteado por 4 segundos), Desvencilhar no Z, Armadilha Congelante no V.
-- O rastreamento (a partir do 1, mais tipos depois) mostra inimigos no seu minimapa. Só um rastreamento pode estar ligado por vez.
+- O rastreamento (Rastrear Feras a partir do 1, mais tipos depois) mostra todas as criaturas de um tipo no seu minimapa. Só um rastreamento pode estar ligado por vez.
 - 26: Tiro Rápido no Q. 30: Fingir de Morto no X (levante-se de novo em até 6 minutos, senão você morre de verdade), Aspecto da Fera (bloco D; um Caçador de Sobrevivência tem ele numa tecla). 34: Armadilha Explosiva assume o Shift-2.
+- 40: Malha: aprenda no seu instrutor de classe, e então você pode usar armaduras de malha.
 - As quatro armadilhas compartilham um tempo de recarga de 30 segundos.]] },
 		{ "Erros de iniciante", [[
 - Atirar num inimigo bem do seu lado. Sua arma de fogo ou arco não funciona a menos de 8 jardas (a "zona morta"): use Golpe do Raptor (5), ou dê um passo para trás.

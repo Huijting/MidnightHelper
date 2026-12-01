@@ -35,6 +35,11 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 - [ ] Skyborne-druid (level 10): "Your class quests" toont een Teleport: Moonglade-keten. Horde: Muln Earthfury (Mulgore)
   → Turak (Thunder Bluff) → Dendrite (Moonglade). Alliance: Alfina Nightgaze (Dalaran) → Sheldras Moontree (Stormwind)
   → Dendrite. Klopt de volgorde, en leer je echt Teleport: Moonglade?
+- [ ] Hunter, Do this now onderin ("What your class uses"): de pijlen- of kogelregel noemt nu wat in je ammo-vak zit
+  (bv. Rough Arrow), niet de beste pijl voor je level. Met een lege tas en leeg vak: de beste voor je level.
+- [ ] Marksmanship Hunter 25+ met Trueshot Aura: de kop in het volgorde-paneel zegt "Keep on (put back on when it runs
+  out)".
+- [ ] How to play, "Before you start": de mana-regel noemt een wand alleen voor Mage, Priest en Warlock.
 
 ## 1 dec — FOREVER kleine dingen: Shaman-reagents, Secourisme, Earth Shock rank 1 (`/reload`)
 

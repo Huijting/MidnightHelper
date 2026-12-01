@@ -28,7 +28,7 @@ local COMMON = {
 - **Spell ranks.** Most spells come in ranks: Rank 1, Rank 2, and so on. A higher rank is the same spell, only stronger. You buy new ranks from your class trainer as you level up. You do not need to swap anything: MH's keys cast a spell by its name, and the game uses the highest rank you know.
 - **A key with nothing on it yet** keeps its place. It fills up when you learn the spell. If a new spell does not show up, open the key block (/mh block) and press **Update (add new spells)**.
 - **Talent spells** get a key too. If you never pick that talent, the key stays empty. That is fine.
-- **Mana** is the blue bar under your health. Most spells cost mana. When it is empty, you cannot cast. Your mana only comes back by itself when you have not cast a spell for about 5 seconds. That is why the guides say: low on mana, use your wand for a while.
+- **Mana** is the blue bar under your health. Most spells cost mana. When it is empty, you cannot cast. Your mana only comes back by itself when you have not spent mana for about 5 seconds. So when you are low, attack for a while with something that costs no mana: a wand (Mage, Priest, Warlock), Auto Shot and your pet (Hunter), or your weapon.
 - **Cooldown** = the wait before you can press a spell again.
 - Fixed keys, the same for every class: **T** = potion, **Shift-T** = healthstone, **G** = trinket.
 - **Healing potions:** in Forever you can make them with **First Aid**, not only bandages. The First Aid trainer teaches the recipes.]] },
@@ -211,10 +211,10 @@ Your **pet** is an animal you tame from level 10 (class quests). It fights next 
 - Which animal? Your choice: the guides differ. A cat (Claw): the most damage. A boar or a bear: the safest, they take a lot of hits. A wolf (Furious Howl): good in a group.
 - Tame an animal close to your own level. A pet gets 25% of your XP, only from enemies that give you XP (green or higher), and none from quests.
 - Taming safely: Tame Beast takes 20 seconds. All that time you have no armor, and it costs 60% of your base mana. If the animal stops paying attention to you (for example because something else hits it), taming fails. Start with full mana and no other enemy near.
-- Feed it (Feed Pet, outside a fight) right after taming, because a new pet is very unhappy, and again after it died. A happy pet does more damage. Dismiss Pet makes it a lot less happy.
+- Feed it (Feed Pet, outside a fight) right after taming, because a new pet is very unhappy, and again after it died. A happy pet does more damage. Dismiss Pet makes it a little less happy.
 - Pet dead? Revive Pet takes 10 seconds and all your base mana, and the pet comes back with 15% health. Do it after the fight, then feed it.
 - Teaching it skills: with Beast Training, in your spellbook on the General tab.
-- A second pet: buy a stable slot at a Stable Master, and keep one slot free. You need a free slot to learn a skill from a wild animal.
+- A second pet: buy a stable slot at a Stable Master. And keep one slot free: to learn a skill from a wild animal, your own pet waits in the stable while you tame that animal.
 - In a group with a tank: switch your pet's Growl off (right-click its icon on the pet bar), or it pulls enemies off the tank. Alone, leave Growl on.]] },
 		{ "Simple order", [[
 Aspect of the Monkey on (from 4, block D) until you have Aspect of the Hawk. Hunter's Mark (1), Serpent Sting (2), then Arcane Shot (3) when it is ready. Serpent Sting and Arcane Shot start Auto Shot by themselves; if it stopped, Auto Shot (Shift-Z). Before level 6 you have no Hunter's Mark yet, and key 1 is Auto Shot. Enemy next to you? Raptor Strike (5), with a melee weapon in your hand. From level 10: Aspect of the Hawk on (Shift-R) first, and send your pet in (Ctrl-1) before you shoot.]] },
@@ -225,8 +225,9 @@ Aspect of the Monkey on (from 4, block D) until you have Aspect of the Hawk. Hun
 - 12: Distracting Shot on F (makes the enemy attack you), Mend Pet on F2 (heals your pet), Wing Clip on Shift-F.
 - 16: Immolation Trap on Shift-2, Mongoose Bite on Shift-C (only after you dodge). 18: Multi-Shot on Shift-1.
 - 20: Aimed Shot on 4 (your big shot), Aspect of the Cheetah on R (run fast; only for travel: when something hits you, you are dazed for 4 seconds), Disengage on Z, Freezing Trap on V.
-- Tracking (from 1, more kinds later) shows enemies on your minimap. Only one tracking can be on at a time.
+- Tracking (Track Beasts from 1, more kinds later) shows all creatures of one kind on your minimap. Only one tracking can be on at a time.
 - 26: Rapid Fire on Q. 30: Feign Death on X (stand up again within 6 minutes, or you really die), Aspect of the Beast (block D; a Survival Hunter gets it on a key). 34: Explosive Trap takes over Shift-2.
+- 40: Mail: learn it at your class trainer, then you can wear mail armor.
 - All four traps share one 30-second cooldown.]] },
 		{ "Beginner mistakes", [[
 - Shooting at an enemy right next to you. Your gun or bow does not work within 8 yards (the "dead zone"): use Raptor Strike (5), or step back.
@@ -4726,7 +4727,9 @@ local function KeepIsToggle(en)
 	if type(en) ~= "string" then
 		return false
 	end
-	return (en:find(" Stance$") or en:find(" Aura$") or en:find(" Form$") or en:find("^Aspect of ")
+	-- Trueshot Aura is the exception: it lasts 30 minutes (DB2 SpellMisc DurationIndex 30 = 1800000 ms for 19506,
+	-- 1299346, 1299348; GEMETEN, controleronde Hunter A 1 Dec 2026), so it gets "put back on when it runs out".
+	return (en:find(" Stance$") or (en:find(" Aura$") and en ~= "Trueshot Aura") or en:find(" Form$") or en:find("^Aspect of ")
 		or en:find("^Track ") or en == "Shadowform" or en == "Tree of Life") and true or false
 end
 

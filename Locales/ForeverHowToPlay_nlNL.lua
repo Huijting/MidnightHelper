@@ -12,7 +12,7 @@ ns.FOREVER_HOWTOPLAY_L.nlNL = {
 - **Spell ranks.** De meeste spells hebben ranks: Rank 1, Rank 2, enzovoort. Een hogere rank is dezelfde spell, alleen sterker. Nieuwe ranks koop je bij je class trainer als je levelt. Je hoeft niets te wisselen: MH's toetsen casten een spell op naam, en het spel neemt de hoogste rank die je kent.
 - **Een toets waar nog niets op staat** houdt zijn plek. Hij vult zich als je de spell leert. Komt een nieuwe spell niet tevoorschijn? Open dan het toetsenblok (/mh block) en druk op **Bijwerken (nieuwe spells erbij)**.
 - **Talent-spells** krijgen ook een toets. Kies je dat talent nooit, dan blijft de toets leeg. Dat is prima.
-- **Mana** is de blauwe balk onder je health. De meeste spells kosten mana. Is hij leeg, dan kun je niet casten. Je mana komt alleen vanzelf terug als je ongeveer 5 seconden geen spell hebt gecast. Daarom zeggen de gidsen: weinig mana, gebruik even je wand.
+- **Mana** is de blauwe balk onder je health. De meeste spells kosten mana. Is hij leeg, dan kun je niet casten. Je mana komt alleen vanzelf terug als je ongeveer 5 seconden geen mana hebt uitgegeven. Dus heb je weinig mana, val dan even aan met iets dat geen mana kost: een wand (Mage, Priest, Warlock), Auto Shot en je pet (Hunter), of je wapen.
 - **Cooldown** = de wachttijd voor je een spell weer kunt indrukken.
 - Vaste toetsen, voor elke class hetzelfde: **T** = potion, **Shift-T** = healthstone, **G** = trinket.
 - **Healing potions:** in Forever kun je die met **First Aid** maken, niet alleen bandages. De First Aid-trainer leert je de recepten.]] },
@@ -198,10 +198,10 @@ Je **pet** is een dier dat je temt vanaf level 10 (class-quests). Hij vecht naas
 - Welk dier? Jouw keuze: de gidsen verschillen. Een kat (Claw): de meeste schade. Een zwijn of een beer: het veiligst, die kunnen veel klappen hebben. Een wolf (Furious Howl): goed in een groep.
 - Tem een dier dicht bij je eigen level. Een pet krijgt 25% van jouw XP, alleen van vijanden die jou XP geven (groen of hoger), en niets van quests.
 - Veilig temmen: Tame Beast duurt 20 seconden. Al die tijd heb je geen armor, en het kost 60% van je basis-mana. Let het dier niet meer op jou (bijvoorbeeld omdat iets anders het raakt), dan mislukt het temmen. Begin met volle mana en zonder andere vijand in de buurt.
-- Voer hem (Feed Pet, buiten een gevecht) meteen na het temmen, want een nieuwe pet is erg ongelukkig, en opnieuw nadat hij dood is geweest. Een blije pet doet meer schade. Dismiss Pet maakt hem een stuk minder blij.
+- Voer hem (Feed Pet, buiten een gevecht) meteen na het temmen, want een nieuwe pet is erg ongelukkig, en opnieuw nadat hij dood is geweest. Een blije pet doet meer schade. Dismiss Pet maakt hem een beetje minder blij.
 - Pet dood? Revive Pet duurt 10 seconden en kost al je basis-mana, en de pet komt terug met 15% health. Doe het na het gevecht, en voer hem daarna.
 - Hem skills leren: met Beast Training, in je spellbook op het tabblad General.
-- Een tweede pet: koop een stal-plek bij een Stable Master, en houd één plek vrij. Je hebt een vrije plek nodig om een skill van een wild dier te leren.
+- Een tweede pet: koop een stal-plek bij een Stable Master. En houd één plek vrij: om een skill van een wild dier te leren, wacht je eigen pet in de stal terwijl je dat dier temt.
 - In een groep met een tank: zet Growl van je pet uit (rechtsklik op het icoon op de pet-balk), anders trekt hij vijanden van de tank af. Alleen? Laat Growl aan.]] },
 		{ "Simpele volgorde", [[
 Aspect of the Monkey aan (vanaf 4, blok D) tot je Aspect of the Hawk hebt. Hunter's Mark (1), Serpent Sting (2), dan Arcane Shot (3) als hij klaar is. Serpent Sting en Arcane Shot zetten Auto Shot vanzelf aan; is hij gestopt, dan Auto Shot (Shift-Z). Vóór level 6 heb je nog geen Hunter's Mark, en is toets 1 Auto Shot. Vijand naast je? Raptor Strike (5), met een melee weapon in je hand. Vanaf level 10: eerst Aspect of the Hawk aan (Shift-R), en stuur je pet erop (Ctrl-1) voordat je schiet.]] },
@@ -212,8 +212,9 @@ Aspect of the Monkey aan (vanaf 4, blok D) tot je Aspect of the Hawk hebt. Hunte
 - 12: Distracting Shot op F (laat de vijand jou aanvallen), Mend Pet op F2 (healt je pet), Wing Clip op Shift-F.
 - 16: Immolation Trap op Shift-2, Mongoose Bite op Shift-C (alleen nadat jij een dodge doet). 18: Multi-Shot op Shift-1.
 - 20: Aimed Shot op 4 (je grote schot), Aspect of the Cheetah op R (snel rennen; alleen om te reizen: raakt iets je, dan ben je 4 seconden dazed), Disengage op Z, Freezing Trap op V.
-- Tracking (vanaf 1, later meer soorten) toont vijanden op je minimap. Er kan maar één tracking tegelijk aan staan.
+- Tracking (Track Beasts vanaf 1, later meer soorten) toont alle wezens van één soort op je minimap. Er kan maar één tracking tegelijk aan staan.
 - 26: Rapid Fire op Q. 30: Feign Death op X (sta binnen 6 minuten weer op, anders ga je echt dood), Aspect of the Beast (blok D; een Survival Hunter krijgt hem op een toets). 34: Explosive Trap neemt Shift-2 over.
+- 40: Mail: leer het bij je class trainer, dan kun je mail armor dragen.
 - Alle vier de traps delen één cooldown van 30 seconden.]] },
 		{ "Beginnersfouten", [[
 - Schieten op een vijand die vlak naast je staat. Je geweer of boog werkt niet binnen 8 yards (de "dead zone"): gebruik Raptor Strike (5), of stap achteruit.

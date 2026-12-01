@@ -15,7 +15,7 @@ ns.FOREVER_HOWTOPLAY_L.deDE = {
 - **Zauberränge.** Die meisten Zauber gibt es in Rängen: Rang 1, Rang 2 und so weiter. Ein höherer Rang ist derselbe Zauber, nur stärker. Neue Ränge kaufst du bei deinem Klassenlehrer, wenn du aufsteigst. Du musst nichts austauschen: MHs Tasten wirken einen Zauber über seinen Namen, und das Spiel nimmt den höchsten Rang, den du kennst.
 - **Eine Taste, auf der noch nichts liegt,** behält ihren Platz. Sie füllt sich, sobald du den Zauber lernst. Erscheint ein neuer Zauber nicht? Öffne den Tastenblock (/mh block) und drück **Aktualisieren (neue Zauber)**.
 - **Talentzauber** bekommen auch eine Taste. Wählst du das Talent nie, bleibt die Taste leer. Das ist in Ordnung.
-- **Mana** ist der blaue Balken unter deiner Gesundheit. Die meisten Zauber kosten Mana. Ist er leer, kannst du nicht zaubern. Dein Mana kommt nur von selbst zurück, wenn du etwa 5 Sekunden lang keinen Zauber gewirkt hast. Deshalb sagen die Guides: Wenig Mana? Nutz eine Weile deinen Zauberstab.
+- **Mana** ist der blaue Balken unter deiner Gesundheit. Die meisten Zauber kosten Mana. Ist er leer, kannst du nicht zaubern. Dein Mana kommt nur von selbst zurück, wenn du etwa 5 Sekunden lang kein Mana ausgegeben hast. Wenig Mana? Dann greif eine Weile mit etwas an, das kein Mana kostet: mit einem Zauberstab (Magier, Priester, Hexenmeister), mit Automatischer Schuss und deinem Begleiter (Jäger) oder mit deiner Waffe.
 - **Abklingzeit** = die Wartezeit, bevor du einen Zauber wieder drücken kannst.
 - Feste Tasten, für jede Klasse gleich: **T** = Trank, **Shift-T** = Gesundheitsstein, **G** = Schmuck.
 - **Heiltränke:** In Forever kannst du sie mit **Erste Hilfe** herstellen, nicht nur Verbände. Der Lehrer für Erste Hilfe bringt dir die Rezepte bei.]] },
@@ -206,10 +206,10 @@ Dein **Begleiter** ist ein Tier, das du ab Stufe 10 zähmst (Klassenquests). Er 
 - Welches Tier? Deine Wahl: Die Guides sind sich uneinig. Eine Katze (Klaue): der meiste Schaden. Ein Eber oder ein Bär: am sichersten, sie halten viele Treffer aus. Ein Wolf (Wutgeheul): gut in einer Gruppe.
 - Zähme ein Tier nahe deiner eigenen Stufe. Ein Begleiter bekommt 25% deiner EP, nur von Gegnern, die dir EP geben (grün oder höher), und keine aus Quests.
 - Sicher zähmen: Wildtier zähmen dauert 20 Sekunden. Die ganze Zeit hast du keine Rüstung, und es kostet 60% deines Grundmanas. Achtet das Tier nicht mehr auf dich (zum Beispiel weil etwas anderes es trifft), schlägt das Zähmen fehl. Fang mit vollem Mana an und ohne anderen Gegner in der Nähe.
-- Füttere ihn (Tier füttern, außerhalb eines Kampfes) gleich nach dem Zähmen, denn ein neuer Begleiter ist sehr unglücklich, und noch einmal, nachdem er gestorben ist. Ein glücklicher Begleiter macht mehr Schaden. Tier freigeben macht ihn deutlich weniger glücklich.
+- Füttere ihn (Tier füttern, außerhalb eines Kampfes) gleich nach dem Zähmen, denn ein neuer Begleiter ist sehr unglücklich, und noch einmal, nachdem er gestorben ist. Ein glücklicher Begleiter macht mehr Schaden. Tier freigeben macht ihn ein wenig unglücklicher.
 - Begleiter tot? Tier wiederbeleben dauert 10 Sekunden und kostet dein ganzes Grundmana, und der Begleiter kommt mit 15% Gesundheit zurück. Mach es nach dem Kampf und füttere ihn danach.
 - Ihm Fähigkeiten beibringen: mit Wildtierausbildung, in deinem Zauberbuch auf dem Reiter Allgemein.
-- Ein zweiter Begleiter: Kauf beim Stallmeister einen Stallplatz und halte einen Platz frei. Du brauchst einen freien Platz, um eine Fähigkeit von einem wilden Tier zu lernen.
+- Ein zweiter Begleiter: Kauf beim Stallmeister einen Stallplatz. Und halte einen Platz frei: Um eine Fähigkeit von einem wilden Tier zu lernen, wartet dein eigener Begleiter im Stall, während du dieses Tier zähmst.
 - In einer Gruppe mit einem Tank: Schalte Knurren bei deinem Begleiter aus (Rechtsklick auf sein Symbol in der Begleiterleiste), sonst zieht er Gegner vom Tank weg. Allein lässt du Knurren an.]] },
 		{ "Einfache Reihenfolge", [[
 Aspekt des Affen an (ab 4, Block D), bis du Aspekt des Falken hast. Mal des Jägers (1), Schlangenbiss (2), dann Arkaner Schuss (3), wenn er bereit ist. Schlangenbiss und Arkaner Schuss starten Automatischer Schuss von selbst; falls er aufgehört hat, Automatischer Schuss (Shift-Z). Vor Stufe 6 hast du noch kein Mal des Jägers, und Taste 1 ist Automatischer Schuss. Gegner direkt neben dir? Raptorstoß (5), mit einer Nahkampfwaffe in der Hand. Ab Stufe 10: zuerst Aspekt des Falken an (Shift-R), und schick deinen Begleiter hinein (Ctrl-1), bevor du schießt.]] },
@@ -220,8 +220,9 @@ Aspekt des Affen an (ab 4, Block D), bis du Aspekt des Falken hast. Mal des Jäg
 - 12: Ablenkender Schuss auf F (der Gegner greift dich an), Tier heilen auf F2 (heilt deinen Begleiter), Zurechtstutzen auf Shift-F.
 - 16: Feuerbrandfalle auf Shift-2, Mungobiss auf Shift-C (nur nachdem du ausgewichen bist). 18: Mehrfachschuss auf Shift-1.
 - 20: Gezielter Schuss auf 4 (dein großer Schuss), Aspekt des Geparden auf R (schnell laufen; nur zum Reisen: Trifft dich etwas, bist du 4 Sekunden benommen), Rückzug auf Z, Eiskältefalle auf V.
-- Aufspüren (ab 1, später mehr Arten) zeigt Gegner auf deiner Minikarte. Es kann immer nur ein Aufspüren aktiv sein.
+- Aufspüren (Wildtiere aufspüren ab 1, später mehr Arten) zeigt alle Kreaturen einer Art auf deiner Minikarte. Es kann immer nur ein Aufspüren aktiv sein.
 - 26: Schnellfeuer auf Q. 30: Totstellen auf X (steh innerhalb von 6 Minuten wieder auf, sonst stirbst du wirklich), Aspekt des Wildtiers (Block D; ein Überleben-Jäger bekommt ihn auf eine Taste). 34: Sprengfalle übernimmt Shift-2.
+- 40: Schwere Rüstung: Lern es bei deinem Klassenlehrer, dann kannst du schwere Rüstung tragen.
 - Alle vier Fallen teilen sich eine Abklingzeit von 30 Sekunden.]] },
 		{ "Anfängerfehler", [[
 - Auf einen Gegner direkt neben dir schießen. Deine Schusswaffe oder dein Bogen funktioniert innerhalb von 8 Metern nicht (die „tote Zone“): Nutz Raptorstoß (5) oder geh einen Schritt zurück.
