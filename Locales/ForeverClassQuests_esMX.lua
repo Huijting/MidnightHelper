@@ -226,7 +226,10 @@ for k, v in pairs({
 	FCQ_OBJ_PA_DRUDGES = "derrota a 8 Esclavos mancillados",
 	FCQ_OBJ_PA_ATTACK_PLANS = "derrota a Frailes Escarlata y Zelotes Escarlata para conseguir los Planes de ataque de la Cruzada Escarlata",
 	FCQ_OBJ_PA_SILVER_INGOT = "en el calabozo Castillo de Colmillo Oscuro (necesitas un grupo), consigue el Lingote de plata encantado",
-	FCQ_OBJ_PA_OLD_FIREEYE = "derrota al Viejo Ojofuego con el Filo de lunaplata (un huargen élite de nivel 25 que ronda cerca de La Muralla de Cringrís: lleva ayuda)",
+	-- 1 Dec 2026: AreaTable.esMX 230 = "La Muralla de Cringris" (esES "Cringrís"), Forever 1.60.1.71139, GEMETEN.
+	FCQ_OBJ_PA_OLD_FIREEYE = "derrota al Viejo Ojofuego con el Filo de lunaplata (un huargen élite de nivel 25 que ronda cerca de La Muralla de Cringris: lleva ayuda)",
+	-- 1 Dec 2026: AreaTable.esMX 16602 = "Fuerte de Bandarion" (esES "Castillo Bandarion"), GEMETEN.
+	FCQ_CHAIN_PA_KEEP = "Las misiones del Fuerte de Bandarion (una maza y un escudo)",
 	-- Mage
 	FCQ_CHAIN_MA_WINDBOUGH = "Varita ramaviento (una varita)",
 	FCQ_CHAIN_MA_ROBE_H = "Togas de fuego de hechizo inferior (una toga)",

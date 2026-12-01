@@ -21,8 +21,11 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
 - 🔴 Releasepoort (Rob 30 nov): vóór de volgende release class_check schoon + een controleronde Warlock (1-60).
   Sparring 1 dec: die ronde NIET nu, maar één keer per class zodra de beginnersvragen-aanvullingen (8 helpers, lijst
   per class volgt van Sparring) erin zitten.
-- Open (klein): de plaatsnamen in ForeverClassQuests_esMX.lua zijn nooit tegen AreaTable.esMX (bestaat wél voor
-  71139) gelegd; de kopopmerking daar is aangepast.
+- ✅ esMX-plaatsnamen nagelopen (Sparring, vaste ja): AreaTable esES vs esMX 71139 = 122 verschillen (GEMETEN, cache
+  gamedata). Gezocht in ForeverClassQuests_esES/esMX, ForeverHowToPlay_esES/esMX en esMX.lua: 4 namen komen voor.
+  Gerepareerd in de esMX-overlay: "La Muralla de Cringris" (was Cringrís) en FCQ_CHAIN_PA_KEEP "Fuerte de Bandarion"
+  (nieuwe esMX-regel). Al goed: Isla Zephras (3 regels in de overlay), "La Marra" voor The Maul; Dire Maul = "La Masacre"
+  in esES én esMX (2557/2577), dus de dungeonregels kloppen. Niet doorzocht: Forever-esES-teksten buiten die 5 bestanden.
 
 ## ▶▶▶ 1 dec (Bouwchat 01-12): /mh macros zonder "Ctrl = maken" bij Healthstone/Soulstone (`/reload`; geen tag)
 
