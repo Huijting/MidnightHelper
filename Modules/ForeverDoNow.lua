@@ -1226,14 +1226,11 @@ local function ItemIcon(id)
 	return "Interface\\Icons\\INV_Misc_QuestionMark"
 end
 
+-- 1 Dec 2026 (controleronde Shaman A T2 + B T1; Sparring for Rob: "optie a"): the click only goes to sellers of a row
+-- that is red or orange AND has a shop. Before, a red Fish Oil (no seller) next to an ok Ankh sent you to Ankh sellers.
 local function SupClickKey(list)
 	for _, e in ipairs(list or {}) do
 		if e.key and e.state ~= "ok" then
-			return e.key
-		end
-	end
-	for _, e in ipairs(list or {}) do
-		if e.key then
 			return e.key
 		end
 	end
@@ -1252,6 +1249,8 @@ local function SupEnter(self)
 		GameTooltip:AddDoubleLine(tostring(e.name), tostring(e.have), 1, 1, 1, c[1], c[2], c[3])
 		if e.kind == "shard" then
 			GameTooltip:AddLine(ns:L("FDONOW_SUP_SHARD_HINT"), 0.7, 0.7, 0.7, true)
+		elseif e.hint and e.state ~= "ok" then
+			GameTooltip:AddLine(ns:L(e.hint), 0.7, 0.7, 0.7, true)
 		elseif e.kind == "ammo" and e.state == "red" and not e.puller then
 			GameTooltip:AddLine(ns:L("FDONOW_SUP_AMMO_LOW"), 0.7, 0.7, 0.7, true)
 		end

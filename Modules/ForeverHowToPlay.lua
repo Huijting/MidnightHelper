@@ -110,18 +110,18 @@ A **form** is one of those shapes. In a form, many of your keys do something els
 		{ "Simple order (caster)", [[
 Mark of the Wild (Shift-X) and Thorns (Shift-Z, from 6) on before a fight. Moonfire (2) first, then Wrath (1) until the enemy is dead. Low on health? Rejuvenation (F4) or Healing Touch (C).]] },
 		{ "What comes later", [[
-- 10: Teleport: Moonglade (block D). It is one way: back with your Hearthstone, or with the druid flight master in Nighthaven.
+- 10: Teleport: Moonglade, from a quest: you learn it the moment you accept the quest Moonglade (on the way to Bear Form; Skyborne: after Child of Nature). It goes on your own Alt keys (block D). It is one way: back with your Hearthstone, or with the druid flight master in Nighthaven.
 - 12: Regrowth on F2 (quick heal). Revive on F3: brings a dead friend back, outside a fight only.
 - 16: Aquatic Form (from a quest) on R while you swim. 18: Faerie Fire on 5 (works in most forms, but not in Travel or Aquatic Form), Hibernate on Shift-Q.
 - 20: Cat Form (from a quest) on Ctrl-2, with Claw, Rip and Prowl; Shred you buy at your trainer. Feral Charge on E (a talent, 20 at the earliest). Starfire on 3. In a fight, F3 becomes Rebirth: it needs a seed (Maple Seed at first) and has a 30-minute cooldown.
-- Cat Form is not faster by itself. The talent Feral Swiftness makes it 15% or 30% faster. Dash (26): 50% faster for 15 seconds.
+- Cat Form is not faster by itself. The talent Feral Swiftness (15 at the earliest) makes it 15% or 30% faster. Dash (R in Cat Form, from 26): 50% faster for 15 seconds.
 - 30: Travel Form on R (40% faster, outdoors only; the guides say you can pick herbs without leaving it), Tranquility on Q. 40: Dire Bear Form (replaces Bear Form on Ctrl-1), Innervate on F1.
 - 44: Barkskin on Z, in every form.]] },
 		{ "Beginner mistakes", [[
 - Pressing a heal while you are in a form. Your heals only work in your normal shape, not in Bear, Cat, Aquatic or Travel Form. Leave the form first: press the same form key again (Ctrl-1 for the bear, Ctrl-2 for the cat). Or press **C**: in Bear or Cat Form it leaves the form and puts Rejuvenation on you (on the 12 x 4 layout, from level 36 in Bear Form **C** is Frenzied Regeneration: you stay a bear).
 - In Moonkin Form (a talent, level 40 at the earliest) your attack spells work, but your heals do not.
 - What does work in a form: potions, Barkskin, Faerie Fire and your race spell.
-- Stuck in roots or slowed? Change into any form: that frees you.]] },
+- Stuck in roots or slowed? From level 10 (Bear Form), change into any form: that frees you.]] },
 	},
 	PALADIN = {
 		{ "What it does", [[
@@ -371,7 +371,7 @@ A **totem** is a small object you place on the ground. It helps you or your grou
 - Before level 20, your totems each have their own key: Stoneskin (**Z**), Earthbind (**V**), Stoneclaw (**F**), Strength of Earth (**Shift-X**), Searing (**5**), Tremor (**Shift-F**).
 - From level 20 the game gives you a **totem bar**. On it you pick one totem per element. Then one key places them all: **Ctrl-1** = Call of the Elements (20), **Ctrl-2** = Call of the Ancestors (30), **Ctrl-3** = Call of the Spirits (40). Each one places up to 4 totems from its own page of the totem bar. It has a 3-second cast and costs the mana of all the totems it places.
 - **Shift-R** = Totemic Call (22): moves your totems to you. Totemic Recall (20, block D) takes them back and gives you a quarter of their mana back.
-A **weapon buff** puts power on your weapon for 60 minutes. You have one at a time. Rockbiter (1), Flametongue (10), Frostbrand (20) and Windfury (30) go on your own Alt keys (block D). Pick the one that fits how you play. Since 10 Nov, Windfury Weapon and Windfury Totem work together (Blizzard).]] },
+A **weapon buff** puts power on your weapon for 60 minutes. You have one at a time. Rockbiter (1), Flametongue (10), Frostbrand (20) and Windfury (30) go on your own Alt keys (block D). Pick the one that fits how you play. Since 10 Nov, Windfury Weapon and Windfury Totem (32, on the totem bar, needs the Air Totem) work together (Blizzard).]] },
 		{ "Levels 1-10: your buttons", [[
 - **1** = Lightning Bolt (level 1): your main attack spell. With the Stormstrike talent (25 at the earliest), Stormstrike takes key 1 and Lightning Bolt moves to 3.
 - **C** = Healing Wave (1): your big heal.
@@ -393,8 +393,8 @@ Weapon buff on (block D), Lightning Shield on (Shift-Z). Searing Totem (5) down.
 - 20: Ghost Wolf on R (3-second cast, outdoors only), Frost Shock on 4 (slows), Lesser Healing Wave on F2 (quick heal), Healing Stream Totem on F4 (from a quest; heals your group a little at a time; needs the Water Totem), Call of the Elements on Ctrl-1.
 - 22: Cure Disease on Shift-V, Totemic Call on Shift-R. 30: Grounding Totem on X (catches one harmful spell aimed at you or a group member nearby; not area spells; needs the Air Totem from the level 30 quest), Call of the Ancestors on Ctrl-2. 32: Chain Lightning on Shift-1 (hits several enemies).
 - 30: **Reincarnation**: when you die, a button lets you come back where you fell, with 20% health and mana. It costs an **Ankh** (keep one in your bags; players report you need it even with the Reagent Economy perk). Cooldown 1 hour.
-- 30: Astral Recall: takes you to your Hearthstone place (10-second cast, not in a fight). Cooldown 15 minutes, separate from your Hearthstone.
-- 40: Chain Heal on Shift-2 (heals several friends), Call of the Spirits on Ctrl-3.
+- 30: Astral Recall (block D): takes you to your Hearthstone place (10-second cast, not in a fight). Cooldown 15 minutes, separate from your Hearthstone.
+- 40: Chain Heal on Shift-2 (heals several friends), Call of the Spirits on Ctrl-3. Mail: learn it at your class trainer, then you can wear mail armor.
 - Talents: Water Shield (takes over Shift-Z), 20 at the earliest. Stormstrike on 1 (Lightning Bolt then moves to 3) and Mana Tide Totem on F1, 25. Nature's Swiftness on Shift-3, 30. Riptide on Shift-F1, and Lightning Mastery or Rage of the Farseer on Q, 40.]] },
 		{ "Beginner mistakes", [[
 - Using a shock right before you need to interrupt. Earth Shock (E), Flame Shock (2) and Frost Shock (4) share one 6-second cooldown. After Flame Shock, there is no interrupt for up to 6 seconds.
@@ -3957,7 +3957,10 @@ local function EarlyBlock(token, opt)
 				end
 			end
 			if #ks > 0 then
-				Situ(ns:L(extra.soloKey or "FHOWTO_EARLY_SOLOB_FMT"):format(table.concat(nm, " → ")), ks)
+				-- 1 Dec 2026 (Rob, Priest 10 without a wand: "maak af met je wand ... Behalve dat ik mijn wand er niet heb"):
+				-- "then finish with your wand" only with a wand in the ranged slot (HasWand above); else the plain sentence.
+				local key = extra.soloKey or ((extra.wand and HasWand()) and "FHOWTO_EARLY_SOLOB_FMT" or "FHOWTO_EARLY_SOLOSH_FMT")
+				Situ(ns:L(key):format(table.concat(nm, " → ")), ks)
 			end
 		end
 		if cqLine then

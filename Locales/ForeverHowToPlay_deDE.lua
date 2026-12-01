@@ -105,18 +105,18 @@ Eine **Gestalt** ist eine dieser Formen. In einer Gestalt machen viele deiner Ta
 		{ "Einfache Reihenfolge (Zauberwirker)", [[
 Mal der Wildnis (Shift-X) und Dornen (Shift-Z, ab 6) vor einem Kampf anlegen. Mondfeuer (2) zuerst, dann Zorn (1), bis der Gegner tot ist. Wenig Gesundheit? Verjüngung (F4) oder Heilende Berührung (C).]] },
 		{ "Was später kommt", [[
-- 10: Teleportieren: Moonglade (Block D). Es geht nur in eine Richtung: zurück mit deinem Ruhestein oder mit dem Druiden-Flugmeister in Nighthaven.
+- 10: Teleportieren: Moonglade, aus einer Quest: Du lernst es, sobald du die Quest „Moonglade“ annimmst (auf dem Weg zur Bärengestalt; Himmelsgeborene: nach „Child of Nature“). Es kommt auf deine eigenen Alt-Tasten (Block D). Es geht nur in eine Richtung: zurück mit deinem Ruhestein oder mit dem Druiden-Flugmeister in Nighthaven.
 - 12: Nachwachsen auf F2 (schnelle Heilung). Wiederbelebung (ab Rang 2: Wiederbeleben) auf F3: holt einen toten Freund zurück, nur außerhalb eines Kampfes.
 - 16: Wassergestalt (aus einer Quest) auf R, während du schwimmst. 18: Feenfeuer auf 5 (wirkt in den meisten Gestalten, aber nicht in Reisegestalt oder Wassergestalt), Winterschlaf auf Shift-Q.
 - 20: Katzengestalt (aus einer Quest) auf Ctrl-2, mit Klaue, Zerfetzen und Schleichen; Schreddern kaufst du bei deinem Lehrer. Wilde Attacke auf E (ein Talent, frühestens 20). Sternenfeuer auf 3. Im Kampf wird F3 zu Wiedergeburt: Sie braucht einen Samen (anfangs Ahornsamenkorn) und hat 30 Minuten Abklingzeit.
-- Katzengestalt ist von selbst nicht schneller. Das Talent Schnelligkeit der Wildnis macht sie 15 % oder 30 % schneller. Spurt (26): 15 Sekunden lang 50 % schneller.
+- Katzengestalt ist von selbst nicht schneller. Das Talent Schnelligkeit der Wildnis (frühestens 15) macht sie 15 % oder 30 % schneller. Spurt (R in Katzengestalt, ab 26): 15 Sekunden lang 50 % schneller.
 - 30: Reisegestalt auf R (40 % schneller, nur im Freien; die Guides sagen, dass du Kräuter sammeln kannst, ohne sie zu verlassen), Gelassenheit auf Q. 40: Terrorbärengestalt (ersetzt Bärengestalt auf Ctrl-1), Anregen auf F1.
 - 44: Baumrinde auf Z, in jeder Gestalt.]] },
 		{ "Anfängerfehler", [[
 - Eine Heilung drücken, während du in einer Gestalt bist. Deine Heilungen wirken nur in deiner normalen Gestalt, nicht in Bärengestalt, Katzengestalt, Wassergestalt oder Reisegestalt. Verlass zuerst die Gestalt: Drück dieselbe Gestalt-Taste noch einmal (Ctrl-1 für den Bären, Ctrl-2 für die Katze). Oder drück **C**: In Bärengestalt oder Katzengestalt verlässt du damit die Gestalt und bekommst Verjüngung (im 12 x 4-Layout ist **C** ab Stufe 36 in Bärengestalt Rasende Regeneration: Du bleibst ein Bär).
 - In Moonkingestalt (ein Talent, frühestens Stufe 40) wirken deine Angriffszauber, deine Heilungen aber nicht.
 - Was in einer Gestalt funktioniert: Tränke, Baumrinde, Feenfeuer und der Zauber deines Volkes.
-- In Wurzeln gefangen oder verlangsamt? Wechsle in irgendeine Gestalt: Das befreit dich.]] },
+- In Wurzeln gefangen oder verlangsamt? Ab Stufe 10 (Bärengestalt): Wechsle in irgendeine Gestalt: Das befreit dich.]] },
 	},
 	PALADIN = {
 		{ "Was er kann", [[
@@ -222,7 +222,7 @@ Aspekt des Affen an (ab 4, Block D), bis du Aspekt des Falken hast. Mal des Jäg
 - 20: Gezielter Schuss auf 4 (dein großer Schuss), Aspekt des Geparden auf R (schnell laufen; nur zum Reisen: Trifft dich etwas, bist du 4 Sekunden benommen), Rückzug auf Z, Eiskältefalle auf V.
 - Aufspüren (Wildtiere aufspüren ab 1, später mehr Arten) zeigt alle Kreaturen einer Art auf deiner Minikarte. Es kann immer nur ein Aufspüren aktiv sein.
 - 26: Schnellfeuer auf Q. 30: Totstellen auf X (steh innerhalb von 6 Minuten wieder auf, sonst stirbst du wirklich), Aspekt des Wildtiers (Block D; ein Überleben-Jäger bekommt ihn auf eine Taste). 34: Sprengfalle übernimmt Shift-2.
-- 40: Schwere Rüstung: Lern es bei deinem Klassenlehrer, dann kannst du schwere Rüstung tragen.
+- 40: Panzer: Lern es bei deinem Klassenlehrer, dann kannst du Schwere Rüstung tragen.
 - Alle vier Fallen teilen sich eine Abklingzeit von 30 Sekunden.]] },
 		{ "Anfängerfehler", [[
 - Auf einen Gegner direkt neben dir schießen. Deine Schusswaffe oder dein Bogen funktioniert innerhalb von 8 Metern nicht (die „tote Zone“): Nutz Raptorstoß (5) oder geh einen Schritt zurück.
@@ -366,7 +366,7 @@ Ein **Totem** ist ein kleiner Gegenstand, den du auf den Boden stellst. Solange 
 - Vor Stufe 20 hat jedes Totem seine eigene Taste: Totem der Steinhaut (**Z**), Totem der Erdbindung (**V**), Totem der Steinklaue (**F**), Totem der Erdstärke (**Shift-X**), Totem der Verbrennung (**5**), Totem des Erdstoßes (**Shift-F**).
 - Ab Stufe 20 gibt dir das Spiel eine **Totemleiste**. Darauf wählst du ein Totem pro Element. Dann stellt eine Taste sie alle auf: **Ctrl-1** = Ruf der Elemente (20), **Ctrl-2** = Ruf der Urahnen (30), **Ctrl-3** = Ruf der Geister (40). Jeder stellt bis zu 4 Totems von seiner eigenen Seite der Totemleiste auf. Er hat 3 Sekunden Zauberzeit und kostet das Mana aller Totems, die er aufstellt.
 - **Shift-R** = Totemischer Ruf (22): bewegt deine Totems zu dir. Totemischer Rückruf (20, Block D) nimmt sie zurück und gibt dir ein Viertel ihres Manas zurück.
-Ein **Waffen-Buff** legt 60 Minuten lang Kraft auf deine Waffe. Du hast einen gleichzeitig. Waffe des Felsbeißers (1), Waffe der Flammenzunge (10), Waffe des Frostbrands (20) und Waffe des Windzorns (30) kommen auf deine eigenen Alt-Tasten (Block D). Wähl den, der zu deiner Spielweise passt. Seit dem 10. Nov. wirken Waffe des Windzorns und Totem des Windzorns zusammen (Blizzard).]] },
+Ein **Waffen-Buff** legt 60 Minuten lang Kraft auf deine Waffe. Du hast einen gleichzeitig. Waffe des Felsbeißers (1), Waffe der Flammenzunge (10), Waffe des Frostbrands (20) und Waffe des Windzorns (30) kommen auf deine eigenen Alt-Tasten (Block D). Wähl den, der zu deiner Spielweise passt. Seit dem 10. Nov. wirken Waffe des Windzorns und Totem des Windzorns (32, auf der Totemleiste, braucht das Lufttotem) zusammen (Blizzard).]] },
 		{ "Stufe 1-10: deine Tasten", [[
 - **1** = Blitzschlag (Stufe 1): dein wichtigster Angriffszauber. Mit dem Talent Sturmschlag (frühestens 25) bekommt Sturmschlag die Taste 1, und Blitzschlag wandert auf 3.
 - **C** = Welle der Heilung (1): deine große Heilung.
@@ -387,9 +387,9 @@ Waffen-Buff an (Block D), Blitzschlagschild an (Shift-Z). Totem der Verbrennung 
 - 12: Feuernova auf Shift-4, Reinigen auf Shift-Q (entfernt Magie von einem Gegner), Geist der Ahnen auf F3 (holt einen toten Freund zurück). 16: Vergiftung heilen auf Shift-C. 18: Totem des Erdstoßes auf Shift-F (entfernt Furcht, Bezauberung und Schlaf von deiner Gruppe).
 - 20: Geisterwolf auf R (3 Sekunden Zauberzeit, nur im Freien), Frostschock auf 4 (verlangsamt), Geringe Welle der Heilung auf F2 (schnelle Heilung), Totem des heilenden Flusses auf F4 (aus einer Quest; heilt deine Gruppe nach und nach; braucht das Wassertotem), Ruf der Elemente auf Ctrl-1.
 - 22: Krankheit heilen auf Shift-V, Totemischer Ruf auf Shift-R. 30: Totem der Erdung auf X (fängt einen schädlichen Zauber ab, der auf dich oder ein Gruppenmitglied in der Nähe zielt; keine Flächenzauber; braucht das Lufttotem aus der Quest auf Stufe 30), Ruf der Urahnen auf Ctrl-2. 32: Kettenblitzschlag auf Shift-1 (trifft mehrere Gegner).
-- 30: **Reinkarnation**: Wenn du stirbst, kannst du mit einem Knopf dort zurückkommen, wo du gefallen bist, mit 20 % Gesundheit und Mana. Es kostet ein **Ankh** (behalt eins in deinen Taschen; Spieler berichten, dass du es auch mit dem Perk Reagent Economy brauchst). Abklingzeit 1 Stunde.
-- 30: Astraler Rückruf: bringt dich zum Ort deines Ruhesteins (10 Sekunden Zauberzeit, nicht im Kampf). Abklingzeit 15 Minuten, getrennt von deinem Ruhestein.
-- 40: Kettenheilung auf Shift-2 (heilt mehrere Freunde), Ruf der Geister auf Ctrl-3.
+- 30: **Reinkarnation**: Wenn du stirbst, kannst du mit einem Knopf dort zurückkommen, wo du gefallen bist, mit 20 % Gesundheit und Mana. Es kostet ein **Ankh** (behalt eins in deinen Taschen; Spieler berichten, dass du es auch mit dem Perk Reagenzwirtschaft brauchst). Abklingzeit 1 Stunde.
+- 30: Astraler Rückruf (Block D): bringt dich zum Ort deines Ruhesteins (10 Sekunden Zauberzeit, nicht im Kampf). Abklingzeit 15 Minuten, getrennt von deinem Ruhestein.
+- 40: Kettenheilung auf Shift-2 (heilt mehrere Freunde), Ruf der Geister auf Ctrl-3. Panzer: Lern es bei deinem Klassenlehrer, dann kannst du Schwere Rüstung tragen.
 - Talente: Wasserschild (übernimmt Shift-Z), frühestens 20. Sturmschlag auf 1 (Blitzschlag wandert dann auf 3) und Totem der Manaflut auf F1, 25. Schnelligkeit der Natur auf Shift-3, 30. Springflut auf Shift-F1, und Blitzbeherrschung oder Zorn des Scharfsehers auf Q, 40.]] },
 		{ "Anfängerfehler", [[
 - Einen Schock nutzen, kurz bevor du unterbrechen musst. Erdschock (E), Flammenschock (2) und Frostschock (4) teilen sich eine Abklingzeit von 6 Sekunden. Nach Flammenschock hast du bis zu 6 Sekunden lang keine Unterbrechung.
@@ -893,7 +893,7 @@ Wenig Gesundheit: Welle der Heilung (**C**). Gegner zu nah: Totem der Erdbindung
 - 10: Blitzschlag (**1**), Erdschock (**E**, ab 4), Blitzschlagschild (**Shift-Z**, ab 8). Flammenschock (**2**), Totem der Verbrennung (**5**, aus einer Quest). Erste Talente: Konvektion, Erschütterung (passiv). Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen. Danach Feuernova (**Shift-4**) und Reinigen (**Shift-Q**) mit 12, Totem des Erdstoßes (**Shift-F**) mit 18.
 - 20: Frostschock (**4**), Geisterwolf (**R**), Ruf der Elemente (**Ctrl-1**). Elementarfokus (ein Talent, passiv). Danach Totemischer Ruf (**Shift-R**) mit 22. Erdgebunden (ein Talent) mit 25: Totem der Erdbindung (**V**) hält Gegner 5 Sekunden lang an ihrem Platz fest, nur in dem Moment, in dem du es aufstellst. Totem der glühenden Magma (Block D) mit 26.
 - 30: Ruf des Donners (ein Talent, passiv). Totem der Erdung (**X**), Ruf der Urahnen (**Ctrl-2**), Reinkarnation (passiv). Blitzschlag-Überladung (ein Talent, passiv). Danach Kettenblitzschlag (**Shift-1**) mit 32, Elementarfuror (ein Talent, passiv) mit 35.
-- 40: Blitzbeherrschung (**Q**, ein Talent): 15 Sekunden lang wird Blitzschlag 0,5 Sekunden schneller gewirkt, und Kettenblitzschlag hat keine Abklingzeit; Abklingzeit 3 Minuten. Ruf der Geister (**Ctrl-3**), Kettenheilung (**Shift-2**). Panzer beim Lehrer.
+- 40: Blitzbeherrschung (**Q**, ein Talent): 15 Sekunden lang wird Blitzschlag 0,5 Sekunden schneller gewirkt, und Kettenblitzschlag hat keine Abklingzeit; Abklingzeit 3 Minuten. Ruf der Geister (**Ctrl-3**), Kettenheilung (**Shift-2**). Panzer beim Lehrer: dann kannst du Schwere Rüstung tragen.
 - 50: stärkere Ränge von Blitzschlag, Kettenblitzschlag, Erdschock, Flammenschock, Feuernova und Totem der Verbrennung; nichts Neues für diese Rolle.
 - 60: wieder stärkere Ränge; nichts Neues für diese Rolle.
 **Anfängerfehler:**
@@ -916,7 +916,7 @@ Nach dem Kampf: Welle der Heilung (**C**). Notfall im Kampf: Geringe Welle der H
 - 10: Waffe des Felsbeißers (Block D), Blitzschlag (**1**), Erdschock (**E**, ab 4), Blitzschlagschild (**Shift-Z**, ab 8). Flammenschock (**2**), Totem der Verbrennung (**5**), Totem der Erdstärke (**Shift-X**), Waffe der Flammenzunge (Block D). Erste Talente: Donnernde Stöße und andere (passiv); Geistige Gewandtheit (passiv) ab 15. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen. Danach Feuernova (**Shift-4**) mit 12.
 - 20: Geisterwolf (**R**), Frostschock (**4**), Geringe Welle der Heilung (**F2**), Ruf der Elemente (**Ctrl-1**). Schamanistischer Fokus (ein Talent, passiv): Schocks und Blitzschlagschild kosten 45% weniger Mana. Danach Sturmschlag (**1**, ein Talent) mit 25. Schlaghagel (ein Talent, passiv) ab 25. Verbesserter Geisterwolf (ein Talent) ab 25: Geisterwolf wird schneller gewirkt (spontan mit beiden Punkten) und wirkt auch drinnen; die Guides nehmen ihn auf sehr unterschiedlichen Stufen. Totem der glühenden Magma (Block D) mit 26.
 - 30: Waffe des Windzorns (Block D). Verbesserter Sturmschlag und Waffen der Geister (Talente). Totem der Erdung (**X**), Ruf der Urahnen (**Ctrl-2**). Danach Totem des Windzorns mit 32 (keine Taste: nutz die Totemleiste), Kettenblitzschlag (**Shift-1**) mit 32, Waffe des Mahlstroms (ein Talent, passiv) mit 35.
-- 40: Zorn des Scharfsehers (**Q**, ein Talent): Du schlägst 25 Sekunden lang 30% schneller zu; nur deine Waffentreffer, nicht deine Zauber. Abklingzeit 3 Minuten. Nicht jeder Guide nimmt ihn mit 40: Manche gehen zuerst in Wiederherstellung, für Mana. Ruf der Geister (**Ctrl-3**), Panzer, eine stärkere Waffe des Windzorns. Danach Totem der luftgleichen Anmut mit 42 (keine Taste: nutz die Totemleiste).
+- 40: Zorn des Scharfsehers (**Q**, ein Talent): Du schlägst 25 Sekunden lang 30% schneller zu; nur deine Waffentreffer, nicht deine Zauber. Abklingzeit 3 Minuten. Nicht jeder Guide nimmt ihn mit 40: Manche gehen zuerst in Wiederherstellung, für Mana. Ruf der Geister (**Ctrl-3**), Panzer beim Lehrer (Schwere Rüstung), eine stärkere Waffe des Windzorns. Danach Totem der luftgleichen Anmut mit 42 (keine Taste: nutz die Totemleiste).
 - 50: stärkere Ränge von Waffe des Windzorns, Waffe des Felsbeißers, Erdschock, Blitzschlag und Totem der Erdstärke; nichts Neues für diese Rolle.
 - 60: wieder stärkere Ränge; nichts Neues für diese Rolle.
 **Anfängerfehler:**
@@ -938,7 +938,7 @@ Bevor du anfängst: Wasserschild (**Shift-Z**, ab 20). Totems aufstellen: Ruf de
 - 10: Welle der Heilung (**C**). Erste Talente: Verbesserte Welle der Heilung (eine schnellere Welle der Heilung), Gezeitenfokus (passiv). Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen. Danach Geist der Ahnen (**F3**, außerhalb eines Kampfes) mit 12, Vergiftung heilen (**Shift-C**) mit 16, Totem des Erdstoßes (**Shift-F**) mit 18.
 - 20: Geringe Welle der Heilung (**F2**), Totem des heilenden Flusses (**F4**, aus einer Quest), Ruf der Elemente (**Ctrl-1**), Geisterwolf (**R**). Wasserschild (**Shift-Z**, ein Talent): 3 Wasserkugeln; wenn du getroffen wirst oder einer deiner Zauber kritisch trifft, bekommst du pro Kugel 2% deines Manas zurück. Er hält 10 Minuten. Ab dann wirkt Shift-Z Wasserschild, nicht Blitzschlagschild. Danach Krankheit heilen (**Shift-V**) mit 22. Totem der Manaflut (**F1**, ein Talent) mit 25: gibt deiner Gruppe Mana zurück; Abklingzeit 5 Minuten. Totem der Manaquelle mit 26 (keine Taste: nutz die Totemleiste).
 - 30: Schnelligkeit der Natur (**Shift-3**, ein Talent): Dein nächster Naturzauber mit einer Zauberzeit unter 10 Sekunden ist spontan; Abklingzeit 3 Minuten. Pfad der Heilung (ein Talent, passiv). Totem der Erdung (**X**), Ruf der Urahnen (**Ctrl-2**), Reinkarnation (passiv). Danach Läuterung (ein Talent, passiv) mit 35, ein stärkeres Totem der Manaflut mit 38.
-- 40: Kettenheilung (**Shift-2**). Springflut (**Shift-F1**, ein Talent; du brauchst zuerst Pfad der Heilung): eine Heilung über 15 Sekunden, keine sofortige Heilung, und eine Kettenheilung, die du direkt auf dieses Ziel wirkst, heilt 25% mehr; Abklingzeit 12 Sekunden. Ruf der Geister (**Ctrl-3**), Panzer.
+- 40: Kettenheilung (**Shift-2**). Springflut (**Shift-F1**, ein Talent; du brauchst zuerst Pfad der Heilung): eine Heilung über 15 Sekunden, keine sofortige Heilung, und eine Kettenheilung, die du direkt auf dieses Ziel wirkst, heilt 25% mehr; Abklingzeit 12 Sekunden. Ruf der Geister (**Ctrl-3**), Panzer beim Lehrer (Schwere Rüstung).
 - 50: stärkere Ränge von Springflut, Kettenheilung, Welle der Heilung, Geringe Welle der Heilung, Totem der Manaflut und Totem des heilenden Flusses; nichts Neues für diese Rolle.
 - 60: wieder stärkere Ränge; nichts Neues für diese Rolle.
 **Anfängerfehler:**

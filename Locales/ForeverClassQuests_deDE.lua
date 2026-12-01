@@ -589,6 +589,7 @@ for k, v in pairs({
 	FDONOW_SUP_TIP_HEAD = "Was deine Klasse braucht",
 	FDONOW_SUP_SHARD_HINT = "Du bekommst einen, wenn ein Gegner, der EP gibt, durch deinen Seelendieb stirbt.",
 	FDONOW_SUP_AMMO_LOW = "Weniger als ein Stapel (200).",
+	FDONOW_SUP_LOOT_HINT = "Kein Händler verkauft das: Murlocs und Naga am Wasser lassen es fallen, oder kauf es im Auktionshaus.",
 	FDONOW_SUP_TIP_CLICK = "Klick: die nächsten Händler.",
 	FOV_LABEL_WEEK = "DIESE WOCHE",
 	FOV_TIP_CARD_WEEK = "Wann etwas zurückgesetzt wird, die Ereignisse von heute und für welche Schlachtzüge du gespeichert bist (wie /mh week).",

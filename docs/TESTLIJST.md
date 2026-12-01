@@ -34,7 +34,8 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
   naar Felhunter en op 40 naar Zevrost (Felsteed). Biedt hij je de quest echt aan?
 - [ ] Skyborne-druid (level 10): "Your class quests" toont een Teleport: Moonglade-keten. Horde: Muln Earthfury (Mulgore)
   → Turak (Thunder Bluff) → Dendrite (Moonglade). Alliance: Alfina Nightgaze (Dalaran) → Sheldras Moontree (Stormwind)
-  → Dendrite. Klopt de volgorde, en leer je echt Teleport: Moonglade?
+  → Dendrite. Klopt de volgorde, en leer je echt Teleport: Moonglade? (De teleport komt al bij het AANNEMEN van de
+  quest "Moonglade"; de keten moet daarna nog "naar Dendrite" tonen tot je inlevert.)
 - [ ] Hunter, Do this now onderin ("What your class uses"): de pijlen- of kogelregel noemt nu wat in je ammo-vak zit
   (bv. Rough Arrow), niet de beste pijl voor je level. Met een lege tas en leeg vak: de beste voor je level.
 - [ ] Marksmanship Hunter 25+ met Trueshot Aura: de kop in het volgorde-paneel zegt "Keep on (put back on when it runs
@@ -56,6 +57,8 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 - [ ] Priest die Levitate kent (34): idem, Light Feather onderin.
 - [ ] Warrior of Rogue met een boog/geweer en 150 pijlen: de regel onderin Do this now is NIET rood. Onder 20 oranje,
   bij 0 rood.
+- [ ] Priest healer ZONDER wand, alleen: de regel "Alone, nobody to heal?" zegt NIET meer "finish with your wand". Met
+  een wand in het ranged-vak wel.
 - [ ] MEET: Warrior op 8: koop Heroic Strike rank 2 en sleep niets. Toont je EIGEN knop nu rank 2 (muis erop)? Zo ja,
   dan klopt de nieuwe welkomstkaart-zin voor Warrior/Rogue.
 - [ ] MEET: sterf met een character van level 10 en lees wat de Spirit Healer vraagt (Resurrection Sickness? durability?).

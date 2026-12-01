@@ -5,6 +5,31 @@
 meer vijanden, When needed, class-quest-regel), pijl volgt de keten, trainer-melding (Cat Form → Shred), Train all tweede
 klik, beroepen-tools één keer. CurseForge → project → Description → Markdown → alles vervangen → opslaan.
 
+## ▶▶▶ 1 dec avond laat: ROBS FOUT "Wat druk je in" (Priest healer solo) — vaste ja (Sparring 01-12), NOG TE BOUWEN
+
+Rob (Willow; "Aaron" = addon), letterlijk: "Er staat nu volgorde nu. En daaronder krijgen we alleen niemand om te healen.
+Doen we eerst smite, mindblast en shadow with pain. En maak af met je wond. Behalve dat ik mijn wond er niet heb ... Maar
+wat moet ik nou precies doen? ... Of is dat fout van onze Aaron? En als het een fout van onze Aaron is, hebben we meer van
+dit soort fouten." Screenshot: Priest level 10, healer-richting, solo, nlNL. Opdracht Sparring:
+1. SOLO vs GROEP: niet in een groep → "Volgorde nu" = de solo-schadevolgorde, en de heal-volgorde wordt een regel "In een
+   groep: …"; in een groep andersom. Alle healer-richtingen (Priest Holy/Disc, Druid Resto, Shaman Resto, Paladin Holy).
+   Zoek ook andere plekken waar de rol-volgorde solo/groep niet volgt.
+2. WAND: "maak af met je wand" alleen met een wand in het ranged-vak.
+3. LAYOUT: een situatieregel met meerdere iconen + lange tekst overlapt de regel erboven (hoogte/uitlijning).
+4. Daarna een paneel-dump (zoals hunterA_dump.lua 30 nov) per class/richting, level 1-20, solo én groep: past de
+   volgorde, geen spell die je niet hebt, geen item dat je niet draagt, geen afgekapte/overlappende tekst. Melden.
+Wat ik al GEMETEN heb in de code (ForeverHowToPlay.lua, regelnummers 1 dec avond):
+- r.3215 `local healer = opt and opt.healer`; r.3241 healer houdt heals in de rij. ORDER_EXTRA r.2431 PRIEST
+  `solo = { Holy Fire, Smite, Penance, Mind Blast, Shadow Word: Pain }`, Shaman r.2503 `soloKey = FHOWTO_EARLY_SOLOSH_FMT`,
+  Druid r.2461 Wrath-regel FHOWTO_EARLY_SOLO_FMT (healer = true).
+- r.3950-3962: de solo-regel (max 3 iconen) gebruikt FHOWTO_EARLY_SOLOB_FMT = "Alone, nobody to heal? %s, then finish
+  with your wand." ZONDER wand-check. De losse wand-regel r.3883 gebruikt wél `HasWand()` (r.~3860-3882, slot 18,
+  ItemWeaponSubclass Wand 19). ✅ Fix 2 GEBOUWD (1 dec avond): SOLOB alleen als HasWand(), anders SOLOSH ("Alone,
+  nobody to heal? %s."). Niet in het spel gezien. Andere wand-zinnen: r.3883 had de check al.
+- Groep-check: nog niets in deze functie (geen IsInGroup); de volgorde-rij komt uit de rol-tekst (RoleOrderSecs) +
+  data.seq. Het paneel: OrderPanel, rijen data.seq / data.situ / data.orderNotes (r.~4880-4940).
+- Layout: de situ-rijen worden in het paneel getekend rond r.4880-4990 (rijhoogte per regel met iconen).
+
 ## ▶▶▶ 1 dec avond (Bouwchat 01-12 (5)): controleronde op de delta sinds v5.14.0 (bfc36c0), per class A+B
 
 Opdracht Sparring 01-12 (onder Robs go): alleen de tekst die sinds 5.14.0 bij kwam; A (met voordeur) en B (zonder,
@@ -56,7 +81,21 @@ Stand per class:
   Warnam is een vrouw) en "on Zephras Isle the trainer does both" (Genn).
   Vertaald (mh-writer). Open: esMX noemt Lockpicking "Forzar cerraduras" (ForeverClassQuests_esMX r.203) én "Ganzúa"
   (ForeverHowToPlay_esMX) — SkillLine 633 esMX meten.
-- ⏳ Shaman loopt. Daarna Druid.
+- ✅ Rogue gecommit 33ee73e.
+- ✅ Shaman (A 2F/7T, B 2F/4T). Gerepareerd (A+B eens): de/fr perk-naam Reagenzwirtschaft / Économie des composants
+  (DB2 1225503); Windfury Totem "(32, on the totem bar, needs the Air Totem)"; Astral Recall "(block D)". Ook (A F2 +
+  mijn open punt van vanmiddag, DB2 GEMETEN): Mail-namen es "Mallas", mx "Malla", pt "Malha", de "Panzer" (trainer,
+  SpellName 8737) / "Schwere Rüstung" (vaardigheid) — ook de Hunter-regel deDE. En "40: Mail" in de Shaman-klasseregel
+  (A T6; zelfde DB2-feit als bij de Hunter, Sparring koos dat daar). Vertaling loopt.
+- ✅ Druid (A 1F/5T, B 0F/5T). Gerepareerd (A+B eens): Skyborne-keten "moonglade" `untilDone` (de teleport komt bij het
+  AANNEMEN van de laatste quest, dus de keten loopt tot die is ingeleverd; ForeverClassQuests StepRaw); Teleport:
+  Moonglade "from a quest …"; Feral Swiftness "15 at the earliest" + Dash "R in Cat Form"; "Stuck in roots … From level
+  10 (Bear Form)". Vertaling loopt.
+  Één helper: Maple Seed rood zonder "For Rebirth" (B T4); Alfina-stap misschien overbodig (A T4: meten of Sheldras
+  "Moonglade" ook zonder Child of Nature geeft); Balance 32+ label "Eclipse (3 points)?" kort (A T5, oud).
+  Vertaald. Nog meten: questnaam "Child of Nature" (94911/94912) per taal (staat Engels); deDE "Moonglade"/"Nighthaven"
+  Engels in de packs — AreaTable 493 / 7. deDE meten (Thunder Bluff blijft daar Engels, dus kan kloppen).
+- CONTROLERONDE KLAAR voor alle 9 classes. Daarna: Robs fout hierboven (fix 1, 3, dump), stable masters nieuwe gebieden.
 
 ### 🗳️ Keuzes voor Rob (controleronde) — Sparring legt ze hem voor
 Hunter (elk door één helper gevonden, niet gerepareerd):
@@ -115,6 +154,13 @@ Warrior:
 - "A miss or a dodge gives no Rage": wiens dodge? Voorstel "A swing of yours that misses, or that the enemy dodges or
   parries" (A T4).
 - ✅ Skyborne/Genn en "him": gerepareerd (zie Rogue).
+Shaman:
+- ✅ GEBOUWD (Sparring: "optie a", "oranje bij 1"): Fish Oil/Scales tooltip-hint FDONOW_SUP_LOOT_HINT; klik alleen naar
+  verkopers van een rode/oranje regel mét winkel (SupClickKey, ForeverDoNow); Ankh oranje bij 1, rood bij 0.
+- Reincarnation zonder Ankh kan je laten vastzitten tot je opnieuw inlogt (spelers 20/29 nov) (A T7 + B T4, optioneel).
+- FWIW_REAGENTS_B zegt dat de Ankh met de perk niet meer nodig is; spelers melden van wel (B buiten scope).
+- esES/esMX Warrior/Paladin "Peto de malla" / "Malla de placas" (Plate Mail) niet als clientnaam gemeten (writer zag
+  het; SpellName 750 Plate Mail es/mx meten).
 Rogue (één helper):
 - Blinding Powder: recept bij de trainer op 34, Poisons 150 (gidsen), Fadeleaf is een kruid (A T3).
 - Horde: Poisons leer je pas aan het eind bij Serge Hinott (quest 2480) (A T1).

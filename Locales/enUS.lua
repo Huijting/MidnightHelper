@@ -6101,6 +6101,9 @@ ns._mhLocales.enUS = {
 	FDONOW_SUP_TIP_HEAD = "What your class uses",
 	FDONOW_SUP_SHARD_HINT = "You get one when an enemy that gives XP dies to your Drain Soul.",
 	FDONOW_SUP_AMMO_LOW = "Less than one stack (200).",
+	-- Shaman Shiny Fish Scales / Fish Oil (1 Dec 2026, controleronde Shaman A T2 + B T1): no vendor; murlocs and naga drop
+	-- them (B: Wowhead Forever + other databases + 2 players; Fish Oil can also be fished).
+	FDONOW_SUP_LOOT_HINT = "No vendor sells this: murlocs and naga near water drop it, or buy it at the Auction House.",
 	FDONOW_SUP_TIP_CLICK = "Click: the nearest sellers.",
 	FOV_DETAILS = "Details",
 	FOV_LABEL_TRAINER = "AT YOUR CLASS TRAINER",

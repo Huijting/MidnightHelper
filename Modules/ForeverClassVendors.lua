@@ -300,7 +300,9 @@ local SOUL_SHARD = 6265 -- ItemSparse wowf 70862, docs/forever/CLIENT_NAMES_FORE
 -- MAGE (1 Dec 2026, controleronde Mage A T6 + B T7; Sparring for Rob: "ja"): Slow Fall 130 -> Light Feather 17056
 -- (SpellReagents, GEMETEN by B), shown once you know Slow Fall; no seller click.
 -- PRIEST (same day, controleronde Priest A T1 + B F1): Levitate 1706 -> Light Feather 17056 (SpellReagents, level 34).
-local MADE_SUPPLIES = { ROGUE = { { 2094, 5530 } }, SHAMAN = { { 131, 17057 }, { 546, 17058 } }, MAGE = { { 130, 17056 } },
+-- 3rd field = a hint key for the tooltip when the row is red/orange (Shaman: controleronde A T2 + B T1, "optie a").
+local MADE_SUPPLIES = { ROGUE = { { 2094, 5530 } },
+	SHAMAN = { { 131, 17057, "FDONOW_SUP_LOOT_HINT" }, { 546, 17058, "FDONOW_SUP_LOOT_HINT" } }, MAGE = { { 130, 17056 } },
 	PRIEST = { { 1706, 17056 } } }
 function ns.ForeverClassSupplies()
 	if not ns.IsForeverClassVendLineOn() then
@@ -316,8 +318,11 @@ function ns.ForeverClassSupplies()
 	end
 	local key = (token == "ROGUE") and "thief" or "reagent"
 	for _, n in ipairs((Needs())) do
+		-- Ankh 17030 (1 Dec 2026, controleronde Shaman A T3; Sparring for Rob): Reincarnation has a 1-hour cooldown, so
+		-- orange only at 1, red at 0 (under 5 was too strict).
+		local low = (n.item == 17030) and 2 or LOW
 		out[#out + 1] = { item = n.item, name = ItemName(n.item) or ("#" .. n.item), have = n.have,
-			state = (n.have == 0 and "red") or (n.have < LOW and "low") or "ok", key = key, kind = "reagent" }
+			state = (n.have == 0 and "red") or (n.have < low and "low") or "ok", key = key, kind = "reagent" }
 	end
 	-- Reagents you make or find yourself (no seller, so not in FOREVER_CLASS_REAGENTS, whose lines name the nearest seller):
 	-- only on this line, without a click. Blind 2094 -> Blinding Powder 5530 (SpellReagents wowf 71139, GEMETEN 1 Dec).
@@ -325,7 +330,7 @@ function ns.ForeverClassSupplies()
 		if Knows(x[1]) then
 			local n = Count(x[2])
 			out[#out + 1] = { item = x[2], name = ItemName(x[2]) or ("#" .. x[2]), have = n,
-				state = (n == 0 and "red") or (n < LOW and "low") or "ok", kind = "reagent" }
+				state = (n == 0 and "red") or (n < LOW and "low") or "ok", kind = "reagent", hint = x[3] }
 		end
 	end
 	local kind = ns.ForeverAmmoKind()

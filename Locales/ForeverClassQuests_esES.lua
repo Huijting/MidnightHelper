@@ -632,6 +632,7 @@ for k, v in pairs({
 	FDONOW_SUP_TIP_HEAD = "Lo que usa tu clase",
 	FDONOW_SUP_SHARD_HINT = "Consigues uno cuando un enemigo que da PE muere con tu Drenar alma.",
 	FDONOW_SUP_AMMO_LOW = "Menos de una pila (200).",
+	FDONOW_SUP_LOOT_HINT = "Ningún vendedor lo vende: los múrlocs y los naga cerca del agua lo sueltan, o cómpralo en la Casa de subastas.",
 	FDONOW_SUP_TIP_CLICK = "Clic: los vendedores más cercanos.",
 	FOV_LABEL_WEEK = "ESTA SEMANA",
 	FOV_TIP_CARD_WEEK = "Reinicios, los eventos de hoy y tus bandas bloqueadas (lo mismo que /mh week).",

@@ -106,18 +106,18 @@ Une **forme** est l'une de ces apparences. Dans une forme, beaucoup de tes touch
 		{ "Ordre simple (forme normale)", [[
 Marque du fauve (Shift-X) et Epines (Shift-Z, dès 6) avant un combat. D'abord Eclat lunaire (2), puis Colère (1) jusqu'à ce que l'ennemi soit mort. Peu de vie ? Récupération (F4) ou Toucher guérisseur (C).]] },
 		{ "Ce qui vient plus tard", [[
-- 10 : Téléportation : Reflet-de-Lune (bloc D). C'est un aller simple : retour avec ta Pierre de foyer, ou avec le maître de vol des druides à Havrenuit.
+- 10 : Téléportation : Reflet-de-Lune, via une quête : tu l'apprends dès que tu acceptes la quête « Reflet-de-Lune » (sur le chemin de la Forme d’ours ; éolides : après « Child of Nature »). Il va sur tes propres touches Alt (bloc D). C'est un aller simple : retour avec ta Pierre de foyer, ou avec le maître de vol des druides à Havrenuit.
 - 12 : Rétablissement sur F2 (soin rapide). Ressusciter sur F3 : ramène un ami mort, seulement hors combat.
 - 16 : Forme aquatique (via une quête) sur R quand tu nages. 18 : Lucioles sur 5 (marche dans la plupart des formes, mais pas en Forme de voyage ni en Forme aquatique), Hibernation sur Shift-Q.
 - 20 : Forme de félin (via une quête) sur Ctrl-2, avec Griffe, Déchirure et Rôder ; Lambeau, tu l'achètes chez ton maître de classe. Charge farouche sur E (un talent, au plus tôt au niveau 20). Feu stellaire sur 3. En combat, F3 devient Renaissance : il lui faut une graine (Graine d'érable au début) et elle a un cooldown de 30 minutes.
-- La Forme de félin n'est pas plus rapide toute seule. Le talent Célérité farouche la rend 15 % ou 30 % plus rapide. Célérité (26) : 50 % plus rapide pendant 15 secondes.
+- La Forme de félin n'est pas plus rapide toute seule. Le talent Célérité farouche (au plus tôt au niveau 15) la rend 15 % ou 30 % plus rapide. Célérité (R en Forme de félin, dès 26) : 50 % plus rapide pendant 15 secondes.
 - 30 : Forme de voyage sur R (40 % plus rapide, seulement en extérieur ; les guides disent que tu peux cueillir des herbes sans la quitter), Tranquillité sur Q. 40 : Forme d’ours redoutable (remplace Forme d’ours sur Ctrl-1), Innervation sur F1.
 - 44 : Ecorce sur Z, dans toutes les formes.]] },
 		{ "Erreurs de débutant", [[
 - Appuyer sur un soin alors que tu es dans une forme. Tes soins ne marchent que sous ta forme normale, pas en Forme d’ours, Forme de félin, Forme aquatique ou Forme de voyage. Quitte d'abord la forme : appuie encore une fois sur la même touche de forme (Ctrl-1 pour l'ours, Ctrl-2 pour le félin). Ou appuie sur **C** : en Forme d’ours ou Forme de félin, tu quittes la forme et tu te mets Récupération (sur la disposition 12 x 4, dès le niveau 36 en Forme d’ours, **C** est Régénération frénétique : tu restes en ours).
 - En Forme de sélénien (un talent, au plus tôt au niveau 40), tes sorts d'attaque marchent, mais pas tes soins.
 - Ce qui marche dans une forme : les potions, Ecorce, Lucioles et ton sort racial.
-- Pris dans des racines ou ralenti ? Prends n'importe quelle forme : ça te libère.]] },
+- Pris dans des racines ou ralenti ? Dès le niveau 10 (Forme d’ours), prends n'importe quelle forme : ça te libère.]] },
 	},
 	PALADIN = {
 		{ "Ce qu'il fait", [[
@@ -367,7 +367,7 @@ Un **totem** est un petit objet que tu poses au sol. Tant qu'il reste debout, il
 - Avant le niveau 20, tes totems ont chacun leur propre touche : Totem de Peau de pierre (**Z**), Totem de lien terrestre (**V**), Totem de Griffes de pierre (**F**), Totem de Force de la Terre (**Shift-X**), Totem incendiaire (**5**), Totem de Séisme (**Shift-F**).
 - À partir du niveau 20, le jeu te donne une **Barre de totems**. Dessus, tu choisis un totem par élément. Ensuite, une seule touche les pose tous : **Ctrl-1** = Appel des éléments (20), **Ctrl-2** = Appel des ancêtres (30), **Ctrl-3** = Appel des esprits (40). Chacun pose jusqu'à 4 totems depuis sa propre page de la Barre de totems. Il a 3 secondes d'incantation et coûte le mana de tous les totems qu'il pose.
 - **Shift-R** = Appel totémique (22) : déplace tes totems jusqu'à toi. Rappel totémique (20, bloc D) les reprend et te rend un quart de leur mana.
-Un **buff d'arme** donne de la puissance à ton arme pendant 60 minutes. Tu en as un à la fois. Arme Croque-roc (1), Arme Langue de feu (10), Arme de givre (20) et Arme Furie-des-vents (30) vont sur tes propres touches Alt (bloc D). Choisis celui qui va avec ta façon de jouer. Depuis le 10 nov., Arme Furie-des-vents et Totem Furie-des-vents marchent ensemble (Blizzard).]] },
+Un **buff d'arme** donne de la puissance à ton arme pendant 60 minutes. Tu en as un à la fois. Arme Croque-roc (1), Arme Langue de feu (10), Arme de givre (20) et Arme Furie-des-vents (30) vont sur tes propres touches Alt (bloc D). Choisis celui qui va avec ta façon de jouer. Depuis le 10 nov., Arme Furie-des-vents et Totem Furie-des-vents (32, sur la Barre de totems, demande le Totem d'air) marchent ensemble (Blizzard).]] },
 		{ "Niveaux 1-10 : tes boutons", [[
 - **1** = Eclair (niveau 1) : ton principal sort d'attaque. Avec le talent Courroux naturel (au plus tôt au niveau 25), Courroux naturel prend la touche 1, et Eclair passe sur 3.
 - **C** = Vague de soins (1) : ton gros soin.
@@ -388,9 +388,9 @@ Buff d'arme actif (bloc D), Bouclier de foudre actif (Shift-Z). Pose le Totem in
 - 12 : Nova de feu sur Shift-4, Expiation sur Shift-Q (retire la magie d'un ennemi), Esprit ancestral sur F3 (ramène un ami mort). 16 : Guérison du poison sur Shift-C. 18 : Totem de Séisme sur Shift-F (retire la peur, le charme et le sommeil de ton groupe).
 - 20 : Loup fantôme sur R (3 secondes d'incantation, seulement en extérieur), Horion de givre sur 4 (ralentit), Vague de soins inférieurs sur F2 (soin rapide), Totem guérisseur sur F4 (via une quête ; soigne ton groupe petit à petit ; demande le Totem d'eau), Appel des éléments sur Ctrl-1.
 - 22 : Guérison des maladies sur Shift-V, Appel totémique sur Shift-R. 30 : Totem de Glèbe sur X (attrape un sort nuisible visé sur toi ou sur un membre du groupe proche ; pas les sorts de zone ; demande le Totem d'air de la quête de niveau 30), Appel des ancêtres sur Ctrl-2. 32 : Chaîne d'éclairs sur Shift-1 (frappe plusieurs ennemis).
-- 30 : **Réincarnation** : quand tu meurs, un bouton te permet de revenir là où tu es tombé, avec 20 % de vie et de mana. Ça coûte un **Ankh** (gardes-en un dans tes sacs ; des joueurs disent qu'il le faut même avec l'avantage Reagent Economy). Cooldown de 1 heure.
-- 30 : Rappel astral : t'emmène à l'endroit de ta Pierre de foyer (10 secondes d'incantation, pas en combat). Cooldown de 15 minutes, séparé de ta Pierre de foyer.
-- 40 : Salve de guérison sur Shift-2 (soigne plusieurs amis), Appel des esprits sur Ctrl-3.
+- 30 : **Réincarnation** : quand tu meurs, un bouton te permet de revenir là où tu es tombé, avec 20 % de vie et de mana. Ça coûte un **Ankh** (gardes-en un dans tes sacs ; des joueurs disent qu'il le faut même avec l'avantage Économie des composants). Cooldown de 1 heure.
+- 30 : Rappel astral (bloc D) : t'emmène à l'endroit de ta Pierre de foyer (10 secondes d'incantation, pas en combat). Cooldown de 15 minutes, séparé de ta Pierre de foyer.
+- 40 : Salve de guérison sur Shift-2 (soigne plusieurs amis), Appel des esprits sur Ctrl-3. Mailles : apprends-les chez ton maître de classe, ensuite tu peux porter des armures de mailles.
 - Talents : Bouclier d’eau (prend Shift-Z), au plus tôt au niveau 20. Courroux naturel sur 1 (Eclair passe alors sur 3) et Totem de Vague de mana sur F1 (à partir du Rang 4 : Totem de vague de mana), 25. Rapidité de la nature sur Shift-3, 30. Remous sur Shift-F1, et Maîtrise de la foudre ou Rage long-voyante sur Q, 40.]] },
 		{ "Erreurs de débutant", [[
 - Utiliser un horion juste avant de devoir interrompre. Horion de terre (E), Horion de flammes (2) et Horion de givre (4) partagent un même cooldown de 6 secondes. Après Horion de flammes, tu n'as plus d'interruption pendant 6 secondes au plus.

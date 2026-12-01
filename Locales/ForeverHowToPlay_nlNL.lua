@@ -97,18 +97,18 @@ Een **form** is zo'n vorm. In een form doen veel van je toetsen iets anders. MH'
 		{ "Simpele volgorde (caster)", [[
 Mark of the Wild (Shift-X) en Thorns (Shift-Z, vanaf 6) op vóór een gevecht. Eerst Moonfire (2), dan Wrath (1) tot de vijand dood is. Weinig health? Rejuvenation (F4) of Healing Touch (C).]] },
 		{ "Wat er later komt", [[
-- 10: Teleport: Moonglade (blok D). Het is enkele reis: terug met je Hearthstone, of met de druid-flight master in Nighthaven.
+- 10: Teleport: Moonglade, uit een quest: je leert hem zodra je de quest "Moonglade" aanneemt (op weg naar Bear Form; Skyborne: na "Child of Nature"). Hij komt op je eigen Alt-toetsen (blok D). Het is enkele reis: terug met je Hearthstone, of met de druid-flight master in Nighthaven.
 - 12: Regrowth op F2 (snelle heal). Revive op F3: brengt een dode vriend terug, alleen buiten een gevecht.
 - 16: Aquatic Form (uit een quest) op R als je zwemt. 18: Faerie Fire op 5 (werkt in de meeste forms, maar niet in Travel of Aquatic Form), Hibernate op Shift-Q.
 - 20: Cat Form (uit een quest) op Ctrl-2, met Claw, Rip en Prowl; Shred koop je bij je trainer. Feral Charge op E (een talent, op z'n vroegst 20). Starfire op 3. In een gevecht wordt F3 Rebirth: die heeft een zaadje nodig (eerst Maple Seed) en een cooldown van 30 minuten.
-- Cat Form is uit zichzelf niet sneller. Het talent Feral Swiftness maakt hem 15% of 30% sneller. Dash (26): 15 seconden lang 50% sneller.
+- Cat Form is uit zichzelf niet sneller. Het talent Feral Swiftness (op z'n vroegst 15) maakt hem 15% of 30% sneller. Dash (R in Cat Form, vanaf 26): 15 seconden lang 50% sneller.
 - 30: Travel Form op R (40% sneller, alleen buiten; volgens de gidsen kun je kruiden plukken zonder eruit te gaan), Tranquility op Q. 40: Dire Bear Form (vervangt Bear Form op Ctrl-1), Innervate op F1.
 - 44: Barkskin op Z, in elke form.]] },
 		{ "Beginnersfouten", [[
 - Een heal indrukken terwijl je in een form zit. Je heals werken alleen in je gewone vorm, niet in Bear, Cat, Aquatic of Travel Form. Ga eerst uit de form: druk dezelfde form-toets nog eens in (Ctrl-1 voor de beer, Ctrl-2 voor de kat). Of druk op **C**: in Bear of Cat Form ga je dan uit de form en zet je Rejuvenation op jezelf (op de 12 x 4-indeling is **C** vanaf level 36 in Bear Form Frenzied Regeneration: je blijft een beer).
 - In Moonkin Form (een talent, op z'n vroegst level 40) werken je aanvalsspells wel, maar je heals niet.
 - Wat wél werkt in een form: potions, Barkskin, Faerie Fire en je race-spell.
-- Vast in wortels of vertraagd? Ga in een willekeurige form: dan ben je vrij.]] },
+- Vast in wortels of vertraagd? Vanaf level 10 (Bear Form): ga in een willekeurige form: dan ben je vrij.]] },
 	},
 	PALADIN = {
 		{ "Wat hij doet", [[
@@ -358,7 +358,7 @@ Een **totem** is een klein voorwerp dat je op de grond zet. Zolang hij staat, he
 - Voor level 20 heeft elke totem een eigen toets: Stoneskin (**Z**), Earthbind (**V**), Stoneclaw (**F**), Strength of Earth (**Shift-X**), Searing (**5**), Tremor (**Shift-F**).
 - Vanaf level 20 geeft het spel je een **totem bar**. Daarop kies je één totem per element. Dan zet één toets ze allemaal neer: **Ctrl-1** = Call of the Elements (20), **Ctrl-2** = Call of the Ancestors (30), **Ctrl-3** = Call of the Spirits (40). Elk zet tot 4 totems neer van zijn eigen pagina van de totem bar. Hij heeft een cast van 3 seconden en kost de mana van alle totems die hij neerzet.
 - **Shift-R** = Totemic Call (22): verplaatst je totems naar jou. Totemic Recall (20, blok D) haalt ze terug en geeft je een kwart van hun mana terug.
-Een **weapon buff** zet 60 minuten lang kracht op je wapen. Je hebt er één tegelijk. Rockbiter (1), Flametongue (10), Frostbrand (20) en Windfury (30) komen op je eigen Alt-toetsen (blok D). Kies degene die past bij hoe je speelt. Sinds 10 nov werken Windfury Weapon en Windfury Totem samen (Blizzard).]] },
+Een **weapon buff** zet 60 minuten lang kracht op je wapen. Je hebt er één tegelijk. Rockbiter (1), Flametongue (10), Frostbrand (20) en Windfury (30) komen op je eigen Alt-toetsen (blok D). Kies degene die past bij hoe je speelt. Sinds 10 nov werken Windfury Weapon en Windfury Totem (32, op de totem bar, heeft de Air Totem nodig) samen (Blizzard).]] },
 		{ "Level 1-10: je knoppen", [[
 - **1** = Lightning Bolt (level 1): je belangrijkste aanvalsspell. Met het talent Stormstrike (op z'n vroegst 25) neemt Stormstrike toets 1 over, en gaat Lightning Bolt naar 3.
 - **C** = Healing Wave (1): je grote heal.
@@ -380,8 +380,8 @@ Weapon buff aan (blok D), Lightning Shield aan (Shift-Z). Searing Totem (5) neer
 - 20: Ghost Wolf op R (cast van 3 seconden, alleen in de open lucht), Frost Shock op 4 (vertraagt), Lesser Healing Wave op F2 (snelle heal), Healing Stream Totem op F4 (uit een quest; healt je groep beetje bij beetje; heeft de Water Totem nodig), Call of the Elements op Ctrl-1.
 - 22: Cure Disease op Shift-V, Totemic Call op Shift-R. 30: Grounding Totem op X (vangt één schadelijke spell op die op jou of een groepslid in de buurt gericht is; geen spells op een gebied; heeft de Air Totem uit de quest van level 30 nodig), Call of the Ancestors op Ctrl-2. 32: Chain Lightning op Shift-1 (raakt meerdere vijanden).
 - 30: **Reincarnation**: als je doodgaat, kun je met een knop terugkomen waar je viel, met 20% health en mana. Het kost een **Ankh** (houd er een in je tassen; spelers melden dat je hem ook met de Reagent Economy-perk nodig hebt). Cooldown 1 uur.
-- 30: Astral Recall: brengt je naar de plek van je Hearthstone (cast van 10 seconden, niet in een gevecht). Cooldown 15 minuten, los van je Hearthstone.
-- 40: Chain Heal op Shift-2 (healt meerdere vrienden), Call of the Spirits op Ctrl-3.
+- 30: Astral Recall (blok D): brengt je naar de plek van je Hearthstone (cast van 10 seconden, niet in een gevecht). Cooldown 15 minuten, los van je Hearthstone.
+- 40: Chain Heal op Shift-2 (healt meerdere vrienden), Call of the Spirits op Ctrl-3. Mail: leer het bij je class trainer, dan kun je mail armor dragen.
 - Talents: Water Shield (neemt Shift-Z over), op z'n vroegst 20. Stormstrike op 1 (Lightning Bolt gaat dan naar 3) en Mana Tide Totem op F1, 25. Nature's Swiftness op Shift-3, 30. Riptide op Shift-F1, en Lightning Mastery of Rage of the Farseer op Q, 40.]] },
 		{ "Beginnersfouten", [[
 - Een shock gebruiken vlak voordat je moet interrupten. Earth Shock (E), Flame Shock (2) en Frost Shock (4) delen één cooldown van 6 seconden. Na Flame Shock heb je tot 6 seconden lang geen interrupt.

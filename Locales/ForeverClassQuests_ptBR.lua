@@ -594,6 +594,7 @@ for k, v in pairs({
 	FDONOW_SUP_TIP_HEAD = "O que a sua classe usa",
 	FDONOW_SUP_SHARD_HINT = "Você ganha um quando um inimigo que dá EXP morre com o seu Drenar Alma.",
 	FDONOW_SUP_AMMO_LOW = "Menos de uma pilha (200).",
+	FDONOW_SUP_LOOT_HINT = "Nenhum vendedor vende isso: murlocs e nagas perto da água deixam cair, ou compre na Casa de leilões.",
 	FDONOW_SUP_TIP_CLICK = "Clique: os vendedores mais próximos.",
 	FOV_LABEL_WEEK = "ESTA SEMANA",
 	FOV_TIP_CARD_WEEK = "Reinícios, os eventos de hoje e os seus bloqueios de raide (o mesmo que /mh week).",

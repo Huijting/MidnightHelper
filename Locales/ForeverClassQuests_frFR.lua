@@ -2322,6 +2322,7 @@ for k, v in pairs({
 	FDONOW_SUP_TIP_HEAD = "Ce que ta classe utilise",
 	FDONOW_SUP_SHARD_HINT = "Tu en obtiens un quand un ennemi qui donne des PX meurt sous ton Siphon d'âme.",
 	FDONOW_SUP_AMMO_LOW = "Moins d'une pile (200).",
+	FDONOW_SUP_LOOT_HINT = "Aucun marchand ne vend ça : les murlocs et les nagas près de l'eau le lâchent, ou achète-le à l'Hôtel des ventes.",
 	FDONOW_SUP_TIP_CLICK = "Clic : les marchands les plus proches.",
 	FOV_LABEL_WEEK = "CETTE SEMAINE",
 	-- not measured: the client's word for raid lockouts; written as plain French ("raids verrouillés")

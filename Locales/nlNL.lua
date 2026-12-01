@@ -5063,6 +5063,7 @@ ns._mhLocales.nlNL = {
 	FDONOW_SUP_TIP_HEAD = "Wat je class gebruikt",
 	FDONOW_SUP_SHARD_HINT = "Je krijgt er een als een vijand die XP geeft sterft aan je Drain Soul.",
 	FDONOW_SUP_AMMO_LOW = "Minder dan één stack (200).",
+	FDONOW_SUP_LOOT_HINT = "Geen verkoper heeft dit: murlocs en naga bij het water laten het vallen, of koop het in het Auction House.",
 	FDONOW_SUP_TIP_CLICK = "Klik: de dichtstbijzijnde verkopers.",
 	FOV_DETAILS = "Details",
 	FOV_LABEL_TRAINER = "BIJ JE CLASS-TRAINER",

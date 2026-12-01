@@ -245,11 +245,11 @@ end
 P.muln = { npc = "Muln Earthfury", id = 259118, m = 1412, x = 33.41, y = 22.57 }
 P.alfina = { npc = "Alfina Nightgaze", id = 270459, m = 1416, x = 11.71, y = 56.53 }
 P.sheldras = { npc = "Sheldras Moontree", id = 5504, m = 1453, x = 35.86, y = 67.36 }
-table.insert(CHAINS.DRUID, { key = "moonglade", spell = 18960, level = 10, faction = "Horde", races = SKYBORNE, quests = {
+table.insert(CHAINS.DRUID, { key = "moonglade", spell = 18960, untilDone = true, level = 10, faction = "Horde", races = SKYBORNE, quests = {
 	{ q = 94911, from = P.muln, to = P.turak },
 	{ q = 94913, from = P.turak, to = P.dendrite },
 } })
-table.insert(CHAINS.DRUID, { key = "moonglade", spell = 18960, level = 10, faction = "Alliance", races = SKYBORNE, quests = {
+table.insert(CHAINS.DRUID, { key = "moonglade", spell = 18960, untilDone = true, level = 10, faction = "Alliance", races = SKYBORNE, quests = {
 	{ q = 94912, from = P.alfina, to = P.sheldras },
 	{ q = 94914, from = P.sheldras, to = P.dendrite },
 } })
@@ -2978,7 +2978,9 @@ local function SalveLine(s)
 end
 
 local function StepRaw(c)
-	if c.spell and Known(c.spell) then
+	-- untilDone (1 Dec 2026, controleronde Druid A F1 + B T1): the spell comes when you ACCEPT the last quest (Skyborne
+	-- Moonglade: learn spell 19027 -> 18960, guides), so the chain runs until that quest is handed in.
+	if c.spell and not c.untilDone and Known(c.spell) then
 		return nil, "spell known"
 	end
 	local e = Current(c)
