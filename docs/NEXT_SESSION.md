@@ -23,7 +23,25 @@ Stand (bijwerken bij elke commit):
   FWIW_PETTRICKS_B (Beast Training-tab + Alliance-trainers). 7 talen (mh-writer), namen GEMETEN; niet gemeten en door
   de vertaler gekozen: "meeting stones", "dazed", Xao'tsu per taal, de/fr-NPC-namen (Wowhead gaf Engels). Hunter-punt
   10 (Find-categorieën) en de Growl-waarschuwing op Forever: open (zie boven).
-- VOLGENDE: F4 (Undead Charger, opnieuw uitzoeken), dan lijst Algemeen (rijden op 40 bovenaan).
+- F4 ONDERZOCHT (mh-research, rapport `C:\Users\RobHu\Tools\verhuizing\F4_undead_charger_2026-12-01.md`): de Forsaken
+  Charger-keten is compleet in Forever (12 quests 97174-97186, QuestV2 71139 GEMETEN; spelers + Blizzard-hotfix 25 nov
+  "Justice and Retribution"). Beloning mount 3001 / spell 1296534 (teach 1296537 geeft ook Journeyman Riding 33391).
+  Nieuwe NPC's: Zayus 5994, Nathanos 11878, evt. Alodan 246344. AFGELEID: inlevering 97182/97185 en gever 97183
+  (in dungeons). De opmerking in ForeverClassQuests.lua r.1210-1211 ("nothing after 97177") is achterhaald. NOG TE
+  BOUWEN (vaste ja, Sparring F4): de keten in ForeverClassQuests.lua + FCQ_OBJ-teksten in 7 talen + testpunt.
+- RIJDEN OP 40 ONDERZOCHT (rapport `C:\Users\RobHu\Tools\verhuizing\RIDING40_2026-12-01.md`): Apprentice Riding 33388
+  (teach 33389), Journeyman 33391; "Learning to Ride" = 9 quests, één per ras (97170, 97018, 97188, 97074, 97194, 97200,
+  97203, 97204, 97205 Skyborne), trainer/verkoper per ras met NPC-id + Zygor-coördinaten in het rapport; eerste mount
+  gratis, training ~100 g (90 bij Honored; serverfeit = "about"). ⚠️ CORRECTIE op Sparrings lijst: Blizzard 9 nov =
+  alleen de Warlock-quest op 40 (Felsteed) geeft riding; 25 nov = level 60 voor beide classes. Voor de Paladin op 40
+  GEEN Blizzard-regel, en spelers melden dat Alliance-paladins 33388 dan NIET kennen. Dus niet "nooit betalen" voor
+  paladins; niet alleen op 33388 vertrouwen. ERR_NO_RIDING_SKILL zegt in Forever nog "level 10": niet hergebruiken.
+- VOLGENDE (verse bouwchat): F4 bouwen, dan Algemeen 1 (Do this now-regel op 40 + Find-categorie "Riding trainer"). Onderzoek loopt
+  (mh-research, 1 dec middag): rapporten komen in `C:\Users\RobHu\Tools\verhuizing\F4_undead_charger_2026-12-01.md`
+  en `...\RIDING40_2026-12-01.md` — eerst daar kijken, niet opnieuw laten zoeken.
+- Open (vóór de controleronde Hunter, Sparring): meet de 4 ongemeten woorden in de Hunter-teksten per taal: "dazed"
+  en "meeting stone" (GlobalStrings of spell/object-naam in DB2), Xao'tsu en de de/fr-NPC-namen (Wowhead Forever met
+  locale of Creature-DB2; let op: Creature-DB2 Forever heeft alleen 189 pet-rijen).
 - F3 gedaan (Engels + vertaling in deze ronde): teleports/portals van de Portal Trainer van die stad (Wowhead Forever
   3567→Thuul 5958, 3561→Larimaine Purdue 2485, GEMETEN; class trainer niet = AFGELEID, testpunt). Code: LearnNow
   plakt FHOWTO_EARLY_PORTAL_FMT met de stadsnaam uit C_Map.GetAreaInfo (PORTAL_AREA). F4 (Undead Charger) nog open.
