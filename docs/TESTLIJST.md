@@ -25,15 +25,28 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 1 dec — FOREVER welkomstkaart "5 things to know" + Growl-waarschuwing (⚠️ HERSTART: nieuw bestand in de toc)
+
+- [ ] Een Forever-character van level 15 of lager (nieuw of bestaand): na het inloggen komt het welkomstvenster met de
+  kaart "5 dingen om te weten in WoW Forever": vijf knoppen met elk een zin ernaast.
+- [ ] Klik "Spell ranks", "Elite …", "Rested XP", "Resurrection Sickness": het MH-venster opent op What is what, op dat
+  onderwerp. "Riding trainers" opent Find met de rij-trainers.
+- [ ] Een character boven 15: de kaart komt NIET vanzelf; `/mh new` laat hem wel zien.
+- [ ] Hunter met pet (of Warlock met Voidwalker), in een groep met een ander, in een dungeon, Growl/Torment op autocast:
+  één melding midden in beeld "Your pet is taunting … Right-click it on the pet bar". Zet je autocast uit: de melding gaat weg.
+- [ ] `/mh pet` met je pet erbij: staat er per regel `autoEnabled=true/false` (of 1/nil)? En bij "verdict" de naam van
+  Growl/Torment? Stuur een screenshot: dat is de meting die nog ontbreekt.
+- [ ] Alleen (geen groep): geen melding. `/mh pet test` zegt waarom ("nobody else here").
+
 ## 1 dec — FOREVER Warlock: de buff-knop kiest de Voidwalker als je alleen bent (`/reload`)
 
-- [ ] Warlock van 10+ met de Voidwalker, ALLEEN, Soul Shard in de tas, geen demon bij je: het icoon zegt
+- [x] (Rob, 1 dec, 2 screenshots: goed) Warlock van 10+ met de Voidwalker, ALLEEN, Soul Shard in de tas, geen demon bij je: het icoon zegt
   "Geen pet bij je: Summon Voidwalker. Alleen: de Voidwalker vangt de klappen op." Klik = Voidwalker.
 - [ ] Zelfde, maar in een groep: "Summon Imp. In een groep: de Imp (meer health voor de hele groep)."
 - [ ] Alleen, zonder Soul Shard: "Summon Imp. Geen Soul Shard: de Imp heeft er geen nodig."
 - [ ] Roep alleen zelf een andere op (bv. de Imp of de Succubus), stuur hem weg (Dismiss): nu biedt het icoon DIE aan,
   zonder "Alleen:"-zin. Roep daarna de Voidwalker zelf op en stuur hem weg: weer de gewone keuze.
-- [ ] `/mh buffs` op de Warlock: een regel "demon: … (why: …); your own pick: …; in a group: …; Soul Shards (item 6265): N".
+- [x] (Rob, 1 dec: "Soul Shards (item 6265): 4") `/mh buffs` op de Warlock: een regel "demon: … (why: …); your own pick: …; in a group: …; Soul Shards (item 6265): N".
   Klopt het aantal shards met je tas?
 
 ## 1 dec — FOREVER Skill up: ook Mining, Herbalism, Skinning en Fishing (`/reload`)
@@ -2607,7 +2620,7 @@ Upgrade / Not now / Never). Afgevinkt met "(Rob, 19 nov)". De hulpregels ("typ /
       Ook als hij wegloopt, zolang hij binnen bereik is.
 - [x] ✅ (Rob in het spel, Forever, 21 nov, zie hierboven; macrovenster toonde "#showtooltip / /cast [@mouseover,help,nodead]
       Blessing of Wisdom") Muis op een ándere vriendelijke speler terwijl je iemand geselecteerd hebt: de knop zegent die onder de muis (muis gaat voor).
-- [ ] Niemand onder de muis en geen vriendelijk doelwit: de knop doet niets (geen zegen op jezelf).
+- [ ] Niemand onder de muis en geen vriendelijk doelwit: de knop doet niets (geen zegen op jezelf).  📝 Rob in het spel, 01-12-2026: ik denk dat ik dit op mijn paladin moet testen ?!?
 - [ ] `/mh blesstip`: regels "target now: …" en "the key runs: /cast [@mouseover,help,nodead] …; [@target,help,nodead] …".
       Typ het met een speler geselecteerd. Screenshot.
 - [ ] In een gevecht: de knop werkt met de laatste keuze van vóór het gevecht (MH kan hem dan niet bijwerken).
@@ -2670,7 +2683,7 @@ Nieuwe addon → **WoW helemaal herstarten** (in retail én in Forever). In de a
 - [x] ✅ (Rob in het spel, Forever, 21 nov: 3 antwoorden + een opmerking gezet; commando-knop en tellers niet apart genoemd)
       Per punt: Goed / Fout / Overslaan (nog een keer klikken = weg), een opmerkingenveld, en een knop per commando die
       het in je chatregel zet (dan Enter). De tellers bovenaan en links lopen mee.
-- [ ] "Nieuwste" / "Alles" bovenaan, Shift + muiswiel = groter/kleiner, slepen aan de titelbalk, Escape sluit.
+- [x] ✅ (Rob in het spel, 01-12-2026) "Nieuwste" / "Alles" bovenaan, Shift + muiswiel = groter/kleiner, slepen aan de titelbalk, Escape sluit.
 - [x] ✅ (Rob in het spel, Forever, 21 nov; GEMETEN: `run testlist_ingame read` las 3 resultaten uit de Forever-SV)
       Klaar: knop "Reload". Zeg het dan tegen de sparring; Claude leest je vinkjes en opmerkingen uit en zet ze hier.
 
@@ -2686,11 +2699,11 @@ Nieuwe addon → **WoW helemaal herstarten** (in retail én in Forever). In de a
 ## 🛡️ 20 nov — Forever: waarschuwing versleten uitrusting
 
 Nieuw bestand → **WoW helemaal herstarten**. Forever.
-- [ ] `/mh durability test`: een klein rood venster "Your gear is at N% - repair before you pull!", je meest versleten item,
+- [x] ✅ (Rob in het spel, 01-12-2026) `/mh durability test`: een klein rood venster "Your gear is at N% - repair before you pull!", je meest versleten item,
       en "Repair & sell: <naam>, <zone>, <afstand>" met een knop. Zet de knop de pijl? Screenshot.
 - [ ] Echt: speel tot je meest versleten item onder 25% zakt (of sterf een paar keer). Het venster komt één keer, niet in
       een gevecht (dan erna). Na repareren en weer zakken komt hij opnieuw.
-- [ ] Quiet helpers → "Warn when your gear is worn" uit = geen venster meer. `/mh durability` zegt wat MH zag.
+- [x] ✅ (Rob in het spel, 01-12-2026) Quiet helpers → "Warn when your gear is worn" uit = geen venster meer. `/mh durability` zegt wat MH zag.
 
 ## 🔧 20 nov — Forever: Repair & sell
 

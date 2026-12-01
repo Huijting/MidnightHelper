@@ -118,6 +118,8 @@ Modules\FastMark.lua
 Modules\FriendMarks.lua
 Modules\SavedVarCleanup.lua
 Modules\MidnightToast.lua
+# Pet taunt on autocast in a group (/mh pet, /mh pet test). Rob, 1 Dec 2026 via Sparring: "zeker doen".
+Modules\PetTauntProbe.lua
 Modules\Broker.lua
 # The quick bar (/mh bar), Forever buttons only: MH, reload, leave group, key block (Rob, 6 Nov 2026: "ja doe maar").
 Modules\QuickBar.lua

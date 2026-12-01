@@ -26,6 +26,8 @@ local PAD = 16
 
 -- Why the key card did or did not apply, the last time it was asked (for /mh new check).
 local keyWhy = "not asked yet"
+-- True while /mh new picks its cards: the "5 things" card then applies at any level (1 Dec 2026).
+local manualOpen = false
 
 local function InCombat()
 	return InCombatLockdown and InCombatLockdown()
@@ -109,6 +111,40 @@ local CARDS = {
 						ns.ForeverBarLayoutYes(_G.MidnightHelperNewChoices, "card")
 					end,
 				},
+			}
+		end,
+	},
+	-- Forever, per character: "5 things to know" (Rob, 1 Dec 2026, via Sparring 01-12, verbatim: "Ja, de welkomkaart is
+	-- een absolute topper."). One sentence per point, each with a button to the explanation MH already has (What is what
+	-- topics written from two agreeing research rounds; riding from RIDING40_2026-12-01.md, price "about"). Automatic only
+	-- for a new character (level 15 or lower); /mh new shows it on any Forever character (manualOpen).
+	{
+		id = "fivethings",
+		perChar = true,
+		head = "NEWC_FIVE_HEAD",
+		body = "NEWC_FIVE_BODY",
+		avail = function()
+			if not (ns.IS_FOREVER and ns.ForeverFocusWiwTopic) then
+				return false
+			end
+			return manualOpen or (UnitLevel and (UnitLevel("player") or 99) <= 15) or false
+		end,
+		buttons = function()
+			local function topic(id)
+				return function()
+					ns.ForeverFocusWiwTopic(id)
+				end
+			end
+			return {
+				{ text = ns:L("FWIW_RANKS_T"), line = ns:L("NEWC_FIVE_1"), click = topic("RANKS") },
+				{ text = ns:L("FWIW_ELITE_T"), line = ns:L("NEWC_FIVE_2"), click = topic("ELITE") },
+				{ text = ns:L("FWIW_REST_T"), line = ns:L("NEWC_FIVE_3"), click = topic("REST") },
+				{ text = ns:L("FWIW_SICK_T"), line = ns:L("NEWC_FIVE_4"), click = topic("SICK") },
+				{ text = ns:L("NEWC_FIVE_RIDE_BTN"), line = ns:L("NEWC_FIVE_5"), click = function()
+					if ns.ShowForeverFind then
+						ns.ShowForeverFind("shop", "riding")
+					end
+				end },
 			}
 		end,
 	},
@@ -1119,7 +1155,10 @@ function ns.NewChoicesSlash(arg)
 		end
 		return
 	end
-	local cards = Pick(false)
+	manualOpen = true
+	local okP, cards = pcall(Pick, false)
+	manualOpen = false
+	cards = okP and cards or {}
 	if #cards == 0 then
 		print(PREFIX .. ns:L("NEWC_NONE"))
 		return

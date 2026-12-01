@@ -23,9 +23,21 @@ Stand (bijwerken bij elke commit):
   (MBUFF_PET_WHY_SOLO/GROUP/NOSHARD, 7 talen + nl, zelf vertaald). Keuze onder nieuwe sleutel warlockDemon2: de oude
   bewaarde ook de Imp van level 1-9. Een summon telt alleen als keuze als hij afwijkt van het advies; het advies volgen
   wist de keuze. `/mh buffs` toont de beslissing. NIET in het spel gezien: testpunt TESTLIJST 1 dec.
-- OPEN, Robs ja via Sparring (letterlijk: "Ja, de welkomkaart is een absolute topper. En de goal [Growl] staat aan de
-  groep is ook absoluut een topper. Dus zeker doen."): welkomstkaart "5 things to know" (nieuw character) en de
-  Growl-waarschuwing op Forever. Eerst meten wat de Forever-client geeft.
+  ✅ Rob testte solo: goed (2 screenshots, via Sparring). Groep en geen-shard nog niet getest.
+- ✅ GEBOUWD, Robs ja via Sparring (letterlijk: "Ja, de welkomkaart is een absolute topper. En de goal [Growl] staat
+  aan de groep is ook absoluut een topper. Dus zeker doen."):
+  - Welkomstkaart "5 things to know" (NewChoices.lua id fivethings, per character, vanzelf t/m level 15, `/mh new`
+    altijd): ranks/trainer, elite, rested XP, doodgaan, sparen voor rijden; knoppen naar What is what-onderwerpen en
+    Find riding. Bewust NIET Sparrings "één vijand tegelijk / eten" (geen gemeten onderwerp) en niets uit Algemeen 3-9.
+    Vertaald door mh-writer (namen uit FWIW_* per pack); itIT-blok met Engelse namen (Forever-itIT-client is Engels).
+  - Growl-waarschuwing op Forever: PetTauntProbe.lua nu ook in MidnightHelper_Camelot.toc (⚠️ HERSTART). Taunts =
+    Growl 2649, Torment 3716, Suffering 17735 (Wowhead Forever-tooltips "Taunt…", GEMETEN 1 dec), op Forever ook op
+    NAAM (veel rank-id's). Geen rolcheck voor jezelf op Forever (hunter/warlock tanken niet: AFGELEID); rol "NONE"
+    van anderen = onbekend = toch melden. NIET GEMETEN: of GetPetActionInfo op Forever de autocast-vlag geeft (1/nil
+    of true/false; beide geaccepteerd) → testpunt `/mh pet`.
+- In-game testlijst ververst (1 dec 15:38, was 21 nov); Robs 4 vinkjes uit het spel eerst in TESTLIJST gezet.
+- OPEN, Robs ja via Sparring ("En ja op je vraag over die region-regel onderin de do-this naam"): class-reagents in
+  de onderste rij van Do this now (shards, ammo, runes …), rood bij bijna op.
 - LOOPT: tweede ronde Algemeen 3-9 + Riding (mh-research, zonder ronde 1), en gaten-check Warlock/Paladin en
   Mage/Priest (rapporten komen in de scratchpad, worden naar `C:\Users\RobHu\Tools\verhuizing\` gekopieerd).
 - ✅ GEDAAN + gepusht (commit "Hunter beginner questions …"): F1 (Priest: Fear Ward-zin weg), F2 (Warlock: Ritual of

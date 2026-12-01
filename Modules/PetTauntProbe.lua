@@ -79,6 +79,48 @@ local PET_TAUNTS = {
 	[17735] = "Suffering (warlock Voidwalker)",
 }
 
+--- WoW Forever (1 Dec 2026, Rob via Sparring 01-12, verbatim: "En de goal [Growl] staat aan de groep is ook absoluut
+--- een topper. Dus zeker doen."). Three pet taunts, each tooltip GEMETEN on Wowhead Forever (1 Dec 2026):
+---     Growl     2649   "Taunt the target, increasing the likelihood the creature will focus attacks on you."
+---     Torment   3716   "Taunts the creature, increasing the chance that it will attack the Voidwalker." (level 10)
+---     Suffering 17735  "Taunts all enemies within 10 yards ..." (level 24)
+--- Each has many rank ids in Forever (SpellName wowf 71139: Growl 17 rows, Torment 20, Suffering 12), and which id
+--- the pet bar reports per rank is not measured. So on Forever the pet bar is ALSO matched by name: the client's own
+--- name of these three ids (any language). On retail nothing changes.
+--- NOT MEASURED on Forever: whether GetPetActionInfo returns the autocast flag there (Rob: `/mh pet` with a pet out).
+local FOREVER_TAUNT_IDS = { 2649, 3716, 17735 }
+
+local function SpellNameOf(id)
+	if C_Spell and C_Spell.GetSpellName then
+		local ok, n = pcall(C_Spell.GetSpellName, id)
+		if ok and type(n) == "string" then
+			return n
+		end
+	end
+	if GetSpellInfo then
+		local ok, n = pcall(GetSpellInfo, id)
+		if ok and type(n) == "string" then
+			return n
+		end
+	end
+	return nil
+end
+
+--- Is this pet bar slot a taunt? By id (both games), and on Forever also by name.
+local function IsPetTaunt(sid, name)
+	if sid and PET_TAUNTS[sid] then
+		return true
+	end
+	if ns.IS_FOREVER and type(name) == "string" and not Secret(name) then
+		for _, id in ipairs(FOREVER_TAUNT_IDS) do
+			if SpellNameOf(id) == name then
+				return true
+			end
+		end
+	end
+	return false
+end
+
 function ns.PrintPetTauntProbe()
 	local p = Prefix()
 	print(p .. " pet taunt probe")
@@ -131,8 +173,8 @@ function ns.PrintPetTauntProbe()
 				i, tostring(Secret(name) and "<secret>" or name),
 				State(autoAllowed), State(autoEnabled), State(spellID)))
 			local sid = (not Secret(spellID)) and tonumber(spellID) or nil
-			if sid and PET_TAUNTS[sid] then
-				taunt = { slot = i, id = sid, label = PET_TAUNTS[sid], on = autoEnabled }
+			if IsPetTaunt(sid, name) then
+				taunt = { slot = i, id = sid, label = (sid and PET_TAUNTS[sid]) or tostring(name), on = autoEnabled }
 			end
 		end
 	end
@@ -283,7 +325,9 @@ local function TankInGroup()
 		local u = units[i]
 		if UnitExists(u) then
 			local ok, role = pcall(UnitGroupRolesAssigned, u)
-			if ok and role ~= nil and not Secret(role) then
+			-- Forever (1 Dec 2026): a group made by hand has no roles ("NONE"); that is "not known", not "no tank", so
+			-- it does not count as read there (Sparring: warn "met een tank in de groep of zonder rolinfo").
+			if ok and role ~= nil and not Secret(role) and not (ns.IS_FOREVER and role == "NONE") then
 				n = n + 1
 				if role == "TANK" then
 					return true
@@ -337,19 +381,23 @@ local function ShouldWarn()
 	end
 
 	-- Am I the tank? Spec route only -- see the note above.
-	if not (ns.GetSpecialization and GetSpecializationRole) then
-		return nil, nil, "no spec API on this client"
-	end
-	local spec = ns.GetSpecialization()
-	if not spec then
-		return nil, nil, "no specialization selected"
-	end
-	local okRole, role = pcall(GetSpecializationRole, spec)
-	if not okRole or role == nil then
-		return nil, nil, "GetSpecializationRole gave nothing"
-	end
-	if role == "TANK" then
-		return false, nil, "you ARE the tank"
+	-- Forever (1 Dec 2026): skipped. Only hunters and warlocks have a pet with one of these taunts, and neither class
+	-- has a tank tree in Forever (AFGELEID from the class roles, ChrClasses.RolesMask, GEMETEN 16 Nov 2026).
+	if not ns.IS_FOREVER then
+		if not (ns.GetSpecialization and GetSpecializationRole) then
+			return nil, nil, "no spec API on this client"
+		end
+		local spec = ns.GetSpecialization()
+		if not spec then
+			return nil, nil, "no specialization selected"
+		end
+		local okRole, role = pcall(GetSpecializationRole, spec)
+		if not okRole or role == nil then
+			return nil, nil, "GetSpecializationRole gave nothing"
+		end
+		if role == "TANK" then
+			return false, nil, "you ARE the tank"
+		end
 	end
 
 	-- Is anyone else? Added 7 Sep after Rob pointed at his own party frame.
@@ -373,7 +421,9 @@ local function ShouldWarn()
 			pcall(GetPetActionInfo, i)
 		if ok then
 			local sid = (not Secret(spellID)) and tonumber(spellID) or nil
-			if sid and PET_TAUNTS[sid] and autoEnabled == true then
+			-- `== 1` too: older clients gave 1/nil for this flag; not measured which one Forever gives (/mh pet prints it).
+			local on = (not Secret(autoEnabled)) and (autoEnabled == true or autoEnabled == 1)
+			if on and IsPetTaunt(sid, name) then
 				return true, (not Secret(name)) and name or nil,
 					tank == true and "taunt on autocast, somebody else is tanking"
 					or "taunt on autocast (nobody's role could be read)"
