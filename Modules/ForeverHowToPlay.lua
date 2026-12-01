@@ -4641,6 +4641,14 @@ local function RoleOrderSecs(token, lvl)
 			end
 		end
 	end
+	-- 1 Dec 2026 late (Rob + Cisca via Sparring 01-12, vaste ja: "level 10, een druid ... zie ik alleen maar staan dat ze
+	-- de buffs moet aanzetten. En ik zie niet welke knop ze moet drukken"): no role of this direction is reached AND the
+	-- first one needs a form you do not know yet (Bear Form comes from the level-10 class quest). Before, `low` gave the
+	-- Bear order without Bear Form: only Demoralizing Roar, a Bear Form spell (panel_dump, GEMETEN). Now nil, so the
+	-- class's own Simple order shows (the caster order: Wrath, Moonfire), with the class quest line under it.
+	if not pick and low and not RoleFormKnown(low) then
+		return nil
+	end
 	pick = pick or low
 	-- 30 Nov 2026 (Warrior check F1): Fury before Whirlwind (36) plays as Arms (its own text says so; Icy Veins Fury:
 	-- "Before Level 36, fight in Battle Stance"). Death Wish and Reckless Swings keep their own lines (ORDER_EXTRA).

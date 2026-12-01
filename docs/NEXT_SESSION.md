@@ -184,6 +184,13 @@ STAND Bouwchat 01-12 (7) (bijwerken per commit; enUS + nlNL zelf, de 5 packs nog
 - ✅ Druid: Maple Seed-tooltip FDONOW_SUP_REBIRTH_HINT; deDE "Moonglade" (AreaTable 493) en "Nighthaven" (2361) zijn in de
   client Engels (GEMETEN, packs kloppen). OPEN: questnaam "Child of Nature" per taal niet gemeten; Alfina = testpunt.
 - Vertaling de/fr/es/pt/it/ru van ALLES hierboven: nog niet (mh-writer-batch volgt).
+- ✅ DRUID ZONDER BEAR FORM (Rob + Cisca via Sparring, vaste ja): oorzaak GEMETEN — RoleOrderSecs nam `pick or low`, dus
+  de Beer-rol zonder Bear Form (panel_dump: alleen Demoralizing Roar). Nu: geen rol bereikt én de eerste rol mist zijn
+  vorm → nil → de class-volgorde (Moonfire → Wrath) + "You get Bear Form from a class quest: do it now" (dump GEMETEN).
+  `run panel_dump` heeft nu per class-quest-level een scherm "solo, zonder quest N (…)" en de markering LEEG:
+  1551 schermen, 0 errors, LEEG 9 = alleen Paladin 1-3 zonder Seal of Righteousness (quest op 1; dan heb je alleen
+  autoattack en Holy Light: AFGELEID onschuldig, niet aangepast). Cat 20 zonder Cat Form: bleef Bear (al zo sinds 30 nov).
+  Testpunten: TESTLIJST "1 dec (heel laat)".
 
 ### 🗳️ Keuzes voor Rob (controleronde) — Sparring legt ze hem voor
 Hunter (elk door één helper gevonden, niet gerepareerd):

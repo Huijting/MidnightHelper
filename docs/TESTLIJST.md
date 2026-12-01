@@ -25,6 +25,39 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 1 dec (heel laat) — FOREVER controleronde-keuzes (Robs "advies") + Druid zonder Bear Form (`/reload`)
+
+Alleen Engels en Nederlands zijn al bijgewerkt; de andere talen volgen.
+- [ ] Druid (Cisca!) level 10-19, richting Bear/Feral, Bear Form-quest NOG NIET gedaan: "Wat druk je in" toont een
+  volgorde: Moonfire (**2**) → Wrath (**1**), en de regel "You get Bear Form from a class quest: do it now", met de knop
+  Show the way. Na de quest: de beer-volgorde.
+- [ ] Hunter: munitie onderin Doe dit nu: 0 = rood, 1-199 = oranje (tooltip "Less than one stack"), 200+ = wit.
+- [ ] Hunter: laat je pet een vaardigheid afleren. Kijk vóór en na naar de aanvalssnelheid in de tooltip van je pet.
+  Verandert hij? (Dan zetten we een waarschuwing in de tekst.)
+- [ ] Warlock zonder Healthstone in je tassen, met een gewone Healthstone-knop op je balk: Doe dit nu noemt die toets
+  NIET meer bij "make one". Met MH's healthstone-macro (Ctrl-C / Shift-T) wel.
+- [ ] Warlock met Succubus of Incubus, alleen: de demon-regel zegt "(the guides say the Succubus or Incubus can do it too)".
+- [ ] Warlock 40+ na de Felsteed-quest: typ `/run print(IsPlayerSpell(33388), IsPlayerSpell(5784), IsSpellKnown(5784))`.
+  Drie keer "true" = goed. Toont Doe dit nu dan nog een rijden-regel?
+- [ ] Paladin op 40: krijg je Plate Mail vanzelf, of moet je hem bij de trainer leren? Rijdt het Warhorse zonder
+  Apprentice Riding, en staat Apprentice Riding na de quest in je spellbook?
+- [ ] Paladin 30+ zonder Symbol of Divinity (of 52+ zonder Symbol of Kings): onderin Doe dit nu staat hij wit, geen
+  "koop"-regel, geen opraak-melding.
+- [ ] Mage 20+ die een teleport nog niet heeft: het Overzicht zegt NIET meer "Learn N spells at <class trainer>" voor
+  die teleport. Wat druk je in → "Learn now" noemt hem wel, met "(from the Portal Trainer in …)".
+- [ ] Mage 34+ met Mage Armor: "Keep on: Ice Armor (mana runs out before your health? Mage Armor instead)". Zonder Mage
+  Armor staat die opmerking er niet.
+- [ ] Mage op het 12 x 4-blok: tabblad Levels, regel 56 (Arcane Brilliance): de toets is "block D" (of de echte toets),
+  niet Shift-X (dat is daar Fire Ward).
+- [ ] Level 40-41 met Apprentice Riding (geen Warlock of Paladin): Doe dit nu geeft de tip "Your first mount is free …"
+  met een knop naar je riding trainer.
+- [ ] Rogue 34+ zonder Blinding Powder: tooltip onderin "You make this yourself with Poisons, from Fadeleaf …".
+- [ ] Druid 20+ zonder Maple Seed: tooltip onderin "For Rebirth: …".
+- [ ] Sterf met een character van level 10 en lees de vraag van de Spirit Healer: noemt hij Resurrection Sickness of
+  durability? Schrijf het getal op (dan zetten we het in de welkomstkaart).
+- [ ] Druid Alliance (High Order): geeft Sheldras Moontree de quest "Moonglade" ook als je "Child of Nature" (Alfina)
+  niet deed?
+
 ## 1 dec (laat) — FOREVER "Wat druk je in" voor healers: alleen vs. in een groep (`/reload`)
 
 - [ ] Priest healer (Holy of Discipline), level 10+, ALLEEN (geen groep): "Volgorde nu" toont je aanvallen (Smite →

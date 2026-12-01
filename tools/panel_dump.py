@@ -12,6 +12,9 @@ marks for the kinds of mistake Rob found:
   SAME    a healer's row is the same alone and in a group
   LONG    a line with 2+ icons and a long text (the overlap Rob saw; length only, the client draws it)
   ERROR   the panel code failed
+  LEEG    no order at all (1 Dec 2026 late, Sparring 01-12: Cisca's Druid 10 without Bear Form saw only "Keep on" and
+          the class quest). Alone, every screen also comes once per class-quest level you reached WITHOUT that quest
+          ("solo, zonder quest 10 (Bear Form, Growl, Maul)"), because that is where an empty order hides.
 It only REPORTS. Usage (front door): run panel_dump   → report in C:\\Users\\RobHu\\Tools\\verhuizing\\paneel-dump.md
 """
 import io
@@ -80,6 +83,8 @@ def main():
         f = []
         if s["err"]:
             f.append("ERROR " + s["err"][:200])
+        elif not s["q"]:
+            f.append("LEEG geen volgorde")
         for n, _ in s["q"]:
             if n not in s["known"]:
                 f.append("SPELL %s staat in de rij maar is niet bekend" % n)

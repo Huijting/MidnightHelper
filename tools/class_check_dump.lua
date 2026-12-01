@@ -248,6 +248,56 @@ for _, lay in ipairs(PANEL and { "12x4" } or { "12x4", "old" }) do
 					for n in pairs(KNOWN) do kn[#kn + 1] = n end
 					table.sort(kn)
 					f:write("N\t" .. esc(table.concat(kn, ",")) .. "\n")
+					-- 1 Dec 2026 late (Sparring 01-12, Rob + Cisca: Druid 10 without Bear Form saw only "Keep on" and the
+					-- class quest, no order): in panel mode, alone, the same screen once per class-quest level you reached
+					-- but whose quest you have NOT done (all spells of that quest level unknown). panel_dump.py flags an
+					-- empty order there (LEEG).
+					if PANEL and not GROUP then
+						local fullP = KNOWN
+						local qls = {}
+						for ql in pairs(QUEST[c] or {}) do if ql <= lv then qls[#qls + 1] = ql end end
+						table.sort(qls)
+						for _, ql in ipairs(qls) do
+							local drop, names = {}, {}
+							for _, n in ipairs(QUEST[c][ql]) do
+								if fullP[n] then drop[n] = true; names[#names + 1] = n end
+							end
+							if #names > 0 then
+								KNOWN = {}
+								for n in pairs(fullP) do if not drop[n] then KNOWN[n] = true end end
+								local dq = {}
+								local okq, tq = pcall(ns.ForeverOrderPanelLines, c, nil, dq)
+								screens = screens + 1
+								f:write(("S\t%s\t%s\t%d\t%d\t%s\n"):format(lay, c, bb, lv,
+									"solo, zonder quest " .. ql .. " (" .. table.concat(names, ", ") .. ")"))
+								if not okq then
+									errors = errors + 1
+									f:write("E\t" .. esc(tq) .. "\n")
+								else
+									for i, k in ipairs(dq.seq or {}) do
+										f:write(("Q\t%d\t%s\t%s\t%s\n"):format(i, esc(k.en), esc(k.code), esc(k.label)))
+									end
+									for _, k in ipairs(dq.keep or {}) do
+										f:write(("K\t%s\t%s\n"):format(esc(k.en), esc(k.code)))
+									end
+									for _, s in ipairs(dq.situ or {}) do
+										local ens = {}
+										for _, k in ipairs(s.ks or {}) do ens[#ens + 1] = esc(k.en) end
+										f:write(("U\t%s\t%s\t\n"):format(esc(s.text), table.concat(ens, ",")))
+									end
+									for _, n in ipairs(dq.orderNotes or {}) do
+										f:write(("U\t%s\t\t\n"):format(esc(n)))
+									end
+									f:write("X\t" .. esc(tq) .. "\n")
+									local knq = {}
+									for n in pairs(KNOWN) do knq[#knq + 1] = n end
+									table.sort(knq)
+									f:write("N\t" .. esc(table.concat(knq, ",")) .. "\n")
+								end
+							end
+						end
+						KNOWN = fullP
+					end
 					-- 30 Nov 2026 (Sparring 30-11 for Rob: "Ja op de extra variant zonder trainerbezoek"): the same screen
 					-- just after levelling, before the trainer: every NEW spell of the trainer at exactly this level is not
 					-- known yet (a name that you already had from a lower rank, a quest or by itself stays). Rob's Druid at
