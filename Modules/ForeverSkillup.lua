@@ -1521,6 +1521,16 @@ local GATHER = {
 	},
 }
 
+-- 1 Dec 2026 (Rob's screenshot via Sparring 01-12: "Met je skill 34: pluk … Mageroyal"): the skill each item's node asks,
+-- GEMETEN in ForeverNodeSkillData.lua (Wowhead Forever tooltips): Mageroyal 50, Bruiseweed 100, Silver 75, Gold 155 …
+-- An item above your skill gets "from N" instead of being offered as something you can gather now.
+local ITEM_NEED = {
+	[2770] = 1, [2771] = 65, [2775] = 75, [2772] = 125, [2776] = 155, [3858] = 175, [7911] = 230, [10620] = 245,
+	[2447] = 1, [765] = 1, [2449] = 15, [785] = 50, [2450] = 70, [2453] = 100, [3355] = 115, [3356] = 125, [3357] = 150,
+	[3818] = 160, [3821] = 170, [3358] = 185, [8831] = 210, [8838] = 230, [8845] = 245, [13464] = 260, [13465] = 280,
+	[13466] = 285, [13468] = 300,
+}
+
 local function IsGather(key)
 	return key ~= nil and GATHER[key] ~= nil
 end
@@ -1556,7 +1566,12 @@ local function GatherWhat(key, band, skill)
 	end
 	local names = {}
 	for _, id in ipairs(band.items or {}) do
-		names[#names + 1] = ItemName(id)
+		local need = ITEM_NEED[id] or 1
+		if skill >= need then
+			names[#names + 1] = ItemName(id)
+		else
+			names[#names + 1] = ns:L("FSKILL_GATHER_FROM_FMT"):format(ItemName(id), need)
+		end
 	end
 	return ns:L(key == "MINING" and "FSKILL_GATHER_MINE_FMT" or "FSKILL_GATHER_HERB_FMT"):format(table.concat(names, ", "))
 end

@@ -5,6 +5,15 @@
 meer vijanden, When needed, class-quest-regel), pijl volgt de keten, trainer-melding (Cat Form → Shred), Train all tweede
 klik, beroepen-tools één keer. CurseForge → project → Description → Markdown → alles vervangen → opslaan.
 
+## ▶▶▶ 1 dec (Bouwchat 01-12): Forever-uitslag Rob + skill per plant/erts (`/reload`; geen tag)
+
+- Rob in Forever (via Sparring): Demon Skin a-1 *"1 staat goed"*; changelog alleen 5.14.0 + "Oudere versies" (screenshot);
+  Skill up Herbalism zichtbaar en *"en hij update dynamisch :)"*. "Your quests here" nog niet te testen (geen quest).
+- FOUT (Sparring zag het op de screenshot; GEMETEN in `ForeverNodeSkillData.lua`): "Met je skill 34: pluk … Mageroyal"
+  terwijl Mageroyal 50 vraagt (Bruiseweed 100, Silver 75, Gold 155, Truesilver 230). Reparatie: `ITEM_NEED` in
+  `ForeverSkillup.lua`; een item boven je skill krijgt "(from N)" (`FSKILL_GATHER_FROM_FMT`, 7 talen). Skinning en
+  Fishing hadden dit niet (skinregel per skill; elke visband begint boven de minimumskill van de zone).
+
 ## ▶▶▶ 1 dec (Bouwchat 01-12): PTR-uitslag + Polestar-idee 4 stap 1 "Your quests here" (`/reload`; geen tag)
 
 - PTR (Rob via Sparring: punten 2, 3, 4, 6a gezien). Punt 5 en 6b GEMETEN in de code, niet kapot: het campagneblok staat

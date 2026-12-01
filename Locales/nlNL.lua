@@ -5115,6 +5115,7 @@ ns._mhLocales.nlNL = {
 	FSKILL_GATHER_HERB_FMT = "pluk %s",
 	FSKILL_GATHER_SKIN_FMT = "skin beesten tot level %d",
 	FSKILL_GATHER_FISH = "vis",
+	FSKILL_GATHER_FROM_FMT = "%s (vanaf %d)",
 	FSKILL_GATHER_DONE = "Skill 300: de top. Er zijn geen punten meer te halen.",
 	FSKILL_GATHER_NOTE = "Het level is een richtlijn: daaronder kunnen de monsters in die zone te sterk voor je zijn. De knop zet de weg naar de zone.",
 	FSKILL_NONE = "Geen recept dat je kent geeft nog een punt. Leer nieuwe recepten bij je trainer.",

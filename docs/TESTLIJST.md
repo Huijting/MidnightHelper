@@ -27,9 +27,12 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 
 ## 1 dec — FOREVER Skill up: ook Mining, Herbalism, Skinning en Fishing (`/reload`)
 
-- [ ] Een character met Mining of Herbalism: `/mh skillup`. Links staat nu ook dat beroep. Klik erop: één regel "With your
+- [x] Een character met Mining of Herbalism: `/mh skillup`. Links staat nu ook dat beroep. Klik erop: één regel "With your
       skill N: mine Copper Ore in Elwynn Forest (from level 1)." (of de zone die bij jouw skill en kant hoort), daaronder
-      "From skill 65: …" en een grijze regel over het level.
+      "From skill 65: …" en een grijze regel over het level. ✅ Rob 1 dec (screenshot via Sparring, Herbalism 34, Durotar):
+      *"en hij update dynamisch :)"*.
+- [ ] (na de reparatie van 1 dec) Wat je nog niet kunt plukken/hakken staat er met "(vanaf N)": bij Herbalism 34 dus
+      "Mageroyal (vanaf 50)", en in de volgende regel "Bruiseweed (vanaf 100)".
 - [ ] De knop "The way to <zone>" zet de pijl naar die zone (midden van de zone; bij Fishing en Skinning naar een vaste plek).
 - [ ] Skinning: "skin beasts up to level N" past bij je skill (75 → 17, 125 → 25).
 - [ ] Zit je aan je rang-plafond (bv. 75/75): een gele regel dat je trainer de volgende rang leert.
@@ -52,12 +55,14 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 
 ## 1 dec — FOREVER What to press: echte toets bij "Keep on" (Demon Skin) + BEIDE changelog alleen nieuw (`/reload`)
 
-- [ ] Forever, Warlock, What to press, "Keep on": Demon Skin toont nu **a-1** (jouw eigen toets, Alt-1), niet meer "D".
-      In de tooltip: "(Alt-1)". Staat hij op geen enkele toets van jou, dan staat er geen letter op het icoon.
+- [x] Forever, Warlock, What to press, "Keep on": Demon Skin toont nu **a-1** (jouw eigen toets, Alt-1), niet meer "D".
+      In de tooltip: "(Alt-1)". Staat hij op geen enkele toets van jou, dan staat er geen letter op het icoon. ✅ Rob 1 dec
+      via Sparring: *"1 staat goed"*.
 - [ ] Zelfde check bij een andere klasse met een "Keep on"-buff (Hunter-aspect, Paladin-aura, Mage-armor): de letter is
       de toets waar hij bij jou echt op staat. Verplaats je hem naar een andere toets: na het verplaatsen klopt de letter.
-- [ ] Changelog (Midnight én Forever): `/mh changelog`. Je ziet alleen de nieuwste versie (5.14.0), niet de hele rij.
-      Rechtsboven de knop "Older versions": daarna staan alle versies er; de knop heet dan "Only what is new".
+- [x] Changelog (Midnight én Forever): `/mh changelog`. Je ziet alleen de nieuwste versie (5.14.0), niet de hele rij.
+      Rechtsboven de knop "Older versions": daarna staan alle versies er; de knop heet dan "Only what is new". ✅ Rob 1 dec
+      (Forever, nlNL, screenshot via Sparring): alleen "Versie 5.14.0" en rechtsboven "Oudere versies".
 - [ ] Na de volgende update opent het venster vanzelf en toont alleen wat nieuw is sinds de vorige keer.
 
 ## 1 dec — MIDNIGHT Codex Venomstones: crest-regel onder het lijstje (`/reload`)

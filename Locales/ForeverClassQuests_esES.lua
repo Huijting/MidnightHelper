@@ -679,6 +679,7 @@ for k, v in pairs({
 	FSKILL_GATHER_HERB_FMT = "recoge %s",
 	FSKILL_GATHER_SKIN_FMT = "despelleja bestias hasta el nivel %d",
 	FSKILL_GATHER_FISH = "pesca",
+	FSKILL_GATHER_FROM_FMT = "%s (desde %d)",
 	FSKILL_GATHER_DONE = "Habilidad 300: el máximo. Ya no hay más puntos que ganar.",
 	FSKILL_GATHER_NOTE = "El nivel es una guía: por debajo, los monstruos de esa zona pueden ser demasiado fuertes para ti. El botón marca el camino a la zona.",
 	FSKILL_NONE = "Ninguna receta que conoces da ya un punto. Aprende recetas nuevas con tu instructor.",

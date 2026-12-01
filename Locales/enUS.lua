@@ -6155,6 +6155,7 @@ ns._mhLocales.enUS = {
 	FSKILL_GATHER_HERB_FMT = "pick %s",
 	FSKILL_GATHER_SKIN_FMT = "skin beasts up to level %d",
 	FSKILL_GATHER_FISH = "fish",
+	FSKILL_GATHER_FROM_FMT = "%s (from %d)",
 	FSKILL_GATHER_DONE = "Skill 300: the top. There are no more points to gain.",
 	FSKILL_GATHER_NOTE = "The level is a guide: below it, the monsters in that zone can be too strong for you. The button sets the way to the zone.",
 	FSKILL_NONE = "No recipe you know gives a point any more. Learn new recipes at your trainer.",

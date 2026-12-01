@@ -1835,6 +1835,7 @@ for k, v in pairs({
 	FSKILL_GATHER_HERB_FMT = "%s sammeln",
 	FSKILL_GATHER_SKIN_FMT = "Wildtiere bis Stufe %d häuten",
 	FSKILL_GATHER_FISH = "angeln",
+	FSKILL_GATHER_FROM_FMT = "%s (ab %d)",
 	FSKILL_GATHER_DONE = "Skill 300: das Maximum. Hier gibt es keine Punkte mehr.",
 	FSKILL_GATHER_NOTE = "Die Stufe ist ein Richtwert: Darunter können die Gegner in diesem Gebiet zu stark für dich sein. Der Knopf zeigt dir den Weg in das Gebiet.",
 	FSKILL_NONE = "Kein Rezept, das du kennst, gibt noch einen Punkt. Lerne neue Rezepte bei deinem Lehrer.",

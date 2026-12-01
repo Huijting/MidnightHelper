@@ -1833,6 +1833,7 @@ for k, v in pairs({
 	FSKILL_GATHER_HERB_FMT = "cueillir %s",
 	FSKILL_GATHER_SKIN_FMT = "dépecer les bêtes jusqu'au niveau %d",
 	FSKILL_GATHER_FISH = "pêcher",
+	FSKILL_GATHER_FROM_FMT = "%s (dès %d)",
 	FSKILL_GATHER_DONE = "Compétence 300 : le maximum. Plus aucun point à gagner.",
 	FSKILL_GATHER_NOTE = "Le niveau est un repère : en dessous, les monstres de cette zone peuvent être trop forts pour toi. Le bouton trace le chemin vers la zone.",
 	FSKILL_NONE = "Aucune recette que tu connais ne donne plus de point. Apprends-en de nouvelles chez ton maître.",
