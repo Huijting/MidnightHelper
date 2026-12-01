@@ -12678,3 +12678,166 @@ Elke regel: `- [JJJJ-MM-DD]` + emoji + vette kop, met de code-toetsing erin
     **29 nov 14:39** — dus ná mijn run van gisteren om ~05:30, waardoor mijn regel van gisteren klopte toen ik hem
     schreef. ⚠️ `docs/NEXT_SESSION.md` heb ik bewust **niet** bijgewerkt: mijn opdracht verbiedt elk ander bestand
     dan dit.
+- [2026-12-01] 🔴 **12.1.7 "Echoes of the Worldcore" gaat VANDAAG live (NA 1 dec, EU 2 dec) — en de client-build staat al op
+  de live-tak. Nul [MOET GEFIKST]: beide TOC's dekken 120107 al.** Dit is de eerste dag sinds 20 nov met echt nieuws op
+  mijn terrein, dus de regel is langer dan gewoonlijk.
+  - 🚀 **[AL AFGEDEKT] — 12.1.7 is live-content, geen PTR meer.** GEMETEN (via search, pagina's zelf geblokkeerd):
+    Wowheads *"Midnight Patch 12.1.7 Official Patch Notes"* (`/news/...-384023`, gepubliceerd **2026-11-30T19:12:50Z**) en
+    de aankondiging *"Echoes of the Worldcore - Patch 12.1.7 Releases on December 1"* (`/news/...-383908`, **17 nov**);
+    Overgear en MMODude noemen hetzelfde: **NA 1 dec, EU 2 dec, met de regionale maintenance**, Season 2 loopt door, geen
+    nieuwe raid of M+-seizoen. GEMETEN eerstehands op `wago.tools/builds?nocache=20261201`: **12.1.7 build 71138 op branch
+    `wow`** (de live-retailtak), gedetecteerd **2026-12-01 02:20:02** — gisteren stond daar nog 12.1.5 **70961** (17 nov).
+    Ook `wowt` staat nu op **71138** (01:39:03). 🔴 Cachecontrole: 1 dec is níét ouder dan wat mijn logboek gisteren
+    noemde, dus dit is echte beweging en geen cache. ✅ **Toets aan de code:** `MidnightHelper.toc:1` declareert
+    `## Interface: 120007, 120100, 120105, 120107` en de wiki noemt voor 12.1.7 `TOC: 120107` — dus MH laadt vandaag op de
+    live-client zonder out-of-date-waarschuwing. `MidnightHelper_Camelot.toc:1` blijft `16001`. Beide TOC's staan op
+    `## Version: 5.14.0`.
+  - 🏗️ **[RAAKT ONS NIET] — build 71138 bevat precies DRIE gewijzigde bestanden, en geen van de drie is API.** Eerste
+    nieuwe build in elf dagen (71087 was 20 nov). GEMETEN eerstehands, niet uit een samenvatting: `git ls-remote` op
+    `Gethe/wow-ui-source` gaf `ptr` = **`a312a753`** (gisteren `fbb18ce1`), waarna ik de twee commits heb opgehaald en
+    `git diff fbb18ce1 a312a753` heb gelezen. `version.txt`: `12.1.7.71087` → `12.1.7.71138`. De andere twee:
+    - `Blizzard_UIPanels_Game/Mainline/BankFrameTemplates.lua` — `BankPanelMixin:GenerateAndPlaceOnePageOfItemButtons`
+      verliest zijn parameter `ignorePages`, en er komt een nieuwe methode
+      `BankPanelMixin:GenerateColumnMajorItemSlotsForSelectedTab()` die de kolom-eerst-layout overneemt.
+    - `Blizzard_UIPanels_Game/Camelot/BankFrame.xml` — de KeyValue `useUniformItemSlotSpacing` is weg.
+    **Toets aan de code:** nul treffers voor `BankPanelMixin`, `GenerateAndPlaceOnePageOfItemButtons`,
+    `useUniformItemSlotSpacing`, `GenerateColumnMajorItemSlotsForSelectedTab`, `maximumTotalSlotsPerPage`,
+    `itemButtonTemplate`, `CamelotBankItemButtonTemplate` en `BankPanel`. 🔴 Positieve controle in dezelfde run, dezelfde
+    scope en dezelfde vlaggen: `BankFrame` = **1**, `C_Container.GetContainerNumSlots` = **18**, `CreateFrame` = **1231**,
+    `issecretvalue` = **289** — de grep werkt dus, de stilte is echt.
+  - 📑 **[RAAKT ONS NIET] — en in 71138 verandert GEEN ENKEL API-documentatiebestand.** Dat is de sterkste meting van
+    vandaag en hij is eerstehands: de volledige `git diff` tussen 71087 en 71138 raakt 3 bestanden, nul daarvan onder
+    `Blizzard_APIDocumentation`. 🔴 Positieve controle tegen *silence-is-not-absence*: die map zit wél in de tree van
+    `a312a753` — **659** bestanden van de in totaal **4612** (`git ls-tree -r --name-only`). Er zijn in de live-build dus
+    geen toegevoegde, verwijderde of gewijzigde gedocumenteerde API's ten opzichte van de laatste PTR-build.
+  - 🏦 **[AL AFGEDEKT] — onze enige bank-aanraking zit achter een volledige guard.** `Modules/PickupUpgrade.lua:202`
+    doet `Open("BankFrame")`, en de helper op `Modules/PickupUpgrade.lua:45` is
+    `local f = _G[frameName]; return f and f.IsShown and f:IsShown()` — bestaanscontrole op de global én op de methode, en
+    hij leest alleen `IsShown()`. De diff raakt noch het bestaan van `BankFrame` noch `IsShown`. Geen actie.
+  - 🔑 **GUID-obfuscatie: nog NIET in deze build volgens Blizzards eigen tekst — maar vandaag toch helemaal doorgemeten,
+    omdat 12.1.7 live gaat.** `Patch_12.1.7/API_changes?nocache=20261201` is woord-voor-woord onveranderd: de server-ID-
+    en spawn-ID-delen van cast-, creature-, vehicle-, pet- en game-object-GUIDs worden *"replaced with obfuscated
+    values"*, die *"cannot be compared between clients or persisted beyond restarts"*, en *"The GUID string format is
+    otherwise unchanged"* — met er nog steeds bij: *"This change will be available for testing in a future build of
+    12.1.7."* Dus **nog toekomstig**, niet van vandaag. Drie aparte toetsen:
+    - **[RAAKT ONS NIET] — het npcID-uitpakken raakt het niet.** Ruim twintig plekken halen **veld 6** uit een
+      `Creature-0-serverID-instanceID-zoneUID-npcID-spawnUID`-GUID (o.a. `Modules/Rares.lua:876`/`:1037`,
+      `Modules/VignetteCapture.lua:53`, `Modules/RaidCoachData.lua:388`, `Modules/DungeonBossWindow.lua:2063`,
+      `Modules/QuestDiff.lua:133`, `Core.lua:3938`, en de coaches Tidebound/Daggerspine/Sporefall/Ritual). De obfuscatie
+      raakt veld 3 en veld 7, niet veld 6, en het formaat blijft volgens Blizzard verder gelijk.
+    - **[AL AFGEDEKT] — de twee plekken die een GUID in SavedVariables bewaren, bewaren een PLAYER-GUID.** GEMETEN:
+      `Modules/TimePlan.lua:66-67` (`local guid = UnitGUID and UnitGUID("player")` → `ns.db.delveLog[guid]`) en
+      `Modules/ForeverBlock.lua:1214` (`local me = UnitGUID and UnitGUID("player")` → `ns.db.foreverSwapTold[GUID][key]`,
+      mét `issecretvalue`-guard op de regel erna). Player-GUIDs staan **niet** in Blizzards opsomming, dus de
+      "niet-persisteerbaar"-clausule treft deze twee stores niet. ⚠️ Dat player-GUIDs ongemoeid blijven is nog steeds
+      **AFGELEID** uit het ontbreken in die opsomming, niet gemeten — maar het is nu wél gemeten *welke* stores eraan
+      hangen, en dat waren er precies twee.
+    - **[RAAKT ONS NIET] — "cannot be compared between clients" raakt ons niet, want wij versturen geen GUID.** GEMETEN:
+      nul treffers op `guid` (case-insensitive) in `Modules/RitualShareSync.lua`, `Modules/DelveShareSync.lua`,
+      `Modules/ConsumableReadyComms.lua` en `Modules/Comms.lua`. 🔴 Positieve controle in dezelfde run: `Send` geeft in
+      die vier bestanden **14 / 17 / 15 / 25** treffers, dus de bestanden zijn gelezen en bevatten echt de comms-code.
+  - 📄 **[RAAKT ONS NIET] — de TOC-directive-wijziging van 12.1.7 raakt onze TOC's niet.** Blizzard: *"TOC directives no
+    longer expand variables such as [Game] or [Family]. Instead, these lines are entirely skipped"*, met
+    *"Directives containing conditional expressions such as [AllowLoadGameType ...] continue to function normally."*
+    GEMETEN door **beide TOC-headers regel voor regel te lezen** (19 `##`-regels in `MidnightHelper.toc`, 14 in
+    `MidnightHelper_Camelot.toc`, gelijk aan gisteren): er staat nergens een `[...]`-directive. Wat we wél gebruiken is
+    `## AllowLoadGameType: standard` (`MidnightHelper.toc:3`) en `## AllowLoadGameType: camelot`
+    (`MidnightHelper_Camelot.toc:2`) — precies de vorm die Blizzard expliciet laat werken.
+    - 📌 **Meetdetail, geen API-wijziging en niet mijn bestand:** `MidnightHelper.toc` regel 1 begint met een **UTF-8 BOM**
+      (`EF BB BF`) vóór `## Interface: ...`, gemeten met `cat -A`. Daardoor mist `grep '^## Interface'` die regel, en
+      `grep -c '^##'` telt 19 in plaats van 20. Het spel laadt het prima (Rob speelt er dagelijks op), dus dit is geen
+      melding om te repareren — maar wie een TOC-controle schrijft, moet het weten.
+  - 🖱️ **[RAAKT ONS NIET] / [AL AFGEDEKT] — de UI-sectie van de 12.1.7-patchnotes bevat geen API-wijziging.** Letterlijk
+    de drie punten onder *"USER INTERFACE AND ACCESSIBILITY"*: een Edit Mode-optie om door de Personal Resource Display
+    heen te klikken, een tooltip die zegt dat Outfit 1 op de Armory-site komt, en een herordening van Void Elf
+    Demon Hunter-huidtinten. Toets: `PersonalResourceDisplay` en `nameplateShowSelf` geven **nul** treffers
+    (🔴 positieve controle in dezelfde run en scope: `C_EditMode` geeft wél treffers), en ons `C_EditMode`-gebruik is
+    geguard — `Modules/ForeverLayoutCarry.lua:35` (`if not (C_EditMode and C_EditMode.GetLayouts) then return false,
+    "this client has no C_EditMode.GetLayouts" end`) en `Modules/BarInventory.lua:363-364` (guard + `pcall`).
+  - 🧰 **SimC-addon: geen nieuwe release sinds `12.1.5-05`.** GEMETEN eerstehands met `git ls-remote`: **259** echte tags
+    (`^{}`-regels eruit), hetzelfde aantal als de afgelopen tien dagen, en `HEAD` = `refs/heads/master` = **`d0f2255`** =
+    `refs/tags/12.1.5-05` (20 nov, al afgehandeld op 21/22 nov). Niets nieuws te toetsen aan `ItemString` of
+    `ns.BuildSimcProfile` in `Modules/SimcExport.lua`. ⚠️ Let op voor de volgende runs: 12.1.7 gaat vandaag live, dus een
+    `12.1.7-01`-tag is de komende dagen waarschijnlijk.
+  - 📰 **Blizzard-forum: nul nieuwe blue posts, vijfde dag op rij.** GEMETEN op
+    `us.forums.blizzard.com/en/wow/g/community-manager/posts.json?nocache=20261201`: de nieuwste is nog steeds **Kaivax
+    2026-11-25T23:25:08** (post 16 in `t/2403040`, *"WoW: Forever Hotfixes - November 25, 2026"*), daarna 25 nov 23:04 en
+    19:42 (Alterac Valley), 25 nov 18:32 (Balance Druid) en **Linxy 2026-11-25T00:35:15**. 🔴 Positieve controle: dit
+    eindpunt lévert echte posts van twee community managers uit vier categorieën (17, 171, 347, 352), dus de stilte van
+    26 nov t/m 1 dec is echte stilte. 🔴 Cachecontrole: 25 nov is niet ouder dan wat mijn logboek gisteren noemde.
+    ⚠️ Blijvende blinde vlek: de addon-API-notes van Meorawr gaan naar de **WoWUIDev Discord**, niet naar het forum.
+  - 💬 **UI-and-Macro: één nieuwe draad, geen Blizzard erin.** 🆕 **Nieuwe truc vandaag, de moeite om te onthouden:
+    `/c/guides/ui-macro/35.rss` in plaats van `.json`** — de RSS geeft titels, links én datums in een fractie van de
+    tekst, terwijl de `.json` elke run afkapt in zijn `users`-array. Nieuw sinds mijn run van gisteren:
+    *"Help needed: Shaman Totem Bar Macro"* (`t/2433842`, **ma 30 nov 2026 21:10:10 +0000**, 2 posts) — een speler die een
+    castsequence-macro wil die de slots van de totembalk aanspreekt omdat *"Call of the elements seems to cast longer than
+    3 seconds"*; letterlijk gelezen via `/raw/2433842/1`. Geen Blizzard-antwoord, geen API. De rest van de lijst is
+    onveranderd (party plates `t/2433221` 30 nov 04:06, autorun bij login `t/2432964` 29 nov, Warlock-pets `t/2429560`
+    26 nov — alle drie al afgehandeld). ⚠️ **Eerlijke beperking van de RSS-truc:** zijn datums zijn
+    **aanmaak**datums, niet `bumped_at`. Een draad die vandaag alleen is *doorgegroeid* zie ik er dus niet in, en de
+    `.json`-lijst heb ik vandaag niet volledig gelezen. De CM-feed hierboven vangt elk Blizzard-antwoord wel op, dus het
+    gat zit alleen bij speler-antwoorden.
+  - 📄 **De API-changes-pagina's: onveranderd, plus twee negatieve controles.** `Patch_12.1.7/API_changes`: dezelfde twee
+    Summary-items (hierboven letterlijk geciteerd). `Patch_1.60.2/API_changes` en `Patch_12.2.0/API_changes` geven beide
+    **`CRAWL_NOT_FOUND`** — nog geen aangekondigde volgende patch met API-regels. 🔴 Positieve controle in dezelfde run
+    en dezelfde scope: `Patch_12.1.7/API_changes` kwam wél binnen, via dezelfde tool met dezelfde cache-buster.
+  - **Forever:** geen nieuwe `wowf`-build (nog **71139**, 25 nov 19:13), `Gethe/wow-ui-source` `forever` =
+    **`d9c22e32`** onveranderd (vijfde dag), `beta` = `078d0cf7` en `ptr2` = `12380f8c` onveranderd, geen nieuw
+    Forever-hotfix-artikel (de draad `t/2403040` heet nog *"WoW: Forever Hotfixes - November 25, 2026"*, nieuwste post 16
+    van 25 nov) en nog geen `Patch_1.60.2`-pagina. 🆕 **Wel nieuw in de buildtabel:** **`wow_classic_beta` 1.60.1 build
+    71091**, gedetecteerd **2026-11-30 17:47:04** — ná mijn run van gisteren, dus dit is nieuws. Dat `wow_classic_beta`
+    op patch **1.60.1** de Forever-betatak is en niet de MoP-Classic-tak (die staat op 5.5.4 / `wow_classic`) is
+    **AFGELEID uit het patchnummer**, niet gemeten. 📌 Een nieuwe build op de *beta*-tak is geen nieuwe build op `wowf`,
+    dus `docs/WATCHER_FOREVER.md` eist er geen DB2-vergelijking voor; de vier tabellen die al dagen niet in één
+    Exa-pagina passen (`SpellLevels`, `SpellEquippedItems`, `ItemDamageTwoHand`/`OneHand`, de talentbomen) blijven
+    **ongemeten** — onveranderd, niet "in orde". ⚠️ De Camelot-wijziging in build 71138 hierboven
+    (`Camelot/BankFrame.xml`, `useUniformItemSlotSpacing` weg) zit in de **retail**-PTR-tree, niet in een nieuwe
+    Forever-client; raakt ons hoe dan ook niet (nul treffers). **Nul [MOET GEFIKST] op Forever.**
+    - ⚔️ **Wapenadvies: niets dat het register raakt** (gelezen, met de trefwoordenlijst onderaan
+      `docs/forever/WAPENADVIES_FEITEN.md` ernaast: de **volledige officiële 12.1.7-patchnotes** van 30 nov, de
+      UI-and-Macro-RSS-lijst plus de letterlijke openingspost van de nieuwe draad, de community-manager-postfeed t/m
+      25 nov, de Forever-hotfixdraad `t/2403040`, de drie API-changes-pagina's en de buildtabel). De 12.1.7-notes zijn
+      **retail-only** en bevatten geen enkele regel over weapon, wand, staff, dagger, dual wield, form, poison, imbue,
+      Seal, Weaponmaster, Hack and Slash, Wand Specialization, Shank, Mutilate, Backstab, spell power, attack power of
+      weapon skill — ze gaan over Talebound, Lorewalking, Turbulent Timeways, de Omnium Folio, Housing en twee
+      beroepsspecialisaties. 📌 De nieuwe forumdraad gaat over **totems**, niet over wapens. 📌 De twee Forever-hotfixes
+      die wél wapenwoorden bevatten (Shank/Blade Flurry op 20 nov, Two-Handed Weapon Specialization op 19 nov) zijn
+      **buiten de 7-dagenregel** en al afgehandeld. De 🟠-rijen van het register staan er onveranderd in.
+  - 🚧 **Wat ik NIET kon lezen.** `warcraft.wiki.gg`, `news.blizzard.com`, `us.forums.blizzard.com` en `wago.tools` blijven
+    geweigerd door de egress-proxy — vandaag voor het eerst eerstehands bevestigd in plaats van aangenomen: `curl` op
+    `us.forums.blizzard.com` gaf **HTTP 403 `connect_rejected`** van de proxy. Alles liep dus via Exa, elke URL mét
+    `?nocache=20261201`. `Patch_12.1.7/API_changes/notes` gaf vandaag **`CRAWL_NOT_FOUND`** (gisteren had ik hem niet
+    opgehaald), dus de **volle** 12.1.7-blue-posttekst heb ik nog steeds niet zelf gelezen — alleen de Summary van de
+    hoofdpagina, die sinds 20 nov onveranderd is. De officiële patchnotes ken ik **via Wowhead** (gelabeld: MEASURED via
+    search, pagina van Blizzard zelf niet gelezen). De WoWUIDev-Discord blijft onbereikbaar. De `git ls-remote`- en
+    `git diff`-aanroepen deden opnieuw het zwaarste werk zonder proxy, en dat is vandaag de reden dat ik over build 71138
+    iets echts kan zeggen in plaats van een samenvatting.
+  - ⏳ **Nog open uit eerdere runs — ongewijzigd, NIET opnieuw gemeten vandaag, met twee punten die vandaag preciezer
+    werden.** 🔎 **Preciezer (geen correctie, een uitbreiding):** de koppelteken-aanname in de losse
+    `Creature%-[^%-]+…`-patronen zit in **zeven** plekken in **vijf** bestanden, niet in de drie die ik eerder noemde —
+    `Modules/ForeverWeapons.lua:970`, `Modules/ForeverVendors.lua:776` en `:1282`, `Modules/ForeverTrainer.lua:1539` en
+    `:1624`, `Modules/ResetRoutine.lua:663`, `Modules/ForeverSeenPlaces.lua:36`. Blijft AFGELEID veilig (een koppelteken
+    binnen een veld zou Blizzards eigen formaat breken), niet gemeten. 🔎 En de player-GUID-vraag heeft nu een gemeten
+    omvang: precies twee stores (`TimePlan.lua:67`, `ForeverBlock.lua:1214`), beide op `UnitGUID("player")`.
+    Verder ongewijzigd: de in-game-test of `@focus` op de Forever-client oplost (`ForeverPartyProbe.lua:120-130`); het
+    tweede loot-frame dat `ForeverBagFull.lua:625` niet leest; de twee 🟠-punten van 27 nov
+    (`ForeverHowToPlay.lua:71`/`FDONOW_DUALSPEC` en `ForeverRanks.lua:1378-1382`); de twee registervragen van 26 nov
+    (`413`/`414` versus `293`, en de Shaman-rij voor Dual Wield met `Availability 0`); de vier DB2-tabellen die niet in
+    één Exa-pagina passen; of 71091/71139 de realm-ID-obfuscatie bevat; de dode `PickupItem`-takken in
+    `Modules/KeyBlock.lua:1135`/`:1227`/`:1380` en `Modules/ApplyLayout.lua:1311`/`:1345`/`:1605`; de vijf decoratieve
+    `GetItemInfo`-terugvaltakken; de verouderde namespace-lijst in `docs/WATCHER_API_PROMPT.md` (18 aug, noemt 57
+    namespaces en kent de twee TOC's niet); de client-test voor `/mh raidbots`; `GetTimerDuration` toevoegen aan
+    `Modules/ApiProbe.lua:377`; de `FrameStrata`-secret-vraag op `Modules/PartyTargets.lua:517`; de drie
+    `WOW_PROJECT_MAINLINE`-takken in `Libs/LibDBIcon-1.0.lua:533`/`:572`/`:607`; de ongemeten BETEKENIS van *"Edit Mode
+    layouts are now saved separately for each UI type"* voor `Modules/ForeverLayoutCarry.lua` (⚠️ vandaag extra relevant
+    nu 12.1.7 live gaat mét een nieuwe Edit Mode-optie); de shift-klik-taintvraag op `Modules/Achievements.lua:1561`/
+    `:1910`; de in-game-test van `ns.SelfCastMacroWarning` (`Core.lua:4318`); de C_BattleNet-aanname op
+    `Modules/FriendMarks.lua:15`; en of `C_LegacySystem` op de Forever-client bestaat. 📌 De opruiming van de oude
+    SavedVariables-sleutels stond op "na 28 nov" en die datum is verstreken — niet mijn bestand, ik meld het alleen.
+  - 🔧 **Repo-staat: alleen `docs/API_WATCH.md` aangeraakt.** GEMETEN vóór het schrijven: `git status --short` **leeg**,
+    `HEAD` op **`main`** (vandaag dus NIET losgeslagen, anders dan de afgelopen dagen), top-commit `8304298`
+    *"Nachtcontrole 2026-12-01: C1 niet gedraaid (HTTP 429), C2 0 nakijken"*. 🆕 **Veranderd sinds mijn vorige run, geen
+    correctie maar nieuws:** `## Version` staat in béide TOC's nu op **5.14.0** (gisteren 5.13.0) — GEMETEN in de
+    historie: `bfc36c0` *"Release 5.14.0: What to press, checked for every class"* en `4640210` *"docs: 5.14.0 is on
+    CurseForge (files 9938917 and 9938943)"*. ⚠️ `docs/NEXT_SESSION.md` heb ik bewust **niet** bijgewerkt: mijn opdracht
+    verbiedt elk ander bestand dan dit.
