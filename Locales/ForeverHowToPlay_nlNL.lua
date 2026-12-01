@@ -140,10 +140,10 @@ Devotion Aura (Ctrl-1) aan, en Blessing of Might (Shift-Z) op jezelf. Seal (3) v
 - 12: Redemption (uit een quest) op F3 (brengt een dode vriend terug; niet in een gevecht; kost veel mana). 14: Blessing of Wisdom op Shift-V.
 - 18: Blessing of Freedom op R (een tijdje kan niets je vertragen). 20: Consecration op Shift-1 (raakt meerdere vijanden tegelijk), Exorcism op 5, Flash of Light op F2 (snelle heal), Blessing of Kings op Shift-X.
 - 30: Divine Intervention: in een gevecht cast **F3** deze in plaats van Redemption. Let op: je gaat zelf dood. De vriend die je kiest kan 3 minuten lang door niets geraakt worden, maar kan ook zelf niets doen. Hij kost een Symbol of Divinity; cooldown 1 uur. 34: Divine Shield op Z: 10 seconden waarin niets je pijn kan doen, en je kunt nog steeds vechten (met de helft van je schade).
-- 40: Plate Mail: leer het bij je class trainer, dan kun je plate dragen. Ook op 40: je eigen paard (60% sneller), gratis, uit een class-quest die begint bij een paladin-trainer in een hoofdstad.
+- 40: Plate Mail: dan kun je plate dragen. Leer het bij je class trainer als het spel het je niet vanzelf leert. Ook op 40: je eigen paard (60% sneller), gratis, uit een class-quest die begint bij een paladin-trainer in een hoofdstad.
 - 42: Cleanse vervangt Purify op Shift-C. 44: Hammer of Wrath op 4 (alleen als de vijand op 20% health of minder staat).
 - 52-60: de Greater Blessings, op blok D. Ze duren langer, maar alleen spelers van dezelfde class als je doel krijgen ze, en elke kost een Symbol of Kings. Je hebt ze nodig in raids, niet tijdens het levelen; je blessing-toetsen houden de gewone.
-- 60: de Charger-questketen (Human, Dwarf en Undead): een sneller paard (100% in plaats van 60%), en sinds 25 nov leert die je ook Journeyman Riding (Blizzard). Deed je hem daarvoor? Lord Grayson Shadowbreaker in Stormwind of Danitha Morr in Bandarion Keep leert het je gratis.]] },
+- 60: de Charger-questketen (Human, Dwarf en Undead): een sneller paard (100% in plaats van 60%), en sinds 25 nov leert die je ook Journeyman Riding (Blizzard). Deed je hem daarvoor? Lord Grayson Shadowbreaker in Stormwind of Danitha Morr in Bandarion Keep leert het je gratis. De keten is lang: drie dungeons (Stratholme, Dire Maul, Scholomance; je hebt een groep nodig), materialen en 350 goud aan giften.]] },
 		{ "Beginnersfouten", [[
 - Exorcism (5) indrukken op een gewone vijand. Hij werkt alleen op Undead en Demons. Turn Undead (Shift-Q, 24) werkt alleen op Undead.
 - Hammer of Wrath (4) vroeg in het gevecht indrukken. Hij werkt alleen als de vijand bijna dood is (20% health of minder).
@@ -170,11 +170,11 @@ Frostbolt (2) of Fireball (1) terwijl de vijand aankomt. Fire Blast (5) als hij 
 - 18: Remove Lesser Curse op Shift-V. 20: Blink op R (je bewegingsspell: 20 yards in de richting waar je naar kijkt, niet waar je heen loopt; hij stopt bij een muur; hij kost veel mana; hij haalt je ook uit een stun of een root), Blizzard op Shift-1, Evocation op F1 (geeft mana terug; 8 seconden, niet bewegen; cooldown 8 minuten), Mana Shield op Z, Fire Ward op F4. Ook de teleports vanaf 20 (Darnassus en Thunder Bluff vanaf 30), en de portals vanaf 40 (Darnassus en Thunder Bluff vanaf 50): reisspells, niet op het blok. Je leert ze bij de Portal Trainer in een hoofdstad, niet bij je class trainer: elke Portal Trainer leert de spells van de eigen stad (alleen Alliance: Teleport: Dalaran op 50; waar je die leert, weten we nog niet). Zet ze op je eigen balk, of gebruik ze uit je spellbook.
 - 22: Scorch op Ctrl-1, Frost Ward op F2. 24: Counterspell op E: je **interrupt** (hij stopt de spell van een vijand).
 - 26: Cone of Cold op Shift-F. 28: Conjure Mana Agate (blok D): een mana gem die mana teruggeeft; gebruik hem vóór Evocation. Betere gems op 38, 48 en 58. 30: Ice Armor op Shift-Z, in plaats van Frost Armor (hij beschermt je ook tegen frost).
-- 56: Arcane Brilliance (Arcane Intellect voor je hele groep): uit een boek, Tome of Arcane Brilliance, niet van de trainer. Andere spelers kunnen je het boek verkopen. Hij kost Arcane Powder. In een groep cast Shift-X hem.
+- 56: Arcane Brilliance (Arcane Intellect voor je hele groep): uit een boek, Tome of Arcane Brilliance, niet van de trainer. Andere spelers kunnen je het boek verkopen. Hij kost Arcane Powder. In een groep cast je toets van Arcane Intellect (**Shift-X**) hem.
 - Talents vanaf level 20: Pyroblast op 4, Ice Lance op F, Arcane Blast (zie toets 1 hierboven), Ice Block op C (op z'n vroegst 25).]] },
 		{ "Beginnersfouten", [[
 - Beide wards tegelijk verwachten. Fire Ward (F4) en Frost Ward (F2) delen één cooldown van 30 seconden, dus maar één tegelijk.
-- Mage Armor en Ice Armor samen dragen. Je kunt maar één armor tegelijk ophebben. Mage Armor (34) staat op blok D. Welke? Frost of Ice Armor als vijanden je raken (alleen questen). Mage Armor als je mana eerder op is dan je health (lange gevechten, dungeon-bazen): daarmee blijft de helft van je mana terugkomen terwijl je cast.
+- Mage Armor en Ice Armor samen dragen. Je kunt maar één armor tegelijk ophebben. Mage Armor (34) staat op blok D. Welke? Frost of Ice Armor als vijanden je raken (alleen questen). Mage Armor als je mana eerder op is dan je health (lange gevechten, dungeon-bazen): daarmee gaat de helft van je gewone mana-herstel door terwijl je cast.
 - Verwachten dat Frost Nova blijft staan tijdens je area-spells. Sinds 13 nov breekt je Blizzard hem ook, net als elke andere schade: de vijanden kunnen weer lopen. Stap van ze weg voordat je hem cast.
 - Je spell zegt **Immune**. Die vijand kan door dat soort magie geen pijn krijgen (fire, frost of arcane). Gebruik een spell van een ander soort: zegt Fireball Immune? Dan Frostbolt of Arcane Missiles. Zegt Frostbolt Immune? Dan Fireball, Fire Blast of Arcane Missiles. Of gebruik je wand.]] },
 	},
@@ -631,7 +631,7 @@ Vanaf level 1 (Fireball). Pyroblast is een talent, op z'n vroegst 20. Het echte 
 5. Vijand dichtbij: Scorch (**Ctrl-1**, vanaf 22) in plaats van Fireball, of Frost Nova (**V**) en stap weg. Vanaf 30 daarna Blast Wave (**F3**).
 6. Bijna dood: je wand (**Ctrl-3**, tot 40) of Fire Blast.
 7. Elite of baas, vanaf 40: Combustion (**Q**).
-Meerdere vijanden: Frost Nova (**V**), Flamestrike (**Shift-4**, vanaf 16), Blast Wave (**F3**, vanaf 30).
+Meerdere vijanden: Frost Nova (**V**), stap weg, dan Flamestrike (**Shift-4**, vanaf 16), Blast Wave (**F3**, vanaf 30). Hun schade breekt Frost Nova, dus stap weg vóór je cast.
 **Per 10 levels:**
 - 10: Frost Nova (**V**). Eerste talent: Accelerant (Fireball cast sneller). Daarna Ignite en Impact (talents) op 15, Flamestrike (**Shift-4**) op 16. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
 - 20: Pyroblast (**4**, een talent): een cast van 6 seconden, dus alleen als opener. Blink (**R**), Evocation (**F1**), Fire Ward (**F4**), Mana Shield (**Z**). Daarna Scorch (**Ctrl-1**) op 22, Counterspell (**E**) op 24, Heating Up (een talent, passief; je hebt eerst Pyroblast nodig) op 25: een crit met Fireball, Frostfire Bolt, Fire Blast of Scorch maakt je volgende Pyroblast 25% sneller, tot 3 stacks.
@@ -652,7 +652,7 @@ Vanaf level 4 (Frostbolt); Frost Nova komt op 10. Ice Lance is een talent, op z'
 4. Licht Fingers of Frost op (vanaf 30)? Ice Lance.
 5. Ice Lance niet klaar en de vijand is dichtbij: Cone of Cold (**Shift-F**, vanaf 26).
 6. Bijna dood: je wand (**Ctrl-3**, tot 40) of Fire Blast (**5**).
-Meerdere vijanden (vanaf 14): Frost Nova (**V**), Cone of Cold (**Shift-F**, vanaf 26), Blizzard (**Shift-1**, vanaf 20), Arcane Explosion (**Shift-2**). In nood: Ice Block (**C**, vanaf 25), Blink (**R**).
+Meerdere vijanden (vanaf 14): Frost Nova (**V**), Cone of Cold (**Shift-F**, vanaf 26), Arcane Explosion (**Shift-2**). Blizzard (**Shift-1**, vanaf 20): stap eerst weg van de bevroren vijanden, want zijn schade breekt Frost Nova. In nood: Ice Block (**C**, vanaf 25), Blink (**R**).
 **Per 10 levels:**
 - 10: Frost Nova (**V**). Eerste talent: Improved Frostbolt (een kortere cast). Daarna Frostbite (een talent) op 15: je vertragingen kunnen de vijand 5 seconden bevriezen. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
 - 20: Ice Lance (**F**, een talent): 300% meer schade op een Frozen vijand. Blizzard (**Shift-1**), Blink (**R**), Evocation (**F1**), Mana Shield (**Z**). Daarna Frost Ward (**F2**) op 22, Counterspell (**E**) op 24, Ice Block (**C**, een talent) op 25, Cone of Cold (**Shift-F**) op 26.
@@ -1032,9 +1032,9 @@ Niets te healen: je seal (**3**), Judgement (**2**, vanaf 4) en Holy Strike (**1
 - 10: je had al Holy Light (**C**), Devotion Aura (**Ctrl-1**), Blessing of Might (**Shift-Z**), Divine Protection (**Z**), Hammer of Justice (**E**) en Purify (**Shift-C**). Nieuw op 10: Lay on Hands (**Q**), Blessing of Protection (**Shift-F**). Eerste talent: Spiritual Focus (passief). Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken. Daarna Redemption (**F3**, uit een quest) op 12, Blessing of Wisdom (**Shift-V**) op 14, Reverence en Healing Light (talenten, passief) vanaf 15, Blessing of Freedom (**R**) op 18.
 - 20: Flash of Light (**F2**), Blessing of Kings (**Shift-X**). Divine Favor (**Shift-3**, een talent): je volgende Flash of Light, Holy Light of Holy Shock is zeker een crit; cooldown 2 minuten. Illumination (een talent, passief; je hebt eerst Reverence nodig). Daarna Concentration Aura (**Ctrl-3**) op 22. Oath of Light (**Shift-R**, een talent) en Infusion of Light (een talent, passief) op 25.
 - 30: Holy Shock (**F4**, een talent): direct, schade op een vijand of een heal op een vriend; cooldown 10 seconden. Divine Intervention (**F3** in een gevecht: je gaat zelf dood). Seal of Light (blok D). Daarna Divine Shield (**Z**) op 34, Holy Power (een talent, passief) op 35, Seal of Wisdom (blok D) op 38.
-- 40: Light's Vigil (**Shift-F1**, een talent; je hebt eerst Holy Shock nodig): 30 seconden op een vriend; je volgende Holy Shock op die vriend heeft geen cooldown en healt ook zijn groep. Holy Shock rank 2. Plate Mail: je kunt plate dragen. Daarna Cleanse (**Shift-C**) op 42, Blessing of Sacrifice (blok D) op 46, Holy Shock rank 3 op 48.
+- 40: Light's Vigil (**Shift-F1**, een talent; je hebt eerst Holy Shock nodig): 30 seconden op een vriend; je volgende Holy Shock op die vriend heeft geen cooldown en healt ook zijn groep. Holy Shock rank 2. Plate Mail: je kunt plate dragen. De Warhorse-quest. Daarna Cleanse (**Shift-C**) op 42, Blessing of Sacrifice (blok D) op 46, Holy Shock rank 3 op 48.
 - 50: Light's Vigil rank 2, Lay on Hands rank 3. Daarna Greater Blessing of Might op 52 en Greater Blessing of Wisdom op 54, Holy Shock rank 4 op 56.
-- 60: Greater Blessing of Kings, Light's Vigil rank 3; niets nieuws voor deze rol.
+- 60: Greater Blessing of Kings, Light's Vigil rank 3; de Charger-quest (Human, Dwarf en Undead; die leert je ook Journeyman Riding); niets nieuws voor deze rol.
 **Beginnersfouten:**
 - Holy Light voor elke kleine klap. Flash of Light (**F2**, vanaf 20) is de goedkope gewone heal.
 - Light's Vigil op de ene speler en Holy Shock op een andere. De groepsheal komt alleen van Holy Shock op DEZELFDE speler.
@@ -1056,9 +1056,9 @@ Weinig mana: laat eerst Consecration weg. Vanaf 40 (Shieldsworn): eerst Holy Shi
 - 10: Righteous Fury (blok D) en Seal of Fury (**F**). Je had al Judgement (**2**), Holy Strike (**1**), Hammer of Justice (**E**), Devotion Aura (**Ctrl-1**) en Divine Protection (**Z**). Ook nieuw: Lay on Hands (**Q**), Blessing of Protection (**Shift-F**). Eerste talent: Redoubt (passief). Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken. Daarna Precision, Guardian's Favor of Sacred Duty (talenten, passief) vanaf 15, Retribution Aura (**Ctrl-2**) op 16.
 - 20: Templar's Bulwark (**X**, een talent): een schild dat 8 seconden lang schade opvangt, zoveel als je max health; cooldown 5 minuten. Consecration (**Shift-1**), Blessing of Kings (**Shift-X**), Exorcism (**5**). Shield Specialization (een talent, passief; je hebt eerst Redoubt nodig). Daarna Swift Judgement (**F1**, een talent; je hebt eerst Templar's Bulwark nodig) en Improved Righteous Fury (een talent, passief) op 25.
 - 30: Holy Shield (**Shift-4**, een talent; je hebt een schild nodig): 10 seconden lang 30% meer kans om te blocken, 4 ladingen; cooldown 10 seconden. Reckoning (een talent, passief). Daarna Divine Shield (**Z**) op 34, Iron Creed (een talent, passief) op 35.
-- 40: Shieldsworn (een talent, passief; je hebt eerst Holy Shield nodig): Holy Strike elke 6 seconden, en hij werkt samen met Holy Shield. Plate Mail: je kunt plate dragen. Holy Shield rank 2. Daarna Hammer of Wrath (**4**) op 44, Blessing of Sacrifice (blok D) op 46.
+- 40: Shieldsworn (een talent, passief; je hebt eerst Holy Shield nodig): Holy Strike elke 6 seconden, en hij werkt samen met Holy Shield. Plate Mail: je kunt plate dragen. Holy Shield rank 2. De Warhorse-quest. Daarna Hammer of Wrath (**4**) op 44, Blessing of Sacrifice (blok D) op 46.
 - 50: Holy Shield rank 3, Holy Wrath (blok D); sterkere ranks van Seal of Fury en Consecration.
-- 60: Holy Shield rank 4 en sterkere ranks; niets nieuws voor deze rol.
+- 60: Holy Shield rank 4 en sterkere ranks; de Charger-quest (Human, Dwarf en Undead; die leert je ook Journeyman Riding); niets nieuws voor deze rol.
 **Beginnersfouten:**
 - Righteous Fury vergeten. Zonder maak je veel minder threat. Kijk het na vóór elke pull; hij duurt 30 minuten.
 - Seal of Fury aan terwijl jij niet de tank bent. Elke Judgement is dan een taunt.

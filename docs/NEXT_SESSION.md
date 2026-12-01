@@ -157,6 +157,18 @@ STAND Bouwchat 01-12 (7) (bijwerken per commit; enUS + nlNL zelf, de 5 packs nog
 - ✅ Warlock: "No stone … makes one" noemt alleen nog de toets van MH's healthstone-MACRO (ForeverHowToPlay ~r.1340);
   demon-regel MBUFF_PET_WHY_SOLO_SUCC zodra je Succubus/Incubus hebt; FWIW_BAGS_B "the guides say soul bags fit too".
   Felsteed = testpunt met de /run uit rapport A.
+- ✅ Paladin: Charger-keten "three dungeons (Stratholme, Dire Maul, Scholomance), materials and 350 gold" (Wowhead
+  Forever, GEMETEN door rapport A); Plate Mail "if the game does not teach it to you by itself" (testpunt op 40);
+  Holy/Prot-teksten noemen nu Warhorse (40) en Charger (60); FWIW_RIDING_B: paard gratis op 40 zonder rij-skill +
+  Journeyman-terugweg (Grayson/Danitha); Symbol of Divinity 17033 / Symbol of Kings 21177 nooit rood/oranje, geen
+  koop-regel, geen opraak-melding (ForeverClassVendors OPTIONAL_REAGENT). Seal of the Crusader: gelaten.
+- ✅ Mage: Arcane Brilliance-zin "your Arcane Intellect key (**Shift-X**)" — vet, dus de 12x4-omzetting pakt hem nu
+  (was platte tekst = niet omgezet; de oorzaak GEMETEN in KeyMap-commentaar r.~1188); teleports/portals uit
+  `now`/`total` van ForeverTrainerCompute naar `out.portal` (Overzicht, Doe dit nu, trainer-pijl tellen ze niet meer;
+  "Learn now" noemt ze nog met hun Portal Trainer); Keep on Ice/Frost Armor + "(mana runs out before your health?
+  Mage Armor instead)" alleen als je Mage Armor kent (KEEP_NOTE `known`); Mage Armor-zin "half of your normal mana
+  regeneration" (DB2 6117, GEMETEN door B); Fire/Frost "step away" vóór Flamestrike/Blizzard. OPEN: de AoE-rij in het
+  paneel zelf heeft geen "stap weg"-noot (AOE_ORDER kent geen noten).
 
 ### 🗳️ Keuzes voor Rob (controleronde) — Sparring legt ze hem voor
 Hunter (elk door één helper gevonden, niet gerepareerd):

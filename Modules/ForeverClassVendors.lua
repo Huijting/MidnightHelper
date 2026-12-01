@@ -218,6 +218,12 @@ local function SellerText(row)
 		or ns:L("FVEND_OTHER_CONT"))
 end
 
+-- 1 Dec 2026 late (controleronde Paladin A T4; Rob via Sparring 01-12: "advies"): reagents you do not need while
+-- levelling. Symbol of Divinity 17033 (Divine Intervention) and Symbol of Kings 21177 (Greater Blessings): the Paladin
+-- text says you need them in raids, not while levelling, so they never turn red or orange, get no "buy more" line and
+-- no run-out alert. The supplies line still shows how many you have.
+local OPTIONAL_REAGENT = { [17033] = true, [21177] = true }
+
 --- The reagents your known spells need: { item, spell, have } per item (one per item, the first spell that needs it).
 local function Needs()
 	local _, token = UnitClass("player")
@@ -252,7 +258,9 @@ function ns.ForeverClassVendorLines()
 	local seller
 	for _, n in ipairs(needs) do
 		local name = ItemName(n.item) or ("#" .. n.item)
-		if n.have == 0 then
+		if OPTIONAL_REAGENT[n.item] then
+			-- no line: not needed while levelling (see OPTIONAL_REAGENT)
+		elseif n.have == 0 then
 			seller = seller or Nearest(key)
 			out[#out + 1] = { text = ns:L("FCVEND_NONE_FMT"):format(name, SpellName(n.spell), SellerText(seller),
 				"/mh vendor " .. key), key = key, now = true }
@@ -322,7 +330,8 @@ function ns.ForeverClassSupplies()
 		-- orange only at 1, red at 0 (under 5 was too strict).
 		local low = (n.item == 17030) and 2 or LOW
 		out[#out + 1] = { item = n.item, name = ItemName(n.item) or ("#" .. n.item), have = n.have,
-			state = (n.have == 0 and "red") or (n.have < low and "low") or "ok", key = key, kind = "reagent" }
+			state = (OPTIONAL_REAGENT[n.item] and "ok") or (n.have == 0 and "red") or (n.have < low and "low") or "ok",
+			key = key, kind = "reagent" }
 	end
 	-- Reagents you make or find yourself (no seller, so not in FOREVER_CLASS_REAGENTS, whose lines name the nearest seller):
 	-- only on this line, without a click. Blind 2094 -> Blinding Powder 5530 (SpellReagents wowf 71139, GEMETEN 1 Dec).
@@ -401,7 +410,7 @@ local function Due(s)
 	end
 	local needs, token = Needs()
 	for _, n in ipairs(needs) do
-		if n.have > s.reagentAt then
+		if n.have > s.reagentAt or OPTIONAL_REAGENT[n.item] then
 			warned[n.item] = nil
 		elseif not warned[n.item] then
 			out[#out + 1] = { key = n.item, text = ns:L("FCVEND_ALERT_REAGENT_FMT"):format(ItemName(n.item) or ("#" .. n.item),

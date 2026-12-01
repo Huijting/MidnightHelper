@@ -5479,7 +5479,7 @@ ns._mhLocales.nlNL = {
 	FWIW_FIRSTAID_B = "Elke class kan deze twee leren bij een trainer in een hoofdstad of een startdorp. Niet gratis, maar goedkoop (gidsen: ongeveer 1 silver). First Aid maakt bandages, en in Forever ook healing potions. Cooking maakt eten: gekookt eten waarvan de tooltip dat zegt, geeft je Well Fed (niet al het gekookte eten doet dat), en dat geeft ook 5% meer XP van kills. Conjured eten van een mage niet.",
 	FWIW_FIRSTAID_K = "first aid, cooking, koken, bandage, verband, healing potion, eten, food, well fed, xp, trainer, beroep, profession",
 	FWIW_RIDING_T = "Riding",
-	FWIW_RIDING_B = "Vanaf level 40: Apprentice Riding bij de riding trainer van je ras, ongeveer 100 goud (10% minder bij Honored). De quest Learning to Ride stuurt je naar de mount-verkoper naast de trainer; zijn quest geeft je dan je eerste mount gratis (60% sneller). Vanaf 60: Journeyman Riding, ongeveer 1000 goud (100% sneller). Mounts van andere rassen pas bij Exalted met hen. Warlocks krijgen Apprentice Riding met de Felsteed-quest op 40 en Journeyman Riding met de Dreadsteed-quest op 60; paladins krijgen Journeyman Riding met de Charger-quest op 60. Of de Warhorse-quest van de paladin op 40 riding geeft, is niet zeker.",
+	FWIW_RIDING_B = "Vanaf level 40: Apprentice Riding bij de riding trainer van je ras, ongeveer 100 goud (10% minder bij Honored). De quest Learning to Ride stuurt je naar de mount-verkoper naast de trainer; zijn quest geeft je dan je eerste mount gratis (60% sneller). Vanaf 60: Journeyman Riding, ongeveer 1000 goud (100% sneller). Mounts van andere rassen pas bij Exalted met hen. Warlocks krijgen Apprentice Riding met de Felsteed-quest op 40 en Journeyman Riding met de Dreadsteed-quest op 60; paladins krijgen op 40 gratis een eigen paard (de Warhorse-class-quest; voor het paard zelf heb je geen riding nodig) en Journeyman Riding met de Charger-quest op 60. Of de Warhorse-quest ook Apprentice Riding geeft, is niet zeker. Deed je de Charger-quest vóór 25 nov? Lord Grayson Shadowbreaker in Stormwind of Danitha Morr in Bandarion Keep leert je Journeyman Riding gratis.",
 	FWIW_RIDING_K = "riding, rijden, mount, paard, apprentice riding, journeyman riding, riding trainer, learning to ride, goud, gold, honored, exalted, felsteed, dreadsteed, warhorse, charger, level 40, level 60",
 	-- 29 Nov 2026: 3 hunter-pet-onderwerpen erbij (pets2-beide-eens-29-11.md). Spelnamen Engels, geen coördinaten.
 	FWIW_PETTRICKS_T = "Je pet trucs leren",
@@ -6393,6 +6393,7 @@ ns._mhLocales.nlNL = {
 	FHOWTO_EARLY_NSWIFT_FMT = "Noodgeval? %s (%s), dan %s.",
 	FHOWTO_EARLY_NEEDS_ITEM_FMT = " (je hebt de %s nodig)",
 	FHOWTO_EARLY_KEEP_FLAME_FMT = "(in een groep: %s)",
+	FHOWTO_EARLY_KEEP_ARMOR_FMT = "(eerder door je mana heen dan door je health? dan %s)",
 	FHOWTO_EARLY_LBOLT_ENH_TIP_FMT = "Pull ermee, en sla dan met je wapen. Met het talent %s: ook bij 5 stacks.",
 	FHOWTO_EARLY_SHOCKCD_TIP_FMT = "Deelt één cooldown van 6 seconden met %s en %s: houd er één vrij om een cast te stoppen.",
 	FHOWTO_EARLY_MAGMA_TIP_FMT = "Tegen meerdere vijanden: liever %s (blok D), als je mana het toelaat.",

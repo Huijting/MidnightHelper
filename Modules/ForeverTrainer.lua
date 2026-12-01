@@ -194,7 +194,7 @@ end
 local function Compute(level)
 	local token = Token()
 	local list = DATA and token and DATA[token]
-	local out = { token = token, level = level, now = {}, needs = {}, next = {}, nextLevel = nil, known = 0, other = 0,
+	local out = { token = token, level = level, now = {}, portal = {}, needs = {}, next = {}, nextLevel = nil, known = 0, other = 0,
 		total = 0, data = list and #list or 0 }
 	if not list then
 		return out
@@ -279,6 +279,13 @@ local function Compute(level)
 				end
 				out.needs[#out.needs + 1] = { e = e, first = nm or ("spell " .. missing),
 					fromQuest = ns.FOREVER_QUEST_FIRST and ns.FOREVER_QUEST_FIRST[missing] or nil }
+			elseif e.n:find("^Teleport: ") or e.n:find("^Portal: ") then
+				-- 1 Dec 2026 late (controleronde Mage A T1; Rob via Sparring 01-12: "advies"): a Mage's teleports and portals
+				-- come from the Portal Trainer of that city, not from the class trainer (Wowhead Forever "Teaches", GEMETEN
+				-- by A). So they are not in `now`/`total` (Overview "Learn N spells at <class trainer>", Do this now, the
+				-- trainer arrow), only in `portal`; How to play's "Learn now" names them with their Portal Trainer.
+				avail[e.id] = true
+				out.portal[#out.portal + 1] = e
 			else
 				avail[e.id] = true
 				out.now[#out.now + 1] = e

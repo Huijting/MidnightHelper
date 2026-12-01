@@ -153,10 +153,10 @@ Devotion Aura (Ctrl-1) on, and Blessing of Might (Shift-Z) on yourself. Seal (3)
 - 12: Redemption (from a quest) on F3 (brings a dead friend back; not in a fight; costs a lot of mana). 14: Blessing of Wisdom on Shift-V.
 - 18: Blessing of Freedom on R (nothing can slow you for a while). 20: Consecration on Shift-1 (hits several enemies at once), Exorcism on 5, Flash of Light on F2 (quick heal), Blessing of Kings on Shift-X.
 - 30: Divine Intervention: in a fight, **F3** casts this one instead of Redemption. Careful: you die yourself. The friend you pick cannot be hurt for 3 minutes, but cannot do anything either. It costs a Symbol of Divinity; cooldown 1 hour. 34: Divine Shield on Z: 10 seconds where nothing can hurt you, and you can still fight (with half damage).
-- 40: Plate Mail: learn it at your class trainer, then you can wear plate. Also at 40: your own horse (60% faster), for free, from a class quest that starts at a paladin trainer in a capital city.
+- 40: Plate Mail: then you can wear plate. Learn it at your class trainer if the game does not teach it to you by itself. Also at 40: your own horse (60% faster), for free, from a class quest that starts at a paladin trainer in a capital city.
 - 42: Cleanse replaces Purify on Shift-C. 44: Hammer of Wrath on 4 (only when the enemy is at 20% health or less).
 - 52-60: the Greater Blessings, on block D. They last longer, but only players of the same class as your target get them, and each one costs a Symbol of Kings. You need them in raids, not while levelling; your blessing keys keep the normal one.
-- 60: the Charger quest chain (Human, Dwarf and Undead): a faster horse (100% instead of 60%), and since 25 Nov it also teaches Journeyman Riding (Blizzard). Did it before that? Lord Grayson Shadowbreaker in Stormwind or Danitha Morr in Bandarion Keep teaches it for free.]] },
+- 60: the Charger quest chain (Human, Dwarf and Undead): a faster horse (100% instead of 60%), and since 25 Nov it also teaches Journeyman Riding (Blizzard). Did it before that? Lord Grayson Shadowbreaker in Stormwind or Danitha Morr in Bandarion Keep teaches it for free. The chain is long: three dungeons (Stratholme, Dire Maul, Scholomance; you need a group), materials and 350 gold in donations.]] },
 		{ "Beginner mistakes", [[
 - Pressing Exorcism (5) on a normal enemy. It only works on Undead and Demons. Turn Undead (Shift-Q, 24) works on Undead only.
 - Pressing Hammer of Wrath (4) early in the fight. It only works when the enemy is almost dead (20% health or less).
@@ -183,11 +183,11 @@ Frostbolt (2) or Fireball (1) as the enemy comes in. Fire Blast (5) when it is r
 - 18: Remove Lesser Curse on Shift-V. 20: Blink on R (your movement spell: 20 yards in the direction you face, not where you walk; it stops at a wall; it costs a lot of mana; it also frees you from a stun or a root), Blizzard on Shift-1, Evocation on F1 (gets mana back; 8 seconds, do not move; cooldown 8 minutes), Mana Shield on Z, Fire Ward on F4. Also the teleports from 20 (Darnassus and Thunder Bluff from 30), and the portals from 40 (Darnassus and Thunder Bluff from 50): travel spells, not on the block. You learn them from the Portal Trainer in a capital, not from your class trainer: each one teaches the spells of their own city (Alliance only: Teleport: Dalaran at 50; where you learn it is not known yet). Put them on your own bar, or use them from your spellbook.
 - 22: Scorch on Ctrl-1, Frost Ward on F2. 24: Counterspell on E: your **interrupt** (it stops an enemy's spell).
 - 26: Cone of Cold on Shift-F. 28: Conjure Mana Agate (block D): a mana gem that gives mana back; use it before Evocation. Better gems at 38, 48 and 58. 30: Ice Armor on Shift-Z, instead of Frost Armor (it also protects you against frost).
-- 56: Arcane Brilliance (Arcane Intellect for your whole group): from a book, Tome of Arcane Brilliance, not from the trainer. Other players can sell you the book. It costs Arcane Powder. In a group, Shift-X casts it.
+- 56: Arcane Brilliance (Arcane Intellect for your whole group): from a book, Tome of Arcane Brilliance, not from the trainer. Other players can sell you the book. It costs Arcane Powder. In a group, your Arcane Intellect key (**Shift-X**) casts it.
 - Talents from level 20: Pyroblast on 4, Ice Lance on F, Arcane Blast (see key 1 above), Ice Block on C (25 at the earliest).]] },
 		{ "Beginner mistakes", [[
 - Expecting both wards at once. Fire Ward (F4) and Frost Ward (F2) share one 30-second cooldown, so only one at a time.
-- Wearing Mage Armor and Ice Armor together. Only one armor can be on at a time. Mage Armor (34) is on block D. Which one? Frost or Ice Armor when enemies hit you (questing alone). Mage Armor when your mana runs out before your health (long fights, dungeon bosses): with it, half of your mana keeps coming back while you cast.
+- Wearing Mage Armor and Ice Armor together. Only one armor can be on at a time. Mage Armor (34) is on block D. Which one? Frost or Ice Armor when enemies hit you (questing alone). Mage Armor when your mana runs out before your health (long fights, dungeon bosses): with it, half of your normal mana regeneration keeps going while you cast.
 - Expecting Frost Nova to hold during your area spells. Since 13 Nov your Blizzard breaks it too, like any other damage: the enemies can walk again. Step away from them before you cast.
 - Your spell says **Immune**. That enemy cannot be hurt by that kind of magic (fire, frost or arcane). Use a spell of another kind: Fireball says Immune? Then Frostbolt or Arcane Missiles. Frostbolt says Immune? Then Fireball, Fire Blast or Arcane Missiles. Or use your wand.]] },
 	},
@@ -655,7 +655,7 @@ From level 1 (Fireball). Pyroblast is a talent, 20 at the earliest. The real Fir
 5. Enemy close: Scorch (**Ctrl-1**, from 22) instead of Fireball, or Frost Nova (**V**) and step away. From 30, Blast Wave (**F3**) after it.
 6. Almost dead: your wand (**Ctrl-3**, until 40) or Fire Blast.
 7. Elite or boss, from 40: Combustion (**Q**).
-Several enemies: Frost Nova (**V**), Flamestrike (**Shift-4**, from 16), Blast Wave (**F3**, from 30).
+Several enemies: Frost Nova (**V**), step away, then Flamestrike (**Shift-4**, from 16), Blast Wave (**F3**, from 30). Their damage breaks Frost Nova, so step away before you cast.
 **Per 10 levels:**
 - 10: Frost Nova (**V**). First talent: Accelerant (Fireball casts faster). Then Ignite and Impact (talents) at 15, Flamestrike (**Shift-4**) at 16. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
 - 20: Pyroblast (**4**, a talent): a 6-second cast, so only as an opener. Blink (**R**), Evocation (**F1**), Fire Ward (**F4**), Mana Shield (**Z**). Then Scorch (**Ctrl-1**) at 22, Counterspell (**E**) at 24, Heating Up (a talent, passive; you need Pyroblast first) at 25: a crit with Fireball, Frostfire Bolt, Fire Blast or Scorch makes your next Pyroblast 25% faster, up to 3 stacks.
@@ -676,7 +676,7 @@ From level 4 (Frostbolt); Frost Nova comes at 10. Ice Lance is a talent, 20 at t
 4. Fingers of Frost lights up (from 30)? Ice Lance.
 5. Ice Lance not ready and the enemy is close: Cone of Cold (**Shift-F**, from 26).
 6. Almost dead: your wand (**Ctrl-3**, until 40) or Fire Blast (**5**).
-Several enemies (from 14): Frost Nova (**V**), Cone of Cold (**Shift-F**, from 26), Blizzard (**Shift-1**, from 20), Arcane Explosion (**Shift-2**). In trouble: Ice Block (**C**, from 25), Blink (**R**).
+Several enemies (from 14): Frost Nova (**V**), Cone of Cold (**Shift-F**, from 26), Arcane Explosion (**Shift-2**). Blizzard (**Shift-1**, from 20): step away from the frozen enemies first, because its damage breaks Frost Nova. In trouble: Ice Block (**C**, from 25), Blink (**R**).
 **Per 10 levels:**
 - 10: Frost Nova (**V**). First talent: Improved Frostbolt (a shorter cast). Then Frostbite (a talent) at 15: your slows can freeze the enemy for 5 seconds. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
 - 20: Ice Lance (**F**, a talent): 300% more damage on a Frozen enemy. Blizzard (**Shift-1**), Blink (**R**), Evocation (**F1**), Mana Shield (**Z**). Then Frost Ward (**F2**) at 22, Counterspell (**E**) at 24, Ice Block (**C**, a talent) at 25, Cone of Cold (**Shift-F**) at 26.
@@ -1056,9 +1056,9 @@ Nothing to heal: your Seal (**3**), Judgement (**2**, from 4) and Holy Strike (*
 - 10: you already have Holy Light (**C**), Devotion Aura (**Ctrl-1**), Blessing of Might (**Shift-Z**), Divine Protection (**Z**), Hammer of Justice (**E**) and Purify (**Shift-C**). New at 10: Lay on Hands (**Q**), Blessing of Protection (**Shift-F**). First talent: Spiritual Focus (passive). Talent levels here are the earliest; a perk can bring them up to 5 levels sooner. Then Redemption (**F3**, from a quest) at 12, Blessing of Wisdom (**Shift-V**) at 14, Reverence and Healing Light (talents, passive) from 15, Blessing of Freedom (**R**) at 18.
 - 20: Flash of Light (**F2**), Blessing of Kings (**Shift-X**). Divine Favor (**Shift-3**, a talent): your next Flash of Light, Holy Light or Holy Shock is a sure crit; cooldown 2 minutes. Illumination (a talent, passive; you need Reverence first). Then Concentration Aura (**Ctrl-3**) at 22. Oath of Light (**Shift-R**, a talent) and Infusion of Light (a talent, passive) at 25.
 - 30: Holy Shock (**F4**, a talent): instant, damage on an enemy or a heal on a friend; cooldown 10 seconds. Divine Intervention (**F3** in a fight: you die yourself). Seal of Light (block D). Then Divine Shield (**Z**) at 34, Holy Power (a talent, passive) at 35, Seal of Wisdom (block D) at 38.
-- 40: Light's Vigil (**Shift-F1**, a talent; you need Holy Shock first): on a friend for 30 seconds; your next Holy Shock on that friend has no cooldown and heals their party too. Holy Shock rank 2. Plate Mail: you can wear plate. Then Cleanse (**Shift-C**) at 42, Blessing of Sacrifice (block D) at 46, Holy Shock rank 3 at 48.
+- 40: Light's Vigil (**Shift-F1**, a talent; you need Holy Shock first): on a friend for 30 seconds; your next Holy Shock on that friend has no cooldown and heals their party too. Holy Shock rank 2. Plate Mail: you can wear plate. The Warhorse quest. Then Cleanse (**Shift-C**) at 42, Blessing of Sacrifice (block D) at 46, Holy Shock rank 3 at 48.
 - 50: Light's Vigil rank 2, Lay on Hands rank 3. Then Greater Blessing of Might at 52 and of Wisdom at 54, Holy Shock rank 4 at 56.
-- 60: Greater Blessing of Kings, Light's Vigil rank 3; nothing new for this role.
+- 60: Greater Blessing of Kings, Light's Vigil rank 3; the Charger quest (Human, Dwarf and Undead; it also teaches Journeyman Riding); nothing new for this role.
 **Beginner mistakes:**
 - Holy Light for every small hit. Flash of Light (**F2**, from 20) is the cheap normal heal.
 - Light's Vigil on one player and Holy Shock on another. The party heal only comes from Holy Shock on the SAME player.
@@ -1080,9 +1080,9 @@ Low on mana: drop Consecration first. From 40 (Shieldsworn): Holy Shield first, 
 - 10: Righteous Fury (block D) and Seal of Fury (**F**). You already have Judgement (**2**), Holy Strike (**1**), Hammer of Justice (**E**), Devotion Aura (**Ctrl-1**) and Divine Protection (**Z**). Also new: Lay on Hands (**Q**), Blessing of Protection (**Shift-F**). First talent: Redoubt (passive). Talent levels here are the earliest; a perk can bring them up to 5 levels sooner. Then Precision, Guardian's Favor or Sacred Duty (talents, passive) from 15, Retribution Aura (**Ctrl-2**) at 16.
 - 20: Templar's Bulwark (**X**, a talent): a shield that soaks up damage equal to your max health, for 8 seconds; cooldown 5 minutes. Consecration (**Shift-1**), Blessing of Kings (**Shift-X**), Exorcism (**5**). Shield Specialization (a talent, passive; you need Redoubt first). Then Swift Judgement (**F1**, a talent; you need Templar's Bulwark first) and Improved Righteous Fury (a talent, passive) at 25.
 - 30: Holy Shield (**Shift-4**, a talent; you need a shield): 30% more block chance for 10 seconds, 4 charges; cooldown 10 seconds. Reckoning (a talent, passive). Then Divine Shield (**Z**) at 34, Iron Creed (a talent, passive) at 35.
-- 40: Shieldsworn (a talent, passive; you need Holy Shield first): Holy Strike every 6 seconds, and it works with Holy Shield. Plate Mail: you can wear plate. Holy Shield rank 2. Then Hammer of Wrath (**4**) at 44, Blessing of Sacrifice (block D) at 46.
+- 40: Shieldsworn (a talent, passive; you need Holy Shield first): Holy Strike every 6 seconds, and it works with Holy Shield. Plate Mail: you can wear plate. Holy Shield rank 2. The Warhorse quest. Then Hammer of Wrath (**4**) at 44, Blessing of Sacrifice (block D) at 46.
 - 50: Holy Shield rank 3, Holy Wrath (block D); stronger ranks of Seal of Fury and Consecration.
-- 60: Holy Shield rank 4 and stronger ranks; nothing new for this role.
+- 60: Holy Shield rank 4 and stronger ranks; the Charger quest (Human, Dwarf and Undead; it also teaches Journeyman Riding); nothing new for this role.
 **Beginner mistakes:**
 - Forgetting Righteous Fury. Without it you make far less threat. Check it before every pull; it lasts 30 minutes.
 - Seal of Fury on when you are not the tank. Every Judgement then taunts.
@@ -2299,10 +2299,21 @@ local KEEP_NOTE = { ["Battle Shout"] = "FHOWTO_EARLY_KEEP_RAGE",
 	["Mark of the Wild"] = "FHOWTO_EARLY_KEEP_CASTER", ["Gift of the Wild"] = "FHOWTO_EARLY_KEEP_CASTER",
 	["Thorns"] = "FHOWTO_EARLY_KEEP_CASTER",
 	-- 30 Nov 2026 (Shaman F7): Icy Veins Enh "Rockbiter Weapon when solo, Flametongue Weapon in groups" (8024, client name)
-	["Rockbiter Weapon"] = { "FHOWTO_EARLY_KEEP_FLAME_FMT", 8024 } }
+	["Rockbiter Weapon"] = { "FHOWTO_EARLY_KEEP_FLAME_FMT", 8024 },
+	-- 1 Dec 2026 late (controleronde Mage A T2 + B T4; Rob via Sparring 01-12: "advies"): one line in text and panel: Ice /
+	-- Frost Armor while levelling, Mage Armor (6117, 34) when mana is the problem. Only once you know Mage Armor (known).
+	["Ice Armor"] = { "FHOWTO_EARLY_KEEP_ARMOR_FMT", 6117, known = true },
+	["Frost Armor"] = { "FHOWTO_EARLY_KEEP_ARMOR_FMT", 6117, known = true } }
 --- The note of a Keep on spell for this role (" (…)" or ""): the caster note only for a role in Bear/Cat Form.
 local function KeepNoteText(en, form)
 	local key = KEEP_NOTE[en]
+	if type(key) == "table" and key.known then
+		local f = (C_SpellBook and C_SpellBook.IsSpellKnown) or IsSpellKnown
+		local ok, yes = pcall(f or function() end, key[2])
+		if not (ok and yes) then
+			return ""
+		end
+	end
 	if type(key) == "table" then
 		local nm = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(key[2])) or "?"
 		return " " .. ns:L(key[1]):format(nm)
@@ -2986,7 +2997,15 @@ local function LearnNow(lvl, now)
 	local keyOf = KeyOfMap()
 	local items, cost = {}, 0
 	local token = UnitClass and select(2, UnitClass("player"))
+	-- out.portal (1 Dec 2026 late): the Mage's teleports and portals, no longer in out.now; named here with their trainer.
+	local list = {}
 	for _, e in ipairs(out.now or {}) do
+		list[#list + 1] = e
+	end
+	for _, e in ipairs(out.portal or {}) do
+		list[#list + 1] = e
+	end
+	for _, e in ipairs(list) do
 		if NewSpell(e, now) then
 			local name = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(e.id)) or e.n
 			local k = keyOf[e.n]

@@ -6541,7 +6541,7 @@ ns._mhLocales.enUS = {
 	FWIW_FIRSTAID_B = "Every class can learn these two at a trainer in a capital or a starting village. Not free, but cheap (guides: about 1 silver). First Aid makes bandages, and in Forever also healing potions. Cooking makes food: cooked food whose tooltip says so makes you Well Fed (not all of it does), which also gives 5% more XP from kills. Conjured food from a mage does not.",
 	FWIW_FIRSTAID_K = "first aid, cooking, bandage, healing potion, food, well fed, xp, trainer, profession",
 	FWIW_RIDING_T = "Riding",
-	FWIW_RIDING_B = "From level 40: Apprentice Riding at the riding trainer of your race, about 100 gold (10% less at Honored). Learning to Ride sends you to the mount seller next to the trainer; his quest then gives you your first mount for free (60% faster). From 60: Journeyman Riding, about 1000 gold (100% faster). Mounts of other races only at Exalted with them. Warlocks get Apprentice Riding with the Felsteed quest at 40 and Journeyman Riding with the Dreadsteed quest at 60; Paladins get Journeyman Riding with the Charger quest at 60. Whether the Paladin's Warhorse quest at 40 gives riding is not certain.",
+	FWIW_RIDING_B = "From level 40: Apprentice Riding at the riding trainer of your race, about 100 gold (10% less at Honored). Learning to Ride sends you to the mount seller next to the trainer; his quest then gives you your first mount for free (60% faster). From 60: Journeyman Riding, about 1000 gold (100% faster). Mounts of other races only at Exalted with them. Warlocks get Apprentice Riding with the Felsteed quest at 40 and Journeyman Riding with the Dreadsteed quest at 60; Paladins get their own horse for free at 40 (the Warhorse class quest; the horse itself needs no riding skill) and Journeyman Riding with the Charger quest at 60. Whether the Warhorse quest also gives Apprentice Riding is not certain. Did the Charger quest before 25 Nov? Lord Grayson Shadowbreaker in Stormwind or Danitha Morr in Bandarion Keep teaches Journeyman Riding for free.",
 	FWIW_RIDING_K = "riding, mount, horse, apprentice riding, journeyman riding, riding trainer, gold, honored, exalted, felsteed, dreadsteed, warhorse, charger, level 40, level 60",
 	-- 29 Nov 2026: 3 more hunter-pet topics. Facts: pets2-beide-eens-29-11.md (both rounds agree). No coordinates.
 	FWIW_PETTRICKS_T = "Teaching your pet tricks",
@@ -8605,6 +8605,7 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_NSWIFT_FMT = "Emergency? %s (%s), then %s.",
 	FHOWTO_EARLY_NEEDS_ITEM_FMT = " (needs the %s)",
 	FHOWTO_EARLY_KEEP_FLAME_FMT = "(in a group: %s)",
+	FHOWTO_EARLY_KEEP_ARMOR_FMT = "(mana runs out before your health? %s instead)",
 	FHOWTO_EARLY_LBOLT_ENH_TIP_FMT = "Pull with it, then hit with your weapon. With the talent %s: also at 5 stacks.",
 	FHOWTO_EARLY_SHOCKCD_TIP_FMT = "Shares one 6-second cooldown with %s and %s: keep one free to stop a cast.",
 	FHOWTO_EARLY_MAGMA_TIP_FMT = "Against several enemies: %s (block D) instead, if your mana allows.",
