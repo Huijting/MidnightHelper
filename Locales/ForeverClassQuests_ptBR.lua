@@ -371,6 +371,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_ITEM_NOKEY_FMT = "Pouca vida? %s está nas suas bolsas, mas ainda em nenhuma tecla: arraste para uma barra.",
 	FHOWTO_EARLY_HSMAKE_FMT = "Ainda não há pedra nas suas bolsas: %s cria uma com %s.",
 	FHOWTO_EARLY_HSMAKE_NOKEY_FMT = "Ainda não há pedra nas suas bolsas: crie uma com %s.",
+	FHOWTO_EARLY_VWSOLO_FMT = "Sozinho? %s (%s): os inimigos atacam o demônio, não você. Em grupo: %s.",
 	FHOWTO_EARLY_AOE_FMT = "Vários inimigos? %s (%s).",
 	FHOWTO_EARLY_AOE2_FMT = "Dois inimigos ou mais? %s (%s) atinge até três de uma vez, então use-o em vez de um ataque de alvo único.",
 	FHOWTO_EARLY_INTERRUPT_FMT = "Inimigo lançando um feitiço? %s (%s) interrompe.",

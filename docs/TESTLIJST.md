@@ -64,6 +64,12 @@ Het tekenen op de kaart is NIET offline te testen.
       with Create Healthstone."; met steen "Low on health? Minor Healthstone (**Ctrl-C**)." met het steen-icoon. Heb je
       een genezingsdrankje in je tas, dan ook een regel voor het drankje (met Ctrl-Z als het daar staat).
       ✅ Rob 1 dec: *"ja werkt :)"* (de drankjesregel apart niet genoemd).
+- [ ] **Warlock: welke demon en de Demon Trainer** (Rob: *"moet ik die nu standaard gebruiken ? … moet ik ook meer
+      leren nu voor de pets van een warlock ?"*). `/reload`. How to play → Warlock → "Your demon": nieuwe regels "Which
+      demon?" (Voidwalker alleen, Imp in een groep), "Your demon's own spells" (boeken bij de Demon Trainer: Kurgul in
+      Orgrimmar …) en "Voidwalker books" (Sacrifice 16, Consume Shadows 18, Torment rank 2 op 20, Suffering 24). Onder
+      Drain Soul: shards stapelen niet, houd er 2-3. "Wat druk je in" → "Als het nodig is": "Alone? Summon Voidwalker
+      (Alt-…): enemies attack the demon, not you. In a group: Summon Imp." Klopt de toets met jouw balk?
 - [ ] **/mh macros: Healthstone en Soulstone zonder "Ctrl = maken"**. Open `/mh macros`, klik Make bij Healthstone (en
       Soulstone vanaf 18). De uitleg noemt geen Ctrl meer. Steen in je tas = gebruiken (Soulstone: op de vriend onder je
       muis / je doel / jezelf), geen steen = maken. Ook op een Ctrl-toets doet hij dat goed.

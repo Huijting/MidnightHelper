@@ -8476,6 +8476,7 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_ITEM_NOKEY_FMT = "Low on health? %s is in your bags but on no key yet: drag it to a bar.",
 	FHOWTO_EARLY_HSMAKE_FMT = "No stone in your bags yet: %s makes one with %s.",
 	FHOWTO_EARLY_HSMAKE_NOKEY_FMT = "No stone in your bags yet: make one with %s.",
+	FHOWTO_EARLY_VWSOLO_FMT = "Alone? %s (%s): enemies attack the demon, not you. In a group: %s.",
 	FHOWTO_EARLY_AOE_FMT = "Several enemies? %s (%s).",
 	-- 30 Nov 2026 (Rob via Sparring: "Ja"): Swipe from two enemies (was AOE3, "three or more").
 	FHOWTO_EARLY_AOE2_FMT = "Two or more enemies? %s (%s) hits up to three at once, so use it instead of a one-target attack.",

@@ -26,6 +26,17 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever Warlock: welke demon, en waar leer je demon-spells (vraag van Rob, 1 dec) — ✅ JA (vaste ja), GEBOUWD 1 dec, wacht op test
+- Bron: Rob via Sparring 01-12, letterlijk: *"moet ik die nu standaard gebruiken ? dat zie ik nu niet, … moet ik ook meer
+  leren nu voor de pets van een warlock ?"* (net de Voidwalker, level 10). Twee mh-research-rondes eens (DB2 Forever
+  1.60.1.71139, Wowhead Forever, Zygor, gidsen).
+- Gebouwd: How to play → "Your demon": welke demon (Voidwalker solo vanaf 10, Imp in een groep of zonder Soul Shard,
+  na 20 een keuze), demon-spells = boeken (Grimoire) bij de Demon Trainer (namen + plaatsen), Voidwalker-boeken per
+  level, Torment rank 2 meteen op 20. Drain Soul: shard-kans tijdens de schade, shards stapelen niet. Demonology "per 10
+  levels": "book" erbij. "Wat druk je in": regel "Alleen? Summon Voidwalker (toets): … In een groep: Summon Imp."
+- ⚠️ Releasepoort class-teksten (Rob 30 nov): class_check + controleronde Warlock vóór de volgende release.
+- Spel: F. Voor wie: N (AFGELEID).
+
 ### Forever Warlock: de healthstone snel bruikbaar (vraag van Rob, 1 dec) — ✅ JA (A+B+C), GEBOUWD 1 dec, wacht op test
 - Bron: Rob via Sparring 01-12, letterlijk: *"maar hebben wij ook een plek voor de healthstone zelf, zodat we die snel
   kunnen gebruiken?"*, na de meting (12x4: healthstone = Ctrl-C, alleen het losse item) *"A, B, and C."*

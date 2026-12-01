@@ -5,6 +5,21 @@
 meer vijanden, When needed, class-quest-regel), pijl volgt de keten, trainer-melding (Cat Form → Shred), Train all tweede
 klik, beroepen-tools één keer. CurseForge → project → Description → Markdown → alles vervangen → opslaan.
 
+## ▶▶▶ 1 dec (Bouwchat 01-12): Warlock-demonen uitgelegd (`/reload`; geen tag) — ⚠️ CLASS-TEKST: releasepoort
+
+- Rob (via Sparring): *"moet ik die nu standaard gebruiken ? … moet ik ook meer leren nu voor de pets van een warlock ?"*
+  Feiten: twee mh-research-rondes van Sparring (eens) + twee eigen meet-rondes (mh-research) voor de namen.
+- How to play WARLOCK "Your demon": 3 nieuwe regels (welke demon; demon-spells = boeken/Grimoire bij de Demon Trainer,
+  8 trainers met plaats; Voidwalker-boeken 16/18/20/24, Torment rank 2 meteen op 20). Drain Soul: shard-kans tijdens de
+  schade, shards stapelen niet. Demonology "- 10:"/"- 20:": "book". "Wat druk je in": FHOWTO_EARLY_VWSOLO_FMT (Summon
+  Voidwalker met de echte toets via LiveD, Summon Imp in een groep; client-namen 697/688).
+- 7 vertalingen door mh-writer, namen GEMETEN: spells/items/plaatsen DB2 Forever 1.60.1.71139 (ook AreaTable.esMX
+  bestaat, eerdere aanname "geen esMX" klopte niet voor deze build), NPC-namen + ondertitels Wowhead Forever. Let op:
+  Forever deDE houdt "Undercity"/"Ironforge" Engels; frFR Firebolt = "Eclair de feu" zonder accent; ptBR ondertitel
+  "Treinamento de Demônios" (Wowhead-patroon, de client zegt elders "Instrutor": NIET in een ptBR-client gezien).
+  Dorpen Goldshire/Kharanos/Razor Hill/Brill: AFGELEID uit coördinaten naast de herbergier.
+- 🔴 Releasepoort (Rob 30 nov): vóór de volgende release class_check schoon + een controleronde Warlock (1-60).
+
 ## ▶▶▶ 1 dec (Bouwchat 01-12): /mh macros zonder "Ctrl = maken" bij Healthstone/Soulstone (`/reload`; geen tag)
 
 - Rob testte A+C: *"ja werkt :)"* (afgevinkt). B-testpunt (drankje bijvullen) nog open.

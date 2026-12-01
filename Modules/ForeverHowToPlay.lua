@@ -373,6 +373,9 @@ A **DoT** (damage over time) is a spell that hurts the enemy a little at a time 
 Your **pet** is a demon you call up. It fights next to you. You learn the demons from class quests.
 - **Summon Imp** (1): from your first class quest in your starting area. The name depends on your race: Human "The Stolen Tome", Gnome "Beginnings", Orc and Troll "Vile Familiars", Undead "Piercing the Veil". The Imp costs no Soul Shard.
 - **Summon Voidwalker** (10, quest). **Summon Succubus** or **Summon Incubus** (20, quest). **Summon Felhunter** (30, quest). Each of these costs 1 **Soul Shard** (see Drain Soul below).
+- Which demon? Alone, from 10: the **Voidwalker**. Enemies attack it, not you. The **Imp** in a group or a dungeon (its Blood Pact gives the whole group more health), or when you have no Soul Shard. From 20 the guides differ (Voidwalker, or Succubus/Incubus for more damage): your choice.
+- Your demon's own spells: a few come by themselves (the Voidwalker's first Torment, the Imp's first Firebolt). The others are **books** (Grimoire) that you buy from the **Demon Trainer** in a capital or starting area (Horde: Kurgul in Orgrimmar, Kitha in Razor Hill, Gina Lang in Brill, Martha Strain in the Undercity; Alliance: Spackle Thornberry in Stormwind, Cylina Darkheart in Goldshire, Dannie Fizzwizzle in Kharanos, Jubahl Corpseseeker in Ironforge). Summon the demon, then use the book: the demon learns it.
+- Voidwalker books: Sacrifice (16), Consume Shadows (18; heals it, only out of combat), Torment rank 2 (20), Suffering (24). Buy Torment rank 2 at 20 straight away: rank 1 stops growing at 15.
 - **Inferno** (50) is on **F3**. Each cast needs an Infernal Stone. Cooldown 1 hour.
 - The summons are not on the block. They go on your own Alt keys (block D).
 - From your first demon, your pet has three keys: **Ctrl-1** = attack your target, **Ctrl-2** = follow you, **Ctrl-3** = stay where it is.
@@ -386,7 +389,7 @@ Your **pet** is a demon you call up. It fights next to you. You learn the demons
 - **F** = Life Tap (6): turns some of your health into mana.
 - **5** = Bane of Agony (8): your bane, a DoT.
 - **V** = Fear (8): your **CC** key. CC (crowd control) = a spell that takes an enemy out of the fight for a while.
-- **4** = Drain Soul (10): use it to finish off an enemy that gives XP, and you get a **Soul Shard**. A Soul Shard is a small item in your bags. You need one to summon most demons (all but the Imp) and to make a Healthstone or Soulstone. Grey (too easy) enemies give no shard.
+- **4** = Drain Soul (10): use it to finish off an enemy that gives XP, and you get a **Soul Shard**. A Soul Shard is a small item in your bags. You need one to summon most demons (all but the Imp) and to make a Healthstone or Soulstone. Grey (too easy) enemies give no shard. Drain Soul can also give a shard while it is still hurting the enemy. Shards do not stack: each takes its own bag place, so keep 2 or 3.
 - Create Healthstone (10, costs a Soul Shard) goes on block D. Your healthstone is then on **Shift-T**, as for every class.
 - **Shift-E** = your race spell (for example Blood Fury for an Orc, Will of the Forsaken for an Undead).]] },
 		{ "Simple order", [[
@@ -960,8 +963,8 @@ From level 1 (the Imp), really from 10 (the Voidwalker). Your demon does much of
 8. From 40 (Demonic Pact): Demonic Sacrifice (**Shift-C**) on one demon, then summon a different one (block D). The buff lasts 2 hours. The guides differ on which demon to sacrifice.
 9. From 48, with Decimation: enemy under 35% health? Shadow Bolt or Searing Pain, then Soul Fire (**Q**): faster, and no Soul Shard.
 **Per 10 levels:**
-- 10: the Voidwalker (quest; costs 1 Soul Shard). Its Torment gives **threat** (how much an enemy wants to attack it). Drain Soul (**4**) for shards. First talents: Unholy Power, Demonic Embrace, Improved Imp, Improved Health Funnel (passive). Talent levels here are the earliest; a perk can bring them up to 5 levels sooner. Then Health Funnel (**F2**) at 12; Demonic Energies, Fel Vitality and Improved Voidwalker (talents, passive) from 15; Sacrifice (Voidwalker) at 16; Consume Shadows (Voidwalker) and Searing Pain (block D) at 18.
-- 20: Demonic Sacrifice (**Shift-C**, a talent): you sacrifice your demon for a buff of 2 hours. Imp: 15% more Shadow damage. Succubus or Incubus: 15% more Fire damage. Voidwalker: mana back. Felhunter: health back. Master Summoner (a talent, passive): summons are faster and cheaper. The Succubus or Incubus (quest). Demon Armor (**Shift-Z**). Then Suffering (Voidwalker) at 24. Fel Domination (**Shift-F1**, a talent; you need Master Summoner first) at 25: your next summon is 5.5 seconds faster and 50% cheaper. Demonic Brand and Decimation (talents, passive) from 25.
+- 10: the Voidwalker (quest; costs 1 Soul Shard). Its Torment gives **threat** (how much an enemy wants to attack it). Drain Soul (**4**) for shards. First talents: Unholy Power, Demonic Embrace, Improved Imp, Improved Health Funnel (passive). Talent levels here are the earliest; a perk can bring them up to 5 levels sooner. Then Health Funnel (**F2**) at 12; Demonic Energies, Fel Vitality and Improved Voidwalker (talents, passive) from 15; Sacrifice (Voidwalker, a book from the Demon Trainer) at 16; Consume Shadows (Voidwalker, book) and Searing Pain (block D) at 18.
+- 20: Demonic Sacrifice (**Shift-C**, a talent): you sacrifice your demon for a buff of 2 hours. Imp: 15% more Shadow damage. Succubus or Incubus: 15% more Fire damage. Voidwalker: mana back. Felhunter: health back. Master Summoner (a talent, passive): summons are faster and cheaper. The Succubus or Incubus (quest). Demon Armor (**Shift-Z**). Torment rank 2 (Voidwalker, book). Then Suffering (Voidwalker, book) at 24. Fel Domination (**Shift-F1**, a talent; you need Master Summoner first) at 25: your next summon is 5.5 seconds faster and 50% cheaper. Demonic Brand and Decimation (talents, passive) from 25.
 - 30: Soul Link (**Shift-X**, a talent; you need Demonic Sacrifice first): 30% of the damage on you goes to your demon, and you both do 3% more damage. It lasts as long as your demon is there. The Felhunter (quest; Spell Lock at 36). Demonic Knowledge (a talent, passive). Then Master Demonologist (a talent, passive) from 35.
 - 40: Demonic Pact (a talent, passive; you need Soul Link first): the Demonic Sacrifice buff stays when you summon a different demon. Only now does Demonic Sacrifice pay off. Howl of Terror (**Shift-F**), the Felsteed (quest). Then Death Coil (**X**) at 42, Soul Fire (**Q**) at 48.
 - 50: Inferno (**F3**): an Infernal; 1 Infernal Stone each time; cooldown 1 hour. Otherwise stronger ranks.
@@ -3776,6 +3779,15 @@ local function EarlyBlock(token, opt)
 		-- 1 Dec 2026 (Rob: "A, B, and C"): healthstone and healing potion, with the key they really sit on (StoneLines).
 		for _, s in ipairs(StoneLines(token)) do
 			Situ(s.text, { s.k })
+		end
+		-- 1 Dec 2026 (Rob, Warlock 10, via Sparring: "moet ik die nu standaard gebruiken ?"; two mh-research rounds agree:
+		-- every guide has the Voidwalker as the solo demon from 10, the Imp in a group or without a Soul Shard). Client
+		-- names (697 Summon Voidwalker, 688 Summon Imp); the key from the player's own bars (block D, LiveD).
+		if token == "WARLOCK" and KnownAny({ 697 }) then
+			local vw = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(697)) or "Summon Voidwalker"
+			local imp = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(688)) or "Summon Imp"
+			local k = LiveD({ name = vw, en = "Summon Voidwalker", show = 697, code = "D", label = ns:L("FTRAIN_BLOCK_D") })
+			Situ(ns:L("FHOWTO_EARLY_VWSOLO_FMT"):format(vw, "**" .. k.label .. "**", imp), { k })
 		end
 		-- 28 Nov 2026 (Rob: "ja"): the wand, only when a key of the block casts Shoot right now.
 		-- 30 Nov 2026 (Mage check F4 via Sparring, also Priest): Shoot is known from 1, a wand is not. Only with a wand in

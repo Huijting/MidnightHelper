@@ -380,6 +380,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_ITEM_NOKEY_FMT = "Peu de vie ? %s est dans tes sacs, mais sur aucune touche : fais-le glisser sur une barre.",
 	FHOWTO_EARLY_HSMAKE_FMT = "Pas encore de pierre dans tes sacs : %s en crée une avec %s.",
 	FHOWTO_EARLY_HSMAKE_NOKEY_FMT = "Pas encore de pierre dans tes sacs : crées-en une avec %s.",
+	FHOWTO_EARLY_VWSOLO_FMT = "Seul ? %s (%s) : les ennemis attaquent le démon, pas toi. En groupe : %s.",
 	FHOWTO_EARLY_AOE_FMT = "Plusieurs ennemis ? %s (%s).",
 	FHOWTO_EARLY_AOE2_FMT = "Deux ennemis ou plus ? %s (%s) touche jusqu'à trois cibles à la fois, alors utilise-le à la place d'une attaque sur une seule cible.",
 	FHOWTO_EARLY_INTERRUPT_FMT = "L'ennemi lance un sort ? %s (%s) l'interrompt.",

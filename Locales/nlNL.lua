@@ -6286,6 +6286,7 @@ ns._mhLocales.nlNL = {
 	FHOWTO_EARLY_ITEM_NOKEY_FMT = "Weinig health? %s zit in je tas, maar staat nog op geen toets: sleep hem naar een balk.",
 	FHOWTO_EARLY_HSMAKE_FMT = "Nog geen steen in je tas: %s maakt er een met %s.",
 	FHOWTO_EARLY_HSMAKE_NOKEY_FMT = "Nog geen steen in je tas: maak er een met %s.",
+	FHOWTO_EARLY_VWSOLO_FMT = "Alleen? %s (%s): vijanden vallen de demon aan, niet jou. In een groep: %s.",
 	FHOWTO_EARLY_AOE_FMT = "Meerdere vijanden? %s (%s).",
 	FHOWTO_EARLY_AOE2_FMT = "Twee of meer vijanden? %s (%s) raakt er tot drie tegelijk, dus gebruik die in plaats van een aanval op één vijand.",
 	FHOWTO_EARLY_INTERRUPT_FMT = "Vijand cast een spell? %s (%s) stopt hem.",
