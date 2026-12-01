@@ -175,12 +175,12 @@ The Mage stands back and casts fire, frost and arcane magic. It keeps enemies aw
 - **3** = Arcane Missiles (8): arcane damage.
 - **Shift-Q** = Polymorph (8): takes one enemy out of the fight for a while. That kind of spell is called **CC** (crowd control). It only works on Beasts, Humanoids and Critters, on one enemy at a time. Any damage wakes it up (also your own area spells), and while it is a sheep it heals fast.
 - **V** = Frost Nova (10): freezes every enemy within 10 yards around you, for up to 8 seconds. Damage can break it, also your own Blizzard (since 13 Nov). Cooldown 25 seconds.
-- Conjure Water (4) and Conjure Food (6) are not on the block. They go on your own Alt keys (block D). Make water and food between fights; what you conjure is gone when you are logged out for more than 15 minutes. Right after you learn a new rank it can make only 2 per cast; that grows by 2 each level, up to 20. Conjured food never makes you **Well Fed**: for that, eat cooked food.]] },
+- Conjure Water (4) and Conjure Food (6) are not on the block. They go on your own Alt keys (block D). Make water and food between fights; what you conjure is gone when you are logged out for more than 15 minutes. Right after you learn a new rank from your trainer it makes only 2 per cast; that grows by 2 each level, up to 20. (The level-60 rank of Conjure Food comes from a book and makes 10.) Conjured food never makes you **Well Fed**: for that, eat cooked food whose tooltip says well fed (not every cooked food does).]] },
 		{ "Simple order", [[
 Frostbolt (2) or Fireball (1) as the enemy comes in. Fire Blast (5) when it is ready. Enemy close to you? Frost Nova (V), step away, keep casting.]] },
 		{ "What comes later", [[
 - 12: Slow Fall on Shift-R (costs a Light Feather). 14: Arcane Explosion on Shift-2 (hits several enemies). 16: Flamestrike on Shift-4.
-- 18: Remove Lesser Curse on Shift-V. 20: Blink on R (your movement spell: 20 yards in the direction you face, not where you walk; it stops at a wall; it costs a lot of mana; it also frees you from a stun or a root), Blizzard on Shift-1, Evocation on F1 (gets mana back; 8 seconds, do not move; cooldown 8 minutes), Mana Shield on Z, Fire Ward on F4. Also the teleports (and later portals): travel spells, not on the block. You learn them from the Portal Trainer in a capital, not from your class trainer: each one teaches the spells of his own city. Put them on your own bar, or use them from your spellbook.
+- 18: Remove Lesser Curse on Shift-V. 20: Blink on R (your movement spell: 20 yards in the direction you face, not where you walk; it stops at a wall; it costs a lot of mana; it also frees you from a stun or a root), Blizzard on Shift-1, Evocation on F1 (gets mana back; 8 seconds, do not move; cooldown 8 minutes), Mana Shield on Z, Fire Ward on F4. Also the teleports from 20 (Darnassus and Thunder Bluff from 30), and the portals from 40 (Darnassus and Thunder Bluff from 50): travel spells, not on the block. You learn them from the Portal Trainer in a capital, not from your class trainer: each one teaches the spells of their own city (Alliance only: Teleport: Dalaran at 50; where you learn it is not known yet). Put them on your own bar, or use them from your spellbook.
 - 22: Scorch on Ctrl-1, Frost Ward on F2. 24: Counterspell on E: your **interrupt** (it stops an enemy's spell).
 - 26: Cone of Cold on Shift-F. 28: Conjure Mana Agate (block D): a mana gem that gives mana back; use it before Evocation. Better gems at 38, 48 and 58. 30: Ice Armor on Shift-Z, instead of Frost Armor (it also protects you against frost).
 - 56: Arcane Brilliance (Arcane Intellect for your whole group): from a book, Tome of Arcane Brilliance, not from the trainer. Other players can sell you the book. It costs Arcane Powder. In a group, Shift-X casts it.
@@ -189,7 +189,7 @@ Frostbolt (2) or Fireball (1) as the enemy comes in. Fire Blast (5) when it is r
 - Expecting both wards at once. Fire Ward (F4) and Frost Ward (F2) share one 30-second cooldown, so only one at a time.
 - Wearing Mage Armor and Ice Armor together. Only one armor can be on at a time. Mage Armor (34) is on block D. Which one? Frost or Ice Armor when enemies hit you (questing alone). Mage Armor when your mana runs out before your health (long fights, dungeon bosses): with it, half of your mana keeps coming back while you cast.
 - Expecting Frost Nova to hold during your area spells. Since 13 Nov your Blizzard breaks it too, like any other damage: the enemies can walk again. Step away from them before you cast.
-- Your spell says **Immune**. That enemy cannot be hurt by that kind of magic. Use another kind (Fire Blast, Arcane Missiles) or your wand.]] },
+- Your spell says **Immune**. That enemy cannot be hurt by that kind of magic (fire, frost or arcane). Use a spell of another kind: Fireball says Immune? Then Frostbolt or Arcane Missiles. Frostbolt says Immune? Then Fireball, Fire Blast or Arcane Missiles. Or use your wand.]] },
 	},
 	HUNTER = {
 		{ "What it does", [[
@@ -331,7 +331,7 @@ Every Priest race has two Priest spells of its own: one at level 10 and one at l
 - Dwarf: Desperate Prayer (10, X; an instant heal on yourself; cooldown 10 minutes), Chastise (20, Shift-R).
 - Human: Divine Grace (10, Shift-R; an instant heal on a friend below half health, not on you; it also removes Weakened Soul, so that friend can get a new shield right away; cooldown 10 minutes), Feedback (20, X).
 - Night Elf: Starshards (10, Shift-R; cooldown 30 seconds), Elune's Grace (20, X).
-- Undead: Touch of Weakness (10, X; the next enemy that hits you takes shadow damage and hits weaker for 2 minutes), Dark Sacrifice (20, Shift-R; trade your own health for mana).
+- Undead: Touch of Weakness (10, X; a buff on yourself for 10 minutes, so put it on before a fight: the next enemy that hits you up close takes shadow damage and hits weaker for 2 minutes), Dark Sacrifice (20, Shift-R; trade your own health for mana).
 - Troll: Hex of Weakness (10, Shift-R), Shadowguard (20, X).
 - Gnome: Confounding Flash (10, Shift-R), Contingency Plan (20, X; a ward on a friend that heals and shields them when their health drops low).]] },
 		{ "Levels 1-10: your buttons", [[

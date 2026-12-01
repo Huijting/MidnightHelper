@@ -162,12 +162,12 @@ De Mage staat achteraan en cast fire-, frost- en arcane-magie. Hij houdt vijande
 - **3** = Arcane Missiles (8): arcane-schade.
 - **Shift-Q** = Polymorph (8): haalt één vijand een tijdje uit het gevecht. Zo'n spell heet **CC** (crowd control). Hij werkt alleen op Beasts, Humanoids en Critters, op één vijand tegelijk. Elke schade maakt hem wakker (ook je eigen area-spells), en zolang hij een schaap is, healt hij snel.
 - **V** = Frost Nova (10): bevriest elke vijand binnen 10 yards om je heen, tot 8 seconden lang. Schade kan het breken, ook je eigen Blizzard (sinds 13 nov). Cooldown 25 seconden.
-- Conjure Water (4) en Conjure Food (6) staan niet op het blok. Ze komen op je eigen Alt-toetsen (blok D). Maak water en eten tussen gevechten; wat je zo maakt is weg als je langer dan 15 minuten uitgelogd bent. Vlak nadat je een nieuwe rank leert, maakt hij er maar 2 per cast; dat groeit met 2 per level, tot 20. Gemaakt eten maakt je nooit **Well Fed**: eet daarvoor gekookt eten.]] },
+- Conjure Water (4) en Conjure Food (6) staan niet op het blok. Ze komen op je eigen Alt-toetsen (blok D). Maak water en eten tussen gevechten; wat je zo maakt is weg als je langer dan 15 minuten uitgelogd bent. Vlak nadat je een nieuwe rank bij je trainer leert, maakt hij er maar 2 per cast; dat groeit met 2 per level, tot 20. (De rank van Conjure Food op level 60 komt uit een boek en maakt er 10.) Gemaakt eten maakt je nooit **Well Fed**: eet daarvoor gekookt eten waarvan de tooltip zegt dat het je Well Fed maakt (niet elk gekookt eten doet dat).]] },
 		{ "Simpele volgorde", [[
 Frostbolt (2) of Fireball (1) terwijl de vijand aankomt. Fire Blast (5) als hij klaar is. Vijand dicht bij je? Frost Nova (V), stap weg, en cast verder.]] },
 		{ "Wat er later komt", [[
 - 12: Slow Fall op Shift-R (kost een Light Feather). 14: Arcane Explosion op Shift-2 (raakt meerdere vijanden). 16: Flamestrike op Shift-4.
-- 18: Remove Lesser Curse op Shift-V. 20: Blink op R (je bewegingsspell: 20 yards in de richting waar je naar kijkt, niet waar je heen loopt; hij stopt bij een muur; hij kost veel mana; hij haalt je ook uit een stun of een root), Blizzard op Shift-1, Evocation op F1 (geeft mana terug; 8 seconden, niet bewegen; cooldown 8 minuten), Mana Shield op Z, Fire Ward op F4. Ook de teleports (en later portals): reisspells, niet op het blok. Je leert ze bij de Portal Trainer in een hoofdstad, niet bij je class trainer: elke Portal Trainer leert de spells van zijn eigen stad. Zet ze op je eigen balk, of gebruik ze uit je spellbook.
+- 18: Remove Lesser Curse op Shift-V. 20: Blink op R (je bewegingsspell: 20 yards in de richting waar je naar kijkt, niet waar je heen loopt; hij stopt bij een muur; hij kost veel mana; hij haalt je ook uit een stun of een root), Blizzard op Shift-1, Evocation op F1 (geeft mana terug; 8 seconden, niet bewegen; cooldown 8 minuten), Mana Shield op Z, Fire Ward op F4. Ook de teleports vanaf 20 (Darnassus en Thunder Bluff vanaf 30), en de portals vanaf 40 (Darnassus en Thunder Bluff vanaf 50): reisspells, niet op het blok. Je leert ze bij de Portal Trainer in een hoofdstad, niet bij je class trainer: elke Portal Trainer leert de spells van de eigen stad (alleen Alliance: Teleport: Dalaran op 50; waar je die leert, weten we nog niet). Zet ze op je eigen balk, of gebruik ze uit je spellbook.
 - 22: Scorch op Ctrl-1, Frost Ward op F2. 24: Counterspell op E: je **interrupt** (hij stopt de spell van een vijand).
 - 26: Cone of Cold op Shift-F. 28: Conjure Mana Agate (blok D): een mana gem die mana teruggeeft; gebruik hem vóór Evocation. Betere gems op 38, 48 en 58. 30: Ice Armor op Shift-Z, in plaats van Frost Armor (hij beschermt je ook tegen frost).
 - 56: Arcane Brilliance (Arcane Intellect voor je hele groep): uit een boek, Tome of Arcane Brilliance, niet van de trainer. Andere spelers kunnen je het boek verkopen. Hij kost Arcane Powder. In een groep cast Shift-X hem.
@@ -176,7 +176,7 @@ Frostbolt (2) of Fireball (1) terwijl de vijand aankomt. Fire Blast (5) als hij 
 - Beide wards tegelijk verwachten. Fire Ward (F4) en Frost Ward (F2) delen één cooldown van 30 seconden, dus maar één tegelijk.
 - Mage Armor en Ice Armor samen dragen. Je kunt maar één armor tegelijk ophebben. Mage Armor (34) staat op blok D. Welke? Frost of Ice Armor als vijanden je raken (alleen questen). Mage Armor als je mana eerder op is dan je health (lange gevechten, dungeon-bazen): daarmee blijft de helft van je mana terugkomen terwijl je cast.
 - Verwachten dat Frost Nova blijft staan tijdens je area-spells. Sinds 13 nov breekt je Blizzard hem ook, net als elke andere schade: de vijanden kunnen weer lopen. Stap van ze weg voordat je hem cast.
-- Je spell zegt **Immune**. Die vijand kan door dat soort magie geen pijn krijgen. Gebruik een ander soort (Fire Blast, Arcane Missiles) of je wand.]] },
+- Je spell zegt **Immune**. Die vijand kan door dat soort magie geen pijn krijgen (fire, frost of arcane). Gebruik een spell van een ander soort: zegt Fireball Immune? Dan Frostbolt of Arcane Missiles. Zegt Frostbolt Immune? Dan Fireball, Fire Blast of Arcane Missiles. Of gebruik je wand.]] },
 	},
 	HUNTER = {
 		{ "Wat hij doet", [[
@@ -318,7 +318,7 @@ Elke Priest-race heeft twee eigen Priest-spells: één op level 10 en één op l
 - Dwarf: Desperate Prayer (10, X; een instant heal op jezelf; cooldown 10 minuten), Chastise (20, Shift-R).
 - Human: Divine Grace (10, Shift-R; een instant heal op een vriend onder de helft van zijn health, niet op jezelf; hij haalt ook Weakened Soul weg, dus die vriend kan meteen een nieuw schild krijgen; cooldown 10 minuten), Feedback (20, X).
 - Night Elf: Starshards (10, Shift-R; cooldown 30 seconden), Elune's Grace (20, X).
-- Undead: Touch of Weakness (10, X; de volgende vijand die jou raakt krijgt shadow-schade en slaat 2 minuten lang zwakker), Dark Sacrifice (20, Shift-R; ruil je eigen health voor mana).
+- Undead: Touch of Weakness (10, X; een buff op jezelf voor 10 minuten, dus zet hem op vóór een gevecht: de volgende vijand die jou van dichtbij raakt krijgt shadow-schade en slaat 2 minuten lang zwakker), Dark Sacrifice (20, Shift-R; ruil je eigen health voor mana).
 - Troll: Hex of Weakness (10, Shift-R), Shadowguard (20, X).
 - Gnome: Confounding Flash (10, Shift-R), Contingency Plan (20, X; een ward op een vriend die hem healt en een schild geeft als zijn health laag wordt).]] },
 		{ "Level 1-10: je knoppen", [[

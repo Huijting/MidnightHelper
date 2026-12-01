@@ -52,6 +52,9 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 - [ ] MEET: Paladin 40 na de class quest: rijdt het Warhorse zonder Apprentice Riding? Staat Apprentice Riding in je
   spellbook (General)?
 - [ ] Paladin How to play, "What comes later": de 60-regel (Charger) staat nu onderaan.
+- [ ] Mage die Slow Fall kent (12): Do this now onderin noemt Light Feather met het aantal in je tassen.
+- [ ] Priest die Levitate kent (34): idem, Light Feather onderin.
+- [ ] MEET: sterf met een character van level 10 en lees wat de Spirit Healer vraagt (Resurrection Sickness? durability?).
 
 ## 1 dec — FOREVER kleine dingen: Shaman-reagents, Secourisme, Earth Shock rank 1 (`/reload`)
 

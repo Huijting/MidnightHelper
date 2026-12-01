@@ -35,7 +35,15 @@ Stand per class:
   Vertaald (mh-writer). GEMETEN 1 dec: ChrRaces 5 = Untoter/Untote, Mort-vivant, No-muerto, Morto-vivo, Нежить (de
   meervouden in de tekst volgen daaruit, AFGELEID); SpellName 13819 esES "Invocar a caballo de combate", esMX "Invocar
   caballo de guerra" (klopt met de packs).
-- ⏳ Mage loopt. Daarna Priest, Warrior, Rogue, Shaman, Druid.
+- ✅ Paladin gecommit e543ded.
+- ✅ Mage (A 2F/8T, B 2F/8T). Gerepareerd (A+B eens): Immune-regel per school (Fire Blast is ook vuur, DB2 SchoolMask
+  4); Conjure rang 60 uit een boek maakt 10 (DB2 28612); Teleport: Dalaran (Alliance 50) niet bij de Portal Trainer,
+  plek onbekend; "his own city" → "their"; Well Fed niet van elk gekookt eten (Charred Wolf Meat, DB2) ook in
+  FWIW_FIRSTAID_B. Vertaling loopt.
+- ✅ Priest (A 1F/5T, B 2F/2T; nieuwe Priest-zinnen zelf kloppen met DB2). Gerepareerd (A+B eens): welkomstkaart
+  NEWC_FIVE_4 (bij lage levels minder of geen Resurrection Sickness; GEEN getal, zie keuzes); Light Feather voor
+  Levitate 1706 in de voorraadregel (MADE_SUPPLIES PRIEST); Touch of Weakness "hits you up close" + 10-min-buff.
+- ⏳ Warrior loopt. Daarna Rogue, Shaman, Druid.
 
 ### 🗳️ Keuzes voor Rob (controleronde) — Sparring legt ze hem voor
 Hunter (elk door één helper gevonden, niet gerepareerd):
@@ -71,6 +79,23 @@ Paladin (één helper):
 - Welkomstkaart punt 4: Resurrection Sickness pas vanaf ~10 (B T5).
 - What is what "Riding": Paladin-paard en Journeyman-terugweg ontbreken (B T7).
 - Rob kan meten: Paladin 40 na class quest: rijdt het Warhorse zonder Apprentice Riding, en staat die in het spellbook?
+Mage:
+- ✅ GEBOUWD (Sparring: "ja"): Light Feather 17056 in de voorraadregel zodra je Slow Fall 130 kent (MADE_SUPPLIES
+  MAGE, zonder klik); teleport- en portal-levels in de Mage-regel (20/30, 40/50).
+- "In a group, Shift-X casts it" (Arcane Brilliance) klopt niet op 12x4: daar is Shift-X Fire Ward (A F2, code).
+- Teleports/portals tellen in Overzicht/Do this now nog als "bij je class trainer leren" (A T1, code van vóór 5.14.0).
+- Tekst raadt Mage Armor aan, paneel zegt "Keep on: Ice Armor" (A T2).
+- Mage Armor "half of your mana keeps coming back" leest als "helft terug" (B T4).
+- "Stap weg vóór je cast" niet in de regels voor meer vijanden (A T8).
+- "Learning to Ride" geeft zelf geen mount; de mount-verkoper geeft een vervolgquest (B T8). Ook Priest B T2 zegt dit
+  (twee losse B-helpers): ✅ FWIW_RIDING_B en FCITY_SUB_RIDING bijgesteld (Sparring: ja).
+Priest:
+- A en B ONEENS over de levelgrens zonder Resurrection Sickness: B GlobalStrings 20435 "below level 10" (en dan ook
+  geen durability), A volgt MH's dood-venster "below 11" (durability wel). Nu zonder getal ("at low levels less or
+  none"). Meten in het spel: sterf met een character van level 10 en lees de Spirit Healer-vraag. Na die meting ook
+  FWIW_DURABILITY_B ("Spirit Healer costs 25% extra", vast getal) gelijktrekken.
+- "Channel" bij Mind Control niet uitgelegd (A T3); "Weakened Soul" vóór de uitleg (A T4); de "first mount is free"-tip
+  verdwijnt zodra je Apprentice Riding hebt, net als je hem nodig hebt (A T5).
 
 ## ▶▶▶ 1 dec middag (Bouwchat 01-12): WACHTRIJ beginnersvragen Forever — Robs go (via Sparring), geen tag
 

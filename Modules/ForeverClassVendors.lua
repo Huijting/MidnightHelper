@@ -294,7 +294,11 @@ local SOUL_SHARD = 6265 -- ItemSparse wowf 70862, docs/forever/CLIENT_NAMES_FORE
 -- { spell, item }. 1 Dec 2026 (Sparring 01-12 for Rob, vaste ja): also Shaman Water Breathing 131 -> Shiny Fish Scales
 -- 17057 and Water Walking 546 -> Fish Oil 17058 (SpellReagents wowf 71139, GEMETEN by mh-research 1 Dec): no vendor sells
 -- them (drops, skinning, fishing; GATEN_SHAM_DRUID_2026-12-01.md), so no seller click either.
-local MADE_SUPPLIES = { ROGUE = { { 2094, 5530 } }, SHAMAN = { { 131, 17057 }, { 546, 17058 } } }
+-- MAGE (1 Dec 2026, controleronde Mage A T6 + B T7; Sparring for Rob: "ja"): Slow Fall 130 -> Light Feather 17056
+-- (SpellReagents, GEMETEN by B), shown once you know Slow Fall; no seller click.
+-- PRIEST (same day, controleronde Priest A T1 + B F1): Levitate 1706 -> Light Feather 17056 (SpellReagents, level 34).
+local MADE_SUPPLIES = { ROGUE = { { 2094, 5530 } }, SHAMAN = { { 131, 17057 }, { 546, 17058 } }, MAGE = { { 130, 17056 } },
+	PRIEST = { { 1706, 17056 } } }
 function ns.ForeverClassSupplies()
 	if not ns.IsForeverClassVendLineOn() then
 		return {}

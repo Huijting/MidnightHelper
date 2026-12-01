@@ -6360,7 +6360,7 @@ ns._mhLocales.enUS = {
 	FDONOW_DUALSPEC_BARS = "Careful: players report that switching can change your action bars (spells over your own buttons and macros). Check them after your first switch.",
 	-- Riding at 40 (1 Dec 2026, Sparring 01-12 general 1+2). Prices are not posted by Blizzard: "about".
 	FCITY_CAT_RIDING = "Riding Trainers",
-	FCITY_SUB_RIDING = "The riding trainers of your side, nearest first. Each race has its own; yours is marked and gives you the quest \"Learning to Ride\" from level 40. Your first mount is free at the mount seller next to him.",
+	FCITY_SUB_RIDING = "The riding trainers of your side, nearest first. Each race has its own; yours is marked and gives you the quest \"Learning to Ride\" from level 40. Your first mount is free: after that quest, the mount seller next to him gives you a quest for it.",
 	FCITY_RIDING_YOURS = "your race",
 	-- Class trainers outside the class-trainer arrow (1 Dec 2026, Sparring 01-12 list 7 point 1, Hunter 10). The CAT names
 	-- are the NPC subtitles; the other packs use what their client shows. Facts: pets2-beide-eens-29-11 (pet trainer,
@@ -6372,7 +6372,7 @@ ns._mhLocales.enUS = {
 	FCITY_CAT_DEMONTRAINER = "Demon Trainer",
 	FCITY_SUB_DEMONTRAINER = "The demon trainers of your side, nearest first. They sell the books (Grimoire) that teach your demons their other spells. The ones in the first villages sell only Imp and Voidwalker books, the guides say. Summon the demon, then use the book.",
 	FCITY_CAT_PORTALTRAINER = "Portal Trainer",
-	FCITY_SUB_PORTALTRAINER = "The portal trainers of your side, nearest first. You learn your teleports and portals from them, not from your class trainer: each one teaches the spells of his own city.",
+	FCITY_SUB_PORTALTRAINER = "The portal trainers of your side, nearest first. You learn your teleports and portals from them, not from your class trainer: each one teaches the spells of their own city.",
 	FDONOW_RIDE_SAVE_FMT = "At level 40 you can learn to ride (%s). It costs about 100 gold (90 at Honored with your race's faction): start saving now.",
 	FDONOW_RIDE_FMT = "Learn to ride: %s at your race's riding trainer in %s (quest \"Learning to Ride\"). About 100 gold, 90 at Honored with your race's faction. Your first mount is free at the mount seller next to him.",
 	FDONOW_RIDE_ANY_FMT = "Learn to ride: %s at a riding trainer. About 100 gold, 90 at Honored with your race's faction. Your first mount is free at the mount seller next to him.",
@@ -6530,10 +6530,10 @@ ns._mhLocales.enUS = {
 	FWIW_SLEEPBAG_B = "Not a bag for your things, but a sleeping bag you unroll. Rest in it for a minute: 1% more XP, up to 3 times (3%). You can unroll it once an hour. It is the reward at the end of a quest chain from level 14 that starts at an object, not at a person: Westfall (Alliance) or The Barrens (Horde), then the other one, Stonetalon Mountains, the Loch Modan dam and Thoradin's Wall in the Arathi Highlands. On the way, Stepping Stones gives a bag of 12 slots.",
 	FWIW_SLEEPBAG_K = "cozy sleeping bag, sleeping bag, xp, experience, rested, quest chain, stepping stones, bag, 12 slots, old toolbox",
 	FWIW_FIRSTAID_T = "First Aid and Cooking",
-	FWIW_FIRSTAID_B = "Every class can learn these two at a trainer in a capital or a starting village. Not free, but cheap (guides: about 1 silver). First Aid makes bandages, and in Forever also healing potions. Cooking makes food: cooked food makes you Well Fed, which also gives 5% more XP from kills. Conjured food from a mage does not.",
+	FWIW_FIRSTAID_B = "Every class can learn these two at a trainer in a capital or a starting village. Not free, but cheap (guides: about 1 silver). First Aid makes bandages, and in Forever also healing potions. Cooking makes food: cooked food whose tooltip says so makes you Well Fed (not all of it does), which also gives 5% more XP from kills. Conjured food from a mage does not.",
 	FWIW_FIRSTAID_K = "first aid, cooking, bandage, healing potion, food, well fed, xp, trainer, profession",
 	FWIW_RIDING_T = "Riding",
-	FWIW_RIDING_B = "From level 40: Apprentice Riding at the riding trainer of your race, about 100 gold (10% less at Honored). The quest Learning to Ride then gives you your first mount for free (60% faster). From 60: Journeyman Riding, about 1000 gold (100% faster). Mounts of other races only at Exalted with them. Warlocks get Apprentice Riding with the Felsteed quest at 40 and Journeyman Riding with the Dreadsteed quest at 60; Paladins get Journeyman Riding with the Charger quest at 60. Whether the Paladin's Warhorse quest at 40 gives riding is not certain.",
+	FWIW_RIDING_B = "From level 40: Apprentice Riding at the riding trainer of your race, about 100 gold (10% less at Honored). Learning to Ride sends you to the mount seller next to the trainer; his quest then gives you your first mount for free (60% faster). From 60: Journeyman Riding, about 1000 gold (100% faster). Mounts of other races only at Exalted with them. Warlocks get Apprentice Riding with the Felsteed quest at 40 and Journeyman Riding with the Dreadsteed quest at 60; Paladins get Journeyman Riding with the Charger quest at 60. Whether the Paladin's Warhorse quest at 40 gives riding is not certain.",
 	FWIW_RIDING_K = "riding, mount, horse, apprentice riding, journeyman riding, riding trainer, gold, honored, exalted, felsteed, dreadsteed, warhorse, charger, level 40, level 60",
 	-- 29 Nov 2026: 3 more hunter-pet topics. Facts: pets2-beide-eens-29-11.md (both rounds agree). No coordinates.
 	FWIW_PETTRICKS_T = "Teaching your pet tricks",
@@ -8667,7 +8667,9 @@ ns._mhLocales.enUS = {
 	NEWC_FIVE_1 = "You buy new spell ranks from your class trainer as you level up. Your own buttons keep the old rank; MH's keys use the highest you know.",
 	NEWC_FIVE_2 = "A gold dragon around a portrait means an elite: much stronger than a normal monster. Better with a group.",
 	NEWC_FIVE_3 = "Log out in an inn or a city. You become rested: double XP from monsters while your XP bar is light blue.",
-	NEWC_FIVE_4 = "Died? Walk back to your body. The Spirit Healer costs 25% durability on all your gear and gives Resurrection Sickness.",
+	-- 1 Dec 2026 (controleronde Priest A F1 + B F2, Paladin B T5): at low levels the Spirit Healer gives no sickness. The
+	-- exact level differs (GlobalStrings 20435 "below level 10" vs MH's death window "below 11"), so no number here.
+	NEWC_FIVE_4 = "Died? Walk back to your body: that is free. The Spirit Healer costs durability on all your gear (usually 25%) and gives Resurrection Sickness, but at low levels less or none.",
 	NEWC_FIVE_5 = "Save gold for riding: from level 40, at the riding trainer of your race (about 100 gold).",
 	NEWC_FIVE_5_PALADIN = "Riding: at level 40 your class quest gives you a horse for free, the Warhorse. For other mounts you may still need the riding trainer (about 100 gold): players report both.",
 	NEWC_FIVE_5_WARLOCK = "Riding: at level 40 your class quest gives you a horse, the Felsteed, and since Blizzard's fix of 9 Nov also the riding skill. You do not need to save for the riding trainer.",
