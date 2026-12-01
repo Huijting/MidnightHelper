@@ -8471,6 +8471,11 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_WAND_FMT = "Low on mana? %s (%s) with your wand.",
 	-- 30 Nov 2026 (Warlock check F10): the label says the condition too
 	FHOWTO_EARLY_LIFETAP_FMT = "Low on mana, health still high? %s (%s): turns health into mana.",
+	-- 1 Dec 2026: healthstone/potion lines (ForeverHowToPlay.lua StoneLines). Item and spell names come from the client.
+	FHOWTO_EARLY_ITEM_FMT = "Low on health? %s (%s).",
+	FHOWTO_EARLY_ITEM_NOKEY_FMT = "Low on health? %s is in your bags but on no key yet: drag it to a bar.",
+	FHOWTO_EARLY_HSMAKE_FMT = "No stone in your bags yet: %s makes one with %s.",
+	FHOWTO_EARLY_HSMAKE_NOKEY_FMT = "No stone in your bags yet: make one with %s.",
 	FHOWTO_EARLY_AOE_FMT = "Several enemies? %s (%s).",
 	-- 30 Nov 2026 (Rob via Sparring: "Ja"): Swipe from two enemies (was AOE3, "three or more").
 	FHOWTO_EARLY_AOE2_FMT = "Two or more enemies? %s (%s) hits up to three at once, so use it instead of a one-target attack.",

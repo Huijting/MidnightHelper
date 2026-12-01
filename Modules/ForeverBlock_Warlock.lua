@@ -17,6 +17,36 @@ end
 
 ns.FOREVER_BLOCK_CLASSES = ns.FOREVER_BLOCK_CLASSES or {}
 
+-- 1 Dec 2026 (Rob, Warlock 10, via Sparring 01-12: "A, B, and C"; A = "bij een warlock zet het blok de slimme
+-- MH-healthstone-macro op Ctrl-C in plaats van het losse item"). The block's healthstone place (Shift-T old block,
+-- Ctrl-C in 12 x 4) gets a macro: Healthstone in your bags = use it, none = make one. NOT the Handy macros row's
+-- "[mod:ctrl] = make" (ForeverMacros.lua WarlockHealthstoneTpl): on Ctrl-C the Ctrl key is always down, so that row would
+-- always make and never use. Every healthstone of ForeverReadyBoardData.lua (talent copies too), best first, only what
+-- your level can use. Rewritten when your bags
+-- change (KeyBlock.lua bag watcher -> ns.ForeverRefreshDynamicMacros). Before Create Healthstone (10) the place keeps
+-- the plain item, as for every class; with every macro place full too (ForeverBlock.lua fallbackFixed).
+local function ItemCount(id)
+	local f = (C_Item and C_Item.GetItemCount) or GetItemCount
+	if not f then
+		return 0
+	end
+	local ok, n = pcall(f, id)
+	return ok and type(n) == "number" and n or 0
+end
+
+local function HealthstoneText(need)
+	local lvl = (UnitLevel and UnitLevel("player")) or 1
+	for _, e in ipairs(ns.FOREVER_CONSUMABLES and ns.FOREVER_CONSUMABLES.hs or {}) do
+		if e.item and lvl >= (e.lvl or 1) and ItemCount(e.item) > 0 then
+			return ("#showtooltip\n/use item:%d"):format(e.item)
+		end
+	end
+	return "#showtooltip\n/cast " .. need
+end
+ns.ForeverWarlockHealthstoneText = HealthstoneText -- the offline check calls it
+
+local STONE_CMD = { textFn = HealthstoneText, needs = { "Create Healthstone" }, fallbackFixed = true }
+
 -- Any demon summon means the Ctrl pet keys get their macros.
 local PET = { "Summon Imp", "Summon Voidwalker", "Summon Succubus", "Summon Incubus", "Summon Felhunter" }
 
@@ -58,6 +88,7 @@ ns.FOREVER_BLOCK_CLASSES.WARLOCK = {
 		["CTRL-1"] = { cmd = { text = "/petattack", needs = PET, label = "Pet: Attack", icon = "Ability_GhoulFrenzy" } },
 		["CTRL-2"] = { cmd = { text = "/petfollow", needs = PET, label = "Pet: Follow", icon = "Ability_Tracking" } },
 		["CTRL-3"] = { cmd = { text = "/petstay", needs = PET, label = "Pet: Stay", icon = "Spell_Nature_TimeStop" } },
+		["SHIFT-T"] = { cmd = STONE_CMD }, -- the old block's healthstone place (1 Dec 2026, see STONE_CMD)
 	},
 	-- Block D has 12 places. With the three talent spells above it, a Destruction Warlock reached 14-15 (6 Nov 2026), so
 	-- Rob chose ("ja") to move the rarely used Create Soulstone, Curse of Tongues and Ritual of Summoning to `listed`.
@@ -113,5 +144,6 @@ ns.FOREVER_BLOCK_CLASSES.WARLOCK = {
 		["CTRL-Q"] = { base = "Fel Domination", why = "cooldown: your next summon is fast and cheap (talent)" },
 		["CTRL-E"] = { base = "Inferno", why = "cooldown: calls an Infernal (needs an Infernal Stone)" },
 		["CTRL-R"] = { base = "Health Funnel", why = "recovery: heals your demon with your own health" },
+		["CTRL-C"] = { cmd = STONE_CMD, why = "healthstone: use it, or make one when you have none" },
 	},
 }

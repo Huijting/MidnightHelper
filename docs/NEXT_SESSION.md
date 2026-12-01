@@ -5,6 +5,27 @@
 meer vijanden, When needed, class-quest-regel), pijl volgt de keten, trainer-melding (Cat Form → Shred), Train all tweede
 klik, beroepen-tools één keer. CurseForge → project → Description → Markdown → alles vervangen → opslaan.
 
+## ▶▶▶ 1 dec (Bouwchat 01-12): healthstone A+B+C (`/reload`; geen tag)
+
+- Meting eerst (GEMETEN in Robs SV en macros-cache): Ima Warlocky heeft MH's 12x4-blok (account-stijl 12x4, export
+  layout=12x4). Healthstone = Ctrl-C (vast item-vak), Shift-T hoort bij het oude blok. Er was geen "MH+ Healthstone":
+  die maakt alleen de Make-knop in /mh macros. 15 macro's, 3 vrij.
+- Rob (via Sparring): *"A, B, and C."*
+  - A: `ForeverBlock_Warlock.lua` STONE_CMD op keys["SHIFT-T"] en keys12["CTRL-C"] (cmd.textFn: steen in tas =
+    `/use item:<id>` uit FOREVER_CONSUMABLES.hs, anders `/cast <Create Healthstone>`). BEWUST zonder `[mod:ctrl]`: op
+    Ctrl-C is Ctrl altijd ingedrukt. `ForeverBlock.lua`: BodyRaw kent cmd.textFn; ForeverKeyBlockBuild slaat een
+    `fallbackFixed`-key over als alle macroplekken vol zijn (dan het item; trace in /mh block why);
+    `ns.ForeverRefreshDynamicMacros`.
+  - B: `KeyBlock.lua` watcher ook op BAG_UPDATE_DELAYED (pcall), zelfde 2 s-wachten, CheckNew wacht op einde gevecht,
+    herschrijft eerst de tas-macro's. MissingRows: een item op een vast vak telt als vrij als daar nu een macro hoort
+    (anders kwam de macro op een andere toets). Geldt ook in Midnight voor vaste vakken.
+  - C: `ForeverHowToPlay.lua` StoneLines (+ `ns.LiveKeyForAction` in LiveKeys.lua): healthstone- en drankregel met de
+    echte toets; namen = client-namen op runtime (GetItemNameByID / GetSpellName). 4 sleutels FHOWTO_EARLY_ITEM*/HSMAKE*
+    in 7 talen (de/fr/es/pt/ru zelf vertaald).
+- ⚠️ Gevonden, NIET gerepareerd: de Handy-macros-rij "Healthstone" (ForeverMacros.lua WarlockHealthstoneTpl) heeft
+  `[mod:ctrl] = maken`; sleept iemand die naar een Ctrl-toets, dan maakt hij altijd en gebruikt nooit. Gemeld aan Sparring.
+- Offline: stone_test 15/15 (A-tekst, C-regels). B en het plaatsen zelf NIET offline getest.
+
 ## ▶▶▶ 1 dec (Bouwchat 01-12): Robs uitslag na de herstart
 
 - Rob (via Sparring): *"de eerste 3 zijn goed , de 4e geeft netjes aan dat ik hier te weinig heb gevonden (ik ben in

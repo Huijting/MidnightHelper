@@ -230,6 +230,33 @@ function ns.LiveKeyForSpell(spellID)
 	return nil
 end
 
+--- 1 Dec 2026 (Rob, Warlock, "A, B, and C"; C = the healthstone and potion line in What to press, with the key from his
+--- bars): the bound button with the lowest slot whose action passes test(slot, kind, id). Items and macros too (Build
+--- only keeps spells and macros). @return shortKey, rawKey, slot  or nil.
+function ns.LiveKeyForAction(test)
+	local map = CommandSlots()
+	local found
+	for cmd, slot in pairs(map) do
+		if slot and GetBindingKey and GetActionInfo then
+			local okK, key = pcall(GetBindingKey, cmd)
+			if okK and type(key) == "string" and key ~= "" then
+				local okA, kind, id = pcall(GetActionInfo, slot)
+				if okA and kind and not (issecretvalue and issecretvalue(id)) then
+					local okT, yes = pcall(test, slot, kind, id)
+					-- a fixed order (pairs() is not): the lowest slot wins, so the line never flips between two copies
+					if okT and yes and (not found or slot < found.slot) then
+						found = { slot = slot, key = key }
+					end
+				end
+			end
+		end
+	end
+	if found then
+		return ShortKey(found.key), found.key, found.slot
+	end
+	return nil
+end
+
 --- `/mh playkeys`: for the active spec, every spell on the card and on Stay alive, with its key.
 function ns.PrintPlayKeys()
 	local prefix = ("|cffffcc00%s|r"):format(ns:L("PRINT_PREFIX"))

@@ -861,7 +861,7 @@ local function PlacePlan()
 			local btnNo = ButtonFor(i)
 			local row = {
 				key = slotDef.key, bar = bar.id, barNo = bars[bar.id],
-				slot = info.first + btnNo - 1, command = info.prefix .. btnNo,
+				slot = info.first + btnNo - 1, command = info.prefix .. btnNo, fixed = slotDef.fixed,
 			}
 			local hit = res.occ[slotDef.key]
 			local want, why
@@ -1940,6 +1940,11 @@ local function MissingRows()
 	for _, r in ipairs(rows) do
 		byKey[r.key] = r
 		local kind, id = Occupant(r.slot)
+		-- 1 Dec 2026 (the Warlock's healthstone key): a fixed item place that now wants a MACRO counts as free when it
+		-- holds a plain item (the healthstone placed before), so Update swaps the macro in THERE, not on another key.
+		if r.fixed and kind == "item" and r.want and r.want.kind == "macro" then
+			kind, id = nil, nil
+		end
 		if kind == "macro" and (id == 0 or id == nil) then
 			-- An orphan macro button (its macro is gone: no name, id 0) holds nothing usable: count it as empty, so
 			-- the right thing goes back on it (PlaceAction swaps it off).
@@ -2226,6 +2231,7 @@ if StaticPopupDialogs then
 end
 
 local pending = false
+local bagsChanged = false -- set by the watcher below on BAG_UPDATE_DELAYED (1 Dec 2026)
 local watcher = CreateFrame("Frame")
 
 --- Look for new spells. Never acts in combat: it waits for the fight to end.
@@ -2234,12 +2240,19 @@ local function CheckNew()
 	if not GetSnap() then
 		return
 	end
-	local mode = ns.KeyBlockNewMode()
-	if mode == "never" then
-		return
-	end
 	if InCombatLockdown and InCombatLockdown() then
 		watcher:RegisterEvent("PLAYER_REGEN_ENABLED")
+		return
+	end
+	-- After a bag change: macros whose text follows your bags first (they exist already; any "new" mode).
+	if bagsChanged then
+		bagsChanged = false
+		if ns.ForeverRefreshDynamicMacros then
+			pcall(ns.ForeverRefreshDynamicMacros)
+		end
+	end
+	local mode = ns.KeyBlockNewMode()
+	if mode == "never" then
 		return
 	end
 	local list = {}
@@ -2292,9 +2305,18 @@ local function CheckNew()
 end
 
 watcher:RegisterEvent("SPELLS_CHANGED")
+-- 1 Dec 2026 (Rob, Warlock, via Sparring 01-12: "A, B, and C"; B = "het blok vult de vaste vakken ... ook bij als er
+-- zo'n item in de tas komt, niet alleen bij SPELLS_CHANGED"): a healthstone you just made, a potion you bought. Bags
+-- change often, so the same two-second wait folds a burst into one look, and CheckNew waits for the end of a fight.
+-- Also rewrites the block macros whose text follows your bags (the Warlock's healthstone key, ForeverBlock.lua).
+-- BAG_UPDATE_DELAYED: one event after a batch of bag changes (AFGELEID that Forever fires it like retail; lint [23]).
+pcall(watcher.RegisterEvent, watcher, "BAG_UPDATE_DELAYED")
 watcher:SetScript("OnEvent", function(self, event)
 	if event == "PLAYER_REGEN_ENABLED" then
 		self:UnregisterEvent("PLAYER_REGEN_ENABLED")
+	end
+	if event == "BAG_UPDATE_DELAYED" then
+		bagsChanged = true
 	end
 	-- SPELLS_CHANGED comes in bursts (login, level-up, talents): one look, two seconds after the last.
 	if pending then

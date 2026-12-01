@@ -26,6 +26,17 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever Warlock: de healthstone snel bruikbaar (vraag van Rob, 1 dec) — ✅ JA (A+B+C), GEBOUWD 1 dec, wacht op test
+- Bron: Rob via Sparring 01-12, letterlijk: *"maar hebben wij ook een plek voor de healthstone zelf, zodat we die snel
+  kunnen gebruiken?"*, na de meting (12x4: healthstone = Ctrl-C, alleen het losse item) *"A, B, and C."*
+- A: bij een warlock zet het blok op het healthstone-vak (Ctrl-C in 12x4, Shift-T in het oude blok) een macro: steen in
+  de tas = gebruiken, geen steen = maken. Zonder ruimte voor een macro blijft het losse item.
+- B: het blok kijkt ook na een tas-verandering (na het gevecht, 2 s samenvoegen): vaste vakken bijvullen en de
+  healthstone-macro bijwerken.
+- C: "Wat druk je in" → "Als het nodig is": een regel voor de healthstone en het drankje met de echte toets uit je
+  balken, of "nog geen steen: maak er een met Create Healthstone" (warlock).
+- Spel: F. Voor wie: N + V (AFGELEID).
+
 ### Forever: verzamelrondje voor Mining en Herbalism + plekken meesturen met een update (wens van Rob, 1 dec) — ✅ JA, GEBOUWD 1 dec, wacht op test
 - Bron: Rob via Sparring 01-12, letterlijk: *"Kunnen we hier ook een routeplanner voor maken? Voor de mining en voor
   herbalism. Zodat we daar een knop voor kunnen maken. En kunnen wij, wanneer we een update uitsturen, de gegevens die

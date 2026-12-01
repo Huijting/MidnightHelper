@@ -1209,6 +1209,121 @@ local function LiveD(k)
 	return k
 end
 
+--- 1 Dec 2026 (Rob, Warlock, via Sparring 01-12: "A, B, and C"; C = in What to press under "When needed" a line with the
+--- REAL key from his bars: "Healthstone: Ctrl-C", or for a Warlock without a stone "make one with Create Healthstone";
+--- a potion line too). Every name comes from the client at run time (item and spell names), so each language shows
+--- its own game names; the key from LiveKeys.lua (ns.LiveKeyForAction), never from the layout. A Warlock's healthstone
+--- key may hold the block's macro (ForeverBlock_Warlock.lua STONE_CMD), found by that macro's name.
+--- @return list of { text = line, k = icon entry }
+local function StoneLines(token)
+	local out = {}
+	local C = ns.FOREVER_CONSUMABLES
+	if not (C and ns.LiveKeyForAction) then
+		return out
+	end
+	local lvl = (UnitLevel and UnitLevel("player")) or 1
+	local countF = (C_Item and C_Item.GetItemCount) or GetItemCount
+	local function count(id)
+		local ok, n = pcall(countF or function() return 0 end, id)
+		return ok and type(n) == "number" and n or 0
+	end
+	local function best(list)
+		for _, e in ipairs(list or {}) do
+			if e.item and lvl >= (e.lvl or 1) and count(e.item) > 0 then
+				return e.item
+			end
+		end
+	end
+	local function set(list)
+		local s = {}
+		for _, e in ipairs(list or {}) do
+			s[e.item] = true
+		end
+		return s
+	end
+	local function itemName(id)
+		local f = (C_Item and C_Item.GetItemNameByID) or GetItemInfo
+		local ok, n = pcall(f, id)
+		return ok and type(n) == "string" and n ~= "" and n or nil
+	end
+	local function itemIcon(id)
+		local f = (C_Item and C_Item.GetItemIconByID) or GetItemIcon
+		local ok, t = pcall(f, id)
+		return ok and t or nil
+	end
+	local function line(fmt, k, ...)
+		out[#out + 1] = { text = ns:L(fmt):format(...), k = k }
+	end
+	-- Healthstone: an item of the list on a bar, or (Warlock) the block's healthstone macro.
+	local hsSet, macroNames = set(C.hs), {}
+	if token == "WARLOCK" and ns.ForeverOwnMacro then
+		for _, key in ipairs({ "CTRL-C", "SHIFT-T" }) do
+			local _, nm = ns.ForeverOwnMacro(key)
+			if nm then
+				macroNames[nm] = true
+			end
+		end
+	end
+	local short, raw = ns.LiveKeyForAction(function(slot, kind, id)
+		if kind == "item" then
+			return hsSet[id]
+		end
+		if kind == "macro" and next(macroNames) and GetActionText then
+			local t = GetActionText(slot)
+			return t and macroNames[t]
+		end
+	end)
+	local stone = best(C.hs)
+	if stone then
+		local nm = itemName(stone)
+		if nm then
+			local k = { name = nm, tex = itemIcon(stone), short = short or "", code = "" }
+			if raw then
+				line("FHOWTO_EARLY_ITEM_FMT", k, nm, "**" .. KeyText(raw) .. "**")
+			else
+				line("FHOWTO_EARLY_ITEM_NOKEY_FMT", k, nm)
+			end
+		end
+	elseif token == "WARLOCK" then
+		local makeId
+		for _, id in ipairs(ns.ForeverSpellIdsFor and ns.ForeverSpellIdsFor("Create Healthstone") or {}) do
+			local f = (C_SpellBook and C_SpellBook.IsSpellKnown) or IsSpellKnown
+			local ok, yes = pcall(f, id)
+			if ok and yes then
+				makeId = id -- the list is in rank order: the last known is the highest
+			end
+		end
+		local mk = makeId and C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(makeId)
+		if mk then
+			local k = { name = mk, show = makeId, short = (raw and short) or "", code = "" }
+			if raw then
+				line("FHOWTO_EARLY_HSMAKE_FMT", k, "**" .. KeyText(raw) .. "**", mk)
+			else
+				line("FHOWTO_EARLY_HSMAKE_NOKEY_FMT", k, mk)
+			end
+		end
+	end
+	-- Healing potion: only when one is in your bags (no "buy one" advice here).
+	local pot = best(C.hpot)
+	if pot then
+		local nm = itemName(pot)
+		if nm then
+			local potSet = set(C.hpot)
+			local pShort, pRaw = ns.LiveKeyForAction(function(_, kind, id)
+				return kind == "item" and potSet[id]
+			end)
+			local k = { name = nm, tex = itemIcon(pot), short = pShort or "", code = "" }
+			if pRaw then
+				line("FHOWTO_EARLY_ITEM_FMT", k, nm, "**" .. KeyText(pRaw) .. "**")
+			else
+				line("FHOWTO_EARLY_ITEM_NOKEY_FMT", k, nm)
+			end
+		end
+	end
+	return out
+end
+ns.ForeverHowToStoneLines = StoneLines -- the offline check calls it
+
 --- Old key -> 12 x 4 key for this class ("D" = block D), built from the class tables; cached per class.
 local keyMapCache = {}
 local function KeyMap(token)
@@ -3658,6 +3773,10 @@ local function EarlyBlock(token, opt)
 				Situ(text, healKs)
 			end
 		end
+		-- 1 Dec 2026 (Rob: "A, B, and C"): healthstone and healing potion, with the key they really sit on (StoneLines).
+		for _, s in ipairs(StoneLines(token)) do
+			Situ(s.text, { s.k })
+		end
 		-- 28 Nov 2026 (Rob: "ja"): the wand, only when a key of the block casts Shoot right now.
 		-- 30 Nov 2026 (Mage check F4 via Sparring, also Priest): Shoot is known from 1, a wand is not. Only with a wand in
 		-- the ranged slot (18): weapon class 2, subclass Wand (the same check as ForeverMacros.lua AttackKind; not seen
@@ -4589,7 +4708,7 @@ end
 
 local function SetIcon(b, k, body, locked)
 	local Style = ns.ForeverStyle
-	b.tex:SetTexture(Style.SpellIcon(k.show or k.name))
+	b.tex:SetTexture(k.tex or Style.SpellIcon(k.show or k.name)) -- k.tex: the texture of an item, see StoneLines (1 Dec 2026)
 	b.tipSpell = type(k.show) == "number" and k.show or nil
 	b.tipTitle = k.name
 	b.tipBody = body

@@ -605,7 +605,10 @@ BodyRaw = function(cls, key)
 			return nil
 		end
 		ids[1] = needId
-		return def.cmd.text, ids, needId
+		-- textFn (1 Dec 2026, the Warlock's healthstone key): a text built NOW from the client's name of the spell and
+		-- your bags; rewritten when your bags change (ns.ForeverRefreshDynamicMacros).
+		local text = def.cmd.textFn and def.cmd.textFn(need, needId) or def.cmd.text
+		return text, ids, needId
 	end
 	-- bang = true: "/cast !Auto Shot" — a second press does not switch the spell off again (Hunter research,
 	-- 6 Nov 2026: plain /cast toggles Auto Shot off). Standard macro syntax; AFGELEID that Forever keeps it.
@@ -898,6 +901,24 @@ function ns.ForeverEnsureMacro(key)
 	return nil, "CreateMacro failed: " .. tostring(newIdx)
 end
 
+--- 1 Dec 2026 (Rob: "A, B, and C", option B): rewrite the block macros whose text follows your bags (cmd.textFn, the
+--- Warlock's healthstone key) after your bags changed. Only macros that exist; never in combat. @return how many.
+function ns.ForeverRefreshDynamicMacros()
+	local cls = ClassTable()
+	if not cls or (InCombatLockdown and InCombatLockdown()) then
+		return 0
+	end
+	local n = 0
+	for key, def in pairs(cls.keys) do
+		if def.cmd and def.cmd.textFn and OwnMacro(key) then
+			if ns.ForeverEnsureMacro(key) then
+				n = n + 1
+			end
+		end
+	end
+	return n
+end
+
 --- Rewrite every block macro that exists (new spell or rank learned). Never creates one: a key that gets its first
 --- spell is offered by the key block's own "new for your block" question / Update.
 local function RefreshExisting()
@@ -1043,9 +1064,18 @@ function ns.ForeverKeyBlockBuild()
 	local occ, trace = {}, {}
 	for key in pairs(cls.keys) do
 		local body, ids, show = Body(cls, key)
+		-- fallbackFixed (1 Dec 2026, Rob: "A, B, and C"): a key that is also a fixed item place (the healthstone) takes
+		-- the macro only when there is room for it; with every macro place full, the place keeps the plain item.
+		local def = cls.keys[key]
+		if body and def.cmd and def.cmd.fallbackFixed and not OwnMacro(key) then
+			local numGlobal, perChar = GetNumMacros()
+			if (perChar or 0) >= (MAX_CHARACTER_MACROS or 18) and (numGlobal or 0) >= (MAX_ACCOUNT_MACROS or 120) then
+				trace[#trace + 1] = { key = key, id = show, why = "macro places full: the plain item stays on this key" }
+				body = nil
+			end
+		end
 		if body then
 			local okN, nm = pcall(C_Spell.GetSpellName, show)
-			local def = cls.keys[key]
 			if def.cmd and def.cmd.label then
 				okN, nm = true, def.cmd.label
 			end
