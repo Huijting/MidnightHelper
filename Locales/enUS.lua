@@ -6360,7 +6360,7 @@ ns._mhLocales.enUS = {
 	FDONOW_DUALSPEC_BARS = "Careful: players report that switching can change your action bars (spells over your own buttons and macros). Check them after your first switch.",
 	-- Riding at 40 (1 Dec 2026, Sparring 01-12 general 1+2). Prices are not posted by Blizzard: "about".
 	FCITY_CAT_RIDING = "Riding Trainers",
-	FCITY_SUB_RIDING = "The riding trainers of your side, nearest first. Each race has its own; yours is marked and gives you the quest \"Learning to Ride\" from level 40. Your first mount is free: after that quest, the mount seller next to him gives you a quest for it.",
+	FCITY_SUB_RIDING = "The riding trainers of your side, nearest first. Each race has its own; yours is marked and gives you the quest \"Learning to Ride\" from level 40. Your first mount is free: after that quest, the mount seller next to the trainer gives you a quest for it (on Zephras Isle the trainer does both).",
 	FCITY_RIDING_YOURS = "your race",
 	-- Class trainers outside the class-trainer arrow (1 Dec 2026, Sparring 01-12 list 7 point 1, Hunter 10). The CAT names
 	-- are the NPC subtitles; the other packs use what their client shows. Facts: pets2-beide-eens-29-11 (pet trainer,
@@ -6374,8 +6374,8 @@ ns._mhLocales.enUS = {
 	FCITY_CAT_PORTALTRAINER = "Portal Trainer",
 	FCITY_SUB_PORTALTRAINER = "The portal trainers of your side, nearest first. You learn your teleports and portals from them, not from your class trainer: each one teaches the spells of their own city.",
 	FDONOW_RIDE_SAVE_FMT = "At level 40 you can learn to ride (%s). It costs about 100 gold (90 at Honored with your race's faction): start saving now.",
-	FDONOW_RIDE_FMT = "Learn to ride: %s at your race's riding trainer in %s (quest \"Learning to Ride\"). About 100 gold, 90 at Honored with your race's faction. Your first mount is free at the mount seller next to him.",
-	FDONOW_RIDE_ANY_FMT = "Learn to ride: %s at a riding trainer. About 100 gold, 90 at Honored with your race's faction. Your first mount is free at the mount seller next to him.",
+	FDONOW_RIDE_FMT = "Learn to ride: %s at your race's riding trainer in %s (quest \"Learning to Ride\"). About 100 gold, 90 at Honored with your race's faction. Your first mount is free: the mount seller next to the trainer gives you a quest for it (on Zephras Isle the trainer does both).",
+	FDONOW_RIDE_ANY_FMT = "Learn to ride: %s at a riding trainer. About 100 gold, 90 at Honored with your race's faction. Your first mount is free: the mount seller next to the trainer gives you a quest for it.",
 	FDONOW_RIDE_WARLOCK_FMT = "Warlock: do your class quest for %s first. Since Blizzard's fix of 9 Nov it teaches riding too, so you do not pay the trainer.",
 	-- 1 Dec 2026 (controleronde Warlock A F1 + B F3): a Warlock's own riding lines (Blizzard 9 Nov: the Felsteed quest
 	-- teaches riding). SAVE: %s = Summon Felsteed. ONLY: %s = Summon Felsteed, %s = Apprentice Riding (client names).
@@ -8569,9 +8569,9 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_PETFIRST_FMT = "Pet in first: press %s, and shoot when your pet has the enemy.",
 	FHOWTO_EARLY_PETATTACK_NAME = "Pet: attack",
 	-- 30 Nov 2026 (Rogue check, Rob via Sparring: "jouw advies")
-	FHOWTO_EARLY_GARROTE_FMT = "Opening from Stealth? %s (%s), from behind the enemy.",
+	FHOWTO_EARLY_GARROTE_FMT = "Opening from Stealth, behind the enemy? %s (%s).",
 	FHOWTO_EARLY_GARROTE_SUB_FMT = "Opening from Stealth? %s (%s): from behind, until you have the talent %s.",
-	FHOWTO_EARLY_AMBUSH_FMT = "Opening from Stealth with a dagger? %s (%s), from behind the enemy.",
+	FHOWTO_EARLY_AMBUSH_FMT = "Opening from Stealth, behind the enemy, with a dagger? %s (%s).",
 	FHOWTO_EARLY_CHEAPSHOT_FMT = "Strong enemy? %s (%s) from Stealth: a 4-second stun.",
 	FHOWTO_EARLY_SAP_FMT = "A second Humanoid nearby? %s (%s) from Stealth; it does not break your Stealth.",
 	FHOWTO_EARLY_PREP_FMT = "Need %s or %s again right away? %s (%s) makes them ready.",

@@ -48,7 +48,15 @@ Stand per class:
   (nieuwe rank komt vanzelf op je knop; DB2 SupercedesSpell-ketens GEMETEN, in het spel NIET gezien) en FWIW_RANKS_B
   (mana-spells houden de oude rank, Warrior/Rogue/Bear-Cat niet); Bloodthrill "30 at the earliest" (rij 5, DB2);
   "A fight starts with little or no Rage" (Charge geeft 9 vanaf 4) in HS_RAGE-zin en Warrior-tekst r.252.
-- ⏳ Rogue loopt. Daarna Shaman, Druid.
+- ✅ Warrior gecommit 4a9b92c.
+- ✅ Rogue (A 0F/5T, B 1F/8T; Rogue-spelregels zelf kloppen met DB2). Gerepareerd (A+B eens): Touch of Zanzil krijg je
+  altijd bij de kist en kost Agility; Pick Lock heeft Thieves' Tools nodig (class quest 16 of kopen); Garrote/Ambush-
+  vraag bevat nu "behind the enemy" (het paneel toont alleen de vraag); "no heal spell of its own (some races have
+  one: F4)". Ook (Warrior B T3 + Rogue B F1, twee losse helpers): rijzinnen "next to the trainer" i.p.v. "him" (Velma
+  Warnam is een vrouw) en "on Zephras Isle the trainer does both" (Genn).
+  Vertaald (mh-writer). Open: esMX noemt Lockpicking "Forzar cerraduras" (ForeverClassQuests_esMX r.203) én "Ganzúa"
+  (ForeverHowToPlay_esMX) — SkillLine 633 esMX meten.
+- ⏳ Shaman loopt. Daarna Druid.
 
 ### 🗳️ Keuzes voor Rob (controleronde) — Sparring legt ze hem voor
 Hunter (elk door één helper gevonden, niet gerepareerd):
@@ -106,7 +114,13 @@ Warrior:
   oude ammo-tip pas onder 20 (ForeverClassVendors). Hunter blijft 200 (keuze Rob).
 - "A miss or a dodge gives no Rage": wiens dodge? Voorstel "A swing of yours that misses, or that the enemy dodges or
   parries" (A T4).
-- Skyborne: Genn Fairweather is trainer én mount-verkoper, "the mount seller next to him" klopt daar niet (B T3).
+- ✅ Skyborne/Genn en "him": gerepareerd (zie Rogue).
+Rogue (één helper):
+- Blinding Powder: recept bij de trainer op 34, Poisons 150 (gidsen), Fadeleaf is een kruid (A T3).
+- Horde: Poisons leer je pas aan het eind bij Serge Hinott (quest 2480) (A T1).
+- "most guides say" bij Stealth: gidsen 4/5 tegen 3 (A zegt "most" mag, B twijfelt).
+- Pick Pocket "locked box" pas vanaf ~20 (B T3); Blinding Powder rood zonder uitleg in de voorraadregel (B T7);
+  welkomstkaart "walk back: that is free" (B T8: doodgaan zelf kost in Classic 10% durability; Forever niet gemeten).
 - MEET (Rob, Warrior 8): Heroic Strike rank 2 kopen, niets slepen: toont je eigen knop nu rank 2?
 
 ## ▶▶▶ 1 dec middag (Bouwchat 01-12): WACHTRIJ beginnersvragen Forever — Robs go (via Sparring), geen tag

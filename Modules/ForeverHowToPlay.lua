@@ -281,7 +281,7 @@ Battle Stance on (Ctrl-1), Battle Shout (Shift-X). Charge (R) in. Rend (Shift-Z)
 		{ "What it does", [[
 The Rogue fights up close with fast hits. It can sneak up on enemies unseen, and it has many ways to stop an enemy for a moment.
 The Rogue has **Energy** instead of mana. Energy fills up by itself, fast: an empty bar is full again in about 10 seconds.
-The Rogue does not heal itself. Between fights, eat food and use bandages (learn First Aid). You need no water.]] },
+The Rogue has no heal spell of its own (some races have one: see F4 below). Between fights, eat food and use bandages (learn First Aid). You need no water.]] },
 		{ "Stealth and finishers", [[
 **Stealth** (level 1, Shift-R) makes you hard to see. You move slower: at half speed at first, a little less slow from 20, 40 and 60. Some attacks only work from Stealth: they are your **openers**, the first hit of a fight. In Stealth, MH's keys switch by themselves:
 - **1** becomes Garrote (14), **2** becomes Ambush (18), **V** becomes Cheap Shot (26), **Shift-Q** becomes Sap (10), **F** becomes Pick Pocket (4).
@@ -305,9 +305,9 @@ Hits like Sinister Strike give you **combo points** (up to 5). A **finisher** is
 Stealth (Shift-R) and walk up to the enemy (most guides say: Stealth only for strong enemies; just walk up to weak ones). Sinister Strike (1) a few times (with a dagger and behind the enemy: Backstab (2) instead), then Eviscerate (4). From level 10: keep Slice and Dice (Shift-4) up.]] },
 		{ "What comes later", [[
 - 12: Kick on E: your **interrupt** (it stops an enemy's spell). 14: Expose Armor on Shift-Z, Garrote on 1 in Stealth.
-- 16: Feint on F (outside Stealth). It lowers your **threat**: how much the enemy wants to attack you. Pick Lock (block D). The guides say your Lockpicking goes up to 5 times your level.
+- 16: Feint on F (outside Stealth). It lowers your **threat**: how much the enemy wants to attack you. Pick Lock (block D): it needs Thieves' Tools in your bags (from your class quest at 16, or bought: Find shows where). Each lock you open raises your Lockpicking skill; the guides say it goes up to 5 times your level.
 - 18: Ambush on 2 in Stealth (dagger, from behind). 20: Rupture on 5. Poisons (from a quest; see below).
-- The poison quest starts at 20; guides say 22 is safer. It has a locked chest: get Lockpicking to about 75-80 first (guides differ). Careful: the quest can give you **Touch of Zanzil**, a poison that makes your Stealth much weaker for 7 days. Anything that cures poison removes it. The quest also gives Recipe: Thistle Tea (Cooking 60): it gives you 100 Energy at once, cooldown 5 minutes.
+- The poison quest starts at 20; guides say 22 is safer. It has a locked chest: get Lockpicking to about 75-80 first (guides differ). Careful: opening the chest gives you **Touch of Zanzil**, a poison that lowers your Agility and makes your Stealth much weaker for 7 days. Anything that cures poison removes it. The quest also gives Recipe: Thistle Tea (Cooking 60): it gives you 100 Energy at once, cooldown 5 minutes.
 - 22: Distract on Shift-F (throw it behind an enemy: it looks there, so you can sneak past or behind it; it does not break Stealth), Vanish on X (your escape; each use costs a Flash Powder, an item in your bags). 24: Shank on Shift-3 (a hit with your off-hand weapon, so you need a weapon in each hand; cooldown 10 seconds; gives 15 Energy back).
 - 26: Cheap Shot on V in Stealth: a **stun** (the enemy cannot move or act for a few seconds). 30: Kidney Shot on V outside Stealth. Disarm Trap (block D). 34: Blind on Shift-V (costs a Blinding Powder; you make it yourself with Poisons, from Fadeleaf, 3 at a time).
 - Talents: Riposte on Shift-F1 and Premeditation on Shift-C, 20 at the earliest. Cold Blood on F1 and Ghostly Strike on Shift-X, 25. Blade Flurry on Shift-1 (hits more enemies), Preparation on F3 (resets the cooldown of your other Rogue spells, like Evasion, Sprint and Vanish), Hemorrhage on 1, 30. Mutilate on 1, Adrenaline Rush or Death Mark on Q, 40. With Hemorrhage or Mutilate on 1, Sinister Strike moves to 3 (unless you switched "Swap keys" off).]] },

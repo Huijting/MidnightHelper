@@ -18,15 +18,15 @@ for k, v in pairs({
 	-- is not measured: the esES name stays in the line.
 	-- 1 Dec 2026, riding: quest "Aprendiendo a andar" (Wowhead Forever esMX; esES "Lecciones de monta"), Honored =
 	-- "Honorable" (GlobalStrings FACTION_STANDING_LABEL6 esMX 71139; esES "Honrado").
-	FCITY_SUB_RIDING = "Los instructores de equitación de tu bando, el más cercano primero. Cada raza tiene el suyo; el tuyo está marcado y te da la misión «Aprendiendo a andar» desde el nivel 40. Tu primera montura es gratis: después de esa misión, el vendedor de monturas que está a su lado te da una misión para conseguirla.",
+	FCITY_SUB_RIDING = "Los instructores de equitación de tu bando, el más cercano primero. Cada raza tiene el suyo; el tuyo está marcado y te da la misión «Aprendiendo a andar» desde el nivel 40. Tu primera montura es gratis: después de esa misión, el vendedor de monturas que está al lado del instructor te da una misión para conseguirla (en la Isla Zephras, el instructor hace las dos cosas).",
 	-- 1 Dec 2026, stable: "espacio" instead of esES "hueco" (same choice as ForeverHowToPlay_esMX.lua's hunter text).
 	FCITY_SUB_STABLE = "Los maestros de establos de tu bando, el más cercano primero. Aquí dejas una mascota en el establo y compras espacios en el establo. ¿Quieres domesticar otro animal? Deja primero tu mascota en el establo (Retirar mascota no basta). Y deja un espacio libre: para aprender una habilidad de un animal salvaje, tu propia mascota espera en el establo mientras domesticas a ese animal.",
 	-- 1 Dec 2026, pet trainer: Beast Training = "Adiestramiento de bestias" on esMX (esES "Doma de bestias"), same word as
 	-- FWIW_PETTRICKS_B below.
 	FCITY_SUB_PETTRAINER = "Los instructores de mascotas de tu bando, el más cercano primero. Aquí aprendes Bramido, Gran aguante, Armadura natural y las resistencias; luego se las enseñas a tu mascota con Adiestramiento de bestias (ella paga con sus puntos de entrenamiento). Aquí también puedes hacer que tu mascota olvide lo que aprendió: cuesta oro, y recuperas los puntos.",
 	FDONOW_RIDE_SAVE_FMT = "En el nivel 40 puedes aprender a montar (%s). Cuesta unos 100 de oro (90 en Honorable con la facción de tu raza): empieza a ahorrar ya.",
-	FDONOW_RIDE_FMT = "Aprende a montar: %s con el instructor de equitación de tu raza en %s (misión «Aprendiendo a andar»). Unos 100 de oro, 90 en Honorable con la facción de tu raza. Tu primera montura es gratis en el vendedor de monturas que está a su lado.",
-	FDONOW_RIDE_ANY_FMT = "Aprende a montar: %s con un instructor de equitación. Unos 100 de oro, 90 en Honorable con la facción de tu raza. Tu primera montura es gratis en el vendedor de monturas que está a su lado.",
+	FDONOW_RIDE_FMT = "Aprende a montar: %s con el instructor de equitación de tu raza en %s (misión «Aprendiendo a andar»). Unos 100 de oro, 90 en Honorable con la facción de tu raza. Tu primera montura es gratis: el vendedor de monturas que está al lado del instructor te da una misión para conseguirla (en la Isla Zephras, el instructor hace las dos cosas).",
+	FDONOW_RIDE_ANY_FMT = "Aprende a montar: %s con un instructor de equitación. Unos 100 de oro, 90 en Honorable con la facción de tu raza. Tu primera montura es gratis: el vendedor de monturas que está al lado del instructor te da una misión para conseguirla.",
 	-- 1 Dec 2026, Paladin riding: Honorable (above), Charger = "destrero" and Bandarion Keep = "Fuerte de Bandarion"
 	-- (esMX names, see FWIW_RIDING_K and FCQ_CHAIN_PA_KEEP in this file). SAVE_PALADIN/PALADIN_ONLY stay as esES.
 	FDONOW_RIDE_PALADIN_FMT = "Tienes %s. Para otras monturas necesitas %s: después de tu misión de clase, mira en tu libro de hechizos. ¿No está? Te lo enseña el instructor de equitación de tu raza (unos 100 de oro, 90 en Honorable).",
