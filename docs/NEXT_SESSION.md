@@ -27,6 +27,8 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
 - Quest 3527 (Mosh'aru) alleen nog onder ZF: `QUEST_ONLY_IN` in `tools/build_dungeon_quests.py`, data opnieuw
   gegenereerd (precies 2 regels weg, GEMETEN met git diff --stat).
 - TESTLIJST: PTR-punten Folio-intro, runen, Codex, campagne en Vyranoth afgevinkt; nulmeting 99509/99647 = false.
+  Daarna ook PTR 1 (geen fout), 7 (Talebound bij Venomstones) en 8 (Aqir weg) afgevinkt (Rob: "geen fout meldingen",
+  "7 en 8 ja"). Meetpunten A, B (na stap 6) en C: morgen 2 dec na het EU-onderhoud op de echte server.
 - Stap 2 dungeons: inventaris klaar (56 quests met een baas-item, scratchpad `polestar_research.md` taak 3), nog niet
   gebouwd: wacht op Robs ENCOUNTER-meting. Data-noot: quest 3527 staat onder LBRS, ST én ZF (tabletten 1-2 = ZF).
 - IDEEEN.md: beide ideeën met Robs woorden.

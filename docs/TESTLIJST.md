@@ -71,6 +71,12 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 ## 1 dec — MIDNIGHT patch 12.1.7: Folio-runen en de nieuwe campagne (`/reload`; pas ná de EU-patch van wo 2 dec)
 
 Alles hieronder is alleen zichtbaar op een 12.1.7-client. Op 12.1.5 (EU tot het onderhoud van 2 dec) blijft het oude.
+- [x] Geen rode fout van MH op 12.1.7. ✅ PTR 1 dec, Rob via Sparring: *"geen fout meldingen"*.
+- [x] Codex → Ascendant Venomstones noemt de Venomstone Cache van de Traveling Raven (Talebound). ✅ PTR 1 dec, Rob via
+      Sparring: *"7 en 8 ja"*.
+- [x] Codex: het Aqir-artikel is weg. ✅ PTR 1 dec, Rob via Sparring: *"7 en 8 ja"*.
+- 📅 **Morgen, wo 2 dec, na het EU-onderhoud, op de echte server** (Sparring 01-12: niet op de PTR): de drie vragen
+  hieronder (welke rune na stap 6; 99509 of 99647 ná stap 6; waar begint "The Coreway Advance").
 - [x] Omnium Folio-tab: de intro zegt "seven steps" (niet meer "Five rows … All five quests are out now"). ✅ PTR 1 dec:
       Sparring zag op Robs screenshot "Since patch 12.1.7 there are seven steps … Steps 6 and 7 are new" en "5/7 steps".
 - [x] Omnium Folio-tab: onderaan twee nieuwe regels "Step 6 or 7 - Rune of Empowerment (no choice)" en "Step 6 or 7 -
