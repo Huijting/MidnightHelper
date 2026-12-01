@@ -41,6 +41,8 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
   Wand Specialization (niet Holy Specialization), met daarachter "(Je koos healer. Tot 40 …)".
 - [ ] Zet in Stille hulpjes "Ik heal dungeons vanaf het begin" aan (alleen voor dit character). Na een paar seconden
   noemt "Doe dit nu" het healer-talent (Holy Specialization). `/mh talent` laat ook zien of hij aan staat.
+- [ ] Druid met richting Restoration (of Balance), 10-39, vrij talentpunt: "Doe dit nu" noemt Starlight Wrath (Balance),
+  niet Heart of the Wild. Bij Improved Starfire: stopt hij na 2 punten? (`/mh talent` toont wat het spel als max zegt.)
 
 ## 1 dec (avond) — FOREVER Find: pet-, demon-, portal-trainers en stable masters; Troll-warlock; Skyborne-druid (`/reload`)
 

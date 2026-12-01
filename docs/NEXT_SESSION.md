@@ -51,10 +51,14 @@ Wat ik al GEMETEN heb in de code (ForeverHowToPlay.lua, regelnummers 1 dec avond
   alle 5 richtingen levelen de meeste gidsen in de levelboom en kopen ze op 40 Dual Spec. Wij weken af omdat we een
   DUNGEON-volgorde (warcraftmaps/stillsixty Holy, Holy Specialization 5 eerst) vanaf 10 toonden. Teksten 6 talen
   (zelf vertaald); itIT niet (Dual Spec-naam in it niet gemeten → Engels). Niet in het spel gezien.
-  Keuzes voor Rob (naar Sparring): (1) Disc: 4 gidsen raden een Disc-wandbuild tot 40 aan (Mobalytics Feyo/Toleduck,
-  Wowhead, Icy Veins), MH heeft die niet; nu Shadow (zelfde eerste 7 punten). (2) Druid Resto alleen speelt MH als
-  caster (Moonfire/Wrath), de levelvolgorde is Feral (kat); gidsen noemen Feral óf Balance. (3) Bestaand, niet nieuw:
-  vanaf 40 leest MH de ACTIEVE set; staat je levelset actief, dan noemt hij toch healer-talenten.
+  Keuzes, Rob via Sparring: "advies": (1) Disc: zo laten (Shadow als levelvolgorde). (2) ✅ Druid Resto onder 40 →
+  Balance-levelvolgorde GEBOUWD: ORDERS.DRUID[1] (wowfdb.com, na Blizzards Balance-rework van 25 nov), HEAL_LEVEL.DRUID
+  = 1. Twee losse mh-research-rondes eens (alle node/spell-paren GEMETEN DB2 71139 boom 1089, rij-eisen OK). Let op: DB2
+  heeft de hotfix nog niet (oude namen, Improved Starfire 5 rangen; hotfix = 2). Bijeffect: richting Balance krijgt nu
+  ook een talentvolgorde (had er geen). Niet in het spel gezien. (3) LATER: vanaf 40 leest MH de ACTIEVE talentset; staat je levelset actief,
+  dan noemt hij toch healer-talenten (bestond al).
+  🔴 Vóór de release: de healer-levelvolgordes van 506fb21 (HEAL_LEVEL) krijgen nog een tweede onafhankelijke
+  controle; ze zijn nu door één onderzoeksronde gemeten (Sparring 01-12, Rob: juistheid gaat voor).
 - Later (Sparring 01-12, Rob): stable masters in de nieuwe gebieden.
 
 ## ▶▶▶ 1 dec avond (Bouwchat 01-12 (5)): controleronde op de delta sinds v5.14.0 (bfc36c0), per class A+B

@@ -245,6 +245,32 @@ local ORDERS = {
 			S(104922, 17069, "Naturalist", 5),
 			S(104919, 16833, "Natural Shapeshifter", 1),
 		} },
+		-- Balance (band 1), 1 Dec 2026 (Rob via Sparring 01-12: "advies"): the levelling order of a Restoration Druid
+		-- UNDER 40 (HEAL_LEVEL below; MH's Resto panel plays Moonfire/Wrath alone). wowfdb.com "Balance Druid: Leveling"
+		-- (no author/date; written for build 71139 and Blizzard's 25 Nov Balance rework, read 1 Dec). Two independent
+		-- mh-research rounds, 1 Dec: every node/spell pair GEMETEN in DB2 1.60.1.71139 (tree 1089, not the 1083 copies),
+		-- row gates and edges walked OK. DB2 still has the pre-hotfix names (Improved Wrath 16814 = Starlight Wrath,
+		-- Improved Moonfire 16821 = Moon and Stars, same ids: Wowhead tooltips) and Improved Starfire MaxRanks 5; Blizzard's
+		-- hotfix of 25 Nov (news article 24315281) made it 2 points, so to = 2 (a client with 5 still moves on at 2).
+		[1] = { source = "wowfdb.com, Balance Druid levelling (read 1 Dec 2026)",
+			note = "Written for Blizzard's 25 Nov Balance rework. Wowhead (26 Nov) takes Moon and Stars earlier and skips "
+				.. "Improved Starfire; older lists (Maxroll, stillsixty, Zygor) still name Moonfury, which Blizzard removed.",
+			steps = {
+			S(104923, 16814, "Starlight Wrath", 5),
+			S(104925, 16845, "Moonglow", 3),
+			S(104924, 1223081, "Genesis", 2),
+			S(104927, 1223082, "Nature's Majesty", 2),
+			S(104928, 1223083, "Nature's Splendor", 1),
+			S(104929, 16819, "Nature's Reach", 2),
+			S(104931, 16821, "Moon and Stars", 2),
+			S(104930, 5570, "Insect Swarm", 1),
+			S(104933, 16850, "Improved Starfire", 2),
+			S(104934, 16880, "Nature's Grace", 1),
+			S(104935, 408248, "Eclipse", 3),
+			S(104932, 16909, "Vengeance", 5),
+			S(104924, 1223081, "Genesis", 3),
+			S(104937, 24858, "Moonkin Form", 1),
+		} },
 		-- Restoration (band 3), healer second set (Dual Spec, 40): timesaver.gg Restoration, order from Maxroll
 		-- (3 Nov 2026), checked on the live trees 13 Nov. Wild Growth (the 31-point talent) = step 12.
 		[3] = { source = "timesaver.gg / Maxroll, Restoration (3 Nov 2026)", steps = {
@@ -592,7 +618,8 @@ end
 -- healer order shows before 40 too.
 local HEALER_BAND = { PRIEST = { [1] = true, [2] = true }, SHAMAN = { [3] = true }, DRUID = { [3] = true },
 	PALADIN = { [1] = true } }
-local HEAL_LEVEL = { PRIEST = 3, SHAMAN = 2, DRUID = 2, PALADIN = 3 }
+-- DRUID 1 = Balance (1 Dec 2026, Rob "advies": the Resto panel plays as a caster alone, so the talents follow Balance)
+local HEAL_LEVEL = { PRIEST = 3, SHAMAN = 2, DRUID = 1, PALADIN = 3 }
 local DUAL_SPEC_LEVEL = 40 -- FWIW_DUALSPEC_B: "From level 40 your class trainer sells it"
 
 local function CharGUID()
