@@ -143,7 +143,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   Eerst Robs test: zie hij Auctionators "To craft/Profit"-regels al? Dan doet MH dubbel werk.
 - Spel: F. Voor wie: N + V (AFGELEID).
 
-### Forever beroepen (3): verzamelplekken onthouden en op de kaart (wens van Rob, 27 nov) — 🔎 UITGEZOCHT, niets gebouwd
+### Forever beroepen (3): verzamelplekken onthouden en op de kaart (wens van Rob, 27 nov) — ✅ JA, GEBOUWD 1 dec, wacht op test
+- Rob via Sparring 01-12, letterlijk: *"ja bouwen maar"* (op: schakelaar standaard uit, eigen plekken, stipjes alleen
+  voor je eigen beroepen, `/mh gather`, wijken voor GatherMate2, geen vissen).
+- Gebouwd (1 dec): `Modules/ForeverGatherSpots.lua` (nieuw bestand: herstart). Eigen code; alleen Robs eigen metingen,
+  geen data van Polestar, GatherLite, Forever Nodes of GatherMate2. Per account, samenvoegen binnen 1,2% van de kaart,
+  max. 400 per kaart. Offline 9/9. Ader: zelfde weg, nog niet in het spel gemeten (TESTLIJST).
 - Bron: Rob via Sparring 27-11, letterlijk: *"zoek al de 4 opties goed uit en begin met 2"*.
 - Uitkomst (27 nov): erts en kruiden kunnen, middel werk. GEMETEN: Forever heeft de events (UNIT_SPELLCAST_SUCCEEDED,
   LOOT_OPENED) en de kaart-API; de node-id staat in de GameObject-GUID (Robs eigen nodeProbe: 1731 = Copper Vein).

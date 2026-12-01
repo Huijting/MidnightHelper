@@ -275,6 +275,8 @@ Modules\CameraZoom.lua
 Modules\ThanksBuff.lua
 # Quest items sparkle again instead of an outline (Rob, 20 Nov 2026, via sparring: "en begin met 4, loot sparkles :)").
 Modules\ForeverNodeSkillData.lua
+# Your own gathering spots on the world map, switch off by default (Rob, 1 Dec 2026, via Sparring: "ja bouwen maar").
+Modules\ForeverGatherSpots.lua
 Modules\ForeverLootSparkle.lua
 # Log out where rested XP builds: nearest inn + Hearthstone tip (Rob, 20 Nov 2026, via sparring: "doorgaan met REST XP").
 Modules\ForeverRestXP.lua

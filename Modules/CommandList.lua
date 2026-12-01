@@ -98,6 +98,8 @@ ns.MH_UNLISTED_ON_PURPOSE = {
 	"crates", "crates test", "crates on", "crates off",
 	-- 28 Nov 2026: Craftsman's Writs diagnosis (ForeverWrits.lua, Forever only); the switch is in Quiet helpers.
 	"writs", "writs test", "writs on", "writs off",
+	-- 1 Dec 2026: your own gathering spots (ForeverGatherSpots.lua, Forever only); the switch is in Quiet helpers.
+	"gather", "gather on", "gather off", "gather clear",
 	-- 21 Nov 2026: per-character keys (ForeverCharKey.lua, Forever only).
 	"charkey",
 	-- 23 Nov 2026: QuestieDB measurement (ForeverQuestieDB.lua, Forever only; Rob: "quest a").

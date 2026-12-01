@@ -1441,6 +1441,8 @@ for k, v in pairs({
 	-- 19 Nov 2026: the small boss card. Our own translation.
 	FDG_CARD_SW = "Tarjeta pequeña de jefe al poner a un jefe como objetivo",
 	FDG_CARD_SW_DESC = "Dentro de una mazmorra: pon a un jefe como objetivo y una tarjeta pequeña muestra lo que hace, con un consejo. Otro objetivo la oculta. El botón de la tarjeta abre toda la guía de jefes.",
+	FGATHER_SW = "Mis puntos de recolección en el mapa",
+	FGATHER_SW_DESC = "Recuerda cada lugar donde tú mismo recoges una hierba o extraes una veta, y lo muestra como un puntito en el mapa del mundo (verde las hierbas, naranja el mineral), solo para tus propias profesiones de recolección. Para todos tus personajes. Desactivado si GatherMate2 está activo. /mh gather muestra lo que se ha guardado.",
 	FCQ_CHAIN_WR_FIRSTWEAPON = "Tu primera arma de guerrero (un hacha, una espada, un martillo o una daga)",
 	FCQ_OBJ_WR_DEADTOOTH_KEY = "derrota a Jack Dentomuerto en su campamento para conseguir la Llave de diente de muerto",
 	FCQ_OBJ_WR_HAGGARD_BADGE = "abre la Caja fuerte de Dentomuerto en el campamento para conseguir la Placa del alguacil Haggard",

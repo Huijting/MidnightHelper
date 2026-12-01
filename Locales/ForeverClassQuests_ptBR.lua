@@ -1396,6 +1396,8 @@ for k, v in pairs({
 	-- 19 Nov 2026: the small boss card. Our own translation.
 	FDG_CARD_SW = "Cartão pequeno de chefe ao selecionar um chefe",
 	FDG_CARD_SW_DESC = "Dentro de uma masmorra: selecione um chefe como alvo e um cartão pequeno mostra o que ele faz, com uma dica. Outro alvo o esconde. O botão do cartão abre o guia de chefes inteiro.",
+	FGATHER_SW = "Meus pontos de coleta no mapa",
+	FGATHER_SW_DESC = "Lembra cada lugar onde você mesmo colhe uma erva ou minera um veio, e mostra esses lugares como pontinhos no mapa do mundo (verde as ervas, laranja o minério), só para as suas próprias profissões de coleta. Para todos os seus personagens. Desligado se o GatherMate2 estiver ativo. /mh gather mostra o que foi guardado.",
 	FCQ_CHAIN_WR_FIRSTWEAPON = "Sua primeira arma de guerreiro (um machado, uma espada, um martelo ou uma adaga)",
 	FCQ_OBJ_WR_DEADTOOTH_KEY = "derrote Diogo Dente-Podre no acampamento dele para pegar a Chave do Dente-podre",
 	FCQ_OBJ_WR_HAGGARD_BADGE = "abra a Caixa-forte do Dente-podre no acampamento para pegar o Distintivo do Delegado Fadigas",

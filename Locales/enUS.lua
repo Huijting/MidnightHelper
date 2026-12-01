@@ -6888,6 +6888,9 @@ ns._mhLocales.enUS = {
 	-- 19 Nov 2026: the small boss card (ForeverDungeonGuide.lua) and its switch in Quiet helpers.
 	FDG_CARD_SW = "Small boss card when you target a boss",
 	FDG_CARD_SW_DESC = "Inside a dungeon: target a boss and a small card shows what he does, with one tip. Another target hides it. The button on the card opens the whole boss guide.",
+	-- 1 Dec 2026: ForeverGatherSpots.lua (off by default).
+	FGATHER_SW = "My gathering spots on the map",
+	FGATHER_SW_DESC = "Remembers every spot where you pick a herb or mine a vein yourself, and shows those spots as small dots on the world map (green herbs, orange ore), only for your own gathering professions. For all your characters. Off when GatherMate2 is running. /mh gather shows what is remembered.",
 	FTRAVEL_FORGOTTEN_COAST = "the Forgotten Coast",
 	FDG_STRAT_6_D3 = "In Classic the Scarlet Bastion door needs The Scarlet Key from the Scarlet Monastery Library, or a rogue's Lockpicking; bring one to be safe.",
 	FDG_ST_1_D1 = "Optional: he only rises in the pool of the Pit of Refuse after you click the six shrines around it in the right order: south, north, southwest, southeast, northwest, northeast.",

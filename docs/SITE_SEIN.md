@@ -28,6 +28,18 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 1 dec 2026 — Forever: verzamelplekken, Skill up voor verzamelberoepen, "Your quests here", changelog alleen nieuw
+- Tag + commit:   geen tag (zie git log 1 dec)
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit; deels getest door Rob)
+- Speler ziet:    Forever: eigen verzamelplekken als stipjes op de wereldkaart (schakelaar, standaard uit); Skill up ook
+                  voor Mining, Herbalism, Skinning en Fishing *(getest door Rob: Herbalism)*; in de bazengids "Your quests
+                  here"; changelog toont alleen wat nieuw is *(getest door Rob)*; "Keep on" toont je eigen toets
+                  *(getest door Rob)*.
+- Knoplabels:     FGATHER_SW, FSRC_GO_FMT, FDG_MYQ_HEAD, CHANGELOG_OLDER
+- Commando's:     /mh gather, /mh skillup, /mh bosses, /mh changelog
+- Spel:           Forever (changelog: allebei)
+
 ## 1 dec 2026 — Patch 12.1.7: Omnium Folio 7 stappen + campagne "The Coreway Advance" op Home
 - Tag + commit:   geen tag (commit: zie git log, 1 dec "Patch 12.1.7 day")
 - Status:         alleen op main

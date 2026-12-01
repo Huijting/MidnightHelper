@@ -326,6 +326,7 @@ Modules\ForeverSurvey.lua
 Modules\CameraZoom.lua
 Modules\ThanksBuff.lua
 Modules\ForeverNodeSkillData.lua
+Modules\ForeverGatherSpots.lua
 Modules\ForeverLootSparkle.lua
 Modules\ForeverRestXP.lua
 Modules\ForeverXPRate.lua

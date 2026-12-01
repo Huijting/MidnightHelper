@@ -1416,6 +1416,11 @@ local QUIET = {
 	Q("FDG_CARD_SW", "FDG_CARD_SW_DESC", {
 		get = function() return ns.IsForeverBossCardOn and ns.IsForeverBossCardOn() end,
 		set = function(on) if ns.SetForeverBossCard then ns.SetForeverBossCard(on) end end }),
+	-- 1 Dec 2026 (Rob via Sparring: "ja bouwen maar"): your own gathering spots on the world map (ForeverGatherSpots.lua).
+	-- OFF by default.
+	Q("FGATHER_SW", "FGATHER_SW_DESC", {
+		get = function() return ns.IsForeverGatherOn and ns.IsForeverGatherOn() end,
+		set = function(on) if ns.SetForeverGather then ns.SetForeverGather(on) end end }),
 	{ head = "FOV_Q_HEAD_TOOLTIPS" },
 	PROF_SWITCHES[1], -- Used for / never usable / quest item
 	-- 25 Nov 2026 (Rob via Sparring: "Kun je het voor beide versies maken"): your other characters in recipe and

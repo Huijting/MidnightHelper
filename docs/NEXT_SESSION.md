@@ -5,6 +5,16 @@
 meer vijanden, When needed, class-quest-regel), pijl volgt de keten, trainer-melding (Cat Form → Shred), Train all tweede
 klik, beroepen-tools één keer. CurseForge → project → Description → Markdown → alles vervangen → opslaan.
 
+## ▶▶▶ 1 dec (Bouwchat 01-12): verzamelplekken op de kaart GEBOUWD (HERSTART; geen tag)
+
+Rob via Sparring: *"ja bouwen maar"*. `Modules/ForeverGatherSpots.lua` (Camelot-toc na ForeverNodeSkillData):
+UNIT_SPELLCAST_SUCCEEDED (Herbalism 2366/2368/3570/11993, Mining 2575/2576/3564/10248; DB2 wowf GEMETEN) + binnen 5 s
+LOOT_OPENED → GetLootSourceInfo(1) GameObject-GUID veld 6 = node-id + spelerpositie → `ns.db.foreverGather.maps[map]`
+= "kind:node:x:y:n" (x/y in 1/1000). Samenvoegen binnen 1,2%, max 400 per kaart. Stipjes = eigen textures op
+`WorldMapFrame:GetCanvas()` (geen Blizzard-pinpools), alleen eigen beroepen, niet als GatherMate2 geladen is.
+Schakelaar `FGATHER_SW` in Quiet helpers (standaard uit), `/mh gather [on|off|clear]`. Offline 9/9 (scratch
+`gather_test.lua`). NIET getest: het tekenen op de kaart, en een ader (AFGELEID dezelfde weg). TESTLIJST 1 dec.
+
 ## ▶▶▶ 1 dec (Bouwchat 01-12): node-meting kruid gedaan (idee beroepen (3)); niets gebouwd
 
 - Rob (via Sparring): `CAST 2366 Herbalism`, `LOOT true false GameObject-…-1617-… 1`, `[Silverleaf]`. GetLootSourceInfo

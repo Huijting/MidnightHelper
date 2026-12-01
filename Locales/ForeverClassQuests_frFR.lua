@@ -767,6 +767,8 @@ for k, v in pairs({
 	-- 19 Nov 2026: the small boss card. Our own translation.
 	FDG_CARD_SW = "Petite carte de boss quand tu cibles un boss",
 	FDG_CARD_SW_DESC = "Dans un donjon : cible un boss et une petite carte montre ce qu'il fait, avec un conseil. Une autre cible la cache. Le bouton de la carte ouvre tout le guide des boss.",
+	FGATHER_SW = "Mes points de récolte sur la carte",
+	FGATHER_SW_DESC = "Retient chaque endroit où tu cueilles une herbe ou extrais un filon toi-même, et l'affiche comme un petit point sur la carte du monde (vert les herbes, orange le minerai), seulement pour tes propres métiers de récolte. Pour tous tes personnages. Désactivé si GatherMate2 tourne. /mh gather montre ce qui est retenu.",
 	FCQ_CHAIN_WR_FIRSTWEAPON = "Ta première arme de guerrier (une hache, une épée, un marteau ou une dague)",
 	FCQ_OBJ_WR_DEADTOOTH_KEY = "vaincs Jack Dent-Morte à son camp pour la Clé de Dent-Morte",
 	FCQ_OBJ_WR_HAGGARD_BADGE = "ouvre le Coffre de Dent-Morte dans le camp pour la Plaque du maréchal Haggard",

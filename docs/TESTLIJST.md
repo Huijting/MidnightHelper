@@ -38,6 +38,18 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 - [ ] Zit je aan je rang-plafond (bv. 75/75): een gele regel dat je trainer de volgende rang leert.
 - [ ] Klopt de zone voor jouw kant (Alliance/Horde)? Let op Alliance Mining 65-125: Wetlands (from level 24).
 
+## 1 dec — FOREVER verzamelplekken op de kaart (HERSTART het spel één keer: nieuw bestand)
+
+Offline getest (gather_test 9/9: Robs gemeten pluk-moment, samenvoegen, nieuwe plek, ader, geen cast, te laat, uit).
+Het tekenen op de kaart is NIET offline te testen.
+- [ ] Gear-knop → Quiet helpers: schakelaar "My gathering spots on the map" staat UIT. Zet hem aan.
+- [ ] Pluk één kruid. Typ `/mh gather`: "last decision: new spot: node … (herb) on map …" en bij je zone "1 herb".
+- [ ] Open de wereldkaart van die zone: een klein groen stipje waar je plukte. Zoom in en uit: het stipje blijft op zijn plek.
+- [ ] **Mijn één ader** (Mining) en typ `/mh gather`: staat er "(ore)" en een oranje stipje? (Ader is nog niet gemeten:
+      dit is de meting.)
+- [ ] Een character zonder Herbalism: geen groene stipjes (alleen je eigen beroepen).
+- [ ] Wordt de kaart trager met de stipjes aan? (Zo ja: zeg het.)
+
 ## 1 dec — FOREVER meting voor "verzamelplekken op de kaart" (idee beroepen (3); nog niets gebouwd)
 
 - [x] Eén kruid plukken met de twee /run-regels. ✅ Rob 1 dec (via Sparring): `CAST 2366 Herbalism` en

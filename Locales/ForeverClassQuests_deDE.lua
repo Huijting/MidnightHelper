@@ -769,6 +769,8 @@ for k, v in pairs({
 	-- 19 Nov 2026: the small boss card. Our own translation.
 	FDG_CARD_SW = "Kleine Boss-Karte, wenn du einen Boss ins Ziel nimmst",
 	FDG_CARD_SW_DESC = "In einem Dungeon: Nimm einen Boss ins Ziel, und eine kleine Karte zeigt, was er tut, mit einem Tipp. Ein anderes Ziel blendet sie aus. Der Knopf auf der Karte öffnet den ganzen Bossführer.",
+	FGATHER_SW = "Meine Sammelplätze auf der Karte",
+	FGATHER_SW_DESC = "Merkt sich jeden Ort, an dem du selbst ein Kraut sammelst oder eine Ader abbaust, und zeigt ihn als kleinen Punkt auf der Weltkarte (grün Kräuter, orange Erz), nur für deine eigenen Sammelberufe. Für alle deine Charaktere. Aus, wenn GatherMate2 läuft. /mh gather zeigt, was gespeichert ist.",
 	FCQ_CHAIN_WR_FIRSTWEAPON = "Deine erste Kriegerwaffe (eine Axt, ein Schwert, ein Hammer oder ein Dolch)",
 	FCQ_OBJ_WR_DEADTOOTH_KEY = "besiege Stumpfzahn Jack in seinem Lager für Stumpfzahns Schlüssel",
 	FCQ_OBJ_WR_HAGGARD_BADGE = "öffne Stumpfzahns Geldkassette im Lager für Marshal Haggards Abzeichen",
