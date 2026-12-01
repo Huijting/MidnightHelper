@@ -5,6 +5,15 @@
 meer vijanden, When needed, class-quest-regel), pijl volgt de keten, trainer-melding (Cat Form → Shred), Train all tweede
 klik, beroepen-tools één keer. CurseForge → project → Description → Markdown → alles vervangen → opslaan.
 
+## ▶▶▶ 1 dec (Bouwchat 01-12): /mh macros zonder "Ctrl = maken" bij Healthstone/Soulstone (`/reload`; geen tag)
+
+- Rob testte A+C: *"ja werkt :)"* (afgevinkt). B-testpunt (drankje bijvullen) nog open.
+- Sparring (vaste ja): de Handy-macros-rij Healthstone zonder Ctrl-regel, en Soulstone/Mana Gem nalopen.
+  GEMETEN: ItemSparse wowf 1.60.1.71139 MaxCount = 1 voor 5512/5509/9421 (Healthstone), 5232/16896 (Soulstone),
+  5514/8008 (Mana Gem). Dus "Ctrl = nog een steen maken" kon nooit iets doen → weg bij Healthstone en Soulstone
+  (ForeverMacros.lua + FMAC_C_WARLOCK_* in 7 talen). Mana Gem NIET veranderd: daar is Ctrl = Evocation, een andere
+  spell; dezelfde Ctrl-valkuil als alle "Ctrl throughout"-rijen (r.482, /mh macros keys waarschuwt).
+
 ## ▶▶▶ 1 dec (Bouwchat 01-12): healthstone A+B+C (`/reload`; geen tag)
 
 - Meting eerst (GEMETEN in Robs SV en macros-cache): Ima Warlocky heeft MH's 12x4-blok (account-stijl 12x4, export

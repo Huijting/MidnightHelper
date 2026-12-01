@@ -55,13 +55,18 @@ Het tekenen op de kaart is NIET offline te testen.
       "world map: draws on Blizzard".
 - [x] Stipjes op de wereldkaart, met en zonder OpenMap. ✅ Rob 1 dec (screenshots via Sparring): met OpenMap twee groene
       vierkantjes bij Sen'jin; zonder OpenMap: *"Dit is zonder de open map, dus daar werkt het ook."*
-- [ ] **Healthstone op Ctrl-C (warlock)** (Rob: *"A, B, and C."*). `/reload` is genoeg. Op Ima Warlocky: open
+- [x] **Healthstone op Ctrl-C (warlock)** (Rob: *"A, B, and C."*). `/reload` is genoeg. Op Ima Warlocky: open
       `/mh block` en klik "Bijwerken" (of beantwoord de vraag "New for your key block"). Op Ctrl-C komt de macro
       "MH CTRL-C" in plaats van het losse item. Zonder steen in je tas: Ctrl-C **maakt** een steen. Met een steen: Ctrl-C
       **gebruikt** hem. Na het maken: binnen een paar seconden (buiten het gevecht) wordt de macro "gebruiken".
-- [ ] **Regel in "Wat druk je in" → "Als het nodig is"**: zonder steen "No stone in your bags yet: **Ctrl-C** makes one
+      ✅ Rob 1 dec (via Sparring): *"ja werkt :)"*.
+- [x] **Regel in "Wat druk je in" → "Als het nodig is"**: zonder steen "No stone in your bags yet: **Ctrl-C** makes one
       with Create Healthstone."; met steen "Low on health? Minor Healthstone (**Ctrl-C**)." met het steen-icoon. Heb je
       een genezingsdrankje in je tas, dan ook een regel voor het drankje (met Ctrl-Z als het daar staat).
+      ✅ Rob 1 dec: *"ja werkt :)"* (de drankjesregel apart niet genoemd).
+- [ ] **/mh macros: Healthstone en Soulstone zonder "Ctrl = maken"**. Open `/mh macros`, klik Make bij Healthstone (en
+      Soulstone vanaf 18). De uitleg noemt geen Ctrl meer. Steen in je tas = gebruiken (Soulstone: op de vriend onder je
+      muis / je doel / jezelf), geen steen = maken. Ook op een Ctrl-toets doet hij dat goed.
 - [ ] **Bijvullen uit de tas** (alle classes, ook Midnight): leeg drankje-vak (Ctrl-Z), koop of loot een drankje → het
       blok vraagt "New for your key block: … -> Ctrl-Z" (of zet het meteen, als je "automatisch" koos).
 - [ ] **Verzamelrondje** (Rob: *"Kunnen we hier ook een routeplanner voor maken? Voor de mining en voor herbalism."*).

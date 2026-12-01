@@ -319,10 +319,14 @@ local DEFS = {
 -- translated per client); the Priest dispel is shortened; tplShort = the version used when the client's spell
 -- names make the full one longer than 255 bytes (ruRU measured 258 for Taunt and Healing Touch).
 -- 17 Nov 2026, macro ideas 3-5: rows whose text follows your bags or your form bar (ClassRow calls tplFn).
+-- 1 Dec 2026 (Sparring 01-12, under Rob's standing yes): no "[mod:ctrl] = make one" any more. Dragged onto a Ctrl key
+-- (12 x 4 puts the healthstone on Ctrl-C) Ctrl is always down, so the row would always make and never use. And it never
+-- helped: every Healthstone and Soulstone has MaxCount 1 (GEMETEN, ItemSparse wowf 1.60.1.71139: 5512, 5509, 9421,
+-- 5232, 16896), so with one in your bags you cannot make another. Stone in your bags = use it, none = make one.
 local function WarlockHealthstoneTpl()
 	local s = BestCarried(STONES)
 	if s then
-		return ("#showtooltip\n/cast [mod:ctrl] {6201}\n/stopmacro [mod:ctrl]\n/use item:%d"):format(s)
+		return ("#showtooltip\n/use item:%d"):format(s)
 	end
 	return "#showtooltip {6201}\n/cast {6201}"
 end
@@ -330,7 +334,7 @@ end
 local function WarlockSoulstoneTpl()
 	local s = BestCarried(SOULSTONES)
 	if s then
-		return ("#showtooltip\n/cast [mod:ctrl] {693}\n/stopmacro [mod:ctrl]\n/use [@mouseover,help,nodead][help,nodead][@player] item:%d"):format(s)
+		return ("#showtooltip\n/use [@mouseover,help,nodead][help,nodead][@player] item:%d"):format(s)
 	end
 	return "#showtooltip {693}\n/cast {693}"
 end
