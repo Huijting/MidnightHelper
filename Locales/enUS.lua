@@ -6097,6 +6097,11 @@ ns._mhLocales.enUS = {
 	FDONOW_DUR_FMT = "gear %d%%",
 	FDONOW_DUR_TIP_HEAD = "Your gear (most worn first)",
 	FDONOW_DUR_TIP_CLICK = "Click: the arrow to that vendor.",
+	-- 1 Dec 2026: the supplies line at the bottom (ns.ForeverClassSupplies, ForeverDoNow.lua SupText).
+	FDONOW_SUP_TIP_HEAD = "What your class uses",
+	FDONOW_SUP_SHARD_HINT = "You get one when an enemy that gives XP dies to your Drain Soul.",
+	FDONOW_SUP_AMMO_LOW = "Less than one stack (200).",
+	FDONOW_SUP_TIP_CLICK = "Click: the nearest sellers.",
 	FOV_DETAILS = "Details",
 	FOV_LABEL_TRAINER = "AT YOUR CLASS TRAINER",
 	FOV_TIP_CARD_TRAINER = "What your class trainer teaches you now, what it costs, and which key each spell gets on Midnight Helper's key block. The same as the trainer window (/mh trainer).",

@@ -589,6 +589,11 @@ for k, v in pairs({
 	FDONOW_DUR_FMT = "equipamento %d%%",
 	FDONOW_DUR_TIP_HEAD = "Seu equipamento (o mais gasto primeiro)",
 	FDONOW_DUR_TIP_CLICK = "Clique: a seta para esse vendedor.",
+	-- 1 Dec 2026, supplies line; self-translated. Drain Soul = SpellName 1120 ptBR.
+	FDONOW_SUP_TIP_HEAD = "O que a sua classe usa",
+	FDONOW_SUP_SHARD_HINT = "Você ganha um quando um inimigo que dá EXP morre com o seu Drenar Alma.",
+	FDONOW_SUP_AMMO_LOW = "Menos de uma pilha (200).",
+	FDONOW_SUP_TIP_CLICK = "Clique: os vendedores mais próximos.",
 	FOV_LABEL_WEEK = "ESTA SEMANA",
 	FOV_TIP_CARD_WEEK = "Reinícios, os eventos de hoje e os seus bloqueios de raide (o mesmo que /mh week).",
 	FOV_GOLD_FMT = "Ouro: %s",

@@ -2278,6 +2278,11 @@ for k, v in pairs({
 	FDONOW_DUR_FMT = "équipement %d%%",
 	FDONOW_DUR_TIP_HEAD = "Ton équipement (le plus usé d'abord)",
 	FDONOW_DUR_TIP_CLICK = "Clic : la flèche vers ce marchand.",
+	-- 1 Dec 2026, supplies line; self-translated. Drain Soul = SpellName 1120 frFR.
+	FDONOW_SUP_TIP_HEAD = "Ce que ta classe utilise",
+	FDONOW_SUP_SHARD_HINT = "Tu en obtiens un quand un ennemi qui donne des PX meurt sous ton Siphon d'âme.",
+	FDONOW_SUP_AMMO_LOW = "Moins d'une pile (200).",
+	FDONOW_SUP_TIP_CLICK = "Clic : les marchands les plus proches.",
 	FOV_LABEL_WEEK = "CETTE SEMAINE",
 	-- not measured: the client's word for raid lockouts; written as plain French ("raids verrouillés")
 	FOV_TIP_CARD_WEEK = "Réinitialisations, évènements du jour et tes raids verrouillés (comme /mh week).",

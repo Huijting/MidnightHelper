@@ -272,6 +272,42 @@ function ns.ForeverClassVendorLines()
 	return out
 end
 
+--- 1 Dec 2026 (Rob via Sparring 01-12, verbatim: "... onderin, waar ook de gear en hoeveel plaatsen vrij we hebben en
+--- het geld staat, aangeven hoeveel soul charts [Soul Shards] we hebben ... of hoeveel pijlen of kogels ... Of eigenlijk
+--- voor alle soorten classes die iets belangrijks hebben"; "En ja op je vraag over die region-regel onderin"):
+--- what your class uses NOW and how many you have, for the bottom of Do this now. Only what this character uses: the
+--- reagents of spells you know (Needs above), ammo with a bow, crossbow or gun, and a warlock's Soul Shards from level
+--- 10 (Drain Soul, the first shard spell, comes at 10: SpellLevels, see ForeverHowToPlay.lua). Same switch as the lines.
+--- { item, name, have, state = "red" | "low" | "ok", key = Find category or nil, kind = "shard" | "reagent" | "ammo" }
+--- red = none (ammo: under one stack, 200); low = under LOW (5). AFGELEID limits, MH's own choice.
+local SOUL_SHARD = 6265 -- ItemSparse wowf 70862, docs/forever/CLIENT_NAMES_FOREVER_2026-11-07.md
+function ns.ForeverClassSupplies()
+	if not ns.IsForeverClassVendLineOn() then
+		return {}
+	end
+	local out = {}
+	local _, token = UnitClass("player")
+	local level = (UnitLevel and UnitLevel("player")) or 1
+	if token == "WARLOCK" and level >= 10 then
+		local n = Count(SOUL_SHARD)
+		out[#out + 1] = { item = SOUL_SHARD, name = ItemName(SOUL_SHARD) or "Soul Shard", have = n,
+			state = (n == 0) and "red" or "ok", kind = "shard" }
+	end
+	local key = (token == "ROGUE") and "thief" or "reagent"
+	for _, n in ipairs((Needs())) do
+		out[#out + 1] = { item = n.item, name = ItemName(n.item) or ("#" .. n.item), have = n.have,
+			state = (n.have == 0 and "red") or (n.have < LOW and "low") or "ok", key = key, kind = "reagent" }
+	end
+	local kind = ns.ForeverAmmoKind()
+	if kind then
+		local have = ns.ForeverAmmoHave(kind)
+		local _, best = ns.ForeverAmmoTier(kind)
+		out[#out + 1] = { item = best, name = best and (ItemName(best) or ("#" .. best)) or kind, have = have,
+			state = (have < STACK) and "red" or "ok", key = kind, kind = "ammo" }
+	end
+	return out
+end
+
 function ns.ForeverClassVendorWhy()
 	pcall(ns.ForeverClassVendorLines)
 	return lastWhy

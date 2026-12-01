@@ -1187,6 +1187,106 @@ local function DurText(f)
 end
 ns.ForeverDoNowDurText = DurText -- offline test
 
+-- 1 Dec 2026 (Rob via Sparring 01-12: Soul Shards, arrows or bullets "of eigenlijk voor alle soorten classes die iets
+-- belangrijks hebben" at the bottom, by gear, bag slots and money; "En ja op je vraag over die region-regel onderin"):
+-- one line above the money row, right-aligned, only what this character uses (ns.ForeverClassSupplies). Icon + count;
+-- red = none (ammo: under one stack), orange = under 5. Mouse: name and count each, and how to get more; click = the
+-- nearest seller in Find (the first red/orange one that has a seller). Own line: on the money row it does not fit (W 300).
+local SUP_COLOR = { red = "|cffff4040", low = "|cffff9933", ok = "|cffffffff" }
+
+local function ItemIcon(id)
+	local f = (C_Item and C_Item.GetItemIconByID) or GetItemIcon
+	if f and id then
+		local ok, t = pcall(f, id)
+		if ok and t then
+			return t
+		end
+	end
+	return "Interface\\Icons\\INV_Misc_QuestionMark"
+end
+
+local function SupClickKey(list)
+	for _, e in ipairs(list or {}) do
+		if e.key and e.state ~= "ok" then
+			return e.key
+		end
+	end
+	for _, e in ipairs(list or {}) do
+		if e.key then
+			return e.key
+		end
+	end
+	return nil
+end
+
+local function SupEnter(self)
+	local list = self._list
+	if not (GameTooltip and list and #list > 0) then
+		return
+	end
+	GameTooltip:SetOwner(self, "ANCHOR_TOP")
+	GameTooltip:SetText(ns:L("FDONOW_SUP_TIP_HEAD"), 1, 0.82, 0)
+	for _, e in ipairs(list) do
+		local c = (e.state == "red" and { 1, 0.25, 0.25 }) or (e.state == "low" and { 1, 0.6, 0.2 }) or { 1, 1, 1 }
+		GameTooltip:AddDoubleLine(tostring(e.name), tostring(e.have), 1, 1, 1, c[1], c[2], c[3])
+		if e.kind == "shard" then
+			GameTooltip:AddLine(ns:L("FDONOW_SUP_SHARD_HINT"), 0.7, 0.7, 0.7, true)
+		elseif e.kind == "ammo" and e.state == "red" then
+			GameTooltip:AddLine(ns:L("FDONOW_SUP_AMMO_LOW"), 0.7, 0.7, 0.7, true)
+		end
+	end
+	if SupClickKey(list) then
+		GameTooltip:AddLine(" ")
+		GameTooltip:AddLine(ns:L("FDONOW_SUP_TIP_CLICK"), 0.5, 1, 0.5, true)
+	end
+	GameTooltip:Show()
+end
+
+--- Fills the supplies line; returns true when it shows something (Render then makes room for it).
+local function SupText(f)
+	if not f then
+		return false
+	end
+	if not f.sup then
+		f.supBtn = CreateFrame("Button", nil, f)
+		f.sup = f.supBtn:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+		f.sup:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -10, 8 + 16)
+		f.sup:SetJustifyH("RIGHT")
+		f.supBtn:SetAllPoints(f.sup)
+		f.supBtn:SetScript("OnEnter", SupEnter)
+		f.supBtn:SetScript("OnLeave", function()
+			if GameTooltip then
+				GameTooltip:Hide()
+			end
+		end)
+		f.supBtn:SetScript("OnClick", function(self)
+			local key = SupClickKey(self._list)
+			if key and ns.ShowForeverFind then
+				ns.ShowForeverFind("shop", key)
+			end
+		end)
+	end
+	local list = {}
+	if ns.ForeverClassSupplies then
+		local ok, l = pcall(ns.ForeverClassSupplies)
+		list = ok and type(l) == "table" and l or {}
+	end
+	f.supBtn._list = list
+	if #list == 0 then
+		f.sup:SetText("")
+		f.supBtn:Hide()
+		return false
+	end
+	local parts = {}
+	for _, e in ipairs(list) do
+		parts[#parts + 1] = ("|T%s:14:14|t %s%d|r"):format(tostring(ItemIcon(e.item)), SUP_COLOR[e.state] or "", e.have)
+	end
+	f.sup:SetText(table.concat(parts, "   "))
+	f.supBtn:Show()
+	return true
+end
+ns.ForeverDoNowSupText = SupText -- offline test
+
 -- 29 Nov 2026 (Rob via Sparring: "ik wil alles :)"): the kind of a line → its What is what topic; such a line gets a small
 -- "[?]" link at the end (hover = one sentence, click = What is what on that topic). Only kinds whose topic matches the
 -- line's subject; the rest stays as it was.
@@ -1285,8 +1385,10 @@ local function Render(info)
 	-- tas open om te kijken hoeveel geld ik heb"): your money on its own line at the bottom right (gold, silver and copper
 	-- with coins, ForeverStyle.Money); the buttons sit above it. Refreshed on PLAYER_MONEY (moneyEv below).
 	local MONEY_H = 16
+	local supH = SupText(f) and 16 or 0 -- 1 Dec 2026: the supplies line sits between the buttons and the money
+	f._supShown = supH > 0
 	for i, r in ipairs(rows) do
-		local y = 10 + MONEY_H + (#rows - i) * 24
+		local y = 10 + MONEY_H + supH + (#rows - i) * 24
 		for _, e in ipairs(r) do
 			e.b:ClearAllPoints()
 			e.b:SetPoint("BOTTOMLEFT", e.x, y)
@@ -1302,7 +1404,7 @@ local function Render(info)
 	BagText(f)
 	DurText(f)
 	local btnH = (#rows > 0) and (#rows * 24 + 6) or 0
-	f:SetHeight(26 + f.body:GetStringHeight() + 12 + btnH + MONEY_H)
+	f:SetHeight(26 + f.body:GetStringHeight() + 12 + btnH + MONEY_H + supH)
 end
 
 -- Your money in the corner follows every change (looting, buying, the trainer), without refilling the whole list.
@@ -1319,6 +1421,10 @@ moneyEv:SetScript("OnEvent", function(_, event)
 		if win then
 			BagText(win)
 			DurText(win)
+			-- The supplies line: only the numbers here; when it appears or goes, the window needs a new height.
+			if SupText(win) ~= (win._supShown == true) and ns.ForeverDoNowUpdate then
+				pcall(ns.ForeverDoNowUpdate)
+			end
 		end
 	elseif win and win.money then
 		win.money:SetText(Money(GetMoney and GetMoney() or 0))

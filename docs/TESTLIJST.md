@@ -25,6 +25,16 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 1 dec — FOREVER Do this now: wat je class gebruikt, onderin (`/reload`)
+
+- [ ] Warlock (10+): onder de knoppen, boven je geld, een regel met het Soul Shard-icoon en je aantal. 0 = rood.
+- [ ] Hunter met boog of geweer: het pijl- of kogel-icoon met je aantal; onder 200 rood.
+- [ ] Mage 20+ (Teleport), Paladin 30+ (Symbol of Divinity), Shaman 30+ (Ankh), Rogue 22+ (Flash Powder), Druid 20+
+  (Rebirth): het icoon van dat reagent met je aantal; 0 rood, onder 5 oranje. Warrior en lage levels: geen regel.
+- [ ] Muis op de regel: per ding naam en aantal (Warlock: hoe je een shard krijgt). Klik: Find met de dichtstbijzijnde
+  verkopers (niet bij alleen shards: die koop je niet).
+- [ ] Verbruik of koop iets: het getal loopt mee zonder het venster te sluiten.
+
 ## 1 dec — FOREVER welkomstkaart "5 things to know" + Growl-waarschuwing (⚠️ HERSTART: nieuw bestand in de toc)
 
 - [ ] Een Forever-character van level 15 of lager (nieuw of bestaand): na het inloggen komt het welkomstvenster met de

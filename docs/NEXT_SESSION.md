@@ -36,8 +36,15 @@ Stand (bijwerken bij elke commit):
     van anderen = onbekend = toch melden. NIET GEMETEN: of GetPetActionInfo op Forever de autocast-vlag geeft (1/nil
     of true/false; beide geaccepteerd) → testpunt `/mh pet`.
 - In-game testlijst ververst (1 dec 15:38, was 21 nov); Robs 4 vinkjes uit het spel eerst in TESTLIJST gezet.
-- OPEN, Robs ja via Sparring ("En ja op je vraag over die region-regel onderin de do-this naam"): class-reagents in
-  de onderste rij van Do this now (shards, ammo, runes …), rood bij bijna op.
+- ✅ GEBOUWD, Robs ja via Sparring ("En ja op je vraag over die region-regel onderin de do-this naam"): een eigen regel
+  boven het geld in Do this now (ForeverDoNow.lua SupText, data ns.ForeverClassSupplies in ForeverClassVendors.lua):
+  icoon + aantal van wat je class NU gebruikt (reagents van bekende spells uit FOREVER_CLASS_REAGENTS, ammo bij een
+  boog/geweer, Soul Shards vanaf 10). Rood = 0 (ammo < 200), oranje < 5 (eigen keuze). Tooltip + klik naar Find.
+  Zelfde schakelaar als de reagent-regels. Eigen regel omdat de geld-rij al vol is (W 300). Sparrings Blinding Powder
+  (34) zit niet in de DB2-data van FOREVER_CLASS_REAGENTS, dus niet getoond. Vertalingen zelf gemaakt.
+- STAP 3 deels: rapport Warlock/Paladin binnen (`C:\Users\RobHu\AppData\Local\Temp\claude\GATEN_WL_PAL_2026-12-01.md`).
+  Fout in onze tekst: r.1082 "the Charger quest (Alliance)" (Forsaken heeft er ook een, Blizzard 25 nov). Nog niet
+  aangepast; Drain Soul-claim van ronde 1 verworpen (DB2: kans per tik).
 - LOOPT: tweede ronde Algemeen 3-9 + Riding (mh-research, zonder ronde 1), en gaten-check Warlock/Paladin en
   Mage/Priest (rapporten komen in de scratchpad, worden naar `C:\Users\RobHu\Tools\verhuizing\` gekopieerd).
 - ✅ GEDAAN + gepusht (commit "Hunter beginner questions …"): F1 (Priest: Fear Ward-zin weg), F2 (Warlock: Ritual of

@@ -2289,6 +2289,11 @@ for k, v in pairs({
 	FDONOW_DUR_FMT = "снаряжение %d%%",
 	FDONOW_DUR_TIP_HEAD = "Ваше снаряжение (самое изношенное сначала)",
 	FDONOW_DUR_TIP_CLICK = "Щелчок: стрелка к этому торговцу.",
+	-- 1 Dec 2026, supplies line; self-translated. Drain Soul = SpellName 1120 ruRU.
+	FDONOW_SUP_TIP_HEAD = "Что использует ваш класс",
+	FDONOW_SUP_SHARD_HINT = "Вы получаете его, когда противник, дающий опыт, погибает от вашего «Похищения души».",
+	FDONOW_SUP_AMMO_LOW = "Меньше одной стопки (200).",
+	FDONOW_SUP_TIP_CLICK = "Щелчок: ближайшие торговцы.",
 	FOV_LABEL_WEEK = "ЭТА НЕДЕЛЯ",
 	FOV_TIP_CARD_WEEK = "Сбросы, события сегодняшнего дня и ваши рейдовые сохранения (то же, что /mh week).",
 	FOV_GOLD_FMT = "Золото: %s",
