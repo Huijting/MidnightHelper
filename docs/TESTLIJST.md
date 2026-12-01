@@ -33,6 +33,9 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 - [ ] Zelfde Priest IN een groep (nodig iemand uit): binnen een paar seconden toont "Volgorde nu" je heals, en
   daaronder "Alone, nobody to heal? Smite → …". Verlaat de groep: het draait weer om.
 - [ ] Als je een Shaman (Restoration), Druid (Restoration) of Paladin (Holy) op 10+ hebt: hetzelfde, alleen en in een groep.
+- [ ] Onder "When needed": een regel met 2 of 3 icoontjes en een lange tekst staat nu helemaal NAAST zijn icoontjes en
+  loopt naar beneden door. Hij schuift niet meer over de regel erboven. Kijk vooral bij de Priest in een groep
+  ("Alone, nobody to heal? …") en zet MH eventueel op Duits of Frans (langere teksten).
 
 ## 1 dec (avond) — FOREVER Find: pet-, demon-, portal-trainers en stable masters; Troll-warlock; Skyborne-druid (`/reload`)
 

@@ -5043,11 +5043,16 @@ local function LayoutIcons(f, data)
 				SetIcon(b, k, s.tip and (clean .. "\n\n" .. Clean(s.tip)) or clean, locked)
 				x, last = x + OP_ICON + 4, b
 			end
+			-- 1 Dec 2026 (Rob's Priest screenshot, fix 3): the label hung centred on the icon ("LEFT" to "RIGHT"), so a
+			-- label taller than the icon (3 icons + a long text = 3 lines) stuck out ABOVE the row, over the line above.
+			-- Now: top-aligned with the row when taller than the icon, centred on it when shorter (as before).
 			local lab = fs("text", 13, th.text)
 			lab:SetWidth(OP_PAD + W - x - 2)
-			lab:SetPoint("LEFT", last, "RIGHT", 6, 0)
 			lab:SetText(ShortSitu(clean, s.ks))
-			y = y - (math.max(OP_ICON, lab:GetStringHeight() or 0) + 4)
+			local h = lab:GetStringHeight() or 0
+			local dy = h < OP_ICON and math.floor((OP_ICON - h) / 2) or 0
+			lab:SetPoint("TOPLEFT", (last and x + 2) or OP_PAD, y - dy)
+			y = y - (math.max(OP_ICON, h) + 4)
 		end
 		y = y - 3
 	end

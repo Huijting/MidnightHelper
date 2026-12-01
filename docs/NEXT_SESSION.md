@@ -39,6 +39,9 @@ Wat ik al GEMETEN heb in de code (ForeverHowToPlay.lua, regelnummers 1 dec avond
   level 1-20, alleen + groep, zonder wand → `C:\Users\RobHu\Tools\verhuizing\paneel-dump.md`, met markeringen
   SPELL/WAND/HEAL-S/HEAL-G/SAME/LONG/ERROR. GEMETEN 1 dec na fix 1: 1080 schermen, 0 errors, healers 10-20 schoon;
   alleen 68× LONG (regel met 2+ iconen en >90 tekens = fix 3). Onder 10 heeft een class nog geen richting (geen healer).
+- ✅ Fix 3 GEBOUWD: oorzaak GEMETEN in LayoutIcons (When needed-rijen): het label hing met "LEFT" aan "RIGHT" van het
+  laatste icoon, dus verticaal gecentreerd; een label hoger dan het icoon (28 px) stak boven de rij uit. Nu TOPLEFT op
+  de rij (gecentreerd alleen als het label lager is dan het icoon). Niet in het spel gezien.
 - Later (Sparring 01-12, Rob): stable masters in de nieuwe gebieden.
 
 ## ▶▶▶ 1 dec avond (Bouwchat 01-12 (5)): controleronde op de delta sinds v5.14.0 (bfc36c0), per class A+B
