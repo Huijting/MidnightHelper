@@ -1485,6 +1485,11 @@ local QUIET = {
 	Q("FTALENT_SW", "FTALENT_SW_DESC", {
 		get = function() return ns.IsForeverTalentNextOn and ns.IsForeverTalentNextOn() end,
 		set = function(on) if ns.SetForeverTalentNext then ns.SetForeverTalentNext(on) end end }),
+	-- 1 Dec 2026 (Rob via Sparring 01-12, "a en b"): a healer direction levels with a levelling order until 40 (Dual
+	-- Spec); this switch (per character, off by default) shows the healer order from the start (ForeverTalentNext.lua).
+	Q("FTALENT_HEALEARLY_SW", "FTALENT_HEALEARLY_SW_DESC", {
+		get = function() return ns.IsForeverHealEarlyOn and ns.IsForeverHealEarlyOn() end,
+		set = function(on) if ns.SetForeverHealEarly then ns.SetForeverHealEarly(on) end end }),
 	-- 21 Nov 2026 (Rob via sparring: "Ja, wou het maar."): Smart Buff for Mage, Priest and Druid (ForeverSmartBuff.lua).
 	Q("FSBUFF_SW", "FSBUFF_SW_DESC", {
 		get = function() return ns.IsForeverSmartBuffOn and ns.IsForeverSmartBuffOn() end,

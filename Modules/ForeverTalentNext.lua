@@ -584,6 +584,43 @@ local function SpellName(id, fallback)
 	return fallback
 end
 
+-- 1 Dec 2026 (Rob via Sparring 01-12, "a en b"; Rob: "als ik alle guides bekijk ... beginnen ze allemaal met [Wand]
+-- Specialization. Waarom wijken wij af?"): a HEALER direction (ForeverHowToPlay.lua roles with healer = true) showed the
+-- healer set from level 10, while that set is written as the second set for Dual Spec at 40 (FWIW_DUALSPEC_B).
+-- A: under 40 a healer direction follows a levelling order (HEAL_LEVEL = the band of that order); from 40 the healer order.
+-- B: a switch per character, "I heal dungeons from the start" (ns.db.foreverHealEarly[GUID]), off by default: then the
+-- healer order shows before 40 too.
+local HEALER_BAND = { PRIEST = { [1] = true, [2] = true }, SHAMAN = { [3] = true }, DRUID = { [3] = true },
+	PALADIN = { [1] = true } }
+local HEAL_LEVEL = { PRIEST = 3, SHAMAN = 2, DRUID = 2, PALADIN = 3 }
+local DUAL_SPEC_LEVEL = 40 -- FWIW_DUALSPEC_B: "From level 40 your class trainer sells it"
+
+local function CharGUID()
+	return (UnitGUID and UnitGUID("player")) or (UnitName and UnitName("player")) or "?"
+end
+
+function ns.IsForeverHealEarlyOn()
+	local t = type(ns.db) == "table" and ns.db.foreverHealEarly
+	return type(t) == "table" and t[CharGUID()] == true
+end
+
+function ns.SetForeverHealEarly(on)
+	if type(ns.db) ~= "table" then
+		return
+	end
+	ns.db.foreverHealEarly = ns.db.foreverHealEarly or {}
+	if on then
+		ns.db.foreverHealEarly[CharGUID()] = true
+	else
+		ns.db.foreverHealEarly[CharGUID()] = nil
+	end
+end
+
+--- Is this class + band a healer direction?
+function ns.IsForeverHealerBand(cls, band)
+	return HEALER_BAND[cls] and band and HEALER_BAND[cls][band] or false
+end
+
 --- The order for this character: order, band, where the band came from.
 local function Order()
 	local _, cls = UnitClass("player")
@@ -591,6 +628,12 @@ local function Order()
 	if ns.GetForeverDirection then
 		band = ns.GetForeverDirection()
 		src = band and "your direction"
+	end
+	if band and HEALER_BAND[cls] and HEALER_BAND[cls][band] and HEAL_LEVEL[cls] then
+		local lvl = UnitLevel and UnitLevel("player") or 0
+		if lvl < DUAL_SPEC_LEVEL and not ns.IsForeverHealEarlyOn() then
+			band, src = HEAL_LEVEL[cls], "healer, under 40: levelling tree"
+		end
 	end
 	if not band then
 		band, src = DEFAULT[cls], "no direction chosen: the class's levelling tree"
@@ -707,7 +750,10 @@ function ns.ForeverTalentNextLine()
 	else
 		s = ns:L("FTALENT_NEXT_FMT"):format(link, st.cur + 1, st.max)
 	end
-	if st.src ~= "your direction" then
+	if st.src == "healer, under 40: levelling tree" then
+		-- 1 Dec 2026 (B): the explanation where the talent advice is, with the switch's name
+		s = s .. " " .. ns:L("FTALENT_HEAL_LEVEL")
+	elseif st.src ~= "your direction" then
 		s = s .. " " .. ns:L("FTALENT_NO_DIR")
 	end
 	return s .. " " .. KeySentence(), st.step.spell
@@ -720,7 +766,8 @@ end
 --- /mh talent: what MH reads, which order, and why this talent (or why nothing).
 function ns.ForeverTalentSlash()
 	local st = ns.ForeverTalentNextState()
-	print(PREFIX .. "next talent: " .. (ns.IsForeverTalentNextOn() and "on" or "off") .. " (Quiet helpers).")
+	print(PREFIX .. "next talent: " .. (ns.IsForeverTalentNextOn() and "on" or "off") .. " (Quiet helpers)"
+		.. "; heal dungeons from the start: " .. (ns.IsForeverHealEarlyOn() and "on" or "off") .. ".")
 	print(("  class %s, tree band %s (%s), order: %s"):format(tostring(st.class), tostring(st.band), tostring(st.src),
 		st.order and (st.order.source .. ", " .. #st.order.steps .. " steps") or "none"))
 	-- `note` (optional, per order): where the guides disagree and why this order was picked.

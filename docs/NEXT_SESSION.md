@@ -42,6 +42,19 @@ Wat ik al GEMETEN heb in de code (ForeverHowToPlay.lua, regelnummers 1 dec avond
 - ✅ Fix 3 GEBOUWD: oorzaak GEMETEN in LayoutIcons (When needed-rijen): het label hing met "LEFT" aan "RIGHT" van het
   laatste icoon, dus verticaal gecentreerd; een label hoger dan het icoon (28 px) stak boven de rij uit. Nu TOPLEFT op
   de rij (gecentreerd alleen als het label lager is dan het icoon). Niet in het spel gezien.
+- ✅ TALENTEN A+B GEBOUWD (Rob "a en b" via Sparring): ForeverTalentNext.lua. A: healer-richting (Priest Holy/Disc,
+  Shaman Resto, Druid Resto, Paladin Holy) onder 40 → levelvolgorde HEAL_LEVEL (Priest 3 Shadow = Wand Spec 2 + Spirit
+  Tap 5 eerst, Shaman 2 Enh, Druid 2 Feral, Paladin 3 Ret); vanaf 40 de healer-volgorde (Dual Spec). B: schakelaar
+  per character "I heal dungeons from the start" (Stille hulpjes, FTALENT_HEALEARLY_SW, ns.db.foreverHealEarly[GUID],
+  standaard uit). De talentregel in Doe dit nu krijgt dan FTALENT_HEAL_LEVEL (uitleg + naam van de schakelaar).
+  Bronnen GEMETEN door mh-research 1 dec (Wowhead/Icy Veins/Mobalytics/stillsixty/warcraftmaps/conquestcapped): voor
+  alle 5 richtingen levelen de meeste gidsen in de levelboom en kopen ze op 40 Dual Spec. Wij weken af omdat we een
+  DUNGEON-volgorde (warcraftmaps/stillsixty Holy, Holy Specialization 5 eerst) vanaf 10 toonden. Teksten 6 talen
+  (zelf vertaald); itIT niet (Dual Spec-naam in it niet gemeten → Engels). Niet in het spel gezien.
+  Keuzes voor Rob (naar Sparring): (1) Disc: 4 gidsen raden een Disc-wandbuild tot 40 aan (Mobalytics Feyo/Toleduck,
+  Wowhead, Icy Veins), MH heeft die niet; nu Shadow (zelfde eerste 7 punten). (2) Druid Resto alleen speelt MH als
+  caster (Moonfire/Wrath), de levelvolgorde is Feral (kat); gidsen noemen Feral óf Balance. (3) Bestaand, niet nieuw:
+  vanaf 40 leest MH de ACTIEVE set; staat je levelset actief, dan noemt hij toch healer-talenten.
 - Later (Sparring 01-12, Rob): stable masters in de nieuwe gebieden.
 
 ## ▶▶▶ 1 dec avond (Bouwchat 01-12 (5)): controleronde op de delta sinds v5.14.0 (bfc36c0), per class A+B

@@ -2068,6 +2068,9 @@ for k, v in pairs({
 	FTALENT_PROT_SECOND = "Paladin: Mach den zweiten Satz zu Schutz, zum Tanken. Solange du ihn nutzt, wähl die Richtung Schutz (Deine Klasse), dann nennt MH die Schutz-Talente.",
 	FTALENT_SW = "Nächster Talentpunkt in Mach das jetzt",
 	FTALENT_SW_DESC = "Hast du einen freien Talentpunkt, sagt Mach das jetzt, in welches Talent er gehört, aus einer Reihenfolge zum Leveln für die Richtung, die du gewählt hast. MH liest deine Talente, also überspringt es, was du schon hast. Aus: keine Talentzeile.",
+	FTALENT_HEAL_LEVEL = "(Du hast Heiler gewählt. Bis 40 folgt MH einer Reihenfolge zum Leveln. Ab 40 verkauft dein Klassenlehrer die Duale Spezialisierung: einen zweiten Satz Talente, zum Heilen. Heilst du schon Dungeons? Stille Helfer: „Ich heile Dungeons von Anfang an“.)",
+	FTALENT_HEALEARLY_SW = "Ich heile Dungeons von Anfang an",
+	FTALENT_HEALEARLY_SW_DESC = "Nur für eine Heiler-Richtung, pro Charakter. Aus: bis Stufe 40 kommt das nächste Talent aus einer Reihenfolge zum Leveln; ab 40 aus der Heiler-Reihenfolge, für deinen zweiten Satz (Duale Spezialisierung). An: die Heiler-Reihenfolge von Anfang an.",
 	-- 21 Nov 2026 (mh-writer): Smart Buff macro. Klassen = ChrClasses deDE Forever 1.60.1.71037; spells as in
 	-- ForeverHowToPlay_deDE; schlauer Segen / Tastenblock / Mouseover as in this pack. "MH Smart Buff" = macro name, kept.
 	FSBUFF_SW = "Smart Buff-Makro (erst Maus, sonst Ziel)",

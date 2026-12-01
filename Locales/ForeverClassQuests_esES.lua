@@ -899,6 +899,9 @@ for k, v in pairs({
 	FTALENT_PROT_SECOND = "Paladín: haz que el segundo juego sea Protección, para tanquear. Mientras lo uses, elige el camino Protección (Tu clase), y MH nombra los talentos de Protección.",
 	FTALENT_SW = "Siguiente punto de talento en Haz esto ahora",
 	FTALENT_SW_DESC = "Cuando tienes un punto de talento sin usar, Haz esto ahora nombra el talento donde ponerlo, según un orden para subir de nivel del camino que elegiste. MH lee tus talentos, así que se salta lo que ya tienes. Desactivado: sin línea de talento.",
+	FTALENT_HEAL_LEVEL = "(Elegiste sanador. Hasta el 40, MH sigue un orden para subir de nivel. Desde el 40 tu instructor de clase vende la Doble especialización: un segundo juego de talentos, para sanar. ¿Ya sanas mazmorras? Ayudas silenciosas: «Sano mazmorras desde el principio».)",
+	FTALENT_HEALEARLY_SW = "Sano mazmorras desde el principio",
+	FTALENT_HEALEARLY_SW_DESC = "Solo para un camino de sanador, por personaje. Desactivado: hasta el nivel 40 el siguiente talento viene de un orden para subir de nivel; desde el 40, del orden de sanador, para tu segundo juego (Doble especialización). Activado: el orden de sanador desde el principio.",
 	-- 21 Nov 2026 (mh-writer): Smart Buff macro. Clases = ChrClasses esES Forever 1.60.1.71037; spells as in
 	-- ForeverHowToPlay_esES; bendición inteligente / bloque de teclas / mouseover as in this pack. "MH Smart Buff" = macro name, kept.
 	FSBUFF_SW = "Macro Smart Buff (primero el ratón, si no el objetivo)",

@@ -6358,6 +6358,10 @@ ns._mhLocales.enUS = {
 	FTALENT_PROT_SECOND = "Paladin: make the second set Protection for tanking. While you use it, choose the direction Protection (Your class), and MH names the Protection talents.",
 	FTALENT_SW = "Next talent point in Do this now",
 	FTALENT_SW_DESC = "When you have an unused talent point, Do this now names the talent to put it in, from a levelling order for the direction you chose. MH reads your talents, so it skips what you already have. Off: no talent line.",
+	-- 1 Dec 2026 (Rob via Sparring 01-12, "a en b"): a healer direction levels with a levelling order until 40.
+	FTALENT_HEAL_LEVEL = "(You chose healer. Until 40 MH follows a levelling order. From 40 your class trainer sells Dual Spec: a second set of talents, for healing. Healing dungeons already? Quiet helpers: \"I heal dungeons from the start\".)",
+	FTALENT_HEALEARLY_SW = "I heal dungeons from the start",
+	FTALENT_HEALEARLY_SW_DESC = "Only for a healer direction, per character. Off: until level 40 the next talent comes from a levelling order; from 40 from the healer order, for your second set (Dual Spec). On: the healer order from the start.",
 	FDONOW_DUALSPEC ="Dual Spec: from level 40 your class trainer sells a second set of talents, for example one to level and one to tank. Players say it costs about 50 gold. Switching takes 5 seconds, outside a fight.",
 	-- 27 Nov 2026: player reports (forums), not measured by MH, hence "can".
 	FDONOW_DUALSPEC_BARS = "Careful: players report that switching can change your action bars (spells over your own buttons and macros). Check them after your first switch.",

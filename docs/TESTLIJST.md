@@ -37,6 +37,11 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
   loopt naar beneden door. Hij schuift niet meer over de regel erboven. Kijk vooral bij de Priest in een groep
   ("Alone, nobody to heal? …") en zet MH eventueel op Duits of Frans (langere teksten).
 
+- [ ] Talenten: een Priest met richting Holy of Discipline, onder 40, met een vrij talentpunt. "Doe dit nu" noemt
+  Wand Specialization (niet Holy Specialization), met daarachter "(Je koos healer. Tot 40 …)".
+- [ ] Zet in Stille hulpjes "Ik heal dungeons vanaf het begin" aan (alleen voor dit character). Na een paar seconden
+  noemt "Doe dit nu" het healer-talent (Holy Specialization). `/mh talent` laat ook zien of hij aan staat.
+
 ## 1 dec (avond) — FOREVER Find: pet-, demon-, portal-trainers en stable masters; Troll-warlock; Skyborne-druid (`/reload`)
 
 - [ ] Hunter: Find (in het overzicht) heeft "Pet Trainer" en "Stable Master". Klik de pijl: wijst hij naar de goede NPC?
