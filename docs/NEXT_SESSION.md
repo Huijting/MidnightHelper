@@ -183,7 +183,13 @@ STAND Bouwchat 01-12 (7) (bijwerken per commit; enUS + nlNL zelf, de 5 packs nog
   kloppen).
 - ✅ Druid: Maple Seed-tooltip FDONOW_SUP_REBIRTH_HINT; deDE "Moonglade" (AreaTable 493) en "Nighthaven" (2361) zijn in de
   client Engels (GEMETEN, packs kloppen). OPEN: questnaam "Child of Nature" per taal niet gemeten; Alfina = testpunt.
-- Vertaling de/fr/es/pt/it/ru van ALLES hierboven: nog niet (mh-writer-batch volgt).
+- ✅ VERTAALD (één mh-writer-batch, zelf vertaald, niet door moedertaalsprekers nagekeken): ForeverHowToPlay_de/fr/es/
+  esMX/pt/ru, ForeverClassQuests_de/fr/es/esMX/pt/ru, Translations2026 (de/fr/es/pt/it), ruRU.lua. Namen GEMETEN in de
+  gamedata-cache (PETTAME_TOOHIGHLEVEL, Tarren Mill, Hillsbrad, Mage Armor, Rebirth, Succubus/Incubus, Warhorse,
+  Charger; quest 2479 de/fr/es). Engels gebleven: questnaam "Hinott's Assistance" in ptBR/ruRU (niet gemeten);
+  "raptor" als diersoort niet gemeten (CreatureFamily). itIT heeft geen ForeverHowToPlay/ClassQuests-bestand (valt
+  terug op Engels); itIT FWADV_HUN_4 is een oudere korte versie zonder koker-zin. check_drift: 3 oude gedrifte keys
+  (CODEX_VENOMSTONE_BODY, GEARLADDER_FOOT, MBUFF_EUI_OVERLAP_HINT), geen van deze ronde.
 - ✅ DRUID ZONDER BEAR FORM (Rob + Cisca via Sparring, vaste ja): oorzaak GEMETEN — RoleOrderSecs nam `pick or low`, dus
   de Beer-rol zonder Bear Form (panel_dump: alleen Demoralizing Roar). Nu: geen rol bereikt én de eerste rol mist zijn
   vorm → nil → de class-volgorde (Moonfire → Wrath) + "You get Bear Form from a class quest: do it now" (dump GEMETEN).
