@@ -6442,7 +6442,7 @@ ns._mhLocales.enUS = {
 	FWIW_DUALSPEC_B = "Dual Spec is a second set of talents (the game calls it Secondary Talents). From level 40 your class trainer sells it. Switching takes 5 seconds of casting, and the second set starts empty.",
 	FWIW_DUALSPEC_K = "dual spec, dual specialization, secondary talents, second spec, talents, switch",
 	FWIW_RANKS_T = "Spell ranks",
-	FWIW_RANKS_B = "Many spells come in ranks (Rank 1, Rank 2, and so on): the same spell, only stronger, and each rank belongs to a level. You buy higher ranks with money from your class trainer; some come from a class quest. A new rank does not go onto your action bar by itself: your buttons keep the old rank.",
+	FWIW_RANKS_B = "Many spells come in ranks (Rank 1, Rank 2, and so on): the same spell, only stronger, and each rank belongs to a level. You buy higher ranks with money from your class trainer; some come from a class quest. A new rank of a spell that costs mana does not go onto your action bar by itself: those buttons keep the old rank, so you can still pick a cheaper one. Warrior and Rogue abilities, and a Druid's Bear and Cat Form abilities, are different: the new rank takes the place of the old one on your buttons by itself.",
 	FWIW_RANKS_K = "rank, ranks, rank 1, trainer, class trainer, stronger, spell",
 	FWIW_REAGENTS_T = "Class reagents and ammo",
 	FWIW_REAGENTS_B = "Some class spells use up a reagent (an item a spell uses up) from a shop, for example a Rune of Teleportation for the mage, an Ankh for the shaman, Flash Powder for the rogue or a Maple Seed for the druid. Warlocks use Soul Shards. With the Legacy perk Reagent Economy, class spells no longer need reagents from the shop. Hunters shoot arrows (bow) or bullets (gun) from the ammo slot; a quiver (arrows) or ammo pouch (bullets) is a bag that also makes you shoot faster.",
@@ -8551,7 +8551,7 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_STRONG_FMT = "A strong enemy? %s (%s).",
 	FHOWTO_EARLY_RAGEHEALTH_FMT = "Low on Rage and health to spare? %s (%s): it costs health.",
 	FHOWTO_EARLY_GIANT_FMT = "A Giant, a Dragonkin or a mounted enemy? %s (%s) hits it extra hard.",
-	FHOWTO_EARLY_HS_RAGE_FMT = "No Rage yet? A fight starts with 0: your normal swings give Rage. %s (%s) only with Rage left over.",
+	FHOWTO_EARLY_HS_RAGE_FMT = "No Rage yet? A fight starts with little or no Rage: your normal swings give it. %s (%s) only with Rage left over.",
 	FHOWTO_EARLY_PULL_STANCE_FMT = "Pulling? %s (%s) only works in %s (%s). Use it there, then back to %s (%s).",
 	-- 30 Nov 2026 (Paladin check, Rob via Sparring: "Ik volg uiteraard weer jouw advies")
 	FHOWTO_EARLY_HOW_FMT = "Enemy at 20%% health or less, or running away? %s (%s).",
@@ -8665,6 +8665,8 @@ ns._mhLocales.enUS = {
 	NEWC_FIVE_HEAD = "5 things to know in WoW Forever",
 	NEWC_FIVE_BODY = "Short, for a new character. Each button opens the full explanation. Again later: /mh new.",
 	NEWC_FIVE_1 = "You buy new spell ranks from your class trainer as you level up. Your own buttons keep the old rank; MH's keys use the highest you know.",
+	-- Warrior and Rogue (controleronde Warrior A F1 + B F1, 1 Dec 2026): DB2 SupercedesSpell chains, the new rank replaces the old.
+	NEWC_FIVE_1_MELEE = "You buy new ranks of your abilities from your class trainer as you level up. The new rank takes the place of the old one on your buttons by itself.",
 	NEWC_FIVE_2 = "A gold dragon around a portrait means an elite: much stronger than a normal monster. Better with a group.",
 	NEWC_FIVE_3 = "Log out in an inn or a city. You become rested: double XP from monsters while your XP bar is light blue.",
 	-- 1 Dec 2026 (controleronde Priest A F1 + B F2, Paladin B T5): at low levels the Spirit Healer gives no sickness. The

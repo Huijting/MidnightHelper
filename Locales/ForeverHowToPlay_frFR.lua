@@ -245,7 +245,7 @@ Une **posture** est une façon de se battre que tu actives avec une touche. Tu e
 - **Maîtrise tactique** (14, passif, tu n'as rien à faire) : tu gardes jusqu'à 10 de Rage quand tu changes de posture.
 - Aucune touche ne change ta posture toute seule. Tu choisis la posture ; les touches suivent.]] },
 		{ "Niveaux 1-10 : tes boutons", [[
-- **1** = Frappe héroïque (niveau 1) : pour la Rage que tu as en trop, dans toutes les postures. Elle coûte 15 de Rage et remplace ton prochain coup normal, et ce coup ne donne alors pas de Rage. Un combat commence avec 0 de Rage : ce sont tes coups normaux qui t'en donnent.
+- **1** = Frappe héroïque (niveau 1) : pour la Rage que tu as en trop, dans toutes les postures. Elle coûte 15 de Rage et remplace ton prochain coup normal, et ce coup ne donne alors pas de Rage. Un combat commence avec peu ou pas de Rage (Charge, dès le niveau 4, en donne un peu) : ce sont tes coups normaux qui t'en donnent.
 - **Ctrl-1** = Posture de combat (1) : active-la et laisse-la active.
 - **Shift-X** = Cri de guerre (1) : un buff. Un **buff** est un effet positif sur toi ou sur un ami. Mets-le avant un combat si tu as encore de la Rage ; sinon, tôt dans le combat.
 - **R** = Charge (4) : cours vers un ennemi pour commencer un combat. Ne marche qu'en Posture de combat, et plus du tout une fois que tu es déjà en combat. Elle marche de 8 à 25 mètres : à moins de 8 mètres, elle ne marche pas, alors attaque simplement.
@@ -258,7 +258,7 @@ Une **posture** est une façon de se battre que tu actives avec une touche. Tu e
 		{ "Ordre simple", [[
 Posture de combat active (Ctrl-1), Cri de guerre (Shift-X). Charge (R) pour entrer. Pourfendre (Shift-Z). De la Rage en trop ? Frappe héroïque (1). Plusieurs ennemis ? Coup de tonnerre (Shift-1).]] },
 		{ "Ce qui vient plus tard", [[
-- 12 : Fulgurance sur 2 (Posture de combat ; après une esquive de l'ennemi ; avec le talent d'Armes **Exaltation sanguinaire**, aussi parfois pendant que ton Pourfendre est sur l'ennemi), Coup de bouclier sur E : ton **interruption** (elle arrête le sort d'un ennemi).
+- 12 : Fulgurance sur 2 (Posture de combat ; après une esquive de l'ennemi ; avec le talent d'Armes **Exaltation sanguinaire** (au plus tôt au niveau 30), aussi parfois pendant que ton Pourfendre est sur l'ennemi), Coup de bouclier sur E : ton **interruption** (elle arrête le sort d'un ennemi).
 - 14 : Vengeance sur 2 (Posture défensive), Cri démoralisant sur Shift-2 (les ennemis près de toi frappent moins fort au corps à corps, pendant 45 secondes ; les guides ne sont pas d'accord : à chaque combat, ou seulement contre les ennemis qui frappent fort). 16 : Coup railleur sur F (Posture de combat), Maîtrise du blocage sur Z (Posture défensive). 18 : Désarmement sur V (Posture défensive).
 - 20 : Enchaînement sur Shift-4, Heurtoir sur Shift-C, Ivresse de la victoire sur F2 (seulement dans les 20 secondes après avoir tué un ennemi qui rapporte des PX ; elle te soigne un peu ; cooldown de 30 secondes), Représailles sur C (Posture de combat). 22 : Cri d’intimidation sur Shift-Q. 24 : Exécution sur 4 (Posture de combat et Posture berserker ; seulement quand l'ennemi a 20 % de vie ou moins).
 - 26 : Cri de défi sur Shift-F. 28 : Mur protecteur sur C (Posture défensive).

@@ -244,7 +244,7 @@ Eine **Haltung** ist eine Kampfweise, die du mit einer Taste einschaltest. Du bi
 - **Taktiker** (14, passiv, du tust nichts): Du behältst bis zu 10 Wut, wenn du die Haltung wechselst.
 - Keine Taste wechselt deine Haltung von selbst. Du wählst die Haltung; die Tasten folgen.]] },
 		{ "Stufe 1-10: deine Tasten", [[
-- **1** = Heldenhafter Stoß (Stufe 1): für Wut, die du übrig hast, in jeder Haltung. Er kostet 15 Wut und ersetzt deinen nächsten normalen Schlag, und dieser Schlag gibt dann keine Wut. Ein Kampf beginnt mit 0 Wut: Deine normalen Schläge geben sie dir.
+- **1** = Heldenhafter Stoß (Stufe 1): für Wut, die du übrig hast, in jeder Haltung. Er kostet 15 Wut und ersetzt deinen nächsten normalen Schlag, und dieser Schlag gibt dann keine Wut. Ein Kampf beginnt mit wenig oder keiner Wut (Sturmangriff, ab Stufe 4, gibt etwas): Deine normalen Schläge geben sie dir.
 - **Ctrl-1** = Kampfhaltung (1): einschalten und anlassen.
 - **Shift-X** = Schlachtruf (1): ein Buff. Ein **Buff** ist ein guter Effekt auf dir oder einem Freund. Leg ihn vor einem Kampf an, wenn du noch Wut hast; sonst früh im Kampf.
 - **R** = Sturmangriff (4): Lauf zu einem Gegner, um einen Kampf zu beginnen. Er wirkt nur in Kampfhaltung, und nicht mehr, wenn du schon kämpfst. Er wirkt auf 8 bis 25 Meter: Näher als 8 Meter wirkt er nicht, also greif einfach an.
@@ -257,7 +257,7 @@ Eine **Haltung** ist eine Kampfweise, die du mit einer Taste einschaltest. Du bi
 		{ "Einfache Reihenfolge", [[
 Kampfhaltung an (Ctrl-1), Schlachtruf (Shift-X). Mit Sturmangriff (R) hinein. Verwunden (Shift-Z). Wut übrig? Heldenhafter Stoß (1). Mehrere Gegner? Donnerknall (Shift-1).]] },
 		{ "Was später kommt", [[
-- 12: Überwältigen auf 2 (Kampfhaltung; nachdem der Gegner ausgewichen ist; mit dem Waffen-Talent **Rausch des Blutes** manchmal auch, während dein Verwunden auf dem Gegner ist), Schildhieb auf E: deine **Unterbrechung** (sie stoppt den Zauber eines Gegners).
+- 12: Überwältigen auf 2 (Kampfhaltung; nachdem der Gegner ausgewichen ist; mit dem Waffen-Talent **Rausch des Blutes** (frühestens 30) manchmal auch, während dein Verwunden auf dem Gegner ist), Schildhieb auf E: deine **Unterbrechung** (sie stoppt den Zauber eines Gegners).
 - 14: Rache auf 2 (Verteidigungshaltung), Demoralisierender Ruf (ab Rang 2: Demoralisierungsruf) auf Shift-2 (Gegner in deiner Nähe treffen 45 Sekunden lang schwächer im Nahkampf; die Guides sind sich nicht einig: in jedem Kampf, oder nur gegen Gegner, die hart zuschlagen). 16: Spöttischer Schlag auf F (Kampfhaltung), Schildblock auf Z (Verteidigungshaltung). 18: Entwaffnen auf V (Verteidigungshaltung).
 - 20: Spalten auf Shift-4, Zerschmettern auf Shift-C, Siegesrausch auf F2 (nur in den 20 Sekunden, nachdem du einen Gegner getötet hast, der EP gibt; er heilt dich ein wenig; Abklingzeit 30 Sekunden), Gegenschlag auf C (Kampfhaltung). 22: Drohruf auf Shift-Q. 24: Hinrichten auf 4 (Kampfhaltung und Berserkerhaltung; nur wenn der Gegner 20 % Gesundheit oder weniger hat).
 - 26: Herausforderungsruf auf Shift-F. 28: Schildwall auf C (Verteidigungshaltung).

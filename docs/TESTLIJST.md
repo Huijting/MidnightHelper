@@ -54,6 +54,10 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 - [ ] Paladin How to play, "What comes later": de 60-regel (Charger) staat nu onderaan.
 - [ ] Mage die Slow Fall kent (12): Do this now onderin noemt Light Feather met het aantal in je tassen.
 - [ ] Priest die Levitate kent (34): idem, Light Feather onderin.
+- [ ] Warrior of Rogue met een boog/geweer en 150 pijlen: de regel onderin Do this now is NIET rood. Onder 20 oranje,
+  bij 0 rood.
+- [ ] MEET: Warrior op 8: koop Heroic Strike rank 2 en sleep niets. Toont je EIGEN knop nu rank 2 (muis erop)? Zo ja,
+  dan klopt de nieuwe welkomstkaart-zin voor Warrior/Rogue.
 - [ ] MEET: sterf met een character van level 10 en lees wat de Spirit Healer vraagt (Resurrection Sickness? durability?).
 
 ## 1 dec — FOREVER kleine dingen: Shaman-reagents, Secourisme, Earth Shock rank 1 (`/reload`)

@@ -236,7 +236,7 @@ Een **stance** is een manier van vechten die je met een toets aanzet. Je staat a
 - **Tactical Mastery** (14, passief, je doet niets): je houdt tot 10 Rage als je van stance wisselt.
 - Geen enkele toets wisselt vanzelf van stance. Jij kiest de stance; de toetsen volgen.]] },
 		{ "Level 1-10: je knoppen", [[
-- **1** = Heroic Strike (level 1): voor Rage die je over hebt, in elke stance. Hij kost 15 Rage en vervangt je volgende gewone klap, en die klap geeft dan geen Rage. Een gevecht begint met 0 Rage: je gewone klappen geven het.
+- **1** = Heroic Strike (level 1): voor Rage die je over hebt, in elke stance. Hij kost 15 Rage en vervangt je volgende gewone klap, en die klap geeft dan geen Rage. Een gevecht begint met weinig of geen Rage (Charge, vanaf level 4, geeft wat): je gewone klappen geven het.
 - **Ctrl-1** = Battle Stance (1): zet hem aan en laat hem aan.
 - **Shift-X** = Battle Shout (1): een buff. Een **buff** is een goed effect op jou of een vriend. Zet hem op voor een gevecht als je nog Rage hebt; zo niet, vroeg in het gevecht.
 - **R** = Charge (4): ren naar een vijand om een gevecht te beginnen. Werkt alleen in Battle Stance, en niet als je al vecht. Hij werkt van 8 tot 25 yard: dichter dan 8 yard werkt hij niet, val dan gewoon aan.
@@ -249,7 +249,7 @@ Een **stance** is een manier van vechten die je met een toets aanzet. Je staat a
 		{ "Simpele volgorde", [[
 Battle Stance aan (Ctrl-1), Battle Shout (Shift-X). Charge (R) erin. Rend (Shift-Z). Rage over? Heroic Strike (1). Meerdere vijanden? Thunder Clap (Shift-1).]] },
 		{ "Wat er later komt", [[
-- 12: Overpower op 2 (Battle Stance; nadat de vijand een dodge doet; met het Arms-talent **Bloodthrill** soms ook terwijl je Rend op de vijand zit), Shield Bash op E: je **interrupt** (hij stopt de spell van een vijand).
+- 12: Overpower op 2 (Battle Stance; nadat de vijand een dodge doet; met het Arms-talent **Bloodthrill** (op z'n vroegst 30) soms ook terwijl je Rend op de vijand zit), Shield Bash op E: je **interrupt** (hij stopt de spell van een vijand).
 - 14: Revenge op 2 (Defensive Stance), Demoralizing Shout op Shift-2 (vijanden bij je slaan 45 seconden lang zwakker van dichtbij; de gidsen zijn het oneens: elk gevecht, of alleen tegen vijanden die hard slaan). 16: Mocking Blow op F (Battle Stance), Shield Block op Z (Defensive Stance). 18: Disarm op V (Defensive Stance).
 - 20: Cleave op Shift-4, Slam op Shift-C, Victory Rush op F2 (alleen in de 20 seconden nadat je een vijand doodt die XP geeft; hij healt je een beetje; cooldown 30 seconden), Retaliation op C (Battle Stance). 22: Intimidating Shout op Shift-Q. 24: Execute op 4 (Battle en Berserker Stance; alleen als de vijand op 20% health of minder staat).
 - 26: Challenging Shout op Shift-F. 28: Shield Wall op C (Defensive Stance).

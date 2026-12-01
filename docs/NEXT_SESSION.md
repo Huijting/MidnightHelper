@@ -43,7 +43,12 @@ Stand per class:
 - ✅ Priest (A 1F/5T, B 2F/2T; nieuwe Priest-zinnen zelf kloppen met DB2). Gerepareerd (A+B eens): welkomstkaart
   NEWC_FIVE_4 (bij lage levels minder of geen Resurrection Sickness; GEEN getal, zie keuzes); Light Feather voor
   Levitate 1706 in de voorraadregel (MADE_SUPPLIES PRIEST); Touch of Weakness "hits you up close" + 10-min-buff.
-- ⏳ Warrior loopt. Daarna Rogue, Shaman, Druid.
+- ✅ Mage + Priest gecommit c4a766b.
+- ✅ Warrior (A 1F/4T, B 2F/3T). Gerepareerd (A+B eens): welkomstkaart punt 1 voor Warrior/Rogue = NEWC_FIVE_1_MELEE
+  (nieuwe rank komt vanzelf op je knop; DB2 SupercedesSpell-ketens GEMETEN, in het spel NIET gezien) en FWIW_RANKS_B
+  (mana-spells houden de oude rank, Warrior/Rogue/Bear-Cat niet); Bloodthrill "30 at the earliest" (rij 5, DB2);
+  "A fight starts with little or no Rage" (Charge geeft 9 vanaf 4) in HS_RAGE-zin en Warrior-tekst r.252.
+- ⏳ Rogue loopt. Daarna Shaman, Druid.
 
 ### 🗳️ Keuzes voor Rob (controleronde) — Sparring legt ze hem voor
 Hunter (elk door één helper gevonden, niet gerepareerd):
@@ -96,6 +101,13 @@ Priest:
   FWIW_DURABILITY_B ("Spirit Healer costs 25% extra", vast getal) gelijktrekken.
 - "Channel" bij Mind Control niet uitgelegd (A T3); "Weakened Soul" vóór de uitleg (A T4); de "first mount is free"-tip
   verdwijnt zodra je Apprentice Riding hebt, net als je hem nodig hebt (A T5).
+Warrior:
+- ✅ GEBOUWD (Sparring: "ja"): Warrior/Rogue-munitie rood pas bij 0, oranje onder 20, zonder "one stack"-hint; ook de
+  oude ammo-tip pas onder 20 (ForeverClassVendors). Hunter blijft 200 (keuze Rob).
+- "A miss or a dodge gives no Rage": wiens dodge? Voorstel "A swing of yours that misses, or that the enemy dodges or
+  parries" (A T4).
+- Skyborne: Genn Fairweather is trainer én mount-verkoper, "the mount seller next to him" klopt daar niet (B T3).
+- MEET (Rob, Warrior 8): Heroic Strike rank 2 kopen, niets slepen: toont je eigen knop nu rank 2?
 
 ## ▶▶▶ 1 dec middag (Bouwchat 01-12): WACHTRIJ beginnersvragen Forever — Robs go (via Sparring), geen tag
 

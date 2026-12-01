@@ -391,7 +391,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_RAGEHEALTH_FMT = "Peu de Rage et de la vie à revendre ? %s (%s) : ça coûte de la vie.",
 	-- Types de créature MESURÉS (DB2 CreatureType 5/2, Forever 71139, frFR) : Géant, Draconien
 	FHOWTO_EARLY_GIANT_FMT = "Un Géant, un Draconien ou un ennemi sur une monture ? %s (%s) le frappe plus fort.",
-	FHOWTO_EARLY_HS_RAGE_FMT = "Pas encore de Rage ? Un combat commence à 0 : tes coups normaux donnent de la Rage. %s (%s) seulement avec de la Rage en trop.",
+	FHOWTO_EARLY_HS_RAGE_FMT = "Pas encore de Rage ? Un combat commence avec peu ou pas de Rage : ce sont tes coups normaux qui t'en donnent. %s (%s) seulement avec de la Rage en trop.",
 	FHOWTO_EARLY_PULL_STANCE_FMT = "Pour attirer un ennemi ? %s (%s) ne marche qu'en %s (%s). Utilise-la là, puis reviens en %s (%s).",
 	FHOWTO_EARLY_HOW_FMT = "Ennemi à 20 %% de vie ou moins, ou qui s'enfuit ? %s (%s).",
 	FHOWTO_EARLY_BIGHIT_FMT = "De gros dégâts arrivent ? %s (%s).",
@@ -2129,7 +2129,7 @@ for k, v in pairs({
 	FWIW_DUALSPEC_B = "La Double spécialisation est un deuxième jeu de talents (dans le jeu : Talents secondaires). Ton maître de classe la vend à partir du niveau 40. Changer prend 5 secondes d’incantation, et le deuxième jeu commence vide.",
 	FWIW_DUALSPEC_K = "double spécialisation, talents secondaires, deuxième spécialisation, talents, changer, dual spec",
 	FWIW_RANKS_T = "Rangs des sorts",
-	FWIW_RANKS_B = "Beaucoup de sorts ont des rangs (Rang 1, Rang 2, et ainsi de suite) : le même sort, en plus fort, et chaque rang va avec un niveau. Tu achètes les rangs supérieurs avec de l’argent chez ton maître de classe ; certains viennent d’une quête de classe. Un nouveau rang ne va pas tout seul sur ta barre d’action : tes boutons gardent l’ancien rang.",
+	FWIW_RANKS_B = "Beaucoup de sorts ont des rangs (Rang 1, Rang 2, et ainsi de suite) : le même sort, en plus fort, et chaque rang va avec un niveau. Tu achètes les rangs supérieurs avec de l’argent chez ton maître de classe ; certains viennent d’une quête de classe. Un nouveau rang d’un sort qui coûte du mana ne va pas tout seul sur ta barre d’action : ces boutons gardent l’ancien rang, et tu peux donc encore en choisir un moins cher. Pour les techniques du Guerrier et du Voleur, et celles d’un Druide en Forme d’ours et en Forme de félin, c’est différent : le nouveau rang prend tout seul la place de l’ancien sur tes boutons.",
 	FWIW_RANKS_K = "rang, rangs, rang 1, maître, maître de classe, sort, plus fort, rank",
 	FWIW_REAGENTS_T = "Composants de classe et munitions",
 	FWIW_REAGENTS_B = "Certains sorts de classe consomment un composant (un objet qu’un sort utilise) acheté en boutique, par exemple une Rune de téléportation pour le mage, un Ankh pour le chaman, de la Poudre éclipsante pour le voleur ou une Graine d'érable pour le druide. Les démonistes utilisent des Fragments d'âme. Avec l’avantage d’héritage Économie des composants, les sorts de classe n’ont plus besoin de composants de boutique. Les chasseurs tirent des flèches (arc) ou des balles (arme à feu) depuis l’emplacement de munitions ; un carquois (flèches) ou une giberne (balles) est un sac qui te fait aussi tirer plus vite.",

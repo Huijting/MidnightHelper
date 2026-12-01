@@ -243,7 +243,7 @@ Uma **postura** é um jeito de lutar que você liga com uma tecla. Você está s
 - **Proficiência Tática** (14, passiva, você não faz nada): você guarda até 10 de Raiva ao trocar de postura.
 - Nenhuma tecla troca sua postura sozinha. Você escolhe a postura; as teclas acompanham.]] },
 		{ "Níveis 1-10: seus botões", [[
-- **1** = Golpe Heroico (nível 1): para a Raiva que está sobrando, em toda postura. Custa 15 de Raiva e substitui seu próximo golpe normal, e esse golpe então não dá Raiva. Uma luta começa com 0 de Raiva: são seus golpes normais que dão Raiva.
+- **1** = Golpe Heroico (nível 1): para a Raiva que está sobrando, em toda postura. Custa 15 de Raiva e substitui seu próximo golpe normal, e esse golpe então não dá Raiva. Uma luta começa com pouca ou nenhuma Raiva (Investida, a partir do nível 4, dá um pouco): são seus golpes normais que dão Raiva.
 - **Ctrl-1** = Postura de Batalha (1): ligue e deixe ligada.
 - **Shift-X** = Brado de Batalha (1): um buff. Um **buff** é um efeito bom em você ou num amigo. Coloque antes de uma luta se você ainda tiver Raiva; se não, no começo da luta.
 - **R** = Investida (4): corre até um inimigo para começar uma luta. Só funciona na Postura de Batalha, e não quando você já está lutando. Funciona de 8 a 25 jardas: a menos de 8 jardas não funciona, então simplesmente ataque.
@@ -256,7 +256,7 @@ Uma **postura** é um jeito de lutar que você liga com uma tecla. Você está s
 		{ "Ordem simples", [[
 Postura de Batalha ligada (Ctrl-1), Brado de Batalha (Shift-X). Investida (R) para entrar. Dilacerar (Shift-Z). Raiva sobrando? Golpe Heroico (1). Vários inimigos? Trovoada (Shift-1).]] },
 		{ "O que vem depois", [[
-- 12: Subjugar no 2 (Postura de Batalha; depois que o inimigo se esquiva; com o talento de Armas **Euforia Sanguínea**, às vezes também enquanto o seu Dilacerar está no inimigo), Trombada com Escudo no E: sua **interrupção** (ela para o feitiço de um inimigo).
+- 12: Subjugar no 2 (Postura de Batalha; depois que o inimigo se esquiva; com o talento de Armas **Euforia Sanguínea** (no mínimo 30), às vezes também enquanto o seu Dilacerar está no inimigo), Trombada com Escudo no E: sua **interrupção** (ela para o feitiço de um inimigo).
 - 14: Revanche no 2 (Postura de Defesa), Brado Desmoralizador no Shift-2 (os inimigos perto de você batem mais fraco de perto, por 45 segundos; os guias não concordam: em toda luta, ou só contra inimigos que batem forte). 16: Golpe Zombeteiro no F (Postura de Batalha), Levantar Escudo no Z (Postura de Defesa). 18: Desarmar no V (Postura de Defesa).
 - 20: Cutilada no Shift-4, Batida no Shift-C, Ímpeto da Vitória no F2 (só nos 20 segundos depois de você matar um inimigo que dá EXP; cura você um pouco; recarga de 30 segundos), Retaliação no C (Postura de Batalha). 22: Brado Intimidador no Shift-Q. 24: Executar no 4 (Postura de Batalha e Postura de Berserker; só quando o inimigo está com 20% de vida ou menos).
 - 26: Brado Desafiador no Shift-F. 28: Muralha de Escudos no C (Postura de Defesa).

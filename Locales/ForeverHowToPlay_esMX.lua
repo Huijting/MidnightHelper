@@ -245,7 +245,7 @@ Una **actitud** es una forma de luchar que activas con una tecla. Siempre estás
 - **Maestría táctica** (14, pasiva, no haces nada): conservas hasta 10 de Ira al cambiar de actitud.
 - Ninguna tecla cambia tu actitud por sí sola. Tú eliges la actitud; las teclas la siguen.]] },
 		{ "Niveles 1-10: tus botones", [[
-- **1** = Golpe heroico (nivel 1): para la Ira que te sobra, en todas las actitudes. Cuesta 15 de Ira y sustituye a tu siguiente golpe normal, y ese golpe entonces no da Ira. Un combate empieza con 0 de Ira: te la dan tus golpes normales.
+- **1** = Golpe heroico (nivel 1): para la Ira que te sobra, en todas las actitudes. Cuesta 15 de Ira y sustituye a tu siguiente golpe normal, y ese golpe entonces no da Ira. Un combate empieza con poca Ira o ninguna (Cargar, desde el nivel 4, da algo): te la dan tus golpes normales.
 - **Ctrl-1** = Actitud de batalla (1): actívala y déjala activa.
 - **Shift-X** = Grito de batalla (1): un buff. Un **buff** es un efecto bueno sobre ti o sobre un amigo. Póntelo antes de un combate si todavía tienes Ira; si no, al principio del combate.
 - **R** = Cargar (4): corres hacia un enemigo para empezar un combate. Solo funciona en Actitud de batalla, y no cuando ya estás luchando. Funciona de 8 a 25 metros: a menos de 8 metros no funciona, así que ataca sin más.
@@ -258,7 +258,7 @@ Una **actitud** es una forma de luchar que activas con una tecla. Siempre estás
 		{ "Orden sencillo", [[
 Activa Actitud de batalla (Ctrl-1), Grito de batalla (Shift-X). Entra con Cargar (R). Desgarrar (Shift-Z). ¿Te sobra Ira? Golpe heroico (1). ¿Varios enemigos? Atronar (Shift-1).]] },
 		{ "Lo que llega después", [[
-- 12: Abrumar en 2 (Actitud de batalla; después de que el enemigo esquive; con el talento de Armas **Gusto por la sangre**, también a veces mientras tu Desgarrar está en el enemigo), Azote de escudo en E: tu **interrupción** (detiene el hechizo de un enemigo).
+- 12: Abrumar en 2 (Actitud de batalla; después de que el enemigo esquive; con el talento de Armas **Gusto por la sangre** (como pronto en el 30), también a veces mientras tu Desgarrar está en el enemigo), Azote de escudo en E: tu **interrupción** (detiene el hechizo de un enemigo).
 - 14: Revancha en 2 (Actitud defensiva), Grito desmoralizador en Shift-2 (los enemigos cerca de ti golpean más flojo cuerpo a cuerpo, durante 45 segundos; las guías no coinciden: en cada combate, o solo contra enemigos que golpean fuerte). 16: Falsa arremetida en F (Actitud de batalla), Bloqueo con escudo en Z (Actitud defensiva). 18: Desarmar en V (Actitud defensiva).
 - 20: Rajar en Shift-4, Embate en Shift-C, Ataque de la victoria en F2 (solo en los 20 segundos después de matar a un enemigo que da PE; te cura un poco; reutilización de 30 segundos), Represalias en C (Actitud de batalla). 22: Grito intimidador en Shift-Q. 24: Ejecutar en 4 (Actitud de batalla y Actitud rabiosa; solo cuando el enemigo tiene un 20% de salud o menos).
 - 26: Grito desafiante en Shift-F. 28: Muro de escudo en C (Actitud defensiva).

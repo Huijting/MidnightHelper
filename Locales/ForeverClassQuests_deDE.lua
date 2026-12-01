@@ -375,7 +375,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_RAGEHEALTH_FMT = "Wenig Wut, aber Gesundheit übrig? %s (%s): Es kostet Gesundheit.",
 	-- Kreaturtypen GEMESSEN (DB2 CreatureType 5/2, Forever 71139, deDE): Riese, Drachkin
 	FHOWTO_EARLY_GIANT_FMT = "Ein Riese, ein Drachkin oder ein berittener Gegner? %s (%s) trifft ihn besonders hart.",
-	FHOWTO_EARLY_HS_RAGE_FMT = "Noch keine Wut? Ein Kampf beginnt mit 0: Deine normalen Schläge geben Wut. %s (%s) nur mit übriger Wut.",
+	FHOWTO_EARLY_HS_RAGE_FMT = "Noch keine Wut? Ein Kampf beginnt mit wenig oder keiner Wut: Deine normalen Schläge geben sie dir. %s (%s) nur mit übriger Wut.",
 	FHOWTO_EARLY_PULL_STANCE_FMT = "Pullen? %s (%s) wirkt nur in %s (%s). Nutz ihn dort, dann zurück in %s (%s).",
 	FHOWTO_EARLY_HOW_FMT = "Gegner bei 20 %% Gesundheit oder weniger, oder läuft er weg? %s (%s).",
 	FHOWTO_EARLY_BIGHIT_FMT = "Großer Schaden kommt? %s (%s).",
@@ -2136,7 +2136,7 @@ for k, v in pairs({
 	FWIW_DUALSPEC_B = "Die Duale Spezialisierung ist ein zweiter Satz Talente (im Spiel: Sekundäre Talente). Ab Stufe 40 verkauft ihn dein Klassenlehrer. Wechseln dauert 5 Sekunden Zauberzeit, und der zweite Satz beginnt leer.",
 	FWIW_DUALSPEC_K = "duale spezialisierung, zweite talentspezialisierung, sekundäre talente, talente, wechseln, dual spec",
 	FWIW_RANKS_T = "Zauberränge",
-	FWIW_RANKS_B = "Viele Zauber haben Ränge (Rang 1, Rang 2 und so weiter): derselbe Zauber, nur stärker, und jeder Rang gehört zu einer Stufe. Höhere Ränge kaufst du mit Geld bei deinem Klassenlehrer; manche kommen aus einer Klassenquest. Ein neuer Rang kommt nicht von selbst auf deine Aktionsleiste: Deine Knöpfe behalten den alten Rang.",
+	FWIW_RANKS_B = "Viele Zauber haben Ränge (Rang 1, Rang 2 und so weiter): derselbe Zauber, nur stärker, und jeder Rang gehört zu einer Stufe. Höhere Ränge kaufst du mit Geld bei deinem Klassenlehrer; manche kommen aus einer Klassenquest. Ein neuer Rang eines Zaubers, der Mana kostet, kommt nicht von selbst auf deine Aktionsleiste: Diese Knöpfe behalten den alten Rang, so kannst du noch einen billigeren wählen. Bei Fähigkeiten von Kriegern und Schurken, und bei denen eines Druiden in Bärengestalt und Katzengestalt, ist es anders: Der neue Rang tritt auf deinen Knöpfen von selbst an die Stelle des alten.",
 	FWIW_RANKS_K = "rang, ränge, rang 1, lehrer, klassenlehrer, zauber, stärker, rank",
 	FWIW_REAGENTS_T = "Klassenreagenzien und Munition",
 	FWIW_REAGENTS_B = "Manche Klassenzauber verbrauchen ein Reagenz (ein Gegenstand, den ein Zauber aufbraucht) aus dem Laden, zum Beispiel Rune der Teleportation für den Magier, Ankh für den Schamanen, Blitzstrahlpulver für den Schurken oder Ahornsamenkorn für den Druiden. Hexenmeister nutzen Seelensplitter. Mit dem Vermächtnis-Perk Reagenzwirtschaft brauchen Klassenzauber keine Reagenzien aus dem Laden mehr. Jäger schießen Pfeile (Bogen) oder Kugeln (Schusswaffe) aus dem Munitionsplatz; ein Köcher (Pfeile) oder Munitionsbeutel (Kugeln) ist eine Tasche, mit der du auch schneller schießt.",

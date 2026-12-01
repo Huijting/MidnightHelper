@@ -148,8 +148,11 @@ local CARDS = {
 					{ text = ns:L("FWIW_RIDING_T"), line = (cls == "PALADIN") and ns:L("NEWC_FIVE_5_PALADIN") or ns:L("NEWC_FIVE_5_WARLOCK"), click = topic("RIDING") },
 				}
 			end
+			-- Warrior and Rogue (controleronde Warrior A F1 + B F1): the new rank replaces the old one on your own buttons
+			-- (DB2 SkillLineAbility SupercedesSpell chains, GEMETEN), so their point 1 says that.
+			local melee = (cls == "WARRIOR" or cls == "ROGUE")
 			return {
-				{ text = ns:L("FWIW_RANKS_T"), line = ns:L("NEWC_FIVE_1"), click = topic("RANKS") },
+				{ text = ns:L("FWIW_RANKS_T"), line = melee and ns:L("NEWC_FIVE_1_MELEE") or ns:L("NEWC_FIVE_1"), click = topic("RANKS") },
 				{ text = ns:L("FWIW_ELITE_T"), line = ns:L("NEWC_FIVE_2"), click = topic("ELITE") },
 				{ text = ns:L("FWIW_REST_T"), line = ns:L("NEWC_FIVE_3"), click = topic("REST") },
 				{ text = ns:L("FWIW_SICK_T"), line = ns:L("NEWC_FIVE_4"), click = topic("SICK") },

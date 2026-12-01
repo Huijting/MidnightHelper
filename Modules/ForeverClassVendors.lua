@@ -268,7 +268,10 @@ function ns.ForeverClassVendorLines()
 		local have = ns.ForeverAmmoHave(kind)
 		local _, best = ns.ForeverAmmoTier(kind)
 		local name = best and (ItemName(best) or ("#" .. best)) or "?"
-		if have < STACK then
+		-- Warrior / Rogue: a tip only under 20 (same choice as the supplies line below, 1 Dec 2026).
+		local _, cls = UnitClass("player")
+		local limit = (cls == "WARRIOR" or cls == "ROGUE") and 20 or STACK
+		if have < limit then
 			local row = Nearest(kind)
 			out[#out + 1] = { text = ns:L(have == 0 and "FCVEND_AMMO_NONE_FMT" or "FCVEND_AMMO_LOW_FMT"):format(have, name,
 				SellerText(row), "/mh vendor " .. kind), key = kind, now = have == 0 }
@@ -333,6 +336,13 @@ function ns.ForeverClassSupplies()
 		best = using or best
 		out[#out + 1] = { item = best, name = best and (ItemName(best) or ("#" .. best)) or kind, have = have,
 			state = (have < STACK) and "red" or "ok", key = kind, kind = "ammo" }
+		-- 1 Dec 2026 (controleronde Warrior A T2 + B; Sparring for Rob: "ja"): a Warrior or Rogue only shoots to pull, so
+		-- one stack (200) is a Hunter number. For them: red at 0, orange under 20 (MH's own limit, AFGELEID), no stack hint.
+		if token == "WARRIOR" or token == "ROGUE" then
+			local e = out[#out]
+			e.state = (have == 0 and "red") or (have < 20 and "low") or "ok"
+			e.puller = true
+		end
 	end
 	return out
 end

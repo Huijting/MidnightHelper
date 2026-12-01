@@ -382,7 +382,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_RAGEHEALTH_FMT = "Pouca Raiva e vida de sobra? %s (%s): custa vida.",
 	-- Tipos de criatura MEDIDOS (DB2 CreatureType 5/2, Forever 71139, ptBR): Gigante, Draconiano
 	FHOWTO_EARLY_GIANT_FMT = "Um Gigante, um Draconiano ou um inimigo montado? %s (%s) acerta ele com mais força.",
-	FHOWTO_EARLY_HS_RAGE_FMT = "Sem Raiva ainda? Uma luta começa com 0: seus golpes normais dão Raiva. %s (%s) só com Raiva sobrando.",
+	FHOWTO_EARLY_HS_RAGE_FMT = "Sem Raiva ainda? Uma luta começa com pouca ou nenhuma Raiva: são seus golpes normais que dão Raiva. %s (%s) só com Raiva sobrando.",
 	FHOWTO_EARLY_PULL_STANCE_FMT = "Vai puxar um inimigo? %s (%s) só funciona na %s (%s). Use lá, depois volte para a %s (%s).",
 	FHOWTO_EARLY_HOW_FMT = "Inimigo com 20%% de vida ou menos, ou fugindo? %s (%s).",
 	FHOWTO_EARLY_BIGHIT_FMT = "Muito dano chegando? %s (%s).",
@@ -929,7 +929,7 @@ for k, v in pairs({
 	FWIW_DUALSPEC_B = "A Especialização Dupla é um segundo conjunto de talentos (no jogo: Talentos secundários). O treinador da sua classe vende a partir do nível 40. Trocar leva 5 segundos de lançamento, e o segundo conjunto começa vazio.",
 	FWIW_DUALSPEC_K = "especialização dupla, talentos secundários, segunda especialização, talentos, trocar, dual spec",
 	FWIW_RANKS_T = "Graus dos feitiços",
-	FWIW_RANKS_B = "Muitos feitiços têm graus (Grau 1, Grau 2 e assim por diante): o mesmo feitiço, só que mais forte, e cada grau pertence a um nível. Os graus mais altos você compra com dinheiro no treinador da sua classe; alguns vêm de uma missão de classe. Um grau novo não vai sozinho para a sua barra de ação: os seus botões ficam com o grau antigo.",
+	FWIW_RANKS_B = "Muitos feitiços têm graus (Grau 1, Grau 2 e assim por diante): o mesmo feitiço, só que mais forte, e cada grau pertence a um nível. Os graus mais altos você compra com dinheiro no treinador da sua classe; alguns vêm de uma missão de classe. Um grau novo de um feitiço que custa mana não vai sozinho para a sua barra de ação: esses botões ficam com o grau antigo, então você ainda pode escolher um mais barato. Com as habilidades do Guerreiro e do Ladino, e as de um Druida na Forma de Urso e na Forma de Felino, é diferente: o grau novo toma sozinho o lugar do antigo nos seus botões.",
 	FWIW_RANKS_K = "grau, graus, grau 1, treinador, treinador de classe, feitiço, mais forte, rank",
 	FWIW_REAGENTS_T = "Reagentes de classe e munição",
 	FWIW_REAGENTS_B = "Alguns feitiços de classe gastam um reagente (um item que o feitiço consome) de loja, por exemplo uma Runa de Teleporte para o mago, um Ankh para o xamã, Pó de Clarão para o ladino ou uma Semente de Bordo para o druida. Os bruxos usam Estilhaços de Alma. Com a vantagem de legado Economia de Reagentes, os feitiços de classe não precisam mais de reagentes de loja. Os caçadores atiram flechas (arco) ou projéteis (arma de fogo) do espaço de munição; uma aljava (flechas) ou um bornal de munição (projéteis) é uma bolsa que também faz você atirar mais rápido.",

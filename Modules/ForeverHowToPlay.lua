@@ -249,7 +249,7 @@ A **stance** is a way of fighting that you switch on with a key. You are always 
 - **Tactical Mastery** (14, passive, you do nothing): you keep up to 10 Rage when you change stance.
 - No key changes your stance by itself. You pick the stance; the keys follow.]] },
 		{ "Levels 1-10: your buttons", [[
-- **1** = Heroic Strike (level 1): for Rage you have left over, in every stance. It costs 15 Rage and replaces your next normal swing, and that swing then gives no Rage. A fight starts with 0 Rage: your normal swings give it.
+- **1** = Heroic Strike (level 1): for Rage you have left over, in every stance. It costs 15 Rage and replaces your next normal swing, and that swing then gives no Rage. A fight starts with little or no Rage (Charge, from level 4, gives some): your normal swings give it.
 - **Ctrl-1** = Battle Stance (1): turn it on and leave it on.
 - **Shift-X** = Battle Shout (1): a buff. A **buff** is a good effect on you or a friend. Put it on before a fight if you still have Rage; if not, early in the fight.
 - **R** = Charge (4): run to an enemy to start a fight. It works in Battle Stance only, and not once you are already fighting. It works from 8 to 25 yards: closer than 8 yards it does not work, so just attack.
@@ -262,7 +262,7 @@ A **stance** is a way of fighting that you switch on with a key. You are always 
 		{ "Simple order", [[
 Battle Stance on (Ctrl-1), Battle Shout (Shift-X). Charge (R) in. Rend (Shift-Z). Rage left over? Heroic Strike (1). Several enemies? Thunder Clap (Shift-1).]] },
 		{ "What comes later", [[
-- 12: Overpower on 2 (Battle Stance; after the enemy dodges; with the Arms talent **Bloodthrill**, also sometimes while your Rend is on the enemy), Shield Bash on E: your **interrupt** (it stops an enemy's spell).
+- 12: Overpower on 2 (Battle Stance; after the enemy dodges; with the Arms talent **Bloodthrill** (30 at the earliest), also sometimes while your Rend is on the enemy), Shield Bash on E: your **interrupt** (it stops an enemy's spell).
 - 14: Revenge on 2 (Defensive Stance), Demoralizing Shout on Shift-2 (enemies near you hit weaker up close, for 45 seconds; guides differ: every fight, or only against enemies that hit hard). 16: Mocking Blow on F (Battle Stance), Shield Block on Z (Defensive Stance). 18: Disarm on V (Defensive Stance).
 - 20: Cleave on Shift-4, Slam on Shift-C, Victory Rush on F2 (only in the 20 seconds after you kill an enemy that gives XP; it heals you a bit; cooldown 30 seconds), Retaliation on C (Battle Stance). 22: Intimidating Shout on Shift-Q. 24: Execute on 4 (Battle and Berserker Stance; only when the enemy is at 20% health or less).
 - 26: Challenging Shout on Shift-F. 28: Shield Wall on C (Defensive Stance).

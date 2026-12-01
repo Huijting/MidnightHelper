@@ -412,7 +412,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_RAGEHEALTH_FMT = "¿Poca Ira y salud de sobra? %s (%s): cuesta salud.",
 	-- Tipos de criatura MEDIDOS (DB2 CreatureType 5/2, Forever 71139, esES y esMX): Gigante, Dragonante
 	FHOWTO_EARLY_GIANT_FMT = "¿Un Gigante, un Dragonante o un enemigo montado? %s (%s) le pega más fuerte.",
-	FHOWTO_EARLY_HS_RAGE_FMT = "¿Aún sin Ira? Un combate empieza con 0: tus golpes normales dan Ira. %s (%s) solo con Ira de sobra.",
+	FHOWTO_EARLY_HS_RAGE_FMT = "¿Aún sin Ira? Un combate empieza con poca Ira o ninguna: te la dan tus golpes normales. %s (%s) solo con Ira de sobra.",
 	FHOWTO_EARLY_PULL_STANCE_FMT = "¿Vas a atraer a un enemigo? %s (%s) solo funciona en %s (%s). Úsalo ahí y luego vuelve a %s (%s).",
 	FHOWTO_EARLY_HOW_FMT = "¿Enemigo con un 20%% de salud o menos, o huyendo? %s (%s).",
 	FHOWTO_EARLY_BIGHIT_FMT = "¿Llega mucho daño? %s (%s).",
@@ -967,7 +967,7 @@ for k, v in pairs({
 	FWIW_DUALSPEC_B = "La Doble especialización es un segundo juego de talentos (en el juego: Talentos secundarios). Tu instructor de clase la vende desde el nivel 40. Cambiar tarda 5 segundos de lanzamiento, y el segundo juego empieza vacío.",
 	FWIW_DUALSPEC_K = "doble especialización, talentos secundarios, segunda especialización, talentos, cambiar, dual spec",
 	FWIW_RANKS_T = "Rangos de hechizos",
-	FWIW_RANKS_B = "Muchos hechizos tienen rangos (Rango 1, Rango 2, etc.): el mismo hechizo, pero más fuerte, y cada rango va con un nivel. Los rangos más altos los compras con dinero a tu instructor de clase; algunos salen de una misión de clase. Un rango nuevo no se pone solo en tu barra de acción: tus botones se quedan con el rango viejo.",
+	FWIW_RANKS_B = "Muchos hechizos tienen rangos (Rango 1, Rango 2, etc.): el mismo hechizo, pero más fuerte, y cada rango va con un nivel. Los rangos más altos los compras con dinero a tu instructor de clase; algunos salen de una misión de clase. Un rango nuevo de un hechizo que cuesta maná no se pone solo en tu barra de acción: esos botones se quedan con el rango viejo, así que aún puedes elegir uno más barato. Con las habilidades del Guerrero y del Pícaro, y las de un Druida en Forma de oso y Forma felina, es distinto: el rango nuevo ocupa solo el lugar del viejo en tus botones.",
 	FWIW_RANKS_K = "rango, rangos, rango 1, instructor, instructor de clase, hechizo, más fuerte, rank",
 	FWIW_REAGENTS_T = "Componentes de clase y munición",
 	FWIW_REAGENTS_B = "Algunos hechizos de clase gastan un componente (un objeto que un hechizo consume) de tienda, por ejemplo una Runa de Teletransporte para el mago, un Ankh para el chamán, Partículas cegadoras para el pícaro o Semillas de arce para el druida. Los brujos usan Fragmentos de alma. Con la ventaja de legado Ahorro de componentes, los hechizos de clase ya no necesitan componentes de tienda. Los cazadores disparan flechas (arco) o balas (arma de fuego) desde la ranura de munición; un carcaj (flechas) o una bolsa de munición (balas) es una bolsa que además te hace disparar más rápido.",

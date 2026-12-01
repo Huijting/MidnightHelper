@@ -1252,7 +1252,7 @@ local function SupEnter(self)
 		GameTooltip:AddDoubleLine(tostring(e.name), tostring(e.have), 1, 1, 1, c[1], c[2], c[3])
 		if e.kind == "shard" then
 			GameTooltip:AddLine(ns:L("FDONOW_SUP_SHARD_HINT"), 0.7, 0.7, 0.7, true)
-		elseif e.kind == "ammo" and e.state == "red" then
+		elseif e.kind == "ammo" and e.state == "red" and not e.puller then
 			GameTooltip:AddLine(ns:L("FDONOW_SUP_AMMO_LOW"), 0.7, 0.7, 0.7, true)
 		end
 	end
