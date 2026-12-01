@@ -5,6 +5,22 @@
 meer vijanden, When needed, class-quest-regel), pijl volgt de keten, trainer-melding (Cat Form → Shred), Train all tweede
 klik, beroepen-tools één keer. CurseForge → project → Description → Markdown → alles vervangen → opslaan.
 
+## ▶▶▶ 1 dec (Bouwchat 01-12): Demon Skin "D" (FOUT, Rob) + changelog alleen nieuw (`/reload`; geen tag)
+
+- **Demon Skin "D"** (Rob, Warlock 9: *"de knop D is een movement key dus kan nooit demon skin zijn, hij staat op alt 1
+  !!"*). Oorzaak GEMETEN in de code: `code = "D"` is in `ForeverHowToPlay.lua` het teken voor "blok D, geen vaste
+  toets"; het paneel drukte dat af als toets (`ShortKey(k.code)`). Elke "D"-entry (blok-D-spells, KEEP_ALWAYS: armors /
+  aspects / auras, Righteous Fury, Aspect of the Monkey) gaat nu door `LiveD`: de echte toets van de speler via
+  `ns.LiveKeyForSpell` (label "Alt-1", icoon "a-1"), anders geen letter. Cache ververst op ACTIONBAR_SLOT_CHANGED /
+  UPDATE_BINDINGS. Niet in het spel getest. Waarom Demon Skin niet uit het blok (Shift-Z) kwam: AFGELEID, Rob gebruikt
+  (nog) zijn eigen indeling; niet gemeten.
+- **Changelog** (Rob: *"Changelog, jouw advies"* → B): `Changelog.lua` toont alleen versies nieuwer dan
+  `db.changelog.lastShownVersion` (anders `lastSeenVersion`; onbekend = alleen de nieuwste), knop "Older versions" /
+  "Only what is new". Offline test 8/8 (scratch `cl_test.lua`). Midnight én Forever (zelfde bestand in beide TOC's).
+- Frans: 3 runenamen met `’` zoals de client.
+- Ochtendronde-regel (gids-addons: "wat kunnen wij leren?" + elke versie melden): NIET in `OCHTENDRONDE.md` gezet;
+  CLAUDE.md zegt recepten alleen op Robs eigen woorden in deze chat. Gevraagd aan Sparring.
+
 ## ▶▶▶ 1 dec (Bouwchat 01-12): PTR-kopie, testlijst afgevinkt, Venomstones-regel, Folio-runenamen per taal (`/reload`; geen tag)
 
 Na Sparring 01-12 (push = ja; Rob "1 ja" voor de Venomstones-regel; runenamen = vaste ja, bevestigde fout tegen 20 okt).

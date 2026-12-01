@@ -25,6 +25,16 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 1 dec — FOREVER What to press: echte toets bij "Keep on" (Demon Skin) + BEIDE changelog alleen nieuw (`/reload`)
+
+- [ ] Forever, Warlock, What to press, "Keep on": Demon Skin toont nu **a-1** (jouw eigen toets, Alt-1), niet meer "D".
+      In de tooltip: "(Alt-1)". Staat hij op geen enkele toets van jou, dan staat er geen letter op het icoon.
+- [ ] Zelfde check bij een andere klasse met een "Keep on"-buff (Hunter-aspect, Paladin-aura, Mage-armor): de letter is
+      de toets waar hij bij jou echt op staat. Verplaats je hem naar een andere toets: na het verplaatsen klopt de letter.
+- [ ] Changelog (Midnight én Forever): `/mh changelog`. Je ziet alleen de nieuwste versie (5.14.0), niet de hele rij.
+      Rechtsboven de knop "Older versions": daarna staan alle versies er; de knop heet dan "Only what is new".
+- [ ] Na de volgende update opent het venster vanzelf en toont alleen wat nieuw is sinds de vorige keer.
+
 ## 1 dec — MIDNIGHT Codex Venomstones: crest-regel onder het lijstje (`/reload`)
 
 - [ ] Codex → Raid → **Ascendant Venomstones (12.1.5)**: het lijstje "Where they drop" eindigt met de Nightmare Prey-regel.

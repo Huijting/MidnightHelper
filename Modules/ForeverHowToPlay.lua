@@ -1176,6 +1176,39 @@ local function KeyText(code)
 	return code
 end
 
+--- 1 Dec 2026 (Rob, Warlock 9, What to press: "de knop D is een movement key dus kan nooit demon skin zijn, hij staat
+--- op alt 1 !!"). A spell of block D has no fixed key, and its entry carried code = "D" as a marker; the panel printed that
+--- marker on the icon as if it were the key D. Now: the key the spell really sits on, read from the player's own bars
+--- (LiveKeys.lua, same reader as the Midnight card), else no key on the icon (k.short = "") and "block D" stays text.
+--- Armors, aspects, auras and Righteous Fury go through here too (every code = "D" entry).
+local liveDFrame
+local function LiveD(k)
+	if not (k and k.code == "D") then
+		return k
+	end
+	if not liveDFrame and CreateFrame then
+		liveDFrame = CreateFrame("Frame")
+		liveDFrame:RegisterEvent("ACTIONBAR_SLOT_CHANGED")
+		liveDFrame:RegisterEvent("UPDATE_BINDINGS")
+		liveDFrame:SetScript("OnEvent", function()
+			if ns.LiveKeysInvalidate then
+				ns.LiveKeysInvalidate()
+			end
+		end)
+	end
+	k.short = ""
+	if ns.LiveKeyForSpell and k.show then
+		local ok, _, hit = pcall(ns.LiveKeyForSpell, k.show)
+		local raw = ok and type(hit) == "table" and hit.key or nil
+		if type(raw) == "string" and raw ~= "" then
+			k.label = KeyText(raw) -- "Alt-1", the way the texts write a key
+			local m, rest = raw:match("^(%u+)%-(.+)$")
+			k.short = m and (m:sub(1, 1):lower() .. "-" .. rest) or raw -- "a-1", the icon's short form
+		end
+	end
+	return k
+end
+
 --- Old key -> 12 x 4 key for this class ("D" = block D), built from the class tables; cached per class.
 local keyMapCache = {}
 local function KeyMap(token)
@@ -3083,7 +3116,7 @@ local function EarlyBlock(token, opt)
 							end
 							data.tips[en] = ns:L(e.tip):format((unpack or table.unpack)(args))
 						end
-						return { name = nm, en = en, show = ids[1], code = "D", label = ns:L("FTRAIN_BLOCK_D") }
+						return LiveD({ name = nm, en = en, show = ids[1], code = "D", label = ns:L("FTRAIN_BLOCK_D") })
 					end
 				end
 			end
@@ -3201,7 +3234,7 @@ local function EarlyBlock(token, opt)
 			for _, id in ipairs({ 25780, 407627 }) do
 				if KnownAny({ id }) then
 					local nm = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(id)) or "Righteous Fury"
-					local k = { name = nm, en = "Righteous Fury", show = id, code = "D", label = ns:L("FTRAIN_BLOCK_D") }
+					local k = LiveD({ name = nm, en = "Righteous Fury", show = id, code = "D", label = ns:L("FTRAIN_BLOCK_D") })
 					keep[#keep + 1] = k.name .. " (**" .. k.label .. "**)"
 					if data then
 						data.keep[#data.keep + 1] = k
@@ -3214,7 +3247,7 @@ local function EarlyBlock(token, opt)
 		-- (Warcraft Tavern: "Maintain Aspect of the Monkey on yourself as soon as you learn it"; +8% dodge, Wowhead 13163).
 		if token == "HUNTER" and KnownAny({ 13163 }) and not KnownAny({ 13165 }) then
 			local nm = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(13163)) or "Aspect of the Monkey"
-			local k = { name = nm, en = "Aspect of the Monkey", show = 13163, code = "D", label = ns:L("FTRAIN_BLOCK_D") }
+			local k = LiveD({ name = nm, en = "Aspect of the Monkey", show = 13163, code = "D", label = ns:L("FTRAIN_BLOCK_D") })
 			keep[#keep + 1] = k.name .. " (**" .. k.label .. "**)"
 			if data then
 				data.keep[#data.keep + 1] = k
@@ -3242,7 +3275,7 @@ local function EarlyBlock(token, opt)
 					local ids = ns.FOREVER_SPELL_IDS and ns.FOREVER_SPELL_IDS[n]
 					if not k and ids and KnownAny(ids) then
 						local nm = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(ids[1])) or n
-						k = { name = nm, en = n, show = ids[1], code = "D", label = ns:L("FTRAIN_BLOCK_D") }
+						k = LiveD({ name = nm, en = n, show = ids[1], code = "D", label = ns:L("FTRAIN_BLOCK_D") })
 					end
 				end
 			end
@@ -4560,7 +4593,7 @@ local function SetIcon(b, k, body, locked)
 	b.tipSpell = type(k.show) == "number" and k.show or nil
 	b.tipTitle = k.name
 	b.tipBody = body
-	b.key:SetText(ShortKey(k.code))
+	b.key:SetText(k.short or ShortKey(k.code)) -- k.short: a block-D spell (LiveD), "" when it is on no key of yours
 	-- 29 Nov 2026 (Rob: "wanneer ik met mijn muis op zo'n spel gaat staan, dat er een tooltip komt" — his panel was
 	-- locked): locked = hover still shows the tooltip, but clicks go through (the lock's promise), where the client has
 	-- SetMouseClickEnabled. Without it: no mouse when locked, as before (the lock's tooltip says so).

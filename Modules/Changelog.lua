@@ -1419,9 +1419,47 @@ end
 local COLOR_SECTION = "|cffffcc00"
 local COLOR_BULLET = "|cffffffff"
 
+-- 1 Dec 2026 (Rob via Sparring 01-12: "Changelog, jouw advies" -> B): the window shows only the versions that are new
+-- since the one this player last saw it for (db.changelog.lastShownVersion; before that existed: lastSeenVersion).
+-- Someone who plays every version reads one block, not twelve. The rest sits behind "Older versions".
+-- Unknown "since" (first install, or a save from before this) = the newest version only.
+local function VersionNewer(a, b)
+	local pa, pb = {}, {}
+	for n in tostring(a or ""):gmatch("%d+") do
+		pa[#pa + 1] = tonumber(n)
+	end
+	for n in tostring(b or ""):gmatch("%d+") do
+		pb[#pb + 1] = tonumber(n)
+	end
+	for i = 1, math.max(#pa, #pb) do
+		local x, y = pa[i] or 0, pb[i] or 0
+		if x ~= y then
+			return x > y
+		end
+	end
+	return false
+end
+
+--- How many of the newest entries are new since `since` (entries are newest first); at least 1.
+local function NewCount(since)
+	local n = 0
+	if since then
+		for i = 1, #CHANGELOG_ENTRIES do
+			if VersionNewer(CHANGELOG_ENTRIES[i].version, since) then
+				n = i
+			else
+				break
+			end
+		end
+	end
+	return math.max(1, n)
+end
+
+local showCount -- nil = all entries (the "Older versions" button)
+
 local function BuildChangelogBodyText()
 	local blocks = {}
-	for i = 1, #CHANGELOG_ENTRIES do
+	for i = 1, math.min(showCount or #CHANGELOG_ENTRIES, #CHANGELOG_ENTRIES) do
 		local e = CHANGELOG_ENTRIES[i]
 		local head = COLOR_SECTION .. ns:L("CHANGELOG_VERSION_FMT"):format(e.version) .. ":|r"
 		local lines = { head }
@@ -1557,6 +1595,32 @@ local function EnsureChangelogFrame()
 	close:SetScript("OnClick", function()
 		f:Hide()
 	end)
+
+	-- 1 Dec 2026: "Older versions" <-> "Only what is new" (see NewCount above). Hidden when everything is already shown.
+	local olderBtn = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+	olderBtn:SetHeight(22)
+	olderBtn:SetPoint("TOPRIGHT", f, "TOPRIGHT", -40, -14)
+	olderBtn:SetScript("OnClick", function()
+		if showCount then
+			f._newCount = showCount
+			showCount = nil
+		else
+			showCount = f._newCount
+		end
+		f._updateOlder()
+		LayoutChangelogWindow(f)
+	end)
+	f._olderBtn = olderBtn
+	f._updateOlder = function()
+		local newN = f._newCount or #CHANGELOG_ENTRIES
+		olderBtn:SetText(ns:L(showCount and "CHANGELOG_OLDER" or "CHANGELOG_NEWONLY"))
+		if ns.FitButtonToText then
+			ns.FitButtonToText(olderBtn, 110, 200)
+		else
+			olderBtn:SetWidth(150)
+		end
+		olderBtn:SetShown(newN < #CHANGELOG_ENTRIES)
+	end
 
 	-- Footer: stacked checkboxes (NL strings wrap) + close button — generous inset for multi-line labels.
 	local scroll = CreateFrame("ScrollFrame", nil, f, "UIPanelScrollFrameTemplate")
@@ -1713,7 +1777,14 @@ function ns:ShowChangelogWindow(force)
 		end
 	end
 
+	-- 1 Dec 2026: only what is new since the version this player last saw the window for, then remember this one.
+	local since = db.lastShownVersion or db.lastSeenVersion
+	showCount = NewCount(since)
+	db.lastShownVersion = version
+
 	local f = EnsureChangelogFrame()
+	f._newCount = showCount
+	f._updateOlder()
 	f._title:SetText(ns:L("CHANGELOG_TITLE"))
 	f._subtitle:SetText(ns:L("CHANGELOG_SUBTITLE"):format(version))
 	LayoutChangelogWindow(f)

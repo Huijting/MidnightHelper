@@ -672,6 +672,8 @@ ns._mhLocales.itIT = {
 	CHANGELOG_CLOSE = "Chiudi",
 	CHANGELOG_CB_UNTIL_NEXT = "Non mostrare più fino alla prossima versione",
 	CHANGELOG_CB_NEVER = "Nascondi il changelog in modo permanente",
+	CHANGELOG_OLDER = "Versioni precedenti",
+	CHANGELOG_NEWONLY = "Solo le novità",
 
 
 	-- LDB minimap launcher
