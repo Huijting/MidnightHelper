@@ -25,6 +25,17 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 1 dec — FOREVER How to play: extra uitleg Warrior, Rogue, Shaman, Druid (`/reload`)
+
+- [ ] Bovenaan ("Before you start"): healing potions maak je met First Aid.
+- [ ] Warrior: Charge zegt "8 to 25 yards"; Taunt zegt "only 3 seconds"; Hamstring zegt wanneer.
+- [ ] Rogue: Stealth zegt NIET meer "half speed" maar "slower ... less slow from 20, 40 and 60"; bij 20 de gif-quest
+  met Lockpicking 75-80, Touch of Zanzil en Thistle Tea.
+- [ ] Shaman: totem-item "not in the bank"; bij 30 Reincarnation (Ankh) en Astral Recall.
+- [ ] Druid: bij 10 Teleport: Moonglade (enkele reis); Rebirth noemt het zaadje; Cat Form "not faster by itself";
+  onderaan "Stuck in roots or slowed? Change into any form".
+- [ ] In het spel nameten: kun je in Travel Form kruiden plukken? (de gidsen zeggen ja)
+
 ## 1 dec — FOREVER "Wat druk je in": Rage-zin, hele zinnen, "opnieuw zetten" (`/reload`)
 
 - [ ] Warrior level 1-3: onder "Volgorde nu" ([1] Heroic Strike) staat nu de HELE zin: "Nog geen Rage? Een gevecht

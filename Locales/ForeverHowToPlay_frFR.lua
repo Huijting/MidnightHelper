@@ -18,7 +18,8 @@ ns.FOREVER_HOWTOPLAY_L.frFR = {
 - **Les sorts de talent** ont aussi une touche. Si tu ne prends jamais ce talent, la touche reste vide. C'est normal.
 - **Mana** : c'est la barre bleue sous ta vie. La plupart des sorts coûtent du mana. Quand elle est vide, tu ne peux plus lancer de sorts. Ton mana ne revient tout seul que si tu n'as lancé aucun sort depuis environ 5 secondes. C'est pour ça que les guides disent : peu de mana, utilise ta baguette un moment.
 - **Cooldown** = le temps d'attente avant de pouvoir relancer un sort.
-- Touches fixes, les mêmes pour chaque classe : **T** = potion, **Shift-T** = Pierre de soins, **G** = bijou.]] },
+- Touches fixes, les mêmes pour chaque classe : **T** = potion, **Shift-T** = Pierre de soins, **G** = bijou.
+- **Potions de soins :** dans Forever, tu peux les fabriquer avec les **Premiers soins**, pas seulement des bandages. Le maître des Premiers soins t'apprend les recettes.]] },
 		-- The Great Outdoors = Wowhead quest 95998 frFR (measured)
 		{ "Camping", [[
 - Le **camping** n'est pas un métier. Chaque métier peut fabriquer un **élément de camp**. La Cuisine fabrique le feu.
@@ -105,15 +106,18 @@ Une **forme** est l'une de ces apparences. Dans une forme, beaucoup de tes touch
 		{ "Ordre simple (forme normale)", [[
 Marque du fauve (Shift-X) et Epines (Shift-Z, dès 6) avant un combat. D'abord Eclat lunaire (2), puis Colère (1) jusqu'à ce que l'ennemi soit mort. Peu de vie ? Récupération (F4) ou Toucher guérisseur (C).]] },
 		{ "Ce qui vient plus tard", [[
+- 10 : Téléportation : Reflet-de-Lune (bloc D). C'est un aller simple : retour avec ta Pierre de foyer, ou avec le maître de vol des druides à Havrenuit.
 - 12 : Rétablissement sur F2 (soin rapide). Ressusciter sur F3 : ramène un ami mort, seulement hors combat.
 - 16 : Forme aquatique (via une quête) sur R quand tu nages. 18 : Lucioles sur 5 (marche dans la plupart des formes, mais pas en Forme de voyage ni en Forme aquatique), Hibernation sur Shift-Q.
-- 20 : Forme de félin (via une quête) sur Ctrl-2, avec Griffe, Déchirure et Rôder ; Lambeau, tu l'achètes chez ton maître de classe. Charge farouche sur E (un talent, au plus tôt au niveau 20). Feu stellaire sur 3. En combat, F3 devient Renaissance.
-- 30 : Forme de voyage sur R (pour te déplacer), Tranquillité sur Q. 40 : Forme d’ours redoutable (remplace Forme d’ours sur Ctrl-1), Innervation sur F1.
+- 20 : Forme de félin (via une quête) sur Ctrl-2, avec Griffe, Déchirure et Rôder ; Lambeau, tu l'achètes chez ton maître de classe. Charge farouche sur E (un talent, au plus tôt au niveau 20). Feu stellaire sur 3. En combat, F3 devient Renaissance : il lui faut une graine (Graine d'érable au début) et elle a un cooldown de 30 minutes.
+- La Forme de félin n'est pas plus rapide toute seule. Le talent Célérité farouche la rend 15 % ou 30 % plus rapide. Célérité (26) : 50 % plus rapide pendant 15 secondes.
+- 30 : Forme de voyage sur R (40 % plus rapide, seulement en extérieur ; les guides disent que tu peux cueillir des herbes sans la quitter), Tranquillité sur Q. 40 : Forme d’ours redoutable (remplace Forme d’ours sur Ctrl-1), Innervation sur F1.
 - 44 : Ecorce sur Z, dans toutes les formes.]] },
 		{ "Erreurs de débutant", [[
 - Appuyer sur un soin alors que tu es dans une forme. Tes soins ne marchent que sous ta forme normale, pas en Forme d’ours, Forme de félin, Forme aquatique ou Forme de voyage. Quitte d'abord la forme : appuie encore une fois sur la même touche de forme (Ctrl-1 pour l'ours, Ctrl-2 pour le félin). Ou appuie sur **C** : en Forme d’ours ou Forme de félin, tu quittes la forme et tu te mets Récupération (sur la disposition 12 x 4, dès le niveau 36 en Forme d’ours, **C** est Régénération frénétique : tu restes en ours).
 - En Forme de sélénien (un talent, au plus tôt au niveau 40), tes sorts d'attaque marchent, mais pas tes soins.
-- Ce qui marche dans une forme : les potions, Ecorce, Lucioles et ton sort racial.]] },
+- Ce qui marche dans une forme : les potions, Ecorce, Lucioles et ton sort racial.
+- Pris dans des racines ou ralenti ? Prends n'importe quelle forme : ça te libère.]] },
 	},
 	PALADIN = {
 		{ "Ce qu'il fait", [[
@@ -230,8 +234,8 @@ Aspect du singe actif (dès 4, bloc D) jusqu'à ce que tu aies Aspect du faucon.
 	},
 	WARRIOR = {
 		{ "Ce qu'il fait", [[
-Le Guerrier se bat au corps à corps avec une arme. Il a trois postures et, à partir du niveau 10, il peut tanker. Il ne se soigne pas lui-même, sauf avec Ivresse de la victoire (niveau 20).
-Le Guerrier a de la **Rage** au lieu du mana. Tu gagnes de la Rage quand tu frappes et quand tu es frappé. Hors combat, ta Rage redescend lentement à 0.]] },
+Le Guerrier se bat au corps à corps avec une arme. Il a trois postures et, à partir du niveau 10, il peut tanker. Il ne se soigne pas lui-même, sauf avec Ivresse de la victoire (niveau 20). Entre les combats, mange et utilise des bandages (apprends les Premiers soins).
+Le Guerrier a de la **Rage** au lieu du mana. Tu gagnes de la Rage quand tu frappes et quand tu es frappé. Un coup raté ou esquivé ne donne pas de Rage. Hors combat, ta Rage redescend lentement à 0.]] },
 		{ "Postures", [[
 Une **posture** est une façon de se battre que tu actives avec une touche. Tu es toujours dans une posture. Certains sorts ne marchent que dans une ou deux postures. Les touches de MH changent toutes seules : dans une autre posture, la même touche lance un autre sort. Si une touche n'a rien pour ta posture, elle ne fait rien (pas d'erreur).
 - **Posture de combat** (1) : ta posture pour le combat normal.
@@ -243,18 +247,18 @@ Une **posture** est une façon de se battre que tu actives avec une touche. Tu e
 - **1** = Frappe héroïque (niveau 1) : pour la Rage que tu as en trop, dans toutes les postures. Elle coûte 15 de Rage et remplace ton prochain coup normal, et ce coup ne donne alors pas de Rage. Un combat commence avec 0 de Rage : ce sont tes coups normaux qui t'en donnent.
 - **Ctrl-1** = Posture de combat (1) : active-la et laisse-la active.
 - **Shift-X** = Cri de guerre (1) : un buff. Un **buff** est un effet positif sur toi ou sur un ami. Mets-le avant un combat si tu as encore de la Rage ; sinon, tôt dans le combat.
-- **R** = Charge (4) : cours vers un ennemi pour commencer un combat. Ne marche qu'en Posture de combat, et plus du tout une fois que tu es déjà en combat.
+- **R** = Charge (4) : cours vers un ennemi pour commencer un combat. Ne marche qu'en Posture de combat, et plus du tout une fois que tu es déjà en combat. Elle marche de 8 à 25 mètres : à moins de 8 mètres, elle ne marche pas, alors attaque simplement.
 - **Shift-Z** = Pourfendre (4) : un **saignement** : des dégâts pendant quelques secondes. Posture de combat et Posture défensive.
 - **Shift-1** = Coup de tonnerre (6) : frappe plusieurs ennemis à la fois. Posture de combat et Posture défensive. Cooldown de 6 secondes.
-- **V** = Brise-genou (8) : ralentit beaucoup l'ennemi pendant 15 secondes. Posture de combat et Posture berserker.
+- **V** = Brise-genou (8) : ralentit beaucoup l'ennemi pendant 15 secondes. Posture de combat et Posture berserker. Utilise-le quand un ennemi se retourne pour fuir, pour qu'il ne puisse pas ramener des amis.
 - **F1** = Rage sanguinaire (10) : te donne de la Rage tout de suite, et encore un peu pendant quelques secondes. Elle coûte environ un cinquième de ta vie. Cooldown de 1 minute.
-- **Niveau 10, Posture défensive** (via une quête) : **Ctrl-2** l'active. La même quête donne **5** = Fracasser armure et, en Posture défensive, **F** = Provocation. **Provocation** = forcer l'ennemi à t'attaquer. Cooldown de 8 secondes.
+- **Niveau 10, Posture défensive** (via une quête) : **Ctrl-2** l'active. La même quête donne **5** = Fracasser armure et, en Posture défensive, **F** = Provocation. **Provocation** = forcer l'ennemi à t'attaquer. Cooldown de 8 secondes. Provocation ne retient l'ennemi que 3 secondes : frappe-le tout de suite pour le garder.
 - Tir à l'arc, Tir avec une arme à feu, Tir à l’arbalète et Lancer vont sur tes propres touches Alt (bloc D). Tu reçois celui qui va avec ton arme à distance. Sers-t'en pour **attirer** : frappe un ennemi de loin, pour qu'il vienne vers toi.]] },
 		{ "Ordre simple", [[
 Posture de combat active (Ctrl-1), Cri de guerre (Shift-X). Charge (R) pour entrer. Pourfendre (Shift-Z). De la Rage en trop ? Frappe héroïque (1). Plusieurs ennemis ? Coup de tonnerre (Shift-1).]] },
 		{ "Ce qui vient plus tard", [[
-- 12 : Fulgurance sur 2 (Posture de combat ; après une esquive de l'ennemi), Coup de bouclier sur E : ton **interruption** (elle arrête le sort d'un ennemi).
-- 14 : Vengeance sur 2 (Posture défensive), Cri démoralisant sur Shift-2. 16 : Coup railleur sur F (Posture de combat), Maîtrise du blocage sur Z (Posture défensive). 18 : Désarmement sur V (Posture défensive).
+- 12 : Fulgurance sur 2 (Posture de combat ; après une esquive de l'ennemi ; avec le talent d'Armes **Exaltation sanguinaire**, aussi parfois pendant que ton Pourfendre est sur l'ennemi), Coup de bouclier sur E : ton **interruption** (elle arrête le sort d'un ennemi).
+- 14 : Vengeance sur 2 (Posture défensive), Cri démoralisant sur Shift-2 (les ennemis près de toi frappent moins fort au corps à corps, pendant 45 secondes ; les guides ne sont pas d'accord : à chaque combat, ou seulement contre les ennemis qui frappent fort). 16 : Coup railleur sur F (Posture de combat), Maîtrise du blocage sur Z (Posture défensive). 18 : Désarmement sur V (Posture défensive).
 - 20 : Enchaînement sur Shift-4, Heurtoir sur Shift-C, Ivresse de la victoire sur F2 (seulement dans les 20 secondes après avoir tué un ennemi qui rapporte des PX ; elle te soigne un peu ; cooldown de 30 secondes), Représailles sur C (Posture de combat). 22 : Cri d’intimidation sur Shift-Q. 24 : Exécution sur 4 (Posture de combat et Posture berserker ; seulement quand l'ennemi a 20 % de vie ou moins).
 - 26 : Cri de défi sur Shift-F. 28 : Mur protecteur sur C (Posture défensive).
 - 30 : Posture berserker sur Ctrl-3. Dans cette posture : Interception sur R, Rage berserker sur Shift-V. 36 : Tourbillon sur 2 (berserker). 38 : Volée de coups sur E (berserker). 50 : Témérité sur Q (berserker).
@@ -271,9 +275,10 @@ Posture de combat active (Ctrl-1), Cri de guerre (Shift-X). Charge (R) pour entr
 	ROGUE = {
 		{ "Ce qu'il fait", [[
 Le Voleur se bat au corps à corps avec des coups rapides. Il peut s'approcher des ennemis sans être vu, et il a beaucoup de moyens d'arrêter un ennemi pendant un moment.
-Le Voleur a de l'**Énergie** au lieu du mana. L'Énergie se remplit toute seule, et vite : une barre vide est de nouveau pleine en 10 secondes environ.]] },
+Le Voleur a de l'**Énergie** au lieu du mana. L'Énergie se remplit toute seule, et vite : une barre vide est de nouveau pleine en 10 secondes environ.
+Le Voleur ne se soigne pas lui-même. Entre les combats, mange et utilise des bandages (apprends les Premiers soins). Tu n'as pas besoin d'eau.]] },
 		{ "Camouflage et coups de grâce", [[
-**Camouflage** (niveau 1, Shift-R) te rend difficile à voir. Tu avances à mi-vitesse. Certaines attaques ne marchent que depuis le Camouflage : ce sont tes **ouvertures**, le premier coup d'un combat. En Camouflage, les touches de MH changent toutes seules :
+**Camouflage** (niveau 1, Shift-R) te rend difficile à voir. Tu avances plus lentement : à mi-vitesse au début, un peu moins lentement à partir de 20, 40 et 60. Certaines attaques ne marchent que depuis le Camouflage : ce sont tes **ouvertures**, le premier coup d'un combat. En Camouflage, les touches de MH changent toutes seules :
 - **1** devient Garrot (14), **2** devient Embuscade (18), **V** devient Coup bas (26), **Shift-Q** devient Assommer (10), **F** devient Vol à la tire (4).
 - Tant que tu ne connais pas le sort Camouflage, la touche garde simplement son sort normal.
 Des coups comme Attaque pernicieuse te donnent des **points de combo** (jusqu'à 5). Un **coup de grâce** est un coup qui utilise tous tes points de combo : Eviscération (**4**), Débiter (**Shift-4**) et Rupture (**5**). Plus tu as de points, plus il est fort.]] },
@@ -283,8 +288,8 @@ Des coups comme Attaque pernicieuse te donnent des **points de combo** (jusqu'à
 - **Shift-R** = Camouflage (1) : avance sans être vu. Appuie encore une fois pour sortir du Camouflage. Après être sorti du Camouflage, tu ne peux pas y retourner pendant 10 secondes.
 - **Shift-2** = Lancer (1) : un lancer à distance. Il te faut une arme de jet (comme des couteaux de lancer) dans ton emplacement à distance. Avec une arme à feu, un arc ou une arbalète équipé, la touche tire avec celle-ci à la place.
 - **2** = Attaque sournoise (4) : un coup puissant. Il te faut une dague, et tu dois être derrière l'ennemi.
-- **F** = Vol à la tire (4) : seulement en Camouflage. Vole quelque chose à l'ennemi.
-- **Shift-Q** = Suriner (6) : arrête un ennemi pendant un moment. Le moindre dégât le libère. Ce genre de sort s'appelle du **CC** (contrôle de foule).
+- **F** = Vol à la tire (4) : seulement en Camouflage. Vole quelque chose à l'ennemi : des pièces, et parfois une boîte fermée à clé pour t'entraîner au Crochetage.
+- **Shift-Q** = Suriner (6) : arrête un ennemi pendant 4 secondes. L'ennemi doit être face à toi. Le moindre dégât le libère, aussi tes saignements et tes poisons. Il donne 1 point de combo. Ce genre de sort s'appelle du **CC** (contrôle de foule).
 - **Z** = Evasion (8) : tu esquives beaucoup plus d'attaques pendant 15 secondes. Cooldown de 5 minutes.
 - **Shift-4** = Débiter (10) : ton deuxième coup de grâce.
 - **R** = Sprint (10) : cours vite.
@@ -292,13 +297,14 @@ Des coups comme Attaque pernicieuse te donnent des **points de combo** (jusqu'à
 - **F4** = le soin sur la durée de ta race, si elle en a un : Cannibalisme (Mort-vivant ; seulement près d'un cadavre Humanoïde ou Mort-vivant), Régénération rapide (Troll ; s'arrête quand tu bouges, agis ou prends des dégâts), Lecture des lignes telluriques (Éolide de l’Ordre suprême).
 - **Shift-E** = ton sort racial (par exemple Camouflage dans l'ombre pour un Elfe de la nuit, Fureur sanguinaire pour un Orc).]] },
 		{ "Ordre simple", [[
-Camouflage (Shift-R) et approche-toi de l'ennemi. Attaque pernicieuse (1) quelques fois (avec une dague et derrière l'ennemi : Attaque sournoise (2) à la place), puis Eviscération (4). À partir du niveau 10 : garde Débiter (Shift-4) actif.]] },
+Camouflage (Shift-R) et approche-toi de l'ennemi (la plupart des guides disent : Camouflage seulement pour les ennemis forts ; va simplement vers les faibles). Attaque pernicieuse (1) quelques fois (avec une dague et derrière l'ennemi : Attaque sournoise (2) à la place), puis Eviscération (4). À partir du niveau 10 : garde Débiter (Shift-4) actif.]] },
 		{ "Ce qui vient plus tard", [[
 - 12 : Coup de pied sur E : ton **interruption** (elle arrête le sort d'un ennemi). 14 : Exposer l'armure sur Shift-Z, Garrot sur 1 en Camouflage.
-- 16 : Feinte sur F (hors Camouflage). Elle baisse ta **menace** : à quel point l'ennemi veut t'attaquer. Crochetage (bloc D).
+- 16 : Feinte sur F (hors Camouflage). Elle baisse ta **menace** : à quel point l'ennemi veut t'attaquer. Crochetage (bloc D). Les guides disent que ton Crochetage monte jusqu'à 5 fois ton niveau.
 - 18 : Embuscade sur 2 en Camouflage (dague, par derrière). 20 : Rupture sur 5. Poisons (via une quête ; voir plus bas).
-- 22 : Distraction sur Shift-F, Disparition sur X (ta fuite ; chaque utilisation coûte une Poudre éclipsante, un objet dans tes sacs). 24 : Surin sur Shift-3 (un coup avec ton arme de main gauche, donc il te faut une arme dans chaque main ; cooldown de 10 secondes ; te rend 15 d'Énergie).
-- 26 : Coup bas sur V en Camouflage : un **étourdissement** (l'ennemi ne peut ni bouger ni agir pendant quelques secondes). 30 : Aiguillon perfide sur V hors Camouflage. Désarmement de piège (bloc D). 34 : Cécité sur Shift-V (coûte une Poudre aveuglante).
+- La quête des poisons commence au 20 ; les guides disent que 22 est plus sûr. Elle a un coffre fermé à clé : monte d'abord ton Crochetage vers 75-80 (les guides ne sont pas d'accord). Attention : la quête peut te donner **Toucher de Zanzil**, un poison qui rend ton Camouflage beaucoup plus faible pendant 7 jours. Tout ce qui guérit le poison l'enlève. La quête donne aussi Recette : Thé de chardon (Cuisine 60) : il te donne 100 d'Énergie d'un coup, cooldown de 5 minutes.
+- 22 : Distraction sur Shift-F (lance-la derrière un ennemi : il regarde par là, et tu peux passer à côté de lui ou derrière lui ; ça ne brise pas le Camouflage), Disparition sur X (ta fuite ; chaque utilisation coûte une Poudre éclipsante, un objet dans tes sacs). 24 : Surin sur Shift-3 (un coup avec ton arme de main gauche, donc il te faut une arme dans chaque main ; cooldown de 10 secondes ; te rend 15 d'Énergie).
+- 26 : Coup bas sur V en Camouflage : un **étourdissement** (l'ennemi ne peut ni bouger ni agir pendant quelques secondes). 30 : Aiguillon perfide sur V hors Camouflage. Désarmement de piège (bloc D). 34 : Cécité sur Shift-V (coûte une Poudre aveuglante ; tu la fabriques toi-même avec Poisons, à partir de Pâlerette, 3 à la fois).
 - Talents : Riposte sur Shift-F1 et Préméditation sur Shift-C, au plus tôt au niveau 20. Sang froid sur F1 et Frappe fantomatique sur Shift-X, 25. Déluge de lames sur Shift-1 (frappe plus d'ennemis), Préparation sur F3 (remet à zéro le cooldown de tes autres sorts de Voleur, comme Evasion, Sprint et Disparition), Hémorragie sur 1, 30. Estropier sur 1, Poussée d'adrénaline ou Marque de mort sur Q, 40. Avec Hémorragie ou Estropier sur 1, Attaque pernicieuse passe sur 3 (sauf si tu as désactivé « Échanger les touches »).]] },
 		{ "Erreurs de débutant", [[
 - Appuyer sur une ouverture hors Camouflage. Garrot, Embuscade, Coup bas, Assommer et Vol à la tire ont besoin du Camouflage. Hors Camouflage, la même touche lance son sort normal.
@@ -308,7 +314,7 @@ Camouflage (Shift-R) et approche-toi de l'ennemi. Attaque pernicieuse (1) quelqu
 - Frapper un ennemi que tu as mis hors jeu avec Suriner ou Assommer. Le moindre dégât le réveille.
 - Assommer sur un ennemi de type Bête ou sur un ennemi déjà en combat. Assommer ne marche que sur le type Humanoïde, avant le combat.
 - Disparition ou Cécité sans poudre dans tes sacs. Disparition a besoin d'une Poudre éclipsante, Cécité d'une Poudre aveuglante.
-- Chercher les poisons sur le bloc. Les **Poisons** sont des objets que tu fabriques (tu apprends Poisons via une quête vers le niveau 20). Tu les mets sur ton arme. Fais-les glisser toi-même sur tes propres touches Alt (bloc D).
+- Chercher les poisons sur le bloc. Les **Poisons** sont des objets que tu fabriques (tu apprends Poisons via une quête vers le niveau 20). Tu les mets sur ton arme. Fais-les glisser toi-même sur tes propres touches Alt (bloc D). Poison affaiblissant ralentit un ennemi qui s'enfuit. Quel poison sur quelle main : les guides ne sont pas d'accord.
 - Frappe fantomatique (talent) : après elle, ta prochaine Embuscade ou ton prochain Garrot marche sans Camouflage, si tu l'utilises dans les 7 secondes. Les touches de MH ne peuvent pas le voir, donc hors Camouflage les touches 1 et 2 lancent toujours Attaque pernicieuse et Attaque sournoise.]] },
 	},
 	PRIEST = {
@@ -356,11 +362,11 @@ Le Chaman lance la foudre et le feu, soigne et pose des totems. Il peut se battr
 Le Chaman n'a pas de postures. **Loup fantôme** (niveau 20, sur R) est une forme pour courir, mais elle ne change pas tes touches.]] },
 		{ "Totems et buffs d'arme", [[
 Un **totem** est un petit objet que tu poses au sol. Tant qu'il reste debout, il t'aide, toi ou ton groupe, ou il blesse les ennemis. Les totems appartiennent à quatre éléments : Terre, Feu, Eau et Air. Tu peux avoir un totem de chaque élément à la fois. Un nouveau remplace l'ancien.
-- Chaque élément a un objet totem que tu reçois avec une quête de classe : Totem de terre (niveau 4, ou 3 pour un éolide), Totem de feu (10), Totem d'eau (20), Totem d'air (30). Il te faut cet objet dans tes sacs pour tous les totems de cet élément.
+- Chaque élément a un objet totem que tu reçois avec une quête de classe : Totem de terre (niveau 4, ou 3 pour un éolide), Totem de feu (10), Totem d'eau (20), Totem d'air (30). Il te faut cet objet dans tes sacs pour tous les totems de cet élément. Garde-le dans tes sacs, pas à la banque. Un marchand ne l'achète pas.
 - Avant le niveau 20, tes totems ont chacun leur propre touche : Totem de Peau de pierre (**Z**), Totem de lien terrestre (**V**), Totem de Griffes de pierre (**F**), Totem de Force de la Terre (**Shift-X**), Totem incendiaire (**5**), Totem de Séisme (**Shift-F**).
 - À partir du niveau 20, le jeu te donne une **Barre de totems**. Dessus, tu choisis un totem par élément. Ensuite, une seule touche les pose tous : **Ctrl-1** = Appel des éléments (20), **Ctrl-2** = Appel des ancêtres (30), **Ctrl-3** = Appel des esprits (40). Chacun pose jusqu'à 4 totems depuis sa propre page de la Barre de totems. Il a 3 secondes d'incantation et coûte le mana de tous les totems qu'il pose.
 - **Shift-R** = Appel totémique (22) : déplace tes totems jusqu'à toi. Rappel totémique (20, bloc D) les reprend et te rend un quart de leur mana.
-Un **buff d'arme** donne de la puissance à ton arme pendant 60 minutes. Tu en as un à la fois. Arme Croque-roc (1), Arme Langue de feu (10), Arme de givre (20) et Arme Furie-des-vents (30) vont sur tes propres touches Alt (bloc D). Choisis celui qui va avec ta façon de jouer.]] },
+Un **buff d'arme** donne de la puissance à ton arme pendant 60 minutes. Tu en as un à la fois. Arme Croque-roc (1), Arme Langue de feu (10), Arme de givre (20) et Arme Furie-des-vents (30) vont sur tes propres touches Alt (bloc D). Choisis celui qui va avec ta façon de jouer. Depuis le 10 nov., Arme Furie-des-vents et Totem Furie-des-vents marchent ensemble (Blizzard).]] },
 		{ "Niveaux 1-10 : tes boutons", [[
 - **1** = Eclair (niveau 1) : ton principal sort d'attaque. Avec le talent Courroux naturel (au plus tôt au niveau 25), Courroux naturel prend la touche 1, et Eclair passe sur 3.
 - **C** = Vague de soins (1) : ton gros soin.
@@ -381,12 +387,14 @@ Buff d'arme actif (bloc D), Bouclier de foudre actif (Shift-Z). Pose le Totem in
 - 12 : Nova de feu sur Shift-4, Expiation sur Shift-Q (retire la magie d'un ennemi), Esprit ancestral sur F3 (ramène un ami mort). 16 : Guérison du poison sur Shift-C. 18 : Totem de Séisme sur Shift-F (retire la peur, le charme et le sommeil de ton groupe).
 - 20 : Loup fantôme sur R (3 secondes d'incantation, seulement en extérieur), Horion de givre sur 4 (ralentit), Vague de soins inférieurs sur F2 (soin rapide), Totem guérisseur sur F4 (via une quête ; soigne ton groupe petit à petit ; demande le Totem d'eau), Appel des éléments sur Ctrl-1.
 - 22 : Guérison des maladies sur Shift-V, Appel totémique sur Shift-R. 30 : Totem de Glèbe sur X (attrape un sort nuisible visé sur toi ou sur un membre du groupe proche ; pas les sorts de zone ; demande le Totem d'air de la quête de niveau 30), Appel des ancêtres sur Ctrl-2. 32 : Chaîne d'éclairs sur Shift-1 (frappe plusieurs ennemis).
+- 30 : **Réincarnation** : quand tu meurs, un bouton te permet de revenir là où tu es tombé, avec 20 % de vie et de mana. Ça coûte un **Ankh** (gardes-en un dans tes sacs ; des joueurs disent qu'il le faut même avec l'avantage Reagent Economy). Cooldown de 1 heure.
+- 30 : Rappel astral : t'emmène à l'endroit de ta Pierre de foyer (10 secondes d'incantation, pas en combat). Cooldown de 15 minutes, séparé de ta Pierre de foyer.
 - 40 : Salve de guérison sur Shift-2 (soigne plusieurs amis), Appel des esprits sur Ctrl-3.
 - Talents : Bouclier d’eau (prend Shift-Z), au plus tôt au niveau 20. Courroux naturel sur 1 (Eclair passe alors sur 3) et Totem de Vague de mana sur F1 (à partir du Rang 4 : Totem de vague de mana), 25. Rapidité de la nature sur Shift-3, 30. Remous sur Shift-F1, et Maîtrise de la foudre ou Rage long-voyante sur Q, 40.]] },
 		{ "Erreurs de débutant", [[
 - Utiliser un horion juste avant de devoir interrompre. Horion de terre (E), Horion de flammes (2) et Horion de givre (4) partagent un même cooldown de 6 secondes. Après Horion de flammes, tu n'as plus d'interruption pendant 6 secondes au plus.
 - Appuyer sur Nova de feu (Shift-4) sans totem de Feu posé. Elle a besoin d'un de tes totems de Feu (comme Totem incendiaire ou Totem de Magma). Elle frappe les ennemis près de ce totem, pas ceux près de toi.
-- Poser un totem sans son objet totem. Chaque élément a besoin de son propre objet totem dans tes sacs, reçu avec une quête de classe.
+- Poser un totem sans son objet totem. Chaque élément a besoin de son propre objet totem dans tes sacs (pas à la banque), reçu avec une quête de classe.
 - Lancer des sorts en Loup fantôme. Tes sorts ne sont pas faits pour le loup. Quitte d'abord Loup fantôme, puis lance tes sorts.
 - Oublier le buff d'arme. Il dure 60 minutes et il n'est pas sur le bloc : il est sur tes propres touches Alt (bloc D).
 - Attendre deux boucliers. Dès que tu as Bouclier d’eau, Shift-Z lance celui-ci, pas Bouclier de foudre.]] },

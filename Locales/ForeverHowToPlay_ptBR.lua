@@ -17,7 +17,8 @@ ns.FOREVER_HOWTOPLAY_L.ptBR = {
 - **Feitiços de talento** também ganham uma tecla. Se você nunca escolher esse talento, a tecla fica vazia. Tudo bem.
 - **Mana** é a barra azul embaixo da sua vida. A maioria dos feitiços custa mana. Quando ela acaba, você não pode lançar feitiços. Sua mana só volta sozinha quando você passa uns 5 segundos sem lançar nenhum feitiço. Por isso os guias dizem: com pouca mana, use sua varinha por um tempo.
 - **Tempo de recarga** = a espera antes de você poder apertar um feitiço de novo.
-- Teclas fixas, iguais para toda classe: **T** = poção, **Shift-T** = Pedra de Vida, **G** = Berloque.]] },
+- Teclas fixas, iguais para toda classe: **T** = poção, **Shift-T** = Pedra de Vida, **G** = Berloque.
+- **Poções de cura:** no Forever você pode fazer essas poções com **Primeiros Socorros**, não só ataduras. O treinador de Primeiros Socorros ensina as receitas.]] },
 		-- The Great Outdoors = Wowhead quest 95998 ptBR (measured)
 		{ "Acampamento", [[
 - **Acampamento** não é uma profissão. Cada profissão pode fazer um **objeto de acampamento**. Culinária faz a fogueira.
@@ -103,15 +104,18 @@ Uma **forma** é cada um desses corpos. Numa forma, muitas das suas teclas fazem
 		{ "Ordem simples (conjurador)", [[
 Marca do Indomado (Shift-X) e Espinhos (Shift-Z, a partir do 6) antes de uma luta. Primeiro Fogo Lunar (2), depois Ira (1) até o inimigo morrer. Pouca vida? Rejuvenescer (F4) ou Toque de Cura (C).]] },
 		{ "O que vem depois", [[
+- 10: Teleporte: Clareira da Lua (bloco D). É só de ida: você volta com a sua Pedra de Regresso, ou com o mestre de voo dos druidas em Refúgio Noturno.
 - 12: Recrescimento no F2 (cura rápida). Reviver no F3: traz um amigo morto de volta, só fora de combate.
 - 16: Forma Aquática (de uma missão) no R enquanto você nada. 18: Fogo Feérico no 5 (funciona na maioria das formas, mas não na Forma de Viagem nem na Forma Aquática), Hibernar no Shift-Q.
-- 20: Forma de Felino (de uma missão) no Ctrl-2, com Garra, Rasgar e Espreitar; Despedaçar você compra com o treinador da sua classe. Investida Feral no E (um talento, no mínimo nível 20). Fogo Estelar no 3. Em combate, o F3 vira Renascimento.
-- 30: Forma de Viagem no R (para se deslocar), Tranquilidade no Q. 40: Forma de Urso Hediondo (substitui a Forma de Urso no Ctrl-1), Avivar no F1.
+- 20: Forma de Felino (de uma missão) no Ctrl-2, com Garra, Rasgar e Espreitar; Despedaçar você compra com o treinador da sua classe. Investida Feral no E (um talento, no mínimo nível 20). Fogo Estelar no 3. Em combate, o F3 vira Renascimento: ele precisa de uma semente (no começo, Semente de Bordo) e tem recarga de 30 minutos.
+- A Forma de Felino não é mais rápida por si só. O talento Rapidez Feral deixa ela 15% ou 30% mais rápida. Arremetida (26): 50% mais rápido por 15 segundos.
+- 30: Forma de Viagem no R (40% mais rápido, só ao ar livre; os guias dizem que você pode colher ervas sem sair dela), Tranquilidade no Q. 40: Forma de Urso Hediondo (substitui a Forma de Urso no Ctrl-1), Avivar no F1.
 - 44: Pele de Árvore no Z, em toda forma.]] },
 		{ "Erros de iniciante", [[
 - Apertar uma cura enquanto está numa forma. Suas curas só funcionam na sua forma normal, não na Forma de Urso, Forma de Felino, Forma Aquática ou Forma de Viagem. Saia da forma primeiro: aperte de novo a mesma tecla da forma (Ctrl-1 para o urso, Ctrl-2 para o felino). Ou aperte **C**: na Forma de Urso ou Forma de Felino, você sai da forma e põe Rejuvenescer em você (no layout 12 x 4, a partir do nível 36 na Forma de Urso, **C** é Regeneração Frenética: você continua urso).
 - Na Forma de Luniscante (um talento, no mínimo nível 40) seus feitiços de ataque funcionam, mas suas curas não.
-- O que funciona numa forma: poções, Pele de Árvore, Fogo Feérico e o feitiço da sua raça.]] },
+- O que funciona numa forma: poções, Pele de Árvore, Fogo Feérico e o feitiço da sua raça.
+- Preso por raízes ou lento? Mude para qualquer forma: isso solta você.]] },
 	},
 	PALADIN = {
 		{ "O que ele faz", [[
@@ -228,8 +232,8 @@ Aspecto do Macaco ligado (a partir do 4, bloco D) até você ter Aspecto do Falc
 	},
 	WARRIOR = {
 		{ "O que ele faz", [[
-O Guerreiro luta de perto com uma arma. Ele tem três posturas, e a partir do nível 10 pode tanquear. Ele não se cura, a não ser com Ímpeto da Vitória (nível 20).
-O Guerreiro tem **Raiva** em vez de mana. Você ganha Raiva quando bate e quando apanha. Fora de combate, sua Raiva cai devagar até 0.]] },
+O Guerreiro luta de perto com uma arma. Ele tem três posturas, e a partir do nível 10 pode tanquear. Ele não se cura, a não ser com Ímpeto da Vitória (nível 20). Entre as lutas, coma comida e use ataduras (aprenda Primeiros Socorros).
+O Guerreiro tem **Raiva** em vez de mana. Você ganha Raiva quando bate e quando apanha. Um golpe que erra ou que o inimigo esquiva não dá Raiva. Fora de combate, sua Raiva cai devagar até 0.]] },
 		{ "Posturas", [[
 Uma **postura** é um jeito de lutar que você liga com uma tecla. Você está sempre numa postura. Alguns feitiços só funcionam em uma ou duas posturas. As teclas do MH trocam sozinhas: em outra postura, a mesma tecla lança outro feitiço. Se uma tecla não tem nada para a sua postura, ela não faz nada (sem erro).
 - **Postura de Batalha** (1): sua postura para lutar normalmente.
@@ -241,18 +245,18 @@ Uma **postura** é um jeito de lutar que você liga com uma tecla. Você está s
 - **1** = Golpe Heroico (nível 1): para a Raiva que está sobrando, em toda postura. Custa 15 de Raiva e substitui seu próximo golpe normal, e esse golpe então não dá Raiva. Uma luta começa com 0 de Raiva: são seus golpes normais que dão Raiva.
 - **Ctrl-1** = Postura de Batalha (1): ligue e deixe ligada.
 - **Shift-X** = Brado de Batalha (1): um buff. Um **buff** é um efeito bom em você ou num amigo. Coloque antes de uma luta se você ainda tiver Raiva; se não, no começo da luta.
-- **R** = Investida (4): corre até um inimigo para começar uma luta. Só funciona na Postura de Batalha, e não quando você já está lutando.
+- **R** = Investida (4): corre até um inimigo para começar uma luta. Só funciona na Postura de Batalha, e não quando você já está lutando. Funciona de 8 a 25 jardas: a menos de 8 jardas não funciona, então simplesmente ataque.
 - **Shift-Z** = Dilacerar (4): um **sangramento**: dano ao longo de alguns segundos. Postura de Batalha e Postura de Defesa.
 - **Shift-1** = Trovoada (6): atinge vários inimigos de uma vez. Postura de Batalha e Postura de Defesa. Recarga de 6 segundos.
-- **V** = Cortar Tendão (8): deixa o inimigo bem lento por 15 segundos. Postura de Batalha e Postura de Berserker.
+- **V** = Cortar Tendão (8): deixa o inimigo bem lento por 15 segundos. Postura de Batalha e Postura de Berserker. Use quando um inimigo se vira para fugir, para ele não trazer amigos.
 - **F1** = Fúria Sanguinária (10): dá Raiva na hora e mais um pouco ao longo de alguns segundos. Custa mais ou menos um quinto da sua vida. Recarga de 1 minuto.
-- **Nível 10, Postura de Defesa** (de uma missão): **Ctrl-2** liga essa postura. A mesma missão dá **5** = Fender Armadura e, na Postura de Defesa, **F** = Provocar. **Provocar** = fazer o inimigo atacar você. Recarga de 8 segundos.
+- **Nível 10, Postura de Defesa** (de uma missão): **Ctrl-2** liga essa postura. A mesma missão dá **5** = Fender Armadura e, na Postura de Defesa, **F** = Provocar. **Provocar** = fazer o inimigo atacar você. Recarga de 8 segundos. Provocar segura o inimigo só por 3 segundos: bata nele logo para manter ele em você.
 - Disparar Arco, Disparar Pistola, Disparar Besta e Lançar vão em teclas Alt suas (bloco D). Você recebe o que combina com sua arma de longo alcance. Use para **puxar**: acertar um inimigo de longe, para ele vir até você.]] },
 		{ "Ordem simples", [[
 Postura de Batalha ligada (Ctrl-1), Brado de Batalha (Shift-X). Investida (R) para entrar. Dilacerar (Shift-Z). Raiva sobrando? Golpe Heroico (1). Vários inimigos? Trovoada (Shift-1).]] },
 		{ "O que vem depois", [[
-- 12: Subjugar no 2 (Postura de Batalha; depois que o inimigo se esquiva), Trombada com Escudo no E: sua **interrupção** (ela para o feitiço de um inimigo).
-- 14: Revanche no 2 (Postura de Defesa), Brado Desmoralizador no Shift-2. 16: Golpe Zombeteiro no F (Postura de Batalha), Levantar Escudo no Z (Postura de Defesa). 18: Desarmar no V (Postura de Defesa).
+- 12: Subjugar no 2 (Postura de Batalha; depois que o inimigo se esquiva; com o talento de Armas **Euforia Sanguínea**, às vezes também enquanto o seu Dilacerar está no inimigo), Trombada com Escudo no E: sua **interrupção** (ela para o feitiço de um inimigo).
+- 14: Revanche no 2 (Postura de Defesa), Brado Desmoralizador no Shift-2 (os inimigos perto de você batem mais fraco de perto, por 45 segundos; os guias não concordam: em toda luta, ou só contra inimigos que batem forte). 16: Golpe Zombeteiro no F (Postura de Batalha), Levantar Escudo no Z (Postura de Defesa). 18: Desarmar no V (Postura de Defesa).
 - 20: Cutilada no Shift-4, Batida no Shift-C, Ímpeto da Vitória no F2 (só nos 20 segundos depois de você matar um inimigo que dá EXP; cura você um pouco; recarga de 30 segundos), Retaliação no C (Postura de Batalha). 22: Brado Intimidador no Shift-Q. 24: Executar no 4 (Postura de Batalha e Postura de Berserker; só quando o inimigo está com 20% de vida ou menos).
 - 26: Brado Desafiador no Shift-F. 28: Muralha de Escudos no C (Postura de Defesa).
 - 30: Postura de Berserker no Ctrl-3. Nela: Interceptar no R, Raiva Incontrolada no Shift-V. 36: Redemoinho no 2 (Berserker). 38: Murro no E (Berserker). 50: Temeridade no Q (Berserker).
@@ -269,9 +273,10 @@ Postura de Batalha ligada (Ctrl-1), Brado de Batalha (Shift-X). Investida (R) pa
 	ROGUE = {
 		{ "O que ele faz", [[
 O Ladino luta de perto com golpes rápidos. Ele pode chegar perto dos inimigos sem ser visto, e tem muitos jeitos de parar um inimigo por um momento.
-O Ladino tem **Energia** em vez de mana. A Energia enche sozinha, rápido: uma barra vazia fica cheia de novo em uns 10 segundos.]] },
+O Ladino tem **Energia** em vez de mana. A Energia enche sozinha, rápido: uma barra vazia fica cheia de novo em uns 10 segundos.
+O Ladino não se cura. Entre as lutas, coma comida e use ataduras (aprenda Primeiros Socorros). Você não precisa de água.]] },
 		{ "Furtividade e finalizadores", [[
-**Furtividade** (nível 1, Shift-R) deixa você difícil de ver. Você anda com metade da velocidade. Alguns ataques só funcionam a partir da Furtividade: eles são seus **abridores**, o primeiro golpe de uma luta. Na Furtividade, as teclas do MH trocam sozinhas:
+**Furtividade** (nível 1, Shift-R) deixa você difícil de ver. Você anda mais devagar: com metade da velocidade no começo, um pouco menos lento a partir do 20, do 40 e do 60. Alguns ataques só funcionam a partir da Furtividade: eles são seus **abridores**, o primeiro golpe de uma luta. Na Furtividade, as teclas do MH trocam sozinhas:
 - **1** vira Garrote (14), **2** vira Emboscar (18), **V** vira Golpe Baixo (26), **Shift-Q** vira Aturdir (10), **F** vira Bater Carteira (4).
 - Antes de você conhecer o feitiço Furtividade, a tecla só mantém o feitiço normal dela.
 Golpes como Golpe Sinistro dão **Pontos de Combo** (até 5). Um **finalizador** é um golpe que gasta todos os seus Pontos de Combo: Eviscerar (**4**), Retalhar (**Shift-4**) e Ruptura (**5**). Mais pontos deixam ele mais forte.]] },
@@ -281,8 +286,8 @@ Golpes como Golpe Sinistro dão **Pontos de Combo** (até 5). Um **finalizador**
 - **Shift-R** = Furtividade (1): andar escondido. Aperte de novo para sair da Furtividade. Depois de sair da Furtividade, você não pode voltar a ela por 10 segundos.
 - **Shift-2** = Lançar (1): um arremesso de longe. Você precisa de uma arma de arremesso (como facas de arremesso) no espaço de longo alcance. Com arma de fogo, arco ou besta equipado, a tecla atira com ele em vez disso.
 - **2** = Punhalada pelas Costas (4): um golpe forte. Você precisa de uma adaga, e tem que estar atrás do inimigo.
-- **F** = Bater Carteira (4): só na Furtividade. Rouba do inimigo.
-- **Shift-Q** = Esfaquear (6): para um inimigo por um momento. Qualquer dano quebra o efeito. Esse tipo de feitiço se chama **CC** (controle de grupo).
+- **F** = Bater Carteira (4): só na Furtividade. Rouba do inimigo: moedas, e às vezes uma caixa trancada para treinar Arrombamento.
+- **Shift-Q** = Esfaquear (6): para um inimigo por 4 segundos. O inimigo precisa estar de frente para você. Qualquer dano quebra o efeito, também seus sangramentos e venenos. Dá 1 Ponto de Combo. Esse tipo de feitiço se chama **CC** (controle de grupo).
 - **Z** = Evasão (8): você se esquiva de muito mais ataques por 15 segundos. Recarga de 5 minutos.
 - **Shift-4** = Retalhar (10): seu segundo finalizador.
 - **R** = Disparada (10): correr rápido.
@@ -290,13 +295,14 @@ Golpes como Golpe Sinistro dão **Pontos de Combo** (até 5). Um **finalizador**
 - **F4** = a cura ao longo do tempo da sua raça, se ela tiver uma: Canibalizar (Morto-vivo; só perto de um cadáver Humanoide ou Morto-vivo), Regeneração Rápida (Troll; para quando você se move, age ou leva dano), Ler Meridiano (Celonato da Alta Ordem).
 - **Shift-E** = o feitiço da sua raça (por exemplo Fusão Sombria para um Elfo Noturno, Fúria Sangrenta para um Orc).]] },
 		{ "Ordem simples", [[
-Furtividade (Shift-R) e vá até o inimigo. Golpe Sinistro (1) algumas vezes (com uma adaga e atrás do inimigo: Punhalada pelas Costas (2) no lugar), depois Eviscerar (4). A partir do nível 10: mantenha Retalhar (Shift-4) ativo.]] },
+Furtividade (Shift-R) e vá até o inimigo (a maioria dos guias diz: Furtividade só para inimigos fortes; dos fracos, simplesmente chegue perto). Golpe Sinistro (1) algumas vezes (com uma adaga e atrás do inimigo: Punhalada pelas Costas (2) no lugar), depois Eviscerar (4). A partir do nível 10: mantenha Retalhar (Shift-4) ativo.]] },
 		{ "O que vem depois", [[
 - 12: Chute no E: sua **interrupção** (ela para o feitiço de um inimigo). 14: Expor Armadura no Shift-Z, Garrote no 1 na Furtividade.
-- 16: Finta no F (fora da Furtividade). Ela diminui sua **ameaça**: o quanto o inimigo quer atacar você. Abrir Fechadura (bloco D).
+- 16: Finta no F (fora da Furtividade). Ela diminui sua **ameaça**: o quanto o inimigo quer atacar você. Abrir Fechadura (bloco D). Os guias dizem que seu Arrombamento sobe até 5 vezes o seu nível.
 - 18: Emboscar no 2 na Furtividade (adaga, por trás). 20: Ruptura no 5. Venenos (de uma missão; veja abaixo).
-- 22: Distração no Shift-F, Sumir no X (sua fuga; cada uso custa um Pó de Clarão, um item nas suas bolsas). 24: Estocar no Shift-3 (um golpe com a arma da mão secundária, então você precisa de uma arma em cada mão; recarga de 10 segundos; devolve 15 de Energia).
-- 26: Golpe Baixo no V na Furtividade: um **atordoamento** (o inimigo não pode se mover nem agir por alguns segundos). 30: Golpe no Rim no V fora da Furtividade. Desarmar Armadilha (bloco D). 34: Cegar no Shift-V (custa um Pó Cegante).
+- A missão de venenos começa no 20; os guias dizem que o 22 é mais seguro. Ela tem um baú trancado: suba Arrombamento para uns 75-80 antes (os guias não concordam). Cuidado: a missão pode dar a você **Toque de Zanzil**, um veneno que deixa sua Furtividade bem mais fraca por 7 dias. Qualquer coisa que cure veneno remove ele. A missão também dá Receita: Chá de Cardo (Culinária 60): o Chá de Cardo dá 100 de Energia na hora, recarga de 5 minutos.
+- 22: Distração no Shift-F (jogue atrás de um inimigo: ele olha para lá, então você pode passar escondido ou ficar atrás dele; não quebra a Furtividade), Sumir no X (sua fuga; cada uso custa um Pó de Clarão, um item nas suas bolsas). 24: Estocar no Shift-3 (um golpe com a arma da mão secundária, então você precisa de uma arma em cada mão; recarga de 10 segundos; devolve 15 de Energia).
+- 26: Golpe Baixo no V na Furtividade: um **atordoamento** (o inimigo não pode se mover nem agir por alguns segundos). 30: Golpe no Rim no V fora da Furtividade. Desarmar Armadilha (bloco D). 34: Cegar no Shift-V (custa um Pó Cegante; você mesmo faz ele com Venenos, de Some-folha, 3 de cada vez).
 - Talentos: Ripostar no Shift-F1 e Premeditação no Shift-C, no mínimo 20. Sangue Frio no F1 e Golpe Fantasmagórico no Shift-X, 25. Rajada de Lâminas no Shift-1 (atinge mais inimigos), Preparação no F3 (zera o tempo de recarga dos seus outros feitiços de Ladino, como Evasão, Disparada e Sumir), Hemorragia no 1, 30. Mutilar no 1, Adrenalina ou Marca da Morte no Q, 40. Com Hemorragia ou Mutilar no 1, Golpe Sinistro vai para o 3 (a não ser que você tenha desligado "Trocar teclas").]] },
 		{ "Erros de iniciante", [[
 - Apertar um abridor fora da Furtividade. Garrote, Emboscar, Golpe Baixo, Aturdir e Bater Carteira precisam de Furtividade. Fora da Furtividade, a mesma tecla lança o feitiço normal dela.
@@ -306,7 +312,7 @@ Furtividade (Shift-R) e vá até o inimigo. Golpe Sinistro (1) algumas vezes (co
 - Bater num inimigo que você tirou da luta com Esfaquear ou Aturdir. Qualquer dano acorda ele.
 - Aturdir num inimigo Fera ou num inimigo que já está lutando. Aturdir só funciona em Humanoide, antes da luta.
 - Sumir ou Cegar sem pó nas bolsas. Sumir precisa de um Pó de Clarão, Cegar precisa de um Pó Cegante.
-- Procurar venenos no bloco. **Venenos** são itens que você faz (você aprende Venenos numa missão por volta do nível 20). Você os coloca na arma. Arraste-os você mesmo para teclas Alt suas (bloco D).
+- Procurar venenos no bloco. **Venenos** são itens que você faz (você aprende Venenos numa missão por volta do nível 20). Você os coloca na arma. Arraste-os você mesmo para teclas Alt suas (bloco D). Veneno Debilitante deixa lento um inimigo que foge. Qual veneno em qual mão: os guias não concordam.
 - Golpe Fantasmagórico (talento): depois dele, seu próximo Emboscar ou Garrote funciona sem Furtividade, se você usar dentro de 7 segundos. As teclas do MH não enxergam isso, então fora da Furtividade as teclas 1 e 2 ainda lançam Golpe Sinistro e Punhalada pelas Costas.]] },
 	},
 	PRIEST = {
@@ -354,11 +360,11 @@ O Xamã lança raios e fogo, cura e coloca totens. Ele pode lutar de longe ou de
 O Xamã não tem posturas. **Lobo Fantasma** (nível 20, no R) é uma forma para correr, mas não muda suas teclas.]] },
 		{ "Totens e buffs de arma", [[
 Um **totem** é um pequeno objeto que você coloca no chão. Ele ajuda você ou seu grupo, ou fere inimigos, enquanto está de pé. Os totens pertencem a quatro elementos: Terra, Fogo, Água e Ar. Você pode ter um totem de cada elemento por vez. Um novo substitui o antigo.
-- Cada elemento tem um item de totem que você ganha numa missão de classe: Totem da Terra (nível 4, ou 3 para um celonato), Totem do Fogo (10), Totem da Água (20), Totem do Ar (30). Você precisa desse item nas bolsas para todos os totens daquele elemento.
+- Cada elemento tem um item de totem que você ganha numa missão de classe: Totem da Terra (nível 4, ou 3 para um celonato), Totem do Fogo (10), Totem da Água (20), Totem do Ar (30). Você precisa desse item nas bolsas para todos os totens daquele elemento. Guarde ele nas bolsas, não no banco. Um vendedor não compra ele.
 - Antes do nível 20, cada totem tem sua própria tecla: Totem Litopele (**Z**), Totem de Prisão Terrena (**V**), Totem da Garra de Pedra (**F**), Totem da Força da Terra (**Shift-X**), Totem Calcinante (**5**), Totem Sísmico (**Shift-F**).
 - A partir do nível 20 o jogo lhe dá uma **Barra de totens**. Nela você escolhe um totem por elemento. Então uma tecla coloca todos eles: **Ctrl-1** = Chamado dos Elementos (20), **Ctrl-2** = Chamado dos Antepassados (30), **Ctrl-3** = Chamado dos Espíritos (40). Cada um coloca até 4 totens da sua própria página da Barra de totens. Tem 3 segundos de conjuração e custa a mana de todos os totens que coloca.
 - **Shift-R** = Chamado Totêmico (22): leva seus totens até você. Revocação Totêmica (20, bloco D) recolhe eles e devolve um quarto da mana deles.
-Um **buff de arma** coloca poder na sua arma por 60 minutos. Você tem um por vez. Arma Trinca-pedra (1), Arma de Labaredas (10), Arma da Marca Gélida (20) e Arma de Fúria dos Ventos (30) vão em teclas Alt suas (bloco D). Escolha o que combina com o seu jeito de jogar.]] },
+Um **buff de arma** coloca poder na sua arma por 60 minutos. Você tem um por vez. Arma Trinca-pedra (1), Arma de Labaredas (10), Arma da Marca Gélida (20) e Arma de Fúria dos Ventos (30) vão em teclas Alt suas (bloco D). Escolha o que combina com o seu jeito de jogar. Desde 10 de novembro, Arma de Fúria dos Ventos e Totem de Fúria dos Ventos funcionam juntos (Blizzard).]] },
 		{ "Níveis 1-10: seus botões", [[
 - **1** = Raio (nível 1): seu principal feitiço de ataque. Com o talento Ataque da Tempestade (no mínimo 25), Ataque da Tempestade fica com a tecla 1, e Raio vai para o 3.
 - **C** = Onda Curativa (1): sua cura grande.
@@ -379,12 +385,14 @@ Buff de arma ligado (bloco D), Escudo de Raios ligado (Shift-Z). Totem Calcinant
 - 12: Nova de Fogo no Shift-4, Expurgar no Shift-Q (remove magia de um inimigo), Espírito Ancestral no F3 (traz um amigo morto de volta). 16: Curar Veneno no Shift-C. 18: Totem Sísmico no Shift-F (remove medo, encanto e sono do seu grupo).
 - 20: Lobo Fantasma no R (3 segundos de conjuração, só ao ar livre), Choque Gélido no 4 (deixa lento), Onda Curativa Menor no F2 (cura rápida), Totem de Torrente Curativa no F4 (de uma missão; cura seu grupo aos poucos; precisa do Totem da Água), Chamado dos Elementos no Ctrl-1.
 - 22: Curar Doença no Shift-V, Chamado Totêmico no Shift-R. 30: Totem de Aterramento no X (pega um feitiço nocivo mirado em você ou num membro do grupo por perto; não feitiços de área; precisa do Totem do Ar da missão de nível 30), Chamado dos Antepassados no Ctrl-2. 32: Cadeia de Raios no Shift-1 (atinge vários inimigos).
+- 30: **Reencarnação**: quando você morre, um botão deixa você voltar onde caiu, com 20% de vida e de mana. Custa um **Ankh** (tenha um nas bolsas; jogadores relatam que você precisa dele mesmo com a vantagem Economia de Reagentes). Recarga de 1 hora.
+- 30: Revocação Astral: leva você até o lugar da sua Pedra de Regresso (10 segundos de conjuração, não em combate). Recarga de 15 minutos, separada da sua Pedra de Regresso.
 - 40: Cura Encadeada no Shift-2 (cura vários amigos), Chamado dos Espíritos no Ctrl-3.
 - Talentos: Escudo de Água (assume o Shift-Z), no mínimo 20. Ataque da Tempestade no 1 (Raio então vai para o 3) e Totem de Vagalhão de Mana no F1, 25. Rapidez da Natureza no Shift-3, 30. Contracorrente no Shift-F1, e Maestria em Raio ou Fúria do Clarividente no Q, 40.]] },
 		{ "Erros de iniciante", [[
 - Usar um choque logo antes de precisar interromper. Choque Terreno (E), Choque Flamejante (2) e Choque Gélido (4) compartilham um tempo de recarga de 6 segundos. Depois de Choque Flamejante, não há interrupção por até 6 segundos.
 - Apertar Nova de Fogo (Shift-4) sem um totem de Fogo no chão. Ela precisa de um dos seus totens de Fogo (como Totem Calcinante ou Totem de Magma). Ela atinge os inimigos perto daquele totem, não os que estão perto de você.
-- Colocar um totem sem o item de totem dele. Cada elemento precisa do próprio item de totem nas suas bolsas, de uma missão de classe.
+- Colocar um totem sem o item de totem dele. Cada elemento precisa do próprio item de totem nas suas bolsas (não no banco), de uma missão de classe.
 - Lançar feitiços no Lobo Fantasma. Seus feitiços não são feitos para o lobo. Saia do Lobo Fantasma primeiro, depois lance.
 - Esquecer o buff de arma. Ele dura 60 minutos e não está no bloco: está em teclas Alt suas (bloco D).
 - Esperar dois escudos. Quando você tem Escudo de Água, o Shift-Z lança esse, não Escudo de Raios.]] },

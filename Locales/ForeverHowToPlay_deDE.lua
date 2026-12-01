@@ -17,7 +17,8 @@ ns.FOREVER_HOWTOPLAY_L.deDE = {
 - **Talentzauber** bekommen auch eine Taste. Wählst du das Talent nie, bleibt die Taste leer. Das ist in Ordnung.
 - **Mana** ist der blaue Balken unter deiner Gesundheit. Die meisten Zauber kosten Mana. Ist er leer, kannst du nicht zaubern. Dein Mana kommt nur von selbst zurück, wenn du etwa 5 Sekunden lang keinen Zauber gewirkt hast. Deshalb sagen die Guides: Wenig Mana? Nutz eine Weile deinen Zauberstab.
 - **Abklingzeit** = die Wartezeit, bevor du einen Zauber wieder drücken kannst.
-- Feste Tasten, für jede Klasse gleich: **T** = Trank, **Shift-T** = Gesundheitsstein, **G** = Schmuck.]] },
+- Feste Tasten, für jede Klasse gleich: **T** = Trank, **Shift-T** = Gesundheitsstein, **G** = Schmuck.
+- **Heiltränke:** In Forever kannst du sie mit **Erste Hilfe** herstellen, nicht nur Verbände. Der Lehrer für Erste Hilfe bringt dir die Rezepte bei.]] },
 		-- The Great Outdoors = Wowhead quest 95998 deDE (measured)
 		{ "Lager aufschlagen", [[
 - **Lager aufschlagen** ist kein Beruf. Jeder Beruf kann ein **Lagerelement** herstellen. Kochkunst stellt das Feuer her.
@@ -104,15 +105,18 @@ Eine **Gestalt** ist eine dieser Formen. In einer Gestalt machen viele deiner Ta
 		{ "Einfache Reihenfolge (Zauberwirker)", [[
 Mal der Wildnis (Shift-X) und Dornen (Shift-Z, ab 6) vor einem Kampf anlegen. Mondfeuer (2) zuerst, dann Zorn (1), bis der Gegner tot ist. Wenig Gesundheit? Verjüngung (F4) oder Heilende Berührung (C).]] },
 		{ "Was später kommt", [[
+- 10: Teleportieren: Moonglade (Block D). Es geht nur in eine Richtung: zurück mit deinem Ruhestein oder mit dem Druiden-Flugmeister in Nighthaven.
 - 12: Nachwachsen auf F2 (schnelle Heilung). Wiederbelebung (ab Rang 2: Wiederbeleben) auf F3: holt einen toten Freund zurück, nur außerhalb eines Kampfes.
 - 16: Wassergestalt (aus einer Quest) auf R, während du schwimmst. 18: Feenfeuer auf 5 (wirkt in den meisten Gestalten, aber nicht in Reisegestalt oder Wassergestalt), Winterschlaf auf Shift-Q.
-- 20: Katzengestalt (aus einer Quest) auf Ctrl-2, mit Klaue, Zerfetzen und Schleichen; Schreddern kaufst du bei deinem Lehrer. Wilde Attacke auf E (ein Talent, frühestens 20). Sternenfeuer auf 3. Im Kampf wird F3 zu Wiedergeburt.
-- 30: Reisegestalt auf R (zum Reisen), Gelassenheit auf Q. 40: Terrorbärengestalt (ersetzt Bärengestalt auf Ctrl-1), Anregen auf F1.
+- 20: Katzengestalt (aus einer Quest) auf Ctrl-2, mit Klaue, Zerfetzen und Schleichen; Schreddern kaufst du bei deinem Lehrer. Wilde Attacke auf E (ein Talent, frühestens 20). Sternenfeuer auf 3. Im Kampf wird F3 zu Wiedergeburt: Sie braucht einen Samen (anfangs Ahornsamenkorn) und hat 30 Minuten Abklingzeit.
+- Katzengestalt ist von selbst nicht schneller. Das Talent Schnelligkeit der Wildnis macht sie 15 % oder 30 % schneller. Spurt (26): 15 Sekunden lang 50 % schneller.
+- 30: Reisegestalt auf R (40 % schneller, nur im Freien; die Guides sagen, dass du Kräuter sammeln kannst, ohne sie zu verlassen), Gelassenheit auf Q. 40: Terrorbärengestalt (ersetzt Bärengestalt auf Ctrl-1), Anregen auf F1.
 - 44: Baumrinde auf Z, in jeder Gestalt.]] },
 		{ "Anfängerfehler", [[
 - Eine Heilung drücken, während du in einer Gestalt bist. Deine Heilungen wirken nur in deiner normalen Gestalt, nicht in Bärengestalt, Katzengestalt, Wassergestalt oder Reisegestalt. Verlass zuerst die Gestalt: Drück dieselbe Gestalt-Taste noch einmal (Ctrl-1 für den Bären, Ctrl-2 für die Katze). Oder drück **C**: In Bärengestalt oder Katzengestalt verlässt du damit die Gestalt und bekommst Verjüngung (im 12 x 4-Layout ist **C** ab Stufe 36 in Bärengestalt Rasende Regeneration: Du bleibst ein Bär).
 - In Moonkingestalt (ein Talent, frühestens Stufe 40) wirken deine Angriffszauber, deine Heilungen aber nicht.
-- Was in einer Gestalt funktioniert: Tränke, Baumrinde, Feenfeuer und der Zauber deines Volkes.]] },
+- Was in einer Gestalt funktioniert: Tränke, Baumrinde, Feenfeuer und der Zauber deines Volkes.
+- In Wurzeln gefangen oder verlangsamt? Wechsle in irgendeine Gestalt: Das befreit dich.]] },
 	},
 	PALADIN = {
 		{ "Was er kann", [[
@@ -229,8 +233,8 @@ Aspekt des Affen an (ab 4, Block D), bis du Aspekt des Falken hast. Mal des Jäg
 	},
 	WARRIOR = {
 		{ "Was er kann", [[
-Der Krieger kämpft im Nahkampf mit einer Waffe. Er hat drei Haltungen, und ab Stufe 10 kann er tanken. Er heilt sich nicht selbst, außer mit Siegesrausch (Stufe 20).
-Der Krieger hat **Wut** statt Mana. Du bekommst Wut, wenn du triffst und wenn du getroffen wirst. Außerhalb eines Kampfes sinkt deine Wut langsam auf 0.]] },
+Der Krieger kämpft im Nahkampf mit einer Waffe. Er hat drei Haltungen, und ab Stufe 10 kann er tanken. Er heilt sich nicht selbst, außer mit Siegesrausch (Stufe 20). Zwischen Kämpfen iss etwas und nutz Verbände (lern Erste Hilfe).
+Der Krieger hat **Wut** statt Mana. Du bekommst Wut, wenn du triffst und wenn du getroffen wirst. Ein Fehlschlag oder ein Ausweichen gibt keine Wut. Außerhalb eines Kampfes sinkt deine Wut langsam auf 0.]] },
 		{ "Haltungen", [[
 Eine **Haltung** ist eine Kampfweise, die du mit einer Taste einschaltest. Du bist immer in einer Haltung. Manche Zauber wirken nur in einer oder zwei Haltungen. MHs Tasten wechseln von selbst: In einer anderen Haltung wirkt dieselbe Taste einen anderen Zauber. Hat eine Taste nichts für deine Haltung, macht sie nichts (keine Fehlermeldung).
 - **Kampfhaltung** (1): deine Haltung für den normalen Kampf.
@@ -242,18 +246,18 @@ Eine **Haltung** ist eine Kampfweise, die du mit einer Taste einschaltest. Du bi
 - **1** = Heldenhafter Stoß (Stufe 1): für Wut, die du übrig hast, in jeder Haltung. Er kostet 15 Wut und ersetzt deinen nächsten normalen Schlag, und dieser Schlag gibt dann keine Wut. Ein Kampf beginnt mit 0 Wut: Deine normalen Schläge geben sie dir.
 - **Ctrl-1** = Kampfhaltung (1): einschalten und anlassen.
 - **Shift-X** = Schlachtruf (1): ein Buff. Ein **Buff** ist ein guter Effekt auf dir oder einem Freund. Leg ihn vor einem Kampf an, wenn du noch Wut hast; sonst früh im Kampf.
-- **R** = Sturmangriff (4): Lauf zu einem Gegner, um einen Kampf zu beginnen. Er wirkt nur in Kampfhaltung, und nicht mehr, wenn du schon kämpfst.
+- **R** = Sturmangriff (4): Lauf zu einem Gegner, um einen Kampf zu beginnen. Er wirkt nur in Kampfhaltung, und nicht mehr, wenn du schon kämpfst. Er wirkt auf 8 bis 25 Meter: Näher als 8 Meter wirkt er nicht, also greif einfach an.
 - **Shift-Z** = Verwunden (4): ein **Blutungseffekt**: Schaden über ein paar Sekunden. Kampfhaltung und Verteidigungshaltung.
 - **Shift-1** = Donnerknall (6): trifft mehrere Gegner auf einmal. Kampfhaltung und Verteidigungshaltung. Abklingzeit 6 Sekunden.
-- **V** = Kniesehne (8): verlangsamt den Gegner 15 Sekunden lang stark. Kampfhaltung und Berserkerhaltung.
+- **V** = Kniesehne (8): verlangsamt den Gegner 15 Sekunden lang stark. Kampfhaltung und Berserkerhaltung. Nutz sie, wenn ein Gegner sich zur Flucht umdreht, damit er keine Freunde holen kann.
 - **F1** = Blutrausch (10): gibt dir sofort Wut und über ein paar Sekunden noch etwas mehr. Es kostet etwa ein Fünftel deiner Gesundheit. Abklingzeit 1 Minute.
-- **Stufe 10, Verteidigungshaltung** (aus einer Quest): **Ctrl-2** schaltet sie ein. Dieselbe Quest gibt dir **5** = Rüstung zerreißen und, in Verteidigungshaltung, **F** = Spott. **Spott** = den Gegner dazu bringen, dich anzugreifen. Abklingzeit 8 Sekunden.
+- **Stufe 10, Verteidigungshaltung** (aus einer Quest): **Ctrl-2** schaltet sie ein. Dieselbe Quest gibt dir **5** = Rüstung zerreißen und, in Verteidigungshaltung, **F** = Spott. **Spott** = den Gegner dazu bringen, dich anzugreifen. Abklingzeit 8 Sekunden. Spott hält den Gegner nur 3 Sekunden: Triff ihn sofort, damit er bei dir bleibt.
 - Bogenschuss, Schusswaffe abfeuern, Armbrust abschießen und Werfen kommen auf deine eigenen Alt-Tasten (Block D). Du bekommst den, der zu deiner Fernkampfwaffe passt. Nutz ihn zum **Pullen**: einen Gegner aus der Ferne treffen, damit er zu dir kommt.]] },
 		{ "Einfache Reihenfolge", [[
 Kampfhaltung an (Ctrl-1), Schlachtruf (Shift-X). Mit Sturmangriff (R) hinein. Verwunden (Shift-Z). Wut übrig? Heldenhafter Stoß (1). Mehrere Gegner? Donnerknall (Shift-1).]] },
 		{ "Was später kommt", [[
-- 12: Überwältigen auf 2 (Kampfhaltung; nachdem der Gegner ausgewichen ist), Schildhieb auf E: deine **Unterbrechung** (sie stoppt den Zauber eines Gegners).
-- 14: Rache auf 2 (Verteidigungshaltung), Demoralisierender Ruf (ab Rang 2: Demoralisierungsruf) auf Shift-2. 16: Spöttischer Schlag auf F (Kampfhaltung), Schildblock auf Z (Verteidigungshaltung). 18: Entwaffnen auf V (Verteidigungshaltung).
+- 12: Überwältigen auf 2 (Kampfhaltung; nachdem der Gegner ausgewichen ist; mit dem Waffen-Talent **Rausch des Blutes** manchmal auch, während dein Verwunden auf dem Gegner ist), Schildhieb auf E: deine **Unterbrechung** (sie stoppt den Zauber eines Gegners).
+- 14: Rache auf 2 (Verteidigungshaltung), Demoralisierender Ruf (ab Rang 2: Demoralisierungsruf) auf Shift-2 (Gegner in deiner Nähe treffen 45 Sekunden lang schwächer im Nahkampf; die Guides sind sich nicht einig: in jedem Kampf, oder nur gegen Gegner, die hart zuschlagen). 16: Spöttischer Schlag auf F (Kampfhaltung), Schildblock auf Z (Verteidigungshaltung). 18: Entwaffnen auf V (Verteidigungshaltung).
 - 20: Spalten auf Shift-4, Zerschmettern auf Shift-C, Siegesrausch auf F2 (nur in den 20 Sekunden, nachdem du einen Gegner getötet hast, der EP gibt; er heilt dich ein wenig; Abklingzeit 30 Sekunden), Gegenschlag auf C (Kampfhaltung). 22: Drohruf auf Shift-Q. 24: Hinrichten auf 4 (Kampfhaltung und Berserkerhaltung; nur wenn der Gegner 20 % Gesundheit oder weniger hat).
 - 26: Herausforderungsruf auf Shift-F. 28: Schildwall auf C (Verteidigungshaltung).
 - 30: Berserkerhaltung auf Ctrl-3. Darin: Abfangen auf R, Berserkerwut auf Shift-V. 36: Wirbelwind auf 2 (Berserkerhaltung). 38: Zuschlagen auf E (Berserkerhaltung). 50: Tollkühnheit auf Q (Berserkerhaltung).
@@ -270,9 +274,10 @@ Kampfhaltung an (Ctrl-1), Schlachtruf (Shift-X). Mit Sturmangriff (R) hinein. Ve
 	ROGUE = {
 		{ "Was er kann", [[
 Der Schurke kämpft im Nahkampf mit schnellen Treffern. Er kann sich ungesehen an Gegner heranschleichen, und er hat viele Wege, einen Gegner kurz aufzuhalten.
-Der Schurke hat **Energie** statt Mana. Energie füllt sich von selbst, und zwar schnell: Ein leerer Balken ist in etwa 10 Sekunden wieder voll.]] },
+Der Schurke hat **Energie** statt Mana. Energie füllt sich von selbst, und zwar schnell: Ein leerer Balken ist in etwa 10 Sekunden wieder voll.
+Der Schurke heilt sich nicht selbst. Zwischen Kämpfen iss etwas und nutz Verbände (lern Erste Hilfe). Wasser brauchst du nicht.]] },
 		{ "Verstohlenheit und Finisher", [[
-**Verstohlenheit** (Stufe 1, Shift-R) macht dich schwer zu sehen. Du bewegst dich mit halber Geschwindigkeit. Manche Angriffe wirken nur aus der Verstohlenheit: Das sind deine **Eröffner**, der erste Treffer eines Kampfes. In Verstohlenheit wechseln MHs Tasten von selbst:
+**Verstohlenheit** (Stufe 1, Shift-R) macht dich schwer zu sehen. Du bewegst dich langsamer: anfangs mit halber Geschwindigkeit, ab 20, 40 und 60 jeweils etwas weniger langsam. Manche Angriffe wirken nur aus der Verstohlenheit: Das sind deine **Eröffner**, der erste Treffer eines Kampfes. In Verstohlenheit wechseln MHs Tasten von selbst:
 - **1** wird zu Erdrosseln (14), **2** wird zu Hinterhalt (18), **V** wird zu Fieser Trick (26), **Shift-Q** wird zu Kopfnuss (10), **F** wird zu Taschendiebstahl (4).
 - Bevor du den Zauber Verstohlenheit kennst, behält die Taste einfach ihren normalen Zauber.
 Treffer wie Finsterer Stoß geben dir **Combopunkte** (bis zu 5). Ein **Finisher** ist ein Treffer, der alle deine Combopunkte verbraucht: Ausweiden (**4**), Zerhäckseln (**Shift-4**) und Blutung (**5**). Mehr Punkte machen ihn stärker.]] },
@@ -282,8 +287,8 @@ Treffer wie Finsterer Stoß geben dir **Combopunkte** (bis zu 5). Ein **Finisher
 - **Shift-R** = Verstohlenheit (1): schleichen. Drück es noch einmal, um die Verstohlenheit zu verlassen. Danach kannst du 10 Sekunden lang nicht wieder hinein.
 - **Shift-2** = Werfen (1): ein Wurf auf Entfernung. Du brauchst eine Wurfwaffe (zum Beispiel Wurfmesser) in deinem Fernkampfplatz. Hast du eine Schusswaffe, einen Bogen oder eine Armbrust angelegt, schießt die Taste stattdessen damit.
 - **2** = Meucheln (4): ein starker Treffer. Du brauchst einen Dolch, und du musst hinter dem Gegner stehen.
-- **F** = Taschendiebstahl (4): nur in Verstohlenheit. Es bestiehlt den Gegner.
-- **Shift-Q** = Solarplexus (6): hält einen Gegner kurz auf. Jeder Schaden bricht es. So ein Zauber heißt **CC** (Crowd Control).
+- **F** = Taschendiebstahl (4): nur in Verstohlenheit. Es bestiehlt den Gegner: Münzen, und manchmal eine verschlossene Kiste, an der du Schlossknacken üben kannst.
+- **Shift-Q** = Solarplexus (6): hält einen Gegner 4 Sekunden lang auf. Der Gegner muss dich ansehen. Jeder Schaden bricht es, auch deine Blutungen und Gifte. Es gibt 1 Combopunkt. So ein Zauber heißt **CC** (Crowd Control).
 - **Z** = Entrinnen (8): Du weichst 15 Sekunden lang viel mehr Angriffen aus. Abklingzeit 5 Minuten.
 - **Shift-4** = Zerhäckseln (10): dein zweiter Finisher.
 - **R** = Sprinten (10): schnell laufen.
@@ -291,13 +296,14 @@ Treffer wie Finsterer Stoß geben dir **Combopunkte** (bis zu 5). Ein **Finisher
 - **F4** = die Heilung über Zeit deines Volkes, falls es eine hat: Kannibalismus (Untoter; nur in der Nähe einer Leiche vom Typ Humanoid oder Untoter), Rasche Regeneration (Troll; endet, wenn du dich bewegst, etwas tust oder Schaden nimmst), Leylinie lesen (Himmelsgeborener des Hohen Ordens).
 - **Shift-E** = der Zauber deines Volkes (zum Beispiel Nachtelf: Schattenmimik, Orc: Kochendes Blut).]] },
 		{ "Einfache Reihenfolge", [[
-Verstohlenheit (Shift-R) und geh zum Gegner. Ein paar Mal Finsterer Stoß (1) (mit Dolch und hinter dem Gegner: stattdessen Meucheln (2)), dann Ausweiden (4). Ab Stufe 10: Halt Zerhäckseln (Shift-4) aufrecht.]] },
+Verstohlenheit (Shift-R) und geh zum Gegner (die meisten Guides sagen: Verstohlenheit nur bei starken Gegnern; zu schwachen geh einfach hin). Ein paar Mal Finsterer Stoß (1) (mit Dolch und hinter dem Gegner: stattdessen Meucheln (2)), dann Ausweiden (4). Ab Stufe 10: Halt Zerhäckseln (Shift-4) aufrecht.]] },
 		{ "Was später kommt", [[
 - 12: Tritt auf E: deine **Unterbrechung** (sie stoppt den Zauber eines Gegners). 14: Rüstung schwächen auf Shift-Z, Erdrosseln auf 1 in Verstohlenheit.
-- 16: Finte auf F (außerhalb der Verstohlenheit). Sie senkt deine **Bedrohung**: wie sehr der Gegner dich angreifen will. Schloss knacken (Block D).
+- 16: Finte auf F (außerhalb der Verstohlenheit). Sie senkt deine **Bedrohung**: wie sehr der Gegner dich angreifen will. Schloss knacken (Block D). Die Guides sagen, dass dein Schlossknacken bis auf das 5-Fache deiner Stufe steigt.
 - 18: Hinterhalt auf 2 in Verstohlenheit (Dolch, von hinten). 20: Blutung auf 5. Gifte (aus einer Quest; siehe unten).
-- 22: Ablenken auf Shift-F, Verschwinden auf X (deine Flucht; jede Nutzung kostet ein Blitzstrahlpulver, einen Gegenstand in deinen Taschen). 24: Scharfe Klinge auf Shift-3 (ein Treffer mit deiner Nebenhandwaffe, also brauchst du in jeder Hand eine Waffe; Abklingzeit 10 Sekunden; gibt 15 Energie zurück).
-- 26: Fieser Trick auf V in Verstohlenheit: eine **Betäubung** (der Gegner kann sich ein paar Sekunden lang nicht bewegen und nichts tun). 30: Nierenhieb auf V außerhalb der Verstohlenheit. Falle entschärfen (Block D). 34: Blenden auf Shift-V (kostet ein Blendungspulver).
+- Die Giftquest beginnt mit 20; die Guides sagen, 22 ist sicherer. Sie hat eine verschlossene Truhe: Bring Schlossknacken vorher auf etwa 75-80 (die Guides sind sich nicht einig). Vorsicht: Die Quest kann dir **Berührung von Zanzil** geben, ein Gift, das deine Verstohlenheit 7 Tage lang viel schwächer macht. Alles, was Gift heilt, entfernt es. Die Quest gibt dir auch Rezept: Disteltee (Kochkunst 60): Er gibt dir sofort 100 Energie, Abklingzeit 5 Minuten.
+- 22: Ablenken auf Shift-F (wirf es hinter einen Gegner: Er schaut dorthin, sodass du an ihm vorbei oder hinter ihn schleichen kannst; es bricht die Verstohlenheit nicht), Verschwinden auf X (deine Flucht; jede Nutzung kostet ein Blitzstrahlpulver, einen Gegenstand in deinen Taschen). 24: Scharfe Klinge auf Shift-3 (ein Treffer mit deiner Nebenhandwaffe, also brauchst du in jeder Hand eine Waffe; Abklingzeit 10 Sekunden; gibt 15 Energie zurück).
+- 26: Fieser Trick auf V in Verstohlenheit: eine **Betäubung** (der Gegner kann sich ein paar Sekunden lang nicht bewegen und nichts tun). 30: Nierenhieb auf V außerhalb der Verstohlenheit. Falle entschärfen (Block D). 34: Blenden auf Shift-V (kostet ein Blendungspulver; das stellst du selbst mit deiner Fertigkeit Gifte her, aus Blassblatt, 3 auf einmal).
 - Talente: Riposte auf Shift-F1 und Konzentration auf Shift-C, frühestens 20. Kaltblütigkeit auf F1 und Geisterhafter Stoß auf Shift-X, 25. Klingenwirbel auf Shift-1 (trifft mehr Gegner), Vorbereitung auf F3 (setzt die Abklingzeit deiner anderen Schurkenzauber zurück, wie Entrinnen, Sprinten und Verschwinden), Blutsturz auf 1, 30. Verstümmeln auf 1, Adrenalinrausch oder Todesmal auf Q, 40. Mit Blutsturz oder Verstümmeln auf 1 wandert Finsterer Stoß auf 3 (außer du hast „Tasten tauschen“ ausgeschaltet).]] },
 		{ "Anfängerfehler", [[
 - Einen Eröffner außerhalb der Verstohlenheit drücken. Erdrosseln, Hinterhalt, Fieser Trick, Kopfnuss und Taschendiebstahl brauchen Verstohlenheit. Außerhalb der Verstohlenheit wirkt dieselbe Taste ihren normalen Zauber.
@@ -307,7 +313,7 @@ Verstohlenheit (Shift-R) und geh zum Gegner. Ein paar Mal Finsterer Stoß (1) (m
 - Einen Gegner treffen, den du mit Solarplexus oder Kopfnuss ausgeschaltet hast. Jeder Schaden weckt ihn auf.
 - Kopfnuss auf ein Wildtier oder auf einen Gegner, der schon kämpft. Kopfnuss wirkt nur auf Gegner vom Typ Humanoid, vor dem Kampf.
 - Verschwinden oder Blenden ohne Pulver in den Taschen. Verschwinden braucht ein Blitzstrahlpulver, Blenden ein Blendungspulver.
-- Gifte auf dem Block suchen. **Gifte** sind Gegenstände, die du herstellst (du lernst Gifte aus einer Quest auf etwa Stufe 20). Du legst sie auf deine Waffe. Zieh sie selbst auf deine eigenen Alt-Tasten (Block D).
+- Gifte auf dem Block suchen. **Gifte** sind Gegenstände, die du herstellst (du lernst Gifte aus einer Quest auf etwa Stufe 20). Du legst sie auf deine Waffe. Zieh sie selbst auf deine eigenen Alt-Tasten (Block D). Verkrüppelndes Gift verlangsamt einen Gegner, der wegläuft. Welches Gift auf welche Hand: Die Guides sind sich nicht einig.
 - Geisterhafter Stoß (Talent): Danach wirkt dein nächster Hinterhalt oder dein nächstes Erdrosseln ohne Verstohlenheit, wenn du es innerhalb von 7 Sekunden nutzt. MHs Tasten können das nicht sehen, also wirken die Tasten 1 und 2 außerhalb der Verstohlenheit trotzdem Finsterer Stoß und Meucheln.]] },
 	},
 	PRIEST = {
@@ -355,11 +361,11 @@ Der Schamane wirkt Blitz und Feuer, heilt und stellt Totems auf. Er kann aus der
 Der Schamane hat keine Haltungen. **Geisterwolf** (Stufe 20, auf R) ist eine Gestalt zum Laufen, aber sie ändert deine Tasten nicht.]] },
 		{ "Totems und Waffen-Buffs", [[
 Ein **Totem** ist ein kleiner Gegenstand, den du auf den Boden stellst. Solange es steht, hilft es dir oder deiner Gruppe oder schadet Gegnern. Totems gehören zu vier Elementen: Erde, Feuer, Wasser und Luft. Du kannst von jedem Element ein Totem gleichzeitig haben. Ein neues ersetzt das alte.
-- Jedes Element hat einen Totem-Gegenstand, den du aus einer Klassenquest bekommst: Erdtotem (Stufe 4, oder 3 für die Himmelsgeborenen), Feuertotem (10), Wassertotem (20), Lufttotem (30). Du brauchst diesen Gegenstand in deinen Taschen für alle Totems dieses Elements.
+- Jedes Element hat einen Totem-Gegenstand, den du aus einer Klassenquest bekommst: Erdtotem (Stufe 4, oder 3 für die Himmelsgeborenen), Feuertotem (10), Wassertotem (20), Lufttotem (30). Du brauchst diesen Gegenstand in deinen Taschen für alle Totems dieses Elements. Behalt ihn in deinen Taschen, nicht in der Bank. Ein Händler kauft ihn nicht.
 - Vor Stufe 20 hat jedes Totem seine eigene Taste: Totem der Steinhaut (**Z**), Totem der Erdbindung (**V**), Totem der Steinklaue (**F**), Totem der Erdstärke (**Shift-X**), Totem der Verbrennung (**5**), Totem des Erdstoßes (**Shift-F**).
 - Ab Stufe 20 gibt dir das Spiel eine **Totemleiste**. Darauf wählst du ein Totem pro Element. Dann stellt eine Taste sie alle auf: **Ctrl-1** = Ruf der Elemente (20), **Ctrl-2** = Ruf der Urahnen (30), **Ctrl-3** = Ruf der Geister (40). Jeder stellt bis zu 4 Totems von seiner eigenen Seite der Totemleiste auf. Er hat 3 Sekunden Zauberzeit und kostet das Mana aller Totems, die er aufstellt.
 - **Shift-R** = Totemischer Ruf (22): bewegt deine Totems zu dir. Totemischer Rückruf (20, Block D) nimmt sie zurück und gibt dir ein Viertel ihres Manas zurück.
-Ein **Waffen-Buff** legt 60 Minuten lang Kraft auf deine Waffe. Du hast einen gleichzeitig. Waffe des Felsbeißers (1), Waffe der Flammenzunge (10), Waffe des Frostbrands (20) und Waffe des Windzorns (30) kommen auf deine eigenen Alt-Tasten (Block D). Wähl den, der zu deiner Spielweise passt.]] },
+Ein **Waffen-Buff** legt 60 Minuten lang Kraft auf deine Waffe. Du hast einen gleichzeitig. Waffe des Felsbeißers (1), Waffe der Flammenzunge (10), Waffe des Frostbrands (20) und Waffe des Windzorns (30) kommen auf deine eigenen Alt-Tasten (Block D). Wähl den, der zu deiner Spielweise passt. Seit dem 10. Nov. wirken Waffe des Windzorns und Totem des Windzorns zusammen (Blizzard).]] },
 		{ "Stufe 1-10: deine Tasten", [[
 - **1** = Blitzschlag (Stufe 1): dein wichtigster Angriffszauber. Mit dem Talent Sturmschlag (frühestens 25) bekommt Sturmschlag die Taste 1, und Blitzschlag wandert auf 3.
 - **C** = Welle der Heilung (1): deine große Heilung.
@@ -380,12 +386,14 @@ Waffen-Buff an (Block D), Blitzschlagschild an (Shift-Z). Totem der Verbrennung 
 - 12: Feuernova auf Shift-4, Reinigen auf Shift-Q (entfernt Magie von einem Gegner), Geist der Ahnen auf F3 (holt einen toten Freund zurück). 16: Vergiftung heilen auf Shift-C. 18: Totem des Erdstoßes auf Shift-F (entfernt Furcht, Bezauberung und Schlaf von deiner Gruppe).
 - 20: Geisterwolf auf R (3 Sekunden Zauberzeit, nur im Freien), Frostschock auf 4 (verlangsamt), Geringe Welle der Heilung auf F2 (schnelle Heilung), Totem des heilenden Flusses auf F4 (aus einer Quest; heilt deine Gruppe nach und nach; braucht das Wassertotem), Ruf der Elemente auf Ctrl-1.
 - 22: Krankheit heilen auf Shift-V, Totemischer Ruf auf Shift-R. 30: Totem der Erdung auf X (fängt einen schädlichen Zauber ab, der auf dich oder ein Gruppenmitglied in der Nähe zielt; keine Flächenzauber; braucht das Lufttotem aus der Quest auf Stufe 30), Ruf der Urahnen auf Ctrl-2. 32: Kettenblitzschlag auf Shift-1 (trifft mehrere Gegner).
+- 30: **Reinkarnation**: Wenn du stirbst, kannst du mit einem Knopf dort zurückkommen, wo du gefallen bist, mit 20 % Gesundheit und Mana. Es kostet ein **Ankh** (behalt eins in deinen Taschen; Spieler berichten, dass du es auch mit dem Perk Reagent Economy brauchst). Abklingzeit 1 Stunde.
+- 30: Astraler Rückruf: bringt dich zum Ort deines Ruhesteins (10 Sekunden Zauberzeit, nicht im Kampf). Abklingzeit 15 Minuten, getrennt von deinem Ruhestein.
 - 40: Kettenheilung auf Shift-2 (heilt mehrere Freunde), Ruf der Geister auf Ctrl-3.
 - Talente: Wasserschild (übernimmt Shift-Z), frühestens 20. Sturmschlag auf 1 (Blitzschlag wandert dann auf 3) und Totem der Manaflut auf F1, 25. Schnelligkeit der Natur auf Shift-3, 30. Springflut auf Shift-F1, und Blitzbeherrschung oder Zorn des Scharfsehers auf Q, 40.]] },
 		{ "Anfängerfehler", [[
 - Einen Schock nutzen, kurz bevor du unterbrechen musst. Erdschock (E), Flammenschock (2) und Frostschock (4) teilen sich eine Abklingzeit von 6 Sekunden. Nach Flammenschock hast du bis zu 6 Sekunden lang keine Unterbrechung.
 - Feuernova (Shift-4) drücken, ohne dass ein Feuer-Totem steht. Es braucht eins deiner Feuer-Totems (wie Totem der Verbrennung oder Totem der glühenden Magma). Es trifft die Gegner nahe diesem Totem, nicht die nahe bei dir.
-- Ein Totem ohne seinen Totem-Gegenstand aufstellen. Jedes Element braucht seinen eigenen Totem-Gegenstand in deinen Taschen, aus einer Klassenquest.
+- Ein Totem ohne seinen Totem-Gegenstand aufstellen. Jedes Element braucht seinen eigenen Totem-Gegenstand in deinen Taschen (nicht in der Bank), aus einer Klassenquest.
 - In Geisterwolf zaubern. Deine Zauber sind nicht für den Wolf gemacht. Verlass zuerst Geisterwolf, dann zaubere.
 - Den Waffen-Buff vergessen. Er hält 60 Minuten und liegt nicht auf dem Block: Er liegt auf deinen eigenen Alt-Tasten (Block D).
 - Zwei Schilde erwarten. Sobald du Wasserschild hast, wirkt Shift-Z diesen, nicht Blitzschlagschild.]] },

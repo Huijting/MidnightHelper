@@ -19,7 +19,8 @@ ns.FOREVER_HOWTOPLAY_L.esES = {
 - **Los hechizos de talento** también tienen tecla. Si nunca eliges ese talento, la tecla se queda vacía. No pasa nada.
 - **Maná** es la barra azul debajo de tu salud. La mayoría de los hechizos cuestan maná. Cuando se vacía, no puedes lanzar hechizos. Tu maná solo se recupera por sí mismo cuando llevas unos 5 segundos sin lanzar ningún hechizo. Por eso las guías dicen: con poco maná, usa tu varita un rato.
 - **Reutilización** = la espera antes de poder pulsar un hechizo otra vez.
-- Teclas fijas, iguales para todas las clases: **T** = poción, **Shift-T** = piedra de salud, **G** = alhaja.]] },
+- Teclas fijas, iguales para todas las clases: **T** = poción, **Shift-T** = piedra de salud, **G** = alhaja.
+- **Pociones de curación:** en Forever puedes fabricarlas con **Primeros auxilios**, no solo vendas. El instructor de Primeros auxilios enseña las recetas.]] },
 		-- The Great Outdoors = Wowhead quest 95998 esES (measured)
 		{ "Acampar", [[
 - **Acampar** no es una profesión. Cada profesión puede fabricar un **objeto de campamento**. Cocina fabrica la hoguera.
@@ -107,15 +108,18 @@ Una **forma** es una de esas figuras. En una forma, muchas de tus teclas hacen o
 		{ "Orden sencillo (lanzador)", [[
 Marca de lo salvaje (Shift-X) y Espinas (Shift-Z, desde el 6) puestas antes de un combate. Primero Fuegolunar (2), luego Cólera (1) hasta que el enemigo muera. ¿Poca salud? Rejuvenecimiento (F4) o Toque curativo (C).]] },
 		{ "Lo que llega después", [[
+- 10: Teletransporte a: Claro de la Luna (bloque D). Es solo de ida: vuelves con tu Piedra de hogar, o con el maestro de vuelo de los druidas en Amparo de la Noche.
 - 12: Recrecimiento en F2 (cura rápida). Revivir en F3: trae de vuelta a un amigo muerto, solo fuera de combate.
 - 16: Forma acuática (de una misión) en R mientras nadas. 18: Fuego feérico en 5 (funciona en casi todas las formas, pero no en Forma de viaje ni en Forma acuática), Hibernar en Shift-Q.
-- 20: Forma felina (de una misión) en Ctrl-2, con Zarpa, Destripar y Acechar; Triturar lo compras a tu instructor. Carga feral en E (un talento, como pronto en el nivel 20). Fuego estelar en 3. En combate, F3 pasa a ser Renacer.
-- 30: Forma de viaje en R (para desplazarte), Tranquilidad en Q. 40: Forma de oso nefasto (sustituye a Forma de oso en Ctrl-1), Enervar en F1.
+- 20: Forma felina (de una misión) en Ctrl-2, con Zarpa, Destripar y Acechar; Triturar lo compras a tu instructor. Carga feral en E (un talento, como pronto en el nivel 20). Fuego estelar en 3. En combate, F3 pasa a ser Renacer: necesita una semilla (al principio Semillas de arce) y tiene una reutilización de 30 minutos.
+- Forma felina no es más rápida por sí sola. El talento Presteza feral la hace un 15% o un 30% más rápida. Diligencia (26): un 50% más rápido durante 15 segundos.
+- 30: Forma de viaje en R (un 40% más rápido, solo al aire libre; las guías dicen que puedes recoger hierbas sin salir de ella), Tranquilidad en Q. 40: Forma de oso nefasto (sustituye a Forma de oso en Ctrl-1), Enervar en F1.
 - 44: Pielcorteza en Z, en todas las formas.]] },
 		{ "Errores de principiante", [[
 - Pulsar una cura mientras estás en una forma. Tus curas solo funcionan en tu forma normal, no en Forma de oso, Forma felina, Forma acuática ni Forma de viaje. Sal primero de la forma: pulsa otra vez la misma tecla de forma (Ctrl-1 para el oso, Ctrl-2 para el felino). O pulsa **C**: en Forma de oso o Forma felina sales de la forma y te pones Rejuvenecimiento (en la distribución 12 x 4, desde el nivel 36 en Forma de oso **C** es Regeneración frenética: sigues siendo oso).
 - En Forma de lechúcico lunar (un talento, como pronto en el nivel 40) tus hechizos de ataque funcionan, pero tus curas no.
-- Lo que sí funciona en una forma: pociones, Pielcorteza, Fuego feérico y el hechizo de tu raza.]] },
+- Lo que sí funciona en una forma: pociones, Pielcorteza, Fuego feérico y el hechizo de tu raza.
+- ¿Atrapado por raíces o ralentizado? Cambia a cualquier forma: eso te libera.]] },
 	},
 	PALADIN = {
 		{ "Qué hace", [[
@@ -232,8 +236,8 @@ Aspecto del mono activo (desde el 4, bloque D) hasta que tengas Aspecto del halc
 	},
 	WARRIOR = {
 		{ "Qué hace", [[
-El Guerrero lucha cuerpo a cuerpo con un arma. Tiene tres actitudes, y desde el nivel 10 puede tanquear. No se cura a sí mismo, salvo con Ataque de la victoria (nivel 20).
-El Guerrero tiene **Ira** en lugar de maná. Ganas Ira cuando golpeas y cuando te golpean. Fuera de combate, tu Ira baja poco a poco hasta 0.]] },
+El Guerrero lucha cuerpo a cuerpo con un arma. Tiene tres actitudes, y desde el nivel 10 puede tanquear. No se cura a sí mismo, salvo con Ataque de la victoria (nivel 20). Entre combates, come comida y usa vendas (aprende Primeros auxilios).
+El Guerrero tiene **Ira** en lugar de maná. Ganas Ira cuando golpeas y cuando te golpean. Un fallo o una esquiva no da Ira. Fuera de combate, tu Ira baja poco a poco hasta 0.]] },
 		{ "Actitudes", [[
 Una **actitud** es una forma de luchar que activas con una tecla. Siempre estás en una actitud. Algunos hechizos solo funcionan en una o dos actitudes. Las teclas de MH cambian solas: en otra actitud, la misma tecla lanza otro hechizo. Si una tecla no tiene nada para tu actitud, no hace nada (sin error).
 - **Actitud de batalla** (1): tu actitud para luchar normalmente.
@@ -245,18 +249,18 @@ Una **actitud** es una forma de luchar que activas con una tecla. Siempre estás
 - **1** = Golpe heroico (nivel 1): para la Ira que te sobra, en todas las actitudes. Cuesta 15 de Ira y sustituye a tu siguiente golpe normal, y ese golpe entonces no da Ira. Un combate empieza con 0 de Ira: te la dan tus golpes normales.
 - **Ctrl-1** = Actitud de batalla (1): actívala y déjala activa.
 - **Shift-X** = Grito de guerra (1): un buff. Un **buff** es un efecto bueno sobre ti o sobre un amigo. Póntelo antes de un combate si todavía tienes Ira; si no, al principio del combate.
-- **R** = Embestir (4): corres hacia un enemigo para empezar un combate. Solo funciona en Actitud de batalla, y no cuando ya estás luchando.
+- **R** = Embestir (4): corres hacia un enemigo para empezar un combate. Solo funciona en Actitud de batalla, y no cuando ya estás luchando. Funciona de 8 a 25 metros: a menos de 8 metros no funciona, así que ataca sin más.
 - **Shift-Z** = Desgarrar (4): un **sangrado**: daño durante unos segundos. Actitud de batalla y Actitud defensiva.
 - **Shift-1** = Trueno (6): golpea a varios enemigos a la vez. Actitud de batalla y Actitud defensiva. Reutilización de 6 segundos.
-- **V** = Seccionar (8): ralentiza mucho al enemigo durante 15 segundos. Actitud de batalla y Actitud rabiosa.
+- **V** = Seccionar (8): ralentiza mucho al enemigo durante 15 segundos. Actitud de batalla y Actitud rabiosa. Úsalo cuando un enemigo se dé la vuelta para huir, así no puede traer amigos.
 - **F1** = Sanguinario (10): te da Ira enseguida y un poco más durante unos segundos. Cuesta más o menos una quinta parte de tu salud. Reutilización de 1 minuto.
-- **Nivel 10, Actitud defensiva** (de una misión): **Ctrl-2** la activa. La misma misión da **5** = Hender armadura y, en Actitud defensiva, **F** = Irritar. **Provocar** = hacer que el enemigo te ataque a ti. Reutilización de 8 segundos.
+- **Nivel 10, Actitud defensiva** (de una misión): **Ctrl-2** la activa. La misma misión da **5** = Hender armadura y, en Actitud defensiva, **F** = Irritar. **Provocar** = hacer que el enemigo te ataque a ti. Reutilización de 8 segundos. Irritar retiene al enemigo solo 3 segundos: golpéalo enseguida para quedártelo.
 - Disparar arco, Disparar arma de fuego, Disparar ballesta y Lanzar van en tus propias teclas Alt (bloque D). Recibes el que va con tu arma a distancia. Úsalo para hacer **pull**: golpear a un enemigo desde lejos, para que venga hacia ti.]] },
 		{ "Orden sencillo", [[
 Activa Actitud de batalla (Ctrl-1), Grito de guerra (Shift-X). Entra con Embestir (R). Desgarrar (Shift-Z). ¿Te sobra Ira? Golpe heroico (1). ¿Varios enemigos? Trueno (Shift-1).]] },
 		{ "Lo que llega después", [[
-- 12: Abrumar en 2 (Actitud de batalla; después de que el enemigo esquive), Azote de escudo en E: tu **interrupción** (detiene el hechizo de un enemigo).
-- 14: Revancha en 2 (Actitud defensiva), Grito desmoralizador en Shift-2. 16: Falsa arremetida en F (Actitud de batalla), Bloquear con escudo en Z (Actitud defensiva). 18: Desactivar en V (Actitud defensiva).
+- 12: Abrumar en 2 (Actitud de batalla; después de que el enemigo esquive; con el talento de Armas **Fragor de la sangre**, también a veces mientras tu Desgarrar está en el enemigo), Azote de escudo en E: tu **interrupción** (detiene el hechizo de un enemigo).
+- 14: Revancha en 2 (Actitud defensiva), Grito desmoralizador en Shift-2 (los enemigos cerca de ti golpean más flojo cuerpo a cuerpo, durante 45 segundos; las guías no coinciden: en cada combate, o solo contra enemigos que golpean fuerte). 16: Falsa arremetida en F (Actitud de batalla), Bloquear con escudo en Z (Actitud defensiva). 18: Desactivar en V (Actitud defensiva).
 - 20: Mellar en Shift-4, Embate en Shift-C, Ataque de la victoria en F2 (solo en los 20 segundos después de matar a un enemigo que da PE; te cura un poco; reutilización de 30 segundos), Represalias en C (Actitud de batalla). 22: Grito intimidador en Shift-Q. 24: Ejecutar en 4 (Actitud de batalla y Actitud rabiosa; solo cuando el enemigo tiene un 20% de salud o menos).
 - 26: Grito desafiante en Shift-F. 28: Muro de escudo en C (Actitud defensiva).
 - 30: Actitud rabiosa en Ctrl-3. En ella: Interceptar en R, Ira rabiosa en Shift-V. 36: Huracán en 2 (rabiosa). 38: Zurrar en E (rabiosa). 50: Temeridad en Q (rabiosa).
@@ -273,9 +277,10 @@ Activa Actitud de batalla (Ctrl-1), Grito de guerra (Shift-X). Entra con Embesti
 	ROGUE = {
 		{ "Qué hace", [[
 El Pícaro lucha cuerpo a cuerpo con golpes rápidos. Puede acercarse a los enemigos sin que lo vean, y tiene muchas formas de detener a un enemigo un momento.
-El Pícaro tiene **Energía** en lugar de maná. La Energía se rellena sola, y rápido: una barra vacía vuelve a estar llena en unos 10 segundos.]] },
+El Pícaro tiene **Energía** en lugar de maná. La Energía se rellena sola, y rápido: una barra vacía vuelve a estar llena en unos 10 segundos.
+El Pícaro no se cura a sí mismo. Entre combates, come comida y usa vendas (aprende Primeros auxilios). No necesitas agua.]] },
 		{ "Sigilo y remates", [[
-**Sigilo** (nivel 1, Shift-R) hace que sea difícil verte. Te mueves a la mitad de velocidad. Algunos ataques solo funcionan desde Sigilo: son tus **aperturas**, el primer golpe de un combate. En Sigilo, las teclas de MH cambian solas:
+**Sigilo** (nivel 1, Shift-R) hace que sea difícil verte. Te mueves más despacio: a la mitad de velocidad al principio, un poco menos lento desde el 20, el 40 y el 60. Algunos ataques solo funcionan desde Sigilo: son tus **aperturas**, el primer golpe de un combate. En Sigilo, las teclas de MH cambian solas:
 - **1** pasa a ser Garrote (14), **2** pasa a ser Emboscada (18), **V** pasa a ser Golpe bajo (26), **Shift-Q** pasa a ser Zapar (10), **F** pasa a ser Robar (4).
 - Antes de conocer el hechizo Sigilo, la tecla simplemente mantiene su hechizo normal.
 Golpes como Golpe siniestro te dan **puntos de combo** (hasta 5). Un **remate** es un golpe que gasta todos tus puntos de combo: Eviscerar (**4**), Hacer picadillo (**Shift-4**) y Ruptura (**5**). Más puntos lo hacen más fuerte.]] },
@@ -285,8 +290,8 @@ Golpes como Golpe siniestro te dan **puntos de combo** (hasta 5). Un **remate** 
 - **Shift-R** = Sigilo (1): avanzar a escondidas. Púlsalo otra vez para salir de Sigilo. Después de salir de Sigilo, no puedes volver a entrar durante 10 segundos.
 - **Shift-2** = Lanzar (1): un lanzamiento a distancia. Necesitas un arma arrojadiza (como cuchillos arrojadizos) en tu ranura de arma a distancia. Con un arma de fuego, un arco o una ballesta equipados, la tecla dispara con eso.
 - **2** = Puñalada (4): un golpe fuerte. Necesitas una daga, y tienes que estar detrás del enemigo.
-- **F** = Robar (4): solo en Sigilo. Le roba al enemigo.
-- **Shift-Q** = Incapacitación (6): detiene a un enemigo un momento. Cualquier daño lo rompe. Ese tipo de hechizo se llama **CC** (control de masas).
+- **F** = Robar (4): solo en Sigilo. Le roba al enemigo: monedas, y a veces una caja cerrada para practicar Ganzúa.
+- **Shift-Q** = Incapacitación (6): detiene a un enemigo durante 4 segundos. El enemigo tiene que estar mirándote. Cualquier daño lo rompe, también tus sangrados y venenos. Da 1 punto de combo. Ese tipo de hechizo se llama **CC** (control de masas).
 - **Z** = Evasión (8): esquivas muchos más ataques durante 15 segundos. Reutilización de 5 minutos.
 - **Shift-4** = Hacer picadillo (10): tu segundo remate.
 - **R** = Correr (10): corres rápido.
@@ -294,13 +299,14 @@ Golpes como Golpe siniestro te dan **puntos de combo** (hasta 5). Un **remate** 
 - **F4** = la cura con el tiempo de tu raza, si tiene una: Canibalizar (No-muerto; solo cerca de un cadáver Humanoide o No-muerto), Regeneración rápida (Trol; se detiene cuando te mueves, actúas o recibes daño), Leer línea Ley (Cielonato de la Orden Eminente).
 - **Shift-E** = el hechizo de tu raza (por ejemplo Fusión de las Sombras para un Elfo de la noche, Furia sangrienta para un Orco).]] },
 		{ "Orden sencillo", [[
-Sigilo (Shift-R) y acércate al enemigo. Golpe siniestro (1) unas cuantas veces (con una daga y detrás del enemigo: Puñalada (2) en su lugar), y luego Eviscerar (4). A partir del nivel 10: mantén activo Hacer picadillo (Shift-4).]] },
+Sigilo (Shift-R) y acércate al enemigo (la mayoría de las guías dicen: Sigilo solo para enemigos fuertes; a los débiles, acércate sin más). Golpe siniestro (1) unas cuantas veces (con una daga y detrás del enemigo: Puñalada (2) en su lugar), y luego Eviscerar (4). A partir del nivel 10: mantén activo Hacer picadillo (Shift-4).]] },
 		{ "Lo que llega después", [[
 - 12: Patada en E: tu **interrupción** (detiene el hechizo de un enemigo). 14: Exponer armadura en Shift-Z, Garrote en 1 en Sigilo.
-- 16: Amago en F (fuera de Sigilo). Baja tu **amenaza**: las ganas que tiene el enemigo de atacarte. Ganzúa (bloque D).
+- 16: Amago en F (fuera de Sigilo). Baja tu **amenaza**: las ganas que tiene el enemigo de atacarte. Ganzúa (bloque D). Las guías dicen que tu habilidad de Ganzúa sube hasta 5 veces tu nivel.
 - 18: Emboscada en 2 en Sigilo (daga, desde detrás). 20: Ruptura en 5. Venenos (de una misión; mira más abajo).
-- 22: Distraer en Shift-F, Esfumar en X (tu huida; cada uso gasta unas Partículas cegadoras, un objeto de tus bolsas). 24: Apuñalar en Shift-3 (un golpe con tu arma de la mano izquierda, así que necesitas un arma en cada mano; reutilización de 10 segundos; te devuelve 15 de Energía).
-- 26: Golpe bajo en V en Sigilo: un **aturdimiento** (el enemigo no puede moverse ni actuar durante unos segundos). 30: Golpe a los riñones en V fuera de Sigilo. Desactivar trampa (bloque D). 34: Ceguera en Shift-V (gasta un Polvo cegador).
+- La misión de venenos empieza en el 20; las guías dicen que el 22 es más seguro. Tiene un cofre cerrado: sube primero Ganzúa a unos 75-80 (las guías no coinciden). Cuidado: la misión puede darte **Toque de Zanzil**, un veneno que debilita mucho tu Sigilo durante 7 días. Cualquier cosa que cure venenos lo quita. La misión también da Receta: té de cardo (Cocina 60): el Té de cardo te da 100 de Energía de golpe, reutilización de 5 minutos.
+- 22: Distraer en Shift-F (lánzalo detrás de un enemigo: mira hacia allí, así puedes pasar a escondidas o ponerte detrás de él; no rompe el Sigilo), Esfumar en X (tu huida; cada uso gasta unas Partículas cegadoras, un objeto de tus bolsas). 24: Apuñalar en Shift-3 (un golpe con tu arma de la mano izquierda, así que necesitas un arma en cada mano; reutilización de 10 segundos; te devuelve 15 de Energía).
+- 26: Golpe bajo en V en Sigilo: un **aturdimiento** (el enemigo no puede moverse ni actuar durante unos segundos). 30: Golpe a los riñones en V fuera de Sigilo. Desactivar trampa (bloque D). 34: Ceguera en Shift-V (gasta un Polvo cegador; lo fabricas tú mismo con Venenos, con Pálida, 3 de una vez).
 - Talentos: Estocada en Shift-F1 y Premeditación en Shift-C, como pronto en el 20. Sangre fría en F1 y Golpe fantasmal en Shift-X, 25. Ráfaga con espada en Shift-1 (golpea a más enemigos), Preparación en F3 (reinicia la reutilización de tus otros hechizos de Pícaro, como Evasión, Correr y Esfumar), Hemorragia en 1, 30. Mutilar en 1, Subidón de adrenalina o Marca de muerte (a partir del Rango 2: Marca de la muerte) en Q, 40. Con Hemorragia o Mutilar en 1, Golpe siniestro pasa a 3 (salvo que hayas desactivado "Intercambiar teclas").]] },
 		{ "Errores de principiante", [[
 - Pulsar una apertura fuera de Sigilo. Garrote, Emboscada, Golpe bajo, Zapar y Robar necesitan Sigilo. Fuera de Sigilo, la misma tecla lanza su hechizo normal.
@@ -310,7 +316,7 @@ Sigilo (Shift-R) y acércate al enemigo. Golpe siniestro (1) unas cuantas veces 
 - Golpear a un enemigo que sacaste del combate con Incapacitación o Zapar. Cualquier daño lo despierta.
 - Zapar contra una bestia o contra un enemigo que ya está luchando. Zapar solo funciona contra humanoides, antes del combate.
 - Esfumar o Ceguera sin polvo en tus bolsas. Esfumar necesita unas Partículas cegadoras, Ceguera necesita un Polvo cegador.
-- Buscar los venenos en el bloque. Los **Venenos** son objetos que fabricas (aprendes Venenos con una misión hacia el nivel 20). Los pones en tu arma. Arrástralos tú mismo a tus propias teclas Alt (bloque D).
+- Buscar los venenos en el bloque. Los **Venenos** son objetos que fabricas (aprendes Venenos con una misión hacia el nivel 20). Los pones en tu arma. Arrástralos tú mismo a tus propias teclas Alt (bloque D). Veneno entorpecedor ralentiza a un enemigo que huye. Qué veneno en qué mano: las guías no coinciden.
 - Golpe fantasmal (talento): después de él, tu siguiente Emboscada o Garrote funciona sin Sigilo, si lo usas en 7 segundos. Las teclas de MH no pueden ver eso, así que fuera de Sigilo las teclas 1 y 2 siguen lanzando Golpe siniestro y Puñalada.]] },
 	},
 	PRIEST = {
@@ -358,11 +364,11 @@ El Chamán lanza rayos y fuego, cura y coloca tótems. Puede luchar desde lejos 
 El Chamán no tiene actitudes. **Lobo fantasmal** (nivel 20, en R) es una forma para correr, pero no cambia tus teclas.]] },
 		{ "Tótems y buffs de arma", [[
 Un **tótem** es un pequeño objeto que colocas en el suelo. Te ayuda a ti o a tu grupo, o hace daño a los enemigos, mientras está en pie. Los tótems pertenecen a cuatro elementos: Tierra, Fuego, Agua y Aire. Puedes tener un tótem de cada elemento a la vez. Uno nuevo sustituye al anterior.
-- Cada elemento tiene un objeto Tótem que consigues con una misión de clase: Tótem de tierra (nivel 4, o 3 para los cielonatos), Tótem de Fuego (10), Tótem de agua (20), Tótem de aire (30). Necesitas ese objeto en tus bolsas para todos los tótems de ese elemento.
+- Cada elemento tiene un objeto Tótem que consigues con una misión de clase: Tótem de tierra (nivel 4, o 3 para los cielonatos), Tótem de Fuego (10), Tótem de agua (20), Tótem de aire (30). Necesitas ese objeto en tus bolsas para todos los tótems de ese elemento. Guárdalo en tus bolsas, no en el banco. Un vendedor no lo compra.
 - Antes del nivel 20, cada uno de tus tótems tiene su propia tecla: Tótem piel de piedra (**Z**), Tótem Nexo Terrestre (**V**), Tótem Garra de piedra (**F**), Tótem Fuerza de la tierra (**Shift-X**), Tótem abrasador (**5**), Tótem de tremor (**Shift-F**).
 - A partir del nivel 20 el juego te da una **barra de tótems**. En ella eliges un tótem por elemento. Luego una sola tecla los coloca todos: **Ctrl-1** = Llamada de los elementos (20), **Ctrl-2** = Llamada de los ancestros (30), **Ctrl-3** = Llamada de los espíritus (40). Cada una coloca hasta 4 tótems de su propia página de la barra de tótems. Tiene 3 segundos de lanzamiento y cuesta el maná de todos los tótems que coloca.
 - **Shift-R** = Llamada totémica (22): mueve tus tótems hasta ti. Regreso totémico (20, bloque D) los recoge y te devuelve una cuarta parte de su maná.
-Un **buff de arma** pone poder en tu arma durante 60 minutos. Tienes uno a la vez. Arma comerrocas (1), Arma lengua de Fuego (10), Arma Estigma de Escarcha (20) y Arma tótem Viento Furioso (30) van en tus propias teclas Alt (bloque D). Elige el que va con tu forma de jugar.]] },
+Un **buff de arma** pone poder en tu arma durante 60 minutos. Tienes uno a la vez. Arma comerrocas (1), Arma lengua de Fuego (10), Arma Estigma de Escarcha (20) y Arma tótem Viento Furioso (30) van en tus propias teclas Alt (bloque D). Elige el que va con tu forma de jugar. Desde el 10 de noviembre, Arma tótem Viento Furioso y Tótem Viento Furioso funcionan juntos (Blizzard).]] },
 		{ "Niveles 1-10: tus botones", [[
 - **1** = Descarga de relámpagos (nivel 1): tu hechizo de ataque principal. Con el talento Golpe de tormenta (como pronto en el 25), Golpe de tormenta ocupa la tecla 1, y Descarga de relámpagos pasa a 3.
 - **C** = Onda de curación (1): tu gran cura.
@@ -383,12 +389,14 @@ Buff de arma puesto (bloque D), Escudo de relámpagos puesto (Shift-Z). Tótem a
 - 12: Nova de Fuego en Shift-4, Purgar en Shift-Q (quita magia a un enemigo), Espíritu ancestral en F3 (trae de vuelta a un amigo muerto). 16: Curar veneno en Shift-C. 18: Tótem de tremor en Shift-F (quita miedo, encantamiento y sueño a tu grupo).
 - 20: Lobo fantasmal en R (3 segundos de lanzamiento, solo al aire libre), Choque de Escarcha en 4 (ralentiza), Onda inferior de curación en F2 (cura rápida), Tótem Corriente de sanación en F4 (de una misión; cura a tu grupo poco a poco; necesita el Tótem de agua; en el Rango 3, nivel 40, se llama Tótem de corriente curativa), Llamada de los elementos en Ctrl-1.
 - 22: Curar enfermedad en Shift-V, Llamada totémica en Shift-R. 30: Tótem derribador en X (atrapa un hechizo dañino dirigido a ti o a un miembro del grupo cercano; no los hechizos de área; necesita el Tótem de aire de la misión de nivel 30), Llamada de los ancestros en Ctrl-2. 32: Cadena de relámpagos en Shift-1 (golpea a varios enemigos).
+- 30: **Reencarnación**: cuando mueres, un botón te deja volver donde caíste, con un 20% de salud y de maná. Cuesta un **Ankh** (lleva uno en tus bolsas; los jugadores dicen que lo necesitas incluso con la ventaja Ahorro de componentes). Reutilización de 1 hora.
+- 30: Viaje astral: te lleva al lugar de tu Piedra de hogar (10 segundos de lanzamiento, no en combate). Reutilización de 15 minutos, aparte de tu Piedra de hogar.
 - 40: Curación en cadena en Shift-2 (cura a varios amigos), Llamada de los espíritus en Ctrl-3.
 - Talentos: Escudo de agua (ocupa Shift-Z), como pronto en el 20. Golpe de tormenta en 1 (Descarga de relámpagos pasa entonces a 3) y Tótem de marea de maná en F1 (a partir del nivel 58: Tótem Marea de maná), 25. Rapidez de la Naturaleza en Shift-3, 30. Mareas vivas en Shift-F1, y Maestría de Relámpago o Ira del clarividente en Q, 40.]] },
 		{ "Errores de principiante", [[
 - Usar un choque justo antes de necesitar interrumpir. Choque de tierra (E), Choque de llamas (2) y Choque de Escarcha (4) comparten una reutilización de 6 segundos. Después de Choque de llamas, no hay interrupción durante hasta 6 segundos.
 - Pulsar Nova de Fuego (Shift-4) sin un tótem de Fuego colocado. Necesita uno de tus tótems de Fuego (como Tótem abrasador o Tótem de magma). Golpea a los enemigos que están cerca de ese tótem, no a los que están cerca de ti.
-- Colocar un tótem sin su objeto Tótem. Cada elemento necesita su propio objeto Tótem en tus bolsas, de una misión de clase.
+- Colocar un tótem sin su objeto Tótem. Cada elemento necesita su propio objeto Tótem en tus bolsas (no en el banco), de una misión de clase.
 - Lanzar hechizos en Lobo fantasmal. Tus hechizos no están hechos para el lobo. Sal primero de Lobo fantasmal, y luego lanza.
 - Olvidar el buff de arma. Dura 60 minutos y no está en el bloque: está en tus propias teclas Alt (bloque D).
 - Esperar dos escudos. En cuanto tienes Escudo de agua, Shift-Z lanza ese, no Escudo de relámpagos.]] },

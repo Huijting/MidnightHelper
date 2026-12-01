@@ -14,7 +14,8 @@ ns.FOREVER_HOWTOPLAY_L.nlNL = {
 - **Talent-spells** krijgen ook een toets. Kies je dat talent nooit, dan blijft de toets leeg. Dat is prima.
 - **Mana** is de blauwe balk onder je health. De meeste spells kosten mana. Is hij leeg, dan kun je niet casten. Je mana komt alleen vanzelf terug als je ongeveer 5 seconden geen spell hebt gecast. Daarom zeggen de gidsen: weinig mana, gebruik even je wand.
 - **Cooldown** = de wachttijd voor je een spell weer kunt indrukken.
-- Vaste toetsen, voor elke class hetzelfde: **T** = potion, **Shift-T** = healthstone, **G** = trinket.]] },
+- Vaste toetsen, voor elke class hetzelfde: **T** = potion, **Shift-T** = healthstone, **G** = trinket.
+- **Healing potions:** in Forever kun je die met **First Aid** maken, niet alleen bandages. De First Aid-trainer leert je de recepten.]] },
 		{ "Kamperen", [[
 - **Kamperen** is geen beroep. Elk beroep kan één **kampobject** maken. Cooking maakt het vuur.
 - **Begin** met de quest **The Great Outdoors**, in elke startzone.
@@ -96,15 +97,18 @@ Een **form** is zo'n vorm. In een form doen veel van je toetsen iets anders. MH'
 		{ "Simpele volgorde (caster)", [[
 Mark of the Wild (Shift-X) en Thorns (Shift-Z, vanaf 6) op vóór een gevecht. Eerst Moonfire (2), dan Wrath (1) tot de vijand dood is. Weinig health? Rejuvenation (F4) of Healing Touch (C).]] },
 		{ "Wat er later komt", [[
+- 10: Teleport: Moonglade (blok D). Het is enkele reis: terug met je Hearthstone, of met de druid-flight master in Nighthaven.
 - 12: Regrowth op F2 (snelle heal). Revive op F3: brengt een dode vriend terug, alleen buiten een gevecht.
 - 16: Aquatic Form (uit een quest) op R als je zwemt. 18: Faerie Fire op 5 (werkt in de meeste forms, maar niet in Travel of Aquatic Form), Hibernate op Shift-Q.
-- 20: Cat Form (uit een quest) op Ctrl-2, met Claw, Rip en Prowl; Shred koop je bij je trainer. Feral Charge op E (een talent, op z'n vroegst 20). Starfire op 3. In een gevecht wordt F3 Rebirth.
-- 30: Travel Form op R (om je te verplaatsen), Tranquility op Q. 40: Dire Bear Form (vervangt Bear Form op Ctrl-1), Innervate op F1.
+- 20: Cat Form (uit een quest) op Ctrl-2, met Claw, Rip en Prowl; Shred koop je bij je trainer. Feral Charge op E (een talent, op z'n vroegst 20). Starfire op 3. In een gevecht wordt F3 Rebirth: die heeft een zaadje nodig (eerst Maple Seed) en een cooldown van 30 minuten.
+- Cat Form is uit zichzelf niet sneller. Het talent Feral Swiftness maakt hem 15% of 30% sneller. Dash (26): 15 seconden lang 50% sneller.
+- 30: Travel Form op R (40% sneller, alleen buiten; volgens de gidsen kun je kruiden plukken zonder eruit te gaan), Tranquility op Q. 40: Dire Bear Form (vervangt Bear Form op Ctrl-1), Innervate op F1.
 - 44: Barkskin op Z, in elke form.]] },
 		{ "Beginnersfouten", [[
 - Een heal indrukken terwijl je in een form zit. Je heals werken alleen in je gewone vorm, niet in Bear, Cat, Aquatic of Travel Form. Ga eerst uit de form: druk dezelfde form-toets nog eens in (Ctrl-1 voor de beer, Ctrl-2 voor de kat). Of druk op **C**: in Bear of Cat Form ga je dan uit de form en zet je Rejuvenation op jezelf (op de 12 x 4-indeling is **C** vanaf level 36 in Bear Form Frenzied Regeneration: je blijft een beer).
 - In Moonkin Form (een talent, op z'n vroegst level 40) werken je aanvalsspells wel, maar je heals niet.
-- Wat wél werkt in een form: potions, Barkskin, Faerie Fire en je race-spell.]] },
+- Wat wél werkt in een form: potions, Barkskin, Faerie Fire en je race-spell.
+- Vast in wortels of vertraagd? Ga in een willekeurige form: dan ben je vrij.]] },
 	},
 	PALADIN = {
 		{ "Wat hij doet", [[
@@ -221,8 +225,8 @@ Aspect of the Monkey aan (vanaf 4, blok D) tot je Aspect of the Hawk hebt. Hunte
 	},
 	WARRIOR = {
 		{ "Wat hij doet", [[
-De Warrior vecht van dichtbij met een wapen. Hij heeft drie stances, en vanaf level 10 kan hij tanken. Hij healt zichzelf niet, behalve met Victory Rush (level 20).
-De Warrior heeft **Rage** in plaats van mana. Je krijgt Rage als je slaat en als je geslagen wordt. Buiten een gevecht loopt je Rage langzaam terug naar 0.]] },
+De Warrior vecht van dichtbij met een wapen. Hij heeft drie stances, en vanaf level 10 kan hij tanken. Hij healt zichzelf niet, behalve met Victory Rush (level 20). Eet tussen gevechten door en gebruik bandages (leer First Aid).
+De Warrior heeft **Rage** in plaats van mana. Je krijgt Rage als je slaat en als je geslagen wordt. Een miss of een dodge geeft geen Rage. Buiten een gevecht loopt je Rage langzaam terug naar 0.]] },
 		{ "Stances", [[
 Een **stance** is een manier van vechten die je met een toets aanzet. Je staat altijd in één stance. Sommige spells werken alleen in één of twee stances. MH's toetsen wisselen vanzelf: in een andere stance cast dezelfde toets een andere spell. Heeft een toets niets voor je stance, dan doet hij niets (geen foutmelding).
 - **Battle Stance** (1): je stance om gewoon te vechten.
@@ -234,18 +238,18 @@ Een **stance** is een manier van vechten die je met een toets aanzet. Je staat a
 - **1** = Heroic Strike (level 1): voor Rage die je over hebt, in elke stance. Hij kost 15 Rage en vervangt je volgende gewone klap, en die klap geeft dan geen Rage. Een gevecht begint met 0 Rage: je gewone klappen geven het.
 - **Ctrl-1** = Battle Stance (1): zet hem aan en laat hem aan.
 - **Shift-X** = Battle Shout (1): een buff. Een **buff** is een goed effect op jou of een vriend. Zet hem op voor een gevecht als je nog Rage hebt; zo niet, vroeg in het gevecht.
-- **R** = Charge (4): ren naar een vijand om een gevecht te beginnen. Werkt alleen in Battle Stance, en niet als je al vecht.
+- **R** = Charge (4): ren naar een vijand om een gevecht te beginnen. Werkt alleen in Battle Stance, en niet als je al vecht. Hij werkt van 8 tot 25 yard: dichter dan 8 yard werkt hij niet, val dan gewoon aan.
 - **Shift-Z** = Rend (4): een **bleed**: schade over een paar seconden. Battle en Defensive Stance.
 - **Shift-1** = Thunder Clap (6): raakt meerdere vijanden tegelijk. Battle en Defensive Stance. Cooldown 6 seconden.
-- **V** = Hamstring (8): vertraagt de vijand flink, 15 seconden lang. Battle en Berserker Stance.
+- **V** = Hamstring (8): vertraagt de vijand flink, 15 seconden lang. Battle en Berserker Stance. Gebruik hem als een vijand zich omdraait om weg te rennen, zodat hij geen vrienden kan halen.
 - **F1** = Bloodrage (10): geeft je meteen Rage en nog wat meer over een paar seconden. Het kost ongeveer een vijfde van je health. Cooldown 1 minuut.
-- **Level 10, Defensive Stance** (uit een quest): **Ctrl-2** zet hem aan. Dezelfde quest geeft **5** = Sunder Armor en, in Defensive Stance, **F** = Taunt. **Taunt** = de vijand jou laten aanvallen. Cooldown 8 seconden.
+- **Level 10, Defensive Stance** (uit een quest): **Ctrl-2** zet hem aan. Dezelfde quest geeft **5** = Sunder Armor en, in Defensive Stance, **F** = Taunt. **Taunt** = de vijand jou laten aanvallen. Cooldown 8 seconden. Taunt houdt de vijand maar 3 seconden vast: sla hem meteen om hem te houden.
 - Shoot Bow, Shoot Gun, Shoot Crossbow en Throw komen op je eigen Alt-toetsen (blok D). Je krijgt degene die bij je ranged wapen past. Gebruik hem om te **pullen**: raak één vijand van ver weg, zodat hij naar jou toe komt.]] },
 		{ "Simpele volgorde", [[
 Battle Stance aan (Ctrl-1), Battle Shout (Shift-X). Charge (R) erin. Rend (Shift-Z). Rage over? Heroic Strike (1). Meerdere vijanden? Thunder Clap (Shift-1).]] },
 		{ "Wat er later komt", [[
-- 12: Overpower op 2 (Battle Stance; nadat de vijand een dodge doet), Shield Bash op E: je **interrupt** (hij stopt de spell van een vijand).
-- 14: Revenge op 2 (Defensive Stance), Demoralizing Shout op Shift-2. 16: Mocking Blow op F (Battle Stance), Shield Block op Z (Defensive Stance). 18: Disarm op V (Defensive Stance).
+- 12: Overpower op 2 (Battle Stance; nadat de vijand een dodge doet; met het Arms-talent **Bloodthrill** soms ook terwijl je Rend op de vijand zit), Shield Bash op E: je **interrupt** (hij stopt de spell van een vijand).
+- 14: Revenge op 2 (Defensive Stance), Demoralizing Shout op Shift-2 (vijanden bij je slaan 45 seconden lang zwakker van dichtbij; de gidsen zijn het oneens: elk gevecht, of alleen tegen vijanden die hard slaan). 16: Mocking Blow op F (Battle Stance), Shield Block op Z (Defensive Stance). 18: Disarm op V (Defensive Stance).
 - 20: Cleave op Shift-4, Slam op Shift-C, Victory Rush op F2 (alleen in de 20 seconden nadat je een vijand doodt die XP geeft; hij healt je een beetje; cooldown 30 seconden), Retaliation op C (Battle Stance). 22: Intimidating Shout op Shift-Q. 24: Execute op 4 (Battle en Berserker Stance; alleen als de vijand op 20% health of minder staat).
 - 26: Challenging Shout op Shift-F. 28: Shield Wall op C (Defensive Stance).
 - 30: Berserker Stance op Ctrl-3. Daarin: Intercept op R, Berserker Rage op Shift-V. 36: Whirlwind op 2 (Berserker). 38: Pummel op E (Berserker). 50: Recklessness op Q (Berserker).
@@ -262,9 +266,10 @@ Battle Stance aan (Ctrl-1), Battle Shout (Shift-X). Charge (R) erin. Rend (Shift
 	ROGUE = {
 		{ "Wat hij doet", [[
 De Rogue vecht van dichtbij met snelle klappen. Hij kan ongezien naar vijanden toe sluipen, en hij heeft veel manieren om een vijand even stil te zetten.
-De Rogue heeft **Energy** in plaats van mana. Energy vult zich vanzelf, en snel: een lege balk is in ongeveer 10 seconden weer vol.]] },
+De Rogue heeft **Energy** in plaats van mana. Energy vult zich vanzelf, en snel: een lege balk is in ongeveer 10 seconden weer vol.
+De Rogue healt zichzelf niet. Eet tussen gevechten door en gebruik bandages (leer First Aid). Water heb je niet nodig.]] },
 		{ "Stealth en finishers", [[
-**Stealth** (level 1, Shift-R) maakt je moeilijk te zien. Je loopt op halve snelheid. Sommige aanvallen werken alleen vanuit Stealth: dat zijn je **openers**, de eerste klap van een gevecht. In Stealth wisselen MH's toetsen vanzelf:
+**Stealth** (level 1, Shift-R) maakt je moeilijk te zien. Je loopt langzamer: eerst op halve snelheid, vanaf 20, 40 en 60 steeds iets minder langzaam. Sommige aanvallen werken alleen vanuit Stealth: dat zijn je **openers**, de eerste klap van een gevecht. In Stealth wisselen MH's toetsen vanzelf:
 - **1** wordt Garrote (14), **2** wordt Ambush (18), **V** wordt Cheap Shot (26), **Shift-Q** wordt Sap (10), **F** wordt Pick Pocket (4).
 - Ken je de spell Stealth nog niet, dan houdt de toets gewoon zijn normale spell.
 Klappen zoals Sinister Strike geven je **combo points** (tot 5). Een **finisher** is een klap die al je combo points gebruikt: Eviscerate (**4**), Slice and Dice (**Shift-4**) en Rupture (**5**). Meer points maken hem sterker.]] },
@@ -274,8 +279,8 @@ Klappen zoals Sinister Strike geven je **combo points** (tot 5). Een **finisher*
 - **Shift-R** = Stealth (1): sluipen. Druk nog eens om uit Stealth te gaan. Daarna kun je 10 seconden lang niet terug in Stealth.
 - **Shift-2** = Throw (1): een worp van een afstand. Je hebt een werpwapen (zoals werpmessen) in je ranged-slot nodig. Draag je een geweer, boog of kruisboog, dan schiet de toets daarmee.
 - **2** = Backstab (4): een sterke klap. Je hebt een dagger nodig, en je moet achter de vijand staan.
-- **F** = Pick Pocket (4): alleen in Stealth. Hij steelt iets van de vijand.
-- **Shift-Q** = Gouge (6): zet één vijand even stil. Elke schade breekt het. Zo'n spell heet **CC** (crowd control).
+- **F** = Pick Pocket (4): alleen in Stealth. Hij steelt iets van de vijand: munten, en soms een afgesloten kistje om Lockpicking op te oefenen.
+- **Shift-Q** = Gouge (6): zet één vijand 4 seconden stil. De vijand moet naar je kijken. Elke schade breekt het, ook je bleeds en poisons. Hij geeft 1 combo point. Zo'n spell heet **CC** (crowd control).
 - **Z** = Evasion (8): 15 seconden lang ontwijk je veel meer aanvallen. Cooldown 5 minuten.
 - **Shift-4** = Slice and Dice (10): je tweede finisher.
 - **R** = Sprint (10): snel rennen.
@@ -283,13 +288,14 @@ Klappen zoals Sinister Strike geven je **combo points** (tot 5). Een **finisher*
 - **F4** = de heal over tijd van je race, als die er een heeft: Cannibalize (Undead; alleen bij een lijk van een Humanoid of Undead), Rapid Regeneration (Troll; stopt als je beweegt, iets doet of schade krijgt), Read Leyline (High Order Skyborne).
 - **Shift-E** = je race-spell (bijvoorbeeld Shadowmeld voor een Night Elf, Blood Fury voor een Orc).]] },
 		{ "Simpele volgorde", [[
-Stealth (Shift-R) en loop naar de vijand. Een paar keer Sinister Strike (1) (met een dagger en achter de vijand: Backstab (2) in plaats daarvan), dan Eviscerate (4). Vanaf level 10: houd Slice and Dice (Shift-4) aan.]] },
+Stealth (Shift-R) en loop naar de vijand (de meeste gidsen zeggen: Stealth alleen voor sterke vijanden; naar zwakke loop je gewoon toe). Een paar keer Sinister Strike (1) (met een dagger en achter de vijand: Backstab (2) in plaats daarvan), dan Eviscerate (4). Vanaf level 10: houd Slice and Dice (Shift-4) aan.]] },
 		{ "Wat er later komt", [[
 - 12: Kick op E: je **interrupt** (hij stopt de spell van een vijand). 14: Expose Armor op Shift-Z, Garrote op 1 in Stealth.
-- 16: Feint op F (buiten Stealth). Hij verlaagt je **threat**: hoe graag de vijand jou wil aanvallen. Pick Lock (blok D).
+- 16: Feint op F (buiten Stealth). Hij verlaagt je **threat**: hoe graag de vijand jou wil aanvallen. Pick Lock (blok D). Volgens de gidsen gaat je Lockpicking tot 5 keer je level.
 - 18: Ambush op 2 in Stealth (dagger, van achteren). 20: Rupture op 5. Poisons (uit een quest; zie hieronder).
-- 22: Distract op Shift-F, Vanish op X (je ontsnapping; elke keer kost het een Flash Powder, een item in je tassen). 24: Shank op Shift-3 (een klap met je off-hand wapen, dus je hebt in elke hand een wapen nodig; cooldown 10 seconden; geeft 15 Energy terug).
-- 26: Cheap Shot op V in Stealth: een **stun** (de vijand kan een paar seconden niet bewegen of iets doen). 30: Kidney Shot op V buiten Stealth. Disarm Trap (blok D). 34: Blind op Shift-V (kost een Blinding Powder).
+- De poison-quest begint op 20; de gidsen zeggen dat 22 veiliger is. Er zit een afgesloten kist in: breng Lockpicking eerst naar ongeveer 75-80 (de gidsen verschillen). Let op: de quest kan je **Touch of Zanzil** geven, een poison die je Stealth 7 dagen lang veel zwakker maakt. Alles wat poison weghaalt, haalt hem weg. De quest geeft ook Recipe: Thistle Tea (Cooking 60): die geeft je in één keer 100 Energy, cooldown 5 minuten.
+- 22: Distract op Shift-F (gooi hem achter een vijand: hij kijkt die kant op, zodat je langs hem of achter hem kunt sluipen; hij breekt Stealth niet), Vanish op X (je ontsnapping; elke keer kost het een Flash Powder, een item in je tassen). 24: Shank op Shift-3 (een klap met je off-hand wapen, dus je hebt in elke hand een wapen nodig; cooldown 10 seconden; geeft 15 Energy terug).
+- 26: Cheap Shot op V in Stealth: een **stun** (de vijand kan een paar seconden niet bewegen of iets doen). 30: Kidney Shot op V buiten Stealth. Disarm Trap (blok D). 34: Blind op Shift-V (kost een Blinding Powder; die maak je zelf met Poisons, van Fadeleaf, 3 tegelijk).
 - Talents: Riposte op Shift-F1 en Premeditation op Shift-C, op z'n vroegst 20. Cold Blood op F1 en Ghostly Strike op Shift-X, 25. Blade Flurry op Shift-1 (raakt meer vijanden), Preparation op F3 (zet de cooldown van je andere Rogue-spells terug, zoals Evasion, Sprint en Vanish), Hemorrhage op 1, 30. Mutilate op 1, Adrenaline Rush of Death Mark op Q, 40. Met Hemorrhage of Mutilate op 1 gaat Sinister Strike naar 3 (tenzij je "Toetsen ruilen" hebt uitgezet).]] },
 		{ "Beginnersfouten", [[
 - Een opener indrukken buiten Stealth. Garrote, Ambush, Cheap Shot, Sap en Pick Pocket hebben Stealth nodig. Buiten Stealth cast dezelfde toets zijn normale spell.
@@ -299,7 +305,7 @@ Stealth (Shift-R) en loop naar de vijand. Een paar keer Sinister Strike (1) (met
 - Een vijand slaan die je met Gouge of Sap hebt stilgezet. Elke schade maakt hem wakker.
 - Sap op een beast of op een vijand die al vecht. Sap werkt alleen op humanoids, voor het gevecht.
 - Vanish of Blind zonder powder in je tassen. Vanish heeft een Flash Powder nodig, Blind een Blinding Powder.
-- Poisons zoeken op het blok. **Poisons** zijn items die je maakt (je leert Poisons uit een quest rond level 20). Je zet ze op je wapen. Sleep ze zelf naar je eigen Alt-toetsen (blok D).
+- Poisons zoeken op het blok. **Poisons** zijn items die je maakt (je leert Poisons uit een quest rond level 20). Je zet ze op je wapen. Sleep ze zelf naar je eigen Alt-toetsen (blok D). Crippling Poison vertraagt een vijand die wegrent. Welke poison op welke hand: de gidsen verschillen.
 - Ghostly Strike (talent): daarna werkt je volgende Ambush of Garrote zonder Stealth, als je hem binnen 7 seconden gebruikt. MH's toetsen kunnen dat niet zien, dus buiten Stealth casten toets 1 en 2 nog steeds Sinister Strike en Backstab.]] },
 	},
 	PRIEST = {
@@ -347,11 +353,11 @@ De Shaman cast bliksem en vuur, healt, en zet totems neer. Hij kan van een afsta
 De Shaman heeft geen stances. **Ghost Wolf** (level 20, op R) is een form om te rennen, maar hij verandert je toetsen niet.]] },
 		{ "Totems en weapon buffs", [[
 Een **totem** is een klein voorwerp dat je op de grond zet. Zolang hij staat, helpt hij jou of je groep, of doet hij vijanden pijn. Totems horen bij vier elementen: Earth, Fire, Water en Air. Je kunt één totem van elk element tegelijk hebben. Een nieuwe vervangt de oude.
-- Elk element heeft een Totem-item dat je uit een class-quest krijgt: Earth (level 4, of 3 voor de Skyborne), Fire (10), Water (20), Air (30). Je hebt dat item in je tassen nodig voor alle totems van dat element.
+- Elk element heeft een Totem-item dat je uit een class-quest krijgt: Earth (level 4, of 3 voor de Skyborne), Fire (10), Water (20), Air (30). Je hebt dat item in je tassen nodig voor alle totems van dat element. Houd het in je tassen, niet in de bank. Een vendor koopt het niet.
 - Voor level 20 heeft elke totem een eigen toets: Stoneskin (**Z**), Earthbind (**V**), Stoneclaw (**F**), Strength of Earth (**Shift-X**), Searing (**5**), Tremor (**Shift-F**).
 - Vanaf level 20 geeft het spel je een **totem bar**. Daarop kies je één totem per element. Dan zet één toets ze allemaal neer: **Ctrl-1** = Call of the Elements (20), **Ctrl-2** = Call of the Ancestors (30), **Ctrl-3** = Call of the Spirits (40). Elk zet tot 4 totems neer van zijn eigen pagina van de totem bar. Hij heeft een cast van 3 seconden en kost de mana van alle totems die hij neerzet.
 - **Shift-R** = Totemic Call (22): verplaatst je totems naar jou. Totemic Recall (20, blok D) haalt ze terug en geeft je een kwart van hun mana terug.
-Een **weapon buff** zet 60 minuten lang kracht op je wapen. Je hebt er één tegelijk. Rockbiter (1), Flametongue (10), Frostbrand (20) en Windfury (30) komen op je eigen Alt-toetsen (blok D). Kies degene die past bij hoe je speelt.]] },
+Een **weapon buff** zet 60 minuten lang kracht op je wapen. Je hebt er één tegelijk. Rockbiter (1), Flametongue (10), Frostbrand (20) en Windfury (30) komen op je eigen Alt-toetsen (blok D). Kies degene die past bij hoe je speelt. Sinds 10 nov werken Windfury Weapon en Windfury Totem samen (Blizzard).]] },
 		{ "Level 1-10: je knoppen", [[
 - **1** = Lightning Bolt (level 1): je belangrijkste aanvalsspell. Met het talent Stormstrike (op z'n vroegst 25) neemt Stormstrike toets 1 over, en gaat Lightning Bolt naar 3.
 - **C** = Healing Wave (1): je grote heal.
@@ -372,12 +378,14 @@ Weapon buff aan (blok D), Lightning Shield aan (Shift-Z). Searing Totem (5) neer
 - 12: Fire Nova op Shift-4, Purge op Shift-Q (haalt magie van een vijand af), Ancestral Spirit op F3 (brengt een dode vriend terug). 16: Cure Poison op Shift-C. 18: Tremor Totem op Shift-F (haalt fear, charm en sleep weg bij je groep).
 - 20: Ghost Wolf op R (cast van 3 seconden, alleen in de open lucht), Frost Shock op 4 (vertraagt), Lesser Healing Wave op F2 (snelle heal), Healing Stream Totem op F4 (uit een quest; healt je groep beetje bij beetje; heeft de Water Totem nodig), Call of the Elements op Ctrl-1.
 - 22: Cure Disease op Shift-V, Totemic Call op Shift-R. 30: Grounding Totem op X (vangt één schadelijke spell op die op jou of een groepslid in de buurt gericht is; geen spells op een gebied; heeft de Air Totem uit de quest van level 30 nodig), Call of the Ancestors op Ctrl-2. 32: Chain Lightning op Shift-1 (raakt meerdere vijanden).
+- 30: **Reincarnation**: als je doodgaat, kun je met een knop terugkomen waar je viel, met 20% health en mana. Het kost een **Ankh** (houd er een in je tassen; spelers melden dat je hem ook met de Reagent Economy-perk nodig hebt). Cooldown 1 uur.
+- 30: Astral Recall: brengt je naar de plek van je Hearthstone (cast van 10 seconden, niet in een gevecht). Cooldown 15 minuten, los van je Hearthstone.
 - 40: Chain Heal op Shift-2 (healt meerdere vrienden), Call of the Spirits op Ctrl-3.
 - Talents: Water Shield (neemt Shift-Z over), op z'n vroegst 20. Stormstrike op 1 (Lightning Bolt gaat dan naar 3) en Mana Tide Totem op F1, 25. Nature's Swiftness op Shift-3, 30. Riptide op Shift-F1, en Lightning Mastery of Rage of the Farseer op Q, 40.]] },
 		{ "Beginnersfouten", [[
 - Een shock gebruiken vlak voordat je moet interrupten. Earth Shock (E), Flame Shock (2) en Frost Shock (4) delen één cooldown van 6 seconden. Na Flame Shock heb je tot 6 seconden lang geen interrupt.
 - Fire Nova (Shift-4) indrukken zonder Fire-totem op de grond. Hij heeft een van je Fire-totems nodig (zoals Searing of Magma). Hij raakt de vijanden bij die totem, niet die bij jou.
-- Een totem neerzetten zonder zijn Totem-item. Elk element heeft een eigen Totem-item in je tassen nodig, uit een class-quest.
+- Een totem neerzetten zonder zijn Totem-item. Elk element heeft een eigen Totem-item in je tassen nodig (niet in de bank), uit een class-quest.
 - Casten in Ghost Wolf. Je spells zijn niet voor de wolf gemaakt. Ga eerst uit Ghost Wolf, cast dan.
 - De weapon buff vergeten. Hij duurt 60 minuten en staat niet op het blok: hij staat op je eigen Alt-toetsen (blok D).
 - Twee schilden verwachten. Zodra je Water Shield hebt, cast Shift-Z die, niet Lightning Shield.]] },

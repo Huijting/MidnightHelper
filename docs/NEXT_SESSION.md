@@ -17,12 +17,18 @@ dan Warlock/Paladin/Mage/Priest-gaten, Warrior/Rogue, Shaman/Druid. Find-categor
 Riding trainer) na de tekstrondes. Growl-waarschuwing naar Forever = keuze voor Rob (PetTauntProbe.lua staat NIET in
 de Forever-toc, GEMETEN).
 Stand (bijwerken bij elke commit):
-- STAP 4 HALF (Bouwchat 01-12 (4)): Warrior/Rogue-gaten in het ENGELS gebouwd (ForeverHowToPlay.lua, korte blokken +
-  COMMON-regel "healing potions via First Aid"), uit `C:\Users\RobHu\Tools\verhuizing\GATEN_WAR_ROGUE_2026-12-01.md`.
-  Fout gerepareerd: Rogue "You move at half speed" gold alleen rank 1 (DB2 1784-1787: -50/-40/-35/-30%). Bewust niet:
-  Redirect (niet bewezen leerbaar), tankwapen-snelheid, "vecht tegen geel/groen". ⚠️ NOG NIET VERTAALD (de 7 packs
-  tonen tot dan de oude tekst, incl. "half speed"). Shaman/Druid-rapport binnen
-  (`...\GATEN_SHAM_DRUID_2026-12-01.md`), nog niet gebouwd. Daarna één vertaalronde voor alle vier.
+- ✅ STAP 4 GEBOUWD (Bouwchat 01-12 (4)): Warrior/Rogue/Shaman/Druid-gaten + COMMON "healing potions via First Aid" in
+  ForeverHowToPlay.lua (korte blokken), uit `C:\Users\RobHu\Tools\verhuizing\GATEN_WAR_ROGUE_2026-12-01.md` en
+  `...\GATEN_SHAM_DRUID_2026-12-01.md`. Fout gerepareerd: Rogue "You move at half speed" gold alleen rank 1 (DB2
+  1784-1787: -50/-40/-35/-30%). Bewust niet: Redirect (niet bewezen leerbaar), tankwapen-snelheid, "vecht tegen
+  geel/groen", Earth Shock rank 1 als interrupt (Robs macrotest nodig), Flametongue/Windfury Totem (alleen gidsen),
+  Int/Natural Shapeshifter (gidsen oneens), Polymorph bij "een vorm bevrijdt je". Vertaald door 2× mh-writer (namen
+  uit de gamedata-cache). Open uit het Shaman-rapport: reagent-regel Water Breathing 131 → Shiny Fish Scales 17057 en
+  Water Walking 546 → Fish Oil 17058 (geen verkoper; generator forever_classvendors.py r.137 leest alleen BaseLevel = 0
+  voor die twee). Releasepoort: controleronde per class nog te doen.
+  Open uit de vertaalronde: frFR schrijft overal "Premiers soins" (spell 3273), maar het BEROEP heet in SkillLine
+  129/2942 frFR "Secourisme" (GEMETEN cache 71139) — pack-breed nakijken, ouder dan vandaag. deDE: Pick Lock-knop
+  "Schloss knacken" vs skill 1809 "Schlossknacken" (spell van Pick Lock zelf niet gemeten).
 - ✅ GEBOUWD (vaste ja; Rob via Sparring: "ja goed zo"): 3 fouten in "Wat druk je in". (1) ShortSitu toonde alleen de
   vraag → "Nog geen Rage?" las als "druk 1". Nu: de hele zin als er na de vraag meer dan 4 woorden staan (zonder
   spellnamen en haakjes). (2) HS_RAGE en BEAR_RAGE staan op het paneel onder "Volgorde nu" (data.orderNotes), niet in

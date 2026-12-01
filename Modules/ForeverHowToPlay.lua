@@ -88,6 +88,9 @@ local COMMON = {
 -- Same day, Warrior/Rogue + COMMON First Aid potions, from GATEN_WAR_ROGUE_2026-12-01.md (same folder). Fixed: Stealth
 -- "half speed" was only rank 1 (DB2 1784-1787: -50/-40/-35/-30%). Left out: Redirect (in client data, not proven
 -- learnable), tank weapon speed (3 guides, 3 answers), "fight yellow/green" (no source). Guides differ = said so.
+-- Same day, Shaman/Druid from GATEN_SHAM_DRUID_2026-12-01.md. Left out: Earth Shock rank 1 as interrupt (needs Rob's
+-- macro test), Flametongue/Windfury Totem stacking (guides only), Int/Natural Shapeshifter (guides differ), Polymorph
+-- in "a form frees you" (the spell text names it, but whether you can shift while sheeped is not measured).
 local CLASSES = {
 	DRUID = {
 		{ "What it does", [[
@@ -107,15 +110,18 @@ A **form** is one of those shapes. In a form, many of your keys do something els
 		{ "Simple order (caster)", [[
 Mark of the Wild (Shift-X) and Thorns (Shift-Z, from 6) on before a fight. Moonfire (2) first, then Wrath (1) until the enemy is dead. Low on health? Rejuvenation (F4) or Healing Touch (C).]] },
 		{ "What comes later", [[
+- 10: Teleport: Moonglade (block D). It is one way: back with your Hearthstone, or with the druid flight master in Nighthaven.
 - 12: Regrowth on F2 (quick heal). Revive on F3: brings a dead friend back, outside a fight only.
 - 16: Aquatic Form (from a quest) on R while you swim. 18: Faerie Fire on 5 (works in most forms, but not in Travel or Aquatic Form), Hibernate on Shift-Q.
-- 20: Cat Form (from a quest) on Ctrl-2, with Claw, Rip and Prowl; Shred you buy at your trainer. Feral Charge on E (a talent, 20 at the earliest). Starfire on 3. In a fight, F3 becomes Rebirth.
-- 30: Travel Form on R (for moving around), Tranquility on Q. 40: Dire Bear Form (replaces Bear Form on Ctrl-1), Innervate on F1.
+- 20: Cat Form (from a quest) on Ctrl-2, with Claw, Rip and Prowl; Shred you buy at your trainer. Feral Charge on E (a talent, 20 at the earliest). Starfire on 3. In a fight, F3 becomes Rebirth: it needs a seed (Maple Seed at first) and has a 30-minute cooldown.
+- Cat Form is not faster by itself. The talent Feral Swiftness makes it 15% or 30% faster. Dash (26): 50% faster for 15 seconds.
+- 30: Travel Form on R (40% faster, outdoors only; the guides say you can pick herbs without leaving it), Tranquility on Q. 40: Dire Bear Form (replaces Bear Form on Ctrl-1), Innervate on F1.
 - 44: Barkskin on Z, in every form.]] },
 		{ "Beginner mistakes", [[
 - Pressing a heal while you are in a form. Your heals only work in your normal shape, not in Bear, Cat, Aquatic or Travel Form. Leave the form first: press the same form key again (Ctrl-1 for the bear, Ctrl-2 for the cat). Or press **C**: in Bear or Cat Form it leaves the form and puts Rejuvenation on you (on the 12 x 4 layout, from level 36 in Bear Form **C** is Frenzied Regeneration: you stay a bear).
 - In Moonkin Form (a talent, level 40 at the earliest) your attack spells work, but your heals do not.
-- What does work in a form: potions, Barkskin, Faerie Fire and your race spell.]] },
+- What does work in a form: potions, Barkskin, Faerie Fire and your race spell.
+- Stuck in roots or slowed? Change into any form: that frees you.]] },
 	},
 	PALADIN = {
 		{ "What it does", [[
@@ -360,11 +366,11 @@ The Shaman casts lightning and fire, heals, and places totems. It can fight from
 The Shaman has no stances. **Ghost Wolf** (level 20, on R) is a form for running, but it does not change your keys.]] },
 		{ "Totems and weapon buffs", [[
 A **totem** is a small object you place on the ground. It helps you or your group, or hurts enemies, while it stands. Totems belong to four elements: Earth, Fire, Water and Air. You can have one totem of each element at a time. A new one replaces the old one.
-- Each element has a Totem item that you get from a class quest: Earth (level 4, or 3 for the Skyborne), Fire (10), Water (20), Air (30). You need that item in your bags for all totems of that element.
+- Each element has a Totem item that you get from a class quest: Earth (level 4, or 3 for the Skyborne), Fire (10), Water (20), Air (30). You need that item in your bags for all totems of that element. Keep it in your bags, not in the bank. A vendor does not buy it.
 - Before level 20, your totems each have their own key: Stoneskin (**Z**), Earthbind (**V**), Stoneclaw (**F**), Strength of Earth (**Shift-X**), Searing (**5**), Tremor (**Shift-F**).
 - From level 20 the game gives you a **totem bar**. On it you pick one totem per element. Then one key places them all: **Ctrl-1** = Call of the Elements (20), **Ctrl-2** = Call of the Ancestors (30), **Ctrl-3** = Call of the Spirits (40). Each one places up to 4 totems from its own page of the totem bar. It has a 3-second cast and costs the mana of all the totems it places.
 - **Shift-R** = Totemic Call (22): moves your totems to you. Totemic Recall (20, block D) takes them back and gives you a quarter of their mana back.
-A **weapon buff** puts power on your weapon for 60 minutes. You have one at a time. Rockbiter (1), Flametongue (10), Frostbrand (20) and Windfury (30) go on your own Alt keys (block D). Pick the one that fits how you play.]] },
+A **weapon buff** puts power on your weapon for 60 minutes. You have one at a time. Rockbiter (1), Flametongue (10), Frostbrand (20) and Windfury (30) go on your own Alt keys (block D). Pick the one that fits how you play. Since 10 Nov, Windfury Weapon and Windfury Totem work together (Blizzard).]] },
 		{ "Levels 1-10: your buttons", [[
 - **1** = Lightning Bolt (level 1): your main attack spell. With the Stormstrike talent (25 at the earliest), Stormstrike takes key 1 and Lightning Bolt moves to 3.
 - **C** = Healing Wave (1): your big heal.
@@ -385,12 +391,14 @@ Weapon buff on (block D), Lightning Shield on (Shift-Z). Searing Totem (5) down.
 - 12: Fire Nova on Shift-4, Purge on Shift-Q (removes magic from an enemy), Ancestral Spirit on F3 (brings a dead friend back). 16: Cure Poison on Shift-C. 18: Tremor Totem on Shift-F (removes fear, charm and sleep from your group).
 - 20: Ghost Wolf on R (3-second cast, outdoors only), Frost Shock on 4 (slows), Lesser Healing Wave on F2 (quick heal), Healing Stream Totem on F4 (from a quest; heals your group a little at a time; needs the Water Totem), Call of the Elements on Ctrl-1.
 - 22: Cure Disease on Shift-V, Totemic Call on Shift-R. 30: Grounding Totem on X (catches one harmful spell aimed at you or a group member nearby; not area spells; needs the Air Totem from the level 30 quest), Call of the Ancestors on Ctrl-2. 32: Chain Lightning on Shift-1 (hits several enemies).
+- 30: **Reincarnation**: when you die, a button lets you come back where you fell, with 20% health and mana. It costs an **Ankh** (keep one in your bags; players report you need it even with the Reagent Economy perk). Cooldown 1 hour.
+- 30: Astral Recall: takes you to your Hearthstone place (10-second cast, not in a fight). Cooldown 15 minutes, separate from your Hearthstone.
 - 40: Chain Heal on Shift-2 (heals several friends), Call of the Spirits on Ctrl-3.
 - Talents: Water Shield (takes over Shift-Z), 20 at the earliest. Stormstrike on 1 (Lightning Bolt then moves to 3) and Mana Tide Totem on F1, 25. Nature's Swiftness on Shift-3, 30. Riptide on Shift-F1, and Lightning Mastery or Rage of the Farseer on Q, 40.]] },
 		{ "Beginner mistakes", [[
 - Using a shock right before you need to interrupt. Earth Shock (E), Flame Shock (2) and Frost Shock (4) share one 6-second cooldown. After Flame Shock, there is no interrupt for up to 6 seconds.
 - Pressing Fire Nova (Shift-4) with no Fire totem down. It needs one of your Fire totems (like Searing or Magma). It hits the enemies near that totem, not the ones near you.
-- Placing a totem without its Totem item. Each element needs its own Totem item in your bags, from a class quest.
+- Placing a totem without its Totem item. Each element needs its own Totem item in your bags (not in the bank), from a class quest.
 - Casting in Ghost Wolf. Your spells are not made for the wolf. Leave Ghost Wolf first, then cast.
 - Forgetting the weapon buff. It lasts 60 minutes and it is not on the block: it is on your own Alt keys (block D).
 - Expecting two shields. Once you have Water Shield, Shift-Z casts that one, not Lightning Shield.]] },
