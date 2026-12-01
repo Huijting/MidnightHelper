@@ -14,6 +14,8 @@ LOOT_OPENED → GetLootSourceInfo(1) GameObject-GUID veld 6 = node-id + spelerpo
 `WorldMapFrame:GetCanvas()` (geen Blizzard-pinpools), alleen eigen beroepen, niet als GatherMate2 geladen is.
 Schakelaar `FGATHER_SW` in Quiet helpers (standaard uit), `/mh gather [on|off|clear]`. Offline 9/9 (scratch
 `gather_test.lua`). NIET getest: het tekenen op de kaart, en een ader (AFGELEID dezelfde weg). TESTLIJST 1 dec.
+🔴 Rob, 1 dec (via Sparring): *"We gaan alleen zelf verzamelen :)"* — geen externe node-data in MH, nu en later
+(IDEEEN.md "Forever beroepen (3)": waarom geen bron schoon is).
 
 ## ▶▶▶ 1 dec (Bouwchat 01-12): node-meting kruid gedaan (idee beroepen (3)); niets gebouwd
 

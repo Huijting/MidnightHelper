@@ -149,6 +149,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Gebouwd (1 dec): `Modules/ForeverGatherSpots.lua` (nieuw bestand: herstart). Eigen code; alleen Robs eigen metingen,
   geen data van Polestar, GatherLite, Forever Nodes of GatherMate2. Per account, samenvoegen binnen 1,2% van de kaart,
   max. 400 per kaart. Offline 9/9. Ader: zelfde weg, nog niet in het spel gemeten (TESTLIJST).
+- 🔴 **BESLIST 1 dec (Rob via Sparring 01-12, letterlijk: *"We gaan alleen zelf verzamelen :)"*): GEEN externe node-data
+  in MH, nu niet en later niet.** Onderzocht (Sparring): geen schone bron. pfQuest is MIT maar de data komt uit vMaNGOS
+  (GPL-2.0); MaNGOS Zero is CC BY-NC-SA; Questie, GatherMate2_Data, Wowhead en ForeverMapNotes vallen af. Forever heeft
+  bovendien nieuwe zones en nodes, en 4 kaarten met een andere verhouding. De code verandert niet: hij gebruikt al
+  alleen wat de speler zelf verzamelt.
 - Bron: Rob via Sparring 27-11, letterlijk: *"zoek al de 4 opties goed uit en begin met 2"*.
 - Uitkomst (27 nov): erts en kruiden kunnen, middel werk. GEMETEN: Forever heeft de events (UNIT_SPELLCAST_SUCCEEDED,
   LOOT_OPENED) en de kaart-API; de node-id staat in de GameObject-GUID (Robs eigen nodeProbe: 1731 = Copper Vein).
