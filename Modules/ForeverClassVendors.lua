@@ -292,7 +292,7 @@ end
 --- reagents of spells you know (Needs above), ammo with a bow, crossbow or gun, and a warlock's Soul Shards from level
 --- 10 (Drain Soul, the first shard spell, comes at 10: SpellLevels, see ForeverHowToPlay.lua). Same switch as the lines.
 --- { item, name, have, state = "red" | "low" | "ok", key = Find category or nil, kind = "shard" | "reagent" | "ammo" }
---- red = none (ammo: under one stack, 200); low = under LOW (5). AFGELEID limits, MH's own choice.
+--- red = none; low = under LOW (5; Hunter ammo: under one stack, 200; Warrior/Rogue ammo: under 20). AFGELEID limits, MH's own choice.
 local SOUL_SHARD = 6265 -- ItemSparse wowf 70862, docs/forever/CLIENT_NAMES_FOREVER_2026-11-07.md
 -- { spell, item }. 1 Dec 2026 (Sparring 01-12 for Rob, vaste ja): also Shaman Water Breathing 131 -> Shiny Fish Scales
 -- 17057 and Water Walking 546 -> Fish Oil 17058 (SpellReagents wowf 71139, GEMETEN by mh-research 1 Dec): no vendor sells
@@ -340,7 +340,9 @@ function ns.ForeverClassSupplies()
 		-- The ammo you use (ammo slot, else the kind you carry most of); only with none at all the best for your level.
 		best = using or best
 		out[#out + 1] = { item = best, name = best and (ItemName(best) or ("#" .. best)) or kind, have = have,
-			state = (have < STACK) and "red" or "ok", key = kind, kind = "ammo" }
+			-- Hunter (1 Dec 2026 late, controleronde Hunter B T6; Rob via Sparring 01-12: "advies"): red only at 0, orange
+			-- under one stack (200). Before, red under 200 turned red after the first shot of a fresh stack.
+			state = (have == 0 and "red") or (have < STACK and "low") or "ok", key = kind, kind = "ammo" }
 		-- 1 Dec 2026 (controleronde Warrior A T2 + B; Sparring for Rob: "ja"): a Warrior or Rogue only shoots to pull, so
 		-- one stack (200) is a Hunter number. For them: red at 0, orange under 20 (MH's own limit, AFGELEID), no stack hint.
 		if token == "WARRIOR" or token == "ROGUE" then

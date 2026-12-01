@@ -1211,7 +1211,7 @@ ns.ForeverDoNowDurText = DurText -- offline test
 -- 1 Dec 2026 (Rob via Sparring 01-12: Soul Shards, arrows or bullets "of eigenlijk voor alle soorten classes die iets
 -- belangrijks hebben" at the bottom, by gear, bag slots and money; "En ja op je vraag over die region-regel onderin"):
 -- one line above the money row, right-aligned, only what this character uses (ns.ForeverClassSupplies). Icon + count;
--- red = none (ammo: under one stack), orange = under 5. Mouse: name and count each, and how to get more; click = the
+-- red = none, orange = under 5 (Hunter ammo: under one stack, since 1 Dec late; Warrior/Rogue: under 20). Mouse: name and count each, and how to get more; click = the
 -- nearest seller in Find (the first red/orange one that has a seller). Own line: on the money row it does not fit (W 300).
 local SUP_COLOR = { red = "|cffff4040", low = "|cffff9933", ok = "|cffffffff" }
 
@@ -1251,7 +1251,7 @@ local function SupEnter(self)
 			GameTooltip:AddLine(ns:L("FDONOW_SUP_SHARD_HINT"), 0.7, 0.7, 0.7, true)
 		elseif e.hint and e.state ~= "ok" then
 			GameTooltip:AddLine(ns:L(e.hint), 0.7, 0.7, 0.7, true)
-		elseif e.kind == "ammo" and e.state == "red" and not e.puller then
+		elseif e.kind == "ammo" and e.state ~= "ok" and not e.puller then
 			GameTooltip:AddLine(ns:L("FDONOW_SUP_AMMO_LOW"), 0.7, 0.7, 0.7, true)
 		end
 	end

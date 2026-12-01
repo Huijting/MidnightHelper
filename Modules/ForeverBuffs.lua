@@ -376,6 +376,11 @@ local function DemonAdvice(ignoreShard)
 				return "Summon Imp", "MBUFF_PET_WHY_GROUP"
 			end
 		elseif ignoreShard or ItemCount(SOUL_SHARD) > 0 then
+			-- 1 Dec 2026 late (controleronde Warlock A T8; Rob via Sparring 01-12: "advies"): from 20 the guides also let
+			-- the Succubus or Incubus tank alone, so the line says so once you have one.
+			if BestRank("Summon Succubus") or BestRank("Summon Incubus") then
+				return "Summon Voidwalker", "MBUFF_PET_WHY_SOLO_SUCC"
+			end
 			return "Summon Voidwalker", "MBUFF_PET_WHY_SOLO"
 		elseif imp then
 			return "Summon Imp", "MBUFF_PET_WHY_NOSHARD"

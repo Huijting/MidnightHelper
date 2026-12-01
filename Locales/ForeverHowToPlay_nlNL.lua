@@ -188,15 +188,15 @@ De Hunter schiet van een afstand met een ranged wapen, en heeft vanaf level 10 e
 - **2** = Serpent Sting (4): schade over een paar seconden.
 - Aspect of the Monkey (4) komt op je eigen Alt-toetsen (blok D). Een **aspect** is een buff op jezelf die werkt als een stance. Je kunt maar één aspect tegelijk ophebben.
 - **3** = Arcane Shot (6): instant schot. Cooldown 6 seconden.
-- **1** = Hunter's Mark (6): zet hem één keer op de vijand, als eerste druk van een gevecht. Vanaf dan staat hij op toets 1 (zie Auto Shot hierboven; met "Toetsen ruilen" uit blijft hij op Shift-Z). De gidsen verschillen over wanneer: sommige openen er elk gevecht mee, andere bewaren hem voor vijanden die 3 of 4 schoten of meer nodig hebben (hij kost mana).
+- **1** = Hunter's Mark (6): zet hem één keer op de vijand, als eerste druk van een gevecht. Vanaf dan staat hij op toets 1 (zie Auto Shot hierboven; met "Toetsen ruilen" uit blijft hij op Shift-Z). De gidsen verschillen over wanneer: sommige openen er elk gevecht mee, andere slaan hem over bij vijanden die toch al snel doodgaan (hij kost mana).
 - **Shift-Q** = Concussive Shot (8): vertraagt de vijand.
 - **Shift-R** = Aspect of the Hawk (10): je belangrijkste aspect.
 - **Level 10, pet-quests:** je leert Tame Beast, Call Pet en Dismiss Pet; de quest daarna (Training the Beast) geeft Revive Pet en Feed Pet. **F4** = Call Pet (haalt je pet), **F3** = Revive Pet (brengt een dode pet terug). Tame Beast heeft geen toets; die gebruik je buiten een gevecht.
 - Vanaf dan heeft je pet drie toetsen: **Ctrl-1** = val je target aan, **Ctrl-2** = volg mij, **Ctrl-3** = blijf waar je bent.]] },
 		{ "Je pet", [[
 Je **pet** is een dier dat je temt vanaf level 10 (class-quests). Hij vecht naast je en houdt de vijand bezig terwijl jij schiet.
-- Welk dier? Jouw keuze: de gidsen verschillen. Een kat (Claw): de meeste schade. Een zwijn of een beer: het veiligst, die kunnen veel klappen hebben. Een wolf (Furious Howl): goed in een groep.
-- Tem een dier dicht bij je eigen level. Een pet krijgt 25% van jouw XP, alleen van vijanden die jou XP geven (groen of hoger), en niets van quests.
+- Welk dier? Jouw keuze: de gidsen verschillen. Een kat of een raptor (allebei Claw): de meeste schade. Een zwijn of een beer: het veiligst, die kunnen veel klappen hebben. Een wolf (Furious Howl): goed in een groep.
+- Tem een dier dicht bij je eigen level. Een dier boven je level lukt niet: het spel zegt dan "too high level for you to tame". Een pet krijgt 25% van jouw XP, alleen van vijanden die jou XP geven (groen of hoger), en niets van quests.
 - Veilig temmen: Tame Beast duurt 20 seconden. Al die tijd heb je geen armor, en het kost 60% van je basis-mana. Let het dier niet meer op jou (bijvoorbeeld omdat iets anders het raakt), dan mislukt het temmen. Begin met volle mana en zonder andere vijand in de buurt.
 - Voer hem (Feed Pet, buiten een gevecht) meteen na het temmen, want een nieuwe pet is erg ongelukkig, en opnieuw nadat hij dood is geweest. Een blije pet doet meer schade. Dismiss Pet maakt hem een beetje minder blij.
 - Pet dood? Revive Pet duurt 10 seconden en kost al je basis-mana, en de pet komt terug met 15% health. Doe het na het gevecht, en voer hem daarna.
@@ -208,7 +208,7 @@ Aspect of the Monkey aan (vanaf 4, blok D) tot je Aspect of the Hawk hebt. Hunte
 		{ "Wat er later komt", [[
 - 6: Hunter's Mark neemt toets 1 over, en Auto Shot gaat naar Shift-Z (tenzij je "Toetsen ruilen" hebt uitgezet). MH zegt het één keer als het gebeurt.
 - 10: Feed Pet en Dismiss Pet staan niet op het blok (je gebruikt ze buiten een gevecht); zet ze op je eigen balk. Hetzelfde voor Scare Beast (14).
-- 10: je pet (zie "Je pet"). Wil je later een ander dier? Zet je pet eerst in de stal bij een Stable Master (Dismiss Pet is niet genoeg).
+- 10: je pet (zie "Je pet", op het tabblad Je toetsen). Wil je later een ander dier? Zet je pet eerst in de stal bij een Stable Master (Dismiss Pet is niet genoeg).
 - 12: Distracting Shot op F (laat de vijand jou aanvallen), Mend Pet op F2 (healt je pet), Wing Clip op Shift-F.
 - 16: Immolation Trap op Shift-2, Mongoose Bite op Shift-C (alleen nadat jij een dodge doet). 18: Multi-Shot op Shift-1.
 - 20: Aimed Shot op 4 (je grote schot), Aspect of the Cheetah op R (snel rennen; alleen om te reizen: raakt iets je, dan ben je 4 seconden dazed), Disengage op Z, Freezing Trap op V.

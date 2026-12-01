@@ -147,6 +147,16 @@ Vertalen: enUS + nlNL zelf, de 5 packs + it via één mh-writer-batch aan het ei
   mana het probleem is; paneel en tekst gelijk. "half of your mana keeps coming back" → duidelijker. "Step back before
   you cast" bij meer vijanden → toevoegen.
 - Overige keuzes in dit blok (Priest/Rogue/Shaman/Druid): volgens de regels hierboven.
+STAND Bouwchat 01-12 (7) (bijwerken per commit; enUS + nlNL zelf, de 5 packs nog NIET vertaald):
+- ✅ Hunter: Hunter's Mark "others skip it on enemies that will die soon"; "a cat or a raptor (both have Claw)" (DB2
+  SkillLineAbility 217 Raptor ↔ 16827 Claw, GEMETEN); koker "Keep … until you have a better one"; temmen boven je level
+  kan niet (GlobalStrings 12194 PETTAME_TOOHIGHLEVEL, GEMETEN; de grens "boven je level" zelf AFGELEID); slaapzak
+  "top of Thoradin's Wall … climb up from the Hillsbrad side, over a cart" (Zygor Forever GEMETEN: Arathi 22.48,24.13,
+  kar Hillsbrad 87.58,47.88); "(see "Your pet", on the Your keys tab)"; Hunter-munitie rood bij 0, oranje onder 200
+  (ForeverClassVendors). Afleren/aanvalssnelheid = testpunt.
+- ✅ Warlock: "No stone … makes one" noemt alleen nog de toets van MH's healthstone-MACRO (ForeverHowToPlay ~r.1340);
+  demon-regel MBUFF_PET_WHY_SOLO_SUCC zodra je Succubus/Incubus hebt; FWIW_BAGS_B "the guides say soul bags fit too".
+  Felsteed = testpunt met de /run uit rapport A.
 
 ### 🗳️ Keuzes voor Rob (controleronde) — Sparring legt ze hem voor
 Hunter (elk door één helper gevonden, niet gerepareerd):

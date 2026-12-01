@@ -201,15 +201,15 @@ The Hunter shoots from a distance with a ranged weapon, and from level 10 has a 
 - **2** = Serpent Sting (4): damage over a few seconds.
 - Aspect of the Monkey (4) goes on your own Alt keys (block D). An **aspect** is a stance-like buff on yourself. Only one aspect can be on at a time.
 - **3** = Arcane Shot (6): instant shot. Cooldown 6 seconds.
-- **1** = Hunter's Mark (6): put it on the enemy once, as the first press of a fight. From then on it is on key 1 (see Auto Shot above; with "Swap keys" off it stays on Shift-Z). The guides differ on when: some open every fight with it, others keep it for enemies that need 3 or 4 shots or more (it costs mana).
+- **1** = Hunter's Mark (6): put it on the enemy once, as the first press of a fight. From then on it is on key 1 (see Auto Shot above; with "Swap keys" off it stays on Shift-Z). The guides differ on when: some open every fight with it, others skip it on enemies that will die soon (it costs mana).
 - **Shift-Q** = Concussive Shot (8): slows the enemy.
 - **Shift-R** = Aspect of the Hawk (10): your main aspect.
 - **Level 10, pet quests:** you learn Tame Beast, Call Pet and Dismiss Pet; the quest after them (Training the Beast) gives Revive Pet and Feed Pet. **F4** = Call Pet (brings your pet), **F3** = Revive Pet (brings a dead pet back). Tame Beast has no key; you use it outside a fight.
 - From then on your pet has three keys: **Ctrl-1** = attack your target, **Ctrl-2** = follow you, **Ctrl-3** = stay where it is.]] },
 		{ "Your pet", [[
 Your **pet** is an animal you tame from level 10 (class quests). It fights next to you and keeps the enemy busy while you shoot.
-- Which animal? Your choice: the guides differ. A cat (Claw): the most damage. A boar or a bear: the safest, they take a lot of hits. A wolf (Furious Howl): good in a group.
-- Tame an animal close to your own level. A pet gets 25% of your XP, only from enemies that give you XP (green or higher), and none from quests.
+- Which animal? Your choice: the guides differ. A cat or a raptor (both have Claw): the most damage. A boar or a bear: the safest, they take a lot of hits. A wolf (Furious Howl): good in a group.
+- Tame an animal close to your own level. One above your level cannot be tamed: the game says "too high level for you to tame". A pet gets 25% of your XP, only from enemies that give you XP (green or higher), and none from quests.
 - Taming safely: Tame Beast takes 20 seconds. All that time you have no armor, and it costs 60% of your base mana. If the animal stops paying attention to you (for example because something else hits it), taming fails. Start with full mana and no other enemy near.
 - Feed it (Feed Pet, outside a fight) right after taming, because a new pet is very unhappy, and again after it died. A happy pet does more damage. Dismiss Pet makes it a little less happy.
 - Pet dead? Revive Pet takes 10 seconds and all your base mana, and the pet comes back with 15% health. Do it after the fight, then feed it.
@@ -221,7 +221,7 @@ Aspect of the Monkey on (from 4, block D) until you have Aspect of the Hawk. Hun
 		{ "What comes later", [[
 - 6: Hunter's Mark takes key 1, and Auto Shot moves to Shift-Z (unless you switched "Swap keys" off). MH tells you once when it happens.
 - 10: Feed Pet and Dismiss Pet are not on the block (you use them outside a fight); put them on your own bar. The same for Scare Beast (14).
-- 10: your pet (see "Your pet"). Want another animal later? Put your pet in the stable at a Stable Master first (Dismiss Pet is not enough).
+- 10: your pet (see "Your pet", on the Your keys tab). Want another animal later? Put your pet in the stable at a Stable Master first (Dismiss Pet is not enough).
 - 12: Distracting Shot on F (makes the enemy attack you), Mend Pet on F2 (heals your pet), Wing Clip on Shift-F.
 - 16: Immolation Trap on Shift-2, Mongoose Bite on Shift-C (only after you dodge). 18: Multi-Shot on Shift-1.
 - 20: Aimed Shot on 4 (your big shot), Aspect of the Cheetah on R (run fast; only for travel: when something hits you, you are dazed for 4 seconds), Disengage on Z, Freezing Trap on V.
@@ -1338,6 +1338,18 @@ local function StoneLines(token)
 			end
 		end
 		local mk = makeId and C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(makeId)
+		-- 1 Dec 2026 late (controleronde Warlock A F4; Rob via Sparring 01-12: "advies"): only MH's healthstone MACRO
+		-- makes a stone when you have none. A plain Healthstone item button on a bar does nothing then, so that key is
+		-- never named here; without the macro on a bar the line names no key.
+		short, raw = nil, nil
+		if next(macroNames) and GetActionText then
+			short, raw = ns.LiveKeyForAction(function(slot, kind)
+				if kind == "macro" then
+					local t = GetActionText(slot)
+					return t and macroNames[t]
+				end
+			end)
+		end
 		if mk then
 			local k = { name = mk, show = makeId, short = (raw and short) or "", code = "" }
 			if raw then
