@@ -6891,6 +6891,15 @@ ns._mhLocales.enUS = {
 	-- 1 Dec 2026: ForeverGatherSpots.lua (off by default).
 	FGATHER_SW = "My gathering spots on the map",
 	FGATHER_SW_DESC = "Remembers every spot where you pick a herb or mine a vein yourself, and shows those spots as small dots on the world map (green herbs, orange ore), only for your own gathering professions. For all your characters. Off when GatherMate2 is running. /mh gather shows what is remembered.",
+	-- 1 Dec 2026: the gathering loop (ForeverGatherSpots.lua, button in /mh skillup).
+	FGATHER_ROUTE_BTN = "Gathering loop",
+	FGATHER_ROUTE_STOP_BTN = "Stop the loop",
+	FGATHER_ROUTE_SPOT_H = "Herb spot",
+	FGATHER_ROUTE_SPOT_M = "Ore spot",
+	FGATHER_ROUTE_START_FMT = "Gathering loop: %d spots you can gather on this map. The arrow points at the nearest one and moves on when you get there.",
+	FGATHER_ROUTE_FEW_FMT = "Only %d spots known here yet. Gather more and the loop grows.",
+	FGATHER_ROUTE_NONE = "No spots you can gather on this map yet. Gather a few first, with \"My gathering spots on the map\" on.",
+	FGATHER_ROUTE_STOPPED = "Gathering loop stopped.",
 	FTRAVEL_FORGOTTEN_COAST = "the Forgotten Coast",
 	FDG_STRAT_6_D3 = "In Classic the Scarlet Bastion door needs The Scarlet Key from the Scarlet Monastery Library, or a rogue's Lockpicking; bring one to be safe.",
 	FDG_ST_1_D1 = "Optional: he only rises in the pool of the Pit of Refuse after you click the six shrines around it in the right order: south, north, southwest, southeast, northwest, northeast.",

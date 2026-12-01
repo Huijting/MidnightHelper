@@ -5,6 +5,22 @@
 meer vijanden, When needed, class-quest-regel), pijl volgt de keten, trainer-melding (Cat Form → Shred), Train all tweede
 klik, beroepen-tools één keer. CurseForge → project → Description → Markdown → alles vervangen → opslaan.
 
+## ▶▶▶ 1 dec (Bouwchat 01-12): verzamelrondje + meegestuurde plekken (HERSTART: nieuw bestand; geen tag)
+
+- Rob via Sparring (letterlijk in IDEEEN.md): routeplanner voor Mining/Herbalism met een knop, en zijn plekken bij een
+  update meesturen, "niet in plaats van".
+- Rondje: `ForeverGatherSpots.lua` (Candidates/Pick/Advance/RouteTick), pijl-owner `gather` (groen, NativeArrow
+  OWNER_STYLE; NIET in de loslaat-bij-aankomst-lijst: het rondje gaat zelf door). Dichtstbijzijnde niet-bezochte plek
+  op de huidige kaart; skillfilter via `FOREVER_NODE_SKILL` (onbekende node = mag); 15 yd = door, pluk binnen 40 yd =
+  door; bezocht telt 600 s; alles bezocht → langst geleden. Neemt een andere route de pijl, dan stopt het rondje stil
+  en laat die pijl met rust. Knop `f.loop` in `/mh skillup` (plek van de route-knop). `/mh gather route herb|ore`, `stop`.
+- Meesturen: `Modules/ForeverGatherSeed.lua` (beide toc's, vóór GatherSpots; nu LEEG), `tools/build_gather_seed.py`
+  (proefrun GEMETEN: Robs SV 3 spots op 1411). `SpotsOn(map)` telt seed op bij eigen plekken (dubbel binnen 1,2% = één
+  plek), schrijft nooit in `ns.db`. `clear` wist alleen eigen plekken. Stap in RELEASE_CHECKLIST §1.
+- Teksten: 8 sleutels FGATHER_ROUTE_* in enUS, nlNL, de/fr/es/pt/ru (ForeverClassQuests_*); de/fr/es/pt/ru zijn door
+  ons vertaald, niet nagekeken door een moedertaalspreker. itIT valt terug op Engels (zoals FGATHER_SW).
+- Offline: gather_test 9/9, gather_map_test 24/24 GEMETEN. De knop en de pijl in het spel: NIET getest.
+
 ## ▶▶▶ 1 dec (Bouwchat 01-12): ronde stipjes + skill-balk bij de verzamelberoepen (`/reload`; geen tag)
 
 - Rob: a7280c8 werkt met én zonder OpenMap (screenshots via Sparring). De laag-reparatie was dus de oplossing

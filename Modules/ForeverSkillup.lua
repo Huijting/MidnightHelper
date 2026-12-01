@@ -811,6 +811,25 @@ local function Build()
 		Fill()
 	end)
 	f.full:Hide()
+	-- 1 Dec 2026 (Rob via Sparring 01-12: "Kunnen we hier ook een routeplanner voor maken? Voor de mining en voor
+	-- herbalism. Zodat we daar een knop voor kunnen maken."): the gathering loop, in the slot of the route button (which a
+	-- gathering profession does not show). ForeverGatherSpots.lua does the walking; this only starts and stops it.
+	f.loop = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+	f.loop:SetSize(LEFT_W, 24)
+	f.loop:SetPoint("TOPLEFT", 20, -50 - 9 * 28 - 6)
+	f.loop:SetScript("OnClick", function(self)
+		local kind = self.kind
+		if not kind then
+			return
+		end
+		if ns.ForeverGatherRouteKind and ns.ForeverGatherRouteKind() == kind then
+			ns.ForeverGatherRouteStop()
+		elseif ns.ForeverGatherRouteStart then
+			ns.ForeverGatherRouteStart(kind)
+		end
+		Fill()
+	end)
+	f.loop:Hide()
 	-- 27 Nov 2026 (Rob via Sparring 27-11: "Kunnen we dat eenvoudiger uitleggen?" → "Ja, das klappt so."): the route
 	-- view opens with a bar "62 / 300" (marks at the trainer moments) and one big line with what you do NOW. In the
 	-- scrolling text frame, so links in the big line answer too. (Here, after the popup registration: lint [25].)
@@ -1694,6 +1713,13 @@ Fill = function()
 	local gather = IsGather(selected)
 	f.mode:SetText(ns:L(whole and "FSROUTE_BTN_NEXT" or "FSROUTE_BTN_WHOLE"))
 	f.mode:SetShown(selected ~= nil and not gather)
+	local loopKind = (selected == "HERBALISM" and "H") or (selected == "MINING" and "M") or nil
+	f.loop.kind = loopKind
+	f.loop:SetShown(loopKind ~= nil and ns.ForeverGatherRouteStart ~= nil)
+	if loopKind then
+		local running = ns.ForeverGatherRouteKind and ns.ForeverGatherRouteKind() == loopKind
+		f.loop:SetText(ns:L(running and "FGATHER_ROUTE_STOP_BTN" or "FGATHER_ROUTE_BTN"))
+	end
 	local simple = whole and selected and not gather and RouteSimple(selected, mine)
 	f.full:SetShown(simple and true or false)
 	f.full:SetText(ns:L(ns.db and ns.db.skillupRouteList and "FSROUTE_BTN_LIST_HIDE" or "FSROUTE_BTN_LIST_SHOW"))

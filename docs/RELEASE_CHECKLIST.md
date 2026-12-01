@@ -28,6 +28,12 @@ Plus: archiveer een Markdown-kopie in **`docs/CURSEFORGE_<ver>.md`** (plak-klaar
 de CF-pagina met de hand moeten bijwerken), en check of **`CURSEFORGE_DESCRIPTION.md`**
 (evergreen paginabeschrijving) nog klopt met de nieuwe tabs/features.
 
+📌 **Verzamelplekken meesturen (Forever, sinds 1 dec 2026).** Rob: *"de gegevens die ik bijvoorbeeld al verzameld
+heb, toevoegen aan degene die eventueel een andere user al heeft ... En dan natuurlijk niet in plaats van"*. Na Robs
+release-go, vóór de tag: zorg dat Rob in Forever een `/reload` heeft gedaan (dan staat zijn SV op schijf), dan
+`run build_gather_seed` (proefrun: tellingen), dan `run build_gather_seed --write` → `Modules/ForeverGatherSeed.lua`.
+Alleen kaart, soort, node-id en plek; niets over Rob. MH telt die plekken op bij die van de speler, nooit in plaats van.
+
 ### 🔴 Alleen wat spelers gebruiken (Rob, 11 nov 2026)
 
 `RELEASE_NOTES.md`, `docs/CURSEFORGE_<ver>.md` en de in-game `CHANGELOG_<ver>_*` noemen **alleen wat een speler zelf

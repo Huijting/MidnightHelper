@@ -26,6 +26,19 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever: verzamelrondje voor Mining en Herbalism + plekken meesturen met een update (wens van Rob, 1 dec) — ✅ JA, GEBOUWD 1 dec, wacht op test
+- Bron: Rob via Sparring 01-12, letterlijk: *"Kunnen we hier ook een routeplanner voor maken? Voor de mining en voor
+  herbalism. Zodat we daar een knop voor kunnen maken. En kunnen wij, wanneer we een update uitsturen, de gegevens die
+  ik bijvoorbeeld al verzameld heb, toevoegen aan degene die eventueel een andere user al heeft. Zodat, mocht ik
+  voorlopen, dat ze dat vast krijgen. En dan natuurlijk niet in plaats van, want als iemand beter is dan ik, dan moet
+  het natuurlijk niet andersom gebeuren. Dan moet dat niet weggehaald worden."* Op het plan van Sparring: "ja".
+- Gebouwd (1): knop "Gathering loop" in `/mh skillup` bij Herbalism en Mining (en `/mh gather route herb|ore`, `stop`).
+  De pijl wijst steeds de dichtstbijzijnde plek op deze kaart die je skill aankan; op 15 yd of na plukken door naar de
+  volgende. Een plek telt 10 minuten als bezocht. Werkt ook met de stipjes-schakelaar uit (alleen lezen).
+- Gebouwd (2): `Modules/ForeverGatherSeed.lua` (nu leeg) + `tools/build_gather_seed.py`. MH telt die plekken op bij je
+  eigen plekken, vervangt of wist nooit iets. Vullen gebeurt bij een release, op Robs go (RELEASE_CHECKLIST).
+- Spel: F. Voor wie: N + V (AFGELEID).
+
 ### Forever dungeons van binnen: jouw quests + welke baas jouw quest-item laat vallen (idee uit Polestar 0.4.4, 1 dec) — ✅ JA, stap 1 GEBOUWD 1 dec, wacht op test
 - Bron: Rob via Sparring 01-12, letterlijk: *"4 en 1+2 ja"* en *"de polestar vragen mogen al wel behandeld worden"*.
   Idee gezien in Polestar 0.4.4 (GPLv3): alleen het idee, geen code, tekst, opmaak of data.

@@ -39,6 +39,7 @@ local LOOT_WINDOW = 5 -- seconds between the gather cast and the loot window
 local lastCast -- { kind = "H"/"M", t = GetTime(), spell = id }
 local why = "nothing gathered yet this session"
 local added = 0
+local ownVersion = 0 -- +1 on every change to the own list (the merge cache below keys off it)
 
 local function On()
 	return type(ns.db) == "table" and ns.db.foreverGatherOn == true
@@ -137,7 +138,74 @@ local function Remember(kind, node, map, x, y)
 	end
 	list[#list + 1] = Pack(kind, node, x, y, 1)
 	added = added + 1
+	ownVersion = ownVersion + 1
 	return "new spot"
+end
+
+--------------------------------------------------------------------------------
+-- Shipped spots (1 Dec 2026, Rob via Sparring 01-12: "de gegevens die ik bijvoorbeeld al verzameld heb, toevoegen aan
+-- degene die eventueel een andere user al heeft ... En dan natuurlijk niet in plaats van"). ns.FOREVER_GATHER_SEED
+-- (Modules/ForeverGatherSeed.lua, made by tools/build_gather_seed.py from Rob's own SavedVariables) is read-only and
+-- only ADDED at view time: the player's own list is never written, replaced or thinned by it. A shipped spot within
+-- MERGE of an own spot of the same node is the same spot and not shown twice.
+--------------------------------------------------------------------------------
+local seedCache = {} -- [map] = { ver = ownVersion, list = merged, own = n, extra = n }
+
+local function OwnMaps()
+	return (type(ns.db) == "table" and ns.db.foreverGather and ns.db.foreverGather.maps) or {}
+end
+
+--- Own spots of a map plus the shipped ones that are not already there. Returns list, own count, shipped added.
+local function SpotsOn(map)
+	local own = OwnMaps()[map] or {}
+	local seed = ns.FOREVER_GATHER_SEED and ns.FOREVER_GATHER_SEED[map]
+	if not (seed and #seed > 0) then
+		return own, #own, 0
+	end
+	local c = seedCache[map]
+	if c and c.ver == ownVersion and c.own == #own then
+		return c.list, c.own, c.extra
+	end
+	local out = {}
+	local mine = {}
+	for i, s in ipairs(own) do
+		out[i] = s
+		local k, nd, x, y = Unpack(s)
+		if k then
+			mine[#mine + 1] = { k, nd, x, y }
+		end
+	end
+	local extra = 0
+	for _, s in ipairs(seed) do
+		local k, nd, x, y = Unpack(s)
+		if k then
+			local dup = false
+			for _, o in ipairs(mine) do
+				if o[1] == k and o[2] == nd and (o[3] - x) ^ 2 + (o[4] - y) ^ 2 <= MERGE * MERGE then
+					dup = true
+					break
+				end
+			end
+			if not dup then
+				out[#out + 1] = s
+				extra = extra + 1
+			end
+		end
+	end
+	seedCache[map] = { ver = ownVersion, list = out, own = #own, extra = extra }
+	return out, #own, extra
+end
+
+--- Every map that has own or shipped spots.
+local function AllMaps()
+	local set = {}
+	for m in pairs(OwnMaps()) do
+		set[m] = true
+	end
+	for m in pairs(ns.FOREVER_GATHER_SEED or {}) do
+		set[m] = true
+	end
+	return set
 end
 
 local ev = CreateFrame("Frame")
@@ -156,16 +224,24 @@ ev:SetScript("OnEvent", function(_, event, a1, a2, a3)
 		return
 	end
 	-- LOOT_OPENED
-	if not On() then
-		why = "loot window seen, but the switch is off (Quiet helpers)"
-		return
-	end
 	if not (lastCast and GetTime() - lastCast.t <= LOOT_WINDOW) then
-		why = "loot window, but no Herbalism/Mining cast in the 5 s before it"
+		if not On() then
+			why = "loot window seen, but the switch is off (Quiet helpers)"
+		else
+			why = "loot window, but no Herbalism/Mining cast in the 5 s before it"
+		end
 		return
 	end
 	local kind = lastCast.kind
 	lastCast = nil
+	-- The gathering loop moves on after a pick, also with the switch off (it only reads spots).
+	if ns.ForeverGatherRouteGathered then
+		pcall(ns.ForeverGatherRouteGathered, kind)
+	end
+	if not On() then
+		why = "gathered, but the switch is off (Quiet helpers): spot not remembered"
+		return
+	end
 	local guid
 	if GetLootSourceInfo then
 		local ok, g = pcall(GetLootSourceInfo, 1)
@@ -351,7 +427,6 @@ Draw = function()
 		return
 	end
 	local kinds = Kinds()
-	local maps = (ns.db.foreverGather and ns.db.foreverGather.maps) or {}
 	local w, h = canvas:GetWidth() or 0, canvas:GetHeight() or 0
 	if w <= 0 or h <= 0 then
 		VIEW.why = "the canvas has no size yet (tried again in a moment)"
@@ -372,8 +447,8 @@ Draw = function()
 	if stitched then
 		VIEW.mode = "OpenMap"
 		VIEW.why = ("OpenMap shows its stitched map (OpenMapAPI.IsStitched); spots placed via WorldFromMap/MapFromWorld on map %d"):format(map)
-		for spotMap, list in pairs(maps) do
-			for _, str in ipairs(list) do
+		for spotMap in pairs(AllMaps()) do
+			for _, str in ipairs((SpotsOn(spotMap))) do
 				local k, _, x, y = Unpack(str)
 				if k and kinds[k] and i < DRAW_CAP then
 					local okU, u, v = pcall(api.WorldFromMap, spotMap, x, y)
@@ -389,7 +464,7 @@ Draw = function()
 	else
 		VIEW.mode = "Blizzard"
 		VIEW.why = api and "OpenMap is loaded but shows Blizzard's own map now" or "Blizzard's world map (no OpenMap)"
-		for _, str in ipairs(maps[map] or {}) do
+		for _, str in ipairs((SpotsOn(map))) do
 			local k, _, x, y = Unpack(str)
 			if k and kinds[k] and i < DRAW_CAP then
 				Put(k, x, y)
@@ -497,8 +572,8 @@ local function MiniDraw()
 		MINI.why = "no position here (instance?)"
 		return
 	end
-	local list = ns.db.foreverGather and ns.db.foreverGather.maps and ns.db.foreverGather.maps[map]
-	if not (list and #list > 0) then
+	local list = SpotsOn(map)
+	if #list == 0 then
 		MINI.why = ("no spots remembered on map %d"):format(map)
 		return
 	end
@@ -579,7 +654,215 @@ miniBoot:SetScript("OnEvent", function()
 end)
 
 --------------------------------------------------------------------------------
--- /mh gather [on | off | clear]
+-- Gathering loop (1 Dec 2026, Rob via Sparring 01-12: "Kunnen we hier ook een routeplanner voor maken? Voor de mining
+-- en voor herbalism. Zodat we daar een knop voor kunnen maken."). A loop past the known spots (own + shipped) on the
+-- map you are on, only nodes your skill can gather (ForeverNodeSkillData.lua; a node it does not know counts as
+-- gatherable). Always the nearest spot not visited in the last REVISIT seconds; when all were, the one visited longest
+-- ago. MH's arrow (owner "gather", NativeArrow.lua) points; MH moves on at ARRIVE yards, or after a pick near the spot.
+-- Works with the spots switch off too: it only reads. /mh gather prints the route's state and the reason.
+--------------------------------------------------------------------------------
+local ARRIVE = 15 -- yards: close enough to see whether the node is there
+local NEAR_PICK = 40 -- yards: a pick this close to the target counts as "done here"
+local REVISIT = 600 -- seconds before a visited spot counts as fresh again (nodes respawn)
+local FEW = 5
+local PROF_OF = { H = "HERBALISM", M = "MINING" }
+local ROUTE = { why = "not started", visited = {} }
+
+local function Yards(map, x1, y1, x2, y2)
+	local wide, high = MapYards(map)
+	if not wide then
+		return nil
+	end
+	return math.sqrt(((x1 - x2) * wide) ^ 2 + ((y1 - y2) * high) ^ 2)
+end
+
+--- The spots of this kind on this map that this character's skill can gather; also how many it cannot yet.
+local function Candidates(kind, map)
+	local mine = ns.ForeverMyProfessions and ns.ForeverMyProfessions() or {}
+	local p = mine[PROF_OF[kind]]
+	local rank = p and p.rank
+	local out, tooHigh = {}, 0
+	for _, s in ipairs((SpotsOn(map))) do
+		local k, nd, x, y = Unpack(s)
+		if k == kind then
+			local need = ns.FOREVER_NODE_SKILL and ns.FOREVER_NODE_SKILL[nd]
+			if need and rank and need > rank then
+				tooHigh = tooHigh + 1
+			else
+				out[#out + 1] = { node = nd, x = x, y = y, need = need,
+					key = ("%d:%d:%d"):format(nd, math.floor(x * 1000 + 0.5), math.floor(y * 1000 + 0.5)) }
+			end
+		end
+	end
+	return out, tooHigh
+end
+
+--- The next spot from where the player stands, or nil.
+local function Pick(map, px, py)
+	local c, tooHigh = Candidates(ROUTE.kind, map)
+	ROUTE.count, ROUTE.tooHigh = #c, tooHigh
+	if #c == 0 then
+		return nil
+	end
+	local now = GetTime()
+	local best, bestD, oldest, oldestT
+	for _, s in ipairs(c) do
+		if s.key ~= ROUTE.lastKey or #c == 1 then
+			local v = ROUTE.visited[s.key]
+			if not v or now - v > REVISIT then
+				local d = Yards(map, px, py, s.x, s.y) or math.sqrt((s.x - px) ^ 2 + (s.y - py) ^ 2)
+				if not bestD or d < bestD then
+					best, bestD = s, d
+				end
+			elseif not oldestT or v < oldestT then
+				oldest, oldestT = s, v
+			end
+		end
+	end
+	return best or oldest
+end
+
+local function Point(map, s)
+	ROUTE.map, ROUTE.target = map, s
+	local name = ns:L(ROUTE.kind == "H" and "FGATHER_ROUTE_SPOT_H" or "FGATHER_ROUTE_SPOT_M")
+	if ns.SetBlizzardUserWaypoint then
+		pcall(ns.SetBlizzardUserWaypoint, map, s.x * 100, s.y * 100)
+	end
+	ns.lastTarget = { mapID = map, x = s.x * 100, y = s.y * 100, name = name, via = "/mh gather route", arriveYards = ARRIVE }
+	ns._mhRouteOwner = "gather"
+end
+
+local function Stop(reason, say)
+	if not ROUTE.kind then
+		return
+	end
+	ROUTE.kind, ROUTE.target, ROUTE.map = nil, nil, nil
+	ROUTE.why = reason
+	if ns._mhRouteOwner == "gather" then
+		ns._mhRouteOwner = nil
+		ns.lastTarget = nil
+	end
+	if say then
+		print(P .. ns:L("FGATHER_ROUTE_STOPPED"))
+	end
+end
+
+local function Advance(reason)
+	local t = ROUTE.target
+	if t then
+		ROUTE.visited[t.key] = GetTime()
+		ROUTE.lastKey = t.key
+	end
+	local map, px, py = PlayerSpot()
+	if not map then
+		ROUTE.why = reason .. "; no position here, waiting"
+		return
+	end
+	local s = Pick(map, px, py)
+	if s then
+		Point(map, s)
+		ROUTE.why = ("%s -> next spot at %.1f, %.1f"):format(reason, s.x * 100, s.y * 100)
+	else
+		ROUTE.why = ("%s; no spot left to go to on map %d"):format(reason, map)
+	end
+end
+
+--- Start (true) or not (false, said in chat why). kind = "H" or "M".
+function ns.ForeverGatherRouteStart(kind)
+	if kind ~= "H" and kind ~= "M" then
+		return false
+	end
+	Stop("restarted", false)
+	ROUTE.kind, ROUTE.visited, ROUTE.lastKey = kind, {}, nil
+	local map, px, py = PlayerSpot()
+	local s = map and Pick(map, px, py)
+	if not s then
+		ROUTE.kind = nil
+		ROUTE.why = map and ("no spots you can gather on map %d (%d too high for your skill)"):format(map, ROUTE.tooHigh or 0)
+			or "no position here (instance?)"
+		print(P .. ns:L("FGATHER_ROUTE_NONE"))
+		return false
+	end
+	Point(map, s)
+	ROUTE.why = ("started on map %d, %d spots"):format(map, ROUTE.count)
+	print(P .. ns:L("FGATHER_ROUTE_START_FMT"):format(ROUTE.count))
+	if ROUTE.count < FEW then
+		print(P .. ns:L("FGATHER_ROUTE_FEW_FMT"):format(ROUTE.count))
+	end
+	return true
+end
+
+function ns.ForeverGatherRouteStop()
+	Stop("stopped by you", true)
+end
+
+--- "H", "M" or nil: which loop runs now.
+function ns.ForeverGatherRouteKind()
+	return ROUTE.kind
+end
+
+--- Called by the loot handler above after a Herbalism/Mining pick.
+function ns.ForeverGatherRouteGathered(kind)
+	if not (ROUTE.kind and ROUTE.kind == kind and ROUTE.target) then
+		return
+	end
+	local map, px, py = PlayerSpot()
+	if map and map == ROUTE.map then
+		local d = Yards(map, px, py, ROUTE.target.x, ROUTE.target.y)
+		if d and d <= NEAR_PICK then
+			Advance("picked near the spot")
+		end
+	end
+end
+
+local function RouteTick()
+	if not ROUTE.kind then
+		return
+	end
+	if ns._mhRouteOwner ~= "gather" then
+		Stop(("the arrow went to another route or was cleared (owner now %s)"):format(tostring(ns._mhRouteOwner)), true)
+		return
+	end
+	local map, px, py = PlayerSpot()
+	if not map then
+		ROUTE.why = "no position here (instance?), waiting"
+		return
+	end
+	if map ~= ROUTE.map then
+		local s = Pick(map, px, py)
+		if s then
+			Point(map, s)
+			ROUTE.why = ("new map %d: %d spots"):format(map, ROUTE.count)
+		else
+			ROUTE.why = ("on map %d now, no spots you can gather here; the arrow keeps the last one"):format(map)
+		end
+		return
+	end
+	local t = ROUTE.target
+	if t then
+		local d = Yards(map, px, py, t.x, t.y)
+		ROUTE.dist = d
+		if d and d <= ARRIVE then
+			Advance("arrived")
+		end
+	end
+end
+
+local routeFrame = CreateFrame("Frame")
+routeFrame:SetScript("OnUpdate", function(self, el)
+	self.t = (self.t or 0) + el
+	if self.t < 0.5 then
+		return
+	end
+	self.t = 0
+	if ROUTE.kind then
+		pcall(RouteTick)
+	end
+end)
+ns._ForeverGatherRouteTick = RouteTick -- the offline test drives it
+
+--------------------------------------------------------------------------------
+-- /mh gather [on | off | clear | route herb|ore | stop]
 --------------------------------------------------------------------------------
 function ns.ForeverGatherSlash(arg)
 	arg = (arg or ""):lower()
@@ -592,8 +875,17 @@ function ns.ForeverGatherSlash(arg)
 		if type(ns.db) == "table" then
 			ns.db.foreverGather = nil
 		end
+		ownVersion = ownVersion + 1
 		ns.ForeverGatherRedraw()
-		print(P .. "gather spots: all remembered spots removed")
+		print(P .. "gather spots: all your remembered spots removed (the spots MH ships stay)")
+		return
+	end
+	if arg == "route herb" or arg == "route ore" then
+		ns.ForeverGatherRouteStart(arg == "route herb" and "H" or "M")
+		return
+	end
+	if arg == "stop" then
+		ns.ForeverGatherRouteStop()
 		return
 	end
 	local kinds = Kinds()
@@ -639,6 +931,28 @@ function ns.ForeverGatherSlash(arg)
 		print(("  %s (%d): %d herb, %d ore"):format(tostring(name), m, h, o))
 	end
 	print(("  remembered: %d spots on %d maps (%d new this session)"):format(total, nMaps, added))
+	local sTotal, sMaps = 0, 0
+	for _, list in pairs(ns.FOREVER_GATHER_SEED or {}) do
+		sMaps = sMaps + 1
+		sTotal = sTotal + #list
+	end
+	local here = PlayerSpot()
+	local _, ownHere, extraHere = 0, 0, 0
+	if here then
+		_, ownHere, extraHere = SpotsOn(here)
+	end
+	print(("  shipped with MH: %d spots on %d maps; on this map %d of your own + %d shipped that you did not have"):format(
+		sTotal, sMaps, ownHere, extraHere))
+	if ROUTE.kind then
+		local t = ROUTE.target
+		print(("  loop: |cff40c040on|r (%s) on map %s, %d spots you can gather, %d too high for your skill; next at %s, %s"):format(
+			ROUTE.kind == "H" and "herbs" or "ore", tostring(ROUTE.map), ROUTE.count or 0, ROUTE.tooHigh or 0,
+			t and ("%.1f, %.1f"):format(t.x * 100, t.y * 100) or "-",
+			ROUTE.dist and ("%.0f yd"):format(ROUTE.dist) or "distance unknown"))
+	else
+		print("  loop: off (/mh gather route herb | route ore)")
+	end
+	print("  loop, last decision: " .. ROUTE.why)
 	print("  last decision: " .. why)
 	if lastCast then
 		print(("  last gather cast: spell %d, %.1f s ago"):format(lastCast.spell, GetTime() - lastCast.t))

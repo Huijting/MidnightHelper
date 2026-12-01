@@ -55,6 +55,15 @@ Het tekenen op de kaart is NIET offline te testen.
       "world map: draws on Blizzard".
 - [x] Stipjes op de wereldkaart, met en zonder OpenMap. ✅ Rob 1 dec (screenshots via Sparring): met OpenMap twee groene
       vierkantjes bij Sen'jin; zonder OpenMap: *"Dit is zonder de open map, dus daar werkt het ook."*
+- [ ] **Verzamelrondje** (Rob: *"Kunnen we hier ook een routeplanner voor maken? Voor de mining en voor herbalism."*).
+      ⚠️ Nieuw bestand: **herstart WoW Forever**, `/reload` is niet genoeg. Open `/mh skillup`, kies Herbalism (of
+      Mining). Links onder de beroepen staat de knop **"Gathering loop"**. Klik erop: in chat "Gathering loop: N spots
+      …", en de groene pijl wijst naar de dichtstbijzijnde plek. Loop erheen: op ~15 meter springt de pijl naar de
+      volgende plek. Na plukken vlakbij ook. De knop heet dan "Stop the loop"; klik = pijl weg. Minder dan 5 plekken:
+      een regel "Only N spots known here yet". `/mh gather` toont onderaan "loop: on …" met de volgende plek en de
+      afstand. Wijst de pijl ergens raar heen: stuur `/mh gather`.
+- [ ] **Meegestuurde plekken** (Rob: *"En dan natuurlijk niet in plaats van"*): nu nog leeg, er verandert niets
+      zichtbaar. `/mh gather` toont een regel "shipped with MH: 0 spots". Pas bij een release komen jouw plekken erin.
 - [ ] **Ronde stipjes** (Rob: *"kunnen we van die vierkantjes rondjes maken?"*): op Blizzards kaart, op OpenMap en op de
       minimap nu rondjes met een dun donker randje (groen kruiden, oranje erts). Goed te zien op de lichte stukken kaart?
 - [ ] **Skill-balk** bij Herbalism/Mining/Skinning/Fishing in `/mh skillup`: bovenaan dezelfde balk als bij Alchemy

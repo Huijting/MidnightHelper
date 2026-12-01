@@ -45,6 +45,9 @@ local OWNER_STYLE = {
 	-- WoW Forever (18 Nov 2026, ForeverRares.lua): one rare's spot. Looks like `rare`, but it is a single destination,
 	-- so it is released on arrival like `waypoint` (Midnight's `rare` route manages its own lifecycle).
 	rarespot    = { icon = "Interface\\Icons\\Ability_Hunter_MarkedForDeath", r = 1.00, g = 0.32, b = 0.32 },
+	-- WoW Forever (1 Dec 2026, ForeverGatherSpots.lua): the gathering loop. Green like the herb dots; it moves on by
+	-- itself, so it is NOT in the release-on-arrival list below.
+	gather      = { icon = "Interface\\Icons\\INV_Misc_Herb_01",            r = 0.35, g = 0.95, b = 0.35 },
 	treasure    = { icon = "Interface\\Icons\\INV_Misc_Coin_01",             r = 1.00, g = 0.82, b = 0.20 }, -- goud: treasure/chest
 	achievement = { icon = "Interface\\Icons\\Achievement_Quests_Completed_08", r = 1.00, g = 0.90, b = 0.42 }, -- geel: achievement
 	reset       = { icon = "Interface\\Icons\\INV_Misc_Map_01",              r = 0.42, g = 0.78, b = 1.00 }, -- blauw: reset-route
