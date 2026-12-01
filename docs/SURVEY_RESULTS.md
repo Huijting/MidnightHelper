@@ -174,6 +174,7 @@ website. AFGELEID uit de twee mails (leesbare regel naast het DATA-blok), niet u
 |---|---|---|---|---|---|---|---|---|
 | F1 | 18 nov 09:33 | FI / en | Druid / 20-39 | een paar dagen | **3** | now, road | trainer, play | 💬 wens, zie onder |
 | F2 | 28 nov 07:43 | CA / en | — / 20-39 | net geïnstalleerd | — | route, gear, road | site | — |
+| F3 | 30 nov 10:16 | BR / en | Druid / 20-39 | een paar dagen | **3** | trainer, road | keys | 💬 wens, zie onder |
 
 - **F1, de wens (letterlijk):** *"at Shaman we got rank 1 earth shock in different action bar and many ranks healing
   spells as all healers got, I would like to choose which action bar spells I want to upgrade."* Dus: zelf kiezen
@@ -184,5 +185,11 @@ website. AFGELEID uit de twee mails (leesbare regel naast het DATA-blok), niet u
   zijn naam; de leesbare regel leek daardoor 4 onderdelen. De mail zet sinds 29 nov " · " tussen de antwoorden. Mijn
   eerdere melding hier ("macro's ontbreekt in DATA") was dus fout.
   Sleutels dus: `gear` = Betere gear, handige macro's.
+- **F3, de wens (letterlijk, bijgeteld 1 dec, ochtendronde):** *"The addon is great, my only issue is the Train all
+  Spells. The location makes it easy to accidentally press it."* Dus: de knop Train all (`ForeverTrainAll.lua`) zit
+  op een plek waar je er per ongeluk op drukt. GEMETEN: er bestaat al een tweede klik ter bevestiging
+  (`FTRAIN_ALL_CONFIRM_FMT`, "Noch einmal klicken" in de). Of die bij deze speler werkte, of hij alleen de plek
+  bedoelt, weten we niet. `keys` (nooit) = Toetsenblok per class (AFGELEID uit de leesbare regel). Rob kiest of het
+  een idee wordt.
 - **Niet meegeteld:** 16 nov 10:42, nl/NL, Paladin, `from: sitechattest`, "Verder nog: TEST" — test van de site-chat.
-- **Cijfer Forever nu:** **3,0** (1 cijfer: 1× 3). Te weinig om iets over te zeggen.
+- **Cijfer Forever nu:** **3,0** (2 cijfers: 2× 3, F1 en F3). Te weinig om iets over te zeggen.
