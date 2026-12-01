@@ -25,6 +25,16 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 1 dec — FOREVER Skill up: ook Mining, Herbalism, Skinning en Fishing (`/reload`)
+
+- [ ] Een character met Mining of Herbalism: `/mh skillup`. Links staat nu ook dat beroep. Klik erop: één regel "With your
+      skill N: mine Copper Ore in Elwynn Forest (from level 1)." (of de zone die bij jouw skill en kant hoort), daaronder
+      "From skill 65: …" en een grijze regel over het level.
+- [ ] De knop "The way to <zone>" zet de pijl naar die zone (midden van de zone; bij Fishing en Skinning naar een vaste plek).
+- [ ] Skinning: "skin beasts up to level N" past bij je skill (75 → 17, 125 → 25).
+- [ ] Zit je aan je rang-plafond (bv. 75/75): een gele regel dat je trainer de volgende rang leert.
+- [ ] Klopt de zone voor jouw kant (Alliance/Horde)? Let op Alliance Mining 65-125: Wetlands (from level 24).
+
 ## 1 dec — FOREVER bazengids: "Your quests here" (`/reload`)
 
 - [ ] Neem een dungeon-quest aan (bv. voor Wailing Caverns of Deadmines) en open `/mh bosses` op die dungeon. Bovenaan

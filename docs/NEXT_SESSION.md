@@ -14,7 +14,16 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
   `ForeverDungeonQuests.lua` + blok "Your quests here" bovenaan de bazengids (`ForeverDungeonGuide.lua`), met de
   doelregels van `C_QuestLog.GetQuestObjectives`; ververst op QUEST_LOG_UPDATE (0,5 s). Niet in het spel getest.
   Stap 2 (baas → quest-item) wacht op data (mh-research loopt) en op Robs `/run` ENCOUNTER_START/END-meting (TESTLIJST).
-- Idee 1+2 (Skill up: Mining/Herbalism/Skinning/Fishing) in onderzoek: licenties bij de bron + eigen data.
+- Idee 1+2 GEBOUWD (later dezelfde dag): `ForeverSkillup.lua` `GATHER` + `GatherText`: per verzamelberoep een regel
+  voor je skill-band (wat, welke zone, vanaf welk level) + de volgende band + knop "The way to <zone>". Bronnen en
+  licenties: scratchpad `polestar_research.md` (mh-research 1 dec). Forever Nodes/GatherLite NIET gebruikt (GatherLite:
+  GPL-3.0-melding sinds 8.2.0). "from level" = Zygor-levelgids-bracket (AFGELEID). Open: Forever-nieuwe nodes (Heavy
+  Thorium, Marefoil, Demonsage, Death Lotus) zonder id; welk leer per band niet gemeten.
+- ⚠️ Voor Rob (via Sparring): `ForeverReagentSourceData.lua` r.14-20 bevat data uit Polestars `recorded.json`, daar
+  als CC BY 4.0 vermeld (Robs "alles advies", 22 nov). Het geheugen zegt "Polestar GPL … ook buiten MH". Niet opnieuw
+  bij de bron gemeten; niets aangepast.
+- Stap 2 dungeons: inventaris klaar (56 quests met een baas-item, scratchpad `polestar_research.md` taak 3), nog niet
+  gebouwd: wacht op Robs ENCOUNTER-meting. Data-noot: quest 3527 staat onder LBRS, ST én ZF (tabletten 1-2 = ZF).
 - IDEEEN.md: beide ideeën met Robs woorden.
 
 ## ▶▶▶ 1 dec (Bouwchat 01-12): Demon Skin "D" (FOUT, Rob) + changelog alleen nieuw (`/reload`; geen tag)

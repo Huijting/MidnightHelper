@@ -36,7 +36,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   DB2); inventaris loopt. ENCOUNTER_START/END staat in geen Forever-module; eerst Robs `/run`-meting (TESTLIJST 1 dec).
 - Spel: F. Voor wie: N + V (AFGELEID).
 
-### Forever Skill up: ook Mining, Herbalism, Skinning en Fishing (idee uit Polestar 0.4.4, 1 dec) — ✅ JA, in onderzoek
+### Forever Skill up: ook Mining, Herbalism, Skinning en Fishing (idee uit Polestar 0.4.4, 1 dec) — ✅ JA, GEBOUWD 1 dec, wacht op test
+- Gebouwd (1 dec): in Skill up per verzamelberoep de regel voor je skill + de volgende band + "The way to <zone>".
+  Bronnen: Zygor (banden, zones, vis-/skinplekken), DB2 (item- en kaart-id's), Wowhead Forever (skill per node, skinregel).
+  Licenties GEMETEN bij de bron (1 dec): Forever Nodes = MIT maar de data is GatherLite's; GatherLite heeft sinds 8.2.0
+  (18 okt) een GPL-3.0-melding voor het geheel. Beide NIET gebruikt.
 - Bron: Rob via Sparring 01-12, letterlijk: *"4 en 1+2 ja"*. Idee uit Polestar 0.4.4 (GPLv3): alleen het idee.
 - Wat: per verzamelberoep één regel "met jouw skill: verzamel X in zone Y, veilig vanaf level Z", plus de pijl naar die
   zone. Pins op de kaart NIET nu: dat is "Forever beroepen (3)" hieronder en wacht op Robs node-test.

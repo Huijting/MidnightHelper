@@ -1475,6 +1475,135 @@ end
 ns.ForeverSkillRouteSimple = RouteSimple -- for the offline check
 
 --- The trainer button as wide as its text: under the text column, growing to the left when that is too narrow.
+--------------------------------------------------------------------------------
+-- Gathering professions (1 Dec 2026, idea 1+2 from Polestar 0.4.4; Rob via Sparring 01-12, verbatim: "4 en 1+2 ja").
+-- Only the IDEA: nothing from Polestar (GPLv3), GatherLite (GPL notice since 8.2.0) or Forever Nodes (its data is
+-- GatherLite's). One line per skill band: what you gather, where, from which level; plus the way to that zone.
+-- Sources (docs: scratchpad polestar_research.md, mh-research 1 Dec 2026):
+--   bands and zones = Zygor Forever profession guides (ids/places/order only, Rob 22 Nov 2026), item ids = DB2
+--   ItemSparse 1.60.1.71139 (GEMETEN), node skill = Wowhead Forever tooltips (GEMETEN, as ForeverNodeSkillData.lua),
+--   fishing spots and skinning spots = Zygor coordinates, the skinning rule (mob level -> skill) = Wowhead Forever's
+--   Skinning guide (26 Nov 2026), map ids = DB2 UiMap (GEMETEN 1 Dec 2026, all 21).
+--   "lvl" = the bracket of Zygor's levelling guide for that zone: AFGELEID as "safe from" (no zone level in the DB2).
+-- Pins on the map are NOT here: that is "Forever beroepen (3)" (IDEEEN.md), waiting for Rob's node test.
+--------------------------------------------------------------------------------
+local GATHER_ORDER = { "MINING", "HERBALISM", "SKINNING", "FISHING" }
+local GATHER = {
+	MINING = {
+		{ from = 1, to = 65, items = { 2770 }, A = { map = 1429, lvl = 1 }, H = { map = 1411, lvl = 1 } },
+		{ from = 65, to = 125, items = { 2771, 2775 }, A = { map = 1437, lvl = 24 }, H = { map = 1413, lvl = 15 } },
+		{ from = 125, to = 175, items = { 2772, 2776 }, A = { map = 1417, lvl = 32 }, H = { map = 1417, lvl = 32 } },
+		{ from = 175, to = 245, items = { 3858, 7911 }, A = { map = 1418, lvl = 41 }, H = { map = 1418, lvl = 39 } },
+		{ from = 245, to = 300, items = { 10620 }, A = { map = 1449, lvl = 49 }, H = { map = 1449, lvl = 49 } },
+	},
+	HERBALISM = {
+		{ from = 1, to = 70, items = { 2447, 765, 2449, 785 }, A = { map = 1429, lvl = 1 }, H = { map = 1411, lvl = 1 } },
+		{ from = 70, to = 115, items = { 2450, 2453 }, A = { map = 1432, lvl = 18 }, H = { map = 1413, lvl = 15 } },
+		{ from = 115, to = 160, items = { 3355, 3356, 3357 }, A = { map = 1437, lvl = 24 }, H = { map = 1437, lvl = 24 } },
+		{ from = 160, to = 205, items = { 3818, 3821, 3358 }, A = { map = 1435, lvl = 37 }, H = { map = 1435, lvl = 41 } },
+		{ from = 205, to = 280, items = { 8831, 8838, 8845, 13464 }, A = { map = 1419, lvl = 51 }, H = { map = 1419, lvl = 50 } },
+		{ from = 280, to = 285, items = { 13465 }, A = { map = 1447, lvl = 46 }, H = { map = 1447, lvl = 52 } },
+		{ from = 285, to = 300, items = { 13466, 13468 }, A = { map = 1423, lvl = 57 }, H = { map = 1423, lvl = 56 } },
+	},
+	SKINNING = {
+		{ from = 1, to = 75, A = { map = 1426, lvl = 1 }, H = { map = 1411, lvl = 1 } },
+		{ from = 75, to = 125, A = { map = 1432, lvl = 18, x = 54.8, y = 37.8 }, H = { map = 1413, lvl = 15 } },
+		{ from = 125, to = 165, A = { map = 1437, lvl = 24, x = 22.2, y = 53.5 }, H = { map = 1413, lvl = 24, x = 44.9, y = 75.4 } },
+		{ from = 165, to = 225, A = { map = 1417, lvl = 32 }, H = { map = 1441, lvl = 28, x = 79.0, y = 69.3 } },
+		{ from = 225, to = 300, A = { map = 1444, lvl = 46, x = 55.2, y = 56.4 }, H = { map = 1444, lvl = 45, x = 55.2, y = 56.4 } },
+	},
+	FISHING = {
+		{ from = 1, to = 55, A = { map = 1429, lvl = 1, x = 33.7, y = 63.0 }, H = { map = 1454, lvl = 1, x = 69.7, y = 30.2 } },
+		{ from = 55, to = 75, A = { map = 1453, lvl = 1, x = 55.2, y = 69.7 }, H = { map = 1454, lvl = 1, x = 69.7, y = 30.2 } },
+		{ from = 75, to = 150, A = { map = 1433, lvl = 19, x = 24.6, y = 56.3 }, H = { map = 1442, lvl = 15, x = 46.3, y = 61.3 } },
+		{ from = 150, to = 225, A = { map = 1434, lvl = 31, x = 27.6, y = 76.7 }, H = { map = 1434, lvl = 36, x = 27.6, y = 76.7 } },
+		{ from = 225, to = 300, A = { map = 1425, lvl = 48, x = 29.5, y = 47.8 }, H = { map = 1425, lvl = 48, x = 81.7, y = 82.4 } },
+	},
+}
+
+local function IsGather(key)
+	return key ~= nil and GATHER[key] ~= nil
+end
+
+--- The highest mob level this skinning skill can skin (Wowhead Forever's Skinning guide, 26 Nov 2026: level 1-10 needs
+--- 1, 11-20 needs (level - 10) x 10, 21+ needs level x 5). AFGELEID from that rule; WG says 61-62 cannot be skinned.
+local function SkinMax(skill)
+	for lvl = 60, 1, -1 do
+		local need = (lvl <= 10) and 1 or ((lvl <= 20) and (lvl - 10) * 10 or lvl * 5)
+		if skill >= need then
+			return lvl
+		end
+	end
+	return 0
+end
+
+local function ZoneName(map)
+	if C_Map and C_Map.GetMapInfo then
+		local ok, info = pcall(C_Map.GetMapInfo, map)
+		if ok and info and type(info.name) == "string" and info.name ~= "" then
+			return info.name
+		end
+	end
+	return "#" .. tostring(map)
+end
+
+--- "mine Copper Ore" / "pick Peacebloom, Silverleaf" / "skin beasts up to level 17" / "fish" for one band.
+local function GatherWhat(key, band, skill)
+	if key == "SKINNING" then
+		return ns:L("FSKILL_GATHER_SKIN_FMT"):format(SkinMax(skill))
+	elseif key == "FISHING" then
+		return ns:L("FSKILL_GATHER_FISH")
+	end
+	local names = {}
+	for _, id in ipairs(band.items or {}) do
+		names[#names + 1] = ItemName(id)
+	end
+	return ns:L(key == "MINING" and "FSKILL_GATHER_MINE_FMT" or "FSKILL_GATHER_HERB_FMT"):format(table.concat(names, ", "))
+end
+
+--- The text for a gathering profession, and the way to its zone (same shape as a seller: { name, go }).
+local function GatherText(key, mine)
+	local m = mine[key] or {}
+	local skill = m.rank or 0
+	local side = (UnitFactionGroup and UnitFactionGroup("player") == "Horde") and "H" or "A"
+	local bands = GATHER[key]
+	if skill >= 300 then
+		return ns:L("FSKILL_GATHER_DONE"), nil
+	end
+	local cur, nextB
+	for i, b in ipairs(bands) do
+		if skill >= b.from and skill < b.to then
+			cur, nextB = b, bands[i + 1]
+			break
+		end
+	end
+	cur = cur or bands[1]
+	local lines = {}
+	local spot = cur[side]
+	lines[#lines + 1] = ns:L("FSKILL_GATHER_NOW_FMT"):format(skill, GatherWhat(key, cur, skill), ZoneName(spot.map), spot.lvl)
+	if m.maxRank and m.maxRank > 0 and m.maxRank < 300 and skill >= m.maxRank then
+		lines[#lines + 1] = "|cffffd100" .. ns:L("FSKILL_MAXED_FMT"):format(m.maxRank) .. "|r"
+	end
+	if nextB then
+		local ns2 = nextB[side]
+		lines[#lines + 1] = " "
+		lines[#lines + 1] = ns:L("FSKILL_GATHER_NEXT_FMT"):format(nextB.from, GatherWhat(key, nextB, nextB.from),
+			ZoneName(ns2.map), ns2.lvl)
+	end
+	lines[#lines + 1] = " "
+	lines[#lines + 1] = "|cff9d9d9d" .. ns:L("FSKILL_GATHER_NOTE") .. "|r"
+	local zone = ZoneName(spot.map)
+	local way = {
+		name = zone,
+		go = function()
+			if ns.AddSmartTomTomWay then
+				ns.AddSmartTomTomWay(spot.map, spot.x or 50, spot.y or 50, zone)
+			end
+		end,
+	}
+	return table.concat(lines, "\n"), way
+end
+
 local function FitTrainerButton(f)
 	local fs = f.go:GetFontString()
 	local room = W - 24 - 20
@@ -1491,6 +1620,11 @@ Fill = function()
 	local mine = Mine()
 	local keys = {}
 	for _, k in ipairs(ns.REAGENT_ORDER or {}) do
+		if mine[k] then
+			keys[#keys + 1] = k
+		end
+	end
+	for _, k in ipairs(GATHER_ORDER) do -- 1 Dec 2026: the gathering professions too (GatherText above)
 		if mine[k] then
 			keys[#keys + 1] = k
 		end
@@ -1521,9 +1655,10 @@ Fill = function()
 		end
 	end
 	local whole = ns.db and ns.db.skillupWhole
+	local gather = IsGather(selected)
 	f.mode:SetText(ns:L(whole and "FSROUTE_BTN_NEXT" or "FSROUTE_BTN_WHOLE"))
-	f.mode:SetShown(selected ~= nil)
-	local simple = whole and selected and RouteSimple(selected, mine)
+	f.mode:SetShown(selected ~= nil and not gather)
+	local simple = whole and selected and not gather and RouteSimple(selected, mine)
 	f.full:SetShown(simple and true or false)
 	f.full:SetText(ns:L(ns.db and ns.db.skillupRouteList and "FSROUTE_BTN_LIST_HIDE" or "FSROUTE_BTN_LIST_SHOW"))
 	f.bar:SetShown(simple and true or false)
@@ -1546,7 +1681,11 @@ Fill = function()
 		f.text:SetText(ns:L("FSKILL_EMPTY"))
 		f.go:Hide()
 	else
-		if simple then
+		if gather then
+			local text, way = GatherText(selected, mine)
+			f.text:SetText(text)
+			planSeller = way
+		elseif simple then
 			local text = table.concat(simple.lines, "\n")
 			local seller = simple.seller
 			if ns.db and ns.db.skillupRouteList then
@@ -1591,7 +1730,7 @@ end
 --- Open the window, optionally on one profession key (the Professions page passes its own).
 function ns.ShowForeverSkillup(key)
 	local f = Build()
-	if key and IsCrafting(key) then
+	if key and (IsCrafting(key) or IsGather(key)) then
 		selected = key
 	end
 	if f:IsShown() then
