@@ -1872,6 +1872,15 @@ local WIW_TOPICS = {
 	{ id = "TOOLS", show = "profs" },
 	{ id = "AUTOATTACK", show = "keys" },
 	{ id = "POISONS", show = { find = "thief" } },
+	-- 1 Dec 2026 (Rob via Sparring: "dat ik niet weer tegen diezelfde vragen aanloop"): 7 beginner topics; only what
+	-- two independent rounds agreed on (C:\Users\RobHu\Tools\verhuizing\algemeen3-9-beide-eens-01-12.md).
+	{ id = "GROUPFIND", show = "dungeons" },
+	{ id = "COLORS", show = "dungeons" },
+	{ id = "BAGS", show = { find = "general" } },
+	{ id = "ARMOR40", show = "trainer" },
+	{ id = "SLEEPBAG", show = "cq" },
+	{ id = "FIRSTAID", show = "profs" },
+	{ id = "RIDING", show = { find = "riding" } },
 }
 -- 29 Nov 2026: Do this now names some of these words; its hover and click find the topic by id (ns.ForeverWiwTopic).
 local WIW_BY_ID = {}

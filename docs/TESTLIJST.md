@@ -25,6 +25,15 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 1 dec — FOREVER What is what: 7 nieuwe onderwerpen (`/reload`)
+
+- [ ] MH-venster → What is what: onderaan staan "Finding a group", "Level colours", "Bags", "Mail and plate at level 40",
+  "Cozy Sleeping Bag", "First Aid and Cooking", "Riding". Elk met een korte uitleg die je snapt.
+- [ ] "Show me" bij elk: Groep/Kleuren → Dungeons, Tassen → Find (general goods), Mail/Plate → Trainer, Sleeping Bag →
+  class quests, First Aid → Beroepen, Riding → Find rij-trainers.
+- [ ] Zoek in het zoekvak op "lfg", "sleeping", "authenticator": het onderwerp komt boven.
+- [ ] In het spel nameten (staat als "niet zeker" in de tekst): toets I opent het groepsvenster? Naam van dat venster?
+
 ## 1 dec — FOREVER Do this now: wat je class gebruikt, onderin (`/reload`)
 
 - [ ] Warlock (10+): onder de knoppen, boven je geld, een regel met het Soul Shard-icoon en je aantal. 0 = rood.

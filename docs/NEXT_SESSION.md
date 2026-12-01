@@ -51,6 +51,10 @@ Stand (bijwerken bij elke commit):
   Crusader, BoP, Redemption, Plate Mail bij trainer): nog te bouwen — class-tekst, releasepoort.
 - Reagent-regel: Blinding Powder erbij voor Rogues (Blind 2094 → item 5530, SpellReagents 71139 GEMETEN), zonder
   verkoper-klik (zelf maken). Priest zat er al in (Prayer of Fortitude → Holy/Sacred Candle, vanaf 48).
+- ✅ ALGEMEEN 3-9 + RIDING: tweede ronde klaar en vergeleken → `C:\Users\RobHu\Tools\verhuizing\algemeen3-9-beide-eens-01-12.md`.
+  Gebouwd: 7 What is what-onderwerpen (GROUPFIND, COLORS, BAGS, ARMOR40, SLEEPBAG, FIRSTAID, RIDING; enUS +
+  WIW_TOPICS in ForeverOverview.lua), vertaling door mh-writer. Niet gebouwd (nog open uit de lijst): Do this now-tips
+  op 14 (sleeping bag) / 40 (mail/plate) en de schedel. Rapporten gekopieerd naar `C:\Users\RobHu\Tools\verhuizing\`.
 - ALLE DRIE RAPPORTEN BINNEN (scratchpad `C:\Users\RobHu\AppData\Local\Temp\claude\`): ALGEMEEN3-9_RONDE2_2026-12-01.md,
   GATEN_WL_PAL_2026-12-01.md, GATEN_MAGE_PRIEST_2026-12-01.md. Mage/Priest: geen foute zin, wel gaten (5-secondenregel,
   Conjure 2/cast +2/level, Polymorph-types, Inner Fire 20, PW:S geen pushback + geen rage-verlies, Fear Ward-uitleg …).
