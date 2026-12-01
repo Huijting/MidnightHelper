@@ -135,6 +135,18 @@ local CARDS = {
 					ns.ForeverFocusWiwTopic(id)
 				end
 			end
+			-- 1 Dec 2026 (controleronde Warlock A F3 + B F3): a Warlock gets riding free with his Felsteed quest (Blizzard
+			-- 9 Nov), so his point 5 says that and opens What is what > Riding instead of the riding trainers.
+			local _, cls = UnitClass("player")
+			if cls == "WARLOCK" then
+				return {
+					{ text = ns:L("FWIW_RANKS_T"), line = ns:L("NEWC_FIVE_1"), click = topic("RANKS") },
+					{ text = ns:L("FWIW_ELITE_T"), line = ns:L("NEWC_FIVE_2"), click = topic("ELITE") },
+					{ text = ns:L("FWIW_REST_T"), line = ns:L("NEWC_FIVE_3"), click = topic("REST") },
+					{ text = ns:L("FWIW_SICK_T"), line = ns:L("NEWC_FIVE_4"), click = topic("SICK") },
+					{ text = ns:L("FWIW_RIDING_T"), line = ns:L("NEWC_FIVE_5_WARLOCK"), click = topic("RIDING") },
+				}
+			end
 			return {
 				{ text = ns:L("FWIW_RANKS_T"), line = ns:L("NEWC_FIVE_1"), click = topic("RANKS") },
 				{ text = ns:L("FWIW_ELITE_T"), line = ns:L("NEWC_FIVE_2"), click = topic("ELITE") },

@@ -412,8 +412,8 @@ A **DoT** (damage over time) is a spell that hurts the enemy a little at a time 
 Your **pet** is a demon you call up. It fights next to you. You learn the demons from class quests.
 - **Summon Imp** (1): from your first class quest in your starting area. The name depends on your race: Human "The Stolen Tome", Gnome "Beginnings", Orc and Troll "Vile Familiars", Undead "Piercing the Veil". The Imp costs no Soul Shard.
 - **Summon Voidwalker** (10, quest). **Summon Succubus** or **Summon Incubus** (20, quest). **Summon Felhunter** (30, quest). Each of these costs 1 **Soul Shard** (see Drain Soul below).
-- Which demon? Alone, from 10: the **Voidwalker**. Enemies attack it, not you. The **Imp** in a group or a dungeon (its Blood Pact gives the whole group more health), or when you have no Soul Shard. From 20 the guides differ (Voidwalker, or Succubus/Incubus for more damage): your choice.
-- Your demon's own spells: a few come by themselves (the Voidwalker's first Torment, the Imp's first Firebolt). The others are **books** (Grimoire) that you buy from the **Demon Trainer** in a capital or starting area (Horde: Kurgul in Orgrimmar, Kitha in Razor Hill, Gina Lang in Brill, Martha Strain in the Undercity; Alliance: Spackle Thornberry in Stormwind, Cylina Darkheart in Goldshire, Dannie Fizzwizzle in Kharanos, Jubahl Corpseseeker in Ironforge). Summon the demon, then use the book: the demon learns it.
+- Which demon? Alone, from 10: the **Voidwalker**. Enemies attack it, not you. The **Imp** in a group or a dungeon (its Blood Pact, a book from the Demon Trainer from level 4, gives the whole group more health), or when you have no Soul Shard. From 20 the guides differ (Voidwalker, or Succubus/Incubus for more damage): your choice.
+- Your demon's own spells: a few come by themselves (the Voidwalker's first Torment, the Imp's first Firebolt). The others are **books** (Grimoire) that you buy from the **Demon Trainer** in a capital or starting area (Horde: Kurgul in Orgrimmar, Kitha in Razor Hill, Gina Lang in Brill, Martha Strain in the Undercity, Greshka in Stonard (Swamp of Sorrows); Alliance: Spackle Thornberry in Stormwind, Cylina Darkheart in Goldshire, Dannie Fizzwizzle in Kharanos, Jubahl Corpseseeker in Ironforge). Summon the demon, then use the book: the demon learns it.
 - Voidwalker books: Sacrifice (16), Consume Shadows (18; heals it, only out of combat), Torment rank 2 (20), Suffering (24). Buy Torment rank 2 at 20 straight away: rank 1 stops growing at 15.
 - **Inferno** (50) is on **F3**. Each cast needs an Infernal Stone. Cooldown 1 hour.
 - The summons are not on the block. They go on your own Alt keys (block D).
@@ -436,12 +436,12 @@ Demon out (block D; all but the Imp need a Soul Shard), then send it in (Ctrl-1)
 		{ "What comes later", [[
 - 12: Health Funnel on F2 (heals your demon). 14: Drain Life on C (your own big heal).
 - 16: Unending Breath on Shift-R. 18: Searing Pain (block D), and Create Soulstone (costs a Soul Shard; not on the block, put it on your own bar yourself). Use the soulstone on a friend: if they die within 30 minutes, they can come back to life on the spot. You can use one every 30 minutes.
-- Ritual of Summoning brings a group member to you: you and 2 helpers click the portal, and it costs 1 Soul Shard. In Forever the meeting stones summon nobody, so in a group you will often be asked for it. Curse of Tongues is rarely used. Neither is on the block: put them on your own bar.
+- 20: Ritual of Summoning brings a group member to you: you and 2 helpers click the portal, out of a fight, and it costs 1 Soul Shard. In Forever the meeting stones summon nobody, so in a group you will often be asked for it. Curse of Tongues is rarely used. Neither is on the block: put them on your own bar.
 - 20: Rain of Fire on Shift-1 (hits several enemies), Demon Armor on Shift-Z, Curse of the Elements on Shift-V.
 - 28: Banish on Shift-Q. 30: Hellfire on Shift-2, and Subjugate Demon (not on the block): an enemy demon fights for you for up to 5 minutes; costs a Soul Shard. 32: Shadow Ward on Z (soaks up shadow damage; cooldown 30 seconds).
 - 40: Summon Felsteed (class quest): your own horse. Since 9 Nov that quest also teaches you Apprentice Riding (Blizzard). Did it before that? Summon the Felsteed once.
 - 40: Howl of Terror on Shift-F (fears several enemies). 42: Death Coil on X (a horror, like fear, and a heal; cooldown 2 minutes).
-- 48: Soul Fire on Q (your biggest hit; costs a Soul Shard; 6-second cast; cooldown 1 minute). 50: Inferno on F3. 60: Bane of Doom on F1. 60: the Dreadsteed quest ("Dreadsteed of Xoroth"): a faster horse, and since 25 Nov it also teaches Journeyman Riding (Blizzard).
+- 48: Soul Fire on Q (your biggest hit; costs a Soul Shard; 6-second cast; cooldown 1 minute). 50: Inferno on F3. 60: Bane of Doom on F1. 60: the Dreadsteed quest ("Dreadsteed of Xoroth"): a faster horse, and since 25 Nov it also teaches Journeyman Riding (Blizzard). Did it before that? Your warlock trainer in Orgrimmar or Stormwind teaches it for free.
 - Talents: Shadowburn on Shift-4 (costs a Soul Shard), Amplify Curse on Shift-3, Demonic Sacrifice on Shift-C, 20 at the earliest. Curse of Exhaustion on R (slows the enemy, so you can stay away from it), Fel Domination on Shift-F1 (summon a demon fast), 25. Siphon Life on F4 (a DoT that heals you), Soul Link on Shift-X, 30. Conflagrate (25), Bane of Havoc (30), Wrack (40) and Incinerate (40), all at the earliest, go on block D.]] },
 		{ "Beginner mistakes", [[
 - Summoning a demon with no Soul Shard. All demons but the Imp cost one. Use Drain Soul (4) to finish off enemies that give XP.
@@ -450,7 +450,7 @@ Demon out (block D; all but the Imp need a Soul Shard), then send it in (Ctrl-1)
 - Banish (Shift-Q) on a normal enemy. It only works on demons and elementals.
 - Bane of Doom (F1) on a player. It cannot be cast on players.
 - Missing your wand. Shoot is not on the block. Drag it from your spellbook to your own bar yourself.
-- Fear (V) on an enemy near another group. A feared enemy runs away, and it can run into more enemies and bring them along. Watch where it runs. Curse of Recklessness (block D) makes it stop fleeing.]] },
+- Fear (V) on an enemy near another group. A feared enemy runs away, and it can run into more enemies and bring them along. Watch where it runs. Curse of Recklessness (block D, from 14) makes it stop fleeing.]] },
 	},
 }
 ns.FOREVER_HOWTOPLAY = CLASSES -- the offline check reads it

@@ -343,13 +343,16 @@ ns.FOREVER_CITY_SPOTS = {
 	{ kind = "pettrainer", npc = 3622, name = "Grokor", tag = "Pet Trainer", side = "H", map = 1435, x = 47.10, y = 52.70 },
 	{ kind = "pettrainer", npc = 3624, name = "Zudd", tag = "Pet Trainer", side = "H", map = 1434, x = 31.20, y = 28.80 },
 	{ kind = "pettrainer", npc = 254411, name = "Quel'dora Quickgale", tag = "Pet Trainer", side = "both", map = 2521, x = 59.60, y = 72.50 }, -- Zephras Isle; no faction line (both = AFGELEID); Zygor guide 0.03
-	-- Demon trainers (they sell the Grimoires). One per warlock trainer town; none found at Stonard (Kartosh).
+	-- Demon trainers (they sell the Grimoires). One per warlock trainer town; Stonard has Greshka ("Demon Master").
 	{ kind = "demontrainer", npc = 5815, name = "Kurgul", tag = "Demon Trainer", side = "H", map = 1454, x = 47.50, y = 47.20 },
 	{ kind = "demontrainer", npc = 6027, name = "Kitha", tag = "Demon Trainer", side = "H", map = 1411, x = 54.53, y = 41.47 },
 	{ kind = "demontrainer", npc = 12776, name = "Hraug", tag = "Demon Trainer", side = "H", map = 1411, x = 40.60, y = 68.40 },
 	{ kind = "demontrainer", npc = 5750, name = "Gina Lang", tag = "Demon Trainer", side = "H", map = 1420, x = 61.60, y = 52.50 },
 	{ kind = "demontrainer", npc = 5749, name = "Kayla Smithe", tag = "Demon Trainer", side = "H", map = 1420, x = 30.80, y = 66.40 },
 	{ kind = "demontrainer", npc = 5753, name = "Martha Strain", tag = "Demon Trainer", side = "H", map = 1458, x = 85.60, y = 15.55 },
+	-- Stonard (1 Dec 2026, controleronde Warlock B F1; Sparring: "vaste ja"): his subtitle is "Demon Master", he sells every
+	-- Grimoire. GEMETEN Wowhead Forever tooltip 12807 (faction Orgrimmar), spawn middle; guides 48.5-48.6, 55.3-55.4.
+	{ kind = "demontrainer", npc = 12807, name = "Greshka", tag = "Demon Master", side = "H", map = 1435, x = 48.47, y = 55.47 },
 	{ kind = "demontrainer", npc = 5520, name = "Spackle Thornberry", tag = "Demon Trainer", side = "A", map = 1453, x = 39.53, y = 84.53 },
 	{ kind = "demontrainer", npc = 6374, name = "Cylina Darkheart", tag = "Demon Trainer", side = "A", map = 1429, x = 44.40, y = 66.00 },
 	{ kind = "demontrainer", npc = 6373, name = "Dane Winslow", tag = "Demon Trainer", side = "A", map = 1429, x = 50.00, y = 42.60 },

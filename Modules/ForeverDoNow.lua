@@ -607,12 +607,20 @@ function Collect()
 	if level >= 30 and not riding then
 		local ride = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(33388)) or "Apprentice Riding"
 		local cls = select(2, UnitClass("player"))
-		if level < 40 then
+		-- 1 Dec 2026 (controleronde Warlock A F1/F3 + B F3): a Warlock's Felsteed quest teaches riding for free (Blizzard
+		-- 9 Nov), so no "save 100 gold" and no riding trainer: his own lines, and the button goes to the class quest.
+		local fel = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(5784)) or "Summon Felsteed"
+		if level < 40 and cls == "WARLOCK" then
+			out.tips[#out.tips + 1] = ns:L("FDONOW_RIDE_SAVE_WARLOCK_FMT"):format(fel)
+			item(out.tips[#out.tips], "classquest", true)
+		elseif level < 40 then
 			out.tips[#out.tips + 1] = ns:L("FDONOW_RIDE_SAVE_FMT"):format(ride)
 			item(out.tips[#out.tips], "riding", true)
+		elseif cls == "WARLOCK" and not Knows(5784) then
+			out.now[#out.now + 1] = ns:L("FDONOW_RIDE_WARLOCK_ONLY_FMT"):format(fel, ride)
+			item(out.now[#out.now], "classquest")
 		elseif cls == "WARLOCK" and Knows(5784) then
 			-- Felsteed known, riding not: Blizzard's own fix (9 Nov) is to summon it once.
-			local fel = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(5784)) or "Summon Felsteed"
 			out.now[#out.now + 1] = ns:L("FDONOW_RIDE_FELSTEED_FMT"):format(fel, ride)
 			item(out.now[#out.now], "riding", nil, nil, { 5784 })
 		else
@@ -631,9 +639,7 @@ function Collect()
 			local function SpellN(id, en)
 				return (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(id)) or en
 			end
-			if cls == "WARLOCK" then
-				s = s .. " " .. ns:L("FDONOW_RIDE_WARLOCK_FMT"):format(SpellN(5784, "Summon Felsteed"))
-			elseif cls == "PALADIN" then
+			if cls == "PALADIN" then
 				local horse = (race == "Scourge") and 1279399 or 13819
 				s = s .. " " .. ns:L("FDONOW_RIDE_PALADIN_FMT"):format(SpellN(horse, "Summon Warhorse"), ride)
 			end

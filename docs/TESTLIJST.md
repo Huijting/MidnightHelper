@@ -40,6 +40,12 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 - [ ] Marksmanship Hunter 25+ met Trueshot Aura: de kop in het volgorde-paneel zegt "Keep on (put back on when it runs
   out)".
 - [ ] How to play, "Before you start": de mana-regel noemt een wand alleen voor Mage, Priest en Warlock.
+- [ ] Warlock 30-39: Do this now zegt NIET meer "spaar 100 goud", maar dat de Felsteed-quest op 40 rijden geeft (knop →
+  class quests). Warlock 40 zonder Felsteed: "Learn to ride: do your class quest…", knop → class quests. Welkomstkaart
+  punt 5 (`/mh new`) zegt hetzelfde, knop "Riding" → What is what.
+- [ ] Warlock alleen, Voidwalker bekend, 0 Soul Shards: roep de Imp op (zoals MH zegt). Daarna `/mh buffs`: "your own
+  pick" is leeg. Met een shard terug zegt het icoon weer Voidwalker.
+- [ ] Warlock 20+ die de Incubus oproept: daarna biedt MH de Incubus aan.
 
 ## 1 dec — FOREVER kleine dingen: Shaman-reagents, Secourisme, Earth Shock rank 1 (`/reload`)
 

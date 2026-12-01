@@ -399,8 +399,8 @@ Een **DoT** (damage over time) is een spell die de vijand een tijdje beetje bij 
 Je **pet** is een demon die je oproept. Hij vecht naast je. De demonen leer je uit class-quests.
 - **Summon Imp** (1): uit je eerste class-quest in je startgebied. De naam hangt af van je race: Human "The Stolen Tome", Gnome "Beginnings", Orc en Troll "Vile Familiars", Undead "Piercing the Veil". De Imp kost geen Soul Shard.
 - **Summon Voidwalker** (10, quest). **Summon Succubus** of **Summon Incubus** (20, quest). **Summon Felhunter** (30, quest). Elk hiervan kost 1 **Soul Shard** (zie Drain Soul hieronder).
-- Welke demon? Alleen, vanaf 10: de **Voidwalker**. Vijanden vallen hem aan, niet jou. De **Imp** in een groep of een dungeon (zijn Blood Pact geeft de hele groep meer health), of als je geen Soul Shard hebt. Vanaf 20 verschillen de gidsen (Voidwalker, of Succubus/Incubus voor meer schade): jij kiest.
-- De eigen spells van je demon: een paar komen vanzelf (de eerste Torment van de Voidwalker, de eerste Firebolt van de Imp). De andere zijn **boeken** (Grimoire) die je koopt bij de **Demon Trainer** in een hoofdstad of startgebied (Horde: Kurgul in Orgrimmar, Kitha in Razor Hill, Gina Lang in Brill, Martha Strain in de Undercity; Alliance: Spackle Thornberry in Stormwind, Cylina Darkheart in Goldshire, Dannie Fizzwizzle in Kharanos, Jubahl Corpseseeker in Ironforge). Roep de demon op en gebruik dan het boek: de demon leert het.
+- Welke demon? Alleen, vanaf 10: de **Voidwalker**. Vijanden vallen hem aan, niet jou. De **Imp** in een groep of een dungeon (zijn Blood Pact, een boek van de Demon Trainer vanaf level 4, geeft de hele groep meer health), of als je geen Soul Shard hebt. Vanaf 20 verschillen de gidsen (Voidwalker, of Succubus/Incubus voor meer schade): jij kiest.
+- De eigen spells van je demon: een paar komen vanzelf (de eerste Torment van de Voidwalker, de eerste Firebolt van de Imp). De andere zijn **boeken** (Grimoire) die je koopt bij de **Demon Trainer** in een hoofdstad of startgebied (Horde: Kurgul in Orgrimmar, Kitha in Razor Hill, Gina Lang in Brill, Martha Strain in de Undercity, Greshka in Stonard (Swamp of Sorrows); Alliance: Spackle Thornberry in Stormwind, Cylina Darkheart in Goldshire, Dannie Fizzwizzle in Kharanos, Jubahl Corpseseeker in Ironforge). Roep de demon op en gebruik dan het boek: de demon leert het.
 - Boeken voor de Voidwalker: Sacrifice (16), Consume Shadows (18; healt hem, alleen buiten een gevecht), Torment rank 2 (20), Suffering (24). Koop Torment rank 2 meteen op 20: rank 1 groeit vanaf 15 niet meer mee.
 - **Inferno** (50) staat op **F3**. Elke cast heeft een Infernal Stone nodig. Cooldown 1 uur.
 - De summons staan niet op het blok. Ze komen op je eigen Alt-toetsen (blok D).
@@ -423,12 +423,12 @@ Demon erbij (blok D; alle behalve de Imp hebben een Soul Shard nodig), stuur hem
 		{ "Wat er later komt", [[
 - 12: Health Funnel op F2 (healt je demon). 14: Drain Life op C (je eigen grote heal).
 - 16: Unending Breath op Shift-R. 18: Searing Pain (blok D), en Create Soulstone (kost een Soul Shard; niet op het blok, zet hem zelf op je eigen balk). Gebruik de soulstone op een vriend: gaat hij binnen 30 minuten dood, dan kan hij ter plekke weer tot leven komen. Je kunt er elke 30 minuten een gebruiken.
-- Ritual of Summoning haalt een groepslid naar je toe: jij en 2 helpers klikken op het portaal, en het kost 1 Soul Shard. In Forever roepen de meeting stones niemand op, dus in een groep wordt er vaak om gevraagd. Curse of Tongues gebruik je zelden. Geen van beide staat op het blok: zet ze op je eigen balk.
+- 20: Ritual of Summoning haalt een groepslid naar je toe: jij en 2 helpers klikken op het portaal, buiten een gevecht, en het kost 1 Soul Shard. In Forever roepen de meeting stones niemand op, dus in een groep wordt er vaak om gevraagd. Curse of Tongues gebruik je zelden. Geen van beide staat op het blok: zet ze op je eigen balk.
 - 20: Rain of Fire op Shift-1 (raakt meerdere vijanden), Demon Armor op Shift-Z, Curse of the Elements op Shift-V.
 - 28: Banish op Shift-Q. 30: Hellfire op Shift-2, en Subjugate Demon (niet op het blok): een vijandige demon vecht tot 5 minuten lang voor jou; kost een Soul Shard. 32: Shadow Ward op Z (vangt shadow-schade op; cooldown 30 seconden).
 - 40: Summon Felsteed (class-quest): je eigen paard. Sinds 9 nov leert die quest je ook Apprentice Riding (Blizzard). Deed je hem daarvoor? Roep de Felsteed één keer op.
 - 40: Howl of Terror op Shift-F (geeft meerdere vijanden fear). 42: Death Coil op X (een horror, zoals fear, en een heal; cooldown 2 minuten).
-- 48: Soul Fire op Q (je grootste klap; kost een Soul Shard; cast van 6 seconden; cooldown 1 minuut). 50: Inferno op F3. 60: Bane of Doom op F1. 60: de Dreadsteed-quest ("Dreadsteed of Xoroth"): een sneller paard, en sinds 25 nov leert die je ook Journeyman Riding (Blizzard).
+- 48: Soul Fire op Q (je grootste klap; kost een Soul Shard; cast van 6 seconden; cooldown 1 minuut). 50: Inferno op F3. 60: Bane of Doom op F1. 60: de Dreadsteed-quest ("Dreadsteed of Xoroth"): een sneller paard, en sinds 25 nov leert die je ook Journeyman Riding (Blizzard). Deed je hem daarvoor? Je warlock-trainer in Orgrimmar of Stormwind leert het je gratis.
 - Talents: Shadowburn op Shift-4 (kost een Soul Shard), Amplify Curse op Shift-3, Demonic Sacrifice op Shift-C, op z'n vroegst 20. Curse of Exhaustion op R (vertraagt de vijand, zodat je bij hem weg kunt blijven), Fel Domination op Shift-F1 (roep snel een demon op), 25. Siphon Life op F4 (een DoT die jou healt), Soul Link op Shift-X, 30. Conflagrate (25), Bane of Havoc (30), Wrack (40) en Incinerate (40), allemaal op z'n vroegst, komen op blok D.]] },
 		{ "Beginnersfouten", [[
 - Een demon oproepen zonder Soul Shard. Alle demonen behalve de Imp kosten er een. Gebruik Drain Soul (4) om vijanden die XP geven af te maken.
@@ -437,7 +437,7 @@ Demon erbij (blok D; alle behalve de Imp hebben een Soul Shard nodig), stuur hem
 - Banish (Shift-Q) op een gewone vijand. Hij werkt alleen op demons en elementals.
 - Bane of Doom (F1) op een speler. Hij kan niet op spelers gecast worden.
 - Je wand missen. Shoot staat niet op het blok. Sleep hem zelf uit je spellbook naar je eigen balk.
-- Fear (V) op een vijand vlak bij een andere groep. Een vijand met fear rent weg, en hij kan andere vijanden in lopen en die meenemen. Let op waar hij heen rent. Curse of Recklessness (blok D) zorgt dat hij niet meer vlucht.]] },
+- Fear (V) op een vijand vlak bij een andere groep. Een vijand met fear rent weg, en hij kan andere vijanden in lopen en die meenemen. Let op waar hij heen rent. Curse of Recklessness (blok D, vanaf 14) zorgt dat hij niet meer vlucht.]] },
 	},
 	-- Per rol (16 nov 2026), zelfde vorm als ROLES in Modules/ForeverHowToPlay.lua: zelfde band, zelfde volgorde.
 	ROLES = {

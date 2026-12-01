@@ -65,7 +65,9 @@ local DEFS = {
 	},
 }
 
-local DEMONS = { "Summon Imp", "Summon Voidwalker", "Summon Succubus", "Summon Felhunter" }
+-- Summon Incubus added 1 Dec 2026 (controleronde Warlock A F5 + B F5): DB2 713, level 20, 1 Soul Shard; without it an
+-- Incubus summon was never remembered as your pick.
+local DEMONS = { "Summon Imp", "Summon Voidwalker", "Summon Succubus", "Summon Incubus", "Summon Felhunter" }
 
 local function Known(id)
 	if IsPlayerSpell then
@@ -709,9 +711,11 @@ castEv:SetScript("OnEvent", function(_, _, _, _, spellID)
 	if c and ns.db then
 		if c.key == "warlockDemon2" then
 			-- A pick only when there was a choice and the player did not follow MH's advice (see DemonAdvice).
-			-- The shard is already spent here, so the advice is asked without the shard test.
+			-- A summon that costs a shard has just spent it, so for those the advice is asked without the shard test. The Imp
+			-- costs none (DB2 SpellReagents: no row for 688), so following "No Soul Shard: the Imp" is not your own pick
+			-- (1 Dec 2026, controleronde Warlock A F2 + B F4: it was stored as one and the Voidwalker advice never came back).
 			if BestRank("Summon Voidwalker") then
-				Last()[c.key] = (c.name ~= DemonAdvice(true)) and c.name or nil
+				Last()[c.key] = (c.name ~= DemonAdvice(c.name ~= "Summon Imp")) and c.name or nil
 			end
 		else
 			Last()[c.key] = c.name

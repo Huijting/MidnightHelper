@@ -16,10 +16,16 @@ Stand per class:
   stal-reden, FCITY_SUB_PETTRAINER (jij leert, dan Beast Training), Trueshot Aura kop "put back on" (KeepIsToggle;
   DB2 30 min), en op Sparrings keuze: voorraadregel munitie = wat in je ammo-vak zit (anders meest in tassen; anders
   beste voor je level; ForeverAmmoHave 2e return), "40: Mail" bij de Hunter, Dismiss Pet "a little less happy".
-  Vertaald door mh-writer (7 packs). Open: Harruk (npc 3620) in ruRU niet gemeten (staat Latijns); deDE/esES
+  Vertaald door mh-writer (7 packs). Harruk ruRU = Харрук (GEMETEN, gezet). Open: deDE/esES
   Shaman-tekst zegt "Panzer"/"Armadura de mallas" voor Mail, de client zegt "Schwere Rüstung"/"Mallas" (SkillLine 413,
   cache 71139) → in de Shaman-ronde meenemen.
-- ⏳ Warlock loopt. Daarna Paladin, Mage, Priest, Warrior, Rogue, Shaman, Druid.
+- ✅ Warlock (A 5F/9T, B 6F/5T). Gerepareerd (A+B eens): rijden = gratis via Felsteed-quest (Do this now 30-39 en 40+
+  eigen regels FDONOW_RIDE_SAVE_WARLOCK_FMT / _WARLOCK_ONLY_FMT, knop naar class quest; welkomstkaart NEWC_FIVE_5_WARLOCK
+  → What is what Riding); ForeverBuffs: Imp-advies volgen is geen eigen keuze meer; Summon Incubus in DEMONS; "20:
+  Ritual of Summoning … out of a fight"; Blood Pact = boek vanaf 4 (HTP + MBUFF_PET_WHY_GROUP); Dreadsteed vóór 25 nov
+  → warlock trainer Org/SW gratis; Curse of Recklessness "from 14"; FCITY_SUB_DEMONTRAINER "first villages: only Imp
+  and Voidwalker books, the guides say". FDONOW_RIDE_WARLOCK_FMT wordt niet meer gebruikt (sleutel blijft staan).
+- ⏳ Paladin loopt. Daarna Mage, Priest, Warrior, Rogue, Shaman, Druid.
 
 ### 🗳️ Keuzes voor Rob (controleronde) — Sparring legt ze hem voor
 Hunter (elk door één helper gevonden, niet gerepareerd):
@@ -34,6 +40,17 @@ Hunter (elk door één helper gevonden, niet gerepareerd):
 - "see Your pet" op tabblad Levels verwijst naar tabblad Your keys (A T7): a) tekst "(on the Your keys tab)"; b) de
   sectie naar het eerste tabblad.
 - Munitie wordt rood onder 200 (één stapel), dus na het eerste schot al (B T6, deel 2). Niet aangepast.
+Warlock (één helper):
+- ✅ Greshka (npc 12807, Stonard, "Demon Master") TOEGEVOEGD (Sparring: vaste ja) in Find en de Warlock-tekst.
+  Clientnamen GEMETEN 1 dec (Wowhead per locale + AreaTable 75/8, controle Turak/Thunder Bluff): ru Грешка; Stonard =
+  de Stonard, fr Pierrêche, es/mx Rocal, pt Pedregal, ru Каменор; Swamp of Sorrows = de Sümpfe des Elends, fr Marais
+  des Chagrins, es/mx Pantano de las Penas, pt Pântano das Mágoas, ru Болото Печали. Harruk ru = Харрук (gezet).
+- "No stone in your bags yet: [toets] makes one" kan een gewone Healthstone-itemknop noemen die niets maakt (A F4, code).
+- Na 20 blijft het demon-icoon "Alone: the Voidwalker" zeggen; gidsen: Succubus/Incubus tankt ook (A T8).
+- "Soul bags fit too" (FWIW_BAGS_B) als feit; alleen gidsen (A T9). Voorstel: "(the guides say soul bags fit too…)".
+- Felsteed gedaan, rijden toch niet "bekend": Do this now-regel kan blijven staan (A T6, spelersmeldingen); `/run`
+  in rapport A om te meten. Ook: ziet `Knows(5784)` een Felsteed als verzamel-mount? (B T5).
+- COMMON "First Aid trainer teaches the recipes": grotere potions komen uit manuals (B T4).
 
 ## ▶▶▶ 1 dec middag (Bouwchat 01-12): WACHTRIJ beginnersvragen Forever — Robs go (via Sparring), geen tag
 
