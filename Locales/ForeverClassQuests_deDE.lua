@@ -2033,7 +2033,10 @@ for k, v in pairs({
 	FDONOW_RIDE_WARLOCK_FMT = "Hexenmeister: mach zuerst deine Klassenquest für %s. Seit Blizzards Fix vom 9. Nov. lehrt sie dich auch das Reiten, also bezahlst du den Lehrer nicht.",
 	FDONOW_RIDE_SAVE_WARLOCK_FMT = "Auf Stufe 40 gibt dir eine kurze Klassenquest %s, dein eigenes Pferd. Seit Blizzards Fix vom 9. Nov. lehrt sie dich auch das Reiten, also musst du kein Gold für den Reitlehrer sparen.",
 	FDONOW_RIDE_WARLOCK_ONLY_FMT = "Lerne reiten: mach deine Klassenquest für %s. Sie beginnt bei deinem Hexenmeisterlehrer. Seit Blizzards Fix vom 9. Nov. lehrt sie dich auch %s, also bezahlst du den Reitlehrer nicht.",
-	FDONOW_RIDE_PALADIN_FMT = "Paladin: deine Klassenquest gibt dir %s gratis. Ob sie dich auch auf anderen Reittieren reiten lässt, ist nicht sicher (Spieler berichten beides): schau nach der Quest in deinem Zauberbuch nach %s. Nicht da? Dann lehrt es dich der Lehrer.",
+	FDONOW_RIDE_PALADIN_FMT = "Du hast %s. Für andere Reittiere brauchst du %s: schau nach deiner Klassenquest in deinem Zauberbuch nach. Nicht da? Dann lehrt es dich der Reitlehrer deines Volkes (etwa 100 Gold, 90 bei Wohlwollend).",
+	FDONOW_RIDE_SAVE_PALADIN_FMT = "Auf Stufe 40 gibt dir eine Klassenquest %s, dein eigenes Pferd, kostenlos. Sie beginnt bei einem Paladinlehrer in einer Hauptstadt. Für andere Reittiere brauchst du %s vom Reitlehrer (etwa 100 Gold); ob die Klassenquest das auch lehrt, ist nicht sicher (Spieler berichten beides).",
+	FDONOW_RIDE_PALADIN_ONLY_FMT = "Lerne reiten: mach zuerst deine Klassenquest für %s. Sie ist kostenlos und beginnt bei einem Paladinlehrer in einer Hauptstadt.",
+	FDONOW_RIDE_PALADIN_CHARGER_FMT = "Du hast %s, aber noch keine Reitfertigkeit. Seit dem 25. Nov. lehrt die Quest für das Streitross Geübtes Reiten (Blizzard). Hast du sie vorher gemacht? Lord Grayson Shadowbreaker in Sturmwind oder Danitha Morr in der Bandarionfestung bringt es dir kostenlos bei.",
 	FDONOW_RIDE_FELSTEED_FMT = "Benutze %s einmal: seit Blizzards Fix vom 9. Nov. lernst du damit auch %s, also bezahlst du den Lehrer nicht.",
 	-- 21 Nov 2026 (mh-writer): next talent point. Talente = GlobalStrings TALENTS (deDE Forever 1.60.1.71037); Schutz as in
 	-- ForeverHowToPlay_deDE; Mach das jetzt / Deine Klasse / Richtung as in this pack. Not checked by a native speaker.

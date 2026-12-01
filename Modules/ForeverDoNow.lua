@@ -610,7 +610,35 @@ function Collect()
 		-- 1 Dec 2026 (controleronde Warlock A F1/F3 + B F3): a Warlock's Felsteed quest teaches riding for free (Blizzard
 		-- 9 Nov), so no "save 100 gold" and no riding trainer: his own lines, and the button goes to the class quest.
 		local fel = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(5784)) or "Summon Felsteed"
-		if level < 40 and cls == "WARLOCK" then
+		local function SpellN(id, en)
+			return (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(id)) or en
+		end
+		local race
+		if UnitRace then
+			local _, r, id = UnitRace("player")
+			race = (id == 95 or id == 96) and "Skyborne" or r
+		end
+		-- 1 Dec 2026 (controleronde Paladin A F1/T1 + B F2/T1-T3): the Paladin's horse at 40 is free and needs no riding
+		-- skill (DB2 MountCapability 555/556 ReqRidingSkill 0, GEMETEN); whether the quest teaches Apprentice Riding is not
+		-- certain. The Charger (60) teaches Journeyman since 25 Nov; who did it before learns it free at Grayson / Danitha.
+		-- Class mount names from the client: Warhorse 13819 (Alliance) / 1279399 (Undead), Charger 23214 / 1296534.
+		local horseId = (race == "Scourge") and 1279399 or 13819
+		local horse = SpellN(horseId, "Summon Warhorse")
+		local hasHorse = Knows(13819) or Knows(1279399)
+		local hasCharger = Knows(23214) or Knows(1296534)
+		if level < 40 and cls == "PALADIN" then
+			out.tips[#out.tips + 1] = ns:L("FDONOW_RIDE_SAVE_PALADIN_FMT"):format(horse, ride)
+			item(out.tips[#out.tips], "classquest", true)
+		elseif cls == "PALADIN" and hasCharger then
+			local charger = SpellN((race == "Scourge") and 1296534 or 23214, "Summon Charger")
+			out.tips[#out.tips + 1] = ns:L("FDONOW_RIDE_PALADIN_CHARGER_FMT"):format(charger)
+		elseif cls == "PALADIN" and hasHorse then
+			out.tips[#out.tips + 1] = ns:L("FDONOW_RIDE_PALADIN_FMT"):format(horse, ride)
+			item(out.tips[#out.tips], "riding", true, nil, { 33388 })
+		elseif cls == "PALADIN" then
+			out.now[#out.now + 1] = ns:L("FDONOW_RIDE_PALADIN_ONLY_FMT"):format(horse)
+			item(out.now[#out.now], "classquest")
+		elseif level < 40 and cls == "WARLOCK" then
 			out.tips[#out.tips + 1] = ns:L("FDONOW_RIDE_SAVE_WARLOCK_FMT"):format(fel)
 			item(out.tips[#out.tips], "classquest", true)
 		elseif level < 40 then
@@ -624,25 +652,12 @@ function Collect()
 			out.now[#out.now + 1] = ns:L("FDONOW_RIDE_FELSTEED_FMT"):format(fel, ride)
 			item(out.now[#out.now], "riding", nil, nil, { 5784 })
 		else
-			local race
-			if UnitRace then
-				local _, r, id = UnitRace("player")
-				race = (id == 95 or id == 96) and "Skyborne" or r
-			end
 			local t = ns.ForeverRidingTrainerOf and race and ns.ForeverRidingTrainerOf(race)
 			local zone = t and C_Map and C_Map.GetMapInfo and C_Map.GetMapInfo(t.map)
 			-- No NPC name in the sentence: the data holds Wowhead's English names, the client name wins (CLAUDE.md). The
 			-- zone comes from the client; the button sets the arrow to him.
 			local s = t and ns:L("FDONOW_RIDE_FMT"):format(ride, zone and zone.name or "?")
 				or ns:L("FDONOW_RIDE_ANY_FMT"):format(ride)
-			-- Class mount names from the client: Summon Felsteed 5784, Summon Warhorse 13819 (Alliance) / 1279399 (Undead).
-			local function SpellN(id, en)
-				return (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(id)) or en
-			end
-			if cls == "PALADIN" then
-				local horse = (race == "Scourge") and 1279399 or 13819
-				s = s .. " " .. ns:L("FDONOW_RIDE_PALADIN_FMT"):format(SpellN(horse, "Summon Warhorse"), ride)
-			end
 			out.now[#out.now + 1] = s
 			item(s, "riding", nil, nil, { 33388 })
 			out.actions.riding = true

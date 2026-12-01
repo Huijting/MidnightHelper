@@ -864,7 +864,10 @@ for k, v in pairs({
 	FDONOW_RIDE_WARLOCK_FMT = "Brujo: haz primero tu misión de clase para %s. Desde el arreglo de Blizzard del 9 de nov. también te enseña a montar, así que no pagas al instructor.",
 	FDONOW_RIDE_SAVE_WARLOCK_FMT = "En el nivel 40 una misión de clase corta te da %s, tu propio caballo. Desde el arreglo de Blizzard del 9 de nov. también te enseña a montar, así que no necesitas ahorrar oro para el instructor de equitación.",
 	FDONOW_RIDE_WARLOCK_ONLY_FMT = "Aprende a montar: haz tu misión de clase para %s. Empieza con tu instructor de brujos. Desde el arreglo de Blizzard del 9 de nov. también te enseña %s, así que no pagas al instructor de equitación.",
-	FDONOW_RIDE_PALADIN_FMT = "Paladín: tu misión de clase te da %s gratis. No es seguro que también te enseñe a montar otras monturas (los jugadores dicen las dos cosas): después de la misión, busca %s en tu libro de hechizos. ¿No está? Entonces te lo enseña el instructor.",
+	FDONOW_RIDE_PALADIN_FMT = "Tienes %s. Para otras monturas necesitas %s: después de tu misión de clase, mira en tu libro de hechizos. ¿No está? Te lo enseña el instructor de equitación de tu raza (unos 100 de oro, 90 en Honrado).",
+	FDONOW_RIDE_SAVE_PALADIN_FMT = "En el nivel 40 una misión de clase te da %s, tu propio caballo, gratis. Empieza con un instructor de paladines en una capital. Para otras monturas necesitas %s del instructor de equitación (unos 100 de oro); no es seguro que la misión de clase también te lo enseñe (los jugadores dicen las dos cosas).",
+	FDONOW_RIDE_PALADIN_ONLY_FMT = "Aprende a montar: haz primero tu misión de clase para %s. Es gratis y empieza con un instructor de paladines en una capital.",
+	FDONOW_RIDE_PALADIN_CHARGER_FMT = "Tienes %s, pero todavía no sabes montar. Desde el 25 de nov. la misión del cargador enseña Oficial jinete (Blizzard). ¿La hiciste antes? Lord Grisillo Quiebrasombras en Ciudad de Ventormenta o Danitha Morr en el Castillo Bandarion te lo enseña gratis.",
 	FDONOW_RIDE_FELSTEED_FMT = "Usa %s una vez: desde el arreglo de Blizzard del 9 de nov. eso también te enseña %s, así que no pagas al instructor.",
 	-- 21 Nov 2026 (mh-writer): next talent point. Talentos = GlobalStrings TALENTS (esES Forever 1.60.1.71037); Protección as
 	-- in ForeverHowToPlay_esES; Haz esto ahora / Tu clase / camino as in this pack. Not checked by a native speaker.

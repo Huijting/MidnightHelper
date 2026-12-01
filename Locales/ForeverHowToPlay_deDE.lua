@@ -18,7 +18,7 @@ ns.FOREVER_HOWTOPLAY_L.deDE = {
 - **Mana** ist der blaue Balken unter deiner Gesundheit. Die meisten Zauber kosten Mana. Ist er leer, kannst du nicht zaubern. Dein Mana kommt nur von selbst zurück, wenn du etwa 5 Sekunden lang kein Mana ausgegeben hast. Wenig Mana? Dann greif eine Weile mit etwas an, das kein Mana kostet: mit einem Zauberstab (Magier, Priester, Hexenmeister), mit Automatischer Schuss und deinem Begleiter (Jäger) oder mit deiner Waffe.
 - **Abklingzeit** = die Wartezeit, bevor du einen Zauber wieder drücken kannst.
 - Feste Tasten, für jede Klasse gleich: **T** = Trank, **Shift-T** = Gesundheitsstein, **G** = Schmuck.
-- **Heiltränke:** In Forever kannst du sie mit **Erste Hilfe** herstellen, nicht nur Verbände. Der Lehrer für Erste Hilfe bringt dir die Rezepte bei.]] },
+- **Heiltränke:** In Forever kannst du sie mit **Erste Hilfe** herstellen, nicht nur Verbände. Der Lehrer für Erste Hilfe bringt dir die ersten Rezepte bei; die größeren kommen aus Handbüchern (Beute, eine Quest oder ein Händler).]] },
 		-- The Great Outdoors = Wowhead quest 95998 deDE (measured)
 		{ "Lager aufschlagen", [[
 - **Lager aufschlagen** ist kein Beruf. Jeder Beruf kann ein **Lagerelement** herstellen. Kochkunst stellt das Feuer her.
@@ -148,10 +148,10 @@ Aura der Hingabe (Ctrl-1) an, und Segen der Macht (Shift-Z) auf dich selbst. Sie
 - 12: Erlösung (aus einer Quest) auf F3 (holt einen toten Freund zurück; nicht im Kampf; kostet viel Mana). 14: Segen der Weisheit auf Shift-V.
 - 18: Segen der Freiheit auf R (eine Weile kann dich nichts verlangsamen). 20: Weihe auf Shift-1 (trifft mehrere Gegner auf einmal), Exorzismus auf 5, Lichtblitz auf F2 (schnelle Heilung), Segen der Könige auf Shift-X.
 - 30: Göttliches Eingreifen: Im Kampf wirkt **F3** dieses statt Erlösung. Achtung: Du stirbst dabei selbst. Der Freund, den du wählst, kann 3 Minuten lang keinen Schaden nehmen, aber auch nichts tun. Es kostet ein Symbol der Offenbarung; Abklingzeit 1 Stunde. 34: Gottesschild auf Z: 10 Sekunden, in denen dir nichts schaden kann, und du kannst trotzdem kämpfen (mit halbem Schaden).
-- 40: Plattenpanzer: Lern es bei deinem Klassenlehrer, dann kannst du Platte tragen. Außerdem mit 40: dein eigenes Pferd, aus einer Klassenquest.
-- 60: die Quest für das Streitross (Menschen, Zwerge und Verlassene): ein schnelleres Pferd, und sie lehrt auch Geübtes Reiten.
+- 40: Plattenpanzer: Lern es bei deinem Klassenlehrer, dann kannst du Platte tragen. Außerdem mit 40: dein eigenes Pferd (60 % schneller), kostenlos, aus einer Klassenquest, die bei einem Paladinlehrer in einer Hauptstadt beginnt.
 - 42: Reinigung des Glaubens ersetzt Läutern auf Shift-C. 44: Hammer des Zorns auf 4 (nur wenn der Gegner 20 % Gesundheit oder weniger hat).
-- 52-60: die Großen Segen, auf Block D. Sie halten länger, aber nur Spieler derselben Klasse wie dein Ziel bekommen sie, und jeder kostet ein Symbol der Könige. Du brauchst sie in Schlachtzügen, nicht beim Leveln; deine Segen-Tasten behalten den normalen.]] },
+- 52-60: die Großen Segen, auf Block D. Sie halten länger, aber nur Spieler derselben Klasse wie dein Ziel bekommen sie, und jeder kostet ein Symbol der Könige. Du brauchst sie in Schlachtzügen, nicht beim Leveln; deine Segen-Tasten behalten den normalen.
+- 60: die Questreihe für das Streitross (Menschen, Zwerge und Untote): ein schnelleres Pferd (100 % statt 60 %), und seit dem 25. Nov. lehrt sie auch Geübtes Reiten (Blizzard). Hast du sie vorher gemacht? Lord Grayson Shadowbreaker in Sturmwind oder Danitha Morr in der Bandarionfestung bringt es dir kostenlos bei.]] },
 		{ "Anfängerfehler", [[
 - Exorzismus (5) auf einen normalen Gegner drücken. Er wirkt nur auf Untote und Dämonen. Untote vertreiben (Shift-Q, 24) wirkt nur auf Untote.
 - Hammer des Zorns (4) früh im Kampf drücken. Er wirkt nur, wenn der Gegner fast tot ist (20 % Gesundheit oder weniger).
@@ -1090,7 +1090,7 @@ Ab Stufe 1 (Siegel der Rechtschaffenheit); Richturteil kommt mit 4, Heiliger Sto
 - 30: Buße (**V**, ein Talent): nimmt einen Humanoiden bis zu 6 Sekunden lang aus dem Kampf; jeder Schaden weckt ihn; Abklingzeit 1 Minute. Rache (ein Talent, passiv; du brauchst zuerst Siegel des Befehls): Nach einem kritischen Treffer machst du 30 Sekunden lang mehr Schaden; es stapelt sich 5-mal. Siegel des Befehls Rang 2. Danach Gottesschild (**Z**) mit 34, Champion des Lichts (ein Talent, passiv) mit 35.
 - 40: Entfesselter Zorn (ein Talent, passiv; du brauchst zuerst Buße): Deine Treffer speichern Kopien deines Siegels, und ein Treffer mit einem anderen Siegel verbraucht sie. Dein zweites Siegel dafür, Siegel der Rechtschaffenheit, liegt auf Block D. Plattenpanzer: Du kannst Platte tragen. Die Quest für das Schlachtross. Danach Hammer des Zorns (**4**) mit 44.
 - 50: Siegel des Befehls Rang 4, Heiliger Zorn (Block D), Hammer des Zorns Rang 2 mit 52; nichts Neues für diese Rolle.
-- 60: Siegel des Befehls Rang 5 und stärkere Ränge; die Quest für das Streitross (Menschen, Zwerge und Verlassene; sie lehrt auch Geübtes Reiten); nichts Neues für diese Rolle.
+- 60: Siegel des Befehls Rang 5 und stärkere Ränge; die Quest für das Streitross (Menschen, Zwerge und Untote; sie lehrt auch Geübtes Reiten); nichts Neues für diese Rolle.
 **Anfängerfehler:**
 - Das Siegel nach jedem Richturteil neu anlegen. Richturteil verbraucht es nicht; ein Siegel hält 30 Sekunden.
 - Siegel des Befehls mit einer schnellen Waffe. Es will eine langsame Zweihandwaffe.

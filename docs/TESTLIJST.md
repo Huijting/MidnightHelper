@@ -46,6 +46,12 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 - [ ] Warlock alleen, Voidwalker bekend, 0 Soul Shards: roep de Imp op (zoals MH zegt). Daarna `/mh buffs`: "your own
   pick" is leeg. Met een shard terug zegt het icoon weer Voidwalker.
 - [ ] Warlock 20+ die de Incubus oproept: daarna biedt MH de Incubus aan.
+- [ ] Paladin 30-39: Do this now zegt dat de class quest op 40 een gratis paard geeft (knop → class quests). Paladin
+  40 zonder paard: "Learn to ride: do your class quest…". Met paard maar zonder Apprentice Riding: een tip met de
+  rij-trainer. Welkomstkaart punt 5 (`/mh new`) noemt het gratis paard.
+- [ ] MEET: Paladin 40 na de class quest: rijdt het Warhorse zonder Apprentice Riding? Staat Apprentice Riding in je
+  spellbook (General)?
+- [ ] Paladin How to play, "What comes later": de 60-regel (Charger) staat nu onderaan.
 
 ## 1 dec — FOREVER kleine dingen: Shaman-reagents, Secourisme, Earth Shock rank 1 (`/reload`)
 

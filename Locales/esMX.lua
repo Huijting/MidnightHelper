@@ -58,6 +58,8 @@ for k, v in pairs({
 	NEWC_PATCH1217_READ = "Calendario de Cronoviaje",
 	-- 1 Dec 2026: Felsteed = "Corcel vil" on esMX (esES "corcel nefasto"; on esMX "Corcel nefasto" is the Dreadsteed),
 	-- same names as ForeverHowToPlay_esMX.lua's warlock text.
+	-- 1 Dec 2026: Warhorse = "caballo de guerra" on esMX (esES "caballo de combate"), as in ForeverHowToPlay_esMX.lua.
+	NEWC_FIVE_5_PALADIN = "Montar: en el nivel 40 tu misión de clase te da gratis un caballo, el caballo de guerra. Para otras monturas quizá sigas necesitando al instructor de equitación (unos 100 de oro): los jugadores dicen las dos cosas.",
 	NEWC_FIVE_5_WARLOCK = "Montar: en el nivel 40 tu misión de clase te da un caballo, el Corcel vil, y desde el arreglo de Blizzard del 9 de nov. también la habilidad de montar. No necesitas ahorrar para el instructor de equitación.",
 	-- 21 Nov 2026: Herbalism is "Herboristería" on esMX (esES: "Botánica"); SkillLine DB2 esMX, Forever 1.60.1.71037.
 	FNODE_GLOW_SW_DESC = "MH dibuja un brillo en la veta (dorado) o la hierba (verde) que el juego elige para ti: la más cercana, hasta unos 15 metros, una cada vez. Solo para lo que puedes recoger: sin Herboristería ni Minería no hay brillo. Rojo: tu habilidad es demasiado baja para eso. Demasiado lejos mantiene su color. Necesita el mismo ajuste del juego que el icono, así que el icono aparece también. Tus ajustes anteriores se guardan, y al desactivar esto vuelven. Nunca en combate. Si el addon Lueur está activado, MH se lo deja a Lueur.",

@@ -19,7 +19,7 @@ ns.FOREVER_HOWTOPLAY_L.frFR = {
 - **Mana** : c'est la barre bleue sous ta vie. La plupart des sorts coûtent du mana. Quand elle est vide, tu ne peux plus lancer de sorts. Ton mana ne revient tout seul que si tu n'as dépensé aucun mana depuis environ 5 secondes. Donc, quand il t'en reste peu, attaque un moment avec quelque chose qui ne coûte pas de mana : une baguette (Mage, Prêtre, Démoniste), Tir automatique et ton familier (Chasseur), ou ton arme.
 - **Cooldown** = le temps d'attente avant de pouvoir relancer un sort.
 - Touches fixes, les mêmes pour chaque classe : **T** = potion, **Shift-T** = Pierre de soins, **G** = bijou.
-- **Potions de soins :** dans Forever, tu peux les fabriquer avec le **Secourisme**, pas seulement des bandages. Le maître de Secourisme t'apprend les recettes.]] },
+- **Potions de soins :** dans Forever, tu peux les fabriquer avec le **Secourisme**, pas seulement des bandages. Le maître de Secourisme t'apprend les premières recettes ; les plus grosses viennent de manuels (un butin, une quête ou un marchand).]] },
 		-- The Great Outdoors = Wowhead quest 95998 frFR (measured)
 		{ "Camping", [[
 - Le **camping** n'est pas un métier. Chaque métier peut fabriquer un **élément de camp**. La Cuisine fabrique le feu.
@@ -149,10 +149,10 @@ Aura de dévotion (Ctrl-1) active, et Bénédiction de puissance (Shift-Z) sur t
 - 12 : Rédemption (via une quête) sur F3 (ramène un ami mort ; pas en combat ; coûte beaucoup de mana). 14 : Bénédiction de sagesse sur Shift-V.
 - 18 : Bénédiction de liberté sur R (rien ne peut te ralentir pendant un moment). 20 : Consécration sur Shift-1 (frappe plusieurs ennemis à la fois), Exorcisme sur 5, Eclair lumineux sur F2 (soin rapide), Bénédiction des rois sur Shift-X.
 - 30 : Intervention divine : en combat, **F3** lance celle-ci au lieu de Rédemption. Attention : tu meurs toi-même. L'ami que tu choisis ne peut pas être blessé pendant 3 minutes, mais ne peut rien faire non plus. Elle coûte un Symbole de divinité ; cooldown 1 heure. 34 : Bouclier divin sur Z : 10 secondes pendant lesquelles rien ne peut te blesser, et tu peux quand même te battre (avec la moitié des dégâts).
-- 40 : Armure en plaques : apprends-la chez ton maître de classe, ensuite tu peux porter des plaques. Aussi au 40 : ton propre cheval, avec une quête de classe.
-- 60 : la quête du destrier (Humains, Nains et Réprouvés) : un cheval plus rapide, et elle apprend aussi Compagnon cavalier.
+- 40 : Armure en plaques : apprends-la chez ton maître de classe, ensuite tu peux porter des plaques. Aussi au 40 : ton propre cheval (60 % plus rapide), gratuitement, avec une quête de classe qui commence chez un maître paladin dans une capitale.
 - 42 : Epuration remplace Purification sur Shift-C. 44 : Marteau de courroux sur 4 (seulement quand l'ennemi a 20 % de vie ou moins).
-- 52-60 : les Bénédictions supérieures, sur le bloc D. Elles durent plus longtemps, mais seuls les joueurs de la même classe que ta cible les reçoivent, et chacune coûte un Symbole des rois. Tu en as besoin en raid, pas pendant que tu montes de niveau ; tes touches de bénédiction gardent la normale.]] },
+- 52-60 : les Bénédictions supérieures, sur le bloc D. Elles durent plus longtemps, mais seuls les joueurs de la même classe que ta cible les reçoivent, et chacune coûte un Symbole des rois. Tu en as besoin en raid, pas pendant que tu montes de niveau ; tes touches de bénédiction gardent la normale.
+- 60 : la suite de quêtes du destrier (Humains, Nains et Morts-vivants) : un cheval plus rapide (100 % au lieu de 60 %), et depuis le 25 nov. elle apprend aussi Compagnon cavalier (Blizzard). Tu l'as faite avant ? Seigneur Grayson Shadowbreaker à Hurlevent ou Danitha Morr à la Forteresse de Bandarion te l'apprend gratuitement.]] },
 		{ "Erreurs de débutant", [[
 - Appuyer sur Exorcisme (5) contre un ennemi normal. Il ne marche que sur les ennemis de type Mort-vivant et Démon. Renvoi des morts-vivants (Shift-Q, 24) ne marche que sur le type Mort-vivant.
 - Appuyer sur Marteau de courroux (4) tôt dans le combat. Il ne marche que quand l'ennemi est presque mort (20 % de vie ou moins).
@@ -1088,7 +1088,7 @@ Dès le niveau 1 (Sceau de piété) ; Jugement arrive au 4, Frappe sacrée au 6.
 - 30 : Repentir (**V**, un talent) : met un Humanoïde hors jeu jusqu'à 6 secondes ; le moindre dégât le réveille ; cooldown 1 minute. Vengeance (un talent, passif ; il te faut d'abord Sceau d'autorité) : après un critique, tu fais plus de dégâts pendant 30 secondes ; ça se cumule 5 fois. Sceau d'autorité Rang 2. Puis Bouclier divin (**Z**) au 34, Champion de la lumière (un talent, passif) au 35.
 - 40 : Courroux descellé (un talent, passif ; il te faut d'abord Repentir) : tes coups gardent des copies de ton sceau, et un coup avec un autre sceau les utilise. Ton deuxième sceau pour ça, Sceau de piété, est sur le bloc D. Armure en plaques : tu peux porter des plaques. La quête du cheval de guerre. Puis Marteau de courroux (**4**) au 44.
 - 50 : Sceau d'autorité Rang 4, Colère divine (bloc D), Marteau de courroux Rang 2 au 52 ; rien de nouveau pour ce rôle.
-- 60 : Sceau d'autorité Rang 5 et des rangs plus forts ; la quête du destrier (Humains, Nains et Réprouvés ; elle apprend aussi Compagnon cavalier) ; rien de nouveau pour ce rôle.
+- 60 : Sceau d'autorité Rang 5 et des rangs plus forts ; la quête du destrier (Humains, Nains et Morts-vivants ; elle apprend aussi Compagnon cavalier) ; rien de nouveau pour ce rôle.
 **Erreurs de débutant :**
 - Remettre le sceau après chaque Jugement. Jugement ne le consomme pas ; un sceau dure 30 secondes.
 - Sceau d'autorité avec une arme rapide. Il veut une arme lente à deux mains.

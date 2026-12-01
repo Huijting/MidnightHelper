@@ -27,6 +27,10 @@ for k, v in pairs({
 	FDONOW_RIDE_SAVE_FMT = "En el nivel 40 puedes aprender a montar (%s). Cuesta unos 100 de oro (90 en Honorable con la facción de tu raza): empieza a ahorrar ya.",
 	FDONOW_RIDE_FMT = "Aprende a montar: %s con el instructor de equitación de tu raza en %s (misión «Aprendiendo a andar»). Unos 100 de oro, 90 en Honorable con la facción de tu raza. Tu primera montura es gratis en el vendedor de monturas que está a su lado.",
 	FDONOW_RIDE_ANY_FMT = "Aprende a montar: %s con un instructor de equitación. Unos 100 de oro, 90 en Honorable con la facción de tu raza. Tu primera montura es gratis en el vendedor de monturas que está a su lado.",
+	-- 1 Dec 2026, Paladin riding: Honorable (above), Charger = "destrero" and Bandarion Keep = "Fuerte de Bandarion"
+	-- (esMX names, see FWIW_RIDING_K and FCQ_CHAIN_PA_KEEP in this file). SAVE_PALADIN/PALADIN_ONLY stay as esES.
+	FDONOW_RIDE_PALADIN_FMT = "Tienes %s. Para otras monturas necesitas %s: después de tu misión de clase, mira en tu libro de hechizos. ¿No está? Te lo enseña el instructor de equitación de tu raza (unos 100 de oro, 90 en Honorable).",
+	FDONOW_RIDE_PALADIN_CHARGER_FMT = "Tienes %s, pero todavía no sabes montar. Desde el 25 de nov. la misión del destrero enseña Oficial jinete (Blizzard). ¿La hiciste antes? Lord Grisillo Quiebrasombras en Ciudad de Ventormenta o Danitha Morr en el Fuerte de Bandarion te lo enseña gratis.",
 	-- 23 Nov 2026, QuestieDB switch: dungeon = "calabozo" on esMX (esES: "mazmorra"), same measurement as this file's header.
 	SET_FOREVER_QDB_DESC = "WoW Forever: cuando el addon QuestieDB está instalado y activado, MH lo lee mientras juegas, solo donde MH no tiene un lugar propio: a quién entregar una misión terminada (con \"Muéstrame el camino\"), y quién da las misiones en la lista de misiones de calabozo. Esas líneas dicen (QuestieDB). MH no incluye nada de sus datos. /mh questiedb muestra lo que encuentra.",
 	-- 28 Nov 2026: Craftsman's Writs. esMX: the Sealed Writs are "Libranza … lacrada" and the Coin Pouch "Bolsa de

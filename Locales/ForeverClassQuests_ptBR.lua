@@ -826,7 +826,10 @@ for k, v in pairs({
 	FDONOW_RIDE_WARLOCK_FMT = "Bruxo: faça primeiro sua missão de classe para %s. Desde a correção da Blizzard de 9 de nov., ela também ensina a montar, então você não paga o instrutor.",
 	FDONOW_RIDE_SAVE_WARLOCK_FMT = "No nível 40 uma missão de classe curta dá %s, seu próprio cavalo. Desde a correção da Blizzard de 9 de nov., ela também ensina a montar, então você não precisa economizar ouro para o instrutor de montaria.",
 	FDONOW_RIDE_WARLOCK_ONLY_FMT = "Aprenda a montar: faça sua missão de classe para %s. Ela começa no treinador de bruxos. Desde a correção da Blizzard de 9 de nov., ela também ensina %s, então você não paga o instrutor de montaria.",
-	FDONOW_RIDE_PALADIN_FMT = "Paladino: sua missão de classe dá %s de graça. Não é certo que ela também ensine a montar outras montarias (jogadores relatam as duas coisas): depois da missão, procure %s no seu grimório. Não está lá? Então o instrutor ensina.",
+	FDONOW_RIDE_PALADIN_FMT = "Você tem %s. Para outras montarias você precisa de %s: depois da sua missão de classe, olhe no seu grimório. Não está lá? O instrutor de montaria da sua raça ensina (cerca de 100 de ouro, 90 em Honrado).",
+	FDONOW_RIDE_SAVE_PALADIN_FMT = "No nível 40 uma missão de classe dá %s, seu próprio cavalo, de graça. Ela começa num treinador de paladinos numa capital. Para outras montarias você precisa de %s do instrutor de montaria (cerca de 100 de ouro); não é certo que a missão de classe também ensine isso (jogadores relatam as duas coisas).",
+	FDONOW_RIDE_PALADIN_ONLY_FMT = "Aprenda a montar: faça primeiro sua missão de classe para %s. Ela é de graça e começa num treinador de paladinos numa capital.",
+	FDONOW_RIDE_PALADIN_CHARGER_FMT = "Você tem %s, mas ainda não sabe montar. Desde 25 de nov. a missão do Corcel ensina Profissional de Montaria (Blizzard). Fez a missão antes disso? Lorde Grayson Quebrassombra em Ventobravo ou Danitha Morr na Bastilha de Bandarion ensina de graça.",
 	FDONOW_RIDE_FELSTEED_FMT = "Use %s uma vez: desde a correção da Blizzard de 9 de nov., isso também ensina %s, então você não paga o instrutor.",
 	-- 21 Nov 2026 (mh-writer): next talent point. Talentos = GlobalStrings TALENTS (ptBR Forever 1.60.1.71037); Proteção as
 	-- in ForeverHowToPlay_ptBR; Faça isto agora / Sua classe / caminho as in this pack. Not checked by a native speaker.

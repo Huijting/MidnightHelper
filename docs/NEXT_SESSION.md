@@ -25,7 +25,17 @@ Stand per class:
   Ritual of Summoning … out of a fight"; Blood Pact = boek vanaf 4 (HTP + MBUFF_PET_WHY_GROUP); Dreadsteed vóór 25 nov
   → warlock trainer Org/SW gratis; Curse of Recklessness "from 14"; FCITY_SUB_DEMONTRAINER "first villages: only Imp
   and Voidwalker books, the guides say". FDONOW_RIDE_WARLOCK_FMT wordt niet meer gebruikt (sleutel blijft staan).
-- ⏳ Paladin loopt. Daarna Mage, Priest, Warrior, Rogue, Shaman, Druid.
+- ✅ Warlock gecommit 6f79870.
+- ✅ Paladin (A 2F/7T, B 2F/7T). Gerepareerd (A+B eens): volgorde "What comes later" (60 onderaan); rijden: paard op
+  40 gratis en zonder rij-skill (DB2 MountCapability 555/556 ReqRidingSkill 0, GEMETEN; in het spel niet gezien) →
+  Do this now eigen takken (FDONOW_RIDE_SAVE_PALADIN_FMT 30-39, _PALADIN_ONLY_FMT 40 zonder paard, _PALADIN_FMT als
+  tip met paard, _PALADIN_CHARGER_FMT met Charger zonder rij-skill → Grayson/Danitha gratis) en welkomstkaart
+  NEWC_FIVE_5_PALADIN; Charger-regel met snelheid en "Did it before that?"; "Forsaken" → "Undead" (ChrRaces). Ook
+  (twee losse B-helpers, Warlock+Paladin): COMMON First Aid "the bigger ones come from manuals".
+  Vertaald (mh-writer). GEMETEN 1 dec: ChrRaces 5 = Untoter/Untote, Mort-vivant, No-muerto, Morto-vivo, Нежить (de
+  meervouden in de tekst volgen daaruit, AFGELEID); SpellName 13819 esES "Invocar a caballo de combate", esMX "Invocar
+  caballo de guerra" (klopt met de packs).
+- ⏳ Mage loopt. Daarna Priest, Warrior, Rogue, Shaman, Druid.
 
 ### 🗳️ Keuzes voor Rob (controleronde) — Sparring legt ze hem voor
 Hunter (elk door één helper gevonden, niet gerepareerd):
@@ -50,7 +60,17 @@ Warlock (één helper):
 - "Soul bags fit too" (FWIW_BAGS_B) als feit; alleen gidsen (A T9). Voorstel: "(the guides say soul bags fit too…)".
 - Felsteed gedaan, rijden toch niet "bekend": Do this now-regel kan blijven staan (A T6, spelersmeldingen); `/run`
   in rapport A om te meten. Ook: ziet `Knows(5784)` een Felsteed als verzamel-mount? (B T5).
-- COMMON "First Aid trainer teaches the recipes": grotere potions komen uit manuals (B T4).
+- ✅ COMMON First Aid-recepten: gerepareerd (Warlock B T4 + Paladin B T6).
+Paladin (één helper):
+- Charger-keten: kosten (350 goud + spullen + 3 dungeons) staan er niet bij (A T1).
+- Seal of the Crusader: wat doe je na de Judgement? Voorstel A T3 (kost een extra knop per gevecht).
+- Voorraadregel kleurt Symbol of Divinity (30+) / Symbol of Kings (52+) rood/oranje, terwijl de tekst zegt dat je ze
+  bij het levelen niet nodig hebt (A T4). Advies: die twee niet rood maken.
+- Plate Mail "bij de trainer" vs What is what "als hij niet vanzelf komt" (A T5) — Rob kan meten op 40.
+- Holy/Prot-teksten noemen paard en Charger niet, Ret wel (A T7).
+- Welkomstkaart punt 4: Resurrection Sickness pas vanaf ~10 (B T5).
+- What is what "Riding": Paladin-paard en Journeyman-terugweg ontbreken (B T7).
+- Rob kan meten: Paladin 40 na class quest: rijdt het Warhorse zonder Apprentice Riding, en staat die in het spellbook?
 
 ## ▶▶▶ 1 dec middag (Bouwchat 01-12): WACHTRIJ beginnersvragen Forever — Robs go (via Sparring), geen tag
 

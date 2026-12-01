@@ -31,7 +31,7 @@ local COMMON = {
 - **Mana** is the blue bar under your health. Most spells cost mana. When it is empty, you cannot cast. Your mana only comes back by itself when you have not spent mana for about 5 seconds. So when you are low, attack for a while with something that costs no mana: a wand (Mage, Priest, Warlock), Auto Shot and your pet (Hunter), or your weapon.
 - **Cooldown** = the wait before you can press a spell again.
 - Fixed keys, the same for every class: **T** = potion, **Shift-T** = healthstone, **G** = trinket.
-- **Healing potions:** in Forever you can make them with **First Aid**, not only bandages. The First Aid trainer teaches the recipes.]] },
+- **Healing potions:** in Forever you can make them with **First Aid**, not only bandages. The First Aid trainer teaches the first recipes; the bigger ones come from manuals (a drop, a quest or a vendor).]] },
 	{ "Camping", [[
 - **Camping** is not a profession. Every profession can make one **camp feature**. Cooking makes the fire.
 - **Start** with the quest **The Great Outdoors**, in every starting zone.
@@ -153,10 +153,10 @@ Devotion Aura (Ctrl-1) on, and Blessing of Might (Shift-Z) on yourself. Seal (3)
 - 12: Redemption (from a quest) on F3 (brings a dead friend back; not in a fight; costs a lot of mana). 14: Blessing of Wisdom on Shift-V.
 - 18: Blessing of Freedom on R (nothing can slow you for a while). 20: Consecration on Shift-1 (hits several enemies at once), Exorcism on 5, Flash of Light on F2 (quick heal), Blessing of Kings on Shift-X.
 - 30: Divine Intervention: in a fight, **F3** casts this one instead of Redemption. Careful: you die yourself. The friend you pick cannot be hurt for 3 minutes, but cannot do anything either. It costs a Symbol of Divinity; cooldown 1 hour. 34: Divine Shield on Z: 10 seconds where nothing can hurt you, and you can still fight (with half damage).
-- 40: Plate Mail: learn it at your class trainer, then you can wear plate. Also at 40: your own horse, from a class quest.
-- 60: the Charger quest (Human, Dwarf and Forsaken): a faster horse, and it also teaches Journeyman Riding.
+- 40: Plate Mail: learn it at your class trainer, then you can wear plate. Also at 40: your own horse (60% faster), for free, from a class quest that starts at a paladin trainer in a capital city.
 - 42: Cleanse replaces Purify on Shift-C. 44: Hammer of Wrath on 4 (only when the enemy is at 20% health or less).
-- 52-60: the Greater Blessings, on block D. They last longer, but only players of the same class as your target get them, and each one costs a Symbol of Kings. You need them in raids, not while levelling; your blessing keys keep the normal one.]] },
+- 52-60: the Greater Blessings, on block D. They last longer, but only players of the same class as your target get them, and each one costs a Symbol of Kings. You need them in raids, not while levelling; your blessing keys keep the normal one.
+- 60: the Charger quest chain (Human, Dwarf and Undead): a faster horse (100% instead of 60%), and since 25 Nov it also teaches Journeyman Riding (Blizzard). Did it before that? Lord Grayson Shadowbreaker in Stormwind or Danitha Morr in Bandarion Keep teaches it for free.]] },
 		{ "Beginner mistakes", [[
 - Pressing Exorcism (5) on a normal enemy. It only works on Undead and Demons. Turn Undead (Shift-Q, 24) works on Undead only.
 - Pressing Hammer of Wrath (4) early in the fight. It only works when the enemy is almost dead (20% health or less).
@@ -1107,7 +1107,7 @@ From level 1 (Seal of Righteousness); Judgement comes at 4, Holy Strike at 6. Th
 - 30: Repentance (**V**, a talent): takes one Humanoid out for up to 6 seconds; any damage wakes it; cooldown 1 minute. Vengeance (a talent, passive; you need Seal of Command first): after a crit you do more damage for 30 seconds; it stacks 5 times. Seal of Command rank 2. Then Divine Shield (**Z**) at 34, Champion of the Light (a talent, passive) at 35.
 - 40: Unsealed Wrath (a talent, passive; you need Repentance first): your hits store copies of your seal, and a hit with a different seal uses them. Your second seal for that, Seal of Righteousness, is on block D. Plate Mail: you can wear plate. The Warhorse quest. Then Hammer of Wrath (**4**) at 44.
 - 50: Seal of Command rank 4, Holy Wrath (block D), Hammer of Wrath rank 2 at 52; nothing new for this role.
-- 60: Seal of Command rank 5 and stronger ranks; the Charger quest (Human, Dwarf and Forsaken; it also teaches Journeyman Riding); nothing new for this role.
+- 60: Seal of Command rank 5 and stronger ranks; the Charger quest (Human, Dwarf and Undead; it also teaches Journeyman Riding); nothing new for this role.
 **Beginner mistakes:**
 - Putting the seal on again after every Judgement. Judgement does not use it up; a seal lasts 30 seconds.
 - Seal of Command with a fast weapon. It wants a slow two-handed weapon.

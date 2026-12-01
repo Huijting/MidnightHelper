@@ -15,7 +15,7 @@ ns.FOREVER_HOWTOPLAY_L.nlNL = {
 - **Mana** is de blauwe balk onder je health. De meeste spells kosten mana. Is hij leeg, dan kun je niet casten. Je mana komt alleen vanzelf terug als je ongeveer 5 seconden geen mana hebt uitgegeven. Dus heb je weinig mana, val dan even aan met iets dat geen mana kost: een wand (Mage, Priest, Warlock), Auto Shot en je pet (Hunter), of je wapen.
 - **Cooldown** = de wachttijd voor je een spell weer kunt indrukken.
 - Vaste toetsen, voor elke class hetzelfde: **T** = potion, **Shift-T** = healthstone, **G** = trinket.
-- **Healing potions:** in Forever kun je die met **First Aid** maken, niet alleen bandages. De First Aid-trainer leert je de recepten.]] },
+- **Healing potions:** in Forever kun je die met **First Aid** maken, niet alleen bandages. De First Aid-trainer leert je de eerste recepten; de grotere komen uit manuals (een drop, een quest of een verkoper).]] },
 		{ "Kamperen", [[
 - **Kamperen** is geen beroep. Elk beroep kan één **kampobject** maken. Cooking maakt het vuur.
 - **Begin** met de quest **The Great Outdoors**, in elke startzone.
@@ -140,10 +140,10 @@ Devotion Aura (Ctrl-1) aan, en Blessing of Might (Shift-Z) op jezelf. Seal (3) v
 - 12: Redemption (uit een quest) op F3 (brengt een dode vriend terug; niet in een gevecht; kost veel mana). 14: Blessing of Wisdom op Shift-V.
 - 18: Blessing of Freedom op R (een tijdje kan niets je vertragen). 20: Consecration op Shift-1 (raakt meerdere vijanden tegelijk), Exorcism op 5, Flash of Light op F2 (snelle heal), Blessing of Kings op Shift-X.
 - 30: Divine Intervention: in een gevecht cast **F3** deze in plaats van Redemption. Let op: je gaat zelf dood. De vriend die je kiest kan 3 minuten lang door niets geraakt worden, maar kan ook zelf niets doen. Hij kost een Symbol of Divinity; cooldown 1 uur. 34: Divine Shield op Z: 10 seconden waarin niets je pijn kan doen, en je kunt nog steeds vechten (met de helft van je schade).
-- 40: Plate Mail: leer het bij je class trainer, dan kun je plate dragen. Ook op 40: je eigen paard, uit een class-quest.
-- 60: de Charger-quest (Human, Dwarf en Forsaken): een sneller paard, en die leert je ook Journeyman Riding.
+- 40: Plate Mail: leer het bij je class trainer, dan kun je plate dragen. Ook op 40: je eigen paard (60% sneller), gratis, uit een class-quest die begint bij een paladin-trainer in een hoofdstad.
 - 42: Cleanse vervangt Purify op Shift-C. 44: Hammer of Wrath op 4 (alleen als de vijand op 20% health of minder staat).
-- 52-60: de Greater Blessings, op blok D. Ze duren langer, maar alleen spelers van dezelfde class als je doel krijgen ze, en elke kost een Symbol of Kings. Je hebt ze nodig in raids, niet tijdens het levelen; je blessing-toetsen houden de gewone.]] },
+- 52-60: de Greater Blessings, op blok D. Ze duren langer, maar alleen spelers van dezelfde class als je doel krijgen ze, en elke kost een Symbol of Kings. Je hebt ze nodig in raids, niet tijdens het levelen; je blessing-toetsen houden de gewone.
+- 60: de Charger-questketen (Human, Dwarf en Undead): een sneller paard (100% in plaats van 60%), en sinds 25 nov leert die je ook Journeyman Riding (Blizzard). Deed je hem daarvoor? Lord Grayson Shadowbreaker in Stormwind of Danitha Morr in Bandarion Keep leert het je gratis.]] },
 		{ "Beginnersfouten", [[
 - Exorcism (5) indrukken op een gewone vijand. Hij werkt alleen op Undead en Demons. Turn Undead (Shift-Q, 24) werkt alleen op Undead.
 - Hammer of Wrath (4) vroeg in het gevecht indrukken. Hij werkt alleen als de vijand bijna dood is (20% health of minder).
@@ -1083,7 +1083,7 @@ Vanaf level 1 (Seal of Righteousness); Judgement komt op 4, Holy Strike op 6. De
 - 30: Repentance (**V**, een talent): haalt één Humanoid tot 6 seconden uit het gevecht; elke schade maakt hem wakker; cooldown 1 minuut. Vengeance (een talent, passief; je hebt eerst Seal of Command nodig): na een crit doe je 30 seconden lang meer schade; stapelt tot 5 keer. Seal of Command rank 2. Daarna Divine Shield (**Z**) op 34, Champion of the Light (een talent, passief) op 35.
 - 40: Unsealed Wrath (een talent, passief; je hebt eerst Repentance nodig): je klappen bewaren kopieën van je seal, en een klap met een andere seal gebruikt ze. Je tweede seal daarvoor, Seal of Righteousness, staat op blok D. Plate Mail: je kunt plate dragen. De Warhorse-quest. Daarna Hammer of Wrath (**4**) op 44.
 - 50: Seal of Command rank 4, Holy Wrath (blok D), Hammer of Wrath rank 2 op 52; niets nieuws voor deze rol.
-- 60: Seal of Command rank 5 en sterkere ranks; de Charger-quest (Human, Dwarf en Forsaken; die leert je ook Journeyman Riding); niets nieuws voor deze rol.
+- 60: Seal of Command rank 5 en sterkere ranks; de Charger-quest (Human, Dwarf en Undead; die leert je ook Journeyman Riding); niets nieuws voor deze rol.
 **Beginnersfouten:**
 - Na elke Judgement de seal opnieuw opzetten. Judgement gebruikt hem niet op; een seal duurt 30 seconden.
 - Seal of Command met een snel wapen. Hij wil een traag tweehandig wapen.

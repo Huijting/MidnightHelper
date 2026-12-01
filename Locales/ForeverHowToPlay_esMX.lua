@@ -19,7 +19,7 @@ ns.FOREVER_HOWTOPLAY_L.esMX = {
 - **Maná** es la barra azul debajo de tu salud. La mayoría de los hechizos cuestan maná. Cuando se vacía, no puedes lanzar hechizos. Tu maná solo se recupera por sí mismo cuando llevas unos 5 segundos sin gastar maná. Así que, con poco maná, ataca un rato con algo que no cueste maná: una varita (Mago, Sacerdote, Brujo), Disparo automático y tu mascota (Cazador), o tu arma.
 -**Reutilización** = la espera antes de poder pulsar un hechizo otra vez.
 - Teclas fijas, iguales para todas las clases: **T** = poción, **Shift-T** = piedra de salud, **G** = abalorio.
-- **Pociones de curación:** en Forever puedes fabricarlas con **Primeros auxilios**, no solo vendas. El instructor de Primeros auxilios enseña las recetas.]] },
+- **Pociones de curación:** en Forever puedes fabricarlas con **Primeros auxilios**, no solo vendas. El instructor de Primeros auxilios enseña las primeras recetas; las más grandes vienen de manuales (un botín, una misión o un vendedor).]] },
 		-- not measured: The Great Outdoors (no esMX quest table in the gamedata cache)
 		{ "Campamento", [[
 - **Campamento** no es una profesión. Cada profesión puede hacer un **elemento de campamento**. Cocina hace la hoguera.
@@ -149,10 +149,10 @@ Aura de devoción (Ctrl-1) activa, y Bendición de poderío (Shift-Z) sobre ti. 
 - 12: Redención (de una misión) en F3 (trae de vuelta a un amigo muerto; no en combate; cuesta mucho maná). 14: Bendición de sabiduría en Shift-V.
 - 18: Bendición de libertad en R (nada puede ralentizarte durante un rato). 20: Consagración en Shift-1 (golpea a varios enemigos a la vez), Exorcismo en 5, Destello de Luz en F2 (cura rápida), Bendición de reyes en Shift-X.
 - 30: Intervención divina: en combate, **F3** lanza este en lugar de Redención. Cuidado: mueres tú. El amigo que eliges no puede recibir daño durante 3 minutos, pero tampoco puede hacer nada. Cuesta un Símbolo de divinidad; reutilización de 1 hora. 34: Escudo divino en Z: 10 segundos en los que nada puede hacerte daño, y aun así puedes luchar (con la mitad de daño).
-- 40: Malla de placas: apréndela con tu instructor de clase, y entonces puedes llevar placas. También en el 40: tu propio caballo, con una misión de clase.
-- 60: la misión del destrero (Humanos, Enanos y Renegados): un caballo más rápido, y también enseña Oficial jinete.
+- 40: Malla de placas: apréndela con tu instructor de clase, y entonces puedes llevar placas. También en el 40: tu propio caballo (un 60% más rápido), gratis, con una misión de clase que empieza con un instructor de paladines en una capital.
 - 42: Limpiar sustituye a Purificar en Shift-C. 44: Martillo de cólera en 4 (solo cuando el enemigo tiene un 20% de salud o menos).
-- 52-60: las bendiciones superiores, en el bloque D (por ejemplo Bendición de poderío superior). Duran más, pero solo las reciben los jugadores de la misma clase que tu objetivo, y cada una cuesta un Símbolo de Reyes. Las necesitas en bandas, no mientras subes de nivel; tus teclas de bendición se quedan con la normal.]] },
+- 52-60: las bendiciones superiores, en el bloque D (por ejemplo Bendición de poderío superior). Duran más, pero solo las reciben los jugadores de la misma clase que tu objetivo, y cada una cuesta un Símbolo de Reyes. Las necesitas en bandas, no mientras subes de nivel; tus teclas de bendición se quedan con la normal.
+- 60: la cadena de misiones del destrero (Humanos, Enanos y No-muertos): un caballo más rápido (100% en lugar de 60%), y desde el 25 de noviembre también enseña Oficial jinete (Blizzard). ¿La hiciste antes? Lord Grisillo Quiebrasombras en Ciudad de Ventormenta o Danitha Morr en el Fuerte de Bandarion te lo enseña gratis.]] },
 		{ "Errores de principiante", [[
 - Pulsar Exorcismo (5) contra un enemigo normal. Solo funciona contra No-muertos y Demonios. Ahuyentar no-muertos (Shift-Q, 24) solo funciona contra No-muertos.
 - Pulsar Martillo de cólera (4) al principio del combate. Solo funciona cuando el enemigo está casi muerto (un 20% de salud o menos).
@@ -1088,7 +1088,7 @@ Desde el nivel 1 (Sello de Rectitud); Sentencia llega en el 4, Golpe Sagrado en 
 - 30: Arrepentimiento (**V**, un talento): saca del combate a un Humanoide hasta 6 segundos; cualquier daño lo despierta; reutilización de 1 minuto. Venganza (un talento, pasivo; necesitas Sello de orden antes): después de un crítico haces más daño durante 30 segundos; se acumula 5 veces. Sello de orden rango 2. Luego Escudo divino (**Z**) en el 34, Campeón de la Luz (un talento, pasivo) en el 35.
 - 40: Furia desatada (un talento, pasivo; necesitas Arrepentimiento antes): tus golpes guardan copias de tu sello, y un golpe con un sello distinto las usa. Tu segundo sello para eso, Sello de Rectitud, está en el bloque D. Malla de placas: puedes llevar placas. La misión del caballo de guerra. Luego Martillo de cólera (**4**) en el 44.
 - 50: Sello de orden rango 4, Cólera Sagrada (bloque D), Martillo de cólera rango 2 en el 52; nada nuevo para este rol.
-- 60: Sello de orden rango 5 y rangos más fuertes; la misión del destrero (Humanos, Enanos y Renegados; también enseña Oficial jinete); nada nuevo para este rol.
+- 60: Sello de orden rango 5 y rangos más fuertes; la misión del destrero (Humanos, Enanos y No-muertos; también enseña Oficial jinete); nada nuevo para este rol.
 **Errores de principiante:**
 - Volver a ponerte el sello después de cada Sentencia. Sentencia no lo gasta; un sello dura 30 segundos.
 - Sello de orden con un arma rápida. Quiere un arma lenta de dos manos.

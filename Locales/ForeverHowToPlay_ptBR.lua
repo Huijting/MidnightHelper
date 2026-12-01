@@ -18,7 +18,7 @@ ns.FOREVER_HOWTOPLAY_L.ptBR = {
 - **Mana** é a barra azul embaixo da sua vida. A maioria dos feitiços custa mana. Quando ela acaba, você não pode lançar feitiços. Sua mana só volta sozinha quando você passa uns 5 segundos sem gastar mana. Então, com pouca mana, ataque por um tempo com algo que não custa mana: uma varinha (Mago, Sacerdote, Bruxo), Tiro Automático e o seu ajudante (Caçador), ou a sua arma.
 - **Tempo de recarga** = a espera antes de você poder apertar um feitiço de novo.
 - Teclas fixas, iguais para toda classe: **T** = poção, **Shift-T** = Pedra de Vida, **G** = Berloque.
-- **Poções de cura:** no Forever você pode fazer essas poções com **Primeiros Socorros**, não só ataduras. O treinador de Primeiros Socorros ensina as receitas.]] },
+- **Poções de cura:** no Forever você pode fazer essas poções com **Primeiros Socorros**, não só ataduras. O treinador de Primeiros Socorros ensina as primeiras receitas; as maiores vêm de manuais (um saque, uma missão ou um vendedor).]] },
 		-- The Great Outdoors = Wowhead quest 95998 ptBR (measured)
 		{ "Acampamento", [[
 - **Acampamento** não é uma profissão. Cada profissão pode fazer um **objeto de acampamento**. Culinária faz a fogueira.
@@ -147,10 +147,10 @@ Aura de Devoção (Ctrl-1) ligada, e Bênção do Poder (Shift-Z) em você mesmo
 - 12: Redenção (de uma missão) no F3 (traz um amigo morto de volta; não em combate; custa muita mana). 14: Bênção de Sabedoria no Shift-V.
 - 18: Bênção da Liberdade no R (nada pode deixar você lento por um tempo). 20: Consagração no Shift-1 (atinge vários inimigos de uma vez), Exorcismo no 5, Clarão de Luz no F2 (cura rápida), Bênção dos Reis no Shift-X.
 - 30: Intervenção Divina: em combate, o **F3** lança esta em vez de Redenção. Cuidado: você mesmo morre. O amigo que você escolhe não pode ser ferido por 3 minutos, mas também não pode fazer nada. Custa um Símbolo da Divindade; recarga de 1 hora. 34: Escudo Divino no Z: 10 segundos em que nada pode ferir você, e você ainda pode lutar (com metade do dano).
-- 40: Armadura de Placa: aprenda no seu instrutor de classe, e então você pode usar placa. Também no 40: seu próprio cavalo, de uma missão de classe.
-- 60: a missão do Corcel (Humanos, Anões e Renegados): um cavalo mais rápido, e ela também ensina Profissional de Montaria.
+- 40: Armadura de Placa: aprenda no seu instrutor de classe, e então você pode usar placa. Também no 40: seu próprio cavalo (60% mais rápido), de graça, de uma missão de classe que começa num treinador de paladinos numa capital.
 - 42: Purificação substitui Purificar no Shift-C. 44: Martelo da Ira no 4 (só quando o inimigo está com 20% de vida ou menos).
-- 52-60: as Bênçãos Maiores, no bloco D. Elas duram mais, mas só os jogadores da mesma classe que o seu alvo recebem, e cada uma custa um Símbolo dos Reis. Você precisa delas em raides, não enquanto sobe de nível; suas teclas de bênção ficam com a normal.]] },
+- 52-60: as Bênçãos Maiores, no bloco D. Elas duram mais, mas só os jogadores da mesma classe que o seu alvo recebem, e cada uma custa um Símbolo dos Reis. Você precisa delas em raides, não enquanto sobe de nível; suas teclas de bênção ficam com a normal.
+- 60: a cadeia de missões do Corcel (Humanos, Anões e Mortos-vivos): um cavalo mais rápido (100% em vez de 60%), e desde 25 de novembro ela também ensina Profissional de Montaria (Blizzard). Fez a missão antes disso? Lorde Grayson Quebrassombra em Ventobravo ou Danitha Morr na Bastilha de Bandarion ensina de graça.]] },
 		{ "Erros de iniciante", [[
 - Apertar Exorcismo (5) num inimigo normal. Só funciona em inimigos Morto-vivo e Demônio. Esconjurar Morto-vivo (Shift-Q, 24) só funciona em Morto-vivo.
 - Apertar Martelo da Ira (4) no começo da luta. Só funciona quando o inimigo está quase morto (20% de vida ou menos).
@@ -1087,7 +1087,7 @@ A partir do nível 1 (Selo da Retidão); Julgamento vem no 4, Golpe Sagrado no 6
 - 30: Contrição (**V**, um talento): tira um Humanoide da luta por até 6 segundos; qualquer dano acorda ele; recarga de 1 minuto. Vingança (um talento, passivo; você precisa de Selo de Comando antes): depois de um crítico você causa mais dano por 30 segundos; acumula 5 vezes. Selo de Comando Grau 2. Depois Escudo Divino (**Z**) no 34, Campeão da Luz (um talento, passivo) no 35.
 - 40: Ira Desatada (um talento, passivo; você precisa de Contrição antes): seus golpes guardam cópias do seu selo, e um golpe com um selo diferente usa elas. Seu segundo selo para isso, Selo da Retidão, fica no bloco D. Armadura de Placa: você pode usar placa. A missão do Cavalo de Guerra. Depois Martelo da Ira (**4**) no 44.
 - 50: Selo de Comando Grau 4, Ira Sagrada (bloco D), Martelo da Ira Grau 2 no 52; nada novo para esta função.
-- 60: Selo de Comando Grau 5 e graus mais fortes; a missão do Corcel (Humanos, Anões e Renegados; ela também ensina Profissional de Montaria); nada novo para esta função.
+- 60: Selo de Comando Grau 5 e graus mais fortes; a missão do Corcel (Humanos, Anões e Mortos-vivos; ela também ensina Profissional de Montaria); nada novo para esta função.
 **Erros de iniciante:**
 - Colocar o selo de novo depois de cada Julgamento. Julgamento não gasta o selo; um selo dura 30 segundos.
 - Selo de Comando com uma arma rápida. Ele quer uma arma lenta de duas mãos.

@@ -6381,7 +6381,13 @@ ns._mhLocales.enUS = {
 	-- teaches riding). SAVE: %s = Summon Felsteed. ONLY: %s = Summon Felsteed, %s = Apprentice Riding (client names).
 	FDONOW_RIDE_SAVE_WARLOCK_FMT = "At level 40 a short class quest gives you %s, your own horse. Since Blizzard's fix of 9 Nov it also teaches riding, so you do not need to save gold for the riding trainer.",
 	FDONOW_RIDE_WARLOCK_ONLY_FMT = "Learn to ride: do your class quest for %s. It starts at your warlock trainer. Since Blizzard's fix of 9 Nov it also teaches %s, so you do not pay the riding trainer.",
-	FDONOW_RIDE_PALADIN_FMT = "Paladin: your class quest gives %s for free. Whether it also teaches riding for other mounts is not certain (players report both): after the quest, look in your spellbook for %s. Not there? Then the trainer teaches it.",
+	-- 1 Dec 2026 (controleronde Paladin A F1/T1 + B F2/T1-T3): the Paladin's own riding lines. Horse at 40 free, no riding
+	-- skill needed (DB2 MountCapability 555); whether the quest teaches riding: not certain. Charger: Blizzard 25 Nov.
+	-- PALADIN_FMT: %s = Summon Warhorse, %s = Apprentice Riding (client names; shown once you have the horse).
+	FDONOW_RIDE_PALADIN_FMT = "You have %s. For other mounts you need %s: after your class quest, look in your spellbook. Not there? Your race's riding trainer teaches it (about 100 gold, 90 at Honored).",
+	FDONOW_RIDE_SAVE_PALADIN_FMT = "At level 40 a class quest gives you %s, your own horse, for free. It starts at a paladin trainer in a capital city. For other mounts you need %s from the riding trainer (about 100 gold); whether the class quest teaches that too is not certain (players report both).",
+	FDONOW_RIDE_PALADIN_ONLY_FMT = "Learn to ride: do your class quest for %s first. It is free and starts at a paladin trainer in a capital city.",
+	FDONOW_RIDE_PALADIN_CHARGER_FMT = "You have %s, but no riding skill yet. Since 25 Nov the Charger quest teaches Journeyman Riding (Blizzard). Did it before that? Lord Grayson Shadowbreaker in Stormwind or Danitha Morr in Bandarion Keep teaches it for free.",
 	FDONOW_RIDE_FELSTEED_FMT = "Use %s once: since Blizzard's fix of 9 Nov that also teaches you %s, so you do not pay the trainer.",
 	FCITY_SUB_CRATES = "Sealed crates and shipping labels go to the trade representative of your side.",
 	FCRATE_SW = "Help with Waylaid Crates",
@@ -8663,6 +8669,7 @@ ns._mhLocales.enUS = {
 	NEWC_FIVE_3 = "Log out in an inn or a city. You become rested: double XP from monsters while your XP bar is light blue.",
 	NEWC_FIVE_4 = "Died? Walk back to your body. The Spirit Healer costs 25% durability on all your gear and gives Resurrection Sickness.",
 	NEWC_FIVE_5 = "Save gold for riding: from level 40, at the riding trainer of your race (about 100 gold).",
+	NEWC_FIVE_5_PALADIN = "Riding: at level 40 your class quest gives you a horse for free, the Warhorse. For other mounts you may still need the riding trainer (about 100 gold): players report both.",
 	NEWC_FIVE_5_WARLOCK = "Riding: at level 40 your class quest gives you a horse, the Felsteed, and since Blizzard's fix of 9 Nov also the riding skill. You do not need to save for the riding trainer.",
 	NEWC_FIVE_RIDE_BTN = "Riding trainers",
 	NEWC_DONOW_BODY = "A small window with what to do now: spells waiting at your trainer, old ranks on your bars, weapon skills to learn, a missing buff or tool. When should it show?",
