@@ -112,6 +112,35 @@ local CARDS = {
 			}
 		end,
 	},
+	-- Forever, account-wide like its switch (ns.db.foreverGatherOn): gathering spots on or off, asked once (Rob, 1 Dec
+	-- 2026, via Sparring 01-12, verbatim: "als een user de skill aanneemt moet ie op dat moment de keuze eenmalig krijgen
+	-- of ie ze aan of uit wil hebben, met uitleg dat er een database wordt opgebouwd :)"). Applies once this character has
+	-- Herbalism or Mining: at the next login for who has it already, at once when it is learned (ForeverGatherSpots.lua
+	-- calls ns.NewChoicesCheckNow on SKILL_LINES_CHANGED). The buttons are the switch's own setter.
+	{
+		id = "gatherspots",
+		head = "FGATHER_SW",
+		bodyFn = function()
+			return ns:L("NEWC_GATHER_BODY"):format(ns:L("FOV_SUB_QUIET"))
+		end,
+		avail = function()
+			return ns.IS_FOREVER and ns.SetForeverGather ~= nil and ns.ForeverGatherHasProfession ~= nil
+				and ns.ForeverGatherHasProfession()
+		end,
+		buttons = function()
+			local on = ns.IsForeverGatherOn and ns.IsForeverGatherOn() and true or false
+			local function set(v)
+				return function()
+					ns.SetForeverGather(v)
+					print(PREFIX .. ns:L(v and "NEWC_GATHER_ON_CHAT" or "NEWC_GATHER_OFF_CHAT"))
+				end
+			end
+			return {
+				{ text = ns:L("NEWC_ON"), current = on, click = set(true) },
+				{ text = ns:L("NEWC_OFF"), current = not on, click = set(false) },
+			}
+		end,
+	},
 	-- Midnight: "MH works in WoW Forever too" (Rob, 19 Nov 2026, via sparring, verbatim: "Die melding kunnen we wel houden.
 	-- En misschien dat we het een soort splash moeten maken als mensen opnieuw inloggen. Zodat het extra opvalt. Eén keer
 	-- wegklikken en daarna nooit meer geven."). The same text as the This Week banner (HomeDashboard.lua); account-wide,
@@ -1024,6 +1053,19 @@ function ns.NewChoicesTakeOver()
 	else
 		TryAutoShow()
 	end
+	return true
+end
+
+--- Something changed mid-session that may make a card apply (Forever: a gathering profession was just learned). Shows
+--- the unseen cards that apply now, with the same waiting rules as at login (no fight, no other question open).
+function ns.NewChoicesCheckNow(why)
+	local ok, cards = pcall(Pick, true)
+	if not ok or #cards == 0 then
+		return false
+	end
+	tries = 0
+	lastWhy = "checked now (" .. tostring(why) .. ")"
+	TryAutoShow()
 	return true
 end
 

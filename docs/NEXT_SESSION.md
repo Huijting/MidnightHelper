@@ -5,6 +5,19 @@
 meer vijanden, When needed, class-quest-regel), pijl volgt de keten, trainer-melding (Cat Form → Shred), Train all tweede
 klik, beroepen-tools één keer. CurseForge → project → Description → Markdown → alles vervangen → opslaan.
 
+## ▶▶▶ 1 dec (Bouwchat 01-12): eenmalige vraag verzamelplekken aan/uit (`/reload` genoeg ná de herstart hieronder; geen tag)
+
+- Rob (via Sparring, letterlijk in IDEEEN.md): bij het aannemen van het beroep één keer de keuze aan/uit, met uitleg.
+- Kaartje `gatherspots` in `NewChoices.lua` (kop = FGATHER_SW, tekst NEWC_GATHER_BODY met %s = FOV_SUB_QUIET),
+  per ACCOUNT (de schakelaar `ns.db.foreverGatherOn` is per account). avail = `ns.ForeverGatherHasProfession()`.
+  Bestaande spelers met het beroep: bij de volgende login (gewone login-ronde). Leren tijdens het spelen:
+  `ForeverGatherSpots.lua` kijkt bij SKILL_LINES_CHANGED of je van geen naar wel een verzamelberoep gaat en roept dan
+  `ns.NewChoicesCheckNow` (nieuw; zelfde wachtregels als bij login). GEMETEN in de code: met de schakelaar uit wordt er
+  niets onthouden (LOOT_OPENED-pad), dus de uitleg zegt dat.
+- AFGELEID: de venstertitel kan dan "New in this version" zijn (OpenMode: account-kaartje + eerder venster gezien).
+- Offline: 27/27 (nieuw: geen beroep → geen vraag; Mining geleerd → 1×; skillpunt erna → niet opnieuw). Het venster
+  zelf is NIET offline getest.
+
 ## ▶▶▶ 1 dec (Bouwchat 01-12): verzamelrondje + meegestuurde plekken (HERSTART: nieuw bestand; geen tag)
 
 - Rob via Sparring (letterlijk in IDEEEN.md): routeplanner voor Mining/Herbalism met een knop, en zijn plekken bij een

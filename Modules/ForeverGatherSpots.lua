@@ -280,6 +280,28 @@ local function Kinds()
 	return { H = mine.HERBALISM ~= nil, M = mine.MINING ~= nil }
 end
 
+--- Does this character have Herbalism or Mining? (The choice card in NewChoices.lua applies only then.)
+function ns.ForeverGatherHasProfession()
+	local k = Kinds()
+	return k.H or k.M
+end
+
+-- 1 Dec 2026 (Rob via Sparring 01-12: "als een user de skill aanneemt moet ie op dat moment de keuze eenmalig
+-- krijgen"): the moment this character goes from no gathering profession to one, ask NewChoices to look at once. The
+-- login check covers who has it already. SKILL_LINES_CHANGED also fires on every skill point, hence the before/after.
+local hadProf
+local profWatch = CreateFrame("Frame")
+pcall(profWatch.RegisterEvent, profWatch, "SKILL_LINES_CHANGED")
+profWatch:RegisterEvent("PLAYER_ENTERING_WORLD")
+profWatch:SetScript("OnEvent", function(_, event)
+	local ok, has = pcall(ns.ForeverGatherHasProfession)
+	has = ok and has and true or false
+	if event == "SKILL_LINES_CHANGED" and has and hadProf == false and ns.NewChoicesCheckNow then
+		pcall(ns.NewChoicesCheckNow, "learned Herbalism or Mining")
+	end
+	hadProf = has
+end)
+
 local function Canvas()
 	local wm = _G.WorldMapFrame
 	if wm and wm.GetCanvas then

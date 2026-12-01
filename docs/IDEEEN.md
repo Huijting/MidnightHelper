@@ -37,6 +37,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   volgende. Een plek telt 10 minuten als bezocht. Werkt ook met de stipjes-schakelaar uit (alleen lezen).
 - Gebouwd (2): `Modules/ForeverGatherSeed.lua` (nu leeg) + `tools/build_gather_seed.py`. MH telt die plekken op bij je
   eigen plekken, vervangt of wist nooit iets. Vullen gebeurt bij een release, op Robs go (RELEASE_CHECKLIST).
+- Rob (via Sparring), op het advies "meegestuurde stipjes alleen met de schakelaar aan": *"goed zo, maar als een user de
+  skill aanneemt moet ie op dat moment de keuze eenmalig krijgen of ie ze aan of uit wil hebben, met uitleg dat er een
+  database wordt opgebouwd :)"*. Gebouwd (3): kaartje "gatherspots" in het keuzevenster (NewChoices.lua), per account
+  één keer, zoals de schakelaar. Komt bij de volgende login voor wie het beroep al heeft, en meteen bij het leren
+  (SKILL_LINES_CHANGED: van geen verzamelberoep naar wel). Uitleg zegt eerlijk: uit = MH onthoudt niets nieuws.
 - Spel: F. Voor wie: N + V (AFGELEID).
 
 ### Forever dungeons van binnen: jouw quests + welke baas jouw quest-item laat vallen (idee uit Polestar 0.4.4, 1 dec) — ✅ JA, stap 1 GEBOUWD 1 dec, wacht op test

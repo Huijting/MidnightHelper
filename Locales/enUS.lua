@@ -6900,6 +6900,10 @@ ns._mhLocales.enUS = {
 	FGATHER_ROUTE_FEW_FMT = "Only %d spots known here yet. Gather more and the loop grows.",
 	FGATHER_ROUTE_NONE = "No spots you can gather on this map yet. Gather a few first, with \"My gathering spots on the map\" on.",
 	FGATHER_ROUTE_STOPPED = "Gathering loop stopped.",
+	-- 1 Dec 2026: the one-time choice card (NewChoices.lua "gatherspots"); %s = FOV_SUB_QUIET.
+	NEWC_GATHER_BODY = "You have Herbalism or Mining. Midnight Helper can remember every spot where you pick a herb or mine a vein, and so build up your own collection of gathering spots. You see them as small dots on the world map and the minimap, and the Gathering loop in /mh skillup uses them. With an update, spots gathered by others are added; nothing of yours is ever taken away.\nOff = MH remembers nothing new and shows no dots (the loop still uses the spots that are known). You can change this later in %s.",
+	NEWC_GATHER_ON_CHAT = "Gathering spots: on. From now on every spot where you gather is remembered.",
+	NEWC_GATHER_OFF_CHAT = "Gathering spots: off. MH remembers nothing new.",
 	FTRAVEL_FORGOTTEN_COAST = "the Forgotten Coast",
 	FDG_STRAT_6_D3 = "In Classic the Scarlet Bastion door needs The Scarlet Key from the Scarlet Monastery Library, or a rogue's Lockpicking; bring one to be safe.",
 	FDG_ST_1_D1 = "Optional: he only rises in the pool of the Pit of Refuse after you click the six shrines around it in the right order: south, north, southwest, southeast, northwest, northeast.",

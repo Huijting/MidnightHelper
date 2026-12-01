@@ -62,6 +62,13 @@ Het tekenen op de kaart is NIET offline te testen.
       volgende plek. Na plukken vlakbij ook. De knop heet dan "Stop the loop"; klik = pijl weg. Minder dan 5 plekken:
       een regel "Only N spots known here yet". `/mh gather` toont onderaan "loop: on …" met de volgende plek en de
       afstand. Wijst de pijl ergens raar heen: stuur `/mh gather`.
+- [ ] **Eenmalige vraag "verzamelplekken aan of uit?"** (Rob: *"als een user de skill aanneemt moet ie op dat moment
+      de keuze eenmalig krijgen of ie ze aan of uit wil hebben, met uitleg dat er een database wordt opgebouwd :)"*).
+      Na de herstart, op een character met Herbalism of Mining: het keuzevenster komt met het kaartje "My gathering
+      spots on the map", de uitleg en de knoppen On / Off. Kies er een: chatregel "Gathering spots: on/off …", venster
+      dicht. Volgende login: het kaartje komt NIET meer (per account, één keer). Leert een ander character (bv. een
+      nieuw alt) daarna Herbalism, dan komt het ook niet meer: het is al beantwoord. Wil je het nog eens zien:
+      `/mh new`. `/mh new check` toont "gatherspots: applies, seen".
 - [ ] **Meegestuurde plekken** (Rob: *"En dan natuurlijk niet in plaats van"*): nu nog leeg, er verandert niets
       zichtbaar. `/mh gather` toont een regel "shipped with MH: 0 spots". Pas bij een release komen jouw plekken erin.
 - [ ] **Ronde stipjes** (Rob: *"kunnen we van die vierkantjes rondjes maken?"*): op Blizzards kaart, op OpenMap en op de
