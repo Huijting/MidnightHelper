@@ -5,6 +5,12 @@
 meer vijanden, When needed, class-quest-regel), pijl volgt de keten, trainer-melding (Cat Form → Shred), Train all tweede
 klik, beroepen-tools één keer. CurseForge → project → Description → Markdown → alles vervangen → opslaan.
 
+## ▶▶▶ 1 dec (Bouwchat 01-12): Robs uitslag na de herstart
+
+- Rob (via Sparring): *"de eerste 3 zijn goed , de 4e geeft netjes aan dat ik hier te weinig heb gevonden (ik ben in
+  orgrimmar op dit moment) en test dat zo in durator weer"*. Afgevinkt in TESTLIJST: keuzekaartje, ronde stipjes,
+  skill-balk (Herbalism). Rondje: alleen de "te weinig"-melding gezien; het echte rondje in Durotar is OPEN.
+
 ## ▶▶▶ 1 dec (Bouwchat 01-12): eenmalige vraag verzamelplekken aan/uit (`/reload` genoeg ná de herstart hieronder; geen tag)
 
 - Rob (via Sparring, letterlijk in IDEEEN.md): bij het aannemen van het beroep één keer de keuze aan/uit, met uitleg.

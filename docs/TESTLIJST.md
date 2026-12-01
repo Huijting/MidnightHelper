@@ -62,20 +62,26 @@ Het tekenen op de kaart is NIET offline te testen.
       volgende plek. Na plukken vlakbij ook. De knop heet dan "Stop the loop"; klik = pijl weg. Minder dan 5 plekken:
       een regel "Only N spots known here yet". `/mh gather` toont onderaan "loop: on …" met de volgende plek en de
       afstand. Wijst de pijl ergens raar heen: stuur `/mh gather`.
-- [ ] **Eenmalige vraag "verzamelplekken aan of uit?"** (Rob: *"als een user de skill aanneemt moet ie op dat moment
+      ✅ Deel: de melding bij te weinig plekken werkt. Rob 1 dec, in Orgrimmar (via Sparring): *"de 4e geeft netjes aan
+      dat ik hier te weinig heb gevonden (ik ben in orgrimmar op dit moment) en test dat zo in durator weer"*.
+      OPEN: het echte rondje in Durotar (pijl, doorspringen, stoppen).
+- [x] **Eenmalige vraag "verzamelplekken aan of uit?"** (Rob: *"als een user de skill aanneemt moet ie op dat moment
       de keuze eenmalig krijgen of ie ze aan of uit wil hebben, met uitleg dat er een database wordt opgebouwd :)"*).
       Na de herstart, op een character met Herbalism of Mining: het keuzevenster komt met het kaartje "My gathering
       spots on the map", de uitleg en de knoppen On / Off. Kies er een: chatregel "Gathering spots: on/off …", venster
       dicht. Volgende login: het kaartje komt NIET meer (per account, één keer). Leert een ander character (bv. een
       nieuw alt) daarna Herbalism, dan komt het ook niet meer: het is al beantwoord. Wil je het nog eens zien:
       `/mh new`. `/mh new check` toont "gatherspots: applies, seen".
+      ✅ Rob 1 dec na de herstart (via Sparring): *"de eerste 3 zijn goed"* (kaartje, rondjes, balk).
 - [ ] **Meegestuurde plekken** (Rob: *"En dan natuurlijk niet in plaats van"*): nu nog leeg, er verandert niets
       zichtbaar. `/mh gather` toont een regel "shipped with MH: 0 spots". Pas bij een release komen jouw plekken erin.
-- [ ] **Ronde stipjes** (Rob: *"kunnen we van die vierkantjes rondjes maken?"*): op Blizzards kaart, op OpenMap en op de
+- [x] **Ronde stipjes** (Rob: *"kunnen we van die vierkantjes rondjes maken?"*): op Blizzards kaart, op OpenMap en op de
       minimap nu rondjes met een dun donker randje (groen kruiden, oranje erts). Goed te zien op de lichte stukken kaart?
-- [ ] **Skill-balk** bij Herbalism/Mining/Skinning/Fishing in `/mh skillup`: bovenaan dezelfde balk als bij Alchemy
+      ✅ Rob 1 dec: *"de eerste 3 zijn goed"*.
+- [x] **Skill-balk** bij Herbalism/Mining/Skinning/Fishing in `/mh skillup`: bovenaan dezelfde balk als bij Alchemy
       ("Herbalism 41 / 300", gele streepjes op 50/125/200), daaronder de grote "nu"-regel, en "What comes next: at skill
       50, visit your trainer for the next rank." Op je rang-plafond (bv. 75/75): "Now: visit your trainer …" bovenaan.
+      ✅ Rob 1 dec, bij Herbalism: *"de eerste 3 zijn goed"*. Mining/Skinning/Fishing zelf niet apart gezien (zelfde code).
 - [x] ~~Wereldkaart, ronde 3~~ (opgelost door a7280c8, zie hierboven). (Rob na 7e17c8b: *"ik zag ze nog steeds niet op de grote map komen. Ook met open map
       afgesloten."*). Reparatie: de stipjes-laag ligt nu boven de hoogste laag van Blizzards kaart (zelf gemeten), en een
       kaart zonder maat wordt opnieuw geprobeerd. Stappen: `/reload` → OpenMap uit → M → klik naar **Durotar** (niet
