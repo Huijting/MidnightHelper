@@ -43,8 +43,21 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 Offline getest (gather_test 9/9: Robs gemeten pluk-moment, samenvoegen, nieuwe plek, ader, geen cast, te laat, uit).
 Het tekenen op de kaart is NIET offline te testen.
 - [ ] Gear-knop → Quiet helpers: schakelaar "My gathering spots on the map" staat UIT. Zet hem aan.
-- [ ] Pluk één kruid. Typ `/mh gather`: "last decision: new spot: node … (herb) on map …" en bij je zone "1 herb".
+- [x] Pluk één kruid. Typ `/mh gather`: "last decision: new spot: node … (herb) on map …" en bij je zone "1 herb".
+      ✅ Rob 1 dec (screenshot via Sparring): "switch: on", "Durotar (1411): 1 herb, 0 ore", "last decision: new spot:
+      node 1619 (herb) on map 1411 at 51.3, 72.9".
 - [ ] Open de wereldkaart van die zone: een klein groen stipje waar je plukte. Zoom in en uit: het stipje blijft op zijn plek.
+      Rob zag het eerst niet: hij gebruikt **OpenMap**. Sinds de tweede ronde (`/reload` is genoeg) tekent MH ook op
+      OpenMaps kaart. `/mh gather` zegt nu "world map: draws on OpenMap" of "Blizzard", met hoeveel stipjes en waarom.
+- [ ] **Zonder OpenMap** (Rob: *"Niet iedereen heeft open map natuurlijk, dus het moet ook op de andere manier wel kunnen
+      blijven werken."*): zet OpenMaps aaneengesloten kaart even uit (zijn eigen schakelaar, of de addon uit + herstart),
+      druk M en ga naar Durotar: het groene stipje van vanochtend (51.3, 72.9) staat er meteen. `/mh gather` zegt dan
+      "world map: draws on Blizzard".
+- [ ] **Minimap**: sta vlak bij die plek. Een klein groen stipje op de minimap, op de goede plek. Loop eromheen: het
+      stipje blijft op het kruid staan. `/mh gather` zegt "minimap: N dots (…zoom…, north up/rotating…)".
+- [ ] Als je de minimap laat draaien (Interface-optie "Rotate Minimap"): staat het stipje nog op de goede plek als je je
+      omdraait? (De draairichting is offline getest, niet in het spel.)
+- [ ] Zoom de minimap in en uit (+/-): het stipje schuift naar het midden of naar buiten, en blijft op het kruid.
 - [ ] **Mijn één ader** (Mining) en typ `/mh gather`: staat er "(ore)" en een oranje stipje? (Ader is nog niet gemeten:
       dit is de meting.)
 - [ ] Een character zonder Herbalism: geen groene stipjes (alleen je eigen beroepen).

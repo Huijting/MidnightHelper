@@ -215,15 +215,47 @@ local function Canvas()
 	return nil, wm
 end
 
-local function Draw()
+-- 1 Dec 2026 (Rob: "Ik gebruik OpenMap, daarom zie ik het niet, denk ik. ... ook op de minimap zetten. Allebei"):
+-- OpenMap (Forever addon, MIT code) replaces the world map with one stitched map on WorldMapFrame's own canvas. Its
+-- public API (OpenMap/API.lua, OpenMapAPI major 1; we only CALL it, nothing copied): IsStitched(),
+-- WorldFromMap(uiMap, x, y) -> u, v on the stitched world, MapFromWorld(uiMap, u, v) -> x, y on a uiMap (past 0..1
+-- outside it), ArtTopLevel() (the level a frame on the canvas must beat), and the callbacks OpenMap_StitchedChanged
+-- and OpenMap_ViewChanged. The canvas shows the rectangle of the map the stitched view sits on, which is
+-- WorldMapFrame:GetMapID() (API.lua: "the map underneath follows the view") -- AFGELEID that this host map is the one
+-- CanvasFromWorldPos uses internally; that function wants yards in an order OpenMap itself tries both ways
+-- (Dungeons.lua), so MH goes through u, v instead. A spot of ANY map is drawn when stitched; the canvas clips.
+local VIEW = { mode = "none", why = "the map was not opened yet", drawn = 0 }
+local DRAW_CAP = 1500
+
+local function OM()
+	local api = _G.OpenMapAPI
+	if type(api) == "table" and type(api.IsStitched) == "function" then
+		local ok, on = pcall(api.IsStitched)
+		return api, ok and on == true
+	end
+	return nil, false
+end
+
+local function Dot(i)
+	local d = dots[i]
+	if not d then
+		d = overlay:CreateTexture(nil, "OVERLAY")
+		d:SetTexture("Interface\\Buttons\\WHITE8x8")
+		dots[i] = d
+	end
+	return d
+end
+
+local Draw
+Draw = function()
 	local canvas, wm = Canvas()
 	if not canvas then
+		VIEW.mode, VIEW.why = "none", "no WorldMapFrame canvas on this client"
 		return
 	end
 	if not overlay then
 		overlay = CreateFrame("Frame", nil, canvas)
 		overlay:SetAllPoints(canvas)
-		overlay:SetFrameLevel((canvas:GetFrameLevel() or 1) + 20)
 		overlay:SetScript("OnUpdate", function(self, el)
 			self.t = (self.t or 0) + el
 			if self.t < 0.25 then
@@ -236,40 +268,79 @@ local function Draw()
 			end
 		end)
 	end
+	local api, stitched = OM()
+	local level = (canvas:GetFrameLevel() or 1) + 20
+	if stitched and api.ArtTopLevel then
+		local ok, top = pcall(api.ArtTopLevel)
+		if ok and type(top) == "number" then
+			level = math.max(level, top + 5)
+		end
+	end
+	overlay:SetFrameLevel(level)
 	for _, d in ipairs(dots) do
 		d:Hide()
 	end
+	VIEW.drawn = 0
 	local map = wm.GetMapID and wm:GetMapID()
 	shownMap = map
-	if not (On() and map) or GatherMate() then
+	if not On() then
+		VIEW.mode, VIEW.why = "none", "the switch is off"
+		return
+	end
+	if GatherMate() then
+		VIEW.mode, VIEW.why = "none", "GatherMate2 is loaded: MH stands down"
+		return
+	end
+	if not map then
+		VIEW.mode, VIEW.why = "none", "the world map shows no map id"
 		return
 	end
 	local kinds = Kinds()
-	local list = (ns.db.foreverGather and ns.db.foreverGather.maps and ns.db.foreverGather.maps[map]) or {}
+	local maps = (ns.db.foreverGather and ns.db.foreverGather.maps) or {}
 	local w, h = canvas:GetWidth() or 0, canvas:GetHeight() or 0
 	if w <= 0 or h <= 0 then
+		VIEW.why = "the canvas has no size yet"
 		return
 	end
 	local size = math.max(6, w / 140)
 	local i = 0
-	for _, str in ipairs(list) do
-		local k, _, x, y = Unpack(str)
-		if k and kinds[k] then
-			i = i + 1
-			local d = dots[i]
-			if not d then
-				d = overlay:CreateTexture(nil, "OVERLAY")
-				d:SetTexture("Interface\\Buttons\\WHITE8x8")
-				dots[i] = d
+	local function Put(k, x, y)
+		i = i + 1
+		local d, c = Dot(i), COLOR[k]
+		d:SetVertexColor(c[1], c[2], c[3], 0.9)
+		d:SetSize(size, size)
+		d:ClearAllPoints()
+		d:SetPoint("CENTER", overlay, "TOPLEFT", x * w, -y * h)
+		d:Show()
+	end
+	if stitched then
+		VIEW.mode = "OpenMap"
+		VIEW.why = ("OpenMap shows its stitched map (OpenMapAPI.IsStitched); spots placed via WorldFromMap/MapFromWorld on map %d"):format(map)
+		for spotMap, list in pairs(maps) do
+			for _, str in ipairs(list) do
+				local k, _, x, y = Unpack(str)
+				if k and kinds[k] and i < DRAW_CAP then
+					local okU, u, v = pcall(api.WorldFromMap, spotMap, x, y)
+					if okU and u then
+						local okC, cx, cy = pcall(api.MapFromWorld, map, u, v)
+						if okC and cx and cx > -0.1 and cx < 1.1 and cy > -0.1 and cy < 1.1 then
+							Put(k, cx, cy)
+						end
+					end
+				end
 			end
-			local c = COLOR[k]
-			d:SetVertexColor(c[1], c[2], c[3], 0.9)
-			d:SetSize(size, size)
-			d:ClearAllPoints()
-			d:SetPoint("CENTER", overlay, "TOPLEFT", x * w, -y * h)
-			d:Show()
+		end
+	else
+		VIEW.mode = "Blizzard"
+		VIEW.why = api and "OpenMap is loaded but shows Blizzard's own map now" or "Blizzard's world map (no OpenMap)"
+		for _, str in ipairs(maps[map] or {}) do
+			local k, _, x, y = Unpack(str)
+			if k and kinds[k] and i < DRAW_CAP then
+				Put(k, x, y)
+			end
 		end
 	end
+	VIEW.drawn = i
 end
 
 function ns.ForeverGatherRedraw()
@@ -278,8 +349,12 @@ function ns.ForeverGatherRedraw()
 	if wm and wm.IsShown and wm:IsShown() then
 		pcall(Draw)
 	end
+	if ns.ForeverGatherMiniRedraw then
+		ns.ForeverGatherMiniRedraw()
+	end
 end
 
+local cbOwner = {}
 local mapHook = CreateFrame("Frame")
 mapHook:RegisterEvent("PLAYER_ENTERING_WORLD")
 mapHook:SetScript("OnEvent", function(self)
@@ -291,6 +366,163 @@ mapHook:SetScript("OnEvent", function(self)
 			pcall(Draw)
 		end)
 	end
+	-- OpenMap tells us when the stitched view moves (a few times a second at most) or switches on/off.
+	local api = _G.OpenMapAPI
+	if type(api) == "table" and type(api.RegisterCallback) == "function" then
+		local function again()
+			if wm and wm.IsShown and wm:IsShown() then
+				shownMap = nil
+				pcall(Draw)
+			end
+		end
+		pcall(api.RegisterCallback, cbOwner, "OpenMap_ViewChanged", again)
+		pcall(api.RegisterCallback, cbOwner, "OpenMap_StitchedChanged", again)
+	end
+end)
+
+--------------------------------------------------------------------------------
+-- Minimap (1 Dec 2026, Rob: "ook op de minimap zetten"). Spots of the map you are on, within the minimap's circle,
+-- same colours. Distance in yards: the map's size from C_Map.GetWorldPosFromMapPos at two points (a distance does not
+-- care which of the two numbers is x). The minimap's diameter per zoom step: the classic values outdoors 466.7, 400,
+-- 333.3, 266.7, 200, 133.3 and indoors 300, 240, 180, 120, 80, 50 yards (AFGELEID: the values map addons use; not
+-- measured in Forever -> /mh gather prints them, Rob compares with a dot he can see). Rotating minimap: CVar
+-- rotateMinimap + GetPlayerFacing. Updated 5 times a second, only while the switch is on and this map has spots.
+--------------------------------------------------------------------------------
+local MINI_OUT = { [0] = 466 + 2 / 3, 400, 333 + 1 / 3, 266 + 2 / 3, 200, 133 + 1 / 3 }
+local MINI_IN = { [0] = 300, 240, 180, 120, 80, 50 }
+local mini, miniDots, MINI = nil, {}, { why = "not started", drawn = 0 }
+local sizeCache = {}
+
+--- The map's width and height in yards, or nil (cached per map).
+local function MapYards(map)
+	if sizeCache[map] ~= nil then
+		return sizeCache[map] or nil, sizeCache[map] and sizeCache[map .. "h"]
+	end
+	sizeCache[map] = false
+	if not (C_Map and C_Map.GetWorldPosFromMapPos and CreateVector2D) then
+		return nil
+	end
+	local function W(x, y)
+		local ok, _, p = pcall(C_Map.GetWorldPosFromMapPos, map, CreateVector2D(x, y))
+		if ok and p and p.GetXY then
+			return p:GetXY()
+		end
+	end
+	local ax, ay = W(0.25, 0.25)
+	local bx, by = W(0.75, 0.25)
+	local cx, cy = W(0.25, 0.75)
+	if not (ax and bx and cx) then
+		return nil
+	end
+	local wide = math.sqrt((bx - ax) ^ 2 + (by - ay) ^ 2) * 2
+	local high = math.sqrt((cx - ax) ^ 2 + (cy - ay) ^ 2) * 2
+	if wide <= 0 or high <= 0 then
+		return nil
+	end
+	sizeCache[map], sizeCache[map .. "h"] = wide, high
+	return wide, high
+end
+
+local function MiniDraw()
+	for _, d in ipairs(miniDots) do
+		d:Hide()
+	end
+	MINI.drawn = 0
+	if not On() then
+		MINI.why = "the switch is off"
+		return
+	end
+	if GatherMate() then
+		MINI.why = "GatherMate2 is loaded: MH stands down"
+		return
+	end
+	local map, px, py = PlayerSpot()
+	if not map then
+		MINI.why = "no position here (instance?)"
+		return
+	end
+	local list = ns.db.foreverGather and ns.db.foreverGather.maps and ns.db.foreverGather.maps[map]
+	if not (list and #list > 0) then
+		MINI.why = ("no spots remembered on map %d"):format(map)
+		return
+	end
+	local wide, high = MapYards(map)
+	if not wide then
+		MINI.why = ("map %d: no size in yards (GetWorldPosFromMapPos)"):format(map)
+		return
+	end
+	local zoom = Minimap.GetZoom and Minimap:GetZoom() or 0
+	local indoors = IsIndoors and IsIndoors() and true or false
+	local diameter = (indoors and MINI_IN or MINI_OUT)[zoom] or 300
+	local radiusPx = (Minimap:GetWidth() or 140) / 2
+	local scale = radiusPx / (diameter / 2) -- pixels per yard
+	local rotate = GetCVar and GetCVar("rotateMinimap") == "1"
+	local facing = rotate and GetPlayerFacing and GetPlayerFacing() or nil
+	if rotate and (type(facing) ~= "number" or (issecretvalue and issecretvalue(facing))) then
+		MINI.why = "rotating minimap, but the game gives no facing here"
+		return
+	end
+	local cosF, sinF = 1, 0
+	if facing then
+		cosF, sinF = math.cos(facing), math.sin(facing)
+	end
+	local kinds = Kinds()
+	local i = 0
+	for _, str in ipairs(list) do
+		local k, _, x, y = Unpack(str)
+		if k and kinds[k] then
+			local east = (x - px) * wide
+			local north = -(y - py) * high
+			local sx = east * cosF + north * sinF
+			local sy = -east * sinF + north * cosF
+			local dx, dy = sx * scale, sy * scale
+			if dx * dx + dy * dy <= (radiusPx - 4) ^ 2 then
+				i = i + 1
+				local d = miniDots[i]
+				if not d then
+					d = mini:CreateTexture(nil, "OVERLAY")
+					d:SetTexture("Interface\\Buttons\\WHITE8x8")
+					d:SetSize(5, 5)
+					miniDots[i] = d
+				end
+				local c = COLOR[k]
+				d:SetVertexColor(c[1], c[2], c[3], 0.95)
+				d:ClearAllPoints()
+				d:SetPoint("CENTER", Minimap, "CENTER", dx, dy)
+				d:Show()
+			end
+		end
+	end
+	MINI.drawn = i
+	MINI.why = ("map %d, zoom %d %s (%.0f yd across), %s; %d of %d spots in range"):format(map, zoom,
+		indoors and "indoors" or "outdoors", diameter, rotate and "rotating" or "north up", i, #list)
+end
+
+function ns.ForeverGatherMiniRedraw()
+	if mini then
+		pcall(MiniDraw)
+	end
+end
+
+local miniBoot = CreateFrame("Frame")
+miniBoot:RegisterEvent("PLAYER_ENTERING_WORLD")
+miniBoot:SetScript("OnEvent", function()
+	if mini or not _G.Minimap then
+		return
+	end
+	mini = CreateFrame("Frame", nil, Minimap)
+	mini:SetAllPoints(Minimap)
+	mini:SetFrameLevel((Minimap:GetFrameLevel() or 1) + 5)
+	mini:SetScript("OnUpdate", function(self, el)
+		self.t = (self.t or 0) + el
+		if self.t < 0.2 then
+			return
+		end
+		self.t = 0
+		if On() or MINI.drawn > 0 then
+			pcall(MiniDraw)
+		end
+	end)
 end)
 
 --------------------------------------------------------------------------------
@@ -320,6 +552,14 @@ function ns.ForeverGatherSlash(arg)
 		GatherMate() and " -> MH draws no dots (it stands down)" or ""))
 	print(("  world map canvas: %s; map shown now: %s"):format(canvas and "found" or "|cffff5040not found|r",
 		tostring(wm and wm.GetMapID and wm:GetMapID())))
+	local api, stitched = OM()
+	print(("  OpenMap: %s%s"):format(api and "loaded" or "not loaded",
+		api and (stitched and ", showing its stitched map" or ", showing Blizzard's map") or ""))
+	print(("  world map: draws on |cffffff78%s|r, %d dots last time (%s)"):format(VIEW.mode, VIEW.drawn, VIEW.why))
+	if mini then
+		pcall(MiniDraw)
+	end
+	print(("  minimap: %d dots (%s)"):format(MINI.drawn, MINI.why))
 	local maps = (ns.db and ns.db.foreverGather and ns.db.foreverGather.maps) or {}
 	local total, nMaps = 0, 0
 	for m, list in pairs(maps) do

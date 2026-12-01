@@ -5,6 +5,24 @@
 meer vijanden, When needed, class-quest-regel), pijl volgt de keten, trainer-melding (Cat Form → Shred), Train all tweede
 klik, beroepen-tools één keer. CurseForge → project → Description → Markdown → alles vervangen → opslaan.
 
+## ▶▶▶ 1 dec (Bouwchat 01-12): verzamelplekken ook op OpenMap en de minimap (`/reload`; geen tag)
+
+Rob: onthouden werkt (screenshot: node 1619 op 1411). Stipje niet gezien: *"Ik gebruik OpenMap … ook op de minimap
+zetten. Allebei"*. `ForeverGatherSpots.lua`:
+- OpenMap: alleen hun publieke `OpenMapAPI` aanroepen (MIT, niets gekopieerd). Gestitcht → elke opgeslagen plek via
+  `WorldFromMap(kaart,x,y)` → `MapFromWorld(WorldMapFrame:GetMapID(),u,v)` op het canvas; laag boven `ArtTopLevel()`;
+  hertekenen op `OpenMap_ViewChanged`/`StitchedChanged`. AFGELEID: de "host"-kaart = WorldMapFrame:GetMapID() (API.lua
+  zegt dat de kaart eronder het beeld volgt). `CanvasFromWorldPos` bewust niet: yards in een volgorde waar OpenMap zelf
+  beide probeert (Dungeons.lua r.2300).
+- Minimap: plekken van je huidige kaart binnen de cirkel; yards uit `GetWorldPosFromMapPos` (afstand, dus volgorde maakt
+  niet uit); minimapdiameter per zoom = klassieke waarden (AFGELEID, niet in Forever gemeten); rotateMinimap +
+  GetPlayerFacing; 5× per seconde, alleen als de schakelaar aan staat.
+- `/mh gather` zegt op welke kaart MH tekent (Blizzard/OpenMap) en waarom, en de minimap-stand.
+- Offline: gather_test 9/9 + gather_map_test 10/10 (kaart, OpenMap, OpenMap geladen maar uit → Blizzard, minimap
+  noord-boven en draaiend, buiten bereik, uit).
+- Rob: *"Niet iedereen heeft open map natuurlijk, dus het moet ook op de andere manier wel kunnen blijven werken."* →
+  OpenMap is een extra, nooit een vereiste: zonder OpenMap of met `IsStitched() = false` tekent MH op Blizzards kaart.
+
 ## ▶▶▶ 1 dec (Bouwchat 01-12): verzamelplekken op de kaart GEBOUWD (HERSTART; geen tag)
 
 Rob via Sparring: *"ja bouwen maar"*. `Modules/ForeverGatherSpots.lua` (Camelot-toc na ForeverNodeSkillData):
