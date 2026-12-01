@@ -161,7 +161,7 @@ De Mage staat achteraan en cast fire-, frost- en arcane-magie. Hij houdt vijande
 Frostbolt (2) of Fireball (1) terwijl de vijand aankomt. Fire Blast (5) als hij klaar is. Vijand dicht bij je? Frost Nova (V), stap weg, en cast verder.]] },
 		{ "Wat er later komt", [[
 - 12: Slow Fall op Shift-R (kost een Light Feather). 14: Arcane Explosion op Shift-2 (raakt meerdere vijanden). 16: Flamestrike op Shift-4.
-- 18: Remove Lesser Curse op Shift-V. 20: Blink op R (je bewegingsspell), Blizzard op Shift-1, Evocation op F1 (geeft mana terug), Mana Shield op Z, Fire Ward op F4. Ook de teleports (en later portals): reisspells, niet op het blok. Zet ze op je eigen balk, of gebruik ze uit je spellbook.
+- 18: Remove Lesser Curse op Shift-V. 20: Blink op R (je bewegingsspell), Blizzard op Shift-1, Evocation op F1 (geeft mana terug), Mana Shield op Z, Fire Ward op F4. Ook de teleports (en later portals): reisspells, niet op het blok. Je leert ze bij de Portal Trainer in een hoofdstad, niet bij je class trainer: elke Portal Trainer leert de spells van zijn eigen stad. Zet ze op je eigen balk, of gebruik ze uit je spellbook.
 - 22: Scorch op Ctrl-1, Frost Ward op F2. 24: Counterspell op E: je **interrupt** (hij stopt de spell van een vijand).
 - 26: Cone of Cold op Shift-F. 28: Conjure Mana Agate (blok D): een mana gem die mana teruggeeft; gebruik hem vóór Evocation. Betere gems op 38, 48 en 58. 30: Ice Armor op Shift-Z, in plaats van Frost Armor (hij beschermt je ook tegen frost).
 - Talents vanaf level 20: Pyroblast op 4, Ice Lance op F, Arcane Blast (zie toets 1 hierboven), Ice Block op C (op z'n vroegst 25).]] },
@@ -179,27 +179,40 @@ De Hunter schiet van een afstand met een ranged wapen, en heeft vanaf level 10 e
 - **2** = Serpent Sting (4): schade over een paar seconden.
 - Aspect of the Monkey (4) komt op je eigen Alt-toetsen (blok D). Een **aspect** is een buff op jezelf die werkt als een stance. Je kunt maar één aspect tegelijk ophebben.
 - **3** = Arcane Shot (6): instant schot. Cooldown 6 seconden.
-- **1** = Hunter's Mark (6): zet hem één keer op de vijand, als eerste druk van een gevecht. Vanaf dan staat hij op toets 1 (zie Auto Shot hierboven; met "Toetsen ruilen" uit blijft hij op Shift-Z).
+- **1** = Hunter's Mark (6): zet hem één keer op de vijand, als eerste druk van een gevecht. Vanaf dan staat hij op toets 1 (zie Auto Shot hierboven; met "Toetsen ruilen" uit blijft hij op Shift-Z). De gidsen verschillen over wanneer: sommige openen er elk gevecht mee, andere bewaren hem voor vijanden die 3 of 4 schoten of meer nodig hebben (hij kost mana).
 - **Shift-Q** = Concussive Shot (8): vertraagt de vijand.
 - **Shift-R** = Aspect of the Hawk (10): je belangrijkste aspect.
 - **Level 10, pet-quests:** je leert Tame Beast, Call Pet en Dismiss Pet; de quest daarna (Training the Beast) geeft Revive Pet en Feed Pet. **F4** = Call Pet (haalt je pet), **F3** = Revive Pet (brengt een dode pet terug). Tame Beast heeft geen toets; die gebruik je buiten een gevecht.
 - Vanaf dan heeft je pet drie toetsen: **Ctrl-1** = val je target aan, **Ctrl-2** = volg mij, **Ctrl-3** = blijf waar je bent.]] },
+		{ "Je pet", [[
+Je **pet** is een dier dat je temt vanaf level 10 (class-quests). Hij vecht naast je en houdt de vijand bezig terwijl jij schiet.
+- Welk dier? Jouw keuze: de gidsen verschillen. Een kat (Claw): de meeste schade. Een zwijn of een beer: het veiligst, die kunnen veel klappen hebben. Een wolf (Furious Howl): goed in een groep.
+- Tem een dier dicht bij je eigen level. Een pet krijgt 25% van jouw XP, alleen van vijanden die jou XP geven (groen of hoger), en niets van quests.
+- Veilig temmen: Tame Beast duurt 20 seconden. Al die tijd heb je geen armor, en het kost 60% van je basis-mana. Let het dier niet meer op jou (bijvoorbeeld omdat iets anders het raakt), dan mislukt het temmen. Begin met volle mana en zonder andere vijand in de buurt.
+- Voer hem (Feed Pet, buiten een gevecht) meteen na het temmen, want een nieuwe pet is erg ongelukkig, en opnieuw nadat hij dood is geweest. Een blije pet doet meer schade. Dismiss Pet maakt hem een stuk minder blij.
+- Pet dood? Revive Pet duurt 10 seconden en kost al je basis-mana, en de pet komt terug met 15% health. Doe het na het gevecht, en voer hem daarna.
+- Hem skills leren: met Beast Training, in je spellbook op het tabblad General.
+- Een tweede pet: koop een stal-plek bij een Stable Master, en houd één plek vrij. Je hebt een vrije plek nodig om een skill van een wild dier te leren.
+- In een groep met een tank: zet Growl van je pet uit (rechtsklik op het icoon op de pet-balk), anders trekt hij vijanden van de tank af. Alleen? Laat Growl aan.]] },
 		{ "Simpele volgorde", [[
 Aspect of the Monkey aan (vanaf 4, blok D) tot je Aspect of the Hawk hebt. Hunter's Mark (1), Serpent Sting (2), dan Arcane Shot (3) als hij klaar is. Serpent Sting en Arcane Shot zetten Auto Shot vanzelf aan; is hij gestopt, dan Auto Shot (Shift-Z). Vóór level 6 heb je nog geen Hunter's Mark, en is toets 1 Auto Shot. Vijand naast je? Raptor Strike (5), met een melee weapon in je hand. Vanaf level 10: eerst Aspect of the Hawk aan (Shift-R), en stuur je pet erop (Ctrl-1) voordat je schiet.]] },
 		{ "Wat er later komt", [[
 - 6: Hunter's Mark neemt toets 1 over, en Auto Shot gaat naar Shift-Z (tenzij je "Toetsen ruilen" hebt uitgezet). MH zegt het één keer als het gebeurt.
 - 10: Feed Pet en Dismiss Pet staan niet op het blok (je gebruikt ze buiten een gevecht); zet ze op je eigen balk. Hetzelfde voor Scare Beast (14).
-- 10, welke pet: een kat (die heeft Claw); voor Beast Mastery en Marksmanship is een beer (die heeft Swipe) ook goed. Wil je later een ander dier? Zet je pet eerst in de stal bij een Stable Master (Dismiss Pet is niet genoeg). Voer je pet buiten een gevecht: dan blijft hij blij en doet hij meer schade.
+- 10: je pet (zie "Je pet"). Wil je later een ander dier? Zet je pet eerst in de stal bij een Stable Master (Dismiss Pet is niet genoeg).
 - 12: Distracting Shot op F (laat de vijand jou aanvallen), Mend Pet op F2 (healt je pet), Wing Clip op Shift-F.
 - 16: Immolation Trap op Shift-2, Mongoose Bite op Shift-C (alleen nadat jij een dodge doet). 18: Multi-Shot op Shift-1.
-- 20: Aimed Shot op 4 (je grote schot), Aspect of the Cheetah op R (snel rennen), Disengage op Z, Freezing Trap op V.
-- 26: Rapid Fire op Q. 30: Feign Death op X, Aspect of the Beast (blok D; een Survival Hunter krijgt hem op een toets). 34: Explosive Trap neemt Shift-2 over.
+- 20: Aimed Shot op 4 (je grote schot), Aspect of the Cheetah op R (snel rennen; alleen om te reizen: raakt iets je, dan ben je 4 seconden dazed), Disengage op Z, Freezing Trap op V.
+- Tracking (vanaf 1, later meer soorten) toont vijanden op je minimap. Er kan maar één tracking tegelijk aan staan.
+- 26: Rapid Fire op Q. 30: Feign Death op X (sta binnen 6 minuten weer op, anders ga je echt dood), Aspect of the Beast (blok D; een Survival Hunter krijgt hem op een toets). 34: Explosive Trap neemt Shift-2 over.
 - Alle vier de traps delen één cooldown van 30 seconden.]] },
 		{ "Beginnersfouten", [[
 - Schieten op een vijand die vlak naast je staat. Je geweer of boog werkt niet binnen 8 yards (de "dead zone"): gebruik Raptor Strike (5), of stap achteruit.
 - Raptor Strike, Wing Clip, Mongoose Bite, Counterattack en Disengage zonder melee weapon in je main hand. Dan zegt de tooltip van de spell in het rood dat je er een nodig hebt, en de toets doet niets. De bijl of dolk waarmee je begint telt; een Skinning Knife of een vishengel niet. Kwijt? Een weaponsmith verkoopt een goedkope.
 - Verwachten dat één toets ver weg schiet en van dichtbij slaat. Een macro kan geen afstand zien, dus melee heeft eigen toetsen (5, Shift-F, Shift-C).
-- Mend Pet (F2) indrukken om jezelf te healen. Hij healt alleen je pet. De Hunter heeft geen self-heal.]] },
+- Mend Pet (F2) indrukken om jezelf te healen. Hij healt alleen je pet. De Hunter heeft geen self-heal.
+- Rennen en verwachten dat Auto Shot schiet. In Forever schiet hij pas als je ongeveer een halve seconde stilstaat.
+- Zonder mana raken op makkelijke vijanden. Auto Shot kost niets; Arcane Shot en Serpent Sting kosten mana. Op een vijand die in een paar schoten doodgaat, laat je Auto Shot en je pet het werk doen.]] },
 	},
 	WARRIOR = {
 		{ "Wat hij doet", [[
@@ -317,7 +330,7 @@ Power Word: Shield (Z) op jezelf. Shadow Word: Pain (2), Mind Blast (3), dan Smi
 - 30: Prayer of Healing op Shift-2 (healt je groep), Mind Control op Shift-F. 32: Shadow Word: Death op Shift-4, Abolish Disease op Shift-C (in plaats van Cure Disease). 34: Levitate op R (kost een Light Feather). 48: Prayer of Fortitude op Shift-X in een groep (uit een zeldzaam boek, niet van de trainer; kost een Holy Candle).
 - Talents: Mind Flay (neemt toets 1 over), Holy Nova op Shift-1 en Inner Focus op F1, op z'n vroegst 20. Vampiric Embrace op Ctrl-3, 25. Penance op Shift-F1 en Silence op E (je **interrupt**: hij stopt de spell van een vijand), 30. Power Infusion op Q, Shadowform op Ctrl-1, Prayer of Mending op Ctrl-2, 40.]] },
 		{ "Beginnersfouten", [[
-- Healen in Shadowform. Geen enkele heal-spell werkt in Shadowform. Fear Ward werkt er ook niet in. Ga er eerst uit: druk nog eens op Ctrl-1.
+- Healen in Shadowform. Geen enkele heal-spell werkt in Shadowform. Ga er eerst uit: druk nog eens op Ctrl-1.
 - Smite missen nadat je Mind Flay kiest. Zodra je Mind Flay kent, cast toets 1 Mind Flay, niet Smite.
 - Shoot (5) indrukken zonder wand. Koop of vind er eerst een.
 - Vroeg een interrupt zoeken op E. De Priest krijgt er pas een via het talent Silence (op z'n vroegst 30).
@@ -396,7 +409,7 @@ Demon erbij (blok D; alle behalve de Imp hebben een Soul Shard nodig), stuur hem
 		{ "Wat er later komt", [[
 - 12: Health Funnel op F2 (healt je demon). 14: Drain Life op C (je eigen grote heal).
 - 16: Unending Breath op Shift-R. 18: Searing Pain (blok D), en Create Soulstone (kost een Soul Shard; niet op het blok, zet hem zelf op je eigen balk).
-- Curse of Tongues en Ritual of Summoning (haal een groepslid naar je toe) gebruik je zelden: die staan ook niet op het blok. Zet ze op je eigen balk als je ze wilt.
+- Ritual of Summoning haalt een groepslid naar je toe: jij en 2 helpers klikken op het portaal, en het kost 1 Soul Shard. In Forever roepen de meeting stones niemand op, dus in een groep wordt er vaak om gevraagd. Curse of Tongues gebruik je zelden. Geen van beide staat op het blok: zet ze op je eigen balk.
 - 20: Rain of Fire op Shift-1 (raakt meerdere vijanden), Demon Armor op Shift-Z, Curse of the Elements op Shift-V.
 - 28: Banish op Shift-Q. 30: Hellfire op Shift-2. 32: Shadow Ward op Z (vangt shadow-schade op; cooldown 30 seconden).
 - 40: Howl of Terror op Shift-F (geeft meerdere vijanden fear). 42: Death Coil op X (een horror, zoals fear, en een heal; cooldown 2 minuten).
@@ -829,7 +842,7 @@ Vooraf: Aspect of the Hawk (**Shift-R**) zolang je schiet. Vanaf 30 Aspect of th
 7. De vijand rent weg, of jij wilt weer afstand: Wing Clip (**Shift-F**, vanaf 12).
 8. In nood: Deterrence (**C**, vanaf 20), Feign Death (**X**, vanaf 30).
 **Per 10 levels:**
-- 10: je pet, uit de class-quests. Raptor Strike (**5**) heb je vanaf level 1. Eerste talenten: Improved Tracking, Deflection; vanaf 15: Savage Strikes, Survivalist, Entrapment, Improved Wing Clip. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken. Daarna Wing Clip (**Shift-F**) op 12, Mongoose Bite (**Shift-C**) en Immolation Trap (**Shift-2**) op 16.
+- 10: je pet, uit de class-quests. Raptor Strike (**5**) heb je vanaf level 1. Eerste talenten: Improved Tracking (meer schade tegen het soort vijand dat je trackt: zet de tracking voor dat soort aan, bijvoorbeeld Track Beasts tegen dieren), Deflection; vanaf 15: Savage Strikes, Survivalist, Entrapment, Improved Wing Clip. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken. Daarna Wing Clip (**Shift-F**) op 12, Mongoose Bite (**Shift-C**) en Immolation Trap (**Shift-2**) op 16.
 - 20: Deterrence (**C**, een talent): 10 seconden lang 25% meer dodge en parry; cooldown 5 minuten. Freezing Trap (**V**), Aimed Shot (**4**), Dual Wield (passief, trainer). Disengage (**Z**): geen sprong; hij verlaagt je **threat** (hoe graag een vijand jou wil aanvallen) van dichtbij, en stopt je auto-attack. Talenten: Surefooted, Clever Traps.
 - 30: Strider Kick (een talent): 100% wapenschade, daarna loop je 3 seconden lang 30% sneller; cooldown 8 seconden. Aspect of the Beast (trainer): meer Melee Attack Power. Met Survival gekozen en "Toetsen ruilen" aan hebben ze allebei een eigen toets; anders staan ze op blok D. Feign Death (**X**). Daarvoor: Counterattack (**Shift-V**, een talent; je hebt eerst Deterrence nodig), vanaf 25 of 30 (de bronnen verschillen): hij wordt actief nadat je pareert, en zet de vijand 5 seconden vast. Predator's Edge (een talent, passief) vanaf 25. Ook in deze rij: Expose Prey, Resourcefulness, Survivalist's Discipline.
 - 40: Lacerating Strikes (een talent, passief; je hebt eerst Expose Prey nodig): Mongoose Bite laat de vijand ook bloeden. Daarvoor: Explosive Trap neemt **Shift-2** over op 34, Lightning Reflexes (een talent, passief) op 35.

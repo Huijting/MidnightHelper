@@ -169,7 +169,7 @@ Der Magier steht hinten und wirkt Feuer-, Frost- und Arkanmagie. Er hält Gegner
 Frostblitz (2) oder Feuerball (1), während der Gegner herankommt. Feuerschlag (5), wenn er bereit ist. Gegner nah bei dir? Frostnova (V), geh ein Stück weg, zaubere weiter.]] },
 		{ "Was später kommt", [[
 - 12: Langsamer Fall auf Shift-R (kostet eine Leichte Feder). 14: Arkane Explosion auf Shift-2 (trifft mehrere Gegner). 16: Flammenstoß auf Shift-4.
-- 18: Geringen Fluch aufheben auf Shift-V. 20: Blinzeln auf R (dein Bewegungszauber), Blizzard auf Shift-1, Hervorrufung auf F1 (holt Mana zurück), Manaschild auf Z, Feuerzauberschutz auf F4. Außerdem die Teleports (und später Portale): Reisezauber, nicht auf dem Block. Leg sie auf deine eigene Leiste oder nutz sie aus deinem Zauberbuch.
+- 18: Geringen Fluch aufheben auf Shift-V. 20: Blinzeln auf R (dein Bewegungszauber), Blizzard auf Shift-1, Hervorrufung auf F1 (holt Mana zurück), Manaschild auf Z, Feuerzauberschutz auf F4. Außerdem die Teleports (und später Portale): Reisezauber, nicht auf dem Block. Du lernst sie beim Portallehrer in einer Hauptstadt, nicht bei deinem Klassenlehrer: Jeder lehrt die Zauber seiner eigenen Stadt. Leg sie auf deine eigene Leiste oder nutz sie aus deinem Zauberbuch.
 - 22: Versengen auf Ctrl-1, Frostzauberschutz auf F2. 24: Gegenzauber auf E: deine **Unterbrechung** (sie stoppt den Zauber eines Gegners).
 - 26: Kältekegel auf Shift-F. 28: Manaachat herbeizaubern (Block D): ein Manaedelstein, der dir Mana zurückgibt; nutz ihn vor Hervorrufung. Bessere Edelsteine mit 38, 48 und 58. 30: Eisrüstung auf Shift-Z, statt Frostrüstung (sie schützt dich auch gegen Frost).
 - Talente ab Stufe 20: Pyroschlag auf 4, Eislanze auf F, Arkanschlag (siehe Taste 1 oben), Eisblock auf C (frühestens 25).]] },
@@ -187,27 +187,40 @@ Der Jäger schießt aus der Ferne mit einer Fernkampfwaffe und hat ab Stufe 10 e
 - **2** = Schlangenbiss (4): Schaden über ein paar Sekunden.
 - Aspekt des Affen (4) kommt auf deine eigenen Alt-Tasten (Block D). Ein **Aspekt** ist ein haltungsähnlicher Buff auf dir selbst. Nur ein Aspekt kann gleichzeitig aktiv sein.
 - **3** = Arkaner Schuss (6): spontaner Schuss. Abklingzeit 6 Sekunden.
-- **1** = Mal des Jägers (6): Leg es einmal auf den Gegner, als ersten Tastendruck eines Kampfes. Ab dann liegt es auf Taste 1 (siehe Automatischer Schuss oben; mit „Tasten tauschen“ aus bleibt es auf Shift-Z).
+- **1** = Mal des Jägers (6): Leg es einmal auf den Gegner, als ersten Tastendruck eines Kampfes. Ab dann liegt es auf Taste 1 (siehe Automatischer Schuss oben; mit „Tasten tauschen“ aus bleibt es auf Shift-Z). Die Guides sind sich über den Zeitpunkt uneinig: Manche eröffnen jeden Kampf damit, andere heben es sich für Gegner auf, die 3 oder 4 Schüsse oder mehr brauchen (es kostet Mana).
 - **Shift-Q** = Erschütternder Schuss (8): verlangsamt den Gegner.
 - **Shift-R** = Aspekt des Falken (10): dein Hauptaspekt.
 - **Stufe 10, Begleiter-Quests:** Du lernst Wildtier zähmen, Tier rufen und Tier freigeben; die Quest danach gibt Tier wiederbeleben und Tier füttern. **F4** = Tier rufen (holt deinen Begleiter), **F3** = Tier wiederbeleben (holt einen toten Begleiter zurück). Wildtier zähmen hat keine Taste; du nutzt es außerhalb eines Kampfes.
 - Ab dann hat dein Begleiter drei Tasten: **Ctrl-1** = dein Ziel angreifen, **Ctrl-2** = dir folgen, **Ctrl-3** = bleiben, wo er ist.]] },
+		{ "Dein Begleiter", [[
+Dein **Begleiter** ist ein Tier, das du ab Stufe 10 zähmst (Klassenquests). Er kämpft neben dir und hält den Gegner beschäftigt, während du schießt.
+- Welches Tier? Deine Wahl: Die Guides sind sich uneinig. Eine Katze (Klaue): der meiste Schaden. Ein Eber oder ein Bär: am sichersten, sie halten viele Treffer aus. Ein Wolf (Wutgeheul): gut in einer Gruppe.
+- Zähme ein Tier nahe deiner eigenen Stufe. Ein Begleiter bekommt 25% deiner EP, nur von Gegnern, die dir EP geben (grün oder höher), und keine aus Quests.
+- Sicher zähmen: Wildtier zähmen dauert 20 Sekunden. Die ganze Zeit hast du keine Rüstung, und es kostet 60% deines Grundmanas. Achtet das Tier nicht mehr auf dich (zum Beispiel weil etwas anderes es trifft), schlägt das Zähmen fehl. Fang mit vollem Mana an und ohne anderen Gegner in der Nähe.
+- Füttere ihn (Tier füttern, außerhalb eines Kampfes) gleich nach dem Zähmen, denn ein neuer Begleiter ist sehr unglücklich, und noch einmal, nachdem er gestorben ist. Ein glücklicher Begleiter macht mehr Schaden. Tier freigeben macht ihn deutlich weniger glücklich.
+- Begleiter tot? Tier wiederbeleben dauert 10 Sekunden und kostet dein ganzes Grundmana, und der Begleiter kommt mit 15% Gesundheit zurück. Mach es nach dem Kampf und füttere ihn danach.
+- Ihm Fähigkeiten beibringen: mit Wildtierausbildung, in deinem Zauberbuch auf dem Reiter Allgemein.
+- Ein zweiter Begleiter: Kauf beim Stallmeister einen Stallplatz und halte einen Platz frei. Du brauchst einen freien Platz, um eine Fähigkeit von einem wilden Tier zu lernen.
+- In einer Gruppe mit einem Tank: Schalte Knurren bei deinem Begleiter aus (Rechtsklick auf sein Symbol in der Begleiterleiste), sonst zieht er Gegner vom Tank weg. Allein lässt du Knurren an.]] },
 		{ "Einfache Reihenfolge", [[
 Aspekt des Affen an (ab 4, Block D), bis du Aspekt des Falken hast. Mal des Jägers (1), Schlangenbiss (2), dann Arkaner Schuss (3), wenn er bereit ist. Schlangenbiss und Arkaner Schuss starten Automatischer Schuss von selbst; falls er aufgehört hat, Automatischer Schuss (Shift-Z). Vor Stufe 6 hast du noch kein Mal des Jägers, und Taste 1 ist Automatischer Schuss. Gegner direkt neben dir? Raptorstoß (5), mit einer Nahkampfwaffe in der Hand. Ab Stufe 10: zuerst Aspekt des Falken an (Shift-R), und schick deinen Begleiter hinein (Ctrl-1), bevor du schießt.]] },
 		{ "Was später kommt", [[
 - 6: Mal des Jägers bekommt die Taste 1, und Automatischer Schuss wandert auf Shift-Z (außer du hast „Tasten tauschen“ ausgeschaltet). MH sagt es dir einmal, wenn es passiert.
 - 10: Tier füttern und Tier freigeben liegen nicht auf dem Block (du nutzt sie außerhalb eines Kampfes); leg sie auf deine eigene Leiste. Dasselbe gilt für Wildtier ängstigen (14).
-- 10, welcher Begleiter: eine Katze (sie hat Klaue); für Tierherrschaft und Treffsicherheit ist auch ein Bär (er hat Prankenhieb) gut. Willst du später ein anderes Tier? Stell deinen Begleiter zuerst beim Stallmeister in den Stall (Tier freigeben reicht nicht). Füttere deinen Begleiter außerhalb eines Kampfes: Dann bleibt er glücklich und macht mehr Schaden.
+- 10: dein Begleiter (siehe „Dein Begleiter“). Willst du später ein anderes Tier? Stell deinen Begleiter zuerst beim Stallmeister in den Stall (Tier freigeben reicht nicht).
 - 12: Ablenkender Schuss auf F (der Gegner greift dich an), Tier heilen auf F2 (heilt deinen Begleiter), Zurechtstutzen auf Shift-F.
 - 16: Feuerbrandfalle auf Shift-2, Mungobiss auf Shift-C (nur nachdem du ausgewichen bist). 18: Mehrfachschuss auf Shift-1.
-- 20: Gezielter Schuss auf 4 (dein großer Schuss), Aspekt des Geparden auf R (schnell laufen), Rückzug auf Z, Eiskältefalle auf V.
-- 26: Schnellfeuer auf Q. 30: Totstellen auf X, Aspekt des Wildtiers (Block D; ein Überleben-Jäger bekommt ihn auf eine Taste). 34: Sprengfalle übernimmt Shift-2.
+- 20: Gezielter Schuss auf 4 (dein großer Schuss), Aspekt des Geparden auf R (schnell laufen; nur zum Reisen: Trifft dich etwas, bist du 4 Sekunden benommen), Rückzug auf Z, Eiskältefalle auf V.
+- Aufspüren (ab 1, später mehr Arten) zeigt Gegner auf deiner Minikarte. Es kann immer nur ein Aufspüren aktiv sein.
+- 26: Schnellfeuer auf Q. 30: Totstellen auf X (steh innerhalb von 6 Minuten wieder auf, sonst stirbst du wirklich), Aspekt des Wildtiers (Block D; ein Überleben-Jäger bekommt ihn auf eine Taste). 34: Sprengfalle übernimmt Shift-2.
 - Alle vier Fallen teilen sich eine Abklingzeit von 30 Sekunden.]] },
 		{ "Anfängerfehler", [[
 - Auf einen Gegner direkt neben dir schießen. Deine Schusswaffe oder dein Bogen funktioniert innerhalb von 8 Metern nicht (die „tote Zone“): Nutz Raptorstoß (5) oder geh einen Schritt zurück.
 - Raptorstoß, Zurechtstutzen, Mungobiss, Gegenangriff und Rückzug ohne Nahkampfwaffe in der Haupthand. Dann sagt der Tooltip des Zaubers in Rot, dass du eine brauchst, und die Taste tut nichts. Die Axt oder der Dolch, mit dem du anfängst, zählt; ein Kürschnermesser oder eine Angel nicht. Deine verloren? Ein Waffenschmied verkauft eine billige.
 - Erwarten, dass eine Taste weit schießt und nah zuschlägt. Ein Makro kann keine Entfernung sehen, deshalb hat der Nahkampf eigene Tasten (5, Shift-F, Shift-C).
-- Tier heilen (F2) drücken, um dich selbst zu heilen. Es heilt nur deinen Begleiter. Der Jäger hat keine Selbstheilung.]] },
+- Tier heilen (F2) drücken, um dich selbst zu heilen. Es heilt nur deinen Begleiter. Der Jäger hat keine Selbstheilung.
+- Laufen und erwarten, dass Automatischer Schuss schießt. In Forever schießt er erst, wenn du etwa eine halbe Sekunde stillgestanden hast.
+- Bei leichten Gegnern kein Mana mehr haben. Automatischer Schuss kostet nichts; Arkaner Schuss und Schlangenbiss kosten Mana. Bei einem Gegner, der nach ein paar Schüssen stirbt, lass Automatischer Schuss und deinen Begleiter die Arbeit machen.]] },
 	},
 	WARRIOR = {
 		{ "Was er kann", [[
@@ -325,7 +338,7 @@ Machtwort: Schild (Z) auf dich. Schattenwort: Schmerz (2), Gedankenschlag (3), d
 - 30: Gebet der Heilung auf Shift-2 (heilt deine Gruppe), Gedankenkontrolle auf Shift-F. 32: Schattenwort: Tod auf Shift-4, Krankheit aufheben auf Shift-C (statt Krankheit heilen). 34: Levitieren auf R (kostet eine Leichte Feder). 48: Gebet der Seelenstärke auf Shift-X in einer Gruppe (aus einem seltenen Buch, nicht vom Lehrer; kostet eine Heilige Kerze).
 - Talente: Gedankenschinden (übernimmt Taste 1), Heilige Nova auf Shift-1 und Innerer Fokus auf F1, frühestens 20. Vampirumarmung auf Ctrl-3, 25. Sühne auf Shift-F1 und Stille auf E (deine **Unterbrechung**: sie stoppt den Zauber eines Gegners), 30. Seele der Macht auf Q, Schattengestalt auf Ctrl-1, Gebet der Besserung auf Ctrl-2, 40.]] },
 		{ "Anfängerfehler", [[
-- In Schattengestalt heilen. Kein Heilzauber wirkt in Schattengestalt. Furchtzauberschutz wirkt darin auch nicht. Verlass sie zuerst: Drück Ctrl-1 noch einmal.
+- In Schattengestalt heilen. Kein Heilzauber wirkt in Schattengestalt. Verlass sie zuerst: Drück Ctrl-1 noch einmal.
 - Göttliche Pein vermissen, nachdem du Gedankenschinden genommen hast. Sobald du Gedankenschinden kennst, wirkt Taste 1 Gedankenschinden, nicht Göttliche Pein.
 - Schießen (5) ohne Zauberstab drücken. Kauf oder finde zuerst einen.
 - Früh eine Unterbrechung auf E suchen. Der Priester bekommt erst eine mit dem Talent Stille (frühestens 30).
@@ -404,7 +417,7 @@ Dämon heraus (Block D; alle außer dem Wichtel brauchen einen Seelensplitter), 
 		{ "Was später kommt", [[
 - 12: Lebenslinie auf F2 (heilt deinen Dämon). 14: Blutsauger auf C (deine eigene große Heilung).
 - 16: Unendlicher Atem auf Shift-R. 18: Sengender Schmerz (Block D) und Seelenstein herstellen (kostet einen Seelensplitter; nicht auf dem Block, leg es selbst auf deine eigene Leiste).
-- Fluch der Sprachen und Ritual der Beschwörung (holt ein Gruppenmitglied zu dir) werden selten genutzt: Sie liegen auch nicht auf dem Block. Leg sie auf deine eigene Leiste, wenn du sie willst.
+- Ritual der Beschwörung holt ein Gruppenmitglied zu dir: Du und 2 Helfer klickt auf das Portal, und es kostet 1 Seelensplitter. In Forever beschwören die Versammlungssteine niemanden, deshalb wirst du in einer Gruppe oft darum gebeten. Fluch der Sprachen wird selten genutzt. Keins von beiden liegt auf dem Block: Leg sie auf deine eigene Leiste.
 - 20: Feuerregen auf Shift-1 (trifft mehrere Gegner), Dämonenrüstung auf Shift-Z, Fluch der Elemente auf Shift-V.
 - 28: Verbannen auf Shift-Q. 30: Höllenfeuer auf Shift-2. 32: Schattenzauberschutz auf Z (saugt Schattenschaden auf; Abklingzeit 30 Sekunden).
 - 40: Schreckensgeheul auf Shift-F (versetzt mehrere Gegner in Furcht). 42: Todesmantel auf X (ein Entsetzen, wie Furcht, und eine Heilung; Abklingzeit 2 Minuten).
@@ -837,7 +850,7 @@ Bevor du anfängst: Aspekt des Falken (**Shift-R**), während du schießt. Ab 30
 7. Der Gegner läuft weg, oder du willst wieder Abstand: Zurechtstutzen (**Shift-F**, ab 12).
 8. In Not: Abschreckung (**C**, ab 20), Totstellen (**X**, ab 30).
 **Alle 10 Stufen:**
-- 10: dein Begleiter, aus den Klassenquests. Raptorstoß (**5**) hast du ab Stufe 1. Erste Talente: Verbessertes Fährtenlesen, Abwehr; ab 15: Wilde Schläge, Überlebenskünstler, Einfangen, Verbessertes Zurechtstutzen. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen. Danach Zurechtstutzen (**Shift-F**) mit 12, Mungobiss (**Shift-C**) und Feuerbrandfalle (**Shift-2**) mit 16.
+- 10: dein Begleiter, aus den Klassenquests. Raptorstoß (**5**) hast du ab Stufe 1. Erste Talente: Verbessertes Fährtenlesen (mehr Schaden gegen die Art Gegner, die du aufspürst: Schalte das Aufspüren für diese Art an, zum Beispiel Wildtiere aufspüren gegen Tiere), Abwehr; ab 15: Wilde Schläge, Überlebenskünstler, Einfangen, Verbessertes Zurechtstutzen. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen. Danach Zurechtstutzen (**Shift-F**) mit 12, Mungobiss (**Shift-C**) und Feuerbrandfalle (**Shift-2**) mit 16.
 - 20: Abschreckung (**C**, ein Talent): 10 Sekunden lang 25% mehr Ausweichen und Parieren; Abklingzeit 5 Minuten. Eiskältefalle (**V**), Gezielter Schuss (**4**), Beidhändigkeit (passiv, Lehrer). Rückzug (**Z**): kein Sprung; er senkt deine **Bedrohung** (wie sehr ein Gegner dich angreifen will) aus der Nähe und stoppt deinen automatischen Angriff. Talente: Sicherer Stand, Falleneffizienz.
 - 30: Streichertritt (ein Talent): 100% Waffenschaden, dann läufst du 3 Sekunden lang 30% schneller; Abklingzeit 8 Sekunden. Aspekt des Wildtiers (Lehrer): mehr Nahkampfangriffskraft. Mit gewähltem Überleben und eingeschaltetem „Tasten tauschen“ haben beide eine eigene Taste, sonst liegen sie auf Block D. Totstellen (**X**). Davor: Gegenangriff (**Shift-V**, ein Talent; du brauchst zuerst Abschreckung), ab 25 oder 30 (die Quellen sind sich uneinig): Er wird aktiv, nachdem du parierst, und hält den Gegner 5 Sekunden lang an seinem Platz fest. Vorteil des Raubtiers (ein Talent, passiv) ab 25. Auch in dieser Reihe: Beute aufspüren, Einfallsreichtum, Disziplin des Überlebenskünstlers.
 - 40: Aufschlitzende Schläge (ein Talent, passiv; du brauchst zuerst Beute aufspüren): Mungobiss lässt den Gegner auch bluten. Davor: Sprengfalle übernimmt **Shift-2** mit 34, Blitzartige Reflexe (ein Talent, passiv) mit 35.

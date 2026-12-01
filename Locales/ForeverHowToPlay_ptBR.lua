@@ -168,7 +168,7 @@ O Mago fica atrás e lança magia de fogo, de gelo e arcana. Ele mantém os inim
 Seta de Gelo (2) ou Bola de Fogo (1) enquanto o inimigo vem. Impacto de Fogo (5) quando estiver pronto. Inimigo perto de você? Nova Congelante (V), afaste-se, continue lançando.]] },
 		{ "O que vem depois", [[
 - 12: Queda Lenta no Shift-R (custa uma Pluma). 14: Explosão Arcana no Shift-2 (atinge vários inimigos). 16: Golpe Flamejante no Shift-4.
-- 18: Remover Maldição Inferior no Shift-V. 20: Lampejo no R (seu feitiço de movimento), Nevasca no Shift-1, Evocação no F1 (recupera mana), Escudo de Mana no Z, Proteção contra Fogo no F4. Também os teleportes (e depois os portais): feitiços de viagem, fora do bloco. Coloque-os numa barra sua, ou use-os pelo Grimório.
+- 18: Remover Maldição Inferior no Shift-V. 20: Lampejo no R (seu feitiço de movimento), Nevasca no Shift-1, Evocação no F1 (recupera mana), Escudo de Mana no Z, Proteção contra Fogo no F4. Também os teleportes (e depois os portais): feitiços de viagem, fora do bloco. Você aprende esses feitiços no Treinamento de Portais de uma capital, não com o seu instrutor de classe: cada um ensina os feitiços da própria cidade. Coloque-os numa barra sua, ou use-os pelo Grimório.
 - 22: Calcinar no Ctrl-1, Proteção contra Gelo no F2. 24: Contrafeitiço no E: sua **interrupção** (ela para o feitiço de um inimigo).
 - 26: Cone de Frio no Shift-F. 28: Conjurar Ágata de Mana (bloco D): uma gema de mana que devolve mana; use antes de Evocação. Gemas melhores no 38, 48 e 58. 30: Armadura de Gelo no Shift-Z, em vez de Armadura Gélida (ela também protege você contra gelo).
 - Talentos a partir do nível 20: Ignimpacto no 4, Lança de Gelo no F, Impacto Arcano (veja a tecla 1 acima), Bloco de Gelo no C (no mínimo 25).]] },
@@ -186,27 +186,40 @@ O Caçador atira de longe com uma arma de longo alcance, e a partir do nível 10
 - **2** = Picada de Serpente (4): dano ao longo de alguns segundos.
 - Aspecto do Macaco (4) vai numa tecla Alt sua (bloco D). Um **aspecto** é um buff em você mesmo, parecido com uma postura. Só um aspecto pode estar ativo por vez.
 - **3** = Tiro Arcano (6): tiro instantâneo. Recarga de 6 segundos.
-- **1** = Marca do Caçador (6): coloque no inimigo uma vez, como o primeiro toque de uma luta. A partir daí ela fica na tecla 1 (veja Tiro Automático acima; com "Trocar teclas" desligado, ela fica no Shift-Z).
+- **1** = Marca do Caçador (6): coloque no inimigo uma vez, como o primeiro toque de uma luta. A partir daí ela fica na tecla 1 (veja Tiro Automático acima; com "Trocar teclas" desligado, ela fica no Shift-Z). Os guias não concordam sobre quando: alguns abrem toda luta com ela, outros guardam para inimigos que precisam de 3 ou 4 tiros ou mais (ela custa mana).
 - **Shift-Q** = Tiro de Concussão (8): deixa o inimigo lento.
 - **Shift-R** = Aspecto do Falcão (10): seu aspecto principal.
 - **Nível 10, missões do ajudante:** você aprende Domar Fera, Chamar Ajudante e Dispensar Ajudante; a missão seguinte dá Reviver Ajudante e Alimentar Ajudante. **F4** = Chamar Ajudante (traz seu ajudante), **F3** = Reviver Ajudante (traz um ajudante morto de volta). Domar Fera não tem tecla; você usa fora de combate.
 - A partir daí seu ajudante tem três teclas: **Ctrl-1** = atacar seu alvo, **Ctrl-2** = seguir você, **Ctrl-3** = ficar onde está.]] },
+		{ "Seu ajudante", [[
+Seu **ajudante** é um animal que você doma a partir do nível 10 (missões de classe). Ele luta ao seu lado e mantém o inimigo ocupado enquanto você atira.
+- Qual animal? Você escolhe: os guias não concordam. Um gato (Garra): o que causa mais dano. Um javali ou um urso: os mais seguros, aguentam muitos golpes. Um lobo (Uivo Furioso): bom em grupo.
+- Dome um animal perto do seu próprio nível. Um ajudante ganha 25% da sua XP, só de inimigos que dão XP para você (verdes ou mais), e nada de missões.
+- Domar com segurança: Domar Fera leva 20 segundos. Durante todo esse tempo você fica sem armadura, e custa 60% da sua mana base. Se o animal parar de prestar atenção em você (por exemplo porque outra coisa o atinge), a doma falha. Comece com a mana cheia e sem outro inimigo por perto.
+- Alimente-o (Alimentar Ajudante, fora de combate) logo depois de domar, porque um ajudante novo está muito infeliz, e de novo depois que ele morrer. Um ajudante feliz causa mais dano. Dispensar Ajudante o deixa bem menos feliz.
+- Ajudante morto? Reviver Ajudante leva 10 segundos e custa toda a sua mana base, e o ajudante volta com 15% de vida. Faça isso depois da luta, e depois alimente-o.
+- Ensinar habilidades a ele: com Treinamento de Feras, no seu Grimório, na aba Geral.
+- Um segundo ajudante: compre uma vaga no estábulo com um Mestre de Estábulo, e deixe uma vaga livre. Você precisa de uma vaga livre para aprender uma habilidade de um animal selvagem.
+- Num grupo com um tanque: desligue o Rosnar do seu ajudante (clique com o botão direito no ícone dele na barra do ajudante), senão ele tira inimigos do tanque. Sozinho, deixe Rosnar ligado.]] },
 		{ "Ordem simples", [[
 Aspecto do Macaco ligado (a partir do 4, bloco D) até você ter Aspecto do Falcão. Marca do Caçador (1), Picada de Serpente (2), depois Tiro Arcano (3) quando estiver pronto. Picada de Serpente e Tiro Arcano iniciam o Tiro Automático sozinhos; se ele parou, Tiro Automático (Shift-Z). Antes do nível 6 você ainda não tem Marca do Caçador, e a tecla 1 é Tiro Automático. Inimigo do seu lado? Golpe do Raptor (5), com uma arma corpo a corpo na mão. A partir do nível 10: primeiro Aspecto do Falcão ligado (Shift-R), e mande seu ajudante (Ctrl-1) antes de atirar.]] },
 		{ "O que vem depois", [[
 - 6: Marca do Caçador fica com a tecla 1, e Tiro Automático vai para o Shift-Z (a não ser que você tenha desligado "Trocar teclas"). O MH avisa você uma vez quando isso acontece.
 - 10: Alimentar Ajudante e Dispensar Ajudante não estão no bloco (você usa fora de combate); coloque-os numa barra sua. O mesmo vale para Assustar Fera (14).
-- 10, qual ajudante: um gato (ele tem Garra); para Domínio das Feras e Precisão, um urso (ele tem Patada) também é bom. Quer outro animal depois? Primeiro deixe o seu ajudante no estábulo com um Mestre de estábulo (Dispensar Ajudante não basta). Alimente o seu ajudante fora de combate: assim ele fica feliz e causa mais dano.
+- 10: seu ajudante (veja "Seu ajudante"). Quer outro animal depois? Primeiro deixe o seu ajudante no estábulo com um Mestre de Estábulo (Dispensar Ajudante não basta).
 - 12: Tiro Distrativo no F (faz o inimigo atacar você), Curar Ajudante no F2 (cura seu ajudante), Cortar Asas no Shift-F.
 - 16: Armadilha Imolante no Shift-2, Mordida de Mangusto no Shift-C (só depois de você se esquivar). 18: Tiro Múltiplo no Shift-1.
-- 20: Tiro Certo no 4 (seu tiro grande), Aspecto do Guepardo no R (correr rápido), Desvencilhar no Z, Armadilha Congelante no V.
-- 26: Tiro Rápido no Q. 30: Fingir de Morto no X, Aspecto da Fera (bloco D; um Caçador de Sobrevivência tem ele numa tecla). 34: Armadilha Explosiva assume o Shift-2.
+- 20: Tiro Certo no 4 (seu tiro grande), Aspecto do Guepardo no R (correr rápido; só para viajar: se algo atingir você, fica tonto por 4 segundos), Desvencilhar no Z, Armadilha Congelante no V.
+- O rastreamento (a partir do 1, mais tipos depois) mostra inimigos no seu minimapa. Só um rastreamento pode estar ligado por vez.
+- 26: Tiro Rápido no Q. 30: Fingir de Morto no X (levante-se de novo em até 6 minutos, senão você morre de verdade), Aspecto da Fera (bloco D; um Caçador de Sobrevivência tem ele numa tecla). 34: Armadilha Explosiva assume o Shift-2.
 - As quatro armadilhas compartilham um tempo de recarga de 30 segundos.]] },
 		{ "Erros de iniciante", [[
 - Atirar num inimigo bem do seu lado. Sua arma de fogo ou arco não funciona a menos de 8 jardas (a "zona morta"): use Golpe do Raptor (5), ou dê um passo para trás.
 - Golpe do Raptor, Cortar Asas, Mordida de Mangusto, Contra-ataque e Desvencilhar sem uma arma corpo a corpo na mão principal. Aí a descrição do feitiço diz em vermelho que você precisa de uma, e a tecla não faz nada. O machado ou a adaga com que você começa conta; uma Faca de Esfolamento ou uma vara de pesca não. Perdeu a sua? Um armeiro vende uma barata.
 - Esperar que uma tecla atire de longe e bata de perto. Uma macro não enxerga distância, então o corpo a corpo tem teclas próprias (5, Shift-F, Shift-C).
-- Apertar Curar Ajudante (F2) para se curar. Só cura seu ajudante. O Caçador não tem cura própria.]] },
+- Apertar Curar Ajudante (F2) para se curar. Só cura seu ajudante. O Caçador não tem cura própria.
+- Correr e esperar que o Tiro Automático atire. No Forever ele só atira depois que você fica parado por mais ou menos meio segundo.
+- Ficar sem mana contra inimigos fáceis. Tiro Automático não custa nada; Tiro Arcano e Picada de Serpente custam mana. Contra um inimigo que morre com poucos tiros, deixe o Tiro Automático e seu ajudante fazerem o trabalho.]] },
 	},
 	WARRIOR = {
 		{ "O que ele faz", [[
@@ -324,7 +337,7 @@ Palavra de Poder: Escudo (Z) em você mesmo. Palavra Sombria: Dor (2), Impacto M
 - 30: Prece de Cura no Shift-2 (cura seu grupo), Controle Mental no Shift-F. 32: Palavra Sombria: Morte no Shift-4, Abolir Doença no Shift-C (no lugar de Curar Doença). 34: Levitar no R (custa uma Pluma). 48: Prece da Fortitude no Shift-X em grupo (de um livro raro, não do treinador; custa uma Vela Sagrada).
 - Talentos: Açoite Mental (assume a tecla 1), Nova Sagrada no Shift-1 e Concentração Interior no F1, no mínimo 20. Abraço Vampírico no Ctrl-3, 25. Penitência no Shift-F1 e Silêncio no E (sua **interrupção**: ela para o feitiço de um inimigo), 30. Infusão de Poder no Q, Forma de Sombra no Ctrl-1, Prece da Recomposição no Ctrl-2, 40.]] },
 		{ "Erros de iniciante", [[
-- Curar na Forma de Sombra. Nenhum feitiço de cura funciona na Forma de Sombra. Proteção contra Medo também não funciona nela. Saia dela primeiro: aperte Ctrl-1 de novo.
+- Curar na Forma de Sombra. Nenhum feitiço de cura funciona na Forma de Sombra. Saia dela primeiro: aperte Ctrl-1 de novo.
 - Sentir falta da Punição depois de pegar Açoite Mental. Quando você conhece Açoite Mental, a tecla 1 lança Açoite Mental, não Punição.
 - Apertar Atirar (5) sem varinha. Compre ou encontre uma primeiro.
 - Procurar uma interrupção no E cedo. O Sacerdote só ganha uma com o talento Silêncio (no mínimo 30).
@@ -403,7 +416,7 @@ Demônio fora (bloco D; todos menos o Diabrete precisam de um Estilhaço de Alma
 		{ "O que vem depois", [[
 - 12: Funil de Vida no F2 (cura seu demônio). 14: Drenar Vida no C (sua própria cura grande).
 - 16: Fôlego Interminável no Shift-R. 18: Dor Lancinante (bloco D), e Criar Pedra da Alma (custa um Estilhaço de Alma; não está no bloco, coloque você mesmo numa barra sua).
-- Maldição de Línguas e Ritual de Evocação (trazer um membro do grupo até você) são pouco usados: também não estão no bloco. Coloque-os numa barra sua se quiser.
+- Ritual de Evocação traz um membro do grupo até você: você e mais 2 jogadores clicam no portal, e custa 1 Estilhaço de Alma. No Forever as pedras de encontro não evocam ninguém, então num grupo vão pedir isso a você com frequência. Maldição de Línguas é pouco usada. Nenhum dos dois está no bloco: coloque-os numa barra sua.
 - 20: Chuva de Fogo no Shift-1 (atinge vários inimigos), Armadura Demoníaca no Shift-Z, Maldição dos Elementos no Shift-V.
 - 28: Banir no Shift-Q. 30: Fogo do Inferno no Shift-2. 32: Proteção contra Sombra no Z (absorve dano de sombra; recarga de 30 segundos).
 - 40: Uivo do Terror no Shift-F (amedronta vários inimigos). 42: Espiral da Morte no X (um horror, como medo, e uma cura; recarga de 2 minutos).
@@ -836,7 +849,7 @@ Antes de começar: Aspecto do Falcão (**Shift-R**) enquanto você atira. A part
 7. O inimigo foge, ou você quer distância de novo: Cortar Asas (**Shift-F**, a partir do 12).
 8. Em apuros: Coibição (**C**, a partir do 20), Fingir de Morto (**X**, a partir do 30).
 **A cada 10 níveis:**
-- 10: seu ajudante, das missões de classe. Golpe do Raptor (**5**) você tem desde o nível 1. Primeiros talentos: Rastreamento Aprimorado, Deflexão; a partir do 15: Golpes Selvagens, Sobrevivencialista, Cilada, Tosquiar Asas Aprimorado. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis. Depois Cortar Asas (**Shift-F**) no 12, Mordida de Mangusto (**Shift-C**) e Armadilha Imolante (**Shift-2**) no 16.
+- 10: seu ajudante, das missões de classe. Golpe do Raptor (**5**) você tem desde o nível 1. Primeiros talentos: Rastreamento Aprimorado (mais dano contra o tipo de inimigo que você rastreia: ligue o rastreamento desse tipo, por exemplo Rastrear Feras contra animais), Deflexão; a partir do 15: Golpes Selvagens, Sobrevivencialista, Cilada, Tosquiar Asas Aprimorado. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis. Depois Cortar Asas (**Shift-F**) no 12, Mordida de Mangusto (**Shift-C**) e Armadilha Imolante (**Shift-2**) no 16.
 - 20: Coibição (**C**, um talento): 25% mais esquiva e aparo por 10 segundos; recarga de 5 minutos. Armadilha Congelante (**V**), Tiro Certo (**4**), Empunhar Duas Armas (passivo, treinador). Desvencilhar (**Z**): não é um salto; ele diminui sua **ameaça** (o quanto um inimigo quer atacar você) de perto, e para seu ataque automático. Talentos: Firmeza, Armadilhas Espertas.
 - 30: Chute de Moa (um talento): 100% de dano da arma, depois você corre 30% mais rápido por 3 segundos; recarga de 8 segundos. Aspecto da Fera (treinador): mais Poder de ataque corpo a corpo. Com Sobrevivência escolhida e "Trocar teclas" ligado, os dois têm tecla própria; senão, ficam no bloco D. Fingir de Morto (**X**). Antes disso: Contra-ataque (**Shift-V**, um talento; você precisa de Coibição antes), a partir do 25 ou 30 (as fontes divergem): ele fica ativo depois de você aparar, e prende o inimigo no lugar por 5 segundos. Gume do Predador (um talento, passivo) a partir do 25. Também nesta fileira: Expor Presa, Desenvoltura, Disciplina de Sobrevivencialista.
 - 40: Ataques Lacerantes (um talento, passivo; você precisa de Expor Presa antes): Mordida de Mangusto também faz o inimigo sangrar. Antes disso: Armadilha Explosiva assume o **Shift-2** no 34, Reflexo Relâmpago (um talento, passivo) no 35.

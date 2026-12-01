@@ -26,6 +26,16 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever: beginnersvragen per class vooraf (opdracht van Rob, 1 dec) — ✅ JA (go tot na de lunch), IN UITVOERING
+- Bron: Rob via Sparring 01-12, letterlijk: *"Zoek eens even goed rond ... dat als ik volgende keer weer een andere ga
+  proberen te levelen, dat ik niet weer tegen diezelfde vragen aanloop"* en *"Tot die tijd heb je de go. Eventueel ook
+  voor het maken van dingen die eigenlijk best wel heel erg logisch zijn."*
+- Lijst met bronnen: `C:\Users\RobHu\Tools\verhuizing\beginnersvragen-forever-2026-12-01.md`. Stand per lijst:
+  NEXT_SESSION "WACHTRIJ beginnersvragen". Gedaan 1 dec: Hunter (tekst), F1 Priest Fear Ward, F2 Warlock Ritual of
+  Summoning, F3 Mage-teleports (Portal Trainer).
+- Keuzes voor Rob (niet gebouwd): Growl-waarschuwing ook in Forever; welkomstkaart "5 dingen".
+- Spel: F. Voor wie: N (AFGELEID).
+
 ### Forever Warlock: welke demon, en waar leer je demon-spells (vraag van Rob, 1 dec) — ✅ JA (vaste ja), GEBOUWD 1 dec, wacht op test
 - Bron: Rob via Sparring 01-12, letterlijk: *"moet ik die nu standaard gebruiken ? dat zie ik nu niet, … moet ik ook meer
   leren nu voor de pets van een warlock ?"* (net de Voidwalker, level 10). Twee mh-research-rondes eens (DB2 Forever

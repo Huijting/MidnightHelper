@@ -172,7 +172,7 @@ El Mago se queda atrás y lanza magia de fuego, de escarcha y arcana. Mantiene a
 Descarga de Escarcha (2) o Bola de Fuego (1) mientras el enemigo se acerca. Explosión de Fuego (5) cuando esté lista. ¿El enemigo está cerca de ti? Nova de Escarcha (V), apártate y sigue lanzando.]] },
 		{ "Lo que llega después", [[
 - 12: Caída lenta en Shift-R (gasta una Pluma ligera). 14: Deflagración Arcana en Shift-2 (golpea a varios enemigos). 16: Fogonazo en Shift-4.
-- 18: Deshacer maldición inferior en Shift-V. 20: Traslación en R (tu hechizo de movimiento), Ventisca en Shift-1, Evocación en F1 (recupera maná), Escudo de maná en Z, Custodia de Fuego en F4. También los teletransportes (y más tarde los portales): hechizos de viaje, no están en el bloque. Ponlos en tu propia barra, o úsalos desde tu libro de hechizos (Hechizos).
+- 18: Deshacer maldición inferior en Shift-V. 20: Traslación en R (tu hechizo de movimiento), Ventisca en Shift-1, Evocación en F1 (recupera maná), Escudo de maná en Z, Custodia de Fuego en F4. También los teletransportes (y más tarde los portales): hechizos de viaje, no están en el bloque. Los aprendes del instructor de portal de una capital, no de tu instructor de clase: cada uno enseña los hechizos de su propia ciudad. Ponlos en tu propia barra, o úsalos desde tu libro de hechizos (Hechizos).
 - 22: Chamuscar en Ctrl-1, Custodia de Escarcha en F2. 24: Contrahechizo en E: tu **interrupción** (detiene el hechizo de un enemigo).
 - 26: Cono de frío en Shift-F. 28: Conjurar ágata de maná (bloque D): una gema de maná que te devuelve maná; úsala antes de Evocación. Gemas mejores en el 38, el 48 y el 58. 30: Armadura de hielo en Shift-Z, en lugar de Armadura de Escarcha (también te protege contra la escarcha).
 - Talentos a partir del nivel 20: Piroexplosión en 4, Lanza de hielo en F, Explosión Arcana (mira la tecla 1 más arriba), Bloqueo de hielo en C (como pronto en el 25).]] },
@@ -190,27 +190,40 @@ El Cazador dispara desde lejos con un arma a distancia, y desde el nivel 10 tien
 - **2** = Aguijón de serpiente (4): daño durante unos segundos.
 - Aspecto del mono (4) va en tus propias teclas Alt (bloque D). Un **aspecto** es un buff sobre ti mismo, parecido a una actitud. Solo puedes tener un aspecto a la vez.
 - **3** = Tiro Arcano (6): disparo instantáneo. Reutilización de 6 segundos.
-- **1** = Marca del cazador (6): pónsela al enemigo una vez, como primera pulsación de un combate. A partir de entonces está en la tecla 1 (mira Tiro automático más arriba; con "Intercambiar teclas" desactivado, se queda en Shift-Z).
+- **1** = Marca del cazador (6): pónsela al enemigo una vez, como primera pulsación de un combate. A partir de entonces está en la tecla 1 (mira Tiro automático más arriba; con "Intercambiar teclas" desactivado, se queda en Shift-Z). Las guías no coinciden en cuándo: algunas abren cada combate con ella, otras la guardan para enemigos que necesitan 3 o 4 disparos o más (cuesta maná).
 - **Shift-Q** = Disparo de concusión (8): ralentiza al enemigo.
 - **Shift-R** = Aspecto del halcón (10): tu aspecto principal.
 - **Nivel 10, misiones de mascota:** aprendes Domesticar bestia, Llamar a mascota y Retirar mascota; la misión siguiente da Revivir mascota y Alimentar mascota. **F4** = Llamar a mascota (trae a tu mascota), **F3** = Revivir mascota (trae de vuelta a una mascota muerta). Domesticar bestia no tiene tecla; la usas fuera de combate.
 - A partir de entonces tu mascota tiene tres teclas: **Ctrl-1** = atacar a tu objetivo, **Ctrl-2** = seguirte, **Ctrl-3** = quedarse donde está.]] },
+		{ "Tu mascota", [[
+Tu **mascota** es un animal que domesticas desde el nivel 10 (misiones de clase). Lucha a tu lado y mantiene ocupado al enemigo mientras tú disparas.
+- ¿Qué animal? Tú eliges: las guías no coinciden. Un felino (Zarpa): el que más daño hace. Un jabalí o un oso: lo más seguro, aguantan muchos golpes. Un lobo (Aullido furioso): bueno en grupo.
+- Domestica un animal cercano a tu propio nivel. Una mascota recibe el 25% de tu XP, solo de enemigos que te dan XP (verdes o más), y nada de las misiones.
+- Domesticar sin riesgo: Domesticar bestia dura 20 segundos. Todo ese tiempo no tienes armadura, y cuesta el 60% de tu maná base. Si el animal deja de prestarte atención (por ejemplo porque otra cosa lo golpea), la doma falla. Empieza con el maná lleno y sin otro enemigo cerca.
+- Aliméntala (Alimentar mascota, fuera de combate) justo después de domesticarla, porque una mascota nueva está muy descontenta, y otra vez después de que muera. Una mascota contenta hace más daño. Retirar mascota la pone bastante menos contenta.
+- ¿Mascota muerta? Revivir mascota dura 10 segundos y cuesta todo tu maná base, y la mascota vuelve con el 15% de salud. Hazlo después del combate y luego aliméntala.
+- Enseñarle habilidades: con Doma de bestias, en tu libro de hechizos, en la pestaña General.
+- Una segunda mascota: compra un hueco en el establo con un Maestro de establos, y deja un hueco libre. Necesitas un hueco libre para aprender una habilidad de un animal salvaje.
+- En grupo con un tanque: desactiva el Bramido de tu mascota (clic derecho en su icono en la barra de mascota), o quitará enemigos al tanque. Solo, deja Bramido activado.]] },
 		{ "Orden sencillo", [[
 Aspecto del mono activo (desde el 4, bloque D) hasta que tengas Aspecto del halcón. Marca del cazador (1), Aguijón de serpiente (2), y luego Tiro Arcano (3) cuando esté listo. Aguijón de serpiente y Tiro Arcano inician Tiro automático por sí solos; si se ha parado, Tiro automático (Shift-Z). Antes del nivel 6 aún no tienes Marca del cazador, y la tecla 1 es Tiro automático. ¿El enemigo está a tu lado? Golpe de raptor (5), con un arma cuerpo a cuerpo en la mano. A partir del nivel 10: primero activa Aspecto del halcón (Shift-R) y manda a tu mascota (Ctrl-1) antes de disparar.]] },
 		{ "Lo que llega después", [[
 - 6: Marca del cazador ocupa la tecla 1, y Tiro automático pasa a Shift-Z (salvo que hayas desactivado "Intercambiar teclas"). MH te lo dice una vez cuando ocurre.
 - 10: Alimentar mascota y Retirar mascota no están en el bloque (los usas fuera de combate); ponlos en tu propia barra. Lo mismo con Bestia temible (14).
-- 10, qué mascota: un felino (tiene Zarpa); para Dominio de bestias y Puntería, un oso (tiene Flagelo) también va bien. ¿Quieres otro animal más adelante? Deja primero tu mascota en el establo con un Maestro de establos (Retirar mascota no basta). Alimenta a tu mascota fuera de combate: así sigue feliz y hace más daño.
+- 10: tu mascota (mira "Tu mascota"). ¿Quieres otro animal más adelante? Deja primero tu mascota en el establo con un Maestro de establos (Retirar mascota no basta).
 - 12: Disparo de distracción en F (hace que el enemigo te ataque), Sanar mascota en F2 (cura a tu mascota), Cortar alas en Shift-F.
 - 16: Trampa de inmolación en Shift-2, Mordedura de mangosta en Shift-C (solo después de esquivar). 18: Multidisparo en Shift-1.
-- 20: Tiro de puntería en 4 (tu gran disparo), Aspecto del guepardo en R (corres rápido), Separación en Z, Trampa congelante en V.
-- 26: Fuego rápido en Q. 30: Fingir muerte en X, Aspecto de la bestia (bloque D; un Cazador de Supervivencia lo tiene en una tecla). 34: Trampa explosiva pasa a ocupar Shift-2.
+- 20: Tiro de puntería en 4 (tu gran disparo), Aspecto del guepardo en R (corres rápido; solo para viajar: si algo te golpea, quedas atontado 4 segundos), Separación en Z, Trampa congelante en V.
+- El rastreo (desde el 1, más tipos después) muestra enemigos en tu minimapa. Solo puede haber un rastreo activo a la vez.
+- 26: Fuego rápido en Q. 30: Fingir muerte en X (levántate antes de 6 minutos, o mueres de verdad), Aspecto de la bestia (bloque D; un Cazador de Supervivencia lo tiene en una tecla). 34: Trampa explosiva pasa a ocupar Shift-2.
 - Las cuatro trampas comparten una reutilización de 30 segundos.]] },
 		{ "Errores de principiante", [[
 - Disparar a un enemigo que está justo a tu lado. Tu arma de fuego o tu arco no funciona a menos de 8 metros (la "zona muerta"): usa Golpe de raptor (5), o da un paso atrás.
 - Golpe de raptor, Cortar alas, Mordedura de mangosta, Contraataque y Separación sin un arma cuerpo a cuerpo en tu mano principal. Entonces la descripción del hechizo dice en rojo que necesitas una, y la tecla no hace nada. El hacha o la daga con la que empiezas cuenta; un Cuchillo para desollar o una caña de pescar, no. ¿La has perdido? Un armero vende una barata.
 - Esperar que una tecla dispare de lejos y golpee de cerca. Una macro no puede ver la distancia, así que el cuerpo a cuerpo tiene sus propias teclas (5, Shift-F, Shift-C).
-- Pulsar Sanar mascota (F2) para curarte a ti. Solo cura a tu mascota. El Cazador no tiene cura propia.]] },
+- Pulsar Sanar mascota (F2) para curarte a ti. Solo cura a tu mascota. El Cazador no tiene cura propia.
+- Correr y esperar que Tiro automático dispare. En Forever solo dispara cuando llevas quieto más o menos medio segundo.
+- Quedarte sin maná con enemigos fáciles. Tiro automático no cuesta nada; Tiro Arcano y Aguijón de serpiente cuestan maná. Contra un enemigo que muere en pocos disparos, deja que Tiro automático y tu mascota hagan el trabajo.]] },
 	},
 	WARRIOR = {
 		{ "Qué hace", [[
@@ -328,7 +341,7 @@ Palabra de poder: escudo (Z) sobre ti. Palabra de las Sombras: Dolor (2), Explos
 - 30: Rezo de curación en Shift-2 (cura a tu grupo), Control mental en Shift-F. 32: Palabra de las Sombras: muerte en Shift-4, Suprimir enfermedad en Shift-C (en lugar de Curar enfermedad). 34: Levitar en R (gasta una Pluma ligera). 48: Rezo de entereza en Shift-X en grupo (de un libro raro, no del instructor; gasta una Vela sagrada).
 - Talentos: Despelleje mental (ocupa la tecla 1), Nova Sagrada en Shift-1 y Enfoque interno en F1, como pronto en el 20. Unirse a vampírica en Ctrl-3, 25. Penitencia en Shift-F1 y Silencio en E (tu **interrupción**: detiene el hechizo de un enemigo), 30. Infusión de poder en Q, Forma de las Sombras en Ctrl-1, Rezo de alivio en Ctrl-2, 40.]] },
 		{ "Errores de principiante", [[
-- Curar en Forma de las Sombras. Ningún hechizo de curación funciona en Forma de las Sombras. Custodia de miedo tampoco funciona en ella. Sal primero: pulsa otra vez Ctrl-1.
+- Curar en Forma de las Sombras. Ningún hechizo de curación funciona en Forma de las Sombras. Sal primero: pulsa otra vez Ctrl-1.
 - Echar de menos Acometida después de elegir Despelleje mental. En cuanto conoces Despelleje mental, la tecla 1 lanza Despelleje mental, no Acometida.
 - Pulsar Disparar (5) sin varita. Primero compra o encuentra una.
 - Buscar una interrupción en E al principio. El Sacerdote solo consigue una con el talento Silencio (como pronto en el 30).
@@ -407,7 +420,7 @@ Saca al demonio (bloque D; todos menos el Diablillo necesitan un Fragmento de al
 		{ "Lo que llega después", [[
 - 12: Cauce de salud en F2 (cura a tu demonio). 14: Drenar vida en C (tu propia gran cura).
 - 16: Fuerza inmortal en Shift-R. 18: Dolor abrasador (bloque D), y Crear piedra de alma (cuesta un Fragmento de alma; no está en el bloque, ponlo tú mismo en tu propia barra).
-- Maldición de la lengua y Ritual de invocación (traer a un miembro del grupo hasta ti) se usan poco: tampoco están en el bloque. Ponlos en tu propia barra si los quieres.
+- Ritual de invocación trae a un miembro del grupo hasta ti: haces clic en el portal junto con 2 ayudantes, y cuesta 1 Fragmento de alma. En Forever las piedras de encuentro no invocan a nadie, así que en grupo te lo pedirán a menudo. Maldición de la lengua se usa poco. Ninguno de los dos está en el bloque: ponlos en tu propia barra.
 - 20: Lluvia de Fuego en Shift-1 (golpea a varios enemigos), Armadura demoníaca en Shift-Z, Maldición de los Elementos en Shift-V.
 - 28: Desterrar en Shift-Q. 30: Piroinferno en Shift-2. 32: Custodia de las Sombras en Z (absorbe daño de sombras; reutilización de 30 segundos).
 - 40: Aullido de terror en Shift-F (da miedo a varios enemigos). 42: Espiral mortal en X (un horror, como el miedo, y una cura; reutilización de 2 minutos).
@@ -840,7 +853,7 @@ Antes de empezar: Aspecto del halcón (**Shift-R**) mientras disparas. Desde el 
 7. El enemigo huye, o quieres distancia otra vez: Cortar alas (**Shift-F**, desde el 12).
 8. En apuros: Disuasión (**C**, desde el 20), Fingir muerte (**X**, desde el 30).
 **Cada 10 niveles:**
-- 10: tu mascota, de las misiones de clase. Golpe de raptor (**5**) lo tienes desde el nivel 1. Primeros talentos: Rastreo mejorado, Desvío; desde el 15: Golpes salvajes, Sobrevividor, Atrapamiento, Cortar alas mejorado. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles. Luego Cortar alas (**Shift-F**) en el 12, Mordedura de mangosta (**Shift-C**) y Trampa de inmolación (**Shift-2**) en el 16.
+- 10: tu mascota, de las misiones de clase. Golpe de raptor (**5**) lo tienes desde el nivel 1. Primeros talentos: Rastreo mejorado (más daño contra el tipo de enemigo que rastreas: activa el rastreo de ese tipo, por ejemplo Rastrear bestias contra animales), Desvío; desde el 15: Golpes salvajes, Sobrevividor, Atrapamiento, Cortar alas mejorado. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles. Luego Cortar alas (**Shift-F**) en el 12, Mordedura de mangosta (**Shift-C**) y Trampa de inmolación (**Shift-2**) en el 16.
 - 20: Disuasión (**C**, un talento): un 25% más de esquivar y parar durante 10 segundos; reutilización de 5 minutos. Trampa congelante (**V**), Tiro de puntería (**4**), Doble empuñadura (pasivo, instructor). Separación (**Z**): no es un salto; baja tu **amenaza** (las ganas que tiene un enemigo de atacarte) de cerca, y detiene tu ataque automático. Talentos: Pies de plomo, Trampas inteligentes.
 - 30: Patada de zancudo (un talento): un 100% del daño del arma, y luego corres un 30% más rápido durante 3 segundos; reutilización de 8 segundos. Aspecto de la bestia (instructor): más Poder de ataque cuerpo a cuerpo. Con Supervivencia elegida e "Intercambiar teclas" activado, los dos tienen su propia tecla; si no, están en el bloque D. Fingir muerte (**X**). Antes: Contraataque (**Shift-V**, un talento; antes necesitas Disuasión), desde el 25 o el 30 (las fuentes no coinciden): se activa después de que paras un ataque, y deja al enemigo quieto en su sitio durante 5 segundos. Filo de depredador (un talento, pasivo) desde el 25. También en esta fila: Exponer presa, Ingenio, Disciplina de superviviente.
 - 40: Golpes lacerantes (un talento, pasivo; antes necesitas Exponer presa): Mordedura de mangosta también hace sangrar al enemigo. Antes: Trampa explosiva ocupa **Shift-2** en el 34, Reflejos de relámpago (un talento, pasivo) en el 35.

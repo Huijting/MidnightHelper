@@ -64,6 +64,18 @@ Het tekenen op de kaart is NIET offline te testen.
       with Create Healthstone."; met steen "Low on health? Minor Healthstone (**Ctrl-C**)." met het steen-icoon. Heb je
       een genezingsdrankje in je tas, dan ook een regel voor het drankje (met Ctrl-Z als het daar staat).
       ✅ Rob 1 dec: *"ja werkt :)"* (de drankjesregel apart niet genoemd).
+- [ ] **Hunter: beginnersvragen** (Rob: *"dat als ik volgende keer weer een andere ga proberen te levelen, dat ik niet
+      weer tegen diezelfde vragen aanloop"*). `/reload`. How to play → Hunter: nieuwe sectie **"Your pet"** (welk dier,
+      dicht bij je level temmen, veilig temmen, voeren, Revive Pet na het gevecht, Beast Training op de tab General,
+      stalplek vrij houden, Growl uit bij een tank). Bij "What comes later": Cheetah = alleen reizen, Tracking (één
+      tegelijk), Feign Death 6 min. Twee nieuwe beginnersfouten (stilstaan voor Auto Shot, mana op zwakke vijanden).
+      What is what → pet-tricks: ook de Alliance-trainers. Ammo-advies: ander soort zelf in het vakje slepen.
+- [ ] **Meting: verbruikt Forever ammo?** Tel je pijlen/kogels vóór en na één gevecht (alleen Auto Shot). Zakt het
+      aantal? Zeg het getal. (ForeverClassVendors.lua zegt dat dit nog niet gemeten is.)
+- [ ] **Mage: waar leer je de teleport?** Op level 20 bij je gewone mage-trainer kijken: staat Teleport: Orgrimmar
+      (of Stormwind) in zijn lijst? MH zegt nu "van de Portal Trainer in je hoofdstad" (Wowhead toont alleen hem;
+      dat de class trainer hem NIET heeft is AFGELEID). "Learn now at your trainer" toont achter de teleport nu
+      "(from the Portal Trainer in Orgrimmar)".
 - [ ] **Warlock: welke demon en de Demon Trainer** (Rob: *"moet ik die nu standaard gebruiken ? … moet ik ook meer
       leren nu voor de pets van een warlock ?"*). `/reload`. How to play → Warlock → "Your demon": nieuwe regels "Which
       demon?" (Voidwalker alleen, Imp in een groep), "Your demon's own spells" (boeken bij de Demon Trainer: Kurgul in

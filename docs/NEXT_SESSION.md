@@ -5,6 +5,43 @@
 meer vijanden, When needed, class-quest-regel), pijl volgt de keten, trainer-melding (Cat Form → Shred), Train all tweede
 klik, beroepen-tools één keer. CurseForge → project → Description → Markdown → alles vervangen → opslaan.
 
+## ▶▶▶ 1 dec middag (Bouwchat 01-12): WACHTRIJ beginnersvragen Forever — Robs go (via Sparring), geen tag
+
+Rob (voor de lunch, via Sparring): *"Zoek eens even goed rond ... dat als ik volgende keer weer een andere ga proberen te
+levelen, dat ik niet weer tegen diezelfde vragen aanloop"* en *"Tot die tijd heb je de go. Eventueel ook voor het maken
+van dingen die eigenlijk best wel heel erg logisch zijn."* Bron per punt: `C:\Users\RobHu\Tools\verhuizing\
+beginnersvragen-forever-2026-12-01.md` (secties per class) + Sparrings berichten 1 dec (lijst 1-6). Elk punt zelf
+nameten vóór bouwen; gidsen oneens = opties; clientnamen per taal meten; per brok testpunt; class-controleronde per
+class NA zijn aanvulling (releasepoort). Volgorde (Sparring): F1-F4 eerst, dan Hunter, Algemeen (rijden op 40 bovenaan),
+dan Warlock/Paladin/Mage/Priest-gaten, Warrior/Rogue, Shaman/Druid. Find-categorieën (Pet trainer, Stable master,
+Riding trainer) na de tekstrondes. Growl-waarschuwing naar Forever = keuze voor Rob (PetTauntProbe.lua staat NIET in
+de Forever-toc, GEMETEN).
+Stand (bijwerken bij elke commit):
+- ✅ GEDAAN + gepusht (commit "Hunter beginner questions …"): F1 (Priest: Fear Ward-zin weg), F2 (Warlock: Ritual of
+  Summoning herschreven), F3 (Portal Trainer), Hunter 1-9/11-15 in How to play (nieuwe sectie "Your pet", Cheetah,
+  Tracking, Feign Death, Hunter's Mark-opties, 2 beginnersfouten, Improved Tracking), FWADV_HUN_4 (ammo slepen),
+  FWIW_PETTRICKS_B (Beast Training-tab + Alliance-trainers). 7 talen (mh-writer), namen GEMETEN; niet gemeten en door
+  de vertaler gekozen: "meeting stones", "dazed", Xao'tsu per taal, de/fr-NPC-namen (Wowhead gaf Engels). Hunter-punt
+  10 (Find-categorieën) en de Growl-waarschuwing op Forever: open (zie boven).
+- VOLGENDE: F4 (Undead Charger, opnieuw uitzoeken), dan lijst Algemeen (rijden op 40 bovenaan).
+- F3 gedaan (Engels + vertaling in deze ronde): teleports/portals van de Portal Trainer van die stad (Wowhead Forever
+  3567→Thuul 5958, 3561→Larimaine Purdue 2485, GEMETEN; class trainer niet = AFGELEID, testpunt). Code: LearnNow
+  plakt FHOWTO_EARLY_PORTAL_FMT met de stadsnaam uit C_Map.GetAreaInfo (PORTAL_AREA). F4 (Undead Charger) nog open.
+- Hunter-feiten GEMETEN (mh-research): Track Beasts lvl 1, één tracking tegelijk; Improved Tracking 24293 = +5%
+  schade tegen het gevolgde type; Feign Death 6 min; Tame Beast 20 s/armor -100%/60% basismana/"lose the beast's
+  attention"; Revive Pet 10 s/100%/15%; Dismiss −50 geluk. Pet trainers A: 2879 SW, 10090 IF, 10089 Darn, 258930
+  Goldshire, 2878 Kharanos; H: 3688, 10086, 10088 Org. Portal trainers: 2485, 5958, 2489, 4165, 5957 (staat in TB),
+  2492.
+- Open meting: verbruikt Forever ammo? (testpunt).
+- Lijst 7 (lokale addons, achteraan): (1) pijl naar pet-/demon-/portal-trainers: ForeverTrainer.lua r.1150
+  `not node.kind` en ForeverTrainerSpots.lua r.8 slaan die soorten uit HandyNotes over; zonder HandyNotes een eigen
+  lijst met npc-id's uit Zygor (portal: 2485, 2489, 4165, 5958, 2492, 5957; demon o.a. 6376, 12776, 5749; pet: zie
+  rapport) — lost ook de Find-categorieën op. (2) Troll-warlock keten 20/30/40 (MHQ r.325-328 sluit uit; Spoken
+  SP:1326 quest 1507 hele Horde, SP:4805 quest 98575): opnieuw meten, bij zekerheid uitsluiting weg. (3) Skyborne-druid
+  Child of Nature (H 94911, A 94912) + Moonglade 94913/94914: bouwen in MHQ. (4) Rogue Lockpicking-oefenplekken + Thieves'
+  Tools (Gerald Crawley 3090). (5) Alleen idee: voer-check pet, Claw/Dash-rangen door temmen, Warrior-pantserketen 20,
+  Tiara of the Deep, Cloak of the Divine Storm, Polestar-ideeën (Restock-knop, kaart per keten).
+
 ## ▶▶▶ 1 dec (Bouwchat 01-12): Warlock-demonen uitgelegd (`/reload`; geen tag) — ⚠️ CLASS-TEKST: releasepoort
 
 - Rob (via Sparring): *"moet ik die nu standaard gebruiken ? … moet ik ook meer leren nu voor de pets van een warlock ?"*

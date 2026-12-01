@@ -162,7 +162,7 @@ The Mage stands back and casts fire, frost and arcane magic. It keeps enemies aw
 Frostbolt (2) or Fireball (1) as the enemy comes in. Fire Blast (5) when it is ready. Enemy close to you? Frost Nova (V), step away, keep casting.]] },
 		{ "What comes later", [[
 - 12: Slow Fall on Shift-R (costs a Light Feather). 14: Arcane Explosion on Shift-2 (hits several enemies). 16: Flamestrike on Shift-4.
-- 18: Remove Lesser Curse on Shift-V. 20: Blink on R (your movement spell), Blizzard on Shift-1, Evocation on F1 (gets mana back), Mana Shield on Z, Fire Ward on F4. Also the teleports (and later portals): travel spells, not on the block. Put them on your own bar, or use them from your spellbook.
+- 18: Remove Lesser Curse on Shift-V. 20: Blink on R (your movement spell), Blizzard on Shift-1, Evocation on F1 (gets mana back), Mana Shield on Z, Fire Ward on F4. Also the teleports (and later portals): travel spells, not on the block. You learn them from the Portal Trainer in a capital, not from your class trainer: each one teaches the spells of his own city. Put them on your own bar, or use them from your spellbook.
 - 22: Scorch on Ctrl-1, Frost Ward on F2. 24: Counterspell on E: your **interrupt** (it stops an enemy's spell).
 - 26: Cone of Cold on Shift-F. 28: Conjure Mana Agate (block D): a mana gem that gives mana back; use it before Evocation. Better gems at 38, 48 and 58. 30: Ice Armor on Shift-Z, instead of Frost Armor (it also protects you against frost).
 - Talents from level 20: Pyroblast on 4, Ice Lance on F, Arcane Blast (see key 1 above), Ice Block on C (25 at the earliest).]] },
@@ -180,27 +180,40 @@ The Hunter shoots from a distance with a ranged weapon, and from level 10 has a 
 - **2** = Serpent Sting (4): damage over a few seconds.
 - Aspect of the Monkey (4) goes on your own Alt keys (block D). An **aspect** is a stance-like buff on yourself. Only one aspect can be on at a time.
 - **3** = Arcane Shot (6): instant shot. Cooldown 6 seconds.
-- **1** = Hunter's Mark (6): put it on the enemy once, as the first press of a fight. From then on it is on key 1 (see Auto Shot above; with "Swap keys" off it stays on Shift-Z).
+- **1** = Hunter's Mark (6): put it on the enemy once, as the first press of a fight. From then on it is on key 1 (see Auto Shot above; with "Swap keys" off it stays on Shift-Z). The guides differ on when: some open every fight with it, others keep it for enemies that need 3 or 4 shots or more (it costs mana).
 - **Shift-Q** = Concussive Shot (8): slows the enemy.
 - **Shift-R** = Aspect of the Hawk (10): your main aspect.
 - **Level 10, pet quests:** you learn Tame Beast, Call Pet and Dismiss Pet; the quest after them (Training the Beast) gives Revive Pet and Feed Pet. **F4** = Call Pet (brings your pet), **F3** = Revive Pet (brings a dead pet back). Tame Beast has no key; you use it outside a fight.
 - From then on your pet has three keys: **Ctrl-1** = attack your target, **Ctrl-2** = follow you, **Ctrl-3** = stay where it is.]] },
+		{ "Your pet", [[
+Your **pet** is an animal you tame from level 10 (class quests). It fights next to you and keeps the enemy busy while you shoot.
+- Which animal? Your choice: the guides differ. A cat (Claw): the most damage. A boar or a bear: the safest, they take a lot of hits. A wolf (Furious Howl): good in a group.
+- Tame an animal close to your own level. A pet gets 25% of your XP, only from enemies that give you XP (green or higher), and none from quests.
+- Taming safely: Tame Beast takes 20 seconds. All that time you have no armor, and it costs 60% of your base mana. If the animal stops paying attention to you (for example because something else hits it), taming fails. Start with full mana and no other enemy near.
+- Feed it (Feed Pet, outside a fight) right after taming, because a new pet is very unhappy, and again after it died. A happy pet does more damage. Dismiss Pet makes it a lot less happy.
+- Pet dead? Revive Pet takes 10 seconds and all your base mana, and the pet comes back with 15% health. Do it after the fight, then feed it.
+- Teaching it skills: with Beast Training, in your spellbook on the General tab.
+- A second pet: buy a stable slot at a Stable Master, and keep one slot free. You need a free slot to learn a skill from a wild animal.
+- In a group with a tank: switch your pet's Growl off (right-click its icon on the pet bar), or it pulls enemies off the tank. Alone, leave Growl on.]] },
 		{ "Simple order", [[
 Aspect of the Monkey on (from 4, block D) until you have Aspect of the Hawk. Hunter's Mark (1), Serpent Sting (2), then Arcane Shot (3) when it is ready. Serpent Sting and Arcane Shot start Auto Shot by themselves; if it stopped, Auto Shot (Shift-Z). Before level 6 you have no Hunter's Mark yet, and key 1 is Auto Shot. Enemy next to you? Raptor Strike (5), with a melee weapon in your hand. From level 10: Aspect of the Hawk on (Shift-R) first, and send your pet in (Ctrl-1) before you shoot.]] },
 		{ "What comes later", [[
 - 6: Hunter's Mark takes key 1, and Auto Shot moves to Shift-Z (unless you switched "Swap keys" off). MH tells you once when it happens.
 - 10: Feed Pet and Dismiss Pet are not on the block (you use them outside a fight); put them on your own bar. The same for Scare Beast (14).
-- 10, which pet: a cat (it has Claw); for Beast Mastery and Marksmanship a bear (it has Swipe) is also good. Want another animal later? Put your pet in the stable at a Stable Master first (Dismiss Pet is not enough). Feed your pet outside a fight: then it stays happy and does more damage.
+- 10: your pet (see "Your pet"). Want another animal later? Put your pet in the stable at a Stable Master first (Dismiss Pet is not enough).
 - 12: Distracting Shot on F (makes the enemy attack you), Mend Pet on F2 (heals your pet), Wing Clip on Shift-F.
 - 16: Immolation Trap on Shift-2, Mongoose Bite on Shift-C (only after you dodge). 18: Multi-Shot on Shift-1.
-- 20: Aimed Shot on 4 (your big shot), Aspect of the Cheetah on R (run fast), Disengage on Z, Freezing Trap on V.
-- 26: Rapid Fire on Q. 30: Feign Death on X, Aspect of the Beast (block D; a Survival Hunter gets it on a key). 34: Explosive Trap takes over Shift-2.
+- 20: Aimed Shot on 4 (your big shot), Aspect of the Cheetah on R (run fast; only for travel: when something hits you, you are dazed for 4 seconds), Disengage on Z, Freezing Trap on V.
+- Tracking (from 1, more kinds later) shows enemies on your minimap. Only one tracking can be on at a time.
+- 26: Rapid Fire on Q. 30: Feign Death on X (stand up again within 6 minutes, or you really die), Aspect of the Beast (block D; a Survival Hunter gets it on a key). 34: Explosive Trap takes over Shift-2.
 - All four traps share one 30-second cooldown.]] },
 		{ "Beginner mistakes", [[
 - Shooting at an enemy right next to you. Your gun or bow does not work within 8 yards (the "dead zone"): use Raptor Strike (5), or step back.
 - Raptor Strike, Wing Clip, Mongoose Bite, Counterattack and Disengage with no melee weapon in your main hand. Then the spell's tooltip says in red that it needs one, and the key does nothing. The axe or dagger you start with counts; a Skinning Knife or a fishing pole does not. Lost yours? A weaponsmith sells a cheap one.
 - Expecting one key to shoot far away and hit up close. A macro cannot see distance, so melee has its own keys (5, Shift-F, Shift-C).
-- Pressing Mend Pet (F2) to heal yourself. It heals your pet only. The Hunter has no self heal.]] },
+- Pressing Mend Pet (F2) to heal yourself. It heals your pet only. The Hunter has no self heal.
+- Running and expecting Auto Shot to shoot. In Forever it only shoots once you have stood still for about half a second.
+- Running out of mana on easy enemies. Auto Shot costs nothing; Arcane Shot and Serpent Sting cost mana. On an enemy that dies in a few shots, let Auto Shot and your pet do the work.]] },
 	},
 	WARRIOR = {
 		{ "What it does", [[
@@ -318,7 +331,7 @@ Power Word: Shield (Z) on yourself. Shadow Word: Pain (2), Mind Blast (3), then 
 - 30: Prayer of Healing on Shift-2 (heals your group), Mind Control on Shift-F. 32: Shadow Word: Death on Shift-4, Abolish Disease on Shift-C (instead of Cure Disease). 34: Levitate on R (costs a Light Feather). 48: Prayer of Fortitude on Shift-X in a group (from a rare book, not the trainer; costs a Holy Candle).
 - Talents: Mind Flay (takes over key 1), Holy Nova on Shift-1 and Inner Focus on F1, 20 at the earliest. Vampiric Embrace on Ctrl-3, 25. Penance on Shift-F1 and Silence on E (your **interrupt**: it stops an enemy's spell), 30. Power Infusion on Q, Shadowform on Ctrl-1, Prayer of Mending on Ctrl-2, 40.]] },
 		{ "Beginner mistakes", [[
-- Healing in Shadowform. No healing spell works in Shadowform. Fear Ward does not work in it either. Leave it first: press Ctrl-1 again.
+- Healing in Shadowform. No healing spell works in Shadowform. Leave it first: press Ctrl-1 again.
 - Missing Smite after you take Mind Flay. Once you know Mind Flay, key 1 casts Mind Flay, not Smite.
 - Pressing Shoot (5) without a wand. Buy or find one first.
 - Looking for an interrupt on E early. The Priest only gets one from the Silence talent (30 at the earliest).
@@ -397,7 +410,7 @@ Demon out (block D; all but the Imp need a Soul Shard), then send it in (Ctrl-1)
 		{ "What comes later", [[
 - 12: Health Funnel on F2 (heals your demon). 14: Drain Life on C (your own big heal).
 - 16: Unending Breath on Shift-R. 18: Searing Pain (block D), and Create Soulstone (costs a Soul Shard; not on the block, put it on your own bar yourself).
-- Curse of Tongues and Ritual of Summoning (bring a group member to you) are rarely used: they are not on the block either. Put them on your own bar if you want them.
+- Ritual of Summoning brings a group member to you: you and 2 helpers click the portal, and it costs 1 Soul Shard. In Forever the meeting stones summon nobody, so in a group you will often be asked for it. Curse of Tongues is rarely used. Neither is on the block: put them on your own bar.
 - 20: Rain of Fire on Shift-1 (hits several enemies), Demon Armor on Shift-Z, Curse of the Elements on Shift-V.
 - 28: Banish on Shift-Q. 30: Hellfire on Shift-2. 32: Shadow Ward on Z (soaks up shadow damage; cooldown 30 seconds).
 - 40: Howl of Terror on Shift-F (fears several enemies). 42: Death Coil on X (a horror, like fear, and a heal; cooldown 2 minutes).
@@ -841,7 +854,7 @@ Before you start: Aspect of the Hawk (**Shift-R**) while you shoot. From 30, Asp
 7. The enemy runs, or you want distance again: Wing Clip (**Shift-F**, from 12).
 8. In trouble: Deterrence (**C**, from 20), Feign Death (**X**, from 30).
 **Per 10 levels:**
-- 10: your pet, from the class quests. Raptor Strike (**5**) you have from level 1. First talents: Improved Tracking, Deflection; from 15: Savage Strikes, Survivalist, Entrapment, Improved Wing Clip. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner. Then Wing Clip (**Shift-F**) at 12, Mongoose Bite (**Shift-C**) and Immolation Trap (**Shift-2**) at 16.
+- 10: your pet, from the class quests. Raptor Strike (**5**) you have from level 1. First talents: Improved Tracking (more damage against the kind of enemy you track: switch on the tracking for that kind, for example Track Beasts against animals), Deflection; from 15: Savage Strikes, Survivalist, Entrapment, Improved Wing Clip. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner. Then Wing Clip (**Shift-F**) at 12, Mongoose Bite (**Shift-C**) and Immolation Trap (**Shift-2**) at 16.
 - 20: Deterrence (**C**, a talent): 25% more dodge and parry for 10 seconds; cooldown 5 minutes. Freezing Trap (**V**), Aimed Shot (**4**), Dual Wield (passive, trainer). Disengage (**Z**): no jump; it lowers your **threat** (how much an enemy wants to attack you) up close, and stops your auto-attack. Talents: Surefooted, Clever Traps.
 - 30: Strider Kick (a talent): 100% weapon damage, then you run 30% faster for 3 seconds; cooldown 8 seconds. Aspect of the Beast (trainer): more Melee Attack Power. With Survival chosen and "Swap keys" on, both have their own key; otherwise they are on block D. Feign Death (**X**). Before that: Counterattack (**Shift-V**, a talent; you need Deterrence first), from 25 or 30 (the sources differ): it becomes active after you parry, and holds the enemy in place for 5 seconds. Predator's Edge (a talent, passive) from 25. Also in this row: Expose Prey, Resourcefulness, Survivalist's Discipline.
 - 40: Lacerating Strikes (a talent, passive; you need Expose Prey first): Mongoose Bite also makes the enemy bleed. Before that: Explosive Trap takes **Shift-2** at 34, Lightning Reflexes (a talent, passive) at 35.
@@ -2895,6 +2908,19 @@ end
 --- trainer spell (no higher ranks; the trainer window and Do this now list those) of your level or lower that you do
 --- not know yet, and, when GetMoney() is below their summed price (the trainer data's own `c`, in copper), how much
 --- you still need and how to get it. Enough money: no money sentence. Returns the lines, or nil.
+--- The client's name of the city whose Portal Trainer teaches this teleport or portal, or nil.
+local PORTAL_AREA = { Orgrimmar = 1637, Stormwind = 1519, Ironforge = 1537, Darnassus = 1657, Undercity = 1497,
+	["Thunder Bluff"] = 1638 }
+local function PortalCity(en)
+	local city = en:match("^Teleport: (.+)$") or en:match("^Portal: (.+)$")
+	local id = city and PORTAL_AREA[city]
+	if not id then
+		return nil
+	end
+	local nm = C_Map and C_Map.GetAreaInfo and C_Map.GetAreaInfo(id)
+	return (type(nm) == "string" and nm ~= "") and nm or city
+end
+
 local function LearnNow(lvl, now)
 	learnNeed, learnShort = nil, false
 	if not ns.ForeverTrainerCompute then
@@ -2915,9 +2941,14 @@ local function LearnNow(lvl, now)
 			-- 17032 Rune of Portals) and is a travel spell, not for the fight: named with its rune, left out of the money
 			local rune = (e.n:find("^Teleport: ") and 17031) or (e.n:find("^Portal: ") and 17032) or nil
 			local runeName = rune and TotemItemName(rune)
+			-- 1 Dec 2026 (Sparring F3): Wowhead Forever lists only the city's Portal Trainer for Teleport: Orgrimmar 3567
+			-- (Thuul) and Teleport: Stormwind 3561 (Larimaine Purdue), GEMETEN; that class trainers do NOT teach it is
+			-- AFGELEID (their pages showed no list). City name from the client (C_Map.GetAreaInfo, AreaTable ids GEMETEN).
+			local where = rune and PortalCity(e.n)
 			items[#items + 1] = (k and ns:L("FHOWTO_EARLY_NEXT_KEY_FMT"):format(name, KeyText(k.code)) or name)
 				.. TotemNeeds(token, e.n) -- Shaman N6
 				.. (runeName and ns:L("FHOWTO_EARLY_NEEDS_ITEM_FMT"):format(runeName) or "")
+				.. (where and ns:L("FHOWTO_EARLY_PORTAL_FMT"):format(where) or "")
 			if not rune then
 				cost = cost + (tonumber(e.c) or 0)
 			end

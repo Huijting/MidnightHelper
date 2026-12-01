@@ -170,7 +170,7 @@ Le Mage reste à distance et lance de la magie de feu, de givre et des arcanes. 
 Eclair de givre (2) ou Boule de feu (1) pendant que l'ennemi approche. Trait de feu (5) quand il est prêt. L'ennemi est près de toi ? Nova de givre (V), recule, et continue à lancer tes sorts.]] },
 		{ "Ce qui vient plus tard", [[
 - 12 : Chute lente sur Shift-R (coûte une Plume légère). 14 : Explosion des arcanes sur Shift-2 (frappe plusieurs ennemis). 16 : Choc de flammes sur Shift-4.
-- 18 : Délivrance de la malédiction mineure sur Shift-V. 20 : Transfert sur R (ton sort de déplacement), Blizzard sur Shift-1, Evocation sur F1 (te rend du mana), Bouclier de mana sur Z, Gardien de feu sur F4. Aussi les téléportations (et plus tard les portails) : des sorts de voyage, pas sur le bloc. Mets-les sur ta propre barre, ou lance-les depuis ton Grimoire.
+- 18 : Délivrance de la malédiction mineure sur Shift-V. 20 : Transfert sur R (ton sort de déplacement), Blizzard sur Shift-1, Evocation sur F1 (te rend du mana), Bouclier de mana sur Z, Gardien de feu sur F4. Aussi les téléportations (et plus tard les portails) : des sorts de voyage, pas sur le bloc. Tu les apprends chez le maître des portails d'une capitale, pas chez ton maître de classe : chacun enseigne les sorts de sa propre ville. Mets-les sur ta propre barre, ou lance-les depuis ton Grimoire.
 - 22 : Brûlure sur Ctrl-1, Gardien de givre sur F2. 24 : Contresort sur E : ton **interruption** (elle arrête le sort d'un ennemi).
 - 26 : Cône de froid sur Shift-F. 28 : Invocation d'une agate de mana (bloc D) : une gemme de mana qui te rend du mana ; utilise-la avant Evocation. De meilleures gemmes aux niveaux 38, 48 et 58. 30 : Armure de glace sur Shift-Z, au lieu d'Armure de givre (elle te protège aussi contre le givre).
 - Talents à partir du niveau 20 : Explosion pyrotechnique sur 4, Javelot de glace sur F, Déflagration des arcanes (voir la touche 1 plus haut), Bloc de glace sur C (au plus tôt au niveau 25).]] },
@@ -188,27 +188,40 @@ Le Chasseur tire de loin avec une arme à distance et, à partir du niveau 10, i
 - **2** = Morsure de serpent (4) : des dégâts pendant quelques secondes.
 - Aspect du singe (4) va sur tes propres touches Alt (bloc D). Un **aspect** est un buff sur toi, un peu comme une posture. Un seul aspect peut être actif à la fois.
 - **3** = Tir des arcanes (6) : un tir instantané. Cooldown de 6 secondes.
-- **1** = Marque du chasseur (6) : pose-la une fois sur l'ennemi, comme premier appui d'un combat. Ensuite, elle est sur la touche 1 (voir Tir automatique plus haut ; avec « Échanger les touches » désactivé, elle reste sur Shift-Z).
+- **1** = Marque du chasseur (6) : pose-la une fois sur l'ennemi, comme premier appui d'un combat. Ensuite, elle est sur la touche 1 (voir Tir automatique plus haut ; avec « Échanger les touches » désactivé, elle reste sur Shift-Z). Les guides ne sont pas d'accord sur le moment : certains ouvrent chaque combat avec, d'autres la gardent pour les ennemis qui demandent 3 ou 4 tirs ou plus (elle coûte du mana).
 - **Shift-Q** = Trait de choc (8) : ralentit l'ennemi.
 - **Shift-R** = Aspect du faucon (10) : ton aspect principal.
 - **Niveau 10, quêtes du familier :** tu apprends Apprivoise une bête, Appel du familier et Renvoyer le familier ; la quête suivante donne Ressusciter le familier et Nourrir le familier. **F4** = Appel du familier (fait venir ton familier), **F3** = Ressusciter le familier (ramène un familier mort). Apprivoise une bête n'a pas de touche ; tu l'utilises hors combat.
 - Ensuite, ton familier a trois touches : **Ctrl-1** = attaquer ta cible, **Ctrl-2** = te suivre, **Ctrl-3** = rester où il est.]] },
+		{ "Ton familier", [[
+Ton **familier** est un animal que tu apprivoises à partir du niveau 10 (quêtes de classe). Il se bat à côté de toi et occupe l'ennemi pendant que tu tires.
+- Quel animal ? À toi de choisir : les guides ne sont pas d'accord. Un félin (Griffe) : le plus de dégâts. Un sanglier ou un ours : le plus sûr, ils encaissent beaucoup de coups. Un loup (Hurlement furieux) : bien en groupe.
+- Apprivoise un animal proche de ton propre niveau. Un familier reçoit 25 % de ton XP, seulement sur les ennemis qui te donnent de l'XP (verts ou plus), et rien des quêtes.
+- Apprivoiser sans risque : Apprivoise une bête dure 20 secondes. Pendant tout ce temps, tu n'as pas d'armure, et ça coûte 60 % de ton mana de base. Si l'animal ne fait plus attention à toi (par exemple parce que quelque chose d'autre le frappe), l'apprivoisement échoue. Commence avec tout ton mana et sans autre ennemi à proximité.
+- Nourris-le (Nourrir le familier, hors combat) juste après l'avoir apprivoisé, car un nouveau familier est très malheureux, et de nouveau après sa mort. Un familier heureux fait plus de dégâts. Renvoyer le familier le rend nettement moins heureux.
+- Familier mort ? Ressusciter le familier dure 10 secondes et coûte tout ton mana de base, et le familier revient avec 15 % de vie. Fais-le après le combat, puis nourris-le.
+- Lui apprendre des techniques : avec Dressage des bêtes, dans ton grimoire, onglet Général.
+- Un deuxième familier : achète une place à l'écurie chez un Maître des écuries, et garde une place libre. Il te faut une place libre pour apprendre une technique d'un animal sauvage.
+- En groupe avec un tank : désactive le Grondement de ton familier (clic droit sur son icône dans la barre du familier), sinon il arrache les ennemis au tank. Seul, laisse Grondement actif.]] },
 		{ "Ordre simple", [[
 Aspect du singe actif (dès 4, bloc D) jusqu'à ce que tu aies Aspect du faucon. Marque du chasseur (1), Morsure de serpent (2), puis Tir des arcanes (3) quand il est prêt. Morsure de serpent et Tir des arcanes lancent Tir automatique tout seuls ; s'il s'est arrêté, Tir automatique (Shift-Z). Avant le niveau 6, tu n'as pas encore Marque du chasseur, et la touche 1 est Tir automatique. L'ennemi est à côté de toi ? Attaque du raptor (5), avec une arme de corps à corps en main. À partir du niveau 10 : d'abord Aspect du faucon actif (Shift-R), et envoie ton familier (Ctrl-1) avant de tirer.]] },
 		{ "Ce qui vient plus tard", [[
 - 6 : Marque du chasseur prend la touche 1, et Tir automatique passe sur Shift-Z (sauf si tu as désactivé « Échanger les touches »). MH te le dit une fois quand ça arrive.
 - 10 : Nourrir le familier et Renvoyer le familier ne sont pas sur le bloc (tu les utilises hors combat) ; mets-les sur ta propre barre. Pareil pour Effrayer une bête (14).
-- 10, quel familier : un félin (il a Griffe) ; pour Maîtrise des bêtes et Précision, un ours (il a Balayage) est bien aussi. Tu veux un autre animal plus tard ? Mets d’abord ton familier à l’écurie chez un Maître des écuries (Renvoyer le familier ne suffit pas). Nourris ton familier hors combat : il reste heureux et fait plus de dégâts.
+- 10 : ton familier (voir « Ton familier »). Tu veux un autre animal plus tard ? Mets d’abord ton familier à l’écurie chez un Maître des écuries (Renvoyer le familier ne suffit pas).
 - 12 : Trait provocateur sur F (pousse l'ennemi à t'attaquer), Guérison du familier sur F2 (soigne ton familier), Coupure d'ailes sur Shift-F.
 - 16 : Piège d'Immolation sur Shift-2, Morsure de la mangouste sur Shift-C (seulement après une esquive de ta part). 18 : Flèches multiples sur Shift-1.
-- 20 : Visée sur 4 (ton gros tir), Aspect du guépard sur R (pour courir vite), Désengagement sur Z, Piège givrant sur V.
-- 26 : Tir rapide sur Q. 30 : Feindre la mort sur X, Aspect de la bête (bloc D ; un Chasseur Survie l'a sur une touche). 34 : Piège explosif prend Shift-2.
+- 20 : Visée sur 4 (ton gros tir), Aspect du guépard sur R (pour courir vite ; seulement pour voyager : si quelque chose te frappe, tu es hébété pendant 4 secondes), Désengagement sur Z, Piège givrant sur V.
+- Le pistage (dès 1, d'autres types plus tard) montre les ennemis sur ta minicarte. Un seul pistage peut être actif à la fois.
+- 26 : Tir rapide sur Q. 30 : Feindre la mort sur X (relève-toi dans les 6 minutes, sinon tu meurs vraiment), Aspect de la bête (bloc D ; un Chasseur Survie l'a sur une touche). 34 : Piège explosif prend Shift-2.
 - Les quatre pièges partagent un même cooldown de 30 secondes.]] },
 		{ "Erreurs de débutant", [[
 - Tirer sur un ennemi juste à côté de toi. Ton arme à feu ou ton arc ne marche pas à moins de 8 mètres (la « zone morte ») : utilise Attaque du raptor (5), ou recule.
 - Attaque du raptor, Coupure d'ailes, Morsure de la mangouste, Contre-attaque et Désengagement sans arme de corps à corps en main droite. L'infobulle du sort dit alors en rouge qu'il t'en faut une, et la touche ne fait rien. La hache ou la dague avec laquelle tu commences compte ; un Couteau à dépecer ou une canne à pêche, non. Tu as perdu la tienne ? Un fabricant d'armes en vend une pas chère.
 - Croire qu'une seule touche peut tirer de loin et frapper de près. Une macro ne peut pas voir la distance, donc le corps à corps a ses propres touches (5, Shift-F, Shift-C).
-- Appuyer sur Guérison du familier (F2) pour te soigner. Elle ne soigne que ton familier. Le Chasseur n'a pas de soin pour lui-même.]] },
+- Appuyer sur Guérison du familier (F2) pour te soigner. Elle ne soigne que ton familier. Le Chasseur n'a pas de soin pour lui-même.
+- Courir en attendant que Tir automatique tire. Dans Forever, il ne tire qu'une fois que tu es resté immobile environ une demi-seconde.
+- Tomber à court de mana sur des ennemis faciles. Tir automatique ne coûte rien ; Tir des arcanes et Morsure de serpent coûtent du mana. Sur un ennemi qui meurt en quelques tirs, laisse Tir automatique et ton familier faire le travail.]] },
 	},
 	WARRIOR = {
 		{ "Ce qu'il fait", [[
@@ -326,7 +339,7 @@ Mot de pouvoir : Bouclier (Z) sur toi. Mot de l'ombre : Douleur (2), Attaque me
 - 30 : Prière de soins sur Shift-2 (soigne ton groupe), Contrôle mental sur Shift-F. 32 : Mot de l’ombre : Mort sur Shift-4, Abolir maladie sur Shift-C (à la place de Guérison des maladies). 34 : Lévitation sur R (coûte une Plume légère). 48 : Prière de robustesse sur Shift-X en groupe (dans un livre rare, pas chez le maître de classe ; coûte une Bougie sanctifiée).
 - Talents : Fouet mental (prend la touche 1), Nova sacrée sur Shift-1 et Focalisation améliorée sur F1, au plus tôt au niveau 20. Etreinte vampirique sur Ctrl-3, 25. Pénitence sur Shift-F1 et Silence sur E (ton **interruption** : elle arrête le sort d'un ennemi), 30. Infusion de puissance sur Q, Forme d'Ombre sur Ctrl-1, Prière de guérison sur Ctrl-2, 40.]] },
 		{ "Erreurs de débutant", [[
-- Soigner en Forme d'Ombre. Aucun sort de soin ne marche en Forme d'Ombre. Gardien de peur n'y marche pas non plus. Quitte-la d'abord : appuie encore sur Ctrl-1.
+- Soigner en Forme d'Ombre. Aucun sort de soin ne marche en Forme d'Ombre. Quitte-la d'abord : appuie encore sur Ctrl-1.
 - Ne plus trouver Châtiment après avoir pris Fouet mental. Dès que tu connais Fouet mental, la touche 1 lance Fouet mental, pas Châtiment.
 - Appuyer sur Tir (5) sans baguette. Achètes-en une ou trouves-en une d'abord.
 - Chercher une interruption sur E au début. Le Prêtre n'en a une qu'avec le talent Silence (au plus tôt au niveau 30).
@@ -405,7 +418,7 @@ Sors ton démon (bloc D ; tous sauf le Diablotin demandent un Fragment d'âme), 
 		{ "Ce qui vient plus tard", [[
 - 12 : Captation de vie sur F2 (soigne ton démon). 14 : Drain de vie sur C (ton propre gros soin).
 - 16 : Respiration interminable sur Shift-R. 18 : Douleur brûlante (bloc D), et Création de pierre d'âme (au Rang 3 seulement : Création de Pierre d'âme ; coûte un Fragment d'âme ; pas sur le bloc, mets-la toi-même sur ta propre barre).
-- Malédiction des langages et Rituel d'invocation (fait venir un membre du groupe jusqu'à toi) servent rarement : ils ne sont pas sur le bloc non plus. Mets-les sur ta propre barre si tu les veux.
+- Rituel d'invocation fait venir un membre du groupe jusqu'à toi : toi et 2 aides cliquez sur le portail, et ça coûte 1 Fragment d'âme. Dans Forever, les pierres de rencontre n'invoquent personne, donc en groupe on te le demandera souvent. Malédiction des langages sert rarement. Aucun des deux n'est sur le bloc : mets-les sur ta propre barre.
 - 20 : Pluie de feu sur Shift-1 (frappe plusieurs ennemis), Armure démoniaque sur Shift-Z, Malédiction des éléments sur Shift-V.
 - 28 : Bannir sur Shift-Q. 30 : Flammes infernales sur Shift-2. 32 : Gardien de l'ombre sur Z (absorbe des dégâts d'ombre ; cooldown de 30 secondes).
 - 40 : Hurlement de terreur sur Shift-F (fait fuir de peur plusieurs ennemis). 42 : Voile mortel sur X (une horreur, comme la peur, et un soin ; cooldown de 2 minutes).
@@ -837,7 +850,7 @@ Avant de commencer : Aspect du faucon (**Shift-R**) pendant que tu tires. Dès 3
 7. L'ennemi s'enfuit, ou tu veux reprendre de la distance : Coupure d'ailes (**Shift-F**, dès 12).
 8. En difficulté : Dissuasion (**C**, dès 20), Feindre la mort (**X**, dès 30).
 **Tous les 10 niveaux :**
-- 10 : ton familier, via les quêtes de classe. Attaque du raptor (**5**), tu l'as dès le niveau 1. Premiers talents : Pistage amélioré, Déviation ; dès 15 : Frappes sauvages, Survivant, Piège, Coupure d'ailes améliorée. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux. Puis Coupure d'ailes (**Shift-F**) au 12, Morsure de la mangouste (**Shift-C**) et Piège d'Immolation (**Shift-2**) au 16.
+- 10 : ton familier, via les quêtes de classe. Attaque du raptor (**5**), tu l'as dès le niveau 1. Premiers talents : Pistage amélioré (plus de dégâts contre le type d'ennemi que tu pistes : active le pistage de ce type, par exemple Pistage des bêtes contre les animaux), Déviation ; dès 15 : Frappes sauvages, Survivant, Piège, Coupure d'ailes améliorée. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux. Puis Coupure d'ailes (**Shift-F**) au 12, Morsure de la mangouste (**Shift-C**) et Piège d'Immolation (**Shift-2**) au 16.
 - 20 : Dissuasion (**C**, un talent) : 25 % d'esquive et de parade en plus pendant 10 secondes ; cooldown 5 minutes. Piège givrant (**V**), Visée (**4**), Ambidextrie (passif, chez le maître de classe). Désengagement (**Z**) : pas un saut ; de près, il baisse ta **menace** (à quel point un ennemi veut t'attaquer), et ton attaque automatique s'arrête. Talents : Pied sûr, Pièges astucieux.
 - 30 : Coup de trotteur (un talent) : 100 % des dégâts de l'arme, puis tu cours 30 % plus vite pendant 3 secondes ; cooldown 8 secondes. Aspect de la bête (chez le maître de classe) : plus de Puissance d’attaque. Avec Survie choisie et « Échanger les touches » activé, les deux ont leur propre touche ; sinon, ils sont dans le bloc D. Feindre la mort (**X**). Avant ça : Contre-attaque (**Shift-V**, un talent ; il te faut d'abord Dissuasion), dès 25 ou 30 (les sources ne sont pas d'accord) : elle devient active après une parade, et immobilise l'ennemi pendant 5 secondes. Tranchant de prédateur (un talent, passif) dès 25. Aussi dans cette rangée : Exposition de proie, Ingéniosité, Discipline de survivaliste.
 - 40 : Frappes lacérantes (un talent, passif ; il te faut d'abord Exposition de proie) : Morsure de la mangouste fait aussi saigner l'ennemi. Avant ça : Piège explosif prend **Shift-2** au 34, Réflexes éclairs (un talent, passif) au 35.
