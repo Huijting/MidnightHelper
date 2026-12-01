@@ -50,6 +50,15 @@ Stand (bijwerken bij elke commit):
   GlobalStrings 71139), esMX-overlay apart. Prijzen = "about" (niet door Blizzard gepost). Offline: syntax 12
   bestanden OK, 9 trainers per ras gevonden, %s-tellingen kloppen. NIET offline getest: de Do-this-now-regel zelf.
   ⚠️ Releasepoort: de Warlock/Paladin-zin is class-tekst.
+- ALGEMEEN 3-9 ONDERZOCHT (1 ronde mh-research, rapport `C:\Users\RobHu\Tools\verhuizing\ALGEMEEN3-9_2026-12-01.md`),
+  NOG NIET GEBOUWD. What is what-regel = twee onafhankelijke rondes eens → eerst een tweede ronde (andere helper, zonder
+  het eerste rapport), dan bouwen. Kern: geen Dungeon Finder, listing-tool (toets I volgens beta-bron, naam oneens:
+  Looking For Group / Group Finder); kleuren kloppen maar grijs-grens oneens (vast 5 of formule); rugzak 16 + 4 met
+  Authenticator+SMS (Wowhead zegt 20 voor iedereen: conflict), Reagent Bag-vak bestaat; Mail/Plate MinLevel 40
+  GEMETEN (prijs oneens); Cozy Sleeping Bag = GEEN tas maar XP-item 211527 (+1%/stack, max 3), de 12-vaks tas = Old
+  Toolbox 221498, keten start bij objecten (79007/79008…); First Aid/Cooking NIET gratis (1 zilver), Minor Healing
+  Potion zit in Forever onder First Aid (DB2). 4 dingen alleen in het spel te meten (staan in het rapport).
+- Ook open: What is what "Riding" (feiten uit 1 ronde; tweede ronde nodig).
 - VOLGENDE: rest van lijst 2-7 (Hunter-woorden meten, Warlock/Paladin/Mage/Priest-gaten …). Oud: Algemeen 1 (Do this now-regel op 40 + Find-categorie "Riding trainer"). Onderzoek loopt
   (mh-research, 1 dec middag): rapporten komen in `C:\Users\RobHu\Tools\verhuizing\F4_undead_charger_2026-12-01.md`
   en `...\RIDING40_2026-12-01.md` — eerst daar kijken, niet opnieuw laten zoeken.
