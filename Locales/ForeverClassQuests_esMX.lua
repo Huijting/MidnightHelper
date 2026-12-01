@@ -12,7 +12,9 @@ if not es then
 end
 for k, v in pairs({
 	-- Measured: ItemSparse/SpellName/GlobalStrings esMX (1.60.1.70938) and Wowhead Forever tooltips with locale=esMX (=
-	-- locale 11). There is no AreaTable.esMX.csv, so place names stay as esES. A name Wowhead shows [bracketed] in esMX
+	-- locale 11). Place names stay as esES here. (1 Dec 2026: for build 1.60.1.71139 wago DOES have AreaTable.esMX.csv,
+	-- and it differs from esES in a few rows, e.g. 2278 "Fuerte de la Plaga"; the place names in this file were not
+	-- re-checked against it yet — the 12 checked that day were equal to esES.) A name Wowhead shows [bracketed] in esMX
 	-- is not measured: the esES name stays in the line.
 	-- 23 Nov 2026, QuestieDB switch: dungeon = "calabozo" on esMX (esES: "mazmorra"), same measurement as this file's header.
 	SET_FOREVER_QDB_DESC = "WoW Forever: cuando el addon QuestieDB está instalado y activado, MH lo lee mientras juegas, solo donde MH no tiene un lugar propio: a quién entregar una misión terminada (con \"Muéstrame el camino\"), y quién da las misiones en la lista de misiones de calabozo. Esas líneas dicen (QuestieDB). MH no incluye nada de sus datos. /mh questiedb muestra lo que encuentra.",

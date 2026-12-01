@@ -19,6 +19,10 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
   "Treinamento de Demônios" (Wowhead-patroon, de client zegt elders "Instrutor": NIET in een ptBR-client gezien).
   Dorpen Goldshire/Kharanos/Razor Hill/Brill: AFGELEID uit coördinaten naast de herbergier.
 - 🔴 Releasepoort (Rob 30 nov): vóór de volgende release class_check schoon + een controleronde Warlock (1-60).
+  Sparring 1 dec: die ronde NIET nu, maar één keer per class zodra de beginnersvragen-aanvullingen (8 helpers, lijst
+  per class volgt van Sparring) erin zitten.
+- Open (klein): de plaatsnamen in ForeverClassQuests_esMX.lua zijn nooit tegen AreaTable.esMX (bestaat wél voor
+  71139) gelegd; de kopopmerking daar is aangepast.
 
 ## ▶▶▶ 1 dec (Bouwchat 01-12): /mh macros zonder "Ctrl = maken" bij Healthstone/Soulstone (`/reload`; geen tag)
 
