@@ -240,7 +240,7 @@ Aspect of the Monkey on (from 4, block D) until you have Aspect of the Hawk. Hun
 	WARRIOR = {
 		{ "What it does", [[
 The Warrior fights up close with a weapon. It has three stances, and from level 10 it can tank. It does not heal itself, except with Victory Rush (level 20). Between fights, eat food and use bandages (learn First Aid).
-The Warrior has **Rage** instead of mana. You get Rage when you hit and when you are hit. A miss or a dodge gives no Rage. Outside a fight, your Rage slowly runs down to 0.]] },
+The Warrior has **Rage** instead of mana. You get Rage when you hit and when you are hit. A swing of yours that misses, or that the enemy dodges or parries, gives no Rage. Outside a fight, your Rage slowly runs down to 0.]] },
 		{ "Stances", [[
 A **stance** is a way of fighting that you switch on with a key. You are always in one stance. Some spells only work in one or two stances. MH's keys switch by themselves: in another stance, the same key casts another spell. If a key has nothing for your stance, it does nothing (no error).
 - **Battle Stance** (1): your stance for normal fighting.
@@ -293,7 +293,7 @@ Hits like Sinister Strike give you **combo points** (up to 5). A **finisher** is
 - **Shift-R** = Stealth (1): sneak. Press it again to leave Stealth. After you leave Stealth, you cannot go back in for 10 seconds.
 - **Shift-2** = Throw (1): a ranged throw. You need a throwing weapon (like throwing knives) in your ranged slot. With a gun, bow or crossbow equipped, the key shoots that instead.
 - **2** = Backstab (4): a strong hit. You need a dagger, and you must stand behind the enemy.
-- **F** = Pick Pocket (4): in Stealth only. It steals from the enemy: coins, and sometimes a locked box to practise Lockpicking on.
+- **F** = Pick Pocket (4): in Stealth only. It steals from the enemy: coins, and from enemies of about level 20 on sometimes a locked box to practise Lockpicking on.
 - **Shift-Q** = Gouge (6): stops one enemy for 4 seconds. The enemy must face you. Any damage breaks it, also your bleeds and poisons. It gives 1 combo point. That kind of spell is called **CC** (crowd control).
 - **Z** = Evasion (8): you dodge many more attacks for 15 seconds. Cooldown 5 minutes.
 - **Shift-4** = Slice and Dice (10): your second finisher.
@@ -307,9 +307,9 @@ Stealth (Shift-R) and walk up to the enemy (most guides say: Stealth only for st
 - 12: Kick on E: your **interrupt** (it stops an enemy's spell). 14: Expose Armor on Shift-Z, Garrote on 1 in Stealth.
 - 16: Feint on F (outside Stealth). It lowers your **threat**: how much the enemy wants to attack you. Pick Lock (block D): it needs Thieves' Tools in your bags (from your class quest at 16, or bought: Find shows where). Each lock you open raises your Lockpicking skill; the guides say it goes up to 5 times your level.
 - 18: Ambush on 2 in Stealth (dagger, from behind). 20: Rupture on 5. Poisons (from a quest; see below).
-- The poison quest starts at 20; guides say 22 is safer. It has a locked chest: get Lockpicking to about 75-80 first (guides differ). Careful: opening the chest gives you **Touch of Zanzil**, a poison that lowers your Agility and makes your Stealth much weaker for 7 days. Anything that cures poison removes it. The quest also gives Recipe: Thistle Tea (Cooking 60): it gives you 100 Energy at once, cooldown 5 minutes.
+- The poison quest starts at 20; guides say 22 is safer. It has a locked chest: get Lockpicking to about 75-80 first (guides differ). Careful: opening the chest gives you **Touch of Zanzil**, a poison that lowers your Agility and makes your Stealth much weaker for 7 days. Anything that cures poison removes it. Horde: you learn Poisons only at the end of the chain, from Serge Hinott in Tarren Mill (quest "Hinott's Assistance"). The quest also gives Recipe: Thistle Tea (Cooking 60): it gives you 100 Energy at once, cooldown 5 minutes.
 - 22: Distract on Shift-F (throw it behind an enemy: it looks there, so you can sneak past or behind it; it does not break Stealth), Vanish on X (your escape; each use costs a Flash Powder, an item in your bags). 24: Shank on Shift-3 (a hit with your off-hand weapon, so you need a weapon in each hand; cooldown 10 seconds; gives 15 Energy back).
-- 26: Cheap Shot on V in Stealth: a **stun** (the enemy cannot move or act for a few seconds). 30: Kidney Shot on V outside Stealth. Disarm Trap (block D). 34: Blind on Shift-V (costs a Blinding Powder; you make it yourself with Poisons, from Fadeleaf, 3 at a time).
+- 26: Cheap Shot on V in Stealth: a **stun** (the enemy cannot move or act for a few seconds). 30: Kidney Shot on V outside Stealth. Disarm Trap (block D). 34: Blind on Shift-V (costs a Blinding Powder; you make it yourself with Poisons, from Fadeleaf, 3 at a time). The recipe comes from your class trainer at 34 (some guides say you need Poisons 150 for it). Fadeleaf is a herb: pick it with Herbalism or buy it on the Auction House.
 - Talents: Riposte on Shift-F1 and Premeditation on Shift-C, 20 at the earliest. Cold Blood on F1 and Ghostly Strike on Shift-X, 25. Blade Flurry on Shift-1 (hits more enemies), Preparation on F3 (resets the cooldown of your other Rogue spells, like Evasion, Sprint and Vanish), Hemorrhage on 1, 30. Mutilate on 1, Adrenaline Rush or Death Mark on Q, 40. With Hemorrhage or Mutilate on 1, Sinister Strike moves to 3 (unless you switched "Swap keys" off).]] },
 		{ "Beginner mistakes", [[
 - Pressing an opener outside Stealth. Garrote, Ambush, Cheap Shot, Sap and Pick Pocket need Stealth. Outside Stealth, the same key casts its normal spell.
@@ -329,7 +329,7 @@ The Priest has no stances. Shadowform does not change the keys: every key always
 		{ "Your race's own spells", [[
 Every Priest race has two Priest spells of its own: one at level 10 and one at level 20. You get both from a quest, not from the trainer. MH puts them on **X** and **Shift-R**, so every race uses the same two keys.
 - Dwarf: Desperate Prayer (10, X; an instant heal on yourself; cooldown 10 minutes), Chastise (20, Shift-R).
-- Human: Divine Grace (10, Shift-R; an instant heal on a friend below half health, not on you; it also removes Weakened Soul, so that friend can get a new shield right away; cooldown 10 minutes), Feedback (20, X).
+- Human: Divine Grace (10, Shift-R; an instant heal on a friend below half health, not on you; it also removes Weakened Soul, the 15 seconds after a Power Word: Shield in which that friend cannot get a new one, so that friend can get a new shield right away; cooldown 10 minutes), Feedback (20, X).
 - Night Elf: Starshards (10, Shift-R; cooldown 30 seconds), Elune's Grace (20, X).
 - Undead: Touch of Weakness (10, X; a buff on yourself for 10 minutes, so put it on before a fight: the next enemy that hits you up close takes shadow damage and hits weaker for 2 minutes), Dark Sacrifice (20, Shift-R; trade your own health for mana).
 - Troll: Hex of Weakness (10, Shift-R), Shadowguard (20, X).
@@ -352,7 +352,7 @@ Power Word: Shield (Z) on yourself. Shadow Word: Pain (2), Mind Blast (3), then 
 		{ "What comes later", [[
 - 12: Inner Fire on Shift-Z (more armor; it is gone after 20 hits or 10 minutes). 14: Cure Disease on Shift-C, Psychic Scream on V (a few enemies around you run away in fear for up to 8 seconds; damage can end it; cooldown 30 seconds). Careful: the fleeing enemies can run into other groups and bring them along. Keep it for an emergency.
 - 18: Dispel Magic on Shift-V. 20: Flash Heal on F2 (quick heal), Holy Fire on 4, Shackle Undead on Shift-Q, Devouring Plague on Shift-3, your race spell of level 20, Fear Ward (block D; every race; the next Fear on that friend fails; lasts 3 minutes, cooldown 3 minutes).
-- 30: Prayer of Healing on Shift-2 (heals your group), Mind Control on Shift-F (you control a humanoid enemy for up to 1 minute, only one not much above your level; you must keep channeling, so you do nothing else). 32: Shadow Word: Death on Shift-4, Abolish Disease on Shift-C (instead of Cure Disease). 34: Levitate on R (costs a Light Feather). 48: Prayer of Fortitude on Shift-X in a group (from a rare book, Codex: Prayer of Fortitude, not the trainer; other players can sell you the book; costs a Holy Candle).
+- 30: Prayer of Healing on Shift-2 (heals your group), Mind Control on Shift-F (you control a humanoid enemy for up to 1 minute, only one not much above your level; it is a **channel**: it only lasts while you stand still and do nothing else; moving or casting stops it). 32: Shadow Word: Death on Shift-4, Abolish Disease on Shift-C (instead of Cure Disease). 34: Levitate on R (costs a Light Feather). 48: Prayer of Fortitude on Shift-X in a group (from a rare book, Codex: Prayer of Fortitude, not the trainer; other players can sell you the book; costs a Holy Candle).
 - Talents: Mind Flay (takes over key 1), Holy Nova on Shift-1 and Inner Focus on F1, 20 at the earliest. Vampiric Embrace on Ctrl-3, 25. Penance on Shift-F1 and Silence on E (your **interrupt**: it stops an enemy's spell), 30. Power Infusion on Q, Shadowform on Ctrl-1, Prayer of Mending on Ctrl-2, 40.]] },
 		{ "Beginner mistakes", [[
 - Healing in Shadowform. No healing spell works in Shadowform. Leave it first: press Ctrl-1 again.

@@ -309,7 +309,10 @@ local SOUL_SHARD = 6265 -- ItemSparse wowf 70862, docs/forever/CLIENT_NAMES_FORE
 -- (SpellReagents, GEMETEN by B), shown once you know Slow Fall; no seller click.
 -- PRIEST (same day, controleronde Priest A T1 + B F1): Levitate 1706 -> Light Feather 17056 (SpellReagents, level 34).
 -- 3rd field = a hint key for the tooltip when the row is red/orange (Shaman: controleronde A T2 + B T1, "optie a").
-local MADE_SUPPLIES = { ROGUE = { { 2094, 5530 } },
+-- ROGUE (1 Dec 2026 late, controleronde Rogue B T7; Rob via Sparring 01-12: "advies"): Blinding Powder gets a hint that
+-- you make it yourself (Poisons, from Fadeleaf); before, a red powder showed only "Click: the nearest sellers" (Thieves'
+-- Tools sellers, who do not sell it).
+local MADE_SUPPLIES = { ROGUE = { { 2094, 5530, "FDONOW_SUP_MAKE_BLIND" } },
 	SHAMAN = { { 131, 17057, "FDONOW_SUP_LOOT_HINT" }, { 546, 17058, "FDONOW_SUP_LOOT_HINT" } }, MAGE = { { 130, 17056 } },
 	PRIEST = { { 1706, 17056 } } }
 function ns.ForeverClassSupplies()
@@ -329,9 +332,11 @@ function ns.ForeverClassSupplies()
 		-- Ankh 17030 (1 Dec 2026, controleronde Shaman A T3; Sparring for Rob): Reincarnation has a 1-hour cooldown, so
 		-- orange only at 1, red at 0 (under 5 was too strict).
 		local low = (n.item == 17030) and 2 or LOW
+		-- 1 Dec 2026 late (controleronde Druid B T4; Sparring for Rob: "advies"): a red or orange seed says what it is for.
+		local hint = (n.item >= 17034 and n.item <= 17038) and "FDONOW_SUP_REBIRTH_HINT" or nil
 		out[#out + 1] = { item = n.item, name = ItemName(n.item) or ("#" .. n.item), have = n.have,
 			state = (OPTIONAL_REAGENT[n.item] and "ok") or (n.have == 0 and "red") or (n.have < low and "low") or "ok",
-			key = key, kind = "reagent" }
+			key = key, kind = "reagent", hint = hint }
 	end
 	-- Reagents you make or find yourself (no seller, so not in FOREVER_CLASS_REAGENTS, whose lines name the nearest seller):
 	-- only on this line, without a click. Blind 2094 -> Blinding Powder 5530 (SpellReagents wowf 71139, GEMETEN 1 Dec).

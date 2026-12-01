@@ -6104,7 +6104,9 @@ ns._mhLocales.enUS = {
 	FDONOW_SUP_AMMO_LOW = "Less than one stack (200).",
 	-- Shaman Shiny Fish Scales / Fish Oil (1 Dec 2026, controleronde Shaman A T2 + B T1): no vendor; murlocs and naga drop
 	-- them (B: Wowhead Forever + other databases + 2 players; Fish Oil can also be fished).
-	FDONOW_SUP_LOOT_HINT = "No vendor sells this: murlocs and naga near water drop it, or buy it at the Auction House.",
+	FDONOW_SUP_REBIRTH_HINT = "For Rebirth: it brings a dead friend back, also in a fight.",
+	FDONOW_SUP_MAKE_BLIND ="You make this yourself with Poisons, from Fadeleaf (a herb), 3 at a time.",
+	FDONOW_SUP_LOOT_HINT ="No vendor sells this: murlocs and naga near water drop it, or buy it at the Auction House.",
 	FDONOW_SUP_TIP_CLICK = "Click: the nearest sellers.",
 	FOV_DETAILS = "Details",
 	FOV_LABEL_TRAINER = "AT YOUR CLASS TRAINER",
@@ -6382,6 +6384,7 @@ ns._mhLocales.enUS = {
 	FCITY_CAT_PORTALTRAINER = "Portal Trainer",
 	FCITY_SUB_PORTALTRAINER = "The portal trainers of your side, nearest first. You learn your teleports and portals from them, not from your class trainer: each one teaches the spells of their own city.",
 	FDONOW_RIDE_SAVE_FMT = "At level 40 you can learn to ride (%s). It costs about 100 gold (90 at Honored with your race's faction): start saving now.",
+	FDONOW_RIDE_FREEMOUNT = "You can ride now. Your first mount is free: before you buy one, talk to the mount seller next to your riding trainer, who gives you a quest for it (on Zephras Isle the trainer does both).",
 	FDONOW_RIDE_FMT = "Learn to ride: %s at your race's riding trainer in %s (quest \"Learning to Ride\"). About 100 gold, 90 at Honored with your race's faction. Your first mount is free: the mount seller next to the trainer gives you a quest for it (on Zephras Isle the trainer does both).",
 	FDONOW_RIDE_ANY_FMT = "Learn to ride: %s at a riding trainer. About 100 gold, 90 at Honored with your race's faction. Your first mount is free: the mount seller next to the trainer gives you a quest for it.",
 	FDONOW_RIDE_WARLOCK_FMT = "Warlock: do your class quest for %s first. Since Blizzard's fix of 9 Nov it teaches riding too, so you do not pay the trainer.",
@@ -6453,7 +6456,7 @@ ns._mhLocales.enUS = {
 	FWIW_RANKS_B = "Many spells come in ranks (Rank 1, Rank 2, and so on): the same spell, only stronger, and each rank belongs to a level. You buy higher ranks with money from your class trainer; some come from a class quest. A new rank of a spell that costs mana does not go onto your action bar by itself: those buttons keep the old rank, so you can still pick a cheaper one. Warrior and Rogue abilities, and a Druid's Bear and Cat Form abilities, are different: the new rank takes the place of the old one on your buttons by itself.",
 	FWIW_RANKS_K = "rank, ranks, rank 1, trainer, class trainer, stronger, spell",
 	FWIW_REAGENTS_T = "Class reagents and ammo",
-	FWIW_REAGENTS_B = "Some class spells use up a reagent (an item a spell uses up) from a shop, for example a Rune of Teleportation for the mage, an Ankh for the shaman, Flash Powder for the rogue or a Maple Seed for the druid. Warlocks use Soul Shards. With the Legacy perk Reagent Economy, class spells no longer need reagents from the shop. Hunters shoot arrows (bow) or bullets (gun) from the ammo slot; a quiver (arrows) or ammo pouch (bullets) is a bag that also makes you shoot faster.",
+	FWIW_REAGENTS_B = "Some class spells use up a reagent (an item a spell uses up) from a shop, for example a Rune of Teleportation for the mage, an Ankh for the shaman, Flash Powder for the rogue or a Maple Seed for the druid. Warlocks use Soul Shards. With the Legacy perk Reagent Economy, class spells no longer need reagents from the shop; but players report that Reincarnation still asked for an Ankh, so keep one with you. Hunters shoot arrows (bow) or bullets (gun) from the ammo slot; a quiver (arrows) or ammo pouch (bullets) is a bag that also makes you shoot faster.",
 	FWIW_REAGENTS_K = "reagent, reagents, ammo, ammunition, arrow, arrows, bullet, bullets, quiver, ammo pouch, rune of teleportation, ankh, flash powder, maple seed, soul shard, reagent economy",
 	FWIW_TALENTED_T = "Talented and other perks",
 	FWIW_TALENTED_B = "Perks are small advantages you buy with Legacy Points, for example Well Rested (more rested XP), Bartering (cheaper at vendors), Diplomat (more reputation) and Reagent Economy. Talented is a perk in the Adventure tree with 5 ranks: each rank gives you your first talent point one level earlier (9, 8, 7, 6, 5 instead of 10). You never get more than 51 points in total: you get them sooner, not more.",
@@ -8682,7 +8685,7 @@ ns._mhLocales.enUS = {
 	NEWC_FIVE_3 = "Log out in an inn or a city. You become rested: double XP from monsters while your XP bar is light blue.",
 	-- 1 Dec 2026 (controleronde Priest A F1 + B F2, Paladin B T5): at low levels the Spirit Healer gives no sickness. The
 	-- exact level differs (GlobalStrings 20435 "below level 10" vs MH's death window "below 11"), so no number here.
-	NEWC_FIVE_4 = "Died? Walk back to your body: that is free. The Spirit Healer costs durability on all your gear (usually 25%) and gives Resurrection Sickness, but at low levels less or none.",
+	NEWC_FIVE_4 = "Died? Walk back to your body: no extra cost. The Spirit Healer costs durability on all your gear (usually 25%) and gives Resurrection Sickness, but at low levels less or none.",
 	NEWC_FIVE_5 = "Save gold for riding: from level 40, at the riding trainer of your race (about 100 gold).",
 	NEWC_FIVE_5_PALADIN = "Riding: at level 40 your class quest gives you a horse for free, the Warhorse. For other mounts you may still need the riding trainer (about 100 gold): players report both.",
 	NEWC_FIVE_5_WARLOCK = "Riding: at level 40 your class quest gives you a horse, the Felsteed, and since Blizzard's fix of 9 Nov also the riding skill. You do not need to save for the riding trainer.",

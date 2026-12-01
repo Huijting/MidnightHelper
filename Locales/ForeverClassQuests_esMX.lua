@@ -200,7 +200,7 @@ for k, v in pairs({
 	FCQ_OBJ_HU_MORPHAZ = "en el calabozo Templo Sumergido (necesitas un grupo), derrota a Morphaz para conseguir el Diente de Morphaz",
 	-- Rogue
 	FCQ_CHAIN_RO_BLADE = "Hoja de astucia (una daga)",
-	FCQ_CHAIN_RO_TOOLS = "Herramientas de ladrón (para Forzar cerraduras)",
+	FCQ_CHAIN_RO_TOOLS = "Herramientas de ladrón (para Ganzúa)",
 	FCQ_OBJ_RO_FLARE = "dispara dos veces la Pistola de bengalas y luego escribe /salute hacia el Capataz Fizzule",
 	FCQ_OBJ_RO_LOOKOUTS = "derrota a 2 Oteadores de Ventura y Cía.",
 	FCQ_OBJ_RO_GALLYWIX = "derrota al Gran supervisor Puzik Gallywix (élite) para conseguir su cabeza",

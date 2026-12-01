@@ -662,6 +662,17 @@ function Collect()
 			item(s, "riding", nil, nil, { 33388 })
 			out.actions.riding = true
 		end
+	elseif riding and level >= 40 and level <= 41 then
+		-- 1 Dec 2026 late (controleronde Priest A T5; Rob via Sparring 01-12: "advies"): the "first mount is free" line used
+		-- to vanish the moment you learned riding, which is exactly when you can fetch it (the mount seller's quest comes
+		-- after Apprentice Riding: Wowhead quests 97045/97017/97046/95511/96997/96989, GEMETEN by A). Whether you already
+		-- took the mount cannot be read for every race, so: a tip for levels 40-41 only. Not for a Warlock or a Paladin
+		-- (their own class mount).
+		local cls = select(2, UnitClass("player"))
+		if cls ~= "WARLOCK" and cls ~= "PALADIN" then
+			out.tips[#out.tips + 1] = ns:L("FDONOW_RIDE_FREEMOUNT")
+			item(out.tips[#out.tips], "riding", true)
+		end
 	end
 	if ns.GetForeverMissingBuffs and ns.MissingBuffSentence then
 		local ok, list = pcall(ns.GetForeverMissingBuffs)

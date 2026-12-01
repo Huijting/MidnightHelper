@@ -169,6 +169,21 @@ STAND Bouwchat 01-12 (7) (bijwerken per commit; enUS + nlNL zelf, de 5 packs nog
   Mage Armor instead)" alleen als je Mage Armor kent (KEEP_NOTE `known`); Mage Armor-zin "half of your normal mana
   regeneration" (DB2 6117, GEMETEN door B); Fire/Frost "step away" vóór Flamestrike/Blizzard. OPEN: de AoE-rij in het
   paneel zelf heeft geen "stap weg"-noot (AOE_ORDER kent geen noten).
+- ✅ Warrior: "A swing of yours that misses, or that the enemy dodges or parries, gives no Rage."
+- ✅ Priest: Weakened Soul uitgelegd waar hij eerst staat (Human-regel); Mind Control "it is a **channel** …"; nieuwe tip
+  FDONOW_RIDE_FREEMOUNT op 40-41 mét rijden (niet Warlock/Paladin), want de oude regel verdween juist als je de gratis
+  mount kon halen. Res Sickness-grens = testpunt (getal blijft weg).
+- ✅ Rogue: Blind-regel "recipe from your class trainer at 34 (some guides: Poisons 150); Fadeleaf is a herb" (DB2 6510
+  GEMETEN door A); Horde leert Poisons pas bij Serge Hinott (quest 2480, WH GEMETEN door A); Pick Pocket-kistjes "from
+  about level 20" (ItemSparse 16882 iLvl 20, GEMETEN door B); voorraadregel Blinding Powder krijgt tooltip
+  FDONOW_SUP_MAKE_BLIND; welkomstkaart "no extra cost" i.p.v. "free"; esMX FCQ_CHAIN_RO_TOOLS "Ganzúa" (SkillLine 633
+  esMX + esES = Ganzúa, GEMETEN). "most guides" bij Stealth: gelaten (A: 4/5 gidsen).
+- ✅ Shaman: FWIW_REAGENTS_B "players report that Reincarnation still asked for an Ankh, so keep one with you".
+  esES/esMX Plate Mail GEMETEN: SpellName 750 = "Peto de malla" / "Malla de placas", 8737 = "Mallas" / "Malla" (de packs
+  kloppen).
+- ✅ Druid: Maple Seed-tooltip FDONOW_SUP_REBIRTH_HINT; deDE "Moonglade" (AreaTable 493) en "Nighthaven" (2361) zijn in de
+  client Engels (GEMETEN, packs kloppen). OPEN: questnaam "Child of Nature" per taal niet gemeten; Alfina = testpunt.
+- Vertaling de/fr/es/pt/it/ru van ALLES hierboven: nog niet (mh-writer-batch volgt).
 
 ### 🗳️ Keuzes voor Rob (controleronde) — Sparring legt ze hem voor
 Hunter (elk door één helper gevonden, niet gerepareerd):
