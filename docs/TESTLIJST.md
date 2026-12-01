@@ -25,6 +25,16 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 1 dec — FOREVER bazengids: "Your quests here" (`/reload`)
+
+- [ ] Neem een dungeon-quest aan (bv. voor Wailing Caverns of Deadmines) en open `/mh bosses` op die dungeon. Bovenaan
+      staat "Your quests here" met de quest en zijn doelen ("Deviate Hide: 3/20"). Klaar = groen.
+- [ ] Laat de gids open en maak een doel af: binnen een seconde telt de regel mee.
+- [ ] Een dungeon waarvoor je geen quest in je log hebt: geen blok "Your quests here".
+- [ ] **Meting (voor stap 2, baas → quest-item):** typ vóór een baasgevecht in een dungeon (één regel):
+      `/run local f=CreateFrame("Frame") f:RegisterEvent("ENCOUNTER_START") f:RegisterEvent("ENCOUNTER_END") f:SetScript("OnEvent",function(_,e,...) print(e,...) end)`
+      Versla een baas. Komt er een chatregel "ENCOUNTER_START …" en "ENCOUNTER_END …"? Meld wat er staat (of: niets).
+
 ## 1 dec — FOREVER What to press: echte toets bij "Keep on" (Demon Skin) + BEIDE changelog alleen nieuw (`/reload`)
 
 - [ ] Forever, Warlock, What to press, "Keep on": Demon Skin toont nu **a-1** (jouw eigen toets, Alt-1), niet meer "D".

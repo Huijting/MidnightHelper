@@ -26,6 +26,24 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever dungeons van binnen: jouw quests + welke baas jouw quest-item laat vallen (idee uit Polestar 0.4.4, 1 dec) — ✅ JA, stap 1 GEBOUWD 1 dec, wacht op test
+- Bron: Rob via Sparring 01-12, letterlijk: *"4 en 1+2 ja"* en *"de polestar vragen mogen al wel behandeld worden"*.
+  Idee gezien in Polestar 0.4.4 (GPLv3): alleen het idee, geen code, tekst, opmaak of data.
+- Stap 1 gebouwd: in de bazengids (`/mh bosses`) bovenaan "Your quests here": de quests van die dungeon die in je
+  questlog staan, met de doelregels en de voortgang van het spel zelf. Alleen quests uit MH's eigen lijst
+  (`ForeverDungeonQuestsData.lua`).
+- Stap 2 open: "baas X laat jouw quest-item vallen". Nieuwe data nodig uit eigen bronnen (Zygor-id's, Wowhead Forever,
+  DB2); inventaris loopt. ENCOUNTER_START/END staat in geen Forever-module; eerst Robs `/run`-meting (TESTLIJST 1 dec).
+- Spel: F. Voor wie: N + V (AFGELEID).
+
+### Forever Skill up: ook Mining, Herbalism, Skinning en Fishing (idee uit Polestar 0.4.4, 1 dec) — ✅ JA, in onderzoek
+- Bron: Rob via Sparring 01-12, letterlijk: *"4 en 1+2 ja"*. Idee uit Polestar 0.4.4 (GPLv3): alleen het idee.
+- Wat: per verzamelberoep één regel "met jouw skill: verzamel X in zone Y, veilig vanaf level Z", plus de pijl naar die
+  zone. Pins op de kaart NIET nu: dat is "Forever beroepen (3)" hieronder en wacht op Robs node-test.
+- Bron voor zones en levels: eigen bronnen (Zygor-id's/plekken, DB2, Wowhead Forever). Polestar noemt Forever Nodes
+  (Lvcid) en GatherLite (Wuild), MIT; licentie wordt bij de bron zelf gemeten vóór er iets gebruikt wordt.
+- Spel: F. Voor wie: N (AFGELEID).
+
 ### Forever: in Moonglade geen "cast Teleport: Moonglade" naar de trainer (Rob, 30 nov) — ✅ JA, GEBOUWD 30 nov, wacht op test
 - Bron: Rob via Sparring: *"Wanneer ik in Moonglade sta en ik wil naar mijn trainer toe gaan, dan zegt hij cast teleport
   naar Moonglade, terwijl ik er al ben. ... Dat moet nog even aangepast worden voor een release doen."*

@@ -6827,6 +6827,7 @@ ns._mhLocales.enUS = {
 	FDG_ONE_SOURCE = "(one of these lines comes from one guide only)",
 	FDG_RECHECK = "New in WoW Forever: there are few guides for it yet, so MH will check these lines again later.",
 	FDG_LOOT_HEAD = "Worth knowing",
+	FDG_MYQ_HEAD = "Your quests here",
 	FDG_FROM_FMT = "from %s",
 	FDG_LOOT_NOTE = "A few items from player guides and Wowhead (Forever), not the whole list, and no drop chances.",
 	FDG_HINT = "Inside a dungeon this opens on that dungeon. Target a boss: MH marks him. /mh bosses opens it.",

@@ -715,6 +715,7 @@ for k, v in pairs({
 	FDG_ONE_SOURCE = "(une de ces lignes ne vient que d'un seul guide)",
 	FDG_RECHECK = "Nouveau dans WoW Forever : il y a encore peu de guides, MH revérifiera ces lignes plus tard.",
 	FDG_LOOT_HEAD = "Bon à savoir",
+	FDG_MYQ_HEAD = "Tes quêtes ici",
 	FDG_FROM_FMT = "de %s",
 	FDG_LOOT_NOTE = "Quelques objets tirés de guides de joueurs et de Wowhead (Forever), pas toute la liste, et sans chances de butin.",
 	FDG_HINT = "Dans un donjon, cela s'ouvre sur ce donjon. Cible un boss : MH le marque. /mh bosses l'ouvre.",

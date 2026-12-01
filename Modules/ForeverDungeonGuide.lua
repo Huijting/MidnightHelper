@@ -185,6 +185,22 @@ function ns.ForeverDungeonGuideText(map, split)
 		parts[#parts + 1] = "|cffeeb055" .. ns:L("FDG_RECHECK") .. "|r"
 		parts[#parts + 1] = " "
 	end
+	-- 1 Dec 2026 (Polestar idea 4, Rob via Sparring 01-12: "4 en 1+2 ja"; the idea only): your quests for this dungeon,
+	-- from your quest log, with the objectives and how far you are (the client's own text, so its language). Nothing in
+	-- your log for this dungeon = no block. Which boss drops a quest item is step 2 (needs data of our own).
+	if ns.ForeverDungeonQuestsInLog then
+		local okQ, mine = pcall(ns.ForeverDungeonQuestsInLog, map)
+		if okQ and type(mine) == "table" and #mine > 0 then
+			parts[#parts + 1] = "|cffdbb56b" .. ns:L("FDG_MYQ_HEAD") .. "|r"
+			for _, q in ipairs(mine) do
+				parts[#parts + 1] = "   " .. q.title
+				for _, o in ipairs(q.objs) do
+					parts[#parts + 1] = (o.done and "      |cff66ff66- " or "      |cffcfcfcf- ") .. o.text .. "|r"
+				end
+			end
+			parts[#parts + 1] = " "
+		end
+	end
 	local part
 	for i, b in ipairs(g.bosses or {}) do
 		-- A wing starts: its name as a small header (an FDGP_* key, translated; PartName).
@@ -923,7 +939,20 @@ local ev = CreateFrame("Frame")
 ev:RegisterEvent("PLAYER_TARGET_CHANGED")
 ev:RegisterEvent("PLAYER_ENTERING_WORLD")
 ev:RegisterEvent("GET_ITEM_INFO_RECEIVED")
+ev:RegisterEvent("QUEST_LOG_UPDATE") -- 1 Dec 2026: "Your quests here" follows your progress while the guide is open
 ev:SetScript("OnEvent", function(_, event)
+	if event == "QUEST_LOG_UPDATE" then
+		if win and win:IsShown() and C_Timer and C_Timer.After and not ev.qPending then
+			ev.qPending = true -- the event comes in bursts: one refill per half second is enough
+			C_Timer.After(0.5, function()
+				ev.qPending = nil
+				if win and win:IsShown() then
+					Fill()
+				end
+			end)
+		end
+		return
+	end
 	if event == "PLAYER_TARGET_CHANGED" then
 		local id = NpcOf("target")
 		local found, boss

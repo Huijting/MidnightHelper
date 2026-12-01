@@ -1380,6 +1380,7 @@ for k, v in pairs({
 	FDG_ONE_SOURCE = "(una de estas líneas viene de una sola guía)",
 	FDG_RECHECK = "Nuevo en WoW Forever: aún hay pocas guías, así que MH revisará estas líneas más adelante.",
 	FDG_LOOT_HEAD = "Conviene saber",
+	FDG_MYQ_HEAD = "Tus misiones aquí",
 	FDG_FROM_FMT = "de %s",
 	FDG_LOOT_NOTE = "Algunos objetos de guías de jugadores y de Wowhead (Forever), no la lista completa y sin probabilidades de botín.",
 	FDG_HINT = "Dentro de una mazmorra se abre en esa mazmorra. Pon a un jefe como objetivo: MH lo marca. /mh bosses lo abre.",

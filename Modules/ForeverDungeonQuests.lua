@@ -241,6 +241,40 @@ local function Collect(key)
 	return out, n, true
 end
 
+--- 1 Dec 2026 (Polestar idea 4, Rob via Sparring 01-12, verbatim: "4 en 1+2 ja"; only the IDEA, Polestar is GPLv3 —
+--- no code, text or data from it): the quests of this dungeon (instance map id; Scarlet Monastery's wings share one)
+--- that are in YOUR quest log, each with its objectives as the client gives them (C_QuestLog.GetQuestObjectives: text
+--- + finished). Only quests MH's own list knows (ForeverDungeonQuestsData.lua); a quest outside it is not guessed in.
+--- @return { { q, title, objs = { { text, done } } } }
+function ns.ForeverDungeonQuestsInLog(map)
+	local out, seen = {}, {}
+	if not map then
+		return out
+	end
+	local side = UnitFactionGroup and UnitFactionGroup("player")
+	local class = UnitClass and select(2, UnitClass("player"))
+	for _, d in ipairs(ns.FOREVER_DUNGEONS or {}) do
+		if d.map == map then
+			for _, e in ipairs(Data()[d.key] or {}) do
+				if not seen[e.q] and ForMe(e, side, class) and InLog(e.q) then
+					seen[e.q] = true
+					local objs = {}
+					if C_QuestLog and C_QuestLog.GetQuestObjectives then
+						local ok, list = pcall(C_QuestLog.GetQuestObjectives, e.q)
+						for _, o in ipairs(ok and type(list) == "table" and list or {}) do
+							if type(o) == "table" and type(o.text) == "string" and o.text ~= "" then
+								objs[#objs + 1] = { text = o.text, done = o.finished and true or false }
+							end
+						end
+					end
+					out[#out + 1] = { q = e.q, title = Title(e.q, e.en), objs = objs }
+				end
+			end
+		end
+	end
+	return out
+end
+
 --- For the overview's dungeon row: how many to pick up now (nil when there is no quest list for this dungeon).
 function ns.ForeverDungeonQuestCounts(key)
 	local _, n, has = Collect(key)

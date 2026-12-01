@@ -5,6 +5,18 @@
 meer vijanden, When needed, class-quest-regel), pijl volgt de keten, trainer-melding (Cat Form → Shred), Train all tweede
 klik, beroepen-tools één keer. CurseForge → project → Description → Markdown → alles vervangen → opslaan.
 
+## ▶▶▶ 1 dec (Bouwchat 01-12): PTR-uitslag + Polestar-idee 4 stap 1 "Your quests here" (`/reload`; geen tag)
+
+- PTR (Rob via Sparring: punten 2, 3, 4, 6a gezien). Punt 5 en 6b GEMETEN in de code, niet kapot: het campagneblok staat
+  onderaan "This Week" in "Also handy" (standaard dicht, Robs keuze 21 okt); Vyranoth staat onder "Collected" als ✓
+  zonder uitleg als je hem al hebt (AFGELEID dat Rob hem heeft). Mijn PTR-testlijst wees de verkeerde plek aan.
+- Polestar-idee 4 (Rob: *"4 en 1+2 ja"*; alleen het idee, Polestar = GPLv3): `ns.ForeverDungeonQuestsInLog(map)` in
+  `ForeverDungeonQuests.lua` + blok "Your quests here" bovenaan de bazengids (`ForeverDungeonGuide.lua`), met de
+  doelregels van `C_QuestLog.GetQuestObjectives`; ververst op QUEST_LOG_UPDATE (0,5 s). Niet in het spel getest.
+  Stap 2 (baas → quest-item) wacht op data (mh-research loopt) en op Robs `/run` ENCOUNTER_START/END-meting (TESTLIJST).
+- Idee 1+2 (Skill up: Mining/Herbalism/Skinning/Fishing) in onderzoek: licenties bij de bron + eigen data.
+- IDEEEN.md: beide ideeën met Robs woorden.
+
 ## ▶▶▶ 1 dec (Bouwchat 01-12): Demon Skin "D" (FOUT, Rob) + changelog alleen nieuw (`/reload`; geen tag)
 
 - **Demon Skin "D"** (Rob, Warlock 9: *"de knop D is een movement key dus kan nooit demon skin zijn, hij staat op alt 1

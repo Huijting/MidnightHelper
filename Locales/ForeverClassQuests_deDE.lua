@@ -717,6 +717,7 @@ for k, v in pairs({
 	FDG_ONE_SOURCE = "(eine dieser Zeilen stammt nur aus einem Leitfaden)",
 	FDG_RECHECK = "Neu in WoW Forever: es gibt noch wenige Leitfäden dazu, MH prüft diese Zeilen später noch einmal.",
 	FDG_LOOT_HEAD = "Gut zu wissen",
+	FDG_MYQ_HEAD = "Deine Quests hier",
 	FDG_FROM_FMT = "von %s",
 	FDG_LOOT_NOTE = "Ein paar Gegenstände aus Spielerleitfäden und Wowhead (Forever), nicht die ganze Liste und keine Dropchancen.",
 	FDG_HINT = "In einem Dungeon öffnet sich das bei diesem Dungeon. Nimm einen Boss ins Ziel: MH markiert ihn. /mh bosses öffnet es.",

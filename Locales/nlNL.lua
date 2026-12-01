@@ -6433,6 +6433,7 @@ ns._mhLocales.nlNL = {
 	FDG_ONE_SOURCE = "(een van deze regels komt uit maar één gids)",
 	FDG_RECHECK = "Nieuw in WoW Forever: er zijn nog weinig gidsen over, dus MH kijkt deze regels later nog een keer na.",
 	FDG_LOOT_HEAD = "Het weten waard",
+	FDG_MYQ_HEAD = "Jouw quests hier",
 	FDG_FROM_FMT = "van %s",
 	FDG_LOOT_NOTE = "Een paar items uit spelersgidsen en Wowhead (Forever), niet de hele lijst, en geen dropkansen.",
 	FDG_HINT = "In een dungeon opent dit op die dungeon. Target een baas: MH markeert hem. /mh bosses opent het.",
