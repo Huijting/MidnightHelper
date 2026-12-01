@@ -53,7 +53,14 @@ Het tekenen op de kaart is NIET offline te testen.
       blijven werken."*): zet OpenMaps aaneengesloten kaart even uit (zijn eigen schakelaar, of de addon uit + herstart),
       druk M en ga naar Durotar: het groene stipje van vanochtend (51.3, 72.9) staat er meteen. `/mh gather` zegt dan
       "world map: draws on Blizzard".
-- [ ] **Wereldkaart, ronde 3** (Rob na 7e17c8b: *"ik zag ze nog steeds niet op de grote map komen. Ook met open map
+- [x] Stipjes op de wereldkaart, met en zonder OpenMap. ✅ Rob 1 dec (screenshots via Sparring): met OpenMap twee groene
+      vierkantjes bij Sen'jin; zonder OpenMap: *"Dit is zonder de open map, dus daar werkt het ook."*
+- [ ] **Ronde stipjes** (Rob: *"kunnen we van die vierkantjes rondjes maken?"*): op Blizzards kaart, op OpenMap en op de
+      minimap nu rondjes met een dun donker randje (groen kruiden, oranje erts). Goed te zien op de lichte stukken kaart?
+- [ ] **Skill-balk** bij Herbalism/Mining/Skinning/Fishing in `/mh skillup`: bovenaan dezelfde balk als bij Alchemy
+      ("Herbalism 41 / 300", gele streepjes op 50/125/200), daaronder de grote "nu"-regel, en "What comes next: at skill
+      50, visit your trainer for the next rank." Op je rang-plafond (bv. 75/75): "Now: visit your trainer …" bovenaan.
+- [x] ~~Wereldkaart, ronde 3~~ (opgelost door a7280c8, zie hierboven). (Rob na 7e17c8b: *"ik zag ze nog steeds niet op de grote map komen. Ook met open map
       afgesloten."*). Reparatie: de stipjes-laag ligt nu boven de hoogste laag van Blizzards kaart (zelf gemeten), en een
       kaart zonder maat wordt opnieuw geprobeerd. Stappen: `/reload` → OpenMap uit → M → klik naar **Durotar** (niet
       Kalimdor) → laat de kaart OPEN en typ `/mh gather`. Meld de regels "world map: …", "world map layer: …" en

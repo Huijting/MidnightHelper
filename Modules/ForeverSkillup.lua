@@ -1595,9 +1595,29 @@ local function GatherText(key, mine)
 	cur = cur or bands[1]
 	local lines = {}
 	local spot = cur[side]
-	lines[#lines + 1] = ns:L("FSKILL_GATHER_NOW_FMT"):format(skill, GatherWhat(key, cur, skill), ZoneName(spot.map), spot.lvl)
-	if m.maxRank and m.maxRank > 0 and m.maxRank < 300 and skill >= m.maxRank then
-		lines[#lines + 1] = "|cffffd100" .. ns:L("FSKILL_MAXED_FMT"):format(m.maxRank) .. "|r"
+	-- 1 Dec 2026 (Rob: "En ja, wat betreft de balken voor herbalism, mining, skinning en fishing"): the same bar as the
+	-- crafting route (marks 50/125/200) and the same rank lines (RouteSimple's keys), so "visit your trainer at 50"
+	-- is not missed. Ranks of 75 each (Apprentice 75 ... Artisan 300); RANK_FROM = from which skill a trainer teaches it.
+	-- Fishing Expert and Artisan come from a book and a quest (Zygor; mh-research 1 Dec): the book line, as for Cooking.
+	local now = ns:L("FSKILL_GATHER_NOW_FMT"):format(skill, GatherWhat(key, cur, skill), ZoneName(spot.map), spot.lvl)
+	local cap = m.maxRank or 0
+	if cap > 0 and cap < 300 then
+		local rankCap = cap + 75
+		local book = key == "FISHING" and rankCap > 150
+		local at = RANK_FROM[rankCap]
+		if skill >= cap then
+			now = ns:L(book and "FSROUTE_NOW_BOOK_FMT" or "FSROUTE_NOW_RANK_FMT"):format(cap) .. "\n" .. now
+		else
+			local nextLine
+			if book or not at then
+				nextLine = ns:L("FSROUTE_NEXT_BOOK_FMT"):format(cap)
+			elseif skill >= at then
+				nextLine = ns:L("FSROUTE_NEXT_RANK_NOW_FMT"):format(cap)
+			else
+				nextLine = ns:L("FSROUTE_NEXT_RANK_FMT"):format(at)
+			end
+			lines[#lines + 1] = "|cffffcc66" .. ns:L("FSROUTE_NEXT_HEAD") .. "|r " .. nextLine
+		end
 	end
 	if nextB then
 		local ns2 = nextB[side]
@@ -1607,6 +1627,7 @@ local function GatherText(key, mine)
 	end
 	lines[#lines + 1] = " "
 	lines[#lines + 1] = "|cff9d9d9d" .. ns:L("FSKILL_GATHER_NOTE") .. "|r"
+	lines[#lines + 1] = "|cff9d9d9d" .. ns:L("FSROUTE_RANK_WHAT") .. "|r"
 	local zone = ZoneName(spot.map)
 	local way = {
 		name = zone,
@@ -1616,7 +1637,7 @@ local function GatherText(key, mine)
 			end
 		end,
 	}
-	return table.concat(lines, "\n"), way
+	return table.concat(lines, "\n"), way, now, skill
 end
 
 local function FitTrainerButton(f)
@@ -1676,18 +1697,25 @@ Fill = function()
 	local simple = whole and selected and not gather and RouteSimple(selected, mine)
 	f.full:SetShown(simple and true or false)
 	f.full:SetText(ns:L(ns.db and ns.db.skillupRouteList and "FSROUTE_BTN_LIST_HIDE" or "FSROUTE_BTN_LIST_SHOW"))
-	f.bar:SetShown(simple and true or false)
-	f.now:SetShown(simple and true or false)
+	-- 1 Dec 2026: a gathering profession gets the same bar and "now" line (GatherText), always, not only in route view.
+	local gText, gWay, gNow, gSkill
+	if gather then
+		gText, gWay, gNow, gSkill = GatherText(selected, mine)
+	end
+	local barSkill = (simple and simple.skill) or (gNow and gSkill) or nil
+	local nowText = (simple and simple.now) or gNow
+	f.bar:SetShown(barSkill and true or false)
+	f.now:SetShown(barSkill and true or false)
 	f.text:ClearAllPoints()
-	if simple then
-		f.bar:SetValue(math.min(300, simple.skill))
-		f.bar.label:SetText(ns:L("FSROUTE_BAR_FMT"):format(ProfName(selected, mine), simple.skill))
+	if barSkill then
+		f.bar:SetValue(math.min(300, barSkill))
+		f.bar.label:SetText(ns:L("FSROUTE_BAR_FMT"):format(ProfName(selected, mine), barSkill))
 		for _, mk in ipairs(f.bar.marks) do
-			local passed = simple.skill >= mk.v
+			local passed = barSkill >= mk.v
 			mk.line:SetColorTexture(passed and 0.6 or 1, passed and 0.6 or 0.8, passed and 0.6 or 0.2, 1)
 			mk.num:SetTextColor(passed and 0.6 or 1, passed and 0.6 or 0.8, passed and 0.6 or 0.2)
 		end
-		f.now:SetText(simple.now)
+		f.now:SetText(nowText)
 		f.text:SetPoint("TOPLEFT", f.now, "BOTTOMLEFT", 0, -8)
 	else
 		f.text:SetPoint("TOPLEFT", f.child, "TOPLEFT", 0, 0)
@@ -1697,9 +1725,8 @@ Fill = function()
 		f.go:Hide()
 	else
 		if gather then
-			local text, way = GatherText(selected, mine)
-			f.text:SetText(text)
-			planSeller = way
+			f.text:SetText(gText or "")
+			planSeller = gWay
 		elseif simple then
 			local text = table.concat(simple.lines, "\n")
 			local seller = simple.seller
@@ -1734,7 +1761,7 @@ Fill = function()
 		f.buy:Hide()
 	end
 	f.scroll:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -24, seller and 78 or 50)
-	local top = simple and (40 + (f.now:GetStringHeight() or 0) + 8) or 0
+	local top = barSkill and (40 + (f.now:GetStringHeight() or 0) + 8) or 0
 	f.child:SetHeight(math.max(10, top + (f.text:GetStringHeight() or 0) + 8))
 	if f.lastSelected ~= selected then
 		f.offset, f.lastSelected = 0, selected

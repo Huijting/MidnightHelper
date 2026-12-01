@@ -236,11 +236,48 @@ local function OM()
 	return nil, false
 end
 
+-- 1 Dec 2026 (Rob: "kunnen we van die vierkantjes rondjes maken?"): a round dot with a thin dark rim, made from the
+-- game's own round mask (Interface\CharacterFrame\TempPortraitAlphaMask, the one ForeverStyle.lua already uses on
+-- Forever) over a white square: no image of our own. The rim keeps it visible on the light parts of the map.
+local MASK = "Interface\\CharacterFrame\\TempPortraitAlphaMask"
+local WHITE = "Interface\\Buttons\\WHITE8x8"
+
+local function NewDot(parent)
+	local f = CreateFrame("Frame", nil, parent)
+	local function Round(t)
+		pcall(function()
+			local m = f:CreateMaskTexture()
+			m:SetTexture(MASK, "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
+			m:SetAllPoints(t)
+			t:AddMaskTexture(m)
+		end)
+	end
+	local rim = f:CreateTexture(nil, "ARTWORK", nil, 1)
+	rim:SetTexture(WHITE)
+	rim:SetVertexColor(0.05, 0.04, 0.03, 0.9)
+	rim:SetAllPoints(f)
+	Round(rim)
+	local fill = f:CreateTexture(nil, "ARTWORK", nil, 2)
+	fill:SetTexture(WHITE)
+	Round(fill)
+	f.fill, f.rim = fill, rim
+	return f
+end
+
+--- Size (and the rim: about a fifth of the dot, at least one unit) and colour of a dot.
+local function Style(d, size, c, a)
+	d:SetSize(size, size)
+	local inset = math.max(1, size * 0.2)
+	d.fill:ClearAllPoints()
+	d.fill:SetPoint("TOPLEFT", d, "TOPLEFT", inset, -inset)
+	d.fill:SetPoint("BOTTOMRIGHT", d, "BOTTOMRIGHT", -inset, inset)
+	d.fill:SetVertexColor(c[1], c[2], c[3], a)
+end
+
 local function Dot(i)
 	local d = dots[i]
 	if not d then
-		d = overlay:CreateTexture(nil, "OVERLAY")
-		d:SetTexture("Interface\\Buttons\\WHITE8x8")
+		d = NewDot(overlay)
 		dots[i] = d
 	end
 	return d
@@ -322,13 +359,12 @@ Draw = function()
 		return
 	end
 	VIEW.level, VIEW.w, VIEW.h = overlay:GetFrameLevel(), w, h
-	local size = math.max(6, w / 140)
+	local size = math.max(8, w / 110)
 	local i = 0
 	local function Put(k, x, y)
 		i = i + 1
-		local d, c = Dot(i), COLOR[k]
-		d:SetVertexColor(c[1], c[2], c[3], 0.9)
-		d:SetSize(size, size)
+		local d = Dot(i)
+		Style(d, size, COLOR[k], 0.95)
 		d:ClearAllPoints()
 		d:SetPoint("CENTER", overlay, "TOPLEFT", x * w, -y * h)
 		d:Show()
@@ -500,13 +536,10 @@ local function MiniDraw()
 				i = i + 1
 				local d = miniDots[i]
 				if not d then
-					d = mini:CreateTexture(nil, "OVERLAY")
-					d:SetTexture("Interface\\Buttons\\WHITE8x8")
-					d:SetSize(5, 5)
+					d = NewDot(mini)
 					miniDots[i] = d
 				end
-				local c = COLOR[k]
-				d:SetVertexColor(c[1], c[2], c[3], 0.95)
+				Style(d, 8, COLOR[k], 0.95)
 				d:ClearAllPoints()
 				d:SetPoint("CENTER", Minimap, "CENTER", dx, dy)
 				d:Show()

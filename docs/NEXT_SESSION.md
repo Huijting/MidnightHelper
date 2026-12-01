@@ -5,6 +5,19 @@
 meer vijanden, When needed, class-quest-regel), pijl volgt de keten, trainer-melding (Cat Form → Shred), Train all tweede
 klik, beroepen-tools één keer. CurseForge → project → Description → Markdown → alles vervangen → opslaan.
 
+## ▶▶▶ 1 dec (Bouwchat 01-12): ronde stipjes + skill-balk bij de verzamelberoepen (`/reload`; geen tag)
+
+- Rob: a7280c8 werkt met én zonder OpenMap (screenshots via Sparring). De laag-reparatie was dus de oplossing
+  (AFGELEID welke van de twee; beide staan erin).
+- Rond (Rob: *"kunnen we van die vierkantjes rondjes maken?"*): elk stipje = klein frame met een donkere rand + gekleurde
+  vulling, beide met het ronde masker `TempPortraitAlphaMask` (al in gebruik in ForeverStyle.lua op Forever); geen eigen
+  plaatje. Kaart: maat max(8, canvasbreedte/110); minimap: 8.
+- Balk (Rob: *"En ja, wat betreft de balken voor herbalism, mining, skinning en fishing."*): `GatherText` geeft nu ook
+  de "nu"-regel en de skill; `Fill` toont dezelfde balk (50/125/200) en gebruikt de bestaande route-sleutels
+  (FSROUTE_NOW_RANK/BOOK, FSROUTE_NEXT_RANK(_NOW)/BOOK, FSROUTE_RANK_WHAT). Rangen per 75 (cap + 75), Fishing
+  Expert/Artisan = boek/quest-regel. Geen nieuwe tekstsleutels.
+- Offline: 9/9 + 11/11 (nieuw: rond stipje = 2 texturen + 2 maskers). De balk is NIET offline getest.
+
 ## ▶▶▶ 1 dec (Bouwchat 01-12): FOUT geen stipje op Blizzards wereldkaart — reparatie + diagnose (`/reload`; geen tag)
 
 Rob: minimap-stipjes ✅; op de grote kaart geen stipje, ook met OpenMap uit. Oorzaak NIET gemeten; twee kandidaten in
