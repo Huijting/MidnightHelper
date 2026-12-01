@@ -70,6 +70,13 @@ Het tekenen op de kaart is NIET offline te testen.
       stalplek vrij houden, Growl uit bij een tank). Bij "What comes later": Cheetah = alleen reizen, Tracking (één
       tegelijk), Feign Death 6 min. Twee nieuwe beginnersfouten (stilstaan voor Auto Shot, mana op zwakke vijanden).
       What is what → pet-tricks: ook de Alliance-trainers. Ammo-advies: ander soort zelf in het vakje slepen.
+- [ ] **Rijden op 40** (Algemeen 1+2, 1 dec). `/reload`. (1) Een character van 30-39 zonder rijden: bij de tips staat
+      "At level 40 you can learn to ride … start saving now". (2) Een character van 40+ zonder Apprentice Riding: bij
+      "Do this now" staat "Learn to ride: Apprentice Riding at your race's riding trainer in <zone> …", met een knop
+      "Show the way" die Find → Riding Trainers opent en de pijl naar de trainer van jouw ras zet. Warlock: met de zin
+      over de Felsteed-quest; Paladin: met de eerlijke zin "niet zeker". (3) Find → **Riding Trainers**: de trainers van
+      jouw kant, die van jouw ras met "your race" erachter. Klopt de plek als je erheen loopt (vooral Tauren in
+      Bloodhoof)? (4) Wat kost de training echt bij jou (100 of 90 goud)? Zeg het getal.
 - [ ] **Undead Paladin: de Charger-keten op 60** (F4, 1 dec; alleen met een Undead paladin van 60). `/reload`. In de
       class-quest-lijst (en `/mh classquest`): een nieuwe keten "Summon Forsaken Charger" (12 quests, begint bij Breton Samuels naast Danitha
       Morr in Bandarion Keep). Kijk of: (1) de pijl na 97174 naar Zayus in Orgrimmar gaat (150 goud mee), (2) Danitha na

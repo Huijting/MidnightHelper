@@ -28,6 +28,17 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 1 dec 2026 — Forever: rijden op 40 (Find → Riding Trainers) + Undead paladin Charger-keten
+- Tag + commit:   geen tag (zie git log 1 dec: "Undead paladin Forsaken Charger" en "riding at 40")
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, niet getest)
+- Speler ziet:    Forever: vanaf 30 een tip om goud te sparen voor rijden; op 40 in Do this now "Learn to ride" met de
+                  zone van de rij-trainer van je ras en een knop met de pijl; Find heeft een nieuwe lijst "Riding
+                  Trainers" (jouw ras gemarkeerd). Undead paladin: de class-quest-keten voor de Forsaken Charger op 60.
+- Knoplabels:     FCITY_CAT_RIDING, FCITY_RIDING_YOURS, FCQ_BTN
+- Commando's:     /mh vendor ride, /mh classquest
+- Spel:           Forever
+
 ## 1 dec 2026 — Forever: verzamelplekken, Skill up voor verzamelberoepen, "Your quests here", changelog alleen nieuw
 - Tag + commit:   geen tag (zie git log 1 dec)
 - Status:         alleen op main

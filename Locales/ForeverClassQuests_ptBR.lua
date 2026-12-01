@@ -802,6 +802,16 @@ for k, v in pairs({
 	FDONOW_DUALSPEC = "Segunda Especialização de Talentos: a partir do nível 40, o treinador da sua classe vende um segundo conjunto de talentos, por exemplo um para subir de nível e outro para tanquear. Os jogadores dizem que custa cerca de 50 de ouro. Trocar leva 5 segundos, fora de combate.",
 	-- 27 Nov 2026: GlobalStrings ptBR Forever 1.60.1.71139: ACTIONBARS_LABEL "Barras de ação", MACROS "Macros".
 	FDONOW_DUALSPEC_BARS = "Atenção: jogadores relatam que trocar pode mudar suas barras de ação (feitiços por cima dos seus próprios botões e macros). Confira-as depois da primeira troca.",
+	-- Riding (1 Dec 2026): quest "Aprendendo a montar" (Wowhead Forever ptBR), Honrado (GlobalStrings 71139).
+	FCITY_CAT_RIDING = "Instrutores de montaria",
+	FCITY_SUB_RIDING = "Os instrutores de montaria da sua facção, o mais próximo primeiro. Cada raça tem o seu; o seu está marcado e dá a missão \"Aprendendo a montar\" a partir do nível 40. Sua primeira montaria é grátis com o vendedor de montarias ao lado dele.",
+	FCITY_RIDING_YOURS = "sua raça",
+	FDONOW_RIDE_SAVE_FMT = "No nível 40 você pode aprender a montar (%s). Custa cerca de 100 de ouro (90 em Honrado com a facção da sua raça): comece a economizar agora.",
+	FDONOW_RIDE_FMT = "Aprenda a montar: %s com o instrutor de montaria da sua raça em %s (missão \"Aprendendo a montar\"). Cerca de 100 de ouro, 90 em Honrado com a facção da sua raça. Sua primeira montaria é grátis com o vendedor de montarias ao lado dele.",
+	FDONOW_RIDE_ANY_FMT = "Aprenda a montar: %s com um instrutor de montaria. Cerca de 100 de ouro, 90 em Honrado com a facção da sua raça. Sua primeira montaria é grátis com o vendedor de montarias ao lado dele.",
+	FDONOW_RIDE_WARLOCK_FMT = "Bruxo: faça primeiro sua missão de classe para %s. Desde a correção da Blizzard de 9 de nov., ela também ensina a montar, então você não paga o instrutor.",
+	FDONOW_RIDE_PALADIN_FMT = "Paladino: sua missão de classe dá %s de graça. Não é certo que ela também ensine a montar outras montarias (jogadores relatam as duas coisas): depois da missão, procure %s no seu grimório. Não está lá? Então o instrutor ensina.",
+	FDONOW_RIDE_FELSTEED_FMT = "Use %s uma vez: desde a correção da Blizzard de 9 de nov., isso também ensina %s, então você não paga o instrutor.",
 	-- 21 Nov 2026 (mh-writer): next talent point. Talentos = GlobalStrings TALENTS (ptBR Forever 1.60.1.71037); Proteção as
 	-- in ForeverHowToPlay_ptBR; Faça isto agora / Sua classe / caminho as in this pack. Not checked by a native speaker.
 	FTALENT_NEXT_FMT = "Ponto de talento: coloque em %s (%d/%d).",

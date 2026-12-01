@@ -364,6 +364,19 @@ local ACTS = {
 		end
 	end, label = "FCQ_BTN" },
 	camp = { page = "camp", label = "FOV_TAB_CAMP" },
+	-- 1 Dec 2026 (riding at 40): Find on the riding trainers, with the arrow to your own race's trainer.
+	riding = { fn = function()
+		if ns.ShowForeverFind then
+			ns.ShowForeverFind("shop", "riding")
+		end
+		local rows = ns.ForeverVendorFindRows and ns.ForeverVendorFindRows("riding")
+		for _, r in ipairs(type(rows) == "table" and rows or {}) do
+			if r.yours and r.go then
+				r.go()
+				break
+			end
+		end
+	end, label = "FCQ_BTN" },
 	-- No "talent" action, on purpose (Rob, 22 Nov 2026: "knop weg"): an addon that opens the talent window taints the
 	-- action bars (docs/forever/TALENTKNOP_TAINT_2026-11-22.md). The line names the player's own key instead.
 	-- 21 Nov 2026: Dual Spec is bought from your class trainer.
@@ -582,6 +595,52 @@ function Collect()
 		out.tips[#out.tips + 1] = ds
 		-- Its own kind: the overview folds every "trainer" line into its one trainer row, which would drop this one.
 		item(out.tips[#out.tips], "dualspec", true)
+	end
+	-- 1 Dec 2026 (Sparring 01-12, beginners' questions general 1+2; Rob's go for the queue). Riding at 40. Research:
+	-- C:\Users\RobHu\Tools\verhuizing\RIDING40_2026-12-01.md. GEMETEN: Apprentice Riding = 33388 (DB2 71139), Journeyman
+	-- 33391; "Learning to Ride" requires level 40 (QuestieDB), one per race, at that race's trainer (ForeverCitySpots
+	-- "riding"); the first mount is free (Wowhead guide 21 Nov); Blizzard 9 Nov: the Warlock's Felsteed quest teaches
+	-- riding, and summoning the Felsteed once teaches it to who finished before. 100 gold / 90 at Honored: NOT posted by
+	-- Blizzard (interview + guides + one player's 90 g), so the text says "about". Paladin at 40: no Blizzard line and
+	-- players report both, so the text says it is not certain (Sparring: an honest line). From 30 a tip to save up.
+	local riding = Knows(33388) or Knows(33391)
+	if level >= 30 and not riding then
+		local ride = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(33388)) or "Apprentice Riding"
+		local cls = select(2, UnitClass("player"))
+		if level < 40 then
+			out.tips[#out.tips + 1] = ns:L("FDONOW_RIDE_SAVE_FMT"):format(ride)
+			item(out.tips[#out.tips], "riding", true)
+		elseif cls == "WARLOCK" and Knows(5784) then
+			-- Felsteed known, riding not: Blizzard's own fix (9 Nov) is to summon it once.
+			local fel = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(5784)) or "Summon Felsteed"
+			out.now[#out.now + 1] = ns:L("FDONOW_RIDE_FELSTEED_FMT"):format(fel, ride)
+			item(out.now[#out.now], "riding", nil, nil, { 5784 })
+		else
+			local race
+			if UnitRace then
+				local _, r, id = UnitRace("player")
+				race = (id == 95 or id == 96) and "Skyborne" or r
+			end
+			local t = ns.ForeverRidingTrainerOf and race and ns.ForeverRidingTrainerOf(race)
+			local zone = t and C_Map and C_Map.GetMapInfo and C_Map.GetMapInfo(t.map)
+			-- No NPC name in the sentence: the data holds Wowhead's English names, the client name wins (CLAUDE.md). The
+			-- zone comes from the client; the button sets the arrow to him.
+			local s = t and ns:L("FDONOW_RIDE_FMT"):format(ride, zone and zone.name or "?")
+				or ns:L("FDONOW_RIDE_ANY_FMT"):format(ride)
+			-- Class mount names from the client: Summon Felsteed 5784, Summon Warhorse 13819 (Alliance) / 1279399 (Undead).
+			local function SpellN(id, en)
+				return (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(id)) or en
+			end
+			if cls == "WARLOCK" then
+				s = s .. " " .. ns:L("FDONOW_RIDE_WARLOCK_FMT"):format(SpellN(5784, "Summon Felsteed"))
+			elseif cls == "PALADIN" then
+				local horse = (race == "Scourge") and 1279399 or 13819
+				s = s .. " " .. ns:L("FDONOW_RIDE_PALADIN_FMT"):format(SpellN(horse, "Summon Warhorse"), ride)
+			end
+			out.now[#out.now + 1] = s
+			item(s, "riding", nil, nil, { 33388 })
+			out.actions.riding = true
+		end
 	end
 	if ns.GetForeverMissingBuffs and ns.MissingBuffSentence then
 		local ok, list = pcall(ns.GetForeverMissingBuffs)

@@ -40,7 +40,17 @@ Stand (bijwerken bij elke commit):
   alleen de Warlock-quest op 40 (Felsteed) geeft riding; 25 nov = level 60 voor beide classes. Voor de Paladin op 40
   GEEN Blizzard-regel, en spelers melden dat Alliance-paladins 33388 dan NIET kennen. Dus niet "nooit betalen" voor
   paladins; niet alleen op 33388 vertrouwen. ERR_NO_RIDING_SKILL zegt in Forever nog "level 10": niet hergebruiken.
-- VOLGENDE: Algemeen 1 (Do this now-regel op 40 + Find-categorie "Riding trainer"). Onderzoek loopt
+- ✅ ALGEMEEN 1+2 GEBOUWD (Bouwchat 01-12 (2), 1 dec): rijden op 40. ForeverCitySpots.lua: 9 rij-trainers (kind
+  "riding", Zygor-coördinaten, race-token) + ns.ForeverRidingTrainerOf. ForeverVendors.lua: Find-categorie "Riding
+  Trainers" (svc riding, jouw ras gemarkeerd FCITY_RIDING_YOURS, alias /mh vendor ride). ForeverDoNow.lua: 30-39 tip
+  "sparen", 40+ to-do met de zone van je eigen trainer (geen NPC-naam: data = Engels), Warlock-zin (Felsteed-quest,
+  Blizzard 9 nov), Felsteed bekend maar geen riding = "summon hem één keer" (Blizzard-ontwikkelaarsnoot), Paladin =
+  eerlijke "niet zeker"-zin. ACTS.riding = Find + pijl. Riding bekend = 33388 of 33391 (Knows). 9 sleutels in 7 talen
+  (zelf vertaald, niet door een moedertaalspreker nagekeken); questnaam per taal en "Honored" GEMETEN (Wowhead /
+  GlobalStrings 71139), esMX-overlay apart. Prijzen = "about" (niet door Blizzard gepost). Offline: syntax 12
+  bestanden OK, 9 trainers per ras gevonden, %s-tellingen kloppen. NIET offline getest: de Do-this-now-regel zelf.
+  ⚠️ Releasepoort: de Warlock/Paladin-zin is class-tekst.
+- VOLGENDE: rest van lijst 2-7 (Hunter-woorden meten, Warlock/Paladin/Mage/Priest-gaten …). Oud: Algemeen 1 (Do this now-regel op 40 + Find-categorie "Riding trainer"). Onderzoek loopt
   (mh-research, 1 dec middag): rapporten komen in `C:\Users\RobHu\Tools\verhuizing\F4_undead_charger_2026-12-01.md`
   en `...\RIDING40_2026-12-01.md` — eerst daar kijken, niet opnieuw laten zoeken.
 - Open (vóór de controleronde Hunter, Sparring): meet de 4 ongemeten woorden in de Hunter-teksten per taal: "dazed"

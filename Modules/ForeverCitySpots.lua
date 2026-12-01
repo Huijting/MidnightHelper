@@ -295,4 +295,30 @@ ns.FOREVER_CITY_SPOTS = {
 	{ kind = "flight", npc = 12596, name = "Bibilfaz Featherwhistle", side = "A", map = 1422, x = 42.8, y = 85.0 }, -- Chillwind Camp, Western Plaguelands; taxi node 66; WH-F 1 pt; DB2 42.95,84.95; zyg 0.13 agree; mh-research 2026-11-18
 	{ kind = "flight", npc = 257087, name = "Gretchen Mayberry", side = "A", map = 2548, x = 60.6, y = 81.5 }, -- Farholde Keep, Riverglades; taxi node 3276; WH-F 2 pts, faction Brotherhood of the Horse; DB2 60.59,81.57; zyg 0.07 agree; routes to Lakeshire/Morgan's Vigil/Thelsamar; mh-research 2026-11-18
 	{ kind = "flight", npc = 255993, name = "Grakna", side = "H", map = 2548, x = 59.5, y = 45.0 }, -- Rog'mar, Riverglades; taxi node 3203; WH-F 2 pts; DB2 59.61,45.06; zyg 0.10 agree; routes to Hammerfall/Kargath/Stonard/Flame Crest; mh-research 2026-11-18
+	-- Riding trainers (kind "riding"), 1 Dec 2026 (Sparring 01-12, beginners' questions, general 1; Rob's go for the
+	-- queue). Research: C:\Users\RobHu\Tools\verhuizing\RIDING40_2026-12-01.md (mh-research). Each gives his race's
+	-- "Learning to Ride" (level 40; QuestieDB race masks + Zygor + Spoken agree on the ids). x,y = Zygor Forever leveling
+	-- guides (30 Nov; the coordinate rule: HandyNotes has no riding trainers), each within 0.2 of a Wowhead Forever spawn
+	-- (GEMETEN 1 Dec). tag = Wowhead's English subtitle (no shared "Riding Trainer" title exists). race = UnitRace token.
+	-- Tauren: Wowhead also lists 47.4-47.6,58.4-58.6; Zygor and Wowhead's guide use 46.8,61.8 (that is the one, AFGELEID).
+	-- Whether ANOTHER race's trainer also sells Apprentice Riding: not measured.
+	{ kind = "riding", npc = 4732, name = "Randal Hunter", tag = "Horse Riding Instructor", race = "Human", side = "A", map = 1429, x = 84.32, y = 64.87 }, -- Eastvale Logging Camp, Elwynn; quest 97170
+	{ kind = "riding", npc = 4772, name = "Ultham Ironhorn", tag = "Ram Riding Instructor", race = "Dwarf", side = "A", map = 1426, x = 63.94, y = 50.10 }, -- Amberstill Ranch, Dun Morogh; quest 97018
+	{ kind = "riding", npc = 7954, name = "Binjy Featherwhistle", tag = "Mechanostrider Pilot", race = "Gnome", side = "A", map = 1426, x = 49.15, y = 48.13 }, -- Steelgrill's Depot, Dun Morogh; quest 97188
+	{ kind = "riding", npc = 4753, name = "Jartsam", tag = "Nightsaber Riding Instructor", race = "NightElf", side = "A", map = 1457, x = 38.42, y = 15.82 }, -- Darnassus; quest 97074
+	{ kind = "riding", npc = 4752, name = "Kildar", tag = "Wolf Riding Instructor", race = "Orc", side = "H", map = 1454, x = 69.39, y = 13.11 }, -- Valley of Honor, Orgrimmar; quest 97194
+	{ kind = "riding", npc = 7953, name = "Xar'Ti", tag = "Raptor Riding Trainer", race = "Troll", side = "H", map = 1411, x = 55.25, y = 75.57 }, -- Sen'jin Village, Durotar; quest 97200
+	{ kind = "riding", npc = 4773, name = "Velma Warnam", tag = "Undead Horse Riding Instructor", race = "Scourge", side = "H", map = 1420, x = 60.09, y = 52.56 }, -- Brill, Tirisfal Glades; quest 97203
+	{ kind = "riding", npc = 3690, name = "Kar Stormsinger", tag = "Kodo Riding Instructor", race = "Tauren", side = "H", map = 1412, x = 46.77, y = 61.98 }, -- Bloodhoof Village, Mulgore; quest 97204
+	{ kind = "riding", npc = 265756, name = "Genn Fairweather", tag = "Stablemaster and Riding Trainer", race = "Skyborne", side = "both", map = 2521, x = 53.83, y = 81.33 }, -- Zephras Isle; both Skyborne races; quest 97205
 }
+
+-- The riding trainer of a race token (UnitRace; "Skyborne" for both Skyborne races), or nil. For Do this now.
+function ns.ForeverRidingTrainerOf(race)
+	for _, v in ipairs(ns.FOREVER_CITY_SPOTS) do
+		if v.kind == "riding" and v.race == race then
+			return v
+		end
+	end
+	return nil
+end

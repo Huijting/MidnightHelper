@@ -16,6 +16,12 @@ for k, v in pairs({
 	-- and it differs from esES in a few rows, e.g. 2278 "Fuerte de la Plaga"; the place names in this file were not
 	-- re-checked against it yet — the 12 checked that day were equal to esES.) A name Wowhead shows [bracketed] in esMX
 	-- is not measured: the esES name stays in the line.
+	-- 1 Dec 2026, riding: quest "Aprendiendo a andar" (Wowhead Forever esMX; esES "Lecciones de monta"), Honored =
+	-- "Honorable" (GlobalStrings FACTION_STANDING_LABEL6 esMX 71139; esES "Honrado").
+	FCITY_SUB_RIDING = "Los instructores de equitación de tu bando, el más cercano primero. Cada raza tiene el suyo; el tuyo está marcado y te da la misión «Aprendiendo a andar» desde el nivel 40. Tu primera montura es gratis en el vendedor de monturas que está a su lado.",
+	FDONOW_RIDE_SAVE_FMT = "En el nivel 40 puedes aprender a montar (%s). Cuesta unos 100 de oro (90 en Honorable con la facción de tu raza): empieza a ahorrar ya.",
+	FDONOW_RIDE_FMT = "Aprende a montar: %s con el instructor de equitación de tu raza en %s (misión «Aprendiendo a andar»). Unos 100 de oro, 90 en Honorable con la facción de tu raza. Tu primera montura es gratis en el vendedor de monturas que está a su lado.",
+	FDONOW_RIDE_ANY_FMT = "Aprende a montar: %s con un instructor de equitación. Unos 100 de oro, 90 en Honorable con la facción de tu raza. Tu primera montura es gratis en el vendedor de monturas que está a su lado.",
 	-- 23 Nov 2026, QuestieDB switch: dungeon = "calabozo" on esMX (esES: "mazmorra"), same measurement as this file's header.
 	SET_FOREVER_QDB_DESC = "WoW Forever: cuando el addon QuestieDB está instalado y activado, MH lo lee mientras juegas, solo donde MH no tiene un lugar propio: a quién entregar una misión terminada (con \"Muéstrame el camino\"), y quién da las misiones en la lista de misiones de calabozo. Esas líneas dicen (QuestieDB). MH no incluye nada de sus datos. /mh questiedb muestra lo que encuentra.",
 	-- 28 Nov 2026: Craftsman's Writs. esMX: the Sealed Writs are "Libranza … lacrada" and the Coin Pouch "Bolsa de

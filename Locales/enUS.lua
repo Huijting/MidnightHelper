@@ -6349,6 +6349,16 @@ ns._mhLocales.enUS = {
 	FDONOW_DUALSPEC ="Dual Spec: from level 40 your class trainer sells a second set of talents, for example one to level and one to tank. Players say it costs about 50 gold. Switching takes 5 seconds, outside a fight.",
 	-- 27 Nov 2026: player reports (forums), not measured by MH, hence "can".
 	FDONOW_DUALSPEC_BARS = "Careful: players report that switching can change your action bars (spells over your own buttons and macros). Check them after your first switch.",
+	-- Riding at 40 (1 Dec 2026, Sparring 01-12 general 1+2). Prices are not posted by Blizzard: "about".
+	FCITY_CAT_RIDING = "Riding Trainers",
+	FCITY_SUB_RIDING = "The riding trainers of your side, nearest first. Each race has its own; yours is marked and gives you the quest \"Learning to Ride\" from level 40. Your first mount is free at the mount seller next to him.",
+	FCITY_RIDING_YOURS = "your race",
+	FDONOW_RIDE_SAVE_FMT = "At level 40 you can learn to ride (%s). It costs about 100 gold (90 at Honored with your race's faction): start saving now.",
+	FDONOW_RIDE_FMT = "Learn to ride: %s at your race's riding trainer in %s (quest \"Learning to Ride\"). About 100 gold, 90 at Honored with your race's faction. Your first mount is free at the mount seller next to him.",
+	FDONOW_RIDE_ANY_FMT = "Learn to ride: %s at a riding trainer. About 100 gold, 90 at Honored with your race's faction. Your first mount is free at the mount seller next to him.",
+	FDONOW_RIDE_WARLOCK_FMT = "Warlock: do your class quest for %s first. Since Blizzard's fix of 9 Nov it teaches riding too, so you do not pay the trainer.",
+	FDONOW_RIDE_PALADIN_FMT = "Paladin: your class quest gives %s for free. Whether it also teaches riding for other mounts is not certain (players report both): after the quest, look in your spellbook for %s. Not there? Then the trainer teaches it.",
+	FDONOW_RIDE_FELSTEED_FMT = "Use %s once: since Blizzard's fix of 9 Nov that also teaches you %s, so you do not pay the trainer.",
 	FCITY_SUB_CRATES = "Sealed crates and shipping labels go to the trade representative of your side.",
 	FCRATE_SW = "Help with Waylaid Crates",
 	-- 28 Nov 2026: Craftsman's Writs (ForeverWrits.lua). The reward numbers come from Wowhead (Rob: "Ja, op A en B.").

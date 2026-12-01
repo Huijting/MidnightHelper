@@ -62,6 +62,9 @@ local CATS = {
 	{ key = "writs", svc = "writs", item = 262888, label = "FCITY_CAT_WRITS" },
 	-- 21 Nov 2026 (Rob: "Ja, graag"): the library where a mage can cast Study (ForeverProfGuide.lua FOREVER_LIBRARY_SPOTS).
 	{ key = "library", svc = "library", mage = true, label = "FCITY_CAT_LIBRARY" },
+	-- 1 Dec 2026 (Sparring 01-12, beginners' questions general 1, Rob's go for the queue): riding trainers, one per race
+	-- (kind "riding" in ForeverCitySpots.lua). Your own race's trainer is marked (FCITY_RIDING_YOURS).
+	{ key = "riding", svc = "riding", label = "FCITY_CAT_RIDING" },
 	-- 18 Nov 2026 (Rob: "ik ben nu op zoek naar de zeppelins in ogrimar … net zoals flight masters … HELP !!!" → "ja"):
 	-- travel. transport = every boat/zeppelin/tram/portal stop (ForeverTravel.lua ns.ForeverTravelTransportSpots);
 	-- flight = the flight masters (kind "flight" in ForeverCitySpots.lua). Their own heading "Travel" in Find.
@@ -74,7 +77,17 @@ for _, c in ipairs(CATS) do
 end
 local ALIASES = { pole = "fishing", fish = "fishing", pick = "mining", knife = "skinning", smith = "hammer",
 	blacksmithing = "hammer", flint = "tinder", tools = "thief", goods = "general", ah = "auction",
-	mailbox = "mail", innkeeper = "inn", reagents = "reagent", arrow = "arrows", bullet = "bullets", writ = "writs" }
+	mailbox = "mail", innkeeper = "inn", reagents = "reagent", arrow = "arrows", bullet = "bullets", writ = "writs",
+	ride = "riding" }
+
+--- "Skyborne" for both Skyborne races (ids 95/96, like ForeverClassQuests.lua RaceToken), else UnitRace's token.
+local function MyRace()
+	if not UnitRace then
+		return nil
+	end
+	local _, race, id = UnitRace("player")
+	return (id == 95 or id == 96) and "Skyborne" or race
+end
 
 local function ItemName(id)
 	if C_Item and C_Item.GetItemNameByID then
@@ -437,6 +450,9 @@ Fill = function()
 		local loc = GetLocale and GetLocale() or "enUS"
 		local english = loc == "enUS" or loc == "enGB"
 		local tag = (english and e.v.tag and e.v.tag ~= "") and ("  |cff999999<" .. e.v.tag .. ">|r") or ""
+		if selected.svc == "riding" and e.v.race and e.v.race == MyRace() then
+			tag = "  |cff7fff7f" .. ns:L("FCITY_RIDING_YOURS") .. "|r"
+		end
 		r.name:SetText((e.v.name or what) .. tag)
 		r.info:SetText(ZoneName(e.v.map) .. " · " .. (e.dist and Distance(e.dist) or ns:L("FVEND_OTHER_CONT")))
 		r.go:SetText(ns:L("FVEND_ARROW"))
@@ -522,11 +538,15 @@ function ns.ForeverVendorFindRows(key)
 			tag = (english and e.v.tag and e.v.tag ~= "") and e.v.tag or nil
 		elseif c.svc == "crates" then
 			tag = e.v.tag -- already the client's word (measured per language, ForeverCrates.lua)
+		elseif c.svc == "riding" then
+			-- your race's trainer (he has your "Learning to Ride"); the English subtitle on an English client
+			tag = (e.v.race and e.v.race == MyRace()) and ns:L("FCITY_RIDING_YOURS") or tag
 		elseif c.svc then
 			-- Our own word, so every language: "neutral" on a Blackwater (neutral) auction house (ForeverCitySpots.lua).
 			tag = e.v.neutral and ns:L("FCITY_NEUTRAL_TAG") or nil
 		end
 		rows[#rows + 1] = { name = e.v.name or what, tag = tag, note = e.v.note,
+			yours = c.svc == "riding" and e.v.race ~= nil and e.v.race == MyRace() or nil, -- your race's riding trainer
 			zone = ZoneName(e.v.map), dist = e.dist, map = e.v.map, x = e.v.x, y = e.v.y,
 			go = function()
 				return GoTo(e, what, c.svc)

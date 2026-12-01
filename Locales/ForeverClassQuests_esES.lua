@@ -840,6 +840,16 @@ for k, v in pairs({
 	FDONOW_DUALSPEC = "Segunda especialización de talento: desde el nivel 40, tu instructor de clase vende un segundo juego de talentos, por ejemplo uno para subir de nivel y otro para tanquear. Los jugadores dicen que cuesta unos 50 de oro. Cambiar tarda 5 segundos, fuera de combate.",
 	-- 27 Nov 2026: GlobalStrings esES + esMX Forever 1.60.1.71139: ACTIONBARS_LABEL "Barras de acción", MACROS "Macros".
 	FDONOW_DUALSPEC_BARS = "Cuidado: los jugadores dicen que cambiar puede modificar tus barras de acción (hechizos encima de tus propios botones y macros). Revísalas después del primer cambio.",
+	-- Riding (1 Dec 2026): quest "Lecciones de monta" (Wowhead Forever esES), Honrado (GlobalStrings 71139).
+	FCITY_CAT_RIDING = "Instructores de equitación",
+	FCITY_SUB_RIDING = "Los instructores de equitación de tu bando, el más cercano primero. Cada raza tiene el suyo; el tuyo está marcado y te da la misión «Lecciones de monta» desde el nivel 40. Tu primera montura es gratis en el vendedor de monturas que está a su lado.",
+	FCITY_RIDING_YOURS = "tu raza",
+	FDONOW_RIDE_SAVE_FMT = "En el nivel 40 puedes aprender a montar (%s). Cuesta unos 100 de oro (90 en Honrado con la facción de tu raza): empieza a ahorrar ya.",
+	FDONOW_RIDE_FMT = "Aprende a montar: %s con el instructor de equitación de tu raza en %s (misión «Lecciones de monta»). Unos 100 de oro, 90 en Honrado con la facción de tu raza. Tu primera montura es gratis en el vendedor de monturas que está a su lado.",
+	FDONOW_RIDE_ANY_FMT = "Aprende a montar: %s con un instructor de equitación. Unos 100 de oro, 90 en Honrado con la facción de tu raza. Tu primera montura es gratis en el vendedor de monturas que está a su lado.",
+	FDONOW_RIDE_WARLOCK_FMT = "Brujo: haz primero tu misión de clase para %s. Desde el arreglo de Blizzard del 9 de nov. también te enseña a montar, así que no pagas al instructor.",
+	FDONOW_RIDE_PALADIN_FMT = "Paladín: tu misión de clase te da %s gratis. No es seguro que también te enseñe a montar otras monturas (los jugadores dicen las dos cosas): después de la misión, busca %s en tu libro de hechizos. ¿No está? Entonces te lo enseña el instructor.",
+	FDONOW_RIDE_FELSTEED_FMT = "Usa %s una vez: desde el arreglo de Blizzard del 9 de nov. eso también te enseña %s, así que no pagas al instructor.",
 	-- 21 Nov 2026 (mh-writer): next talent point. Talentos = GlobalStrings TALENTS (esES Forever 1.60.1.71037); Protección as
 	-- in ForeverHowToPlay_esES; Haz esto ahora / Tu clase / camino as in this pack. Not checked by a native speaker.
 	FTALENT_NEXT_FMT = "Punto de talento: ponlo en %s (%d/%d).",

@@ -2008,6 +2008,16 @@ for k, v in pairs({
 	FDONOW_DUALSPEC = "Seconde spécialisation des talents : dès le niveau 40, ton maître de classe vend un deuxième jeu de talents, par exemple un pour monter de niveau et un pour tanker. Les joueurs disent que ça coûte environ 50 pièces d'or. Changer prend 5 secondes, hors combat.",
 	-- 27 Nov 2026: GlobalStrings frFR Forever 1.60.1.71139: ACTIONBARS_LABEL "Barres d’actions", MACROS "Macros".
 	FDONOW_DUALSPEC_BARS = "Attention : des joueurs signalent qu'un changement peut modifier tes barres d'actions (des sorts par-dessus tes propres boutons et macros). Vérifie-les après ton premier changement.",
+	-- Riding (1 Dec 2026): quest "Apprentissage de la monte" (Wowhead Forever frFR), Honoré (GlobalStrings 71139).
+	FCITY_CAT_RIDING = "Instructeurs de monte",
+	FCITY_SUB_RIDING = "Les instructeurs de monte de ton côté, le plus proche d'abord. Chaque race a le sien ; le tien est marqué et te donne la quête « Apprentissage de la monte » à partir du niveau 40. Ta première monture est gratuite chez le vendeur de montures à côté de lui.",
+	FCITY_RIDING_YOURS = "ta race",
+	FDONOW_RIDE_SAVE_FMT = "Au niveau 40, tu peux apprendre à monter (%s). Ça coûte environ 100 pièces d'or (90 à Honoré avec la faction de ta race) : commence à économiser maintenant.",
+	FDONOW_RIDE_FMT = "Apprends à monter : %s chez l'instructeur de monte de ta race, zone : %s (quête « Apprentissage de la monte »). Environ 100 pièces d'or, 90 à Honoré avec la faction de ta race. Ta première monture est gratuite chez le vendeur de montures à côté de lui.",
+	FDONOW_RIDE_ANY_FMT = "Apprends à monter : %s chez un instructeur de monte. Environ 100 pièces d'or, 90 à Honoré avec la faction de ta race. Ta première monture est gratuite chez le vendeur de montures à côté de lui.",
+	FDONOW_RIDE_WARLOCK_FMT = "Démoniste : fais d'abord ta quête de classe pour %s. Depuis le correctif de Blizzard du 9 nov., elle t'apprend aussi à monter, donc tu ne paies pas l'instructeur.",
+	FDONOW_RIDE_PALADIN_FMT = "Paladin : ta quête de classe te donne %s gratuitement. Qu'elle t'apprenne aussi à monter d'autres montures n'est pas sûr (les joueurs disent les deux) : après la quête, cherche %s dans ton grimoire. Absent ? Alors l'instructeur te l'apprend.",
+	FDONOW_RIDE_FELSTEED_FMT = "Utilise %s une fois : depuis le correctif de Blizzard du 9 nov., ça t'apprend aussi %s, donc tu ne paies pas l'instructeur.",
 	-- 21 Nov 2026 (mh-writer): next talent point. Talents = GlobalStrings TALENTS (frFR Forever 1.60.1.71037); Protection as
 	-- in ForeverHowToPlay_frFR; Fais ça maintenant / Ta classe / voie as in this pack. Not checked by a native speaker.
 	FTALENT_NEXT_FMT = "Point de talent : mets-le dans %s (%d/%d).",

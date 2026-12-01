@@ -2009,6 +2009,16 @@ for k, v in pairs({
 	FDONOW_DUALSPEC = "Zweite Talentspezialisierung: Ab Stufe 40 verkauft dein Klassenlehrer einen zweiten Satz Talente, zum Beispiel einen zum Leveln und einen zum Tanken. Spieler sagen, sie kostet etwa 50 Gold. Wechseln dauert 5 Sekunden, außerhalb eines Kampfes.",
 	-- 27 Nov 2026: GlobalStrings deDE Forever 1.60.1.71139: ACTIONBARS_LABEL "Aktionsleisten", MACROS "Makros".
 	FDONOW_DUALSPEC_BARS = "Achtung: Spieler berichten, dass ein Wechsel deine Aktionsleisten verändern kann (Zauber über deinen eigenen Knöpfen und Makros). Prüf sie nach dem ersten Wechsel.",
+	-- Riding (1 Dec 2026): quest "Reiten lernen" (Wowhead Forever deDE), Wohlwollend (GlobalStrings FACTION_STANDING_LABEL6 71139).
+	FCITY_CAT_RIDING = "Reitlehrer",
+	FCITY_SUB_RIDING = "Die Reitlehrer deiner Seite, der nächste zuerst. Jedes Volk hat einen eigenen; deiner ist markiert und gibt dir ab Stufe 40 die Quest \"Reiten lernen\". Dein erstes Reittier ist gratis beim Reittierhändler neben ihm.",
+	FCITY_RIDING_YOURS = "dein Volk",
+	FDONOW_RIDE_SAVE_FMT = "Auf Stufe 40 kannst du reiten lernen (%s). Das kostet etwa 100 Gold (90 bei Wohlwollend mit der Fraktion deines Volkes): fang jetzt an zu sparen.",
+	FDONOW_RIDE_FMT = "Lerne reiten: %s beim Reitlehrer deines Volkes in %s (Quest \"Reiten lernen\"). Etwa 100 Gold, 90 bei Wohlwollend mit der Fraktion deines Volkes. Dein erstes Reittier ist gratis beim Reittierhändler neben ihm.",
+	FDONOW_RIDE_ANY_FMT = "Lerne reiten: %s bei einem Reitlehrer. Etwa 100 Gold, 90 bei Wohlwollend mit der Fraktion deines Volkes. Dein erstes Reittier ist gratis beim Reittierhändler neben ihm.",
+	FDONOW_RIDE_WARLOCK_FMT = "Hexenmeister: mach zuerst deine Klassenquest für %s. Seit Blizzards Fix vom 9. Nov. lehrt sie dich auch das Reiten, also bezahlst du den Lehrer nicht.",
+	FDONOW_RIDE_PALADIN_FMT = "Paladin: deine Klassenquest gibt dir %s gratis. Ob sie dich auch auf anderen Reittieren reiten lässt, ist nicht sicher (Spieler berichten beides): schau nach der Quest in deinem Zauberbuch nach %s. Nicht da? Dann lehrt es dich der Lehrer.",
+	FDONOW_RIDE_FELSTEED_FMT = "Benutze %s einmal: seit Blizzards Fix vom 9. Nov. lernst du damit auch %s, also bezahlst du den Lehrer nicht.",
 	-- 21 Nov 2026 (mh-writer): next talent point. Talente = GlobalStrings TALENTS (deDE Forever 1.60.1.71037); Schutz as in
 	-- ForeverHowToPlay_deDE; Mach das jetzt / Deine Klasse / Richtung as in this pack. Not checked by a native speaker.
 	FTALENT_NEXT_FMT = "Talentpunkt: Setz ihn in %s (%d/%d).",
