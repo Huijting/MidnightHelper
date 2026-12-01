@@ -27,8 +27,12 @@ Stand (bijwerken bij elke commit):
   Charger-keten is compleet in Forever (12 quests 97174-97186, QuestV2 71139 GEMETEN; spelers + Blizzard-hotfix 25 nov
   "Justice and Retribution"). Beloning mount 3001 / spell 1296534 (teach 1296537 geeft ook Journeyman Riding 33391).
   Nieuwe NPC's: Zayus 5994, Nathanos 11878, evt. Alodan 246344. AFGELEID: inlevering 97182/97185 en gever 97183
-  (in dungeons). De opmerking in ForeverClassQuests.lua r.1210-1211 ("nothing after 97177") is achterhaald. NOG TE
-  BOUWEN (vaste ja, Sparring F4): de keten in ForeverClassQuests.lua + FCQ_OBJ-teksten in 7 talen + testpunt.
+  (in dungeons). ✅ F4 GEBOUWD (Bouwchat 01-12 (2), 1 dec): keten "charger" Horde/UD, strict, spell 1296534, 11
+  stappen (97186 binnen 97182) in ForeverClassQuests.lua; nieuwe plekken Zayus 5994 (Wowhead, 35.5,87.4) en Nathanos
+  11878 (Zygor 1423 22.23,63.52) + hun namen in 6 talen (Wowhead Forever, GEMETEN). Teksten = de bestaande Alliance-
+  FCQ_OBJ_PA_*-sleutels; ptBR SATCHEL noemde "Lorde Grayson" → algemeen gemaakt. Oude header-opmerking bijgewerkt.
+  fcq_check: 0 fouten, 348 sleutels compleet (GEMETEN). Testpunt in TESTLIJST (4 AFGELEIDE punten). Niet gedaan:
+  Alodan 246344 als extra gever (zelfde quest-id, niet nodig). Releasepoort Paladin (controleronde) blijft gelden.
 - RIJDEN OP 40 ONDERZOCHT (rapport `C:\Users\RobHu\Tools\verhuizing\RIDING40_2026-12-01.md`): Apprentice Riding 33388
   (teach 33389), Journeyman 33391; "Learning to Ride" = 9 quests, één per ras (97170, 97018, 97188, 97074, 97194, 97200,
   97203, 97204, 97205 Skyborne), trainer/verkoper per ras met NPC-id + Zygor-coördinaten in het rapport; eerste mount
@@ -36,7 +40,7 @@ Stand (bijwerken bij elke commit):
   alleen de Warlock-quest op 40 (Felsteed) geeft riding; 25 nov = level 60 voor beide classes. Voor de Paladin op 40
   GEEN Blizzard-regel, en spelers melden dat Alliance-paladins 33388 dan NIET kennen. Dus niet "nooit betalen" voor
   paladins; niet alleen op 33388 vertrouwen. ERR_NO_RIDING_SKILL zegt in Forever nog "level 10": niet hergebruiken.
-- VOLGENDE (verse bouwchat): F4 bouwen, dan Algemeen 1 (Do this now-regel op 40 + Find-categorie "Riding trainer"). Onderzoek loopt
+- VOLGENDE: Algemeen 1 (Do this now-regel op 40 + Find-categorie "Riding trainer"). Onderzoek loopt
   (mh-research, 1 dec middag): rapporten komen in `C:\Users\RobHu\Tools\verhuizing\F4_undead_charger_2026-12-01.md`
   en `...\RIDING40_2026-12-01.md` — eerst daar kijken, niet opnieuw laten zoeken.
 - Open (vóór de controleronde Hunter, Sparring): meet de 4 ongemeten woorden in de Hunter-teksten per taal: "dazed"

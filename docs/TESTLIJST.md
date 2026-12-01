@@ -70,6 +70,12 @@ Het tekenen op de kaart is NIET offline te testen.
       stalplek vrij houden, Growl uit bij een tank). Bij "What comes later": Cheetah = alleen reizen, Tracking (één
       tegelijk), Feign Death 6 min. Twee nieuwe beginnersfouten (stilstaan voor Auto Shot, mana op zwakke vijanden).
       What is what → pet-tricks: ook de Alliance-trainers. Ammo-advies: ander soort zelf in het vakje slepen.
+- [ ] **Undead Paladin: de Charger-keten op 60** (F4, 1 dec; alleen met een Undead paladin van 60). `/reload`. In de
+      class-quest-lijst (en `/mh classquest`): een nieuwe keten "Summon Forsaken Charger" (12 quests, begint bij Breton Samuels naast Danitha
+      Morr in Bandarion Keep). Kijk of: (1) de pijl na 97174 naar Zayus in Orgrimmar gaat (150 goud mee), (2) Danitha na
+      97176 de Dire Maul-quest pas geeft als Ott's barding (97180) af is, (3) de quest in Dire Maul West bij de Ancient
+      Equine Spirit wordt ingeleverd, (4) 97185 in Scholomance bij Darkreaver's Fallen Charger wordt ingeleverd. Die
+      vier zijn AFGELEID; de rest is GEMETEN (Wowhead/DB2). Na afloop: `/run print(IsSpellKnown(1296534))` = true.
 - [ ] **Meting: verbruikt Forever ammo?** Tel je pijlen/kogels vóór en na één gevecht (alleen Auto Shot). Zakt het
       aantal? Zeg het getal. (ForeverClassVendors.lua zegt dat dit nog niet gemeten is.)
 - [ ] **Mage: waar leer je de teleport?** Op level 20 bij je gewone mage-trainer kijken: staat Teleport: Orgrimmar

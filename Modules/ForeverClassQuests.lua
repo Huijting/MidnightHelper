@@ -1207,9 +1207,9 @@ CHAINS.PRIEST = {
 	`item` = the quest starts from that tome in your bags (step "use … in your bags").
 	Zygor mistakes not copied: 2997 at Brandur (= 2999), 1794 at Duthorian (= Tiza), |q 8232 at the Sunken Temple step
 	(= 8418), Lost Soul as 7647/1. Trainers and the rest: Zygor (22 Nov 2026); Undead level 12+: azeroth.wiki / Wowhead.
-	Not built (bouwchat choice, Rob may reverse): the Undead Forsaken Charger (97174-97185: most givers AFGELEID, a
-	player wrote that nothing followed after 97177: measure in game first); Cloak of the Divine Storm (starts at an
-	object), the Aeonas quests, The Reliquary of Tyr, The Errant Knight (found, not researched). ]]
+	The Undead Forsaken Charger (97174-97186) is built since 1 Dec 2026 (the old note "nothing followed after 97177" was
+	wrong: players finished it, see the chain below). Not built (bouwchat choice, Rob may reverse): Cloak of the Divine
+	Storm (starts at an object), the Aeonas quests, The Reliquary of Tyr, The Errant Knight (found, not researched). ]]
 local PA_P = {
 	-- Alliance
 	wilhelm = { npc = "Brother Wilhelm", id = 927, m = 1429, x = 41.10, y = 66.04, z = true },
@@ -1255,6 +1255,10 @@ local PA_P = {
 	ulric = { npc = "Ulric Frostveil", id = 259649, m = 1440, x = 11.8, y = 34.5 },
 	ott = { npc = "Ott", id = 3539, m = 1424, x = 60.4, y = 26.2 },
 	garen = { npc = "Garen Largo", id = 260093, m = 1458, x = 47.39, y = 14.89, z = true },
+	-- Forsaken Charger (60), 1 Dec 2026. Zayus: Wowhead Forever tooltip, 4 spawns 35.2-35.8 / 87.2-87.6 (middle; not in
+	-- Zygor). Nathanos: Zygor Horde dungeon guide (Eastern Plaguelands 22.23,63.52; Wowhead also has 22.2,63.4/63.6).
+	zayus = { npc = "Zayus", id = 5994, m = 1454, x = 35.5, y = 87.4, w = true },
+	nathanos = { npc = "Nathanos Blightcaller", id = 11878, m = 1423, x = 22.23, y = 63.52, z = true },
 	-- Objective places (no NPC)
 	defiasWizards = { m = 1429, x = 74.07, y = 51.57 },
 	darkIronSpies = { m = 1426, x = 77.39, y = 61.27 },
@@ -1423,6 +1427,44 @@ CHAINS.PALADIN = {
 	{ key = "warhorse", spell = 1279399, level = 40, faction = "Horde", races = UD, quests = {
 		{ q = 97022, from = PA.garen, to = PA.danitha },
 		{ q = 94971, from = PA.danitha, to = PA.danitha },
+	} },
+	-- Forsaken Charger (60), NEW in Forever (built 1 Dec 2026; research C:\Users\RobHu\Tools\verhuizing\
+	-- F4_undead_charger_2026-12-01.md, mh-research). GEMETEN: 12 quests 97174-97180 + 97182-97186 (QuestV2 wowf 71139, no
+	-- 97181), names/objectives/gold (Wowhead Forever tooltips), Mount 3001 = spell 1296534 behind PlayerCondition 157535
+	-- (Undead paladin, PrevQuestID 97185). Players finished it 14 and 19 Nov; Blizzard's hotfix of 25 Nov names "Justice
+	-- and Retribution" (it also teaches Journeyman Riding 33391 since then).
+	-- Strict: two branches run side by side (Zayus' censer, Ott's barding). needs AFGELEID from Zygor Chains.lua + Polestar
+	-- (cross-check only); 97182 waits for 97180 because it hands you the barding back (guides + the Alliance order).
+	-- AFGELEID: 97182 ends and 97183 starts at the Ancient Equine Spirit (Dire Maul West), 97185 ends at Darkreaver's
+	-- Fallen Charger (Scholomance); the objective indexes (tooltip order). 97186 (Nathanos' horse feed, 50 gold) is asked
+	-- inside 97182, like 7645 in the Alliance chain. Breton Samuels stands next to Danitha; Garen Largo (Undercity) and
+	-- Alodan the Hopeful (Thunder Bluff) give 97174 too (same quest id).
+	{ key = "charger", spell = 1296534, level = 60, faction = "Horde", races = UD, strict = true, quests = {
+		{ q = 97174, from = PA.breton, to = PA.danitha },
+		-- 97175: "donation" Money:150, paid to Zayus in Orgrimmar (Wowhead Forever, GEMETEN).
+		{ q = 97175, needs = { 97174 }, from = PA.danitha, to = PA.zayus, pre = { { gold = 1500000, at = PA.zayus } } },
+		{ q = 97177, needs = { 97175 }, from = PA.zayus, to = PA.danitha },
+		{ q = 97176, needs = { 97177 }, from = PA.danitha, objs = { O(PA.terrordale, "FCQ_OBJ_PA_TERRORDALE", 1) },
+			to = PA.danitha },
+		{ q = 97178, needs = { 97174 }, from = PA.danitha, to = PA.ott },
+		{ q = 97179, needs = { 97178 }, from = PA.ott, objs = {
+			O(PA.stratGate, "FCQ_OBJ_PA_HOLYWATER", 1),
+			O(nil, "FCQ_OBJ_PA_ARTHAS", 2),
+			O(nil, "FCQ_OBJ_PA_RUNECLOTH", 3),
+			O(nil, "FCQ_OBJ_PA_ARCANITE", 4),
+		}, to = PA.ott,
+			-- Money:150 (Wowhead Forever, GEMETEN); paid at the hand-in, so the Stratholme steps show first.
+			pre = { { gold = 1500000, at = PA.ott, turn = true } } },
+		{ q = 97180, needs = { 97179 }, from = PA.ott, to = PA.danitha },
+		{ q = 97182, needs = { 97176, 97180 }, from = PA.danitha, objs = { O(PA.nathanos, "FCQ_OBJ_PA_HORSEFEED", 1) },
+			to = PA.equineSpirit },
+		{ q = 97183, needs = { 97182 }, from = PA.equineSpirit, to = PA.danitha },
+		{ q = 97184, needs = { 97183 }, from = PA.danitha,
+			objs = { O(nil, "FCQ_OBJ_PA_AZEROTHIAN", 1), O(nil, "FCQ_OBJ_PA_BLACKDIAMOND", 2) }, to = PA.danitha },
+		-- Danitha's Satchel 276785 (the Scryer + the barding), then the Scholomance fight: objective 1 = Spirit of
+		-- Retribution, 2 = the barding (tooltip order; same shape as 7647).
+		{ q = 97185, needs = { 97184 }, from = PA.danitha,
+			objs = { O(nil, "FCQ_OBJ_PA_SATCHEL", 2), O(PA.fallenCharger, "FCQ_OBJ_PA_SCRYER", 1) }, to = PA.fallenCharger },
 	} },
 }
 
@@ -2446,6 +2488,9 @@ local NPC_NAMES = {
 	[259649] = { deDE = "Ulric Frostveil", frFR = "Ulric Voile-de-givre", esES = "Ulric Veloescarcha", esMX = "Ulric Veloscarcha", ptBR = "Ulorico Glacivéu", ruRU = "Ульрик Фроствейл" },
 	[3539] = { deDE = "Ott", frFR = "Ott", esES = "Ott", esMX = "Ott", ptBR = "Ott", ruRU = "Отт" },
 	[260093] = { deDE = "Garen Largo", frFR = "Garen Largo", esES = "Garen Largo", esMX = "Garen Largo", ptBR = "Gareno Largo", ruRU = "Гарен Ларго" },
+	-- Forsaken Charger (1 Dec 2026): Wowhead Forever tooltips per locale (control: the subtitle changed per locale).
+	[5994] = { deDE = "Zayus", frFR = "Zayus", esES = "Zayus", esMX = "Zayus", ptBR = "Zayus", ruRU = "Зайус" },
+	[11878] = { deDE = "Nathanos Blightcaller", frFR = "Nathanos le Flétrisseur", esES = "Nathanos Clamorinfecto", esMX = "Nathanos Clamañublo", ptBR = "Nathanos Arauto da Praga", ruRU = "Натанос Гнилостень" },
 	-- Mage (17 Nov 2026, mh-research: Wowhead Forever tooltips per locale; control npc 233; Spoken agreed where it had a
 	-- name). 252373 and 8395 esMX: not on Wowhead, left out. 14368 esMX: from Spoken (Wowhead has none).
 	[328] = { deDE = "Zaldimar Wefhellt", frFR = "Zaldimar Wefhellt", esES = "Zaldimar Wefhellt", esMX = "Zaldimar Wefhellt", ptBR = "Zaldimar Wefhellt", ruRU = "Залдимар Вефхеллт" },

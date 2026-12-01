@@ -212,7 +212,7 @@ for k, v in pairs({
 	FCQ_OBJ_PA_HORSEFEED = "traga aqui 20 Biscoito de Maná Enriquecido (intendente da Aurora Argêntea, a partir de Respeitado) e 50 de ouro: esta missão dá a Ração de Cavalo Enriquecida com Maná. Depois derrote Gavíneo Lenhatorta no Gládio Cruel – Oeste (você precisa de um grupo)",
 	FCQ_OBJ_PA_AZEROTHIAN = "traga um Diamante Azerotiano (de Mineração, ou compre na Casa de leilões)",
 	FCQ_OBJ_PA_BLACKDIAMOND = "traga um Diamante Preto Límpido (cai raramente em masmorras de nível alto, ou compre na Casa de leilões)",
-	FCQ_OBJ_PA_SATCHEL = "abra a Algibeira de Lorde Grayson nas suas bolsas: o Cristal Divinatório e a barda estão dentro",
+	FCQ_OBJ_PA_SATCHEL = "abra a algibeira nas suas bolsas: o Cristal Divinatório e a barda estão dentro",
 	FCQ_OBJ_PA_SCRYER = "na masmorra Scolomântia (você precisa de um grupo), use o Cristal Divinatório no porão do Grande Ossário depois de Ossorrange e depois derrote os espíritos e o Cavaleiro da Morte Noctilatrus",
 	FCQ_OBJ_PA_HEAL_DEATHGUARDS = "cure 5 Necroguardas Feridos com Luz Sagrada (ela fere você também: fique de olho na sua vida)",
 	FCQ_OBJ_PA_VILEFIN_ATTACKERS = "derrote 8 Atacantes Pinavil",
