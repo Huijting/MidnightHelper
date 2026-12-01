@@ -128,6 +128,26 @@ Stand per class:
   Engels in de packs — AreaTable 493 / 7. deDE meten (Thunder Bluff blijft daar Engels, dus kan kloppen).
 - CONTROLERONDE KLAAR voor alle 9 classes. Daarna: Robs fout hierboven (fix 1, 3, dump), stable masters nieuwe gebieden.
 
+### ▶▶ BESLIST 1 dec laat — Rob via Sparring 01-12, letterlijk "advies" voor ALLE keuzes hieronder. NOG TE BOUWEN.
+Regels (Sparring) voor elk punt, ook de niet genoemde (Rogue/Shaman/Priest/Druid verderop): gemeten feit = repareren;
+gidsen oneens = beide noemen of zachter; alleen in het spel te meten = testpunt en de tekst niet stellig. Rob: juistheid
+gaat voor zuinigheid. Wel: één nette ronde, zelf meten waar het kan, weinig helpers (weeklimiet). Lint, push, geen tag.
+Vertalen: enUS + nlNL zelf, de 5 packs + it via één mh-writer-batch aan het eind.
+- Hunter: afleren/aanvalssnelheid → alleen testpunt. Hunter's Mark → "others skip it on enemies that will die soon (it
+  costs mana)". Kat → "a cat or a raptor". Start-quiver → "keep it: it holds your ammo and shoots faster". Niet temmen
+  boven je level → toevoegen als tooltip/DB2 het bevestigt. Slaapzak Thoradin's Wall → meten (Zygor), dan repareren.
+  "see Your pet" → "(on the Your keys tab)". Ammo (Hunter) → rood bij 0, oranje onder 200.
+- Warlock: "No stone … makes one" → alleen zeggen als de knop de MH-macro is (code). Na 20 → "Alone: the Voidwalker (or
+  Succubus/Incubus)". Soul bags → "the guides say". Felsteed/rijden-detectie → testpunt met de /run uit rapport A.
+- Paladin: Charger-kosten erbij (data heeft MH al). Seal of the Crusader → laten. Symbol of Divinity/Kings → niet
+  rood/oranje. Plate Mail → testpunt op 40 + tekst "at your trainer if the game does not teach it". Holy/Prot-tekst →
+  paard en Charger ook noemen. What is what Riding → Paladin-paard + Journeyman-terugweg toevoegen.
+- Mage: Shift-X op 12x4 (Arcane Brilliance-zin) → juiste toets of geen toets. Teleports in Overzicht/Do this now →
+  Portal Trainer i.p.v. class trainer. Mage Armor vs Ice Armor → één lijn: Ice/Frost Armor bij levelen, Mage Armor als
+  mana het probleem is; paneel en tekst gelijk. "half of your mana keeps coming back" → duidelijker. "Step back before
+  you cast" bij meer vijanden → toevoegen.
+- Overige keuzes in dit blok (Priest/Rogue/Shaman/Druid): volgens de regels hierboven.
+
 ### 🗳️ Keuzes voor Rob (controleronde) — Sparring legt ze hem voor
 Hunter (elk door één helper gevonden, niet gerepareerd):
 - Pet laten afleren kan ook zijn aanvalssnelheid wissen (A T4; Warcraft Tavern beta, launch-fix alleen tweedehands).
