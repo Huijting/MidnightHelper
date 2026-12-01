@@ -35,6 +35,11 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 - [ ] Zit je aan je rang-plafond (bv. 75/75): een gele regel dat je trainer de volgende rang leert.
 - [ ] Klopt de zone voor jouw kant (Alliance/Horde)? Let op Alliance Mining 65-125: Wetlands (from level 24).
 
+## 1 dec — FOREVER dungeon-quests: Mosh'aru alleen bij Zul'Farrak (`/reload`)
+
+- [ ] Overzicht → Dungeons: "The Prophecy of Mosh'aru" staat alleen nog bij Zul'Farrak, niet meer bij Lower Blackrock
+      Spire of Sunken Temple.
+
 ## 1 dec — FOREVER bazengids: "Your quests here" (`/reload`)
 
 - [ ] Neem een dungeon-quest aan (bv. voor Wailing Caverns of Deadmines) en open `/mh bosses` op die dungeon. Bovenaan
@@ -66,19 +71,27 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 ## 1 dec — MIDNIGHT patch 12.1.7: Folio-runen en de nieuwe campagne (`/reload`; pas ná de EU-patch van wo 2 dec)
 
 Alles hieronder is alleen zichtbaar op een 12.1.7-client. Op 12.1.5 (EU tot het onderhoud van 2 dec) blijft het oude.
-- [ ] Omnium Folio-tab: de intro zegt "seven steps" (niet meer "Five rows … All five quests are out now").
-- [ ] Omnium Folio-tab: onderaan twee nieuwe regels "Step 6 or 7 - Rune of Empowerment (no choice)" en "Step 6 or 7 -
-      Rune of Critical Mass (no choice)", met een werkende spell-tooltip als je erover beweegt.
+- [x] Omnium Folio-tab: de intro zegt "seven steps" (niet meer "Five rows … All five quests are out now"). ✅ PTR 1 dec:
+      Sparring zag op Robs screenshot "Since patch 12.1.7 there are seven steps … Steps 6 and 7 are new" en "5/7 steps".
+- [x] Omnium Folio-tab: onderaan twee nieuwe regels "Step 6 or 7 - Rune of Empowerment (no choice)" en "Step 6 or 7 -
+      Rune of Critical Mass (no choice)", met een werkende spell-tooltip als je erover beweegt. ✅ PTR 1 dec (screenshot,
+      via Sparring). Ook GEMETEN in het runenvenster van het spel: Empowerment rechts naast de Stat-rij, Critical Mass
+      een nieuwe rij onder de Capstone (klopt met de tekst); op het PTR-character allebei nog grijs.
 - [ ] **Vraag (kan alleen in het spel):** welke rune ging open na stap 6 (Archival Logic, quest 99509)? En welke na stap 7
       (Memories and Tales, 99508)? Dan zet ik er de juiste week bij in plaats van "6 or 7".
 - [ ] **Vraag:** welke quest gaf de Mote van stap 6: 99509 (Archival Logic) of 99647 (Coreway Rune Fragment, inleveren bij
       Rommath)? Na het inleveren: typ `/dump C_QuestLog.IsQuestFlaggedCompleted(99509)` en
       `/dump C_QuestLog.IsQuestFlaggedCompleted(99647)` en meld beide antwoorden.
-- [ ] Codex → Omnium Folio: stap 6 heet "Archival Logic"; er staat een regel met de twee routes voor Memories and Tales
-      (Traveling Raven, of 40 Imprinted Tales).
-- [ ] Home: een blok "New in 12.1.7: The Coreway Advance" (14 quests, de eerste stuurt je naar Dornogal), zolang je de
-      campagne niet af hebt. Zonder routeknop tot je de eerste quest hebt; daarna "Show the way" = Blizzards eigen
-      questpijl.
+      Nulmeting PTR 1 dec, vóór stap 6 (Rob via Sparring): 99509 = false, 99647 = false. De meting ná stap 6 volgt.
+- [x] Codex → Omnium Folio: stap 6 heet "Archival Logic"; er staat een regel met de twee routes voor Memories and Tales
+      (Traveling Raven, of 40 Imprinted Tales). ✅ PTR 1 dec (screenshot, via Sparring).
+- [x] Home ("This Week"), helemaal onderaan in het dichtgeklapte kopje "Also handy": een blok "New in 12.1.7: The
+      Coreway Advance" (14 quests, de eerste stuurt je naar Dornogal), zolang je de campagne niet af hebt. Zonder
+      routeknop tot je de eerste quest hebt; daarna "Show the way" = Blizzards eigen questpijl. ✅ PTR 1 dec, Rob via
+      Sparring: *"5 en 6 zijn goed, ik keek niet goed :)"*.
+- [x] Mounts-tab: Timeways-mounts. Spawn of Vyranoth staat onder "Collected" (✓, al in bezit); Markeet of the Infinite
+      bovenaan met "x of 4". ✅ PTR 1 dec, Rob via Sparring: *"5 en 6 zijn goed, ik keek niet goed :)"*; het
+      Timeways-artikel in de Codex zag Sparring op de screenshot.
 - [ ] **Vraag:** waar kreeg je de eerste quest "The Coreway Advance"? (NPC en plek; dan kan er ook vóór de start een
       routeknop bij.) `/mh campaign` toont de 14 quests met hun titel: staat er nergens "?"?
 

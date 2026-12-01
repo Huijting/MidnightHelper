@@ -89,6 +89,10 @@ ZONES = {
 # Apothecary Dithers. 5803 is the Alliance quest; the Horde's is 5804 (GEMETEN: Spoken races + prev 5802, and the
 # Wowhead Forever tooltips: 5804 goes back to Dithers at the Bulwark, 5803 to Arbington at Chillwind Point).
 QUEST_FIX = {("Horde", "SCHOLO", 5803): 5804}
+# A quest Zygor lists under more dungeons than the one it is done in: quest id -> the only key it belongs to.
+# 1 Dec 2026 (mh-research, Sparring 01-12: "ja, onder de vaste ja"): 3527 The Prophecy of Mosh'aru stood under LBRS,
+# ST and ZF; its tablets 1-2 drop from Zul'Farrak bosses (DB2 DungeonEncounter 596/593, MapID 209, GEMETEN).
+QUEST_ONLY_IN = {3527: "ZF"}
 # A |goto on an instance map (no UiMap of type zone): the quest is picked up inside.
 INSTANCE_ZONES = {"Zul'Farrak"}
 
@@ -229,6 +233,9 @@ def main():
             lst = by_key.setdefault(key, [])
             for e in entries:
                 e["q"] = QUEST_FIX.get((side, key, e["q"]), e["q"])
+                only = QUEST_ONLY_IN.get(e["q"])
+                if only and only != key:
+                    continue
                 lst.append(e)
 
     missing_zones, no_coords, total = {}, [], 0

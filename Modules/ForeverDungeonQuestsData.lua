@@ -244,7 +244,6 @@ ns.FOREVER_DUNGEON_QUESTS = {
 	},
 	LBRS = {
 		{ q = 3520, en = "Screecher Spirits", npc = 8579, m = 1446, x = 66.98, y = 22.36 },
-		{ q = 3527, en = "The Prophecy of Mosh'aru", npc = 8579, m = 1446, x = 66.98, y = 22.36, prev = 3520 },
 		{ q = 4787, en = "The Ancient Egg", npc = 8579, m = 1446, x = 66.98, y = 22.36, prev = 3527 },
 		{ q = 3528, en = "The God Hakkar", npc = 8579, m = 1446, x = 66.98, y = 22.36, prev = 4787 },
 		{ q = 5065, en = "The Lost Tablets of Mosh'aru", npc = 10460, m = 1446, x = 66.89, y = 24.03, prev = 3528 },
@@ -430,7 +429,6 @@ ns.FOREVER_DUNGEON_QUESTS = {
 		{ q = 3444, en = "The Stone Circle", npc = 7771, m = 1446, x = 52.71, y = 45.92, prev = 3380 },
 		{ q = 3446, en = "Into the Depths", npc = 7771, m = 1446, x = 52.71, y = 45.92, prev = 3444 },
 		{ q = 3520, en = "Screecher Spirits", npc = 8579, m = 1446, x = 66.98, y = 22.36 },
-		{ q = 3527, en = "The Prophecy of Mosh'aru", npc = 8579, m = 1446, x = 66.98, y = 22.36, prev = 3520 },
 		{ q = 4787, en = "The Ancient Egg", npc = 8579, inside = true, prev = 3527 },
 		{ q = 1446, en = "Jammal'an the Prophet", npc = 5598, m = 1425, x = 33.75, y = 75.22 },
 		{ q = 3528, en = "The God Hakkar", npc = 8579, m = 1446, x = 66.98, y = 22.36, prev = 4787 },

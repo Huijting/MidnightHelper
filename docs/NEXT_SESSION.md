@@ -19,9 +19,14 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
   licenties: scratchpad `polestar_research.md` (mh-research 1 dec). Forever Nodes/GatherLite NIET gebruikt (GatherLite:
   GPL-3.0-melding sinds 8.2.0). "from level" = Zygor-levelgids-bracket (AFGELEID). Open: Forever-nieuwe nodes (Heavy
   Thorium, Marefoil, Demonsage, Death Lotus) zonder id; welk leer per band niet gemeten.
-- ⚠️ Voor Rob (via Sparring): `ForeverReagentSourceData.lua` r.14-20 bevat data uit Polestars `recorded.json`, daar
-  als CC BY 4.0 vermeld (Robs "alles advies", 22 nov). Het geheugen zegt "Polestar GPL … ook buiten MH". Niet opnieuw
-  bij de bron gemeten; niets aangepast.
+- ✅ Polestar `recorded.json` in `ForeverReagentSourceData.lua` r.14-20: GEMETEN bij de bron (GitHub fitzforge/polestar
+  op commit 7ea56b6, THIRD_PARTY.md: "our own recordings", CC BY 4.0; LICENSE r.13: "Third-party components and data
+  keep their own licences") en in Robs geïnstalleerde Polestar_Codex/LICENSE-DATA.txt ("Polestar's own recordings: CC
+  BY 4.0"). MH's vermelding heeft titel, makers, bron-URL, licentie + link, wat veranderd is en "do not endorse". Mag
+  blijven; niets aangepast (Sparring 01-12).
+- Quest 3527 (Mosh'aru) alleen nog onder ZF: `QUEST_ONLY_IN` in `tools/build_dungeon_quests.py`, data opnieuw
+  gegenereerd (precies 2 regels weg, GEMETEN met git diff --stat).
+- TESTLIJST: PTR-punten Folio-intro, runen, Codex, campagne en Vyranoth afgevinkt; nulmeting 99509/99647 = false.
 - Stap 2 dungeons: inventaris klaar (56 quests met een baas-item, scratchpad `polestar_research.md` taak 3), nog niet
   gebouwd: wacht op Robs ENCOUNTER-meting. Data-noot: quest 3527 staat onder LBRS, ST én ZF (tabletten 1-2 = ZF).
 - IDEEEN.md: beide ideeën met Robs woorden.
