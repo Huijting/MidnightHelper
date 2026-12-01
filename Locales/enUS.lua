@@ -6362,6 +6362,17 @@ ns._mhLocales.enUS = {
 	FCITY_CAT_RIDING = "Riding Trainers",
 	FCITY_SUB_RIDING = "The riding trainers of your side, nearest first. Each race has its own; yours is marked and gives you the quest \"Learning to Ride\" from level 40. Your first mount is free at the mount seller next to him.",
 	FCITY_RIDING_YOURS = "your race",
+	-- Class trainers outside the class-trainer arrow (1 Dec 2026, Sparring 01-12 list 7 point 1, Hunter 10). The CAT names
+	-- are the NPC subtitles; the other packs use what their client shows. Facts: pets2-beide-eens-29-11 (pet trainer,
+	-- forgetting), How to play HUNTER (stable slot), WARLOCK "Your demon" (Grimoires), MAGE (portal trainer per city).
+	FCITY_CAT_PETTRAINER = "Pet Trainer",
+	FCITY_SUB_PETTRAINER = "The pet trainers of your side, nearest first. Your pet learns Growl, Great Stamina, Natural Armor and the resistances here, with its training points. Here you can also make your pet forget what it learned: that costs gold, and you get the points back.",
+	FCITY_CAT_STABLE = "Stable Master",
+	FCITY_SUB_STABLE = "The stable masters of your side, nearest first. Here you put a pet away and buy stable slots. Want to tame another animal? Put your pet in the stable first (Dismiss Pet is not enough). And keep one slot free: you need it to learn a skill from a wild animal.",
+	FCITY_CAT_DEMONTRAINER = "Demon Trainer",
+	FCITY_SUB_DEMONTRAINER = "The demon trainers of your side, nearest first. They sell the books (Grimoire) that teach your demons their other spells. Summon the demon, then use the book.",
+	FCITY_CAT_PORTALTRAINER = "Portal Trainer",
+	FCITY_SUB_PORTALTRAINER = "The portal trainers of your side, nearest first. You learn your teleports and portals from them, not from your class trainer: each one teaches the spells of his own city.",
 	FDONOW_RIDE_SAVE_FMT = "At level 40 you can learn to ride (%s). It costs about 100 gold (90 at Honored with your race's faction): start saving now.",
 	FDONOW_RIDE_FMT = "Learn to ride: %s at your race's riding trainer in %s (quest \"Learning to Ride\"). About 100 gold, 90 at Honored with your race's faction. Your first mount is free at the mount seller next to him.",
 	FDONOW_RIDE_ANY_FMT = "Learn to ride: %s at a riding trainer. About 100 gold, 90 at Honored with your race's faction. Your first mount is free at the mount seller next to him.",

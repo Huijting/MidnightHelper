@@ -223,7 +223,7 @@ table.insert(CHAINS.DRUID, Cat("Horde", SKYBORNE, P.turak, P.avatar, { 98340, 98
 -- Skyborne Bear Form (level 10): 94006 Lotheluum Starbreeze → Urs'endris; 94638 "Strength and Mercy": defeat Ur'endra in
 -- the cave, back to Urs'endris, who teaches Bear Form (quest text + Warcraft Tavern; that it is spell 5487 AFGELEID).
 -- Steps GEMETEN in Zygor (ZygorLevelingCommonCLASSIC.lua:1142-1344). The Skyborne Moonglade intro (94913/94914) is no
--- bear quest and is left out.
+-- bear quest: its own chain "moonglade" below (1 Dec 2026).
 for _, faction in ipairs({ "Alliance", "Horde" }) do
 	table.insert(CHAINS.DRUID, {
 		key = "bear", spell = 5487, level = 10, faction = faction, races = SKYBORNE,
@@ -233,6 +233,26 @@ for _, faction in ipairs({ "Alliance", "Horde" }) do
 		},
 	})
 end
+-- Skyborne Moonglade intro (level 10), 1 Dec 2026 (mh-research, Sparring 01-12 list 7 point 3). Their classic bear chain
+-- (5921/5922, the Night Elf/Tauren Moonglade step) is closed to Skyborne, so they get their own way to Dendrite:
+-- H (Windshaper only): 94911 "Child of Nature" Muln Earthfury → Turak, then 94913 "Moonglade" Turak → Dendrite.
+-- A (High Order only): 94912 Alfina Nightgaze (or Archmage Ansirem Runeweaver 2543) → Sheldras Moontree, then 94914
+-- Sheldras → Dendrite. Givers, enders, level 10 and race masks GEMETEN (Wowhead Forever, Spoken, QuestieDB, Zygor
+-- Common 1624-1653 / Horde 4836-4839 / Common 1806-1809). 94912 → 94914 is in no source: AFGELEID like Horde. The quest
+-- text says "I'll teach you the spell … Use the spell Teleport: Moonglade", so the chain ends once 18960 is known
+-- (that the quest teaches it = AFGELEID). Coordinates: Zygor; Sheldras = Wowhead tooltip 36.0,67.2 (Zygor's two values
+-- disagree; the 35.86,67.36 one is 0.2 away).
+P.muln = { npc = "Muln Earthfury", id = 259118, m = 1412, x = 33.41, y = 22.57 }
+P.alfina = { npc = "Alfina Nightgaze", id = 270459, m = 1416, x = 11.71, y = 56.53 }
+P.sheldras = { npc = "Sheldras Moontree", id = 5504, m = 1453, x = 35.86, y = 67.36 }
+table.insert(CHAINS.DRUID, { key = "moonglade", spell = 18960, level = 10, faction = "Horde", races = SKYBORNE, quests = {
+	{ q = 94911, from = P.muln, to = P.turak },
+	{ q = 94913, from = P.turak, to = P.dendrite },
+} })
+table.insert(CHAINS.DRUID, { key = "moonglade", spell = 18960, level = 10, faction = "Alliance", races = SKYBORNE, quests = {
+	{ q = 94912, from = P.alfina, to = P.sheldras },
+	{ q = 94914, from = P.sheldras, to = P.dendrite },
+} })
 table.insert(CHAINS.DRUID, Torwa("Alliance", P.mathrengyl))
 table.insert(CHAINS.DRUID, Torwa("Horde", P.turak))
 
@@ -322,10 +342,12 @@ local WL_P = {
 
 local HUM, GNO = { Human = true }, { Gnome = true }
 local ORCTROLL, UD = { Orc = true, Troll = true }, { Scourge = true }
--- Warlock 20/30/40 (succubus, incubus, felhunter, felsteed): the Wowhead Forever record lists only Orc + Undead for
--- 1507-1513, 2996/3001/1801 and 3631/4489 (Fable check 17 Nov 2026); guides say trolls walk Orgrimmar. Not proven
--- either way, so a troll is NOT sent there (silence beats a wrong trip). Bouwchat choice, Rob may reverse; TESTLIJST.
-local WL_ORC = { Orc = true }
+-- Warlock 20/30/40 (succubus, incubus, felhunter, felsteed). On 17 Nov 2026 the Wowhead Forever record listed only
+-- Orc + Undead, so a troll was left out. CHANGED 1 Dec 2026 (mh-research, Sparring 01-12 list 7 point 2): Wowhead Forever
+-- now says "Orc, Undead, Troll" on 1507-1513/1515, 65601/65604/65610, 2996, 3001, 1801/1803/1805 and 3631, and 1507's
+-- change log reads "Updated … Warlock Orc, Troll, Undead" (GEMETEN). Spoken + QuestieDB: whole Horde; Zygor: only "if
+-- Warlock". No troll-only variant exists past level 1 (98575). Not seen in game by a troll: TESTLIJST 1 dec.
+local WL_ORC = ORCTROLL
 local W = WL_P
 
 local function WlVoid(faction, races, first, steps)
@@ -2282,6 +2304,10 @@ local NPC_NAMES = {
 	[11802] = { deDE = "Dendrite Starblaze", frFR = "Dendrite Starblaze", esES = "Dendrite Rafagaestelar", esMX = "Dendrita Rafagaestelar", ptBR = "Dendrite Stellardor", ruRU = "Дендрит Блеск Звезд" },
 	[11956] = { deDE = "Großer Bärengeist", frFR = "Esprit du Grand ours", esES = "Espíritu del gran oso", esMX = "Espíritu del gran oso", ptBR = "Espírito do Grande Urso", ruRU = "Дух Великого Медведя" },
 	[3064] = { deDE = "Gennia Runetotem", frFR = "Gennia Runetotem", esES = "Gennia Runatótem", esMX = "Gennia Tótem de Runa", ptBR = "Gennia Runa Totem", ruRU = "Генния Рунический Тотем" },
+	-- Skyborne Moonglade intro (1 Dec 2026): GEMETEN Wowhead Forever tooltips per locale (gamedata, Turak 3033 as control).
+	[259118] = { deDE = "Muln Earthfury", frFR = "Muln Rageterre", esES = "Muln Furiatierra", esMX = "Muln Furiatierra", ptBR = "Muln Terrafúria", ruRU = "Мулн Гнев Земли" },
+	[270459] = { deDE = "Alfina Nightgaze", frFR = "Alfina Noctemire", esES = "Alfina Miradanocturna", esMX = "Alfina Vistanoche", ptBR = "Alfina Fitanoite", ruRU = "Альфина Ночной Взор" },
+	[5504] = { deDE = "Sheldras Moontree", frFR = "Sheldras Moontree", esES = "Sheldras Moontree", esMX = "Sheldras Árbol Lunar", ptBR = "Sheldras Lunárvore", ruRU = "Шельдрас Лунное Древо" },
 	[3033] = { deDE = "Turak Runetotem", frFR = "Turak Runetotem", esES = "Turak Runatótem", esMX = "Turak Tótem de Runa", ptBR = "Turak Runa Totem", ruRU = "Тюрак Рунический Тотем" },
 	[3702] = { deDE = "Alanndarian Nightsong", frFR = "Alanndarian Nightsong", esES = "Alanndarian Arrullanoche", esMX = "Alanndarian Arrullanoche", ptBR = "Alanndária Noturcanto", ruRU = "Аландариан Песня Ночи" },
 	[3448] = { deDE = "Tonga Runetotem", frFR = "Tonga Runetotem", esES = "Tonga Runatótem", esMX = "Tonga Tótem de Runa", ptBR = "Tonga Runa Totem", ruRU = "Тонга Рунический Тотем" },

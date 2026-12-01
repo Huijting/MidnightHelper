@@ -19,6 +19,8 @@ for k, v in pairs({
 	-- 1 Dec 2026, riding: quest "Aprendiendo a andar" (Wowhead Forever esMX; esES "Lecciones de monta"), Honored =
 	-- "Honorable" (GlobalStrings FACTION_STANDING_LABEL6 esMX 71139; esES "Honrado").
 	FCITY_SUB_RIDING = "Los instructores de equitación de tu bando, el más cercano primero. Cada raza tiene el suyo; el tuyo está marcado y te da la misión «Aprendiendo a andar» desde el nivel 40. Tu primera montura es gratis en el vendedor de monturas que está a su lado.",
+	-- 1 Dec 2026, stable: "espacio" instead of esES "hueco" (same choice as ForeverHowToPlay_esMX.lua's hunter text).
+	FCITY_SUB_STABLE = "Los maestros de establos de tu bando, el más cercano primero. Aquí dejas una mascota en el establo y compras espacios en el establo. ¿Quieres domesticar otro animal? Deja primero tu mascota en el establo (Retirar mascota no basta). Y deja un espacio libre: lo necesitas para aprender una habilidad de un animal salvaje.",
 	FDONOW_RIDE_SAVE_FMT = "En el nivel 40 puedes aprender a montar (%s). Cuesta unos 100 de oro (90 en Honorable con la facción de tu raza): empieza a ahorrar ya.",
 	FDONOW_RIDE_FMT = "Aprende a montar: %s con el instructor de equitación de tu raza en %s (misión «Aprendiendo a andar»). Unos 100 de oro, 90 en Honorable con la facción de tu raza. Tu primera montura es gratis en el vendedor de monturas que está a su lado.",
 	FDONOW_RIDE_ANY_FMT = "Aprende a montar: %s con un instructor de equitación. Unos 100 de oro, 90 en Honorable con la facción de tu raza. Tu primera montura es gratis en el vendedor de monturas que está a su lado.",

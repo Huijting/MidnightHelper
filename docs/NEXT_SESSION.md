@@ -28,18 +28,27 @@ Stand (bijwerken bij elke commit):
     (GEMETEN); het pack gebruikt meest de tweede. Welke het esES-beroepenvenster toont = niet gemeten (in-game:
     GetProfessionInfo-naam op een esES-client). frFR 129 én 2942 = "Secourisme", dus daar was het zeker.
   - Earth Shock rank 1 als goedkope interrupt: alleen testpunt (TESTLIJST 1 dec), nog niets gebouwd.
-- 📋 OPEN, KLAAR VOOR EEN OPVOLGER (Sparrings volgorde):
-  1. Lijst 7 punt 1: pijl naar pet-/demon-/portal-trainers + Find-categorieën. ForeverTrainer.lua r.~1150
-     `not node.kind` en ForeverTrainerSpots.lua (kop: "Pet/demon/portal trainers left out") slaan ze over. Aanpak:
-     eigen lijst met npc-id's + plek (Wowhead Forever-tooltip via `run gamedata npc <id> --game forever`, Zygor als
-     controle; coördinaat-regel), dan een `kind` per rij en de pijl/Find laten kiezen op class-behoefte (Hunter →
-     pet trainer, Warlock → demon trainer, Mage → portal trainer van je eigen stad). ID's: portal 2485, 2489, 4165,
-     5958, 2492, 5957; demon: de 8 namen in How to play WARLOCK "Your demon" (o.a. 6376, 12776, 5749); pet A 2879,
-     10090, 10089, 258930, 2878; H 3688, 10086, 10088.
-  2. Lijst 7 punt 2 en 3: Troll-warlock-ketens 20/30/40 (MHQ r.325-328 sluit uit; Spoken SP:1326 quest 1507 hele
-     Horde, SP:4805 quest 98575) en Skyborne-druid Child of Nature (H 94911, A 94912) → Moonglade 94913/94914: eerst
-     meten (mh-research), dan bouwen onder de vaste ja.
-  Controlerondes per class: later (Sparring), niet vandaag.
+- ✅ GEBOUWD (Bouwchat 01-12 (5), Robs go via Sparring "tot je echt helemaal niet meer verder kan"), NIET in het spel
+  gezien: testpunten TESTLIJST "1 dec (avond)".
+  1. Lijst 7 punt 1 + Hunter 10: Find kreeg 4 categorieën, elk alleen voor de class die ze nodig heeft
+     (ForeverVendors.lua CATS `classes`): Pet Trainer + Stable Master (Hunter), Demon Trainer (Warlock), Portal Trainer
+     (Mage). Ook in "Which city?" (ForeverCityServiceRows). Aliassen `/mh vendor pet|stablemaster|demon|portal`. Data:
+     ForeverCitySpots.lua kinds pettrainer (17), demontrainer (12), portaltrainer (6), stable (46), GEMETEN mh-research
+     1 dec (Wowhead Forever-tooltip, spawn-midden, Zygor NPCData-controle; HandyNotes_ClassTrainers alleen vergeleken).
+     Categorienamen = NPC-ondertitel per taal (Wowhead per locale GEMETEN, niet in de client). De class-trainer-pijl
+     (ForeverTrainer.lua `not node.kind`) blijft ze bewust overslaan: de pijl zit nu op de Find-rij.
+     Open: geen stable master gevonden in Stonetalon Peak, Light's Hope, Valanaar/Shen'dar, Riverglades, Hyjal,
+     Azshara-dorpen; Banteazo 228176 (Moonglade) weggelaten (geen ondertitel op Wowhead); welke stad elke portal trainer
+     leert = AFGELEID (eigen stad); Penny 9982 (Redridge) 21.53 gekozen boven Zygor 26.80 (AFGELEID Forever-kaartmaat);
+     Killium 10061 side A = AFGELEID. Venster `/mh vendor` (660x480) had al meer knoppen dan hoogte (oud, niet vandaag).
+  2. Lijst 7 punt 2: Troll-warlock krijgt de Orgrimmar-ketens op 20/30/40 terug (ForeverClassQuests.lua WL_ORC =
+     ORCTROLL). Wowhead Forever zegt nu "Orc, Undead, Troll" op 1507-1513/1515, 6560x, 2996/3001/180x, 3631 (GEMETEN).
+     Bijvangst, niet aangepast: imp 1485 / voidwalker 1501+1504 race-masks verschillen per bron (SP/QDB/WH).
+  3. Lijst 7 punt 3: Skyborne-druid keten "moonglade" (spell 18960): H 94911 Muln Earthfury → Turak → 94913 → Dendrite;
+     A 94912 Alfina Nightgaze → Sheldras → 94914 → Dendrite. 94912 → 94914 en "leert Teleport: Moonglade" = AFGELEID.
+     NPC_NAMES voor 259118/270459/5504 in 6 talen GEMETEN (Turak als controle).
+  Controlerondes per class: later (Sparring), niet vandaag. ⚠️ Releasepoort: de nieuwe Find-teksten (SUB_*) en de
+  ketens zijn class-teksten → class_check + controleronde vóór een release.
 - ✅ STAP 4 GEBOUWD (Bouwchat 01-12 (4)): Warrior/Rogue/Shaman/Druid-gaten + COMMON "healing potions via First Aid" in
   ForeverHowToPlay.lua (korte blokken), uit `C:\Users\RobHu\Tools\verhuizing\GATEN_WAR_ROGUE_2026-12-01.md` en
   `...\GATEN_SHAM_DRUID_2026-12-01.md`. Fout gerepareerd: Rogue "You move at half speed" gold alleen rank 1 (DB2

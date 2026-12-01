@@ -65,6 +65,14 @@ local CATS = {
 	-- 1 Dec 2026 (Sparring 01-12, beginners' questions general 1, Rob's go for the queue): riding trainers, one per race
 	-- (kind "riding" in ForeverCitySpots.lua). Your own race's trainer is marked (FCITY_RIDING_YOURS).
 	{ key = "riding", svc = "riding", label = "FCITY_CAT_RIDING" },
+	-- 1 Dec 2026 (Sparring 01-12, beginners' questions list 7 point 1 and Hunter 10; Rob's go for the queue): the class
+	-- trainers the class-trainer arrow leaves out on purpose (ForeverTrainer.lua: they teach no class spells), each only
+	-- for the class that needs them. Rows: kind "pettrainer" / "stable" / "demontrainer" / "portaltrainer" in
+	-- ForeverCitySpots.lua. The category name is the NPC subtitle in this client's language (measured, see the locales).
+	{ key = "pettrainer", svc = "pettrainer", label = "FCITY_CAT_PETTRAINER", classes = { HUNTER = true } },
+	{ key = "stable", svc = "stable", label = "FCITY_CAT_STABLE", classes = { HUNTER = true } },
+	{ key = "demontrainer", svc = "demontrainer", label = "FCITY_CAT_DEMONTRAINER", classes = { WARLOCK = true } },
+	{ key = "portaltrainer", svc = "portaltrainer", label = "FCITY_CAT_PORTALTRAINER", classes = { MAGE = true } },
 	-- 18 Nov 2026 (Rob: "ik ben nu op zoek naar de zeppelins in ogrimar … net zoals flight masters … HELP !!!" → "ja"):
 	-- travel. transport = every boat/zeppelin/tram/portal stop (ForeverTravel.lua ns.ForeverTravelTransportSpots);
 	-- flight = the flight masters (kind "flight" in ForeverCitySpots.lua). Their own heading "Travel" in Find.
@@ -78,7 +86,7 @@ end
 local ALIASES = { pole = "fishing", fish = "fishing", pick = "mining", knife = "skinning", smith = "hammer",
 	blacksmithing = "hammer", flint = "tinder", tools = "thief", goods = "general", ah = "auction",
 	mailbox = "mail", innkeeper = "inn", reagents = "reagent", arrow = "arrows", bullet = "bullets", writ = "writs",
-	ride = "riding" }
+	ride = "riding", pet = "pettrainer", stablemaster = "stable", demon = "demontrainer", portal = "portaltrainer" }
 
 --- "Skyborne" for both Skyborne races (ids 95/96, like ForeverClassQuests.lua RaceToken), else UnitRace's token.
 local function MyRace()
@@ -663,31 +671,39 @@ function ns.ForeverCityServiceRows(key)
 		return d, mine
 	end
 	local rows = {}
-	local ORDER = { "inn", "bank", "auction", "mail", "repair", "flight", "transport" }
+	-- 1 Dec 2026: the pet / stable / demon / portal rows too, only for the class that needs them (their `classes`).
+	local ORDER = { "inn", "bank", "auction", "mail", "repair", "pettrainer", "stable", "demontrainer", "portaltrainer",
+		"flight", "transport" }
+	local _, myToken = UnitClass("player")
 	for _, k in ipairs(ORDER) do
 		local c = CAT_BY_KEY[k]
-		local what = CatName(c)
-		local list = List(c)
-		local best, bestScore
-		for _, e in ipairs(list) do
-			local d, mine = Near(e.v.map, e.v.x, e.v.y)
-			if d then
-				local e2 = { v = e.v, dist = mine }
-				if k == "transport" then
-					rows[#rows + 1] = { e = e2, what = what, svc = c.svc, name = e.v.name or what, why = e.v.note }
-				else
-					-- The one nearest to THIS town's inn (not to you: in The Barrens the Crossroads flight master is nearer to
-				-- you than Ratchet's, and it is not Ratchet's).
-				local score = d
-					if not bestScore or score < bestScore then
-						best, bestScore = e2, score
+		if c.classes and not c.classes[myToken] then
+			c = nil
+		end
+		if c then
+			local what = CatName(c)
+			local list = List(c)
+			local best, bestScore
+			for _, e in ipairs(list) do
+				local d, mine = Near(e.v.map, e.v.x, e.v.y)
+				if d then
+					local e2 = { v = e.v, dist = mine }
+					if k == "transport" then
+						rows[#rows + 1] = { e = e2, what = what, svc = c.svc, name = e.v.name or what, why = e.v.note }
+					else
+						-- The one nearest to THIS town's inn (not to you: in The Barrens the Crossroads flight master is nearer
+						-- to you than Ratchet's, and it is not Ratchet's).
+						local score = d
+						if not bestScore or score < bestScore then
+							best, bestScore = e2, score
+						end
 					end
 				end
 			end
-		end
-		if best then
-			rows[#rows + 1] = { e = best, what = what, svc = c.svc, name = what,
-				who = best.v.name, neutral = best.v.neutral }
+			if best then
+				rows[#rows + 1] = { e = best, what = what, svc = c.svc, name = what,
+					who = best.v.name, neutral = best.v.neutral }
+			end
 		end
 	end
 	local out = {}

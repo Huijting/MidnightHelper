@@ -28,6 +28,17 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 1 dec 2026 (avond) — Forever: Find → Pet Trainer, Stable Master, Demon Trainer, Portal Trainer; class quests Troll warlock + Skyborne druid
+- Tag + commit:   geen tag (zie git log 1 dec: "pet/demon/portal trainers and stable masters")
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, niet getest)
+- Speler ziet:    Forever: Find heeft voor Hunters "Pet Trainer" en "Stable Master", voor Warlocks "Demon Trainer", voor
+                  Mages "Portal Trainer" (de dichtstbijzijnde eerst, met de pijl); ook in het stads-overzicht. Troll
+                  warlocks krijgen de class quests op 20/30/40; Skyborne druids een Teleport: Moonglade-keten op 10.
+- Knoplabels:     FCITY_CAT_PETTRAINER, FCITY_CAT_STABLE, FCITY_CAT_DEMONTRAINER, FCITY_CAT_PORTALTRAINER
+- Commando's:     /mh vendor pet, /mh vendor stablemaster, /mh vendor demon, /mh vendor portal, /mh classquest
+- Spel:           Forever
+
 ## 1 dec 2026 — Forever: rijden op 40 (Find → Riding Trainers) + Undead paladin Charger-keten
 - Tag + commit:   geen tag (zie git log 1 dec: "Undead paladin Forsaken Charger" en "riding at 40")
 - Status:         alleen op main

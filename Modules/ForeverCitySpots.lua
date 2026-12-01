@@ -311,6 +311,101 @@ ns.FOREVER_CITY_SPOTS = {
 	{ kind = "riding", npc = 4773, name = "Velma Warnam", tag = "Undead Horse Riding Instructor", race = "Scourge", side = "H", map = 1420, x = 60.09, y = 52.56 }, -- Brill, Tirisfal Glades; quest 97203
 	{ kind = "riding", npc = 3690, name = "Kar Stormsinger", tag = "Kodo Riding Instructor", race = "Tauren", side = "H", map = 1412, x = 46.77, y = 61.98 }, -- Bloodhoof Village, Mulgore; quest 97204
 	{ kind = "riding", npc = 265756, name = "Genn Fairweather", tag = "Stablemaster and Riding Trainer", race = "Skyborne", side = "both", map = 2521, x = 53.83, y = 81.33 }, -- Zephras Isle; both Skyborne races; quest 97205
+	-- Pet / demon / portal trainers and stable masters (kinds "pettrainer", "demontrainer", "portaltrainer", "stable"),
+	-- 1 Dec 2026 (Sparring 01-12 list 7 point 1, Hunter 10; Rob's go for the queue). mh-research 1 Dec: name, subtitle,
+	-- zone and every spawn from the Wowhead Forever tooltip (tools/gamedata.py), x,y = the middle of the spawns, uiMap from
+	-- DB2 UiMapAssignment 1.60.1.71139; each checked against Zygor Forever NPCData (all within 0.85 unless noted). side =
+	-- Wowhead's faction line (AFGELEID: Stormwind/Ironforge/Darnassus/Gnomeregan = A, Orgrimmar/Undercity/Thunder Bluff/
+	-- Darkspear = H, Booty Bay/Gadgetzan/Ratchet/Everlook/Cenarion Circle = both; else Zygor's side). HandyNotes_ClassTrainers
+	-- (All Rights Reserved) was only compared: it has the same 6 + 17 + 12 trainers, no stable masters. Nothing copied.
+	-- Portal trainers: which city's spells each teaches is not in DB2 or the tooltip (AFGELEID: his own city).
+	{ kind = "portaltrainer", npc = 2485, name = "Larimaine Purdue", tag = "Portal Trainer", side = "A", map = 1453, x = 50.20, y = 86.00 },
+	{ kind = "portaltrainer", npc = 2489, name = "Milstaff Stormeye", tag = "Portal Trainer", side = "A", map = 1455, x = 25.56, y = 7.72 },
+	{ kind = "portaltrainer", npc = 4165, name = "Elissa Dumas", tag = "Portal Trainer", side = "A", map = 1457, x = 40.40, y = 82.08 },
+	{ kind = "portaltrainer", npc = 5958, name = "Thuul", tag = "Portal Trainer", side = "H", map = 1454, x = 38.50, y = 85.55 },
+	{ kind = "portaltrainer", npc = 2492, name = "Lexington Mortaim", tag = "Portal Trainer", side = "H", map = 1458, x = 84.13, y = 16.07 },
+	{ kind = "portaltrainer", npc = 5957, name = "Birgitte Cranston", tag = "Portal Trainer", side = "H", map = 1456, x = 22.25, y = 17.25 }, -- faction line says Undercity; she stands in Thunder Bluff
+	-- Pet trainers (none found in the Undercity: AFGELEID, an empty search proves nothing).
+	{ kind = "pettrainer", npc = 2879, name = "Karrina Mekenda", tag = "Pet Trainer", side = "A", map = 1453, x = 67.47, y = 36.60 },
+	{ kind = "pettrainer", npc = 10090, name = "Belia Thundergranite", tag = "Pet Trainer", side = "A", map = 1455, x = 70.50, y = 85.10 },
+	{ kind = "pettrainer", npc = 10089, name = "Silvaria", tag = "Pet Trainer", side = "A", map = 1457, x = 42.20, y = 8.60 },
+	{ kind = "pettrainer", npc = 258930, name = "Isaac Chan", tag = "Pet Trainer", side = "A", map = 1429, x = 41.67, y = 66.47 }, -- Goldshire; Zygor guide 0.16
+	{ kind = "pettrainer", npc = 2878, name = "Peria Lamenur", tag = "Pet Trainer", side = "A", map = 1426, x = 46.60, y = 54.00 },
+	{ kind = "pettrainer", npc = 3306, name = "Keldas", tag = "Pet Trainer", side = "A", map = 1438, x = 56.70, y = 59.50 },
+	{ kind = "pettrainer", npc = 3545, name = "Claude Erksine", tag = "Pet Trainer", side = "A", map = 1432, x = 82.20, y = 62.60 },
+	{ kind = "pettrainer", npc = 3698, name = "Bolyun", tag = "Pet Trainer", side = "A", map = 1440, x = 18.00, y = 60.00 },
+	{ kind = "pettrainer", npc = 4320, name = "Caelyb", tag = "Pet Trainer", side = "A", map = 1440, x = 49.80, y = 67.00 },
+	{ kind = "pettrainer", npc = 543, name = "Nalesette Wildbringer", tag = "Pet Trainer", side = "A", map = 1448, x = 62.20, y = 24.20 },
+	{ kind = "pettrainer", npc = 3688, name = "Reban Freerunner", tag = "Pet Trainer", side = "H", map = 1412, x = 46.80, y = 59.50 }, -- 2nd Wowhead group 47.6,55.5 (Classic map size, AFGELEID); Zygor 0.18 from this one
+	{ kind = "pettrainer", npc = 10086, name = "Hesuwa Thunderhorn", tag = "Pet Trainer", side = "H", map = 1456, x = 54.40, y = 83.33 },
+	{ kind = "pettrainer", npc = 10088, name = "Xao'tsu", tag = "Pet Trainer", side = "H", map = 1454, x = 66.47, y = 15.20 },
+	{ kind = "pettrainer", npc = 3620, name = "Harruk", tag = "Pet Trainer", side = "H", map = 1411, x = 52.00, y = 43.50 },
+	{ kind = "pettrainer", npc = 3622, name = "Grokor", tag = "Pet Trainer", side = "H", map = 1435, x = 47.10, y = 52.70 },
+	{ kind = "pettrainer", npc = 3624, name = "Zudd", tag = "Pet Trainer", side = "H", map = 1434, x = 31.20, y = 28.80 },
+	{ kind = "pettrainer", npc = 254411, name = "Quel'dora Quickgale", tag = "Pet Trainer", side = "both", map = 2521, x = 59.60, y = 72.50 }, -- Zephras Isle; no faction line (both = AFGELEID); Zygor guide 0.03
+	-- Demon trainers (they sell the Grimoires). One per warlock trainer town; none found at Stonard (Kartosh).
+	{ kind = "demontrainer", npc = 5815, name = "Kurgul", tag = "Demon Trainer", side = "H", map = 1454, x = 47.50, y = 47.20 },
+	{ kind = "demontrainer", npc = 6027, name = "Kitha", tag = "Demon Trainer", side = "H", map = 1411, x = 54.53, y = 41.47 },
+	{ kind = "demontrainer", npc = 12776, name = "Hraug", tag = "Demon Trainer", side = "H", map = 1411, x = 40.60, y = 68.40 },
+	{ kind = "demontrainer", npc = 5750, name = "Gina Lang", tag = "Demon Trainer", side = "H", map = 1420, x = 61.60, y = 52.50 },
+	{ kind = "demontrainer", npc = 5749, name = "Kayla Smithe", tag = "Demon Trainer", side = "H", map = 1420, x = 30.80, y = 66.40 },
+	{ kind = "demontrainer", npc = 5753, name = "Martha Strain", tag = "Demon Trainer", side = "H", map = 1458, x = 85.60, y = 15.55 },
+	{ kind = "demontrainer", npc = 5520, name = "Spackle Thornberry", tag = "Demon Trainer", side = "A", map = 1453, x = 39.53, y = 84.53 },
+	{ kind = "demontrainer", npc = 6374, name = "Cylina Darkheart", tag = "Demon Trainer", side = "A", map = 1429, x = 44.40, y = 66.00 },
+	{ kind = "demontrainer", npc = 6373, name = "Dane Winslow", tag = "Demon Trainer", side = "A", map = 1429, x = 50.00, y = 42.60 },
+	{ kind = "demontrainer", npc = 6328, name = "Dannie Fizzwizzle", tag = "Demon Trainer", side = "A", map = 1426, x = 47.20, y = 53.50 },
+	{ kind = "demontrainer", npc = 6376, name = "Wren Darkspring", tag = "Demon Trainer", side = "A", map = 1426, x = 28.80, y = 66.20 },
+	{ kind = "demontrainer", npc = 6382, name = "Jubahl Corpseseeker", tag = "Demon Trainer", side = "A", map = 1455, x = 53.13, y = 6.80 }, -- Zygor NPCData 0.85; Zygor's guide says 50.35,5.66 (3.0 off, the outlier)
+	-- Stable masters (Zygor's "Stable Master" list, each measured on Wowhead). Left out: 13616/13617 (Alterac Valley) and
+	-- 228176 Banteazo (Moonglade: Wowhead shows no subtitle). Not found yet at Stonetalon Peak, Light's Hope Chapel,
+	-- Valanaar/Shen'dar Village, the Riverglades, Mount Hyjal and Azshara's new towns. Genn Fairweather (Zephras Isle) is
+	-- "Stablemaster and Riding Trainer": a riding row above, and a stable row here.
+	{ kind = "stable", npc = 6749, name = "Erma", tag = "Stable Master", side = "A", map = 1429, x = 43.17, y = 65.73 },
+	{ kind = "stable", npc = 9977, name = "Sylista", tag = "Stable Master", side = "A", map = 1453, x = 42.47, y = 64.03 },
+	{ kind = "stable", npc = 11069, name = "Jenova Stoneshield", tag = "Stable Master", side = "A", map = 1453, x = 67.00, y = 37.50 },
+	{ kind = "stable", npc = 9978, name = "Wesley", tag = "Stable Master", side = "A", map = 1424, x = 50.40, y = 58.53 },
+	{ kind = "stable", npc = 9980, name = "Shelby Stoneflint", tag = "Stable Master", side = "A", map = 1426, x = 46.90, y = 52.50 },
+	{ kind = "stable", npc = 9982, name = "Penny", tag = "Stable Master", side = "A", map = 1433, x = 21.53, y = 46.53 }, -- two Wowhead groups (21.5 / 26.6); Zygor 26.80 fits the Classic map size, like the Redridge shift of 5.1 above: 21.53 = Forever size (AFGELEID)
+	{ kind = "stable", npc = 9984, name = "Ulbrek Firehand", tag = "Stable Master", side = "A", map = 1455, x = 69.50, y = 83.65 },
+	{ kind = "stable", npc = 9989, name = "Lina Hearthstove", tag = "Stable Master", side = "A", map = 1432, x = 34.37, y = 47.80 },
+	{ kind = "stable", npc = 10045, name = "Kirk Maxwell", tag = "Stable Master", side = "A", map = 1436, x = 53.00, y = 53.00 },
+	{ kind = "stable", npc = 10046, name = "Bethaine Flinthammer", tag = "Stable Master", side = "A", map = 1437, x = 10.50, y = 59.50 },
+	{ kind = "stable", npc = 10047, name = "Michael", tag = "Stable Master", side = "A", map = 1445, x = 66.00, y = 45.50 }, -- Theramore; side from Zygor
+	{ kind = "stable", npc = 10051, name = "Seriadne", tag = "Stable Master", side = "A", map = 1438, x = 56.60, y = 59.50 },
+	{ kind = "stable", npc = 10052, name = "Maluressian", tag = "Stable Master", side = "A", map = 1440, x = 36.50, y = 50.50 },
+	{ kind = "stable", npc = 10056, name = "Alassin", tag = "Stable Master", side = "A", map = 1457, x = 39.56, y = 9.96 },
+	{ kind = "stable", npc = 10059, name = "Antarius", tag = "Stable Master", side = "A", map = 1444, x = 31.50, y = 43.20 },
+	{ kind = "stable", npc = 10061, name = "Killium Bouldertoe", tag = "Stable Master", side = "A", map = 1425, x = 14.40, y = 45.40 }, -- Aerie Peak; faction Wildhammer Clan, Zygor says both: A = AFGELEID (Aerie Peak's flight master is Alliance only, DB2)
+	{ kind = "stable", npc = 10062, name = "Steven Black", tag = "Stable Master", side = "A", map = 1431, x = 74.00, y = 46.40 },
+	{ kind = "stable", npc = 10085, name = "Jaelysia", tag = "Stable Master", side = "A", map = 1439, x = 37.40, y = 44.20 },
+	{ kind = "stable", npc = 11104, name = "Shelgrayn", tag = "Stable Master", side = "A", map = 1443, x = 65.50, y = 7.80 },
+	{ kind = "stable", npc = 251953, name = "Talia Softglen", tag = "Stable Master", side = "A", map = 1416, x = 19.60, y = 70.09 }, -- Dalaran; Wowhead has no spawn: place from Zygor only
+	{ kind = "stable", npc = 9976, name = "Tharlidun", tag = "Stable Master", side = "H", map = 1417, x = 73.80, y = 33.20 },
+	{ kind = "stable", npc = 9979, name = "Sarah Goode", tag = "Stable Master", side = "H", map = 1421, x = 43.50, y = 41.20 },
+	{ kind = "stable", npc = 9981, name = "Sikwa", tag = "Stable Master", side = "H", map = 1413, x = 51.60, y = 29.60 },
+	{ kind = "stable", npc = 9983, name = "Kelsuwa", tag = "Stable Master", side = "H", map = 1413, x = 45.20, y = 58.50 },
+	{ kind = "stable", npc = 9986, name = "Shyrka Wolfrunner", tag = "Stable Master", side = "H", map = 1444, x = 74.50, y = 43.30 },
+	{ kind = "stable", npc = 9987, name = "Shoja'my", tag = "Stable Master", side = "H", map = 1411, x = 52.00, y = 41.80 },
+	{ kind = "stable", npc = 9988, name = "Xon'cha", tag = "Stable Master", side = "H", map = 1454, x = 70.00, y = 15.00 },
+	{ kind = "stable", npc = 10048, name = "Gereck", tag = "Stable Master", side = "H", map = 1442, x = 47.80, y = 61.20 },
+	{ kind = "stable", npc = 10049, name = "Hekkru", tag = "Stable Master", side = "H", map = 1435, x = 45.50, y = 54.65 },
+	{ kind = "stable", npc = 10050, name = "Seikwa", tag = "Stable Master", side = "H", map = 1412, x = 46.00, y = 63.50 }, -- 2nd Wowhead group 46.8,60.4 (Classic size?, AFGELEID)
+	{ kind = "stable", npc = 10053, name = "Anya Maulray", tag = "Stable Master", side = "H", map = 1458, x = 67.40, y = 38.30 },
+	{ kind = "stable", npc = 10054, name = "Bulrug", tag = "Stable Master", side = "H", map = 1456, x = 44.60, y = 59.90 },
+	{ kind = "stable", npc = 10055, name = "Morganus", tag = "Stable Master", side = "H", map = 1420, x = 60.00, y = 52.20 },
+	{ kind = "stable", npc = 10057, name = "Theodore Mont Claire", tag = "Stable Master", side = "H", map = 1424, x = 62.20, y = 19.80 },
+	{ kind = "stable", npc = 10058, name = "Greth", tag = "Stable Master", side = "H", map = 1418, x = 3.67, y = 47.60 },
+	{ kind = "stable", npc = 11105, name = "Aboda", tag = "Stable Master", side = "H", map = 1443, x = 24.80, y = 68.60 },
+	{ kind = "stable", npc = 11117, name = "Awenasa", tag = "Stable Master", side = "H", map = 1441, x = 45.80, y = 51.00 },
+	{ kind = "stable", npc = 14741, name = "Huntsman Markhor", tag = "Stable Master", side = "H", map = 1425, x = 79.00, y = 79.50 }, -- Revantusk; side from Zygor
+	{ kind = "stable", npc = 15131, name = "Qeeju", tag = "Stable Master", side = "H", map = 1440, x = 73.40, y = 61.00 },
+	{ kind = "stable", npc = 16094, name = "Durik", tag = "Stable Master", side = "H", map = 1434, x = 31.80, y = 29.40 },
+	{ kind = "stable", npc = 9985, name = "Laziphus", tag = "Stable Master", side = "both", map = 1446, x = 52.20, y = 28.00 }, -- Gadgetzan
+	{ kind = "stable", npc = 10060, name = "Grimestack", tag = "Stable Master", side = "both", map = 1434, x = 27.20, y = 77.20 }, -- Booty Bay
+	{ kind = "stable", npc = 10063, name = "Reggifuz", tag = "Stable Master", side = "both", map = 1413, x = 62.20, y = 39.20 }, -- Ratchet
+	{ kind = "stable", npc = 11119, name = "Azzleby", tag = "Stable Master", side = "both", map = 1452, x = 60.40, y = 38.00 }, -- Everlook
+	{ kind = "stable", npc = 15722, name = "Squire Leoren Mal'derath", tag = "Stable Master", side = "both", map = 1451, x = 49.20, y = 36.50 }, -- Cenarion Hold
+	{ kind = "stable", npc = 265756, name = "Genn Fairweather", tag = "Stablemaster and Riding Trainer", side = "both", map = 2521, x = 53.80, y = 81.20 }, -- Zephras Isle
 }
 
 -- The riding trainer of a race token (UnitRace; "Skyborne" for both Skyborne races), or nil. For Do this now.

@@ -25,6 +25,17 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 1 dec (avond) — FOREVER Find: pet-, demon-, portal-trainers en stable masters; Troll-warlock; Skyborne-druid (`/reload`)
+
+- [ ] Hunter: Find (in het overzicht) heeft "Pet Trainer" en "Stable Master". Klik de pijl: wijst hij naar de goede NPC?
+  Andere classes zien die knoppen niet.
+- [ ] Warlock: Find heeft "Demon Trainer". Mage: Find heeft "Portal Trainer". Pijl naar de dichtstbijzijnde van jouw kant.
+- [ ] Troll-warlock van 20+: "Your class quests" stuurt je nu naar Gan'rul Bloodeye in Orgrimmar (Succubus/Incubus), op 30
+  naar Felhunter en op 40 naar Zevrost (Felsteed). Biedt hij je de quest echt aan?
+- [ ] Skyborne-druid (level 10): "Your class quests" toont een Teleport: Moonglade-keten. Horde: Muln Earthfury (Mulgore)
+  → Turak (Thunder Bluff) → Dendrite (Moonglade). Alliance: Alfina Nightgaze (Dalaran) → Sheldras Moontree (Stormwind)
+  → Dendrite. Klopt de volgorde, en leer je echt Teleport: Moonglade?
+
 ## 1 dec — FOREVER kleine dingen: Shaman-reagents, Secourisme, Earth Shock rank 1 (`/reload`)
 
 - [ ] Shaman die Water Breathing (22) of Water Walking (28) kent: in Do this now staat onderin ook Shiny Fish Scales of
@@ -4044,6 +4055,7 @@ Warlock, `/reload`. Alles komt uit Zygor, Wowhead en de addon Spoken; niets is i
 - [ ] Troll-warlock op 20, 30 en 40: biedt Orgrimmar je de quest echt aan? (Wowhead noemt alleen Orc en Undead.)
       📝 17 nov: MH stuurt een troll daar nu NIET meer heen (keuze bouwchat na de Fable-controle). Zie je de quest wel,
       zeg het: dan zetten we het terug. `/mh classquest` met een troll van 20+ helpt.
+      📝 1 dec: TERUGGEZET. Wowhead zegt nu "Orc, Undead, Troll". Getest wordt hij in de sectie van 1 dec (bovenaan).
 - [ ] Warlock 50: Inferno via Niby the Almighty en Impsy (Felwood). Ritual of Doom (60) staat er nog niet in.
 - [ ] Dreadsteed (60): heb je bij Mor'zul drie quests tegelijk, dan noemt "Do this now" ze één voor één (eerst de
       elixirs). Pas als alle drie ingeleverd zijn, komt Arcanite.
