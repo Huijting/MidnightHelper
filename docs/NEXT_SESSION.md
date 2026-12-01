@@ -17,6 +17,17 @@ dan Warlock/Paladin/Mage/Priest-gaten, Warrior/Rogue, Shaman/Druid. Find-categor
 Riding trainer) na de tekstrondes. Growl-waarschuwing naar Forever = keuze voor Rob (PetTauntProbe.lua staat NIET in
 de Forever-toc, GEMETEN).
 Stand (bijwerken bij elke commit):
+- ✅ DEMON-KNOP (Bouwchat 01-12 (3), vaste ja, Robs test 1 dec: icoon zei "Summon Imp" terwijl hij alleen was):
+  ForeverBuffs.lua PickDemon/DemonAdvice: eigen keuze eerst; anders alleen + Voidwalker bekend + Soul Shard (item
+  6265, GEMETEN in CLIENT_NAMES_FOREVER) = Voidwalker, groep of geen shard = Imp; reden in de zin onder het icoon
+  (MBUFF_PET_WHY_SOLO/GROUP/NOSHARD, 7 talen + nl, zelf vertaald). Keuze onder nieuwe sleutel warlockDemon2: de oude
+  bewaarde ook de Imp van level 1-9. Een summon telt alleen als keuze als hij afwijkt van het advies; het advies volgen
+  wist de keuze. `/mh buffs` toont de beslissing. NIET in het spel gezien: testpunt TESTLIJST 1 dec.
+- OPEN, Robs ja via Sparring (letterlijk: "Ja, de welkomkaart is een absolute topper. En de goal [Growl] staat aan de
+  groep is ook absoluut een topper. Dus zeker doen."): welkomstkaart "5 things to know" (nieuw character) en de
+  Growl-waarschuwing op Forever. Eerst meten wat de Forever-client geeft.
+- LOOPT: tweede ronde Algemeen 3-9 + Riding (mh-research, zonder ronde 1), en gaten-check Warlock/Paladin en
+  Mage/Priest (rapporten komen in de scratchpad, worden naar `C:\Users\RobHu\Tools\verhuizing\` gekopieerd).
 - ✅ GEDAAN + gepusht (commit "Hunter beginner questions …"): F1 (Priest: Fear Ward-zin weg), F2 (Warlock: Ritual of
   Summoning herschreven), F3 (Portal Trainer), Hunter 1-9/11-15 in How to play (nieuwe sectie "Your pet", Cheetah,
   Tracking, Feign Death, Hunter's Mark-opties, 2 beginnersfouten, Improved Tracking), FWADV_HUN_4 (ammo slepen),

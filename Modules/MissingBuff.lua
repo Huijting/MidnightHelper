@@ -588,9 +588,13 @@ local frame
 local function AddTooltipExtras(tip, f)
 	local top = f and f._top
 	if top and top.pickWhy and top.pickOthers and #top.pickOthers > 0 then
-		local key = top.pickWhy == "last" and "MBUFF_TIP_PICK_LAST_FMT" or "MBUFF_TIP_PICK_FIRST_FMT"
 		tip:AddLine(" ")
-		tip:AddLine(ns:L(key):format(top.name or "?", table.concat(top.pickOthers, " / ")), 1, 0.82, 0.1, true)
+		if top.pickWhy == "rule" then -- the Forever demon advice (1 Dec 2026): the reason is already in the sentence
+			tip:AddLine(ns:L("MBUFF_TIP_PICK_RULE_FMT"):format(table.concat(top.pickOthers, " / ")), 1, 0.82, 0.1, true)
+		else
+			local key = top.pickWhy == "last" and "MBUFF_TIP_PICK_LAST_FMT" or "MBUFF_TIP_PICK_FIRST_FMT"
+			tip:AddLine(ns:L(key):format(top.name or "?", table.concat(top.pickOthers, " / ")), 1, 0.82, 0.1, true)
+		end
 	end
 	local rest = f and f._rest
 	if rest and #rest > 0 then
@@ -942,6 +946,9 @@ function ns.MissingBuffSentence(entry, inCombat)
 	local name = entry.name or ("#" .. tostring(entry.spell))
 	local ok, s = pcall(string.format, lead, name)
 	s = ok and s or name
+	if entry.whyKey then -- Forever warlock demon (1 Dec 2026): why this demon ("Alone: ..." / "No Soul Shard: ...")
+		s = s .. " " .. ns:L(entry.whyKey)
+	end
 	local click = (entry.item and not inCombat) and "MBUFF_SAY_CLICK_ITEM" or (inCombat and "MBUFF_SAY_IN_COMBAT" or "MBUFF_SAY_CLICK")
 	return s .. " " .. ns:L(click)
 end

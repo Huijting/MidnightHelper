@@ -358,6 +358,49 @@ local function ItemCount(id)
 	return (ok and tonumber(n)) or 0
 end
 
+-- Which demon to summon. 1 Dec 2026, Rob via Sparring: "als je lane [alleen] bent, dat je het beste van deze Voidwalk
+-- kan summonen" (his screenshot said "Summon Imp"); the How to play text (a9fefa2) gives the same advice.
+-- Without a pick of the player's own: alone + Voidwalker known + a Soul Shard in the bags = the Voidwalker; in a group,
+-- or no shard = the Imp (Blood Pact; costs no shard). Before 10 (no Voidwalker) simply the first demon known.
+-- The pick moved to a new key, warlockDemon2: the old key also stored the Imp summoned at levels 1-9, when there was
+-- nothing to choose, and that silenced the advice for good. A summon only counts as a pick when it is NOT what MH
+-- advised at that moment; summoning the advised demon clears the pick again (see the cast handler below).
+local SOUL_SHARD = 6265 -- item "Soul Shard"; ItemSparse wowf 71139 (see the commit)
+local function DemonAdvice(ignoreShard)
+	if BestRank("Summon Voidwalker") then
+		local imp = BestRank("Summon Imp")
+		if IsInGroup and IsInGroup() then
+			if imp then
+				return "Summon Imp", "MBUFF_PET_WHY_GROUP"
+			end
+		elseif ignoreShard or ItemCount(SOUL_SHARD) > 0 then
+			return "Summon Voidwalker", "MBUFF_PET_WHY_SOLO"
+		elseif imp then
+			return "Summon Imp", "MBUFF_PET_WHY_NOSHARD"
+		end
+	end
+	for _, name in ipairs(DEMONS) do
+		if BestRank(name) then
+			return name, nil
+		end
+	end
+	return nil
+end
+
+--- demon name, pick ("last"/"rule"/"first"), why-key for the sentence under the icon (or nil).
+local function PickDemon()
+	local last = Last().warlockDemon2
+	if last and BestRank(last) then
+		return last, "last", nil
+	end
+	local name, why = DemonAdvice(false)
+	if not name then
+		return nil
+	end
+	return name, why and "rule" or "first", why
+end
+ns.ForeverPickDemon = PickDemon -- /mh buffs and the offline check
+
 local function ItemName(id)
 	local fn = (C_Item and C_Item.GetItemNameByID) or nil
 	if fn then
@@ -614,9 +657,10 @@ function ns.GetForeverMissingBuffs()
 				Entry(out, BestRank("Revive Pet"), "MBUFF_TXT_PET_DEAD", true)
 			end
 		elseif token == "WARLOCK" and not hasPet then
-			local demon, pick = PickChoice(DEMONS, "warlockDemon")
+			local demon, pick, why = PickDemon()
 			if demon then
 				Entry(out, BestRank(demon), "MBUFF_TXT_PET", true, pick, DEMONS, demon)
+				out[#out].whyKey = why
 			end
 		end
 	end
@@ -652,7 +696,7 @@ do
 			end
 		end
 	end
-	add(DEMONS, "warlockDemon")
+	add(DEMONS, "warlockDemon2")
 end
 
 local castEv = CreateFrame("Frame")
@@ -663,7 +707,15 @@ castEv:SetScript("OnEvent", function(_, _, _, _, spellID)
 	end
 	local c = CHOICE_OF[spellID]
 	if c and ns.db then
-		Last()[c.key] = c.name
+		if c.key == "warlockDemon2" then
+			-- A pick only when there was a choice and the player did not follow MH's advice (see DemonAdvice).
+			-- The shard is already spent here, so the advice is asked without the shard test.
+			if BestRank("Summon Voidwalker") then
+				Last()[c.key] = (c.name ~= DemonAdvice(true)) and c.name or nil
+			end
+		else
+			Last()[c.key] = c.name
+		end
 	end
 end)
 
@@ -765,6 +817,12 @@ function ns.ForeverBuffsSlash(arg)
 		local d, why = PickWeaponItem(slot, token == "ROGUE", level)
 		print(("    %s: weapon type %s; %s%s"):format(slot == 16 and "main hand" or "off hand", tostring(sub), why,
 			d and (" -> button puts item " .. d.id .. " on slot " .. slot) or ""))
+	end
+	if token == "WARLOCK" then
+		local demon, pick, why = PickDemon()
+		print(("  demon: %s (why: %s%s); your own pick: %s; in a group: %s; Soul Shards (item %d): %d"):format(
+			tostring(demon), tostring(pick), why and (", " .. why) or "", tostring(Last().warlockDemon2),
+			tostring(IsInGroup and IsInGroup() or false), SOUL_SHARD, ItemCount(SOUL_SHARD)))
 	end
 	local now = ns.GetForeverMissingBuffs()
 	print(("  missing now: %d (the big icon casts the first; the small ones beside it are next)"):format(#now))

@@ -25,6 +25,17 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 1 dec — FOREVER Warlock: de buff-knop kiest de Voidwalker als je alleen bent (`/reload`)
+
+- [ ] Warlock van 10+ met de Voidwalker, ALLEEN, Soul Shard in de tas, geen demon bij je: het icoon zegt
+  "Geen pet bij je: Summon Voidwalker. Alleen: de Voidwalker vangt de klappen op." Klik = Voidwalker.
+- [ ] Zelfde, maar in een groep: "Summon Imp. In een groep: de Imp (meer health voor de hele groep)."
+- [ ] Alleen, zonder Soul Shard: "Summon Imp. Geen Soul Shard: de Imp heeft er geen nodig."
+- [ ] Roep alleen zelf een andere op (bv. de Imp of de Succubus), stuur hem weg (Dismiss): nu biedt het icoon DIE aan,
+  zonder "Alleen:"-zin. Roep daarna de Voidwalker zelf op en stuur hem weg: weer de gewone keuze.
+- [ ] `/mh buffs` op de Warlock: een regel "demon: … (why: …); your own pick: …; in a group: …; Soul Shards (item 6265): N".
+  Klopt het aantal shards met je tas?
+
 ## 1 dec — FOREVER Skill up: ook Mining, Herbalism, Skinning en Fishing (`/reload`)
 
 - [x] Een character met Mining of Herbalism: `/mh skillup`. Links staat nu ook dat beroep. Klik erop: één regel "With your
