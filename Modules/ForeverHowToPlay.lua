@@ -30,7 +30,8 @@ local COMMON = {
 - **Talent spells** get a key too. If you never pick that talent, the key stays empty. That is fine.
 - **Mana** is the blue bar under your health. Most spells cost mana. When it is empty, you cannot cast. Your mana only comes back by itself when you have not cast a spell for about 5 seconds. That is why the guides say: low on mana, use your wand for a while.
 - **Cooldown** = the wait before you can press a spell again.
-- Fixed keys, the same for every class: **T** = potion, **Shift-T** = healthstone, **G** = trinket.]] },
+- Fixed keys, the same for every class: **T** = potion, **Shift-T** = healthstone, **G** = trinket.
+- **Healing potions:** in Forever you can make them with **First Aid**, not only bandages. The First Aid trainer teaches the recipes.]] },
 	{ "Camping", [[
 - **Camping** is not a profession. Every profession can make one **camp feature**. Cooking makes the fire.
 - **Start** with the quest **The Great Outdoors**, in every starting zone.
@@ -84,6 +85,9 @@ local COMMON = {
 -- Blizzard Forever hotfixes 9/13/25 Nov, Blizzard deep dives). Left out on purpose (sources differ or not measured):
 -- Warhorse riding at 40, where the Tome/Codex drop, who teaches Teleport: Dalaran, BoP "not on the tank", frost-immune
 -- mob names, rank-1 Frostbolt and Frostbite. Soul bag levels and the reagent slot = guides only, hence "the guides say".
+-- Same day, Warrior/Rogue + COMMON First Aid potions, from GATEN_WAR_ROGUE_2026-12-01.md (same folder). Fixed: Stealth
+-- "half speed" was only rank 1 (DB2 1784-1787: -50/-40/-35/-30%). Left out: Redirect (in client data, not proven
+-- learnable), tank weapon speed (3 guides, 3 answers), "fight yellow/green" (no source). Guides differ = said so.
 local CLASSES = {
 	DRUID = {
 		{ "What it does", [[
@@ -228,8 +232,8 @@ Aspect of the Monkey on (from 4, block D) until you have Aspect of the Hawk. Hun
 	},
 	WARRIOR = {
 		{ "What it does", [[
-The Warrior fights up close with a weapon. It has three stances, and from level 10 it can tank. It does not heal itself, except with Victory Rush (level 20).
-The Warrior has **Rage** instead of mana. You get Rage when you hit and when you are hit. Outside a fight, your Rage slowly runs down to 0.]] },
+The Warrior fights up close with a weapon. It has three stances, and from level 10 it can tank. It does not heal itself, except with Victory Rush (level 20). Between fights, eat food and use bandages (learn First Aid).
+The Warrior has **Rage** instead of mana. You get Rage when you hit and when you are hit. A miss or a dodge gives no Rage. Outside a fight, your Rage slowly runs down to 0.]] },
 		{ "Stances", [[
 A **stance** is a way of fighting that you switch on with a key. You are always in one stance. Some spells only work in one or two stances. MH's keys switch by themselves: in another stance, the same key casts another spell. If a key has nothing for your stance, it does nothing (no error).
 - **Battle Stance** (1): your stance for normal fighting.
@@ -241,18 +245,18 @@ A **stance** is a way of fighting that you switch on with a key. You are always 
 - **1** = Heroic Strike (level 1): for Rage you have left over, in every stance. It costs 15 Rage and replaces your next normal swing, and that swing then gives no Rage. A fight starts with 0 Rage: your normal swings give it.
 - **Ctrl-1** = Battle Stance (1): turn it on and leave it on.
 - **Shift-X** = Battle Shout (1): a buff. A **buff** is a good effect on you or a friend. Put it on before a fight if you still have Rage; if not, early in the fight.
-- **R** = Charge (4): run to an enemy to start a fight. It works in Battle Stance only, and not once you are already fighting.
+- **R** = Charge (4): run to an enemy to start a fight. It works in Battle Stance only, and not once you are already fighting. It works from 8 to 25 yards: closer than 8 yards it does not work, so just attack.
 - **Shift-Z** = Rend (4): a **bleed**: damage over a few seconds. Battle and Defensive Stance.
 - **Shift-1** = Thunder Clap (6): hits several enemies at once. Battle and Defensive Stance. Cooldown 6 seconds.
-- **V** = Hamstring (8): slows the enemy a lot for 15 seconds. Battle and Berserker Stance.
+- **V** = Hamstring (8): slows the enemy a lot for 15 seconds. Battle and Berserker Stance. Use it when an enemy turns to run away, so it cannot bring friends back.
 - **F1** = Bloodrage (10): gives you Rage right away and a bit more over a few seconds. It costs about a fifth of your health. Cooldown 1 minute.
-- **Level 10, Defensive Stance** (from a quest): **Ctrl-2** turns it on. The same quest gives **5** = Sunder Armor and, in Defensive Stance, **F** = Taunt. **Taunt** = make the enemy attack you. Cooldown 8 seconds.
+- **Level 10, Defensive Stance** (from a quest): **Ctrl-2** turns it on. The same quest gives **5** = Sunder Armor and, in Defensive Stance, **F** = Taunt. **Taunt** = make the enemy attack you. Cooldown 8 seconds. Taunt holds the enemy for only 3 seconds: hit it right away to keep it.
 - Shoot Bow, Shoot Gun, Shoot Crossbow and Throw go on your own Alt keys (block D). You get the one that fits your ranged weapon. Use it to **pull**: hit one enemy from far away, so it comes to you.]] },
 		{ "Simple order", [[
 Battle Stance on (Ctrl-1), Battle Shout (Shift-X). Charge (R) in. Rend (Shift-Z). Rage left over? Heroic Strike (1). Several enemies? Thunder Clap (Shift-1).]] },
 		{ "What comes later", [[
-- 12: Overpower on 2 (Battle Stance; after the enemy dodges), Shield Bash on E: your **interrupt** (it stops an enemy's spell).
-- 14: Revenge on 2 (Defensive Stance), Demoralizing Shout on Shift-2. 16: Mocking Blow on F (Battle Stance), Shield Block on Z (Defensive Stance). 18: Disarm on V (Defensive Stance).
+- 12: Overpower on 2 (Battle Stance; after the enemy dodges; with the Arms talent **Bloodthrill**, also sometimes while your Rend is on the enemy), Shield Bash on E: your **interrupt** (it stops an enemy's spell).
+- 14: Revenge on 2 (Defensive Stance), Demoralizing Shout on Shift-2 (enemies near you hit weaker up close, for 45 seconds; guides differ: every fight, or only against enemies that hit hard). 16: Mocking Blow on F (Battle Stance), Shield Block on Z (Defensive Stance). 18: Disarm on V (Defensive Stance).
 - 20: Cleave on Shift-4, Slam on Shift-C, Victory Rush on F2 (only in the 20 seconds after you kill an enemy that gives XP; it heals you a bit; cooldown 30 seconds), Retaliation on C (Battle Stance). 22: Intimidating Shout on Shift-Q. 24: Execute on 4 (Battle and Berserker Stance; only when the enemy is at 20% health or less).
 - 26: Challenging Shout on Shift-F. 28: Shield Wall on C (Defensive Stance).
 - 30: Berserker Stance on Ctrl-3. In it: Intercept on R, Berserker Rage on Shift-V. 36: Whirlwind on 2 (Berserker). 38: Pummel on E (Berserker). 50: Recklessness on Q (Berserker).
@@ -269,9 +273,10 @@ Battle Stance on (Ctrl-1), Battle Shout (Shift-X). Charge (R) in. Rend (Shift-Z)
 	ROGUE = {
 		{ "What it does", [[
 The Rogue fights up close with fast hits. It can sneak up on enemies unseen, and it has many ways to stop an enemy for a moment.
-The Rogue has **Energy** instead of mana. Energy fills up by itself, fast: an empty bar is full again in about 10 seconds.]] },
+The Rogue has **Energy** instead of mana. Energy fills up by itself, fast: an empty bar is full again in about 10 seconds.
+The Rogue does not heal itself. Between fights, eat food and use bandages (learn First Aid). You need no water.]] },
 		{ "Stealth and finishers", [[
-**Stealth** (level 1, Shift-R) makes you hard to see. You move at half speed. Some attacks only work from Stealth: they are your **openers**, the first hit of a fight. In Stealth, MH's keys switch by themselves:
+**Stealth** (level 1, Shift-R) makes you hard to see. You move slower: at half speed at first, a little less slow from 20, 40 and 60. Some attacks only work from Stealth: they are your **openers**, the first hit of a fight. In Stealth, MH's keys switch by themselves:
 - **1** becomes Garrote (14), **2** becomes Ambush (18), **V** becomes Cheap Shot (26), **Shift-Q** becomes Sap (10), **F** becomes Pick Pocket (4).
 - Before you know the Stealth spell, the key just keeps its normal spell.
 Hits like Sinister Strike give you **combo points** (up to 5). A **finisher** is a hit that uses all your combo points: Eviscerate (**4**), Slice and Dice (**Shift-4**) and Rupture (**5**). More points make it stronger.]] },
@@ -281,8 +286,8 @@ Hits like Sinister Strike give you **combo points** (up to 5). A **finisher** is
 - **Shift-R** = Stealth (1): sneak. Press it again to leave Stealth. After you leave Stealth, you cannot go back in for 10 seconds.
 - **Shift-2** = Throw (1): a ranged throw. You need a throwing weapon (like throwing knives) in your ranged slot. With a gun, bow or crossbow equipped, the key shoots that instead.
 - **2** = Backstab (4): a strong hit. You need a dagger, and you must stand behind the enemy.
-- **F** = Pick Pocket (4): in Stealth only. It steals from the enemy.
-- **Shift-Q** = Gouge (6): stops one enemy for a moment. Any damage breaks it. That kind of spell is called **CC** (crowd control).
+- **F** = Pick Pocket (4): in Stealth only. It steals from the enemy: coins, and sometimes a locked box to practise Lockpicking on.
+- **Shift-Q** = Gouge (6): stops one enemy for 4 seconds. The enemy must face you. Any damage breaks it, also your bleeds and poisons. It gives 1 combo point. That kind of spell is called **CC** (crowd control).
 - **Z** = Evasion (8): you dodge many more attacks for 15 seconds. Cooldown 5 minutes.
 - **Shift-4** = Slice and Dice (10): your second finisher.
 - **R** = Sprint (10): run fast.
@@ -290,13 +295,14 @@ Hits like Sinister Strike give you **combo points** (up to 5). A **finisher** is
 - **F4** = your race's heal over time, if it has one: Cannibalize (Undead; only near a Humanoid or Undead corpse), Rapid Regeneration (Troll; stops when you move, act or take damage), Read Leyline (High Order Skyborne).
 - **Shift-E** = your race spell (for example Shadowmeld for a Night Elf, Blood Fury for an Orc).]] },
 		{ "Simple order", [[
-Stealth (Shift-R) and walk up to the enemy. Sinister Strike (1) a few times (with a dagger and behind the enemy: Backstab (2) instead), then Eviscerate (4). From level 10: keep Slice and Dice (Shift-4) up.]] },
+Stealth (Shift-R) and walk up to the enemy (most guides say: Stealth only for strong enemies; just walk up to weak ones). Sinister Strike (1) a few times (with a dagger and behind the enemy: Backstab (2) instead), then Eviscerate (4). From level 10: keep Slice and Dice (Shift-4) up.]] },
 		{ "What comes later", [[
 - 12: Kick on E: your **interrupt** (it stops an enemy's spell). 14: Expose Armor on Shift-Z, Garrote on 1 in Stealth.
-- 16: Feint on F (outside Stealth). It lowers your **threat**: how much the enemy wants to attack you. Pick Lock (block D).
+- 16: Feint on F (outside Stealth). It lowers your **threat**: how much the enemy wants to attack you. Pick Lock (block D). The guides say your Lockpicking goes up to 5 times your level.
 - 18: Ambush on 2 in Stealth (dagger, from behind). 20: Rupture on 5. Poisons (from a quest; see below).
-- 22: Distract on Shift-F, Vanish on X (your escape; each use costs a Flash Powder, an item in your bags). 24: Shank on Shift-3 (a hit with your off-hand weapon, so you need a weapon in each hand; cooldown 10 seconds; gives 15 Energy back).
-- 26: Cheap Shot on V in Stealth: a **stun** (the enemy cannot move or act for a few seconds). 30: Kidney Shot on V outside Stealth. Disarm Trap (block D). 34: Blind on Shift-V (costs a Blinding Powder).
+- The poison quest starts at 20; guides say 22 is safer. It has a locked chest: get Lockpicking to about 75-80 first (guides differ). Careful: the quest can give you **Touch of Zanzil**, a poison that makes your Stealth much weaker for 7 days. Anything that cures poison removes it. The quest also gives Recipe: Thistle Tea (Cooking 60): it gives you 100 Energy at once, cooldown 5 minutes.
+- 22: Distract on Shift-F (throw it behind an enemy: it looks there, so you can sneak past or behind it; it does not break Stealth), Vanish on X (your escape; each use costs a Flash Powder, an item in your bags). 24: Shank on Shift-3 (a hit with your off-hand weapon, so you need a weapon in each hand; cooldown 10 seconds; gives 15 Energy back).
+- 26: Cheap Shot on V in Stealth: a **stun** (the enemy cannot move or act for a few seconds). 30: Kidney Shot on V outside Stealth. Disarm Trap (block D). 34: Blind on Shift-V (costs a Blinding Powder; you make it yourself with Poisons, from Fadeleaf, 3 at a time).
 - Talents: Riposte on Shift-F1 and Premeditation on Shift-C, 20 at the earliest. Cold Blood on F1 and Ghostly Strike on Shift-X, 25. Blade Flurry on Shift-1 (hits more enemies), Preparation on F3 (resets the cooldown of your other Rogue spells, like Evasion, Sprint and Vanish), Hemorrhage on 1, 30. Mutilate on 1, Adrenaline Rush or Death Mark on Q, 40. With Hemorrhage or Mutilate on 1, Sinister Strike moves to 3 (unless you switched "Swap keys" off).]] },
 		{ "Beginner mistakes", [[
 - Pressing an opener outside Stealth. Garrote, Ambush, Cheap Shot, Sap and Pick Pocket need Stealth. Outside Stealth, the same key casts its normal spell.
@@ -306,7 +312,7 @@ Stealth (Shift-R) and walk up to the enemy. Sinister Strike (1) a few times (wit
 - Hitting an enemy you took out with Gouge or Sap. Any damage wakes it up.
 - Sap on a beast or on an enemy that is already fighting. Sap only works on humanoids, before the fight.
 - Vanish or Blind with no powder in your bags. Vanish needs a Flash Powder, Blind needs a Blinding Powder.
-- Looking for poisons on the block. **Poisons** are items you make (you learn Poisons from a quest at about level 20). You put them on your weapon. Drag them to your own Alt keys (block D) yourself.
+- Looking for poisons on the block. **Poisons** are items you make (you learn Poisons from a quest at about level 20). You put them on your weapon. Drag them to your own Alt keys (block D) yourself. Crippling Poison slows an enemy that runs away. Which poison on which hand: the guides differ.
 - Ghostly Strike (talent): after it, your next Ambush or Garrote works without Stealth, if you use it within 7 seconds. MH's keys cannot see that, so outside Stealth keys 1 and 2 still cast Sinister Strike and Backstab.]] },
 	},
 	PRIEST = {
@@ -3165,6 +3171,7 @@ local function EarlyBlock(token, opt)
 	if now and #now.list > 0 then
 		if data then
 			data.keep, data.seq, data.situ = {}, {}, {}
+			data.orderNotes = nil
 			data.seq2, data.seq2min, data.tips = nil, nil, nil
 			data.cq, data.cqGo = nil, nil
 			data.form = opt and opt.form -- 30 Nov 2026: the Keep on note in the panel's tooltips (KeepNoteText)
@@ -3562,9 +3569,17 @@ local function EarlyBlock(token, opt)
 			end
 		end
 		-- One situation line: the text as before; for the panel also its key(s) and the sentence it belongs to.
-		local function Situ(text, ks, tip)
+		-- place "order" (1 Dec 2026, Rob via Sparring: "ja goed zo"): on the panel the sentence stands in full under
+		-- "Order now", not as a "When needed" line. For the 0-Rage start: a row that shows only Heroic Strike read as
+		-- "press 1 first", while you start by just hitting. The text (How you play) is unchanged.
+		local function Situ(text, ks, tip, place)
 			parts[#parts + 1] = text
 			if data then
+				if place == "order" then
+					data.orderNotes = data.orderNotes or {}
+					data.orderNotes[#data.orderNotes + 1] = text
+					return
+				end
 				-- tip (29 Nov 2026): more for the icon's tooltip only, not for the line itself
 				data.situ[#data.situ + 1] = { ks = ks, text = text, tip = tip }
 			end
@@ -3583,7 +3598,7 @@ local function EarlyBlock(token, opt)
 					"**" .. bf.label .. "**"), { wr, bf })
 			end
 			if not (formBy["Enrage"] or now.byEn["Enrage"]) and formBy["Maul"] then
-				Situ(ns:L("FHOWTO_EARLY_BEAR_RAGE"), { formBy["Maul"] })
+				Situ(ns:L("FHOWTO_EARLY_BEAR_RAGE"), { formBy["Maul"] }, nil, "order")
 			end
 		end
 		-- 30 Nov 2026 (Rob via Sparring: "Ja" for Maul, then "a en be ja" from the class checker): every next-swing attack
@@ -3599,7 +3614,7 @@ local function EarlyBlock(token, opt)
 		-- in the row.
 		for _, k in ipairs(seqK) do
 			if k.en == "Heroic Strike" then
-				Situ(ns:L("FHOWTO_EARLY_HS_RAGE_FMT"):format(k.name, "**" .. k.label .. "**"), { k })
+				Situ(ns:L("FHOWTO_EARLY_HS_RAGE_FMT"):format(k.name, "**" .. k.label .. "**"), { k }, nil, "order")
 				break
 			end
 		end
@@ -4698,16 +4713,44 @@ local function ShortKey(code)
 	return tostring(code or "")
 end
 
+--- Something you switch on once and that stays (stance, aura, form, aspect, tracking), by its English name.
+local function KeepIsToggle(en)
+	if type(en) ~= "string" then
+		return false
+	end
+	return (en:find(" Stance$") or en:find(" Aura$") or en:find(" Form$") or en:find("^Aspect of ")
+		or en:find("^Track ") or en == "Shadowform" or en == "Tree of Life") and true or false
+end
+
 --- A sentence without its ** gold marks (for tooltips).
 local function Clean(text)
 	return (tostring(text or ""):gsub("%*%*", ""))
 end
 
 --- The short question of a situation sentence ("Enemy next to you?"); the whole sentence when it has no question.
-local function ShortSitu(text)
+-- 1 Dec 2026 (Rob via Sparring 01-12, Warrior level 3: "No Rage yet?" alone read as "no Rage? press 1", the opposite;
+-- Rob: "ja goed zo" on the fix): the question alone only when the rest of the sentence is just the spell(s) on the icons
+-- and a short verb ("Enemy casting a spell? Kick (E) stops it."). When the rest says more ("one time, ... the next: take
+-- turns"), the whole sentence; the label wraps, the panel grows. ks = the icons' keys (their names are taken out first).
+local SITU_REST_WORDS = 4
+local function ShortSitu(text, ks)
 	-- 29 Nov 2026 (Fable check): no fullwidth "？" in the set. A Lua set works per byte, so its bytes BC/9F also matched
 	-- the second byte of Cyrillic м and П and cut 9 of 19 ruRU labels ("Мало маны?" showed "Мало м"). No pack uses "？".
-	return text:match("^(.-%?)") or text
+	local q = text:match("^(.-%?)")
+	if not q then
+		return text
+	end
+	local rest = text:sub(#q + 1):gsub("%b()", " ")
+	for _, k in ipairs(ks or {}) do
+		if type(k.name) == "string" and k.name ~= "" then
+			rest = rest:gsub(k.name:gsub("%p", "%%%0"), " ")
+		end
+	end
+	local words = 0
+	for _ in rest:gmatch("[^%s%p]+") do
+		words = words + 1
+	end
+	return words > SITU_REST_WORDS and text or q
 end
 
 local function PoolFS(f, i, role, size, color)
@@ -4824,7 +4867,16 @@ local function LayoutIcons(f, data)
 	end
 	local keyFmt = ns:L("FHOWTO_EARLY_NEXT_KEY_FMT")
 	if #data.keep > 0 then
-		header(ns:L("FORDER_H_KEEP"))
+		-- 1 Dec 2026 (Rob via Sparring: Battle Shout under "Keep on" read as "switch on and leave on"; "ja goed zo"):
+		-- stances, auras, forms, aspects and tracking stay on; any buff with a duration (Battle Shout 3 min, GEMETEN DB2
+		-- 71139 SpellMisc 6673 DurationIndex 25 = 180000 ms) gets "put back on when it runs out" in the header.
+		local renew = false
+		for _, k in ipairs(data.keep) do
+			if not KeepIsToggle(k.en) then
+				renew = true
+			end
+		end
+		header(ns:L(renew and "FORDER_H_KEEP_RENEW" or "FORDER_H_KEEP"))
 		local x = OP_PAD
 		for _, k in ipairs(data.keep) do
 			if x + OP_ICON > OP_PAD + W then
@@ -4869,6 +4921,9 @@ local function LayoutIcons(f, data)
 		if data.auto then
 			para(Clean(data.auto), 11, th.dim)
 		end
+		for _, n in ipairs(data.orderNotes or {}) do
+			para(Clean(n), 12, th.text)
+		end
 		y = y - 3
 	end
 	if data.seq2 and #data.seq2 > 0 then
@@ -4890,7 +4945,7 @@ local function LayoutIcons(f, data)
 			local lab = fs("text", 13, th.text)
 			lab:SetWidth(OP_PAD + W - x - 2)
 			lab:SetPoint("LEFT", last, "RIGHT", 6, 0)
-			lab:SetText(ShortSitu(clean))
+			lab:SetText(ShortSitu(clean, s.ks))
 			y = y - (math.max(OP_ICON, lab:GetStringHeight() or 0) + 4)
 		end
 		y = y - 3

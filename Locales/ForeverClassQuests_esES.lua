@@ -369,6 +369,7 @@ for k, v in pairs({
 	FORDER_LOCK_TIP_ON = "Fijada. Haz clic para soltarla y poder arrastrarla otra vez.",
 	FORDER_AUTO = "Ventana de orden otra vez automática: activa mientras estés por debajo del nivel 10 (o del nivel en que empieza tu rol).",
 	FORDER_H_KEEP = "Mantén activo",
+	FORDER_H_KEEP_RENEW = "Mantén activo (vuelve a ponerlo cuando se acabe)",
 	FORDER_H_SITU = "Cuando haga falta",
 	CMDLIST_ORDER = "La ventana pequeña de orden: qué tecla, en qué orden (activada o no).",
 	FHOWTO_EARLY_LEARN_HEAD = "Aprende ahora con tu instructor:",

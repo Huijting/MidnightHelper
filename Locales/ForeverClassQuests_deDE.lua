@@ -332,6 +332,7 @@ for k, v in pairs({
 	FORDER_LOCK_TIP_ON = "Festgesetzt. Klicken, um es zu lösen, dann kannst du es wieder ziehen.",
 	FORDER_AUTO = "Reihenfolge-Fenster wieder automatisch: an, solange du unter Stufe 10 bist (oder unter der Stufe, auf der deine Rolle beginnt).",
 	FORDER_H_KEEP = "Angeschaltet lassen",
+	FORDER_H_KEEP_RENEW = "Angeschaltet lassen (neu setzen, wenn es weg ist)",
 	FORDER_H_SITU = "Wenn nötig",
 	CMDLIST_ORDER = "Das kleine Reihenfolge-Fenster: welche Taste, in welcher Reihenfolge (an oder aus).",
 	FHOWTO_EARLY_LEARN_HEAD = "Jetzt bei deinem Lehrer lernen:",

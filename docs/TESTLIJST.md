@@ -25,6 +25,27 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 1 dec — FOREVER "Wat druk je in": Rage-zin, hele zinnen, "opnieuw zetten" (`/reload`)
+
+- [ ] Warrior level 1-3: onder "Volgorde nu" ([1] Heroic Strike) staat nu de HELE zin: "Nog geen Rage? Een gevecht
+  begint met 0: je gewone slagen geven Rage. Heroic Strike (1) alleen met Rage over." Hij staat NIET meer onder "Als het
+  nodig is".
+- [ ] Druid in Bear Form zonder Enrage: de zin "In Bear Form begin je met 0 …" staat ook onder de volgorde.
+- [ ] De kop boven c-1 en c-Q zegt nu "Laat aan staan (opnieuw zetten als hij weg is)", want Battle Shout loopt na 3
+  minuten af. Een character met alleen een stance of aura houdt "Laat aan staan".
+- [ ] "Als het nodig is": regels waar na de vraag meer staat (bv. Shaman "In a group? … take turns", Warlock "No
+  Sacrifice buff? …") tonen nu de hele zin. Korte regels ("Enemy casting a spell?") blijven kort. Past alles nog in het
+  venster?
+
+## 1 dec — FOREVER verzamelplekken: plek bewaren zonder beroep ("Requires Herbalism") (`/reload`)
+
+- [ ] Schakelaar aan (`/mh gather on`). Op een character ZONDER Herbalism: muis op een plant, rechtsklik. Het spel zegt
+  "Requires Herbalism". Dan `/mh gather`: "last decision" begint met "spot from 'Requires herb' click", met de naam van
+  de plant en een node-nummer. Ook "last node under the mouse" staat er.
+- [ ] Hetzelfde met een ader zonder Mining ("Requires Mining" → "ore").
+- [ ] Op een character MET Herbalism: is de plek op de kaart te zien (hij geldt voor alle characters)?
+- [ ] Rechtsklik op iets anders dat "Requires" zegt (een kist met slot): er wordt GEEN plek bewaard.
+
 ## 1 dec — FOREVER How to play: extra uitleg Warlock, Paladin, Mage, Priest (`/reload`)
 
 - [ ] MH-venster → How you play, op een Warlock: bij Drain Soul staat iets over de soul bag; bij 40 de Felsteed met

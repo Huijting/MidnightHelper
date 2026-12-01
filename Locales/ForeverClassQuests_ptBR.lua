@@ -339,6 +339,7 @@ for k, v in pairs({
 	FORDER_LOCK_TIP_ON = "Travada. Clique para destravar e poder arrastá-la de novo.",
 	FORDER_AUTO = "Janela de ordem automática de novo: ligada enquanto você estiver abaixo do nível 10 (ou do nível em que sua função começa).",
 	FORDER_H_KEEP = "Mantenha ligado",
+	FORDER_H_KEEP_RENEW = "Mantenha ligado (coloque de novo quando acabar)",
 	FORDER_H_SITU = "Quando precisar",
 	CMDLIST_ORDER = "A janela pequena de ordem: qual tecla, em que ordem (ligada ou não).",
 	FHOWTO_EARLY_LEARN_HEAD = "Aprenda agora com seu instrutor:",

@@ -29,7 +29,10 @@ import gamedata as gd  # noqa: E402
 OUT = os.path.join(ROOT, "Modules", "ForeverNodeSkillData.lua")
 RANGES = [(1610, 1740), (2030, 2060), (2860, 2870), (3720, 3770), (19900, 19910), (73935, 73945), (103705, 103715),
           (105565, 105575), (123305, 123315), (142138, 142146), (150075, 150085), (165655, 165660), (175400, 175410),
-          (176580, 176650), (177385, 177390), (180210, 180230), (181100, 181110), (181270, 181290)]
+          (176580, 176650), (177385, 177390), (180210, 180230), (181100, 181110), (181270, 181290),
+          # 1 Dec 2026: Forever-new nodes. Rob met "Wilted Peacebloom" in Durotar (tooltip); Wowhead Forever names it
+          # object 656160 (per Sparring 01-12). Range around it = AFGELEID.
+          (656100, 656300)]
 REQ = re.compile(r"Requires (Herbalism|Mining) \((\d+)\)")
 
 

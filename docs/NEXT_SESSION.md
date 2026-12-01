@@ -17,6 +17,26 @@ dan Warlock/Paladin/Mage/Priest-gaten, Warrior/Rogue, Shaman/Druid. Find-categor
 Riding trainer) na de tekstrondes. Growl-waarschuwing naar Forever = keuze voor Rob (PetTauntProbe.lua staat NIET in
 de Forever-toc, GEMETEN).
 Stand (bijwerken bij elke commit):
+- STAP 4 HALF (Bouwchat 01-12 (4)): Warrior/Rogue-gaten in het ENGELS gebouwd (ForeverHowToPlay.lua, korte blokken +
+  COMMON-regel "healing potions via First Aid"), uit `C:\Users\RobHu\Tools\verhuizing\GATEN_WAR_ROGUE_2026-12-01.md`.
+  Fout gerepareerd: Rogue "You move at half speed" gold alleen rank 1 (DB2 1784-1787: -50/-40/-35/-30%). Bewust niet:
+  Redirect (niet bewezen leerbaar), tankwapen-snelheid, "vecht tegen geel/groen". ⚠️ NOG NIET VERTAALD (de 7 packs
+  tonen tot dan de oude tekst, incl. "half speed"). Shaman/Druid-rapport binnen
+  (`...\GATEN_SHAM_DRUID_2026-12-01.md`), nog niet gebouwd. Daarna één vertaalronde voor alle vier.
+- ✅ GEBOUWD (vaste ja; Rob via Sparring: "ja goed zo"): 3 fouten in "Wat druk je in". (1) ShortSitu toonde alleen de
+  vraag → "Nog geen Rage?" las als "druk 1". Nu: de hele zin als er na de vraag meer dan 4 woorden staan (zonder
+  spellnamen en haakjes). (2) HS_RAGE en BEAR_RAGE staan op het paneel onder "Volgorde nu" (data.orderNotes), niet in
+  "Als het nodig is"; class_check_dump geeft ze als U/FU-regels door (C1 blijft werken). Tekst ongewijzigd. (3) Kop
+  FORDER_H_KEEP_RENEW ("opnieuw zetten als hij weg is") zodra er een buff met duur bij staat; stances/auras/forms/
+  aspects/tracking houden "Laat aan staan" (KeepIsToggle, op Engelse naam). Battle Shout 3 min GEMETEN (SpellMisc 6673
+  DurationIndex 25 = 180000 ms). 7 talen zelf vertaald. NIET in het spel gezien: testpunt TESTLIJST 1 dec.
+- ✅ GEBOUWD (Bouwchat 01-12 (4), Robs vraag via Sparring, letterlijk: "dat ik kan doen alsof ik me ga looten ... maar dat
+  hij dan toch de database vult", daarna ":)"): ForeverGatherSpots.lua bewaart een plek ook bij een rechtsklik ZONDER
+  beroep. UI_ERROR_MESSAGE-tekst vergeleken met client-strings (UNIT_SKINNABLE_HERB/_ROCK, ERR_USE_LOCKED_WITH_SPELL_S
+  en _KNOWN_SI + spellnaam 2366/2575; GEMETEN GlobalStrings 71139; alleen enUS in het spel gezien, andere talen
+  AFGELEID). Node = laatste GameObject uit de tooltip-data (Object) of PLAYER_SOFT_INTERACT_CHANGED, binnen 3 s.
+  `/mh gather` toont de beslissing + laatste node. forever_nodes.py scant nu ook 656100-656300: GEMETEN (Wowhead Forever-tooltips)
+  656160 Wilted Peacebloom en 656161 Stunted Silverleaf, herb skill 1; ForeverNodeSkillData.lua nu 76 nodes. NIET in het spel getest: testpunt TESTLIJST 1 dec.
 - ✅ STAP 3 GEBOUWD (Bouwchat 01-12 (4), 1 dec, Robs go via Sparring): gaten Warlock/Paladin/Mage/Priest + COMMON
   mana-regel (5 seconden) in ForeverHowToPlay.lua (korte class-blokken, niet de ROLES), uit de twee GATEN-rapporten.
   Warlock: soul bags ("de gidsen zeggen"), healthstone weggeven, Soulstone 30 min, Subjugate Demon 30, Felsteed 40 +

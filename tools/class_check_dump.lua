@@ -225,6 +225,10 @@ for _, lay in ipairs({ "12x4", "old" }) do
 						for _, k in ipairs(s.ks or {}) do ens[#ens + 1] = esc(k.en); codes[#codes + 1] = esc(k.code) end
 						f:write(("U\t%s\t%s\t%s\n"):format(esc(s.text), table.concat(ens, ","), table.concat(codes, ",")))
 					end
+					-- 1 Dec 2026: the 0-Rage lines stand under "Order now" on the panel (data.orderNotes); same check
+					for _, n in ipairs(data.orderNotes or {}) do
+						f:write(("U\t%s\t\t\n"):format(esc(n)))
+					end
 					f:write("X\t" .. esc(text) .. "\n")
 					-- 30 Nov 2026 (step 2, C9): every spell this character knows on this screen
 					local kn = {}
@@ -270,6 +274,9 @@ for _, lay in ipairs({ "12x4", "old" }) do
 							end
 							for _, s2 in ipairs(d3.situ or {}) do
 								f:write(("FU\t%s\n"):format(esc(s2.text)))
+							end
+							for _, n in ipairs(d3.orderNotes or {}) do
+								f:write(("FU\t%s\n"):format(esc(n)))
 							end
 							local kn2 = {}
 							for n in pairs(KNOWN) do kn2[#kn2 + 1] = n end

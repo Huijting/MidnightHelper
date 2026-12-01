@@ -82,4 +82,6 @@ ns.FOREVER_NODE_SKILL = {
 	[180215] = 275, -- ore Hakkari Thorium Vein
 	[181108] = 230, -- ore Truesilver Deposit
 	[181109] = 155, -- ore Gold Vein
+	[656160] = 1, -- herb Wilted Peacebloom
+	[656161] = 1, -- herb Stunted Silverleaf
 }

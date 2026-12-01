@@ -8477,6 +8477,7 @@ ns._mhLocales.enUS = {
 	FORDER_AUTO = "Order panel automatic again: on while you are under level 10 (or under the level your role starts).",
 	-- 29 Nov 2026: the order panel as icons (option B); its small headers ("Order now" reuses FHOWTO_EARLY_ORDER).
 	FORDER_H_KEEP = "Keep on",
+	FORDER_H_KEEP_RENEW = "Keep on (put back on when it runs out)",
 	FORDER_H_SITU = "When needed",
 	CMDLIST_ORDER = "The small order panel: which key, in which order (on or off).",
 	FHOWTO_EARLY_LEARN_HEAD = "Learn now at your trainer:",

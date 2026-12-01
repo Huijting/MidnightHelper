@@ -265,6 +265,138 @@ ev:SetScript("OnEvent", function(_, event, a1, a2, a3)
 end)
 
 --------------------------------------------------------------------------------
+-- "Requires Herbalism" click (1 Dec 2026, Rob via Sparring 01-12, verbatim: "wanneer ik een plantje tegenkom of een mijn
+-- tegenkom, dat ik kan doen alsof ik me ga looten ... maar dat hij dan toch de database vult"; Sparring: right-click the
+-- node -> the game says "Requires Herbalism" -> MH remembers the spot; Rob answered ":)").
+-- GEMETEN by Rob (level 2, no Herbalism, Durotar): UI_ERROR_MESSAGE 290 "Requires Herbalism", tooltip "Wilted Peacebloom".
+-- Which kind: the message is compared with the CLIENT's own strings, never English text. GEMETEN GlobalStrings wowf 71139:
+-- UNIT_SKINNABLE_HERB / _ROCK ("Requires Herbalism" / "Requires Mining"; deDE "Benötigt Kräutersammeln"),
+-- ERR_USE_LOCKED_WITH_SPELL_S "Requires %s" and _KNOWN_SI "Requires %s %d" (too low skill) with the spell name of
+-- 2366/2575 (deDE "Kräuterkunde"). That the deDE etc. message is one of these = AFGELEID (only enUS seen in the game).
+-- Which node: the last GameObject under the mouse (tooltip data, Object type) or soft-targeted
+-- (PLAYER_SOFT_INTERACT_CHANGED); its id = the GUID's 6th field, as for a pick. Idea from Polestar's comments, own code.
+-- Where: the player's position; a right-click only works in interact range, so the player stands at the node
+-- (AFGELEID). The spot counts for every character (account-wide list), also one without the profession: on purpose.
+--------------------------------------------------------------------------------
+local lastObj -- { node = id, name = text, t = GetTime(), via = "tooltip"/"soft target" }
+local OBJ_WINDOW = 3 -- seconds between seeing the node and the error
+
+local function SeeObject(node, name, via)
+	if node then
+		lastObj = { node = node, name = name, t = GetTime(), via = via }
+	end
+end
+
+if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and Enum.TooltipDataType
+	and Enum.TooltipDataType.Object then
+	pcall(TooltipDataProcessor.AddTooltipPostCall, Enum.TooltipDataType.Object, function(tooltip, data)
+		if tooltip ~= GameTooltip or type(data) ~= "table" or (issecretvalue and issecretvalue(data)) then
+			return
+		end
+		local id = data.id
+		if type(id) ~= "number" or (issecretvalue and issecretvalue(id)) then
+			id = NodeOf(data.guid)
+		end
+		local name
+		local line = data.lines and data.lines[1]
+		if type(line) == "table" and type(line.leftText) == "string"
+			and not (issecretvalue and issecretvalue(line.leftText)) then
+			name = line.leftText
+		end
+		SeeObject(id, name, "tooltip")
+	end)
+end
+
+--- "Requires %s %d" as a Lua pattern with the skill name filled in (also "%1$s %2$d" as in deDE). nil if not usable.
+local function SkillPattern(tmpl, name)
+	if type(tmpl) ~= "string" or type(name) ~= "string" then
+		return nil
+	end
+	local p = tmpl:gsub("%%%d%$", "%%") -- "%1$s" -> "%s"
+	p = p:gsub("([%(%)%.%+%-%*%?%[%]%^%$])", "%%%1")
+	local esc = name:gsub("([%(%)%.%%%+%-%*%?%[%]%^%$])", "%%%1")
+	local n
+	p, n = p:gsub("%%s", function() return esc end, 1)
+	if n ~= 1 then
+		return nil
+	end
+	p = p:gsub("%%d", "%%d+")
+	return "^" .. p .. "$"
+end
+
+local function SpellN(id)
+	local n = C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(id)
+	if not n and GetSpellInfo then
+		n = GetSpellInfo(id)
+	end
+	return n
+end
+
+--- "H", "M" or nil: is this error the game's "you need Herbalism/Mining" for a node?
+local function NeedsKind(msg)
+	if type(msg) ~= "string" or (issecretvalue and issecretvalue(msg)) then
+		return nil
+	end
+	if UNIT_SKINNABLE_HERB and msg == UNIT_SKINNABLE_HERB then
+		return "H"
+	end
+	if UNIT_SKINNABLE_ROCK and msg == UNIT_SKINNABLE_ROCK then
+		return "M"
+	end
+	for kind, spell in pairs({ H = 2366, M = 2575 }) do
+		local name = SpellN(spell)
+		if name then
+			if ERR_USE_LOCKED_WITH_SPELL_S then
+				local ok, s = pcall(string.format, ERR_USE_LOCKED_WITH_SPELL_S, name)
+				if ok and s == msg then
+					return kind
+				end
+			end
+			local pat = SkillPattern(ERR_USE_LOCKED_WITH_SPELL_KNOWN_SI, name)
+			if pat and msg:match(pat) then
+				return kind
+			end
+		end
+	end
+	return nil
+end
+
+local needEv = CreateFrame("Frame")
+needEv:RegisterEvent("UI_ERROR_MESSAGE")
+pcall(needEv.RegisterEvent, needEv, "PLAYER_SOFT_INTERACT_CHANGED")
+needEv:SetScript("OnEvent", function(_, event, a1, a2)
+	if event == "PLAYER_SOFT_INTERACT_CHANGED" then
+		SeeObject(NodeOf(a2), nil, "soft target")
+		return
+	end
+	local kind = NeedsKind(a2)
+	if not kind then
+		return
+	end
+	local label = kind == "H" and "herb" or "ore"
+	if not On() then
+		why = ("'Requires %s' click, but the switch is off (Quiet helpers): spot not remembered"):format(label)
+		return
+	end
+	local o = lastObj
+	if not (o and GetTime() - o.t <= OBJ_WINDOW) then
+		why = ("'Requires %s' click, but no node seen under the mouse in the %d s before it"):format(label, OBJ_WINDOW)
+		return
+	end
+	local map, x, y = PlayerSpot()
+	if not map then
+		why = ("'Requires %s' click on node %d, but this map gives no position (instance?)"):format(label, o.node)
+		return
+	end
+	local r = Remember(kind, o.node, map, x, y)
+	why = ("spot from 'Requires %s' click (%s, via %s): %s, node %d on map %d at %.1f, %.1f"):format(label,
+		tostring(o.name or "?"), o.via, r, o.node, map, x * 100, y * 100)
+	if ns.ForeverGatherRedraw then
+		ns.ForeverGatherRedraw()
+	end
+end)
+
+--------------------------------------------------------------------------------
 -- World map
 --------------------------------------------------------------------------------
 local overlay, dots, shownMap = nil, {}, nil
@@ -979,4 +1111,9 @@ function ns.ForeverGatherSlash(arg)
 	if lastCast then
 		print(("  last gather cast: spell %d, %.1f s ago"):format(lastCast.spell, GetTime() - lastCast.t))
 	end
+	if lastObj then
+		print(("  last node under the mouse: %d (%s, via %s), %.1f s ago"):format(lastObj.node, tostring(lastObj.name or "?"),
+			lastObj.via, GetTime() - lastObj.t))
+	end
+	print("  tip: no Herbalism or Mining? Right-click a plant or vein anyway: the game says \"Requires ...\" and MH keeps the spot.")
 end

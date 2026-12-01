@@ -348,6 +348,7 @@ for k, v in pairs({
 	FORDER_LOCK_TIP_ON = "Verrouillée. Clique pour la déverrouiller et pouvoir de nouveau la déplacer.",
 	FORDER_AUTO = "Fenêtre d'ordre de nouveau automatique : active tant que tu es sous le niveau 10 (ou sous le niveau où ton rôle commence).",
 	FORDER_H_KEEP = "À garder actif",
+	FORDER_H_KEEP_RENEW = "À garder actif (à remettre quand il disparaît)",
 	FORDER_H_SITU = "Si besoin",
 	CMDLIST_ORDER = "La petite fenêtre d'ordre : quelle touche, dans quel ordre (activée ou non).",
 	FHOWTO_EARLY_LEARN_HEAD = "À apprendre maintenant chez ton maître :",

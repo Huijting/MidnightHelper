@@ -6293,6 +6293,7 @@ ns._mhLocales.nlNL = {
 	FORDER_LOCK_TIP_ON = "Vastgezet. Klik om het los te maken, dan kun je het weer slepen.",
 	FORDER_AUTO = "Volgorde-schermpje weer automatisch: aan zolang je onder level 10 bent (of onder het level waarop je rol begint).",
 	FORDER_H_KEEP = "Laat aan staan",
+	FORDER_H_KEEP_RENEW = "Laat aan staan (opnieuw zetten als hij weg is)",
 	FORDER_H_SITU = "Als het nodig is",
 	CMDLIST_ORDER = "Het kleine volgorde-schermpje: welke toets, in welke volgorde (aan of uit).",
 	FHOWTO_EARLY_LEARN_HEAD = "Leer nu bij je trainer:",
