@@ -25,6 +25,15 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 1 dec (laat) — FOREVER "Wat druk je in" voor healers: alleen vs. in een groep (`/reload`)
+
+- [ ] Priest healer (Holy of Discipline), level 10+, ALLEEN (geen groep): "Volgorde nu" toont je aanvallen (Smite →
+  Mind Blast → Shadow Word: Pain). Daaronder "Low on health?" en "In a group, you heal with: Renew → … ".
+  Geen zin over een wand als je geen wand draagt.
+- [ ] Zelfde Priest IN een groep (nodig iemand uit): binnen een paar seconden toont "Volgorde nu" je heals, en
+  daaronder "Alone, nobody to heal? Smite → …". Verlaat de groep: het draait weer om.
+- [ ] Als je een Shaman (Restoration), Druid (Restoration) of Paladin (Holy) op 10+ hebt: hetzelfde, alleen en in een groep.
+
 ## 1 dec (avond) — FOREVER Find: pet-, demon-, portal-trainers en stable masters; Troll-warlock; Skyborne-druid (`/reload`)
 
 - [ ] Hunter: Find (in het overzicht) heeft "Pet Trainer" en "Stable Master". Klik de pijl: wijst hij naar de goede NPC?

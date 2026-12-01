@@ -8592,6 +8592,8 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_SOLOB_FMT = "Alone, nobody to heal? %s, then finish with your wand.",
 	-- 30 Nov 2026 (Shaman check A+B, Rob's standing yes via Sparring): ForeverHowToPlay.lua EarlyBlock / LearnNow.
 	FHOWTO_EARLY_SOLOSH_FMT = "Alone, nobody to heal? %s.",
+	-- 1 Dec 2026: a healer alone gets its attacks as the order; this line names its heals for a group.
+	FHOWTO_EARLY_GROUPHEAL_FMT = "In a group, you heal with: %s.",
 	FHOWTO_EARLY_SLOW2_FMT = "Enemy coming at you? %s (%s) or %s (%s) slows it.",
 	FHOWTO_EARLY_DISPEL2_FMT = "A bad effect on a friend? %s (%s) or %s (%s) removes it.",
 	FHOWTO_EARLY_FSHOCK_GRP_FMT = "In a group? %s (%s) one time, %s the next: take turns.",

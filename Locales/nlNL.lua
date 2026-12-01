@@ -6382,6 +6382,7 @@ ns._mhLocales.nlNL = {
 	FHOWTO_EARLY_SOLOB_FMT = "Alleen, niemand om te healen? %s, en maak af met je wand.",
 	-- 30 Nov 2026 (Shaman check A+B).
 	FHOWTO_EARLY_SOLOSH_FMT = "Alleen, niemand om te healen? %s.",
+	FHOWTO_EARLY_GROUPHEAL_FMT = "In een groep heal je: %s.",
 	FHOWTO_EARLY_SLOW2_FMT = "Komt een vijand op je af? %s (%s) of %s (%s) maakt hem langzaam.",
 	FHOWTO_EARLY_DISPEL2_FMT = "Een slecht effect op een vriend? %s (%s) of %s (%s) haalt het weg.",
 	FHOWTO_EARLY_FSHOCK_GRP_FMT = "In een groep? %s (%s) de ene keer, %s de volgende: wissel af.",

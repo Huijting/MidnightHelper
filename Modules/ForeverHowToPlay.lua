@@ -2431,6 +2431,8 @@ local ORDER_EXTRA = {
 	PRIEST = { heal = { "Renew", "Greater Heal", "Heal", "Lesser Heal" }, wand = "Shoot",
 		wandKey = "FHOWTO_EARLY_WAND_PRI_FMT",
 		solo = { "Holy Fire", "Smite", "Penance", "Mind Blast", "Shadow Word: Pain" },
+		groupHeal = { "Power Word: Shield", "Renew", "Prayer of Mending", "Penance", "Greater Heal", "Heal", "Lesser Heal",
+			"Flash Heal", "Prayer of Healing", "Holy Nova" },
 		situ = { { "Fade", "FHOWTO_EARLY_AGGRO_PRI_FMT" }, { "Silence", "FHOWTO_EARLY_INTERRUPT_FMT" },
 			{ "Inner Focus", "FHOWTO_EARLY_IFOCUS_FMT" }, { "Power Infusion", "FHOWTO_EARLY_PINF_FMT" },
 			{ "Shadow Word: Death", "FHOWTO_EARLY_SWDB_FMT", band = 3 } } },
@@ -2439,7 +2441,13 @@ local ORDER_EXTRA = {
 	-- Bulwark (5 min) for the tank, Purify/Cleanse and Divine Favor for the healer, Repentance (Humanoids only; Icy Veins
 	-- Ret: also Repentance then Judgement), Swift Judgement (a spare taunt, 1 min), Hammer of Wrath (20% health or less:
 	-- Wowhead 24275), Light's Vigil (then Holy Shock on the same player: Wowhead 1310911). names/after = client names.
-	PALADIN = { heal = { "Holy Light" }, situ = { { "Hammer of Justice", "FHOWTO_EARLY_INTERRUPT_FMT" },
+	-- soloRow (1 Dec 2026, Rob's Priest fix, Sparring 01-12): a Holy Paladin alone plays like Retribution (its own text:
+	-- "Nothing to heal: your Seal (3), Judgement (2) and Holy Strike (1) ... from 30 Holy Shock"). "^" = a pattern.
+	-- groupHeal (1 Dec 2026) = the heals of the role's own "Simple order (in a group)", for the "In a group you heal:"
+	-- line of a healer alone (no buffs, totems or attacks); same for the other three healer classes.
+	PALADIN = { heal = { "Holy Light" }, soloRow = { "^Seal of ", "Judgement", "Holy Strike", "Holy Shock" },
+		groupHeal = { "Flash of Light", "Holy Light", "Holy Shock" },
+		situ = { { "Hammer of Justice", "FHOWTO_EARLY_INTERRUPT_FMT" },
 		{ "Exorcism", "FHOWTO_EARLY_UNDEAD_FMT" },
 		{ "Hammer of Wrath", "FHOWTO_EARLY_HOW_FMT" },
 		{ "Lay on Hands", "FHOWTO_EARLY_TROUBLE_FMT" },
@@ -2454,11 +2462,15 @@ local ORDER_EXTRA = {
 	-- is Cower as a cat); Innervate and Hurricane only as a caster (F5: DB2 SpellShapeshift, not in Bear/Cat Form);
 	-- Starfire a Balance line with Eclipse, not its opener (F4, Icy Veins Balance 4 Nov, Warcraft Tavern); Feral Charge a
 	-- bear line for a far enemy, not a second pull step (T11); a Resto Druid alone levels with Wrath and Moonfire (F3).
-	DRUID = { heal = { "Rejuvenation", "Healing Touch" }, situ = { { "Growl", "FHOWTO_EARLY_TAUNT_FMT", form = "bear" },
+	-- soloRow (1 Dec 2026): alone the Resto Druid's row is Moonfire, then Wrath (its own text r.111/531); the "Level as a
+	-- caster" line (soloOff) is then not needed.
+	DRUID = { heal = { "Rejuvenation", "Healing Touch" }, soloRow = { "Moonfire", "Wrath" },
+		groupHeal = { "Rejuvenation", "Regrowth", "Swiftmend", "Wild Growth", "Healing Touch" },
+		situ = { { "Growl", "FHOWTO_EARLY_TAUNT_FMT", form = "bear" },
 		{ "Innervate", "FHOWTO_EARLY_MANA_FMT", caster = true }, { "Hurricane", "FHOWTO_EARLY_AOE_FMT", caster = true },
 		{ "Starfire", "FHOWTO_EARLY_ECLIPSE_FMT", band = 1, names = { 408248, 5176 }, needs = 408248 }, -- Eclipse (talent), Wrath
 		{ "Feral Charge", "FHOWTO_EARLY_FAR_FMT", form = "bear" },
-		{ "Wrath", "FHOWTO_EARLY_SOLO_FMT", healer = true, names = { 8921 } }, -- Moonfire
+		{ "Wrath", "FHOWTO_EARLY_SOLO_FMT", healer = true, soloOff = true, names = { 8921 } }, -- Moonfire
 		-- 29 Nov 2026 (Rob: "swipe doen we eigenlijk alleen maar met 3 of meer"; GEMETEN Forever 779: "Swipe 3 nearby
 		-- enemies"): out of the Bear's row, its own line, only for the Bear role.
 		-- 30 Nov 2026 (Rob via Sparring: "Ja", replacing "3 of meer"): Swipe from TWO enemies, instead of Maul. Two research
@@ -2500,6 +2512,7 @@ local ORDER_EXTRA = {
 	-- Swiftness are lines, not steps (T1/T2). Lesser Healing Wave is a heal (F6). A Resto Shaman alone: Flame Shock,
 	-- then Lightning Bolt (T3; no wand).
 	SHAMAN = { heal = { "Healing Wave", "Lesser Healing Wave" }, solo = { "Flame Shock", "Lightning Bolt" },
+		groupHeal = { "Riptide", "Chain Heal", "Healing Wave", "Lesser Healing Wave" },
 		soloKey = "FHOWTO_EARLY_SOLOSH_FMT",
 		situ = { { "Earth Shock", "FHOWTO_EARLY_INTERRUPT_FMT", step = 2 },
 			{ "Earthbind Totem", "FHOWTO_EARLY_SLOW_FMT", band = 1, pair = { "Frost Shock", "FHOWTO_EARLY_SLOW2_FMT" } },
@@ -3214,9 +3227,17 @@ local function EarlyBlock(token, opt)
 		-- or for a caster only (s.caster: not in Bear/Cat Form, where that key does nothing), or for a healer (s.healer).
 		local healer = opt and opt.healer
 		local roleBand = opt and opt.band
+		-- 1 Dec 2026 (Rob, Priest healer 10 alone: "Er staat nu volgorde ... alleen niemand om te healen ... Maar wat moet
+		-- ik nou precies doen?"; Sparring 01-12, vaste ja): a healer NOT in a group gets its attack order as the row
+		-- (extra.soloRow or extra.solo) and its heals as one "In a group:" line; in a group it stays the other way round.
+		local soloMode = healer and (extra.soloRow or extra.solo) and not form
+			and not (IsInGroup and IsInGroup()) and true or false
+		local soloSwap = false -- set below, once the solo row really has a known spell
+		local groupKs = {} -- the healer's own (group) row, for the "In a group:" line
 		local function SituActive(s)
 			return (not s.form or s.form == form) and (not s.noform or s.noform ~= form) and (not s.caster or not form)
 				and (not s.band or (s.band == roleBand and not form)) and (not s.healer or healer)
+				and not (s.soloOff and soloMode)
 		end
 		-- s.needs = a spell id (a talent: Eclipse) the line only makes sense with; the row skip above does not wait for it
 		local function SituShown(s)
@@ -3369,6 +3390,52 @@ local function EarlyBlock(token, opt)
 						if data then
 							table.remove(data.seq, i)
 						end
+					end
+				end
+			end
+		end
+		-- 1 Dec 2026 (soloMode above): alone, the row becomes the known attacks in soloRow/solo order; the group row is kept
+		-- for the "In a group:" line further down. "^..." = the first known spell whose English name matches (a Seal).
+		if soloMode then
+			local sKs, used = {}, {}
+			for _, n in ipairs(extra.soloRow or extra.solo) do
+				local k
+				if n:sub(1, 1) == "^" then
+					for _, kk in ipairs(now.list) do
+						if kk.en and kk.en:find(n) then
+							k = kk
+							break
+						end
+					end
+				else
+					k = K(n)
+				end
+				if k and k.code and not used[k.code] then
+					used[k.code] = true
+					sKs[#sKs + 1] = k
+				end
+			end
+			if #sKs > 0 then
+				soloSwap = true
+				for _, k in ipairs(seqK) do
+					groupKs[#groupKs + 1] = k
+				end
+				for i = #seq, 1, -1 do
+					seq[i] = nil
+				end
+				for i = #seqK, 1, -1 do
+					seqK[i] = nil
+				end
+				if data then
+					for i = #data.seq, 1, -1 do
+						data.seq[i] = nil
+					end
+				end
+				for _, k in ipairs(sKs) do
+					seq[#seq + 1] = k.name .. " (**" .. k.label .. "**)"
+					seqK[#seqK + 1] = k
+					if data then
+						data.seq[#data.seq + 1] = k
 					end
 				end
 			end
@@ -3823,7 +3890,8 @@ local function EarlyBlock(token, opt)
 		end
 		-- 29 Nov 2026 (Rob via Sparring: "weglaten"): no caster heal line for a Bear tank (casting it ends Bear Form).
 		-- 30 Nov 2026 (F3): nor for a healer: its heals are its order.
-		if #heals > 0 and form ~= "bear" and not healDone and not healer then
+		-- 1 Dec 2026: but a healer alone (soloSwap: its row is attacks now) gets the line back.
+		if #heals > 0 and form ~= "bear" and not healDone and not (healer and not soloSwap) then
 			local list = table.concat(heals, ns:L("FHOWTO_EARLY_OR"))
 			local text = ns:L("FHOWTO_EARLY_HEAL_FMT"):format(list)
 			-- 29 Nov 2026 (Rob: "keuze b"): a Cat keeps the heal line, with "leave Cat Form first" (casting it ends the form).
@@ -3947,7 +4015,26 @@ local function EarlyBlock(token, opt)
 		local cqLine, cqE = QuestNow(lvl, want)
 		-- Priest F2/K1 (30 Nov 2026): a healer alone gets one line with its attacks. Sparring: at most 3 icons (MEASURED in
 		-- this layout: 5 icons leave the label ~118 of 280 px, too narrow in de/fr); the first 3 known in extra.solo order.
-		if healer and extra.solo then
+		-- 1 Dec 2026 (soloMode): alone, the other way round: the row is the attacks, this line names the group heals.
+		if soloSwap then
+			local ks, nm, inRow, isHeal = {}, {}, {}, {}
+			for _, k in ipairs(seqK) do
+				inRow[k.code] = true -- an attack of the solo row is no group heal (Shaman step 7: Lightning Bolt)
+			end
+			-- only the heals of the group row (Sparring 01-12 saw "Call of the Elements" here: a totem, not a heal)
+			for _, n in ipairs(extra.groupHeal or extra.heal or {}) do
+				isHeal[n] = true
+			end
+			for _, k in ipairs(groupKs) do
+				if #ks < 3 and not inRow[k.code] and isHeal[k.en] then
+					ks[#ks + 1] = k
+					nm[#nm + 1] = k.name .. " (**" .. k.label .. "**)"
+				end
+			end
+			if #ks > 0 then
+				Situ(ns:L("FHOWTO_EARLY_GROUPHEAL_FMT"):format(table.concat(nm, " → ")), ks)
+			end
+		elseif healer and extra.solo then
 			local ks, nm = {}, {}
 			for _, n in ipairs(extra.solo) do
 				local k = now.byEn[n]
@@ -5292,8 +5379,10 @@ do
 	pcall(pe.RegisterEvent, pe, "PLAYER_ENTERING_WORLD")
 	-- 30 Nov 2026: the row follows the form you are in (RoleOrderSecs) — redraw right after a form change, out of a fight.
 	pcall(pe.RegisterEvent, pe, "UPDATE_SHAPESHIFT_FORM")
+	-- 1 Dec 2026: a healer's row follows alone/in a group (soloMode in EarlyBlock) — redraw when the group changes.
+	pcall(pe.RegisterEvent, pe, "GROUP_ROSTER_UPDATE")
 	pe:SetScript("OnEvent", function(_, event)
-		if event == "UPDATE_SHAPESHIFT_FORM" then
+		if event == "UPDATE_SHAPESHIFT_FORM" or event == "GROUP_ROSTER_UPDATE" then
 			if not (InCombatLockdown and InCombatLockdown()) and C_Timer and C_Timer.After then
 				C_Timer.After(0.2, ns.ForeverOrderPanelRefresh)
 			end

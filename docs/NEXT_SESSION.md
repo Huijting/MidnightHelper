@@ -29,6 +29,17 @@ Wat ik al GEMETEN heb in de code (ForeverHowToPlay.lua, regelnummers 1 dec avond
 - Groep-check: nog niets in deze functie (geen IsInGroup); de volgorde-rij komt uit de rol-tekst (RoleOrderSecs) +
   data.seq. Het paneel: OrderPanel, rijen data.seq / data.situ / data.orderNotes (r.~4880-4940).
 - Layout: de situ-rijen worden in het paneel getekend rond r.4880-4990 (rijhoogte per regel met iconen).
+- ✅ Fix 1 GEBOUWD (Bouwchat 01-12 (6)): healer NIET in een groep (`IsInGroup()`) → rij = aanvallen (ORDER_EXTRA
+  `solo` / nieuw `soloRow`: Priest Holy Fire/Smite/Penance/Mind Blast/SW:P, Shaman Flame Shock/Lightning Bolt, Druid
+  Moonfire/Wrath, Paladin Seal/Judgement/Holy Strike/Holy Shock — uit MH's eigen roltekst), plus "Low on health?" en
+  een regel "In a group, you heal with: …" (FHOWTO_EARLY_GROUPHEAL_FMT, alleen heals uit `groupHeal`, max 3; 7 talen,
+  zelf vertaald). In een groep: zoals het was (heals in de rij + "Alone, nobody to heal?"). Paneel ververst bij
+  GROUP_ROSTER_UPDATE. Druid "Level as a caster"-regel alleen in een groep (soloOff). Niet in het spel gezien.
+- 🔧 Nieuw: `run panel_dump` (tools/panel_dump.py + class_check_dump.lua "panel"-stand): alle classes/richtingen,
+  level 1-20, alleen + groep, zonder wand → `C:\Users\RobHu\Tools\verhuizing\paneel-dump.md`, met markeringen
+  SPELL/WAND/HEAL-S/HEAL-G/SAME/LONG/ERROR. GEMETEN 1 dec na fix 1: 1080 schermen, 0 errors, healers 10-20 schoon;
+  alleen 68× LONG (regel met 2+ iconen en >90 tekens = fix 3). Onder 10 heeft een class nog geen richting (geen healer).
+- Later (Sparring 01-12, Rob): stable masters in de nieuwe gebieden.
 
 ## ▶▶▶ 1 dec avond (Bouwchat 01-12 (5)): controleronde op de delta sinds v5.14.0 (bfc36c0), per class A+B
 

@@ -408,6 +408,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_SOLOB_FMT = "Allein, niemand zu heilen? %s, dann erledige den Gegner mit deinem Zauberstab.",
 	-- 30 Nov 2026 (Shaman check A+B).
 	FHOWTO_EARLY_SOLOSH_FMT = "Allein, niemand zu heilen? %s.",
+	FHOWTO_EARLY_GROUPHEAL_FMT = "In einer Gruppe heilst du: %s.",
 	FHOWTO_EARLY_SLOW2_FMT = "Ein Gegner kommt auf dich zu? %s (%s) oder %s (%s) verlangsamt ihn.",
 	FHOWTO_EARLY_DISPEL2_FMT = "Ein schlechter Effekt auf einem Freund? %s (%s) oder %s (%s) entfernt ihn.",
 	FHOWTO_EARLY_FSHOCK_GRP_FMT = "In einer Gruppe? %s (%s) das eine Mal, %s das nächste Mal: wechsle ab.",

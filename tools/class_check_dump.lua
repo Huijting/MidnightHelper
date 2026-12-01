@@ -21,7 +21,18 @@
 --                                                      trainer spells of this level not known yet); same fields as
 --                                                      Q/P/K/U/N (30 Nov 2026, C1/C8/C9 "fresh")
 -- arg[1] = repo path with a trailing slash, arg[2] = output file. Only reads; never part of the addon (not in a .toc).
-local R, OUT = arg[1], arg[2]
+-- arg[3] = "panel" (1 Dec 2026, tools/panel_dump.py; Rob's Priest healer fix via Sparring 01-12): layout 12x4, level
+-- 1-20, every screen twice (S line gets a 6th field: solo / group, through IsInGroup), no wand in the ranged slot, and
+-- without the F/W/M extras.
+local R, OUT, MODE = arg[1], arg[2], arg[3]
+local PANEL = MODE == "panel"
+local GROUP = false
+IsInGroup = function() return GROUP end
+if PANEL then
+	-- no wand in the ranged slot (HasWand in ForeverHowToPlay: an empty slot 18 = no wand)
+	GetInventoryItemID = function() return nil end
+	GetItemInfoInstant = function() return nil end
+end
 local any
 any = setmetatable({}, { __index = function(_, k)
 	if type(k) ~= "string" then return nil end
@@ -174,11 +185,13 @@ for _, c in ipairs(CLASSES) do
 	end
 end
 local screens, errors = 0, 0
-for _, lay in ipairs({ "12x4", "old" }) do
+for _, lay in ipairs(PANEL and { "12x4" } or { "12x4", "old" }) do
 	for _, c in ipairs(CLASSES) do
 		local cls = ns.FOREVER_BLOCK_CLASSES and ns.FOREVER_BLOCK_CLASSES[c]
 		for _, bb in ipairs({ 1, 2, 3 }) do
-			for lv = 1, 60 do
+			for step = 1, PANEL and 40 or 60 do
+				local lv = PANEL and (step - 1) % 20 + 1 or step
+				GROUP = PANEL and step > 20
 				layout, class, level, band = lay, c, lv, bb
 				KNOWN = {}
 				for ql, list in pairs(QUEST[c] or {}) do if lv >= ql then for _, n in ipairs(list) do KNOWN[n] = true end end end
@@ -202,7 +215,7 @@ for _, lay in ipairs({ "12x4", "old" }) do
 				local data = {}
 				local ok, text = pcall(ns.ForeverOrderPanelLines, c, nil, data)
 				screens = screens + 1
-				f:write(("S\t%s\t%s\t%d\t%d\n"):format(lay, c, bb, lv))
+				f:write(("S\t%s\t%s\t%d\t%d%s\n"):format(lay, c, bb, lv, PANEL and ("\t" .. (GROUP and "group" or "solo")) or ""))
 				if not ok then
 					errors = errors + 1
 					f:write("E\t" .. esc(text) .. "\n")
@@ -240,6 +253,7 @@ for _, lay in ipairs({ "12x4", "old" }) do
 					-- known yet (a name that you already had from a lower rank, a quest or by itself stays). Rob's Druid at
 					-- 20: Claw, Prowl, Rip (quest) yes, Shred (trainer 20) no.
 					local full = KNOWN
+					if not PANEL then -- (panel mode: no F/W extras)
 					local older = {}
 					for _, e in ipairs(ns.FOREVER_TRAINER_SPELLS[c] or {}) do
 						if e.l < lv then older[e.n] = true end
@@ -322,8 +336,9 @@ for _, lay in ipairs({ "12x4", "old" }) do
 						end
 					end
 					KNOWN = full
+					end -- not PANEL
 				end
-				for code in pairs((cls and cls.keys) or {}) do
+				for code in pairs((not PANEL and cls and cls.keys) or {}) do
 					local okb, body = pcall(ns.ForeverMacroBody, code)
 					if okb and body then
 						f:write(("M\t%s\t%s\n"):format(code, esc(body):gsub(" || ", " | ")))

@@ -445,6 +445,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_SOLOB_FMT = "En solitario, ¿nadie a quien curar? %s, y luego remata con tu varita.",
 	-- 30 Nov 2026 (Shaman check A+B).
 	FHOWTO_EARLY_SOLOSH_FMT = "En solitario, ¿nadie a quien curar? %s.",
+	FHOWTO_EARLY_GROUPHEAL_FMT = "En grupo, curas con: %s.",
 	FHOWTO_EARLY_SLOW2_FMT = "¿Un enemigo viene hacia ti? %s (%s) o %s (%s) lo frena.",
 	FHOWTO_EARLY_DISPEL2_FMT = "¿Un efecto malo sobre un amigo? %s (%s) o %s (%s) lo quita.",
 	FHOWTO_EARLY_FSHOCK_GRP_FMT = "¿En grupo? %s (%s) una vez, %s la siguiente: alterna.",

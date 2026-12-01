@@ -437,6 +437,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_SOLOB_FMT = "Вы один и лечить некого? %s, затем добейте врага жезлом.",
 	-- 30 Nov 2026 (Shaman check A+B).
 	FHOWTO_EARLY_SOLOSH_FMT = "Вы один и лечить некого? %s.",
+	FHOWTO_EARLY_GROUPHEAL_FMT = "В группе вы лечите: %s.",
 	FHOWTO_EARLY_SLOW2_FMT = "Враг бежит к вам? %s (%s) или %s (%s) замедляет его.",
 	FHOWTO_EARLY_DISPEL2_FMT = "Вредный эффект на союзнике? %s (%s) или %s (%s) снимает его.",
 	FHOWTO_EARLY_FSHOCK_GRP_FMT = "В группе? %s (%s) в один раз, %s в следующий: чередуйте.",
