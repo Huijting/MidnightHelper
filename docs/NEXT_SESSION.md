@@ -5,6 +5,12 @@
 meer vijanden, When needed, class-quest-regel), pijl volgt de keten, trainer-melding (Cat Form → Shred), Train all tweede
 klik, beroepen-tools één keer. CurseForge → project → Description → Markdown → alles vervangen → opslaan.
 
+## ▶▶▶ 1 dec (Bouwchat 01-12): node-meting kruid gedaan (idee beroepen (3)); niets gebouwd
+
+- Rob (via Sparring): `CAST 2366 Herbalism`, `LOOT true false GameObject-…-1617-… 1`, `[Silverleaf]`. GetLootSourceInfo
+  werkt in Forever; node-id 1617 = Silverleaf (`ForeverNodeSkillData.lua`). Ader en vissen nog niet. In IDEEEN.md bij
+  "Forever beroepen (3)" en in de TESTLIJST (met de twee /run-regels uit het archief, r.196-197). Keuze bij Rob.
+
 ## ▶▶▶ 1 dec (Bouwchat 01-12): Forever-uitslag Rob + skill per plant/erts (`/reload`; geen tag)
 
 - Rob in Forever (via Sparring): Demon Skin a-1 *"1 staat goed"*; changelog alleen 5.14.0 + "Oudere versies" (screenshot);

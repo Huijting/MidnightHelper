@@ -152,6 +152,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   GatherMate2 staat niet bij Rob; MH moet wijken als iemand het wel heeft.
 - Kleinste versie: schakelaar (standaard uit), alleen wereldkaart, alleen jouw beroepen, `/mh gather` als diagnose.
   Eerst Robs test: twee /run-regels, één ader en één kruid plukken (staat in het onderzoek, NEXT_SESSION 27 nov).
+- **Meting 1 dec (Rob, via Sparring 01-12), deels gedaan — kruid: ✅.** Zijn chat, letterlijk:
+  `CAST 2366 Herbalism` / `LOOT true false GameObject-0-24038-1-5592856-1617-1356070672 1` / `You receive loot: [Silverleaf]`.
+  GEMETEN: UNIT_SPELLCAST_SUCCEEDED geeft spell 2366, en GetLootSourceInfo werkt in Forever: een GameObject-GUID met
+  node-id 1617 en aantal 1. 1617 = Silverleaf volgens MH's eigen `ForeverNodeSkillData.lua` (r.12). **Ader en vissen:
+  nog niet gemeten.** Niets gebouwd; de keuze ligt bij Rob (via Sparring).
 - Spel: F. Voor wie: N + V (AFGELEID).
 
 ### Forever beroepen (4): waar koop je class reagents en munitie (wens van Rob, 27 nov) — ✅ JA, GEBOUWD 27 nov, wacht op test

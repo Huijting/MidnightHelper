@@ -38,6 +38,15 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 - [ ] Zit je aan je rang-plafond (bv. 75/75): een gele regel dat je trainer de volgende rang leert.
 - [ ] Klopt de zone voor jouw kant (Alliance/Horde)? Let op Alliance Mining 65-125: Wetlands (from level 24).
 
+## 1 dec — FOREVER meting voor "verzamelplekken op de kaart" (idee beroepen (3); nog niets gebouwd)
+
+- [x] Eén kruid plukken met de twee /run-regels. ✅ Rob 1 dec (via Sparring): `CAST 2366 Herbalism` en
+      `LOOT true false GameObject-…-1617-… 1` + `[Silverleaf]`. Spell 2366 en node-id 1617 (Silverleaf) komen door.
+- [ ] Hetzelfde bij één **ader** (Mining) en één keer **vissen**: wat zeggen de CAST- en LOOT-regels dan? Na elke
+      `/reload` zijn de regels weg; typ ze opnieuw (elk een eigen regel in de chat):
+      `/run local f=CreateFrame("Frame")f:RegisterUnitEvent("UNIT_SPELLCAST_SUCCEEDED","player")f:SetScript("OnEvent",function(_,_,_,_,s)print("CAST",s,C_Spell.GetSpellName(s))end)`
+      `/run local f=CreateFrame("Frame")f:RegisterEvent("LOOT_OPENED")f:SetScript("OnEvent",function(_,_,a,i)print("LOOT",a,i,GetLootSourceInfo(1))end)`
+
 ## 1 dec — FOREVER dungeon-quests: Mosh'aru alleen bij Zul'Farrak (`/reload`)
 
 - [ ] Overzicht → Dungeons: "The Prophecy of Mosh'aru" staat alleen nog bij Zul'Farrak, niet meer bij Lower Blackrock
