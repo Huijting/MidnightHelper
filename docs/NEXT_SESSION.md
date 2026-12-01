@@ -5,6 +5,22 @@
 meer vijanden, When needed, class-quest-regel), pijl volgt de keten, trainer-melding (Cat Form → Shred), Train all tweede
 klik, beroepen-tools één keer. CurseForge → project → Description → Markdown → alles vervangen → opslaan.
 
+## ▶▶▶ 1 dec (Bouwchat 01-12): PTR-kopie, testlijst afgevinkt, Venomstones-regel, Folio-runenamen per taal (`/reload`; geen tag)
+
+Na Sparring 01-12 (push = ja; Rob "1 ja" voor de Venomstones-regel; runenamen = vaste ja, bevestigde fout tegen 20 okt).
+- e18955d gepusht en `copy_to_ptr.bat` gedraaid (GEMETEN: nieuwe code staat in `_ptr_`). PTR-testlijst naar Sparring.
+- TESTLIJST: Venomstones-lijstje (28 nov), één venster/Back-Home (27 nov) en "Move MH elements" (26 nov) afgevinkt met
+  Robs woorden; het kaart-deelpunt van 27 nov vervallen (Rob: "4 afgehandeld").
+- `CODEX_VENOMSTONE_BODY` (9 talen): de crest-cap-regel is geen bolletje in "Where they drop" meer maar een eigen regel
+  eronder (scratch `venom_move.py`, proefrun eerst).
+- Oude Folio-runenamen: mijn restpunt was FOUT. De 13 namen stonden al goed in it/de/fr/es/pt via `fill()` in
+  `Translations2026.lua` (GEMETEN: gelijk aan DB2 SpellName 12.1.7.71138; lint [3] vond het toen ik ze dubbel zette, dus
+  teruggedraaid). Echt gerepareerd: de rij-titel `OMNIUM_ROW_LING` (stond "Rune of Lingering (…)" in 5 talen) en
+  esMX-overrides voor alle 15 runenamen (esMX-client spelt anders dan esES). ru had alles al; nl/en blijven Engels.
+  Open (klein): fr-fill gebruikt `'` waar de client `’` toont; beschrijvingen noemen soms "Lingering"/"Core Rune".
+- Polestar (Forever) 0.4.3.1 → 0.4.4.1: `addon_updates` zag hem vanochtend WEL (+21 modules, plus nieuw
+  Polestar_FreeMode); ik liet hem weg uit mijn samenvatting aan Sparring. Fout van mij, niet van het script.
+
 ## ▶▶▶ 1 dec (Bouwchat 01-12): patchdag 12.1.7 (VS) — Folio, Codex, campagne (`/reload`; geen tag; zichtbaar pas op 12.1.7)
 
 Opdracht: Sparring 01-12 (vaste ja van Rob 30 nov voor bevestigde fouten; geen tag). Alles GEMETEN in live build

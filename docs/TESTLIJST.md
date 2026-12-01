@@ -25,6 +25,14 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 1 dec — MIDNIGHT Codex Venomstones: crest-regel onder het lijstje (`/reload`)
+
+- [ ] Codex → Raid → **Ascendant Venomstones (12.1.5)**: het lijstje "Where they drop" eindigt met de Nightmare Prey-regel.
+      Daaronder, na een witregel en zonder bolletje: "In the week of 20 Oct the crest cap goes away too." (Rob via
+      Sparring 01-12: *"1 ja"*.)
+- [ ] (Alleen als je een Duitse/Franse/Spaanse/Portugese/Italiaanse client hebt, anders overslaan) Omnium Folio-tab: de
+      runenamen staan in die taal, zoals het spel ze noemt.
+
 ## 1 dec — MIDNIGHT patch 12.1.7: Folio-runen en de nieuwe campagne (`/reload`; pas ná de EU-patch van wo 2 dec)
 
 Alles hieronder is alleen zichtbaar op een 12.1.7-client. Op 12.1.5 (EU tot het onderhoud van 2 dec) blijft het oude.
@@ -752,9 +760,10 @@ NIET in het spel.
 ## 28 nov — MIDNIGHT Codex: Venomstones met aantallen
 
 `/reload` is genoeg. Alleen tekst veranderd.
-- [ ] Codex → Raid → **Ascendant Venomstones (12.1.5)**. Onder "Where they drop" staat nu een lijstje: Mythic raid boss 4,
+- [x] Codex → Raid → **Ascendant Venomstones (12.1.5)**. Onder "Where they drop" staat nu een lijstje: Mythic raid boss 4,
       Heroic raid boss 2, Mythic+ +10: 1, +14: 2, +18: 3, een Bountiful Coffer in een Tier 11-delve: 1, een Nightmare
-      Prey-kist: 1. Staat alles netjes onder elkaar?
+      Prey-kist: 1. Staat alles netjes onder elkaar? ✅ Rob 1 dec (via Sparring 01-12): *"2 zie screenshot"*; Sparring
+      zag op de screenshot alle zes de regels netjes onder elkaar. Daarbij: Robs /reload gaf *"1 geen fout melding"*.
 
 ## 28 nov — FOREVER How you play: blokje "Until level X" onder het startlevel van je rol
 
@@ -849,10 +858,12 @@ Offline getest (guard_test, swipe_test), NIET in het spel.
 ## 27 nov — BEIDE GAMES: één MH-venster tegelijk, met Terug en Home (keuze B)
 
 HERSTART het spel één keer (nieuw bestand). Offline getest (stack_test), NIET in het spel.
-- [ ] Midnight: open MH, kies Dungeons en open een dungeon (het Bosses-venster). Het MH-hoofdvenster gaat DICHT; boven op
-      het nieuwe venster staan de knoppen "< Back" en "Home".
-- [ ] Open vanuit dat venster de kaart (Bosses / map): het vorige venster gaat dicht. "< Back" brengt je terug naar het
-      vorige venster, nog een keer "< Back" naar het hoofdvenster. "Home" gaat meteen naar het hoofdvenster.
+- [x] Midnight: open MH, kies Dungeons en open een dungeon (het Bosses-venster). Het MH-hoofdvenster gaat DICHT; boven op
+      het nieuwe venster staan de knoppen "< Back" en "Home". ✅ Rob 1 dec (via Sparring 01-12): *"3 … volgens mij doen
+      back en home knoppen het zelfde :)"*. Klopt: hij kwam van het hoofdvenster, dus Back en Home gaan allebei daarheen.
+- [vervallen, niet getest] Open vanuit dat venster de kaart (Bosses / map): het vorige venster gaat dicht. "< Back" brengt
+      je terug naar het vorige venster, nog een keer "< Back" naar het hoofdvenster. "Home" gaat meteen naar het
+      hoofdvenster. Rob 1 dec (via Sparring 01-12): *"4 afgehandeld"*; Sparring: dit deelpunt mag weg.
 - [ ] Een venster dat je zelf "Dock to window" gaf (Midnight): het hoofdvenster blijft ernaast open.
 - [ ] Forever: open het overzicht, kies bv. Skill up of Vendors: het overzicht gaat dicht, "Home" brengt het terug.
 - [ ] Kleine helpers blijven staan: Do this now, de klikkaart, de Move-balk, meldingen, Bags full, het toetsblok.
@@ -1078,7 +1089,8 @@ Offline getest (cq_test 22/22), NIET in het spel.
       on: drag the green boxes. Done or Escape stops it." met een knop Done.
 - [ ] Druk Escape: Move gaat uit (groene vakken weg, balk weg), en de knop in Tools heet weer "Open". Zo ook met Done.
 - [ ] Het vak van de castbalken: "Drag me: dangerous cast bars" staat nu BOVEN de balken, op een donker strookje.
-- [ ] Midnight: Instellingen → "Move MH elements on your screen": het vinkje volgt (ook als je met Escape stopt).
+- [x] Midnight: Instellingen → "Move MH elements on your screen": het vinkje volgt (ook als je met Escape stopt). ✅ Rob
+      1 dec (via Sparring 01-12): *"4 is ook goed, werkt 🙂 zonder problemen"*.
 - [ ] Klikkaart, Other layers: 3 per rij; "Cure Poison  via quest" en "Remove Curse  level 24" staan er helemaal.
 
 ## 26 nov — klikkaart: tooltips en grotere letters (Rob, tweede screenshot)
