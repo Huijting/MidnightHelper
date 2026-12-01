@@ -32,7 +32,763 @@ Split again on this run: 395 lines moved here from the live file (it had 1589).
 
 Split again on this run: 513 lines moved here from the live file (it had 1478).
 
+Split again on this run: 754 lines moved here from the live file (it had 1965).
+
 ---
+
+## ▶▶ 28 nov ochtend (Bouwchat 28-11): ochtendronde + handoff gesplitst
+
+GEMETEN: main = 71781bd na pull (6 wachter/regie-commits), schoon; laatste tag v5.11.0. gh_inbox 0 open; HandyNotes en
+Zygor onveranderd; site-mail 0; BOUW_VRAAG "(geen)"; Notion-inbak 4x "Nieuw" (allemaal van 12 nov, geen addon-idee).
+addon_updates: 🔔 Forever HealBot 26.11.20 → 26.11.27 (uit op 19/19 characters; geen changelog in de map).
+Wachters: 0 MOET GEFIKST; content-wachter 🔴 FREP_HOW_CENARION (enUS.lua:6420) botst met Blizzards dev note van 25 nov
+(niet zelf getoetst, wacht op opdracht). Handoff was 1589 regels: geknipt bij "25 nov nacht (Bouwchat 24-11) …
+UITKOMST" → 24 secties (24 nov) naar het archief, archief alleen aangevuld.
+
+## ▶▶▶ STAND 27 nov avond (Bouwchat 27-11, context vol → opvolger "Bouwchat 27-11 (2)")
+
+AF op main t/m 1c84157, NIETS getagd (laatste release blijft v5.11.0), niets daarvan in het spel getest. Op volgorde:
+a508cda Dual Spec-waarschuwing · 092b0b6 Skill up hele route 1-300 · c23b1ad tas-melding (Put it on/Swap) · 5223b21
+class reagents + munitie (Find + Do this now) · 3498f79 opraak-melding 50/3 · 7abe118 één MH-venster tegelijk (B, Back/
+Home) · 80eb161 Druid Swipe op 4 · 3f0dc78 Druid form guard + eigen macro's per character (gedeelde account-macro-bug) ·
+a875074 Druid Ferocious Bite op C · 1c84157 vormen/standen-ronde (Warrior Sunder op 4 Defensive, Druid bear X =
+Demoralizing Roar, Rogue Stealth guard, How you play split-toetsen).
+Testen bij Rob: TESTLIJST, alle secties "27 nov". Toetsblok: 1x per character Undo + Place, daarna /reload.
+Daarna (Bouwchat 27-11 (2)): Skill up-route eenvoudiger GEBOUWD (zie de sectie hieronder), niet in het spel gezien.
+OPEN:
+- Wacht op Robs test van de eenvoudige route (TESTLIJST "27 nov — Skill up: de route eenvoudiger").
+- Wacht op Robs 4 testjes (TESTLIJST "vormen/standen-ronde"): Shadowmeld in beer, Moonkin+C, Shadowform+C/Fear Ward,
+  Prowl bonusbar. Daarna pas: Shadowmeld-guard, Moonkin/Shadowform-heals, Fear Ward-tekst, Ravage/Prowl-stand.
+- ~~Lacerate ForeverTrainerData r109 req {414647}~~ AF 28 nov (req {1328617} + tal, zie 28 nov "drie fixes").
+- Opties 1 (geld) en 3 (verzamelplekken): alleen onderzocht, IDEEEN.md; wachten op Robs keuze + zijn testjes.
+- Oude gedeelde account-macro's ("MH 4" e.d.) staan nog in Robs account-lijst; MH raakt ze niet meer; verwijderen pas
+  als elk character opnieuw geplaatst heeft (Robs keuze).
+
+## ▶▶ 27 nov (Bouwchat 27-11 (2)): Forever Skill up — de route eenvoudiger (`/reload`)
+
+Rob via Sparring 27-11, letterlijk: *"Kunnen we dat eenvoudiger uitleggen?"* → op het plan: *"Ja, das klappt so."*
+ForeverSkillup.lua: nieuw RouteSimple (ns.ForeverSkillRouteSimple) op dezelfde stappen als RouteText. In de route-weergave:
+StatusBar "<beroep>: 62 / 300" (f.bar, streepjes 50/125/200, grijs als je erlangs bent) + f.now (GameFontHighlightLarge)
+met de NU-regel: open je beroepenvenster (KnownCount 0) / trainer of boek (skill ≥ cap) / gat / leer recept (+ waar) /
+je mist nog N X (+ herkomst zonder "MH:", MakeFirst, "Also missing") / maak ongeveer Nx (je hebt alles). Een stap stopt
+op je cap. "What comes next": eerst de volgende rang (bij 50/125/200, of "kan nu al", of boek voor Cooking/First Aid
+boven 150), anders het volgende recept. Kleuren- en rang-uitleg in gewone woorden. Lange lijst (RouteText) alleen
+achter f.full "Show the whole route" (ns.db.skillupRouteList, standaard uit). Knop f.mode heet nu "Route to 300".
+19 sleutels FSROUTE_* nieuw/gewijzigd in enUS, nlNL, ForeverClassQuests_de/fr/es/pt/ru (itIT Engels, zoals Skill up).
+Offline: scratch simple_test (416 toestanden, 8 beroepen, %-codes per taal gelijk aan Engels) + oude route_test 56/56.
+Niet in het spel gezien: balk en grote regel (plek, hoogte, skin).
+
+## ▶▶ 27 nov (Bouwchat 27-11): Forever toetsblok — vormen/standen-ronde gebouwd (`/reload`)
+
+Rob via Sparring 27-11, letterlijk: *"Ik volg uiteraard je advies."* (op: ja op 1, 2, 3 en Concussion Blow; de rest pas na
+een test). Uit de mh-research-audit (Shadowmeld-punt door mij weerlegd: 20580 Attributes_0 169082896 heeft 0x10000 NIET).
+(1) Warrior keys12 "4" = Execute (battle/berserker) + Sunder Armor (defensive); SHIFT-C leeg. (4) keys12 SHIFT-V + berserker
+Concussion Blow. (2) Druid keys12 X = bear Demoralizing Roar + base Nature's Grasp (open); SHIFT-2 alleen Wild Growth.
+(3) Rogue Z/SHIFT-1/Q (beide tabellen): `all` → `base` + `guard = true`; motor: def.guard krijgt de baseGuard met eigen
+schakelaar ns.db.foreverStealthGuard (Keys-tab FBLOCK_SG_SW). Geen formGuard voor de rest van de rogue.
+(5) How you play KeyMap/LiveKeys: een oude toets met spells op VERSCHILLENDE 12x4-toetsen (split) kiest nu per spellnaam
+die direct naast de toets staat ("Naam (**X**", "Naam op X", "**X** = Naam"), clientnaam + Engels; voorheen hing het van
+pairs() af. stance_test 5/5 runs (eerste versie keek te ver en faalde 5/5 — gerepareerd).
+NIET gebouwd (wacht op Robs 4 testjes, TESTLIJST): Shadowmeld, Moonkin/Shadowform-heals, Fear Ward-tekst, Ravage/Prowl.
+
+## ▶▶ 27 nov (Bouwchat 27-11): Forever Druid — Ferocious Bite als kat van Shift-4 naar C (`/reload`)
+
+Rob via Sparring 27-11, letterlijk: *"ja ja"* (1 = "Ferocious Bite als kat van Shift-4 naar C?", 2 = "Een helper alle
+classes met vormen of standen laten nalopen?"). (1) ForeverBlock_Druid.lua: keys12 C + cat Ferocious Bite, SHIFT-4 alleen
+Swiftmend; gewone tabel ook (C + cat; SHIFT-4 weg — een oude "MH SHIFT-4" in die indeling blijft dus Ferocious Bite
+doen tot Undo + Place). How you play Cat in en/nl/de/fr/es/esMX/pt/ru (16 regels). swipe_test uitgebreid, geslaagd.
+(2) loopt: mh-research loopt alle classes met vormen/standen/stealth na; NIETS bouwen, voorstellen naar Sparring.
+
+## ▶▶ 27 nov (Bouwchat 27-11): Forever toetsblok — Druid form guard + nooit meer gedeelde account-macro's
+
+Rob via Sparring 27-11: *"als ik in beervorm ben, [ben ik] veel te snel geneigd om op 2 te drukken. En 2, dat is dan
+Moonfire, en dan ga ik uit beervorm"* → op het plan, letterlijk: *"akkoord"*.
+(1) ForeverBlock.lua BodyRaw: cls.formGuard (alleen DRUID; Rogue ongemoeid) → base krijgt ALTIJD baseGuard, ook zonder
+bekende vorm-spell; pair-toetsen ook ("[nobonusbar:1/2/3,combat] Rebirth; [nobonusbar:1/2/3] Revive"). open = true
+op Ctrl-1/2/3 en X (beide tabellen; R had het al); `all` (Z, Shift-E, Shift-F/5) was nooit guarded. Schakelaar
+ns.db.foreverFormGuard (Keys-tab FBLOCK_FG_SW), herschrijft meteen. Uitleg + autoUnshift-tip in "Why these keys?"
+(KEYGUIDE_FORMS, alleen Forever-druid). MH zet autoUnshift nooit.
+(2) 🔴 BUG gedeelde account-macro's, GEMETEN in Robs macros-cache: account-lijst had 7 gedeelde "MH …" (MH 4 = mage
+Fire Blast, MH CTRL-Q paladin, MH R druid); druid 18/18 eigen plekken vol; GetMacroIndexByName vindt de account-lijst
+eerst → elk character herschreef dezelfde. Nu OwnMacro: eerst de eigen character-macro (in het character-bereik), anders
+een account-macro "MH <toets> <laatste 3 tekens GUID>". Een kale gedeelde "MH <toets>" wordt nooit meer bewerkt (niet
+verwijderd: kan op andere balken staan). Rob: per character 1x Undo + Place. RefreshExisting maakt een eigen macro
+zonder bekende spell leeg ("#showtooltip") — de oude MH SHIFT-1 met Swipe — alleen als andere toetsen wel tekst hebben.
+(3) Bijvangst ForeverTrainerData.lua r109: Lacerate 1328616 req {414647}; DB2 71139: 1328616 Supersedes 1328617, 414647
+Supersedes 0 / AcquireMethod 3. NIET aangepast (betekenis van req alle/één niet nagegaan) — open punt.
+guard_test + swipe_test geslaagd.
+
+## ▶▶ 27 nov (Bouwchat 27-11): Forever Druid — Swipe als beer van Shift-1 naar 4 (`/reload`)
+
+Rob via Sparring 27-11, letterlijk: *"Ja, ik gebruik 12 keer 4 en swipe mag inderdaad op 4."* (als tank Shift-1 met twee
+vingers). ForeverBlock_Druid.lua: keys12 én keys `["4"].bear = "Swipe"`, SHIFT-1 alleen nog Hurricane (gewone tabel
+ook, mijn keuze: dan zegt How you play één toets voor elke indeling; LiveKeys vertaalt per toets, niet per spell).
+How you play bear-tekst "Swipe (**4**…)" in en + nl/de/fr/es/esMX/pt/ru (16 regels, GEMETEN 0 over met Shift-1).
+Bestaande macro's: RefreshExisting bij PLAYER_ENTERING_WORLD herschrijft "MH 4" → `/reload` volstaat. swipe_test
+(echte Body, beide indelingen) geslaagd.
+
+## ▶▶ 27 nov (Bouwchat 27-11): beide games — één MH-venster tegelijk, Back en Home (keuze B, herstart)
+
+Rob (aan Carola uitleggend, gedicteerd): *"… al die schermpjes die bouwen op en over elkaar heen … alleen maar dat
+schermpje openen. En de andere schermpje afsluiten … terugknop … homeknop …"* → plan: *"klopt"*; keuze A/B, letterlijk:
+*"Ik volg uiteraard jouw advies weer."* = B. Nieuw `Modules/WindowStack.lua` (beide toc's, na DialogPopup): allow-list
+PAGES (pagina-vensters; helpers staan er bewust NIET in) + het hoofdvenster (Midnight MidnightHelperMainUI, Forever
+MidnightHelperForeverOverview). Een pagina die opent sluit alle andere pagina's én het hoofdvenster, behalve docked
+(Midnight). Back = geschiedenis (max 20), Home = ns:ShowMainUI / ToggleForeverOverview; strook met de twee knoppen
+BOVEN de bovenrand van het venster (raakt titels/knoppen niet). Beveiligde frames in combat blijven open. Haak: in
+ns.RegisterMidnightDialogPopup (ns.MidnightPageAttach) + sweep elke 2 s (boss window, instance map, hoofdvensters).
+Schakelaar ns.db.ui.keepSeveral (Settings "Keep several windows open", `/mh windows several`); `/mh windows` = rapport.
+Sleutels in Locales/SettingsPage.lua (7 blokken) + ruRU.lua. stack_test geslaagd. Niet in het spel gezien.
+
+## ▶▶ 27 nov (Bouwchat 27-11): Forever — grote melding als munitie/reagents opraken (`/reload`)
+
+Rob via Sparring 27-11: *"… dat je een melding krijgt als je de laatste 50 aan gaat beginnen of iets …"* → op het plan,
+letterlijk: *"ja"*. ForeverClassVendors.lua CheckRunOut: munitie ≤ ammoAt (50) of een reagent voor een gekende spell ≤
+reagentAt (3) → één melding via ns.FireAccessibleAlert(tekst, geluid, 6 s) (dezelfde deur + cooldown; geweigerd =
+later opnieuw), chatregel met de verkoper. Pas opnieuw na eerst weer boven de grens (warned[]). In gevecht: pending →
+PLAYER_REGEN_ENABLED. Instellingen ns.db.foreverRunOut {on, ammoAt, reagentAt}; `/mh vendor alert [on|off|ammo n|
+reagent n]`, Quiet helpers FCVEND_ALERT_SW (los van de Do this now-schakelaar). Sleutels FCVEND_ALERT_* in 7 talen.
+cvend_test met de melding geslaagd (grens, één keer, opnieuw na bijvullen, gevecht, weigering, instelbaar, schakelaar).
+
+## ▶▶ 27 nov (Bouwchat 27-11): Forever beroepen optie 4 — class reagents + munitie GEBOUWD (herstart)
+
+Rob via Sparring 27-11, letterlijk: *"nr 4 ja"*. `tools/forever_classvendors.py` → `Modules/ForeverClassVendorData.lua`
+(beide toc's): per class de reagent per spell + level, GEMETEN in DB2 1.60.1.71139 (SpellReagents.Reagent_0,
+SpellLevels.BaseLevel; 23 spells, 0 afwijkend; Rebirth/Gift of the Wild als rangen), munitie per level (ItemSparse),
+220 verkopers uit Zygor NPCData (Reagents 31, Arrows 103, Bullets 86; tier uit clevel<10/25/40 = AFGELEID via
+QuestieDB), namen Zygor + Wowhead-tooltip. `Modules/ForeverClassVendors.lua`: regels voor Do this now (0 = to-do, <5 =
+tip, LOW 5 = eigen keuze; munitie <200 = tip, 0 = to-do; alleen boog/kruisboog/geweer), schakelaar
+ns.db.foreverClassVendLine (Quiet helpers FCVEND_SW, `/mh vendor reagents on|off`), diagnose in `/mh vendor check`.
+ForeverVendors.lua: Find-soorten reagent/arrows/bullets (alleen voor classes die ze gebruiken; pijlen gefilterd op tier
+≥ jouw level), rogue → bestaande "thief". Categorienamen = ItemSubClass per client (GEMETEN). cvend_test geslaagd
+(vond: de schakelaar kon niet uit, `and false or`). Niet gemeten: of Forever munitie verbruikt.
+
+## ▶▶ 27 nov (Bouwchat 27-11): Forever — melding voor een bruikbare/grotere tas (`/reload`)
+
+Rob via Sparring 27-11, letterlijk: *"ja voor de tas"* (zijn vraag: *"ik kreeg net deze tas en heb genoeg plek om hem
+te gebruiken, kunnen we daar een melding van maken als zoiets in onze tas zit/komt, ook als ie groter en of beter is
+dan een tas die we al hebben ?"*). ForeverBagFull.lua: ns.ForeverBagUpgrade (equip = SpareBag, nu ook zonder volle
+tassen; swap = grootste losse gewone tas met bekende grootte (BAG_SLOTS) > kleinste gedragen gewone tas, bij gelijke
+de leegste), ns.ForeverBagUpgradeGo (swap alleen als die tas leeg is: PickupContainerItem + PutItemInBag(oude inv),
+AFGELEID = wat slepen doet, niet in het spel gezien), tooltipregel, schakelaar ns.db.foreverBagFull.bags (Quiet helpers
+FBAGUP_SW, /mh bagfull bags on|off; /mh bagfull toont "bag line in Do this now: <reden>"). De regel gaat via
+ForeverWear.lua (ForeverWearLines + isBag, ForeverWearLabel voor de overzichtskaart) → bovenaan Do this now, opent
+vanzelf (WEAR_TODO), [Not this one] werkt. Alleen class 1/0 (geen pijlkoker/ammo/soul/beroepstas). Sleutels FBAGUP_*
+in 7 talen (it Engels, zoals FBAG). Offline bag_test geslaagd (vond en repareerde: gelijke tassen → de leegste).
+
+## ▶▶ 27 nov (Bouwchat 27-11): Forever beroepen — 4 opties uitgezocht, optie 2 (hele route 1-300) GEBOUWD (herstart)
+
+Rob via Sparring 27-11, letterlijk: *"zoek al de 4 opties goed uit en begin met 2"* (Pathfinder Forever = ARR, alleen
+idee). Alle 4 in IDEEEN.md. (2) GEBOUWD: `tools/forever_skillroute.py` → `Modules/ForeverSkillRouteData.lua` (beide
+toc's, vóór ForeverSkillup.lua) + RouteText/knop in `ForeverSkillup.lua` (ns.db.skillupWhole), sleutels FSROUTE_*
+(enUS, nlNL, de/fr/es/pt/ru in ForeverClassQuests_*; itIT Engels zoals de rest van Skill up).
+🔑 GEMETEN: Robs Forever-SV `skillupProbe` heeft de grijs-grens van de client (C_TradeSkillUI maxTrivialLevel) en die is
+gelijk aan onze DB2 (2881 40, 3816 70, 1229432 20). Zygors beroepsroutes vragen op 40+ stappen om recepten die in
+Forever al grijs zijn (2665 van 65 naar 75, grijs 55) → plan "Zygor-volgorde" verlaten; onze route = DB2-kleuren +
+leer-skill uit ForeverRecipeSourceData (K = vanaf 1), regel: oranje/geel vóór groen, dan trainer, dan Zygor-recepten,
+dan zekerste; stap stopt op groen, bij een beter recept of op 50/125/200. Gat: alleen Enchanting 1-5. Healing potions
+2330/2337/3447 hebben in Forever-DB2 GEEN SpellName/SpellReagents (gemeten). Offline: scratch route_test 56/56.
+(1) geld, (3) verzamelplekken, (4) reagents/munitie: alleen onderzocht, zie IDEEEN.md. Robs eerste tests daarvoor:
+(1) ziet hij Auctionators "To craft/Profit" in het beroepenvenster; (3) `/mh rares why` (GetLootSourceInfo yes/no) +
+twee /run-regels (UNIT_SPELLCAST_SUCCEEDED-spell-id, LOOT_OPENED-GUID) bij één ader, één kruid, één keer vissen;
+(4) `/run print(GetInventoryItemID("player",0),GetInventoryItemCount("player",0))` en bij een reagent-verkoper
+`/run for i=1,GetMerchantNumItems() do print(i,GetMerchantItemID(i)) end`. De twee regels voor (3):
+`/run local f=CreateFrame("Frame")f:RegisterUnitEvent("UNIT_SPELLCAST_SUCCEEDED","player")f:SetScript("OnEvent",function(_,_,_,_,s)print("CAST",s,C_Spell.GetSpellName(s))end)`
+`/run local f=CreateFrame("Frame")f:RegisterEvent("LOOT_OPENED")f:SetScript("OnEvent",function(_,_,a,i)print("LOOT",a,i,GetLootSourceInfo(1))end)`
+Niets daarvan in TESTLIJST tot Rob een optie kiest.
+
+## ▶▶ 27 nov (Bouwchat 27-11): Forever Dual Spec-advies krijgt een balken-waarschuwing (`/reload`, NA 5.11.0)
+
+Rob via Sparring 27-11, letterlijk: *"Ja en ja"* (op: "Dual Spec: komt er een waarschuwing bij ons advies?"). Aanleiding:
+API_WATCH 27 nov, spelersmeldingen (US-forum 20 + 26 nov, EU 26 nov) dat een spec-wissel spells op de bars zet, over
+eigen slots en macro's. NIET door ons gemeten, dus overal "kan". Gebouwd: (1) nieuwe sleutel FDONOW_DUALSPEC_BARS, in
+ForeverDoNow.lua direct achter FDONOW_DUALSPEC geplakt (vóór de Paladin-zin); enUS, nlNL, de/fr/es/pt/ru in de
+ForeverClassQuests-packs (itIT heeft geen Do this now-pack: Engels, net als FDONOW_DUALSPEC zelf). (2) Een regel "Your
+bars after a switch" in de How to play-sectie "Talents: reset and Dual Spec" (ForeverHowToPlay.lua) + nl/de/fr/es/esMX/
+pt/ru-packs. De drie class-regels (Paladin/Warrior/Druid) verwijzen al naar die sectie. Woorden GEMETEN in GlobalStrings
+Forever 1.60.1.71139: ACTIONBARS_LABEL Aktionsleisten / Barres d’actions / Barras de acción (esES+esMX) / Barras de ação
+/ Панели команд; MACROS Makros / Macros / Макросы. Niet in het spel getest (TESTLIJST 27 nov).
+
+## ▶▶ 26 nov laat (Bouwchat 26-11): "about equal" i.p.v. "Upgrade" + de rol in de gear-zin (`/reload`, NA 5.11.0)
+
+Rob: *"waarom vinden wij dit een upgrade en polestar juist de andere ?"* (Handstitched Leather Belt +1 Str, 31 armor vs
+gedragen Aquarius Belt +2 Sta +2 Int, 40 armor). GEMETEN in ForeverQuestHint.lua `IsBetter`: hoofdstats eerst (`ds > 0`
+→ beter); Stamina/armor tellen pas bij gelijke hoofdstats. Robs druid (SV foreverDirection) = richting 2 Feral → main
+Agility = Strength (ForeverMainStats BY_TREE.DRUID[2]); Int telt daar niet. Een keuze per rol BESTOND al (`/mh direction`,
+boom 1-3; Druid 3 = heal: Int, Spirit, healing; Bear = tweede regel in Do this now). Nieuw: `Sidegrade(row)` — winst in
+hoofdstats ≤ verloren Stamina + verloren armor/10 (AFGELEID, geen meting) en geen DPS-winst → `row.side`, geen upgrade.
+ForeverGearTipText geeft dan `nil` (Do this now, oppakmelding, Wear it en de quest-hint zeggen niets) en als 7e waarde een
+gele tooltipregel FGEAR_SIDE_FMT (7 talen) met ALLE veranderde stats + "/mh direction". `WhoFor` zet de richting achter de
+class in elke gear-zin ("Druid (Feral Combat)"). side_test 8/8.
+
+## ▶▶ 26 nov avond (Bouwchat 26-11): RELEASE 5.11.0 — STAAT OP CURSEFORGE
+
+Rob via Sparring, letterlijk: *"release 5.11.0 en duidelijk maken als mensen de eerste keer opstarten wat er verandert
+is :)"*. Tag v5.11.0 op ce0ad85; run 45891560799 groen (Retail + Forever + GitHub-release). CF-API GEMETEN: 9833686
+`MidnightHelper-v5.11.0.zip` (12.0.7-12.1.7) en 9833709 `-forever.zip` (1.60.1), beide releaseType 1, status 4. GitHub-release
+met beide zips, geen prerelease. Wago: "Success!" in de log (niet apart nagemeten).
+"Eerste keer opstarten": GEMETEN dat dit al werkt in BEIDE games: Changelog.lua staat in beide toc's (136 / 85), opent bij
+PLAYER_ENTERING_WORLD als `lastSeenVersion` ≠ 5.11.0 (tenzij "nooit meer" = hideForever, of het keuzevenster neemt over met
+een knop ernaartoe). Bovenaan het 5.11.0-blok; elke regel begint met "Both games:" of "Forever:". Niets gebouwd.
+✅ De `/mh move`-test (ce0ad85: eerste keer meteen alle vakken, geen "Dock to window") is goed: Rob via Sparring, *"ik had
+de extra testen op midnight al gedaan, vandaar de release"*. ✅ CURSEFORGE_DESCRIPTION.md staat op de CF-pagina: Rob via
+Sparring, *"en dat staat er ook al :p"* (Robs woord; niet door ons nagemeten). Voor 26 nov staat niets meer open bij Rob.
+
+## ▶▶ 26 nov avond (Bouwchat 26-11): Robs Midnight-check — Move eerste keer half + "Dock to window" weg (`/reload`)
+
+Rob (Holy Paladin): inloggen en klikkaart ✅ (*"De eerste is goed"*, *"verder geen fout melding verder"*). ❌ 1: de eerste
+/mh move gaf alleen de balk. GEMETEN in MoveMode.lua `Bar()`: een nieuw frame is zichtbaar; de `b:Hide()` stond NA
+`SetScript("OnHide")` → OnHide → Stop() terwijl Start net active = true had gezet; Start deed daarna toch `b:Show()`. Balk
+zichtbaar, Move uit, Done deed niets (Stop: niet actief). Nu: `b:Hide()` meteen na CreateFrame. move_test 22/22 (stub maakt
+frames nu zichtbaar zoals de client; nieuwe check "first start: Move stays on"). ❌ 2: DialogPopup.lua kent `frame._mhNoDock`
+(geen dock-knop, een opgeslagen dock wordt gewist); gezet op MidnightHelperMoveBar en de klikkaart. Lint [25] blijft blij
+(beide nog via RegisterMidnightDialogPopup).
+
+## ▶▶ 26 nov (Bouwchat 26-11): Robs characternamen uit alles wat meegaat + lint [30] (HARD)
+
+Sparring (Rob volgt zijn advies, wil zijn gegevens niet publiek): de 5.11.0-tekst noemde een character van Rob, en
+FALT_BANK_NONE_FMT (spelerstekst, 7 talen) had sinds 5.10.0 een echte naam als voorbeeld. Gerepareerd (24818da), en nu
+ook 23 commentaarregels in 20 bestanden (scratch scrub_names.py; diff GEMETEN: alleen commentaar) → "Anna Example" /
+"Example" / "Anna". Nieuw: lint [30] `check_private_names` leest de namen LIVE uit de WTF-mappen (één map per character:
+Forever "Voor-Achter", retail per realm), dus er staat nergens een lijst met Robs namen in de repo (die gaat naar
+GitHub). Zoekt in alles wat de zip meekrijgt (spiegel van de .pkgmeta-ignore) + RELEASE_NOTES, CURSEFORGE_DESCRIPTION,
+docs/CURSEFORGE_*.md. Uitzonderingen: auteursnaam in de toc, gewone woorden (whatever/little/helper) en het testcharacter
+dat "Midnight Helper" heet. Losse voornaam alleen in een paar (te algemeen). Controle: geplante naam wordt gevonden,
+gewone zin niet. Geen WTF-map (andere pc) → SOFT "NOT CHECKED". Interne docs (TESTLIJST, NEXT_SESSION …) bewust niet.
+
+## ▶▶ 26 nov (Bouwchat 26-11): 5.11.0 KLAARGEZET — NIET GETAGD (wacht op Robs "release 5.11.0")
+
+Rob via Sparring: *"Zet maar vast klaar dan test ik midnight vanavond na het diner"*. Beide toc's 5.11.0; Changelog.lua +
+CHANGELOG_5110_1 t/m _8 (enUS); `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.11.0.md` (byte-gelijk, zonder beta-zin zoals
+5.10.0); CHANGELOG.md; CURSEFORGE_DESCRIPTION.md (route/flight paths, rares/dood, gear-%, class-questkaart, Your race,
+klikkaart + klik-heals) — Rob plakt die zelf op CF. SITE_SEIN: "klaargezet, nog niet getagd". Nieuwe bestanden →
+"restart the game once" in de tekst. Inhoud = v5.10.0..HEAD. Tag: `git tag -a v5.11.0` + push, alleen op Robs zin.
+
+## ▶▶ 26 nov (Bouwchat 26-11): de volledige Forever-naam ("Ima Druiddude") op de spiekbrief + Syndicator-alts (`/reload`)
+
+Rob: *"al mijn karakters hebben de voorletters Ima … Dus dan moet hier ook wel de achternaam bij komen."* GEMETEN in zijn
+Forever-SV: foreverNameProbe unitName "Ima", unitFullNameRealm "Druiddude", getUnitNameTrue "Ima Druiddude", normRealm "";
+ForeverChars bewaart al "Ima Warlocky" enz.; Syndicator noemt ze "Ima Pallie" met realm "RP". KeyBlock.lua `ShownName`
+(ns.KeyBlockShownName; alleen Forever: UnitName's 2e waarde + Blizzards separator) → `char=` in de code en `char` in
+keyBlockCodes (de sleutel `ck` blijft). ForeverClassQuests item-tooltip: "jij" = voornaam OF volledige naam (anders telde
+hij je eigen tassen als "kan mailen"), en bij een lege eigen realm geen realm-test (anders las elke alt "other realm";
+AFGELEID uit de SV, niet in het spel gezien). undo_test 42/42, cq_test 36/36.
+
+## ▶▶ 26 nov (Bouwchat 26-11): druid-klikken compleet: Rebirth, Innervate, Wild Growth (`/reload`)
+
+Rob, op zijn geprinte blad (print werkt ✅, via Sparring): *"Zijn dit trouwens maar alle heels die je krijgt met druid?"*
+GEMETEN in ForeverClickCast.lua: met "linkerklik voor targeting" (Robs stand) vielen Rebirth en Innervate weg, Wild Growth
+stond er nergens in. Nu `KEEP_EXTRA.DRUID` + `WantFor` (één regel voor Rows, Missing en /mh clickheal): plain-midden = Wild
+Growth, Shift+midden = Rebirth (moeilijkste misklik), Shift+rechts = Innervate (plain rechts is al het menu). Let op: in
+die stand is Shift+rechts LEEG tot Innervate geleerd is (level 40), niet meer het menu (GEMETEN in click_test). Healer-stand
+ongewijzigd behalve Alt+links = Wild Growth; Shift+rechts blijft daar het menu.
+Levels GEMETEN in ForeverTrainerData.lua: Rebirth 20, Innervate 40, Wild Growth = talent (rank 1 408120 leert geen trainer;
+nieuwe regel in Missing: eerste trainer-rang met een `req` die geen trainer leert = talent). click_test 38/38.
+
+## ▶▶ 26 nov (Bouwchat 26-11): MH-macro's in de spiekbrief-code dragen hun spell (`/reload`)
+
+Site-chat op Robs echte Forever-code (Ima, Druid): "maar 3 plaatsen gevuld". GEMETEN in zijn SV (keyBlockCodes, t
+1795706488): 18 plekken gevuld, waarvan 15 MH-macro's als `macro||MH 1` zonder id; alleen Teleport: Moonglade, Healing
+Potion en Minor Mana Potion hadden een id. De code was dus niet leeg. ⚠️ Correctie site-chat dezelfde dag: de "3
+plaatsen" kwam uit hun testscript ("||" eerst ingeklapt); de site toonde "MH 1" enz. al (18/18 GEMETEN door hen). Deze
+wijziging is dus een verbetering (de spell i.p.v. "MH 1", met icoon en link; live a95246ff), geen reparatie.
+KeyBlock.lua: PlacePlan's macro-`want` draagt nu `show` (= ForeverBlock's spell.id); de export zet bij een MH-macro op
+zijn eigen toets (naam = want.id, of nog niet geplaatst) `id` = die spell en `name` = de clientnaam; kind blijft macro.
+Een eigen macro van de speler blijft zoals hij is. Contract-regel `id` bijgewerkt. undo_test 39/39.
+
+## ▶▶ 26 nov (Bouwchat 26-11): bedanken voor een buff ná het gevecht (`/reload`)
+
+Rob: *"Klopt het dat wanneer ik in een gevecht ben en ik krijg een buff van iemand, dat ik dan niet kan bedanken?"* — dat
+was onze eigen regel (ThanksBuff.lua "Never: in combat", GEMETEN). Nu: Decide draait ook in een gevecht; een "ja" gaat in
+`pending[guid]`; bij PLAYER_REGEN_ENABLED `AfterCombat`: alleen als de buff ≤ 60 s oud is, en opnieuw gecheckt op instance,
+groep en de 5-minutenregel. Emote naar een unit-token als we die hebben (target/mouseover/focus/nameplate), anders de naam,
+net als buiten een gevecht. Of de naam-route de speler bereikt: nog NIET gemeten (stond al open). `/mh thanks` toont
+"kept from a fight" en "thanked after combat". SET_THANKS_DESC in 7 talen aangepast + check_drift --mark. thanks_test 10/10.
+
+## ▶▶ 26 nov (Bouwchat 26-11): klik-heals in de toetsblok-spiekbrief (`/reload`; site-werk open)
+
+Rob: *"een printout … welke healknop op welke gedeelte … die ik naast me kan leggen"*. GEMETEN: de Midnight-printout is de
+toetsblok-spiekbrief (`/mh block export` → midnighthelper.com/keyblock/, A4 liggend); klikken stonden er niet in. Sparring:
+één code, geen tweede. Nu: `ns.ClickCardExportRows` (ClickCard.lua, dezelfde bron als de kaart: actief DF-profiel, anders
+MH's indeling; met rank via GetSpellSubtext en de nog-niet-geleerde klikken) → KeyBlock.lua `ClickExportLines` → header
+`clicks=` + `K|MOUSE-…`-regels achter de toetsregels. Contract in het commentaar boven BuildKeyBlockExport en in
+`docs/SITE_SEIN.md`. GEMETEN in de site-parser (keyblock/index.html:576-595, is12 :437): een K-regel wordt daar een
+onschuldige "place" onder sleutel MOUSE-…; begint nooit met CTRL-, dus de 12x4-gok klopt nog. Knop "Print (website)"
+(FCARD_PRINT, 7 talen) op de klikkaart + `/mh clickcard export|print`. undo_test 34/34, card_test 26/26.
+OPEN: de site-chat moet de K-regels lezen en het printvak bouwen (opdracht via Sparring).
+
+## ▶▶ 26 nov (Bouwchat 26-11): gear-% in de voet, routetijden m:ss, teleport korter, "binnen, boven" (`/reload`)
+
+1. Rob: *"dat daar standaard altijd komt hoeveel onze gear is."* ForeverDoNow.lua `DurText` (links van `f.bags`): het meest
+   versleten item via `ns.ForeverDurabilityParts` (ForeverDurability.lua, dezelfde bron als de waarschuwing), groen ≥50, geel,
+   rood < limiet (25). Tooltip 3 slechtste + dichtstbijzijnde reparateur; klik = `ForeverRepairGoNearest`. Live op
+   UPDATE_INVENTORY_DURABILITY en BAG_UPDATE_DELAYED. 3 keys × 7 bestanden. dur_test 10/10.
+2. Routepaneel (ForeverTravel.lua): stappen en totaal in m:ss (`StepSec`/`MssText`); totaal = som van de afgeronde stappen,
+   key FROUTE_ABOUT_FMT (8 talen). De oude "min 1 per stap" gaf 2+1 onder "about 2 min". Teleport: `TP_CAST` 10 s (GEMETEN
+   SpellCastTimes), laadscherm 20 s AFGELEID tot MH het meet: `ns.db.foreverTpLoad {n, sec}` = cast-SUCCEEDED → eerste
+   PLAYER_ENTERING_WORLD/ZONE_CHANGED_NEW_AREA, gemiddelde van de laatste 10. Was 0.5 + 1.5 = 2 min (gok).
+   Vlucht Nighthaven(63)→Thunder Bluff(22): TaxiPath 316 = 78 punten (DB2 71139, GEMETEN); rechte lijn begin-eind al
+   ~9300 yd, pad 16313 yd; 30 yd/s GEMETEN in Robs eigen vluchten (25>22 5461 yd = 182 s; 22>77 2599 yd = 87 s). Dus ~9:04
+   klopt; Polestar's 3:04 kan niet (dat lijkt Crossroads→TB, 182 s). Rob vloog 63>22 nog niet (geen `63>22` in zijn SV).
+   Robs correctie: Teleport: Moonglade was het goede advies voor Dendrite. flight_test 62/62.
+3. Dendrite staat boven. ForeverClassQuests.lua `UPSTAIRS` (30 npc-id's) + `UpNote` in Where, NowParts.zone en CardData.place:
+   uit Zygor Forever-tips "Upstairs inside the building/tower" / "Top of the building/tower" (alleen het feit). 37 treffers,
+   6 buiten (heuvel/berg/platform) en Gakin (onduidelijk) weggelaten. Key FCQ_UPSTAIRS (7 talen, itIT valt terug). cq_test 33/33.
+
+## ▶▶ 26 nov (Bouwchat 26-11): lijk-pijl weg zodra je leeft (`/reload`)
+
+Rob: *"je kan vaak al wat van verderop … resurrecten. En op dat moment blijft de pijl staan tot ik eroverheen loop."*
+ForeverTravel.lua: `ns.ForeverCorpseArrow` (de knop) onthoudt de route van vóór (`corpseArrow.prev`) en de kaartspeld die
+MH zette; `ReleaseCorpseArrow` bovenaan `DeathUpdate` zodra UnitIsDeadOrGhost false is (PLAYER_ALIVE bij release blijft
+geest → pijl blijft): alleen als ns.lastTarget nog de lijk-target is; speld alleen weg als hij nog op het lijk staat; route
+van vóór terug, anders lastTarget/owner nil. `/mh ghost` regel "corpse arrow: …". `DeathPos` vooraf gedeclareerd.
+flight_test 57/57.
+
+## ▶▶ 26 nov (Bouwchat 26-11): zalf-waarschuwing bij "Curing the Sick" (`/reload`)
+
+Rob verloor zijn Curative Animal Salve (15826) op 9/10. ForeverClassQuests.lua `SALVE` + `SalveLine`: op het kaartje de
+waarschuwing (niet in gevecht; 10 doses; opgeven en opnieuw halen bij de gever = `e.from`, nu meegegeven als `s.giver`) en
+"Doses left: N, still needed: M" (rood bij te weinig). Doses: `C_Item.GetItemCount(15826, false, true)` — includeUses GEMETEN
+in Forevers ItemDocumentation.lua; nog nodig = numRequired − numFulfilled uit GetQuestObjectives. Item 15826 voor beide kanten
+GEMETEN (Zygor H :24729, A :22489). "In gevecht telt niet" = Blizzard EU-forum 10 nov (mh-research via Sparring). 3 keys × 8
+talen. cq_test 26/26.
+
+## ▶▶ 26 nov (Bouwchat 26-11): toetsblok restore + plekken in woorden + voorvertoning vóór Undo (`/reload`)
+
+Rob's /mh block slots: "slot 9 … now empty · undo: put back War Stomp" — GEMETEN in zijn snapshot: dat is een bar-1-dubbel
+dat Place bewust optilt (Rob 5 okt: "die dubbele kopieën gelijk opruimen"); War Stomp zit ook in het blok (macro MH SHIFT-E).
+KeyBlock.lua: `MayLift` nu op bestandsniveau (één regel voor undo, slots, voorvertoning, restore); `SlotLabel` = "Action
+Bar N, button B (key X)" (ns.KEYBIND_BAR_COMMANDS, Blizzards HUD_EDIT_MODE_ACTION_BAR_LABEL als die er is); `ns.KeyBlockRestore`
+(/mh block restore, onvermeld) vult alleen LEGE vakjes met wat de snapshot had (spell als bekend, macro op naam, item als in
+tassen; niet als het naar een andere knop verschoven nog daar staat); knop "Update" roept het stil aan. `UndoPreviewLine` in de
+login-mismatch-melding en de indeling-vraag. 11 keys × 8 talen. undo_test 20/20.
+
+## ▶▶ 26 nov (Bouwchat 26-11): GoldScout MAG NIET (licentie GEMETEN) + gazelles/deer + dichtstbijzijnde spawn (`/reload`)
+
+Rob koos GoldScout (b), maar de GoldScout Data License v1.0 (zelf gelezen, raw GitHub) verbiedt *"include the Data, or
+anything derived from it, in another addon"*. Dus niet gebruikt; generator controleert nu elke npc tegen Zygor (`##id`
+bij de genoemde regel) of Wowhead Forever; `docs/forever/CQ_MOBS_2026-11-26.json` herschreven zonder GoldScout (0 treffers
+op "GS", origineel 59 — positieve controle). Let op: de eerste versie (5076736) had de percentages; die staan nog in git.
+Nieuw: Sickly Gazelle 12296 (Zygor H :24730) en Sickly Deer 12298 (Wowhead Forever), 67 doelen. Data per gebied nu ook
+`p` = spawns uitgedund (1 per 3×3 kaart-%); `NearestSpot`: op die kaart de dichtstbijzijnde spawn. Toegepast bij >1 gebied
+of ≥5 spawns; `static` = het gebied, zodat het kaartje-id niet verspringt. cq_test 22/22.
+
+## ▶▶ 26 nov (Bouwchat 26-11): oorzaak "eten/drinken weg" = NIET ZEKER; `/mh block look` om het te meten (`/reload`)
+
+Rob, later: *"toen had ik even wel compleet afgesloten, opnieuw opgestart. En nu staan de dingen, zoals mijn mana en mijn
+eten, weer terug op de plek waar ik ze eigenlijk achtergelaten had."* Dat past NIET bij de diagnose hieronder (Undo tilde ze
+eraf): een vak dat met PickupAction leeg gemaakt is, bewaart de server leeg (AFGELEID, standaard WoW-gedrag) en komt na een
+herstart niet terug. Dus waarschijnlijk stonden ze er nog en liet de balk ze niet zien (wat precies: NIET GEMETEN; kandidaten:
+knop zonder icoon/item-cache, een verborgen of doorzichtige knop, een balk die een andere pagina toont). De fix van f7a74cc
+(Undo tilt alleen MH's eigen spul) blijft goed, maar is niet bewezen als oorzaak.
+Nieuw: `/mh block look` (onvermeld) — balk 1-8: per gevulde knop wat GetActionInfo zegt vs of de knop zichtbaar is, een icoon
+heeft en naar dat vak wijst; problemen in chat, alles in `ns.db.keyBlockLook`. Rob doet dat als het weer gebeurt (vóór een
+herstart). Ook: zalf-regel rood → oranje regel alleen de gevechtsregel (FCQ_SALVE_COMBAT), de opgeven-zin één keer.
+undo_test 24/24, cq_test 28/28.
+
+## ▶▶ 26 nov (Bouwchat 26-11): BUG eten/drinken weg na Undo van het toetsblok → fix (oorzaak later onzeker, zie boven)
+
+Rob (Druid): spells/eten/drinken weg "op het vrije gedeelte … links naast onze alt-knoppen". GEMETEN in zijn SV: snapshot
+`keyBlockSnapshots["Player-6944-02C2528B:1484"].at = 1795694474` = vandaag 13:01 (NL): het blok is vandaag opnieuw geplaatst;
+een Place kan alleen na een Undo (KeyBlock.lua Place weigert met snapshot) → Undo via login-melding "Fix"
+(KEYBLOCK_LAYOUT_MISMATCH), de layout-knop of /mh block undo (welke: AFGELEID, niet gelogd). Oorzaak GEMETEN in de code:
+`KeyBlockUndo` deed `PickupAction(s.slot) -- lift ours off` op ELK opgenomen vakje, ongeacht wat er nu op staat → wat Rob
+er later zelf op zette verdween zonder spoor. Geen macro's voor eten/drinken (macros-cache.txt GEMETEN), dus items.
+Fix: Place/Update slaan per vakje `ours` op (wat MH er liet; false = leeg); Undo tilt alleen op als dat er nog staat (item:
+zelfde id; spell/macro: zelfde soort, rank mag wisselen); oude snapshot zonder `ours`: nooit een item optillen. Bewaard
+= in chat (KEYBLOCK_UNDO_KEPT_FMT, 8 talen) + `ns.db.keyBlockLastUndo`. Nieuw `/mh block slots` (onvermeld): per vakje
+MH left · now · undo lift/KEEP. undo_test 13/13. Herstel voor Rob: zelf terugslepen (MH wist niet wat er stond).
+Nog open (niet gebouwd): Place zelf tilt bij "clear" zonder vrije knop iets op en zet het bij Undo "by kind" terug — een item
+dat op is (0 in tassen) komt dan niet terug.
+
+## ▶▶ 26 nov (Bouwchat 26-11): class-questteksten rechtgezet (`/reload`); GoldScout blijft eruit (Sparring: (a))
+
+- WL_AVELINA / WL_ISAAC: "kill Avelina/Isaac here for … Heart" (Wowhead Forever: dropped by 185333 / 185334).
+- MA_SILK en MA_QUILL: "(… drop it most)" weg: AFGELEID, en bij Quill van gemengde herkomst (POLESTAR_NAKIJK M23); geen
+  toegestane bron steunt het. MA_DUST: "defeat blood elves" (Zygor: "Blood Elf enemies").
+- Alle talen; de rasnaam per client GEMETEN (ChrRaces 10, 71139): Blutelf / Elfe de sang / Elfo de sangre / Elfo Sangrento /
+  Эльф крови (meervoud is van mij). esMX MA_SILK ook. check_drift: alleen de 2 oude drift-keys (GEARLADDER_FOOT,
+  MBUFF_EUI_OVERLAP_HINT), niets nieuws.
+
+## ▶▶ 26 nov (Bouwchat 26-11): class-quest-gebieden DATA erin (HERSTART: nieuw bestand ForeverClassQuestAreas.lua)
+
+Alles in `docs/forever/CQ_AREAS_2026-11-26.md`. mh-research → `docs/forever/CQ_MOBS_2026-11-26.json` (87 doelen met npc's,
+elk id op naam gecontroleerd in Wowhead Forever). Generator (`CQ_AREAS_generator_2026-11-26.py.txt`) neemt NU alleen
+Zygor/Wowhead-bronnen: 63 doelen, 13 met meer dan één gebied. 🔴 24 doelen alleen via GoldScout (wowgoldscout.com) → wachten
+op Robs keuze (via Sparring gevraagd). cq_test 18/18 met het echte bestand.
+
+## ▶▶ 26 nov (Bouwchat 26-11): `/mh travel` zegt per stap waar de minuten vandaan komen (`/reload`)
+
+Rob's tweede /mh travel: route + Nighthaven 63 ✅. ForeverTravelSlash: elke stap "(flight timed by you)" / "(flight:
+distance / 30 yd/s)" / "(ride + wait: …)" / "(walk: estimated from your run speed)"; "total: … (the sum of the steps
+above)" i.p.v. "rough: the planner's units are chosen"; Hearthstone-regel noemt alleen de echte reden (route kruist geen
+water / telling onleesbaar / "you have a Hearthstone: N"). flight_test 52/52.
+
+## ▶▶ 26 nov (Bouwchat 26-11): Earthroot-tooltip ✅ in het spel; nu ook alts van de andere factie/realm, met reden (`/reload`)
+
+Rob: *"Ja, de tooltip werkt netjes."* + *"Joey Whatever is een alliance en die kan dus niks naar mij toesturen."* Joey
+ontbrak in MH's regel omdat `ns.ForeverCQItemBody` Syndicator met sameRealm+sameFaction = true vroeg. Nu (false, false):
+eerst je eigen factie/realm "(can mail it to you)", dan grijs "(Alliance: cannot mail it to you)" / "(other realm: …)", plus
+"MH: by mail you can get N of the M". Factie GEMETEN in Syndicator: `API.GetCharacter("naam-realm").details.faction`
+(Initialize.lua:86); realm: realmNormalized vs GetNormalizedRealmName + GetAutoCompleteRealms. "Mail kruist geen factie in
+Forever" = Robs woorden/Classic-regel (AFGELEID). Midnight: deze regel bestaat daar niet (Forever-bestand). cq_test 18/18.
+
+## ▶▶ 26 nov (Bouwchat 26-11): Earthroot-tooltip + Nighthaven per factie + class quest "meerdere gebieden" (werking, data volgt)
+
+- Rob: *"Kunnen we daar ook een tooltip van maken, zodat ik kan zien of een van mijn andere karakters hem heeft."*
+  ForeverClassQuests.lua: `TIP_ITEMS` (FCQ_OBJ_EARTHROOT = 2449 ×5; GEMETEN Wowhead Forever + DB2 Item 7/9 = herb); de stap
+  draagt `item`/`need` (ook `o.items`). Kaartje: `whoHover` → `ns.ForeverCQItemTip` (SetItemByID + `ns.ForeverCQItemBody`);
+  overzicht Do this now: `tipLink = "item:…"` + dezelfde body. Andere characters: Syndicator.API.GetInventoryInfoByItemID
+  (staat in Rob's Forever-AddOns, GEMETEN; bags+bank+mail, jezelf niet). MH's eigen AltProfTip noemt alleen beroepen, geen
+  aantallen — MH bewaart geen tassen van alts (grep, AFGELEID).
+- Nighthaven: `NodeForMe` filtert nu ook op factie. GEMETEN DB2 TaxiNodes 71139: 62 Flags 1025 + MountCreatureID_1 (Alliance,
+  als Auberdine), 63 Flags 1026 + MountCreatureID_0 (Horde, als Thunder Bluff). flight_test 48/48.
+- Meerdere gebieden (Rob: Polestar zag meer Kodo-plekken): `NearestArea` in ForeverClassQuests.lua (reistijd, cache 20 s;
+  zonder positie het grootste gebied), "N areas, this one is nearest". Data `ns.FOREVER_CQ_AREAS` komt uit een
+  gegenereerd bestand (scratch `cq_areas.py`: Wowhead Forever-spawns, zone → uiMap via DB2 UiMapAssignment+UiMap Type 3,
+  groepen binnen 7 kaart-%). Kodo GEMETEN: 3 gebieden (25 punten 52.4,42.9; 13 bij 54.9,13.7; 8 bij 41.9,21.7). Welke npc
+  per doel: mh-research loopt. Zonder data verandert er niets. cq_test 12/12.
+
+## ▶▶ 26 nov (Bouwchat 26-11): Robs testronde ✅ + Move-knop/Escape + castbalk-label + klikkaart 3 per rij (`/reload`)
+
+Rob testte (via Sparring, 5 screenshots) en het werkt: /mh crests-melding in Forever, castbalken slepen, "The way there: walk
+(about 3 min)", Shift-laag + Shift+scroll op de klikkaart, /mh rares test met 3D-model, tooltip/grotere letters/glansvlek op
+de klikkaart. In TESTLIJST afgevinkt met zijn woorden.
+Gerepareerd: MoveMode.lua — balk MidnightHelperMoveBar bovenaan met "Done" (RegisterMidnightDialogPopup → Escape verbergt
+hem → OnHide stopt Move); Start/Stop roepen `ns.ForeverOverviewRefreshIfShown` (Tools-knop "Open" ↔ Blizzards `CLOSE`) en
+SyncNativeSetting (vinkje Midnight). Element castbalken `labelAbove`: label op een strookje boven het vak. ClickCard.lua: Other
+layers 3 × 3, 228 breed (G.miniCols/miniW/miniN). Keys MOVE_BAR_LINE/_DONE in 8 talen. move_test 19/19, card_test 22/22.
+Volgende: class quest met meerdere plekken (alle spawnpunten van het doel, clusteren, dichtstbijzijnde gebied).
+
+## ▶▶ 26 nov (Bouwchat 26-11): klikkaart na Robs TWEEDE screenshot — tooltips, grotere letters, glansvlek weg (`/reload`)
+
+Rob: lay-out werkt (niets overlapt, GEMETEN door Sparring op de screenshot), maar *"allemaal wat wel lastiger te lezen"* en
+*"Kunnen we ook de Healing Touch, de Regrowth, Rejuvenation een tooltip geven?"*. Lay-out bewust NIET omgegooid (Rob
+twijfelt nog). ClickCard.lua: elk icoon (3 grote + Other layers) heeft de echte spell-tooltip (GameTooltip:SetSpellByID met
+het rank-id) + MH-regel "Alt + left click on a group frame"; niet geleerd: + "Not learned yet: level 24/talent/via quest";
+Target/Menu: korte uitleg. Slepen vanaf een icoon versleept de kaart. Letters: ondertitel, "Rank", layer-regel, Other
+layers-namen/toetsen en voettekst van Small naar normaal; pillen, "live" en de kop Other layers naar Large. Eerste keer
+open: schaal 1.25 (een Shift+scroll-maat die je al koos wint — Rob had de kleinste stand, die blijft dus tot hij scrolt).
+Glansrechthoek (`shine`) weg. Keys FCARD_BTN_L/R/M, FCARD_TIP_* in enUS/nlNL/ruRU/Translations2026 (de/fr/es/pt; itIT had
+ook geen andere FCARD-keys). card_test 22/22.
+
+## ▶▶ 26 nov (Bouwchat 26-11): loot die MH ZELF leert GEBOUWD (`/reload`) + sickness-duur nagemeten
+
+Keuze (a) van Sparring (Rob volgt zijn advies): geen Drop Tables, geen licentiewijziging. ForeverRares.lua: LOOT_OPENED →
+per slot GetLootSourceInfo (GUID, aantal, …); een bron-GUID die een rare uit onze lijst is telt het item, één keer per lijk
+(sessie). `ns.db.foreverRareLoot[npc] = { kills, items = { [itemID] = { n, name, icon } } }` (MidnightHelperDB = account-breed).
+GetLootSourceInfo staat NIET in Forevers gegenereerde API-docs (GEMETEN: LootFrameDocumentation.lua heeft alleen
+TryAutoLoot; LootFrame.lua gebruikt hem niet) → zonder: de dode rare in target/mouseover. Getoond als "Your loot (N kills):
+[icoon] naam ×n" (max 3) in Find-rijen en het rare-venster; nooit een kans. `/mh rares why` → regel "loot: …".
+Keys FRARE_LOOT_FMT/_ONE_FMT in enUS, nlNL, ForeverClassQuests_de/es/fr/pt/ru (zelf vertaald, niet nagekeken door een
+moedertaalspreker). "Vaste items, gemeten": er zijn er nog geen gemeten → niets getoond. rare_test 38/38.
+Sickness (mh-research): GEMETEN Polestars eigen meting op Robs shaman 240 s op level 14 (Polestar.lua SV r431); Polestars
+"10m" = vaste terugval (Death.lua:59). DB2 71139 SpellDuration 427: 60000 + 60000/level, max 600000 (GEMETEN). Onze regel
+level-10 (max 10) klopt dus op 14 (GEMETEN), 15 = 5 AFGELEID. `/mh ghost` toont nu ook GetResSicknessDuration() (de
+waarde van Blizzards eigen Spirit Healer-popup). flight_test 46/46.
+
+## ▶▶ 26 nov (Bouwchat 26-11): rare in 3D GEBOUWD (`/reload`) — rij: loot die MH zelf leert (keuze (a), Sparring)
+
+Rob: *"Toen ging ik kijken bij ons in Find… Een animatie."* ForeverRares.lua: `SetRareModel` (PlayerModel:SetCreature(npc),
+zoals de bazengids, die Rob 19 nov in Forever zag werken = GEMETEN voor bazen; voor rares waar je nooit was NIET gemeten).
+Na 1,5 s GetModelFileID 0/nil → verbergen (geen zwart vak), reden in `/mh rares why` ("3D model: …"). Find: muis op de naam
+van een rare-rij → `ns.ForeverRareModelHover` toont een draaiend model naast het venster (rijen dragen `npc`;
+ForeverOverview.lua FindRow-hooks). Rare-venster: 380 breed, model 100 px links, tekst ernaast; laadt het niet, dan neemt
+de tekst de hele breedte. rare_test 27/27.
+Loot: Sparring koos (a) + "MH leert het zelf" (LOOT_OPENED, GetLootSourceInfo-GUID = rare-npc, telling per item,
+account-breed, "your loot, N kills", geen kans). Geen Drop Tables, geen licentiewijziging.
+
+## ▶▶ 26 nov (Bouwchat 26-11): BUG na-je-dood-venster kwam steeds terug → GEREPAREERD (`/reload`)
+
+Rob (echt dood, Druid 15): venster en pijl werken, maar *"Daarna klik ik het weg, maar hij blijft nu terugkomen."*
+ForeverTravel.lua: `dpDismissed` — jij sluit (X, Escape, of de pijlknop, die het venster nu zelf sluit) = weg voor de rest
+van DEZE dood. MH's eigen verbergen loopt via `SelfHide` (vlag `_selfHide`; OnHide vuurt alleen bij een zichtbaar frame).
+Reset alleen bij PLAYER_DEAD (nieuwe dood) of als je leeft; PLAYER_ALIVE bij release laat hem dicht. `/mh ghost test` toont
+altijd; `/mh ghost` zegt "you closed the window". flight_test 45/45 (nieuw blok 14).
+Sickness-duur: zie het blok hierboven (onze regel klopt op 14, GEMETEN).
+
+## ▶▶ 26 nov (Bouwchat 26-11): "na je dood"-venster GEBOUWD (`/reload`) — rij: rare-model + loot (bron = Rob kiest)
+
+Sparrings advies, Rob volgt het (*"weer nuttige info"*). Feiten: `docs/forever/DOOD_EN_RARELOOT_2026-11-26.md`
+(mh-research): 15007 -75%, MIN_RES_SICKNESS_LEVEL 11, 25% durability (CONFIRM_XP_LOSS), C_DeathInfo.GetCorpseMapPosition +
+GetDeathReleasePosition bestaan in Forever; Spirit Healer-plek niet leesbaar (release-punt = kerkhof). Clientnamen 15007 en
+npc 6491 per taal GEMETEN (gamedata). ForeverTravel.lua: venster MidnightHelperForeverDeathPanel (dood: release ↔ lijk;
+geest: jij ↔ lijk, live, geestsnelheid = GetUnitSpeed run), kosten per level (AFGELEID regel level-10, max 10),
+"Arrow to my corpse", FDEATH_SW (aan), /mh ghost [why|test] (onvermeld). flight_test 36/36.
+Loot-bron: alleen Drop Tables (CC BY-SA 4.0) is open; heeft de 3 test-rares niet → keuze voor Rob via Sparring.
+
+## ▶▶ 26 nov (Bouwchat 26-11): klikkaart na Robs eerste screenshot GEREPAREERD (`/reload`)
+
+Rob zag hem werken (Alt-laag, iconen, ranks); 5 punten via Sparring. ClickCard.lua: geometrie in tabel G, kaart 760 breed;
+bovenste spell op -185 (vrij van de pillen), muis lager; namen links/rechts ONDER het icoon (max 210 px); kaart groeit met de
+strook (Fit), voettekst max 2 regels eronder. Meer "tof": halo om de muis, gouden verlooprand, verloop op lichaam/knoppen/
+wieltje (SetGradient, terugval SetGradientAlpha), glans, naad, halo achter elk icoon, lijnen 5 px + gloedlijn 13 px.
+ForeverClickMissing: trainer → class quest (ForeverClassQuestList spell-id) → talent (ForeverTalentLevel was verkeerd
+gebruikt: die wil een level). Gecontroleerd met een HTML-weergave op dezelfde maten (scratch clickcard_geom.png):
+geen overlap. click_test 28/28, card_test 14/14.
+
+## ▶▶ 26 nov (Bouwchat 26-11): reisplanner STAP 4 GEBOUWD (`/reload`) — rij: "na je dood", dan rare-model + loot
+
+- ForeverTravel.lua: ritdetectie (ticker 1 s): bewegen terwijl GetUnitSpeed 0 binnen 120 yd van een boot/zeppelin-eind =
+  vertrek (GetServerTime, per realm, laatste 6 in ns.db.foreverDepartures[realm][linkId..eind]); stilstand 5 s aan de
+  andere kant = ritduur (foreverRideTimes). Periode = kleinste gat 1-30 min; ns.ForeverLinkCost = wachten tot het volgende
+  vertrek + eigen ritduur, anders COST. /mh travel: regel "boats/zeppelins learned". AFGELEID: periode, 1,5 min
+  gemiddelde wachttijd.
+- Liften NIET gebouwd: DB2 TransportAnimation heeft timing maar geen plek → bewust weggelaten.
+- /mh walkrec on|off|clear (onvermeld meetgereedschap): punten elke 4 yd in ns.db.foreverWalkRec[map]; routeert nog niets.
+- flight_test 33/33.
+
+## ▶▶ 26 nov (Bouwchat 26-11): klikkaart GEBOUWD (HERSTART: nieuw bestand ClickCard.lua) — daarna stap 4, dan "na je dood"
+
+Rob: *"Het moet grafisch tof zijn"*; keuze *"Ik volg jouw advies."* (één grote laag + strook, Alt/heal-laag standaard);
+*"Wordt dan het plaatje automatisch dynamisch aangepast?"* → ja.
+- Modules/ClickCard.lua (beide toc's): leest LIVE het actieve DandersFrames-profiel (ClickCast:GetClassData().profiles[
+  GetActiveProfileName()].bindings, velden die MH zelf schrijft; DF 6.1.0-bron), anders MH's indeling (ForeverClickRows /
+  ClickLayoutRows) met regel FCARD_SOURCE_MH. Grote laag = vastgehouden modifier (MODIFIER_STATE_CHANGED) > aangeklikte
+  pil > laag met de meeste spells. Muis = ellips via TempPortraitAlphaMask + CreateLine-lijntjes (ook naar het wieltje).
+  Strook: andere lagen + ForeverClickMissing (grijs, "level N"/"talent"/"via quest", AFGELEID: geen trainer + geen
+  talent = quest). Ticker 2 s met signatuur; schakelaars in ForeverClickCast verversen meteen. See-through 100/85/70/50,
+  FCARD_FADE_SW (uit). Openen: /mh clickcard [why], Quiet helpers, Midnight PlayCardWindow (eigen pool _cardBtn).
+- card_test 14/14, click_test 25/25. Niet in het spel gezien: maskers/lijnen in Forever (pcall-bewaakt).
+- Wachtrij van Sparring: reisplanner stap 4, daarna "na je dood" (afstand lijk/Spirit Healer, resurrection sickness meten).
+
+## ▶▶ 26 nov (Bouwchat 26-11): reisplanner STAP 3 GEBOUWD (`/reload`) — daarna klikkaart, dan stap 4
+
+- ForeverTravel.lua: lopen = afstand × DETOUR 1,4 / eigen run-snelheid (GetUnitSpeed, 7-21 yd/s; AFGELEID factor) via
+  WalkFactor op elke loop-kant; vluchttijd eigen meting (hooksecurefunc TakeTaxiNode → landing, ns.db.foreverFlightTimes
+  "van>naar", gemiddeld) wint van yd/30. Routepaneel MidnightHelperForeverRoutePanel (zelfde Plan als de pijl, ticker 2 s,
+  icoon/tekst/minuten, totaal + afstand, kruisje per doel, FROUTE_SW aan), ring + "MH: fly here" op TaxiButton<slot>
+  (nooit TakeTaxiNode). /mh travel: loopsnelheid, getimede vluchten, paneelregel (fouten zichtbaar).
+- FlightMapHint.lua (Midnight): GetAllTaxiNodes(GetTaxiMapID()) i.p.v. zonder uiMapID.
+- flight_test 30/30. Rob koos de klikkaart (*"Ik volg jouw advies."*) → nu bouwen, live met DF-profiel (zie Sparring).
+
+## ▶▶ 26 nov (Bouwchat 26-11): /mh clickheal — 2 fixes uit Robs screenshot; klikkaart-ontwerp wacht op Robs keuze
+
+Rob via Sparring: Alt-klik werkt (*"alt-click heb ik al geprobeerd en dat werkt dus"*). Fixes: (1) "not learned yet"
+noemde Middle Mouse = Healing Touch terwijl die op Alt+Middle stond: met "keep left-click" tellen alleen de Alt/Ctrl-vakken,
+en een vak waarvan je de spell al kent is niet "not learned"; (2) "…5187eep": "|k" is een chat-escape → signatuur nu
+" /keep" / " /heal". Klikkaart (*"Het moet grafisch tof zijn"*): mock `<scratchpad>/clickcard_mock.png` naar Sparring;
+pas bouwen na Robs keuze. Reisplanner stap 3 staat stil tot daarna (nog niets gewijzigd).
+
+## ▶▶ 26 nov (Bouwchat 26-11): reisplanner STAP 2 — rare-in-zicht-venster GEBOUWD (`/reload`)
+
+- ForeverRares.lua (onderaan): NAME_PLATE_UNIT_ADDED / PLAYER_TARGET_CHANGED / UPDATE_MOUSEOVER_UNIT; telt als
+  UnitClassification rare/rareelite óf npc-id (UnitGUID) in FOREVER_RARES_ALL/_WORTH, levend, aanvalbaar; 10 min per rare.
+  Venster MidnightHelperForeverRareAlert (RegisterMidnightDialogPopup, verplaatsbaar, 60 s), knoppen: Target = secure
+  macro /targetexact op UIParent, alleen buiten gevecht over het venster gelegd (nooit eraan geankerd), Show in Find
+  (ns.ShowForeverFind("rare", "z<map>")), Waypoint. Schakelaar FRALERT_SW (aan), /mh rares [why|test|on|off].
+- AFGELEID: UnitGUID/UnitName zijn voor nameplates in Forever leesbaar (anders: geen Target-knop, wel het venster).
+  rare_test 15/15.
+
+## ▶▶ 26 nov (Bouwchat 26-11): Forever-reisplanner "leren van Polestar" — STAP 1 van 4 GEBOUWD (`/reload`)
+
+Rob via Sparring: *"Ik volg sowieso jouw advies, dus ik zeg ja, denk ik. En gaan we door tot jullie eigenlijk klaar
+zijn."* Volgorde: 1 flight-point-kennis, 2 rare-venster, 3 echte seconden + stappenpaneel + vliegkaart, 4 transport/liften/
+Undercity. 🔴 Licentie: Polestar GPL-3 → alleen de METHODE gelezen, geen code/tabellen/getallen overgenomen.
+- ForeverTravel.lua: leren bij TAXIMAP_OPENED via GetAllTaxiNodes(GetTaxiMapID()) ÉN de slot-lijst (NumTaxiNodes/
+  TaxiNodeGetType/TaxiNodeName: CURRENT/REACHABLE/UNREACHABLE = bekend; naam → node via clientnamen + Engels, per kant);
+  een geziene vliegkaart = dat continent "seen", ontbrekende punten vergeten. Ook ERR_NEWTAXIPATH (UI_INFO_MESSAGE) en
+  landing (PLAYER_CONTROL_GAINED na UnitOnTaxi) → master binnen 60 yd. Wereldkaartlijst alleen nog voor namen
+  (GEMETEN door Rob: alles "discovered").
+- Nighthaven 62 (A) / 63 (H), druid-only, altijd bekend voor druids; paden 62→27, 63→22 (DB2 315/316). x,y AFGELEID uit de
+  wereldpositie via nodes 49/69; Wowhead 11798/11800 binnen 0,2 (GEMETEN). StaticGraph-cache per kant + class.
+- Eén advies: de start die een plan koos blijft 10 min staan tenzij een andere ≥ 1,5 min sneller is (SWITCH; de
+  Hearthstone-cooldown liet het plan heen en weer flippen). /mh travel: taxi-API-regel + "seen" per continent.
+- Open voor stap 3: FlightMapHint.lua:82 (GetAllTaxiNodes zonder uiMapID).
+
+## ▶▶ 26 nov (Bouwchat 26-11): klik-heals op DandersFrames in Forever — GEBOUWD, wacht op test (HERSTART: nieuw bestand)
+
+Rob via Sparring: *"2 ja"* (*"Kunnen wij dat in Forever ook? En zo niet, waarom niet? En kunnen we het wel maken?"*).
+- Waarom de Midnight-versie niet werkte (GEMETEN): ClickCast.lua staat niet in de Forever-toc; retail spec-id's en
+  spell-id's. DandersFrames _forever_ = v6.1.0 met dezelfde import + ClickCast-functies; Core/API.lua:309-328: import mét
+  profielnaam overschrijft dat profiel (geen kopieën) → automatisch bijwerken is veilig.
+- Nieuw: Modules/ForeverClickCast.lua (Camelot-toc na ForeverSmartBuff). Per class (Druid/Priest/Paladin/Shaman) een
+  healer-indeling met per klik een lijst Engelse namen; de eerste die het character kent wint (ns.ForeverKnownSpell =
+  hoogste rank, ids uit ForeverSpellIds.lua, alle 34 namen GEMETEN aanwezig). Binding draagt de CLIENTnaam. Dubbele
+  spells overgeslagen. Schakelaar FCLICK_SW (uit) + FCLICK_KEEP_SW (aan: L/R = target/menu, heals op Alt/Ctrl).
+  SPELLS_CHANGED/login → stil bijwerken als de indeling veranderde (signatuur), buiten gevecht. Uit = Undo (eerste
+  "vóór" bewaard). /mh clickheal [why|on|off|heal|offheal] (foreverOnly in de lijst).
+- AFGELEID, niet in het spel: klik castt de hoogste rank; GetCurrentSpec geeft in Forever een index; Forever-vormnamen
+  in de de/fr-teksten niet nagemeten. click_test 25/25 (nep-DF).
+
+## ▶▶ 26 nov (Bouwchat 26-11): Midnight-commando's weg uit Forever — GEBOUWD, wacht op test (`/reload`)
+
+Rob via Sparring: *"3 ja"* (*"heel veel commando's die we alleen maar kunnen gebruiken in de Midnight versie"*).
+- CommandList.lua: MIDNIGHT_ONLY (63 woorden) zet `midnightOnly` op die rijen; ns.CommandItemShown verbergt ze in
+  Forever (lijst, Forever-venster, NavSearch). ns.IsMidnightOnlyCommand + Core.lua bovenaan de slash-handler: in Forever
+  zegt zo'n commando CMD_MIDNIGHT_ONLY_FMT (7 talen) i.p.v. niets.
+- GEMETEN per commando (scratch cmd_games.py): elke ns-functie die de Core-tak aanroept staat alleen in bestanden die niet in
+  MidnightHelper_Camelot.toc staan. Beide houden (tak raakt een Forever-bestand): o.a. enchant, board, partytargets,
+  play, survey, move, block, mark, arrow, bar, fps, mbuff, cleanup. Na de hand nagelopen: skip, mouse, goto, lang, new,
+  pickup, alttip, thanks (Core of Forever-bestand). Geen tweede Forever-tak voor die woorden in Core (grep).
+- cmd_test 13/13: 39 rijen in Forever, 63 alleen Midnight.
+
+## ▶▶ 26 nov (Bouwchat 26-11): 5 instellingen in Forever Quiet helpers — GEBOUWD, wacht op test (`/reload`)
+
+Rob via Sparring: *"Even kijken. 1 ja. 2 ja. 3 ja."* (1 = deze, 2 = klik-heals Forever, 3 = Midnight-commando's verbergen).
+- ForeverOverview QUIET (kopje Screen): missing buff icon, upgrade in je tas, pijlgrootte (nieuw: `cycle`-rij, klik =
+  volgende maat, rechtsklik = vorige; FOV_TIP_CYCLE 7 talen), meters, minimap-icoon, quick bar + zoekwoorden.
+  GEMETEN dat elk in Forever werkt: MissingBuff.lua:244 Forever-tak, PickupUpgrade.lua:129, NativeArrow.lua:984/1013,
+  QuickBar.lua:357, Broker.lua:412.
+- Tekstgrootte NIET toegevoegd: GEMETEN dat geen Forever-bestand ns.MHScalableFont gebruikt (grep; positieve controle 51
+  retail-bestanden wel) → in Forever-vensters doet hij niets.
+- Volgende: opdracht 3 (commando's), dan 2 (klik-heals).
+
+## ▶▶ 26 nov (Bouwchat 26-11): Move secret-veilig + castbalken in Move + cast-waarschuwing vindbaar in Forever — GEBOUWD, wacht op test (`/reload`)
+
+Rob via Sparring (Forever, BugSack MoveMode.lua:144 "attempt to compare a secret number value", el =
+MidnightHelperCombatSafety): *"Ik kon dus niet die bars verplaatsen"* → *"ja doe maar, en waarom kan ik het niet zoeken ?"*.
+Versie: Rob wil geen haast met 5.10.1 (*"misschien in de 5.11 versie"*); release alleen op zijn letterlijke zin.
+- MoveMode.lua: `PlainAlpha` (pcall + issecretvalue) i.p.v. f:GetAlpha() vergelijken/opslaan. Vervaagd of secret →
+  alpha 1 tijdens Move; terug: eigen waarde, of 0 als hij secret was (de volgende SetAlphaFromBoolean beslist). Ook
+  ActionPrompt gebruikt SetAlphaFromBoolean en staat in ELEMENTS: dekt deze fix ook (GEMETEN: grep; andere GetAlpha
+  in BriefNotice/MidnightToast zijn eigen fades, niet secret, AFGELEID).
+- Nieuw element MidnightHelperCombatSafetyBars (MOVE_EL_SAFETY_BARS, 7 talen) met `preview` =
+  ns.CombatSafetyBarsPreview (3 voorbeeldbalken, alleen als balken aan). CombatSafety.lua: de balkenstapel kreeg eigen
+  OnDragStart/Stop (positie in ns.db.ui.combatSafetyBarsPos, zelfde als slepen van een balk).
+- ForeverOverview.lua QUIET: kopje SET_SEC_COMBAT met de 4 SET_CS_*-schakelaars + actie SET_CS_PREVIEW
+  (ns.TestCombatSafety); QUIET_WORDS zodat "cast bars" ze vindt. Teksten = die van de Midnight-instellingen (al vertaald).
+- Offline: move_test 12/12 (scratch, nep-secret die bij vergelijken een fout geeft). 🔵 De lijst "andere instellingen die
+  in Forever werken maar daar niet te vinden zijn" gaat naar Sparring (niet gebouwd).
+
+## ▶▶ 26 nov (Bouwchat 26-11): flight paths in de Forever-reisplanner + "zo kom je er" op het class-questkaartje — GEBOUWD, wacht op test (`/reload`)
+
+Rob via Sparring (Druid 14 bij de zeppelintoren, pijl 4405 m naar Turak in Thunder Bluff): *"Waarom alleen maar een pijl
+die kant op en niet hoe ik kom?"* → voorstel → *"Ja, stuur maar."*. Mag mee in 5.10.1 (niet getagd).
+- Meting: `docs/forever/VLUCHTEN_2026-11-26.md` (mh-research). GEMETEN: geen zeppelin Org ↔ TB (DB2, 18 nov); 65
+  flight points + 286 vluchten (DB2 71139, Flags 0x1 A / 0x2 H); 30 yd/s uit 12 echte vluchten van Rob; API in Blizzards
+  forever-UI-bron (GetAllTaxiNodes state 0/1 bij de flight map, GetTaxiNodesForMap met isUndiscovered). AFGELEID: zone
+  x,y uit wereldpositie (64/65 binnen 0,44 kaart-% van Wowhead); Classic-regel "alleen INTO bekende punten".
+- ForeverTravel.lua: FLIGHT_NODES/FLIGHT_PATHS; flight masters van je kant zijn punten in StaticGraph, vluchten worden in
+  Plan toegevoegd alleen naar punten die je kent (KnownTaxi: geleerd bij elke flight map in `ns.db.foreverTaxiKnown`
+  per character + de wereldkaartlijst als die zichtbaar filtert). Opeenvolgende vluchten = één stap ("fly to …").
+  Tijdens een vlucht (UnitOnTaxi) geen plan. `/mh travel` noemt de bekende flight points en waar MH ze van weet.
+  Hearthstone-cooldown zat er al in (WaitMin).
+- `ns.ForeverWayLine` → class-questkaartje (nieuwe regel onder de plek) + chat bij Show the way. Ververst ook bij
+  ZONE_CHANGED(_NEW_AREA)/TAXIMAP_CLOSED. Nieuwe sleutels FTRAVEL_WALK_FMT, FTRAVEL_FLY_FMT, FTRAVEL_FLY_IN_FMT (7 talen;
+  it alleen WALK, Forever heeft geen itIT-pack).
+- Andere "Show the way"-knoppen (punt 3): alle lopen via NativeArrow + ForeverTravelNeedsLink, dus de pijl vliegt nu
+  overal mee: ForeverTrainer, Vendors, Weapons, Dungeons, DungeonQuests, Rares, RestXP, QuestieDB, Overview (Find,
+  dungeons). Een zin "The way there" hadden al: Trainer, Weapons, Dungeons, DungeonQuests, Overview. Zonder zin (alleen
+  de pijl): Vendors, Rares, RestXP, QuestieDB.
+- Offline: flight_test 19/19, trainroute_test 6/6 (scratch). 🔵 Open: (a) of GetTaxiNodesForMap in Forever alleen
+  ontdekte punten geeft: Robs `/mh travel` beslist; (b) Classic- of moderne regel voor vliegen dóór onbekende punten
+  (testvoorstel in VLUCHTEN-verslag); (c) bijvangst retail: `Modules/FlightMapHint.lua:82` roept GetAllTaxiNodes() zonder
+  uiMapID aan (verplicht volgens de docs), niet gerepareerd.
+
+## ▶▶ 26 nov (Bouwchat 26-11): Oath of Light duurt 1 uur — tekst GEREPAREERD, gaat mee in 5.10.1 (`/reload`)
+
+Rob via Sparring: *"Ja, ik zeg ja op 1 en 2."* Bron: content-wachter 26 nov (Forever-hotfix 25 nov "Oath of Light
+duration increased to 60 minutes").
+- GEMETEN: Wowhead Forever-tooltip 1328548 "Swear an Oath … for 1 hour". DB2 71139 SpellMisc DurationIndex 5 =
+  SpellDuration 300000 ms: de hotfix staat niet in de DB2-bestanden (server-hotfix), dus DB2 is hier niet de bron.
+- "It lasts 5 minutes" → "1 hour" in alle 8 bestanden (ForeverHowToPlay.lua:987 + 7 packs, Holy Paladin stap 1).
+  Andere spelerstekst over de duur: geen (grep "Oath of Light" + de clientnamen in Modules/Locales).
+  Onderzoeksnotitie `docs/forever/PALADIN_ROLES_2026-11-17.md` kreeg een ⚠️-regel. `KEYBLOCK12_PALADIN.md` noemt nog
+  "5 minuten" als reden om Oath uit het 12 × 4-blok te laten: met 1 uur geldt die reden sterker, dus niet gewijzigd.
+- Ook: handoff gesplitst (1754 → 909 + index; kop 21 nov avond en ouder naar het archief) en
+  `event_snapshot --write` (forever 71091 → 71139, positieve controle ADDON_LOADED in alle drie).
+- OpenXP (Forever, uit op alle 20 characters) 2.0.4 → 2.0.7: zijn eigen lijst in `UI/Welcome.lua` gelezen, uitleg
+  naar Sparring. NIET aangezet.
+
+## ▶▶ 26 nov (Bouwchat 25-11): trainerpijl op reistijd — GEBOUWD, wacht op test (`/reload`)
+
+Rob via Sparring (Druid in Orgrimmar): *"… 4493 METER VERDEROP STUREN, dat moet beter kunnen haha"*.
+- ForeverTrainer.lua Nearest(): eerst `ns.ForeverTravelMinutes` (nieuw, ForeverTravel.lua: plan-minuten of loopkosten) voor
+  elke kandidaat op elk continent, laagste wint; rechte lijn alleen als terugval. 5e/6e return min/how; HowFar() → "N min"
+  (FTRAIN_MIN_FMT, 8 talen) in venster, tooltip, cap-melding, chat; chat noemt ook de route (FWEAP_ROUTE_LABEL +
+  ForeverTravelSentence). `/mh trainer check`: "chosen: … by travel time …" + "route: …" (ns.ForeverTrainerLastChoice).
+  Distance(nil)-val op 3 plekken gedicht (andere continent = geen yards).
+- ForeverTravel TELEPORTS moonglade: dest = Loganaar 1450 52.5,40.5 (AFGELEID landing; geleerd na de eerste cast).
+- ForeverTrainerSpots: Loganaar 12042 (N), Jannos Lighthoof 8142 (H, Feralas), Golhine 9465 (A, Felwood) + FIELD-tabel 15
+  veldtrainers. Bron Wowhead Forever-tooltips (GEMETEN), HandyNotes_ClassTrainers alleen vergeleken (ARR, niets
+  gekopieerd); uiMaps GEMETEN. Weggelaten: Zayus 5994 ("High Priest"), Fahrad 6707 ("Grand Master Rogue").
+- Orgrimmar heeft geen Druid-trainer (HandyNotes r.166-192, Sparring) → Thunder Bluff was correct, alleen ver.
+- trainroute_test 6/6 (scratch). ⚠️ Plan() cachet 1 s per doel: Nearest rekent ~20 plannen bij een klik (geen OnUpdate).
+
+## ▶▶ 26 nov (Bouwchat 25-11): Fable-controle "Your race" verwerkt — klaar voor 5.10.1 (NIET getagd)
+
+Rob op "Fable vóór 5.10.1": *"ja"*. 13 punten van Sparring/Fable; zelf GEMETEN: Rogue-Eureka breekt Stealth niet
+(Attributes_1 0x20), Skysight bewegend 14 / Read Leyline 15 (SpellInterrupts), Purification Potion level 47, Ghost Wolf en
+Travel Form +40%, Cheetah +30%, Herbalism esES Botánica / esMX Herboristería. Code: Walk on Air in Druid-Shift-E (beide
+indelingen), alle 5 Eureka!-id's in ForeverMacros RACIALS, 13462 in de item-preload. Tekst: 19 regels herschreven,
+SKY_C_HUN nieuw, GNO_C_RAGE/_ENERGY en UND_C_PAL weg (66 FRACE-sleutels). Details: `docs/forever/RAS_FEITEN.md`.
+🔵 Open: fr "Cooldown" → "recharge" pack-breed (nu alleen in het FRACE-blok). 5.10.1 = 133bfa6 + 6bc2d2d + deze commit;
+tag pas op Robs letterlijke zin.
+
+## ▶▶ 26 nov (Bouwchat 25-11): "Your race" in How you play, tab Start — GEBOUWD, wacht op test + Fable (`/reload`)
+
+Rob via Sparring: *"… als extra info vermelden bij de klas"* → *"ja , ik zag bv ook dat deze druid ook Cultivation heeft :)"*.
+Rob wil 5.10.1 = dit + 133bfa6 (Gear check), na Sparrings Fable-ronde.
+- ForeverHowToPlay.lua: RACE_INFO (raceID → base-sleutels + class-regels), RaceSection(token) via UnitRace; kind "race",
+  tab start, achteraan Start. Kop "**For you as a <class>:**" alleen als er class-regels zijn (Priest altijd:
+  FRACE_PRI_OWN verwijst naar "Your race's own spells"). `<S:EUREKA>` → Eureka! van die class. Tokens via
+  ns.ForeverWeaponAdviceTokens, toetsen via LiveKeys (Shift-E).
+- GEMETEN (DB2 71091): alle spell-id's, ras-id's 95/96, Plainsrunning 2/5/60, Travel Form 5419 aura 31 +40% (783 zelf
+  niets), Charged = 3 id's met andere Duitse namen → beschreven. Register `docs/forever/RAS_FEITEN.md`.
+- Vertalingen 7 talen door mh-writer (zie commit); race_test (scratch) controleert elk ras × class, sleutels en tokens per pack.
+
+## ▶▶ 26 nov (Bouwchat 25-11): Gear check enchants — Legs + live bijwerken — GEBOUWD, wacht op test (`/reload`)
+
+Rob via Sparring (screenshot Druid, geen Legs): *"Ik mis hier volgens mij mijn [legs] … kan de [gear] check enchants ook
+dynamisch updaten? Want nu moest ik hem eerst weer mijn karakter uitdoen en toen weer aandoen."*
+- GEMETEN (DB2 1.60.1.71091, elke ENCHANT_ITEM-spell × SpellEquippedItems): legs 78 (armor kits, ook chest/robe/hands/
+  feet; arcanums), head 52, shoulder 22, waist 3 (tinkers), wapens 76 (ook scopes). Geen enchant-spell zonder
+  SpellEquippedItems.
+- ForeverEnchantCheck SLOTS: + Legs (gewoon vakje, telt mee in Do this now) + Head/Shoulder/Waist/Ranged met `onlyOn`
+  (alleen als er iets op zit; "no enchant" daar = ruis voor de meeste spelers — keuze bouwchat, AFGELEID). Volgorde =
+  paperdoll.
+- Live: UNIT_INVENTORY_CHANGED("player") + PLAYER_EQUIPMENT_CHANGED → Fill nu en 0,5 s later; in een gevecht `pending`,
+  dan bij PLAYER_REGEN_ENABLED. Welk event in Forever vuurt bij een enchant op een gedragen item = AFGELEID (classic-API),
+  `/mh enchant` noemt het laatste ("last live refresh: …").
+- ench_test 30/30 (was 24). Mogelijk een 5.10.1 als Rob dat wil.
+
+## ▶▶ 25 nov (Bouwchat 25-11): RELEASE 5.10.0 (Rob via Sparring: *"breng 5.10.0 maar uit 🙂 , mee eens ?"*)
+
+✅ STAAT OP CURSEFORGE (GEMETEN, files-API): 9816083 `MidnightHelper-v5.10.0.zip` (12.0.7/12.1.0/12.1.5/12.1.7) en
+9816110 `MidnightHelper-v5.10.0-forever.zip` (1.60.1), beide releaseType 1 (Release), status 4. Tag v5.10.0 = 154e195;
+run 45688975346 groen; GitHub-release 2 zips + release.json. SITE_SEIN op "staat op CurseForge".
+
+Gewone release, geen beta, beide games. Inhoud v5.9.1..55ba32a (35 commits). Beide toc's 5.10.0; Changelog.lua +
+CHANGELOG_5100_1.._7 (enUS); `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.10.0.md` (GEMETEN byte-gelijk, 73 regels, 4131
+bytes), zonder de beta-zin (geen betas sinds 4.14.0-beta2), met "restart the game once" (nieuwe bestanden AltProfTip.lua
++ ForeverEnchantCheck.lua; nieuw in de notes, geen eerdere gewoonte gevonden). CURSEFORGE_DESCRIPTION.md: tabs, Which
+weapon?, gear-regel met spell damage/enchant, Gear check enchants (Forever), andere characters in tooltips (beide) —
+🔵 Rob plakt hem. SITE_SEIN: 7 regels → getagd. NIET in het spel getest: bank-vinkje gear-regel, "you can make this
+yourself", spell/healing-vergelijking, Warlock-stats (offline wel).
+
+## ✅ Het vorige lijstje 'Ouder, maar nog niet af' (vervangen bij deze splitsing)
+
+De historie is afgesplitst (2 sep en 6 nov). Deze secties lezen daar nog als OPEN, dus ze
+staan hier bij naam — een openstaand punt mag niet verdwijnen door oud te zijn.
+
+⚠️ Bewust te ruim: de lijst kijkt alleen naar de kop. Is een punt af, zet een stukje van de
+kop met de reden in `KNOWN_DONE` in `tools/split_handoff.py` en draai
+`python "<repo>/tools/_probe.py" run split_handoff --reindex --write`. Niet met de hand
+bewerken: dan loopt de lijst binnen een week uit de pas met het archief.
+
+- ▶▶ VOLGENDE BOUWCHAT (21 nov, avond): nieuwe Forever-reeks "leren van Polestar/FlowUp" — punt 4 en 2 GEBOUWD, 1 = B, 3 rust
+- ▶▶ VOLGENDE BOUWCHAT: Forever-overzicht "D" — stap 1 en 3 gebouwd; stap 2 wacht op Robs screenshots (20 nov, avond)
+- ⏭️ VOLGENDE BOUWCHAT (Bouwchat 17-11 (3) draagt over; laatste commit 542715e, alles gepusht, geen release)
+- ▶ OPEN OPDRACHT: `/mh selftest` + vensterlijst (opdracht 7, sparring-chat; Rob: "niks later", dus al op 11 nov)
+- 🔜 OPEN na 28 okt (overdracht naar de bouwchat van 29 okt)
+- 🔜 OPEN na 26 okt (overdracht naar de bouwchat van 27 okt)
+- 🔜 OPEN na 23 okt (overdracht naar de bouwchat van 24 okt)
+- 🌅 VOLGENDE CHAT EERST (stand eind 16 okt; bouwchat gearchiveerd door Rob)
+- 🌅 16 okt — MORGEN EERST (Rob, 15 okt nacht: "onthoud dit dan kunnen we morgen verder")
+- (verslag) 🔴 VOOR MORGEN — Venom Lancer Ori'kassi is geen rare maar een SCENARIO
+- 🔴 9 sep — de weekly-vinkjes rusten op bewijs dat niets waard is (OPEN)
+- 🆕 30 aug — waar komen onaangeleerde recepten vandaan? (OPEN)
+- 🔵 OPEN 29 aug — de SMC-pin zet TWEE waypoints, plus één die niemand vroeg
+- 💡 ROB-VERZOEK 19 AUG — "dit soort info moeten wij ook gaan bieden!!!"
+- 🎯 MORGEN 19 AUG — PRIORITEIT: de EU-seizoensstart
+- ⚠️ OPEN, en het raakt alle vertaalwerk
+- 🌅 MORGENVROEG — twee dingen, en Rob brengt data mee
+- 🔴 De grootste openstaande vraag (Rob, 11 aug)
+- ⏳ Wacht op Rob
+
+📌 Al het afgeronde werk staat in het archief; daar wordt niets meer aan
+toegevoegd. Nieuwe regels horen bovenaan dit bestand.
 
 ## ▶▶ 25 nov (Bouwchat 25-11): Warlock-stats = keuze (a) — GEBOUWD, wacht op test (`/reload`)
 

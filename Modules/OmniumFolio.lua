@@ -331,10 +331,24 @@ local function BodyText()
 
 	for i, row in ipairs(fol.rows) do
 		local locked = i > unlocked
-		local head = "|cff" .. GOLD_HEX .. ns:L("OMNIUM_WEEK_FMT"):format(row.week)
-			.. " - " .. ns:L(row.titleKey) .. "|r"
-		if locked then
-			head = head .. "  |cff" .. DIM_HEX .. "(" .. ns:L("OMNIUM_LOCKED") .. ")|r"
+		local weekLabel = ns:L("OMNIUM_WEEK_FMT"):format(row.week)
+		local lockNote = locked and ns:L("OMNIUM_LOCKED") or nil
+		-- 1 Dec 2026: the two 12.1.7 runes (OmniumFolioData.lua rows1217). Which of steps 6 and 7 opens which rune is
+		-- not measured, so they share the label "step 6 or 7", and after step 6 alone we say one of them is open
+		-- instead of guessing which.
+		if row.stepPair then
+			weekLabel = ns:L("OMNIUM_STEP_6OR7")
+			if unlocked >= 7 then
+				lockNote = nil
+			elseif unlocked == 6 then
+				lockNote = ns:L("OMNIUM_ONE_OF_TWO")
+			else
+				lockNote = ns:L("OMNIUM_LOCKED")
+			end
+		end
+		local head = "|cff" .. GOLD_HEX .. weekLabel .. " - " .. ns:L(row.titleKey) .. "|r"
+		if lockNote then
+			head = head .. "  |cff" .. DIM_HEX .. "(" .. lockNote .. ")|r"
 		end
 		lines[#lines + 1] = head
 

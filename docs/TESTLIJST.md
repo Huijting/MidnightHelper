@@ -25,6 +25,25 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 1 dec — MIDNIGHT patch 12.1.7: Folio-runen en de nieuwe campagne (`/reload`; pas ná de EU-patch van wo 2 dec)
+
+Alles hieronder is alleen zichtbaar op een 12.1.7-client. Op 12.1.5 (EU tot het onderhoud van 2 dec) blijft het oude.
+- [ ] Omnium Folio-tab: de intro zegt "seven steps" (niet meer "Five rows … All five quests are out now").
+- [ ] Omnium Folio-tab: onderaan twee nieuwe regels "Step 6 or 7 - Rune of Empowerment (no choice)" en "Step 6 or 7 -
+      Rune of Critical Mass (no choice)", met een werkende spell-tooltip als je erover beweegt.
+- [ ] **Vraag (kan alleen in het spel):** welke rune ging open na stap 6 (Archival Logic, quest 99509)? En welke na stap 7
+      (Memories and Tales, 99508)? Dan zet ik er de juiste week bij in plaats van "6 or 7".
+- [ ] **Vraag:** welke quest gaf de Mote van stap 6: 99509 (Archival Logic) of 99647 (Coreway Rune Fragment, inleveren bij
+      Rommath)? Na het inleveren: typ `/dump C_QuestLog.IsQuestFlaggedCompleted(99509)` en
+      `/dump C_QuestLog.IsQuestFlaggedCompleted(99647)` en meld beide antwoorden.
+- [ ] Codex → Omnium Folio: stap 6 heet "Archival Logic"; er staat een regel met de twee routes voor Memories and Tales
+      (Traveling Raven, of 40 Imprinted Tales).
+- [ ] Home: een blok "New in 12.1.7: The Coreway Advance" (14 quests, de eerste stuurt je naar Dornogal), zolang je de
+      campagne niet af hebt. Zonder routeknop tot je de eerste quest hebt; daarna "Show the way" = Blizzards eigen
+      questpijl.
+- [ ] **Vraag:** waar kreeg je de eerste quest "The Coreway Advance"? (NPC en plek; dan kan er ook vóór de start een
+      routeknop bij.) `/mh campaign` toont de 14 quests met hun titel: staat er nergens "?"?
+
 ## 30 nov — FOREVER Moonglade: geen teleport als je er al bent (`/reload`)
 
 - [ ] Druid in Moonglade, trainer-pijl / "The way there": Loganaar, lopen (geen "cast Teleport: Moonglade", geen Hearthstone).

@@ -64,8 +64,8 @@ midnight helper zijnde"* = Talebound als bron noemen)
 | 1 | 🔴 Toetsenblok "terug naar je oude indeling" bewaart een vast indelingnummer. Met de nieuwe "Gamepad"-indeling kan dat na de patch een andere indeling kiezen. Repareren: op naam bewaren of eerst controleren. | `EditModeBackup.lua:947` en `:1022` | GEMETEN in de code; dat het misgaat is AFGELEID |
 | 2 | Timeways-artikel: de dungeon-volgorde per week erin | `CODEX_TT6_BODY` (9 talen) | volgorde GEMETEN in de testdata |
 | 3 | Vyranoth-mount: "te koop voor 5000 Timewarped Badges" i.p.v. "nog niet bevestigd" | `MOUNTPROG_VYRANOTH_HOWTO` | GEMETEN in de testdata |
-| 4 | Omnium Folio: 7 stappen, de 2 nieuwe runen en quests | `OmniumFolioData.lua`, `CODEX_FOLIO_BODY` | GEMETEN; volgorde van stap 6/7 NIET zeker |
-| 5 | Campagne "The Coreway Advance" (QuestLine 6210) | `CampaignLeadIn.lua` | GEMETEN |
+| 4 | Omnium Folio: 7 stappen, de 2 nieuwe runen en quests | `OmniumFolioData.lua`, `CODEX_FOLIO_BODY` | ✅ 1 dec gebouwd (rijen + intro + Codex, 8 talen; boom GEMETEN in live 71138). Welke stap welke rune opent: NIET gemeten → TESTLIJST |
+| 5 | Campagne "The Coreway Advance" (QuestLine 6210) | `CampaignLeadIn.lua` | ✅ 1 dec gebouwd (14 quests, achter 12.1.7). Startplek/beloning NIET gemeten → TESTLIJST. Blizzards notes noemen het verhaal "The Return to Dornogal": dezelfde campagne |
 | 6 | Talebound als bron van Venomstone, Voidcache, Mistcrests (keuze voor Rob: noemen of niet) | `TRACKCEIL_ROUTE_VENOM`, Codex | GEMETEN (bron: datamining) |
 | 7 | Aqir-mount: nieuwe prijs, geen reputatie-eis | `MountProgress.lua` aqir, `MOUNTPROG_AQIRSWARMER_HOWTO` | prijs tweedehands → op patchdag nameten |
 | 8 | Prestatielijst: Talebound-categorieën | `MidnightAchList.lua` GROUPS | GEMETEN |

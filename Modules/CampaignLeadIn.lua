@@ -275,7 +275,44 @@ local PROMISE = {
 	},
 }
 
-local CAMPAIGNS = { ULATEK, VAULTS, PROMISE }
+--- 4. The Coreway Advance (12.1.7). Added 1 Dec 2026, patch day in the US (docs/PATCH_12_1_7_DRAAIBOEK.md item 5).
+--- MEASURED in live build 12.1.7.71138: QuestLine 6210 "The Coreway Advance", 14 quests; the chain below is in
+--- QuestLineXQuest OrderIndex order (0..13; note 95302 is index 1 and 95305 comes before 95303). Titles from Wowhead's
+--- quest tooltips, 1 Dec. Blizzard's patch notes call the story "The Return to Dornogal" (content watch, 1 Dec): same
+--- campaign, the questline's own name is The Coreway Advance.
+--- ⚠️ NOT MEASURED, so not built: where the first quest is picked up (its text only says "Meet Arator in Dornogal" via
+--- a portal), its prerequisite, and the rewards. So no start coords (no route button until you are on a chain quest;
+--- then Blizzard's own quest arrow drives), no gateKey, no reward lines. Zygor has no guide for it yet (9.6, 1 Dec).
+--- needs1217: shown only on a 12.1.7 client. EU gets the patch a day later; the QuestIsReal guard would probably keep
+--- it silent there anyway, but that is AFGELEID, and this line makes it certain.
+local COREWAY = {
+	key = "coreway_advance",
+	needs1217 = true,
+	nameKey = "CAMPAIGN_CORE_NAME",
+	headerKey = "HOME_SECTION_CORE",
+	availableKey = "HOME_CORE_AVAILABLE",
+	inprogressKey = "HOME_CORE_INPROGRESS",
+	routeBtnKey = "HOME_CORE_ROUTE_BTN",
+	chain = {
+		-- No nameKey: the step names are never shown, and the quest title per language is not measurable yet.
+		{ questID = 95287 }, -- The Coreway Advance (Meet Arator in Dornogal)
+		{ questID = 95302 }, -- To the Core of the Matter
+		{ questID = 95289 }, -- No Stalling
+		{ questID = 95291 }, -- Repair and Resist
+		{ questID = 95292 }, -- Draw Its Ire
+		{ questID = 95297 }, -- Path of the Keeper
+		{ questID = 95298 }, -- Access Granted
+		{ questID = 95299 }, -- Family Road Trip
+		{ questID = 95300 }, -- Clearance Chase
+		{ questID = 95301 }, -- No Competition
+		{ questID = 95305 }, -- Synthesis Scrap
+		{ questID = 95303 }, -- Security Training
+		{ questID = 95306 }, -- Final Thoughts
+		{ questID = 95307 }, -- Worldcore Revealed
+	},
+}
+
+local CAMPAIGNS = { ULATEK, VAULTS, PROMISE, COREWAY }
 
 local function QuestDone(questID)
 	if not (questID and C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted) then
@@ -352,6 +389,9 @@ local function ResolveStart(campaign)
 end
 
 local function StateFor(campaign)
+	if campaign.needs1217 and not ns.IS_1217 then
+		return nil -- content of patch 12.1.7; this client is older (EU the day before, or Forever)
+	end
 	local start = campaign.chain[1]
 	if not start or not QuestIsReal(start.questID) then
 		return nil -- unknown/unconfirmed quest: stay silent rather than guess

@@ -28,6 +28,17 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 1 dec 2026 — Patch 12.1.7: Omnium Folio 7 stappen + campagne "The Coreway Advance" op Home
+- Tag + commit:   geen tag (commit: zie git log, 1 dec "Patch 12.1.7 day")
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, niet getest)
+- Speler ziet:    alleen op een 12.1.7-client: de Folio-tab legt 7 stappen uit en toont de 2 nieuwe runen (Rune of
+                  Empowerment, Rune of Critical Mass) als "Step 6 or 7"; Codex-artikel Folio: stap 6 heet Archival Logic,
+                  stap 7 heeft twee routes; Home toont de nieuwe campagne (14 quests) tot je hem af hebt.
+- Knoplabels:     OMNIUM_STEP_6OR7, HOME_SECTION_CORE, HOME_CORE_ROUTE_BTN
+- Commando's:     /mh campaign (toont ook de nieuwe keten)
+- Spel:           Midnight
+
 ## 30 nov 2026 — RELEASE 5.14.0 (What to press per klasse nagelopen, Moonglade, Train all, Cat → Shred) — STAAT OP CURSEFORGE
 - Tag + commit:   v5.14.0 / bfc36c0 (run 46519829073 groen)
 - Status:         staat op CurseForge (bestanden 9938917 Midnight, 9938943 Forever; Release; GEMETEN via de CF-API)

@@ -48,6 +48,37 @@ ns.OMNIUM_FOLIO = {
 	-- Added below only on a 12.1.7 client. The new runes and their rows are NOT built: which row, choice or not, and the
 	-- recommendations are not measurable before patch day (docs/PATCH_12_1_7_DRAAIBOEK.md §4).
 	unlockQuests1217 = { 99509, 99508 },
+	-- 1 Dec 2026 (patch day, US): the two new runes, MEASURED in TraitTree 1186 of live build 12.1.7.71138
+	-- (TraitNode -> TraitNodeXTraitNodeEntry -> TraitNodeEntry -> TraitDefinition -> SpellName):
+	--   node 113632 (x 3600, y 3000, single, no choice) = Rune of Empowerment 1324888, NEXT TO the stat row (y 3000);
+	--   node 113576 (x 2700, y 4800, single, no choice) = Rune of Critical Mass 1324904, a new row UNDER the capstone,
+	--   which moved from y 3600 to y 3900 (node 113577). Spell 1324888 boosts the stat rune you picked; 1324904 gives
+	--   the Core Rune a chance to blast/heal an area (Spell.Description_lang). 1325566 is also called "Rune of Critical
+	--   Mass" but is not in the tree (AFGELEID: the proc), so the tree's 1324904 is the one we link.
+	-- ⚠️ NOT MEASURED: which of the two steps (99509 / 99508) opens which rune. So both are shown as "step 6 or 7"
+	-- (stepPair) and neither claims a week of its own. docs/TESTLIJST.md asks Rob which one opened after step 6.
+	rows1217 = {
+		{
+			key = "emp",
+			week = 6,
+			stepPair = true,
+			titleKey = "OMNIUM_ROW_EMP",
+			choice = false,
+			runes = {
+				{ key = "emp", spell = 1324888, nameKey = "OMNIUM_RUNE_EMP", descKey = "OMNIUM_RUNE_EMP_DESC" },
+			},
+		},
+		{
+			key = "critmass",
+			week = 7,
+			stepPair = true,
+			titleKey = "OMNIUM_ROW_CRITMASS",
+			choice = false,
+			runes = {
+				{ key = "critmass", spell = 1324904, nameKey = "OMNIUM_RUNE_CRITMASS", descKey = "OMNIUM_RUNE_CRITMASS_DESC" },
+			},
+		},
+	},
 
 	rows = {
 		{
@@ -127,5 +158,14 @@ do
 			f.unlockQuests[#f.unlockQuests + 1] = q
 		end
 		f.weeklyObjectiveKeys[6] = "OMNIUM_WK_OBJ_6"
+		-- 1 Dec 2026: the two new runes (see rows1217 above). Both are no-choice nodes, so every mode marks them the
+		-- way it marks Rune of Lingering.
+		for _, row in ipairs(f.rows1217) do
+			f.rows[#f.rows + 1] = row
+		end
+		for _, b in pairs(f.builds) do
+			b.emp = "emp"
+			b.critmass = "critmass"
+		end
 	end
 end

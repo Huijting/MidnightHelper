@@ -1706,7 +1706,13 @@ ns._mhLocales.enUS = {
 	CAMPAIGN_PROMISE_STARTQUEST = "The Aqir Swarm",
 	CAMPAIGN_PROMISE_REWARD_TITLE = "Title: Light's Faithful",
 	CAMPAIGN_PROMISE_REWARD_AQIR = "Opens the Aqir Invasions and the Aqir Research Enclave vendor",
-	CAMPAIGN_ULATEK_REWARD_MOUNT = "Dusk Grimlynx (mount)",
+	-- 1 Dec 2026: the 12.1.7 campaign (CampaignLeadIn.lua COREWAY, QuestLine 6210, shown only on a 12.1.7 client).
+	-- Where its first quest is picked up is not measured, so the text names only what the quest itself says.
+	HOME_SECTION_CORE = "New in 12.1.7: The Coreway Advance",
+	HOME_CORE_AVAILABLE = "The 12.1.7 campaign is out: 14 quests. The first one, The Coreway Advance, sends you to Dornogal.",
+	HOME_CORE_INPROGRESS = "The Coreway Advance in progress: follow it up.",
+	HOME_CORE_ROUTE_BTN = "Show the way",
+	CAMPAIGN_CORE_NAME = "The Coreway Advance campaign",	CAMPAIGN_ULATEK_REWARD_MOUNT = "Dusk Grimlynx (mount)",
 	CAMPAIGN_ULATEK_REWARD_PET = "Akiki (pet)",
 	HOME_SECTION_RITUAL = "Ritual Sites",
 	HOME_RITUAL_ACTIVE_FMT = "Active: %s",
