@@ -15,6 +15,10 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
   `ns.NewChoicesCheckNow` (nieuw; zelfde wachtregels als bij login). GEMETEN in de code: met de schakelaar uit wordt er
   niets onthouden (LOOT_OPENED-pad), dus de uitleg zegt dat.
 - AFGELEID: de venstertitel kan dan "New in this version" zijn (OpenMode: account-kaartje + eerder venster gezien).
+  Sparring: "prima".
+- Beroepsnamen in de uitleg GEMETEN (SkillLine 182/186, DB2 wowf 1.60.1.71139): de Kräuterkunde/Bergbau, fr
+  Herboristerie/Minage, esES Botánica/Minería, esMX Herboristería/Minería (eigen regel in ForeverClassQuests_esMX),
+  ptBR Herborismo/Mineração, ru Травничество/Горное дело.
 - Offline: 27/27 (nieuw: geen beroep → geen vraag; Mining geleerd → 1×; skillpunt erna → niet opnieuw). Het venster
   zelf is NIET offline getest.
 

@@ -1406,7 +1406,8 @@ for k, v in pairs({
 	FGATHER_ROUTE_FEW_FMT = "Só %d pontos conhecidos aqui. Colete mais e a rota cresce.",
 	FGATHER_ROUTE_NONE = "Ainda não há pontos que você possa coletar neste mapa. Colete alguns primeiro, com \"Meus pontos de coleta no mapa\" ligado.",
 	FGATHER_ROUTE_STOPPED = "Rota de coleta parada.",
-	NEWC_GATHER_BODY = "Você tem uma profissão de coleta de ervas ou minério. O Midnight Helper pode lembrar cada lugar onde você colhe uma erva ou minera um veio, e assim montar sua própria coleção de pontos de coleta. Você os vê como pontinhos no mapa do mundo e no minimapa, e a rota de coleta em /mh skillup os usa. Com uma atualização, entram pontos de outros jogadores; nada seu é removido.\nDesligado = o MH não lembra nada novo e não mostra pontos (a rota ainda usa os pontos já conhecidos). Você pode mudar isso depois em %s.",
+	-- Profession names = the ptBR client's (SkillLine 182/186, DB2 wowf 1.60.1.71139, GEMETEN 1 Dec 2026).
+	NEWC_GATHER_BODY = "Você tem Herborismo ou Mineração. O Midnight Helper pode lembrar cada lugar onde você colhe uma erva ou minera um veio, e assim montar sua própria coleção de pontos de coleta. Você os vê como pontinhos no mapa do mundo e no minimapa, e a rota de coleta em /mh skillup os usa. Com uma atualização, entram pontos de outros jogadores; nada seu é removido.\nDesligado = o MH não lembra nada novo e não mostra pontos (a rota ainda usa os pontos já conhecidos). Você pode mudar isso depois em %s.",
 	NEWC_GATHER_ON_CHAT = "Pontos de coleta: ligados. A partir de agora, cada lugar onde você coleta é lembrado.",
 	NEWC_GATHER_OFF_CHAT = "Pontos de coleta: desligados. O MH não lembra nada novo.",
 	FCQ_CHAIN_WR_FIRSTWEAPON = "Sua primeira arma de guerreiro (um machado, uma espada, um martelo ou uma adaga)",

@@ -779,7 +779,8 @@ for k, v in pairs({
 	FGATHER_ROUTE_FEW_FMT = "Hier sind erst %d Plätze bekannt. Sammle mehr, dann wird die Runde größer.",
 	FGATHER_ROUTE_NONE = "Auf dieser Karte noch keine Plätze, die du sammeln kannst. Sammle zuerst ein paar, mit \"Meine Sammelplätze auf der Karte\" an.",
 	FGATHER_ROUTE_STOPPED = "Sammelrunde beendet.",
-	NEWC_GATHER_BODY = "Du hast einen Sammelberuf für Kräuter oder Erz. Midnight Helper kann sich jeden Ort merken, an dem du ein Kraut sammelst oder eine Ader abbaust, und so eine eigene Sammlung von Sammelplätzen aufbauen. Du siehst sie als kleine Punkte auf der Weltkarte und der Minikarte, und die Sammelrunde in /mh skillup nutzt sie. Mit einem Update kommen Plätze von anderen dazu; von dir wird nie etwas entfernt.\nAus = MH merkt sich nichts Neues und zeigt keine Punkte (die Runde nutzt trotzdem die Plätze, die schon bekannt sind). Du kannst das später unter %s ändern.",
+	-- Profession names = the deDE client's (SkillLine 182/186, DB2 wowf 1.60.1.71139, GEMETEN 1 Dec 2026).
+	NEWC_GATHER_BODY = "Du hast Kräuterkunde oder Bergbau. Midnight Helper kann sich jeden Ort merken, an dem du ein Kraut sammelst oder eine Ader abbaust, und so eine eigene Sammlung von Sammelplätzen aufbauen. Du siehst sie als kleine Punkte auf der Weltkarte und der Minikarte, und die Sammelrunde in /mh skillup nutzt sie. Mit einem Update kommen Plätze von anderen dazu; von dir wird nie etwas entfernt.\nAus = MH merkt sich nichts Neues und zeigt keine Punkte (die Runde nutzt trotzdem die Plätze, die schon bekannt sind). Du kannst das später unter %s ändern.",
 	NEWC_GATHER_ON_CHAT = "Sammelplätze: an. Ab jetzt wird jeder Ort gemerkt, an dem du sammelst.",
 	NEWC_GATHER_OFF_CHAT = "Sammelplätze: aus. MH merkt sich nichts Neues.",
 	FCQ_CHAIN_WR_FIRSTWEAPON = "Deine erste Kriegerwaffe (eine Axt, ein Schwert, ein Hammer oder ein Dolch)",

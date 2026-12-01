@@ -432,6 +432,8 @@ for k, v in pairs({
 	FRARE_WHY_2447 = "Puede soltar la Marca del Vuelo Rojo, un abalorio con un escudo de fuego.",
 	FRARE_WHY_8206 = "Puede soltar Vientos de Tanaris, un abalorio que ralentiza a los enemigos.",
 	FRARE_WHY_10644 = "Suelta el Silbato de lobo: llama a un lobo que te ayuda.",
+	-- 1 Dec 2026: Herbalism = "Herboristería" on esMX (esES "Botánica"); SkillLine 182, DB2 wowf 1.60.1.71139 esMX.
+	NEWC_GATHER_BODY = "Tienes Herboristería o Minería. Midnight Helper puede recordar cada lugar donde recoges una hierba o extraes una veta, y así crear tu propia colección de puntos de recolección. Los ves como puntitos en el mapa del mundo y el minimapa, y la ruta de recolección en /mh skillup los usa. Con una actualización se añaden puntos de otros jugadores; nunca se quita nada tuyo.\nDesactivado = MH no recuerda nada nuevo y no muestra puntos (la ruta sigue usando los puntos ya conocidos). Puedes cambiarlo más tarde en %s.",
 }) do
 	es[k] = v
 end
