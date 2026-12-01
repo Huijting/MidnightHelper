@@ -1072,7 +1072,7 @@ Dès le niveau 1 (Sceau de piété) ; Jugement arrive au 4, Frappe sacrée au 6.
 - 30 : Repentir (**V**, un talent) : met un Humanoïde hors jeu jusqu'à 6 secondes ; le moindre dégât le réveille ; cooldown 1 minute. Vengeance (un talent, passif ; il te faut d'abord Sceau d'autorité) : après un critique, tu fais plus de dégâts pendant 30 secondes ; ça se cumule 5 fois. Sceau d'autorité Rang 2. Puis Bouclier divin (**Z**) au 34, Champion de la lumière (un talent, passif) au 35.
 - 40 : Courroux descellé (un talent, passif ; il te faut d'abord Repentir) : tes coups gardent des copies de ton sceau, et un coup avec un autre sceau les utilise. Ton deuxième sceau pour ça, Sceau de piété, est sur le bloc D. Armure en plaques : tu peux porter des plaques. La quête du cheval de guerre. Puis Marteau de courroux (**4**) au 44.
 - 50 : Sceau d'autorité Rang 4, Colère divine (bloc D), Marteau de courroux Rang 2 au 52 ; rien de nouveau pour ce rôle.
-- 60 : Sceau d'autorité Rang 5 et des rangs plus forts ; la quête du destrier (Alliance) ; rien de nouveau pour ce rôle.
+- 60 : Sceau d'autorité Rang 5 et des rangs plus forts ; la quête du destrier (Humains, Nains et Réprouvés ; elle apprend aussi Compagnon cavalier) ; rien de nouveau pour ce rôle.
 **Erreurs de débutant :**
 - Remettre le sceau après chaque Jugement. Jugement ne le consomme pas ; un sceau dure 30 secondes.
 - Sceau d'autorité avec une arme rapide. Il veut une arme lente à deux mains.

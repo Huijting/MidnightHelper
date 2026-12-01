@@ -1074,7 +1074,7 @@ Ab Stufe 1 (Siegel der Rechtschaffenheit); Richturteil kommt mit 4, Heiliger Sto
 - 30: Buße (**V**, ein Talent): nimmt einen Humanoiden bis zu 6 Sekunden lang aus dem Kampf; jeder Schaden weckt ihn; Abklingzeit 1 Minute. Rache (ein Talent, passiv; du brauchst zuerst Siegel des Befehls): Nach einem kritischen Treffer machst du 30 Sekunden lang mehr Schaden; es stapelt sich 5-mal. Siegel des Befehls Rang 2. Danach Gottesschild (**Z**) mit 34, Champion des Lichts (ein Talent, passiv) mit 35.
 - 40: Entfesselter Zorn (ein Talent, passiv; du brauchst zuerst Buße): Deine Treffer speichern Kopien deines Siegels, und ein Treffer mit einem anderen Siegel verbraucht sie. Dein zweites Siegel dafür, Siegel der Rechtschaffenheit, liegt auf Block D. Plattenpanzer: Du kannst Platte tragen. Die Quest für das Schlachtross. Danach Hammer des Zorns (**4**) mit 44.
 - 50: Siegel des Befehls Rang 4, Heiliger Zorn (Block D), Hammer des Zorns Rang 2 mit 52; nichts Neues für diese Rolle.
-- 60: Siegel des Befehls Rang 5 und stärkere Ränge; die Quest für das Streitross (Allianz); nichts Neues für diese Rolle.
+- 60: Siegel des Befehls Rang 5 und stärkere Ränge; die Quest für das Streitross (Menschen, Zwerge und Verlassene; sie lehrt auch Geübtes Reiten); nichts Neues für diese Rolle.
 **Anfängerfehler:**
 - Das Siegel nach jedem Richturteil neu anlegen. Richturteil verbraucht es nicht; ein Siegel hält 30 Sekunden.
 - Siegel des Befehls mit einer schnellen Waffe. Es will eine langsame Zweihandwaffe.

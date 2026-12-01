@@ -281,6 +281,7 @@ end
 --- { item, name, have, state = "red" | "low" | "ok", key = Find category or nil, kind = "shard" | "reagent" | "ammo" }
 --- red = none (ammo: under one stack, 200); low = under LOW (5). AFGELEID limits, MH's own choice.
 local SOUL_SHARD = 6265 -- ItemSparse wowf 70862, docs/forever/CLIENT_NAMES_FOREVER_2026-11-07.md
+local MADE_SUPPLIES = { ROGUE = { { 2094, 5530 } } } -- { spell, item }
 function ns.ForeverClassSupplies()
 	if not ns.IsForeverClassVendLineOn() then
 		return {}
@@ -297,6 +298,15 @@ function ns.ForeverClassSupplies()
 	for _, n in ipairs((Needs())) do
 		out[#out + 1] = { item = n.item, name = ItemName(n.item) or ("#" .. n.item), have = n.have,
 			state = (n.have == 0 and "red") or (n.have < LOW and "low") or "ok", key = key, kind = "reagent" }
+	end
+	-- Reagents you make yourself (no seller, so not in FOREVER_CLASS_REAGENTS, whose lines name the nearest seller):
+	-- only on this line, without a click. Blind 2094 -> Blinding Powder 5530 (SpellReagents wowf 71139, GEMETEN 1 Dec).
+	for _, x in ipairs(MADE_SUPPLIES[token or ""] or {}) do
+		if Knows(x[1]) then
+			local n = Count(x[2])
+			out[#out + 1] = { item = x[2], name = ItemName(x[2]) or ("#" .. x[2]), have = n,
+				state = (n == 0 and "red") or (n < LOW and "low") or "ok", kind = "reagent" }
+		end
 	end
 	local kind = ns.ForeverAmmoKind()
 	if kind then

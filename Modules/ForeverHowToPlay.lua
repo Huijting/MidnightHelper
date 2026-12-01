@@ -1079,7 +1079,7 @@ From level 1 (Seal of Righteousness); Judgement comes at 4, Holy Strike at 6. Th
 - 30: Repentance (**V**, a talent): takes one Humanoid out for up to 6 seconds; any damage wakes it; cooldown 1 minute. Vengeance (a talent, passive; you need Seal of Command first): after a crit you do more damage for 30 seconds; it stacks 5 times. Seal of Command rank 2. Then Divine Shield (**Z**) at 34, Champion of the Light (a talent, passive) at 35.
 - 40: Unsealed Wrath (a talent, passive; you need Repentance first): your hits store copies of your seal, and a hit with a different seal uses them. Your second seal for that, Seal of Righteousness, is on block D. Plate Mail: you can wear plate. The Warhorse quest. Then Hammer of Wrath (**4**) at 44.
 - 50: Seal of Command rank 4, Holy Wrath (block D), Hammer of Wrath rank 2 at 52; nothing new for this role.
-- 60: Seal of Command rank 5 and stronger ranks; the Charger quest (Alliance); nothing new for this role.
+- 60: Seal of Command rank 5 and stronger ranks; the Charger quest (Human, Dwarf and Forsaken; it also teaches Journeyman Riding); nothing new for this role.
 **Beginner mistakes:**
 - Putting the seal on again after every Judgement. Judgement does not use it up; a seal lasts 30 seconds.
 - Seal of Command with a fast weapon. It wants a slow two-handed weapon.

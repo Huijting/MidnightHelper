@@ -1071,7 +1071,7 @@ A partir do nível 1 (Selo da Retidão); Julgamento vem no 4, Golpe Sagrado no 6
 - 30: Contrição (**V**, um talento): tira um Humanoide da luta por até 6 segundos; qualquer dano acorda ele; recarga de 1 minuto. Vingança (um talento, passivo; você precisa de Selo de Comando antes): depois de um crítico você causa mais dano por 30 segundos; acumula 5 vezes. Selo de Comando Grau 2. Depois Escudo Divino (**Z**) no 34, Campeão da Luz (um talento, passivo) no 35.
 - 40: Ira Desatada (um talento, passivo; você precisa de Contrição antes): seus golpes guardam cópias do seu selo, e um golpe com um selo diferente usa elas. Seu segundo selo para isso, Selo da Retidão, fica no bloco D. Armadura de Placa: você pode usar placa. A missão do Cavalo de Guerra. Depois Martelo da Ira (**4**) no 44.
 - 50: Selo de Comando Grau 4, Ira Sagrada (bloco D), Martelo da Ira Grau 2 no 52; nada novo para esta função.
-- 60: Selo de Comando Grau 5 e graus mais fortes; a missão do Corcel (Aliança); nada novo para esta função.
+- 60: Selo de Comando Grau 5 e graus mais fortes; a missão do Corcel (Humanos, Anões e Renegados; ela também ensina Profissional de Montaria); nada novo para esta função.
 **Erros de iniciante:**
 - Colocar o selo de novo depois de cada Julgamento. Julgamento não gasta o selo; um selo dura 30 segundos.
 - Selo de Comando com uma arma rápida. Ele quer uma arma lenta de duas mãos.

@@ -1067,7 +1067,7 @@ Vanaf level 1 (Seal of Righteousness); Judgement komt op 4, Holy Strike op 6. De
 - 30: Repentance (**V**, een talent): haalt één Humanoid tot 6 seconden uit het gevecht; elke schade maakt hem wakker; cooldown 1 minuut. Vengeance (een talent, passief; je hebt eerst Seal of Command nodig): na een crit doe je 30 seconden lang meer schade; stapelt tot 5 keer. Seal of Command rank 2. Daarna Divine Shield (**Z**) op 34, Champion of the Light (een talent, passief) op 35.
 - 40: Unsealed Wrath (een talent, passief; je hebt eerst Repentance nodig): je klappen bewaren kopieën van je seal, en een klap met een andere seal gebruikt ze. Je tweede seal daarvoor, Seal of Righteousness, staat op blok D. Plate Mail: je kunt plate dragen. De Warhorse-quest. Daarna Hammer of Wrath (**4**) op 44.
 - 50: Seal of Command rank 4, Holy Wrath (blok D), Hammer of Wrath rank 2 op 52; niets nieuws voor deze rol.
-- 60: Seal of Command rank 5 en sterkere ranks; de Charger-quest (Alliance); niets nieuws voor deze rol.
+- 60: Seal of Command rank 5 en sterkere ranks; de Charger-quest (Human, Dwarf en Forsaken; die leert je ook Journeyman Riding); niets nieuws voor deze rol.
 **Beginnersfouten:**
 - Na elke Judgement de seal opnieuw opzetten. Judgement gebruikt hem niet op; een seal duurt 30 seconden.
 - Seal of Command met een snel wapen. Hij wil een traag tweehandig wapen.

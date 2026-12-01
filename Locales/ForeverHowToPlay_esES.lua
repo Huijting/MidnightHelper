@@ -1075,7 +1075,7 @@ Desde el nivel 1 (Sello de rectitud); Sentencia llega en el 4, Golpe Sagrado en 
 - 30: Arrepentimiento (**V**, un talento): saca del combate a un humanoide durante hasta 6 segundos; cualquier daño lo despierta; reutilización de 1 minuto. Venganza (un talento, pasivo; antes necesitas Sello de orden): después de un crítico haces más daño durante 30 segundos; se acumula 5 veces. Sello de orden rango 2. Luego Escudo divino (**Z**) en el 34, Campeón de la Luz (un talento, pasivo) en el 35.
 - 40: Cólera desellada (un talento, pasivo; antes necesitas Arrepentimiento): tus golpes guardan copias de tu sello, y un golpe con un sello distinto las usa. Tu segundo sello para eso, Sello de rectitud, está en el bloque D. Peto de malla: puedes llevar armadura de placas. La misión del caballo de combate. Luego Martillo de cólera (**4**) en el 44.
 - 50: Sello de orden rango 4, Cólera sagrada (bloque D), Martillo de cólera rango 2 en el 52; nada nuevo para este rol.
-- 60: Sello de orden rango 5 y rangos más fuertes; la misión del cargador (Alianza); nada nuevo para este rol.
+- 60: Sello de orden rango 5 y rangos más fuertes; la misión del cargador (Humanos, Enanos y Renegados; también enseña Oficial jinete); nada nuevo para este rol.
 **Errores de principiante:**
 - Volver a ponerte el sello después de cada Sentencia. Sentencia no lo gasta; un sello dura 30 segundos.
 - Sello de orden con un arma rápida. Quiere un arma lenta de dos manos.

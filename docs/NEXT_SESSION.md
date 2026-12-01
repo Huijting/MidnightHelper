@@ -43,8 +43,17 @@ Stand (bijwerken bij elke commit):
   Zelfde schakelaar als de reagent-regels. Eigen regel omdat de geld-rij al vol is (W 300). Sparrings Blinding Powder
   (34) zit niet in de DB2-data van FOREVER_CLASS_REAGENTS, dus niet getoond. Vertalingen zelf gemaakt.
 - STAP 3 deels: rapport Warlock/Paladin binnen (`C:\Users\RobHu\AppData\Local\Temp\claude\GATEN_WL_PAL_2026-12-01.md`).
-  Fout in onze tekst: r.1082 "the Charger quest (Alliance)" (Forsaken heeft er ook een, Blizzard 25 nov). Nog niet
-  aangepast; Drain Soul-claim van ronde 1 verworpen (DB2: kans per tik).
+  ✅ Fout gerepareerd (vaste ja): Retribution-60 "the Charger quest (Alliance)" → "(Human, Dwarf and Forsaken; it also
+  teaches Journeyman Riding)" in 8 talen; Journeyman Riding per taal GEMETEN (SpellName 33391 wowf 71139: de Geübtes
+  Reiten, fr Compagnon cavalier, es/esMX Oficial jinete, pt Profissional de Montaria, ru Верховая езда (подмастерье)).
+  Rasnamen = zoals die packs ze al schreven. Drain Soul-claim van ronde 1 verworpen (DB2: kans per tik).
+  Rest van de gaten (soul bags, Healthstone, Soulstone, Subjugate Demon, Felsteed/Dreadsteed-riding, Seal of the
+  Crusader, BoP, Redemption, Plate Mail bij trainer): nog te bouwen — class-tekst, releasepoort.
+- Reagent-regel: Blinding Powder erbij voor Rogues (Blind 2094 → item 5530, SpellReagents 71139 GEMETEN), zonder
+  verkoper-klik (zelf maken). Priest zat er al in (Prayer of Fortitude → Holy/Sacred Candle, vanaf 48).
+- ALLE DRIE RAPPORTEN BINNEN (scratchpad `C:\Users\RobHu\AppData\Local\Temp\claude\`): ALGEMEEN3-9_RONDE2_2026-12-01.md,
+  GATEN_WL_PAL_2026-12-01.md, GATEN_MAGE_PRIEST_2026-12-01.md. Mage/Priest: geen foute zin, wel gaten (5-secondenregel,
+  Conjure 2/cast +2/level, Polymorph-types, Inner Fire 20, PW:S geen pushback + geen rage-verlies, Fear Ward-uitleg …).
 - LOOPT: tweede ronde Algemeen 3-9 + Riding (mh-research, zonder ronde 1), en gaten-check Warlock/Paladin en
   Mage/Priest (rapporten komen in de scratchpad, worden naar `C:\Users\RobHu\Tools\verhuizing\` gekopieerd).
 - ✅ GEDAAN + gepusht (commit "Hunter beginner questions …"): F1 (Priest: Fear Ward-zin weg), F2 (Warlock: Ritual of
