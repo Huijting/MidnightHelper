@@ -28,7 +28,7 @@ local COMMON = {
 - **Spell ranks.** Most spells come in ranks: Rank 1, Rank 2, and so on. A higher rank is the same spell, only stronger. You buy new ranks from your class trainer as you level up. You do not need to swap anything: MH's keys cast a spell by its name, and the game uses the highest rank you know.
 - **A key with nothing on it yet** keeps its place. It fills up when you learn the spell. If a new spell does not show up, open the key block (/mh block) and press **Update (add new spells)**.
 - **Talent spells** get a key too. If you never pick that talent, the key stays empty. That is fine.
-- **Mana** is the blue bar under your health. Most spells cost mana. When it is empty, you cannot cast.
+- **Mana** is the blue bar under your health. Most spells cost mana. When it is empty, you cannot cast. Your mana only comes back by itself when you have not cast a spell for about 5 seconds. That is why the guides say: low on mana, use your wand for a while.
 - **Cooldown** = the wait before you can press a spell again.
 - Fixed keys, the same for every class: **T** = potion, **Shift-T** = healthstone, **G** = trinket.]] },
 	{ "Camping", [[
@@ -78,6 +78,12 @@ local COMMON = {
 - **Why:** level with one set and tank or heal with the other. A Paladin levels as Retribution and tanks as Protection, a Druid levels as a cat and heals as Restoration.]] },
 }
 
+-- 1 Dec 2026 (Bouwchat 01-12 (4), Rob's go for the Forever beginner questions via Sparring): gaps filled in the
+-- Warlock, Paladin, Mage and Priest blocks and the COMMON mana line, from C:\Users\RobHu\Tools\verhuizing\
+-- GATEN_WL_PAL_2026-12-01.md and GATEN_MAGE_PRIEST_2026-12-01.md (DB2 wowf 1.60.1.71139, Wowhead Forever tooltips,
+-- Blizzard Forever hotfixes 9/13/25 Nov, Blizzard deep dives). Left out on purpose (sources differ or not measured):
+-- Warhorse riding at 40, where the Tome/Codex drop, who teaches Teleport: Dalaran, BoP "not on the tank", frost-immune
+-- mob names, rank-1 Frostbolt and Frostbite. Soul bag levels and the reagent slot = guides only, hence "the guides say".
 local CLASSES = {
 	DRUID = {
 		{ "What it does", [[
@@ -113,7 +119,7 @@ The Paladin is a holy fighter. It hits up close, heals itself and others, and pr
 A **seal** is a holy power you put on yourself. It lasts 30 seconds, and you can have only one at a time. An **aura** is a power you switch on and leave on; it helps your whole group. You can have one aura on at a time. A **blessing** is a buff you put on yourself or a friend; it lasts 60 minutes, and a player can have only one blessing from you. A **buff** is a good effect.]] },
 		{ "Seals and auras", [[
 - **Seal of Righteousness** (1): every hit does extra holy damage. A slow weapon does more per hit.
-- **Seal of the Crusader** (6, own Alt key): you swing faster, but each hit does less.
+- **Seal of the Crusader** (6, own Alt key): you swing faster, but each hit does less. Its real use is its Judgement: the enemy then takes more holy damage for 40 seconds.
 - **Seal of Fury** (10): the tank seal. With a shield, every hit also gives you a small shield.
 - **Seal of Command** (talent, level 20 at the earliest): hits sometimes do a big extra holy hit. Once you have it, key 3 casts this one instead of Seal of Righteousness.
 - **Seal of Justice** (22), **Seal of Light** (30), **Seal of Wisdom** (38), all on your own Alt keys: hits sometimes stun, heal you, or give you mana.
@@ -122,21 +128,23 @@ A **seal** is a holy power you put on yourself. It lasts 30 seconds, and you can
 - **3** = Seal of Righteousness (level 1): your seal.
 - **C** = Holy Light (1): your big heal. Undead Paladins get it from the level-2 quest "Rediscovering the Light".
 - **Ctrl-1** = Devotion Aura (1, from the trainer): turn it on and leave it on.
-- **2** = Judgement (4): cooldown 10 seconds. It does not use up your seal. It only works while a seal is on: put your seal on first (**3**). Without one the game says "You can't do that yet".
+- **2** = Judgement (4): cooldown 10 seconds. Range only 10 yards, so get close first. It does not use up your seal. It only works while a seal is on: put your seal on first (**3**). Without one the game says "You can't do that yet".
 - **Shift-Z** = Blessing of Might (4): put it on yourself.
 - **1** = Holy Strike (6): your main hit, up close.
 - **Z** = Divine Protection (6): for 6 seconds nothing can hurt you, but you cannot attack either. Cooldown 5 minutes.
-- **E** = Hammer of Justice (8): stuns the enemy. A **stun** means the enemy cannot move or cast for a few seconds. The Paladin has no real interrupt, so this is your "stop that spell" key.
+- **E** = Hammer of Justice (8): stuns the enemy. A **stun** means the enemy cannot move or cast for a few seconds. The Paladin has no real interrupt, so this is your "stop that spell" key. Range 10 yards, cooldown 1 minute.
 - **Shift-C** = Purify (8): removes a bad effect from a friend.
 - **Q** = Lay on Hands (10): your emergency button. It heals a friend (or you) by as much as your own maximum health, but uses up all the mana you have left. Cooldown 20 minutes.
-- **Shift-F** = Blessing of Protection (10): saves a friend who is in trouble.
+- **Shift-F** = Blessing of Protection (10): saves a friend who is in trouble. For a few seconds physical attacks cannot hurt them, but they cannot attack either. It replaces the blessing you gave them, so put that one back on afterwards.
 - **F** = Seal of Fury (10): a seal for tanking. Its Judgement taunts. **Taunt** = make the enemy attack you.]] },
 		{ "Simple order", [[
 Devotion Aura (Ctrl-1) on, and Blessing of Might (Shift-Z) on yourself. Seal (3) before the fight. Then Judgement (2) as you run in, and Holy Strike (1) whenever it is ready. Put the seal back on when it runs out (it lasts 30 seconds). Low on health? Holy Light (C).]] },
 		{ "What comes later", [[
-- 12: Redemption (from a quest) on F3 (brings a dead friend back; not in a fight). 14: Blessing of Wisdom on Shift-V.
+- 12: Redemption (from a quest) on F3 (brings a dead friend back; not in a fight; costs a lot of mana). 14: Blessing of Wisdom on Shift-V.
 - 18: Blessing of Freedom on R (nothing can slow you for a while). 20: Consecration on Shift-1 (hits several enemies at once), Exorcism on 5, Flash of Light on F2 (quick heal), Blessing of Kings on Shift-X.
 - 30: Divine Intervention: in a fight, **F3** casts this one instead of Redemption. Careful: you die yourself. The friend you pick cannot be hurt for 3 minutes, but cannot do anything either. It costs a Symbol of Divinity; cooldown 1 hour. 34: Divine Shield on Z: 10 seconds where nothing can hurt you, and you can still fight (with half damage).
+- 40: Plate Mail: learn it at your class trainer, then you can wear plate. Also at 40: your own horse, from a class quest.
+- 60: the Charger quest (Human, Dwarf and Forsaken): a faster horse, and it also teaches Journeyman Riding.
 - 42: Cleanse replaces Purify on Shift-C. 44: Hammer of Wrath on 4 (only when the enemy is at 20% health or less).
 - 52-60: the Greater Blessings, on block D. They last longer, but only players of the same class as your target get them, and each one costs a Symbol of Kings. You need them in raids, not while levelling; your blessing keys keep the normal one.]] },
 		{ "Beginner mistakes", [[
@@ -155,20 +163,23 @@ The Mage stands back and casts fire, frost and arcane magic. It keeps enemies aw
 - **2** = Frostbolt (4): frost damage. With the direction Frost (the direction button at the top of How you play), Frostbolt takes key 1 from level 4, and Fireball moves to 2.
 - **5** = Fire Blast (6): instant fire hit. **Instant** = no cast time. Cooldown 8 seconds.
 - **3** = Arcane Missiles (8): arcane damage.
-- **Shift-Q** = Polymorph (8): takes one enemy out of the fight for a while. That kind of spell is called **CC** (crowd control).
-- **V** = Frost Nova (10): freezes every enemy within 10 yards around you, for up to 8 seconds. Damage can break it. Cooldown 25 seconds.
-- Conjure Water (4) and Conjure Food (6) are not on the block. They go on your own Alt keys (block D). Make water and food between fights; what you conjure is gone when you are logged out for more than 15 minutes.]] },
+- **Shift-Q** = Polymorph (8): takes one enemy out of the fight for a while. That kind of spell is called **CC** (crowd control). It only works on Beasts, Humanoids and Critters, on one enemy at a time. Any damage wakes it up (also your own area spells), and while it is a sheep it heals fast.
+- **V** = Frost Nova (10): freezes every enemy within 10 yards around you, for up to 8 seconds. Damage can break it, also your own Blizzard (since 13 Nov). Cooldown 25 seconds.
+- Conjure Water (4) and Conjure Food (6) are not on the block. They go on your own Alt keys (block D). Make water and food between fights; what you conjure is gone when you are logged out for more than 15 minutes. Right after you learn a new rank it can make only 2 per cast; that grows by 2 each level, up to 20. Conjured food never makes you **Well Fed**: for that, eat cooked food.]] },
 		{ "Simple order", [[
 Frostbolt (2) or Fireball (1) as the enemy comes in. Fire Blast (5) when it is ready. Enemy close to you? Frost Nova (V), step away, keep casting.]] },
 		{ "What comes later", [[
 - 12: Slow Fall on Shift-R (costs a Light Feather). 14: Arcane Explosion on Shift-2 (hits several enemies). 16: Flamestrike on Shift-4.
-- 18: Remove Lesser Curse on Shift-V. 20: Blink on R (your movement spell), Blizzard on Shift-1, Evocation on F1 (gets mana back), Mana Shield on Z, Fire Ward on F4. Also the teleports (and later portals): travel spells, not on the block. You learn them from the Portal Trainer in a capital, not from your class trainer: each one teaches the spells of his own city. Put them on your own bar, or use them from your spellbook.
+- 18: Remove Lesser Curse on Shift-V. 20: Blink on R (your movement spell: 20 yards in the direction you face, not where you walk; it stops at a wall; it costs a lot of mana; it also frees you from a stun or a root), Blizzard on Shift-1, Evocation on F1 (gets mana back; 8 seconds, do not move; cooldown 8 minutes), Mana Shield on Z, Fire Ward on F4. Also the teleports (and later portals): travel spells, not on the block. You learn them from the Portal Trainer in a capital, not from your class trainer: each one teaches the spells of his own city. Put them on your own bar, or use them from your spellbook.
 - 22: Scorch on Ctrl-1, Frost Ward on F2. 24: Counterspell on E: your **interrupt** (it stops an enemy's spell).
 - 26: Cone of Cold on Shift-F. 28: Conjure Mana Agate (block D): a mana gem that gives mana back; use it before Evocation. Better gems at 38, 48 and 58. 30: Ice Armor on Shift-Z, instead of Frost Armor (it also protects you against frost).
+- 56: Arcane Brilliance (Arcane Intellect for your whole group): from a book, Tome of Arcane Brilliance, not from the trainer. Other players can sell you the book. It costs Arcane Powder. In a group, Shift-X casts it.
 - Talents from level 20: Pyroblast on 4, Ice Lance on F, Arcane Blast (see key 1 above), Ice Block on C (25 at the earliest).]] },
 		{ "Beginner mistakes", [[
 - Expecting both wards at once. Fire Ward (F4) and Frost Ward (F2) share one 30-second cooldown, so only one at a time.
-- Wearing Mage Armor and Ice Armor together. Only one armor can be on at a time. Mage Armor (34) is on block D.]] },
+- Wearing Mage Armor and Ice Armor together. Only one armor can be on at a time. Mage Armor (34) is on block D. Which one? Frost or Ice Armor when enemies hit you (questing alone). Mage Armor when your mana runs out before your health (long fights, dungeon bosses): with it, half of your mana keeps coming back while you cast.
+- Expecting Frost Nova to hold during your area spells. Since 13 Nov your Blizzard breaks it too, like any other damage: the enemies can walk again. Step away from them before you cast.
+- Your spell says **Immune**. That enemy cannot be hurt by that kind of magic. Use another kind (Fire Blast, Arcane Missiles) or your wand.]] },
 	},
 	HUNTER = {
 		{ "What it does", [[
@@ -304,10 +315,10 @@ The Priest heals, and hits with holy and shadow magic from a distance. It protec
 The Priest has no stances. Shadowform does not change the keys: every key always does the same thing.]] },
 		{ "Your race's own spells", [[
 Every Priest race has two Priest spells of its own: one at level 10 and one at level 20. You get both from a quest, not from the trainer. MH puts them on **X** and **Shift-R**, so every race uses the same two keys.
-- Dwarf: Desperate Prayer (10, X; cooldown 10 minutes), Chastise (20, Shift-R).
-- Human: Divine Grace (10, Shift-R; an instant heal on a friend below half health, not on you; cooldown 10 minutes), Feedback (20, X).
+- Dwarf: Desperate Prayer (10, X; an instant heal on yourself; cooldown 10 minutes), Chastise (20, Shift-R).
+- Human: Divine Grace (10, Shift-R; an instant heal on a friend below half health, not on you; it also removes Weakened Soul, so that friend can get a new shield right away; cooldown 10 minutes), Feedback (20, X).
 - Night Elf: Starshards (10, Shift-R; cooldown 30 seconds), Elune's Grace (20, X).
-- Undead: Touch of Weakness (10, X), Dark Sacrifice (20, Shift-R; trade your own health for mana).
+- Undead: Touch of Weakness (10, X; the next enemy that hits you takes shadow damage and hits weaker for 2 minutes), Dark Sacrifice (20, Shift-R; trade your own health for mana).
 - Troll: Hex of Weakness (10, Shift-R), Shadowguard (20, X).
 - Gnome: Confounding Flash (10, Shift-R), Contingency Plan (20, X; a ward on a friend that heals and shields them when their health drops low).]] },
 		{ "Levels 1-10: your buttons", [[
@@ -316,7 +327,7 @@ Every Priest race has two Priest spells of its own: one at level 10 and one at l
 - **5** = Shoot (1): your **wand** (a small magic stick that shoots by itself). You need a wand in your hands.
 - **Shift-X** = Power Word: Fortitude (1): a buff. A **buff** is a good effect on you or a friend. Put it on before a fight.
 - **2** = Shadow Word: Pain (4): shadow damage.
-- **Z** = Power Word: Shield (6): a shield on you or a friend. Cooldown 4 seconds, but the same person can only get a new shield after 15 seconds.
+- **Z** = Power Word: Shield (6): a shield on you or a friend. Cooldown 4 seconds, but the same person can only get a new shield after 15 seconds. While the shield holds, hits do not slow down your casting. In Forever it does not cost a Warrior any rage (Blizzard), so you can shield your tank.
 - **F** = Fade (8): enemies want to attack you less for a while. Cooldown 30 seconds.
 - **F4** = Renew (8): a heal that heals a little at a time.
 - **3** = Mind Blast (10): shadow damage. Cooldown 8 seconds.
@@ -326,9 +337,9 @@ Every Priest race has two Priest spells of its own: one at level 10 and one at l
 		{ "Simple order", [[
 Power Word: Shield (Z) on yourself. Shadow Word: Pain (2), Mind Blast (3), then Smite (1). Low on mana? Use your wand (5). Low on health? Renew (F4) or Lesser Heal (C).]] },
 		{ "What comes later", [[
-- 12: Inner Fire on Shift-Z. 14: Cure Disease on Shift-C, Psychic Scream on V (a few enemies around you run away in fear for up to 8 seconds; damage can end it; cooldown 30 seconds).
-- 18: Dispel Magic on Shift-V. 20: Flash Heal on F2 (quick heal), Holy Fire on 4, Shackle Undead on Shift-Q, Devouring Plague on Shift-3, your race spell of level 20, Fear Ward (block D).
-- 30: Prayer of Healing on Shift-2 (heals your group), Mind Control on Shift-F. 32: Shadow Word: Death on Shift-4, Abolish Disease on Shift-C (instead of Cure Disease). 34: Levitate on R (costs a Light Feather). 48: Prayer of Fortitude on Shift-X in a group (from a rare book, not the trainer; costs a Holy Candle).
+- 12: Inner Fire on Shift-Z (more armor; it is gone after 20 hits or 10 minutes). 14: Cure Disease on Shift-C, Psychic Scream on V (a few enemies around you run away in fear for up to 8 seconds; damage can end it; cooldown 30 seconds). Careful: the fleeing enemies can run into other groups and bring them along. Keep it for an emergency.
+- 18: Dispel Magic on Shift-V. 20: Flash Heal on F2 (quick heal), Holy Fire on 4, Shackle Undead on Shift-Q, Devouring Plague on Shift-3, your race spell of level 20, Fear Ward (block D; every race; the next Fear on that friend fails; lasts 3 minutes, cooldown 3 minutes).
+- 30: Prayer of Healing on Shift-2 (heals your group), Mind Control on Shift-F (you control a humanoid enemy for up to 1 minute, only one not much above your level; you must keep channeling, so you do nothing else). 32: Shadow Word: Death on Shift-4, Abolish Disease on Shift-C (instead of Cure Disease). 34: Levitate on R (costs a Light Feather). 48: Prayer of Fortitude on Shift-X in a group (from a rare book, Codex: Prayer of Fortitude, not the trainer; other players can sell you the book; costs a Holy Candle).
 - Talents: Mind Flay (takes over key 1), Holy Nova on Shift-1 and Inner Focus on F1, 20 at the earliest. Vampiric Embrace on Ctrl-3, 25. Penance on Shift-F1 and Silence on E (your **interrupt**: it stops an enemy's spell), 30. Power Infusion on Q, Shadowform on Ctrl-1, Prayer of Mending on Ctrl-2, 40.]] },
 		{ "Beginner mistakes", [[
 - Healing in Shadowform. No healing spell works in Shadowform. Leave it first: press Ctrl-1 again.
@@ -402,19 +413,20 @@ Your **pet** is a demon you call up. It fights next to you. You learn the demons
 - **F** = Life Tap (6): turns some of your health into mana.
 - **5** = Bane of Agony (8): your bane, a DoT.
 - **V** = Fear (8): your **CC** key. CC (crowd control) = a spell that takes an enemy out of the fight for a while.
-- **4** = Drain Soul (10): use it to finish off an enemy that gives XP, and you get a **Soul Shard**. A Soul Shard is a small item in your bags. You need one to summon most demons (all but the Imp) and to make a Healthstone or Soulstone. Grey (too easy) enemies give no shard. Drain Soul can also give a shard while it is still hurting the enemy. Shards do not stack: each takes its own bag place, so keep 2 or 3.
-- Create Healthstone (10, costs a Soul Shard) goes on block D. Your healthstone is then on **Shift-T**, as for every class.
+- **4** = Drain Soul (10): use it to finish off an enemy that gives XP, and you get a **Soul Shard**. A Soul Shard is a small item in your bags. You need one to summon most demons (all but the Imp) and to make a Healthstone or Soulstone. Grey (too easy) enemies give no shard. Drain Soul can also give a shard while it is still hurting the enemy. Shards do not stack: each takes its own bag place, so keep 2 or 3. A **soul bag** holds only shards: the guides say you get a Small Soul Pouch (14 places) from the level-20 Succubus/Incubus quest and a Box of Souls (16 places) from the level-30 Felhunter quest, and that a soul bag fits in your reagent bag place.
+- Create Healthstone (10, costs a Soul Shard) goes on block D. Your healthstone is then on **Shift-T**, as for every class. You can give healthstones to friends: hand them out before a dungeon. A player can carry only one of each kind.
 - **Shift-E** = your race spell (for example Blood Fury for an Orc, Will of the Forsaken for an Undead).]] },
 		{ "Simple order", [[
 Demon out (block D; all but the Imp need a Soul Shard), then send it in (Ctrl-1). Corruption (2), Bane of Agony (5), Immolate (3), then Shadow Bolt (1). Low on mana? Life Tap (F). Low on health? Drain Life (C, from 14).]] },
 		{ "What comes later", [[
 - 12: Health Funnel on F2 (heals your demon). 14: Drain Life on C (your own big heal).
-- 16: Unending Breath on Shift-R. 18: Searing Pain (block D), and Create Soulstone (costs a Soul Shard; not on the block, put it on your own bar yourself).
+- 16: Unending Breath on Shift-R. 18: Searing Pain (block D), and Create Soulstone (costs a Soul Shard; not on the block, put it on your own bar yourself). Use the soulstone on a friend: if they die within 30 minutes, they can come back to life on the spot. You can use one every 30 minutes.
 - Ritual of Summoning brings a group member to you: you and 2 helpers click the portal, and it costs 1 Soul Shard. In Forever the meeting stones summon nobody, so in a group you will often be asked for it. Curse of Tongues is rarely used. Neither is on the block: put them on your own bar.
 - 20: Rain of Fire on Shift-1 (hits several enemies), Demon Armor on Shift-Z, Curse of the Elements on Shift-V.
-- 28: Banish on Shift-Q. 30: Hellfire on Shift-2. 32: Shadow Ward on Z (soaks up shadow damage; cooldown 30 seconds).
+- 28: Banish on Shift-Q. 30: Hellfire on Shift-2, and Subjugate Demon (not on the block): an enemy demon fights for you for up to 5 minutes; costs a Soul Shard. 32: Shadow Ward on Z (soaks up shadow damage; cooldown 30 seconds).
+- 40: Summon Felsteed (class quest): your own horse. Since 9 Nov that quest also teaches you Apprentice Riding (Blizzard). Did it before that? Summon the Felsteed once.
 - 40: Howl of Terror on Shift-F (fears several enemies). 42: Death Coil on X (a horror, like fear, and a heal; cooldown 2 minutes).
-- 48: Soul Fire on Q (your biggest hit; costs a Soul Shard; 6-second cast; cooldown 1 minute). 50: Inferno on F3. 60: Bane of Doom on F1.
+- 48: Soul Fire on Q (your biggest hit; costs a Soul Shard; 6-second cast; cooldown 1 minute). 50: Inferno on F3. 60: Bane of Doom on F1. 60: the Dreadsteed quest ("Dreadsteed of Xoroth"): a faster horse, and since 25 Nov it also teaches Journeyman Riding (Blizzard).
 - Talents: Shadowburn on Shift-4 (costs a Soul Shard), Amplify Curse on Shift-3, Demonic Sacrifice on Shift-C, 20 at the earliest. Curse of Exhaustion on R (slows the enemy, so you can stay away from it), Fel Domination on Shift-F1 (summon a demon fast), 25. Siphon Life on F4 (a DoT that heals you), Soul Link on Shift-X, 30. Conflagrate (25), Bane of Havoc (30), Wrack (40) and Incinerate (40), all at the earliest, go on block D.]] },
 		{ "Beginner mistakes", [[
 - Summoning a demon with no Soul Shard. All demons but the Imp cost one. Use Drain Soul (4) to finish off enemies that give XP.
@@ -422,7 +434,8 @@ Demon out (block D; all but the Imp need a Soul Shard), then send it in (Ctrl-1)
 - Pressing Health Funnel (F2) to heal yourself. It heals your demon. Your own heal is Drain Life (C).
 - Banish (Shift-Q) on a normal enemy. It only works on demons and elementals.
 - Bane of Doom (F1) on a player. It cannot be cast on players.
-- Missing your wand. Shoot is not on the block. Drag it from your spellbook to your own bar yourself.]] },
+- Missing your wand. Shoot is not on the block. Drag it from your spellbook to your own bar yourself.
+- Fear (V) on an enemy near another group. A feared enemy runs away, and it can run into more enemies and bring them along. Watch where it runs. Curse of Recklessness (block D) makes it stop fleeing.]] },
 	},
 }
 ns.FOREVER_HOWTOPLAY = CLASSES -- the offline check reads it

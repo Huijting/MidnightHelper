@@ -17,6 +17,16 @@ dan Warlock/Paladin/Mage/Priest-gaten, Warrior/Rogue, Shaman/Druid. Find-categor
 Riding trainer) na de tekstrondes. Growl-waarschuwing naar Forever = keuze voor Rob (PetTauntProbe.lua staat NIET in
 de Forever-toc, GEMETEN).
 Stand (bijwerken bij elke commit):
+- ✅ STAP 3 GEBOUWD (Bouwchat 01-12 (4), 1 dec, Robs go via Sparring): gaten Warlock/Paladin/Mage/Priest + COMMON
+  mana-regel (5 seconden) in ForeverHowToPlay.lua (korte class-blokken, niet de ROLES), uit de twee GATEN-rapporten.
+  Warlock: soul bags ("de gidsen zeggen"), healthstone weggeven, Soulstone 30 min, Subjugate Demon 30, Felsteed 40 +
+  Apprentice Riding (Blizzard 9 nov), Dreadsteed 60 + Journeyman (25 nov), Fear-fout. Paladin: Crusader-Judgement,
+  Judgement/HoJ 10 yd, HoJ 1 min, BoP vervangt je blessing, Redemption veel mana, Plate Mail bij de trainer + paard op
+  40, Charger 60. Mage: Polymorph-types, Nova breekt door Blizzard (13 nov), Conjure 2/cast +2/level, Well Fed, Blink,
+  Evocation 8 min, armor-keuze, Arcane Brilliance-boek 56, Immune. Priest: race-spells uitgelegd, PW:S pushback +
+  rage (Blizzard 30 sep), Inner Fire 20, Psychic Scream-risico, Fear Ward, Mind Control, Codex-naam. Bewust NIET:
+  Warhorse-riding (bronnen oneens), drop-plekken boeken, Dalaran-trainer, BoP-niet-op-tank, frost-immune mobs.
+  Vertaald door 2× mh-writer (7 packs). ⚠️ Releasepoort: class_check + controleronde per class nog te doen.
 - ✅ DEMON-KNOP (Bouwchat 01-12 (3), vaste ja, Robs test 1 dec: icoon zei "Summon Imp" terwijl hij alleen was):
   ForeverBuffs.lua PickDemon/DemonAdvice: eigen keuze eerst; anders alleen + Voidwalker bekend + Soul Shard (item
   6265, GEMETEN in CLIENT_NAMES_FOREVER) = Voidwalker, groep of geen shard = Imp; reden in de zin onder het icoon
@@ -48,7 +58,7 @@ Stand (bijwerken bij elke commit):
   Reiten, fr Compagnon cavalier, es/esMX Oficial jinete, pt Profissional de Montaria, ru Верховая езда (подмастерье)).
   Rasnamen = zoals die packs ze al schreven. Drain Soul-claim van ronde 1 verworpen (DB2: kans per tik).
   Rest van de gaten (soul bags, Healthstone, Soulstone, Subjugate Demon, Felsteed/Dreadsteed-riding, Seal of the
-  Crusader, BoP, Redemption, Plate Mail bij trainer): nog te bouwen — class-tekst, releasepoort.
+  Crusader, BoP, Redemption, Plate Mail bij trainer): ✅ gebouwd 1 dec (zie STAP 3 bovenaan) — releasepoort blijft.
 - Reagent-regel: Blinding Powder erbij voor Rogues (Blind 2094 → item 5530, SpellReagents 71139 GEMETEN), zonder
   verkoper-klik (zelf maken). Priest zat er al in (Prayer of Fortitude → Holy/Sacred Candle, vanaf 48).
 - ✅ ALGEMEEN 3-9 + RIDING: tweede ronde klaar en vergeleken → `C:\Users\RobHu\Tools\verhuizing\algemeen3-9-beide-eens-01-12.md`.

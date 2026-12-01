@@ -15,7 +15,7 @@ ns.FOREVER_HOWTOPLAY_L.deDE = {
 - **Zauberränge.** Die meisten Zauber gibt es in Rängen: Rang 1, Rang 2 und so weiter. Ein höherer Rang ist derselbe Zauber, nur stärker. Neue Ränge kaufst du bei deinem Klassenlehrer, wenn du aufsteigst. Du musst nichts austauschen: MHs Tasten wirken einen Zauber über seinen Namen, und das Spiel nimmt den höchsten Rang, den du kennst.
 - **Eine Taste, auf der noch nichts liegt,** behält ihren Platz. Sie füllt sich, sobald du den Zauber lernst. Erscheint ein neuer Zauber nicht? Öffne den Tastenblock (/mh block) und drück **Aktualisieren (neue Zauber)**.
 - **Talentzauber** bekommen auch eine Taste. Wählst du das Talent nie, bleibt die Taste leer. Das ist in Ordnung.
-- **Mana** ist der blaue Balken unter deiner Gesundheit. Die meisten Zauber kosten Mana. Ist er leer, kannst du nicht zaubern.
+- **Mana** ist der blaue Balken unter deiner Gesundheit. Die meisten Zauber kosten Mana. Ist er leer, kannst du nicht zaubern. Dein Mana kommt nur von selbst zurück, wenn du etwa 5 Sekunden lang keinen Zauber gewirkt hast. Deshalb sagen die Guides: Wenig Mana? Nutz eine Weile deinen Zauberstab.
 - **Abklingzeit** = die Wartezeit, bevor du einen Zauber wieder drücken kannst.
 - Feste Tasten, für jede Klasse gleich: **T** = Trank, **Shift-T** = Gesundheitsstein, **G** = Schmuck.]] },
 		-- The Great Outdoors = Wowhead quest 95998 deDE (measured)
@@ -120,7 +120,7 @@ Der Paladin ist ein heiliger Kämpfer. Er schlägt im Nahkampf zu, heilt sich un
 Ein **Siegel** ist eine heilige Kraft, die du auf dich legst. Es hält 30 Sekunden, und du kannst nur eins gleichzeitig haben. Eine **Aura** ist eine Kraft, die du einschaltest und anlässt; sie hilft deiner ganzen Gruppe. Du kannst nur eine Aura gleichzeitig anhaben. Ein **Segen** ist ein Buff, den du auf dich oder einen Freund legst; er hält 60 Minuten, und ein Spieler kann nur einen Segen von dir haben. Ein **Buff** ist ein guter Effekt.]] },
 		{ "Siegel und Auren", [[
 - **Siegel der Rechtschaffenheit** (1): Jeder Treffer macht zusätzlichen Heiligschaden. Eine langsame Waffe macht mehr pro Treffer.
-- **Siegel des Kreuzfahrers** (6, eigene Alt-Taste): Du schlägst schneller zu, aber jeder Treffer macht weniger.
+- **Siegel des Kreuzfahrers** (6, eigene Alt-Taste): Du schlägst schneller zu, aber jeder Treffer macht weniger. Sein eigentlicher Nutzen ist sein Richturteil: Der Gegner nimmt dann 40 Sekunden lang mehr Heiligschaden.
 - **Siegel des Furors** (10): das Tank-Siegel. Mit einem Schild gibt dir jeder Treffer auch einen kleinen Schutzschild.
 - **Siegel des Befehls** (Talent, frühestens Stufe 20): Treffer machen manchmal einen großen zusätzlichen Heiligtreffer. Sobald du es hast, wirkt Taste 3 dieses Siegel statt Siegel der Rechtschaffenheit.
 - **Siegel der Gerechtigkeit** (22), **Siegel des Lichts** (30), **Siegel der Weisheit** (38), alle auf deinen eigenen Alt-Tasten: Treffer betäuben manchmal, heilen dich oder geben dir Mana.
@@ -129,21 +129,23 @@ Ein **Siegel** ist eine heilige Kraft, die du auf dich legst. Es hält 30 Sekund
 - **3** = Siegel der Rechtschaffenheit (Stufe 1): dein Siegel.
 - **C** = Heiliges Licht (1): deine große Heilung. Untote Paladine bekommen es aus der Quest „Das Licht wiederentdecken“ auf Stufe 2.
 - **Ctrl-1** = Aura der Hingabe (1, vom Lehrer): einschalten und anlassen.
-- **2** = Richturteil (4): Abklingzeit 10 Sekunden. Es verbraucht dein Siegel nicht. Es wirkt nur, solange ein Siegel aktiv ist: leg zuerst dein Siegel an (**3**). Ohne Siegel meldet das Spiel „Das könnt Ihr noch nicht.“
+- **2** = Richturteil (4): Abklingzeit 10 Sekunden. Reichweite nur 10 Meter, also geh zuerst nah heran. Es verbraucht dein Siegel nicht. Es wirkt nur, solange ein Siegel aktiv ist: leg zuerst dein Siegel an (**3**). Ohne Siegel meldet das Spiel „Das könnt Ihr noch nicht.“
 - **Shift-Z** = Segen der Macht (4): Leg ihn auf dich selbst.
 - **1** = Heiliger Stoß (6): dein wichtigster Treffer im Nahkampf.
 - **Z** = Göttlicher Schutz (6): 6 Sekunden lang kann dir nichts schaden, aber du kannst auch nicht angreifen. Abklingzeit 5 Minuten.
-- **E** = Hammer der Gerechtigkeit (8): betäubt den Gegner. Eine **Betäubung** heißt: Der Gegner kann sich ein paar Sekunden lang nicht bewegen und nicht zaubern. Der Paladin hat keine echte Unterbrechung, also ist das deine „Stopp diesen Zauber“-Taste.
+- **E** = Hammer der Gerechtigkeit (8): betäubt den Gegner. Eine **Betäubung** heißt: Der Gegner kann sich ein paar Sekunden lang nicht bewegen und nicht zaubern. Der Paladin hat keine echte Unterbrechung, also ist das deine „Stopp diesen Zauber“-Taste. Reichweite 10 Meter, Abklingzeit 1 Minute.
 - **Shift-C** = Läutern (8): entfernt einen schlechten Effekt von einem Freund.
 - **Q** = Handauflegung (10): dein Notfallknopf. Es heilt einen Freund (oder dich) um so viel, wie deine eigene maximale Gesundheit beträgt, verbraucht aber dein ganzes restliches Mana. Abklingzeit 20 Minuten.
-- **Shift-F** = Segen des Schutzes (10): rettet einen Freund, der in Not ist.
+- **Shift-F** = Segen des Schutzes (10): rettet einen Freund, der in Not ist. Ein paar Sekunden lang können ihm körperliche Angriffe nicht schaden, aber er kann auch nicht angreifen. Er ersetzt den Segen, den du ihm gegeben hast, also leg den danach wieder an.
 - **F** = Siegel des Furors (10): ein Siegel zum Tanken. Sein Richturteil wirkt als Spott. **Spott** = den Gegner dazu bringen, dich anzugreifen.]] },
 		{ "Einfache Reihenfolge", [[
 Aura der Hingabe (Ctrl-1) an, und Segen der Macht (Shift-Z) auf dich selbst. Siegel (3) vor dem Kampf. Dann Richturteil (2), während du auf den Gegner zuläufst, und Heiliger Stoß (1), sobald er bereit ist. Leg das Siegel neu an, wenn es ausläuft (es hält 30 Sekunden). Wenig Gesundheit? Heiliges Licht (C).]] },
 		{ "Was später kommt", [[
-- 12: Erlösung (aus einer Quest) auf F3 (holt einen toten Freund zurück; nicht im Kampf). 14: Segen der Weisheit auf Shift-V.
+- 12: Erlösung (aus einer Quest) auf F3 (holt einen toten Freund zurück; nicht im Kampf; kostet viel Mana). 14: Segen der Weisheit auf Shift-V.
 - 18: Segen der Freiheit auf R (eine Weile kann dich nichts verlangsamen). 20: Weihe auf Shift-1 (trifft mehrere Gegner auf einmal), Exorzismus auf 5, Lichtblitz auf F2 (schnelle Heilung), Segen der Könige auf Shift-X.
 - 30: Göttliches Eingreifen: Im Kampf wirkt **F3** dieses statt Erlösung. Achtung: Du stirbst dabei selbst. Der Freund, den du wählst, kann 3 Minuten lang keinen Schaden nehmen, aber auch nichts tun. Es kostet ein Symbol der Offenbarung; Abklingzeit 1 Stunde. 34: Gottesschild auf Z: 10 Sekunden, in denen dir nichts schaden kann, und du kannst trotzdem kämpfen (mit halbem Schaden).
+- 40: Plattenpanzer: Lern es bei deinem Klassenlehrer, dann kannst du Platte tragen. Außerdem mit 40: dein eigenes Pferd, aus einer Klassenquest.
+- 60: die Quest für das Streitross (Menschen, Zwerge und Verlassene): ein schnelleres Pferd, und sie lehrt auch Geübtes Reiten.
 - 42: Reinigung des Glaubens ersetzt Läutern auf Shift-C. 44: Hammer des Zorns auf 4 (nur wenn der Gegner 20 % Gesundheit oder weniger hat).
 - 52-60: die Großen Segen, auf Block D. Sie halten länger, aber nur Spieler derselben Klasse wie dein Ziel bekommen sie, und jeder kostet ein Symbol der Könige. Du brauchst sie in Schlachtzügen, nicht beim Leveln; deine Segen-Tasten behalten den normalen.]] },
 		{ "Anfängerfehler", [[
@@ -162,20 +164,23 @@ Der Magier steht hinten und wirkt Feuer-, Frost- und Arkanmagie. Er hält Gegner
 - **2** = Frostblitz (4): Frostschaden. Mit der Richtung Frost (der Richtungsknopf oben in So spielst du) nimmt Frostblitz ab Stufe 4 die Taste 1, und Feuerball wandert auf 2.
 - **5** = Feuerschlag (6): spontaner Feuertreffer. **Spontan** = keine Zauberzeit. Abklingzeit 8 Sekunden.
 - **3** = Arkane Geschosse (8): Arkanschaden.
-- **Shift-Q** = Verwandlung (8): nimmt einen Gegner eine Weile aus dem Kampf. So ein Zauber heißt **CC** (Crowd Control).
-- **V** = Frostnova (10): friert jeden Gegner im Umkreis von 10 Metern um dich ein, bis zu 8 Sekunden lang. Schaden kann es brechen. Abklingzeit 25 Sekunden.
-- Wasser herbeizaubern (4) und Essen herbeizaubern (6) liegen nicht auf dem Block. Sie kommen auf deine eigenen Alt-Tasten (Block D). Mach Wasser und Essen zwischen den Kämpfen; was du herbeizauberst, ist weg, wenn du länger als 15 Minuten ausgeloggt bist.]] },
+- **Shift-Q** = Verwandlung (8): nimmt einen Gegner eine Weile aus dem Kampf. So ein Zauber heißt **CC** (Crowd Control). Es wirkt nur auf Wildtiere, Humanoide und Tiere, auf einen Gegner gleichzeitig. Jeder Schaden weckt ihn auf (auch deine eigenen Flächenzauber), und solange er ein Schaf ist, heilt er schnell.
+- **V** = Frostnova (10): friert jeden Gegner im Umkreis von 10 Metern um dich ein, bis zu 8 Sekunden lang. Schaden kann es brechen, auch dein eigener Blizzard (seit dem 13. Nov.). Abklingzeit 25 Sekunden.
+- Wasser herbeizaubern (4) und Essen herbeizaubern (6) liegen nicht auf dem Block. Sie kommen auf deine eigenen Alt-Tasten (Block D). Mach Wasser und Essen zwischen den Kämpfen; was du herbeizauberst, ist weg, wenn du länger als 15 Minuten ausgeloggt bist. Direkt nachdem du einen neuen Rang lernst, macht er nur 2 pro Zauber; das wächst um 2 pro Stufe, bis 20. Herbeigezaubertes Essen macht dich nie **Satt**: Dafür iss gekochtes Essen.]] },
 		{ "Einfache Reihenfolge", [[
 Frostblitz (2) oder Feuerball (1), während der Gegner herankommt. Feuerschlag (5), wenn er bereit ist. Gegner nah bei dir? Frostnova (V), geh ein Stück weg, zaubere weiter.]] },
 		{ "Was später kommt", [[
 - 12: Langsamer Fall auf Shift-R (kostet eine Leichte Feder). 14: Arkane Explosion auf Shift-2 (trifft mehrere Gegner). 16: Flammenstoß auf Shift-4.
-- 18: Geringen Fluch aufheben auf Shift-V. 20: Blinzeln auf R (dein Bewegungszauber), Blizzard auf Shift-1, Hervorrufung auf F1 (holt Mana zurück), Manaschild auf Z, Feuerzauberschutz auf F4. Außerdem die Teleports (und später Portale): Reisezauber, nicht auf dem Block. Du lernst sie beim Portallehrer in einer Hauptstadt, nicht bei deinem Klassenlehrer: Jeder lehrt die Zauber seiner eigenen Stadt. Leg sie auf deine eigene Leiste oder nutz sie aus deinem Zauberbuch.
+- 18: Geringen Fluch aufheben auf Shift-V. 20: Blinzeln auf R (dein Bewegungszauber: 20 Meter in die Richtung, in die du schaust, nicht wohin du läufst; es stoppt an einer Wand; es kostet viel Mana; es befreit dich auch aus einer Betäubung oder Bewegungsunfähigkeit), Blizzard auf Shift-1, Hervorrufung auf F1 (holt Mana zurück; 8 Sekunden, nicht bewegen; Abklingzeit 8 Minuten), Manaschild auf Z, Feuerzauberschutz auf F4. Außerdem die Teleports (und später Portale): Reisezauber, nicht auf dem Block. Du lernst sie beim Portallehrer in einer Hauptstadt, nicht bei deinem Klassenlehrer: Jeder lehrt die Zauber seiner eigenen Stadt. Leg sie auf deine eigene Leiste oder nutz sie aus deinem Zauberbuch.
 - 22: Versengen auf Ctrl-1, Frostzauberschutz auf F2. 24: Gegenzauber auf E: deine **Unterbrechung** (sie stoppt den Zauber eines Gegners).
 - 26: Kältekegel auf Shift-F. 28: Manaachat herbeizaubern (Block D): ein Manaedelstein, der dir Mana zurückgibt; nutz ihn vor Hervorrufung. Bessere Edelsteine mit 38, 48 und 58. 30: Eisrüstung auf Shift-Z, statt Frostrüstung (sie schützt dich auch gegen Frost).
+- 56: Arkane Brillanz (Arkane Intelligenz für deine ganze Gruppe): aus einem Buch, Foliant der arkanen Brillanz, nicht vom Lehrer. Andere Spieler können dir das Buch verkaufen. Es kostet Arkanes Pulver. In einer Gruppe wirkt Shift-X es.
 - Talente ab Stufe 20: Pyroschlag auf 4, Eislanze auf F, Arkanschlag (siehe Taste 1 oben), Eisblock auf C (frühestens 25).]] },
 		{ "Anfängerfehler", [[
 - Beide Zauberschutze gleichzeitig erwarten. Feuerzauberschutz (F4) und Frostzauberschutz (F2) teilen sich eine Abklingzeit von 30 Sekunden, also nur einer auf einmal.
-- Magische Rüstung und Eisrüstung zusammen tragen. Nur eine Rüstung kann gleichzeitig aktiv sein. Magische Rüstung (34) liegt auf Block D.]] },
+- Magische Rüstung und Eisrüstung zusammen tragen. Nur eine Rüstung kann gleichzeitig aktiv sein. Magische Rüstung (34) liegt auf Block D. Welche? Frost- oder Eisrüstung, wenn Gegner dich treffen (allein questen). Magische Rüstung, wenn dein Mana vor deiner Gesundheit ausgeht (lange Kämpfe, Dungeon-Bosse): Damit kommt die Hälfte deines Manas weiter zurück, während du zauberst.
+- Erwarten, dass Frostnova während deiner Flächenzauber hält. Seit dem 13. Nov. bricht auch dein Blizzard es, wie jeder andere Schaden: Die Gegner können wieder laufen. Geh von ihnen weg, bevor du ihn wirkst.
+- Dein Zauber zeigt **Immun**. Dieser Gegner kann durch diese Art Magie nicht verletzt werden. Nimm eine andere Art (Feuerschlag, Arkane Geschosse) oder deinen Zauberstab.]] },
 	},
 	HUNTER = {
 		{ "Was er kann", [[
@@ -311,10 +316,10 @@ Der Priester heilt und trifft aus der Ferne mit Heilig- und Schattenmagie. Er sc
 Der Priester hat keine Haltungen. Schattengestalt ändert die Tasten nicht: Jede Taste macht immer dasselbe.]] },
 		{ "Die eigenen Zauber deines Volkes", [[
 Jedes Priester-Volk hat zwei eigene Priesterzauber: einen auf Stufe 10 und einen auf Stufe 20. Beide bekommst du aus einer Quest, nicht vom Lehrer. MH legt sie auf **X** und **Shift-R**, so nutzt jedes Volk dieselben zwei Tasten.
-- Zwerg: Verzweifeltes Gebet (10, X; Abklingzeit 10 Minuten), Züchtigung (20, Shift-R).
-- Mensch: Göttliche Anmut (10, Shift-R; eine spontane Heilung auf einen Freund unter halber Gesundheit, nicht auf dich; Abklingzeit 10 Minuten), Rückkopplung (20, X).
+- Zwerg: Verzweifeltes Gebet (10, X; eine spontane Heilung auf dich selbst; Abklingzeit 10 Minuten), Züchtigung (20, Shift-R).
+- Mensch: Göttliche Anmut (10, Shift-R; eine spontane Heilung auf einen Freund unter halber Gesundheit, nicht auf dich; es entfernt auch Geschwächte Seele, also kann dieser Freund sofort einen neuen Schild bekommen; Abklingzeit 10 Minuten), Rückkopplung (20, X).
 - Nachtelf: Sternensplitter (10, Shift-R; Abklingzeit 30 Sekunden), Elunes Anmut (20, X).
-- Untoter: Berührung der Schwäche (10, X), Dunkles Opfer (20, Shift-R; tausch deine eigene Gesundheit gegen Mana).
+- Untoter: Berührung der Schwäche (10, X; der nächste Gegner, der dich trifft, nimmt Schattenschaden und trifft 2 Minuten lang schwächer), Dunkles Opfer (20, Shift-R; tausch deine eigene Gesundheit gegen Mana).
 - Troll: Verhexung der Schwäche (10, Shift-R), Schattenschild (20, X).
 - Gnom: Verwirrender Lichtblitz (10, Shift-R), Notfallplan (20, X; ein Schutz auf einem Freund, der ihn heilt und abschirmt, wenn seine Gesundheit tief fällt).]] },
 		{ "Stufe 1-10: deine Tasten", [[
@@ -323,7 +328,7 @@ Jedes Priester-Volk hat zwei eigene Priesterzauber: einen auf Stufe 10 und einen
 - **5** = Schießen (1): dein **Zauberstab** (ein kleiner magischer Stab, der von selbst schießt). Du brauchst einen Zauberstab in den Händen.
 - **Shift-X** = Machtwort: Seelenstärke (1): ein Buff. Ein **Buff** ist ein guter Effekt auf dir oder einem Freund. Leg ihn vor einem Kampf an.
 - **2** = Schattenwort: Schmerz (4): Schattenschaden.
-- **Z** = Machtwort: Schild (6): ein Schild auf dir oder einem Freund. Abklingzeit 4 Sekunden, aber dieselbe Person kann erst nach 15 Sekunden einen neuen Schild bekommen.
+- **Z** = Machtwort: Schild (6): ein Schild auf dir oder einem Freund. Abklingzeit 4 Sekunden, aber dieselbe Person kann erst nach 15 Sekunden einen neuen Schild bekommen. Solange der Schild hält, verlangsamen Treffer dein Zaubern nicht. In Forever kostet er einen Krieger keine Wut (Blizzard), also kannst du deinem Tank einen Schild geben.
 - **F** = Verblassen (8): Gegner wollen dich eine Weile weniger angreifen. Abklingzeit 30 Sekunden.
 - **F4** = Erneuerung (8): eine Heilung, die nach und nach heilt.
 - **3** = Gedankenschlag (10): Schattenschaden. Abklingzeit 8 Sekunden.
@@ -333,9 +338,9 @@ Jedes Priester-Volk hat zwei eigene Priesterzauber: einen auf Stufe 10 und einen
 		{ "Einfache Reihenfolge", [[
 Machtwort: Schild (Z) auf dich. Schattenwort: Schmerz (2), Gedankenschlag (3), dann Göttliche Pein (1). Wenig Mana? Nutz deinen Zauberstab (5). Wenig Gesundheit? Erneuerung (F4) oder Geringes Heilen (C).]] },
 		{ "Was später kommt", [[
-- 12: Inneres Feuer auf Shift-Z. 14: Krankheit heilen auf Shift-C, Psychischer Schrei auf V (ein paar Gegner um dich herum laufen bis zu 8 Sekunden lang vor Angst weg; Schaden kann es beenden; Abklingzeit 30 Sekunden).
-- 18: Magiebannung auf Shift-V. 20: Blitzheilung auf F2 (schnelle Heilung), Heiliges Feuer auf 4, Untote fesseln auf Shift-Q, Verschlingende Seuche auf Shift-3, der Zauber deines Volkes von Stufe 20, Furchtzauberschutz (Block D).
-- 30: Gebet der Heilung auf Shift-2 (heilt deine Gruppe), Gedankenkontrolle auf Shift-F. 32: Schattenwort: Tod auf Shift-4, Krankheit aufheben auf Shift-C (statt Krankheit heilen). 34: Levitieren auf R (kostet eine Leichte Feder). 48: Gebet der Seelenstärke auf Shift-X in einer Gruppe (aus einem seltenen Buch, nicht vom Lehrer; kostet eine Heilige Kerze).
+- 12: Inneres Feuer auf Shift-Z (mehr Rüstung; es ist nach 20 Treffern oder 10 Minuten weg). 14: Krankheit heilen auf Shift-C, Psychischer Schrei auf V (ein paar Gegner um dich herum laufen bis zu 8 Sekunden lang vor Angst weg; Schaden kann es beenden; Abklingzeit 30 Sekunden). Vorsicht: Die fliehenden Gegner können in andere Gruppen laufen und sie mitbringen. Heb es für einen Notfall auf.
+- 18: Magiebannung auf Shift-V. 20: Blitzheilung auf F2 (schnelle Heilung), Heiliges Feuer auf 4, Untote fesseln auf Shift-Q, Verschlingende Seuche auf Shift-3, der Zauber deines Volkes von Stufe 20, Furchtzauberschutz (Block D; jedes Volk; die nächste Furcht auf diesem Freund schlägt fehl; hält 3 Minuten, Abklingzeit 3 Minuten).
+- 30: Gebet der Heilung auf Shift-2 (heilt deine Gruppe), Gedankenkontrolle auf Shift-F (du steuerst einen humanoiden Gegner bis zu 1 Minute lang, nur einen, der nicht viel über deiner Stufe ist; du musst weiter kanalisieren, also machst du sonst nichts). 32: Schattenwort: Tod auf Shift-4, Krankheit aufheben auf Shift-C (statt Krankheit heilen). 34: Levitieren auf R (kostet eine Leichte Feder). 48: Gebet der Seelenstärke auf Shift-X in einer Gruppe (aus einem seltenen Buch, Kodex: Gebet der Seelenstärke, nicht vom Lehrer; andere Spieler können dir das Buch verkaufen; kostet eine Heilige Kerze).
 - Talente: Gedankenschinden (übernimmt Taste 1), Heilige Nova auf Shift-1 und Innerer Fokus auf F1, frühestens 20. Vampirumarmung auf Ctrl-3, 25. Sühne auf Shift-F1 und Stille auf E (deine **Unterbrechung**: sie stoppt den Zauber eines Gegners), 30. Seele der Macht auf Q, Schattengestalt auf Ctrl-1, Gebet der Besserung auf Ctrl-2, 40.]] },
 		{ "Anfängerfehler", [[
 - In Schattengestalt heilen. Kein Heilzauber wirkt in Schattengestalt. Verlass sie zuerst: Drück Ctrl-1 noch einmal.
@@ -409,19 +414,20 @@ Dein **Begleiter** ist ein Dämon, den du herbeirufst. Er kämpft neben dir. Die
 - **F** = Aderlass (6): macht einen Teil deiner Gesundheit zu Mana.
 - **5** = Omen der Pein (8): dein Omen, ein DoT.
 - **V** = Furcht (8): deine **CC**-Taste. CC (Crowd Control) = ein Zauber, der einen Gegner eine Weile aus dem Kampf nimmt.
-- **4** = Seelendieb (10): Nutz es, um einen Gegner zu erledigen, der EP gibt, dann bekommst du einen **Seelensplitter**. Ein Seelensplitter ist ein kleiner Gegenstand in deinen Taschen. Du brauchst einen, um die meisten Dämonen (alle außer dem Wichtel) zu beschwören und um einen Gesundheitsstein oder Seelenstein herzustellen. Graue (zu leichte) Gegner geben keinen Splitter. Seelendieb kann auch einen Splitter geben, während er den Gegner noch verletzt. Splitter stapeln sich nicht: Jeder belegt einen eigenen Taschenplatz, also behalte 2 oder 3.
-- Gesundheitsstein herstellen (10, kostet einen Seelensplitter) kommt auf Block D. Dein Gesundheitsstein liegt dann auf **Shift-T**, wie bei jeder Klasse.
+- **4** = Seelendieb (10): Nutz es, um einen Gegner zu erledigen, der EP gibt, dann bekommst du einen **Seelensplitter**. Ein Seelensplitter ist ein kleiner Gegenstand in deinen Taschen. Du brauchst einen, um die meisten Dämonen (alle außer dem Wichtel) zu beschwören und um einen Gesundheitsstein oder Seelenstein herzustellen. Graue (zu leichte) Gegner geben keinen Splitter. Seelendieb kann auch einen Splitter geben, während er den Gegner noch verletzt. Splitter stapeln sich nicht: Jeder belegt einen eigenen Taschenplatz, also behalte 2 oder 3. Eine **Seelentasche** fasst nur Splitter: Laut den Guides bekommst du einen Kleinen Seelenbeutel (14 Plätze) aus der Sukkubus/Inkubus-Quest auf Stufe 20 und einen Seelenkasten (16 Plätze) aus der Teufelsjäger-Quest auf Stufe 30, und eine Seelentasche passt in deinen Reagenzientaschenplatz.
+- Gesundheitsstein herstellen (10, kostet einen Seelensplitter) kommt auf Block D. Dein Gesundheitsstein liegt dann auf **Shift-T**, wie bei jeder Klasse. Du kannst Freunden Gesundheitssteine geben: Verteil sie vor einem Dungeon. Ein Spieler kann nur einen von jeder Sorte tragen.
 - **Shift-E** = der Zauber deines Volkes (zum Beispiel Orc: Kochendes Blut, Untoter: Wille der Verlassenen).]] },
 		{ "Einfache Reihenfolge", [[
 Dämon heraus (Block D; alle außer dem Wichtel brauchen einen Seelensplitter), dann schick ihn hinein (Ctrl-1). Verderbnis (2), Omen der Pein (5), Feuerbrand (3), dann Schattenblitz (1). Wenig Mana? Aderlass (F). Wenig Gesundheit? Blutsauger (C, ab 14).]] },
 		{ "Was später kommt", [[
 - 12: Lebenslinie auf F2 (heilt deinen Dämon). 14: Blutsauger auf C (deine eigene große Heilung).
-- 16: Unendlicher Atem auf Shift-R. 18: Sengender Schmerz (Block D) und Seelenstein herstellen (kostet einen Seelensplitter; nicht auf dem Block, leg es selbst auf deine eigene Leiste).
+- 16: Unendlicher Atem auf Shift-R. 18: Sengender Schmerz (Block D) und Seelenstein herstellen (kostet einen Seelensplitter; nicht auf dem Block, leg es selbst auf deine eigene Leiste). Nutz den Seelenstein auf einem Freund: Stirbt er innerhalb von 30 Minuten, kann er an Ort und Stelle wieder zum Leben kommen. Du kannst alle 30 Minuten einen nutzen.
 - Ritual der Beschwörung holt ein Gruppenmitglied zu dir: Du und 2 Helfer klickt auf das Portal, und es kostet 1 Seelensplitter. In Forever beschwören die Versammlungssteine niemanden, deshalb wirst du in einer Gruppe oft darum gebeten. Fluch der Sprachen wird selten genutzt. Keins von beiden liegt auf dem Block: Leg sie auf deine eigene Leiste.
 - 20: Feuerregen auf Shift-1 (trifft mehrere Gegner), Dämonenrüstung auf Shift-Z, Fluch der Elemente auf Shift-V.
-- 28: Verbannen auf Shift-Q. 30: Höllenfeuer auf Shift-2. 32: Schattenzauberschutz auf Z (saugt Schattenschaden auf; Abklingzeit 30 Sekunden).
+- 28: Verbannen auf Shift-Q. 30: Höllenfeuer auf Shift-2, und Dämon unterwerfen (nicht auf dem Block): Ein feindlicher Dämon kämpft bis zu 5 Minuten lang für dich; kostet einen Seelensplitter. 32: Schattenzauberschutz auf Z (saugt Schattenschaden auf; Abklingzeit 30 Sekunden).
+- 40: Teufelsross beschwören (Klassenquest): dein eigenes Pferd. Seit dem 9. Nov. lehrt dich diese Quest auch Unerfahrenes Reiten (Blizzard). Hast du sie vorher gemacht? Beschwör das Teufelsross einmal.
 - 40: Schreckensgeheul auf Shift-F (versetzt mehrere Gegner in Furcht). 42: Todesmantel auf X (ein Entsetzen, wie Furcht, und eine Heilung; Abklingzeit 2 Minuten).
-- 48: Seelenfeuer auf Q (dein größter Treffer; kostet einen Seelensplitter; 6 Sekunden Zauberzeit; Abklingzeit 1 Minute). 50: Inferno auf F3. 60: Omen der Verdammnis auf F1.
+- 48: Seelenfeuer auf Q (dein größter Treffer; kostet einen Seelensplitter; 6 Sekunden Zauberzeit; Abklingzeit 1 Minute). 50: Inferno auf F3. 60: Omen der Verdammnis auf F1. 60: die Quest für das Schreckensross: ein schnelleres Pferd, und seit dem 25. Nov. lehrt sie auch Geübtes Reiten (Blizzard).
 - Talente: Schattenbrand auf Shift-4 (kostet einen Seelensplitter), Fluch verstärken auf Shift-3, Dämonische Opferung auf Shift-C, frühestens 20. Fluch der Erschöpfung auf R (verlangsamt den Gegner, damit du von ihm wegbleiben kannst), Teufelsbeherrschung auf Shift-F1 (schnell einen Dämon beschwören), 25. Lebensentzug auf F4 (ein DoT, der dich heilt), Seelenverbindung auf Shift-X, 30. Feuersbrunst (25), Omen der Verwüstung (30), Zermürben (40) und Verbrennen (40), jeweils frühestens, kommen auf Block D.]] },
 		{ "Anfängerfehler", [[
 - Einen Dämon ohne Seelensplitter beschwören. Alle Dämonen außer dem Wichtel kosten einen. Nutz Seelendieb (4), um Gegner zu erledigen, die EP geben.
@@ -429,7 +435,8 @@ Dämon heraus (Block D; alle außer dem Wichtel brauchen einen Seelensplitter), 
 - Lebenslinie (F2) drücken, um dich selbst zu heilen. Sie heilt deinen Dämon. Deine eigene Heilung ist Blutsauger (C).
 - Verbannen (Shift-Q) auf einen normalen Gegner. Es wirkt nur auf Dämonen und Elementare.
 - Omen der Verdammnis (F1) auf einen Spieler. Es kann nicht auf Spieler gewirkt werden.
-- Deinen Zauberstab vermissen. Schießen liegt nicht auf dem Block. Zieh es selbst aus deinem Zauberbuch auf deine eigene Leiste.]] },
+- Deinen Zauberstab vermissen. Schießen liegt nicht auf dem Block. Zieh es selbst aus deinem Zauberbuch auf deine eigene Leiste.
+- Furcht (V) auf einen Gegner in der Nähe einer anderen Gruppe. Ein Gegner in Furcht läuft weg, und er kann in weitere Gegner laufen und sie mitbringen. Pass auf, wohin er läuft. Fluch der Tollkühnheit (Block D) sorgt dafür, dass er nicht mehr flieht.]] },
 	},
 	-- Pro Rolle (16 Nov 2026, mh-writer), same shape as ROLES in Modules/ForeverHowToPlay.lua: same band, same order.
 	-- Spell names: SpellName deDE, wowf 1.60.1.70938. Tree names: ForeverMacros.lua SPEC_NAMES.

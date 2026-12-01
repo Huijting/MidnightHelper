@@ -16,7 +16,7 @@ ns.FOREVER_HOWTOPLAY_L.frFR = {
 - **Rangs des sorts.** La plupart des sorts existent en plusieurs rangs : Rang 1, Rang 2, et ainsi de suite. Un rang plus élevé, c'est le même sort, juste plus fort. Tu achètes les nouveaux rangs chez ton maître de classe quand tu montes de niveau. Tu n'as rien à échanger : les touches de MH lancent un sort par son nom, et le jeu prend le rang le plus élevé que tu connais.
 - **Une touche encore vide** garde sa place. Elle se remplit quand tu apprends le sort. Si un nouveau sort n'apparaît pas, ouvre le bloc de touches (/mh block) et appuie sur **Mettre à jour (nouveaux sorts)**.
 - **Les sorts de talent** ont aussi une touche. Si tu ne prends jamais ce talent, la touche reste vide. C'est normal.
-- **Mana** : c'est la barre bleue sous ta vie. La plupart des sorts coûtent du mana. Quand elle est vide, tu ne peux plus lancer de sorts.
+- **Mana** : c'est la barre bleue sous ta vie. La plupart des sorts coûtent du mana. Quand elle est vide, tu ne peux plus lancer de sorts. Ton mana ne revient tout seul que si tu n'as lancé aucun sort depuis environ 5 secondes. C'est pour ça que les guides disent : peu de mana, utilise ta baguette un moment.
 - **Cooldown** = le temps d'attente avant de pouvoir relancer un sort.
 - Touches fixes, les mêmes pour chaque classe : **T** = potion, **Shift-T** = Pierre de soins, **G** = bijou.]] },
 		-- The Great Outdoors = Wowhead quest 95998 frFR (measured)
@@ -121,7 +121,7 @@ Le Paladin est un combattant sacré. Il frappe au corps à corps, se soigne lui-
 Un **sceau** est un pouvoir sacré que tu poses sur toi. Il dure 30 secondes, et tu ne peux en avoir qu'un à la fois. Une **aura** est un pouvoir que tu actives et que tu laisses actif ; elle aide tout ton groupe. Tu ne peux avoir qu'une aura active à la fois. Une **bénédiction** est un buff que tu poses sur toi ou sur un ami ; elle dure 60 minutes, et un joueur ne peut avoir qu'une seule bénédiction de toi. Un **buff** est un effet positif.]] },
 		{ "Sceaux et auras", [[
 - **Sceau de piété** (1) : chaque coup inflige des dégâts sacrés en plus. Une arme lente en inflige plus par coup.
-- **Sceau du Croisé** (6, sur ta propre touche Alt) : tu frappes plus vite, mais chaque coup fait moins de dégâts.
+- **Sceau du Croisé** (6, sur ta propre touche Alt) : tu frappes plus vite, mais chaque coup fait moins de dégâts. Son vrai intérêt, c'est son Jugement : l'ennemi subit alors plus de dégâts sacrés pendant 40 secondes.
 - **Sceau de fureur** (10) : le sceau du tank. Avec un bouclier, chaque coup te donne aussi un petit bouclier.
 - **Sceau d'autorité** (talent, au plus tôt au niveau 20) : tes coups font parfois un gros coup sacré en plus. Dès que tu l'as, la touche 3 lance celui-ci au lieu de Sceau de piété.
 - **Sceau de justice** (22), **Sceau de lumière** (30), **Sceau de sagesse** (38), tous sur tes propres touches Alt : tes coups peuvent parfois étourdir, te soigner ou te rendre du mana.
@@ -130,21 +130,23 @@ Un **sceau** est un pouvoir sacré que tu poses sur toi. Il dure 30 secondes, et
 - **3** = Sceau de piété (niveau 1) : ton sceau.
 - **C** = Lumière sacrée (1) : ton gros soin. Les Paladins Mort-vivant l'obtiennent avec la quête de niveau 2 « Redécouverte de la Lumière ».
 - **Ctrl-1** = Aura de dévotion (1, chez le maître de classe) : active-la et laisse-la active.
-- **2** = Jugement (4) : cooldown de 10 secondes. Il ne consomme pas ton sceau. Il ne marche que si un sceau est actif : mets d'abord ton sceau (**3**). Sans sceau, le jeu dit « Vous ne pouvez pas encore faire cela ».
+- **2** = Jugement (4) : cooldown de 10 secondes. Portée de 10 mètres seulement, donc approche-toi d'abord. Il ne consomme pas ton sceau. Il ne marche que si un sceau est actif : mets d'abord ton sceau (**3**). Sans sceau, le jeu dit « Vous ne pouvez pas encore faire cela ».
 - **Shift-Z** = Bénédiction de puissance (4) : mets-la sur toi.
 - **1** = Frappe sacrée (6) : ton coup principal, au corps à corps.
 - **Z** = Protection divine (6) : pendant 6 secondes, rien ne peut te blesser, mais tu ne peux pas attaquer non plus. Cooldown de 5 minutes.
-- **E** = Marteau de la justice (8) : étourdit l'ennemi. Un **étourdissement** veut dire que l'ennemi ne peut ni bouger ni lancer de sort pendant quelques secondes. Le Paladin n'a pas de vraie interruption, donc c'est ta touche « arrête ce sort ».
+- **E** = Marteau de la justice (8) : étourdit l'ennemi. Un **étourdissement** veut dire que l'ennemi ne peut ni bouger ni lancer de sort pendant quelques secondes. Le Paladin n'a pas de vraie interruption, donc c'est ta touche « arrête ce sort ». Portée de 10 mètres, cooldown d'1 minute.
 - **Shift-C** = Purification (8) : retire un effet négatif d'un ami.
 - **Q** = Imposition des mains (10) : ton bouton d'urgence. Il soigne un ami (ou toi) d'autant que ta propre vie maximum, mais consomme tout le mana qu'il te reste. Cooldown de 20 minutes.
-- **Shift-F** = Bénédiction de protection (10) : sauve un ami en difficulté.
+- **Shift-F** = Bénédiction de protection (10) : sauve un ami en difficulté. Pendant quelques secondes, les attaques physiques ne peuvent pas le blesser, mais il ne peut pas attaquer non plus. Elle remplace la bénédiction que tu lui avais donnée, donc remets-la ensuite.
 - **F** = Sceau de fureur (10) : un sceau pour tanker. Son Jugement provoque. **Provocation** = forcer l'ennemi à t'attaquer.]] },
 		{ "Ordre simple", [[
 Aura de dévotion (Ctrl-1) active, et Bénédiction de puissance (Shift-Z) sur toi. Sceau (3) avant le combat. Ensuite Jugement (2) pendant que tu cours vers l'ennemi, et Frappe sacrée (1) chaque fois qu'elle est prête. Remets le sceau quand il s'arrête (il dure 30 secondes). Peu de vie ? Lumière sacrée (C).]] },
 		{ "Ce qui vient plus tard", [[
-- 12 : Rédemption (via une quête) sur F3 (ramène un ami mort ; pas en combat). 14 : Bénédiction de sagesse sur Shift-V.
+- 12 : Rédemption (via une quête) sur F3 (ramène un ami mort ; pas en combat ; coûte beaucoup de mana). 14 : Bénédiction de sagesse sur Shift-V.
 - 18 : Bénédiction de liberté sur R (rien ne peut te ralentir pendant un moment). 20 : Consécration sur Shift-1 (frappe plusieurs ennemis à la fois), Exorcisme sur 5, Eclair lumineux sur F2 (soin rapide), Bénédiction des rois sur Shift-X.
 - 30 : Intervention divine : en combat, **F3** lance celle-ci au lieu de Rédemption. Attention : tu meurs toi-même. L'ami que tu choisis ne peut pas être blessé pendant 3 minutes, mais ne peut rien faire non plus. Elle coûte un Symbole de divinité ; cooldown 1 heure. 34 : Bouclier divin sur Z : 10 secondes pendant lesquelles rien ne peut te blesser, et tu peux quand même te battre (avec la moitié des dégâts).
+- 40 : Armure en plaques : apprends-la chez ton maître de classe, ensuite tu peux porter des plaques. Aussi au 40 : ton propre cheval, avec une quête de classe.
+- 60 : la quête du destrier (Humains, Nains et Réprouvés) : un cheval plus rapide, et elle apprend aussi Compagnon cavalier.
 - 42 : Epuration remplace Purification sur Shift-C. 44 : Marteau de courroux sur 4 (seulement quand l'ennemi a 20 % de vie ou moins).
 - 52-60 : les Bénédictions supérieures, sur le bloc D. Elles durent plus longtemps, mais seuls les joueurs de la même classe que ta cible les reçoivent, et chacune coûte un Symbole des rois. Tu en as besoin en raid, pas pendant que tu montes de niveau ; tes touches de bénédiction gardent la normale.]] },
 		{ "Erreurs de débutant", [[
@@ -163,20 +165,23 @@ Le Mage reste à distance et lance de la magie de feu, de givre et des arcanes. 
 - **2** = Eclair de givre (4) : des dégâts de givre. Avec la direction Givre (le bouton de direction en haut de Comment jouer), Eclair de givre prend la touche 1 dès le niveau 4, et Boule de feu passe sur 2.
 - **5** = Trait de feu (6) : un coup de feu instantané. **Instantané** = pas de temps d'incantation. Cooldown de 8 secondes.
 - **3** = Projectiles des arcanes (8) : des dégâts des arcanes.
-- **Shift-Q** = Métamorphose (8) : met un ennemi hors du combat pendant un moment. Ce genre de sort s'appelle du **CC** (contrôle de foule).
-- **V** = Nova de givre (10) : gèle chaque ennemi à 10 mètres autour de toi, jusqu'à 8 secondes. Les dégâts peuvent la briser. Cooldown de 25 secondes.
-- Invocation d'eau (4) et Invocation de nourriture (6) ne sont pas sur le bloc. Elles vont sur tes propres touches Alt (bloc D). Fais de l'eau et de la nourriture entre les combats ; ce que tu invoques disparaît quand tu restes déconnecté plus de 15 minutes.]] },
+- **Shift-Q** = Métamorphose (8) : met un ennemi hors du combat pendant un moment. Ce genre de sort s'appelle du **CC** (contrôle de foule). Il ne marche que sur les types Bête, Humanoïde et Bestiole, sur un seul ennemi à la fois. Tout dégât le réveille (aussi tes propres sorts de zone), et tant qu'il est un mouton, il se soigne vite.
+- **V** = Nova de givre (10) : gèle chaque ennemi à 10 mètres autour de toi, jusqu'à 8 secondes. Les dégâts peuvent la briser, aussi ton propre Blizzard (depuis le 13 nov.). Cooldown de 25 secondes.
+- Invocation d'eau (4) et Invocation de nourriture (6) ne sont pas sur le bloc. Elles vont sur tes propres touches Alt (bloc D). Fais de l'eau et de la nourriture entre les combats ; ce que tu invoques disparaît quand tu restes déconnecté plus de 15 minutes. Juste après avoir appris un nouveau rang, elle n'en fait que 2 par incantation ; ça augmente de 2 par niveau, jusqu'à 20. La nourriture invoquée ne te rend jamais **Bien nourri** : pour ça, mange de la nourriture cuisinée.]] },
 		{ "Ordre simple", [[
 Eclair de givre (2) ou Boule de feu (1) pendant que l'ennemi approche. Trait de feu (5) quand il est prêt. L'ennemi est près de toi ? Nova de givre (V), recule, et continue à lancer tes sorts.]] },
 		{ "Ce qui vient plus tard", [[
 - 12 : Chute lente sur Shift-R (coûte une Plume légère). 14 : Explosion des arcanes sur Shift-2 (frappe plusieurs ennemis). 16 : Choc de flammes sur Shift-4.
-- 18 : Délivrance de la malédiction mineure sur Shift-V. 20 : Transfert sur R (ton sort de déplacement), Blizzard sur Shift-1, Evocation sur F1 (te rend du mana), Bouclier de mana sur Z, Gardien de feu sur F4. Aussi les téléportations (et plus tard les portails) : des sorts de voyage, pas sur le bloc. Tu les apprends chez le maître des portails d'une capitale, pas chez ton maître de classe : chacun enseigne les sorts de sa propre ville. Mets-les sur ta propre barre, ou lance-les depuis ton Grimoire.
+- 18 : Délivrance de la malédiction mineure sur Shift-V. 20 : Transfert sur R (ton sort de déplacement : 20 mètres dans la direction où tu regardes, pas là où tu marches ; il s'arrête contre un mur ; il coûte beaucoup de mana ; il te libère aussi d'un étourdissement ou d'une immobilisation), Blizzard sur Shift-1, Evocation sur F1 (te rend du mana ; 8 secondes, ne bouge pas ; cooldown de 8 minutes), Bouclier de mana sur Z, Gardien de feu sur F4. Aussi les téléportations (et plus tard les portails) : des sorts de voyage, pas sur le bloc. Tu les apprends chez le maître des portails d'une capitale, pas chez ton maître de classe : chacun enseigne les sorts de sa propre ville. Mets-les sur ta propre barre, ou lance-les depuis ton Grimoire.
 - 22 : Brûlure sur Ctrl-1, Gardien de givre sur F2. 24 : Contresort sur E : ton **interruption** (elle arrête le sort d'un ennemi).
 - 26 : Cône de froid sur Shift-F. 28 : Invocation d'une agate de mana (bloc D) : une gemme de mana qui te rend du mana ; utilise-la avant Evocation. De meilleures gemmes aux niveaux 38, 48 et 58. 30 : Armure de glace sur Shift-Z, au lieu d'Armure de givre (elle te protège aussi contre le givre).
+- 56 : Illumination des arcanes (Intelligence des arcanes pour tout ton groupe) : avec un livre, Tome d'Illumination des arcanes, pas chez le maître de classe. D'autres joueurs peuvent te vendre le livre. Elle coûte de la Poudre des arcanes. En groupe, Shift-X la lance.
 - Talents à partir du niveau 20 : Explosion pyrotechnique sur 4, Javelot de glace sur F, Déflagration des arcanes (voir la touche 1 plus haut), Bloc de glace sur C (au plus tôt au niveau 25).]] },
 		{ "Erreurs de débutant", [[
 - Attendre les deux gardiens en même temps. Gardien de feu (F4) et Gardien de givre (F2) partagent un même cooldown de 30 secondes, donc un seul à la fois.
-- Porter Armure du mage et Armure de glace ensemble. Une seule armure peut être active à la fois. Armure du mage (34) est sur le bloc D.]] },
+- Porter Armure du mage et Armure de glace ensemble. Une seule armure peut être active à la fois. Armure du mage (34) est sur le bloc D. Laquelle choisir ? Armure de givre ou de glace quand les ennemis te frappent (quêtes en solo). Armure du mage quand ton mana s'épuise avant ta vie (longs combats, boss de donjon) : avec elle, la moitié de ton mana continue de revenir pendant que tu lances des sorts.
+- Compter sur Nova de givre pendant tes sorts de zone. Depuis le 13 nov., ton Blizzard la brise aussi, comme tout autre dégât : les ennemis peuvent de nouveau marcher. Éloigne-toi d'eux avant de le lancer.
+- Ton sort affiche **insensible**. Cet ennemi ne peut pas être blessé par ce type de magie. Utilise un autre type (Trait de feu, Projectiles des arcanes) ou ta baguette.]] },
 	},
 	HUNTER = {
 		{ "Ce qu'il fait", [[
@@ -312,10 +317,10 @@ Le Prêtre soigne, et frappe de loin avec de la magie sacrée et de la magie de 
 Le Prêtre n'a pas de postures. Forme d'Ombre ne change pas les touches : chaque touche fait toujours la même chose.]] },
 		{ "Les sorts propres à ta race", [[
 Chaque race de Prêtre a deux sorts de Prêtre bien à elle : un au niveau 10 et un au niveau 20. Tu obtiens les deux via une quête, pas chez le maître de classe. MH les met sur **X** et **Shift-R**, donc chaque race utilise les deux mêmes touches.
-- Nain : Prière du désespoir (10, X ; cooldown de 10 minutes), Châtiment (20, Shift-R).
-- Humain : Grâce divine (10, Shift-R ; un soin instantané sur un ami à moins de la moitié de sa vie, pas sur toi ; cooldown de 10 minutes), Réaction (20, X).
+- Nain : Prière du désespoir (10, X ; un soin instantané sur toi-même ; cooldown de 10 minutes), Châtiment (20, Shift-R).
+- Humain : Grâce divine (10, Shift-R ; un soin instantané sur un ami à moins de la moitié de sa vie, pas sur toi ; elle retire aussi Ame affaiblie, donc cet ami peut tout de suite recevoir un nouveau bouclier ; cooldown de 10 minutes), Réaction (20, X).
 - Elfe de la nuit : Eclats stellaires (10, Shift-R ; cooldown de 30 secondes), Grâce d'Elune (20, X).
-- Mort-vivant : Toucher de faiblesse (10, X), Sombre sacrifice (20, Shift-R ; échange ta propre vie contre du mana).
+- Mort-vivant : Toucher de faiblesse (10, X ; le prochain ennemi qui te frappe subit des dégâts d'ombre et frappe moins fort pendant 2 minutes), Sombre sacrifice (20, Shift-R ; échange ta propre vie contre du mana).
 - Troll : Maléfice de faiblesse (10, Shift-R), Garde de l'ombre (20, X).
 - Gnome : Éclair déconcertant (10, Shift-R), Plan d’urgence (20, X ; une protection sur un ami qui le soigne et lui donne un bouclier quand sa vie tombe bas).]] },
 		{ "Niveaux 1-10 : tes boutons", [[
@@ -324,7 +329,7 @@ Chaque race de Prêtre a deux sorts de Prêtre bien à elle : un au niveau 10 et
 - **5** = Tir (1) : ta **baguette** (un petit bâton magique qui tire tout seul). Il te faut une baguette en main.
 - **Shift-X** = Mot de pouvoir : Robustesse (1) : un buff. Un **buff** est un effet positif sur toi ou sur un ami. Mets-le avant un combat.
 - **2** = Mot de l'ombre : Douleur (4) : des dégâts d'ombre.
-- **Z** = Mot de pouvoir : Bouclier (6) : un bouclier sur toi ou sur un ami. Cooldown de 4 secondes, mais la même personne ne peut recevoir un nouveau bouclier qu'après 15 secondes.
+- **Z** = Mot de pouvoir : Bouclier (6) : un bouclier sur toi ou sur un ami. Cooldown de 4 secondes, mais la même personne ne peut recevoir un nouveau bouclier qu'après 15 secondes. Tant que le bouclier tient, les coups ne ralentissent pas tes incantations. Dans Forever, il ne coûte pas de rage à un Guerrier (Blizzard), donc tu peux mettre un bouclier sur ton tank.
 - **F** = Oubli (8) : les ennemis ont moins envie de t'attaquer pendant un moment. Cooldown de 30 secondes.
 - **F4** = Rénovation (8) : un soin qui soigne petit à petit.
 - **3** = Attaque mentale (10) : des dégâts d'ombre. Cooldown de 8 secondes.
@@ -334,9 +339,9 @@ Chaque race de Prêtre a deux sorts de Prêtre bien à elle : un au niveau 10 et
 		{ "Ordre simple", [[
 Mot de pouvoir : Bouclier (Z) sur toi. Mot de l'ombre : Douleur (2), Attaque mentale (3), puis Châtiment (1). Peu de mana ? Utilise ta baguette (5). Peu de vie ? Rénovation (F4) ou Soins inférieurs (C).]] },
 		{ "Ce qui vient plus tard", [[
-- 12 : Feu intérieur sur Shift-Z. 14 : Guérison des maladies sur Shift-C, Cri psychique sur V (quelques ennemis autour de toi s'enfuient de peur, jusqu'à 8 secondes ; les dégâts peuvent y mettre fin ; cooldown de 30 secondes).
-- 18 : Dissipation de la magie sur Shift-V. 20 : Soins rapides sur F2 (soin rapide), Flammes sacrées sur 4, Entraves des morts-vivants sur Shift-Q, Peste dévorante sur Shift-3, ton sort racial de niveau 20, Gardien de peur (bloc D).
-- 30 : Prière de soins sur Shift-2 (soigne ton groupe), Contrôle mental sur Shift-F. 32 : Mot de l’ombre : Mort sur Shift-4, Abolir maladie sur Shift-C (à la place de Guérison des maladies). 34 : Lévitation sur R (coûte une Plume légère). 48 : Prière de robustesse sur Shift-X en groupe (dans un livre rare, pas chez le maître de classe ; coûte une Bougie sanctifiée).
+- 12 : Feu intérieur sur Shift-Z (plus d'armure ; il disparaît après 20 coups ou 10 minutes). 14 : Guérison des maladies sur Shift-C, Cri psychique sur V (quelques ennemis autour de toi s'enfuient de peur, jusqu'à 8 secondes ; les dégâts peuvent y mettre fin ; cooldown de 30 secondes). Attention : les ennemis qui fuient peuvent tomber sur d'autres groupes et les ramener. Garde-le pour une urgence.
+- 18 : Dissipation de la magie sur Shift-V. 20 : Soins rapides sur F2 (soin rapide), Flammes sacrées sur 4, Entraves des morts-vivants sur Shift-Q, Peste dévorante sur Shift-3, ton sort racial de niveau 20, Gardien de peur (bloc D ; toutes les races ; la prochaine Peur sur cet ami échoue ; dure 3 minutes, cooldown de 3 minutes).
+- 30 : Prière de soins sur Shift-2 (soigne ton groupe), Contrôle mental sur Shift-F (tu contrôles un ennemi humanoïde jusqu'à 1 minute, seulement un qui n'est pas beaucoup au-dessus de ton niveau ; tu dois continuer à canaliser, donc tu ne fais rien d'autre). 32 : Mot de l’ombre : Mort sur Shift-4, Abolir maladie sur Shift-C (à la place de Guérison des maladies). 34 : Lévitation sur R (coûte une Plume légère). 48 : Prière de robustesse sur Shift-X en groupe (dans un livre rare, Codex : Prière de Robustesse, pas chez le maître de classe ; d'autres joueurs peuvent te vendre le livre ; coûte une Bougie sanctifiée).
 - Talents : Fouet mental (prend la touche 1), Nova sacrée sur Shift-1 et Focalisation améliorée sur F1, au plus tôt au niveau 20. Etreinte vampirique sur Ctrl-3, 25. Pénitence sur Shift-F1 et Silence sur E (ton **interruption** : elle arrête le sort d'un ennemi), 30. Infusion de puissance sur Q, Forme d'Ombre sur Ctrl-1, Prière de guérison sur Ctrl-2, 40.]] },
 		{ "Erreurs de débutant", [[
 - Soigner en Forme d'Ombre. Aucun sort de soin ne marche en Forme d'Ombre. Quitte-la d'abord : appuie encore sur Ctrl-1.
@@ -410,19 +415,20 @@ Ton **familier** est un démon que tu invoques. Il se bat à côté de toi. Tu a
 - **F** = Connexion (6) : transforme une partie de ta vie en mana.
 - **5** = Plaie d'agonie (8 ; à partir du Rang 2 : Plaie d’agonie) : ta plaie, un DoT.
 - **V** = Peur (8) : ta touche de **CC**. CC (contrôle de foule) = un sort qui met un ennemi hors du combat pendant un moment.
-- **4** = Siphon d'âme (10) : utilise-le pour achever un ennemi qui rapporte des PX, et tu reçois un **Fragment d'âme**. Un Fragment d'âme est un petit objet dans tes sacs. Il t'en faut un pour invoquer la plupart des démons (tous sauf le Diablotin) et pour créer une Pierre de soins ou une Pierre d'âme. Les ennemis gris (trop faciles) ne donnent pas de fragment. Siphon d'âme peut aussi donner un fragment pendant qu'il blesse encore l'ennemi. Les fragments ne s'empilent pas : chacun prend sa propre place dans tes sacs, alors garde-en 2 ou 3.
-- Création de Pierre de soins (10, coûte un Fragment d'âme) va sur le bloc D. Ta Pierre de soins est ensuite sur **Shift-T**, comme pour chaque classe.
+- **4** = Siphon d'âme (10) : utilise-le pour achever un ennemi qui rapporte des PX, et tu reçois un **Fragment d'âme**. Un Fragment d'âme est un petit objet dans tes sacs. Il t'en faut un pour invoquer la plupart des démons (tous sauf le Diablotin) et pour créer une Pierre de soins ou une Pierre d'âme. Les ennemis gris (trop faciles) ne donnent pas de fragment. Siphon d'âme peut aussi donner un fragment pendant qu'il blesse encore l'ennemi. Les fragments ne s'empilent pas : chacun prend sa propre place dans tes sacs, alors garde-en 2 ou 3. Un **sac d'âme** ne contient que des fragments : les guides disent que tu reçois une Petite bourse d'âme (14 places) avec la quête de la succube/l'incube au niveau 20 et une Boîte d'âmes (16 places) avec la quête du Chasseur corrompu au niveau 30, et qu'un sac d'âme va dans ton emplacement de sac de composants.
+- Création de Pierre de soins (10, coûte un Fragment d'âme) va sur le bloc D. Ta Pierre de soins est ensuite sur **Shift-T**, comme pour chaque classe. Tu peux donner des Pierres de soins à tes amis : distribue-les avant un donjon. Un joueur ne peut porter qu'une seule pierre de chaque sorte.
 - **Shift-E** = ton sort racial (par exemple Fureur sanguinaire pour un Orc, Volonté des Réprouvés pour un Mort-vivant).]] },
 		{ "Ordre simple", [[
 Sors ton démon (bloc D ; tous sauf le Diablotin demandent un Fragment d'âme), puis envoie-le (Ctrl-1). Corruption (2), Plaie d'agonie (5), Immolation (3), puis Trait de l'ombre (1). Peu de mana ? Connexion (F). Peu de vie ? Drain de vie (C, à partir du niveau 14).]] },
 		{ "Ce qui vient plus tard", [[
 - 12 : Captation de vie sur F2 (soigne ton démon). 14 : Drain de vie sur C (ton propre gros soin).
-- 16 : Respiration interminable sur Shift-R. 18 : Douleur brûlante (bloc D), et Création de pierre d'âme (au Rang 3 seulement : Création de Pierre d'âme ; coûte un Fragment d'âme ; pas sur le bloc, mets-la toi-même sur ta propre barre).
+- 16 : Respiration interminable sur Shift-R. 18 : Douleur brûlante (bloc D), et Création de pierre d'âme (au Rang 3 seulement : Création de Pierre d'âme ; coûte un Fragment d'âme ; pas sur le bloc, mets-la toi-même sur ta propre barre). Utilise la Pierre d'âme sur un ami : s'il meurt dans les 30 minutes, il peut revenir à la vie sur place. Tu peux en utiliser une toutes les 30 minutes.
 - Rituel d'invocation fait venir un membre du groupe jusqu'à toi : toi et 2 aides cliquez sur le portail, et ça coûte 1 Fragment d'âme. Dans Forever, les pierres de rencontre n'invoquent personne, donc en groupe on te le demandera souvent. Malédiction des langages sert rarement. Aucun des deux n'est sur le bloc : mets-les sur ta propre barre.
 - 20 : Pluie de feu sur Shift-1 (frappe plusieurs ennemis), Armure démoniaque sur Shift-Z, Malédiction des éléments sur Shift-V.
-- 28 : Bannir sur Shift-Q. 30 : Flammes infernales sur Shift-2. 32 : Gardien de l'ombre sur Z (absorbe des dégâts d'ombre ; cooldown de 30 secondes).
+- 28 : Bannir sur Shift-Q. 30 : Flammes infernales sur Shift-2, et Subjugation de démon (pas sur le bloc) : un démon ennemi se bat pour toi jusqu'à 5 minutes ; coûte un Fragment d'âme. 32 : Gardien de l'ombre sur Z (absorbe des dégâts d'ombre ; cooldown de 30 secondes).
+- 40 : Invocation d'un palefroi corrompu (quête de classe) : ton propre cheval. Depuis le 9 nov., cette quête t'apprend aussi Apprenti cavalier (Blizzard). Tu l'as faite avant ? Invoque le palefroi corrompu une fois.
 - 40 : Hurlement de terreur sur Shift-F (fait fuir de peur plusieurs ennemis). 42 : Voile mortel sur X (une horreur, comme la peur, et un soin ; cooldown de 2 minutes).
-- 48 : Feu de l'âme sur Q (ton plus gros coup ; coûte un Fragment d'âme ; 6 secondes d'incantation ; cooldown de 1 minute). 50 : Inferno sur F3. 60 : Plaie funeste sur F1.
+- 48 : Feu de l'âme sur Q (ton plus gros coup ; coûte un Fragment d'âme ; 6 secondes d'incantation ; cooldown de 1 minute). 50 : Inferno sur F3. 60 : Plaie funeste sur F1. 60 : la quête du destrier de l'effroi : un cheval plus rapide, et depuis le 25 nov. elle apprend aussi Compagnon cavalier (Blizzard).
 - Talents : Brûlure de l'ombre sur Shift-4 (coûte un Fragment d'âme), Malédiction amplifiée sur Shift-3, Sacrifice démoniaque sur Shift-C, au plus tôt au niveau 20. Malédiction de fatigue sur R (ralentit l'ennemi, pour que tu puisses rester loin de lui), Domination corrompue sur Shift-F1 (invoque un démon vite), 25. Siphon de vie sur F4 (un DoT qui te soigne), Lien spirituel sur Shift-X, 30. Conflagration (25), Plaie de tumulte (30), Calvaire (40) et Incinérer (40), tous au plus tôt, vont sur le bloc D.]] },
 		{ "Erreurs de débutant", [[
 - Invoquer un démon sans Fragment d'âme. Tous les démons sauf le Diablotin en coûtent un. Utilise Siphon d'âme (4) pour achever les ennemis qui rapportent des PX.
@@ -430,7 +436,8 @@ Sors ton démon (bloc D ; tous sauf le Diablotin demandent un Fragment d'âme), 
 - Appuyer sur Captation de vie (F2) pour te soigner. Elle soigne ton démon. Ton propre soin, c'est Drain de vie (C).
 - Bannir (Shift-Q) sur un ennemi normal. Ne marche que sur les ennemis de type Démon et Elémentaire.
 - Plaie funeste (F1) sur un joueur. Elle ne peut pas être lancée sur des joueurs.
-- Ne plus trouver ta baguette. Tir n'est pas sur le bloc. Fais-le glisser toi-même de ton Grimoire vers ta propre barre.]] },
+- Ne plus trouver ta baguette. Tir n'est pas sur le bloc. Fais-le glisser toi-même de ton Grimoire vers ta propre barre.
+- Peur (V) sur un ennemi près d'un autre groupe. Un ennemi apeuré s'enfuit, et il peut tomber sur d'autres ennemis et les ramener. Regarde où il court. Malédiction de témérité (bloc D) l'empêche de fuir.]] },
 	},
 	-- Par rôle (16 Nov 2026, mh-writer), same shape as ROLES in Modules/ForeverHowToPlay.lua: same band, same order.
 	-- Spell names: SpellName frFR, wowf 1.60.1.70938. Tree names: ForeverMacros.lua SPEC_NAMES.

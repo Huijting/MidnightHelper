@@ -15,7 +15,7 @@ ns.FOREVER_HOWTOPLAY_L.ptBR = {
 - **Graus dos feitiços.** A maioria dos feitiços vem em graus: Grau 1, Grau 2, e assim por diante. Um grau mais alto é o mesmo feitiço, só que mais forte. Você compra graus novos com o treinador da sua classe conforme sobe de nível. Você não precisa trocar nada: as teclas do MH lançam um feitiço pelo nome, e o jogo usa o grau mais alto que você conhece.
 - **Uma tecla ainda vazia** guarda o lugar dela. Ela se preenche quando você aprende o feitiço. Se um feitiço novo não aparecer, abra o bloco de teclas (/mh block) e aperte **Atualizar (feitiços novos)**.
 - **Feitiços de talento** também ganham uma tecla. Se você nunca escolher esse talento, a tecla fica vazia. Tudo bem.
-- **Mana** é a barra azul embaixo da sua vida. A maioria dos feitiços custa mana. Quando ela acaba, você não pode lançar feitiços.
+- **Mana** é a barra azul embaixo da sua vida. A maioria dos feitiços custa mana. Quando ela acaba, você não pode lançar feitiços. Sua mana só volta sozinha quando você passa uns 5 segundos sem lançar nenhum feitiço. Por isso os guias dizem: com pouca mana, use sua varinha por um tempo.
 - **Tempo de recarga** = a espera antes de você poder apertar um feitiço de novo.
 - Teclas fixas, iguais para toda classe: **T** = poção, **Shift-T** = Pedra de Vida, **G** = Berloque.]] },
 		-- The Great Outdoors = Wowhead quest 95998 ptBR (measured)
@@ -119,7 +119,7 @@ O Paladino é um lutador sagrado. Ele bate de perto, cura a si mesmo e aos outro
 Um **selo** é um poder sagrado que você coloca em si mesmo. Dura 30 segundos, e você só pode ter um por vez. Uma **aura** é um poder que você liga e deixa ligado; ela ajuda o seu grupo inteiro. Você só pode ter uma aura ligada por vez. Uma **bênção** é um buff que você coloca em si mesmo ou num amigo; dura 60 minutos, e um jogador só pode ter uma bênção sua. Um **buff** é um efeito bom.]] },
 		{ "Selos e auras", [[
 - **Selo da Retidão** (1): cada golpe causa dano sagrado extra. Uma arma lenta causa mais por golpe.
-- **Selo do Cruzado** (6, numa tecla Alt sua): você ataca mais rápido, mas cada golpe causa menos.
+- **Selo do Cruzado** (6, numa tecla Alt sua): você ataca mais rápido, mas cada golpe causa menos. O uso de verdade dele é o Julgamento: o inimigo então recebe mais dano sagrado por 40 segundos.
 - **Selo da Fúria** (10): o selo de tanque. Com um escudo, cada golpe também lhe dá um pequeno escudo.
 - **Selo de Comando** (talento, no mínimo nível 20): às vezes os golpes dão um grande golpe sagrado extra. Quando você o tiver, a tecla 3 lança este em vez do Selo da Retidão.
 - **Selo da Justiça** (22), **Selo da Luz** (30), **Selo da Sabedoria** (38), todos em teclas Alt suas: às vezes os golpes atordoam, curam você ou lhe dão mana.
@@ -128,21 +128,23 @@ Um **selo** é um poder sagrado que você coloca em si mesmo. Dura 30 segundos, 
 - **3** = Selo da Retidão (nível 1): seu selo.
 - **C** = Luz Sagrada (1): sua cura grande. Um Paladino Morto-vivo ganha ela na missão de nível 2 "Redescobrindo a Luz".
 - **Ctrl-1** = Aura de Devoção (1, do treinador): ligue e deixe ligada.
-- **2** = Julgamento (4): recarga de 10 segundos. Não gasta o seu selo. Só funciona com um selo ativo: coloque o seu selo primeiro (**3**). Sem selo, o jogo diz "Você ainda não pode fazer isso".
+- **2** = Julgamento (4): recarga de 10 segundos. Alcance de só 10 jardas, então chegue perto primeiro. Não gasta o seu selo. Só funciona com um selo ativo: coloque o seu selo primeiro (**3**). Sem selo, o jogo diz "Você ainda não pode fazer isso".
 - **Shift-Z** = Bênção do Poder (4): coloque em você mesmo.
 - **1** = Golpe Sagrado (6): seu golpe principal, de perto.
 - **Z** = Proteção Divina (6): por 6 segundos nada pode ferir você, mas você também não pode atacar. Recarga de 5 minutos.
-- **E** = Martelo da Justiça (8): atordoa o inimigo. Um **atordoamento** quer dizer que o inimigo não pode se mover nem lançar feitiços por alguns segundos. O Paladino não tem uma interrupção de verdade, então esta é a sua tecla de "pare esse feitiço".
+- **E** = Martelo da Justiça (8): atordoa o inimigo. Um **atordoamento** quer dizer que o inimigo não pode se mover nem lançar feitiços por alguns segundos. O Paladino não tem uma interrupção de verdade, então esta é a sua tecla de "pare esse feitiço". Alcance de 10 jardas, recarga de 1 minuto.
 - **Shift-C** = Purificar (8): remove um efeito ruim de um amigo.
 - **Q** = Impor as Mãos (10): seu botão de emergência. Cura um amigo (ou você) em tanto quanto a sua própria vida máxima, mas gasta toda a mana que ainda resta. Recarga de 20 minutos.
-- **Shift-F** = Bênção de Proteção (10): salva um amigo em apuros.
+- **Shift-F** = Bênção de Proteção (10): salva um amigo em apuros. Por alguns segundos ataques físicos não podem ferir esse amigo, mas ele também não pode atacar. Ela substitui a bênção que você deu a ele, então coloque aquela de novo depois.
 - **F** = Selo da Fúria (10): um selo para tanquear. O Julgamento dele provoca. **Provocar** = fazer o inimigo atacar você.]] },
 		{ "Ordem simples", [[
 Aura de Devoção (Ctrl-1) ligada, e Bênção do Poder (Shift-Z) em você mesmo. Selo (3) antes da luta. Depois Julgamento (2) enquanto você corre até o inimigo, e Golpe Sagrado (1) sempre que estiver pronto. Coloque o selo de novo quando ele acabar (dura 30 segundos). Pouca vida? Luz Sagrada (C).]] },
 		{ "O que vem depois", [[
-- 12: Redenção (de uma missão) no F3 (traz um amigo morto de volta; não em combate). 14: Bênção de Sabedoria no Shift-V.
+- 12: Redenção (de uma missão) no F3 (traz um amigo morto de volta; não em combate; custa muita mana). 14: Bênção de Sabedoria no Shift-V.
 - 18: Bênção da Liberdade no R (nada pode deixar você lento por um tempo). 20: Consagração no Shift-1 (atinge vários inimigos de uma vez), Exorcismo no 5, Clarão de Luz no F2 (cura rápida), Bênção dos Reis no Shift-X.
 - 30: Intervenção Divina: em combate, o **F3** lança esta em vez de Redenção. Cuidado: você mesmo morre. O amigo que você escolhe não pode ser ferido por 3 minutos, mas também não pode fazer nada. Custa um Símbolo da Divindade; recarga de 1 hora. 34: Escudo Divino no Z: 10 segundos em que nada pode ferir você, e você ainda pode lutar (com metade do dano).
+- 40: Armadura de Placa: aprenda no seu instrutor de classe, e então você pode usar placa. Também no 40: seu próprio cavalo, de uma missão de classe.
+- 60: a missão do Corcel (Humanos, Anões e Renegados): um cavalo mais rápido, e ela também ensina Profissional de Montaria.
 - 42: Purificação substitui Purificar no Shift-C. 44: Martelo da Ira no 4 (só quando o inimigo está com 20% de vida ou menos).
 - 52-60: as Bênçãos Maiores, no bloco D. Elas duram mais, mas só os jogadores da mesma classe que o seu alvo recebem, e cada uma custa um Símbolo dos Reis. Você precisa delas em raides, não enquanto sobe de nível; suas teclas de bênção ficam com a normal.]] },
 		{ "Erros de iniciante", [[
@@ -161,20 +163,23 @@ O Mago fica atrás e lança magia de fogo, de gelo e arcana. Ele mantém os inim
 - **2** = Seta de Gelo (4): dano de gelo. Com a direção Gelo (o botão de direção no topo de Como jogar), Seta de Gelo fica com a tecla 1 a partir do nível 4, e Bola de Fogo vai para o 2.
 - **5** = Impacto de Fogo (6): golpe de fogo instantâneo. **Instantâneo** = sem tempo de conjuração. Recarga de 8 segundos.
 - **3** = Mísseis Arcanos (8): dano arcano.
-- **Shift-Q** = Polimorfia (8): tira um inimigo da luta por um tempo. Esse tipo de feitiço se chama **CC** (controle de grupo).
-- **V** = Nova Congelante (10): congela todo inimigo a até 10 jardas ao seu redor, por até 8 segundos. Dano pode quebrar o efeito. Recarga de 25 segundos.
-- Conjurar Água (4) e Conjurar Comida (6) não estão no bloco. Elas vão em teclas Alt suas (bloco D). Faça água e comida entre as lutas; o que você conjura some quando você fica deslogado por mais de 15 minutos.]] },
+- **Shift-Q** = Polimorfia (8): tira um inimigo da luta por um tempo. Esse tipo de feitiço se chama **CC** (controle de grupo). Só funciona em Fera, Humanoide e Bicho, num inimigo por vez. Qualquer dano acorda o inimigo (também os seus próprios feitiços de área), e enquanto ele é uma ovelha ele se cura rápido.
+- **V** = Nova Congelante (10): congela todo inimigo a até 10 jardas ao seu redor, por até 8 segundos. Dano pode quebrar o efeito, também a sua própria Nevasca (desde 13 de novembro). Recarga de 25 segundos.
+- Conjurar Água (4) e Conjurar Comida (6) não estão no bloco. Elas vão em teclas Alt suas (bloco D). Faça água e comida entre as lutas; o que você conjura some quando você fica deslogado por mais de 15 minutos. Logo depois de aprender um grau novo, ela só faz 2 por lançamento; isso sobe 2 a cada nível, até 20. Comida conjurada nunca deixa você **Bem Alimentado**: para isso, coma comida cozinhada.]] },
 		{ "Ordem simples", [[
 Seta de Gelo (2) ou Bola de Fogo (1) enquanto o inimigo vem. Impacto de Fogo (5) quando estiver pronto. Inimigo perto de você? Nova Congelante (V), afaste-se, continue lançando.]] },
 		{ "O que vem depois", [[
 - 12: Queda Lenta no Shift-R (custa uma Pluma). 14: Explosão Arcana no Shift-2 (atinge vários inimigos). 16: Golpe Flamejante no Shift-4.
-- 18: Remover Maldição Inferior no Shift-V. 20: Lampejo no R (seu feitiço de movimento), Nevasca no Shift-1, Evocação no F1 (recupera mana), Escudo de Mana no Z, Proteção contra Fogo no F4. Também os teleportes (e depois os portais): feitiços de viagem, fora do bloco. Você aprende esses feitiços no Treinamento de Portais de uma capital, não com o seu instrutor de classe: cada um ensina os feitiços da própria cidade. Coloque-os numa barra sua, ou use-os pelo Grimório.
+- 18: Remover Maldição Inferior no Shift-V. 20: Lampejo no R (seu feitiço de movimento: 20 jardas na direção para onde você olha, não para onde você anda; ele para numa parede; custa muita mana; também livra você de um atordoamento ou de um enraizamento), Nevasca no Shift-1, Evocação no F1 (recupera mana; 8 segundos, não se mexa; recarga de 8 minutos), Escudo de Mana no Z, Proteção contra Fogo no F4. Também os teleportes (e depois os portais): feitiços de viagem, fora do bloco. Você aprende esses feitiços no Treinamento de Portais de uma capital, não com o seu instrutor de classe: cada um ensina os feitiços da própria cidade. Coloque-os numa barra sua, ou use-os pelo Grimório.
 - 22: Calcinar no Ctrl-1, Proteção contra Gelo no F2. 24: Contrafeitiço no E: sua **interrupção** (ela para o feitiço de um inimigo).
 - 26: Cone de Frio no Shift-F. 28: Conjurar Ágata de Mana (bloco D): uma gema de mana que devolve mana; use antes de Evocação. Gemas melhores no 38, 48 e 58. 30: Armadura de Gelo no Shift-Z, em vez de Armadura Gélida (ela também protege você contra gelo).
+- 56: Inteligência Arcana (Intelecto Arcano para todo o seu grupo): de um livro, Tomo de Inteligência Arcana, não do treinador. Outros jogadores podem vender o livro para você. Custa Pó Arcano. Em grupo, o Shift-X lança ele.
 - Talentos a partir do nível 20: Ignimpacto no 4, Lança de Gelo no F, Impacto Arcano (veja a tecla 1 acima), Bloco de Gelo no C (no mínimo 25).]] },
 		{ "Erros de iniciante", [[
 - Esperar as duas proteções ao mesmo tempo. Proteção contra Fogo (F4) e Proteção contra Gelo (F2) compartilham um tempo de recarga de 30 segundos, então só uma por vez.
-- Usar Armadura de Mago e Armadura de Gelo juntas. Só uma armadura pode estar ativa por vez. Armadura de Mago (34) está no bloco D.]] },
+- Usar Armadura de Mago e Armadura de Gelo juntas. Só uma armadura pode estar ativa por vez. Armadura de Mago (34) está no bloco D. Qual usar? Armadura Gélida ou Armadura de Gelo quando inimigos batem em você (missões sozinho). Armadura de Mago quando a sua mana acaba antes da sua vida (lutas longas, chefes de masmorra): com ela, metade da sua mana continua voltando enquanto você lança feitiços.
+- Esperar que a Nova Congelante segure durante os seus feitiços de área. Desde 13 de novembro a sua Nevasca também quebra o efeito, como qualquer outro dano: os inimigos podem andar de novo. Afaste-se deles antes de lançar.
+- Seu feitiço diz **Imune**. Esse inimigo não pode ser ferido por esse tipo de magia. Use outro tipo (Impacto de Fogo, Mísseis Arcanos) ou sua varinha.]] },
 	},
 	HUNTER = {
 		{ "O que ele faz", [[
@@ -310,10 +315,10 @@ O Sacerdote cura, e ataca de longe com magia sagrada e de sombra. Ele protege os
 O Sacerdote não tem posturas. Forma de Sombra não muda as teclas: cada tecla sempre faz a mesma coisa.]] },
 		{ "Os feitiços da sua raça", [[
 Cada raça de Sacerdote tem dois feitiços de Sacerdote próprios: um no nível 10 e um no nível 20. Você ganha os dois de uma missão, não do treinador. O MH coloca eles no **X** e no **Shift-R**, então toda raça usa as mesmas duas teclas.
-- Anão: Prece Desesperada (10, X; recarga de 10 minutos), Castigar (20, Shift-R).
-- Humano: Graça Divina (10, Shift-R; uma cura instantânea num amigo abaixo de metade da vida, não em você; recarga de 10 minutos), Ciclo Elétrico (20, X).
+- Anão: Prece Desesperada (10, X; uma cura instantânea em você mesmo; recarga de 10 minutos), Castigar (20, Shift-R).
+- Humano: Graça Divina (10, Shift-R; uma cura instantânea num amigo abaixo de metade da vida, não em você; ela também remove Alma Enfraquecida, então esse amigo pode receber um novo escudo na hora; recarga de 10 minutos), Ciclo Elétrico (20, X).
 - Elfo Noturno: Fragmentos Estelares (10, Shift-R; recarga de 30 segundos), A graça de Eluna (20, X).
-- Morto-vivo: Toque de Fraqueza (10, X), Sacrifício Sombrio (20, Shift-R; troque sua própria vida por mana).
+- Morto-vivo: Toque de Fraqueza (10, X; o próximo inimigo que bate em você recebe dano de sombra e bate mais fraco por 2 minutos), Sacrifício Sombrio (20, Shift-R; troque sua própria vida por mana).
 - Troll: Bagata da Fraqueza (10, Shift-R), Guarda Sombrio (20, X).
 - Gnomo: Clarão Desconcertante (10, Shift-R), Plano de Contingência (20, X; uma proteção num amigo que cura ele e lhe dá um escudo quando a vida dele fica baixa).]] },
 		{ "Níveis 1-10: seus botões", [[
@@ -322,7 +327,7 @@ Cada raça de Sacerdote tem dois feitiços de Sacerdote próprios: um no nível 
 - **5** = Atirar (1): sua **varinha** (um pequeno bastão mágico que atira sozinho). Você precisa ter uma varinha nas mãos.
 - **Shift-X** = Palavra de Poder: Fortitude (1): um buff. Um **buff** é um efeito bom em você ou num amigo. Coloque antes de uma luta.
 - **2** = Palavra Sombria: Dor (4): dano de sombra.
-- **Z** = Palavra de Poder: Escudo (6): um escudo em você ou num amigo. Recarga de 4 segundos, mas a mesma pessoa só pode receber um novo escudo depois de 15 segundos.
+- **Z** = Palavra de Poder: Escudo (6): um escudo em você ou num amigo. Recarga de 4 segundos, mas a mesma pessoa só pode receber um novo escudo depois de 15 segundos. Enquanto o escudo segura, golpes não atrasam a sua conjuração. No Forever ele não custa raiva a um Guerreiro (Blizzard), então você pode dar escudo ao seu tanque.
 - **F** = Desvanecer (8): os inimigos querem atacar você menos por um tempo. Recarga de 30 segundos.
 - **F4** = Renovar (8): uma cura que cura aos poucos.
 - **3** = Impacto Mental (10): dano de sombra. Recarga de 8 segundos.
@@ -332,9 +337,9 @@ Cada raça de Sacerdote tem dois feitiços de Sacerdote próprios: um no nível 
 		{ "Ordem simples", [[
 Palavra de Poder: Escudo (Z) em você mesmo. Palavra Sombria: Dor (2), Impacto Mental (3), depois Punição (1). Pouca mana? Use sua varinha (5). Pouca vida? Renovar (F4) ou Cura Inferior (C).]] },
 		{ "O que vem depois", [[
-- 12: Fogo Interior no Shift-Z. 14: Curar Doença no Shift-C, Grito Psíquico no V (alguns inimigos ao seu redor fogem de medo por até 8 segundos; dano pode acabar com isso; recarga de 30 segundos).
-- 18: Dissipar Magia no Shift-V. 20: Cura Célere no F2 (cura rápida), Fogo Sagrado no 4, Agrilhoar Morto-vivo no Shift-Q, Peste Devoradora no Shift-3, seu feitiço de raça do nível 20, Proteção contra Medo (bloco D).
-- 30: Prece de Cura no Shift-2 (cura seu grupo), Controle Mental no Shift-F. 32: Palavra Sombria: Morte no Shift-4, Abolir Doença no Shift-C (no lugar de Curar Doença). 34: Levitar no R (custa uma Pluma). 48: Prece da Fortitude no Shift-X em grupo (de um livro raro, não do treinador; custa uma Vela Sagrada).
+- 12: Fogo Interior no Shift-Z (mais armadura; some depois de 20 golpes ou 10 minutos). 14: Curar Doença no Shift-C, Grito Psíquico no V (alguns inimigos ao seu redor fogem de medo por até 8 segundos; dano pode acabar com isso; recarga de 30 segundos). Cuidado: os inimigos que fogem podem esbarrar em outros grupos e trazer eles junto. Guarde para uma emergência.
+- 18: Dissipar Magia no Shift-V. 20: Cura Célere no F2 (cura rápida), Fogo Sagrado no 4, Agrilhoar Morto-vivo no Shift-Q, Peste Devoradora no Shift-3, seu feitiço de raça do nível 20, Proteção contra Medo (bloco D; toda raça; o próximo Medo nesse amigo falha; dura 3 minutos, recarga de 3 minutos).
+- 30: Prece de Cura no Shift-2 (cura seu grupo), Controle Mental no Shift-F (você controla um inimigo humanoide por até 1 minuto, só um que não esteja muito acima do seu nível; você precisa continuar canalizando, então não faz mais nada). 32: Palavra Sombria: Morte no Shift-4, Abolir Doença no Shift-C (no lugar de Curar Doença). 34: Levitar no R (custa uma Pluma). 48: Prece da Fortitude no Shift-X em grupo (de um livro raro, Códice: Prece da Fortitude, não do treinador; outros jogadores podem vender o livro para você; custa uma Vela Sagrada).
 - Talentos: Açoite Mental (assume a tecla 1), Nova Sagrada no Shift-1 e Concentração Interior no F1, no mínimo 20. Abraço Vampírico no Ctrl-3, 25. Penitência no Shift-F1 e Silêncio no E (sua **interrupção**: ela para o feitiço de um inimigo), 30. Infusão de Poder no Q, Forma de Sombra no Ctrl-1, Prece da Recomposição no Ctrl-2, 40.]] },
 		{ "Erros de iniciante", [[
 - Curar na Forma de Sombra. Nenhum feitiço de cura funciona na Forma de Sombra. Saia dela primeiro: aperte Ctrl-1 de novo.
@@ -408,19 +413,20 @@ Seu **ajudante** é um demônio que você evoca. Ele luta ao seu lado. Você apr
 - **F** = Conversão de Vida (6): transforma parte da sua vida em mana.
 - **5** = Ruína da Agonia (8): sua ruína, um DoT.
 - **V** = Medo (8): sua tecla de **CC**. CC (controle de grupo) = um feitiço que tira um inimigo da luta por um tempo.
-- **4** = Drenar Alma (10): use para acabar com um inimigo que dá EXP, e você ganha um **Estilhaço de Alma**. Um Estilhaço de Alma é um pequeno item nas suas bolsas. Você precisa de um para evocar a maioria dos demônios (todos menos o Diabrete) e para fazer uma Pedra de Vida ou uma Pedra da Alma. Inimigos cinza (fáceis demais) não dão estilhaço. Drenar Alma também pode dar um estilhaço enquanto ainda está ferindo o inimigo. Estilhaços não se acumulam: cada um ocupa um espaço próprio na bolsa, então guarde 2 ou 3.
-- Criar Pedra de Vida (10, custa um Estilhaço de Alma) vai no bloco D. Sua Pedra de Vida fica então no **Shift-T**, como para toda classe.
+- **4** = Drenar Alma (10): use para acabar com um inimigo que dá EXP, e você ganha um **Estilhaço de Alma**. Um Estilhaço de Alma é um pequeno item nas suas bolsas. Você precisa de um para evocar a maioria dos demônios (todos menos o Diabrete) e para fazer uma Pedra de Vida ou uma Pedra da Alma. Inimigos cinza (fáceis demais) não dão estilhaço. Drenar Alma também pode dar um estilhaço enquanto ainda está ferindo o inimigo. Estilhaços não se acumulam: cada um ocupa um espaço próprio na bolsa, então guarde 2 ou 3. Uma **bolsa de almas** guarda só estilhaços: os guias dizem que você ganha um Bolsinho de Almas (14 espaços) na missão do Súcubo/Íncubo do nível 20 e uma Caixa de Almas (16 espaços) na missão do Caçador Vil do nível 30, e que uma bolsa de almas cabe no seu espaço de bolsa de reagentes.
+- Criar Pedra de Vida (10, custa um Estilhaço de Alma) vai no bloco D. Sua Pedra de Vida fica então no **Shift-T**, como para toda classe. Você pode dar Pedras de Vida a amigos: distribua antes de uma masmorra. Um jogador só pode carregar uma de cada tipo.
 - **Shift-E** = o feitiço da sua raça (por exemplo Fúria Sangrenta para um Orc, Determinação dos Renegados para um Morto-vivo).]] },
 		{ "Ordem simples", [[
 Demônio fora (bloco D; todos menos o Diabrete precisam de um Estilhaço de Alma), depois mande ele entrar (Ctrl-1). Corrupção (2), Ruína da Agonia (5), Imolação (3), depois Seta Sombria (1). Pouca mana? Conversão de Vida (F). Pouca vida? Drenar Vida (C, a partir do 14).]] },
 		{ "O que vem depois", [[
 - 12: Funil de Vida no F2 (cura seu demônio). 14: Drenar Vida no C (sua própria cura grande).
-- 16: Fôlego Interminável no Shift-R. 18: Dor Lancinante (bloco D), e Criar Pedra da Alma (custa um Estilhaço de Alma; não está no bloco, coloque você mesmo numa barra sua).
+- 16: Fôlego Interminável no Shift-R. 18: Dor Lancinante (bloco D), e Criar Pedra da Alma (custa um Estilhaço de Alma; não está no bloco, coloque você mesmo numa barra sua). Use a Pedra da Alma num amigo: se ele morrer dentro de 30 minutos, ele pode voltar à vida ali mesmo. Você pode usar uma a cada 30 minutos.
 - Ritual de Evocação traz um membro do grupo até você: você e mais 2 jogadores clicam no portal, e custa 1 Estilhaço de Alma. No Forever as pedras de encontro não evocam ninguém, então num grupo vão pedir isso a você com frequência. Maldição de Línguas é pouco usada. Nenhum dos dois está no bloco: coloque-os numa barra sua.
 - 20: Chuva de Fogo no Shift-1 (atinge vários inimigos), Armadura Demoníaca no Shift-Z, Maldição dos Elementos no Shift-V.
-- 28: Banir no Shift-Q. 30: Fogo do Inferno no Shift-2. 32: Proteção contra Sombra no Z (absorve dano de sombra; recarga de 30 segundos).
+- 28: Banir no Shift-Q. 30: Fogo do Inferno no Shift-2, e Subjugar Demônio (não está no bloco): um demônio inimigo luta por você por até 5 minutos; custa um Estilhaço de Alma. 32: Proteção contra Sombra no Z (absorve dano de sombra; recarga de 30 segundos).
+- 40: Evocar Corcel Vil (missão de classe): seu próprio cavalo. Desde 9 de novembro essa missão também ensina Aprendiz de Montaria (Blizzard). Fez a missão antes disso? Evoque o Corcel Vil uma vez.
 - 40: Uivo do Terror no Shift-F (amedronta vários inimigos). 42: Espiral da Morte no X (um horror, como medo, e uma cura; recarga de 2 minutos).
-- 48: Fogo d'Alma no Q (seu maior golpe; custa um Estilhaço de Alma; 6 segundos de conjuração; recarga de 1 minuto). 50: Inferno no F3. 60: Ruína do Destino no F1.
+- 48: Fogo d'Alma no Q (seu maior golpe; custa um Estilhaço de Alma; 6 segundos de conjuração; recarga de 1 minuto). 50: Inferno no F3. 60: Ruína do Destino no F1. 60: a missão do Corcel Medonho (Evocar Corcel Medonho): um cavalo mais rápido, e desde 25 de novembro ela também ensina Profissional de Montaria (Blizzard).
 - Talentos: Sombra Ardente no Shift-4 (custa um Estilhaço de Alma), Amplificar Maldição no Shift-3, Sacrifício Demoníaco no Shift-C, no mínimo 20. Maldição da Exaustão no R (deixa o inimigo lento, para você ficar longe dele), Dominância Vil no Shift-F1 (evocar um demônio rápido), 25. Sifão de Vida no F4 (um DoT que cura você), Vínculo Anímico no Shift-X, 30. Conflagrar (25), Ruína Devastadora (30), Destruição (40) e Incinerar (40), todos no mínimo, vão no bloco D.]] },
 		{ "Erros de iniciante", [[
 - Evocar um demônio sem Estilhaço de Alma. Todos os demônios menos o Diabrete custam um. Use Drenar Alma (4) para acabar com inimigos que dão EXP.
@@ -428,7 +434,8 @@ Demônio fora (bloco D; todos menos o Diabrete precisam de um Estilhaço de Alma
 - Apertar Funil de Vida (F2) para se curar. Ele cura seu demônio. Sua própria cura é Drenar Vida (C).
 - Banir (Shift-Q) num inimigo normal. Só funciona em inimigos Demônio e Elemental.
 - Ruína do Destino (F1) num jogador. Ela não pode ser lançada em jogadores.
-- Sentir falta da varinha. Atirar não está no bloco. Arraste do seu Grimório para uma barra sua, você mesmo.]] },
+- Sentir falta da varinha. Atirar não está no bloco. Arraste do seu Grimório para uma barra sua, você mesmo.
+- Medo (V) num inimigo perto de outro grupo. Um inimigo com medo foge, e pode esbarrar em mais inimigos e trazer eles junto. Olhe para onde ele corre. Maldição da Temeridade (bloco D) faz ele parar de fugir.]] },
 	},
 	-- Por função (16 Nov 2026, mh-writer), same shape as ROLES in Modules/ForeverHowToPlay.lua: same band, same order.
 	-- Spell names: SpellName ptBR, wowf 1.60.1.70938. Tree names: ForeverMacros.lua SPEC_NAMES.

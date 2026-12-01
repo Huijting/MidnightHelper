@@ -12,7 +12,7 @@ ns.FOREVER_HOWTOPLAY_L.nlNL = {
 - **Spell ranks.** De meeste spells hebben ranks: Rank 1, Rank 2, enzovoort. Een hogere rank is dezelfde spell, alleen sterker. Nieuwe ranks koop je bij je class trainer als je levelt. Je hoeft niets te wisselen: MH's toetsen casten een spell op naam, en het spel neemt de hoogste rank die je kent.
 - **Een toets waar nog niets op staat** houdt zijn plek. Hij vult zich als je de spell leert. Komt een nieuwe spell niet tevoorschijn? Open dan het toetsenblok (/mh block) en druk op **Bijwerken (nieuwe spells erbij)**.
 - **Talent-spells** krijgen ook een toets. Kies je dat talent nooit, dan blijft de toets leeg. Dat is prima.
-- **Mana** is de blauwe balk onder je health. De meeste spells kosten mana. Is hij leeg, dan kun je niet casten.
+- **Mana** is de blauwe balk onder je health. De meeste spells kosten mana. Is hij leeg, dan kun je niet casten. Je mana komt alleen vanzelf terug als je ongeveer 5 seconden geen spell hebt gecast. Daarom zeggen de gidsen: weinig mana, gebruik even je wand.
 - **Cooldown** = de wachttijd voor je een spell weer kunt indrukken.
 - Vaste toetsen, voor elke class hetzelfde: **T** = potion, **Shift-T** = healthstone, **G** = trinket.]] },
 		{ "Kamperen", [[
@@ -112,7 +112,7 @@ De Paladin is een heilige vechter. Hij slaat van dichtbij, healt zichzelf en and
 Een **seal** is een heilige kracht die je op jezelf zet. Hij duurt 30 seconden, en je kunt er maar één tegelijk hebben. Een **aura** is een kracht die je aanzet en aan laat staan; hij helpt je hele groep. Je kunt één aura tegelijk aan hebben. Een **blessing** is een buff die je op jezelf of een vriend zet; hij duurt 60 minuten, en een speler kan maar één blessing van jou hebben. Een **buff** is een goed effect.]] },
 		{ "Seals en aura's", [[
 - **Seal of Righteousness** (1): elke klap doet extra holy-schade. Een traag wapen doet meer per klap.
-- **Seal of the Crusader** (6, eigen Alt-toets): je slaat sneller, maar elke klap doet minder.
+- **Seal of the Crusader** (6, eigen Alt-toets): je slaat sneller, maar elke klap doet minder. Het echte nut is zijn Judgement: de vijand krijgt dan 40 seconden lang meer holy-schade.
 - **Seal of Fury** (10): de tank-seal. Met een schild geeft elke klap je ook een klein schild.
 - **Seal of Command** (talent, op z'n vroegst level 20): klappen doen soms een grote extra holy-klap. Heb je hem, dan cast toets 3 deze in plaats van Seal of Righteousness.
 - **Seal of Justice** (22), **Seal of Light** (30), **Seal of Wisdom** (38), allemaal op je eigen Alt-toetsen: klappen geven soms een stun, healen je, of geven je mana.
@@ -121,21 +121,23 @@ Een **seal** is een heilige kracht die je op jezelf zet. Hij duurt 30 seconden, 
 - **3** = Seal of Righteousness (level 1): je seal.
 - **C** = Holy Light (1): je grote heal. Undead Paladins krijgen hem uit de quest van level 2, "Rediscovering the Light".
 - **Ctrl-1** = Devotion Aura (1, van de trainer): zet hem aan en laat hem aan.
-- **2** = Judgement (4): cooldown 10 seconden. Hij gebruikt je seal niet op. Hij werkt alleen als er een seal aan staat: zet eerst je seal aan (**3**). Zonder seal zegt het spel "You can't do that yet".
+- **2** = Judgement (4): cooldown 10 seconden. Bereik maar 10 yards, dus ga eerst dichtbij staan. Hij gebruikt je seal niet op. Hij werkt alleen als er een seal aan staat: zet eerst je seal aan (**3**). Zonder seal zegt het spel "You can't do that yet".
 - **Shift-Z** = Blessing of Might (4): zet hem op jezelf.
 - **1** = Holy Strike (6): je belangrijkste klap, van dichtbij.
 - **Z** = Divine Protection (6): 6 seconden lang kan niets je pijn doen, maar jij kunt ook niet aanvallen. Cooldown 5 minuten.
-- **E** = Hammer of Justice (8): geeft de vijand een stun. Een **stun** betekent dat de vijand een paar seconden niet kan bewegen of casten. De Paladin heeft geen echte interrupt, dus dit is je "stop die spell"-toets.
+- **E** = Hammer of Justice (8): geeft de vijand een stun. Een **stun** betekent dat de vijand een paar seconden niet kan bewegen of casten. De Paladin heeft geen echte interrupt, dus dit is je "stop die spell"-toets. Bereik 10 yards, cooldown 1 minuut.
 - **Shift-C** = Purify (8): haalt een slecht effect weg bij een vriend.
 - **Q** = Lay on Hands (10): je noodknop. Hij healt een vriend (of jou) met zoveel als je eigen maximale health, maar gebruikt alle mana op die je nog hebt. Cooldown 20 minuten.
-- **Shift-F** = Blessing of Protection (10): redt een vriend die in de problemen zit.
+- **Shift-F** = Blessing of Protection (10): redt een vriend die in de problemen zit. Een paar seconden lang kunnen fysieke aanvallen hem geen pijn doen, maar hij kan zelf ook niet aanvallen. Hij vervangt de blessing die je hem gaf, dus zet die daarna weer op.
 - **F** = Seal of Fury (10): een seal om te tanken. Zijn Judgement is een taunt. **Taunt** = de vijand jou laten aanvallen.]] },
 		{ "Simpele volgorde", [[
 Devotion Aura (Ctrl-1) aan, en Blessing of Might (Shift-Z) op jezelf. Seal (3) voor het gevecht. Dan Judgement (2) terwijl je naar de vijand toe loopt, en Holy Strike (1) steeds als hij klaar is. Zet de seal opnieuw op als hij afloopt (hij duurt 30 seconden). Weinig health? Holy Light (C).]] },
 		{ "Wat er later komt", [[
-- 12: Redemption (uit een quest) op F3 (brengt een dode vriend terug; niet in een gevecht). 14: Blessing of Wisdom op Shift-V.
+- 12: Redemption (uit een quest) op F3 (brengt een dode vriend terug; niet in een gevecht; kost veel mana). 14: Blessing of Wisdom op Shift-V.
 - 18: Blessing of Freedom op R (een tijdje kan niets je vertragen). 20: Consecration op Shift-1 (raakt meerdere vijanden tegelijk), Exorcism op 5, Flash of Light op F2 (snelle heal), Blessing of Kings op Shift-X.
 - 30: Divine Intervention: in een gevecht cast **F3** deze in plaats van Redemption. Let op: je gaat zelf dood. De vriend die je kiest kan 3 minuten lang door niets geraakt worden, maar kan ook zelf niets doen. Hij kost een Symbol of Divinity; cooldown 1 uur. 34: Divine Shield op Z: 10 seconden waarin niets je pijn kan doen, en je kunt nog steeds vechten (met de helft van je schade).
+- 40: Plate Mail: leer het bij je class trainer, dan kun je plate dragen. Ook op 40: je eigen paard, uit een class-quest.
+- 60: de Charger-quest (Human, Dwarf en Forsaken): een sneller paard, en die leert je ook Journeyman Riding.
 - 42: Cleanse vervangt Purify op Shift-C. 44: Hammer of Wrath op 4 (alleen als de vijand op 20% health of minder staat).
 - 52-60: de Greater Blessings, op blok D. Ze duren langer, maar alleen spelers van dezelfde class als je doel krijgen ze, en elke kost een Symbol of Kings. Je hebt ze nodig in raids, niet tijdens het levelen; je blessing-toetsen houden de gewone.]] },
 		{ "Beginnersfouten", [[
@@ -154,20 +156,23 @@ De Mage staat achteraan en cast fire-, frost- en arcane-magie. Hij houdt vijande
 - **2** = Frostbolt (4): frost-schade. Met de richting Frost (de richtingknop bovenaan Zo speel je) neemt Frostbolt vanaf level 4 toets 1 over, en gaat Fireball naar 2.
 - **5** = Fire Blast (6): instant fire-klap. **Instant** = geen cast-tijd. Cooldown 8 seconden.
 - **3** = Arcane Missiles (8): arcane-schade.
-- **Shift-Q** = Polymorph (8): haalt één vijand een tijdje uit het gevecht. Zo'n spell heet **CC** (crowd control).
-- **V** = Frost Nova (10): bevriest elke vijand binnen 10 yards om je heen, tot 8 seconden lang. Schade kan het breken. Cooldown 25 seconden.
-- Conjure Water (4) en Conjure Food (6) staan niet op het blok. Ze komen op je eigen Alt-toetsen (blok D). Maak water en eten tussen gevechten; wat je zo maakt is weg als je langer dan 15 minuten uitgelogd bent.]] },
+- **Shift-Q** = Polymorph (8): haalt één vijand een tijdje uit het gevecht. Zo'n spell heet **CC** (crowd control). Hij werkt alleen op Beasts, Humanoids en Critters, op één vijand tegelijk. Elke schade maakt hem wakker (ook je eigen area-spells), en zolang hij een schaap is, healt hij snel.
+- **V** = Frost Nova (10): bevriest elke vijand binnen 10 yards om je heen, tot 8 seconden lang. Schade kan het breken, ook je eigen Blizzard (sinds 13 nov). Cooldown 25 seconden.
+- Conjure Water (4) en Conjure Food (6) staan niet op het blok. Ze komen op je eigen Alt-toetsen (blok D). Maak water en eten tussen gevechten; wat je zo maakt is weg als je langer dan 15 minuten uitgelogd bent. Vlak nadat je een nieuwe rank leert, maakt hij er maar 2 per cast; dat groeit met 2 per level, tot 20. Gemaakt eten maakt je nooit **Well Fed**: eet daarvoor gekookt eten.]] },
 		{ "Simpele volgorde", [[
 Frostbolt (2) of Fireball (1) terwijl de vijand aankomt. Fire Blast (5) als hij klaar is. Vijand dicht bij je? Frost Nova (V), stap weg, en cast verder.]] },
 		{ "Wat er later komt", [[
 - 12: Slow Fall op Shift-R (kost een Light Feather). 14: Arcane Explosion op Shift-2 (raakt meerdere vijanden). 16: Flamestrike op Shift-4.
-- 18: Remove Lesser Curse op Shift-V. 20: Blink op R (je bewegingsspell), Blizzard op Shift-1, Evocation op F1 (geeft mana terug), Mana Shield op Z, Fire Ward op F4. Ook de teleports (en later portals): reisspells, niet op het blok. Je leert ze bij de Portal Trainer in een hoofdstad, niet bij je class trainer: elke Portal Trainer leert de spells van zijn eigen stad. Zet ze op je eigen balk, of gebruik ze uit je spellbook.
+- 18: Remove Lesser Curse op Shift-V. 20: Blink op R (je bewegingsspell: 20 yards in de richting waar je naar kijkt, niet waar je heen loopt; hij stopt bij een muur; hij kost veel mana; hij haalt je ook uit een stun of een root), Blizzard op Shift-1, Evocation op F1 (geeft mana terug; 8 seconden, niet bewegen; cooldown 8 minuten), Mana Shield op Z, Fire Ward op F4. Ook de teleports (en later portals): reisspells, niet op het blok. Je leert ze bij de Portal Trainer in een hoofdstad, niet bij je class trainer: elke Portal Trainer leert de spells van zijn eigen stad. Zet ze op je eigen balk, of gebruik ze uit je spellbook.
 - 22: Scorch op Ctrl-1, Frost Ward op F2. 24: Counterspell op E: je **interrupt** (hij stopt de spell van een vijand).
 - 26: Cone of Cold op Shift-F. 28: Conjure Mana Agate (blok D): een mana gem die mana teruggeeft; gebruik hem vóór Evocation. Betere gems op 38, 48 en 58. 30: Ice Armor op Shift-Z, in plaats van Frost Armor (hij beschermt je ook tegen frost).
+- 56: Arcane Brilliance (Arcane Intellect voor je hele groep): uit een boek, Tome of Arcane Brilliance, niet van de trainer. Andere spelers kunnen je het boek verkopen. Hij kost Arcane Powder. In een groep cast Shift-X hem.
 - Talents vanaf level 20: Pyroblast op 4, Ice Lance op F, Arcane Blast (zie toets 1 hierboven), Ice Block op C (op z'n vroegst 25).]] },
 		{ "Beginnersfouten", [[
 - Beide wards tegelijk verwachten. Fire Ward (F4) en Frost Ward (F2) delen één cooldown van 30 seconden, dus maar één tegelijk.
-- Mage Armor en Ice Armor samen dragen. Je kunt maar één armor tegelijk ophebben. Mage Armor (34) staat op blok D.]] },
+- Mage Armor en Ice Armor samen dragen. Je kunt maar één armor tegelijk ophebben. Mage Armor (34) staat op blok D. Welke? Frost of Ice Armor als vijanden je raken (alleen questen). Mage Armor als je mana eerder op is dan je health (lange gevechten, dungeon-bazen): daarmee blijft de helft van je mana terugkomen terwijl je cast.
+- Verwachten dat Frost Nova blijft staan tijdens je area-spells. Sinds 13 nov breekt je Blizzard hem ook, net als elke andere schade: de vijanden kunnen weer lopen. Stap van ze weg voordat je hem cast.
+- Je spell zegt **Immune**. Die vijand kan door dat soort magie geen pijn krijgen. Gebruik een ander soort (Fire Blast, Arcane Missiles) of je wand.]] },
 	},
 	HUNTER = {
 		{ "Wat hij doet", [[
@@ -303,10 +308,10 @@ De Priest healt, en slaat van een afstand met holy- en shadow-magie. Hij bescher
 De Priest heeft geen stances. Shadowform verandert de toetsen niet: elke toets doet altijd hetzelfde.]] },
 		{ "De eigen spells van je race", [[
 Elke Priest-race heeft twee eigen Priest-spells: één op level 10 en één op level 20. Allebei krijg je uit een quest, niet bij de trainer. MH zet ze op **X** en **Shift-R**, dus elke race gebruikt dezelfde twee toetsen.
-- Dwarf: Desperate Prayer (10, X; cooldown 10 minuten), Chastise (20, Shift-R).
-- Human: Divine Grace (10, Shift-R; een instant heal op een vriend onder de helft van zijn health, niet op jezelf; cooldown 10 minuten), Feedback (20, X).
+- Dwarf: Desperate Prayer (10, X; een instant heal op jezelf; cooldown 10 minuten), Chastise (20, Shift-R).
+- Human: Divine Grace (10, Shift-R; een instant heal op een vriend onder de helft van zijn health, niet op jezelf; hij haalt ook Weakened Soul weg, dus die vriend kan meteen een nieuw schild krijgen; cooldown 10 minuten), Feedback (20, X).
 - Night Elf: Starshards (10, Shift-R; cooldown 30 seconden), Elune's Grace (20, X).
-- Undead: Touch of Weakness (10, X), Dark Sacrifice (20, Shift-R; ruil je eigen health voor mana).
+- Undead: Touch of Weakness (10, X; de volgende vijand die jou raakt krijgt shadow-schade en slaat 2 minuten lang zwakker), Dark Sacrifice (20, Shift-R; ruil je eigen health voor mana).
 - Troll: Hex of Weakness (10, Shift-R), Shadowguard (20, X).
 - Gnome: Confounding Flash (10, Shift-R), Contingency Plan (20, X; een ward op een vriend die hem healt en een schild geeft als zijn health laag wordt).]] },
 		{ "Level 1-10: je knoppen", [[
@@ -315,7 +320,7 @@ Elke Priest-race heeft twee eigen Priest-spells: één op level 10 en één op l
 - **5** = Shoot (1): je **wand** (een klein toverstokje dat vanzelf schiet). Je moet een wand in je handen hebben.
 - **Shift-X** = Power Word: Fortitude (1): een buff. Een **buff** is een goed effect op jou of een vriend. Zet hem op voor een gevecht.
 - **2** = Shadow Word: Pain (4): shadow-schade.
-- **Z** = Power Word: Shield (6): een schild op jou of een vriend. Cooldown 4 seconden, maar dezelfde persoon kan pas na 15 seconden een nieuw schild krijgen.
+- **Z** = Power Word: Shield (6): een schild op jou of een vriend. Cooldown 4 seconden, maar dezelfde persoon kan pas na 15 seconden een nieuw schild krijgen. Zolang het schild houdt, vertragen klappen je casten niet. In Forever kost het een Warrior geen rage (Blizzard), dus je kunt je tank een schild geven.
 - **F** = Fade (8): vijanden willen jou een tijdje minder graag aanvallen. Cooldown 30 seconden.
 - **F4** = Renew (8): een heal die beetje bij beetje healt.
 - **3** = Mind Blast (10): shadow-schade. Cooldown 8 seconden.
@@ -325,9 +330,9 @@ Elke Priest-race heeft twee eigen Priest-spells: één op level 10 en één op l
 		{ "Simpele volgorde", [[
 Power Word: Shield (Z) op jezelf. Shadow Word: Pain (2), Mind Blast (3), dan Smite (1). Weinig mana? Gebruik je wand (5). Weinig health? Renew (F4) of Lesser Heal (C).]] },
 		{ "Wat er later komt", [[
-- 12: Inner Fire op Shift-Z. 14: Cure Disease op Shift-C, Psychic Scream op V (een paar vijanden om je heen rennen tot 8 seconden lang angstig weg; schade kan het stoppen; cooldown 30 seconden).
-- 18: Dispel Magic op Shift-V. 20: Flash Heal op F2 (snelle heal), Holy Fire op 4, Shackle Undead op Shift-Q, Devouring Plague op Shift-3, je race-spell van level 20, Fear Ward (blok D).
-- 30: Prayer of Healing op Shift-2 (healt je groep), Mind Control op Shift-F. 32: Shadow Word: Death op Shift-4, Abolish Disease op Shift-C (in plaats van Cure Disease). 34: Levitate op R (kost een Light Feather). 48: Prayer of Fortitude op Shift-X in een groep (uit een zeldzaam boek, niet van de trainer; kost een Holy Candle).
+- 12: Inner Fire op Shift-Z (meer armor; hij is weg na 20 klappen of 10 minuten). 14: Cure Disease op Shift-C, Psychic Scream op V (een paar vijanden om je heen rennen tot 8 seconden lang angstig weg; schade kan het stoppen; cooldown 30 seconden). Let op: de vluchtende vijanden kunnen andere groepen in lopen en die meenemen. Bewaar hem voor een noodgeval.
+- 18: Dispel Magic op Shift-V. 20: Flash Heal op F2 (snelle heal), Holy Fire op 4, Shackle Undead op Shift-Q, Devouring Plague op Shift-3, je race-spell van level 20, Fear Ward (blok D; elke race; de volgende Fear op die vriend mislukt; duurt 3 minuten, cooldown 3 minuten).
+- 30: Prayer of Healing op Shift-2 (healt je groep), Mind Control op Shift-F (je bestuurt een humanoid vijand tot 1 minuut lang, alleen een die niet veel boven jouw level is; je moet blijven channelen, dus je doet verder niets). 32: Shadow Word: Death op Shift-4, Abolish Disease op Shift-C (in plaats van Cure Disease). 34: Levitate op R (kost een Light Feather). 48: Prayer of Fortitude op Shift-X in een groep (uit een zeldzaam boek, Codex: Prayer of Fortitude, niet van de trainer; andere spelers kunnen je het boek verkopen; kost een Holy Candle).
 - Talents: Mind Flay (neemt toets 1 over), Holy Nova op Shift-1 en Inner Focus op F1, op z'n vroegst 20. Vampiric Embrace op Ctrl-3, 25. Penance op Shift-F1 en Silence op E (je **interrupt**: hij stopt de spell van een vijand), 30. Power Infusion op Q, Shadowform op Ctrl-1, Prayer of Mending op Ctrl-2, 40.]] },
 		{ "Beginnersfouten", [[
 - Healen in Shadowform. Geen enkele heal-spell werkt in Shadowform. Ga er eerst uit: druk nog eens op Ctrl-1.
@@ -401,19 +406,20 @@ Je **pet** is een demon die je oproept. Hij vecht naast je. De demonen leer je u
 - **F** = Life Tap (6): maakt een deel van je health tot mana.
 - **5** = Bane of Agony (8): je bane, een DoT.
 - **V** = Fear (8): je **CC**-toets. CC (crowd control) = een spell die een vijand een tijdje uit het gevecht haalt.
-- **4** = Drain Soul (10): gebruik hem om een vijand die XP geeft af te maken, en je krijgt een **Soul Shard**. Een Soul Shard is een klein item in je tassen. Je hebt er een nodig om de meeste demonen op te roepen (alle behalve de Imp) en om een Healthstone of Soulstone te maken. Grijze (te makkelijke) vijanden geven geen shard. Drain Soul kan ook een shard geven terwijl hij de vijand nog pijn doet. Shards stapelen niet: elk neemt een eigen plek in je tas, dus hou er 2 of 3.
-- Create Healthstone (10, kost een Soul Shard) komt op blok D. Je healthstone staat dan op **Shift-T**, net als bij elke class.
+- **4** = Drain Soul (10): gebruik hem om een vijand die XP geeft af te maken, en je krijgt een **Soul Shard**. Een Soul Shard is een klein item in je tassen. Je hebt er een nodig om de meeste demonen op te roepen (alle behalve de Imp) en om een Healthstone of Soulstone te maken. Grijze (te makkelijke) vijanden geven geen shard. Drain Soul kan ook een shard geven terwijl hij de vijand nog pijn doet. Shards stapelen niet: elk neemt een eigen plek in je tas, dus hou er 2 of 3. Een **soul bag** past alleen shards: volgens de gidsen krijg je een Small Soul Pouch (14 plekken) uit de Succubus/Incubus-quest op level 20 en een Box of Souls (16 plekken) uit de Felhunter-quest op level 30, en past een soul bag in je reagent bag-plek.
+- Create Healthstone (10, kost een Soul Shard) komt op blok D. Je healthstone staat dan op **Shift-T**, net als bij elke class. Je kunt healthstones aan vrienden geven: deel ze uit vóór een dungeon. Een speler kan er maar één van elke soort dragen.
 - **Shift-E** = je race-spell (bijvoorbeeld Blood Fury voor een Orc, Will of the Forsaken voor een Undead).]] },
 		{ "Simpele volgorde", [[
 Demon erbij (blok D; alle behalve de Imp hebben een Soul Shard nodig), stuur hem dan op de vijand af (Ctrl-1). Corruption (2), Bane of Agony (5), Immolate (3), dan Shadow Bolt (1). Weinig mana? Life Tap (F). Weinig health? Drain Life (C, vanaf 14).]] },
 		{ "Wat er later komt", [[
 - 12: Health Funnel op F2 (healt je demon). 14: Drain Life op C (je eigen grote heal).
-- 16: Unending Breath op Shift-R. 18: Searing Pain (blok D), en Create Soulstone (kost een Soul Shard; niet op het blok, zet hem zelf op je eigen balk).
+- 16: Unending Breath op Shift-R. 18: Searing Pain (blok D), en Create Soulstone (kost een Soul Shard; niet op het blok, zet hem zelf op je eigen balk). Gebruik de soulstone op een vriend: gaat hij binnen 30 minuten dood, dan kan hij ter plekke weer tot leven komen. Je kunt er elke 30 minuten een gebruiken.
 - Ritual of Summoning haalt een groepslid naar je toe: jij en 2 helpers klikken op het portaal, en het kost 1 Soul Shard. In Forever roepen de meeting stones niemand op, dus in een groep wordt er vaak om gevraagd. Curse of Tongues gebruik je zelden. Geen van beide staat op het blok: zet ze op je eigen balk.
 - 20: Rain of Fire op Shift-1 (raakt meerdere vijanden), Demon Armor op Shift-Z, Curse of the Elements op Shift-V.
-- 28: Banish op Shift-Q. 30: Hellfire op Shift-2. 32: Shadow Ward op Z (vangt shadow-schade op; cooldown 30 seconden).
+- 28: Banish op Shift-Q. 30: Hellfire op Shift-2, en Subjugate Demon (niet op het blok): een vijandige demon vecht tot 5 minuten lang voor jou; kost een Soul Shard. 32: Shadow Ward op Z (vangt shadow-schade op; cooldown 30 seconden).
+- 40: Summon Felsteed (class-quest): je eigen paard. Sinds 9 nov leert die quest je ook Apprentice Riding (Blizzard). Deed je hem daarvoor? Roep de Felsteed één keer op.
 - 40: Howl of Terror op Shift-F (geeft meerdere vijanden fear). 42: Death Coil op X (een horror, zoals fear, en een heal; cooldown 2 minuten).
-- 48: Soul Fire op Q (je grootste klap; kost een Soul Shard; cast van 6 seconden; cooldown 1 minuut). 50: Inferno op F3. 60: Bane of Doom op F1.
+- 48: Soul Fire op Q (je grootste klap; kost een Soul Shard; cast van 6 seconden; cooldown 1 minuut). 50: Inferno op F3. 60: Bane of Doom op F1. 60: de Dreadsteed-quest ("Dreadsteed of Xoroth"): een sneller paard, en sinds 25 nov leert die je ook Journeyman Riding (Blizzard).
 - Talents: Shadowburn op Shift-4 (kost een Soul Shard), Amplify Curse op Shift-3, Demonic Sacrifice op Shift-C, op z'n vroegst 20. Curse of Exhaustion op R (vertraagt de vijand, zodat je bij hem weg kunt blijven), Fel Domination op Shift-F1 (roep snel een demon op), 25. Siphon Life op F4 (een DoT die jou healt), Soul Link op Shift-X, 30. Conflagrate (25), Bane of Havoc (30), Wrack (40) en Incinerate (40), allemaal op z'n vroegst, komen op blok D.]] },
 		{ "Beginnersfouten", [[
 - Een demon oproepen zonder Soul Shard. Alle demonen behalve de Imp kosten er een. Gebruik Drain Soul (4) om vijanden die XP geven af te maken.
@@ -421,7 +427,8 @@ Demon erbij (blok D; alle behalve de Imp hebben een Soul Shard nodig), stuur hem
 - Health Funnel (F2) indrukken om jezelf te healen. Hij healt je demon. Je eigen heal is Drain Life (C).
 - Banish (Shift-Q) op een gewone vijand. Hij werkt alleen op demons en elementals.
 - Bane of Doom (F1) op een speler. Hij kan niet op spelers gecast worden.
-- Je wand missen. Shoot staat niet op het blok. Sleep hem zelf uit je spellbook naar je eigen balk.]] },
+- Je wand missen. Shoot staat niet op het blok. Sleep hem zelf uit je spellbook naar je eigen balk.
+- Fear (V) op een vijand vlak bij een andere groep. Een vijand met fear rent weg, en hij kan andere vijanden in lopen en die meenemen. Let op waar hij heen rent. Curse of Recklessness (blok D) zorgt dat hij niet meer vlucht.]] },
 	},
 	-- Per rol (16 nov 2026), zelfde vorm als ROLES in Modules/ForeverHowToPlay.lua: zelfde band, zelfde volgorde.
 	ROLES = {

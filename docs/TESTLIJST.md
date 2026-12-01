@@ -25,6 +25,17 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 1 dec — FOREVER How to play: extra uitleg Warlock, Paladin, Mage, Priest (`/reload`)
+
+- [ ] MH-venster → How you play, op een Warlock: bij Drain Soul staat iets over de soul bag; bij 40 de Felsteed met
+  Apprentice Riding; bij 60 de Dreadsteed. Onderaan een fout over Fear.
+- [ ] Op een Paladin: Judgement en Hammer of Justice zeggen "10 yards"; bij 40 Plate Mail bij de trainer.
+- [ ] Op een Mage: Polymorph zegt Beasts/Humanoids/Critters; Conjure Water zegt "2 per cast"; Blink zegt "the direction
+  you face"; onderaan "Immune".
+- [ ] Op een Priest: Power Word: Shield noemt "rage"; Fear Ward legt uit wat hij doet.
+- [ ] Bovenaan ("Before you start"): de mana-regel van 5 seconden.
+- [ ] In het spel nameten (staat als "de gidsen zeggen"): past een soul bag in je reagent bag-plek?
+
 ## 1 dec — FOREVER What is what: 7 nieuwe onderwerpen (`/reload`)
 
 - [ ] MH-venster → What is what: onderaan staan "Finding a group", "Level colours", "Bags", "Mail and plate at level 40",
