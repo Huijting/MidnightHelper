@@ -281,7 +281,10 @@ end
 --- { item, name, have, state = "red" | "low" | "ok", key = Find category or nil, kind = "shard" | "reagent" | "ammo" }
 --- red = none (ammo: under one stack, 200); low = under LOW (5). AFGELEID limits, MH's own choice.
 local SOUL_SHARD = 6265 -- ItemSparse wowf 70862, docs/forever/CLIENT_NAMES_FOREVER_2026-11-07.md
-local MADE_SUPPLIES = { ROGUE = { { 2094, 5530 } } } -- { spell, item }
+-- { spell, item }. 1 Dec 2026 (Sparring 01-12 for Rob, vaste ja): also Shaman Water Breathing 131 -> Shiny Fish Scales
+-- 17057 and Water Walking 546 -> Fish Oil 17058 (SpellReagents wowf 71139, GEMETEN by mh-research 1 Dec): no vendor sells
+-- them (drops, skinning, fishing; GATEN_SHAM_DRUID_2026-12-01.md), so no seller click either.
+local MADE_SUPPLIES = { ROGUE = { { 2094, 5530 } }, SHAMAN = { { 131, 17057 }, { 546, 17058 } } }
 function ns.ForeverClassSupplies()
 	if not ns.IsForeverClassVendLineOn() then
 		return {}
@@ -299,7 +302,7 @@ function ns.ForeverClassSupplies()
 		out[#out + 1] = { item = n.item, name = ItemName(n.item) or ("#" .. n.item), have = n.have,
 			state = (n.have == 0 and "red") or (n.have < LOW and "low") or "ok", key = key, kind = "reagent" }
 	end
-	-- Reagents you make yourself (no seller, so not in FOREVER_CLASS_REAGENTS, whose lines name the nearest seller):
+	-- Reagents you make or find yourself (no seller, so not in FOREVER_CLASS_REAGENTS, whose lines name the nearest seller):
 	-- only on this line, without a click. Blind 2094 -> Blinding Powder 5530 (SpellReagents wowf 71139, GEMETEN 1 Dec).
 	for _, x in ipairs(MADE_SUPPLIES[token or ""] or {}) do
 		if Knows(x[1]) then

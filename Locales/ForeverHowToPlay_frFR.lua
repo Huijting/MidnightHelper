@@ -19,7 +19,7 @@ ns.FOREVER_HOWTOPLAY_L.frFR = {
 - **Mana** : c'est la barre bleue sous ta vie. La plupart des sorts coûtent du mana. Quand elle est vide, tu ne peux plus lancer de sorts. Ton mana ne revient tout seul que si tu n'as lancé aucun sort depuis environ 5 secondes. C'est pour ça que les guides disent : peu de mana, utilise ta baguette un moment.
 - **Cooldown** = le temps d'attente avant de pouvoir relancer un sort.
 - Touches fixes, les mêmes pour chaque classe : **T** = potion, **Shift-T** = Pierre de soins, **G** = bijou.
-- **Potions de soins :** dans Forever, tu peux les fabriquer avec les **Premiers soins**, pas seulement des bandages. Le maître des Premiers soins t'apprend les recettes.]] },
+- **Potions de soins :** dans Forever, tu peux les fabriquer avec le **Secourisme**, pas seulement des bandages. Le maître de Secourisme t'apprend les recettes.]] },
 		-- The Great Outdoors = Wowhead quest 95998 frFR (measured)
 		{ "Camping", [[
 - Le **camping** n'est pas un métier. Chaque métier peut fabriquer un **élément de camp**. La Cuisine fabrique le feu.
@@ -35,7 +35,7 @@ ns.FOREVER_HOWTOPLAY_L.frFR = {
 - Alchimie : **Puits de mana** = du mana toutes les 5 secondes. Conflit avec Bénédiction de sagesse.
 - Minage : **Magnétite** = puissance d'attaque en mêlée. Conflit avec Bénédiction de puissance.
 - Pêche : **Bocal à poisson** = toutes les caractéristiques. Conflit avec Bénédiction des rois.
-- Premiers soins : **Trousse de premiers soins** = Endurance. Conflit avec Mot de pouvoir : Robustesse.
+- Secourisme : **Trousse de premiers soins** = Endurance. Conflit avec Mot de pouvoir : Robustesse.
 - Couture : **Bannière de faction** = Esprit, seulement pour ta propre faction. Conflit avec Esprit divin.
 - Enchantement : **Luth enchanté** = armure, toutes les caractéristiques et résistances. Conflit avec Marque du fauve.
 - Travail du cuir : **Tente du camp** = repose-toi 30 secondes près d'elle pour plus d'XP de repos, une fois par heure.
@@ -46,7 +46,7 @@ ns.FOREVER_HOWTOPLAY_L.frFR = {
 		{ "Points d’héritage", [[
 - Les **Points d’héritage** se gagnent pour tout ton compte : 65 défis, 1 point chacun. Chaque personnage dépense ses propres points, jusqu'à 16 pour l'instant.
 - **Comment les gagner :** une classe qui atteint 25, 45 et 60 pour la première fois. Alchimie, Forge, Enchantement, Ingénierie, Travail du cuir et Couture à 150, 225 et 300. Quelques-uns de plus pour le JcJ, les donjons, les raids et l'exploration.
-- Les métiers de récolte, la Cuisine, les Premiers soins et la Pêche ne donnent aucun point.
+- Les métiers de récolte, la Cuisine, le Secourisme et la Pêche ne donnent aucun point.
 - La fenêtre s'ouvre avec ton premier point. Pour la plupart des joueurs, c'est au niveau 25.
 - **Dépenser :** appuie sur le bouton **Héritage** dans la barre de menu. Il y a trois arbres : **Métiers**, **Aventure** et **Ingéniosité**. Chaque rang coûte 1 point.
 - La **colonne 2** s'ouvre après 5 points dans cet arbre, la **colonne 3** après 10.
@@ -234,7 +234,7 @@ Aspect du singe actif (dès 4, bloc D) jusqu'à ce que tu aies Aspect du faucon.
 	},
 	WARRIOR = {
 		{ "Ce qu'il fait", [[
-Le Guerrier se bat au corps à corps avec une arme. Il a trois postures et, à partir du niveau 10, il peut tanker. Il ne se soigne pas lui-même, sauf avec Ivresse de la victoire (niveau 20). Entre les combats, mange et utilise des bandages (apprends les Premiers soins).
+Le Guerrier se bat au corps à corps avec une arme. Il a trois postures et, à partir du niveau 10, il peut tanker. Il ne se soigne pas lui-même, sauf avec Ivresse de la victoire (niveau 20). Entre les combats, mange et utilise des bandages (apprends le Secourisme).
 Le Guerrier a de la **Rage** au lieu du mana. Tu gagnes de la Rage quand tu frappes et quand tu es frappé. Un coup raté ou esquivé ne donne pas de Rage. Hors combat, ta Rage redescend lentement à 0.]] },
 		{ "Postures", [[
 Une **posture** est une façon de se battre que tu actives avec une touche. Tu es toujours dans une posture. Certains sorts ne marchent que dans une ou deux postures. Les touches de MH changent toutes seules : dans une autre posture, la même touche lance un autre sort. Si une touche n'a rien pour ta posture, elle ne fait rien (pas d'erreur).
@@ -276,7 +276,7 @@ Posture de combat active (Ctrl-1), Cri de guerre (Shift-X). Charge (R) pour entr
 		{ "Ce qu'il fait", [[
 Le Voleur se bat au corps à corps avec des coups rapides. Il peut s'approcher des ennemis sans être vu, et il a beaucoup de moyens d'arrêter un ennemi pendant un moment.
 Le Voleur a de l'**Énergie** au lieu du mana. L'Énergie se remplit toute seule, et vite : une barre vide est de nouveau pleine en 10 secondes environ.
-Le Voleur ne se soigne pas lui-même. Entre les combats, mange et utilise des bandages (apprends les Premiers soins). Tu n'as pas besoin d'eau.]] },
+Le Voleur ne se soigne pas lui-même. Entre les combats, mange et utilise des bandages (apprends le Secourisme). Tu n'as pas besoin d'eau.]] },
 		{ "Camouflage et coups de grâce", [[
 **Camouflage** (niveau 1, Shift-R) te rend difficile à voir. Tu avances plus lentement : à mi-vitesse au début, un peu moins lentement à partir de 20, 40 et 60. Certaines attaques ne marchent que depuis le Camouflage : ce sont tes **ouvertures**, le premier coup d'un combat. En Camouflage, les touches de MH changent toutes seules :
 - **1** devient Garrot (14), **2** devient Embuscade (18), **V** devient Coup bas (26), **Shift-Q** devient Assommer (10), **F** devient Vol à la tire (4).

@@ -17,6 +17,29 @@ dan Warlock/Paladin/Mage/Priest-gaten, Warrior/Rogue, Shaman/Druid. Find-categor
 Riding trainer) na de tekstrondes. Growl-waarschuwing naar Forever = keuze voor Rob (PetTauntProbe.lua staat NIET in
 de Forever-toc, GEMETEN).
 Stand (bijwerken bij elke commit):
+- ✅ (Bouwchat 01-12 (4), Sparrings volgorde na Robs go "tot je echt helemaal niet meer verder kan"):
+  - Shaman Water Breathing 131 → Shiny Fish Scales 17057 en Water Walking 546 → Fish Oil 17058 in MADE_SUPPLIES
+    (ForeverClassVendors.lua): reagent-regel zonder verkoper-klik. forever_classvendors.py leest nu BaseLevel of
+    SpellLevel (was alleen BaseLevel = 0 voor die twee).
+  - frFR ForeverHowToPlay: "Premiers soins" → "Secourisme" (SkillLine 129/2942 frFR, GEMETEN; de andere frFR-bestanden
+    hadden het al goed). Itemnaam "Trousse de premiers soins" ongemoeid. Sweep van alle beroepsnamen (mh-sweep, 14 beroepen × 6
+    talen, SkillLine 71139): deDE/esMX/ptBR/ruRU 0 verschillen; frFR Ingénierie al goed. OPEN, niet aangepast: esES
+    heeft per beroep TWEE SkillLines: 182 "Botánica" + 2944 "Herboristería", 197 "Costura" + 2948 "Sastrería"
+    (GEMETEN); het pack gebruikt meest de tweede. Welke het esES-beroepenvenster toont = niet gemeten (in-game:
+    GetProfessionInfo-naam op een esES-client). frFR 129 én 2942 = "Secourisme", dus daar was het zeker.
+  - Earth Shock rank 1 als goedkope interrupt: alleen testpunt (TESTLIJST 1 dec), nog niets gebouwd.
+- 📋 OPEN, KLAAR VOOR EEN OPVOLGER (Sparrings volgorde):
+  1. Lijst 7 punt 1: pijl naar pet-/demon-/portal-trainers + Find-categorieën. ForeverTrainer.lua r.~1150
+     `not node.kind` en ForeverTrainerSpots.lua (kop: "Pet/demon/portal trainers left out") slaan ze over. Aanpak:
+     eigen lijst met npc-id's + plek (Wowhead Forever-tooltip via `run gamedata npc <id> --game forever`, Zygor als
+     controle; coördinaat-regel), dan een `kind` per rij en de pijl/Find laten kiezen op class-behoefte (Hunter →
+     pet trainer, Warlock → demon trainer, Mage → portal trainer van je eigen stad). ID's: portal 2485, 2489, 4165,
+     5958, 2492, 5957; demon: de 8 namen in How to play WARLOCK "Your demon" (o.a. 6376, 12776, 5749); pet A 2879,
+     10090, 10089, 258930, 2878; H 3688, 10086, 10088.
+  2. Lijst 7 punt 2 en 3: Troll-warlock-ketens 20/30/40 (MHQ r.325-328 sluit uit; Spoken SP:1326 quest 1507 hele
+     Horde, SP:4805 quest 98575) en Skyborne-druid Child of Nature (H 94911, A 94912) → Moonglade 94913/94914: eerst
+     meten (mh-research), dan bouwen onder de vaste ja.
+  Controlerondes per class: later (Sparring), niet vandaag.
 - ✅ STAP 4 GEBOUWD (Bouwchat 01-12 (4)): Warrior/Rogue/Shaman/Druid-gaten + COMMON "healing potions via First Aid" in
   ForeverHowToPlay.lua (korte blokken), uit `C:\Users\RobHu\Tools\verhuizing\GATEN_WAR_ROGUE_2026-12-01.md` en
   `...\GATEN_SHAM_DRUID_2026-12-01.md`. Fout gerepareerd: Rogue "You move at half speed" gold alleen rank 1 (DB2

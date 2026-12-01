@@ -25,6 +25,15 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 1 dec — FOREVER kleine dingen: Shaman-reagents, Secourisme, Earth Shock rank 1 (`/reload`)
+
+- [ ] Shaman die Water Breathing (22) of Water Walking (28) kent: in Do this now staat onderin ook Shiny Fish Scales of
+  Fish Oil met het aantal in je tassen. Klikken doet niets (geen verkoper: je vindt ze zelf).
+- [ ] Franse client (als iemand die heeft): How to play zegt "Secourisme", niet "Premiers soins".
+- [ ] Shaman, IDEE om te testen (nog niet gebouwd): een macro met `/cast Earth Shock(Rank 1)`. Stopt die een spell net
+  zo goed als de gewone Earth Shock-toets? Hij kost 30 mana in plaats van veel meer. Zo ja: dan kan MH dat als optie
+  aanbieden (gidsen Tiqqle 22 nov en Nicktew 15 nov raden het aan).
+
 ## 1 dec — FOREVER How to play: extra uitleg Warrior, Rogue, Shaman, Druid (`/reload`)
 
 - [ ] Bovenaan ("Before you start"): healing potions maak je met First Aid.

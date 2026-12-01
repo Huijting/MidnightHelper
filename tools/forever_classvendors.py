@@ -134,7 +134,9 @@ def reagents(b):
     sr = {}
     for r in fr.rows(b, "SpellReagents"):
         sr[I(r["SpellID"])] = (I(r.get("Reagent_0")), I(r.get("ReagentCount_0")))
-    lv = {I(r["SpellID"]): I(r.get("BaseLevel")) for r in fr.rows(b, "SpellLevels")}
+    # 1 Dec 2026: BaseLevel is 0 for some spells (Water Breathing 131, Water Walking 546: real level 22/28 in
+    # SpellLevel), as tools/forever_spellsource.py already handles. Same rule here.
+    lv = {I(r["SpellID"]): (I(r.get("BaseLevel")) or I(r.get("SpellLevel"))) for r in fr.rows(b, "SpellLevels")}
     names = {I(r["ID"]): r["Name_lang"] for r in fr.rows(b, "SpellName")}
     out, bad = {}, []
     for cls, groups in SPELLS.items():
