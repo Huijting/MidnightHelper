@@ -53,9 +53,11 @@ Stand (bijwerken bij elke commit):
 - VOLGENDE: rest van lijst 2-7 (Hunter-woorden meten, Warlock/Paladin/Mage/Priest-gaten …). Oud: Algemeen 1 (Do this now-regel op 40 + Find-categorie "Riding trainer"). Onderzoek loopt
   (mh-research, 1 dec middag): rapporten komen in `C:\Users\RobHu\Tools\verhuizing\F4_undead_charger_2026-12-01.md`
   en `...\RIDING40_2026-12-01.md` — eerst daar kijken, niet opnieuw laten zoeken.
-- Open (vóór de controleronde Hunter, Sparring): meet de 4 ongemeten woorden in de Hunter-teksten per taal: "dazed"
-  en "meeting stone" (GlobalStrings of spell/object-naam in DB2), Xao'tsu en de de/fr-NPC-namen (Wowhead Forever met
-  locale of Creature-DB2; let op: Creature-DB2 Forever heeft alleen 189 pet-rijen).
+- ✅ GEMETEN (Bouwchat 01-12 (2), 1 dec) de 4 woorden: "Dazed" = SpellName 15571 per taal (de Benommen, fr Hébétement,
+  es/esMX Atontado: klopten; ptBR "tonto" → "Estonteado", ruRU "головокружение" → «Замедление»). "Meeting stone" =
+  GlobalStrings ERR_MEETING_STONE_* (de/fr/pt/ru klopten; esES+esMX "piedras" → "rocas de encuentro"). Pet-trainers
+  + Präriewolfalpha per taal (Wowhead Forever) en 9 plaatsnamen (AreaTable 71139): alles klopte behalve ruRU
+  Xao'tsu → "Ксао'цу". Klaar voor de controleronde Hunter (releasepoort).
 - F3 gedaan (Engels + vertaling in deze ronde): teleports/portals van de Portal Trainer van die stad (Wowhead Forever
   3567→Thuul 5958, 3561→Larimaine Purdue 2485, GEMETEN; class trainer niet = AFGELEID, testpunt). Code: LearnNow
   plakt FHOWTO_EARLY_PORTAL_FMT met de stadsnaam uit C_Map.GetAreaInfo (PORTAL_AREA). F4 (Undead Charger) nog open.

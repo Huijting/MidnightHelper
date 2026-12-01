@@ -418,7 +418,7 @@ Saca al demonio (bloque D; todos menos el Diablillo necesitan un Fragmento de al
 		{ "Lo que llega después", [[
 - 12: Cauce de salud en F2 (cura a tu demonio). 14: Drenar vida en C (tu propia gran cura).
 - 16: Aliento inagotable en Shift-R. 18: Dolor abrasador (bloque D), y Crear piedra de alma (cuesta un Fragmento de alma; no está en el bloque, ponlo tú mismo en tu propia barra).
-- Ritual de invocación trae a un miembro del grupo hasta ti: haces clic en el portal junto con 2 ayudantes, y cuesta 1 Fragmento de alma. En Forever las piedras de encuentro no invocan a nadie, así que en grupo te lo pedirán seguido. Maldición de las lenguas se usa poco. Ninguno de los dos está en el bloque: ponlos en tu propia barra.
+- Ritual de invocación trae a un miembro del grupo hasta ti: haces clic en el portal junto con 2 ayudantes, y cuesta 1 Fragmento de alma. En Forever las rocas de encuentro no invocan a nadie, así que en grupo te lo pedirán seguido. Maldición de las lenguas se usa poco. Ninguno de los dos está en el bloque: ponlos en tu propia barra.
 - 20: Lluvia de Fuego en Shift-1 (golpea a varios enemigos), Armadura demoníaca en Shift-Z, Maldición de los Elementos en Shift-V.
 - 28: Desterrar en Shift-Q. 30: Llamas infernales en Shift-2. 32: Resguardo contra las Sombras en Z (absorbe daño de sombras; reutilización de 30 segundos).
 - 40: Aullido de terror en Shift-F (da miedo a varios enemigos). 42: Espiral de la muerte en X (un horror, como el miedo, y una cura; reutilización de 2 minutos).

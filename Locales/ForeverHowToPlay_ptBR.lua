@@ -209,7 +209,7 @@ Aspecto do Macaco ligado (a partir do 4, bloco D) até você ter Aspecto do Falc
 - 10: seu ajudante (veja "Seu ajudante"). Quer outro animal depois? Primeiro deixe o seu ajudante no estábulo com um Mestre de Estábulo (Dispensar Ajudante não basta).
 - 12: Tiro Distrativo no F (faz o inimigo atacar você), Curar Ajudante no F2 (cura seu ajudante), Cortar Asas no Shift-F.
 - 16: Armadilha Imolante no Shift-2, Mordida de Mangusto no Shift-C (só depois de você se esquivar). 18: Tiro Múltiplo no Shift-1.
-- 20: Tiro Certo no 4 (seu tiro grande), Aspecto do Guepardo no R (correr rápido; só para viajar: se algo atingir você, fica tonto por 4 segundos), Desvencilhar no Z, Armadilha Congelante no V.
+- 20: Tiro Certo no 4 (seu tiro grande), Aspecto do Guepardo no R (correr rápido; só para viajar: se algo atingir você, fica Estonteado por 4 segundos), Desvencilhar no Z, Armadilha Congelante no V.
 - O rastreamento (a partir do 1, mais tipos depois) mostra inimigos no seu minimapa. Só um rastreamento pode estar ligado por vez.
 - 26: Tiro Rápido no Q. 30: Fingir de Morto no X (levante-se de novo em até 6 minutos, senão você morre de verdade), Aspecto da Fera (bloco D; um Caçador de Sobrevivência tem ele numa tecla). 34: Armadilha Explosiva assume o Shift-2.
 - As quatro armadilhas compartilham um tempo de recarga de 30 segundos.]] },
