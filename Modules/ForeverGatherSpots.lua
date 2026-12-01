@@ -269,7 +269,25 @@ Draw = function()
 		end)
 	end
 	local api, stitched = OM()
+	-- 1 Dec 2026 (Rob: dots on the minimap, none on Blizzard's world map, also without OpenMap): Blizzard's map canvas
+	-- holds its own frames (detail layers, pins) at levels well above the canvas; a fixed +20 can sit under the map art
+	-- (AFGELEID: the cause; /mh gather prints the numbers). So: above the highest frame on the canvas, measured each draw.
 	local level = (canvas:GetFrameLevel() or 1) + 20
+	if canvas.GetChildren then
+		local kids = { canvas:GetChildren() }
+		local top = 0
+		for _, k in ipairs(kids) do
+			if k ~= overlay and k.GetFrameLevel then
+				local l = k:GetFrameLevel() or 0
+				if l > top then
+					top = l
+				end
+			end
+		end
+		VIEW.top = top
+		level = math.max(level, top + 10)
+	end
+	level = math.min(level, 9000)
 	if stitched and api.ArtTopLevel then
 		local ok, top = pcall(api.ArtTopLevel)
 		if ok and type(top) == "number" then
@@ -299,9 +317,11 @@ Draw = function()
 	local maps = (ns.db.foreverGather and ns.db.foreverGather.maps) or {}
 	local w, h = canvas:GetWidth() or 0, canvas:GetHeight() or 0
 	if w <= 0 or h <= 0 then
-		VIEW.why = "the canvas has no size yet"
+		VIEW.why = "the canvas has no size yet (tried again in a moment)"
+		shownMap = nil -- the OnUpdate check draws again a quarter second later instead of never
 		return
 	end
+	VIEW.level, VIEW.w, VIEW.h = overlay:GetFrameLevel(), w, h
 	local size = math.max(6, w / 140)
 	local i = 0
 	local function Put(k, x, y)
@@ -556,6 +576,14 @@ function ns.ForeverGatherSlash(arg)
 	print(("  OpenMap: %s%s"):format(api and "loaded" or "not loaded",
 		api and (stitched and ", showing its stitched map" or ", showing Blizzard's map") or ""))
 	print(("  world map: draws on |cffffff78%s|r, %d dots last time (%s)"):format(VIEW.mode, VIEW.drawn, VIEW.why))
+	print(("  world map layer: canvas %s x %s, canvas level %s, highest frame on it %s, our layer %s, shown %s"):format(
+		tostring(VIEW.w), tostring(VIEW.h), tostring(canvas and canvas.GetFrameLevel and canvas:GetFrameLevel()),
+		tostring(VIEW.top), tostring(VIEW.level), tostring(overlay and overlay:IsShown())))
+	local d1 = dots[1]
+	if d1 and d1.IsShown and d1:IsShown() and d1.GetPoint and d1.GetWidth then
+		local _, _, _, ox, oy = d1:GetPoint(1)
+		print(("  first dot at %.0f, %.0f on the canvas, size %.0f"):format(ox or -1, oy or -1, d1:GetWidth() or -1))
+	end
 	if mini then
 		pcall(MiniDraw)
 	end

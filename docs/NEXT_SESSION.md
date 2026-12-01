@@ -5,6 +5,15 @@
 meer vijanden, When needed, class-quest-regel), pijl volgt de keten, trainer-melding (Cat Form → Shred), Train all tweede
 klik, beroepen-tools één keer. CurseForge → project → Description → Markdown → alles vervangen → opslaan.
 
+## ▶▶▶ 1 dec (Bouwchat 01-12): FOUT geen stipje op Blizzards wereldkaart — reparatie + diagnose (`/reload`; geen tag)
+
+Rob: minimap-stipjes ✅; op de grote kaart geen stipje, ook met OpenMap uit. Oorzaak NIET gemeten; twee kandidaten in
+de code: (1) onze laag op canvas-level +20 onder Blizzards eigen kaartlagen (AFGELEID), (2) `shownMap` werd gezet
+vóór de maatcontrole, dus een canvas zonder maat werd nooit opnieuw getekend. Beide gerepareerd: laag = hoogste frame
+op het canvas +10 (gemeten bij elk tekenen, max 9000); zonder maat → `shownMap = nil` → OnUpdate probeert opnieuw.
+`/mh gather` toont nu canvasmaat, canvas-level, hoogste frame, onze laag, en de positie van het eerste stipje.
+Offline 9/9 + 10/10. Rob: stappen in TESTLIJST ("Wereldkaart, ronde 3").
+
 ## ▶▶▶ 1 dec (Bouwchat 01-12): verzamelplekken ook op OpenMap en de minimap (`/reload`; geen tag)
 
 Rob: onthouden werkt (screenshot: node 1619 op 1411). Stipje niet gezien: *"Ik gebruik OpenMap … ook op de minimap

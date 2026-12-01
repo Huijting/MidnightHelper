@@ -53,6 +53,13 @@ Het tekenen op de kaart is NIET offline te testen.
       blijven werken."*): zet OpenMaps aaneengesloten kaart even uit (zijn eigen schakelaar, of de addon uit + herstart),
       druk M en ga naar Durotar: het groene stipje van vanochtend (51.3, 72.9) staat er meteen. `/mh gather` zegt dan
       "world map: draws on Blizzard".
+- [ ] **Wereldkaart, ronde 3** (Rob na 7e17c8b: *"ik zag ze nog steeds niet op de grote map komen. Ook met open map
+      afgesloten."*). Reparatie: de stipjes-laag ligt nu boven de hoogste laag van Blizzards kaart (zelf gemeten), en een
+      kaart zonder maat wordt opnieuw geprobeerd. Stappen: `/reload` → OpenMap uit → M → klik naar **Durotar** (niet
+      Kalimdor) → laat de kaart OPEN en typ `/mh gather`. Meld de regels "world map: …", "world map layer: …" en
+      "first dot at …". Zie je het stipje op 51.3, 72.9?
+- [x] **Minimap**: stipjes komen op de minimap. ✅ Rob 1 dec (via Sparring): *"Toen zag ik de groene stipjes wel op een
+      minimap komen."* (Het blijven-staan bij lopen/zoomen hieronder nog niet apart gemeld.)
 - [ ] **Minimap**: sta vlak bij die plek. Een klein groen stipje op de minimap, op de goede plek. Loop eromheen: het
       stipje blijft op het kruid staan. `/mh gather` zegt "minimap: N dots (…zoom…, north up/rotating…)".
 - [ ] Als je de minimap laat draaien (Interface-optie "Rotate Minimap"): staat het stipje nog op de goede plek als je je
