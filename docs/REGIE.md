@@ -10,10 +10,10 @@ leest dit eerst en werkt het aan het eind bij. Plan: `docs/PLAN_WERKWIJZE_2026-1
 
 ## 0. Laatste verslag
 
-- [2026-12-01] 🎬 **Regie** (cloud-ronde, ochtend) — Raakt Rob: 12.1.7 "Echoes of the Worldcore" is vandaag live (build 71138 op de live-tak, gemeten door de API-, PTR- en data-wachter; ik zelf niet in Blizzards bron). De content-wachter meldt 3 punten [RAAKT ONS]: de Omnium Folio-rune-UI mist de 2 nieuwe runen, `OMNIUM_INTRO` zegt nog "five rows" in 8 talen, en de campagne "Return to Dornogal" (6210) staat niet in `CampaignLeadIn.lua`. 5.14.0 staat sinds 30 nov op CurseForge (tag `v5.14.0` = `.toc` 5.14.0, `bfc36c0`); de site draait erop (`built_from.json` = `v5.14.0`, laatste site-push 30 nov 23:02 +0100, `8f7bd1f5`, ~6 uur oud). `BOUW_VRAAG.md` "## Open": "(geen)".
-  Scheef: NIEUW (a) `NEXT_SESSION.md` is 1965 regels, grens 1500; (b) nachtcontrole 1 dec: C1 NIET GEDRAAID (HTTP 429 van GitHub), snapshot loopt mogelijk achter (ptr 71087 -> 71138); C2 0 nakijken, blinde vlek 804 (was 776); (c) de 3 [RAAKT ONS]-punten hierboven. AF herkend: draaiboek zegt nu "GEMETEN" voor de datum 1/2 dec (`8bc067c`); site-briefje 193 regels, onder de grens; C2-punt `ForeverClassVendors.lua` weg (`ba77c36`). Blijft: 8 ideeënvoorstellen onbehandeld; Sunder Armor-rapport; Holy Paladin; Self Cast en Dual Spec niet in het spel gezien.
-  Wachters: alle vijf dagelijkse hebben een regel van 1 dec (commits 03:21-05:08 UTC); nachtcontrole = C1 niet gedraaid (zie Scheef). Ideeënbus liep zo 29 nov. Wacht op Rob: 4 punten.
-  Niet gelezen: de pc (lokale commits, helpers, recepten), CurseForge zelf, mail, wachters inhoudelijk (alleen kop en de 1 dec-regel), de 12.1.7-notes zelf, `docs/forever/` onderzoek; of de 5.14-functies in `TESTLIJST.md` allemaal staan; tabel 2 niet helemaal tegen `ls docs/*.md` gelegd (repo is ondiep, 250+ bestanden).
+- [2026-12-02] 🎬 **Regie** (cloud-ronde, ochtend) — Raakt Rob: 12.1.7 staat live (build 71240, API-wachter, nul [MOET GEFIKST]). De drie [RAAKT ONS]-punten van 1 dec zijn AF: Omnium-runen 6-7, "five rows" en campagne 6210 zitten in `e18955d9` (Rob, 1 dec 07:25, op `main`). De PTR-wachter meldt: 12.2 "Eclipse" is officieel onthuld, PTR opent 3 dec (gelezen: alleen de kop). 5.14.0 blijft de nieuwste tag (`bfc36c0` = `.toc` 5.14.0); sinds 1 dec 13:12 +0100 alleen Forever-werk op `main`, geen release.
+  Scheef: NIEUW (a) site-briefje is 205 regels, grens 200 (was 193); (b) laatste echte site-push 1 dec 07:36 +0100 (`80f8985`, pagina /patch/12-1-7/), daarna alleen #now (2 dec 05:33 UTC). AF herkend: `NEXT_SESSION.md` 1380 regels (gesplitst `08ad628`); de 3 content-punten (`e18955d9`); nachtcontrole 2 dec draaide wél (C1 0 nakijken). Blijft: snapshot loopt achter (live 12.1.5 -> 12.1.7), C2 blinde vlek 802 (gisteren 804); 8 ideeënvoorstellen; Sunder Armor; Holy Paladin; Self Cast en Dual Spec niet in het spel gezien.
+  Wachters: alle vijf dagelijkse + nachtcontrole hebben een regel van 2 dec (commits 03:22-05:08 UTC). Ideeënbus liep zo 29 nov. Wacht op Rob: 4 punten.
+  Niet gelezen: de pc (lokale commits, helpers, recepten), CurseForge zelf, mail, wachters inhoudelijk (alleen kop/regel van 2 dec), 12.2-bronnen, `docs/forever/`; of de nieuwste Forever-functies in `TESTLIJST.md` staan; tabel 2 niet bestand voor bestand tegen `ls` gelegd (alleen: nog 324 `docs/*.md`, geen nieuw bestand sinds 1 dec).
 
 De regisseur vervangt dit blok elke ronde door het nieuwe verslag. Eén verslag, niet een logboek: de vorige staat in git.
 
@@ -74,13 +74,13 @@ sinds 11 nov **`regisseur`** (`/regisseur` of "doe de regie-ronde"; doet hoofdst
 
 ## 3. Stand van het plan
 
-| # | wat | stand (GEMETEN 30 nov op `main`, alle rijen nagelopen) |
+| # | wat | stand (GEMETEN 2 dec op `main`, alle rijen nagelopen) |
 |---|---|---|
 | 1 | Toets (6 vragen) en ideeënlijst | ✅ af |
 | 2 | Prikbord en drie vaste woorden | ✅ af (`docs/SITE_SEIN.md`) |
 | 3 | Controles C1, C3, C5 | C1 en C3 ✅ in de lint. C5 ✅ gebouwd (`c9d3e66`, in `/mh selftest`). |
 | 4 | Controles C2 en C4 | ✅ gebouwd (`tools/data_check.py`). C4: 65 → 3 namen over (commit `f08366b`, Robs ja). |
-| 5 | Nachtcontrole en ideeënbus | ✅ draaien. Nachtcontrole 1 dec: C1 niet gedraaid (429), C2 0 nakijken. Ideeënbus liep zo 29 nov (3 voorstellen, `0450fac`). |
+| 5 | Nachtcontrole en ideeënbus | ✅ draaien. Nachtcontrole 2 dec: C1 en C2 0 nakijken. Ideeënbus liep zo 29 nov (3 voorstellen, `0450fac`). |
 | 5b | **De regisseur** (deel 8) | ✅ gebouwd 11 nov (`f34b15f`): routine en recept. Proefrun `c24bbe4` vond de drie testpunten. |
 | 6 | Recepten | niet begonnen |
 | 7 | `/mh selftest` + vensterlijst | ✅ gebouwd (`c9d3e66`); Robs selftest in Midnight schoon (`41675dd`). Forever-kant niet gemeten. |
@@ -98,16 +98,14 @@ sinds 11 nov **`regisseur`** (`/regisseur` of "doe de regie-ronde"; doet hoofdst
 
 | wat | gemeten | wie moet iets doen |
 |---|---|---|
-| 8 voorstellen van de ideeënbus (2 van 15 nov, 3 van 22 nov, 3 van 29 nov) staan nog onder "Voorstellen van de wachter" in `docs/IDEEEN.md` (kop r. 2113; voorstelkoppen r. 2124, 2148, 2175, 2195, 2217, 2245, 2271, 2294) | 30 nov, GEMETEN: awk op `^### ` na r. 2113 (8 koppen) | bouwchat: naar Open of Nee met reden |
-| Self Cast-waarschuwing: dicht in code (`a73bfb5`), maar **niet in het spel gezien** (zie lijst 4, punt 1; `TESTLIJST.md` r. 3502 e.v. staat nog open) | 30 nov, GEMETEN: `Core.lua:4762` `MACROS_WARN_SELFCAST_FMT` bestaat, `TESTLIJST.md` bevat "waarschuwing Self Cast Key" (1×); in het spel niet gezien | Rob of Cisca test; daarna gaat de rij weg |
-| `CLAUDE.md` is 324 regels (gisteren 324), lint [24] grens 350 | 1 dec, GEMETEN met `wc -l` (324) en `claude_limit = 350` (`tools/lint_addon.py:1835`) | niemand; blijf meten |
-| 🆕 `docs/NEXT_SESSION.md` is **1965 regels, grens 1500** (`CLAUDE.md` r. 190) | 1 dec, GEMETEN met `wc -l` | bouwchat: splitsen met `split_handoff --resplit` (proefrun eerst) |
-| **Blinde vlek:** de site-chat pusht alleen met Robs ja; laatste echte push 30 nov 23:02 +0100 (`8f7bd1f5`, overdracht; 5.14.0 live 8/8, `data/built_from.json` = `v5.14.0`, gelijk aan de nieuwste tag). Briefje 193 regels (grens 200). `drafts/BOUW_VRAAG.md` onder "## Open": "(geen)". Lokaal niet gepushte site-commits zie ik niet. | 1 dec, GEMETEN op `origin/main` van de site-repo | alleen het pc-recept ziet lokale commits |
-| Holy Paladin: Method.gg (13 okt) zegt Eternal Flame als hoofdbesteding, onze kaart `PLAYCARD_65_S3` zegt Word of Glory (`enUS.lua:1972`, spell 85673); Icy Veins zegt "of" | 30 nov GEMETEN: `enUS.lua:1972` gelezen; bron `CONTENT_WATCH.md` 30 nov overgenomen | Rob/Cisca in het spel; bouwchat past de kaart aan als dat klopt |
-| 🆕 Onbevestigd Forever-rapport (6 bronnen, niet Blizzard): Sunder Armor/Faerie Fire/Expose Armor nemen in dungeons amper pantser weg. Onze tips raden ze aan: `ForeverBlock_Warrior.lua:41`, `:102`, `ForeverHowToPlay.lua:512` (alle gelezen) | 30 nov, `CONTENT_WATCH.md` overgenomen (30 nov: niets nieuws); code-regels zelf gelezen (nog aanwezig), rapport niet getoetst | bouwchat: wachten op bevestiging of in het spel meten; nog niet aanpassen |
-| 🆕 Nachtcontrole 1 dec: **C1 niet gedraaid** (HTTP 429, GitHub-limiet); snapshot ptr 71087 vs. live ptr 71138, mogelijk achter. C2 blinde vlek 24 -> 290 (19 nov) -> 774 -> 775 -> 776 (30 nov) -> 804 (1 dec, +28), nog niet uitgezocht. | 1 dec, `NACHTCONTROLE.md` r. 75 overgenomen, zelf niet gemeten | bouwchat: `event_snapshot --write` en blinde vlek uitzoeken |
-| 🆕 12.1.7 is live (1 dec VS). Content-wacht 1 dec [RAAKT ONS]: Omnium Folio mist rune-rijen 6 en 7 (`OmniumFolioData.lua:123-130`), `OMNIUM_INTRO` zegt nog "five rows" (8 talen), "Return to Dornogal" (6210) niet in `CampaignLeadIn.lua`. Draaiboek is bijgewerkt (r. 7: datum GEMETEN). | 1 dec, `CONTENT_WATCH.md` r. 5648 overgenomen, zelf niet getoetst | bouwchat: de 3 punten; Rob beslist over de release |
-| **Dual Spec op Forever:** waarschuwing gebouwd 27 nov (`a508cda`: `FDONOW_DUALSPEC_BARS` `enUS.lua:6313`, `ForeverDoNow.lua:576`); spelersmelding zelf niet getoetst | 30 nov, GEMETEN: `FDONOW_DUALSPEC_BARS` `enUS.lua:6313`; in het spel niet gezien | Rob of Cisca test; daarna gaat de rij weg |
+| 8 voorstellen van de ideeënbus (2 van 15 nov, 3 van 22 nov, 3 van 29 nov) staan nog onder "Voorstellen van de wachter" in `docs/IDEEEN.md` (kop nu r. 2248; voorstelkoppen: 8 `### `-koppen na r. 2248; regelnummers verschoven) | 2 dec, GEMETEN: awk op `^### ` na r. 2248 (8 koppen) | bouwchat: naar Open of Nee met reden |
+| Self Cast-waarschuwing: dicht in code (`a73bfb5`), maar **niet in het spel gezien** (zie lijst 4, punt 1; `TESTLIJST.md` r. 3502 e.v. staat nog open) | 2 dec, GEMETEN: `Core.lua:4773` `MACROS_WARN_SELFCAST_FMT` bestaat, `TESTLIJST.md` bevat "waarschuwing Self Cast Key" (1×); in het spel niet gezien | Rob of Cisca test; daarna gaat de rij weg |
+| `CLAUDE.md` is 324 regels (gisteren 324), lint [24] grens 350; `NEXT_SESSION.md` 1380, grens 1500 (`CLAUDE.md` r. 190) | 2 dec, GEMETEN met `wc -l` (324) en `claude_limit = 350` (`tools/lint_addon.py:1835`) | niemand; blijf meten |
+| **Blinde vlek:** de site-chat pusht alleen met Robs ja; laatste echte push 1 dec 07:36 +0100 (`80f8985`; 5.14.0 live sinds 30 nov, `data/built_from.json` = `v5.14.0`, gelijk aan de nieuwste tag). 🆕 Briefje (`drafts/SITE_HANDOFF.md`) is **205 regels, grens 200**. `drafts/BOUW_VRAAG.md` onder "## Open": "(geen)". Lokaal niet gepushte site-commits zie ik niet. | 2 dec, GEMETEN op `origin/main` van de site-repo (`wc -l`) | site-chat: oudste blokken naar `SITE_HISTORY.md` |
+| Holy Paladin: Method.gg (13 okt) zegt Eternal Flame als hoofdbesteding, onze kaart `PLAYCARD_65_S3` zegt Word of Glory (`enUS.lua:1978`, spell 85673); Icy Veins zegt "of" | 2 dec GEMETEN: `enUS.lua:1978` gelezen; bron `CONTENT_WATCH.md` 30 nov overgenomen | Rob/Cisca in het spel; bouwchat past de kaart aan als dat klopt |
+| 🆕 Onbevestigd Forever-rapport (6 bronnen, niet Blizzard): Sunder Armor/Faerie Fire/Expose Armor nemen in dungeons amper pantser weg. Onze tips raden ze aan: `ForeverBlock_Warrior.lua:41` (gelezen 2 dec; de andere twee regels niet opnieuw) | 30 nov, `CONTENT_WATCH.md` overgenomen (30 nov: niets nieuws); code-regels zelf gelezen (nog aanwezig), rapport niet getoetst | bouwchat: wachten op bevestiging of in het spel meten; nog niet aanpassen |
+| Nachtcontrole 2 dec: C1 0 nakijken, maar **snapshot loopt achter**: live 12.1.5 (70961) -> 12.1.7 (71235), ptr 71138 -> 71238. C2 blinde vlek 24 -> 290 (19 nov) -> 776 (30 nov) -> 804 (1 dec) -> 802 (2 dec), nog niet uitgezocht. | 2 dec, `NACHTCONTROLE.md` r. 78 overgenomen, zelf niet gemeten | bouwchat: `event_snapshot --write` en blinde vlek uitzoeken |
+| **Dual Spec op Forever:** waarschuwing gebouwd 27 nov (`a508cda`: `FDONOW_DUALSPEC_BARS` `enUS.lua:6313`, `ForeverDoNow.lua:576`); spelersmelding zelf niet getoetst | 2 dec, GEMETEN: `FDONOW_DUALSPEC_BARS` `enUS.lua:6370`; in het spel niet gezien | Rob of Cisca test; daarna gaat de rij weg |
 | Geen vaste controle op de handgeschreven site-teksten | 10 nov, volgens de site-chat | voorstel ligt bij Rob |
 
 ## 6. De ronde — wat de regisseur elke keer doet
