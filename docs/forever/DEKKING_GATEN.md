@@ -63,9 +63,8 @@ Niet met de hand bewerken: `run forever_coverage --write` maakt dit opnieuw. Con
 - niet uitgelegd: Mind-numbing Poison (24, trainer), Wound Poison (32, trainer), Occult Poison (60, quest)
 - niet in Wat druk je in: Pick Lock (1), Pick Pocket (4), Gouge (6), Sprint (10), Expose Armor (14), Feint (16), Crippling Poison (20), Distract (22), Instant Poison (28), Deadly Poison (30), Disarm Trap (30), Kidney Shot (30), Blind (34), Blinding Powder (34)
 
-### SHAMAN — 12 niet uitgelegd, 17 niet in Wat druk je in
-- niet uitgelegd: Frostbrand Weapon (20, trainer), Poison Cleansing Totem (22, trainer), Water Breathing (22, trainer), Frost Resistance Totem (24, trainer), Far Sight (26, trainer), Fire Resistance Totem (28, trainer), Flametongue Totem (28, trainer), Water Walking (28, trainer), Nature Resistance Totem (30, trainer), Sentry Totem (34, trainer), Windwall Totem (36, trainer), Disease Cleansing Totem (38, trainer)
-- niet in Wat druk je in: Stoneclaw Totem (8), Flametongue Weapon (10), Strength of Earth Totem (10), Ancestral Spirit (12), Purge (12), Tremor Totem (18), Ghost Wolf (20), Totemic Recall (20), Totemic Call (22), Magma Totem (26), Mana Spring Totem (26), Astral Recall (30), Call of the Ancestors (30), Grounding Totem (30), Windfury Totem (32), Call of the Spirits (40), Grace of Air Totem (42)
+### SHAMAN — 0 niet uitgelegd, 29 niet in Wat druk je in
+- niet in Wat druk je in: Stoneclaw Totem (8), Flametongue Weapon (10), Strength of Earth Totem (10), Ancestral Spirit (12), Purge (12), Tremor Totem (18), Frostbrand Weapon (20), Ghost Wolf (20), Totemic Recall (20), Poison Cleansing Totem (22), Totemic Call (22), Water Breathing (22), Frost Resistance Totem (24), Far Sight (26), Magma Totem (26), Mana Spring Totem (26), Fire Resistance Totem (28), Flametongue Totem (28), Water Walking (28), Astral Recall (30), Call of the Ancestors (30), Grounding Totem (30), Nature Resistance Totem (30), Windfury Totem (32), Sentry Totem (34), Windwall Totem (36), Disease Cleansing Totem (38), Call of the Spirits (40), Grace of Air Totem (42)
 
 ### WARLOCK — 6 niet uitgelegd, 19 niet in Wat druk je in
 - niet uitgelegd: Eye of Kilrogg (22, trainer), Sense Demons (24, trainer), Detect Invisibility (26, trainer), Create Firestone (28, trainer), Create Spellstone (36, trainer), Ritual of Doom (60, quest)

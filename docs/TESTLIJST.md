@@ -41,6 +41,15 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
   Warlock ziet nog "Healthstone, potion with Shift".
 - [ ] Writ-venster open, en je levert die writ in: het venster gaat vanzelf dicht.
 
+## 2 dec (middag na release) — FOREVER Shaman: resistance- en reinigingstotems, Frostbrand, Water Walking, Far Sight (`/reload`)
+
+- [ ] Een Shaman → How you play: bij "Totems and weapon buffs" een zin over Frostbrand Weapon en "Since 12 Nov"; bij What
+  comes later nieuwe regels (22/38, 22/28, 24/28/30, 26, 28, 34/36); bij Beginner mistakes de regel over het element.
+- [ ] Learn now / Next: Frost Resistance Totem zegt "needs the Fire Totem", Fire Resistance Totem "needs the Water Totem",
+  Nature Resistance/Sentry/Windwall "needs the Air Totem" (als je dat item nog niet hebt).
+- [ ] MEETPUNTEN: Far Sight: casten of kanaliseren? Frostbrand: hoe vaak gaat het af? Verkoopt een vendor Fish Oil/Shiny
+  Fish Scales, en dekt de perk Reagent Economy ze?
+
 ## 2 dec (middag na release) — FOREVER Hunter: tracking, Eagle Eye, stings, Frost Trap, Flare, aspecten (`/reload`)
 
 - [ ] Een Hunter → How you play → What comes later: nieuwe regels op 14, 22, 24, 28, 32, 40, 46, de tracking-regel met

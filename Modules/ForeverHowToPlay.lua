@@ -380,7 +380,7 @@ A **totem** is a small object you place on the ground. It helps you or your grou
 - Before level 20, your totems each have their own key: Stoneskin (**Z**), Earthbind (**V**), Stoneclaw (**F**), Strength of Earth (**Shift-X**), Searing (**5**), Tremor (**Shift-F**).
 - From level 20 the game gives you a **totem bar**. On it you pick one totem per element. Then one key places them all: **Ctrl-1** = Call of the Elements (20), **Ctrl-2** = Call of the Ancestors (30), **Ctrl-3** = Call of the Spirits (40). Each one places up to 4 totems from its own page of the totem bar. It has a 3-second cast and costs the mana of all the totems it places.
 - **Shift-R** = Totemic Call (22): moves your totems to you. Totemic Recall (20, block D) takes them back and gives you a quarter of their mana back.
-A **weapon buff** puts power on your weapon for 60 minutes. You have one at a time. Rockbiter (1), Flametongue (10), Frostbrand (20) and Windfury (30) go on your own Alt keys (block D). Pick the one that fits how you play. Since 10 Nov, Windfury Weapon and Windfury Totem (32, on the totem bar, needs the Air Totem) work together (Blizzard).]] },
+A **weapon buff** puts power on your weapon for 60 minutes. You have one at a time. Rockbiter (1), Flametongue (10), Frostbrand (20) and Windfury (30) go on your own Alt keys (block D). Pick the one that fits how you play. Frostbrand Weapon (20): some hits add Frost damage and slow the enemy by 25% for 8 seconds; one guide calls it weaker than the other weapon buffs, useful mostly against other players. Since 12 Nov, Windfury Weapon and Windfury Totem (32, on the totem bar, needs the Air Totem) work together (Blizzard).]] },
 		{ "Levels 1-10: your buttons", [[
 - **1** = Lightning Bolt (level 1): your main attack spell. With the Stormstrike talent (25 at the earliest), Stormstrike takes key 1 and Lightning Bolt moves to 3.
 - **C** = Healing Wave (1): your big heal.
@@ -400,6 +400,12 @@ Weapon buff on (block D), Lightning Shield on (Shift-Z). Searing Totem (5) down.
 		{ "What comes later", [[
 - 12: Fire Nova on Shift-4, Purge on Shift-Q (removes magic from an enemy), Ancestral Spirit on F3 (brings a dead friend back). 16: Cure Poison on Shift-C. 18: Tremor Totem on Shift-F (removes fear, charm and sleep from your group).
 - 20: Ghost Wolf on R (3-second cast, outdoors only), Frost Shock on 4 (slows), Lesser Healing Wave on F2 (quick heal), Healing Stream Totem on F4 (from a quest; heals your group a little at a time; needs the Water Totem), Call of the Elements on Ctrl-1.
+- 22 and 38: Poison Cleansing Totem and Disease Cleansing Totem (Water totems, on the totem bar) remove a poison or a disease from your party near the totem every 5 seconds, for 5 minutes.
+- 22 and 28: Water Breathing (from your spellbook) and Water Walking (block D) let you or a friend breathe under water or walk on water for 10 minutes; Water Breathing uses one Shiny Fish Scales, Water Walking one Fish Oil, and any damage ends Water Walking.
+- 24, 28 and 30: Frost Resistance Totem, Fire Resistance Totem and Nature Resistance Totem make frost, fire or nature magic hurt everyone near the totem less (your raid too); you rarely need them while levelling.
+- 26: Far Sight (from your spellbook) shows you a faraway spot for 1 minute; you must stand outdoors and you cannot move while you use it, so use it only when no enemy is near.
+- 28: Flametongue Totem (a Fire totem) adds Fire damage to the main-hand hits of the players near it, but it does not work together with Windfury Totem (32), which the guides prefer.
+- 34: Sentry Totem (an Air totem) lets you look through the totem: right-click its buff to switch your view to the totem and back, and it warns you when an enemy attacks it. 36: Windwall Totem (an Air totem) makes your party take less damage from ranged attacks; one guide says it is almost never worth using.
 - 22: Cure Disease on Shift-V, Totemic Call on Shift-R. 30: Grounding Totem on X (catches one harmful spell aimed at you or a group member nearby; not area spells; needs the Air Totem from the level 30 quest), Call of the Ancestors on Ctrl-2. 32: Chain Lightning on Shift-1 (hits several enemies).
 - 30: **Reincarnation**: when you die, a button lets you come back where you fell, with 20% health and mana. It costs an **Ankh** (keep one in your bags; players report you need it even with the Reagent Economy perk). Cooldown 1 hour.
 - 30: Astral Recall (block D): takes you to your Hearthstone place (10-second cast, not in a fight). Cooldown 15 minutes, separate from your Hearthstone.
@@ -409,6 +415,7 @@ Weapon buff on (block D), Lightning Shield on (Shift-Z). Searing Totem (5) down.
 - Using a shock right before you need to interrupt. Earth Shock (E), Flame Shock (2) and Frost Shock (4) share one 6-second cooldown. After Flame Shock, there is no interrupt for up to 6 seconds.
 - Pressing Fire Nova (Shift-4) with no Fire totem down. It needs one of your Fire totems (like Searing or Magma). It hits the enemies near that totem, not the ones near you.
 - Placing a totem without its Totem item. Each element needs its own Totem item in your bags (not in the bank), from a class quest.
+- Thinking a resistance totem uses the element in its name. Frost Resistance Totem is a Fire totem, Fire Resistance Totem a Water totem and Nature Resistance Totem an Air totem: each needs that Totem item and replaces your other totem of that element.
 - Casting in Ghost Wolf. Your spells are not made for the wolf. Leave Ghost Wolf first, then cast.
 - Forgetting the weapon buff. It lasts 60 minutes and it is not on the block: it is on your own Alt keys (block D).
 - Expecting two shields. Once you have Water Shield, Shift-Z casts that one, not Lightning Shield.]] },
@@ -2868,7 +2875,12 @@ end
 local TOTEM_ITEM = { ["Earthbind Totem"] = 5175, ["Stoneskin Totem"] = 5175, ["Stoneclaw Totem"] = 5175,
 	["Strength of Earth Totem"] = 5175, ["Tremor Totem"] = 5175, ["Searing Totem"] = 5176, ["Magma Totem"] = 5176,
 	["Fire Nova"] = 5176, ["Healing Stream Totem"] = 5177, ["Mana Tide Totem"] = 5177, ["Mana Spring Totem"] = 5177,
-	["Grounding Totem"] = 5178, ["Windfury Totem"] = 5178 }
+	["Grounding Totem"] = 5178, ["Windfury Totem"] = 5178,
+	-- 2 Dec 2026 (coverage round, A+B both measured SpellTotems + SummonProperties; item ↔ element in ItemSparse). The
+	-- names mislead: Frost Resistance is a FIRE totem, Fire Resistance a WATER totem, Nature Resistance an AIR totem.
+	["Frost Resistance Totem"] = 5176, ["Flametongue Totem"] = 5176,
+	["Fire Resistance Totem"] = 5177, ["Poison Cleansing Totem"] = 5177, ["Disease Cleansing Totem"] = 5177,
+	["Nature Resistance Totem"] = 5178, ["Sentry Totem"] = 5178, ["Windwall Totem"] = 5178, ["Grace of Air Totem"] = 5178 }
 if C_Item and C_Item.RequestLoadItemDataByID then
 	for _, it in ipairs({ 5175, 5176, 5177, 5178, 17031, 17032 }) do -- + the Mage's runes (N7)
 		pcall(C_Item.RequestLoadItemDataByID, it)

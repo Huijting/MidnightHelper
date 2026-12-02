@@ -26,7 +26,9 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
   clientnamen gemeten). Meetpunten op TESTLIJST. NIET in een release; releasepoort geldt.
   Rob: *"ja, maak ze maar af"* → Hunter (16): Sonnet-A **1 F ernstig** (Pack: "hele groep dazed bij één klap"; fout:
   alleen wie geraakt wordt) + 6 T klein; B's advies per item gebouwd (Hunter What comes later + 1 Beginner mistake),
-  7 vertalingen. Shaman (12) en Priest/Warlock/Paladin/Druid/Rogue (23) lopen.
+  7 vertalingen. Shaman (12): Sonnet-A 1 F (klein: Flametongue Totem "alle melee" → main-hand) + 7 T; gebouwd
+  (Frostbrand, 6 regels What comes later, 1 Beginner mistake, "Since 12 Nov" i.p.v. 10 nov: Blizzard zette het pas
+  12 nov live), TOTEM_ITEM +9 totems (A+B gelijk gemeten), 7 vertalingen. Priest/Warlock/Paladin/Druid/Rogue (23) loopt.
 - Tussendoor (Rob via Sparring): (1) ForeverBagFull: venster leest de tas opnieuw bij BAG_UPDATE_DELAYED; automatisch
   geopend en weer boven /mh bags-grens = dicht (Rob: *"Kan dit dynamisch meewerken?"*). Hele soort nagelopen (mh-sweep +
   zelf): Writs-venster ververst alleen bij een NIEUWE writ (open, klein). (2) First Aid = 1 silver (Rob GEMETEN bij
