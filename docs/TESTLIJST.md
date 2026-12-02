@@ -27,12 +27,15 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 
 ## 2 dec (avond) — Macro's opruimen + geen "MH …" en geen "?" meer (`/reload`)
 
-- [ ] Druid 20 in Cat Form: onder de MH-knoppen staat GEEN "MH …" meer. Toetsen die in Cat nog niets doen (2, R, Shift-Z,
+- [x] Druid 20 in Cat Form: onder de MH-knoppen staat GEEN "MH …" meer. Toetsen die in Cat nog niets doen (2, R, Shift-Z,
   Shift-C …) tonen het plaatje van de gewone spell (Moonfire, Thorns …) in plaats van "?". Indrukken doet daar nog steeds
   niets. Je muistoetsen 7 (Mark of the Wild) en 9 (Thorns) idem, en ze staan er nog.
-- [ ] In Bear Form hetzelfde. Is het plaatje dof/rood of gewoon? (Dat weten we nog niet: zeg het even.)
-- [ ] Op de Druid: komt het kaartje "Old Midnight Helper macros"? Kies Opruimen: de chat noemt de namen (alleen "MH … 28B"
+  ✅ Rob 2 dec (via Sparring 02-12): *"Er staat geen MH meer, daar ben ik echt super blij mee. 7, 9 staan keurig op de plek."*
+- [x] In Bear Form hetzelfde. Is het plaatje dof/rood of gewoon? (Dat weten we nog niet: zeg het even.)
+  ✅ Rob 2 dec: *"precies hetzelfde. … dingen die ik niet kan gebruiken, worden netjes dof"* (dof = GEMETEN door Rob).
+- [x] Op de Druid: komt het kaartje "Old Midnight Helper macros"? Kies Opruimen: de chat noemt de namen (alleen "MH … 28B"
   en "MH <toets>" van deze Druid die op geen balk staan). /macro: je eigen macro's en alles op je balken staan er nog.
+  ✅ Rob 2 dec: opgeruimd, *"eigen macro's nog staan en bijna verder niks anders meer"*.
 - [ ] Je andere characters met het toetsenblok, één voor één: komt "Nieuw voor je toetsenblok"? Kies "Plaats het" (anders:
   /mh block → Bijwerken). Daarna geen lege knoppen meer in het blok.
 - [ ] Warrior in een andere stance: een stance-toets (bv. Overpower in Defensive Stance) toont het plaatje, geen "?".
@@ -40,15 +43,17 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 ## 2 dec (middag) — KORT, voor Robs Druid 20 (`/reload`, buiten een gevecht)
 
 Rob: *"op dit moment compleet de weg kwijt"*. Alleen deze vijf:
-- [ ] **Ctrl-R in Cat Form:** de knop toont het Revive-icoon, niet meer "MH CTRL-R 28B". Bij een dode vriend: één druk →
-  je gaat uit Cat Form en rezt hem.
-- [ ] **Knoppen zonder keuze:** Barkskin (Z), je race-spell (Shift-E) en de vormen (Ctrl-1/2/3) tonen nu de echte spell,
+✅ Rob 2 dec (Druid 20, via Sparring 02-12): 1, 2, 4 en 5 goed (Barkskin nog niet geleerd); 3: de nieuwe MH-macro's staan
+in de character-tab; de oude in General zijn daarna opgeruimd (zie "2 dec (avond)").
+- [x] **Ctrl-R in Cat Form:** de knop toont het Revive-icoon, niet meer "MH CTRL-R 28B". Bij een dode vriend: één druk →
+  je gaat uit Cat Form en rezt hem. (Icoon gezien; het rezzen zelf nog niet geprobeerd.)
+- [x] **Knoppen zonder keuze:** Barkskin (Z), je race-spell (Shift-E) en de vormen (Ctrl-1/2/3) tonen nu de echte spell,
   zonder "MH …"-tekst eronder. (Knoppen die iets kiezen, zoals 1 = Wrath/Claw/Maul, blijven een macro.)
-- [ ] **Geen nieuwe "28B":** typ `/macro`, tab met je eigen naam: nieuwe "MH …"-macro's komen daar (tot 30), niet meer
+- [x] **Geen nieuwe "28B":** typ `/macro`, tab met je eigen naam: nieuwe "MH …"-macro's komen daar (tot 30), niet meer
   bij Algemeen met "28B" erachter. De oude "28B"-macro's blijven staan (weggooien alleen als jij dat zegt).
-- [ ] **How you play → Cat:** bij 40 staat "Shifting Power … costs mana … and gives 40 Energy"; onder Beginner mistakes
+- [x] **How you play → Cat:** bij 40 staat "Shifting Power … costs mana … and gives 40 Energy"; onder Beginner mistakes
   staat nu ook "Esc > Options > Combat > Personal Resource Display".
-- [ ] **How you play, rollen dicht:** de zin zegt "Druk op de knop Alle rollen" (niet meer "bovenaan").
+- [x] **How you play, rollen dicht:** de zin zegt "Druk op de knop Alle rollen" (niet meer "bovenaan").
 
 ## 2 dec — FOREVER What is what: onderwerpen van een andere class verborgen (`/reload`)
 
