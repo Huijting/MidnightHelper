@@ -2963,6 +2963,17 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 	end
 	-- /mh macros on Forever = the Handy macros window (ForeverMacros.lua). On retail ForeverMacrosSlash does not exist and
 	-- the line falls through to the Macros tab further down, as before.
+	-- 2 Dec 2026 (Rob via Sparring 02-12: "Ja, die mogen weggehaald worden."): /mh macros clean = delete MH's old key
+	-- block macros (ForeverBlock.lua ForeverMacroClean; the same as the card in "New in this version").
+	if msg:lower() == "macros clean" and ns.ForeverMacroClean then
+		ns.ForeverMacroClean(true)
+		return
+	end
+	-- 2 Dec 2026: the old SHARED account macros (no character tag) only on purpose, with a warning (ForeverBlock.lua).
+	if msg:lower() == "macros clean shared" and ns.ForeverMacroClean then
+		ns.ForeverMacroClean(true, true)
+		return
+	end
 	local macArg = msg:lower() == "macros" and "" or msg:lower():match("^macros%s+(.+)$")
 	if macArg and ns.ForeverMacrosSlash then
 		ns.ForeverMacrosSlash(macArg)

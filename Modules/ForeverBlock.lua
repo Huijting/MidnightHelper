@@ -560,10 +560,17 @@ local MACRO_MAX = 255
 -- Druid's C with its castsequence: 295 bytes in ruRU, GEMETEN by the release check)? Then without the castsequence:
 -- C then heals as before and you go back into your form with Ctrl-1/Ctrl-2. One chat line per key and session.
 local seqSuppressed = false
+-- 2 Dec 2026: the fallback picture (TipLine below) is the first thing to go when a macro would pass 255 bytes: it is
+-- only a picture; mouseover and the castsequence do something.
+local tipSuppressed = false
 local shortSaid, lastDropped = {}, {}
 local function Body(cls, key)
 	local body, ids, show = BodyRaw(cls, key)
 	local dropped
+	if body and #body > MACRO_MAX then
+		tipSuppressed = true
+		body, ids, show = BodyRaw(cls, key)
+	end
 	if body and #body > MACRO_MAX and MouseoverOn() then
 		moSuppressed = true
 		body, ids, show = BodyRaw(cls, key)
@@ -576,10 +583,29 @@ local function Body(cls, key)
 		seqSuppressed = false
 		dropped = "sequence"
 	end
+	tipSuppressed = false
 	-- release check 2 N4/N5: remembered here, said by ForeverEnsureMacro (only when a macro is really written), once per
 	-- key AND kind
 	lastDropped[key] = dropped
 	return body, ids, show
+end
+
+--- 2 Dec 2026 (Rob via Sparring 02-12: "Ja, de Bouwchat mag de vraagtekens zo oplossen."): the first line of a block
+--- macro. A bare "#showtooltip" shows the spell the /cast line would cast NOW; when no clause fits (a Druid key with no
+--- Cat spell yet in Cat Form, a guarded caster spell in a form or in Stealth, a Warrior stance spell in another stance)
+--- the button showed the macro's own "?" icon. With `tips` ("[cond] Spell" per clause, without mouseover or guard) and a
+--- `fallback` (the key's everyday spell) the picture is that spell instead; pressing still does what the /cast says
+--- (nothing, where the guard says so). AFGELEID: standard #showtooltip syntax with conditions; not measured in Forever.
+local function TipLine(tips, fallback)
+	if tipSuppressed or not fallback then
+		return "#showtooltip"
+	end
+	local t = {}
+	for _, x in ipairs(tips or {}) do
+		t[#t + 1] = x
+	end
+	t[#t + 1] = fallback
+	return "#showtooltip " .. table.concat(t, "; ")
 end
 local function SayShortened(key)
 	local dropped = lastDropped[key]
@@ -645,7 +671,12 @@ BodyRaw = function(cls, key)
 		if #parts == 0 then
 			return nil
 		end
-		return "#showtooltip\n/cast " .. table.concat(parts, "; "), ids, show
+		-- 2 Dec 2026: guarded (a form) -> the picture still shows the pair's spell (TipLine)
+		local tip = "#showtooltip"
+		if g then
+			tip = TipLine((a and b) and { def.pair.cond .. " " .. a } or nil, b or a)
+		end
+		return tip .. "\n/cast " .. table.concat(parts, "; "), ids, show
 	end
 	local allName, allId, allEn = FirstFor(cls, key, def.all)
 	if allName then
@@ -660,9 +691,12 @@ BodyRaw = function(cls, key)
 	-- Blade Flurry and Adrenaline Rush do nothing in Stealth instead of breaking it), with its own switch.
 	local always = not def.open and ((cls.formGuard and FormGuardOn()) or (def.guard and StealthGuardOn()))
 	local clauses, guarded = {}, always and true or false
+	local tips, firstState = {}, nil -- 2 Dec 2026: the picture line (TipLine)
 	for _, st in ipairs(cls.states or {}) do
 		local name, id, en = FirstFor(cls, key, def[st.name])
 		if name then
+			tips[#tips + 1] = st.cond .. " " .. name
+			firstState = firstState or name
 			clauses[#clauses + 1] = WithMouseover(st.cond .. " ", en) .. use(name, id, en)
 			if st.guards then
 				guarded = true
@@ -719,6 +753,7 @@ BodyRaw = function(cls, key)
 		end
 	end
 	local base, baseId, baseEn = FirstFor(cls, key, def.base)
+	local baseOpen = false -- 2 Dec 2026: true = the base clause has no guard, so some clause always fits
 	if base then
 		-- 28 Nov 2026 (Fable check via Sparring 28-11): def.guardFree = spells on a guarded key that do NOT break Stealth,
 		-- so they keep working in it. GEMETEN DB2 wowf 71139 SpellMisc Attributes_1 bit 0x20: Death Mark 1316709 has it,
@@ -727,9 +762,17 @@ BodyRaw = function(cls, key)
 		local free = def.guardFree and baseEn and def.guardFree[baseEn]
 		local guard = (guarded and not def.open and not free and cls.baseGuard) and (cls.baseGuard .. " ") or ""
 		clauses[#clauses + 1] = WithMouseover(guard, baseEn) .. use(base, baseId, baseEn)
+		baseOpen = (guard == "")
 	end
 	if #clauses == 0 then
 		return nil
+	end
+	-- 2 Dec 2026: no clause that always fits (a guarded base, or only stance/form spells) -> a fallback picture: the
+	-- everyday spell (base), else the first stance/form spell. Not on the Druid's heal key (formHeal: its picture would
+	-- name Healing Touch where the press casts Rejuvenation).
+	local tipLine = "#showtooltip"
+	if not baseOpen and not def.formHeal then
+		tipLine = TipLine(tips, base or firstState)
 	end
 	-- The base spell first on the picture: that is the button's everyday meaning.
 	show = baseId or show
@@ -764,7 +807,7 @@ BodyRaw = function(cls, key)
 		return "#showtooltip\n/castsequence [" .. cond .. ",@player] reset=combat " .. hName .. ", !" .. fName
 			.. "\n/cast " .. table.concat(clauses, "; "), ids, show
 	end
-	return "#showtooltip\n/cast " .. table.concat(clauses, "; "), ids, show
+	return tipLine .. "\n/cast " .. table.concat(clauses, "; "), ids, show
 end
 ns.ForeverMacroBody = function(key)
 	return Body(ClassTable(), key)
@@ -1586,4 +1629,202 @@ ev:SetScript("OnEvent", function(_, event)
 		RefreshExisting()
 		pcall(SwapNotice)
 	end
+end)
+
+--------------------------------------------------------------------------------
+-- 2 Dec 2026 — old MH key block macros, cleaned up (Rob via Sparring 02-12, verbatim: "Ja, die mogen weggehaald worden.
+-- En dit kan je nu bij mij doen. Maar hoe doen we dat zo meteen met de users die dit ook al hebben staan en een zooitje
+-- hebben?"). For every player: a card in "New in this version" when there are any, and /mh macros clean.
+-- ONLY a macro named exactly "MH <key>" or "MH <key> <tag>" where <key> is a key of a key block table (never "MH Mount",
+-- "MH Smart Buff", "MH Smart Bless", "MH+ ..." or a player's own macro), and NEVER one that:
+--   - stands on ANY action slot 1-180 of this character, by name (Rob's mouse keys 7/9 on bar 8 hold "MH SHIFT-X" and
+--     "MH SHIFT-Z": GEMETEN in his macros-cache.txt, 2 Dec);
+--   - this character's key block uses now (its own macro for a key that still needs one);
+--   - carries ANOTHER character's tag (that character may still have it on its bars; we cannot see them from here).
+-- ⚠️ An untagged account "MH <key>" (the old shared ones from before 27 Nov) that is on no bar HERE may still sit on an
+-- alt's bars; that alt's key block then shows the place as missing and fills it again (KeyBlock "new for your block").
+--------------------------------------------------------------------------------
+local allKeys
+local function AllBlockKeys()
+	if allKeys then
+		return allKeys
+	end
+	allKeys = {}
+	local function add(t)
+		for k in pairs(t or {}) do
+			allKeys[k] = true
+		end
+	end
+	for _, cls in pairs(ns.FOREVER_BLOCK_CLASSES or {}) do
+		add(cls.keys)
+		add(cls.keys12)
+		if cls.noSwap then
+			add(cls.noSwap.keys)
+			add(cls.noSwap.keys12)
+		end
+		for _, d in pairs(cls.dirKeys or {}) do
+			add(d.keys)
+			add(d.keys12)
+		end
+	end
+	return allKeys
+end
+
+--- "MH SHIFT-X" -> "SHIFT-X", nil; "MH CTRL-R 28B" -> "CTRL-R", "28B"; anything else -> nil.
+local function ParseBlockName(name)
+	if type(name) ~= "string" or name:sub(1, 3) ~= "MH " then
+		return nil
+	end
+	local rest = name:sub(4)
+	local key, tag = rest:match("^(%S+) (%x%x%x)$")
+	if not key then
+		key = rest:match("^(%S+)$")
+	end
+	if key and AllBlockKeys()[key] then
+		return key, tag
+	end
+	return nil
+end
+ns.ForeverParseBlockMacroName = ParseBlockName -- the offline check
+
+local MAX_SLOT = 180
+
+--- The old MH block macros this character may delete: { { idx, name } } (highest index first).
+--- 🔴 2 Dec 2026, same day (Rob's Warrior said yes to the card and lost 10 SHARED account macros "MH 4", "MH CTRL-Q" …;
+--- Sparring: another character may still have them on its bars): `shared` = also the untagged account macros from
+--- before 27 Nov. Only on /mh macros clean shared, with a warning; the card and /mh macros clean never touch them.
+--- What happens on that other character (AFGELEID, KeyBlock.lua r.1967): a button whose macro is gone reads as empty, so
+--- the key block asks "New for your key block" (or fills it, in auto mode) and puts that character's OWN macro there.
+local function OldMacros(shared)
+	local out = {}
+	if not (GetMacroInfo and GetNumMacros) then
+		return out
+	end
+	local onBar = {}
+	if GetActionInfo then
+		for slot = 1, MAX_SLOT do
+			local ok, kind = pcall(GetActionInfo, slot)
+			if ok and kind == "macro" then
+				local t = GetActionText and GetActionText(slot)
+				if type(t) == "string" then
+					onBar[t] = true
+				end
+			end
+		end
+	end
+	local keep = {}
+	local cls = ClassTable()
+	if cls then
+		for key, def in pairs(cls.keys or {}) do
+			local body = Body(cls, key)
+			if body and not PlainBody(def, body) then
+				local idx = OwnMacro(key)
+				if idx then
+					keep[idx] = true
+				end
+			end
+		end
+	end
+	local me = Tag()
+	for i = MaxAcct() + MaxChar(), 1, -1 do
+		local ok, name = pcall(GetMacroInfo, i)
+		if ok and type(name) == "string" then
+			local key, tag = ParseBlockName(name)
+			local sharedOne = (i <= MaxAcct()) and not tag
+			if key and not onBar[name] and not keep[i] and not (tag and tag ~= me) and (shared or not sharedOne) then
+				out[#out + 1] = { idx = i, name = name }
+			end
+		end
+	end
+	return out
+end
+
+function ns.ForeverOldMacroCount()
+	if not ns.IS_FOREVER then
+		return 0
+	end
+	local ok, list = pcall(OldMacros)
+	return ok and #list or 0
+end
+
+--- Delete them (out of combat). `say` = print the result; `shared` = also the old shared ones (see OldMacros).
+--- @return how many were deleted.
+function ns.ForeverMacroClean(say, shared)
+	local p = "|cffffcc00Midnight Helper:|r "
+	if InCombatLockdown and InCombatLockdown() then
+		if say then
+			print(p .. ns:L("FBLOCK_MCLEAN_COMBAT"))
+		end
+		return 0
+	end
+	if shared and say then
+		print(p .. ns:L("FBLOCK_MCLEAN_SHARED_WARN"))
+	end
+	local list = OldMacros(shared)
+	if #list == 0 then
+		if say then
+			print(p .. ns:L("FBLOCK_MCLEAN_NONE"))
+		end
+		return 0
+	end
+	local g0, c0 = GetNumMacros()
+	local names = {}
+	for _, m in ipairs(list) do -- highest index first, so the lower ones keep their number
+		local ok, n = pcall(GetMacroInfo, m.idx)
+		if ok and n == m.name then
+			pcall(DeleteMacro, m.idx)
+			names[#names + 1] = m.name
+		end
+	end
+	local g1, c1 = GetNumMacros()
+	local gone = ((g0 or 0) + (c0 or 0)) - ((g1 or 0) + (c1 or 0))
+	if type(ns.db) == "table" then
+		ns.db.foreverMacroCleanLast = { at = time and time() or 0, before = (g0 or 0) + (c0 or 0),
+			after = (g1 or 0) + (c1 or 0), names = names }
+	end
+	if say then
+		print(p .. ns:L("FBLOCK_MCLEAN_DONE_FMT"):format(gone, table.concat(names, ", ")))
+	end
+	return gone
+end
+
+--------------------------------------------------------------------------------
+-- 2 Dec 2026 (Rob via Sparring 02-12: "Ja, de Bouwchat mag de vraagtekens zo oplossen."; his words before: "dan zie ik
+-- al die vraagtekens met MH erbij. Ik vind dat verwarrend"): no "MH …" label under MH's own key block buttons. GEMETEN
+-- in Blizzard's Forever ActionButton.lua (ActionBarActionButtonMixin:Update, r.622): a macro button always shows its
+-- macro name. A hook on each Blizzard button's Update empties that label for MH block macros only; every other macro
+-- keeps its name. Cosmetic (a font string), never in the secure path.
+--------------------------------------------------------------------------------
+local BAR_BUTTONS = { "ActionButton", "MultiBarBottomLeftButton", "MultiBarBottomRightButton", "MultiBarRightButton",
+	"MultiBarLeftButton", "MultiBar5Button", "MultiBar6Button", "MultiBar7Button" }
+local function HideBlockName(btn)
+	local a = btn and btn.action
+	if not (a and btn.Name and GetActionInfo) then
+		return
+	end
+	local ok, kind = pcall(GetActionInfo, a)
+	if ok and kind == "macro" then
+		local t = GetActionText and GetActionText(a)
+		if ParseBlockName(t) then
+			btn.Name:SetText("")
+		end
+	end
+end
+local hooked = {}
+local function HookButtons()
+	for _, prefix in ipairs(BAR_BUTTONS) do
+		for i = 1, 12 do
+			local b = _G[prefix .. i]
+			if b and not hooked[b] and type(b.Update) == "function" then
+				hooksecurefunc(b, "Update", HideBlockName)
+				hooked[b] = true
+				pcall(HideBlockName, b)
+			end
+		end
+	end
+end
+local hk = CreateFrame("Frame")
+hk:RegisterEvent("PLAYER_ENTERING_WORLD")
+hk:SetScript("OnEvent", function()
+	pcall(HookButtons)
 end)

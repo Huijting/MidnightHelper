@@ -7,6 +7,20 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
 
 ## ▶▶▶ 2 dec (Bouwchat 02-12): werk van Rob via Sparring 02-12
 
+**Avond — macro's opruimen + "MH …"-label weg + terugval-icoon** (Rob: *"Ja, die mogen weggehaald worden"*, *"Ja, de
+Bouwchat mag de vraagtekens zo oplossen."*). ForeverBlock.lua onderaan:
+- OldMacros/ForeverMacroClean: alleen "MH <bloktoets>[ <tag>]", nooit op een actieslot 1-180 (Robs muis 7/9 = "MH SHIFT-X"/
+  "MH SHIFT-Z", GEMETEN macros-cache), nooit wat het blok gebruikt, nooit een andere tag. 🔴 Eerste versie haalde ook
+  GEDEELDE account-macro's zonder tag weg: Robs Warrior verloor er 10 ("MH 4", "MH CTRL-Q" 2× …; GEMETEN chat). Nu alleen
+  met `/mh macros clean shared` + waarschuwing. Herstel op andere chars: KeyBlock ziet de lege knop → "Nieuw voor je
+  toetsenblok" / Bijwerken (AFGELEID KeyBlock.lua r.1967). Kaartje NewChoices "macroclean" (per char, alleen als N>0).
+- Label: hooksecurefunc op Update van de Blizzard-knoppen; Name leeg bij MH-blokmacro's (ActionButton.lua r.622 GEMETEN).
+- TipLine: `#showtooltip [cond] X; …; fallback` waar geen clause altijd past (vormbeveiliging, Stealth, Warrior-stances);
+  eerst weg bij >255 bytes. Niet op de heal-toets (formHeal). Offline GEMETEN (eigen class_check-dump, 12x4, 1-60): "?"
+  mogelijk alleen bij Druid C op levels zonder vorm; Warrior 11 en Rogue 6 toetsen met terugval-icoon; Shaman 21/21,
+  Paladin 19/19, Mage 17/18, Priest 16/17, Hunter 17/22, Warlock 16/19, Druid 4/21 toetsen = de spell zelf.
+  Of het icoon in een vorm dof is: niet gemeten (testpunt).
+
 **Middag — Robs keuzes, letterlijk "We volgen even jouw advies" (via Sparring 02-12). GEBOUWD, niet in het spel gezien:**
 - Ctrl-R/F3 (Druid rez) `open = true`: geen vormbeveiliging meer (ForeverBlock_Druid.lua).
 - Holy Paladin / Discipline Priest: zonder healer-ORDERS blijft ook na 40 de levelvolgorde + FTALENT_HEAL_NOORDER (7 talen).

@@ -193,6 +193,31 @@ local CARDS = {
 			}
 		end,
 	},
+	-- Forever, per character: old MH key block macros (Rob, 2 Dec 2026, via Sparring 02-12, verbatim: "Ja, die mogen
+	-- weggehaald worden. ... Maar hoe doen we dat zo meteen met de users die dit ook al hebben staan en een zooitje
+	-- hebben?"). Only when there is at least one (ForeverBlock.lua OldMacros: only "MH <key>" names, never one on a bar,
+	-- one the block uses or another character's). The player chooses; /mh macros clean does the same later.
+	{
+		id = "macroclean",
+		perChar = true,
+		head = "NEWC_MCLEAN_HEAD",
+		bodyFn = function()
+			return ns:L("NEWC_MCLEAN_BODY_FMT"):format(ns.ForeverOldMacroCount and ns.ForeverOldMacroCount() or 0)
+		end,
+		avail = function()
+			return ns.IS_FOREVER and ns.ForeverOldMacroCount ~= nil and ns.ForeverOldMacroCount() > 0
+		end,
+		buttons = function()
+			return {
+				{ text = ns:L("NEWC_MCLEAN_YES"), closes = true, click = function()
+					if ns.ForeverMacroClean then
+						ns.ForeverMacroClean(true)
+					end
+				end },
+				{ text = ns:L("NEWC_MCLEAN_NO"), closes = true, click = function() end },
+			}
+		end,
+	},
 	-- Midnight: "MH works in WoW Forever too" (Rob, 19 Nov 2026, via sparring, verbatim: "Die melding kunnen we wel houden.
 	-- En misschien dat we het een soort splash moeten maken als mensen opnieuw inloggen. Zodat het extra opvalt. Eén keer
 	-- wegklikken en daarna nooit meer geven."). The same text as the This Week banner (HomeDashboard.lua); account-wide,

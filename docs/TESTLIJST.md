@@ -25,6 +25,18 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 2 dec (avond) — Macro's opruimen + geen "MH …" en geen "?" meer (`/reload`)
+
+- [ ] Druid 20 in Cat Form: onder de MH-knoppen staat GEEN "MH …" meer. Toetsen die in Cat nog niets doen (2, R, Shift-Z,
+  Shift-C …) tonen het plaatje van de gewone spell (Moonfire, Thorns …) in plaats van "?". Indrukken doet daar nog steeds
+  niets. Je muistoetsen 7 (Mark of the Wild) en 9 (Thorns) idem, en ze staan er nog.
+- [ ] In Bear Form hetzelfde. Is het plaatje dof/rood of gewoon? (Dat weten we nog niet: zeg het even.)
+- [ ] Op de Druid: komt het kaartje "Old Midnight Helper macros"? Kies Opruimen: de chat noemt de namen (alleen "MH … 28B"
+  en "MH <toets>" van deze Druid die op geen balk staan). /macro: je eigen macro's en alles op je balken staan er nog.
+- [ ] Je andere characters met het toetsenblok, één voor één: komt "Nieuw voor je toetsenblok"? Kies "Plaats het" (anders:
+  /mh block → Bijwerken). Daarna geen lege knoppen meer in het blok.
+- [ ] Warrior in een andere stance: een stance-toets (bv. Overpower in Defensive Stance) toont het plaatje, geen "?".
+
 ## 2 dec (middag) — KORT, voor Robs Druid 20 (`/reload`, buiten een gevecht)
 
 Rob: *"op dit moment compleet de weg kwijt"*. Alleen deze vijf:

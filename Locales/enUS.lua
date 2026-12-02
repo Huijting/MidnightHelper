@@ -6663,6 +6663,15 @@ ns._mhLocales.enUS = {
 	FWIW_TIP_SHOWME = "Opens the place in Midnight Helper that belongs to this.",
 	FWIW_NONE = "Nothing found for that word.",
 	-- 2 Dec 2026: the "show all classes" switch on What is what (ForeverOverview.lua WIW_ALLCLASSES).
+	-- 2 Dec 2026: cleaning up old MH key block macros (NewChoices card "macroclean", /mh macros clean).
+	NEWC_MCLEAN_HEAD = "Old Midnight Helper macros",
+	NEWC_MCLEAN_BODY_FMT = "Midnight Helper made %d macros for your key block that it no longer uses (names like \"MH 1\" or \"MH SHIFT-Q 28B\", on none of your bars). Clean them up? Your own macros, and every macro on one of your bars, stay.",
+	NEWC_MCLEAN_YES = "Clean up",
+	NEWC_MCLEAN_NO = "Leave them",
+	FBLOCK_MCLEAN_COMBAT = "not in a fight. Try /mh macros clean again afterwards.",
+	FBLOCK_MCLEAN_NONE = "no old macros of Midnight Helper to clean up.",
+	FBLOCK_MCLEAN_SHARED_WARN = "careful: this also removes the old SHARED key block macros (without a character code). If another character still has one on its bars, that button goes empty; its key block then offers to put its own macro back (\"New for your key block\", or /mh block -> Update).",
+	FBLOCK_MCLEAN_DONE_FMT = "%d old macros removed: %s.",
 	FWIW_ALLCLASSES = "Show all classes",
 	FWIW_TIP_ALLCLASSES = "Off: topics for one other class (hunter pets, rogue poisons, the mage's Comprehension) stay hidden, here and in the search bar. On: you see every topic.",
 	-- The search bar at the top of the overview (18 Nov 2026).
