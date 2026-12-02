@@ -2593,6 +2593,30 @@ local ORDER_EXTRA = {
 -- Shield. The rest is here so a later text cannot put a buff back in the row. NOT on this list, because they are a
 -- step of the fight: the Paladin's Seal (before Judgement), Stealth/Prowl (the opener), Slice and Dice, Searing Totem,
 -- Power Word: Shield. Always shown (no aura reading: a line that hides on a misread buff is worse than one too many).
+--[[
+	2 Dec 2026 — RACE spells in "What to press" (Rob via Sparring 02-12, verbatim: "Waarom maak ik niet nou die andere
+	ras-spellen ook gelijk regelen?"; the cause: a Troll Warrior had Berserking on Shift-E and MH said nowhere WHEN).
+	Facts: only what two independent rounds agreed on (C:\Users\RobHu\Tools\verhuizing\rasspells-A-02-12.md and -B.md;
+	DB2 wowf 71139 + Wowhead Forever tooltips): Berserking, Blood Fury, Elune's Light and Eureka! are off the global
+	cooldown (press them with your strongest spells); Will to Survive breaks a stun, Will of the Forsaken fear/charm/
+	sleep, Escape Artist roots/slows, Shatter Curse a curse, Stoneform poison/disease/bleeding (and a big hit as a tank);
+	War Stomp several enemies; Shadowmeld drops your threat (only useful with a pet or a group); Cannibalize and Rapid
+	Regeneration right after a fight. NOT lines (no fight button): Find Treasure, Cultivation, Walk on Air, Skysight, Read
+	Leyline, Perception. Race ids = ChrRaces (95/96 Skyborne: none of theirs is a fight button).
+	A spell that is not on a block key still gets its line, with its real key from your bars or "block D" (LiveD).
+]]
+local RACE_SITU = {
+	[1] = { { "Will to Survive", "FHOWTO_RACE_STUN_FMT" } },
+	[2] = { { "Blood Fury", "FHOWTO_EARLY_STRONG_FMT" }, { "Shatter Curse", "FHOWTO_RACE_CURSE_FMT" } },
+	[3] = { { "Stoneform", "FHOWTO_RACE_STONE_FMT" } },
+	[4] = { { "Elune's Light", "FHOWTO_EARLY_STRONG_FMT" }, { "Shadowmeld", "FHOWTO_RACE_MELD_FMT" } },
+	[5] = { { "Will of the Forsaken", "FHOWTO_RACE_FEAR_FMT" }, { "Cannibalize", "FHOWTO_RACE_CANNI_FMT" } },
+	[6] = { { "War Stomp", "FHOWTO_EARLY_AOE_FMT" } },
+	[7] = { { "Eureka!", "FHOWTO_EARLY_STRONG_FMT" }, { "Escape Artist", "FHOWTO_RACE_ROOT_FMT" } },
+	[8] = { { "Berserking", "FHOWTO_EARLY_STRONG_FMT" }, { "Rapid Regeneration", "FHOWTO_EARLY_AFTERKILL_FMT" } },
+}
+ns.FOREVER_RACE_SITU = RACE_SITU -- the offline check
+
 local KEEP_ON = {}
 for _, n in ipairs({ "Aspect of the Hawk", "Aspect of the Monkey", "Trueshot Aura", "Battle Stance", "Defensive Stance",
 	"Berserker Stance", "Battle Shout", "Lightning Shield", "Water Shield", "Rockbiter Weapon", "Flametongue Weapon",
@@ -4015,6 +4039,25 @@ local function EarlyBlock(token, opt)
 					args[#args + 1] = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(id)) or EnglishOf(id) or "?"
 				end
 				Situ(ns:L(s[2]):format((unpack or table.unpack)(args)), { k })
+			end
+		end
+		-- 2 Dec 2026: your RACE's fight buttons (RACE_SITU above). On a block key (Shift-E, the Rogue's F4 …) that key;
+		-- otherwise the real key from your bars, or "block D" (LiveD), so the line is never missing for lack of a key.
+		do
+			local okR, _, _, raceId = pcall(UnitRace, "player")
+			for _, s in ipairs((okR and RACE_SITU[raceId]) or {}) do
+				local k = K(s[1])
+				if not k and ns.ForeverKnownSpell then
+					local okK, id = pcall(ns.ForeverKnownSpell, s[1])
+					if okK and id then
+						local okN, nm = pcall(C_Spell.GetSpellName, id)
+						k = LiveD({ name = (okN and type(nm) == "string" and nm ~= "") and nm or s[1], en = s[1], show = id,
+							code = "D", label = ns:L("FTRAIN_BLOCK_D") })
+					end
+				end
+				if k then
+					Situ(ns:L(s[2]):format(k.name, "**" .. k.label .. "**"), { k })
+				end
 			end
 		end
 		-- 30 Nov 2026 (Rob, Druid 20 without the Cat quest): the class quest that gives a form of your direction you

@@ -388,6 +388,13 @@ for k, v in pairs({
 	FHOWTO_EARLY_INTERRUPT_FMT = "L'ennemi lance un sort ? %s (%s) l'interrompt.",
 	FHOWTO_EARLY_EXECUTE_FMT = "Ennemi sous 20 %% de vie ? %s (%s), quand tu n'as pas besoin de la Rage pour l'ennemi suivant.",
 	FHOWTO_EARLY_STRONG_FMT = "Un ennemi fort ? %s (%s).",
+	FHOWTO_RACE_STUN_FMT = "Étourdi ? %s (%s) te libère.",
+	FHOWTO_RACE_FEAR_FMT = "Apeuré, charmé ou endormi ? %s (%s) le brise.",
+	FHOWTO_RACE_ROOT_FMT = "Immobilisé ou ralenti ? %s (%s) le brise.",
+	FHOWTO_RACE_CURSE_FMT = "Une malédiction sur toi ? %s (%s) la retire.",
+	FHOWTO_RACE_STONE_FMT = "Poison, maladie ou saignement sur toi ? %s (%s) le retire, et tu subis moins de dégâts physiques pendant 8 secondes.",
+	FHOWTO_RACE_MELD_FMT = "Avec un familier ou un groupe, et l'ennemi est sur toi ? %s (%s) : les ennemis se tournent vers eux.",
+	FHOWTO_RACE_CANNI_FMT = "Après un ennemi tué, peu de vie, près d'un cadavre humanoïde ou mort-vivant ? %s (%s).",
 	FHOWTO_EARLY_RAGEHEALTH_FMT = "Peu de Rage et de la vie à revendre ? %s (%s) : ça coûte de la vie.",
 	-- Types de créature MESURÉS (DB2 CreatureType 5/2, Forever 71139, frFR) : Géant, Draconien
 	FHOWTO_EARLY_GIANT_FMT = "Un Géant, un Draconien ou un ennemi sur une monture ? %s (%s) le frappe plus fort.",

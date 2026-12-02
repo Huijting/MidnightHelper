@@ -181,6 +181,11 @@ def main():
              for c in CLASS_BIT}
     race_explain = {rid: Corpus("\n".join(v for k, v in strings.items() if k.startswith(pre + "_")))
                     for rid, pre in prefixes.items()}
+    # 2 Dec 2026: RACE_SITU (ForeverHowToPlay.lua) = the race spells' own lines in What to press, per race id
+    race_panel = defaultdict(str)
+    body = table_text(src, "RACE_SITU")
+    for m in re.finditer(r"\[(\d+)\] = \{(.*?)\n", body):
+        race_panel[int(m.group(1))] += m.group(2)
 
     # the universe
     ids_of = defaultdict(set)  # name -> every id with that name in the rows we keep
@@ -264,7 +269,8 @@ def main():
             # a class spell on a racial line (Comprehend Scroll for the Mage) may be explained in the class texts too
             e = (race_explain.get(rid) and race_explain[rid].has(nm, ids_of[nm])) or \
                 (cl and any(explain[c].has(nm, ids_of[nm]) for c in cl))
-            p = any(panel[c].has(nm, ids_of[nm]) for c in (cl or CLASS_BIT))
+            p = any(panel[c].has(nm, ids_of[nm]) for c in (cl or CLASS_BIT)) or \
+                Corpus(race_panel.get(rid, "")).has(nm, set())
             if not e or not p:
                 gaps.append(("race", "%s (%d)" % (rname, rid), nm, lv, ",".join(sorted(cl)) if cl else "all classes",
                              bool(e), p))

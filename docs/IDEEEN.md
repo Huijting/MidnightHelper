@@ -26,7 +26,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Forever: ras-spells in "Wat druk je in" (2 dec) — 🔎 ONDERZOCHT, bouwen pas NA de release
+### Forever: ras-spells in "Wat druk je in" (2 dec) — ✅ JA (Rob: "ook gelijk regelen", vóór de release), GEBOUWD 2 dec, wacht op test
 - Bron: dekkingscontrole (Berserking op Shift-E, nergens "wanneer"); Rob via Sparring 02-12: *"Hij mag ze uitzoeken, maar
   nog niet in de MH zetten, in ieder geval niet in de release."*
 - Voorstel + twee rondes: `C:\Users\RobHu\Tools\verhuizing\rasspells-voorstel-02-12.md` (A en B ernaast). 11 gevechts-

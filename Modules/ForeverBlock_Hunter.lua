@@ -58,7 +58,8 @@ ns.FOREVER_BLOCK_CLASSES.HUNTER = {
 		["CTRL-1"] = { cmd = { text = "/petattack", needs = "Call Pet", label = "Pet: Attack", icon = "Ability_GhoulFrenzy" } },
 		["CTRL-2"] = { cmd = { text = "/petfollow", needs = "Call Pet", label = "Pet: Follow", icon = "Ability_Tracking" } },
 		["CTRL-3"] = { cmd = { text = "/petstay", needs = "Call Pet", label = "Pet: Stay", icon = "Spell_Nature_TimeStop" } },
-		["SHIFT-E"] = { all = { "Shadowmeld", "War Stomp", "Stoneform", "Blood Fury", "Berserking", "Perception", "Walk on Air" } },
+		-- 2 Dec 2026 (race spells round A+B): Will to Survive instead of Perception (no fight button) for a Human.
+		["SHIFT-E"] = { all = { "Shadowmeld", "War Stomp", "Stoneform", "Blood Fury", "Berserking", "Will to Survive", "Walk on Air" } },
 	},
 	-- Block D has 12 places. The pet keys sent Monkey, Beast and Strider Kick here (14-15 at 60), so Rob chose ("ja",
 	-- 6 Nov 2026) to move the out-of-combat Feed Pet, Dismiss Pet and Scare Beast to `listed` (place them yourself).
@@ -99,7 +100,7 @@ ns.FOREVER_BLOCK_CLASSES.HUNTER = {
 		["SHIFT-3"] = { base = "Summon Hawk", why = "Summon Hawk shares a cooldown with Arcane Shot on 3" },
 		["SHIFT-4"] = { base = { "Sniper Shot", "Bestial Wrath" }, why = "level-40 talent: Sniper Shot or Bestial Wrath" },
 		["SHIFT-Q"] = { base = "Concussive Shot", why = "slow: Concussive Shot" },
-		["SHIFT-E"] = { all = { "Shadowmeld", "War Stomp", "Stoneform", "Blood Fury", "Berserking", "Perception",
+		["SHIFT-E"] = { all = { "Shadowmeld", "War Stomp", "Stoneform", "Blood Fury", "Berserking", "Will to Survive",
 			"Walk on Air" }, why = "your race spell" },
 		["SHIFT-R"] = { base = "Aspect of the Hawk", why = "main aspect: Aspect of the Hawk" },
 		["SHIFT-F"] = { base = "Wing Clip", why = "crowd control 2: Wing Clip slows up close" },

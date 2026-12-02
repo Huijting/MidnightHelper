@@ -372,6 +372,13 @@ for k, v in pairs({
 	FHOWTO_EARLY_INTERRUPT_FMT = "Gegner wirkt einen Zauber? %s (%s) unterbricht ihn.",
 	FHOWTO_EARLY_EXECUTE_FMT = "Gegner unter 20 %% Gesundheit? %s (%s), wenn du die Wut nicht für den nächsten Gegner brauchst.",
 	FHOWTO_EARLY_STRONG_FMT = "Ein starker Gegner? %s (%s).",
+	FHOWTO_RACE_STUN_FMT = "Betäubt? %s (%s) befreit dich.",
+	FHOWTO_RACE_FEAR_FMT = "Verängstigt, bezaubert oder im Schlaf? %s (%s) bricht es.",
+	FHOWTO_RACE_ROOT_FMT = "Bewegungsunfähig oder verlangsamt? %s (%s) bricht es.",
+	FHOWTO_RACE_CURSE_FMT = "Ein Fluch auf dir? %s (%s) entfernt ihn.",
+	FHOWTO_RACE_STONE_FMT = "Gift, eine Krankheit oder Blutung auf dir? %s (%s) entfernt es, und du nimmst 8 Sekunden lang weniger körperlichen Schaden.",
+	FHOWTO_RACE_MELD_FMT = "Mit Begleiter oder Gruppe, und der Gegner greift dich an? %s (%s): Gegner wenden sich ihnen zu.",
+	FHOWTO_RACE_CANNI_FMT = "Nach einem Kill wenig Gesundheit, bei einer Leiche eines Humanoiden oder Untoten? %s (%s).",
 	FHOWTO_EARLY_RAGEHEALTH_FMT = "Wenig Wut, aber Gesundheit übrig? %s (%s): Es kostet Gesundheit.",
 	-- Kreaturtypen GEMESSEN (DB2 CreatureType 5/2, Forever 71139, deDE): Riese, Drachkin
 	FHOWTO_EARLY_GIANT_FMT = "Ein Riese, ein Drachkin oder ein berittener Gegner? %s (%s) trifft ihn besonders hart.",

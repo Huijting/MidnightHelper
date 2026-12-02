@@ -7,34 +7,34 @@ Niet met de hand bewerken: `run forever_coverage --write` maakt dit opnieuw. Con
 - Bron: trainer = MH's trainerlijst; auto = krijg je vanzelf; quest = een learn-spell (class-quest, boek); talent = TraitDefinition. Level = BaseLevel uit DB2 (bij talenten vaak 1: dat is niet het echte level).
 - Teller: alleen "niet uitgelegd" telt in de lint als nieuw gat (`[32]`); "niet in Wat druk je in" is vaak terecht (Revive, Aquatic Form, tracking zijn geen gevechtsknoppen) en is hier om uit te kiezen.
 
-## Ras-spells (30)
+## Ras-spells (17)
 
-### Dwarf (3) — 0 niet uitgelegd, 3 niet in Wat druk je in
-- niet in Wat druk je in: Find Treasure (1), Stoneform (1), Comprehend Scroll (6)
+### Dwarf (3) — 0 niet uitgelegd, 2 niet in Wat druk je in
+- niet in Wat druk je in: Find Treasure (1), Comprehend Scroll (6)
 
-### Gnome (7) — 0 niet uitgelegd, 3 niet in Wat druk je in
-- niet in Wat druk je in: Escape Artist (1), Eureka! (1), Comprehend Scroll (6)
+### Gnome (7) — 0 niet uitgelegd, 1 niet in Wat druk je in
+- niet in Wat druk je in: Comprehend Scroll (6)
 
 ### High Order Skyborne (95) — 0 niet uitgelegd, 3 niet in Wat druk je in
 - niet in Wat druk je in: Read Leyline (1), Walk on Air (1), Comprehend Scroll (6)
 
-### Human (1) — 0 niet uitgelegd, 3 niet in Wat druk je in
-- niet in Wat druk je in: Perception (1), Will to Survive (1), Comprehend Scroll (6)
+### Human (1) — 0 niet uitgelegd, 2 niet in Wat druk je in
+- niet in Wat druk je in: Perception (1), Comprehend Scroll (6)
 
-### Night Elf (4) — 0 niet uitgelegd, 3 niet in Wat druk je in
-- niet in Wat druk je in: Elune's Light (1), Shadowmeld (1), Comprehend Scroll (6)
+### Night Elf (4) — 0 niet uitgelegd, 1 niet in Wat druk je in
+- niet in Wat druk je in: Comprehend Scroll (6)
 
-### Orc (2) — 0 niet uitgelegd, 3 niet in Wat druk je in
-- niet in Wat druk je in: Blood Fury (1), Shatter Curse (1), Comprehend Scroll (6)
+### Orc (2) — 0 niet uitgelegd, 1 niet in Wat druk je in
+- niet in Wat druk je in: Comprehend Scroll (6)
 
-### Tauren (6) — 0 niet uitgelegd, 3 niet in Wat druk je in
-- niet in Wat druk je in: Cultivation (1), War Stomp (1), Comprehend Scroll (6)
+### Tauren (6) — 0 niet uitgelegd, 2 niet in Wat druk je in
+- niet in Wat druk je in: Cultivation (1), Comprehend Scroll (6)
 
-### Troll (8) — 0 niet uitgelegd, 3 niet in Wat druk je in
-- niet in Wat druk je in: Berserking (1), Rapid Regeneration (1), Comprehend Scroll (6)
+### Troll (8) — 0 niet uitgelegd, 1 niet in Wat druk je in
+- niet in Wat druk je in: Comprehend Scroll (6)
 
-### Undead (5) — 0 niet uitgelegd, 3 niet in Wat druk je in
-- niet in Wat druk je in: Cannibalize (1), Will of the Forsaken (1), Comprehend Scroll (6)
+### Undead (5) — 0 niet uitgelegd, 1 niet in Wat druk je in
+- niet in Wat druk je in: Comprehend Scroll (6)
 
 ### Windshaper Skyborne (96) — 0 niet uitgelegd, 3 niet in Wat druk je in
 - niet in Wat druk je in: Skysight (1), Walk on Air (1), Comprehend Scroll (6)

@@ -56,7 +56,9 @@ ns.FOREVER_BLOCK_CLASSES.ROGUE = {
 		["SHIFT-F"] = { all = "Distract" },
 		["SHIFT-V"] = { all = "Blind" },
 		["F4"] = { all = { "Cannibalize", "Rapid Regeneration", "Read Leyline" } },
-		["SHIFT-E"] = { all = { "Shadowmeld", "Perception", "Blood Fury", "Stoneform", "Will of the Forsaken",
+		-- 2 Dec 2026 (race spells round A+B, Rob: "ras-spellen ook gelijk regelen"): Will to Survive (the Human's stun
+		-- breaker) instead of Perception (A+B: no fight button), so a Human gets the useful one on Shift-E.
+		["SHIFT-E"] = { all = { "Shadowmeld", "Will to Survive", "Blood Fury", "Stoneform", "Will of the Forsaken",
 			"Escape Artist", "Berserking", "Walk on Air" } },
 	},
 	toBlockD = { "Pick Lock", "Disarm Trap", "Redirect", "Elune's Light", "Will to Survive", "Shatter Curse",
@@ -91,7 +93,7 @@ ns.FOREVER_BLOCK_CLASSES.ROGUE = {
 		["SHIFT-3"] = { all = "Shank", why = "Shank: short cooldown, gives Energy back" },
 		["SHIFT-4"] = { all = "Slice and Dice", why = "second finisher: Slice and Dice" },
 		["SHIFT-Q"] = { all = "Cold Blood", why = "second cooldown: Cold Blood before a big finisher" },
-		["SHIFT-E"] = { all = { "Shadowmeld", "Perception", "Blood Fury", "Stoneform", "Will of the Forsaken",
+		["SHIFT-E"] = { all = { "Shadowmeld", "Will to Survive", "Blood Fury", "Stoneform", "Will of the Forsaken",
 			"Escape Artist", "Berserking", "Walk on Air" }, why = "your race spell" },
 		["SHIFT-R"] = { all = "Stealth", why = "Stealth in and out; same key as the Druid's Prowl" },
 		["SHIFT-F"] = { stealth = "Sap", base = "Gouge", why = "crowd control 2: Gouge; Sap from Stealth" },

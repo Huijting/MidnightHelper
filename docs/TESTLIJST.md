@@ -25,6 +25,21 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 2 dec (laat) — FOREVER ras-spells in "Wat druk je in" (`/reload`)
+
+- [ ] Troll (bv. Robs Troll Warrior): Wat druk je in → "Als het nodig is": "A strong enemy? Berserking (Shift-E)." en
+  "After a kill, low on health? Rapid Regeneration (…)" (met de echte toets of "block D").
+- [ ] Een ander ras: Orc → Blood Fury + Shatter Curse; Undead → Will of the Forsaken + Cannibalize; Dwarf → Stoneform;
+  Human → Will to Survive (Human Rogue/Hunter: Shift-E is nu Will to Survive, niet meer Perception); Gnome → Eureka! (als
+  je class hem heeft) + Escape Artist; Tauren → War Stomp; Night Elf → Elune's Light + Shadowmeld. Skyborne: geen regel.
+- [ ] How you play → Your race (Gnome): Escape Artist zegt nu "no root or slow can hold you (it does not help against a
+  stun or fear)".
+- [ ] MEETPUNTEN (alleen in het spel; de twee onderzoeksrondes waren het oneens of konden het niet meten):
+  - Gnome Priest: geeft Eureka! een sterkere Power Word: Shield? (shield met en zonder Eureka!)
+  - Gnome Mage: telt damage over time mee voor Eureka!?
+  - Tauren: Cultivation, werkt het binnen 5 of 10 yards, en is het instant of 3 seconden casten?
+  - High Order Skyborne: kun je Read Leyline gebruiken tijdens Innervate?
+
 ## 2 dec (avond) — Macro's opruimen + geen "MH …" en geen "?" meer (`/reload`)
 
 - [x] Druid 20 in Cat Form: onder de MH-knoppen staat GEEN "MH …" meer. Toetsen die in Cat nog niets doen (2, R, Shift-Z,
