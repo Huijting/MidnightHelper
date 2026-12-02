@@ -5682,8 +5682,9 @@ ns._mhLocales.enUS = {
 	FDEATH_RELEASE_FMT = "Release: you appear %s from your corpse; the run back takes about %s.",
 	FDEATH_ADVICE_RUN = "Advice: run back. It costs nothing.",
 	FDEATH_ADVICE_LONG = "A long run. The Spirit Healer at the graveyard saves the walk, but it costs:",
-	FDEATH_COST_FMT = "Spirit Healer: %d min Resurrection Sickness (-75%% to stats and damage) and 25%% durability on your gear and bags.",
-	FDEATH_COST_NONE = "Spirit Healer: no Resurrection Sickness below level 11, but your gear still loses durability.",
+	FDEATH_COST_FMT = "Spirit Healer: %d min Resurrection Sickness (-75%% to stats, damage and armor) and 25%% durability on your gear and bags.",
+	-- 2 Dec 2026: Forever's own window says "no penalty" below level 11 (Blizzard EventImplementation.lua, MIN_RES_SICKNESS_LEVEL 11).
+	FDEATH_COST_NONE = "Spirit Healer: free below level 11: no Resurrection Sickness and no durability loss.",
 	FDEATH_ARROW = "Arrow to my corpse",
 	FDEATH_CORPSE = "Your corpse",
 	FDEATH_SEC_FMT = "%d s",
@@ -6465,7 +6466,7 @@ ns._mhLocales.enUS = {
 	FWIW_REST_B = "When your XP bar is light blue, you are rested: you get double XP for killing monsters. You become rested by spending time in an inn or a city, also when you log out there. Extra in Forever: the perk Well Rested and the Camp Tent.",
 	FWIW_REST_K = "rested, rested xp, rest, xp, experience, inn, city, double xp, blue bar, well rested, camp tent",
 	FWIW_SICK_T = "Resurrection Sickness",
-	FWIW_SICK_B = "When you die, you are a ghost. Walk back to your corpse (your body): then you get no Resurrection Sickness. If you let the Spirit Healer bring you back, all your gear takes 25% durability damage (durability = how worn your gear is) and you get Resurrection Sickness: 75% weaker (attributes, damage, armor) for up to 10 minutes (shorter at low levels).",
+	FWIW_SICK_B = "When you die, you are a ghost. Walk back to your corpse (your body): then you get no Resurrection Sickness. If you let the Spirit Healer bring you back, all your items (bags too) take 25% durability damage (durability = how worn your gear is) and you get Resurrection Sickness: 75% weaker (attributes, damage, armor) for up to 10 minutes (shorter at low levels).",
 	FWIW_SICK_K = "death, die, dead, ghost, corpse, spirit healer, resurrection sickness, durability, release spirit",
 	FWIW_CQ_T = "Class quests",
 	FWIW_CQ_B = "Some spells (or ranks) do not come from the trainer but from a quest for your class: only reaching the level is not enough. Examples: Bear Form (druid, 10), the warlock demons, Defensive Stance (warrior, 10) and Tame Beast (hunter, 10).",
@@ -8688,7 +8689,7 @@ ns._mhLocales.enUS = {
 	NEWC_FIVE_3 = "Log out in an inn or a city. You become rested: double XP from monsters while your XP bar is light blue.",
 	-- 1 Dec 2026 (controleronde Priest A F1 + B F2, Paladin B T5): at low levels the Spirit Healer gives no sickness. The
 	-- exact level differs (GlobalStrings 20435 "below level 10" vs MH's death window "below 11"), so no number here.
-	NEWC_FIVE_4 = "Died? Walk back to your body: no extra cost. The Spirit Healer costs durability on all your gear (usually 25%) and gives Resurrection Sickness, but at low levels less or none.",
+	NEWC_FIVE_4 = "Died? Walk back to your body: no extra cost. The Spirit Healer is free up to level 10. From level 11 all your items (bags too) lose 25% durability and you get Resurrection Sickness: -75% stats, damage and armor, up to 10 minutes.",
 	NEWC_FIVE_5 = "Save gold for riding: from level 40, at the riding trainer of your race (about 100 gold).",
 	NEWC_FIVE_5_PALADIN = "Riding: at level 40 your class quest gives you a horse for free, the Warhorse. For other mounts you may still need the riding trainer (about 100 gold): players report both.",
 	NEWC_FIVE_5_WARLOCK = "Riding: at level 40 your class quest gives you a horse, the Felsteed, and since Blizzard's fix of 9 Nov also the riding skill. You do not need to save for the riding trainer.",

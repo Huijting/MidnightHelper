@@ -15428,6 +15428,22 @@
   "FCITY_SUB_INN": {
    "nlNL": "f94df0b3844e1730"
   },
+  "FDEATH_COST_FMT": {
+   "deDE": "72b5e608f488c1a2",
+   "esES": "72b5e608f488c1a2",
+   "frFR": "72b5e608f488c1a2",
+   "nlNL": "72b5e608f488c1a2",
+   "ptBR": "72b5e608f488c1a2",
+   "ruRU": "72b5e608f488c1a2"
+  },
+  "FDEATH_COST_NONE": {
+   "deDE": "942b734fd25eb23c",
+   "esES": "942b734fd25eb23c",
+   "frFR": "942b734fd25eb23c",
+   "nlNL": "942b734fd25eb23c",
+   "ptBR": "942b734fd25eb23c",
+   "ruRU": "942b734fd25eb23c"
+  },
   "FIRSTRUN_CHAT": {
    "deDE": "04d05d800482548c",
    "esES": "04d05d800482548c",
@@ -16374,6 +16390,9 @@
   },
   "FWIW_GROUPFIND_B": {
    "nlNL": "a07f7f9545e82b66"
+  },
+  "FWIW_SICK_B": {
+   "nlNL": "6f2272b80098f97a"
   },
   "GEAREXPORT_COUNT_FMT": {
    "ruRU": "d6444675180ca9c7"
@@ -23998,6 +24017,15 @@
    "nlNL": "46f86397183d2ebb",
    "ptBR": "46f86397183d2ebb",
    "ruRU": "46f86397183d2ebb"
+  },
+  "NEWC_FIVE_4": {
+   "deDE": "275d310fcb34c7cd",
+   "esES": "275d310fcb34c7cd",
+   "frFR": "275d310fcb34c7cd",
+   "itIT": "275d310fcb34c7cd",
+   "nlNL": "275d310fcb34c7cd",
+   "ptBR": "275d310fcb34c7cd",
+   "ruRU": "275d310fcb34c7cd"
   },
   "NEWS_FABLED_KINDOJAN_FMT": {
    "deDE": "d7c0f0cda178c8c6",

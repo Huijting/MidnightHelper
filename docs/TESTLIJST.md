@@ -34,6 +34,8 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 - [ ] Ook de zoekbalk bovenaan (titelrij): typ "pet" op de Druid → geen What is what-pet-onderwerpen (met de knop aan wel).
 - [ ] Hunter: de pet-onderwerpen staan er gewoon, ook met de knop UIT. Rogue: poisons. Mage: Comprehension.
 - [ ] What is what → "Finding a group": de zin zegt nu "Looking For Group. Open it with the I key".
+- [ ] Spirit Healer-teksten: `/mh new` → punt 4 zegt "free up to level 10. From level 11 … (bags too) … 25% …". What is
+  what → "Resurrection Sickness" noemt "(bags too)". Sterf onder 11 en loop als geest: MH zegt "free below level 11".
 
 ## 1 dec (heel laat) — FOREVER controleronde-keuzes (Robs "advies") + Druid zonder Bear Form (`/reload`)
 
@@ -64,8 +66,14 @@ Alleen Engels en Nederlands zijn al bijgewerkt; de andere talen volgen.
 - [ ] Rogue 34+ zonder Blinding Powder: tooltip onderin "You make this yourself with Poisons, from Fadeleaf …".
 - [x] Druid 20+ zonder Maple Seed: tooltip onderin "For Rebirth: …".
   ✅ Rob 2 dec (Druid 20, screenshots via Sparring 02-12): regel onderin, tooltip "Voor Rebirth", melding "Maple Seed: nog maar 0!".
-- [ ] Sterf met een character van level 10 en lees de vraag van de Spirit Healer: noemt hij Resurrection Sickness of
+- [vervallen] Sterf met een character van level 10 en lees de vraag van de Spirit Healer: noemt hij Resurrection Sickness of
   durability? Schrijf het getal op (dan zetten we het in de welkomstkaart).
+  ⏹️ 2 dec: Rob wilde dit niet in het spel doen ("moet online bekend zijn"). GEMETEN in Blizzards Forever-bron
+  (EventImplementation.lua r.863, MIN_RES_SICKNESS_LEVEL 11, GlobalStrings 71139): onder 11 gratis, vanaf 11 25% op
+  alle spullen (ook tassen) + Resurrection Sickness. Teksten aangepast (zie 2 dec hieronder).
+- [ ] MEETPUNT (wanneer je toch eens sterft met een character van 11-19): hoeveel minuten Resurrection Sickness noemt de
+  Spirit Healer? MH rekent nu min(10, level - 10) (uit Classic, AFGELEID); een wiki zegt "altijd 10". `/mh ghost why`
+  toont wat MH denkt.
 - [ ] Druid Alliance (High Order): geeft Sheldras Moontree de quest "Moonglade" ook als je "Child of Nature" (Alfina)
   niet deed?
 

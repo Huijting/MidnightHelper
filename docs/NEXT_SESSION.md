@@ -15,7 +15,13 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
 - A (uitzoeken, niets bouwen): Druid Ctrl-R toont in Cat Form "MH CTRL-R 28B". Oorzaak GEMETEN: de vormbeveiliging
   (ForeverBlock.lua BodyRaw pair-tak, r.~631, `[nobonusbar:1/2/3]` op Rebirth én Revive) → in een vorm past geen
   clause, #showtooltip heeft niets, de knop toont de macronaam. Voorstel + macro-systeemvraag: naar Sparring.
-- C (tweede controle healers 506fb21 + class-check): nog niet begonnen.
+- C GEMETEN, gemeld aan Sparring (keuzes, niets gebouwd): V1 Holy Paladin en Discipline Priest hebben geen ORDERS-band 1
+  → vanaf 40 (of met "heal from the start") geen talentregel; V2 Resto Shaman <40 krijgt Enhancement-talenten terwijl
+  het paneel solo cast (geen Elemental-volgorde). class_check 0 FOUT; Lightning Bolt "from 5" = vals alarm (r.926).
+- ✅ Spirit Healer-teksten (Robs vaste ja, Sparring 02-12; bron zelf nagemeten: Forever EventImplementation.lua r.863,
+  MIN_RES_SICKNESS_LEVEL 11, CONFIRM_XP_LOSS 25% "equipped and inventory"): FDEATH_COST_NONE (was "durability toch weg"
+  = FOUT), FDEATH_COST_FMT (+armor), NEWC_FIVE_4 (vast 25%, tassen, vanaf 11), FWIW_SICK_B (+tassen). 7 talen, zelf vertaald.
+  SicknessMinutes() (ForeverTravel.lua r.2208, min(10, level-10)) NIET aangepast: MEETPUNT in de TESTLIJST.
 
 ## ▶▶▶ 1 dec avond laat: ROBS FOUT "Wat druk je in" (Priest healer solo) — vaste ja (Sparring 01-12), NOG TE BOUWEN
 
