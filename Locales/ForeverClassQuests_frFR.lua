@@ -350,6 +350,7 @@ for k, v in pairs({
 	FORDER_H_KEEP = "À garder actif",
 	FORDER_H_KEEP_RENEW = "À garder actif (à remettre quand il disparaît)",
 	FORDER_H_SITU = "Si besoin",
+	FORDER_KEEP_ALLON = "Tout est actif.",
 	CMDLIST_ORDER = "La petite fenêtre d'ordre : quelle touche, dans quel ordre (activée ou non).",
 	FHOWTO_EARLY_LEARN_HEAD = "À apprendre maintenant chez ton maître :",
 	FHOWTO_EARLY_MONEY_FMT = "Pour cela, il te manque encore %s : tue quelques ennemis et fouille-les (et vends les objets gris à un marchand).",

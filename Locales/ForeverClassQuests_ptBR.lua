@@ -341,6 +341,7 @@ for k, v in pairs({
 	FORDER_H_KEEP = "Mantenha ligado",
 	FORDER_H_KEEP_RENEW = "Mantenha ligado (coloque de novo quando acabar)",
 	FORDER_H_SITU = "Quando precisar",
+	FORDER_KEEP_ALLON = "Tudo está ligado.",
 	CMDLIST_ORDER = "A janela pequena de ordem: qual tecla, em que ordem (ligada ou não).",
 	FHOWTO_EARLY_LEARN_HEAD = "Aprenda agora com seu instrutor:",
 	FHOWTO_EARLY_MONEY_FMT = "Para isso você ainda precisa de %s: derrote alguns inimigos e saqueie-os (e venda os itens cinza a um vendedor).",

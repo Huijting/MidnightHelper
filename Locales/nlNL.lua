@@ -6332,6 +6332,7 @@ ns._mhLocales.nlNL = {
 	FORDER_H_KEEP = "Laat aan staan",
 	FORDER_H_KEEP_RENEW = "Laat aan staan (opnieuw zetten als hij weg is)",
 	FORDER_H_SITU = "Als het nodig is",
+	FORDER_KEEP_ALLON = "Alles staat aan.",
 	CMDLIST_ORDER = "Het kleine volgorde-schermpje: welke toets, in welke volgorde (aan of uit).",
 	FHOWTO_EARLY_LEARN_HEAD = "Leer nu bij je trainer:",
 	FHOWTO_EARLY_MONEY_FMT = "Daarvoor heb je nog %s nodig: versla een paar vijanden en loot ze (en verkoop grijze spullen bij een verkoper).",

@@ -38,6 +38,13 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
   (gevechtsknop), b 26 (aan laten staan), c 93 (geen gevechtsknop; data-vlag "niet in gevecht" bevestigt een deel), d 47
   (twijfel). Blinde vlek forever_coverage: Flametongue/Frostbrand Weapon en Mage Armor staan al in KEEP_ON. Niets
   gebouwd; Rob kiest.
+- Rob: *"Misschien moeten we de buffs inklapbaar maken of zoiets"* → op Sparrings twee opties *"Allebei"*: (1) kopjes
+  Keep on / When needed inklapbaar (klik; per character in ns.db.foreverOrderFold[GUID]; ingeklapt "+ kop (n)"; alleen
+  als het paneel niet op slot staat), (2) Keep on toont alleen wat je NU mist (KeepIsOn: ns.Aura + covers, stance-balk,
+  wapen-enchant voor Shaman-imbues en Instant Poison; onleesbaar = tonen), alles aan = "Everything is on." met vinkje-
+  textuur (FORDER_KEEP_ALLON, 7 talen). UNIT_AURA ververst het paneel (0,5 s, niet in een gevecht). `/mh order why`
+  meldt per buff on/missing/unreadable en de vouwstand. Alleen visueel (paneel heeft geen secure frames, GEMETEN:
+  SpellButton = Frame). TESTLIJST "2 dec (nacht, allerlaatst)". SITE_SEIN-regel (alleen op main).
 - Rob: *"Begin maar met b"* → stapel b (24 buffs), A en B Opus, B over A (`Tools\verhuizing\stapel-b-*`). **Opus-A: 2 F,
   0 ernstig** (Windfury terug naar "10 Nov" = fout: aankondiging 10 nov, live 12 nov volgens Kaivax-forumpost; Deadly
   Poison rang V gemist). Maar 3 echte keep-ons gebouwd: Moonkin Form (Balance, KEEP_ALWAYS notBand 2/3 + notitie

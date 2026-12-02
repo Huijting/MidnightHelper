@@ -25,6 +25,21 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 2 dec (nacht, allerlaatst) — FOREVER paneel: kopjes inklappen + Keep on alleen wat je mist (`/reload`)
+
+Waar: het paneel What to press. Inklappen werkt alleen als het paneel NIET op slot staat (op slot gaan klikken erdoorheen).
+- [ ] Voor "Keep on" en "When needed" staat een plusje/minnetje. Klik op het kopje: het deel klapt in, met een teller
+  ("When needed (9)"). Nog eens klikken: weer open. Wissel van character: elk character onthoudt zijn eigen stand.
+- [ ] Keep on toont alleen de buffs die je NU mist. Zet ze één voor één op: elk icoon verdwijnt binnen een seconde
+  (buiten een gevecht). Alles aan: één regel met een groen vinkje "Everything is on.". Valt er één af: het icoon is terug.
+- [ ] Een buff van een andere speler (Prayer of Fortitude, Arcane Brilliance, Gift of the Wild, Greater Blessing) telt
+  ook als "aan". Stance/vorm (Defensive Stance, Bear Form): weg zodra je erin staat.
+- [ ] Shaman: weapon buff op je wapen = icoon weg (binnen 5 seconden: een wapen-buff geeft geen buff-event). Rogue: Instant Poison weg als hij op je main hand staat (en op je off
+  hand, als je daar een wapen hebt).
+- [ ] `/mh order why`: zegt per buff "on / missing / unreadable" en wat ingeklapt is.
+- [ ] MEETPUNT: tracking (Find Herbs, Track Humanoids) en Trueshot Aura: verdwijnen ze als ze aan staan? Zo niet: zeg
+  het (MH ziet ze dan niet als buff en laat ze staan; dat is de veilige kant).
+
 ## 2 dec (nacht, laatst) — FOREVER "Keep on": Moonkin Form, Divine Spirit, Instant Poison (`/reload`)
 
 Waar: How you play → Wat druk je in (het paneel), het deel "Keep on".

@@ -334,6 +334,7 @@ for k, v in pairs({
 	FORDER_H_KEEP = "Angeschaltet lassen",
 	FORDER_H_KEEP_RENEW = "Angeschaltet lassen (neu setzen, wenn es weg ist)",
 	FORDER_H_SITU = "Wenn nötig",
+	FORDER_KEEP_ALLON = "Alles ist an.",
 	CMDLIST_ORDER = "Das kleine Reihenfolge-Fenster: welche Taste, in welcher Reihenfolge (an oder aus).",
 	FHOWTO_EARLY_LEARN_HEAD = "Jetzt bei deinem Lehrer lernen:",
 	FHOWTO_EARLY_MONEY_FMT = "Dafür brauchst du noch %s: besiege ein paar Gegner und plündere sie (und verkaufe graue Gegenstände bei einem Händler).",

@@ -5173,6 +5173,111 @@ local function HidePool(f)
 	if f.cqBtn then
 		f.cqBtn:Hide()
 	end
+	for _, b in pairs(f.foldBtn or {}) do
+		b:Hide()
+	end
+end
+
+-- 2 Dec 2026 (Rob via Sparring 02-12: "Misschien moeten we de buffs inklapbaar maken of zoiets" → on the two options:
+-- "Allebei"): (1) the "Keep on" and "When needed" headers fold (click; per character; folded shows a count), (2) Keep on
+-- shows only what is NOT on you now; all on = one line. Only visual: the panel has no secure frames.
+--- This character's fold state: { keep = true/nil, situ = true/nil } (ns.db.foreverOrderFold[player GUID]).
+local function FoldState()
+	if type(ns.db) ~= "table" then
+		return {}
+	end
+	ns.db.foreverOrderFold = type(ns.db.foreverOrderFold) == "table" and ns.db.foreverOrderFold or {}
+	local t = ns.db.foreverOrderFold
+	local okN, nm = pcall(UnitName, "player")
+	local legacy = (okN and type(nm) == "string" and not (issecretvalue and issecretvalue(nm)) and nm) or "?"
+	local key = ns.ForeverCharKey and ns.ForeverCharKey("order panel folds", legacy, t, { copy = false }) or legacy
+	t[key] = type(t[key]) == "table" and t[key] or {}
+	return t[key]
+end
+
+--- A temporary enchant (poison, oil, shaman imbue) on weapon slot 0 (main hand) / 1 (off hand): true / false / nil
+--- (cannot read). The same reading as ForeverBuffs.lua TempEnchant (C_Item first, the old global as fallback).
+local function KeepTempEnchant(slotIdx)
+	if C_Item and C_Item.GetWeaponEnchantInfo then
+		local ok, r = pcall(C_Item.GetWeaponEnchantInfo, slotIdx)
+		if ok and type(r) == "table" then
+			local list = (r.hasEnchant ~= nil or r.enchantType ~= nil) and { r } or r
+			for _, e in ipairs(list) do
+				if type(e) == "table" and e.hasEnchant and e.enchantType ~= 1 then
+					return true
+				end
+			end
+			return false
+		end
+	end
+	if GetWeaponEnchantInfo then
+		local ok, hasMH, _, _, _, hasOH = pcall(GetWeaponEnchantInfo)
+		if ok then
+			return ((slotIdx == 0 and hasMH) or (slotIdx == 1 and hasOH)) and true or false
+		end
+	end
+	return nil
+end
+
+-- a bigger version that counts too (another player's buff is fine): the same covers as ForeverBuffs.lua DEFS
+local KEEP_COVERS = { ["Power Word: Fortitude"] = { "Prayer of Fortitude" }, ["Arcane Intellect"] = { "Arcane Brilliance" },
+	["Mark of the Wild"] = { "Gift of the Wild" }, ["Divine Spirit"] = { "Prayer of Spirit" },
+	["Blessing of Might"] = { "Greater Blessing of Might" }, ["Blessing of Wisdom"] = { "Greater Blessing of Wisdom" },
+	["Blessing of Kings"] = { "Greater Blessing of Kings" } }
+
+--- Is this Keep on item on you now? true = yes (seen); false = not seen; nil = cannot read. Only true hides it
+--- (nil = unreadable, never "absent": the ns.Aura rule, the other way round from the buff button: here showing is safe).
+local function KeepIsOn(k)
+	local en = k and k.en
+	if type(en) ~= "string" then
+		return nil
+	end
+	if en == "Instant Poison" then
+		local mh = KeepTempEnchant(0)
+		if mh ~= true then
+			return mh
+		end
+		local okO, oh = pcall(GetInventoryItemID, "player", 17)
+		if okO and oh then
+			return KeepTempEnchant(1) -- "on both weapons": the off hand too, when you hold one
+		end
+		return true
+	end
+	if en:find(" Weapon$") then
+		return KeepTempEnchant(0)
+	end
+	-- a stance or form: the stance bar says which one is active
+	if GetNumShapeshiftForms and GetShapeshiftFormInfo then
+		local okN, n = pcall(GetNumShapeshiftForms)
+		for i = 1, (okN and tonumber(n)) or 0 do
+			local ok, _, active, _, sid = pcall(GetShapeshiftFormInfo, i)
+			if ok and active and sid and EnglishOf(sid) == en then
+				return true
+			end
+		end
+	end
+	if not (ns.Aura and ns.Aura.HasPlayerAura) then
+		return nil
+	end
+	local unreadable = false
+	local names = { en }
+	for _, c in ipairs(KEEP_COVERS[en] or {}) do
+		names[#names + 1] = c
+	end
+	for _, n in ipairs(names) do
+		for _, id in ipairs((ns.FOREVER_SPELL_IDS and ns.FOREVER_SPELL_IDS[n]) or {}) do
+			local okA, has = pcall(ns.Aura.HasPlayerAura, id)
+			if okA and has == true then
+				return true
+			elseif not okA or has == nil then
+				unreadable = true
+			end
+		end
+	end
+	if unreadable then
+		return nil
+	end
+	return false
 end
 
 --- Draws data under the title; returns the panel height.
@@ -5196,6 +5301,35 @@ local function LayoutIcons(f, data)
 		s:SetWidth(W)
 		s:SetText(text)
 		y = y - (math.max(12, s:GetStringHeight() or 12) + 3)
+		return s
+	end
+	-- 2 Dec 2026 ("Allebei"): a header you can click to fold its part; folded = "+" and the count, open = "-".
+	local fold = FoldState()
+	f.foldBtn = f.foldBtn or {}
+	local foldUsed = {}
+	local function foldHeader(sec, text, shortText, n)
+		local folded = fold[sec] and true or false
+		local tex = folded and "|TInterface\\Buttons\\UI-PlusButton-Up:12:12|t " or "|TInterface\\Buttons\\UI-MinusButton-Up:12:12|t "
+		local s = header(tex .. (folded and (shortText .. " (" .. n .. ")") or text))
+		local b = f.foldBtn[sec]
+		if not b then
+			b = CreateFrame("Button", nil, f)
+			b:SetScript("OnClick", function(self)
+				local st = FoldState()
+				st[self.sec] = (not st[self.sec]) and true or nil
+				ns.ForeverOrderPanelRefresh()
+			end)
+			f.foldBtn[sec] = b
+		end
+		b.sec = sec
+		b:ClearAllPoints()
+		b:SetPoint("TOPLEFT", s, "TOPLEFT", 0, 0)
+		b:SetPoint("BOTTOMLEFT", s, "BOTTOMLEFT", 0, 0)
+		b:SetWidth(math.min(W, (s:GetStringWidth() or 60) + 4))
+		b:EnableMouse(not locked) -- locked = clicks go through the panel (the lock's promise); unlock to fold
+		b:Show()
+		foldUsed[sec] = true
+		return folded
 	end
 	local function para(text, size, color)
 		local s = fs("text", size, color)
@@ -5215,19 +5349,37 @@ local function LayoutIcons(f, data)
 				renew = true
 			end
 		end
-		header(ns:L(renew and "FORDER_H_KEEP_RENEW" or "FORDER_H_KEEP"))
-		local x = OP_PAD
+		-- only what is not on you now (true = seen on you; false or unreadable = shown)
+		local miss = {}
 		for _, k in ipairs(data.keep) do
-			if x + OP_ICON > OP_PAD + W then
-				x, y = OP_PAD, y - (OP_ICON + 4)
+			if KeepIsOn(k) ~= true then
+				miss[#miss + 1] = k
 			end
-			local b = icon()
-			b:SetPoint("TOPLEFT", x, y)
-			SetIcon(b, k, Clean(ns:L("FHOWTO_EARLY_KEEP_FMT"):format(keyFmt:format(k.name, k.label)
-			.. KeepNoteText(k.en, data.form))), locked)
-			x = x + OP_ICON + 6
 		end
-		y = y - (OP_ICON + 7)
+		data.keepMissing = #miss -- for /mh order why
+		local folded = foldHeader("keep", ns:L(renew and "FORDER_H_KEEP_RENEW" or "FORDER_H_KEEP"), ns:L("FORDER_H_KEEP"),
+			#miss)
+		if not folded then
+			if #miss == 0 then
+				para("|TInterface\\RaidFrame\\ReadyCheck-Ready:14:14|t " .. ns:L("FORDER_KEEP_ALLON"), 12, th.text)
+				y = y - 3
+			else
+				local x = OP_PAD
+				for _, k in ipairs(miss) do
+					if x + OP_ICON > OP_PAD + W then
+						x, y = OP_PAD, y - (OP_ICON + 4)
+					end
+					local b = icon()
+					b:SetPoint("TOPLEFT", x, y)
+					SetIcon(b, k, Clean(ns:L("FHOWTO_EARLY_KEEP_FMT"):format(keyFmt:format(k.name, k.label)
+					.. KeepNoteText(k.en, data.form))), locked)
+					x = x + OP_ICON + 6
+				end
+				y = y - (OP_ICON + 7)
+			end
+		else
+			y = y - 3
+		end
 	end
 	local arrow = f._mhGameFont and "->" or "→"
 	local function iconRow(list)
@@ -5270,8 +5422,9 @@ local function LayoutIcons(f, data)
 		iconRow(data.seq2)
 		y = y - 3
 	end
-	if #data.situ > 0 then
-		header(ns:L("FORDER_H_SITU"))
+	if #data.situ > 0 and foldHeader("situ", ns:L("FORDER_H_SITU"), ns:L("FORDER_H_SITU"), #data.situ) then
+		y = y - 3
+	elseif #data.situ > 0 then
 		for _, s in ipairs(data.situ) do
 			local clean = Clean(s.text)
 			local x, last = OP_PAD, nil
@@ -5328,6 +5481,11 @@ local function LayoutIcons(f, data)
 	end
 	for i = nF + 1, #(f.pfs or {}) do
 		f.pfs[i]:Hide()
+	end
+	for sec, b in pairs(f.foldBtn or {}) do
+		if not foldUsed[sec] then
+			b:Hide()
+		end
 	end
 	return math.max(40, -y + 6)
 end
@@ -5519,6 +5677,20 @@ local function OrderPanelUpdate()
 	-- 29 Nov 2026: say which look it has (silence rule: icons vs the text fallback must be tellable apart).
 	opWhy = opWhy .. (f._mhIconMode and ("; icons: %d keep, %d order, %d situations"):format(#data.keep, #data.seq,
 		#data.situ) or "; text (no keys readable as icons)")
+	-- 2 Dec 2026 (fold + missing only): say what the panel hid and why (silence rule)
+	if f._mhIconMode then
+		local fs = FoldState()
+		opWhy = opWhy .. ("; keep on: %s of %d not on you (shown); folded: keep %s, when needed %s"):format(
+			tostring(data.keepMissing or #data.keep), #data.keep, fs.keep and "yes" or "no", fs.situ and "yes" or "no")
+		local parts = {}
+		for _, k in ipairs(data.keep) do
+			local on = KeepIsOn(k)
+			parts[#parts + 1] = tostring(k.en) .. "=" .. (on == true and "on" or (on == false and "missing" or "unreadable"))
+		end
+		if #parts > 0 then
+			opWhy = opWhy .. " [" .. table.concat(parts, ", ") .. "]"
+		end
+	end
 	local ic = f.pic and f.pic[1]
 	opWhy = opWhy .. ("; tooltips while locked: %s"):format((ic and ic.SetMouseClickEnabled) and "yes"
 		or "no (this client has no SetMouseClickEnabled)")
@@ -5624,6 +5796,24 @@ do
 	pcall(pe.RegisterEvent, pe, "UPDATE_SHAPESHIFT_FORM")
 	-- 1 Dec 2026: a healer's row follows alone/in a group (soloMode in EarlyBlock) — redraw when the group changes.
 	pcall(pe.RegisterEvent, pe, "GROUP_ROSTER_UPDATE")
+	-- 2 Dec 2026 (Keep on shows only what is missing): redraw soon after your buffs change, out of a fight (once per 0.5 s)
+	local auraFrame = CreateFrame("Frame")
+	if auraFrame.RegisterUnitEvent then
+		pcall(auraFrame.RegisterUnitEvent, auraFrame, "UNIT_AURA", "player")
+	end
+	local auraPending = false
+	auraFrame:SetScript("OnEvent", function()
+		if auraPending or not (op and op:IsShown()) or (InCombatLockdown and InCombatLockdown()) then
+			return
+		end
+		if C_Timer and C_Timer.After then
+			auraPending = true
+			C_Timer.After(0.5, function()
+				auraPending = false
+				ns.ForeverOrderPanelRefresh()
+			end)
+		end
+	end)
 	pe:SetScript("OnEvent", function(_, event)
 		if event == "UPDATE_SHAPESHIFT_FORM" or event == "GROUP_ROSTER_UPDATE" then
 			if not (InCombatLockdown and InCombatLockdown()) and C_Timer and C_Timer.After then

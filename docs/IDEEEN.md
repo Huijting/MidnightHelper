@@ -30,6 +30,9 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Werkwijze: ronde A mh-research op Sonnet, ronde B Opus los, dan B over A; alleen A+B-feiten. Volgorde Mage (GEBOUWD
   2 dec), Hunter, Shaman, dan Priest+Warlock+Paladin+Druid+Rogue. "Niet in Wat druk je in" (146) is een aparte keuze.
 
+### Forever paneel: kopjes inklappen + Keep on alleen wat je mist (wens van Rob, 2 dec) — ✅ JA (Rob: "Allebei"), GEBOUWD 2 dec, wacht op test
+- Rob: "Misschien moeten we de buffs inklapbaar maken of zoiets". Test: TESTLIJST "2 dec (nacht, allerlaatst)".
+
 ### Forever: noodknoppen en dispels in "Wat druk je in" (2 dec) — ✅ JA (Rob: "Ja begin met de nood knoppen"), GEBOUWD 2 dec, wacht op test
 - 29 spells uit stapel a van `docs/forever/WTP_SORTERING.md` als "When needed"-regels; A Sonnet + B Opus + B over A.
   Test: TESTLIJST "2 dec (nacht) — noodknoppen". Nog te kiezen: CC, de rest van a, b, d.

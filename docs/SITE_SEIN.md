@@ -28,6 +28,18 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 2 dec 2026 (nacht) — Forever "What to press": noodknoppen, CC, Keep on alleen wat je mist, inklapbare kopjes
+- Tag + commit:   geen tag / f51ea9c, de87c33, ff68b33 en de commit "fold + missing only" (zie git log)
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit; Rob test eerst)
+- Speler ziet:    Forever, het paneel What to press: onder When needed nu ook noodknoppen, dispels en crowd control per
+                  class (Shield Wall, Divine Shield, Polymorph, Blind, Freezing Trap …); Keep on toont alleen de buffs die
+                  je NU mist (alles aan = "Everything is on."), plus Moonkin Form, Divine Spirit en Instant Poison; de kopjes
+                  Keep on en When needed klap je in met een klik (per character onthouden, ingeklapt met een teller).
+- Knoplabels:     FORDER_H_KEEP, FORDER_H_SITU, FORDER_KEEP_ALLON
+- Commando's:     /mh order why (zegt nu ook welke buffs aan staan of missen en wat ingeklapt is)
+- Spel:           Forever
+
 ## 2 dec 2026 — RELEASE 5.15.0 (patch 12.1.7: Coreway + Folio; Forever: verzamelplekken, beginners, ras-spells) — STAAT OP CURSEFORGE
 - Tag + commit:   v5.15.0 / 6c3af12 (run 46891750340 groen)
 - Status:         staat op CurseForge (bestanden 9968193 Midnight, 9968207 Forever; Release; GEMETEN via de CF-API 2 dec)

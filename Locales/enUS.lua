@@ -8544,6 +8544,8 @@ ns._mhLocales.enUS = {
 	FORDER_H_KEEP = "Keep on",
 	FORDER_H_KEEP_RENEW = "Keep on (put back on when it runs out)",
 	FORDER_H_SITU = "When needed",
+	-- 2 Dec 2026 (Rob: fold the parts + Keep on only what is missing, "Allebei"): Keep on when every buff is on you
+	FORDER_KEEP_ALLON = "Everything is on.",
 	CMDLIST_ORDER = "The small order panel: which key, in which order (on or off).",
 	FHOWTO_EARLY_LEARN_HEAD = "Learn now at your trainer:",
 	FHOWTO_EARLY_MONEY_FMT = "You still need %s for that: kill a few enemies and loot them (and sell grey items to a vendor).",
