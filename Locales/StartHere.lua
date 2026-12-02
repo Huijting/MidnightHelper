@@ -358,11 +358,11 @@ if ns._mhLocales and ns._mhLocales.esES then merge(ns._mhLocales and ns._mhLocal
 	START_S4_NAV = "Abrir Profundidades",
 
 	START_S5_TITLE = "5. Ritual Sites y Void Assaults",
-	START_S5_BODY = "Dos actividades más de la fila de Mundo, mejores cuando ya tienes algo de equipo (dan equipo Campeón aleatorio). Desbloquea primero los Ritual Sites con la cadena de misiones \"Ritual Interest\" en Lunargenta; los Void Assaults son el evento de zona exterior rotativo y tu vía de entrada. En el Curious Obelisk eliges tier + challenges — el Ritual Coach explica cada uno.",
+	START_S5_BODY = "Dos actividades más de la fila de Mundo, mejores cuando ya tienes algo de equipo (dan equipo Campeón aleatorio). Desbloquea primero los Ritual Sites con la cadena de misiones \"Ritual Interest\" en Ciudad de Lunargenta; los Void Assaults son el evento de zona exterior rotativo y tu vía de entrada. En el Curious Obelisk eliges tier + challenges — el Ritual Coach explica cada uno.",
 	START_S5_NAV = "Abrir Void & Rituals",
 
 	START_S6_TITLE = "6. Profundiza: renombre, profesiones y monedas",
-	START_S6_BODY = "El renombre desbloquea ventajas y cosméticos; las profesiones producen equipo, consumibles y oro (MH tiene un curso completo para principiantes); y los vendedores del Bazar en Lunargenta convierten tus monedas en mejoras. Súmalos cuando el bucle semanal sea rutina.",
+	START_S6_BODY = "El renombre desbloquea ventajas y cosméticos; las profesiones producen equipo, consumibles y oro (MH tiene un curso completo para principiantes); y los vendedores del Bazar en Ciudad de Lunargenta convierten tus monedas en mejoras. Súmalos cuando el bucle semanal sea rutina.",
 	START_S6_NAV = "Abrir Profesiones 101",
 
 	START_RESET_TITLE = "Día de reinicio: vuelta a empezar",

@@ -27,8 +27,13 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
   attacking or taking a hit ends it" (7 talen); es/pt clientwoorden (LOSS_OF_CONTROL: Asustado/Embelesado/Enraizado/
   Frenado; Amedrontado/Enfeitiçado/Enraizado/Lerdo). Overige T's niet aangepast.
   Coreway-controle (`controle-coreway-02-12.md`, 3F/11T): es/esMX "Ciudad de Lunargenta" (UiMap 2393 GEMETEN) in mijn
-  regels + HOME_PROMISE/HOME_CAMPAIGN_AVAILABLE; 2 commentaren. ⚠️ OPEN (keuze Rob): nog ~100 es/esMX-regels zeggen
-  "Lunargenta" zonder "Ciudad de".
+  regels + HOME_PROMISE/HOME_CAMPAIGN_AVAILABLE; 2 commentaren.
+- ✅ es/esMX "Lunargenta" → "Ciudad de Lunargenta" overal waar de stad als plek bedoeld is (Sparring: valt onder Robs
+  vaste regel 20 okt). Telling op es-regels: 208 → 25. Bewust NIET veranderd (GEMETEN in DB2 of een object-naam):
+  "Corte de Lunargenta" (Faction 2710), "Portal a Lunargenta" (PORTAL_NAME_SILVERMOON = Engels "Portal to Silvermoon",
+  zonder City; es-objectnaam niet gemeten), "Estantería de biblioteca de Lunargenta" (item), MH's eigen titel "Guía de la
+  ciudad de Lunargenta". Italiaans "Lunargenta" klopt (UiMap 2393 itIT) en is niet aangeraakt. Script + rapport:
+  scratchpad `lunar_fix.py` / `lunar_fix.txt`.
 - ✅ Coreway-gat GEBOUWD (Rob: *"mee in deze release"*). CampaignLeadIn.lua COREWAY: startplek Lor'themar Theron
   Silvermoon 45.43/70.33 (Zygor "The Coreway Advance Campaign" ~19247; Shift-J = Rob GEMETEN) → nu een routeknop.
   HOME_CORE_AVAILABLE noemt Lor'themar + Shift-J (8 packs; Adventure Guide/Suggested Content/Shift per taal GEMETEN in

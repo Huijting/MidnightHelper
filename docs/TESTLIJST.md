@@ -32,6 +32,8 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 - [ ] Er staat nu een knop "Show the way" onder die regel. Klik → pijl/waypoint naar Lor'themar (Silvermoon 45.4, 70.3).
 - [ ] Folio-tab, als stap 6 de volgende is: de regel noemt nu Magister's Missive (Silvermoon 50.9, 73.6) → Magister
   Umbric → Rommath geeft de quest; daarna de campagne uitspelen; Runic Archive Orb + de nieuwe quest naar Rommath.
+- [ ] (Alleen met een Spaanse client, anders overslaan) De stad heet in MH nu overal "Ciudad de Lunargenta", net als
+  op de kaart; "Corte de Lunargenta" en "Portal a Lunargenta" bleven zo.
 - [ ] MEETPUNT: moest je echt eerst op de Missive klikken, of gaf Rommath de quest meteen (na stap 5)? Zygor zegt: de
   Missive alleen als je de quest nog niet hebt.
 
