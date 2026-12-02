@@ -28,9 +28,10 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
-## 2 dec 2026 — RELEASE 5.16.0 (Forever: elke spell uitgelegd, What to press: noodknoppen, CC, Keep on alleen wat je mist, inklappen)
-- Tag + commit:   v5.16.0 / de release-commit (zie git log; tag-hash in NEXT_SESSION)
-- Status:         getagd (upload loopt; zet op "staat op CurseForge" zodra de CF-API het bestand toont)
+## 2 dec 2026 — RELEASE 5.16.0 (Forever: elke spell uitgelegd, What to press: noodknoppen, CC, Keep on alleen wat je mist, inklappen) — STAAT OP CURSEFORGE
+- Tag + commit:   v5.16.0 / e963a88 (run 46970888916 groen)
+- Status:         staat op CurseForge (bestanden 9977615 Midnight 12.0.7-12.1.7, 9977688 Forever 1.60.1; Release; GEMETEN
+                  via de CF-API 2 dec)
 - Mag op de site: ja zodra het op CurseForge staat (Rob via Sparring 02-12: *"doe de controle ronde en go voor een
                   release, zeg jij maar welk nr die moet krijgen"*; tekst *"oke"*). Nieuws: `docs/CURSEFORGE_5.16.0.md`
                   (= `RELEASE_NOTES.md`). Cijferstrook: versie 5.16.0, datum 2 dec 2026. Geen nieuwe bestanden: /reload.
