@@ -29,7 +29,7 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 
 Waar: het paneel What to press. (Rob 2 dec, GEMETEN: minnetjes staan er, Bear Form toont "Alles staat aan." ✓, de nieuwe
 regels verschijnen. Maar op slot kon hij niet klikken: sinds de reparatie werkt klikken op de kop ook op slot.)
-- [ ] Paneel OP SLOT: muis op het kopje "Laat aan staan" → tooltip "Klik: dit deel in- of uitklappen". Klik: het klapt
+- [x] (Rob 2 dec, op slot na /reload: *"Ja, nu klapt het netjes dicht."*) Paneel OP SLOT: muis op het kopje "Laat aan staan" → tooltip "Klik: dit deel in- of uitklappen". Klik: het klapt
   in. Naast de kopregel gaan klikken nog steeds door het paneel heen (op een vijand erachter).
 - [ ] Voor "Keep on" en "When needed" staat een plusje/minnetje. Klik op het kopje: het deel klapt in, met een teller
   ("When needed (9)"). Nog eens klikken: weer open. Wissel van character: elk character onthoudt zijn eigen stand.

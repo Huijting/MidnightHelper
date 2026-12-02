@@ -36,7 +36,688 @@ Split again on this run: 754 lines moved here from the live file (it had 1965).
 
 Split again on this run: 591 lines moved here from the live file (it had 1673).
 
+Split again on this run: 679 lines moved here from the live file (it had 1616).
+
 ---
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): RELEASE 5.14.0 (Rob via Sparring 30-11: *"Go"*)
+
+Beide .toc 5.14.0, Changelog.lua + CHANGELOG_5140_1.._6 (enUS), `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.14.0.md`
+(byte-gelijk, uit het concept in `C:\Users\RobHu\Tools\verhuizing\release-concept-30-11.md` zonder HTML-kop), CHANGELOG.md,
+SITE_SEIN. Geen nieuwe bestanden → `/reload`. ✅ Getagd bfc36c0, run 46519829073 groen; ✅ STAAT OP CURSEFORGE (GEMETEN
+CF-API 30 nov): 9938917 (12.x) en 9938943 (-forever, 1.60.1), Release; ook Wago + GitHub ("Success!" in de log).
+SITE_SEIN op "staat op CurseForge". CF-description: Rob heeft hem geplakt (via Sparring 30-11).
+**Volgende sessie, open (na de release):** N6 (12x4 + Frenzied Regeneration + mouseover), T3 (Paladin Voice of Truth
+13/12), lint-check per taal op macrolengte, Engelse twijfels (Ice Lance-rang in Frost "50", Frost-richting-zin zonder
+Swap keys, Improved Channeling 5 punten), pt "jardas", Rob: Oath of Light 1 uur/5 min, wand Ctrl-3 vanaf 40 (keuze),
+Demo-40 IsPlayerSpell (LATER), en de TESTLIJST-punten van 30 nov.
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): Moonglade-fout (Rob) — geen teleport naar de kaart waar je al staat (`/reload`; geen tag)
+
+Rob (via Sparring): *"Wanneer ik in Moonglade sta en ik wil naar mijn trainer toe gaan, dan zegt hij cast teleport naar
+Moonglade, terwijl ik er al ben."* Oorzaak GEMETEN in de code: `ForeverTravel.lua` Plan voegde elke teleport als start
+toe; Teleport: Moonglade (geen cooldown, ~0,5 min) won van lopen binnen Moonglade (~2 min). Loganaar staat wél in
+`ForeverTrainerSpots.lua` en wás het doel. Fix: een teleport die landt op de kaart waar je staat wordt overgeslagen
+(algemeen: Moonglade, Mage-steden, Hearthstone), reden in `tpWhy` ("you are already on its landing map", `/mh travel`).
+Ook de class-quest-tip "FCQ_MOONGLADE_TIP" niet meer als je in Moonglade staat. Offline test (`moonglade_test.lua`,
+scratchpad): fix = lopen, vanuit Thunder Bluff nog wel de teleport; tegenproef op HEAD gaf precies Robs fout. Zat al in
+5.13.0 (GEMETEN: `pcall(Teleports)` in aa08df3) → release-tekst onder Fixed.
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): Mage-controleronde gebouwd + releasecheck (code + teksten, Fable) verwerkt + Cat → Shred (`/reload`; geen tag)
+
+**Mage** (Sparring: vaste ja, B's set D): `ORDER_EXTRA.MAGE` Counterspell, Evocation, PoM+AP (`pair`, STRONG2), Combustion,
+Ice Block+Blink alleen Frost (`pair`, TROUBLE2), `wandKey`, Ice Lance vervangt Fire Blast (tooltip `ICELANCE_TIP`), Cone of
+Cold-tooltip; KEEP_ALWAYS armor / Arcane Intellect / Ice Barrier; DEFAULT_BAND Frost; Arcane AoE vanaf 4 zonder
+Flamestrike, Fire Blast Wave `drop1`; Shift-X `[group]`-paar Arcane Brilliance (N1); Fire `dirKeys[2]` (T7); `low` uit
+Next (F9); HasWand-terugval (N2); teleports/portals met rune en niet in het geld (N7); teksten F10, N3-N6, N8, N9, T3.
+T13/T14 (wand op Ctrl-3 vanaf 40) ZO GELATEN: keuze voor Rob, door Sparring genoteerd. Dump (B's eigen, 1885 schermen):
+0 fouten, max 5 regels, 0 dubbele labels.
+**Releasecheck code** (`C:\Users\RobHu\Tools\verhuizing\releasecheck-code-30-11.md`): A1 Druid C gaf na één keer Cat/Bear
+nooit meer Healing Touch in een gevecht voor Resto/Balance → `ForeverHealBackForm` alleen bij een rol met vorm; A2
+class-quest-pijl/chat sprong bij gebied-stappen → `StepId` met `p.static`; A3 C-macro te lang met mouseover → heal-vormen
+in één `[bonusbar:1/2/3]`; A4 Paladin Resistance Auras naar `listed` (Greater Blessings passen weer op D, AFGELEID 12/12);
+B1 paneel noemt de vorm waar C heen gaat; B2 "Show the way" op paneel/overzicht volgt de keten; B4 Survival-tekst "met
+Swap keys aan"; C1 elke macro ≤ 255 BYTES: eerst zonder mouseover, dan zonder castsequence, met één chatregel
+(`FBLOCK_MACRO_SHORT_*`). Open: B3 (paneel volgt vorm niet in gevecht), B5 "Ctrl 1"/"Ctrl-1", B6, B7 (spellbook-opname
+altijd aan), een lint/class_check-controle per taal op macrolengte (Sparring vroeg erom; nog niet gebouwd).
+**Releasecheck teksten** (`...\releasecheck-teksten-30-11.md`): bewezen fouten (esMX Shaman-macro's, RAGEHEALTH de/nl,
+Prowl fr/es/pt/ru, ECLIPSE-lidwoord, ru AUTO, nl yards, Judgement-zin in 6 talen) door mh-writer verwerkt. Open: Oath
+of Light 1 uur (Wowhead) of 5 min (DB2) → TESTLIJST.
+**Cat → Shred** (IDEEEN): `CheckReqLearned` meldt één keer in chat welke trainer-spells een nieuw geleerde spell opent.
+**Releasecheck ronde 2** (`...\releasecheck2-code-30-11.md`, `...\releasecheck2-teksten-30-11.md`, Fable): geen Lua-fout.
+Gerepareerd: N1 Cat→Shred-regel ook bij level-up (nu alleen bij een req-spell die je NET leerde: `AllReq`), N2 "Show the
+way" volgt ook een andere keten (`follow.chain`), N3 heal-regel: rij-vorm voor "leaves", terug-vorm voor "back", N4/N5
+macro-te-lang-regel per soort en alleen bij echt schrijven (`SayShortened` in ForeverEnsureMacro); tekst: ru Ignite
+(Воспламенение, GEMETEN), esMX Poder de fuego, fr Morsure du froid (elle), es "salgan", de "Das Makro", fr mouseover,
+Hunter regel 831 "Swap keys on" (8 talen). Open: N6 (12x4 + Frenzied Regeneration + mouseover: mouseover valt weg, keuze),
+T3 Paladin met Voice of Truth 13 voor 12 plekken, Engelse twijfels (Ice Lance in de Frost "50"-regel, Frost-richting-zin
+zonder "Swap keys", Improved Channeling pas met 5 punten), pt "jardas". De lint gaf één keer 2 FOUT met Warrior-macro's in
+een Druid-scherm terwijl de stop-hook van de sparring-chat tegelijk lintte; los en opnieuw: 0 FOUT (AFGELEID: gelijktijdig).
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): Warlock-controleronde gebouwd (A 12 FOUT/12 TWIJFEL, B 24 bevestigd + N1-N7) + Rogue-toetsvolgorde (`/reload`; geen tag)
+
+Vaste ja (Sparring, K1-K14 "prima"). B's geteste variant B letterlijk toegepast (`warlockBuild_apply.py`, 14 ankers
+elk precies goed). `ForeverHowToPlay.lua`: ORDER_EXTRA.WARLOCK situ Fear (Aff), Shadowburn (Destro), Demonic Sacrifice
+(Demo, needs 425464), Soul Fire (Demo, needs 440870), Drain Soul (`SHARD_FMT`, C6-veilig), Shadow Bolt → "Shadow Trance
+lit up?" vanaf Nightfall (`skipNeeds`), Health Funnel alleen met demon (`needs` als lijst), `blockD` (Conflagrate met
+tooltip in client-namen `CONFLAG_TIP_FMT`/`tipNames`, Incinerate vervangt Shadow Bolt, Wrack, Searing Pain met Demonic
+Brand) als "(block D)"; Soul Link in KEEP_ON; KEEP_ALWAYS Demon Armor/Skin; "Demon in first"-regel; QUEST_WANT Imp/
+Voidwalker + poort onder 10; Hellfire uit de AoE-rijen; DEFAULT_BAND Affliction. Life Tap-label aangepast (bestaande
+sleutel). Tekst: from-N (F12), Affliction-zin Demonic Sacrifice (K14). 8 talen (mh-writer). Open: T12 (12x4 "takes over
+this key" bij blok D, algemene tekstomzetting) niet gedaan. Passieve talenten via IsPlayerSpell NIET gemeten (Robs
+Warlocks zijn 8 en 1) → LATER in TESTLIJST; zonder true zwijgen die regels.
+Dump (B's eigen dump op de gebouwde code, 1920 schermen): 0 fouten, cijfers = B's variant, 0 C6; andere klassen 0 verschil.
+**Rogue "Swap keys" (B N7):** `ForeverBlock.lua` KeyNames liep met `pairs` over de velden (stealth/base) → "**1** becomes
+Garrote" las soms "**3**". Velden nu gesorteerd; KeyMap houdt een toets op zijn plek als een van zijn spells daar nog
+staat, en loopt `keys12` gesorteerd af. Alle 8 klassen-dumps 0 verschil, 4 Rogue- en 4 Druid-runs gelijk (GEMETEN).
+📣 Release-tekst: *Warlock: the panel no longer lists Fear, Hellfire and other situation spells as steps.*
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): Shaman-controleronde gebouwd (A 8 FOUT/12 TWIJFEL, B 19 bevestigd + N1-N9) + wand-regel (`/reload`; geen tag)
+
+Vaste ja (Sparring) op B's adviezen. `ForeverHowToPlay.lua`: `TOTEM_ITEM` + `HasTotemItem` (5175-5178; K geeft geen
+toets voor een totem zonder item, F2), `TotemNeeds` in Learn now/Next (N6), `QUEST_WANT.SHAMAN` (Stoneskin/Searing/
+Healing Stream, poort ook onder 10, F1) + `want["chain:air"]` zolang 5178 ontbreekt (N8; `ForeverClassQuestList` geeft
+nu `key` en `startAt`). AoE: Ele `drop1` Fire Nova/Chain Lightning (F3); Enh Lightning Bolt alleen met Maelstrom
+Weapon 408498 (`ifKnown`, N2; id uit ForeverTalentNext, niet apart in DB2 gemeten). ORDER_EXTRA: `step` (Earth Shock blijft
+Enh-stap, F5), `pair` (één regel twee iconen: Earthbind/Frost Shock band 1, Cure Poison/Cure Disease healer; F4/N3/N4),
+Flame Shock = Enh-groepsregel (N1), LM/RotF "A strong enemy?" (T1), NS "Emergency?" (T2), LHW in heal (F6), Resto
+solo-regel `soloKey` (T3). `ORDER_ALIAS` Lightning↔Water Shield (F8). `KEEP_ALWAYS` wapenbuff met `word`/`notBand`
+(Windfury vanaf 30, anders Rockbiter; niet voor Ele/Resto, ook onder 10 via `band`; F7/N9), Rockbiter-noot "in a
+group: Flametongue" (`KEEP_NOTE` met client-naam). Tooltips: Enh Lightning Bolt (T6), shock-cooldown op Flame Shock
+(T8), Magma op Searing in de AoE-rij (T12). `DEFAULT_BAND.SHAMAN = 2` (T5). Resto-tekst alleen Call of the Elements (T4),
+Ghost Wolf "casts faster" (T11), 6 macro's "(from level N)" (T10/N5). `ForeverTrainer.lua` TotemNote: starter + level uit
+de class-quest-data, alle rassen/talen (N7). T7/T9: zo gelaten. 8 talen (mh-writer, eigen vertalingen).
+Dump (B's eigen dump op de nieuwe code, 2040 schermen): 0 fouten, 0 dubbele labels, nooit twee shocks na elkaar.
+**Wand-regel (Mage F4 via Sparring):** alleen met een wand in slot 18 (zelfde check als ForeverMacros AttackKind);
+raakte ook de Priest. Niet in het spel gezien. 📣 Release-tekst: *Shaman: the panel now sends you to your totem quests.*
+
+**Warlock:** ronde B klaar (`C:\Users\RobHu\Tools\verhuizing\controleronde-warlock-30-11-B.md`, 24 bevestigd, N1-N7).
+Gebouwd, zie de sectie hierboven (ook de Rogue "Swap keys"-wisseling).
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): Train all weg van de Train-knop + tweede klik (`/reload`; geen tag)
+
+Bron: Forever-vragenlijst 30 nov (Druid 20-39): "The location makes it easy to accidentally press it." Rob via
+Sparring: *"kan je die nakijken en evt behandelen"* + vaste ja op het advies. `ForeverTrainAll.lua`: knop
+`TOPLEFT` van het venster `BOTTOMLEFT` (+8, -4) i.p.v. 6 px onder ClassTrainerTrainButton; eerste klik zet `btn.armed`
+(tekst `FTRAIN_ALL_CONFIRM_FMT`, 3 s), tweede klik leert. `ForeverRanks.lua`: onder onze knop nu links uitgelijnd.
+8 talen (de/fr/es/pt in Translations2026, ru in ruRU.lua). Uitzetknop blijft. Niet in het spel gezien.
+📣 Voor de release-tekst: *Train all is no longer right under the Train button and asks for a second click.*
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): Priest-controleronde gebouwd (A 14 FOUT/12 TWIJFEL, B 26 bevestigd + N1-N7) + Lacerate/Mana Tide (`/reload`; geen tag)
+
+Vaste ja + Robs keuzes 1-7 "jouw advies" (Sparring; bij 1: "meet of vijf iconen passen, anders max 3"). GEMETEN in
+de paneelcode: 280 px breed, icoon 28 + 4 → met 5 iconen ~118 px voor het label (te smal in de/fr, AFGELEID uit
+tekenbreedte) → max 3 iconen (de eerste drie bekende uit `solo`). `ForeverHowToPlay.lua`: `ORDER_ALIAS.PRIEST` "big
+heal" → C ("Heal$"), `KEEP_ALWAYS` (Fortitude, Inner Fire; anders blok D), Shadowform in `KEEP_ON`, heal-regel met
+Greater Heal/Heal + Shadowform-variant (`HEAL_SFB_FMT`), `wandKey`, `solo`-regel voor healers (`SOLOB_FMT`), situ Fade
+(`AGGRO_PRI_FMT`), Silence, Inner Focus, Power Infusion, Shadow Word: Death (band 3), Weakened Soul-tooltip,
+`DEFAULT_BAND.PRIEST = 3`, `QUEST_WANT.PRIEST` (12 ras-spells). Disc "Alone:" naar de intro. `ForeverBlock_Priest.lua`
+Shift-X pair (Prayer in een groep). Tekst: VE 10/20%, 12x4-toetsen, from N, Prayer of Fortitude uit een boek.
+Twee zinnen van ronde B herschreven zodat C6 ze niet als spellnaam leest. Vampiric Embrace-/Psychic Scream-regels:
+NIET (keuze 6). Checker IGNORE: Lacerate (talent 25) en Mana Tide (GEMETEN TraitCond 42810 = 15 punten = 25).
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): Rogue-controleronde gebouwd (A 9 FOUT/9 TWIJFEL, B 18 bevestigd + N1-N5) (`/reload`; geen tag)
+
+Vaste ja + Robs keuzes 1-13 "jouw advies" in B's vorm (Sparring). `ForeverHowToPlay.lua` `ORDER_EXTRA.ROGUE`:
+opener-regels Garrote (Assa/Combat "from behind"; Sub `GARROTE_SUB_FMT` met Dirty Deeds via `after = { 14082 }`, esMX
+heeft een eigen naam), Ambush (Assa), Cheap Shot ("from Stealth"; buiten Stealth is V Kidney Shot), Sap; Kick
+(interrupt); Vanish (trouble), Adrenaline Rush (strong, uit de AoE-rij), Preparation (`PREP_FMT`, names Vanish/Evasion),
+Cold Blood (`COLDBLOOD_FMT`, after Eviscerate); nieuw veld `replaces` (Mutilate/Hemorrhage → weg met Backstab en
+Sinister Strike, code van ronde B); `FINISHER`-tooltip "build combo points first" (`FINISHER_TIP`, alleen data.tips);
+AoE Combat `drop1` Blade Flurry; `DEFAULT_BAND.ROGUE = 2`; `QUEST_WANT.ROGUE = Poisons`. `ForeverTrainerData.lua`:
+Mutilate rang 2 `req = { 399956 }` (was 1310706, geen SpellName). Tekst: Swap keys, klasse-volgorde Backstab vóór
+Eviscerate, Garrote van achteren, from N, Sub Garrote-opener (Icy Veins), Ghostly Strike → Garrote, Death Mark
+hoofd-finisher, Sprint uit Sub stap 8. GEMETEN: `rogueB_counts.txt` (2400 schermen, 0 fouten): openers 0x in een rij,
+Kick 1568 schermen, Mutilate/Hemorrhage + Backstab 0 rijen, Blade Flurry 1 vijand 0, max 7 regels onder "When needed";
+class_check Rogue 0 FOUT. Clientnamen Dirty Deeds/Garrote/Ambush GEMETEN per taal.
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): Hunter-controleronde gebouwd (A 5 FOUT/12 TWIJFEL, B 17 bevestigd + N1-N4) (`/reload`; geen tag)
+
+Vaste ja + Robs keuzes 1-12 "jouw advies" (Sparring). `ForeverHowToPlay.lua`: situ-regels Feign Death/Deterrence
+(trouble), Disengage/Scatter Shot/Intimidation (aggro), Bestial Wrath/Rapid Fire (strong), Wing Clip (SV, `RUNAWAY_FMT`);
+pet-regel `PETFIRST_FMT` (Call Pet 883 bekend; geen /petattack in toets 1, keuze 3); `closeBand = 3`: SV houdt Raptor
+Strike als stap (+ next-swing-uitleg); AoE BM/MM `min = 2` + `drop1` Multi-Shot, SV `drop1` Explosive Trap;
+`KEEP_ONE.HUNTER` Beast boven Hawk (`HAWK_FMT`); Aspect of the Monkey (blok D) in Keep on tot de Hawk; pet-quest
+`QUEST_WANT` (Tame Beast) vanaf 10; `DEFAULT_BAND.HUNTER = 1`. `ForeverBlock_Hunter.lua` `dirKeys[3]`: SV oud F1 =
+Strider Kick, Shift-4 = Aspect of the Beast; 12x4 Shift-4 = Strider Kick, Ctrl-Q = Aspect of the Beast (plekken van
+andere-boom-talenten). `ForeverBlock.lua`: een spell op een dirKeys-toets gaat niet ook naar blok D. Tekst: Swap
+keys-zinnen, pet-advies zonder zone, Deadly Aspects, from-levels, MM Serpent Sting eerst + Rapid Killing, Summon Hawk na
+15 BM, SV "From level 10", Deterrence eerst. Checker: IGNORE Counterattack (25 of 30, bewust).
+📣 **Voor de release-tekst** (Sparring 30 nov: "noteer het … als iets voor spelers"): *Survival Hunters: Aspect of the
+Beast and Strider Kick now have their own key (with Swap keys on).* (Volley NIET: die blijft op blok D; mijn bericht aan Sparring noemde
+Volley per abuis.)
+Vertaling (mh-writer, 7 + 5 packs). Nagemeten (DB2 SpellName per locale): pet-Swipe (skill lines 210/261) heet in ptBR
+"Patada" (writer had "Revés", de Druid-naam van de hogere rangen) → gerepareerd; de/fr/es/ru één naam voor alle Swipes.
+ptBR Druid Swipe rang 1 (779, level 16) heet "Patada", rang 2+ "Revés" (GEMETEN): de Bear-tekst zegt nu "Patada (… do grau 2
+em diante o jogo a chama de Revés)" (Sparring: "meteen gelijktrekken").
+GEMETEN na de bouw: `hunterB_out.txt` 0 fouten (SV 30: Keep on Aspect of the Beast, rij met Raptor Strike/Strider
+Kick; BM/MM 20: Multi-Shot alleen in de 2+-rij); class_check Hunter 0 FOUT na IGNORE.
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): Paladin-controleronde gebouwd (A 9 FOUT/12 TWIJFEL, B 21 bevestigd + N1-N10) (`/reload`; geen tag)
+
+Vaste ja (Rob 30 nov, via Sparring) + Robs keuzes 1-7 "jouw advies": (1) Retribution Aura voor alle drie, Devotion als
+regel; (2a) Ret Consecration alleen in de 3+-rij (`drop1`); (3) Prot Consecration ook op één vijand met mana (tekst);
+(4) Greater Blessings naar blok D, gewone blessing op de toets (`ForeverBlock_Paladin.lua`); (5) Seal of Righteousness
+naar blok D zodra Seal of Command bekend is (nieuw: toBlockD-item `{ naam, ifKnown = … }`, `ForeverBlock.lua` +
+`ForeverTrainer.lua`); (6) Paladin zonder richting = Ret (`DEFAULT_BAND`); (7) Seal of the Crusader niet in de volgorde.
+`ForeverHowToPlay.lua`: `KEEP_ONE` (één aura, één blessing in Keep on; verliezer met regel `DEVOTION_FMT`/`CONC_FMT`),
+Kings/Oath of Light/Concentration in `KEEP_ON`, Righteous Fury in Keep on voor Prot (blok D, nep-k met code "D");
+situ-regels Hammer of Wrath, Lay on Hands, Templar's Bulwark, Swift Judgement, Purify/Cleanse, Divine Favor, Light's
+Vigil, Repentance (nieuw situ-veld `after` = clientnamen ná spell+toets); AoE `formOk` gebruikt nu `roleBand`.
+Tekst: één aura/blessing, Lay on Hands, class-volgorde met aura+blessing, Divine Intervention, Greater Blessing, F3 vet
+(12x4), Holy "guides disagree", Seal met hoofdletter, levels. Checker: T10 "at 20%" geen level; Holy Light 635 in de
+bron (spellbook GEMETEN). Clientnamen Humanoid/Symbol of Kings/Symbol of Divinity GEMETEN per taal (DB2).
+GEMETEN na de bouw: Paladin 0 FOUT (was 1), totaal 2 FOUT (Lacerate, Mana Tide: bekend); `paladinB_out.txt` 0 fouten.
+Open: N7 rest (controleur simuleert geen talenten); blok D kan op 60 te vol zijn (Greater + SoR staan achteraan).
+Vertaling (mh-writer): 7 packs + 5 ClassQuests-packs. Nagemeten: RAID = Schlachtzug/Raid/Banda/Raide/Рейд (ok);
+ruRU "Улучшенное провосудие" is Blizzards eigen spelling (SpellName, laten staan). esMX-pack: "Sello de rectitud" →
+"Sello de Rectitud" (esMX-client, GEMETEN SpellName 20154; Sparring: "gewoon meenemen"). "Greater Blessings" meervoud
+AFGELEID.
+🔴 OPEN GAT controleur (Sparring 30 nov: "noteer het als open gat"): `class_check_dump.lua` simuleert GEEN talenten.
+Gevolg: een schone class_check bewijst niets over talent-knoppen (Paladin Holy Shock/Light's Vigil/Templar's Bulwark,
+Warrior Mortal Strike enz.). De controlerondes per class gebruiken daarom een eigen dump mét talenten (`*B_dump.lua`).
+Spellbook-vergelijking (18 chars): alleen Holy Light echt gemist; Shaman Dual Wield/Parry "quest op 1" = AFGELEID fout,
+raakt geen volgorde.
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): Warrior-controleronde gebouwd (F1-F6, N1-N3, tekstronde) (`/reload`; geen tag)
+
+Rob via Sparring: *"Ik volg uiteraard weer jouw advies, dus wat dat betreft kan je ook de volgende keer gewoon doorgaan
+op het moment dat je dit allemaal vraagt."* → **VASTE JA voor de rest van de controleronde** (Paladin t/m Warlock): na
+ronde A + B de bevestigde vondsten met mijn advies meteen bouwen; per class een korte lijst naar Sparring; twijfel of
+een echte spelerskeuze → eerst Sparring. Geen release/tag.
+`ForeverHowToPlay.lua`: F1 Fury (`playAs`/`playAsUntil = "Whirlwind"`, `ROLE_FROM_OVERRIDE` Fury 10) speelt tot
+Whirlwind de Arms-volgorde; F2 een stance die niet de eigen vorm is gaat uit rij én Keep on; F3 tekst "Rage over" +
+regel `FHOWTO_EARLY_HS_RAGE_FMT` (lost C1 op); F4 Execute regel; F5/N4 `pullCharge`: Prot zonder Vanguard (1310317)
+en Fury in Berserker krijgen een pull-regel (`PULL_STANCE_FMT`, + `PULL_RAGE_FMT` zonder Tactical Mastery 1310185);
+F6/N1 situ-veld `noform` (Thunder Clap niet in Berserker), Taunt alleen Defensive; N2 Sweeping Strikes in drop1; N3
+Reckless Swings + Death Wish regels; T5 Shield Bash/Pummel; T4 Spearing Strike-regel + Slam in Arms; T14 Warrior
+zonder richting = Arms. Tekst: T1 Prot Rend, T3 Bloodrage, T6 Battle Shout "if you have the Rage", T7 "a fifth", T8
+Demo Shout, N7 Pummel 38, Fury "from N". Checker: T13 stop-woorden (Vanguard …) in C10; T12 auto-spell zonder
+SpellLevels maar op de trainerlijst = trainer (`forever_spellsource.py`, data opnieuw). Clientnamen Giant/Dragonkin
+GEMETEN (DB2 CreatureType 5/2, per taal). GEMETEN na de bouw: class_check Warrior 0 FOUT (was 12), totaal 3 FOUT
+(Lacerate, Paladin HoW, Shaman Mana Tide: alle drie bekend), dump `warriorB_out.txt` 0 fouten; lint 0 HARD.
+Paladin ronde A: `Tools\verhuizing\controleronde-paladin-30-11.md` (9 FOUT, 12 TWIJFEL); ronde B volgt.
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): class_check N6 — trainerspells met een voorwaarde (alleen de checker)
+
+`tools/class_check_dump.lua`: een trainerspell telt in de checker pas als "bekend" als zijn `req` (een andere spell)
+ook bekend is (2 rondes). GEMETEN na de run: uitslag gelijk (15 FOUT, 117 NAKIJKEN), controles OK, lint 0 HARD.
+Nog niet aangepast: de "vers"-lus en C7 gebruiken de oude trainerlogica.
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): Druid-controleronde gebouwd (punten 1-8) + healer-rij voor álle healers (`/reload`; geen tag)
+
+Rob via Sparring: *"ik volg uiteraard je advies"* op "ja op alles" (rapporten A + B in `Tools\verhuizing\`).
+`ForeverHowToPlay.lua`: (1) F3 `healer = true` op Resto Druid, Holy Paladin, Disc/Holy Priest, Resto Shaman → geen
+heal-filter, geen "Low on health?"-regel; Resto Druid alleen-regel (`FHOWTO_EARLY_SOLO_FMT`). (2) F4 Balance: opener
+Wrath/Moonfire, Starfire uit de rij → regel met Eclipse (`FHOWTO_EARLY_ECLIPSE_FMT`, alleen band 1, pas met het
+Eclipse-talent 408248 bekend). (3) F5 Hurricane/Innervate `caster = true` (niet in Bear/Cat). (4) F6 Growl alleen Bear.
+(5) F7 Demoralizing Roar = trainer. (6) F8 C-zin (12x4, Bear 36+ = Frenzied Regeneration). (7) T8 Shift-X `pair [group]`:
+Gift of the Wild in een groep, solo Mark of the Wild (`ForeverBlock_Druid.lua`); tekst "uit een boek, Wild Berries".
+(8) T1 Mark/Thorns in elke Druid-volgorde (→ Keep on; noot "as a caster" alleen voor Bear/Cat), T2 talent-zin, T3 Furor,
+T5 Primal Bite in de beer-AoE-rij, T6 Ravage 32, T7 Eclipse 3 punten/32, T9 Cure Poison quest, T10 zonder richting de
+rol van je vorm, T11 Feral Charge als regel (`FHOWTO_EARLY_FAR_FMT`), T16 Regrowth 12, T17 armor, N3 zin weg.
+Nieuwe situ-velden: `caster`, `band`, `healer`, `needs`, `names` (clientnamen in de zin via GetSpellName).
+8 talen: keys zelf; How you play-packs mh-writer; daarna Furor/Book/Wild Berries GEMETEN per taal (SpellName 17056,
+ItemSparse 17682/17021) en vervangen (es/esMX/pt heten echt "Furor"). Voor/na-dump: Druid 320, Paladin 62, Priest 124,
+Shaman 62 schermen (healer-rijen houden nu Holy Light/Renew/Healing Wave); healback_test ALL OK; class_check geen nieuwe
+fouten (Lacerate "25" = bekend vals alarm van C10, talent via TraitCond: nog in de checker repareren).
+Warrior ronde A: `Tools\verhuizing\controleronde-warrior-30-11.md` (6 FOUT, 14 TWIJFEL); ronde B volgt.
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): FOUT spellbook-opslag per character (sleutel) GEREPAREERD (`/reload`)
+
+GEMETEN door Sparring in Robs SavedVariables: `foreverSpellbooks` had maar 5 sleutels: Forever-namen met een spatie gaven
+alleen het eerste woord en de realm was leeg, dus alle alts met hetzelfde eerste woord overschreven elkaar. Nu: sleutel
+= `UnitGUID("player")`, velden `guid`, `name` (GetUnitName met realm), `realm`; oude sleutels zonder `guid` worden bij de
+eerste opslag weggegooid (onbetrouwbaar). `/mh spellbook` print nu "stored characters: N: naam (class level, spells) …".
+Rob moet alle alts opnieuw ~10 s inloggen. Syntax OK (luac), niet in het spel gezien.
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): Druid-controle ronde B + reparatie N1 ("Next" vormspells achteraan)
+
+Ronde B (`C:\Users\RobHu\Tools\verhuizing\controleronde-druid-30-11-B.md`, onafhankelijk, probeerde te weerleggen):
+19 BEVESTIGD (F3-F8, T1-T3, T5-T12, T16, T17), 0 weerlegd; oneens over aanpak: F3 (healer-rij) speelt ook bij Holy
+Paladin/Priest/Resto Shaman → healer-vlag per rol; F4 Balance-Starfire: rij kan Eclipse niet zien; F5 Innervate/Hurricane
+kun je in vormen niet casten (DB2) → "verlaat je vorm" of weg; T8 Gift of the Wild = boek (item 17682), Shift-X cast
+dan altijd GotW (reagens). Nieuw N1 (door mijn K2-fix): Balance/Resto zagen beer/kat-spells in "Next" (max 3) en verloren
+Innervate → GEREPAREERD (duidelijke fout, eigen regressie): spells met een vorm-req (5487/9634/768) die niet bij je rol
+horen gaan achteraan. Voor/na: alleen Druid, 68 schermen; Balance 39: "Hurricane, Innervate, Dire Bear Form".
+Overige Druid-vondsten wachten op Robs ja (advies naar Sparring).
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): Cat 20-23-volgorde + 3 reparaties; class_check-variant "vers" (`/reload`; geen tag)
+
+Rob via Sparring: *"Ja, voor die kat-volgorde met thread [= Shred], die nog open stond."* (a) `NotYetLine`/`SpellsIn`
+leest spellnamen vanaf 3 letters (GEMETEN: 2 van 487 = Rip, Sap; Rip kwam nooit in de rij). (b) `NewSpell`: een `req`
+die een vorige rank is = overslaan (zoals eerst); een `req` op een ANDERE spell (Shred/Rake/FB → Cat Form; Bear-spells →
+Bear Form) = tonen zodra je die kent. Voor/na-dump: "Next" verandert bij alle classes (meer echte nieuwe spells, bv.
+Nature's Grasp 10, Create Soulstone 18); twijfel: Mage "Conjure Mana Jade" (req Agate) telt nu als nieuw. (c) Cat-tekst:
+Shred "bij je trainer" (intro, klassetekst level 20, Per 10 levels), stap 1 "of Claw van voren", Faerie Fire uit de
+volgorde → situatieregel alleen voor de Cat (`FHOWTO_EARLY_FF_CAT_FMT`, 7 packs; skip nu per vorm, de Bear houdt Faerie
+Fire als pull). How you play in 7 ForeverHowToPlay-packs (mh-writer, niet nagekeken; twijfel es "de tu instructor", fr
+lange intro). Offline (Robs spellbook): Cat 20 = Prowl → Claw → Rip + FF-regel + "Learn now: Shred"; met Shred Prowl →
+Shred → Claw → Rip; Bear houdt FF. class_check: nieuwe variant **"vers"** (net gelevelled, trainer niet bezocht; C1/C8/C9)
+vond vóór de fix precies Robs Prowl → Faerie Fire (C8 Druid 20 vers); na de fix weg, Druid C9 weg. Nu 15 FOUT (Warrior C1
+1-4 ook "vers", 3× C10-tekst) + 113 NAKIJKEN.
+Controleronde Druid (stap 3, eerste helper): `C:\Users\RobHu\Tools\verhuizing\controleronde-druid-30-11.md`, 8 FOUT + 13
+TWIJFEL (F1/F2 = deze Cat-fix; F3 Resto-rij zonder heals, F4 Balance Starfire-opener, F5 Hurricane/Innervate bij
+vormen, F6 Growl bij niet-Bear (oude indeling), F7 Demo Roar "met de Bear-quest", F8 C-tekst Bear 36+). Lacerate/Insect
+Swarm "25" = talent 15 punten (TraitCond): class_check-C10 vals alarm, nog repareren. Tweede, onafhankelijke helper: nog
+te doen; reparaties pas na ja.
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): controleplan stap 2 — class_check C8, C9, C10 (alleen melden, niets gerepareerd)
+
+`tools/class_check.py` + dump: **C8** afstand-cast direct na Prowl/Stealth in de rij (DB2 SpellMisc RangeIndex ≠ 2 en geen
+Attributes_1 0x20; controle Faerie Fire ja / Claw nee). **C9** builders (SpellEffect 30, MiscValue 4) in de rij, geen
+finisher, terwijl je er een kent (SpellPower type 4). **C10** spell in een Simple order later dan de rol begint: FOUT als de
+tekst "from N" zegt met N < data (belooft te vroeg), NAKIJKEN zonder "from" of met N > data; talent-rank 1 via SpellLevels
+(> 1). Uitslag (alle controles OK): **11 FOUT, 113 NAKIJKEN**. FOUT: Warrior 1-3 Heroic Strike eerst zonder Rage (C1, 6×);
+Druid Cat 20-23 geen finisher terwijl Rip bekend (C9, 2× = Robs geval; oorzaak SpellsIn ≥ 4 letters); C10 Lacerate "from
+25" vs data 34 (waarschijnlijk talent: te checken), Paladin Hammer of Wrath "from 20" vs 44, Shaman Mana Tide "from 25" vs
+38. NAKIJKEN = vooral "geen (from N)" in de Simple orders (alle classes). C8 vond 0: de dump kent Shred op 20 (trainer),
+Rob had hem nog niet → Prowl → Faerie Fire alleen zonder Shred; de dump test "alles van de trainer gekocht".
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): controleplan stap 1 — welke spells heb je echt per level (`/reload`; geen tag)
+
+Rob via Sparring: *"We maken trouwens nu heel veel van dit soort kleine foutjes … Dit moeten we voor zijn"* → *"Doen we
+1, 2 en 3 tot level 60 … Geen klasteksten meer naar spelers zonder een schone controleur die de controleronde gedaan
+heeft."* De release met de Druid-fixes WACHT hierop.
+- **DB2-bron** `tools/forever_spellsource.py` → `tools/forever_spellsource_data.lua` (niet in de addon): per class `auto`
+  (SkillLineAbility AcquireMethod 2, met ClassMask; Heroic Strike/Battle Stance/Wrath op 1) en `quest` (leerspells:
+  SpellEffect 36, class-spell, niet in de trainerlijst; bv. Cat Form-leerspell 1309050 → 768/5215/1082/1079 op 20,
+  Defensive Stance-quest → 71 + Taunt + Sunder Armor op 10). Weggelaten (met telling): SoD-runes, riding, spec-switch,
+  transmog, ras-rijen (464). Controles OK (Robs Druid 20 Claw/Prowl/Rip/Cat = quest 20; Shred NIET quest; HS/BS/Wrath auto 1).
+  Welke quest de leerspell geeft = serverdata (niet in DB2).
+- **class_check-dump** gebruikt die bron (quest per level; auto als startspells). Eerste run: 6× FOUT C1 Warrior level 1-3:
+  eerste stap Heroic Strike kost Rage, geen uitleg (eerder onzichtbaar: dump kende HS op 1 niet). Gemeld, NIET gerepareerd.
+- **Grondwaarheid in het spel**: `SpellbookDump.lua` bewaart nu bij elke login (Forever, 5 s na laden; ook bij
+  SPELLS_CHANGED/level-up en `/mh spellbook`) per character het spellbook (alleen echt geleerde spells,
+  Enum.SpellBookItemType.Spell) in `MidnightHelperDB.foreverSpellbooks["Naam-Realm"]` = { class, race, faction, level,
+  spells = "id|naam|rang" }. Rob: elk alt ~10 s inloggen, daarna uitloggen (SV wordt bij uitloggen geschreven).
+- Gevonden in de code (Cat 20, gemeld aan Sparring, NIET gerepareerd): `SpellsIn` leest alleen namen ≥ 4 letters (Rip
+  komt nooit in een rij, ForeverHowToPlay.lua:1744); `NewSpell` laat trainer-spells met `req` weg uit Leer nu/Next (Shred,
+  Rake, Ferocious Bite). Shred = trainer 20 met Cat Form (Blizzard 15 okt, was 22).
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): dungeon-quests — de pijl volgt de lijst vanzelf (`/reload`; geen tag)
+
+Rob via Sparring: *"ja"* (dungeon-quests ook laten volgen, zoals klus 11). `ForeverDungeonQuests.lua`: "Show the way" op
+een rij → `ns.ForeverDungeonQuestGo(e, key)`, `follow = { key, q }`. Bij quest-events (ook met het venster dicht, + na
+een gevecht) `FollowNext`: is die quest opgepakt (log/klaar), dan vanzelf naar de volgende "now"-quest met een plek
+(lijstvolgorde). Stopt bij: een andere route (via ≠ "/mh dungeons quests"), niets meer op te pakken (pijl los), geen plek.
+Diagnose: `/mh dungeons quests check` → regel "follow:" (`ns.db.fdqFollow`). Offline fdq_test ALL OK (A opgepakt → B;
+gevecht wacht → E; leeg → los; trainer → stop; Alliance-quest nooit). Niet in het spel gezien.
+Cat 20 (Rob's screenshot, alleen GEMETEN en gemeld aan Sparring, niets gerepareerd): Shift-R in Cat = Prowl (geen Rip;
+ForeverBlock_Druid.lua:108); Rip rank 1 (1079) = level 20, Ferocious Bite 24 (DB2 SpellLevels), Rip 1079 staat NIET in de
+trainerlijst; Robs rij had geen finisher → wacht op Rob (Rip in spellbook?). class_check-dump kent Claw/Prowl/Rip niet
+(geen trainer-spells) = blinde vlek voor Cat 20.
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): klus 11 — de pijl volgt de class-questketen vanzelf (`/reload`; geen tag)
+
+Rob: *"de pijl gaat automatisch verder, maar dat is niet zo. Ik moet elke keer weer opnieuw drukken op wijs de weg."*
+GEMETEN in de code: "Show the way" (`ns.ForeverClassQuestGo`, ook Home-kaartje en Do this now) zette één pin; niets ging
+mee met de volgende stap. Nu (`ForeverClassQuests.lua`): na "Show the way" `follow = { id = stap }`; de bestaande
+event-lus (QUEST_LOG_UPDATE/ACCEPTED/TURNED_IN …, + PLAYER_REGEN_ENABLED) roept `FollowStep`: andere stap → pijl
+vanzelf naar de nieuwe stap (via GoPlace, dus ook de deur-stop). Stopt als: een ANDERE route `ns.lastTarget` zette (via ≠
+"/mh classquest"), de ketens klaar zijn (dan pijl losgelaten: lastTarget nil, owner nil), of de nieuwe stap geen plek
+heeft. `ns.lastTarget == nil` alleen stopt NIET (de pijl laat los bij aankomst; CLAUDE.md-pijlregel). In een gevecht:
+wachten tot erna. Diagnose: `/mh classquest` → regel "follow:" (`ns.db.fcqFollow`). Offline follow_test ALL OK (Tauren
+Druid 20, Cat-keten: aangenomen → vanzelf naar Dendrite; gevecht wacht; trainer-route stopt het volgen; keten klaar →
+pijl los). Andere routes (AFGELEID, alleen code gelezen, NIET gerepareerd): trainer/verkoper = één plek (geen keten);
+writs = één klant per writ; **dungeon-quests ("quests to pick up first") = lijst, één pin per klik → waarschijnlijk
+hetzelfde probleem**; voorgelegd aan Sparring.
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): klus 10 vervolg — beeldnaam per taal, opnieuw sluipen, deur-stop Agamand-crypte (`/reload`; geen tag)
+
+Sparring 30-11, onder Robs vaste clientnaam-regel (20 okt) en zijn *"Ja, dat is een goed idee"* / *"Misschien dat jij
+andere goede ideeën hebt?"*: (a) "Great Cat Spirit Statue" = object **673394**, namen GEMETEN per taal (Wowhead Forever-
+tooltip, mh-research): de Statue des großen Katzengeists, fr Statue d’esprit du Grand félin, es/esMX Estatua de gran
+espíritu felino, pt Estátua do Espírito do Grande Felino, ru Статуя духа Великой Кошки; enUS/nlNL Engels. (b) Relikwie
+pakken beëindigt sluipen → "walk back to the statue at the door and click it again (out of a fight)". GEMETEN: 2 spawns,
+71.7,61.9 en 72.1,62.6 (bij de deur, geen bij de relikwieën); buff 1309054 = 5 min, alleen buiten gevecht. Dat opnieuw
+klikken weer sluipen geeft = alleen gidsen (AFGELEID) → testpunt voor Rob. (5) Agamand Family Crypt (AreaTable 158,
+GEMETEN per taal): de 4 wapenrekken (Warrior Undead, 1821) hebben nu de deur-stop, deur = Zygor 52.25, 26.86 (Rob en
+HandyNotes niet gemeten). Overgeslagen: Ur'endra's grot (Skyborne Bear, `P.urendra`): geen deur-coördinaat, alleen "van
+boven" (Wowhead-commentaar) — open. door_test ALL OK (ook de crypte-plekken uit de module zelf).
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): klus 10 — Cat-quest: pijl eerst naar de deur van de Barrow Dens, label, weg-tip (`/reload`; geen tag)
+
+Rob (Tauren Druid 20, bij de ingang): *"ons pijltje reist naar 116 meter verder. Dat zou best wel eens verwarrend kunnen
+zijn"* → *"Ja, dat is een goed idee."* + zijn tip: onderin weg met de Moonglade-teleport, *"je wordt vrij snel toch al in
+de gaten gehouden"*. Gebouwd (`ForeverClassQuests.lua`): een plek kan `door` hebben; `GoPlace` zet de pijl eerst op de
+deur ("Stormrage Barrow Dens (way in)") en schakelt binnen 10 yd van de deur, of als je al dichter bij het doel bent dan
+de deur, door naar het doel (ticker 1 s; stopt als een andere route de pijl neemt). `label` = naam op de pijl i.p.v.
+alleen "Moonglade". Diagnose: `/mh classquest` → regel "door:" (`ns.db.fcqDoor`). Deur 71.40, 61.59 = GEMETEN door Rob
+(was 71.2, 61.5 uit de tekst; coördinaat-regel: Rob wint), ook in de 7 FCQ_OBJ_RELIC_CLAW-teksten. Gebiedsnaam GEMETEN
+AreaTable 2363 per taal (de Sturmgrimms Grabhügel, fr Refuge des saisons de Malfurion, es/esMX Túmulo de Tempestira, pt
+Templos de Tempesfúria, ru Кельи Малфуриона). Weg-tip achter het laatste relikwie (FCQ_OBJ_RELIC_SHADOW): Teleport:
+Moonglade of Hearthstone, namen GEMETEN SpellName 18960 / item 6948 (esES spell 8690 heet raar "Descorazonado", dus het
+item genomen). Offline door_test ALL OK (buiten/halverwege/bij de deur/al binnen/andere route/zonder deur). NIET gemeten:
+of GetBestMapForUnit binnen de Barrow Dens een kaart geeft (anders blijft de pijl op de deur staan tot je hem opnieuw zet).
+Open voor Sparring: andere class-quests met een doel binnen (Agamand-crypte Warrior: Zygor-deur 52.25, 26.86; Ur'endra's
+grot Skyborne "van boven"); "Great Cat Spirit Statue" staat in alle talen nog Engels (clientnaam niet gemeten).
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): FOUT Druid 20 zonder Cat-quest → lege Cat-volgorde, GEREPAREERD + class_check C7 (`/reload`; geen tag)
+
+Rob via Sparring: *"ik ding net 20 en krijg gelijk dit, ik heb nog geen cat class quest gedaan"* (paneel: alleen Faerie
+Fire, geen Keep on, geen hint). Oorzaak GEMETEN in de code: `RoleOrderSecs` koos de rol op level alleen (Cat vanaf 20).
+Reparatie (`ForeverHowToPlay.lua`): (1) een rol telt pas als je zijn vorm kent (`RoleFormKnown`, `ROLE_FORM_SPELLS`);
+zonder Cat Form blijft het de Bear (volgorde, Keep on, C-terugvorm via `ns.ForeverRoleForm`). (2) `QuestNow`: "You get
+Cat Form from a class quest: do it now. Until then you play as before. Next step: <npc>, <zone>." + knop "Show the way"
+op het paneel (`data.cq`/`cqGo`, de `go` van `ns.ForeverClassQuestList`), voor elke vorm van een rol van jouw richting
+die je op level bereikt maar niet kent (ook Bear Form 10, Defensive Stance 10). Quest-ids: al in ForeverClassQuests.lua
+(A 98393…98397, H 98340…98362, mh-research 16 nov). Nieuwe keys `FHOWTO_EARLY_CQ_FMT`/`_AT_FMT` in 7 packs (zelf vertaald).
+(3) `class_check` C7: per class-quest-vorm een variant zónder die ene quest; FOUT als MH een rol kiest waarvan je de vorm
+niet kent terwijl je de vorm van een andere bereikte rol wél hebt, of de quest niet noemt (alleen als de vorm op dat level
+al te halen is). Dump kent nu ook de quest-spells van de andere classes en Battle Stance (startspell). BEWEZEN: met de
+reparatie tijdelijk uit gaf C7 precies "Druid richting 2 level 20-60: picks the cat role while you have …"; met de
+reparatie 0 FOUT. Eerste C7-versie ("lege rij") miste Robs geval (Faerie Fire bleef staan) — daarom de vorm-vraag.
+Warrior: alleen één rol per richting, dus niets om op terug te vallen; Fury 20-29 zonder Berserker Stance (quest 30) is
+geen fout. Offline: healback_test ALL OK (20 zonder Cat: Bear-volgorde + quest-regel + knop, C → Bear; met Cat: Cat),
+voor/na-dump 0 schermen gewijzigd voor spelers mét quests.
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): heal-knop C als Bear GETEST door Rob; volgende release pas op zijn level 20
+
+Rob via Sparring: heal-knop C in Bear Form in een gevecht werkt (*"sorry je had gelijk, we laten het zo"*). Release:
+*"een release doen we weer als ik 20 ben zodat we de cat versie ook kunnen testen"*. Dus nu GEEN release-voorbereiding.
+Open voor die release: C vanuit Cat Form, Cat-volgorde, en de rest van de 30-nov-punten in TESTLIJST.
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): klus 9 — volgende-klap-uitleg in de tooltip van het icoon (`/reload`; geen tag)
+
+Rob via Sparring: *"Uiteraard volg ik je advies weer."* (optie C). "Maul (1) not hitting at once? …" (en Heroic Strike,
+Cleave) staat op het paneel niet meer bij "When needed", maar in de tooltip van dat icoon in de volgorde-rij(en)
+(`data.tips`, ook rij 2: Cleave). How you play (tekst) houdt de zin. `class_check` C2 telt de tooltip als uitgelegd en
+kijkt nu ook naar rij 2 (dump: regels `P` en `T`). GEMETEN offline: volgende-klap-regels in "When needed" 410 → 0,
+Cleave-tooltip 126×; tekst 0 schermen gewijzigd; class_check 0 FOUT met controles OK (dus de tooltip telt echt mee).
+Geen nieuwe teksten, dus geen vertaling nodig.
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): klus 7 — tweede rij "2+/3+ vijanden" in What to press + klus 8 mana-tip Bear (`/reload`; geen tag)
+
+Klus 7, Rob via Sparring: *"is het niet handiger om dan 2 soorten lijnen te maken met een volgorde bij 1 vijand en een
+volgorde bij meerdere vijanden?"* → *"doe maar klus 7 (en hou ook rekening met de cat vorm …)"*. `AOE_ORDER` in
+`ForeverHowToPlay.lua`: rij 1 heet "Order now, 1 enemy", rij 2 "N or more enemies", alleen als de AoE-spell van die rol nu
+bekend is; de "Several enemies?"-regel van die spell valt dan weg; pure AoE-spells (`drop1`: Rain of Fire, Hellfire,
+Blizzard, Flamestrike, Arcane Explosion, Cleave) gaan uit rij 1 (AFGELEID: op één vijand alleen een zwakkere klap).
+GEMETEN (DB2 71139): Faerie Fire 1 doel (dus niet in rij 2), Swipe chain 3, Demoralizing Roar gebied; Thunder Clap mag in
+Battle+Defensive, Whirlwind alleen Berserker, Revenge alleen Defensive. Drempels en volgordes: mh-research
+`C:\Users\RobHu\Tools\verhuizing\aoe-per-class-30-11.md` (bron per regel in de code-comment). Drempel 2+: Bear, Warrior
+(alle 3), Paladin Prot. 3+: Balance, Paladin Ret (bronnen 2+/3+, gekozen 3+), Hunter (Icy Veins 2+, twee andere 3+),
+Shaman Ele/Enh, Mage, Warlock, Rogue Combat 2+ (Blade Flurry, talent: offline niet te zien). Geen rij: Cat (alle Cat-spells
+1 doel), healers, Assassination, Subtlety, Shadow. Magma Totem heeft geen toets (blok D) → Shaman-rij noemt Searing Totem.
+Voor/na-dump (2880 schermen, 1-40, beide indelingen): Warrior 166, Paladin 84, Hunter 138, Shaman 116, Mage 162, Warlock
+126, Druid 10, Rogue 0, Priest 0 gewijzigd; 0 fouten, 0 situatieregels zonder vraag. Rob zag de twee rijen al (level 19).
+Klus 8 (Rob: *"Ja, dat is een goed idee voor jou."*): Bear-beginnersfout over wisselen + "Esc > Options > Combat >
+Personal Resource Display … Rage met je mana eronder; Edit Mode verplaatst hem" (Rob GEMETEN met screenshot). Menunamen
+GEMETEN per taal (GlobalStrings wowf: GAMEOPTIONS_MENU, COMBAT_LABEL, DISPLAY_PERSONAL_RESOURCE, HUD_EDIT_MODE_MENU);
+7 ForeverHowToPlay-packs + enUS. Vertalingen zelf gemaakt, niet nagekeken.
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): Forever "Next: at level N" noemt nu ook class-quest-spells (Cat Form) (`/reload`; geen tag)
+
+Bijvangst bij klus 7 (Sparring 30-11). GEMETEN: "Next" kwam alleen uit de trainerlijst, dus een Druid op 19 las "at level
+20 you get Omen of Clarity, Rebirth" zonder Cat Form (768, questbeloning, "Requires level 20" GEMETEN). `LiveNext` in
+`ForeverHowToPlay.lua` voegt nu de spells uit `ns.ForeverClassQuestList()` toe (niet `done`, level > jouw level); het
+eerstvolgende level = het laagste van trainer en quest. Offline-test (healback_test): op 19 staat Cat Form erin, met de
+quest `done` niet. In het spel nog niet gezien.
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): Krol'dok Stronghold Horde-quests (Zygor) + dungeon-quests opnieuw gegenereerd
+
+Rob via Sparring: *"Ja, jouw advies."* (punt 5). Zygor (toegestane bron, Rob 22 nov) hernoemde de Krol'dok-gids naar
+"Krol'dok Stronghold Quests" en voegde een Horde-gids toe; `tools/build_dungeon_quests.py` herkende de naam niet meer
+(KROLDOK zou bij een volgende run verdwenen zijn) en weigerde te schrijven door de zone "Arathi Highlands" (UiMap 1417,
+GEMETEN wowf 71139). Beide gerepareerd, `--write`: KROLDOK 12 → 40 rijen (24 Horde, Alliance bijgewerkt: A Small Favor,
+No Soldier Left Behind, Carving a Path, A Miner Problem; Eye of Mugg nu `inside`), plus 3 nieuwe Alliance-rijen uit eerdere
+Zygor-updates (98824 Prehistoric Prism, 94789 Call of Air, 96264 Elemental Aid) en hun NPC-namen per taal. Andere dungeons:
+aantallen ongewijzigd. Coördinaten = Zygor (niet in het spel gezien).
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): class-controleur A+B gerepareerd, en in de lint als [31] (`/reload`; geen tag)
+
+Rob via Sparring: *"a en be ja"*. A: `ForeverHowToPlay.lua` NEXT_SWING (Maul, Heroic Strike, Cleave, Raptor Strike; DB2
+bit 0x4) → elke next-swing-aanval in de volgorde krijgt de regel FHOWTO_EARLY_MAUL_FMT (algemeen; de Bear-tekst gelijk).
+B: KEEP_NOTE Battle Shout → "(costs Rage: use it early in the fight)" achter de Keep-on-regel én in de tooltip van het
+icoon (FHOWTO_EARLY_KEEP_RAGE, 7 talen, zelf vertaald). Voor/na-dump: WARRIOR 320 schermen anders (zoals bedoeld); 16
+DRUID-schermen (oud, level 4-7) = test-artefact: de test kent Healing Touch rang 1 (startspell 5185) niet, dus C en F4
+delen dan het Rejuvenation-plaatje en pairs-volgorde beslist (AFGELEID; in het spel is C dan Healing Touch).
+`run class_check` daarna: 0 FOUT, 0 NAKIJKEN. `tools/lint_addon.py` [31]: draait class_check (SOFT) alleen als git status
+een Forever-bestand (of class_check) noemt.
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): Enchanting-kampspullen op de beroepskaart + Camping-uitleg (`/reload`; geen tag)
+
+Rob via Sparring: *"Ja, jouw advies."* (punten 4 en 6). `ForeverProfGuide.lua`: INFO.ENCHANTING.extra = twee regels
+FPROFG_CAMP_ENCHANTING (Lute 20, Salvager 140, Forge 300, gedeelde cooldown 1 uur) en FPROFG_LATER_ENCHANTING (Legacy Point
+150/225/300, Certification op 300, Runed Arcanite Rod 78 recepten). FWIW_CAMP_B noemt de drie Enchanting-features en
+"Expert Campfire Kit (Cooking 220, 10; you learn it at 200)". GEMETEN DB2 71139: blauwdrukken 273103=140, 273116=300,
+273101 Expert Campfire=200 (de KIT 279974 vraagt 220: de oude tekst klopte dus, punt 6 = geen fout), Lute 279976 skill 20,
+reagents, Salvager vraagt Runed Golden Rod (375), achievements 62018-62020, Arcanite Rod 377 = 78 recepten. Clientnamen
+per taal GEMETEN (ItemSparse/AreaTable/CharTitles/SpellName per locale + Wowhead-tooltip quest 97917) en ingezet (ook esMX-
+overlay). NIET gemeten en dus weggelaten: Shaper's Terrace, Alynsia, Beneris. OVERGENOMEN (helper via Sparring): drops van
+de blauwdrukken, Boosted Stats-effect, gedeelde cooldown, prijs Certification, titel voor het hele account. Open (oud):
+esMX FWIW_CAMP_B zegt "The Great Outdoors" in het Engels; Merchant's Favor-namen niet gemeten.
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): class-controleur stap 1 gebouwd (`run class_check`; alleen melden)
+
+Rob via Sparring: *"Ja, jouw advies."* (plan stap 1: controles 2, 4, 6 en 1). `tools/class_check_dump.lua` (offline alle
+Forever-schermen: 2 indelingen × 9 classes × 3 richtingen × level 1-60 = 3240) + `tools/class_check.py` (DB2 wowf):
+C1 eerste stap kost Rage/combo points zonder uitleg (SpellPower; + NAKIJKEN: Keep-on die Rage kost), C2 next-swing zonder
+uitlegregel (SpellMisc Attributes_0 0x4), C4 macro leest vorm-voorwaarde na een vormwissel / castsequence naar een vorm
+zonder "!", C6 "Spell (**Key**)" en die toets castt hem niet. Elke controle met tegencontrole (Maul/Wrath, Eviscerate/
+Sinister Strike, Heroic Strike, synthetische macro's); IGNORE-lijst leeg. Eerste run 30 nov: alle controles OK, 0
+paneelfouten, 22565 C6-paren: 12 FOUT (Warrior Heroic Strike vanaf 8, Cleave vanaf 20: geen "next swing"-regel; alle
+richtingen/indelingen) en 6 NAKIJKEN (Warrior Battle Shout bij "Keep on" kost Rage). Meldingen + advies bij Sparring;
+NIETS gerepareerd. Controles 3 en 5 nog niet. Niet in de lint (eerst Robs ja op het advies).
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): Forever "Rest first"-melding zegt nu "jouw" mana/leven (`/reload`; geen tag)
+
+Rob via Sparring: *"Ja, jouw advies."* De melding komt als je een VIJAND aanklikt; "20% mana. Drink first" las (vooral
+fr/es/pt/ru) als de mana van de vijand. FWARN_REST_MANA/HEALTH/BOTH_FMT, LOW_MANA/LOW_HEALTH en ON nu met "your" in enUS,
+nlNL, de/fr/es/pt (Translations2026.lua) en ruRU (mh-writer, niet nagekeken). itIT heeft deze keys niet (GEMETEN: alleen
+in enUS/nlNL/ruRU/Translations2026) → toont het nieuwe Engels. check_drift: alleen de 2 al bekende (GEARLADDER_FOOT,
+MBUFF_EUI_OVERLAP_HINT); deze keys hebben geen vastgelegde herkomst ("ONBEKEND").
+Draaiboek 12.1.7: datum GEMETEN bij Blizzard (1 dec; EU 2 dec AFGELEID), commit 8bc067c.
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): Bear-beginnersregel + "mana komt terug" (GEMETEN door Rob; `/reload`, geen tag)
+
+Rob, in Bear Form buiten gevecht, `/run print(UnitPower("player",0))` 2× met ~10 s: *"de eerste keer 511 en bij de tweede
+keer 649"* → mana komt in Bear Form terug (buiten een gevecht; in een gevecht NIET gemeten, dus de zin zegt "out of a
+fight"). Bear-rol beginnersregel over wisselen + "Out of a fight your mana does come back while you stay in the form."
+(ForeverHowToPlay.lua + 7 ForeverHowToPlay_*-packs, mh-writer, niet nagekeken).
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): Druid — MH volgt je vorm (Bear/Cat) voor C en de volgorde (`/reload`; geen tag)
+
+Rob: *"Ik wil als kat gaan levelen, maar als ik een dungeon ga, wil ik als beer gaan tanken … er moet eigenlijk niet één
+vaste regel zijn."* → op "MH volgt wat de speler doet": *"Ja"*. Vervangt de keuze (a)/(b) "Feral-rol na 20".
+`ForeverBlock.lua`: `lastForm` = laatste dier-vorm buiten een gevecht (GetBonusBarOffset 3 Bear, 1/2 Cat); bij
+UPDATE_SHAPESHIFT_FORM / PLAYER_REGEN_ENABLED / PLAYER_ENTERING_WORLD meteen (geen timer) de formHeal-macro's herschrijven
+(EnsureMacro, alleen buiten een gevecht, alleen als de macro al bestaat); `ns.ForeverHealBackForm()` = lastForm, anders de
+rol per level. Diagnose: `ns.db.foreverHealBack` {back, seen, why, at, keys}. `ForeverHowToPlay.lua` RoleOrderSecs: een
+richting met twee vormen kiest de rol van de vorm waarin je NU zit (als je dat level hebt); paneel ververst 0,2 s na een
+vormwissel (buiten een gevecht). Tip HEAL_BACK: "(changed form during the fight, or it does not work: Ctrl-1)" (8 talen).
+GEMETEN: UPDATE_SHAPESHIFT_FORM in Blizzards Forever-eventlijst; EditMacro vanuit een event buiten gevecht doet MH al
+(Robs macros-cache). AFGELEID: dat het event direct vóór een pull op tijd komt. Offline healback_test 10/10 (sessie
+844fe08b); voor/na-dump: alleen DRUID anders.
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): Druid Bear — Maul-regel, Swipe vanaf 2 (`/reload`; geen tag)
+
+Rob via Sparring: *"Ja"* (op 3 tekstregels; bron 2 mh-research-rondes, eens: DB2 71139 + Wowhead 6807/6808/779). Vervangt
+Robs eerdere "swipe … alleen maar met 3 of meer" (29 nov). `ForeverHowToPlay.lua`: ORDER_EXTRA Swipe → nieuwe key
+FHOWTO_EARLY_AOE2_FMT (AOE3 verwijderd; de drempel zat alleen in die tekst); Bear-blok in EarlyBlock + situatie-regel
+FHOWTO_EARLY_MAUL_FMT (zolang Maul op een Bear-toets staat; NIET "nog eens drukken annuleert": ongetest); roltekst stap 6
+"Swipe on two or more", "10:" + "Maul gets a stronger rank every 8 levels (18 … 58)" (GEMETEN ForeverTrainerData:
+6808/6809/8972/9745/9880/9881). De pull/rage-regels van vanmiddag beginnen nu met een vraag (ShortSitu-label; vóór: 20
+regels zonder "?"). Voor/na-dump (scratch dump_test, sessie 844fe08b): 2880 schermen, alleen DRUID anders (36), 0 fouten,
+0 situatieregels zonder vraag. 8 talen (mh-writer, niet nagekeken).
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): Druid heal-knop C optie B — in een gevecht weer terug in je vorm (`/reload`; geen tag)
+
+Rob via Sparring: *"eerst B proberen"* → GEMETEN door Rob met `/castsequence reset=combat Rejuvenation, Bear Form`, 2× in
+Bear Form: *"ja dit werkt :)"* (in of buiten gevecht onbekend). `ForeverBlock.lua` BodyRaw: is je rol-vorm (nieuw
+`ns.ForeverRoleForm()` in ForeverHowToPlay.lua = de vorm van RoleOrderSecs: Feral Bear 10-19, Cat vanaf 20, AFGELEID zoals
+voorheen) een vorm die C verlaat, dan eerst `/castsequence [combat(,no<eigen vorm>),@player] reset=combat Rejuvenation,
+!<vorm>` en de /cast-regel met `nocombat`; een vorm met een eigen spell op C (Bear FR 36+ in 12×4) houdt die spell en zit
+niet in de reeks. Balance/Resto ongewijzigd. "!" in een castsequence: AFGELEID, niet gemeten (TESTLIJST). How you play: nieuwe
+key FHOWTO_EARLY_HEAL_BACK_FMT als de macro een /castsequence heeft (8 talen; de/es/fr/pt/ru mh-writer). Offline bear_test
+(sessie 844fe08b): 3 richtingen × 6 levels × 2 indelingen, max 223 tekens. ⚠️ Keuze bij Sparring: Feral 20+ = Cat volgens MH;
+tankt Rob op 20+ als beer, dan zet C hem in een gevecht in Cat Form.
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): Druid Bear level 10-17 — eerst trekken, eerst slaan (`/reload`; geen tag)
+
+Rob via Sparring: *"ja op je advies"*. Feiten: ronde A (29 nov, Wowhead) + ronde B (30 nov, mh-research, DB2 71139;
+`C:\Users\RobHu\Tools\verhuizing\bear-opener-ronde-B-30-11.md`), eens over Enrage 12 / Roar 10 Rage / Maul 15 / Bear 55%
+basismana; B: Bash 14, Swipe 16, FF in Bear 18. `ForeverHowToPlay.lua` EarlyBlock (Bear-rol): regel FHOWTO_EARLY_BEAR_PULL_FMT
+zolang je geen Faerie Fire hebt, FHOWTO_EARLY_BEAR_RAGE zolang je geen Enrage hebt (regels, geen stappen: Wrath en Maul
+delen toets 1); ORDER_EXTRA DRUID + Bash (INTERRUPT, alleen Bear). Bear-rol "Beginner mistakes" + regel over wisselen
+("ruim de helft van je basismana", Sparring). 8 talen (mh-writer, niet nagekeken). Offline bear_test (sessie 844fe08b)
+level 10/11/12/14/16/18/20, beide indelingen: zoals bedoeld; 18+ rij ongewijzigd. Robs "mana komt in beervorm terug": NIET
+gemeten (ronde B: overgenomen) → weggelaten; meting voor Rob voorgesteld via Sparring.
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): Blacksmith Hammer "koop 1×" in de route + Druid heal-knop C kapot (`/reload`; geen tag)
+
+**Hamer** (Rob via Sparring, Notion-bord: *"toevoegen dan"*). `tools/forever_skillroute.py`: een tool-categorie die je
+koopt (een item dat niemand maakt; GEMETEN 162 = 5956) krijgt een stap `b<item>:<items>` vlak vóór de eerste stap die hem
+vraagt (vóór diens leer-regel). GEMETEN: Blacksmithing vóór 2666 (skill 45), Engineering vóór 3922 (30); items die tellen
+5956/260811/285280/285281 = precies de `have`-lijst van de Find-categorie "hammer" (`ForeverVendors.lua:34`). Nieuwe
+controle in `--report` OK; andere routes ongewijzigd. `ForeverSkillup.lua`: `b` in RouteSteps/RouteText/RouteSimple;
+verkoper = eerste rij van de Find-categorie met dat item (`ToolSeller`), ook voor de knop "The way to …". 4 keys
+FSROUTE_BUY_FMT/_NOW_BUY_FMT/_BUY_WHY/_THEN_BUY_FMT in 7 talen (de/es/fr/pt/ru mh-writer, niet nagekeken). Offline
+`toolroute_test.lua` 12/12, 9 bestanden compileren.
+
+**Druid heal-knop C — FOUT, zit in 5.13.0** (Rob, Notion 07:31 UTC: *"Nee hij doet healing toch, wat ook op c staat
+natuurlijk, maar dat duurt te lang midden in een gevecht"*). GEMETEN in Forever `WTF/…/<zijn Druid>/macros-cache.txt`:
+"MH C" = `/cancelform [bonusbar:3][bonusbar:1/2]` + `/cast [bonusbar:3,@player] Rejuvenation; [bonusbar:1/2,@player]
+Rejuvenation; […nobonusbar:1/2/3] Healing Touch` (zoals bedoeld). AFGELEID: na /cancelform ziet de /cast-regel in Forever
+al "geen vorm" → Healing Touch (de bouw nam het omgekeerde aan, NIET gemeten, `ForeverBlock.lua:635`). Test T1/T2 voor Rob
+via Sparring gevraagd (T1 = `/cancelform` + `/run print(GetBonusBarOffset(), GetShapeshiftForm())`; T2 = `/cast [@player]
+Rejuvenation` in Bear Form: één druk uit de vorm + Rejuvenation?). Reparatie hangt daarvan af: T2 ja → /cancelform weg;
+T2 nee → keuze Rob (advies: C in een gevecht altijd Rejuvenation).
+✅ GEREPAREERD (zelfde dag): Rob op T2 (level 19, Bear Form), via Sparring: *"ja dat werkt"*. T1 GEMETEN door Rob (2e
+poging, met /run): *"hij geeft trouwens dan T1 0 0"* = na /cancelform ziet dezelfde druk al geen vorm meer (de oorzaak). `ForeverBlock.lua` BodyRaw: geen /cancelform meer, C =
+`/cast [bonusbar:3,@player] Rejuvenation; [bonusbar:1/2,@player] Rejuvenation; [nobonusbar:1/2/3] Healing Touch` (Forever
+haalt je zelf uit de vorm). `ForeverHowToPlay.lua` LiveNow leest de vormen nu uit de `[<vorm>,@player]`-stukken. Offline
+heal_test (sessie 844fe08b) 48 gevallen: 0× /cancelform, 0 ERROR, heal-tip 10× (gelijk aan 29 nov). Bestaande macro's
+worden bij SPELLS_CHANGED (o.a. /reload) herschreven (AFGELEID). Open: Robs vraag "kan ik met deze ene knop weer in
+beer vorm?" — opties bij Sparring, niet gebouwd.
+
+**`/mh order hp` = VERKLAARD, niets gebouwd** (Rob via Sparring: *"doe maar"*). GEMETEN: Forever-SV `foreverHpProbe` 3×
+secret=true (1× buiten gevecht). Blizzards Forever-API-docs (Gethe wow-ui-source `forever`, UnitDocumentation.lua; scratch
+`hp_doc.py`, sessie 844fe08b): UnitHealth `SecretReturns = true` (altijd, ook buiten een gevecht; live gelijk),
+UnitHealthMax alleen `SecretWhenUnitHealthMaxRestricted`, UnitHealthPercent ook `SecretReturns`. De probe klopt (OR van de
+twee). Geen andere addon (in Forever alleen Details' `issecretvalue`, die geeft false). Gevolg (AFGELEID): een "weinig
+leven"-regel kan MH niet zelf beslissen; alleen tonen (balk/kleurcurve) zou kunnen — nieuw onderzoek, alleen op Robs vraag.
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): nachtcontrole C2 "item 1" (ForeverClassVendors.lua:182) = loos alarm, GESLOTEN
+
+Rob (Notion-bord, via Sparring 30-11): *"Kijk na en als loos alarm sluit dit topic dan"*. GEMETEN: `local tier, item = 1,
+list[1] and list[1][1]` geeft in Lua de 1 aan `tier`; `item` = `list[1][1]`, een echt item-id uit FOREVER_AMMO. Het
+C2-patroon `\bitem(?:ID|Id)?\s*=\s*(\d+)` (`tools/data_check.py:49`) leest de tekst "item = 1". Het stond ook als Forever-item
+"1" in `Modules/SelftestData.lua` (dus ook in `/mh selftest`). Gesloten door de regel te splitsen (`local tier = 1` /
+`local item = …`, gedrag gelijk) + `run data_check --emit`: item 566 → 565, `run data_check` C2: 0 nakijken. NACHTCONTROLE.md
+en REGIE.md niet aangeraakt (eigen schrijvers); de nachtcontrole van 1 dec hoort 0 te zeggen.
+
+## ▶▶▶ 30 nov (Bouwchat 30-11): Forever beroepen — een tool (rod) maar 1× maken (`/reload`; geen tag)
+
+Opdracht van Sparring 30-11, Robs woorden op "mag ik dit naar de bouwchat sturen?": *"klinkt goed"*. Bron: mh-research-
+rapport 30 nov (video Enchanting 1-300). GEMETEN vóór: `ForeverSkillRouteData.lua` had m7421>7, m7795>130, m13628>180,
+m13702>220 (Runed Copper/Silver/Golden/Truesilver Rod als skill-stap; ~36 parels, rods BoP).
+- `tools/forever_skillroute.py`: een recept dat een tool maakt (ItemSparse.TotemCategoryID > 0) is nooit een skill-stap.
+  Twee passes: eerst zonder tools, dan de tools die de stappen vragen (SpellTotems; plus tools die nodig zijn om die te
+  maken) als nieuwe stap `o<spell>:<item>/…` op het leermoment; een stap stopt waar zo'n tool leerbaar wordt. Een tool-
+  categorie met een item dat niemand maakt = kopen (Blacksmith Hammer 162; Forever heeft ook een gemaakte hamer 1317963 rond
+  195, die nemen we dus NIET). De items achter `:` tellen allemaal als die tool (TotemCategory type + masker: rods 1/3/7/15,
+  Truesilver telt als Copper; Runed Arcanite Rod 16207 ook). Controles in `--report`: Enchanting maakt de 4 rods 1×, geen
+  rod als stap, haalt 300, Truesilver telt als Copper; elke stap heeft zijn tool vóór zich. Alle OK.
+- GEMETEN na (zelfde schatting als in het spel, scratch `tool_cost.py`, sessie 844fe08b): Enchanting parels 36 → 2,
+  rods-materiaal 48 → 4, gewone crafts iets meer (Inferior Stamina 16 → 22, Greater Magic Wand +9, Strength 6× op 200-205).
+  Engineering: Arclight Spanner 1× op 50 (stond er eerst niet in), Gyromatic Micro-Adjustor 16× → 1× (op 175); 185-195 nu
+  Explosive Sheep 4×, Advanced Target Dummy 4×, Big Iron Bomb 6× (60 Steel Bar minder; nieuw 16 Heavy Leather, 18 Iron
+  Bar, 4 Gyrochronatom). Tussenvraag over Engineering ligt bij Sparring (mijn advies: zo laten). Alchemy, Blacksmithing,
+  Leatherworking, Tailoring, Cooking, First Aid: route byte-gelijk.
+- `ForeverSkillup.lua`: RouteSteps leest `o`; HaveTool (bags + bank); RouteText "Make X once…" (weg zodra je hem hebt),
+  RouteSimple "Now: make X once" / "Then make X once"; Next step (`Surest`) slaat tool-recepten over (TOOL uit de routedata).
+  4 nieuwe keys FSROUTE_ONCE_FMT/_NOW_ONCE_FMT/_ONCE_WHY/_THEN_ONCE_FMT in enUS, nlNL, ForeverClassQuests de/es/fr/pt/ru
+  (mh-writer; zelf vertaald, niet nagekeken; woord "tool" GEKOZEN, niet gemeten in de client).
+- Offline getest (scratch `toolroute_test.lua`, sessie 844fe08b): 9/9 OK (skill 1 zonder rods, 120 met alleen Copper,
+  250 met Truesilver = geen rod-regel, Next step op 150 geen rod, Engineering spanner + adjustor 1×). Lint 0 HARD.
+  ⚠️ AFGELEID: dat Next step op 150 vóór de fix een rod koos (de test bewijst alleen dat hij het nu niet doet).
+- NIET gedaan (Rob: later): verkoper-recepten, disenchant als eerste stap, kampspullen, Legacy-punt op 150/225/300. Ook niet:
+  de route zegt niet dat je een Blacksmith Hammer moet kopen (Engineering/Blacksmithing hebben hem nodig) — kandidaat.
+- Open uit de ochtendronde: Zygor Forever heeft een nieuwe Horde-gids Krol'dok Stronghold Quests; MH heeft daar alleen
+  Alliance (`ForeverDungeonQuestsData.lua` KROLDOK). Kandidaat, niet begonnen. 12.1.7 1 dec (VS) / 2 dec (EU): draaiboek.
+
+## ▶▶▶ 29 nov nacht, laat (Bouwchat 29-11 (2)): Druid heal-knop op C, Ferocious Bite naar X (`/reload`; geen tag)
+
+Rob via Sparring: optie B *"En inderdaad, de healgroep op C, optie B."*, daarna optie A *"Ja, ik volg je advies."*
+(Shift-C VERVALT). `ForeverBlock.lua` BodyRaw: nieuw veld `def.formHeal` (in SKIP_FIELD): in een vorm zonder eigen spell
+op die toets `/cancelform [bonusbar:…]` + `[…,@player] Rejuvenation`; base blijft Healing Touch. `ForeverBlock_Druid.lua`:
+C = formHeal Rejuvenation (12x4: bear Frenzied Regeneration blijft, dus Bear vanaf 36 = FR), X cat = Ferocious Bite (beide
+indelingen; de kat verliest daar alleen Nature's Grasp). "Tweede druk terug in de vorm" kan NIET samen met "caster C =
+Healing Touch" (AFGELEID: een macro ziet niet of je net uit je vorm kwam) → optie A: nog eens C = Healing Touch, terug met
+Ctrl-1/Ctrl-2. `ForeverHowToPlay.lua`: LiveNow `out.formHeal` (uit de eigen /cancelform-regel), EarlyBlock regel
+FHOWTO_EARLY_HEAL_FORM_FMT voor Bear/Cat + tooltip (FHOWTO_EARLY_HEAL_GROUP/_WEAK_FMT/_FR_FMT, Situ `tip`), Bear met FR =
+"Low on health? FR (key)"; teksten "Ferocious Bite (**C**" → X in 8 talen. Nieuwe keys in enUS, nlNL, ForeverClassQuests
+de/fr/es/pt/ru (zelf vertaald, niet door een moedertaalspreker nagekeken; Wut/Ira/Raiva/Rage zoals de packs al zeggen).
+GEMETEN offline: macro's per level/rol/indeling (scratch heal_test, sessie d39f29b7: 151-162 tekens), 1440 schermpjes
+vóór/na: 31 anders, alleen DRUID (21 Cat oude heal-regel → nieuwe, 10 Bear nieuw, 17 Ferocious Bite C→X). Lint 0 HARD.
+⚠️ AFGELEID, niet gemeten: dat `/cancelform` + `/cast Rejuvenation` in Forever in één druk werkt → TESTLIJST.
+✅ Daarna ook Enrage (Q) als stap 1 van de Bear-volgorde (Rob via Sparring, na zijn test: X kost Rage, na het wisselen heb
+je niets). GEMETEN Wowhead Forever-tooltips 29 nov: Enrage 5229 level 12, 1 min cooldown, 10 Rage meteen + 20 in 10 s,
+-27% basis-armor in Bear Form (de "Beginner mistakes"-regel blijft: niet als je harde klappen krijgt); Demoralizing Roar
+10 Rage, Maul 15 Rage; Faerie Fire 770 kost 55 mana; Bear Form 55% basismana. Gekozen: stap in de volgorde, niet een
+situatieregel, want 1 min cooldown = bijna elk gevecht klaar. Stap 1 noemt geen andere spell (de rij sorteert op de eerste
+plek in de tekst). Q = Enrage in beide indelingen. 8 talen (mh-writer). Snap: Bear 12-17 "Enrage → Demoralizing Roar →
+Maul", vanaf 18 met Faerie Fire na Enrage; alleen DRUID.
+✅ Daarna de drink-knop (Rob: *"Ja, doe die knop ook maar voor Carola. En kunnen we die macro standaard in onze macro's
+zetten"*): `ForeverMacros.lua` DEFS-rij `drinkcall` ("MH+ Drinking", auto, niet voor WARRIOR/ROGUE via `noClass`) =
+`/mh macros drink` + `/use [nocombat] item:<beste water>`. De melding (FMAC_DRINKCALL_MSG, 7 packs) gaat via DrinkCall:
+raid → party → say, met terugvallen, want IsInGroup/IsInRaid staan NIET in Blizzards Forever-API-docs (GEMETEN,
+wow-ui-source forever 1.60.1 PartyInfoDocumentation; C_ChatInfo.SendChatMessage wel). Offline getest (scratch drink_test,
+sessie d39f29b7): 4 kanaalgevallen goed, 55 tekens, Warrior zonder rij. NIET in het spel.
+✅ Fable-controleronde vóór 5.13.0 (2 helpers, Fable, alleen lezen; Robs go via Sparring met deze voorwaarde). Code,
+gerepareerd: (1) ShortSitu knipte 9/19 ruRU-labels af (fullwidth "？" in een byte-set) → `^(.-%?)`; (2) ForeverTrainer
+KeyFor telde `formHeal` mee (Rejuvenation "op C") → overgeslagen; (3) [?] bij writ-/reagent-regels opende "Profession
+tools" → `item(..., wiw)` WRITS/REAGENTS; (4) writ-venster "Show the way" zei altijd "other continent" → eerst de Find-rij
+(`go()`), yield-test op de terugval. Teksten, gerepareerd (mh-writer, 7 talen): Keep on-zin ("zet het opnieuw aan als het
+weg is"; Lightning Shield/Battle Shout lopen af), Resurrection Sickness "tot 10 minuten (korter op laag level)" + "geen
+Sickness bij teruglopen", Druid-beginnersfout noemt C, Nature's Grasp weg uit "werkt in een vorm", knopnaam in
+FWRIT_SW_DESC (nl Wijs de weg; de/fr/es/pt/ru eigen FVEND_TIP_WAY), es geen vosotros in de drinkmelding, ru "смотритель
+стойл" (GEMETEN npc 10050), "The Great Outdoors" in de/fr/es/pt/ru (GEMETEN quest 95998; esMX niet gemeten, blijft
+Engels), pt/es "saia/sal primero", es/pt cajón/caixote, fr "Après un ennemi tué", pt "Pouca mana". NIET gedaan (twijfel of
+bewuste keuze, staat in het rapport): raidnamen en Ta'shkal in sommige packs weggelaten (niet gemeten), Fade-zin solo,
+"Bane"-woord, fr Secourisme/Premiers soins, es "élite poco común", groupfinder-chat (INSTANCE_CHAT) voor de drinkmelding.
+✅ RELEASE 5.13.0 voorbereid en getagd (Robs go via Sparring: *"Go voor een release."*): beide .toc 5.13.0,
+Changelog.lua + CHANGELOG_5130_1..6, `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.13.0.md` (byte-gelijk GEMETEN), CHANGELOG.md,
+SITE_SEIN (release-regel + 8 regels op "getagd"). Na de tag: Actions-run en CF-bestanden nameten (zie de commit hierna).
+✅ 5.13.0 STAAT OP CURSEFORGE (GEMETEN CF-API 29 nov): 9887667 (12.x) en 9887706 (-forever, 1.60.1), Release; run
+46258515258 groen; GitHub-release met beide zips. SITE_SEIN bijgewerkt.
+OPEN hierna (Sparring 29-11): (2) Bear-opener 10-17 + kosten vormwissel (ronde B, dan tekst); (3) `/mh order hp` gaf 3× secret=true, ook
+buiten gevecht: probe zelf nakijken, alleen melden.
+
+## ✅ Het vorige lijstje 'Ouder, maar nog niet af' (vervangen bij deze splitsing)
+
+De historie is afgesplitst (2 sep en 6 nov). Deze secties lezen daar nog als OPEN, dus ze
+staan hier bij naam — een openstaand punt mag niet verdwijnen door oud te zijn.
+
+⚠️ Bewust te ruim: de lijst kijkt alleen naar de kop. Is een punt af, zet een stukje van de
+kop met de reden in `KNOWN_DONE` in `tools/split_handoff.py` en draai
+`python "<repo>/tools/_probe.py" run split_handoff --reindex --write`. Niet met de hand
+bewerken: dan loopt de lijst binnen een week uit de pas met het archief.
+
+- ▶▶ VOLGENDE BOUWCHAT (21 nov, avond): nieuwe Forever-reeks "leren van Polestar/FlowUp" — punt 4 en 2 GEBOUWD, 1 = B, 3 rust
+- ▶▶ VOLGENDE BOUWCHAT: Forever-overzicht "D" — stap 1 en 3 gebouwd; stap 2 wacht op Robs screenshots (20 nov, avond)
+- ⏭️ VOLGENDE BOUWCHAT (Bouwchat 17-11 (3) draagt over; laatste commit 542715e, alles gepusht, geen release)
+- ▶ OPEN OPDRACHT: `/mh selftest` + vensterlijst (opdracht 7, sparring-chat; Rob: "niks later", dus al op 11 nov)
+- 🔜 OPEN na 28 okt (overdracht naar de bouwchat van 29 okt)
+- 🔜 OPEN na 26 okt (overdracht naar de bouwchat van 27 okt)
+- 🔜 OPEN na 23 okt (overdracht naar de bouwchat van 24 okt)
+- 🌅 VOLGENDE CHAT EERST (stand eind 16 okt; bouwchat gearchiveerd door Rob)
+- 🌅 16 okt — MORGEN EERST (Rob, 15 okt nacht: "onthoud dit dan kunnen we morgen verder")
+- (verslag) 🔴 VOOR MORGEN — Venom Lancer Ori'kassi is geen rare maar een SCENARIO
+- 🔴 9 sep — de weekly-vinkjes rusten op bewijs dat niets waard is (OPEN)
+- 🆕 30 aug — waar komen onaangeleerde recepten vandaan? (OPEN)
+- 🔵 OPEN 29 aug — de SMC-pin zet TWEE waypoints, plus één die niemand vroeg
+- 💡 ROB-VERZOEK 19 AUG — "dit soort info moeten wij ook gaan bieden!!!"
+- 🎯 MORGEN 19 AUG — PRIORITEIT: de EU-seizoensstart
+- ⚠️ OPEN, en het raakt alle vertaalwerk
+- 🌅 MORGENVROEG — twee dingen, en Rob brengt data mee
+- 🔴 De grootste openstaande vraag (Rob, 11 aug)
+- ⏳ Wacht op Rob
+
+📌 Al het afgeronde werk staat in het archief; daar wordt niets meer aan
+toegevoegd. Nieuwe regels horen bovenaan dit bestand.
 
 ## ▶▶▶ STAND 29 nov nacht (Bouwchat 29-11, context vol → OPVOLGER via de ingang)
 
