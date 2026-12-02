@@ -10,10 +10,10 @@ leest dit eerst en werkt het aan het eind bij. Plan: `docs/PLAN_WERKWIJZE_2026-1
 
 ## 0. Laatste verslag
 
-- [2026-12-02] 🎬 **Regie** (cloud-ronde, ochtend) — Raakt Rob: 12.1.7 staat live (build 71240, API-wachter, nul [MOET GEFIKST]). De drie [RAAKT ONS]-punten van 1 dec zijn AF: Omnium-runen 6-7, "five rows" en campagne 6210 zitten in `e18955d9` (Rob, 1 dec 07:25, op `main`). De PTR-wachter meldt: 12.2 "Eclipse" is officieel onthuld, PTR opent 3 dec (gelezen: alleen de kop). 5.14.0 blijft de nieuwste tag (`bfc36c0` = `.toc` 5.14.0); sinds 1 dec 13:12 +0100 alleen Forever-werk op `main`, geen release.
-  Scheef: NIEUW (a) site-briefje is 205 regels, grens 200 (was 193); (b) laatste echte site-push 1 dec 07:36 +0100 (`80f8985`, pagina /patch/12-1-7/), daarna alleen #now (2 dec 05:33 UTC). AF herkend: `NEXT_SESSION.md` 1380 regels (gesplitst `08ad628`); de 3 content-punten (`e18955d9`); nachtcontrole 2 dec draaide wél (C1 0 nakijken). Blijft: snapshot loopt achter (live 12.1.5 -> 12.1.7), C2 blinde vlek 802 (gisteren 804); 8 ideeënvoorstellen; Sunder Armor; Holy Paladin; Self Cast en Dual Spec niet in het spel gezien.
-  Wachters: alle vijf dagelijkse + nachtcontrole hebben een regel van 2 dec (commits 03:22-05:08 UTC). Ideeënbus liep zo 29 nov. Wacht op Rob: 4 punten.
-  Niet gelezen: de pc (lokale commits, helpers, recepten), CurseForge zelf, mail, wachters inhoudelijk (alleen kop/regel van 2 dec), 12.2-bronnen, `docs/forever/`; of de nieuwste Forever-functies in `TESTLIJST.md` staan; tabel 2 niet bestand voor bestand tegen `ls` gelegd (alleen: nog 324 `docs/*.md`, geen nieuw bestand sinds 1 dec).
+- [2026-12-02] 🎬 **Regie** (cloud-ronde, tweede van vandaag, 07:03 UTC) — Raakt Rob: niets nieuws sinds de ronde van 06:57 UTC; `main` heeft sindsdien geen commit. Blijft: 12.1.7 live (build 71240, nul [MOET GEFIKST]); 12.2 "Eclipse" onthuld, PTR opent 3 dec (alleen kop gelezen); 5.14.0 nog de nieuwste tag (= `.toc`), na 1 dec 13:12 +0100 alleen Forever-werk op `main`.
+  Scheef: niets NIEUW. Open: site-briefje 205 regels (grens 200); laatste echte site-push 1 dec 07:36 +0100 (`80f8985`), daarna alleen #now (2 dec 05:33 UTC); snapshot loopt achter, C2 blinde vlek 802; 8 ideeënvoorstellen (nog 8 `### `-koppen na r. 2248); Self Cast, Dual Spec, Holy Paladin, Sunder Armor. Tabel 3 rij 10 verbeterd: lint heeft nu [31] (`tools/lint_addon.py:1939`).
+  Wachters: alle vijf dagelijkse + nachtcontrole hebben een regel van 2 dec. Ideeënbus liep zo 29 nov. Wacht op Rob: 4 punten.
+  Niet gelezen: de pc (lokale commits, helpers, recepten), CurseForge zelf, mail, wachters inhoudelijk (alleen kop/regel van 2 dec), 12.2-bronnen, `docs/forever/`; `TESTLIJST.md` niet op nieuwe Forever-functies nagelopen; tabel 2 niet bestand voor bestand tegen `ls` gelegd (alleen: nog 324 `docs/*.md`, gelijk aan gisteren); de repo is een ondiepe kloon.
 
 De regisseur vervangt dit blok elke ronde door het nieuwe verslag. Eén verslag, niet een logboek: de vorige staat in git.
 
@@ -85,7 +85,7 @@ sinds 11 nov **`regisseur`** (`/regisseur` of "doe de regie-ronde"; doet hoofdst
 | 6 | Recepten | niet begonnen |
 | 7 | `/mh selftest` + vensterlijst | ✅ gebouwd (`c9d3e66`); Robs selftest in Midnight schoon (`41675dd`). Forever-kant niet gemeten. |
 | 8–9 | Nep-spel | niet begonnen (`ls tools`: alleen `travel_harness/` van 18 okt, een reisplanner-test, niet het nep-spel) |
-| 10 | Regels worden controles | begonnen: `tools/bash_guard.py` (hook-script) en lint [24] t/m [30] (nieuw: [30], 26 nov, eigen karakternamen). Wat nog mist: niet gemeten. |
+| 10 | Regels worden controles | begonnen: `tools/bash_guard.py` (hook-script) en lint [24] t/m [31] (nieuw: [31], 30 nov, Forever-klassencheck, SOFT). Wat nog mist: niet gemeten. |
 
 ## 4. Wacht op Rob
 
