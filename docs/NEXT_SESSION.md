@@ -34,6 +34,10 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
   gerepareerd: Paladin "Greater Blessings last longer" → beide 1 uur (DB2 DurationIndex 42, A+B), 8 packs. Gebouwd:
   Paladin auras/Warhorse/Greater Blessings, Priest + Warlock bullet, Druid 22/32, FWIW_POISONS_B (+ esMX-overlay
   Veneno hiriente). Daarmee is "niet uitgelegd" 0 voor alle klassen (zie DEKKING_GATEN). Klaar met Robs "maak ze af".
+- Rob: *"Ja, sorteer maar."* → `docs/forever/WTP_SORTERING.md`: de 209 "niet in Wat druk je in" ingedeeld: a 43
+  (gevechtsknop), b 26 (aan laten staan), c 93 (geen gevechtsknop; data-vlag "niet in gevecht" bevestigt een deel), d 47
+  (twijfel). Blinde vlek forever_coverage: Flametongue/Frostbrand Weapon en Mage Armor staan al in KEEP_ON. Niets
+  gebouwd; Rob kiest.
 - Tussendoor (Rob via Sparring): (1) ForeverBagFull: venster leest de tas opnieuw bij BAG_UPDATE_DELAYED; automatisch
   geopend en weer boven /mh bags-grens = dicht (Rob: *"Kan dit dynamisch meewerken?"*). Hele soort nagelopen (mh-sweep +
   zelf): Writs-venster ververst alleen bij een NIEUWE writ (open, klein). (2) First Aid = 1 silver (Rob GEMETEN bij
