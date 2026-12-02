@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented in this file.
 
+## 5.15.0
+
+📌 **2026-12-02, RELEASE (Rob via Sparring 02-12, letterlijk: "Dan gaan we nu voor een go voor een release."; gewone
+release, geen beta).** Commits v5.14.0..HEAD (df8a266..6fe7398 + deze release-commit). In-game: CHANGELOG_5150_1 t/m _8.
+`RELEASE_NOTES.md` = `docs/CURSEFORGE_5.15.0.md` (byte-gelijk; zonder beta-zin zoals 5.10-5.14). NIEUWE bestanden
+(GEMETEN, toc-diff): ForeverGatherSeed.lua, ForeverGatherSpots.lua (beide toc's), PetTauntProbe.lua (Camelot-toc) →
+herstart nodig. ForeverGatherSeed opnieuw gevuld uit Robs Forever-SV (55 plekken, 3 kaarten). Getest door Rob in het spel:
+Coreway-blok/teller/kaartje/Show the way, Folio-route + waypoint, Troll-rasregels (Forever), macro-opruimen, Druid-labels.
+
+- **Midnight 12.1.7:** Coreway Advance boven "Also handy" met startplek, Show the way, teller n/14, eenmalig kaartje per
+  character; Omnium Folio 7 stappen + 2 runen, route stap 6 op de Folio-tab; es/esMX "Ciudad de Lunargenta".
+- **Forever:** verzamelplekken (kaart + minimap, eigen + meegeleverde), Skill up voor verzamelberoepen; What is what
+  beginners-onderwerpen + klassefilter; "5 things"-kaartje; pet-taunt-melding; ras-spells in What to press; healer alleen;
+  toetsenblok: oude macro's opruimen, geen "MH"-label/"?"; controleronde alle klassen; Find: pet/demon/portal-trainers.
+- Diagnose (niet voor spelers): forever_coverage + lint [32], `/mh macros clean`, `/mh pet test`.
+
 ## 5.14.0
 
 📌 **2026-11-30, RELEASE (Rob via Sparring 30-11, letterlijk: "Go", op de vraag "Zeg 'go', dan zet de bouwchat de release

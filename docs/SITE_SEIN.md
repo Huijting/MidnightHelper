@@ -28,9 +28,27 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 2 dec 2026 — RELEASE 5.15.0 (patch 12.1.7: Coreway + Folio; Forever: verzamelplekken, beginners, ras-spells) — GETAGD
+- Tag + commit:   v5.15.0 / release-commit van 2 dec (hash in `git log -1 v5.15.0`; volgt hier zodra CurseForge hem toont)
+- Status:         getagd
+- Mag op de site: ja zodra het op CurseForge staat (Rob via Sparring 02-12: *"Dan gaan we nu voor een go voor een
+                  release."*). Nieuws voor de homepage: `docs/CURSEFORGE_5.15.0.md` (= `RELEASE_NOTES.md`). Cijferstrook:
+                  versie 5.15.0, datum 2 dec 2026. NIEUWE bestanden: spelers moeten het spel herstarten.
+- Speler ziet:    Midnight 12.1.7: The Coreway Advance open boven "Also handy" met startplek (Lor'themar of Shift-J),
+                  Show the way, teller n/14 en een eenmalig kaartje per character; Folio 7 stappen + 2 runen, route stap 6
+                  met waypoint naar de Missive; Spaans "Ciudad de Lunargenta". Forever: verzamelplekken op kaart en
+                  minimap; What is what voor beginners + alleen jouw class; "5 things to know"; pet-taunt-melding;
+                  ras-spells in What to press; oude MH-macro's opruimen; alle klassen opnieuw nagelopen; Find: pet-,
+                  demon-, portal-trainers. *(getest door Rob: Coreway-blok, teller, kaartje, Show the way, Folio-route,
+                  Troll-rasregels, macro's opruimen)*
+- Knoplabels:     HOME_SECTION_CORE, HOME_CORE_ROUTE_BTN, HOME_CAMPAIGN_PROGRESS_FMT, OMNIUM_START_NAME, FWIW_ALLCLASSES,
+                  NEWC_MCLEAN_HEAD, FGATHER_SW
+- Commando's:     /mh gather, /mh macros clean, /mh new
+- Spel:           allebei
+
 ## 2 dec 2026 — Toetsenblok Forever: minder macro's
 - Tag + commit:   geen tag
-- Status:         alleen op main
+- Status:         getagd (in v5.15.0)
 - Mag op de site: nee (wacht op de release)
 - Speler ziet:    een toets die niets hoeft te kiezen krijgt de spell zelf (echt icoon, geen "MH …"-naam); MH gebruikt de echte macro-ruimte van 30 per character, dus geen macro's met een code meer in de accountlijst.
 - Knoplabels:     geen nieuwe
@@ -39,7 +57,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 2 dec 2026 — What is what: alleen jouw class
 - Tag + commit:   geen tag
-- Status:         alleen op main
+- Status:         getagd (in v5.15.0)
 - Mag op de site: nee (wacht op de release)
 - Speler ziet:    What is what toont geen onderwerpen meer van een andere class (hunter-pets, rogue-poisons, mage-Comprehension); een knop zet ze terug.
 - Knoplabels:     FWIW_ALLCLASSES
@@ -48,7 +66,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 1 dec 2026 (avond) — Forever: Find → Pet Trainer, Stable Master, Demon Trainer, Portal Trainer; class quests Troll warlock + Skyborne druid
 - Tag + commit:   geen tag (zie git log 1 dec: "pet/demon/portal trainers and stable masters")
-- Status:         alleen op main
+- Status:         getagd (in v5.15.0)
 - Mag op de site: nee (nog niet uit, niet getest)
 - Speler ziet:    Forever: Find heeft voor Hunters "Pet Trainer" en "Stable Master", voor Warlocks "Demon Trainer", voor
                   Mages "Portal Trainer" (de dichtstbijzijnde eerst, met de pijl); ook in het stads-overzicht. Troll
@@ -59,7 +77,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 1 dec 2026 — Forever: rijden op 40 (Find → Riding Trainers) + Undead paladin Charger-keten
 - Tag + commit:   geen tag (zie git log 1 dec: "Undead paladin Forsaken Charger" en "riding at 40")
-- Status:         alleen op main
+- Status:         getagd (in v5.15.0)
 - Mag op de site: nee (nog niet uit, niet getest)
 - Speler ziet:    Forever: vanaf 30 een tip om goud te sparen voor rijden; op 40 in Do this now "Learn to ride" met de
                   zone van de rij-trainer van je ras en een knop met de pijl; Find heeft een nieuwe lijst "Riding
@@ -70,7 +88,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 1 dec 2026 — Forever: verzamelplekken, Skill up voor verzamelberoepen, "Your quests here", changelog alleen nieuw
 - Tag + commit:   geen tag (zie git log 1 dec)
-- Status:         alleen op main
+- Status:         getagd (in v5.15.0)
 - Mag op de site: nee (nog niet uit; deels getest door Rob)
 - Speler ziet:    Forever: eigen verzamelplekken als stipjes op de wereldkaart (schakelaar, standaard uit); Skill up ook
                   voor Mining, Herbalism, Skinning en Fishing *(getest door Rob: Herbalism)*; in de bazengids "Your quests
@@ -82,7 +100,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 1 dec 2026 — Patch 12.1.7: Omnium Folio 7 stappen + campagne "The Coreway Advance" op Home
 - Tag + commit:   geen tag (commit: zie git log, 1 dec "Patch 12.1.7 day")
-- Status:         alleen op main
+- Status:         getagd (in v5.15.0)
 - Mag op de site: nee (nog niet uit, niet getest)
 - Speler ziet:    alleen op een 12.1.7-client: de Folio-tab legt 7 stappen uit en toont de 2 nieuwe runen (Rune of
                   Empowerment, Rune of Critical Mass) als "Step 6 or 7"; Codex-artikel Folio: stap 6 heet Archival Logic,

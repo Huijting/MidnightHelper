@@ -39,17 +39,17 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 
 - [x] (Rob 2 dec) Een char die The Coreway Advance nog niet heeft: tab Deze week → kopje van de campagne zegt nu "pak de eerste op
   bij Lor'themar Theron, boven in Silvermoon City, of druk Shift-J: Adventure Guide -> Suggested Content".
-- [ ] Er staat nu een knop "Show the way" onder die regel. Klik → pijl/waypoint naar Lor'themar (Silvermoon 45.4, 70.3).
+- [x] (Rob 2 dec: "Show The Way … naar Lor'themar, die werkte") Er staat nu een knop "Show the way" onder die regel. Klik → pijl/waypoint naar Lor'themar (Silvermoon 45.4, 70.3).
 - [x] (Rob 2 dec, zie hierboven) Folio-tab, als stap 6 de volgende is: de regel noemt nu Magister's Missive (Silvermoon 50.9, 73.6) → Magister
   Umbric → Rommath geeft de quest; daarna de campagne uitspelen; Runic Archive Orb + de nieuwe quest naar Rommath.
-- [ ] (Alleen met een Spaanse client, anders overslaan) De stad heet in MH nu overal "Ciudad de Lunargenta", net als
+- [ ] (NIET TESTBAAR voor Rob, geen Spaanse client) (Alleen met een Spaanse client, anders overslaan) De stad heet in MH nu overal "Ciudad de Lunargenta", net als
   op de kaart; "Corte de Lunargenta" en "Portal a Lunargenta" bleven zo.
-- [ ] MEETPUNT: moest je echt eerst op de Missive klikken, of gaf Rommath de quest meteen (na stap 5)? Zygor zegt: de
+- [x] MEETPUNT (Rob 2 dec: de Missive WAS nodig, "dat klopt"): moest je echt eerst op de Missive klikken, of gaf Rommath de quest meteen (na stap 5)? Zygor zegt: de
   Missive alleen als je de quest nog niet hebt.
 
 ## 2 dec (laat) — FOREVER ras-spells in "Wat druk je in" (`/reload`)
 
-- [ ] Troll (bv. Robs Troll Warrior): Wat druk je in → "Als het nodig is": "A strong enemy? Berserking (Shift-E)." en
+- [x] (Rob 2 dec, Troll Warrior 7, nl: s-E Berserking, a-2 Rapid Regeneration) Troll (bv. Robs Troll Warrior): Wat druk je in → "Als het nodig is": "A strong enemy? Berserking (Shift-E)." en
   "After a kill, low on health? Rapid Regeneration (…)" (met de echte toets of "block D").
 - [ ] Een ander ras: Orc → Blood Fury + Shatter Curse; Undead → Will of the Forsaken + Cannibalize; Dwarf → Stoneform;
   Human → Will to Survive (Human Rogue/Hunter: Shift-E is nu Will to Survive, niet meer Perception); Gnome → Eureka! (als

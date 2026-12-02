@@ -7,6 +7,15 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
 
 ## ▶▶▶ 2 dec (Bouwchat 02-12): werk van Rob via Sparring 02-12
 
+- 🚀 **RELEASE 5.15.0** (Rob, letterlijk: *"Dan gaan we nu voor een go voor een release."*; gewone release, geen beta).
+  Beide toc's 5.15.0; CHANGELOG_5150_1..8; `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.15.0.md` (byte-gelijk, `cmp`);
+  CHANGELOG.md; SITE_SEIN (release-regel + 6 regels "getagd"); ForeverGatherSeed opnieuw (55 plekken, 3 kaarten).
+  NIEUWE bestanden → spelers moeten herstarten (staat in de notes). OPEN na de tag: CF-API nakijken (2 bestanden:
+  Midnight + Forever) → SITE_SEIN op "staat op CurseForge" + hash; `CURSEFORGE_DESCRIPTION.md` is NIET bijgewerkt
+  (Coreway/verzamelplekken ontbreken) → voorstel aan Rob. ⚠️ SITE_SEIN r.~250-350 + 1150-1170: oude regels van vóór
+  5.14.0 staan nog op "alleen op main" (verouderd, niet aangeraakt).
+- TESTLIJST: Rob 2 dec: Show the way naar Lor'themar werkt; Missive WAS nodig; Spaanse client niet testbaar.
+
 - ✅ Mini-ronde A+B op ededef3..56ae9b2 (releasepoort; rapporten `Tools\verhuizing\controleronde-delta-02-12-avond.md`
   A 4F/7T, `-avond-B.md` B 3F/6T). Gerepareerd: FWIW_SICK_B "tot en met 10 gratis, vanaf 11 …" (A+B; ook "(korter op
   laag level)" weg: niet gemeten) + FWIW_DURABILITY_B "vanaf 11" (A; zelfde gemeten feit), 7 talen; ruRU "Esc >

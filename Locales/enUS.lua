@@ -4252,7 +4252,15 @@ ns._mhLocales.enUS = {
 	-- 5.9.0, 24 Nov 2026 (Rob via Sparring 24-11: "release 5.9.0").
 	-- 5.9.1, 25 Nov 2026 (Rob via Sparring: "release 5.9.1"). Player things only.
 	-- 5.14.0, 30 Nov 2026 (Rob via Sparring 30-11: "Go"). Player things only.
-	CHANGELOG_5140_1 = "Forever: What to press checked for every class, level by level: situation spells are lines under When needed, not steps; a row for several enemies; Keep on holds your auras, aspects, armors and buffs.",
+	CHANGELOG_5150_1 = "Patch 12.1.7: the Omnium Folio has 7 steps and 2 new runes. The Folio tab shows the way to step 6 (the Magister's Missive in Silvermoon City), with a waypoint.",
+	CHANGELOG_5150_2 = "The Coreway Advance: the new campaign stands open on This Week until you finish it, with where to start (Lor'themar Theron or Shift-J), Show the way, your quests done, and a one-time card per character.",
+	CHANGELOG_5150_3 = "Forever: your own herb and ore spots as dots on the map and minimap (you choose once), with spots we gathered ourselves added to yours. Skill up gets lines for Mining, Herbalism, Skinning and Fishing.",
+	CHANGELOG_5150_4 = "Forever: What is what has beginner topics (groups, item colours, bags, armor at 40, first aid and cooking, riding), a '5 things to know' card, and hides topics of other classes.",
+	CHANGELOG_5150_5 = "Forever: What to press gives your race spells their own lines (Berserking, Will to Survive, Stoneform, Shadowmeld and more). A healer alone gets its attacks as the order.",
+	CHANGELOG_5150_6 = "Forever key block: old MH macros can be cleaned up (asked once per character); no 'MH' label and no '?' on your buttons.",
+	CHANGELOG_5150_7 = "Forever: every class checked again: Warlock demons and Healthstone key, Hunter pet trainers, Paladin Charger (also Undead), Rogue tools, healer talents until 40, Spirit Healer texts, and more.",
+	CHANGELOG_5150_8 = "Forever Find: pet, demon and portal trainers and stable masters. The boss guide shows your quests for that dungeon.",
+	CHANGELOG_5140_1 ="Forever: What to press checked for every class, level by level: situation spells are lines under When needed, not steps; a row for several enemies; Keep on holds your auras, aspects, armors and buffs.",
 	CHANGELOG_5140_2 = "Forever: the panel names the class quest you need now (pet, poisons, totems, demons, race spells, Cat Form) with Show the way, and Show the way follows the whole chain.",
 	CHANGELOG_5140_3 = "Forever: per class: Shaman totems need their Totem item, Warlock and Mage cooldowns as lines, Hunter pet first, Rogue Stealth openers, Priest healer orders, Druid Bear and Cat orders that follow your form.",
 	CHANGELOG_5140_4 = "Forever: when you learn a spell that opens new trainer spells (Cat Form opens Shred), MH tells you in chat.",

@@ -1,82 +1,68 @@
-# Midnight Helper 5.14.0: What to press, checked for every class
+# Midnight Helper 5.15.0: patch 12.1.7, and gathering in Forever
 
 Found something odd, or does everything just work? Tell us: `/mh report` in game, a comment here on CurseForge, or the
 feedback form on midnighthelper.com.
 
-No new files in this version: a `/reload` after updating is enough.
+New files in this version: restart the game after updating (a `/reload` is not enough).
 
-## Forever: What to press, class by class
+## Midnight: patch 12.1.7
 
-We went through the order panel for every class, level by level, twice, with the game's own data and the leveling
-guides next to it.
+- **The Coreway Advance:** the new campaign stands open on *This Week*, above *Also handy*, until you finish it. It
+  says where to start: Lor'themar Theron upstairs in Silvermoon City, or Shift-J, Adventure Guide, Suggested Content.
+  **Show the way** takes you there, and a counter shows how many of its 14 quests this character has done.
+- **One card per character:** the first time you log in on a character that has not finished the campaign, a small
+  card offers it once, with **Show the way**.
+- **Omnium Folio:** 7 steps instead of 5, and the 2 new runes (Rune of Empowerment, Rune of Critical Mass). When step
+  6 is next, the Folio tab shows the way: the Magister's Missive in Silvermoon City, Magister Umbric, then Grand
+  Magister Rommath gives you the quest. Click *set a waypoint* for the arrow.
+- Spanish: Silvermoon City is now *Ciudad de Lunargenta* everywhere, as your game calls it.
 
-- **Situation spells are lines, not steps.** Emergency and "only when" buttons left the order and got their own line
-  under *When needed*: Feign Death, Lay on Hands, Evasion, Vanish, Fear, Shadowburn, Execute, Death Wish, Nature's
-  Swiftness and more. The order now holds only what you press in a normal fight.
-- **Several enemies:** a second row, *3 or more enemies* (2 for some classes), with the spells for a group. Spells
-  that only make sense there left the one-enemy row.
-- **Keep on** shows what you put on once and keep up: one aura and one blessing for a Paladin, one aspect for a
-  Hunter, Fortitude and Inner Fire for a Priest, the weapon buff for an Enhancement Shaman, Demon Skin or Demon Armor
-  and Soul Link for a Warlock.
-- **Your class quest:** when a class quest gives a spell you need now, the panel says so, with **Show the way**: the
-  Hunter's pet quest, Rogue poisons, the Priest's race spells, the Shaman's totem quests, the Warlock's demons (the Imp
-  from level 1), the Druid's Cat Form.
-- **Interrupts:** *Enemy casting a spell?* with its key: Shield Bash or Pummel, Kick, Silence, Earth Shock,
-  Counterspell, Bash and Hammer of Justice.
-- No direction chosen yet? You get the order the guides level with.
+## Forever: gathering
 
-## Forever: per class
+- **Your own gathering spots:** the herbs and ore you gather show as dots on the world map and the minimap. Midnight
+  Helper asks once whether you want them. Spots we gathered ourselves are added to yours, never instead of them.
+- **Skill up** now has lines for Mining, Herbalism, Skinning and Fishing. A herb or ore above your skill says from
+  which skill you can gather it.
 
-- **Warrior:** Fury plays as Arms until Whirlwind. Only your own stance in *Keep on*. A line for pulling when Charge
-  does not work in your stance, and *only with Rage left over* for Heroic Strike.
-- **Paladin:** Greater Blessings on block D; Lay on Hands, Divine Favor, Purify and Cleanse as lines.
-- **Hunter:** send your pet in first; Feign Death, Disengage and Rapid Fire as lines. Survival Hunters: Aspect of the
-  Beast and Strider Kick now have their own key (with Swap keys on).
-- **Rogue:** Garrote, Ambush, Cheap Shot and Sap from Stealth as lines; Kick as your interrupt. Mutilate or
-  Hemorrhage take over from your old builders once you have them. Finishers say *build combo points first*.
-- **Priest:** your big heal is in the healer's order; *Alone, nobody to heal?* gives a healer its attacks. Fade, Silence,
-  Inner Focus, Power Infusion and Shadow Word: Death as lines; a tip for Weakened Soul.
-- **Shaman:** a totem whose Totem item you do not have yet is no longer in your order, and *Learn now* says which item
-  it needs. The panel sends you to your totem quests. Earth Shock is Enhancement's shock; Earthbind Totem and Frost
-  Shock share one line.
-- **Warlock:** Fear, Hellfire, Demonic Sacrifice, Soul Fire and Shadowburn are no longer steps of your order. Spells
-  on block D (Conflagrate, Incinerate, Wrack, Searing Pain) now show in the order. *Demon in first*.
-- **Mage:** *Keep on* holds your armor, Arcane Intellect and (Frost) Ice Barrier. Counterspell, Evocation, Presence of
-  Mind with Arcane Power, and Combustion are lines; Frost gets *In trouble? Ice Block or Blink*. Ice Lance takes Fire
-  Blast's place in the Frost order, and its tooltip says when Fire Blast is still the better finisher. Arcane Brilliance
-  only in a group (alone Shift-X casts Arcane Intellect). Fire keeps Fireball on key 1.
-- **Druid:**
-  - **C in a fight:** press C again to go back into your Bear or Cat Form (the one you were in last).
-  - **MH follows your form:** a Feral Druid sees the Bear order in Bear Form and the Cat order in Cat Form.
-  - **Bear:** until Faerie Fire (18), pull with Wrath as a caster, go into Bear Form when the enemy reaches you, and hit
-    first: you start with 0 Rage. Maul lands on your next swing, and the panel says so. Swipe from two enemies.
-  - **Mana in a form:** the tip says where to see it: Personal Resource Display in the game's options.
-  - **Cat** from level 20: Prowl, your opener, Claw, Rip. Level 20 without the Cat class quest? You keep the Bear
-    order, and the panel names the quest.
-  - Healer orders for Restoration.
-- Attacks that land on your next swing (Maul, Heroic Strike, Cleave, Raptor Strike) explain that in their tooltip.
+## Forever: for beginners
 
-## Forever: more
+- **What is what** has new topics: groups, item colours, bags, armor at level 40, first aid and cooking, riding.
+  Topics for another class are hidden; one switch shows them all.
+- A **5 things to know** card, once per character up to level 15.
+- **Your pet is taunting:** when you are not the tank and your pet still has its taunt on autocast, Midnight Helper
+  tells you, so it does not pull enemies off whoever is tanking.
+- **Do this now** has a line with what your class uses up (soul shards, ammo, reagents), and riding at 40.
 
-- **New at your trainer:** when you learn a spell that opens new trainer spells (Cat Form opens Shred), Midnight
-  Helper tells you in chat right away.
-- **Train all** is no longer right under the Train button, and asks for a second click.
-- **Show the way** for class quests and dungeon quests: the arrow now follows the whole chain by itself.
-- Dungeon quests: Krol'dok Stronghold for the Horde.
-- Professions: a tool is bought or made once, right before the route needs it, never as a skill step. Blacksmithing
-  and Engineering buy the Blacksmith Hammer first; Enchanting makes its Runed Rods once; Engineering makes the Arclight
-  Spanner once and the Gyromatic Micro-Adjustor once instead of 16 times.
-- Enchanting: camp features and the 150/225/300 steps on the profession card.
-- *Next: at level N* also names spells from class quests.
+## Forever: What to press
+
+- **Your race spells** get their own lines under *When needed*, with their key: Berserking or Blood Fury for a strong
+  enemy, Will to Survive against a stun, Will of the Forsaken against fear, Stoneform against poison and bleeding,
+  Escape Artist against a root, War Stomp for several enemies, Shadowmeld with a pet or group, and more.
+- **A healer alone** gets its attacks as the order, and its heals as one line for when you are in a group.
+- *Keep on* shows your real key. A long *When needed* line no longer covers the line above.
+
+## Forever: key block
+
+- Old Midnight Helper macros can be cleaned up. Midnight Helper asks once per character, and never touches a macro
+  that is on your bars.
+- No "MH" label on your buttons any more, and no question mark in a Druid form.
+
+## Forever: every class checked again
+
+- **Warlock:** which demon to use, demon spells from the Demon Trainer's books, a Healthstone key that uses or makes a
+  stone, and your Voidwalker from the buff button when you are alone.
+- **Hunter:** pet trainers and stable masters in *Find*, wand line, Trueshot Aura.
+- **Paladin:** free riding, the Charger quest (also for an Undead paladin).
+- **Rogue:** Thieves' Tools, and the poison quest also gives Recipe: Thistle Tea.
+- **Priest, Mage, Warrior, Shaman, Druid:** many small text fixes.
+- Healer talents level with a levelling order until 40.
+- Death texts: the Spirit Healer is free up to level 10.
+- **Find:** pet, demon and portal trainers and stable masters. The boss guide shows *Your quests here* for that
+  dungeon.
 
 ## Fixed
 
-- Forever Druid: the heal key C works again in Bear and Cat Form (it was broken in 5.13.0).
-- Forever: the How you play text sometimes named the wrong key for the Rogue's Garrote with *Swap keys* off.
-- Forever: the wand line only shows with a wand in your ranged slot.
-- Forever: the way to your trainer (and other routes) no longer tells you to cast a teleport or use your Hearthstone to
-  the place you are already in. A Druid in Moonglade now walks to Loganaar.
-- Forever: the rest warning ("Low mana: drink first") now says *your* mana and health. In some languages it read as
-  the enemy's.
+- Forever: Gnome's Escape Artist frees you from roots and slows, not from a stun or fear. The text said otherwise.
+- Forever: a Druid without Bear Form no longer gets an empty Bear order.
 
 Have fun!
