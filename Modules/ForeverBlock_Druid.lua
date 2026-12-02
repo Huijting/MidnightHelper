@@ -49,7 +49,9 @@ ns.FOREVER_BLOCK_CLASSES.DRUID = {
 		["F1"] = { base = "Innervate" },
 		["SHIFT-3"] = { base = "Nature's Swiftness" },
 		["SHIFT-F1"] = { base = "Swiftmend" },
-		["F3"] = { pair = { cond = "[combat]", first = "Rebirth", second = "Revive" } },
+		-- 2 Dec 2026 (Rob via Sparring 02-12: "We volgen even jouw advies", option A): the rez keys are open (no form
+		-- guard): in Cat Form the key showed only "MH CTRL-R …" and did nothing; now one press leaves the form and rezzes.
+		["F3"] = { pair = { cond = "[combat]", first = "Rebirth", second = "Revive" }, open = true },
 		["E"] = { bear = "Feral Charge", cat = "Feral Charge" },
 		["V"] = { bear = "Bash", cat = "Pounce", base = "Entangling Roots" },
 		["SHIFT-Q"] = { base = "Hibernate" },
@@ -119,6 +121,7 @@ ns.FOREVER_BLOCK_CLASSES.DRUID = {
 		["CTRL-3"] = { open = true, base = "Moonkin Form", why = "Moonkin Form: the same key in and out" },
 		["CTRL-Q"] = { base = "Innervate", why = "mana cooldown, for you or another healer" },
 		["CTRL-E"] = { base = "Remove Curse", why = "remove a curse from a friend" },
-		["CTRL-R"] = { pair = { cond = "[combat]", first = "Rebirth", second = "Revive" }, why = "bring a friend back: Revive, in a fight Rebirth" },
+		["CTRL-R"] = { pair = { cond = "[combat]", first = "Rebirth", second = "Revive" }, open = true, -- open: see F3 above
+			why = "bring a friend back: Revive, in a fight Rebirth" },
 	},
 }

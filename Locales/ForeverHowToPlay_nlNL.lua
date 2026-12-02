@@ -143,7 +143,7 @@ Devotion Aura (Ctrl-1) aan, en Blessing of Might (Shift-Z) op jezelf. Seal (3) v
 - 40: Plate Mail: dan kun je plate dragen. Leer het bij je class trainer als het spel het je niet vanzelf leert. Ook op 40: je eigen paard (60% sneller), gratis, uit een class-quest die begint bij een paladin-trainer in een hoofdstad.
 - 42: Cleanse vervangt Purify op Shift-C. 44: Hammer of Wrath op 4 (alleen als de vijand op 20% health of minder staat).
 - 52-60: de Greater Blessings, op blok D. Ze duren langer, maar alleen spelers van dezelfde class als je doel krijgen ze, en elke kost een Symbol of Kings. Je hebt ze nodig in raids, niet tijdens het levelen; je blessing-toetsen houden de gewone.
-- 60: de Charger-questketen (Human, Dwarf en Undead): een sneller paard (100% in plaats van 60%), en sinds 25 nov leert die je ook Journeyman Riding (Blizzard). Deed je hem daarvoor? Lord Grayson Shadowbreaker in Stormwind of Danitha Morr in Bandarion Keep leert het je gratis. De keten is lang: drie dungeons (Stratholme, Dire Maul, Scholomance; je hebt een groep nodig), materialen en 350 goud aan giften.]] },
+- 60: de Charger-questketen (Human, Dwarf en Undead): een sneller paard (100% in plaats van 60%), en sinds 25 nov leert die je ook Journeyman Riding (Blizzard). Deed je hem daarvoor? Lord Grayson Shadowbreaker in Stormwind of Danitha Morr in Bandarion Keep leert het je gratis. De keten is lang: drie dungeons (Stratholme, Dire Maul, Scholomance; je hebt een groep nodig), materialen en 350 goud in totaal (150 daarvan is een gift).]] },
 		{ "Beginnersfouten", [[
 - Exorcism (5) indrukken op een gewone vijand. Hij werkt alleen op Undead en Demons. Turn Undead (Shift-Q, 24) werkt alleen op Undead.
 - Hammer of Wrath (4) vroeg in het gevecht indrukken. Hij werkt alleen als de vijand bijna dood is (20% health of minder).
@@ -477,12 +477,12 @@ Vóór het gevecht, als caster: Mark of the Wild (**Shift-X**) en Thorns (**Shif
 - 10: niets nieuws voor deze rol (de kat komt op 20).
 - 20: Cat Form (**Ctrl-2**), Claw (**1**), Rip (**4**), Prowl (**Shift-R**) met de quest; Shred (**3**, van achteren) bij je trainer. Feral Charge (**E**, een talent): als kat spring je achter de vijand. Omen of Clarity is passief: geen toets.
 - 30: Leader of the Pack (een talent). Daarvoor: Rake (**2**) en Ferocious Bite (**X**) op 24, Dash (**R**) op 26, Cower (**F**) op 28.
-- 40: Shifting Power (**Q**, een talent): 40 Energy voor mana, cooldown 8 seconden, alleen als kat. Daarvoor: Ravage (blok D) op 32, Pounce (**V**, vanuit Prowl, een stun) op 36. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
+- 40: Shifting Power (**Q**, een talent): kost mana (ruim de helft van je basismana) en geeft 40 Energy, cooldown 8 seconden, alleen als kat. Daarvoor: Ravage (blok D) op 32, Pounce (**V**, vanuit Prowl, een stun) op 36. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
 - 50: sterkere ranks van Ferocious Bite, Rip en Shred; niets nieuws voor deze rol.
 - 60: weer sterkere ranks; niets nieuws voor deze rol.
 **Beginnersfouten:**
 - Shred van voren. Hij werkt alleen van achteren; van voren gebruik je Claw.
-- Te vaak Shifting Power. Dan heb je geen mana meer om jezelf te healen.]] },
+- Te vaak Shifting Power. Dan heb je geen mana meer om jezelf te healen. Je mana zien in de form: Esc > Options > Combat > Personal Resource Display.]] },
 			{ band = 1, title = "Balance: schade van een afstand", body = [[
 Vanaf level 1: Wrath heb je vanaf het begin, Moonfire komt op 4. Moonkin Form is een talent, op z'n vroegst 40. De gidsen zeggen dat levelen als Balance werkt, maar trager is dan de kat. Sommige gidsen nemen Moonkin Form later (Zygor op 53): 40 is geen regel.
 **Simpele volgorde:**
@@ -631,7 +631,7 @@ Vanaf level 1 (Fireball). Pyroblast is een talent, op z'n vroegst 20. Het echte 
 5. Vijand dichtbij: Scorch (**Ctrl-1**, vanaf 22) in plaats van Fireball, of Frost Nova (**V**) en stap weg. Vanaf 30 daarna Blast Wave (**F3**).
 6. Bijna dood: je wand (**Ctrl-3**, tot 40) of Fire Blast.
 7. Elite of baas, vanaf 40: Combustion (**Q**).
-Meerdere vijanden: Frost Nova (**V**), stap weg, dan Flamestrike (**Shift-4**, vanaf 16), Blast Wave (**F3**, vanaf 30). Hun schade breekt Frost Nova, dus stap weg vóór je cast.
+Meerdere vijanden: Frost Nova (**V**), stap weg, dan Flamestrike (**Shift-4**, vanaf 16). Zijn schade breekt Frost Nova, dus stap weg vóór je cast. Blast Wave (**F3**, vanaf 30) raakt alleen vijanden vlak om je heen: gebruik hem als ze weer bij je zijn.
 **Per 10 levels:**
 - 10: Frost Nova (**V**). Eerste talent: Accelerant (Fireball cast sneller). Daarna Ignite en Impact (talents) op 15, Flamestrike (**Shift-4**) op 16. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
 - 20: Pyroblast (**4**, een talent): een cast van 6 seconden, dus alleen als opener. Blink (**R**), Evocation (**F1**), Fire Ward (**F4**), Mana Shield (**Z**). Daarna Scorch (**Ctrl-1**) op 22, Counterspell (**E**) op 24, Heating Up (een talent, passief; je hebt eerst Pyroblast nodig) op 25: een crit met Fireball, Frostfire Bolt, Fire Blast of Scorch maakt je volgende Pyroblast 25% sneller, tot 3 stacks.

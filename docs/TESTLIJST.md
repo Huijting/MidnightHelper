@@ -25,6 +25,19 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 2 dec (middag) — KORT, voor Robs Druid 20 (`/reload`, buiten een gevecht)
+
+Rob: *"op dit moment compleet de weg kwijt"*. Alleen deze vijf:
+- [ ] **Ctrl-R in Cat Form:** de knop toont het Revive-icoon, niet meer "MH CTRL-R 28B". Bij een dode vriend: één druk →
+  je gaat uit Cat Form en rezt hem.
+- [ ] **Knoppen zonder keuze:** Barkskin (Z), je race-spell (Shift-E) en de vormen (Ctrl-1/2/3) tonen nu de echte spell,
+  zonder "MH …"-tekst eronder. (Knoppen die iets kiezen, zoals 1 = Wrath/Claw/Maul, blijven een macro.)
+- [ ] **Geen nieuwe "28B":** typ `/macro`, tab met je eigen naam: nieuwe "MH …"-macro's komen daar (tot 30), niet meer
+  bij Algemeen met "28B" erachter. De oude "28B"-macro's blijven staan (weggooien alleen als jij dat zegt).
+- [ ] **How you play → Cat:** bij 40 staat "Shifting Power … costs mana … and gives 40 Energy"; onder Beginner mistakes
+  staat nu ook "Esc > Options > Combat > Personal Resource Display".
+- [ ] **How you play, rollen dicht:** de zin zegt "Druk op de knop Alle rollen" (niet meer "bovenaan").
+
 ## 2 dec — FOREVER What is what: onderwerpen van een andere class verborgen (`/reload`)
 
 - [ ] Druid (of elke class behalve Hunter): MH-venster → What is what. De vier hunter-pet-onderwerpen, "Rogue poisons"
@@ -71,6 +84,8 @@ Alleen Engels en Nederlands zijn al bijgewerkt; de andere talen volgen.
   ⏹️ 2 dec: Rob wilde dit niet in het spel doen ("moet online bekend zijn"). GEMETEN in Blizzards Forever-bron
   (EventImplementation.lua r.863, MIN_RES_SICKNESS_LEVEL 11, GlobalStrings 71139): onder 11 gratis, vanaf 11 25% op
   alle spullen (ook tassen) + Resurrection Sickness. Teksten aangepast (zie 2 dec hieronder).
+  ✅ Rob 2 dec (Warrior 6, screenshot via Sparring 02-12): het venster toont precies CONFIRM_XP_LOSS_NO_SICKNESS_NO_DURABILITY
+  ("… below level 10 can resurrect here with no penalty"). Open blijft alleen de duur op 11-19 (meetpunt hieronder).
 - [ ] MEETPUNT (wanneer je toch eens sterft met een character van 11-19): hoeveel minuten Resurrection Sickness noemt de
   Spirit Healer? MH rekent nu min(10, level - 10) (uit Classic, AFGELEID); een wiki zegt "altijd 10". `/mh ghost why`
   toont wat MH denkt.
@@ -498,9 +513,10 @@ Alles hieronder is alleen zichtbaar op een 12.1.7-client. Op 12.1.5 (EU tot het 
 
 ## 30 nov — FOREVER Train all: weg van de Train-knop, tweede klik (`/reload`)
 
-- [ ] Open je class trainer: de knop **Train all** staat nu linksonder ónder het venster (niet meer onder Train).
-- [ ] Klik Train all één keer: de tekst wordt "Click again: N spells, kosten". Na 3 seconden niets: terug naar normaal.
-- [ ] Klik binnen 3 seconden nog eens: alles wordt geleerd zoals vroeger.
+- [x] Open je class trainer: de knop **Train all** staat nu linksonder ónder het venster (niet meer onder Train).
+- [x] Klik Train all één keer: de tekst wordt "Click again: N spells, kosten". Na 3 seconden niets: terug naar normaal.
+- [x] Klik binnen 3 seconden nog eens: alles wordt geleerd zoals vroeger.
+  ✅ Rob 2 dec (Notion, via Sparring 02-12): *"Werkt goed, dus goed gekeurd"*.
 - [ ] Rank-knop (als je die ziet) staat er netjes onder, niet eroverheen.
 
 ## 30 nov — FOREVER Priest-controleronde (`/reload`)
@@ -625,8 +641,9 @@ punten precies is niet per regel gemeld).
 
 ## 30 nov — FOREVER What to press: tweede rij voor meer vijanden (`/reload`)
 
-- [ ] Druid in Bear Form, level 16+: "Order now, 1 enemy" en daaronder "2 or more enemies: Enrage → Demoralizing Roar →
+- [x] Druid in Bear Form, level 16+: "Order now, 1 enemy" en daaronder "2 or more enemies: Enrage → Demoralizing Roar →
       Swipe → Maul". De regel "Two or more enemies? Swipe …" staat er niet meer. In Cat Form: maar één rij.
+      ✅ Rob 2 dec (Notion, via Sparring 02-12): *"ja goed gekeurd"*.
 - [ ] Warrior (level 10+): "2 or more enemies" met Thunder Clap; Cleave (20+) staat alleen in die tweede rij.
 - [ ] Mage 14+ / Warlock 20+ / Hunter 18+: "3 or more enemies" (Arcane Explosion, Rain of Fire, Multi-Shot).
       Rain of Fire en Blizzard staan niet meer in de "1 enemy"-rij.
@@ -680,6 +697,8 @@ Rob: *"Ja"* (via Sparring, na 2 onderzoeksrondes). Op een Druid met richting Fer
       Rob test zelf nog: haalt een tweede druk Maul weer weg? (Staat NIET in de tekst tot dat gemeten is.)
       ⚠️ Rob 30 nov (Notion): *"er brand nergens een lampje ?!?"* — op "MH 1" licht een klaargezette Maul niet op.
       Bouwchat zoekt uit waarom (na de Hunter); nog niets gebouwd.
+      ⏹️ Rob 2 dec (Notion, via Sparring 02-12): *"sluit deze maar af, we gaan aan het macro probleem werken"* →
+      afgesloten; valt onder het macro-werk van 2 dec (spell zelf op de knop waar dat kan).
 - [ ] Vanaf 16: **"Two or more enemies? Swipe (4) hits up to three at once…"** (was "three or more").
 - [ ] De pull- en rage-regels beginnen nu met een vraag ("Pulling? …", "No Rage yet? …"), zoals de andere regels; het
       label naast het icoontje is alleen dat vraagje.

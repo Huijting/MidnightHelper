@@ -756,7 +756,9 @@ function ns.BuildInterruptMacrosPanel(panel)
 			pcall(EditMacro, idx, name, "INV_MISC_QUESTIONMARK", body)
 		else
 			local _, perChar = GetNumMacros()
-			if (perChar or 0) >= (MAX_CHARACTER_MACROS or 18) then
+			-- 2 Dec 2026: the client's real limit first (Forever: Constants.MacroConsts = 30; see ForeverBlock.lua MaxChar).
+			local cc = Constants and Constants.MacroConsts
+			if (perChar or 0) >= ((cc and cc.MAX_CHARACTER_MACROS) or MAX_CHARACTER_MACROS or 18) then
 				print(prefix .. ns:L("MACROS_MAKE_FULL"))
 				return
 			end

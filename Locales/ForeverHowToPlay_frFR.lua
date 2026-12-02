@@ -152,7 +152,7 @@ Aura de dévotion (Ctrl-1) active, et Bénédiction de puissance (Shift-Z) sur t
 - 40 : Armure en plaques : ensuite tu peux porter des plaques. Apprends-la chez ton maître de classe si le jeu ne te l'apprend pas tout seul. Aussi au 40 : ton propre cheval (60 % plus rapide), gratuitement, avec une quête de classe qui commence chez un maître paladin dans une capitale.
 - 42 : Epuration remplace Purification sur Shift-C. 44 : Marteau de courroux sur 4 (seulement quand l'ennemi a 20 % de vie ou moins).
 - 52-60 : les Bénédictions supérieures, sur le bloc D. Elles durent plus longtemps, mais seuls les joueurs de la même classe que ta cible les reçoivent, et chacune coûte un Symbole des rois. Tu en as besoin en raid, pas pendant que tu montes de niveau ; tes touches de bénédiction gardent la normale.
-- 60 : la suite de quêtes du destrier (Humains, Nains et Morts-vivants) : un cheval plus rapide (100 % au lieu de 60 %), et depuis le 25 nov. elle apprend aussi Compagnon cavalier (Blizzard). Tu l'as faite avant ? Seigneur Grayson Shadowbreaker à Hurlevent ou Danitha Morr à la Forteresse de Bandarion te l'apprend gratuitement. La suite est longue : trois donjons (Stratholme, Hache-tripes, Scholomance ; il te faut un groupe), des matériaux et 350 pièces d'or de dons.]] },
+- 60 : la suite de quêtes du destrier (Humains, Nains et Morts-vivants) : un cheval plus rapide (100 % au lieu de 60 %), et depuis le 25 nov. elle apprend aussi Compagnon cavalier (Blizzard). Tu l'as faite avant ? Seigneur Grayson Shadowbreaker à Hurlevent ou Danitha Morr à la Forteresse de Bandarion te l'apprend gratuitement. La suite est longue : trois donjons (Stratholme, Hache-tripes, Scholomance ; il te faut un groupe), des matériaux et 350 pièces d'or au total (dont 150 en don).]] },
 		{ "Erreurs de débutant", [[
 - Appuyer sur Exorcisme (5) contre un ennemi normal. Il ne marche que sur les ennemis de type Mort-vivant et Démon. Renvoi des morts-vivants (Shift-Q, 24) ne marche que sur le type Mort-vivant.
 - Appuyer sur Marteau de courroux (4) tôt dans le combat. Il ne marche que quand l'ennemi est presque mort (20 % de vie ou moins).
@@ -487,12 +487,12 @@ Avant le combat, sous ta forme normale : Marque du fauve (**Shift-X**) et Epines
 - 10 : rien de nouveau pour ce rôle (le félin arrive au 20).
 - 20 : Forme de félin (**Ctrl-2**), Griffe (**1**), Déchirure (**4**), Rôder (**Shift-R**) avec la quête ; Lambeau (**3**, par derrière) chez ton maître de classe. Charge farouche (**E**, un talent) : en félin, tu bondis derrière l'ennemi. Augure de clarté est passif : pas de touche.
 - 30 : Chef de la meute (un talent). Avant ça : Griffure (**2**) et Morsure féroce (**X**) au 24, Célérité (**R**) au 26, Dérobade (**F**) au 28.
-- 40 : Puissance fluctuante (**Q**, un talent) : 40 Énergie contre du mana, cooldown 8 secondes, en félin seulement. Avant ça : Ravage (bloc D) au 32, Traquenard (**V**, depuis Rôder, un étourdissement) au 36. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.
+- 40 : Puissance fluctuante (**Q**, un talent) : coûte du mana (plus de la moitié de ton mana de base) et donne 40 Énergie, cooldown 8 secondes, en félin seulement. Avant ça : Ravage (bloc D) au 32, Traquenard (**V**, depuis Rôder, un étourdissement) au 36. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.
 - 50 : rangs plus forts de Morsure féroce, Déchirure et Lambeau ; rien de nouveau pour ce rôle.
 - 60 : encore des rangs plus forts ; rien de nouveau pour ce rôle.
 **Erreurs de débutant :**
 - Lambeau de face. Il ne marche que par derrière ; de face, utilise Griffe.
-- Puissance fluctuante trop souvent. Ensuite tu n'as plus de mana pour te soigner.]] },
+- Puissance fluctuante trop souvent. Ensuite tu n'as plus de mana pour te soigner. Pour voir ton mana dans la forme : Échap > Options > Combat > Affichage de la ressource personnelle.]] },
 			{ band = 1, title = "Equilibre : dégâts à distance", body = [[
 Dès le niveau 1 : Colère est là dès le début, Eclat lunaire arrive au niveau 4. Forme de sélénien est un talent, au plus tôt au niveau 40. Les guides disent que monter de niveau en Equilibre marche, mais plus lentement qu'en félin. Certains guides prennent Forme de sélénien plus tard (Zygor au 53) : 40 n'est pas une règle.
 **Ordre simple :**
@@ -641,7 +641,7 @@ Dès le niveau 1 (Boule de feu). Explosion pyrotechnique est un talent, au plus 
 5. Ennemi proche : Brûlure (**Ctrl-1**, dès 22) au lieu de Boule de feu, ou Nova de givre (**V**) et recule. Dès 30, Vague explosive (**F3**) après.
 6. Presque mort : ta baguette (**Ctrl-3**, jusqu'au 40) ou Trait de feu.
 7. Elite ou boss, dès 40 : Combustion (**Q**).
-Plusieurs ennemis : Nova de givre (**V**), éloigne-toi, puis Choc de flammes (**Shift-4**, dès 16), Vague explosive (**F3**, dès 30). Leurs dégâts brisent Nova de givre, donc éloigne-toi avant de les lancer.
+Plusieurs ennemis : Nova de givre (**V**), éloigne-toi, puis Choc de flammes (**Shift-4**, dès 16). Ses dégâts brisent Nova de givre, donc éloigne-toi avant de le lancer. Vague explosive (**F3**, dès 30) ne touche que les ennemis juste autour de toi : utilise-la quand ils reviennent sur toi.
 **Tous les 10 niveaux :**
 - 10 : Nova de givre (**V**). Premier talent : Empressement (Boule de feu s'incante plus vite). Puis Enflammer et Impact (des talents) au 15, Choc de flammes (**Shift-4**) au 16. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.
 - 20 : Explosion pyrotechnique (**4**, un talent) : 6 secondes d'incantation, donc seulement pour ouvrir. Transfert (**R**), Evocation (**F1**), Gardien de feu (**F4**), Bouclier de mana (**Z**). Puis Brûlure (**Ctrl-1**) au 22, Contresort (**E**) au 24, Réchauffement (un talent, passif ; il te faut d'abord Explosion pyrotechnique) au 25 : un critique avec Boule de feu, Éclair de givrefeu, Trait de feu ou Brûlure rend ta prochaine Explosion pyrotechnique 25 % plus rapide, jusqu'à 3 cumuls.

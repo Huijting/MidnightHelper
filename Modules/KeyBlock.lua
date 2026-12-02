@@ -906,6 +906,13 @@ local function PlacePlan()
 				elseif kind == "spell" and want.kind == "spell" and C_SpellBook and C_SpellBook.FindSpellOverrideByID
 					and id == select(2, pcall(C_SpellBook.FindSpellOverrideByID, want.id)) then
 					row.action = "keep" -- the talent replacement of the same button
+				elseif ns.IS_FOREVER and ns.ForeverBlockSameKey
+					and ns.ForeverBlockSameKey(row.key, want, kind, id, kind == "macro" and GetActionText(row.slot) or nil) then
+					-- 2 Dec 2026 (Forever, macro plan step 4): the same key in another form (an older rank, or the old
+					-- "MH <key>" macro of a key that now gets the plain spell, or the other way round). Kept here and switched
+					-- on the spot by ForeverBlock.lua (ns.ForeverBlockSwapInPlace), never moved aside to block D.
+					row.action = "keep"
+					row.foreverSwap = true
 				elseif kind == nil then
 					row.action = "place"
 				elseif Movable(kind) then
@@ -1105,6 +1112,7 @@ local function PlacePlan()
 	end
 	return rows, res
 end
+ns.KeyBlockPlanRows = PlacePlan -- 2 Dec 2026: ForeverBlock.lua switches "same key" places in place (row.foreverSwap)
 
 local function WantName(want)
 	if not want then

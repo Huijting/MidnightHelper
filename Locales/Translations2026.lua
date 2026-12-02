@@ -25562,7 +25562,7 @@ if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 	FHOWTO_ROLES_FOLD = "Einklappen",
 	FHOWTO_ROLES_OTHER = "Andere Rollen",
 	FHOWTO_ROLES_ALL = "Rollen",
-	FHOWTO_ROLES_FOLDED_FMT = "%s. Drück oben auf \"Alle Rollen\", um sie zu lesen. Deine Richtung bestimmt, welche zuerst kommt.",
+	FHOWTO_ROLES_FOLDED_FMT = "%s. Drück auf die Schaltfläche \"Alle Rollen\", um sie zu lesen. Deine Richtung bestimmt, welche zuerst kommt.",
 }) end
 if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 	FCQ_LINE_FMT = "%s (à partir du niveau %d), quête de classe : %s",
@@ -25623,7 +25623,7 @@ if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 	FHOWTO_ROLES_FOLD = "Replier",
 	FHOWTO_ROLES_OTHER = "Autres rôles",
 	FHOWTO_ROLES_ALL = "Rôles",
-	FHOWTO_ROLES_FOLDED_FMT = "%s. Appuie sur \"Tous les rôles\" en haut pour les lire. Ta voie décide lequel vient en premier.",
+	FHOWTO_ROLES_FOLDED_FMT = "%s. Appuie sur le bouton \"Tous les rôles\" pour les lire. Ta voie décide lequel vient en premier.",
 }) end
 if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 	FCQ_LINE_FMT = "%s (desde el nivel %d), misión de clase: %s",
@@ -25684,7 +25684,7 @@ if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 	FHOWTO_ROLES_FOLD = "Plegar",
 	FHOWTO_ROLES_OTHER = "Otros roles",
 	FHOWTO_ROLES_ALL = "Roles",
-	FHOWTO_ROLES_FOLDED_FMT = "%s. Pulsa \"Todos los roles\" arriba para leerlos. Tu camino decide cuál sale primero.",
+	FHOWTO_ROLES_FOLDED_FMT = "%s. Pulsa el botón \"Todos los roles\" para leerlos. Tu camino decide cuál sale primero.",
 }) end
 if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 	FCQ_LINE_FMT = "%s (a partir do nível %d), missão de classe: %s",
@@ -25746,7 +25746,7 @@ if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 	FHOWTO_ROLES_FOLD = "Recolher",
 	FHOWTO_ROLES_OTHER = "Outras funções",
 	FHOWTO_ROLES_ALL = "Funções",
-	FHOWTO_ROLES_FOLDED_FMT = "%s. Aperte \"Ver funções\" lá em cima para ler. O seu caminho decide qual vem primeiro.",
+	FHOWTO_ROLES_FOLDED_FMT = "%s. Aperte o botão \"Ver funções\" para ler. O seu caminho decide qual vem primeiro.",
 }) end
 
 --========================================================================

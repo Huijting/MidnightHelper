@@ -2064,6 +2064,7 @@ for k, v in pairs({
 	FTALENT_SW = "Prochain point de talent dans « Fais ça maintenant »",
 	FTALENT_SW_DESC = "Quand tu as un point de talent non dépensé, « Fais ça maintenant » nomme le talent où le mettre, d'après un ordre pour monter de niveau dans la voie que tu as choisie. MH lit tes talents, donc il saute ce que tu as déjà. Désactivé : pas de ligne de talent.",
 	FTALENT_HEAL_LEVEL = "(Tu as choisi soigneur. Jusqu'au niveau 40, MH suit un ordre pour monter de niveau. À partir de 40, ton maître de classe vend la Double spécialisation : un deuxième jeu de talents, pour soigner. Tu soignes déjà en donjon ? Aides discrètes : « Je soigne les donjons dès le début ».)",
+	FTALENT_HEAL_NOORDER = "(Tu as choisi soigneur. MH n'a pas encore d'ordre de talents de soigneur pour cette direction, il garde donc l'ordre pour monter de niveau.)",
 	FTALENT_HEALEARLY_SW = "Je soigne les donjons dès le début",
 	FTALENT_HEALEARLY_SW_DESC = "Seulement pour une voie de soigneur, par personnage. Désactivé : jusqu'au niveau 40, le prochain talent vient d'un ordre pour monter de niveau ; à partir de 40, de l'ordre de soigneur, pour ton deuxième jeu (Double spécialisation). Activé : l'ordre de soigneur dès le début.",
 	-- 21 Nov 2026 (mh-writer): Smart Buff macro. Classes = ChrClasses frFR Forever 1.60.1.71037; spells as in

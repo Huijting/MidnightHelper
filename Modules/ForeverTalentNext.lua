@@ -660,6 +660,11 @@ local function Order()
 		local lvl = UnitLevel and UnitLevel("player") or 0
 		if lvl < DUAL_SPEC_LEVEL and not ns.IsForeverHealEarlyOn() then
 			band, src = HEAL_LEVEL[cls], "healer, under 40: levelling tree"
+		elseif not (ORDERS[cls] and ORDERS[cls][band]) then
+			-- 2 Dec 2026 (Rob via Sparring 02-12: "We volgen even jouw advies", option b): Holy Paladin and Discipline
+			-- Priest have no healer order yet (GEMETEN: no ORDERS band 1). Before, from 40 (or with "heal from the start")
+			-- the talent line went silent; now the levelling order stays, and the line says so (FTALENT_HEAL_NOORDER).
+			band, src = HEAL_LEVEL[cls], "healer, no healer order yet: levelling tree"
 		end
 	end
 	if not band then
@@ -780,6 +785,8 @@ function ns.ForeverTalentNextLine()
 	if st.src == "healer, under 40: levelling tree" then
 		-- 1 Dec 2026 (B): the explanation where the talent advice is, with the switch's name
 		s = s .. " " .. ns:L("FTALENT_HEAL_LEVEL")
+	elseif st.src == "healer, no healer order yet: levelling tree" then
+		s = s .. " " .. ns:L("FTALENT_HEAL_NOORDER")
 	elseif st.src ~= "your direction" then
 		s = s .. " " .. ns:L("FTALENT_NO_DIR")
 	end

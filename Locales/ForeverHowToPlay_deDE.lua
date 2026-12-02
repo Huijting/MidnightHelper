@@ -151,7 +151,7 @@ Aura der Hingabe (Ctrl-1) an, und Segen der Macht (Shift-Z) auf dich selbst. Sie
 - 40: Plattenpanzer: Dann kannst du Platte tragen. Lern es bei deinem Klassenlehrer, wenn das Spiel es dir nicht von selbst beibringt. Außerdem mit 40: dein eigenes Pferd (60 % schneller), kostenlos, aus einer Klassenquest, die bei einem Paladinlehrer in einer Hauptstadt beginnt.
 - 42: Reinigung des Glaubens ersetzt Läutern auf Shift-C. 44: Hammer des Zorns auf 4 (nur wenn der Gegner 20 % Gesundheit oder weniger hat).
 - 52-60: die Großen Segen, auf Block D. Sie halten länger, aber nur Spieler derselben Klasse wie dein Ziel bekommen sie, und jeder kostet ein Symbol der Könige. Du brauchst sie in Schlachtzügen, nicht beim Leveln; deine Segen-Tasten behalten den normalen.
-- 60: die Questreihe für das Streitross (Menschen, Zwerge und Untote): ein schnelleres Pferd (100 % statt 60 %), und seit dem 25. Nov. lehrt sie auch Geübtes Reiten (Blizzard). Hast du sie vorher gemacht? Lord Grayson Shadowbreaker in Sturmwind oder Danitha Morr in der Bandarionfestung bringt es dir kostenlos bei. Die Questreihe ist lang: drei Dungeons (Stratholme, Düsterbruch, Scholomance; du brauchst eine Gruppe), Materialien und 350 Gold an Spenden.]] },
+- 60: die Questreihe für das Streitross (Menschen, Zwerge und Untote): ein schnelleres Pferd (100 % statt 60 %), und seit dem 25. Nov. lehrt sie auch Geübtes Reiten (Blizzard). Hast du sie vorher gemacht? Lord Grayson Shadowbreaker in Sturmwind oder Danitha Morr in der Bandarionfestung bringt es dir kostenlos bei. Die Questreihe ist lang: drei Dungeons (Stratholme, Düsterbruch, Scholomance; du brauchst eine Gruppe), Materialien und insgesamt 350 Gold (150 davon als Spende).]] },
 		{ "Anfängerfehler", [[
 - Exorzismus (5) auf einen normalen Gegner drücken. Er wirkt nur auf Untote und Dämonen. Untote vertreiben (Shift-Q, 24) wirkt nur auf Untote.
 - Hammer des Zorns (4) früh im Kampf drücken. Er wirkt nur, wenn der Gegner fast tot ist (20 % Gesundheit oder weniger).
@@ -486,12 +486,12 @@ Vor dem Kampf, als Zauberwirker: Mal der Wildnis (**Shift-X**) und Dornen (**Shi
 - 10: nichts Neues für diese Rolle (die Katze kommt mit 20).
 - 20: Katzengestalt (**Ctrl-2**), Klaue (**1**), Zerfetzen (**4**), Schleichen (**Shift-R**) mit der Quest; Schreddern (**3**, von hinten) bei deinem Lehrer. Wilde Attacke (**E**, ein Talent): Als Katze springst du hinter den Gegner. Omen der Klarsicht ist passiv: keine Taste.
 - 30: Rudelführer (ein Talent). Davor: Krallenhieb (**2**) und Wilder Biss (**X**) mit 24, Spurt (**R**) mit 26, Ducken (**F**) mit 28.
-- 40: Machtverschiebung (**Q**, ein Talent): 40 Energie für Mana, Abklingzeit 8 Sekunden, nur als Katze. Davor: Verheeren (Block D) mit 32, Anspringen (**V**, aus Schleichen, eine Betäubung) mit 36. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
+- 40: Machtverschiebung (**Q**, ein Talent): kostet Mana (über die Hälfte deines Grundmanas) und gibt 40 Energie, Abklingzeit 8 Sekunden, nur als Katze. Davor: Verheeren (Block D) mit 32, Anspringen (**V**, aus Schleichen, eine Betäubung) mit 36. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
 - 50: stärkere Ränge von Wilder Biss, Zerfetzen und Schreddern; nichts Neues für diese Rolle.
 - 60: wieder stärkere Ränge; nichts Neues für diese Rolle.
 **Anfängerfehler:**
 - Schreddern von vorn. Es wirkt nur von hinten; von vorn nimmst du Klaue.
-- Zu oft Machtverschiebung. Dann hast du kein Mana mehr, um dich selbst zu heilen.]] },
+- Zu oft Machtverschiebung. Dann hast du kein Mana mehr, um dich selbst zu heilen. Dein Mana in der Gestalt sehen: Esc > Optionen > Kampf > Persönliche Ressourcenanzeige.]] },
 			{ band = 1, title = "Gleichgewicht: Schaden aus der Ferne", body = [[
 Ab Stufe 1: Zorn hast du von Anfang an, Mondfeuer kommt mit 4. Moonkingestalt ist ein Talent, frühestens 40. Die Guides sagen, Leveln als Gleichgewicht klappt, ist aber langsamer als die Katze. Manche Guides nehmen Moonkingestalt später (Zygor mit 53): 40 ist keine Regel.
 **Einfache Reihenfolge:**
@@ -641,7 +641,7 @@ Ab Stufe 1 (Feuerball). Pyroschlag ist ein Talent, frühestens 20. Das echte Feu
 5. Gegner nah: Versengen (**Ctrl-1**, ab 22) statt Feuerball, oder Frostnova (**V**) und geh ein Stück weg. Ab 30 danach Druckwelle (**F3**).
 6. Fast tot: dein Zauberstab (**Ctrl-3**, bis 40) oder Feuerschlag.
 7. Elitegegner oder Boss, ab 40: Verbrennung (**Q**).
-Mehrere Gegner: Frostnova (**V**), geh ein Stück weg, dann Flammenstoß (**Shift-4**, ab 16), Druckwelle (**F3**, ab 30). Ihr Schaden bricht Frostnova, also geh weg, bevor du sie wirkst.
+Mehrere Gegner: Frostnova (**V**), geh ein Stück weg, dann Flammenstoß (**Shift-4**, ab 16). Sein Schaden bricht Frostnova, also geh weg, bevor du ihn wirkst. Druckwelle (**F3**, ab 30) trifft nur Gegner direkt um dich herum: nutze sie, wenn sie wieder bei dir sind.
 **Alle 10 Stufen:**
 - 10: Frostnova (**V**). Erstes Talent: Beschleuniger (Feuerball wird schneller gewirkt). Danach Entzünden und Einschlag (Talente) mit 15, Flammenstoß (**Shift-4**) mit 16. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
 - 20: Pyroschlag (**4**, ein Talent): 6 Sekunden Zauberzeit, also nur als Eröffner. Blinzeln (**R**), Hervorrufung (**F1**), Feuerzauberschutz (**F4**), Manaschild (**Z**). Danach Versengen (**Ctrl-1**) mit 22, Gegenzauber (**E**) mit 24, Aufwärmen (ein Talent, passiv; du brauchst zuerst Pyroschlag) mit 25: Ein kritischer Treffer mit Feuerball, Frostfeuerblitz, Feuerschlag oder Versengen macht deinen nächsten Pyroschlag 25% schneller, bis zu 3 Stapel.

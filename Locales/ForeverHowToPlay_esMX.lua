@@ -152,7 +152,7 @@ Aura de devoción (Ctrl-1) activa, y Bendición de poderío (Shift-Z) sobre ti. 
 - 40: Malla de placas: entonces puedes llevar placas. Apréndela con tu instructor de clase si el juego no te la enseña por sí solo. También en el 40: tu propio caballo (un 60% más rápido), gratis, con una misión de clase que empieza con un instructor de paladines en una capital.
 - 42: Limpiar sustituye a Purificar en Shift-C. 44: Martillo de cólera en 4 (solo cuando el enemigo tiene un 20% de salud o menos).
 - 52-60: las bendiciones superiores, en el bloque D (por ejemplo Bendición de poderío superior). Duran más, pero solo las reciben los jugadores de la misma clase que tu objetivo, y cada una cuesta un Símbolo de Reyes. Las necesitas en bandas, no mientras subes de nivel; tus teclas de bendición se quedan con la normal.
-- 60: la cadena de misiones del destrero (Humanos, Enanos y No-muertos): un caballo más rápido (100% en lugar de 60%), y desde el 25 de noviembre también enseña Oficial jinete (Blizzard). ¿La hiciste antes? Lord Grisillo Quiebrasombras en Ciudad de Ventormenta o Danitha Morr en el Fuerte de Bandarion te lo enseña gratis. La cadena es larga: tres calabozos (Stratholme, La Masacre, Scholomance; necesitas un grupo), materiales y 350 de oro en donativos.]] },
+- 60: la cadena de misiones del destrero (Humanos, Enanos y No-muertos): un caballo más rápido (100% en lugar de 60%), y desde el 25 de noviembre también enseña Oficial jinete (Blizzard). ¿La hiciste antes? Lord Grisillo Quiebrasombras en Ciudad de Ventormenta o Danitha Morr en el Fuerte de Bandarion te lo enseña gratis. La cadena es larga: tres calabozos (Stratholme, La Masacre, Scholomance; necesitas un grupo), materiales y 350 de oro en total (150 son un donativo).]] },
 		{ "Errores de principiante", [[
 - Pulsar Exorcismo (5) contra un enemigo normal. Solo funciona contra No-muertos y Demonios. Ahuyentar no-muertos (Shift-Q, 24) solo funciona contra No-muertos.
 - Pulsar Martillo de cólera (4) al principio del combate. Solo funciona cuando el enemigo está casi muerto (un 20% de salud o menos).
@@ -325,7 +325,7 @@ El Sacerdote no tiene actitudes. Forma de las Sombras no cambia las teclas: cada
 		{ "Los hechizos propios de tu raza", [[
 Cada raza de Sacerdote tiene dos hechizos de Sacerdote propios: uno en el nivel 10 y otro en el nivel 20. Los dos los consigues con una misión, no con el instructor. MH los pone en **X** y **Shift-R**, así que todas las razas usan las mismas dos teclas.
 - Enano: Rezo desesperado (10, X; una cura instantánea sobre ti mismo; reutilización de 10 minutos), Castigar (20, Shift-R).
-- Humano: Gracia divina (10, Shift-R; una cura instantánea sobre un amigo con menos de la mitad de salud, no sobre ti; también quita Alma debilitada, los 15 segundos después de un Palabra de poder: escudo en los que ese amigo no puede recibir otro, así que ese amigo puede recibir un escudo nuevo enseguida; reutilización de 10 minutos), Rebote (20, X).
+- Humano: Gracia divina (10, Shift-R; una cura instantánea sobre un amigo con menos de la mitad de salud, no sobre ti; también quita Alma debilitada, los 15 segundos después de una Palabra de poder: escudo en los que ese amigo no puede recibir otro, así que ese amigo puede recibir un escudo nuevo enseguida; reutilización de 10 minutos), Rebote (20, X).
 - Elfo de la noche: Fragmentos estelares (10, Shift-R; reutilización de 30 segundos), Gracia de Elune (20, X).
 - No-muerto: Toque de debilidad (10, X; un buff sobre ti mismo durante 10 minutos, así que póntelo antes de un combate: el siguiente enemigo que te golpea cuerpo a cuerpo recibe daño de sombras y golpea más débil durante 2 minutos), Sacrificio oscuro (20, Shift-R; cambias tu propia salud por maná).
 - Trol: Maleficio de debilidad (10, Shift-R), Guardia de las Sombras (20, X).
@@ -487,12 +487,12 @@ Antes del combate, como lanzador: Marca de lo Salvaje (**Shift-X**) y Espinas (*
 - 10: nada nuevo para este rol (el felino llega en el 20).
 - 20: Forma felina (**Ctrl-2**), Zarpa (**1**), Destripar (**4**), Acechar (**Shift-R**) con la misión; Triturar (**3**, por la espalda) de tu instructor. Carga feral (**E**, un talento): como felino saltas detrás del enemigo. Augurio de claridad es pasivo: no tiene tecla.
 - 30: Líder de la manada (un talento). Antes: Arañazo (**2**) y Mordedura feroz (**X**) en el 24, Carrerilla (**R**) en el 26, Agazapar (**F**) en el 28.
-- 40: Poder cambiante (**Q**, un talento): 40 de Energía a cambio de maná, reutilización de 8 segundos, solo como felino. Antes: Devastar (bloque D) en el 32, Abalanzarse (**V**, desde Acechar, un aturdimiento) en el 36. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
+- 40: Poder cambiante (**Q**, un talento): cuesta maná (más de la mitad de tu maná base) y da 40 de Energía, reutilización de 8 segundos, solo como felino. Antes: Devastar (bloque D) en el 32, Abalanzarse (**V**, desde Acechar, un aturdimiento) en el 36. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
 - 50: rangos más fuertes de Mordedura feroz, Destripar y Triturar; nada nuevo para este rol.
 - 60: otra vez rangos más fuertes; nada nuevo para este rol.
 **Errores de principiante:**
 - Triturar de frente. Solo funciona por la espalda; de frente, usa Zarpa.
-- Poder cambiante demasiado a menudo. Luego no te queda maná para curarte.]] },
+- Poder cambiante demasiado a menudo. Luego no te queda maná para curarte. Para ver tu maná en la forma: Esc > Opciones > Combate > Demostración de recursos personal.]] },
 			{ band = 1, title = "Equilibrio: daño a distancia", body = [[
 Desde el nivel 1: Cólera la tienes desde el principio, Fuego lunar llega en el 4. Forma de lechúcico lunar es un talento, como pronto en el 40. Las guías dicen que subir de nivel como Equilibrio funciona, pero es más lento que el felino. Algunas guías toman Forma de lechúcico lunar más tarde (Zygor en el 53): el 40 no es una regla.
 **Orden sencillo:**
@@ -641,7 +641,7 @@ Desde el nivel 1 (Bola de Fuego). Piroexplosión es un talento, como pronto en e
 5. Enemigo cerca: Agostar (**Ctrl-1**, desde el 22) en lugar de Bola de Fuego, o Nova de Escarcha (**V**) y apártate. Desde el 30, Ola explosiva (**F3**) después.
 6. Casi muerto: tu varita (**Ctrl-3**, hasta el 40) o Explosión de Fuego.
 7. Élite o jefe, desde el 40: Combustión (**Q**).
-Varios enemigos: Nova de Escarcha (**V**), apártate, y luego Fogonazo (**Shift-4**, desde el 16), Ola explosiva (**F3**, desde el 30). Su daño rompe Nova de Escarcha, así que apártate antes de lanzarlos.
+Varios enemigos: Nova de Escarcha (**V**), apártate, y luego Fogonazo (**Shift-4**, desde el 16). Su daño rompe Nova de Escarcha, así que apártate antes de lanzarlo. Ola explosiva (**F3**, desde el 30) solo alcanza a los enemigos que tienes justo alrededor: úsala cuando vuelvan a estar a tu lado.
 **Cada 10 niveles:**
 - 10: Nova de Escarcha (**V**). Primer talento: Acelerante (Bola de Fuego se lanza más rápido). Luego Ignición e Impacto (talentos) en el 15, Fogonazo (**Shift-4**) en el 16. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
 - 20: Piroexplosión (**4**, un talento): 6 segundos de lanzamiento, así que solo para abrir. Traslación (**R**), Evocación (**F1**), Resguardo contra el Fuego (**F4**), Escudo de maná (**Z**). Luego Agostar (**Ctrl-1**) en el 22, Contrahechizo (**E**) en el 24, Calentamiento (un talento, pasivo; necesitas Piroexplosión antes) en el 25: un crítico con Bola de Fuego, Descarga de Pirofrío, Explosión de Fuego o Agostar hace tu siguiente Piroexplosión un 25% más rápida, hasta 3 acumulaciones.

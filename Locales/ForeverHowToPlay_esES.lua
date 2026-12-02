@@ -154,7 +154,7 @@ Aura de devoción (Ctrl-1) activa, y Bendición del poderío (Shift-Z) sobre ti.
 - 40: Peto de malla: entonces puedes llevar placas. Apréndelo con tu instructor de clase si el juego no te lo enseña por sí solo. También en el 40: tu propio caballo (un 60% más rápido), gratis, con una misión de clase que empieza con un instructor de paladines en una capital.
 - 42: Purgación sustituye a Purificar en Shift-C. 44: Martillo de cólera en 4 (solo cuando el enemigo tiene un 20% de salud o menos).
 - 52-60: las Bendiciones superiores, en el bloque D (por ejemplo Bendición superior de poderío). Duran más, pero solo las reciben los jugadores de la misma clase que tu objetivo, y cada una cuesta un Símbolo de Reyes. Las necesitas en bandas, no mientras subes de nivel; tus teclas de bendición se quedan con la normal.
-- 60: la cadena de misiones del cargador (Humanos, Enanos y No-muertos): un caballo más rápido (100% en lugar de 60%), y desde el 25 de noviembre también enseña Oficial jinete (Blizzard). ¿La hiciste antes? Lord Grisillo Quiebrasombras en Ciudad de Ventormenta o Danitha Morr en el Castillo Bandarion te lo enseña gratis. La cadena es larga: tres mazmorras (Stratholme, La Masacre, Scholomance; necesitas un grupo), materiales y 350 de oro en donativos.]] },
+- 60: la cadena de misiones del cargador (Humanos, Enanos y No-muertos): un caballo más rápido (100% en lugar de 60%), y desde el 25 de noviembre también enseña Oficial jinete (Blizzard). ¿La hiciste antes? Lord Grisillo Quiebrasombras en Ciudad de Ventormenta o Danitha Morr en el Castillo Bandarion te lo enseña gratis. La cadena es larga: tres mazmorras (Stratholme, La Masacre, Scholomance; necesitas un grupo), materiales y 350 de oro en total (150 son un donativo).]] },
 		{ "Errores de principiante", [[
 - Pulsar Exorcismo (5) contra un enemigo normal. Solo funciona contra No-muertos y Demonios. Ahuyentar a no-muerto (Shift-Q, 24) solo funciona contra No-muertos.
 - Pulsar Martillo de cólera (4) al principio del combate. Solo funciona cuando el enemigo está casi muerto (un 20% de salud o menos).
@@ -489,12 +489,12 @@ Antes del combate, como lanzador: Marca de lo salvaje (**Shift-X**) y Espinas (*
 - 10: nada nuevo para este rol (el felino llega en el 20).
 - 20: Forma felina (**Ctrl-2**), Zarpa (**1**), Destripar (**4**), Acechar (**Shift-R**) con la misión; Triturar (**3**, por la espalda) de tu instructor. Carga feral (**E**, un talento): como felino saltas detrás del enemigo. Augurio de claridad es pasivo: no tiene tecla.
 - 30: Líder de la manada (un talento). Antes: Arañazo (**2**) y Mordedura feroz (**X**) en el 24, Diligencia (**R**) en el 26, Pavor (**F**) en el 28.
-- 40: Poder cambiante (**Q**, un talento): 40 de Energía a cambio de maná, reutilización de 8 segundos, solo como felino. Antes: Devastar (bloque D) en el 32, Lanzarse (**V**, desde Acechar, un aturdimiento) en el 36. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
+- 40: Poder cambiante (**Q**, un talento): cuesta maná (más de la mitad de tu maná base) y da 40 de Energía, reutilización de 8 segundos, solo como felino. Antes: Devastar (bloque D) en el 32, Lanzarse (**V**, desde Acechar, un aturdimiento) en el 36. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
 - 50: rangos más fuertes de Mordedura feroz, Destripar y Triturar; nada nuevo para este rol.
 - 60: otra vez rangos más fuertes; nada nuevo para este rol.
 **Errores de principiante:**
 - Triturar de frente. Solo funciona por la espalda; de frente, usa Zarpa.
-- Poder cambiante demasiado a menudo. Luego no te queda maná para curarte.]] },
+- Poder cambiante demasiado a menudo. Luego no te queda maná para curarte. Para ver tu maná en la forma: Esc > Opciones > Combate > Mostrar recursos personales.]] },
 			{ band = 1, title = "Equilibrio: daño a distancia", body = [[
 Desde el nivel 1: Cólera la tienes desde el principio, Fuegolunar llega en el 4. Forma de lechúcico lunar es un talento, como pronto en el 40. Las guías dicen que subir de nivel como Equilibrio funciona, pero es más lento que el felino. Algunas guías toman Forma de lechúcico lunar más tarde (Zygor en el 53): el 40 no es una regla.
 **Orden sencillo:**
@@ -644,7 +644,7 @@ Desde el nivel 1 (Bola de Fuego). Piroexplosión es un talento, como pronto en e
 5. Enemigo cerca: Chamuscar (**Ctrl-1**, desde el 22) en lugar de Bola de Fuego, o Nova de Escarcha (**V**) y apártate. Desde el 30, Ola explosiva (**F3**) después.
 6. Casi muerto: tu varita (**Ctrl-3**, hasta el 40) o Explosión de Fuego.
 7. Élite o jefe, desde el 40: Combustión (**Q**).
-Varios enemigos: Nova de Escarcha (**V**), apártate, y luego Fogonazo (**Shift-4**, desde el 16), Ola explosiva (**F3**, desde el 30). Su daño rompe Nova de Escarcha, así que apártate antes de lanzarlos.
+Varios enemigos: Nova de Escarcha (**V**), apártate, y luego Fogonazo (**Shift-4**, desde el 16). Su daño rompe Nova de Escarcha, así que apártate antes de lanzarlo. Ola explosiva (**F3**, desde el 30) solo alcanza a los enemigos que tienes justo alrededor: úsala cuando vuelvan a estar a tu lado.
 **Cada 10 niveles:**
 - 10: Nova de Escarcha (**V**). Primer talento: Acelerante (Bola de Fuego se lanza más rápido). Luego Ignición e Impacto (talentos) en el 15, Fogonazo (**Shift-4**) en el 16. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
 - 20: Piroexplosión (**4**, un talento): 6 segundos de lanzamiento, así que solo para abrir. Traslación (**R**), Evocación (**F1**), Custodia de Fuego (**F4**), Escudo de maná (**Z**). Luego Chamuscar (**Ctrl-1**) en el 22, Contrahechizo (**E**) en el 24, Calentamiento (un talento, pasivo; antes necesitas Piroexplosión) en el 25: un crítico con Bola de Fuego, Descarga de Pirofrío, Explosión de Fuego o Chamuscar hace tu siguiente Piroexplosión un 25% más rápida, hasta 3 acumulaciones.

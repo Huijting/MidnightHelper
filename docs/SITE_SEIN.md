@@ -28,6 +28,15 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 2 dec 2026 — Toetsenblok Forever: minder macro's
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee (wacht op de release)
+- Speler ziet:    een toets die niets hoeft te kiezen krijgt de spell zelf (echt icoon, geen "MH …"-naam); MH gebruikt de echte macro-ruimte van 30 per character, dus geen macro's met een code meer in de accountlijst.
+- Knoplabels:     geen nieuwe
+- Commando's:     geen nieuwe
+- Spel:           Forever
+
 ## 2 dec 2026 — What is what: alleen jouw class
 - Tag + commit:   geen tag
 - Status:         alleen op main

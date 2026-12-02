@@ -156,7 +156,7 @@ Devotion Aura (Ctrl-1) on, and Blessing of Might (Shift-Z) on yourself. Seal (3)
 - 40: Plate Mail: then you can wear plate. Learn it at your class trainer if the game does not teach it to you by itself. Also at 40: your own horse (60% faster), for free, from a class quest that starts at a paladin trainer in a capital city.
 - 42: Cleanse replaces Purify on Shift-C. 44: Hammer of Wrath on 4 (only when the enemy is at 20% health or less).
 - 52-60: the Greater Blessings, on block D. They last longer, but only players of the same class as your target get them, and each one costs a Symbol of Kings. You need them in raids, not while levelling; your blessing keys keep the normal one.
-- 60: the Charger quest chain (Human, Dwarf and Undead): a faster horse (100% instead of 60%), and since 25 Nov it also teaches Journeyman Riding (Blizzard). Did it before that? Lord Grayson Shadowbreaker in Stormwind or Danitha Morr in Bandarion Keep teaches it for free. The chain is long: three dungeons (Stratholme, Dire Maul, Scholomance; you need a group), materials and 350 gold in donations.]] },
+- 60: the Charger quest chain (Human, Dwarf and Undead): a faster horse (100% instead of 60%), and since 25 Nov it also teaches Journeyman Riding (Blizzard). Did it before that? Lord Grayson Shadowbreaker in Stormwind or Danitha Morr in Bandarion Keep teaches it for free. The chain is long: three dungeons (Stratholme, Dire Maul, Scholomance; you need a group), materials and 350 gold in total (150 of it is a donation).]] },
 		{ "Beginner mistakes", [[
 - Pressing Exorcism (5) on a normal enemy. It only works on Undead and Demons. Turn Undead (Shift-Q, 24) works on Undead only.
 - Pressing Hammer of Wrath (4) early in the fight. It only works when the enemy is almost dead (20% health or less).
@@ -500,12 +500,12 @@ Before the fight, as a caster: Mark of the Wild (**Shift-X**) and Thorns (**Shif
 - 10: nothing new for this role (the cat comes at 20).
 - 20: Cat Form (**Ctrl-2**), Claw (**1**), Rip (**4**), Prowl (**Shift-R**) with the quest; Shred (**3**, from behind) at your trainer. Feral Charge (**E**, a talent): as a cat you leap behind the enemy. Omen of Clarity is passive: no key.
 - 30: Leader of the Pack (a talent). Before that: Rake (**2**) and Ferocious Bite (**X**) at 24, Dash (**R**) at 26, Cower (**F**) at 28.
-- 40: Shifting Power (**Q**, a talent): 40 Energy for mana, cooldown 8 seconds, cat only. Before that: Ravage (block D) at 32, Pounce (**V**, from Prowl, a stun) at 36. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
+- 40: Shifting Power (**Q**, a talent): costs mana (more than half your base mana) and gives 40 Energy, cooldown 8 seconds, cat only. Before that: Ravage (block D) at 32, Pounce (**V**, from Prowl, a stun) at 36. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
 - 50: stronger ranks of Ferocious Bite, Rip and Shred; nothing new for this role.
 - 60: stronger ranks again; nothing new for this role.
 **Beginner mistakes:**
 - Shred from the front. It only works from behind; from the front, use Claw.
-- Shifting Power too often. Then you have no mana left to heal yourself.]] },
+- Shifting Power too often. Then you have no mana left to heal yourself. To see your mana in the form: Esc > Options > Combat > Personal Resource Display.]] },
 		{ band = 1, title = "Balance: damage from a distance", body = [[
 From level 1: Wrath is there from the start, Moonfire comes at 4. Moonkin Form is a talent, 40 at the earliest. The guides say levelling as Balance works, but it is slower than the cat. Some guides take Moonkin Form later (Zygor at 53): 40 is not a rule.
 **Simple order:**
@@ -655,7 +655,7 @@ From level 1 (Fireball). Pyroblast is a talent, 20 at the earliest. The real Fir
 5. Enemy close: Scorch (**Ctrl-1**, from 22) instead of Fireball, or Frost Nova (**V**) and step away. From 30, Blast Wave (**F3**) after it.
 6. Almost dead: your wand (**Ctrl-3**, until 40) or Fire Blast.
 7. Elite or boss, from 40: Combustion (**Q**).
-Several enemies: Frost Nova (**V**), step away, then Flamestrike (**Shift-4**, from 16), Blast Wave (**F3**, from 30). Their damage breaks Frost Nova, so step away before you cast.
+Several enemies: Frost Nova (**V**), step away, then Flamestrike (**Shift-4**, from 16). Its damage breaks Frost Nova, so step away before you cast. Blast Wave (**F3**, from 30) only hits enemies right around you: use it when they reach you again.
 **Per 10 levels:**
 - 10: Frost Nova (**V**). First talent: Accelerant (Fireball casts faster). Then Ignite and Impact (talents) at 15, Flamestrike (**Shift-4**) at 16. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
 - 20: Pyroblast (**4**, a talent): a 6-second cast, so only as an opener. Blink (**R**), Evocation (**F1**), Fire Ward (**F4**), Mana Shield (**Z**). Then Scorch (**Ctrl-1**) at 22, Counterspell (**E**) at 24, Heating Up (a talent, passive; you need Pyroblast first) at 25: a crit with Fireball, Frostfire Bolt, Fire Blast or Scorch makes your next Pyroblast 25% faster, up to 3 stacks.
@@ -4646,7 +4646,10 @@ local function RoleOrderSecs(token, lvl)
 	-- first one needs a form you do not know yet (Bear Form comes from the level-10 class quest). Before, `low` gave the
 	-- Bear order without Bear Form: only Demoralizing Roar, a Bear Form spell (panel_dump, GEMETEN). Now nil, so the
 	-- class's own Simple order shows (the caster order: Wrath, Moonfire), with the class quest line under it.
-	if not pick and low and not RoleFormKnown(low) then
+	-- 2 Dec 2026 (review round B F1, re-measured in this code by the build chat): NOT for a role that plays as another
+	-- band first (playAs: Fury plays as Arms before Whirlwind). Fury starts at 10 (ROLE_FROM_OVERRIDE) while Berserker
+	-- Stance comes later, so this line gave Fury 10-29 the bare class order again, undoing the 30 Nov Warrior F1 fix.
+	if not pick and low and not RoleFormKnown(low) and not low.playAs then
 		return nil
 	end
 	pick = pick or low

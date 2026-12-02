@@ -32,7 +32,8 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Gebouwd: 4 pet-onderwerpen (Hunter), Rogue poisons, Comprehension (Mage) alleen voor die class, op de pagina én in de
   zoekbalk; knop "Show all classes" rechtsboven (`ns.db.foreverWiwAllClasses`). 7 talen.
 - Open: er is GEEN Cat Form-onderwerp (en geen onderwerp per Druid-vorm). Zoeken op "katvorm" vindt dus niets eigens.
-  Nieuw onderwerp = feitentekst = twee onderzoeksrondes; keuze aan Rob.
+  Nieuw onderwerp = feitentekst = twee onderzoeksrondes. ⏸️ LATER: Rob via Sparring 02-12, *"We volgen even jouw
+  advies"* (= later; Cat/Bear/Travel/Aquatic Form als onderwerpen in What is what).
 - Spel: F. Voor wie: N (AFGELEID).
 
 ### Forever: beginnersvragen per class vooraf (opdracht van Rob, 1 dec) — ✅ JA (go tot na de lunch), IN UITVOERING

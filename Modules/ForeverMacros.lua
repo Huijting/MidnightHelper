@@ -1169,7 +1169,9 @@ local function Make(d)
 		return true
 	end
 	local _, perChar = GetNumMacros()
-	if (perChar or 0) >= (MAX_CHARACTER_MACROS or 18) then
+	-- 2 Dec 2026: the real limit (30 in Forever, Constants.MacroConsts; see ForeverBlock.lua MaxChar), not a fallback 18.
+	local cc = Constants and Constants.MacroConsts
+	if (perChar or 0) >= ((cc and cc.MAX_CHARACTER_MACROS) or MAX_CHARACTER_MACROS or 18) then
 		return nil, "FMAC_WHY_FULL"
 	end
 	local ok = pcall(CreateMacro, name, ICON, body, true)

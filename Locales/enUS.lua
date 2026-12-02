@@ -6364,6 +6364,8 @@ ns._mhLocales.enUS = {
 	FTALENT_SW_DESC = "When you have an unused talent point, Do this now names the talent to put it in, from a levelling order for the direction you chose. MH reads your talents, so it skips what you already have. Off: no talent line.",
 	-- 1 Dec 2026 (Rob via Sparring 01-12, "a en b"): a healer direction levels with a levelling order until 40.
 	FTALENT_HEAL_LEVEL = "(You chose healer. Until 40 MH follows a levelling order. From 40 your class trainer sells Dual Spec: a second set of talents, for healing. Healing dungeons already? Quiet helpers: \"I heal dungeons from the start\".)",
+	-- 2 Dec 2026: Holy Paladin and Discipline Priest have no healer order in MH yet (ForeverTalentNext.lua).
+	FTALENT_HEAL_NOORDER = "(You chose healer. MH has no healer talent order for this direction yet, so it keeps the levelling order.)",
 	FTALENT_HEALEARLY_SW = "I heal dungeons from the start",
 	FTALENT_HEALEARLY_SW_DESC = "Only for a healer direction, per character. Off: until level 40 the next talent comes from a levelling order; from 40 from the healer order, for your second set (Dual Spec). On: the healer order from the start.",
 	FDONOW_DUALSPEC ="Dual Spec: from level 40 your class trainer sells a second set of talents, for example one to level and one to tank. Players say it costs about 50 gold. Switching takes 5 seconds, outside a fight.",
@@ -8422,7 +8424,7 @@ ns._mhLocales.enUS = {
 	FHOWTO_ROLES_FOLD = "Fold up",
 	FHOWTO_ROLES_OTHER = "Other roles",
 	FHOWTO_ROLES_ALL = "Roles",
-	FHOWTO_ROLES_FOLDED_FMT = "%s. Press \"All roles\" at the top to read them. Your direction decides which one comes first.",
+	FHOWTO_ROLES_FOLDED_FMT = "%s. Press the \"All roles\" button to read them. Your direction decides which one comes first.",
 	FCQ_HOWTO_HEAD = "Your class quests",
 	FCQ_HOWTO_INTRO = "Some spells you only get from a class quest, not from the trainer.",
 	FCQ_ST_DONE = "Done.",

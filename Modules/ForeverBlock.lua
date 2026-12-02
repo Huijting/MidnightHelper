@@ -792,6 +792,21 @@ local function AcctName(key)
 	return t and (MACRO_PREFIX .. key .. " " .. t) or nil
 end
 
+-- 🔴 2 Dec 2026, BUG (Rob via Sparring 02-12: "We volgen even jouw advies", 3+4): MH used "MAX_CHARACTER_MACROS or 18".
+-- Forever has no such global: its macro window reads Constants.MacroConsts (GEMETEN, wow-ui-source branch forever,
+-- MacroConstantsDocumentation.lua: MAX_CHARACTER_MACROS = 30, MAX_ACCOUNT_MACROS = 120; Blizzard_MacroUI.lua 166-174).
+-- So MH thought 18 character macros were full and put the rest in the shared account list ("MH CTRL-R 28B"). Rob's own
+-- Paladin had 21 (GEMETEN in his macros-cache.txt), so the game allows more than 18.
+local function MaxChar()
+	local c = Constants and Constants.MacroConsts
+	return (c and c.MAX_CHARACTER_MACROS) or MAX_CHARACTER_MACROS or 18
+end
+local function MaxAcct()
+	local c = Constants and Constants.MacroConsts
+	return (c and c.MAX_ACCOUNT_MACROS) or MAX_ACCOUNT_MACROS or 120
+end
+ns.ForeverMacroMaxChar, ns.ForeverMacroMaxAcct = MaxChar, MaxAcct
+
 local function NumMacros()
 	if not GetNumMacros then
 		return 0, 0
@@ -801,9 +816,9 @@ local function NumMacros()
 end
 
 local function CharRange()
-	local first = (MAX_ACCOUNT_MACROS or 120) + 1
+	local first = MaxAcct() + 1
 	local _, perChar = NumMacros()
-	return first, first + math.max(perChar, MAX_CHARACTER_MACROS or 18) - 1
+	return first, first + math.max(perChar, MaxChar()) - 1
 end
 
 --- This character's own macro for a key: index and name, or nil.
@@ -834,7 +849,7 @@ local function MacroName(key)
 		return n
 	end
 	local _, perChar = NumMacros()
-	if perChar >= (MAX_CHARACTER_MACROS or 18) then
+	if perChar >= MaxChar() then
 		return AcctName(key) or (MACRO_PREFIX .. key)
 	end
 	return MACRO_PREFIX .. key
@@ -869,11 +884,11 @@ function ns.ForeverEnsureMacro(key)
 		-- Found again by OUR lookup: a plain name could also match a shared account macro, which is listed first.
 		return (OwnMacro(key))
 	end
-	-- A character macro first (this character's own spells). How many Forever allows per character is not measured; when
-	-- they are full, an account macro with this character's own tag (27 Nov 2026; never a shared name, see above).
+	-- A character macro first (this character's own spells): 30 in Forever (MaxChar above, 2 Dec 2026); when they are
+	-- full, an account macro with this character's own tag (27 Nov 2026; never a shared name, see above).
 	local numGlobal, perChar = GetNumMacros()
-	local maxChar = MAX_CHARACTER_MACROS or 18
-	local maxGlobal = MAX_ACCOUNT_MACROS or 120
+	local maxChar = MaxChar()
+	local maxGlobal = MaxAcct()
 	local perCharacter = true
 	if (perChar or 0) >= maxChar then
 		if (numGlobal or 0) >= maxGlobal then
@@ -963,6 +978,65 @@ local function RefreshExisting()
 	if fix then
 		ns.db.foreverMacroIconFixed[me] = true
 	end
+	if ns.ForeverBlockSwapInPlace then
+		pcall(ns.ForeverBlockSwapInPlace)
+	end
+end
+
+--- 2 Dec 2026 (macro plan step 4): put the right thing on every block place that holds the same key in another form
+--- (KeyBlock PlacePlan row.foreverSwap): a new rank of a plain spell, the plain spell instead of this character's old
+--- "MH <key>" macro, or the macro instead of the plain spell. Out of combat, with an empty cursor, only when the block
+--- is placed. The old macro itself is NOT deleted (Rob's own go). Last result in ns.db.foreverSwapLast (/mh block why).
+function ns.ForeverBlockSwapInPlace()
+	if (InCombatLockdown and InCombatLockdown()) or not ns.KeyBlockPlanRows then
+		return 0
+	end
+	if ns.KeyBlockIsPlaced and not ns.KeyBlockIsPlaced() then
+		return 0
+	end
+	if GetCursorInfo and GetCursorInfo() then
+		return 0
+	end
+	local ok, rows = pcall(ns.KeyBlockPlanRows)
+	if not ok or type(rows) ~= "table" then
+		return 0
+	end
+	local done, log = 0, {}
+	for _, r in ipairs(rows) do
+		if r.foreverSwap and r.want and r.slot then
+			local want = r.want
+			pcall(function()
+				ClearCursor()
+				if want.kind == "macro" then
+					local idx = ns.ForeverEnsureMacro and ns.ForeverEnsureMacro(want.key)
+					if idx then
+						PickupMacro(idx)
+					end
+				elseif want.kind == "spell" then
+					if C_Spell and C_Spell.PickupSpell then
+						C_Spell.PickupSpell(want.id)
+					else
+						PickupSpell(want.id)
+					end
+				end
+				if GetCursorInfo and GetCursorInfo() then
+					PlaceAction(r.slot)
+				end
+				ClearCursor()
+			end)
+			pcall(ClearCursor)
+			local okA, kind = pcall(GetActionInfo, r.slot)
+			local landed = okA and kind == want.kind
+			if landed then
+				done = done + 1
+			end
+			log[#log + 1] = ("%s: %s %s -> %s"):format(r.key, want.kind, tostring(want.id), landed and "ok" or "failed")
+		end
+	end
+	if #log > 0 and type(ns.db) == "table" then
+		ns.db.foreverSwapLast = { at = time and time() or 0, done = done, items = log }
+	end
+	return done
 end
 
 --- 27 Nov 2026: the form-guard switch (the overview's Keys tab): store it and rewrite the placed macros (out of combat;
@@ -1054,6 +1128,61 @@ function ns.ForeverMouseoverSlash(arg)
 	end
 end
 
+--[[
+	2 Dec 2026 (Rob via Sparring 02-12: "We volgen even jouw advies", step 4; Rob: "moeten we ... niet van het idee van die
+	macro's vanaf ... Het wordt er niet allemaal duidelijker op"): a macro only where a key CHOOSES something (a form, a
+	guard, [combat]/[group], mouseover, "!", a castsequence, a pet or item command). Every other key gets the spell itself:
+	the real icon and cooldown, no macro name on the button, and no macro place used. The spell is placed by id = the
+	highest rank you know (KnownRaw); a new rank is put on the same place by itself, out of combat (ForeverBlockSwapInPlace
+	below). GEMETEN counts (keys12, mh-research 2 Dec): Mage and Priest about 31 macros -> 1, Druid 30 -> 24.
+]]
+local function PlainBody(def, body)
+	if not body or def.cmd then
+		return false
+	end
+	local rest = body:match("^#showtooltip\n/cast ([^\n]+)$")
+	return rest ~= nil and not rest:find("[%[%];!]") and true or false
+end
+ns.ForeverBlockPlainBody = PlainBody -- the offline check
+
+--- Two spell ids are ranks of the same spell (same client name).
+local function SameSpell(a, b)
+	if not (a and b and C_Spell and C_Spell.GetSpellName) then
+		return false
+	end
+	if a == b then
+		return true
+	end
+	local okA, na = pcall(C_Spell.GetSpellName, a)
+	local okB, nb = pcall(C_Spell.GetSpellName, b)
+	return okA and okB and type(na) == "string" and na ~= "" and na == nb or false
+end
+
+--- KeyBlock.lua PlacePlan asks this for a place whose content is not exactly what is wanted: is it the same KEY in
+--- another form (an older rank; this character's own "MH <key>" macro while the key now wants the plain spell; the plain
+--- spell while the key now wants its macro)? Then the place is kept and switched in place (ForeverBlockSwapInPlace),
+--- never moved aside to block D.
+function ns.ForeverBlockSameKey(key, want, kind, id, text)
+	if not (want and kind) then
+		return false
+	end
+	if want.kind == "spell" and kind == "spell" then
+		return SameSpell(id, want.id)
+	end
+	if want.kind == "spell" and kind == "macro" then
+		local _, own = OwnMacro(key)
+		return own ~= nil and text == own
+	end
+	if want.kind == "macro" and kind == "spell" then
+		for _, sid in ipairs(want.spellIds or {}) do
+			if SameSpell(id, sid) then
+				return true
+			end
+		end
+	end
+	return false
+end
+
 --- The key block's Build() result for this character, or nil (no approved Forever table for this class). Same shape as
 --- KeyBlock.lua Build: occ[key] = { spell = { id, name, macroName, macroKey, spellIds }, why }.
 function ns.ForeverKeyBlockBuild()
@@ -1069,7 +1198,7 @@ function ns.ForeverKeyBlockBuild()
 		local def = cls.keys[key]
 		if body and def.cmd and def.cmd.fallbackFixed and not OwnMacro(key) then
 			local numGlobal, perChar = GetNumMacros()
-			if (perChar or 0) >= (MAX_CHARACTER_MACROS or 18) and (numGlobal or 0) >= (MAX_ACCOUNT_MACROS or 120) then
+			if (perChar or 0) >= MaxChar() and (numGlobal or 0) >= MaxAcct() then
 				trace[#trace + 1] = { key = key, id = show, why = "macro places full: the plain item stays on this key" }
 				body = nil
 			end
@@ -1079,16 +1208,19 @@ function ns.ForeverKeyBlockBuild()
 			if def.cmd and def.cmd.label then
 				okN, nm = true, def.cmd.label
 			end
+			local plain = PlainBody(def, body)
 			occ[key] = {
 				-- label/iconTex (24 Nov 2026, Rob's Warlock): a pet command shows "Pet: Attack" with its own icon on the
 				-- picture, not the summon spell it needs (that made Summon Imp appear on Ctrl-1, Ctrl-2 and Ctrl-3).
-				spell = { id = show, name = okN and nm or nil, macroName = MacroName(key), macroKey = key, spellIds = ids,
-					label = def.cmd and def.cmd.label or nil,
+				-- 2 Dec 2026: a plain key has no macroName, so KeyBlock places the spell itself (want.kind "spell").
+				spell = { id = show, name = okN and nm or nil, macroName = (not plain) and MacroName(key) or nil,
+					macroKey = key, spellIds = ids, label = def.cmd and def.cmd.label or nil,
 					iconTex = def.cmd and def.cmd.icon and ("Interface\\Icons\\" .. def.cmd.icon) or nil },
 				-- 12 x 4 (24 Nov 2026): the research's own reason per key, shown by /mh block why.
 				why = (cls.twelve and type(def.why) == "string") and ("12x4: " .. def.why) or "Forever macro",
 			}
-			trace[#trace + 1] = { key = key, id = show, why = "Forever macro: " .. body:gsub("\n", " ") }
+			trace[#trace + 1] = { key = key, id = show, why = (plain and "Forever spell (no choice, no macro): "
+				or "Forever macro: ") .. body:gsub("\n", " ") }
 		end
 	end
 	-- /mh block why: what the talent gate decided this build (24 Nov 2026), so a skipped Mortal Strike is visible.
