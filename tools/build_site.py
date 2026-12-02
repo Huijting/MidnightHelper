@@ -518,6 +518,7 @@ SKIP_ARTICLES = {
 # same date for the daily tip.
 PATCH_LIVE = {
     120105: datetime.date(2026, 10, 14),  # 12.1.5: 13 Oct US, 14 Oct EU
+    120107: datetime.date(2026, 12, 2),  # 12.1.7: 1 Dec US, 2 Dec EU (site chat 2 Dec: two articles were still held back)
 }
 
 
