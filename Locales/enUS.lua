@@ -8658,7 +8658,22 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_TREMOR_FMT = "Enemies that fear, charm or put to sleep? %s (%s) first: every 4 seconds it frees you and your group from those, for 5 minutes.",
 	FHOWTO_EARLY_GROUND_FMT = "An enemy casting spells at you or your group? %s (%s): it catches one every 10 seconds for 45 seconds (not area spells).",
 	FHOWTO_EARLY_PURGE_FMT = "A magic buff on an enemy? %s (%s) takes it off.",
-	FHOWTO_EARLY_COIL_FMT = "An enemy on you, and you need health? %s (%s): it runs away in horror for 3 seconds, and you get health back.",
+	-- 2 Dec 2026 (stack a rest: CC and other fight buttons, Opus A + Opus B, B over A; Rob via Sparring: "Ik volg jouw
+	-- advies"). MOCK: names = Taunt, then Mocking Blow and its key, after = Battle Stance, Defensive Stance.
+	-- POUNCE: after = Ravage, Shred.
+	FHOWTO_EARLY_SHEEP_FMT = "A second enemy, a Beast or a Humanoid? %s (%s) on it, then fight the first. Any damage wakes it, also your area spells. In a group: only on the enemy the group marks.",
+	FHOWTO_EARLY_KIDNEY_FMT = "A dangerous enemy, or you need to get away? %s (%s) instead of a damage finisher: a stun of 1 second per combo point (one more from level 50).",
+	FHOWTO_EARLY_GOUGE_FMT = "Enemy casting, or you need a few seconds? %s (%s): it stops for 4 seconds, but only if it faces you. Any damage breaks it, also your bleeds and poisons.",
+	FHOWTO_EARLY_BLIND_FMT = "In trouble, or need to bandage in a fight? %s (%s): the enemy wanders off for up to 10 seconds. Any damage wakes it, also your bleeds and poisons.",
+	FHOWTO_EARLY_FTRAP_FMT = "A second enemy coming at you? %s (%s) at your feet before it arrives: the first enemy to step on it is frozen for 10 seconds or more. Any damage breaks it, also from your pet. In a group: only for the enemy the group picks.",
+	FHOWTO_EARLY_ROOTS_FMT = "A second enemy, or one you want to keep away? %s (%s) on it while it is still away from you: it cannot move or hit you from there (it can still cast). Damage can break it.",
+	FHOWTO_EARLY_POUNCE_FMT = "A caster, or an enemy you want stopped? %s (%s) from Prowl, behind it: a 2-second stun and a bleed. For damage, %s or %s opens better.",
+	FHOWTO_EARLY_MOCK_FMT = "Enemy runs to someone else and %s is not ready or missed? %s (%s) only works in %s: switch, press it, then back to %s. It holds the enemy for 6 seconds: hit it hard meanwhile.",
+	FHOWTO_EARLY_INTERCEPT_FMT = "In a fight, enemy 8 to 25 yards away, running off or casting? %s (%s): you charge it and stun it for 3 seconds.",
+	FHOWTO_EARLY_RECK_FMT = "A boss or a very hard fight? %s (%s): for 15 seconds you crit far more often and cannot be feared, but you take 20%% more damage. Cooldown 30 minutes.",
+	FHOWTO_EARLY_VEMBRACE_FMT = "Hard fight, or in a group? %s (%s) on the enemy: for 30 seconds your Shadow damage heals you, and your group a little. Put it back when it runs out.",
+	FHOWTO_EARLY_STONECLAW_FMT = "A second enemy on you? %s (%s): enemies near it attack the totem until it breaks (15 seconds at most). It replaces your other Earth totem.",
+	FHOWTO_EARLY_COIL_FMT ="An enemy on you, and you need health? %s (%s): it runs away in horror for 3 seconds, and you get health back.",
 	FHOWTO_EARLY_SOLOB_FMT = "Alone, nobody to heal? %s, then finish with your wand.",
 	-- 30 Nov 2026 (Shaman check A+B, Rob's standing yes via Sparring): ForeverHowToPlay.lua EarlyBlock / LearnNow.
 	FHOWTO_EARLY_SOLOSH_FMT = "Alone, nobody to heal? %s.",

@@ -30,6 +30,10 @@ staat in de code, niet in een tabel). De controle: 207 → 178. De telling hiero
 Nieuw zichtbaar (niet in de telling hieronder): Study (6, alle rassen: c), Bear Form en Cat Form (vormknoppen: d,
 staan ze in het paneel?), Teleport: Orgrimmar en Teleport: Stormwind (c).
 
+✅ **2 dec (later), Rob: *"Ik volg jouw advies"*:** de rest van a GEBOUWD (Polymorph, Freezing Trap, Kidney Shot, Gouge,
+Blind, Entangling Roots, Pounce, Hamstring, Mocking Blow, Intercept, Recklessness, Vampiric Embrace, Stoneclaw Totem).
+Niet: Magma Totem (staat al als tip op Searing Totem in de rij voor meer vijanden). Stapel a is daarmee op.
+
 ## Telling per class
 
 | Class | a | b | c | d | totaal |

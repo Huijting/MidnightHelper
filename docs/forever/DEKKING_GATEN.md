@@ -39,32 +39,32 @@ Niet met de hand bewerken: `run forever_coverage --write` maakt dit opnieuw. Con
 ### Windshaper Skyborne (96) — 0 niet uitgelegd, 4 niet in Wat druk je in
 - niet in Wat druk je in: Skysight (1), Walk on Air (1), Comprehend Scroll (6), Study (6)
 
-## Per class (165)
+## Per class (151)
 
-### DRUID — 0 niet uitgelegd, 17 niet in Wat druk je in
-- niet in Wat druk je in: Entangling Roots (8), Bear Form (10), Nature's Grasp (10), Teleport: Moonglade (10), Revive (12), Aquatic Form (16), Hibernate (18), Cat Form (20), Soothe Animal (22), Dash (26), Challenging Roar (28), Cower (28), Travel Form (30), Track Humanoids (32), Pounce (36), Dire Bear Form (40), Moonkin Form (40)
+### DRUID — 0 niet uitgelegd, 15 niet in Wat druk je in
+- niet in Wat druk je in: Bear Form (10), Nature's Grasp (10), Teleport: Moonglade (10), Revive (12), Aquatic Form (16), Hibernate (18), Cat Form (20), Soothe Animal (22), Dash (26), Challenging Roar (28), Cower (28), Travel Form (30), Track Humanoids (32), Dire Bear Form (40), Moonkin Form (40)
 
-### HUNTER — 0 niet uitgelegd, 26 niet in Wat druk je in
-- niet in Wat druk je in: Track Beasts (1), Beast Training (10), Call Pet (10), Dismiss Pet (10), Feed Pet (10), Revive Pet (10), Track Humanoids (10), Distracting Shot (12), Eagle Eye (14), Eyes of the Beast (14), Scare Beast (14), Track Undead (18), Aspect of the Cheetah (20), Freezing Trap (20), Scorpid Sting (22), Beast Lore (24), Track Hidden (24), Track Elementals (26), Frost Trap (28), Flare (32), Track Demons (32), Viper Sting (36), Aspect of the Pack (40), Track Giants (40), Aspect of the Wild (46), Track Dragonkin (50)
+### HUNTER — 0 niet uitgelegd, 25 niet in Wat druk je in
+- niet in Wat druk je in: Track Beasts (1), Beast Training (10), Call Pet (10), Dismiss Pet (10), Feed Pet (10), Revive Pet (10), Track Humanoids (10), Distracting Shot (12), Eagle Eye (14), Eyes of the Beast (14), Scare Beast (14), Track Undead (18), Aspect of the Cheetah (20), Scorpid Sting (22), Beast Lore (24), Track Hidden (24), Track Elementals (26), Frost Trap (28), Flare (32), Track Demons (32), Viper Sting (36), Aspect of the Pack (40), Track Giants (40), Aspect of the Wild (46), Track Dragonkin (50)
 
-### MAGE — 0 niet uitgelegd, 26 niet in Wat druk je in
-- niet in Wat druk je in: Cold Snap (1), Conjure Water (4), Comprehend Scroll (6), Conjure Food (6), Polymorph (8), Dampen Magic (12), Slow Fall (12), Amplify Magic (18), Mana Shield (20), Teleport: Ironforge (20), Teleport: Orgrimmar (20), Teleport: Stormwind (20), Teleport: Undercity (20), Conjure Mana Agate (28), Teleport: Darnassus (30), Teleport: Thunder Bluff (30), Conjure Mana Jade (38), Frostfire Bolt (40), Portal: Ironforge (40), Portal: Orgrimmar (40), Portal: Stormwind (40), Portal: Undercity (40), Conjure Mana Citrine (48), Portal: Darnassus (50), Portal: Thunder Bluff (50), Conjure Mana Ruby (58)
+### MAGE — 0 niet uitgelegd, 25 niet in Wat druk je in
+- niet in Wat druk je in: Cold Snap (1), Conjure Water (4), Comprehend Scroll (6), Conjure Food (6), Dampen Magic (12), Slow Fall (12), Amplify Magic (18), Mana Shield (20), Teleport: Ironforge (20), Teleport: Orgrimmar (20), Teleport: Stormwind (20), Teleport: Undercity (20), Conjure Mana Agate (28), Teleport: Darnassus (30), Teleport: Thunder Bluff (30), Conjure Mana Jade (38), Frostfire Bolt (40), Portal: Ironforge (40), Portal: Orgrimmar (40), Portal: Stormwind (40), Portal: Undercity (40), Conjure Mana Citrine (48), Portal: Darnassus (50), Portal: Thunder Bluff (50), Conjure Mana Ruby (58)
 
 ### PALADIN — 0 niet uitgelegd, 16 niet in Wat druk je in
 - niet in Wat druk je in: Seal of the Crusader (6), Redemption (12), Seal of Justice (22), Turn Undead (24), Shadow Resistance Aura (28), Divine Intervention (30), Seal of Light (30), Frost Resistance Aura (32), Fire Resistance Aura (36), Seal of Wisdom (38), Summon Warhorse (40), Blessing of Sacrifice (46), Holy Wrath (50), Greater Blessing of Might (52), Greater Blessing of Wisdom (54), Greater Blessing of Kings (60)
 
-### PRIEST — 0 niet uitgelegd, 12 niet in Wat druk je in
-- niet in Wat druk je in: Resurrection (10), Fear Ward (20), Mind Soothe (20), Shackle Undead (20), Mind Vision (22), Mana Burn (24), Divine Spirit (30), Mind Control (30), Shadow Protection (30), Vampiric Embrace (30), Levitate (34), Prayer of Spirit (60)
+### PRIEST — 0 niet uitgelegd, 11 niet in Wat druk je in
+- niet in Wat druk je in: Resurrection (10), Fear Ward (20), Mind Soothe (20), Shackle Undead (20), Mind Vision (22), Mana Burn (24), Divine Spirit (30), Mind Control (30), Shadow Protection (30), Levitate (34), Prayer of Spirit (60)
 
-### ROGUE — 0 niet uitgelegd, 15 niet in Wat druk je in
-- niet in Wat druk je in: Pick Lock (1), Pick Pocket (4), Gouge (6), Expose Armor (14), Feint (16), Crippling Poison (20), Distract (22), Mind-numbing Poison (24), Instant Poison (28), Deadly Poison (30), Disarm Trap (30), Kidney Shot (30), Wound Poison (32), Blind (34), Blinding Powder (34)
+### ROGUE — 0 niet uitgelegd, 12 niet in Wat druk je in
+- niet in Wat druk je in: Pick Lock (1), Pick Pocket (4), Expose Armor (14), Feint (16), Crippling Poison (20), Distract (22), Mind-numbing Poison (24), Instant Poison (28), Deadly Poison (30), Disarm Trap (30), Wound Poison (32), Blinding Powder (34)
 
-### SHAMAN — 0 niet uitgelegd, 25 niet in Wat druk je in
-- niet in Wat druk je in: Stoneclaw Totem (8), Strength of Earth Totem (10), Ancestral Spirit (12), Frostbrand Weapon (20), Ghost Wolf (20), Totemic Recall (20), Poison Cleansing Totem (22), Totemic Call (22), Water Breathing (22), Frost Resistance Totem (24), Far Sight (26), Magma Totem (26), Mana Spring Totem (26), Fire Resistance Totem (28), Flametongue Totem (28), Water Walking (28), Astral Recall (30), Call of the Ancestors (30), Nature Resistance Totem (30), Windfury Totem (32), Sentry Totem (34), Windwall Totem (36), Disease Cleansing Totem (38), Call of the Spirits (40), Grace of Air Totem (42)
+### SHAMAN — 0 niet uitgelegd, 23 niet in Wat druk je in
+- niet in Wat druk je in: Strength of Earth Totem (10), Ancestral Spirit (12), Frostbrand Weapon (20), Ghost Wolf (20), Totemic Recall (20), Poison Cleansing Totem (22), Totemic Call (22), Water Breathing (22), Frost Resistance Totem (24), Far Sight (26), Mana Spring Totem (26), Fire Resistance Totem (28), Flametongue Totem (28), Water Walking (28), Astral Recall (30), Call of the Ancestors (30), Nature Resistance Totem (30), Windfury Totem (32), Sentry Totem (34), Windwall Totem (36), Disease Cleansing Totem (38), Call of the Spirits (40), Grace of Air Totem (42)
 
 ### WARLOCK — 0 niet uitgelegd, 22 niet in Wat druk je in
 - niet in Wat druk je in: Curse of Weakness (4), Create Healthstone (10), Curse of Recklessness (14), Unending Breath (16), Create Soulstone (18), Curse of the Elements (20), Ritual of Summoning (20), Summon Incubus (20), Summon Succubus (20), Eye of Kilrogg (22), Drain Mana (24), Sense Demons (24), Curse of Tongues (26), Detect Invisibility (26), Banish (28), Create Firestone (28), Subjugate Demon (30), Summon Felhunter (30), Create Spellstone (36), Inferno (50), Bane of Doom (60), Ritual of Doom (60)
 
-### WARRIOR — 0 niet uitgelegd, 6 niet in Wat druk je in
-- niet in Wat druk je in: Hamstring (8), Mocking Blow (16), Disarm (18), Challenging Shout (26), Intercept (30), Recklessness (50)
+### WARRIOR — 0 niet uitgelegd, 2 niet in Wat druk je in
+- niet in Wat druk je in: Disarm (18), Challenging Shout (26)
 

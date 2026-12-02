@@ -25,6 +25,27 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 2 dec (nacht, later) — FOREVER crowd control en andere gevechtsknoppen in "When needed" (`/reload`)
+
+Waar: How you play → Wat druk je in (het paneel), onder "When needed".
+- [ ] Mage: "A second enemy, a Beast or a Humanoid? Polymorph …". Hunter (20+): "A second enemy coming at you? Freezing
+  Trap … at your feet".
+- [ ] Warrior: Arms/Fury "… Hamstring" met V; Prot GEEN Hamstring-regel (V is daar Disarm). Prot 16+ in een groep: de
+  Mocking Blow-regel ("… only works in Battle Stance: switch, press it, then back to Defensive Stance"); solo niet; Arms
+  nooit. Fury 30-35 geen Intercept/Recklessness; vanaf 36 Intercept, vanaf 50 Recklessness. Arms 50+: geen
+  Recklessness-regel.
+- [ ] Druid: Balance/Resto (8+) de Entangling Roots-regel; Bear/Cat niet. Cat 36+: de Pounce-regel ("from Prowl, behind
+  it … Ravage or Shred opens better").
+- [ ] Rogue: Kidney Shot (30+), Gouge (6+), Blind (34+) elk een eigen regel. Is het paneel te druk? Zeg het: dan gaat
+  Gouge er als eerste uit (advies B).
+- [ ] Priest Shadow: de Vampiric Embrace-regel zodra je het talent hebt. How you play zegt nu "25 or 30".
+- [ ] Shaman (8+): Stoneclaw Totem-regel, alleen met Earth Totem in je tassen.
+- [ ] MEETPUNTEN:
+  1. Mocking Blow midden in een gevecht: werkt "Battle Stance, F, Defensive Stance" vlot?
+  2. Entangling Roots op een caster-vijand: blijft hij casten terwijl hij vastzit? (De zin zegt "it can still cast".)
+  3. Rogue zonder richting, 30+: zie je de Kidney Shot-regel, en de Cheap Shot-regel nog?
+  4. Vampiric Embrace: op welk level staat de client het talent toe (25, 27 of 30)? En kun je hem in Shadowform casten?
+
 ## 2 dec (nacht) — FOREVER noodknoppen en dispels in "Wat druk je in" → "When needed" (`/reload`)
 
 Waar: How you play → Wat druk je in (het paneel), onder "When needed". De toets komt uit het blok.

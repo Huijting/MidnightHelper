@@ -365,7 +365,7 @@ Power Word: Shield (Z) on yourself. Shadow Word: Pain (2), Mind Blast (3), then 
 - 18: Dispel Magic on Shift-V. 20: Flash Heal on F2 (quick heal), Holy Fire on 4, Shackle Undead on Shift-Q, Devouring Plague on Shift-3, your race spell of level 20, Fear Ward (block D; every race; the next Fear on that friend fails; lasts 3 minutes, cooldown 3 minutes).
 - 30: Prayer of Healing on Shift-2 (heals your group), Mind Control on Shift-F (you control a humanoid enemy for up to 1 minute, only one not much above your level; it is a **channel**: it only lasts while you stand still and do nothing else; moving or casting stops it). 32: Shadow Word: Death on Shift-4, Abolish Disease on Shift-C (instead of Cure Disease). 34: Levitate on R (costs a Light Feather). 48: Prayer of Fortitude on Shift-X in a group (from a rare book, Codex: Prayer of Fortitude, not the trainer; other players can sell you the book; costs a Holy Candle).
 - Not needed to level, all on block D: 20: Mind Soothe: for 15 seconds a humanoid enemy only notices you when you come 10 yards closer than normal, so you can slip past it (rank 1 up to level 40, later ranks higher). 22: Mind Vision: for up to 1 minute you see through your target's eyes; it is a channel, so moving or casting stops it. 24: Mana Burn: a 3-second cast that takes mana from an enemy that has mana and hurts it for half as much; mostly a PvP spell. 30: Shadow Protection: one friend gets more Shadow resistance for 10 minutes; put it on before a fight with a lot of Shadow damage. 60: Prayer of Spirit: the Spirit buff of Divine Spirit for your whole group, for 1 hour; it costs a Sacred Candle, and you need Divine Spirit rank 4 (also at 60) first.
-- Talents: Mind Flay (takes over key 1), Holy Nova on Shift-1 and Inner Focus on F1, 20 at the earliest. Vampiric Embrace on Ctrl-3, 25. Penance on Shift-F1 and Silence on E (your **interrupt**: it stops an enemy's spell), 30. Power Infusion on Q, Shadowform on Ctrl-1, Prayer of Mending on Ctrl-2, 40.]] },
+- Talents: Mind Flay (takes over key 1), Holy Nova on Shift-1 and Inner Focus on F1, 20 at the earliest. Vampiric Embrace on Ctrl-3, 25 or 30. Penance on Shift-F1 and Silence on E (your **interrupt**: it stops an enemy's spell), 30. Power Infusion on Q, Shadowform on Ctrl-1, Prayer of Mending on Ctrl-2, 40.]] },
 		{ "Beginner mistakes", [[
 - Healing in Shadowform. No healing spell works in Shadowform. Leave it first: press Ctrl-1 again.
 - Missing Smite after you take Mind Flay. Once you know Mind Flay, key 1 casts Mind Flay, not Smite.
@@ -520,7 +520,7 @@ Before the fight, as a caster: Mark of the Wild (**Shift-X**) and Thorns (**Shif
 - 10: nothing new for this role (the cat comes at 20).
 - 20: Cat Form (**Ctrl-2**), Claw (**1**), Rip (**4**), Prowl (**Shift-R**) with the quest; Shred (**3**, from behind) at your trainer. Feral Charge (**E**, a talent): as a cat you leap behind the enemy. Omen of Clarity is passive: no key.
 - 30: Leader of the Pack (a talent). Before that: Rake (**2**) and Ferocious Bite (**X**) at 24, Dash (**R**) at 26, Cower (**F**) at 28.
-- 40: Shifting Power (**Q**, a talent): costs mana (more than half your base mana) and gives 40 Energy, cooldown 8 seconds, cat only. Before that: Ravage (block D) at 32, Pounce (**V**, from Prowl, a stun) at 36. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
+- 40: Shifting Power (**Q**, a talent): costs mana (more than half your base mana) and gives 40 Energy, cooldown 8 seconds, cat only. Before that: Ravage (block D) at 32, Pounce (**V**, from Prowl and behind the enemy, a stun) at 36. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
 - 50: stronger ranks of Ferocious Bite, Rip and Shred; nothing new for this role.
 - 60: stronger ranks again; nothing new for this role.
 **Beginner mistakes:**
@@ -2453,6 +2453,9 @@ local ORDER_EXTRA = {
 			{ "Feign Death", "FHOWTO_EARLY_TROUBLE_FMT" }, { "Deterrence", "FHOWTO_EARLY_TROUBLE_FMT" },
 			{ "Disengage", "FHOWTO_EARLY_AGGRO_FMT" }, { "Scatter Shot", "FHOWTO_EARLY_AGGRO_FMT" },
 			{ "Intimidation", "FHOWTO_EARLY_AGGRO_FMT" },
+			-- 2 Dec 2026 (stack a rest, Opus A + Opus B, B over A; Rob: "Ik volg jouw advies"): all traps share 30 s (DB2
+			-- Category 411); placed at your feet, also in a fight (DB2)
+			{ "Freezing Trap", "FHOWTO_EARLY_FTRAP_FMT" },
 			{ "Bestial Wrath", "FHOWTO_EARLY_STRONG_FMT" }, { "Rapid Fire", "FHOWTO_EARLY_STRONG_FMT" },
 			{ "Wing Clip", "FHOWTO_EARLY_RUNAWAY_FMT", band = 3 } } },
 	-- 30 Nov 2026 (Mage check A+B, Rob's standing yes via Sparring; ronde B's set D): Counterspell the interrupt (F2),
@@ -2462,7 +2465,9 @@ local ORDER_EXTRA = {
 	-- Ice Lance replaces Fire Blast in the row (shared 8 s cooldown, F7); its tooltip names Fire Blast as the finisher.
 	MAGE = { close = "Frost Nova", wand = "Shoot", wandKey = "FHOWTO_EARLY_WAND_PRI_FMT",
 		situ = { { "Ice Block", "FHOWTO_EARLY_TROUBLE_FMT", band = 3, pair = { "Blink", "FHOWTO_EARLY_TROUBLE2_FMT" } },
-			{ "Counterspell", "FHOWTO_EARLY_INTERRUPT_FMT" }, { "Evocation", "FHOWTO_EARLY_MANA_FMT" },
+			{ "Counterspell", "FHOWTO_EARLY_INTERRUPT_FMT" },
+			{ "Polymorph", "FHOWTO_EARLY_SHEEP_FMT" }, -- 2 Dec 2026 (stack a rest A+B): Beast/Humanoid/Critter (DB2 193)
+			{ "Evocation", "FHOWTO_EARLY_MANA_FMT" },
 			{ "Presence of Mind", "FHOWTO_EARLY_STRONG_FMT", pair = { "Arcane Power", "FHOWTO_EARLY_STRONG2_FMT" } },
 			{ "Combustion", "FHOWTO_EARLY_STRONG_FMT" },
 			-- 2 Dec 2026 (emergency buttons A+B): the wards share one 30 s cooldown (DB2 Category 56), two lines
@@ -2486,6 +2491,8 @@ local ORDER_EXTRA = {
 		situ = { { "Fade", "FHOWTO_EARLY_AGGRO_PRI_FMT" }, { "Silence", "FHOWTO_EARLY_INTERRUPT_FMT" },
 			{ "Inner Focus", "FHOWTO_EARLY_IFOCUS_FMT" }, { "Power Infusion", "FHOWTO_EARLY_PINF_FMT" },
 			{ "Shadow Word: Death", "FHOWTO_EARLY_SWDB_FMT", band = 3 },
+			-- 2 Dec 2026 (stack a rest A+B): a talent, so the line only shows once you have it; 30 s on the enemy
+			{ "Vampiric Embrace", "FHOWTO_EARLY_VEMBRACE_FMT" },
 			-- 2 Dec 2026 (emergency buttons A+B): every direction; DB2 lets the dispels work in Shadowform (mask 28).
 			-- Abolish/Cure Disease share key Shift-C: two items, the key's picture decides.
 			{ "Psychic Scream", "FHOWTO_EARLY_PANIC_FMT" },
@@ -2534,6 +2541,9 @@ local ORDER_EXTRA = {
 		{ "Starfire", "FHOWTO_EARLY_ECLIPSE_FMT", band = 1, names = { 408248, 5176 }, needs = 408248 }, -- Eclipse (talent), Wrath
 		{ "Feral Charge", "FHOWTO_EARLY_FAR_FMT", form = "bear" },
 		{ "Wrath", "FHOWTO_EARLY_SOLO_FMT", healer = true, soloOff = true, names = { 8921 } }, -- Moonfire
+		-- 2 Dec 2026 (stack a rest A+B): Roots only as a caster (in Bear Form V is Bash); no "one enemy at a time"
+		-- (Overgrowth makes it three, Wowhead 339)
+		{ "Entangling Roots", "FHOWTO_EARLY_ROOTS_FMT", caster = true },
 		-- 29 Nov 2026 (Rob: "swipe doen we eigenlijk alleen maar met 3 of meer"; GEMETEN Forever 779: "Swipe 3 nearby
 		-- enemies"): out of the Bear's row, its own line, only for the Bear role.
 		-- 30 Nov 2026 (Rob via Sparring: "Ja", replacing "3 of meer"): Swipe from TWO enemies, instead of Maul. Two research
@@ -2547,6 +2557,7 @@ local ORDER_EXTRA = {
 		-- the cat Faerie Fire is no step of the row (it stood right after Prowl when Shred was not bought yet) but a line:
 		-- after your opener. The bear keeps it as its pull (this skip is per form, see `skip` in EarlyBlock).
 		{ "Faerie Fire", "FHOWTO_EARLY_FF_CAT_FMT", form = "cat" },
+		{ "Pounce", "FHOWTO_EARLY_POUNCE_FMT", form = "cat", after = { 6785, 5221 } }, -- Ravage, Shred (stack a rest A+B)
 		-- 2 Dec 2026 (emergency buttons A+B): Barkskin in every form (physical damage only); Tranquility for the healer
 		-- in a group; Rebirth in a group (30 min, a seed); poison/curse as a caster (Moonkin/Tree too; in Bear/Cat those
 		-- keys do nothing). Frenzied Regeneration already has the Bear's "Low on health?" line.
@@ -2567,8 +2578,13 @@ local ORDER_EXTRA = {
 		{ "Garrote", "FHOWTO_EARLY_GARROTE_FMT", band = 1 }, { "Garrote", "FHOWTO_EARLY_GARROTE_FMT", band = 2 },
 		{ "Garrote", "FHOWTO_EARLY_GARROTE_SUB_FMT", band = 3, after = { 14082 } }, -- Dirty Deeds (esMX differs: client name)
 		{ "Ambush", "FHOWTO_EARLY_AMBUSH_FMT", band = 1 },
-		{ "Cheap Shot", "FHOWTO_EARLY_CHEAPSHOT_FMT" }, { "Sap", "FHOWTO_EARLY_SAP_FMT" },
-		{ "Kick", "FHOWTO_EARLY_INTERRUPT_FMT" }, { "Vanish", "FHOWTO_EARLY_TROUBLE_FMT" },
+		{ "Cheap Shot", "FHOWTO_EARLY_CHEAPSHOT_FMT" },
+		-- 2 Dec 2026 (stack a rest A+B): Kidney Shot, Gouge, Blind as their own lines; no pair with Cheap Shot (a Rogue
+		-- whose text does not name Cheap Shot would get the Cheap Shot sentence with Kidney Shot in it)
+		{ "Kidney Shot", "FHOWTO_EARLY_KIDNEY_FMT" },
+		{ "Sap", "FHOWTO_EARLY_SAP_FMT" },
+		{ "Kick", "FHOWTO_EARLY_INTERRUPT_FMT" }, { "Gouge", "FHOWTO_EARLY_GOUGE_FMT" },
+		{ "Vanish", "FHOWTO_EARLY_TROUBLE_FMT" }, { "Blind", "FHOWTO_EARLY_BLIND_FMT" },
 		{ "Adrenaline Rush", "FHOWTO_EARLY_STRONG_FMT" },
 		{ "Preparation", "FHOWTO_EARLY_PREP_FMT", names = { 1856, 5277 } }, -- Vanish, Evasion
 		{ "Cold Blood", "FHOWTO_EARLY_COLDBLOOD_FMT", after = { 2098 } }, -- Eviscerate
@@ -2596,6 +2612,7 @@ local ORDER_EXTRA = {
 			{ "Mana Tide Totem", "FHOWTO_EARLY_MANA_FMT" },
 			-- 2 Dec 2026 (emergency buttons A+B): Tremor pulses every 4 s (DB2), Grounding one spell per 10 s; both need
 			-- their Totem item (K). Purge has no key on 12 x 4 (keys12), so liveD.
+			{ "Stoneclaw Totem", "FHOWTO_EARLY_STONECLAW_FMT" }, -- stack a rest A+B: same Earth slot as Stoneskin (DB2)
 			{ "Tremor Totem", "FHOWTO_EARLY_TREMOR_FMT" }, { "Grounding Totem", "FHOWTO_EARLY_GROUND_FMT" },
 			{ "Purge", "FHOWTO_EARLY_PURGE_FMT", liveD = true } } },
 	-- 30 Nov 2026 (Warrior check A+B, Rob via Sparring: "Ik volg uiteraard weer jouw advies"): noform = not for a role in
@@ -2605,11 +2622,16 @@ local ORDER_EXTRA = {
 	-- Berserker only); Death Wish and Reckless Swings situations, not steps (F1, N3); Spearing Strike a line (T4).
 	WARRIOR = { situ = { { "Thunder Clap", "FHOWTO_EARLY_AOE_FMT", noform = "berserker" },
 		{ "Taunt", "FHOWTO_EARLY_TAUNT_FMT", form = "defensive" },
+		-- 2 Dec 2026 (stack a rest A+B): Mocking Blow only works in Battle Stance; the tank's back-up taunt, in a group
+		{ "Mocking Blow", "FHOWTO_EARLY_MOCK_FMT", form = "defensive", group = true, names = { 355 }, after = { 2457, 71 } }, -- Taunt; Battle, Defensive Stance
 		{ "Victory Rush", "FHOWTO_EARLY_AFTERKILL_FMT" },
 		{ "Execute", "FHOWTO_EARLY_EXECUTE_FMT", noform = "defensive" },
+		{ "Hamstring", "FHOWTO_EARLY_RUNAWAY_FMT", noform = "defensive" }, -- stack a rest A+B (Prot: V is Disarm)
 		{ "Shield Bash", "FHOWTO_EARLY_INTERRUPT_FMT", form = "defensive" },
 		{ "Pummel", "FHOWTO_EARLY_INTERRUPT_FMT", form = "berserker" },
+		{ "Intercept", "FHOWTO_EARLY_INTERCEPT_FMT", form = "berserker" }, -- stack a rest A+B: 3 s stun, also in a fight
 		{ "Death Wish", "FHOWTO_EARLY_STRONG_FMT" },
+		{ "Recklessness", "FHOWTO_EARLY_RECK_FMT", form = "berserker" }, -- stack a rest A+B: 30 min, +20% damage taken
 		{ "Reckless Swings", "FHOWTO_EARLY_RAGEHEALTH_FMT" },
 		{ "Spearing Strike", "FHOWTO_EARLY_GIANT_FMT", form = "battle" },
 		-- 2 Dec 2026 (emergency buttons, Sonnet-A + Opus-B, B over A; Rob: "Ja begin met de nood knoppen"): DB2 71139
@@ -4090,7 +4112,9 @@ local function EarlyBlock(token, opt)
 			-- s.liveD (2 Dec 2026, emergency buttons A+B): a spell with no key on every block style (the Shaman's Purge
 			-- on 12 x 4) falls back like RACE_SITU does: your bars, or "block D". Only on single-name items (a two-name
 			-- key would give its other, older rank a second line).
-			if not k and s.liveD and SituShown(s) and not aoeSkip[s[1]] and ns.ForeverKnownSpell then
+			-- (the same Totem-item rule as K: a totem without its item is no line, also not via block D)
+			if not k and s.liveD and SituShown(s) and not aoeSkip[s[1]] and ns.ForeverKnownSpell
+				and not (token == "SHAMAN" and TOTEM_ITEM[s[1]] and not HasTotemItem(TOTEM_ITEM[s[1]])) then
 				local okK, id = pcall(ns.ForeverKnownSpell, s[1])
 				if okK and id then
 					local okN, nm = pcall(C_Spell.GetSpellName, id)

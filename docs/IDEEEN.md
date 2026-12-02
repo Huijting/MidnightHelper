@@ -33,6 +33,8 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 ### Forever: noodknoppen en dispels in "Wat druk je in" (2 dec) — ✅ JA (Rob: "Ja begin met de nood knoppen"), GEBOUWD 2 dec, wacht op test
 - 29 spells uit stapel a van `docs/forever/WTP_SORTERING.md` als "When needed"-regels; A Sonnet + B Opus + B over A.
   Test: TESTLIJST "2 dec (nacht) — noodknoppen". Nog te kiezen: CC, de rest van a, b, d.
+- Rest van a (CC + 9 andere): ✅ JA (Rob: "Ik volg jouw advies"), GEBOUWD 2 dec (13; Magma Totem niet). Test: TESTLIJST
+  "2 dec (nacht, later)". Nog te kiezen: b en d.
 
 ### Coreway-campagne: startplek + Folio stap 6 route (2 dec) — ✅ JA (Rob: "mee in deze release"), GEBOUWD 2 dec, wacht op test
 - Bron: Rob mat Shift-J → Suggested Content; Sparring 02-12 gaf de route (Zygor). Home: Lor'themar + Shift-J + routeknop;

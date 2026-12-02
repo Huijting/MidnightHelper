@@ -91,7 +91,9 @@ def strip_comments(text):
 
 # Spells whose What to press line the CODE builds, not a table (GEMETEN in ForeverHowToPlay.lua): the Bear's "Low on
 # health?" line uses Frenzied Regeneration from 36 (EarlyBlock, `formBy["Frenzied Regeneration"]`).
-CODE_PANEL = {"DRUID": ["Frenzied Regeneration"]}
+# The Shaman's Magma Totem is the tooltip on Searing Totem in the row for more enemies (FHOWTO_EARLY_MAGMA_TIP_FMT,
+# EarlyBlock tips; A+B 2 Dec 2026: that covers it, no own line).
+CODE_PANEL = {"DRUID": ["Frenzied Regeneration"], "SHAMAN": ["Magma Totem"]}
 
 
 def class_segments(text):

@@ -38,6 +38,16 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
   (gevechtsknop), b 26 (aan laten staan), c 93 (geen gevechtsknop; data-vlag "niet in gevecht" bevestigt een deel), d 47
   (twijfel). Blinde vlek forever_coverage: Flametongue/Frostbrand Weapon en Mage Armor staan al in KEEP_ON. Niets
   gebouwd; Rob kiest.
+- Rob: *"Ik volg jouw advies en die 3 testjes, is dat niet online te vinden dan?"* → (1) online: Blessing of Freedom
+  (haalt bestaande root weg) en Rebirth (Moonkin blijft, Bear/Cat niet) BESLIST, van de TESTLIJST (1b2fc99); Berserker
+  Rage tijdens fear blijft meetpunt. (2) Rest van stapel a (14), A én B op Opus (Sonnet te zwak voor tactiek):
+  **Opus-A: 2 F, 1 ernstig** (Roots "één vijand tegelijk": fout met Overgrowth). Gebouwd 13 regels (Polymorph, Freezing
+  Trap, Kidney Shot, Gouge, Blind, Roots, Pounce, Hamstring, Mocking Blow [tank, groep], Intercept, Recklessness,
+  Vampiric Embrace, Stoneclaw), 12 nieuwe FMT-keys (7 talen); Magma Totem niet (tip op Searing Totem dekt hem). Priest
+  r.368 "25" → "25 or 30" (gelijk aan r.767), Pounce "and behind the enemy". liveD-terugval controleert nu ook het
+  Totem-item (A vond het gat). Rapporten `Tools\verhuizing\stapel-a-rest-*`. Rogue: als het paneel te druk is, gaat Gouge
+  eerst weg (advies B). Stapel a is daarmee op (behalve Magma); b en d wachten op Rob. Dekking 192 → 178 (GEMETEN;
+Magma Totem in CODE_PANEL: zijn tip op Searing Totem staat in het paneel).
 - Rob: *"Ja begin met de nood knoppen"* → stapel a uit WTP_SORTERING: 29 noodknoppen/dispels (8 classes) als "When
   needed"-regels (ORDER_EXTRA situ). Ronde A = mh-research op Sonnet, B = Opus los, B over A
   (`Tools\verhuizing\noodknoppen-{opdracht,A,B,B-over-A}-02-12.md`). **Sonnet-A: 5 F, 3 ernstig** (Purge onzichtbaar op
