@@ -39,7 +39,7 @@ Niet met de hand bewerken: `run forever_coverage --write` maakt dit opnieuw. Con
 ### Windshaper Skyborne (96) — 0 niet uitgelegd, 3 niet in Wat druk je in
 - niet in Wat druk je in: Skysight (1), Walk on Air (1), Comprehend Scroll (6)
 
-## Per class (197)
+## Per class (195)
 
 ### DRUID — 3 niet uitgelegd, 20 niet in Wat druk je in
 - niet uitgelegd: Berserk (1, talent), Soothe Animal (22, trainer), Track Humanoids (32, trainer)
@@ -49,9 +49,8 @@ Niet met de hand bewerken: `run forever_coverage --write` maakt dit opnieuw. Con
 - niet uitgelegd: Track Humanoids (10, trainer), Eagle Eye (14, trainer), Eyes of the Beast (14, trainer), Track Undead (18, trainer), Scorpid Sting (22, trainer), Beast Lore (24, trainer), Track Hidden (24, trainer), Track Elementals (26, trainer), Frost Trap (28, trainer), Flare (32, trainer), Track Demons (32, trainer), Viper Sting (36, trainer), Aspect of the Pack (40, trainer), Track Giants (40, trainer), Aspect of the Wild (46, trainer), Track Dragonkin (50, trainer)
 - niet in Wat druk je in: Track Beasts (1), Beast Training (10), Call Pet (10), Dismiss Pet (10), Feed Pet (10), Revive Pet (10), Distracting Shot (12), Scare Beast (14), Aspect of the Cheetah (20), Freezing Trap (20)
 
-### MAGE — 17 niet uitgelegd, 13 niet in Wat druk je in
-- niet uitgelegd: Dampen Magic (12, trainer), Amplify Magic (18, trainer), Teleport: Ironforge (20, trainer), Teleport: Orgrimmar (20, trainer), Teleport: Stormwind (20, trainer), Teleport: Undercity (20, trainer), Teleport: Darnassus (30, trainer), Teleport: Thunder Bluff (30, trainer), Conjure Mana Jade (38, trainer), Portal: Ironforge (40, trainer), Portal: Orgrimmar (40, trainer), Portal: Stormwind (40, trainer), Portal: Undercity (40, trainer), Conjure Mana Citrine (48, trainer), Portal: Darnassus (50, trainer), Portal: Thunder Bluff (50, trainer), Conjure Mana Ruby (58, trainer)
-- niet in Wat druk je in: Cold Snap (1), Conjure Water (4), Comprehend Scroll (6), Conjure Food (6), Polymorph (8), Slow Fall (12), Remove Lesser Curse (18), Fire Ward (20), Mana Shield (20), Frost Ward (22), Conjure Mana Agate (28), Mage Armor (34), Frostfire Bolt (40)
+### MAGE — 0 niet uitgelegd, 28 niet in Wat druk je in
+- niet in Wat druk je in: Cold Snap (1), Conjure Water (4), Comprehend Scroll (6), Conjure Food (6), Polymorph (8), Dampen Magic (12), Slow Fall (12), Amplify Magic (18), Remove Lesser Curse (18), Fire Ward (20), Mana Shield (20), Teleport: Ironforge (20), Teleport: Undercity (20), Frost Ward (22), Conjure Mana Agate (28), Teleport: Darnassus (30), Teleport: Thunder Bluff (30), Mage Armor (34), Conjure Mana Jade (38), Frostfire Bolt (40), Portal: Ironforge (40), Portal: Orgrimmar (40), Portal: Stormwind (40), Portal: Undercity (40), Conjure Mana Citrine (48), Portal: Darnassus (50), Portal: Thunder Bluff (50), Conjure Mana Ruby (58)
 
 ### PALADIN — 5 niet uitgelegd, 15 niet in Wat druk je in
 - niet uitgelegd: Shadow Resistance Aura (28, trainer), Frost Resistance Aura (32, trainer), Fire Resistance Aura (36, trainer), Summon Warhorse (40, quest), Greater Blessing of Wisdom (54, trainer)

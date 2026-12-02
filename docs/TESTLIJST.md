@@ -25,6 +25,17 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 2 dec (middag na release) — FOREVER Mage: teleports, portals, Dampen/Amplify, mana-gems (`/reload`)
+
+- [ ] Een Mage → How you play → What comes later: een regel over Dampen Magic (12) en Amplify Magic (18); bij 20 de
+  12 teleports/portals bij naam (Alliance/Horde), runen en prijs, "group clicks the portal", "not in a fight"; bij 28
+  de gems Jade/Citrine/Ruby, één van elk, 2 minuten gedeelde cooldown.
+- [ ] MEETPUNTEN (niet gemeten, staan NIET als feit in de tekst behalve waar genoemd):
+  - Haalt Amplify Magic je Dampen Magic weg (en andersom)?
+  - Kun je Dampen/Amplify op jezelf casten zonder groep? (de tekst zegt "on yourself or someone in your group")
+  - Kun je een Mana Agate én een Mana Jade tegelijk in je tas hebben? Na het gebruik van de ene: wacht de andere 2 minuten?
+  - Met de Legacy-perk Reagent Economy: kost een teleport dan nog een rune?
+
 ## 2 dec (nacht) — Coreway-campagne: startplek + Folio stap 6 (`/reload`, 12.1.7)
 
 - [x] (Rob 2 dec: 0/14 nieuw char, 5/14 Paladin) DERDE RONDE: in het campagneblok staat nu ook "Done on this character: n/14 quests" (op je char die al begon

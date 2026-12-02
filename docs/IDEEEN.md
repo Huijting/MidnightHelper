@@ -26,6 +26,10 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever: dekkingsgaten uitleggen, per klasse (2 dec) — ✅ JA (Rob: "Begin nu maar met het testen." en "ja, maak ze maar af"), BEZIG
+- Werkwijze: ronde A mh-research op Sonnet, ronde B Opus los, dan B over A; alleen A+B-feiten. Volgorde Mage (GEBOUWD
+  2 dec), Hunter, Shaman, dan Priest+Warlock+Paladin+Druid+Rogue. "Niet in Wat druk je in" (146) is een aparte keuze.
+
 ### Coreway-campagne: startplek + Folio stap 6 route (2 dec) — ✅ JA (Rob: "mee in deze release"), GEBOUWD 2 dec, wacht op test
 - Bron: Rob mat Shift-J → Suggested Content; Sparring 02-12 gaf de route (Zygor). Home: Lor'themar + Shift-J + routeknop;
   Folio stap 6: Missive → Umbric → Rommath → campagne → Orb + quest naar Rommath. Test: TESTLIJST "2 dec (nacht)".

@@ -18,6 +18,14 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
   Rob: *"Ja, de tekst is goed."* (na herstart werkte alles) → twee alinea's (excuus macro's + "who we are") letterlijk
   bovenaan RELEASE_NOTES.md = docs/CURSEFORGE_5.15.0.md, en `docs/CF_COMMENT_5.15.0.md` als CF-reactie. Geen nieuwe
   tag: **Rob plakt zelf** in de changelog van 9968193 én 9968207, en de reactie.
+- 🧪 **Proef dekkingsgaten met Sonnet** (Rob: *"Begin nu maar met het testen."*): Mage, 17 spells. Ronde A =
+  mh-research op Sonnet (model-override, agentbestand ongewijzigd), B = Opus los, daarna B over A. Uitslag: **A 5 F
+  (1 ernstig: "walk through" i.p.v. klikken) + 8 T klein**; alle feiten (id's, levels, runen, prijzen, getallen) A+B
+  gelijk. Advies aan Sparring: doorgaan met Sonnet-A zolang B Opus blijft. Rapporten `Tools\verhuizing\magegaten-*`.
+  Gebouwd: Mage "What comes later" (Dampen/Amplify, 12 teleports/portals bij naam, gems) + 7 vertalingen (mh-writer,
+  clientnamen gemeten). Meetpunten op TESTLIJST. NIET in een release; releasepoort geldt.
+- ⚠️ Site: `tools/build_site.py` PATCH_LIVE kreeg 120107 (cf5a3e5). De nachtbouw van de site draait uit de TAG, dus
+  CODEX_TT6/LOREWALK komen pas met de VOLGENDE release-tag op /guides/ (site-chat GEMETEN).
 - TESTLIJST: Rob 2 dec: Show the way naar Lor'themar werkt; Missive WAS nodig; Spaanse client niet testbaar.
 
 - ✅ Mini-ronde A+B op ededef3..56ae9b2 (releasepoort; rapporten `Tools\verhuizing\controleronde-delta-02-12-avond.md`
