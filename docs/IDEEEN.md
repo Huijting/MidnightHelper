@@ -26,6 +26,14 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever: ras-spells in "Wat druk je in" (2 dec) — 🔎 ONDERZOCHT, bouwen pas NA de release
+- Bron: dekkingscontrole (Berserking op Shift-E, nergens "wanneer"); Rob via Sparring 02-12: *"Hij mag ze uitzoeken, maar
+  nog niet in de MH zetten, in ieder geval niet in de release."*
+- Voorstel + twee rondes: `C:\Users\RobHu\Tools\verhuizing\rasspells-voorstel-02-12.md` (A en B ernaast). 11 gevechts-
+  knoppen, 2 na-het-gevecht, 6 geen knop; ontwerpvraag: één ras-toets (Shift-E) → sommige racials krijgen nooit een regel.
+- Mogelijke fouten in bestaande "Your race"-teksten (FRACE_GNO_1 zeker; Eureka!/Shield, Cultivation, Innervate te meten).
+- Spel: F. Voor wie: N (AFGELEID).
+
 ### Talebound: iets voor dat character bouwen (2 dec) — ⏸️ LATER (Rob)
 - Bron: Rob maakte een Talebound-character en besliste, letterlijk via Sparring 02-12: *"We gaan er niks voor maken, want
   ik word al gek van onze Forever. Ik heb ook geen idee of hier errors voor überhaupt zijn, dus laten we dat maar lekker

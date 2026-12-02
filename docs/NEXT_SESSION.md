@@ -16,6 +16,8 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
   ONDER 40 de eerlijke zin (FTALENT_HEAL_NOORDER, niet meer de belofte van FTALENT_HEAL_LEVEL); Fire stap 5 "Blast Wave
   … while the enemy is still right next to you" (8 packs); frFR "tu vois"; es/fr/pt "camino/voie/caminho". Niet
   aangepast: "toets I" (Rob GEMETEN), "gratis t/m 10" (Blizzard-code + Rob), "één gids" (rapport Warlock A T8).
+- 🔎 Ras-spells in "Wat druk je in": ONDERZOCHT (A+B), NIETS gebouwd (Rob: *"nog niet in de MH zetten, in ieder geval
+  niet in de release"*). Voorstel: `C:\Users\RobHu\Tools\verhuizing\rasspells-voorstel-02-12.md`; IDEEEN.md.
 - ⏸️ Talebound: NIETS voor bouwen (Rob: *"We gaan er niks voor maken … Ik kom op terug, maar op dit moment zeker niet."*);
   IDEEEN.md "Talebound … LATER".
 
