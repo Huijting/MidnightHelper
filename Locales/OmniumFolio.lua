@@ -20,6 +20,7 @@ merge(ns._mhLocales and ns._mhLocales.enUS, {
 	TAB_OMNIUM = "Omnium Folio",
 	OMNIUM_SUBTITLE = "Which rune to pick per row — choose your content type below.",
 	OMNIUM_START_NAME = "set a waypoint",
+	OMNIUM_MISSIVE_NAME = "Magister's Missive",
 	OMNIUM_OPEN_INGAME = "Open rune window",
 	OMNIUM_TOAST_TITLE = "Omnium Folio",
 	OMNIUM_OPEN_COMBAT = "Can't open the Folio window in combat.",
@@ -105,6 +106,7 @@ if ns._mhLocales and ns._mhLocales.itIT then merge(ns._mhLocales and ns._mhLocal
 	TAB_OMNIUM = "Foglio dell'Omnium",
 	OMNIUM_SUBTITLE = "Quale runa scegliere per riga — scegli sotto il tuo tipo di contenuto.",
 	OMNIUM_START_NAME = "imposta un waypoint",
+	OMNIUM_MISSIVE_NAME = "Missiva dei Magistri",
 	OMNIUM_OPEN_INGAME = "Apri la finestra delle rune",
 	OMNIUM_OPEN_COMBAT = "Non puoi aprire la finestra del Folio in combattimento.",
 	OMNIUM_OPEN_FALLBACK = "Impossibile aprire la finestra del Folio — prova: /run ExpansionLandingPageMinimapButton:Click()",
@@ -164,6 +166,7 @@ merge(ns._mhLocales and ns._mhLocales.nlNL, {
 	TAB_OMNIUM = "Omnium Folio",
 	OMNIUM_SUBTITLE = "Welke rune kies je per rij — kies hieronder je content-type.",
 	OMNIUM_START_NAME = "zet een waypoint",
+	OMNIUM_MISSIVE_NAME = "Magister's Missive",
 	OMNIUM_OPEN_INGAME = "Open rune-venster",
 	OMNIUM_TOAST_TITLE = "Omnium Folio",
 	OMNIUM_OPEN_COMBAT = "Kan het Folio-venster niet in combat openen.",
@@ -242,6 +245,7 @@ merge(ns._mhLocales and ns._mhLocales.nlNL, {
 if ns._mhLocales and ns._mhLocales.deDE then merge(ns._mhLocales and ns._mhLocales.deDE, {
 	OMNIUM_SUBTITLE = "Welche Rune pro Reihe — wähle unten deinen Inhaltstyp.",
 	OMNIUM_START_NAME = "Wegpunkt setzen",
+	OMNIUM_MISSIVE_NAME = "Schreiben des Magisters",
 	OMNIUM_OPEN_INGAME = "Runen-Fenster öffnen",
 	OMNIUM_OPEN_COMBAT = "Folio-Fenster kann nicht im Kampf geöffnet werden.",
 	OMNIUM_OPEN_FALLBACK = "Folio-Fenster konnte nicht geöffnet werden — versuche: /run ExpansionLandingPageMinimapButton:Click()",
@@ -294,6 +298,7 @@ if ns._mhLocales and ns._mhLocales.deDE then merge(ns._mhLocales and ns._mhLocal
 if ns._mhLocales and ns._mhLocales.frFR then merge(ns._mhLocales and ns._mhLocales.frFR, {
 	OMNIUM_SUBTITLE = "Quelle rune choisir par rangée — choisissez votre type de contenu ci-dessous.",
 	OMNIUM_START_NAME = "définir un point de route",
+	OMNIUM_MISSIVE_NAME = "Missive du magistère",
 	OMNIUM_OPEN_INGAME = "Ouvrir la fenêtre des runes",
 	OMNIUM_OPEN_COMBAT = "Impossible d'ouvrir la fenêtre du Folio en combat.",
 	OMNIUM_OPEN_FALLBACK = "Impossible d'ouvrir la fenêtre du Folio — essayez : /run ExpansionLandingPageMinimapButton:Click()",
@@ -346,6 +351,7 @@ if ns._mhLocales and ns._mhLocales.frFR then merge(ns._mhLocales and ns._mhLocal
 if ns._mhLocales and ns._mhLocales.esES then merge(ns._mhLocales and ns._mhLocales.esES, {
 	OMNIUM_SUBTITLE = "Qué runa elegir por fila — elige tu tipo de contenido abajo.",
 	OMNIUM_START_NAME = "fijar un punto de ruta",
+	OMNIUM_MISSIVE_NAME = "Misiva del magister",
 	OMNIUM_OPEN_INGAME = "Abrir ventana de runas",
 	OMNIUM_OPEN_COMBAT = "No se puede abrir la ventana del Folio en combate.",
 	OMNIUM_OPEN_FALLBACK = "No se pudo abrir la ventana del Folio — prueba: /run ExpansionLandingPageMinimapButton:Click()",
@@ -398,6 +404,7 @@ if ns._mhLocales and ns._mhLocales.esES then merge(ns._mhLocales and ns._mhLocal
 if ns._mhLocales and ns._mhLocales.ptBR then merge(ns._mhLocales and ns._mhLocales.ptBR, {
 	OMNIUM_SUBTITLE = "Qual runa escolher por linha — escolha o tipo de conteúdo abaixo.",
 	OMNIUM_START_NAME = "definir um ponto de rota",
+	OMNIUM_MISSIVE_NAME = "Missiva do Magíster",
 	OMNIUM_OPEN_INGAME = "Abrir janela de runas",
 	OMNIUM_OPEN_COMBAT = "Não dá para abrir a janela do Folio em combate.",
 	OMNIUM_OPEN_FALLBACK = "Não foi possível abrir a janela do Folio — tenta: /run ExpansionLandingPageMinimapButton:Click()",

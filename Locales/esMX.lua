@@ -659,6 +659,7 @@ for k, v in pairs({
 	OMNIUM_WK_OBJ_4 = "Esta semana: derrota a un jefe final de calabozo/abismo o de ala del Buscador de bandas (saquéalo).",
 	-- 2 Dec 2026: esMX names measured in DB2 (Creature/ItemSparse, 12.1.7.71240): Magíster Umbric, Gran magíster
 	-- Rommath, Orbe de archivo rúnico. The Missive is in no DB2 table (not even enUS), so it is not named here.
+	OMNIUM_MISSIVE_NAME = "Carta del magíster",
 	OMNIUM_WK_OBJ_6 = "Esta semana: ¿aún sin misión? Haz clic en la carta del magíster en Ciudad de Lunargenta (50.9, 73.6) y ve con Magíster Umbric; Gran magíster Rommath te da la misión. Después completa la campaña Avance del Paso Horadado. Lleva el Orbe de archivo rúnico y la nueva misión del final de la campaña a Rommath.",
 	PLAYCARD_102_HERO1 = "Elegido de Elune: solo puedes entrar en Eclipse lunar. Rellena con {SPELL:194153}. Si elegiste {SPELL:202770}, púlsalo dentro de Eclipse, en cuanto esté listo.",
 	PLAYCARD_102_HERO2 = "Protector de la arboleda: {SPELL:205636} justo antes de {SPELL:1233346} o de {SPELL:194223}. Con el talento Antárboles de la luna, tus arbolitos también lanzan {SPELL:8921} a los enemigos cercanos cada pocos segundos.",

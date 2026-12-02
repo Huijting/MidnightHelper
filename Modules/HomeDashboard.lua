@@ -924,11 +924,14 @@ local function BuildLayout()
 	-- unfinished (Modules/CampaignLeadIn.lua) — a wrong quest ID shows nothing rather
 	-- than a phantom. Every campaign brings its own heading and wording, because "New:
 	-- Curse of Ula'tek" is not a heading the Vaults can borrow.
-	reference.campaign = function() addFull(function(rows)
+	-- 2 Dec 2026 (Rob via Sparring: "doe die tijdelijke campagne maar naar boven toe"): the campaign of the live patch
+	-- (CampaignLeadIn `current`) is built ABOVE "Also handy" by reference.campaignNow; the others stay inside it.
+	local function buildCampaigns(wantCurrent) return function() addFull(function(rows)
 		if not ns.GetCampaignLeadInStates then
 			return
 		end
 		for _, c in ipairs(ns.GetCampaignLeadInStates()) do
+			if (c.current and true or false) == wantCurrent then
 			-- Own collapse key per chain, so folding one away does not fold the other.
 			-- Ula'tek keeps the historical "campaign" key so nobody's saved collapse
 			-- state silently flips back to expanded.
@@ -961,8 +964,11 @@ local function BuildLayout()
 					end,
 				}
 			end
+			end
 		end
-	end) end
+	end) end end
+	reference.campaign = buildCampaigns(false)
+	reference.campaignNow = buildCampaigns(true)
 
 	------------------------------------------------------------------ Collectible mounts (summary → own tab)
 	-- The full list lives on its own "Collectible mounts" tab (Modules/MountsPanel.lua);
@@ -1195,6 +1201,8 @@ local function BuildLayout()
 			build()
 		end
 	end
+	-- The live patch's campaign, open, just above "Also handy" (gone by itself once the chain is done).
+	reference.campaignNow()
 	-- "Also handy": one header that folds the whole group. Folded, the blocks are not built at all — a header in its
 	-- own block can only hide rows of that block (ApplyCollapse), not the blocks after it.
 	addFull(function(rows)

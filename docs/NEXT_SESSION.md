@@ -42,6 +42,12 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
   itemnamen GEMETEN (Wowhead per taal; esMX via DB2 Creature/ItemSparse). Quest-titels 12.1.7 in andere talen NIET
   meetbaar (Wowhead "Unbekannt") → niet genoemd; de Missive staat in geen DB2 → esMX "la carta del magíster".
   AFGELEID/open: of de Missive altijd nodig is (Zygor: alleen zonder 99509) → TESTLIJST "2 dec (nacht)".
+  Rob test 1 (GEMETEN): Home-regel + knop OK. Maar de Folio-route stond alleen in de tooltip van de account-tab
+  (AccountWeeklyChecklist, en alleen zolang deze week nog geen stap gedaan). Nu ook op de Folio-tab zelf onder
+  "Unlocked: 5/7 steps" (OmniumFolio.lua BodyText, alleen 12.1.7 en stap 6 de volgende) + link "mhfoliomissive" →
+  waypoint Missive (OMNIUM_MISSIVE_NAME, 8 packs). Rob: *"doe die tijdelijke campagne maar naar boven toe … Dat mag
+  voor de release nog."* → CampaignLeadIn `current = true` (Coreway); HomeDashboard bouwt die vóór "Also handy"
+  (reference.campaignNow); af = weg. Bij een nieuwe patch de vlag verhuizen.
 - ⏸️ Talebound: NIETS voor bouwen (Rob: *"We gaan er niks voor maken … Ik kom op terug, maar op dit moment zeker niet."*);
   IDEEEN.md "Talebound … LATER".
 

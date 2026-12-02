@@ -27,6 +27,11 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 
 ## 2 dec (nacht) — Coreway-campagne: startplek + Folio stap 6 (`/reload`, 12.1.7)
 
+- [ ] NA DE TWEEDE RONDE: tab Deze week → "New in 12.1.7: The Coreway Advance" staat nu open BOVEN "+ Also handy"
+  (niet meer erin). "+ Also handy" blijft dicht.
+- [ ] Folio-tab, Folio op 5/7: direct onder "Unlocked: 5/7 steps" staat nu de route-regel (Missive → Umbric →
+  Rommath …) met een blauwe "[set a waypoint]". Klik → pijl/waypoint naar de Magister's Missive (Silvermoon 50.9, 73.6).
+
 - [ ] Een char die The Coreway Advance nog niet heeft: tab Deze week → kopje van de campagne zegt nu "pak de eerste op
   bij Lor'themar Theron, boven in Silvermoon City, of druk Shift-J: Adventure Guide -> Suggested Content".
 - [ ] Er staat nu een knop "Show the way" onder die regel. Klik → pijl/waypoint naar Lor'themar (Silvermoon 45.4, 70.3).

@@ -272,9 +272,13 @@ end
 -- in de intro → TomTom-waypoint (of Blizzard-fallback), zelfde recept als de
 -- Creation Catalyst-link in TierSet.
 local FOLIO_START = { map = 2393, x = 47.89, y = 51.73 }
+-- 2 Dec 2026 (Rob via Sparring: "mee in deze release"): step 6 on 12.1.7 starts at the Magister's Missive (npc 265903),
+-- Silvermoon City 50.95/73.61 (Zygor ZygorLevelingCommonMID.lua ~15746). Same waypoint door as FOLIO_START.
+local FOLIO_MISSIVE = { map = 2393, x = 50.95, y = 73.61 }
 
-local function SetFolioStartWaypoint()
-	local name = ns:L("OMNIUM_START_NAME")
+local function SetFolioStartWaypoint(target, wpName)
+	local FOLIO_START = target or FOLIO_START
+	local name = wpName or ns:L("OMNIUM_START_NAME")
 	if C_AddOns and C_AddOns.LoadAddOn and C_AddOns.IsAddOnLoaded and not C_AddOns.IsAddOnLoaded("TomTom") then
 		pcall(C_AddOns.LoadAddOn, "TomTom")
 	end
@@ -327,6 +331,14 @@ local function BodyText()
 	lines[#lines + 1] = " "
 	lines[#lines + 1] = "|cff" .. GOLD_HEX .. ns:L("OMNIUM_UNLOCK_LABEL") .. "|r |cff"
 		.. BODY_HEX .. ns:L("OMNIUM_UNLOCK_FMT"):format(unlocked) .. "|r"
+	-- 2 Dec 2026 (Rob's test: the step-6 route lived only in the account tab's tooltip, which also hides once you did a
+	-- step this week). Here it shows whenever step 6 is the next one, on a 12.1.7 client only (weeklyObjectiveKeys[6] is
+	-- set by OmniumFolioData.lua on 12.1.7), with a click-to-waypoint to the Missive.
+	local objKeys = fol.weeklyObjectiveKeys
+	if unlocked == 5 and objKeys and objKeys[6] then
+		lines[#lines + 1] = "|cff" .. BODY_HEX .. ns:L(objKeys[6]) .. "|r |cff71d5ff|Hmhfoliomissive|h["
+			.. ns:L("OMNIUM_START_NAME") .. "]|h|r"
+	end
 	lines[#lines + 1] = " "
 
 	for i, row in ipairs(fol.rows) do
@@ -554,6 +566,8 @@ function ns.BuildOmniumFolioPanel(panel)
 	body:SetScript("OnHyperlinkClick", function(_, linkData)
 		if linkData == "mhfoliostart" then
 			SetFolioStartWaypoint()
+		elseif linkData == "mhfoliomissive" then
+			SetFolioStartWaypoint(FOLIO_MISSIVE, ns:L("OMNIUM_MISSIVE_NAME"))
 		end
 	end)
 	scroll:SetScrollChild(body)

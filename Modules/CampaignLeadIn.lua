@@ -291,6 +291,10 @@ local PROMISE = {
 local COREWAY = {
 	key = "coreway_advance",
 	needs1217 = true,
+	-- current: the campaign of the live patch. This Week shows it ABOVE "Also handy", open, until the chain is done
+	-- (Rob via Sparring 2 Dec: "doe die tijdelijke campagne maar naar boven toe ... Dat mag voor de release nog.").
+	-- Move this flag to the next patch's campaign when that one arrives.
+	current = true,
 	nameKey = "CAMPAIGN_CORE_NAME",
 	headerKey = "HOME_SECTION_CORE",
 	availableKey = "HOME_CORE_AVAILABLE",
@@ -439,6 +443,7 @@ local function StateFor(campaign)
 		availableKey = campaign.availableKey,
 		inprogressKey = campaign.inprogressKey,
 		routeBtnKey = campaign.routeBtnKey,
+		current = campaign.current or nil,
 		-- Only worth saying while you have not started: once you are on a chain quest you
 		-- are demonstrably past the gate, and repeating it then is noise.
 		gateKey = (status == "available") and campaign.gateKey or nil,
