@@ -286,6 +286,44 @@ local CARDS = {
 			}
 		end,
 	},
+	-- Midnight, per character: the live patch's campaign (Rob, 2 Dec 2026, via Sparring 02-12, verbatim: "Misschien
+	-- moeten we, voor als mensen voor het eerst, nog een pop-up geven en dit eenmalig aanbieden. Ja, zet hem aan de teller
+	-- bij."). Same state as the This Week block (CampaignLeadIn `current`); only while this character has not finished
+	-- it. The account-wide "New in patch 12.1.7" card was already seen by most, so this is its own card. Once per
+	-- character; when the next patch moves `current`, give this card a new `again`.
+	{
+		id = "campaignnow",
+		perChar = true,
+		head = "HOME_SECTION_CORE",
+		bodyFn = function()
+			local st = ns.GetCampaignLeadInState and ns.GetCampaignLeadInState("coreway_advance")
+			if not st then
+				return ""
+			end
+			local body = ns:L(st.status == "inprogress" and st.inprogressKey or st.availableKey)
+			if st.total and st.total > 0 then
+				body = body .. "\n\n" .. ns:L("HOME_CAMPAIGN_PROGRESS_FMT"):format(st.doneCount or 0, st.total)
+			end
+			return body
+		end,
+		avail = function()
+			if ns.IS_FOREVER or not ns.GetCampaignLeadInState then
+				return false
+			end
+			local st = ns.GetCampaignLeadInState("coreway_advance")
+			return st ~= nil and st.current == true
+		end,
+		buttons = function()
+			return {
+				{ text = ns:L("HOME_CORE_ROUTE_BTN"), closes = true, click = function()
+					if ns.RouteCampaignLeadIn then
+						ns.RouteCampaignLeadIn("coreway_advance")
+					end
+				end },
+				{ text = ns:L("HOME_FOREVER_AD_HIDE"), closes = true, click = function() end },
+			}
+		end,
+	},
 	{
 		id = "donow",
 		again = "2", -- shown once more with the screens (13 Nov 2026)

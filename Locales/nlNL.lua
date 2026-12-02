@@ -1628,6 +1628,7 @@ ns._mhLocales.nlNL = {
 	HOME_CORE_AVAILABLE = "De campagne van 12.1.7 is uit: 14 quests. Pak de eerste, The Coreway Advance, op bij Lor'themar Theron, boven in Silvermoon City, of druk Shift-J: Adventure Guide -> Suggested Content. Die stuurt je naar Dornogal.",
 	HOME_CORE_INPROGRESS = "The Coreway Advance loopt: maak 'm af.",
 	HOME_CORE_ROUTE_BTN = "Wijs de weg",
+	HOME_CAMPAIGN_PROGRESS_FMT = "Klaar op dit character: %d/%d quests",
 	CAMPAIGN_CORE_NAME = "The Coreway Advance-campagne",	HOME_SECTION_RITUAL = "Ritual Sites",
 	HOME_RITUAL_ACTIVE_FMT = "Actief: %s",
 	HOME_RITUAL_ROUTE_BTN_FMT = "Route naar %s",

@@ -1713,6 +1713,8 @@ ns._mhLocales.enUS = {
 	HOME_CORE_AVAILABLE = "The 12.1.7 campaign is out: 14 quests. Pick up the first one, The Coreway Advance, from Lor'themar Theron upstairs in Silvermoon City, or press Shift-J: Adventure Guide -> Suggested Content. It sends you to Dornogal.",
 	HOME_CORE_INPROGRESS = "The Coreway Advance in progress: follow it up.",
 	HOME_CORE_ROUTE_BTN = "Show the way",
+	-- 2 Dec 2026: the live patch's campaign, per character (CampaignLeadIn doneCount/total). %d done, %d in the chain.
+	HOME_CAMPAIGN_PROGRESS_FMT = "Done on this character: %d/%d quests",
 	CAMPAIGN_CORE_NAME = "The Coreway Advance campaign",	CAMPAIGN_ULATEK_REWARD_MOUNT = "Dusk Grimlynx (mount)",
 	CAMPAIGN_ULATEK_REWARD_PET = "Akiki (pet)",
 	HOME_SECTION_RITUAL = "Ritual Sites",

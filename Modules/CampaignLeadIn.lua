@@ -410,9 +410,11 @@ local function StateFor(campaign)
 	-- Walk the chain once: which quest are we on, what is the first not-yet-done step, and
 	-- has any of it been finished at all?
 	local onQuestID, firstOpenID, anyDone, allDone = nil, nil, false, true
+	local doneCount = 0 -- 2 Dec 2026 (Rob: "zet hem aan de teller bij"): per character, IsQuestFlaggedCompleted
 	for _, step in ipairs(campaign.chain) do
 		if QuestDone(step.questID) then
 			anyDone = true
+			doneCount = doneCount + 1
 		else
 			allDone = false
 			if not firstOpenID then
@@ -444,6 +446,8 @@ local function StateFor(campaign)
 		inprogressKey = campaign.inprogressKey,
 		routeBtnKey = campaign.routeBtnKey,
 		current = campaign.current or nil,
+		doneCount = doneCount,
+		total = #campaign.chain,
 		-- Only worth saying while you have not started: once you are on a chain quest you
 		-- are demonstrably past the gate, and repeating it then is noise.
 		gateKey = (status == "available") and campaign.gateKey or nil,

@@ -941,6 +941,11 @@ local function BuildLayout()
 				and (c.inprogressKey or "HOME_CAMPAIGN_INPROGRESS")
 				or (c.availableKey or "HOME_CAMPAIGN_AVAILABLE")
 			line(rows, ns:L(msgKey), COLOR_SOFT)
+			-- 2 Dec 2026 (Rob: "zet hem aan de teller bij"): only for the live patch's campaign, whose chain is the whole
+			-- questline (COREWAY: QuestLine 6210, 14 quests). The older chains list milestones, so a count would mislead.
+			if c.current and c.total and c.total > 0 then
+				line(rows, ns:L("HOME_CAMPAIGN_PROGRESS_FMT"):format(c.doneCount or 0, c.total), COLOR_DIM)
+			end
 			-- What you need before this is even startable. Only set while the chain is
 			-- untouched; see CampaignLeadIn for why the block can reach someone who is
 			-- nowhere near eligible.

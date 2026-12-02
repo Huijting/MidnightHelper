@@ -27,6 +27,11 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 
 ## 2 dec (nacht) — Coreway-campagne: startplek + Folio stap 6 (`/reload`, 12.1.7)
 
+- [ ] DERDE RONDE: in het campagneblok staat nu ook "Done on this character: n/14 quests" (op je char die al begon
+  een hoger getal dan op een nieuw char).
+- [ ] DERDE RONDE: eenmalig kaartje per character, in het venster "Nieuw voor je …" (komt vanzelf na inloggen of
+  /reload, of met /mh new): kop "New in 12.1.7: The Coreway Advance", dezelfde tekst + teller, knoppen "Show the way"
+  (pijl) en "Got it, hide this". Daarna niet meer op dat char. Op een char met de campagne af: geen kaartje.
 - [ ] NA DE TWEEDE RONDE: tab Deze week → "New in 12.1.7: The Coreway Advance" staat nu open BOVEN "+ Also handy"
   (niet meer erin). "+ Also handy" blijft dicht.
 - [ ] Folio-tab, Folio op 5/7: direct onder "Unlocked: 5/7 steps" staat nu de route-regel (Missive → Umbric →

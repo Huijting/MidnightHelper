@@ -48,6 +48,11 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
   waypoint Missive (OMNIUM_MISSIVE_NAME, 8 packs). Rob: *"doe die tijdelijke campagne maar naar boven toe … Dat mag
   voor de release nog."* → CampaignLeadIn `current = true` (Coreway); HomeDashboard bouwt die vóór "Also handy"
   (reference.campaignNow); af = weg. Bij een nieuwe patch de vlag verhuizen.
+  Rob: *"Misschien moeten we, voor als mensen voor het eerst, nog een pop-up geven en dit eenmalig aanbieden. Ja, zet hem
+  aan de teller bij."* → teller HOME_CAMPAIGN_PROGRESS_FMT (alleen `current`, per character via IsQuestFlaggedCompleted;
+  8 packs) + NewChoices-kaartje "campaignnow" (perChar, alleen zolang de keten op dit char niet af is; knoppen route +
+  "Got it"). Het account-brede kaartje "patch1217" kon het niet dragen (al gezien). ⚠️ Bij de volgende patch: `current`
+  verhuizen én het kaartje een `again` geven (anders ziet niemand de nieuwe).
 - ⏸️ Talebound: NIETS voor bouwen (Rob: *"We gaan er niks voor maken … Ik kom op terug, maar op dit moment zeker niet."*);
   IDEEEN.md "Talebound … LATER".
 
