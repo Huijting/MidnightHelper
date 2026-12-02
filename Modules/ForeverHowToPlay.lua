@@ -2454,10 +2454,10 @@ local ORDER_EXTRA = {
 	PRIEST = { heal = { "Renew", "Greater Heal", "Heal", "Lesser Heal" }, wand = "Shoot",
 		wandKey = "FHOWTO_EARLY_WAND_PRI_FMT",
 		solo = { "Holy Fire", "Smite", "Penance", "Mind Blast", "Shadow Word: Pain" },
-		-- 2 Dec 2026 (review round B T3, Rob's standing "advies"): alone, the ROW follows MH's own Priest texts (class Simple
-		-- order: Shadow Word: Pain, Mind Blast, then Smite; Discipline: Holy Fire first). Before, `solo` put the DoT last and
-		-- Penance (a heal you keep for yourself) before Mind Blast.
-		soloRow = { "Holy Fire", "Shadow Word: Pain", "Mind Blast", "Smite" },
+		-- 2 Dec 2026 (review round B T3, Rob's standing "advies"): alone, the ROW has no Penance (a heal you keep for
+		-- yourself). Evening (mini round A F2 + B F3, both): the row follows the healer's OWN text, Discipline r.694 "Alone:
+		-- Shield, Holy Fire, Smite, Mind Blast, Shadow Word: Pain, Penance …", the same order as `solo` (the group line).
+		soloRow = { "Holy Fire", "Smite", "Mind Blast", "Shadow Word: Pain" },
 		groupHeal = { "Power Word: Shield", "Renew", "Prayer of Mending", "Penance", "Greater Heal", "Heal", "Lesser Heal",
 			"Flash Heal", "Prayer of Healing", "Holy Nova" },
 		situ = { { "Fade", "FHOWTO_EARLY_AGGRO_PRI_FMT" }, { "Silence", "FHOWTO_EARLY_INTERRUPT_FMT" },

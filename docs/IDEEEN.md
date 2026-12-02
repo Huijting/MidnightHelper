@@ -26,6 +26,13 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Talebound: iets voor dat character bouwen (2 dec) — ⏸️ LATER (Rob)
+- Bron: Rob maakte een Talebound-character en besliste, letterlijk via Sparring 02-12: *"We gaan er niks voor maken, want
+  ik word al gek van onze Forever. Ik heb ook geen idee of hier errors voor überhaupt zijn, dus laten we dat maar lekker
+  zo houden ook. … Ik kom op terug, maar op dit moment zeker niet."*
+- Niets bouwen. Het open testpunt "MH laadt niet in Talebound" mag hij doen als hij wil (Sparring biedt het aan).
+- Spel: M (Talebound). Voor wie: N/V (AFGELEID).
+
 ### Forever What is what: geen onderwerpen van een andere class (wens van Rob, 2 dec) — ✅ JA, GEBOUWD 2 dec, wacht op test
 - Bron: Rob via Sparring 02-12 (Druid 20, zoeken op "kat" gaf hunter-pets), letterlijk: *"eigenlijk wil ik dit helemaal
   niet op mijn druid zien. Dit zijn dingen die bij mijn hunt horen."* Gekozen: verbergen + knopje "toon alle classes".

@@ -24738,7 +24738,7 @@ if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 	NEWC_FIVE_1_MELEE = "Neue Ränge deiner Fähigkeiten kaufst du beim Leveln bei deinem Klassenlehrer. Der neue Rang tritt auf deinen Knöpfen von selbst an die Stelle des alten.",
 	NEWC_FIVE_2 = "Ein goldener Drache um ein Porträt bedeutet einen Elitegegner: viel stärker als ein normales Monster. Besser mit einer Gruppe.",
 	NEWC_FIVE_3 = "Logge dich in einem Gasthaus oder einer Stadt aus. Dann bist du erholt: doppelte EP von Monstern, solange deine EP-Leiste hellblau ist.",
-	NEWC_FIVE_4 = "Gestorben? Lauf zurück zu deiner Leiche: das kostet nichts extra. Der Geistheiler ist bis Stufe 10 kostenlos. Ab Stufe 11 verlieren alle deine Sachen (auch in den Taschen) 25% Haltbarkeit, und du bekommst Wiederbelebungsnachwirkungen: -75% auf Werte, Schaden und Rüstung, bis zu 10 Minuten.",
+	NEWC_FIVE_4 = "Gestorben? Lauf zurück zu deiner Leiche: das kostet nichts extra. Die Geistheilerin ist bis Stufe 10 kostenlos. Ab Stufe 11 verlieren alle deine Sachen (auch in den Taschen) 25% Haltbarkeit, und du bekommst Wiederbelebungsnachwirkungen: -75% auf Werte, Schaden und Rüstung, bis zu 10 Minuten.",
 	NEWC_FIVE_5 = "Spar Gold fürs Reiten: ab Stufe 40, beim Reitlehrer deines Volkes (etwa 100 Gold).",
 	NEWC_FIVE_5_PALADIN = "Reiten: Auf Stufe 40 gibt dir deine Klassenquest kostenlos ein Pferd, das Schlachtross. Für andere Reittiere brauchst du vielleicht trotzdem den Reitlehrer (etwa 100 Gold): Spieler berichten beides.",
 	NEWC_FIVE_5_WARLOCK = "Reiten: Auf Stufe 40 gibt dir deine Klassenquest ein Pferd, das Teufelsross, und seit Blizzards Fix vom 9. Nov. auch die Reitfertigkeit. Du musst nicht für den Reitlehrer sparen.",

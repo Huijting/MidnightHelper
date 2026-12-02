@@ -7,6 +7,15 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
 
 ## ▶▶▶ 2 dec (Bouwchat 02-12): werk van Rob via Sparring 02-12
 
+- ✅ Mini-ronde A+B op ededef3..56ae9b2 (releasepoort; rapporten `Tools\verhuizing\controleronde-delta-02-12-avond.md`
+  A 4F/7T, `-avond-B.md` B 3F/6T). Gerepareerd: FWIW_SICK_B "tot en met 10 gratis, vanaf 11 …" (A+B; ook "(korter op
+  laag level)" weg: niet gemeten) + FWIW_DURABILITY_B "vanaf 11" (A; zelfde gemeten feit), 7 talen; ruRU "Esc >
+  Параметры" 2× (A+B, GlobalStrings 44098); Priest soloRow = Discipline-tekst r.694 (Holy Fire, Smite, Mind Blast, SW:P;
+  A+B: rij en "Alone"-regel gaven twee antwoorden); deDE "Geistheilerin" (A; zelf GEMETEN Wowhead npc 6491 locale 3);
+  esMX "Runa de teletransporte" (B, client-schrijfwijze). Keuzes → Sparring.
+- ⏸️ Talebound: NIETS voor bouwen (Rob: *"We gaan er niks voor maken … Ik kom op terug, maar op dit moment zeker niet."*);
+  IDEEEN.md "Talebound … LATER".
+
 **Avond — macro's opruimen + "MH …"-label weg + terugval-icoon** (Rob: *"Ja, die mogen weggehaald worden"*, *"Ja, de
 Bouwchat mag de vraagtekens zo oplossen."*). ForeverBlock.lua onderaan:
 - OldMacros/ForeverMacroClean: alleen "MH <bloktoets>[ <tag>]", nooit op een actieslot 1-180 (Robs muis 7/9 = "MH SHIFT-X"/
