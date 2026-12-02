@@ -14,7 +14,9 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
   eigen buffs onleesbaar in een gevecht → fix 86fb891 met keepKnown + eigen cast; daarna *"lol, nu werkt het al wel"*).
   ForeverGatherSeed 59 plekken (was 55). RELEASE_NOTES.md = docs/CURSEFORGE_5.16.0.md (byte-gelijk, GEMETEN). Tag v5.16.0
   op e963a88, run 46970888916 groen. ✅ STAAT OP CURSEFORGE (GEMETEN CF-API): 9977615 Midnight (12.0.7-12.1.7),
-  9977688 Forever (1.60.1), Release. SITE_SEIN bijgewerkt.
+  9977688 Forever (1.60.1), Release. SITE_SEIN bijgewerkt. `CURSEFORGE_DESCRIPTION.md` bijgewerkt voor 5.16.0 (elke
+  spell uitgelegd, Keep on alleen wat je mist + in een gevecht, noodknoppen/dispels/CC, inklappen, alt-recepten per
+  server) → **Rob plakt hem** (CF → Description → Markdown → alles vervangen).
 - Hieronder: de stand vóór de release (wat in 5.16.0 zit).
 - **Vorige release: 5.15.0** (tag v5.15.0, op CurseForge). Sinds 5.15.0 gebouwd en nu in 5.16.0
   (GEMETEN `git log v5.15.0..HEAD`: 16 commits t/m 44b4ac8, plus 49c9794, 1b2a2b3, 86fb891 en de release-commit).

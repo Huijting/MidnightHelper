@@ -37,7 +37,8 @@ from Retail to **Forever** and install it there as well. You get help made for l
 
 - **How you play, for all nine classes**, in tabs (*Start*, *Your keys*, *Weapon & stats*, *Group*, *Levels*): what
   your class does, your buttons for levels 1 to 10, a simple order to press them, what comes later, and the mistakes
-  beginners make, with the keys of your own key block. Pick one of your three talent trees, each in one plain
+  beginners make, with the keys of your own key block. Every spell your class can learn has an explanation, from
+  teleports and tracking to totems and poisons. Pick one of your three talent trees, each in one plain
   sentence: *How you play* then names your armour, your weapon and which spells need a shield, and *Do this now* names
   your next talent point.
 - **A start that grows with you**: under level 10, *How you play* begins with a block that grows level by level: the
@@ -45,9 +46,12 @@ from Retail to **Forever** and install it there as well. You get help made for l
   still need), and your next new spell with its key. Every level in the texts reads "lvl", so you see at a glance when a
   spell comes.
 - **What to press, on your screen**: a small panel that looks like an action bar, checked for every class, level by
-  level. *Keep on* shows your aura, aspect, armor or buff; the order shows what you press against one enemy, with a
-  second row for several enemies; *When needed* has a line for every situation: an enemy casting (your interrupt),
-  low health or mana, trouble, a strong enemy, and when to use your race spells. Hover an icon for the explanation. When a class quest gives a spell you
+  level. *Keep on* shows only the aura, aspect, armor or buff you are missing right now, also during a fight, and says
+  when everything is on; the order shows what you press against one enemy, with a second row for several enemies;
+  *When needed* has a line for every situation: an enemy casting (your interrupt), low health or mana, trouble, a
+  strong enemy, your emergency buttons (Shield Wall, Divine Shield, Barkskin …), removing poison, curses, diseases and
+  magic, crowd control (Polymorph, Freezing Trap, Blind …), and when to use your race spells. Click the *Keep on* or
+  *When needed* header to fold that part away. Hover an icon for the explanation. When a class quest gives a spell you
   need now (pet, poisons, totems, demons, Cat Form), the panel says so, with *Show the way*. Drag it where you like,
   size it with Shift+scroll, lock it with the lock. On by itself under level 10; switch it on for any level on the
   *Keys & macros* tab or with `/mh order`.
@@ -134,7 +138,8 @@ from Retail to **Forever** and install it there as well. You get help made for l
   old block and 12 x 4. If you want, 5 becomes *Interact With Target* and Shift-Space calls your mount.
 - **Your other characters in tooltips**: on a recipe, an ingredient or gear you can send, which of your other
   characters can use it: who has the profession (with their skill), or who can wear it and whether it beats the item
-  level they wear. In Forever only characters you can mail to. Bank characters can be left out.
+  level they wear. In Forever only characters you can mail to (on the same server); when none of your characters
+  has the profession, the tooltip says so. Bank characters can be left out.
 - **You picked up an upgrade**: when gear that clearly beats what you wear lands in your bags, a short message on your
   screen says so.
 - **Top macros per class and spec**, ready to make with one click.
