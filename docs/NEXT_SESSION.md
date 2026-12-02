@@ -15,6 +15,9 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
   SITE_SEIN bijgewerkt. `CURSEFORGE_DESCRIPTION.md` bijgewerkt (12.1.7, Coreway, Folio, What is what, verzamelplekken,
   ras-spells, macro's opruimen) → **Rob moet hem plakken** (CF → Description → Markdown → alles vervangen). SITE_SEIN:
   11 oude regels van vóór 5.14.0 ("alleen op main") rechtgezet naar "staat op CurseForge (uit in 5.12.0 / 5.6.0)".
+  Rob: *"Ja, de tekst is goed."* (na herstart werkte alles) → twee alinea's (excuus macro's + "who we are") letterlijk
+  bovenaan RELEASE_NOTES.md = docs/CURSEFORGE_5.15.0.md, en `docs/CF_COMMENT_5.15.0.md` als CF-reactie. Geen nieuwe
+  tag: **Rob plakt zelf** in de changelog van 9968193 én 9968207, en de reactie.
 - TESTLIJST: Rob 2 dec: Show the way naar Lor'themar werkt; Missive WAS nodig; Spaanse client niet testbaar.
 
 - ✅ Mini-ronde A+B op ededef3..56ae9b2 (releasepoort; rapporten `Tools\verhuizing\controleronde-delta-02-12-avond.md`
