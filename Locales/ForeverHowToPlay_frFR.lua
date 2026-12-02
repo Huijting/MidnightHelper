@@ -280,7 +280,7 @@ Posture de combat active (Ctrl-1), Cri de guerre (Shift-X). Charge (R) pour entr
 - Charge en Posture défensive. Elle n'y marche qu'avec le talent **Avant-garde**. Sans lui, tu as une erreur rouge.
 - Charge en combat. Charge sert seulement à commencer un combat ; une fois que tu te bats, elle ne marche pas.
 - Coup de tonnerre (Shift-1) ne marche pas en Posture berserker.
-- Coup de bouclier, Maîtrise du blocage et Heurt de bouclier sans bouclier. Les trois ont besoin d'un bouclier dans ta main gauche.
+- Coup de bouclier, Maîtrise du blocage, Heurt de bouclier et Mur protecteur sans bouclier. Les quatre ont besoin d'un bouclier dans ta main gauche.
 - Croire que Heurtoir est rapide. Dans Forever, il a 1,5 seconde d'incantation et un cooldown de 15 secondes.
 - Représailles et Mur protecteur sont tous les deux sur C, chacun avec son propre cooldown de 15 minutes. Garde-les pour les vrais problèmes.]] },
 	},

@@ -73,6 +73,27 @@ def table_text(src, name):
     return src[m.end(): m.end() + (end.start() if end else len(src))]
 
 
+def strip_comments(text):
+    """The text without Lua line comments (-- … outside a "string"). 2 Dec 2026: a comment in ORDER_EXTRA that NAMED a
+    spell ("Frenzied Regeneration already has the Bear's line") counted it as panel; a comment is never on screen."""
+    out = []
+    for line in text.split("\n"):
+        q, cut = False, len(line)
+        for i, ch in enumerate(line):
+            if ch == '"' and (i == 0 or line[i - 1] != "\\"):
+                q = not q
+            elif not q and line.startswith("--", i):
+                cut = i
+                break
+        out.append(line[:cut])
+    return "\n".join(out)
+
+
+# Spells whose What to press line the CODE builds, not a table (GEMETEN in ForeverHowToPlay.lua): the Bear's "Low on
+# health?" line uses Frenzied Regeneration from 36 (EarlyBlock, `formBy["Frenzied Regeneration"]`).
+CODE_PANEL = {"DRUID": ["Frenzied Regeneration"]}
+
+
 def class_segments(text):
     """{ CLASS: text } from a table body keyed by class token (multi-line or inline)."""
     out = defaultdict(str)
@@ -170,7 +191,7 @@ def main():
     Corpus.EUREKA = {int(x) for x in re.findall(r"= (\d+)", m.group(1))} if m else set()
     prefixes = race_prefixes(src)
     texts = {t: class_segments(table_text(src, t)) for t in TEXT_TABLES}
-    panels = {t: class_segments(table_text(src, t)) for t in PANEL_TABLES}
+    panels = {t: class_segments(strip_comments(table_text(src, t))) for t in PANEL_TABLES}
     common = table_text(src, "COMMON")
     strings = enus_strings()
     global_explain = "\n".join(v for k, v in strings.items() if k.startswith(EXPLAIN_PREFIX))
@@ -183,8 +204,11 @@ def main():
     note_ids = " ".join("<S:%s>" % i for i in re.findall(r'\{\s*"FHOWTO_[A-Z0-9_]+",\s*(\d+)',
                                                          table_text(src, "KEEP_NOTE")))
     panel = {c: Corpus("\n".join(panels[t][c] for t in PANEL_TABLES) + "\n" +
-                       "\n".join(simple_order_parts(texts[t][c]) for t in ("CLASSES", "ROLES")) + "\n" + note_ids)
+                       "\n".join(simple_order_parts(texts[t][c]) for t in ("CLASSES", "ROLES")) + "\n" + note_ids +
+                       "\n" + "\n".join(CODE_PANEL.get(c, [])))
              for c in CLASS_BIT}
+    # the same check without the code list, for the positive control below (proves the comment no longer counts)
+    druid_bare = Corpus("\n".join(panels[t]["DRUID"] for t in PANEL_TABLES))
     race_explain = {rid: Corpus("\n".join(v for k, v in strings.items() if k.startswith(pre + "_")))
                     for rid, pre in prefixes.items()}
     # 2 Dec 2026: RACE_SITU (ForeverHowToPlay.lua) = the race spells' own lines in What to press, per race id
@@ -299,6 +323,10 @@ def main():
     ctl("Troll Berserking EXPLAINED via <S:20554>", race_explain.get(8) and race_explain[8].has("Berserking", {20554}))
     ctl("MAGE Mage Armor in PANEL via its Keep on note (KEEP_NOTE 6117)",
         panel["MAGE"].has("Mage Armor", ids_of["Mage Armor"]))
+    ctl("DRUID Frenzied Regeneration NOT panel from a comment, YES via CODE_PANEL",
+        not druid_bare.has("Frenzied Regeneration", set()) and panel["DRUID"].has("Frenzied Regeneration", set()))
+    ctl("DRUID Barkskin in PANEL (a real situ entry survives the comment strip)",
+        druid_bare.has("Barkskin", set()))
     ctl("negative: 'Zzz Made Up' NOT explained", not explain["DRUID"].has("Zzz Made Up", set()))
     ctl("passive filter keeps out something", dropped["passive (nothing to press)"] > 0)
 

@@ -284,7 +284,7 @@ Battle Stance on (Ctrl-1), Battle Shout (Shift-X). Charge (R) in. Rend (Shift-Z)
 - Charge in Defensive Stance. It only works there with the **Vanguard** talent. Without it, you get a red error.
 - Charge in a fight. Charge only starts a fight; once you are fighting, it does not work.
 - Thunder Clap (Shift-1) does not work in Berserker Stance.
-- Shield Bash, Shield Block and Shield Slam without a shield. All three need a shield in your off hand.
+- Shield Bash, Shield Block, Shield Slam and Shield Wall without a shield. All four need a shield in your off hand.
 - Expecting Slam to be quick. In Forever it has a 1.5-second cast and a 15-second cooldown.
 - Retaliation and Shield Wall are both on C, each with its own 15-minute cooldown. Keep them for real trouble.]] },
 	},
@@ -2464,7 +2464,10 @@ local ORDER_EXTRA = {
 		situ = { { "Ice Block", "FHOWTO_EARLY_TROUBLE_FMT", band = 3, pair = { "Blink", "FHOWTO_EARLY_TROUBLE2_FMT" } },
 			{ "Counterspell", "FHOWTO_EARLY_INTERRUPT_FMT" }, { "Evocation", "FHOWTO_EARLY_MANA_FMT" },
 			{ "Presence of Mind", "FHOWTO_EARLY_STRONG_FMT", pair = { "Arcane Power", "FHOWTO_EARLY_STRONG2_FMT" } },
-			{ "Combustion", "FHOWTO_EARLY_STRONG_FMT" } },
+			{ "Combustion", "FHOWTO_EARLY_STRONG_FMT" },
+			-- 2 Dec 2026 (emergency buttons A+B): the wards share one 30 s cooldown (DB2 Category 56), two lines
+			{ "Remove Lesser Curse", "FHOWTO_EARLY_CURSE_FMT" },
+			{ "Fire Ward", "FHOWTO_EARLY_WARD_FIRE_FMT" }, { "Frost Ward", "FHOWTO_EARLY_WARD_FROST_FMT" } },
 		replaces = { ["Ice Lance"] = { "Fire Blast" } } },
 	-- 30 Nov 2026 (Priest check A+B, Rob via Sparring: "Ik volg uiteraard weer jouw advies"; ronde B's tested form):
 	-- heal = also Greater Heal / Heal (C fell out of the line from 16); wandKey = the Priest's own wand sentence ("finish
@@ -2482,7 +2485,12 @@ local ORDER_EXTRA = {
 			"Flash Heal", "Prayer of Healing", "Holy Nova" },
 		situ = { { "Fade", "FHOWTO_EARLY_AGGRO_PRI_FMT" }, { "Silence", "FHOWTO_EARLY_INTERRUPT_FMT" },
 			{ "Inner Focus", "FHOWTO_EARLY_IFOCUS_FMT" }, { "Power Infusion", "FHOWTO_EARLY_PINF_FMT" },
-			{ "Shadow Word: Death", "FHOWTO_EARLY_SWDB_FMT", band = 3 } } },
+			{ "Shadow Word: Death", "FHOWTO_EARLY_SWDB_FMT", band = 3 },
+			-- 2 Dec 2026 (emergency buttons A+B): every direction; DB2 lets the dispels work in Shadowform (mask 28).
+			-- Abolish/Cure Disease share key Shift-C: two items, the key's picture decides.
+			{ "Psychic Scream", "FHOWTO_EARLY_PANIC_FMT" },
+			{ "Abolish Disease", "FHOWTO_EARLY_DISEASE_FMT" }, { "Cure Disease", "FHOWTO_EARLY_DISEASE_FMT" },
+			{ "Dispel Magic", "FHOWTO_EARLY_DISPELM_FMT" } } },
 	-- 30 Nov 2026 (Paladin check A+B, Rob via Sparring: "Ik volg uiteraard weer jouw advies"): emergency and situation
 	-- buttons were steps of the row (F3, N4, F4, N1). Lay on Hands (20 min, all your mana: Wowhead 633), Templar's
 	-- Bulwark (5 min) for the tank, Purify/Cleanse and Divine Favor for the healer, Repentance (Humanoids only; Icy Veins
@@ -2497,7 +2505,15 @@ local ORDER_EXTRA = {
 		situ = { { "Hammer of Justice", "FHOWTO_EARLY_INTERRUPT_FMT" },
 		{ "Exorcism", "FHOWTO_EARLY_UNDEAD_FMT" },
 		{ "Hammer of Wrath", "FHOWTO_EARLY_HOW_FMT" },
+		-- 2 Dec 2026 (emergency buttons A+B): Divine Shield / Divine Protection share key Z and a 5 min cooldown (DB2
+		-- Category 37); two items, the key's picture decides which one shows. Divine Shield first (Warcraft Tavern Prot:
+		-- "make Divine Shield your priority"), then Lay on Hands. Blessing of Protection: on a friend, not the tank
+		-- (pacify; Icy Veins Ret 15 Nov), so only in a group. Blessing of Freedom: root and slow immune (DB2).
+		{ "Divine Shield", "FHOWTO_EARLY_TROUBLE_FMT" },
+		{ "Divine Protection", "FHOWTO_EARLY_TROUBLE_FMT" },
 		{ "Lay on Hands", "FHOWTO_EARLY_TROUBLE_FMT" },
+		{ "Blessing of Protection", "FHOWTO_EARLY_BOP_FMT", group = true },
+		{ "Blessing of Freedom", "FHOWTO_RACE_ROOT_FMT" },
 		{ "Templar's Bulwark", "FHOWTO_EARLY_BIGHIT_FMT", band = 2 },
 		{ "Swift Judgement", "FHOWTO_EARLY_TAUNT2_FMT", band = 2, names = { 20271 } }, -- Judgement
 		{ "Purify", "FHOWTO_EARLY_DISPEL_FMT", healer = true },
@@ -2530,7 +2546,16 @@ local ORDER_EXTRA = {
 		-- 30 Nov 2026 (Rob via Sparring: "Ja, voor die kat-volgorde"; Rob GEMETEN: Prowl → Faerie Fire breaks Prowl): for
 		-- the cat Faerie Fire is no step of the row (it stood right after Prowl when Shred was not bought yet) but a line:
 		-- after your opener. The bear keeps it as its pull (this skip is per form, see `skip` in EarlyBlock).
-		{ "Faerie Fire", "FHOWTO_EARLY_FF_CAT_FMT", form = "cat" } } },
+		{ "Faerie Fire", "FHOWTO_EARLY_FF_CAT_FMT", form = "cat" },
+		-- 2 Dec 2026 (emergency buttons A+B): Barkskin in every form (physical damage only); Tranquility for the healer
+		-- in a group; Rebirth in a group (30 min, a seed); poison/curse as a caster (Moonkin/Tree too; in Bear/Cat those
+		-- keys do nothing). Frenzied Regeneration already has the Bear's "Low on health?" line.
+		{ "Barkskin", "FHOWTO_EARLY_BARK_FMT" },
+		{ "Tranquility", "FHOWTO_EARLY_TRANQ_FMT", healer = true, soloOff = true },
+		{ "Rebirth", "FHOWTO_EARLY_REBIRTH_FMT", group = true },
+		{ "Abolish Poison", "FHOWTO_EARLY_POISON_FMT", caster = true },
+		{ "Cure Poison", "FHOWTO_EARLY_POISON_FMT", caster = true },
+		{ "Remove Curse", "FHOWTO_EARLY_CURSE_FMT", caster = true } } },
 	-- 30 Nov 2026 (Rogue check A+B, Rob via Sparring: "Ik volg uiteraard weer jouw advies" + choices 1-13 "jouw advies",
 	-- in ronde B's form): the Stealth openers never showed (their keys show the normal spell; they live in now.alt and
 	-- need the role text to name them). Lines: Garrote (from behind; Sub: until Dirty Deeds, Icy Veins Sub "always use
@@ -2546,7 +2571,8 @@ local ORDER_EXTRA = {
 		{ "Kick", "FHOWTO_EARLY_INTERRUPT_FMT" }, { "Vanish", "FHOWTO_EARLY_TROUBLE_FMT" },
 		{ "Adrenaline Rush", "FHOWTO_EARLY_STRONG_FMT" },
 		{ "Preparation", "FHOWTO_EARLY_PREP_FMT", names = { 1856, 5277 } }, -- Vanish, Evasion
-		{ "Cold Blood", "FHOWTO_EARLY_COLDBLOOD_FMT", after = { 2098 } } }, -- Eviscerate
+		{ "Cold Blood", "FHOWTO_EARLY_COLDBLOOD_FMT", after = { 2098 } }, -- Eviscerate
+		{ "Sprint", "FHOWTO_EARLY_SPRINT_FMT" } }, -- 2 Dec 2026 (emergency buttons A+B): off the GCD, keeps Stealth
 		replaces = { ["Mutilate"] = { "Backstab", "Sinister Strike" }, ["Hemorrhage"] = { "Backstab", "Sinister Strike" } } },
 	-- situ = other "only in this situation" buttons of the Simple order, each with its own line (Rob's Warlock, 28 Nov:
 	-- "life tap staat ook in de volgorde, en eigenlijk moet je die gebruiken als je low op mana bent toch?"); the
@@ -2567,7 +2593,11 @@ local ORDER_EXTRA = {
 			{ "Lightning Mastery", "FHOWTO_EARLY_STRONG_FMT" }, { "Rage of the Farseer", "FHOWTO_EARLY_STRONG_FMT" },
 			{ "Nature's Swiftness", "FHOWTO_EARLY_NSWIFT_FMT", healer = true, after = { 331 } }, -- Healing Wave
 			{ "Cure Poison", "FHOWTO_EARLY_DISPEL_FMT", healer = true, pair = { "Cure Disease", "FHOWTO_EARLY_DISPEL2_FMT" } },
-			{ "Mana Tide Totem", "FHOWTO_EARLY_MANA_FMT" } } },
+			{ "Mana Tide Totem", "FHOWTO_EARLY_MANA_FMT" },
+			-- 2 Dec 2026 (emergency buttons A+B): Tremor pulses every 4 s (DB2), Grounding one spell per 10 s; both need
+			-- their Totem item (K). Purge has no key on 12 x 4 (keys12), so liveD.
+			{ "Tremor Totem", "FHOWTO_EARLY_TREMOR_FMT" }, { "Grounding Totem", "FHOWTO_EARLY_GROUND_FMT" },
+			{ "Purge", "FHOWTO_EARLY_PURGE_FMT", liveD = true } } },
 	-- 30 Nov 2026 (Warrior check A+B, Rob via Sparring: "Ik volg uiteraard weer jouw advies"): noform = not for a role in
 	-- that stance. Thunder Clap not in Berserker Stance (F6, DB2 6343 Battle+Defensive); Taunt only for the tank (N1: on F
 	-- in Battle Stance it does nothing); Execute a line, not a step (F4, Icy Veins Arms: "not into a weak mob"), not in
@@ -2581,7 +2611,14 @@ local ORDER_EXTRA = {
 		{ "Pummel", "FHOWTO_EARLY_INTERRUPT_FMT", form = "berserker" },
 		{ "Death Wish", "FHOWTO_EARLY_STRONG_FMT" },
 		{ "Reckless Swings", "FHOWTO_EARLY_RAGEHEALTH_FMT" },
-		{ "Spearing Strike", "FHOWTO_EARLY_GIANT_FMT", form = "battle" } } },
+		{ "Spearing Strike", "FHOWTO_EARLY_GIANT_FMT", form = "battle" },
+		-- 2 Dec 2026 (emergency buttons, Sonnet-A + Opus-B, B over A; Rob: "Ja begin met de nood knoppen"): DB2 71139
+		-- Retaliation Battle Stance only, Shield Wall Defensive Stance only (and a shield), Berserker Rage Berserker
+		-- Stance (fear, sap, incapacitate immune), Intimidating Shout every stance; no shared cooldown (Blizzard 30 Sep).
+		{ "Retaliation", "FHOWTO_EARLY_RETAL_FMT", form = "battle" },
+		{ "Shield Wall", "FHOWTO_EARLY_BIGHIT_FMT", form = "defensive" },
+		{ "Berserker Rage", "FHOWTO_EARLY_BRAGE_FMT", form = "berserker" },
+		{ "Intimidating Shout", "FHOWTO_EARLY_PANIC_FMT" } } },
 	-- The Warlock's Shoot is not on the block (its own Beginner mistakes say so), so its wand line never shows: no guess.
 	-- 30 Nov 2026 (Warlock check A+B, Rob's standing yes via Sparring, ronde B's tested form): situation buttons were steps
 	-- of the row. Fear (Affliction: a second enemy, WH 5782 "Damage caused may interrupt"), Shadowburn (Destro: an enemy
@@ -2602,7 +2639,10 @@ local ORDER_EXTRA = {
 		{ "Shadow Bolt", "FHOWTO_EARLY_TRANCE_FMT", band = 1, names = { 17941 }, needs = 18094, skipNeeds = true },
 		{ "Shadowburn", "FHOWTO_EARLY_SBURN_FMT", band = 3, after = { 426316 } },
 		{ "Demonic Sacrifice", "FHOWTO_EARLY_DSAC_FMT", band = 2, needs = 425464, after = { 425464 } },
-		{ "Soul Fire", "FHOWTO_EARLY_DECIM_FMT", band = 2, needs = 440870, after = { 686, 5676, 440870 } } } },
+		{ "Soul Fire", "FHOWTO_EARLY_DECIM_FMT", band = 2, needs = 440870, after = { 686, 5676, 440870 } },
+		-- 2 Dec 2026 (emergency buttons A+B): Shadow Ward 30 s cooldown, Howl of Terror 2 s cast, Death Coil also heals
+		{ "Shadow Ward", "FHOWTO_EARLY_WARD_SHADOW_FMT" }, { "Howl of Terror", "FHOWTO_EARLY_PANIC_FMT" },
+		{ "Death Coil", "FHOWTO_EARLY_COIL_FMT" } } },
 }
 
 -- 28 Nov 2026 (Rob via Sparring, Hunter 10: "Aspect of the hawk is niet wat je elke keer moet gebruiken eerst. Maar dat
@@ -3323,6 +3363,9 @@ local function EarlyBlock(token, opt)
 			return (not s.form or s.form == form) and (not s.noform or s.noform ~= form) and (not s.caster or not form)
 				and (not s.band or (s.band == roleBand and not form)) and (not s.healer or healer)
 				and not (s.soloOff and soloMode)
+				-- 2 Dec 2026 (emergency buttons A+B, Rob: "Ja begin met de nood knoppen"): s.group = only in a group (a
+				-- line for a friend: Rebirth, Blessing of Protection); the panel redraws on GROUP_ROSTER_UPDATE
+				and (not s.group or (IsInGroup and IsInGroup()) or false)
 		end
 		-- s.needs = a spell id (a talent: Eclipse) the line only makes sense with; the row skip above does not wait for it
 		local function SituShown(s)
@@ -4044,6 +4087,17 @@ local function EarlyBlock(token, opt)
 				and (K(s[1]) or (named[s[1]] and now.alt and now.alt[s[1]]))
 			-- s.pair = { spell, key } (Shaman N3/N4): both known → one line, two icons, the pair's key; only the second
 			-- known (Earthbind without its Earth Totem) → that one with the line's own key
+			-- s.liveD (2 Dec 2026, emergency buttons A+B): a spell with no key on every block style (the Shaman's Purge
+			-- on 12 x 4) falls back like RACE_SITU does: your bars, or "block D". Only on single-name items (a two-name
+			-- key would give its other, older rank a second line).
+			if not k and s.liveD and SituShown(s) and not aoeSkip[s[1]] and ns.ForeverKnownSpell then
+				local okK, id = pcall(ns.ForeverKnownSpell, s[1])
+				if okK and id then
+					local okN, nm = pcall(C_Spell.GetSpellName, id)
+					k = LiveD({ name = (okN and type(nm) == "string" and nm ~= "") and nm or s[1], en = s[1], show = id,
+						code = "D", label = ns:L("FTRAIN_BLOCK_D") })
+				end
+			end
 			local k2 = s.pair and SituShown(s) and K(s.pair[1])
 			if k and k2 then
 				Situ(ns:L(s.pair[2]):format(k.name, "**" .. k.label .. "**", k2.name, "**" .. k2.label .. "**"), { k, k2 })

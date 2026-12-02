@@ -25,6 +25,35 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 2 dec (nacht) — FOREVER noodknoppen en dispels in "Wat druk je in" → "When needed" (`/reload`)
+
+Waar: How you play → Wat druk je in (het paneel), onder "When needed". De toets komt uit het blok.
+- [ ] Warrior: Arms (Battle Stance) "Several enemies hitting you up close? Retaliation"; Prot (Defensive) "Big damage
+  coming? Shield Wall"; Fury vanaf 36 (Whirlwind) "An enemy that fears or saps? Berserker Rage"; level 30-35 Fury nog
+  geen Berserker Rage-regel (speelt als Arms). Iedereen vanaf 22: "Too many enemies on you? Intimidating Shout".
+  How you play → Beginner mistakes: "… and Shield Wall … All four need a shield".
+- [ ] Druid: Barkskin-regel in elke vorm (44+). Als caster/Moonkin/Tree: poison-regel (14-25 Cure Poison, vanaf 26
+  Abolish Poison, NOOIT allebei) en curse-regel; in Bear/Cat niet. Resto in een groep: Tranquility; alleen: niet.
+  Rebirth-regel alleen in een groep (20+), na een invite binnen een paar seconden, na leave weg.
+- [ ] Mage: curse-regel (Remove Lesser Curse, 18+), Fire Ward (20+) en Frost Ward (22+) als twee regels.
+- [ ] Paladin: "In trouble?" met Divine Protection (6-33), vanaf 34 Divine Shield, nooit allebei; vóór Lay on Hands.
+  "Rooted or slowed? Blessing of Freedom" (18+). Blessing of Protection-regel ("not the tank") alleen in een groep.
+- [ ] Priest (ook Shadow): "Too many enemies on you? Psychic Scream"; disease-regel (14-31 Cure, 32+ Abolish, nooit
+  allebei); Dispel Magic-regel (18+).
+- [ ] Rogue: Sprint-regel (10+). Warlock: Shadow Ward (32+), Howl of Terror (40+), Death Coil (42+).
+- [ ] Shaman: Tremor Totem (18+, alleen met Earth Totem in je tassen), Grounding Totem (30+, alleen met Air Totem).
+  Purge (12+): op het 4-rijen-blok met Shift-Q; op 12 x 4 (`/mh block style 12x4`) met "block D" of de toets van je
+  eigen balk.
+- [ ] MEETPUNTEN (A+B konden het niet meten):
+  1. Berserker Rage terwijl je gefeard wegrent: kun je hem indrukken, en stopt de fear? (Bepaalt of de zin "Feared? … breaks
+     it" mag; nu zegt hij "first".)
+  2. Blessing of Freedom op een root die er AL zit: is hij meteen weg? (De zin zegt "breaks it".)
+  3. Rebirth vanuit Bear/Cat in een gevecht: één druk, verlaat hij de vorm? En in Moonkin: blijf je Moonkin?
+  4. Paladin 34+: na Divine Shield is Blessing of Protection op jezelf geweigerd, op een groepslid lukt hij; Divine
+     Protection is grijs na Divine Shield (gedeelde 5 min).
+  5. Shadow Priest in Shadowform: Abolish Disease op jezelf, zonder uit de vorm te gaan (data zegt: ja).
+  6. Prot zonder schild: Shield Wall geeft een foutmelding.
+
 ## 2 dec (middag na release) — FOREVER tussendoor: Tas vol werkt mee, "none of your characters" (`/reload`)
 
 - [ ] Tas (bijna) vol → het venster "Bags full" gaat open. Verkoop bij een vendor wat het noemt: de lijst wordt meteen

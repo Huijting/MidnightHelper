@@ -280,7 +280,7 @@ Activa Actitud de batalla (Ctrl-1), Grito de batalla (Shift-X). Entra con Cargar
 - Cargar en Actitud defensiva. Allí solo funciona con el talento **Vanguardia**. Sin él, recibes un error en rojo.
 - Cargar en combate. Cargar solo empieza un combate; cuando ya estás luchando, no funciona.
 - Atronar (Shift-1) no funciona en Actitud rabiosa.
-- Azote de escudo, Bloqueo con escudo y Embate con escudo sin escudo. Los tres necesitan un escudo en la mano izquierda.
+- Azote de escudo, Bloqueo con escudo, Embate con escudo y Muro de escudo sin escudo. Los cuatro necesitan un escudo en la mano izquierda.
 - Esperar que Embate sea rápido. En Forever tiene 1,5 segundos de lanzamiento y 15 segundos de reutilización.
 - Represalias y Muro de escudo están los dos en C, cada uno con su propia reutilización de 15 minutos. Guárdalos para los apuros de verdad.]] },
 	},

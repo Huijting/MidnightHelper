@@ -20,6 +20,16 @@ Rob via Sparring 02-12, letterlijk: *"Ja, sorteer maar."* Alleen sorteren, niets
    209 → 207. ⚠️ Eerder stond hier ook Frostbrand Weapon: FOUT van mij. KEEP_ON is een filter (waar een spell heen gaat
    ALS hij op een toets staat), geen lijst van wat het paneel toont. Frostbrand blijft dus in b.
 
+✅ **2 dec (nacht), Rob: *"Ja begin met de nood knoppen"*:** de noodknoppen en dispels uit a (29: Retaliation,
+Intimidating Shout, Shield Wall, Berserker Rage, Barkskin, Tranquility, Rebirth, Cure/Abolish Poison, Remove Curse,
+Remove Lesser Curse, Fire/Frost Ward, Divine Protection/Shield, Blessing of Protection/Freedom, Psychic Scream,
+Cure/Abolish Disease, Dispel Magic, Sprint, Tremor/Grounding Totem, Purge, Shadow Ward, Howl of Terror, Death Coil) zijn
+GEBOUWD als "When needed"-regels. Frenzied Regeneration had al een regel (de controle telde hem toch, want die regel
+staat in de code, niet in een tabel). De controle: 207 → 178. De telling hieronder is van vóór die ronde.
+⚠️ Daarna een tweede blinde vlek (GEMETEN): de controle telde commentaar in de code als paneel. Gerepareerd → **192**.
+Nieuw zichtbaar (niet in de telling hieronder): Study (6, alle rassen: c), Bear Form en Cat Form (vormknoppen: d,
+staan ze in het paneel?), Teleport: Orgrimmar en Teleport: Stormwind (c).
+
 ## Telling per class
 
 | Class | a | b | c | d | totaal |

@@ -38,6 +38,21 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
   (gevechtsknop), b 26 (aan laten staan), c 93 (geen gevechtsknop; data-vlag "niet in gevecht" bevestigt een deel), d 47
   (twijfel). Blinde vlek forever_coverage: Flametongue/Frostbrand Weapon en Mage Armor staan al in KEEP_ON. Niets
   gebouwd; Rob kiest.
+- Rob: *"Ja begin met de nood knoppen"* → stapel a uit WTP_SORTERING: 29 noodknoppen/dispels (8 classes) als "When
+  needed"-regels (ORDER_EXTRA situ). Ronde A = mh-research op Sonnet, B = Opus los, B over A
+  (`Tools\verhuizing\noodknoppen-{opdracht,A,B,B-over-A}-02-12.md`). **Sonnet-A: 5 F, 3 ernstig** (Purge onzichtbaar op
+  12 x 4; Rebirth-zin "uit je vorm" fout voor Moonkin/Tree; BoP-zin zonder "not the tank") + 2 licht. Gebouwd wat A+B
+  eens zijn: 19 nieuwe FHOWTO_EARLY_*_FMT (7 talen), hergebruik BIGHIT/TROUBLE/RACE_ROOT. Code: nieuwe situ-optie
+  `group` (alleen in een groep: Rebirth, Blessing of Protection) en `liveD` (terugval op balk/blok D, alleen Purge).
+  Frenzied Regeneration niet (staat al in de Bear-regel). Warrior Beginner mistake: Shield Wall heeft ook een schild
+  nodig. Dekking: "niet in Wat druk je in" 207 → 178 (GEMETEN). Daarna tweede blinde vlek gerepareerd (hele soort):
+  forever_coverage telde Lua-COMMENTAAR in ORDER_EXTRA e.d. als paneel (mijn eigen "Frenzied Regeneration already has…"
+  telde mee). Nu zonder commentaar + CODE_PANEL (Frenzied Regeneration, door de code gebouwd) + 2 positieve controles.
+  Eerlijk getal: **192**; nieuw zichtbaar: Study (6, alle 10 rassen), Bear Form, Cat Form, Teleport: Orgrimmar/Stormwind
+  (stonden alleen in commentaar). Niet gebouwd: Rob kiest. Meetpunten op TESTLIJST. NIET in een release.
+  Nog open uit WTP_SORTERING: CC (Polymorph, Blind, Freezing Trap, Gouge, Entangling Roots …), de rest van a
+  (Hamstring, Mocking Blow, Intercept, Recklessness, Pounce, Kidney Shot, Stoneclaw/Magma Totem, Vampiric Embrace), b
+  en d: Rob kiest.
 - Tussendoor (Rob via Sparring): (1) ForeverBagFull: venster leest de tas opnieuw bij BAG_UPDATE_DELAYED; automatisch
   geopend en weer boven /mh bags-grens = dicht (Rob: *"Kan dit dynamisch meewerken?"*). Hele soort nagelopen (mh-sweep +
   zelf): Writs-venster ververst alleen bij een NIEUWE writ (open, klein). (2) First Aid = 1 silver (Rob GEMETEN bij

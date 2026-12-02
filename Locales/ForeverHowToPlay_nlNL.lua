@@ -271,7 +271,7 @@ Battle Stance aan (Ctrl-1), Battle Shout (Shift-X). Charge (R) erin. Rend (Shift
 - Charge in Defensive Stance. Daar werkt hij alleen met het talent **Vanguard**. Zonder dat krijg je een rode foutmelding.
 - Charge in een gevecht. Charge begint alleen een gevecht; als je al vecht, werkt hij niet.
 - Thunder Clap (Shift-1) werkt niet in Berserker Stance.
-- Shield Bash, Shield Block en Shield Slam zonder schild. Alle drie hebben een schild in je off hand nodig.
+- Shield Bash, Shield Block, Shield Slam en Shield Wall zonder schild. Alle vier hebben een schild in je off hand nodig.
 - Verwachten dat Slam snel is. In Forever heeft hij een cast van 1,5 seconde en een cooldown van 15 seconden.
 - Retaliation en Shield Wall staan allebei op C, elk met een eigen cooldown van 15 minuten. Bewaar ze voor echte problemen.]] },
 	},

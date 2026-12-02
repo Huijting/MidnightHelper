@@ -279,7 +279,7 @@ Kampfhaltung an (Ctrl-1), Schlachtruf (Shift-X). Mit Sturmangriff (R) hinein. Ve
 - Sturmangriff in Verteidigungshaltung. Dort wirkt er nur mit dem Talent **Frontkämpfer**. Ohne es bekommst du eine rote Fehlermeldung.
 - Sturmangriff im Kampf. Sturmangriff beginnt nur einen Kampf; sobald du kämpfst, funktioniert er nicht.
 - Donnerknall (Shift-1) funktioniert nicht in Berserkerhaltung.
-- Schildhieb, Schildblock und Schildschlag ohne Schild. Alle drei brauchen einen Schild in der Nebenhand.
+- Schildhieb, Schildblock, Schildschlag und Schildwall ohne Schild. Alle vier brauchen einen Schild in der Nebenhand.
 - Erwarten, dass Zerschmettern schnell ist. In Forever hat es 1,5 Sekunden Zauberzeit und 15 Sekunden Abklingzeit.
 - Gegenschlag und Schildwall liegen beide auf C, jeder mit seiner eigenen Abklingzeit von 15 Minuten. Heb sie dir für echte Not auf.]] },
 	},

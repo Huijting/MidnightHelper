@@ -278,7 +278,7 @@ Postura de Batalha ligada (Ctrl-1), Brado de Batalha (Shift-X). Investida (R) pa
 - Investida na Postura de Defesa. Lá ela só funciona com o talento **Vanguarda**. Sem ele, você recebe um erro vermelho.
 - Investida em combate. Investida só começa uma luta; quando você já está lutando, ela não funciona.
 - Trovoada (Shift-1) não funciona na Postura de Berserker.
-- Trombada com Escudo, Levantar Escudo e Escudada sem escudo. Os três precisam de um escudo na mão secundária.
+- Trombada com Escudo, Levantar Escudo, Escudada e Muralha de Escudos sem escudo. Os quatro precisam de um escudo na mão secundária.
 - Esperar que Batida seja rápida. No Forever ela tem 1,5 segundo de conjuração e recarga de 15 segundos.
 - Retaliação e Muralha de Escudos estão ambas no C, cada uma com sua própria recarga de 15 minutos. Guarde para quando estiver em apuros de verdade.]] },
 	},

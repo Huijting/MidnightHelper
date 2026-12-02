@@ -282,7 +282,7 @@ Activa Actitud de batalla (Ctrl-1), Grito de guerra (Shift-X). Entra con Embesti
 - Embestir en Actitud defensiva. Allí solo funciona con el talento **Vanguardia**. Sin él, recibes un error en rojo.
 - Embestir en combate. Embestir solo empieza un combate; cuando ya estás luchando, no funciona.
 - Trueno (Shift-1) no funciona en Actitud rabiosa.
-- Azote de escudo, Bloquear con escudo y Embate con escudo sin escudo. Los tres necesitan un escudo en la mano izquierda.
+- Azote de escudo, Bloquear con escudo, Embate con escudo y Muro de escudo sin escudo. Los cuatro necesitan un escudo en la mano izquierda.
 - Esperar que Embate sea rápido. En Forever tiene 1,5 segundos de lanzamiento y 15 segundos de reutilización.
 - Represalias y Muro de escudo están los dos en C, cada uno con su propia reutilización de 15 minutos. Guárdalos para los apuros de verdad.]] },
 	},

@@ -30,6 +30,10 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Werkwijze: ronde A mh-research op Sonnet, ronde B Opus los, dan B over A; alleen A+B-feiten. Volgorde Mage (GEBOUWD
   2 dec), Hunter, Shaman, dan Priest+Warlock+Paladin+Druid+Rogue. "Niet in Wat druk je in" (146) is een aparte keuze.
 
+### Forever: noodknoppen en dispels in "Wat druk je in" (2 dec) — ✅ JA (Rob: "Ja begin met de nood knoppen"), GEBOUWD 2 dec, wacht op test
+- 29 spells uit stapel a van `docs/forever/WTP_SORTERING.md` als "When needed"-regels; A Sonnet + B Opus + B over A.
+  Test: TESTLIJST "2 dec (nacht) — noodknoppen". Nog te kiezen: CC, de rest van a, b, d.
+
 ### Coreway-campagne: startplek + Folio stap 6 route (2 dec) — ✅ JA (Rob: "mee in deze release"), GEBOUWD 2 dec, wacht op test
 - Bron: Rob mat Shift-J → Suggested Content; Sparring 02-12 gaf de route (Zygor). Home: Lor'themar + Shift-J + routeknop;
   Folio stap 6: Missive → Umbric → Rommath → campagne → Orb + quest naar Rommath. Test: TESTLIJST "2 dec (nacht)".
