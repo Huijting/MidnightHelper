@@ -218,19 +218,27 @@ Aspecto do Macaco ligado (a partir do 4, bloco D) até você ter Aspecto do Falc
 - 10: Alimentar Ajudante e Dispensar Ajudante não estão no bloco (você usa fora de combate); coloque-os numa barra sua. O mesmo vale para Assustar Fera (14).
 - 10: seu ajudante (veja "Seu ajudante", na aba Suas teclas). Quer outro animal depois? Primeiro deixe o seu ajudante no estábulo com um Mestre de Estábulo (Dispensar Ajudante não basta).
 - 12: Tiro Distrativo no F (faz o inimigo atacar você), Curar Ajudante no F2 (cura seu ajudante), Cortar Asas no Shift-F.
+- 14: Olho de Águia leva a sua visão para um lugar distante por até 1 minuto, só ao ar livre, e com Olhos da Fera você mesmo controla o seu ajudante por até 2 minutos enquanto o seu próprio personagem fica parado; nenhum dos dois está no bloco, então coloque-os numa barra sua se quiser.
 - 16: Armadilha Imolante no Shift-2, Mordida de Mangusto no Shift-C (só depois de você se esquivar). 18: Tiro Múltiplo no Shift-1.
 - 20: Tiro Certo no 4 (seu tiro grande), Aspecto do Guepardo no R (correr rápido; só para viajar: se algo atingir você, fica Estonteado por 4 segundos), Desvencilhar no Z, Armadilha Congelante no V.
-- O rastreamento (Rastrear Feras a partir do 1, mais tipos depois) mostra todas as criaturas de um tipo no seu minimapa. Só um rastreamento pode estar ligado por vez.
+- 22: Picada de Escorpídeo (bloco D) não causa dano, mas diminui em 2% a chance do inimigo de acertar ataques por 20 segundos, e Picada de Víbora (36, bloco D, tempo de recarga de 15 segundos) drena a mana do inimigo ao longo de 8 segundos, então use-a em inimigos que têm mana; um Caçador só pode ter uma Picada num inimigo, então nas lutas normais fique com Picada de Serpente.
+- 24: Tradição das Feras (não está no bloco) acrescenta informações sobre uma fera à descrição dela por 30 segundos, por exemplo o que ela come, e não faz a fera atacar você. Só funciona em feras.
+- O rastreamento mostra todas as criaturas de um tipo no seu minimapa, um tipo por vez: Rastrear Feras (1), Rastrear Humanoides (10), Rastrear Mortos-vivos (18), Rastrear Furtivos (24, mostra inimigos escondidos, por exemplo um Ladino furtivo), Rastrear Elementais (26), Rastrear Demônios (32), Rastrear Gigantes (40) e Rastrear Draconianos (50); nenhum está no bloco, então coloque os que você usa numa barra sua.
 - 26: Tiro Rápido no Q. 30: Fingir de Morto no X (levante-se de novo em até 6 minutos, senão você morre de verdade), Aspecto da Fera (bloco D; um Caçador de Sobrevivência tem ele numa tecla). 34: Armadilha Explosiva assume o Shift-2.
+- 28: Armadilha Gélida (bloco D) é uma armadilha aos seus pés, e você pode armá-la em combate: quando o primeiro inimigo chega perto, ela deixa uma área de gelo por 30 segundos, e todo inimigo em cima dela (a até 10 jardas) fica 60% mais lento; a armadilha espera 1 minuto.
+- 32: Sinalizador (bloco D): jogue-o num lugar a até 30 jardas, e por 30 segundos todo inimigo escondido ou invisível a até 10 jardas dele aparece, como um Ladino em Furtividade (tempo de recarga de 15 segundos).
 - 40: Malha: aprenda no seu instrutor de classe, e então você pode usar armaduras de malha.
-- As quatro armadilhas compartilham um tempo de recarga de 30 segundos.]] },
+- 40: Aspecto da Matilha (bloco D): você e o seu grupo a até 30 jardas correm 30% mais rápido, mas quem for atingido fica Estonteado (bem mais lento) por 4 segundos, então use só para viajar.
+- 46: Aspecto do Indomado (bloco D): você e os membros do seu grupo e da sua raide a até 30 jardas recebem menos dano de feitiços de Natureza (resistência a Natureza 45, e 60 a partir do nível 56); ele substitui o seu Aspecto do Falcão, porque só um aspecto pode estar ligado.
+- As quatro armadilhas (Armadilha Imolante, Armadilha Congelante, Armadilha Gélida e Armadilha Explosiva) compartilham um tempo de recarga de 30 segundos; você pode ter uma armadilha de Fogo e uma armadilha de Gelo no chão ao mesmo tempo, então nunca Armadilha Congelante e Armadilha Gélida juntas.]] },
 		{ "Erros de iniciante", [[
 - Atirar num inimigo bem do seu lado. Sua arma de fogo ou arco não funciona a menos de 8 jardas (a "zona morta"): use Golpe do Raptor (5), ou dê um passo para trás.
 - Golpe do Raptor, Cortar Asas, Mordida de Mangusto, Contra-ataque e Desvencilhar sem uma arma corpo a corpo na mão principal. Aí a descrição do feitiço diz em vermelho que você precisa de uma, e a tecla não faz nada. O machado ou a adaga com que você começa conta; uma Faca de Esfolamento ou uma vara de pesca não. Perdeu a sua? Um armeiro vende uma barata.
 - Esperar que uma tecla atire de longe e bata de perto. Uma macro não enxerga distância, então o corpo a corpo tem teclas próprias (5, Shift-F, Shift-C).
 - Apertar Curar Ajudante (F2) para se curar. Só cura seu ajudante. O Caçador não tem cura própria.
 - Correr e esperar que o Tiro Automático atire. No Forever ele só atira depois que você fica parado por mais ou menos meio segundo.
-- Ficar sem mana contra inimigos fáceis. Tiro Automático não custa nada; Tiro Arcano e Picada de Serpente custam mana. Contra um inimigo que morre com poucos tiros, deixe o Tiro Automático e seu ajudante fazerem o trabalho.]] },
+- Ficar sem mana contra inimigos fáceis. Tiro Automático não custa nada; Tiro Arcano e Picada de Serpente custam mana. Contra um inimigo que morre com poucos tiros, deixe o Tiro Automático e seu ajudante fazerem o trabalho.
+- Lutar com Aspecto do Guepardo ou Aspecto da Matilha ligado: cada golpe deixa você Estonteado por 4 segundos (com a Matilha, também cada membro do grupo que for atingido), então ligue primeiro o Aspecto do Falcão de novo.]] },
 	},
 	WARRIOR = {
 		{ "O que ele faz", [[

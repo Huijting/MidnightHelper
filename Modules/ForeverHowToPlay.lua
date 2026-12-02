@@ -224,19 +224,27 @@ Aspect of the Monkey on (from 4, block D) until you have Aspect of the Hawk. Hun
 - 10: Feed Pet and Dismiss Pet are not on the block (you use them outside a fight); put them on your own bar. The same for Scare Beast (14).
 - 10: your pet (see "Your pet", on the Your keys tab). Want another animal later? Put your pet in the stable at a Stable Master first (Dismiss Pet is not enough).
 - 12: Distracting Shot on F (makes the enemy attack you), Mend Pet on F2 (heals your pet), Wing Clip on Shift-F.
+- 14: Eagle Eye moves your view to a far spot for up to 1 minute, outdoors only, and Eyes of the Beast lets you steer your pet yourself for up to 2 minutes while your own character stands still; neither is on the block, so put them on your own bar if you want them.
 - 16: Immolation Trap on Shift-2, Mongoose Bite on Shift-C (only after you dodge). 18: Multi-Shot on Shift-1.
 - 20: Aimed Shot on 4 (your big shot), Aspect of the Cheetah on R (run fast; only for travel: when something hits you, you are dazed for 4 seconds), Disengage on Z, Freezing Trap on V.
-- Tracking (Track Beasts from 1, more kinds later) shows all creatures of one kind on your minimap. Only one tracking can be on at a time.
+- 22: Scorpid Sting (block D) does no damage but lowers the enemy's chance to hit with attacks by 2% for 20 seconds, and Viper Sting (36, block D, 15-second cooldown) drains the enemy's mana over 8 seconds, so use it on enemies that have mana; a Hunter can have only one Sting on an enemy, so for normal fights keep Serpent Sting.
+- 24: Beast Lore (not on the block) adds facts about a beast to its tooltip for 30 seconds, for example what it eats, and it does not make the beast attack you. It works on beasts only.
+- Tracking shows all creatures of one kind on your minimap, one kind at a time: Track Beasts (1), Track Humanoids (10), Track Undead (18), Track Hidden (24, shows hidden enemies, a stealthed Rogue for example), Track Elementals (26), Track Demons (32), Track Giants (40) and Track Dragonkin (50); none is on the block, so put the ones you use on your own bar.
 - 26: Rapid Fire on Q. 30: Feign Death on X (stand up again within 6 minutes, or you really die), Aspect of the Beast (block D; a Survival Hunter gets it on a key). 34: Explosive Trap takes over Shift-2.
+- 28: Frost Trap (block D) is a trap at your feet, and you can set it in a fight: when the first enemy comes near, it leaves an ice patch for 30 seconds, and every enemy on it (within 10 yards) is 60% slower; the trap waits 1 minute.
+- 32: Flare (block D): throw it at a spot up to 30 yards away, and for 30 seconds every hidden or invisible enemy within 10 yards of it shows up, such as a Rogue in Stealth (cooldown 15 seconds).
 - 40: Mail: learn it at your class trainer, then you can wear mail armor.
-- All four traps share one 30-second cooldown.]] },
+- 40: Aspect of the Pack (block D): you and your group within 30 yards run 30% faster, but whoever gets hit is dazed (much slower) for 4 seconds, so use it only to travel.
+- 46: Aspect of the Wild (block D): you and your party and raid members within 30 yards take less damage from Nature spells (Nature resistance 45, and 60 from level 56); it replaces your Aspect of the Hawk, because only one aspect can be on.
+- All four traps (Immolation Trap, Freezing Trap, Frost Trap and Explosive Trap) share one 30-second cooldown; you can have one Fire trap and one Frost trap on the ground at a time, so never Freezing Trap and Frost Trap together.]] },
 		{ "Beginner mistakes", [[
 - Shooting at an enemy right next to you. Your gun or bow does not work within 8 yards (the "dead zone"): use Raptor Strike (5), or step back.
 - Raptor Strike, Wing Clip, Mongoose Bite, Counterattack and Disengage with no melee weapon in your main hand. Then the spell's tooltip says in red that it needs one, and the key does nothing. The axe or dagger you start with counts; a Skinning Knife or a fishing pole does not. Lost yours? A weaponsmith sells a cheap one.
 - Expecting one key to shoot far away and hit up close. A macro cannot see distance, so melee has its own keys (5, Shift-F, Shift-C).
 - Pressing Mend Pet (F2) to heal yourself. It heals your pet only. The Hunter has no self heal.
 - Running and expecting Auto Shot to shoot. In Forever it only shoots once you have stood still for about half a second.
-- Running out of mana on easy enemies. Auto Shot costs nothing; Arcane Shot and Serpent Sting cost mana. On an enemy that dies in a few shots, let Auto Shot and your pet do the work.]] },
+- Running out of mana on easy enemies. Auto Shot costs nothing; Arcane Shot and Serpent Sting cost mana. On an enemy that dies in a few shots, let Auto Shot and your pet do the work.
+- Fighting in Aspect of the Cheetah or Aspect of the Pack: every hit dazes you for 4 seconds (with the Pack, every group member who gets hit too), so put Aspect of the Hawk back on first.]] },
 	},
 	WARRIOR = {
 		{ "What it does", [[

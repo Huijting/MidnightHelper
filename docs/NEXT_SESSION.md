@@ -24,6 +24,9 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
   gelijk. Advies aan Sparring: doorgaan met Sonnet-A zolang B Opus blijft. Rapporten `Tools\verhuizing\magegaten-*`.
   Gebouwd: Mage "What comes later" (Dampen/Amplify, 12 teleports/portals bij naam, gems) + 7 vertalingen (mh-writer,
   clientnamen gemeten). Meetpunten op TESTLIJST. NIET in een release; releasepoort geldt.
+  Rob: *"ja, maak ze maar af"* → Hunter (16): Sonnet-A **1 F ernstig** (Pack: "hele groep dazed bij één klap"; fout:
+  alleen wie geraakt wordt) + 6 T klein; B's advies per item gebouwd (Hunter What comes later + 1 Beginner mistake),
+  7 vertalingen. Shaman (12) en Priest/Warlock/Paladin/Druid/Rogue (23) lopen.
 - ⚠️ Site: `tools/build_site.py` PATCH_LIVE kreeg 120107 (cf5a3e5). De nachtbouw van de site draait uit de TAG, dus
   CODEX_TT6/LOREWALK komen pas met de VOLGENDE release-tag op /guides/ (site-chat GEMETEN).
 - TESTLIJST: Rob 2 dec: Show the way naar Lor'themar werkt; Missive WAS nodig; Spaanse client niet testbaar.

@@ -211,19 +211,27 @@ Aspect of the Monkey aan (vanaf 4, blok D) tot je Aspect of the Hawk hebt. Hunte
 - 10: Feed Pet en Dismiss Pet staan niet op het blok (je gebruikt ze buiten een gevecht); zet ze op je eigen balk. Hetzelfde voor Scare Beast (14).
 - 10: je pet (zie "Je pet", op het tabblad Je toetsen). Wil je later een ander dier? Zet je pet eerst in de stal bij een Stable Master (Dismiss Pet is niet genoeg).
 - 12: Distracting Shot op F (laat de vijand jou aanvallen), Mend Pet op F2 (healt je pet), Wing Clip op Shift-F.
+- 14: Eagle Eye zet je beeld op een plek ver weg, tot 1 minuut lang en alleen buiten, en met Eyes of the Beast stuur je je pet zelf, tot 2 minuten lang, terwijl je eigen character stilstaat; geen van beide staat op het blok, dus zet ze op je eigen balk als je ze wilt.
 - 16: Immolation Trap op Shift-2, Mongoose Bite op Shift-C (alleen nadat jij een dodge doet). 18: Multi-Shot op Shift-1.
 - 20: Aimed Shot op 4 (je grote schot), Aspect of the Cheetah op R (snel rennen; alleen om te reizen: raakt iets je, dan ben je 4 seconden dazed), Disengage op Z, Freezing Trap op V.
-- Tracking (Track Beasts vanaf 1, later meer soorten) toont alle wezens van één soort op je minimap. Er kan maar één tracking tegelijk aan staan.
+- 22: Scorpid Sting (blok D) doet geen schade, maar verlaagt 20 seconden lang de kans van de vijand om met aanvallen te raken met 2%, en Viper Sting (36, blok D, cooldown 15 seconden) zuigt in 8 seconden de mana van de vijand leeg, dus gebruik die op vijanden die mana hebben; een Hunter kan maar één Sting op een vijand hebben, dus houd voor gewone gevechten Serpent Sting.
+- 24: Beast Lore (niet op het blok) zet 30 seconden lang feiten over een beest in zijn tooltip, bijvoorbeeld wat hij eet, en het beest valt je er niet door aan. Hij werkt alleen op beesten.
+- Tracking toont alle wezens van één soort op je minimap, één soort tegelijk: Track Beasts (1), Track Humanoids (10), Track Undead (18), Track Hidden (24, toont verborgen vijanden, bijvoorbeeld een Rogue in stealth), Track Elementals (26), Track Demons (32), Track Giants (40) en Track Dragonkin (50); geen ervan staat op het blok, dus zet de soorten die je gebruikt op je eigen balk.
 - 26: Rapid Fire op Q. 30: Feign Death op X (sta binnen 6 minuten weer op, anders ga je echt dood), Aspect of the Beast (blok D; een Survival Hunter krijgt hem op een toets). 34: Explosive Trap neemt Shift-2 over.
+- 28: Frost Trap (blok D) is een trap aan je voeten, en je kunt hem in een gevecht zetten: komt de eerste vijand dichtbij, dan laat hij 30 seconden een ijsplek achter, en elke vijand erop (binnen 10 yards) is 60% trager; de trap wacht 1 minuut.
+- 32: Flare (blok D): gooi hem naar een plek tot 30 yards weg, en 30 seconden lang wordt elke verborgen of onzichtbare vijand binnen 10 yards ervan zichtbaar, zoals een Rogue in Stealth (cooldown 15 seconden).
 - 40: Mail: leer het bij je class trainer, dan kun je mail armor dragen.
-- Alle vier de traps delen één cooldown van 30 seconden.]] },
+- 40: Aspect of the Pack (blok D): jij en je groep binnen 30 yards rennen 30% sneller, maar wie geraakt wordt is 4 seconden dazed (veel trager), dus gebruik hem alleen om te reizen.
+- 46: Aspect of the Wild (blok D): jij en je party- en raidleden binnen 30 yards krijgen minder schade van Nature-spells (Nature resistance 45, en 60 vanaf level 56); hij vervangt je Aspect of the Hawk, want er kan maar één aspect aan staan.
+- Alle vier de traps (Immolation Trap, Freezing Trap, Frost Trap en Explosive Trap) delen één cooldown van 30 seconden; je kunt één Fire-trap en één Frost-trap tegelijk op de grond hebben, dus nooit Freezing Trap en Frost Trap samen.]] },
 		{ "Beginnersfouten", [[
 - Schieten op een vijand die vlak naast je staat. Je geweer of boog werkt niet binnen 8 yards (de "dead zone"): gebruik Raptor Strike (5), of stap achteruit.
 - Raptor Strike, Wing Clip, Mongoose Bite, Counterattack en Disengage zonder melee weapon in je main hand. Dan zegt de tooltip van de spell in het rood dat je er een nodig hebt, en de toets doet niets. De bijl of dolk waarmee je begint telt; een Skinning Knife of een vishengel niet. Kwijt? Een weaponsmith verkoopt een goedkope.
 - Verwachten dat één toets ver weg schiet en van dichtbij slaat. Een macro kan geen afstand zien, dus melee heeft eigen toetsen (5, Shift-F, Shift-C).
 - Mend Pet (F2) indrukken om jezelf te healen. Hij healt alleen je pet. De Hunter heeft geen self-heal.
 - Rennen en verwachten dat Auto Shot schiet. In Forever schiet hij pas als je ongeveer een halve seconde stilstaat.
-- Zonder mana raken op makkelijke vijanden. Auto Shot kost niets; Arcane Shot en Serpent Sting kosten mana. Op een vijand die in een paar schoten doodgaat, laat je Auto Shot en je pet het werk doen.]] },
+- Zonder mana raken op makkelijke vijanden. Auto Shot kost niets; Arcane Shot en Serpent Sting kosten mana. Op een vijand die in een paar schoten doodgaat, laat je Auto Shot en je pet het werk doen.
+- Vechten met Aspect of the Cheetah of Aspect of the Pack aan: elke klap maakt je 4 seconden dazed (met de Pack ook elk groepslid dat geraakt wordt), dus zet eerst Aspect of the Hawk weer aan.]] },
 	},
 	WARRIOR = {
 		{ "Wat hij doet", [[

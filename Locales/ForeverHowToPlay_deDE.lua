@@ -219,19 +219,27 @@ Aspekt des Affen an (ab 4, Block D), bis du Aspekt des Falken hast. Mal des Jäg
 - 10: Tier füttern und Tier freigeben liegen nicht auf dem Block (du nutzt sie außerhalb eines Kampfes); leg sie auf deine eigene Leiste. Dasselbe gilt für Wildtier ängstigen (14).
 - 10: dein Begleiter (siehe „Dein Begleiter“ im Reiter Deine Tasten). Willst du später ein anderes Tier? Stell deinen Begleiter zuerst beim Stallmeister in den Stall (Tier freigeben reicht nicht).
 - 12: Ablenkender Schuss auf F (der Gegner greift dich an), Tier heilen auf F2 (heilt deinen Begleiter), Zurechtstutzen auf Shift-F.
+- 14: Adlerauge versetzt deine Sicht an einen weit entfernten Ort, bis zu 1 Minute lang und nur im Freien, und mit Augen des Wildtiers steuerst du deinen Begleiter bis zu 2 Minuten lang selbst, während deine eigene Figur stillsteht; keins von beiden liegt auf dem Block, also leg sie auf deine eigene Leiste, wenn du sie willst.
 - 16: Feuerbrandfalle auf Shift-2, Mungobiss auf Shift-C (nur nachdem du ausgewichen bist). 18: Mehrfachschuss auf Shift-1.
 - 20: Gezielter Schuss auf 4 (dein großer Schuss), Aspekt des Geparden auf R (schnell laufen; nur zum Reisen: Trifft dich etwas, bist du 4 Sekunden benommen), Rückzug auf Z, Eiskältefalle auf V.
-- Aufspüren (Wildtiere aufspüren ab 1, später mehr Arten) zeigt alle Kreaturen einer Art auf deiner Minikarte. Es kann immer nur ein Aufspüren aktiv sein.
+- 22: Skorpidstich (Block D) macht keinen Schaden, senkt aber 20 Sekunden lang die Trefferchance des Gegners mit Angriffen um 2%, und Vipernbiss (36, Block D, Abklingzeit 15 Sekunden) entzieht dem Gegner über 8 Sekunden Mana, also nutz ihn bei Gegnern, die Mana haben; ein Jäger kann nur einen Biss oder Stich auf einem Gegner haben, also bleib in normalen Kämpfen bei Schlangenbiss.
+- 24: Wildtierkunde (nicht auf dem Block) fügt dem Tooltip eines Wildtiers 30 Sekunden lang Infos hinzu, zum Beispiel was es frisst, und das Tier greift dich dadurch nicht an. Es wirkt nur auf Wildtiere.
+- Aufspüren zeigt alle Kreaturen einer Art auf deiner Minikarte, immer nur eine Art auf einmal: Wildtiere aufspüren (1), Humanoide aufspüren (10), Untote aufspüren (18), Verborgenes aufspüren (24, zeigt verborgene Gegner, zum Beispiel einen getarnten Schurken), Elementare aufspüren (26), Dämonen aufspüren (32), Riesen aufspüren (40) und Drachkin aufspüren (50); keins davon liegt auf dem Block, also leg die, die du nutzt, auf deine eigene Leiste.
 - 26: Schnellfeuer auf Q. 30: Totstellen auf X (steh innerhalb von 6 Minuten wieder auf, sonst stirbst du wirklich), Aspekt des Wildtiers (Block D; ein Überleben-Jäger bekommt ihn auf eine Taste). 34: Sprengfalle übernimmt Shift-2.
+- 28: Frostfalle (Block D) ist eine Falle zu deinen Füßen, und du kannst sie im Kampf legen: Kommt der erste Gegner nah heran, hinterlässt sie 30 Sekunden lang eine Eisfläche, und jeder Gegner darauf (innerhalb von 10 Metern) ist 60% langsamer; die Falle wartet 1 Minute.
+- 32: Leuchtfeuer (Block D): Wirf es auf einen Ort bis zu 30 Meter entfernt, und 30 Sekunden lang wird jeder verborgene oder unsichtbare Gegner innerhalb von 10 Metern davon sichtbar, etwa ein Schurke in Verstohlenheit (Abklingzeit 15 Sekunden).
 - 40: Panzer: Lern es bei deinem Klassenlehrer, dann kannst du Schwere Rüstung tragen.
-- Alle vier Fallen teilen sich eine Abklingzeit von 30 Sekunden.]] },
+- 40: Aspekt des Rudels (Block D): Du und deine Gruppe innerhalb von 30 Metern lauft 30% schneller, aber wer getroffen wird, ist 4 Sekunden benommen (viel langsamer), also nutz ihn nur zum Reisen.
+- 46: Aspekt der Wildnis (Block D): Du und deine Gruppen- und Schlachtzugsmitglieder innerhalb von 30 Metern bekommt weniger Schaden von Naturzaubern (Naturwiderstand 45, und 60 ab Stufe 56); er ersetzt deinen Aspekt des Falken, denn es kann nur ein Aspekt aktiv sein.
+- Alle vier Fallen (Feuerbrandfalle, Eiskältefalle, Frostfalle und Sprengfalle) teilen sich eine Abklingzeit von 30 Sekunden; du kannst eine Feuerfalle und eine Frostfalle gleichzeitig am Boden haben, also nie Eiskältefalle und Frostfalle zusammen.]] },
 		{ "Anfängerfehler", [[
 - Auf einen Gegner direkt neben dir schießen. Deine Schusswaffe oder dein Bogen funktioniert innerhalb von 8 Metern nicht (die „tote Zone“): Nutz Raptorstoß (5) oder geh einen Schritt zurück.
 - Raptorstoß, Zurechtstutzen, Mungobiss, Gegenangriff und Rückzug ohne Nahkampfwaffe in der Haupthand. Dann sagt der Tooltip des Zaubers in Rot, dass du eine brauchst, und die Taste tut nichts. Die Axt oder der Dolch, mit dem du anfängst, zählt; ein Kürschnermesser oder eine Angel nicht. Deine verloren? Ein Waffenschmied verkauft eine billige.
 - Erwarten, dass eine Taste weit schießt und nah zuschlägt. Ein Makro kann keine Entfernung sehen, deshalb hat der Nahkampf eigene Tasten (5, Shift-F, Shift-C).
 - Tier heilen (F2) drücken, um dich selbst zu heilen. Es heilt nur deinen Begleiter. Der Jäger hat keine Selbstheilung.
 - Laufen und erwarten, dass Automatischer Schuss schießt. In Forever schießt er erst, wenn du etwa eine halbe Sekunde stillgestanden hast.
-- Bei leichten Gegnern kein Mana mehr haben. Automatischer Schuss kostet nichts; Arkaner Schuss und Schlangenbiss kosten Mana. Bei einem Gegner, der nach ein paar Schüssen stirbt, lass Automatischer Schuss und deinen Begleiter die Arbeit machen.]] },
+- Bei leichten Gegnern kein Mana mehr haben. Automatischer Schuss kostet nichts; Arkaner Schuss und Schlangenbiss kosten Mana. Bei einem Gegner, der nach ein paar Schüssen stirbt, lass Automatischer Schuss und deinen Begleiter die Arbeit machen.
+- Mit Aspekt des Geparden oder Aspekt des Rudels kämpfen: Jeder Treffer macht dich 4 Sekunden benommen (beim Rudel auch jedes Gruppenmitglied, das getroffen wird), also schalte zuerst wieder Aspekt des Falken an.]] },
 	},
 	WARRIOR = {
 		{ "Was er kann", [[

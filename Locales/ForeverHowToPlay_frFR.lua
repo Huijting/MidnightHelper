@@ -220,19 +220,27 @@ Aspect du singe actif (dès 4, bloc D) jusqu'à ce que tu aies Aspect du faucon.
 - 10 : Nourrir le familier et Renvoyer le familier ne sont pas sur le bloc (tu les utilises hors combat) ; mets-les sur ta propre barre. Pareil pour Effrayer une bête (14).
 - 10 : ton familier (voir « Ton familier », dans l'onglet Tes touches). Tu veux un autre animal plus tard ? Mets d’abord ton familier à l’écurie chez un Maître des écuries (Renvoyer le familier ne suffit pas).
 - 12 : Trait provocateur sur F (pousse l'ennemi à t'attaquer), Guérison du familier sur F2 (soigne ton familier), Coupure d'ailes sur Shift-F.
+- 14 : Oeil d'aigle déplace ta vue vers un endroit lointain pendant 1 minute au plus, en extérieur seulement, et Oeil de la bête te permet de diriger toi-même ton familier pendant 2 minutes au plus, pendant que ton propre personnage reste immobile ; aucun des deux n'est sur le bloc, donc mets-les sur ta propre barre si tu les veux.
 - 16 : Piège d'Immolation sur Shift-2, Morsure de la mangouste sur Shift-C (seulement après une esquive de ta part). 18 : Flèches multiples sur Shift-1.
 - 20 : Visée sur 4 (ton gros tir), Aspect du guépard sur R (pour courir vite ; seulement pour voyager : si quelque chose te frappe, tu es hébété pendant 4 secondes), Désengagement sur Z, Piège givrant sur V.
-- Le pistage (Pistage des bêtes dès 1, d'autres types plus tard) montre toutes les créatures d'un type sur ta minicarte. Un seul pistage peut être actif à la fois.
+- 22 : Piqûre de scorpide (bloc D) ne fait aucun dégât mais baisse de 2 % les chances de l'ennemi de toucher avec ses attaques pendant 20 secondes, et Morsure de vipère (36, bloc D, cooldown de 15 secondes) draine le mana de l'ennemi sur 8 secondes, donc utilise-la sur les ennemis qui ont du mana ; un Chasseur ne peut avoir qu'une seule Morsure ou Piqûre sur un ennemi, donc pour les combats normaux garde Morsure de serpent.
+- 24 : Connaissance des bêtes (pas sur le bloc) ajoute des infos sur une bête à son infobulle pendant 30 secondes, par exemple ce qu'elle mange, et la bête ne t'attaque pas pour autant. Ça ne marche que sur les bêtes.
+- Le pistage montre toutes les créatures d'un type sur ta minicarte, un type à la fois : Pistage des bêtes (1), Pistage des humanoïdes (10), Pistage des morts-vivants (18), Pistage des camouflés (24, montre les ennemis cachés, un Voleur camouflé par exemple), Pistage des élémentaires (26), Pistage des démons (32), Pistage des géants (40) et Pistage des draconiens (50) ; aucun n'est sur le bloc, donc mets ceux que tu utilises sur ta propre barre.
 - 26 : Tir rapide sur Q. 30 : Feindre la mort sur X (relève-toi dans les 6 minutes, sinon tu meurs vraiment), Aspect de la bête (bloc D ; un Chasseur Survie l'a sur une touche). 34 : Piège explosif prend Shift-2.
+- 28 : Piège de givre (bloc D) est un piège à tes pieds, et tu peux le poser en combat : quand le premier ennemi s'approche, il laisse une plaque de glace pendant 30 secondes, et chaque ennemi dessus (à 10 mètres au plus) est ralenti de 60 % ; le piège attend 1 minute.
+- 32 : Fusée éclairante (bloc D) : lance-la vers un endroit jusqu'à 30 mètres, et pendant 30 secondes chaque ennemi caché ou invisible à 10 mètres au plus de ce point apparaît, comme un Voleur en Camouflage (cooldown de 15 secondes).
 - 40 : Mailles : apprends-les chez ton maître de classe, ensuite tu peux porter des armures de mailles.
-- Les quatre pièges partagent un même cooldown de 30 secondes.]] },
+- 40 : Aspect de la meute (bloc D) : toi et ton groupe à 30 mètres au plus courez 30 % plus vite, mais quiconque est touché est hébété (beaucoup plus lent) pendant 4 secondes, donc utilise-le seulement pour voyager.
+- 46 : Aspect de la nature (bloc D) : toi et les membres de ton groupe et de ton raid à 30 mètres au plus subissez moins de dégâts des sorts de Nature (résistance à la Nature 45, et 60 dès le niveau 56) ; il remplace ton Aspect du faucon, car un seul aspect peut être actif.
+- Les quatre pièges (Piège d'Immolation, Piège givrant, Piège de givre et Piège explosif) partagent un même cooldown de 30 secondes ; tu peux avoir un piège de Feu et un piège de Givre au sol en même temps, donc jamais Piège givrant et Piège de givre ensemble.]] },
 		{ "Erreurs de débutant", [[
 - Tirer sur un ennemi juste à côté de toi. Ton arme à feu ou ton arc ne marche pas à moins de 8 mètres (la « zone morte ») : utilise Attaque du raptor (5), ou recule.
 - Attaque du raptor, Coupure d'ailes, Morsure de la mangouste, Contre-attaque et Désengagement sans arme de corps à corps en main droite. L'infobulle du sort dit alors en rouge qu'il t'en faut une, et la touche ne fait rien. La hache ou la dague avec laquelle tu commences compte ; un Couteau à dépecer ou une canne à pêche, non. Tu as perdu la tienne ? Un fabricant d'armes en vend une pas chère.
 - Croire qu'une seule touche peut tirer de loin et frapper de près. Une macro ne peut pas voir la distance, donc le corps à corps a ses propres touches (5, Shift-F, Shift-C).
 - Appuyer sur Guérison du familier (F2) pour te soigner. Elle ne soigne que ton familier. Le Chasseur n'a pas de soin pour lui-même.
 - Courir en attendant que Tir automatique tire. Dans Forever, il ne tire qu'une fois que tu es resté immobile environ une demi-seconde.
-- Tomber à court de mana sur des ennemis faciles. Tir automatique ne coûte rien ; Tir des arcanes et Morsure de serpent coûtent du mana. Sur un ennemi qui meurt en quelques tirs, laisse Tir automatique et ton familier faire le travail.]] },
+- Tomber à court de mana sur des ennemis faciles. Tir automatique ne coûte rien ; Tir des arcanes et Morsure de serpent coûtent du mana. Sur un ennemi qui meurt en quelques tirs, laisse Tir automatique et ton familier faire le travail.
+- Combattre avec Aspect du guépard ou Aspect de la meute : chaque coup te rend hébété pendant 4 secondes (avec la meute, aussi chaque membre du groupe touché), donc remets d'abord Aspect du faucon.]] },
 	},
 	WARRIOR = {
 		{ "Ce qu'il fait", [[

@@ -25,6 +25,17 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 2 dec (middag na release) — FOREVER Hunter: tracking, Eagle Eye, stings, Frost Trap, Flare, aspecten (`/reload`)
+
+- [ ] Een Hunter → How you play → What comes later: nieuwe regels op 14, 22, 24, 28, 32, 40, 46, de tracking-regel met
+  alle 8 Track-spells, en de trap-regel met alle vier de traps; bij Beginner mistakes de Cheetah/Pack-regel.
+- [ ] MEETPUNTEN (niet als feit in de tekst):
+  - Kun je bij Eagle Eye zelf een plek kiezen? Staat je Hunter stil en weerloos tijdens Eyes of the Beast, en mag dat in een gevecht?
+  - Welke regels toont Beast Lore echt in de tooltip?
+  - Haalt Viper Sting of Scorpid Sting je Serpent Sting weg? Krijg je zelf mana van Viper Sting?
+  - Is er een trackingknop bij de minimap met een menu "Hunter Tracking"?
+  - "Enchanted Flare" (level 32): waar leer je hem, en vervangt hij Flare?
+
 ## 2 dec (middag na release) — FOREVER Mage: teleports, portals, Dampen/Amplify, mana-gems (`/reload`)
 
 - [ ] Een Mage → How you play → What comes later: een regel over Dampen Magic (12) en Amplify Magic (18); bij 20 de

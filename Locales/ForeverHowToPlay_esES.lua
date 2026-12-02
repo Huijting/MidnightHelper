@@ -222,19 +222,27 @@ Aspecto del mono activo (desde el 4, bloque D) hasta que tengas Aspecto del halc
 - 10: Alimentar mascota y Retirar mascota no están en el bloque (los usas fuera de combate); ponlos en tu propia barra. Lo mismo con Bestia temible (14).
 - 10: tu mascota (mira "Tu mascota", en la pestaña Tus teclas). ¿Quieres otro animal más adelante? Deja primero tu mascota en el establo con un Maestro de establos (Retirar mascota no basta).
 - 12: Disparo de distracción en F (hace que el enemigo te ataque), Sanar mascota en F2 (cura a tu mascota), Cortar alas en Shift-F.
+- 14: Ojo de águila lleva tu vista a un sitio lejano durante 1 minuto como mucho, solo al aire libre, y con Ojos de la bestia manejas tú mismo a tu mascota durante 2 minutos como mucho mientras tu propio personaje se queda quieto; ninguno de los dos está en el bloque, así que ponlos en tu propia barra si los quieres.
 - 16: Trampa de inmolación en Shift-2, Mordedura de mangosta en Shift-C (solo después de esquivar). 18: Multidisparo en Shift-1.
 - 20: Tiro de puntería en 4 (tu gran disparo), Aspecto del guepardo en R (corres rápido; solo para viajar: si algo te golpea, quedas atontado 4 segundos), Separación en Z, Trampa congelante en V.
-- El rastreo (Rastrear bestias desde el 1, más tipos después) muestra todas las criaturas de un tipo en tu minimapa. Solo puede haber un rastreo activo a la vez.
+- 22: Aguijón de escorpido (bloque D) no hace daño, pero baja un 2% la probabilidad del enemigo de acertar con sus ataques durante 20 segundos, y Picadura de víbora (36, bloque D, reutilización de 15 segundos) drena el maná del enemigo durante 8 segundos, así que úsala contra enemigos que tienen maná; un Cazador solo puede tener un aguijón o picadura en un enemigo, así que para los combates normales quédate con Aguijón de serpiente.
+- 24: Tradición de bestias (no está en el bloque) añade datos sobre una bestia a su descripción durante 30 segundos, por ejemplo qué come, y no hace que la bestia te ataque. Solo funciona con bestias.
+- El rastreo muestra todas las criaturas de un tipo en tu minimapa, un tipo a la vez: Rastrear bestias (1), Rastrear humanoides (10), Rastrear no-muertos (18), Rastrear lo oculto (24, muestra enemigos ocultos, por ejemplo un Pícaro en sigilo), Rastrear elementales (26), Rastrear demonios (32), Rastrear gigantes (40) y Rastrear dragonantes (50); ninguno está en el bloque, así que pon los que uses en tu propia barra.
 - 26: Fuego rápido en Q. 30: Fingir muerte en X (levántate antes de 6 minutos, o mueres de verdad), Aspecto de la bestia (bloque D; un Cazador de Supervivencia lo tiene en una tecla). 34: Trampa explosiva pasa a ocupar Shift-2.
+- 28: Trampa de Escarcha (bloque D) es una trampa a tus pies, y puedes ponerla en combate: cuando se acerca el primer enemigo, deja una zona de hielo durante 30 segundos, y cada enemigo encima (a 10 metros como mucho) va un 60% más lento; la trampa espera 1 minuto.
+- 32: Bengala (bloque D): lánzala a un sitio a 30 metros como mucho, y durante 30 segundos aparece cada enemigo oculto o invisible a 10 metros como mucho de ella, como un Pícaro en Sigilo (reutilización de 15 segundos).
 - 40: Mallas: apréndelo con tu instructor de clase, y entonces puedes llevar armaduras de mallas.
-- Las cuatro trampas comparten una reutilización de 30 segundos.]] },
+- 40: Aspecto de la manada (bloque D): te hace correr un 30% más rápido a ti y a tu grupo a 30 metros como mucho, pero quien recibe un golpe queda atontado (mucho más lento) durante 4 segundos, así que úsalo solo para viajar.
+- 46: Aspecto salvaje (bloque D): reduce el daño de los hechizos de Naturaleza para ti y para los miembros de tu grupo y de tu banda a 30 metros como mucho (resistencia a la Naturaleza 45, y 60 desde el nivel 56); sustituye a tu Aspecto del halcón, porque solo puede haber un aspecto activo.
+- Las cuatro trampas (Trampa de inmolación, Trampa congelante, Trampa de Escarcha y Trampa explosiva) comparten una reutilización de 30 segundos; puedes tener una trampa de Fuego y una trampa de Escarcha en el suelo a la vez, así que nunca Trampa congelante y Trampa de Escarcha juntas.]] },
 		{ "Errores de principiante", [[
 - Disparar a un enemigo que está justo a tu lado. Tu arma de fuego o tu arco no funciona a menos de 8 metros (la "zona muerta"): usa Golpe de raptor (5), o da un paso atrás.
 - Golpe de raptor, Cortar alas, Mordedura de mangosta, Contraataque y Separación sin un arma cuerpo a cuerpo en tu mano principal. Entonces la descripción del hechizo dice en rojo que necesitas una, y la tecla no hace nada. El hacha o la daga con la que empiezas cuenta; un Cuchillo para desollar o una caña de pescar, no. ¿La has perdido? Un armero vende una barata.
 - Esperar que una tecla dispare de lejos y golpee de cerca. Una macro no puede ver la distancia, así que el cuerpo a cuerpo tiene sus propias teclas (5, Shift-F, Shift-C).
 - Pulsar Sanar mascota (F2) para curarte a ti. Solo cura a tu mascota. El Cazador no tiene cura propia.
 - Correr y esperar que Tiro automático dispare. En Forever solo dispara cuando llevas quieto más o menos medio segundo.
-- Quedarte sin maná con enemigos fáciles. Tiro automático no cuesta nada; Tiro Arcano y Aguijón de serpiente cuestan maná. Contra un enemigo que muere en pocos disparos, deja que Tiro automático y tu mascota hagan el trabajo.]] },
+- Quedarte sin maná con enemigos fáciles. Tiro automático no cuesta nada; Tiro Arcano y Aguijón de serpiente cuestan maná. Contra un enemigo que muere en pocos disparos, deja que Tiro automático y tu mascota hagan el trabajo.
+- Luchar con Aspecto del guepardo o Aspecto de la manada: cada golpe te deja atontado durante 4 segundos (con la manada, también a cada miembro del grupo que reciba un golpe), así que vuelve a poner primero Aspecto del halcón.]] },
 	},
 	WARRIOR = {
 		{ "Qué hace", [[
