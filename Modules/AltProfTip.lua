@@ -114,13 +114,19 @@ local function Reach(rec, guid)
 		return UnitFactionGroup and UnitFactionGroup("player")
 	end)
 	myFac = okF and myFac or nil
-	if Readable(myRealm) and type(rec.realm) == "string" and rec.realm ~= myRealm then
-		return "realm", "another realm (" .. rec.realm .. "): no mail"
-	end
-	-- No realm saved (2 of Rob's 17 in his SV, 25 Nov): the server number in the GUID ("Player-6944-...") says it.
+	-- 2 Dec 2026 (Rob's /mh alttip on his Troll Warrior: 13 of his characters "another realm (CAMWOW EU4 Realm 10 RP)",
+	-- while EVERY one of them has server 6944 in its GUID, GEMETEN in his SV). The saved realm NAME is not stable in
+	-- Forever: older saves say "CAMWOW EU4 Realm 10 RP", newer ones nothing or "" (AFGELEID: GetRealmName changed). So
+	-- the server number in the GUID ("Player-6944-...") decides; the name only when a GUID number is missing and both
+	-- names are real.
 	local mine, theirs = ServerID(MyGUID()), ServerID(guid)
-	if type(rec.realm) ~= "string" and mine and theirs and mine ~= theirs then
-		return "realm", "another server (" .. theirs .. "): no mail"
+	if mine and theirs then
+		if mine ~= theirs then
+			return "realm", "another server (" .. theirs .. "): no mail"
+		end
+	elseif Readable(myRealm) and myRealm ~= "" and type(rec.realm) == "string" and rec.realm ~= ""
+		and rec.realm ~= myRealm then
+		return "realm", "another realm (" .. rec.realm .. "): no mail"
 	end
 	if not (Readable(myFac) and type(rec.faction) == "string" and rec.faction ~= "") then
 		return "unknown", "faction not saved yet (log in on it once)"
@@ -246,6 +252,49 @@ local function Known(guid)
 	return type(t) == "table" and next(t) ~= nil and t or nil
 end
 
+--- Does THIS character have the profession of skill line `line`? Same store and keys as Others().
+local function SelfHasLine(line)
+	local me = MyGUID()
+	local store = ns.db and (ns.IS_FOREVER and ns.db.foreverChars or ns.db.charCurrencies)
+	local rec = me and type(store) == "table" and store[me]
+	if type(rec) ~= "table" or type(rec.profs) ~= "table" then
+		return true -- not known: stay quiet rather than claim "none"
+	end
+	for _, p in ipairs(rec.profs) do
+		if type(p) == "table" then
+			local l = ns.IS_FOREVER and KeyLine(p.key) or tonumber(p.s)
+			if l == line then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+--- Names of your other characters that HAVE skill line `line` but cannot get mail from you (other server/faction).
+local function FarWithLine(line)
+	local out, me = {}, MyGUID()
+	local store = ns.db and (ns.IS_FOREVER and ns.db.foreverChars or ns.db.charCurrencies)
+	if type(store) ~= "table" then
+		return out
+	end
+	for guid, rec in pairs(store) do
+		if guid ~= me and type(rec) == "table" and type(rec.name) == "string" and type(rec.profs) == "table" then
+			local reach = Reach(rec, guid)
+			if reach == "realm" or reach == "faction" then
+				for _, p in ipairs(rec.profs) do
+					local l = type(p) == "table" and (ns.IS_FOREVER and KeyLine(p.key) or tonumber(p.s)) or nil
+					if l == line then
+						out[#out + 1] = rec.name
+						break
+					end
+				end
+			end
+		end
+	end
+	return out
+end
+
 --- The recipe line, or nil + why.
 local function RecipeLine(id, data, sub)
 	local line = RECIPE_LINE[sub]
@@ -279,6 +328,27 @@ local function RecipeLine(id, data, sub)
 		end
 	end
 	if #parts == 0 then
+		-- 2 Dec 2026 (Rob via Sparring, verbatim: "Ja, op je vraag: none of your characters has Leatherworking."):
+		-- silence read as broken. When NO character of yours has this profession (not this one, not another on either
+		-- side), say so. The name is the client's own recipe subclass name (GetItemSubClassInfo 9, sub).
+		-- Sparring 02-12 the same day: never "none" when one of yours DOES have it but cannot get mail (other server or
+		-- faction): then name them, so the player knows why there is no one to send it to.
+		local getSub = (C_Item and C_Item.GetItemSubClassInfo) or GetItemSubClassInfo
+		local okN, pname = false, nil
+		if getSub then
+			okN, pname = pcall(getSub, 9, sub)
+		end
+		pname = okN and type(pname) == "string" and pname ~= "" and pname or nil
+		local far = FarWithLine(line)
+		if pname and #far > 0 then
+			table.sort(far)
+			return ns:L("FALT_RECIPE_FAR_FMT"):format(pname, table.concat(far, ", ")),
+				("recipe, skill line %d: only on characters you cannot mail"):format(line)
+		end
+		if pname and not SelfHasLine(line) then
+			return ns:L("FALT_RECIPE_NONE_FMT"):format(pname),
+				("recipe, skill line %d: none of your characters has it"):format(line)
+		end
 		return nil, ("no other character with skill line %d you can mail to (%d of the other faction)"):format(line,
 			#apart)
 	end

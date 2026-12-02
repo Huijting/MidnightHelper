@@ -22272,6 +22272,8 @@ if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 	FMAC_MADE_FMT = "Makro \"%s\" ist in deiner Makroliste (Reiter deines Charakters). Zieh es auf eine Leiste.",
 	FMAC_HEAL_TITLE = "Gesundheitsstein, Heiltrank mit Shift",
 	FMAC_HEAL_DESC = "Drücken: dein bester Gesundheitsstein. Shift + drücken: dein bester Heiltrank.",
+	FMAC_HEAL_POTION_TITLE = "Heiltrank",
+	FMAC_HEAL_POTION_DESC = "Drücken: dein bester Heiltrank. Einen Gesundheitsstein von einem Hexenmeister bekommen? Dann kommt der zuerst, und der Heiltrank mit Shift.",
 	FMAC_BANDAGE_TITLE = "Verband",
 	FMAC_BANDAGE_DESC = "Dein bester Verband auf den Freund unter deiner Maus, sonst auf dich selbst. Du behältst dein Ziel.",
 	FMAC_ATTACK_TITLE = "Gegner wählen und angreifen",
@@ -22564,6 +22566,8 @@ if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 	FMAC_MADE_FMT = "la macro \"%s\" est dans ta liste de macros (onglet du personnage). Glisse-la sur une barre.",
 	FMAC_HEAL_TITLE = "Pierre de soins, potion avec Shift",
 	FMAC_HEAL_DESC = "Appui : ta meilleure pierre de soins. Shift + appui : ta meilleure potion de soins.",
+	FMAC_HEAL_POTION_TITLE = "Potion de soins",
+	FMAC_HEAL_POTION_DESC = "Appui : ta meilleure potion de soins. Un démoniste t’a donné une pierre de soins ? Elle passe alors en premier, et la potion avec Shift.",
 	FMAC_BANDAGE_TITLE = "Bandage",
 	FMAC_BANDAGE_DESC = "Ton meilleur bandage sur l'allié sous ta souris, sinon sur toi. Tu gardes ta cible.",
 	FMAC_ATTACK_TITLE = "Choisir un ennemi et attaquer",
@@ -22856,6 +22860,8 @@ if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 	FMAC_MADE_FMT = "la macro \"%s\" está en tu lista de macros (pestaña del personaje). Arrástrala a una barra.",
 	FMAC_HEAL_TITLE = "Piedra de salud, poción con Shift",
 	FMAC_HEAL_DESC = "Pulsar: tu mejor piedra de salud. Shift + pulsar: tu mejor poción de curación.",
+	FMAC_HEAL_POTION_TITLE = "Poción de curación",
+	FMAC_HEAL_POTION_DESC = "Pulsar: tu mejor poción de curación. ¿Un brujo te dio una piedra de salud? Entonces va primero, y la poción con Shift.",
 	FMAC_BANDAGE_TITLE = "Venda",
 	FMAC_BANDAGE_DESC = "Tu mejor venda en el aliado bajo tu ratón; si no hay, en ti. Mantienes tu objetivo.",
 	FMAC_ATTACK_TITLE = "Elegir un enemigo y atacar",
@@ -23148,6 +23154,8 @@ if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 	FMAC_MADE_FMT = "a macro \"%s\" está na sua lista de macros (aba do personagem). Arraste-a para uma barra.",
 	FMAC_HEAL_TITLE = "Pedra de Vida, poção com Shift",
 	FMAC_HEAL_DESC = "Apertar: sua melhor Pedra de Vida. Shift + apertar: sua melhor Poção de Cura.",
+	FMAC_HEAL_POTION_TITLE = "Poção de Cura",
+	FMAC_HEAL_POTION_DESC = "Apertar: sua melhor Poção de Cura. Ganhou uma Pedra de Vida de um Bruxo? Então ela vem primeiro, e a poção com Shift.",
 	FMAC_BANDAGE_TITLE = "Bandagem",
 	FMAC_BANDAGE_DESC = "Sua melhor bandagem no aliado sob o seu mouse; se não houver, em você mesmo. Você mantém o seu alvo.",
 	FMAC_ATTACK_TITLE = "Escolher um inimigo e atacar",
@@ -26326,6 +26334,8 @@ if ns._mhLocales and ns._mhLocales.itIT then fill("itIT", {
 -- from the client. Written by the build chat, not reviewed by a native speaker.
 if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 	FALT_RECIPE_FMT = "MH: deine anderen Charaktere mit %s: %s",
+	FALT_RECIPE_NONE_FMT = "MH: keiner deiner Charaktere hat %s",
+	FALT_RECIPE_FAR_FMT = "MH: %s nur auf Charakteren, denen du keine Post schicken kannst: %s",
 	FALT_MAT_FMT = "MH: auf deinen anderen Charakteren: %s",
 	FALT_KNOWS = "kennt es",
 	FALT_CAN = "kann es lernen",
@@ -26341,6 +26351,8 @@ if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 }) end
 if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 	FALT_RECIPE_FMT = "MH : tes autres personnages avec %s : %s",
+	FALT_RECIPE_NONE_FMT = "MH : aucun de tes personnages n’a %s",
+	FALT_RECIPE_FAR_FMT = "MH : %s seulement sur des personnages à qui tu ne peux pas envoyer de courrier : %s",
 	FALT_MAT_FMT = "MH : sur tes autres personnages : %s",
 	FALT_KNOWS = "la connaît",
 	FALT_CAN = "peut l'apprendre",
@@ -26356,6 +26368,8 @@ if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 }) end
 if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 	FALT_RECIPE_FMT = "MH: tus otros personajes con %s: %s",
+	FALT_RECIPE_NONE_FMT = "MH: ninguno de tus personajes tiene %s",
+	FALT_RECIPE_FAR_FMT = "MH: %s solo en personajes a los que no puedes enviar correo: %s",
 	FALT_MAT_FMT = "MH: en tus otros personajes: %s",
 	FALT_KNOWS = "ya la conoce",
 	FALT_CAN = "puede aprenderla",
@@ -26371,6 +26385,8 @@ if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 }) end
 if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 	FALT_RECIPE_FMT = "MH: seus outros personagens com %s: %s",
+	FALT_RECIPE_NONE_FMT = "MH: nenhum dos seus personagens tem %s",
+	FALT_RECIPE_FAR_FMT = "MH: %s só em personagens para quem você não pode mandar correio: %s",
 	FALT_MAT_FMT = "MH: nos seus outros personagens: %s",
 	FALT_KNOWS = "já conhece",
 	FALT_CAN = "pode aprender",
@@ -26386,6 +26402,8 @@ if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 }) end
 if ns._mhLocales and ns._mhLocales.itIT then fill("itIT", {
 	FALT_RECIPE_FMT = "MH: i tuoi altri personaggi con %s: %s",
+	FALT_RECIPE_NONE_FMT = "MH: nessuno dei tuoi personaggi ha %s",
+	FALT_RECIPE_FAR_FMT = "MH: %s solo su personaggi a cui non puoi mandare posta: %s",
 	FALT_MAT_FMT = "MH: sui tuoi altri personaggi: %s",
 	FALT_KNOWS = "la conosce già",
 	FALT_CAN = "può impararla",

@@ -5351,6 +5351,10 @@ ns._mhLocales.enUS = {
 	-- 25 Nov 2026: your other characters in recipe / ingredient tooltips (AltProfTip.lua), both games.
 	-- FALT_RECIPE_FMT: %s = the profession (client name), %s = "Name (skill, status), Name2 (skill)".
 	FALT_RECIPE_FMT = "MH: your other characters with %s: %s",
+	-- 2 Dec 2026: %s = the profession, the client's own recipe subclass name.
+	FALT_RECIPE_NONE_FMT = "MH: none of your characters has %s",
+	-- %s = the profession, %s = names of your characters on another server or faction (no mail possible).
+	FALT_RECIPE_FAR_FMT = "MH: %s only on characters you can't mail to: %s",
 	-- FALT_MAT_FMT: %s = "Alchemy: Anna · Cooking: Bob".
 	FALT_MAT_FMT = "MH: on your other characters: %s",
 	FALT_KNOWS = "knows it",
@@ -5800,6 +5804,9 @@ ns._mhLocales.enUS = {
 	FMAC_MADE_FMT = "macro \"%s\" is in your macro list (character tab). Drag it to a bar.",
 	FMAC_HEAL_TITLE = "Healthstone, potion with Shift",
 	FMAC_HEAL_DESC = "Press: your best healthstone. Shift + press: your best healing potion.",
+	-- 2 Dec 2026: the same macro for a non-Warlock who only carries potions (ForeverMacros.lua heal row).
+	FMAC_HEAL_POTION_TITLE = "Healing potion",
+	FMAC_HEAL_POTION_DESC = "Press: your best healing potion. Got a healthstone from a Warlock? Then that comes first, and the potion with Shift.",
 	FMAC_BANDAGE_TITLE = "Bandage",
 	FMAC_BANDAGE_DESC = "Your best bandage on the friend under your mouse, otherwise on yourself. You keep your target.",
 	FMAC_ATTACK_TITLE = "Pick an enemy and attack",
@@ -6555,7 +6562,7 @@ ns._mhLocales.enUS = {
 	FWIW_SLEEPBAG_B = "Not a bag for your things, but a sleeping bag you unroll. Rest in it for a minute: 1% more XP, up to 3 times (3%). You can unroll it once an hour. It is the reward at the end of a quest chain from level 14 that starts at an object, not at a person: Westfall (Alliance) or The Barrens (Horde), then the other one, Stonetalon Mountains, the Loch Modan dam and the top of Thoradin's Wall in the Arathi Highlands (climb up from the Hillsbrad side, over a cart). On the way, Stepping Stones gives a bag of 12 slots.",
 	FWIW_SLEEPBAG_K = "cozy sleeping bag, sleeping bag, xp, experience, rested, quest chain, stepping stones, bag, 12 slots, old toolbox",
 	FWIW_FIRSTAID_T = "First Aid and Cooking",
-	FWIW_FIRSTAID_B = "Every class can learn these two at a trainer in a capital or a starting village. Not free, but cheap: Cooking costs 1 silver at the trainer, First Aid about the same (the guides say). First Aid makes bandages, and in Forever also healing potions. Cooking makes food: cooked food whose tooltip says so makes you Well Fed (not all of it does), which also gives 5% more XP from kills. Conjured food from a mage does not.",
+	FWIW_FIRSTAID_B = "Every class can learn these two at a trainer in a capital or a starting village. Not free, but cheap: Cooking costs 1 silver at the trainer, First Aid also 1 silver. First Aid makes bandages, and in Forever also healing potions. Cooking makes food: cooked food whose tooltip says so makes you Well Fed (not all of it does), which also gives 5% more XP from kills. Conjured food from a mage does not.",
 	FWIW_FIRSTAID_K = "first aid, cooking, bandage, healing potion, food, well fed, xp, trainer, profession",
 	FWIW_RIDING_T = "Riding",
 	FWIW_RIDING_B = "From level 40: Apprentice Riding at the riding trainer of your race, about 100 gold (10% less at Honored). Learning to Ride sends you to the mount seller next to the trainer; his quest then gives you your first mount for free (60% faster). From 60: Journeyman Riding, about 1000 gold (100% faster). Mounts of other races only at Exalted with them. Warlocks get Apprentice Riding with the Felsteed quest at 40 and Journeyman Riding with the Dreadsteed quest at 60; Paladins get their own horse for free at 40 (the Warhorse class quest; the horse itself needs no riding skill) and Journeyman Riding with the Charger quest at 60. Whether the Warhorse quest also gives Apprentice Riding is not certain. Did the Charger quest before 25 Nov? Lord Grayson Shadowbreaker in Stormwind or Danitha Morr in Bandarion Keep teaches Journeyman Riding for free.",

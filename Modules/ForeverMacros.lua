@@ -198,6 +198,23 @@ end
 local DEFS = {
 	{
 		key = "heal", name = "Heal", title = "FMAC_HEAL_TITLE", desc = "FMAC_HEAL_DESC", auto = true,
+		-- 2 Dec 2026 (Rob, Troll Warrior 8: "Klopt dit bij de Warrior?"; go via Sparring): a non-Warlock with only a
+		-- potion saw "Healthstone, potion with Shift" while the key just drinks his potion. Name and line now follow what
+		-- you carry; a Warlock (who makes the stones) keeps the stone wording. The chat line uses the same title (View).
+		plainTitleFn = function()
+			local _, cls = UnitClass("player")
+			if cls ~= "WARLOCK" and not BestCarried(STONES) and BestCarried(POTIONS) then
+				return ns:L("FMAC_HEAL_POTION_TITLE")
+			end
+			return ns:L("FMAC_HEAL_TITLE")
+		end,
+		descFn = function()
+			local _, cls = UnitClass("player")
+			if cls ~= "WARLOCK" and not BestCarried(STONES) and BestCarried(POTIONS) then
+				return "FMAC_HEAL_POTION_DESC"
+			end
+			return "FMAC_HEAL_DESC"
+		end,
 		build = function()
 			local stone, potion = BestCarried(STONES), BestCarried(POTIONS)
 			if stone and potion then

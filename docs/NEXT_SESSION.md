@@ -27,6 +27,19 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
   Rob: *"ja, maak ze maar af"* → Hunter (16): Sonnet-A **1 F ernstig** (Pack: "hele groep dazed bij één klap"; fout:
   alleen wie geraakt wordt) + 6 T klein; B's advies per item gebouwd (Hunter What comes later + 1 Beginner mistake),
   7 vertalingen. Shaman (12) en Priest/Warlock/Paladin/Druid/Rogue (23) lopen.
+- Tussendoor (Rob via Sparring): (1) ForeverBagFull: venster leest de tas opnieuw bij BAG_UPDATE_DELAYED; automatisch
+  geopend en weer boven /mh bags-grens = dicht (Rob: *"Kan dit dynamisch meewerken?"*). Hele soort nagelopen (mh-sweep +
+  zelf): Writs-venster ververst alleen bij een NIEUWE writ (open, klein). (2) First Aid = 1 silver (Rob GEMETEN bij
+  Rawrk), 7 talen. (3) AltProfTip: "MH: none of your characters has <beroep>" als niemand het heeft (Rob: *"Ja, op je
+  vraag"*), naam = client-subklasse. (4) Heal-macro (go Sparring): niet-Warlock met alleen potions → "Healing potion"
+  + eigen uitleg, ook in de chatmelding (plainTitleFn/descFn, FMAC_HEAL_POTION_*). (5) Writs-venster: GEMETEN dat het
+  geen tas-aantal toont (vaste data); het gaat nu dicht als je die writ niet meer hebt (afgegeven). (6) AltProfTip
+  Reach(): FOUT gevonden via Robs /mh alttip: 13 chars "another realm (CAMWOW EU4 Realm 10 RP)" terwijl ALLE GUIDs
+  server 6944 hebben (GEMETEN SV). De opgeslagen realmnaam is in Forever niet stabiel (oud "CAMWOW…", nieuw leeg/geen,
+  BEVESTIGD door Rob: `/dump GetRealmName()` = "" op de Warrior, en mail naar Ima Druiddude "mail sent". Reparatie
+  gebouwd: het GUID-servernummer beslist, een lege of ontbrekende naam sluit nooit uit; plus FALT_RECIPE_NONE/FAR-regels.
+  Hele soort (GEMETEN): alleen AltProfTip vergeleek op realmnaam; ForeverCharKey/ForeverClassQuests kennen de lege naam
+  al, ForeverChars slaat alleen een niet-lege naam op en gebruikt hem alleen voor de weergave.
 - ⚠️ Site: `tools/build_site.py` PATCH_LIVE kreeg 120107 (cf5a3e5). De nachtbouw van de site draait uit de TAG, dus
   CODEX_TT6/LOREWALK komen pas met de VOLGENDE release-tag op /guides/ (site-chat GEMETEN).
 - TESTLIJST: Rob 2 dec: Show the way naar Lor'themar werkt; Missive WAS nodig; Spaanse client niet testbaar.

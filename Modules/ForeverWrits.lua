@@ -399,6 +399,15 @@ local function Check(event)
 	end
 	seen = now
 	if not new then
+		-- 2 Dec 2026 (same kind as Bags full, Rob: "Kan dit dynamisch meewerken?"; go via Sparring): the window shows
+		-- fixed data for one writ (no bag count, GEMETEN in Show), so nothing in it goes stale except the writ itself.
+		-- Handed it in, so you no longer carry it: the window closes instead of pointing you to a writ you do not have.
+		-- The writ itself is the key of FOREVER_WRITS (Held() counts Count(id)); w.item is what you must make.
+		if shownId and win and win:IsShown() and (Count(shownId, false) or 0) == 0 then
+			win:Hide()
+			arrivalWhy = event .. ": writ handed in or gone: window closed"
+			return
+		end
 		arrivalWhy = event .. ": no new writ"
 		return
 	end

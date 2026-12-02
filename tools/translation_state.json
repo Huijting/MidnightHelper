@@ -15380,6 +15380,24 @@
    "ptBR": "26e7fd99759de209",
    "ruRU": "26e7fd99759de209"
   },
+  "FALT_RECIPE_FAR_FMT": {
+   "deDE": "a10173eb6f4f5791",
+   "esES": "a10173eb6f4f5791",
+   "frFR": "a10173eb6f4f5791",
+   "itIT": "a10173eb6f4f5791",
+   "nlNL": "a10173eb6f4f5791",
+   "ptBR": "a10173eb6f4f5791",
+   "ruRU": "a10173eb6f4f5791"
+  },
+  "FALT_RECIPE_NONE_FMT": {
+   "deDE": "042ff09ad5f080ca",
+   "esES": "042ff09ad5f080ca",
+   "frFR": "042ff09ad5f080ca",
+   "itIT": "042ff09ad5f080ca",
+   "nlNL": "042ff09ad5f080ca",
+   "ptBR": "042ff09ad5f080ca",
+   "ruRU": "042ff09ad5f080ca"
+  },
   "FAV_CHIP_HINT": {
    "deDE": "36ec918f8fc8f4f4",
    "esES": "36ec918f8fc8f4f4",
@@ -15631,6 +15649,21 @@
    "nlNL": "9a0c4a1571a34852",
    "ptBR": "9a0c4a1571a34852",
    "ruRU": "9a0c4a1571a34852"
+  },
+  "FMAC_HEAL_POTION_DESC": {
+   "deDE": "829f53c90cced546",
+   "esES": "829f53c90cced546",
+   "frFR": "829f53c90cced546",
+   "nlNL": "829f53c90cced546",
+   "ptBR": "829f53c90cced546",
+   "ruRU": "829f53c90cced546"
+  },
+  "FMAC_HEAL_POTION_TITLE": {
+   "deDE": "955ec2240e957d5c",
+   "esES": "955ec2240e957d5c",
+   "frFR": "955ec2240e957d5c",
+   "ptBR": "955ec2240e957d5c",
+   "ruRU": "955ec2240e957d5c"
   },
   "FMAC_HEAL_TITLE": {
    "deDE": "e97f2f985d9242a6",
@@ -16404,6 +16437,9 @@
   },
   "FWIW_DURABILITY_B": {
    "nlNL": "ab3fdcf895f87e7a"
+  },
+  "FWIW_FIRSTAID_B": {
+   "nlNL": "35d85402ba5a30c1"
   },
   "FWIW_GROUPFIND_B": {
    "nlNL": "a07f7f9545e82b66"

@@ -25,6 +25,22 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 2 dec (middag na release) — FOREVER tussendoor: Tas vol werkt mee, "none of your characters" (`/reload`)
+
+- [ ] Tas (bijna) vol → het venster "Bags full" gaat open. Verkoop bij een vendor wat het noemt: de lijst wordt meteen
+  korter. Zit je weer boven je grens (/mh bags, standaard 2 vrij), dan gaat het venster vanzelf dicht. Met
+  `/mh bagfull show` geopend blijft het open en werkt alleen bij.
+- [ ] Troll Warrior, Pattern: Rugged Leather Pants (item 7288): de tooltip noemt nu je Leatherworking-characters op
+  DEZELFDE server en kant (Ima Druiddude 52, Ima Hunterdude 50, Ima Shammydude 60). Voorheen "another realm" door een
+  realmnaam die Forever anders opsloeg; nu beslist het servernummer (GEMETEN: al je characters = 6944). `/mh alttip`:
+  de lijst hoort nu "counts" te zeggen bij je Horde-characters.
+- [ ] Recept van een beroep dat GEEN van je characters heeft: "MH: none of your characters has <beroep>". Hebben alleen
+  characters van de andere kant het: "MH: <beroep> only on characters you can't mail to: <namen>".
+- [ ] Troll Warrior met alleen een healing potion (geen Healthstone): Keys & macros → de macro heet nu "Healing potion"
+  met "Press: your best healing potion. …"; ook de chatmelding "a new macro you can make now: Healing potion". Een
+  Warlock ziet nog "Healthstone, potion with Shift".
+- [ ] Writ-venster open, en je levert die writ in: het venster gaat vanzelf dicht.
+
 ## 2 dec (middag na release) — FOREVER Hunter: tracking, Eagle Eye, stings, Frost Trap, Flare, aspecten (`/reload`)
 
 - [ ] Een Hunter → How you play → What comes later: nieuwe regels op 14, 22, 24, 28, 32, 40, 46, de tracking-regel met
@@ -127,7 +143,7 @@ in de character-tab; de oude in General zijn daarna opgeruimd (zie "2 dec (avond
 - [ ] What is what → "Finding a group": de zin zegt nu "Looking For Group. Open it with the I key".
 - [x] Cooking-prijs: ✅ Rob 2 dec (Cook Torka, Horde, screenshot via Sparring 02-12): Apprentice Cook = 1 silver. Staat
   nu in What is what → "First Aid and Cooking" (7 talen).
-- [ ] MEETPUNT (als je toevallig bij een First Aid-trainer staat): wat kost Apprentice First Aid? De tekst zegt nu
+- [x] MEETPUNT (Rob 2 dec, Rawrk, Horde: 1 silver; tekst nu "First Aid also 1 silver", 7 talen) (als je toevallig bij een First Aid-trainer staat): wat kost Apprentice First Aid? De tekst zegt nu
   "about the same (the guides say)".
 - [ ] Spirit Healer-teksten: `/mh new` → punt 4 zegt "free up to level 10. From level 11 … (bags too) … 25% …". What is
   what → "Resurrection Sickness" noemt "(bags too)". Sterf onder 11 en loop als geest: MH zegt "free below level 11".

@@ -620,7 +620,7 @@ local function Fill(list, loot, spare, near)
 end
 
 --- Open the window now. `why` goes to /mh bagfull. The automatic trigger and /mh bagfull show both come here.
-local function Show(why, near)
+local function Show(why, near, auto)
 	local list, skipped = Candidates()
 	local loot = (LootFrame and LootFrame:IsShown()) and LootBest() or nil
 	local spare, noSpare = SpareBag()
@@ -636,8 +636,30 @@ local function Show(why, near)
 	last.why = last.why .. "; spare bag: " .. (spare and tostring(spare.name) or noSpare)
 	last.at = GetTime and GetTime() or 0
 	Fill(list, loot, spare, near)
-	Build():Show()
+	local f = Build()
+	f.auto = auto and true or nil
+	f:Show()
 end
+
+-- 2 Dec 2026 (Rob, Forever: "Kan dit dynamisch meewerken?" — he sold most of it at a vendor, the window kept the old
+-- list). The window used to re-read the bags only after a click on its own buttons. Now every bag change re-reads them
+-- while it is open (display only: no item is touched outside a click). Opened by itself (almost full) and now above the
+-- /mh bags limit again: it closes, the job is done. Opened by hand (/mh bagfull show): it stays and just updates.
+local liveEv = CreateFrame("Frame")
+liveEv:RegisterEvent("BAG_UPDATE_DELAYED")
+liveEv:SetScript("OnEvent", function()
+	if not (win and win:IsShown()) then
+		return
+	end
+	local free = ns.ForeverFreeBagSlots and ns.ForeverFreeBagSlots()
+	local at = ns.ForeverBagWarnAt and ns.ForeverBagWarnAt()
+	if win.auto and type(free) == "number" and type(at) == "number" and free > at then
+		last.why = ("closed by itself: %d free, above the limit of %d"):format(free, at)
+		win:Hide()
+		return
+	end
+	pcall(Show, "your bags changed", type(free) == "number" and free > 0 or win.near, win.auto)
+end)
 
 function ns.IsForeverBagEarlyOn()
 	return Settings().early ~= false
@@ -658,7 +680,7 @@ function ns.ForeverBagAlmostFull(free)
 	elseif #(Candidates()) == 0 and not SpareBag() then
 		earlyWhy = ("%d free, but nothing to offer: stayed quiet"):format(free)
 	else
-		local ok, err = pcall(Show, ("%d free slots: almost full"):format(free), free > 0)
+		local ok, err = pcall(Show, ("%d free slots: almost full"):format(free), free > 0, true)
 		earlyWhy = ok and ("opened at %d free"):format(free) or ("error: " .. tostring(err))
 	end
 end
@@ -699,7 +721,7 @@ local function RefreshSoon()
 	-- display only: re-reading the bags after the server answered
 	C_Timer.After(0.6, function()
 		if win and win:IsShown() then
-			pcall(Show, "after your click", win.near)
+			pcall(Show, "after your click", win.near, win.auto)
 		end
 	end)
 end
