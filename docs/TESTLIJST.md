@@ -47,6 +47,10 @@ Rob: *"op dit moment compleet de weg kwijt"*. Alleen deze vijf:
 - [ ] Ook de zoekbalk bovenaan (titelrij): typ "pet" op de Druid → geen What is what-pet-onderwerpen (met de knop aan wel).
 - [ ] Hunter: de pet-onderwerpen staan er gewoon, ook met de knop UIT. Rogue: poisons. Mage: Comprehension.
 - [ ] What is what → "Finding a group": de zin zegt nu "Looking For Group. Open it with the I key".
+- [x] Cooking-prijs: ✅ Rob 2 dec (Cook Torka, Horde, screenshot via Sparring 02-12): Apprentice Cook = 1 silver. Staat
+  nu in What is what → "First Aid and Cooking" (7 talen).
+- [ ] MEETPUNT (als je toevallig bij een First Aid-trainer staat): wat kost Apprentice First Aid? De tekst zegt nu
+  "about the same (the guides say)".
 - [ ] Spirit Healer-teksten: `/mh new` → punt 4 zegt "free up to level 10. From level 11 … (bags too) … 25% …". What is
   what → "Resurrection Sickness" noemt "(bags too)". Sterf onder 11 en loop als geest: MH zegt "free below level 11".
 
