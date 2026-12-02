@@ -5368,6 +5368,8 @@ ns._mhLocales.nlNL = {
 	FWIW_SHOWME = "Laat zien",
 	FWIW_TIP_SHOWME = "Opent de plek in Midnight Helper die hierbij hoort.",
 	FWIW_NONE = "Niets gevonden voor dat woord.",
+	FWIW_ALLCLASSES = "Toon alle classes",
+	FWIW_TIP_ALLCLASSES = "Uit: onderwerpen voor één andere class (hunter-pets, rogue-poisons, Comprehension van de mage) blijven verborgen, hier en in de zoekbalk. Aan: je ziet alle onderwerpen.",
 	FWIW_WRITS_T = "Craftsman's Writs",
 	FWIW_WRITS_B = "Een writ is een opdracht: maak (of koop) het gevraagde item en breng het, met de writ, naar de klant. Je hebt het beroep zelf niet nodig, en elke verschillende writ kun je één keer per dag doen. Het levert reputatie op bij de handelsgroep van jouw kant (75, 125 of 200) en een Coin Pouch, maar geen Merchant's Favor. Writs komen uit Sealed Journeyman's, Expert's en Artisan's Writs (level 10), die van monsters vallen, vaker uit schatkisten, en ook in dungeons; open er een voor een willekeurige writ van die rang.",
 	FWIW_WRITS_K = "writ, writs, opdracht, klant, craftsman's writ, sealed writ, journeyman, expert, artisan, coin pouch",
@@ -5464,7 +5466,7 @@ ns._mhLocales.nlNL = {
 	FWIW_POISONS_K = "poison, poisons, gif, rogue, instant poison, deadly poison, charges, poison vendor, klaven's tower, hinott's assistance, sharpening stone, class quest",
 	-- 1 dec 2026: 7 beginnersonderwerpen (algemeen3-9-beide-eens-01-12.md). Spelnamen Engels (geen Nederlandse client).
 	FWIW_GROUPFIND_T = "Een groep zoeken",
-	FWIW_GROUPFIND_B = "Forever heeft geen automatische Dungeon Finder: niemand maakt de groep voor je, en niemand teleporteert je. Er is wel een lijst (gidsen noemen hem Looking For Group of Group Finder; je opent hem met het oog-icoon, volgens gidsen standaard de toets I). Zet jezelf of je groep op de lijst, of kijk erdoorheen en whisper of invite spelers. Loop daarna naar de dungeon: meeting stones roepen niemand op. Alleen een Warlock kan summonen, met Ritual of Summoning en twee helpers.",
+	FWIW_GROUPFIND_B = "Forever heeft geen automatische Dungeon Finder: niemand maakt de groep voor je, en niemand teleporteert je. Er is wel een lijst: Looking For Group. Je opent hem met de toets I (volgens gidsen ook met het oog-icoon). Zet jezelf of je groep op de lijst, of kijk erdoorheen en whisper of invite spelers. Loop daarna naar de dungeon: meeting stones roepen niemand op. Alleen een Warlock kan summonen, met Ritual of Summoning en twee helpers.",
 	FWIW_GROUPFIND_K = "groep, groep zoeken, lfg, looking for group, group finder, dungeon finder, meeting stone, summon, oproepen, ritual of summoning, oog, dungeon, party",
 	FWIW_COLORS_T = "Levelkleuren",
 	FWIW_COLORS_B = "De kleur van een quest of van het level van een monster laat zien hoe moeilijk het voor jou is: grijs (veel te makkelijk), groen (makkelijk), geel (ongeveer jouw level), oranje (moeilijk), rood (heel moeilijk). Grijze monsters geven geen XP. Waar grijs begint, is voor Forever niet bekendgemaakt: gidsen zeggen 5 levels onder jou, of meer met de oude formule. Een gouden draak om een portret betekent een elite. Een grijze naam boven een monster betekent dat iemand anders hem eerst raakte: je krijgt er geen XP en geen buit van. In een dungeon krijgt niemand XP als een groepslid meer dan 12 levels boven de monsters zit.",

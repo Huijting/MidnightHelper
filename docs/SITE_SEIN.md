@@ -28,6 +28,15 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 2 dec 2026 — What is what: alleen jouw class
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee (wacht op de release)
+- Speler ziet:    What is what toont geen onderwerpen meer van een andere class (hunter-pets, rogue-poisons, mage-Comprehension); een knop zet ze terug.
+- Knoplabels:     FWIW_ALLCLASSES
+- Commando's:     geen
+- Spel:           Forever
+
 ## 1 dec 2026 (avond) — Forever: Find → Pet Trainer, Stable Master, Demon Trainer, Portal Trainer; class quests Troll warlock + Skyborne druid
 - Tag + commit:   geen tag (zie git log 1 dec: "pet/demon/portal trainers and stable masters")
 - Status:         alleen op main

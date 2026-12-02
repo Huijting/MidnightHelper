@@ -2120,6 +2120,8 @@ for k, v in pairs({
 	FWIW_SHOWME = "Zeig es mir",
 	FWIW_TIP_SHOWME = "Öffnet die Stelle in Midnight Helper, die dazu gehört.",
 	FWIW_NONE = "Nichts gefunden für dieses Wort.",
+	FWIW_ALLCLASSES = "Alle Klassen zeigen",
+	FWIW_TIP_ALLCLASSES = "Aus: Themen für eine andere Klasse (Begleiter des Jägers, Gifte des Schurken, Verständnis des Magiers) bleiben verborgen, hier und in der Suchleiste. An: Du siehst alle Themen.",
 	FWIW_WRITS_T = "Handwerksverfügungen",
 	FWIW_WRITS_B = "Eine Verfügung ist ein Auftrag: Stell den verlangten Gegenstand her (oder kauf ihn) und bring ihn mit der Verfügung zum Kunden. Den Beruf brauchst du nicht selbst, und jede verschiedene Verfügung kannst du einmal am Tag erledigen. Sie bringt Ruf bei der Handelsgruppe deiner Seite (75, 125 oder 200) und einen Münzbeutel, aber keine Händlergunst. Verfügungen kommen aus der Versiegelten Verfügung des Gesellen, des Experten und des Fachmanns (Stufe 10), die von Monstern fallen, öfter aus Schatztruhen und auch in Dungeons; öffne eine, dann bekommst du eine zufällige Verfügung dieses Rangs.",
 	FWIW_WRITS_K = "verfügung, verfügungen, handwerksverfügung, versiegelte verfügung, geselle, experte, fachmann, münzbeutel, auftrag, kunde, writ, craftsman's writ",
@@ -2222,7 +2224,7 @@ for k, v in pairs({
 	-- FACTION_STANDING_LABEL6/8, BAG_NAME_BAG_REAGENT, 36107, SkillLine 129/185/197/293/413/414, AreaTable 17/38/40/45/406/1857,
 	-- GameObjects 470201 (Meeting Stone), Wowhead Forever quest 79192/97170 deDE. Not reviewed by a native speaker.
 	FWIW_GROUPFIND_T = "Eine Gruppe finden",
-	FWIW_GROUPFIND_B = "Forever hat keine automatische Dungeonsuche: Niemand stellt die Gruppe für dich zusammen, und niemand teleportiert dich. Stattdessen gibt es eine Liste (Leitfäden nennen sie Suche nach Gruppe oder Group Finder; du öffnest sie mit dem Augensymbol, laut Leitfäden standardmäßig mit der Taste I). Setz dich oder deine Gruppe auf die Liste, oder sieh sie durch und flüstere Spieler an oder lade sie ein. Dann lauf zum Dungeon: Versammlungssteine beschwören niemanden. Nur ein Hexenmeister kann beschwören, mit Ritual der Beschwörung und zwei Helfern.",
+	FWIW_GROUPFIND_B = "Forever hat keine automatische Dungeonsuche: Niemand stellt die Gruppe für dich zusammen, und niemand teleportiert dich. Stattdessen gibt es eine Liste: Suche nach Gruppe. Du öffnest sie mit der Taste I (laut Leitfäden auch mit dem Augensymbol). Setz dich oder deine Gruppe auf die Liste, oder sieh sie durch und flüstere Spieler an oder lade sie ein. Dann lauf zum Dungeon: Versammlungssteine beschwören niemanden. Nur ein Hexenmeister kann beschwören, mit Ritual der Beschwörung und zwei Helfern.",
 	FWIW_GROUPFIND_K = "gruppe, gruppe finden, gruppensuche, suche nach gruppe, lfg, looking for group, group finder, dungeon finder, versammlungsstein, beschwören, ritual der beschwörung, auge, dungeon",
 	FWIW_COLORS_T = "Stufenfarben",
 	FWIW_COLORS_B = "Die Farbe einer Quest oder der Stufe eines Monsters zeigt, wie schwer es für dich ist: grau (viel zu leicht), grün (leicht), gelb (etwa deine Stufe), orange (schwer), rot (sehr schwer). Graue Monster geben keine EP. Wo Grau in Forever beginnt, ist nicht veröffentlicht: Leitfäden sagen 5 Stufen unter dir, oder mehr nach der alten Formel. Ein goldener Drache um ein Porträt bedeutet Elite. Ein grauer Name über einem Monster bedeutet, dass jemand anders es zuerst getroffen hat: Du bekommst davon keine EP und keine Beute. In einem Dungeon bekommt niemand EP, wenn ein Gruppenmitglied mehr als 12 Stufen über den Monstern ist.",

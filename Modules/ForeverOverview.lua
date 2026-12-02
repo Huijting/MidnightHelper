@@ -1843,17 +1843,17 @@ local WIW_TOPICS = {
 	{ id = "REST", show = { slash = "rest go" } },
 	{ id = "SICK", show = { slash = "ghost test" } },
 	{ id = "CQ", show = "cq" },
-	{ id = "COMP", show = "profs" },
-	{ id = "PETS", show = "cq" },
+	{ id = "COMP", show = "profs", cls = "MAGE" },
+	{ id = "PETS", show = "cq", cls = "HUNTER" },
 	-- 29 Nov 2026 (Rob via Sparring: "ja leg ook uit hoe ik de pets trucs leer, ... welke pets we eigenlijk het beste
 	-- kunnen gebruiken, ook een apart stuk over bv rare pets"): three hunter-pet topics next to PETS. Facts: only what two
 	-- rounds agreed on (C:\Users\RobHu\Tools\verhuizing\pets2-beide-eens-29-11.md); no coordinates in the text (HandyNotes
 	-- is All Rights Reserved): the rare list has MH's own places with the arrow.
-	{ id = "PETTRICKS", show = "cq" },
-	{ id = "PETBEST", show = "play" },
+	{ id = "PETTRICKS", show = "cq", cls = "HUNTER" },
+	{ id = "PETBEST", show = "play", cls = "HUNTER" },
 	{ id = "PETRARE", show = function()
 		ns.ShowForeverFind("rare", "worth")
-	end },
+	end, cls = "HUNTER" },
 	-- 29 Nov 2026 (Rob via Sparring: "ik wil alles :)"): 15 more, the game words MH names without explaining them. Facts =
 	-- only what two independent rounds agreed on (C:\Users\RobHu\Tools\verhuizing\whatiswhat2-beide-eens-29-11.md).
 	{ id = "STATS", show = function()
@@ -1876,7 +1876,7 @@ local WIW_TOPICS = {
 	{ id = "TRAVEL", show = { find = "flight" } },
 	{ id = "TOOLS", show = "profs" },
 	{ id = "AUTOATTACK", show = "keys" },
-	{ id = "POISONS", show = { find = "thief" } },
+	{ id = "POISONS", show = { find = "thief" }, cls = "ROGUE" },
 	-- 1 Dec 2026 (Rob via Sparring: "dat ik niet weer tegen diezelfde vragen aanloop"): 7 beginner topics; only what
 	-- two independent rounds agreed on (C:\Users\RobHu\Tools\verhuizing\algemeen3-9-beide-eens-01-12.md).
 	{ id = "GROUPFIND", show = "dungeons" },
@@ -1897,6 +1897,30 @@ local function WiwReady(t)
 	local k = "FWIW_" .. t.id .. "_T"
 	return ns:L(k) ~= k
 end
+
+-- 2 Dec 2026 (Rob via Sparring 02-12, on his Druid: "eigenlijk wil ik dit helemaal niet op mijn druid zien. Dit zijn
+-- dingen die bij mijn hunt horen." → chosen: hide another class's topics, with a switch "show all classes"). t.cls = the
+-- one class a topic is for; hidden on the page AND in the search bar unless the switch is on (ns.db.foreverWiwAllClasses).
+local function WiwAllClasses()
+	return ns.db and ns.db.foreverWiwAllClasses and true or false
+end
+local function WiwForMe(t)
+	if not t.cls or WiwAllClasses() then
+		return true
+	end
+	local _, cls = UnitClass("player")
+	return cls == t.cls
+end
+local WIW_ALLCLASSES = { title = "FWIW_ALLCLASSES", tip = "FWIW_TIP_ALLCLASSES",
+	get = WiwAllClasses,
+	set = function(on)
+		if ns.db then
+			ns.db.foreverWiwAllClasses = on and true or nil
+		end
+		if ns.ForeverSearchReset then
+			ns.ForeverSearchReset()
+		end
+	end }
 
 -- 29 Nov 2026 (Rob, testing What is what: "ik koos iets in what is what en mis een back knop :)"): where "Back" goes.
 -- { page = the page you came from, wiw = the What is what topic to scroll to } or nil. Set by a jump (Show me, a search
@@ -1934,6 +1958,11 @@ local function BuildWiwPage(f, x0, rightW)
 	box.hint:SetPoint("RIGHT", box, "LEFT", -10, 0)
 	box.hint:SetText(ns:L("FOV_CMDS_SEARCH"))
 	card.search = box
+	-- 2 Dec 2026: "show all classes", left of the search field (the Dungeons page's "only mine" switch, same build).
+	card.allcls = MakeSwitch(card, WIW_ALLCLASSES, 240)
+	card.allcls.chip:SetPoint("RIGHT", box.hint, "LEFT", -16, 0)
+	card.allcls.text:SetPoint("RIGHT", card.allcls.chip, "LEFT", -8, 0)
+	card.allcls.text:SetJustifyH("RIGHT")
 end
 
 local function WiwRow(card, i)
@@ -5023,8 +5052,11 @@ local function FillWiwPage(f, refresh)
 	local card = f.pages.wiw.card
 	local q = (card.search:GetText() or ""):lower():gsub("^%s+", ""):gsub("%s+$", "")
 	local list = {}
+	if card.allcls then
+		FillSwitch(card.allcls)
+	end
 	for _, t in ipairs(WIW_TOPICS) do
-		if WiwReady(t) and (q == "" or WiwWords(t):find(q, 1, true)) then
+		if WiwReady(t) and WiwForMe(t) and (q == "" or WiwWords(t):find(q, 1, true)) then
 			list[#list + 1] = t
 		end
 	end
@@ -5402,7 +5434,7 @@ local function SearchRows()
 	-- What is what (28 Nov 2026): every topic by its title and its own search words; a hit opens the page on it.
 	for _, t in ipairs(WIW_TOPICS) do
 		local id = t.id
-		if WiwReady(t) then
+		if WiwReady(t) and WiwForMe(t) then
 			row(ns:L("FWIW_" .. id .. "_T"), "what is info explain " .. WiwWords(t), function()
 				-- 29 Nov 2026: a search hit is a jump too; "Back" returns to the page you searched from.
 				local ff = Build()

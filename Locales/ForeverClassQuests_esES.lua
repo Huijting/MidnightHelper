@@ -951,6 +951,8 @@ for k, v in pairs({
 	FWIW_SHOWME = "Muéstramelo",
 	FWIW_TIP_SHOWME = "Abre el lugar de Midnight Helper que va con esto.",
 	FWIW_NONE = "No se encontró nada para esa palabra.",
+	FWIW_ALLCLASSES = "Mostrar todas las clases",
+	FWIW_TIP_ALLCLASSES = "Desactivado: los temas de otra clase (mascotas del cazador, venenos del pícaro, Comprensión del mago) quedan ocultos, aquí y en la barra de búsqueda. Activado: ves todos los temas.",
 	FWIW_WRITS_T = "Libranzas del artesano",
 	FWIW_WRITS_B = "Una libranza es un encargo: fabrica (o compra) el objeto que pide y llévalo, con la libranza, al cliente. No necesitas la profesión tú mismo, y puedes hacer cada libranza distinta una vez al día. Da reputación con el grupo comercial de tu bando (75, 125 o 200) y una Faltriquera de monedas, pero no Favor de mercader. Las libranzas salen de las libranzas selladas (Libranza del oficial sellada, Libranza del experto sellada, Libranza del artesano sellada, nivel 10), que caen de monstruos, más a menudo de cofres del tesoro, y también en mazmorras; abre una para recibir una libranza al azar de ese rango.",
 	FWIW_WRITS_K = "libranza, libranzas, libranza del artesano, libranza sellada, oficial, experto, artesano, faltriquera de monedas, encargo, cliente, writ",
@@ -1055,7 +1057,7 @@ for k, v in pairs({
 	-- 17/38/40/45/406/1857, GameObjects 470201, Wowhead Forever quest 79192/97170 esES. Tailoring: SkillLine 197 esES says
 	-- "Costura", 2948 "Sastrería": the text says "los sastres" and the keywords carry both. Not reviewed by a native speaker.
 	FWIW_GROUPFIND_T = "Encontrar un grupo",
-	FWIW_GROUPFIND_B = "Forever no tiene un buscador automático de mazmorras: nadie forma el grupo por ti y nadie te teletransporta. En su lugar hay una lista (las guías la llaman Buscar grupo o Group Finder; la abres con el icono del ojo, por defecto la tecla I según las guías). Apúntate tú o apunta a tu grupo en la lista, o mírala y susurra o invita a jugadores. Luego ve a pie hasta la mazmorra: las rocas de encuentro no invocan a nadie. Solo un brujo puede invocar, con Ritual de invocación y dos ayudantes.",
+	FWIW_GROUPFIND_B = "Forever no tiene un buscador automático de mazmorras: nadie forma el grupo por ti y nadie te teletransporta. En su lugar hay una lista: Buscar grupo. La abres con la tecla I (según las guías, también con el icono del ojo). Apúntate tú o apunta a tu grupo en la lista, o mírala y susurra o invita a jugadores. Luego ve a pie hasta la mazmorra: las rocas de encuentro no invocan a nadie. Solo un brujo puede invocar, con Ritual de invocación y dos ayudantes.",
 	FWIW_GROUPFIND_K = "grupo, encontrar grupo, buscar grupo, lfg, looking for group, group finder, dungeon finder, roca de encuentro, invocar, ritual de invocación, ojo, mazmorra",
 	FWIW_COLORS_T = "Colores de nivel",
 	FWIW_COLORS_B = "El color de una misión o del nivel de un monstruo muestra lo difícil que es para ti: gris (demasiado fácil), verde (fácil), amarillo (más o menos tu nivel), naranja (difícil), rojo (muy difícil). Los monstruos grises no dan PE. Dónde empieza el gris en Forever no se ha publicado: las guías dicen 5 niveles por debajo de ti, o más con la fórmula antigua. Un dragón dorado alrededor de un retrato significa un élite. Un nombre gris encima de un monstruo significa que otro lo golpeó primero: no recibes ni PE ni botín de él. En una mazmorra nadie recibe PE si un miembro del grupo está más de 12 niveles por encima de los monstruos.",

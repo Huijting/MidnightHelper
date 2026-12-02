@@ -26,6 +26,15 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever What is what: geen onderwerpen van een andere class (wens van Rob, 2 dec) — ✅ JA, GEBOUWD 2 dec, wacht op test
+- Bron: Rob via Sparring 02-12 (Druid 20, zoeken op "kat" gaf hunter-pets), letterlijk: *"eigenlijk wil ik dit helemaal
+  niet op mijn druid zien. Dit zijn dingen die bij mijn hunt horen."* Gekozen: verbergen + knopje "toon alle classes".
+- Gebouwd: 4 pet-onderwerpen (Hunter), Rogue poisons, Comprehension (Mage) alleen voor die class, op de pagina én in de
+  zoekbalk; knop "Show all classes" rechtsboven (`ns.db.foreverWiwAllClasses`). 7 talen.
+- Open: er is GEEN Cat Form-onderwerp (en geen onderwerp per Druid-vorm). Zoeken op "katvorm" vindt dus niets eigens.
+  Nieuw onderwerp = feitentekst = twee onderzoeksrondes; keuze aan Rob.
+- Spel: F. Voor wie: N (AFGELEID).
+
 ### Forever: beginnersvragen per class vooraf (opdracht van Rob, 1 dec) — ✅ JA (go tot na de lunch), IN UITVOERING
 - Bron: Rob via Sparring 01-12, letterlijk: *"Zoek eens even goed rond ... dat als ik volgende keer weer een andere ga
   proberen te levelen, dat ik niet weer tegen diezelfde vragen aanloop"* en *"Tot die tijd heb je de go. Eventueel ook

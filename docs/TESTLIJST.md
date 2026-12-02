@@ -25,6 +25,16 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 2 dec — FOREVER What is what: onderwerpen van een andere class verborgen (`/reload`)
+
+- [ ] Druid (of elke class behalve Hunter): MH-venster → What is what. De vier hunter-pet-onderwerpen, "Rogue poisons"
+  en "Comprehension (mage)" staan er NIET meer. Zoek op "kat" (nl) of "cat": geen pet-onderwerpen.
+- [ ] Rechtsboven, links van het zoekvak: "Toon alle classes" met UIT/AAN. Zet hem AAN: alles staat er weer. Past de
+  tekst (ook in het Duits of Frans), zonder over de kop links te lopen?
+- [ ] Ook de zoekbalk bovenaan (titelrij): typ "pet" op de Druid → geen What is what-pet-onderwerpen (met de knop aan wel).
+- [ ] Hunter: de pet-onderwerpen staan er gewoon, ook met de knop UIT. Rogue: poisons. Mage: Comprehension.
+- [ ] What is what → "Finding a group": de zin zegt nu "Looking For Group. Open it with the I key".
+
 ## 1 dec (heel laat) — FOREVER controleronde-keuzes (Robs "advies") + Druid zonder Bear Form (`/reload`)
 
 Alleen Engels en Nederlands zijn al bijgewerkt; de andere talen volgen.
@@ -52,7 +62,8 @@ Alleen Engels en Nederlands zijn al bijgewerkt; de andere talen volgen.
 - [ ] Level 40-41 met Apprentice Riding (geen Warlock of Paladin): Doe dit nu geeft de tip "Your first mount is free …"
   met een knop naar je riding trainer.
 - [ ] Rogue 34+ zonder Blinding Powder: tooltip onderin "You make this yourself with Poisons, from Fadeleaf …".
-- [ ] Druid 20+ zonder Maple Seed: tooltip onderin "For Rebirth: …".
+- [x] Druid 20+ zonder Maple Seed: tooltip onderin "For Rebirth: …".
+  ✅ Rob 2 dec (Druid 20, screenshots via Sparring 02-12): regel onderin, tooltip "Voor Rebirth", melding "Maple Seed: nog maar 0!".
 - [ ] Sterf met een character van level 10 en lees de vraag van de Spirit Healer: noemt hij Resurrection Sickness of
   durability? Schrijf het getal op (dan zetten we het in de welkomstkaart).
 - [ ] Druid Alliance (High Order): geeft Sheldras Moontree de quest "Moonglade" ook als je "Child of Nature" (Alfina)
@@ -174,7 +185,9 @@ Alleen Engels en Nederlands zijn al bijgewerkt; de andere talen volgen.
 - [ ] "Show me" bij elk: Groep/Kleuren → Dungeons, Tassen → Find (general goods), Mail/Plate → Trainer, Sleeping Bag →
   class quests, First Aid → Beroepen, Riding → Find rij-trainers.
 - [ ] Zoek in het zoekvak op "lfg", "sleeping", "authenticator": het onderwerp komt boven.
-- [ ] In het spel nameten (staat als "niet zeker" in de tekst): toets I opent het groepsvenster? Naam van dat venster?
+- [x] In het spel nameten (staat als "niet zeker" in de tekst): toets I opent het groepsvenster? Naam van dat venster?
+  ✅ Rob 2 dec (Druid 20, screenshot via Sparring 02-12): toets I opent "Looking For Group". Tekst aangepast (7 talen,
+  naam per taal GEMETEN in GlobalStrings LFG_TITLE, Forever 71139); het oog-icoon blijft "volgens gidsen".
 
 ## 1 dec — FOREVER Do this now: wat je class gebruikt, onderin (`/reload`)
 
@@ -192,7 +205,8 @@ Alleen Engels en Nederlands zijn al bijgewerkt; de andere talen volgen.
   kaart "5 dingen om te weten in WoW Forever": vijf knoppen met elk een zin ernaast.
 - [ ] Klik "Spell ranks", "Elite …", "Rested XP", "Resurrection Sickness": het MH-venster opent op What is what, op dat
   onderwerp. "Riding trainers" opent Find met de rij-trainers.
-- [ ] Een character boven 15: de kaart komt NIET vanzelf; `/mh new` laat hem wel zien.
+- [x] Een character boven 15: de kaart komt NIET vanzelf; `/mh new` laat hem wel zien.
+  ✅ Rob 2 dec (Druid 20, via Sparring 02-12): `/mh new` toont de kaart "5 dingen om te weten in WoW Forever" bovenaan.
 - [ ] Hunter met pet (of Warlock met Voidwalker), in een groep met een ander, in een dungeon, Growl/Torment op autocast:
   één melding midden in beeld "Your pet is taunting … Right-click it on the pet bar". Zet je autocast uit: de melding gaat weg.
 - [ ] `/mh pet` met je pet erbij: staat er per regel `autoEnabled=true/false` (of 1/nil)? En bij "verdict" de naam van

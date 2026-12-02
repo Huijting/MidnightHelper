@@ -5,6 +5,18 @@
 meer vijanden, When needed, class-quest-regel), pijl volgt de keten, trainer-melding (Cat Form → Shred), Train all tweede
 klik, beroepen-tools één keer. CurseForge → project → Description → Markdown → alles vervangen → opslaan.
 
+## ▶▶▶ 2 dec (Bouwchat 02-12): werk van Rob via Sparring 02-12
+
+- ✅ B GEBOUWD: What is what verbergt onderwerpen van een andere class (WIW_TOPICS `cls`: PETS/PETTRICKS/PETBEST/PETRARE
+  Hunter, POISONS Rogue, COMP Mage), op de pagina én in de zoekbalk; knop "Show all classes" (`ns.db.foreverWiwAllClasses`).
+  7 talen (zelf vertaald). Er is GEEN Cat Form-onderwerp: gemeld, niet verzonnen. Niet in het spel gezien.
+- ✅ What is what "Finding a group": toets I + naam "Looking For Group" nu zeker (Rob GEMETEN 2 dec); namen per taal
+  GEMETEN (GlobalStrings LFG_TITLE, Forever 71139). TESTLIJST: Maple Seed, toets I, `/mh new` op [x].
+- A (uitzoeken, niets bouwen): Druid Ctrl-R toont in Cat Form "MH CTRL-R 28B". Oorzaak GEMETEN: de vormbeveiliging
+  (ForeverBlock.lua BodyRaw pair-tak, r.~631, `[nobonusbar:1/2/3]` op Rebirth én Revive) → in een vorm past geen
+  clause, #showtooltip heeft niets, de knop toont de macronaam. Voorstel + macro-systeemvraag: naar Sparring.
+- C (tweede controle healers 506fb21 + class-check): nog niet begonnen.
+
 ## ▶▶▶ 1 dec avond laat: ROBS FOUT "Wat druk je in" (Priest healer solo) — vaste ja (Sparring 01-12), NOG TE BOUWEN
 
 Rob (Willow; "Aaron" = addon), letterlijk: "Er staat nu volgorde nu. En daaronder krijgen we alleen niemand om te healen.

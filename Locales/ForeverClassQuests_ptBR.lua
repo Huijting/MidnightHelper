@@ -913,6 +913,8 @@ for k, v in pairs({
 	FWIW_SHOWME = "Mostre",
 	FWIW_TIP_SHOWME = "Abre o lugar do Midnight Helper que combina com isto.",
 	FWIW_NONE = "Nada encontrado para essa palavra.",
+	FWIW_ALLCLASSES = "Mostrar todas as classes",
+	FWIW_TIP_ALLCLASSES = "Desligado: os temas de outra classe (ajudantes do caçador, venenos do ladino, Compreensão do mago) ficam ocultos, aqui e na barra de busca. Ligado: você vê todos os temas.",
 	FWIW_WRITS_T = "Escrituras do Artífice",
 	FWIW_WRITS_B = "Uma escritura é uma encomenda: fabrique (ou compre) o item pedido e leve-o, com a escritura, ao cliente. Você não precisa da profissão, e pode fazer cada escritura diferente uma vez por dia. Ela dá reputação com o grupo comercial do seu lado (75, 125 ou 200) e uma Bolsa de Moedas, mas não Favor Mercantil. As escrituras vêm dos Éditos Selados (Édito Selado do Profissional, Édito Selado do Especialista, Édito Selado do Artesão, nível 10), que caem de monstros, mais vezes de baús de tesouro, e também em masmorras; abra um para receber uma escritura aleatória dessa categoria.",
 	FWIW_WRITS_K = "escritura, escrituras, escritura do artífice, édito selado, profissional, especialista, artesão, bolsa de moedas, encomenda, cliente, writ",
@@ -1015,7 +1017,7 @@ for k, v in pairs({
 	-- FACTION_STANDING_LABEL6/8, BAG_NAME_BAG_REAGENT, 36107, SkillLine 129/185/197/293/413/414, AreaTable 17/38/40/45/406/1857,
 	-- GameObjects 470201, Wowhead Forever quest 79192/97170 ptBR. Not reviewed by a native speaker.
 	FWIW_GROUPFIND_T = "Encontrar um grupo",
-	FWIW_GROUPFIND_B = "O Forever não tem busca automática de masmorras: ninguém monta o grupo para você, e ninguém teleporta você. Em vez disso, há uma lista (os guias a chamam de Procurando grupo ou Group Finder; você a abre com o ícone de olho, por padrão a tecla I segundo os guias). Coloque você ou o seu grupo na lista, ou percorra a lista e sussurre para jogadores ou convide-os. Depois vá a pé até a masmorra: as Pedras de Encontro não evocam ninguém. Só um bruxo pode evocar, com Ritual de Evocação e dois ajudantes.",
+	FWIW_GROUPFIND_B = "O Forever não tem busca automática de masmorras: ninguém monta o grupo para você, e ninguém teleporta você. Em vez disso, há uma lista: Procurando grupo. Você a abre com a tecla I (segundo os guias, também com o ícone de olho). Coloque você ou o seu grupo na lista, ou percorra a lista e sussurre para jogadores ou convide-os. Depois vá a pé até a masmorra: as Pedras de Encontro não evocam ninguém. Só um bruxo pode evocar, com Ritual de Evocação e dois ajudantes.",
 	FWIW_GROUPFIND_K = "grupo, encontrar grupo, procurando grupo, lfg, looking for group, group finder, dungeon finder, pedra de encontro, evocar, ritual de evocação, olho, masmorra",
 	FWIW_COLORS_T = "Cores de nível",
 	FWIW_COLORS_B = "A cor de uma missão ou do nível de um monstro mostra o quanto é difícil para você: cinza (fácil demais), verde (fácil), amarelo (mais ou menos o seu nível), laranja (difícil), vermelho (muito difícil). Monstros cinza não dão EXP. Onde o cinza começa no Forever não foi publicado: os guias dizem 5 níveis abaixo do seu, ou mais com a fórmula antiga. Um dragão dourado em volta de um retrato indica um elite. Um nome cinza sobre um monstro indica que outra pessoa o atingiu primeiro: você não recebe EXP nem saque dele. Numa masmorra ninguém recebe EXP se um membro do grupo estiver mais de 12 níveis acima dos monstros.",

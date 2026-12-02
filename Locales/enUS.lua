@@ -6526,7 +6526,7 @@ ns._mhLocales.enUS = {
 	-- 1 Dec 2026: 7 beginner topics (Rob via Sparring: "dat ik niet weer tegen diezelfde vragen aanloop"). Facts = only
 	-- what two independent rounds agreed on: C:\Users\RobHu\Tools\verhuizing\algemeen3-9-beide-eens-01-12.md.
 	FWIW_GROUPFIND_T = "Finding a group",
-	FWIW_GROUPFIND_B = "Forever has no automatic Dungeon Finder: nobody makes the group for you, and nobody teleports you. There is a list instead (guides call it Looking For Group or Group Finder; open it with the eye icon, by default the I key according to guides). Put yourself or your group on the list, or look through it and whisper or invite players. Then walk to the dungeon: meeting stones summon nobody. Only a Warlock can summon, with Ritual of Summoning and two helpers.",
+	FWIW_GROUPFIND_B = "Forever has no automatic Dungeon Finder: nobody makes the group for you, and nobody teleports you. There is a list instead: Looking For Group. Open it with the I key (guides say the eye icon opens it too). Put yourself or your group on the list, or look through it and whisper or invite players. Then walk to the dungeon: meeting stones summon nobody. Only a Warlock can summon, with Ritual of Summoning and two helpers.",
 	FWIW_GROUPFIND_K = "group, find a group, lfg, looking for group, group finder, dungeon finder, meeting stone, summon, eye, dungeon, party",
 	FWIW_COLORS_T = "Level colours",
 	FWIW_COLORS_B = "The colour of a quest or of a monster's level shows how hard it is for you: grey (far too easy), green (easy), yellow (about your level), orange (hard), red (very hard). Grey monsters give no XP. Where grey starts in Forever is not published: guides say 5 levels under you, or more with the old formula. A gold dragon around a portrait means an elite. A grey name above a monster means someone else hit it first: you get no XP and no loot from it. In a dungeon nobody gets XP when a group member is more than 12 levels above the monsters.",
@@ -6659,6 +6659,9 @@ ns._mhLocales.enUS = {
 	FWIW_SHOWME = "Show me",
 	FWIW_TIP_SHOWME = "Opens the place in Midnight Helper that belongs to this.",
 	FWIW_NONE = "Nothing found for that word.",
+	-- 2 Dec 2026: the "show all classes" switch on What is what (ForeverOverview.lua WIW_ALLCLASSES).
+	FWIW_ALLCLASSES = "Show all classes",
+	FWIW_TIP_ALLCLASSES = "Off: topics for one other class (hunter pets, rogue poisons, the mage's Comprehension) stay hidden, here and in the search bar. On: you see every topic.",
 	-- The search bar at the top of the overview (18 Nov 2026).
 	FOV_SEARCH_HINT = "Search everything: trainer, bank, quest, dungeon, macro…",
 	FOV_SEARCH_NONE = "Nothing found. Try another word.",
