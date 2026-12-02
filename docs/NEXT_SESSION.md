@@ -7,15 +7,23 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
 
 ## ▶▶▶ STAND EIND 2 DEC — lees dit eerst
 
-- **Laatste release: 5.15.0** (tag v5.15.0, op CurseForge). **Alles hieronder staat alleen op main, nog GEEN release**
-  (GEMETEN `git log v5.15.0..HEAD`: 16 commits, t/m 44b4ac8).
+- 🚀 **RELEASE 5.16.0** (Rob via Sparring 02-12, letterlijk: *"doe de controle ronde en go voor een release, zeg jij maar
+  welk nr die moet krijgen"*; tekst: *"oke"*; gewone release). Controleronde A+B (Opus): A 7 F / 1 ernstig, B 9 F /
+  1 ernstig (dezelfde: Keep on telde elke wapen-enchant, ook een slijpsteen); geen onwaar spelfeit in de Engelse
+  class-teksten; reparaties 1b2a2b3. Rob testte /reload (geen fouten) en Battle Shout in een gevecht (eerst NIET, oorzaak:
+  eigen buffs onleesbaar in een gevecht → fix 86fb891 met keepKnown + eigen cast; daarna *"lol, nu werkt het al wel"*).
+  ForeverGatherSeed 59 plekken (was 55). RELEASE_NOTES.md = docs/CURSEFORGE_5.16.0.md (byte-gelijk, GEMETEN). Tag v5.16.0;
+  CF-upload nakijken (twee bestanden) en SITE_SEIN op "staat op CurseForge" zetten.
+- Hieronder: de stand vóór de release (wat in 5.16.0 zit).
+- **Vorige release: 5.15.0** (tag v5.15.0, op CurseForge). Sinds 5.15.0 gebouwd en nu in 5.16.0
+  (GEMETEN `git log v5.15.0..HEAD`: 16 commits t/m 44b4ac8, plus 49c9794, 1b2a2b3, 86fb891 en de release-commit).
 - Sinds 5.15.0 gebouwd (Forever): dekkingsgaten uitgelegd bij alle classes (Mage, Hunter, Shaman, Priest, Warlock,
   Paladin, Druid, Rogue; "niet uitgelegd" = 0); "What to press": noodknoppen + dispels (f51ea9c), crowd control + rest
   van stapel a (de87c33), Keep on: Moonkin Form / Divine Spirit / Instant Poison (ff68b33), Keep on alleen wat je mist +
   inklapbare kopjes (b05b0da, 44b4ac8; Rob GEMETEN: *"Ja, nu klapt het netjes dicht."*); tas-vol en writs volgen je
   tassen, alt-tooltip per servernummer (Rob GEMETEN OK), First Aid 1 silver, heal-macro voor niet-Warlocks.
   Dekking "niet in Wat druk je in": 174 (rest = c-spells, stapel d, en bewuste nee's uit b).
-- 🔴 **Vóór de volgende release (Sparring 02-12):** een mini-controleronde (A+B, Opus) op de NIEUWE class-teksten van na
+- ✅ (GEDAAN 2 dec voor 5.16.0, zie boven) **Vóór de volgende release (Sparring 02-12):** een mini-controleronde (A+B, Opus) op de NIEUWE class-teksten van na
   5.15.0: de 31 nieuwe "When needed"-zinnen (19 in f51ea9c, 12 in de87c33; samen 41 regels), de Keep on-notities (KEEP_MOONKIN, KEEP_POISON),
   de How you play-aanvullingen per class (b6d7e80, 539b857, cee2957, 11629e3) en hun 6 vertalingen. Releasepoort: schone
   class_check + die ronde (memory class-texts-release-gate). Daarna pas Robs go.

@@ -28,14 +28,18 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
-## 2 dec 2026 (nacht) — Forever "What to press": noodknoppen, CC, Keep on alleen wat je mist, inklapbare kopjes
-- Tag + commit:   geen tag / f51ea9c, de87c33, ff68b33 en de commit "fold + missing only" (zie git log)
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit; Rob test eerst)
+## 2 dec 2026 — RELEASE 5.16.0 (Forever: elke spell uitgelegd, What to press: noodknoppen, CC, Keep on alleen wat je mist, inklappen)
+- Tag + commit:   v5.16.0 / de release-commit (zie git log; tag-hash in NEXT_SESSION)
+- Status:         getagd (upload loopt; zet op "staat op CurseForge" zodra de CF-API het bestand toont)
+- Mag op de site: ja zodra het op CurseForge staat (Rob via Sparring 02-12: *"doe de controle ronde en go voor een
+                  release, zeg jij maar welk nr die moet krijgen"*; tekst *"oke"*). Nieuws: `docs/CURSEFORGE_5.16.0.md`
+                  (= `RELEASE_NOTES.md`). Cijferstrook: versie 5.16.0, datum 2 dec 2026. Geen nieuwe bestanden: /reload.
 - Speler ziet:    Forever, het paneel What to press: onder When needed nu ook noodknoppen, dispels en crowd control per
                   class (Shield Wall, Divine Shield, Polymorph, Blind, Freezing Trap …); Keep on toont alleen de buffs die
                   je NU mist (alles aan = "Everything is on."), plus Moonkin Form, Divine Spirit en Instant Poison; de kopjes
-                  Keep on en When needed klap je in met een klik (per character onthouden, ingeklapt met een teller).
+                  Keep on en When needed klap je in met een klik (per character onthouden, ingeklapt met een teller, ook
+                  op slot); Keep on volgt je buffs ook in een gevecht (getest door Rob: Battle Shout). Plus elke spell die
+                  een class kan leren heeft uitleg; tas-vol en writs volgen je tassen; alt-recepten per server.
 - Knoplabels:     FORDER_H_KEEP, FORDER_H_SITU, FORDER_KEEP_ALLON
 - Commando's:     /mh order why (zegt nu ook welke buffs aan staan of missen en wat ingeklapt is)
 - Spel:           Forever

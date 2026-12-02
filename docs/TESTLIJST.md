@@ -27,8 +27,11 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 
 ## 2 dec (vóór de tag 5.16.0) — Keep on in een gevecht + wapen-check (`/reload`)
 
-- [ ] Warrior: Battle Shout staat onder "Laat aan staan". Begin een gevecht, druk Battle Shout: het icoon verdwijnt
-  binnen een seconde, ook midden in het gevecht (niet pas erna). Loopt hij af: het icoon is terug.
+- [x] (Rob 2 dec, na de fix 86fb891: *"lol, nu werkt het al wel"*) Warrior: Battle Shout staat onder "Laat aan staan".
+  Begin een gevecht, druk Battle Shout: het icoon verdwijnt binnen een seconde, ook midden in het gevecht.
+- [ ] MEETPUNT: in een gevecht na Battle Shout `/mh order why`: staat er bij Battle Shout "(read)" of "(your cast in this
+  fight)", en bij "own cast in a fight" een spell-id of "secret"? Dat zegt of Forever je buffs in een gevecht wél laat
+  lezen, of dat de cast-route het werk doet.
 - [ ] Rogue met alleen een slijpsteen op je wapen (geen gif): het Instant Poison-icoon blijft staan (vroeger verdween
   het). Met gif erop: weg. `/mh order why` zegt per buff on / missing / unreadable.
 - [ ] Shaman met een slijpsteen maar geen weapon buff: het weapon buff-icoon blijft staan.

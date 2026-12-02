@@ -9,7 +9,8 @@ maar welk nr die moet krijgen"; tekst: "oke"; gewone release, geen beta).** Comm
 deze release-commit). In-game: CHANGELOG_5160_1 t/m _6. `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.16.0.md` (byte-gelijk;
 met de excuus- en "who we are"-alinea op Robs verzoek). Geen nieuwe bestanden (GEMETEN, git diff --diff-filter=A) →
 /reload genoeg. Vóór de tag: controleronde A+B (beide Opus) op de class-teksten en vertalingen sinds 5.15.0
-(`Tools\verhuizing\controle-5160-*`).
+(`Tools\verhuizing\controle-5160-*`): A 7 F / B 9 F, 1 ernstig (wapen-enchant), gerepareerd in 1b2a2b3; Keep on in een
+gevecht (86fb891, getest door Rob met Battle Shout). ForeverGatherSeed opnieuw: 59 plekken op 3 kaarten.
 
 - **Forever dekking:** elke spell die een class kan leren is uitgelegd (Mage, Hunter, Shaman, Priest, Warlock, Paladin,
   Druid, Rogue); Paladin Greater Blessings duren 1 uur (was "langer").
