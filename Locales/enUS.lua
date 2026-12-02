@@ -8661,7 +8661,10 @@ ns._mhLocales.enUS = {
 	-- 2 Dec 2026 (stack a rest: CC and other fight buttons, Opus A + Opus B, B over A; Rob via Sparring: "Ik volg jouw
 	-- advies"). MOCK: names = Taunt, then Mocking Blow and its key, after = Battle Stance, Defensive Stance.
 	-- POUNCE: after = Ravage, Shred.
-	FHOWTO_EARLY_SHEEP_FMT = "A second enemy, a Beast or a Humanoid? %s (%s) on it, then fight the first. Any damage wakes it, also your area spells. In a group: only on the enemy the group marks.",
+	-- 2 Dec 2026 (stack b A+B, Rob: "Begin maar met b"): Keep on notes (KEEP_NOTE)
+	FHOWTO_EARLY_KEEP_MOONKIN = "(no heals in it: press it again to leave it first)",
+	FHOWTO_EARLY_KEEP_POISON = "(on both weapons)",
+	FHOWTO_EARLY_SHEEP_FMT ="A second enemy, a Beast or a Humanoid? %s (%s) on it, then fight the first. Any damage wakes it, also your area spells. In a group: only on the enemy the group marks.",
 	FHOWTO_EARLY_KIDNEY_FMT = "A dangerous enemy, or you need to get away? %s (%s) instead of a damage finisher: a stun of 1 second per combo point (one more from level 50).",
 	FHOWTO_EARLY_GOUGE_FMT = "Enemy casting, or you need a few seconds? %s (%s): it stops for 4 seconds, but only if it faces you. Any damage breaks it, also your bleeds and poisons.",
 	FHOWTO_EARLY_BLIND_FMT = "In trouble, or need to bandage in a fight? %s (%s): the enemy wanders off for up to 10 seconds. Any damage wakes it, also your bleeds and poisons.",

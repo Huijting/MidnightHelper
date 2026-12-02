@@ -470,7 +470,10 @@ for k, v in pairs({
 	FHOWTO_EARLY_GROUND_FMT = "¿Un enemigo lanza hechizos sobre ti o tu grupo? %s (%s): atrapa uno cada 10 segundos durante 45 segundos (no los hechizos de área).",
 	FHOWTO_EARLY_PURGE_FMT = "¿Un buff mágico sobre un enemigo? %s (%s) se lo quita.",
 	FHOWTO_EARLY_COIL_FMT = "¿Un enemigo encima, y necesitas salud? %s (%s): huye horrorizado durante 3 segundos, y recuperas salud.",
-	FHOWTO_EARLY_SHEEP_FMT = "¿Un segundo enemigo, una Bestia o un Humanoide? %s (%s) sobre él, y luego lucha contra el primero. Cualquier daño lo despierta, también tus hechizos de área. En grupo: solo sobre el enemigo que marque el grupo.",
+	-- 2 Dec 2026 (stack b A+B): Keep on notes (KEEP_NOTE)
+	FHOWTO_EARLY_KEEP_MOONKIN = "(ahí no funciona ninguna cura: púlsala otra vez para salir primero)",
+	FHOWTO_EARLY_KEEP_POISON = "(en ambas armas)",
+	FHOWTO_EARLY_SHEEP_FMT ="¿Un segundo enemigo, una Bestia o un Humanoide? %s (%s) sobre él, y luego lucha contra el primero. Cualquier daño lo despierta, también tus hechizos de área. En grupo: solo sobre el enemigo que marque el grupo.",
 	FHOWTO_EARLY_KIDNEY_FMT = "¿Un enemigo peligroso, o tienes que escapar? %s (%s) en vez de un remate de daño: un aturdimiento de 1 segundo por punto de combo (uno más desde el nivel 50).",
 	FHOWTO_EARLY_GOUGE_FMT = "¿El enemigo lanza un hechizo, o necesitas unos segundos? %s (%s): se detiene durante 4 segundos, pero solo si te mira de frente. Cualquier daño rompe el efecto, también tus sangrados y venenos.",
 	FHOWTO_EARLY_BLIND_FMT = "¿En apuros, o tienes que vendarte en pleno combate? %s (%s): el enemigo se va vagando hasta 10 segundos. Cualquier daño lo despierta, también tus sangrados y venenos.",

@@ -433,7 +433,10 @@ for k, v in pairs({
 	FHOWTO_EARLY_GROUND_FMT = "Ein Gegner wirkt Zauber auf dich oder deine Gruppe? %s (%s): 45 Sekunden lang fängt es alle 10 Sekunden einen ab (keine Flächenzauber).",
 	FHOWTO_EARLY_PURGE_FMT = "Ein Magie-Buff auf einem Gegner? %s (%s) nimmt ihn weg.",
 	FHOWTO_EARLY_COIL_FMT = "Ein Gegner an dir, und du brauchst Gesundheit? %s (%s): Er flieht 3 Sekunden lang entsetzt, und du bekommst Gesundheit zurück.",
-	FHOWTO_EARLY_SHEEP_FMT = "Ein zweiter Gegner, ein Wildtier oder ein Humanoid? %s (%s) auf ihn, dann bekämpf den ersten. Jeder Schaden weckt ihn auf, auch deine Flächenzauber. In einer Gruppe: nur auf den Gegner, den die Gruppe markiert.",
+	-- 2 Dec 2026 (stack b A+B): Keep on notes (KEEP_NOTE)
+	FHOWTO_EARLY_KEEP_MOONKIN = "(darin wirkt keine Heilung: drück sie erst noch einmal, um sie zu verlassen)",
+	FHOWTO_EARLY_KEEP_POISON = "(auf beide Waffen)",
+	FHOWTO_EARLY_SHEEP_FMT ="Ein zweiter Gegner, ein Wildtier oder ein Humanoid? %s (%s) auf ihn, dann bekämpf den ersten. Jeder Schaden weckt ihn auf, auch deine Flächenzauber. In einer Gruppe: nur auf den Gegner, den die Gruppe markiert.",
 	FHOWTO_EARLY_KIDNEY_FMT = "Ein gefährlicher Gegner, oder musst du weg? %s (%s) statt eines Schadens-Finishers: eine Betäubung von 1 Sekunde pro Combopunkt (ab Stufe 50 eine mehr).",
 	FHOWTO_EARLY_GOUGE_FMT = "Wirkt der Gegner einen Zauber, oder brauchst du ein paar Sekunden? %s (%s): Er hält 4 Sekunden lang inne, aber nur, wenn er dich ansieht. Jeder Schaden bricht den Effekt, auch deine Blutungen und Gifte.",
 	FHOWTO_EARLY_BLIND_FMT = "In Schwierigkeiten, oder musst du dich im Kampf verbinden? %s (%s): Der Gegner irrt bis zu 10 Sekunden lang umher. Jeder Schaden weckt ihn auf, auch deine Blutungen und Gifte.",

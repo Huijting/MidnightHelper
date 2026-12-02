@@ -449,7 +449,10 @@ for k, v in pairs({
 	FHOWTO_EARLY_GROUND_FMT = "Un ennemi lance des sorts sur toi ou ton groupe ? %s (%s) : il en attrape un toutes les 10 secondes pendant 45 secondes (pas les sorts de zone).",
 	FHOWTO_EARLY_PURGE_FMT = "Un buff magique sur un ennemi ? %s (%s) le lui retire.",
 	FHOWTO_EARLY_COIL_FMT = "Un ennemi sur toi, et tu as besoin de vie ? %s (%s) : il s'enfuit d'horreur pendant 3 secondes, et tu récupères de la vie.",
-	FHOWTO_EARLY_SHEEP_FMT = "Un deuxième ennemi, une Bête ou un Humanoïde ? %s (%s) dessus, puis combats le premier. Tout dégât le réveille, même tes sorts de zone. En groupe : seulement sur l'ennemi que le groupe marque.",
+	-- 2 Dec 2026 (stack b A+B): Keep on notes (KEEP_NOTE)
+	FHOWTO_EARLY_KEEP_MOONKIN = "(aucun soin ne marche dedans : appuie encore dessus pour en sortir d'abord)",
+	FHOWTO_EARLY_KEEP_POISON = "(sur les deux armes)",
+	FHOWTO_EARLY_SHEEP_FMT ="Un deuxième ennemi, une Bête ou un Humanoïde ? %s (%s) dessus, puis combats le premier. Tout dégât le réveille, même tes sorts de zone. En groupe : seulement sur l'ennemi que le groupe marque.",
 	FHOWTO_EARLY_KIDNEY_FMT = "Un ennemi dangereux, ou tu dois t'échapper ? %s (%s) au lieu d'un coup de grâce de dégâts : un étourdissement de 1 seconde par point de combo (un de plus à partir du niveau 50).",
 	FHOWTO_EARLY_GOUGE_FMT = "L'ennemi lance un sort, ou tu as besoin de quelques secondes ? %s (%s) : il s'arrête pendant 4 secondes, mais seulement s'il te fait face. Tout dégât brise l'effet, même tes saignements et tes poisons.",
 	FHOWTO_EARLY_BLIND_FMT = "En difficulté, ou besoin de te bander en plein combat ? %s (%s) : l'ennemi erre au hasard pendant 10 secondes au plus. Tout dégât le réveille, même tes saignements et tes poisons.",

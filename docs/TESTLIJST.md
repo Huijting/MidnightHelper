@@ -25,6 +25,22 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 2 dec (nacht, laatst) — FOREVER "Keep on": Moonkin Form, Divine Spirit, Instant Poison (`/reload`)
+
+Waar: How you play → Wat druk je in (het paneel), het deel "Keep on".
+- [ ] Druid Balance 40+ met het talent: Keep on toont Mark of the Wild, Thorns en Moonkin Form (Ctrl-3); tooltip "(no
+  heals in it: press it again to leave it first)". Ctrl-3 nog eens in Moonkin: ben je weer caster? Bear/Cat/Resto:
+  geen Moonkin-icoon.
+- [ ] Priest 30+ (elke richting): Divine Spirit erbij, met je eigen toets of "block D". Staat er een hogere rang op je
+  balk: wordt die toets gevonden? Op 60 met Prayer of Spirit: tooltip "(in a group: Prayer of Spirit)". Shadow in
+  Shadowform: Divine Spirit castbaar zonder uit de vorm te gaan? How you play → Shadow → 30 noemt nu Divine Spirit.
+- [ ] Rogue 20+ met Instant Poison in je tassen: één icoon onder Keep on (itemicoon), tooltip "(on both weapons)". Een
+  rang Instant Poison op je balk: die toets op het icoon. Geen Instant Poison in je tassen: geen icoon. Level 25 met
+  alleen rang II (vereist 28): geen icoon.
+- [ ] Mage How you play → 12/18: "Both go on your own Alt keys (block D)". Shaman, Paladin, Hunter: Keep on onveranderd.
+- [ ] MEETPUNT: zet Rockbiter Weapon op en kijk naar de tijd op je wapen: 60 of 30 minuten? (Data spreekt zichzelf tegen;
+  bepaalt of "60 minutes" in de Shaman-tekst klopt.)
+
 ## 2 dec (nacht, later) — FOREVER crowd control en andere gevechtsknoppen in "When needed" (`/reload`)
 
 Waar: How you play → Wat druk je in (het paneel), onder "When needed".

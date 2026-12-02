@@ -38,6 +38,14 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
   (gevechtsknop), b 26 (aan laten staan), c 93 (geen gevechtsknop; data-vlag "niet in gevecht" bevestigt een deel), d 47
   (twijfel). Blinde vlek forever_coverage: Flametongue/Frostbrand Weapon en Mage Armor staan al in KEEP_ON. Niets
   gebouwd; Rob kiest.
+- Rob: *"Begin maar met b"* → stapel b (24 buffs), A en B Opus, B over A (`Tools\verhuizing\stapel-b-*`). **Opus-A: 2 F,
+  0 ernstig** (Windfury terug naar "10 Nov" = fout: aankondiging 10 nov, live 12 nov volgens Kaivax-forumpost; Deadly
+  Poison rang V gemist). Maar 3 echte keep-ons gebouwd: Moonkin Form (Balance, KEEP_ALWAYS notBand 2/3 + notitie
+  KEEP_MOONKIN), Divine Spirit (Priest 30+, notitie "(in a group: Prayer of Spirit)" via KEEP_FLAME_FMT), Instant Poison
+  (Rogue: ITEM-icoon in Keep on, beste rang die je level toelaat, toets van je balk of block D; KEEP_POISON). Alle
+  totems, resist-aura's/-totems, Aspect of the Wild, Dampen/Amplify, Shadow Protection, andere poisons, Frostbrand: NEE
+  (situatie of pull-stap; Dampen eventueel later als solo-optie als Rob wil). Tekst: Mage r.185 "block D", Shadow r.768
+  Divine Spirit. Windfury "Since 12 Nov" BLIJFT. Drukte max 4 iconen (Shadow Priest, Holy Paladin). Dekking 178 → 174.
 - Rob: *"Ik volg jouw advies en die 3 testjes, is dat niet online te vinden dan?"* → (1) online: Blessing of Freedom
   (haalt bestaande root weg) en Rebirth (Moonkin blijft, Bear/Cat niet) BESLIST, van de TESTLIJST (1b2fc99); Berserker
   Rage tijdens fear blijft meetpunt. (2) Rest van stapel a (14), A én B op Opus (Sonnet te zwak voor tactiek):

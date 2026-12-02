@@ -6429,6 +6429,9 @@ ns._mhLocales.nlNL = {
 	FHOWTO_EARLY_GROUND_FMT = "Cast een vijand spells op jou of je groep? %s (%s): 45 seconden lang vangt hij er elke 10 seconden één op (geen area-spells).",
 	FHOWTO_EARLY_PURGE_FMT = "Een magische buff op een vijand? %s (%s) haalt hem eraf.",
 	FHOWTO_EARLY_COIL_FMT = "Een vijand op je, en heb je health nodig? %s (%s): hij rent 3 seconden weg in horror, en je krijgt health terug.",
+	-- 2 Dec 2026 (stack b A+B): Keep on notes (KEEP_NOTE)
+	FHOWTO_EARLY_KEEP_MOONKIN = "(daarin werkt geen heal: druk er eerst nog eens op om eruit te gaan)",
+	FHOWTO_EARLY_KEEP_POISON = "(op beide wapens)",
 	FHOWTO_EARLY_SHEEP_FMT = "Een tweede vijand, een Beast of een Humanoid? %s (%s) erop, en vecht dan met de eerste. Elke schade maakt hem wakker, ook je area-spells. In een groep: alleen op de vijand die de groep markeert.",
 	FHOWTO_EARLY_KIDNEY_FMT = "Een gevaarlijke vijand, of moet je weg? %s (%s) in plaats van een schade-finisher: een stun van 1 seconde per combo point (één meer vanaf level 50).",
 	FHOWTO_EARLY_GOUGE_FMT = "Cast de vijand, of heb je een paar seconden nodig? %s (%s): hij staat 4 seconden stil, maar alleen als hij naar je kijkt. Elke schade breekt het, ook je bloedingen en gif.",

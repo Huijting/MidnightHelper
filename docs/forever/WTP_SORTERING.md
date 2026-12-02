@@ -34,6 +34,10 @@ staan ze in het paneel?), Teleport: Orgrimmar en Teleport: Stormwind (c).
 Blind, Entangling Roots, Pounce, Hamstring, Mocking Blow, Intercept, Recklessness, Vampiric Embrace, Stoneclaw Totem).
 Niet: Magma Totem (staat al als tip op Searing Totem in de rij voor meer vijanden). Stapel a is daarmee op.
 
+✅ **2 dec (laatst), Rob: *"Begin maar met b"*:** van b zijn er maar 3 echte keep-ons, GEBOUWD: Moonkin Form, Divine
+Spirit (+ Prayer of Spirit als notitie), Instant Poison (als item; rang 1 is level 20 en komt met Poisons, niet 28).
+De rest van b is een situatie of een pull-stap (totems) en blijft bewust uit Keep on.
+
 ## Telling per class
 
 | Class | a | b | c | d | totaal |

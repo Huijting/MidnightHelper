@@ -93,7 +93,9 @@ def strip_comments(text):
 # health?" line uses Frenzied Regeneration from 36 (EarlyBlock, `formBy["Frenzied Regeneration"]`).
 # The Shaman's Magma Totem is the tooltip on Searing Totem in the row for more enemies (FHOWTO_EARLY_MAGMA_TIP_FMT,
 # EarlyBlock tips; A+B 2 Dec 2026: that covers it, no own line).
-CODE_PANEL = {"DRUID": ["Frenzied Regeneration"], "SHAMAN": ["Magma Totem"]}
+# The Rogue's Instant Poison (stack b, 2 Dec 2026) is an ITEM line in Keep on (the `token == "ROGUE"` branch before
+# the KEEP_ALWAYS loop); the spell row (the recipe) is never a button.
+CODE_PANEL = {"DRUID": ["Frenzied Regeneration"], "SHAMAN": ["Magma Totem"], "ROGUE": ["Instant Poison"]}
 
 
 def class_segments(text):

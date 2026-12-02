@@ -182,7 +182,7 @@ The Mage stands back and casts fire, frost and arcane magic. It keeps enemies aw
 Frostbolt (2) or Fireball (1) as the enemy comes in. Fire Blast (5) when it is ready. Enemy close to you? Frost Nova (V), step away, keep casting.]] },
 		{ "What comes later", [[
 - 12: Slow Fall on Shift-R (costs a Light Feather). 14: Arcane Explosion on Shift-2 (hits several enemies). 16: Flamestrike on Shift-4.
-- 12: Dampen Magic, on yourself or someone in your group, for 10 minutes: magic hits (fire, frost, shadow and the like, not weapon hits) do a bit less damage, but heals on that player heal a bit less too. Handy alone against enemies that cast. 18: Amplify Magic does the opposite: more damage from magic, more healing. Both are not on the block; put them on your own bar.
+- 12: Dampen Magic, on yourself or someone in your group, for 10 minutes: magic hits (fire, frost, shadow and the like, not weapon hits) do a bit less damage, but heals on that player heal a bit less too. Handy alone against enemies that cast. 18: Amplify Magic does the opposite: more damage from magic, more healing. Both go on your own Alt keys (block D).
 - 18: Remove Lesser Curse on Shift-V. 20: Blink on R (your movement spell: 20 yards in the direction you face, not where you walk; it stops at a wall; it costs a lot of mana; it also frees you from a stun or a root), Blizzard on Shift-1, Evocation on F1 (gets mana back; 8 seconds, do not move; cooldown 8 minutes), Mana Shield on Z, Fire Ward on F4. Also the teleports from 20 (Darnassus and Thunder Bluff from 30), and the portals from 40 (Darnassus and Thunder Bluff from 50): travel spells, not on the block. Alliance: Teleport: Stormwind, Teleport: Ironforge, Teleport: Darnassus, Portal: Stormwind, Portal: Ironforge, Portal: Darnassus. Horde: Teleport: Orgrimmar, Teleport: Undercity, Teleport: Thunder Bluff, Portal: Orgrimmar, Portal: Undercity, Portal: Thunder Bluff. A teleport takes only you to that city. A portal opens a gate for 1 minute: people in your group click it to come along (cooldown 1 minute). Both take 10 seconds to cast and do not work in a fight. Each teleport uses a Rune of Teleportation (10 silver), each portal a Rune of Portals (20 silver), from a reagent vendor. You learn them from the Portal Trainer in a capital, not from your class trainer: each one teaches the spells of their own city (Alliance only: Teleport: Dalaran at 50; where you learn it is not known yet). Put them on your own bar, or use them from your spellbook.
 - 22: Scorch on Ctrl-1, Frost Ward on F2. 24: Counterspell on E: your **interrupt** (it stops an enemy's spell).
 - 26: Cone of Cold on Shift-F. 28: Conjure Mana Agate (block D): a mana gem that gives mana back; use it before Evocation. Better gems: Conjure Mana Jade (38), Conjure Mana Citrine (48), Conjure Mana Ruby (58). You can carry one of each kind, and all your gems share one 2-minute cooldown. Making a gem costs more mana than it gives back, so make them between fights. 30: Ice Armor on Shift-Z, instead of Frost Armor (it also protects you against frost).
@@ -765,7 +765,7 @@ Low on mana? Skip Devouring Plague and Mind Flay, and use your wand sooner. Shad
 **Per 10 levels:**
 - 10: Mind Blast (**3**), cooldown 8 seconds. You already have Smite (**1**), Shadow Word: Pain (**2**), Power Word: Shield (**Z**), Fade (**F**) and your wand (**5**). Then Inner Fire (**Shift-Z**) at 12, Psychic Scream (**V**) at 14.
 - 20: Mind Flay (a talent): takes over key **1** from Smite. Devouring Plague (**Shift-3**): a DoT that also heals you; cooldown 24 seconds. Then Vampiric Embrace (**Ctrl-3**, a talent) at 25 or 30: you are healed for 20% of your Shadow damage, and the rest of your group for 10%. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
-- 30: Silence (**E**, a talent): your **interrupt** (it stops an enemy's spell); cooldown 45 seconds. Mind Control (**Shift-F**). Then Shadow Word: Death (**Shift-4**) at 32, Levitate (**R**) at 34.
+- 30: Silence (**E**, a talent): your **interrupt** (it stops an enemy's spell); cooldown 45 seconds. Mind Control (**Shift-F**), Divine Spirit (block D). Then Shadow Word: Death (**Shift-4**) at 32, Levitate (**R**) at 34.
 - 40: Shadowform (**Ctrl-1**, a talent; you need Vampiric Embrace first): 10% more Shadow damage, Shadow spells cost half, 15% less physical damage taken, but no healing spells. Before that: Darkness (a talent, passive) at 35.
 - 50: stronger ranks of Mind Flay, Mind Blast, Shadow Word: Pain, Devouring Plague and Shadow Word: Death. Prayer of Fortitude (**Shift-X** in a group) at 48, from a rare book, not the trainer.
 - 60: stronger ranks of Mind Flay and Devouring Plague; nothing new for this role.
@@ -2323,7 +2323,12 @@ local KEEP_NOTE = { ["Battle Shout"] = "FHOWTO_EARLY_KEEP_RAGE",
 	-- 1 Dec 2026 late (controleronde Mage A T2 + B T4; Rob via Sparring 01-12: "advies"): one line in text and panel: Ice /
 	-- Frost Armor while levelling, Mage Armor (6117, 34) when mana is the problem. Only once you know Mage Armor (known).
 	["Ice Armor"] = { "FHOWTO_EARLY_KEEP_ARMOR_FMT", 6117, known = true },
-	["Frost Armor"] = { "FHOWTO_EARLY_KEEP_ARMOR_FMT", 6117, known = true } }
+	["Frost Armor"] = { "FHOWTO_EARLY_KEEP_ARMOR_FMT", 6117, known = true },
+	-- 2 Dec 2026 (stack b A+B): no heals in Moonkin (DB2 SpellShapeshift); Prayer of Spirit (27681, 60) for a group via
+	-- the generic "(in a group: %s)" key; Instant Poison on both weapons (every Forever guide while levelling)
+	["Moonkin Form"] = "FHOWTO_EARLY_KEEP_MOONKIN",
+	["Divine Spirit"] = { "FHOWTO_EARLY_KEEP_FLAME_FMT", 27681, known = true },
+	["Instant Poison"] = "FHOWTO_EARLY_KEEP_POISON" }
 --- The note of a Keep on spell for this role (" (…)" or ""): the caster note only for a role in Bear/Cat Form.
 local function KeepNoteText(en, form)
 	local key = KEEP_NOTE[en]
@@ -2709,7 +2714,9 @@ for _, n in ipairs({ "Aspect of the Hawk", "Aspect of the Monkey", "Trueshot Aur
 	-- 30 Nov 2026 (Paladin check F1/F2: 1-hour buffs and an aura, not steps of a fight)
 	"Blessing of Kings", "Oath of Light", "Concentration Aura",
 	-- 30 Nov 2026 (Hunter K5: Survival has a key for it now; Priest F4: Shadowform was the last step of the row)
-	"Aspect of the Beast", "Shadowform", "Soul Link", "Ice Barrier" }) do
+	"Aspect of the Beast", "Shadowform", "Soul Link", "Ice Barrier",
+	-- 2 Dec 2026 (stack b A+B, Rob: "Begin maar met b"): forms/buffs you keep on, never a step of the row
+	"Moonkin Form", "Divine Spirit" }) do
 	KEEP_ON[n] = true
 end
 -- 30 Nov 2026 (Paladin check F1/F2, Rob's choice 1 via Sparring: "jouw advies"): groups of which only ONE stays in Keep
@@ -2743,7 +2750,11 @@ local ORDER_ALIAS = { PALADIN = { Seal = "^Seal of " }, PRIEST = { ["big heal"] 
 -- when the role's order text says that word; notBand = not for those directions (Rockbiter only adds melee power and
 -- threat, DB2 8017: nothing for Elemental or Restoration; Icy Veins Ele/Resto name no weapon buff). Windfury from 30,
 -- before that Rockbiter (Mobalytics; Icy Veins Enh: "Rockbiter Weapon when solo, Flametongue Weapon in groups").
-local KEEP_ALWAYS = { PRIEST = { { "Power Word: Fortitude", "Prayer of Fortitude" }, { "Inner Fire" } },
+-- 2 Dec 2026 (stack b A+B): Divine Spirit (a trainer spell at 30 in Forever, 1 hour; five dated guides "keep it on");
+-- Moonkin Form, a form you keep on like Shadowform (Icy Veins Balance "our core form"), not for Feral or Resto. No
+-- `form` on the Balance role: that would break its caster lines.
+local KEEP_ALWAYS = { PRIEST = { { "Power Word: Fortitude", "Prayer of Fortitude" }, { "Inner Fire" }, { "Divine Spirit" } },
+	DRUID = { { "Moonkin Form", notBand = { [2] = true, [3] = true } } },
 	SHAMAN = { { "Windfury Weapon", "Rockbiter Weapon", word = "weapon buff", notBand = { [1] = true, [3] = true } } },
 	WARLOCK = { { "Demon Armor", "Demon Skin" } },
 	-- Mage F1/F8 (30 Nov 2026): one armor (DB2 168/7302/6117 "Only one type of Armor"), Arcane Intellect (Brilliance only
@@ -3646,6 +3657,40 @@ local function EarlyBlock(token, opt)
 			keep[#keep + 1] = k.name .. " (**" .. k.label .. "**)"
 			if data then
 				data.keep[#data.keep + 1] = k
+			end
+		end
+		-- Rogue (stack b A+B, 2 Dec 2026): Instant Poison on both weapons, an ITEM (every Forever guide while levelling; Icy
+		-- Veins Combat 30 Nov / Assassination 18 Nov: "a poison active on both of your weapons"). Only with one in your
+		-- bags that your level allows (ItemSparse 71139 RequiredLevel); the key = any rank on your bars, else "block D".
+		if token == "ROGUE" then
+			local INSTANT = { { 8928, 60 }, { 8927, 52 }, { 8926, 44 }, { 6950, 36 }, { 6949, 28 }, { 6947, 20 } }
+			local anyRank = {}
+			for _, e in ipairs(INSTANT) do
+				anyRank[e[1]] = true
+			end
+			local lvlP = (UnitLevel and UnitLevel("player")) or 1
+			local cnt = (C_Item and C_Item.GetItemCount) or GetItemCount
+			for _, e in ipairs(INSTANT) do
+				local okC, n = pcall(cnt or function() return 0 end, e[1])
+				if lvlP >= e[2] and okC and (tonumber(n) or 0) > 0 then
+					local okN, nm = pcall((C_Item and C_Item.GetItemNameByID) or GetItemInfo, e[1])
+					local okT, tex = pcall((C_Item and C_Item.GetItemIconByID) or GetItemIcon, e[1])
+					local ipShort, ipRaw
+					if ns.LiveKeyForAction then
+						ipShort, ipRaw = ns.LiveKeyForAction(function(_, kind, id)
+							return kind == "item" and anyRank[id]
+						end)
+					end
+					if okN and type(nm) == "string" and nm ~= "" then
+						local k = { name = nm, en = "Instant Poison", tex = okT and tex or nil, short = ipShort or "",
+							code = "D", label = ipRaw and KeyText(ipRaw) or ns:L("FTRAIN_BLOCK_D") }
+						keep[#keep + 1] = k.name .. " (**" .. k.label .. "**)" .. KeepNoteText(k.en, form)
+						if data then
+							data.keep[#data.keep + 1] = k
+						end
+					end
+					break
+				end
 			end
 		end
 		-- Priest F3 (30 Nov 2026, ronde B's tested code): KEEP_ALWAYS, also when no order text names them

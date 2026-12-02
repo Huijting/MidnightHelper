@@ -35,6 +35,8 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   Test: TESTLIJST "2 dec (nacht) — noodknoppen". Nog te kiezen: CC, de rest van a, b, d.
 - Rest van a (CC + 9 andere): ✅ JA (Rob: "Ik volg jouw advies"), GEBOUWD 2 dec (13; Magma Totem niet). Test: TESTLIJST
   "2 dec (nacht, later)". Nog te kiezen: b en d.
+- Stapel b (Keep on): ✅ JA (Rob: "Begin maar met b"), GEBOUWD 2 dec: Moonkin Form, Divine Spirit, Instant Poison; de
+  rest bewust niet (situatie). Test: TESTLIJST "2 dec (nacht, laatst)". Open: stapel d; Dampen Magic als solo-optie?
 
 ### Coreway-campagne: startplek + Folio stap 6 route (2 dec) — ✅ JA (Rob: "mee in deze release"), GEBOUWD 2 dec, wacht op test
 - Bron: Rob mat Shift-J → Suggested Content; Sparring 02-12 gaf de route (Zygor). Home: Lor'themar + Shift-J + routeknop;

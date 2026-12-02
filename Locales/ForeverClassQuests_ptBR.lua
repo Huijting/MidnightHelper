@@ -440,7 +440,10 @@ for k, v in pairs({
 	FHOWTO_EARLY_GROUND_FMT = "Um inimigo lançando feitiços em você ou no seu grupo? %s (%s): pega um a cada 10 segundos por 45 segundos (não feitiços de área).",
 	FHOWTO_EARLY_PURGE_FMT = "Um buff mágico num inimigo? %s (%s) tira.",
 	FHOWTO_EARLY_COIL_FMT = "Um inimigo em você, e precisa de vida? %s (%s): ele foge horrorizado por 3 segundos, e você recupera vida.",
-	FHOWTO_EARLY_SHEEP_FMT = "Um segundo inimigo, uma Fera ou um Humanoide? %s (%s) nele, depois lute com o primeiro. Qualquer dano acorda ele, até seus feitiços de área. Em grupo: só no inimigo que o grupo marcar.",
+	-- 2 Dec 2026 (stack b A+B): Keep on notes (KEEP_NOTE)
+	FHOWTO_EARLY_KEEP_MOONKIN = "(nenhuma cura funciona nela: aperte de novo para sair primeiro)",
+	FHOWTO_EARLY_KEEP_POISON = "(nas duas armas)",
+	FHOWTO_EARLY_SHEEP_FMT ="Um segundo inimigo, uma Fera ou um Humanoide? %s (%s) nele, depois lute com o primeiro. Qualquer dano acorda ele, até seus feitiços de área. Em grupo: só no inimigo que o grupo marcar.",
 	FHOWTO_EARLY_KIDNEY_FMT = "Um inimigo perigoso, ou precisa fugir? %s (%s) em vez de um finalizador de dano: um atordoamento de 1 segundo por Ponto de Combo (um a mais a partir do nível 50).",
 	FHOWTO_EARLY_GOUGE_FMT = "Inimigo lançando um feitiço, ou precisa de alguns segundos? %s (%s): ele para por 4 segundos, mas só se estiver de frente para você. Qualquer dano quebra o efeito, até seus sangramentos e venenos.",
 	FHOWTO_EARLY_BLIND_FMT = "Em apuros, ou precisa usar uma atadura no meio da luta? %s (%s): o inimigo sai vagando por até 10 segundos. Qualquer dano acorda ele, até seus sangramentos e venenos.",
