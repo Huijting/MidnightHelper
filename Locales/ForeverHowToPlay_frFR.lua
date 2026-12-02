@@ -638,7 +638,7 @@ Dès le niveau 1 (Boule de feu). Explosion pyrotechnique est un talent, au plus 
 2. Boule de feu (**1**) comme sort normal.
 3. Trait de feu (**5**) dès qu'il est prêt. Dès 25, chaque Trait de feu donne un cumul de Réchauffement.
 4. Trois cumuls de Réchauffement (dès 25) ? Explosion pyrotechnique (**4**).
-5. Ennemi proche : Brûlure (**Ctrl-1**, dès 22) au lieu de Boule de feu, ou Nova de givre (**V**) et recule. Dès 30, Vague explosive (**F3**) après.
+5. Ennemi proche : Brûlure (**Ctrl-1**, dès 22) au lieu de Boule de feu, ou Nova de givre (**V**) et recule. Dès 30 : Vague explosive (**F3**) tant que l'ennemi est encore juste à côté de toi (elle ne touche qu'autour de toi).
 6. Presque mort : ta baguette (**Ctrl-3**, jusqu'au 40) ou Trait de feu.
 7. Elite ou boss, dès 40 : Combustion (**Q**).
 Plusieurs ennemis : Nova de givre (**V**), éloigne-toi, puis Choc de flammes (**Shift-4**, dès 16). Ses dégâts brisent Nova de givre, donc éloigne-toi avant de le lancer. Vague explosive (**F3**, dès 30) ne touche que les ennemis juste autour de toi : utilise-la quand ils reviennent sur toi.

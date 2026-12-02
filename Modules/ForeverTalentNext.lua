@@ -658,9 +658,12 @@ local function Order()
 	end
 	if band and HEALER_BAND[cls] and HEALER_BAND[cls][band] and HEAL_LEVEL[cls] then
 		local lvl = UnitLevel and UnitLevel("player") or 0
-		if lvl < DUAL_SPEC_LEVEL and not ns.IsForeverHealEarlyOn() then
+		local noHealOrder = not (ORDERS[cls] and ORDERS[cls][band])
+		if lvl < DUAL_SPEC_LEVEL and not ns.IsForeverHealEarlyOn() and not noHealOrder then
 			band, src = HEAL_LEVEL[cls], "healer, under 40: levelling tree"
-		elseif not (ORDERS[cls] and ORDERS[cls][band]) then
+		elseif noHealOrder then
+			-- 2 Dec 2026 evening (mini round A T1 + B T2, both): also UNDER 40 these two get the honest line, not
+			-- FTALENT_HEAL_LEVEL, which promised a healer order from 40 and the "heal from the start" switch.
 			-- 2 Dec 2026 (Rob via Sparring 02-12: "We volgen even jouw advies", option b): Holy Paladin and Discipline
 			-- Priest have no healer order yet (GEMETEN: no ORDERS band 1). Before, from 40 (or with "heal from the start")
 			-- the talent line went silent; now the levelling order stays, and the line says so (FTALENT_HEAL_NOORDER).

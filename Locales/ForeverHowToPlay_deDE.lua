@@ -638,7 +638,7 @@ Ab Stufe 1 (Feuerball). Pyroschlag ist ein Talent, frühestens 20. Das echte Feu
 2. Feuerball (**1**) als dein normaler Zauber.
 3. Feuerschlag (**5**), sobald er bereit ist. Ab 25 gibt jeder Feuerschlag einen Stapel Aufwärmen.
 4. Drei Stapel Aufwärmen (ab 25)? Pyroschlag (**4**).
-5. Gegner nah: Versengen (**Ctrl-1**, ab 22) statt Feuerball, oder Frostnova (**V**) und geh ein Stück weg. Ab 30 danach Druckwelle (**F3**).
+5. Gegner nah: Versengen (**Ctrl-1**, ab 22) statt Feuerball, oder Frostnova (**V**) und geh ein Stück weg. Ab 30: Druckwelle (**F3**), solange der Gegner noch direkt neben dir steht (sie trifft nur um dich herum).
 6. Fast tot: dein Zauberstab (**Ctrl-3**, bis 40) oder Feuerschlag.
 7. Elitegegner oder Boss, ab 40: Verbrennung (**Q**).
 Mehrere Gegner: Frostnova (**V**), geh ein Stück weg, dann Flammenstoß (**Shift-4**, ab 16). Sein Schaden bricht Frostnova, also geh weg, bevor du ihn wirkst. Druckwelle (**F3**, ab 30) trifft nur Gegner direkt um dich herum: nutze sie, wenn sie wieder bei dir sind.

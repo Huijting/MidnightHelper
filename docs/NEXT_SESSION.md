@@ -12,7 +12,10 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
   laag level)" weg: niet gemeten) + FWIW_DURABILITY_B "vanaf 11" (A; zelfde gemeten feit), 7 talen; ruRU "Esc >
   Параметры" 2× (A+B, GlobalStrings 44098); Priest soloRow = Discipline-tekst r.694 (Holy Fire, Smite, Mind Blast, SW:P;
   A+B: rij en "Alone"-regel gaven twee antwoorden); deDE "Geistheilerin" (A; zelf GEMETEN Wowhead npc 6491 locale 3);
-  esMX "Runa de teletransporte" (B, client-schrijfwijze). Keuzes → Sparring.
+  esMX "Runa de teletransporte" (B, client-schrijfwijze). Ook (A+B eens, T's): Holy Paladin/Disc Priest krijgen ook
+  ONDER 40 de eerlijke zin (FTALENT_HEAL_NOORDER, niet meer de belofte van FTALENT_HEAL_LEVEL); Fire stap 5 "Blast Wave
+  … while the enemy is still right next to you" (8 packs); frFR "tu vois"; es/fr/pt "camino/voie/caminho". Niet
+  aangepast: "toets I" (Rob GEMETEN), "gratis t/m 10" (Blizzard-code + Rob), "één gids" (rapport Warlock A T8).
 - ⏸️ Talebound: NIETS voor bouwen (Rob: *"We gaan er niks voor maken … Ik kom op terug, maar op dit moment zeker niet."*);
   IDEEEN.md "Talebound … LATER".
 

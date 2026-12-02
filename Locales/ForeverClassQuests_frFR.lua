@@ -2064,7 +2064,7 @@ for k, v in pairs({
 	FTALENT_SW = "Prochain point de talent dans « Fais ça maintenant »",
 	FTALENT_SW_DESC = "Quand tu as un point de talent non dépensé, « Fais ça maintenant » nomme le talent où le mettre, d'après un ordre pour monter de niveau dans la voie que tu as choisie. MH lit tes talents, donc il saute ce que tu as déjà. Désactivé : pas de ligne de talent.",
 	FTALENT_HEAL_LEVEL = "(Tu as choisi soigneur. Jusqu'au niveau 40, MH suit un ordre pour monter de niveau. À partir de 40, ton maître de classe vend la Double spécialisation : un deuxième jeu de talents, pour soigner. Tu soignes déjà en donjon ? Aides discrètes : « Je soigne les donjons dès le début ».)",
-	FTALENT_HEAL_NOORDER = "(Tu as choisi soigneur. MH n'a pas encore d'ordre de talents de soigneur pour cette direction, il garde donc l'ordre pour monter de niveau.)",
+	FTALENT_HEAL_NOORDER = "(Tu as choisi soigneur. MH n'a pas encore d'ordre de talents de soigneur pour cette voie, il garde donc l'ordre pour monter de niveau.)",
 	FTALENT_HEALEARLY_SW = "Je soigne les donjons dès le début",
 	FTALENT_HEALEARLY_SW_DESC = "Seulement pour une voie de soigneur, par personnage. Désactivé : jusqu'au niveau 40, le prochain talent vient d'un ordre pour monter de niveau ; à partir de 40, de l'ordre de soigneur, pour ton deuxième jeu (Double spécialisation). Activé : l'ordre de soigneur dès le début.",
 	-- 21 Nov 2026 (mh-writer): Smart Buff macro. Classes = ChrClasses frFR Forever 1.60.1.71037; spells as in
@@ -2120,7 +2120,7 @@ for k, v in pairs({
 	FBLOCK_MCLEAN_SHARED_WARN = "attention : cela supprime aussi les anciennes macros PARTAGÉES du bloc de touches (sans code de personnage). Si un autre personnage en a encore une sur ses barres, ce bouton devient vide ; son bloc de touches proposera alors de remettre sa propre macro (« Nouveau pour ton bloc de touches », ou /mh block -> Mettre à jour).",
 	FBLOCK_MCLEAN_DONE_FMT = "%d anciennes macros supprimées : %s.",
 	FWIW_ALLCLASSES = "Afficher toutes les classes",
-	FWIW_TIP_ALLCLASSES = "Désactivé : les sujets d’une autre classe (familiers du chasseur, poisons du voleur, Compréhension du mage) restent cachés, ici et dans la barre de recherche. Activé : vous voyez tous les sujets.",
+	FWIW_TIP_ALLCLASSES = "Désactivé : les sujets d’une autre classe (familiers du chasseur, poisons du voleur, Compréhension du mage) restent cachés, ici et dans la barre de recherche. Activé : tu vois tous les sujets.",
 	FWIW_WRITS_T = "Commissions d’artisan",
 	FWIW_WRITS_B = "Une commission est une commande : fabrique (ou achète) l’objet demandé et apporte-le, avec la commission, au client. Tu n’as pas besoin du métier toi-même, et tu peux faire chaque commission différente une fois par jour. Elle rapporte de la réputation auprès du groupe marchand de ton camp (75, 125 ou 200) et une Bourse de pièces, mais pas de Faveur marchande. Les commissions viennent des commissions scellées (Commission de compagnon scellée, Commission d’expert scellée, Commission d’artisan scellée, niveau 10), qui tombent des monstres, plus souvent des coffres au trésor, et aussi en donjon ; ouvre-en une pour une commission au hasard de ce rang.",
 	FWIW_WRITS_K = "commission, commissions, commission d’artisan, commission scellée, compagnon, expert, artisan, bourse de pièces, commande, client, writ",

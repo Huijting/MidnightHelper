@@ -628,7 +628,7 @@ Vanaf level 1 (Fireball). Pyroblast is een talent, op z'n vroegst 20. Het echte 
 2. Fireball (**1**) als je gewone spell.
 3. Fire Blast (**5**) steeds als hij klaar is. Vanaf 25 geeft elke Fire Blast een Heating Up-stack.
 4. Drie Heating Up-stacks (vanaf 25)? Pyroblast (**4**).
-5. Vijand dichtbij: Scorch (**Ctrl-1**, vanaf 22) in plaats van Fireball, of Frost Nova (**V**) en stap weg. Vanaf 30 daarna Blast Wave (**F3**).
+5. Vijand dichtbij: Scorch (**Ctrl-1**, vanaf 22) in plaats van Fireball, of Frost Nova (**V**) en stap weg. Vanaf 30: Blast Wave (**F3**) zolang de vijand nog vlak naast je staat (hij raakt alleen om je heen).
 6. Bijna dood: je wand (**Ctrl-3**, tot 40) of Fire Blast.
 7. Elite of baas, vanaf 40: Combustion (**Q**).
 Meerdere vijanden: Frost Nova (**V**), stap weg, dan Flamestrike (**Shift-4**, vanaf 16). Zijn schade breekt Frost Nova, dus stap weg vóór je cast. Blast Wave (**F3**, vanaf 30) raakt alleen vijanden vlak om je heen: gebruik hem als ze weer bij je zijn.

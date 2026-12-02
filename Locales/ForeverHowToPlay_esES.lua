@@ -641,7 +641,7 @@ Desde el nivel 1 (Bola de Fuego). Piroexplosión es un talento, como pronto en e
 2. Bola de Fuego (**1**) como tu hechizo normal.
 3. Explosión de Fuego (**5**) cada vez que esté lista. Desde el 25, cada Explosión de Fuego te da una acumulación de Calentamiento.
 4. ¿Tres acumulaciones de Calentamiento (desde el 25)? Piroexplosión (**4**).
-5. Enemigo cerca: Chamuscar (**Ctrl-1**, desde el 22) en lugar de Bola de Fuego, o Nova de Escarcha (**V**) y apártate. Desde el 30, Ola explosiva (**F3**) después.
+5. Enemigo cerca: Chamuscar (**Ctrl-1**, desde el 22) en lugar de Bola de Fuego, o Nova de Escarcha (**V**) y apártate. Desde el 30: Ola explosiva (**F3**) mientras el enemigo siga justo a tu lado (solo alcanza a tu alrededor).
 6. Casi muerto: tu varita (**Ctrl-3**, hasta el 40) o Explosión de Fuego.
 7. Élite o jefe, desde el 40: Combustión (**Q**).
 Varios enemigos: Nova de Escarcha (**V**), apártate, y luego Fogonazo (**Shift-4**, desde el 16). Su daño rompe Nova de Escarcha, así que apártate antes de lanzarlo. Ola explosiva (**F3**, desde el 30) solo alcanza a los enemigos que tienes justo alrededor: úsala cuando vuelvan a estar a tu lado.

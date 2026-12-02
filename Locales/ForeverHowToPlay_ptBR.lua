@@ -637,7 +637,7 @@ A partir do nível 1 (Bola de Fogo). Ignimpacto é um talento, no mínimo nível
 2. Bola de Fogo (**1**) como seu feitiço normal.
 3. Impacto de Fogo (**5**) sempre que estiver pronto. A partir do 25, cada Impacto de Fogo dá um acúmulo de Aquecendo.
 4. Três acúmulos de Aquecendo (a partir do 25)? Ignimpacto (**4**).
-5. Inimigo perto: Calcinar (**Ctrl-1**, a partir do 22) em vez de Bola de Fogo, ou Nova Congelante (**V**) e afaste-se. A partir do 30, Onda de Impacto (**F3**) depois disso.
+5. Inimigo perto: Calcinar (**Ctrl-1**, a partir do 22) em vez de Bola de Fogo, ou Nova Congelante (**V**) e afaste-se. A partir do 30: Onda de Impacto (**F3**) enquanto o inimigo ainda estiver bem ao seu lado (só atinge ao seu redor).
 6. Quase morto: sua varinha (**Ctrl-3**, até o 40) ou Impacto de Fogo.
 7. Elite ou chefe, a partir do 40: Combustão (**Q**).
 Vários inimigos: Nova Congelante (**V**), se afaste, depois Golpe Flamejante (**Shift-4**, a partir do 16). O dano dele quebra a Nova Congelante, então se afaste antes de lançar. Onda de Impacto (**F3**, a partir do 30) só atinge inimigos bem ao seu redor: use quando eles voltarem até você.

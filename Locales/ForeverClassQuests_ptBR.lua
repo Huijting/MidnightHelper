@@ -866,7 +866,7 @@ for k, v in pairs({
 	FTALENT_SW = "Próximo ponto de talento em Faça isto agora",
 	FTALENT_SW_DESC = "Quando você tem um ponto de talento não usado, Faça isto agora indica o talento onde colocá-lo, a partir de uma ordem para subir de nível no caminho que você escolheu. O MH lê os seus talentos, então pula o que você já tem. Desligado: sem linha de talento.",
 	FTALENT_HEAL_LEVEL = "(Você escolheu curador. Até o nível 40, o MH segue uma ordem para subir de nível. A partir do 40, o treinador da sua classe vende a Especialização Dupla: um segundo conjunto de talentos, para curar. Já cura masmorras? Ajudantes silenciosos: \"Curo masmorras desde o início\".)",
-	FTALENT_HEAL_NOORDER = "(Você escolheu curador. O MH ainda não tem uma ordem de talentos de curador para esta direção, então mantém a ordem para subir de nível.)",
+	FTALENT_HEAL_NOORDER = "(Você escolheu curador. O MH ainda não tem uma ordem de talentos de curador para este caminho, então mantém a ordem para subir de nível.)",
 	FTALENT_HEALEARLY_SW = "Curo masmorras desde o início",
 	FTALENT_HEALEARLY_SW_DESC = "Só para um caminho de curador, por personagem. Desligado: até o nível 40 o próximo talento vem de uma ordem para subir de nível; a partir do 40, da ordem de curador, para o seu segundo conjunto (Especialização Dupla). Ligado: a ordem de curador desde o início.",
 	-- 21 Nov 2026 (mh-writer): Smart Buff macro. Classes = ChrClasses ptBR Forever 1.60.1.71037; spells as in

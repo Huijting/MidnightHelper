@@ -652,7 +652,7 @@ From level 1 (Fireball). Pyroblast is a talent, 20 at the earliest. The real Fir
 2. Fireball (**1**) as your normal spell.
 3. Fire Blast (**5**) whenever it is ready. From 25 each Fire Blast gives a Heating Up stack.
 4. Three Heating Up stacks (from 25)? Pyroblast (**4**).
-5. Enemy close: Scorch (**Ctrl-1**, from 22) instead of Fireball, or Frost Nova (**V**) and step away. From 30, Blast Wave (**F3**) after it.
+5. Enemy close: Scorch (**Ctrl-1**, from 22) instead of Fireball, or Frost Nova (**V**) and step away. From 30: Blast Wave (**F3**) while the enemy is still right next to you (it only hits around you).
 6. Almost dead: your wand (**Ctrl-3**, until 40) or Fire Blast.
 7. Elite or boss, from 40: Combustion (**Q**).
 Several enemies: Frost Nova (**V**), step away, then Flamestrike (**Shift-4**, from 16). Its damage breaks Frost Nova, so step away before you cast. Blast Wave (**F3**, from 30) only hits enemies right around you: use it when they reach you again.
