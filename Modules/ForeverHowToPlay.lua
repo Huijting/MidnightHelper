@@ -5319,6 +5319,18 @@ local function LayoutIcons(f, data)
 				st[self.sec] = (not st[self.sec]) and true or nil
 				ns.ForeverOrderPanelRefresh()
 			end)
+			b:SetScript("OnEnter", function(self)
+				if GameTooltip then
+					GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+					GameTooltip:SetText(ns:L("FORDER_FOLD_TIP"), 1, 1, 1, 1, true)
+					GameTooltip:Show()
+				end
+			end)
+			b:SetScript("OnLeave", function()
+				if GameTooltip then
+					GameTooltip:Hide()
+				end
+			end)
 			f.foldBtn[sec] = b
 		end
 		b.sec = sec
@@ -5326,7 +5338,10 @@ local function LayoutIcons(f, data)
 		b:SetPoint("TOPLEFT", s, "TOPLEFT", 0, 0)
 		b:SetPoint("BOTTOMLEFT", s, "BOTTOMLEFT", 0, 0)
 		b:SetWidth(math.min(W, (s:GetStringWidth() or 60) + 4))
-		b:EnableMouse(not locked) -- locked = clicks go through the panel (the lock's promise); unlock to fold
+		-- 2 Dec 2026 (Rob, panel locked: "daar kan ik helemaal niks mee doen"): the header text stays clickable when the
+		-- panel is locked too; only that narrow strip (the width of the words) catches the click, the rest of the
+		-- locked panel still lets clicks through.
+		b:EnableMouse(true)
 		b:Show()
 		foldUsed[sec] = true
 		return folded

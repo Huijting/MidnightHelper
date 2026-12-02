@@ -27,7 +27,10 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 
 ## 2 dec (nacht, allerlaatst) — FOREVER paneel: kopjes inklappen + Keep on alleen wat je mist (`/reload`)
 
-Waar: het paneel What to press. Inklappen werkt alleen als het paneel NIET op slot staat (op slot gaan klikken erdoorheen).
+Waar: het paneel What to press. (Rob 2 dec, GEMETEN: minnetjes staan er, Bear Form toont "Alles staat aan." ✓, de nieuwe
+regels verschijnen. Maar op slot kon hij niet klikken: sinds de reparatie werkt klikken op de kop ook op slot.)
+- [ ] Paneel OP SLOT: muis op het kopje "Laat aan staan" → tooltip "Klik: dit deel in- of uitklappen". Klik: het klapt
+  in. Naast de kopregel gaan klikken nog steeds door het paneel heen (op een vijand erachter).
 - [ ] Voor "Keep on" en "When needed" staat een plusje/minnetje. Klik op het kopje: het deel klapt in, met een teller
   ("When needed (9)"). Nog eens klikken: weer open. Wissel van character: elk character onthoudt zijn eigen stand.
 - [ ] Keep on toont alleen de buffs die je NU mist. Zet ze één voor één op: elk icoon verdwijnt binnen een seconde
@@ -113,7 +116,8 @@ Waar: How you play → Wat druk je in (het paneel), onder "When needed". De toet
 - [ ] Tas (bijna) vol → het venster "Bags full" gaat open. Verkoop bij een vendor wat het noemt: de lijst wordt meteen
   korter. Zit je weer boven je grens (/mh bags, standaard 2 vrij), dan gaat het venster vanzelf dicht. Met
   `/mh bagfull show` geopend blijft het open en werkt alleen bij.
-- [ ] Troll Warrior, Pattern: Rugged Leather Pants (item 7288): de tooltip noemt nu je Leatherworking-characters op
+- [x] (Rob 2 dec, screenshot: "je andere characters met Leatherworking: Ima Druiddude (52 …), Ima Hunterdude (50 …),
+  Ima Shammydude (60 …)") Troll Warrior, Pattern: Rugged Leather Pants (item 7288): de tooltip noemt nu je Leatherworking-characters op
   DEZELFDE server en kant (Ima Druiddude 52, Ima Hunterdude 50, Ima Shammydude 60). Voorheen "another realm" door een
   realmnaam die Forever anders opsloeg; nu beslist het servernummer (GEMETEN: al je characters = 6944). `/mh alttip`:
   de lijst hoort nu "counts" te zeggen bij je Horde-characters.

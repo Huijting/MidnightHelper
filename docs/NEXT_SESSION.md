@@ -39,8 +39,9 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
   (twijfel). Blinde vlek forever_coverage: Flametongue/Frostbrand Weapon en Mage Armor staan al in KEEP_ON. Niets
   gebouwd; Rob kiest.
 - Rob: *"Misschien moeten we de buffs inklapbaar maken of zoiets"* → op Sparrings twee opties *"Allebei"*: (1) kopjes
-  Keep on / When needed inklapbaar (klik; per character in ns.db.foreverOrderFold[GUID]; ingeklapt "+ kop (n)"; alleen
-  als het paneel niet op slot staat), (2) Keep on toont alleen wat je NU mist (KeepIsOn: ns.Aura + covers, stance-balk,
+  Keep on / When needed inklapbaar (klik; per character in ns.db.foreverOrderFold[GUID]; ingeklapt "+ kop (n)"; na
+  Robs test ("daar kan ik helemaal niks mee doen", paneel op slot) ook OP SLOT klikbaar: alleen de smalle kopregel vangt
+  de klik, tooltip FORDER_FOLD_TIP, 7 talen), (2) Keep on toont alleen wat je NU mist (KeepIsOn: ns.Aura + covers, stance-balk,
   wapen-enchant voor Shaman-imbues en Instant Poison; onleesbaar = tonen), alles aan = "Everything is on." met vinkje-
   textuur (FORDER_KEEP_ALLON, 7 talen). UNIT_AURA ververst het paneel (0,5 s, niet in een gevecht). `/mh order why`
   meldt per buff on/missing/unreadable en de vouwstand. Alleen visueel (paneel heeft geen secure frames, GEMETEN:

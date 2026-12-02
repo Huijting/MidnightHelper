@@ -372,6 +372,7 @@ for k, v in pairs({
 	FORDER_H_KEEP_RENEW = "Mantén activo (vuelve a ponerlo cuando se acabe)",
 	FORDER_H_SITU = "Cuando haga falta",
 	FORDER_KEEP_ALLON = "Todo está activo.",
+	FORDER_FOLD_TIP = "Clic: plegar o desplegar esta parte.",
 	CMDLIST_ORDER = "La ventana pequeña de orden: qué tecla, en qué orden (activada o no).",
 	FHOWTO_EARLY_LEARN_HEAD = "Aprende ahora con tu instructor:",
 	FHOWTO_EARLY_MONEY_FMT = "Para eso aún te faltan %s: derrota a unos enemigos y despójalos (y vende los objetos grises a un vendedor).",
