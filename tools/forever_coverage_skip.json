@@ -1,0 +1,4 @@
+{
+  "_about": "Spells MH does not need to explain, each with a MEASURED reason a player would accept. Keys: ALL, a class token (WARRIOR ...), or RACE_<id>. Read by tools/forever_coverage.py.",
+  "ALL": {}
+}

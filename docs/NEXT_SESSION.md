@@ -24,6 +24,18 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
   beginnersfout klopte. PRD-zin ook bij Cat (stond alleen bij Bear; menunamen per taal al GEMETEN 30 nov).
 - Korte Druid-20-testlijst bovenaan TESTLIJST.
 
+**Dekkingscontrole GEBOUWD** (Rob via Sparring 02-12: *"eigenlijk moeten we dat dus voor alles en voor iedereen
+hebben"* → *"ik zeg ja"*; zonder helpers): `run forever_coverage` (tools/forever_coverage.py). Universum = DB2 wowf 71139:
+class-spells die je echt krijgt (MH-trainerlijst ∪ forever_spellsource auto/quest ∪ TraitDefinition), ras-spells
+(SkillLine categorie 9), zonder passives / runes / talen / wapen-skills; ranks = één spell. Twee vragen: UITGELEGD
+(naam of `<S:id>`-token in ForeverHowToPlay CLASSES/ROLES/PLANS/COMMON + enUS FHOWTO/FWIW/FDONOW/FTALENT/FORDER/FRACE)
+en IN WAT DRUK JE IN (ORDER_EXTRA/AOE_ORDER/KEEP_* + "Simple order"). Controles OK (Wrath, Heroic Strike, Berserking via
+<S:20554>, negatief). Uitkomst 2 dec: 68 nergens uitgelegd (alle ras-spells WEL), 159 niet in Wat druk je in.
+Lijst: `docs/forever/DEKKING_GATEN.md` (`--write` maakt hem opnieuw + baseline). Lint [32] (SOFT): een NIEUWE
+onuitgelegde spell t.o.v. `tools/forever_coverage_baseline.json`. "Niet nodig" = `tools/forever_coverage_skip.json`
+(alleen met gemeten reden; nu leeg). ⚠️ Berserking stond WEL in "Your race" (als <S:20554>, daarom vond grep niets);
+wat ontbrak is de regel in Wat druk je in.
+
 **Kleine controleronde A+B op 5614ec8..ededef3** (Sparring 02-12 onder Robs ja "de tweede ronde ... en de class check";
 rapporten `Tools\verhuizing\controleronde-delta-02-12.md` (A, 2F/6T) en `-B.md` (B, 3F/10T)). Gerepareerd, A+B eens:
 - F1 Fury Warrior 10-29 kreeg de kale class-volgorde (1e5ec48 `return nil` vóór de playAs-terugval) → `and not low.playAs`

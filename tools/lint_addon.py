@@ -1219,6 +1219,42 @@ def check_class(root) -> int:
     return fout + nak + (1 if bad_ctl else 0)
 
 
+def check_coverage(root) -> int:
+    """[32] tools/forever_coverage.py --lint when a Forever file changed: a spell nobody explains, NEW vs the baseline.
+    Rob via Sparring 02-12 (2 Dec 2026): "eigenlijk moeten we dat dus voor alles en voor iedereen hebben" -> "ik zeg ja";
+    the check runs in the lint "zodat een nieuwe spell zonder uitleg vanzelf opvalt". SOFT."""
+    import subprocess
+    try:
+        st = subprocess.run(["git", "-C", root, "status", "--porcelain"], capture_output=True, timeout=60)
+        changed = [l[3:].strip() for l in st.stdout.decode("utf-8", "replace").splitlines() if len(l) > 3]
+    except Exception as e:  # noqa: BLE001
+        print(f"\n[32] Forever coverage: NOT CHECKED — git status failed ({e})")
+        return 1
+    if not [p for p in changed if "Forever" in p or "forever_coverage" in p or "Locales/enUS.lua" in p]:
+        print("\n[32] Forever coverage: not run (no Forever file changed; `run forever_coverage` runs it by hand)")
+        return 0
+    try:
+        r = subprocess.run([sys.executable, os.path.join(root, "tools", "forever_coverage.py"), "--lint"],
+                           capture_output=True, timeout=600)
+        out = r.stdout.decode("utf-8", "replace")
+    except Exception as e:  # noqa: BLE001
+        print(f"\n[32] Forever coverage: NOT CHECKED — {e}")
+        return 1
+    m = re.search(r"COVERAGE (\d+) gaps: (\d+) not explained anywhere, (\d+) explained but not in What to press; "
+                  r"(\d+) new vs baseline; controls (\w+)", out)
+    if not m:
+        print("\n[32] Forever coverage: NOT CHECKED — no result line (exit %s)" % r.returncode)
+        for l in (out + r.stderr.decode("utf-8", "replace")).splitlines()[-5:]:
+            print("     " + l[:140])
+        return 1
+    new, ctl = int(m.group(4)), m.group(5)
+    print(f"\n[32] Forever coverage: {m.group(2)} spells explained nowhere, {m.group(3)} not in What to press; "
+          f"{new} NEW (SOFT; controls {ctl}; list: docs/forever/DEKKING_GATEN.md)")
+    for l in out.splitlines()[1:]:
+        print("     SOFT " + l.strip()[:150])
+    return new + (0 if ctl == "OK" else 1)
+
+
 def main() -> int:
     root = repo_root()
     args = sys.argv[1:]
@@ -1939,6 +1975,9 @@ def main() -> int:
     # [31] The Forever class checker (tools/class_check.py; Rob via Sparring 30 Nov 2026: "a en be ja", then "class_check
     # in de lint als SOFT [31], alleen bij Forever-bestanden in de commit"). SOFT: it reports kinds of mistakes, never blocks.
     soft += check_class(root)
+    # [32] Forever coverage (tools/forever_coverage.py; Rob via Sparring 02-12, 2 Dec 2026: "ik zeg ja"): a NEW spell
+    # that no MH text explains (vs tools/forever_coverage_baseline.json). SOFT.
+    soft += check_coverage(root)
 
     print("=" * 70)
     print(f"HARD issues: {hard}   SOFT notes: {soft}")
