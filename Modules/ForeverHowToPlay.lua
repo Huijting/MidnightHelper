@@ -112,9 +112,9 @@ Mark of the Wild (Shift-X) and Thorns (Shift-Z, from 6) on before a fight. Moonf
 		{ "What comes later", [[
 - 10: Teleport: Moonglade, from a quest: you learn it the moment you accept the quest Moonglade (on the way to Bear Form; Skyborne: after Child of Nature). It goes on your own Alt keys (block D). It is one way: back with your Hearthstone, or with the druid flight master in Nighthaven.
 - 12: Regrowth on F2 (quick heal). Revive on F3: brings a dead friend back, outside a fight only.
-- 22: Soothe Animal on Shift-F, as a caster: for 15 seconds a beast only notices you when you come 10 yards closer than normal, so you can slip past it (rank 1 up to level 40, later ranks higher). 32: Track Humanoids (block D): you switch it on in Cat Form, and it shows the humanoids near you on your minimap; only one kind of tracking works at a time.
 - 16: Aquatic Form (from a quest) on R while you swim. 18: Faerie Fire on 5 (works in most forms, but not in Travel or Aquatic Form), Hibernate on Shift-Q.
 - 20: Cat Form (from a quest) on Ctrl-2, with Claw, Rip and Prowl; Shred you buy at your trainer. Feral Charge on E (a talent, 20 at the earliest). Starfire on 3. In a fight, F3 becomes Rebirth: it needs a seed (Maple Seed at first) and has a 30-minute cooldown.
+- 22: Soothe Animal on Shift-F, as a caster: for 15 seconds a beast only notices you when you come 10 yards closer than normal, so you can slip past it (rank 1 up to level 40, later ranks higher). 32: Track Humanoids (block D): you switch it on in Cat Form, and it shows the humanoids near you on your minimap; only one kind of tracking works at a time.
 - Cat Form is not faster by itself. The talent Feral Swiftness (15 at the earliest) makes it 15% or 30% faster. Dash (R in Cat Form, from 26): 50% faster for 15 seconds.
 - 30: Travel Form on R (40% faster, outdoors only; the guides say you can pick herbs without leaving it), Tranquility on Q. 40: Dire Bear Form (replaces Bear Form on Ctrl-1), Innervate on F1.
 - 44: Barkskin on Z, in every form.]] },
@@ -232,9 +232,9 @@ Aspect of the Monkey on (from 4, block D) until you have Aspect of the Hawk. Hun
 - 22: Scorpid Sting (block D) does no damage but lowers the enemy's chance to hit with attacks by 2% for 20 seconds, and Viper Sting (36, block D, 15-second cooldown) drains the enemy's mana over 8 seconds, so use it on enemies that have mana; a Hunter can have only one Sting on an enemy, so for normal fights keep Serpent Sting.
 - 24: Beast Lore (not on the block) adds facts about a beast to its tooltip for 30 seconds, for example what it eats, and it does not make the beast attack you. It works on beasts only.
 - Tracking shows all creatures of one kind on your minimap, one kind at a time: Track Beasts (1), Track Humanoids (10), Track Undead (18), Track Hidden (24, shows hidden enemies, a stealthed Rogue for example), Track Elementals (26), Track Demons (32), Track Giants (40) and Track Dragonkin (50); none is on the block, so put the ones you use on your own bar.
-- 26: Rapid Fire on Q. 30: Feign Death on X (stand up again within 6 minutes, or you really die), Aspect of the Beast (block D; a Survival Hunter gets it on a key). 34: Explosive Trap takes over Shift-2.
 - 28: Frost Trap (block D) is a trap at your feet, and you can set it in a fight: when the first enemy comes near, it leaves an ice patch for 30 seconds, and every enemy on it (within 10 yards) is 60% slower; the trap waits 1 minute.
 - 32: Flare (block D): throw it at a spot up to 30 yards away, and for 30 seconds every hidden or invisible enemy within 10 yards of it shows up, such as a Rogue in Stealth (cooldown 15 seconds).
+- 26: Rapid Fire on Q. 30: Feign Death on X (stand up again within 6 minutes, or you really die), Aspect of the Beast (block D; a Survival Hunter gets it on a key). 34: Explosive Trap takes over Shift-2.
 - 40: Mail: learn it at your class trainer, then you can wear mail armor.
 - 40: Aspect of the Pack (block D): you and your group within 30 yards run 30% faster, but whoever gets hit is dazed (much slower) for 4 seconds, so use it only to travel.
 - 46: Aspect of the Wild (block D): you and your party and raid members within 30 yards take less damage from Nature spells (Nature resistance 45, and 60 from level 56); it replaces your Aspect of the Hawk, because only one aspect can be on.
@@ -365,7 +365,7 @@ Power Word: Shield (Z) on yourself. Shadow Word: Pain (2), Mind Blast (3), then 
 - 18: Dispel Magic on Shift-V. 20: Flash Heal on F2 (quick heal), Holy Fire on 4, Shackle Undead on Shift-Q, Devouring Plague on Shift-3, your race spell of level 20, Fear Ward (block D; every race; the next Fear on that friend fails; lasts 3 minutes, cooldown 3 minutes).
 - 30: Prayer of Healing on Shift-2 (heals your group), Mind Control on Shift-F (you control a humanoid enemy for up to 1 minute, only one not much above your level; it is a **channel**: it only lasts while you stand still and do nothing else; moving or casting stops it). 32: Shadow Word: Death on Shift-4, Abolish Disease on Shift-C (instead of Cure Disease). 34: Levitate on R (costs a Light Feather). 48: Prayer of Fortitude on Shift-X in a group (from a rare book, Codex: Prayer of Fortitude, not the trainer; other players can sell you the book; costs a Holy Candle).
 - Not needed to level, all on block D: 20: Mind Soothe: for 15 seconds a humanoid enemy only notices you when you come 10 yards closer than normal, so you can slip past it (rank 1 up to level 40, later ranks higher). 22: Mind Vision: for up to 1 minute you see through your target's eyes; it is a channel, so moving or casting stops it. 24: Mana Burn: a 3-second cast that takes mana from an enemy that has mana and hurts it for half as much; mostly a PvP spell. 30: Shadow Protection: one friend gets more Shadow resistance for 10 minutes; put it on before a fight with a lot of Shadow damage. 60: Prayer of Spirit: the Spirit buff of Divine Spirit for your whole group, for 1 hour; it costs a Sacred Candle, and you need Divine Spirit rank 4 (also at 60) first.
-- Talents: Mind Flay (takes over key 1), Holy Nova on Shift-1 and Inner Focus on F1, 20 at the earliest. Vampiric Embrace on Ctrl-3, 25 or 30. Penance on Shift-F1 and Silence on E (your **interrupt**: it stops an enemy's spell), 30. Power Infusion on Q, Shadowform on Ctrl-1, Prayer of Mending on Ctrl-2, 40.]] },
+- Talents: Mind Flay (takes over key 1), Holy Nova on Shift-1 and Inner Focus on F1, 20 at the earliest. Vampiric Embrace on Ctrl-3, 30. Penance on Shift-F1 and Silence on E (your **interrupt**: it stops an enemy's spell), 30. Power Infusion on Q, Shadowform on Ctrl-1, Prayer of Mending on Ctrl-2, 40.]] },
 		{ "Beginner mistakes", [[
 - Healing in Shadowform. No healing spell works in Shadowform. Leave it first: press Ctrl-1 again.
 - Missing Smite after you take Mind Flay. Once you know Mind Flay, key 1 casts Mind Flay, not Smite.
@@ -403,13 +403,13 @@ Weapon buff on (block D), Lightning Shield on (Shift-Z). Searing Totem (5) down.
 		{ "What comes later", [[
 - 12: Fire Nova on Shift-4, Purge on Shift-Q (removes magic from an enemy), Ancestral Spirit on F3 (brings a dead friend back). 16: Cure Poison on Shift-C. 18: Tremor Totem on Shift-F (removes fear, charm and sleep from your group).
 - 20: Ghost Wolf on R (3-second cast, outdoors only), Frost Shock on 4 (slows), Lesser Healing Wave on F2 (quick heal), Healing Stream Totem on F4 (from a quest; heals your group a little at a time; needs the Water Totem), Call of the Elements on Ctrl-1.
+- 22: Cure Disease on Shift-V, Totemic Call on Shift-R. 30: Grounding Totem on X (catches one harmful spell aimed at you or a group member nearby; not area spells; needs the Air Totem from the level 30 quest), Call of the Ancestors on Ctrl-2. 32: Chain Lightning on Shift-1 (hits several enemies).
 - 22 and 38: Poison Cleansing Totem and Disease Cleansing Totem (Water totems, on the totem bar) remove a poison or a disease from your party near the totem every 5 seconds, for 5 minutes.
 - 22 and 28: Water Breathing (from your spellbook) and Water Walking (block D) let you or a friend breathe under water or walk on water for 10 minutes; Water Breathing uses one Shiny Fish Scales, Water Walking one Fish Oil, and any damage ends Water Walking.
 - 24, 28 and 30: Frost Resistance Totem, Fire Resistance Totem and Nature Resistance Totem make frost, fire or nature magic hurt everyone near the totem less (your raid too); you rarely need them while levelling.
 - 26: Far Sight (from your spellbook) shows you a faraway spot for 1 minute; you must stand outdoors and you cannot move while you use it, so use it only when no enemy is near.
 - 28: Flametongue Totem (a Fire totem) adds Fire damage to the main-hand hits of the players near it, but it does not work together with Windfury Totem (32), which the guides prefer.
 - 34: Sentry Totem (an Air totem) lets you look through the totem: right-click its buff to switch your view to the totem and back, and it warns you when an enemy attacks it. 36: Windwall Totem (an Air totem) makes your party take less damage from ranged attacks; one guide says it is almost never worth using.
-- 22: Cure Disease on Shift-V, Totemic Call on Shift-R. 30: Grounding Totem on X (catches one harmful spell aimed at you or a group member nearby; not area spells; needs the Air Totem from the level 30 quest), Call of the Ancestors on Ctrl-2. 32: Chain Lightning on Shift-1 (hits several enemies).
 - 30: **Reincarnation**: when you die, a button lets you come back where you fell, with 20% health and mana. It costs an **Ankh** (keep one in your bags; players report you need it even with the Reagent Economy perk). Cooldown 1 hour.
 - 30: Astral Recall (block D): takes you to your Hearthstone place (10-second cast, not in a fight). Cooldown 15 minutes, separate from your Hearthstone.
 - 40: Chain Heal on Shift-2 (heals several friends), Call of the Spirits on Ctrl-3. Mail: learn it at your class trainer, then you can wear mail armor.
@@ -764,7 +764,7 @@ From level 4 (Shadow Word: Pain); Mind Blast comes at 10. Mind Flay is a talent,
 Low on mana? Skip Devouring Plague and Mind Flay, and use your wand sooner. Shadow Word: Death (**Shift-4**, from 32) only when it will kill the enemy: if it lives, you lose 30% of your own health. From 40: Shadowform (**Ctrl-1**) on before the first pull, and leave it on.
 **Per 10 levels:**
 - 10: Mind Blast (**3**), cooldown 8 seconds. You already have Smite (**1**), Shadow Word: Pain (**2**), Power Word: Shield (**Z**), Fade (**F**) and your wand (**5**). Then Inner Fire (**Shift-Z**) at 12, Psychic Scream (**V**) at 14.
-- 20: Mind Flay (a talent): takes over key **1** from Smite. Devouring Plague (**Shift-3**): a DoT that also heals you; cooldown 24 seconds. Then Vampiric Embrace (**Ctrl-3**, a talent) at 25 or 30: you are healed for 20% of your Shadow damage, and the rest of your group for 10%. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
+- 20: Mind Flay (a talent): takes over key **1** from Smite. Devouring Plague (**Shift-3**): a DoT that also heals you; cooldown 24 seconds. Then Vampiric Embrace (**Ctrl-3**, a talent) at 30: you are healed for 20% of your Shadow damage, and the rest of your group for 10%. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
 - 30: Silence (**E**, a talent): your **interrupt** (it stops an enemy's spell); cooldown 45 seconds. Mind Control (**Shift-F**), Divine Spirit (block D). Then Shadow Word: Death (**Shift-4**) at 32, Levitate (**R**) at 34.
 - 40: Shadowform (**Ctrl-1**, a talent; you need Vampiric Embrace first): 10% more Shadow damage, Shadow spells cost half, 15% less physical damage taken, but no healing spells. Before that: Darkness (a talent, passive) at 35.
 - 50: stronger ranks of Mind Flay, Mind Blast, Shadow Word: Pain, Devouring Plague and Shadow Word: Death. Prayer of Fortitude (**Shift-X** in a group) at 48, from a rare book, not the trainer.
@@ -5195,28 +5195,41 @@ local function FoldState()
 	return t[key]
 end
 
---- A temporary enchant (poison, oil, shaman imbue) on weapon slot 0 (main hand) / 1 (off hand): true / false / nil
---- (cannot read). The same reading as ForeverBuffs.lua TempEnchant (C_Item first, the old global as fallback).
-local function KeepTempEnchant(slotIdx)
-	if C_Item and C_Item.GetWeaponEnchantInfo then
-		local ok, r = pcall(C_Item.GetWeaponEnchantInfo, slotIdx)
-		if ok and type(r) == "table" then
-			local list = (r.hasEnchant ~= nil or r.enchantType ~= nil) and { r } or r
-			for _, e in ipairs(list) do
-				if type(e) == "table" and e.hasEnchant and e.enchantType ~= 1 then
-					return true
-				end
+-- 2 Dec 2026 (release check 5.16.0, A F1 + B F1, both ERNSTIG): "any temporary enchant" also counted a sharpening stone
+-- or an oil, so a Rogue with only a stone saw no Instant Poison and maybe "Everything is on.". Now only the right kind.
+-- Every Rogue poison's enchant id (DB2 1.60.1.71139 SpellEffect effect 360 MiscValue_0, measured by round B).
+local POISON_ENCHANT = { [323] = true, [324] = true, [325] = true, [623] = true, [624] = true, [625] = true, -- Instant
+	[7] = true, [8] = true, [626] = true, [627] = true, [2630] = true, [22] = true, [603] = true, -- Deadly, Crippling
+	[35] = true, [23] = true, [643] = true, [703] = true, [704] = true, [705] = true, [706] = true } -- Mind-numbing, Wound
+
+--- Weapon slot 0 (main hand) / 1 (off hand), kind "poison" or "imbue" (a Shaman weapon buff, enchantType 3): true = that
+--- kind is on; false = readable and not on; nil = cannot tell (the line stays shown). Only C_Item.GetWeaponEnchantInfo
+--- (Forever UI source 1.60.1.70938, see ForeverBuffs.lua): the old global cannot tell a stone from a poison.
+--- That the entries carry `enchantID` is AFGELEID (another Forever addon); without it: nil, the line stays.
+local function KeepWeaponHas(slotIdx, kind)
+	if not (C_Item and C_Item.GetWeaponEnchantInfo) then
+		return nil
+	end
+	local ok, r = pcall(C_Item.GetWeaponEnchantInfo, slotIdx)
+	if not ok or type(r) ~= "table" then
+		return nil
+	end
+	local list = (r.hasEnchant ~= nil or r.enchantType ~= nil) and { r } or r
+	local unknown = false
+	for _, e in ipairs(list) do
+		if type(e) == "table" and e.hasEnchant then
+			local v = (kind == "imbue") and e.enchantType or e.enchantID
+			if type(v) ~= "number" or (issecretvalue and issecretvalue(v)) then
+				unknown = true
+			elseif (kind == "imbue" and v == 3) or (kind == "poison" and POISON_ENCHANT[v]) then
+				return true
 			end
-			return false
 		end
 	end
-	if GetWeaponEnchantInfo then
-		local ok, hasMH, _, _, _, hasOH = pcall(GetWeaponEnchantInfo)
-		if ok then
-			return ((slotIdx == 0 and hasMH) or (slotIdx == 1 and hasOH)) and true or false
-		end
+	if unknown then
+		return nil
 	end
-	return nil
+	return false
 end
 
 -- a bigger version that counts too (another player's buff is fine): the same covers as ForeverBuffs.lua DEFS
@@ -5233,18 +5246,18 @@ local function KeepIsOn(k)
 		return nil
 	end
 	if en == "Instant Poison" then
-		local mh = KeepTempEnchant(0)
+		local mh = KeepWeaponHas(0, "poison")
 		if mh ~= true then
 			return mh
 		end
 		local okO, oh = pcall(GetInventoryItemID, "player", 17)
 		if okO and oh then
-			return KeepTempEnchant(1) -- "on both weapons": the off hand too, when you hold one
+			return KeepWeaponHas(1, "poison") -- "on both weapons": the off hand too (any poison counts), when you hold one
 		end
 		return true
 	end
 	if en:find(" Weapon$") then
-		return KeepTempEnchant(0)
+		return KeepWeaponHas(0, "imbue")
 	end
 	-- a stance or form: the stance bar says which one is active
 	if GetNumShapeshiftForms and GetShapeshiftFormInfo then
@@ -5817,15 +5830,31 @@ do
 		pcall(auraFrame.RegisterUnitEvent, auraFrame, "UNIT_AURA", "player")
 	end
 	local auraPending = false
+	-- 2 Dec 2026 (Rob: "Battle Shout ... verdwijnt pas op het moment dat ik klaar ben met vechten. Kan dat ook dynamisch?";
+	-- mee in 5.16.0): in a fight, no rebuild (no OrderPanelLines): only lay the SAME data out again, so Keep on looks at
+	-- your buffs anew (KeepIsOn; unreadable = stays). Only visual: the panel has no secure frames (SpellButton = Frame).
 	auraFrame:SetScript("OnEvent", function()
-		if auraPending or not (op and op:IsShown()) or (InCombatLockdown and InCombatLockdown()) then
+		if auraPending or not (op and op:IsShown()) then
 			return
 		end
 		if C_Timer and C_Timer.After then
 			auraPending = true
 			C_Timer.After(0.5, function()
 				auraPending = false
-				ns.ForeverOrderPanelRefresh()
+				if not (op and op:IsShown()) then
+					return
+				end
+				if InCombatLockdown and InCombatLockdown() then
+					if op._mhIconMode and op._mhData then
+						local okL, h = pcall(LayoutIcons, op, op._mhData)
+						if okL and type(h) == "number" then
+							op._mhIconH = h
+							op:SetHeight(h)
+						end
+					end
+				else
+					ns.ForeverOrderPanelRefresh()
+				end
 			end)
 		end
 	end)

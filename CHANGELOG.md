@@ -2,6 +2,24 @@
 
 All notable changes to this project are documented in this file.
 
+## 5.16.0
+
+📌 **2026-12-02, RELEASE (Rob via Sparring 02-12, letterlijk: "doe de controle ronde en go voor een release, zeg jij
+maar welk nr die moet krijgen"; tekst: "oke"; gewone release, geen beta).** Commits v5.15.0..HEAD (3917e35..49c9794 +
+deze release-commit). In-game: CHANGELOG_5160_1 t/m _6. `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.16.0.md` (byte-gelijk;
+met de excuus- en "who we are"-alinea op Robs verzoek). Geen nieuwe bestanden (GEMETEN, git diff --diff-filter=A) →
+/reload genoeg. Vóór de tag: controleronde A+B (beide Opus) op de class-teksten en vertalingen sinds 5.15.0
+(`Tools\verhuizing\controle-5160-*`).
+
+- **Forever dekking:** elke spell die een class kan leren is uitgelegd (Mage, Hunter, Shaman, Priest, Warlock, Paladin,
+  Druid, Rogue); Paladin Greater Blessings duren 1 uur (was "langer").
+- **What to press:** noodknoppen + dispels (29) en crowd control + rest van stapel a (13) als When needed-regels; situ-opties
+  `group` en `liveD`; Keep on: Moonkin Form, Divine Spirit, Instant Poison (item); Keep on alleen wat je mist (KeepIsOn),
+  kopjes inklapbaar (ook op slot).
+- **Overig Forever:** alt-recept-tooltip op GUID-servernummer, "none of your characters has", Bags full en writs volgen je
+  tassen, Healing potion-macro voor niet-Warlocks, First Aid 1 silver.
+- **Tools:** forever_coverage telt KEEP_NOTE-ids en negeert Lua-commentaar (CODE_PANEL), dekking 207 → 174.
+
 ## 5.15.0
 
 📌 **2026-12-02, RELEASE (Rob via Sparring 02-12, letterlijk: "Dan gaan we nu voor een go voor een release."; gewone

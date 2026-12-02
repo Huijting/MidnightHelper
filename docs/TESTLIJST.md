@@ -25,6 +25,15 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 2 dec (vóór de tag 5.16.0) — Keep on in een gevecht + wapen-check (`/reload`)
+
+- [ ] Warrior: Battle Shout staat onder "Laat aan staan". Begin een gevecht, druk Battle Shout: het icoon verdwijnt
+  binnen een seconde, ook midden in het gevecht (niet pas erna). Loopt hij af: het icoon is terug.
+- [ ] Rogue met alleen een slijpsteen op je wapen (geen gif): het Instant Poison-icoon blijft staan (vroeger verdween
+  het). Met gif erop: weg. `/mh order why` zegt per buff on / missing / unreadable.
+- [ ] Shaman met een slijpsteen maar geen weapon buff: het weapon buff-icoon blijft staan.
+- [ ] Tas-venster: helemaal vol = titel "Bags full", bijna vol = "Bags almost full".
+
 ## 2 dec (nacht, allerlaatst) — FOREVER paneel: kopjes inklappen + Keep on alleen wat je mist (`/reload`)
 
 Waar: het paneel What to press. (Rob 2 dec, GEMETEN: minnetjes staan er, Bear Form toont "Alles staat aan." ✓, de nieuwe

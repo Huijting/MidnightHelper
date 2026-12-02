@@ -4251,7 +4251,14 @@ ns._mhLocales.enUS = {
 	CHANGELOG_580_9 = "Midnight: the Platynator page is gone from the Addons tab. The Details! page stays.",
 	-- 5.9.0, 24 Nov 2026 (Rob via Sparring 24-11: "release 5.9.0").
 	-- 5.9.1, 25 Nov 2026 (Rob via Sparring: "release 5.9.1"). Player things only.
-	-- 5.14.0, 30 Nov 2026 (Rob via Sparring 30-11: "Go"). Player things only.
+	-- 5.16.0, 2 Dec 2026 (Rob via Sparring 02-12: "go voor een release"; text "oke"). Player things only.
+	CHANGELOG_5160_1 = "Forever: every spell your class can learn now has an explanation in How you play or What is what (Mage teleports and portals, Hunter tracking, Shaman totems and more).",
+	CHANGELOG_5160_2 = "Forever What to press: emergency buttons and dispels get their own lines under When needed (Shield Wall, Divine Shield, Barkskin, Psychic Scream, removing poison, curses and diseases, and more).",
+	CHANGELOG_5160_3 = "Forever What to press: crowd control too (Polymorph, Freezing Trap, Blind, Gouge, Kidney Shot, Entangling Roots, Hamstring, Mocking Blow for the tank in a group, and more).",
+	CHANGELOG_5160_4 = "Forever What to press: Keep on shows only what you are missing (also during a fight), and says when everything is on. New: Moonkin Form, Divine Spirit, Instant Poison. Click the Keep on or When needed header to fold it.",
+	CHANGELOG_5160_5 = "Forever: recipe tooltips list your characters on the same server again. Bags full updates while you sell; the writ window closes when you hand it in. The healing macro is called Healing potion (not for Warlocks).",
+	CHANGELOG_5160_6 = "Forever fix: Paladin Greater Blessings last 1 hour, the same as the normal blessings.",
+	-- 5.15.0, 2 Dec 2026.
 	CHANGELOG_5150_1 = "Patch 12.1.7: the Omnium Folio has 7 steps and 2 new runes. The Folio tab shows the way to step 6 (the Magister's Missive in Silvermoon City), with a waypoint.",
 	CHANGELOG_5150_2 = "The Coreway Advance: the new campaign stands open on This Week until you finish it, with where to start (Lor'themar Theron or Shift-J), Show the way, your quests done, and a one-time card per character.",
 	CHANGELOG_5150_3 = "Forever: your own herb and ore spots as dots on the map and minimap (you choose once), with spots we gathered ourselves added to yours. Skill up gets lines for Mining, Herbalism, Skinning and Fishing.",

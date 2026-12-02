@@ -270,7 +270,7 @@ end
 --------------------------------------------------------------------------------
 -- The window when a writ arrives in your bags
 --------------------------------------------------------------------------------
-local win, shownId
+local win, shownId, shownTest
 local function GoTo(w)
 	-- 29 Nov 2026 (Fable check): the Find list's own row first (real distance, seen place, stands down for a guide addon),
 	-- like ForeverCrates.lua. Before, the chat line always said "other continent". The old way stays as the fallback.
@@ -364,6 +364,7 @@ local function Show(id, isTest)
 	end
 	local f = Build()
 	shownId = id
+	shownTest = isTest and true or false -- release check 5.16.0 (A): a test window never closes by itself
 	local name = ItemName(w.item) or ("item " .. w.item)
 	local big = ns:L("FWRIT_WIN_FMT"):format(w.n, name)
 	f.big:SetText(isTest and (big .. " (test)") or big)
@@ -403,7 +404,8 @@ local function Check(event)
 		-- fixed data for one writ (no bag count, GEMETEN in Show), so nothing in it goes stale except the writ itself.
 		-- Handed it in, so you no longer carry it: the window closes instead of pointing you to a writ you do not have.
 		-- The writ itself is the key of FOREVER_WRITS (Held() counts Count(id)); w.item is what you must make.
-		if shownId and win and win:IsShown() and (Count(shownId, false) or 0) == 0 then
+		-- release check 5.16.0 (A F3 + B): an unreadable count (nil) is not "gone", and a /mh writs test window stays
+		if shownId and not shownTest and win and win:IsShown() and Count(shownId, false) == 0 then
 			win:Hide()
 			arrivalWhy = event .. ": writ handed in or gone: window closed"
 			return

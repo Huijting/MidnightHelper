@@ -658,7 +658,17 @@ liveEv:SetScript("OnEvent", function()
 		win:Hide()
 		return
 	end
-	pcall(Show, "your bags changed", type(free) == "number" and free > 0 or win.near, win.auto)
+	-- release check 5.16.0 (A F2 + B F8): the title follows the free slots: 0 = "Bags full", at or under the limit =
+	-- "almost full", above it a window opened by hand keeps its title (it said "almost full" when the bags were full)
+	local near = win.near
+	if type(free) == "number" then
+		if free == 0 then
+			near = false
+		elseif type(at) == "number" and free <= at then
+			near = true
+		end
+	end
+	pcall(Show, "your bags changed", near, win.auto)
 end)
 
 function ns.IsForeverBagEarlyOn()
