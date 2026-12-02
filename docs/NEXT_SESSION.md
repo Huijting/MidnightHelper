@@ -31,7 +31,13 @@ rapporten `Tools\verhuizing\controleronde-delta-02-12.md` (A, 2F/6T) en `-B.md` 
 - ptBR "Serguei Hinoto" / "A ajuda de Hinoto", ruRU «Помощь Хинотта» (pack-eigen namen, GEMETEN door beide).
 - Blast Wave raakt alleen rond jou (beide, DB2) → Fire AoE-zin herschreven (8 packs); Charger "350 gold in total (150 of it
   is a donation)" (8 packs); esMX "una Palabra de poder".
-- OPEN, keuzes naar Sparring: Prot Warrior 10 zonder Defensive Stance krijgt nu de kale volgorde (A T3 / B T10); Frost
+- ✅ Keuzes daarna GEBOUWD (Sparring 02-12: Robs vaste ja van 30 nov "Ik volg uiteraard weer jouw advies ... gewoon
+  doorgaan"): Prot Warrior 10 zo gelaten; Frost AoE + "Cone of Cold and Arcane Explosion can break it too" (8 packs);
+  Priest `soloRow` = Holy Fire, Shadow Word: Pain, Mind Blast, Smite (volgt de eigen Priest-teksten; Shield niet erbij);
+  Thistle Tea "The poison quest also gives" (8 packs); esMX FWIW_REAGENTS_B "Pólvora cegadora"; Symbol of Divinity-
+  commentaar; MBUFF_PET_WHY_SOLO_SUCC "one guide says" (8 talen); nlNL Arcane Brilliance-zin. Mind Control channeled:
+  niet aangepast (Classic-gedrag, niet in Forever-data te meten).
+- (was) OPEN, keuzes naar Sparring: Prot Warrior 10 zonder Defensive Stance krijgt nu de kale volgorde (A T3 / B T10); Frost
   AoE-zin waarschuwt alleen voor Blizzard (B T2); Priest solo-rij vs eigen Priest-tekst (B T3); Thistle Tea-zin (B T5);
   esMX FWIW_REAGENTS_B poedernaam (B T6); Symbol of Divinity (B T7); Mind Control channeled (B T8); Succubus "the guides"
   = één gids (A T2); nlNL "cast je toets van Arcane Intellect" leest scheef (A T6).

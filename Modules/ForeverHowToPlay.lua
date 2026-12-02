@@ -307,7 +307,7 @@ Stealth (Shift-R) and walk up to the enemy (most guides say: Stealth only for st
 - 12: Kick on E: your **interrupt** (it stops an enemy's spell). 14: Expose Armor on Shift-Z, Garrote on 1 in Stealth.
 - 16: Feint on F (outside Stealth). It lowers your **threat**: how much the enemy wants to attack you. Pick Lock (block D): it needs Thieves' Tools in your bags (from your class quest at 16, or bought: Find shows where). Each lock you open raises your Lockpicking skill; the guides say it goes up to 5 times your level.
 - 18: Ambush on 2 in Stealth (dagger, from behind). 20: Rupture on 5. Poisons (from a quest; see below).
-- The poison quest starts at 20; guides say 22 is safer. It has a locked chest: get Lockpicking to about 75-80 first (guides differ). Careful: opening the chest gives you **Touch of Zanzil**, a poison that lowers your Agility and makes your Stealth much weaker for 7 days. Anything that cures poison removes it. Horde: you learn Poisons only at the end of the chain, from Serge Hinott in Tarren Mill (quest "Hinott's Assistance"). The quest also gives Recipe: Thistle Tea (Cooking 60): it gives you 100 Energy at once, cooldown 5 minutes.
+- The poison quest starts at 20; guides say 22 is safer. It has a locked chest: get Lockpicking to about 75-80 first (guides differ). Careful: opening the chest gives you **Touch of Zanzil**, a poison that lowers your Agility and makes your Stealth much weaker for 7 days. Anything that cures poison removes it. Horde: you learn Poisons only at the end of the chain, from Serge Hinott in Tarren Mill (quest "Hinott's Assistance"). The poison quest also gives Recipe: Thistle Tea (Cooking 60): it gives you 100 Energy at once, cooldown 5 minutes.
 - 22: Distract on Shift-F (throw it behind an enemy: it looks there, so you can sneak past or behind it; it does not break Stealth), Vanish on X (your escape; each use costs a Flash Powder, an item in your bags). 24: Shank on Shift-3 (a hit with your off-hand weapon, so you need a weapon in each hand; cooldown 10 seconds; gives 15 Energy back).
 - 26: Cheap Shot on V in Stealth: a **stun** (the enemy cannot move or act for a few seconds). 30: Kidney Shot on V outside Stealth. Disarm Trap (block D). 34: Blind on Shift-V (costs a Blinding Powder; you make it yourself with Poisons, from Fadeleaf, 3 at a time). The recipe comes from your class trainer at 34 (some guides say you need Poisons 150 for it). Fadeleaf is a herb: pick it with Herbalism or buy it on the Auction House.
 - Talents: Riposte on Shift-F1 and Premeditation on Shift-C, 20 at the earliest. Cold Blood on F1 and Ghostly Strike on Shift-X, 25. Blade Flurry on Shift-1 (hits more enemies), Preparation on F3 (resets the cooldown of your other Rogue spells, like Evasion, Sprint and Vanish), Hemorrhage on 1, 30. Mutilate on 1, Adrenaline Rush or Death Mark on Q, 40. With Hemorrhage or Mutilate on 1, Sinister Strike moves to 3 (unless you switched "Swap keys" off).]] },
@@ -676,7 +676,7 @@ From level 4 (Frostbolt); Frost Nova comes at 10. Ice Lance is a talent, 20 at t
 4. Fingers of Frost lights up (from 30)? Ice Lance.
 5. Ice Lance not ready and the enemy is close: Cone of Cold (**Shift-F**, from 26).
 6. Almost dead: your wand (**Ctrl-3**, until 40) or Fire Blast (**5**).
-Several enemies (from 14): Frost Nova (**V**), Cone of Cold (**Shift-F**, from 26), Arcane Explosion (**Shift-2**). Blizzard (**Shift-1**, from 20): step away from the frozen enemies first, because its damage breaks Frost Nova. In trouble: Ice Block (**C**, from 25), Blink (**R**).
+Several enemies (from 14): Frost Nova (**V**), Cone of Cold (**Shift-F**, from 26), Arcane Explosion (**Shift-2**). Blizzard (**Shift-1**, from 20): step away from the frozen enemies first, because its damage breaks Frost Nova. The damage of Cone of Cold and Arcane Explosion can break it too. In trouble: Ice Block (**C**, from 25), Blink (**R**).
 **Per 10 levels:**
 - 10: Frost Nova (**V**). First talent: Improved Frostbolt (a shorter cast). Then Frostbite (a talent) at 15: your slows can freeze the enemy for 5 seconds. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
 - 20: Ice Lance (**F**, a talent): 300% more damage on a Frozen enemy. Blizzard (**Shift-1**), Blink (**R**), Evocation (**F1**), Mana Shield (**Z**). Then Frost Ward (**F2**) at 22, Counterspell (**E**) at 24, Ice Block (**C**, a talent) at 25, Cone of Cold (**Shift-F**) at 26.
@@ -2454,6 +2454,10 @@ local ORDER_EXTRA = {
 	PRIEST = { heal = { "Renew", "Greater Heal", "Heal", "Lesser Heal" }, wand = "Shoot",
 		wandKey = "FHOWTO_EARLY_WAND_PRI_FMT",
 		solo = { "Holy Fire", "Smite", "Penance", "Mind Blast", "Shadow Word: Pain" },
+		-- 2 Dec 2026 (review round B T3, Rob's standing "advies"): alone, the ROW follows MH's own Priest texts (class Simple
+		-- order: Shadow Word: Pain, Mind Blast, then Smite; Discipline: Holy Fire first). Before, `solo` put the DoT last and
+		-- Penance (a heal you keep for yourself) before Mind Blast.
+		soloRow = { "Holy Fire", "Shadow Word: Pain", "Mind Blast", "Smite" },
 		groupHeal = { "Power Word: Shield", "Renew", "Prayer of Mending", "Penance", "Greater Heal", "Heal", "Lesser Heal",
 			"Flash Heal", "Prayer of Healing", "Holy Nova" },
 		situ = { { "Fade", "FHOWTO_EARLY_AGGRO_PRI_FMT" }, { "Silence", "FHOWTO_EARLY_INTERRUPT_FMT" },

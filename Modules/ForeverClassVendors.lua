@@ -219,9 +219,10 @@ local function SellerText(row)
 end
 
 -- 1 Dec 2026 late (controleronde Paladin A T4; Rob via Sparring 01-12: "advies"): reagents you do not need while
--- levelling. Symbol of Divinity 17033 (Divine Intervention) and Symbol of Kings 21177 (Greater Blessings): the Paladin
--- text says you need them in raids, not while levelling, so they never turn red or orange, get no "buy more" line and
--- no run-out alert. The supplies line still shows how many you have.
+-- levelling. Symbol of Divinity 17033 (Divine Intervention) and Symbol of Kings 21177 (Greater Blessings) never turn red
+-- or orange, get no "buy more" line and no run-out alert. The supplies line still shows how many you have.
+-- 2 Dec 2026 (review round B T7): the Paladin text calls only the Symbol of Kings raid-only; Divine Intervention is
+-- optional by the controleronde's choice ("advies"), not by that text.
 local OPTIONAL_REAGENT = { [17033] = true, [21177] = true }
 
 --- The reagents your known spells need: { item, spell, have } per item (one per item, the first spell that needs it).
