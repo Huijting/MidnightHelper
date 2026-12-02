@@ -1,4 +1,7 @@
 {
   "_about": "Spells MH does not need to explain, each with a MEASURED reason a player would accept. Keys: ALL, a class token (WARRIOR ...), or RACE_<id>. Read by tools/forever_coverage.py.",
-  "ALL": {}
+  "ALL": {},
+  "PRIEST": { "Priest Racial Ability": "Season of Discovery rune-slot placeholder: SkillLine 2853 Runes, hidden (SpellMisc Attributes_0 0x80); not in the spellbooks of Rob's Forever priests (Human 4, Undead 11; MH foreverSpellbooks 30 Nov / 1 Dec 2026). Coverage round A+B, 2 Dec 2026." },
+  "DRUID": { "Berserk": "removed: Blizzard beta notes 2 Nov 2026 (Primal Bite replaces Berserk); only in old talent tree 1083 that no SkillLine links to (live tree 1089 has none); hidden from the Cooldown Manager by the 9 Nov 2026 hotfix. Coverage round A+B, 2 Dec 2026." },
+  "ROGUE": { "Occult Poison": "Season of Discovery poison: taught only by SoD books 226396/234124, which have no ItemSparse row in Forever 1.60.1.71139; not in the trainer list; Wowhead Forever: 'This spell is not in game'. Coverage round A+B, 2 Dec 2026." }
 }

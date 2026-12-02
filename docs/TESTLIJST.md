@@ -41,6 +41,16 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
   Warlock ziet nog "Healthstone, potion with Shift".
 - [ ] Writ-venster open, en je levert die writ in: het venster gaat vanzelf dicht.
 
+## 2 dec (avond) — FOREVER Priest, Warlock, Paladin, Druid, Rogue: de laatste gaten (`/reload`)
+
+- [ ] Paladin → How you play: "Seals and auras" noemt de drie resistance auras; bij 40 "Summon Warhorse"; de Greater
+  Blessings-regel zegt NIET meer "they last longer" (dat was fout: beide duren 1 uur) maar "one cast blesses every
+  player … of the same class".
+- [ ] Priest en Warlock: een nieuwe regel vóór "Talents:" (Mind Soothe … Prayer of Spirit; Eye of Kilrogg … Ritual of Doom).
+- [ ] Druid: regel 22/32 (Soothe Animal, Track Humanoids). Rogue: What is what → "Rogue poisons" noemt Mind-numbing en Wound Poison.
+- [ ] MEETPUNTEN: Firestone/Spellstone, hoe lang blijft het op je wapen (data 2 uur, een gids 30 min)? Paladin 40 na
+  de Warhorse-quest: krijg je ook riding, en is het paard 60%? Track Humanoids: blijft het aan na Cat Form?
+
 ## 2 dec (middag na release) — FOREVER Shaman: resistance- en reinigingstotems, Frostbrand, Water Walking, Far Sight (`/reload`)
 
 - [ ] Een Shaman → How you play: bij "Totems and weapon buffs" een zin over Frostbrand Weapon en "Since 12 Nov"; bij What
