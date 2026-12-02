@@ -46,9 +46,11 @@ Waar: How you play → Wat druk je in (het paneel), onder "When needed". De toet
   eigen balk.
 - [ ] MEETPUNTEN (A+B konden het niet meten):
   1. Berserker Rage terwijl je gefeard wegrent: kun je hem indrukken, en stopt de fear? (Bepaalt of de zin "Feared? … breaks
-     it" mag; nu zegt hij "first".)
-  2. Blessing of Freedom op een root die er AL zit: is hij meteen weg? (De zin zegt "breaks it".)
-  3. Rebirth vanuit Bear/Cat in een gevecht: één druk, verlaat hij de vorm? En in Moonkin: blijf je Moonkin?
+     it" mag; nu zegt hij "first".) Online NIET beslist: gidsen spreken elkaar tegen; DB2 zegt wel dat hij de fear
+     weghaalt ALS je hem kunt drukken.
+  (Online beslist 2 dec, van de lijst: Blessing of Freedom haalt een root/slow die er al zit weg — DB2 1044 + Icy
+  Veins Forever Prot/Holy/Ret; Rebirth: in Moonkin blijf je Moonkin — DB2 + Blizzard deep dive 30 sep; uit Bear/Cat
+  ga je uit je vorm — Icy Veins Forever Feral 4 nov. Rapport `Tools\verhuizing\drie-meetpunten-online-02-12.md`.)
   4. Paladin 34+: na Divine Shield is Blessing of Protection op jezelf geweigerd, op een groepslid lukt hij; Divine
      Protection is grijs na Divine Shield (gedeelde 5 min).
   5. Shadow Priest in Shadowform: Abolish Disease op jezelf, zonder uit de vorm te gaan (data zegt: ja).
