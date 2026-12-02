@@ -21,7 +21,22 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
   RACE_SITU (per ras-id, alleen A+B-feiten; regel ook zonder bloktoets via LiveD "block D"); 7 nieuwe FHOWTO_RACE_*_FMT
   (7 talen); Rogue/Hunter Shift-E: Will to Survive i.p.v. Perception; FRACE_GNO_1 "geen root of slow … niet tegen stun
   of fear" (7 talen). forever_coverage kent RACE_SITU (146 i.p.v. 159 "niet in Wat druk je in"). Meetpunten (Eureka!/
-  Shield, DoT Gnome Mage, Cultivation, Skyborne/Innervate) NIET als feit: TESTLIJST. Mini-ronde A+B volgt.
+  Shield, DoT Gnome Mage, Cultivation, Skyborne/Innervate) NIET als feit: TESTLIJST. Mini-ronde A+B GEDAAN (rapporten
+  `Tools\verhuizing\controleronde-ras-02-12.md` A 4F/5T, `-B.md` B 3F/8T). Gerepareerd (A+B eens): Rogue/Hunter toBlockD
+  Perception i.p.v. dubbele Will to Survive; Shadowmeld niet voor bear/defensive (`notank`) + "stand still … moving,
+  attacking or taking a hit ends it" (7 talen); es/pt clientwoorden (LOSS_OF_CONTROL: Asustado/Embelesado/Enraizado/
+  Frenado; Amedrontado/Enfeitiçado/Enraizado/Lerdo). Overige T's niet aangepast.
+  Coreway-controle (`controle-coreway-02-12.md`, 3F/11T): es/esMX "Ciudad de Lunargenta" (UiMap 2393 GEMETEN) in mijn
+  regels + HOME_PROMISE/HOME_CAMPAIGN_AVAILABLE; 2 commentaren. ⚠️ OPEN (keuze Rob): nog ~100 es/esMX-regels zeggen
+  "Lunargenta" zonder "Ciudad de".
+- ✅ Coreway-gat GEBOUWD (Rob: *"mee in deze release"*). CampaignLeadIn.lua COREWAY: startplek Lor'themar Theron
+  Silvermoon 45.43/70.33 (Zygor "The Coreway Advance Campaign" ~19247; Shift-J = Rob GEMETEN) → nu een routeknop.
+  HOME_CORE_AVAILABLE noemt Lor'themar + Shift-J (8 packs; Adventure Guide/Suggested Content/Shift per taal GEMETEN in
+  GlobalStrings 25748/25749/17213). OMNIUM_WK_OBJ_6 = route Missive (50.9, 73.6) → Umbric → Rommath; campagne uitspelen;
+  Runic Archive Orb + de quest van het eind (99647, automatisch na 95307, Zygor) naar Rommath (8 packs incl. esMX). NPC-/
+  itemnamen GEMETEN (Wowhead per taal; esMX via DB2 Creature/ItemSparse). Quest-titels 12.1.7 in andere talen NIET
+  meetbaar (Wowhead "Unbekannt") → niet genoemd; de Missive staat in geen DB2 → esMX "la carta del magíster".
+  AFGELEID/open: of de Missive altijd nodig is (Zygor: alleen zonder 99509) → TESTLIJST "2 dec (nacht)".
 - ⏸️ Talebound: NIETS voor bouwen (Rob: *"We gaan er niks voor maken … Ik kom op terug, maar op dit moment zeker niet."*);
   IDEEEN.md "Talebound … LATER".
 

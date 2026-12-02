@@ -377,7 +377,7 @@ for k, v in pairs({
 	FHOWTO_RACE_ROOT_FMT = "Bewegungsunfähig oder verlangsamt? %s (%s) bricht es.",
 	FHOWTO_RACE_CURSE_FMT = "Ein Fluch auf dir? %s (%s) entfernt ihn.",
 	FHOWTO_RACE_STONE_FMT = "Gift, eine Krankheit oder Blutung auf dir? %s (%s) entfernt es, und du nimmst 8 Sekunden lang weniger körperlichen Schaden.",
-	FHOWTO_RACE_MELD_FMT = "Mit Begleiter oder Gruppe, und der Gegner greift dich an? %s (%s): Gegner wenden sich ihnen zu.",
+	FHOWTO_RACE_MELD_FMT = "Mit Begleiter oder Gruppe, und der Gegner greift dich an? %s (%s): Gegner wenden sich ihnen zu. Bleib dann stehen und tu nichts: Bewegen, Angreifen oder ein Treffer beendet es.",
 	FHOWTO_RACE_CANNI_FMT = "Nach einem Kill wenig Gesundheit, bei einer Leiche eines Humanoiden oder Untoten? %s (%s).",
 	FHOWTO_EARLY_RAGEHEALTH_FMT = "Wenig Wut, aber Gesundheit übrig? %s (%s): Es kostet Gesundheit.",
 	-- Kreaturtypen GEMESSEN (DB2 CreatureType 5/2, Forever 71139, deDE): Riese, Drachkin

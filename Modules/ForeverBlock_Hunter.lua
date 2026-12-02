@@ -67,7 +67,7 @@ ns.FOREVER_BLOCK_CLASSES.HUNTER = {
 		"Aspect of the Monkey", "Aspect of the Beast", "Strider Kick",
 		"Volley", "Frost Trap", "Viper Sting", "Scorpid Sting", "Aspect of the Pack", "Aspect of the Wild",
 		"Tranquilizing Shot", "Flare",
-		"Will to Survive", "Shatter Curse", "Find Treasure", "Elune's Light", "Cultivation", "Rapid Regeneration",
+		"Perception", "Shatter Curse", "Find Treasure", "Elune's Light", "Cultivation", "Rapid Regeneration",
 		"Read Leyline", "Skysight",
 	},
 	listed = {

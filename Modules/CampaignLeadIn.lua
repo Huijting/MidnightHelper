@@ -280,9 +280,12 @@ local PROMISE = {
 --- QuestLineXQuest OrderIndex order (0..13; note 95302 is index 1 and 95305 comes before 95303). Titles from Wowhead's
 --- quest tooltips, 1 Dec. Blizzard's patch notes call the story "The Return to Dornogal" (content watch, 1 Dec): same
 --- campaign, the questline's own name is The Coreway Advance.
---- ⚠️ NOT MEASURED, so not built: where the first quest is picked up (its text only says "Meet Arator in Dornogal" via
---- a portal), its prerequisite, and the rewards. So no start coords (no route button until you are on a chain quest;
---- then Blizzard's own quest arrow drives), no gateKey, no reward lines. Zygor has no guide for it yet (9.6, 1 Dec).
+--- 2 Dec 2026 (Rob via Sparring: "mee in deze release"): the start place is now known. MEASURED by Rob: Shift-J ->
+--- Suggested Content offers the first quest. Zygor's new "The Coreway Advance Campaign" guide (ZygorLevelingCommonMID.lua
+--- ~19247): Lor'themar Theron (235787), upstairs, Silvermoon City 45.43/70.33 -- the same spot as PROMISE. Then the
+--- Portal to Dornogal (48.23/73.55) and Arator in Dornogal. After Worldcore Revealed (95307) the quest 99647 "Seeking
+--- Knowledge: Coreway Rune Fragment" is accepted automatically; it belongs to the Omnium Folio (OmniumFolioData.lua, step 6).
+--- ⚠️ Still NOT MEASURED, so not built: its prerequisite and the rewards. So no gateKey, no reward lines.
 --- needs1217: shown only on a 12.1.7 client. EU gets the patch a day later; the QuestIsReal guard would probably keep
 --- it silent there anyway, but that is AFGELEID, and this line makes it certain.
 local COREWAY = {
@@ -293,6 +296,9 @@ local COREWAY = {
 	availableKey = "HOME_CORE_AVAILABLE",
 	inprogressKey = "HOME_CORE_INPROGRESS",
 	routeBtnKey = "HOME_CORE_ROUTE_BTN",
+	startMapID = 2393, -- Silvermoon City (same map id as PROMISE)
+	startX = 45.43,
+	startY = 70.33,
 	chain = {
 		-- No nameKey: the step names are never shown, and the quest title per language is not measurable yet.
 		{ questID = 95287 }, -- The Coreway Advance (Meet Arator in Dornogal)

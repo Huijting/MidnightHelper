@@ -15444,6 +15444,9 @@
    "ptBR": "942b734fd25eb23c",
    "ruRU": "942b734fd25eb23c"
   },
+  "FHOWTO_RACE_MELD_FMT": {
+   "nlNL": "b0603f8978547e58"
+  },
   "FHOWTO_ROLES_FOLDED_FMT": {
    "deDE": "6276813e5166f401",
    "esES": "6276813e5166f401",
@@ -17652,6 +17655,15 @@
   },
   "HOME_COLLECTIBLE_FMT": {
    "ruRU": "a3d4888f95c84ce9"
+  },
+  "HOME_CORE_AVAILABLE": {
+   "deDE": "ab7ece9dfa0214a7",
+   "esES": "ab7ece9dfa0214a7",
+   "frFR": "ab7ece9dfa0214a7",
+   "itIT": "ab7ece9dfa0214a7",
+   "nlNL": "ab7ece9dfa0214a7",
+   "ptBR": "ab7ece9dfa0214a7",
+   "ruRU": "ab7ece9dfa0214a7"
   },
   "HOME_HERO_ALL_DONE": {
    "deDE": "d638c1679c355ef3",
@@ -24542,6 +24554,15 @@
    "nlNL": "42d9a441e7143c5a",
    "ptBR": "42d9a441e7143c5a",
    "ruRU": "42d9a441e7143c5a"
+  },
+  "OMNIUM_WK_OBJ_6": {
+   "deDE": "45a8b4966aad43c3",
+   "esES": "45a8b4966aad43c3",
+   "frFR": "45a8b4966aad43c3",
+   "itIT": "45a8b4966aad43c3",
+   "nlNL": "45a8b4966aad43c3",
+   "ptBR": "45a8b4966aad43c3",
+   "ruRU": "45a8b4966aad43c3"
   },
   "OPEN_TIP_CAPPED": {
    "deDE": "dfb46679edca1c4a",

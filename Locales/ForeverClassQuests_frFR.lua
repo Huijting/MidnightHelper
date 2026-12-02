@@ -393,7 +393,7 @@ for k, v in pairs({
 	FHOWTO_RACE_ROOT_FMT = "Immobilisé ou ralenti ? %s (%s) le brise.",
 	FHOWTO_RACE_CURSE_FMT = "Une malédiction sur toi ? %s (%s) la retire.",
 	FHOWTO_RACE_STONE_FMT = "Poison, maladie ou saignement sur toi ? %s (%s) le retire, et tu subis moins de dégâts physiques pendant 8 secondes.",
-	FHOWTO_RACE_MELD_FMT = "Avec un familier ou un groupe, et l'ennemi est sur toi ? %s (%s) : les ennemis se tournent vers eux.",
+	FHOWTO_RACE_MELD_FMT = "Avec un familier ou un groupe, et l'ennemi est sur toi ? %s (%s) : les ennemis se tournent vers eux. Reste ensuite immobile et ne fais rien : bouger, attaquer ou prendre un coup y met fin.",
 	FHOWTO_RACE_CANNI_FMT = "Après un ennemi tué, peu de vie, près d'un cadavre humanoïde ou mort-vivant ? %s (%s).",
 	FHOWTO_EARLY_RAGEHEALTH_FMT = "Peu de Rage et de la vie à revendre ? %s (%s) : ça coûte de la vie.",
 	-- Types de créature MESURÉS (DB2 CreatureType 5/2, Forever 71139, frFR) : Géant, Draconien

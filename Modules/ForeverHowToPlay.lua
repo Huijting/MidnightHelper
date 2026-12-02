@@ -2609,7 +2609,8 @@ local RACE_SITU = {
 	[1] = { { "Will to Survive", "FHOWTO_RACE_STUN_FMT" } },
 	[2] = { { "Blood Fury", "FHOWTO_EARLY_STRONG_FMT" }, { "Shatter Curse", "FHOWTO_RACE_CURSE_FMT" } },
 	[3] = { { "Stoneform", "FHOWTO_RACE_STONE_FMT" } },
-	[4] = { { "Elune's Light", "FHOWTO_EARLY_STRONG_FMT" }, { "Shadowmeld", "FHOWTO_RACE_MELD_FMT" } },
+	-- notank (mini-round A+B 2 Dec, both): Shadowmeld throws away a tank's threat, so not for the bear/defensive role.
+	[4] = { { "Elune's Light", "FHOWTO_EARLY_STRONG_FMT" }, { "Shadowmeld", "FHOWTO_RACE_MELD_FMT", notank = true } },
 	[5] = { { "Will of the Forsaken", "FHOWTO_RACE_FEAR_FMT" }, { "Cannibalize", "FHOWTO_RACE_CANNI_FMT" } },
 	[6] = { { "War Stomp", "FHOWTO_EARLY_AOE_FMT" } },
 	[7] = { { "Eureka!", "FHOWTO_EARLY_STRONG_FMT" }, { "Escape Artist", "FHOWTO_RACE_ROOT_FMT" } },
@@ -4046,8 +4047,8 @@ local function EarlyBlock(token, opt)
 		do
 			local okR, _, _, raceId = pcall(UnitRace, "player")
 			for _, s in ipairs((okR and RACE_SITU[raceId]) or {}) do
-				local k = K(s[1])
-				if not k and ns.ForeverKnownSpell then
+				local k = not (s.notank and (form == "bear" or form == "defensive")) and K(s[1]) or nil
+				if not k and ns.ForeverKnownSpell and not (s.notank and (form == "bear" or form == "defensive")) then
 					local okK, id = pcall(ns.ForeverKnownSpell, s[1])
 					if okK and id then
 						local okN, nm = pcall(C_Spell.GetSpellName, id)

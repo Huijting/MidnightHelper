@@ -657,6 +657,9 @@ for k, v in pairs({
 	NPCOL_HEAD_TYPE_INST = "Solo en calabozos y bandas",
 	OMNIUM_OPEN_GARRISON = "Tu botón del minimapa está mostrando una página de ciudadela o de pacto, no la de Midnight. El folio se abre desde ese botón, así que no se puede llegar a él hasta que el botón vuelva a cambiar.",
 	OMNIUM_WK_OBJ_4 = "Esta semana: derrota a un jefe final de calabozo/abismo o de ala del Buscador de bandas (saquéalo).",
+	-- 2 Dec 2026: esMX names measured in DB2 (Creature/ItemSparse, 12.1.7.71240): Magíster Umbric, Gran magíster
+	-- Rommath, Orbe de archivo rúnico. The Missive is in no DB2 table (not even enUS), so it is not named here.
+	OMNIUM_WK_OBJ_6 = "Esta semana: ¿aún sin misión? Haz clic en la carta del magíster en Ciudad de Lunargenta (50.9, 73.6) y ve con Magíster Umbric; Gran magíster Rommath te da la misión. Después completa la campaña Avance del Paso Horadado. Lleva el Orbe de archivo rúnico y la nueva misión del final de la campaña a Rommath.",
 	PLAYCARD_102_HERO1 = "Elegido de Elune: solo puedes entrar en Eclipse lunar. Rellena con {SPELL:194153}. Si elegiste {SPELL:202770}, púlsalo dentro de Eclipse, en cuanto esté listo.",
 	PLAYCARD_102_HERO2 = "Protector de la arboleda: {SPELL:205636} justo antes de {SPELL:1233346} o de {SPELL:194223}. Con el talento Antárboles de la luna, tus arbolitos también lanzan {SPELL:8921} a los enemigos cercanos cada pocos segundos.",
 	PLAYCARD_103_HERO1 = "Druida de la zarpa: Devastar se ilumina en lugar de {SPELL:22568}. Púlsalo con 5 puntos de combo y 50 de Energía.",
@@ -1179,7 +1182,7 @@ for k, v in pairs({
 	-- 1 Dec 2026: the 12.1.7 campaign (QuestLine 6210) has its own esMX name (DB2, live 12.1.7.71138).
 	-- Same texts as the esES lines in Translations2026.lua otherwise.
 	HOME_SECTION_CORE = "Nuevo en 12.1.7: Avance del Paso Horadado",
-	HOME_CORE_AVAILABLE = "La campaña de la 12.1.7 ya está disponible: 14 misiones. La primera, The Coreway Advance, te envía a Dornogal.",
+	HOME_CORE_AVAILABLE = "La campaña de la 12.1.7 ya está disponible: 14 misiones. Recoge la primera, The Coreway Advance, con Lor'themar Theron, en la planta de arriba, en Ciudad de Lunargenta, o pulsa Mayús-J: Guía de aventura -> Contenido sugerido. Te envía a Dornogal.",
 	HOME_CORE_INPROGRESS = "Avance del Paso Horadado en curso: continúala.",
 	CAMPAIGN_CORE_NAME = "Campaña Avance del Paso Horadado",
 }) do

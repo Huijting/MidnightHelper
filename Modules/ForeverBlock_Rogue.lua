@@ -61,7 +61,7 @@ ns.FOREVER_BLOCK_CLASSES.ROGUE = {
 		["SHIFT-E"] = { all = { "Shadowmeld", "Will to Survive", "Blood Fury", "Stoneform", "Will of the Forsaken",
 			"Escape Artist", "Berserking", "Walk on Air" } },
 	},
-	toBlockD = { "Pick Lock", "Disarm Trap", "Redirect", "Elune's Light", "Will to Survive", "Shatter Curse",
+	toBlockD = { "Pick Lock", "Disarm Trap", "Redirect", "Elune's Light", "Perception", "Shatter Curse",
 		"Find Treasure", "Eureka!", "Skysight" },
 	listed = { "Poisons" }, -- the profession spell; may appear in the spellbook scan
 	-- 12 x 4 (Forever, 24 Nov 2026; /mh block style 12x4). From docs/forever/KEYBLOCK12_ROGUE.md (mh-research,

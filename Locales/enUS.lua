@@ -1707,9 +1707,10 @@ ns._mhLocales.enUS = {
 	CAMPAIGN_PROMISE_REWARD_TITLE = "Title: Light's Faithful",
 	CAMPAIGN_PROMISE_REWARD_AQIR = "Opens the Aqir Invasions and the Aqir Research Enclave vendor",
 	-- 1 Dec 2026: the 12.1.7 campaign (CampaignLeadIn.lua COREWAY, QuestLine 6210, shown only on a 12.1.7 client).
-	-- Where its first quest is picked up is not measured, so the text names only what the quest itself says.
+	-- 2 Dec 2026: start place known: Lor'themar Theron, upstairs in Silvermoon City (Zygor ~19250-19252), or Shift-J ->
+	-- Suggested Content (Rob measured it in-game).
 	HOME_SECTION_CORE = "New in 12.1.7: The Coreway Advance",
-	HOME_CORE_AVAILABLE = "The 12.1.7 campaign is out: 14 quests. The first one, The Coreway Advance, sends you to Dornogal.",
+	HOME_CORE_AVAILABLE = "The 12.1.7 campaign is out: 14 quests. Pick up the first one, The Coreway Advance, from Lor'themar Theron upstairs in Silvermoon City, or press Shift-J: Adventure Guide -> Suggested Content. It sends you to Dornogal.",
 	HOME_CORE_INPROGRESS = "The Coreway Advance in progress: follow it up.",
 	HOME_CORE_ROUTE_BTN = "Show the way",
 	CAMPAIGN_CORE_NAME = "The Coreway Advance campaign",	CAMPAIGN_ULATEK_REWARD_MOUNT = "Dusk Grimlynx (mount)",
@@ -8581,7 +8582,7 @@ ns._mhLocales.enUS = {
 	FHOWTO_RACE_ROOT_FMT = "Rooted or slowed? %s (%s) breaks it.",
 	FHOWTO_RACE_CURSE_FMT = "A curse on you? %s (%s) removes it.",
 	FHOWTO_RACE_STONE_FMT = "Poison, a disease or bleeding on you? %s (%s) removes it, and you take less physical damage for 8 seconds.",
-	FHOWTO_RACE_MELD_FMT = "With a pet or a group, and the enemy is on you? %s (%s): enemies turn to them.",
+	FHOWTO_RACE_MELD_FMT = "With a pet or a group, and the enemy is on you? %s (%s): enemies turn to them. Then stand still and do nothing: moving, attacking or taking a hit ends it.",
 	FHOWTO_RACE_CANNI_FMT = "After a kill, low on health, near a Humanoid or Undead corpse? %s (%s).",
 	FHOWTO_EARLY_RAGEHEALTH_FMT = "Low on Rage and health to spare? %s (%s): it costs health.",
 	FHOWTO_EARLY_GIANT_FMT = "A Giant, a Dragonkin or a mounted enemy? %s (%s) hits it extra hard.",

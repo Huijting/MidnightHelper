@@ -26,6 +26,10 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Coreway-campagne: startplek + Folio stap 6 route (2 dec) — ✅ JA (Rob: "mee in deze release"), GEBOUWD 2 dec, wacht op test
+- Bron: Rob mat Shift-J → Suggested Content; Sparring 02-12 gaf de route (Zygor). Home: Lor'themar + Shift-J + routeknop;
+  Folio stap 6: Missive → Umbric → Rommath → campagne → Orb + quest naar Rommath. Test: TESTLIJST "2 dec (nacht)".
+
 ### Forever: ras-spells in "Wat druk je in" (2 dec) — ✅ JA (Rob: "ook gelijk regelen", vóór de release), GEBOUWD 2 dec, wacht op test
 - Bron: dekkingscontrole (Berserking op Shift-E, nergens "wanneer"); Rob via Sparring 02-12: *"Hij mag ze uitzoeken, maar
   nog niet in de MH zetten, in ieder geval niet in de release."*

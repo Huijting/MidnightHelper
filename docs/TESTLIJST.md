@@ -25,6 +25,16 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 2 dec (nacht) — Coreway-campagne: startplek + Folio stap 6 (`/reload`, 12.1.7)
+
+- [ ] Een char die The Coreway Advance nog niet heeft: tab Deze week → kopje van de campagne zegt nu "pak de eerste op
+  bij Lor'themar Theron, boven in Silvermoon City, of druk Shift-J: Adventure Guide -> Suggested Content".
+- [ ] Er staat nu een knop "Show the way" onder die regel. Klik → pijl/waypoint naar Lor'themar (Silvermoon 45.4, 70.3).
+- [ ] Folio-tab, als stap 6 de volgende is: de regel noemt nu Magister's Missive (Silvermoon 50.9, 73.6) → Magister
+  Umbric → Rommath geeft de quest; daarna de campagne uitspelen; Runic Archive Orb + de nieuwe quest naar Rommath.
+- [ ] MEETPUNT: moest je echt eerst op de Missive klikken, of gaf Rommath de quest meteen (na stap 5)? Zygor zegt: de
+  Missive alleen als je de quest nog niet hebt.
+
 ## 2 dec (laat) — FOREVER ras-spells in "Wat druk je in" (`/reload`)
 
 - [ ] Troll (bv. Robs Troll Warrior): Wat druk je in → "Als het nodig is": "A strong enemy? Berserking (Shift-E)." en
@@ -32,6 +42,8 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 - [ ] Een ander ras: Orc → Blood Fury + Shatter Curse; Undead → Will of the Forsaken + Cannibalize; Dwarf → Stoneform;
   Human → Will to Survive (Human Rogue/Hunter: Shift-E is nu Will to Survive, niet meer Perception); Gnome → Eureka! (als
   je class hem heeft) + Escape Artist; Tauren → War Stomp; Night Elf → Elune's Light + Shadowmeld. Skyborne: geen regel.
+- [ ] Na de mini-ronde: Night Elf als tank (Prot Warrior / Bear) krijgt GEEN Shadowmeld-regel; als dps wel, met "Then
+  stand still and do nothing …". Human Rogue/Hunter: blok D heeft Perception, niet nog een keer Will to Survive.
 - [ ] How you play → Your race (Gnome): Escape Artist zegt nu "no root or slow can hold you (it does not help against a
   stun or fear)".
 - [ ] MEETPUNTEN (alleen in het spel; de twee onderzoeksrondes waren het oneens of konden het niet meten):
