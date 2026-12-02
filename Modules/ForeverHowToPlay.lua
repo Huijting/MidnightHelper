@@ -5293,6 +5293,36 @@ local function KeepIsOn(k)
 	return false
 end
 
+-- 2 Dec 2026 (Rob's fight test: Battle Shout pressed in a fight, the icon stayed). On 12.x your own buffs often read as
+-- nothing in a fight (Auras.lua, measured on Midnight 12 Aug / 31 Aug; AFGELEID for Forever), so KeepIsOn says "cannot
+-- read" there and the line stays. Two positive sources fill that gap, never a guess about absence:
+--   keepKnown[en] = the last READABLE answer (out of a fight): a buff seen on before the fight stays hidden in it, as the
+--                   panel looked before (without this, the in-fight redraw brought every buff back).
+--   keepCast[en]  = GetTime() of your OWN cast of that spell seen in this fight (UNIT_SPELLCAST_SUCCEEDED, readable id
+--                   only): on for up to KEEP_CAST_FOR seconds. Cleared when the fight ends; then the real read decides.
+local keepKnown, keepCast = {}, {}
+local KEEP_CAST_FOR = 120
+local keepDiag = { runs = 0, last = nil, lastWhy = "no fight redraw yet", cast = "no own cast seen in a fight yet" }
+
+local function KeepIsOnLive(k)
+	local en = k and k.en
+	local r = KeepIsOn(k)
+	if r ~= nil then
+		if en then
+			keepKnown[en] = r
+		end
+		return r, "read"
+	end
+	local now = GetTime and GetTime() or 0
+	if en and keepCast[en] and now - keepCast[en] < KEEP_CAST_FOR then
+		return true, "your cast in this fight"
+	end
+	if en and keepKnown[en] == true and InCombatLockdown and InCombatLockdown() then
+		return true, "seen on before the fight"
+	end
+	return nil, "cannot read"
+end
+
 --- Draws data under the title; returns the panel height.
 local function LayoutIcons(f, data)
 	local th = OpTheme()
@@ -5380,7 +5410,7 @@ local function LayoutIcons(f, data)
 		-- only what is not on you now (true = seen on you; false or unreadable = shown)
 		local miss = {}
 		for _, k in ipairs(data.keep) do
-			if KeepIsOn(k) ~= true then
+			if KeepIsOnLive(k) ~= true then
 				miss[#miss + 1] = k
 			end
 		end
@@ -5712,12 +5742,18 @@ local function OrderPanelUpdate()
 			tostring(data.keepMissing or #data.keep), #data.keep, fs.keep and "yes" or "no", fs.situ and "yes" or "no")
 		local parts = {}
 		for _, k in ipairs(data.keep) do
-			local on = KeepIsOn(k)
+			local on, src = KeepIsOnLive(k)
 			parts[#parts + 1] = tostring(k.en) .. "=" .. (on == true and "on" or (on == false and "missing" or "unreadable"))
+				.. " (" .. tostring(src) .. ")"
 		end
 		if #parts > 0 then
 			opWhy = opWhy .. " [" .. table.concat(parts, ", ") .. "]"
 		end
+		-- the fight redraw (2 Dec 2026): did it run, and what did it see of your own casts
+		local ago = keepDiag.last and GetTime and math.floor(GetTime() - keepDiag.last) or nil
+		opWhy = opWhy .. ("; in combat now: %s; fight redraws: %d (last %s, %s); %s"):format(
+			tostring(InCombatLockdown and InCombatLockdown() or false), keepDiag.runs,
+			ago and (ago .. " s ago") or "never", keepDiag.lastWhy, keepDiag.cast)
 	end
 	local ic = f.pic and f.pic[1]
 	opWhy = opWhy .. ("; tooltips while locked: %s"):format((ic and ic.SetMouseClickEnabled) and "yes"
@@ -5828,12 +5864,37 @@ do
 	local auraFrame = CreateFrame("Frame")
 	if auraFrame.RegisterUnitEvent then
 		pcall(auraFrame.RegisterUnitEvent, auraFrame, "UNIT_AURA", "player")
+		-- your own casts (KeepIsOnLive keepCast): the positive sighting when the aura itself cannot be read in a fight
+		pcall(auraFrame.RegisterUnitEvent, auraFrame, "UNIT_SPELLCAST_SUCCEEDED", "player")
 	end
+	pcall(auraFrame.RegisterEvent, auraFrame, "PLAYER_REGEN_ENABLED")
 	local auraPending = false
 	-- 2 Dec 2026 (Rob: "Battle Shout ... verdwijnt pas op het moment dat ik klaar ben met vechten. Kan dat ook dynamisch?";
 	-- mee in 5.16.0): in a fight, no rebuild (no OrderPanelLines): only lay the SAME data out again, so Keep on looks at
 	-- your buffs anew (KeepIsOn; unreadable = stays). Only visual: the panel has no secure frames (SpellButton = Frame).
-	auraFrame:SetScript("OnEvent", function()
+	auraFrame:SetScript("OnEvent", function(_, event, _, _, spellID)
+		if event == "PLAYER_REGEN_ENABLED" then
+			wipe(keepCast) -- the fight is over: the real read decides again
+			if op and op:IsShown() and C_Timer and C_Timer.After then
+				C_Timer.After(0.3, ns.ForeverOrderPanelRefresh)
+			end
+			return
+		end
+		if event == "UNIT_SPELLCAST_SUCCEEDED" then
+			if not (InCombatLockdown and InCombatLockdown()) then
+				return -- out of a fight the aura read works (and UNIT_AURA redraws)
+			end
+			if spellID == nil or (issecretvalue and issecretvalue(spellID)) then
+				keepDiag.cast = "own cast in a fight: spell id unreadable (secret), not used"
+				return
+			end
+			local en = EnglishOf(spellID)
+			keepDiag.cast = ("own cast in a fight: %s (%s)"):format(tostring(spellID), tostring(en))
+			if not en or not KEEP_ON[en] then
+				return
+			end
+			keepCast[en] = GetTime and GetTime() or 0
+		end
 		if auraPending or not (op and op:IsShown()) then
 			return
 		end
@@ -5842,6 +5903,7 @@ do
 			C_Timer.After(0.5, function()
 				auraPending = false
 				if not (op and op:IsShown()) then
+					keepDiag.lastWhy = "skipped: panel not shown"
 					return
 				end
 				if InCombatLockdown and InCombatLockdown() then
@@ -5851,6 +5913,11 @@ do
 							op._mhIconH = h
 							op:SetHeight(h)
 						end
+						keepDiag.runs = keepDiag.runs + 1
+						keepDiag.last = GetTime and GetTime() or 0
+						keepDiag.lastWhy = okL and ("ran (" .. tostring(event) .. ")") or ("error: " .. tostring(h))
+					else
+						keepDiag.lastWhy = "skipped: panel shows text, not icons"
 					end
 				else
 					ns.ForeverOrderPanelRefresh()
