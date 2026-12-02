@@ -10,10 +10,11 @@ klik, beroepen-tools één keer. CurseForge → project → Description → Mark
 - 🚀 **RELEASE 5.15.0** (Rob, letterlijk: *"Dan gaan we nu voor een go voor een release."*; gewone release, geen beta).
   Beide toc's 5.15.0; CHANGELOG_5150_1..8; `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.15.0.md` (byte-gelijk, `cmp`);
   CHANGELOG.md; SITE_SEIN (release-regel + 6 regels "getagd"); ForeverGatherSeed opnieuw (55 plekken, 3 kaarten).
-  NIEUWE bestanden → spelers moeten herstarten (staat in de notes). OPEN na de tag: CF-API nakijken (2 bestanden:
-  Midnight + Forever) → SITE_SEIN op "staat op CurseForge" + hash; `CURSEFORGE_DESCRIPTION.md` is NIET bijgewerkt
-  (Coreway/verzamelplekken ontbreken) → voorstel aan Rob. ⚠️ SITE_SEIN r.~250-350 + 1150-1170: oude regels van vóór
-  5.14.0 staan nog op "alleen op main" (verouderd, niet aangeraakt).
+  NIEUWE bestanden → spelers moeten herstarten (staat in de notes). ✅ STAAT OP CURSEFORGE (GEMETEN CF-API 2 dec):
+  9968193 Midnight (12.0.7-12.1.7), 9968207 Forever (1.60.1), Release; tag v5.15.0 op 6c3af12, run 46891750340 groen.
+  SITE_SEIN bijgewerkt. `CURSEFORGE_DESCRIPTION.md` bijgewerkt (12.1.7, Coreway, Folio, What is what, verzamelplekken,
+  ras-spells, macro's opruimen) → **Rob moet hem plakken** (CF → Description → Markdown → alles vervangen). SITE_SEIN:
+  11 oude regels van vóór 5.14.0 ("alleen op main") rechtgezet naar "staat op CurseForge (uit in 5.12.0 / 5.6.0)".
 - TESTLIJST: Rob 2 dec: Show the way naar Lor'themar werkt; Missive WAS nodig; Spaanse client niet testbaar.
 
 - ✅ Mini-ronde A+B op ededef3..56ae9b2 (releasepoort; rapporten `Tools\verhuizing\controleronde-delta-02-12-avond.md`

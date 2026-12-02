@@ -4,7 +4,7 @@
 in plain language and in your own language, and then takes you there.
 
 Free, no ads, [open source](https://github.com/Huijting/MidnightHelper), eight languages, no other addons needed.
-Up to date for Midnight patch 12.1.5 and Season 2 (ready for 12.1.7), and for WoW Forever 1.60.
+Up to date for Midnight patch 12.1.7 and Season 2, and for WoW Forever 1.60.
 
 ### 🛡️ Playing WoW Forever? This is for you too
 
@@ -26,6 +26,9 @@ from Retail to **Forever** and install it there as well. You get help made for l
   flight masters and the rares worth the trip, nearest first. The arrow takes the quickest way: the flight paths you
   know, boats, zeppelins, the Deeprun Tram, portals, your teleports and Hearthstone. A small route panel shows every
   step with its time, and the flight map marks the stop to click.
+- **What is what**: short answers to the questions new players have (groups, item colours, bags, armor at level 40,
+  first aid and cooking, riding), only for your own class unless you switch them all on. A *5 things to know* card
+  greets a new character.
 - **Rares and dying**: a window when a rare comes into sight (target it, show it in Find, set a waypoint), the rare in
   3D, and what you looted from it before. After you die: how far your corpse is, the run as a ghost, what the Spirit
   Healer costs, and an arrow to your corpse.
@@ -44,7 +47,7 @@ from Retail to **Forever** and install it there as well. You get help made for l
 - **What to press, on your screen**: a small panel that looks like an action bar, checked for every class, level by
   level. *Keep on* shows your aura, aspect, armor or buff; the order shows what you press against one enemy, with a
   second row for several enemies; *When needed* has a line for every situation: an enemy casting (your interrupt),
-  low health or mana, trouble, a strong enemy. Hover an icon for the explanation. When a class quest gives a spell you
+  low health or mana, trouble, a strong enemy, and when to use your race spells. Hover an icon for the explanation. When a class quest gives a spell you
   need now (pet, poisons, totems, demons, Cat Form), the panel says so, with *Show the way*. Drag it where you like,
   size it with Shift+scroll, lock it with the lock. On by itself under level 10; switch it on for any level on the
   *Keys & macros* tab or with `/mh order`.
@@ -71,7 +74,8 @@ from Retail to **Forever** and install it there as well. You get help made for l
   Shift-Space can call your fastest mount, and the buttons show what the key does right now, also in Bear Form or Cat
   Form. A new character gets your bar layout with one click. A better spell takes the main key when you learn it
   (Hunter's Mark, Arcane Blast, Frostbolt for Frost, Stormstrike, Mutilate or Hemorrhage), and MH tells you once. Druid
-  caster keys do nothing in Bear or Cat Form, and a Rogue's cooldowns do not break Stealth.
+  caster keys do nothing in Bear or Cat Form, and a Rogue's cooldowns do not break Stealth. Old Midnight Helper macros
+  you no longer need can be cleaned up with one click; a macro on your bars is never touched.
 - **Missing buffs, in words**: *Blessing of Might is not on you. Click the icon to cast it.* One click casts it on you
   in your highest rank, whatever you target, and small icons show the other buffs you miss. It also warns when a buff
   runs out soon, but not while a stronger one from another player is still on you. Buffing others? Mage, Priest,
@@ -96,6 +100,9 @@ from Retail to **Forever** and install it there as well. You get help made for l
   does, the tool it needs and where to buy it. Forgot your Skinning Knife? MH names the nearest vendor the moment the
   game says you need it. *Route to 300* shows the whole way up for each profession, with one shopping list; a tool it
   needs is bought or made once, right before the step that needs it.
+- **Gathering spots**: the herbs and ore you gather show as dots on the world map and the minimap, so you can come
+  back for them (you choose once whether you want this). Spots we gathered ourselves are added to yours. *Skill up*
+  now also covers Mining, Herbalism, Skinning and Fishing.
 - **Reagents, ammo and bags**: MH tells you when you run short of a class reagent or of ammo, with the nearest seller
   and a big alert before you run out, and when there is a usable or bigger bag in your bags.
 
@@ -143,7 +150,9 @@ Your gear says "Champion 4/6", your Great Vault has three empty slots, and the g
 who just hit 90 or are coming back after a break:
 
 - **This Week**: the one page you need: what to do now, with a *Take me there* button. Mostly solo? One switch puts
-  delves first. Hit level 90 and a small window shows where to go next.
+  delves first. Hit level 90 and a small window shows where to go next. The patch 12.1.7 campaign, **The Coreway
+  Advance**, stands open there until you finish it: where to start, *Show the way*, and how many of its quests this
+  character has done. The **Omnium Folio** tab shows all 7 steps and the way to your next one.
 - **How you play**: all 40 specs on one short card each, with the key every spell is on for you, how to stay alive,
   your dispels, your job in a group, and a quiz, every line checked against the game data and current guides. Healers
   get a **Clicks** tab: a ready-made click-healing layout, explained, that one button puts in DandersFrames or in

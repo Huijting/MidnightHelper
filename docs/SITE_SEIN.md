@@ -28,9 +28,9 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
-## 2 dec 2026 — RELEASE 5.15.0 (patch 12.1.7: Coreway + Folio; Forever: verzamelplekken, beginners, ras-spells) — GETAGD
-- Tag + commit:   v5.15.0 / release-commit van 2 dec (hash in `git log -1 v5.15.0`; volgt hier zodra CurseForge hem toont)
-- Status:         getagd
+## 2 dec 2026 — RELEASE 5.15.0 (patch 12.1.7: Coreway + Folio; Forever: verzamelplekken, beginners, ras-spells) — STAAT OP CURSEFORGE
+- Tag + commit:   v5.15.0 / 6c3af12 (run 46891750340 groen)
+- Status:         staat op CurseForge (bestanden 9968193 Midnight, 9968207 Forever; Release; GEMETEN via de CF-API 2 dec)
 - Mag op de site: ja zodra het op CurseForge staat (Rob via Sparring 02-12: *"Dan gaan we nu voor een go voor een
                   release."*). Nieuws voor de homepage: `docs/CURSEFORGE_5.15.0.md` (= `RELEASE_NOTES.md`). Cijferstrook:
                   versie 5.15.0, datum 2 dec 2026. NIEUWE bestanden: spelers moeten het spel herstarten.
@@ -48,7 +48,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 2 dec 2026 — Toetsenblok Forever: minder macro's
 - Tag + commit:   geen tag
-- Status:         getagd (in v5.15.0)
+- Status:         staat op CurseForge (in 5.15.0)
 - Mag op de site: nee (wacht op de release)
 - Speler ziet:    een toets die niets hoeft te kiezen krijgt de spell zelf (echt icoon, geen "MH …"-naam); MH gebruikt de echte macro-ruimte van 30 per character, dus geen macro's met een code meer in de accountlijst.
 - Knoplabels:     geen nieuwe
@@ -57,7 +57,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 2 dec 2026 — What is what: alleen jouw class
 - Tag + commit:   geen tag
-- Status:         getagd (in v5.15.0)
+- Status:         staat op CurseForge (in 5.15.0)
 - Mag op de site: nee (wacht op de release)
 - Speler ziet:    What is what toont geen onderwerpen meer van een andere class (hunter-pets, rogue-poisons, mage-Comprehension); een knop zet ze terug.
 - Knoplabels:     FWIW_ALLCLASSES
@@ -66,7 +66,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 1 dec 2026 (avond) — Forever: Find → Pet Trainer, Stable Master, Demon Trainer, Portal Trainer; class quests Troll warlock + Skyborne druid
 - Tag + commit:   geen tag (zie git log 1 dec: "pet/demon/portal trainers and stable masters")
-- Status:         getagd (in v5.15.0)
+- Status:         staat op CurseForge (in 5.15.0)
 - Mag op de site: nee (nog niet uit, niet getest)
 - Speler ziet:    Forever: Find heeft voor Hunters "Pet Trainer" en "Stable Master", voor Warlocks "Demon Trainer", voor
                   Mages "Portal Trainer" (de dichtstbijzijnde eerst, met de pijl); ook in het stads-overzicht. Troll
@@ -77,7 +77,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 1 dec 2026 — Forever: rijden op 40 (Find → Riding Trainers) + Undead paladin Charger-keten
 - Tag + commit:   geen tag (zie git log 1 dec: "Undead paladin Forsaken Charger" en "riding at 40")
-- Status:         getagd (in v5.15.0)
+- Status:         staat op CurseForge (in 5.15.0)
 - Mag op de site: nee (nog niet uit, niet getest)
 - Speler ziet:    Forever: vanaf 30 een tip om goud te sparen voor rijden; op 40 in Do this now "Learn to ride" met de
                   zone van de rij-trainer van je ras en een knop met de pijl; Find heeft een nieuwe lijst "Riding
@@ -88,7 +88,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 1 dec 2026 — Forever: verzamelplekken, Skill up voor verzamelberoepen, "Your quests here", changelog alleen nieuw
 - Tag + commit:   geen tag (zie git log 1 dec)
-- Status:         getagd (in v5.15.0)
+- Status:         staat op CurseForge (in 5.15.0)
 - Mag op de site: nee (nog niet uit; deels getest door Rob)
 - Speler ziet:    Forever: eigen verzamelplekken als stipjes op de wereldkaart (schakelaar, standaard uit); Skill up ook
                   voor Mining, Herbalism, Skinning en Fishing *(getest door Rob: Herbalism)*; in de bazengids "Your quests
@@ -100,7 +100,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 1 dec 2026 — Patch 12.1.7: Omnium Folio 7 stappen + campagne "The Coreway Advance" op Home
 - Tag + commit:   geen tag (commit: zie git log, 1 dec "Patch 12.1.7 day")
-- Status:         getagd (in v5.15.0)
+- Status:         staat op CurseForge (in 5.15.0)
 - Mag op de site: nee (nog niet uit, niet getest)
 - Speler ziet:    alleen op een 12.1.7-client: de Folio-tab legt 7 stappen uit en toont de 2 nieuwe runen (Rune of
                   Empowerment, Rune of Critical Mass) als "Step 6 or 7"; Codex-artikel Folio: stap 6 heet Archival Logic,
@@ -251,7 +251,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 28 nov — Forever: het volgorde-schermpje
 - Tag + commit:   geen tag (commit: zie git log, "order panel")
-- Status:         alleen op main
+- Status:         staat op CurseForge (uit in 5.12.0, volgens de release-regel erboven; rechtgezet 2 dec)
 - Mag op de site: nee (nog niet getest, niet uit)
 - Speler ziet:    Een klein schermpje links op je scherm met wat je indrukt: je volgorde met de toetsen, wat je doet bij
                   weinig health of mana, wat je nu bij je trainer kunt leren en wat je hierna krijgt. Zelf te slepen,
@@ -263,7 +263,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 28 nov — Forever toetsenblok: Hunter's Mark op 1 vanaf level 6
 - Tag + commit:   geen tag (commit: zie git log, "key swap")
-- Status:         alleen op main
+- Status:         staat op CurseForge (uit in 5.12.0, volgens de release-regel erboven; rechtgezet 2 dec)
 - Mag op de site: nee (nog niet getest, niet uit)
 - Speler ziet:    Hunter: vanaf Hunter's Mark (level 6) zit Hunter's Mark op toets 1 en Auto Shot op Shift-Z (Serpent
                   Sting en Arcane Shot zetten Auto Shot vanzelf aan). MH zegt het één keer met een grote melding.
@@ -276,7 +276,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 28 nov — Midnight Codex: Venomstones met aantallen per content
 - Tag + commit:   geen tag (commit: zie git log, "Venomstone counts")
-- Status:         alleen op main
+- Status:         staat op CurseForge (uit in 5.12.0, volgens de release-regel erboven; rechtgezet 2 dec)
 - Mag op de site: ja voor de feiten zelf (Blizzard, hotfix 24 nov, artikel 24307310; Rob: "Venomstones A"), de MH-kaart
                   is nog niet uit
 - Speler ziet:    Codex → Ascendant Venomstones: Mythic raid boss 4, Heroic 2, Mythic+ +10/+14/+18 = 1/2/3, Bountiful
@@ -287,7 +287,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 28 nov — Forever How you play: "Until level X" voor nieuwe characters
 - Tag + commit:   geen tag (commit: zie git log, "Until level X")
-- Status:         alleen op main
+- Status:         staat op CurseForge (uit in 5.12.0, volgens de release-regel erboven; rechtgezet 2 dec)
 - Mag op de site: nee (nog niet getest, niet uit)
 - Speler ziet:    Zit je onder het level waarop je rol begint (bv. een Hunter onder 10: de pet), dan staat bovenaan
                   How you play → Start een blokje met je toetsen van nu en een volgorde die nu al werkt. Het blokje
@@ -302,7 +302,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 28 nov — Forever reputatie: Cenarion Circle-tip
 - Tag + commit:   geen tag / fd2b98f
-- Status:         alleen op main
+- Status:         staat op CurseForge (uit in 5.12.0, volgens de release-regel erboven; rechtgezet 2 dec)
 - Mag op de site: nee (niet uit)
 - Speler ziet:    Bij Cenarion Circle staat nu: quests in Silithus; het steeds opnieuw inleveren van Encrypted Twilight
                   Text staat in Forever uit (Blizzard, 25 nov). Staat er op de site nog de oude manier, dan klopt die niet.
@@ -312,7 +312,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 27 nov — Forever Skill up: de route eenvoudig uitgelegd
 - Tag + commit:   geen tag (commit: zie git log, "Skill up route eenvoudiger")
-- Status:         alleen op main
+- Status:         staat op CurseForge (uit in 5.12.0, volgens de release-regel erboven; rechtgezet 2 dec)
 - Mag op de site: nee (nog niet getest, niet uit)
 - Speler ziet:    De route naar 300 begint nu met een balk (jouw skill van 300, streepjes waar je een nieuwe rang leert),
                   één grote regel met wat je nu doet, en wat er daarna komt. De lange lijst staat achter een knop.
@@ -322,7 +322,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 27 nov 2026 — Forever: class reagents en munitie, met de dichtstbijzijnde verkoper
 - Tag + commit:   geen tag / (zie git log, 27 nov)
-- Status:         alleen op main
+- Status:         staat op CurseForge (uit in 5.12.0, volgens de release-regel erboven; rechtgezet 2 dec)
 - Mag op de site: nee (nog niet in een release, nog niet door Rob getest)
 - Speler ziet:    Do this now zegt het als je een reagent voor een spell die je kent mist of bijna op hebt (runes,
                   Ankh, symbols, seeds …) of als je munitie onder een stapel zakt, met de dichtstbijzijnde verkoper.
@@ -333,7 +333,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 27 nov 2026 — Forever: melding voor een bruikbare of grotere tas
 - Tag + commit:   geen tag / (zie git log, 27 nov)
-- Status:         alleen op main
+- Status:         staat op CurseForge (uit in 5.12.0, volgens de release-regel erboven; rechtgezet 2 dec)
 - Mag op de site: nee (nog niet in een release, nog niet door Rob getest)
 - Speler ziet:    Ligt er een tas in je tassen die je kunt omdoen (lege tasplek) of die groter is dan je kleinste tas,
                   dan zegt Do this now dat, met één knop om hem om te doen of te wisselen. Ook een regel in de tooltip.
@@ -343,7 +343,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 27 nov 2026 — Forever: hele beroepsroute 1-300 + Dual Spec-waarschuwing
 - Tag + commit:   geen tag / (zie git log, 27 nov)
-- Status:         alleen op main
+- Status:         staat op CurseForge (uit in 5.12.0, volgens de release-regel erboven; rechtgezet 2 dec)
 - Mag op de site: nee (nog niet in een release, nog niet door Rob getest)
 - Speler ziet:    In Skill up een knop voor de hele route tot 300: elke stap vanaf je skill, wanneer je naar de trainer
                   moet, en één boodschappenlijst voor de rest. Bij het Dual Spec-advies: "wisselen kan je action bars
@@ -1150,7 +1150,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 18 nov 2026 — concept voor de volgende release klaargezet (nog GEEN release)
 - Tag + commit:   geen tag; concept in `docs/CURSEFORGE_DRAFT_volgende.md` (geen versienummer, geen RELEASE_NOTES.md)
-- Status:         alleen op main
+- Status:         staat op CurseForge (uit in 5.6.0, getagd 19 nov; rechtgezet 2 dec)
 - Mag op de site: nee, nog niet. Rob beslist zelf of en wanneer de release komt (via sparring: "Fable mag en ik volg je
                   advies"; advies: concept klaarzetten).
 - Afspraak:       🔴 bij DIE release zet de site-chat de **screenshots-draft v2** live (samen met de nieuwe tekst).
@@ -1160,7 +1160,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 18 nov 2026 — Forever: bazengids (stap 1 + 2a + 2b, alle 28 dungeons)
 - Tag + commit:   geen tag (2a = 87f3488; 2b = de commit die deze regel bijwerkt)
-- Status:         alleen op main
+- Status:         staat op CurseForge (uit in 5.6.0, getagd 19 nov; rechtgezet 2 dec)
 - Mag op de site: nee (nog niet uit; Rob heeft het nog niet in het spel gezien)
 - Speler ziet:    WoW Forever heeft geen Dungeon Journal. MH toont per dungeon wie de bazen zijn, wat ze doen, één tip
                   en 2-3 items die het weten waard zijn — nu alle 28 dungeons tot level 60, in 7 talen; bazennamen zoals
