@@ -15,9 +15,10 @@ Rob via Sparring 02-12, letterlijk: *"Ja, sorteer maar."* Alleen sorteren, niets
    Resurrection, Ancestral Spirit, Astral Recall, Ritual of Summoning en (deels) Water Walking en Feed Pet. Dat bevestigt c.
    De rest van c (tracking, conjure, Ghost Wolf …) heeft het vlag niet; dat bewijst niets (ze kunnen in een gevecht, maar
    horen er niet in).
-2. De lijst KEEP_ON in `Modules/ForeverHowToPlay.lua` r.2642-2648: **Flametongue Weapon, Frostbrand Weapon en Mage Armor
-   staan daar al in**, toch telt de dekkingscontrole ze als "niet in Wat druk je in". Dat is een blinde vlek van
-   `tools/forever_coverage.py` (hij leest KEEP_ON niet als panel), geen gat in MH.
+2. Blinde vlek in `tools/forever_coverage.py` (gerepareerd 2 dec): de Keep on-notities (KEEP_NOTE) noemen Flametongue
+   Weapon (8024, bij Rockbiter) en Mage Armor (6117, bij de armor) wél in het paneel. Die telt de controle nu mee:
+   209 → 207. ⚠️ Eerder stond hier ook Frostbrand Weapon: FOUT van mij. KEEP_ON is een filter (waar een spell heen gaat
+   ALS hij op een toets staat), geen lijst van wat het paneel toont. Frostbrand blijft dus in b.
 
 ## Telling per class
 
@@ -25,15 +26,15 @@ Rob via Sparring 02-12, letterlijk: *"Ja, sorteer maar."* Alleen sorteren, niets
 |---|---|---|---|---|---|
 | Druid | 9 | 1 | 6 | 6 | 22 |
 | Hunter | 1 | 1 | 18 | 6 | 26 |
-| Mage | 4 | 3 | 18 | 3 | 28 |
+| Mage | 4 | 2 | 18 | 3 | 27 |
 | Paladin | 4 | 3 | 5 | 8 | 20 |
 | Priest | 5 | 3 | 4 | 4 | 16 |
 | Rogue | 4 | 5 | 4 | 3 | 16 |
-| Shaman | 5 | 10 | 8 | 6 | 29 |
+| Shaman | 5 | 9 | 8 | 6 | 28 |
 | Warlock | 3 | 0 | 13 | 9 | 25 |
 | Warrior | 8 | 0 | 0 | 2 | 10 |
 | Rassen (17 regels) | 0 | 0 | 17 | 0 | 17 |
-| **Samen** | **43** | **26** | **93** | **47** | **209** |
+| **Samen** | **43** | **24** | **93** | **47** | **207** |
 
 ## a — gevechtsknoppen die erbij horen (43)
 
@@ -84,11 +85,11 @@ Ancestors, Call of the Spirits (totembalk-knoppen: zitten die al in het panel vi
 **Warlock (9):** Curse of Weakness, Curse of Recklessness, Curse of the Elements, Curse of Tongues (welke vloek: richting
 en groep), Drain Mana, Banish, Subjugate Demon, Inferno, Bane of Doom.
 
-## b — aan laten staan (26), kort
+## b — aan laten staan (24), kort
 
-Druid: Moonkin Form. Hunter: Aspect of the Wild. Mage: Dampen Magic, Amplify Magic, **Mage Armor (al in KEEP_ON)**.
+Druid: Moonkin Form. Hunter: Aspect of the Wild. Mage: Dampen Magic, Amplify Magic. (Mage Armor zit al in het paneel.)
 Paladin: Shadow/Frost/Fire Resistance Aura. Priest: Divine Spirit, Shadow Protection, Prayer of Spirit. Rogue: Crippling,
-Mind-numbing, Instant, Deadly en Wound Poison. Shaman: **Flametongue Weapon en Frostbrand Weapon (al in KEEP_ON)**,
+Mind-numbing, Instant, Deadly en Wound Poison. Shaman: Frostbrand Weapon (Flametongue Weapon zit al in het paneel),
 Strength of Earth Totem, Mana Spring Totem, Flametongue Totem, Windfury Totem, Grace of Air Totem, Frost/Fire/Nature
 Resistance Totem.
 

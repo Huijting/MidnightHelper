@@ -176,8 +176,14 @@ def main():
     global_explain = "\n".join(v for k, v in strings.items() if k.startswith(EXPLAIN_PREFIX))
     explain = {c: Corpus(common + "\n" + global_explain + "\n" + "\n".join(texts[t][c] for t in TEXT_TABLES))
                for c in CLASS_BIT}
+    # 2 Dec 2026 (sorting of the 209, confirmed blind spot): a Keep on line can NAME a second spell through its note
+    # (KEEP_NOTE: Rockbiter's note names Flametongue Weapon 8024, the armor note names Mage Armor 6117). Those ids are
+    # in the panel too. NOT the KEEP_ON set itself: that is a filter (where a spell goes IF it is on a key), not a list
+    # of what the panel shows.
+    note_ids = " ".join("<S:%s>" % i for i in re.findall(r'\{\s*"FHOWTO_[A-Z0-9_]+",\s*(\d+)',
+                                                         table_text(src, "KEEP_NOTE")))
     panel = {c: Corpus("\n".join(panels[t][c] for t in PANEL_TABLES) + "\n" +
-                       "\n".join(simple_order_parts(texts[t][c]) for t in ("CLASSES", "ROLES")))
+                       "\n".join(simple_order_parts(texts[t][c]) for t in ("CLASSES", "ROLES")) + "\n" + note_ids)
              for c in CLASS_BIT}
     race_explain = {rid: Corpus("\n".join(v for k, v in strings.items() if k.startswith(pre + "_")))
                     for rid, pre in prefixes.items()}
@@ -291,6 +297,8 @@ def main():
         and panel["WARRIOR"].has("Heroic Strike", ids_of["Heroic Strike"]))
     ctl("Troll (8) Berserking in the universe", "Berserking" in race_sp.get(8, {}))
     ctl("Troll Berserking EXPLAINED via <S:20554>", race_explain.get(8) and race_explain[8].has("Berserking", {20554}))
+    ctl("MAGE Mage Armor in PANEL via its Keep on note (KEEP_NOTE 6117)",
+        panel["MAGE"].has("Mage Armor", ids_of["Mage Armor"]))
     ctl("negative: 'Zzz Made Up' NOT explained", not explain["DRUID"].has("Zzz Made Up", set()))
     ctl("passive filter keeps out something", dropped["passive (nothing to press)"] > 0)
 
