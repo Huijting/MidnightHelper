@@ -779,6 +779,7 @@ for k, v in pairs({
 	-- 19 Nov 2026: weapon kind against your direction ("Richtung" as FDIRB_HEAD_FMT). Our own translation.
 	FDIRFIT_YES_FMT = "Passt zu deiner Richtung (%s).",
 	FDIRFIT_NO_FMT = "Deine Richtung (%s) nutzt diese Waffenart nicht (Spielerguides).",
+	FDIRFIT_RANGED = "Für deinen Fernkampfplatz: Schieß oder wirf damit, um einen Gegner aus der Ferne zu dir zu holen.",
 	-- 19 Nov 2026: the "just learned" list. "Rang" = the client's spell subtext. Our own translation.
 	FRANK_LIST_TITLE = "Gerade gelernt",
 	FRANK_LIST_HINT = "Pro Zauber: jetzt auf deine Leisten, später oder nie. Nur außerhalb des Kampfes. /mh ranks list öffnet das wieder.",

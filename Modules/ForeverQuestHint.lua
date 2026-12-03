@@ -895,6 +895,7 @@ local tipLast = "none yet" -- for /mh geartip
 --------------------------------------------------------------------------------
 local WEAPON_KEY = { [0] = "axe", [1] = "axe2", [2] = "bow", [3] = "gun", [4] = "mace", [5] = "mace2", [6] = "polearm",
 	[7] = "sword", [8] = "sword2", [10] = "staff", [13] = "fist", [15] = "dagger", [16] = "thrown", [18] = "crossbow" }
+local RANGED_KEY = { bow = true, gun = true, thrown = true, crossbow = true }
 
 --- "fits your direction" / "your direction does not use this weapon type", or nil plus why not.
 function ns.ForeverDirectionFitText(link)
@@ -928,6 +929,12 @@ function ns.ForeverDirectionFitText(link)
 	end
 	if type(fit) ~= "table" then
 		return nil, "the guides name no weapons for this direction"
+	end
+	-- 3 Dec 2026 (Rob, Troll Prot Warrior + Crude Throwing Axe: "Deze gebruik ik wel om eventueel te kunnen poolen"):
+	-- the fit lists are about your main weapon. A bow/gun/crossbow/thrown weapon goes in the ranged slot, which every
+	-- class that can use one pulls with (FWADV_WAR_8). Only Hunter guides rank ranged kinds, so test them only there.
+	if RANGED_KEY[key] and not (fit.bow or fit.gun or fit.crossbow or fit.thrown) then
+		return ns:L("FDIRFIT_RANGED"), "ranged"
 	end
 	if fit[key] then
 		return ns:L("FDIRFIT_YES_FMT"):format(tree), "yes"
@@ -1020,6 +1027,8 @@ if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and
 			if fitText then
 				if fitWhy == "yes" then
 					tooltip:AddLine("MH: " .. fitText, 0.6, 0.9, 0.6, true)
+				elseif fitWhy == "ranged" then
+					tooltip:AddLine("MH: " .. fitText, 0.8, 0.8, 0.8, true) -- grey: information, not a verdict
 				else
 					tooltip:AddLine("MH: " .. fitText, 1, 0.6, 0.25, true)
 				end

@@ -20,7 +20,11 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 - Gewone release, geen beta. Tekst = het voorstel dat Rob zag + één herstart-zin (nieuw bestand MidnightOverview.lua).
   In-game CHANGELOG_5170_1..4. ForeverGatherSeed opnieuw: 77 plekken op 4 kaarten (was 59/3).
   CURSEFORGE_DESCRIPTION.md bijgewerkt (Overview, wapensoort, Skill up kosten): Rob moet hem op CF plakken.
-- Tag/run/CF-bestanden: zie SITE_SEIN (bijgewerkt na de upload).
+- Tag v5.17.0 / bc62c6e, run 47151931217 groen. CF-API toonde de bestanden direct na de run nog niet (nameten).
+- Na de release, op main (Rob via Sparring, bug Troll Prot Warrior + Crude Throwing Axe: *"Is dat niet dan een beetje te
+  kort door de bocht?"*): `ns.ForeverDirectionFitText` toetste bow/gun/thrown/crossbow tegen de hoofdhand-lijst. Nu: als
+  de richting geen ranged-soort noemt (alles behalve Hunter), grijze regel FDIRFIT_RANGED (ranged slot om te pullen).
+  Wands (sub 19) stonden al niet in WEAPON_KEY → zwijgen. 6 talen (it valt terug op enUS; geen FDIRFIT in it).
 
 ## ▶▶▶ 3 dec laat (Bouwchat 03-12 (2)): controleronde vóór de release (Rob via Sparring: *"Ja, start de controle ronde maar."*)
 

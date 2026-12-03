@@ -25,6 +25,12 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 3 dec (na 5.17.0) — FOREVER tooltip van een werpbijl/boog/geweer (`/reload`)
+
+- [ ] **Forever, Warrior (niet Hunter), hover over een Crude Throwing Axe (of een boog/geweer):** geen oranje regel
+  "Jouw richting gebruikt dit soort wapen niet" meer, maar een grijze regel "MH: For your ranged slot: shoot or throw it
+  to pull an enemy to you from a distance." Een Hunter ziet nog de oude groene/oranje regel.
+
 ## 3 dec (nacht) — controleronde: tekstreparaties Forever + Overview (`/reload`)
 
 - [ ] **Midnight → Overview:** de Great Vault-kaart heeft nu de knop **"Delves & Vault"** (was "Great Vault"). Klik:

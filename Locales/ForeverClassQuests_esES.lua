@@ -1522,6 +1522,7 @@ for k, v in pairs({
 	-- 19 Nov 2026: weapon kind against your direction ("camino" as FDIRB_HEAD_FMT). Our own translation.
 	FDIRFIT_YES_FMT = "Encaja con tu camino (%s).",
 	FDIRFIT_NO_FMT = "Tu camino (%s) no usa este tipo de arma (guías de jugadores).",
+	FDIRFIT_RANGED = "Para tu ranura a distancia: dispárala o lánzala para atraer a un enemigo hacia ti desde lejos.",
 	-- 19 Nov 2026: the "just learned" list. "Rango" = the client's spell subtext. Our own translation.
 	FRANK_LIST_TITLE = "Acabas de aprender",
 	FRANK_LIST_HINT = "Por hechizo: en tus barras ahora, luego o nunca. Solo fuera de combate. /mh ranks list lo abre otra vez.",

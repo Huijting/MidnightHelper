@@ -769,6 +769,7 @@ for k, v in pairs({
 	-- 19 Nov 2026: weapon kind against your direction ("voie" as FDIRB_HEAD_FMT). Our own translation.
 	FDIRFIT_YES_FMT = "Convient à ta voie (%s).",
 	FDIRFIT_NO_FMT = "Ta voie (%s) n'utilise pas ce type d'arme (guides de joueurs).",
+	FDIRFIT_RANGED = "Pour ton emplacement à distance : tire ou lance-la pour attirer un ennemi vers toi de loin.",
 	-- 19 Nov 2026: the "just learned" list. "Rang" = the client's spell subtext. Our own translation.
 	FRANK_LIST_TITLE = "Tu viens d'apprendre",
 	FRANK_LIST_HINT = "Par sort : sur tes barres maintenant, plus tard ou jamais. Seulement hors combat. /mh ranks list le rouvre.",

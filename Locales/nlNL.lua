@@ -4390,6 +4390,7 @@ ns._mhLocales.nlNL = {
 	FDIRB_HEAD_FMT = "Jouw richting: %s",
 	FDIRFIT_YES_FMT = "Past bij jouw richting (%s).",
 	FDIRFIT_NO_FMT = "Jouw richting (%s) gebruikt dit soort wapen niet (spelersgidsen).",
+	FDIRFIT_RANGED = "Voor je ranged slot: schiet of gooi ermee om een vijand van een afstand naar je toe te halen.",
 	FDIRB_ARMOR_FMT = "Zwaarste pantser dat je mag dragen: %s.",
 	FDIRB_FROM_LEVEL_FMT = "%s vanaf level %d",
 	FDIRB_WEAPON_FMT = "Wapen, volgens spelersgidsen: %s",

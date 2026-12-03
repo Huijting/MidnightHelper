@@ -783,6 +783,7 @@ for k, v in pairs({
 	-- 19 Nov 2026: weapon kind against your direction ("направление" as FDIRB_HEAD_FMT). Our own translation.
 	FDIRFIT_YES_FMT = "Подходит вашему направлению (%s).",
 	FDIRFIT_NO_FMT = "Ваше направление (%s) не использует этот тип оружия (гайды игроков).",
+	FDIRFIT_RANGED = "Для слота дальнего боя: стреляйте или бросайте, чтобы издалека подтянуть врага к себе.",
 	-- 19 Nov 2026: the "just learned" list. "Уровень" = the client's spell subtext. Our own translation.
 	FRANK_LIST_TITLE = "Вы только что изучили",
 	FRANK_LIST_HINT = "Для каждого заклинания: на панели сейчас, позже или никогда. Только вне боя. /mh ranks list открывает это снова.",

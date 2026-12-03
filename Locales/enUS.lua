@@ -5327,6 +5327,7 @@ ns._mhLocales.enUS = {
 	-- 19 Nov 2026, "Which way do I go?" step 3: a weapon's kind against your direction (tooltip + quest-reward hint).
 	FDIRFIT_YES_FMT = "Fits your direction (%s).",
 	FDIRFIT_NO_FMT = "Your direction (%s) does not use this kind of weapon (player guides).",
+	FDIRFIT_RANGED = "For your ranged slot: shoot or throw it to pull an enemy to you from a distance.",
 	FDIRB_ARMOR_FMT = "Heaviest armor you can wear: %s.",
 	FDIRB_FROM_LEVEL_FMT = "%s from level %d",
 	FDIRB_WEAPON_FMT = "Weapon, according to player guides: %s",
