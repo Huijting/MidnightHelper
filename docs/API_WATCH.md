@@ -13060,3 +13060,190 @@ Elke regel: `- [JJJJ-MM-DD]` + emoji + vette kop, met de code-toetsing erin
     pull/push. Top-commit `9976669` *"Nachtcontrole 2026-12-02: 0 nakijken C1/C2, repo-snapshot loopt achter"*.
     `## Version` staat in béide TOC's op **5.14.0**, onveranderd sinds gisteren. ⚠️ `docs/NEXT_SESSION.md` heb ik bewust
     **niet** bijgewerkt: mijn opdracht verbiedt elk ander bestand dan dit.
+- [2026-12-03] 🔴 **Nul [MOET GEFIKST], maar wel een CORRECTIE op mijn eigen regel van gisteren: de GUID-obfuscatie
+  IS op retail 12.1.7 live gegaan.** Gisteren schreef ik dat ze NIET met de live-patch was meegekomen en toekomstig bleef,
+  op gezag van één onveranderde wiki-regel. Twee addon-auteurs van 2 dec spreken dat tegen. Daarnaast staat er een nieuwe
+  live build (71263) met voor het eerst sinds 71138 écht code erin, en één speler-claim over party-cooldowns.
+  ⚠️ Methodenoot vooraf: mijn werkkopie is een **shallow clone** (`git rev-parse --is-shallow-repository` = `true`,
+  9 commits), dus ik kan geen oude bestandshistorie meten — alleen de huidige boom en de takken die ik zelf ophaal.
+  - 🔴 **[AL AFGEDEKT] + CORRECTIE — de server- en spawn-id-obfuscatie werkt op retail 12.1.7, niet "in een toekomstige
+    build".** Twee bronnen, beide van 2 dec, beide van een addon-auteur over zijn eigen code:
+    - **NPC Time** (auteur Yuyuli), beschrijvingstekst: *"Important: Changes to the GUID that obfuscate the required data
+      mean this addon cannot show spawn time on some clients anymore. Currently affecting Retail (12.1.7+) and Forever,
+      for these clients the addon will now only show a raw number on NPC hover that is only session-relevant, has very
+      limited usefulness."* Zijn eerdere changelog-regel 57 (16 okt) zei nog *"this will also arrive on Retail later
+      supposedly"* — dus de auteur heeft zijn eigen tekst ná de patch bijgewerkt; `addon-radar.com/addon/npctime` noemt
+      een Retail-bestand *"12.1.5, 12.1.7 released Dec 2, 2026"*.
+    - **AllTheThings 5.5.0a**, GitHub-release 2 dec 22:24: *"[Tooltip] Skip spawn GUID fields on retail 12.1.7. Retail
+      12.1.7 obfuscates the server and spawn IDs in creature and object GUIDs, like Forever already did, so Alive,
+      Spawned and Layer read garbage (or failed to parse) there. New `app.SpawnGUIDsObfuscated` (Forever, or interface
+      120107+) hides those tooltip lines and their Information settings; **NPC IDs are not affected**."*
+    ⚠️ **Status eerlijk gelabeld: MEASURED door ánderen, niet door mij.** Ik heb geen client en er is géén blue post die
+    dit zegt; de wiki-regel is dus stil verouderd, niet gecorrigeerd. Twee onafhankelijke auteurs die hun eigen addon
+    aanpassen weegt voor mij zwaarder dan één niet-bijgewerkte wiki-samenvatting, maar het is geen Blizzard-woord.
+    ✅ **Toets aan de code — alle tien GUID-ontledingen in MH zijn hier al op gebouwd.** Elk gebruikt losse velden 2-5
+    (`[^%-]+`) en eist alleen veld 6 als cijfers, elk achter een `issecretvalue`-guard, elk nil-veilig:
+    `Modules/ForeverWeapons.lua:970`, `Modules/ForeverVendors.lua:812`/`:1318`, `Modules/ForeverTrainer.lua:1546`/`:1631`,
+    `Modules/ForeverSeenPlaces.lua:36`, `Modules/ResetRoutine.lua:663`, `Modules/DelveChestData.lua:241`,
+    `Modules/ForeverLootSparkle.lua:687`, en de twee comment-verwijzingen `Modules/Rares.lua:1031` /
+    `Modules/VignetteCapture.lua:45`. Drie van die comments benoemen de obfuscatie bij naam, bv. `ResetRoutine.lua:661`:
+    *"Fields 2-5 may be anything: 12.1.7 replaces the server id (field 3) with an obfuscated value whose form is not
+    documented"*, en `ForeverVendors.lua:809-811` verwijst letterlijk naar *"21 Nov 2026 (API watch, [MOET GEFIKST] #1)"*.
+    `ForeverVendors.lua:815` zet bij een mislukte match zelfs een reden in `ns._mhRepairLearnWhy` — zwijgen is daar
+    zichtbaar. 📌 ATT's *"NPC IDs are not affected"* is precies de bevestiging die mijn openstaande vraag over deze
+    patronen nodig had.
+    🔴 Positieve controle in dezelfde run, dezelfde scope, dezelfde vlaggen (bestanden/treffers, `--include=*.lua,*.xml,
+    *.toc`, zonder `.git`/`docs`/`tools`/`dist`): `C_Timer` **155/860**, `CreateFrame` **222/1246**, `issecretvalue`
+    **122/597**, `C_DelvesUI` **12/131** — de greps werken, de nullen hieronder zijn echt.
+    ⚠️ **Wat NIET gemeten is, en waar ik niet naar gok:** of een geobfusceerd veld leeg kan zijn of een koppelteken kan
+    bevatten. ATT's *"(or failed to parse)"* is de aanwijzing dat stríkte patronen wél missen; onze losse patronen zijn
+    precies de vorm die ATT nu zelf invoert. Mist er één bij ons, dan is de uitkomst `nil` en doet de module niets —
+    ontworpen gedrag, geen fout.
+    ✅ **En dit beantwoordt de helft van de twee player-GUID-vragen.** GEMETEN: élke GUID die MH bewaart is een
+    **player**-GUID — `Modules/TimePlan.lua:66-67` (`ns.db.delveLog[guid]`), `Modules/Rares.lua:1797`/`:1809`/`:1815`
+    (`routedByChar`), `Modules/CurrencyAccount.lua:199`, `Modules/ForeverEnchantCheck.lua:101-102`,
+    `Modules/ForeverBlock.lua:1226` (`ns.db.foreverSwapTold[GUID]`), `Modules/AltBoardView.lua:219`/`:457`/`:807`. De
+    wiki noemt uitdrukkelijk *"cast, creature, vehicle, pet, and game object GUIDs"* — **Player staat er niet bij**
+    (GEMETEN in de lijst). Dat die stores dus heel blijven is **AFGELEID**, niet getest.
+  - 🏗️ **[RAAKT ONS NIET] — nieuwe LIVE build 71263, en voor het eerst sinds 71138 zit er echt code in.** GEMETEN
+    eerstehands met `git ls-remote` + shallow fetch op `Gethe/wow-ui-source`: `live` = **`7e99107`** = `12.1.7 (71263)`,
+    2 dec 23:16:13 UTC (gisteren `b742986` = 71240). GEMETEN op `wago.tools/builds?nocache=20261203`: **71263 op branch
+    `wow`**, gedetecteerd **2026-12-02 23:05:02**. 🔴 Cachecontrole: nieuwer dan wat mijn logboek gisteren noemde, dus
+    echte beweging. `git diff b742986 7e99107` = **2 bestanden, 4 inserties, 2 deleties**: `version.txt` en
+    `Blizzard_Professions/Blizzard_ProfessionsCrafting.lua`. De hele codewijziging is twee extra Runeforging-guards:
+    `ValidateCraftRequirements` doet nu `local isRuneforging = C_TradeSkillUI.IsRuneforging()` en `if not isRuneforging
+    and not hasNoReagentCost and countMax <= 0 then` (:668-669), en `ValidateControls` zet `not isRuneforging and` in de
+    `canCreateMultiple`-keten (:713 declaratie, :725 gebruik). ⚠️ **Geen nieuwe API:** `IsRuneforging` stond al in
+    `TradeSkillUIDocumentation.lua:1094` van 71240 en werd in dat bestand al 5× gebruikt (GEMETEN in `b742986`) — dit is
+    alleen nieuw gebruik. 📌 En het hoort bij een hotfix: *"Fixed an issue that prevented Death Knights from being able
+    to Runeforge"* (**Hotfixes: December 2, 2026**, `news.blizzard.com/.../24315749`, gepubliceerd 3 dec 02:34 UTC), die
+    in de Known-Issues-draad als `fixed` *"Death Knights are unable to engrave Runeforging to weapons"* staat. Nul
+    `Blizzard_APIDocumentationGenerated`-bestanden geraakt.
+    ✅ Toets: `IsRuneforging` **0** bestanden, `Runeforg` **0**, `canCreateMultiple` **0**, `HasNoReagentCost` **0**;
+    `ProfessionsCrafting` geeft **1** treffer en dat is een COMMENT (`Modules/CraftShoppingList.lua:20`). Positieve
+    controle op dezelfde as: MH gebruikt `C_TradeSkillUI` wél, **13 bestanden / 89 treffers**.
+    De andere takken staan stil: `ptr` = **`81c2cff5`** = 71238 (onveranderd), `forever` = **`d9c22e32`** = 71139
+    (achtste dag), `beta` = `078d0cf7`, `ptr2` = `12380f8c`. Onze TOC's blijven kloppen: `MidnightHelper.toc:1`
+    declareert `## Interface: 120007, 120100, 120105, 120107`, `MidnightHelper_Camelot.toc:1` blijft `16001`.
+  - 🔐 **[AL AFGEDEKT] — speler-claim: 12.1.7 sluit party-cooldown-tracking af.** EU-draad *"12.1.7 killed party cooldown
+    tracking"* (`eu.forums.blizzard.com/en/wow/t/.../647581`, Aurora, 2 dec 15:20, laatste reactie 3 dec 02:19),
+    letterlijk: *"A duration bar handed to an aura button now blocks reading its duration
+    (`ForbiddenAspect.QueryTimerDuration`), child frames of aura buttons can't get OnShow scripts, and `IsVisible` is
+    blocked too."* ⚠️ **Eén speler, geen blue post, door mij niet gemeten** — ik geef het door omdat het drie concrete
+    API-namen noemt, niet omdat het bewezen is.
+    ✅ Toets, per deel:
+    - **Duration lezen:** `QueryTimerDuration` **0** treffers, `GetTimerDuration` **0**. MH *schrijft* alleen een
+      duration-object en leest er nooit een: `Modules/CombatSafety.lua:484-486` doet
+      `if duration and b._pb.SetTimerDuration then pcall(... b._pb:SetTimerDuration(duration) ...)`, met op `:481` de
+      regel *"nooit zelf de resterende tijd berekenen"* en op `:280` de ontwerpnotitie *"aftel via duration-object
+      (SetTimerDuration), zichtbaarheid via SetAlphaFromBoolean"*. Een schrijf-sink is geen read.
+    - **OnShow op aura-buttons:** doet MH niet, en dat staat zwart op wit in de code — `Modules/PartyTargets.lua:122`:
+      *"⚠️ STATIC ARTWORK ONLY, NO SCRIPTS. 12.1 puts UntrustedScriptExecution on AuraButtons, so an OnShow handler here
+      is not a reliable trigger."* De artwork hangt aan MH's eigen container en rijdt mee met de engine (`:1048`,
+      `:1093`). Dit is dus geen nieuwe breuk maar een al genomen ontwerpbeslissing.
+    - **`IsVisible`:** 24 treffers, állemaal op MH's eigen frames of achter `pcall` (`Modules/KeyBlock.lua:1722`,
+      `Modules/WhatIsProbe.lua:52`, `Modules/BarInventory.lua:274`/`:429`), **nul** op een aura-button.
+      `BuffButton`/`DebuffButton`/`BuffFrame`/`AuraFrame`/`TargetFrameBuff`/`CompactUnitFrameBuff`: **0** bestanden elk.
+      🔴 Positieve controle: `AuraButton` geeft **1** bestand / **4** treffers — en alle vier zijn comments in
+      `PartyTargets.lua` (`:122`, `:134`, `:1048`, `:1093`), dus het patroon vindt wat er is.
+    ⚠️ **Niet gemeten, en ik gok er niet naar:** of `pcall(c.SetShown, c, true)` op een dispel-glow-container
+    (`Modules/PartyTargets.lua:1051`) en `art:Show()` (`:1060`) op 12.1.7 nog werken. **`/mh glow` is daar de diagnose
+    voor** — bewust zwijgen en echt kapot zien van buiten identiek uit.
+  - 🟠 **Observatie voor Rob, géén API-vondst: onze Edit Mode-weigering gaat vandaag op het slechtst mogelijke moment
+    vuren.** Ik heb de Known-Issues-lijst vandaag voor het eerst zélf volledig gelezen — ⚠️ en het is een **andere draad**
+    dan die ik gisteren citeerde: *"Midnight: 12.1.7 Known Issues and Information - Updated December 2"*
+    (`us.forums.blizzard.com/en/wow/t/.../2435304`, Linxy, 2 dec 00:25, kop *"Updated: December 2 at 5:45pm PST"*), niet
+    `2431257`. Dat vervangt mijn gelabelde "MEASURED via search, afgekapt" van gisteren door een eerstehandse lezing.
+    Nieuw onder *User Interface and Accessibility*: `new` *"Some UI settings may reset after switching from Talebound to
+    Midnight"* en `new` *"World rendering may flicker when Anti-Aliasing is set to Multisample Techniques"*; de twee van
+    gisteren (level-up in Edit Mode, Cooldown Manager-trinket-tooltip) staan er onveranderd. Elders nieuw: `new`
+    *"Cannot enter Dragonflight raids and dungeons"*, `new` Hunter Animal Companion-slot, `new` Nightfallen-reputatie naar
+    Neutral; `fixed` zijn de DK-Runeforging en de Silvermoon/Venomous Abyss-disconnects. In diezelfde draad melden
+    spelers hun layouts helemaal kwijt te zijn (*"All my UI presets got deleted on all my toons"*, Bearrepairjr 2 dec
+    06:23; idem BeachDragon) — ⚠️ **spelerposts, geen Blizzard-regel.**
+    ✅ Toets: `Modules/EditModeBackup.lua:155` doet `if not ns.IS_FOREVER and cur >= 120107 then` en weigert op retail
+    12.1.7+ een **ongestempelde** kopie, mét reden (`EDITMODE_OTHER_BUILD_FMT`, GEMETEN op `Locales/enUS.lua:363`:
+    *"… could move settings to the wrong place. Nothing was changed."*; positieve controle op dezelfde as:
+    `VAULT_REMINDER_POPUP_TITLE` geeft **1** treffer in dat bestand, dus mijn sleutelnaam is niet zelfverzonnen).
+    `/mh editmode` bestaat (`Core.lua:2552`, in de lijst op `Modules/CommandList.lua:81`). Dat is ontworpen gedrag en het
+    zégt waarom — **maar élke MH-back-up van vóór 2 dec is ongestempeld**, dus juist de speler die gisteren zijn layout
+    verloor krijgt "Nothing was changed" in plaats van zijn layout terug. 🔴 **Ik verander niets; dit is een keuze voor
+    Rob:** weigering laten staan, of een ongestempelde restore toestaan mét waarschuwing — en dat laatste is een echt
+    risico, want de hernummering (`Enum.EditModeSystem` 26 → 28, gisteren gemeten) is precies waarvoor de guard er is.
+  - 🗒️ **De wiki-pagina `Patch_12.1.7/API_changes` is woord-voor-woord onveranderd** (`?nocache=20261203`), derde dag —
+    inclusief de nu aantoonbaar verouderde regel *"This change will be available for testing in a future build of
+    12.1.7."* bij de GUID-obfuscatie. 🔑 Dat is vandaag een bevinding en geen non-bevinding: de pagina is níét bijgewerkt
+    toen de wijziging live ging, dus hij is als statusbron voor dit punt onbruikbaar geworden. De TOC-directive-regel
+    (`[Game]`/`[Family]` overgeslagen, `[AllowLoadGameType …]` blijft werken) staat er ook onveranderd; onze twee TOC's
+    gebruiken alleen die tweede vorm. `Patch_12.1.7/API_changes/notes` gaf voor de **derde** dag `CRAWL_NOT_FOUND`.
+  - 🖱️ **[RAAKT ONS NIET] — forum: vier nieuwe draden in 24 uur, nul blue posts, nul API-aankondiging.** Nieuw sinds
+    mijn regel van gisteren: *Revert obfuscation of time data* (`t/2436811`, 2 dec 22:47, reactie 3 dec 03:16),
+    *Retail - 12.1.7 - NPCtime addon broken* (`t/2436176`, 2 dec 13:19), *AI Generated Addon* (2 dec) en *Forever spell
+    ranks* (`t/2436492`, Nirran, 2 dec 17:43 — een speler die een addon-aanbeveling zoekt, *"looking for addon auto
+    selects highest AI player can have and casts on them"*; nul API-inhoud). De eerste twee zijn de bron van punt 1.
+    ⚠️ **Eén ding expliciet NIET overgenomen als feit:** de protestdraad noemt als Blizzards motief *"there was some
+    phasing exploits going on w/ forever"* — dat is de **speler** die het zo formuleert; ik heb geen Blizzard-tekst
+    gevonden die een reden geeft. Op geen van de vier draden staat een blue reply.
+  - 🧰 **SimC-addon: geen nieuwe release sinds `12.1.5-05`.** GEMETEN eerstehands met `git ls-remote`: **259** echte tags
+    (33 `^{}`-regels eruit) en `HEAD` = `refs/heads/master` = **`d0f2255`** = `refs/tags/12.1.5-05` — zelfde drietal als
+    gisteren, opnieuw gemeten in plaats van geciteerd. Niets te toetsen aan `ItemString` of `ns.BuildSimcProfile` in
+    `Modules/SimcExport.lua`. ⚠️ Blijft opletten: 12.1.7 is nu vier dagen live.
+  - **Forever:** **geen nieuwe `wowf`-build** — nog steeds 1.60.1 **71139** (25 nov 19:13), achtste dag, dus
+    `WATCHER_FOREVER.md` eist geen DB2-vergelijking. `wow_classic_beta` 1.60.1 **71091** (30 nov 17:47) onveranderd en al
+    in mijn regels van 1 en 2 dec. **Geen nieuw Forever-hotfixartikel:** het nieuwste blijft *"WoW: Forever Hotfixes -
+    December 1, 2026"* (`news.blizzard.com/.../24315281`, 1 dec 22:28, draad `t/2403040`), gisteren volledig behandeld;
+    het retail-artikel *Hotfixes: December 2, 2026* bevat **nul** Forever-regels (GEMETEN, hele artikel gelezen).
+    📌 Relevant uit punt 1: ATT's *"like Forever already did"* is een onafhankelijke bevestiging dat de Forever-client de
+    obfuscatie al vóór 12.1.7 had — exact wat `Modules/ForeverSeenPlaces.lua:35` (*"Forever 1.60.1 obfuscates the server
+    and spawn id"*) en `Modules/ForeverVendors.lua:809-811` al in hun comments zeggen.
+    - ⚔️ **Wapenadvies: niets dat het register raakt.** Gelezen mét de trefwoordenlijst van
+      `docs/forever/WAPENADVIES_FEITEN.md` ernaast: het retail-artikel *Hotfixes: December 2, 2026* (volledig, nul
+      Forever- en nul wapenregels), de Known-Issues-draad `2435304` (volledig; de enige wapenregel is `fixed` DK-
+      Runeforging, en dat is retail), de UI-and-Macro-lijst plus de vier nieuwe draden, en de Forever-nieuwsindex van
+      METAMMO (nieuwste item 2 dec: *Forged Delivery Receipt* — reputatie, geen wapen). De vijf trefwoordregels van de
+      Dec 1-hotfixes (Sap/weapon skill, Hack and Slash, Windfury Totem, Plated Armorfish/Bear Form, Barman Shanker) zijn
+      gisteren al gewogen en worden hier niet opnieuw gemeld.
+  - 🚧 **Wat ik NIET kon lezen.** `warcraft.wiki.gg`, `news.blizzard.com`, `us.forums.blizzard.com`,
+    `eu.forums.blizzard.com` en `wago.tools` blijven geweigerd door de egress-proxy op WebFetch, dus alles op het web
+    liep via Exa, élke URL mét `?nocache=20261203`. De WoWUIDev-Discord blijft onbereikbaar — en dat telt vandaag, want
+    in een **zoeksnippet** van METAMMO's Forever-index (en uitdrukkelijk NÍET op de pagina die ik ophaalde, dus ik reken
+    het niet als gelezen) staat dat Blizzard addon-auteurs daar heeft verteld over realm-id's in creature-, vehicle-,
+    pet- en game-object-GUIDs *"and APIs that return realm names or IDs, such as GetRealmName, GetRealmID and …"* —
+    **afgekapt**. ⚠️ Dit is een spoor, geen bevinding, en ik maak er geen migratie bij.
+    📌 Waarom het telt: MH roept `GetRealmName` **48×** in **22** bestanden en `GetNormalizedRealmName` **20×** in **9**
+    bestanden aan, en de meeste bouwen een bewaarde "Naam-Realm"-sleutel (`Modules/MountRun.lua:404`,
+    `Modules/KeyBlock.lua:3554`, `Modules/ForeverVendors.lua:980`, `Modules/ForeverSkillup.lua:168`,
+    `Modules/DawncrestGuide.lua:862`, `Modules/GearExport.lua:588`). `GetRealmID` en `RealmID` geven **0** treffers.
+    `Modules/ForeverCharKey.lua:10` legt al vast dat beide functies op Forever `""` teruggeven en dat MH daar niet op
+    leunt. Of retail 12.1.7 verandert wat `GetRealmName` teruggeeft is **NIET gemeten** en ik gok er niet naar; het is
+    het eerste wat ik morgen probeer te meten.
+    ✅ Eerlijk de andere kant op: `git ls-remote`, de shallow fetch en `git diff` hebben géén proxy nodig, en dat is de
+    reden dat punt 1 (deels), punt 2 en de SimC-regel eerstehands zijn.
+  - ⏳ **Nog open uit eerdere runs.** **Drie punten zijn vandaag echt vooruitgegaan** (hierboven gemeten): de zeven/tien
+    koppelteken-aannemende `Creature%-`-patronen zijn nu getoetst aan een live-wijziging plus ATT's *"NPC IDs are not
+    affected"*; de twee player-GUID-stores zijn half beantwoord (Player staat niet in de geobfusceerde lijst); en de
+    realm-ID-vraag heeft voor het eerst een concreet spoor (hierboven, afgekapt). **Nieuw open vandaag:** de
+    ongestempelde-Edit-Mode-restore-keuze (🟠 hierboven, voor Rob), en of een geobfusceerd GUID-veld leeg of met
+    koppelteken kan zijn. De rest is **ongewijzigd en vandaag NIET opnieuw gemeten**: de in-game-test of `@focus` op de
+    Forever-client oplost (`Modules/ForeverPartyProbe.lua:120-130`); het tweede loot-frame dat
+    `Modules/ForeverBagFull.lua:625` niet leest; de twee 🟠-punten van 27 nov (`Modules/ForeverHowToPlay.lua:71` /
+    `FDONOW_DUALSPEC`, `Modules/ForeverRanks.lua:1378-1382`); de twee registervragen van 26 nov (`413`/`414` versus
+    `293`, en de Shaman-rij voor Dual Wield met `Availability 0`); de vier DB2-tabellen die niet in één Exa-pagina
+    passen; of 71091/71139 de realm-ID-obfuscatie bevat; de dode `PickupItem`-takken (`Modules/KeyBlock.lua:1135`/
+    `:1227`/`:1380`, `Modules/ApplyLayout.lua:1311`/`:1345`/`:1605`); de vijf decoratieve
+    `GetItemInfo`-terugvaltakken; de verouderde namespace-lijst in `docs/WATCHER_API_PROMPT.md` (18 aug, noemt 57
+    namespaces en kent de twee TOC's niet); de client-test voor `/mh raidbots`; `GetTimerDuration` toevoegen aan
+    `Modules/ApiProbe.lua:377` (vandaag relevanter geworden, zie de speler-claim hierboven); de FrameStrata-vraag op
+    `Modules/PartyTargets.lua:517`; de shift-klik-taintvraag op `Modules/Achievements.lua:1561`/`:1910`; de
+    in-game-test van `ns.SelfCastMacroWarning` (`Core.lua:4318`); de `interfaceStyle`-serializervraag van gisteren
+    (`Modules/ForeverLayoutCarry.lua:165-173`); en de drie `WOW_PROJECT_MAINLINE`-takken in
+    `Libs/LibDBIcon-1.0.lua:533`/`:572`/`:607`.
+  - 🔧 **Repo-staat: alleen `docs/API_WATCH.md` aangeraakt.** GEMETEN vóór het schrijven: `git status --short` **leeg**,
+    `HEAD` **losgeslagen** (`git rev-parse --abbrev-ref HEAD` gaf `HEAD`) — ik heb `main` uitgecheckt vóór de pull/push.
+    Top-commit bij het starten `6de2bfb` *"Regie 2026-12-02 (tweede ronde)"*; ná `git pull --rebase origin main` is dat
+    `18e9546` van de PTR-wachter (*"Eclipse-PTR daadwerkelijk begonnen 3 dec"*), en `docs/API_WATCH.md` was daarin
+    **onveranderd** (13062 regels, geen `[2026-12-03]`-kop) — ik overschrijf dus niemand. ⚠️ **Geen correctie
+    maar een wijziging sinds gisteren:** `## Version` staat in béide TOC's nu op **5.16.0**, waar mijn regel van gisteren
+    5.14.0 noemde. GEMETEN waarom dat geen fout van gisteren was: de commit `e963a88` *"Release 5.16.0"* is van
+    **2026-12-02 21:51:48 +0100**, dus ná de run van gisterenochtend. `docs/NEXT_SESSION.md` heb ik bewust **niet**
+    bijgewerkt: mijn opdracht verbiedt elk ander bestand dan dit.
