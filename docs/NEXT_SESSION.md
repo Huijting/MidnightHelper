@@ -29,8 +29,12 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
   (OVERVIEW_BTN_VAULT niet meer gebruikt).
   Open P5: NEWS_TALEBOUND "free"/EU 2 dec (alleen A), TALEBOUND_MORE mist Final Confrontation (alleen B),
   OVERVIEW_NEWS_NONE ook als nieuws uit staat (alleen B).
-- Open: NGRASP "outdoors" (alleen A), SWISDOM "keep using" kost mana (alleen B), prijs per stuk vs bundel van 5 (niet
-  gemeten), client-namen van 42 vertaalde keys niet nagelopen, "ingredient"-woord vs client "reagents" (de/fr/es/pt/ru).
+- ✅ Prijs per stuk vs bundel van 5 (Rob via Sparring: *"Ja, laat punt één maar doen."*): GEMETEN, code klopte al.
+  DB2 ItemSparse 71139: BuyPrice is per verkoopstapel (positieve controle Refreshing Spring Water 159: 25 / stapel 5).
+  `UnitPrice` deelt door VendorStackCount. Alle 5 stapel-5-items (2678, 3371, 3372, 4536, 8925) = BuyPrice/5 = Robs
+  eigen Forever-Auctionator AUCTIONATOR_VENDOR_PRICE_CACHE (2, 4, 40, 5, 500); stapel-1-controle 2320/3466/6217/8343 ook
+  gelijk. Niets gewijzigd.
+- Open: NGRASP "outdoors" (alleen A), SWISDOM "keep using" kost mana (alleen B), client-namen van 42 vertaalde keys niet nagelopen, "ingredient"-woord vs client "reagents" (de/fr/es/pt/ru).
 - Checks: lua_syntax OK, class_check 0 FOUT (59 NAKIJKEN, bestaand), check_drift 3 (bestaand, niet van vandaag).
 - Releasetekst-voorstel 5.17.0: `C:\Users\RobHu\Tools\verhuizing\releasetekst-5.17.0-voorstel.md` (wacht op Robs go).
 
