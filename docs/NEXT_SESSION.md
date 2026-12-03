@@ -23,7 +23,25 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
   Wacht op Robs test (TESTLIJST 3 dec). Releasepoort: controleronde op deze twee regels vóór de volgende release.
 - Zelfde regel voor alle classes: FWADV_NEWTYPE / _HUN_ / _CAST_ / _DRU_NEWTYPE (A+B per groep, eens; zie IDEEEN).
   Ook die gaan mee in de controleronde vóór de release.
-- Stapel d + Dampen Magic: A+B klaar, samengevoegd in scratchpad `d_merge.md` (21 eens, 15 eens-nee, 10 twijfel).
+  ✅ Commit 9d267a3 (klus 1 af; Sparring gemeld door de opvolger).
+- ▶ **OPEN voor de opvolger (Bouwchat 03-12 (2)): klus 2 Dampen Magic + klus 3 stapel d BOUWEN.** Al het onderzoek is
+  klaar; start GEEN nieuwe onderzoekers. Alles staat in
+  `C:\Users\RobHu\AppData\Local\Temp\claude\E--World-of-Warcraft--retail--Interface-AddOns\529cb81a-213c-52d5-8b6a-b9b102b30dd3\scratchpad\`:
+  **`d_merge.md`** (A+B naast elkaar, 98 regels: 21 EENS met kant-en-klare enUS + nlNL "When needed"-regels, 15
+  EENS-NEE, 10 TWIJFEL met advies, plus Dampen Magic). Ronde-rapporten: `d_A_1..6.md`, `d_B_1..6.md`, `dampen_A/B.md`.
+  Opdracht Sparring (Rob: *"we kunnen gewoon alles gaan doen"*): bevestigde A+B bouwen (vaste ja controleronde);
+  twijfel → kort naar Sparring met opties + advies. Releasepoort class-teksten blijft.
+  - Waar: tabel `situ = { { "Spell", "FHOWTO_EARLY_<X>_FMT" }, … }` per class/richting in `Modules/ForeverHowToPlay.lua`
+    (bv. Mage rond regel 2472). Format-string met twee %s: spellnaam, toets. Vertalingen NIET in Translations2026 maar
+    in `Locales/ForeverClassQuests_<taal>.lua` (de/fr/es/pt/ru; geen it) + `nlNL.lua`.
+  - Let op (merge-helper): 7 voorgestelde keys lijken op bestaande generieke regels (STRONG, UNDEAD, MANA, TROUBLE, SLOW,
+    POISON, DISEASE): eerst greppen, bestaande key hergebruiken.
+  - Twijfels al gezien: Totemic Call (A ja / B nee), Distract (A nee / B ja), Curse of Weakness (A ja / B nee), Curse of
+    the Elements (volgorde vs. when needed), Seal of Light (A ja / B nee), Seal of Wisdom (solo vs. groep), Hibernate/
+    Crusader/Holy Wrath richting. Cold Snap level onzeker (20 of 30).
+  - Dampen Magic: A+B eens = optionele "When needed"-regel (solo tegen casters/elementals, niet als iemand je healt).
+  - Daarna: class_check, check_drift, lint als laatste, IDEEEN + TESTLIJST + deze regel bijwerken, commit, één
+    bundelbericht per klus naar Sparring.
 
 ✅ **Rob: CF-description plakken — GEDAAN 30 nov (via Sparring)** — `CURSEFORGE_DESCRIPTION.md` is bijgewerkt voor
 5.14.0 (30 nov, op Robs vraag "is er een nieuwe description ??" via Sparring): What to press per klasse (Keep on, rij voor
