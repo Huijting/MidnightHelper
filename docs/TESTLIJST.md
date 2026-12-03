@@ -25,13 +25,31 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 3 dec (nacht) — controleronde: tekstreparaties Forever + Overview (`/reload`)
+
+- [ ] **Midnight → Overview:** de Great Vault-kaart heeft nu de knop **"Delves & Vault"** (was "Great Vault"). Klik:
+  het tabblad Delves & Vault opent. De ondertitel zegt "Each button takes you to the details."
+- [ ] **Overview, Great Vault-kaart met lege plekken:** de grijze regel zegt nu "…shows your World row; the Great Vault
+  window shows all three."
+- [ ] **Forever, Warrior → "Which weapon?":** de regel "New weapon type?" zegt niet meer "keep tanking"; hij eindigt met
+  "the weapon type lines below say when the type matters."
+- [ ] **Forever, Druid onder level 10 → "Which weapon?":** de regel "New weapon type?" staat er NIET. Vanaf level 10
+  wel, met "In your bear and cat forms".
+- [ ] **Forever, Shaman → How to play, "When needed":** Poison/Disease Cleansing Totem hebben eigen regels ("removes one
+  poison every 5 seconds from everyone near the totem").
+- [ ] **Forever, Warrior → "When needed":** Disarm zegt "an enemy with a weapon … Not on beasts"; Challenging Shout zegt
+  "all enemies close to you".
+- [ ] **Forever Skill up → Next step:** de totaalregel eindigt op "…ingredient(s) without a price" (alleen als een
+  ingrediënt geen prijs heeft).
+
 ## 3 dec (laat) — MIDNIGHT nieuwe eerste pagina "Overview" + Talebound-uitleg (⚠️ HERSTART, nieuw bestand)
 
 ✅ **Getest door Rob, 3 dec** (via Sparring): *"Volgens mij ziet het er allemaal goed uit en er zijn geen fouten in de
 buksak."* Daarna twee kleine reparaties uit zijn screenshots (`/reload`):
-- [ ] De Great Vault-kaart telt nu alleen de rijen uit het Vault-venster (Raid, Dungeons, World): bv. "0 of 9" in plaats
-      van "0 of 10".
-- [ ] De derde kaart heet nu "Delves" (was "Delves & Vault").
+- [x] ✅ (Rob 3 dec via Sparring, screenshot: "0 of 9 Great Vault slots"; *"Het zijn echt negen van de Great Vault"*)
+      De Great Vault-kaart telt nu alleen de rijen uit het Vault-venster (Raid, Dungeons, World): "0 of 9" in plaats
+      van "0 of 10". De 10e activity is AFGELEID (niet gemeten) de "Or Collect x1"-keuze onderaan het Vault-venster.
+- [x] ✅ (Rob 3 dec via Sparring, screenshot) De derde kaart heet nu "Delves" (was "Delves & Vault").
 
 Overview (Modules/MidnightOverview.lua). Een nieuw bestand, dus het spel helemaal herstarten; `/reload` is niet genoeg.
 - [ ] Open MH (`/mh` of de minimap-knop). Je komt op de nieuwe pagina **"Overzicht"** (Engels: "Overview"). Links in de

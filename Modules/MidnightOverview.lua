@@ -96,7 +96,8 @@ local function CardNext()
 end
 
 local function CardVault()
-	local card = { title = L("HOME_SECTION_VAULT"), lines = {}, button = { text = L("OVERVIEW_BTN_VAULT"), onClick = Go("delves") } }
+	-- Button = the tab's own name: "Great Vault" read as Blizzard's window (check round 3 Dec, A+B).
+	local card = { title = L("HOME_SECTION_VAULT"), lines = {}, button = { text = L("TAB_DELVES"), onClick = Go("delves") } }
 	if not (C_WeeklyRewards and C_WeeklyRewards.GetActivities) then
 		card.lines[1] = { L("OVERVIEW_UNREADABLE"), COLOR_DIM }
 		return card

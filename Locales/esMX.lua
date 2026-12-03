@@ -30,7 +30,7 @@ for k, v in pairs({
 	TAB_TAGLINE_OVERVIEW = "Cinco preguntas en una página: qué hacer ahora, tu Gran bóveda, los abismos, esta semana en el juego y tu equipo.",
 	OVERVIEW_VAULT_READY = "Tu Gran bóveda tiene recompensas esperando: ábrela y elige una.",
 	OVERVIEW_VAULT_SLOTS_FMT = "%d de %d espacios de la Gran bóveda abiertos esta semana.",
-	OVERVIEW_VAULT_MORE = "Más espacios significa más donde elegir tras el reinicio. La pestaña Abismos & Bóveda muestra tu progreso por fila.",
+	OVERVIEW_VAULT_MORE = "Más espacios significa más donde elegir tras el reinicio. La pestaña Abismos & Bóveda muestra tu fila Mundo; la ventana de la Gran bóveda muestra las tres.",
 	OVERVIEW_VAULT_LOADING = "Los datos de la Gran bóveda aún se están cargando. Vuelve a mirar en un momento.",
 	OVERVIEW_BTN_VAULT = "Gran bóveda",
 	OVERVIEW_BTN_DELVES = "Abismos",

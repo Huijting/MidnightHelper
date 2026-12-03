@@ -525,7 +525,9 @@ function ns.ForeverWeaponAdvice()
 	local kinds = { SubName({ 2, 10 }, "Staves"), SubName({ 2, 5 }, "Two-Handed Maces"),
 		ns:L("FWADV_FROMLVL_FMT"):format(SubName({ 2, 6 }, "Polearms"), 20) }
 	Add(ns:L("FWADV_TWOHAND_FMT"):format("**" .. dps .. "**", table.concat(kinds, ", ")))
-	Add(Tokens(ns:L("FWADV_DRU_NEWTYPE"))) -- 3 Dec 2026, see the note above PALADIN in CLASS_LINES
+	if lvl >= 10 then -- check round 3 Dec (A+B): the line names your forms, none before 10
+		Add(Tokens(ns:L("FWADV_DRU_NEWTYPE"))) -- 3 Dec 2026, see the note above PALADIN in CLASS_LINES
+	end
 	if lvl >= 20 then
 		Add(ns:L("FWADV_STATS_FMT"):format(str, ap, agi, cat, ap, dps))
 	else

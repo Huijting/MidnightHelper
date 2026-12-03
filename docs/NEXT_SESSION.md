@@ -15,6 +15,25 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    noodknoppen) blijven `mh-research` (Opus). Geef helpers alleen de bestanden/regels die ze nodig hebben, nooit
    "lees alles".
 
+## ▶▶▶ 3 dec laat (Bouwchat 03-12 (2)): controleronde vóór de release (Rob via Sparring: *"Ja, start de controle ronde maar."*)
+
+- Geen release-go. Scope = alle spelersteksten sinds v5.16.0 (68 enUS-keys), 6 porties, A+B mh-research (Opus).
+  Rapporten + reparatielijst: `C:\Users\RobHu\Tools\verhuizing\controleronde-0312-*.md`.
+- Gerepareerd (A+B eens of B met bron): FWADV_WAR_9 / NEWTYPE / CAST_NEWTYPE / DRU_NEWTYPE (Druid-regel nu pas vanaf
+  level 10, ForeverWeapons.lua), FSKILL_COST_TOTAL_PART_FMT (ingrediënten, geen stuks), FHOWTO_EARLY_DISARM /
+  GROUPTAUNT / DAMPEN / SJUSTICE, nieuwe keys FHOWTO_EARLY_TPOISON/TDISEASE (eigen totem-regels). nlNL zelf; de/fr/es/pt/
+  it/ru + ForeverClassQuests_* door mh-writer (niet door moedertaalspreker nagekeken). nlNL miste FWADV_WAR_9 (nu erin).
+  pt Tanqua→Tanqueia, pt melhoria→aprimoramento (GS 50339), ru Talebound-knop «Редактировать» (GS 48867).
+  Overview (P5): INFO_DRAWER_BODY_OVERVIEW/OVERVIEW_SUBTITLE ("naar de details", gear-knop is een venster),
+  OVERVIEW_VAULT_MORE (tab toont alleen de World-rij), OVERVIEW_GEAR_ALL_MAX ("upgradable"), Vault-knop = L("TAB_DELVES")
+  (OVERVIEW_BTN_VAULT niet meer gebruikt).
+  Open P5: NEWS_TALEBOUND "free"/EU 2 dec (alleen A), TALEBOUND_MORE mist Final Confrontation (alleen B),
+  OVERVIEW_NEWS_NONE ook als nieuws uit staat (alleen B).
+- Open: NGRASP "outdoors" (alleen A), SWISDOM "keep using" kost mana (alleen B), prijs per stuk vs bundel van 5 (niet
+  gemeten), client-namen van 42 vertaalde keys niet nagelopen, "ingredient"-woord vs client "reagents" (de/fr/es/pt/ru).
+- Checks: lua_syntax OK, class_check 0 FOUT (59 NAKIJKEN, bestaand), check_drift 3 (bestaand, niet van vandaag).
+- Releasetekst-voorstel 5.17.0: `C:\Users\RobHu\Tools\verhuizing\releasetekst-5.17.0-voorstel.md` (wacht op Robs go).
+
 ## ▶▶▶ 3 dec avond (Bouwchat 03-12 (2)): vijf klussen van Rob (via Sparring: *"Doe alle vijf stappen maar"*)
 
 - ✅ 1 December-events: `GameNews.lua` kreeg `starts` + `lead` + `days`; drie meldingen (Delves Bonus, Midnight Dungeon

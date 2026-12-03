@@ -2655,8 +2655,9 @@ local ORDER_EXTRA = {
 			{ "Purge", "FHOWTO_EARLY_PURGE_FMT", liveD = true },
 			-- 3 Dec 2026 (stack d A+B agreed): the cleansing totems (Water, on the totem bar; need the Water Totem item)
 			-- reuse the dispel lines; the disease one only in a group (A+B)
-			{ "Poison Cleansing Totem", "FHOWTO_EARLY_POISON_FMT", liveD = true },
-			{ "Disease Cleansing Totem", "FHOWTO_EARLY_DISEASE_FMT", group = true, liveD = true } } },
+			-- check round 3 Dec (A+B): own totem lines, 1 per 5 s near the totem + the Water slot
+			{ "Poison Cleansing Totem", "FHOWTO_EARLY_TPOISON_FMT", liveD = true },
+			{ "Disease Cleansing Totem", "FHOWTO_EARLY_TDISEASE_FMT", group = true, liveD = true } } },
 	-- 30 Nov 2026 (Warrior check A+B, Rob via Sparring: "Ik volg uiteraard weer jouw advies"): noform = not for a role in
 	-- that stance. Thunder Clap not in Berserker Stance (F6, DB2 6343 Battle+Defensive); Taunt only for the tank (N1: on F
 	-- in Battle Stance it does nothing); Execute a line, not a step (F4, Icy Veins Arms: "not into a weak mob"), not in
