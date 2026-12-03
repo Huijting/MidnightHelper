@@ -310,7 +310,13 @@ local CLASS_LINES = {
 	-- 20375, Holy Strike 678, Seal of Righteousness 20154, Righteous Fury 25780, Seal of Fury 20163, Holy Shield 20925,
 	-- Judgement 20271, Two-Handed Weapon Specialization 20111, Libram (skill) 27762, Shield 9116. The race line of the
 	-- research is the "You can already use / still learn" part (client + trainer table).
-	PALADIN = { lines = { "FWADV_PAL_1", "FWADV_PAL_2", "FWADV_PAL_3", "FWADV_PAL_4", "FWADV_PAL_5", "FWADV_PAL_6",
+	-- 3 Dec 2026 (Rob via Sparring: the WAR_9 rule for every class, "hele soort"): FWADV_NEWTYPE / _HUN_ / _CAST_ / _DRU_
+	-- NEWTYPE. Research A (Sonnet) + B (Opus) per group, agreed: same learn-first / skill-1 / 5x-level rule for Rogue,
+	-- Paladin, Shaman (no talent or racial adds weapon skill there: DB2 71139 join, only Defense); Bows/Guns/Crossbows are
+	-- separate skills (SkillLine 45/46/226), ranged has no glancing (client Skills tab: hit + crit only); casters start with
+	-- Wands and rarely melee (wand skill rise NOT measured -> not named); Druid forms use their own skill Feral Combat
+	-- (SkillLine 3014; Mobalytics 2 Dec, classicwowforever 16 Nov, wowsims/forever) - weapon only gives damage per second.
+	PALADIN = { lines = { "FWADV_PAL_1", "FWADV_NEWTYPE", "FWADV_PAL_2", "FWADV_PAL_3", "FWADV_PAL_4", "FWADV_PAL_5", "FWADV_PAL_6",
 		"FWADV_PAL_7", "FWADV_PAL_8" } },
 	-- Shaman (races Orc, Tauren, Troll, Dwarf (Alliance), Windshaper Skyborne). Sources: Blizzard Forever Class Deep Dive
 	-- Shaman (7 Oct 2026; Strength always first for Enhancement: blue post 6 Nov; Mental Dexterity), Icy Veins Enhancement/
@@ -330,7 +336,7 @@ local CLASS_LINES = {
 	-- 75, Arcane Shot 3044, Aimed Shot 19434, Multi-Shot 2643, Raptor Strike 2973, Mongoose Bite 1495, Strider Kick
 	-- 1317257, Careful Aim 1223984, Dual Wield 674, Bows 264, Guns 266, Crossbows 5011. Strider Kick "from level 30" is in
 	-- the research text (Sparring), not measured in the (outdated) Talent table.
-	HUNTER = { lines = { "FWADV_HUN_1", "FWADV_HUN_2", "FWADV_HUN_3", "FWADV_HUN_4", "FWADV_HUN_5", "FWADV_HUN_6",
+	HUNTER = { lines = { "FWADV_HUN_1", "FWADV_HUN_NEWTYPE", "FWADV_HUN_2", "FWADV_HUN_3", "FWADV_HUN_4", "FWADV_HUN_5", "FWADV_HUN_6",
 		"FWADV_HUN_7", "FWADV_HUN_8", "FWADV_HUN_9" } },
 	-- Rogue (races Human, Orc, Dwarf, Night Elf, Undead, Gnome, Troll, both Skyborne). Sources: Blizzard deep dive Rogue &
 	-- Warlock 7 Oct 2026 (axes, Mutilate with two daggers, poison charges), Beta Dev Notes 3 Nov (Shank at 24, Mutilate row
@@ -341,7 +347,7 @@ local CLASS_LINES = {
 	-- earliest": talent levels count the first point at 10 and the Legacy perk Talented makes them up to 5 levels sooner;
 	-- the DB2 Talent table is outdated, so the levels are the research's, not measured there.
 	-- Blizzard 7 Oct: "Combat and Subtlety have support for all weapon types" (ROG_5).
-	ROGUE = { lines = { "FWADV_ROG_1", "FWADV_ROG_2", "FWADV_ROG_3", "FWADV_ROG_4", "FWADV_ROG_5", "FWADV_ROG_6",
+	ROGUE = { lines = { "FWADV_ROG_1", "FWADV_NEWTYPE", "FWADV_ROG_2", "FWADV_ROG_3", "FWADV_ROG_4", "FWADV_ROG_5", "FWADV_ROG_6",
 		"FWADV_ROG_7", "FWADV_ROG_8" } },
 	-- Casters (Mage, Priest, Warlock): shared lines FWADV_CAST_1..4 and _6, the class's own 5 and 7. Sources: Blizzard
 	-- dev notes (Kaivax, thread 2360696) 24 Sep 2026 "Wands no longer gain any additional damage from the user's spell
@@ -354,17 +360,17 @@ local CLASS_LINES = {
 	-- 247789 (level 1), Lesser Magic Wand 11287 (level 5). GlobalStrings INVTYPE_HOLDABLE "Held In Off-hand",
 	-- ITEM_SPELL_TRIGGER_ONEQUIP "Equip:". The race line of the research = the "already use / still learn" lines.
 	-- `{ key, maxLvl = n }` = only up to that level (the "first wand" line, Fable check 25 Nov). Items requested at load.
-	MAGE = { lines = { "FWADV_CAST_1", "FWADV_CAST_2", "FWADV_CAST_3", "FWADV_CAST_4", "FWADV_MAG_5",
+	MAGE = { lines = { "FWADV_CAST_1", "FWADV_CAST_2", "FWADV_CAST_3", "FWADV_CAST_NEWTYPE", "FWADV_CAST_4", "FWADV_MAG_5",
 		{ "FWADV_CAST_6", maxLvl = 20 }, "FWADV_MAG_7" } },
 	-- Priest: no swords, axes or two-handed maces (SkillRaceClassInfo 71091). Wand Specialization in Discipline (2 points,
 	-- +25%); "some levelling guides take it first". Healing line adds ~1/3 as much damage (the line shows both numbers).
-	PRIEST = { lines = { "FWADV_CAST_1", "FWADV_CAST_2", "FWADV_CAST_3", "FWADV_CAST_4", "FWADV_PRI_5",
+	PRIEST = { lines = { "FWADV_CAST_1", "FWADV_CAST_2", "FWADV_CAST_3", "FWADV_CAST_NEWTYPE", "FWADV_CAST_4", "FWADV_PRI_5",
 		{ "FWADV_CAST_6", maxLvl = 20 }, "FWADV_PRI_7" } },
 	-- Warlock: no wand talent in tree 1116 (DB2). Create Firestone 6366 (level 28) and Create Spellstone 2362 (level 36)
 	-- put the stone on the weapon (SpellLevels, GEMETEN); Life Tap 1454 scales with Spirit, not spell damage (research).
-	WARLOCK = { lines = { "FWADV_CAST_1", "FWADV_CAST_2", "FWADV_CAST_3", "FWADV_CAST_4", "FWADV_WLK_5",
+	WARLOCK = { lines = { "FWADV_CAST_1", "FWADV_CAST_2", "FWADV_CAST_3", "FWADV_CAST_NEWTYPE", "FWADV_CAST_4", "FWADV_WLK_5",
 		{ "FWADV_CAST_6", maxLvl = 20 }, "FWADV_WLK_7" } },
-	SHAMAN = { lines = { "FWADV_SHA_1", "FWADV_SHA_2", "FWADV_SHA_3", "FWADV_SHA_4", "FWADV_SHA_5", "FWADV_SHA_6",
+	SHAMAN = { lines = { "FWADV_SHA_1", "FWADV_NEWTYPE", "FWADV_SHA_2", "FWADV_SHA_3", "FWADV_SHA_4", "FWADV_SHA_5", "FWADV_SHA_6",
 		"FWADV_SHA_7", "FWADV_SHA_8" }, learn = { "staff", "mace2", "axe2" } },
 }
 ns.FOREVER_WEAPON_ADVICE_LINES = CLASS_LINES -- the offline check reads it
@@ -519,6 +525,7 @@ function ns.ForeverWeaponAdvice()
 	local kinds = { SubName({ 2, 10 }, "Staves"), SubName({ 2, 5 }, "Two-Handed Maces"),
 		ns:L("FWADV_FROMLVL_FMT"):format(SubName({ 2, 6 }, "Polearms"), 20) }
 	Add(ns:L("FWADV_TWOHAND_FMT"):format("**" .. dps .. "**", table.concat(kinds, ", ")))
+	Add(Tokens(ns:L("FWADV_DRU_NEWTYPE"))) -- 3 Dec 2026, see the note above PALADIN in CLASS_LINES
 	if lvl >= 20 then
 		Add(ns:L("FWADV_STATS_FMT"):format(str, ap, agi, cat, ap, dps))
 	else

@@ -21,6 +21,9 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
   BiS kiest om stats; Weaponmaster 20 Arms-punten; tanken met schild = soort maakt niet uit). 7 talen (vertaling door
   mh-writer, niet door een moedertaalspreker nagekeken). class_check 0 FOUT (59 NAKIJKEN, allemaal bestaande C10-rolregels).
   Wacht op Robs test (TESTLIJST 3 dec). Releasepoort: controleronde op deze twee regels vóór de volgende release.
+- Zelfde regel voor alle classes: FWADV_NEWTYPE / _HUN_ / _CAST_ / _DRU_NEWTYPE (A+B per groep, eens; zie IDEEEN).
+  Ook die gaan mee in de controleronde vóór de release.
+- Stapel d + Dampen Magic: A+B klaar, samengevoegd in scratchpad `d_merge.md` (21 eens, 15 eens-nee, 10 twijfel).
 
 ✅ **Rob: CF-description plakken — GEDAAN 30 nov (via Sparring)** — `CURSEFORGE_DESCRIPTION.md` is bijgewerkt voor
 5.14.0 (30 nov, op Robs vraag "is er een nieuwe description ??" via Sparring): What to press per klasse (Keep on, rij voor

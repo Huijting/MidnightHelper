@@ -33,6 +33,10 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   (eerst leren bij een weapon master, skill start op 1, max 5x level, lage skill = meer missers; eerst ophogen, oud wapen
   houden; BiS kiest om stats, niet om soort) en FWADV_WAR_7 aangevuld (Weaponmaster = 20 Arms-punten; tanken met schild:
   soort maakt niet uit). 7 talen. Weggelaten: tweehander tot Revenge (level 14), niet dubbel gemeten.
+- Daarna voor ALLE classes (Rob via Sparring: *"we kunnen gewoon alles gaan doen"*, hele soort): FWADV_NEWTYPE (Rogue,
+  Paladin, Shaman), FWADV_HUN_NEWTYPE (bows/guns/crossbows elk eigen skill), FWADV_CAST_NEWTYPE (Mage/Priest/Warlock: eerst
+  leren, maar je slaat er bijna nooit mee), FWADV_DRU_NEWTYPE (in Bear/Cat telt de eigen form-skill, alleen damage per
+  second). A (Sonnet) + B (Opus) per groep, eens. Niet genoemd: wand-skill (niet gemeten), Intellect-regel. GEBOUWD 3 dec.
 
 ### Forever: dekkingsgaten uitleggen, per klasse (2 dec) — ✅ JA (Rob: "Begin nu maar met het testen." en "ja, maak ze maar af"), BEZIG
 - Werkwijze: ronde A mh-research op Sonnet, ronde B Opus los, dan B over A; alleen A+B-feiten. Volgorde Mage (GEBOUWD

@@ -32,6 +32,8 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
   vijanden, en een BiS-lijst kiest om stats, niet om de soort. Leest het goed en beantwoordt het je mace-vraag?
 - [ ] Dezelfde pagina, regel "**Weapon type:**": aan het eind staat nu dat Weaponmaster 20 punten in Arms vraagt, en dat
   bij tanken met een schild in Protection de soort wapen niet uitmaakt.
+- [ ] Andere class (bv. Hunter, Mage of Druid) → "Which weapon?": ook daar een regel "**New weapon type?**" (Hunter:
+  "New ranged weapon type?"). Bij de Druid noemt hij Bear Form en Cat Form met de namen van je client.
 
 ## 2 dec (vóór de tag 5.16.0) — Keep on in een gevecht + wapen-check (`/reload`)
 
