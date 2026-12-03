@@ -25,6 +25,26 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 3 dec (avond) — MIDNIGHT december-events in "In the game now" + FOREVER kosten in Skill up (`/reload`)
+
+Midnight, december-events (GameNews.lua). Ze staan er pas een week vóór het event, dus nu nog niet te zien.
+- [ ] Typ `/mh news`. Onderaan staan drie nieuwe regels: `ev_delves_dec26`, `ev_middungeon_dec26` en
+      `ev_winterveil_26`. Elk staat op "hidden — shows from …". Op een EU-realm: Delves vanaf 9 dec, Dungeon vanaf 16 dec,
+      Winter Veil vanaf 8 dec.
+- [ ] Vanaf 8 dec (Winter Veil) en 9 dec (Delves) op de pagina "This Week" bovenaan, in het oranje blok "In the game now":
+      **"Delves Bonus Event, Dec 16 to Dec 23: delves and The Labyrinth of Kindo'jan give more rewards."** De knop
+      "News" wordt weer oranje. Na het event verdwijnt de regel vanzelf.
+- [ ] Zelfde in een andere taal (als je een tweede client hebt): de eventnaam is die van het spel, bv. Duits
+      "Bonusereignis: Tiefen".
+
+Forever, kosten in Skill up (ForeverSkillup.lua).
+- [ ] `/mh skillup`, kies een beroep waarvoor je iets mist. Achter elk ingrediënt dat je mist staat nu bv. **"about 50c
+      (vendor)"**, of "(auction house, from Auctionator)", of grijs "no price".
+- [ ] Onder de lijst: **"Buying the rest costs about …"**. Mist er een prijs, dan staat erbij "plus 1 item(s) without a
+      price".
+- [ ] Een verkoopbaar ding (bv. Coarse Thread): de prijs klopt met wat de vendor vraagt (kan iets lager zijn met
+      reputatiekorting). Een kruid of erts: alleen een prijs als Auctionator de veiling al eens gescand heeft.
+
 ## 3 dec (later) — FOREVER stapel d: nieuwe "When needed"-regels + Dampen Magic (`/reload`)
 
 Waar: het Forever-paneel "What to press" → kopje "When needed". Een regel verschijnt alleen als je de spell al kent.

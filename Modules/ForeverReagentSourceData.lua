@@ -149,6 +149,18 @@ ns.REAGENT_SOLD_BY = {
 	[8343] = { 3367, 4561, 4897, 5817, 8363 }, -- Heavy Silken Thread
 	[8925] = { 2381, 3367, 4229, 4561, 4775, 5817, 8363 }, -- Crystal Vial
 }
+-- 3 Dec 2026 (Rob via sparring: "Doe alle vijf stappen maar"; IDEEEN "Forever beroepen (1): geld"): vendor price of the
+-- items above, { BuyPrice in copper, VendorStackCount } = GEMETEN in DB2 ItemSparse, Forever 1.60.1.71139. Price per
+-- item = BuyPrice / VendorStackCount (27 Nov: 9 of 9 equal to Rob's Auctionator vendor cache). AFGELEID: a reputation
+-- discount can make it a little cheaper, so the window says "about".
+ns.REAGENT_VENDOR_PRICE = {
+	[2320] = { 10, 1 }, [2321] = { 100, 1 }, [2324] = { 25, 1 }, [2325] = { 1000, 1 }, [2604] = { 50, 1 },
+	[2605] = { 100, 1 }, [2678] = { 10, 5 }, [2692] = { 40, 1 }, [2880] = { 100, 1 }, [3371] = { 20, 5 },
+	[3372] = { 200, 5 }, [3466] = { 2000, 1 }, [3713] = { 160, 1 }, [3857] = { 500, 1 }, [4289] = { 50, 1 },
+	[4291] = { 500, 1 }, [4340] = { 350, 1 }, [4341] = { 500, 1 }, [4342] = { 2500, 1 }, [4399] = { 200, 1 },
+	[4400] = { 2000, 1 }, [4536] = { 25, 5 }, [6217] = { 124, 1 }, [6260] = { 50, 1 }, [6530] = { 100, 1 },
+	[8343] = { 2000, 1 }, [8925] = { 2500, 5 },
+}
 -- [item] = monsters drop it
 ns.REAGENT_DROPS = {
 	[723] = true, -- Goretusk Liver

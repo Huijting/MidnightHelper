@@ -1929,6 +1929,13 @@ for k, v in pairs({
 	FSKILL_MAKE_NEEDS_FMT = "нужно: %s",
 	FSKILL_MAKE_PART_FMT = "%d × %s, у вас %d",
 	FSKILL_SHOP_DONE = "У вас есть всё для следующего шага.",
+	-- 3 Dec 2026: what the rest of the step costs (ForeverSkillup.lua).
+	FSKILL_COST_ROW_FMT = "около %s (%s)",
+	FSKILL_COST_VENDOR = "торговец",
+	FSKILL_COST_AH = "Аукционный дом, по данным Auctionator",
+	FSKILL_COST_NONE = "нет цены",
+	FSKILL_COST_TOTAL_FMT = "Докупить остальное стоит около %s.",
+	FSKILL_COST_TOTAL_PART_FMT = "Докупить остальное стоит около %s, плюс предметов без цены: %d.",
 	FSKILL_MAXED_FMT = "Вы на пределе своего ранга (%d). Учитель обучит следующему рангу.",
 	FSKILL_GATHER_NOW_FMT = "С навыком %d: %s, зона %s (с уровня %d).",
 	FSKILL_GATHER_NEXT_FMT = "С навыка %d: %s, зона %s (с уровня %d).",

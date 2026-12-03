@@ -15,6 +15,19 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    noodknoppen) blijven `mh-research` (Opus). Geef helpers alleen de bestanden/regels die ze nodig hebben, nooit
    "lees alles".
 
+## ▶▶▶ 3 dec avond (Bouwchat 03-12 (2)): vijf klussen van Rob (via Sparring: *"Doe alle vijf stappen maar"*)
+
+- ✅ 1 December-events: `GameNews.lua` kreeg `starts` + `lead` + `days`; drie meldingen (Delves Bonus, Midnight Dungeon
+  Event, Winter Veil), een week vooraf tot het einde. GEMETEN in live Holidays 12.1.7.71263 (rijen 1559/1560, 1802/1803,
+  141). Uren in UTC AFGELEID. Nieuwe keys NEWS_DATE_FMT, NEWS_MON_12/1, NEWS_EV_*_FMT (8 talen + esMX). `{lab}` =
+  DELVE_NAME_LABYRINTH (fr/es/pt: met eigen hoofdletter-lidwoord, klein stijlpuntje).
+- ❌ 2 Prospecting/Milling: bestaat niet in Forever (GEMETEN 71139). Niets gebouwd.
+- ✅ 3 Geld: kosten per ingrediënt + totaal in Skill up "Next step" (`ns.REAGENT_VENDOR_PRICE` in
+  ForeverReagentSourceData.lua, anders Auctionator.API.v1.GetAuctionPriceByItemID, anders "no price"). FSKILL_COST_*.
+- ✅ 4 Alt-tooltip gear: was al gebouwd op 25 nov (AltProfTip.lua); alleen de IDEEEN-kop was oud.
+- ⏳ 5 Midnight "eerste blik": ontwerpkeuzes liggen bij Rob (via Sparring). Nog niets gebouwd.
+- Test: TESTLIJST "3 dec (avond)", `/reload`.
+
 ## ▶▶▶ 3 dec (Bouwchat 03-12)
 
 - Helpers: `mh-research-a` nieuw (Sonnet/high); `tips-xhigh` kreeg model opus; mh-research, mh-research-a en tips-xhigh

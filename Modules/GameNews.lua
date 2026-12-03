@@ -43,6 +43,26 @@ ns.GAME_NEWS = {
 	{ id = "voidcore", key = "NEWS_VOIDCORE_BUG", minLevel = 90, ends = { default = RECHECK_4_NOV } },
 	--- Valeera takes more damage than intended (12.1.5 Known Issues, topic 2381312, 16 Oct 2026).
 	{ id = "valeera", key = "NEWS_VALEERA_DAMAGE", ends = { default = RECHECK_4_NOV } },
+
+	--- 3 Dec 2026, December events (Rob via sparring: "Doe alle vijf stappen maar"; IDEEEN "Midnight-spelers tevreden
+	--- houden" point 3). MEASURED that day in the LIVE client data (wago Holidays, build 12.1.7.71263):
+	---   Delves Bonus Event (HolidayNames 442): row 1559 (region 961 = Americas) 2026-12-15 07:00, row 1560 (region 4 =
+	---     Europe) 2026-12-16 05:00, 167 hours. Description 467: delves and The Labyrinth of Kindo'jan give more rewards.
+	---   Midnight Dungeon Event (459): row 1802 2026-12-22 07:00, row 1803 2026-12-23 05:00, 167 hours. Description 510:
+	---     the final boss of each Midnight dungeon gives an extra item.
+	---   Feast of Winter Veil (14): row 141, every year 15 Dec 10:00 realm time, 432 hours (= 2 Jan 10:00).
+	--- AFGELEID: the hours as UTC (Americas 07:00 Pacific = 15:00 UTC, Europe 05:00 CET = 04:00 UTC, the holiday
+	--- 10:00 realm time). Only the shown dates matter to the player; a few hours off at the edges is harmless.
+	--- starts + lead: the note appears `lead` seconds before the start ("from … to …"), and goes at the end.
+	{ id = "ev_delves_dec26", key = "NEWS_EV_DELVES_FMT", lead = 7 * 86400,
+		starts = { default = 1797393600, [1] = 1797346800 }, ends = { default = 1797994800, [1] = 1797948000 },
+		days = { default = { 16, 12, 23, 12 }, [1] = { 15, 12, 22, 12 } } },
+	{ id = "ev_middungeon_dec26", key = "NEWS_EV_MIDDUNGEON_FMT", lead = 7 * 86400,
+		starts = { default = 1797998400, [1] = 1797951600 }, ends = { default = 1798599600, [1] = 1798552800 },
+		days = { default = { 23, 12, 30, 12 }, [1] = { 22, 12, 29, 12 } } },
+	{ id = "ev_winterveil_26", key = "NEWS_EV_WINTERVEIL_FMT", lead = 7 * 86400,
+		starts = { default = 1797325200, [1] = 1797357600 }, ends = { default = 1798880400, [1] = 1798912800 },
+		days = { default = { 15, 12, 2, 1 } } },
 }
 
 local function DB()
@@ -78,6 +98,11 @@ local function EndFor(item)
 	return e[Region()] or e.default
 end
 
+local function StartFor(item)
+	local s = item.starts
+	return s and (s[Region()] or s.default) or nil
+end
+
 --- @return boolean show, string reason, number|nil daysLeft
 local function Decide(item)
 	local now, ends = Now(), EndFor(item)
@@ -87,6 +112,10 @@ local function Decide(item)
 	if now >= ends then
 		return false, "ended " .. date("!%Y-%m-%d %H:%M UTC", ends), nil
 	end
+	local starts = StartFor(item)
+	if starts and now < starts - (item.lead or 0) then
+		return false, "shows from " .. date("!%Y-%m-%d %H:%M UTC", starts - (item.lead or 0)), nil
+	end
 	local level = UnitLevel and UnitLevel("player") or 0
 	if item.minLevel and level < item.minLevel then
 		return false, ("level %d < %d"):format(level, item.minLevel), nil
@@ -94,8 +123,18 @@ local function Decide(item)
 	return true, "until " .. date("!%Y-%m-%d %H:%M UTC", ends), math.ceil((ends - now) / 86400)
 end
 
+--- "16 Dec" in the player's language: NEWS_DATE_FMT holds {d} and {m}, so each pack picks its own order.
+local function DayText(d, m)
+	return (ns:L("NEWS_DATE_FMT"):gsub("{d}", tostring(d)):gsub("{m}", ns:L("NEWS_MON_" .. m)))
+end
+
 local function TextFor(item, days)
 	local text = ns:L(item.key)
+	if item.days then
+		local dd = item.days[Region()] or item.days.default
+		-- {lab}: the Labyrinth's client name from the delve list (DELVE_NAME_LABYRINTH, measured per pack).
+		return (text:format(DayText(dd[1], dd[2]), DayText(dd[3], dd[4])):gsub("{lab}", ns:L("DELVE_NAME_LABYRINTH")))
+	end
 	if text:find("%%d") then
 		text = text:format(days or 1)
 	end

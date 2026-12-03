@@ -4035,6 +4035,13 @@ ns._mhLocales.enUS = {
 	NEWS_FABLED_KINDOJAN_FMT = "Fabled Kindo'jan (Labyrinth, Tier 11, without other players; Valeera may join): extended by Blizzard, %d day(s) left. Gives a title. The same kill also gives the mount Loa-Blessed Wayfarer, and that one stays until the end of Season 2.",
 	NEWS_VOIDCORE_BUG = "Nebulous Voidcore: does your season maximum jump strangely? That is a known Blizzard bug, a fix is coming.",
 	NEWS_VALEERA_DAMAGE = "Valeera takes more damage than intended right now (known Blizzard issue). Keep an eye on her health in hard delves.",
+	-- 3 Dec 2026: December events (GameNews.lua; dates and Blizzard's descriptions measured in Holidays 12.1.7.71263).
+	NEWS_DATE_FMT = "{m} {d}",
+	NEWS_MON_12 = "Dec",
+	NEWS_MON_1 = "Jan",
+	NEWS_EV_DELVES_FMT = "Delves Bonus Event, %s to %s: delves and {lab} give more rewards.",
+	NEWS_EV_MIDDUNGEON_FMT = "Midnight Dungeon Event, %s to %s: the last boss of every Midnight dungeon gives an extra item.",
+	NEWS_EV_WINTERVEIL_FMT = "Feast of Winter Veil, %s to %s: Greatfather Winter visits Ironforge and Orgrimmar.",
 	-- Baby steps for gear (Rob for Carola, 19 Oct 2026). Facts: docs/GEARING_FACTS_2026-10-19.md.
 	CODEX_GEARSTEPS_TITLE = "Why does my gear not go up? In small steps",
 	CODEX_GEARSTEPS_BODY = "|cffffcc00Your gear gets better in two ways: you get a better item, or you make an item you already have stronger with crests.|r Both need the right steps. Here they are, one at a time. |cffffffff/mh gear|r shows your own items next to these steps.|n|n|cffffff78Step 1 — Look at your item|r|n• Hover an item on your character. Under its name it says a word and two numbers, for example |cffffffffChampion 2/6|r.|n• The word is the |cffffffffkind|r of item. From low to high: Adventurer, Veteran, Champion, Hero, Myth.|n• 2/6 means step 2 of 6. This item can still get 4 steps stronger.|n|n|cffffff78Step 2 — Crests make an item stronger|r|n• Every kind of item has its own crest. A Champion item needs |cffffffffChampion Mistcrests|r, a Hero item needs Hero Mistcrests. You cannot mix them.|n• One step costs |cffffffff20 crests|r and a little gold. From 1/6 to 6/6 is 5 steps, so 100 crests.|n• Where: |cffffffffCuzolth|r in Silvermoon. Talk to him, put the item in, click the button.|n• Did you have a stronger item in this slot before? Then the step is cheaper or free. The game tells you.|n|n|cffffff78Step 3 — Which crest comes from where|r|n• Delve tier 1, 2 and 3: no crests.|n• Delve tier 4: Adventurer.|n• Delve tier 5 and 6: Veteran.|n• Delve tier 7 to 10: Champion.|n• Delve tier 11: Hero.|n• Hero also comes from Heroic raid and Mythic+ +4 to +8. Myth only from Mythic raid and Mythic+ +9 and higher.|n• Not sure? Open your Currency tab and hover a crest: the game lists where it comes from.|n|n|cffffff78Step 4 — Better items from delves: bring a key|r|n• This is the big one. |cffffffffWithout a Restored Coffer Key, a delve gives almost no real gear.|r Use the key on the big chest at the end of a |cffffffffBountiful|r delve (hover a delve on the map: it says Bountiful).|n• 100 Coffer Key Shards make 1 key. Shards come from delves and weekly quests.|n• From tier 8, that chest gives Champion items (item level 295).|n|n|cffffff78Step 5 — The Great Vault, once a week|r|n• Every delve you finish this week counts. 2 delves open the first choice, 4 the second, 8 the third.|n• The tier counts too: from |cffffffffdelve tier 8|r the vault gives a |cffffffffHero|r item (305). Lower tiers give lower items.|n• After the weekly reset, go to the Great Vault (in Silvermoon) and pick one.|n|n|cffffff78Step 6 — Go one tier higher when you can|r|n• Guides say item level |cffffffffabout 290 is enough for tier 8|r, and about 309 for tier 11. The game does not stop you below that; it just hurts more.|n• Your item level: press C, it is the number at the top.|n|n|cffffcc00Good news:|r from the week of 20 October there is no crest limit any more (Blizzard). Before that you could earn only so many each week.|n|n|cffffff78In short|r|n1. Bountiful delves with a key, on tier 8 if you can.|n2. 8 delves on tier 8 each week, then open the vault.|n3. Spend each crest on its own kind of item.|n4. |cffffffff/mh gear|r tells you what you can upgrade right now.",
@@ -6193,6 +6200,13 @@ ns._mhLocales.enUS = {
 	FSKILL_MAKE_NEEDS_FMT = "needs %s",
 	FSKILL_MAKE_PART_FMT = "%d %s, you have %d",
 	FSKILL_SHOP_DONE = "You have everything for the next step.",
+	-- 3 Dec 2026: what the rest of the step costs (ForeverSkillup.lua UnitPrice).
+	FSKILL_COST_ROW_FMT = "about %s (%s)",
+	FSKILL_COST_VENDOR = "vendor",
+	FSKILL_COST_AH = "auction house, from Auctionator",
+	FSKILL_COST_NONE = "no price",
+	FSKILL_COST_TOTAL_FMT = "Buying the rest costs about %s.",
+	FSKILL_COST_TOTAL_PART_FMT = "Buying the rest costs about %s, plus %d item(s) without a price.",
 	FSKILL_MAXED_FMT = "You are at the top of your rank (%d). Your trainer teaches the next rank.",
 	-- 1 Dec 2026: Skill up for Mining, Herbalism, Skinning and Fishing (ForeverSkillup.lua GatherText).
 	FSKILL_GATHER_NOW_FMT = "With your skill %d: %s in %s (from level %d).",

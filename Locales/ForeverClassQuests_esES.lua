@@ -756,6 +756,13 @@ for k, v in pairs({
 	FSKILL_MAKE_NEEDS_FMT = "necesitas %s",
 	FSKILL_MAKE_PART_FMT = "%d %s, tienes %d",
 	FSKILL_SHOP_DONE = "Tienes todo para el siguiente paso.",
+	-- 3 Dec 2026: what the rest of the step costs (ForeverSkillup.lua).
+	FSKILL_COST_ROW_FMT = "unos %s (%s)",
+	FSKILL_COST_VENDOR = "vendedor",
+	FSKILL_COST_AH = "Casa de subastas, según Auctionator",
+	FSKILL_COST_NONE = "sin precio",
+	FSKILL_COST_TOTAL_FMT = "Comprar el resto cuesta unos %s.",
+	FSKILL_COST_TOTAL_PART_FMT = "Comprar el resto cuesta unos %s, más %d objeto(s) sin precio.",
 	FSKILL_MAXED_FMT = "Estás en el máximo de tu rango (%d). Tu instructor te enseña el siguiente rango.",
 	FSKILL_GATHER_NOW_FMT = "Con tu habilidad %d: %s en %s (desde el nivel %d).",
 	FSKILL_GATHER_NEXT_FMT = "Desde habilidad %d: %s en %s (desde el nivel %d).",

@@ -966,6 +966,49 @@ local function LearnLines(key, skill)
 	return out, first
 end
 
+--- 3 Dec 2026 (Rob via sparring: "Doe alle vijf stappen maar"; IDEEEN "Forever beroepen (1): geld", the smallest
+--- honest version): what the part of a step you still have to buy costs. Vendor price first (ns.REAGENT_VENDOR_PRICE:
+--- DB2, only items MH knows a vendor sells), else Auctionator's last scanned auction price through its public API
+--- (Auctionator.API.v1.GetAuctionPriceByItemID; we copy nothing from Auctionator), else "no price". Auctionator's own
+--- "To craft/Profit" sits in the profession window; this sits in MH's Skill up window, so the two do not overlap.
+local function UnitPrice(item)
+	local v = ns.REAGENT_VENDOR_PRICE and ns.REAGENT_VENDOR_PRICE[item]
+	if v then
+		return v[1] / v[2], "vendor"
+	end
+	local api = _G.Auctionator and _G.Auctionator.API and _G.Auctionator.API.v1
+	if api and api.GetAuctionPriceByItemID then
+		local ok, p = pcall(api.GetAuctionPriceByItemID, "MidnightHelper", item)
+		if ok and type(p) == "number" and p > 0 then
+			return p, "ah"
+		end
+	end
+	return nil
+end
+ns.ForeverSkillupUnitPrice = UnitPrice -- for the offline check
+
+local function Money(c)
+	c = math.floor(c + 0.5)
+	if C_CurrencyInfo and C_CurrencyInfo.GetCoinTextureString then
+		local ok, s = pcall(C_CurrencyInfo.GetCoinTextureString, c)
+		if ok and type(s) == "string" and s ~= "" then
+			return s
+		end
+	end
+	local g, s, cc = math.floor(c / 10000), math.floor((c % 10000) / 100), c % 100
+	local out = {}
+	if g > 0 then
+		out[#out + 1] = g .. "g"
+	end
+	if s > 0 then
+		out[#out + 1] = s .. "s"
+	end
+	if cc > 0 or #out == 0 then
+		out[#out + 1] = cc .. "c"
+	end
+	return table.concat(out, " ")
+end
+
 --- The text for one profession.
 local planSeller -- the seller of the first ingredient you are short of (the window's arrow button), or nil
 local function PlanText(key, mine)
@@ -1021,6 +1064,7 @@ local function PlanText(key, mine)
 		add(" ")
 		add("|cffffcc66" .. ns:L("FSKILL_SHOP") .. "|r")
 		local all = true
+		local costTotal, noPrice = 0, 0
 		for _, rg in ipairs(step.r.r) do
 			local need, have = rg[2] * step.crafts, Count(rg[1])
 			local line = ns:L("FSKILL_SHOP_ROW_FMT"):format(ItemLink(rg[1]), need, have)
@@ -1028,6 +1072,17 @@ local function PlanText(key, mine)
 			if have < need then
 				all = false
 				line = line .. "  |cffff7f7f" .. ns:L("FSKILL_SHOP_MORE_FMT"):format(need - have) .. "|r"
+				-- 3 Dec 2026: what that costs (UnitPrice above).
+				local p, src = UnitPrice(rg[1])
+				if p then
+					local cost = p * (need - have)
+					costTotal = costTotal + cost
+					line = line .. "  |cffffd100" .. ns:L("FSKILL_COST_ROW_FMT"):format(Money(cost),
+						ns:L(src == "vendor" and "FSKILL_COST_VENDOR" or "FSKILL_COST_AH")) .. "|r"
+				else
+					noPrice = noPrice + 1
+					line = line .. "  |cff9d9d9d" .. ns:L("FSKILL_COST_NONE") .. "|r"
+				end
 				first, needs = MakeFirst(key, rg[1], need - have)
 			else
 				line = line .. "  |cff40ff40" .. ns:L("FSKILL_SHOP_OK") .. "|r"
@@ -1048,6 +1103,9 @@ local function PlanText(key, mine)
 		end
 		if all then
 			add("  " .. ns:L("FSKILL_SHOP_DONE"))
+		elseif costTotal > 0 then
+			add("  |cffffd100" .. (noPrice > 0 and ns:L("FSKILL_COST_TOTAL_PART_FMT"):format(Money(costTotal), noPrice)
+				or ns:L("FSKILL_COST_TOTAL_FMT"):format(Money(costTotal))) .. "|r")
 		end
 	end
 	for _, s in ipairs(learn) do

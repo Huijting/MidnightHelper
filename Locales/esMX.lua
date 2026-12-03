@@ -437,6 +437,9 @@ for k, v in pairs({
 	NEWS_FABLED_KINDOJAN_FMT = "Célebre déjenmelo a mí: Kindo'jan (laberinto, nivel 11, sin otros jugadores; Valeera puede ir) — Blizzard lo amplió, quedan %d día(s). Da un título. La misma victoria también da la montura Caminante bendecido por los loa, y esa sigue disponible hasta el final de la temporada 2.",
 	NEWS_VOIDCORE_BUG = "Núcleo del Vacío nebuloso: ¿tu máximo de temporada salta de forma rara? Es un error conocido de Blizzard, ya viene una corrección.",
 	NEWS_VALEERA_DAMAGE = "Valeera recibe ahora más daño del previsto (problema conocido de Blizzard). Vigila su salud en los abismos difíciles.",
+	-- 3 Dec 2026: December events (GameNews.lua)
+	NEWS_EV_DELVES_FMT = "Evento de bonificación de abismos, del %s al %s: {lab} y los abismos dan más recompensas.",
+	NEWS_EV_MIDDUNGEON_FMT = "Evento de calabozos de Midnight, del %s al %s: el último jefe de cada calabozo de Midnight da un objeto extra.",
 	CMDLIST_BOSSCARD = "Fichas de jefe: una lista de todos los jefes del Laberinto; haz clic en uno para abrir una ventanita solo con sus consejos. Añade un nombre (/mh bosscard cynthra) para abrir una directamente.",
 	DELVEBOSSCARD_OPEN_COACH = "Abrir el Entrenador de abismos",
 	DELVEBOSSCARD_NONE = "Aún no tenemos consejos para este jefe. El Entrenador de abismos tiene las tareas de la sala.",

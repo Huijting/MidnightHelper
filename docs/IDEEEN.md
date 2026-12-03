@@ -246,7 +246,13 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   recepten de voorkeur hebben.
 - Spel: F. Voor wie: N (AFGELEID).
 
-### Forever beroepen (1): geld — kosten per craft, veilingprijs, winst (wens van Rob, 27 nov) — 🔎 UITGEZOCHT, niets gebouwd
+### Forever beroepen (1): geld — kosten per craft, veilingprijs, winst (wens van Rob, 27 nov) — ✅ kleinste versie GEBOUWD 3 dec, wacht op test
+- 3 dec (Rob via Sparring: *"Doe alle vijf stappen maar"*): in Skill up, achter elk ingrediënt dat je mist, wat het kost:
+  vendorprijs (27 items, DB2 BuyPrice/VendorStackCount, `ns.REAGENT_VENDOR_PRICE`), anders Auctionators laatste
+  veilingprijs via zijn openbare API, anders "no price"; plus een totaalregel. Geen winst, niet in de hele route.
+  Dubbelt niet met Auctionators "To craft/Profit": dat staat in het beroepenvenster, dit in MH's eigen venster.
+  ⚠️ Auctionators map heeft een AGENTS.md die AI-helpers vraagt de code niet als voorbeeld te gebruiken: niets
+  overgenomen, alleen de openbare functie aangeroepen.
 - Bron: Rob via Sparring 27-11, letterlijk: *"zoek al de 4 opties goed uit en begin met 2"*. Was al geparkeerd als GROOT
   (Skill up, 20 nov: *"Het geld kunnen we inderdaad later bekijken."*).
 - Uitkomst (27 nov): Forever heeft de MODERNE veiling (C_AuctionHouse, ook ReplicateItems; GEMETEN in Blizzards
@@ -389,7 +395,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Gerepareerd: geplaatst = "This is the block as it is on your bars now."; niet geplaatst = de oude zin. 8 talen.
 - Spel: M + F. Voor wie: N + V (AFGELEID).
 
-### Tooltip: welke van je andere characters een recept of materiaal kan gebruiken (wens van Rob, 25 nov) — ✅ JA, stap 1 GEBOUWD 25 nov, wacht op test; stap 2 (gear) = eerst uitzoeken
+### Tooltip: welke van je andere characters een recept of materiaal kan gebruiken (wens van Rob, 25 nov) — ✅ JA, stap 1 GEBOUWD 25 nov, wacht op test; stap 2 (gear) ook GEBOUWD 25 nov (`AltProfTip.lua` Gear-deel; kop bijgewerkt 3 dec), wacht op test
 - Bron: Rob via Sparring 25-11, letterlijk: *"Kunnen wij dat niet hier vermelden in de tooltip, zodat ik weet naar wie
   ik het moet gaan sturen?"*, *"Eigenlijk wil ik het natuurlijk wel voor alles wat we eventueel kunnen versturen naar
   anderen."*; op het voorstel: *"Ja, dat klopt zo. Kun je het voor beide versies maken, Forever en Midnight?"*
@@ -470,7 +476,10 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   Tooltipregel als het kan. Schakelaar (aan) in de stille helpers + `/mh disenchant click on|off`.
 - Spel: F. Voor wie: N + V (AFGELEID).
 
-### Forever: Prospecting en Milling met dezelfde Ctrl+Shift+klik (wens van Rob, 25 nov) — LATER
+### Forever: Prospecting en Milling met dezelfde Ctrl+Shift+klik (wens van Rob, 25 nov) — ❌ KAN NIET: bestaat niet in Forever (gemeten 3 dec)
+- 3 dec, GEMETEN in Forever 1.60.1.71139 (DB2): SkillLine 755 (Jewelcrafting) en 773 (Inscription) bestaan niet, 171
+  Alchemy wel. SpellName Prospecting/Milling (31252/51005, en op naam): 0 rijen; Disenchant 13262 in dezelfde run wel.
+  Dus niets gebouwd. Komen die beroepen ooit in Forever, dan opnieuw meten.
 - Bron: Rob via Sparring 25-11, letterlijk: *"En dan kunnen we prospecting en mailing later kijken. Want het hoort er wel
   bij. Hoewel ik het niet heb, maar het hoort er wel bij."* (Willow: mailing = Milling.)
 - Idee: hetzelfde vakje-knopje, maar met de spell die bij het item past (erts → Prospecting, kruiden → Milling). Eerst
@@ -592,6 +601,10 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   verderop (gepauzeerd 18 nov, proefplaatje 2d25d45). Staat nu ook op ja, later.
 - 3. **December-events in de weekplanning**: Delves Bonus Event wo 16 dec, Winter Veil vanaf 15 dec, Midnight Dungeon
   Event wo 23 dec (draaiboek, punt 9 in de tabel; data uit de testdata, nog niet live gezien).
+  - ✅ GEBOUWD 3 dec (Rob via Sparring: *"Doe alle vijf stappen maar"*). Opnieuw GEMETEN in de LIVE data (Holidays,
+    12.1.7.71263): Delves Bonus 15 dec (VS) / 16 dec (EU), 167 uur; Midnight Dungeon Event 22/23 dec, 167 uur; Winter Veil
+    15 dec 10:00 tot 2 jan. Namen per taal uit HolidayNames. In `GameNews.lua` ("In the game now" bovenaan This Week),
+    vanaf een week vooraf tot het einde; `/mh news` zegt waarom verborgen. Wacht op test (TESTLIJST 3 dec avond).
 - Spel: M. Voor wie: N + V (AFGELEID). Site: pas na bouw en release.
 
 ### Platynator-pagina weg vóór 5.8.0 (22 nov) — ✅ AF: gebouwd + getest (Rob: "midnight goed tekst goed")
