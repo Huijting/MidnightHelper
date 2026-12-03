@@ -30,8 +30,9 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 3 dec 2026 — RELEASE 5.17.0 (Midnight: nieuwe eerste pagina "Overview" + Talebound-uitleg + december-events; Forever: wapensoort, When needed, kosten in Skill up)
 - Tag + commit:   v5.17.0 / bc62c6e (run 47151931217 groen, 16:33-16:37Z; GitHub-release met beide zips GEMETEN)
-- Status:         getagd en geüpload; CF-API toonde om 16:53Z nog geen 5.17.0-bestanden (waarschijnlijk CF-keuring,
-                  AFGELEID). Zet "staat op CurseForge" pas als de file-id's te zien zijn.
+- Status:         getagd en geüpload; CF zegt "Processing" (Rob, CF → Files). CF-API toonde om 16:53Z, 17:12Z en
+                  17:22Z nog geen 5.17.0-bestanden. Zet "staat op CurseForge" pas als de file-id's te zien zijn
+                  (4 dec nameten).
 - Mag op de site: ja zodra "staat op CurseForge" (Rob via Sparring 03-12: "go"; getest door Rob: "Volgens mij ziet het er
                   allemaal goed uit")
 - Speler ziet:    MH opent op een nieuwe pagina met vijf kaarten (Wat doe ik nu, Great Vault, Delves, Deze week in het

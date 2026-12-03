@@ -15,6 +15,16 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    noodknoppen) blijven `mh-research` (Opus). Geef helpers alleen de bestanden/regels die ze nodig hebben, nooit
    "lees alles".
 
+## ▶▶▶ VOOR MORGEN (4 dec) — eerst doen
+
+1. **CF nameten voor 5.17.0.** Rob zag op CF → Files 3 dec letterlijk *"Processing"*. CF-API toonde om 16:53Z, 17:12Z
+   en 17:22Z nog géén 5.17.0-bestanden (GEMETEN; nieuwste = 5.16.0, 9977688/9977615). Staan ze er (2 zips, Midnight +
+   forever)? Noteer file-id's + gameVersions, zet SITE_SEIN op "staat op CurseForge", meld Sparring. Staat het na een
+   nacht nog op Processing of is het weg: Rob laten kijken / upload nakijken (run 47151931217 was groen).
+2. **Rob: CURSEFORGE_DESCRIPTION.md op CF plakken** (Overview, wapensoort, Skill up kosten).
+3. **dae741f wacht op Robs test** (ranged-tooltip, /reload; TESTLIJST "3 dec (na 5.17.0)"). Op main, niet in 5.17.0.
+4. Rob testen ook TESTLIJST "3 dec (nacht)" (7 punten controleronde).
+
 ## ▶▶▶ 3 dec nacht: RELEASE 5.17.0 (Rob via Sparring 03-12, letterlijk: *"go"*)
 
 - Gewone release, geen beta. Tekst = het voorstel dat Rob zag + één herstart-zin (nieuw bestand MidnightOverview.lua).
