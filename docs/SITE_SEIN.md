@@ -30,9 +30,8 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 3 dec 2026 — RELEASE 5.17.0 (Midnight: nieuwe eerste pagina "Overview" + Talebound-uitleg + december-events; Forever: wapensoort, When needed, kosten in Skill up)
 - Tag + commit:   v5.17.0 / bc62c6e (run 47151931217 groen, 16:33-16:37Z; GitHub-release met beide zips GEMETEN)
-- Status:         getagd en geüpload; CF zegt "Processing" (Rob, CF → Files). CF-API toonde om 16:53Z, 17:12Z en
-                  17:22Z nog geen 5.17.0-bestanden. Zet "staat op CurseForge" pas als de file-id's te zien zijn
-                  (4 dec nameten).
+- Status:         staat op CurseForge (GEMETEN, CF-API 3 dec avond): 10014075 MidnightHelper-v5.17.0.zip (12.0.7-12.1.7)
+                  en 10014116 MidnightHelper-v5.17.0-forever.zip (1.60.1), releaseType 1, goedgekeurd ~20:32Z.
 - Mag op de site: ja zodra "staat op CurseForge" (Rob via Sparring 03-12: "go"; getest door Rob: "Volgens mij ziet het er
                   allemaal goed uit")
 - Speler ziet:    MH opent op een nieuwe pagina met vijf kaarten (Wat doe ik nu, Great Vault, Delves, Deze week in het

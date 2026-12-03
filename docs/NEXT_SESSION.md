@@ -17,10 +17,8 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ VOOR MORGEN (4 dec) — eerst doen
 
-1. **CF nameten voor 5.17.0.** Rob zag op CF → Files 3 dec letterlijk *"Processing"*. CF-API toonde om 16:53Z, 17:12Z
-   en 17:22Z nog géén 5.17.0-bestanden (GEMETEN; nieuwste = 5.16.0, 9977688/9977615). Staan ze er (2 zips, Midnight +
-   forever)? Noteer file-id's + gameVersions, zet SITE_SEIN op "staat op CurseForge", meld Sparring. Staat het na een
-   nacht nog op Processing of is het weg: Rob laten kijken / upload nakijken (run 47151931217 was groen).
+1. ✅ **5.17.0 staat op CurseForge** (GEMETEN 3 dec avond, na ~4 uur "Processing"): 10014075 Midnight (12.0.7-12.1.7)
+   en 10014116 forever (1.60.1), releaseType 1. SITE_SEIN staat op "staat op CurseForge". Niets meer na te meten.
 2. **Rob: CURSEFORGE_DESCRIPTION.md op CF plakken** (Overview, wapensoort, Skill up kosten).
 3. **dae741f wacht op Robs test** (ranged-tooltip, /reload; TESTLIJST "3 dec (na 5.17.0)"). Op main, niet in 5.17.0.
 4. Rob testen ook TESTLIJST "3 dec (nacht)" (7 punten controleronde).
