@@ -51,7 +51,15 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Rest van a (CC + 9 andere): ✅ JA (Rob: "Ik volg jouw advies"), GEBOUWD 2 dec (13; Magma Totem niet). Test: TESTLIJST
   "2 dec (nacht, later)". Nog te kiezen: b en d.
 - Stapel b (Keep on): ✅ JA (Rob: "Begin maar met b"), GEBOUWD 2 dec: Moonkin Form, Divine Spirit, Instant Poison; de
-  rest bewust niet (situatie). Test: TESTLIJST "2 dec (nacht, laatst)". Open: stapel d; Dampen Magic als solo-optie?
+  rest bewust niet (situatie). Test: TESTLIJST "2 dec (nacht, laatst)".
+- Stapel d + Dampen Magic: ✅ JA (Rob via Sparring: *"we kunnen gewoon alles gaan doen"*), GEBOUWD 3 dec: 21 A+B-eens-
+  regels + Dampen Magic (alleen solo). 15 A+B-nee niet gebouwd (reden in scratchpad d_merge.md). Test: TESTLIJST
+  "3 dec (later)". 10 twijfels: ✅ Rob *"Uiteraard volg ik je advies"* → JA Cold Snap / Seal of Wisdom / Curse of
+  the Elements (GEBOUWD 3 dec); NEE Scare Beast, Viper Sting, Frostfire Bolt, Seal of Light, Distract, Totemic Call,
+  Curse of Weakness (reden: d_merge.md, A en B oneens of te klein).
+
+### Forever "Doe dit nu": geen item-tooltip op [Aantrekken] (bug van Rob, 3 dec) — ✅ JA (Rob via Sparring), GEBOUWD 3 dec, wacht op test
+- Rob: *"Ik wil hem alleen maar hebben bij het nieuwe gedeelte wat ik kan aantrekken."* Tooltip alleen op de itemnaam.
 
 ### Coreway-campagne: startplek + Folio stap 6 route (2 dec) — ✅ JA (Rob: "mee in deze release"), GEBOUWD 2 dec, wacht op test
 - Bron: Rob mat Shift-J → Suggested Content; Sparring 02-12 gaf de route (Zygor). Home: Lor'themar + Shift-J + routeknop;

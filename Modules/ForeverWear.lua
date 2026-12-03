@@ -280,19 +280,22 @@ function ns.ForeverWearLinkClick(link)
 	return false
 end
 
---- Hovering one of our links: the item's own tooltip for [Wear it], a short sentence for [Not this one].
+--- Hovering one of our links: nothing for [Wear it], a short sentence for [Not this one].
+--- 3 Dec 2026 (Rob via Sparring 03-12: "elke keer als ik op 'Aantrekken' sta, dan krijg ik ook de tooltip eroverheen.
+--- Dat is super irritant. Ik wil hem alleen maar hebben bij het nieuwe gedeelte wat ik kan aantrekken."): the item's
+--- tooltip only on the item name itself (a real item link in the same line, ForeverDoNow's OnHyperlinkEnter); the
+--- button says nothing. Returns true so the window does not fall back to SetHyperlink on our own link.
 function ns.ForeverWearLinkEnter(owner, link)
-	local what, n = tostring(link):match("^mhwear:(%a+):(%d+)$")
+	local what = tostring(link):match("^mhwear:(%a+):(%d+)$")
 	if not what or not GameTooltip then
 		return false
 	end
-	local e = list[tonumber(n)]
-	GameTooltip:SetOwner(owner, "ANCHOR_CURSOR")
-	if what == "wear" and e then
-		pcall(GameTooltip.SetHyperlink, GameTooltip, e.link)
-	else
-		GameTooltip:SetText(ns:L("FWEAR_SKIP_TIP"), 1, 1, 1, 1, true)
+	if what == "wear" then
+		GameTooltip:Hide()
+		return true
 	end
+	GameTooltip:SetOwner(owner, "ANCHOR_CURSOR")
+	GameTooltip:SetText(ns:L("FWEAR_SKIP_TIP"), 1, 1, 1, 1, true)
 	GameTooltip:Show()
 	return true
 end

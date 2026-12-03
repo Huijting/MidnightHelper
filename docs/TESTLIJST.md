@@ -25,6 +25,33 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 3 dec (later) — FOREVER stapel d: nieuwe "When needed"-regels + Dampen Magic (`/reload`)
+
+Waar: het Forever-paneel "What to press" → kopje "When needed". Een regel verschijnt alleen als je de spell al kent.
+- [ ] Mage (12+), ALLEEN (niet in een groep): regel "Alone against casters or elementals? Dampen Magic (…)". Ga in een
+  groep: de regel verdwijnt. Vanaf 20 ook "… Mana Shield (Z) takes the hits with mana …".
+- [ ] Warrior Protection (Defensive Stance), 18+: "A strong enemy hits you very hard? Disarm (V) …". In een groep, 26+:
+  "In a group: many enemies attack your friends at once? Challenging Shout …".
+- [ ] Druid als caster (Balance/Resto): Nature's Grasp (X) en vanaf 18 Hibernate. Als Cat (26+): Dash (R); in een
+  groep ook Cower (F). Als Bear in een groep (28+): Challenging Roar.
+- [ ] Hunter 28+: "An enemy leaves your pet and runs at you? Drop Frost Trap …" (key van je balk of "block D").
+- [ ] Paladin Retribution: Seal of the Crusader ("… then Judgement, then put your normal seal back"). Elke richting
+  22+: Seal of Justice; 24+: Turn Undead. Holy en Protection 50+: Holy Wrath.
+- [ ] Priest 20+: Fear Ward en Shackle Undead.
+- [ ] Rogue 16+, in een groep: Feint "lowers your threat". Alleen: geen Feint-regel.
+- [ ] Shaman met Water Totem in je tas: 22+ Poison Cleansing Totem ("Poison on you or a friend?"); in een groep 38+
+  Disease Cleansing Totem.
+- [ ] Warlock: 14+ Curse of Recklessness, 26+ Curse of Tongues, 28+ Banish (Shift-Q).
+- [ ] Twijfels die Rob koos (*"Uiteraard volg ik je advies"*): Frost Mage met Cold Snap (30+): "In big trouble and your
+  Frost spells are on cooldown? Cold Snap (Shift-C) …". Paladin 38+: "Low on mana? Put on Seal of Wisdom … keep using
+  Judgement …". Warlock 20+: "A tough enemy or a boss? Curse of the Elements (Shift-V) first."
+- [ ] "Doe dit nu" met een upgrade in je tas (regel "Upgrade: [item] · … [Aantrekken] [Deze niet]"): muis op
+  **[Aantrekken]** = GEEN tooltip meer. Muis op de **itemnaam** = de item-tooltip met vergelijking, zoals altijd. Muis op
+  [Deze niet] = de korte zin zoals vroeger. Klik op [Aantrekken] trekt het nog steeds aan.
+- [ ] Mage/Priest/Warlock → `/mh weapons`: de regel "**New weapon type?**" noemt geen staff/dagger/sword meer, maar
+  "A weapon type you don't know yet".
+- [ ] Geen rode foutmelding na `/reload`.
+
 ## 3 dec — Forever Warrior: "Which weapon?" nieuwe wapensoort (`/reload`)
 
 - [ ] Op je Warrior (Forever): open "Which weapon?" (`/mh weapons`). Direct onder de eerste regel staat een nieuwe regel

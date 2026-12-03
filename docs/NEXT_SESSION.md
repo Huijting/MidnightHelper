@@ -5,8 +5,11 @@
 Rob via Sparring 03-12, letterlijk: *"ja doe 1 en 2 maar"*. Aanleiding, GEMETEN met session-report 26 nov-3 dec:
 helpers 40% van alle tokens, mh-research alleen al 36% (gem. 18 mln tokens per opdracht); de rest vooral bouwchats die
 groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 = 1,26 mld = 16% van de week).
-1. **Vervang jezelf bij een derde vol.** Zodra je context ~1/3 vol is (rond 300k): werk deze handoff bij en laat de
-   ingang ("Master-PC MH") je opvolger starten (geheugen successor-chat-via-ingang). Niet doorwerken tot bijna vol.
+1. **Wissel rond 220-250k context, vóór het automatisch samenvatten (grens 300k, globale autoCompactWindow).** Werk
+   deze handoff bij en laat de ingang ("Master-PC MH") je opvolger starten; Rob klikt Allow (geheugen
+   successor-chat-via-ingang). NIET leunen op automatisch samenvatten. Rob via Sparring 03-12, letterlijk: *"Laat wat
+   erop houden dat ik gewoon altijd even op de knop druk. Ik denk dat dat het meest veilig is, dat ze dan ook het meest
+   compleet zijn."*
 2. **Helpers kleiner inzetten.** Eén afgebakende klus per helper (bv. één class, niet vier). Ronde A feiten (id's,
    levels, prijzen, plekken) via `mh-research-a` (Sonnet, high; nieuw 3 dec); ronde B en tactisch advies (Wat druk je in,
    noodknoppen) blijven `mh-research` (Opus). Geef helpers alleen de bestanden/regels die ze nodig hebben, nooit
@@ -24,7 +27,25 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 - Zelfde regel voor alle classes: FWADV_NEWTYPE / _HUN_ / _CAST_ / _DRU_NEWTYPE (A+B per groep, eens; zie IDEEEN).
   Ook die gaan mee in de controleronde vóór de release.
   ✅ Commit 9d267a3 (klus 1 af; Sparring gemeld door de opvolger).
-- ▶ **OPEN voor de opvolger (Bouwchat 03-12 (2)): klus 2 Dampen Magic + klus 3 stapel d BOUWEN.** Al het onderzoek is
+- ✅ **Bouwchat 03-12 (2): Dampen Magic + stapel d GEBOUWD** (wacht op Robs test, TESTLIJST 3 dec). In
+  `ORDER_EXTRA[...].situ` van `Modules/ForeverHowToPlay.lua`: 21 A+B-eens-regels + Dampen Magic (nieuwe vlag
+  `alone = true`: alleen buiten een groep). 18 nieuwe keys FHOWTO_EARLY_DISARM/GROUPTAUNT/NGRASP/HIBERNATE/DASH/
+  THREAT/FROSTTRAP/MSHIELD/DAMPEN/CRUSADER/SJUSTICE/TURNUNDEAD/HOLYWRATH/FEARWARD/SHACKLE/TONGUES/RECKCURSE/BANISH;
+  hergebruikt: POISON (Poison Cleansing Totem), DISEASE (Disease Cleansing Totem, groep). Challenging Shout + Roar
+  delen GROUPTAUNT, Feint + Cower delen THREAT (beide alleen in een groep). Keuzes van mij (AFGELEID): Nature's Grasp
+  en Hibernate `caster` (key X/Shift-Q is in Bear/Cat een andere spell); Holy Wrath Holy + Prot; Crusader alleen Ret.
+  Block-D-spells kregen `liveD`. Vertalingen de/fr/es/pt/ru door mh-writer (niet door een moedertaalspreker
+  nagekeken). 10 twijfels: Rob via Sparring *"Uiteraard volg ik je advies"* → GEBOUWD Cold Snap (Frost, band 3),
+  Seal of Wisdom (één regel, alle richtingen), Curse of the Elements (Shift-V); NEE op Scare Beast, Viper Sting,
+  Frostfire Bolt (niets veranderd), Seal of Light, Distract, Totemic Call, Curse of Weakness. Keys COLDSNAP/SWISDOM/
+  ELEMENTS, 7 talen.
+- ✅ Bug "Doe dit nu" (Rob via Sparring: *"elke keer als ik op 'Aantrekken' sta, dan krijg ik ook de tooltip eroverheen"*):
+  `ns.ForeverWearLinkEnter` (ForeverWear.lua) toont bij [Aantrekken]/[Wear it] geen item-tooltip meer; de itemnaam in
+  dezelfde regel houdt de tooltip (ForeverDoNow OnHyperlinkEnter). Overzichtskaart had dit niet (knop zonder tipLink). Dire Bear Form-notitie niet gebouwd (geen nieuwe regel). Releasepoort: deze regels gaan
+  mee in de controleronde vóór de release.
+- ✅ Ook (Sparring, controleronde vaste ja): FWADV_CAST_NEWTYPE class-neutraal ("A weapon type you don't know yet"),
+  want Priests leren in Forever geen zwaarden (ForeverWeapons: One-Handed Swords classes 399, geen Priest-bit). 7 talen.
+- (was) **OPEN voor de opvolger (Bouwchat 03-12 (2)): klus 2 Dampen Magic + klus 3 stapel d BOUWEN.** Al het onderzoek is
   klaar; start GEEN nieuwe onderzoekers. Alles staat in
   `C:\Users\RobHu\AppData\Local\Temp\claude\E--World-of-Warcraft--retail--Interface-AddOns\529cb81a-213c-52d5-8b6a-b9b102b30dd3\scratchpad\`:
   **`d_merge.md`** (A+B naast elkaar, 98 regels: 21 EENS met kant-en-klare enUS + nlNL "When needed"-regels, 15

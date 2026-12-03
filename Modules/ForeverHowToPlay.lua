@@ -2461,6 +2461,9 @@ local ORDER_EXTRA = {
 			-- 2 Dec 2026 (stack a rest, Opus A + Opus B, B over A; Rob: "Ik volg jouw advies"): all traps share 30 s (DB2
 			-- Category 411); placed at your feet, also in a fight (DB2)
 			{ "Freezing Trap", "FHOWTO_EARLY_FTRAP_FMT" },
+			-- 3 Dec 2026 (stack d, Sonnet-A + Opus-B agreed; Sparring: "we kunnen gewoon alles gaan doen"): Frost Trap,
+			-- all directions, also in a fight (Forever); block D, so liveD
+			{ "Frost Trap", "FHOWTO_EARLY_FROSTTRAP_FMT", liveD = true },
 			{ "Bestial Wrath", "FHOWTO_EARLY_STRONG_FMT" }, { "Rapid Fire", "FHOWTO_EARLY_STRONG_FMT" },
 			{ "Wing Clip", "FHOWTO_EARLY_RUNAWAY_FMT", band = 3 } } },
 	-- 30 Nov 2026 (Mage check A+B, Rob's standing yes via Sparring; ronde B's set D): Counterspell the interrupt (F2),
@@ -2477,7 +2480,14 @@ local ORDER_EXTRA = {
 			{ "Combustion", "FHOWTO_EARLY_STRONG_FMT" },
 			-- 2 Dec 2026 (emergency buttons A+B): the wards share one 30 s cooldown (DB2 Category 56), two lines
 			{ "Remove Lesser Curse", "FHOWTO_EARLY_CURSE_FMT" },
-			{ "Fire Ward", "FHOWTO_EARLY_WARD_FIRE_FMT" }, { "Frost Ward", "FHOWTO_EARLY_WARD_FROST_FMT" } },
+			{ "Fire Ward", "FHOWTO_EARLY_WARD_FIRE_FMT" }, { "Frost Ward", "FHOWTO_EARLY_WARD_FROST_FMT" },
+			-- 3 Dec 2026 (stack d A+B agreed): Mana Shield (Z) all directions; Dampen Magic an optional line, only alone
+			-- (it weakens heals on you too; block D, so liveD)
+			{ "Mana Shield", "FHOWTO_EARLY_MSHIELD_FMT" },
+			{ "Dampen Magic", "FHOWTO_EARLY_DAMPEN_FMT", alone = true, liveD = true },
+			-- 3 Dec 2026 (stack d twijfel 3; Rob via Sparring: "Uiteraard volg ik je advies"): Cold Snap (Frost talent,
+			-- Shift-C), only the part both rounds back: it makes your Frost spells ready again
+			{ "Cold Snap", "FHOWTO_EARLY_COLDSNAP_FMT", band = 3 } },
 		replaces = { ["Ice Lance"] = { "Fire Blast" } } },
 	-- 30 Nov 2026 (Priest check A+B, Rob via Sparring: "Ik volg uiteraard weer jouw advies"; ronde B's tested form):
 	-- heal = also Greater Heal / Heal (C fell out of the line from 16); wandKey = the Priest's own wand sentence ("finish
@@ -2502,7 +2512,10 @@ local ORDER_EXTRA = {
 			-- Abolish/Cure Disease share key Shift-C: two items, the key's picture decides.
 			{ "Psychic Scream", "FHOWTO_EARLY_PANIC_FMT" },
 			{ "Abolish Disease", "FHOWTO_EARLY_DISEASE_FMT" }, { "Cure Disease", "FHOWTO_EARLY_DISEASE_FMT" },
-			{ "Dispel Magic", "FHOWTO_EARLY_DISPELM_FMT" } } },
+			{ "Dispel Magic", "FHOWTO_EARLY_DISPELM_FMT" },
+			-- 3 Dec 2026 (stack d A+B agreed): Fear Ward every race in Forever (block D, so liveD); Shackle Undead
+			{ "Fear Ward", "FHOWTO_EARLY_FEARWARD_FMT", liveD = true },
+			{ "Shackle Undead", "FHOWTO_EARLY_SHACKLE_FMT" } } },
 	-- 30 Nov 2026 (Paladin check A+B, Rob via Sparring: "Ik volg uiteraard weer jouw advies"): emergency and situation
 	-- buttons were steps of the row (F3, N4, F4, N1). Lay on Hands (20 min, all your mana: Wowhead 633), Templar's
 	-- Bulwark (5 min) for the tank, Purify/Cleanse and Divine Favor for the healer, Repentance (Humanoids only; Icy Veins
@@ -2532,7 +2545,18 @@ local ORDER_EXTRA = {
 		{ "Cleanse", "FHOWTO_EARLY_DISPEL_FMT", healer = true },
 		{ "Divine Favor", "FHOWTO_EARLY_BIGHEAL_FMT", healer = true },
 		{ "Light's Vigil", "FHOWTO_EARLY_VIGIL_FMT", healer = true, after = { 20473 } }, -- Holy Shock
-		{ "Repentance", "FHOWTO_EARLY_REPENT_FMT", band = 3, after = { 20271 } } } }, -- Judgement
+		{ "Repentance", "FHOWTO_EARLY_REPENT_FMT", band = 3, after = { 20271 } }, -- Judgement
+		-- 3 Dec 2026 (stack d A+B agreed; Forever: Judgement no longer uses up your seal): Seal of the Crusader for Ret
+		-- only (Prot: B found no source), Seal of Justice and Turn Undead every direction, Holy Wrath Holy + Prot (A has a
+		-- Wowhead quote against it for Ret; its 2 s stun is new in Forever). Seals and Holy Wrath are on own Alt keys or
+		-- block D, so liveD. The seal lines name Judgement after the key (s.after = client name).
+		{ "Seal of the Crusader", "FHOWTO_EARLY_CRUSADER_FMT", band = 3, liveD = true, after = { 20271 } },
+		{ "Seal of Justice", "FHOWTO_EARLY_SJUSTICE_FMT", liveD = true, after = { 20271 } },
+		-- twijfel 6 (Rob: "Uiteraard volg ik je advies"): one Seal of Wisdom line for every direction
+		{ "Seal of Wisdom", "FHOWTO_EARLY_SWISDOM_FMT", liveD = true, after = { 20271 } },
+		{ "Turn Undead", "FHOWTO_EARLY_TURNUNDEAD_FMT" },
+		{ "Holy Wrath", "FHOWTO_EARLY_HOLYWRATH_FMT", band = 1, liveD = true },
+		{ "Holy Wrath", "FHOWTO_EARLY_HOLYWRATH_FMT", band = 2, liveD = true } } },
 	-- 30 Nov 2026 (Druid check A+B, Rob: "ik volg uiteraard je advies"): Growl only for the Bear (F6: on the old layout F
 	-- is Cower as a cat); Innervate and Hurricane only as a caster (F5: DB2 SpellShapeshift, not in Bear/Cat Form);
 	-- Starfire a Balance line with Eclipse, not its opener (F4, Icy Veins Balance 4 Nov, Warcraft Tavern); Feral Charge a
@@ -2571,7 +2595,15 @@ local ORDER_EXTRA = {
 		{ "Rebirth", "FHOWTO_EARLY_REBIRTH_FMT", group = true },
 		{ "Abolish Poison", "FHOWTO_EARLY_POISON_FMT", caster = true },
 		{ "Cure Poison", "FHOWTO_EARLY_POISON_FMT", caster = true },
-		{ "Remove Curse", "FHOWTO_EARLY_CURSE_FMT", caster = true } } },
+		{ "Remove Curse", "FHOWTO_EARLY_CURSE_FMT", caster = true },
+		-- 3 Dec 2026 (stack d A+B agreed): Nature's Grasp works in forms, but its key X is a different spell in Bear/Cat
+		-- Form, so a caster line; Hibernate Balance + Resto (advice: not Feral); Dash and Cower for the cat, Challenging
+		-- Roar for the bear. Cower and Challenging Roar only in a group (they share the Rogue's / Warrior's text).
+		{ "Nature's Grasp", "FHOWTO_EARLY_NGRASP_FMT", caster = true },
+		{ "Hibernate", "FHOWTO_EARLY_HIBERNATE_FMT", caster = true },
+		{ "Dash", "FHOWTO_EARLY_DASH_FMT", form = "cat" },
+		{ "Cower", "FHOWTO_EARLY_THREAT_FMT", form = "cat", group = true },
+		{ "Challenging Roar", "FHOWTO_EARLY_GROUPTAUNT_FMT", form = "bear", group = true } } },
 	-- 30 Nov 2026 (Rogue check A+B, Rob via Sparring: "Ik volg uiteraard weer jouw advies" + choices 1-13 "jouw advies",
 	-- in ronde B's form): the Stealth openers never showed (their keys show the normal spell; they live in now.alt and
 	-- need the role text to name them). Lines: Garrote (from behind; Sub: until Dirty Deeds, Icy Veins Sub "always use
@@ -2593,7 +2625,8 @@ local ORDER_EXTRA = {
 		{ "Adrenaline Rush", "FHOWTO_EARLY_STRONG_FMT" },
 		{ "Preparation", "FHOWTO_EARLY_PREP_FMT", names = { 1856, 5277 } }, -- Vanish, Evasion
 		{ "Cold Blood", "FHOWTO_EARLY_COLDBLOOD_FMT", after = { 2098 } }, -- Eviscerate
-		{ "Sprint", "FHOWTO_EARLY_SPRINT_FMT" } }, -- 2 Dec 2026 (emergency buttons A+B): off the GCD, keeps Stealth
+		{ "Sprint", "FHOWTO_EARLY_SPRINT_FMT" }, -- 2 Dec 2026 (emergency buttons A+B): off the GCD, keeps Stealth
+		{ "Feint", "FHOWTO_EARLY_THREAT_FMT", group = true } }, -- 3 Dec 2026 (stack d A+B): threat, so a group line
 		replaces = { ["Mutilate"] = { "Backstab", "Sinister Strike" }, ["Hemorrhage"] = { "Backstab", "Sinister Strike" } } },
 	-- situ = other "only in this situation" buttons of the Simple order, each with its own line (Rob's Warlock, 28 Nov:
 	-- "life tap staat ook in de volgorde, en eigenlijk moet je die gebruiken als je low op mana bent toch?"); the
@@ -2619,7 +2652,11 @@ local ORDER_EXTRA = {
 			-- their Totem item (K). Purge has no key on 12 x 4 (keys12), so liveD.
 			{ "Stoneclaw Totem", "FHOWTO_EARLY_STONECLAW_FMT" }, -- stack a rest A+B: same Earth slot as Stoneskin (DB2)
 			{ "Tremor Totem", "FHOWTO_EARLY_TREMOR_FMT" }, { "Grounding Totem", "FHOWTO_EARLY_GROUND_FMT" },
-			{ "Purge", "FHOWTO_EARLY_PURGE_FMT", liveD = true } } },
+			{ "Purge", "FHOWTO_EARLY_PURGE_FMT", liveD = true },
+			-- 3 Dec 2026 (stack d A+B agreed): the cleansing totems (Water, on the totem bar; need the Water Totem item)
+			-- reuse the dispel lines; the disease one only in a group (A+B)
+			{ "Poison Cleansing Totem", "FHOWTO_EARLY_POISON_FMT", liveD = true },
+			{ "Disease Cleansing Totem", "FHOWTO_EARLY_DISEASE_FMT", group = true, liveD = true } } },
 	-- 30 Nov 2026 (Warrior check A+B, Rob via Sparring: "Ik volg uiteraard weer jouw advies"): noform = not for a role in
 	-- that stance. Thunder Clap not in Berserker Stance (F6, DB2 6343 Battle+Defensive); Taunt only for the tank (N1: on F
 	-- in Battle Stance it does nothing); Execute a line, not a step (F4, Icy Veins Arms: "not into a weak mob"), not in
@@ -2645,7 +2682,10 @@ local ORDER_EXTRA = {
 		{ "Retaliation", "FHOWTO_EARLY_RETAL_FMT", form = "battle" },
 		{ "Shield Wall", "FHOWTO_EARLY_BIGHIT_FMT", form = "defensive" },
 		{ "Berserker Rage", "FHOWTO_EARLY_BRAGE_FMT", form = "berserker" },
-		{ "Intimidating Shout", "FHOWTO_EARLY_PANIC_FMT" } } },
+		{ "Intimidating Shout", "FHOWTO_EARLY_PANIC_FMT" },
+		-- 3 Dec 2026 (stack d A+B agreed): Disarm (V in Defensive Stance) and Challenging Shout, both for the tank
+		{ "Disarm", "FHOWTO_EARLY_DISARM_FMT", form = "defensive" },
+		{ "Challenging Shout", "FHOWTO_EARLY_GROUPTAUNT_FMT", form = "defensive", group = true } } },
 	-- The Warlock's Shoot is not on the block (its own Beginner mistakes say so), so its wand line never shows: no guess.
 	-- 30 Nov 2026 (Warlock check A+B, Rob's standing yes via Sparring, ronde B's tested form): situation buttons were steps
 	-- of the row. Fear (Affliction: a second enemy, WH 5782 "Damage caused may interrupt"), Shadowburn (Destro: an enemy
@@ -2669,7 +2709,15 @@ local ORDER_EXTRA = {
 		{ "Soul Fire", "FHOWTO_EARLY_DECIM_FMT", band = 2, needs = 440870, after = { 686, 5676, 440870 } },
 		-- 2 Dec 2026 (emergency buttons A+B): Shadow Ward 30 s cooldown, Howl of Terror 2 s cast, Death Coil also heals
 		{ "Shadow Ward", "FHOWTO_EARLY_WARD_SHADOW_FMT" }, { "Howl of Terror", "FHOWTO_EARLY_PANIC_FMT" },
-		{ "Death Coil", "FHOWTO_EARLY_COIL_FMT" } } },
+		{ "Death Coil", "FHOWTO_EARLY_COIL_FMT" },
+		-- 3 Dec 2026 (stack d A+B agreed; Forever: one Curse + one Bane per warlock per target): Banish (Shift-Q), the
+		-- two curses from block D (liveD)
+		{ "Banish", "FHOWTO_EARLY_BANISH_FMT" },
+		{ "Curse of Recklessness", "FHOWTO_EARLY_RECKCURSE_FMT", liveD = true },
+		{ "Curse of Tongues", "FHOWTO_EARLY_TONGUES_FMT", liveD = true },
+		-- twijfel 9 (Rob: "Uiteraard volg ik je advies"): Curse of the Elements (Shift-V, shares the key with Curse of
+		-- Weakness) as "a tough enemy" line; under 20 Curse of Weakness stays where it was
+		{ "Curse of the Elements", "FHOWTO_EARLY_ELEMENTS_FMT" } } },
 }
 
 -- 28 Nov 2026 (Rob via Sparring, Hunter 10: "Aspect of the hawk is niet wat je elke keer moet gebruiken eerst. Maar dat
@@ -3399,6 +3447,8 @@ local function EarlyBlock(token, opt)
 				-- 2 Dec 2026 (emergency buttons A+B, Rob: "Ja begin met de nood knoppen"): s.group = only in a group (a
 				-- line for a friend: Rebirth, Blessing of Protection); the panel redraws on GROUP_ROSTER_UPDATE
 				and (not s.group or (IsInGroup and IsInGroup()) or false)
+				-- 3 Dec 2026 (stack d, Dampen Magic A+B): s.alone = only when NOT in a group (it weakens heals on you)
+				and (not s.alone or not (IsInGroup and IsInGroup()))
 		end
 		-- s.needs = a spell id (a talent: Eclipse) the line only makes sense with; the row skip above does not wait for it
 		local function SituShown(s)
