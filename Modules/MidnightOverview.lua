@@ -107,17 +107,15 @@ local function CardVault()
 			card.lines[#card.lines + 1] = { L("OVERVIEW_VAULT_READY"), COLOR_WARN }
 		end
 	end
-	local ok, acts = pcall(C_WeeklyRewards.GetActivities)
+	-- Only the three rows the Vault window shows (Raid, Dungeons, World), read through AltOverview's ns.GetVaultSnapshot
+	-- (types 3, 1, 6). Rob's screenshot, 3 Dec 2026: counting every GetActivities entry gave "0 of 10" -- one entry is
+	-- of another type and is no box in the window.
 	local open, slots = 0, 0
-	if ok and type(acts) == "table" then
-		for _, a in ipairs(acts) do
-			local need = tonumber(a.threshold)
-			if need and need > 0 then
-				slots = slots + 1
-				if (tonumber(a.progress) or 0) >= need then
-					open = open + 1
-				end
-			end
+	local okS, snap = pcall(ns.GetVaultSnapshot or function() return nil end)
+	if okS and type(snap) == "table" and snap.dataLoaded then
+		for _, row in ipairs({ snap.raids, snap.dungeons, snap.world }) do
+			slots = slots + (tonumber(row and row.total) or 0)
+			open = open + (tonumber(row and row.unlocked) or 0)
 		end
 	end
 	if slots == 0 then
@@ -133,7 +131,8 @@ local function CardVault()
 end
 
 local function CardDelves()
-	local card = { title = L("TAB_DELVES"), lines = {}, button = { text = L("OVERVIEW_BTN_DELVES"), onClick = Go("delves") } }
+	-- Title "Delves", not the tab's "Delves & Vault": the Great Vault has its own card (Rob's screenshot, 3 Dec 2026).
+	local card = { title = L("OVERVIEW_BTN_DELVES"), lines = {}, button = { text = L("OVERVIEW_BTN_DELVES"), onClick = Go("delves") } }
 	local keys, shards = Currency(3028), Currency(3310) -- Restored Coffer Key, Coffer Key Shards (HomeDashboard.lua)
 	if keys and keys > 0 then
 		card.lines[#card.lines + 1] = { L("HOME_SOLO_HERO_KEYS_FMT"):format(keys), COLOR_WARN }

@@ -41,7 +41,10 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
   57079/57082/57083 rollen, 48867/48864 Edit Mode; AreaTable 16402/16391/16409/16387/16533; Difficulty 240/234/238;
   CurrencyTypes 3325/3361; Achievement 64416/64418 Traveling Raven). "Show in Explorer" (Battle.net-app) blijft Engels.
   esMX heeft eigen regels voor alle 4. Niet nagekeken door moedertaalsprekers. Géén Talebound-functie.
-- Test: TESTLIJST "3 dec (laat)" (HERSTART, nieuw bestand) en "3 dec (avond)".
+- ✅ Rob testte Overview + Talebound na herstart (3 dec): *"Volgens mij ziet het er allemaal goed uit en er zijn geen
+  fouten in de buksak."* Daarna: Vault-kaart telt alleen types 3/1/6 via `ns.GetVaultSnapshot` (was alle
+  GetActivities = 10; welk type de 10e is: niet gemeten), kaarttitel "Delves" (OVERVIEW_BTN_DELVES). Test: `/reload`.
+- Test: TESTLIJST "3 dec (laat)" (de twee reparaties) en "3 dec (avond)".
 
 ## ▶▶▶ 3 dec (Bouwchat 03-12)
 

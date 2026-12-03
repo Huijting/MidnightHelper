@@ -73,7 +73,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Mogelijke fouten in bestaande "Your race"-teksten (FRACE_GNO_1 zeker; Eureka!/Shield, Cultivation, Innervate te meten).
 - Spel: F. Voor wie: N (AFGELEID).
 
-### Talebound: uitleg voor Midnight-spelers + waarschuwing reservekopie (3 dec) — ✅ JA, GEBOUWD 3 dec, wacht op test
+### Talebound: uitleg voor Midnight-spelers + waarschuwing reservekopie (3 dec) — ✅ AF, getest door Rob 3 dec
 - Bron: Rob via Sparring 03-12, letterlijk: *"Misschien moeten we de Midnight-mensen wel even vertellen: 'Hé jongens, er
   is dus ook Tailbound, en dit is wat de bedoeling is van Tailbound, en dat kan je doen.'"* en *"Ja, je mag controle
   start op Talebound uitleg, en de waarschuwing over de reservekopie mag er ook in."*
@@ -607,8 +607,8 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   stappen. Advies van sparring: bouwen op wo 25 nov (Midnight-dag). Feiten: `docs/PATCH_12_1_7_DRAAIBOEK.md` (patch
   waarschijnlijk 1/2 dec, AFGELEID); vóór het bouwen opnieuw meten.
 - 2. **Midnight "eerste blik"** zoals het Forever-overzicht: hetzelfde idee als "Midnight: de eerste blik bij openen"
-  verderop (gepauzeerd 18 nov, proefplaatje 2d25d45). ✅ **GEBOUWD 3 dec** (Rob: *"Uiteraard volg je advies."*):
-  nieuwe eerste pagina "Overview", wacht op Robs test (TESTLIJST 3 dec laat).
+  verderop (gepauzeerd 18 nov, proefplaatje 2d25d45). ✅ **AF 3 dec** (Rob: *"Uiteraard volg je advies."*):
+  nieuwe eerste pagina "Overview", getest door Rob dezelfde avond (BugSack schoon).
 - 3. **December-events in de weekplanning**: Delves Bonus Event wo 16 dec, Winter Veil vanaf 15 dec, Midnight Dungeon
   Event wo 23 dec (draaiboek, punt 9 in de tabel; data uit de testdata, nog niet live gezien).
   - ✅ GEBOUWD 3 dec (Rob via Sparring: *"Doe alle vijf stappen maar"*). Opnieuw GEMETEN in de LIVE data (Holidays,
@@ -1061,7 +1061,9 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
                  test, TESTLIJST "Skill up"). ⏸️ GROOT (kosten per punt via Auctionator/verkoperprijzen, route tot 300,
                  goedkoopst/snelst) = LATER.
 
-### Midnight: de eerste blik bij openen, zoals het Forever-overzicht (✅ GEBOUWD 3 dec, wacht op Robs test)
+### Midnight: de eerste blik bij openen, zoals het Forever-overzicht (✅ AF — getest door Rob 3 dec)
+- ✅ Rob 3 dec (via Sparring): *"Volgens mij ziet het er allemaal goed uit en er zijn geen fouten in de buksak."*
+  Na zijn screenshots: Vault-kaart telt alleen Raid/Dungeons/World (was 10, de 10e is een ander type), kaart heet "Delves".
 - ✅ 3 dec, Rob via Sparring 03-12, letterlijk: *"Uiteraard volg je advies."* → optie A: een nieuwe eerste pagina
   "Overview" in het gewone MH-venster (`Modules/MidnightOverview.lua`), tabbladen ongewijzigd. Vijf kaarten, elk één
   vraag + één knop: Wat doe ik nu / Great Vault / Delves / Deze week in het spel / Gear upgraden. Opent elke keer; vinkje

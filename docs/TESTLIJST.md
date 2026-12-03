@@ -27,6 +27,12 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 
 ## 3 dec (laat) — MIDNIGHT nieuwe eerste pagina "Overview" + Talebound-uitleg (⚠️ HERSTART, nieuw bestand)
 
+✅ **Getest door Rob, 3 dec** (via Sparring): *"Volgens mij ziet het er allemaal goed uit en er zijn geen fouten in de
+buksak."* Daarna twee kleine reparaties uit zijn screenshots (`/reload`):
+- [ ] De Great Vault-kaart telt nu alleen de rijen uit het Vault-venster (Raid, Dungeons, World): bv. "0 of 9" in plaats
+      van "0 of 10".
+- [ ] De derde kaart heet nu "Delves" (was "Delves & Vault").
+
 Overview (Modules/MidnightOverview.lua). Een nieuw bestand, dus het spel helemaal herstarten; `/reload` is niet genoeg.
 - [ ] Open MH (`/mh` of de minimap-knop). Je komt op de nieuwe pagina **"Overzicht"** (Engels: "Overview"). Links in de
       zijbalk staat hij bovenaan, boven "Deze week". De andere tabbladen zijn hetzelfde als altijd.
