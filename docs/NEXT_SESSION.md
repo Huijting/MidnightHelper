@@ -12,6 +12,16 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    noodknoppen) blijven `mh-research` (Opus). Geef helpers alleen de bestanden/regels die ze nodig hebben, nooit
    "lees alles".
 
+## ▶▶▶ 3 dec (Bouwchat 03-12)
+
+- Helpers: `mh-research-a` nieuw (Sonnet/high); `tips-xhigh` kreeg model opus; mh-research, mh-research-a en tips-xhigh
+  kregen `maxTurns: 60` en `autoCompactWindow: 150000` (Rob via Sparring: *"ik volg je advies"*, *"ja doe beide maar"*).
+  Staat in `AddOns/.claude/agents/`, buiten de repo.
+- Forever Warrior "Which weapon?": FWADV_WAR_9 nieuw + FWADV_WAR_7 aangevuld (wapensoort eerst leren, skill start op 1,
+  BiS kiest om stats; Weaponmaster 20 Arms-punten; tanken met schild = soort maakt niet uit). 7 talen (vertaling door
+  mh-writer, niet door een moedertaalspreker nagekeken). class_check 0 FOUT (59 NAKIJKEN, allemaal bestaande C10-rolregels).
+  Wacht op Robs test (TESTLIJST 3 dec). Releasepoort: controleronde op deze twee regels vóór de volgende release.
+
 ✅ **Rob: CF-description plakken — GEDAAN 30 nov (via Sparring)** — `CURSEFORGE_DESCRIPTION.md` is bijgewerkt voor
 5.14.0 (30 nov, op Robs vraag "is er een nieuwe description ??" via Sparring): What to press per klasse (Keep on, rij voor
 meer vijanden, When needed, class-quest-regel), pijl volgt de keten, trainer-melding (Cat Form → Shred), Train all tweede

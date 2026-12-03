@@ -25,6 +25,14 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 3 dec — Forever Warrior: "Which weapon?" nieuwe wapensoort (`/reload`)
+
+- [ ] Op je Warrior (Forever): open "Which weapon?" (`/mh weapons`). Direct onder de eerste regel staat een nieuwe regel
+  "**New weapon type?**": eerst leren bij een weapon master, je weapon skill begint op 1, eerst ophogen op makkelijke
+  vijanden, en een BiS-lijst kiest om stats, niet om de soort. Leest het goed en beantwoordt het je mace-vraag?
+- [ ] Dezelfde pagina, regel "**Weapon type:**": aan het eind staat nu dat Weaponmaster 20 punten in Arms vraagt, en dat
+  bij tanken met een schild in Protection de soort wapen niet uitmaakt.
+
 ## 2 dec (vóór de tag 5.16.0) — Keep on in een gevecht + wapen-check (`/reload`)
 
 - [x] (Rob 2 dec, na de fix 86fb891: *"lol, nu werkt het al wel"*) Warrior: Battle Shout staat onder "Laat aan staan".

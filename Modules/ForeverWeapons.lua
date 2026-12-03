@@ -294,8 +294,13 @@ local CLASS_LINES = {
 	-- said 75%, later sources 100% -> no number. Spells: Mortal Strike 12294, Overpower 7384, Slam 1464, Dual Wield 674,
 	-- Defensive Stance 71, Shield Bash 72, Shield Block 2565, Shield Slam 23922, Revenge 6572, Shield (skill) 9116,
 	-- Weaponmaster 12281, Two-Handed Weapon Specialization 12163.
-	WARRIOR = { lines = { "FWADV_WAR_1", "FWADV_WAR_2", "FWADV_WAR_3", "FWADV_WAR_4", "FWADV_WAR_5", "FWADV_WAR_6",
-		"FWADV_WAR_7", "FWADV_WAR_8" } },
+	-- WAR_9 + WAR_7 tail (3 Dec 2026, Rob: BiS list gave a mace he still had to learn far away): learn before wear
+	-- (Forever GlobalStrings ERR_PROFICIENCY_NEEDED, 1.60.1.71139), new type starts at skill 1, cap 5x level, low skill =
+	-- more misses and glancing blows (Wowhead Forever weapon-skill guide 19 Nov, ATTACK_TOOLTIP_SUBTEXT/GLANCING_TRAILER);
+	-- Weaponmaster needs 20 Arms points; Prot talents only ask for "a shield equipped" (Icy Veins Prot 16 Nov + DB2).
+	-- Research rounds A (Sonnet) + B (Opus), agreed on the core.
+	WARRIOR = { lines = { "FWADV_WAR_1", "FWADV_WAR_9", "FWADV_WAR_2", "FWADV_WAR_3", "FWADV_WAR_4", "FWADV_WAR_5",
+		"FWADV_WAR_6", "FWADV_WAR_7", "FWADV_WAR_8" } },
 	-- Paladin (races Human, Dwarf, Undead). Sources: Blizzard Forever Class Deep Dive Paladin (15 Oct 2026: Seal of Fury,
 	-- Righteous Fury, Holy Strike), Icy Veins Retribution/Protection/Holy (Nov 2026), Warcraft Tavern stats. The "about 7
 	-- times a minute" for Seal of Command is gone (Fable check 25 Nov: in neither Blizzard nor DB2). Tanks: Blizzard hotfix

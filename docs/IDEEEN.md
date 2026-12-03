@@ -26,6 +26,14 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever Warrior "Which weapon?": nieuwe wapensoort leren + BiS-lijsten (vraag van Rob, 3 dec) — ✅ JA (vaste ja controleronde-vondsten, via Sparring 03-12), GEBOUWD 3 dec, wacht op test
+- Rob: *"als ik bv ga zoeken naar BiS gear geven ze daar voor een tank bv een 1handed mace en een shield aan. terwijl ik nu
+  geloof ik een zwaard en shield heb. … het is erg ver weg om te leren en ik vraag me dus af of ik dat wel moet doen"*.
+- Onderzoek ronde A (mh-research-a, Sonnet) + B (mh-research, Opus), eens op de kern. Gebouwd: nieuwe regel FWADV_WAR_9
+  (eerst leren bij een weapon master, skill start op 1, max 5x level, lage skill = meer missers; eerst ophogen, oud wapen
+  houden; BiS kiest om stats, niet om soort) en FWADV_WAR_7 aangevuld (Weaponmaster = 20 Arms-punten; tanken met schild:
+  soort maakt niet uit). 7 talen. Weggelaten: tweehander tot Revenge (level 14), niet dubbel gemeten.
+
 ### Forever: dekkingsgaten uitleggen, per klasse (2 dec) — ✅ JA (Rob: "Begin nu maar met het testen." en "ja, maak ze maar af"), BEZIG
 - Werkwijze: ronde A mh-research op Sonnet, ronde B Opus los, dan B over A; alleen A+B-feiten. Volgorde Mage (GEBOUWD
   2 dec), Hunter, Shaman, dan Priest+Warlock+Paladin+Druid+Rogue. "Niet in Wat druk je in" (146) is een aparte keuze.
