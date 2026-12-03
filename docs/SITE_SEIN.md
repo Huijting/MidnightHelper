@@ -28,6 +28,19 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 3 dec 2026 — Midnight: nieuwe eerste pagina "Overview" + Talebound-uitleg + december-events + Forever kosten in Skill up
+- Tag + commit:   geen tag (commits b51c95f en de Overview-commit van 3 dec laat)
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Speler ziet:    MH opent op een nieuwe pagina met vijf kaarten (Wat doe ik nu, Great Vault, Delves, Deze week in het
+                  spel, Gear), elk met één knop naar het tabblad; vinkje om op Deze week te openen zoals vroeger. In "In
+                  the game now": december-events (een week vooraf) en een korte Talebound-uitleg met waarschuwing om een
+                  reservekopie van de WTF-map te maken. Forever: Skill up toont wat de ontbrekende ingrediënten kosten.
+- Knoplabels:     TAB_OVERVIEW, OVERVIEW_OPEN_THISWEEK, OVERVIEW_BTN_WEEK, OVERVIEW_BTN_VAULT, OVERVIEW_BTN_DELVES,
+                  OVERVIEW_BTN_EVENTS, OVERVIEW_BTN_GEAR, NEWS_TALEBOUND
+- Commando's:     /mh, /mh news
+- Spel:           Midnight (Overview, nieuws) / Forever (kosten)
+
 ## 2 dec 2026 — RELEASE 5.16.0 (Forever: elke spell uitgelegd, What to press: noodknoppen, CC, Keep on alleen wat je mist, inklappen) — STAAT OP CURSEFORGE
 - Tag + commit:   v5.16.0 / e963a88 (run 46970888916 groen)
 - Status:         staat op CurseForge (bestanden 9977615 Midnight 12.0.7-12.1.7, 9977688 Forever 1.60.1; Release; GEMETEN

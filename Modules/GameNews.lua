@@ -63,6 +63,21 @@ ns.GAME_NEWS = {
 	{ id = "ev_winterveil_26", key = "NEWS_EV_WINTERVEIL_FMT", lead = 7 * 86400,
 		starts = { default = 1797325200, [1] = 1797357600 }, ends = { default = 1798880400, [1] = 1798912800 },
 		days = { default = { 15, 12, 2, 1 } } },
+
+	--- 3 Dec 2026, Talebound (Rob via Sparring 03-12: "Hé jongens, er is dus ook Tailbound, en dit is wat de bedoeling is
+	--- van Tailbound, en dat kan je doen." + "de waarschuwing over de reservekopie mag er ook in"). Explanation only, no
+	--- Talebound feature. Facts: two research rounds (A Sonnet, B Opus; B's text used). Sources B: Blizzard News 24316569
+	--- (17 Nov), content update notes 30 Nov, DB2 GlobalStrings 60414/60416/60417 (12.1.7.71263), Wowhead Talebound guide
+	--- (2 Dec), Blizzard Known Issues 2435304 (2 Dec), Wowhead 384049, forum 2437365 (3 Dec). One short line each; a
+	--- click opens the rest (moreKey). Two notes on purpose: the warning goes when Blizzard fixes the bug, the
+	--- explanation stays.
+	--- ⚠️ Both end times are RE-CHECK dates, not known dates: no end date for Talebound was announced, and the layout/
+	--- keybind/macro loss was not fixed on 3 Dec. When the warning's date passes, look again (fixed → leave it ended;
+	--- not fixed → new date, same id).
+	{ id = "talebound", key = "NEWS_TALEBOUND", moreKey = "NEWS_TALEBOUND_MORE",
+		ends = { default = 1799798400 } }, -- Wed 13 Jan 2027 00:00 UTC, re-check
+	{ id = "talebound_backup", key = "NEWS_TALEBOUND_BACKUP", moreKey = "NEWS_TALEBOUND_BACKUP_MORE",
+		ends = { default = 1797379200 } }, -- Wed 16 Dec 2026 00:00 UTC, re-check
 }
 
 local function DB()
@@ -149,10 +164,41 @@ function ns.GetGameNewsSteps()
 	for _, item in ipairs(ns.GAME_NEWS) do
 		local ok, show, _, days = pcall(Decide, item)
 		if ok and show then
-			steps[#steps + 1] = { id = item.id, text = TextFor(item, days), color = "warn" }
+			local st = { id = item.id, text = TextFor(item, days), color = "warn" }
+			if item.moreKey then
+				-- A short line the player can click open (Talebound, 3 Dec 2026): `more` is the rest, `open` whether
+				-- this player has it open right now. HomeDashboard and the Overview card draw both the same way.
+				st.more = ns:L(item.moreKey)
+				st.open = DB().open and DB().open[item.id] or false
+				st.onClick = function()
+					ns.ToggleGameNewsMore(item.id)
+				end
+			end
+			steps[#steps + 1] = st
 		end
 	end
 	return steps
+end
+
+--- Opens or closes the rest of a note with a moreKey, then redraws the pages that show the notes.
+function ns.ToggleGameNewsMore(id)
+	local d = DB()
+	d.open = d.open or {}
+	d.open[id] = (not d.open[id]) and true or nil
+	if ns.RefreshHomePanel then
+		pcall(ns.RefreshHomePanel)
+	end
+	if ns.RefreshOverviewPanel then
+		pcall(ns.RefreshOverviewPanel)
+	end
+end
+
+--- The line as shown: the note plus a [+] or [-] when it has more to read.
+function ns.GameNewsLineText(st)
+	if not st.more then
+		return st.text or ""
+	end
+	return (st.text or "") .. (st.open and "  [-]" or "  [+]")
 end
 
 --- "Seen" (Rob, 20 Oct 2026: "op het moment dat ik hem aangeklikt heb, dat hij dan vervaagt … tot de volgende echte

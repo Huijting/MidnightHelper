@@ -25,8 +25,23 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 - ✅ 3 Geld: kosten per ingrediënt + totaal in Skill up "Next step" (`ns.REAGENT_VENDOR_PRICE` in
   ForeverReagentSourceData.lua, anders Auctionator.API.v1.GetAuctionPriceByItemID, anders "no price"). FSKILL_COST_*.
 - ✅ 4 Alt-tooltip gear: was al gebouwd op 25 nov (AltProfTip.lua); alleen de IDEEEN-kop was oud.
-- ⏳ 5 Midnight "eerste blik": ontwerpkeuzes liggen bij Rob (via Sparring). Nog niets gebouwd.
-- Test: TESTLIJST "3 dec (avond)", `/reload`.
+- ✅ 5 Midnight "eerste blik" (Rob: *"Uiteraard volg je advies."*): nieuwe eerste pagina **Overview**,
+  `Modules/MidnightOverview.lua` (nieuw bestand in de .toc). UI.lua: tab `overview` vooraan in TAB_DEFS en sectie me_now,
+  Me-kamer defaultTab, LOOK_SCREENS/info-drawer, bouw/refresh in CreateModulePanel/SelectTab; alleen retail. Opent bij
+  elke ToggleMainWindow en bij de eerste bouw (`ns.OverviewOpensFirst`); vinkje `ns.db.ui.openOnThisWeek` = zoals
+  vroeger (eerste keer Deze week, daarna laatste tab). Vijf kaarten lezen dezelfde bronnen als de tabbladen;
+  GearLadder.lua kreeg `ns.GetGearLadderSummary` (stappen open / betaalbaar tegen volle prijs). NavSearch-regel erbij.
+  Lint [25] 0 HARD (de scroll hangt in het hoofdvenster, Shift+scroll schaalt zoals op Deze week). Keys TAB_OVERVIEW,
+  TAB_TAGLINE_OVERVIEW, INFO_DRAWER_BODY_OVERVIEW, OVERVIEW_* (7 talen; vertaling door mh-writer, niet nagekeken).
+- ✅ Talebound-uitleg (Rob: *"Ja, je mag controle start op Talebound uitleg, en de waarschuwing over de reservekopie mag
+  er ook in."*): twee GameNews-meldingen `talebound` (herkijk 13 jan 2027) en `talebound_backup` (herkijk **16 dec**:
+  is de bug van Edit Mode/keybinds/macro's dan gefixt? Zo nee: nieuwe datum, zelfde id). Nieuw: `moreKey` → regel met
+  [+]/[-] die openklapt (`ns.ToggleGameNewsMore`, `ns.GameNewsLineText`; HomeDashboard en de Overview-kaart). Tekst =
+  ronde B (Opus). Spelnamen per taal GEMETEN door mh-writer in DB2 12.1.7.71263 (GlobalStrings 54832 Talebound, 60417,
+  57079/57082/57083 rollen, 48867/48864 Edit Mode; AreaTable 16402/16391/16409/16387/16533; Difficulty 240/234/238;
+  CurrencyTypes 3325/3361; Achievement 64416/64418 Traveling Raven). "Show in Explorer" (Battle.net-app) blijft Engels.
+  esMX heeft eigen regels voor alle 4. Niet nagekeken door moedertaalsprekers. Géén Talebound-functie.
+- Test: TESTLIJST "3 dec (laat)" (HERSTART, nieuw bestand) en "3 dec (avond)".
 
 ## ▶▶▶ 3 dec (Bouwchat 03-12)
 

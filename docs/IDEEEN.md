@@ -73,6 +73,15 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Mogelijke fouten in bestaande "Your race"-teksten (FRACE_GNO_1 zeker; Eureka!/Shield, Cultivation, Innervate te meten).
 - Spel: F. Voor wie: N (AFGELEID).
 
+### Talebound: uitleg voor Midnight-spelers + waarschuwing reservekopie (3 dec) — ✅ JA, GEBOUWD 3 dec, wacht op test
+- Bron: Rob via Sparring 03-12, letterlijk: *"Misschien moeten we de Midnight-mensen wel even vertellen: 'Hé jongens, er
+  is dus ook Tailbound, en dit is wat de bedoeling is van Tailbound, en dat kan je doen.'"* en *"Ja, je mag controle
+  start op Talebound uitleg, en de waarschuwing over de reservekopie mag er ook in."*
+- Gebouwd: twee meldingen in "In the game now" (GameNews.lua: `talebound`, `talebound_backup`), korte regel + [+] om
+  open te klappen; ook in de Overview-kaart "Deze week in het spel". Tekst uit ronde B (Opus). Géén Talebound-functie.
+- Herkijkdatums (geen bekende datums): waarschuwing 16 dec, uitleg 13 jan. Dan nakijken of Blizzard de bug fixte.
+- Spel: M. Voor wie: N/V (AFGELEID).
+
 ### Talebound: iets voor dat character bouwen (2 dec) — ⏸️ LATER (Rob)
 - Bron: Rob maakte een Talebound-character en besliste, letterlijk via Sparring 02-12: *"We gaan er niks voor maken, want
   ik word al gek van onze Forever. Ik heb ook geen idee of hier errors voor überhaupt zijn, dus laten we dat maar lekker
@@ -598,7 +607,8 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   stappen. Advies van sparring: bouwen op wo 25 nov (Midnight-dag). Feiten: `docs/PATCH_12_1_7_DRAAIBOEK.md` (patch
   waarschijnlijk 1/2 dec, AFGELEID); vóór het bouwen opnieuw meten.
 - 2. **Midnight "eerste blik"** zoals het Forever-overzicht: hetzelfde idee als "Midnight: de eerste blik bij openen"
-  verderop (gepauzeerd 18 nov, proefplaatje 2d25d45). Staat nu ook op ja, later.
+  verderop (gepauzeerd 18 nov, proefplaatje 2d25d45). ✅ **GEBOUWD 3 dec** (Rob: *"Uiteraard volg je advies."*):
+  nieuwe eerste pagina "Overview", wacht op Robs test (TESTLIJST 3 dec laat).
 - 3. **December-events in de weekplanning**: Delves Bonus Event wo 16 dec, Winter Veil vanaf 15 dec, Midnight Dungeon
   Event wo 23 dec (draaiboek, punt 9 in de tabel; data uit de testdata, nog niet live gezien).
   - ✅ GEBOUWD 3 dec (Rob via Sparring: *"Doe alle vijf stappen maar"*). Opnieuw GEMETEN in de LIVE data (Holidays,
@@ -1051,7 +1061,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
                  test, TESTLIJST "Skill up"). ⏸️ GROOT (kosten per punt via Auctionator/verkoperprijzen, route tot 300,
                  goedkoopst/snelst) = LATER.
 
-### Midnight: de eerste blik bij openen, zoals het Forever-overzicht (22 nov: ✅ JA, LATER, zie "drie ideeën" bovenaan)
+### Midnight: de eerste blik bij openen, zoals het Forever-overzicht (✅ GEBOUWD 3 dec, wacht op Robs test)
+- ✅ 3 dec, Rob via Sparring 03-12, letterlijk: *"Uiteraard volg je advies."* → optie A: een nieuwe eerste pagina
+  "Overview" in het gewone MH-venster (`Modules/MidnightOverview.lua`), tabbladen ongewijzigd. Vijf kaarten, elk één
+  vraag + één knop: Wat doe ik nu / Great Vault / Delves / Deze week in het spel / Gear upgraden. Opent elke keer; vinkje
+  "Open MH op Deze week, zoals vroeger" onderaan. Huidig uiterlijk. Niet in Forever (die heeft zijn eigen overzicht).
 - Bron: Rob 18 nov (via Sparring 18-11), letterlijk: *"Ik denk dat we het nooit zo mooi kunnen krijgen als de forever
   versie omdat we al zoveel hebben in midnight, we pauzeren dit tot na de Claude Code reset 🙂 , wat ik juist mooi vond
   van onze forever versie is de eerste blik die je ziet als je MH opent :)"*

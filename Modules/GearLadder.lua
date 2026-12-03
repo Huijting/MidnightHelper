@@ -309,6 +309,23 @@ local function ReadGear()
 	return groups, readable, crests, unknown
 end
 
+--- For the Overview page's gear card (3 Dec 2026): upgrade steps still open on the equipped gear, and how many of
+--- those the crests in the bag pay for at the full price of STEP_COST each (a discount only makes it more, so the
+--- card says "at least"). nil when no item could be read — the card then says nothing rather than "0".
+function ns.GetGearLadderSummary()
+	local ok, groups, readable, crests = pcall(ReadGear)
+	if not ok or not readable or readable == 0 then
+		return nil
+	end
+	local open, afford = 0, 0
+	for _, g in ipairs(groups) do
+		open = open + g.open
+		local have = crests[g.key] and tonumber(crests[g.key].qty) or 0
+		afford = afford + math.min(g.open, math.floor(have / STEP_COST))
+	end
+	return open, afford, readable
+end
+
 local function EnsurePanel()
 	if panel then
 		return panel

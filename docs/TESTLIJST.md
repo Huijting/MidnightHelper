@@ -25,6 +25,30 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 3 dec (laat) — MIDNIGHT nieuwe eerste pagina "Overview" + Talebound-uitleg (⚠️ HERSTART, nieuw bestand)
+
+Overview (Modules/MidnightOverview.lua). Een nieuw bestand, dus het spel helemaal herstarten; `/reload` is niet genoeg.
+- [ ] Open MH (`/mh` of de minimap-knop). Je komt op de nieuwe pagina **"Overzicht"** (Engels: "Overview"). Links in de
+      zijbalk staat hij bovenaan, boven "Deze week". De andere tabbladen zijn hetzelfde als altijd.
+- [ ] Je ziet vijf kaarten. Bovenaan over de hele breedte **"Wat doe ik nu?"** met dezelfde stap als "Volgende" op Deze
+      week, en een knop. Daaronder twee aan twee: **Great Vault** (bv. "2 van 9 Great Vault-slots open deze week"; het getal komt uit het spel),
+      **Delves** (keys, shards, Valeera-level), **Deze week in het spel** (de meldingen uit "In the game now"),
+      **Gear upgraden** (hoeveel upgrade-stappen je crests betalen; ontbrekende enchants als die er zijn).
+- [ ] Elke knop opent het juiste tabblad: Deze week / Delves & Vault / Delves & Vault / Events / het venster "Mijn gear".
+- [ ] Maak het venster smal: de kaarten gaan onder elkaar staan. Shift+scroll boven het venster maakt alles groter of
+      kleiner, zoals overal.
+- [ ] Ga naar een ander tabblad, sluit MH en open het opnieuw: je komt weer op Overzicht.
+- [ ] Onderaan staat het vinkje **"Open MH op Deze week, zoals vroeger"**. Vink het aan, sluit en open MH: nu blijft
+      hij op het laatste tabblad staan (na herstart: Deze week). Vink het weer uit als je Overzicht wilt houden.
+- [ ] Een andere taal (als je kunt): titels en knoppen zijn vertaald.
+
+Talebound-uitleg (GameNews.lua), meteen zichtbaar tot de herkijkdatum:
+- [ ] Op Overzicht in de kaart "Deze week in het spel", en op Deze week in het oranje blok "In the game now", staan twee
+      nieuwe regels: **"Nieuw sinds 1 december: Talebound …  [+]"** en **"Let op bij Talebound: … reservekopie maakt.
+      [+]"**.
+- [ ] Klik op een regel: de rest van de uitleg klapt eronder open, de [+] wordt [-]. Nog een klik: weer dicht.
+- [ ] `/mh news` toont `talebound` (tot 13 jan) en `talebound_backup` (tot 16 dec, dat is een herkijkdatum).
+
 ## 3 dec (avond) — MIDNIGHT december-events in "In the game now" + FOREVER kosten in Skill up (`/reload`)
 
 Midnight, december-events (GameNews.lua). Ze staan er pas een week vóór het event, dus nu nog niet te zien.

@@ -417,6 +417,7 @@ Modules\SeasonTransition.lua
 Modules\CampaignLeadIn.lua
 Modules\GameNews.lua
 Modules\HomeDashboard.lua
+Modules\MidnightOverview.lua
 Modules\NavSearch.lua
 Modules\DevShots.lua
 Modules\CommandList.lua

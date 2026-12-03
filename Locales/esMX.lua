@@ -18,6 +18,24 @@ if not es then
 end
 
 for k, v in pairs({
+	-- 3 Dec 2026: Talebound explained (GameNews.lua). esMX client names (wago DB2 12.1.7.71263, esMX): Relatos (GS 54832),
+	-- the button (GS 60417), Ocultista/Destripador/Inquisidor (GS 60414), Amparo Umbrío, Estelagris, Páramo de la Corte de
+	-- la Noche, Tumbapluma (AreaTable), Heroico (Difficulty 238), cuervo viajero (Achievement 64416), tropa, Modo de edición.
+	NEWS_TALEBOUND = "Novedad desde el 1 de diciembre: Relatos, un modo de acción gratuito dentro de WoW. Haz clic para leer qué es.",
+	NEWS_TALEBOUND_MORE = "No tienes que comprar nada. Haz clic en \"Crear un personaje para el modo Relatos\" en la pantalla de personajes, o ábrelo desde el menú del juego. En un breve prólogo eliges: Ocultista, Destripador o Inquisidor. Juegas cuatro relatos (Amparo Umbrío, Bosque de Cardoverde, Expedición de Estelagris y Páramo de la Corte de la Noche) en Normal, Veterano o Heroico, en solitario o con hasta dos amigos. Entre partidas vuelves a Tumbapluma y allí compras habilidades, talentos, pasivas, mejores estadísticas iniciales y pociones. Los Ducados que ganas se convierten en Plata vinculada: toda tu tropa puede gastarla en monturas, mascotas, transfiguración y decoración para tu casa. Los logros de Relatos también desbloquean recompensas para tus personajes normales, en el cuervo viajero de Lunargenta. Blizzard no ha anunciado una fecha de fin.",
+	NEWS_TALEBOUND_BACKUP = "Atención con Relatos: desde la 12.1.7 algunos jugadores pierden sus diseños del Modo de edición, sus atajos de teclado y sus macros. Blizzard aún no lo ha solucionado. Haz clic para ver cómo hacer una copia de seguridad.",
+	NEWS_TALEBOUND_BACKUP_MORE = "Puede pasar al salir de Relatos, pero también sin ello. Antes de jugar: cierra el juego y copia toda tu carpeta World of Warcraft\\_retail_\\WTF a un lugar seguro (aplicación de Battle.net, icono del engranaje, Show in Explorer). Exporta también tus diseños del Modo de edición. Guarda esa copia: una carpeta restaurada puede volver a restablecerse hasta que llegue la solución de Blizzard.",
+	-- 3 Dec 2026: Overview page (MidnightOverview.lua). esMX words: Gran bóveda, abismos, emblemas, tab Abismos & Bóveda
+	-- (reused from HOME_SECTION_VAULT, TAB_DELVES, GEARLADDER_TRACK_FMT here). Same texts as the esES lines otherwise.
+	TAB_TAGLINE_OVERVIEW = "Cinco preguntas en una página: qué hacer ahora, tu Gran bóveda, los abismos, esta semana en el juego y tu equipo.",
+	OVERVIEW_VAULT_READY = "Tu Gran bóveda tiene recompensas esperando: ábrela y elige una.",
+	OVERVIEW_VAULT_SLOTS_FMT = "%d de %d espacios de la Gran bóveda abiertos esta semana.",
+	OVERVIEW_VAULT_MORE = "Más espacios significa más donde elegir tras el reinicio. La pestaña Abismos & Bóveda muestra tu progreso por fila.",
+	OVERVIEW_VAULT_LOADING = "Los datos de la Gran bóveda aún se están cargando. Vuelve a mirar en un momento.",
+	OVERVIEW_BTN_VAULT = "Gran bóveda",
+	OVERVIEW_BTN_DELVES = "Abismos",
+	OVERVIEW_GEAR_AFFORD_FMT = "Tus emblemas pagan al menos %d rango(s) de mejora ahora mismo (%d aún abiertos en tu equipo).",
+	OVERVIEW_GEAR_NO_CRESTS_FMT = "Aún quedan %d rango(s) de mejora abiertos en tu equipo, pero todavía no tienes emblemas suficientes para uno a precio completo.",
 	-- 1 Dec 2026: rune names = what the esMX client shows (DB2 SpellName, live 12.1.7.71138; CLAUDE.md rule of 20 Oct).
 	OMNIUM_RUNE_ORBS = "Runa de orbes tocados por el Vacío",
 	OMNIUM_RUNE_FIRE = "Runa de fuego liberado",

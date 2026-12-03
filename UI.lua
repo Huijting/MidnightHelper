@@ -487,6 +487,13 @@ local SIDEBAR_ROOMS = {
 	{ id = "tools", labelKey = "SIDEBAR_ROOM_TOOLS", icon = "Interface\\Icons\\Trade_Engineering", defaultTab = "toolslaunch" },
 	{ id = "settings", labelKey = "TAB_SETTINGS", icon = "Interface\\Icons\\INV_Misc_Gear_01", defaultTab = "settings" },
 }
+-- 3 Dec 2026 (Rob via Sparring 03-12, "Uiteraard volg je advies"): Midnight's "first look" is a new first page,
+-- Overview (Modules/MidnightOverview.lua): five cards, each one question and one button to its tab. The tabs stay
+-- as they were. Retail only; WoW Forever has its own overview window.
+if not ns.IS_FOREVER then
+	table.insert(SIDEBAR_SECTIONS[1].ids, 1, "overview")
+	SIDEBAR_ROOMS[1].defaultTab = "overview"
+end
 local SIDEBAR_ROOM_BY_ID = {}
 for _, r in ipairs(SIDEBAR_ROOMS) do
 	SIDEBAR_ROOM_BY_ID[r.id] = r
@@ -645,6 +652,8 @@ local function MHGetInfoBodyKeyForTab(tabId)
 		return "INFO_DRAWER_BODY_CODEX"
 	elseif tabId == "home" then
 		return "INFO_DRAWER_BODY_HOME"
+	elseif tabId == "overview" then
+		return "INFO_DRAWER_BODY_OVERVIEW"
 	elseif tabId == "starthere" then
 		return "INFO_DRAWER_BODY_STARTHERE"
 	elseif tabId == "dungeons" then
@@ -732,7 +741,8 @@ local LOOK_SCREENS = {
 	dungeons = { stem = "dungeons", tagline = "TAB_TAGLINE_DUNGEONS" },
 	codex = { stem = "codex", tagline = "TAB_TAGLINE_CODEX" },
 	home = { stem = "home", tagline = "TAB_TAGLINE_HOME" },
-	delves = { stem = "delves", tagline = "TAB_TAGLINE_DELVES" },
+	overview = { stem = "home", tagline = "TAB_TAGLINE_OVERVIEW" },
+	delves ={ stem = "delves", tagline = "TAB_TAGLINE_DELVES" },
 	account = { stem = "account", tagline = "TAB_TAGLINE_ACCOUNT" },
 	rares = { stem = "rares", tagline = "TAB_TAGLINE_RARES" },
 	achievements = { stem = "achievements", tagline = "TAB_TAGLINE_ACHIEVEMENTS" },
@@ -2830,6 +2840,9 @@ local TAB_DEFS = {
 	{ id = "addons", labelKey = "TAB_ADDONS" },
 	{ id = "settings", labelKey = "TAB_SETTINGS" },
 }
+if not ns.IS_FOREVER then -- the Overview page (3 Dec 2026), see SIDEBAR_ROOMS
+	table.insert(TAB_DEFS, 1, { id = "overview", labelKey = "TAB_OVERVIEW" })
+end
 
 local TAB_LABEL_BY_ID = {}
 -- WoW Forever: the start page is not "This Week" (9 Nov 2026, Rob: "ook de Forever versie heeft deze week"). The
@@ -4111,6 +4124,8 @@ function ns:EnsureMainUI()
 				ns.BuildCodexPanel(panel)
 			elseif tab.id == "home" and ns.BuildHomePanel then
 				ns.BuildHomePanel(panel)
+			elseif tab.id == "overview" and ns.BuildOverviewPanel then
+				ns.BuildOverviewPanel(panel)
 			elseif tab.id == "mounts" and ns.BuildMountsPanel then
 				ns.BuildMountsPanel(panel)
 			elseif tab.id == "tradingpost" and ns.BuildTradingPostPanel then
@@ -4871,8 +4886,15 @@ function ns:EnsureMainUI()
 
 	-- Default screen on first open: the 4.0 look opens on the Me room's cards (Rob, 12 Sep:
 	-- he only saw the cards after clicking Me); Classic keeps This Week.
-	local openedCards = not ns.uiSelectedTab and MHLookOn() and ns.OpenRoomLauncher and ns:OpenRoomLauncher("me")
-	if not openedCards then
+	-- 3 Dec 2026: the Overview page comes first, unless the player switched it off ("open on This Week, as before").
+	local overviewFirst = ns.OverviewOpensFirst and ns.OverviewOpensFirst()
+	-- The switch says "This Week", so with it on the Me room's card grid no longer comes first either.
+	local thisWeekFirst = not ns.IS_FOREVER and ns.db and ns.db.ui and ns.db.ui.openOnThisWeek
+	local openedCards = not overviewFirst and not thisWeekFirst and not ns.uiSelectedTab and MHLookOn()
+		and ns.OpenRoomLauncher and ns:OpenRoomLauncher("me")
+	if overviewFirst then
+		SelectTab("overview")
+	elseif not openedCards then
 		SelectTab(ns.uiSelectedTab or "home")
 	end
 	ns:ApplySavedMainWindowSize()
@@ -5045,6 +5067,9 @@ SelectTab = function(tabId)
 	end
 	if tabId == "home" and ns.RefreshHomePanel then
 		ns.RefreshHomePanel()
+	end
+	if tabId == "overview" and ns.RefreshOverviewPanel then
+		ns.RefreshOverviewPanel()
 	end
 	if tabId == "world" and ns.RefreshWorldPanel then
 		ns.RefreshWorldPanel()
@@ -5257,11 +5282,16 @@ function ns:ToggleMainWindow()
 		ns.ToggleForeverOverview()
 		return
 	end
+	local wasBuilt = self.mainUI ~= nil
 	local main = self:EnsureMainUI()
 	if main:IsShown() then
 		main:Hide()
 	else
 		main:Show()
+		-- 3 Dec 2026: every open through the front door starts on the Overview page (a first build already did).
+		if wasBuilt and ns.OverviewOpensFirst and ns.OverviewOpensFirst() then
+			SelectTab("overview")
+		end
 		self:ApplySavedMainWindowSize()
 		self:ApplySavedMainWindowPosition()
 		-- Re-sync the sidebar with the current beta-tab settings on every open, so a

@@ -151,7 +151,10 @@ local function BuildNavIndex()
 
 	-- Top-level tabs.
 	tab("TAB_START_HERE", "starthere", "begin new player intro start")
-	tab("TAB_HOME", "home", "this week dashboard overview")
+	tab("TAB_HOME", "home", "this week dashboard")
+	if not ns.IS_FOREVER then -- the Overview page (3 Dec 2026, Modules/MidnightOverview.lua)
+		tab("TAB_OVERVIEW", "overview", "overview start first summary cards")
+	end
 	tab("TAB_CODEX", "codex", "handbook wiki guides articles")
 	-- "delves" itself is a keyword since 11 Oct 2026: the search tooltip in every pack uses it as its example, and
 	-- in de/fr/es/pt/it/ru the tab label now says the client word, so the English word only matched in English.

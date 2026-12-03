@@ -353,7 +353,11 @@ local function BuildLayout()
 			addFull(function(rows)
 				rows[#rows + 1] = { header = true, banner = true, text = ns:L("NEWS_HEADER"), color = { 1, 0.6, 0.15 } }
 				for _, st in ipairs(nSteps) do
-					rows[#rows + 1] = { banner = true, text = "  - " .. (st.text or ""), color = { 1, 1, 1 } }
+					local text = ns.GameNewsLineText and ns.GameNewsLineText(st) or st.text or ""
+					rows[#rows + 1] = { banner = true, text = "  - " .. text, color = { 1, 1, 1 }, onClick = st.onClick }
+					if st.more and st.open then
+						rows[#rows + 1] = { banner = true, text = "     " .. st.more, color = { 0.85, 0.85, 0.85 } }
+					end
 				end
 			end)
 		end
