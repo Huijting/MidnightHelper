@@ -803,7 +803,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   Titel in de addonlijst is al "Midnight Helper Forever" (GEMETEN). Site: Forever-knop naar het nieuwe adres.
 - Spel: F. Site: nee.
 
-### Forever: Find overzichtelijker + een lijst "Steden" (één klik = route) (idee van Rob, 20 nov) — ✅ JA (ontwerp)
+### Forever: Find overzichtelijker + een lijst "Steden" (één klik = route) (idee van Rob, 20 nov) — ✅ JA, Rob koos D; stap 1 + 3 GEBOUWD 20 nov, wacht op test; stap 2 open
 - Bron: Rob 20 nov via sparring, letterlijk: *"Stel je voor, ik zit in het ene gebied en ik wil helemaal naar het andere
   gebied. Kan ik dan gewoon een knop indrukken en zetten, oké, ik wil naar Ogrimai. Als ik hoorde ben uiteraard. Terwijl
   ik helemaal op het andere werelddeel zit."* (Willow: Orgrimmar, Horde) en op het voorstel: *"Ja, dit kunnen we nu best
@@ -832,7 +832,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Gebouwd: `DialogPopup.lua` maakt de knop niet meer in Forever; Midnight houdt hem. Titels in NewChoices en
   ForeverDirection krijgen in Forever een eigen rechtergrens. Spel: F. Site: nee.
 
-### Tas vol: wat kan weg, wat verkopen, wat vernietigen of looten (idee van Rob, 20 nov — nog niet beoordeeld)
+### Tas vol: wat kan weg, wat verkopen, wat vernietigen of looten (idee van Rob, 20 nov) — ✅ JA MIDDEL (Rob: "Beide ja"), GEBOUWD 20 nov; deels getest (Destroy 21 nov), rest wacht op test
 - Voor wie:      allebei (AFGELEID)
 - Moment:        wanneer je tas vol zit (of bijna). AFGELEID: "inventory full"-moment of BAG_UPDATE_DELAYED; nog niet bepaald.
 - Spel:          Forever (Rob 20 nov 07:07: *"Alles gaat over forever en de namen zijn addons"*)
@@ -866,7 +866,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Site:          nee
 - ⏳ Eerst uitzoeken: wat doet **All for One** precies, en welke van die opties zijn nuttig voor ons? (Rob: "nog eens
                  nakijken"; niet gedaan, NIET GEMETEN. Licentie checken vóór we iets overnemen, alleen het idee, eigen code.)
-- Rob zegt:      nog niet beoordeeld (ja / nee / later). 20 nov: Rob koos "3" = eerst uitzoeken (bouwchat).
+- Rob zegt:      20 nov: Rob koos "3" = eerst uitzoeken (bouwchat). Daarna ✅ JA MIDDEL, zie onderaan dit blok.
 - UITGEZOCHT 20 nov (mh-research + zelf nagekeken):
                  Blizzards Forever-code (Gethe/wow-ui-source `forever`, 1.60.1.70959) GEMETEN: UseContainerItem zonder
                  HasRestrictions (maar retail blokkeerde MH met dezelfde docs → test), C_MerchantFrame.SellAllJunkItems +
@@ -882,7 +882,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
                  (*"toch wil ik graag die knop erbij per stuk. Dat we dat kunnen destroyen."*): Destroy per item, Pick up
                  the loot, MH: sell junk — alleen op een klik. Wacht op Robs test. GROOT = niet gekozen.
 
-### Shortest Path: de kortste weg naar een plek — uitzoeken wat die addon meer doet (idee van Rob, 20 nov — nog niet beoordeeld)
+### Shortest Path: de kortste weg naar een plek — uitzoeken wat die addon meer doet (idee van Rob, 20 nov) — ✅ JA, advies 1 + 2 GEBOUWD 20 nov, wacht op test; 3-5 ⏸️ later
 - Voor wie:      allebei (AFGELEID)
 - Moment:        als je ergens heen wilt en wilt weten wat de snelste route is. Nog niet bepaald.
 - Spel:          Forever (Rob 20 nov 07:07: *"Alles gaat over forever en de namen zijn addons"*)
@@ -910,7 +910,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
                  ✅ 1 + 2 GEBOUWD 20 nov in `ForeverTravel.lua` (wacht op Robs test).
                  ⏸️ 3, 4, 5 en loopkaarten: NIET nu (zelfde zin: "zo meteen wel kijken wat we eventueel verder doen").
 
-### Rest XP: waar kan ik makkelijk uitloggen en toch rested XP krijgen (idee van Rob, 20 nov — nog niet beoordeeld)
+### Rest XP: waar kan ik makkelijk uitloggen en toch rested XP krijgen (idee van Rob, 20 nov) — ✅ JA, GEBOUWD 20 nov, wacht op test
 - Voor wie:      nieuweling (AFGELEID: rested XP is vooral iets van levelen)
 - Moment:        als je klaar bent en wilt uitloggen. Nog niet bepaald hoe de speler het ziet.
 - Spel:          Forever (Rob 20 nov 07:07: *"Alles gaat over forever en de namen zijn addons"*)
@@ -944,7 +944,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
                  dorpsherbergen door `IsResting()`. Fennick Rest = PolyForm (geen open source), RestedAlts = MIT:
                  alleen het idee. Wacht op Robs test.
 
-### Forever: Loot Sparkles — questitems, kruiden en erts laten glinsteren (idee van Rob, 20 nov — Rob vindt dit interessant)
+### Forever: Loot Sparkles — questitems, kruiden en erts laten glinsteren (idee van Rob, 20 nov) — ✅ JA, GEBOUWD 20 nov; ster bij kruiden/erts getest 21 nov, rest wacht op test
 - Voor wie:      allebei (AFGELEID: nieuwelingen missen questitems, veteranen kunnen er hinder van hebben)
 - Moment:        bij het inloggen en na een wissel van grafische instelling (zie "Hoe de addon het doet")
 - Spel:          Forever
@@ -986,7 +986,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
                  `FNODE_ICON_SW` (icoon van de game) en `FNODE_GLOW_SW` (gloed van MH), allebei standaard uit.
                  Wacht op Robs test.
 
-### Pijl-zin bij een zeppelin, boot of tram: "wacht en stap in" i.p.v. "loop erdoor" (Rob, 20 nov — fout gemeld)
+### Pijl-zin bij een zeppelin, boot of tram: "wacht en stap in" i.p.v. "loop erdoor" (fout gemeld door Rob, 20 nov) — ✅ JA (Rob: "moet … opgelost worden"), GEBOUWD 20 nov, wacht op test
 - Rob zegt:      *"Dat is natuurlijk technisch niet correct, want je loopt niet door de Zeppelin heen. Je neemt de
                  Zeppelin. Je komt er nergens anders uit. Dus dat moet nagekeken worden en eventueel opgelost worden."*
                  (Carola zag het op een class-training-route.) GEBOUWD 20 nov: `ns.ArrowAtStepText` in NativeArrow.lua,
@@ -1023,9 +1023,10 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Vindbaar:      nog niet bepaald
 - Werk:          groot als swap, klein als alleen weergave (AFGELEID)
 - Site:          nee
-- Rob zegt:      nog niet beoordeeld (ja / nee / later)
+- Rob zegt:      20 nov nog niet beoordeeld; 23 nov ✅ JA voor onderzoek, daarna A + D gekozen (zie de kop en het blok 23 nov
+                 bovenaan). Stap 1 (`/mh layer`) GEBOUWD, wacht op Robs 3 metingen.
 
-### Skill up voor je beroepen (idee van Rob, 20 nov — nog erg kort, nog niet beoordeeld)
+### Skill up voor je beroepen (idee van Rob, 20 nov) — ✅ JA MIDDEL, GEBOUWD 20 nov, wacht op test; GROOT ⏸️ later
 - Voor wie:      nieuweling (AFGELEID)
 - Moment:        nog niet bepaald
 - Spel:          Forever (Rob 20 nov 07:07: *"Alles gaat over forever en de namen zijn addons"*)
@@ -1274,7 +1275,7 @@ gebruiken."* Uitslag (bouwchat 15-11, alleen op main, NIET in het spel gezien):
 Hier komt wat Rob goedkeurt, ook wat hij rechtstreeks in de bouwchat vraagt (Rob, 10 nov: *"ja we willen het op 1
 lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met de commit erbij. Na zijn test naar **Af**.
 
-### Forever: pagina "What is what" — elk Forever-woord in 2-3 zinnen, met een knop naar de plek in MH — ✅ JA, NU (28 nov)
+### Forever: pagina "What is what" — elk Forever-woord in 2-3 zinnen, met een knop naar de plek in MH — ✅ JA, GEBOUWD 28 nov, wacht op test
 - Bron: Rob 28 nov (via Sparring 28-11), letterlijk: *"misschien moeten we inmiddels ook weer een soort info-pagina maken
   voor het forever-gedeelte. Met wat het allemaal is eigenlijk. Want ik heb werkelijk geen idee wat die writs zijn."* →
   op "eerst in het spel, daarna de site": *"allebei"*. Spel: F. Voor wie: N.
@@ -1296,7 +1297,7 @@ lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met d
   *"ik wil alles :)"*. Spel: F. Voor wie: N.
 - Stand: GEBOUWD 29 nov (Bouwchat 29-11, `af75e17`), 8 talen; wacht op Robs test (TESTLIJST 29 nov).
 
-### Forever: hunter-pets — trucs leren, welke pet het best, zeldzame dieren om te temmen — ✅ JA, NU (29 nov)
+### Forever: hunter-pets — trucs leren, welke pet het best, zeldzame dieren om te temmen — ✅ JA, GEBOUWD 29 nov, wacht op test
 - Bron: Rob 29 nov (via Sparring 29-11), letterlijk: *"ja leg ook uit hoe ik de pets trucs leer , en ook advies wat we
   gevonden hebben online (of gaan vionden) over welke pets we eigenlijk het beste kunnen gebruiken, ook een apart stuk over
   bv rare pets ed die we kunnen tamen lijkt me oook leuk :)"*. Spel: F. Voor wie: N (hunters).
