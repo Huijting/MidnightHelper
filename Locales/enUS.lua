@@ -4290,6 +4290,11 @@ ns._mhLocales.enUS = {
 	-- 5.9.0, 24 Nov 2026 (Rob via Sparring 24-11: "release 5.9.0").
 	-- 5.9.1, 25 Nov 2026 (Rob via Sparring: "release 5.9.1"). Player things only.
 	-- 5.16.0, 2 Dec 2026 (Rob via Sparring 02-12: "go voor een release"; text "oke"). Player things only.
+	-- 5.17.0, 3 Dec 2026 (Rob via Sparring 03-12: "go"). Player things only.
+	CHANGELOG_5170_1 = "Midnight: MH now opens on a new first page, Overview: five short cards (this week, Great Vault, news, gear, Delves), each with a button to the details. Tick \"Open MH on This Week, as before\" at the bottom for the old start.",
+	CHANGELOG_5170_2 = "Midnight, In the game now: the December events with their dates, a short Talebound explanation, and a warning with how to back up your settings (some players lose Edit Mode layouts, keybinds and macros since 12.1.7).",
+	CHANGELOG_5170_3 = "Forever: Which weapon? explains for every class what a new weapon type means. How to play has more When needed tips (Cold Snap, Seal of Wisdom, Curse of the Elements, Dampen Magic, Shaman cleansing totems and more).",
+	CHANGELOG_5170_4 = "Forever: Skill up shows roughly what buying the rest of your ingredients costs.",
 	CHANGELOG_5160_1 = "Forever: every spell your class can learn now has an explanation in How you play or What is what (Mage teleports and portals, Hunter tracking, Shaman totems and more).",
 	CHANGELOG_5160_2 = "Forever What to press: emergency buttons and dispels get their own lines under When needed (Shield Wall, Divine Shield, Barkskin, Psychic Scream, removing poison, curses and diseases, and more).",
 	CHANGELOG_5160_3 = "Forever What to press: crowd control too (Polymorph, Freezing Trap, Blind, Gouge, Kidney Shot, Entangling Roots, Hamstring, Mocking Blow for the tank in a group, and more).",

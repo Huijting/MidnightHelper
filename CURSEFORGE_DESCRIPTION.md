@@ -57,7 +57,8 @@ from Retail to **Forever** and install it there as well. You get help made for l
   *Keys & macros* tab or with `/mh order`.
 - **Which weapon?** for every class: which weapon kinds suit you, which you can already use, and where you learn the
   others, for your level and race. The stats line says what counts most for you first: weapon damage per second, or
-  spell damage and healing.
+  spell damage and healing. Picked up a new weapon type? It says where to learn it, why it hits weakly at first, and
+  when the type really matters.
 - **Class quests for all nine classes**, step by step with the arrow: from the level 1 note that sends you to your
   trainer to druid forms, warlock demons, shaman totems, hunter pets, weapon quests and more; the arrow moves on to the
   next step by itself. *Do this now* tells you
@@ -106,7 +107,8 @@ from Retail to **Forever** and install it there as well. You get help made for l
   needs is bought or made once, right before the step that needs it.
 - **Gathering spots**: the herbs and ore you gather show as dots on the world map and the minimap, so you can come
   back for them (you choose once whether you want this). Spots we gathered ourselves are added to yours. *Skill up*
-  now also covers Mining, Herbalism, Skinning and Fishing.
+  now also covers Mining, Herbalism, Skinning and Fishing, and shows roughly what buying the rest of your ingredients
+  costs.
 - **Reagents, ammo and bags**: MH tells you when you run short of a class reagent or of ammo, with the nearest seller
   and a big alert before you run out, and when there is a usable or bigger bag in your bags.
 
@@ -154,6 +156,9 @@ from Retail to **Forever** and install it there as well. You get help made for l
 Your gear says "Champion 4/6", your Great Vault has three empty slots, and the game never explains either. For players
 who just hit 90 or are coming back after a break:
 
+- **Overview**: the first page MH opens on. Five short cards answer what you want to know when you log in: what is
+  still open this week, your Great Vault, what is new in the game (events with their dates, Talebound), whether you can
+  upgrade your gear, and your Delves. Each card has a button to the details. Prefer to start on This Week? One tick.
 - **This Week**: the one page you need: what to do now, with a *Take me there* button. Mostly solo? One switch puts
   delves first. Hit level 90 and a small window shows where to go next. The patch 12.1.7 campaign, **The Coreway
   Advance**, stands open there until you finish it: where to start, *Show the way*, and how many of its quests this

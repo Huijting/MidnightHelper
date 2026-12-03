@@ -15,6 +15,13 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    noodknoppen) blijven `mh-research` (Opus). Geef helpers alleen de bestanden/regels die ze nodig hebben, nooit
    "lees alles".
 
+## ▶▶▶ 3 dec nacht: RELEASE 5.17.0 (Rob via Sparring 03-12, letterlijk: *"go"*)
+
+- Gewone release, geen beta. Tekst = het voorstel dat Rob zag + één herstart-zin (nieuw bestand MidnightOverview.lua).
+  In-game CHANGELOG_5170_1..4. ForeverGatherSeed opnieuw: 77 plekken op 4 kaarten (was 59/3).
+  CURSEFORGE_DESCRIPTION.md bijgewerkt (Overview, wapensoort, Skill up kosten): Rob moet hem op CF plakken.
+- Tag/run/CF-bestanden: zie SITE_SEIN (bijgewerkt na de upload).
+
 ## ▶▶▶ 3 dec laat (Bouwchat 03-12 (2)): controleronde vóór de release (Rob via Sparring: *"Ja, start de controle ronde maar."*)
 
 - Geen release-go. Scope = alle spelersteksten sinds v5.16.0 (68 enUS-keys), 6 porties, A+B mh-research (Opus).

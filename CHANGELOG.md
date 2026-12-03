@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented in this file.
 
+## 5.17.0
+
+📌 **2026-12-03, RELEASE (Rob via Sparring 03-12, letterlijk: "go"; tekst = het voorstel dat hij zag; gewone release,
+geen beta).** Commits v5.16.0..HEAD + deze release-commit. In-game: CHANGELOG_5170_1 t/m _4. `RELEASE_NOTES.md` =
+`docs/CURSEFORGE_5.17.0.md` (byte-gelijk; met één herstart-zin erbij). NIEUW bestand (GEMETEN, git diff
+--diff-filter=A): Modules/MidnightOverview.lua → herstart nodig. Vóór de tag: controleronde A+B (mh-research, Opus) op
+alle spelersteksten sinds 5.16.0 (`Tools\verhuizing\controleronde-0312-*`), reparaties in e0f1276; prijs per stuk
+nagemeten (3113d7c, code klopte al).
+
+- **Midnight Overview:** nieuwe eerste pagina met vijf kaarten (week, Great Vault, nieuws, gear, Delves); vinkje "open op
+  This Week zoals vroeger"; Vault telt alleen Raid/Dungeons/World.
+- **In the game now:** december-events (Delves Bonus, Midnight Dungeon Event, Winter Veil), Talebound-uitleg en
+  backup-waarschuwing met uitklapregel.
+- **Forever:** "Which weapon?" nieuwe-wapensoort-regel voor alle classes; stapel d "When needed" + Dampen Magic, Cold
+  Snap, Seal of Wisdom, Curse of the Elements, eigen cleansing-totemregels; Skill up kosten per ingrediënt en totaal.
+
 ## 5.16.0
 
 📌 **2026-12-02, RELEASE (Rob via Sparring 02-12, letterlijk: "doe de controle ronde en go voor een release, zeg jij
