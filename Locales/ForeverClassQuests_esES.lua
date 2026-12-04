@@ -380,7 +380,7 @@ for k, v in pairs({
 	FORDER_ROLE_TIP_PICK = "Clic: la ventana muestra el orden de este rol.",
 	FORDER_ROLE_TIP_AUTO = "Se muestra ahora (sola: tu dirección, o la forma en la que estás).",
 	FORDER_ROLE_TIP_MINE = "Se muestra ahora porque hiciste clic en él. Haz clic otra vez: la ventana sigue otra vez tu dirección y tu forma.",
-	FORDER_ROLE_TIP_DRUID = "En Forever no eliges especialización: todo Druida recibe el oso, el felino y las sanaciones. Los talentos solo hacen más fuerte uno de ellos. Estos botones solo cambian lo que muestra esta ventana.",
+	FORDER_ROLE_TIP_DRUID = "En Forever no eliges especialización: todo Druida recibe el oso, el felino, los hechizos de Equilibrio a distancia y las sanaciones. Los talentos solo hacen más fuerte uno de ellos. Estos botones solo cambian lo que muestra esta ventana.",
 	FORDER_ROLE_TIP = "En Forever no eliges especialización: recibes los hechizos de cada rol de tu clase. Los talentos solo hacen más fuerte uno de ellos. Estos botones solo cambian lo que muestra esta ventana.",
 	CMDLIST_ORDER = "La ventana pequeña de orden: qué tecla, en qué orden (activada o no).",
 	FHOWTO_EARLY_LEARN_HEAD = "Aprende ahora con tu instructor:",

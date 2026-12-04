@@ -32,7 +32,10 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   samenvatting: *"Ja, het klopt."*
 - Gebouwd: knopjes bovenaan het schermpje, alleen weergave (richting, talenten en de toetsen blijven), per character
   bewaard, nog eens klikken = automatisch; vinkje op tab Toetsen & macro's + `/mh order roles on|off`; uitleg in de
-  tooltip. Geen Balance (advies), Monk later, geen vorm-waarschuwing. Test: TESTLIJST "4 dec (nacht)".
+  tooltip. Monk later, geen vorm-waarschuwing. Test: TESTLIJST "4 dec (nacht)".
+- Na Robs eerste test (Druid 20, nlNL), Rob: *"zouden we ook niet een knop moeten hebben voor Moonkin, of als we niet in
+  een van deze drie vormen zitten?"* → Sparring-advies ja → 4e Druid-knopje **Balance** (Wrath/Moonfire, vanaf 10).
+  En de fout "Beer"/"Kat" in nlNL → **Bear**/**Cat** (clientnaam-regel), ook elders in nlNL waar het de Druid-vorm is.
 - Meegenomen (vaste ja "fout + advies"): talent-reset-prijs nu "begint op 1 goud en wordt elke keer duurder".
 
 ### Forever: geen "Upgrade" voor een wapen dat je spells uitzet (bug Rob, Rogue + Mining Pick, 4 dec) — ✅ JA (Sparring-taak), GEBOUWD 4 dec (d195aa7), wacht op test

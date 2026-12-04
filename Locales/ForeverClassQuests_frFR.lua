@@ -359,7 +359,7 @@ for k, v in pairs({
 	FORDER_ROLE_TIP_PICK = "Clic : la fenêtre montre l'ordre de ce rôle.",
 	FORDER_ROLE_TIP_AUTO = "Affiché maintenant (tout seul : ta direction, ou la forme où tu es).",
 	FORDER_ROLE_TIP_MINE = "Affiché maintenant, parce que tu as cliqué dessus. Clique encore : la fenêtre suit de nouveau ta direction et ta forme.",
-	FORDER_ROLE_TIP_DRUID = "Dans Forever, tu ne choisis pas de spécialisation : chaque Druide reçoit l'ours, le félin et les soins. Les talents n'en rendent qu'un plus fort. Ces boutons ne changent que ce que montre cette fenêtre.",
+	FORDER_ROLE_TIP_DRUID = "Dans Forever, tu ne choisis pas de spécialisation : chaque Druide reçoit l'ours, le félin, les sorts d'Equilibre à distance et les soins. Les talents n'en rendent qu'un plus fort. Ces boutons ne changent que ce que montre cette fenêtre.",
 	FORDER_ROLE_TIP = "Dans Forever, tu ne choisis pas de spécialisation : tu reçois les sorts de chaque rôle de ta classe. Les talents n'en rendent qu'un plus fort. Ces boutons ne changent que ce que montre cette fenêtre.",
 	CMDLIST_ORDER = "La petite fenêtre d'ordre : quelle touche, dans quel ordre (activée ou non).",
 	FHOWTO_EARLY_LEARN_HEAD = "À apprendre maintenant chez ton maître :",

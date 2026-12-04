@@ -4967,11 +4967,13 @@ end
 -- Eventueel met de opties om ze te kunnen verbergen"; on the summary: "Ja, het klopt."). A row of buttons at the top of
 -- the order panel picks which role's order it shows. ONLY the panel: never the direction, talents or the block's keys
 -- (ns.ForeverRoleForm, the Druid's heal key, keeps following the direction). Kept per character; the shown button again
--- = automatic. No Balance button (advice, Sparring: "Balance niet erbij"); Monk later. Forever has no spec choice
+-- = automatic. Balance got its own button after Rob's test (4 dec, via Sparring: "zouden we ook niet een knop moeten
+-- hebben voor Moonkin, of als we niet in een van deze drie vormen zitten?"): the existing Balance row (Wrath/Moonfire),
+-- from level 10 like the rest. Monk later. Forever has no spec choice
 -- (A+B, GEMETEN: ChrSpecialization 1 row per class), so every role's spells are yours: no "not in Cat Form" warning.
 -- The panel has no secure frames (GEMETEN, see the aura redraw below), so a click works in a fight too.
 --------------------------------------------------------------------------------
-local ROLE_BUTTONS = { DRUID = { 1, 2, 4 }, PRIEST = { 1, 2, 3 }, PALADIN = { 1, 2, 3 }, SHAMAN = { 1, 2, 3 } }
+local ROLE_BUTTONS = { DRUID = { 1, 2, 3, 4 }, PRIEST = { 1, 2, 3 }, PALADIN = { 1, 2, 3 }, SHAMAN = { 1, 2, 3 } }
 
 local function ViewKey()
 	return (UnitGUID and UnitGUID("player")) or (UnitName and UnitName("player")) or "?"

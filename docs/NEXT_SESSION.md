@@ -38,6 +38,13 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    0 fouten; check_drift alleen de 3 oude keys. AFGELEID: klikken in een gevecht werkt (geen secure frames, GEMETEN 0
    in dit bestand) — testpunt voor Rob. Eigen vertalingen de/fr/es/pt/ru (ForeverClassQuests_*.lua).
    Ook: talent-reset-zin in alle packs nu "begint op 1 goud en wordt elke keer duurder" (5/10 betwist, A+B).
+   **Na Robs test (Druid 20, nlNL):** ROLE_BUTTONS.DRUID nu 1,2,3,4 (Balance erbij; Rob: *"zouden we ook niet een knop
+   moeten hebben voor Moonkin …"*). GEMETEN offline: Druid 25 = 4 knopjes, Druid 10-19 = 3 (Cat Form pas 20), onder 10
+   geen; class_check 3240 schermen 0 fouten. nlNL "Beer"/"Kat" → Bear/Cat (clientnaam-regel) in
+   ForeverHowToPlay_nlNL.lua (rol-titels + teksten) en nlNL.lua (PLAYCARD_104_TERMS, r.3939, FDIR_DRUID_2,
+   FBLOCK_FG_SW_DESC, FORDER_ROLE_TIP_DRUID). Echte dieren (Hunter-pets, NPC-beren, Black Tabby) bleven. Druid-tooltip
+   noemt nu ook Balance (7 talen; de/fr/es/pt/ru eigen vertaling). OPEN, gemeld aan Sparring: DungeonTips.lua nlNL Ruia
+   "moonkin-vorm"/"beervorm" (baasvorm, clientnaam niet gemeten); frFR-titel "Equilibre" zonder É (niet gemeten).
 4. Rob testen ook TESTLIJST "3 dec (nacht)" (7 punten controleronde).
 
 ## ▶▶▶ 4 dec avond (Bouwchat 04-12): "Volgorde nu" — meer Backstab-achtige fouten, alle 9 classes (Rob via Sparring)
