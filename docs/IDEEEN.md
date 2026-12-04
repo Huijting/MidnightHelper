@@ -26,7 +26,9 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Forever Druid: caster-plaatjes (Moonfire, Starfire) weg in Bear/Cat, terug na de vorm (vraag van Rob, 4 dec) — ✅ JA (optie 1), GEBOUWD 4 dec, wacht op test
+### Forever Druid: caster-plaatjes (Moonfire, Starfire) weg in Bear/Cat, terug na de vorm (vraag van Rob, 4 dec) — ✅ AF voor de Druid (zie Af); Rogue/Warrior wacht op test
+- Rob getest als Druid (via Sparring 04-12): *"Ja, dit ziet er keurig uit. Dus dit: ja, super, ben blij mee."*
+  Rogue in Stealth en de Warrior-stances zijn nog NIET in het spel getest (TESTLIJST "4 dec (na 5.17.1)").
 - Rob na zijn gevechtstest (via Sparring): *"Nee, dit gaat ook goed. Dat vakje wordt leeg, dus ik denk dat we de
   oplossing gevonden hebben."* Gebouwd voor de hele soort: Druid-vormen, Rogue-Stealth, Warrior-stances (zelfde code,
   leest de macro). Test: TESTLIJST "4 dec (na 5.17.1)"; diagnose `/mh blockicons`.
@@ -52,7 +54,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   alleen leeg waar de toets in die vorm niets doet; heeft de vorm een eigen spell (Shred in Cat enz.), dan blijft dat
   plaatje staan.
 - Bytes: max 151 + 0 (optie 1); muis-over maakt voor deze spells geen verschil (GEMETEN, MO_HELP/MO_HARM).
-- Voor wie: N + V. Spel: F. Werk: klein-middel (AFGELEID). Status: niets gebouwd.
+- Voor wie: N + V. Spel: F. Werk: klein-middel (AFGELEID). Status: gebouwd 409d734; Druid getest, Rogue/Warrior open.
 
 ### Twinmap-achtig MH-scherm op een tweede monitor ("Doe dit nu" + "Wat druk je nu") (idee van Rob, 4 dec) — ⏸️ GEPAUZEERD
 - Wat: een eigen MH-scherm buiten het spel, op een tweede monitor, zoals Twinmap. Toont "Doe dit nu" en "Wat druk je nu".
@@ -2367,6 +2369,10 @@ Stand 15 nov avond: 1 gebouwd (1f521e5), 2 gemeten, 3 rapport + A/B gebouwd (zie
 ## Af — sinds de oude lijsten gebouwd (niet opnieuw voorstellen)
 
 GEMETEN vandaag in de code. Niet gemeten: of het in een release zit en of het in het spel werkt.
+
+- **Forever: leeg vakje op een toets die in je vorm niets doet** (Druid; 4 dec) — `ForeverBlock.lua` `IconRule`/`BodyIdle`,
+  409d734. Rob getest als Druid: *"Ja, dit ziet er keurig uit. Dus dit: ja, super, ben blij mee."* Nog niet in een
+  release. Rogue/Warrior-deel: nog niet getest (blok bovenaan Open).
 
 - **Death-recap-les uit Blizzards eigen recap** (oude A1) — `Retrospective.lua:312-322`, gebouwd 10 okt.
 - **Codex: Midnight beginnen op een alt** (oude A3) — `MidnightCodexData.lua:165-168`.

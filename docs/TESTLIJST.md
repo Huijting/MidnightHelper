@@ -30,14 +30,17 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 Rob: *"Maar dit is inderdaad wat ik wil: dat als we in bear vorm gaan, die tijdelijk weg is."* Gebouwd voor elke class
 met vormen of houdingen (Druid, Rogue in Stealth, Warrior-stances). Alleen op Blizzards eigen balken.
 
-- [ ] **Druid, Bear Form:** de toetsen 2 en 3 (Moonfire, Starfire) zijn een **leeg vakje**, met het randje en de
+✅ **Druid-deel afgevinkt** (Rob via Sparring 04-12, getest als Druid: *"Ja, dit ziet er keurig uit. Dus dit: ja, super,
+ben blij mee."*). Zijn zin is een algemene ja op de Druid; de vijf Druid-punten zijn niet één voor één genoemd.
+
+- [x] **Druid, Bear Form:** de toetsen 2 en 3 (Moonfire, Starfire) zijn een **leeg vakje**, met het randje en de
       toetsletter nog zichtbaar. Ga je uit de vorm, dan komt Moonfire/Starfire **vanzelf** terug.
-- [ ] **Druid, Cat Form:** toets 3 toont **Shred** (als je die kent) en toets 2 **Rake** (vanaf 24). Een toets zonder
+- [x] **Druid, Cat Form:** toets 3 toont **Shred** (als je die kent) en toets 2 **Rake** (vanaf 24). Een toets zonder
       kat-spell is leeg.
-- [ ] **In een gevecht** van vorm wisselen (Bear → Cat → normaal): de vakjes gaan mee, en er komt **geen** melding
+- [x] **In een gevecht** van vorm wisselen (Bear → Cat → normaal): de vakjes gaan mee, en er komt **geen** melding
       "Interface action blocked".
-- [ ] **Shift- en Ctrl-balken:** ook daar wordt een caster-spell leeg in een vorm (bijvoorbeeld Shift-1 Hurricane).
-- [ ] **C** blijft altijd een plaatje houden (C doet in elke vorm iets).
+- [x] **Shift- en Ctrl-balken:** ook daar wordt een caster-spell leeg in een vorm (bijvoorbeeld Shift-1 Hurricane).
+- [x] **C** blijft altijd een plaatje houden (C doet in elke vorm iets).
 - [ ] **Warrior:** een toets zonder spell voor jouw stance is leeg, bijvoorbeeld F (Taunt / Mocking Blow) in Berserker
       Stance en Z (Shield Block) in Battle Stance. Wissel je van stance, dan komt het plaatje terug.
 - [ ] **Rogue in Stealth:** Evasion (Z) is leeg; uit Stealth komt het terug.

@@ -37,8 +37,9 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    ook Rogue (Stealth) en Warrior (stances), met dezelfde code. Events UPDATE_SHAPESHIFT_FORM/UPDATE_BONUS_ACTIONBAR/
    UPDATE_MACROS + de hook op Update. Diagnose `/mh blockicons`. Offline (scratch icons_test.lua): 48236 checks tegen
    een orakel uit de class-tabel, 0 fouten (Druid/Rogue/Warrior, beide layouts, muis-over aan/uit, lv 1-60, macro
-   geschreven in de ene vorm en bekeken in de andere). class_check 0 FOUT. Wacht op Robs test: TESTLIJST "4 dec (na
-   5.17.1)". AFGELEID, niet gemeten: GetActionInfo-id niet gebruikt (macro via naam); Bartender/ElvUI niet.
+   geschreven in de ene vorm en bekeken in de andere). class_check 0 FOUT. ✅ Druid GETEST door Rob (via Sparring):
+   *"Ja, dit ziet er keurig uit. Dus dit: ja, super, ben blij mee."* ⏭️ Rogue (Stealth) en Warrior (stances) nog niet
+   in het spel getest: TESTLIJST "4 dec (na 5.17.1)". Niet in een release zonder Robs go. AFGELEID, niet gemeten: GetActionInfo-id niet gebruikt (macro via naam); Bartender/ElvUI niet.
 3d. ✅ **Mini-controleronde 5.17.1 gedaan (4 dec laat)** — releasepoort van 30 nov. Rob via Sparring, letterlijk:
    *"Ja, ik moet toch een mini-controle vinden."* (Willow: "wil"). Scope: alle nieuwe spelersteksten sinds v5.17.0
    (~21 enUS-keys, spelersdata f1aa163/3190a3a, releasetekst-ontwerp, vertalingen van die keys).
