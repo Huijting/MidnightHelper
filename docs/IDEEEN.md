@@ -26,7 +26,10 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Forever Druid: caster-plaatjes (Moonfire, Starfire) weg in Bear/Cat, terug na de vorm (vraag van Rob, 4 dec) — ❓ WACHT OP ROB (keuze + test 1)
+### Forever Druid: caster-plaatjes (Moonfire, Starfire) weg in Bear/Cat, terug na de vorm (vraag van Rob, 4 dec) — ✅ JA (optie 1), GEBOUWD 4 dec, wacht op test
+- Rob na zijn gevechtstest (via Sparring): *"Nee, dit gaat ook goed. Dat vakje wordt leeg, dus ik denk dat we de
+  oplossing gevonden hebben."* Gebouwd voor de hele soort: Druid-vormen, Rogue-Stealth, Warrior-stances (zelfde code,
+  leest de macro). Test: TESTLIJST "4 dec (na 5.17.1)"; diagnose `/mh blockicons`.
 - Rob (via Sparring 04-12): *"als we het plaatje C kunnen veranderen, waarom kunnen we dat plaatje dan niet weghalen en
   weer terugzetten zodra we uit die vorm zijn?"* — zijn oude "laat maar zo staan" vervalt. Geen vraagteken.
 - Gemeten (mh-research, 4 dec, alleen lezen): toets 2 = Lacerate/Rake/Moonfire, toets 3 = Primal Bite/Shred/Starfire
@@ -42,6 +45,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Advies: optie 1, maar pas na test 1 (Bear Form, muis op toets 3, chat:
   `/run local t=GetMouseFoci and GetMouseFoci() local f=t and t[1] or GetMouseFocus() f.icon:SetAlpha(0)`;
   ook in een gevecht; vormwissel; herstel met SetAlpha(1) of /reload).
+- Test 1 buiten gevecht ✅ (Rob via Sparring, 4 dec): *"Maar dit is inderdaad wat ik wil: dat als we in bear vorm gaan,
+  die tijdelijk weg is."* (Bleef leeg na de vormwissel: verwacht, het /run-commando zet niets terug.) Stap 6 (in
+  gevecht) volgt. Nog niet bouwen.
+- Regel (Sparring, bevestigd met Robs eerste vraag *"waarom zie ik spells die ik niet kan gebruiken in beer vorm ??"*):
+  alleen leeg waar de toets in die vorm niets doet; heeft de vorm een eigen spell (Shred in Cat enz.), dan blijft dat
+  plaatje staan.
 - Bytes: max 151 + 0 (optie 1); muis-over maakt voor deze spells geen verschil (GEMETEN, MO_HELP/MO_HARM).
 - Voor wie: N + V. Spel: F. Werk: klein-middel (AFGELEID). Status: niets gebouwd.
 

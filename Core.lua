@@ -1626,6 +1626,17 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		end
 		return
 	end
+	-- /mh blockicons — Forever: which MH block keys show an empty square in this form/stance, and why (4 Dec 2026).
+	if msg == "blockicons" then
+		if ns.ForeverBlockIconReport then
+			for _, line in ipairs(ns.ForeverBlockIconReport()) do
+				print(("|cffffcc00%s|r %s"):format(ns:L("PRINT_PREFIX"), line))
+			end
+		else
+			print(("|cffffcc00%s|r the key block icons are for WoW Forever."):format(ns:L("PRINT_PREFIX")))
+		end
+		return
+	end
 	-- /mh healbtn — Forever Druid: what the secure C-heal button holds (ForeverBlock.lua HealButton, 4 Dec 2026).
 	if msg == "healbtn" then
 		if ns.ForeverHealButtonReport then

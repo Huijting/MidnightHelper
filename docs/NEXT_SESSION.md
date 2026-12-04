@@ -29,9 +29,15 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    (cmp), CHANGELOG_5171_1-4, toc 5.17.1 (beide), SITE_SEIN "getagd". ⏭️ Run + CF-API nameten → SITE_SEIN "staat op
    CurseForge". Run 47408634047 ✅ geslaagd, tag v5.17.1 = b67ecad, GitHub-release met beide zips + release.json
    (GEMETEN 4 dec, `gh release view`). CF-status nog NIET gemeten.
-   ⏭️ Caster-plaatjes in Bear/Cat: GEMETEN (mh-research, alleen lezen), opties in IDEEEN (bovenaan Open) en naar
-   Sparring. Advies: icon-alpha 0 in een vorm zonder eigen spell (0 bytes, alle blokbalken). Wacht op Robs keuze +
-   test 1 (`/run … f.icon:SetAlpha(0)`, ook in gevecht). NIETS gebouwd.
+   ✅ Caster-plaatjes in Bear/Cat: GEBOUWD 4 dec (na 5.17.1, niet in een release). Rob via Sparring, letterlijk: *"Maar
+   dit is inderdaad wat ik wil"* en na zijn gevechtstest *"Nee, dit gaat ook goed. Dat vakje wordt leeg, dus ik denk dat
+   we de oplossing gevonden hebben."* ForeverBlock.lua `IconRule`/`BodyIdle`: leest de MH-macro zelf; leeg (icon alpha 0)
+   als elke /cast-, /castsequence-, /use- en /click-regel een bonusbar-voorwaarde heeft die nu niet past. Daardoor
+   ook Rogue (Stealth) en Warrior (stances), met dezelfde code. Events UPDATE_SHAPESHIFT_FORM/UPDATE_BONUS_ACTIONBAR/
+   UPDATE_MACROS + de hook op Update. Diagnose `/mh blockicons`. Offline (scratch icons_test.lua): 48236 checks tegen
+   een orakel uit de class-tabel, 0 fouten (Druid/Rogue/Warrior, beide layouts, muis-over aan/uit, lv 1-60, macro
+   geschreven in de ene vorm en bekeken in de andere). class_check 0 FOUT. Wacht op Robs test: TESTLIJST "4 dec (na
+   5.17.1)". AFGELEID, niet gemeten: GetActionInfo-id niet gebruikt (macro via naam); Bartender/ElvUI niet.
 3d. ✅ **Mini-controleronde 5.17.1 gedaan (4 dec laat)** — releasepoort van 30 nov. Rob via Sparring, letterlijk:
    *"Ja, ik moet toch een mini-controle vinden."* (Willow: "wil"). Scope: alle nieuwe spelersteksten sinds v5.17.0
    (~21 enUS-keys, spelersdata f1aa163/3190a3a, releasetekst-ontwerp, vertalingen van die keys).

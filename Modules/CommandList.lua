@@ -90,6 +90,7 @@ ns.MH_UNLISTED_ON_PURPOSE = {
 	"roleset", "route", "sba", "simc", "setline", "shards", "shardtest", "shots", "showdown",
 	"socket", "souls", "spell", "stat", "stop", "surges", "survey why", "survey popup", "camera on", "camera off", "maxlevel", "maxlevel popup", "classquest", "classquest go", "camp", "legacy", "blesstip", "blesstip on", "blesstip off", "blesstip reset", "sparkle", "sparkle on", "sparkle off", "rest", "rest go", "fireworks", "fireworks test", "fireworks on", "fireworks off", "survival", "tier", "tierread", "tierscan", "tips", "uinames", "aggro", "threat", "group", "grouptab", "keyblock", "block why", "block place", "block go", "block undo", "block slots", "block restore", "block look", "block layout", "block update", "block export", "achlist why",
 	"presses why", "presses on", "presses off", "presses reset",
+	"blockicons", -- 4 Dec 2026: diagnosis of the empty block squares in a form/stance (ForeverBlock.lua IconRule)
 	"healbtn", -- 4 Dec 2026: diagnosis of the Forever Druid's secure C-heal button (ForeverBlock.lua HealButton)
 	"mark friends", "mark friend", "tp why", "klikken", "klikken blizz",
 	"toast", "twins", "unlearned", "vignettes", "wb", "whatis", "wiki", "worldboss",

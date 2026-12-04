@@ -2065,21 +2065,207 @@ local function HideBlockName(btn)
 		end
 	end
 end
+--------------------------------------------------------------------------------
+-- 4 Dec 2026 (Rob via Sparring 04-12, first: "waarom zie ik spells die ik niet kan gebruiken in beer vorm ??"; on the
+-- options: "Maar dit is inderdaad wat ik wil: dat als we in bear vorm gaan, die tijdelijk weg is."; after his fight
+-- test: "Nee, dit gaat ook goed. Dat vakje wordt leeg, dus ik denk dat we de oplossing gevonden hebben."): an MH block
+-- key that does NOTHING in your current form, stance or Stealth shows an empty square (icon alpha 0); back as soon as
+-- it would do something again. Cosmetic like HideBlockName: the macro, the binding and the press stay the same.
+-- GEMETEN by Rob that day: icon:SetAlpha(0) works in a fight too, no "Interface action blocked". GEMETEN in Blizzard's
+-- Forever ActionButton.lua: Update() calls icon:Show() (so Hide would be undone) and never sets the icon's alpha.
+-- The decision reads the macro itself, not the class table: every /cast, /castsequence, /use or /click line; a clause
+-- counts as "can fire" unless each of its brackets has a bonusbar/nobonusbar part that is false NOW. Only that part is
+-- judged (target, mouseover, combat … count as "could be true"), so the square only empties on form/stance/Stealth,
+-- which the events below follow. Any other line (/petattack, /run …) = the key does something. Not on Bartender/ElvUI
+-- buttons (BAR_BUTTONS only). /mh blockicons prints the decision per button.
+--------------------------------------------------------------------------------
+local function BonusPartTrue(part, offset)
+	local neg, rest = part:match("^(n?o?)bonusbar(.*)$")
+	if not neg or (neg ~= "" and neg ~= "no") then
+		return nil -- not a bonusbar condition
+	end
+	local hit
+	if rest == "" then
+		hit = offset > 0
+	else
+		local list = rest:match("^:([%d/]+)$")
+		if not list then
+			return nil
+		end
+		hit = false
+		for n in list:gmatch("%d+") do
+			if tonumber(n) == offset then
+				hit = true
+			end
+		end
+	end
+	if neg == "no" then
+		hit = not hit
+	end
+	return hit
+end
+
+local function BracketCanFire(inner, offset)
+	for part in (inner .. ","):gmatch("%s*([^,]*),") do
+		if BonusPartTrue(part, offset) == false then
+			return false
+		end
+	end
+	return true
+end
+
+--- Can this macro line's argument fire in the current bonus bar? (only bonusbar parts are judged)
+local function ArgCanFire(arg, offset)
+	for clause in (arg .. ";"):gmatch("([^;]*);") do
+		clause = clause:match("^%s*(.-)%s*$")
+		if clause ~= "" then
+			if clause:sub(1, 1) ~= "[" then
+				return true -- no condition: always
+			end
+			local pos, anyTrue = 1, false
+			while true do
+				local s, e, inner = clause:find("^%[([^%]]*)%]", pos)
+				if not s then
+					break
+				end
+				if BracketCanFire(inner, offset) then
+					anyTrue = true
+				end
+				pos = e + 1
+			end
+			local spell = clause:sub(pos):match("^%s*(.-)%s*$")
+			if anyTrue and spell ~= "" then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+local ACTION_CMD = { ["/cast"] = true, ["/castsequence"] = true, ["/use"] = true, ["/click"] = true }
+
+--- Does the macro body do nothing in this bonus bar? Returns true + a reason, or false + a reason.
+local function BodyIdle(body, offset)
+	if type(body) ~= "string" or body == "" then
+		return false, "no macro text"
+	end
+	local seen = 0
+	for line in (body .. "\n"):gmatch("([^\n]*)\n") do
+		line = line:match("^%s*(.-)%s*$")
+		if line ~= "" and line:sub(1, 1) ~= "#" then
+			local cmd, arg = line:match("^(/%S+)%s*(.*)$")
+			cmd = cmd and cmd:lower()
+			if not (cmd and ACTION_CMD[cmd]) then
+				return false, "other line: " .. line
+			end
+			seen = seen + 1
+			if ArgCanFire(arg, offset) then
+				return false, "can fire: " .. line
+			end
+		end
+	end
+	if seen == 0 then
+		return false, "no action line"
+	end
+	return true, "nothing fits bonusbar " .. offset
+end
+ns.ForeverBlockBodyIdle = BodyIdle -- the offline check
+
+local dimmed = {} -- buttons whose icon WE set to alpha 0 (we only ever undo our own change)
+local lastIcon = {} -- btn -> { key, idle, why } for /mh blockicons
+
+local function IconRule(btn)
+	local a = btn and btn.action
+	local icon = btn and btn.icon
+	if not (a and icon and GetActionInfo) then
+		return
+	end
+	local idle, key, why = false, nil, "not an MH block macro"
+	local ok, kind = pcall(GetActionInfo, a)
+	if ok and kind == "macro" then
+		-- the macro by NAME: GetActionInfo's id for a macro may be the spell it shows, not the macro index (AFGELEID from
+		-- newer clients; not measured on Forever), so it is not used
+		local mname = GetActionText and GetActionText(a)
+		key = ParseBlockName(mname)
+		if key then
+			local idx = GetMacroIndexByName and GetMacroIndexByName(mname)
+			local body = GetMacroBody and idx and idx > 0 and GetMacroBody(idx)
+			local offset = (GetBonusBarOffset and GetBonusBarOffset()) or 0
+			idle, why = BodyIdle(body, offset)
+		end
+	end
+	if idle then
+		icon:SetAlpha(0)
+		dimmed[btn] = true
+	elseif dimmed[btn] then
+		icon:SetAlpha(1)
+		dimmed[btn] = nil
+	end
+	if key then
+		lastIcon[btn] = { key = key, idle = idle, why = why }
+	else
+		lastIcon[btn] = nil
+	end
+end
+
+local function OnButtonUpdate(btn)
+	pcall(HideBlockName, btn)
+	pcall(IconRule, btn)
+end
+
 local hooked = {}
 local function HookButtons()
 	for _, prefix in ipairs(BAR_BUTTONS) do
 		for i = 1, 12 do
 			local b = _G[prefix .. i]
 			if b and not hooked[b] and type(b.Update) == "function" then
-				hooksecurefunc(b, "Update", HideBlockName)
+				hooksecurefunc(b, "Update", OnButtonUpdate)
 				hooked[b] = true
-				pcall(HideBlockName, b)
+				OnButtonUpdate(b)
 			end
 		end
 	end
 end
+
+local function RecheckIcons()
+	for b in pairs(hooked) do
+		pcall(IconRule, b)
+	end
+end
+
+--- /mh blockicons: per MH block button, empty or not, and why.
+function ns.ForeverBlockIconReport()
+	local out = { ("bonus bar now: %s; %d buttons hooked"):format(tostring(GetBonusBarOffset and GetBonusBarOffset()),
+		(function()
+			local n = 0
+			for _ in pairs(hooked) do
+				n = n + 1
+			end
+			return n
+		end)()) }
+	RecheckIcons()
+	local rows = {}
+	for b, r in pairs(lastIcon) do
+		rows[#rows + 1] = ("%s (%s): %s — %s"):format(r.key, b:GetName() or "?", r.idle and "EMPTY" or "shown", r.why)
+	end
+	table.sort(rows)
+	for _, r in ipairs(rows) do
+		out[#out + 1] = r
+	end
+	if #rows == 0 then
+		out[#out + 1] = "no MH block macros on Blizzard's bars"
+	end
+	return out
+end
+
 local hk = CreateFrame("Frame")
 hk:RegisterEvent("PLAYER_ENTERING_WORLD")
-hk:SetScript("OnEvent", function()
-	pcall(HookButtons)
+hk:RegisterEvent("UPDATE_SHAPESHIFT_FORM")
+hk:RegisterEvent("UPDATE_BONUS_ACTIONBAR")
+hk:RegisterEvent("UPDATE_MACROS")
+hk:SetScript("OnEvent", function(_, event)
+	if event == "PLAYER_ENTERING_WORLD" then
+		pcall(HookButtons)
+	end
+	RecheckIcons()
 end)

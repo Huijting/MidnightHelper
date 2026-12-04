@@ -25,6 +25,24 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 4 dec (na 5.17.1) — FOREVER: leeg vakje op een toets die in je vorm niets doet (`/reload`)
+
+Rob: *"Maar dit is inderdaad wat ik wil: dat als we in bear vorm gaan, die tijdelijk weg is."* Gebouwd voor elke class
+met vormen of houdingen (Druid, Rogue in Stealth, Warrior-stances). Alleen op Blizzards eigen balken.
+
+- [ ] **Druid, Bear Form:** de toetsen 2 en 3 (Moonfire, Starfire) zijn een **leeg vakje**, met het randje en de
+      toetsletter nog zichtbaar. Ga je uit de vorm, dan komt Moonfire/Starfire **vanzelf** terug.
+- [ ] **Druid, Cat Form:** toets 3 toont **Shred** (als je die kent) en toets 2 **Rake** (vanaf 24). Een toets zonder
+      kat-spell is leeg.
+- [ ] **In een gevecht** van vorm wisselen (Bear → Cat → normaal): de vakjes gaan mee, en er komt **geen** melding
+      "Interface action blocked".
+- [ ] **Shift- en Ctrl-balken:** ook daar wordt een caster-spell leeg in een vorm (bijvoorbeeld Shift-1 Hurricane).
+- [ ] **C** blijft altijd een plaatje houden (C doet in elke vorm iets).
+- [ ] **Warrior:** een toets zonder spell voor jouw stance is leeg, bijvoorbeeld F (Taunt / Mocking Blow) in Berserker
+      Stance en Z (Shield Block) in Battle Stance. Wissel je van stance, dan komt het plaatje terug.
+- [ ] **Rogue in Stealth:** Evasion (Z) is leeg; uit Stealth komt het terug.
+- [ ] Klopt iets niet? Typ **`/mh blockicons`** in die vorm: MH zegt per toets "EMPTY" of "shown", en waarom.
+
 ## 4 dec (dag) — FOREVER Druid: C brengt je terug naar je vorm, ook als je IN het gevecht wisselt (`/reload`)
 
 Robs melding: *"Net was ik in B-form en ik was aan het vechten. Ik drukte op C en gelijk weer op C en ik kwam terug in
