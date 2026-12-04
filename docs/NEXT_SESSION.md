@@ -43,8 +43,14 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    geen; class_check 3240 schermen 0 fouten. nlNL "Beer"/"Kat" → Bear/Cat (clientnaam-regel) in
    ForeverHowToPlay_nlNL.lua (rol-titels + teksten) en nlNL.lua (PLAYCARD_104_TERMS, r.3939, FDIR_DRUID_2,
    FBLOCK_FG_SW_DESC, FORDER_ROLE_TIP_DRUID). Echte dieren (Hunter-pets, NPC-beren, Black Tabby) bleven. Druid-tooltip
-   noemt nu ook Balance (7 talen; de/fr/es/pt/ru eigen vertaling). OPEN, gemeld aan Sparring: DungeonTips.lua nlNL Ruia
-   "moonkin-vorm"/"beervorm" (baasvorm, clientnaam niet gemeten); frFR-titel "Equilibre" zonder É (niet gemeten).
+   noemt nu ook Balance (7 talen; de/fr/es/pt/ru eigen vertaling).
+   **OPEN voor de volgende baastip-ronde** (Sparring: "nu niets"): DungeonTips.lua nlNL Ruia "moonkin-vorm"/"beervorm"
+   (baasvorm; wat de client toont is niet gemeten).
+   **Rol-titels GEMETEN 4 dec** (gamedata TalentTab + SpellName 5487/768, Forever 1.60.1.71139, de/fr/es/esMX/pt/ru):
+   alle 27 titels per taal = de naam van die client (fr "Equilibre" zonder É klopt: zo staat het in de client),
+   Bear/Cat-titels = woord uit de vormnaam (Bärengestalt, Forme d'ours, Forma de oso, Forma de Urso, Облик медведя).
+   Eén afwijking, vraag aan Rob via Sparring: deDE-client kort af tot "Wiederherst" (Druid + Shaman) en "Verstärk";
+   wij schrijven Wiederherstellung/Verstärkung. Advies: zo laten (zelfde naam, afgekort om de smalle talent-tab).
 4. Rob testen ook TESTLIJST "3 dec (nacht)" (7 punten controleronde).
 
 ## ▶▶▶ 4 dec avond (Bouwchat 04-12): "Volgorde nu" — meer Backstab-achtige fouten, alle 9 classes (Rob via Sparring)

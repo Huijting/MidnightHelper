@@ -36,6 +36,9 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Na Robs eerste test (Druid 20, nlNL), Rob: *"zouden we ook niet een knop moeten hebben voor Moonkin, of als we niet in
   een van deze drie vormen zitten?"* → Sparring-advies ja → 4e Druid-knopje **Balance** (Wrath/Moonfire, vanaf 10).
   En de fout "Beer"/"Kat" in nlNL → **Bear**/**Cat** (clientnaam-regel), ook elders in nlNL waar het de Druid-vorm is.
+- Zijvondst voor de volgende baastip-ronde (Sparring: "nu niets"): nlNL baastip Ruia zegt "moonkin-vorm"/"beervorm".
+- Rol-titels de/fr/es/esMX/pt/ru gemeten (4 dec): alles = clientnaam. Alleen deDE: client kort af ("Wiederherst",
+  "Verstärk"), wij schrijven het hele woord — vraag aan Rob, advies: zo laten.
 - Meegenomen (vaste ja "fout + advies"): talent-reset-prijs nu "begint op 1 goud en wordt elke keer duurder".
 
 ### Forever: geen "Upgrade" voor een wapen dat je spells uitzet (bug Rob, Rogue + Mining Pick, 4 dec) — ✅ JA (Sparring-taak), GEBOUWD 4 dec (d195aa7), wacht op test
