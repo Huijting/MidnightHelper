@@ -592,6 +592,177 @@ local function LoseText(row)
 	return " " .. ns:L("FGEAR_LOSE_FMT"):format(table.concat(names, ", "))
 end
 
+--[[ Spells that need a weapon kind or a shield (4 Dec 2026). Rob via Sparring 04-12, his Rogue: "Mijn Rogue
+	adviseert nu: upgrade Mining Pick in mijn Main Hand. Als ik dat doe, dan kan ik mijn ability die ik gebruik, dat is
+	Sinister Strike, niet gebruiken." GEMETEN DB2 Forever 1.60.1.71139: Mining Pick 2901 = Item ClassID 2 SubclassID 14
+	(Miscellaneous); Sinister Strike 1752 = SpellEquippedItems class 2, mask 173555 (axes, maces, polearm, swords, staff,
+	fist, dagger, spear: NO bit 14). The verdict only weighed stats and DPS, never what the weapon lets you press.
+	GENERATED the same day (scratch weapreq.py): every spell of a class skill line (SkillLine CategoryID 7, pets/mounts/
+	companions left out) x SpellEquippedItems, item class 2 or a shield; passives (SpellMisc Attributes_0 0x40) left out,
+	and the talent procs Weaponmaster / Hack and Slash (AFGELEID: no button). { shield, subclass mask, inventory-type mask,
+	spell ids (all ranks) }. Which hand a row checks is AFGELEID: shield or off-hand type → off-hand, only ranged kinds →
+	ranged slot, else main hand. Inventory-type numbers = Enum.InventoryType (AFGELEID; Devastate 8192 = bit 13 one-hand,
+	Lava Lash bit 22 off-hand, Quick Strike bit 17 two-hand agree with it). ]]
+local SPELL_NEEDS = {
+	{ true, 64, 0, { 20925, 20927, 20928, 1239570, 72, 1671, 1672, 2565, 23922, 23923, 23924, 23925, 871, 440658,
+		440488 } }, -- Holy Shield, Shield Bash, Shield Block, Shield Slam, Shield Wall, Shield of Righteousness, Shockwave
+	{ false, 1378, 131072, { 429765 } }, -- Quick Strike
+	{ false, 145, 0, { 407632 } }, -- Hammer of the Righteous
+	{ false, 173555, 0, { 425711, 1833, 845, 7369, 11608, 11609, 20569, 12809, 19306, 20909, 20910, 1242634, 781, 14272,
+		14273, 407778, 2098, 6760, 6761, 6762, 8623, 8624, 11299, 11300, 31016, 5308, 20658, 20660, 20661, 20662, 8647,
+		8649, 8650, 11197, 11198, 8024, 8027, 8030, 16339, 16342, 415320, 8033, 8038, 10456, 16355, 16356, 14278, 1776,
+		1777, 8629, 11285, 11286, 1715, 7372, 7373, 16511, 78, 284, 285, 1608, 11564, 11565, 11566, 11567, 25286, 678,
+		679, 680, 1866, 2495, 5569, 10332, 10333, 408, 8643, 24118, 24119, 24120, 1299332, 424919, 694, 7400, 7402, 20559,
+		20560, 1495, 14269, 14270, 12294, 21551, 21552, 21553, 7384, 7887, 11584, 11585, 425012, 425013, 402911, 2973,
+		14260, 14261, 14262, 14263, 14264, 14265, 14266, 409691, 409693, 409748, 409750, 409751, 409752, 409754, 409755,
+		415335, 415336, 415337, 415338, 415340, 415341, 415342, 415343, 772, 6546, 6547, 6548, 11572, 11573, 11574, 6572,
+		6574, 7379, 11600, 11601, 25288, 8017, 8018, 8019, 10399, 16314, 16315, 16316, 1943, 8639, 8640, 11273, 11274,
+		11275, 424785, 2070, 6770, 11297, 399985, 1329283, 1329549, 424799, 1752, 1757, 1758, 1759, 1760, 8621, 11293,
+		11294, 1464, 8820, 11604, 11605, 1240193, 1310222, 7386, 7405, 8380, 11596, 11597, 1680, 8232, 8235, 10486, 16362,
+		2974, 14267, 14268 } }, -- every melee ability: Sinister Strike, Eviscerate, Heroic Strike, Raptor Strike, imbues ...
+	{ false, 173555, 4194304, { 408507 } }, -- Lava Lash
+	{ false, 173555, 8192, { 403196 } }, -- Devastate
+	{ false, 173811, 0, { 16341 } }, -- Flametongue Weapon (one rank with its own mask)
+	{ false, 262156, 0, { 19434, 20900, 20901, 20902, 20903, 20904, 3044, 14281, 14282, 14283, 14284, 14285, 14286,
+		14287, 75, 400009, 3674, 14296, 409433, 5116, 14274, 15629, 15630, 15631, 15632, 20736, 2643, 398196, 19503, 3043,
+		1978, 13549, 13550, 13551, 13552, 13553, 13554, 13555, 25295, 1310687, 1310785, 1310786, 19801, 3034, 14279, 14280,
+		1510, 14294, 14295 } }, -- bow / gun / crossbow: Auto Shot, Arcane Shot, Serpent Sting, Between the Eyes ...
+	{ false, 32768, 0, { 8676, 8724, 8725, 11267, 11268, 11269, 53, 2589, 2590, 2591, 8721, 11279, 11280, 11281, 25300,
+		399956, 399960, 399961, 1241582, 1241584, 1241585, 1241586, 1241588, 1241590 } }, -- dagger: Ambush, Backstab, Mutilate
+}
+local RANGED_BITS = 4 + 8 + 65536 + 262144 + 524288 -- bow 2, gun 3, thrown 16, crossbow 18, wand 19
+local INVTYPE_NUM = { INVTYPE_WEAPON = 13, INVTYPE_SHIELD = 14, INVTYPE_RANGED = 15, INVTYPE_2HWEAPON = 17,
+	INVTYPE_WEAPONMAINHAND = 21, INVTYPE_WEAPONOFFHAND = 22, INVTYPE_HOLDABLE = 23, INVTYPE_THROWN = 25,
+	INVTYPE_RANGEDRIGHT = 26 }
+
+local function Bit(mask, n)
+	return math.floor(mask / 2 ^ n) % 2 == 1
+end
+
+local function NeedSlot(need)
+	local shield, mask, inv = need[1], need[2], need[3]
+	if shield or Bit(inv, 22) then
+		return 17
+	end
+	if mask > 0 and inv == 0 then
+		local rest = mask
+		for _, b in ipairs({ 2, 3, 16, 18, 19 }) do
+			if Bit(rest, b) then
+				rest = rest - 2 ^ b
+			end
+		end
+		if rest == 0 then
+			return 18
+		end
+	end
+	return 16
+end
+
+--- Does the item behind this link (or nil = empty) meet the need in that hand?
+local function Meets(link, need, slot)
+	if not link then
+		return false
+	end
+	local info = (C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant
+	local ok, _, _, _, loc, _, classID, subID = pcall(info, link)
+	if not ok then
+		return false
+	end
+	if need[1] then
+		return classID == 4 and subID == 6
+	end
+	if classID ~= 2 or type(subID) ~= "number" then
+		return false
+	end
+	if need[2] > 0 and not Bit(need[2], subID) then
+		return false
+	end
+	if need[3] > 0 then
+		local n = INVTYPE_NUM[loc]
+		if not ((n and Bit(need[3], n)) or (slot == 17 and Bit(need[3], 22))) then
+			return false
+		end
+	end
+	return true
+end
+
+local knownCache, knownAt = nil, -100
+local function KnownNeeds()
+	local now = GetTime and GetTime() or 0
+	if knownCache and now - knownAt < 5 then
+		return knownCache
+	end
+	local fns = { C_SpellBook and C_SpellBook.IsSpellKnown or false, IsPlayerSpell or false, IsSpellKnown or false }
+	local out = {}
+	for _, need in ipairs(SPELL_NEEDS) do
+		for _, id in ipairs(need[4]) do
+			for _, fn in ipairs(fns) do
+				if fn then
+					local okK, v = pcall(fn, id)
+					if okK and v == true then
+						out[#out + 1] = { id = id, need = need, slot = NeedSlot(need) }
+						break
+					end
+				end
+			end
+		end
+	end
+	knownCache, knownAt = out, now
+	return out
+end
+
+local function SpellNameOf(id)
+	local n = C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(id)
+	if not n and GetSpellInfo then
+		n = GetSpellInfo(id)
+	end
+	return n
+end
+
+--- The spells you know that work with what you hold now and no longer with this item: a list of client names (lowest
+--- spell id first, roughly the order you learn them), or nil. row = { link, equipLoc, worn = { slot } }.
+local function LostSpells(row)
+	local first = row.equipLoc and SLOTS[row.equipLoc] and SLOTS[row.equipLoc][1]
+	if not (row.link and (first == 16 or first == 17 or first == 18) and GetInventoryItemLink) then
+		return nil
+	end
+	local now = { [16] = GetInventoryItemLink("player", 16), [17] = GetInventoryItemLink("player", 17),
+		[18] = GetInventoryItemLink("player", 18) }
+	local after = { [16] = now[16], [17] = now[17], [18] = now[18] }
+	if row.equipLoc == "INVTYPE_2HWEAPON" then
+		after[16], after[17] = row.link, nil
+	else
+		after[(row.worn and row.worn.slot) or first] = row.link
+	end
+	local lost, seen = {}, {}
+	for _, k in ipairs(KnownNeeds()) do
+		if Meets(now[k.slot], k.need, k.slot) and not Meets(after[k.slot], k.need, k.slot) then
+			local name = SpellNameOf(k.id) or ("#" .. k.id)
+			if not seen[name] then
+				seen[name] = k.id
+				lost[#lost + 1] = name
+			elseif k.id < seen[name] then
+				seen[name] = k.id
+			end
+		end
+	end
+	if #lost == 0 then
+		return nil
+	end
+	table.sort(lost, function(a, b)
+		return seen[a] < seen[b]
+	end)
+	return lost
+end
+
+--- " With this you can no longer use Sinister Strike, Eviscerate." or "".
+local function SpellLossText(row)
+	if not row.lostSpells then
+		return ""
+	end
+	return " " .. ns:L("FGEAR_SPELLS_LOST_FMT"):format(table.concat(row.lostSpells, ", "))
+end
+
 --- 26 Nov 2026 (Rob, Druid 16, Feral: "waarom vinden wij dit een upgrade en polestar juist de andere ?" A belt with +1
 --- Strength was "Upgrade … Wear it" over one with +2 Stamina, +2 Intellect and 9 more Armor). A small gain in main stats
 --- that costs as much or more in Stamina and Armor is no upgrade: "about equal". Threshold, AFGELEID (not measured):
@@ -610,6 +781,17 @@ local function Sidegrade(row)
 end
 
 local function IsBetter(row)
+	-- 4 Dec 2026: a weapon (or a two-hander / off-hand item in place of a shield) that switches off spells you know is
+	-- no upgrade (Mining Pick + Sinister Strike, see SPELL_NEEDS). Unless your direction's guides name this weapon kind:
+	-- then it stays an upgrade and the line says what you give up (a Combat Rogue's sword over a dagger: no Backstab).
+	row.lostSpells = LostSpells(row)
+	if row.lostSpells then
+		local fitWhy = ns.ForeverDirectionFitText and select(2, ns.ForeverDirectionFitText(row.link))
+		if fitWhy ~= "yes" then
+			row.blockedBySpells = true
+			return false
+		end
+	end
 	-- An enchant you would lose that MH cannot weigh (a proc, weapon damage, spell power ...): no verdict, like "mixed".
 	for _, en in ipairs(Lost(row)) do
 		if en.x then
@@ -713,7 +895,7 @@ local function Decide()
 		local parts, why = Explain(best, main, stamTie, token)
 		-- Step 3 of "Which way do I go?" (19 Nov 2026): the hint also says whether your direction uses this weapon kind.
 		local fit = ns.ForeverDirectionFitText and ns.ForeverDirectionFitText(best.link)
-		local tail = LoseText(best) .. (fit and (" " .. fit) or "")
+		local tail = LoseText(best) .. SpellLossText(best) .. (fit and (" " .. fit) or "")
 		if not best.worn or not best.worn.link then
 			return { index = best.i, kind = "upgrade", text = ns:L("FQH_TAKE_EMPTY_FMT")
 				:format(best.link, table.concat(parts, ", "), why) .. tail }
@@ -970,10 +1152,17 @@ function ns.ForeverGearTipText(link)
 	end
 	local stats = Stats(link, equipLoc) or {}
 	local s, sta = Score(stats, main, stamTie)
-	local row = { stats = stats, worn = worn, ds = s - worn.s, dsta = sta - worn.sta,
+	local row = { link = link, equipLoc = equipLoc, stats = stats, worn = worn, ds = s - worn.s, dsta = sta - worn.sta,
 		darm = (stats.ARMOR or 0) - worn.arm }
 	row.ddps = DeltaDps(stats, worn, main)
-	if not IsBetter(row) then
+	local better = IsBetter(row)
+	if not better and row.blockedBySpells then
+		-- 8th return (4 Dec 2026): the orange tooltip line "MH: With this you can no longer use …". Do this now, the pickup
+		-- notice and Wear it read only the 1st return, so this weapon is never offered as an upgrade.
+		return nil, "switches off spells you know: " .. table.concat(row.lostSpells, ", "), nil, nil, nil, nil, nil,
+			ns:L("FGEAR_SPELLS_LOST_FMT"):format(table.concat(row.lostSpells, ", "))
+	end
+	if not better then
 		local lost = {}
 		for _, en in ipairs(Lost(row)) do
 			lost[#lost + 1] = en.id .. (en.x and " (cannot weigh it)" or "")
@@ -991,7 +1180,7 @@ function ns.ForeverGearTipText(link)
 	end
 	local parts, why = Explain(row, main, stamTie, token)
 	local gains = table.concat(parts, ", ")
-	local lose = LoseText(row)
+	local lose = LoseText(row) .. SpellLossText(row)
 	-- 3rd/4th return: the pieces, for the pickup notice (PickupUpgrade.lua) that words it its own way. 5th (23 Nov 2026,
 	-- ForeverWear.lua): the inventory slot it would replace (the weaker ring, the empty off-hand ...), for "Wear it".
 	-- 6th (25 Nov 2026): " You lose the enchant …" or "", for the pickup notice.
@@ -1015,10 +1204,12 @@ if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and
 				tipLast = "red line in the tooltip: you cannot use or wear it (yet)"
 				return
 			end
-			local text, why, _, _, _, _, side = ns.ForeverGearTipText(link)
+			local text, why, _, _, _, _, side, spellsLost = ns.ForeverGearTipText(link)
 			tipLast = text and ("shown: " .. text) or why
 			if text then
 				tooltip:AddLine(text, 0.37, 1, 0.33, true)
+			elseif spellsLost then
+				tooltip:AddLine("MH: " .. spellsLost, 1, 0.6, 0.25, true) -- orange: this weapon switches spells off
 			elseif side then
 				tooltip:AddLine(side, 1, 0.82, 0.3, true) -- yellow: neither better nor worse
 			end
@@ -1034,7 +1225,7 @@ if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and
 				end
 			end
 			tipLast = tipLast .. "; direction: " .. tostring(fitText or fitWhy)
-			if text or side or fitText then
+			if text or side or spellsLost or fitText then
 				tooltip:Show()
 			end
 		end)

@@ -25,6 +25,19 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 4 dec — FOREVER: geen "Upgrade" meer voor een wapen dat je spells uitzet (`/reload`)
+
+- [ ] **Forever, Rogue (Ima Roquedude), Mining Pick in de tas:** in "Doe dit nu" staat GEEN regel "Upgrade: [Mining
+  Pick] · Main Hand" meer. Hover over de Mining Pick: een oranje regel "MH: With this you can no longer use … Sinister
+  Strike …" (welke spells precies hangt af van wat je kent). `/mh wear why` zegt bij de Mining Pick "switches off spells
+  you know: …".
+- [ ] **Controle, zelfde Rogue:** een dagger of zwaard met meer damage per second dan je huidige wapen krijgt nog wél
+  "Upgrade" (alleen als je daarmee geen spell verliest; een zwaard over een dagger kost Backstab, zie de regel hieronder).
+- [ ] **Als je een richting hebt gekozen en je wapen past erbij** (bv. Combat + zwaard): de upgrade blijft staan, met
+  erachter "With this you can no longer use Backstab." Zonder zo'n richting: geen upgrade, wel de oranje regel.
+- [ ] **Warrior met een shield** (als je die hebt): een two-hander in de tas geeft geen "Upgrade" meer, wel de oranje
+  regel met Shield Bash / Shield Block.
+
 ## 3 dec (na 5.17.0) — FOREVER tooltip van een werpbijl/boog/geweer (`/reload`)
 
 - [x] ✅ (Rob 4 dec via Sparring, screenshot Crude Throwing Axe: grijze regel "MH: Voor je ranged slot: schiet of gooi
@@ -2692,7 +2705,7 @@ Nieuw bestand: sluit het spel eerst helemaal af en start opnieuw. MH laat nog NI
 GEMETEN in `layerProbe` (SV 16:37): één `/reload` in Durotar (1411), 23 s later `/mh layer` = 2 spelers, 9 NPC's, 0 getagd.
 Geen zonewissel, geen verplaatsing, geen uitnodiging in het log. Meting 3 dus één keer gedaan (in een rustig gebied);
 meting 1 + 2 open. BugGrabber: niets van MH.
-- [ ] Meting 3 (drukte): ga in een druk gebied staan en typ `/mh layer`. De eerste regel telt spelers en "already tagged"
+- [vervallen, niet getest] (Rob 4 dec via Sparring, op "Laat je deze ook vallen?": *"ja"*) Meting 3 (drukte): ga in een druk gebied staan en typ `/mh layer`. De eerste regel telt spelers en "already tagged"
       monsters om je heen. Klopt dat ongeveer met wat je ziet? (Zie je "Friendly player nameplates are OFF", dan telt hij
       alleen spelers van de andere factie; dat is een spelinstelling.)
 - [vervallen, niet getest] (Rob 4 dec via Sparring: *"De Layer Swap-meting, die doen we niet, want ik weet per god niet

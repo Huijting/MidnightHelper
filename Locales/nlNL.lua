@@ -4474,6 +4474,7 @@ ns._mhLocales.nlNL = {
 	FENCH_TITLE = "Gear check: enchants",
 	FENCH_NONE = "geen enchant",
 	FGEAR_LOSE_FMT = "Je verliest de enchant op wat je draagt: %s.",
+	FGEAR_SPELLS_LOST_FMT = "Hiermee kun je %s niet meer gebruiken.",
 	FALT_FACQ_FMT = "%s (factie ?)",
 	FALT_OTHERFAC_FMT = " · andere factie, mailen kan niet: %s",
 	FWADV_TITLE = "Welk wapen? (Druid)",

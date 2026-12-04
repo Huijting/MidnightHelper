@@ -6573,6 +6573,7 @@ ns._mhLocales.ruRU = {
 	FENCH_TITLE = "Проверка снаряжения: чары",
 	FENCH_NONE = "без чар",
 	FGEAR_LOSE_FMT = "Вы потеряете чары на том, что сейчас надето: %s.",
+	FGEAR_SPELLS_LOST_FMT = "С этим вы больше не сможете использовать: %s.",
 	FALT_FACQ_FMT = "%s (фракция ?)",
 	FALT_OTHERFAC_FMT = " · другая фракция, почту не отправить: %s",
 	FWADV_TITLE = "Какое оружие? (Друид)",

@@ -25,7 +25,32 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    oranje regel). Op main, niet in 5.17.0; gaat mee in de volgende release.
 3b. ⏹️ **Layer Swap-meting vervalt** (Rob 4 dec via Sparring: *"De Layer Swap-meting, die doen we niet, want ik weet per
    god niet bij wie ik het moet vragen."*). Niet meer als open test voorstellen (TESTLIJST 23 nov, IDEEEN Layer Swap).
+   Meting 3 (drukte) vervalt ook (Rob 4 dec via Sparring: *"ja"*).
+3c. **Upgrade-fout Rogue + Mining Pick gerepareerd, wacht op Robs `/reload`-test** (zie "4 dec" hieronder).
 4. Rob testen ook TESTLIJST "3 dec (nacht)" (7 punten controleronde).
+
+## ▶▶▶ 4 dec (Bouwchat 04-12): Forever-upgrade die je spells uitzet (bug Rob, Rogue + Mining Pick)
+
+- Rob via Sparring 04-12, letterlijk: *"Mijn Rogue adviseert nu: upgrade Mining Pick in mijn Main Hand. Als ik dat doe,
+  dan kan ik mijn ability die ik gebruik, dat is Sinister Strike, niet gebruiken. … het advies voor Main Hand is dus
+  absoluut niet goed."*
+- Oorzaak GEMETEN: DB2 Forever 1.60.1.71139: Mining Pick 2901 = Item ClassID 2 / SubclassID 14 (Miscellaneous); Sinister
+  Strike 1752 = SpellEquippedItems mask 173555 (geen bit 14); Backstab 53 = mask 32768 (alleen dagger). Het oordeel
+  (`ns.ForeverGearTipText` / `IsBetter`, ForeverQuestHint.lua) keek alleen naar stats en DPS. De "past bij je
+  richting"-regel was alleen een tooltipregel, en alleen met een gekozen richting.
+- Hele soort: scratch `weapreq.py` = alle class-spells (SkillLine CategoryID 7, zonder pets/mounts) x SpellEquippedItems:
+  313 rijen, 31 passief eruit (SpellMisc 0x40), plus Weaponmaster / Hack and Slash eruit (talent-procs, AFGELEID). Tabel
+  `SPELL_NEEDS` in ForeverQuestHint.lua: elke melee-spell (173555: Warrior, Rogue, Paladin Holy Strike, Shaman-imbues,
+  Hunter melee), schoten (bow/gun/crossbow), dagger-spells, shield-spells, Devastate / Lava Lash / Quick Strike.
+- Nieuw: `IsBetter` zegt "niet beter" als het item een spell uitzet die je kent en die je huidige wapen/shield toelaat,
+  behalve als je richting deze wapensoort noemt (dan upgrade + zin "With this you can no longer use …"). Tooltip: oranje
+  regel FGEAR_SPELLS_LOST_FMT (8 talen; de/fr/es/pt/it/ru zelf vertaald, niet door moedertaalspreker nagekeken). Geldt
+  voor Doe dit nu, oppak-melding, questbeloning-hint en tooltip (één oordeel). Welke hand een rij nodig heeft = AFGELEID.
+- Offline test (scratch weaptest.lua, echte file + stubs): 9/9 OK (Mining Pick geblokt, betere dagger blijft upgrade,
+  Combat + zwaard = upgrade met Backstab-zin, two-hander bij shield geblokt, spell niet gekend = geen blok, lege hand =
+  geen blok). `/reload` (geen nieuw bestand). Testregels TESTLIJST "4 dec".
+- Keuze die Rob nog kan omdraaien: zonder richting blokt een zwaard over een dagger (Backstab). Lege hoofdhand + Mining
+  Pick blijft een upgrade (je verliest niets).
 
 ## ▶▶▶ 3 dec nacht: RELEASE 5.17.0 (Rob via Sparring 03-12, letterlijk: *"go"*)
 
