@@ -4295,6 +4295,11 @@ ns._mhLocales.enUS = {
 	CHANGELOG_5170_2 = "Midnight, In the game now: the December events with their dates, a short Talebound explanation, and a warning with how to back up your settings (some players lose Edit Mode layouts, keybinds and macros since 12.1.7).",
 	CHANGELOG_5170_3 = "Forever: Which weapon? explains for every class what a new weapon type means. How to play has more When needed tips (Cold Snap, Seal of Wisdom, Curse of the Elements, Dampen Magic, Shaman cleansing totems and more).",
 	CHANGELOG_5170_4 = "Forever: Skill up shows roughly what buying the rest of your ingredients costs.",
+	-- 5.17.1, 4 Dec 2026 (Rob via Sparring 04-12: "Ja, go voor 5.17.1"). Player things only.
+	CHANGELOG_5171_1 = "Forever, What to press: Druid, Priest, Paladin and Shaman get role buttons at the top of the panel (switch them off on the Keys & macros tab).",
+	CHANGELOG_5171_2 = "Forever, Order now: Backstab right before Sinister Strike (only with a dagger), Shred before Claw; situation spells such as Scorch, Rupture and Ferocious Bite get their own line below the row.",
+	CHANGELOG_5171_3 = "Forever: a weapon that does not fit your direction is no longer an \"Upgrade\" when it would switch off spells you know; ranged weapons no longer say they do not fit.",
+	CHANGELOG_5171_4 = "Forever, Druid: in Bear or Cat Form C heals you with Rejuvenation in a fight, the next C puts you back in that form; out of a form C stays Healing Touch.",
 	CHANGELOG_5160_1 = "Forever: every spell your class can learn now has an explanation in How you play or What is what (Mage teleports and portals, Hunter tracking, Shaman totems and more).",
 	CHANGELOG_5160_2 = "Forever What to press: emergency buttons and dispels get their own lines under When needed (Shield Wall, Divine Shield, Barkskin, Psychic Scream, removing poison, curses and diseases, and more).",
 	CHANGELOG_5160_3 = "Forever What to press: crowd control too (Polymorph, Freezing Trap, Blind, Gouge, Kidney Shot, Entangling Roots, Hamstring, Mocking Blow for the tank in a group, and more).",

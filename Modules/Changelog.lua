@@ -4,6 +4,16 @@ local changelogFrame
 
 local CHANGELOG_ENTRIES = {
 	{
+		version = "5.17.1",
+		lines = {
+			-- 4 Dec 2026, release on Rob's "Ja, go voor 5.17.1" (via Sparring 04-12), after the mini check round A + B.
+			"CHANGELOG_5171_1",
+			"CHANGELOG_5171_2",
+			"CHANGELOG_5171_3",
+			"CHANGELOG_5171_4",
+		},
+	},
+	{
 		version = "5.17.0",
 		lines = {
 			-- 3 Dec 2026, release on Rob's "go" (via Sparring 03-12), text = the proposal he was shown.

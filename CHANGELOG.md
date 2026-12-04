@@ -2,6 +2,25 @@
 
 All notable changes to this project are documented in this file.
 
+## 5.17.1
+
+📌 **2026-12-04, RELEASE (Rob via Sparring 04-12, letterlijk: "Ja, go voor 5.17.1" en "Nu een go voor de 5.17.1."; gewone
+release, geen beta).** Commits v5.17.0..HEAD + deze release-commit. In-game: CHANGELOG_5171_1 t/m _4. `RELEASE_NOTES.md` =
+`docs/CURSEFORGE_5.17.1.md` (byte-gelijk, cmp). Geen nieuwe bestanden (GEMETEN, git diff --diff-filter=A leeg): /reload.
+Vóór de tag: mini-controleronde A (mh-research-a, Sonnet) + B (mh-research, Opus) op alle spelersteksten sinds 5.17.0
+(NEXT_SESSION 3d), reparatie in 4dc5981; C-plaatje met muis-over b8d4171 (getest door Rob: *"het plaatje is nu goed na
+de reload"*).
+
+- **Forever What to press:** rol-knoppen (Druid, Priest, Paladin, Shaman) als iconen; schakelaar op Keys & macros.
+- **Forever Order now:** Backstab vlak vóór Sinister Strike (alleen met dolk), Shred vóór Claw; situatie-spells (Scorch,
+  Rupture, Ferocious Bite, Cone of Cold met Ice Lance-talent, …) als regel onder de rij; Mage onder 10, Ice Lance, Holy
+  Priest alleen.
+- **Forever wapens:** geen "Upgrade" voor een wapen buiten je richting dat spells uitzet die je kent; ranged niet meer
+  "past niet".
+- **Forever talent reset:** prijs "vanaf 1 gold, gaat omhoog".
+- **Forever Druid C:** in Bear/Cat in een gevecht Rejuvenation, de volgende C terug in die vorm (secure knop); buiten
+  een vorm Healing Touch; plaatje ook met muis-over.
+
 ## 5.17.0
 
 📌 **2026-12-03, RELEASE (Rob via Sparring 03-12, letterlijk: "go"; tekst = het voorstel dat hij zag; gewone release,

@@ -23,6 +23,14 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    geplakt."*).
 3. ✅ **dae741f getest: GOED** (Rob 4 dec via Sparring, screenshot Crude Throwing Axe met de grijze ranged-regel, geen
    oranje regel). Op main, niet in 5.17.0; gaat mee in de volgende release.
+3e. 🔁 **RELEASE 5.17.1 getagd (4 dec laat)** — Rob via Sparring 04-12, letterlijk: *"Ja, go voor 5.17.1, en daarna
+   gaan we de plaatjes uitzoeken of we het inderdaad weg kunnen halen, ja of nee."* en *"Nu een go voor de 5.17.1."*
+   Zijn test vooraf: *"Ja, het C, het plaatje is nu goed na de reload."* (b8d4171 ✅). Releasebestanden byte-gelijk
+   (cmp), CHANGELOG_5171_1-4, toc 5.17.1 (beide), SITE_SEIN "getagd". ⏭️ Run + CF-API nameten → SITE_SEIN "staat op
+   CurseForge".
+   ⏭️ DAARNA (Rob, zelfde bericht): caster-plaatjes (Starfire, Moonfire …) in Bear/Cat weg en terug buiten de vorm, GEEN
+   vraagteken. Eerder "laat maar zo staan" vervalt. Eerst METEN (#showtooltip leeg/ander plaatje, Shift/Ctrl-balken,
+   255 met muis-over), dan opties in IDEEEN.
 3d. ✅ **Mini-controleronde 5.17.1 gedaan (4 dec laat)** — releasepoort van 30 nov. Rob via Sparring, letterlijk:
    *"Ja, ik moet toch een mini-controle vinden."* (Willow: "wil"). Scope: alle nieuwe spelersteksten sinds v5.17.0
    (~21 enUS-keys, spelersdata f1aa163/3190a3a, releasetekst-ontwerp, vertalingen van die keys).

@@ -28,6 +28,21 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 4 dec 2026 — RELEASE 5.17.1 (Forever: rol-knoppen op What to press, betere Order now, wapens, Druid C in een gevecht)
+- Tag + commit:   v5.17.1 / (release-commit, zie git log "Release 5.17.1")
+- Status:         getagd
+- Mag op de site: ja zodra "staat op CurseForge" (Rob via Sparring 04-12: "Ja, go voor 5.17.1"). Nieuws:
+                  `docs/CURSEFORGE_5.17.1.md` (= `RELEASE_NOTES.md`). Cijferstrook: versie 5.17.1, datum 4 dec 2026.
+                  Geen nieuwe bestanden: /reload.
+- Speler ziet:    Forever: bovenaan het paneel What to press rol-iconen voor Druid, Priest, Paladin en Shaman (klik =
+                  die rol, nog eens = automatisch); Order now zet Backstab vlak vóór Sinister Strike en zet
+                  situatie-spells als regel onder de rij; geen "Upgrade" meer voor een wapen dat spells uitzet;
+                  Druid C in Bear/Cat in een gevecht: Rejuvenation, volgende C terug in die vorm. *(getest door Rob:
+                  rol-knopjes als Druid, Backstab-plek, Druid C v2 en v3, C-plaatje)*
+- Knoplabels:     FORDER_ROLEBTN_SW, FORDER_ROLE_TIP_PICK, FOV_TAB_KEYS
+- Commando's:     /mh order roles on|off
+- Spel:           Forever
+
 ## 3 dec 2026 — RELEASE 5.17.0 (Midnight: nieuwe eerste pagina "Overview" + Talebound-uitleg + december-events; Forever: wapensoort, When needed, kosten in Skill up)
 - Tag + commit:   v5.17.0 / bc62c6e (run 47151931217 groen, 16:33-16:37Z; GitHub-release met beide zips GEMETEN)
 - Status:         staat op CurseForge (GEMETEN, CF-API 3 dec avond): 10014075 MidnightHelper-v5.17.0.zip (12.0.7-12.1.7)

@@ -1,17 +1,11 @@
-# Midnight Helper 5.17.0
+# Midnight Helper 5.17.1
 
-New file in this version: restart the game after updating, a `/reload` is not enough.
-
-## Midnight: a new first page, "Overview"
-
-Open Midnight Helper and you now land on **Overview**: five short cards that answer the questions you have when you log in. What is still open this week, how far your Great Vault is, what is new in the game, whether you can upgrade your gear, and your Delves. Each card has a button to the details. Prefer the old start page? Tick "Open MH on This Week, as before" at the bottom of the Overview.
-
-## In the game now
-
-The December events are listed with their dates: the Delves event, the Midnight dungeon event and Feast of Winter Veil. There is also a short explanation of Talebound, and a warning: since 12.1.7 some players lose their Edit Mode layouts, keybinds and macros. Click it to see how to make a backup.
+A small update for WoW Forever. A `/reload` is enough.
 
 ## WoW Forever
 
-- **Which weapon?** now explains for every class what happens when you pick up a new weapon type: where to learn it, why it hits weakly at first, and when the type really matters.
-- **How to play** has more "When needed" tips for all classes, such as Cold Snap, Seal of Wisdom, Curse of the Elements, Dampen Magic and the Shaman cleansing totems.
-- **Skill up** now shows roughly what buying the rest of your ingredients costs.
+- **"What to press" has role buttons.** Druid, Priest, Paladin and Shaman see small icons at the top of the panel: one per role (Druid: Bear, Cat, Balance, Restoration). Click one to see the order for that role, click it again to go back to automatic. Your talents, your direction and your keys do not change. Switch them off on the Keys & macros tab.
+- **Better order in "Order now".** An alternative is no longer shown as an extra step: Backstab now sits right before Sinister Strike and only shows with a dagger in your main hand (Druid: Shred before Claw). Spells you only use in a certain situation, such as Scorch, Rupture and Ferocious Bite, have left the row and get their own line below it (Frost Mage: Cone of Cold too, once you have the Ice Lance talent). Also fixed: Mage under level 10, Frost Mage Ice Lance, and the Holy Priest when you play alone.
+- **Weapon upgrades.** A weapon that does not fit your direction is no longer called an "Upgrade" when equipping it would switch off spells you know; its tooltip names those spells. A ranged weapon no longer says it does not fit your direction.
+- **Talent reset:** the price now says it starts at 1 gold and goes up each time.
+- **Druid heal key (C) in a fight.** If you play as Bear or Cat: in Cat Form, and in Bear Form until level 36, C casts Rejuvenation on you (you leave the form). Press C again right after and you are back in that same form, also when you switched form during the fight. From level 36, C in Bear Form is Frenzied Regeneration and you stay a bear. Out of a form, C stays Healing Touch, in a fight too.
