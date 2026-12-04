@@ -36,6 +36,8 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Na Robs eerste test (Druid 20, nlNL), Rob: *"zouden we ook niet een knop moeten hebben voor Moonkin, of als we niet in
   een van deze drie vormen zitten?"* → Sparring-advies ja → 4e Druid-knopje **Balance** (Wrath/Moonfire, vanaf 10).
   En de fout "Beer"/"Kat" in nlNL → **Bear**/**Cat** (clientnaam-regel), ook elders in nlNL waar het de Druid-vorm is.
+- Na Robs tweede test (screenshot, "Restoration" piepklein), Rob: *"we kunnen ook de iconen gebruiken ipv tekst :)"*
+  → gebouwd 4 dec: vierkante iconen (vorm of talentboom), naam in de tooltip, goud = gekozen, wit + "automatisch".
 - Zijvondst voor de volgende baastip-ronde (Sparring: "nu niets"): nlNL baastip Ruia zegt "moonkin-vorm"/"beervorm".
 - Rol-titels de/fr/es/esMX/pt/ru gemeten (4 dec): alles = clientnaam. Alleen deDE: client kort af ("Wiederherst",
   "Verstärk"), wij schrijven het hele woord — vraag aan Rob, advies: zo laten.

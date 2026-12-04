@@ -4974,6 +4974,18 @@ end
 -- The panel has no secure frames (GEMETEN, see the aura redraw below), so a click works in a fight too.
 --------------------------------------------------------------------------------
 local ROLE_BUTTONS = { DRUID = { 1, 2, 3, 4 }, PRIEST = { 1, 2, 3 }, PALADIN = { 1, 2, 3 }, SHAMAN = { 1, 2, 3 } }
+-- 4 Dec 2026 (Rob via Sparring, screenshot with "Restoration" shrunk to tiny letters: "we kunnen ook de iconen gebruiken
+-- ipv tekst :)"): the buttons are icons, the role's name moves to the tooltip. One rule: a role played in a form gets
+-- that form's icon, every other role its talent tree's icon. GEMETEN with gamedata, Forever 1.60.1.71139: SpellMisc
+-- 5487 Bear Form = 132276, 768 Cat Form = 132115 (control: 5185 Healing Touch = 136041, the Restoration tree's icon);
+-- TalentTab.SpellIconID per tree (Balance 283, Restoration 282, Discipline 201, Holy 202, Shadow 203, Paladin Holy 382,
+-- Protection 383, Retribution 381, Elemental 261, Enhancement 263, Restoration 262). Same index order as ROLES[token].
+local ROLE_ICONS = {
+	DRUID = { 132276, 132115, 136096, 136041 },
+	PRIEST = { 135987, 237542, 136207 },
+	PALADIN = { 135920, 135893, 135873 },
+	SHAMAN = { 136048, 136051, 136052 },
+}
 
 local function ViewKey()
 	return (UnitGUID and UnitGUID("player")) or (UnitName and UnitName("player")) or "?"
@@ -5015,7 +5027,7 @@ local function RoleView(token, lvl)
 	return i, "your button"
 end
 
---- The buttons to draw: { { i = role index, label = short title } }, or nil under 2 playable roles.
+--- The buttons to draw: { { i = role index, label = short title, icon = file id } }, or nil under 2 playable roles.
 RoleButtonList = function(token, lvl)
 	-- under 10 every character gets the class's own early block (28 Nov 2026, Rob), so no buttons there; GEMETEN in the
 	-- offline check: Paladin Holy and Retribution both "start" at 1, which gave buttons from level 1 without this line.
@@ -5028,7 +5040,8 @@ RoleButtonList = function(token, lvl)
 	for _, i in ipairs(ROLE_BUTTONS[token]) do
 		if RoleViewPlayable(token, i, lvl) then
 			local title = (trList and trList[i] and trList[i].title) or ROLES[token][i].title or "?"
-			out[#out + 1] = { i = i, label = (title:match("^(.-)%s*[:：]") or title) }
+			out[#out + 1] = { i = i, label = (title:match("^(.-)%s*[:：]") or title),
+				icon = ROLE_ICONS[token] and ROLE_ICONS[token][i] or 134400 }
 		end
 	end
 	return #out >= 2 and out or nil
@@ -5663,23 +5676,37 @@ local function LayoutIcons(f, data)
 	f.roleBtn = f.roleBtn or {}
 	local nR = 0
 	if data.roleBtns then
-		local n, gap = #data.roleBtns, 4
-		local bw = math.floor((W - gap * (n - 1)) / n)
+		-- 4 Dec 2026 (Rob: "we kunnen ook de iconen gebruiken ipv tekst :)"): square icons of the panel's own icon size.
+		-- Picked by you = gold edge + glow; shown automatically = white edge and the word "automatic" after the row; the
+		-- others dimmed and grey. The role's name is the tooltip's first line.
+		local gap = 6
 		for j, rb in ipairs(data.roleBtns) do
 			local b = f.roleBtn[j]
 			if not b then
-				b = ns.ForeverStyle.Button(f, bw)
+				b = CreateFrame("Button", nil, f, "BackdropTemplate")
+				b:SetSize(OP_ICON, OP_ICON)
+				b:SetBackdrop({ edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 2 })
+				b.tex = b:CreateTexture(nil, "ARTWORK")
+				b.tex:SetPoint("TOPLEFT", 2, -2)
+				b.tex:SetPoint("BOTTOMRIGHT", -2, 2)
+				b.tex:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+				b.glow = b:CreateTexture(nil, "OVERLAY")
+				b.glow:SetTexture("Interface\\Buttons\\UI-ActionButton-Border")
+				b.glow:SetBlendMode("ADD")
+				b.glow:SetPoint("CENTER")
+				b.glow:SetSize(OP_ICON * 1.9, OP_ICON * 1.9)
 				b:SetScript("OnClick", function(self)
 					ns.ForeverOrderRoleClick(self.roleIdx)
 				end)
-				b:HookScript("OnEnter", function(self)
+				b:SetScript("OnEnter", function(self)
 					if GameTooltip then
 						GameTooltip:SetOwner(self, "ANCHOR_TOP")
-						GameTooltip:SetText(self.tipText or "", 1, 1, 1, 1, true)
+						GameTooltip:SetText(self.tipTitle or "", 1, 0.82, 0, 1, true)
+						GameTooltip:AddLine(self.tipBody or "", 1, 1, 1, true)
 						GameTooltip:Show()
 					end
 				end)
-				b:HookScript("OnLeave", function()
+				b:SetScript("OnLeave", function()
 					if GameTooltip then
 						GameTooltip:Hide()
 					end
@@ -5687,20 +5714,38 @@ local function LayoutIcons(f, data)
 				f.roleBtn[j] = b
 			end
 			local shown = rb.i == data.roleShown
+			local mine = shown and data.roleView ~= nil
 			b.roleIdx = rb.i
-			b:SetSize(bw, 22)
 			b:ClearAllPoints()
-			b:SetPoint("TOPLEFT", OP_PAD + (j - 1) * (bw + gap), y)
-			b:SetLabel(rb.label)
-			b:SetActive(shown)
-			b.tipText = rb.label .. "\n\n" .. ns:L(shown and (data.roleView and "FORDER_ROLE_TIP_MINE" or "FORDER_ROLE_TIP_AUTO")
+			b:SetPoint("TOPLEFT", OP_PAD + (j - 1) * (OP_ICON + gap), y)
+			b.tex:SetTexture(rb.icon)
+			b.tex:SetDesaturated(not shown)
+			b.tex:SetAlpha(shown and 1 or 0.55)
+			if mine then
+				b:SetBackdropBorderColor(th.gold[1], th.gold[2], th.gold[3], 1)
+			elseif shown then
+				b:SetBackdropBorderColor(1, 1, 1, 0.85)
+			else
+				b:SetBackdropBorderColor(0, 0, 0, 0.8)
+			end
+			b.glow:SetVertexColor(th.gold[1], th.gold[2], th.gold[3])
+			b.glow:SetShown(mine)
+			b.tipTitle = rb.label
+			b.tipBody = ns:L(shown and (data.roleView and "FORDER_ROLE_TIP_MINE" or "FORDER_ROLE_TIP_AUTO")
 				or "FORDER_ROLE_TIP_PICK") .. "\n\n" .. ns:L(data.roleToken == "DRUID" and "FORDER_ROLE_TIP_DRUID"
 				or "FORDER_ROLE_TIP")
 			b:EnableMouse(true)
 			b:Show()
 			nR = j
 		end
-		y = y - 28
+		-- "automatic" after the row while no button is picked, so you can see that nothing is chosen
+		if not data.roleView then
+			local s = fs("text", 11, th.dim)
+			s:SetPoint("LEFT", f.roleBtn[nR], "RIGHT", 8, 0)
+			s:SetWidth(W - nR * (OP_ICON + gap))
+			s:SetText(ns:L("FORDER_ROLE_AUTO_WORD"))
+		end
+		y = y - (OP_ICON + 6)
 	end
 	for j = nR + 1, #f.roleBtn do
 		f.roleBtn[j]:Hide()

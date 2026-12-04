@@ -29,22 +29,30 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 
 Het schermpje "Wat druk je in" staat boven level 10 vanzelf uit: zet het aan met de knop **Wat druk je in** (tab Zo
 speel je) of `/mh order`.
-- [ ] **Druid (Carola), level 20+ met Bear Form en Cat Form:** bovenaan het schermpje, onder de titel, staan 4 knopjes:
-  **Bear**, **Cat**, **Balance**, **Restoration** (sinds Robs test van 4 dec: Balance erbij, en in het Nederlands
-  **Bear** en **Cat**, niet meer "Beer" en "Kat"). Past alles op één rij en is elke naam leesbaar? Het knopje van wat je
-  nu ziet is lichter. Klik **Balance**: de rij wordt Wrath → Moonfire (schade van afstand, zonder vorm). Klik
-  **Restoration**: de rij wordt de heal-rij (alleen: Moonfire → Wrath). Klik **Bear**: de Bear-rij (Maul enz.), ook als je in Cat Form staat. Er komt
-  GEEN waarschuwing "niet in Cat Form". Je talenten en je richting veranderen niet.
-- [ ] **Nog eens klikken op het lichte knopje:** het schermpje volgt weer vanzelf je vorm (Cat Form → Cat-rij).
+Sinds Robs tweede test (4 dec, "we kunnen ook de iconen gebruiken ipv tekst :)") zijn de knopjes **vierkante iconen**,
+even groot als de spell-iconen eronder. Bear en Cat = het icoon van Bear Form en Cat Form; de andere rollen = het icoon
+van hun talentboom (zoals in je talentenscherm).
+- [ ] **Druid (Carola), level 20+ met Bear Form en Cat Form:** bovenaan het schermpje, onder de titel, staan 4 iconen
+  op één rij: **Bear Form**, **Cat Form**, **Balance** (icoon van de Balance-boom), **Restoration** (hetzelfde icoon als Healing Touch). Niets gekozen:
+  het icoon van wat je nu ziet heeft een **witte rand** en is in kleur, de rest is grijs en dof, en achter de rij staat
+  "automatisch". Klik **Balance**: dat icoon krijgt een **gouden rand met gloed**, "automatisch" verdwijnt, de rij wordt
+  Wrath → Moonfire (schade van afstand, zonder vorm). Klik **Restoration**: de heal-rij (alleen: Moonfire → Wrath).
+  Klik **Bear**: de Bear-rij (Maul enz.), ook als je in Cat Form staat. Er komt GEEN waarschuwing "niet in Cat Form".
+  Je talenten en je richting veranderen niet.
+- [ ] **Nog eens klikken op het gouden icoon:** de gloed is weg, "automatisch" staat er weer, en het schermpje volgt
+  weer vanzelf je vorm (Cat Form → Cat-rij).
 - [ ] **In een gevecht van Bear naar Cat klikken:** de rij springt meteen naar de Cat-rij (Shred, Claw, Rake, Rip), het
-  Cat-knopje wordt licht. Geen rode foutmelding, geen "actie geblokkeerd".
-- [ ] **Muis op een knopje:** de tooltip zegt de rol, wat een klik doet, en: "In Forever kies je geen spec: elke Druid
+  Cat-icoon krijgt de gouden rand. Geen rode foutmelding, geen "actie geblokkeerd".
+- [ ] **Muis op een icoon:** bovenaan de tooltip in goud de naam van de rol (Bear, Cat, Balance, Restoration), dan wat
+  een klik doet, en: "In Forever kies je geen spec: elke Druid
   krijgt Bear, Cat, de Balance-spells van afstand en de heals. Talenten maken er alleen één sterker. Deze knopjes veranderen alleen wat dit
   schermpje toont."
-- [ ] **Druid level 10-19 (wel Bear Form, nog geen Cat Form):** 3 knopjes, **Bear**, **Balance** en **Restoration**; geen Cat.
+- [ ] **Druid level 10-19 (wel Bear Form, nog geen Cat Form):** 3 iconen, **Bear**, **Balance** en **Restoration**; geen Cat.
 - [ ] **Zo speel je, bij de Druid:** de kopjes heten "Bear: tank" en "Cat: schade van dichtbij" (niet meer Beer/Kat).
-- [ ] **Priest, Paladin, Shaman (level 20+):** 3 knopjes (Discipline/Holy/Shadow; Holy/Protection/Retribution;
-  Elemental/Enhancement/Restoration). Andere classes en elk character onder level 10: geen knopjes.
+- [ ] **Priest, Paladin, Shaman (level 20+):** 3 iconen, de iconen van hun 3 talentbomen (Discipline/Holy/Shadow;
+  Holy/Protection/Retribution; Elemental/Enhancement/Restoration). De naam staat in de tooltip. Andere classes en elk
+  character onder level 10: geen iconen.
+- [ ] **Slot dicht (hangslotje):** de iconen blijven klikbaar en tonen hun tooltip.
 - [ ] **Uitzetten:** tab Toetsen & macro's → **Rol-knopjes op het volgorde-schermpje** uit: de knopjes zijn weg en het
   schermpje volgt weer je richting en vorm. Weer aan: ze zijn terug. (`/mh order roles off` / `on` doet hetzelfde.)
 - [ ] **`/mh order why`:** een tweede regel "role buttons: 3 drawn (Druid 20+: 4 drawn); shown role: … (your button / automatic …)".

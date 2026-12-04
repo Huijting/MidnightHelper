@@ -44,6 +44,11 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    ForeverHowToPlay_nlNL.lua (rol-titels + teksten) en nlNL.lua (PLAYCARD_104_TERMS, r.3939, FDIR_DRUID_2,
    FBLOCK_FG_SW_DESC, FORDER_ROLE_TIP_DRUID). Echte dieren (Hunter-pets, NPC-beren, Black Tabby) bleven. Druid-tooltip
    noemt nu ook Balance (7 talen; de/fr/es/pt/ru eigen vertaling).
+   **Iconen i.p.v. tekst** (Rob: *"we kunnen ook de iconen gebruiken ipv tekst :)"*): ROLE_ICONS in
+   ForeverHowToPlay.lua (vormrol = icoon van de vorm, anders van de talentboom; GEMETEN SpellMisc + TalentTab),
+   28 px (OP_ICON); gekozen = gouden rand + gloed, automatisch = witte rand + woord FORDER_ROLE_AUTO_WORD achter de rij,
+   rest grijs. Naam van de rol = eerste regel van de tooltip. Offline: roletest zonder fout, 3240 schermen 0 fouten.
+   AFGELEID (niet buiten het spel te zien): hoe het eruitziet — TESTLIJST "4 dec (nacht)".
    **OPEN voor de volgende baastip-ronde** (Sparring: "nu niets"): DungeonTips.lua nlNL Ruia "moonkin-vorm"/"beervorm"
    (baasvorm; wat de client toont is niet gemeten).
    **Rol-titels GEMETEN 4 dec** (gamedata TalentTab + SpellName 5487/768, Forever 1.60.1.71139, de/fr/es/esMX/pt/ru):
