@@ -29,6 +29,25 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 3c. **Upgrade-fout Rogue + Mining Pick gerepareerd, wacht op Robs `/reload`-test** (zie "4 dec" hieronder).
 4. Rob testen ook TESTLIJST "3 dec (nacht)" (7 punten controleronde).
 
+## ▶▶▶ 4 dec avond (Bouwchat 04-12): "Volgorde nu" — meer Backstab-achtige fouten, alle 9 classes (Rob via Sparring)
+
+Rob: *"En zijn er meer van die "fouten" zoals backstab op de verkeerde plek ? bij welke classes dan ook ?"*. Sparring: start A+B en
+bouw (Robs vaste ja 30 nov); keuzes die de speler merkt eerst naar Sparring.
+- **Oorzaak (GEMETEN):** de rij neemt ELKE genoemde spell in tekstvolgorde; "of", "anders", "alleen als" ziet hij niet.
+- **Gebouwd (ronde A + B eens):** situ-regels in `ORDER_EXTRA` (haalt de spell uit de rij, zin eronder): Mage Fire Scorch (b2),
+  Frost Cone of Cold (b3); Shaman Enh Fire Nova (b2; geen zin want de 3+-rij noemt hem al, `aoeSkip`); Warlock Affl Immolate (b1) en
+  Destro Bane of Agony (b3) met `FHOWTO_EARLY_STRONG_FMT`; Druid Cat Ferocious Bite; Rogue Rupture (b1, b3) en Sub Slice and Dice (b3).
+  6 nieuwe keys `FHOWTO_EARLY_{SCORCH,CONECOLD,RUPTURE,SND,FIRENOVA,FBITE}_FMT` in enUS/nlNL + de/fr/es/pt/ru (ForeverClassQuests-packs;
+  vertalingen van ons, niet nagekeken). FIRENOVA wordt nu nooit getoond (aoeSkip) maar staat klaar.
+- **Getest (offline, GEMETEN):** class_check_dump met talenten (talenttest.lua) en dagger/zwaard: 3240 schermen elk, 0 fouten.
+  Rijen na de bouw: geen Scorch/Cone of Cold/Fire Nova/Ferocious Bite/Rupture meer; zinnen aanwezig. In-game NIET getest → TESTLIJST "4 dec (avond)".
+- **Gat in de test (GEMETEN):** Arcane Blast, Ice Lance, Mind Flay, Holy Shield (`talent = true` in ForeverMacros), Mortal Strike
+  (talentknoop), Pyroblast (rank 1 niet bij de trainer) ontbraken in de dump omdat KNOWN geen talenten kent. Met talenten: correct.
+- **Healer-rijen:** volgen de soloRow-tabellen (1-2 dec). Klein verschil: Priest Holy-tekst (:735) zegt "Smite and your wand", krijgt de Disc-rij.
+- **Naar Sparring (keuze, NIET gebouwd):** Mage 1-9 hoofdspell Frostbolt of Fireball (A3); Assa/Combat SnD → Eviscerate (kampen
+  verdeeld); Arcane Missiles/Fire Blast (A en B oneens, B: rij klopt); Frost Ice Lance als stap vanaf 20 (nieuw, niet onderzocht);
+  Affliction Drain Life/Siphon Life (botst met besluit 30 nov).
+
 ## ▶▶▶ 4 dec (Bouwchat 04-12): Forever "Volgorde nu" — Backstab vóór Sinister Strike (taak 3, Rob via Sparring)
 
 Rob: *"klopt die volgorde wel ?? zou 2 niet voor 1 moeten zitten ??? op een rogue"*. Rij was Stealth → SS (1) → Backstab (2) → Eviscerate (4).

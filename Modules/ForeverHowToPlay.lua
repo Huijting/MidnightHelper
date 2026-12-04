@@ -2514,7 +2514,13 @@ local ORDER_EXTRA = {
 			{ "Dampen Magic", "FHOWTO_EARLY_DAMPEN_FMT", alone = true, liveD = true },
 			-- 3 Dec 2026 (stack d twijfel 3; Rob via Sparring: "Uiteraard volg ik je advies"): Cold Snap (Frost talent,
 			-- Shift-C), only the part both rounds back: it makes your Frost spells ready again
-			{ "Cold Snap", "FHOWTO_EARLY_COLDSNAP_FMT", band = 3 } },
+			{ "Cold Snap", "FHOWTO_EARLY_COLDSNAP_FMT", band = 3 },
+			-- 4 Dec 2026 (Rob via Sparring: "zijn er meer van die "fouten" zoals backstab op de verkeerde plek ?"; ronde A
+			-- + B agree, DB2 71139 Scorch 22, Cone of Cold 26 / 210 mana): Scorch is Fireball's swap when the enemy is close
+			-- (Fire text :675 "instead of Fireball"), Cone of Cold only when the enemy is close and Ice Lance not ready
+			-- (Frost text :697). Lines, not steps.
+			{ "Scorch", "FHOWTO_EARLY_SCORCH_FMT", band = 2, after = { 133 } }, -- Fireball
+			{ "Cone of Cold", "FHOWTO_EARLY_CONECOLD_FMT", band = 3, names = { 1312002 } } }, -- Ice Lance
 		replaces = { ["Ice Lance"] = { "Fire Blast" } } },
 	-- 30 Nov 2026 (Priest check A+B, Rob via Sparring: "Ik volg uiteraard weer jouw advies"; ronde B's tested form):
 	-- heal = also Greater Heal / Heal (C fell out of the line from 16); wandKey = the Priest's own wand sentence ("finish
@@ -2629,6 +2635,9 @@ local ORDER_EXTRA = {
 		{ "Nature's Grasp", "FHOWTO_EARLY_NGRASP_FMT", caster = true },
 		{ "Hibernate", "FHOWTO_EARLY_HIBERNATE_FMT", caster = true },
 		{ "Dash", "FHOWTO_EARLY_DASH_FMT", form = "cat" },
+		-- 4 Dec 2026 (order check, ronde A + B agree; DB2 71139 Ferocious Bite 1328618 from 24): one finisher moment,
+		-- Rip (the step) on an enemy that lives long, Ferocious Bite on one that dies soon (:517)
+		{ "Ferocious Bite", "FHOWTO_EARLY_FBITE_FMT", form = "cat", after = { 1079 } }, -- Rip
 		{ "Cower", "FHOWTO_EARLY_THREAT_FMT", form = "cat", group = true },
 		{ "Challenging Roar", "FHOWTO_EARLY_GROUPTAUNT_FMT", form = "bear", group = true } } },
 	-- 30 Nov 2026 (Rogue check A+B, Rob via Sparring: "Ik volg uiteraard weer jouw advies" + choices 1-13 "jouw advies",
@@ -2653,7 +2662,12 @@ local ORDER_EXTRA = {
 		{ "Preparation", "FHOWTO_EARLY_PREP_FMT", names = { 1856, 5277 } }, -- Vanish, Evasion
 		{ "Cold Blood", "FHOWTO_EARLY_COLDBLOOD_FMT", after = { 2098 } }, -- Eviscerate
 		{ "Sprint", "FHOWTO_EARLY_SPRINT_FMT" }, -- 2 Dec 2026 (emergency buttons A+B): off the GCD, keeps Stealth
-		{ "Feint", "FHOWTO_EARLY_THREAT_FMT", group = true } }, -- 3 Dec 2026 (stack d A+B): threat, so a group line
+		{ "Feint", "FHOWTO_EARLY_THREAT_FMT", group = true }, -- 3 Dec 2026 (stack d A+B): threat, so a group line
+		-- 4 Dec 2026 (order check, ronde A + B agree): Rupture only on an enemy that will live long (Assa :787, Sub :829;
+		-- Combat's text does not name it); Subtlety's Slice and Dice only in a long fight (:829). Eviscerate stays the step.
+		{ "Rupture", "FHOWTO_EARLY_RUPTURE_FMT", band = 1, after = { 2098 } }, -- Eviscerate
+		{ "Rupture", "FHOWTO_EARLY_RUPTURE_FMT", band = 3, after = { 2098 } },
+		{ "Slice and Dice", "FHOWTO_EARLY_SND_FMT", band = 3, after = { 2098 } } },
 		replaces = { ["Mutilate"] = { "Backstab", "Sinister Strike" }, ["Hemorrhage"] = { "Backstab", "Sinister Strike" } } },
 	-- situ = other "only in this situation" buttons of the Simple order, each with its own line (Rob's Warlock, 28 Nov:
 	-- "life tap staat ook in de volgorde, en eigenlijk moet je die gebruiken als je low op mana bent toch?"); the
@@ -2684,7 +2698,10 @@ local ORDER_EXTRA = {
 			-- reuse the dispel lines; the disease one only in a group (A+B)
 			-- check round 3 Dec (A+B): own totem lines, 1 per 5 s near the totem + the Water slot
 			{ "Poison Cleansing Totem", "FHOWTO_EARLY_TPOISON_FMT", liveD = true },
-			{ "Disease Cleansing Totem", "FHOWTO_EARLY_TDISEASE_FMT", group = true, liveD = true } } },
+			{ "Disease Cleansing Totem", "FHOWTO_EARLY_TDISEASE_FMT", group = true, liveD = true },
+			-- 4 Dec 2026 (order check, ronde A + B agree; Forever tooltip "Tools: Fire Totem"): Enhancement's Fire Nova is
+			-- for two or more enemies near your Fire totem (:948), not a step of the one-enemy row
+			{ "Fire Nova", "FHOWTO_EARLY_FIRENOVA_FMT", band = 2 } } },
 	-- 30 Nov 2026 (Warrior check A+B, Rob via Sparring: "Ik volg uiteraard weer jouw advies"): noform = not for a role in
 	-- that stance. Thunder Clap not in Berserker Stance (F6, DB2 6343 Battle+Defensive); Taunt only for the tank (N1: on F
 	-- in Battle Stance it does nothing); Execute a line, not a step (F4, Icy Veins Arms: "not into a weak mob"), not in
@@ -2745,7 +2762,11 @@ local ORDER_EXTRA = {
 		{ "Curse of Tongues", "FHOWTO_EARLY_TONGUES_FMT", liveD = true },
 		-- twijfel 9 (Rob: "Uiteraard volg ik je advies"): Curse of the Elements (Shift-V, shares the key with Curse of
 		-- Weakness) as "a tough enemy" line; under 20 Curse of Weakness stays where it was
-		{ "Curse of the Elements", "FHOWTO_EARLY_ELEMENTS_FMT" } } },
+		{ "Curse of the Elements", "FHOWTO_EARLY_ELEMENTS_FMT" },
+		-- 4 Dec 2026 (order check, ronde A + B agree): Affliction's Immolate "only on a tough enemy" (:995) and
+		-- Destruction's Bane of Agony "Tough enemy" (:1042) are lines, not steps
+		{ "Immolate", "FHOWTO_EARLY_STRONG_FMT", band = 1 },
+		{ "Bane of Agony", "FHOWTO_EARLY_STRONG_FMT", band = 3 } } },
 }
 
 -- 28 Nov 2026 (Rob via Sparring, Hunter 10: "Aspect of the hawk is niet wat je elke keer moet gebruiken eerst. Maar dat

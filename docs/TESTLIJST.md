@@ -25,6 +25,18 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 4 dec (avond) — FOREVER "Volgorde nu": "alleen als"-spells uit de rij, als zin eronder (`/reload`)
+
+Overal: Hoe speel je → "Volgorde nu". De spell staat NIET meer in de rij, wel als zin eronder (nlNL in het Nederlands).
+- [ ] **Mage Fire, level 22+:** geen Scorch in de rij. Zin: "Enemy close, or you have to move soon? Scorch (…) instead of Fireball: a shorter cast."
+- [ ] **Mage Frost, level 26+:** geen Cone of Cold in de rij. Zin: "Enemy close and Ice Lance not ready? Cone of Cold (…)."
+- [ ] **Shaman Enhancement, level 12+:** geen Fire Nova in de gewone rij. Hij staat nog wel in de rij voor 3+ vijanden (zoals eerst).
+- [ ] **Warlock Affliction, level 10+:** geen Immolate in de rij. Zin: "A strong enemy? Immolate (…)."
+- [ ] **Warlock Destruction, level 10+:** geen Bane of Agony in de rij. Zin: "A strong enemy? Bane of Agony (…)."
+- [ ] **Druid Cat Form, level 24+:** geen Ferocious Bite in de rij (Rip blijft). Zin: "Enemy dies soon? Ferocious Bite (…) instead of Rip."
+- [ ] **Rogue Assassination of Subtlety, level 20+:** geen Rupture in de rij. Zin: "An enemy that will live long (an elite, a boss)? Rupture (…) instead of Eviscerate."
+- [ ] **Rogue Subtlety, level 10+:** geen Slice and Dice in de rij. Zin: "A long fight? Slice and Dice (…) first, then Eviscerate."
+
 ## 4 dec (later) — FOREVER "Volgorde nu": eerst achter de vijand, dan van voren (`/reload`)
 
 - [ ] **Forever, Rogue met een dagger in de hoofdhand (laag level), Hoe speel je → "Volgorde nu":** de rij is Stealth →

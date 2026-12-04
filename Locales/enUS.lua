@@ -8743,6 +8743,13 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_ROOTS_FMT = "A second enemy, or one you want to keep away? %s (%s) on it while it is still away from you: it cannot move or hit you from there (it can still cast). Damage can break it.",
 	FHOWTO_EARLY_POUNCE_FMT = "A caster, or an enemy you want stopped? %s (%s) from Prowl, behind it: a 2-second stun and a bleed. For damage, %s or %s opens better.",
 	FHOWTO_EARLY_BEHIND_FMT = "%s only works from behind the enemy; once the enemy faces you, use %s.",
+	-- 4 Dec 2026 (order check A + B): situation lines for spells that were steps of the row
+	FHOWTO_EARLY_SCORCH_FMT = "Enemy close, or you have to move soon? %s (%s) instead of %s: a shorter cast.",
+	FHOWTO_EARLY_CONECOLD_FMT = "Enemy close and %s not ready? %s (%s).",
+	FHOWTO_EARLY_RUPTURE_FMT = "An enemy that will live long (an elite, a boss)? %s (%s) instead of %s.",
+	FHOWTO_EARLY_SND_FMT = "A long fight? %s (%s) first, then %s.",
+	FHOWTO_EARLY_FIRENOVA_FMT = "Two or more enemies near your Fire totem, and mana to spare? %s (%s).",
+	FHOWTO_EARLY_FBITE_FMT = "Enemy dies soon? %s (%s) instead of %s.",
 	FHOWTO_EARLY_MOCK_FMT = "Enemy runs to someone else and %s is not ready or missed? %s (%s) only works in %s: switch, press it, then back to %s. It holds the enemy for 6 seconds: hit it hard meanwhile.",
 	FHOWTO_EARLY_INTERCEPT_FMT = "In a fight, enemy 8 to 25 yards away, running off or casting? %s (%s): you charge it and stun it for 3 seconds.",
 	FHOWTO_EARLY_RECK_FMT = "A boss or a very hard fight? %s (%s): for 15 seconds you crit far more often and cannot be feared, but you take 20%% more damage. Cooldown 30 minutes.",
