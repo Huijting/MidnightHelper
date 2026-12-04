@@ -506,6 +506,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_FTRAP_FMT = "¿Viene un segundo enemigo hacia ti? %s (%s) a tus pies antes de que llegue: el primer enemigo que la pise queda congelado 10 segundos o más. Cualquier daño rompe el efecto, también el de tu mascota. En grupo: solo para el enemigo que elija el grupo.",
 	FHOWTO_EARLY_ROOTS_FMT = "¿Un segundo enemigo, o uno que quieres mantener lejos? %s (%s) sobre él mientras aún esté lejos de ti: desde ahí no puede moverse ni golpearte (sí puede lanzar hechizos). El daño puede romper el efecto.",
 	FHOWTO_EARLY_POUNCE_FMT = "¿Un lanzador, o un enemigo al que quieres parar? %s (%s) desde Acechar, por la espalda: un aturdimiento de 2 segundos y un sangrado. Para hacer daño, %s o %s es mejor apertura.",
+	FHOWTO_EARLY_BEHIND_FMT = "%s solo funciona por la espalda del enemigo; cuando el enemigo te mire, usa %s.",
 	FHOWTO_EARLY_MOCK_FMT = "¿Un enemigo corre hacia otra persona y %s no está listo o ha fallado? %s (%s) solo funciona en %s: cambia, púlsalo y luego vuelve a %s. Retiene al enemigo durante 6 segundos: mientras tanto, golpéalo fuerte.",
 	FHOWTO_EARLY_INTERCEPT_FMT = "¿En combate, un enemigo a entre 8 y 25 metros que huye o lanza un hechizo? %s (%s): cargas contra él y lo aturdes durante 3 segundos.",
 	FHOWTO_EARLY_RECK_FMT = "¿Un jefe o un combate muy difícil? %s (%s): durante 15 segundos haces golpes críticos mucho más a menudo y no te pueden asustar, pero recibes un 20%% más de daño. Tiempo de reutilización: 30 minutos.",

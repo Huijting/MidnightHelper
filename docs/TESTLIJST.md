@@ -25,6 +25,17 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 4 dec (later) — FOREVER "Volgorde nu": eerst achter de vijand, dan van voren (`/reload`)
+
+- [ ] **Forever, Rogue met een dagger in de hoofdhand (laag level), Hoe speel je → "Volgorde nu":** de rij is Stealth →
+  Backstab (2) → Sinister Strike (1) → Eviscerate (4). Dus 2 staat vóór 1. Onder de rij staat: "Backstab (**2**) only
+  works from behind the enemy; once the enemy faces you, use Sinister Strike (**1**)." (nlNL: "werkt alleen achter de
+  vijand; kijkt de vijand je aan, gebruik dan …").
+- [ ] **Zelfde Rogue met een zwaard, knots of de Mining Pick in de hoofdhand:** Backstab staat NIET meer in de rij, en
+  die zin eronder is er ook niet. (Wissel van wapen en `/reload` of open het venster opnieuw.)
+- [ ] **Druid in Cat Form (level 20 of hoger), "Volgorde nu":** Shred staat direct vóór Claw, met eronder "Shred (…)
+  only works from behind the enemy; once the enemy faces you, use Claw (…)."
+
 ## 4 dec — FOREVER: geen "Upgrade" meer voor een wapen dat je spells uitzet (`/reload`)
 
 - [ ] **Forever, Rogue (Ima Roquedude), Mining Pick in de tas:** in "Doe dit nu" staat GEEN regel "Upgrade: [Mining

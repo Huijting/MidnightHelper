@@ -26,6 +26,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever "Volgorde nu": Backstab vóór Sinister Strike, Shred vóór Claw (vraag van Rob, 4 dec) — ✅ JA (Sparring-taak 3: "repareer het voor de hele soort"), GEBOUWD 4 dec, wacht op test
+- Rob: *"klopt die volgorde wel ?? zou 2 niet voor 1 moeten zitten ??? op een rogue"*.
+- Ronde A + B eens: achter-hit en voren-hit zijn één keuze. Rij zet de achter-hit direct vóór de voren-hit met een zin
+  eronder; Rogue zonder dagger in de hoofdhand: Backstab uit de rij. Ook Druid Cat (Shred/Claw). Test: TESTLIJST "4 dec (later)".
+
 ### Forever Warrior "Which weapon?": nieuwe wapensoort leren + BiS-lijsten (vraag van Rob, 3 dec) — ✅ JA (vaste ja controleronde-vondsten, via Sparring 03-12), GEBOUWD 3 dec, wacht op test
 - Rob: *"als ik bv ga zoeken naar BiS gear geven ze daar voor een tank bv een 1handed mace en een shield aan. terwijl ik nu
   geloof ik een zwaard en shield heb. … het is erg ver weg om te leren en ik vraag me dus af of ik dat wel moet doen"*.

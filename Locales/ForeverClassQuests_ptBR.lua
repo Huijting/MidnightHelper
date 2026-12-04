@@ -476,6 +476,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_FTRAP_FMT = "Um segundo inimigo vindo para cima de você? %s (%s) aos seus pés antes que ele chegue: o primeiro inimigo que pisar nela fica congelado por 10 segundos ou mais. Qualquer dano quebra o efeito, até o do seu ajudante. Em grupo: só para o inimigo que o grupo escolher.",
 	FHOWTO_EARLY_ROOTS_FMT = "Um segundo inimigo, ou um que você quer manter longe? %s (%s) nele enquanto ele ainda estiver longe de você: dali ele não pode se mover nem bater em você (ainda pode lançar feitiços). Dano pode quebrar o efeito.",
 	FHOWTO_EARLY_POUNCE_FMT = "Um conjurador, ou um inimigo que você quer parar? %s (%s) de Espreitar, por trás dele: um atordoamento de 2 segundos e um sangramento. Para dano, %s ou %s abre melhor.",
+	FHOWTO_EARLY_BEHIND_FMT = "%s só funciona pelas costas do inimigo; quando o inimigo olhar para você, use %s.",
 	FHOWTO_EARLY_MOCK_FMT = "Um inimigo corre para outra pessoa e %s não está pronto ou errou? %s (%s) só funciona na %s: troque, aperte e depois volte para a %s. Ele segura o inimigo por 6 segundos: bata forte nele enquanto isso.",
 	FHOWTO_EARLY_INTERCEPT_FMT = "Em luta, inimigo entre 8 e 25 metros, fugindo ou lançando um feitiço? %s (%s): você investe contra ele e atordoa ele por 3 segundos.",
 	FHOWTO_EARLY_RECK_FMT = "Um chefe ou uma luta muito difícil? %s (%s): por 15 segundos você dá acertos críticos com muito mais frequência e não pode ser amedrontado, mas recebe 20%% mais dano. Recarga de 30 minutos.",

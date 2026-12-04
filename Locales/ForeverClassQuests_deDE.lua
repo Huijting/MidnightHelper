@@ -469,6 +469,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_FTRAP_FMT = "Kommt ein zweiter Gegner auf dich zu? %s (%s) zu deinen Füßen, bevor er ankommt: Der erste Gegner, der hineintritt, ist 10 Sekunden oder länger eingefroren. Jeder Schaden bricht den Effekt, auch von deinem Begleiter. In einer Gruppe: nur für den Gegner, den die Gruppe auswählt.",
 	FHOWTO_EARLY_ROOTS_FMT = "Ein zweiter Gegner, oder einer, den du fernhalten willst? %s (%s) auf ihn, solange er noch nicht bei dir ist: Von dort kann er sich nicht bewegen und dich nicht schlagen (zaubern kann er noch). Schaden kann den Effekt brechen.",
 	FHOWTO_EARLY_POUNCE_FMT = "Ein Zauberwirker, oder ein Gegner, den du stoppen willst? %s (%s) aus Schleichen, hinter ihm: eine Betäubung von 2 Sekunden und eine Blutung. Für Schaden eröffnet %s oder %s besser.",
+	FHOWTO_EARLY_BEHIND_FMT = "%s geht nur hinter dem Gegner; schaut dich der Gegner an, nimm %s.",
 	FHOWTO_EARLY_MOCK_FMT = "Läuft ein Gegner zu jemand anderem, und %s ist nicht bereit oder hat verfehlt? %s (%s) wirkt nur in %s: Wechsle, drück es, dann zurück in %s. Es hält den Gegner 6 Sekunden lang fest: Schlag ihn in der Zeit hart.",
 	FHOWTO_EARLY_INTERCEPT_FMT = "Im Kampf, Gegner 8 bis 25 Meter entfernt, läuft er weg oder wirkt er einen Zauber? %s (%s): Du stürmst auf ihn zu und betäubst ihn 3 Sekunden lang.",
 	FHOWTO_EARLY_RECK_FMT = "Ein Boss oder ein sehr harter Kampf? %s (%s): 15 Sekunden lang triffst du viel öfter kritisch und kannst nicht verängstigt werden, aber du nimmst 20 %% mehr Schaden. Abklingzeit 30 Minuten.",

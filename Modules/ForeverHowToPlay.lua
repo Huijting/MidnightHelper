@@ -2446,6 +2446,33 @@ local AOE_ORDER = {
 	},
 }
 
+-- 4 Dec 2026 (Rob via Sparring, Rogue: "zou 2 niet voor 1 moeten zitten ???"; ronde A + B agree): a "from behind" hit
+-- and its "from the front" fallback are not two steps but one choice. You open from behind (Stealth/Prowl), the enemy
+-- turns to you, then the front one. So the behind one stands right before the front one in the row, with a line under
+-- it; dagger = only with a dagger in the main hand (DB2 Forever 71139: Backstab 53 Daggers only), else it leaves the row.
+-- The class text said "Sinister Strike (1) ... Backstab (2) instead", which the row read as 1 → 2.
+local ORDER_BEHIND = {
+	ROGUE = { { "Backstab", "Sinister Strike", dagger = true } },
+	DRUID = { { "Shred", "Claw" } },
+}
+
+--- true/false = the main hand is / is not a dagger; nil = unreadable (then nothing leaves the row)
+local function MainHandDagger()
+	local id = GetInventoryItemID and GetInventoryItemID("player", 16)
+	if not id then
+		return false
+	end
+	local info = (C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant
+	if not info then
+		return nil
+	end
+	local _, _, _, _, _, classID, subID = info(id)
+	if classID == nil then
+		return nil
+	end
+	return classID == 2 and subID == 15
+end
+
 local ORDER_EXTRA = {
 	-- 30 Nov 2026 (Hunter check A+B, Rob via Sparring: "Ik volg uiteraard weer jouw advies" + choices 1-12 "jouw
 	-- advies"): emergency and situation buttons were steps of the row (F1: Feign Death in 248 rows). Lines now: Feign
@@ -3606,6 +3633,44 @@ local function EarlyBlock(token, opt)
 				end
 			end
 		end
+		-- 4 Dec 2026 (ORDER_BEHIND): the behind hit right before its front fallback, or out of the row without a dagger
+		local behindNotes = {}
+		for _, p in ipairs(ORDER_BEHIND[token] or {}) do
+			local ib, ifr
+			for i, k in ipairs(seqK) do
+				if k.en == p[1] then
+					ib = ib or i
+				elseif k.en == p[2] then
+					ifr = ifr or i
+				end
+			end
+			if ib and ifr then
+				if p.dagger and MainHandDagger() == false then
+					table.remove(seq, ib)
+					table.remove(seqK, ib)
+					if data then
+						table.remove(data.seq, ib)
+					end
+				else
+					if ib > ifr then
+						table.insert(seq, ifr, table.remove(seq, ib))
+						table.insert(seqK, ifr, table.remove(seqK, ib))
+						if data then
+							table.insert(data.seq, ifr, table.remove(data.seq, ib))
+						end
+					end
+					local kb, kf
+					for _, k in ipairs(seqK) do
+						if k.en == p[1] then
+							kb = kb or k
+						elseif k.en == p[2] then
+							kf = kf or k
+						end
+					end
+					behindNotes[#behindNotes + 1] = { kb, kf }
+				end
+			end
+		end
 		-- 1 Dec 2026 (soloMode above): alone, the row becomes the known attacks in soloRow/solo order; the group row is kept
 		-- for the "In a group:" line further down. "^..." = the first known spell whose English name matches (a Seal).
 		if soloMode then
@@ -3904,6 +3969,14 @@ local function EarlyBlock(token, opt)
 				end
 				-- tip (29 Nov 2026): more for the icon's tooltip only, not for the line itself
 				data.situ[#data.situ + 1] = { ks = ks, text = text, tip = tip }
+			end
+		end
+		-- 4 Dec 2026 (ORDER_BEHIND): under the row, when to press which ("Backstab (2) only from behind ...")
+		for _, bn in ipairs(behindNotes) do
+			local kb, kf = bn[1], bn[2]
+			if kb and kf then
+				Situ(ns:L("FHOWTO_EARLY_BEHIND_FMT"):format(kb.name .. " (**" .. kb.label .. "**)",
+					kf.name .. " (**" .. kf.label .. "**)"), { kb, kf }, nil, "order")
 			end
 		end
 		-- 30 Nov 2026 (Rob via Sparring 30-11: "ja op je advies", the Bear at 10-17; facts in ronde A + B, both agree:

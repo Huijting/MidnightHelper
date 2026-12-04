@@ -29,12 +29,27 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 3c. **Upgrade-fout Rogue + Mining Pick gerepareerd, wacht op Robs `/reload`-test** (zie "4 dec" hieronder).
 4. Rob testen ook TESTLIJST "3 dec (nacht)" (7 punten controleronde).
 
+## ▶▶▶ 4 dec (Bouwchat 04-12): Forever "Volgorde nu" — Backstab vóór Sinister Strike (taak 3, Rob via Sparring)
+
+Rob: *"klopt die volgorde wel ?? zou 2 niet voor 1 moeten zitten ??? op een rogue"*. Rij was Stealth → SS (1) → Backstab (2) → Eviscerate (4).
+- **Oorzaak (GEMETEN):** de rij sorteert op waar de "Simple order"-tekst een spell noemt (`ForeverHowToPlay.lua` ~3561 FindWord).
+  De Rogue-classtekst (:316) noemt "Sinister Strike (1) … Backstab (2) instead" → een alternatief werd een volgende stap.
+  Assa (:785)/Sub (:828) zetten 2 al vóór 1, maar hielden Backstab ook zonder dagger. Druid Cat Shred/Claw (:514/:516) = zelfde soort.
+- **Onderzoek:** ronde A + B (mh-research, onafhankelijk) eens: Backstab/SS is één keuze, geen twee stappen; Backstab alleen met
+  dagger (DB2 Forever: Backstab 53 Daggers only, GEMETEN); Shred achter / Claw voren. Stealth-openers (Garrote/Ambush/Cheap Shot) zijn al situ-regels.
+- **Fix:** `ORDER_BEHIND` (ROGUE Backstab→SS met `dagger=true`, DRUID Shred→Claw) na het `replaces`-blok: achter-spell direct
+  vóór de voren-spell; geen dagger in de hoofdhand (`MainHandDagger()`, GetItemInfoInstant class 2/sub 15) → Backstab uit de rij.
+  Onder de rij een order-regel `FHOWTO_EARLY_BEHIND_FMT` (enUS/nlNL + de/fr/es/pt/ru in de ForeverClassQuests-packs;
+  die 5 vertalingen zijn van ons, niet door moedertaalsprekers nagekeken).
+- **Getest (offline, GEMETEN):** class_check_dump met dagger en met zwaard, 3240 schermen elk: 0 fouten. Lint 0 HARD, [31] 0 FOUT.
+  In-game nog NIET getest → TESTLIJST "4 dec (later)".
+
 ## ▶▶▶ 4 dec (Bouwchat 04-12): CLAUDE.md ingekort (324 → 209 regels)
 
 Rob, rechtstreeks in de bouwchat: *"Maak CLAUDE.md korter, naar ongeveer 200 regels. Laat alle regels staan."* → na
 de lijst van wat eruit ging: *"commit maar"*. Alle regels staan er nog (83 kernwoorden nagelopen, 0 weg, GEMETEN); de
-hele oude tekst staat ongewijzigd bovenaan `docs/CLAUDE_HISTORIE.md`. Open: Rogue-volgorde "Volgorde nu" (taak 3 van
-Sparring), aantekeningen in de scratchpad van deze chat.
+hele oude tekst staat ongewijzigd bovenaan `docs/CLAUDE_HISTORIE.md`. Rogue-volgorde (taak 3): gebouwd, zie de sectie
+hierboven.
 
 ## ▶▶▶ 4 dec (Bouwchat 04-12): Forever-upgrade die je spells uitzet (bug Rob, Rogue + Mining Pick)
 
