@@ -29,6 +29,13 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 3c. **Upgrade-fout Rogue + Mining Pick gerepareerd, wacht op Robs `/reload`-test** (zie "4 dec" hieronder).
 4. Rob testen ook TESTLIJST "3 dec (nacht)" (7 punten controleronde).
 
+## ▶▶▶ 4 dec (Bouwchat 04-12): CLAUDE.md ingekort (324 → 209 regels)
+
+Rob, rechtstreeks in de bouwchat: *"Maak CLAUDE.md korter, naar ongeveer 200 regels. Laat alle regels staan."* → na
+de lijst van wat eruit ging: *"commit maar"*. Alle regels staan er nog (83 kernwoorden nagelopen, 0 weg, GEMETEN); de
+hele oude tekst staat ongewijzigd bovenaan `docs/CLAUDE_HISTORIE.md`. Open: Rogue-volgorde "Volgorde nu" (taak 3 van
+Sparring), aantekeningen in de scratchpad van deze chat.
+
 ## ▶▶▶ 4 dec (Bouwchat 04-12): Forever-upgrade die je spells uitzet (bug Rob, Rogue + Mining Pick)
 
 - Rob via Sparring 04-12, letterlijk: *"Mijn Rogue adviseert nu: upgrade Mining Pick in mijn Main Hand. Als ik dat doe,
