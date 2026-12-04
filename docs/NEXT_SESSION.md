@@ -19,8 +19,12 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 1. ✅ **5.17.0 staat op CurseForge** (GEMETEN 3 dec avond, na ~4 uur "Processing"): 10014075 Midnight (12.0.7-12.1.7)
    en 10014116 forever (1.60.1), releaseType 1. SITE_SEIN staat op "staat op CurseForge". Niets meer na te meten.
-2. **Rob: CURSEFORGE_DESCRIPTION.md op CF plakken** (Overview, wapensoort, Skill up kosten).
-3. **dae741f wacht op Robs test** (ranged-tooltip, /reload; TESTLIJST "3 dec (na 5.17.0)"). Op main, niet in 5.17.0.
+2. ✅ **CURSEFORGE_DESCRIPTION.md staat op CF** (Rob 4 dec via Sparring: *"Punt twee is gedaan. De CurseForge-tekst is
+   geplakt."*).
+3. ✅ **dae741f getest: GOED** (Rob 4 dec via Sparring, screenshot Crude Throwing Axe met de grijze ranged-regel, geen
+   oranje regel). Op main, niet in 5.17.0; gaat mee in de volgende release.
+3b. ⏹️ **Layer Swap-meting vervalt** (Rob 4 dec via Sparring: *"De Layer Swap-meting, die doen we niet, want ik weet per
+   god niet bij wie ik het moet vragen."*). Niet meer als open test voorstellen (TESTLIJST 23 nov, IDEEEN Layer Swap).
 4. Rob testen ook TESTLIJST "3 dec (nacht)" (7 punten controleronde).
 
 ## ▶▶▶ 3 dec nacht: RELEASE 5.17.0 (Rob via Sparring 03-12, letterlijk: *"go"*)

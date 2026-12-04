@@ -27,7 +27,9 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 
 ## 3 dec (na 5.17.0) — FOREVER tooltip van een werpbijl/boog/geweer (`/reload`)
 
-- [ ] **Forever, Warrior (niet Hunter), hover over een Crude Throwing Axe (of een boog/geweer):** geen oranje regel
+- [x] ✅ (Rob 4 dec via Sparring, screenshot Crude Throwing Axe: grijze regel "MH: Voor je ranged slot: schiet of gooi
+  ermee om een vijand van een afstand naar je toe te halen.", geen oranje regel meer)
+  **Forever, Warrior (niet Hunter), hover over een Crude Throwing Axe (of een boog/geweer):** geen oranje regel
   "Jouw richting gebruikt dit soort wapen niet" meer, maar een grijze regel "MH: For your ranged slot: shoot or throw it
   to pull an enemy to you from a distance." Een Hunter ziet nog de oude groene/oranje regel.
 
@@ -2693,7 +2695,8 @@ meting 1 + 2 open. BugGrabber: niets van MH.
 - [ ] Meting 3 (drukte): ga in een druk gebied staan en typ `/mh layer`. De eerste regel telt spelers en "already tagged"
       monsters om je heen. Klopt dat ongeveer met wat je ziet? (Zie je "Friendly player nameplates are OFF", dan telt hij
       alleen spelers van de andere factie; dat is een spelinstelling.)
-- [ ] Meting 1 + 2 (wisselen): laat je één keer uitnodigen door iemand op een andere layer (een vriend, of met een
+- [vervallen, niet getest] (Rob 4 dec via Sparring: *"De Layer Swap-meting, die doen we niet, want ik weet per god niet
+      bij wie ik het moet vragen."*) Meting 1 + 2 (wisselen): laat je één keer uitnodigen door iemand op een andere layer (een vriend, of met een
       wissel-addon zoals LayerSwap aan) en accepteer. Wissel ook één keer gewoon van zone. Daarna `/mh layer` en `/reload`.
       De bouwchat leest `MidnightHelperDB.layerProbe` en ziet dan of "je wordt verplaatst" alleen bij het wisselen komt.
 
