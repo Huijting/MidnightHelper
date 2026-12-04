@@ -44,9 +44,13 @@ bouw (Robs vaste ja 30 nov); keuzes die de speler merkt eerst naar Sparring.
 - **Gat in de test (GEMETEN):** Arcane Blast, Ice Lance, Mind Flay, Holy Shield (`talent = true` in ForeverMacros), Mortal Strike
   (talentknoop), Pyroblast (rank 1 niet bij de trainer) ontbraken in de dump omdat KNOWN geen talenten kent. Met talenten: correct.
 - **Healer-rijen:** volgen de soloRow-tabellen (1-2 dec). Klein verschil: Priest Holy-tekst (:735) zegt "Smite and your wand", krijgt de Disc-rij.
-- **Naar Sparring (keuze, NIET gebouwd):** Mage 1-9 hoofdspell Frostbolt of Fireball (A3); Assa/Combat SnD → Eviscerate (kampen
-  verdeeld); Arcane Missiles/Fire Blast (A en B oneens, B: rij klopt); Frost Ice Lance als stap vanaf 20 (nieuw, niet onderzocht);
-  Affliction Drain Life/Siphon Life (botst met besluit 30 nov).
+- **✅ Beslist (Rob via Sparring, letterlijk: *"En ik volg je advies."*):** K1 Mage onder 10: Frostbolt de stap vanaf 4,
+  Fireball een zin (`FHOWTO_EARLY_ORFIREBALL_FMT`, nieuwe situ-vlag `classText` = alleen zonder role band) — GEBOUWD.
+  K2 Rogue SnD → Eviscerate, K3 Arcane Missiles/Fire Blast, K5 Affliction-vuller: zo laten. Priest Holy alleen: rij = Smite
+  (`soloRowBand`, eigen tekst r.735) — GEBOUWD. K4 Frost Ice Lance: ronde A + B eens (Forever-tooltips/DB2 71139: niet-bevroren 1/2 tot 1/4 van Fire Blast,
+  gedeelde cooldown Category 19; gidsen: alleen Frozen/Fingers of Frost) → Ice Lance een zin (`FHOWTO_EARLY_ICELANCE_FMT`),
+  de `replaces` van 30 nov weg, Fire Blast weer de laatste stap — GEBOUWD. Offline 3240 schermen, 0 fouten.
+  Rob testte d195aa7 (Mining Pick weg) en 3190a3a (Backstab-plek): ✅ afgevinkt in TESTLIJST.
 
 ## ▶▶▶ 4 dec (Bouwchat 04-12): Forever "Volgorde nu" — Backstab vóór Sinister Strike (taak 3, Rob via Sparring)
 

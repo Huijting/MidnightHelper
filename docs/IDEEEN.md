@@ -34,7 +34,9 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Rob: *"En zijn er meer van die "fouten" zoals backstab op de verkeerde plek ? bij welke classes dan ook ?"*.
 - Ronde A + B eens → gebouwd: Scorch, Cone of Cold, Fire Nova (Enh), Immolate (Affl), Bane of Agony (Destro), Ferocious Bite,
   Rupture, Slice and Dice (Sub) uit de rij, als "alleen als"-zin eronder. Test: TESTLIJST "4 dec (avond)".
-- Keuzes (Mage-hoofdspell 1-9, Slice and Dice Assa/Combat, Arcane Missiles/Fire Blast, Ice Lance, Affliction-vuller) liggen bij Sparring.
+- Keuzes: Rob *"ik volg je advies"* → gebouwd: Mage onder 10 Frostbolt stap + Fireball zin; Frost Ice Lance een zin
+  (Fire Blast terug in de rij); Priest Holy alleen = Smite. Zo gelaten: Rogue Slice and Dice, Arcane Missiles/Fire Blast,
+  Affliction-vuller. Test: TESTLIJST "4 dec (laat)".
 
 ### Forever "Volgorde nu": Backstab vóór Sinister Strike, Shred vóór Claw (vraag van Rob, 4 dec) — ✅ JA (Sparring-taak 3: "repareer het voor de hele soort"), GEBOUWD 4 dec, wacht op test
 - Rob: *"klopt die volgorde wel ?? zou 2 niet voor 1 moeten zitten ??? op een rogue"*.

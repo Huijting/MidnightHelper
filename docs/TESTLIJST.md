@@ -25,6 +25,15 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 4 dec (laat) — FOREVER "Volgorde nu": Mage onder 10, Frost Ice Lance, Priest Holy alleen (`/reload`)
+
+- [ ] **Mage level 4-9, "Volgorde nu":** Fireball staat NIET meer in de rij (Frostbolt wel). Eronder: "Fireball (…) works
+  too, instead of Frostbolt." (nlNL: "kan ook, in plaats van"). **Mage level 1-3:** de rij is alleen Fireball.
+- [ ] **Mage Frost, level 20+ (met het Ice Lance-talent):** de rij is Frostbolt → Fire Blast. Ice Lance staat NIET in de
+  rij. Eronder: "Enemy frozen (by Frost Nova or a talent)? Ice Lance (**F**) instead of Fire Blast."
+- [ ] **Priest Holy, alleen (niet in een groep):** de rij is alleen Smite (**1**). Eerst stond hier de rij van
+  Discipline (Holy Fire, Smite, Mind Blast, Shadow Word: Pain). Met een wand: de wand-zin eronder.
+
 ## 4 dec (avond) — FOREVER "Volgorde nu": "alleen als"-spells uit de rij, als zin eronder (`/reload`)
 
 Overal: Hoe speel je → "Volgorde nu". De spell staat NIET meer in de rij, wel als zin eronder (nlNL in het Nederlands).
@@ -39,10 +48,11 @@ Overal: Hoe speel je → "Volgorde nu". De spell staat NIET meer in de rij, wel 
 
 ## 4 dec (later) — FOREVER "Volgorde nu": eerst achter de vijand, dan van voren (`/reload`)
 
-- [ ] **Forever, Rogue met een dagger in de hoofdhand (laag level), Hoe speel je → "Volgorde nu":** de rij is Stealth →
+- [x] **Forever, Rogue met een dagger in de hoofdhand (laag level), Hoe speel je → "Volgorde nu":** de rij is Stealth →
   Backstab (2) → Sinister Strike (1) → Eviscerate (4). Dus 2 staat vóór 1. Onder de rij staat: "Backstab (**2**) only
   works from behind the enemy; once the enemy faces you, use Sinister Strike (**1**)." (nlNL: "werkt alleen achter de
   vijand; kijkt de vijand je aan, gebruik dan …").
+  ✅ **Getest door Rob, 4 dec** (via Sparring, letterlijk: *"backstep staat op de goede plek"*).
 - [ ] **Zelfde Rogue met een zwaard, knots of de Mining Pick in de hoofdhand:** Backstab staat NIET meer in de rij, en
   die zin eronder is er ook niet. (Wissel van wapen en `/reload` of open het venster opnieuw.)
 - [ ] **Druid in Cat Form (level 20 of hoger), "Volgorde nu":** Shred staat direct vóór Claw, met eronder "Shred (…)
@@ -50,10 +60,12 @@ Overal: Hoe speel je → "Volgorde nu". De spell staat NIET meer in de rij, wel 
 
 ## 4 dec — FOREVER: geen "Upgrade" meer voor een wapen dat je spells uitzet (`/reload`)
 
-- [ ] **Forever, Rogue (Ima Roquedude), Mining Pick in de tas:** in "Doe dit nu" staat GEEN regel "Upgrade: [Mining
+- [x] **Forever, Rogue (Ima Roquedude), Mining Pick in de tas:** in "Doe dit nu" staat GEEN regel "Upgrade: [Mining
   Pick] · Main Hand" meer. Hover over de Mining Pick: een oranje regel "MH: With this you can no longer use … Sinister
   Strike …" (welke spells precies hangt af van wat je kent). `/mh wear why` zegt bij de Mining Pick "switches off spells
   you know: …".
+  ✅ **Getest door Rob, 4 dec** (via Sparring, letterlijk: *"De mining pick is inderdaad weg"*). Hover-regel en
+  `/mh wear why` niet apart genoemd.
 - [ ] **Controle, zelfde Rogue:** een dagger of zwaard met meer damage per second dan je huidige wapen krijgt nog wél
   "Upgrade" (alleen als je daarmee geen spell verliest; een zwaard over een dagger kost Backstab, zie de regel hieronder).
 - [ ] **Als je een richting hebt gekozen en je wapen past erbij** (bv. Combat + zwaard): de upgrade blijft staan, met

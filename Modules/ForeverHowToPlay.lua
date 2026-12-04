@@ -2520,8 +2520,17 @@ local ORDER_EXTRA = {
 			-- (Fire text :675 "instead of Fireball"), Cone of Cold only when the enemy is close and Ice Lance not ready
 			-- (Frost text :697). Lines, not steps.
 			{ "Scorch", "FHOWTO_EARLY_SCORCH_FMT", band = 2, after = { 133 } }, -- Fireball
-			{ "Cone of Cold", "FHOWTO_EARLY_CONECOLD_FMT", band = 3, names = { 1312002 } } }, -- Ice Lance
-		replaces = { ["Ice Lance"] = { "Fire Blast" } } },
+			{ "Cone of Cold", "FHOWTO_EARLY_CONECOLD_FMT", band = 3, names = { 1312002 } }, -- Ice Lance
+			-- 4 Dec 2026 (choice K1, Rob via Sparring: "ik volg je advies"): the class text says "Frostbolt (2) or Fireball
+			-- (1)": one choice. Once Frostbolt is known (4) it is the step and Fireball a line; before 4 Fireball stays the step.
+			{ "Fireball", "FHOWTO_EARLY_ORFIREBALL_FMT", classText = true, needs = 116, skipNeeds = true,
+				after = { 116 } }, -- Frostbolt
+			-- 4 Dec 2026 (choice K4, Rob via Sparring: "ik volg je advies"; ronde A + B agree): Ice Lance is a line, not a
+			-- step. Unfrozen it does 1/2 to 1/4 of Fire Blast (Forever tooltips, DB2 71139) and they share one 8 s cooldown
+			-- (SpellCategories 19); the guides: Ice Lance only on a Frozen enemy or with Fingers of Frost, Fire Blast to
+			-- finish or while moving. So the 30 Nov `replaces` (Ice Lance took Fire Blast's place) is gone: Fire Blast is
+			-- the last step again.
+			{ "Ice Lance", "FHOWTO_EARLY_ICELANCE_FMT", band = 3, names = { 122 }, after = { 2136 } } } }, -- Frost Nova; Fire Blast
 	-- 30 Nov 2026 (Priest check A+B, Rob via Sparring: "Ik volg uiteraard weer jouw advies"; ronde B's tested form):
 	-- heal = also Greater Heal / Heal (C fell out of the line from 16); wandKey = the Priest's own wand sentence ("finish
 	-- with your wand", Icy Veins); solo = a healer's "Alone, nobody to heal?" line with these attack icons (Icy Veins
@@ -2534,6 +2543,9 @@ local ORDER_EXTRA = {
 		-- yourself). Evening (mini round A F2 + B F3, both): the row follows the healer's OWN text, Discipline r.694 "Alone:
 		-- Shield, Holy Fire, Smite, Mind Blast, Shadow Word: Pain, Penance …", the same order as `solo` (the group line).
 		soloRow = { "Holy Fire", "Smite", "Mind Blast", "Shadow Word: Pain" },
+		-- 4 Dec 2026 (order check, Rob via Sparring: "ik volg je advies"): Holy's OWN text (r.735) says alone "questing
+		-- with Smite and your wand"; the wand has its own line, so Holy's row alone is Smite (not Discipline's row)
+		soloRowBand = { [2] = { "Smite" } },
 		groupHeal = { "Power Word: Shield", "Renew", "Prayer of Mending", "Penance", "Greater Heal", "Heal", "Lesser Heal",
 			"Flash Heal", "Prayer of Healing", "Holy Nova" },
 		situ = { { "Fade", "FHOWTO_EARLY_AGGRO_PRI_FMT" }, { "Silence", "FHOWTO_EARLY_INTERRUPT_FMT" },
@@ -3498,6 +3510,9 @@ local function EarlyBlock(token, opt)
 				and (not s.group or (IsInGroup and IsInGroup()) or false)
 				-- 3 Dec 2026 (stack d, Dampen Magic A+B): s.alone = only when NOT in a group (it weakens heals on you)
 				and (not s.alone or not (IsInGroup and IsInGroup()))
+				-- 4 Dec 2026 (Mage choice K1, Rob via Sparring: "ik volg je advies"): s.classText = only while the row is
+				-- read from the CLASS's Simple order (no role band: under 10), not from a role's own text
+				and (not s.classText or not roleBand)
 		end
 		-- s.needs = a spell id (a talent: Eclipse) the line only makes sense with; the row skip above does not wait for it
 		local function SituShown(s)
@@ -3696,7 +3711,8 @@ local function EarlyBlock(token, opt)
 		-- for the "In a group:" line further down. "^..." = the first known spell whose English name matches (a Seal).
 		if soloMode then
 			local sKs, used = {}, {}
-			for _, n in ipairs(extra.soloRow or extra.solo) do
+			-- soloRowBand (4 Dec 2026): one direction's own solo row (Priest Holy: Smite)
+			for _, n in ipairs((extra.soloRowBand and extra.soloRowBand[roleBand]) or extra.soloRow or extra.solo) do
 				local k
 				if n:sub(1, 1) == "^" then
 					for _, kk in ipairs(now.list) do

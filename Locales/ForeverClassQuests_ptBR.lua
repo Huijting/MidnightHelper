@@ -483,6 +483,8 @@ for k, v in pairs({
 	FHOWTO_EARLY_SND_FMT = "Uma luta longa? Primeiro %s (%s), depois %s.",
 	FHOWTO_EARLY_FIRENOVA_FMT = "Dois ou mais inimigos perto do seu totem, e mana sobrando? %s (%s).",
 	FHOWTO_EARLY_FBITE_FMT = "O inimigo vai morrer logo? %s (%s) em vez de %s.",
+	FHOWTO_EARLY_ORFIREBALL_FMT = "%s (%s) também serve, em vez de %s.",
+	FHOWTO_EARLY_ICELANCE_FMT = "Inimigo congelado (por %s ou um talento)? %s (%s) em vez de %s.",
 	FHOWTO_EARLY_MOCK_FMT = "Um inimigo corre para outra pessoa e %s não está pronto ou errou? %s (%s) só funciona na %s: troque, aperte e depois volte para a %s. Ele segura o inimigo por 6 segundos: bata forte nele enquanto isso.",
 	FHOWTO_EARLY_INTERCEPT_FMT = "Em luta, inimigo entre 8 e 25 metros, fugindo ou lançando um feitiço? %s (%s): você investe contra ele e atordoa ele por 3 segundos.",
 	FHOWTO_EARLY_RECK_FMT = "Um chefe ou uma luta muito difícil? %s (%s): por 15 segundos você dá acertos críticos com muito mais frequência e não pode ser amedrontado, mas recebe 20%% mais dano. Recarga de 30 minutos.",

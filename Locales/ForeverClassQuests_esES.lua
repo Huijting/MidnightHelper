@@ -513,6 +513,8 @@ for k, v in pairs({
 	FHOWTO_EARLY_SND_FMT = "¿Un combate largo? Primero %s (%s), luego %s.",
 	FHOWTO_EARLY_FIRENOVA_FMT = "¿Dos o más enemigos cerca de tu tótem, y maná de sobra? %s (%s).",
 	FHOWTO_EARLY_FBITE_FMT = "¿El enemigo va a morir pronto? %s (%s) en lugar de %s.",
+	FHOWTO_EARLY_ORFIREBALL_FMT = "%s (%s) también sirve, en lugar de %s.",
+	FHOWTO_EARLY_ICELANCE_FMT = "¿Enemigo congelado (por %s o un talento)? %s (%s) en lugar de %s.",
 	FHOWTO_EARLY_MOCK_FMT = "¿Un enemigo corre hacia otra persona y %s no está listo o ha fallado? %s (%s) solo funciona en %s: cambia, púlsalo y luego vuelve a %s. Retiene al enemigo durante 6 segundos: mientras tanto, golpéalo fuerte.",
 	FHOWTO_EARLY_INTERCEPT_FMT = "¿En combate, un enemigo a entre 8 y 25 metros que huye o lanza un hechizo? %s (%s): cargas contra él y lo aturdes durante 3 segundos.",
 	FHOWTO_EARLY_RECK_FMT = "¿Un jefe o un combate muy difícil? %s (%s): durante 15 segundos haces golpes críticos mucho más a menudo y no te pueden asustar, pero recibes un 20%% más de daño. Tiempo de reutilización: 30 minutos.",

@@ -476,6 +476,8 @@ for k, v in pairs({
 	FHOWTO_EARLY_SND_FMT = "Ein langer Kampf? Zuerst %s (%s), dann %s.",
 	FHOWTO_EARLY_FIRENOVA_FMT = "Zwei oder mehr Gegner bei deinem Totem, und Mana übrig? %s (%s).",
 	FHOWTO_EARLY_FBITE_FMT = "Stirbt der Gegner gleich? %s (%s) statt %s.",
+	FHOWTO_EARLY_ORFIREBALL_FMT = "%s (%s) geht auch, statt %s.",
+	FHOWTO_EARLY_ICELANCE_FMT = "Gegner eingefroren (durch %s oder ein Talent)? %s (%s) statt %s.",
 	FHOWTO_EARLY_MOCK_FMT = "Läuft ein Gegner zu jemand anderem, und %s ist nicht bereit oder hat verfehlt? %s (%s) wirkt nur in %s: Wechsle, drück es, dann zurück in %s. Es hält den Gegner 6 Sekunden lang fest: Schlag ihn in der Zeit hart.",
 	FHOWTO_EARLY_INTERCEPT_FMT = "Im Kampf, Gegner 8 bis 25 Meter entfernt, läuft er weg oder wirkt er einen Zauber? %s (%s): Du stürmst auf ihn zu und betäubst ihn 3 Sekunden lang.",
 	FHOWTO_EARLY_RECK_FMT = "Ein Boss oder ein sehr harter Kampf? %s (%s): 15 Sekunden lang triffst du viel öfter kritisch und kannst nicht verängstigt werden, aber du nimmst 20 %% mehr Schaden. Abklingzeit 30 Minuten.",

@@ -492,6 +492,8 @@ for k, v in pairs({
 	FHOWTO_EARLY_SND_FMT = "Un long combat ? D'abord %s (%s), puis %s.",
 	FHOWTO_EARLY_FIRENOVA_FMT = "Deux ennemis ou plus près de ton totem, et du mana en trop ? %s (%s).",
 	FHOWTO_EARLY_FBITE_FMT = "L'ennemi va bientôt mourir ? %s (%s) au lieu de %s.",
+	FHOWTO_EARLY_ORFIREBALL_FMT = "%s (%s) marche aussi, à la place de %s.",
+	FHOWTO_EARLY_ICELANCE_FMT = "Ennemi gelé (par %s ou un talent) ? %s (%s) au lieu de %s.",
 	FHOWTO_EARLY_MOCK_FMT = "Un ennemi court vers quelqu'un d'autre, et %s n'est pas prête ou a échoué ? %s (%s) ne marche qu'en %s : change, appuie dessus, puis reviens en %s. Il retient l'ennemi pendant 6 secondes : frappe-le fort pendant ce temps.",
 	FHOWTO_EARLY_INTERCEPT_FMT = "En combat, un ennemi entre 8 et 25 mètres qui s'enfuit ou lance un sort ? %s (%s) : tu le charges et tu l'étourdis pendant 3 secondes.",
 	FHOWTO_EARLY_RECK_FMT = "Un boss ou un combat très dur ? %s (%s) : pendant 15 secondes, tu fais bien plus souvent des coups critiques et tu ne peux pas être apeuré, mais tu subis 20 %% de dégâts en plus. Temps de recharge : 30 minutes.",
