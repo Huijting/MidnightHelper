@@ -58,7 +58,7 @@ ns.FOREVER_HOWTOPLAY_L.deDE = {
 		-- spell 63624 "Zweite Talentspezialisierung erlernen" (no separate "Dual Spec" word in the client), TalentTab.
 		-- TalentTab 282 reads "Wiederherst" (cut short in DB2); the full word Wiederherstellung is used, as elsewhere in this file.
 		{ "Talente: zurücksetzen und zweite Spezialisierung", [[
-- **Talente zurücksetzen** geht bei deinem Klassenlehrer: Sprich ihn an und wähl die Talent-Option. Dann verteilst du deine Punkte neu. Spieler sagen, es kostet beim ersten Mal 1 Gold, dann 5, dann 10 und danach mehr. Blizzard sagt, der Preis steigt schnell und sinkt einmal pro Woche.
+- **Talente zurücksetzen** geht bei deinem Klassenlehrer: Sprich ihn an und wähl die Talent-Option. Dann verteilst du deine Punkte neu. Es beginnt bei 1 Gold und wird jedes Mal teurer. Blizzard sagt, der Preis steigt schnell und sinkt einmal pro Woche.
 - **Zweite Talentspezialisierung:** Ab Stufe 40 verkauft dein Klassenlehrer einen zweiten Satz Talente. Im Spiel heißt er **Sekundäre Talente**. Spieler sagen, sie kostet 50 Gold; Blizzard hat keinen Preis genannt.
 - **Wechseln** zwischen deinen zwei Sätzen dauert 5 Sekunden und geht nicht im Kampf.
 - **Deine Leisten nach einem Wechsel:** Spieler berichten, dass ein Wechsel deine Aktionsleisten verändern kann: Das Spiel kann Zauber darauflegen, über deine eigenen Knöpfe und Makros. MH hat das selbst nicht im Spiel gesehen. Prüf deine Aktionsleisten nach dem ersten Wechsel.

@@ -810,6 +810,15 @@ local KEY_SWITCHES = {
 				ns.SetForeverOrderPanelLocked(on)
 			end
 		end },
+	-- 4 Dec 2026 (Rob via Sparring 04-12: "Eventueel met de opties om ze te kunnen verbergen"): the role buttons on the
+	-- order panel (Druid, Priest, Paladin, Shaman), on by default.
+	{ title = "FORDER_ROLEBTN_SW", tip = "FORDER_ROLEBTN_SW_DESC",
+		get = function() return ns.IsForeverOrderRoleButtonsOn and ns.IsForeverOrderRoleButtonsOn() end,
+		set = function(on)
+			if ns.SetForeverOrderRoleButtons then
+				ns.SetForeverOrderRoleButtons(on)
+			end
+		end },
 	{ title = "SET_FOREVER_RANKGLOW_TITLE", tip = "SET_FOREVER_RANKGLOW_DESC",
 		get = function() return ns.IsForeverRankGlowOn and ns.IsForeverRankGlowOn() end,
 		set = function(on)

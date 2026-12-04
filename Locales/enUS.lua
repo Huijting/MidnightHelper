@@ -8611,6 +8611,16 @@ ns._mhLocales.enUS = {
 	-- 2 Dec 2026 (Rob: fold the parts + Keep on only what is missing, "Allebei"): Keep on when every buff is on you
 	FORDER_KEEP_ALLON = "Everything is on.",
 	FORDER_FOLD_TIP = "Click: fold or unfold this part.",
+	-- 4 Dec 2026 (Rob via Sparring 04-12): role buttons at the top of the order panel
+	FORDER_ROLEBTN_SW = "Role buttons on the order panel",
+	FORDER_ROLEBTN_SW_DESC = "Buttons at the top of the order panel (Druid, Priest, Paladin, Shaman), so you can switch quickly which role's order it shows. Only the panel changes: not your talents, not your direction. Off = the panel follows your direction and form again.",
+	FORDER_ROLEBTN_ON = "Role buttons on the order panel: on.",
+	FORDER_ROLEBTN_OFF = "Role buttons on the order panel: off. The panel follows your direction and form again.",
+	FORDER_ROLE_TIP_PICK = "Click: the panel shows the order of this role.",
+	FORDER_ROLE_TIP_AUTO = "Shown now (by itself: your direction, or the form you are in).",
+	FORDER_ROLE_TIP_MINE = "Shown now, because you clicked it. Click again: the panel follows your direction and form again.",
+	FORDER_ROLE_TIP_DRUID = "In Forever you do not pick a spec: every Druid gets the bear, the cat and the heals. Talents only make one of them stronger. These buttons only change what this panel shows.",
+	FORDER_ROLE_TIP = "In Forever you do not pick a spec: you get the spells of every role of your class. Talents only make one of them stronger. These buttons only change what this panel shows.",
 	CMDLIST_ORDER = "The small order panel: which key, in which order (on or off).",
 	FHOWTO_EARLY_LEARN_HEAD = "Learn now at your trainer:",
 	FHOWTO_EARLY_MONEY_FMT = "You still need %s for that: kill a few enemies and loot them (and sell grey items to a vendor).",

@@ -25,6 +25,29 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 4 dec (nacht) — FOREVER rol-knopjes op "Wat druk je in" + talent-reset-prijs (`/reload`)
+
+Het schermpje "Wat druk je in" staat boven level 10 vanzelf uit: zet het aan met de knop **Wat druk je in** (tab Zo
+speel je) of `/mh order`.
+- [ ] **Druid (Carola), level 20+ met Bear Form en Cat Form:** bovenaan het schermpje, onder de titel, staan 3 knopjes:
+  **Bear**, **Cat**, **Restoration**. Het knopje van wat je nu ziet is lichter. Klik **Restoration**: de rij wordt de
+  heal-rij (alleen: Moonfire → Wrath). Klik **Bear**: de Bear-rij (Maul enz.), ook als je in Cat Form staat. Er komt
+  GEEN waarschuwing "niet in Cat Form". Je talenten en je richting veranderen niet.
+- [ ] **Nog eens klikken op het lichte knopje:** het schermpje volgt weer vanzelf je vorm (Cat Form → Cat-rij).
+- [ ] **In een gevecht van Bear naar Cat klikken:** de rij springt meteen naar de Cat-rij (Shred, Claw, Rake, Rip), het
+  Cat-knopje wordt licht. Geen rode foutmelding, geen "actie geblokkeerd".
+- [ ] **Muis op een knopje:** de tooltip zegt de rol, wat een klik doet, en: "In Forever kies je geen spec: elke Druid
+  krijgt de beer, de kat en de heals. Talenten maken er alleen één sterker. Deze knopjes veranderen alleen wat dit
+  schermpje toont."
+- [ ] **Druid level 10-19 (wel Bear Form, nog geen Cat Form):** 2 knopjes, **Bear** en **Restoration**; geen Cat.
+- [ ] **Priest, Paladin, Shaman (level 20+):** 3 knopjes (Discipline/Holy/Shadow; Holy/Protection/Retribution;
+  Elemental/Enhancement/Restoration). Andere classes en elk character onder level 10: geen knopjes.
+- [ ] **Uitzetten:** tab Toetsen & macro's → **Rol-knopjes op het volgorde-schermpje** uit: de knopjes zijn weg en het
+  schermpje volgt weer je richting en vorm. Weer aan: ze zijn terug. (`/mh order roles off` / `on` doet hetzelfde.)
+- [ ] **`/mh order why`:** een tweede regel "role buttons: 3 drawn; shown role: … (your button / automatic …)".
+- [ ] **Zo speel je → "Talents: reset and Dual Spec":** de reset-zin zegt nu "Het begint bij 1 goud en wordt elke keer
+  duurder." (geen "dan 5, dan 10" meer).
+
 ## 4 dec (laat) — FOREVER "Volgorde nu": Mage onder 10, Frost Ice Lance, Priest Holy alleen (`/reload`)
 
 - [ ] **Mage level 4-9, "Volgorde nu":** Fireball staat NIET meer in de rij (Frostbolt wel). Eronder: "Fireball (…) works

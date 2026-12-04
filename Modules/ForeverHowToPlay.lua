@@ -69,10 +69,12 @@ local COMMON = {
 	-- "the price climbs quickly and only decreases once per week". GEMETEN DB2 1.60.1.71037: spells 63624/63644/63645,
 	-- GlobalStrings TALENT_SPEC_SECONDARY "Secondary Talents", switch cast 5 s (SpellMisc → SpellCastTimes 6 = 5000 ms).
 	-- Players: 50 gold (Wowhead news 11 Nov), respec 1, 5, 10 gold (timesaver.gg 16 Nov, realmfirst.net 17 Nov).
+	-- 4 Dec 2026 (A+B in the role-button round: the 5 and 10 steps are contested; Sparring, vaste ja "fout + advies"):
+	-- only "starts at 1 gold and gets more expensive each time" in the text.
 	-- 27 Nov 2026 (Rob via Sparring 27-11: "Ja en ja"): the bars line. PLAYER REPORTS only (forums 20 + 26 Nov, US and
 	-- EU; docs/API_WATCH.md 27 Nov), not measured by us, hence "can". Same warning in Do this now (FDONOW_DUALSPEC_BARS).
 	{ "Talents: reset and Dual Spec", [[
-- **Reset your talents** at your class trainer: talk to them and pick the talent option. Then spend your points again. Players say it costs 1 gold the first time, then 5, then 10, and more after that. Blizzard says the price climbs quickly and goes down once a week.
+- **Reset your talents** at your class trainer: talk to them and pick the talent option. Then spend your points again. It starts at 1 gold and gets more expensive each time. Blizzard says the price climbs quickly and goes down once a week.
 - **Dual Spec:** from level 40 your class trainer sells a second set of talents. In the game it is called **Secondary Talents**. Players say it costs 50 gold; Blizzard gave no price.
 - **Switching** between your two sets takes 5 seconds and does not work in a fight.
 - **Your bars after a switch:** players report that switching can change your action bars: the game can put spells on them, over your own buttons and macros. MH has not seen this in the game itself. Check your bars after your first switch.
@@ -4900,6 +4902,7 @@ end
 --------------------------------------------------------------------------------
 local op, opWhy = nil, "not looked yet"
 local opOffSaid = false -- the "it switches off now" chat line, once per session
+local opRoleWhy = "not looked yet" -- 4 Dec 2026: the role buttons' state, for /mh order why
 
 --- "Order panel off. Back on: tab <Keys & macros> -> <the switch>, or /mh order." with the names the player sees.
 local function OffHint()
@@ -4958,9 +4961,96 @@ local function RoleFormKnown(r)
 	return false
 end
 
-local function RoleOrderSecs(token, lvl)
+--------------------------------------------------------------------------------
+-- 4 Dec 2026, role buttons (Rob via Sparring 04-12, Carola's Druid: "Daar wil ik graag dan die knopjes hebben, zodat ze
+-- heel snel kan schakelen daartussen ... Het is inderdaad ook normaal voor de Priest, Paladin en voor de Shaman.
+-- Eventueel met de opties om ze te kunnen verbergen"; on the summary: "Ja, het klopt."). A row of buttons at the top of
+-- the order panel picks which role's order it shows. ONLY the panel: never the direction, talents or the block's keys
+-- (ns.ForeverRoleForm, the Druid's heal key, keeps following the direction). Kept per character; the shown button again
+-- = automatic. No Balance button (advice, Sparring: "Balance niet erbij"); Monk later. Forever has no spec choice
+-- (A+B, GEMETEN: ChrSpecialization 1 row per class), so every role's spells are yours: no "not in Cat Form" warning.
+-- The panel has no secure frames (GEMETEN, see the aura redraw below), so a click works in a fight too.
+--------------------------------------------------------------------------------
+local ROLE_BUTTONS = { DRUID = { 1, 2, 4 }, PRIEST = { 1, 2, 3 }, PALADIN = { 1, 2, 3 }, SHAMAN = { 1, 2, 3 } }
+
+local function ViewKey()
+	return (UnitGUID and UnitGUID("player")) or (UnitName and UnitName("player")) or "?"
+end
+
+function ns.IsForeverOrderRoleButtonsOn()
+	return not (type(ns.db) == "table" and ns.db.foreverOrderRoleBtns == false)
+end
+
+--- A role of the buttons that you can play now (its level reached, its form known).
+local function RoleViewPlayable(token, i, lvl)
+	local r = ROLES[token] and ROLES[token][i]
+	return r ~= nil and RoleFrom(token, i) <= lvl and RoleFormKnown(r)
+end
+
+local RoleButtonList -- below
+
+--- The role index you picked with a button, or nil = automatic (also when the buttons are off, or that role is not
+--- playable now), plus the reason for /mh order why.
+local function RoleView(token, lvl)
+	if not ns.IsForeverOrderRoleButtonsOn() then
+		return nil, "role buttons off"
+	end
+	local all = type(ns.db) == "table" and ns.db.foreverOrderView
+	local i = all and tonumber(all[ViewKey()])
+	if not i then
+		return nil, "automatic (no button picked)"
+	end
+	local mine = false
+	for _, j in ipairs(ROLE_BUTTONS[token] or {}) do
+		mine = mine or j == i
+	end
+	if not (mine and RoleViewPlayable(token, i, lvl)) then
+		return nil, "automatic (the picked role is not playable now)"
+	end
+	if not RoleButtonList(token, lvl) then
+		return nil, "automatic (no buttons now: under level 10 or fewer than 2 roles playable)"
+	end
+	return i, "your button"
+end
+
+--- The buttons to draw: { { i = role index, label = short title } }, or nil under 2 playable roles.
+RoleButtonList = function(token, lvl)
+	-- under 10 every character gets the class's own early block (28 Nov 2026, Rob), so no buttons there; GEMETEN in the
+	-- offline check: Paladin Holy and Retribution both "start" at 1, which gave buttons from level 1 without this line.
+	if not ns.IsForeverOrderRoleButtonsOn() or not ROLE_BUTTONS[token] or (tonumber(lvl) or 0) < 10 then
+		return nil
+	end
+	local tr = Translated()
+	local trList = tr and tr.ROLES and tr.ROLES[token]
+	local out = {}
+	for _, i in ipairs(ROLE_BUTTONS[token]) do
+		if RoleViewPlayable(token, i, lvl) then
+			local title = (trList and trList[i] and trList[i].title) or ROLES[token][i].title or "?"
+			out[#out + 1] = { i = i, label = (title:match("^(.-)%s*[:：]") or title) }
+		end
+	end
+	return #out >= 2 and out or nil
+end
+
+local function SetRoleView(i)
+	if type(ns.db) ~= "table" then
+		return
+	end
+	ns.db.foreverOrderView = ns.db.foreverOrderView or {}
+	ns.db.foreverOrderView[ViewKey()] = i
+end
+
+local function RoleOrderSecs(token, lvl, view)
 	local band = ns.GetForeverDirection and ns.GetForeverDirection()
 	local list = ROLES[token]
+	-- 4 Dec 2026: a role picked with a role button (RoleView) wins, for the panel only (no form follow, no direction)
+	if view and list and list[view] then
+		local r = list[view]
+		local text = type(r.body) == "string" and r.body:match("%*%*Simple order[^\n]-%*%*\n(.-)\n%*%*")
+		if text then
+			return { { "Simple order", text } }, r.form, r.healer, r.band, r
+		end
+	end
 	-- 30 Nov 2026 (Druid check T10, Rob: "ik volg uiteraard je advies"): no direction chosen, but you ARE in Bear or Cat
 	-- Form: the role of that form (before: always the caster order, also as a bear).
 	if list and not band then
@@ -5042,7 +5132,7 @@ local function RoleOrderSecs(token, lvl)
 	end
 	-- 29 Nov 2026: and the shape/stance that role plays in (ROLES[].form), for the order panel's lookups.
 	-- 30 Nov 2026 (F3): and whether that role is a healer (its heals are its order, not a "Low on health?" line)
-	return { { "Simple order", text } }, pick.form, pick.healer, band
+	return { { "Simple order", text } }, pick.form, pick.healer, band, pick -- pick: the role buttons mark it
 end
 
 --- 30 Nov 2026: the form your role plays in now ("bear" / "cat" / nil), for the Druid's heal key (ForeverBlock.lua BodyRaw).
@@ -5067,17 +5157,24 @@ local function ClassOrderSecs(token)
 end
 
 --- The panel's lines for this character, or nil with the reason.
-local function OrderPanelLines(token, early, data)
+local function OrderPanelLines(token, early, data, view)
 	local lvl = UnitLevel and UnitLevel("player") or 1
 	local body
 	if early == nil then
 		early = IsEarly(token)
 	end
-	if early then
+	if early and not view then
 		local _, b = EarlyBlock(token, { compact = true, data = data })
 		body = b
 	else
-		local secs, form, healer, roleBand = RoleOrderSecs(token, lvl)
+		local secs, form, healer, roleBand, pick = RoleOrderSecs(token, lvl, view)
+		if data and pick and ROLES[token] then
+			for i, r in ipairs(ROLES[token]) do
+				if r == pick then
+					data.roleShown = i -- the role button that is lit
+				end
+			end
+		end
 		secs = secs or ClassOrderSecs(token)
 		if not secs then
 			return nil, "no Simple order for this class"
@@ -5337,6 +5434,9 @@ local function HidePool(f)
 	for _, b in pairs(f.foldBtn or {}) do
 		b:Hide()
 	end
+	for _, b in ipairs(f.roleBtn or {}) do
+		b:Hide() -- 4 Dec 2026: the role buttons only in the icon look
+	end
 end
 
 -- 2 Dec 2026 (Rob via Sparring 02-12: "Misschien moeten we de buffs inklapbaar maken of zoiets" → on the two options:
@@ -5556,6 +5656,52 @@ local function LayoutIcons(f, data)
 		s:SetWidth(W)
 		s:SetText(text)
 		y = y - (math.max(size, s:GetStringHeight() or size) + 3)
+	end
+	-- 4 Dec 2026: the role buttons, at the top (RoleButtonList; see ROLE_BUTTONS). Clickable when locked too, as the lock.
+	f.roleBtn = f.roleBtn or {}
+	local nR = 0
+	if data.roleBtns then
+		local n, gap = #data.roleBtns, 4
+		local bw = math.floor((W - gap * (n - 1)) / n)
+		for j, rb in ipairs(data.roleBtns) do
+			local b = f.roleBtn[j]
+			if not b then
+				b = ns.ForeverStyle.Button(f, bw)
+				b:SetScript("OnClick", function(self)
+					ns.ForeverOrderRoleClick(self.roleIdx)
+				end)
+				b:HookScript("OnEnter", function(self)
+					if GameTooltip then
+						GameTooltip:SetOwner(self, "ANCHOR_TOP")
+						GameTooltip:SetText(self.tipText or "", 1, 1, 1, 1, true)
+						GameTooltip:Show()
+					end
+				end)
+				b:HookScript("OnLeave", function()
+					if GameTooltip then
+						GameTooltip:Hide()
+					end
+				end)
+				f.roleBtn[j] = b
+			end
+			local shown = rb.i == data.roleShown
+			b.roleIdx = rb.i
+			b:SetSize(bw, 22)
+			b:ClearAllPoints()
+			b:SetPoint("TOPLEFT", OP_PAD + (j - 1) * (bw + gap), y)
+			b:SetLabel(rb.label)
+			b:SetActive(shown)
+			b.tipText = rb.label .. "\n\n" .. ns:L(shown and (data.roleView and "FORDER_ROLE_TIP_MINE" or "FORDER_ROLE_TIP_AUTO")
+				or "FORDER_ROLE_TIP_PICK") .. "\n\n" .. ns:L(data.roleToken == "DRUID" and "FORDER_ROLE_TIP_DRUID"
+				or "FORDER_ROLE_TIP")
+			b:EnableMouse(true)
+			b:Show()
+			nR = j
+		end
+		y = y - 28
+	end
+	for j = nR + 1, #f.roleBtn do
+		f.roleBtn[j]:Hide()
 	end
 	local keyFmt = ns:L("FHOWTO_EARLY_NEXT_KEY_FMT")
 	if #data.keep > 0 then
@@ -5778,7 +5924,17 @@ local function OrderPanelUpdate()
 		return
 	end
 	local data = {}
-	local body, why = OrderPanelLines(token, early, data)
+	-- 4 Dec 2026: the role buttons (RoleView / RoleButtonList)
+	local lvlNow = UnitLevel and UnitLevel("player") or 1
+	local view, viewWhy = RoleView(token, lvlNow)
+	data.roleView, data.roleToken = view, token
+	local body, why = OrderPanelLines(token, early, data, view)
+	data.roleBtns = RoleButtonList(token, lvlNow)
+	opRoleWhy = ("role buttons: %s; shown role: %s (%s)"):format(
+		not ns.IsForeverOrderRoleButtonsOn() and "off (your choice)"
+			or (data.roleBtns and (#data.roleBtns .. " drawn") or "none (under level 10, fewer than 2 roles playable now, or not this class)"),
+		tostring(data.roleShown and ROLES[token] and ROLES[token][data.roleShown] and ROLES[token][data.roleShown].title
+			or "the class order (no role yet)"), viewWhy)
 	if not body then
 		opWhy = "on, but " .. tostring(why)
 		if op then
@@ -5948,6 +6104,34 @@ function ns.ForeverOrderPanelRefresh()
 	end
 end
 
+--- 4 Dec 2026: a role button. The role shown by your own click, clicked again = automatic; any other = show that role.
+function ns.ForeverOrderRoleClick(i)
+	local token = PlayerToken()
+	local lvl = UnitLevel and UnitLevel("player") or 1
+	if not (token and i) then
+		return
+	end
+	local view = RoleView(token, lvl)
+	if view == i then
+		SetRoleView(nil) -- (not "view == i and nil or i": that always gives i)
+	else
+		SetRoleView(i)
+	end
+	ns.ForeverOrderPanelRefresh()
+end
+
+function ns.SetForeverOrderRoleButtons(on)
+	if type(ns.db) ~= "table" then
+		return
+	end
+	if on then
+		ns.db.foreverOrderRoleBtns = nil
+	else
+		ns.db.foreverOrderRoleBtns = false
+	end
+	ns.ForeverOrderPanelRefresh()
+end
+
 --- /mh order [why|lock|unlock|auto]
 function ns.ForeverOrderSlash(arg)
 	arg = (arg or ""):lower()
@@ -5961,6 +6145,12 @@ function ns.ForeverOrderSlash(arg)
 		local mode = OrderPanelMode()
 		print(P .. ("order panel: %s (setting: %s); %s"):format(ns.IsForeverOrderPanelOn() and "on" or "off",
 			mode == nil and "automatic" or (mode and "always on" or "off"), opWhy))
+		print(P .. opRoleWhy)
+		return
+	elseif arg == "roles on" or arg == "roles off" then
+		-- 4 Dec 2026: the role buttons, the same setting as the Keys & macros switch
+		ns.SetForeverOrderRoleButtons(arg == "roles on")
+		print(P .. ns:L(arg == "roles on" and "FORDER_ROLEBTN_ON" or "FORDER_ROLEBTN_OFF"))
 		return
 	elseif arg == "lock" or arg == "unlock" then
 		ns.SetForeverOrderPanelLocked(arg == "lock")

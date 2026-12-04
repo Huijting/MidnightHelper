@@ -2992,7 +2992,8 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 	-- 28 Nov 2026: the small order panel (ForeverHowToPlay.lua): /mh order [why|lock|unlock|auto|hp]. Forever only.
 	-- 29 Nov 2026: "order hp" (the health probe) was missing here, so Rob got "Unknown command" (Sparring, GEMETEN).
 	if msg:lower() == "order" or msg:lower() == "order why" or msg:lower() == "order lock"
-		or msg:lower() == "order unlock" or msg:lower() == "order auto" or msg:lower() == "order hp" then
+		or msg:lower() == "order unlock" or msg:lower() == "order auto" or msg:lower() == "order hp"
+		or msg:lower() == "order roles on" or msg:lower() == "order roles off" then -- 4 Dec 2026: the role buttons
 		if ns.ForeverOrderSlash then
 			ns.ForeverOrderSlash(msg:lower():match("^order%s*(.*)$"))
 		else

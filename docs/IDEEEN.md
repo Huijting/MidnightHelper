@@ -26,6 +26,15 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever "Wat druk je in": rol-knopjes (Druid Bear/Cat/Restoration; Priest, Paladin, Shaman) (vraag van Rob, 4 dec) — ✅ JA (Sparring: "Akkoord op A-F … Bouw maar"), GEBOUWD 4 dec nacht, wacht op test
+- Rob: *"Daar wil ik graag dan die knopjes hebben, zodat ze heel snel kan schakelen daartussen … Het is inderdaad ook
+  normaal voor de Priest, Paladin en voor de Shaman. Eventueel met de opties om ze te kunnen verbergen"*; op de
+  samenvatting: *"Ja, het klopt."*
+- Gebouwd: knopjes bovenaan het schermpje, alleen weergave (richting, talenten en de toetsen blijven), per character
+  bewaard, nog eens klikken = automatisch; vinkje op tab Toetsen & macro's + `/mh order roles on|off`; uitleg in de
+  tooltip. Geen Balance (advies), Monk later, geen vorm-waarschuwing. Test: TESTLIJST "4 dec (nacht)".
+- Meegenomen (vaste ja "fout + advies"): talent-reset-prijs nu "begint op 1 goud en wordt elke keer duurder".
+
 ### Forever: geen "Upgrade" voor een wapen dat je spells uitzet (bug Rob, Rogue + Mining Pick, 4 dec) — ✅ JA (Sparring-taak), GEBOUWD 4 dec (d195aa7), wacht op test
 - Rob: *"het advies voor Main Hand is dus absoluut niet goed."* Ontwerpkeuzes, Rob via Sparring 04-12: *"zo laten"*
   (zwaard over dagger zonder richting = geen upgrade; lege hand + Mining Pick = wel upgrade). Test: TESTLIJST "4 dec".

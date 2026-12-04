@@ -59,7 +59,7 @@ ns.FOREVER_HOWTOPLAY_L.esES = {
 		-- 21 Nov 2026: new 4th section (mh-writer). Measured DB2 esES 1.60.1.71037: TALENT_SPEC_SECONDARY "Talentos secundarios",
 		-- spell 63624 "Aprender una segunda especialización de talento" (no separate "Dual Spec" word in the client).
 		{ "Talentos: reiniciar y segunda especialización", [[
-- **Reinicia tus talentos** con tu instructor de clase: habla con él y elige la opción de talentos. Luego gasta tus puntos otra vez. Los jugadores dicen que cuesta 1 de oro la primera vez, luego 5, luego 10, y más después. Blizzard dice que el precio sube rápido y baja una vez por semana.
+- **Reinicia tus talentos** con tu instructor de clase: habla con él y elige la opción de talentos. Luego gasta tus puntos otra vez. Empieza en 1 de oro y cada vez cuesta más. Blizzard dice que el precio sube rápido y baja una vez por semana.
 - **Segunda especialización de talento:** desde el nivel 40, tu instructor de clase vende un segundo juego de talentos. En el juego se llama **Talentos secundarios**. Los jugadores dicen que cuesta 50 de oro; Blizzard no dio precio.
 - **Cambiar** entre tus dos juegos tarda 5 segundos y no funciona en combate.
 - **Tus barras tras un cambio:** los jugadores dicen que cambiar puede modificar tus barras de acción: el juego puede poner hechizos en ellas, encima de tus propios botones y macros. MH no lo ha visto en el juego. Revisa tus barras de acción después del primer cambio.

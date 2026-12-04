@@ -27,6 +27,17 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    god niet bij wie ik het moet vragen."*). Niet meer als open test voorstellen (TESTLIJST 23 nov, IDEEEN Layer Swap).
    Meting 3 (drukte) vervalt ook (Rob 4 dec via Sparring: *"ja"*).
 3c. **Upgrade-fout Rogue + Mining Pick gerepareerd, wacht op Robs `/reload`-test** (zie "4 dec" hieronder).
+3d. **Rol-knopjes op "Wat druk je in" GEBOUWD 4 dec nacht (Bouwchat 04-12), wacht op test** (TESTLIJST "4 dec (nacht)").
+   Rob via Sparring: *"Daar wil ik graag dan die knopjes hebben …"* / *"Ja, het klopt."*; Sparring: *"Akkoord op A-F"*.
+   Code `Modules/ForeverHowToPlay.lua`: ROLE_BUTTONS (Druid 1,2,4 = Bear/Cat/Resto; Priest/Paladin/Shaman 1-3),
+   RoleView (ns.db.foreverOrderView[GUID] = rolindex, nil = automatisch), RoleButtonList (alleen speelbare rollen, ≥2),
+   RoleOrderSecs(token, lvl, view) — de keuze geldt ALLEEN voor het paneel; ns.ForeverRoleForm (C-heal-toets) volgt
+   nog steeds de richting. Vinkje ns.db.foreverOrderRoleBtns (false = uit) in ForeverOverview.lua; `/mh order roles
+   on|off` (Core.lua); `/mh order why` print een tweede regel met de knopjes-stand. GEMETEN offline (scratch
+   roletest.lua): Druid 25 Bear/Cat/Resto-rijen, klik-terug = automatisch, uit = automatisch; class_check 3240 schermen
+   0 fouten; check_drift alleen de 3 oude keys. AFGELEID: klikken in een gevecht werkt (geen secure frames, GEMETEN 0
+   in dit bestand) — testpunt voor Rob. Eigen vertalingen de/fr/es/pt/ru (ForeverClassQuests_*.lua).
+   Ook: talent-reset-zin in alle packs nu "begint op 1 goud en wordt elke keer duurder" (5/10 betwist, A+B).
 4. Rob testen ook TESTLIJST "3 dec (nacht)" (7 punten controleronde).
 
 ## ▶▶▶ 4 dec avond (Bouwchat 04-12): "Volgorde nu" — meer Backstab-achtige fouten, alle 9 classes (Rob via Sparring)
