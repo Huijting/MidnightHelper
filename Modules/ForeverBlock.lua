@@ -581,6 +581,9 @@ end
 -- nou in beer vorm wil of dat ik wil in kat vorm? En wie weet wil ik C gewoon gebruiken om mezelf te healen." His rule:
 -- C in Bear/Cat = Rejuvenation (out of the form); the C right after = back into THAT form; out of a form otherwise =
 -- just Rejuvenation. Built with a click wrap (SecureHandlerWrapScript, below) that notes the form a C was pressed in.
+-- Rob tested 9ca48cb: "Ja, alles is goed." One change (his "Ja, dat klopt." to Sparring's summary): out of a form C stays
+-- the key's own spell, Healing Touch, in a fight too ("anders hebben we de C niet als we tussendoor willen";
+-- Rejuvenation has its own key, F4). Header attribute "mhbase".
 --------------------------------------------------------------------------------
 local HEAL_BTN = "MHDruidHeal"
 local HEAL_FORMS = { bear = { "Dire Bear Form", "Bear Form" }, cat = { "Cat Form" } }
@@ -593,7 +596,7 @@ local function HealForm(form)
 end
 
 --- Build the button once and give it its lines (out of combat). Its name when /click can use it, else nil.
-local function HealButton(hName)
+local function HealButton(hName, baseName)
 	if not (CreateFrame and RegisterStateDriver and SecureHandlerWrapScript and UIParent) then
 		healBtnWhy = "no secure state driver in this client: the castsequence stays in the macro"
 		return nil
@@ -633,7 +636,7 @@ local function HealButton(hName)
 				b:SetAttribute("mhpending", nil)
 			else
 				local back = b:GetAttribute("mhpending")
-				want = back and self:GetAttribute("mhform-" .. back) or want
+				want = back and self:GetAttribute("mhform-" .. back) or self:GetAttribute("mhbase") or want
 			end
 			if want and b:GetAttribute("spell") ~= want then
 				b:SetAttribute("spell", want)
@@ -658,6 +661,7 @@ local function HealButton(hName)
 	end
 	local forms = { bear = HealForm("bear"), cat = HealForm("cat") }
 	healHdr:SetAttribute("mhheal", hName)
+	healHdr:SetAttribute("mhbase", baseName or hName) -- out of a form: the key's own spell (Healing Touch)
 	healHdr:SetAttribute("mhform-bear", forms.bear)
 	healHdr:SetAttribute("mhform-cat", forms.cat)
 	if not healHdr.mhDriven then
@@ -668,8 +672,8 @@ local function HealButton(hName)
 		healBtnWhy = "no form spell (you know neither Bear Form nor Cat Form)"
 		return nil
 	end
-	-- out of a fight: a fight starts with the heal (Rob 4 Dec: out of a form "C = gewoon Rejuvenation"), unless the
-	-- last C was pressed in a form and you are out of it now
+	-- out of a fight: a fight starts as the key's own spell (Healing Touch), or the heal in a form, unless the last C
+	-- was pressed in a form and you are out of it now
 	local st = healHdr:GetAttribute("state-mhform")
 	healBtn:SetAttribute("mhstate", st)
 	local pend = healBtn:GetAttribute("mhpending")
@@ -677,7 +681,7 @@ local function HealButton(hName)
 		healBtn:SetAttribute("mhpending", nil)
 		pend = nil
 	end
-	local want = pend and forms[pend] or hName
+	local want = pend and forms[pend] or ((st == "bear" or st == "cat") and hName) or baseName or hName
 	if healBtn:GetAttribute("spell") ~= want then
 		healBtn:SetAttribute("spell", want)
 	end
@@ -700,7 +704,7 @@ function ns.ForeverHealButtonReport()
 		.. A(healBtn, "mhpending") .. "; useOnKeyDown: " .. A(healBtn, "useOnKeyDown")
 	out[#out + 1] = "next press casts: " .. A(healBtn, "spell") .. " (type " .. A(healBtn, "type") .. ", unit "
 		.. A(healBtn, "unit") .. ")"
-	out[#out + 1] = "heal: " .. A(healHdr, "mhheal") .. " | bear: " .. A(healHdr, "mhform-bear") .. " | cat: "
+	out[#out + 1] = "in a form: " .. A(healHdr, "mhheal") .. " | out of one: " .. A(healHdr, "mhbase") .. " | bear: " .. A(healHdr, "mhform-bear") .. " | cat: "
 		.. A(healHdr, "mhform-cat")
 	out[#out + 1] = ("clicks this session: %d; last: %s"):format(healClicks, healLastClick)
 	return out
@@ -962,15 +966,15 @@ BodyRaw = function(cls, key)
 		end
 		-- 4 Dec 2026 (option A, see HealButton above): the fight part through the secure button, which follows a form
 		-- change in the fight too. No button = the castsequence in the macro, as before.
-		local btn = HealButton(hName)
+		local btn = HealButton(hName, base)
 		if btn then
 			-- the picture (Rob's test of e8960db: "mijn C-knop [wordt] in één keer een vraagteken" in a fight: a /click
-			-- has no spell): the form's own spell, then the heal in a fight and in the forms it leaves, else the base
+			-- has no spell): the form's own spell, then the heal in the forms it leaves, else the base (Healing Touch;
+			-- Rob 4 Dec evening: out of a form C stays Healing Touch, in a fight too)
 			local tt = {}
 			for _, x in ipairs(tips) do
 				tt[#tt + 1] = x
 			end
-			tt[#tt + 1] = "[combat] " .. hName
 			for _, st in ipairs(cls.states or {}) do
 				if left[st.name] then
 					tt[#tt + 1] = st.cond .. " " .. hName

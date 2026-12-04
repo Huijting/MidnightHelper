@@ -34,19 +34,24 @@ knop een gewone spell-knop, het soort dat in Forever wél werkt. En Robs regel z
 gebruiken om mezelf te healen"*.
 Druid level 20 of hoger, met Bear Form en Cat Form, richting Bear of Cat. Eerst `/reload`, dan één keer van vorm
 wisselen buiten een gevecht (dan schrijft MH je C-macro opnieuw).
-- [ ] **Gewoon, in Bear:** begin een gevecht in Bear Form. Druk **C**: je komt uit Bear Form en krijgt **Rejuvenation**
+✅ Versie 2 (9ca48cb) getest door Rob (via Sparring 04-12): *"Ja, alles is goed. Ik ging in beer-vorm C-D, wat hij moest
+doen, dubbel kat-vorm precies hetzelfde, en in gevecht ook."* Versie 3 verandert alleen "niet in een vorm" (hieronder).
+- [x] **Gewoon, in Bear:** begin een gevecht in Bear Form. Druk **C**: je komt uit Bear Form en krijgt **Rejuvenation**
   op jezelf. Druk meteen nog eens **C**: je bent weer in **Bear Form**. Een derde C: weer Rejuvenation.
-- [ ] **Gewoon, in Cat:** hetzelfde in Cat Form: C = Rejuvenation, C = terug in **Cat Form**.
+- [x] **Gewoon, in Cat:** hetzelfde in Cat Form: C = Rejuvenation, C = terug in **Cat Form**.
 - [ ] **Robs geval:** begin in **Bear Form**, wissel IN het gevecht naar **Cat Form**. C, C: Rejuvenation, dan **Cat
   Form** (niet Bear).
 - [ ] **Andersom:** begin in **Cat Form**, wissel in het gevecht naar **Bear Form**, C, C: Rejuvenation, dan **Bear Form**.
-- [ ] **Niet in een vorm:** sta zonder vorm (of ga er met de hand uit) en vecht. Druk C, C, C: elke keer **Rejuvenation**.
-  C kiest dan GEEN vorm.
+- [ ] **Niet in een vorm (versie 3, Rob 4 dec avond: *"anders hebben we de C niet als we tussendoor willen"*):** sta
+  zonder vorm (of ga er met de hand uit) en vecht. Druk C, C, C: elke keer **Healing Touch**, net als buiten een
+  gevecht. C kiest dan GEEN vorm. (Rejuvenation zonder vorm staat op F4.)
 - [ ] **Met de hand terug:** in Cat, C (Rejuvenation), dan zelf Cat Form aanklikken. De volgende C is weer Rejuvenation.
 - [ ] **Buiten een gevecht** doet C hetzelfde als eerst (geen verandering).
-- [ ] **Het plaatje op C tijdens een gevecht:** het icoon van **Rejuvenation**, geen vraagteken. Ook als C je terug in
-  je vorm zet, blijft het plaatje Rejuvenation (dat kan een macro niet volgen). Geen rode foutmelding, geen "actie
-  geblokkeerd".
+- [ ] **Het plaatje op C tijdens een gevecht:** in Bear/Cat **Rejuvenation**, zonder vorm **Healing Touch**, geen
+  vraagteken. Vlak na een C uit je vorm toont het Healing Touch, terwijl de volgende C je terugzet (dat kan een macro
+  niet volgen). ⚠️ Level 36+ (Frenzied Regeneration op C in Bear): daar past de plaatjes-regel niet meer in de macro;
+  dan kan het plaatje in een gevecht een **vraagteken** zijn. Drukken werkt wel. Zie je dat, zeg het. Geen rode
+  foutmelding, geen "actie geblokkeerd".
 - [ ] **`/mh healbtn`:** vijf regels in de chat. Regel 1 eindigt op "ready". Regel 2: "form now" = je vorm nu, "last C
   was pressed in" = bear/cat vlak na een C in die vorm, anders nil; "useOnKeyDown: false". Regel 3: "next press casts:"
   = wat de volgende C doet, met "type spell, unit player". Na een gevecht met C staat bij "clicks this session" meer dan 0.

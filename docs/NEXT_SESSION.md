@@ -27,7 +27,20 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    god niet bij wie ik het moet vragen."*). Niet meer als open test voorstellen (TESTLIJST 23 nov, IDEEEN Layer Swap).
    Meting 3 (drukte) vervalt ook (Rob 4 dec via Sparring: *"ja"*).
 3c. **Upgrade-fout Rogue + Mining Pick gerepareerd, wacht op Robs `/reload`-test** (zie "4 dec" hieronder).
-3a. 🔁 **VERSIE 2 GEBOUWD 4 dec avond (Bouwchat 04-12 (2)), wacht op Robs test in een gevecht** (TESTLIJST "4 dec (dag)").
+3a. 🔁 **VERSIE 3 GEBOUWD 4 dec avond, wacht op Robs test** (TESTLIJST "4 dec (dag)").
+   - ✅ Versie 2 (9ca48cb) GOED: Rob via Sparring 04-12, letterlijk: *"Ja, alles is goed. Ik ging in beer-vorm C-D, wat
+     hij moest doen, dubbel kat-vorm precies hetzelfde, en in gevecht ook."*
+   - Versie 3 (Rob letterlijk: *"we hebben natuurlijk Rejuvenation standaard ook op een andere knop staan als we niet in
+     gevecht zijn. Ik denk dat het beter is om dan de C gewoon daar te laten, want anders hebben we de C niet als we
+     tussendoor willen."*; op Sparrings samenvatting: *"Ja, dat klopt."*): niet in een vorm = **Healing Touch** (de base
+     van C), ook in een gevecht. Header-attribuut "mhbase"; plaatje: "[combat] Rejuvenation" weg uit de tip-regel.
+   - Offline GEMETEN: 0 fouten (+ nieuwe gevallen "zonder vorm" en "C, C, dan met de hand uit je vorm" = Healing Touch).
+     class_check 0 FOUT, luac OK.
+   - ⚠️ Open randje (GEMETEN offline, enUS): Druid 36+ richting 2 (Frenzied Regeneration op C in Bear) → macro met
+     tip-regel 262 bytes > 255, dus Body() laat de tip-regel vallen → plain "#showtooltip". AFGELEID: in een gevecht
+     zonder vorm of in Cat kan het plaatje dan "?" zijn (drukken werkt). Gold ook al voor versie 2. Niet gerepareerd;
+     voorgelegd aan Sparring. Mogelijke reparatie: de laatste HT-clausule korter ("[nocombat] Healing Touch").
+   Versie 2 (9ca48cb, getest ✅):
    - ❌ Robs test van e8960db (versie 1, hieronder): in Bear én Cat deed C in een gevecht NIETS, plaatje "?". GEMETEN in
      zijn `/mh healbtn`: klikken komen aan ("LeftButton up"), driver ziet Bear, macrotext klopt, ook buiten een gevecht
      via een kale "/click MHDruidHeal" niets. Dus: **een type="macro"-knop doet in Forever niets** (waarom: onbekend).
