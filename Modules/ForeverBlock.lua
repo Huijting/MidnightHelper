@@ -569,20 +569,32 @@ end
 -- hand, then Bear by hand in the same fight: the Bear line is still on its 2nd step, so one C casts Bear Form ("!":
 -- you stay in it) instead of Rejuvenation.
 -- No button (no state driver in the client, or a first fight before it was built) = the castsequence stays in the macro.
+-- 🔴 Same day, Rob's test of e8960db (via Sparring 04-12): "in beide gevallen kreeg ik geen rejuvenation of wat dan
+-- ook". GEMETEN in his /mh healbtn: the driver saw Bear, the click arrived ("clicks 2 … LeftButton up", line
+-- "/castsequence [@player] reset=combat Rejuvenation, !Bear Form"), also out of a fight through a plain
+-- "/click MHDruidHeal" macro — and nothing was cast. So a type="macro" button's macrotext does nothing in Forever
+-- (WHY is not known; AFGELEID that the Smart Bless button failed for this reason too). Now the button is type="spell",
+-- the kind that does work in Forever (GEMETEN: the Ctrl+Shift Disenchant overlay, ForeverDisenchant.lua, Rob ✅).
+-- The header sets its spell, in a fight too: in Bear or Cat Form → Rejuvenation (unit player; Forever leaves the form
+-- for you, Rob GEMETEN 30 Nov with /cast). No castsequence any more, so the edge above is gone.
+-- Same evening, Rob (via Sparring 04-12) said no to "out of a form → C puts you in your form": "Hoe weet hij nou of ik
+-- nou in beer vorm wil of dat ik wil in kat vorm? En wie weet wil ik C gewoon gebruiken om mezelf te healen." His rule:
+-- C in Bear/Cat = Rejuvenation (out of the form); the C right after = back into THAT form; out of a form otherwise =
+-- just Rejuvenation. Built with a click wrap (SecureHandlerWrapScript, below) that notes the form a C was pressed in.
 --------------------------------------------------------------------------------
 local HEAL_BTN = "MHDruidHeal"
 local HEAL_FORMS = { bear = { "Dire Bear Form", "Bear Form" }, cat = { "Cat Form" } }
 local healBtn, healHdr, healBtnWhy = nil, nil, "not built yet (only for a Druid whose C goes back into a form)"
 local healClicks, healLastClick = 0, "never this session"
 
-local function HealLine(hName, form)
-	local fName = HEAL_FORMS[form] and First(HEAL_FORMS[form])
-	return fName and ("/castsequence [@player] reset=combat " .. hName .. ", !" .. fName) or nil
+--- The client's name of the form spell you know for "bear" / "cat", or nil.
+local function HealForm(form)
+	return HEAL_FORMS[form] and First(HEAL_FORMS[form]) or nil
 end
 
 --- Build the button once and give it its lines (out of combat). Its name when /click can use it, else nil.
-local function HealButton(hName, back)
-	if not (CreateFrame and RegisterStateDriver and UIParent) then
+local function HealButton(hName)
+	if not (CreateFrame and RegisterStateDriver and SecureHandlerWrapScript and UIParent) then
 		healBtnWhy = "no secure state driver in this client: the castsequence stays in the macro"
 		return nil
 	end
@@ -600,45 +612,75 @@ local function HealButton(hName, back)
 		b:SetSize(1, 1)
 		b:SetPoint("TOPLEFT", UIParent, "TOPLEFT", -50, 50) -- off screen: only the macro clicks it
 		b:RegisterForClicks("AnyUp", "AnyDown")
-		b:SetAttribute("type", "macro")
+		b:SetAttribute("type", "spell")
+		b:SetAttribute("unit", "player")
 		b:SetAttribute("useOnKeyDown", false) -- see above: /click sends an up-click
 		-- a click counter for /mh healbtn (a post-hook; it changes nothing about the secure click itself)
 		b:HookScript("OnClick", function(self, button, down)
 			healClicks = healClicks + 1
-			local ok, txt = pcall(self.GetAttribute, self, "macrotext")
-			healLastClick = ("%s, %s %s, line: %s"):format(date and date("%H:%M:%S") or "?", tostring(button),
-				down and "down" or "up", (ok and txt) or "none")
+			local ok, sp = pcall(self.GetAttribute, self, "spell")
+			healLastClick = ("%s, %s %s, spell: %s"):format(date and date("%H:%M:%S") or "?", tostring(button),
+				down and "down" or "up", (ok and tostring(sp)) or "none")
 		end)
 		h:SetFrameRef("btn", b)
+		-- in a form: the heal. Out of one: back into the form ONLY when the last C was pressed in that form (the
+		-- button's "mhpending", set by the click wrap below); else the heal again.
 		h:SetAttribute("_onstate-mhform", [[
+			local b = self:GetFrameRef("btn")
+			b:SetAttribute("mhstate", newstate)
+			local want = self:GetAttribute("mhheal")
 			if newstate == "bear" or newstate == "cat" then
-				local line = self:GetAttribute("mhline-" .. newstate)
-				if line then
-					local b = self:GetFrameRef("btn")
-					if b:GetAttribute("macrotext") ~= line then
-						b:SetAttribute("macrotext", line)
-					end
-					self:SetAttribute("mhremember", newstate)
-				end
+				b:SetAttribute("mhpending", nil)
+			else
+				local back = b:GetAttribute("mhpending")
+				want = back and self:GetAttribute("mhform-" .. back) or want
+			end
+			if want and b:GetAttribute("spell") ~= want then
+				b:SetAttribute("spell", want)
 			end
 		]])
-		RegisterStateDriver(h, "mhform", "[bonusbar:3] bear; [bonusbar:1/2] cat; none")
-		healBtn, healHdr = b, h
+		-- before every click (GEMETEN in Forever's SecureHandlers.lua: SecureHandlerWrapScript runs the pre-snippet in
+		-- the header's restricted environment, in combat too for a protected frame, before the button acts): a C
+		-- pressed IN Bear or Cat Form remembers that form; a C pressed out of a form forgets it.
+		local okW, errW = pcall(SecureHandlerWrapScript, b, "OnClick", h, [[
+			local st = self:GetAttribute("mhstate")
+			if st == "bear" or st == "cat" then
+				self:SetAttribute("mhpending", st)
+			else
+				self:SetAttribute("mhpending", nil)
+			end
+		]])
+		if not okW then
+			healBtnWhy = "SecureHandlerWrapScript failed: " .. tostring(errW)
+			return nil
+		end
+		healBtn, healHdr = b, h -- the driver is registered below, once the header holds its spells
 	end
-	local lines = { bear = HealLine(hName, "bear"), cat = HealLine(hName, "cat") }
-	healHdr:SetAttribute("mhline-bear", lines.bear)
-	healHdr:SetAttribute("mhline-cat", lines.cat)
-	-- out of a fight: the form you stand in, else the one C goes back to (ns.ForeverHealBackForm)
-	local st = healHdr:GetAttribute("state-mhform")
-	local want = ((st == "bear" or st == "cat") and lines[st] and st) or (lines[back] and back) or nil
-	if not want then
-		healBtnWhy = "no form line (you know neither Bear Form nor Cat Form)"
+	local forms = { bear = HealForm("bear"), cat = HealForm("cat") }
+	healHdr:SetAttribute("mhheal", hName)
+	healHdr:SetAttribute("mhform-bear", forms.bear)
+	healHdr:SetAttribute("mhform-cat", forms.cat)
+	if not healHdr.mhDriven then
+		RegisterStateDriver(healHdr, "mhform", "[bonusbar:3] bear; [bonusbar:1/2] cat; none")
+		healHdr.mhDriven = true
+	end
+	if not (forms.bear or forms.cat) then
+		healBtnWhy = "no form spell (you know neither Bear Form nor Cat Form)"
 		return nil
 	end
-	if healBtn:GetAttribute("macrotext") ~= lines[want] then
-		healBtn:SetAttribute("macrotext", lines[want])
+	-- out of a fight: a fight starts with the heal (Rob 4 Dec: out of a form "C = gewoon Rejuvenation"), unless the
+	-- last C was pressed in a form and you are out of it now
+	local st = healHdr:GetAttribute("state-mhform")
+	healBtn:SetAttribute("mhstate", st)
+	local pend = healBtn:GetAttribute("mhpending")
+	if st == "bear" or st == "cat" or not (pend and forms[pend]) then
+		healBtn:SetAttribute("mhpending", nil)
+		pend = nil
 	end
-	healHdr:SetAttribute("mhremember", want)
+	local want = pend and forms[pend] or hName
+	if healBtn:GetAttribute("spell") ~= want then
+		healBtn:SetAttribute("spell", want)
+	end
 	healBtnWhy = "ready (set out of combat " .. (date and date("%H:%M:%S") or "") .. ")"
 	return HEAL_BTN
 end
@@ -654,10 +696,12 @@ function ns.ForeverHealButtonReport()
 		return ok and tostring(v) or "?"
 	end
 	out[#out + 1] = "C button " .. HEAL_BTN .. ": " .. (healBtn and "built" or "not built") .. " — " .. healBtnWhy
-	out[#out + 1] = "form now (driver): " .. A(healHdr, "state-mhform") .. "; C goes back to: " .. A(healHdr, "mhremember")
-		.. "; useOnKeyDown: " .. A(healBtn, "useOnKeyDown")
-	out[#out + 1] = "line now: " .. A(healBtn, "macrotext")
-	out[#out + 1] = "bear line: " .. A(healHdr, "mhline-bear") .. " | cat line: " .. A(healHdr, "mhline-cat")
+	out[#out + 1] = "form now (driver): " .. A(healHdr, "state-mhform") .. "; last C was pressed in: "
+		.. A(healBtn, "mhpending") .. "; useOnKeyDown: " .. A(healBtn, "useOnKeyDown")
+	out[#out + 1] = "next press casts: " .. A(healBtn, "spell") .. " (type " .. A(healBtn, "type") .. ", unit "
+		.. A(healBtn, "unit") .. ")"
+	out[#out + 1] = "heal: " .. A(healHdr, "mhheal") .. " | bear: " .. A(healHdr, "mhform-bear") .. " | cat: "
+		.. A(healHdr, "mhform-cat")
 	out[#out + 1] = ("clicks this session: %d; last: %s"):format(healClicks, healLastClick)
 	return out
 end
@@ -918,9 +962,21 @@ BodyRaw = function(cls, key)
 		end
 		-- 4 Dec 2026 (option A, see HealButton above): the fight part through the secure button, which follows a form
 		-- change in the fight too. No button = the castsequence in the macro, as before.
-		local btn = HealButton(hName, roleForm)
+		local btn = HealButton(hName)
 		if btn then
-			return "#showtooltip\n/click [" .. cond .. "] " .. btn
+			-- the picture (Rob's test of e8960db: "mijn C-knop [wordt] in één keer een vraagteken" in a fight: a /click
+			-- has no spell): the form's own spell, then the heal in a fight and in the forms it leaves, else the base
+			local tt = {}
+			for _, x in ipairs(tips) do
+				tt[#tt + 1] = x
+			end
+			tt[#tt + 1] = "[combat] " .. hName
+			for _, st in ipairs(cls.states or {}) do
+				if left[st.name] then
+					tt[#tt + 1] = st.cond .. " " .. hName
+				end
+			end
+			return TipLine(tt, base or hName) .. "\n/click [" .. cond .. "] " .. btn
 				.. "\n/cast " .. table.concat(clauses, "; "), ids, show
 		end
 		return "#showtooltip\n/castsequence [" .. cond .. ",@player] reset=combat " .. hName .. ", !" .. fName

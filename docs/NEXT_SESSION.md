@@ -27,7 +27,26 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    god niet bij wie ik het moet vragen."*). Niet meer als open test voorstellen (TESTLIJST 23 nov, IDEEEN Layer Swap).
    Meting 3 (drukte) vervalt ook (Rob 4 dec via Sparring: *"ja"*).
 3c. **Upgrade-fout Rogue + Mining Pick gerepareerd, wacht op Robs `/reload`-test** (zie "4 dec" hieronder).
-3a. ✅ **GEBOUWD 4 dec (Bouwchat 04-12 (2)), wacht op Robs test in een gevecht** (TESTLIJST "4 dec (dag)").
+3a. 🔁 **VERSIE 2 GEBOUWD 4 dec avond (Bouwchat 04-12 (2)), wacht op Robs test in een gevecht** (TESTLIJST "4 dec (dag)").
+   - ❌ Robs test van e8960db (versie 1, hieronder): in Bear én Cat deed C in een gevecht NIETS, plaatje "?". GEMETEN in
+     zijn `/mh healbtn`: klikken komen aan ("LeftButton up"), driver ziet Bear, macrotext klopt, ook buiten een gevecht
+     via een kale "/click MHDruidHeal" niets. Dus: **een type="macro"-knop doet in Forever niets** (waarom: onbekend).
+   - Versie 2: knop **type="spell", unit="player"** (dat soort werkt in Forever, GEMETEN: Disenchant-knop, Rob ✅).
+     Header-snippet zet de spell: in Bear/Cat → Rejuvenation; uit een vorm → de vorm ALLEEN als de vorige C in die vorm
+     werd ingedrukt (knop-attribuut "mhpending"), anders Rejuvenation. "mhpending" wordt gezet vóór elke klik door
+     **SecureHandlerWrapScript(knop, "OnClick", header, pre)** (GEMETEN in Forever-bron
+     Blizzard_RestrictedAddOnEnvironment/SecureHandlers.lua: bestaat; pre draait vóór de knop, ook in een gevecht voor
+     een beschermde knop; RestrictedFrames.lua: handle:SetAttribute/GetAttribute/GetFrameRef bestaan).
+   - Robs regel (via Sparring 04-12, letterlijk: *"Hoe weet hij nou of ik nou in beer vorm wil of dat ik wil in kat
+     vorm? En wie weet wil ik C gewoon gebruiken om mezelf te healen."*): niet in een vorm = gewoon Rejuvenation, C kiest
+     nooit zelf een vorm. Ingebouwd.
+   - Plaatje: conditionele #showtooltip → Rejuvenation in een gevecht (ook als C je terugzet; AFGELEID, niet gemeten).
+   - Offline GEMETEN (scratch healbtn_test.lua, snippet én wrap echt uitgevoerd): Druid 15/25/30/40, gewoon Bear/Cat,
+     Robs Bear→Cat, Cat→Bear, niet-in-vorm (C,C = 2x Rejuvenation), met-de-hand-terug, 36+ Frenzied: 0 fouten.
+     class_check 0 FOUT (59 NAKIJKEN, oude lijst). luac 433 bestanden OK.
+   - NIET gemeten: dat Forever de spell-knop via `/click` in een gevecht echt cast. Robs test.
+   - Werkt het niet: terugval = de oude C (inline castsequence), alleen als Rob dat kiest via Sparring.
+   Versie 1 (e8960db, werkte niet):
    `Modules/ForeverBlock.lua` HealButton (boven BodyRaw): verborgen SecureActionButton `MHDruidHeal` (type macro,
    **useOnKeyDown = false**) + aparte SecureHandlerStateTemplate-header met state driver
    "[bonusbar:3] bear; [bonusbar:1/2] cat; none"; _onstate zet bij bear/cat de macrotext van de knop op

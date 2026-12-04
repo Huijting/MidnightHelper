@@ -29,23 +29,28 @@ bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt o
 
 Robs melding: *"Net was ik in B-form en ik was aan het vechten. Ik drukte op C en gelijk weer op C en ik kwam terug in
 cat-form."* Nu zit het gevecht-deel van C in een verborgen knop die je vorm volgt, ook tijdens een gevecht.
+⚠️ Versie 2 (4 dec avond): de eerste versie (e8960db) deed in een gevecht **niets** (vraagteken, geen spell). Nu is de
+knop een gewone spell-knop, het soort dat in Forever wél werkt. En Robs regel zit erin: *"wie weet wil ik C gewoon
+gebruiken om mezelf te healen"*.
 Druid level 20 of hoger, met Bear Form en Cat Form, richting Bear of Cat. Eerst `/reload`, dan één keer van vorm
 wisselen buiten een gevecht (dan schrijft MH je C-macro opnieuw).
-- [ ] **Robs geval:** begin een gevecht in **Bear Form**. Wissel IN het gevecht naar **Cat Form**. Druk **C**: je komt
-  uit Cat Form en krijgt **Rejuvenation** op jezelf. Druk nog eens **C**: je bent weer in **Cat Form** (niet Bear).
+- [ ] **Gewoon, in Bear:** begin een gevecht in Bear Form. Druk **C**: je komt uit Bear Form en krijgt **Rejuvenation**
+  op jezelf. Druk meteen nog eens **C**: je bent weer in **Bear Form**. Een derde C: weer Rejuvenation.
+- [ ] **Gewoon, in Cat:** hetzelfde in Cat Form: C = Rejuvenation, C = terug in **Cat Form**.
+- [ ] **Robs geval:** begin in **Bear Form**, wissel IN het gevecht naar **Cat Form**. C, C: Rejuvenation, dan **Cat
+  Form** (niet Bear).
 - [ ] **Andersom:** begin in **Cat Form**, wissel in het gevecht naar **Bear Form**, C, C: Rejuvenation, dan **Bear Form**.
-- [ ] **Gewoon:** begin in Bear (of Cat), C, C zonder wisselen: Rejuvenation, dan terug in dezelfde vorm. Een derde C:
-  weer Rejuvenation.
+- [ ] **Niet in een vorm:** sta zonder vorm (of ga er met de hand uit) en vecht. Druk C, C, C: elke keer **Rejuvenation**.
+  C kiest dan GEEN vorm.
+- [ ] **Met de hand terug:** in Cat, C (Rejuvenation), dan zelf Cat Form aanklikken. De volgende C is weer Rejuvenation.
 - [ ] **Buiten een gevecht** doet C hetzelfde als eerst (geen verandering).
-- [ ] **Het plaatje op C tijdens een gevecht:** kijk wat je ziet. Het kan een **vraagteken** zijn (dat is nieuw; zeg het
-  dan, dan kijken we of het anders moet). Geen rode foutmelding, geen "actie geblokkeerd".
-- [ ] **`/mh healbtn`:** vijf regels in de chat. Regel 1 eindigt op "ready". Regel 2: "form now" = je vorm nu, "C goes
-  back to" = de vorm waar C naar teruggaat, "useOnKeyDown: false". Na een gevecht met C staat bij "clicks this session"
-  meer dan 0.
-- [ ] **Doet C in een gevecht helemaal niets?** Typ dan `/mh healbtn` en stuur een screenshot. (Mogelijke reden, niet
-  gemeten: Forever leest de `[combat]`-voorwaarde in `/click` anders dan het gewone spel.)
-- Bekend randje (AFGELEID, niet erg): in één gevecht Bear → C (Rejuvenation) → met de hand Cat → met de hand weer Bear →
-  C geeft dan één keer Bear Form in plaats van Rejuvenation. De volgende C is weer Rejuvenation.
+- [ ] **Het plaatje op C tijdens een gevecht:** het icoon van **Rejuvenation**, geen vraagteken. Ook als C je terug in
+  je vorm zet, blijft het plaatje Rejuvenation (dat kan een macro niet volgen). Geen rode foutmelding, geen "actie
+  geblokkeerd".
+- [ ] **`/mh healbtn`:** vijf regels in de chat. Regel 1 eindigt op "ready". Regel 2: "form now" = je vorm nu, "last C
+  was pressed in" = bear/cat vlak na een C in die vorm, anders nil; "useOnKeyDown: false". Regel 3: "next press casts:"
+  = wat de volgende C doet, met "type spell, unit player". Na een gevecht met C staat bij "clicks this session" meer dan 0.
+- [ ] **Doet C in een gevecht nog steeds niets?** Typ dan `/mh healbtn` en stuur een screenshot.
 
 ## 4 dec (nacht) — FOREVER rol-knopjes op "Wat druk je in" + talent-reset-prijs (`/reload`)
 

@@ -26,6 +26,14 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Twinmap-achtig MH-scherm op een tweede monitor ("Doe dit nu" + "Wat druk je nu") (idee van Rob, 4 dec) — ⏸️ GEPAUZEERD
+- Wat: een eigen MH-scherm buiten het spel, op een tweede monitor, zoals Twinmap. Toont "Doe dit nu" en "Wat druk je nu".
+- Rob koos optie B (eigen programma) en zei "maak een plan"; daarna, letterlijk (via Sparring 04-12): *"We pauzeren
+  eventjes het Twinmap-idee, maar daar kom ik zeker later op terug, want ik vind het super gaaf."*
+- Plan (van Sparring 04-12, staat in die chat): stap 0 = onderzoek — Midnight-geheime waarden (wat mag een addon nog
+  naar buiten geven), ToS en CurseForge-regels, licentie (MH is MIT, GEMETEN in LICENSE; Twinmap GPL-3.0-only, GEMETEN door Sparring 04-12 in TwinmapForever.toc "## X-License").
+- Voor wie: N + V. Spel: M + F. Werk: groot (AFGELEID). Status: gepauzeerd, niets gebouwd, geen onderzoek gestart.
+
 ### Forever "Wat druk je in": rol-knopjes (Druid Bear/Cat/Restoration; Priest, Paladin, Shaman) (vraag van Rob, 4 dec) — ✅ JA (Sparring: "Akkoord op A-F … Bouw maar"), GEBOUWD 4 dec nacht, wacht op test
 - Rob: *"Daar wil ik graag dan die knopjes hebben, zodat ze heel snel kan schakelen daartussen … Het is inderdaad ook
   normaal voor de Priest, Paladin en voor de Shaman. Eventueel met de opties om ze te kunnen verbergen"*; op de
