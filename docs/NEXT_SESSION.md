@@ -71,8 +71,8 @@ hierboven.
 - Offline test (scratch weaptest.lua, echte file + stubs): 9/9 OK (Mining Pick geblokt, betere dagger blijft upgrade,
   Combat + zwaard = upgrade met Backstab-zin, two-hander bij shield geblokt, spell niet gekend = geen blok, lege hand =
   geen blok). `/reload` (geen nieuw bestand). Testregels TESTLIJST "4 dec".
-- Keuze die Rob nog kan omdraaien: zonder richting blokt een zwaard over een dagger (Backstab). Lege hoofdhand + Mining
-  Pick blijft een upgrade (je verliest niets).
+- ✅ Beslist (Rob via Sparring 04-12, letterlijk: *"zo laten"*): (1) zonder richting blokt een zwaard over een dagger
+  (Backstab), ook als het zwaard beter is; (2) lege hoofdhand + Mining Pick blijft een upgrade (je verliest niets).
 
 ## ▶▶▶ 3 dec nacht: RELEASE 5.17.0 (Rob via Sparring 03-12, letterlijk: *"go"*)
 

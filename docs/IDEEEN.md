@@ -26,6 +26,10 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever: geen "Upgrade" voor een wapen dat je spells uitzet (bug Rob, Rogue + Mining Pick, 4 dec) — ✅ JA (Sparring-taak), GEBOUWD 4 dec (d195aa7), wacht op test
+- Rob: *"het advies voor Main Hand is dus absoluut niet goed."* Ontwerpkeuzes, Rob via Sparring 04-12: *"zo laten"*
+  (zwaard over dagger zonder richting = geen upgrade; lege hand + Mining Pick = wel upgrade). Test: TESTLIJST "4 dec".
+
 ### Forever "Volgorde nu": Backstab vóór Sinister Strike, Shred vóór Claw (vraag van Rob, 4 dec) — ✅ JA (Sparring-taak 3: "repareer het voor de hele soort"), GEBOUWD 4 dec, wacht op test
 - Rob: *"klopt die volgorde wel ?? zou 2 niet voor 1 moeten zitten ??? op een rogue"*.
 - Ronde A + B eens: achter-hit en voren-hit zijn één keuze. Rij zet de achter-hit direct vóór de voren-hit met een zin
