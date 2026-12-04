@@ -27,6 +27,24 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    god niet bij wie ik het moet vragen."*). Niet meer als open test voorstellen (TESTLIJST 23 nov, IDEEEN Layer Swap).
    Meting 3 (drukte) vervalt ook (Rob 4 dec via Sparring: *"ja"*).
 3c. **Upgrade-fout Rogue + Mining Pick gerepareerd, wacht op Robs `/reload`-test** (zie "4 dec" hieronder).
+3a. 🔴 **OPEN, eerst doen: Druid C-heal-knop optie A** (Rob via Sparring 04-12, melding letterlijk: *"Net was ik in
+   B-form en ik was aan het vechten. Ik drukte op C en gelijk weer op C en ik kwam terug in cat-form."*; keuze
+   letterlijk: *"A"* = C brengt je terug naar de vorm waar je in stond vóór de eerste C, ook bij wisselen IN een gevecht).
+   - GEMETEN in de code: ForeverBlock.lua:786-808 bouwt in een gevecht "/castsequence [combat,…,@player] reset=combat
+     Rejuvenation, !<vorm>"; <vorm> = ns.ForeverHealBackForm() (r.1540), alleen herschreven BUITEN een gevecht
+     (RewriteHealKeys r.1551, EditMacro). Wissel je pas in het gevecht van vorm, dan klopt <vorm> niet (Robs geval, AFGELEID).
+   - Alleen-macro kan A niet: bij de 2e C sta je al in je gewone vorm; een truc met twee castsequence-regels geeft vanuit
+     Cat een 2e Rejuvenation (uitgewerkt, niet gebouwd).
+   - Plan (AFGELEID, niet gemeten in Forever), gemeld aan Sparring, wacht op Robs ja: veilige knop
+     (SecureActionButtonTemplate, type=macro) + SecureHandlerStateTemplate met RegisterStateDriver
+     "[bonusbar:3] bear; [bonusbar:1] cat; none"; _onstate-snippet zet bij bear/cat (niet bij none) de macrotext van de
+     knop op "/castsequence reset=combat [@player] Rejuvenation, !<vorm>" (Dire Bear Form/Bear Form of Cat Form, wat je
+     kent). Het combat-deel van C wordt "/click <knop>". Frenzied Regeneration (Bear 36+, eigen clause) blijft. Let op 255
+     tekens. Plus `/mh`-diagnose: welke vorm de knop nu onthoudt (CLAUDE.md "kan zwijgen"). Offline test: Bear 10-19,
+     Bear 20+, Cat 20+, buiten gevecht ongewijzigd. Daarna lint, TESTLIJST.
+   - Daarna: release-teksten 5.17.1 voorbereiden (RELEASE_NOTES + docs/CURSEFORGE_5.17.1.md, alleen spelersdingen sinds
+     v5.17.0). NIET bumpen/taggen: Robs go komt letterlijk na zijn test (Rob: *"Ik denk dat we een punt 1-release kunnen
+     maken nu, want dan kan zo meteen ook Carola hem downloaden."*).
 3d. **Rol-knopjes op "Wat druk je in" GEBOUWD 4 dec nacht (Bouwchat 04-12), wacht op test** (TESTLIJST "4 dec (nacht)").
    Rob via Sparring: *"Daar wil ik graag dan die knopjes hebben …"* / *"Ja, het klopt."*; Sparring: *"Akkoord op A-F"*.
    Code `Modules/ForeverHowToPlay.lua`: ROLE_BUTTONS (Druid 1,2,4 = Bear/Cat/Resto; Priest/Paladin/Shaman 1-3),
