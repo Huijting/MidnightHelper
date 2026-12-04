@@ -36,10 +36,16 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      van C), ook in een gevecht. Header-attribuut "mhbase"; plaatje: "[combat] Rejuvenation" weg uit de tip-regel.
    - Offline GEMETEN: 0 fouten (+ nieuwe gevallen "zonder vorm" en "C, C, dan met de hand uit je vorm" = Healing Touch).
      class_check 0 FOUT, luac OK.
-   - ⚠️ Open randje (GEMETEN offline, enUS): Druid 36+ richting 2 (Frenzied Regeneration op C in Bear) → macro met
-     tip-regel 262 bytes > 255, dus Body() laat de tip-regel vallen → plain "#showtooltip". AFGELEID: in een gevecht
-     zonder vorm of in Cat kan het plaatje dan "?" zijn (drukken werkt). Gold ook al voor versie 2. Niet gerepareerd;
-     voorgelegd aan Sparring. Mogelijke reparatie: de laatste HT-clausule korter ("[nocombat] Healing Touch").
+   - ✅ v3 getest door Rob (via Sparring, letterlijk: *"Ja, dit werkt, en maak hem eerst maar korter."*).
+   - 🔁 **Korter gemaakt** (zelfde avond, op dat ja): Druid 36+ richting 2 was 262 bytes met tip-regel (> 255, tip viel
+     weg → "?" in een gevecht, AFGELEID). Nu in de knop-tak: de laatste clausule "[nocombat,nobonusbar:1/2/3] <base>"
+     wordt "[nocombat] <base>" ALS de clausules ervoor alle bewaakte bars buiten een gevecht al vangen (alleen
+     clausules met niets dan nocombat/@player/bonusbar tellen). GEMETEN offline: 40 richting 2 = 245 bytes mét
+     tip-regel; <36 = 189. Buiten-gevecht-check per vorm (caster HT, Cat Rejuv, Bear Rejuv/FR) 0 fouten, alle levels.
+     Wacht op Robs test (hij is 21: alleen het "<36"-deel is voor hem zichtbaar). NIET gemeten: andere talen (langere
+     spellnamen kunnen de tip-regel nog steeds laten vallen; dan "?" als voorheen).
+   - class_check gaf één keer "screens 3180" (van 3240); opnieuw met dezelfde code 3240, 0 FOUT. AFGELEID: hapering
+     in de check zelf, niet in de code.
    Versie 2 (9ca48cb, getest ✅):
    - ❌ Robs test van e8960db (versie 1, hieronder): in Bear én Cat deed C in een gevecht NIETS, plaatje "?". GEMETEN in
      zijn `/mh healbtn`: klikken komen aan ("LeftButton up"), driver ziet Bear, macrotext klopt, ook buiten een gevecht

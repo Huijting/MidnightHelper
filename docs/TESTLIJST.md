@@ -49,9 +49,12 @@ doen, dubbel kat-vorm precies hetzelfde, en in gevecht ook."* Versie 3 verandert
 - [ ] **Buiten een gevecht** doet C hetzelfde als eerst (geen verandering).
 - [ ] **Het plaatje op C tijdens een gevecht:** in Bear/Cat **Rejuvenation**, zonder vorm **Healing Touch**, geen
   vraagteken. Vlak na een C uit je vorm toont het Healing Touch, terwijl de volgende C je terugzet (dat kan een macro
-  niet volgen). ⚠️ Level 36+ (Frenzied Regeneration op C in Bear): daar past de plaatjes-regel niet meer in de macro;
-  dan kan het plaatje in een gevecht een **vraagteken** zijn. Drukken werkt wel. Zie je dat, zeg het. Geen rode
-  foutmelding, geen "actie geblokkeerd".
+  niet volgen). Geen rode foutmelding, geen "actie geblokkeerd".
+- [ ] **Korter gemaakt (4 dec avond, Rob: *"Maak hem eerst maar korter"*), buiten een gevecht:** het laatste stukje van
+  je C-macro is korter, met dezelfde werking. Check buiten een gevecht: zonder vorm C = **Healing Touch**, in Cat Form
+  C = **Rejuvenation** (je gaat uit Cat), in Bear Form C = **Rejuvenation**. Zoals altijd.
+  (Level 36+ met Frenzied Regeneration op C in Bear: daar paste de plaatjes-regel eerst niet; nu wel, 245 van de 255
+  tekens. Rob is 21, dus dat stuk is alleen offline getest.)
 - [ ] **`/mh healbtn`:** vijf regels in de chat. Regel 1 eindigt op "ready". Regel 2: "form now" = je vorm nu, "last C
   was pressed in" = bear/cat vlak na een C in die vorm, anders nil; "useOnKeyDown: false". Regel 3: "next press casts:"
   = wat de volgende C doet, met "type spell, unit player". Na een gevecht met C staat bij "clicks this session" meer dan 0.

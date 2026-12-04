@@ -968,6 +968,47 @@ BodyRaw = function(cls, key)
 		-- change in the fight too. No button = the castsequence in the macro, as before.
 		local btn = HealButton(hName, base)
 		if btn then
+			-- 4 Dec 2026 evening (Rob via Sparring 04-12: "Maak hem eerst maar korter"): from 36 (Frenzied Regeneration)
+			-- the macro with its picture line was 262 bytes (GEMETEN offline, enUS) and lost the picture line ("?" in a
+			-- fight). The last clause "[nocombat,nobonusbar:1/2/3] <base>" drops its guard when the clauses before it
+			-- already catch every guarded bar out of a fight: /cast takes the first clause that fits, so the guard can
+			-- never matter there. Only clauses with nothing but nocombat, @player and bonusbar count as catching.
+			local guardBars = {}
+			for n in (cls.baseGuard or ""):gmatch("nobonusbar:([%d/]+)") do
+				for d in n:gmatch("%d+") do
+					guardBars[d] = true
+				end
+			end
+			local caught = {}
+			for i = 1, #clauses - 1 do
+				local inner = clauses[i]:match("^%[(.-)%]")
+				local plain = inner ~= nil
+				local bars = {}
+				for part in (inner or ""):gmatch("[^,]+") do
+					local n = part:match("^bonusbar:([%d/]+)$")
+					if n then
+						for d in n:gmatch("%d+") do
+							bars[#bars + 1] = d
+						end
+					elseif part ~= "nocombat" and part ~= "@player" then
+						plain = false
+					end
+				end
+				if plain then
+					for _, d in ipairs(bars) do
+						caught[d] = true
+					end
+				end
+			end
+			local all = next(guardBars) ~= nil
+			for d in pairs(guardBars) do
+				all = all and caught[d] == true
+			end
+			local last = clauses[#clauses]
+			local guardInner = (cls.baseGuard or ""):match("^%[(.-)%]$")
+			if all and guardInner and last:sub(1, #("[nocombat," .. guardInner .. "]")) == "[nocombat," .. guardInner .. "]" then
+				clauses[#clauses] = "[nocombat]" .. last:sub(#("[nocombat," .. guardInner .. "]") + 1)
+			end
 			-- the picture (Rob's test of e8960db: "mijn C-knop [wordt] in één keer een vraagteken" in a fight: a /click
 			-- has no spell): the form's own spell, then the heal in the forms it leaves, else the base (Healing Touch;
 			-- Rob 4 Dec evening: out of a form C stays Healing Touch, in a fight too)
