@@ -26,6 +26,25 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever Druid: caster-plaatjes (Moonfire, Starfire) weg in Bear/Cat, terug na de vorm (vraag van Rob, 4 dec) — ❓ WACHT OP ROB (keuze + test 1)
+- Rob (via Sparring 04-12): *"als we het plaatje C kunnen veranderen, waarom kunnen we dat plaatje dan niet weghalen en
+  weer terugzetten zodra we uit die vorm zijn?"* — zijn oude "laat maar zo staan" vervalt. Geen vraagteken.
+- Gemeten (mh-research, 4 dec, alleen lezen): toets 2 = Lacerate/Rake/Moonfire, toets 3 = Primal Bite/Shred/Starfire
+  (ForeverBlock_Druid.lua r.38-39). Zonder vorm-spell toont de knop het base-plaatje. Een vast macro-icoon bevriest het
+  plaatje (24 nov). Alle blokbalken (ook Shift/Ctrl) zijn niet-bladerende balken 4-7 → werkt overal gelijk.
+- Opties:
+  1. **Icoon doorzichtig maken** (cosmetisch, zoals HideBlockName): in een vorm zonder eigen spell zet MH het icoon
+     op alpha 0; uit de vorm weer 1. 0 bytes, macro blijft gelijk. Rand en toetsletter blijven. Tooltip en GCD-veeg
+     blijven (AFGELEID). Alleen Blizzard-balken. ONGEMETEN: of het in een gevecht mag → test 1.
+  2. Lege clausule in `#showtooltip`: waarschijnlijk krijgt Rob juist het "?" (AFGELEID). +14-18 bytes.
+  3. Hele knop verbergen met een secure state driver: toetsletter en rand ook weg, botst met Blizzard.
+  4. Vorm-icoon tonen (Bear/Cat Form): niet leeg en verwarrend.
+- Advies: optie 1, maar pas na test 1 (Bear Form, muis op toets 3, chat:
+  `/run local t=GetMouseFoci and GetMouseFoci() local f=t and t[1] or GetMouseFocus() f.icon:SetAlpha(0)`;
+  ook in een gevecht; vormwissel; herstel met SetAlpha(1) of /reload).
+- Bytes: max 151 + 0 (optie 1); muis-over maakt voor deze spells geen verschil (GEMETEN, MO_HELP/MO_HARM).
+- Voor wie: N + V. Spel: F. Werk: klein-middel (AFGELEID). Status: niets gebouwd.
+
 ### Twinmap-achtig MH-scherm op een tweede monitor ("Doe dit nu" + "Wat druk je nu") (idee van Rob, 4 dec) — ⏸️ GEPAUZEERD
 - Wat: een eigen MH-scherm buiten het spel, op een tweede monitor, zoals Twinmap. Toont "Doe dit nu" en "Wat druk je nu".
 - Rob koos optie B (eigen programma) en zei "maak een plan"; daarna, letterlijk (via Sparring 04-12): *"We pauzeren
