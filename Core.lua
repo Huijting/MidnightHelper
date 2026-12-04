@@ -1626,6 +1626,17 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		end
 		return
 	end
+	-- /mh healbtn — Forever Druid: what the secure C-heal button holds (ForeverBlock.lua HealButton, 4 Dec 2026).
+	if msg == "healbtn" then
+		if ns.ForeverHealButtonReport then
+			for _, line in ipairs(ns.ForeverHealButtonReport()) do
+				print(("|cffffcc00%s|r %s"):format(ns:L("PRINT_PREFIX"), line))
+			end
+		else
+			print(("|cffffcc00%s|r the C-heal button is for WoW Forever."):format(ns:L("PRINT_PREFIX")))
+		end
+		return
+	end
 	if msg == "overview" then
 		if ns.ToggleForeverOverview then
 			ns.ToggleForeverOverview()

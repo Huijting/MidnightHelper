@@ -27,7 +27,24 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    god niet bij wie ik het moet vragen."*). Niet meer als open test voorstellen (TESTLIJST 23 nov, IDEEEN Layer Swap).
    Meting 3 (drukte) vervalt ook (Rob 4 dec via Sparring: *"ja"*).
 3c. **Upgrade-fout Rogue + Mining Pick gerepareerd, wacht op Robs `/reload`-test** (zie "4 dec" hieronder).
-3a. 🔴 **OPEN, eerst doen: Druid C-heal-knop optie A** (Rob via Sparring 04-12, melding letterlijk: *"Net was ik in
+3a. ✅ **GEBOUWD 4 dec (Bouwchat 04-12 (2)), wacht op Robs test in een gevecht** (TESTLIJST "4 dec (dag)").
+   `Modules/ForeverBlock.lua` HealButton (boven BodyRaw): verborgen SecureActionButton `MHDruidHeal` (type macro,
+   **useOnKeyDown = false**) + aparte SecureHandlerStateTemplate-header met state driver
+   "[bonusbar:3] bear; [bonusbar:1/2] cat; none"; _onstate zet bij bear/cat de macrotext van de knop op
+   "/castsequence [@player] reset=combat Rejuvenation, !<vorm>" (ook in een gevecht); none = laatste regel blijft.
+   De C-macro zegt nu "/click [combat(,nobonusbar:3)] MHDruidHeal" i.p.v. de castsequence (93/140 bytes). Geen knop
+   (geen RegisterStateDriver, of eerste gevecht vóór de bouw) = oude castsequence in de macro. `/mh healbtn` (Core.lua,
+   in MH_UNLISTED_ON_PURPOSE) print knop, vorm, terug-vorm, regels, klikken. ns.db.foreverHealBack.btn = de stand.
+   - 🔑 GEMETEN (Gethe/wow-ui-source branch forever, Blizzard_FrameXML/SecureTemplates.lua): SecureActionButton_OnClick
+     werkt op een DOWN-klik als useOnKeyDown (attribuut, anders CVar ActionButtonUseKeyDown) waar is, anders op UP.
+     AFGELEID: daarom deed de Smart Bless-/click (21 nov, "up", CVar 1) niets. Kan die knop later ook redden (idee, niet gedaan).
+   - NIET gemeten in Forever: `/click` met [voorwaarden]; castsequence-plek in een macrotext tussen drukken. Robs test.
+   - Plaatje op C in een gevecht kan nu "?" zijn (testpunt; Rob beslist).
+   - Offline GEMETEN (scratch healbtn_test.lua, echte snippet uitgevoerd): Druid 15/25/30/40, Bear/Cat/Robs Bear→Cat/
+     Cat→Bear, 36+ Frenzied Regeneration: 0 fouten. class_check 3240 schermen 0 FOUT (59 NAKIJKEN, oude C10-lijst).
+   - Volgende stap na Robs ✅: release-teksten 5.17.1 (zie hieronder).
+   Oude tekst van 3a:
+   🔴 **(was OPEN) Druid C-heal-knop optie A** (Rob via Sparring 04-12, melding letterlijk: *"Net was ik in
    B-form en ik was aan het vechten. Ik drukte op C en gelijk weer op C en ik kwam terug in cat-form."*; keuze
    letterlijk: *"A"* = C brengt je terug naar de vorm waar je in stond vóór de eerste C, ook bij wisselen IN een gevecht).
    - GEMETEN in de code: ForeverBlock.lua:786-808 bouwt in een gevecht "/castsequence [combat,…,@player] reset=combat

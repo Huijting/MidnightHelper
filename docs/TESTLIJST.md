@@ -25,6 +25,28 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+## 4 dec (dag) — FOREVER Druid: C brengt je terug naar je vorm, ook als je IN het gevecht wisselt (`/reload`)
+
+Robs melding: *"Net was ik in B-form en ik was aan het vechten. Ik drukte op C en gelijk weer op C en ik kwam terug in
+cat-form."* Nu zit het gevecht-deel van C in een verborgen knop die je vorm volgt, ook tijdens een gevecht.
+Druid level 20 of hoger, met Bear Form en Cat Form, richting Bear of Cat. Eerst `/reload`, dan één keer van vorm
+wisselen buiten een gevecht (dan schrijft MH je C-macro opnieuw).
+- [ ] **Robs geval:** begin een gevecht in **Bear Form**. Wissel IN het gevecht naar **Cat Form**. Druk **C**: je komt
+  uit Cat Form en krijgt **Rejuvenation** op jezelf. Druk nog eens **C**: je bent weer in **Cat Form** (niet Bear).
+- [ ] **Andersom:** begin in **Cat Form**, wissel in het gevecht naar **Bear Form**, C, C: Rejuvenation, dan **Bear Form**.
+- [ ] **Gewoon:** begin in Bear (of Cat), C, C zonder wisselen: Rejuvenation, dan terug in dezelfde vorm. Een derde C:
+  weer Rejuvenation.
+- [ ] **Buiten een gevecht** doet C hetzelfde als eerst (geen verandering).
+- [ ] **Het plaatje op C tijdens een gevecht:** kijk wat je ziet. Het kan een **vraagteken** zijn (dat is nieuw; zeg het
+  dan, dan kijken we of het anders moet). Geen rode foutmelding, geen "actie geblokkeerd".
+- [ ] **`/mh healbtn`:** vijf regels in de chat. Regel 1 eindigt op "ready". Regel 2: "form now" = je vorm nu, "C goes
+  back to" = de vorm waar C naar teruggaat, "useOnKeyDown: false". Na een gevecht met C staat bij "clicks this session"
+  meer dan 0.
+- [ ] **Doet C in een gevecht helemaal niets?** Typ dan `/mh healbtn` en stuur een screenshot. (Mogelijke reden, niet
+  gemeten: Forever leest de `[combat]`-voorwaarde in `/click` anders dan het gewone spel.)
+- Bekend randje (AFGELEID, niet erg): in één gevecht Bear → C (Rejuvenation) → met de hand Cat → met de hand weer Bear →
+  C geeft dan één keer Bear Form in plaats van Rejuvenation. De volgende C is weer Rejuvenation.
+
 ## 4 dec (nacht) — FOREVER rol-knopjes op "Wat druk je in" + talent-reset-prijs (`/reload`)
 
 Het schermpje "Wat druk je in" staat boven level 10 vanzelf uit: zet het aan met de knop **Wat druk je in** (tab Zo

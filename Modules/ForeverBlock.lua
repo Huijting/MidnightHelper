@@ -550,6 +550,118 @@ local function FirstFor(cls, key, v)
 	return name, id, en, idx
 end
 
+--------------------------------------------------------------------------------
+-- 4 Dec 2026 (Rob via Sparring 04-12: "Net was ik in B-form en ik was aan het vechten. Ik drukte op C en gelijk weer op C
+-- en ik kwam terug in cat-form." → option "A": C goes back to the form you stood in before the first C, also after a
+-- form change IN a fight; "En de veilige knop bouwen"). The fight part of the Druid's C now lives in a hidden secure
+-- button "MHDruidHeal"; the macro says "/click [combat,…] MHDruidHeal". A secure state header watches the form
+-- ("[bonusbar:3] bear; [bonusbar:1/2] cat; none") and, IN a fight too, puts the castsequence of THAT form in the
+-- button's macrotext (a secure snippet may set attributes in combat; EditMacro may not). "none" (you left the form for
+-- the Rejuvenation) keeps the last line, so the second C goes back to the form you left.
+-- 🔑 useOnKeyDown = false. GEMETEN in Blizzard's Forever SecureTemplates.lua (Gethe/wow-ui-source, branch forever,
+-- read 4 Dec 2026): SecureActionButton_OnClick acts on a DOWN-click when useOnKeyDown (the attribute; nil = the CVar
+-- ActionButtonUseKeyDown) is true, on an UP-click when it is false. Rob's /mh blesstip (21 Nov) showed the /click
+-- arrive as "up" with that CVar on 1 and nothing cast — AFGELEID: that is why the Smart Bless /click road did nothing.
+-- With the attribute false the up-click acts.
+-- NOT measured in Forever: that /click takes [conditions] (retail's does), and that a castsequence in a button's
+-- macrotext keeps its place between presses. Rob's fight test settles both; /mh healbtn shows what the button holds.
+-- Edge (AFGELEID): a castsequence keeps its place per line until the fight ends. C in Bear (Rejuvenation), then Cat by
+-- hand, then Bear by hand in the same fight: the Bear line is still on its 2nd step, so one C casts Bear Form ("!":
+-- you stay in it) instead of Rejuvenation.
+-- No button (no state driver in the client, or a first fight before it was built) = the castsequence stays in the macro.
+--------------------------------------------------------------------------------
+local HEAL_BTN = "MHDruidHeal"
+local HEAL_FORMS = { bear = { "Dire Bear Form", "Bear Form" }, cat = { "Cat Form" } }
+local healBtn, healHdr, healBtnWhy = nil, nil, "not built yet (only for a Druid whose C goes back into a form)"
+local healClicks, healLastClick = 0, "never this session"
+
+local function HealLine(hName, form)
+	local fName = HEAL_FORMS[form] and First(HEAL_FORMS[form])
+	return fName and ("/castsequence [@player] reset=combat " .. hName .. ", !" .. fName) or nil
+end
+
+--- Build the button once and give it its lines (out of combat). Its name when /click can use it, else nil.
+local function HealButton(hName, back)
+	if not (CreateFrame and RegisterStateDriver and UIParent) then
+		healBtnWhy = "no secure state driver in this client: the castsequence stays in the macro"
+		return nil
+	end
+	if InCombatLockdown and InCombatLockdown() then
+		healBtnWhy = healBtn and "in combat: the button keeps its lines" or "in combat before it was built"
+		return healBtn and HEAL_BTN or nil
+	end
+	if not healBtn then
+		local okB, b = pcall(CreateFrame, "Button", HEAL_BTN, UIParent, "SecureActionButtonTemplate")
+		local okH, h = pcall(CreateFrame, "Frame", nil, UIParent, "SecureHandlerStateTemplate")
+		if not (okB and b and okH and h) then
+			healBtnWhy = "CreateFrame failed: " .. tostring(okB and h or b)
+			return nil
+		end
+		b:SetSize(1, 1)
+		b:SetPoint("TOPLEFT", UIParent, "TOPLEFT", -50, 50) -- off screen: only the macro clicks it
+		b:RegisterForClicks("AnyUp", "AnyDown")
+		b:SetAttribute("type", "macro")
+		b:SetAttribute("useOnKeyDown", false) -- see above: /click sends an up-click
+		-- a click counter for /mh healbtn (a post-hook; it changes nothing about the secure click itself)
+		b:HookScript("OnClick", function(self, button, down)
+			healClicks = healClicks + 1
+			local ok, txt = pcall(self.GetAttribute, self, "macrotext")
+			healLastClick = ("%s, %s %s, line: %s"):format(date and date("%H:%M:%S") or "?", tostring(button),
+				down and "down" or "up", (ok and txt) or "none")
+		end)
+		h:SetFrameRef("btn", b)
+		h:SetAttribute("_onstate-mhform", [[
+			if newstate == "bear" or newstate == "cat" then
+				local line = self:GetAttribute("mhline-" .. newstate)
+				if line then
+					local b = self:GetFrameRef("btn")
+					if b:GetAttribute("macrotext") ~= line then
+						b:SetAttribute("macrotext", line)
+					end
+					self:SetAttribute("mhremember", newstate)
+				end
+			end
+		]])
+		RegisterStateDriver(h, "mhform", "[bonusbar:3] bear; [bonusbar:1/2] cat; none")
+		healBtn, healHdr = b, h
+	end
+	local lines = { bear = HealLine(hName, "bear"), cat = HealLine(hName, "cat") }
+	healHdr:SetAttribute("mhline-bear", lines.bear)
+	healHdr:SetAttribute("mhline-cat", lines.cat)
+	-- out of a fight: the form you stand in, else the one C goes back to (ns.ForeverHealBackForm)
+	local st = healHdr:GetAttribute("state-mhform")
+	local want = ((st == "bear" or st == "cat") and lines[st] and st) or (lines[back] and back) or nil
+	if not want then
+		healBtnWhy = "no form line (you know neither Bear Form nor Cat Form)"
+		return nil
+	end
+	if healBtn:GetAttribute("macrotext") ~= lines[want] then
+		healBtn:SetAttribute("macrotext", lines[want])
+	end
+	healHdr:SetAttribute("mhremember", want)
+	healBtnWhy = "ready (set out of combat " .. (date and date("%H:%M:%S") or "") .. ")"
+	return HEAL_BTN
+end
+
+--- /mh healbtn: what the Druid's C button holds (CLAUDE.md: a module that can be silent needs a way to see it).
+function ns.ForeverHealButtonReport()
+	local out = {}
+	local function A(f, k)
+		if not f then
+			return "-"
+		end
+		local ok, v = pcall(f.GetAttribute, f, k)
+		return ok and tostring(v) or "?"
+	end
+	out[#out + 1] = "C button " .. HEAL_BTN .. ": " .. (healBtn and "built" or "not built") .. " — " .. healBtnWhy
+	out[#out + 1] = "form now (driver): " .. A(healHdr, "state-mhform") .. "; C goes back to: " .. A(healHdr, "mhremember")
+		.. "; useOnKeyDown: " .. A(healBtn, "useOnKeyDown")
+	out[#out + 1] = "line now: " .. A(healBtn, "macrotext")
+	out[#out + 1] = "bear line: " .. A(healHdr, "mhline-bear") .. " | cat line: " .. A(healHdr, "mhline-cat")
+	out[#out + 1] = ("clicks this session: %d; last: %s"):format(healClicks, healLastClick)
+	return out
+end
+
 local BodyRaw
 --- The macro body for one key, the spell ids it uses, and the spell to show on the picture. nil when nothing is known.
 --- A macro may hold 255 characters (GEMETEN: client string MACROFRAME_CHAR_LIMIT "%d/255", Forever 70862). When the
@@ -803,6 +915,13 @@ BodyRaw = function(cls, key)
 			if not isOwn then
 				clauses[i] = c:gsub("%[", "[nocombat,")
 			end
+		end
+		-- 4 Dec 2026 (option A, see HealButton above): the fight part through the secure button, which follows a form
+		-- change in the fight too. No button = the castsequence in the macro, as before.
+		local btn = HealButton(hName, roleForm)
+		if btn then
+			return "#showtooltip\n/click [" .. cond .. "] " .. btn
+				.. "\n/cast " .. table.concat(clauses, "; "), ids, show
 		end
 		return "#showtooltip\n/castsequence [" .. cond .. ",@player] reset=combat " .. hName .. ", !" .. fName
 			.. "\n/cast " .. table.concat(clauses, "; "), ids, show
@@ -1567,7 +1686,7 @@ local function RewriteHealKeys(why)
 	if #done > 0 and type(ns.db) == "table" then
 		-- for the build chat after a /reload (a module whose result is silence needs a way to see it, CLAUDE.md)
 		ns.db.foreverHealBack = { back = ns.ForeverHealBackForm(), seen = lastForm, why = why, at = time and time() or 0,
-			keys = table.concat(done, ",") }
+			keys = table.concat(done, ","), btn = healBtnWhy }
 	end
 end
 
