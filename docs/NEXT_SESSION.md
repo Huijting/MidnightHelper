@@ -40,8 +40,9 @@ bouw (Robs vaste ja 30 nov); keuzes die de speler merkt eerst naar Sparring.
   6 nieuwe keys `FHOWTO_EARLY_{SCORCH,CONECOLD,RUPTURE,SND,FIRENOVA,FBITE}_FMT` in enUS/nlNL + de/fr/es/pt/ru (ForeverClassQuests-packs;
   vertalingen van ons, niet nagekeken). FIRENOVA wordt nu nooit getoond (aoeSkip) maar staat klaar.
 - **Getest (offline, GEMETEN):** class_check_dump met talenten (talenttest.lua) en dagger/zwaard: 3240 schermen elk, 0 fouten.
-  Rijen na de bouw: geen Scorch/Cone of Cold/Fire Nova/Ferocious Bite/Rupture meer; zinnen aanwezig. TESTLIJST "4 dec (avond)": Rogue + Druid Cat ✅ getest door Rob (4 dec, BugSack leeg; ook Druid
-  Shred/Claw van "4 dec (later)"); Mage/Shaman/Warlock en het zwaard-punt nog open.
+  Rijen na de bouw: geen Scorch/Cone of Cold/Fire Nova/Ferocious Bite/Rupture meer; zinnen aanwezig. TESTLIJST "4 dec (avond)": Druid Cat ✅ getest door Rob (4 dec, BugSack leeg; ook Druid
+  Shred/Claw van "4 dec (later)"). Rogue Rupture/SnD weer open (Rob noemde niet welke zin). Mage/Shaman/Warlock en het
+  zwaard-punt nog open.
 - **Gat in de test (GEMETEN):** Arcane Blast, Ice Lance, Mind Flay, Holy Shield (`talent = true` in ForeverMacros), Mortal Strike
   (talentknoop), Pyroblast (rank 1 niet bij de trainer) ontbraken in de dump omdat KNOWN geen talenten kent. Met talenten: correct.
 - **Healer-rijen:** volgen de soloRow-tabellen (1-2 dec). Klein verschil: Priest Holy-tekst (:735) zegt "Smite and your wand", krijgt de Disc-rij.

@@ -43,12 +43,12 @@ Overal: Hoe speel je → "Volgorde nu". De spell staat NIET meer in de rij, wel 
 - [ ] **Warlock Affliction, level 10+:** geen Immolate in de rij. Zin: "A strong enemy? Immolate (…)."
 - [ ] **Warlock Destruction, level 10+:** geen Bane of Agony in de rij. Zin: "A strong enemy? Bane of Agony (…)."
 - [x] **Druid Cat Form, level 24+:** geen Ferocious Bite in de rij (Rip blijft). Zin: "Enemy dies soon? Ferocious Bite (…) instead of Rip."
-  ✅ **Getest door Rob, 4 dec** (zie het citaat onder de Rogue-punten).
-- [x] **Rogue Assassination of Subtlety, level 20+:** geen Rupture in de rij. Zin: "An enemy that will live long (an elite, a boss)? Rupture (…) instead of Eviscerate."
-- [x] **Rogue Subtlety, level 10+:** geen Slice and Dice in de rij. Zin: "A long fight? Slice and Dice (…) first, then Eviscerate."
-  ✅ **Getest door Rob, 4 dec** (via Sparring, letterlijk: *"Ik heb een reload gedaan op mijn Rogue en de rugzak is leeg.
-  Onder de volgorde staat nu die zin die we moeten hebben. Nu met mijn Druid heb ik precies hetzelfde en ook daar staat
-  hij goed, dus die twee kunnen ook afgevinkt worden."*; "rugzak" = BugSack). Welke richting en welk level niet genoemd.
+  ✅ **Getest door Rob, 4 dec** (via Sparring: *"Nu met mijn Druid heb ik precies hetzelfde en ook daar staat hij goed"*).
+- [ ] **Rogue Assassination of Subtlety, level 20+:** geen Rupture in de rij. Zin: "An enemy that will live long (an elite, a boss)? Rupture (…) instead of Eviscerate."
+- [ ] **Rogue Subtlety, level 10+:** geen Slice and Dice in de rij. Zin: "A long fight? Slice and Dice (…) first, then Eviscerate."
+  ⏸️ Weer open (Sparring, 4 dec): Rob testte zijn Rogue (*"Ik heb een reload gedaan op mijn Rogue en de rugzak is leeg.
+  Onder de volgorde staat nu die zin die we moeten hebben."*), maar zei niet welke zin; die ging waarschijnlijk over de
+  Backstab-zin van "4 dec (later)". Deze twee punten nog niet bewezen.
 
 ## 4 dec (later) — FOREVER "Volgorde nu": eerst achter de vijand, dan van voren (`/reload`)
 
