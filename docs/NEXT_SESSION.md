@@ -35,7 +35,11 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      (RewriteHealKeys r.1551, EditMacro). Wissel je pas in het gevecht van vorm, dan klopt <vorm> niet (Robs geval, AFGELEID).
    - Alleen-macro kan A niet: bij de 2e C sta je al in je gewone vorm; een truc met twee castsequence-regels geeft vanuit
      Cat een 2e Rejuvenation (uitgewerkt, niet gebouwd).
-   - Plan (AFGELEID, niet gemeten in Forever), gemeld aan Sparring, wacht op Robs ja: veilige knop
+   - ✅ **Rob zegt JA** (via Sparring 04-12, letterlijk: *"En de veilige knop bouwen: ik ga er even van uit dat je de
+     C-knop bedoelde."*; Sparring bevestigde: ja, de C-knop). Volgorde: eerst veilige C-knop + diagnose + offline tests
+     + TESTLIJST, dan Robs test in een gevecht, daarna pas 5.17.1-teksten en release.
+   - Grijze plaatjes in Bear Form: NIETS aan doen (Rob, letterlijk: *"laat dit wat maar zo staan. Dat is veilig zo"*).
+   - Plan (AFGELEID, niet gemeten in Forever): veilige knop
      (SecureActionButtonTemplate, type=macro) + SecureHandlerStateTemplate met RegisterStateDriver
      "[bonusbar:3] bear; [bonusbar:1] cat; none"; _onstate-snippet zet bij bear/cat (niet bij none) de macrotext van de
      knop op "/castsequence reset=combat [@player] Rejuvenation, !<vorm>" (Dire Bear Form/Bear Form of Cat Form, wat je
