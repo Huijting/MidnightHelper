@@ -28,7 +28,8 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    Zijn test vooraf: *"Ja, het C, het plaatje is nu goed na de reload."* (b8d4171 ✅). Releasebestanden byte-gelijk
    (cmp), CHANGELOG_5171_1-4, toc 5.17.1 (beide), SITE_SEIN "getagd". ⏭️ Run + CF-API nameten → SITE_SEIN "staat op
    CurseForge". Run 47408634047 ✅ geslaagd, tag v5.17.1 = b67ecad, GitHub-release met beide zips + release.json
-   (GEMETEN 4 dec, `gh release view`). CF-status nog NIET gemeten.
+   (GEMETEN 4 dec, `gh release view`). ✅ STAAT OP CURSEFORGE (GEMETEN CF-API 4 dec): 10042441 (Midnight) en 10042489
+   (Forever 1.60.1), status 4; SITE_SEIN bijgewerkt.
    ✅ Caster-plaatjes in Bear/Cat: GEBOUWD 4 dec (na 5.17.1, niet in een release). Rob via Sparring, letterlijk: *"Maar
    dit is inderdaad wat ik wil"* en na zijn gevechtstest *"Nee, dit gaat ook goed. Dat vakje wordt leeg, dus ik denk dat
    we de oplossing gevonden hebben."* ForeverBlock.lua `IconRule`/`BodyIdle`: leest de MH-macro zelf; leeg (icon alpha 0)

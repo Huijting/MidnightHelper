@@ -29,8 +29,9 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 ---
 
 ## 4 dec 2026 — RELEASE 5.17.1 (Forever: rol-knoppen op What to press, betere Order now, wapens, Druid C in een gevecht)
-- Tag + commit:   v5.17.1 / (release-commit, zie git log "Release 5.17.1")
-- Status:         getagd
+- Tag + commit:   v5.17.1 / b67ecad, run 47408634047 groen
+- Status:         staat op CurseForge (GEMETEN, CF-API 4 dec): 10042441 MidnightHelper-v5.17.1.zip (12.0.7-12.1.7),
+                  10042489 MidnightHelper-v5.17.1-forever.zip (1.60.1), beide status 4 (goedgekeurd), release
 - Mag op de site: ja zodra "staat op CurseForge" (Rob via Sparring 04-12: "Ja, go voor 5.17.1"). Nieuws:
                   `docs/CURSEFORGE_5.17.1.md` (= `RELEASE_NOTES.md`). Cijferstrook: versie 5.17.1, datum 4 dec 2026.
                   Geen nieuwe bestanden: /reload.
