@@ -1006,8 +1006,16 @@ BodyRaw = function(cls, key)
 			end
 			local last = clauses[#clauses]
 			local guardInner = (cls.baseGuard or ""):match("^%[(.-)%]$")
-			if all and guardInner and last:sub(1, #("[nocombat," .. guardInner .. "]")) == "[nocombat," .. guardInner .. "]" then
-				clauses[#clauses] = "[nocombat]" .. last:sub(#("[nocombat," .. guardInner .. "]") + 1)
+			-- 4 Dec 2026 late (Rob, Druid 21, mouseover on: "nog steeds een vraagteken na de reload"; his
+			-- macros-cache.txt GEMETEN: the macro had a bare "#showtooltip" and a last clause
+			-- "[nocombat,@mouseover,help,nodead,nobonusbar:1/2/3][nocombat,nobonusbar:1/2/3] Healing Touch"): drop the
+			-- guard from EVERY bracket of the last clause, not only from a plain "[nocombat,<guard>]".
+			if all and guardInner and last:sub(1, 10) == "[nocombat," then
+				local head, spell = last:match("^(%b[].-)%s+([^%[%]]+)$")
+				if head then
+					local cut = head:gsub("," .. guardInner:gsub("%p", "%%%0") .. "%]", "]")
+					clauses[#clauses] = cut .. " " .. spell
+				end
 			end
 			-- the picture (Rob's test of e8960db: "mijn C-knop [wordt] in één keer een vraagteken" in a fight: a /click
 			-- has no spell): the form's own spell, then the heal in the forms it leaves, else the base (Healing Touch;
@@ -1016,10 +1024,37 @@ BodyRaw = function(cls, key)
 			for _, x in ipairs(tips) do
 				tt[#tt + 1] = x
 			end
+			-- 4 Dec 2026 late: one "[bonusbar:…] <heal>" for all forms it leaves (was one clause per form), and only the
+			-- bars no earlier tip catches; saves ~27 bytes so the picture line stays (see the mouseover note above)
+			local tipBars = {}
+			for _, x in ipairs(tips) do
+				local n = x:match("^%[bonusbar:([%d/]+)%]")
+				for d in (n or ""):gmatch("%d+") do
+					tipBars[d] = true
+				end
+			end
+			local healBars, other = {}, {}
 			for _, st in ipairs(cls.states or {}) do
 				if left[st.name] then
-					tt[#tt + 1] = st.cond .. " " .. hName
+					local n = st.cond:match("^%[bonusbar:([%d/]+)%]$")
+					if n then
+						for d in n:gmatch("%d+") do
+							if not tipBars[d] then
+								healBars[#healBars + 1] = d
+								tipBars[d] = true
+							end
+						end
+					else
+						other[#other + 1] = st.cond .. " " .. hName
+					end
 				end
+			end
+			if #healBars > 0 then
+				table.sort(healBars)
+				tt[#tt + 1] = "[bonusbar:" .. table.concat(healBars, "/") .. "] " .. hName
+			end
+			for _, x in ipairs(other) do
+				tt[#tt + 1] = x
 			end
 			return TipLine(tt, base or hName) .. "\n/click [" .. cond .. "] " .. btn
 				.. "\n/cast " .. table.concat(clauses, "; "), ids, show

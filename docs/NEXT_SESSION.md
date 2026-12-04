@@ -44,6 +44,19 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      tip-regel; <36 = 189. Buiten-gevecht-check per vorm (caster HT, Cat Rejuv, Bear Rejuv/FR) 0 fouten, alle levels.
      Wacht op Robs test (hij is 21: alleen het "<36"-deel is voor hem zichtbaar). NIET gemeten: andere talen (langere
      spellnamen kunnen de tip-regel nog steeds laten vallen; dan "?" als voorheen).
+   - ❌ df5f325 in het spel: C werkt, maar **"?" in een gevecht in Bear/Cat**, ook na `/reload` (Rob via Sparring:
+     *"ja nog steeds een vraagteken na de reload"*). Oorzaak GEMETEN in Robs `_forever_/WTF/.../Ima-Druiddude/
+     macros-cache.txt`: "MH C" had een kale `#showtooltip`; muis-over staat bij hem AAN, de laatste clausule was
+     "[nocombat,@mouseover,help,nodead,nobonusbar:1/2/3][nocombat,nobonusbar:1/2/3] Healing Touch" — het inkorten
+     ving alleen de vorm zonder muis-over; met tip-regel ~258 bytes → tip viel weg. De offline test had muis-over uit.
+   - 🔁 **Gerepareerd (zelfde avond):** (1) de bewaking gaat uit ELKE haak van de laatste clausule; (2) de tip-regel
+     zegt "[bonusbar:1/2/3] Rejuvenation" in één keer (was per vorm), en slaat bars over die een eerdere tip al vangt.
+     GEMETEN offline (test nu ook met muis-over AAN en level 21): 21 met muis-over = 197 bytes mét tip-regel; zonder
+     muis-over 164; 40 zonder muis-over 245. Plaatje in een gevecht per vorm + elke druk: 0 fouten.
+     ⚠️ Blijft open: **36+ MET muis-over** = 199 bytes zonder tip (met tip ~279) → daar nog "?" in Cat in een gevecht
+     (drukken werkt). Regel van 2 dec: het plaatje valt als eerste weg. Rob is 21: niet zichtbaar voor hem nu.
+     Klein randje (AFGELEID uit de test): na C in een vorm toont het plaatje Healing Touch, terwijl de volgende C je
+     terugzet in de vorm (het plaatje kent "net op C gedrukt" niet).
    - class_check gaf één keer "screens 3180" (van 3240); opnieuw met dezelfde code 3240, 0 FOUT. AFGELEID: hapering
      in de check zelf, niet in de code.
    Versie 2 (9ca48cb, getest ✅):

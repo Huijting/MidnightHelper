@@ -55,6 +55,12 @@ doen, dubbel kat-vorm precies hetzelfde, en in gevecht ook."* Versie 3 verandert
   C = **Rejuvenation** (je gaat uit Cat), in Bear Form C = **Rejuvenation**. Zoals altijd.
   (Level 36+ met Frenzied Regeneration op C in Bear: daar paste de plaatjes-regel eerst niet; nu wel, 245 van de 255
   tekens. Rob is 21, dus dat stuk is alleen offline getest.)
+- [ ] **Vraagteken weg (4 dec laat, `/reload`):** Rob zag na df5f325 nog een **?** op C in een gevecht in Bear en Cat.
+  Oorzaak: bij muis-over AAN was de macro te lang, en de plaatjes-regel viel weg. Nu korter. Doe `/reload`, ga in **Bear**
+  of **Cat Form** en begin een gevecht: op C staat het plaatje van **Rejuvenation**, geen vraagteken. Zonder vorm:
+  **Healing Touch**. Drukken werkt zoals eerst. Kijk ook in `/macro` bij "MH C": de eerste regel is nu
+  `#showtooltip [bonusbar:1/2/3] Rejuvenation; Healing Touch`.
+  (Nog open, niet voor jou nu: vanaf level 36 MET muis-over past het plaatje nog niet; daar blijft het "?".)
 - [ ] **`/mh healbtn`:** vijf regels in de chat. Regel 1 eindigt op "ready". Regel 2: "form now" = je vorm nu, "last C
   was pressed in" = bear/cat vlak na een C in die vorm, anders nil; "useOnKeyDown: false". Regel 3: "next press casts:"
   = wat de volgende C doet, met "type spell, unit player". Na een gevecht met C staat bij "clicks this session" meer dan 0.
