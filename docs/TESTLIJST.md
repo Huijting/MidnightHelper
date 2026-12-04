@@ -65,6 +65,9 @@ doen, dubbel kat-vorm precies hetzelfde, en in gevecht ook."* Versie 3 verandert
   was pressed in" = bear/cat vlak na een C in die vorm, anders nil; "useOnKeyDown: false". Regel 3: "next press casts:"
   = wat de volgende C doet, met "type spell, unit player". Na een gevecht met C staat bij "clicks this session" meer dan 0.
 - [ ] **Doet C in een gevecht nog steeds niets?** Typ dan `/mh healbtn` en stuur een screenshot.
+- [ ] **(Mage, alleen als je er een hebt van 26+, Frost, `/reload`) Cone of Cold (controleronde 4 dec laat):** zonder
+  het talent **Ice Lance** staat Cone of Cold gewoon als stap in de rij van "Order now". Mét Ice Lance staat het
+  eronder als losse regel: "Enemy close and Ice Lance not ready? Cone of Cold (…)".
 
 ## 4 dec (nacht) — FOREVER rol-knopjes op "Wat druk je in" + talent-reset-prijs (`/reload`)
 

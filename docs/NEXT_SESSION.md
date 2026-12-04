@@ -23,6 +23,24 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    geplakt."*).
 3. ✅ **dae741f getest: GOED** (Rob 4 dec via Sparring, screenshot Crude Throwing Axe met de grijze ranged-regel, geen
    oranje regel). Op main, niet in 5.17.0; gaat mee in de volgende release.
+3d. ✅ **Mini-controleronde 5.17.1 gedaan (4 dec laat)** — releasepoort van 30 nov. Rob via Sparring, letterlijk:
+   *"Ja, ik moet toch een mini-controle vinden."* (Willow: "wil"). Scope: alle nieuwe spelersteksten sinds v5.17.0
+   (~21 enUS-keys, spelersdata f1aa163/3190a3a, releasetekst-ontwerp, vertalingen van die keys).
+   Ronde A = mh-research-a (Sonnet), ronde B = mh-research (Opus), los van elkaar. B stopte op zijn limiet en leverde
+   een deelrapport (niet nagekeken door B: SND/ORFIREBALL/RUPTURE tegen de class-tekst, Holy r.735, FORDER_ROLE*-woorden,
+   vertalingen; die deed A wel: OK).
+   - Geen harde FOUT in de keys of vertalingen (A: alle keys + vertalingen OK; B: geen FOUT in wat hij zag).
+   - Releasetekst Druid C: A + B eens → **gerepareerd** in het ontwerp (36+ Bear = Frenzied Regeneration; terug-naar-
+     vorm alleen bij richting Bear/Cat — GEMETEN in de offline test: richting 1/3 heeft geen /click).
+   - Releasetekst wapens: B (alleen B) "zegt nog Upgrade als de richting past" → GEMETEN in ForeverQuestHint.lua:788-794
+     (blokkeert alleen als fitWhy ~= "yes"): **ontwerp aangepast** ("A weapon that does not fit your direction …").
+   - Cone of Cold-regel: B (alleen B) "Ice Lance is een talent" → GEMETEN (ForeverMacros.lua:765 talent=true,
+     ForeverTalentNext.lua:430): **gerepareerd**: `needs = 1312002, skipNeeds = true`; zonder het talent blijft Cone of
+     Cold een stap in de rij, zoals vóór b17bb7b. Releasetekst zegt het erbij.
+   - Scorch "a shorter cast": A + B twijfel → **GEMETEN, klopt**: DB2 71139 Scorch 2948 index 16 = 1,5 s; Fireball 3140
+     (18) index 14 = 3,0 s, 8400 (24) index 22 = 3,5 s; Scorch komt pas op 22. Geen wijziging.
+   - Talent-reset "1 gold, goes up": A twijfel (spelersmeldingen), B OK tegen de code. Was al A+B op 4 dec (r.117 e.v.).
+     Geen wijziging; wel risico zoals toen gemeld.
 3b. ⏹️ **Layer Swap-meting vervalt** (Rob 4 dec via Sparring: *"De Layer Swap-meting, die doen we niet, want ik weet per
    god niet bij wie ik het moet vragen."*). Niet meer als open test voorstellen (TESTLIJST 23 nov, IDEEEN Layer Swap).
    Meting 3 (drukte) vervalt ook (Rob 4 dec via Sparring: *"ja"*).

@@ -2522,7 +2522,11 @@ local ORDER_EXTRA = {
 			-- (Fire text :675 "instead of Fireball"), Cone of Cold only when the enemy is close and Ice Lance not ready
 			-- (Frost text :697). Lines, not steps.
 			{ "Scorch", "FHOWTO_EARLY_SCORCH_FMT", band = 2, after = { 133 } }, -- Fireball
-			{ "Cone of Cold", "FHOWTO_EARLY_CONECOLD_FMT", band = 3, names = { 1312002 } }, -- Ice Lance
+			-- 4 Dec 2026 late (controleronde 5.17.1, ronde B; GEMETEN: Ice Lance 1312002 is a talent, ForeverMacros
+			-- talent=true, ForeverTalentNext): the line names Ice Lance, so it waits for that talent; without it Cone of
+			-- Cold stays a step of the row, as before b17bb7b (skipNeeds).
+			{ "Cone of Cold", "FHOWTO_EARLY_CONECOLD_FMT", band = 3, names = { 1312002 }, needs = 1312002,
+				skipNeeds = true }, -- Ice Lance
 			-- 4 Dec 2026 (choice K1, Rob via Sparring: "ik volg je advies"): the class text says "Frostbolt (2) or Fireball
 			-- (1)": one choice. Once Frostbolt is known (4) it is the step and Fireball a line; before 4 Fireball stays the step.
 			{ "Fireball", "FHOWTO_EARLY_ORFIREBALL_FMT", classText = true, needs = 116, skipNeeds = true,
