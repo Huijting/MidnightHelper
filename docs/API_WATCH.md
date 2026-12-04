@@ -13247,3 +13247,233 @@ Elke regel: `- [JJJJ-MM-DD]` + emoji + vette kop, met de code-toetsing erin
     5.14.0 noemde. GEMETEN waarom dat geen fout van gisteren was: de commit `e963a88` *"Release 5.16.0"* is van
     **2026-12-02 21:51:48 +0100**, dus ná de run van gisterenochtend. `docs/NEXT_SESSION.md` heb ik bewust **niet**
     bijgewerkt: mijn opdracht verbiedt elk ander bestand dan dit.
+- [2026-12-04] 🔴 **Nul [MOET GEFIKST], maar wel de grootste API-dag sinds de 12.1.7-landing: de UI-source van
+  12.2.0 "Eclipse" STAAT ER, en ik heb de hele documentatie-delta gemeten in plaats van afgewacht. Daar bovenop
+  blijken er 35 `SecretArguments`-verscherpingen MET 12.1.7 live te zijn gegaan die in mijn eigen logboek nog nooit
+  genoemd zijn — waaronder precies de functie waar een addon-auteur gisteren over klaagde.** Geen enkele raakt MH,
+  en dat is per punt in de code nagekeken, niet gehoopt.
+  ⚠️ Methodenoot: mijn werkkopie is nog steeds een **shallow clone** (`git rev-parse --is-shallow-repository` = `true`,
+  50 commits) en `HEAD` stond **losgeslagen** bij het starten — ik heb `main` uitgecheckt en gepulld vóór ik iets schreef
+  (zie de repo-staat onderaan). Voor de Blizzard-kant heb ik `Gethe/wow-ui-source` apart in de scratchpad gekloond en
+  per tak opgehaald, dus de diffs hieronder zijn eerstehands en niet geciteerd.
+  🔴 Positieve controle in dezelfde run, dezelfde scope, dezelfde vlaggen (`--include=*.lua,*.xml,*.toc`, zonder
+  `.git`/`docs`/`tools`/`dist`, bestanden geteld): `C_Timer` **156**, `CreateFrame` **223**, `issecretvalue` **122**,
+  `C_DelvesUI` **12**, `Enum.PowerType` **1**, `SetFrameStrata` **106**, `GetTime` **67** — de greps werken, de nullen
+  hieronder zijn echt.
+  - 🏗️ **[RAAKT ONS NIET als breuk, maar dit is het nieuws van vandaag] — 12.2.0 (71269) is er, en de wiki-pagina
+    bestaat nu ook.** GEMETEN eerstehands: `refs/heads/ptr2` sprong van `12380f8c` = `12.1.5 (70340)` (12 okt
+    18:01 UTC — zes weken stil) naar **`74ed16a8`** = **`12.2.0 (71269)`**, commit **3 dec 18:16:40 UTC**. GEMETEN op
+    `wago.tools/builds?nocache=20261204`: build **71269 op de NIEUWE branch `wowxptr`**, gedetecteerd
+    **2026-12-03 18:06:03**. 🔴 Cachecontrole: nieuwer dan álles wat mijn logboek tot gisteren noemde, dus echte
+    beweging. En `warcraft.wiki.gg/wiki/Patch_12.2.0/API_changes` **bestaat nu** (TOC **`120200`**, bronregels *"Official
+    API patch notes: Midnight 12.2.0 PTR Changes"* en *"Official development notes: Midnight: Eclipse PTR Development
+    Notes"*) waar diezelfde URL op 2 dec nog `CRAWL_NOT_FOUND` gaf. ⚠️ **Maar de Summary van die pagina is nog leeg
+    (letterlijk `...`) en `Patch_12.2.0/API_changes/notes` geeft `CRAWL_NOT_FOUND`**, en in de forumcategorie
+    *Midnight: Eclipse PTR* (`c/in-development/midnight-1220-eclipse/353`, hele lijst gelezen) staat **geen enkele
+    addon/API-draad** — alleen Dev Notes, raid-feedback en class-draden. Er is dus nog **geen Blizzard-tekst** over de
+    addon-API van 12.2.0; de diff hieronder is vandaag de enige gemeten bron. 📌 `120200` komt in dit logboek voor het
+    eerst voor (GEMETEN: `grep -c 120200` gaf **0** op het bestand zoals het vóór deze regel stond).
+    ⚠️ **En één eerlijke beperking:** `git diff live..ptr2` geeft 1933 bestanden en 123690 deleties, maar het grootste
+    deel daarvan is **extractieverschil tussen takken**, niet 12.2.0: de Camelot-, Cata- en Mists-varianten
+    (`.../Camelot/PaperDollFrame.lua` 3722 regels, `Bindings_Camelot.xml` 1553, enz.) zitten in `live` en niet in
+    `ptr2`. Ik reken die dus **niet** als wijziging. Waar het hieronder op aankomt heb ik daarom óók op de ptr2-tak
+    zelf getoetst (`12380f8` → `74ed16a8`), zodat tak-ruis en echte wijziging te onderscheiden zijn.
+  - 🔑 **[RAAKT ONS NIET vandaag, maar het antwoord op een oude vraag van ons] — 12.2.0 voegt twee nieuwe globals
+    toe waarmee je een secret value KUNT MAKEN en kunt ondervragen.** GEMETEN in
+    `Blizzard_APIDocumentationGenerated/FrameScriptDocumentation.lua` (+36 regels, alleen toevoegingen):
+    - `hassecrettag(value, secretTag)` → `hasSecretTag`, *"Returns true if a supplied value is a secret value that
+      carries the supplied tag."*
+    - `secretwrapwithtag(secretTag, ...)` → *"Converts all supplied values to secret values that carry the supplied
+      tag. Values that cannot carry the tag become regular secret values, and values that are already secret are
+      returned unchanged."*
+    Beide met `SecureHooksAllowed = false` en `SecretArguments = "AllowedWhenUntainted"`. Daarbij hoort een **nieuw
+    bestand** `SecretTagConstantsDocumentation.lua` (bestaat niet in `live`, GEMETEN met `git ls-tree`) met
+    `Enum.SecretTag` en tot nu toe **één** waarde: `Quantity = 0`.
+    ✅ Toets: `hassecrettag` **0** bestanden, `secretwrapwithtag` **0**, `SecretTag` **0**. `C_Secrets` staat in **4**
+    bestanden (`Modules/Auras.lua:57`/`:396`/`:496`, `Modules/Retrospective.lua:692-722`), élke keer achter een
+    `if C_Secrets and C_Secrets.<fn> then` plus `pcall` — ongewijzigd en niet geraakt.
+    📌 **Waarom dit toch voor Rob telt.** `Modules/DispelTest.lua:123` zegt nu letterlijk *"SECRET dispelName: not
+    staged. A secret value comes from the engine and …"* — en CLAUDE.md heeft daar een harde regel van gemaakt
+    ("verzin geen toestand die de client zelf maakt"). Op 12.2.0 zou `secretwrapwithtag` dat gat kunnen dichten: dan
+    kan `/mh dispeltest` een **echte** secret value testen in plaats van te zeggen dat het niet kan.
+    ⚠️ **NIET GEMETEN en ik gok er niet naar:** of addon-code (tainted) deze twee functies mág aanroepen.
+    `SecretArguments = "AllowedWhenUntainted"` gaat over het doorgeven van secret *argumenten*, niet over het mogen
+    aanroepen zelf; dat staat in geen enkele regel die ik vandaag gelezen heb. Dit is een in-game test op de 12.2.0-PTR
+    waard zodra die open is, en tot die tijd een idee en geen plan.
+  - 🟠 **[AL AFGEDEKT, met AFGELEID eromheen] — 12.2.0 verscherpt de frame-API: 14 gemeten `SecretArguments`-flips,
+    en twee setters mogen van tainted code geen secret value meer krijgen.** Niet met het oog gelezen maar met een
+    script dat álle 4011 documentatie-ingangen van `ptr2` tegen de 3974 van `live` zet (`scratchpad/secargs.py`,
+    deze run geschreven). De flips, letterlijk:
+    `SimpleTextureBaseAPI.SetDesaturated` en `SimpleStatusBarAPI.SetStatusBarDesaturated`: `AllowedWhenTainted` →
+    **`AllowedWhenUntainted`** (tainted code mag er helemaal geen secret meer in);
+    `SetValue`, `SetMinMaxValues`, `SetStatusBarDesaturation`, `SetTexCoord`, `SetRotation`, `SetDesaturation`,
+    `SetSpriteSheetCell`, `SetRadialProgressBarPercent`: `AllowedWhenTainted` → **`AllowedWhenTaintedIfTagged`** met
+    `SecretArgumentsRequiredTags = { Enum.SecretTag.Quantity }` (alleen nog mét die tag);
+    en vier de ándere kant op, een **versoepeling** voor ons: `LuaCurveObjectAPI.Evaluate`,
+    `LuaColorCurveObjectAPI.Evaluate`, `LuaColorCurveObjectAPI.EvaluateUnpacked` en `NumericFormatterAPI.FormatNumber`
+    gaan van `AllowedWhenUntainted` naar `AllowedWhenTaintedIfTagged`.
+    ✅ **Toets per aanroep, niet per naam.** GEMETEN, alle plaatsen: `:SetValue(` **8×** —
+    `Modules/ForeverSkillup.lua:1795` (`math.min(300, barSkill)`), `Modules/CombatSafety.lua:366`/`:754`/`:781`
+    (`1`, `1 - (i-1)*0.3`), `Addons/Guide.lua:251`/`:943`, `UI.lua:2391` (scrollposities);
+    `SetMinMaxValues` **6×** — `Modules/ForeverSkillup.lua:842` (`0, 300`), `Modules/CombatSafety.lua:365` (`0, 1`),
+    `Addons/Guide.lua:249`/`:942`, `UI.lua:2375` (guard) /`:2386`;
+    `SetDesaturated` **23×** — allemaal een letterlijke bool of een lokale vergelijking/negatie
+    (`Modules/MountsPanel.lua:331` `not wished`, `Modules/ForeverReadyBoard.lua:603` `status ~= "on" and status ~= "bag"`,
+    `Modules/PlayCardWindow.lua:369` `missing and true or false`, `:1468` `s.id ~= specID`,
+    `Modules/ConsumableReadyBoard.lua:279` `not ready`, `UI.lua:2245` `locked and true or false`, en 17 andere);
+    `SetStatusBarDesaturated`, `SetRadialProgressBarPercent` en `SetSpriteSheetCell` **0×**.
+    📌 Conclusie, eerlijk gelabeld: dat **géén** argument een motor-waarde is die secret kan zijn, is **GEMETEN** per
+    aanroep; dat de verscherping ons daarom niet bijt is **AFGELEID** — ik heb geen 12.2.0-client. `:SetTexCoord(`
+    **34×** en `:SetRotation(` **6×** heb ik niet alle 40 regel voor regel gelezen; ze krijgen texcoords en hoeken uit
+    onze eigen tabellen, maar dat is een steekproef en geen volledige telling, en ik zeg dat liever dan het weg te laten.
+  - 🔴 **[AL AFGEDEKT] + NIEUW IN DIT LOGBOEK — 35 `SecretArguments`-verscherpingen zijn MET 12.1.7 live gegaan, en
+    dat is een TERUGDRAAIING van een versoepeling uit 12.1.5.** Zelfde script, nu op de live-tak zélf, dus zonder
+    tak-ruis: `ab5cb850` = `12.1.5 (70961)` (18 nov) → `24eddc04` = `12.1.7 (71138)` (1 dec 15:16 UTC).
+    **18× `C_Intl.*`** (`CompareStrings`, `FindBreaks`, `FindStringMatches`, `FormatCurrency`, `FormatDate`,
+    `FormatDateTime`, `FormatTime`, `GetCharacterProperties`, `GetCurrencyFractionDigits`, `GetCurrencyName`,
+    `GetDisplayName`, `GetSortKey`, `IsNormalized`, `Length`, `ParseCurrency`, `ParseNumber`, `SelectPlural`,
+    `TransformLocale`) en **16× `LuaLocaleContextAPI.*`** gaan van `AllowedWhenTainted` naar
+    **`AllowedWhenUntainted`**. 📌 Dat is precies de 12.1.5-regel *"C_Intl functions now accept secret string arguments
+    from tainted code"* weer ingetrokken. Plus `SimpleFrameAPI.SetFrameStrata`: `NotAllowed` →
+    `AllowedWhenUntainted` (voor ons geen verschil: tainted mag in beide gevallen geen secret doorgeven).
+    ✅ Toets: `C_Intl` komt in **1** bestand voor, en daar als **naam in een lijst** die alleen op aanwezigheid test —
+    `Modules/PtrProbe.lua:129` (`"C_Weather", "C_Intl", "CreateFrameWithOptions", …`), geen aanroep met argumenten.
+    `LocaleContext` **0** bestanden. `SetFrameStrata` **106** bestanden, maar GEMETEN steekproef over de eerste
+    treffers: letterlijke strings (`"HIGH"`, `"DIALOG"`, `"FULLSCREEN_DIALOG"`), en een letterlijke string is geen
+    secret. De enige plek waar MH een *opgehaalde* strata doorgeeft is
+    `Modules/KeyboardLayoutPrototype.lua:1504` (`bg:SetFrameStrata(panel:GetFrameStrata())`) — en `panel` komt daar uit
+    `ns.ShowKeysKeyboard()`, dus een frame dat MH **zelf** maakt; Blizzards FrameStrata-secret-aspect zit op Blizzards
+    frames, niet op de onze. Dat laatste is **AFGELEID**, niet in-game getest, en het is de reden dat de oude
+    FrameStrata-vraag bij `Modules/PartyTargets.lua` open blijft staan (daar gaat `GetFrameStrata()` wél door
+    `tostring()` in een diagnose: `:646`, `:650`, `:670`).
+  - 📰 **[RAAKT ONS NIET] + BEVESTIGING VAN EEN SPELERSKLACHT — `C_Spell.IsSpellCrowdControl` accepteert sinds 12.1.7
+    geen secret spell-ID's meer van addons, en dat is nu GEMETEN in Blizzards eigen documentatie.** Nieuwe draad op
+    UI-and-Macro: *"C_Spell.IsSpellCrowdControl no longer accepts secret spell IDs"* (3 dec, 0 antwoorden, geen blue).
+    GEMETEN zelf, niet overgenomen: `SpellDocumentation.lua` geeft `SecretArguments = "AllowedWhenUntainted"` op
+    `live` (`7e991072`:870), op `b7429863` (71240) én al op `978ef21c` (71235, 1 dec 22:46) — en
+    `AllowedWhenTainted` op `12380f8` (12.1.5). De wijziging is dus **met 12.1.7 meegekomen**, niet met een hotfix erna.
+    ⚠️ **CORRECTIE op een zoekresultaat, niet op mijn eigen regel:** een GitHub-snippet van `SpellDocumentation.lua`
+    dat mijn zoekopdracht opleverde gaf nog `AllowedWhenTainted` — dat is een verouderde cache van de live-tak. Ik heb
+    het bestand zelf uitgelezen; dáárom staat het hier als GEMETEN. ✅ Toets: `IsSpellCrowdControl` **0** bestanden,
+    `CrowdControl` **0**.
+  - 🧩 **[RAAKT ONS NIET] — de rest van de 12.2.0-documentatiedelta, met de toets erbij.** 73 bestanden,
+    +2401/-1056 regels. Nieuw en voor ons **nul** treffers: `C_Spell.GetSpellDispelType`,
+    `C_Spell.GetSpellDispelTypeInfo`, `C_Spell.GetSpellMaxApplications`, `C_Spell.GetSpellMechanic`,
+    `C_Item.GetItemSetFlags`, `C_KeyBindings.SetOverrideBindingSignal`, `ScriptRegion:Signal`,
+    `EditBox:IsReadOnly`/`SetReadOnly`, `Region:GetWindow`, `Texture:GetTextureSliceShrinkMode`/
+    `SetTextureSliceShrinkMode`, `Enum.PlayerCompanionRole` (`Dps`/`Heal`/`Tank`), en het nieuwe veld
+    `traitSystemDisabled` op de tiered-entrance-tabel van `C_DelvesUI` (`DelvesUIDocumentation.lua:662`).
+    📌 De twee dispel-functies zijn wél een kans: ze geven een dispel-type en zijn gelokaliseerde naam rechtstreeks,
+    waar de dispel-helper nu zonder zit. Geen voorstel vandaag, alleen gemeld.
+    **Verdwenen** uit de documentatie: `Enum.UnitTokenType` (362 waarden) — `UnitSharedDocumentation.lua` krimpt op de
+    ptr2-tak zélf van **25769** naar **273** bytes (GEMETEN met `git cat-file -s`; op `12380f8` nog 25769) en houdt
+    alleen `UnitEventConstants.MAX_UNIT_TOKENS_IN_EVENT = 4` over — en het hele bestand
+    `ScriptWarningsDocumentation.lua` (`C_ScriptWarnings`, `LuaWarning`) is weg. Verder vallen
+    `PvpInfo.GetPVPSeasonRewardAchievementID`, `SetCustomMessage` en `BnCustomMessageLoaded`/`Changed` uit de
+    BattleNet/FriendList-documentatie. ✅ Toets: `UnitTokenType` **0**, `C_ScriptWarnings` **0**, `ScriptWarnings`
+    **0**, `GetPVPSeasonRewardAchievementID` **0**, `SetCustomMessage` **0**, `BnCustomMessage` **0**.
+    ⚠️ Eerlijk: uit de documentatie verdwijnen is **niet** hetzelfde als uit de client verdwijnen, en drie andere
+    doc-bestanden verwijzen in `ptr2` nog naar `UnitTokenType` als type. Ik meld het als spoor, niet als feit over de
+    client. De BattleNet/FriendList-minnen zijn bovendien deels **tak-ruis**: beide bestanden zijn op `ptr2` **groter**
+    dan op `ptr2@12.1.5` (13468 vs 11788 en 15290 vs 14797 bytes), dus daar zit extractieverschil in. Nul treffers
+    maakt het hoe dan ook een niet-vraag voor ons.
+  - 🎛️ **[AL AFGEDEKT] — Edit Mode krijgt in 12.2.0 nieuwe instellingen, en onze twee aanrakingen zijn er al tegen
+    gebouwd.** GEMETEN in `EditModeManagerConstantsDocumentation.lua` (+76): `Enum.EditModeActionBarSetting` krijgt
+    `FlyoutOrientation` **10**, `FlyoutsStride` **11**, `FlyoutsIconSize` **12**, `FlyoutsIconPadding` **13**,
+    `CustomizeFlyouts` **14**; `EditModeUnitFrameSetting` krijgt `Visibility` **25** en `Orientation` **26**;
+    `EditModeUnitFrameSystemIndices` krijgt `LegacyBoss` **6** en `Boss` **9**; nieuw zijn ook
+    `Enum.ActionBarFlyoutOrientation`, `Enum.BossFrameOrientation` en `EditModeUnitFrameVisibility`.
+    ✅ Toets: `EditModeUnitFrameSystemIndices` **0** treffers en `EditModeUnitFrameSetting` **0** — de
+    Boss-hernummering kan ons dus niet raken. `EditModeActionBarSetting` komt twee keer voor:
+    `Modules/BarInventory.lua:334-340` leest de enum met `for k, v in pairs(...)` en schrijft hem uit, dus die pikt
+    10-14 vanzelf mee en hardcodeert niets; en `Modules/BarPreset.lua:36` is een comment dat `Orientation 0, NumRows 1,
+    NumIcons 9, IconSize 4, IconPadding 2, VisibleSetting 0, AlwaysShowButtons 0` benoemt — GEMETEN dat de waarden 0-9
+    in deze delta **onveranderd** zijn (alleen toevoegingen ≥10), dus dat comment blijft kloppen.
+    📌 En de harde vangrail staat er al: `Modules/BarPreset.lua:71-91` draagt `validOn = { 120100, 120007 }` en
+    `PresetValidOn()` waarschuwt op élke andere interface-versie. Een 12.2.0-client (en trouwens ook de huidige
+    120107-client) krijgt dus een mismatch-melding in plaats van een stil verkeerd geïmporteerde balk — precies waar
+    die lijst voor gemaakt is.
+  - 🏗️ **[RAAKT ONS NIET] — geen nieuwe LIVE build, tweede dag.** GEMETEN: `refs/heads/live` = **`7e991072`** =
+    `12.1.7 (71263)` (2 dec 23:16:13 UTC), identiek aan gisteren; `wago.tools` geeft op branch `wow` nog steeds
+    **71263** (2 dec 23:05:02) als nieuwste. `refs/heads/ptr` = `81c2cff5` (71238) en `beta` = `078d0cf7`,
+    beide onveranderd. Onze TOC's zijn ongewijzigd: `MidnightHelper.toc:1` `## Interface: 120007, 120100, 120105,
+    120107` + `## Interface-Camelot: 16001`, `MidnightHelper_Camelot.toc:1` `## Interface: 16001`, `## Version: 5.17.0`
+    in beide. 🟠 **Voor Rob, geen haast:** zodra 12.2.0 richting live gaat hoort **`120200`** in de retail-TOC. Nu al
+    toevoegen betekent dat de addon op de 12.2.0-PTR niet als "out of date" leest; het is een keuze, niet een fout, en
+    ik verander niets.
+  - 💬 **[RAAKT ONS NIET] — UI-and-Macro: twee nieuwe draden sinds gisteren, in géén van beide een blue.** De hele
+    lijst gelezen (`c/guides/ui-macro/35?nocache=20261204`). Nieuw: *"Revert obfuscation of time data"*
+    (`t/2436811`, geopend 2 dec 22:47, drie antwoorden t/m 4 dec 02:28 — volledig gelezen: alleen spelers, geen
+    Blizzard-reactie) en de `IsSpellCrowdControl`-draad hierboven. *"Retail - 12.1.7 - NPCtime addon broken"*
+    (`t/2436176`) staat nu op vier berichten, ook zonder blue. 📌 Geen nieuwe feiten boven mijn regel van gisteren:
+    de GUID-obfuscatie blijft onbevestigd door Blizzard zelf en de wiki-regel van 12.1.7 zegt nog steeds letterlijk
+    *"This change will be available for testing in a future build of 12.1.7"* (GEMETEN met cache-buster, onveranderd).
+    Mijn correctie van gisteren blijft dus staan zoals hij staat: gemeten door ánderen.
+  - 🧰 **SimC-addon: geen nieuwe release sinds `12.1.5-05`.** GEMETEN eerstehands met `git ls-remote --tags` op
+    `simulationcraft/simc-addon`: **292** tag-refs, de nieuwste 12.1-reeks is `12.1.5-01` t/m **`12.1.5-05`**, en er is
+    **geen** `12.1.7`- of `12.2.0`-tag. Niets te toetsen aan `ItemString` of `ns.BuildSimcProfile` in
+    `Modules/SimcExport.lua`. ⚠️ Blijft opletten: 12.1.7 is nu zes dagen live en 12.2.0 staat op de PTR — dat zijn twee
+    redenen waarom er binnenkort wél een release kan komen.
+  - **Forever:** **geen nieuwe `wowf`-build** — nog steeds 1.60.1 **71139** (25 nov 19:13), **negende dag**, dus
+    `WATCHER_FOREVER.md` eist geen DB2-vergelijking. `refs/heads/forever` = **`d9c22e32`** onveranderd (zevende dag).
+    🆕 **Wél nieuw: de tak `refs/heads/forever_ptr` staat nu in `Gethe/wow-ui-source`** — `2883784e` *"1.60.1 (71091)"*
+    (3 dec 18:14:30 UTC), bovenop `8348adab` *"TACT product update"* (3 dec 15:04:09), afgetakt van `d9c22e32`.
+    GEMETEN: `grep -c forever_ptr` op dit logboek gaf **0**, dus dit is de eerste keer.
+    ⚠️ **En het is géén nieuwere Forever-client, ook al is de commit van gisteren.** `version.txt` op die tak zegt
+    `1.60.1.71091` — **ouder** dan de live Forever-tak (`71139`). 71091 is het `wow_classic_beta`-product (wago:
+    30 nov 17:47), dus Gethe is dat product gaan meevolgen. Precies het patroon dat ik moet herkennen in plaats van als
+    nieuws te verkopen: nieuwste-item-ouder-dan-mijn-logboek. Hier is de verklaring niet een cache maar een ánder
+    product, en de inhoudelijke diff (`forever` → `forever_ptr`, 4 bestanden) is dan ook achteruit:
+    `version.txt`, een whitespace-regel in `Blizzard_WorldMap.lua`, een gamepad-refactor die daar **terug**valt
+    (`WorldMapMixin:GetActiveFooter` en `:OnQuestLogUpdate` bestaan er nog niet) en een `Blizzard_CatalogShop`-regel.
+    Nul `Blizzard_APIDocumentationGenerated`-bestanden. Geen nieuwe Forever-API.
+    📰 **Nieuw Forever-hotfixartikel: *WoW: Forever Hotfixes - December 3, 2026*** (`news.blizzard.com/en-us/article/
+    24315281/wow-forever-hotfixes-december-3-2026`, blue 4 dec 00:06 UTC) — **volledig gelezen**, en het bevat **nul**
+    API-, addon-, UI- of eventregels: Dire Maul Tribute, Ret Paladin (Eye for an Eye, Sanctified Judgements),
+    Assassination (Relentless Strikes), Subtlety (Shank/Preparation), Demonology (Demonic Aegis), Stratholme-portcullis,
+    Discombobulator Ray, Tastyfish, één quest. Op de retail-as is er **geen** artikel nieuwer dan *Hotfixes:
+    December 2, 2026* (dat ik gisteren al volledig gelezen heb). `Patch_1.60.1/API_changes` is onveranderd (notable
+    changes t/m **7 okt**, blue posts t/m **16 okt**; GEMETEN met cache-buster) en een `Patch_1.60.2`-pagina bestaat nog
+    steeds niet — de 1.60.1-pagina noemt die patch alleen als *"Next patch"*.
+    - ⚔️ **Wapenadvies: twee trefwoord-treffers, géén die het register raakt.** Gelezen mét de trefwoordenlijst van
+      `docs/forever/WAPENADVIES_FEITEN.md` ernaast: het Forever-hotfixartikel van 3 dec (volledig), het retail-artikel
+      van 2 dec, de UI-and-Macro-lijst plus de twee nieuwe draden, de drie API-changes-pagina's en de buildtabel.
+      1) **Shank** — *"Fixed an issue where Shank's cooldowns was not properly reset by Preparation"* (Subtlety,
+      3 dec). Het register zegt bij `FWADV_ROG_2` (`Locales/enUS.lua:5520`, spell **1329283**) *"from level 24, can't
+      miss and gives Energy"*; een cooldown-reset door Preparation spreekt dat **niet** tegen en staat ook niet in de
+      tekst. Code: `Modules/ForeverTrainerData.lua:912` (l=24, 6000c) en `:954` (rang 2, l=44),
+      `Modules/ForeverWeapons.lua:342`/`:345`, `Modules/ForeverBlock.lua:501`.
+      2) **Judgement** — *"Sanctified Judgements talent was restoring more Mana than intended when talented into
+      Benediction"* (Ret Paladin): dat gaat over mana-teruggave, niet over een wapen-, seal- of weapon-skill-regel.
+      Geen van de 🟠-rijen (BETWIST / NIET GEMETEN) is door Blizzard aangeraakt. **Ik verander niets.**
+  - ⏳ **Nog open uit eerdere runs.** **Vier punten zijn vandaag vooruitgegaan** (hierboven gemeten): de
+    FrameStrata-vraag heeft nu een gemeten helft (`SetFrameStrata` 12.1.7-flip + de enige doorgeef-plek
+    `KeyboardLayoutPrototype.lua:1504` is ons eigen frame; de `tostring()`-kant in `PartyTargets.lua:646-670` blijft
+    open); de "kun je een secret value niet nabouwen"-regel heeft op 12.2.0 een mogelijke uitweg
+    (`secretwrapwithtag`, nog niet gemeten of tainted code hem mag aanroepen); de Edit-Mode-enum-vraag is afgedekt
+    gebleken; en er is voor het eerst een gemeten 12.1.7-`SecretArguments`-delta. **Nieuw open vandaag:** of addon-code
+    `hassecrettag`/`secretwrapwithtag` mag aanroepen; of `120200` in de retail-TOC moet (keuze voor Rob); en of
+    `:SetTexCoord(` (34×) en `:SetRotation(` (6×) álle 40 een lokaal argument krijgen — vandaag steekproef, niet
+    volledig geteld. De rest is **ongewijzigd en vandaag NIET opnieuw gemeten**: de in-game-test of `@focus` op de
+    Forever-client oplost (`Modules/ForeverPartyProbe.lua:120-130`); het tweede loot-frame dat
+    `Modules/ForeverBagFull.lua:625` niet leest; de ongestempelde-Edit-Mode-restore-keuze van gisteren; of een
+    geobfusceerd GUID-veld leeg of met koppelteken kan zijn; de realm-ID-vraag rond `GetRealmName` (48× in 22
+    bestanden) en `GetNormalizedRealmName` (20× in 9); de twee 🟠-punten van 27 nov
+    (`Modules/ForeverHowToPlay.lua:71` / `FDONOW_DUALSPEC`, `Modules/ForeverRanks.lua:1378-1382`); de twee
+    registervragen van 26 nov (`413`/`414` versus `293`, en de Shaman-rij voor Dual Wield met `Availability 0`); de
+    vier DB2-tabellen die niet in één Exa-pagina passen; of 71091/71139 de realm-ID-obfuscatie bevat; de dode
+    `PickupItem`-takken (`Modules/KeyBlock.lua:1135`/`:1227`/`:1380`, `Modules/ApplyLayout.lua:1311`/`:1345`/`:1605`);
+    de vijf decoratieve `GetItemInfo`-terugvaltakken; de verouderde namespace-lijst in `docs/WATCHER_API_PROMPT.md`
+    (18 aug, noemt 57 namespaces en kent de twee TOC's niet); de client-test voor `/mh raidbots`; `GetTimerDuration`
+    toevoegen aan `Modules/ApiProbe.lua:377` (GEMETEN vandaag: `GetTimerDuration` **0** treffers, dus nog steeds niet
+    gedaan); de shift-klik-taintvraag op `Modules/Achievements.lua:1561`/`:1910`; de in-game-test van
+    `ns.SelfCastMacroWarning` (`Core.lua:4318`); de `interfaceStyle`-serializervraag (`Modules/ForeverLayoutCarry.lua:
+    165-173`); en de drie `WOW_PROJECT_MAINLINE`-takken in `Libs/LibDBIcon-1.0.lua:533`/`:572`/`:607`.
+  - 🔧 **Repo-staat: alleen `docs/API_WATCH.md` aangeraakt.** GEMETEN vóór het schrijven: `git status --short` **leeg**,
+    maar `HEAD` stond **losgeslagen** (`git rev-parse --abbrev-ref HEAD` gaf `HEAD`) op `8326ae7` terwijl de lokale
+    `main` nog op `6de2bfb` stond — ⚠️ een `git checkout main` zette me dus eerst **terug** naar een versie van
+    2 dec waarin dit bestand 13062 regels had in plaats van 13249. Na `git fetch` + `git pull --rebase origin main`
+    staat `main` op **`8326ae7`** *"Nachtcontrole 2026-12-04"* met `docs/API_WATCH.md` op **13249** regels en **geen**
+    `[2026-12-04]`-kop — ik overschrijf dus niemand. 📌 Wie na mij komt: kijk eerst of `HEAD` losgeslagen is, want
+    `checkout main` alleen is hier geen veilige zet. `docs/NEXT_SESSION.md` heb ik bewust **niet** bijgewerkt: mijn
+    opdracht verbiedt elk ander bestand dan dit.
