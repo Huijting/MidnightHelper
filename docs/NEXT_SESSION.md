@@ -112,8 +112,10 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      (samengevoegd 5 dec)" met 72 kortere punten. Ingedeeld: Midnight (Overview, december-events), Forever voor elke
      class, Forever per class, en de meetpunten apart onderaan. Niets afgevinkt. De oude tekst staat ongewijzigd in
      TESTLIJST_ARCHIEF.md, "Vierde verhuizing, 5 dec" (open punten daar = `[samengevoegd 5 dec]`). 4 dec: 0 open punten (GEMETEN).
-   - NIET gedaan: 1 dec en ouder (GEMETEN: ~1500 open punten in ~400 secties, tot 10 nov). Zo'n grote opschoning doe ik pas op Robs keuze.
-     Te kiezen: net zo samenvoegen, of naar het archief als "vervallen, niet getest" (zoals op 20 nov).
+   - 1 dec en ouder: Rob koos B (via Sparring, letterlijk: *"B"*) → naar TESTLIJST_ARCHIEF.md, "Vijfde verhuizing":
+     401 secties, 1577 open punten als `[vervallen, niet getest (Rob 5 dec: B)]`, 355 al-afgevinkte punten zoals ze
+     waren (GEMETEN met het verhuisscript; open voor + na klopt: 1669 = 1577 + 92). In TESTLIJST blijven 12 secties
+     (2-5 dec) met 92 open punten. Telefoonpagina niet opnieuw gebouwd.
    - IDEEEN: nieuw item "Forever verzamelplekken op de kaart: per soort aan/uit, grijze nodes verbergen, eigen icoon"
      (Idee, Rob: ja, in de lijst). Alleen het idee, geen Twinmap-code of -data.
 
