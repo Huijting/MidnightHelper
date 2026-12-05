@@ -92,7 +92,8 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      aantal dat moet verhuizen) en bestanden die alleen in de Forever-toc staan. Eerste run: 31 andere volgorde, 0 alleen
      Forever (GEMETEN; zelfde 31 als het rapport). Die 31 NIET rechtgezet (een toc-wijziging = herstart; eerst kijken of
      de volgorde ergens toe doet).
-   - C1 GEDAAN (wacht op test met HERSTART, TESTLIJST "5 dec (code-doorlichting C1)"): 106 van de 107 Forever-bestanden
+   - C1 GEDAAN en ✅ GETEST (Rob via Sparring, na herstart in Midnight én Forever: *"alles werkt probleemloos zonder
+     fouten."*): 106 van de 107 Forever-bestanden
      uit MidnightHelper.toc; ze staan nu alleen in MidnightHelper_Camelot.toc. Alleen bestanden die op retail bovenaan
      stoppen (`if not ns.IS_FOREVER then return end` vóór elke andere regel, alleen `local x = ...` ervoor; GEMETEN per
      bestand). Dus op retail verandert alleen de laadtijd (~6,5 MB minder). ForeverKeyExtras.lua blijft in beide tocs

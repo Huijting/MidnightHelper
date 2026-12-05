@@ -41,8 +41,11 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 Midnight én in Forever. 106 Forever-bestanden staan nu alleen nog in de Forever-toc. In Midnight deden ze toch al niets
 (ze stoppen bovenaan). Midnight laadt nu alleen sneller.
 
-- [ ] **Midnight, na het herstarten: geen rode foutmelding** (BugGrabber leeg). Open `/mh`: alles werkt zoals altijd.
-- [ ] **Forever, na het herstarten: geen rode foutmelding**, en alles doet het nog: "Doe dit nu", het overzicht, de
+✅ **Beide punten: Rob 5 dec** (via Sparring 05-12, letterlijk: *"Ik heb zowel de Midnight als de Forever-varianten
+allebei opgestart, en alles werkt probleemloos zonder fouten."*).
+
+- [x] **Midnight, na het herstarten: geen rode foutmelding** (BugGrabber leeg). Open `/mh`: alles werkt zoals altijd.
+- [x] **Forever, na het herstarten: geen rode foutmelding**, en alles doet het nog: "Doe dit nu", het overzicht, de
   trainer met de pijl, de toetsenblok, buffs en tassen, de dungeon-gids. Wat je ziet: precies zoals gisteren.
 
 ## 5 dec (code-doorlichting) — onderhoud, MIDNIGHT én Forever (`/reload` is genoeg)
