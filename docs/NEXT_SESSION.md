@@ -26,7 +26,16 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 2. ✅ **Testlijst afgevinkt** (Rob via Sparring 05-12: *"1 t/m 4 is goed gekeurd"*): de secties van 4 dec, behalve Polestar
    ronde 2, het 36+-muis-over-randje en twee controles in "4 dec" (navraag bij Sparring). Daarmee is ook de Rogue/Warrior-
    test van de lege vakjes (409d734) gedaan.
-3. ⏭️ **Paladin slimme zegen** (Rob: *"Paladin blessing checken en evt repareren"*): volgt.
+3. ✅ **Paladin slimme zegen nagekeken: NIET kapot, niets gerepareerd** (Rob: *"Paladin blessing checken en evt repareren"*).
+   De overdracht dacht "dood door type macro, zoals de oude C-knop"; dat klopt alleen voor de oude /click-weg van 19-21 nov.
+   Sinds 71521af (21 nov) schrijft MH de /cast-regel IN de macro "MH Smart Bless" zelf (EditMacro), geen verborgen knop.
+   Rob testte dat op 21 nov: *"Ja, hij kreeg werkelijk wat ik gaf. Zowel iemand die niet getarget was, als iemand die wel
+   getarget was."* (TESTLIJST 21 nov). GEMETEN 5 dec: ForeverBlessTip.lua sinds 71521af niet veranderd (git log); in Robs
+   `_forever_/WTF/.../Ima-Pallie/macros-cache` (30 nov) staan twee door MH geschreven bodies (.old: "/cast [@mouseover,
+   help,nodead] Blessing of Wisdom", .txt: de "geen vriendelijke speler"-regel), dus EditMacro werkte nog op 30 nov.
+   Diagnose bestaat al: `/mh blesstip`. Nog open (TESTLIJST 21 nov): geen doelwit = niets, `/mh blesstip`-regels, in een
+   gevecht de laatste keuze, de chatregel. Bijvangst: Ima-Magieman (mage) heeft nog een oude "MH Smart Bless" met
+   "/click MidnightHelperSmartBless" (doet niets; MH werkt hem niet bij voor een niet-paladin). Niet aangeraakt.
 
 ## ▶▶▶ VOOR MORGEN (4 dec) — eerst doen
 
