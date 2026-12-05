@@ -32,8 +32,12 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    NAME_PLATE_UNIT_ADDED/REMOVED (buiten gevecht). `/mh rares why` regel "Target button:"; `/mh rares test` gebruikt de
    GUID van je target, zodat het zonder rare te testen is. AFGELEID dat type "target" werkt in Forever (zelfde soort als
    type "spell", dat GEMETEN werkt); NIET in het spel gezien. Dekkingscontrole macrotext in de Forever-toc (GEMETEN, grep
-   met positieve controle ForeverRares): **FastMark.lua** (/tm-knoppen, macrotext1) laadt ook in Forever en heeft
-   waarschijnlijk dezelfde fout als je die balk gebruikt — NIET gerepareerd, aan Sparring gemeld. MissingBuff: Forever
+   met positieve controle ForeverRares): **FastMark.lua** (/tm-knoppen, macrotext1) laadt ook in Forever en WERKT daar:
+   Rob 5 dec via Sparring 05-12, letterlijk: *"Tot nu toe, wanneer ik samen in een groep was met mijn zusje, kon ik zonder
+   problemen een marker opzetten"* en *"Dat was in Forever, en ik gebruik dan onze balk, inderdaad, die we hebben
+   gemaakt."* → niet uitzetten, niet ombouwen. Dus "type macro + macrotext doet in Forever niets" geldt NIET voor elke
+   knop; het verschil (/tm vs /targetexact, de template SecureActionButtonTemplate+UIPanelButtonTemplate, of iets
+   anders) is niet bekend. MissingBuff: Forever
    zet macroTarget = false (ForeverBuffs.lua:179/496), dus geen macrotext. ForeverBlessTip: verborgen knop houdt macrotext,
    maar de macro klikt hem niet meer (sinds 21 nov EditMacro). ForeverBlock: alleen commentaar. TESTLIJST "5 dec (avond)".
 0c. 🔁 **Hearthstone op dezelfde kaart GEBOUWD** (Rob via Sparring 05-12, letterlijk: *"b"* = alleen als lopen meer dan

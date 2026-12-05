@@ -1630,6 +1630,14 @@ lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met d
   `tools/travel_harness/forever_test.lua` 10/10. Robs geval (977 m) blijft lopen: het scheelt ~2,8 min (AFGELEID uit de
   rekenregels van de planner). Test: TESTLIJST "5 dec (avond)".
 
+### Forever: de FastMark-balk (markers) — werkt, niet aankomen (Rob 5 dec)
+- Aanleiding: bij de reparatie van de rare-Target-knop (RunMacroText verboden) bleek FastMark ook macrotext te gebruiken
+  en in Forever te laden. Rob 5 dec via Sparring 05-12, letterlijk: *"Tot nu toe, wanneer ik samen in een groep was met
+  mijn zusje, kon ik zonder problemen een marker opzetten"* en *"Dat was in Forever, en ik gebruik dan onze balk,
+  inderdaad, die we hebben gemaakt."*
+- Dus: niet uitzetten, niet ombouwen. "macrotext doet in Forever niets" geldt niet voor elke knop; waarom /tm wel werkt
+  en /targetexact niet, is niet bekend. Niet opnieuw voorstellen zonder nieuwe fout van Rob.
+
 ### Forever: het overzicht wordt hét MH voor Forever (7 tabs + tandwiel)
 - Bron: Rob 17 nov (via Sparring 17-11), letterlijk: *"hoe gaan we de rest van onze Midnight helpen, in ieder geval voor
   Forever al, hierin verwerken?"*, *"Je moet gewoon één mooi product maken."* Op het voorstel: *"ja doe maar"*.
