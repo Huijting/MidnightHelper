@@ -1592,7 +1592,9 @@ lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met d
   het gat in dit item. Status: GEBOUWD 5 dec (na 5.18.0): elke spellnaam in de tekst (clientnaam + Engelse naam, hele
   woorden, langste eerst) wordt de spell-link van het spel (ForeverHowToPlay.lua LinkSpells; overzicht + oud venster);
   blauw, in goud blijft goud; rang = de hoogste die je kent. Diagnose `/mh howtolinks`. Buiten het spel getest (enUS,
-  9 classes: 2293 links, 0 opmaakfouten). Niet in het spel gezien; verbogen vormen (ru, de) worden geen link.
+  9 classes: 2293 links, 0 opmaakfouten). Verbogen vormen (ru, de) worden geen link.
+  ✅ AF (dit deel): Rob 5 dec via Sparring 05-12, letterlijk *"onderstaan getest en goed gekeurd :"* (blauw/goud,
+  tooltip, shift-klik; blauw goedgekeurd). Nog niet getest: "Heal" in "Healing Touch", andere taal, `/mh howtolinks`.
 
 ### Forever: het overzicht wordt hét MH voor Forever (7 tabs + tandwiel)
 - Bron: Rob 17 nov (via Sparring 17-11), letterlijk: *"hoe gaan we de rest van onze Midnight helpen, in ieder geval voor

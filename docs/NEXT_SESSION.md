@@ -30,8 +30,9 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    blauw buiten een kleur, alleen link binnen goud; id = hoogste bekende rang. Gehaakt in ForeverOverview FillPlayPage
    (ns.ForeverHookLinks op body.child) en het oude venster. Diagnose `/mh howtolinks` (Core.lua, CommandList
    unlisted). GEMETEN offline (scratch linktest, enUS, 9 classes): 2293 links, 0 opmaakfouten, 6/6 losse gevallen.
-   NIET gemeten: niet-Engelse clients (de offline stub kent alleen Engelse namen). Wacht op test: TESTLIJST "5 dec (na
-   5.18.0)".
+   NIET gemeten: niet-Engelse clients (de offline stub kent alleen Engelse namen). ✅ Getest door Rob (via Sparring
+   05-12: *"onderstaan getest en goed gekeurd :"*): blauw/goud, tooltip, shift-klik; blauw goedgekeurd. Open in TESTLIJST
+   "5 dec (na 5.18.0)": "Heal" in "Healing Touch", andere taal, `/mh howtolinks`.
 1. 🔁 **Drie Forever-teksten gerepareerd na de hotfix van 4 dec** (Rob via Sparring 05-12, letterlijk: *"3 teksten  opzoeken
    en evt repareren,"*). Bron: CONTENT_WATCH 2026-12-05 (de Blizzard-tekst is niet door de bouwchat zelf gelezen).
    Lone Wolf 20→15% (ForeverHowToPlay.lua:871 + 7 locales; GEMETEN met grep: elke regel nagekeken); FDG_BMAW_5_D3
@@ -42,7 +43,7 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    ronde 2, het 36+-muis-over-randje en twee controles in "4 dec" (navraag bij Sparring). Lege vakjes (409d734): Rogue
    Stealth apart getest (Rob: *"het lege vakje bij rook, dat werkt ook keurig"*); Warrior NIET getest (Rob neemt het
    aan), dat vakje staat weer open. "Doe dit nu" blijft staan in een gevecht: getest; het [Aantrekken]-grijs ook
-   (Rob 5 dec, screenshot "… na het gevecht [Deze niet]" met *":)"*; het weer-groen na het gevecht staat er niet op).
+   (Rob 5 dec, screenshot "… na het gevecht [Deze niet]" met *":)"*; daarna *"Ja dat kwam weer terug"*).
 3. ✅ **Paladin slimme zegen nagekeken: NIET kapot, niets gerepareerd** (Rob: *"Paladin blessing checken en evt repareren"*).
    De overdracht dacht "dood door type macro, zoals de oude C-knop"; dat klopt alleen voor de oude /click-weg van 19-21 nov.
    Sinds 71521af (21 nov) schrijft MH de /cast-regel IN de macro "MH Smart Bless" zelf (EditMacro), geen verborgen knop.

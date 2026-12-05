@@ -38,11 +38,14 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 ## 5 dec (na 5.18.0) — FOREVER: tooltip op de spellnamen in "Zo speel je" (`/reload`)
 
 Waar: Forever, het overzicht (`/mh play`, of het tabblad "Zo speel je"), elk tabblad.
-- [ ] **Spellnamen zijn lichtblauw.** In de tekst staan de spellnamen nu lichtblauw (zoals een link in de chat). Een
+✅ Rob 5 dec (via Sparring 05-12), letterlijk: *"onderstaan getest en goed gekeurd :"*, met daaronder Sparrings lijstje
+(lichtblauw/goud, tooltip met jouw rang, shift-klik). Daarmee is ook de blauwe kleur goedgekeurd. De drie punten
+daaronder zaten niet in dat lijstje en staan nog open.
+- [x] **Spellnamen zijn lichtblauw.** In de tekst staan de spellnamen nu lichtblauw (zoals een link in de chat). Een
   vetgedrukte (gouden) naam blijft goud. Wat je ziet: verder dezelfde tekst, niets verschoven.
-- [ ] **Muis op een blauwe (of gouden) spellnaam:** de tooltip van het spel zelf, met de rang die jij kent (kent je
+- [x] **Muis op een blauwe (of gouden) spellnaam:** de tooltip van het spel zelf, met de rang die jij kent (kent je
   character hem nog niet: de eerste rang). Muis eraf: de tooltip gaat weg.
-- [ ] **Shift-klik op een spellnaam** met de chat open: de spell-link komt in je chatregel.
+- [x] **Shift-klik op een spellnaam** met de chat open: de spell-link komt in je chatregel.
 - [ ] **Een naam IN een ander woord wordt niet blauw** (bijv. "Heal" in "Healing Touch" is één link: Healing Touch).
 - [ ] **Andere taal (als je een niet-Engelse client hebt):** de namen zoals jouw client ze noemt worden blauw. ⚠️ Een
   verbogen vorm (Russisch, of een Duits woord met een andere uitgang) wordt NIET blauw; dat is zo gebouwd.
@@ -96,8 +99,8 @@ ze maken de addon lichter of zuiniger. Test vooral dat alles nog werkt zoals alt
 - [x] **Zelfde, met een upgrade in je tas:** de regel "Upgrade … [Aantrekken]" wordt in het gevecht grijs en zegt "na
   het gevecht". Na het gevecht wordt [Aantrekken] weer groen.
   ✅ Rob 5 dec (via Sparring 05-12): screenshot in een gevecht, "Upgrade: [Rusty Hatchet] · Main Hand · +0.8 damage per
-  second  na het gevecht  [Deze niet]", met als tekst letterlijk *":)"*. Op de screenshot niet te zien: dat [Aantrekken]
-  na het gevecht weer groen wordt (niet apart gemeld).
+  second  na het gevecht  [Deze niet]", met als tekst letterlijk *":)"*. Na het gevecht: op de vraag "Kwam [Aantrekken]
+  na het gevecht terug, en kon je de bijl aantrekken?" Rob letterlijk: *"Ja dat kwam weer terug"*.
 - [ ] **Stond het venster dicht toen het gevecht begon:** het komt in het gevecht NIET vanzelf open.
 - [ ] **Tandwieltje op het venster:** onder de drie keuzes staat een vierde regel "[x] Laten staan in een gevecht".
   Klik erop: in de chat "doe dit nu: verdwijnt in een gevecht en komt daarna terug." Begin een gevecht: het venster gaat
