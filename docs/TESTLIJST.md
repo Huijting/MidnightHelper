@@ -25,6 +25,20 @@ nu in het archief, hun open punten als `[vervallen, niet getest]` (1068 punten; 
 bleven 697 open punten. Blijven staan: "9 nov — Deze week in Forever" (noemt ook latere datums) en de kop zonder datum
 "EERST, thuis … Beter dan wat je draagt" (19 nov).
 
+✅ **Afgevinkt op 5 dec** (Rob via Sparring 05-12, letterlijk: *"1 t/m 4 is goed gekeurd"*, en op de vraag of hij alles van
+punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het gaat om de secties "4 dec (na 5.17.1)", "4 dec (dag)",
+"4 dec (nacht)", "4 dec (laat)", "4 dec (avond)", "4 dec (later)" en "Warrior met een shield" uit "4 dec". Bewust open
+gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
+twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
+
+## 5 dec — FOREVER: drie teksten na Blizzards hotfix van 4 dec (`/reload`)
+
+- [ ] **Hunter, Zo speel je → Marksmanship:** de zin over Lone Wolf zegt nu **15%** meer schade zonder pet (was 20%).
+- [ ] **Hunter, Zo speel je → Survival, stap 5:** na "Strider Kick (vanaf 30) steeds als hij klaar is" staat nu: "hij
+  deelt een cooldown met Aimed Shot en Multi-Shot".
+- [ ] **Bazengids, Blackmaw Hold → Elder Shaman Bloodmane:** hij heeft nu **2** regels (geestwolven, springende bliksem).
+  De regel "Haalt een nuttige spell van een speler af" is weg (Blizzard haalde dat weg in de hotfix).
+
 ## 4 dec (na 5.17.1) — FOREVER: leeg vakje op een toets die in je vorm niets doet (`/reload`)
 
 Rob: *"Maar dit is inderdaad wat ik wil: dat als we in bear vorm gaan, die tijdelijk weg is."* Gebouwd voor elke class
@@ -41,10 +55,10 @@ ben blij mee."*). Zijn zin is een algemene ja op de Druid; de vijf Druid-punten 
       "Interface action blocked".
 - [x] **Shift- en Ctrl-balken:** ook daar wordt een caster-spell leeg in een vorm (bijvoorbeeld Shift-1 Hurricane).
 - [x] **C** blijft altijd een plaatje houden (C doet in elke vorm iets).
-- [ ] **Warrior:** een toets zonder spell voor jouw stance is leeg, bijvoorbeeld F (Taunt / Mocking Blow) in Berserker
+- [x] **Warrior:** een toets zonder spell voor jouw stance is leeg, bijvoorbeeld F (Taunt / Mocking Blow) in Berserker
       Stance en Z (Shield Block) in Battle Stance. Wissel je van stance, dan komt het plaatje terug.
-- [ ] **Rogue in Stealth:** Evasion (Z) is leeg; uit Stealth komt het terug.
-- [ ] Klopt iets niet? Typ **`/mh blockicons`** in die vorm: MH zegt per toets "EMPTY" of "shown", en waarom.
+- [x] **Rogue in Stealth:** Evasion (Z) is leeg; uit Stealth komt het terug.
+- [x] Klopt iets niet? Typ **`/mh blockicons`** in die vorm: MH zegt per toets "EMPTY" of "shown", en waarom.
 
 ## 4 dec (dag) — FOREVER Druid: C brengt je terug naar je vorm, ook als je IN het gevecht wisselt (`/reload`)
 
@@ -60,33 +74,33 @@ doen, dubbel kat-vorm precies hetzelfde, en in gevecht ook."* Versie 3 verandert
 - [x] **Gewoon, in Bear:** begin een gevecht in Bear Form. Druk **C**: je komt uit Bear Form en krijgt **Rejuvenation**
   op jezelf. Druk meteen nog eens **C**: je bent weer in **Bear Form**. Een derde C: weer Rejuvenation.
 - [x] **Gewoon, in Cat:** hetzelfde in Cat Form: C = Rejuvenation, C = terug in **Cat Form**.
-- [ ] **Robs geval:** begin in **Bear Form**, wissel IN het gevecht naar **Cat Form**. C, C: Rejuvenation, dan **Cat
+- [x] **Robs geval:** begin in **Bear Form**, wissel IN het gevecht naar **Cat Form**. C, C: Rejuvenation, dan **Cat
   Form** (niet Bear).
-- [ ] **Andersom:** begin in **Cat Form**, wissel in het gevecht naar **Bear Form**, C, C: Rejuvenation, dan **Bear Form**.
-- [ ] **Niet in een vorm (versie 3, Rob 4 dec avond: *"anders hebben we de C niet als we tussendoor willen"*):** sta
+- [x] **Andersom:** begin in **Cat Form**, wissel in het gevecht naar **Bear Form**, C, C: Rejuvenation, dan **Bear Form**.
+- [x] **Niet in een vorm (versie 3, Rob 4 dec avond: *"anders hebben we de C niet als we tussendoor willen"*):** sta
   zonder vorm (of ga er met de hand uit) en vecht. Druk C, C, C: elke keer **Healing Touch**, net als buiten een
   gevecht. C kiest dan GEEN vorm. (Rejuvenation zonder vorm staat op F4.)
-- [ ] **Met de hand terug:** in Cat, C (Rejuvenation), dan zelf Cat Form aanklikken. De volgende C is weer Rejuvenation.
-- [ ] **Buiten een gevecht** doet C hetzelfde als eerst (geen verandering).
-- [ ] **Het plaatje op C tijdens een gevecht:** in Bear/Cat **Rejuvenation**, zonder vorm **Healing Touch**, geen
+- [x] **Met de hand terug:** in Cat, C (Rejuvenation), dan zelf Cat Form aanklikken. De volgende C is weer Rejuvenation.
+- [x] **Buiten een gevecht** doet C hetzelfde als eerst (geen verandering).
+- [x] **Het plaatje op C tijdens een gevecht:** in Bear/Cat **Rejuvenation**, zonder vorm **Healing Touch**, geen
   vraagteken. Vlak na een C uit je vorm toont het Healing Touch, terwijl de volgende C je terugzet (dat kan een macro
   niet volgen). Geen rode foutmelding, geen "actie geblokkeerd".
-- [ ] **Korter gemaakt (4 dec avond, Rob: *"Maak hem eerst maar korter"*), buiten een gevecht:** het laatste stukje van
+- [x] **Korter gemaakt (4 dec avond, Rob: *"Maak hem eerst maar korter"*), buiten een gevecht:** het laatste stukje van
   je C-macro is korter, met dezelfde werking. Check buiten een gevecht: zonder vorm C = **Healing Touch**, in Cat Form
   C = **Rejuvenation** (je gaat uit Cat), in Bear Form C = **Rejuvenation**. Zoals altijd.
   (Level 36+ met Frenzied Regeneration op C in Bear: daar paste de plaatjes-regel eerst niet; nu wel, 245 van de 255
   tekens. Rob is 21, dus dat stuk is alleen offline getest.)
-- [ ] **Vraagteken weg (4 dec laat, `/reload`):** Rob zag na df5f325 nog een **?** op C in een gevecht in Bear en Cat.
+- [x] **Vraagteken weg (4 dec laat, `/reload`):** Rob zag na df5f325 nog een **?** op C in een gevecht in Bear en Cat.
   Oorzaak: bij muis-over AAN was de macro te lang, en de plaatjes-regel viel weg. Nu korter. Doe `/reload`, ga in **Bear**
   of **Cat Form** en begin een gevecht: op C staat het plaatje van **Rejuvenation**, geen vraagteken. Zonder vorm:
   **Healing Touch**. Drukken werkt zoals eerst. Kijk ook in `/macro` bij "MH C": de eerste regel is nu
   `#showtooltip [bonusbar:1/2/3] Rejuvenation; Healing Touch`.
   (Nog open, niet voor jou nu: vanaf level 36 MET muis-over past het plaatje nog niet; daar blijft het "?".)
-- [ ] **`/mh healbtn`:** vijf regels in de chat. Regel 1 eindigt op "ready". Regel 2: "form now" = je vorm nu, "last C
+- [x] **`/mh healbtn`:** vijf regels in de chat. Regel 1 eindigt op "ready". Regel 2: "form now" = je vorm nu, "last C
   was pressed in" = bear/cat vlak na een C in die vorm, anders nil; "useOnKeyDown: false". Regel 3: "next press casts:"
   = wat de volgende C doet, met "type spell, unit player". Na een gevecht met C staat bij "clicks this session" meer dan 0.
-- [ ] **Doet C in een gevecht nog steeds niets?** Typ dan `/mh healbtn` en stuur een screenshot.
-- [ ] **(Mage, alleen als je er een hebt van 26+, Frost, `/reload`) Cone of Cold (controleronde 4 dec laat):** zonder
+- [x] **Doet C in een gevecht nog steeds niets?** Typ dan `/mh healbtn` en stuur een screenshot.
+- [x] **(Mage, alleen als je er een hebt van 26+, Frost, `/reload`) Cone of Cold (controleronde 4 dec laat):** zonder
   het talent **Ice Lance** staat Cone of Cold gewoon als stap in de rij van "Order now". Mét Ice Lance staat het
   eronder als losse regel: "Enemy close and Ice Lance not ready? Cone of Cold (…)".
 
@@ -97,54 +111,54 @@ speel je) of `/mh order`.
 Sinds Robs tweede test (4 dec, "we kunnen ook de iconen gebruiken ipv tekst :)") zijn de knopjes **vierkante iconen**,
 even groot als de spell-iconen eronder. Bear en Cat = het icoon van Bear Form en Cat Form; de andere rollen = het icoon
 van hun talentboom (zoals in je talentenscherm).
-- [ ] **Druid (Carola), level 20+ met Bear Form en Cat Form:** bovenaan het schermpje, onder de titel, staan 4 iconen
+- [x] **Druid (Carola), level 20+ met Bear Form en Cat Form:** bovenaan het schermpje, onder de titel, staan 4 iconen
   op één rij: **Bear Form**, **Cat Form**, **Balance** (icoon van de Balance-boom), **Restoration** (hetzelfde icoon als Healing Touch). Niets gekozen:
   het icoon van wat je nu ziet heeft een **witte rand** en is in kleur, de rest is grijs en dof, en achter de rij staat
   "automatisch". Klik **Balance**: dat icoon krijgt een **gouden rand met gloed**, "automatisch" verdwijnt, de rij wordt
   Wrath → Moonfire (schade van afstand, zonder vorm). Klik **Restoration**: de heal-rij (alleen: Moonfire → Wrath).
   Klik **Bear**: de Bear-rij (Maul enz.), ook als je in Cat Form staat. Er komt GEEN waarschuwing "niet in Cat Form".
   Je talenten en je richting veranderen niet.
-- [ ] **Nog eens klikken op het gouden icoon:** de gloed is weg, "automatisch" staat er weer, en het schermpje volgt
+- [x] **Nog eens klikken op het gouden icoon:** de gloed is weg, "automatisch" staat er weer, en het schermpje volgt
   weer vanzelf je vorm (Cat Form → Cat-rij).
-- [ ] **In een gevecht van Bear naar Cat klikken:** de rij springt meteen naar de Cat-rij (Shred, Claw, Rake, Rip), het
+- [x] **In een gevecht van Bear naar Cat klikken:** de rij springt meteen naar de Cat-rij (Shred, Claw, Rake, Rip), het
   Cat-icoon krijgt de gouden rand. Geen rode foutmelding, geen "actie geblokkeerd".
-- [ ] **Muis op een icoon:** bovenaan de tooltip in goud de naam van de rol (Bear, Cat, Balance, Restoration), dan wat
+- [x] **Muis op een icoon:** bovenaan de tooltip in goud de naam van de rol (Bear, Cat, Balance, Restoration), dan wat
   een klik doet, en: "In Forever kies je geen spec: elke Druid
   krijgt Bear, Cat, de Balance-spells van afstand en de heals. Talenten maken er alleen één sterker. Deze knopjes veranderen alleen wat dit
   schermpje toont."
-- [ ] **Druid level 10-19 (wel Bear Form, nog geen Cat Form):** 3 iconen, **Bear**, **Balance** en **Restoration**; geen Cat.
-- [ ] **Zo speel je, bij de Druid:** de kopjes heten "Bear: tank" en "Cat: schade van dichtbij" (niet meer Beer/Kat).
-- [ ] **Priest, Paladin, Shaman (level 20+):** 3 iconen, de iconen van hun 3 talentbomen (Discipline/Holy/Shadow;
+- [x] **Druid level 10-19 (wel Bear Form, nog geen Cat Form):** 3 iconen, **Bear**, **Balance** en **Restoration**; geen Cat.
+- [x] **Zo speel je, bij de Druid:** de kopjes heten "Bear: tank" en "Cat: schade van dichtbij" (niet meer Beer/Kat).
+- [x] **Priest, Paladin, Shaman (level 20+):** 3 iconen, de iconen van hun 3 talentbomen (Discipline/Holy/Shadow;
   Holy/Protection/Retribution; Elemental/Enhancement/Restoration). De naam staat in de tooltip. Andere classes en elk
   character onder level 10: geen iconen.
-- [ ] **Slot dicht (hangslotje):** de iconen blijven klikbaar en tonen hun tooltip.
-- [ ] **Uitzetten:** tab Toetsen & macro's → **Rol-knopjes op het volgorde-schermpje** uit: de knopjes zijn weg en het
+- [x] **Slot dicht (hangslotje):** de iconen blijven klikbaar en tonen hun tooltip.
+- [x] **Uitzetten:** tab Toetsen & macro's → **Rol-knopjes op het volgorde-schermpje** uit: de knopjes zijn weg en het
   schermpje volgt weer je richting en vorm. Weer aan: ze zijn terug. (`/mh order roles off` / `on` doet hetzelfde.)
-- [ ] **`/mh order why`:** een tweede regel "role buttons: 3 drawn (Druid 20+: 4 drawn); shown role: … (your button / automatic …)".
-- [ ] **Zo speel je → "Talents: reset and Dual Spec":** de reset-zin zegt nu "Het begint bij 1 goud en wordt elke keer
+- [x] **`/mh order why`:** een tweede regel "role buttons: 3 drawn (Druid 20+: 4 drawn); shown role: … (your button / automatic …)".
+- [x] **Zo speel je → "Talents: reset and Dual Spec":** de reset-zin zegt nu "Het begint bij 1 goud en wordt elke keer
   duurder." (geen "dan 5, dan 10" meer).
 
 ## 4 dec (laat) — FOREVER "Volgorde nu": Mage onder 10, Frost Ice Lance, Priest Holy alleen (`/reload`)
 
-- [ ] **Mage level 4-9, "Volgorde nu":** Fireball staat NIET meer in de rij (Frostbolt wel). Eronder: "Fireball (…) works
+- [x] **Mage level 4-9, "Volgorde nu":** Fireball staat NIET meer in de rij (Frostbolt wel). Eronder: "Fireball (…) works
   too, instead of Frostbolt." (nlNL: "kan ook, in plaats van"). **Mage level 1-3:** de rij is alleen Fireball.
-- [ ] **Mage Frost, level 20+ (met het Ice Lance-talent):** de rij is Frostbolt → Fire Blast. Ice Lance staat NIET in de
+- [x] **Mage Frost, level 20+ (met het Ice Lance-talent):** de rij is Frostbolt → Fire Blast. Ice Lance staat NIET in de
   rij. Eronder: "Enemy frozen (by Frost Nova or a talent)? Ice Lance (**F**) instead of Fire Blast."
-- [ ] **Priest Holy, alleen (niet in een groep):** de rij is alleen Smite (**1**). Eerst stond hier de rij van
+- [x] **Priest Holy, alleen (niet in een groep):** de rij is alleen Smite (**1**). Eerst stond hier de rij van
   Discipline (Holy Fire, Smite, Mind Blast, Shadow Word: Pain). Met een wand: de wand-zin eronder.
 
 ## 4 dec (avond) — FOREVER "Volgorde nu": "alleen als"-spells uit de rij, als zin eronder (`/reload`)
 
 Overal: Hoe speel je → "Volgorde nu". De spell staat NIET meer in de rij, wel als zin eronder (nlNL in het Nederlands).
-- [ ] **Mage Fire, level 22+:** geen Scorch in de rij. Zin: "Enemy close, or you have to move soon? Scorch (…) instead of Fireball: a shorter cast."
-- [ ] **Mage Frost, level 26+:** geen Cone of Cold in de rij. Zin: "Enemy close and Ice Lance not ready? Cone of Cold (…)."
-- [ ] **Shaman Enhancement, level 12+:** geen Fire Nova in de gewone rij. Hij staat nog wel in de rij voor 3+ vijanden (zoals eerst).
-- [ ] **Warlock Affliction, level 10+:** geen Immolate in de rij. Zin: "A strong enemy? Immolate (…)."
-- [ ] **Warlock Destruction, level 10+:** geen Bane of Agony in de rij. Zin: "A strong enemy? Bane of Agony (…)."
+- [x] **Mage Fire, level 22+:** geen Scorch in de rij. Zin: "Enemy close, or you have to move soon? Scorch (…) instead of Fireball: a shorter cast."
+- [x] **Mage Frost, level 26+:** geen Cone of Cold in de rij. Zin: "Enemy close and Ice Lance not ready? Cone of Cold (…)."
+- [x] **Shaman Enhancement, level 12+:** geen Fire Nova in de gewone rij. Hij staat nog wel in de rij voor 3+ vijanden (zoals eerst).
+- [x] **Warlock Affliction, level 10+:** geen Immolate in de rij. Zin: "A strong enemy? Immolate (…)."
+- [x] **Warlock Destruction, level 10+:** geen Bane of Agony in de rij. Zin: "A strong enemy? Bane of Agony (…)."
 - [x] **Druid Cat Form, level 24+:** geen Ferocious Bite in de rij (Rip blijft). Zin: "Enemy dies soon? Ferocious Bite (…) instead of Rip."
   ✅ **Getest door Rob, 4 dec** (via Sparring: *"Nu met mijn Druid heb ik precies hetzelfde en ook daar staat hij goed"*).
-- [ ] **Rogue Assassination of Subtlety, level 20+:** geen Rupture in de rij. Zin: "An enemy that will live long (an elite, a boss)? Rupture (…) instead of Eviscerate."
-- [ ] **Rogue Subtlety, level 10+:** geen Slice and Dice in de rij. Zin: "A long fight? Slice and Dice (…) first, then Eviscerate."
+- [x] **Rogue Assassination of Subtlety, level 20+:** geen Rupture in de rij. Zin: "An enemy that will live long (an elite, a boss)? Rupture (…) instead of Eviscerate."
+- [x] **Rogue Subtlety, level 10+:** geen Slice and Dice in de rij. Zin: "A long fight? Slice and Dice (…) first, then Eviscerate."
   ⏸️ Weer open (Sparring, 4 dec): Rob testte zijn Rogue (*"Ik heb een reload gedaan op mijn Rogue en de rugzak is leeg.
   Onder de volgorde staat nu die zin die we moeten hebben."*), maar zei niet welke zin; die ging waarschijnlijk over de
   Backstab-zin van "4 dec (later)". Deze twee punten nog niet bewezen.
@@ -156,7 +170,7 @@ Overal: Hoe speel je → "Volgorde nu". De spell staat NIET meer in de rij, wel 
   works from behind the enemy; once the enemy faces you, use Sinister Strike (**1**)." (nlNL: "werkt alleen achter de
   vijand; kijkt de vijand je aan, gebruik dan …").
   ✅ **Getest door Rob, 4 dec** (via Sparring, letterlijk: *"backstep staat op de goede plek"*).
-- [ ] **Zelfde Rogue met een zwaard, knots of de Mining Pick in de hoofdhand:** Backstab staat NIET meer in de rij, en
+- [x] **Zelfde Rogue met een zwaard, knots of de Mining Pick in de hoofdhand:** Backstab staat NIET meer in de rij, en
   die zin eronder is er ook niet. (Wissel van wapen en `/reload` of open het venster opnieuw.)
 - [x] **Druid in Cat Form (level 20 of hoger), "Volgorde nu":** Shred staat direct vóór Claw, met eronder "Shred (…)
   only works from behind the enemy; once the enemy faces you, use Claw (…)."
@@ -174,7 +188,7 @@ Overal: Hoe speel je → "Volgorde nu". De spell staat NIET meer in de rij, wel 
   "Upgrade" (alleen als je daarmee geen spell verliest; een zwaard over een dagger kost Backstab, zie de regel hieronder).
 - [ ] **Als je een richting hebt gekozen en je wapen past erbij** (bv. Combat + zwaard): de upgrade blijft staan, met
   erachter "With this you can no longer use Backstab." Zonder zo'n richting: geen upgrade, wel de oranje regel.
-- [ ] **Warrior met een shield** (als je die hebt): een two-hander in de tas geeft geen "Upgrade" meer, wel de oranje
+- [x] **Warrior met een shield** (als je die hebt): een two-hander in de tas geeft geen "Upgrade" meer, wel de oranje
   regel met Shield Bash / Shield Block.
 
 ## 3 dec (na 5.17.0) — FOREVER tooltip van een werpbijl/boog/geweer (`/reload`)

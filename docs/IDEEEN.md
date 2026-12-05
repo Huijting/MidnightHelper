@@ -26,7 +26,18 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Forever Druid: caster-plaatjes (Moonfire, Starfire) weg in Bear/Cat, terug na de vorm (vraag van Rob, 4 dec) — ✅ AF voor de Druid (zie Af); Rogue/Warrior wacht op test
+### Forever: 3 teksten kloppen niet meer na de hotfix van 4 dec (wachters, 5 dec) — ✅ JA, GEREPAREERD 5 dec, wacht op test
+- Rob via Sparring 05-12, letterlijk: *"3 teksten  opzoeken en evt repareren,"*. Bron: docs/CONTENT_WATCH.md blok
+  2026-12-05 (Blizzard "WoW Forever Hotfixes - December 4, 2026"; de Blizzard-tekst is niet door de bouwchat zelf gelezen).
+- Lone Wolf 20% → **15%**: How you play, Hunter Marksmanship, in alle 8 talen (ForeverHowToPlay.lua:871 + 7 locale-bestanden).
+- Elder Bloodmane (Blackmaw Hold): de regel "haalt een nuttige spell van een speler af" (FDG_BMAW_5_D3) is **weg**, in
+  alle 7 talen waar hij stond. Wat Purge nu nog doet is niet gemeten, daarom geen nieuwe zin.
+- Strider Kick (Survival, stap 5): halve zin erbij: deelt een cooldown met Aimed Shot en Multi-Shot (8 talen, namen
+  zoals die client ze toont, overgenomen uit de Marksmanship-regel van hetzelfde bestand).
+- Niet gedaan: Kaivax' class-tuning voor ma 7 dec (Druid/Paladin/Priest/Rogue/Shaman) — pas als die live is.
+- Voor wie: N + V. Spel: F. Werk: klein. Test: TESTLIJST "5 dec".
+
+### Forever Druid: caster-plaatjes (Moonfire, Starfire) weg in Bear/Cat, terug na de vorm (vraag van Rob, 4 dec) — ✅ AF voor de Druid (zie Af); Rogue/Warrior ook getest 5 dec (Rob via Sparring: "1 t/m 4 is goed gekeurd") → AF
 - Rob getest als Druid (via Sparring 04-12): *"Ja, dit ziet er keurig uit. Dus dit: ja, super, ben blij mee."*
   Rogue in Stealth en de Warrior-stances zijn nog NIET in het spel getest (TESTLIJST "4 dec (na 5.17.1)").
 - Rob na zijn gevechtstest (via Sparring): *"Nee, dit gaat ook goed. Dat vakje wordt leeg, dus ik denk dat we de
@@ -64,7 +75,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   naar buiten geven), ToS en CurseForge-regels, licentie (MH is MIT, GEMETEN in LICENSE; Twinmap GPL-3.0-only, GEMETEN door Sparring 04-12 in TwinmapForever.toc "## X-License").
 - Voor wie: N + V. Spel: M + F. Werk: groot (AFGELEID). Status: gepauzeerd, niets gebouwd, geen onderzoek gestart.
 
-### Forever "Wat druk je in": rol-knopjes (Druid Bear/Cat/Restoration; Priest, Paladin, Shaman) (vraag van Rob, 4 dec) — ✅ JA (Sparring: "Akkoord op A-F … Bouw maar"), GEBOUWD 4 dec nacht, wacht op test
+### Forever "Wat druk je in": rol-knopjes (Druid Bear/Cat/Restoration; Priest, Paladin, Shaman) (vraag van Rob, 4 dec) — ✅ JA (Sparring: "Akkoord op A-F … Bouw maar"), GEBOUWD 4 dec nacht, ✅ GETEST 5 dec (Rob via Sparring: "1 t/m 4 is goed gekeurd")
 - Rob: *"Daar wil ik graag dan die knopjes hebben, zodat ze heel snel kan schakelen daartussen … Het is inderdaad ook
   normaal voor de Priest, Paladin en voor de Shaman. Eventueel met de opties om ze te kunnen verbergen"*; op de
   samenvatting: *"Ja, het klopt."*
@@ -85,7 +96,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Rob: *"het advies voor Main Hand is dus absoluut niet goed."* Ontwerpkeuzes, Rob via Sparring 04-12: *"zo laten"*
   (zwaard over dagger zonder richting = geen upgrade; lege hand + Mining Pick = wel upgrade). Test: TESTLIJST "4 dec".
 
-### Forever "Volgorde nu": meer van zulke fouten, alle classes (vraag van Rob, 4 dec) — ✅ JA (Sparring: "start A+B en bouw daarna"), GEBOUWD 4 dec avond, wacht op test
+### Forever "Volgorde nu": meer van zulke fouten, alle classes (vraag van Rob, 4 dec) — ✅ JA (Sparring: "start A+B en bouw daarna"), GEBOUWD 4 dec avond, ✅ GETEST 5 dec (Rob via Sparring: "1 t/m 4 is goed gekeurd")
 - Rob: *"En zijn er meer van die "fouten" zoals backstab op de verkeerde plek ? bij welke classes dan ook ?"*.
 - Ronde A + B eens → gebouwd: Scorch, Cone of Cold, Fire Nova (Enh), Immolate (Affl), Bane of Agony (Destro), Ferocious Bite,
   Rupture, Slice and Dice (Sub) uit de rij, als "alleen als"-zin eronder. Test: TESTLIJST "4 dec (avond)".
@@ -93,7 +104,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   (Fire Blast terug in de rij); Priest Holy alleen = Smite. Zo gelaten: Rogue Slice and Dice, Arcane Missiles/Fire Blast,
   Affliction-vuller. Test: TESTLIJST "4 dec (laat)".
 
-### Forever "Volgorde nu": Backstab vóór Sinister Strike, Shred vóór Claw (vraag van Rob, 4 dec) — ✅ JA (Sparring-taak 3: "repareer het voor de hele soort"), GEBOUWD 4 dec, wacht op test
+### Forever "Volgorde nu": Backstab vóór Sinister Strike, Shred vóór Claw (vraag van Rob, 4 dec) — ✅ JA (Sparring-taak 3: "repareer het voor de hele soort"), GEBOUWD 4 dec, ✅ GETEST 5 dec (Rob via Sparring: "1 t/m 4 is goed gekeurd")
 - Rob: *"klopt die volgorde wel ?? zou 2 niet voor 1 moeten zitten ??? op een rogue"*.
 - Ronde A + B eens: achter-hit en voren-hit zijn één keuze. Rij zet de achter-hit direct vóór de voren-hit met een zin
   eronder; Rogue zonder dagger in de hoofdhand: Backstab uit de rij. Ook Druid Cat (Shred/Claw). Test: TESTLIJST "4 dec (later)".

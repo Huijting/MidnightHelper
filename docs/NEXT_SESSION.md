@@ -15,6 +15,19 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    noodknoppen) blijven `mh-research` (Opus). Geef helpers alleen de bestanden/regels die ze nodig hebben, nooit
    "lees alles".
 
+## ▶▶▶ 5 dec (Bouwchat 05-12) — de stand
+
+1. 🔁 **Drie Forever-teksten gerepareerd na de hotfix van 4 dec** (Rob via Sparring 05-12, letterlijk: *"3 teksten  opzoeken
+   en evt repareren,"*). Bron: CONTENT_WATCH 2026-12-05 (de Blizzard-tekst is niet door de bouwchat zelf gelezen).
+   Lone Wolf 20→15% (ForeverHowToPlay.lua:871 + 7 locales; GEMETEN met grep: elke regel nagekeken); FDG_BMAW_5_D3
+   (Bloodmane-Purge) weg uit `does` + alle 7 packs (positieve controle: D2 nog 7×); Strider Kick-zin + "deelt een cooldown
+   met Aimed Shot en Multi-Shot" (8 talen). check_drift: alleen de 3 oude gedrifte keys; class_check 0 FOUT (61 NAKIJKEN,
+   oud). Wacht op test: TESTLIJST "5 dec". Niet gedaan: Kaivax' class-tuning voor ma 7 dec (nog niet live).
+2. ✅ **Testlijst afgevinkt** (Rob via Sparring 05-12: *"1 t/m 4 is goed gekeurd"*): de secties van 4 dec, behalve Polestar
+   ronde 2, het 36+-muis-over-randje en twee controles in "4 dec" (navraag bij Sparring). Daarmee is ook de Rogue/Warrior-
+   test van de lege vakjes (409d734) gedaan.
+3. ⏭️ **Paladin slimme zegen** (Rob: *"Paladin blessing checken en evt repareren"*): volgt.
+
 ## ▶▶▶ VOOR MORGEN (4 dec) — eerst doen
 
 1. ✅ **5.17.0 staat op CurseForge** (GEMETEN 3 dec avond, na ~4 uur "Processing"): 10014075 Midnight (12.0.7-12.1.7)

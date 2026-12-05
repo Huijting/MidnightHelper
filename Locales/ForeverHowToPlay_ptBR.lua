@@ -849,7 +849,7 @@ Antes de começar: Aspecto do Falcão ligado (**Shift-R**). O talento Aspectos M
 - Ver Evocar Falcão e Tiro Arcano como dois botões separados. Eles compartilham uma recarga: falcões primeiro.
 - Lutar no Aspecto do Guepardo ou do Macaco. Aspectos Mortais só ajuda seus tiros com o Falcão ligado.]] },
 			{ band = 2, title = "Precisão: dano à distância", body = [[
-A partir do nível 10 (seu ajudante e Aspecto do Falcão); Tiro Automático você tem desde o nível 1. Seus próprios tiros fazem o trabalho, de longe. Tiro Certo vem no 20 do treinador: não é um talento. Tiro de Franco-atirador é um talento, no mínimo nível 40: 4 segundos de conjuração, com alcance de até 45 jardas. Os guias dizem que subir de nível funciona, mas mais devagar que Domínio das Feras: seu ajudante segura o inimigo pior, porque você causa mais dano. Em grupos ele é forte: Aura de Tiro Certeiro ajuda seu grupo ou raide inteiro. Lobo Solitário (um talento, no mínimo nível 20) dá 20% mais dano enquanto você não tem ajudante; para subir de nível, os guias ficam com o ajudante.
+A partir do nível 10 (seu ajudante e Aspecto do Falcão); Tiro Automático você tem desde o nível 1. Seus próprios tiros fazem o trabalho, de longe. Tiro Certo vem no 20 do treinador: não é um talento. Tiro de Franco-atirador é um talento, no mínimo nível 40: 4 segundos de conjuração, com alcance de até 45 jardas. Os guias dizem que subir de nível funciona, mas mais devagar que Domínio das Feras: seu ajudante segura o inimigo pior, porque você causa mais dano. Em grupos ele é forte: Aura de Tiro Certeiro ajuda seu grupo ou raide inteiro. Lobo Solitário (um talento, no mínimo nível 20) dá 15% mais dano enquanto você não tem ajudante; para subir de nível, os guias ficam com o ajudante.
 **Ordem simples:**
 Antes de começar: Aspecto do Falcão (**Shift-R**) e Aura de Tiro Certeiro (**Shift-X**, a partir do 25) ligados.
 1. Marca do Caçador (**1**). Com ajudante: ajudante na frente (**Ctrl-1**).
@@ -880,7 +880,7 @@ Antes de começar: Aspecto do Falcão (**Shift-R**) enquanto você atira. A part
 2. Ajudante na frente (**Ctrl-1**).
 3. Picada de Serpente (**2**), depois Tiro Arcano (**3**) enquanto o inimigo vem, ou enquanto você anda até ele.
 4. Uma armadilha aos seus pés: Armadilha Imolante (**Shift-2**, a partir do 16). A partir do 34 essa tecla é Armadilha Explosiva, e Armadilha Imolante não tem tecla: coloque numa barra sua se quiser.
-5. De perto: Mordida de Mangusto (**Shift-C**, a partir do 16) assim que acender. Golpe do Raptor (**5**) toda vez que estiver pronto. Chute de Moa (a partir do 30) toda vez que estiver pronto. Os guias divergem: alguns se afastam para atirar depois de Chute de Moa, outros ficam perto.
+5. De perto: Mordida de Mangusto (**Shift-C**, a partir do 16) assim que acender. Golpe do Raptor (**5**) toda vez que estiver pronto. Chute de Moa (a partir do 30) toda vez que estiver pronto; compartilha a recarga com Tiro Certo e Tiro Múltiplo. Os guias divergem: alguns se afastam para atirar depois de Chute de Moa, outros ficam perto.
 6. Contra-ataque (**Shift-V**, a partir do 25 ou 30; você precisa de Coibição antes) logo depois de aparar.
 7. O inimigo foge, ou você quer distância de novo: Cortar Asas (**Shift-F**, a partir do 12).
 8. Em apuros: Coibição (**C**, a partir do 20), Fingir de Morto (**X**, a partir do 30).

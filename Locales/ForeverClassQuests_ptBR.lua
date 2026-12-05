@@ -1882,7 +1882,6 @@ for k, v in pairs({
 	FDG_BMAW_4_T = "Quebre cada totem assim que ele puder ser atingido, e mate os lacaios antes que cheguem ao ancião.",
 	FDG_BMAW_5_D1 = "Chama dois lobos espirituais para lutar com ele.",
 	FDG_BMAW_5_D2 = "Lança raios que pulam de jogador em jogador.",
-	FDG_BMAW_5_D3 = "Tira um feitiço benéfico de um jogador.",
 	FDG_BMAW_5_T = "Interrompa o raio que pula.",
 	FDG_BMAW_6_D1 = "Um pequeno xamã furbolg luta com ele e não para de curá-lo.",
 	FDG_BMAW_6_D2 = "O rugido dele faz seu grupo causar menos dano, e ele gira para atingir todos perto dele.",

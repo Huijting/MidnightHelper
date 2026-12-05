@@ -1929,7 +1929,6 @@ for k, v in pairs({
 	FDG_BMAW_4_T = "Rompe cada tótem en cuanto se le pueda golpear, y mata a los esbirros antes de que lleguen al anciano.",
 	FDG_BMAW_5_D1 = "Llama a dos lobos espirituales para que luchen con él.",
 	FDG_BMAW_5_D2 = "Lanza rayos que saltan de jugador en jugador.",
-	FDG_BMAW_5_D3 = "Quita un hechizo beneficioso a un jugador.",
 	FDG_BMAW_5_T = "Interrumpe su rayo que salta.",
 	FDG_BMAW_6_D1 = "Un pequeño chamán fúrbolg lucha con él y no deja de sanarlo.",
 	FDG_BMAW_6_D2 = "Su rugido hace que tu grupo inflija menos daño, y gira para golpear a todos los que están cerca de él.",

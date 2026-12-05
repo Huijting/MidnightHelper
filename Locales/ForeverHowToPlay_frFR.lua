@@ -850,7 +850,7 @@ Avant de commencer : Aspect du faucon actif (**Shift-R**). Le talent Aspects mor
 - Voir Invocation de faucon et Tir des arcanes comme deux boutons séparés. Ils partagent un même cooldown : les faucons d'abord.
 - Te battre en Aspect du guépard ou du singe. Aspects mortels n'aide tes tirs qu'avec le Faucon actif.]] },
 			{ band = 2, title = "Précision : dégâts à distance", body = [[
-Dès le niveau 10 (ton familier et Aspect du faucon) ; Tir automatique, tu l'as dès le niveau 1. Tes propres tirs font le travail, de loin. Visée arrive au 20 chez le maître de classe : ce n'est pas un talent. Tir de précision est un talent, au plus tôt au niveau 40 : 4 secondes d'incantation, et une portée jusqu'à 45 mètres. Les guides disent que monter de niveau marche, mais plus lentement qu'en Maîtrise des bêtes : ton familier tient moins bien l'ennemi, parce que tu fais plus de dégâts. En groupe, c'est fort : Aura de précision aide tout ton groupe ou ton raid. Loup solitaire (un talent, au plus tôt au niveau 20) donne 20 % de dégâts en plus quand tu n'as pas de familier ; pour monter de niveau, les guides gardent le familier.
+Dès le niveau 10 (ton familier et Aspect du faucon) ; Tir automatique, tu l'as dès le niveau 1. Tes propres tirs font le travail, de loin. Visée arrive au 20 chez le maître de classe : ce n'est pas un talent. Tir de précision est un talent, au plus tôt au niveau 40 : 4 secondes d'incantation, et une portée jusqu'à 45 mètres. Les guides disent que monter de niveau marche, mais plus lentement qu'en Maîtrise des bêtes : ton familier tient moins bien l'ennemi, parce que tu fais plus de dégâts. En groupe, c'est fort : Aura de précision aide tout ton groupe ou ton raid. Loup solitaire (un talent, au plus tôt au niveau 20) donne 15 % de dégâts en plus quand tu n'as pas de familier ; pour monter de niveau, les guides gardent le familier.
 **Ordre simple :**
 Avant de commencer : Aspect du faucon (**Shift-R**) et Aura de précision (**Shift-X**, dès 25) actifs.
 1. Marque du chasseur (**1**). Avec un familier : le familier d'abord (**Ctrl-1**).
@@ -881,7 +881,7 @@ Avant de commencer : Aspect du faucon (**Shift-R**) pendant que tu tires. Dès 3
 2. Le familier d'abord (**Ctrl-1**).
 3. Morsure de serpent (**2**), puis Tir des arcanes (**3**) pendant que l'ennemi arrive, ou pendant que tu marches vers lui.
 4. Un piège à tes pieds : Piège d'Immolation (**Shift-2**, dès 16). Dès 34, cette touche est Piège explosif, et Piège d'Immolation n'a pas de touche : mets-le sur ta propre barre si tu le veux.
-5. De près : Morsure de la mangouste (**Shift-C**, dès 16) dès qu'elle s'illumine. Attaque du raptor (**5**) chaque fois qu'elle est prête. Coup de trotteur (dès 30) chaque fois qu'il est prêt. Les guides ne sont pas d'accord : certains reculent pour tirer après Coup de trotteur, d'autres restent près.
+5. De près : Morsure de la mangouste (**Shift-C**, dès 16) dès qu'elle s'illumine. Attaque du raptor (**5**) chaque fois qu'elle est prête. Coup de trotteur (dès 30) chaque fois qu'il est prêt ; il partage son cooldown avec Visée et Flèches multiples. Les guides ne sont pas d'accord : certains reculent pour tirer après Coup de trotteur, d'autres restent près.
 6. Contre-attaque (**Shift-V**, dès 25 ou 30 ; il te faut d'abord Dissuasion) juste après une parade.
 7. L'ennemi s'enfuit, ou tu veux reprendre de la distance : Coupure d'ailes (**Shift-F**, dès 12).
 8. En difficulté : Dissuasion (**C**, dès 20), Feindre la mort (**X**, dès 30).

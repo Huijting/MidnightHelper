@@ -850,7 +850,7 @@ Antes de empezar: activa Aspecto del halcón (**Shift-R**). El talento Aspectos 
 - Ver Invocar halcón y Disparo Arcano como dos botones separados. Comparten una reutilización: primero los halcones.
 - Luchar en Aspecto del guepardo o en Aspecto del mono. Aspectos mortales solo ayuda a tus disparos con Aspecto del halcón activo.]] },
 			{ band = 2, title = "Puntería: daño a distancia", body = [[
-Desde el nivel 10 (tu mascota y Aspecto del halcón); Disparo automático lo tienes desde el nivel 1. Tus propios disparos hacen el trabajo, desde lejos. Disparo de puntería llega en el 20, del instructor: no es un talento. Disparo de francotirador es un talento, como pronto en el 40: 4 segundos de lanzamiento, y llega hasta 45 metros. Las guías dicen que subir de nivel funciona, pero más lento que con Bestias: tu mascota retiene peor al enemigo, porque tú haces más daño. En grupos es fuerte: Aura de disparo certero ayuda a todo tu grupo o tu banda. Lobo solitario (un talento, como pronto en el 20) da un 20% más de daño mientras no tienes mascota; para subir de nivel, las guías se quedan con la mascota.
+Desde el nivel 10 (tu mascota y Aspecto del halcón); Disparo automático lo tienes desde el nivel 1. Tus propios disparos hacen el trabajo, desde lejos. Disparo de puntería llega en el 20, del instructor: no es un talento. Disparo de francotirador es un talento, como pronto en el 40: 4 segundos de lanzamiento, y llega hasta 45 metros. Las guías dicen que subir de nivel funciona, pero más lento que con Bestias: tu mascota retiene peor al enemigo, porque tú haces más daño. En grupos es fuerte: Aura de disparo certero ayuda a todo tu grupo o tu banda. Lobo solitario (un talento, como pronto en el 20) da un 15% más de daño mientras no tienes mascota; para subir de nivel, las guías se quedan con la mascota.
 **Orden sencillo:**
 Antes de empezar: activa Aspecto del halcón (**Shift-R**) y Aura de disparo certero (**Shift-X**, desde el 25).
 1. Marca del cazador (**1**). Con mascota: mascota al ataque (**Ctrl-1**).
@@ -881,7 +881,7 @@ Antes de empezar: Aspecto del halcón (**Shift-R**) mientras disparas. Desde el 
 2. Mascota al ataque (**Ctrl-1**).
 3. Picadura de serpiente (**2**), y luego Disparo Arcano (**3**) mientras el enemigo se acerca, o mientras caminas hacia él.
 4. Una trampa a tus pies: Trampa de inmolación (**Shift-2**, desde el 16). Desde el 34 esa tecla es Trampa explosiva, y Trampa de inmolación no tiene tecla: ponla en tu propia barra si la quieres.
-5. De cerca: Mordedura de mangosta (**Shift-C**, desde el 16) en cuanto se ilumine. Golpe de raptor (**5**) cada vez que esté listo. Patada de zancudo (desde el 30) cada vez que esté lista. Las guías no coinciden: algunas se apartan para disparar después de Patada de zancudo, otras se quedan cerca.
+5. De cerca: Mordedura de mangosta (**Shift-C**, desde el 16) en cuanto se ilumine. Golpe de raptor (**5**) cada vez que esté listo. Patada de zancudo (desde el 30) cada vez que esté lista; comparte la reutilización con Disparo de puntería y Multidisparo. Las guías no coinciden: algunas se apartan para disparar después de Patada de zancudo, otras se quedan cerca.
 6. Contraataque (**Shift-V**, desde el 25 o el 30; necesitas Disuasión antes) justo después de parar un ataque.
 7. El enemigo huye, o quieres distancia otra vez: Cortar alas (**Shift-F**, desde el 12).
 8. En apuros: Disuasión (**C**, desde el 20), Fingir muerte (**X**, desde el 30).

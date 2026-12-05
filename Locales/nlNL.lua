@@ -7028,7 +7028,6 @@ ns._mhLocales.nlNL = {
 	FDG_BMAW_4_T = "Sloop elk totem zodra het te raken is, en dood de adds voordat ze bij de oudste komen.",
 	FDG_BMAW_5_D1 = "Roept twee geestwolven die met hem meevechten.",
 	FDG_BMAW_5_D2 = "Werpt bliksem die van speler naar speler springt.",
-	FDG_BMAW_5_D3 = "Haalt een nuttige spell van een speler af.",
 	FDG_BMAW_5_T = "Interrupt zijn springende bliksem.",
 	FDG_BMAW_6_D1 = "Een kleine furbolg-shaman vecht met hem mee en healt hem steeds.",
 	FDG_BMAW_6_D2 = "Zijn brul laat je groep minder schade doen, en hij draait rond om iedereen bij hem te raken.",

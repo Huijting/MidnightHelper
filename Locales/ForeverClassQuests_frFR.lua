@@ -1175,7 +1175,6 @@ for k, v in pairs({
 	FDG_BMAW_4_T = "Brise chaque totem dès qu’on peut le frapper, et tue les adds avant qu’ils n’atteignent l’ancien.",
 	FDG_BMAW_5_D1 = "Appelle deux loups esprits qui combattent avec lui.",
 	FDG_BMAW_5_D2 = "Lance une foudre qui rebondit de joueur en joueur.",
-	FDG_BMAW_5_D3 = "Retire un sort utile d’un joueur.",
 	FDG_BMAW_5_T = "Interromps sa foudre qui rebondit.",
 	FDG_BMAW_6_D1 = "Un petit chaman furbolg combat avec lui et le soigne sans cesse.",
 	FDG_BMAW_6_D2 = "Son rugissement fait infliger moins de dégâts à ton groupe, et il tournoie pour frapper tous ceux qui sont près de lui.",

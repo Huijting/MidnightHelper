@@ -850,7 +850,7 @@ Bevor du anfängst: Aspekt des Falken an (**Shift-R**). Das Talent Tödliche Asp
 - Falke beschwören und Arkaner Schuss als zwei getrennte Tasten sehen. Sie teilen sich eine Abklingzeit: Falken zuerst.
 - Kämpfen in Aspekt des Geparden oder Aspekt des Affen. Tödliche Aspekte hilft deinen Schüssen nur mit dem Falken.]] },
 			{ band = 2, title = "Treffsicherheit: Schaden aus der Ferne", body = [[
-Ab Stufe 10 (dein Begleiter und Aspekt des Falken); Automatischer Schuss hast du ab Stufe 1. Deine eigenen Schüsse machen die Arbeit, aus großer Entfernung. Gezielter Schuss kommt mit 20 vom Lehrer: Er ist kein Talent. Heckenschützenschuss ist ein Talent, frühestens 40: 4 Sekunden Zauberzeit und bis zu 45 Meter Reichweite. Die Guides sagen, Leveln klappt, aber langsamer als Tierherrschaft: Dein Begleiter hält den Gegner schlechter, weil du mehr Schaden machst. In Gruppen ist es stark: Aura des Volltreffers hilft deiner ganzen Gruppe oder deinem Schlachtzug. Einsamer Wolf (ein Talent, frühestens 20) gibt 20% mehr Schaden, solange du keinen Begleiter hast; zum Leveln behalten die Guides den Begleiter.
+Ab Stufe 10 (dein Begleiter und Aspekt des Falken); Automatischer Schuss hast du ab Stufe 1. Deine eigenen Schüsse machen die Arbeit, aus großer Entfernung. Gezielter Schuss kommt mit 20 vom Lehrer: Er ist kein Talent. Heckenschützenschuss ist ein Talent, frühestens 40: 4 Sekunden Zauberzeit und bis zu 45 Meter Reichweite. Die Guides sagen, Leveln klappt, aber langsamer als Tierherrschaft: Dein Begleiter hält den Gegner schlechter, weil du mehr Schaden machst. In Gruppen ist es stark: Aura des Volltreffers hilft deiner ganzen Gruppe oder deinem Schlachtzug. Einsamer Wolf (ein Talent, frühestens 20) gibt 15% mehr Schaden, solange du keinen Begleiter hast; zum Leveln behalten die Guides den Begleiter.
 **Einfache Reihenfolge:**
 Bevor du anfängst: Aspekt des Falken (**Shift-R**) und Aura des Volltreffers (**Shift-X**, ab 25) an.
 1. Mal des Jägers (**1**). Mit Begleiter: Begleiter hinein (**Ctrl-1**).
@@ -881,7 +881,7 @@ Bevor du anfängst: Aspekt des Falken (**Shift-R**), während du schießt. Ab 30
 2. Begleiter hinein (**Ctrl-1**).
 3. Schlangenbiss (**2**), dann Arkaner Schuss (**3**), während der Gegner kommt oder während du zu ihm gehst.
 4. Eine Falle zu deinen Füßen: Feuerbrandfalle (**Shift-2**, ab 16). Ab 34 ist diese Taste Sprengfalle, und Feuerbrandfalle hat keine Taste: Leg sie auf deine eigene Leiste, wenn du sie willst.
-5. Aus der Nähe: Mungobiss (**Shift-C**, ab 16), sobald er aufleuchtet. Raptorstoß (**5**) jedes Mal, wenn er bereit ist. Streichertritt (ab 30) jedes Mal, wenn er bereit ist. Die Guides sind sich uneinig: Manche gehen nach Streichertritt zurück, um zu schießen, andere bleiben nah.
+5. Aus der Nähe: Mungobiss (**Shift-C**, ab 16), sobald er aufleuchtet. Raptorstoß (**5**) jedes Mal, wenn er bereit ist. Streichertritt (ab 30) jedes Mal, wenn er bereit ist; er teilt sich die Abklingzeit mit Gezielter Schuss und Mehrfachschuss. Die Guides sind sich uneinig: Manche gehen nach Streichertritt zurück, um zu schießen, andere bleiben nah.
 6. Gegenangriff (**Shift-V**, ab 25 oder 30; du brauchst zuerst Abschreckung) direkt nach einer Parade.
 7. Der Gegner läuft weg, oder du willst wieder Abstand: Zurechtstutzen (**Shift-F**, ab 12).
 8. In Not: Abschreckung (**C**, ab 20), Totstellen (**X**, ab 30).

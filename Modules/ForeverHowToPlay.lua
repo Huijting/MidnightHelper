@@ -868,7 +868,7 @@ Before you start: Aspect of the Hawk on (**Shift-R**). The Deadly Aspects talent
 - Seeing Summon Hawk and Arcane Shot as two separate buttons. They share one cooldown: hawks first.
 - Fighting in Aspect of the Cheetah or the Monkey. Deadly Aspects only helps your shots with the Hawk on.]] },
 		{ band = 2, title = "Marksmanship: damage from a distance", body = [[
-From level 10 (your pet and Aspect of the Hawk); Auto Shot you have from level 1. Your own shots do the work, from far away. Aimed Shot comes at 20 from the trainer: it is not a talent. Sniper Shot is a talent, 40 at the earliest: a 4-second cast that reaches up to 45 yards. The guides say levelling works, but slower than Beast Mastery: your pet holds the enemy less well, because you do more damage. In groups it is strong: Trueshot Aura helps your whole party or raid. Lone Wolf (a talent, 20 at the earliest) gives 20% more damage while you have no pet; for levelling, the guides keep the pet.
+From level 10 (your pet and Aspect of the Hawk); Auto Shot you have from level 1. Your own shots do the work, from far away. Aimed Shot comes at 20 from the trainer: it is not a talent. Sniper Shot is a talent, 40 at the earliest: a 4-second cast that reaches up to 45 yards. The guides say levelling works, but slower than Beast Mastery: your pet holds the enemy less well, because you do more damage. In groups it is strong: Trueshot Aura helps your whole party or raid. Lone Wolf (a talent, 20 at the earliest) gives 15% more damage while you have no pet; for levelling, the guides keep the pet.
 **Simple order:**
 Before you start: Aspect of the Hawk (**Shift-R**) and Trueshot Aura (**Shift-X**, from 25) on.
 1. Hunter's Mark (**1**). With a pet: pet in (**Ctrl-1**).
@@ -899,7 +899,7 @@ Before you start: Aspect of the Hawk (**Shift-R**) while you shoot. From 30, Asp
 2. Pet in (**Ctrl-1**).
 3. Serpent Sting (**2**), then Arcane Shot (**3**) while the enemy comes, or while you walk to it.
 4. A trap at your feet: Immolation Trap (**Shift-2**, from 16). From 34 that key is Explosive Trap, and Immolation Trap has no key: put it on your own bar if you want it.
-5. Up close: Mongoose Bite (**Shift-C**, from 16) as soon as it lights up. Raptor Strike (**5**) every time it is ready. Strider Kick (from 30) every time it is ready. The guides differ: some step back to shoot after Strider Kick, others stay close.
+5. Up close: Mongoose Bite (**Shift-C**, from 16) as soon as it lights up. Raptor Strike (**5**) every time it is ready. Strider Kick (from 30) every time it is ready; it shares a cooldown with Aimed Shot and Multi-Shot. The guides differ: some step back to shoot after Strider Kick, others stay close.
 6. Counterattack (**Shift-V**, from 25 or 30; you need Deterrence first) right after a parry.
 7. The enemy runs, or you want distance again: Wing Clip (**Shift-F**, from 12).
 8. In trouble: Deterrence (**C**, from 20), Feign Death (**X**, from 30).

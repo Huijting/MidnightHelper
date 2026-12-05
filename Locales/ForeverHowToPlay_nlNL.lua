@@ -842,7 +842,7 @@ Vooraf: Aspect of the Hawk aan (**Shift-R**). Het talent Deadly Aspects helpt je
 - Summon Hawk en Arcane Shot als twee losse knoppen zien. Ze delen één cooldown: hawks eerst.
 - Vechten in Aspect of the Cheetah of de Monkey. Deadly Aspects helpt je schoten alleen met de Hawk aan.]] },
 			{ band = 2, title = "Marksmanship: schade van een afstand", body = [[
-Vanaf level 10 (je pet en Aspect of the Hawk); Auto Shot heb je vanaf level 1. Je eigen schoten doen het werk, van ver. Aimed Shot komt op 20 van de trainer: het is geen talent. Sniper Shot is een talent, op z'n vroegst 40: een cast van 4 seconden die tot 45 yards reikt. De gidsen zeggen dat levelen kan, maar trager dan met Beast Mastery: je pet houdt de vijand minder goed vast, omdat jij meer schade doet. In groepen is hij sterk: Trueshot Aura helpt je hele party of raid. Lone Wolf (een talent, op z'n vroegst 20) geeft 20% meer schade zolang je geen pet hebt; om te levelen houden de gidsen de pet.
+Vanaf level 10 (je pet en Aspect of the Hawk); Auto Shot heb je vanaf level 1. Je eigen schoten doen het werk, van ver. Aimed Shot komt op 20 van de trainer: het is geen talent. Sniper Shot is een talent, op z'n vroegst 40: een cast van 4 seconden die tot 45 yards reikt. De gidsen zeggen dat levelen kan, maar trager dan met Beast Mastery: je pet houdt de vijand minder goed vast, omdat jij meer schade doet. In groepen is hij sterk: Trueshot Aura helpt je hele party of raid. Lone Wolf (een talent, op z'n vroegst 20) geeft 15% meer schade zolang je geen pet hebt; om te levelen houden de gidsen de pet.
 **Simpele volgorde:**
 Vooraf: Aspect of the Hawk (**Shift-R**) en Trueshot Aura (**Shift-X**, vanaf 25) aan.
 1. Hunter's Mark (**1**). Met een pet: pet erop (**Ctrl-1**).
@@ -873,7 +873,7 @@ Vooraf: Aspect of the Hawk (**Shift-R**) zolang je schiet. Vanaf 30 Aspect of th
 2. Pet erop (**Ctrl-1**).
 3. Serpent Sting (**2**), dan Arcane Shot (**3**) terwijl de vijand komt, of terwijl jij erheen loopt.
 4. Een trap bij je voeten: Immolation Trap (**Shift-2**, vanaf 16). Vanaf 34 is die toets Explosive Trap, en heeft Immolation Trap geen toets: zet hem op je eigen balk als je hem wilt.
-5. Dichtbij: Mongoose Bite (**Shift-C**, vanaf 16) zodra hij oplicht. Raptor Strike (**5**) steeds als hij klaar is. Strider Kick (vanaf 30) steeds als hij klaar is. De gidsen verschillen: sommige stappen na Strider Kick terug om te schieten, andere blijven dichtbij.
+5. Dichtbij: Mongoose Bite (**Shift-C**, vanaf 16) zodra hij oplicht. Raptor Strike (**5**) steeds als hij klaar is. Strider Kick (vanaf 30) steeds als hij klaar is; hij deelt een cooldown met Aimed Shot en Multi-Shot. De gidsen verschillen: sommige stappen na Strider Kick terug om te schieten, andere blijven dichtbij.
 6. Counterattack (**Shift-V**, vanaf 25 of 30; je hebt eerst Deterrence nodig) direct na een parry.
 7. De vijand rent weg, of jij wilt weer afstand: Wing Clip (**Shift-F**, vanaf 12).
 8. In nood: Deterrence (**C**, vanaf 20), Feign Death (**X**, vanaf 30).

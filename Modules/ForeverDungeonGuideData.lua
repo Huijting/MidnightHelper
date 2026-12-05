@@ -1556,9 +1556,9 @@ ns.FOREVER_DGUIDE = {
 			},
 			{ npc = 247209, encounter = 3327, name = "Elder Shaman Bloodmane", recheck = true,
 				names = { deDE = "Schamanenältester Bloodmane", frFR = "Ancien chaman crin-de-sang", esES = "Chamán anciano Melenasangre", esMX = "Anciano chamán Sangremelena", ptBR = "Xamã Ancião Jubassangue", ruRU = "Старейшина-шаман Кровогрив" },
-				does = { "FDG_BMAW_5_D1", "FDG_BMAW_5_D2", "FDG_BMAW_5_D3" },
+				does = { "FDG_BMAW_5_D1", "FDG_BMAW_5_D2" },
 				tip = "FDG_BMAW_5_T",
-				-- src: wolven 2x WT+MOBU (MMN ook); bliksem 2x WT+MMN; buff weghalen 2x WT+MMN (WT noemt alleen de spellnaam, het effect is AFGELEID; MMN: plus 3 s stun); onderbreken 2x WT+MMN. Wolven doden of baas eerst: MOBU en MMN zeggen het tegengestelde, daarom niet in de tip
+				-- src: wolven 2x WT+MOBU (MMN ook); bliksem 2x WT+MMN; buff weghalen (Purge) WEG op 5 dec 2026: Forever-hotfix 4 dec "Elder Bloodmane's Purge spell can no longer remove player buffs" (CONTENT_WATCH 2026-12-05); wat Purge nu nog doet is niet gemeten (MMN noemde een 3 s stun, één bron); onderbreken 2x WT+MMN. Wolven doden of baas eerst: MOBU en MMN zeggen het tegengestelde, daarom niet in de tip
 			},
 			{ npc = 247207, encounter = 3323, name = "Blackmaw Behemoth", recheck = true,
 				names = { deDE = "Behemoth des Schwarzschlunds", frFR = "Béhémoth noiregueule", esES = "Behemoth Faucenegra", esMX = "Behemoth Faucenegra", ptBR = "Beemote Bocanera", ruRU = "Исполин из клана Черночревов" },

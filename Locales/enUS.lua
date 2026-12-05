@@ -7345,7 +7345,6 @@ ns._mhLocales.enUS = {
 	FDG_BMAW_4_T = "Break each totem as soon as it can be hit, and kill the adds before they reach the elder.",
 	FDG_BMAW_5_D1 = "Calls two spirit wolves to fight with him.",
 	FDG_BMAW_5_D2 = "Casts lightning that jumps from player to player.",
-	FDG_BMAW_5_D3 = "Strips a helpful spell off a player.",
 	FDG_BMAW_5_T = "Interrupt his jumping lightning.",
 	FDG_BMAW_6_D1 = "A small furbolg shaman fights with him and keeps healing him.",
 	FDG_BMAW_6_D2 = "His roar makes your group deal less damage, and he spins around to hit everyone near him.",

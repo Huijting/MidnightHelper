@@ -1185,7 +1185,6 @@ for k, v in pairs({
 	FDG_BMAW_4_T = "Zerstöre jedes Totem, sobald es angreifbar ist, und töte die Adds, bevor sie den Ältesten erreichen.",
 	FDG_BMAW_5_D1 = "Ruft zwei Geisterwölfe, die mit ihm kämpfen.",
 	FDG_BMAW_5_D2 = "Wirkt Blitze, die von Spieler zu Spieler springen.",
-	FDG_BMAW_5_D3 = "Entfernt einen nützlichen Zauber von einem Spieler.",
 	FDG_BMAW_5_T = "Unterbrich seine springenden Blitze.",
 	FDG_BMAW_6_D1 = "Ein kleiner Furbolg-Schamane kämpft mit ihm und heilt ihn ständig.",
 	FDG_BMAW_6_D2 = "Sein Gebrüll lässt deine Gruppe weniger Schaden machen, und er wirbelt herum, um alle in seiner Nähe zu treffen.",
