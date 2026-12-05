@@ -290,20 +290,30 @@ local SCALABLE_WINDOWS = {
 	"MidnightHelperKeyBlockWhy",
 }
 
+--- @return boolean allDone every listed window exists and has its scaling
 local function SweepScalableWindows()
+	local allDone = true
 	for _, name in ipairs(SCALABLE_WINDOWS) do
 		local f = _G[name]
 		if f and not f._mhScalable and f.EnableMouseWheel then
 			AttachScaling(f, name)
 		end
+		if not (f and f._mhScalable) then
+			allDone = false
+		end
 	end
+	return allDone
 end
 
 if C_Timer and C_Timer.NewTicker then
-	C_Timer.NewTicker(2, function()
+	C_Timer.NewTicker(2, function(self)
 		-- Attaching restores a remembered scale, and the travel popup is protected in combat.
+		-- 5 Dec 2026 (code review B7): once every listed window has its scaling there is nothing left to do, so the
+		-- ticker stops (a named frame stays in _G for the session). Windows never opened keep it going, as before.
 		if ns.db and not (InCombatLockdown and InCombatLockdown()) then
-			SweepScalableWindows()
+			if SweepScalableWindows() then
+				self:Cancel()
+			end
 		end
 	end)
 end

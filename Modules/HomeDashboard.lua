@@ -1589,8 +1589,18 @@ local ev = CreateFrame("Frame")
 ns.SafeRegisterEvent(ev, "WEEKLY_REWARDS_UPDATE") -- 5 Dec 2026 (code review A8)
 ev:RegisterEvent("QUEST_LOG_UPDATE")
 ev:RegisterEvent("PLAYER_ENTERING_WORLD")
+-- 5 Dec 2026 (code review B6): QUEST_LOG_UPDATE comes in bursts; redraw at most once per 0.2 s, and only while the
+-- panel is really on screen (IsVisible, so a hidden main window does not count). Same pattern as Profession.lua.
+local homePending
 ev:SetScript("OnEvent", function()
-	if ui and ui.panel and ui.panel:IsShown() then
-		ns.RefreshHomePanel()
+	if homePending or not (ui and ui.panel and ui.panel:IsVisible()) then
+		return
 	end
+	homePending = true
+	C_Timer.After(0.2, function()
+		homePending = nil
+		if ui and ui.panel and ui.panel:IsVisible() then
+			ns.RefreshHomePanel()
+		end
+	end)
 end)

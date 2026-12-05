@@ -3403,6 +3403,16 @@ ev:SetScript("OnEvent", function(_, event)
 		elseif event == "VIGNETTES_UPDATED" or event == "VIGNETTE_MINIMAP_UPDATED" then
 			vignetteCacheAt = 0
 		end
-		ns.RefreshRaresPanel()
+		-- 5 Dec 2026 (code review B6): QUEST_LOG_UPDATE and the vignette events come in bursts; one panel redraw per
+		-- 0.2 s window instead of one per event (same pattern as Profession.lua's event bridge).
+		if not ev._mhPanelPending then
+			ev._mhPanelPending = true
+			C_Timer.After(0.2, function()
+				ev._mhPanelPending = nil
+				if frame and frame:IsVisible() then
+					ns.RefreshRaresPanel()
+				end
+			end)
+		end
 	end
 end)

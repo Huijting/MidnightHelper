@@ -48,6 +48,8 @@ ze maken de addon lichter of zuiniger. Test vooral dat alles nog werkt zoals alt
   altijd, ook voor een groepslid zonder jouw buff. ⚠️ Dit is het testpunt voor de dungeon: de melding luistert nu alleen
   naar jou en party1-4 (in een raid nog naar iedereen). Komt de melding te laat of niet meer → meld het.
 - [ ] **De pijl van een route (bijv. een rare of een delve) wijst en verspringt zoals altijd.** Wat je ziet: geen verschil.
+- [ ] **Startscherm (Home) en het Rares-scherm open laten staan terwijl je een quest inlevert of loot.** Wat je ziet: ze
+  werken zich bij zoals altijd, hooguit een fractie van een seconde later.
 - [ ] **Toetsen opslaan (indeling, balk 8, Forever-macro's) en een macro bijwerken.** Wat je ziet: gewoon zoals altijd.
   Lukt het opslaan niet, dan staat er nu een regel in de chat ("the game did not save the keys…") i.p.v. niets.
 

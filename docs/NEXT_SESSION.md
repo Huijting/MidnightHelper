@@ -76,8 +76,15 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      (3 frames), in een raid het oude alle-units-event (wisselt op GROUP_ROSTER_UPDATE/PLAYER_ENTERING_WORLD).
    - Bewust NIET veranderd: A5 InterruptScore (OnInterrupted stopt al meteen zonder `pending`; RegisterUnitEvent zou
      vijanden op naamplaatjes missen). B5 CombatSafety: niet aangeraakt, eerst de dungeon-test van B4.
-   - OPEN (tijd op om 09:59): B8 gedeeld hulpbestand (nieuw bestand = toc = herstart), B3/B6/B7/B9/B10, en C1-C6 (C1/C4
-     raken de toc → herstart nodig; in de TESTLIJST zetten als ze gebouwd worden).
+   - Ronde 2 (Sparring: *"Pak de kleine punten zonder nieuw bestand op"*): B6 Rares + HomeDashboard tekenen het paneel
+     hoogstens 1× per 0,2 s en alleen als het zichtbaar is (HomeDashboard nu IsVisible i.p.v. IsShown); de rare-route
+     (ns.Travel.Refresh) zelf niet geremd. B7 alleen DialogPopup: de schaal-ticker stopt als alle vensters uit de lijst
+     schaal hebben. CombatLogLamp en ClickCard moeten blijven pollen (geen event voor /combatlog of een /df-wissel);
+     Core 1388, NativeArrow, TravelRoute ×3, QuickBar, WindowStack niet bekeken. B10 niet gedaan: VaultReminder knippert
+     alleen zolang het frame zichtbaar is (GEMETEN) en dat op de minimapknop van een andere addon; MissingBuff 750 en
+     CombatSafety 264 niet bekeken.
+   - OPEN: B8 gedeeld hulpbestand (nieuw bestand = toc = herstart), B3, rest van B7, B9, B10, en C1-C6 (C1/C4 raken de
+     toc → herstart nodig; in de TESTLIJST zetten als ze gebouwd worden).
 
 ## ▶▶▶ VOOR MORGEN (4 dec) — eerst doen
 
