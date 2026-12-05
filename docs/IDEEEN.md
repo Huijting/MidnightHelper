@@ -1565,7 +1565,8 @@ lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met d
   Quiet helpers (standaard uit), `/mh blesstip button on|off`. Wacht op Robs test (paladin).
 - 21 nov: werkt (Rob, na 71521af: *"Ja, hij kreeg werkelijk wat ik gaf."*); MH schrijft de /cast-regel in de macro zelf.
 - 5 dec (Rob via Sparring: *"Paladin blessing checken en evt repareren"*): nagekeken, NIET kapot (code sinds 71521af gelijk;
-  Robs Ima-Pallie macros-cache 30 nov toont door MH geschreven bodies). Niets gerepareerd. Rest-tests: TESTLIJST 21 nov.
+  Robs Ima-Pallie macros-cache 30 nov toont door MH geschreven bodies). Niets gerepareerd. Rest-tests 5 dec ✅ (Rob:
+  *"paladin testen zijn afgewerkt en goed gekeurd"*) → AF. Diagnose-tabel: Warlock heet nu WLK (was WAR, zoals Warrior).
 
 ### Forever: tien nieuwe handige macro's (ideeën uit de Forever-gidsen, zelf geschreven)
 - Bron: Rob 17 nov (via Sparring 17-11), letterlijk: *"Ja, die 10 macro-ideeën zijn een goed idee. Werk maar uit."*

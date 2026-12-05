@@ -3318,15 +3318,15 @@ Upgrade / Not now / Never). Afgevinkt met "(Rob, 19 nov)". De hulpregels ("typ /
       Ook als hij wegloopt, zolang hij binnen bereik is.
 - [x] ✅ (Rob in het spel, Forever, 21 nov, zie hierboven; macrovenster toonde "#showtooltip / /cast [@mouseover,help,nodead]
       Blessing of Wisdom") Muis op een ándere vriendelijke speler terwijl je iemand geselecteerd hebt: de knop zegent die onder de muis (muis gaat voor).
-- [ ] Niemand onder de muis en geen vriendelijk doelwit: de knop doet niets (geen zegen op jezelf).  📝 Rob in het spel, 01-12-2026: ik denk dat ik dit op mijn paladin moet testen ?!?
-- [ ] `/mh blesstip`: regels "target now: …" en "the key runs: /cast [@mouseover,help,nodead] …; [@target,help,nodead] …".
+- [x] ✅ (Rob 5 dec via Sparring 05-12: *"paladin testen zijn afgewerkt en goed gekeurd"*) Niemand onder de muis en geen vriendelijk doelwit: de knop doet niets (geen zegen op jezelf).  📝 Rob in het spel, 01-12-2026: ik denk dat ik dit op mijn paladin moet testen ?!?
+- [x] ✅ (Rob 5 dec, zie boven; screenshot /mh blesstip: smart button ON, mouseover WARRIOR → might) `/mh blesstip`: regels "target now: …" en "the key runs: /cast [@mouseover,help,nodead] …; [@target,help,nodead] …".
       Typ het met een speler geselecteerd. Screenshot.
-- [ ] In een gevecht: de knop werkt met de laatste keuze van vóór het gevecht (MH kan hem dan niet bijwerken).
+- [x] ✅ (Rob 5 dec, zie boven) In een gevecht: de knop werkt met de laatste keuze van vóór het gevecht (MH kan hem dan niet bijwerken).
 - [x] ✅ (Rob in het spel, Forever, 21 nov: eerst ❌ na 5213ee8, na reparatie 2 (71521af) werkt het; *"Oh, dat is
       dynamisch. Dat is tof zeg."*) MH schrijft de /cast-regel IN de macro "MH Smart Bless" zelf; je toets/muisknop met de
       macro geeft de zegen. Macrovenster toont de regel (62/255 tekens).
-- [ ] Geen doelwit en niemand onder de muis: chatregel "MH Smart Bless: no friendly player …".
-- [ ] `/mh blesstip`: regel "macro "MH Smart Bless" now: #showtooltip | /cast …".
+- [x] ✅ (Rob 5 dec, screenshot: "MH slimme zegen: geen vriendelijke speler onder je muis of als je doelwit.") Geen doelwit en niemand onder de muis: chatregel "MH Smart Bless: no friendly player …".
+- [x] ✅ (Rob 5 dec, screenshot: macro "/cast [@mouseover,help,nodead] Blessing of Might", written 08:28:07) `/mh blesstip`: regel "macro "MH Smart Bless" now: #showtooltip | /cast …".
 
 ## 🛩️ 21 nov — Forever: welke zeppelin bij een toren met twee platforms
 

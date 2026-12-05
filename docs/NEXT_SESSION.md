@@ -36,6 +36,10 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    Diagnose bestaat al: `/mh blesstip`. Nog open (TESTLIJST 21 nov): geen doelwit = niets, `/mh blesstip`-regels, in een
    gevecht de laatste keuze, de chatregel. Bijvangst: Ima-Magieman (mage) heeft nog een oude "MH Smart Bless" met
    "/click MidnightHelperSmartBless" (doet niets; MH werkt hem niet bij voor een niet-paladin). Niet aangeraakt.
+   ✅ **Rest-tests gedaan** (Rob via Sparring 05-12: *"paladin testen zijn afgewerkt en goed gekeurd"*, 2 screenshots:
+   `/mh blesstip` met "mouseover WARRIOR → might", macro "/cast [@mouseover,help,nodead] Blessing of Might", en de
+   chatregel "geen vriendelijke speler"). TESTLIJST 21 nov afgevinkt. Bijvangst gerepareerd: in de `/mh blesstip`-tabel
+   heetten Warrior én Warlock "WAR"; Warlock is nu "WLK" (alleen diagnose, ForeverBlessTip.lua). Wacht op niets.
 
 ## ▶▶▶ VOOR MORGEN (4 dec) — eerst doen
 

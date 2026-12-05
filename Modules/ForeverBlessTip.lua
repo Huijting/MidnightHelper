@@ -444,7 +444,9 @@ function ns.ForeverBlessTipSlash(arg)
 	local t = {}
 	for c, d in pairs(DEFAULT) do
 		local own = ns.db.foreverBlessTable and ns.db.foreverBlessTable[c]
-		t[#t + 1] = c:sub(1, 3) .. "=" .. (own and (own .. "*") or d)
+		-- 5 Dec 2026 (Rob's screenshot via Sparring 05-12): WARRIOR and WARLOCK both read "WAR"; Warlock is "WLK" now.
+		local abbr = (c == "WARLOCK") and "WLK" or c:sub(1, 3)
+		t[#t + 1] = abbr .. "=" .. (own and (own .. "*") or d)
 	end
 	table.sort(t)
 	print("  table (* = yours): " .. table.concat(t, " "))
