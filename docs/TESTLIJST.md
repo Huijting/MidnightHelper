@@ -37,6 +37,8 @@ Geen nieuw bestand en geen toc-wijziging, dus een `/reload` is genoeg (geen hers
 ze maken de addon lichter of zuiniger. Test vooral dat alles nog werkt zoals altijd.
 
 - [ ] **Na `/reload`: geen rode foutmelding** (BugGrabber leeg). Waar: meteen na het laden, in Midnight en in Forever.
+  ✅ Forever gezien (Rob via Sparring 05-12, 5 dec: *"forever reload gedaan geen errors, ik log nu in in midnight"*).
+  Midnight volgt nog.
 - [ ] **Delve: de lijst met delve-spullen en de coach doen het nog.** Waar: in een delve. Wat je ziet: de popup met
   spullen en de coach-regels komen zoals altijd (ze kijken nu 4× per seconde i.p.v. elk beeldje; je merkt geen verschil).
 - [ ] **Reispopup met de Hearthstone (verkeerde zone voor een delve) in een gevecht + Escape.** Wat je ziet: Escape sluit
