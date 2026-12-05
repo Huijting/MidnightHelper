@@ -17,7 +17,8 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 5 dec (Bouwchat 05-12) — de stand
 
-0. 🚀 **RELEASE 5.18.0** (Rob via Sparring 05-12, letterlijk: *"Go"*). Tag v5.18.0; CF-uitslag in `docs/SITE_SEIN.md`.
+0. 🚀 **RELEASE 5.18.0** (Rob via Sparring 05-12, letterlijk: *"Go"*). Tag v5.18.0 op 8c79697, run 47517687817 groen;
+   staat op CurseForge (GEMETEN): 10057927 (Midnight) + 10057968 (Forever), beide goedgekeurd.
    Eerlijk over de controleronde: ronde A (mh-research-a, Sonnet) vond de 3 hotfix-teksten goed in alle 7 talen, GEMETEN
    met Blizzards hotfix-pagina en wago DB2 build 71309. Ronde B (Opus) is NIET afgerond (gestopt door Rob of de app);
    Rob gaf daarna toch zijn go. Vlak vóór de tag: Strider Kick "cooldown 8 seconds" weg in alle talen (ForeverHowToPlay.lua

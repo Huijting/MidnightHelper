@@ -29,8 +29,9 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 ---
 
 ## 5 dec 2026 — RELEASE 5.18.0 (Forever: leeg vakje in een vorm, Doe dit nu blijft staan in een gevecht, hotfix-teksten; lichter laden)
-- Tag + commit:   v5.18.0 / (hash volgt na de push)
-- Status:         getagd
+- Tag + commit:   v5.18.0 / 8c79697, run 47517687817 groen
+- Status:         staat op CurseForge (GEMETEN, CF-API 5 dec): 10057927 MidnightHelper-v5.18.0.zip (12.0.7-12.1.7),
+                  10057968 MidnightHelper-v5.18.0-forever.zip (1.60.1), beide status 4 (goedgekeurd), release
 - Mag op de site: ja zodra "staat op CurseForge" (Rob via Sparring 05-12: "Go"). Nieuws: `docs/CURSEFORGE_5.18.0.md`
                   (= `RELEASE_NOTES.md`). Cijferstrook: versie 5.18.0, datum 5 dec 2026. Toc gewijzigd: HERSTART nodig.
 - Speler ziet:    Forever: een toets die in je vorm niets doet (Bear, Cat, Stealth, een stance) toont een leeg vakje
