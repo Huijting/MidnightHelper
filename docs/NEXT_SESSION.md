@@ -24,7 +24,14 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    Rob gaf daarna toch zijn go. Vlak vóór de tag: Strider Kick "cooldown 8 seconds" weg in alle talen (ForeverHowToPlay.lua
    :909 + 7 locales; check_drift en class_check schoon, 0 FOUT). Gather-seed opnieuw gebouwd (110 plekken). Release-tekst:
    alleen spelersdingen; de stille kamer-meter bewust niet genoemd. Geen beta-alinea (praktijk sinds 5.1.0, GEMETEN).
-   Toc gewijzigd → herstart nodig (staat in de notes). Volgende klus: tooltips in "Zo speel je" (IDEEEN, 5 dec).
+   Toc gewijzigd → herstart nodig (staat in de notes).
+0b. 🔁 **Tooltips in "Zo speel je" GEBOUWD** (Rob via Sparring 05-12: *"Go"*). `LinkSpells` in ForeverHowToPlay.lua maakt
+   van elke spellnaam (clientnaam + Engels, hele woorden, langste eerst, nooit in opmaak/bestaande link) een spell-link;
+   blauw buiten een kleur, alleen link binnen goud; id = hoogste bekende rang. Gehaakt in ForeverOverview FillPlayPage
+   (ns.ForeverHookLinks op body.child) en het oude venster. Diagnose `/mh howtolinks` (Core.lua, CommandList
+   unlisted). GEMETEN offline (scratch linktest, enUS, 9 classes): 2293 links, 0 opmaakfouten, 6/6 losse gevallen.
+   NIET gemeten: niet-Engelse clients (de offline stub kent alleen Engelse namen). Wacht op test: TESTLIJST "5 dec (na
+   5.18.0)".
 1. 🔁 **Drie Forever-teksten gerepareerd na de hotfix van 4 dec** (Rob via Sparring 05-12, letterlijk: *"3 teksten  opzoeken
    en evt repareren,"*). Bron: CONTENT_WATCH 2026-12-05 (de Blizzard-tekst is niet door de bouwchat zelf gelezen).
    Lone Wolf 20→15% (ForeverHowToPlay.lua:871 + 7 locales; GEMETEN met grep: elke regel nagekeken); FDG_BMAW_5_D3

@@ -1706,6 +1706,23 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		end
 		return
 	end
+	-- /mh howtolinks — Forever: how many spell names the last How you play fill made into links, and which (5 Dec 2026).
+	if msg == "howtolinks" then
+		local P = ("|cffffcc00%s|r "):format(ns:L("PRINT_PREFIX"))
+		if not ns.ForeverHowToLinkLast then
+			print(P .. "the How you play links are for WoW Forever.")
+			return
+		end
+		local linked, names, list, full = ns.ForeverHowToLinkLast()
+		print(P .. ("How you play links: %d place(s) linked in the last fill, %d distinct spell(s), out of %d names looked for%s."):format(
+			linked, #list, names, full == false and " (some client names not loaded yet: English names used, built again next fill)" or ""))
+		if names == 0 then
+			print(P .. "No fill yet: open the overview, How you play, then run this again.")
+		elseif #list > 0 then
+			print(P .. table.concat(list, ", "))
+		end
+		return
+	end
 	-- /mh healbtn — Forever Druid: what the secure C-heal button holds (ForeverBlock.lua HealButton, 4 Dec 2026).
 	if msg == "healbtn" then
 		if ns.ForeverHealButtonReport then

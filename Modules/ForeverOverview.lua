@@ -3462,6 +3462,16 @@ local function FillPlayPage(f)
 	local cname = ns.ForeverClassName and ns.ForeverClassName(token) or token
 	body.label:SetText(ns:L("FOV_LABEL_PLAY_FMT"):format(cname:upper()) .. (curLabel and ("  ·  " .. curLabel:upper()) or ""))
 	-- Lay the sections out one under the other; widths are fixed, so the heights are right at once.
+	-- 5 Dec 2026: spell names are the game's spell links (ns.ForeverHowToLinkSpells); hover = the game's tooltip.
+	if ns.ForeverHookLinks then
+		ns.ForeverHookLinks(body.child)
+	end
+	if ns.ForeverHowToLinkBegin then
+		ns.ForeverHowToLinkBegin()
+	end
+	local Link = ns.ForeverHowToLinkSpells or function(t)
+		return t
+	end
 	local y = 4
 	local tocItems = {}
 	for i, sec in ipairs(secs) do
@@ -3480,7 +3490,8 @@ local function FillPlayPage(f)
 		s.text:SetPoint("TOPLEFT", body.child, "TOPLEFT", 6, -y)
 		local col = (sec.kind == "note" or sec.kind == "folded") and A.dim or A.text
 		s.text:SetTextColor(col[1], col[2], col[3])
-		s.text:SetText(S.Format(sec.body or ""))
+		local okL, linked = pcall(Link, S.Format(sec.body or ""))
+		s.text:SetText(okL and linked or S.Format(sec.body or ""))
 		s.text:Show()
 		y = y + (s.text:GetStringHeight() or 0) + 18
 	end

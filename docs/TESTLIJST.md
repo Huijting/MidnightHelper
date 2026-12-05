@@ -35,6 +35,20 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 5 dec (na 5.18.0) — FOREVER: tooltip op de spellnamen in "Zo speel je" (`/reload`)
+
+Waar: Forever, het overzicht (`/mh play`, of het tabblad "Zo speel je"), elk tabblad.
+- [ ] **Spellnamen zijn lichtblauw.** In de tekst staan de spellnamen nu lichtblauw (zoals een link in de chat). Een
+  vetgedrukte (gouden) naam blijft goud. Wat je ziet: verder dezelfde tekst, niets verschoven.
+- [ ] **Muis op een blauwe (of gouden) spellnaam:** de tooltip van het spel zelf, met de rang die jij kent (kent je
+  character hem nog niet: de eerste rang). Muis eraf: de tooltip gaat weg.
+- [ ] **Shift-klik op een spellnaam** met de chat open: de spell-link komt in je chatregel.
+- [ ] **Een naam IN een ander woord wordt niet blauw** (bijv. "Heal" in "Healing Touch" is één link: Healing Touch).
+- [ ] **Andere taal (als je een niet-Engelse client hebt):** de namen zoals jouw client ze noemt worden blauw. ⚠️ Een
+  verbogen vorm (Russisch, of een Duits woord met een andere uitgang) wordt NIET blauw; dat is zo gebouwd.
+- [ ] **`/mh howtolinks`** (na het openen van "Zo speel je"): in de chat hoeveel plekken een link kregen en welke spells.
+  Buiten het spel getest (alle 9 classes, Engels): 2293 links, 0 fouten in de opmaak.
+
 ## 5 dec (code-doorlichting C1) — Forever-bestanden alleen nog in de Forever-toc — 🔴 spel HELEMAAL herstarten
 
 🔴 **Een `/reload` is hier NIET genoeg.** De toc is veranderd: sluit WoW helemaal af en start opnieuw. Doe dat in

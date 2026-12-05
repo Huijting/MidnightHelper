@@ -2042,6 +2042,206 @@ local function NotYetLine(token, english)
 	return GREY_NOTE .. ns:L("FHOWTO_NOTYET_FMT"):format(table.concat(out, ", ")) .. "|r"
 end
 
+--------------------------------------------------------------------------------
+-- 5 Dec 2026 (Rob via Sparring 05-12, letterlijk: "Go", on "Tooltips in "Zo speel je" daarna, als nieuwe klus"; the gap in
+-- IDEEEN "Tooltips van het spel overal", 19 Nov): every spell name in the How you play text becomes the game's spell
+-- link, so hovering it shows the game's own tooltip (the page hooks its links with ns.ForeverHookLinks, shift-click =
+-- chat). Names: the client's own (the texts are written with them) plus the English table name, whole words only,
+-- longest first ("Lesser Heal" before "Heal"), never inside markup or an existing link. Outside a colour run the name
+-- gets the link blue; inside one (a **bold** name, a grey note) only the link, so its colour stays. The id: the highest
+-- rank this character knows, else the first. Last result: ns.ForeverHowToLinkLast() (`/mh howtolinks`).
+--------------------------------------------------------------------------------
+local linkNames, linkNamesFull
+local linkLast = { linked = 0, names = 0, distinct = {} }
+
+local function LinkNames()
+	if linkNames and linkNamesFull then
+		return linkNames
+	end
+	local english = (GetLocale and GetLocale() or "enUS") == "enUS"
+	local seen, list, full = {}, {}, true
+	for en, ids in pairs(ns.FOREVER_SPELL_IDS or {}) do
+		local client = ClientName(en)
+		if client == en and not english then
+			full = false -- no client name yet: build again next time
+		end
+		for _, n in ipairs({ client, en }) do
+			if type(n) == "string" and #n >= 3 and not seen[n] then
+				seen[n] = true
+				list[#list + 1] = { n, ids }
+			end
+		end
+	end
+	table.sort(list, function(a, b)
+		if #a[1] ~= #b[1] then
+			return #a[1] > #b[1]
+		end
+		return a[1] < b[1]
+	end)
+	linkNames, linkNamesFull = list, full
+	return list
+end
+
+--- Is there a letter (Latin, Latin-1/Extended, Greek, Cyrillic) or digit at byte `pos`? `back`: pos is the LAST byte of
+--- the character before a name (walk back to its lead byte).
+local function LetterAt(text, pos, back)
+	local b = text:byte(pos)
+	if not b then
+		return false
+	end
+	if b < 0x80 then
+		return string.char(b):find("%w") ~= nil
+	end
+	if back then
+		while b and b >= 0x80 and b < 0xC0 and pos > 1 do
+			pos = pos - 1
+			b = text:byte(pos)
+		end
+	end
+	local cp
+	if b >= 0xC0 and b < 0xE0 then
+		local b2 = text:byte(pos + 1) or 0x80
+		cp = (b - 0xC0) * 64 + (b2 - 0x80)
+	else
+		return false -- 3- and 4-byte characters here are punctuation (—, “, ”, …, «, nbsp come as 2-byte, checked below)
+	end
+	if cp == 0xA0 or cp == 0xAB or cp == 0xBB or cp == 0xD7 or cp == 0xF7 then
+		return false
+	end
+	return (cp >= 0xC0 and cp <= 0x24F) or (cp >= 0x370 and cp <= 0x52F)
+end
+
+--- The markup in `text`: protected spans { s, e } (colour codes, links, textures, |n, ||) and the colour depth after
+--- each colour code { pos, depth }.
+local function Markup(text)
+	local spans, depthAt, depth = {}, {}, 0
+	local i = 1
+	while true do
+		local p = text:find("|", i, true)
+		if not p then
+			break
+		end
+		local c = text:sub(p + 1, p + 1)
+		local e = p
+		if c == "c" then
+			e = p + 9
+			depth = depth + 1
+			depthAt[#depthAt + 1] = { p, depth }
+		elseif c == "r" then
+			e = p + 1
+			depth = math.max(0, depth - 1)
+			depthAt[#depthAt + 1] = { p, depth }
+		elseif c == "H" then
+			local _, e1 = text:find("|h", p + 2, true)
+			local _, e2 = e1 and text:find("|h", e1 + 1, true)
+			e = e2 or #text
+		elseif c == "T" or c == "A" then
+			local _, e1 = text:find("|" .. c:lower(), p + 2, true)
+			e = e1 or #text
+		elseif c == "n" or c == "|" then
+			e = p + 1
+		end
+		spans[#spans + 1] = { p, e }
+		i = e + 1
+	end
+	return spans, depthAt
+end
+
+local function BestId(ids)
+	for k = #ids, 1, -1 do
+		local id = ids[k]
+		if IsPlayerSpell and select(2, pcall(IsPlayerSpell, id)) == true then
+			return id
+		end
+		if IsSpellKnown and select(2, pcall(IsSpellKnown, id)) == true then
+			return id
+		end
+	end
+	return ids[1]
+end
+
+local function LinkSpells(text)
+	if type(text) ~= "string" or text == "" or not ns.FOREVER_SPELL_IDS then
+		return text
+	end
+	local spans, depthAt = Markup(text)
+	-- Markup right before or after a name is a border too ("|cffffd100Heroic Strike|r": the 0 is no letter of the name).
+	local spanEnd, spanStart = {}, {}
+	for _, sp in ipairs(spans) do
+		spanEnd[sp[2]], spanStart[sp[1]] = true, true
+	end
+	local claims = {}
+	local function Free(s, e)
+		for _, sp in ipairs(spans) do
+			if s <= sp[2] and e >= sp[1] then
+				return false
+			end
+		end
+		for _, c in ipairs(claims) do
+			if s <= c[2] and e >= c[1] then
+				return false
+			end
+		end
+		return true
+	end
+	for _, entry in ipairs(LinkNames()) do
+		local name = entry[1]
+		local from = 1
+		while true do
+			local s, e = text:find(name, from, true)
+			if not s then
+				break
+			end
+			if (spanEnd[s - 1] or not LetterAt(text, s - 1, true)) and (spanStart[e + 1] or not LetterAt(text, e + 1))
+				and Free(s, e) then
+				claims[#claims + 1] = { s, e, entry }
+			end
+			from = e + 1
+		end
+	end
+	linkLast.names = #LinkNames()
+	if #claims == 0 then
+		return text
+	end
+	table.sort(claims, function(a, b)
+		return a[1] < b[1]
+	end)
+	local out, pos, d, di = {}, 1, 0, 1
+	local idOf = {}
+	for _, c in ipairs(claims) do
+		while depthAt[di] and depthAt[di][1] < c[1] do
+			d = depthAt[di][2]
+			di = di + 1
+		end
+		local name, ids = c[3][1], c[3][2]
+		idOf[name] = idOf[name] or BestId(ids)
+		local link = ("|Hspell:%d|h%s|h"):format(idOf[name], text:sub(c[1], c[2]))
+		out[#out + 1] = text:sub(pos, c[1] - 1)
+		out[#out + 1] = d == 0 and ("|cff71d5ff" .. link .. "|r") or link
+		pos = c[2] + 1
+		linkLast.distinct[name] = true
+	end
+	out[#out + 1] = text:sub(pos)
+	linkLast.linked = linkLast.linked + #claims
+	return table.concat(out)
+end
+ns.ForeverHowToLinkSpells = LinkSpells
+
+--- A page fill starts: count from zero (the page links section by section).
+function ns.ForeverHowToLinkBegin()
+	linkLast.linked, linkLast.distinct = 0, {}
+end
+
+--- For `/mh howtolinks`: how many names the last fill linked, out of how many it looked for, and which.
+function ns.ForeverHowToLinkLast()
+	local list = {}
+	for n in pairs(linkLast.distinct) do
+		list[#list + 1] = n
+	end
+	table.sort(list)
+	return linkLast.linked, linkLast.names, list, linkNamesFull
+end
+
 --- The English "Simple order" text of a class section, or nil for any other section.
 local function OrderPart(title, body)
 	if type(title) == "string" and title:find("^Simple order") then
@@ -4712,8 +4912,12 @@ local function Body(token)
 	if wt then
 		plan = (plan and (plan .. "\n\n") or "") .. HEAD .. wt .. "|r\n" .. Format(wb)
 	end
-	return (block and (block .. "\n\n") or "") .. (plan and (plan .. "\n\n") or "") .. (roles and (roles .. "\n\n") or "")
+	local text = (block and (block .. "\n\n") or "") .. (plan and (plan .. "\n\n") or "") .. (roles and (roles .. "\n\n") or "")
 		.. (cq and (cq .. "\n\n") or "") .. TextFor(token)
+	-- 5 Dec 2026: spell names as the game's spell links (LinkSpells); the window hooks them in Build.
+	linkLast.linked, linkLast.distinct = 0, {}
+	local okL, linked = pcall(LinkSpells, text)
+	return okL and linked or text
 end
 
 local function Show(token)
@@ -4803,6 +5007,9 @@ local function Build()
 	body:SetJustifyH("LEFT")
 	body:SetSpacing(3)
 	f.scroll, f.child, f.body = scroll, child, body
+	if ns.ForeverHookLinks then -- 5 Dec 2026: hover a spell name = the game's tooltip
+		ns.ForeverHookLinks(child)
+	end
 
 	if ns.RegisterMidnightDialogPopup then
 		ns.RegisterMidnightDialogPopup(f)
