@@ -2,6 +2,24 @@
 
 All notable changes to this project are documented in this file.
 
+## 5.18.0
+
+📌 **2026-12-05, RELEASE (Rob via Sparring 05-12, letterlijk: "Go"; gewone release, geen beta).** Commits
+v5.17.1..HEAD + deze release-commit. In-game: CHANGELOG_5180_1 t/m _4. `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.18.0.md`
+(byte-gelijk). Toc gewijzigd (106 Forever-bestanden alleen nog in `MidnightHelper_Camelot.toc`) → herstart nodig.
+Controleronde: ronde A (mh-research-a, Sonnet) vond de 3 hotfix-teksten goed in alle 7 talen, GEMETEN tegen Blizzards
+hotfix-pagina en wago DB2 build 71309. Ronde B (Opus) is NIET afgerond (gestopt); Rob gaf daarna toch zijn go. Vlak vóór
+de tag: Strider Kick "cooldown 8 seconds" weg in alle talen (niet meer te meten na de hotfix).
+
+- **Forever toetsblok:** leeg vakje op een toets die in je vorm niets doet (409d734).
+- **Forever Doe dit nu:** blijft staan in een gevecht, instelling standaard aan (209e915).
+- **Forever teksten na de hotfix van 4 dec:** Lone Wolf 15%, Strider Kick deelt cooldown met Aimed Shot/Multi-Shot,
+  Elder Bloodmane-regel weg (1be9a22).
+- **Code-doorlichting 5 dec (149a876, ad4e9ee, 081276a):** Escape in een gevecht zonder fout bij reisvensters; lichter
+  laden (throttles, minder UNIT_AURA, C1: Forever-bestanden alleen in de Forever-toc, lint [34]); chatregel als het
+  opslaan van toetsen/macro's mislukt; veiligere schema-migraties.
+- Gather-seed opnieuw gebouwd (110 plekken op 4 kaarten).
+
 ## 5.17.1
 
 📌 **2026-12-04, RELEASE (Rob via Sparring 04-12, letterlijk: "Ja, go voor 5.17.1" en "Nu een go voor de 5.17.1."; gewone

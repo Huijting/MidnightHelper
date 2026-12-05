@@ -1587,6 +1587,9 @@ lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met d
   Daarna: Midnight (achievements, rares, reisplanner), dan de staart in groepjes.
 - Midnight 19 nov: reisplanner-knop GEBOUWD; achievements bewust zo gelaten (de spel-tooltip kleurt meta-onderdelen
   fout groen, onze eigen is eerlijk); rares hebben al een eigen tooltip + 3D-voorbeeld. Staart: na een ja.
+- 5 dec, NIEUWE KLUS: tooltips op de spellnamen in "Zo speel je" (How you play; Forever, alle classes, alle talen).
+  Rob via Sparring 05-12, letterlijk: *"Go"*, op het voorstel "Tooltips in "Zo speel je" daarna, als nieuwe klus". Dat is
+  het gat in dit item. Status: Ja — begint pas na release 5.18.0.
 
 ### Forever: het overzicht wordt hét MH voor Forever (7 tabs + tandwiel)
 - Bron: Rob 17 nov (via Sparring 17-11), letterlijk: *"hoe gaan we de rest van onze Midnight helpen, in ieder geval voor

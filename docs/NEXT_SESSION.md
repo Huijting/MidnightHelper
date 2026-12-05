@@ -17,6 +17,13 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 5 dec (Bouwchat 05-12) — de stand
 
+0. 🚀 **RELEASE 5.18.0** (Rob via Sparring 05-12, letterlijk: *"Go"*). Tag v5.18.0; CF-uitslag in `docs/SITE_SEIN.md`.
+   Eerlijk over de controleronde: ronde A (mh-research-a, Sonnet) vond de 3 hotfix-teksten goed in alle 7 talen, GEMETEN
+   met Blizzards hotfix-pagina en wago DB2 build 71309. Ronde B (Opus) is NIET afgerond (gestopt door Rob of de app);
+   Rob gaf daarna toch zijn go. Vlak vóór de tag: Strider Kick "cooldown 8 seconds" weg in alle talen (ForeverHowToPlay.lua
+   :909 + 7 locales; check_drift en class_check schoon, 0 FOUT). Gather-seed opnieuw gebouwd (110 plekken). Release-tekst:
+   alleen spelersdingen; de stille kamer-meter bewust niet genoemd. Geen beta-alinea (praktijk sinds 5.1.0, GEMETEN).
+   Toc gewijzigd → herstart nodig (staat in de notes). Volgende klus: tooltips in "Zo speel je" (IDEEEN, 5 dec).
 1. 🔁 **Drie Forever-teksten gerepareerd na de hotfix van 4 dec** (Rob via Sparring 05-12, letterlijk: *"3 teksten  opzoeken
    en evt repareren,"*). Bron: CONTENT_WATCH 2026-12-05 (de Blizzard-tekst is niet door de bouwchat zelf gelezen).
    Lone Wolf 20→15% (ForeverHowToPlay.lua:871 + 7 locales; GEMETEN met grep: elke regel nagekeken); FDG_BMAW_5_D3

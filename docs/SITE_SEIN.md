@@ -28,6 +28,19 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 5 dec 2026 — RELEASE 5.18.0 (Forever: leeg vakje in een vorm, Doe dit nu blijft staan in een gevecht, hotfix-teksten; lichter laden)
+- Tag + commit:   v5.18.0 / (hash volgt na de push)
+- Status:         getagd
+- Mag op de site: ja zodra "staat op CurseForge" (Rob via Sparring 05-12: "Go"). Nieuws: `docs/CURSEFORGE_5.18.0.md`
+                  (= `RELEASE_NOTES.md`). Cijferstrook: versie 5.18.0, datum 5 dec 2026. Toc gewijzigd: HERSTART nodig.
+- Speler ziet:    Forever: een toets die in je vorm niets doet (Bear, Cat, Stealth, een stance) toont een leeg vakje
+                  *(getest door Rob)*; "Doe dit nu" blijft staan in een gevecht *(getest door Rob)*; Lone Wolf 15%,
+                  Strider Kick deelt cooldown met Aimed Shot/Multi-Shot, Elder Bloodmane-regel weg. Iedereen: Escape in
+                  een gevecht zonder fout bij reisvensters; lichter laden; chatregel als toetsen niet bewaard zijn.
+- Knoplabels:     FDONOW_KEEP_COMBAT, SET_FOREVER_DONOW_COMBAT_TITLE
+- Commando's:     geen nieuwe
+- Spel:           allebei (meeste punten Forever)
+
 ## 4 dec 2026 — RELEASE 5.17.1 (Forever: rol-knoppen op What to press, betere Order now, wapens, Druid C in een gevecht)
 - Tag + commit:   v5.17.1 / b67ecad, run 47408634047 groen
 - Status:         staat op CurseForge (GEMETEN, CF-API 4 dec): 10042441 MidnightHelper-v5.17.1.zip (12.0.7-12.1.7),

@@ -4295,6 +4295,11 @@ ns._mhLocales.enUS = {
 	CHANGELOG_5170_2 = "Midnight, In the game now: the December events with their dates, a short Talebound explanation, and a warning with how to back up your settings (some players lose Edit Mode layouts, keybinds and macros since 12.1.7).",
 	CHANGELOG_5170_3 = "Forever: Which weapon? explains for every class what a new weapon type means. How to play has more When needed tips (Cold Snap, Seal of Wisdom, Curse of the Elements, Dampen Magic, Shaman cleansing totems and more).",
 	CHANGELOG_5170_4 = "Forever: Skill up shows roughly what buying the rest of your ingredients costs.",
+	-- 5.18.0, 5 Dec 2026 (Rob via Sparring 05-12: "Go"). Player things only.
+	CHANGELOG_5180_1 = "Forever, key block: a key that does nothing in your form (Bear, Cat, Stealth, a stance) shows an empty square; the spell comes back when you leave the form.",
+	CHANGELOG_5180_2 = "Forever: \"Do this now\" stays open in a fight (on by default; switch it off with \"Keep it up in a fight\" on the cog of the window).",
+	CHANGELOG_5180_3 = "Forever: How you play follows Blizzard's 4 Dec hotfix (Lone Wolf 15%, Strider Kick shares a cooldown with Aimed Shot and Multi-Shot) and the Blackmaw Hold boss guide too.",
+	CHANGELOG_5180_4 = "Escape in a fight no longer gives an error on the travel windows; MH loads lighter and does less work in the background; a chat line tells you when the game did not save your keys.",
 	-- 5.17.1, 4 Dec 2026 (Rob via Sparring 04-12: "Ja, go voor 5.17.1"). Player things only.
 	CHANGELOG_5171_1 = "Forever, What to press: Druid, Priest, Paladin and Shaman get role buttons at the top of the panel (switch them off on the Keys & macros tab).",
 	CHANGELOG_5171_2 = "Forever, Order now: Backstab right before Sinister Strike (only with a dagger), Shred before Claw; situation spells such as Scorch, Rupture and Ferocious Bite get their own line below the row.",
