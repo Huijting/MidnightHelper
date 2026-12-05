@@ -1346,8 +1346,9 @@ local function FreeKeys(list)
 			end
 		end
 	end
-	if n > 0 and SaveBindings and GetCurrentBindingSet then
-		pcall(SaveBindings, GetCurrentBindingSet())
+	if n > 0 and SaveBindings and GetCurrentBindingSet and not pcall(SaveBindings, GetCurrentBindingSet()) then
+		-- 5 Dec 2026 (code review A7): say it when the game would not save them.
+		print(PREFIX .. "the game did not save the keys; they work until you log out.")
 	end
 	return n
 end
@@ -1371,8 +1372,8 @@ local function UndoFreedKeys()
 		end
 	end
 	ns.db.foreverFreedKeys = nil
-	if SaveBindings and GetCurrentBindingSet then
-		pcall(SaveBindings, GetCurrentBindingSet())
+	if SaveBindings and GetCurrentBindingSet and not pcall(SaveBindings, GetCurrentBindingSet()) then
+		print(PREFIX .. "the game did not save the keys; they work until you log out.")
 	end
 	print(PREFIX .. ns:L("FMAC_KEY_UNDONE_FMT"):format(n))
 end

@@ -1024,7 +1024,7 @@ local throttle = 0
 local ev = CreateFrame("Frame")
 ev:RegisterEvent("PLAYER_ENTERING_WORLD")
 ev:RegisterEvent("PLAYER_LOGIN")
-ev:RegisterEvent("UNIT_AURA")
+-- UNIT_AURA: see SyncAuraEvents below (5 Dec 2026, code review B4).
 ev:RegisterEvent("SPELLS_CHANGED")
 -- pcall: this file also loads in WoW Forever (8 Nov 2026), and an event that client does not know throws
 -- "Attempt to register unknown event" (the 8 Aug 2026 LEARNED_SPELL_IN_TAB lesson). Not measured which ones it lacks.
@@ -1090,7 +1090,38 @@ demonEv:SetScript("OnEvent", function(_, _, _, _, spellID)
 	end
 end)
 
+--- 5 Dec 2026 (code review B4): UNIT_AURA for EVERY unit (each nameplate, each pet) woke this file up all fight
+--- long, only to throw most of it away below. Solo and in a 5-man it now listens to exactly player + party1-4
+--- (RegisterUnitEvent takes two units per call, so three small frames, as in PartyTargets). In a raid the 40 raid
+--- units do not fit that way, so there it keeps the old all-units event with the filter below.
+local auraUnitFrames = {}
+for i, units in ipairs({ { "player" }, { "party1", "party2" }, { "party3", "party4" } }) do
+	local af = CreateFrame("Frame")
+	af:RegisterUnitEvent("UNIT_AURA", units[1], units[2])
+	af:SetScript("OnEvent", function()
+		ScheduleUpdate()
+	end)
+	auraUnitFrames[i] = af
+end
+local auraAllUnits = false
+local function SyncAuraEvents()
+	local raid = IsInRaid and IsInRaid() or false
+	if raid == auraAllUnits then
+		return
+	end
+	auraAllUnits = raid
+	if raid then
+		ev:RegisterEvent("UNIT_AURA")
+	else
+		ev:UnregisterEvent("UNIT_AURA")
+	end
+end
+SyncAuraEvents()
+
 ev:SetScript("OnEvent", function(_, event, unit)
+	if event == "GROUP_ROSTER_UPDATE" or event == "PLAYER_ENTERING_WORLD" then
+		SyncAuraEvents()
+	end
 	if event == "UNIT_PET" then
 		if unit and unit ~= "player" then
 			return

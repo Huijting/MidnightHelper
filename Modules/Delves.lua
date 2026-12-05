@@ -4265,7 +4265,8 @@ travelPopup:SetPoint("CENTER")
 travelPopup:SetFrameStrata("TOOLTIP")
 travelPopup:Hide()
 
-tinsert(UISpecialFrames, travelPopup:GetName())
+-- 5 Dec 2026 (code review B1): it parents the secure Hearthstone button, so Escape closes it only out of combat.
+ns.EscapeCloseOutOfCombat(travelPopup)
 
 travelPopup:SetBackdrop({
 	bgFile = "Interface\\ChatFrame\\ChatFrameBackground",

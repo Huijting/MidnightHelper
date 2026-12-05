@@ -66,4 +66,6 @@ ignore:
   - "*.yml"
   - "*.exe"
   - "*.vbs"
+  # 5 Dec 2026 (code review A2): an empty placeholder file, never needed by the game.
+  - Media/.gitkeep
   # MidnightHelper_Camelot.toc (WoW Forever) ships since 5.0.0 (Rob, 7 Nov 2026); it was listed here until then.

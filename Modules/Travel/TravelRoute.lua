@@ -216,8 +216,20 @@ local function HearthFrame()
 	f:EnableMouse(true)
 	f:SetMovable(true)
 	f:RegisterForDrag("LeftButton")
-	f:SetScript("OnDragStart", f.StartMoving)
-	f:SetScript("OnDragStop", f.StopMovingOrSizing)
+	-- 5 Dec 2026 (code review B1): f parents a secure button, so in combat it is protected. Drag only out of combat,
+	-- and a drag that began before the fight finishes after it (same as FastMark's bar).
+	f:SetScript("OnDragStart", function(self)
+		if not (InCombatLockdown and InCombatLockdown()) then
+			self:StartMoving()
+		end
+	end)
+	f:SetScript("OnDragStop", function(self)
+		if InCombatLockdown and InCombatLockdown() then
+			self._mhStopPending = true
+			return
+		end
+		self:StopMovingOrSizing()
+	end)
 	f:Hide()
 	if ns.ApplyMidnightDialogBackdrop then
 		ns.ApplyMidnightDialogBackdrop(f)
@@ -225,6 +237,14 @@ local function HearthFrame()
 	if ns.RegisterMidnightDialogPopup then
 		ns.RegisterMidnightDialogPopup(f)
 	end
+	ns.EscapeCloseOutOfCombat(f) -- after RegisterMidnightDialogPopup, which adds f to the Escape list
+	f:RegisterEvent("PLAYER_REGEN_ENABLED")
+	f:HookScript("OnEvent", function(self, event)
+		if event == "PLAYER_REGEN_ENABLED" and self._mhStopPending then
+			self._mhStopPending = nil
+			self:StopMovingOrSizing()
+		end
+	end)
 	local b = CreateFrame("Button", "MidnightHelperTravelHearthBtn", f, "SecureActionButtonTemplate")
 	b:SetSize(40, 40)
 	b:SetPoint("LEFT", f, "LEFT", 14, 0)

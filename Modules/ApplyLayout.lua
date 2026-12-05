@@ -1221,8 +1221,9 @@ function ns.MH_ApplyLayout(arg)
 				n = n + 1
 			end
 		end
-		if SaveBindings and GetCurrentBindingSet then
-			pcall(SaveBindings, GetCurrentBindingSet())
+		if SaveBindings and GetCurrentBindingSet and not pcall(SaveBindings, GetCurrentBindingSet()) then
+			-- 5 Dec 2026 (code review A7): say it when the game would not save them.
+			print(("%s the game did not save the keys; they work until you log out."):format(Prefix()))
 		end
 		-- Same snapshot slot the rest of apply uses, so one undo covers everything.
 		ns.db.bindSnapshot = snap
@@ -1321,8 +1322,8 @@ function ns.MH_ApplyLayout(arg)
 			end
 		end
 
-		if SaveBindings and GetCurrentBindingSet then
-			pcall(SaveBindings, GetCurrentBindingSet())
+		if SaveBindings and GetCurrentBindingSet and not pcall(SaveBindings, GetCurrentBindingSet()) then
+			print(("%s the game did not save the keys; they work until you log out."):format(Prefix()))
 		end
 		--- And the rebuild, in the reverse order it happened: first put back what we
 		--- cleared, then walk the relocations home. Reverse order matters — a thing
@@ -1694,8 +1695,8 @@ function ns.MH_ApplyLayout(arg)
 			end
 		end
 	end
-	if SaveBindings and GetCurrentBindingSet then
-		pcall(SaveBindings, GetCurrentBindingSet())
+	if SaveBindings and GetCurrentBindingSet and not pcall(SaveBindings, GetCurrentBindingSet()) then
+		print(("%s the game did not save the keys; they work until you log out."):format(Prefix()))
 	end
 
 	print(("%s applied — |cffffffff%d|r key(s) set, |cffffffff%d|r spell(s) placed%s."):format(

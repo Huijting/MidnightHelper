@@ -1586,7 +1586,7 @@ if not ns.IS_FOREVER then
 end
 
 local ev = CreateFrame("Frame")
-ev:RegisterEvent("WEEKLY_REWARDS_UPDATE")
+ns.SafeRegisterEvent(ev, "WEEKLY_REWARDS_UPDATE") -- 5 Dec 2026 (code review A8)
 ev:RegisterEvent("QUEST_LOG_UPDATE")
 ev:RegisterEvent("PLAYER_ENTERING_WORLD")
 ev:SetScript("OnEvent", function()

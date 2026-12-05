@@ -2101,6 +2101,14 @@ eventFrame:SetScript("OnEvent", function(_, event, arg1, arg2, arg3)
 end)
 
 eventFrame:SetScript("OnUpdate", function(self, elapsed)
+	-- 5 Dec 2026 (code review A4): a 0.25 s brake before "am I in a delve?" (it was asked every frame). The time is
+	-- added up, so the 0.25 s aura timer and the 1 s timer below run as before.
+	self._gateElapsed = (self._gateElapsed or 0) + elapsed
+	if self._gateElapsed < 0.25 then
+		return
+	end
+	elapsed = self._gateElapsed
+	self._gateElapsed = 0
 	-- Do nothing when the delve popup is not relevant.
 	local inDelve = IsDelveItemsUiAllowed()
 	if (not inDelve) and (not self._mhWasInDelve) and (not (popupFrame and popupFrame:IsShown())) and (not self._auraDirty) then

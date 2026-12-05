@@ -31,6 +31,26 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 5 dec (code-doorlichting) — onderhoud, MIDNIGHT én Forever (`/reload` is genoeg)
+
+Geen nieuw bestand en geen toc-wijziging, dus een `/reload` is genoeg (geen herstart). De meeste punten zie je niet:
+ze maken de addon lichter of zuiniger. Test vooral dat alles nog werkt zoals altijd.
+
+- [ ] **Na `/reload`: geen rode foutmelding** (BugGrabber leeg). Waar: meteen na het laden, in Midnight en in Forever.
+- [ ] **Delve: de lijst met delve-spullen en de coach doen het nog.** Waar: in een delve. Wat je ziet: de popup met
+  spullen en de coach-regels komen zoals altijd (ze kijken nu 4× per seconde i.p.v. elk beeldje; je merkt geen verschil).
+- [ ] **Reispopup met de Hearthstone (verkeerde zone voor een delve) in een gevecht + Escape.** Wat je ziet: Escape sluit
+  hem NIET zolang je vecht, en er komt GEEN rode fout. Na het gevecht sluit Escape hem weer gewoon.
+- [ ] **Het venster met de Hearthstone/teleport-knop van een route (onder "Reizen") in een gevecht.** Wat je ziet:
+  slepen doet niets tijdens het gevecht en Escape sluit hem niet; GEEN rode fout. Buiten een gevecht: slepen en Escape
+  werken gewoon. Begon je te slepen vlak voor het gevecht, dan zet hij zich neer zodra het gevecht klaar is.
+- [ ] **Ontbrekende buff (Midnight), solo en in een 5-man dungeon.** Wat je ziet: de buff-melding komt en gaat zoals
+  altijd, ook voor een groepslid zonder jouw buff. ⚠️ Dit is het testpunt voor de dungeon: de melding luistert nu alleen
+  naar jou en party1-4 (in een raid nog naar iedereen). Komt de melding te laat of niet meer → meld het.
+- [ ] **De pijl van een route (bijv. een rare of een delve) wijst en verspringt zoals altijd.** Wat je ziet: geen verschil.
+- [ ] **Toetsen opslaan (indeling, balk 8, Forever-macro's) en een macro bijwerken.** Wat je ziet: gewoon zoals altijd.
+  Lukt het opslaan niet, dan staat er nu een regel in de chat ("the game did not save the keys…") i.p.v. niets.
+
 ## 5 dec (later) — FOREVER: "Doe dit nu" blijft staan in een gevecht + stille kamer-meter (`/reload`)
 
 **A. "Doe dit nu" in een gevecht** (nieuwe instelling, staat standaard AAN)

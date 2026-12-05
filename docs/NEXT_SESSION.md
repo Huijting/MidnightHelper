@@ -61,6 +61,23 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      …/SavedVariables/MidnightHelper.lua`, sleutel foreverRoomLog) en Sparring het resultaat geven. Pas daarna "Je bent in".
    - Checks: lua_syntax OK, check_drift alleen de 3 oude keys, class_check 0 FOUT, lint HARD 0 (een `and false or` van
      mij zelf eerst gerepareerd).
+7. 🔨 **Code-doorlichting** (`C:\Users\RobHu\Tools\verhuizing\code-doorlichting-2026-12-05.md`; Rob via Sparring 05-12:
+   *"begin met 1 t/m 7 …"* en *"go tot je klaar bent voor 9.59 mijn tijd voor alles"*). Wacht op test: TESTLIJST
+   "5 dec (code-doorlichting)". Geen enUS-tekst veranderd (geen check_drift nodig).
+   - Gedaan: A1 PartyTargets `local` (EnsureDispelGlow, ApplyDispelAttributes); A4 rem 1 s in DelveCoach en 0,25 s in
+     DelveItemsPopup (OnUpdate); A7 pcall-uitkomst van EditMacro (InterruptMacros) en SaveBindings (ApplyLayout ×3,
+     BarEightKeys, ForeverMacros ×2) → Engelse chatregel bij mislukken; A2 package.ps1 gelijk aan .pkgmeta (+ Media/.gitkeep
+     in beide); A8 nieuw `ns.SafeRegisterEvent` (Core.lua) in LayoutGrowth en HomeDashboard; A6 NativeArrow hergebruikt de
+     activeLead-tabel (GEMETEN: niets vergelijkt hem als tabel, alleen TargetKey/leadWorldKey-tekst; GetActiveLead geeft een
+     kopie); B1 nieuw `ns.EscapeCloseOutOfCombat` (Core.lua) voor de reispopup (Delves.lua) en het Hearthstone-venster
+     (TravelRoute.lua; daar ook slepen alleen buiten een gevecht, zoals FastMark); B2 migraties (Core.lua
+     RunSchemaMigrations): stopt bij de eerste fout, `schemaVersion` alleen tot de laatste gelukte stap, fout in
+     `db.schemaMigrationError`, bij downgrade blijft het nummer staan; B4 MissingBuff: UNIT_AURA alleen player+party1-4
+     (3 frames), in een raid het oude alle-units-event (wisselt op GROUP_ROSTER_UPDATE/PLAYER_ENTERING_WORLD).
+   - Bewust NIET veranderd: A5 InterruptScore (OnInterrupted stopt al meteen zonder `pending`; RegisterUnitEvent zou
+     vijanden op naamplaatjes missen). B5 CombatSafety: niet aangeraakt, eerst de dungeon-test van B4.
+   - OPEN (tijd op om 09:59): B8 gedeeld hulpbestand (nieuw bestand = toc = herstart), B3/B6/B7/B9/B10, en C1-C6 (C1/C4
+     raken de toc → herstart nodig; in de TESTLIJST zetten als ze gebouwd worden).
 
 ## ▶▶▶ VOOR MORGEN (4 dec) — eerst doen
 

@@ -1120,8 +1120,12 @@ local function Tick()
 	-- skip). If ns.lastTarget was transiently nil'd, we keep the previous lead.
 	local lt = ns.lastTarget
 	if lt and lt.mapID then
-		activeLead = { mapID = lt.mapID, x = lt.x, y = lt.y, name = lt.name, noTravelAdvice = lt.noTravelAdvice,
-			arriveYards = lt.arriveYards, nearKey = lt.nearKey, nearYards = lt.nearYards }
+		-- 5 Dec 2026 (code review A6): reuse the table instead of a new one every tick. Safe: nothing compares
+		-- activeLead by identity (TargetKey / leadWorldKey compare strings; GetActiveLead hands out a copy).
+		local a = activeLead or {}
+		a.mapID, a.x, a.y, a.name, a.noTravelAdvice = lt.mapID, lt.x, lt.y, lt.name, lt.noTravelAdvice
+		a.arriveYards, a.nearKey, a.nearYards = lt.arriveYards, lt.nearKey, lt.nearYards
+		activeLead = a
 	end
 
 	-- 🚌 Travel phase 4 (16 Oct 2026): rare and treasure routes no longer nil `ns.lastTarget` — the route runner points

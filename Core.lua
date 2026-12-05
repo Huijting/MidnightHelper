@@ -123,6 +123,56 @@ function ns.CanAccessText(value)
 	return type(value) == "string"
 end
 
+--- Register an event without risking a load error. A name the client does not know
+--- ("Attempt to register unknown event", LayoutGrowth's LEARNED_SPELL_IN_TAB on 12.x)
+--- then costs a silent miss instead of an error on every login.
+--- 5 Dec 2026 (code review A8). @return boolean registered
+function ns.SafeRegisterEvent(frame, event)
+	if not frame or type(event) ~= "string" then
+		return false
+	end
+	return pcall(frame.RegisterEvent, frame, event) == true
+end
+
+--- Escape closes `frame` only OUT of combat. For a window that parents a secure button: in combat it is protected,
+--- and Escape's Hide() would be blocked (ADDON_ACTION_BLOCKED). It leaves UISpecialFrames for the fight and comes
+--- back after. REGEN_DISABLED fires just before the lockdown starts, so the removal lands in time (AFGELEID).
+--- 5 Dec 2026 (code review B1). Call it AFTER anything else that adds the frame to UISpecialFrames.
+do
+	local escFrames, escWatch = {}, nil
+	local function SetEscapeList(on)
+		if type(UISpecialFrames) ~= "table" then
+			return
+		end
+		for name in pairs(escFrames) do
+			for i = #UISpecialFrames, 1, -1 do
+				if UISpecialFrames[i] == name then
+					table.remove(UISpecialFrames, i)
+				end
+			end
+			if on then
+				UISpecialFrames[#UISpecialFrames + 1] = name
+			end
+		end
+	end
+	function ns.EscapeCloseOutOfCombat(frame)
+		local name = frame and frame.GetName and frame:GetName()
+		if not name then
+			return
+		end
+		escFrames[name] = true
+		SetEscapeList(not (InCombatLockdown and InCombatLockdown()))
+		if not escWatch then
+			escWatch = CreateFrame("Frame")
+			escWatch:RegisterEvent("PLAYER_REGEN_DISABLED")
+			escWatch:RegisterEvent("PLAYER_REGEN_ENABLED")
+			escWatch:SetScript("OnEvent", function(_, event)
+				SetEscapeList(event == "PLAYER_REGEN_ENABLED")
+			end)
+		end
+	end
+end
+
 --- Load an on-demand Blizzard addon (e.g. "Blizzard_AchievementUI").
 --- 12.1 renames `UIParentLoadAddOn` to `LoadAddOnWithErrorHandling` (Warcraft Wiki,
 --- Patch 12.1.0 API changes, datamined build 68675). Every call site guarded the
@@ -382,18 +432,37 @@ local MIGRATIONS = {
 --- install (no prior data): nothing to migrate, just stamp the current version.
 local function RunSchemaMigrations(db, fresh)
 	local from = tonumber(db.schemaVersion) or 0
+	-- 5 Dec 2026 (code review B2): a DB from a NEWER version (downgrade) keeps its number, so going back up later
+	-- does not run old steps over newer data or skip a step.
+	if from > CURRENT_SCHEMA_VERSION then
+		return
+	end
 	if not fresh then
+		-- 5 Dec 2026 (code review B2): stop at the first step that fails and stamp only up to the last one that
+		-- worked; the next login tries the failed step again. The error is kept in db.schemaMigrationError
+		-- (version + message) so it can be read in the SavedVariables file instead of vanishing in a pcall.
+		local reached = from
 		for v = from + 1, CURRENT_SCHEMA_VERSION do
 			local m = MIGRATIONS[v]
 			if m then
-				pcall(m, db)
+				local ok, err = pcall(m, db)
+				if not ok then
+					db.schemaMigrationError = { version = v, err = tostring(err) }
+					break
+				end
 			end
+			reached = v
+		end
+		if reached == CURRENT_SCHEMA_VERSION then
+			db.schemaMigrationError = nil
 		end
 		-- A pre-schema DB with real data belongs to a returning player, not a
 		-- newcomer: don't let the first-run popup greet them (Modules/FirstRun.lua).
 		if from == 0 and db.firstRunSeen == nil then
 			db.firstRunSeen = true
 		end
+		db.schemaVersion = reached
+		return
 	end
 	db.schemaVersion = CURRENT_SCHEMA_VERSION
 end

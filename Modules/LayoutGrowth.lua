@@ -221,7 +221,7 @@ local f = CreateFrame("Frame")
 --- The modern name is `LEARNED_SPELL_IN_SKILL_LINE`. Anything else is tried inside a
 --- pcall so a name that vanishes in a future patch costs a silent miss rather than an
 --- error on every login.
-f:RegisterEvent("LEARNED_SPELL_IN_SKILL_LINE")
+ns.SafeRegisterEvent(f, "LEARNED_SPELL_IN_SKILL_LINE")
 f:SetScript("OnEvent", function(_, _, spellID)
 	local id = tonumber(spellID)
 	if not id then

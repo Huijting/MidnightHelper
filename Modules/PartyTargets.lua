@@ -472,7 +472,7 @@ local function PaintDispelSlot(slot)
 end
 
 --- One container per row. Created once, then rebound as the roster moves.
-function EnsureDispelGlow(i)
+local function EnsureDispelGlow(i)
 	if glows[i] or glowUnavailable or not panel then
 		return
 	end
@@ -1251,7 +1251,7 @@ function ns.PartyTargetsTargetHalfSpell()
 	return nil, nil
 end
 
-function ApplyDispelAttributes()
+local function ApplyDispelAttributes()
 	if InCombatLockdown and InCombatLockdown() then
 		return
 	end

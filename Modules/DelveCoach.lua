@@ -2376,17 +2376,20 @@ ev:SetScript("OnUpdate", function(self, elapsed)
 	if (not enabled) or (not autoShow) then
 		return
 	end
+	-- 5 Dec 2026 (code review A4): the 1 s brake first, then "am I in a delve?" (a pcall), once a second instead of
+	-- every frame. Same moment of ticking as before.
+	self._elapsed = (self._elapsed or 0) + elapsed
+	if self._elapsed < 1.0 then
+		return
+	end
+	self._elapsed = 0
 	-- Also skip ticking unless we are in a delve (or the coach is open in preview).
 	local inDelve = ns.IsDelveInstanceInProgress and ns:IsDelveInstanceInProgress() or IsDelveInProgress()
 	local previewOpen = coachFrame and coachFrame._previewMode and coachFrame:IsShown()
 	if (not inDelve) and (not previewOpen) then
 		return
 	end
-	self._elapsed = (self._elapsed or 0) + elapsed
-	if self._elapsed >= 1.0 then
-		self._elapsed = 0
-		OnDelveStateTick()
-	end
+	OnDelveStateTick()
 end)
 
 do

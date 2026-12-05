@@ -344,8 +344,9 @@ function ns.MH_PadKeysApply(confirmed)
 			end
 		end
 	end
-	if GetCurrentBindingSet then
-		pcall(SaveBindings, GetCurrentBindingSet())
+	if GetCurrentBindingSet and not pcall(SaveBindings, GetCurrentBindingSet()) then
+		-- 5 Dec 2026 (code review A7): say it when the game would not save them.
+		print(("%s the game did not save the keys; they work until you log out."):format(Prefix()))
 	end
 	ns.db = ns.db or {}
 	ns.db.bindSnapshot = snap

@@ -753,7 +753,11 @@ function ns.BuildInterruptMacrosPanel(panel)
 		if idx and idx > 0 then
 			-- The question mark, never GetMacroInfo's icon (the icon shown now; passing it back freezes #showtooltip;
 			-- measured 24 Nov 2026 on Rob's Forever Druid, same code pattern).
-			pcall(EditMacro, idx, name, "INV_MISC_QUESTIONMARK", body)
+			-- 5 Dec 2026 (code review A7): only say "made" when EditMacro really worked.
+			if not pcall(EditMacro, idx, name, "INV_MISC_QUESTIONMARK", body) then
+				print(prefix .. ns:L("MACROS_MAKE_FAILED"))
+				return
+			end
 		else
 			local _, perChar = GetNumMacros()
 			-- 2 Dec 2026: the client's real limit first (Forever: Constants.MacroConsts = 30; see ForeverBlock.lua MaxChar).

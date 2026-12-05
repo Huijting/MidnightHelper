@@ -26,7 +26,9 @@ $excludeDirs = @(".git", ".cursor", "tools", "docs", ".github", "dist", "data", 
 $xf = @(
 	".git", ".cursorrules", ".gitattributes", ".gitignore", ".luarc.json",
 	"CLAUDE.md", "README.md", "CHANGELOG.md", "RELEASE_CHECKLIST.md", "CURSEFORGE_DESCRIPTION.md",
-	"*.bat", "*.cmd", "*.ps1", "*.py", "*.exe"
+	"*.bat", "*.cmd", "*.ps1", "*.py", "*.exe",
+	# 5 Dec 2026 (code review A2): the rest of .pkgmeta's ignore list, so both zips hold the same files.
+	".pkgmeta", "RELEASE_NOTES.md", "*.yaml", "*.yml", "*.vbs", ".gitkeep"
 	# MidnightHelper_Camelot.toc (WoW Forever) ships since 5.0.0 (Rob, 7 Nov 2026); it was excluded here until then.
 )
 $args = @($src, $folder, "/E", "/NFL", "/NDL", "/NJH", "/NJS", "/nc", "/ns", "/np")

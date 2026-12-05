@@ -26,6 +26,14 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Code-doorlichting van 5 dec (onderhoud, Sparring) — ✅ JA, deels GEBOUWD 5 dec, wacht op test
+- Rob via Sparring 05-12, letterlijk: *"begin met 1 t/m 7 , we hebben nog 30 min met fable en als we eerder klaar zijn
+  ook door met de rest"* en *"go tot je klaar bent voor 9.59 mijn tijd voor alles"*. Rapport:
+  `C:\Users\RobHu\Tools\verhuizing\code-doorlichting-2026-12-05.md`.
+- Gebouwd: A1, A2, A4, A6, A7, A8, B1, B2, B4. Bewust niet: A5 (al goed), B5 (eerst dungeon-test van B4). Open: B3, B6-B10,
+  C1-C6. Details: NEXT_SESSION "5 dec" punt 7. Test: TESTLIJST "5 dec (code-doorlichting)".
+- Voor wie: N + V. Spel: M + F. Werk: middel.
+
 ### Forever "Doe dit nu" blijft staan in een gevecht (wens van Rob, 5 dec) — ✅ JA, GEBOUWD 5 dec, wacht op test
 - Rob via Sparring 05-12, letterlijk: *"beide ja en bij 2 standaard aan"*. Nieuwe instelling, standaard AAN; uit = het
   oude gedrag (weg in een gevecht, daarna terug). Op het tandwieltje van het venster, in Opties, en `/mh donow combat on|off`.
