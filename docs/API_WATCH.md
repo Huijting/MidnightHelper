@@ -13477,3 +13477,221 @@ Elke regel: `- [JJJJ-MM-DD]` + emoji + vette kop, met de code-toetsing erin
     `[2026-12-04]`-kop — ik overschrijf dus niemand. 📌 Wie na mij komt: kijk eerst of `HEAD` losgeslagen is, want
     `checkout main` alleen is hier geen veilige zet. `docs/NEXT_SESSION.md` heb ik bewust **niet** bijgewerkt: mijn
     opdracht verbiedt elk ander bestand dan dit.
+- [2026-12-05] 🔴 **Nul [MOET GEFIKST], maar wel een NIEUW BEWAKINGSMECHANISME in de client: er staat sinds
+  vannacht een LIVE retail-build 12.1.7 (71319) EN een nieuwe LIVE Forever-build 1.60.1 (71309), en in béide
+  landt hetzelfde nieuwe ding — een documentatie-`Precondition` die zegt dat een API **niets** teruggeeft als
+  de toegang tot de positie van de speler beperkt is.** Eerste API die eraan hangt:
+  `C_InGameNavigation.GetDistance`. MH roept hem niet aan, en dat is nagekeken, niet gehoopt.
+  ⚠️ Methodenoot: de werkkopie is nog steeds een **shallow clone** (`git rev-parse --is-shallow-repository` =
+  `true`), maar `HEAD` stond deze keer **wél** op `main` (`28acec7`, *"Nachtcontrole 2026-12-05"*) en
+  `git status --short` was leeg — het probleem van gisteren (losgeslagen HEAD) deed zich niet voor.
+  `Gethe/wow-ui-source` heb ik opnieuw apart in de scratchpad gekloond (`--depth=6`, takken `live` en
+  `forever`), dus elke diff hieronder is eerstehands en niet geciteerd.
+  🔴 Positieve controle in dezelfde run, dezelfde scope, dezelfde vlaggen (`--include=*.lua,*.xml,*.toc`, zonder
+  `.git`/`docs`/`tools`/`dist`, bestanden geteld): `InCombatLockdown` **95**, `C_SuperTrack` treffers in
+  3 bestanden, `Raptor Strike` **3**, en in Blizzards documentatiemap `SecretArguments` **340** bestanden — de
+  greps werken, de nullen hieronder zijn echt. Op dit logboek vóór deze regel: `71319` **0**,
+  `RequiresPlayerPositionAccess` **0**, `UnitPredicates` **0** — alle drie komen hier voor het eerst voor.
+  - 🏗️ **[RAAKT ONS NIET als breuk — maar dit is het nieuws] — nieuwe LIVE build 12.1.7 (71319).** GEMETEN
+    eerstehands: `refs/heads/live` = **`440c243e`** *"12.1.7 (71319)"*, commit **5 dec 02:46:17 UTC**,
+    `version.txt` = `12.1.7.71319` (gisteren nog `7e991072` = 71263). GEMETEN op
+    `wago.tools/builds?nocache=20261205`: **71319 op branch `wow`**, gedetecteerd **2026-12-05 02:44:02**.
+    🔴 Cachecontrole: nieuwer dan álles wat mijn logboek tot gisteren noemde (71263), dus echte beweging en geen
+    cache. De diff `71263 → 71319` is klein en volledig te lezen: **9 bestanden, +51/-10**.
+  - 🔑 **[AL AFGEDEKT, en het belangrijkste punt van vandaag] — de client krijgt een `Precondition` voor
+    POSITIETOEGANG, en een gegarde API geeft dan NIETS terug.** GEMETEN: een **nieuw bestand**
+    `Blizzard_APIDocumentationGenerated/UnitPredicatesDocumentation.lua` (18 regels, bestaat niet op 71263),
+    letterlijk:
+    `Name = "RequiresPlayerPositionAccess"`, `Type = "Precondition"`, `FailureMode = "ReturnNothing"`,
+    `Documentation = { "Guarded APIs return no values if access to the player's position on the current map is
+    restricted." }` — plus de regel in de `.toc` en in `Interface/ui-code-list.txt`.
+    Precies één API hangt er vandaag aan: `InGameNavigationDocumentation.lua` krijgt op `GetDistance` de regel
+    `RequiresPlayerPositionAccess = true`. GEMETEN over Blizzards hele documentatiemap op 71319:
+    `RequiresPlayerPositionAccess` komt in **2** bestanden voor (de definitie + die ene API), dus er is
+    voorlopig **één** gegarde functie.
+    📌 En Blizzard heeft er zijn **eigen** UI meteen op aangepast — dat is het bewijs dat het echt `nil` kan
+    worden. `Blizzard_QuestNavigation/SuperTrackedFrame.lua` schreef eerst
+    `local distance = Round(C_Navigation.GetDistance());` en doet nu eerst `distance = C_Navigation.GetDistance();`
+    met `if distance then` eromheen, en `self.DistanceText:SetShown(distance and not self.isClamped);`.
+    ✅ **Toets per naam én per aanroep.** `C_InGameNavigation` **0** bestanden. `C_Navigation` **2** treffers,
+    beide in `Modules/EventProbe.lua`: `:120` is een comment over de 12.1.0-verhuizing en `:133` is
+    `C_Navigation = { "GetNextWaypointForMap" }` — een **naam in een lijst** die alleen op aanwezigheid test,
+    geen aanroep met argumenten. `SuperTrackedFrame` **0**, `DistanceText` **0**. MH leest Blizzards
+    afstandstekst dus niet en roept de enige gegarde functie niet aan. Onze `GetDistance`-treffers
+    (`Modules/NativeArrow.lua:1199-1200`, `Modules/Travel/TravelRoute.lua:1410`/`:1419`/`:1453`) zijn
+    TomToms `GetDistanceToWaypoint`, elke keer achter een bestaanscheck plus `pcall`.
+    📌 **Waarom dit toch voor Rob telt, en wat ik daarvoor gemeten heb.** CLAUDE.md zegt expliciet: geen
+    `HereBeDragons`, liever `C_Map`-wereldcoördinaten. Als Blizzard deze `Precondition` ooit op een
+    positiefunctie van `C_Map` zet, is de vraag niet "crasht MH" maar "doet MH dan stil niets". Daarom vandaag
+    geteld met een script in plaats van met het oog: `GetPlayerMapPosition` staat in **31 bestanden**, **90**
+    tekstvermeldingen, waarvan **50 echte aanroepen** (40 zijn naamvermeldingen in comments en lijsten). Van die
+    50 aanroepen heeft er **geen enkele** een onbeschermde uitkomst: allemaal een bestaanscheck
+    (`if not map or not C_Map.GetPlayerMapPosition then`), meestal een `pcall`, en daarna een `if not pos`-tak.
+    De enige regel die mijn script eruit gooide, `Modules/Rares.lua:1238`
+    (`okPos, pos = pcall(C_Map.GetPlayerMapPosition, mapID)`), is de **tweede poging** binnen
+    `GetPlayerPositionOnMap` en wordt op `:1240-1242` opgevangen door `if not okPos or not pos then return nil,
+    nil end` — zelf gelezen, niet aangenomen.
+    ⚠️ Eerlijk gelabeld: dat géén aanroep een waarde aanneemt is **GEMETEN**; dat MH zich daardoor netjes
+    gedraagt als de positie ooit wél geweigerd wordt is **AFGELEID** — ik heb geen client waarin die toestand
+    bestaat. ⚠️ En **NIET GEMETEN, en ik gok er niet naar:** wát de toegang tot de spelerspositie beperkt
+    (instance, arena, een CVar, een nieuw privacyslot). Geen enkele Blizzard-tekst die ik vandaag gelezen heb
+    zegt het, en de wiki heeft er nog geen regel over.
+  - 🎛️ **[AL AFGEDEKT] — en dit SLUIT een open punt van 15 nov: build 71319 repareert Edit Mode-ankers, en de
+    `LossOfControl`-herschuiving kan onze code niet raken.** GEMETEN in
+    `Blizzard_EditMode/Shared/EditModeSystemTemplates.lua` (+14): een nieuwe
+    `EditModeLossOfControlSystemMixin:ApplySystemAnchor` met het commentaar
+    *"WOW12-138447 - This is necessary because some account data erroneously saved anchors pointing to
+    PersonalGrowingResourceDisplay"*, die via `if not C_GameRules.IsWoWHack() and (anchorInfo.relativeTo ==
+    wowHackAnchor or …)` een `self:ResetToDefaultPosition()` doet. Dat sluit aan op twee spelersdraden van
+    gisteren: *"Loss of control alerts are no longer displayed"* (`t/2438503`, 4 dec 06:13, één antwoord
+    *"same problem"*, **geen blue**) met daarin letterlijk *"I also keep getting LUA errors related to the built
+    in edit mode"*, en de Technical-Support-tweeling *"Lose of control alerts"* (`t/2438483`, 4 dec 05:31); een
+    derde (`t/2438599`) is *"(topic deleted by author)"*.
+    ✅ Toets: `PersonalGrowingResourceDisplay` **0**, `C_GameRules` **0**, `IsWoWHack` **0**,
+    `ApplySystemAnchor` **0**, `EditModeSystemMixin` **0**, `ResetToDefaultPosition` **0**. `LossOfControl`
+    **2** treffers, beide in `Modules/EditModeBackup.lua` — `:141` (het meetcommentaar van 15 nov) en `:1272`,
+    dat letterlijk zegt *"LossOfControl moved 26 -> 28: re-check this branch when 12.1.7 goes live"*.
+    📌 **Die hercontrole is nu te doen, en het antwoord is: afgedekt.** GEMETEN: de regel die systeem 26 gebruikt
+    staat op `:1277` in `local MICRO_SYSTEM, BAGS_SYSTEM, ENDCAP_SYSTEM, STATUS_SYSTEM = 13, 14, 26, 15` en wordt
+    alleen gelezen binnen `if ns.IS_FOREVER then` (`:1278`) — retail komt er dus niet langs, en de retail-schuif
+    26 → 28 kan die tak niet raken. Bovendien weigert `OtherBuild()` (`:147-158`) een restore over
+    versiegrenzen heen, met de reden in beeld. GEMETEN voor het codepad, **AFGELEID** voor het gedrag in-game
+    (niet getest; Rob of Cisca kan dat met een echte kopie).
+  - 📰 **[RAAKT ONS NIET als API-wijziging, maar Rob wil dit weten] — Blizzard zegt de verdwijnende macro's,
+    keybinds en UI-instellingen op 4 dec gerepareerd te hebben.** Eerstehands gelezen (news.blizzard.com gaf
+    `CRAWL_REDIRECT`, dus via Blizzards eigen spiegel `worldofwarcraft.blizzard.com/en-us/news/24315749`,
+    titel **"Hotfixes: December 4, 2026"**), letterlijk onder *User Interface and Accessibility*:
+    *"Fixed an issue that could cause the loss of macros, UI settings, or keybinds."* met
+    *"Developers' notes: We're continuing to dig into whether previously lost settings can be restored."*
+    Dat is **geen** API-wijziging: geen functie, signature of taint-regel verandert. Toch getoetst, want MH
+    schrijft zelf bindings en macro's: `SetBinding` + `SaveBindings` in `Modules/KeyBlock.lua:1503`/`:1518`/
+    `:1522-1523`/`:1837-1839`/`:1892-1893`/`:2114`/`:2145-2146`, élke keer achter
+    `if SaveBindings and GetCurrentBindingSet then` plus `pcall`; macro's via `pcall(CreateMacro, …)` /
+    `pcall(EditMacro, …)` in `Modules/ForeverSmartBuff.lua:116`/`:133`, `Modules/ForeverBlock.lua:1180`/
+    `:1207-1209` en `Modules/InterruptMacros.lua:765`. ⚠️ **AFGELEID, niet gemeten:** of dat verlies ook MH's
+    eigen geschreven binding meenam. Dat zit in accountdata aan Blizzards kant en is hier niet te meten;
+    een speler die het meemaakte kan het zeggen, een grep niet.
+  - 🐾 **[RAAKT ONS NIET] — StableUI hernoemt een mixin-functie én verandert de betekenis.** GEMETEN in
+    `Blizzard_StableUI/Standard/Blizzard_StableUI.lua`: `StableActivePetButtonTemplateMixin:IsEnabled` is
+    **weg** en vervangen door `:IsSlotSupported`, met het commentaar *"Whether this button's slot exists at all
+    in the current game mode (not to be confused with the frame's enabled state)"*; de body test nu
+    `self.beastMasterPetButton` in plaats van `self.BeastMasterSecondaryPetButton and IsExtraPetButtonEnabled()`.
+    ✅ Toets: `StableActivePetButton` **0**, `IsExtraPetButtonEnabled` **0**, `MAX_SUMMONABLE_HUNTER_PETS` **0**.
+  - 🛒 **[RAAKT ONS NIET] — `CatalogShopConstants` krijgt `PRODUCT_TYPE_SERVICES = "Services"`.** ✅ Toets:
+    `CatalogShop` **0**, `PRODUCT_TYPE_` **0**.
+  - 📄 **[RAAKT ONS NIET] — de wiki-pagina's: niets nieuws, en één regel die ik al als afgedekt had staan.**
+    GEMETEN met cache-buster. `Patch_12.1.7/API_changes`: de GUID-obfuscatieregel staat er onveranderd, nog
+    steeds mét *"This change will be available for testing in a future build of 12.1.7"*, en de
+    TOC-regel (*"TOC directives no longer expand variables such as [Game] or [Family]"*) is dezelfde die in dit
+    logboek op regel 6184 al als **[RAAKT ONS NIET]** staat — géén nieuw feit, ik meld hem alleen zodat
+    stilte en niet-kijken te onderscheiden zijn. `Patch_12.2.0/API_changes`: de **Summary is nog steeds
+    letterlijk `...`** (dus Blizzard heeft nog geen addon/API-tekst voor 12.2.0 vrijgegeven), TOC `120200`, en
+    de pagina noemt nu **`Patch 12.2.5`** als *"Next patch"*. `Patch_1.60.1/API_changes`: onveranderd (notable
+    changes t/m **7 okt**, blue posts t/m **16 okt**), en een `Patch_1.60.2`-pagina bestaat nog steeds niet.
+  - 🏗️ **[RAAKT ONS NIET] — op de PTR- en beta-takken staat niets stil-nieuws.** GEMETEN:
+    `refs/heads/ptr2` = **`74ed16a8`** (12.2.0, 71269) onveranderd, `refs/heads/ptr` = **`81c2cff5`** (71238)
+    onveranderd, `refs/heads/beta` = **`078d0cf7`** onveranderd, `refs/heads/forever_ptr` = **`2883784e`**
+    onveranderd (nog steeds de oudere `wow_classic_beta`-71091, zie mijn regel van gisteren). `wago.tools` geeft
+    op `wowxptr` nog steeds **71269** (3 dec 18:06:03) als nieuwste. 📌 Onze TOC's: `MidnightHelper.toc:1`
+    `## Interface: 120007, 120100, 120105, 120107` + `## Interface-Camelot: 16001`,
+    `MidnightHelper_Camelot.toc:1` `## Interface: 16001` — ongewijzigd; `## Version` staat in beide nu op
+    **5.17.1** (was 5.17.0 in mijn regel van gisteren — Robs release, geen API-zaak). 🟠 De keuze om
+    **`120200`** aan de retail-TOC toe te voegen blijft open en is een keuze, geen fout.
+  - 💬 **[RAAKT ONS NIET] — UI-and-Macro: drie nieuwe draden sinds gisteren, in géén ervan een blue.** Hele
+    lijst gelezen (`c/guides/ui-macro/35?nocache=20261205`). Nieuw: de twee loss-of-control-draden hierboven en
+    *"Debuff blacklist or filtering"* (`t/2438796`, 4 dec 16:20, 0 antwoorden) — een Forever-speler die vraagt
+    welke debuffs in welke filtergroep zitten (*"It's not possible to blacklist specific debuffs anymore … they
+    are now in 'groups' that can be filtered"*). Dat is een vraag, geen API-feit, en MH heeft er geen code voor:
+    ✅ `debuffFilter` **0**, `SetAuraFilter` **0** (onze `AuraFilter`-treffers zijn ons eigen
+    `Aura.ForEachPlayerAuraFiltered`, `Modules/Auras.lua:272`). *"Retail - 12.1.7 - NPCtime addon broken"*
+    (`t/2436176`) staat nu op vijf berichten en *"Revert obfuscation of time data"* (`t/2436811`) op drie —
+    beide nog steeds **zonder** blue, dus de GUID-obfuscatie blijft door Blizzard zelf onbevestigd.
+  - 🧰 **SimC-addon: geen nieuwe release sinds `12.1.5-05`.** GEMETEN eerstehands met `git ls-remote --tags` op
+    `simulationcraft/simc-addon`: **292** tag-refs (hetzelfde aantal als 4 dec), de nieuwste 12-reeks loopt
+    `12.1.5-01` t/m **`12.1.5-05`**, en er is géén `12.1.7`- of `12.2.0`-tag. Niets te toetsen aan `ItemString`
+    of `ns.BuildSimcProfile` in `Modules/SimcExport.lua`. ⚠️ Blijft opletten: 12.1.7 is nu een week live en
+    12.2.0 staat op de PTR.
+  - **Forever:** 🆕 **er staat voor het eerst in tien dagen een NIEUWE LIVE Forever-client: 1.60.1 (71309).**
+    GEMETEN op `wago.tools/builds?nocache=20261205`: **71309 op branch `wowf`**, gedetecteerd
+    **2026-12-05 00:57:08** (vorige: 71139, 25 nov 19:13). GEMETEN eerstehands: `refs/heads/forever` =
+    **`e52e9b10`** *"1.60.1 (71309)"*, commit **5 dec 01:01:18 UTC**, `version.txt` = `1.60.1.71309`.
+    🔴 Cachecontrole: nieuwer dan het 71139 dat mijn logboek negen dagen lang noemde — echte beweging.
+    ⚙️ **De API-kant van die build is EXACT dezelfde wijziging als retail, en dat is nieuws op zich.** GEMETEN:
+    diff `d9c22e32 → e52e9b10` is **6 bestanden, +31/-6**, en het zijn precies dezelfde drie dingen — het
+    nieuwe `UnitPredicatesDocumentation.lua`, `RequiresPlayerPositionAccess = true` op
+    `C_InGameNavigation.GetDistance`, en de `nil`-tolerante `SuperTrackedFrame:UpdateDistanceText`. Nul andere
+    `Blizzard_APIDocumentationGenerated`-bestanden geraakt. Het positie-slot landt dus **op dezelfde dag op
+    Forever én retail**; de toets hierboven (`C_InGameNavigation` 0, `C_Navigation` alleen als naam in
+    `EventProbe.lua:133`) geldt onverkort voor `MidnightHelper_Camelot.toc`, want die laadt `EventProbe` niet
+    eens — GEMETEN: `EventProbe` komt in `MidnightHelper_Camelot.toc` **niet** voor.
+    🔢 **DB2-vergelijking die `WATCHER_FOREVER.md` bij een nieuwe build eist — gedeeltelijk gedaan, en ik zeg
+    precies hoever.** GEMETEN met wago's filterweergave, 71139 en 71309 naast elkaar, per rij identiek:
+    `SkillRaceClassInfo` SkillID **413** (rij 145: ClassMask 68, MinLevel 40, Availability 0; rij 146:
+    ClassMask 3, MinLevel 0, Availability 1) en SkillID **414** (rij 147: ClassMask 1103, Availability 1) —
+    dat zijn de Mail-40/Plate-40-rijen van het register; `SpellLevels` **5487** (rij 99191, BaseLevel en
+    SpellLevel **10** = Bear Form) en **768** (rij 97831, **20** = Cat Form); `SpellEquippedItems` **23922**
+    (rij 183764, EquippedItemClass 4, Subclass 64 = schild, de Shield-Slam-eis). **Geen enkele van die rijen is
+    verschoven.** Positieve controle: elk filter gaf daadwerkelijk rijen terug, dus een leeg resultaat had hier
+    iets betekend.
+    ⚠️ **En de eerlijke grens: de volledige tabellen heb ik NIET vergeleken.** `wago.tools` is in deze sessie
+    egress-geblokkeerd voor scripts (`curl` → proxy **403**, `connect_rejected`), en de paginaweergave kapt na
+    ±25 rijen af, dus `ChrClasses`, `SpellShapeshiftForm`, `ItemDamageTwoHand`/`ItemDamageOneHand` en de
+    talentbomen zijn **niet** rij voor rij getoetst. Dat is hetzelfde open punt als de "vier DB2-tabellen die
+    niet in één Exa-pagina passen" en het blijft open.
+    📰 **Nieuw Forever-hotfixartikel: *WoW: Forever Hotfixes - December 4, 2026*** (`news.blizzard.com/en-us/
+    article/24315281/wow-forever-hotfixes-december-4-2026`, blue 5 dec 02:12 UTC) plus Kaivax' *"Class Tuning
+    Incoming – December 4, 7"* (`us.forums.blizzard.com/en/wow/t/class-tuning-incoming-–-december-4-7/2438971`,
+    4 dec 19:36) — **beide volledig gelezen**, en ze bevatten **nul** API-, addon-, UI- of eventregels: Hunter-
+    tuning, Blackmaw Hold (Elder Bloodmane's Purge), en één quest (Reginald Windsor). ⚠️ Kaivax zegt er
+    letterlijk bij dat een deel pas **maandag 7 dec** live gaat — de rest van die ronde komt dus nog.
+    - ⚔️ **Wapenadvies: twee trefwoord-treffers; géén die een register-rij tegenspreekt, één die een MH-tekst
+      onvolledig maakt.** Gelezen mét de trefwoordenlijst van `docs/forever/WAPENADVIES_FEITEN.md` ernaast: het
+      Forever-hotfixartikel van 4 dec (volledig), Kaivax' class-tuning-post, het retail-hotfixartikel van 4 dec,
+      de UI-and-Macro-lijst plus de drie nieuwe draden, de vier API-changes-pagina's en de buildtabel.
+      1) **Strider Kick** — *"Strider Kick now shares a cooldown with Aimed Shot and Multi-Shot. The tooltip for
+      these will be updated in a future hotfix."* De register-rij `FWADV_HUN_8` (`Locales/enUS.lua:5540`,
+      `<S:1317257>`, *"a talent, level 30 at the earliest"*, spel-id's in `Modules/ForeverWeapons.lua:336-337`)
+      gaat over level en wapensoort en wordt **niet** tegengesproken. ⚠️ Maar
+      `Modules/ForeverHowToPlay.lua:902` zegt *"Strider Kick (from 30) every time it is ready"* en `:885` noemt
+      die gedeelde cooldown alléén bij Aimed Shot/Multi-Shot — die tekst is sinds vandaag dus onvolledig. Ik
+      verander niets; dit is er één voor de sparring-chat.
+      2) **attack power** — *"Hunter's Mark now grants 90 Ranged Attack Power at max rank (was 143)"* en
+      *"Trueshot Aura now grants 90 … (was 100)"*. GEMETEN: MH noemt voor géén van beide een AP-getal —
+      `Modules/ForeverHowToPlay.lua:886` zegt alleen *"more Ranged Attack Power for your party"*, en
+      `Modules/ForeverTrainerData.lua:227`/`:256`/`:295`/`:333` (Hunter's Mark) en `:279`/`:299`/`:321`/`:345`
+      (Trueshot Aura) houden alleen rang, level en prijs bij. Geen register-rij geraakt.
+      Geen van de 🟠-rijen (BETWIST / NIET GEMETEN) is door Blizzard aangeraakt. **Ik verander niets.**
+      ⚠️ **Buiten mijn register, maar wél een GEMETEN tegenspraak — voor `docs/CONTENT_WATCH.md`:** de hotfix
+      zegt *"Lone Wolf now increases damage done while the Hunter has no pet by 15% (was 20%)"*, terwijl
+      `Modules/ForeverHowToPlay.lua:871` zegt *"Lone Wolf (a talent, 20 at the earliest) gives 20% more damage
+      while you have no pet"* en `Locales/ForeverHowToPlay_nlNL.lua:845` *"geeft 20% meer schade"*. Dat is geen
+      API-zaak en het terrein van de content-wachter, dus ik noem alleen de regels en raak niets aan.
+  - ⏳ **Nog open uit eerdere runs.** **Eén punt is vandaag GESLOTEN** (hierboven gemeten): de hercontrole die
+    `Modules/EditModeBackup.lua:1272` zelf vroeg ("re-check this branch when 12.1.7 goes live") is gedaan — de
+    systeem-26-tak staat achter `if ns.IS_FOREVER then`, dus de retail-schuif 26 → 28 kan er niet bij. **Nieuw
+    open vandaag:** wát de toegang tot de spelerspositie beperkt (`RequiresPlayerPositionAccess`, geen
+    Blizzard-tekst erover), en of die `Precondition` later op `C_Map`-positiefuncties komt — MH's 50 echte
+    `GetPlayerMapPosition`-aanroepen zijn vandaag alle 50 als `nil`-tolerant gemeten, dus dat is de goede helft
+    van het antwoord. **Vooruitgang zonder afsluiting:** `:SetTexCoord(` (34×) en `:SetRotation(` (6×) zijn nog
+    steeds steekproef en niet volledig geteld. De rest is **ongewijzigd en vandaag NIET opnieuw gemeten** en
+    staat onveranderd in mijn regel van [2026-12-04]: of addon-code `hassecrettag`/`secretwrapwithtag` mag
+    aanroepen; `120200` in de retail-TOC; de `tostring()`-kant van `GetFrameStrata` in
+    `Modules/PartyTargets.lua:646-670`; de in-game-test of `@focus` op de Forever-client oplost
+    (`Modules/ForeverPartyProbe.lua:120-130`); het tweede loot-frame bij `Modules/ForeverBagFull.lua:625`; de
+    ongestempelde-Edit-Mode-restore-keuze; of een geobfusceerd GUID-veld leeg of met koppelteken kan zijn; de
+    realm-ID-vraag rond `GetRealmName`/`GetNormalizedRealmName`; de twee 🟠-punten van 27 nov
+    (`Modules/ForeverHowToPlay.lua:71`, `Modules/ForeverRanks.lua:1378-1382`); de twee registervragen van
+    26 nov (`413`/`414` versus `293`, en de Shaman-rij voor Dual Wield met `Availability 0`); de vier
+    DB2-tabellen die niet in één Exa-pagina passen (vandaag opnieuw tegen de muur gelopen, zie hierboven); of
+    71091/71139 de realm-ID-obfuscatie bevat; de dode `PickupItem`-takken; de vijf decoratieve
+    `GetItemInfo`-terugvaltakken; de verouderde namespace-lijst in `docs/WATCHER_API_PROMPT.md` (18 aug); de
+    client-test voor `/mh raidbots`; `GetTimerDuration` toevoegen aan `Modules/ApiProbe.lua:377`; de
+    shift-klik-taintvraag op `Modules/Achievements.lua:1561`/`:1910`; de in-game-test van
+    `ns.SelfCastMacroWarning` (`Core.lua:4318`); de `interfaceStyle`-serializervraag
+    (`Modules/ForeverLayoutCarry.lua:165-173`); en de drie `WOW_PROJECT_MAINLINE`-takken in
+    `Libs/LibDBIcon-1.0.lua:533`/`:572`/`:607`.
+  - 🔧 **Repo-staat: alleen `docs/API_WATCH.md` aangeraakt.** GEMETEN vóór het schrijven: `git status --short`
+    **leeg**, `git rev-parse --abbrev-ref HEAD` = **`main`** (niet losgeslagen, anders dan gisteren), `HEAD` =
+    **`28acec7`** *"Nachtcontrole 2026-12-05"*, `git pull --rebase origin main` gaf **"Already up to date"**, en
+    `docs/API_WATCH.md` stond op **13479** regels met **geen** `[2026-12-05]`-kop — ik overschrijf dus niemand.
+    `docs/NEXT_SESSION.md` heb ik bewust **niet** bijgewerkt: mijn opdracht verbiedt elk ander bestand dan dit.
