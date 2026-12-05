@@ -6720,6 +6720,7 @@ ns._mhLocales.enUS = {
 	FRALERT_FIND = "Show in Find",
 	FRALERT_WAY = "Waypoint",
 	FRALERT_COMBAT = "Target: after the fight",
+	FRALERT_NO_UNIT = "Target: come closer",
 	-- 26 Nov 2026: what YOU looted from a rare (learned by MH on your account; a count, not a drop chance).
 	FRARE_LOOT_ONE_FMT = "Your loot (1 kill): %s",
 	FRARE_LOOT_FMT = "Your loot (%d kills): %s",

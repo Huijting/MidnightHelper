@@ -2427,6 +2427,7 @@ for k, v in pairs({
 	FRALERT_FIND = "Показать в Find",
 	FRALERT_WAY = "Точка маршрута",
 	FRALERT_COMBAT = "Цель: после боя",
+	FRALERT_NO_UNIT = "Цель: подойдите ближе",
 	FRARE_LOOT_ONE_FMT = "Ваша добыча (1 убийство): %s",
 	FRARE_LOOT_FMT = "Ваша добыча (убийств: %d): %s",
 	FOV_SWITCH_ON = "ВКЛ.",

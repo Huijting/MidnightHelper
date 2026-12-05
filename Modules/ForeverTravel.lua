@@ -167,6 +167,9 @@ local function TpLoadMin()
 	return TP_MIN
 end
 local tpWhy = {} -- id -> why it was (not) offered, for /mh travel
+-- 5 Dec 2026 (Rob: "b"): the Hearthstone on your own map only when walking is more than 3 minutes longer (see Plan).
+local HEARTH_SAME_MAP_MIN = 3
+local hearthSameMap = "not planned yet" -- the last same-map verdict, for /mh travel
 
 local function Known(spell)
 	if IsPlayerSpell then
@@ -1118,12 +1121,29 @@ local function Plan(tmap, tx, ty)
 	-- 30 Nov 2026 (Rob in Moonglade, Druid 20: "dan zegt hij cast teleport naar Moonglade, terwijl ik er al ben"): a
 	-- teleport that lands on the map you are already on is never a step (Teleport: Moonglade in Moonglade, a Mage city
 	-- teleport in that city, the Hearthstone in its town): walking there is the way. Cheap teleports (no cooldown) beat a
-	-- long walk inside the same map before. Bug since the planner got teleports (20 Nov), also in 5.13.0.
-	local useTps = {}
+	-- long walk inside the same map before. Bug since the planner got teleports (20 Nov), also in 5.13.0. One exception
+	-- since 5 Dec, right below: the Hearthstone.
+	-- 5 Dec 2026 (Rob in Durotar, Rogue 10, Hearthstone in Razor Hill: "Ga maar 977 meter lopen"; on the options, "b"):
+	-- the Hearthstone (and Astral Recall: the same bind point) MAY be a step on your own map, but only when it is ready
+	-- (no cooldown left) and walking is more than HEARTH_SAME_MAP_MIN minutes longer. That extra price sits on its edge,
+	-- so Dijkstra only picks it when it saves more than that; it is taken off the shown minutes again below. Moonglade
+	-- and the Mage city teleports stay out on their own map (the 30 Nov rule).
+	local useTps, sameMap = {}, nil
+	hearthSameMap = "not on your map (or not ready)"
 	for _, tp in ipairs(okT and tps or {}) do
 		if tp.dest[1] == pmap then
-			tpWhy[tp.t.id] = "you are already on its landing map"
+			if tp.t.bind and tp.waitMin == 0 then
+				tp.extra = HEARTH_SAME_MAP_MIN
+				useTps[#useTps + 1] = tp
+				sameMap = sameMap or tp
+			elseif tp.t.bind then
+				tpWhy[tp.t.id] = "on your own map, but not ready (cooldown)"
+				hearthSameMap = tpWhy[tp.t.id]
+			else
+				tpWhy[tp.t.id] = "you are already on its landing map"
+			end
 		else
+			tp.extra = nil
 			useTps[#useTps + 1] = tp
 		end
 	end
@@ -1131,7 +1151,7 @@ local function Plan(tmap, tx, ty)
 		local p = Point(tp.dest[1], tp.dest[2], tp.dest[3])
 		nodes[#nodes + 1] = p
 		local ip = #nodes
-		add(1, ip, startCost(tp.t.id, tp.cost), nil, nil, tp)
+		add(1, ip, startCost(tp.t.id, tp.cost + (tp.extra or 0)), nil, nil, tp)
 		local c = WalkCost(p, target)
 		if c then
 			add(ip, it, c, nil)
@@ -1235,6 +1255,22 @@ local function Plan(tmap, tx, ty)
 		-- Remember the start this plan chose; a start that paid the switch price had it added once: take it off again.
 		local first = chain[1] and chain[1].edge
 		local identity = (first and first.tp and first.tp.t.id) or "walk"
+		-- The same-map Hearthstone price (5 Dec 2026) was only there to choose: the shown minutes do not include it.
+		local extra = first and first.tp and first.tp.extra
+		if extra and steps then
+			steps.totalMin = math.max(0, steps.totalMin - extra)
+			if steps[1] and steps[1].min then
+				steps[1].min = math.max(0, steps[1].min - extra)
+			end
+		end
+		if sameMap then
+			if extra then
+				hearthSameMap = ("used: it saves more than %d min of walking"):format(HEARTH_SAME_MAP_MIN)
+			else
+				hearthSameMap = ("ready, but walking is not more than %d min longer: walk"):format(HEARTH_SAME_MAP_MIN)
+			end
+			tpWhy[sameMap.t.id] = "on your own map: " .. hearthSameMap
+		end
 		if pin and pin.id ~= identity then
 			if steps then
 				steps.totalMin = math.max(0, steps.totalMin - SWITCH)
@@ -1402,6 +1438,8 @@ function ns.ForeverTravelSlash()
 	local steps, why = Plan(lead.mapID, lead.x, lead.y)
 	print(("  target: %s on %s (%s) %.1f,%.1f, land %s"):format(tostring(lead.name), MapName(lead.mapID),
 		tostring(lead.mapID), lead.x or 0, lead.y or 0, tostring(Group(lead.mapID, lead.x, lead.y))))
+	print(("  hearthstone on your own map (only when walking is more than %d min longer): %s"):format(HEARTH_SAME_MAP_MIN,
+		hearthSameMap))
 	if not steps then
 		print("  no travel step: " .. tostring(why))
 		return

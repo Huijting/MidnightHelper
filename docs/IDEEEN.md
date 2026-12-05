@@ -1603,7 +1603,7 @@ lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met d
   Rogue's Diary, Method via Timesaver); vanaf level 13 zijn beide routes gelijk, dus smaak.
 - Opties A (houden + zin over Wowhead), B (omdraaien), C (niets doen). Rob letterlijk: *"c"*. Niet opnieuw voorstellen.
 
-### Forever: "gebruik je Hearthstone" als dat sneller is dan lopen — Ja (opschrijven + nakijken), nog NIET bouwen
+### Forever: "gebruik je Hearthstone" als dat sneller is dan lopen — GEBOUWD 5 dec (optie b), wacht op Robs test
 - Bron: Rob 5 dec (via Sparring 05-12), Forever, Rogue lvl 10, Horde: naar de trainer in Razor Hill gestuurd met
   "977 m lopen", terwijl zijn Hearthstone ook in Razor Hill stond. Letterlijk: *"Wat betreft, gebruik je Hearthstone.
   Dat was mijn idee en niet die van Midnight Helper, want die zei: "Ga maar 977 meter lopen.""* Op het idee: *"ja doe
@@ -1623,6 +1623,12 @@ lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met d
   dezelfde kaart als de looptijd duidelijk langer is dan de HS-kosten en de cooldown klaar is; Moonglade en de
   Mage-stadteleports blijven uitgesloten. Plus de reden in `/mh travel` en een test in tools/travel_harness.
   Open vraag: waar ligt de grens (977 m lopen ≈ 2 min; HS = 10 s cast + laadscherm).
+  (Die "≈ 2 min" was te laag geschat: de planner rekent 7 yd/s met omweg-factor 1,4, dus ≈ 3,6 min.)
+- Keuze: Sparring vroeg A (meer dan 1 min winst), B (meer dan 3 min), C (niet bouwen). Rob letterlijk: *"b"*.
+- Gebouwd 5 dec: ForeverTravel.lua Plan(), HEARTH_SAME_MAP_MIN = 3; HS en Astral Recall op je eigen kaart alleen als
+  hij klaar is en het meer dan 3 min scheelt. `/mh travel` zegt waarom. Offline test
+  `tools/travel_harness/forever_test.lua` 10/10. Robs geval (977 m) blijft lopen: het scheelt ~2,8 min (AFGELEID uit de
+  rekenregels van de planner). Test: TESTLIJST "5 dec (avond)".
 
 ### Forever: het overzicht wordt hét MH voor Forever (7 tabs + tandwiel)
 - Bron: Rob 17 nov (via Sparring 17-11), letterlijk: *"hoe gaan we de rest van onze Midnight helpen, in ieder geval voor

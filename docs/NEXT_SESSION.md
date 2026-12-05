@@ -25,6 +25,24 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    :909 + 7 locales; check_drift en class_check schoon, 0 FOUT). Gather-seed opnieuw gebouwd (110 plekken). Release-tekst:
    alleen spelersdingen; de stille kamer-meter bewust niet genoemd. Geen beta-alinea (praktijk sinds 5.1.0, GEMETEN).
    Toc gewijzigd → herstart nodig (staat in de notes).
+0a. 🔁 **Forever-fout: Target-knop van het rare-venster** (Rob, BugSack 2× "[ADDON_ACTION_FORBIDDEN] … RunMacroText()",
+   text "/targetexact Captain Flat Tusk"; via Sparring 05-12, fout-reparatie). ForeverRares.lua: knop was type "macro" +
+   macrotext; nu type "target" + unit = het naamplaatje van die rare (gezocht op GUID, `RareUnit`), anders "target"; geen
+   naamplaatje = geen knop + tekst FRALERT_NO_UNIT "Target: come closer" (7 talen, van ons). Volgt plaatjes bij
+   NAME_PLATE_UNIT_ADDED/REMOVED (buiten gevecht). `/mh rares why` regel "Target button:"; `/mh rares test` gebruikt de
+   GUID van je target, zodat het zonder rare te testen is. AFGELEID dat type "target" werkt in Forever (zelfde soort als
+   type "spell", dat GEMETEN werkt); NIET in het spel gezien. Dekkingscontrole macrotext in de Forever-toc (GEMETEN, grep
+   met positieve controle ForeverRares): **FastMark.lua** (/tm-knoppen, macrotext1) laadt ook in Forever en heeft
+   waarschijnlijk dezelfde fout als je die balk gebruikt — NIET gerepareerd, aan Sparring gemeld. MissingBuff: Forever
+   zet macroTarget = false (ForeverBuffs.lua:179/496), dus geen macrotext. ForeverBlessTip: verborgen knop houdt macrotext,
+   maar de macro klikt hem niet meer (sinds 21 nov EditMacro). ForeverBlock: alleen commentaar. TESTLIJST "5 dec (avond)".
+0c. 🔁 **Hearthstone op dezelfde kaart GEBOUWD** (Rob via Sparring 05-12, letterlijk: *"b"* = alleen als lopen meer dan
+   3 min langer duurt). ForeverTravel.lua Plan(): HS (en Astral Recall, zelfde bind) mag op je eigen kaart als hij klaar
+   is; prijs HEARTH_SAME_MAP_MIN = 3 op de rand, achteraf van de getoonde minuten af. Moonglade/Mage-teleports blijven
+   uit (30 nov-regel). `/mh travel` regel "hearthstone on your own map". Nieuwe offline test
+   `tools/travel_harness/forever_test.lua` (10/10, via scratch ftest.py met class_check.lua_exe): Robs 977 m = lopen
+   (scheelt ~2,8 min), 1200 yd = HS, cooldown/geen HS = lopen, Moonglade/Orgrimmar-teleport nooit, controle andere kaart
+   = HS. Oude harness test.lua 28/28. NIET in het spel gezien. TESTLIJST "5 dec (avond)".
 0b. 🔁 **Tooltips in "Zo speel je" GEBOUWD** (Rob via Sparring 05-12: *"Go"*). `LinkSpells` in ForeverHowToPlay.lua maakt
    van elke spellnaam (clientnaam + Engels, hele woorden, langste eerst, nooit in opmaak/bestaande link) een spell-link;
    blauw buiten een kleur, alleen link binnen goud; id = hoogste bekende rang. Gehaakt in ForeverOverview FillPlayPage

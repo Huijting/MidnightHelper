@@ -35,6 +35,29 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 5 dec (avond) — FOREVER: Target-knop van het rare-venster + Hearthstone op dezelfde kaart (`/reload`)
+
+**Rare-venster, knop Target** (Rob kreeg 2× "[ADDON_ACTION_FORBIDDEN] … RunMacroText()" bij Captain Flat Tusk).
+Waar: Forever, het venster dat opent als je een rare ziet (bovenaan het scherm), knop links onderin.
+- [ ] **Een rare zien, op Target klikken:** de rare wordt je target. Geen foutmelding (BugSack blijft stil).
+- [ ] **Staat de rare te ver weg** (geen naamplaatje boven zijn hoofd): geen knop, maar de tekst "Target: kom dichterbij".
+  Loop dichterbij: de knop komt terug. ⚠️ Staan je vijand-naamplaatjes uit (toets V), dan is er nooit een knop.
+- [ ] **Zonder rare testen:** target een gewoon monster, typ `/mh rares test`, druk Escape (geen target meer), klik
+  Target in het venster: het monster is weer je target, zonder fout.
+- [ ] **`/mh rares why`:** de regel "Target button:" zegt welke unit de knop target (bijv. "nameplate3").
+
+**Hearthstone op dezelfde kaart** (Rob: *"b"* = alleen als lopen meer dan 3 minuten langer duurt).
+Waar: Forever, de pijl/route naar een doel (bijv. een trainer), met je Hearthstone in je tas en klaar.
+- [ ] **Robs geval: 977 m naar de trainer in Razor Hill, HS ook in Razor Hill:** MH laat je nog steeds lopen (dat
+  scheelt minder dan 3 min). Zo bedoeld.
+- [ ] **Ver weg op dezelfde kaart** (bijv. ver buiten Razor Hill in Durotar, HS in Razor Hill, doel in Razor Hill):
+  de eerste stap is "Use Hearthstone", met ongeveer een halve minuut.
+- [ ] **HS op cooldown:** dan nooit de HS, gewoon lopen.
+- [ ] **`/mh travel`** (met een doel op de pijl): de regel "hearthstone on your own map" zegt "used", "ready, but walking
+  is not more than 3 min longer" of "not ready".
+- Buiten het spel getest (`tools/travel_harness/forever_test.lua`): 10 van 10 goed, ook Moonglade en de Mage-teleports
+  blijven uit.
+
 ## 5 dec (na 5.18.0) — FOREVER: tooltip op de spellnamen in "Zo speel je" (`/reload`)
 
 Waar: Forever, het overzicht (`/mh play`, of het tabblad "Zo speel je"), elk tabblad.

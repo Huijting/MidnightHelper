@@ -2417,6 +2417,7 @@ for k, v in pairs({
 	FRALERT_FIND = "Voir dans Find",
 	FRALERT_WAY = "Point de route",
 	FRALERT_COMBAT = "Cibler : après le combat",
+	FRALERT_NO_UNIT = "Cibler : approchez-vous",
 	FRARE_LOOT_ONE_FMT = "Ton butin (1 victoire) : %s",
 	FRARE_LOOT_FMT = "Ton butin (%d victoires) : %s",
 	FOV_SWITCH_ON = "ACTIVÉ",

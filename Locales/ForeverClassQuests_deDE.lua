@@ -2425,6 +2425,7 @@ for k, v in pairs({
 	FRALERT_FIND = "In Find zeigen",
 	FRALERT_WAY = "Wegpunkt",
 	FRALERT_COMBAT = "Anvisieren: nach dem Kampf",
+	FRALERT_NO_UNIT = "Anvisieren: näher heran",
 	FRARE_LOOT_ONE_FMT = "Deine Beute (1 Kill): %s",
 	FRARE_LOOT_FMT = "Deine Beute (%d Kills): %s",
 	FOV_SWITCH_ON = "AN",

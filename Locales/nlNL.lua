@@ -5627,6 +5627,7 @@ ns._mhLocales.nlNL = {
 	FRALERT_FIND = "Toon in Find",
 	FRALERT_WAY = "Waypoint",
 	FRALERT_COMBAT = "Target: na het gevecht",
+	FRALERT_NO_UNIT = "Target: kom dichterbij",
 	FRARE_LOOT_ONE_FMT = "Jouw loot (1 kill): %s",
 	FRARE_LOOT_FMT = "Jouw loot (%d kills): %s",
 	CMDLIST_RARES = "WoW Forever: het venster als er een rare in zicht is, en wat het als laatste zag (on, off, test).",

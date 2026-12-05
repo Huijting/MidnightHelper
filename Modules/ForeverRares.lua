@@ -420,8 +420,8 @@ end
 --   NAME_PLATE_UNIT_ADDED (unit), PLAYER_TARGET_CHANGED ("target"), UPDATE_MOUSEOVER_UNIT ("mouseover"). A unit counts
 --   when UnitClassification says "rare"/"rareelite" OR its npc id (from UnitGUID) is in FOREVER_RARES_ALL / _WORTH,
 --   it is alive and you can attack it. Once per rare per 10 minutes.
--- Window: name, level, zone, "why" (Worth the trip), and Target / Show in Find / Waypoint. Target is a secure macro
--- button (/targetexact) on UIParent, placed over the window OUT of combat only, never anchored to it (an anchored secure
+-- Window: name, level, zone, "why" (Worth the trip), and Target / Show in Find / Waypoint. Target is a secure target
+-- button (type "target" on the rare's nameplate unit since 5 Dec 2026; see RareUnit) on UIParent, placed over the window OUT of combat only, never anchored to it (an anchored secure
 -- button would make the window protected): in combat the window says "Target: after the fight".
 -- On by default (Quiet helpers; it only shows a window). /mh rares [why|test|on|off] says what it saw and decided.
 --------------------------------------------------------------------------------
@@ -477,15 +477,55 @@ local function NpcId(unit)
 	return tonumber(id)
 end
 
+-- 5 Dec 2026 (Rob, Rogue in Durotar, BugSack: "[ADDON_ACTION_FORBIDDEN] AddOn 'MidnightHelper' tried to call the
+-- protected function 'RunMacroText()' … text="/targetexact Captain Flat Tusk""). The button was type="macro" with a
+-- macrotext; in Forever that is forbidden (the same thing that made the Druid's C and the Smart Bless /click do nothing,
+-- 4 Dec / 21 Nov). Now type="target" with a UNIT: the rare's own nameplate, found by its GUID. That road ends in
+-- TargetUnit, like type="spell" ends in a cast — the kind of secure button that works in Forever (GEMETEN, Druid C).
+-- No nameplate for it (too far, or enemy nameplates off) = no button, and the window says so in its place.
+--- The unit token that is this rare right now (its nameplate, else your target), or nil.
+local function RareUnit(guid, leaving)
+	if not guid then
+		return nil
+	end
+	local plates = C_NamePlate and C_NamePlate.GetNamePlates
+	local okP, list = pcall(plates or function() return nil end)
+	for _, plate in ipairs(okP and type(list) == "table" and list or {}) do
+		local token = plate.namePlateUnitToken or (plate.UnitFrame and plate.UnitFrame.unit)
+		if type(token) == "string" and token ~= leaving then -- leaving: the plate that is being removed right now
+			local ok, g = pcall(UnitGUID, token)
+			if ok and Plain(g) == guid then
+				return token
+			end
+		end
+	end
+	local ok, g = pcall(UnitGUID, "target")
+	if ok and Plain(g) == guid then
+		return "target"
+	end
+	return nil
+end
+
+local targetWhy = "no window yet" -- for /mh rares why: what the Target button points at
+
 --- Place the secure Target button over the window (out of combat only).
-local function PlaceTarget()
+local function PlaceTarget(leaving)
 	if not (raTarget and raWin) or (InCombatLockdown and InCombatLockdown()) then
 		return
 	end
-	if not (raWin:IsShown() and raWin.targetName) then
+	if not raWin:IsShown() then
 		raTarget:Hide()
 		return
 	end
+	local unit = RareUnit(raWin.targetGuid, leaving)
+	if not unit then
+		raTarget:Hide()
+		raWin.combat:SetText(ns:L("FRALERT_NO_UNIT"))
+		targetWhy = raWin.targetGuid and "no nameplate for it right now (too far, or enemy nameplates off): button hidden"
+			or "no unit known (a test window): button hidden"
+		return
+	end
+	raWin.combat:SetText("")
 	local l, b = raWin.targetSpot:GetLeft(), raWin.targetSpot:GetBottom()
 	if not (l and b) then
 		raTarget:Hide()
@@ -495,8 +535,10 @@ local function PlaceTarget()
 	raTarget:SetScale(s)
 	raTarget:ClearAllPoints()
 	raTarget:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", l, b) -- in the button's own (scaled) coordinates
-	raTarget:SetAttribute("type", "macro")
-	raTarget:SetAttribute("macrotext", "/targetexact " .. raWin.targetName)
+	raTarget:SetAttribute("macrotext", nil)
+	raTarget:SetAttribute("type", "target")
+	raTarget:SetAttribute("unit", unit)
+	targetWhy = "button targets unit " .. unit
 	raTarget:Show()
 end
 
@@ -595,7 +637,7 @@ local function BuildAlert()
 end
 
 --- Show the window for this rare. r = our list row or nil; name/level from the client when readable.
-local function ShowAlert(r, name, level, elite, map, x, y, how, npc)
+local function ShowAlert(r, name, level, elite, map, x, y, how, npc, guid)
 	if not ns.IsForeverRareAlertOn() then
 		raWhy = "saw " .. tostring(name) .. " (" .. how .. "), but the window is switched off"
 		return
@@ -617,8 +659,8 @@ local function ShowAlert(r, name, level, elite, map, x, y, how, npc)
 		whyText = (whyText ~= "" and (whyText .. "\n") or "") .. lootLine
 	end
 	f.why:SetText(whyText)
-	-- /targetexact needs the client's own name: the unit's name when readable, the list's English name on English only.
-	f.targetName = name or ((GetLocale and GetLocale() == "enUS") and r and r.name) or nil
+	-- The Target button follows this GUID to the rare's nameplate (5 Dec 2026; was a /targetexact macro).
+	f.targetGuid = guid
 	f.combat:SetText((InCombatLockdown and InCombatLockdown()) and ns:L("FRALERT_COMBAT") or "")
 	f.find:SetScript("OnClick", function()
 		if ns.ShowForeverFind then
@@ -725,16 +767,22 @@ local function Check(unit, how)
 			end
 		end
 	end
-	ShowAlert(r, name, type(level) == "number" and level or (r and r.level), cls == "rareelite" or (r and r.elite), map, x, y, how, id)
+	local okG, guid = pcall(UnitGUID, unit)
+	ShowAlert(r, name, type(level) == "number" and level or (r and r.level), cls == "rareelite" or (r and r.elite), map, x, y, how, id,
+		okG and Plain(guid) or nil)
 end
 
 do
 	local ev = CreateFrame("Frame")
-	for _, e in ipairs({ "NAME_PLATE_UNIT_ADDED", "PLAYER_TARGET_CHANGED", "UPDATE_MOUSEOVER_UNIT",
+	for _, e in ipairs({ "NAME_PLATE_UNIT_ADDED", "NAME_PLATE_UNIT_REMOVED", "PLAYER_TARGET_CHANGED", "UPDATE_MOUSEOVER_UNIT",
 		"PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED" }) do
 		pcall(ev.RegisterEvent, ev, e)
 	end
 	ev:SetScript("OnEvent", function(_, event, unit)
+		-- Nameplate tokens are handed out again as plates come and go: the Target button follows its rare (out of combat).
+		if (event == "NAME_PLATE_UNIT_ADDED" or event == "NAME_PLATE_UNIT_REMOVED") and raWin and raWin:IsShown() then
+			PlaceTarget(event == "NAME_PLATE_UNIT_REMOVED" and unit or nil)
+		end
 		if event == "NAME_PLATE_UNIT_ADDED" then
 			Check(unit, "nameplate")
 		elseif event == "PLAYER_TARGET_CHANGED" then
@@ -929,8 +977,11 @@ function ns.ForeverRareAlertSlash(arg)
 		ns.SetForeverRareAlert(false)
 	elseif arg == "test" then
 		-- Through the same door as a real rare (ShowAlert), with the first "worth" rare: nothing is targeted by itself.
+		-- 5 Dec 2026: the Target button follows your current target's GUID (any mob), so it can be tested without a rare:
+		-- target a mob, /mh rares test, Escape (no target), click Target.
 		local r = ns.FOREVER_RARES_WORTH[1]
-		ShowAlert(r, r.name, r.level, r.elite, r.map, r.x, r.y, "test")
+		local okG, g = pcall(UnitGUID, "target")
+		ShowAlert(r, r.name, r.level, r.elite, r.map, r.x, r.y, "test", nil, okG and Plain(g) or nil)
 		return
 	end
 	local n = 0
@@ -940,6 +991,7 @@ function ns.ForeverRareAlertSlash(arg)
 	print(PREFIX .. ("rare window: %s; rares in MH's list: %d; seen this session: %d"):format(
 		ns.IsForeverRareAlertOn() and "on" or "off (Quiet helpers)", (function() local c = 0 for _ in pairs(raBy) do c = c + 1 end return c end)(), n))
 	print("  last decision: " .. raWhy)
+	print("  Target button: " .. targetWhy)
 	print("  3D model: " .. raModelWhy)
 	local db = type(ns.db) == "table" and type(ns.db.foreverRareLoot) == "table" and ns.db.foreverRareLoot or {}
 	local nr = 0
