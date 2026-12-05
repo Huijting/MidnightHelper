@@ -40,6 +40,10 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    `/mh blesstip` met "mouseover WARRIOR → might", macro "/cast [@mouseover,help,nodead] Blessing of Might", en de
    chatregel "geen vriendelijke speler"). TESTLIJST 21 nov afgevinkt. Bijvangst gerepareerd: in de `/mh blesstip`-tabel
    heetten Warrior én Warlock "WAR"; Warlock is nu "WLK" (alleen diagnose, ForeverBlessTip.lua). Wacht op niets.
+4. ✅ **Testlijst 3 dec + 4 dec Upgrade afgevinkt** (Rob via Sparring 05-12, letterlijk: *"1 2 4 en 5 gedaan en goed
+   gekeurd"*): "3 dec (na 5.17.0)" werpbijl-tooltip, "3 dec (nacht)" controleronde (hele sectie, ook Overview), "3 dec —
+   Forever Warrior" nieuwe wapensoort, en "4 dec — geen Upgrade" incl. de 2 controles. Blijft OPEN: "3 dec (later)" When
+   needed + Dampen Magic (punt 3 van Robs lijst), en de andere 3 dec-secties (laat, avond).
 
 ## ▶▶▶ VOOR MORGEN (4 dec) — eerst doen
 

@@ -92,7 +92,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   "Verstärk"), wij schrijven het hele woord — vraag aan Rob, advies: zo laten.
 - Meegenomen (vaste ja "fout + advies"): talent-reset-prijs nu "begint op 1 goud en wordt elke keer duurder".
 
-### Forever: geen "Upgrade" voor een wapen dat je spells uitzet (bug Rob, Rogue + Mining Pick, 4 dec) — ✅ JA (Sparring-taak), GEBOUWD 4 dec (d195aa7), wacht op test
+### Forever: geen "Upgrade" voor een wapen dat je spells uitzet (bug Rob, Rogue + Mining Pick, 4 dec) — ✅ JA (Sparring-taak), GEBOUWD 4 dec (d195aa7), GETEST 5 dec (Rob via Sparring: *"1 2 4 en 5 gedaan en goed gekeurd"*, incl. de 2 controles)
 - Rob: *"het advies voor Main Hand is dus absoluut niet goed."* Ontwerpkeuzes, Rob via Sparring 04-12: *"zo laten"*
   (zwaard over dagger zonder richting = geen upgrade; lege hand + Mining Pick = wel upgrade). Test: TESTLIJST "4 dec".
 
@@ -109,7 +109,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Ronde A + B eens: achter-hit en voren-hit zijn één keuze. Rij zet de achter-hit direct vóór de voren-hit met een zin
   eronder; Rogue zonder dagger in de hoofdhand: Backstab uit de rij. Ook Druid Cat (Shred/Claw). Test: TESTLIJST "4 dec (later)".
 
-### Forever Warrior "Which weapon?": nieuwe wapensoort leren + BiS-lijsten (vraag van Rob, 3 dec) — ✅ JA (vaste ja controleronde-vondsten, via Sparring 03-12), GEBOUWD 3 dec, wacht op test
+### Forever Warrior "Which weapon?": nieuwe wapensoort leren + BiS-lijsten (vraag van Rob, 3 dec) — ✅ JA (vaste ja controleronde-vondsten, via Sparring 03-12), GEBOUWD 3 dec, GETEST 5 dec (Rob via Sparring: *"1 2 4 en 5 gedaan en goed gekeurd"*)
 - Rob: *"als ik bv ga zoeken naar BiS gear geven ze daar voor een tank bv een 1handed mace en een shield aan. terwijl ik nu
   geloof ik een zwaard en shield heb. … het is erg ver weg om te leren en ik vraag me dus af of ik dat wel moet doen"*.
 - Onderzoek ronde A (mh-research-a, Sonnet) + B (mh-research, Opus), eens op de kern. Gebouwd: nieuwe regel FWADV_WAR_9

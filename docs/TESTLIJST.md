@@ -178,15 +178,17 @@ Overal: Hoe speel je → "Volgorde nu". De spell staat NIET meer in de rij, wel 
 
 ## 4 dec — FOREVER: geen "Upgrade" meer voor een wapen dat je spells uitzet (`/reload`)
 
+✅ **Hele sectie, incl. de 2 controles: Rob 5 dec** (via Sparring 05-12, letterlijk: *"1 2 4 en 5 gedaan en goed gekeurd"*).
+
 - [x] **Forever, Rogue (Ima Roquedude), Mining Pick in de tas:** in "Doe dit nu" staat GEEN regel "Upgrade: [Mining
   Pick] · Main Hand" meer. Hover over de Mining Pick: een oranje regel "MH: With this you can no longer use … Sinister
   Strike …" (welke spells precies hangt af van wat je kent). `/mh wear why` zegt bij de Mining Pick "switches off spells
   you know: …".
   ✅ **Getest door Rob, 4 dec** (via Sparring, letterlijk: *"De mining pick is inderdaad weg"*). Hover-regel en
   `/mh wear why` niet apart genoemd.
-- [ ] **Controle, zelfde Rogue:** een dagger of zwaard met meer damage per second dan je huidige wapen krijgt nog wél
+- [x] **Controle, zelfde Rogue:** een dagger of zwaard met meer damage per second dan je huidige wapen krijgt nog wél
   "Upgrade" (alleen als je daarmee geen spell verliest; een zwaard over een dagger kost Backstab, zie de regel hieronder).
-- [ ] **Als je een richting hebt gekozen en je wapen past erbij** (bv. Combat + zwaard): de upgrade blijft staan, met
+- [x] **Als je een richting hebt gekozen en je wapen past erbij** (bv. Combat + zwaard): de upgrade blijft staan, met
   erachter "With this you can no longer use Backstab." Zonder zo'n richting: geen upgrade, wel de oranje regel.
 - [x] **Warrior met een shield** (als je die hebt): een two-hander in de tas geeft geen "Upgrade" meer, wel de oranje
   regel met Shield Bash / Shield Block.
@@ -201,19 +203,22 @@ Overal: Hoe speel je → "Volgorde nu". De spell staat NIET meer in de rij, wel 
 
 ## 3 dec (nacht) — controleronde: tekstreparaties Forever + Overview (`/reload`)
 
-- [ ] **Midnight → Overview:** de Great Vault-kaart heeft nu de knop **"Delves & Vault"** (was "Great Vault"). Klik:
+✅ **Hele sectie (ook de Overview-punten): Rob 5 dec** (via Sparring 05-12, letterlijk: *"1 2 4 en 5 gedaan en goed
+gekeurd"*). Rob keurde de sectie als geheel, niet per punt.
+
+- [x] **Midnight → Overview:** de Great Vault-kaart heeft nu de knop **"Delves & Vault"** (was "Great Vault"). Klik:
   het tabblad Delves & Vault opent. De ondertitel zegt "Each button takes you to the details."
-- [ ] **Overview, Great Vault-kaart met lege plekken:** de grijze regel zegt nu "…shows your World row; the Great Vault
+- [x] **Overview, Great Vault-kaart met lege plekken:** de grijze regel zegt nu "…shows your World row; the Great Vault
   window shows all three."
-- [ ] **Forever, Warrior → "Which weapon?":** de regel "New weapon type?" zegt niet meer "keep tanking"; hij eindigt met
+- [x] **Forever, Warrior → "Which weapon?":** de regel "New weapon type?" zegt niet meer "keep tanking"; hij eindigt met
   "the weapon type lines below say when the type matters."
-- [ ] **Forever, Druid onder level 10 → "Which weapon?":** de regel "New weapon type?" staat er NIET. Vanaf level 10
+- [x] **Forever, Druid onder level 10 → "Which weapon?":** de regel "New weapon type?" staat er NIET. Vanaf level 10
   wel, met "In your bear and cat forms".
-- [ ] **Forever, Shaman → How to play, "When needed":** Poison/Disease Cleansing Totem hebben eigen regels ("removes one
+- [x] **Forever, Shaman → How to play, "When needed":** Poison/Disease Cleansing Totem hebben eigen regels ("removes one
   poison every 5 seconds from everyone near the totem").
-- [ ] **Forever, Warrior → "When needed":** Disarm zegt "an enemy with a weapon … Not on beasts"; Challenging Shout zegt
+- [x] **Forever, Warrior → "When needed":** Disarm zegt "an enemy with a weapon … Not on beasts"; Challenging Shout zegt
   "all enemies close to you".
-- [ ] **Forever Skill up → Next step:** de totaalregel eindigt op "…ingredient(s) without a price" (alleen als een
+- [x] **Forever Skill up → Next step:** de totaalregel eindigt op "…ingredient(s) without a price" (alleen als een
   ingrediënt geen prijs heeft).
 
 ## 3 dec (laat) — MIDNIGHT nieuwe eerste pagina "Overview" + Talebound-uitleg (⚠️ HERSTART, nieuw bestand)
@@ -296,12 +301,14 @@ Waar: het Forever-paneel "What to press" → kopje "When needed". Een regel vers
 
 ## 3 dec — Forever Warrior: "Which weapon?" nieuwe wapensoort (`/reload`)
 
-- [ ] Op je Warrior (Forever): open "Which weapon?" (`/mh weapons`). Direct onder de eerste regel staat een nieuwe regel
+✅ **Hele sectie: Rob 5 dec** (via Sparring 05-12, letterlijk: *"1 2 4 en 5 gedaan en goed gekeurd"*).
+
+- [x] Op je Warrior (Forever): open "Which weapon?" (`/mh weapons`). Direct onder de eerste regel staat een nieuwe regel
   "**New weapon type?**": eerst leren bij een weapon master, je weapon skill begint op 1, eerst ophogen op makkelijke
   vijanden, en een BiS-lijst kiest om stats, niet om de soort. Leest het goed en beantwoordt het je mace-vraag?
-- [ ] Dezelfde pagina, regel "**Weapon type:**": aan het eind staat nu dat Weaponmaster 20 punten in Arms vraagt, en dat
+- [x] Dezelfde pagina, regel "**Weapon type:**": aan het eind staat nu dat Weaponmaster 20 punten in Arms vraagt, en dat
   bij tanken met een schild in Protection de soort wapen niet uitmaakt.
-- [ ] Andere class (bv. Hunter, Mage of Druid) → "Which weapon?": ook daar een regel "**New weapon type?**" (Hunter:
+- [x] Andere class (bv. Hunter, Mage of Druid) → "Which weapon?": ook daar een regel "**New weapon type?**" (Hunter:
   "New ranged weapon type?"). Bij de Druid noemt hij Bear Form en Cat Form met de namen van je client.
 
 ## 2 dec (vóór de tag 5.16.0) — Keep on in een gevecht + wapen-check (`/reload`)
