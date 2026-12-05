@@ -79,9 +79,11 @@ ze maken de addon lichter of zuiniger. Test vooral dat alles nog werkt zoals alt
 **A. "Doe dit nu" in een gevecht** (nieuwe instelling, staat standaard AAN)
 - [x] **Forever, "Doe dit nu" staat open. Begin een gevecht:** het venster blijft staan (vroeger verdween het).
   ✅ Rob 5 dec (via Sparring 05-12, letterlijk: *"Doe dit nu, blijft in een gevecht keurig openstaan."*).
-- [ ] **Zelfde, met een upgrade in je tas:** de regel "Upgrade … [Aantrekken]" wordt in het gevecht grijs en zegt "na
-  het gevecht". Na het gevecht wordt [Aantrekken] weer groen. Nog niet getest: Rob had geen upgrade in zijn tas
-  (*"dus zou ik eerst gear moeten krijgen"*).
+- [x] **Zelfde, met een upgrade in je tas:** de regel "Upgrade … [Aantrekken]" wordt in het gevecht grijs en zegt "na
+  het gevecht". Na het gevecht wordt [Aantrekken] weer groen.
+  ✅ Rob 5 dec (via Sparring 05-12): screenshot in een gevecht, "Upgrade: [Rusty Hatchet] · Main Hand · +0.8 damage per
+  second  na het gevecht  [Deze niet]", met als tekst letterlijk *":)"*. Op de screenshot niet te zien: dat [Aantrekken]
+  na het gevecht weer groen wordt (niet apart gemeld).
 - [ ] **Stond het venster dicht toen het gevecht begon:** het komt in het gevecht NIET vanzelf open.
 - [ ] **Tandwieltje op het venster:** onder de drie keuzes staat een vierde regel "[x] Laten staan in een gevecht".
   Klik erop: in de chat "doe dit nu: verdwijnt in een gevecht en komt daarna terug." Begin een gevecht: het venster gaat

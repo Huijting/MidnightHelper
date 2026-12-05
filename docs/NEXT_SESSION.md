@@ -34,8 +34,8 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 2. ✅ **Testlijst afgevinkt** (Rob via Sparring 05-12: *"1 t/m 4 is goed gekeurd"*): de secties van 4 dec, behalve Polestar
    ronde 2, het 36+-muis-over-randje en twee controles in "4 dec" (navraag bij Sparring). Lege vakjes (409d734): Rogue
    Stealth apart getest (Rob: *"het lege vakje bij rook, dat werkt ook keurig"*); Warrior NIET getest (Rob neemt het
-   aan), dat vakje staat weer open. "Doe dit nu" blijft staan in een gevecht: getest; het [Aantrekken]-grijs nog niet
-   (geen upgrade in de tas).
+   aan), dat vakje staat weer open. "Doe dit nu" blijft staan in een gevecht: getest; het [Aantrekken]-grijs ook
+   (Rob 5 dec, screenshot "… na het gevecht [Deze niet]" met *":)"*; het weer-groen na het gevecht staat er niet op).
 3. ✅ **Paladin slimme zegen nagekeken: NIET kapot, niets gerepareerd** (Rob: *"Paladin blessing checken en evt repareren"*).
    De overdracht dacht "dood door type macro, zoals de oude C-knop"; dat klopt alleen voor de oude /click-weg van 19-21 nov.
    Sinds 71521af (21 nov) schrijft MH de /cast-regel IN de macro "MH Smart Bless" zelf (EditMacro), geen verborgen knop.
