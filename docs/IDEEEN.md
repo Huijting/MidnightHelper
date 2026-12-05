@@ -1596,6 +1596,34 @@ lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met d
   ✅ AF (dit deel): Rob 5 dec via Sparring 05-12, letterlijk *"onderstaan getest en goed gekeurd :"* (blauw/goud,
   tooltip, shift-klik; blauw goedgekeurd). Nog niet getest: "Heal" in "Healing Touch", andere taal, `/mh howtolinks`.
 
+### Forever Rogue Combat: talent-volgorde Efficient Strikes vs Remorseless Attacks — Rob 5 dec: nee, zo laten
+- Bron: Rob zag op Wowhead (Forever, Combat leveling) eerst Efficient Strikes; MH (ForeverTalentNext.lua r.337-338)
+  zet eerst Remorseless Attacks. Ronde A (mh-research, Opus, via Sparring 05-12): MH volgt zijn bron trouw
+  (Mobalytics/Djexde, 12 nov); de gidsen zijn verdeeld (eerst ES: Wowhead, Scorpius, wowhandbook; eerst RA: Djexde,
+  Rogue's Diary, Method via Timesaver); vanaf level 13 zijn beide routes gelijk, dus smaak.
+- Opties A (houden + zin over Wowhead), B (omdraaien), C (niets doen). Rob letterlijk: *"c"*. Niet opnieuw voorstellen.
+
+### Forever: "gebruik je Hearthstone" als dat sneller is dan lopen — Ja (opschrijven + nakijken), nog NIET bouwen
+- Bron: Rob 5 dec (via Sparring 05-12), Forever, Rogue lvl 10, Horde: naar de trainer in Razor Hill gestuurd met
+  "977 m lopen", terwijl zijn Hearthstone ook in Razor Hill stond. Letterlijk: *"Wat betreft, gebruik je Hearthstone.
+  Dat was mijn idee en niet die van Midnight Helper, want die zei: "Ga maar 977 meter lopen.""* Op het idee: *"ja doe
+  maar"*. Spel: F. Voor wie: N.
+- Idee: staat je HS dichter bij het doel dan lopen en heeft hij geen cooldown, dan zegt MH bij de route/pijl
+  "gebruik je Hearthstone".
+- Wat MH al heeft (GEMETEN in de code, 5 dec):
+  - `Modules/ForeverTravel.lua` plant al met de HS: teleport `{ id = "hs", item = 6948, spell = 8690, bind = true }`
+    (r.142), met cooldown (`WaitMin` r.197), "in je tassen" (r.285) en de bind-plek per character (`BindDest` r.246:
+    eerst je eigen landing, dan de herberg/rustplek met de naam van `GetBindLocation()`).
+  - Maar r.1118-1129 (30 nov, Robs Moonglade-melding): een teleport die landt op de kaart waar je al bent, wordt
+    NOOIT een stap ("you are already on its landing map"). Razor Hill ligt in Durotar. AFGELEID: daarom kreeg Rob
+    alleen "977 m lopen". `/mh travel` print die reden.
+  - `GetBindLocation` staat ook in Delves.lua (r.458-477, HS-knop in de reispopup), ForeverRestXP.lua r.214,
+    ForeverVendors.lua r.591 en tools/travel_harness/world.lua r.153.
+- Bouwen (schatting, AFGELEID): klein tot middel. Eén uitzondering in Plan(): de HS (en Astral Recall) mag wél op
+  dezelfde kaart als de looptijd duidelijk langer is dan de HS-kosten en de cooldown klaar is; Moonglade en de
+  Mage-stadteleports blijven uitgesloten. Plus de reden in `/mh travel` en een test in tools/travel_harness.
+  Open vraag: waar ligt de grens (977 m lopen ≈ 2 min; HS = 10 s cast + laadscherm).
+
 ### Forever: het overzicht wordt hét MH voor Forever (7 tabs + tandwiel)
 - Bron: Rob 17 nov (via Sparring 17-11), letterlijk: *"hoe gaan we de rest van onze Midnight helpen, in ieder geval voor
   Forever al, hierin verwerken?"*, *"Je moet gewoon één mooi product maken."* Op het voorstel: *"ja doe maar"*.
