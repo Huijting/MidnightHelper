@@ -95,7 +95,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Niet gedaan: Kaivax' class-tuning voor ma 7 dec (Druid/Paladin/Priest/Rogue/Shaman) — pas als die live is.
 - Voor wie: N + V. Spel: F. Werk: klein. Test: TESTLIJST "5 dec".
 
-### Forever Druid: caster-plaatjes (Moonfire, Starfire) weg in Bear/Cat, terug na de vorm (vraag van Rob, 4 dec) — ✅ AF voor de Druid (zie Af); Rogue/Warrior ook getest 5 dec (Rob via Sparring: "1 t/m 4 is goed gekeurd") → AF
+### Forever Druid: caster-plaatjes (Moonfire, Starfire) weg in Bear/Cat, terug na de vorm (vraag van Rob, 4 dec) — ✅ AF voor de Druid (zie Af); Rogue getest 5 dec (Rob: "het lege vakje bij rook, dat werkt ook keurig"); Warrior NIET getest (Rob neemt aan dat het werkt), wacht op test
 - Rob getest als Druid (via Sparring 04-12): *"Ja, dit ziet er keurig uit. Dus dit: ja, super, ben blij mee."*
   Rogue in Stealth en de Warrior-stances zijn nog NIET in het spel getest (TESTLIJST "4 dec (na 5.17.1)").
 - Rob na zijn gevechtstest (via Sparring): *"Nee, dit gaat ook goed. Dat vakje wordt leeg, dus ik denk dat we de

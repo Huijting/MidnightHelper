@@ -77,8 +77,11 @@ ze maken de addon lichter of zuiniger. Test vooral dat alles nog werkt zoals alt
 ## 5 dec (later) — FOREVER: "Doe dit nu" blijft staan in een gevecht + stille kamer-meter (`/reload`)
 
 **A. "Doe dit nu" in een gevecht** (nieuwe instelling, staat standaard AAN)
-- [ ] **Forever, "Doe dit nu" staat open. Begin een gevecht:** het venster blijft staan (vroeger verdween het). Een
-  regel "Upgrade … [Aantrekken]" wordt grijs en zegt "na het gevecht". Na het gevecht wordt [Aantrekken] weer groen.
+- [x] **Forever, "Doe dit nu" staat open. Begin een gevecht:** het venster blijft staan (vroeger verdween het).
+  ✅ Rob 5 dec (via Sparring 05-12, letterlijk: *"Doe dit nu, blijft in een gevecht keurig openstaan."*).
+- [ ] **Zelfde, met een upgrade in je tas:** de regel "Upgrade … [Aantrekken]" wordt in het gevecht grijs en zegt "na
+  het gevecht". Na het gevecht wordt [Aantrekken] weer groen. Nog niet getest: Rob had geen upgrade in zijn tas
+  (*"dus zou ik eerst gear moeten krijgen"*).
 - [ ] **Stond het venster dicht toen het gevecht begon:** het komt in het gevecht NIET vanzelf open.
 - [ ] **Tandwieltje op het venster:** onder de drie keuzes staat een vierde regel "[x] Laten staan in een gevecht".
   Klik erop: in de chat "doe dit nu: verdwijnt in een gevecht en komt daarna terug." Begin een gevecht: het venster gaat
@@ -260,9 +263,13 @@ ben blij mee."*). Zijn zin is een algemene ja op de Druid; de vijf Druid-punten 
       "Interface action blocked".
 - [x] **Shift- en Ctrl-balken:** ook daar wordt een caster-spell leeg in een vorm (bijvoorbeeld Shift-1 Hurricane).
 - [x] **C** blijft altijd een plaatje houden (C doet in elke vorm iets).
-- [x] **Warrior:** een toets zonder spell voor jouw stance is leeg, bijvoorbeeld F (Taunt / Mocking Blow) in Berserker
+- [ ] **Warrior:** een toets zonder spell voor jouw stance is leeg, bijvoorbeeld F (Taunt / Mocking Blow) in Berserker
       Stance en Z (Shield Block) in Battle Stance. Wissel je van stance, dan komt het plaatje terug.
+      ⚠️ Weer open (5 dec): NIET getest. Rob neemt aan dat het werkt (*"dus ik ga ervan uit dat dat bij Warrior ook
+      doet"*). Het vinkje van "1 t/m 4 is goed gekeurd" ging hier dus te ver.
 - [x] **Rogue in Stealth:** Evasion (Z) is leeg; uit Stealth komt het terug.
+      ✅ Rob 5 dec (via Sparring 05-12, letterlijk: *"het lege vakje bij rook, dat werkt ook keurig"*; "rook" = Rogue,
+      spraakherkenning).
 - [x] Klopt iets niet? Typ **`/mh blockicons`** in die vorm: MH zegt per toets "EMPTY" of "shown", en waarom.
 
 ## 4 dec (dag) — FOREVER Druid: C brengt je terug naar je vorm, ook als je IN het gevecht wisselt (`/reload`)
