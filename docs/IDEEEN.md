@@ -69,6 +69,21 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   3. Verdieping per groepslid (Midnight): `/mh groupmap` opnieuw testen in een dungeon met meer verdiepingen.
 - Voor wie: N + V. Spel: F (idee 3: M). Werk: nog onbekend (hangt af van het onderzoek).
 
+### Forever verzamelplekken op de kaart: per soort aan/uit, grijze nodes verbergen, eigen icoon (uit het Twinmap-onderzoek, 5 dec) — Idee (Rob: ja, in de lijst)
+- Rob via Sparring 05-12, letterlijk: *"Beide ja"* (ja op "Wil je de 3 Twinmap-ideeën (herbs en ertsen op de kaart) in
+  de ideeënlijst?"). Alleen in de lijst, niet bouwen.
+- Wat, drie losse ideeën voor de stippen van "verzamelplekken op de kaart" (zie "Forever beroepen (3)" hieronder):
+  a) per herb of erts aan/uit zetten (bv. alleen Peacebloom en Copper tonen);
+  b) grijze nodes verbergen: nodes die te hoog zijn voor je skill niet tonen;
+  c) een eigen icoon per herb of erts, in plaats van één stip per soort.
+- Herkomst: Twinmap doet dit. Alleen het idee; geen code of data van Twinmap (GPL-3.0, QuestieDB deels ARR). De
+  plekken blijven onze eigen verzamelde data (Rob 1 dec: *"We gaan alleen zelf verzamelen :)"*).
+- Wat MH al heeft (GEMETEN, grep in ForeverGatherSpots.lua): de skill per node staat in ForeverNodeSkillData.lua
+  (`ns.FOREVER_NODE_SKILL`), en de verzamelronde (`/mh gather`) slaat te hoge nodes al over (r.833-842, "too high for
+  your skill"). AFGELEID: de kaartstippen zelf gebruiken die skill nog niet (in het tekendeel geen verwijzing naar
+  FOREVER_NODE_SKILL gevonden). Idee b is dus vooral die bestaande data ook op de kaart gebruiken.
+- Voor wie: N + V. Spel: F. Werk: a en b klein-middel, c middel (AFGELEID; c vraagt plaatjes per node).
+
 ### Forever: 3 teksten kloppen niet meer na de hotfix van 4 dec (wachters, 5 dec) — ✅ JA, GEREPAREERD 5 dec, wacht op test
 - Rob via Sparring 05-12, letterlijk: *"3 teksten  opzoeken en evt repareren,"*. Bron: docs/CONTENT_WATCH.md blok
   2026-12-05 (Blizzard "WoW Forever Hotfixes - December 4, 2026"; de Blizzard-tekst is niet door de bouwchat zelf gelezen).

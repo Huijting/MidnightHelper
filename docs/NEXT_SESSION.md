@@ -105,8 +105,17 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      Daarmee is de voorwaarde voor B5 (CombatSafety) vervuld: B5 kan later. Niet gebouwd.
    - Lint [34] na C1: nog 7 gedeelde bestanden in een andere volgorde (was 31; de rest waren Forever-bestanden). Niet rechtgezet.
    - Vanaf 10:00 geen Fable meer (Rob: *"fable alleen zoals vooraf is afgesproken"*): vaste helper-tabel.
-   - OPEN: B8 gedeeld hulpbestand (nieuw bestand = toc = herstart), B3,
+   - OPEN: B5, B8 gedeeld hulpbestand (nieuw bestand = toc = herstart), B3,
      rest van B7, B9 (voorvoegsel-per-familie bij [18], nooit-aangeroepen ns-functies bij [9]), B10, C2, C5, C6.
+8. 📝 **Alleen docs** (Rob via Sparring 05-12, letterlijk: *"Beide ja"*):
+   - TESTLIJST opgeschoond: de 21 secties van 2 en 3 dec (87 open punten) staan nu als één sectie "Oude tests 2-3 dec
+     (samengevoegd 5 dec)" met 72 kortere punten. Ingedeeld: Midnight (Overview, december-events), Forever voor elke
+     class, Forever per class, en de meetpunten apart onderaan. Niets afgevinkt. De oude tekst staat ongewijzigd in
+     TESTLIJST_ARCHIEF.md, "Vierde verhuizing, 5 dec" (open punten daar = `[samengevoegd 5 dec]`). 4 dec: 0 open punten (GEMETEN).
+   - NIET gedaan: 1 dec en ouder (GEMETEN: ~1500 open punten in ~400 secties, tot 10 nov). Zo'n grote opschoning doe ik pas op Robs keuze.
+     Te kiezen: net zo samenvoegen, of naar het archief als "vervallen, niet getest" (zoals op 20 nov).
+   - IDEEEN: nieuw item "Forever verzamelplekken op de kaart: per soort aan/uit, grijze nodes verbergen, eigen icoon"
+     (Idee, Rob: ja, in de lijst). Alleen het idee, geen Twinmap-code of -data.
 
 ## ▶▶▶ VOOR MORGEN (4 dec) — eerst doen
 

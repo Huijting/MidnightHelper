@@ -97,6 +97,146 @@ ze maken de addon lichter of zuiniger. Test vooral dat alles nog werkt zoals alt
 - [ ] **Bazengids, Blackmaw Hold → Elder Shaman Bloodmane:** hij heeft nu **2** regels (geestwolven, springende bliksem).
   De regel "Haalt een nuttige spell van een speler af" is weg (Blizzard haalde dat weg in de hotfix).
 
+## Oude tests 2-3 dec (samengevoegd 5 dec) — alles `/reload`, behalve de Overview (⚠️ HERSTART als je die nog nooit zag)
+
+Rob via Sparring 05-12, letterlijk: *"Beide ja"* (op: "de oude tests van 2 en 3 december opschonen tot één korte lijst").
+Hier staan ALLE open punten uit de secties van 2 en 3 dec, korter en per spel/onderwerp. Niets afgevinkt, niets
+weggegooid. De oude tekst (ook alles wat al ✅ was) staat in `TESTLIJST_ARCHIEF.md`, "Vierde verhuizing, 5 dec".
+4 dec heeft geen open punten (GEMETEN).
+
+### Midnight — Overview (eerste pagina van MH)
+- [ ] `/mh` opent op **"Overzicht"** (en: "Overview"), bovenaan in de zijbalk, boven "Deze week".
+- [ ] Vijf kaarten: bovenaan breed **"Wat doe ik nu?"** (zelfde stap als "Volgende" op Deze week), daaronder **Great
+  Vault** ("2 van 9 …"), **Delves** (keys, shards, Valeera-level), **Deze week in het spel**, **Gear upgraden**.
+- [ ] Elke knop opent het goede tabblad: Deze week / Delves & Vault / Delves & Vault / Events / "Mijn gear".
+- [ ] Venster smal maken: kaarten onder elkaar. Shift+scroll maakt alles groter of kleiner.
+- [ ] Ander tabblad, MH dicht en weer open: je komt weer op Overzicht.
+- [ ] Vinkje onderaan **"Open MH op Deze week, zoals vroeger"** aan: MH blijft op het laatste tabblad. Weer uit = Overzicht.
+- [ ] Andere taal (als je kunt): titels en knoppen vertaald.
+- [ ] **Talebound:** op Overzicht ("Deze week in het spel") en op Deze week ("In the game now") twee regels: "Nieuw sinds
+  1 december: Talebound … [+]" en "Let op bij Talebound: … reservekopie maakt. [+]".
+- [ ] Klik op zo'n regel: de uitleg klapt open, [+] wordt [-]. Nog een klik: dicht.
+- [ ] `/mh news` toont `talebound` (tot 13 jan) en `talebound_backup` (tot 16 dec).
+
+### Midnight — december-events in "In the game now"
+- [ ] `/mh news`: onderaan `ev_delves_dec26`, `ev_middungeon_dec26`, `ev_winterveil_26`, elk "hidden — shows from …"
+  (EU: Delves 9 dec, Dungeon 16 dec, Winter Veil 8 dec).
+- [ ] Vanaf 8/9 dec op "This Week" in het oranje blok: "Delves Bonus Event, Dec 16 to Dec 23: …". De knop "News" wordt
+  oranje. Na het event verdwijnt de regel vanzelf.
+- [ ] Andere taal (als je een tweede client hebt): de eventnaam van het spel, bv. Duits "Bonusereignis: Tiefen".
+- [ ] (Alleen met een Spaanse client, anders overslaan; Rob heeft die niet) De stad heet overal "Ciudad de Lunargenta".
+
+### Forever — voor elke class
+- [ ] **Paneel "What to press":** plusje/minnetje voor "Keep on" en "When needed". Klik op het kopje: klapt in met een
+  teller ("When needed (9)"). Elk character onthoudt zijn eigen stand.
+- [ ] **Keep on toont alleen wat je NU mist.** Zet een buff op: icoon weg binnen een seconde (buiten een gevecht). Alles
+  aan: "Everything is on." met een groen vinkje. Valt er één af: icoon terug.
+- [ ] Een buff van een ander (Prayer of Fortitude, Arcane Brilliance, Gift of the Wild, Greater Blessing) telt als "aan".
+  Stance of vorm (Defensive Stance, Bear Form): weg zodra je erin staat.
+- [ ] `/mh order why`: per buff "on / missing / unreadable", en wat ingeklapt is.
+- [ ] **Tas:** helemaal vol = titel "Bags full", bijna vol = "Bags almost full". Verkoop wat het noemt: de lijst wordt
+  korter; boven je grens (standaard 2 vrij) gaat het venster dicht. Met `/mh bagfull show` blijft het open.
+- [ ] **Recept-tooltip:** beroep dat geen van je characters heeft = "MH: none of your characters has <beroep>". Alleen
+  aan de andere kant = "MH: <beroep> only on characters you can't mail to: <namen>".
+- [ ] **Troll Warrior met alleen een healing potion:** Keys & macros → macro "Healing potion" ("Press: your best healing
+  potion. …") en de chatregel "a new macro you can make now: Healing potion". Een Warlock ziet nog "Healthstone …".
+- [ ] **Writ-venster** open en de writ inleveren: het venster gaat vanzelf dicht.
+- [ ] **Skill up (`/mh skillup`):** achter elk ontbrekend ingrediënt "about 50c (vendor)", "(auction house, from
+  Auctionator)" of grijs "no price". Onder de lijst: "Buying the rest costs about …" (+ "plus 1 item(s) without a
+  price"). Vendor-prijs klopt (kan lager met korting); kruid/erts alleen met een Auctionator-scan.
+- [ ] **"Doe dit nu" met een upgrade:** muis op [Aantrekken] = GEEN tooltip; op de itemnaam = item-tooltip met
+  vergelijking; op [Deze niet] = de korte zin. Klik op [Aantrekken] trekt het nog aan.
+- [ ] **What is what (niet-Hunter):** de vier hunter-pet-onderwerpen, "Rogue poisons" en "Comprehension (mage)" staan er
+  niet. Zoek "kat"/"cat" of typ "pet" in de zoekbalk bovenaan: geen pet-onderwerpen.
+- [ ] Rechtsboven "Toon alle classes" AAN: alles terug. Past de tekst (ook Duits/Frans)?
+- [ ] Hunter: pet-onderwerpen staan er, ook met de knop UIT. Rogue: poisons. Mage: Comprehension.
+- [ ] What is what → "Finding a group": "Looking For Group. Open it with the I key".
+- [ ] **Spirit Healer:** `/mh new` punt 4 zegt "free up to level 10. From level 11 … (bags too) … 25% …". What is what →
+  "Resurrection Sickness" noemt "(bags too)". Sterf onder 11: MH zegt "free below level 11".
+- [ ] **Ras-spells** in "Als het nodig is": Orc Blood Fury + Shatter Curse; Undead Will of the Forsaken + Cannibalize;
+  Dwarf Stoneform; Human Will to Survive (Human Rogue/Hunter: Shift-E = Will to Survive); Gnome Eureka! + Escape Artist;
+  Tauren War Stomp; Night Elf Elune's Light + Shadowmeld. Skyborne: geen regel.
+- [ ] Night Elf als tank (Prot Warrior/Bear): GEEN Shadowmeld-regel; als dps wel. Human Rogue/Hunter: blok D heeft
+  Perception. Gnome → Your race: Escape Artist "no root or slow can hold you (it does not help against a stun or fear)".
+- [ ] **Toetsenblok op je andere characters:** komt "Nieuw voor je toetsenblok"? "Plaats het" (of /mh block →
+  Bijwerken): daarna geen lege knoppen.
+- [ ] Geen rode foutmelding na `/reload`.
+
+### Forever — per class (Waar: "What to press" → "When needed"/"Keep on", of How you play. Regel alleen als je de spell kent.)
+- [ ] **Druid:** caster: Nature's Grasp (X), 18+ Hibernate, 8+ Entangling Roots. Cat 26+ Dash (R), in een groep Cower
+  (F); Cat 36+ Pounce ("from Prowl, behind it …"). Bear in een groep 28+ Challenging Roar.
+- [ ] **Druid:** Barkskin (44+) in elke vorm. Als caster: poison-regel (14-25 Cure Poison, 26+ Abolish Poison, nooit
+  allebei) en curse-regel; in Bear/Cat niet. Resto in een groep: Tranquility. Rebirth alleen in een groep (20+).
+- [ ] **Druid Balance 40+ (talent):** Keep on = Mark of the Wild, Thorns, Moonkin Form (Ctrl-3), tooltip "(no heals in it
+  …)". Ctrl-3 nog eens: weer caster? Andere richting: geen Moonkin-icoon. How you play: regel 22/32 (Soothe Animal,
+  Track Humanoids).
+- [ ] **Hunter:** 20+ Freezing Trap, 28+ Frost Trap. How you play → What comes later: regels op 14, 22, 24, 28, 32, 40,
+  46, tracking (8 spells), traps (4); Beginner mistakes: Cheetah/Pack.
+- [ ] **Mage:** Polymorph-regel. 12+ ALLEEN: Dampen Magic (in een groep weg); 20+ Mana Shield (Z). Remove Lesser Curse
+  (18+), Fire Ward (20+), Frost Ward (22+). Frost 30+: Cold Snap (Shift-C).
+- [ ] **Mage How you play:** 12/18 "Both go on your own Alt keys (block D)"; Dampen/Amplify-regel; 20 = de 12
+  teleports/portals bij naam, runen, prijs, "group clicks the portal", "not in a fight"; 28 = Jade/Citrine/Ruby, 2 min
+  gedeelde cooldown. (Shaman, Paladin, Hunter: hun Keep on is niet veranderd.)
+- [ ] **Mage/Priest/Warlock → `/mh weapons`:** "New weapon type?" zegt "A weapon type you don't know yet".
+- [ ] **Paladin:** Ret: Seal of the Crusader. 22+ Seal of Justice, 24+ Turn Undead, Holy/Prot 50+ Holy Wrath, 38+ Seal
+  of Wisdom. "In trouble?": Divine Protection (6-33), 34+ Divine Shield, nooit allebei, vóór Lay on Hands. 18+ Blessing
+  of Freedom. Blessing of Protection ("not the tank") alleen in een groep.
+- [ ] **Paladin How you play:** "Seals and auras" noemt de drie resistance auras; 40 "Summon Warhorse"; Greater
+  Blessings = "one cast blesses every player … of the same class".
+- [ ] **Priest:** 20+ Fear Ward en Shackle Undead. Psychic Scream. Disease-regel (14-31 Cure, 32+ Abolish, nooit
+  allebei). Dispel Magic (18+). Shadow: Vampiric Embrace met het talent; How you play "25 or 30".
+- [ ] **Priest 30+ Keep on:** Divine Spirit (eigen toets of "block D"; hogere rang op je balk gevonden?). 60 met Prayer
+  of Spirit: tooltip "(in a group: Prayer of Spirit)". How you play: Shadow 30 noemt Divine Spirit; regel vóór
+  "Talents:" (Mind Soothe … Prayer of Spirit).
+- [ ] **Rogue:** Gouge (6+), Sprint (10+), in een groep 16+ Feint (alleen: niet), Kidney Shot (30+), Blind (34+). Te druk?
+  Zeg het: dan gaat Gouge eruit.
+- [ ] **Rogue 20+ Keep on:** Instant Poison in je tas = één itemicoon, tooltip "(on both weapons)", toets van je rang op
+  de balk. Geen in je tas = geen icoon; level 25 met alleen rang II = geen icoon. Alleen een slijpsteen op je wapen:
+  icoon blijft; gif op main hand (en off hand als je die hebt): weg. What is what "Rogue poisons" noemt Mind-numbing en
+  Wound Poison.
+- [ ] **Shaman:** met Earth Totem 8+ Stoneclaw, 18+ Tremor; met Air Totem 30+ Grounding; met Water Totem 22+ Poison
+  Cleansing, in een groep 38+ Disease Cleansing. Purge (12+): Shift-Q op het 4-rijen-blok, op 12x4 "block D".
+- [ ] **Shaman Keep on:** weapon buff op je wapen = icoon weg (binnen 5 seconden). Alleen een slijpsteen: icoon blijft.
+- [ ] **Shaman How you play:** Frostbrand-zin "Since 12 Nov"; nieuwe regels bij What comes later; Beginner mistakes:
+  het element. Learn now/Next: Frost Resistance Totem "needs the Fire Totem", Fire Resistance "needs the Water Totem",
+  Nature Resistance/Sentry/Windwall "needs the Air Totem".
+- [ ] **Warlock:** 14+ Curse of Recklessness, 20+ Curse of the Elements (Shift-V), 26+ Curse of Tongues, 28+ Banish
+  (Shift-Q), 32+ Shadow Ward, 40+ Howl of Terror, 42+ Death Coil. How you play: regel vóór "Talents:" (Eye of Kilrogg …
+  Ritual of Doom).
+- [ ] **Warrior:** Arms/Fury Hamstring (V); Prot geen Hamstring (V = Disarm, 18+). Prot 16+ in een groep Mocking Blow
+  ("only works in Battle Stance …"), 26+ Challenging Shout; solo en Arms niet.
+- [ ] **Warrior:** Arms Retaliation; Prot Shield Wall; iedereen 22+ Intimidating Shout. Fury 30-35: geen Berserker
+  Rage, Intercept of Recklessness; 36+ Berserker Rage en Intercept, 50+ Recklessness. Arms 50+: geen Recklessness.
+  Beginner mistakes: "… and Shield Wall … All four need a shield".
+- [ ] **Warrior in een andere stance:** een stance-toets (bv. Overpower in Defensive) toont het plaatje, geen "?".
+
+### Meetpunten (Rob kijkt en zegt wat hij ziet; er is geen goed of fout)
+- [ ] Warrior: in een gevecht na Battle Shout `/mh order why`: "(read)" of "(your cast in this fight)", en bij "own cast
+  in a fight" een spell-id of "secret"?
+- [ ] Tracking (Find Herbs, Track Humanoids) en Trueshot Aura: verdwijnen ze uit Keep on als ze aan staan?
+- [ ] Shaman: Rockbiter Weapon op je wapen: 60 of 30 minuten?
+- [ ] Mocking Blow midden in een gevecht: werkt "Battle Stance, F, Defensive Stance" vlot?
+- [ ] Entangling Roots op een caster: blijft hij casten terwijl hij vastzit?
+- [ ] Rogue zonder richting, 30+: zie je de Kidney Shot-regel, en de Cheap Shot-regel nog?
+- [ ] Vampiric Embrace: op welk level mag het talent (25, 27 of 30)? Castbaar in Shadowform?
+- [ ] Berserker Rage terwijl je gefeard wegrent: kun je hem drukken, en stopt de fear?
+- [ ] Paladin 34+: na Divine Shield is Blessing of Protection op jezelf geweigerd, op een groepslid lukt hij? Divine
+  Protection grijs na Divine Shield?
+- [ ] Shadow Priest in Shadowform: Abolish Disease op jezelf zonder uit de vorm te gaan? Divine Spirit ook?
+- [ ] Prot Warrior zonder schild: geeft Shield Wall een foutmelding?
+- [ ] Firestone/Spellstone: hoe lang blijft het op je wapen (2 uur of 30 min)?
+- [ ] Paladin 40 na de Warhorse-quest: krijg je ook riding, en is het paard 60%?
+- [ ] Druid: blijft Track Humanoids aan na Cat Form?
+- [ ] Shaman: Far Sight casten of kanaliseren? Hoe vaak gaat Frostbrand af? Verkoopt een vendor Fish Oil/Shiny Fish
+  Scales, en dekt Reagent Economy ze?
+- [ ] Hunter: Eagle Eye zelf een plek kiezen? Eyes of the Beast: sta je stil en weerloos, en mag het in een gevecht?
+  Welke regels toont Beast Lore? Haalt Viper/Scorpid Sting je Serpent Sting weg; krijg je mana van Viper Sting?
+  Trackingknop bij de minimap met "Hunter Tracking"? "Enchanted Flare" (32): waar leer je hem, vervangt hij Flare?
+- [ ] Mage: haalt Amplify Magic Dampen Magic weg (en andersom)? Dampen/Amplify op jezelf zonder groep? Mana Agate én
+  Mana Jade tegelijk, en wacht de andere 2 minuten? Kost een teleport met Reagent Economy nog een rune?
+- [ ] Gnome Priest: sterkere Power Word: Shield door Eureka!? Gnome Mage: telt damage over time mee voor Eureka!?
+- [ ] Tauren Cultivation: 5 of 10 yards, instant of 3 seconden? Skyborne: Read Leyline tijdens Innervate?
+
 ## 4 dec (na 5.17.1) — FOREVER: leeg vakje op een toets die in je vorm niets doet (`/reload`)
 
 Rob: *"Maar dit is inderdaad wat ik wil: dat als we in bear vorm gaan, die tijdelijk weg is."* Gebouwd voor elke class
@@ -250,365 +390,6 @@ Overal: Hoe speel je → "Volgorde nu". De spell staat NIET meer in de rij, wel 
   erachter "With this you can no longer use Backstab." Zonder zo'n richting: geen upgrade, wel de oranje regel.
 - [x] **Warrior met een shield** (als je die hebt): een two-hander in de tas geeft geen "Upgrade" meer, wel de oranje
   regel met Shield Bash / Shield Block.
-
-## 3 dec (na 5.17.0) — FOREVER tooltip van een werpbijl/boog/geweer (`/reload`)
-
-- [x] ✅ (Rob 4 dec via Sparring, screenshot Crude Throwing Axe: grijze regel "MH: Voor je ranged slot: schiet of gooi
-  ermee om een vijand van een afstand naar je toe te halen.", geen oranje regel meer)
-  **Forever, Warrior (niet Hunter), hover over een Crude Throwing Axe (of een boog/geweer):** geen oranje regel
-  "Jouw richting gebruikt dit soort wapen niet" meer, maar een grijze regel "MH: For your ranged slot: shoot or throw it
-  to pull an enemy to you from a distance." Een Hunter ziet nog de oude groene/oranje regel.
-
-## 3 dec (nacht) — controleronde: tekstreparaties Forever + Overview (`/reload`)
-
-✅ **Hele sectie (ook de Overview-punten): Rob 5 dec** (via Sparring 05-12, letterlijk: *"1 2 4 en 5 gedaan en goed
-gekeurd"*). Rob keurde de sectie als geheel, niet per punt.
-
-- [x] **Midnight → Overview:** de Great Vault-kaart heeft nu de knop **"Delves & Vault"** (was "Great Vault"). Klik:
-  het tabblad Delves & Vault opent. De ondertitel zegt "Each button takes you to the details."
-- [x] **Overview, Great Vault-kaart met lege plekken:** de grijze regel zegt nu "…shows your World row; the Great Vault
-  window shows all three."
-- [x] **Forever, Warrior → "Which weapon?":** de regel "New weapon type?" zegt niet meer "keep tanking"; hij eindigt met
-  "the weapon type lines below say when the type matters."
-- [x] **Forever, Druid onder level 10 → "Which weapon?":** de regel "New weapon type?" staat er NIET. Vanaf level 10
-  wel, met "In your bear and cat forms".
-- [x] **Forever, Shaman → How to play, "When needed":** Poison/Disease Cleansing Totem hebben eigen regels ("removes one
-  poison every 5 seconds from everyone near the totem").
-- [x] **Forever, Warrior → "When needed":** Disarm zegt "an enemy with a weapon … Not on beasts"; Challenging Shout zegt
-  "all enemies close to you".
-- [x] **Forever Skill up → Next step:** de totaalregel eindigt op "…ingredient(s) without a price" (alleen als een
-  ingrediënt geen prijs heeft).
-
-## 3 dec (laat) — MIDNIGHT nieuwe eerste pagina "Overview" + Talebound-uitleg (⚠️ HERSTART, nieuw bestand)
-
-✅ **Getest door Rob, 3 dec** (via Sparring): *"Volgens mij ziet het er allemaal goed uit en er zijn geen fouten in de
-buksak."* Daarna twee kleine reparaties uit zijn screenshots (`/reload`):
-- [x] ✅ (Rob 3 dec via Sparring, screenshot: "0 of 9 Great Vault slots"; *"Het zijn echt negen van de Great Vault"*)
-      De Great Vault-kaart telt nu alleen de rijen uit het Vault-venster (Raid, Dungeons, World): "0 of 9" in plaats
-      van "0 of 10". De 10e activity is AFGELEID (niet gemeten) de "Or Collect x1"-keuze onderaan het Vault-venster.
-- [x] ✅ (Rob 3 dec via Sparring, screenshot) De derde kaart heet nu "Delves" (was "Delves & Vault").
-
-Overview (Modules/MidnightOverview.lua). Een nieuw bestand, dus het spel helemaal herstarten; `/reload` is niet genoeg.
-- [ ] Open MH (`/mh` of de minimap-knop). Je komt op de nieuwe pagina **"Overzicht"** (Engels: "Overview"). Links in de
-      zijbalk staat hij bovenaan, boven "Deze week". De andere tabbladen zijn hetzelfde als altijd.
-- [ ] Je ziet vijf kaarten. Bovenaan over de hele breedte **"Wat doe ik nu?"** met dezelfde stap als "Volgende" op Deze
-      week, en een knop. Daaronder twee aan twee: **Great Vault** (bv. "2 van 9 Great Vault-slots open deze week"; het getal komt uit het spel),
-      **Delves** (keys, shards, Valeera-level), **Deze week in het spel** (de meldingen uit "In the game now"),
-      **Gear upgraden** (hoeveel upgrade-stappen je crests betalen; ontbrekende enchants als die er zijn).
-- [ ] Elke knop opent het juiste tabblad: Deze week / Delves & Vault / Delves & Vault / Events / het venster "Mijn gear".
-- [ ] Maak het venster smal: de kaarten gaan onder elkaar staan. Shift+scroll boven het venster maakt alles groter of
-      kleiner, zoals overal.
-- [ ] Ga naar een ander tabblad, sluit MH en open het opnieuw: je komt weer op Overzicht.
-- [ ] Onderaan staat het vinkje **"Open MH op Deze week, zoals vroeger"**. Vink het aan, sluit en open MH: nu blijft
-      hij op het laatste tabblad staan (na herstart: Deze week). Vink het weer uit als je Overzicht wilt houden.
-- [ ] Een andere taal (als je kunt): titels en knoppen zijn vertaald.
-
-Talebound-uitleg (GameNews.lua), meteen zichtbaar tot de herkijkdatum:
-- [ ] Op Overzicht in de kaart "Deze week in het spel", en op Deze week in het oranje blok "In the game now", staan twee
-      nieuwe regels: **"Nieuw sinds 1 december: Talebound …  [+]"** en **"Let op bij Talebound: … reservekopie maakt.
-      [+]"**.
-- [ ] Klik op een regel: de rest van de uitleg klapt eronder open, de [+] wordt [-]. Nog een klik: weer dicht.
-- [ ] `/mh news` toont `talebound` (tot 13 jan) en `talebound_backup` (tot 16 dec, dat is een herkijkdatum).
-
-## 3 dec (avond) — MIDNIGHT december-events in "In the game now" + FOREVER kosten in Skill up (`/reload`)
-
-Midnight, december-events (GameNews.lua). Ze staan er pas een week vóór het event, dus nu nog niet te zien.
-- [ ] Typ `/mh news`. Onderaan staan drie nieuwe regels: `ev_delves_dec26`, `ev_middungeon_dec26` en
-      `ev_winterveil_26`. Elk staat op "hidden — shows from …". Op een EU-realm: Delves vanaf 9 dec, Dungeon vanaf 16 dec,
-      Winter Veil vanaf 8 dec.
-- [ ] Vanaf 8 dec (Winter Veil) en 9 dec (Delves) op de pagina "This Week" bovenaan, in het oranje blok "In the game now":
-      **"Delves Bonus Event, Dec 16 to Dec 23: delves and The Labyrinth of Kindo'jan give more rewards."** De knop
-      "News" wordt weer oranje. Na het event verdwijnt de regel vanzelf.
-- [ ] Zelfde in een andere taal (als je een tweede client hebt): de eventnaam is die van het spel, bv. Duits
-      "Bonusereignis: Tiefen".
-
-Forever, kosten in Skill up (ForeverSkillup.lua).
-- [ ] `/mh skillup`, kies een beroep waarvoor je iets mist. Achter elk ingrediënt dat je mist staat nu bv. **"about 50c
-      (vendor)"**, of "(auction house, from Auctionator)", of grijs "no price".
-- [ ] Onder de lijst: **"Buying the rest costs about …"**. Mist er een prijs, dan staat erbij "plus 1 item(s) without a
-      price".
-- [ ] Een verkoopbaar ding (bv. Coarse Thread): de prijs klopt met wat de vendor vraagt (kan iets lager zijn met
-      reputatiekorting). Een kruid of erts: alleen een prijs als Auctionator de veiling al eens gescand heeft.
-
-## 3 dec (later) — FOREVER stapel d: nieuwe "When needed"-regels + Dampen Magic (`/reload`)
-
-Waar: het Forever-paneel "What to press" → kopje "When needed". Een regel verschijnt alleen als je de spell al kent.
-- [ ] Mage (12+), ALLEEN (niet in een groep): regel "Alone against casters or elementals? Dampen Magic (…)". Ga in een
-  groep: de regel verdwijnt. Vanaf 20 ook "… Mana Shield (Z) takes the hits with mana …".
-- [ ] Warrior Protection (Defensive Stance), 18+: "A strong enemy hits you very hard? Disarm (V) …". In een groep, 26+:
-  "In a group: many enemies attack your friends at once? Challenging Shout …".
-- [ ] Druid als caster (Balance/Resto): Nature's Grasp (X) en vanaf 18 Hibernate. Als Cat (26+): Dash (R); in een
-  groep ook Cower (F). Als Bear in een groep (28+): Challenging Roar.
-- [ ] Hunter 28+: "An enemy leaves your pet and runs at you? Drop Frost Trap …" (key van je balk of "block D").
-- [ ] Paladin Retribution: Seal of the Crusader ("… then Judgement, then put your normal seal back"). Elke richting
-  22+: Seal of Justice; 24+: Turn Undead. Holy en Protection 50+: Holy Wrath.
-- [ ] Priest 20+: Fear Ward en Shackle Undead.
-- [ ] Rogue 16+, in een groep: Feint "lowers your threat". Alleen: geen Feint-regel.
-- [ ] Shaman met Water Totem in je tas: 22+ Poison Cleansing Totem ("Poison on you or a friend?"); in een groep 38+
-  Disease Cleansing Totem.
-- [ ] Warlock: 14+ Curse of Recklessness, 26+ Curse of Tongues, 28+ Banish (Shift-Q).
-- [ ] Twijfels die Rob koos (*"Uiteraard volg ik je advies"*): Frost Mage met Cold Snap (30+): "In big trouble and your
-  Frost spells are on cooldown? Cold Snap (Shift-C) …". Paladin 38+: "Low on mana? Put on Seal of Wisdom … keep using
-  Judgement …". Warlock 20+: "A tough enemy or a boss? Curse of the Elements (Shift-V) first."
-- [ ] "Doe dit nu" met een upgrade in je tas (regel "Upgrade: [item] · … [Aantrekken] [Deze niet]"): muis op
-  **[Aantrekken]** = GEEN tooltip meer. Muis op de **itemnaam** = de item-tooltip met vergelijking, zoals altijd. Muis op
-  [Deze niet] = de korte zin zoals vroeger. Klik op [Aantrekken] trekt het nog steeds aan.
-- [ ] Mage/Priest/Warlock → `/mh weapons`: de regel "**New weapon type?**" noemt geen staff/dagger/sword meer, maar
-  "A weapon type you don't know yet".
-- [ ] Geen rode foutmelding na `/reload`.
-
-## 3 dec — Forever Warrior: "Which weapon?" nieuwe wapensoort (`/reload`)
-
-✅ **Hele sectie: Rob 5 dec** (via Sparring 05-12, letterlijk: *"1 2 4 en 5 gedaan en goed gekeurd"*).
-
-- [x] Op je Warrior (Forever): open "Which weapon?" (`/mh weapons`). Direct onder de eerste regel staat een nieuwe regel
-  "**New weapon type?**": eerst leren bij een weapon master, je weapon skill begint op 1, eerst ophogen op makkelijke
-  vijanden, en een BiS-lijst kiest om stats, niet om de soort. Leest het goed en beantwoordt het je mace-vraag?
-- [x] Dezelfde pagina, regel "**Weapon type:**": aan het eind staat nu dat Weaponmaster 20 punten in Arms vraagt, en dat
-  bij tanken met een schild in Protection de soort wapen niet uitmaakt.
-- [x] Andere class (bv. Hunter, Mage of Druid) → "Which weapon?": ook daar een regel "**New weapon type?**" (Hunter:
-  "New ranged weapon type?"). Bij de Druid noemt hij Bear Form en Cat Form met de namen van je client.
-
-## 2 dec (vóór de tag 5.16.0) — Keep on in een gevecht + wapen-check (`/reload`)
-
-- [x] (Rob 2 dec, na de fix 86fb891: *"lol, nu werkt het al wel"*) Warrior: Battle Shout staat onder "Laat aan staan".
-  Begin een gevecht, druk Battle Shout: het icoon verdwijnt binnen een seconde, ook midden in het gevecht.
-- [ ] MEETPUNT: in een gevecht na Battle Shout `/mh order why`: staat er bij Battle Shout "(read)" of "(your cast in this
-  fight)", en bij "own cast in a fight" een spell-id of "secret"? Dat zegt of Forever je buffs in een gevecht wél laat
-  lezen, of dat de cast-route het werk doet.
-- [ ] Rogue met alleen een slijpsteen op je wapen (geen gif): het Instant Poison-icoon blijft staan (vroeger verdween
-  het). Met gif erop: weg. `/mh order why` zegt per buff on / missing / unreadable.
-- [ ] Shaman met een slijpsteen maar geen weapon buff: het weapon buff-icoon blijft staan.
-- [ ] Tas-venster: helemaal vol = titel "Bags full", bijna vol = "Bags almost full".
-
-## 2 dec (nacht, allerlaatst) — FOREVER paneel: kopjes inklappen + Keep on alleen wat je mist (`/reload`)
-
-Waar: het paneel What to press. (Rob 2 dec, GEMETEN: minnetjes staan er, Bear Form toont "Alles staat aan." ✓, de nieuwe
-regels verschijnen. Maar op slot kon hij niet klikken: sinds de reparatie werkt klikken op de kop ook op slot.)
-- [x] (Rob 2 dec, op slot na /reload: *"Ja, nu klapt het netjes dicht."*) Paneel OP SLOT: muis op het kopje "Laat aan staan" → tooltip "Klik: dit deel in- of uitklappen". Klik: het klapt
-  in. Naast de kopregel gaan klikken nog steeds door het paneel heen (op een vijand erachter).
-- [ ] Voor "Keep on" en "When needed" staat een plusje/minnetje. Klik op het kopje: het deel klapt in, met een teller
-  ("When needed (9)"). Nog eens klikken: weer open. Wissel van character: elk character onthoudt zijn eigen stand.
-- [ ] Keep on toont alleen de buffs die je NU mist. Zet ze één voor één op: elk icoon verdwijnt binnen een seconde
-  (buiten een gevecht). Alles aan: één regel met een groen vinkje "Everything is on.". Valt er één af: het icoon is terug.
-- [ ] Een buff van een andere speler (Prayer of Fortitude, Arcane Brilliance, Gift of the Wild, Greater Blessing) telt
-  ook als "aan". Stance/vorm (Defensive Stance, Bear Form): weg zodra je erin staat.
-- [ ] Shaman: weapon buff op je wapen = icoon weg (binnen 5 seconden: een wapen-buff geeft geen buff-event). Rogue: Instant Poison weg als hij op je main hand staat (en op je off
-  hand, als je daar een wapen hebt).
-- [ ] `/mh order why`: zegt per buff "on / missing / unreadable" en wat ingeklapt is.
-- [ ] MEETPUNT: tracking (Find Herbs, Track Humanoids) en Trueshot Aura: verdwijnen ze als ze aan staan? Zo niet: zeg
-  het (MH ziet ze dan niet als buff en laat ze staan; dat is de veilige kant).
-
-## 2 dec (nacht, laatst) — FOREVER "Keep on": Moonkin Form, Divine Spirit, Instant Poison (`/reload`)
-
-Waar: How you play → Wat druk je in (het paneel), het deel "Keep on".
-- [ ] Druid Balance 40+ met het talent: Keep on toont Mark of the Wild, Thorns en Moonkin Form (Ctrl-3); tooltip "(no
-  heals in it: press it again to leave it first)". Ctrl-3 nog eens in Moonkin: ben je weer caster? Bear/Cat/Resto:
-  geen Moonkin-icoon.
-- [ ] Priest 30+ (elke richting): Divine Spirit erbij, met je eigen toets of "block D". Staat er een hogere rang op je
-  balk: wordt die toets gevonden? Op 60 met Prayer of Spirit: tooltip "(in a group: Prayer of Spirit)". Shadow in
-  Shadowform: Divine Spirit castbaar zonder uit de vorm te gaan? How you play → Shadow → 30 noemt nu Divine Spirit.
-- [ ] Rogue 20+ met Instant Poison in je tassen: één icoon onder Keep on (itemicoon), tooltip "(on both weapons)". Een
-  rang Instant Poison op je balk: die toets op het icoon. Geen Instant Poison in je tassen: geen icoon. Level 25 met
-  alleen rang II (vereist 28): geen icoon.
-- [ ] Mage How you play → 12/18: "Both go on your own Alt keys (block D)". Shaman, Paladin, Hunter: Keep on onveranderd.
-- [ ] MEETPUNT: zet Rockbiter Weapon op en kijk naar de tijd op je wapen: 60 of 30 minuten? (Data spreekt zichzelf tegen;
-  bepaalt of "60 minutes" in de Shaman-tekst klopt.)
-
-## 2 dec (nacht, later) — FOREVER crowd control en andere gevechtsknoppen in "When needed" (`/reload`)
-
-Waar: How you play → Wat druk je in (het paneel), onder "When needed".
-- [ ] Mage: "A second enemy, a Beast or a Humanoid? Polymorph …". Hunter (20+): "A second enemy coming at you? Freezing
-  Trap … at your feet".
-- [ ] Warrior: Arms/Fury "… Hamstring" met V; Prot GEEN Hamstring-regel (V is daar Disarm). Prot 16+ in een groep: de
-  Mocking Blow-regel ("… only works in Battle Stance: switch, press it, then back to Defensive Stance"); solo niet; Arms
-  nooit. Fury 30-35 geen Intercept/Recklessness; vanaf 36 Intercept, vanaf 50 Recklessness. Arms 50+: geen
-  Recklessness-regel.
-- [ ] Druid: Balance/Resto (8+) de Entangling Roots-regel; Bear/Cat niet. Cat 36+: de Pounce-regel ("from Prowl, behind
-  it … Ravage or Shred opens better").
-- [ ] Rogue: Kidney Shot (30+), Gouge (6+), Blind (34+) elk een eigen regel. Is het paneel te druk? Zeg het: dan gaat
-  Gouge er als eerste uit (advies B).
-- [ ] Priest Shadow: de Vampiric Embrace-regel zodra je het talent hebt. How you play zegt nu "25 or 30".
-- [ ] Shaman (8+): Stoneclaw Totem-regel, alleen met Earth Totem in je tassen.
-- [ ] MEETPUNTEN:
-  1. Mocking Blow midden in een gevecht: werkt "Battle Stance, F, Defensive Stance" vlot?
-  2. Entangling Roots op een caster-vijand: blijft hij casten terwijl hij vastzit? (De zin zegt "it can still cast".)
-  3. Rogue zonder richting, 30+: zie je de Kidney Shot-regel, en de Cheap Shot-regel nog?
-  4. Vampiric Embrace: op welk level staat de client het talent toe (25, 27 of 30)? En kun je hem in Shadowform casten?
-
-## 2 dec (nacht) — FOREVER noodknoppen en dispels in "Wat druk je in" → "When needed" (`/reload`)
-
-Waar: How you play → Wat druk je in (het paneel), onder "When needed". De toets komt uit het blok.
-- [ ] Warrior: Arms (Battle Stance) "Several enemies hitting you up close? Retaliation"; Prot (Defensive) "Big damage
-  coming? Shield Wall"; Fury vanaf 36 (Whirlwind) "An enemy that fears or saps? Berserker Rage"; level 30-35 Fury nog
-  geen Berserker Rage-regel (speelt als Arms). Iedereen vanaf 22: "Too many enemies on you? Intimidating Shout".
-  How you play → Beginner mistakes: "… and Shield Wall … All four need a shield".
-- [ ] Druid: Barkskin-regel in elke vorm (44+). Als caster/Moonkin/Tree: poison-regel (14-25 Cure Poison, vanaf 26
-  Abolish Poison, NOOIT allebei) en curse-regel; in Bear/Cat niet. Resto in een groep: Tranquility; alleen: niet.
-  Rebirth-regel alleen in een groep (20+), na een invite binnen een paar seconden, na leave weg.
-- [ ] Mage: curse-regel (Remove Lesser Curse, 18+), Fire Ward (20+) en Frost Ward (22+) als twee regels.
-- [ ] Paladin: "In trouble?" met Divine Protection (6-33), vanaf 34 Divine Shield, nooit allebei; vóór Lay on Hands.
-  "Rooted or slowed? Blessing of Freedom" (18+). Blessing of Protection-regel ("not the tank") alleen in een groep.
-- [ ] Priest (ook Shadow): "Too many enemies on you? Psychic Scream"; disease-regel (14-31 Cure, 32+ Abolish, nooit
-  allebei); Dispel Magic-regel (18+).
-- [ ] Rogue: Sprint-regel (10+). Warlock: Shadow Ward (32+), Howl of Terror (40+), Death Coil (42+).
-- [ ] Shaman: Tremor Totem (18+, alleen met Earth Totem in je tassen), Grounding Totem (30+, alleen met Air Totem).
-  Purge (12+): op het 4-rijen-blok met Shift-Q; op 12 x 4 (`/mh block style 12x4`) met "block D" of de toets van je
-  eigen balk.
-- [ ] MEETPUNTEN (A+B konden het niet meten):
-  1. Berserker Rage terwijl je gefeard wegrent: kun je hem indrukken, en stopt de fear? (Bepaalt of de zin "Feared? … breaks
-     it" mag; nu zegt hij "first".) Online NIET beslist: gidsen spreken elkaar tegen; DB2 zegt wel dat hij de fear
-     weghaalt ALS je hem kunt drukken.
-  (Online beslist 2 dec, van de lijst: Blessing of Freedom haalt een root/slow die er al zit weg — DB2 1044 + Icy
-  Veins Forever Prot/Holy/Ret; Rebirth: in Moonkin blijf je Moonkin — DB2 + Blizzard deep dive 30 sep; uit Bear/Cat
-  ga je uit je vorm — Icy Veins Forever Feral 4 nov. Rapport `Tools\verhuizing\drie-meetpunten-online-02-12.md`.)
-  4. Paladin 34+: na Divine Shield is Blessing of Protection op jezelf geweigerd, op een groepslid lukt hij; Divine
-     Protection is grijs na Divine Shield (gedeelde 5 min).
-  5. Shadow Priest in Shadowform: Abolish Disease op jezelf, zonder uit de vorm te gaan (data zegt: ja).
-  6. Prot zonder schild: Shield Wall geeft een foutmelding.
-
-## 2 dec (middag na release) — FOREVER tussendoor: Tas vol werkt mee, "none of your characters" (`/reload`)
-
-- [ ] Tas (bijna) vol → het venster "Bags full" gaat open. Verkoop bij een vendor wat het noemt: de lijst wordt meteen
-  korter. Zit je weer boven je grens (/mh bags, standaard 2 vrij), dan gaat het venster vanzelf dicht. Met
-  `/mh bagfull show` geopend blijft het open en werkt alleen bij.
-- [x] (Rob 2 dec, screenshot: "je andere characters met Leatherworking: Ima Druiddude (52 …), Ima Hunterdude (50 …),
-  Ima Shammydude (60 …)") Troll Warrior, Pattern: Rugged Leather Pants (item 7288): de tooltip noemt nu je Leatherworking-characters op
-  DEZELFDE server en kant (Ima Druiddude 52, Ima Hunterdude 50, Ima Shammydude 60). Voorheen "another realm" door een
-  realmnaam die Forever anders opsloeg; nu beslist het servernummer (GEMETEN: al je characters = 6944). `/mh alttip`:
-  de lijst hoort nu "counts" te zeggen bij je Horde-characters.
-- [ ] Recept van een beroep dat GEEN van je characters heeft: "MH: none of your characters has <beroep>". Hebben alleen
-  characters van de andere kant het: "MH: <beroep> only on characters you can't mail to: <namen>".
-- [ ] Troll Warrior met alleen een healing potion (geen Healthstone): Keys & macros → de macro heet nu "Healing potion"
-  met "Press: your best healing potion. …"; ook de chatmelding "a new macro you can make now: Healing potion". Een
-  Warlock ziet nog "Healthstone, potion with Shift".
-- [ ] Writ-venster open, en je levert die writ in: het venster gaat vanzelf dicht.
-
-## 2 dec (avond) — FOREVER Priest, Warlock, Paladin, Druid, Rogue: de laatste gaten (`/reload`)
-
-- [ ] Paladin → How you play: "Seals and auras" noemt de drie resistance auras; bij 40 "Summon Warhorse"; de Greater
-  Blessings-regel zegt NIET meer "they last longer" (dat was fout: beide duren 1 uur) maar "one cast blesses every
-  player … of the same class".
-- [ ] Priest en Warlock: een nieuwe regel vóór "Talents:" (Mind Soothe … Prayer of Spirit; Eye of Kilrogg … Ritual of Doom).
-- [ ] Druid: regel 22/32 (Soothe Animal, Track Humanoids). Rogue: What is what → "Rogue poisons" noemt Mind-numbing en Wound Poison.
-- [ ] MEETPUNTEN: Firestone/Spellstone, hoe lang blijft het op je wapen (data 2 uur, een gids 30 min)? Paladin 40 na
-  de Warhorse-quest: krijg je ook riding, en is het paard 60%? Track Humanoids: blijft het aan na Cat Form?
-
-## 2 dec (middag na release) — FOREVER Shaman: resistance- en reinigingstotems, Frostbrand, Water Walking, Far Sight (`/reload`)
-
-- [ ] Een Shaman → How you play: bij "Totems and weapon buffs" een zin over Frostbrand Weapon en "Since 12 Nov"; bij What
-  comes later nieuwe regels (22/38, 22/28, 24/28/30, 26, 28, 34/36); bij Beginner mistakes de regel over het element.
-- [ ] Learn now / Next: Frost Resistance Totem zegt "needs the Fire Totem", Fire Resistance Totem "needs the Water Totem",
-  Nature Resistance/Sentry/Windwall "needs the Air Totem" (als je dat item nog niet hebt).
-- [ ] MEETPUNTEN: Far Sight: casten of kanaliseren? Frostbrand: hoe vaak gaat het af? Verkoopt een vendor Fish Oil/Shiny
-  Fish Scales, en dekt de perk Reagent Economy ze?
-
-## 2 dec (middag na release) — FOREVER Hunter: tracking, Eagle Eye, stings, Frost Trap, Flare, aspecten (`/reload`)
-
-- [ ] Een Hunter → How you play → What comes later: nieuwe regels op 14, 22, 24, 28, 32, 40, 46, de tracking-regel met
-  alle 8 Track-spells, en de trap-regel met alle vier de traps; bij Beginner mistakes de Cheetah/Pack-regel.
-- [ ] MEETPUNTEN (niet als feit in de tekst):
-  - Kun je bij Eagle Eye zelf een plek kiezen? Staat je Hunter stil en weerloos tijdens Eyes of the Beast, en mag dat in een gevecht?
-  - Welke regels toont Beast Lore echt in de tooltip?
-  - Haalt Viper Sting of Scorpid Sting je Serpent Sting weg? Krijg je zelf mana van Viper Sting?
-  - Is er een trackingknop bij de minimap met een menu "Hunter Tracking"?
-  - "Enchanted Flare" (level 32): waar leer je hem, en vervangt hij Flare?
-
-## 2 dec (middag na release) — FOREVER Mage: teleports, portals, Dampen/Amplify, mana-gems (`/reload`)
-
-- [ ] Een Mage → How you play → What comes later: een regel over Dampen Magic (12) en Amplify Magic (18); bij 20 de
-  12 teleports/portals bij naam (Alliance/Horde), runen en prijs, "group clicks the portal", "not in a fight"; bij 28
-  de gems Jade/Citrine/Ruby, één van elk, 2 minuten gedeelde cooldown.
-- [ ] MEETPUNTEN (niet gemeten, staan NIET als feit in de tekst behalve waar genoemd):
-  - Haalt Amplify Magic je Dampen Magic weg (en andersom)?
-  - Kun je Dampen/Amplify op jezelf casten zonder groep? (de tekst zegt "on yourself or someone in your group")
-  - Kun je een Mana Agate én een Mana Jade tegelijk in je tas hebben? Na het gebruik van de ene: wacht de andere 2 minuten?
-  - Met de Legacy-perk Reagent Economy: kost een teleport dan nog een rune?
-
-## 2 dec (nacht) — Coreway-campagne: startplek + Folio stap 6 (`/reload`, 12.1.7)
-
-- [x] (Rob 2 dec: 0/14 nieuw char, 5/14 Paladin) DERDE RONDE: in het campagneblok staat nu ook "Done on this character: n/14 quests" (op je char die al begon
-  een hoger getal dan op een nieuw char).
-- [x] (Rob 2 dec) DERDE RONDE: eenmalig kaartje per character, in het venster "Nieuw voor je …" (komt vanzelf na inloggen of
-  /reload, of met /mh new): kop "New in 12.1.7: The Coreway Advance", dezelfde tekst + teller, knoppen "Show the way"
-  (pijl) en "Got it, hide this". Daarna niet meer op dat char. Op een char met de campagne af: geen kaartje.
-- [x] (Rob 2 dec) NA DE TWEEDE RONDE: tab Deze week → "New in 12.1.7: The Coreway Advance" staat nu open BOVEN "+ Also handy"
-  (niet meer erin). "+ Also handy" blijft dicht.
-- [x] (Rob 2 dec: waypoint bracht hem bij de Missive) Folio-tab, Folio op 5/7: direct onder "Unlocked: 5/7 steps" staat nu de route-regel (Missive → Umbric →
-  Rommath …) met een blauwe "[set a waypoint]". Klik → pijl/waypoint naar de Magister's Missive (Silvermoon 50.9, 73.6).
-
-- [x] (Rob 2 dec) Een char die The Coreway Advance nog niet heeft: tab Deze week → kopje van de campagne zegt nu "pak de eerste op
-  bij Lor'themar Theron, boven in Silvermoon City, of druk Shift-J: Adventure Guide -> Suggested Content".
-- [x] (Rob 2 dec: "Show The Way … naar Lor'themar, die werkte") Er staat nu een knop "Show the way" onder die regel. Klik → pijl/waypoint naar Lor'themar (Silvermoon 45.4, 70.3).
-- [x] (Rob 2 dec, zie hierboven) Folio-tab, als stap 6 de volgende is: de regel noemt nu Magister's Missive (Silvermoon 50.9, 73.6) → Magister
-  Umbric → Rommath geeft de quest; daarna de campagne uitspelen; Runic Archive Orb + de nieuwe quest naar Rommath.
-- [ ] (NIET TESTBAAR voor Rob, geen Spaanse client) (Alleen met een Spaanse client, anders overslaan) De stad heet in MH nu overal "Ciudad de Lunargenta", net als
-  op de kaart; "Corte de Lunargenta" en "Portal a Lunargenta" bleven zo.
-- [x] MEETPUNT (Rob 2 dec: de Missive WAS nodig, "dat klopt"): moest je echt eerst op de Missive klikken, of gaf Rommath de quest meteen (na stap 5)? Zygor zegt: de
-  Missive alleen als je de quest nog niet hebt.
-
-## 2 dec (laat) — FOREVER ras-spells in "Wat druk je in" (`/reload`)
-
-- [x] (Rob 2 dec, Troll Warrior 7, nl: s-E Berserking, a-2 Rapid Regeneration) Troll (bv. Robs Troll Warrior): Wat druk je in → "Als het nodig is": "A strong enemy? Berserking (Shift-E)." en
-  "After a kill, low on health? Rapid Regeneration (…)" (met de echte toets of "block D").
-- [ ] Een ander ras: Orc → Blood Fury + Shatter Curse; Undead → Will of the Forsaken + Cannibalize; Dwarf → Stoneform;
-  Human → Will to Survive (Human Rogue/Hunter: Shift-E is nu Will to Survive, niet meer Perception); Gnome → Eureka! (als
-  je class hem heeft) + Escape Artist; Tauren → War Stomp; Night Elf → Elune's Light + Shadowmeld. Skyborne: geen regel.
-- [ ] Na de mini-ronde: Night Elf als tank (Prot Warrior / Bear) krijgt GEEN Shadowmeld-regel; als dps wel, met "Then
-  stand still and do nothing …". Human Rogue/Hunter: blok D heeft Perception, niet nog een keer Will to Survive.
-- [ ] How you play → Your race (Gnome): Escape Artist zegt nu "no root or slow can hold you (it does not help against a
-  stun or fear)".
-- [ ] MEETPUNTEN (alleen in het spel; de twee onderzoeksrondes waren het oneens of konden het niet meten):
-  - Gnome Priest: geeft Eureka! een sterkere Power Word: Shield? (shield met en zonder Eureka!)
-  - Gnome Mage: telt damage over time mee voor Eureka!?
-  - Tauren: Cultivation, werkt het binnen 5 of 10 yards, en is het instant of 3 seconden casten?
-  - High Order Skyborne: kun je Read Leyline gebruiken tijdens Innervate?
-
-## 2 dec (avond) — Macro's opruimen + geen "MH …" en geen "?" meer (`/reload`)
-
-- [x] Druid 20 in Cat Form: onder de MH-knoppen staat GEEN "MH …" meer. Toetsen die in Cat nog niets doen (2, R, Shift-Z,
-  Shift-C …) tonen het plaatje van de gewone spell (Moonfire, Thorns …) in plaats van "?". Indrukken doet daar nog steeds
-  niets. Je muistoetsen 7 (Mark of the Wild) en 9 (Thorns) idem, en ze staan er nog.
-  ✅ Rob 2 dec (via Sparring 02-12): *"Er staat geen MH meer, daar ben ik echt super blij mee. 7, 9 staan keurig op de plek."*
-- [x] In Bear Form hetzelfde. Is het plaatje dof/rood of gewoon? (Dat weten we nog niet: zeg het even.)
-  ✅ Rob 2 dec: *"precies hetzelfde. … dingen die ik niet kan gebruiken, worden netjes dof"* (dof = GEMETEN door Rob).
-- [x] Op de Druid: komt het kaartje "Old Midnight Helper macros"? Kies Opruimen: de chat noemt de namen (alleen "MH … 28B"
-  en "MH <toets>" van deze Druid die op geen balk staan). /macro: je eigen macro's en alles op je balken staan er nog.
-  ✅ Rob 2 dec: opgeruimd, *"eigen macro's nog staan en bijna verder niks anders meer"*.
-- [ ] Je andere characters met het toetsenblok, één voor één: komt "Nieuw voor je toetsenblok"? Kies "Plaats het" (anders:
-  /mh block → Bijwerken). Daarna geen lege knoppen meer in het blok.
-- [ ] Warrior in een andere stance: een stance-toets (bv. Overpower in Defensive Stance) toont het plaatje, geen "?".
-
-## 2 dec (middag) — KORT, voor Robs Druid 20 (`/reload`, buiten een gevecht)
-
-Rob: *"op dit moment compleet de weg kwijt"*. Alleen deze vijf:
-✅ Rob 2 dec (Druid 20, via Sparring 02-12): 1, 2, 4 en 5 goed (Barkskin nog niet geleerd); 3: de nieuwe MH-macro's staan
-in de character-tab; de oude in General zijn daarna opgeruimd (zie "2 dec (avond)").
-- [x] **Ctrl-R in Cat Form:** de knop toont het Revive-icoon, niet meer "MH CTRL-R 28B". Bij een dode vriend: één druk →
-  je gaat uit Cat Form en rezt hem. (Icoon gezien; het rezzen zelf nog niet geprobeerd.)
-- [x] **Knoppen zonder keuze:** Barkskin (Z), je race-spell (Shift-E) en de vormen (Ctrl-1/2/3) tonen nu de echte spell,
-  zonder "MH …"-tekst eronder. (Knoppen die iets kiezen, zoals 1 = Wrath/Claw/Maul, blijven een macro.)
-- [x] **Geen nieuwe "28B":** typ `/macro`, tab met je eigen naam: nieuwe "MH …"-macro's komen daar (tot 30), niet meer
-  bij Algemeen met "28B" erachter. De oude "28B"-macro's blijven staan (weggooien alleen als jij dat zegt).
-- [x] **How you play → Cat:** bij 40 staat "Shifting Power … costs mana … and gives 40 Energy"; onder Beginner mistakes
-  staat nu ook "Esc > Options > Combat > Personal Resource Display".
-- [x] **How you play, rollen dicht:** de zin zegt "Druk op de knop Alle rollen" (niet meer "bovenaan").
-
-## 2 dec — FOREVER What is what: onderwerpen van een andere class verborgen (`/reload`)
-
-- [ ] Druid (of elke class behalve Hunter): MH-venster → What is what. De vier hunter-pet-onderwerpen, "Rogue poisons"
-  en "Comprehension (mage)" staan er NIET meer. Zoek op "kat" (nl) of "cat": geen pet-onderwerpen.
-- [ ] Rechtsboven, links van het zoekvak: "Toon alle classes" met UIT/AAN. Zet hem AAN: alles staat er weer. Past de
-  tekst (ook in het Duits of Frans), zonder over de kop links te lopen?
-- [ ] Ook de zoekbalk bovenaan (titelrij): typ "pet" op de Druid → geen What is what-pet-onderwerpen (met de knop aan wel).
-- [ ] Hunter: de pet-onderwerpen staan er gewoon, ook met de knop UIT. Rogue: poisons. Mage: Comprehension.
-- [ ] What is what → "Finding a group": de zin zegt nu "Looking For Group. Open it with the I key".
-- [x] Cooking-prijs: ✅ Rob 2 dec (Cook Torka, Horde, screenshot via Sparring 02-12): Apprentice Cook = 1 silver. Staat
-  nu in What is what → "First Aid and Cooking" (7 talen).
-- [x] MEETPUNT (Rob 2 dec, Rawrk, Horde: 1 silver; tekst nu "First Aid also 1 silver", 7 talen) (als je toevallig bij een First Aid-trainer staat): wat kost Apprentice First Aid? De tekst zegt nu
-  "about the same (the guides say)".
-- [ ] Spirit Healer-teksten: `/mh new` → punt 4 zegt "free up to level 10. From level 11 … (bags too) … 25% …". What is
-  what → "Resurrection Sickness" noemt "(bags too)". Sterf onder 11 en loop als geest: MH zegt "free below level 11".
 
 ## 1 dec (heel laat) — FOREVER controleronde-keuzes (Robs "advies") + Druid zonder Bear Form (`/reload`)
 
