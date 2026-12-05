@@ -26,6 +26,22 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever bazengids: "Je bent in: [kamer]" + de baas die bij die kamer hoort (idee 1 uit het Twinmap-onderzoek, 5 dec) — ✅ JA voor ONDERZOEK, nog niet bouwen
+- Wat: in een Forever-dungeon toont de bazengids in welke kamer je staat, en welke baas daar hoort.
+- Herkomst: het Twinmap-onderzoek (Sparring 05-12). Twinmap toont posities in dungeons met een externe app die de
+  minimap leest. Dat kan een addon niet; dit is het deel dat wél kan.
+- Rob via Sparring 05-12, letterlijk: *"begin met een maar zoek eerst alles af voor dat ik moet gaan meten in een
+  dungeon, er moet iets online te vinden zijn zodat we niet dubbel werk gaan doen"* ("een" = idee 1 van 3).
+- Onderzoek loopt bij Sparring 05-12: kamernamen per dungeon (DB2/online), welke baas in welke kamer, en of de client
+  de kamernaam doorgeeft. Bouwen pas na het rapport én Robs ja.
+- GEMETEN 5 dec (grep in Modules/): geen ForeverDungeonGuide-bestand leest nu de kamernaam (GetSubZoneText /
+  GetMinimapZoneText); positieve controle: 11 andere bestanden gebruiken die wel (o.a. DelveCoach, InstanceMap,
+  GroupFloorProbe = `/mh groupmap`).
+- Nog niet gekozen (de andere 2 ideeën uit hetzelfde onderzoek):
+  2. Pijl naar een groepslid (Forever).
+  3. Verdieping per groepslid (Midnight): `/mh groupmap` opnieuw testen in een dungeon met meer verdiepingen.
+- Voor wie: N + V. Spel: F (idee 3: M). Werk: nog onbekend (hangt af van het onderzoek).
+
 ### Forever: 3 teksten kloppen niet meer na de hotfix van 4 dec (wachters, 5 dec) — ✅ JA, GEREPAREERD 5 dec, wacht op test
 - Rob via Sparring 05-12, letterlijk: *"3 teksten  opzoeken en evt repareren,"*. Bron: docs/CONTENT_WATCH.md blok
   2026-12-05 (Blizzard "WoW Forever Hotfixes - December 4, 2026"; de Blizzard-tekst is niet door de bouwchat zelf gelezen).
@@ -74,6 +90,9 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Plan (van Sparring 04-12, staat in die chat): stap 0 = onderzoek — Midnight-geheime waarden (wat mag een addon nog
   naar buiten geven), ToS en CurseForge-regels, licentie (MH is MIT, GEMETEN in LICENSE; Twinmap GPL-3.0-only, GEMETEN door Sparring 04-12 in TwinmapForever.toc "## X-License").
 - Voor wie: N + V. Spel: M + F. Werk: groot (AFGELEID). Status: gepauzeerd, niets gebouwd, geen onderzoek gestart.
+- ➡️ 5 dec: uit het Twinmap-onderzoek kwamen 3 kleinere ideeën binnen het spel. Idee 1 (bazengids "Je bent in:
+  [kamer]") = JA voor onderzoek; idee 2 (pijl naar groepslid, F) en 3 (verdieping per groepslid, M) nog niet gekozen.
+  Zie het item "Forever bazengids: Je bent in" bovenaan Open.
 
 ### Forever "Wat druk je in": rol-knopjes (Druid Bear/Cat/Restoration; Priest, Paladin, Shaman) (vraag van Rob, 4 dec) — ✅ JA (Sparring: "Akkoord op A-F … Bouw maar"), GEBOUWD 4 dec nacht, ✅ GETEST 5 dec (Rob via Sparring: "1 t/m 4 is goed gekeurd")
 - Rob: *"Daar wil ik graag dan die knopjes hebben, zodat ze heel snel kan schakelen daartussen … Het is inderdaad ook

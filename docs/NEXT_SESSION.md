@@ -44,6 +44,10 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    gekeurd"*): "3 dec (na 5.17.0)" werpbijl-tooltip, "3 dec (nacht)" controleronde (hele sectie, ook Overview), "3 dec —
    Forever Warrior" nieuwe wapensoort, en "4 dec — geen Upgrade" incl. de 2 controles. Blijft OPEN: "3 dec (later)" When
    needed + Dampen Magic (punt 3 van Robs lijst), en de andere 3 dec-secties (laat, avond).
+5. 📝 **Nieuw IDEEEN-item, alleen docs:** Forever bazengids "Je bent in: [kamer]" + de baas van die kamer (idee 1 uit het
+   Twinmap-onderzoek). Rob: *"begin met een maar zoek eerst alles af voor dat ik moet gaan meten in een dungeon …"*.
+   JA voor onderzoek; het onderzoek loopt bij Sparring 05-12. NIET bouwen vóór het rapport en Robs ja. Idee 2 en 3
+   (pijl naar groepslid; verdieping per groepslid) nog niet gekozen. Verwijzing staat ook onder het Twinmap-item.
 
 ## ▶▶▶ VOOR MORGEN (4 dec) — eerst doen
 
