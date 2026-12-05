@@ -10,10 +10,10 @@ leest dit eerst en werkt het aan het eind bij. Plan: `docs/PLAN_WERKWIJZE_2026-1
 
 ## 0. Laatste verslag
 
-- [2026-12-03] 🎬 **Regie** (cloud-ronde, 08:15) — Raakt Rob: 5.15.0 en 5.16.0 stonden 2 dec op CurseForge (tag `v5.16.0` = `.toc`; site live 8/8, `data/built_from.json` = `v5.16.0`, laatste echte site-push 2 dec 22:36 +0100, `78c9be4b`). Eclipse-PTR is 3 dec echt begonnen (forumcategorie, Season 3-dungeontests; geen 12.2-build in wago). 12.1.7 live, build 71263, nul [MOET GEFIKST].
-  Scheef: 🆕 de data-wachter vond 3 dec een tweede Magister's Missive-skip voor de Folio (balkon richting Isle of Quel'Danas, hotfix 2 dec); of dat onze plek (50.9, 73.6) is, is niet gemeten. Opgelost: site-briefje 205 → 166 regels; `NEXT_SESSION.md` 1380 → 981 (gesplitst). Open: snapshot loopt achter, C2 blinde vlek 802; 8 ideeënvoorstellen; Self Cast, Dual Spec, Holy Paladin, Sunder Armor.
-  Wachters: alle vijf dagelijkse + nachtcontrole hebben een regel van 3 dec. Ideeënbus liep zo 29 nov. Wacht op Rob: 4 punten.
-  Niet gelezen: de pc (lokale commits, helpers, recepten, `BOUW_VRAAG.md` lokaal), CurseForge zelf, mail, wachters inhoudelijk (alleen kop/regel van 3 dec en de Folio-bevinding), 12.2-bronnen, `docs/forever/` inhoud; `TESTLIJST.md` niet op 5.16.0-functies nagelopen; tabel 2 niet bestand voor bestand tegen `ls` (nieuw sinds 2 dec: `CF_COMMENT_5.15.0.md`, `CURSEFORGE_5.15.0/5.16.0.md`; nu 327 `docs/*.md`, gisteren 324). Repo was ondiep; `--unshallow` gedaan.
+- [2026-12-05] 🎬 **Regie** (cloud-ronde, 08:15) — Raakt Rob: 5.17.0 (3 dec) en 5.17.1 (4 dec) staan op CurseForge (tag `v5.17.1` = `.toc`; site: `data/built_from.json` = `v5.17.1`, laatste echte site-push 4 dec 22:07 +0100 `d7e3e2e8`, daarna alleen #now-commit 5 dec 05:32). Site-briefje is **219 regels, grens 200**.
+  Scheef: 🆕 de Forever-hotfix van 4 dec maakt onze tekst fout: Lone Wolf is 15% (wij: 20%, `ForeverHowToPlay.lua:871` + nlNL:845), Elder Bloodmane's Purge haalt geen spelerbuffs meer weg (wij: `enUS.lua:7348`), Strider Kick deelt cooldown met Aimed/Multi-Shot (`:902`). Nul [MOET GEFIKST] bij de API-wachter. Open: snapshot loopt achter, C2 blinde vlek 802; 8 ideeënvoorstellen; Self Cast, Dual Spec, Holy Paladin, Sunder Armor.
+  Wachters: alle vijf dagelijkse + nachtcontrole hebben een regel van 5 dec. Ideeënbus liep zo 29 nov (volgende zo 6 dec). Wacht op Rob: 4 punten.
+  Niet gelezen: de pc (lokale commits, helpers, recepten, `BOUW_VRAAG.md` lokaal), CurseForge zelf, mail, wachters inhoudelijk (alleen kop/regel van 5 dec en de drie Forever-bevindingen), 12.2-bronnen, `docs/forever/` inhoud; `TESTLIJST.md` niet op 5.17.x-functies nagelopen; 7 vertalingen van `FDG_BMAW_5_D3` niet gemeten. Beide repo's waren ondiep; `--unshallow` gedaan.
 
 De regisseur vervangt dit blok elke ronde door het nieuwe verslag. Eén verslag, niet een logboek: de vorige staat in git.
 
@@ -74,13 +74,13 @@ sinds 11 nov **`regisseur`** (`/regisseur` of "doe de regie-ronde"; doet hoofdst
 
 ## 3. Stand van het plan
 
-| # | wat | stand (GEMETEN 3 dec op `main`, alle rijen nagelopen) |
+| # | wat | stand (GEMETEN 5 dec op `main`; rij 1–4 alleen op bestaan van script/commit) |
 |---|---|---|
 | 1 | Toets (6 vragen) en ideeënlijst | ✅ af |
 | 2 | Prikbord en drie vaste woorden | ✅ af (`docs/SITE_SEIN.md`) |
 | 3 | Controles C1, C3, C5 | C1 en C3 ✅ in de lint. C5 ✅ gebouwd (`c9d3e66`, in `/mh selftest`). |
 | 4 | Controles C2 en C4 | ✅ gebouwd (`tools/data_check.py`). C4: 65 → 3 namen over (commit `f08366b`, Robs ja). |
-| 5 | Nachtcontrole en ideeënbus | ✅ draaien. Nachtcontrole 3 dec: C1 en C2 0 nakijken. Ideeënbus liep zo 29 nov (3 voorstellen, `0450fac`). |
+| 5 | Nachtcontrole en ideeënbus | ✅ draaien. Nachtcontrole 5 dec: C1 en C2 0 nakijken. Ideeënbus liep zo 29 nov (3 voorstellen, `0450fac`). |
 | 5b | **De regisseur** (deel 8) | ✅ gebouwd 11 nov (`f34b15f`): routine en recept. Proefrun `c24bbe4` vond de drie testpunten. |
 | 6 | Recepten | niet begonnen |
 | 7 | `/mh selftest` + vensterlijst | ✅ gebouwd (`c9d3e66`); Robs selftest in Midnight schoon (`41675dd`). Forever-kant niet gemeten. |
@@ -98,15 +98,16 @@ sinds 11 nov **`regisseur`** (`/regisseur` of "doe de regie-ronde"; doet hoofdst
 
 | wat | gemeten | wie moet iets doen |
 |---|---|---|
-| 8 voorstellen van de ideeënbus (2 van 15 nov, 3 van 22 nov, 3 van 29 nov) staan nog onder "Voorstellen van de wachter" in `docs/IDEEEN.md` (kop nu r. 2292; 8 `### `-koppen daarna) | 3 dec, GEMETEN: `grep -n '^### '` na r. 2292 (8 koppen) | bouwchat: naar Open of Nee met reden |
-| Self Cast-waarschuwing: dicht in code (`a73bfb5`), maar **niet in het spel gezien** (zie lijst 4, punt 1; `TESTLIJST.md` r. 4588 e.v. staat nog open) | 3 dec, GEMETEN: `Core.lua:4784` `MACROS_WARN_SELFCAST_FMT` bestaat, `TESTLIJST.md` r. 4588 e.v. bevat "waarschuwing Self Cast Key"; in het spel niet gezien | Rob of Cisca test; daarna gaat de rij weg |
-| `CLAUDE.md` is 324 regels (gisteren 324), lint [24] grens 350; `NEXT_SESSION.md` 981, grens 1500 (`CLAUDE.md` r. 190) | 3 dec, GEMETEN met `wc -l` (324; 981) en `claude_limit = 350` (`tools/lint_addon.py:1871`) | niemand; blijf meten |
-| **Blinde vlek:** de site-chat pusht alleen met Robs ja; laatste echte push 2 dec 22:36 +0100 (`78c9be4b`, 5.16.0 live 8/8; `data/built_from.json` = `v5.16.0`, gelijk aan de nieuwste tag). Briefje (`drafts/SITE_HANDOFF.md`) is nu **166 regels** (grens 200, opgelost). `drafts/BOUW_VRAAG.md` onder "## Open": "(geen)". Lokaal niet gepushte site-commits zie ik niet. | 3 dec, GEMETEN op `origin/main` van de site-repo (`wc -l`, `git show`) | niemand; blijf meten |
-| Holy Paladin: Method.gg (13 okt) zegt Eternal Flame als hoofdbesteding, onze kaart `PLAYCARD_65_S3` zegt Word of Glory (`enUS.lua:1981`, spell 85673); Icy Veins zegt "of" | 3 dec GEMETEN: `enUS.lua:1981` gelezen; bron `CONTENT_WATCH.md` 30 nov overgenomen | Rob/Cisca in het spel; bouwchat past de kaart aan als dat klopt |
-| 🆕 Onbevestigd Forever-rapport (6 bronnen, niet Blizzard): Sunder Armor/Faerie Fire/Expose Armor nemen in dungeons amper pantser weg. Onze tips raden ze aan: `ForeverBlock_Warrior.lua:41` | 30 nov, `CONTENT_WATCH.md` overgenomen; 3 dec `ForeverBlock_Warrior.lua:41` (`Sunder Armor`) en :76 zelf gelezen (nog aanwezig), rapport niet getoetst | bouwchat: wachten op bevestiging of in het spel meten; nog niet aanpassen |
-| Nachtcontrole 3 dec: C1 0 nakijken, maar **snapshot loopt achter**: live 12.1.5 (70961) -> 12.1.7 (71263), ptr 71138 -> 71238. C2 blinde vlek 24 -> 290 (19 nov) -> 776 (30 nov) -> 804 (1 dec) -> 802 (2 en 3 dec), nog niet uitgezocht. | 3 dec, `NACHTCONTROLE.md` r. 81 overgenomen, zelf niet gemeten | bouwchat: `event_snapshot --write` en blinde vlek uitzoeken |
-| **Dual Spec op Forever:** waarschuwing gebouwd 27 nov (`a508cda`: `FDONOW_DUALSPEC_BARS` `ForeverDoNow.lua:576`); spelersmelding zelf niet getoetst | 3 dec, GEMETEN: `FDONOW_DUALSPEC_BARS` `enUS.lua:6398`; in het spel niet gezien | Rob of Cisca test; daarna gaat de rij weg |
+| 8 voorstellen van de ideeënbus (2 van 15 nov, 3 van 22 nov, 3 van 29 nov) staan nog onder "Voorstellen van de wachter" in `docs/IDEEEN.md` (kop nu r. 2422; 8 `### `-koppen daarna) | 5 dec, GEMETEN: `grep -n '^### '` na r. 2422 (8 koppen) | bouwchat: naar Open of Nee met reden |
+| Self Cast-waarschuwing: dicht in code (`a73bfb5`), maar **niet in het spel gezien** (zie lijst 4, punt 1; `TESTLIJST.md` r. 4854 e.v. staat nog open) | 5 dec, GEMETEN: `Core.lua:4807` `MACROS_WARN_SELFCAST_FMT` bestaat, `TESTLIJST.md` r. 4854 (kop 16 nov) bevat "waarschuwing Self Cast Key"; in het spel niet gezien | Rob of Cisca test; daarna gaat de rij weg |
+| `CLAUDE.md` is 209 regels (4 dec ingekort van 324, `f31bdac`), lint [24] grens 350; `NEXT_SESSION.md` 1350, grens 1500 (`CLAUDE.md` r. 128) | 5 dec, GEMETEN met `wc -l` (209; 1350) en `claude_limit = 350` (`tools/lint_addon.py:1871`) | niemand; blijf meten |
+| **Blinde vlek:** de site-chat pusht alleen met Robs ja; laatste echte push 4 dec 22:07 +0100 (`d7e3e2e8`, 5.17.1; `data/built_from.json` = `v5.17.1`, gelijk aan de nieuwste tag; daarna alleen #now `e6c3542e` 5 dec). Briefje (`drafts/SITE_HANDOFF.md`) is nu **219 regels, grens 200: 🆕 over de grens** (3 dec: 166). `drafts/BOUW_VRAAG.md` onder "## Open": "(geen)". Lokaal niet gepushte site-commits zie ik niet. | 5 dec, GEMETEN op `origin/main` van de site-repo (`wc -l`, `git log`) | site-chat: oudste blokken naar `SITE_HISTORY.md` |
+| Holy Paladin: Method.gg (13 okt) zegt Eternal Flame als hoofdbesteding, onze kaart `PLAYCARD_65_S3` zegt Word of Glory (`enUS.lua:1981`, spell 85673); Icy Veins zegt "of" | 5 dec GEMETEN: `enUS.lua:1981` gelezen (nog Word of Glory); bron `CONTENT_WATCH.md` 30 nov overgenomen | Rob/Cisca in het spel; bouwchat past de kaart aan als dat klopt |
+| 🆕 Onbevestigd Forever-rapport (6 bronnen, niet Blizzard): Sunder Armor/Faerie Fire/Expose Armor nemen in dungeons amper pantser weg. Onze tips raden ze aan: `ForeverBlock_Warrior.lua:41` | 30 nov, `CONTENT_WATCH.md` overgenomen; 5 dec `ForeverBlock_Warrior.lua:41` (`Sunder Armor`) en :76 zelf gelezen (nog aanwezig), rapport niet getoetst | bouwchat: wachten op bevestiging of in het spel meten; nog niet aanpassen |
+| Nachtcontrole 5 dec: C1 0 nakijken, maar **snapshot loopt achter**: live 12.1.5 (70961) -> 12.1.7 (71319), ptr 71138 -> 71238, forever 71139 -> 71309. C2 blinde vlek 24 -> 290 (19 nov) -> 776 (30 nov) -> 804 (1 dec) -> 802 (2 t/m 5 dec), nog niet uitgezocht. | 5 dec, `NACHTCONTROLE.md` r. 87 overgenomen, zelf niet gemeten | bouwchat: `event_snapshot --write` en blinde vlek uitzoeken |
+| **Dual Spec op Forever:** waarschuwing gebouwd 27 nov (`a508cda`: `FDONOW_DUALSPEC_BARS` `ForeverDoNow.lua:591`); spelersmelding zelf niet getoetst | 5 dec, GEMETEN: `FDONOW_DUALSPEC_BARS` `enUS.lua:6460`; in het spel niet gezien | Rob of Cisca test; daarna gaat de rij weg |
 | ✅ DICHT 3 dec — Omnium Folio-Missive: Rob stond er op 2 dec via onze waypoint (50.9, 73.6, TESTLIJST 2 dec) en herkent het balkon uit de hotfix als dezelfde plek (*"die hadden we toch al eerder gezien"*, via Sparring 03-12). Geen aanpassing aan `OMNIUM_WK_OBJ_6`. | 3 dec, Robs woorden via Sparring; zelfde plek = Robs herkenning, niet gemeten | — |
+| 🆕 Forever-hotfix 4 dec (officiële tekst, door content-wachter 5 dec zelf herlezen) maakt drie teksten van ons fout: **Lone Wolf** 20% → 15% (`Modules/ForeverHowToPlay.lua:871` zegt nog 20%, `Locales/ForeverHowToPlay_nlNL.lua:845` ook); **Elder Bloodmane's Purge** haalt geen spelerbuffs meer weg (`Locales/enUS.lua:7348` `FDG_BMAW_5_D3` zegt "Strips a helpful spell"); **Strider Kick** deelt cooldown met Aimed/Multi-Shot (`ForeverHowToPlay.lua:902` zwijgt erover) | 5 dec, GEMETEN: `ForeverHowToPlay.lua:871` en `enUS.lua:7348` zelf gelezen (oude tekst staat er nog); hotfixtekst zelf niet opnieuw gelezen | bouwchat: drie teksten aanpassen (+ 7 vertalingen van `FDG_BMAW_5_D3`); daarna `check_drift` |
 | Geen vaste controle op de handgeschreven site-teksten | 10 nov, volgens de site-chat | voorstel ligt bij Rob |
 
 ## 6. De ronde — wat de regisseur elke keer doet
