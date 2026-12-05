@@ -226,13 +226,50 @@ def collect_references(root: str):
 
 
 def parse_toc(root: str) -> set[str]:
-    toc = os.path.join(root, "MidnightHelper.toc")
+    """Every .lua file a game loads: the retail toc AND the Forever toc. Since 5 Dec 2026 (code review C1) the Forever
+    files that stop at the top on retail are only in MidnightHelper_Camelot.toc, so reading one toc would call them
+    unregistered and their ns functions undefined."""
     files = set()
-    for line in read_lines(toc):
-        s = line.strip()
-        if s.lower().endswith(".lua") and not s.startswith("#"):
-            files.add(s.replace("\\", "/"))
+    for name in ("MidnightHelper.toc", "MidnightHelper_Camelot.toc"):
+        toc = os.path.join(root, name)
+        if not os.path.exists(toc):
+            continue
+        for line in read_lines(toc):
+            s = line.strip()
+            if s.lower().endswith(".lua") and not s.startswith("#"):
+                files.add(s.replace("\\", "/"))
     return files
+
+
+_TOP_GUARD_RE = re.compile(r"^if\s+not\s+ns\.IS_FOREVER\b")
+_TOP_ALLOWED_RE = re.compile(r"^(local\s+[\w, ]+\s*=\s*(\.\.\.|[\w.]+)\s*$|local\s+[\w, ]+\s*$)")
+
+
+def stops_at_top_on_retail(path: str) -> bool:
+    """True if the file's first real statement (after `local _, ns = ...`, plain local aliases and comments) is
+    `if not ns.IS_FOREVER ... then return end` (one line) or that `if` followed by a bare `return` and `end`."""
+    lines = read_lines(path)
+    in_long = False
+    for n, raw in enumerate(lines):
+        s = raw.strip()
+        if in_long:
+            in_long = "]]" not in s
+            continue
+        if not s:
+            continue
+        if s.startswith("--[["):
+            in_long = "]]" not in s
+            continue
+        if s.startswith("--"):
+            continue
+        if _TOP_GUARD_RE.match(raw):
+            if re.search(r"\bthen\s+return\s+end\s*$", s):
+                return True
+            return n + 2 < len(lines) and lines[n + 1].strip() == "return" and lines[n + 2].strip() == "end"
+        if _TOP_ALLOWED_RE.match(s):
+            continue
+        return False
+    return False
 
 
 # Generated knowledge data (RFC-002) is written to Modules/ but is deliberately NOT in the
@@ -720,14 +757,17 @@ def _out_of_order(order):
 def check_toc_sync(root):
     """[34] (code review C4, 5 Dec 2026): MidnightHelper_Camelot.toc is kept by hand and says "Keep the order of
     MidnightHelper.toc". Reports (a) shared files in another order (the fewest to move) and (b) files the Forever toc
-    loads that the retail toc does not. Returns (moved, only_forever, control_ok)."""
+    loads that the retail toc does not AND that do not stop at the top on retail (code review C1: only files that do
+    nothing on retail may be Forever-only; anything else could be something retail code needs). Returns (moved,
+    only_forever_unguarded, control_ok)."""
     control_ok = _out_of_order([0, 1, 2, 3]) == [] and _out_of_order([0, 2, 1, 3]) in ([1], [2])
     retail = _toc_files(os.path.join(root, "MidnightHelper.toc"))
     forever = _toc_files(os.path.join(root, "MidnightHelper_Camelot.toc"))
     pos = {f: i for i, f in enumerate(retail)}
     shared = [f for f in forever if f in pos]
     moved = [shared[i] for i in _out_of_order([pos[f] for f in shared])]
-    only_forever = [f for f in forever if f not in pos]
+    only_forever = [f for f in forever if f not in pos and f.endswith(".lua")
+                    and not stops_at_top_on_retail(os.path.join(root, f.replace("\\", os.sep)))]
     return moved, only_forever, control_ok
 
 
@@ -2095,12 +2135,12 @@ def main() -> int:
     # voor kunnen"). SOFT: a different order is only a risk when a file uses something a later file defines.
     try:
         tm, tf, t_ok = check_toc_sync(root)
-        print(f"\n[34] Forever toc vs retail toc: {len(tm)} in another order, {len(tf)} only in the Forever toc  "
-              f"(SOFT; control {'OK' if t_ok else 'FAILED'})")
+        print(f"\n[34] Forever toc vs retail toc: {len(tm)} in another order, {len(tf)} only in the Forever toc "
+              f"without a top `if not ns.IS_FOREVER` stop  (SOFT; control {'OK' if t_ok else 'FAILED'})")
         for f in tm[:40]:
             print(f"     SOFT  order: {f}")
         for f in tf[:20]:
-            print(f"     SOFT  only Forever: {f}")
+            print(f"     SOFT  only Forever, runs on retail too?: {f}")
         soft += (1 if tm or tf else 0) + (0 if t_ok else 1)
     except Exception as exc:  # noqa: BLE001
         print(f"\n[34] Toc sync: NOT CHECKED — {type(exc).__name__}: {exc}")

@@ -92,8 +92,20 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      aantal dat moet verhuizen) en bestanden die alleen in de Forever-toc staan. Eerste run: 31 andere volgorde, 0 alleen
      Forever (GEMETEN; zelfde 31 als het rapport). Die 31 NIET rechtgezet (een toc-wijziging = herstart; eerst kijken of
      de volgorde ergens toe doet).
-   - OPEN: C3 (probe/dev-bestanden achter een schakelaar) en C1 (Forever-bestanden uit de retail-toc, eerst nalopen wat
-     retail ervan gebruikt) — Robs go staat, nog niet gebouwd. B8 gedeeld hulpbestand (nieuw bestand = toc = herstart), B3,
+   - C1 GEDAAN (wacht op test met HERSTART, TESTLIJST "5 dec (code-doorlichting C1)"): 106 van de 107 Forever-bestanden
+     uit MidnightHelper.toc; ze staan nu alleen in MidnightHelper_Camelot.toc. Alleen bestanden die op retail bovenaan
+     stoppen (`if not ns.IS_FOREVER then return end` vóór elke andere regel, alleen `local x = ...` ervoor; GEMETEN per
+     bestand). Dus op retail verandert alleen de laadtijd (~6,5 MB minder). ForeverKeyExtras.lua blijft in beide tocs
+     (stopt niet bovenaan). Lint parse_toc leest nu beide tocs (anders ns-functies "nooit gedefinieerd"); [34] deel b
+     meldt nu alleen een alleen-Forever-bestand dat op retail NIET bovenaan stopt. Andere tools die de toc lezen
+     (event_check, check_drift, release_text_check, locale_probe, i18n_*) nagelopen: geen wijziging nodig (GEMETEN).
+   - C3 BESLOTEN: laten zoals het is (Rob via Sparring: *"jouw advies volg ik op 🙂"*; advies was C). Later eventueel A
+     (aparte dev-addon). Reden: een toc kent geen schakelaar en de probes zijn verplichte diagnoses.
+   - Getest (Rob via Sparring): geen rode fout in Midnight en Forever; buff-melding solo + dungeon *"keurig op tijd"*.
+     Daarmee is de voorwaarde voor B5 (CombatSafety) vervuld: B5 kan later. Niet gebouwd.
+   - Lint [34] na C1: nog 7 gedeelde bestanden in een andere volgorde (was 31; de rest waren Forever-bestanden). Niet rechtgezet.
+   - Vanaf 10:00 geen Fable meer (Rob: *"fable alleen zoals vooraf is afgesproken"*): vaste helper-tabel.
+   - OPEN: B8 gedeeld hulpbestand (nieuw bestand = toc = herstart), B3,
      rest van B7, B9 (voorvoegsel-per-familie bij [18], nooit-aangeroepen ns-functies bij [9]), B10, C2, C5, C6.
 
 ## ▶▶▶ VOOR MORGEN (4 dec) — eerst doen

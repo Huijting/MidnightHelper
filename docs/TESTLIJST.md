@@ -31,14 +31,24 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 5 dec (code-doorlichting C1) — Forever-bestanden alleen nog in de Forever-toc — 🔴 spel HELEMAAL herstarten
+
+🔴 **Een `/reload` is hier NIET genoeg.** De toc is veranderd: sluit WoW helemaal af en start opnieuw. Doe dat in
+Midnight én in Forever. 106 Forever-bestanden staan nu alleen nog in de Forever-toc. In Midnight deden ze toch al niets
+(ze stoppen bovenaan). Midnight laadt nu alleen sneller.
+
+- [ ] **Midnight, na het herstarten: geen rode foutmelding** (BugGrabber leeg). Open `/mh`: alles werkt zoals altijd.
+- [ ] **Forever, na het herstarten: geen rode foutmelding**, en alles doet het nog: "Doe dit nu", het overzicht, de
+  trainer met de pijl, de toetsenblok, buffs en tassen, de dungeon-gids. Wat je ziet: precies zoals gisteren.
+
 ## 5 dec (code-doorlichting) — onderhoud, MIDNIGHT én Forever (`/reload` is genoeg)
 
 Geen nieuw bestand en geen toc-wijziging, dus een `/reload` is genoeg (geen herstart). De meeste punten zie je niet:
 ze maken de addon lichter of zuiniger. Test vooral dat alles nog werkt zoals altijd.
 
-- [ ] **Na `/reload`: geen rode foutmelding** (BugGrabber leeg). Waar: meteen na het laden, in Midnight en in Forever.
+- [x] **Na `/reload`: geen rode foutmelding** (BugGrabber leeg). Waar: meteen na het laden, in Midnight en in Forever.
   ✅ Forever gezien (Rob via Sparring 05-12, 5 dec: *"forever reload gedaan geen errors, ik log nu in in midnight"*).
-  Midnight volgt nog.
+  ✅ Midnight gezien (Rob via Sparring 05-12, 5 dec: *"zowel midnight als in een dungeon met buffs geen errors !!"*).
 - [ ] **Delve: de lijst met delve-spullen en de coach doen het nog.** Waar: in een delve. Wat je ziet: de popup met
   spullen en de coach-regels komen zoals altijd (ze kijken nu 4× per seconde i.p.v. elk beeldje; je merkt geen verschil).
 - [ ] **Reispopup met de Hearthstone (verkeerde zone voor een delve) in een gevecht + Escape.** Wat je ziet: Escape sluit
@@ -46,9 +56,11 @@ ze maken de addon lichter of zuiniger. Test vooral dat alles nog werkt zoals alt
 - [ ] **Het venster met de Hearthstone/teleport-knop van een route (onder "Reizen") in een gevecht.** Wat je ziet:
   slepen doet niets tijdens het gevecht en Escape sluit hem niet; GEEN rode fout. Buiten een gevecht: slepen en Escape
   werken gewoon. Begon je te slepen vlak voor het gevecht, dan zet hij zich neer zodra het gevecht klaar is.
-- [ ] **Ontbrekende buff (Midnight), solo en in een 5-man dungeon.** Wat je ziet: de buff-melding komt en gaat zoals
+- [x] **Ontbrekende buff (Midnight), solo en in een 5-man dungeon.** Wat je ziet: de buff-melding komt en gaat zoals
   altijd, ook voor een groepslid zonder jouw buff. ⚠️ Dit is het testpunt voor de dungeon: de melding luistert nu alleen
   naar jou en party1-4 (in een raid nog naar iedereen). Komt de melding te laat of niet meer → meld het.
+  ✅ Geen errors, solo en in een dungeon (Rob via Sparring 05-12, 5 dec: *"zowel midnight als in een dungeon met buffs
+  geen errors !!"*). ✅ Op tijd (Rob via Sparring: *"buff meldingen kwamen keurig op tijd trouwens"*).
 - [ ] **De pijl van een route (bijv. een rare of een delve) wijst en verspringt zoals altijd.** Wat je ziet: geen verschil.
 - [ ] **Startscherm (Home) en het Rares-scherm open laten staan terwijl je een quest inlevert of loot.** Wat je ziet: ze
   werken zich bij zoals altijd, hooguit een fractie van een seconde later.
