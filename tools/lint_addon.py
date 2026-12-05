@@ -633,6 +633,61 @@ def check_and_false_or(root):
     return hits, control_ok
 
 
+_GLOBAL_ASSIGN_RE = re.compile(r"^([A-Za-z_]\w*)\s*=(?!=)")
+_GLOBAL_FUNC_RE = re.compile(r"^function\s+([A-Za-z_]\w*)\s*\(")
+_LOCAL_DECL_RE = re.compile(r"^\s*local\s+(?:function\s+)?([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)")
+_STR_RE = re.compile(r"\"(?:[^\"\\]|\\.)*\"|'(?:[^'\\]|\\.)*'")
+# Globals the game itself asks for by name: key-binding labels, slash commands, our SavedVariables.
+_GLOBAL_OK_RE = re.compile(r"^(BINDING_\w+|SLASH_\w+|MidnightHelper\w*|_G)$")
+
+
+def _global_leaks_in(lines):
+    """Top-level (column 0, brace depth 0, outside a long string/comment) `Name = ...` or `function Name(` that is
+    not `local`. Yields (lineno, name, text)."""
+    depth, in_long = 0, False
+    declared = set()  # `local a, b` earlier in the file: a later `a = ...` fills that local, it leaks nothing
+    for n, line in enumerate(lines, 1):
+        if in_long:
+            if "]]" in line:
+                in_long = False
+                line = line.split("]]", 1)[1]
+            else:
+                continue
+        dm = _LOCAL_DECL_RE.match(line)
+        if dm:
+            declared.update(x.strip() for x in dm.group(1).split(","))
+        if depth == 0:
+            m = _GLOBAL_ASSIGN_RE.match(line) or _GLOBAL_FUNC_RE.match(line)
+            if (m and not _GLOBAL_OK_RE.match(m.group(1)) and m.group(1) not in declared
+                    and m.group(1) not in ("local", "return", "end")):
+                yield n, m.group(1), line.strip()
+        code = _STR_RE.sub('""', line)
+        if "[[" in code and "]]" not in code.split("[[", 1)[1]:
+            in_long = True
+            code = code.split("[[", 1)[0]
+        code = code.split("--", 1)[0]
+        depth = max(0, depth + code.count("{") - code.count("}"))
+
+
+def check_global_leaks(root):
+    """[33] (code review A3, 5 Dec 2026): a name set at the top of a file without `local` lands in _G, where any other
+    addon can overwrite it or be overwritten by it. Returns (hits, control_ok)."""
+    control_ok = (len(list(_global_leaks_in(["Foo = 1"]))) == 1
+                  and len(list(_global_leaks_in(["function Bar(x)", "end"]))) == 1
+                  and not list(_global_leaks_in(["local Foo = 1", "local t = {", "Key = 1", "}", "SLASH_MH1 = '/mh'",
+                                                 "local a, Fill", "Fill = function()", "end"])))
+    paths = sorted(glob.glob(os.path.join(root, "*.lua"))) + module_files(root)
+    paths += sorted(glob.glob(os.path.join(root, "Locales", "*.lua")))
+    hits, seen = [], set()
+    for path in paths:
+        if path in seen or not os.path.exists(path):
+            continue
+        seen.add(path)
+        for n, name, text in _global_leaks_in(read_lines(path)):
+            hits.append((os.path.relpath(path, root).replace("\\", "/"), n, text))
+    return hits, control_ok
+
+
 VALUE_BARE_RE = re.compile(r'^\s*([A-Z][A-Z0-9_]+)\s*=\s*\x22((?:[^\x22\\]|\\.)*)\x22')
 VALUE_BRACKET_RE = re.compile(
     r'^\s*\[\s*\x22([A-Z][A-Z0-9_]+)\x22\s*\]\s*=\s*\x22((?:[^\x22\\]|\\.)*)\x22')
@@ -1978,6 +2033,20 @@ def main() -> int:
     # [32] Forever coverage (tools/forever_coverage.py; Rob via Sparring 02-12, 2 Dec 2026: "ik zeg ja"): a NEW spell
     # that no MH text explains (vs tools/forever_coverage_baseline.json). SOFT.
     soft += check_coverage(root)
+
+    # [33] Top-level globals without `local` (code review A3; Sparring 05-12, 5 Dec 2026: "een echt globaal lek: dat
+    # mag HARD"). HARD: the first run found 0 after skipping forward-declared locals (`local X` ... `X = function`).
+    # A deliberate global the game looks up by name goes into _GLOBAL_OK_RE, with the reason.
+    try:
+        gl, gl_ok = check_global_leaks(root)
+        print(f"\n[33] Top-level names without `local` (land in _G): {len(gl)}  "
+              f"(control {'OK' if gl_ok else 'FAILED'})")
+        for rel, n, text in gl[:40]:
+            print(f"     HARD  {rel}:{n}  {text[:110]}")
+        hard += len(gl) + (0 if gl_ok else 1)
+    except Exception as exc:  # noqa: BLE001 - a broken check must say so, not stop the lint
+        print(f"\n[33] Top-level globals: NOT CHECKED — {type(exc).__name__}: {exc}")
+        soft += 1
 
     print("=" * 70)
     print(f"HARD issues: {hard}   SOFT notes: {soft}")

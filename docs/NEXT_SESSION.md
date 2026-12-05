@@ -83,8 +83,13 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      Core 1388, NativeArrow, TravelRoute ×3, QuickBar, WindowStack niet bekeken. B10 niet gedaan: VaultReminder knippert
      alleen zolang het frame zichtbaar is (GEMETEN) en dat op de minimapknop van een andere addon; MissingBuff 750 en
      CombatSafety 264 niet bekeken.
-   - OPEN: B8 gedeeld hulpbestand (nieuw bestand = toc = herstart), B3, rest van B7, B9, B10, en C1-C6 (C1/C4 raken de
-     toc → herstart nodig; in de TESTLIJST zetten als ze gebouwd worden).
+   - Ronde 3 (alleen de linter): A3 = nieuwe lint-controle [33] "namen bovenaan een bestand zonder `local`" (komen in
+     _G). HARD (Sparring: *"een echt globaal lek: dat mag HARD"*). Eerste run 93, allemaal vooraf gedeclareerde locals
+     (`local X` … later `X = function`); die slaat hij nu over → 0 (GEMETEN, controle OK). Uitgezonderd: BINDING_*,
+     SLASH_*, MidnightHelper*, _G. Raakt het spel niet.
+   - OPEN: B8 gedeeld hulpbestand (nieuw bestand = toc = herstart), B3, rest van B7, B9 (voorvoegsel-per-familie bij [18],
+     nooit-aangeroepen ns-functies bij [9]), B10, en C1-C6 (C1/C4 raken de toc → herstart nodig; in de TESTLIJST zetten
+     als ze gebouwd worden).
 
 ## ▶▶▶ VOOR MORGEN (4 dec) — eerst doen
 

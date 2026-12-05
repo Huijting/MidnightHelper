@@ -30,7 +30,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Rob via Sparring 05-12, letterlijk: *"begin met 1 t/m 7 , we hebben nog 30 min met fable en als we eerder klaar zijn
   ook door met de rest"* en *"go tot je klaar bent voor 9.59 mijn tijd voor alles"*. Rapport:
   `C:\Users\RobHu\Tools\verhuizing\code-doorlichting-2026-12-05.md`.
-- Gebouwd: A1, A2, A4, A6, A7, A8, B1, B2, B4, B6, B7 (alleen DialogPopup). Bewust niet: A5 (al goed), B5 (eerst
+- Gebouwd: A1, A2, A3 (lint [33]), A4, A6, A7, A8, B1, B2, B4, B6, B7 (alleen DialogPopup). Bewust niet: A5 (al goed), B5 (eerst
   dungeon-test van B4). Open: B3, rest van B7, B8-B10, C1-C6. Details: NEXT_SESSION "5 dec" punt 7. Test: TESTLIJST "5 dec (code-doorlichting)".
 - Voor wie: N + V. Spel: M + F. Werk: middel.
 
