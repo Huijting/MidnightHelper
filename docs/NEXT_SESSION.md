@@ -48,6 +48,19 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    Twinmap-onderzoek). Rob: *"begin met een maar zoek eerst alles af voor dat ik moet gaan meten in een dungeon …"*.
    JA voor onderzoek; het onderzoek loopt bij Sparring 05-12. NIET bouwen vóór het rapport en Robs ja. Idee 2 en 3
    (pijl naar groepslid; verdieping per groepslid) nog niet gekozen. Verwijzing staat ook onder het Twinmap-item.
+6. 🔨 **Twee bouwsels** (Rob via Sparring 05-12, letterlijk: *"beide ja en bij 2 standaard aan"*). Wacht op test: TESTLIJST
+   "5 dec (later)".
+   - **A. "Doe dit nu" blijft staan in een gevecht** (ForeverDoNow.lua: KeepInCombat, `ns.db.foreverDoNowKeepCombat`,
+     nil = aan). Tandwieltje 4e regel, Opties-vinkje `mh_foreverDoNowKeepCombat` (SettingsDefs.lua), `/mh donow combat
+     on|off`, `/mh donow check` toont het. Tekenen 0,1 s na PLAYER_REGEN_DISABLED (in dat event zegt InCombatLockdown nog
+     false; AFGELEID uit Blizzards volgorde, niet in Forever gemeten); daarna geen hertekening tot het gevecht voorbij is.
+     5 nieuwe keys + GEAR_TIP en SET_FOREVER_DONOW_DESC aangepast ("Hidden in combat" klopte niet meer), in 7 talen;
+     de/fr/es/pt/ru zijn onze eigen vertaling (niet native nagekeken). itIT valt terug op Engels (had deze keys al niet).
+   - **B. Stille kamer-meter** (onderaan ForeverDungeonGuide.lua) → `ns.db.foreverRoomLog` {rooms, bosses}; max 300
+     rijen elk. `/mh bosses rooms [reset]`. Na Robs dungeon + /reload: de SavedVariables lezen (`_forever_/WTF/Account/
+     …/SavedVariables/MidnightHelper.lua`, sleutel foreverRoomLog) en Sparring het resultaat geven. Pas daarna "Je bent in".
+   - Checks: lua_syntax OK, check_drift alleen de 3 oude keys, class_check 0 FOUT, lint HARD 0 (een `and false or` van
+     mij zelf eerst gerepareerd).
 
 ## ▶▶▶ VOOR MORGEN (4 dec) — eerst doen
 

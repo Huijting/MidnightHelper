@@ -26,7 +26,25 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Forever bazengids: "Je bent in: [kamer]" + de baas die bij die kamer hoort (idee 1 uit het Twinmap-onderzoek, 5 dec) — ✅ JA voor ONDERZOEK, nog niet bouwen
+### Forever "Doe dit nu" blijft staan in een gevecht (wens van Rob, 5 dec) — ✅ JA, GEBOUWD 5 dec, wacht op test
+- Rob via Sparring 05-12, letterlijk: *"beide ja en bij 2 standaard aan"*. Nieuwe instelling, standaard AAN; uit = het
+  oude gedrag (weg in een gevecht, daarna terug). Op het tandwieltje van het venster, in Opties, en `/mh donow combat on|off`.
+- In een gevecht blijft het venster zoals het was bij het begin (gaat niet vanzelf open of dicht); [Aantrekken] is grijs
+  ("na het gevecht"; ForeverWearGo weigerde in een gevecht al). Geen secure knoppen in het venster (GEMETEN: geen
+  Secure/SetAttribute in ForeverDoNow.lua); Rangen-knop en Aantrekken doen zelf al een gevechtscheck (GEMETEN).
+- Niet gemeten: welke aantrek-acties in een gevecht wél zouden kunnen (wapens wisselen). Daarom alles grijs.
+- Diagnose: `/mh donow check` (reden + "keep it up in a fight"). Test: TESTLIJST "5 dec (later)" A.
+- Voor wie: N + V. Spel: F. Werk: klein.
+
+### Forever bazengids: "Je bent in: [kamer]" + de baas die bij die kamer hoort (idee 1 uit het Twinmap-onderzoek, 5 dec) — ✅ JA voor ONDERZOEK; stille meter GEBOUWD 5 dec, wacht op Robs meting
+- 5 dec: Rob via Sparring 05-12, letterlijk: *"beide ja en bij 2 standaard aan"* (ja op "De Bouwchat maakt een stille
+  meter … Jij speelt gewoon. Kom je toevallig in een dungeon, dan doe je daarna één keer /reload."). Gebouwd onderaan
+  ForeverDungeonGuide.lua: in een dungeon/raid schrijft hij kamernamen (GetSubZoneText/GetMinimapZoneText/
+  GetRealZoneText + instance-id) en per baasgevecht de kamer (ENCOUNTER_START/END via pcall, plus bij gevechtsbegin een
+  baas-npc op target/focus/boss1-5) naar `ns.db.foreverRoomLog`. Niets zichtbaar. Diagnose `/mh bosses rooms`. Of
+  Forever ENCOUNTER_START afvuurt is NIET gemeten (de meter zegt het: "encounter events: …"). De echte regel "Je bent in"
+  pas na Robs meting en zijn ja. Onderzoek van Sparring: kamernamen staan in DB2 WMOAreaTable/AreaTable (21 van 28
+  dungeons, build 1.60.1.71309); BRD = beste testplek. Test: TESTLIJST "5 dec (later)" B.
 - Wat: in een Forever-dungeon toont de bazengids in welke kamer je staat, en welke baas daar hoort.
 - Herkomst: het Twinmap-onderzoek (Sparring 05-12). Twinmap toont posities in dungeons met een externe app die de
   minimap leest. Dat kan een addon niet; dit is het deel dat wél kan.

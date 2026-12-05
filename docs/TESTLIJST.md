@@ -31,6 +31,28 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 5 dec (later) — FOREVER: "Doe dit nu" blijft staan in een gevecht + stille kamer-meter (`/reload`)
+
+**A. "Doe dit nu" in een gevecht** (nieuwe instelling, staat standaard AAN)
+- [ ] **Forever, "Doe dit nu" staat open. Begin een gevecht:** het venster blijft staan (vroeger verdween het). Een
+  regel "Upgrade … [Aantrekken]" wordt grijs en zegt "na het gevecht". Na het gevecht wordt [Aantrekken] weer groen.
+- [ ] **Stond het venster dicht toen het gevecht begon:** het komt in het gevecht NIET vanzelf open.
+- [ ] **Tandwieltje op het venster:** onder de drie keuzes staat een vierde regel "[x] Laten staan in een gevecht".
+  Klik erop: in de chat "doe dit nu: verdwijnt in een gevecht en komt daarna terug." Begin een gevecht: het venster gaat
+  weg, en komt na het gevecht terug (het oude gedrag). Klik nog een keer: weer aan.
+- [ ] **Opties → AddOns → Midnight Helper:** onder "Venster 'Doe dit nu'" staat een vinkje "\"Doe dit nu\": laten staan
+  in een gevecht" (aan). Het volgt het tandwieltje.
+- [ ] **In een gevecht `/mh donow check`:** er staat "in combat: stays up …" en een regel "keep it up in a fight: on
+  (in combat now: true …)".
+- [ ] Geen rode foutmelding, ook niet in een gevecht ("Interface action blocked" mag ook niet komen).
+
+**B. Stille kamer-meter** (je ziet niets; het is een meting voor het idee "Je bent in: [kamer]")
+- [ ] **Ga je toevallig een Forever-dungeon in (liefst Blackrock Depths):** speel gewoon, en doe daarna (buiten de
+  dungeon mag ook) één keer `/reload`. Dan staat de meting in je SavedVariables; ik lees die zelf.
+- [ ] Wil je zelf kijken: in de dungeon `/mh bosses rooms`. Je ziet "now: sub '…' · minimap '…'" (in welke kamer
+  je staat) en de kamers en bazen die hij opschreef. `/mh bosses check` heeft er ook één regel over.
+- [ ] (Alleen als je opnieuw wilt beginnen: `/mh bosses rooms reset` gooit de meting weg.)
+
 ## 5 dec — FOREVER: drie teksten na Blizzards hotfix van 4 dec (`/reload`)
 
 - [ ] **Hunter, Zo speel je → Marksmanship:** de zin over Lone Wolf zegt nu **15%** meer schade zonder pet (was 20%).

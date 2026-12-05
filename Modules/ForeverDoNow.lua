@@ -23,7 +23,8 @@ local _, ns = ...
 	      minus the rank of the Legacy perk Talented when readable: ns.ForeverTalentedRank, 17 Nov 2026)
 	Not here on purpose (sparring's limits): stats, "best weapon", "switch weapons now", professions advice, the tooltip /
 	upgrade notice (step 3).
-	Hidden in a fight (a text panel has nothing to do there), back afterwards.
+	In a fight: stays up since 5 Dec 2026 (setting, on by default; [Wear it] grey); off = hidden, back afterwards.
+	/mh donow combat on|off switches that.
 	/mh donow = show/hide now · /mh donow auto|always|off · /mh donow check = what it would say and why it is (not) shown.
 ]]
 
@@ -67,6 +68,31 @@ local function SetMode(m)
 end
 ns.ForeverDoNowMode = Mode
 ns.SetForeverDoNowMode = SetMode
+
+-- 5 Dec 2026 (Rob via Sparring 05-12, verbatim: "beide ja en bij 2 standaard aan"): the window stays up in a fight.
+-- On by default (nil); false = the old behaviour (hidden in a fight, back afterwards). In a fight the window is drawn
+-- once at the start (so [Wear it] turns grey, ForeverWear.lua) and then left alone until the fight is over.
+-- Nothing in this window is secure (no SecureActionButton, no SetAttribute); every button only opens an MH window or
+-- does its own combat check (ForeverRanks Replace, ForeverWearGo).
+local function KeepInCombat()
+	return not (type(ns.db) == "table" and ns.db.foreverDoNowKeepCombat == false)
+end
+
+local function SetKeepInCombat(v)
+	if type(ns.db) ~= "table" then
+		return
+	end
+	if v then
+		ns.db.foreverDoNowKeepCombat = nil -- on = the default
+	else
+		ns.db.foreverDoNowKeepCombat = false
+	end
+	if ns.ForeverDoNowUpdate then
+		pcall(ns.ForeverDoNowUpdate)
+	end
+end
+ns.IsForeverDoNowKeepCombatOn = KeepInCombat
+ns.SetForeverDoNowKeepCombat = SetKeepInCombat
 
 local function SpellName(id)
 	if C_Spell and C_Spell.GetSpellName then
@@ -840,7 +866,14 @@ end
 --- Shown or not, and why (for /mh donow check and Update).
 local function Decision(info)
 	if InCombatLockdown and InCombatLockdown() then
-		return false, "in combat (back after the fight)"
+		if not KeepInCombat() then
+			return false, "in combat (back after the fight); setting 'keep it up in a fight' is off"
+		end
+		-- Keep it as it was when the fight began: never pops up in a fight, never closes by itself either.
+		if win and win:IsShown() then
+			return true, "in combat: stays up (setting 'keep it up in a fight'); [Wear it] is grey until the fight ends"
+		end
+		return false, "in combat: was not up when the fight began (setting 'keep it up in a fight' keeps it as it was)"
 	end
 	if forced ~= nil then
 		return forced, forced and "shown by /mh donow" or "hidden by /mh donow (this session)"
@@ -993,6 +1026,27 @@ local function Build()
 		end)
 		menu.items[i] = it
 	end
+	-- 5 Dec 2026: a fourth line, an on/off switch: keep the window up in a fight (KeepInCombat, Settings has it too).
+	do
+		local it = CreateFrame("Button", nil, menu)
+		it:SetHeight(18)
+		it:SetPoint("TOPLEFT", 6, -6 - 3 * 18 - 4)
+		it:SetPoint("RIGHT", menu, "RIGHT", -6, 0)
+		it.text = it:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+		it.text:SetPoint("LEFT", 2, 0)
+		it:SetHighlightTexture("Interface\\Buttons\\UI-Common-MouseHilight", "ADD")
+		it.isToggle = true
+		it:SetScript("OnClick", function()
+			menu:Hide()
+			local v = not KeepInCombat()
+			SetKeepInCombat(v)
+			if ns.SyncNativeSetting then
+				ns.SyncNativeSetting("mh_foreverDoNowKeepCombat", v)
+			end
+			print(PREFIX .. ns:L(v and "FDONOW_KEEP_COMBAT_ON" or "FDONOW_KEEP_COMBAT_OFF"))
+		end)
+		menu.items[#menu.items + 1] = it
+	end
 	menu:Hide()
 	gear:SetScript("OnClick", function()
 		if menu:IsShown() then
@@ -1001,12 +1055,16 @@ local function Build()
 		end
 		local wMax = 0
 		for _, it in ipairs(menu.items) do
-			local mark = (Mode() == it.mode) and "|cff7fff7f> |r" or "   "
-			it.text:SetText(mark .. ns:L("FDONOW_MODE_" .. it.mode:upper()))
+			if it.isToggle then
+				it.text:SetText((KeepInCombat() and "|cff7fff7f[x]|r " or "[  ] ") .. ns:L("FDONOW_KEEP_COMBAT"))
+			else
+				local mark = (Mode() == it.mode) and "|cff7fff7f> |r" or "   "
+				it.text:SetText(mark .. ns:L("FDONOW_MODE_" .. it.mode:upper()))
+			end
 			wMax = math.max(wMax, it.text:GetStringWidth() or 0)
 		end
-		-- As wide as its longest line (lint [28]'s lesson: no text wider than its box).
-		menu:SetSize(math.ceil(wMax) + 20, #menu.items * 18 + 12)
+		-- As wide as its longest line (lint [28]'s lesson: no text wider than its box). +4: the gap above the switch.
+		menu:SetSize(math.ceil(wMax) + 20, #menu.items * 18 + 12 + 4)
 		menu:Show()
 	end)
 	f.gear, f.menu = gear, menu
@@ -1501,6 +1559,13 @@ function ns.ForeverDoNowSlash(arg)
 			ns.SyncNativeSetting("mh_foreverDoNowMode", Mode())
 		end
 		print(PREFIX .. ns:L("FDONOW_MODE_CHAT_FMT"):format(ns:L("FDONOW_MODE_" .. arg:upper())))
+	elseif arg == "combat on" or arg == "combat off" then
+		local v = (arg == "combat on")
+		SetKeepInCombat(v)
+		if ns.SyncNativeSetting then
+			ns.SyncNativeSetting("mh_foreverDoNowKeepCombat", v)
+		end
+		print(PREFIX .. ns:L(v and "FDONOW_KEEP_COMBAT_ON" or "FDONOW_KEEP_COMBAT_OFF"))
 	elseif arg == "check" or arg == "why" then
 		local ok, info = pcall(Collect)
 		if not ok then
@@ -1510,6 +1575,8 @@ function ns.ForeverDoNowSlash(arg)
 		local show, why = Decision(info)
 		print(PREFIX .. ("do this now: mode %s; %s - %s"):format(Mode(), show and "shown" or "not shown", why))
 		print(("  to do now: %d; coming up: %d line(s); last update: %s"):format(#info.now, #info.soon, lastWhy))
+		print(("  keep it up in a fight: %s (in combat now: %s; [Wear it] is grey in a fight)"):format(
+			KeepInCombat() and "on" or "off", tostring(InCombatLockdown and InCombatLockdown() or false)))
 		-- Legacy perk Talented (17 Nov 2026): what MH read, so a wrong talent level can be traced (silence rule).
 		if ns.ForeverTalentedRank then
 			local r, how = ns.ForeverTalentedRank()
@@ -1569,9 +1636,20 @@ end
 local queued = false
 ev:SetScript("OnEvent", function(_, event)
 	if event == "PLAYER_REGEN_DISABLED" then
-		if win then
-			win:Hide()
+		if not KeepInCombat() then
+			if win then
+				win:Hide()
+			end
+			lastWhy = "in combat (back after the fight); setting 'keep it up in a fight' is off"
+			return
 		end
+		-- Draw once, so [Wear it] turns grey; Decision keeps the window as it was. A moment later on purpose: inside
+		-- PLAYER_REGEN_DISABLED itself InCombatLockdown() still says false (Blizzard's order: the event comes first).
+		C_Timer.After(0.1, Update)
+		return
+	end
+	-- In a fight with the window kept up: no redraws (UNIT_AURA fires a lot); PLAYER_REGEN_ENABLED brings it up to date.
+	if InCombatLockdown and InCombatLockdown() and KeepInCombat() then
 		return
 	end
 	if queued then

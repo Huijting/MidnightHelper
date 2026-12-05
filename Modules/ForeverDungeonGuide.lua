@@ -1013,7 +1013,219 @@ function ns.ForeverDungeonGuideSlash(arg)
 		else
 			print("  list: not built yet — open the guide once, then /mh bosses check again")
 		end
+		if ns.ForeverRoomMeterSummary then
+			print("  " .. ns.ForeverRoomMeterSummary() .. " (details: /mh bosses rooms)")
+		end
+		return
+	end
+	if arg == "rooms" or arg == "rooms reset" then
+		if ns.ForeverRoomMeterSlash then
+			ns.ForeverRoomMeterSlash(arg == "rooms reset")
+		end
 		return
 	end
 	ns.ShowForeverDungeonGuide()
+end
+
+--------------------------------------------------------------------------------
+-- Silent room meter (5 Dec 2026; Rob via Sparring 05-12, verbatim: "beide ja en bij 2 standaard aan", on the proposal
+-- "De Bouwchat maakt een stille meter. Die schrijft op in welke kamer je bent, en welke baas je bevecht in welke kamer.
+-- Jij speelt gewoon."). A measurement, nothing a player sees: inside a dungeon or raid it writes to SavedVariables
+-- (ns.db.foreverRoomLog) every room name the client gives (GetSubZoneText / GetMinimapZoneText / GetRealZoneText + the
+-- instance id), and per boss fight the room you were in. It answers: does Forever give room names inside a dungeon, and
+-- which boss stands in which room. The real line "You are in: [room]" comes only after Rob's measurement and his yes.
+-- Boss: ENCOUNTER_START's encounter id against this guide's data (encounter = ...), registered with pcall (not checked
+-- that Forever fires it); also at the start of a fight a boss npc on target/focus/boss1-5 (guide data npc = ...).
+-- ENCOUNTER_END with success = the kill room. Deduplicated (a count per row), at most ROOM_MAX rows each.
+-- /mh bosses rooms = what it caught · /mh bosses rooms reset = empty it · /mh bosses check has a one-line summary.
+--------------------------------------------------------------------------------
+local ROOM_MAX = 300
+local roomCur = nil -- the last room read: { i, n, z, s, m }
+local roomWhy = "nothing read yet"
+local encSeen = "not seen yet"
+
+local function RoomLog()
+	if type(ns.db) ~= "table" then
+		return nil
+	end
+	local L = ns.db.foreverRoomLog
+	if type(L) ~= "table" then
+		L = { rooms = {}, bosses = {}, nRooms = 0, nBosses = 0 }
+		ns.db.foreverRoomLog = L
+	end
+	return L
+end
+
+local function Txt(fn)
+	if not fn then
+		return ""
+	end
+	local ok, s = pcall(fn)
+	if not ok or type(s) ~= "string" or (issecretvalue and issecretvalue(s)) then
+		return ""
+	end
+	return s
+end
+
+local function InDungeon()
+	if not IsInInstance then
+		return false
+	end
+	local inside, kind = IsInInstance()
+	return inside and (kind == "party" or kind == "raid")
+end
+
+local function ReadRoom(why)
+	if not InDungeon() then
+		roomCur = nil
+		roomWhy = "not in a dungeon or raid (" .. tostring(why) .. ")"
+		return nil
+	end
+	local n, iid = "", nil
+	if GetInstanceInfo then
+		-- GetInstanceInfo: name first, the instance id eighth.
+		local res = { pcall(GetInstanceInfo) }
+		if res[1] then
+			n, iid = res[2] or "", res[9]
+		end
+	end
+	roomCur = { i = iid, n = n, z = Txt(GetRealZoneText), s = Txt(GetSubZoneText), m = Txt(GetMinimapZoneText) }
+	local L = RoomLog()
+	if not L then
+		roomWhy = "no SavedVariables yet"
+		return roomCur
+	end
+	local key = table.concat({ tostring(iid), roomCur.s, roomCur.m }, "|")
+	local row = L.rooms[key]
+	if row then
+		row.c = (row.c or 1) + 1
+	elseif (L.nRooms or 0) < ROOM_MAX then
+		L.rooms[key] = { i = iid, n = n, z = roomCur.z, s = roomCur.s, m = roomCur.m, c = 1, t = time and time() or 0 }
+		L.nRooms = (L.nRooms or 0) + 1
+	end
+	roomWhy = ("read on %s: sub '%s', minimap '%s', zone '%s', instance %s"):format(tostring(why), roomCur.s, roomCur.m,
+		roomCur.z, tostring(iid))
+	return roomCur
+end
+
+local function NoteBoss(npc, name, how, enc)
+	local r = ReadRoom(how)
+	local L = RoomLog()
+	if not (r and L) then
+		return
+	end
+	local key = table.concat({ tostring(npc), tostring(enc), tostring(r.i), r.s, r.m, how }, "|")
+	local row = L.bosses[key]
+	if row then
+		row.c = (row.c or 1) + 1
+	elseif (L.nBosses or 0) < ROOM_MAX then
+		L.bosses[key] = { npc = npc, enc = enc, name = name, how = how, i = r.i, s = r.s, m = r.m, z = r.z, c = 1,
+			t = time and time() or 0 }
+		L.nBosses = (L.nBosses or 0) + 1
+	end
+end
+
+local function BossByEncounter(enc)
+	for _, g in pairs(Data()) do
+		for _, b in ipairs(g.bosses or {}) do
+			if b.encounter == enc then
+				return b
+			end
+		end
+	end
+	return nil
+end
+
+local bossNpc -- npc id -> boss row, built on first use
+local function BossByNpc(npc)
+	if not npc then
+		return nil
+	end
+	if not bossNpc then
+		bossNpc = {}
+		for _, g in pairs(Data()) do
+			for _, b in ipairs(g.bosses or {}) do
+				if b.npc then
+					bossNpc[b.npc] = b
+				end
+			end
+		end
+	end
+	return bossNpc[npc]
+end
+
+local roomEv = CreateFrame("Frame")
+for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "ZONE_CHANGED", "ZONE_CHANGED_INDOORS", "ZONE_CHANGED_NEW_AREA",
+	"PLAYER_REGEN_DISABLED", "ENCOUNTER_START", "ENCOUNTER_END" }) do
+	pcall(roomEv.RegisterEvent, roomEv, e)
+end
+roomEv:SetScript("OnEvent", function(_, event, a1, a2, _, _, a5)
+	if event == "ENCOUNTER_START" or event == "ENCOUNTER_END" then
+		encSeen = ("%s %s (%s)"):format(event, tostring(a1), tostring(a2))
+		if not InDungeon() or (event == "ENCOUNTER_END" and a5 ~= 1) then
+			return
+		end
+		local b = BossByEncounter(a1)
+		NoteBoss(b and b.npc, (b and b.name) or a2, event == "ENCOUNTER_START" and "encounter start" or "kill", a1)
+	elseif event == "PLAYER_REGEN_DISABLED" then
+		if not InDungeon() then
+			return
+		end
+		for _, u in ipairs({ "target", "focus", "boss1", "boss2", "boss3", "boss4", "boss5" }) do
+			local b = BossByNpc(NpcOf(u))
+			if b then
+				NoteBoss(b.npc, b.name, "fight start (" .. u .. ")", b.encounter)
+				break
+			end
+		end
+	else
+		ReadRoom(event)
+	end
+end)
+
+--- One line for /mh bosses check.
+function ns.ForeverRoomMeterSummary()
+	local L = RoomLog()
+	return ("room meter: %d room(s), %d boss row(s) written; last: %s; encounter events: %s"):format(
+		L and L.nRooms or 0, L and L.nBosses or 0, roomWhy, encSeen)
+end
+
+--- /mh bosses rooms [reset]
+function ns.ForeverRoomMeterSlash(reset)
+	local P = "|cffffcc00Midnight Helper:|r "
+	if reset then
+		if type(ns.db) == "table" then
+			ns.db.foreverRoomLog = nil
+		end
+		print(P .. "room meter: emptied.")
+		return
+	end
+	ReadRoom("/mh bosses rooms")
+	print(P .. ns.ForeverRoomMeterSummary())
+	if roomCur then
+		print(("  now: sub '%s' · minimap '%s' · zone '%s' · instance %s (%s)"):format(roomCur.s, roomCur.m, roomCur.z,
+			tostring(roomCur.i), roomCur.n))
+	end
+	local L = RoomLog()
+	if not L then
+		return
+	end
+	local rows = {}
+	for _, r in pairs(L.rooms) do
+		rows[#rows + 1] = r
+	end
+	table.sort(rows, function(x, y)
+		return (x.t or 0) > (y.t or 0)
+	end)
+	for k = 1, math.min(15, #rows) do
+		local r = rows[k]
+		print(("  room: %s · sub '%s' · minimap '%s' (%dx)"):format(tostring(r.n), r.s or "", r.m or "", r.c or 1))
+	end
+	if #rows > 15 then
+		print(("  ... and %d older room row(s) (all of them are in SavedVariables)"):format(#rows - 15))
+	end
+	for _, b in pairs(L.bosses) do
+		print(("  boss: %s (npc %s, encounter %s) · %s · sub '%s' · minimap '%s' (%dx)"):format(tostring(b.name),
+			tostring(b.npc), tostring(b.enc), tostring(b.how), b.s or "", b.m or "", b.c or 1))
+	end
 end

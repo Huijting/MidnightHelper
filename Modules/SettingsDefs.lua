@@ -581,6 +581,13 @@ local function Build()
 		end, function(v)
 			if ns.SetForeverDoNowMode then ns.SetForeverDoNowMode(v) end
 		end)
+		-- 5 Dec 2026 (Rob via Sparring 05-12: "beide ja en bij 2 standaard aan"): the window stays up in a fight. On by
+		-- default; same as /mh donow combat on|off and the gear on the window.
+		Toggle("mh_foreverDoNowKeepCombat", "SET_FOREVER_DONOW_COMBAT_TITLE", "SET_FOREVER_DONOW_COMBAT_DESC", function()
+			return ns.IsForeverDoNowKeepCombatOn and ns.IsForeverDoNowKeepCombatOn()
+		end, function(v)
+			if ns.SetForeverDoNowKeepCombat then ns.SetForeverDoNowKeepCombat(v) end
+		end, true)
 		-- 12 Nov 2026 (Rob, via sparring: "A, eerst klein"): the small Forever group panel (ForeverPartyPanel.lua). Off by
 		-- default; same as /mh partytargets.
 		Toggle("mh_foreverPartyPanel", "SET_FOREVER_PARTY_TITLE", "SET_FOREVER_PARTY_DESC", function()

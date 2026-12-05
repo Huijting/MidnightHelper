@@ -25178,7 +25178,7 @@ if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 	FDONOW_MODE_ALWAYS = "immer",
 	FDONOW_MODE_OFF = "aus",
 	SET_FOREVER_DONOW_TITLE = "Fenster \"Mach das jetzt\"",
-	SET_FOREVER_DONOW_DESC = "WoW Forever: ein kleines Fenster mit dem, was du jetzt tun kannst (Zauber bei deinem Lehrer, alte Ränge auf deinen Leisten, Waffen zum Lernen, ein fehlender Buff, ein fehlendes Werkzeug), und den Lehrer-Zaubern der nächsten 3 Stufen. Im Kampf ausgeblendet. Dasselbe wie /mh donow auto|always|off.",
+	SET_FOREVER_DONOW_DESC = "WoW Forever: ein kleines Fenster mit dem, was du jetzt tun kannst (Zauber bei deinem Lehrer, alte Ränge auf deinen Leisten, Waffen zum Lernen, ein fehlender Buff, ein fehlendes Werkzeug), und den Lehrer-Zaubern der nächsten 3 Stufen. Im Kampf: siehe \"im Kampf stehen lassen\". Dasselbe wie /mh donow auto|always|off.",
 	CMDLIST_DONOW = "WoW Forever: das Fenster \"Mach das jetzt\" zeigen oder ausblenden. /mh donow check sagt, warum es (nicht) zu sehen ist.",
 	MOVE_EL_DONOW = "mach das jetzt",
 }) end
@@ -25226,7 +25226,7 @@ if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 	FDONOW_MODE_ALWAYS = "toujours",
 	FDONOW_MODE_OFF = "désactivé",
 	SET_FOREVER_DONOW_TITLE = "Fenêtre « Fais ça maintenant »",
-	SET_FOREVER_DONOW_DESC = "WoW Forever : une petite fenêtre avec ce que tu peux faire maintenant (sorts chez ton maître de classe, anciens rangs sur tes barres, armes à apprendre, un buff manquant, un outil manquant), et les sorts du maître de classe des 3 prochains niveaux. Masquée en combat. Identique à /mh donow auto|always|off.",
+	SET_FOREVER_DONOW_DESC = "WoW Forever : une petite fenêtre avec ce que tu peux faire maintenant (sorts chez ton maître de classe, anciens rangs sur tes barres, armes à apprendre, un buff manquant, un outil manquant), et les sorts du maître de classe des 3 prochains niveaux. En combat : voir « la garder en combat ». Identique à /mh donow auto|always|off.",
 	CMDLIST_DONOW = "WoW Forever : afficher ou masquer la fenêtre « Fais ça maintenant ». /mh donow check dit pourquoi elle est affichée ou non.",
 	MOVE_EL_DONOW = "fais ça maintenant",
 }) end
@@ -25274,7 +25274,7 @@ if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 	FDONOW_MODE_ALWAYS = "siempre",
 	FDONOW_MODE_OFF = "desactivado",
 	SET_FOREVER_DONOW_TITLE = "Ventana \"Haz esto ahora\"",
-	SET_FOREVER_DONOW_DESC = "WoW Forever: una ventana pequeña con lo que puedes hacer ahora (hechizos con tu instructor, rangos antiguos en tus barras, armas que aprender, una mejora que falta, una herramienta que falta), y los hechizos del instructor de los próximos 3 niveles. Oculta en combate. Lo mismo que /mh donow auto|always|off.",
+	SET_FOREVER_DONOW_DESC = "WoW Forever: una ventana pequeña con lo que puedes hacer ahora (hechizos con tu instructor, rangos antiguos en tus barras, armas que aprender, una mejora que falta, una herramienta que falta), y los hechizos del instructor de los próximos 3 niveles. En combate: mira \"dejarla en combate\". Lo mismo que /mh donow auto|always|off.",
 	CMDLIST_DONOW = "WoW Forever: mostrar u ocultar la ventana \"Haz esto ahora\". /mh donow check dice por qué se ve o no.",
 	MOVE_EL_DONOW = "haz esto ahora",
 }) end
@@ -25322,7 +25322,7 @@ if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 	FDONOW_MODE_ALWAYS = "sempre",
 	FDONOW_MODE_OFF = "desligado",
 	SET_FOREVER_DONOW_TITLE = "Janela \"Faça isto agora\"",
-	SET_FOREVER_DONOW_DESC = "WoW Forever: uma janela pequena com o que fazer agora (feitiços no seu treinador, graus antigos nas suas barras, armas para aprender, um buff faltando, uma ferramenta faltando), e os feitiços do treinador dos próximos 3 níveis. Oculta em combate. O mesmo que /mh donow auto|always|off.",
+	SET_FOREVER_DONOW_DESC = "WoW Forever: uma janela pequena com o que fazer agora (feitiços no seu treinador, graus antigos nas suas barras, armas para aprender, um buff faltando, uma ferramenta faltando), e os feitiços do treinador dos próximos 3 níveis. Em combate: veja \"manter em combate\". O mesmo que /mh donow auto|always|off.",
 	CMDLIST_DONOW = "WoW Forever: mostrar ou ocultar a janela \"Faça isto agora\". /mh donow check diz por que ela aparece ou não.",
 	MOVE_EL_DONOW = "faça isto agora",
 }) end
@@ -25501,19 +25501,43 @@ if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 
 -- 12 Nov 2026: Do this now gear; our own translation (mh-writer), not native-checked.
 if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
-	FDONOW_GEAR_TIP = "Wann dieses Fenster erscheint: nur wenn es etwas zu tun gibt, immer oder aus. Das Kreuz blendet es nur bis zum nächsten Einloggen aus.",
+	FDONOW_GEAR_TIP = "Wann dieses Fenster erscheint: nur wenn es etwas zu tun gibt, immer oder aus, und ob es im Kampf stehen bleibt. Das Kreuz blendet es nur bis zum nächsten Einloggen aus.",
+	-- 5 Dec 2026: keep it up in a fight; our own translation (Bouwchat 05-12), not native-checked.
+	FDONOW_KEEP_COMBAT = "Im Kampf stehen lassen",
+	FDONOW_KEEP_COMBAT_ON = "mach das jetzt: bleibt im Kampf stehen. [Anlegen] wartet, bis der Kampf vorbei ist.",
+	FDONOW_KEEP_COMBAT_OFF = "mach das jetzt: verschwindet im Kampf und kommt danach zurück.",
+	SET_FOREVER_DONOW_COMBAT_TITLE = "\"Mach das jetzt\": im Kampf stehen lassen",
+	SET_FOREVER_DONOW_COMBAT_DESC = "WoW Forever: das Fenster \"Mach das jetzt\" bleibt im Kampf auf dem Bildschirm, so wie es zu Beginn des Kampfes war. [Anlegen] ist grau, bis der Kampf vorbei ist. Aus = das Fenster verschwindet im Kampf und kommt danach zurück. Dasselbe wie /mh donow combat on|off.",
 	FDONOW_OFF_HOW = "mach das jetzt: aus. Schalte es wieder ein mit /mh donow auto (oder always) oder unter Optionen -> AddOns -> Midnight Helper.",
 }) end
 if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
-	FDONOW_GEAR_TIP = "Quand cette fenêtre s'affiche : seulement quand il y a quelque chose à faire, toujours, ou désactivé. La croix la masque seulement jusqu'à ta prochaine connexion.",
+	FDONOW_GEAR_TIP = "Quand cette fenêtre s'affiche : seulement quand il y a quelque chose à faire, toujours, ou désactivé, et si elle reste affichée en combat. La croix la masque seulement jusqu'à ta prochaine connexion.",
+	-- 5 Dec 2026: keep it up in a fight; our own translation (Bouwchat 05-12), not native-checked.
+	FDONOW_KEEP_COMBAT = "La garder en combat",
+	FDONOW_KEEP_COMBAT_ON = "fais ça maintenant : reste affichée en combat. [Équiper] attend la fin du combat.",
+	FDONOW_KEEP_COMBAT_OFF = "fais ça maintenant : disparaît en combat et revient ensuite.",
+	SET_FOREVER_DONOW_COMBAT_TITLE = "« Fais ça maintenant » : la garder en combat",
+	SET_FOREVER_DONOW_COMBAT_DESC = "WoW Forever : la fenêtre « Fais ça maintenant » reste à l'écran pendant un combat, telle qu'elle était au début du combat. [Équiper] est grisé jusqu'à la fin du combat. Désactivé = la fenêtre disparaît en combat et revient ensuite. Identique à /mh donow combat on|off.",
 	FDONOW_OFF_HOW = "fais ça maintenant : désactivé. Réactive-le avec /mh donow auto (ou always), ou dans Options -> AddOns -> Midnight Helper.",
 }) end
 if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
-	FDONOW_GEAR_TIP = "Cuándo aparece esta ventana: solo cuando hay algo que hacer, siempre o desactivado. La cruz solo la oculta hasta tu próxima conexión.",
+	FDONOW_GEAR_TIP = "Cuándo aparece esta ventana: solo cuando hay algo que hacer, siempre o desactivado, y si se queda en pantalla en combate. La cruz solo la oculta hasta tu próxima conexión.",
+	-- 5 Dec 2026: keep it up in a fight; our own translation (Bouwchat 05-12), not native-checked.
+	FDONOW_KEEP_COMBAT = "Dejarla en combate",
+	FDONOW_KEEP_COMBAT_ON = "haz esto ahora: se queda en pantalla en combate. [Equipar] espera a que termine el combate.",
+	FDONOW_KEEP_COMBAT_OFF = "haz esto ahora: se oculta en combate y vuelve después.",
+	SET_FOREVER_DONOW_COMBAT_TITLE = "\"Haz esto ahora\": dejarla en combate",
+	SET_FOREVER_DONOW_COMBAT_DESC = "WoW Forever: la ventana \"Haz esto ahora\" se queda en pantalla durante el combate, tal como estaba al empezar. [Equipar] está en gris hasta que termina el combate. Desactivado = la ventana se oculta en combate y vuelve después. Lo mismo que /mh donow combat on|off.",
 	FDONOW_OFF_HOW = "haz esto ahora: desactivado. Vuelve a activarlo con /mh donow auto (o always), o en Opciones -> AddOns -> Midnight Helper.",
 }) end
 if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
-	FDONOW_GEAR_TIP = "Quando esta janela aparece: só quando há algo para fazer, sempre ou desligado. O X só a esconde até o seu próximo login.",
+	FDONOW_GEAR_TIP = "Quando esta janela aparece: só quando há algo para fazer, sempre ou desligado, e se ela fica na tela em combate. O X só a esconde até o seu próximo login.",
+	-- 5 Dec 2026: keep it up in a fight; our own translation (Bouwchat 05-12), not native-checked.
+	FDONOW_KEEP_COMBAT = "Manter em combate",
+	FDONOW_KEEP_COMBAT_ON = "faça isto agora: fica na tela em combate. [Equipar] espera o combate acabar.",
+	FDONOW_KEEP_COMBAT_OFF = "faça isto agora: some em combate e volta depois.",
+	SET_FOREVER_DONOW_COMBAT_TITLE = "\"Faça isto agora\": manter em combate",
+	SET_FOREVER_DONOW_COMBAT_DESC = "WoW Forever: a janela \"Faça isto agora\" fica na tela durante o combate, do jeito que estava no começo. [Equipar] fica cinza até o combate acabar. Desligado = a janela some em combate e volta depois. O mesmo que /mh donow combat on|off.",
 	FDONOW_OFF_HOW = "faça isto agora: desligado. Ligue de volta com /mh donow auto (ou always), ou em Opções -> AddOns -> Midnight Helper.",
 }) end
 
