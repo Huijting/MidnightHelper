@@ -87,9 +87,14 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      _G). HARD (Sparring: *"een echt globaal lek: dat mag HARD"*). Eerste run 93, allemaal vooraf gedeclareerde locals
      (`local X` … later `X = function`); die slaat hij nu over → 0 (GEMETEN, controle OK). Uitgezonderd: BINDING_*,
      SLASH_*, MidnightHelper*, _G. Raakt het spel niet.
-   - OPEN: B8 gedeeld hulpbestand (nieuw bestand = toc = herstart), B3, rest van B7, B9 (voorvoegsel-per-familie bij [18],
-     nooit-aangeroepen ns-functies bij [9]), B10, en C1-C6 (C1/C4 raken de toc → herstart nodig; in de TESTLIJST zetten
-     als ze gebouwd worden).
+   - Ronde 4 (Rob via Sparring: *"we hebben nog 9 minuten dus ik denk dat die 3 er nog voor kunnen :)"* = C1, C3, C4):
+     C4 = lint-controle [34] "Forever-toc vs retail-toc" (SOFT): gedeelde bestanden in een andere volgorde (het kleinste
+     aantal dat moet verhuizen) en bestanden die alleen in de Forever-toc staan. Eerste run: 31 andere volgorde, 0 alleen
+     Forever (GEMETEN; zelfde 31 als het rapport). Die 31 NIET rechtgezet (een toc-wijziging = herstart; eerst kijken of
+     de volgorde ergens toe doet).
+   - OPEN: C3 (probe/dev-bestanden achter een schakelaar) en C1 (Forever-bestanden uit de retail-toc, eerst nalopen wat
+     retail ervan gebruikt) — Robs go staat, nog niet gebouwd. B8 gedeeld hulpbestand (nieuw bestand = toc = herstart), B3,
+     rest van B7, B9 (voorvoegsel-per-familie bij [18], nooit-aangeroepen ns-functies bij [9]), B10, C2, C5, C6.
 
 ## ▶▶▶ VOOR MORGEN (4 dec) — eerst doen
 

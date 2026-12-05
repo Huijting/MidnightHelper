@@ -688,6 +688,49 @@ def check_global_leaks(root):
     return hits, control_ok
 
 
+def _toc_files(path):
+    out = []
+    for line in read_lines(path):
+        s = line.strip()
+        if s and not s.startswith("#"):
+            out.append(s.replace("/", "\\").lower())
+    return out
+
+
+def _out_of_order(order):
+    """Indexes of `order` (a list of numbers) NOT in one longest increasing run: the fewest entries to move."""
+    import bisect
+    tails, tails_i, prev = [], [], [-1] * len(order)
+    for i, v in enumerate(order):
+        k = bisect.bisect_left(tails, v)
+        if k == len(tails):
+            tails.append(v)
+            tails_i.append(i)
+        else:
+            tails[k] = v
+            tails_i[k] = i
+        prev[i] = tails_i[k - 1] if k else -1
+    keep, i = set(), tails_i[-1] if tails_i else -1
+    while i != -1:
+        keep.add(i)
+        i = prev[i]
+    return [i for i in range(len(order)) if i not in keep]
+
+
+def check_toc_sync(root):
+    """[34] (code review C4, 5 Dec 2026): MidnightHelper_Camelot.toc is kept by hand and says "Keep the order of
+    MidnightHelper.toc". Reports (a) shared files in another order (the fewest to move) and (b) files the Forever toc
+    loads that the retail toc does not. Returns (moved, only_forever, control_ok)."""
+    control_ok = _out_of_order([0, 1, 2, 3]) == [] and _out_of_order([0, 2, 1, 3]) in ([1], [2])
+    retail = _toc_files(os.path.join(root, "MidnightHelper.toc"))
+    forever = _toc_files(os.path.join(root, "MidnightHelper_Camelot.toc"))
+    pos = {f: i for i, f in enumerate(retail)}
+    shared = [f for f in forever if f in pos]
+    moved = [shared[i] for i in _out_of_order([pos[f] for f in shared])]
+    only_forever = [f for f in forever if f not in pos]
+    return moved, only_forever, control_ok
+
+
 VALUE_BARE_RE = re.compile(r'^\s*([A-Z][A-Z0-9_]+)\s*=\s*\x22((?:[^\x22\\]|\\.)*)\x22')
 VALUE_BRACKET_RE = re.compile(
     r'^\s*\[\s*\x22([A-Z][A-Z0-9_]+)\x22\s*\]\s*=\s*\x22((?:[^\x22\\]|\\.)*)\x22')
@@ -2046,6 +2089,21 @@ def main() -> int:
         hard += len(gl) + (0 if gl_ok else 1)
     except Exception as exc:  # noqa: BLE001 - a broken check must say so, not stop the lint
         print(f"\n[33] Top-level globals: NOT CHECKED — {type(exc).__name__}: {exc}")
+        soft += 1
+
+    # [34] The two toc files in step (code review C4; Rob via Sparring 05-12, 5 Dec 2026: "ik denk dat die 3 er nog
+    # voor kunnen"). SOFT: a different order is only a risk when a file uses something a later file defines.
+    try:
+        tm, tf, t_ok = check_toc_sync(root)
+        print(f"\n[34] Forever toc vs retail toc: {len(tm)} in another order, {len(tf)} only in the Forever toc  "
+              f"(SOFT; control {'OK' if t_ok else 'FAILED'})")
+        for f in tm[:40]:
+            print(f"     SOFT  order: {f}")
+        for f in tf[:20]:
+            print(f"     SOFT  only Forever: {f}")
+        soft += (1 if tm or tf else 0) + (0 if t_ok else 1)
+    except Exception as exc:  # noqa: BLE001
+        print(f"\n[34] Toc sync: NOT CHECKED — {type(exc).__name__}: {exc}")
         soft += 1
 
     print("=" * 70)
