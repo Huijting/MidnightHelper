@@ -2619,6 +2619,18 @@ for k, v in pairs({
 	FCQ_CARD_GEN_FMT = "Für jede Klasse · Belohnung: %s",
 	FCQ_SB_TIP_WALL = "oben auf der Mauer; zu Fuß kletterst du auf der Seite von %s über einen Karren hinauf",
 	FCQ_SB_TIP_FIGURINE = "auf einem Felsvorsprung über dem Wasserfall, unterhalb des Damms; spring vorsichtig hinunter",
+	FOV_TAB_EXTRAS = "Extras",
+	FOV_TIP_TAB_EXTRAS = "Freiwillige Dinge, die sich lohnen, jeweils mit dem, was du bekommst und was du tun musst. Nichts davon ist Pflicht.",
+	FCQ_SB_BODY = "%s: ein Schlafsack, den du einmal pro Stunde ausrollen kannst, um daneben zu rasten. Rasten daneben gibt %s (mehr Erfahrung). Sechs Quests ab Stufe %d, für jede Klasse. Keine Monster zu töten: Du findest Dinge auf dem Boden und klickst sie an. Es beginnt in %s, dann geht es nach %s, %s und %s (dort oben auf der Mauer).",
+	FCQ_EXTRA_HELP = "Hilf mir dabei",
+	FCQ_EXTRA_GO = "Zeig den Weg",
+	FCQ_EXTRA_TIP_HELP = "Erst jetzt beginnen die Schritte: eine Karte mit dem nächsten Schritt, und der Pfeil zeigt darauf. Bevor du hier drückst, ändert sich nichts.",
+	FCQ_EXTRA_TIP_GO = "Richtet den Pfeil wieder auf deinen nächsten Schritt.",
+	FCQ_EXTRA_DONE = "Fertig: Du hast ihn.",
+	FCQ_EXTRA_ST_ON_FMT = "Du bist dabei. Als Nächstes: %s",
+	FCQ_EXTRA_ST_LATER_FMT = "Möglich ab Stufe %d.",
+	FCQ_EXTRA_ST_OFF = "Noch nicht begonnen. Drück auf Hilf mir dabei oder nimm die erste Quest selbst an.",
+	FCQ_EXTRA_NONE = "Für diesen Charakter gibt es gerade keine Extras.",
 }) do
 	if t[k] == nil or (en and t[k] == en[k]) then
 		t[k] = v

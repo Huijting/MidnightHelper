@@ -2673,6 +2673,18 @@ for k, v in pairs({
 	FCQ_CARD_GEN_FMT = "Para todas las clases · recompensa: %s",
 	FCQ_SB_TIP_WALL = "en lo alto del muro; a pie, sube por el lado de %s pasando por un carro",
 	FCQ_SB_TIP_FIGURINE = "en una cornisa sobre la cascada, debajo de la presa; salta con cuidado",
+	FOV_TAB_EXTRAS = "Extras",
+	FOV_TIP_TAB_EXTRAS = "Cosas opcionales que merecen la pena, cada una con lo que consigues y lo que tienes que hacer. Nada de esto es obligatorio.",
+	FCQ_SB_BODY = "%s: un saco de dormir que puedes desenrollar una vez por hora para descansar a su lado. Descansar a su lado da %s (más experiencia). Seis misiones desde el nivel %d, para todas las clases. No hay monstruos que matar: encuentras cosas en el suelo y haces clic en ellas. Empieza en %s y luego sigue por %s, %s y %s (allí, en lo alto del muro).",
+	FCQ_EXTRA_HELP = "Ayúdame con esto",
+	FCQ_EXTRA_GO = "Muestra el camino",
+	FCQ_EXTRA_TIP_HELP = "Solo ahora empiezan los pasos: una tarjeta con el siguiente paso, y la flecha lo señala. Hasta que pulses aquí, no cambia nada.",
+	FCQ_EXTRA_TIP_GO = "Vuelve a poner la flecha en tu siguiente paso.",
+	FCQ_EXTRA_DONE = "Hecho: ya lo tienes.",
+	FCQ_EXTRA_ST_ON_FMT = "Estás en ello. Siguiente: %s",
+	FCQ_EXTRA_ST_LATER_FMT = "Posible desde el nivel %d.",
+	FCQ_EXTRA_ST_OFF = "Sin empezar. Pulsa Ayúdame con esto o acepta tú mismo la primera misión.",
+	FCQ_EXTRA_NONE = "Ahora no hay extras para este personaje.",
 }) do
 	if t[k] == nil or (en and t[k] == en[k]) then
 		t[k] = v

@@ -2018,7 +2018,11 @@ do
 	-- (Loch Modan 40.61, 13.54) with "jump down carefully" at 49.50, 13.38 (facts only, our own words)
 	-- Step 2 starts at the plank where you handed in step 1 (Q traces: Horde at 424010; P lists both planks).
 	local function Bag(faction, q, start, finish, plank)
-		return { key = "sleepingbag", general = true, low = true, always = true, doneItem = 211527, nameItem = 211527,
+		-- optIn (6 Dec 2026, Rob via Sparring: "in 'doe dit nu' wordt het een beetje verplicht, en dat klopt niet" →
+		-- "optie A"): an extra. Never in "Do this now", never picked by the arrow by itself; only once you pressed "Help
+		-- me with this" on the Extras page (ns.db.fcqExtras[key]) or took its first quest yourself.
+		return { key = "sleepingbag", general = true, optIn = true, low = true, always = true, doneItem = 211527,
+			nameItem = 211527, extraBody = "FCQ_SB_BODY",
 			nameFallback = "Cozy Sleeping Bag", level = 14, faction = faction, quests = {
 			{ q = q, from = start, to = finish },
 			{ q = 79192, from = plank, to = SB.litter },
@@ -3466,7 +3470,24 @@ local function NowSkip(c, level)
 	return nil
 end
 
-local function NowPick()
+--- 6 Dec 2026 (the Extras page): is this opt-in extra switched on? Chosen with "Help me with this", or a quest of it
+--- taken / done by the player. @return on, why
+local function ExtraOn(c)
+	if not c.optIn then
+		return true, "not an extra"
+	end
+	local db = type(ns.db) == "table" and ns.db.fcqExtras
+	if type(db) == "table" and db[c.key] then
+		return true, "chosen on the Extras page (Help me with this)"
+	end
+	if Started(c) then
+		return true, "you took a quest of it yourself"
+	end
+	return false, "an extra, not started: only on the Extras page until you press Help me with this or take its first quest"
+end
+
+--- withExtras: also the extras you switched on (the card and the arrow); "Do this now" never shows extras.
+local function NowPick(withExtras)
 	local level = UnitLevel and UnitLevel("player") or 1
 	local chains = MyChains()
 	-- Pass 1: spell chains; 2: the level 1 notes (22 Nov 2026, never before a spell chain); 3: item chains; 4: the low
@@ -3474,7 +3495,7 @@ local function NowPick()
 	for pass = 1, 4 do
 		for _, c in ipairs(chains) do
 			local own = (c.low and 4) or (c.spell and 1) or (c.note and 2) or 3
-			if own == pass and not NowSkip(c, level) then
+			if own == pass and not NowSkip(c, level) and (not c.optIn or (withExtras and ExtraOn(c))) then
 				local s = Step(c)
 				if s then
 					return c, s
@@ -3524,13 +3545,9 @@ end
 --- The same step for the small card (22 Nov 2026, Rob: "b"): short lines.
 --- @return { id, level, title, who, place, note } or nil
 local function CardData()
-	local c, s = NowPick()
+	-- 6 Dec 2026: an extra (Cozy Sleeping Bag) only once you switched it on (ExtraOn), never before
+	local c, s = NowPick(true)
 	if not c then
-		return nil
-	end
-	-- 6 Dec 2026: a chain for every class (Cozy Sleeping Bag) gets a card only once you started it; before that it is a
-	-- tip in "Do this now" (Sparring's plan, point 2), so the card does not sit there for players who do not want it.
-	if c.general and not Started(c) then
 		return nil
 	end
 	local p, who = s.place, nil
@@ -3834,14 +3851,14 @@ end
 
 --- The arrow to the current step.
 function ns.ForeverClassQuestGo()
-	local line, s = ns.ForeverClassQuestNow()
+	-- 6 Dec 2026: with the extras you switched on (the card's button); a class chain still comes first
+	local c, s = NowPick(true)
 	if not s then
 		follow = nil
 		print(PREFIX .. ns:L("FCQ_NOTHING"))
 		return false
 	end
-	local ok = GoPlace(s.place, line)
-	local c = NowPick()
+	local ok = GoPlace(s.place, StepText(c, s))
 	follow = ok and { id = StepId(c, s) } or nil
 	FollowWhy(ok and ("following from " .. follow.id) or "not following: the arrow could not be set")
 	return ok
@@ -3859,7 +3876,7 @@ local function FollowStep()
 		return
 	end
 	-- release check 2 N2: a chain picked by its own "Show the way" is followed by its own steps
-	local c, s = NowPick()
+	local c, s = NowPick(true)
 	if follow.chain then
 		c = follow.chain
 		s = Step(c)
@@ -3919,6 +3936,8 @@ function ns.ForeverClassQuestSlash(arg)
 		end
 		-- 6 Dec 2026 (Cozy Sleeping Bag): what the sources do not agree on, said here instead of guessed
 		if c.general then
+			local on, onWhy = ExtraOn(c)
+			print(("    extra switched on: %s (%s); never in Do this now"):format(tostring(on), onWhy))
 			print(("    for every class; reward item %d in your bags: %s; fireworks: %s"):format(c.doneItem or 0,
 				tostring(c.doneItem and HaveItem(c.doneItem)), tostring(ns._fcqGeneralFireworks or "last quest not handed in this session")))
 			print("    NOT SURE: step 1 ends at Burned-Out Remains (Polestar, QuestieDB) or Nailed Plank 424010 (Zygor, Horde);"
@@ -4014,6 +4033,56 @@ function ns.ForeverClassQuestList()
 			e.zone, e.x, e.y = ZoneName(p.m), p.x, p.y
 		end
 		out[#out + 1] = e
+	end
+	return out
+end
+
+--------------------------------------------------------------------------------
+-- The Extras page (6 Dec 2026). Rob via Sparring, letterlijk: "We moeten iets anders vinden op de extra's, zoals de
+-- sleeping bag, zodat dat ergens een soort iets apart wordt. Want hierbij, 'doe dit nu', wordt het een beetje verplicht,
+-- en dat klopt niet. Mensen moeten ook verteld worden: hé, je kan een sleeping bag krijgen, je moet dan dit en zus en
+-- zo doen" → "Ik kies voor optie A". Every optional chain of CHAINS.ALL for your faction, with what you get and what to
+-- do; "Help me with this" switches it on (ns.db.fcqExtras[key]) and points the arrow at its step.
+--------------------------------------------------------------------------------
+local function ExtraBody(c)
+	if not c.extraBody then
+		return ""
+	end
+	local e1 = c.quests[1]
+	local function zone(p)
+		return p and ZoneName(p.m) or "?"
+	end
+	-- FCQ_SB_BODY: item, Well-Rested (client names), level, start zone, then the three zones after it
+	return ns:L(c.extraBody):format(ChainName(c), SpellName(429959), c.level, zone(e1 and e1.from),
+		zone(c.quests[2] and c.quests[2].to), zone(c.quests[4] and c.quests[4].to), zone(c.quests[5] and c.quests[5].to))
+end
+
+--- @return { { key, title, body, state, done, on, label, go }, … } for this character
+function ns.ForeverExtrasList()
+	local out = {}
+	local level = UnitLevel and UnitLevel("player") or 1
+	for _, c in ipairs(MyChains()) do
+		if c.optIn then
+			local s, why = Step(c)
+			local on = ExtraOn(c)
+			local e = { key = c.key, title = ChainName(c), body = ExtraBody(c), on = on, done = s == nil }
+			if not s then
+				e.state = ns:L("FCQ_EXTRA_DONE")
+			elseif on then
+				e.state = ns:L("FCQ_EXTRA_ST_ON_FMT"):format(StepWhat(s))
+				e.label = ns:L("FCQ_EXTRA_GO")
+			else
+				e.state = level < c.level and ns:L("FCQ_EXTRA_ST_LATER_FMT"):format(c.level) or ns:L("FCQ_EXTRA_ST_OFF")
+				e.label = ns:L("FCQ_EXTRA_HELP")
+			end
+			e.why = why
+			if s then
+				e.go = function()
+					return ns.ForeverExtraStart(c.key)
+				end
+			end
+			out[#out + 1] = e
+		end
 	end
 	return out
 end
@@ -4312,4 +4381,28 @@ end
 
 function ns.ForeverCQWindowLine()
 	return ("small step window: %s (Quiet helpers); %s"):format(ns.IsForeverCQWindowOn() and "on" or "off", cqwWhy)
+end
+
+--- 6 Dec 2026 (the Extras page, Rob: "optie A"): "Help me with this" switches the extra on, shows its card and follows
+--- its steps with the arrow. Here at the end: it needs the card (CQWUpdate, cqwClosedFor) declared above.
+function ns.ForeverExtraStart(key)
+	for _, c in ipairs(MyChains()) do
+		if c.optIn and c.key == key then
+			if type(ns.db) == "table" then
+				ns.db.fcqExtras = type(ns.db.fcqExtras) == "table" and ns.db.fcqExtras or {}
+				ns.db.fcqExtras[key] = true
+			end
+			cqwClosedFor = nil
+			pcall(CQWUpdate)
+			local s = Step(c)
+			if not s then
+				return false
+			end
+			local ok = GoPlace(s.place, StepText(c, s))
+			follow = ok and { id = StepId(c, s), chain = c } or nil
+			FollowWhy(ok and ("following extra " .. tostring(key) .. " from " .. follow.id) or "not following")
+			return ok
+		end
+	end
+	return false
 end

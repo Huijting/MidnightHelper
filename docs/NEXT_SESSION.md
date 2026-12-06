@@ -43,6 +43,12 @@ S. 🛏️ **Forever: quest-helper Cozy Sleeping Bag — GEBOUWD door Bouwchat 0
    UiMap 1442 Stonetalon / 1417 Arathi / 1424 Hillsbrad GEMETEN (DB2 71309). Offline: fcq_check 0 fouten (1.039.501
    runs), scratch fcqsb 16/16; lua_syntax OK; check_drift alleen de 3 oude; lint HARD 0. NIET in het spel gezien.
    TESTLIJST "6 dec (slaapzak)", IDEEEN, SITE_SEIN. Open: welk object stap 1 echt afsluit (Rob/testers melden).
+   🔄 VERANDERD (Rob via Sparring: *"… 'doe dit nu', wordt het een beetje verplicht, en dat klopt niet …"* → *"Ik kies
+   voor optie A"*): keten-veld `optIn` + `ExtraOn(c)` (aan = `ns.db.fcqExtras[key]` of zelf een quest genomen);
+   `NowPick(withExtras)`: "Doe dit nu"/NowParts NOOIT extras, kaartje/Go/FollowStep alleen aangezette. Nieuw
+   `ns.ForeverExtrasList()` + `ns.ForeverExtraStart(key)` (onderaan het bestand, na de CQW-locals). Overzicht: page
+   "extras" in groep class (FillExtrasPage, rijen van WiwRow, knop 170 px). 12 nieuwe teksten (FOV_TAB_EXTRAS…,
+   FCQ_EXTRA_*, FCQ_SB_BODY met clientnamen) in 7 talen (door ons vertaald). Scratch fcqsb 16/16, fcq_check 0 fouten.
    Hieronder de oude opdracht (ter info):
    Onderzoek: `C:\Users\RobHu\Tools\verhuizing\slaapzak_ronde_A_2026-12-06.md` en `..._ronde_B_2026-12-06.md` (B =
    bevestigd, met bron per cel). Keten: H 79007 / A 79008 → 79192 → 79980 → 79974 → 79975 → 79976 (beloning item

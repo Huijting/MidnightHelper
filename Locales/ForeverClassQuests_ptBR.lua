@@ -2626,6 +2626,18 @@ for k, v in pairs({
 	FCQ_CARD_GEN_FMT = "Para todas as classes · recompensa: %s",
 	FCQ_SB_TIP_WALL = "no alto da muralha; a pé, suba pelo lado de %s passando por uma carroça",
 	FCQ_SB_TIP_FIGURINE = "numa saliência acima da cachoeira, abaixo da represa; pule com cuidado",
+	FOV_TAB_EXTRAS = "Extras",
+	FOV_TIP_TAB_EXTRAS = "Coisas opcionais que valem a pena, cada uma com o que você ganha e o que precisa fazer. Nada disso é obrigatório.",
+	FCQ_SB_BODY = "%s: um saco de dormir que você pode desenrolar uma vez por hora para descansar ao lado. Descansar ao lado dá %s (mais experiência). Seis missões a partir do nível %d, para todas as classes. Nenhum monstro para matar: você encontra coisas no chão e clica nelas. Começa em %s, depois vai para %s, %s e %s (lá, no alto da muralha).",
+	FCQ_EXTRA_HELP = "Me ajude com isso",
+	FCQ_EXTRA_GO = "Mostre o caminho",
+	FCQ_EXTRA_TIP_HELP = "Só agora os passos começam: um cartão com o próximo passo, e a seta aponta para ele. Nada muda antes de você clicar aqui.",
+	FCQ_EXTRA_TIP_GO = "Aponta a seta de novo para o seu próximo passo.",
+	FCQ_EXTRA_DONE = "Pronto: você já tem.",
+	FCQ_EXTRA_ST_ON_FMT = "Você está nisso. Próximo: %s",
+	FCQ_EXTRA_ST_LATER_FMT = "Possível a partir do nível %d.",
+	FCQ_EXTRA_ST_OFF = "Não começou. Clique em Me ajude com isso, ou aceite você mesmo a primeira missão.",
+	FCQ_EXTRA_NONE = "Nenhum extra para este personagem agora.",
 }) do
 	if t[k] == nil or (en and t[k] == en[k]) then
 		t[k] = v

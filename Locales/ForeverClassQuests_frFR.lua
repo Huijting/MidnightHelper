@@ -2635,6 +2635,18 @@ for k, v in pairs({
 	FCQ_CARD_GEN_FMT = "Pour toutes les classes · récompense : %s",
 	FCQ_SB_TIP_WALL = "en haut du mur ; à pied, grimpe du côté de %s en passant par une charrette",
 	FCQ_SB_TIP_FIGURINE = "sur une corniche au-dessus de la cascade, sous le barrage ; saute prudemment",
+	FOV_TAB_EXTRAS = "Extras",
+	FOV_TIP_TAB_EXTRAS = "Des choses facultatives qui valent le coup, chacune avec ce que tu obtiens et ce qu'il faut faire. Rien ici n'est obligatoire.",
+	FCQ_SB_BODY = "%s : un sac de couchage que tu peux dérouler une fois par heure pour te reposer à côté. Te reposer à côté donne %s (plus d'expérience). Six quêtes à partir du niveau %d, pour toutes les classes. Aucun monstre à tuer : tu trouves des objets au sol et tu cliques dessus. Ça commence à %s, puis %s, %s et %s (en haut du mur).",
+	FCQ_EXTRA_HELP = "Aide-moi pour ça",
+	FCQ_EXTRA_GO = "Montre le chemin",
+	FCQ_EXTRA_TIP_HELP = "C'est seulement maintenant que les étapes commencent : une carte avec l'étape suivante, et la flèche la montre. Rien ne change avant que tu cliques ici.",
+	FCQ_EXTRA_TIP_GO = "Remet la flèche sur ta prochaine étape.",
+	FCQ_EXTRA_DONE = "Terminé : tu l'as.",
+	FCQ_EXTRA_ST_ON_FMT = "Tu es dessus. Ensuite : %s",
+	FCQ_EXTRA_ST_LATER_FMT = "Possible à partir du niveau %d.",
+	FCQ_EXTRA_ST_OFF = "Pas commencé. Clique sur Aide-moi pour ça, ou accepte toi-même la première quête.",
+	FCQ_EXTRA_NONE = "Pas d'extras pour ce personnage pour l'instant.",
 }) do
 	if t[k] == nil or (en and t[k] == en[k]) then
 		t[k] = v

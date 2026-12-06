@@ -53,14 +53,19 @@ calmtest 12/12; fcq_check 0 fouten). NIET in het spel gezien.
 
 ## 6 dec (slaapzak) — FOREVER: questketen Cozy Sleeping Bag, voor elke class (`/reload`; idee van Samtat)
 
-Rob via Sparring, letterlijk: *"Ja slaapzak"*. Zes quests, alleen dingen op de grond die je aanklikt. Horde begint in
-The Barrens, Alliance in Westfall. Buiten het spel getest (scratch fcqsb, 16/16; fcq_check 0 fouten). NIET in het spel gezien.
-- [ ] **Level 13 of lager, zonder de slaapzak:** niets over de slaapzak in "Doe dit nu".
-- [ ] **Level 14+, keten niet begonnen:** onderaan "Doe dit nu", bij de tips (ná de gewone to-do's): "Cozy Sleeping Bag
-  (from level 14), a quest chain for every class: get the quest from Burned-Out Remains, …". Horde: The Barrens (46.4,
-  73.9); Alliance: Westfall (37.4, 50.7). De knop zet de pijl erop. Nog GEEN los kaartje (dat komt pas na de eerste quest).
-- [ ] **Na de eerste quest:** het losse kaartje verschijnt (onderaan: "For every class · reward: Cozy Sleeping Bag") en
-  wijst naar het volgende ding. Horde: Westfall; Alliance: The Barrens. Na "Wijs de weg" loopt de pijl vanzelf mee.
+Rob via Sparring, letterlijk: *"Ja slaapzak"*, en later: *"We moeten iets anders vinden op de extra's, zoals de sleeping
+bag, zodat dat ergens een soort iets apart wordt. Want hierbij, 'doe dit nu', wordt het een beetje verplicht, en dat klopt
+niet."* → *"Ik kies voor optie A"*. Zes quests, alleen dingen op de grond die je aanklikt. Horde begint in The Barrens,
+Alliance in Westfall. Buiten het spel getest (scratch fcqsb 16/16; fcq_check 0 fouten). NIET in het spel gezien.
+- [ ] **"Doe dit nu", op elk level:** NIETS over de slaapzak (ook niet als tip), en "Wijs de weg" wijst er nooit uit
+  zichzelf naartoe.
+- [ ] **Overzicht → Your class → nieuw tabje "Extras":** één rij "Cozy Sleeping Bag" met uitleg (wat je krijgt, Well-Rested,
+  zes quests vanaf level 14, geen monsters, de vier gebieden) en onderaan "Not started …". Knop "Help me with this".
+  Onder level 14: "Possible from level 14.".
+- [ ] **Druk op "Help me with this":** de pijl gaat naar het eerste ding (Horde: The Barrens 46.4, 73.9; Alliance: Westfall
+  37.4, 50.7) en het losse kaartje verschijnt ("For every class · reward: Cozy Sleeping Bag"). De knop heet nu "Show the way".
+- [ ] **Zonder de knop, maar zelf de eerste quest aangenomen:** het kaartje komt ook (de slaapzak staat dan "aan").
+- [ ] **Na elke stap:** het kaartje wijst naar het volgende ding; na "Wijs de weg" loopt de pijl vanzelf mee.
 - [ ] **Stap 1 inleveren:** klik je op Burned-Out Remains of op een Nailed Plank? (De bronnen zijn het oneens; ze liggen
   op dezelfde plek.) Zeg welke het was, dan zetten we de goede naam erin. `/mh classquest` zegt hetzelfde bij "NOT SURE".
 - [ ] **Loch Modan (Carved Figurine):** de plek-regel zegt "on a ledge above the waterfall, below the dam; jump down
@@ -68,7 +73,7 @@ The Barrens, Alliance in Westfall. Buiten het spel getest (scratch fcqsb, 16/16;
 - [ ] **Arathi (Messenger Bag en de slaapzak zelf):** de plek-regel zegt "on top of the wall; on foot, climb up from the
   Hillsbrad Foothills side over a cart". Klopt dat?
 - [ ] **Laatste quest ingeleverd:** vuurwerk (zoals bij een level-up; in een gevecht pas daarna). `/mh fireworks` zegt
-  "Last burst: Cozy Sleeping Bag: shown". Daarna is de slaapzak weg uit "Doe dit nu" en van het kaartje.
+  "Last burst: Cozy Sleeping Bag: shown". Daarna is het kaartje weg en zegt het tabje Extras "Done: you have it.".
 - [ ] **Class quests-pagina:** de slaapzak staat daar NIET (het is geen class quest).
 - [ ] **Duits of Frans (wie dat heeft):** de dingen heten zoals het spel ze noemt, bv. deDE "Ausgebrannte Überreste".
 

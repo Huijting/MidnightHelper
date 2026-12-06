@@ -8237,6 +8237,20 @@ ns._mhLocales.enUS = {
 	-- %s = the client's name of Hillsbrad Foothills
 	FCQ_SB_TIP_WALL = "on top of the wall; on foot, climb up from the %s side over a cart",
 	FCQ_SB_TIP_FIGURINE = "on a ledge above the waterfall, below the dam; jump down carefully",
+	-- The Extras page of the overview (6 Dec 2026, Rob: "optie A"). FCQ_SB_BODY: %s item name, %s Well-Rested (client
+	-- names), %d level, then 4 zone names (client): start, Stonetalon, Loch Modan, Arathi.
+	FOV_TAB_EXTRAS = "Extras",
+	FOV_TIP_TAB_EXTRAS = "Optional things worth getting, each with what you get and what to do. Nothing here is a must.",
+	FCQ_SB_BODY = "%s: a bag you can unroll once an hour to rest by. Resting by it gives %s (more experience). Six quests from level %d, for every class. No monsters to kill: you find things on the ground and click them. It starts in %s, then goes to %s, %s and %s (on top of the wall there).",
+	FCQ_EXTRA_HELP = "Help me with this",
+	FCQ_EXTRA_GO = "Show the way",
+	FCQ_EXTRA_TIP_HELP = "Only now the steps start: a card with the next step, and the arrow points at it. Nothing changes before you press this.",
+	FCQ_EXTRA_TIP_GO = "Points the arrow at your next step again.",
+	FCQ_EXTRA_DONE = "Done: you have it.",
+	FCQ_EXTRA_ST_ON_FMT = "You are on it. Next: %s",
+	FCQ_EXTRA_ST_LATER_FMT = "Possible from level %d.",
+	FCQ_EXTRA_ST_OFF = "Not started. Press Help me with this, or take the first quest yourself.",
+	FCQ_EXTRA_NONE = "No extras for this character right now.",
 	FCQ_SALVE_TIP_FMT = "Use the salve only when you are NOT in combat: in combat it uses a dose but does not count. %d doses, no refill. Lost one? Abandon the quest and take it again from %s.",
 	FCQ_SALVE_LEFT_FMT = "Doses left: %d, still needed: %d.",
 	FCQ_SALVE_COMBAT = "Use the salve only when you are NOT in combat: in combat it uses a dose but does not count.",

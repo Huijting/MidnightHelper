@@ -239,6 +239,9 @@ local GROUPS = {
 		{ page = "play", key = "FOV_TAB_PLAY", tip = "FOV_TIP_TAB_PLAY" },
 		{ page = "cq", key = "FOV_TAB_CQ", tip = "FOV_TIP_TAB_CQ" },
 		{ page = "camp", key = "FOV_TAB_CAMP", tip = "FOV_TIP_TAB_CAMP" },
+		-- 6 Dec 2026 (Rob via Sparring: "Ik kies voor optie A"): optional things like the Cozy Sleeping Bag, each with
+		-- what you get and what to do; nothing here is put in "Do this now".
+		{ page = "extras", key = "FOV_TAB_EXTRAS", tip = "FOV_TIP_TAB_EXTRAS" },
 	},
 	chars = {
 		{ page = "chars", key = "FCHARS_TITLE", tip = "FOV_TIP_SUB_CHARS" },
@@ -2354,7 +2357,7 @@ local function Build()
 	f.page = "now"
 	f.lastInGroup = {}
 	f.pages = {}
-	for _, key in ipairs({ "now", "play", "cq", "camp", "legacy", "trainer", "find", "keys", "profs", "dungeons", "chars", "week", "rep", "quiet", "tools", "cmds", "wiw" }) do
+	for _, key in ipairs({ "now", "play", "cq", "camp", "extras", "legacy", "trainer", "find", "keys", "profs", "dungeons", "chars", "week", "rep", "quiet", "tools", "cmds", "wiw" }) do
 		local p = CreateFrame("Frame", nil, f)
 		p:SetAllPoints(f)
 		p:Hide()
@@ -2694,6 +2697,7 @@ local function Build()
 	BuildListPage(f, "tools", x0, rightW, "FOV_SUB_TOOLS", "FOV_TIP_SUB_TOOLS")
 	BuildCmdsPage(f, x0, rightW)
 	BuildWiwPage(f, x0, rightW)
+	BuildListPage(f, "extras", x0, rightW, "FOV_TAB_EXTRAS", "FOV_TIP_TAB_EXTRAS")
 	-- Find and Professions: distances, names, skills and the tool in your bags change when you change zone, the client
 	-- loads an item name, a skill goes up or your bags change; fill again then (not every 2 s: the order of the list
 	-- must not jump under your mouse).
@@ -5132,6 +5136,65 @@ local function FillWiwPage(f, refresh)
 	end
 end
 
+--- 6 Dec 2026 (Rob via Sparring: "Ik kies voor optie A"): the Extras page. One row per optional thing (ForeverExtrasList
+--- in ForeverClassQuests.lua): its name, what you get and what to do, where you stand, and "Help me with this" (only then
+--- the card and the arrow start) or "Show the way" once it is on. The row build is What is what's (WiwRow).
+local function FillExtrasPage(f, refresh)
+	local card = f.pages.extras.card
+	local list = {}
+	if ns.ForeverExtrasList then
+		local ok, l = pcall(ns.ForeverExtrasList)
+		list = ok and type(l) == "table" and l or {}
+	end
+	local y = 0
+	for i, e in ipairs(list) do
+		local r = WiwRow(card, i)
+		r:ClearAllPoints()
+		r:SetPoint("TOPLEFT", card.child, "TOPLEFT", 0, -y)
+		r.name:SetText(e.title or "?")
+		r.body:SetText((e.body or "") .. "\n\n" .. (e.done and "|cff7fff7f" or "|cffffd100") .. (e.state or "") .. "|r")
+		r.flash:Hide()
+		if e.go and e.label then
+			r.go:SetLabel(e.label)
+			r.go:SetWidth(170) -- "Help me with this" does not fit What is what's 96 px
+			-- WiwRow hooked the tooltip once; only its words change here (S.Tip again would stack hooks)
+			r.go.tipTitle, r.go.tipBody = e.label, ns:L(e.on and "FCQ_EXTRA_TIP_GO" or "FCQ_EXTRA_TIP_HELP")
+			r.go:SetScript("OnClick", function()
+				e.go()
+				ns.ForeverOverviewFill(true)
+			end)
+			r.go:Show()
+		else
+			r.go:Hide()
+		end
+		local h = 8 + (r.name:GetStringHeight() or 16) + 6 + (r.body:GetStringHeight() or 14) + 12
+		r:SetHeight(h)
+		r:Show()
+		y = y + h + 2
+	end
+	if #list == 0 then
+		local r = WiwRow(card, 1)
+		r:ClearAllPoints()
+		r:SetPoint("TOPLEFT", card.child, "TOPLEFT", 0, 0)
+		r.name:SetText(ns:L("FCQ_EXTRA_NONE"))
+		r.body:SetText("")
+		r.go:Hide()
+		r.flash:Hide()
+		r:SetHeight(32)
+		r:Show()
+		y = 32
+	end
+	for i = math.max(#list, 1) + 1, #card.rows do
+		card.rows[i]:Hide()
+	end
+	card.child:SetHeight(math.max(10, y))
+	if refresh then
+		card.sf.UpdateThumb()
+	else
+		card.sf.Reset()
+	end
+end
+
 --- Open What is what on one topic (a search hit): empty the search box, scroll the topic a third from the top and
 --- light it up for a moment (the same way FocusQuietRow does it).
 local function FocusWiwTopic(id)
@@ -5640,6 +5703,9 @@ function ns.ForeverOverviewFill(refresh)
 		return f
 	elseif f.page == "wiw" then
 		FillWiwPage(f, refresh)
+		return f
+	elseif f.page == "extras" then
+		FillExtrasPage(f, refresh)
 		return f
 	elseif f.page == "cq" then
 		FillClassQuestPage(f, level)

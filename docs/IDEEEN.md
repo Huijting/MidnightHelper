@@ -41,6 +41,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   weg zodra item 211527 in je tassen zit of 79976 af is. Vuurwerk via `ns.FireFireworks` (dezelfde deur als de level-up).
   Objectnamen per taal uit `docs/forever/SLAAPZAK_OBJNAMEN_2026-12-06.md`. Twijfel (eindobject stap 1, zone van 415106)
   staat in `/mh classquest`. TESTLIJST "6 dec (slaapzak)".
+- VERANDERD 6 dec (Rob via Sparring, letterlijk: *"We moeten iets anders vinden op de extra's, zoals de sleeping bag, zodat
+  dat ergens een soort iets apart wordt. Want hierbij, 'doe dit nu', wordt het een beetje verplicht, en dat klopt niet.
+  Mensen moeten ook verteld worden: hé, je kan een sleeping bag krijgen, je moet dan dit en zus en zo doen, meer op die
+  manier en niet zo blind erin zetten."* → *"Ik kies voor optie A"*): de tip in "Doe dit nu" is WEG. Nieuw tabje
+  "Extras" (Overzicht → Your class) met uitleg en "Help me with this"; pas dan (of als je zelf de eerste quest aanneemt)
+  het kaartje en de pijl (`optIn`, `ns.db.fcqExtras`).
 
 ### Forever-post: envelopje in "Doe dit nu" + pijl naar de dichtstbijzijnde brievenbus (6 dec) — ✅ JA · GEBOUWD 6 dec (envelop getest door Rob; dorpsbussen GETEST 6 dec: Crossroads, Rob via Sparring)
 - Rob via Sparring 06-12, letterlijk: *"Er staat post voor me klaar, in dit geval van de auction house. Kunnen wij in

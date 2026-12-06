@@ -42,9 +42,10 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 - Tag + commit:   geen tag (commit: zie git log, "slaapzak")
 - Status:         alleen op main
 - Mag op de site: nee (nog niet getest, niet uit)
-- Speler ziet:    vanaf level 14 een tip in "Do this now" voor de slaapzak-keten (6 quests, dingen op de grond); daarna
-                  een kaartje per stap met de pijl, en vuurwerk als je de Cozy Sleeping Bag hebt.
-- Knoplabels:     FCQ_GEN_LINE_FMT, FCQ_GEN_TITLE_FMT, FCQ_CARD_GEN_FMT
+- Speler ziet:    nieuw tabje "Extras" (Overzicht → Your class) met uitleg over de Cozy Sleeping Bag (6 quests, dingen op
+                  de grond) en een knop "Help me with this"; pas dan een kaartje per stap met de pijl, en vuurwerk als je
+                  hem hebt. NIET in "Do this now" (Rob: "optie A").
+- Knoplabels:     FOV_TAB_EXTRAS, FCQ_EXTRA_HELP, FCQ_EXTRA_GO, FCQ_CARD_GEN_FMT
 - Commando's:     /mh classquest (diagnose), /mh fireworks
 - Spel:           Forever
 
