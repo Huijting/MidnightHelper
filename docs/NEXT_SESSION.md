@@ -17,6 +17,22 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 6 dec (Bouwchat 06-12) — de stand
 
+M. ✉️ **Forever-post: envelopje GEBOUWD, dorpsbussen OPEN** (Rob via Sparring 06-12, letterlijk: *"Kunnen wij in (doe ik
+   nu in het fancy onderin links naast de gear) een envelopje krijgen? En als ik die aanklik, de link naar de
+   dichtstbijzijnde brievenbus"*; *"ik kies ook B, ook dorpen"*). Code: ForeverVendors.lua (ForeverMailWaiting/Nearest/
+   GoNearest/Slash), ForeverDoNow.lua (MailText links naast DurText; events UPDATE_PENDING_MAIL/MAIL_INBOX_UPDATE/
+   MAIL_CLOSED). TESTLIJST "6 dec (post)". OPEN voor de opvolger: (1) ronde B (`DORPSBUSSEN_RONDE_B_2026-12-06.md`,
+   mh-research) afwachten/lezen, dan de 2+-bronnen-rijen in ForeverCitySpots.lua (kind "mail", bron per regel, zelfde
+   vorm als de stadsrijen; ONE SOURCE als commentaar); (2) Sparring melden hoeveel. Ronde A: 38 live / 21 één bron;
+   Lakeshire twijfel (Zygor x 26.4 tegen wowfdb/Wowhead 21.3-21.6). HasNewMail niet gemeten.
+V. ✈️ **Vliegklok ook voor Midnight — OPEN** (Rob, letterlijk: *"Kunnen we dit ook in de Midnight Helper zelf voor
+   Midnight bouwen, of zit dat er nu al in?"* en *"Ja."*). Sparrings opdracht: aftelklok + tooltip-vliegtijd + netter
+   leren ook in Midnight; gedeelde kern i.p.v. kopie, Forever-gedrag ongewijzigd. Eerst meten: FlightMapFrame-pins
+   (taxiNodeData), TakeTaxiNode-hook, UnitOnTaxi, secret values. GEEN schatting zonder geleerde tijd (Midnight-snelheid
+   niet gemeten) → "telt op". Zelfde regels: niet dood/geest, slepen buiten gevecht, stil bij FlightGames + force,
+   `/mh flighttimer`. Retail-toc (herstart), lint [34], FFLY_* bestaan al. Nu: ForeverFlightTimer.lua (alleen
+   Camelot-toc, `if not ns.IS_FOREVER then return`) + trip/leren in ForeverTravel.lua (Forever-node-ids) — de kern moet
+   daar los van komen. FlightMapHint.lua doet in Midnight al een label op de vliegkaart.
 D2. 💀 **Fout-reparatie: geen "doe iets"-meldingen als je dood/geest bent** (Rob via Sparring 06-12, letterlijk: *"Kunnen
    we deze meldingen weghalen totdat ik weer tot leven ben, zodat ze niet hinderlijk in het scherm staan?"*). NIET in
    5.18.1. `ns.PlayerDeadOrGhost` (MissingBuff.lua, UnitIsDeadOrGhost + secret-check). Toegepast: MissingBuff (buff-,

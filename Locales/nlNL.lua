@@ -5330,6 +5330,10 @@ ns._mhLocales.nlNL = {
 	FCVEND_ALERT_AT_FMT = "opraak-melding: munitie bij %d, reagents bij %d.",
 	FCITY_REPAIR_NONE = "MH kent geen verkoper die repareert op dit continent aan jouw kant.",
 	FBAG_REPAIR_NEAR_FMT = "Repareren & verkopen: %s, %s, %s",
+	FMAIL_TIP_HEAD = "Je hebt post",
+	FMAIL_NEAR_FMT = "Dichtstbijzijnde brievenbus: %s, %s",
+	FMAIL_CLICK = "Klik: pijl naar de dichtstbijzijnde brievenbus.",
+	FMAIL_NONE = "MH kent geen brievenbus op dit continent aan jouw kant.",
 	FDUR_SW = "Waarschuwen als je uitrusting versleten is",
 	FDUR_SW_DESC = "Zakt je meest versleten item onder 25%, dan zegt een klein venster het, met het item en de dichtstbijzijnde verkoper die repareert, en een knop voor de pijl. Eén keer; opnieuw na een reparatie. Nooit in een gevecht.",
 	-- 21 Nov 2026: Waylaid Crates (ForeverCrates.lua).

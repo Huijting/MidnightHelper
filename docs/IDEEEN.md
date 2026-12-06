@@ -26,6 +26,20 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever-post: envelopje in "Doe dit nu" + pijl naar de dichtstbijzijnde brievenbus (6 dec) — ✅ JA · envelop GEBOUWD 6 dec, dorpsbussen na ronde B
+- Rob via Sparring 06-12, letterlijk: *"Er staat post voor me klaar, in dit geval van de auction house. Kunnen wij in
+  (doe ik nu in het fancy onderin links naast de gear) een envelopje krijgen? En als ik die aanklik, de link naar de
+  dichtstbijzijnde brievenbus"* en *"Ja, ik bedoel: het scherm doet dit nu, en ik kies ook B, ook dorpen, want we willen
+  natuurlijk wel dat we wat dichterbij kunnen."*
+- GEBOUWD: ForeverVendors.lua (`ns.ForeverMailWaiting` = HasNewMail met pcall/secret-check, nil = niet leesbaar;
+  `ns.ForeverMailNearest` = de lijst van Find → Mailbox; `/mh mail [test|stop]`), ForeverDoNow.lua (envelop-icoon links
+  naast de duurzaamheid, tooltip + klik = pijl; niet in gevecht, dood/geest of instance). 4 teksten FMAIL_* (7 talen,
+  it valt terug). HasNewMail in Forever: NIET gemeten (UPDATE_PENDING_MAIL wel, snapshot).
+- Dorpsbussen (B): ronde A `docs/forever/DORPSBUSSEN_RONDE_A_2026-12-06.md` = 38 met 2+ bronnen, 21 met één bron;
+  ronde B loopt. Daarna erbij in ForeverCitySpots.lua (kind "mail"), alleen de 2+-bronnen-rijen.
+- Daarna (Rob, letterlijk: *"Kunnen we dit ook in de Midnight Helper zelf voor Midnight bouwen, of zit dat er nu al
+  in?"* en op Sparrings advies *"Ja."*): de vliegklok ook voor Midnight. Zie NEXT_SESSION.
+
 ### Forever-vluchten: aftelklok, vliegtijd in de tooltip, netter leren (idee uit FlightGames, 6 dec) — ✅ JA voor 1, 2, 3 · ❌ NEE voor 4 · GEBOUWD 6 dec, wacht op test
 - Rob via Sparring 06-12, letterlijk: *"1, 2 ,3 ja , 4 nee"*.
 - GEBOUWD 6 dec (Bouwchat 06-12 (2)): `Modules/ForeverFlightTimer.lua` (nieuw, alleen Forever-toc → HERSTART): paneel

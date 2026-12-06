@@ -35,6 +35,20 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 6 dec (post) — FOREVER: envelopje in "Doe dit nu" als er post klaarstaat (`/reload`)
+
+Rob, letterlijk: *"Kunnen wij in (doe ik nu in het fancy onderin links naast de gear) een envelopje krijgen? En als ik
+die aanklik, de link naar de dichtstbijzijnde brievenbus"*. Dorpsbrievenbussen (Robs "B") komen later, na onderzoek
+ronde B; nu kent MH de bussen in de hoofdsteden, Gadgetzan en Everlook.
+- [ ] **Eerst één keer, in Forever:** `/run print(HasNewMail)`. Zegt de chat "function: …", dan kan MH het lezen.
+  Zegt hij "nil", geef dat door (dan kan het envelopje niet werken).
+- [ ] **Post klaar (bijv. van de auction house):** onderin "Doe dit nu", links naast het getal van je gear, staat een
+  klein envelopje. Muis erop: "You have mail" en "Nearest mailbox: <plek>, <afstand>". Klik: de pijl gaat naar die bus.
+- [ ] **Post opgehaald:** het envelopje is weg.
+- [ ] **In een gevecht, als geest, of in een dungeon:** geen envelopje.
+- [ ] **Zonder echte post:** `/mh mail test` toont het envelopje (zelfde knop en pijl); `/mh mail stop` haalt het weg.
+  `/mh mail` zegt of het spel post meldt en welke bus het dichtst bij is.
+
 ## 6 dec (dood) — FOREVER + MIDNIGHT: geen "doe iets"-meldingen als je dood of een geest bent (`/reload`; niet in 5.18.1)
 
 Rob, letterlijk: *"Nu staat er midden in het beeld: 'Je shield is weg, lightning shield. Klik op het icoon om te casten.'
@@ -57,16 +71,21 @@ a maar ik wil wel een optie voor mezelf om hem te testen"*). Om MH's klok tóch 
 (terug: `force off`). Of zet FlightGames even uit (karakterscherm → AddOns).
 - [ ] **FlightGames aan, `/mh flighttimer`:** de chat zegt "FlightGames: loaded; force: off -> MH stays quiet". Vlieg of
   wijs een vliegpunt aan: alleen FlightGames' klok en regel, niet die van MH.
-- [ ] **FlightGames aan, `/mh flighttimer force on`:** nu zie je MH's klok en tooltip-regel náást die van FlightGames.
-  De punten hieronder kun je zo testen.
+- [x] **FlightGames aan, `/mh flighttimer force on`:** nu zie je MH's klok en tooltip-regel náást die van FlightGames.
+  De punten hieronder kun je zo testen. ✅ Rob 6 dec (2 screenshots via Sparring 06-12: MH's paneel en tooltip-regel
+  naast die van FlightGames).
 - [ ] **`/mh flighttimer test`**: bovenaan in beeld komt een klein donker paneel "Test flight" met een tijd die aftelt
   vanaf ~0:30 en een goud balkje dat leegloopt. Na ~30 s verdwijnt het. Je kunt het verslepen (niet in een gevecht).
-- [ ] **Bij een flight master, vliegkaart open, muis op een ander vliegpunt:** onder de naam staat "Flight time: about
+- [x] **Bij een flight master, vliegkaart open, muis op een ander vliegpunt:** onder de naam staat "Flight time: about
   1:50" (een schatting, op 10 s afgerond). Een route die je al eens vloog: "Flight time: 1:52" (zonder "about").
+  ✅ Rob 6 dec (screenshot: "Orgrimmar, Durotar … Flight time: 2:21 [FlightGames] / Vliegtijd: 2:22 [MH]"), letterlijk:
+  *"zie screen dat hij ook de vliegtijd keurig bijhoudt. Ben hier stiekem heel blij mee."* (1 s verschil met FlightGames.)
 - [ ] **Daarna `/mh flighttimer`:** de regel "flight map tooltip: last hovered on …" zegt **TaxiFrame (buttons)** of
   **FlightMap (pins)**. Graag doorgeven welke: dat weten we nog niet (nooit gemeten welke vliegkaart Forever heeft).
-- [ ] **Vlieg een route:** het paneel telt af naar de landing ("~1:50" met ~ = schatting; zonder ~ = geleerd), met
+- [x] **Vlieg een route:** het paneel telt af naar de landing ("~1:50" met ~ = schatting; zonder ~ = geleerd), met
   "To <plek>" eronder. Een route zonder bekende tijd telt op ("first time: counting up"). Bij de landing is het weg.
+  ✅ Rob 6 dec (screenshot: "0:43 / Naar Crossroads, The Barrens", geel balkje, geleerde tijd zonder ~), letterlijk:
+  *"Ja, die mag je afvinken"*.
 - [ ] **Na de landing `/mh flighttimer`:** de regel "learning:" zegt "flight 23>25 timed: … s". Vlieg dezelfde route
   nog eens: nu zonder ~.
 - [ ] **`/reload` midden in een vlucht:** het paneel komt terug en telt gewoon verder (niet opnieuw vanaf het begin).

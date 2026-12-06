@@ -793,6 +793,84 @@ function ns.ForeverRepairGoNearest()
 	return false
 end
 
+--------------------------------------------------------------------------------
+-- Mail waiting (6 Dec 2026, Rob via Sparring 06-12, letterlijk: "Er staat post voor me klaar … Kunnen wij in (doe ik
+-- nu in het fancy onderin links naast de gear) een envelopje krijgen? En als ik die aanklik, de link naar de
+-- dichtstbijzijnde brievenbus", and "ik kies ook B, ook dorpen"). The envelope itself is drawn by ForeverDoNow.lua.
+-- HasNewMail is the client's own answer (the minimap envelope uses it, with UPDATE_PENDING_MAIL); nil = the client has
+-- no such function, which is said as such, never read as "no mail". /mh mail test = pretend there is mail: only that
+-- input changes, the envelope, the nearest box and the arrow go through the same code.
+--------------------------------------------------------------------------------
+local mailTest = false
+local mailWhy = "not asked yet"
+
+--- true / false = what the client says; nil = cannot be read (+ why).
+function ns.ForeverMailWaiting()
+	if mailTest then
+		return true, "test (/mh mail test)"
+	end
+	if not HasNewMail then
+		return nil, "HasNewMail is missing in this client"
+	end
+	local ok, v = pcall(HasNewMail)
+	if not ok then
+		return nil, "HasNewMail gave an error"
+	end
+	if issecretvalue and issecretvalue(v) then
+		return nil, "HasNewMail is secret"
+	end
+	return v and true or false, "HasNewMail"
+end
+
+--- The nearest mailbox on your continent and side (same list and distance as the Find tab's Mailbox row).
+function ns.ForeverMailNearest()
+	local rows, posOk = ns.ForeverVendorFindRows("mail")
+	if not posOk then
+		mailWhy = "your position cannot be read here"
+		return nil, mailWhy
+	end
+	for _, r in ipairs(rows or {}) do
+		if r.dist then
+			mailWhy = ("nearest: %s, %d yd (straight line)"):format(tostring(r.zone or r.name), math.floor(r.dist + 0.5))
+			return r
+		end
+	end
+	mailWhy = ("none on this continent for your side (%d known in all)"):format(#(rows or {}))
+	return nil, mailWhy
+end
+
+function ns.ForeverMailGoNearest()
+	local r = ns.ForeverMailNearest()
+	if r and r.go then
+		return r.go()
+	end
+	print(PREFIX .. ns:L("FMAIL_NONE"))
+	return false
+end
+
+--- /mh mail [test|stop]: does the client say there is mail, the nearest box and why; test = pretend there is mail.
+function ns.ForeverMailSlash(arg)
+	arg = (arg or ""):lower()
+	if arg == "test" then
+		mailTest = true
+	elseif arg == "stop" then
+		mailTest = false
+	end
+	if ns.ForeverDoNowRefresh then
+		ns.ForeverDoNowRefresh()
+	end
+	local has, how = ns.ForeverMailWaiting()
+	local r = ns.ForeverMailNearest()
+	print(PREFIX .. ("mail: %s (%s)%s"):format(has == nil and "unknown" or (has and "YES" or "no"), how,
+		mailTest and "; test on (/mh mail stop)" or ""))
+	print("  mailbox: " .. mailWhy .. (r and (" - " .. tostring(r.name)) or ""))
+	local inInst = IsInInstance and select(1, IsInInstance())
+	print(("  envelope in Do this now: %s"):format(
+		(not has and "no (no mail)") or (InCombatLockdown and InCombatLockdown() and "no (in combat)")
+		or (ns.PlayerDeadOrGhost and ns.PlayerDeadOrGhost() and "no (dead or a ghost)")
+		or (inInst and "no (in an instance)") or "yes, bottom left; click = arrow to the nearest mailbox"))
+end
+
 -- Learn at every vendor window: CanMerchantRepair says whether THIS vendor repairs. A repairer the data lacks is added
 -- with the name your client shows and the place where you stand; a data row whose vendor does not repair is dropped.
 local learn = CreateFrame("Frame")

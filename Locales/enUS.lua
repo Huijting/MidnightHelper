@@ -6427,6 +6427,11 @@ ns._mhLocales.enUS = {
 	FCVEND_ALERT_AT_FMT = "run-out alert: ammo at %d, reagents at %d.",
 	FCITY_REPAIR_NONE = "MH knows no vendor who repairs on this continent for your side.",
 	FBAG_REPAIR_NEAR_FMT = "Repair & sell: %s, %s, %s",
+	-- 6 Dec 2026: the envelope in Do this now (ForeverDoNow.lua / ForeverVendors.lua).
+	FMAIL_TIP_HEAD = "You have mail",
+	FMAIL_NEAR_FMT = "Nearest mailbox: %s, %s",
+	FMAIL_CLICK = "Click: arrow to the nearest mailbox.",
+	FMAIL_NONE = "MH knows no mailbox on this continent for your side.",
 	FDUR_SW = "Warn when your gear is worn",
 	FDUR_SW_DESC = "When your most worn item drops under 25%, a small window says so, names the item and the nearest vendor who repairs, with a button for the arrow. Once; again after a repair. Never in combat.",
 	-- 21 Nov 2026: Waylaid Crates (ForeverCrates.lua). Item, NPC, currency and reputation names come from the client.

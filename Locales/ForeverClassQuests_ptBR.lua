@@ -893,6 +893,10 @@ for k, v in pairs({
 	FCVEND_ALERT_AT_FMT = "aviso de que está acabando: munição em %d, reagentes em %d.",
 	FCITY_REPAIR_NONE = "O MH não conhece nenhum vendedor da sua facção que repare neste continente.",
 	FBAG_REPAIR_NEAR_FMT = "Reparar e vender: %s, %s, %s",
+	FMAIL_TIP_HEAD = "Você tem correio",
+	FMAIL_NEAR_FMT = "Caixa de correio mais próxima: %s, %s",
+	FMAIL_CLICK = "Clique: seta até a caixa de correio mais próxima.",
+	FMAIL_NONE = "O MH não conhece nenhuma caixa de correio da sua facção neste continente.",
 	FDUR_SW = "Avisar quando o seu equipamento está gasto",
 	FDUR_SW_DESC = "Quando o seu item mais gasto fica abaixo de 25%, uma janela pequena avisa, com o item e o vendedor mais próximo que repara, e um botão para a seta. Uma vez; de novo após um reparo. Nunca em combate.",
 	-- 21 Nov 2026: Waylaid Crates (ForeverCrates.lua). Client names GEMETEN (DB2 ptBR): Caixote Extraviado, Etiqueta de Envio.

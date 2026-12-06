@@ -2091,6 +2091,10 @@ for k, v in pairs({
 	FCVEND_ALERT_AT_FMT = "alerte d'épuisement : munitions à %d, composants à %d.",
 	FCITY_REPAIR_NONE = "MH ne connaît aucun marchand de ta faction qui répare sur ce continent.",
 	FBAG_REPAIR_NEAR_FMT = "Réparer et vendre : %s, %s, %s",
+	FMAIL_TIP_HEAD = "Tu as du courrier",
+	FMAIL_NEAR_FMT = "Boîte aux lettres la plus proche : %s, %s",
+	FMAIL_CLICK = "Clic : flèche vers la boîte aux lettres la plus proche.",
+	FMAIL_NONE = "MH ne connaît aucune boîte aux lettres de ta faction sur ce continent.",
 	FDUR_SW = "Prévenir quand ton équipement est usé",
 	FDUR_SW_DESC = "Quand ton objet le plus usé passe sous 25 %, une petite fenêtre le dit, avec l'objet et le marchand le plus proche qui répare, et un bouton pour la flèche. Une fois ; à nouveau après une réparation. Jamais en combat.",
 	-- 21 Nov 2026: Waylaid Crates (ForeverCrates.lua). Client names GEMETEN (DB2 frFR): Caisse détournée, Étiquette d’envoi.

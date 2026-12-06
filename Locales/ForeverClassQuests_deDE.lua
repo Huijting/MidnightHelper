@@ -2101,6 +2101,10 @@ for k, v in pairs({
 	FCVEND_ALERT_AT_FMT = "Warnung beim Ausgehen: Munition bei %d, Reagenzien bei %d.",
 	FCITY_REPAIR_NONE = "MH kennt auf diesem Kontinent keinen Händler deiner Seite, der repariert.",
 	FBAG_REPAIR_NEAR_FMT = "Reparieren & verkaufen: %s, %s, %s",
+	FMAIL_TIP_HEAD = "Du hast Post",
+	FMAIL_NEAR_FMT = "Nächster Briefkasten: %s, %s",
+	FMAIL_CLICK = "Klick: Pfeil zum nächsten Briefkasten.",
+	FMAIL_NONE = "MH kennt auf diesem Kontinent keinen Briefkasten deiner Seite.",
 	FDUR_SW = "Warnen, wenn deine Ausrüstung abgenutzt ist",
 	FDUR_SW_DESC = "Fällt dein am stärksten abgenutzter Gegenstand unter 25 %, sagt es ein kleines Fenster, mit dem Gegenstand und dem nächsten Händler, der repariert, und einem Knopf für den Pfeil. Einmal; wieder nach einer Reparatur. Nie im Kampf.",
 	-- 21 Nov 2026: Waylaid Crates (ForeverCrates.lua). Client names GEMETEN (DB2 deDE): Abgefangene Kiste, Versandetikett.

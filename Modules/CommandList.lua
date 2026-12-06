@@ -133,6 +133,8 @@ ns.MH_UNLISTED_ON_PURPOSE = {
 	"ghost", "ghost why", "ghost test",
 	-- 6 Dec 2026: the flight countdown's diagnosis and test (ForeverFlightTimer.lua); the switch is in Quiet helpers.
 	"flighttimer", "flighttimer test", "flighttimer stop", "flighttimer force on", "flighttimer force off",
+	-- 6 Dec 2026: the mail envelope's diagnosis and test (ForeverVendors.lua).
+	"mail", "mail test", "mail stop",
 	-- 28 Nov 2026: the order panel's diagnosis and its lock (ForeverHowToPlay.lua); /mh order itself is listed.
 	"order why", "order lock", "order unlock", "order auto",
 	-- 29 Nov 2026: can the client read your health in a fight (the low-health line, step 2)?

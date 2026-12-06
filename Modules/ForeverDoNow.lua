@@ -1296,6 +1296,77 @@ local function DurText(f)
 end
 ns.ForeverDoNowDurText = DurText -- offline test
 
+-- 6 Dec 2026 (Rob via Sparring 06-12, letterlijk: "Kunnen wij in (doe ik nu in het fancy onderin links naast de gear)
+-- een envelopje krijgen? En als ik die aanklik, de link naar de dichtstbijzijnde brievenbus"): left of the durability,
+-- an envelope while mail waits (ns.ForeverMailWaiting, ForeverVendors.lua). Mouse: the nearest mailbox; click = the arrow
+-- there. Not in combat, not dead or a ghost, not in an instance (no mailbox there anyway).
+local MAIL_ICON = "|TInterface\\Minimap\\Tracking\\Mailbox:16:16|t"
+
+local function MailEnter(self)
+	if not GameTooltip then
+		return
+	end
+	GameTooltip:SetOwner(self, "ANCHOR_TOP")
+	GameTooltip:SetText(ns:L("FMAIL_TIP_HEAD"), 1, 0.82, 0)
+	local near
+	if ns.ForeverMailNearest then
+		local okN, r = pcall(ns.ForeverMailNearest)
+		near = okN and r or nil
+	end
+	if near then
+		local dist = near.dist and ((ns.ForeverTrainerDistance and ns.ForeverTrainerDistance(math.floor(near.dist + 0.5)))
+			or ("%d yd"):format(math.floor(near.dist + 0.5))) or ""
+		GameTooltip:AddLine(ns:L("FMAIL_NEAR_FMT"):format(tostring(near.zone or near.name), dist), 0.6, 0.8, 1, true)
+		GameTooltip:AddLine(ns:L("FMAIL_CLICK"), 0.5, 1, 0.5, true)
+	else
+		GameTooltip:AddLine(ns:L("FMAIL_NONE"), 0.7, 0.7, 0.7, true)
+	end
+	GameTooltip:Show()
+end
+
+local function MailText(f)
+	if not (f and f.bags) then
+		return
+	end
+	if not f.mailBtn then
+		f.mailBtn = CreateFrame("Button", nil, f)
+		f.mail = f.mailBtn:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+		f.mailBtn:SetScript("OnEnter", MailEnter)
+		f.mailBtn:SetScript("OnLeave", function()
+			if GameTooltip then
+				GameTooltip:Hide()
+			end
+		end)
+		f.mailBtn:SetScript("OnClick", function()
+			if ns.ForeverMailGoNearest then
+				ns.ForeverMailGoNearest()
+			end
+		end)
+	end
+	local has = ns.ForeverMailWaiting and ns.ForeverMailWaiting()
+	local inInst = IsInInstance and select(1, IsInInstance())
+	if not has or (InCombatLockdown and InCombatLockdown()) or (ns.PlayerDeadOrGhost and ns.PlayerDeadOrGhost())
+		or inInst then
+		f.mail:SetText("")
+		f.mailBtn:Hide()
+		return
+	end
+	f.mail:ClearAllPoints()
+	local anchor = (f.durBtn and f.durBtn:IsShown()) and f.dur or f.bags
+	f.mail:SetPoint("RIGHT", anchor, "LEFT", -12, 0)
+	f.mail:SetText(MAIL_ICON) -- just the envelope (Rob: "een envelopje"); the row is full (W 300)
+	f.mailBtn:ClearAllPoints()
+	f.mailBtn:SetAllPoints(f.mail)
+	f.mailBtn:Show()
+end
+
+--- /mh mail test|stop: redraw the envelope now (ForeverVendors.lua).
+function ns.ForeverDoNowRefresh()
+	if win then
+		MailText(win)
+	end
+end
+
 -- 1 Dec 2026 (Rob via Sparring 01-12: Soul Shards, arrows or bullets "of eigenlijk voor alle soorten classes die iets
 -- belangrijks hebben" at the bottom, by gear, bag slots and money; "En ja op je vraag over die region-regel onderin"):
 -- one line above the money row, right-aligned, only what this character uses (ns.ForeverClassSupplies). Icon + count;
@@ -1512,6 +1583,7 @@ local function Render(info)
 	f.money:SetText(Money(GetMoney and GetMoney() or 0))
 	BagText(f)
 	DurText(f)
+	MailText(f)
 	local btnH = (#rows > 0) and (#rows * 24 + 6) or 0
 	f:SetHeight(26 + f.body:GetStringHeight() + 12 + btnH + MONEY_H + supH)
 end
@@ -1521,15 +1593,30 @@ local moneyEv = CreateFrame("Frame")
 moneyEv:RegisterEvent("PLAYER_MONEY")
 moneyEv:RegisterEvent("BAG_UPDATE_DELAYED")
 pcall(moneyEv.RegisterEvent, moneyEv, "UPDATE_INVENTORY_DURABILITY")
+-- 6 Dec 2026: the envelope comes with new mail and goes once you have read it.
+for _, e in ipairs({ "UPDATE_PENDING_MAIL", "MAIL_INBOX_UPDATE", "MAIL_CLOSED", "PLAYER_REGEN_ENABLED",
+	"PLAYER_REGEN_DISABLED", "ZONE_CHANGED_NEW_AREA" }) do
+	pcall(moneyEv.RegisterEvent, moneyEv, e)
+end
 moneyEv:SetScript("OnEvent", function(_, event)
+	if event == "UPDATE_PENDING_MAIL" or event == "MAIL_INBOX_UPDATE" or event == "MAIL_CLOSED"
+		or event == "PLAYER_REGEN_ENABLED" or event == "PLAYER_REGEN_DISABLED" or event == "ZONE_CHANGED_NEW_AREA" then
+		if win then
+			DurText(win)
+			MailText(win) -- after DurText: the envelope sits left of the durability when that shows
+		end
+		return
+	end
 	if event == "UPDATE_INVENTORY_DURABILITY" then
 		if win then
 			DurText(win)
+			MailText(win)
 		end
 	elseif event == "BAG_UPDATE_DELAYED" then
 		if win then
 			BagText(win)
 			DurText(win)
+			MailText(win)
 			-- The supplies line: only the numbers here; when it appears or goes, the window needs a new height.
 			if SupText(win) ~= (win._supShown == true) and ns.ForeverDoNowUpdate then
 				pcall(ns.ForeverDoNowUpdate)

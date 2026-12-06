@@ -3177,6 +3177,12 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		ns.ForeverWalkRecSlash(walkArg)
 		return
 	end
+	-- 6 Dec 2026, WoW Forever: the mail envelope in Do this now (ForeverVendors.lua). Diagnosis + test.
+	local mailArg = (msg:lower() == "mail") and "" or msg:lower():match("^mail%s+(.+)$")
+	if mailArg and ns.ForeverMailSlash then
+		ns.ForeverMailSlash(mailArg)
+		return
+	end
 	-- 6 Dec 2026, WoW Forever: the flight countdown + flight map times (ForeverFlightTimer.lua). Diagnosis + test.
 	local flyArg = (msg:lower() == "flighttimer") and "" or msg:lower():match("^flighttimer%s+(.+)$")
 	if flyArg and ns.ForeverFlightTimerSlash then

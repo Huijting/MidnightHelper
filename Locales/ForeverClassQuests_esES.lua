@@ -931,6 +931,10 @@ for k, v in pairs({
 	FCVEND_ALERT_AT_FMT = "aviso de que se acaba: munición en %d, componentes en %d.",
 	FCITY_REPAIR_NONE = "MH no conoce ningún vendedor de tu bando que repare en este continente.",
 	FBAG_REPAIR_NEAR_FMT = "Reparar y vender: %s, %s, %s",
+	FMAIL_TIP_HEAD = "Tienes correo",
+	FMAIL_NEAR_FMT = "Buzón más cercano: %s, %s",
+	FMAIL_CLICK = "Clic: flecha al buzón más cercano.",
+	FMAIL_NONE = "MH no conoce ningún buzón de tu bando en este continente.",
 	FDUR_SW = "Avisar cuando tu equipo está gastado",
 	FDUR_SW_DESC = "Cuando tu objeto más gastado baja del 25 %, una ventana pequeña lo dice, con el objeto y el vendedor más cercano que repara, y un botón para la flecha. Una vez; otra vez tras una reparación. Nunca en combate.",
 	-- 21 Nov 2026: Waylaid Crates (ForeverCrates.lua). Client names GEMETEN (DB2 esES): Cajón saqueado, Etiqueta de envíos.
