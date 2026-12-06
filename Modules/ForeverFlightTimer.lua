@@ -43,6 +43,31 @@ function ns.SetForeverFlightTimer(on)
 	end
 end
 
+-- 6 Dec 2026, Rob via Sparring 06-12, letterlijk: "ik kies voor a maar ik wil wel een optie voor mezelf om hem te
+-- testen". A = MH's countdown and tooltip line stay quiet while FlightGames runs (it has both itself), as the zone tip
+-- does for Polestar. /mh flighttimer force on|off (ns.db.foreverFlightTimerForce, off by default) shows MH's anyway; it
+-- only changes this one check, so the panel and the line go through the same door as always.
+local function Loaded(name)
+	local fn = (C_AddOns and C_AddOns.IsAddOnLoaded) or _G.IsAddOnLoaded
+	if not fn then
+		return false
+	end
+	local ok, v = pcall(fn, name)
+	return ok and v and true or false
+end
+
+local function Forced()
+	return type(ns.db) == "table" and ns.db.foreverFlightTimerForce == true
+end
+
+--- The other addon MH steps aside for, or nil.
+local function QuietFor()
+	if Loaded("FlightGames") and not Forced() then
+		return "FlightGames"
+	end
+	return nil
+end
+
 local function Mss(sec)
 	sec = math.max(0, math.floor(sec + 0.5))
 	return ("%d:%02d"):format(math.floor(sec / 60), sec % 60)
@@ -67,6 +92,11 @@ local function AddTime(owner, slot, kind)
 	end
 	mapSeen = kind
 	if tipDone == owner then
+		return
+	end
+	local other = QuietFor()
+	if other then
+		lastLine = ("none: quiet, %s runs and shows its own flight time (/mh flighttimer force on shows MH's too)"):format(other)
 		return
 	end
 	local ok, secs, learned = pcall(ns.ForeverFlightSlotTime or function() end, slot)
@@ -253,6 +283,17 @@ function ns.ForeverFlightTimerUpdate()
 		end
 		return
 	end
+	local other = QuietFor()
+	if other then
+		why = ("quiet: %s runs and has its own flight timer (/mh flighttimer force on shows MH's too)"):format(other)
+		if panel then
+			panel:Hide()
+		end
+		if t.test and t.est and elapsed > t.est + 3 and ns.ForeverFlightTestTrip then
+			ns.ForeverFlightTestTrip(nil)
+		end
+		return
+	end
 	if not t.test and elapsed > 8 and not (UnitOnTaxi and UnitOnTaxi("player")) then
 		why = "not on a flight any more: panel hidden"
 		if panel then
@@ -322,9 +363,25 @@ end)
 function ns.ForeverFlightTimerSlash(arg)
 	arg = (arg or ""):lower()
 	local P = "|cffffcc00Midnight Helper:|r "
+	if arg == "force on" or arg == "force off" then
+		if type(ns.db) == "table" then
+			if arg == "force on" then
+				ns.db.foreverFlightTimerForce = true
+			else
+				ns.db.foreverFlightTimerForce = nil
+			end
+		end
+		print(P .. ("flight timer: force %s (MH's timer and tooltip line %s while FlightGames runs)"):format(
+			Forced() and "ON" or "off", Forced() and "show too" or "stay quiet"))
+		ns.ForeverFlightTimerUpdate()
+		return
+	end
 	if arg == "test" then
 		if ns.ForeverFlightTestTrip and ns.ForeverFlightTestTrip(30) then
 			print(P .. "flight timer: 30 s test flight started (same panel as a real flight; nothing is learned)")
+			if QuietFor() then
+				print(("  but MH stays quiet: %s runs. /mh flighttimer force on shows it anyway"):format(QuietFor()))
+			end
 		else
 			print(P .. "flight timer: you are on a real flight, no test now")
 		end
@@ -341,9 +398,12 @@ function ns.ForeverFlightTimerSlash(arg)
 		learned = learned + 1
 	end
 	print(P .. ("flight timer: %s; %s"):format(ns.IsForeverFlightTimerOn() and "on" or "OFF (Quiet helpers)", why))
+	print(("  FlightGames: %s; force: %s%s"):format(Loaded("FlightGames") and "loaded" or "not loaded",
+		Forced() and "ON" or "off", QuietFor() and " -> MH stays quiet" or ""))
 	print(("  flight map tooltip: last hovered on %s; last line: %s"):format(mapSeen, lastLine))
 	print(("  hooks: TaxiNodeOnButtonEnter %s, FlightMap pin mixin %s"):format(hookedTaxiGlobal and "yes" or "no",
 		hookedPinMixin and "yes" or "no (Blizzard_FlightMap not loaded yet, or absent)"))
 	print(("  learning: %s; %d trip(s) timed"):format(ns.ForeverFlightLearnLine and ns.ForeverFlightLearnLine() or "?", learned))
-	print("  /mh flighttimer test = a 30 s test flight on the same panel; /mh flighttimer stop ends it")
+	print("  /mh flighttimer test = a 30 s test flight on the same panel; /mh flighttimer stop ends it;"
+		.. " /mh flighttimer force on|off = show MH's too while FlightGames runs")
 end

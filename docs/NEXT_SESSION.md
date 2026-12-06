@@ -24,7 +24,9 @@ F. ✈️ **Forever-vluchten GEBOUWD** (Bouwchat 06-12 (2); Rob via Sparring 06-
   en < 70% tellen niet, gewogen gemiddelde max. 5, `foreverFlightCounts`). Welke vliegkaart Forever heeft (TaxiFrame of
   FlightMap): NIET gemeten, beide gehaakt; Robs `/mh flighttimer` zegt het. 9 teksten FFLY_* (de/fr/es/pt/ru van ons;
   it valt terug). Offline 8/8 (scratch flytest), lint HARD 0. NIET in het spel gezien. TESTLIJST "6 dec (vluchten)".
-  Open vraag aan Sparring: FlightGames staat ook in Robs Forever-map (eigen klok + tooltip) → dubbel; moet MH dan zwijgen?
+  FlightGames-dubbeling: Rob via Sparring 06-12, letterlijk: *"ik kies voor a maar ik wil wel een optie voor mezelf om
+  hem te testen"* → GEBOUWD: MH-klok en -tooltipregel zwijgen als FlightGames geladen is (reden in `/mh flighttimer`);
+  `/mh flighttimer force on|off` (`ns.db.foreverFlightTimerForce`, standaard uit) laat MH toch tonen.
 G. 🤖 **Discord-bot #bug-reports** (buiten de repo): `C:\Users\RobHu\Tools\discord_bugs\` (`bug_reader.py`, `nieuw.md`,
   `bijlagen\`, Taakplanner "MH Discord bug-reader" elk uur). Geheugen-item `discord-bug-reports-bot`. Token nooit lezen.
 

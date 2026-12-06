@@ -38,8 +38,13 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 ## 6 dec (vluchten) — FOREVER: aftelklok tijdens een vlucht, vliegtijd op de vliegkaart — 🔴 spel HELEMAAL herstarten
 
 🔴 Nieuw bestand: sluit WoW helemaal af en start opnieuw (een `/reload` is niet genoeg).
-⚠️ FlightGames staat ook aan in je Forever-map. Die heeft zijn eigen klok en tooltip-regel, dus je ziet er dan twee.
-Zet FlightGames even uit (karakterscherm → AddOns) om alleen die van MH te zien.
+⚠️ FlightGames staat ook aan in je Forever-map. Dan blijft MH stil (Rob via Sparring 06-12, letterlijk: *"ik kies voor
+a maar ik wil wel een optie voor mezelf om hem te testen"*). Om MH's klok tóch te zien: **`/mh flighttimer force on`**
+(terug: `force off`). Of zet FlightGames even uit (karakterscherm → AddOns).
+- [ ] **FlightGames aan, `/mh flighttimer`:** de chat zegt "FlightGames: loaded; force: off -> MH stays quiet". Vlieg of
+  wijs een vliegpunt aan: alleen FlightGames' klok en regel, niet die van MH.
+- [ ] **FlightGames aan, `/mh flighttimer force on`:** nu zie je MH's klok en tooltip-regel náást die van FlightGames.
+  De punten hieronder kun je zo testen.
 - [ ] **`/mh flighttimer test`**: bovenaan in beeld komt een klein donker paneel "Test flight" met een tijd die aftelt
   vanaf ~0:30 en een goud balkje dat leegloopt. Na ~30 s verdwijnt het. Je kunt het verslepen (niet in een gevecht).
 - [ ] **Bij een flight master, vliegkaart open, muis op een ander vliegpunt:** onder de naam staat "Flight time: about

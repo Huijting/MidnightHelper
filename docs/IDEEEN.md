@@ -35,6 +35,8 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   tijd, terug na /reload), leren: laadscherm (PLAYER_ENTERING_WORLD zonder login/reload) en < 70% tellen niet, gewogen
   gemiddelde over max. 5 vluchten (`foreverFlightCounts`). Welke vliegkaart Forever heeft: NIET gemeten, beide gehaakt
   (TaxiButton + FlightMap-pins); `/mh flighttimer` zegt welke. Offline 8/8 (scratch flytest). TESTLIJST "6 dec (vluchten)".
+- FlightGames aan = MH stil (Rob via Sparring 06-12, letterlijk: *"ik kies voor a maar ik wil wel een optie voor mezelf
+  om hem te testen"*); `/mh flighttimer force on|off` laat MH toch tonen. GEBOUWD 6 dec.
 - Herkomst: FlightGames 3.0.1 (Foofi, CurseForge 1790857); geen licentiebestand = alleen het idee, geen code of tekst.
 - MH heeft al: `foreverFlightTimes` (ForeverTravel.lua ~917-952, hooksecurefunc TakeTaxiNode + PLAYER_CONTROL_LOST/
   GAINED), 30 yd/s GEMETEN, het FlightMapHint-label.
