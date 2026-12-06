@@ -33,8 +33,13 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      GEEN zone-bereik in de Forever-DB2 (LFGDungeons TypeID 4 → CT 5146 = nullen; UiMap.ContentTuningID overal 0), dus
      `C_Map.GetMapLevels` geeft op Forever waarschijnlijk 0 (AFGELEID; de meting hierboven beslist). WEL
      AreaTable.ExplorationLevel per sub-gebied (707 rijen) → bereik per zone AFGELEID (bv. Durotar 5-10, Barrens 10-25,
-     Riverglades 36-44, Zephras Isle 3-12). Mount Hyjal en Shen'dralas: geen data. Ronde B (mh-research, Opus) loopt →
-     `ZONE_LEVELS_RONDE_B_2026-12-06.md`. Nog niet aan Sparring gemeld als eindrapport.
+     Riverglades 36-44, Zephras Isle 3-12). Mount Hyjal en Shen'dralas: geen data.
+     Ronde B (mh-research, Opus) KLAAR → `ZONE_LEVELS_RONDE_B_2026-12-06.md`: 1, 3 en 5 BEVESTIGD (GEMETEN); 2 bevestigd
+     met kanttekeningen. Correcties: startzones beginnen op 1 (valleien hebben ExplorationLevel 0; mobs 1-2 in Elwynn/
+     Durotar, Wowhead Forever); A haalt uitschieters niet overal gelijk weg (Duskwood 799, STV Jaguero Isle) → bij de
+     bouw één regel kiezen. Factie = AreaTable.FactionGroupMask op de ZONE-rij (2 Alliance, 4 Horde, 0 beide). Nieuw:
+     CT 6147-6156 zijn levelbanden (13-18 … 46-55) maar geen client-tabel wijst ernaar (AFGELEID: server). Niet gemeten:
+     quest-levels zelf, GetMapLevels in de client. Eindrapport aan Sparring gemeld 6 dec.
 
 ## ▶▶▶ 5 dec (Bouwchat 05-12) — de stand
 

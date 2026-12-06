@@ -45,7 +45,8 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Stap 0 idee 2 (onderzoek): level-bereik per Forever-gebied uit Blizzards eigen data (wago DB2). Ronde A klaar
   (`docs/forever/ZONE_LEVELS_RONDE_A_2026-12-06.md`): geen zone-bereik in de DB2, wel een level per sub-gebied
   (AreaTable.ExplorationLevel) waaruit een bereik per zone volgt (AFGELEID); Mount Hyjal en Shen'dralas zonder data.
-  Ronde B (mh-research) loopt.
+  Ronde B klaar (`ZONE_LEVELS_RONDE_B_2026-12-06.md`): bevestigd; startzones beginnen op 1, één regel voor uitschieters
+  kiezen, factie uit AreaTable.FactionGroupMask van de zone-rij. Wacht nu op Robs meting (`/mh queststeps`) en zijn ja.
 - Al bekend (GEMETEN grep 6 dec): `C_Map.GetMapLevels` werkt op retail (ZoneLevelGate.lua:141-150), op Forever nooit
   gemeten (REVIEW_OPENMAP_2026-11-07.md voorstel 4). `UnitQuestTrivialLevelRange` bestaat in de 71037-API, nooit gelezen.
 - Voor wie: N. Spel: F. Werk: stap 0 klein; de bouw zelf middel (AFGELEID).
