@@ -23,7 +23,10 @@ S. 🛏️ **Forever: quest-helper Cozy Sleeping Bag — OPEN, voor de opvolger*
    bevestigd, met bron per cel). Keten: H 79007 / A 79008 → 79192 → 79980 → 79974 → 79975 → 79976 (beloning item
    211527); vereist level 14; alleen wereldobjecten. Onzeker: eindobject stap 1 (415107/415106 vs plank 424010/417072,
    zelfde plek) en de zone van 415106 (3 bronnen Barrens, Wowhead-tooltip Westfall) → in de diagnose melden, niet raden.
-   Objectnamen per taal: mh-research-a loopt → `docs/forever/SLAAPZAK_OBJNAMEN_2026-12-06.md` (gestart door (3)).
+   Objectnamen per taal: KLAAR → `docs/forever/SLAAPZAK_OBJNAMEN_2026-12-06.md` (mh-research-a, 63/63 cellen GEMETEN
+   in Wowhead Forever-tooltips; controle 61934 deDE klopte). Let op: plank 424010 en 417072 heten in deDE/frFR
+   verschillend → per object-id, niet per naam; deDE 424007 "Geschnitzte Figure" letterlijk uit de bron; esMX wijkt af
+   bij 6 objecten. Wowhead zet 415106 wéér in Westfall (37.4,50.6) — de tegenstrijdigheid met P/Q/Z (Barrens) blijft.
    Sparrings plan (Robs ja geldt hiervoor):
    1. In de ForeverClassQuests-motor, maar voor iedereen: kaartje per stap, knop = onze pijl, weg via de reisplanner.
    2. Vóór de eerste quest een tip in "Doe dit nu" vanaf level 14 (pijl naar het startobject van jouw factie); weg zodra
