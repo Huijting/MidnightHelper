@@ -82,6 +82,22 @@ Maar dat kan pas als ik weer in leven ben."*
 - Midnight (zelfde regel, niet apart te zien zonder doodgaan): de buff-melding, de "open"-knop, de interrupt/dispel-
   melding en het Delve-itemsvenster (alleen als het vanzelf opende).
 
+## 6 dec (vluchten Midnight) — MIDNIGHT: dezelfde aftelklok, nu ook in Midnight — 🔴 spel HELEMAAL herstarten
+
+🔴 Nieuwe bestanden: sluit WoW helemaal af en start opnieuw (een `/reload` is niet genoeg). Ook Forever herstarten: de
+vluchtcode is daar verhuisd naar een gedeeld bestand (zelfde gedrag).
+- [ ] **`/mh flighttimer test`** (Midnight): bovenaan in beeld een klein donker paneel "Test flight", telt af vanaf ~0:30
+  met een goud balkje. Na ~30 s weg. Verslepen kan (niet in een gevecht).
+- [ ] **Eerste vlucht op een route:** klik een vliegpunt. Het paneel telt OP ("To <plek> (first time: counting up)").
+  Bij de landing is het weg.
+- [ ] **Daarna `/mh flighttimer`:** "learning:" zegt "flight <getal>><getal> timed: … s". De regel "where from / to"
+  noemt "flight map pins" (of "GetAllTaxiNodes"). Geef door wat er staat.
+- [ ] **Dezelfde vliegkaart nog eens, muis op dat vliegpunt:** onder de naam "Flight time: 1:52" (de geleerde tijd).
+  Een vliegpunt waar je nog niet heen vloog: géén regel (Midnight schat niet).
+- [ ] **Dezelfde route nog eens vliegen:** het paneel telt nu AF, zonder ~.
+- [ ] **Instellingen → Route-pijl → "Flight timer and flight times" uit:** geen paneel en geen tooltip-regel meer.
+- [ ] **Forever (na herstart):** de klok en tooltip werken als vóór vandaag (geleerde tijden blijven).
+
 ## 6 dec (vluchten) — FOREVER: aftelklok tijdens een vlucht, vliegtijd op de vliegkaart — 🔴 spel HELEMAAL herstarten
 
 🔴 Nieuw bestand: sluit WoW helemaal af en start opnieuw (een `/reload` is niet genoeg).

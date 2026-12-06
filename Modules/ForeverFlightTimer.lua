@@ -3,8 +3,8 @@ local _, ns = ...
 --------------------------------------------------------------------------------
 -- WoW Forever: flight countdown + flight time on the flight map (6 Dec 2026).
 -- Rob via Sparring 06-12, letterlijk: "1, 2 ,3 ja , 4 nee". Idea from FlightGames (no licence: only the idea, no code,
--- no text). The trip itself, the time per trip and the learning live in ForeverTravel.lua (ns.ForeverFlightSlotTime,
--- ns.ForeverFlightCurrent); this file only shows them.
+-- no text). The trip itself, the time per trip and the learning live in FlightTrips.lua (ns.FlightTripSlotTime,
+-- ns.FlightTripCurrent; see below); this file only shows them.
 --   1. During a flight a small panel: the time left and a bar that empties. Learned time, else an estimate from the
 --      distance (30 yd/s GEMETEN, plus the planner's hop surcharge), marked "~"; a trip MH cannot time counts up.
 --      Draggable out of combat, gone at the landing.
@@ -13,11 +13,12 @@ local _, ns = ...
 --      measured: both are hooked, and /mh flighttimer says which one you hovered.
 -- Switch in Quiet helpers (on). /mh flighttimer [test|stop]: decision + reason; test = a 30 s pretend flight through the
 -- same panel.
+-- 6 Dec 2026, punt V (Rob: "Kunnen we dit ook in de Midnight Helper zelf voor Midnight bouwen, of zit dat er nu al
+-- in?" en "Ja."): this file now runs in BOTH games. The trip and the learning are in the shared FlightTrips.lua
+-- (ns.FlightTrip*); each game gives its own door (ForeverTravel.lua / FlightTripsMidnight.lua). Midnight has no
+-- estimate (its speed is not measured): a first flight counts up, and the tooltip shows only learned times. The file
+-- and db names keep "Forever" so nothing changes for Forever players. Midnight's switch: SettingsDefs.lua, Route arrow.
 --------------------------------------------------------------------------------
-
-if not ns.IS_FOREVER then
-	return
-end
 
 local W, H = 190, 54
 local panel
@@ -99,9 +100,10 @@ local function AddTime(owner, slot, kind)
 		lastLine = ("none: quiet, %s runs and shows its own flight time (/mh flighttimer force on shows MH's too)"):format(other)
 		return
 	end
-	local ok, secs, learned = pcall(ns.ForeverFlightSlotTime or function() end, slot)
+	local ok, secs, learned = pcall(ns.FlightTripSlotTime or function() end, slot)
 	if not (ok and secs) then
-		lastLine = "slot " .. tostring(slot) .. ": no time (your own point, or a point MH does not know)"
+		lastLine = "slot " .. tostring(slot) .. (ns.IS_FOREVER and ": no time (your own point, or a point MH does not know)"
+			or ": no time (not flown from here yet, or your own point; Midnight has no estimate)")
 		return
 	end
 	tipDone = owner
@@ -109,6 +111,29 @@ local function AddTime(owner, slot, kind)
 	lastLine = ("slot %s: %s (%s)"):format(tostring(slot), line, learned and "learned" or "estimate")
 	GameTooltip:AddLine(line, 1, 1, 1)
 	GameTooltip:Show()
+end
+
+--- A pin's slot: its taxiNodeData.slotIndex, else its key in the data provider's slotIndexToPin (that table is keyed by
+--- slot; Midnight's slotIndex field is not measured).
+local function PinSlot(pin)
+	local d = pin and pin.taxiNodeData
+	local s = type(d) == "table" and d.slotIndex
+	if type(s) == "number" and not (issecretvalue and issecretvalue(s)) then
+		return s
+	end
+	local fm = _G.FlightMapFrame
+	if fm and type(fm.dataProviders) == "table" then
+		for provider in pairs(fm.dataProviders) do
+			if type(provider) == "table" and type(provider.slotIndexToPin) == "table" then
+				for slot, p in pairs(provider.slotIndexToPin) do
+					if p == pin then
+						return slot
+					end
+				end
+			end
+		end
+	end
+	return nil
 end
 
 local hookedTaxiGlobal, hookedPinMixin
@@ -127,9 +152,8 @@ local function HookMaps()
 	if not hookedPinMixin and type(mixin) == "table" and type(mixin.OnMouseEnter) == "function" then
 		hookedPinMixin = true
 		hooksecurefunc(mixin, "OnMouseEnter", function(pin)
-			local d = pin and pin.taxiNodeData
-			if d then
-				AddTime(pin, d.slotIndex, "FlightMap (pins)")
+			if pin and pin.taxiNodeData then
+				AddTime(pin, PinSlot(pin), "FlightMap (pins)")
 			end
 		end)
 	end
@@ -160,9 +184,8 @@ local function HookOpenMap()
 					if type(pin) == "table" and pin.HookScript and not pin._mhFlyHooked then
 						pin._mhFlyHooked = true
 						pin:HookScript("OnEnter", function(self)
-							local d = self.taxiNodeData
-							if d then
-								AddTime(self, d.slotIndex, "FlightMap (pins)")
+							if self.taxiNodeData then
+								AddTime(self, PinSlot(self), "FlightMap (pins)")
 							end
 						end)
 					end
@@ -264,7 +287,7 @@ end
 
 --- Shows, hides and paints the panel. Called by ForeverTravel.lua when a trip starts or ends, and 4x a second while shown.
 function ns.ForeverFlightTimerUpdate()
-	local cur = ns.ForeverFlightCurrent
+	local cur = ns.FlightTripCurrent
 	local t, elapsed
 	if cur then
 		t, elapsed = cur()
@@ -283,14 +306,21 @@ function ns.ForeverFlightTimerUpdate()
 		end
 		return
 	end
+	if not t.test and ns.PlayerDeadOrGhost and ns.PlayerDeadOrGhost() then
+		why = "you are dead or a ghost: panel hidden"
+		if panel then
+			panel:Hide()
+		end
+		return
+	end
 	local other = QuietFor()
 	if other then
 		why = ("quiet: %s runs and has its own flight timer (/mh flighttimer force on shows MH's too)"):format(other)
 		if panel then
 			panel:Hide()
 		end
-		if t.test and t.est and elapsed > t.est + 3 and ns.ForeverFlightTestTrip then
-			ns.ForeverFlightTestTrip(nil)
+		if t.test and t.est and elapsed > t.est + 3 and ns.FlightTripTest then
+			ns.FlightTripTest(nil)
 		end
 		return
 	end
@@ -302,15 +332,15 @@ function ns.ForeverFlightTimerUpdate()
 		return
 	end
 	if t.test and t.est and elapsed > t.est + 3 then
-		if ns.ForeverFlightTestTrip then
-			ns.ForeverFlightTestTrip(nil)
+		if ns.FlightTripTest then
+			ns.FlightTripTest(nil)
 		end
 		why = "test flight ended"
 		return
 	end
 	local f = Build()
 	f.icon:SetTexture(Icon())
-	local dest = t.to and ns.ForeverFlightNodeName and ns.ForeverFlightNodeName(t.to) or "?"
+	local dest = t.to and ns.FlightTripNodeName and ns.FlightTripNodeName(t.to) or "?"
 	if t.est then
 		local left = t.est - elapsed
 		if left < 0.5 then
@@ -377,7 +407,7 @@ function ns.ForeverFlightTimerSlash(arg)
 		return
 	end
 	if arg == "test" then
-		if ns.ForeverFlightTestTrip and ns.ForeverFlightTestTrip(30) then
+		if ns.FlightTripTest and ns.FlightTripTest(30) then
 			print(P .. "flight timer: 30 s test flight started (same panel as a real flight; nothing is learned)")
 			if QuietFor() then
 				print(("  but MH stays quiet: %s runs. /mh flighttimer force on shows it anyway"):format(QuietFor()))
@@ -387,23 +417,25 @@ function ns.ForeverFlightTimerSlash(arg)
 		end
 		return
 	elseif arg == "stop" then
-		if ns.ForeverFlightTestTrip then
-			ns.ForeverFlightTestTrip(nil)
+		if ns.FlightTripTest then
+			ns.FlightTripTest(nil)
 		end
 		print(P .. "flight timer: test stopped")
 		return
 	end
-	local learned = 0
-	for _ in pairs(type(ns.db) == "table" and ns.db.foreverFlightTimes or {}) do
-		learned = learned + 1
-	end
-	print(P .. ("flight timer: %s; %s"):format(ns.IsForeverFlightTimerOn() and "on" or "OFF (Quiet helpers)", why))
+	local learned = ns.FlightTripTimesCount and ns.FlightTripTimesCount() or 0
+	print(P .. ("flight timer (%s): %s; %s"):format(ns.IS_FOREVER and "Forever" or "Midnight",
+		ns.IsForeverFlightTimerOn() and "on" or (ns.IS_FOREVER and "OFF (Quiet helpers)" or "OFF (settings, Route arrow)"),
+		why))
 	print(("  FlightGames: %s; force: %s%s"):format(Loaded("FlightGames") and "loaded" or "not loaded",
 		Forced() and "ON" or "off", QuietFor() and " -> MH stays quiet" or ""))
 	print(("  flight map tooltip: last hovered on %s; last line: %s"):format(mapSeen, lastLine))
 	print(("  hooks: TaxiNodeOnButtonEnter %s, FlightMap pin mixin %s"):format(hookedTaxiGlobal and "yes" or "no",
 		hookedPinMixin and "yes" or "no (Blizzard_FlightMap not loaded yet, or absent)"))
-	print(("  learning: %s; %d trip(s) timed"):format(ns.ForeverFlightLearnLine and ns.ForeverFlightLearnLine() or "?", learned))
+	print(("  learning: %s; %d trip(s) timed"):format(ns.FlightTripLearnLine and ns.FlightTripLearnLine() or "?", learned))
+	if ns.FlightTripDoorLine then
+		print(("  where from / to (Midnight, no estimate): %s"):format(ns.FlightTripDoorLine()))
+	end
 	print("  /mh flighttimer test = a 30 s test flight on the same panel; /mh flighttimer stop ends it;"
 		.. " /mh flighttimer force on|off = show MH's too while FlightGames runs")
 end

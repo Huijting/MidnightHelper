@@ -41,14 +41,22 @@ M. ✉️ **Forever-post: envelopje GEBOUWD + getest; dorpsbussen GEBOUWD** — 
    Lakeshire twijfel (Zygor x 26.4 tegen wowfdb/Wowhead 21.3-21.6). HasNewMail GEMETEN in Forever (Rob: `true`);
    envelop + tooltip + klik = pijl getest door Rob (*"Dus dat stukje werkt."*), en weg na ophalen ook (*"het
    envelopje is inderdaad verdwenen"*). Open: alleen de dorpsbussen.
-V. ✈️ **Vliegklok ook voor Midnight — OPEN** (Rob, letterlijk: *"Kunnen we dit ook in de Midnight Helper zelf voor
-   Midnight bouwen, of zit dat er nu al in?"* en *"Ja."*). Sparrings opdracht: aftelklok + tooltip-vliegtijd + netter
-   leren ook in Midnight; gedeelde kern i.p.v. kopie, Forever-gedrag ongewijzigd. Eerst meten: FlightMapFrame-pins
-   (taxiNodeData), TakeTaxiNode-hook, UnitOnTaxi, secret values. GEEN schatting zonder geleerde tijd (Midnight-snelheid
-   niet gemeten) → "telt op". Zelfde regels: niet dood/geest, slepen buiten gevecht, stil bij FlightGames + force,
-   `/mh flighttimer`. Retail-toc (herstart), lint [34], FFLY_* bestaan al. Nu: ForeverFlightTimer.lua (alleen
-   Camelot-toc, `if not ns.IS_FOREVER then return`) + trip/leren in ForeverTravel.lua (Forever-node-ids) — de kern moet
-   daar los van komen. FlightMapHint.lua doet in Midnight al een label op de vliegkaart.
+V. ✈️ **Vliegklok ook voor Midnight — GEBOUWD, wacht op test** (Bouwchat 06-12 (3); Rob, letterlijk: *"Kunnen we dit
+   ook in de Midnight Helper zelf voor Midnight bouwen, of zit dat er nu al in?"* en *"Ja."*). Nieuw
+   `Modules/FlightTrips.lua` (beide toc's): reis in de lucht + leren, ONGEWIJZIGD verhuisd uit ForeverTravel.lua;
+   elk spel geeft een deur via `ns.FlightTripSetup(cfg)`. Forever-deur in ForeverTravel.lua (zelfde db-sleutels
+   foreverFlight*, zelfde landingscheck bij de meester). Nieuw `Modules/FlightTripsMidnight.lua` (alleen retail-toc):
+   van/naar uit de vliegkaart-pins (slotIndexToPin[slot].taxiNodeData.nodeID; state 0 = waar je staat — GEMETEN in
+   Robs SavedVariables taxiSeen, bv. Shadebasin Watch 3129 state 0), terugval GetAllTaxiNodes.slotIndex (NIET gemeten)
+   en de stand bij het openen. GEEN schatting (snelheid niet gemeten): eerste vlucht telt op, tooltip pas na één vlucht.
+   Landing in Midnight niet te controleren → telt tenzij vroeg landen (nieuwe TaxiRequestEarlyLanding-hook, ook
+   Forever), laadscherm of < 70%. db: flightTimes/flightCounts/flightNow. ForeverFlightTimer.lua nu in beide toc's
+   (guard weg, API ns.FlightTrip*, PinSlot-terugval, dood/geest = paneel weg, `/mh flighttimer` noemt het spel en de
+   deur). Schakelaar Midnight: SettingsDefs.lua kopje Route-pijl (FFLY_SW + nieuw FFLY_SW_DESC_MN, 6 talen; it valt
+   terug zoals de andere FFLY_*). Offline 24/24 (scratch flytest2: Midnight leren/70%/vroeg/laadscherm/gemiddelde/
+   /reload, Forever-schatting 110,1 s via de kern), luac schoon, lint HARD 0 ([34]: 7 oude volgordemeldingen, geen
+   nieuwe), drift 3 oude. NIET in het spel gezien. HERSTART beide spellen. TESTLIJST "6 dec (vluchten Midnight)".
+   Open: laadscherm-routes in Midnight leren nooit (zelfde regel als Forever) — alleen aanpassen als Rob het ziet.
 D2. 💀 **Fout-reparatie: geen "doe iets"-meldingen als je dood/geest bent** (Rob via Sparring 06-12, letterlijk: *"Kunnen
    we deze meldingen weghalen totdat ik weer tot leven ben, zodat ze niet hinderlijk in het scherm staan?"*). NIET in
    5.18.1. `ns.PlayerDeadOrGhost` (MissingBuff.lua, UnitIsDeadOrGhost + secret-check). Toegepast: MissingBuff (buff-,

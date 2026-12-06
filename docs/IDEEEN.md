@@ -40,6 +40,17 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Daarna (Rob, letterlijk: *"Kunnen we dit ook in de Midnight Helper zelf voor Midnight bouwen, of zit dat er nu al
   in?"* en op Sparrings advies *"Ja."*): de vliegklok ook voor Midnight. Zie NEXT_SESSION.
 
+### Vliegklok ook voor Midnight (punt V, 6 dec) — ✅ JA · GEBOUWD 6 dec, wacht op test
+- Rob, letterlijk: *"Kunnen we dit ook in de Midnight Helper zelf voor Midnight bouwen, of zit dat er nu al in?"* en op
+  Sparrings advies *"Ja."*
+- GEBOUWD 6 dec (Bouwchat 06-12 (3)): gedeelde kern `Modules/FlightTrips.lua` (reis in de lucht + leren, ongewijzigd
+  verhuisd uit ForeverTravel.lua; beide toc's), Midnight-deur `Modules/FlightTripsMidnight.lua` (van/naar = nodeID's van
+  de vliegkaart-pins, GEMETEN in Robs taxiSeen: state 0 = waar je staat), `ForeverFlightTimer.lua` nu in beide toc's.
+  Midnight: GEEN schatting (snelheid niet gemeten) → eerste vlucht telt op, tooltip pas na één vlucht. Eigen db-sleutels
+  `flightTimes/flightCounts/flightNow`. Nieuw voor beide: "vroeg landen" (TaxiRequestEarlyLanding) telt niet. Schakelaar
+  in Midnight-instellingen, kopje Route-pijl (FFLY_SW + FFLY_SW_DESC_MN). Offline 24/24 (scratch flytest2), lint HARD 0.
+  TESTLIJST "6 dec (vluchten Midnight)".
+
 ### Forever-vluchten: aftelklok, vliegtijd in de tooltip, netter leren (idee uit FlightGames, 6 dec) — ✅ JA voor 1, 2, 3 · ❌ NEE voor 4 · GEBOUWD 6 dec, wacht op test
 - Rob via Sparring 06-12, letterlijk: *"1, 2 ,3 ja , 4 nee"*.
 - GEBOUWD 6 dec (Bouwchat 06-12 (2)): `Modules/ForeverFlightTimer.lua` (nieuw, alleen Forever-toc → HERSTART): paneel

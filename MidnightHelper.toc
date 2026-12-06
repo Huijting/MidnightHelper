@@ -155,6 +155,10 @@ Modules\GroupFloorProbe.lua
 Modules\WhatIsProbe.lua
 Modules\InstanceMapProbe.lua
 Modules\InstanceMap.lua
+# Flight countdown + learned flight times, shared with Forever (punt V, Rob: "Ja."). Order as in the Forever toc.
+Modules\FlightTrips.lua
+Modules\FlightTripsMidnight.lua
+Modules\ForeverFlightTimer.lua
 Modules\LayoutExtras.lua
 Modules\MissingBuffData.lua
 Modules\MissingBuff.lua

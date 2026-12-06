@@ -910,7 +910,6 @@ do
 	end
 	local YD_PER_SEC = FLY_YD_PER_MIN / 60
 	local HOP_SEC = FLY_HOP * 60 -- landing and taking off again at a stop on the way (AFGELEID, as the planner)
-	local FLIGHT_AVG_MAX = 5 -- the average weighs at most the last 5 flights, so a changed route still shows through
 
 	--- Seconds from node a to node b over the flight paths, through points of your side only (shortest, with the hop
 	--- surcharge). Used when the flight map's own route cannot be read.
@@ -992,94 +991,40 @@ do
 		return secs, false, from, to
 	end
 
-	-- The trip in the air: { from, to, t0 (GetTime), start (GetServerTime), est, learned, loading, test }.
-	local trip
-	local function CharKey()
-		return tostring(UnitName and UnitName("player")) .. "-" .. tostring(GetRealmName and GetRealmName())
-	end
-	local function SaveTrip()
-		if type(ns.db) ~= "table" then
-			return
-		end
-		if not trip or trip.test then
-			if ns.db.foreverFlightNow then
-				ns.db.foreverFlightNow[CharKey()] = nil
-				if not next(ns.db.foreverFlightNow) then
-					ns.db.foreverFlightNow = nil
-				end
+	-- 6 Dec 2026 (punt V, Rob: "Ja."): the trip in the air, the countdown's data and the learning moved to the shared
+	-- FlightTrips.lua, unchanged, so Midnight uses the same core. This is Forever's door into it (same db keys as before).
+	ns.FlightTripSetup({
+		keys = { times = "foreverFlightTimes", counts = "foreverFlightCounts", now = "foreverFlightNow" },
+		slotTime = ns.ForeverFlightSlotTime,
+		nodeName = function(id)
+			return ns.ForeverFlightNodeName and ns.ForeverFlightNodeName(id) or "?"
+		end,
+		whereNow = function()
+			return NearestNode(60)
+		end,
+		landedAt = function()
+			return NearestNode(60)
+		end,
+		checkLanding = true,
+		onLanded = function(id)
+			if id then
+				Learn({ [id] = true }, nil, "landed")
 			end
-			return
-		end
-		ns.db.foreverFlightNow = ns.db.foreverFlightNow or {}
-		ns.db.foreverFlightNow[CharKey()] = { from = trip.from, to = trip.to, start = trip.start, est = trip.est,
-			learned = trip.learned, loading = trip.loading }
-	end
-	local function TimerChanged()
-		if ns.ForeverFlightTimerUpdate then
-			ns.ForeverFlightTimerUpdate()
-		end
-	end
-
-	--- The trip in the air for the countdown, or nil. elapsed = seconds since the click on the flight map.
-	function ns.ForeverFlightCurrent()
-		if not trip then
-			return nil
-		end
-		return trip, (GetTime and GetTime() or 0) - trip.t0
-	end
-
-	--- /mh flighttimer test|stop: a pretend trip through the same countdown (no flight, nothing learned).
-	function ns.ForeverFlightTestTrip(secs)
-		if trip and not trip.test then
-			return false
-		end
-		if secs then
-			trip = { test = true, t0 = GetTime and GetTime() or 0, est = secs, learned = false, to = NearestNode(1e6) }
-		else
-			trip = nil
-		end
-		TimerChanged()
-		return true
-	end
-
-	--- For /mh flighttimer: what the last landing did with its time.
-	local flightLearnWhy = "no landing yet this session"
-	function ns.ForeverFlightLearnLine()
-		return flightLearnWhy
-	end
+		end,
+		onTimed = function(k, secs)
+			taxiLast = ("landed, flight %s timed: %d s"):format(k, math.floor(secs + 0.5))
+			knownCache.set = nil
+		end,
+		testDest = function()
+			return NearestNode(1e6)
+		end,
+	})
 
 	local tf = CreateFrame("Frame")
-	for _, e in ipairs({ "TAXIMAP_OPENED", "UI_INFO_MESSAGE", "PLAYER_CONTROL_LOST", "PLAYER_CONTROL_GAINED",
-		"PLAYER_ENTERING_WORLD" }) do
+	for _, e in ipairs({ "TAXIMAP_OPENED", "UI_INFO_MESSAGE" }) do
 		pcall(tf.RegisterEvent, tf, e)
 	end
-	local flying = false
 	tf:SetScript("OnEvent", function(_, event, a, b)
-		if event == "PLAYER_ENTERING_WORLD" then
-			if b then
-				-- A /reload: put the trip back when you are still in the air (the clock runs on from the stored start).
-				C_Timer.After(1, function()
-					local saved = type(ns.db) == "table" and ns.db.foreverFlightNow and ns.db.foreverFlightNow[CharKey()]
-					if type(saved) == "table" and saved.start and GetServerTime and UnitOnTaxi and UnitOnTaxi("player") then
-						trip = { from = saved.from, to = saved.to, start = saved.start, est = saved.est, learned = saved.learned,
-							loading = saved.loading, t0 = (GetTime and GetTime() or 0) - (GetServerTime() - saved.start) }
-						flying = true
-						flightLearnWhy = "trip put back after /reload"
-					else
-						trip = nil
-					end
-					SaveTrip()
-					TimerChanged()
-				end)
-			elseif a then
-				trip = nil -- a fresh login: an old trip says nothing any more
-				SaveTrip()
-			elseif trip and not trip.test then
-				trip.loading = true -- a loading screen during the flight: this time does not count
-				SaveTrip()
-			end
-			return
-		end
 		if event == "TAXIMAP_OPENED" then
 			C_Timer.After(0.2, AtFlightMap)
 		elseif event == "UI_INFO_MESSAGE" then
@@ -1090,79 +1035,9 @@ do
 					Learn({ [id] = true }, nil, "new flight path")
 				end
 			end
-		elseif event == "PLAYER_CONTROL_LOST" then
-			C_Timer.After(1, function()
-				flying = UnitOnTaxi and UnitOnTaxi("player") or false
-			end)
-		elseif event == "PLAYER_CONTROL_GAINED" and flying then
-			flying = false
-			local landedAt = GetTime and GetTime() or 0
-			C_Timer.After(1, function()
-				local id = NearestNode(60)
-				if id then
-					Learn({ [id] = true }, nil, "landed")
-				end
-				-- Step 3: the time of this trip, from the click on the flight map to the landing (seconds).
-				local t = trip
-				if t and t.test then
-					return
-				end
-				trip = nil
-				SaveTrip()
-				TimerChanged()
-				if not t then
-					flightLearnWhy = "landed, but MH did not see the click on the flight map"
-					return
-				end
-				local secs = landedAt - t.t0
-				local k = (t.from or "?") .. ">" .. (t.to or "?")
-				local old = FlightSeconds(t.from, t.to)
-				if not (id and t.to == id and t.from) or type(ns.db) ~= "table" then
-					flightLearnWhy = ("landed (%s), not at the point you chose or a point MH does not know: not counted"):format(k)
-				elseif t.loading then
-					flightLearnWhy = ("flight %s had a loading screen on the way: not counted"):format(k)
-				elseif not (secs > 10 and secs < 3600) then
-					flightLearnWhy = ("flight %s took %d s, an odd length: not counted"):format(k, math.floor(secs + 0.5))
-				elseif old and secs < old * 0.7 then
-					flightLearnWhy = ("flight %s took %d s, far under the known %d s: not counted"):format(k,
-						math.floor(secs + 0.5), old)
-				else
-					ns.db.foreverFlightTimes = ns.db.foreverFlightTimes or {}
-					ns.db.foreverFlightCounts = ns.db.foreverFlightCounts or {}
-					local n = old and math.min(ns.db.foreverFlightCounts[k] or 1, FLIGHT_AVG_MAX - 1) or 0
-					local new = old and (old * n + secs) / (n + 1) or secs
-					ns.db.foreverFlightTimes[k] = math.floor(new + 0.5)
-					ns.db.foreverFlightCounts[k] = n + 1
-					flightLearnWhy = ("flight %s timed: %d s (now %d s, over %d flight(s))"):format(k, math.floor(secs + 0.5),
-						ns.db.foreverFlightTimes[k], n + 1)
-					taxiLast = ("landed, flight %s timed: %d s"):format(k, math.floor(secs + 0.5))
-					knownCache.set = nil
-				end
-			end)
 		end
 	end)
-	-- Step 3: which trip you chose on the flight map. Only listened to (hooksecurefunc); MH never calls TakeTaxiNode.
-	if hooksecurefunc and TakeTaxiNode then
-		pcall(hooksecurefunc, "TakeTaxiNode", function(slot)
-			local okT, est, learned, from, to = pcall(ns.ForeverFlightSlotTime, slot)
-			if not okT then
-				est, learned, from, to = nil, nil, NearestNode(60), nil
-			end
-			local mine = { from = from, to = to, t0 = GetTime and GetTime() or 0,
-				start = GetServerTime and GetServerTime() or nil, est = est, learned = learned }
-			trip = mine
-			SaveTrip()
-			TimerChanged()
-			-- No flight after all (no money, closed): the trip goes away again.
-			C_Timer.After(6, function()
-				if trip == mine and not (UnitOnTaxi and UnitOnTaxi("player")) then
-					trip = nil
-					SaveTrip()
-					TimerChanged()
-				end
-			end)
-		end)
-	end
+	-- The landing, the flight's time and the TakeTaxiNode hook are in FlightTrips.lua now (ns.FlightTripSetup above).
 end
 
 --- /mh travel: which taxi doors this client has (so a silent "no flights" can be told apart from a missing API).

@@ -690,6 +690,15 @@ local function Build()
 		ns.db = ns.db or {}
 		ns.db.routeNoFlightMasters = v and true or nil
 	end, false)
+	-- 6 Dec 2026, punt V (Rob: "Ja."): the flight countdown + learned flight times on the flight map, now in Midnight
+	-- too (ForeverFlightTimer.lua + FlightTripsMidnight.lua). On by default. Forever has its own switch in Quiet helpers.
+	if not ns.IS_FOREVER then
+		Toggle("mh_flightTimer", "FFLY_SW", "FFLY_SW_DESC_MN", function()
+			return ns.IsForeverFlightTimerOn and ns.IsForeverFlightTimerOn()
+		end, function(v)
+			if ns.SetForeverFlightTimer then ns.SetForeverFlightTimer(v) end
+		end, true)
+	end
 
 	----------------------------------------------------------------
 	-- Venster & weergave

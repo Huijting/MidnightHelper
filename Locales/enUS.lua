@@ -5774,6 +5774,8 @@ ns._mhLocales.enUS = {
 	FFLY_TO_EST_FMT = "To %s (estimate)",
 	FFLY_TO_FIRST_FMT = "To %s (first time: counting up)",
 	FFLY_TEST = "Test flight",
+	-- 6 Dec 2026, punt V: the same switch in Midnight's settings (SettingsDefs.lua). No estimate there: it counts up.
+	FFLY_SW_DESC_MN = "During a flight, a small panel counts down to the landing with a bar that empties. On the flight map, a flight point's tooltip shows the flight time. MH learns each route the first time you fly it; until then the panel counts up.",
 	FTRAVEL_MAP_HERE = "MH: fly here",
 	-- 26 Nov 2026: after you die (ForeverTravel.lua). Spell 15007 and npc 6491 names per client: GEMETEN (wago/Wowhead).
 	FDEATH_HEAD = "You died",

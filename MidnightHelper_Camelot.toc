@@ -110,6 +110,8 @@ Modules\ForeverRares.lua
 Modules\ForeverVendors.lua
 Modules\ForeverClassVendors.lua
 Modules\ForeverWeapons.lua
+# The flight in the air + learned flight times, shared with Midnight (punt V); before ForeverTravel, which sets it up.
+Modules\FlightTrips.lua
 # Boats, zeppelins, tram and portal for the route arrow (Rob, 10 Nov 2026: "uitzoeken en bouwen graag").
 Modules\ForeverTravel.lua
 # Flight countdown + flight time on the flight map (Rob via Sparring 06-12: "1, 2 ,3 ja , 4 nee").

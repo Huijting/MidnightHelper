@@ -3183,7 +3183,7 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		ns.ForeverMailSlash(mailArg)
 		return
 	end
-	-- 6 Dec 2026, WoW Forever: the flight countdown + flight map times (ForeverFlightTimer.lua). Diagnosis + test.
+	-- 6 Dec 2026, both games (Midnight since punt V): the flight countdown + flight map times (ForeverFlightTimer.lua).
 	local flyArg = (msg:lower() == "flighttimer") and "" or msg:lower():match("^flighttimer%s+(.+)$")
 	if flyArg and ns.ForeverFlightTimerSlash then
 		ns.ForeverFlightTimerSlash(flyArg)

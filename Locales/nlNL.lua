@@ -4792,6 +4792,7 @@ ns._mhLocales.nlNL = {
 	FFLY_TO_EST_FMT = "Naar %s (schatting)",
 	FFLY_TO_FIRST_FMT = "Naar %s (eerste keer: telt op)",
 	FFLY_TEST = "Testvlucht",
+	FFLY_SW_DESC_MN = "Tijdens een vlucht telt een klein paneel af tot de landing, met een balkje dat leegloopt. Op de vliegkaart toont de tooltip van een vliegpunt de vliegtijd. MH leert elke route de eerste keer dat je hem vliegt; tot dan telt het paneel op.",
 	FTRAVEL_MAP_HERE = "MH: vlieg hierheen",
 	FDEATH_HEAD = "Je bent dood",
 	FDEATH_CORPSE_FMT = "Je lijk: %s weg, ongeveer %s als geest.",

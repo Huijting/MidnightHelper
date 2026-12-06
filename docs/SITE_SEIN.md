@@ -28,6 +28,16 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 6 dec 2026 — Vliegklok ook in Midnight (punt V)
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, nog niet in het spel getest)
+- Speler ziet:    Tijdens een vlucht telt een klein paneel af tot de landing. De eerste keer op een route telt het op;
+                  daarna weet MH de tijd en staat die ook in de tooltip van het vliegpunt op de vliegkaart.
+- Knoplabels:     FFLY_SW, FFLY_SW_DESC_MN (instellingen, kopje Route-pijl)
+- Commando's:     /mh flighttimer, /mh flighttimer test
+- Spel:           Midnight (Forever had het al sinds 5.18.1)
+
 ## 6 dec 2026 — RELEASE 5.18.1 (Forever: vluchten, gebied-tip, gear-tip, spell-tooltips, rare-knop, Hearthstone; fout in een gevecht weg)
 - Tag + commit:   v5.18.1 / 8dec061, run 47643332993 groen
 - Status:         staat op CurseForge (GEMETEN, CF-API 6 dec): 10082742 MidnightHelper-v5.18.1.zip (12.0.7-12.1.7),
