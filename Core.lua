@@ -3177,6 +3177,12 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		ns.ForeverWalkRecSlash(walkArg)
 		return
 	end
+	-- 6 Dec 2026, WoW Forever: the flight countdown + flight map times (ForeverFlightTimer.lua). Diagnosis + test.
+	local flyArg = (msg:lower() == "flighttimer") and "" or msg:lower():match("^flighttimer%s+(.+)$")
+	if flyArg and ns.ForeverFlightTimerSlash then
+		ns.ForeverFlightTimerSlash(flyArg)
+		return
+	end
 	-- 26 Nov 2026, both games: the click card (ClickCard.lua).
 	local cardArg = (msg:lower() == "clickcard") and "" or msg:lower():match("^clickcard%s+(.+)$")
 	if cardArg and ns.ClickCardSlash then

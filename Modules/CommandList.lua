@@ -131,6 +131,8 @@ ns.MH_UNLISTED_ON_PURPOSE = {
 	"walkrec", "walkrec on", "walkrec off", "walkrec clear",
 	-- 26 Nov 2026: the after-death window's diagnosis and test (ForeverTravel.lua); the switch is in Quiet helpers.
 	"ghost", "ghost why", "ghost test",
+	-- 6 Dec 2026: the flight countdown's diagnosis and test (ForeverFlightTimer.lua); the switch is in Quiet helpers.
+	"flighttimer", "flighttimer test", "flighttimer stop",
 	-- 28 Nov 2026: the order panel's diagnosis and its lock (ForeverHowToPlay.lua); /mh order itself is listed.
 	"order why", "order lock", "order unlock", "order auto",
 	-- 29 Nov 2026: can the client read your health in a fight (the low-health line, step 2)?

@@ -1614,6 +1614,10 @@ local QUIET = {
 	Q("FROUTE_SW", "FROUTE_SW_DESC", {
 		get = function() return ns.IsForeverRoutePanelOn and ns.IsForeverRoutePanelOn() end,
 		set = function(on) if ns.SetForeverRoutePanel then ns.SetForeverRoutePanel(on) end end }),
+	-- 6 Dec 2026: the flight countdown + flight map times (ForeverFlightTimer.lua). On by default.
+	Q("FFLY_SW", "FFLY_SW_DESC", {
+		get = function() return ns.IsForeverFlightTimerOn and ns.IsForeverFlightTimerOn() end,
+		set = function(on) if ns.SetForeverFlightTimer then ns.SetForeverFlightTimer(on) end end }),
 	Q("SET_ARROWUNIT_TITLE", "SET_ARROWUNIT_DESC", {
 		get = function() return ns.GetNativeArrowMeters and ns.GetNativeArrowMeters() end,
 		set = function(on) if ns.SetNativeArrowMeters then ns.SetNativeArrowMeters(on) end end }),

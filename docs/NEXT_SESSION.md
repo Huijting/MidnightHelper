@@ -17,10 +17,16 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 6 dec (Bouwchat 06-12) — de stand
 
-▶ **VOOR DE OPVOLGER, EERST: Forever-vluchten bouwen** (Rob via Sparring 06-12, letterlijk: *"1, 2 ,3 ja , 4 nee"*).
-  Aftelklok tijdens de vlucht, vliegtijd in de vliegpunt-tooltip, netter leren in `foreverFlightTimes`; NIET de
-  vliegkaart automatisch openen. Alles staat in IDEEEN bovenaan ("Forever-vluchten"). Begin met meten wat Forever heeft
-  (TaxiFrame-knoppen of FlightMap-pins) en lees ForeverTravel.lua ~917-952. Meld per stuk kort aan Sparring.
+F. ✈️ **Forever-vluchten GEBOUWD** (Bouwchat 06-12 (2); Rob via Sparring 06-12, letterlijk: *"1, 2 ,3 ja , 4 nee"*).
+  Nieuw `Modules/ForeverFlightTimer.lua` (alleen Forever-toc → HERSTART): aftelpaneel tijdens een vlucht, vliegtijd in
+  de vliegpunt-tooltip, `/mh flighttimer [test|stop]`, schakelaar FFLY_SW (Quiet helpers). ForeverTravel.lua:
+  `ns.ForeverFlightSlotTime`, reis bewaard per char (`foreverFlightNow`, /reload in de lucht), netter leren (laadscherm
+  en < 70% tellen niet, gewogen gemiddelde max. 5, `foreverFlightCounts`). Welke vliegkaart Forever heeft (TaxiFrame of
+  FlightMap): NIET gemeten, beide gehaakt; Robs `/mh flighttimer` zegt het. 9 teksten FFLY_* (de/fr/es/pt/ru van ons;
+  it valt terug). Offline 8/8 (scratch flytest), lint HARD 0. NIET in het spel gezien. TESTLIJST "6 dec (vluchten)".
+  Open vraag aan Sparring: FlightGames staat ook in Robs Forever-map (eigen klok + tooltip) → dubbel; moet MH dan zwijgen?
+G. 🤖 **Discord-bot #bug-reports** (buiten de repo): `C:\Users\RobHu\Tools\discord_bugs\` (`bug_reader.py`, `nieuw.md`,
+  `bijlagen\`, Taakplanner "MH Discord bug-reader" elk uur). Geheugen-item `discord-bug-reports-bot`. Token nooit lezen.
 
 E. 🐞 **Discord-fout gerepareerd: secret spell-id in tooltip** (Rob via Sparring 06-12, letterlijk: *"de Discord-fout, ja,
    die mag natuurlijk gerepareerd worden en alle zestien tooltplekken nalopen."*). Speler: "ForeverProfGuide.lua:148:

@@ -112,6 +112,8 @@ Modules\ForeverClassVendors.lua
 Modules\ForeverWeapons.lua
 # Boats, zeppelins, tram and portal for the route arrow (Rob, 10 Nov 2026: "uitzoeken en bouwen graag").
 Modules\ForeverTravel.lua
+# Flight countdown + flight time on the flight map (Rob via Sparring 06-12: "1, 2 ,3 ja , 4 nee").
+Modules\ForeverFlightTimer.lua
 Modules\LayoutExtras.lua
 Modules\CombatSafety.lua
 Modules\FastMark.lua

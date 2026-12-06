@@ -898,12 +898,188 @@ do
 		end
 	end
 
+	-- 6 Dec 2026, Forever flights (Rob via Sparring 06-12, letterlijk: "1, 2 ,3 ja , 4 nee"; idea read in FlightGames, which
+	-- has no licence: no code or text taken). 1 = a countdown during the flight (ForeverFlightTimer.lua), 2 = the flight
+	-- time in the flight map's tooltip, 3 = tidier learning: a loading screen during the flight does not count, nor a
+	-- landing far under the known time (< 70%); a weighted average over up to 5 flights instead of (old + new) / 2; and a
+	-- /reload in the air keeps the clock (the start is stored per character in server time). 4 (open the flight map by
+	-- itself) is NO.
+	local PATH_YD = {}
+	for _, p in ipairs(FLIGHT_PATHS) do
+		PATH_YD[p[1] .. ">" .. p[2]] = p[3]
+	end
+	local YD_PER_SEC = FLY_YD_PER_MIN / 60
+	local HOP_SEC = FLY_HOP * 60 -- landing and taking off again at a stop on the way (AFGELEID, as the planner)
+	local FLIGHT_AVG_MAX = 5 -- the average weighs at most the last 5 flights, so a changed route still shows through
+
+	--- Seconds from node a to node b over the flight paths, through points of your side only (shortest, with the hop
+	--- surcharge). Used when the flight map's own route cannot be read.
+	local function GraphSeconds(a, b, side)
+		local dist, done = { [a] = 0 }, {}
+		while true do
+			local cur, cd
+			for id, d in pairs(dist) do
+				if not done[id] and (not cd or d < cd) then
+					cur, cd = id, d
+				end
+			end
+			if not cur then
+				return nil
+			end
+			if cur == b then
+				return cd
+			end
+			done[cur] = true
+			for _, p in ipairs(FLIGHT_PATHS) do
+				if p[1] == cur and not done[p[2]] then
+					local nd = NODE_BY_ID[p[2]]
+					if nd and (not nd[2] or nd[2] == side) and NodeForMe(nd) then
+						local d = cd + p[3] / YD_PER_SEC + (cur ~= a and HOP_SEC or 0)
+						if not dist[p[2]] or d < dist[p[2]] then
+							dist[p[2]] = d
+						end
+					end
+				end
+			end
+		end
+	end
+
+	--- Seconds of the route the open flight map shows for `slot` (its hops, GetNumRoutes / TaxiGetNodeSlot), or nil.
+	local function RouteSeconds(slot)
+		if not (GetNumRoutes and TaxiGetNodeSlot and TaxiNodeName) then
+			return nil
+		end
+		local okR, n = pcall(GetNumRoutes, slot)
+		if not (okR and type(n) == "number") or (issecretvalue and issecretvalue(n)) or n < 1 or n > 20 then
+			return nil
+		end
+		local secs = 0
+		for hop = 1, n do
+			local okA, sa = pcall(TaxiGetNodeSlot, slot, hop, true)
+			local okB, sb = pcall(TaxiGetNodeSlot, slot, hop, false)
+			if not (okA and okB) then
+				return nil
+			end
+			local okNa, na = pcall(TaxiNodeName, sa)
+			local okNb, nb = pcall(TaxiNodeName, sb)
+			local ia, ib = okNa and NodeByName(na), okNb and NodeByName(nb)
+			local yd = ia and ib and PATH_YD[ia .. ">" .. ib]
+			if not yd then
+				return nil
+			end
+			secs = secs + yd / YD_PER_SEC + (hop > 1 and HOP_SEC or 0)
+		end
+		return secs
+	end
+
+	--- The trip to flight map slot `slot` from where you stand: seconds, learned (true) or estimated (false), from, to.
+	--- nil seconds = unknown (not a point MH knows, or the point you stand at).
+	function ns.ForeverFlightSlotTime(slot)
+		if not TaxiNodeName then
+			return nil
+		end
+		local okS, name = pcall(TaxiNodeName, slot)
+		local to = okS and NodeByName(name) or nil
+		local from = NearestNode(60)
+		if not (from and to) or from == to then
+			return nil, nil, from, to
+		end
+		local own = FlightSeconds(from, to)
+		if own then
+			return own, true, from, to
+		end
+		local secs = RouteSeconds(slot) or GraphSeconds(from, to, Side())
+		return secs, false, from, to
+	end
+
+	-- The trip in the air: { from, to, t0 (GetTime), start (GetServerTime), est, learned, loading, test }.
+	local trip
+	local function CharKey()
+		return tostring(UnitName and UnitName("player")) .. "-" .. tostring(GetRealmName and GetRealmName())
+	end
+	local function SaveTrip()
+		if type(ns.db) ~= "table" then
+			return
+		end
+		if not trip or trip.test then
+			if ns.db.foreverFlightNow then
+				ns.db.foreverFlightNow[CharKey()] = nil
+				if not next(ns.db.foreverFlightNow) then
+					ns.db.foreverFlightNow = nil
+				end
+			end
+			return
+		end
+		ns.db.foreverFlightNow = ns.db.foreverFlightNow or {}
+		ns.db.foreverFlightNow[CharKey()] = { from = trip.from, to = trip.to, start = trip.start, est = trip.est,
+			learned = trip.learned, loading = trip.loading }
+	end
+	local function TimerChanged()
+		if ns.ForeverFlightTimerUpdate then
+			ns.ForeverFlightTimerUpdate()
+		end
+	end
+
+	--- The trip in the air for the countdown, or nil. elapsed = seconds since the click on the flight map.
+	function ns.ForeverFlightCurrent()
+		if not trip then
+			return nil
+		end
+		return trip, (GetTime and GetTime() or 0) - trip.t0
+	end
+
+	--- /mh flighttimer test|stop: a pretend trip through the same countdown (no flight, nothing learned).
+	function ns.ForeverFlightTestTrip(secs)
+		if trip and not trip.test then
+			return false
+		end
+		if secs then
+			trip = { test = true, t0 = GetTime and GetTime() or 0, est = secs, learned = false, to = NearestNode(1e6) }
+		else
+			trip = nil
+		end
+		TimerChanged()
+		return true
+	end
+
+	--- For /mh flighttimer: what the last landing did with its time.
+	local flightLearnWhy = "no landing yet this session"
+	function ns.ForeverFlightLearnLine()
+		return flightLearnWhy
+	end
+
 	local tf = CreateFrame("Frame")
-	for _, e in ipairs({ "TAXIMAP_OPENED", "UI_INFO_MESSAGE", "PLAYER_CONTROL_LOST", "PLAYER_CONTROL_GAINED" }) do
+	for _, e in ipairs({ "TAXIMAP_OPENED", "UI_INFO_MESSAGE", "PLAYER_CONTROL_LOST", "PLAYER_CONTROL_GAINED",
+		"PLAYER_ENTERING_WORLD" }) do
 		pcall(tf.RegisterEvent, tf, e)
 	end
 	local flying = false
 	tf:SetScript("OnEvent", function(_, event, a, b)
+		if event == "PLAYER_ENTERING_WORLD" then
+			if b then
+				-- A /reload: put the trip back when you are still in the air (the clock runs on from the stored start).
+				C_Timer.After(1, function()
+					local saved = type(ns.db) == "table" and ns.db.foreverFlightNow and ns.db.foreverFlightNow[CharKey()]
+					if type(saved) == "table" and saved.start and GetServerTime and UnitOnTaxi and UnitOnTaxi("player") then
+						trip = { from = saved.from, to = saved.to, start = saved.start, est = saved.est, learned = saved.learned,
+							loading = saved.loading, t0 = (GetTime and GetTime() or 0) - (GetServerTime() - saved.start) }
+						flying = true
+						flightLearnWhy = "trip put back after /reload"
+					else
+						trip = nil
+					end
+					SaveTrip()
+					TimerChanged()
+				end)
+			elseif a then
+				trip = nil -- a fresh login: an old trip says nothing any more
+				SaveTrip()
+			elseif trip and not trip.test then
+				trip.loading = true -- a loading screen during the flight: this time does not count
+				SaveTrip()
+			end
+			return
+		end
 		if event == "TAXIMAP_OPENED" then
 			C_Timer.After(0.2, AtFlightMap)
 		elseif event == "UI_INFO_MESSAGE" then
@@ -927,18 +1103,40 @@ do
 					Learn({ [id] = true }, nil, "landed")
 				end
 				-- Step 3: the time of this trip, from the click on the flight map to the landing (seconds).
-				local trip = ns._mhTaxiTrip
-				ns._mhTaxiTrip = nil
-				if trip and id and trip.to == id and trip.from and type(ns.db) == "table" then
-					local secs = landedAt - trip.t0
-					if secs > 10 and secs < 3600 then
-						ns.db.foreverFlightTimes = ns.db.foreverFlightTimes or {}
-						local k = trip.from .. ">" .. trip.to
-						local old = ns.db.foreverFlightTimes[k]
-						ns.db.foreverFlightTimes[k] = old and math.floor((old + secs) / 2 + 0.5) or math.floor(secs + 0.5)
-						taxiLast = ("landed, flight %s timed: %d s"):format(k, math.floor(secs + 0.5))
-						knownCache.set = nil
-					end
+				local t = trip
+				if t and t.test then
+					return
+				end
+				trip = nil
+				SaveTrip()
+				TimerChanged()
+				if not t then
+					flightLearnWhy = "landed, but MH did not see the click on the flight map"
+					return
+				end
+				local secs = landedAt - t.t0
+				local k = (t.from or "?") .. ">" .. (t.to or "?")
+				local old = FlightSeconds(t.from, t.to)
+				if not (id and t.to == id and t.from) or type(ns.db) ~= "table" then
+					flightLearnWhy = ("landed (%s), not at the point you chose or a point MH does not know: not counted"):format(k)
+				elseif t.loading then
+					flightLearnWhy = ("flight %s had a loading screen on the way: not counted"):format(k)
+				elseif not (secs > 10 and secs < 3600) then
+					flightLearnWhy = ("flight %s took %d s, an odd length: not counted"):format(k, math.floor(secs + 0.5))
+				elseif old and secs < old * 0.7 then
+					flightLearnWhy = ("flight %s took %d s, far under the known %d s: not counted"):format(k,
+						math.floor(secs + 0.5), old)
+				else
+					ns.db.foreverFlightTimes = ns.db.foreverFlightTimes or {}
+					ns.db.foreverFlightCounts = ns.db.foreverFlightCounts or {}
+					local n = old and math.min(ns.db.foreverFlightCounts[k] or 1, FLIGHT_AVG_MAX - 1) or 0
+					local new = old and (old * n + secs) / (n + 1) or secs
+					ns.db.foreverFlightTimes[k] = math.floor(new + 0.5)
+					ns.db.foreverFlightCounts[k] = n + 1
+					flightLearnWhy = ("flight %s timed: %d s (now %d s, over %d flight(s))"):format(k, math.floor(secs + 0.5),
+						ns.db.foreverFlightTimes[k], n + 1)
+					taxiLast = ("landed, flight %s timed: %d s"):format(k, math.floor(secs + 0.5))
+					knownCache.set = nil
 				end
 			end)
 		end
@@ -946,8 +1144,23 @@ do
 	-- Step 3: which trip you chose on the flight map. Only listened to (hooksecurefunc); MH never calls TakeTaxiNode.
 	if hooksecurefunc and TakeTaxiNode then
 		pcall(hooksecurefunc, "TakeTaxiNode", function(slot)
-			local okS, name = pcall(TaxiNodeName, slot)
-			ns._mhTaxiTrip = { from = NearestNode(60), to = okS and NodeByName(name) or nil, t0 = GetTime and GetTime() or 0 }
+			local okT, est, learned, from, to = pcall(ns.ForeverFlightSlotTime, slot)
+			if not okT then
+				est, learned, from, to = nil, nil, NearestNode(60), nil
+			end
+			local mine = { from = from, to = to, t0 = GetTime and GetTime() or 0,
+				start = GetServerTime and GetServerTime() or nil, est = est, learned = learned }
+			trip = mine
+			SaveTrip()
+			TimerChanged()
+			-- No flight after all (no money, closed): the trip goes away again.
+			C_Timer.After(6, function()
+				if trip == mine and not (UnitOnTaxi and UnitOnTaxi("player")) then
+					trip = nil
+					SaveTrip()
+					TimerChanged()
+				end
+			end)
 		end)
 	end
 end
@@ -975,6 +1188,7 @@ local function TaxiName(id)
 	end
 	return MapName(n[3]) -- the zone, in the client's language, rather than an English name
 end
+ns.ForeverFlightNodeName = TaxiName -- for the flight countdown (ForeverFlightTimer.lua)
 
 --- The link ends and the edges between them never change for one faction: build them once.
 local staticBySide = {}

@@ -28,6 +28,16 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 6 dec 2026 — Forever: aftelklok tijdens een vlucht + vliegtijd op de vliegkaart
+- Tag + commit:   geen tag (zie de commit "Forever flights")
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Speler ziet:    tijdens een vlucht een klein paneel dat aftelt tot de landing, met een balkje; op de vliegkaart de
+                  vliegtijd in de tooltip van een vliegpunt. Eerst een schatting (~), na één keer vliegen de echte tijd.
+- Knoplabels:     FFLY_SW (Quiet helpers)
+- Commando's:     /mh flighttimer (diagnose; test)
+- Spel:           Forever
+
 ## 5 dec 2026 — RELEASE 5.18.0 (Forever: leeg vakje in een vorm, Doe dit nu blijft staan in een gevecht, hotfix-teksten; lichter laden)
 - Tag + commit:   v5.18.0 / 8c79697, run 47517687817 groen
 - Status:         staat op CurseForge (GEMETEN, CF-API 5 dec): 10057927 MidnightHelper-v5.18.0.zip (12.0.7-12.1.7),

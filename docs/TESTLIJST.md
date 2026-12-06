@@ -35,6 +35,27 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 6 dec (vluchten) — FOREVER: aftelklok tijdens een vlucht, vliegtijd op de vliegkaart — 🔴 spel HELEMAAL herstarten
+
+🔴 Nieuw bestand: sluit WoW helemaal af en start opnieuw (een `/reload` is niet genoeg).
+⚠️ FlightGames staat ook aan in je Forever-map. Die heeft zijn eigen klok en tooltip-regel, dus je ziet er dan twee.
+Zet FlightGames even uit (karakterscherm → AddOns) om alleen die van MH te zien.
+- [ ] **`/mh flighttimer test`**: bovenaan in beeld komt een klein donker paneel "Test flight" met een tijd die aftelt
+  vanaf ~0:30 en een goud balkje dat leegloopt. Na ~30 s verdwijnt het. Je kunt het verslepen (niet in een gevecht).
+- [ ] **Bij een flight master, vliegkaart open, muis op een ander vliegpunt:** onder de naam staat "Flight time: about
+  1:50" (een schatting, op 10 s afgerond). Een route die je al eens vloog: "Flight time: 1:52" (zonder "about").
+- [ ] **Daarna `/mh flighttimer`:** de regel "flight map tooltip: last hovered on …" zegt **TaxiFrame (buttons)** of
+  **FlightMap (pins)**. Graag doorgeven welke: dat weten we nog niet (nooit gemeten welke vliegkaart Forever heeft).
+- [ ] **Vlieg een route:** het paneel telt af naar de landing ("~1:50" met ~ = schatting; zonder ~ = geleerd), met
+  "To <plek>" eronder. Een route zonder bekende tijd telt op ("first time: counting up"). Bij de landing is het weg.
+- [ ] **Na de landing `/mh flighttimer`:** de regel "learning:" zegt "flight 23>25 timed: … s". Vlieg dezelfde route
+  nog eens: nu zonder ~.
+- [ ] **`/reload` midden in een vlucht:** het paneel komt terug en telt gewoon verder (niet opnieuw vanaf het begin).
+- [ ] **Quiet helpers → "Flight timer and flight times" uit:** geen paneel en geen tooltip-regel meer.
+- Buiten het spel getest (scratch flytest, de travel-harness): direct Orgrimmar → Crossroads 110 s, twee hops 218 s,
+  zonder route-info dezelfde uitkomst via de kortste weg, een geleerde tijd wint, je eigen punt en een onbekend punt
+  geven geen tijd. 8/8 goed.
+
 ## 6 dec (secret-tooltip) — FOREVER + MIDNIGHT: geen foutmelding meer bij spell-tooltips in een gevecht (`/reload`)
 
 Een speler kreeg via Discord "ForeverProfGuide.lua:148: attempt to compare field 'id' (a secret number value …)". Dat
