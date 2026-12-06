@@ -530,7 +530,7 @@ local function Explain(row, main, stamTie, token)
 	if stamTie then
 		shown[#shown + 1] = "STAMINA"
 	end
-	for _, k in ipairs({ "AGILITY", "STAMINA" }) do -- 6 Dec 2026: the minor stats too (Armor has its own part below)
+	for _, k in ipairs({ "STRENGTH", "AGILITY", "INTELLECT", "SPIRIT", "STAMINA" }) do -- 6 Dec 2026: minor stats too (Armor below)
 		if curMinor[k] then
 			shown[#shown + 1] = k
 		end

@@ -23,8 +23,11 @@ end
 
 ns.FOREVER_MAIN_STATS = {
 	WARRIOR = { main = { "STRENGTH", "AGILITY" }, stamTie = true, lead = "dps" },
+	-- 6 Dec 2026 (Rob via Sparring 06-12: "alles ja"): the same `minor` rule as the Shaman (Agility gives a Paladin crit
+	-- and armor, no attack power, like the Shaman); the Shaman's weights, not researched for the Paladin on their own.
 	PALADIN = { main = { "STRENGTH", "INTELLECT" }, stamTie = true, lead = "dpsspell", spellW = 0.5, schools = { "HOLY" },
-		later = { talent = "Champion of the Light", main = { "INTELLECT", "STRENGTH" } } },
+		later = { talent = "Champion of the Light", main = { "INTELLECT", "STRENGTH" } },
+		minor = { AGILITY = 0.2, STAMINA = 0.3, ARMOR = 0.02 } },
 	-- 25 Nov 2026: text lead = the RANGED weapon's damage per second (Sparring's research; the second check kept Agility,
 	-- Spirit and the Careful Aim flip as they are).
 	-- 6 Dec 2026 (Rob via Sparring 06-12: "alles ja"): stamTie on, like Survival (was false: Stamina never counted).
@@ -36,7 +39,12 @@ ns.FOREVER_MAIN_STATS = {
 	-- is gone: Blizzard's blue post of 6 Nov ("Strength is always their strongest stat ... collect Strength and Attack
 	-- Power gear from now on") and the 10 Nov hotfix (Mental Dexterity back to 33/66/100% of Int) undid the reason for
 	-- it. Found by the content watch's Forever catch-up, 11 Nov (read via search on several mirrors, not in the client).
-	SHAMAN = { main = { "STRENGTH", "INTELLECT" }, stamTie = false, lead = "dps" },
+	-- 6 Dec 2026 (Rob via Sparring 06-12, Fine Leather Belt: "optie a , trek aan"): Agility, Stamina and Armor count a
+	-- little (`minor`, per point, Strength = 1). Weights from docs/forever/SHAMAN_STATWAARDE_RONDE_B_2026-12-06.md
+	-- (mh-research, AFGELEID): Agility 0.2 (crit + 2 armor, no attack power), Stamina 0.3 (15 health per point since the
+	-- 1 Dec hotfix), Armor 0.02. +3 Strength still beats +3 Stamina +10 Armor; +2 Strength beats +4 Agility.
+	SHAMAN = { main = { "STRENGTH", "INTELLECT" }, stamTie = false, lead = "dps",
+		minor = { AGILITY = 0.2, STAMINA = 0.3, ARMOR = 0.02 } },
 	MAGE = { main = { "INTELLECT", "SPIRIT" }, stamTie = true, lead = "spell", spellW = 1 },
 	-- Warlock, 25 Nov 2026: spell damage first, then Intellect and Spirit the same; Stamina is no main stat any more (see
 	-- BY_TREE.WARLOCK for the sources and Rob's choice).
@@ -90,7 +98,7 @@ local BY_TREE = {
 		-- Ret: Icy Veins Int > Str, SixtySim Str first, Blizzard silent → equal.
 		-- 25 Nov 2026: lead = weapon DPS and spell damage (Holy Strike, seals and Judgement grow with spell damage).
 		[3] = { role = "melee", main = { "STRENGTH", "INTELLECT" }, stamTie = true, equal = true, lead = "dpsspell",
-			spellW = 0.5, schools = { "HOLY" } },
+			spellW = 0.5, schools = { "HOLY" }, minor = { AGILITY = 0.2, STAMINA = 0.3, ARMOR = 0.02 } }, -- 6 Dec: as the Shaman
 	},
 	PRIEST = {
 		-- Healing: Icy Veins Spi > Int, others Int > Spi → equal.
@@ -104,7 +112,8 @@ local BY_TREE = {
 	SHAMAN = {
 		[1] = { role = "caster", main = { "INTELLECT", "SPIRIT" }, stamTie = true, lead = "spell", spellW = 1,
 			schools = { "NATURE", "FIRE" } },
-		[2] = { role = "melee", main = { "STRENGTH", "INTELLECT" }, stamTie = false, lead = "dps" }, -- Blizzard: Strength
+		[2] = { role = "melee", main = { "STRENGTH", "INTELLECT" }, stamTie = false, lead = "dps", -- Blizzard: Strength
+			minor = { AGILITY = 0.2, STAMINA = 0.3, ARMOR = 0.02 } }, -- 6 Dec 2026: as the class row above
 		-- Resto, 25 Nov 2026 (Sparring's research: 6 guides): Intellect above Spirit; was `equal`.
 		[3] = { role = "heal", main = { "INTELLECT", "SPIRIT" }, stamTie = true, lead = "heal", spellW = 1 },
 	},

@@ -35,6 +35,20 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 6 dec (gear-tip) — FOREVER: Agility, Stamina en Armor tellen een beetje mee (Shaman, Paladin); Hunter (`/reload`)
+
+Waar: Forever, de tooltip van een item in je tas (de groene regel "MH: …" onderaan).
+- [ ] **Ima Shammydude (Shaman), Fine Leather Belt in je tas, Handstitched Leather Belt aan:** de groene regel "MH: -1
+  Strength, +2 Agility, +2 Stamina, +9 Armor over what you wear (the extra stats outweigh it for a Shaman)." In "Doe
+  dit nu" komt hij als upgrade met [Wear it].
+- [ ] **Shaman: een item met alleen meer Strength:** de reden blijft "(main stats for a Shaman)".
+- [ ] **Paladin (zonder richting of Retribution):** zelfde soort riem → ook een groene regel, met "(the extra stats
+  outweigh it for a Paladin)".
+- [ ] **Hunter zonder richting / Beast Mastery / Marksmanship:** in "Doe dit nu" staat bij de stats nu ook de zin dat
+  Stamina een gelijkspel beslist (zoals bij de andere classes). Twee items met dezelfde Agility: meer Stamina wint.
+- Buiten het spel getest: Robs riem = upgrade; +3 Strength wint van +3 Stamina +10 Armor; +2 Strength wint van +4
+  Agility; Warrior ongewijzigd.
+
 ## 6 dec (gebied-tip) — FOREVER: "Tijd voor een nieuw gebied" in "Doe dit nu" — 🔴 spel HELEMAAL herstarten
 
 🔴 Nieuw bestand: sluit WoW helemaal af en start opnieuw (een `/reload` is niet genoeg).

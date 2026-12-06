@@ -28,10 +28,13 @@ B. 🔨 **Hunter zonder richting / BM / MM: stamTie aan** (zelfde ja). ForeverMa
    daardoor de bestaande Stamina-gelijkspel-zin (class-tekst → releasepoort: controleronde nodig vóór release).
 C. 🔨 **Shaman gear-tip, optie A** (Rob via Sparring 06-12: *"optie a , trek aan"*): rekenwerk GEBOUWD in
    ForeverQuestHint.lua (`curMinor`, Score, MainOnly, Sidegrade zonder dubbel tellen, Explain toont Agility/Stamina,
-   nieuwe reden FQH_WHY_MINOR_FMT in 6 talen); de GEWICHTEN (`minor` in ForeverMainStats.lua SHAMAN + BY_TREE[2]) wachten op
-   ronde B (`docs/forever/SHAMAN_STATWAARDE_RONDE_B_2026-12-06.md`). Ronde A: `..._RONDE_A_...`. Daarna dezelfde regel
-   voor Paladin zonder richting + Retribution (zelfde ja). Prot Paladin: onderzoek ronde A loopt
-   (`PROT_PALADIN_STATS_RONDE_A_2026-12-06.md`), ronde B volgt, bouwen na het rapport aan Sparring.
+   nieuwe reden FQH_WHY_MINOR_FMT in 6 talen). GEWICHTEN GEBOUWD uit ronde B (`docs/forever/SHAMAN_STATWAARDE_RONDE_B_
+   2026-12-06.md`, AFGELEID): `minor = { AGILITY = 0.2, STAMINA = 0.3, ARMOR = 0.02 }` op SHAMAN + BY_TREE.SHAMAN[2] en
+   (zelfde ja, "dezelfde regel") PALADIN + BY_TREE.PALADIN[3] (Paladin-gewichten niet apart onderzocht). Offline (scratch
+   qhtest): Robs riem = upgrade (+0,18, B noemt het een twijfelgeval), +3 Str wint van +3 Sta +10 armor, +2 Str wint van
+   +4 Agi, Warrior ongewijzigd. TESTLIJST "6 dec (gear-tip)". Controleronde (releasepoort) nog te doen, samen met Prot.
+   Prot Paladin: ronde A klaar (`PROT_PALADIN_STATS_RONDE_A_2026-12-06.md`), ronde B (Opus) loopt; bouwen na het rapport
+   aan Sparring.
 
 0. 📏 **NEXT_SESSION gesplitst** (vaste regel; Sparring 06-12 akkoord): bij "1 dec middag (… WACHTRIJ …)", 18 secties /
    462 regels naar het archief (proefrun eerst, `--resplit`). Geen verwijzing vanuit de nieuwere secties (GEMETEN, grep).
