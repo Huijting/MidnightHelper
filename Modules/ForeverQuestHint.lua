@@ -552,7 +552,9 @@ local function Explain(row, main, stamTie, token)
 			-- the client's own word: "Spell Healing" for a healer, "Spell Damage" otherwise (GlobalStrings, GEMETEN)
 			local w = _G[curHeal and "ITEM_MOD_SPELL_HEALING_DONE_SHORT" or "ITEM_MOD_SPELL_DAMAGE_DONE_SHORT"]
 			w = (type(w) == "string" and w ~= "") and w or ns:L("FDONOW_STAT_SPELLDMG")
-			parts[#parts + 1] = ("%+d %s"):format(math.floor(sg + (sg > 0 and 0.5 or -0.5)), w)
+			-- 6 Dec 2026: round half away from zero (floor(-10 - 0.5) printed a 10-point loss as -11)
+			local r = sg > 0 and math.floor(sg + 0.5) or -math.floor(-sg + 0.5)
+			parts[#parts + 1] = ("%+d %s"):format(r, w)
 		end
 	end
 	if row.darm and row.darm ~= 0 then
@@ -567,8 +569,20 @@ local function Explain(row, main, stamTie, token)
 		why = (row.ddps and row.ddps >= 0.05) and ns:L("FQH_WHY_DPS") or ns:L("FQH_WHY_ARMOR")
 	elseif next(curMinor) and row.ds > 0
 		and MainOnly(row.stats, main) - MainOnly(row.worn and row.worn.stats, main) <= 0 then
-		-- 6 Dec 2026: the main stats alone do not win; the minor stats (Agility, Stamina, Armor) tip it.
-		why = ns:L("FQH_WHY_MINOR_FMT"):format(WhoFor(token))
+		-- 6 Dec 2026: the main stats alone do not win; the minor stats (Agility, Stamina, Armor) tip it. Only Armor
+		-- differs (no stat at all): the old "more armor" reason.
+		local statDiff = false
+		for k in pairs(curMinor) do
+			if k ~= "ARMOR" and ((row.stats and row.stats[k]) or 0) ~= ((row.worn and row.worn.stats and row.worn.stats[k]) or 0) then
+				statDiff = true
+			end
+		end
+		local spellDiff = curSpellW > 0 and math.abs(SpellValue(row.stats) - SpellValue(row.worn and row.worn.stats)) >= 0.5
+		if statDiff or spellDiff then
+			why = ns:L("FQH_WHY_MINOR_FMT"):format(WhoFor(token))
+		else
+			why = ns:L("FQH_WHY_ARMOR")
+		end
 	else
 		why = ns:L("FQH_WHY_MAIN_FMT"):format(WhoFor(token))
 	end

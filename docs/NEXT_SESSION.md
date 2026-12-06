@@ -33,8 +33,14 @@ C. 🔨 **Shaman gear-tip, optie A** (Rob via Sparring 06-12: *"optie a , trek a
    (zelfde ja, "dezelfde regel") PALADIN + BY_TREE.PALADIN[3] (Paladin-gewichten niet apart onderzocht). Offline (scratch
    qhtest): Robs riem = upgrade (+0,18, B noemt het een twijfelgeval), +3 Str wint van +3 Sta +10 armor, +2 Str wint van
    +4 Agi, Warrior ongewijzigd. TESTLIJST "6 dec (gear-tip)". Controleronde (releasepoort) nog te doen, samen met Prot.
-   Prot Paladin: ronde A klaar (`PROT_PALADIN_STATS_RONDE_A_2026-12-06.md`), ronde B (Opus) loopt; bouwen na het rapport
-   aan Sparring.
+   Prot Paladin GEBOUWD (ronde A + B: `PROT_PALADIN_STATS_RONDE_A/B_2026-12-06.md`): BY_TREE.PALADIN[2] `minor = { ARMOR =
+   0.025, INTELLECT = 0.15, STRENGTH = 0.1, AGILITY = 0.1 }`, spellW blijft 0,5 (B: 0,4 ook te verdedigen als spell-items
+   te vaak winnen). Defense/Block leest MH niet (sleutelnamen niet gemeten; eerst een /dump van schild 9607). Explain: als
+   alleen armor verschilt blijft de reden "more armor". Bijvangst gerepareerd: spell-damage-verlies -10 stond als -11
+   (afronden). Offline qhtest 11/11. Controleronde op de delta van vandaag: zie D.
+D. 🔎 **Controleronde (releasepoort) op de delta van 6 dec** (Hunter-zin, gear-tip Shaman/Paladin/Prot, reden-teksten,
+   gebied-tip-teksten): ronde A (mh-research-a) → ronde B (mh-research) → `docs/forever/CONTROLERONDE_A/B_2026-12-06.md`.
+   Loopt. Vóór een release met deze wijzigingen moet die af zijn (geheugen class-texts-release-gate).
 
 0. 📏 **NEXT_SESSION gesplitst** (vaste regel; Sparring 06-12 akkoord): bij "1 dec middag (… WACHTRIJ …)", 18 secties /
    462 regels naar het archief (proefrun eerst, `--resplit`). Geen verwijzing vanuit de nieuwere secties (GEMETEN, grep).

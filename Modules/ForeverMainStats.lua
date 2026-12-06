@@ -94,7 +94,14 @@ local BY_TREE = {
 		-- Prot: Stamina, then spell damage (25 Nov 2026, Blizzard hotfix thread 2403040 post 12; see TANK.PALADIN). The
 		-- spell damage now also counts in the tooltip math (spellW 0.5), so a Stamina-only item no longer beats one with a
 		-- lot of spell damage by a single Stamina point.
-		[2] = { role = "tank", main = { "STAMINA" }, stamTie = false, spell = true, spellW = 0.5, schools = { "HOLY" } },
+		-- 6 Dec 2026 (Rob via Sparring 06-12: "alles ja, paladin is best belangrijk en word het meest voor tanken
+		-- gebruikt"): Armor, Intellect, Strength and Agility count a little (`minor`, per point, Stamina = 1). Weights from
+		-- docs/forever/PROT_PALADIN_STATS_RONDE_B_2026-12-06.md (mh-research, AFGELEID): 1 armor ≈ 1/(armor+400+85·level)
+		-- less physical damage against 15 health per Stamina → 0.025 from level 15 to 60; Intellect 0.15 (mana for threat
+		-- and heals), Strength 0.1 (threat; block value too small), Agility 0.1 (2 armor + a little crit, dodge unknown).
+		-- spellW stays 0.5. Defense/Block are not read by MH yet (key names not measured in Forever).
+		[2] = { role = "tank", main = { "STAMINA" }, stamTie = false, spell = true, spellW = 0.5, schools = { "HOLY" },
+			minor = { ARMOR = 0.025, INTELLECT = 0.15, STRENGTH = 0.1, AGILITY = 0.1 } },
 		-- Ret: Icy Veins Int > Str, SixtySim Str first, Blizzard silent → equal.
 		-- 25 Nov 2026: lead = weapon DPS and spell damage (Holy Strike, seals and Judgement grow with spell damage).
 		[3] = { role = "melee", main = { "STRENGTH", "INTELLECT" }, stamTie = true, equal = true, lead = "dpsspell",

@@ -35,7 +35,7 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
-## 6 dec (gear-tip) — FOREVER: Agility, Stamina en Armor tellen een beetje mee (Shaman, Paladin); Hunter (`/reload`)
+## 6 dec (gear-tip) — FOREVER: Agility, Stamina en Armor tellen een beetje mee (Shaman, Paladin, Prot); Hunter (`/reload`)
 
 Waar: Forever, de tooltip van een item in je tas (de groene regel "MH: …" onderaan).
 - [ ] **Ima Shammydude (Shaman), Fine Leather Belt in je tas, Handstitched Leather Belt aan:** de groene regel "MH: -1
@@ -46,8 +46,12 @@ Waar: Forever, de tooltip van een item in je tas (de groene regel "MH: …" onde
   outweigh it for a Paladin)".
 - [ ] **Hunter zonder richting / Beast Mastery / Marksmanship:** in "Doe dit nu" staat bij de stats nu ook de zin dat
   Stamina een gelijkspel beslist (zoals bij de andere classes). Twee items met dezelfde Agility: meer Stamina wint.
+- [ ] **Paladin met richting Protection (tank):** een item met meer Stamina en iets minder armor heet nu "beter"
+  (was vaak "ongeveer gelijk"); een item met alleen meer armor zegt "(more armor, no stat difference)"; +4 Strength wint
+  NIET van +2 Stamina. Gewichten (AFGELEID): Armor 0,025, Intellect 0,15, Strength 0,1, Agility 0,1 per punt.
+- [ ] **Bijvangst:** een verlies van precies 10 spell damage staat nu als "-10" in de regel (was "-11").
 - Buiten het spel getest: Robs riem = upgrade; +3 Strength wint van +3 Stamina +10 Armor; +2 Strength wint van +4
-  Agility; Warrior ongewijzigd.
+  Agility; Warrior ongewijzigd; Prot 5 gevallen goed (scratch qhtest).
 
 ## 6 dec (gebied-tip) — FOREVER: "Tijd voor een nieuw gebied" in "Doe dit nu" — 🔴 spel HELEMAAL herstarten
 
@@ -56,8 +60,10 @@ Waar: Forever, de tooltip van een item in je tas (de groene regel "MH: …" onde
 ⚠️ De tip zwijgt als Polestar of Zygor geladen is (zo gekozen). Rob gebruikt Polestar: test met `/mh zonetip test
 <level>`, of zet Polestar even uit (karakterscherm → AddOns) voor de echte tip.
 - [ ] **`/mh zonetip`** (Polestar aan): de chat zegt "No tip: a quest guide runs (Polestar)". Zo bedoeld.
-- [ ] **`/mh zonetip test 26`** in The Barrens (ook met Polestar aan): de chat toont de regel die je zou zien
-  ("Next zone: …") en zet meteen de pijl, met "Arrow to …".
+- [x] **`/mh zonetip test 26`** in The Barrens (ook met Polestar aan): de chat toont de regel die je zou zien
+  ("Next zone: …") en zet meteen de pijl, met "Arrow to …". ✅ Rob 6 dec (screenshot via Sparring 06-12: "level 26,
+  zone The Barrens (10-25), faction H, guide Polestar … Volgend gebied: Ashenvale (levels 19-30) … Pijl naar
+  Ashenvale"; op de vraag of de pijl echt naar Ashenvale wees, letterlijk: *"JA"*).
 - [ ] **Polestar uit, in een gebied dat te laag is** (bijv. level 21+ in The Barrens, of 11+ in Durotar): in "Doe dit
   nu" staat bij de tips "Your zone is getting too low for your level. Next zone: … (levels …)". De gebiedsnaam zoals
   jouw spel hem noemt.
