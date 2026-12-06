@@ -17,6 +17,29 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 6 dec (Bouwchat 06-12) — de stand
 
+SH. 🌩️ **Forever Shaman: Earth Shock vs Flame Shock in de class-teksten — OPEN, voor de opvolger (Robs ja staat er)**.
+   Bouwchat 06-12 (4) gaf het meteen door wegens grote context (niets aan gebouwd). Rob via Sparring, letterlijk:
+   *"ik speel nu een shaman. Het valt me op dat, als ik één vijand heb, ik Earth Shock moet doen aan het einde, en als ik
+   meerdere vijanden heb, moet ik Flame Shock doen. Ik heb het gevoel dat dat niet helemaal klopt. Ik heb meer het idee
+   dat Earth Shock een interrupt meer is dan iets wat je erop doet. Kan je dat eens even goed uitzoeken?"* en *"niet
+   zomaar zeggen dat ik gelijk heb"*, en op het voorstel hieronder: *"ja"*.
+   Onderzoek (twee onafhankelijke Opus-helpers, oordeel "deels goed"): `C:\Users\RobHu\Tools\verhuizing\shaman_shocks_A_2026-12-06.md`
+   en `..._B_2026-12-06.md` — lees BEIDE. GEMETEN (DB2 71309, volgens Sparring): alleen Earth Shock onderbreekt (2 s);
+   Earth/Flame/Frost delen 6 s cooldown (Category 19); mana ES r3 85, FS r2 95, Frost 115; FS 12 s DoT. Gidsen na aug
+   (Mobalytics 4 dec, Method 24 nov, ForeverDB, Warcraft Tavern): 1 vijand eerst Flame Shock als hij 12+ s leeft, Earth
+   Shock voor casters/onderbreken; alleen Icy Veins zegt "Earth Shock on cooldown".
+   Voorstel (Robs ja):
+   1. Enhancement-rij "1 vijand" (rond 18-20): Searing Totem → Lightning Bolt → Flame Shock als de vijand nog 12+ s leeft,
+      anders Earth Shock.
+   2. Duidelijke regel: "Caster? Houd je shock vrij en druk Earth Shock zodra hij een spell begint." — waar de speler het
+      ziet (in/bij de rij, niet alleen in een tooltip).
+   3. Tegenspraak weg: E = "your interrupt" + class-tekst regel 404/420 + tooltip "houd er één vrij" moeten bij de rij passen.
+   4. Rij 3+ blijft (Searing → Fire Nova → Flame Shock), met de kanttekening uit het rapport (FS op hooguit 2 vijanden;
+      vanaf 26 Magma Totem) als dat in de bestaande opzet past.
+   5. Dekking: kijk of Elemental en zonder-richting dezelfde Earth-Shock-als-schade-fout hebben (zelfde regel).
+   6. check_drift, class_check, lint HARD 0, controleronde (class-teksten releasepoort: A mh-research-a / B mh-research op
+      Opus; tactisch → A ook Opus), TESTLIJST, IDEEEN met Robs woorden. Meld elke stap aan Sparring.
+
 C. 🤫 **Geen pop-ups bij een level-up in een gevecht of dungeon — GEBOUWD door Bouwchat 06-12 (4), wacht op test** (idee
    van Samtat, Discord #suggestions; Rob via Sparring 06-12, letterlijk: *"doe maar A"*). Nieuw `Modules/Calm.lua` (beide
    toc's → spel herstarten): `ns.WhenCalm(key, fn, why)` (rustig = niet InCombatLockdown én IsInInstance-type niet
