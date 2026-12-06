@@ -927,7 +927,7 @@ Avant de commencer : buff d'arme actif (bloc D), Bouclier de foudre (**Shift-Z**
 1. Attire avec Eclair (**1**). **Attirer** = frapper un ennemi de loin, pour qu'il vienne vers toi.
 2. Courroux naturel (**1**, dès 25) dès qu'il est prêt.
 3. Eclair (**1**) à 5 cumuls d'Arme du Maelström (dès 35) : il est alors instantané et gratuit.
-4. Horion de terre (**E**). En groupe, alterne avec Horion de flammes (**2**).
+4. Horion de flammes (**2**, dès 10) sur un ennemi qui va encore vivre 12 secondes ou plus. Il brûle déjà, ou l'ennemi va mourir avant ? Alors Horion de terre (**E**) ; dès 25, juste après Courroux naturel, car il frappe alors plus fort. Contre un ennemi qui lance des sorts : aucun horion avant qu'il commence un sort, puis Horion de terre (**E**) l'interrompt.
 5. Nova de feu (**Shift-4**, dès 12) quand un totem de Feu est posé et que tu as du mana en trop ; surtout contre plus d'ennemis.
 6. Rage long-voyante (**Q**, dès 40) pour un élite ou un gros groupe attiré.
 7. Sinon, continue simplement à frapper.

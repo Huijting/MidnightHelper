@@ -930,7 +930,7 @@ Antes de empezar: buff de arma puesto (bloque D), Escudo de relámpagos (**Shift
 1. Haz pull con Descarga de relámpagos (**1**). **Pull** = golpear a un enemigo desde lejos, para que venga hacia ti.
 2. Golpe de tormenta (**1**, desde el 25) cada vez que esté listo.
 3. Descarga de relámpagos (**1**) con 5 acumulaciones de Arma vorágine (desde el 35): entonces es instantánea y gratis.
-4. Choque de tierra (**E**). En grupo, alterna con Choque de llamas (**2**).
+4. Choque de llamas (**2**, desde el 10) contra un enemigo que va a vivir todavía 12 segundos o más. ¿Ya está ardiendo, o el enemigo morirá antes? Entonces Choque de tierra (**E**); desde el 25, justo después de Golpe de tormenta, porque así golpea más fuerte. Contra un enemigo que lanza hechizos: ningún choque hasta que empiece un hechizo; entonces Choque de tierra (**E**) lo interrumpe.
 5. Nova de Fuego (**Shift-4**, desde el 12) cuando tienes un tótem de Fuego colocado y maná de sobra; sobre todo contra más enemigos.
 6. Ira del clarividente (**Q**, desde el 40) contra un élite o un pull grande.
 7. Si no, sigue golpeando.

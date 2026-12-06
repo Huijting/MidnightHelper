@@ -927,7 +927,7 @@ Bevor du anfängst: Waffen-Buff an (Block D), Blitzschlagschild (**Shift-Z**), T
 1. Pullen mit Blitzschlag (**1**). **Pullen** = einen Gegner aus der Ferne treffen, damit er zu dir kommt.
 2. Sturmschlag (**1**, ab 25), sobald er bereit ist.
 3. Blitzschlag (**1**) bei 5 Stapeln Waffe des Mahlstroms (ab 35): Dann ist er spontan und kostenlos.
-4. Erdschock (**E**). In einer Gruppe abwechselnd mit Flammenschock (**2**).
+4. Flammenschock (**2**, ab 10) auf einen Gegner, der noch 12 Sekunden oder länger lebt. Brennt er schon, oder stirbt der Gegner früher? Dann Erdschock (**E**); ab 25 direkt nach Sturmschlag, denn dann trifft er härter. Gegen einen Gegner, der Zauber wirkt: kein Schock, bis er einen Zauber beginnt, dann unterbricht ihn Erdschock (**E**).
 5. Feuernova (**Shift-4**, ab 12), wenn ein Feuer-Totem steht und du Mana übrig hast; vor allem gegen mehr Gegner.
 6. Zorn des Scharfsehers (**Q**, ab 40) für einen Elitegegner oder einen großen Pull.
 7. Sonst einfach weiter zuschlagen.

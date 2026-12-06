@@ -920,7 +920,7 @@ Vooraf: weapon buff aan (blok D), Lightning Shield (**Shift-Z**), Searing Totem 
 1. Pull met Lightning Bolt (**1**). **Pullen** = één vijand van een afstand raken, zodat hij naar jou toe komt.
 2. Stormstrike (**1**, vanaf 25) steeds als hij klaar is.
 3. Lightning Bolt (**1**) bij 5 stacks Maelstrom Weapon (vanaf 35): dan is hij direct en gratis.
-4. Earth Shock (**E**). In een groep afwisselen met Flame Shock (**2**).
+4. Flame Shock (**2**, vanaf 10) op een vijand die nog 12 seconden of langer leeft. Brandt hij al, of is de vijand eerder dood? Dan Earth Shock (**E**); vanaf 25 direct na Stormstrike, want dan raakt hij harder. Tegen een vijand die spells cast: geen shock tot hij een spell begint, dan stopt Earth Shock (**E**) hem.
 5. Fire Nova (**Shift-4**, vanaf 12) als er een Fire-totem staat en je mana over hebt; vooral bij meer vijanden.
 6. Rage of the Farseer (**Q**, vanaf 40) voor een elite of een grote pull.
 7. Verder gewoon blijven slaan.

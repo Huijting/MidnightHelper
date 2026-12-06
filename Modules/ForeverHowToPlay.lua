@@ -946,7 +946,7 @@ Before you start: weapon buff on (block D), Lightning Shield (**Shift-Z**), Sear
 1. Pull with Lightning Bolt (**1**). **Pull** = hit one enemy from a distance so it comes to you.
 2. Stormstrike (**1**, from 25) whenever it is ready.
 3. Lightning Bolt (**1**) at 5 stacks of Maelstrom Weapon (from 35): then it is instant and free.
-4. Earth Shock (**E**). In a group, take turns with Flame Shock (**2**).
+4. Flame Shock (**2**, from 10) on an enemy that will live 12 more seconds. Already burning, or the enemy will die sooner: Earth Shock (**E**). With Stormstrike (from 25), press it right after Stormstrike: then it hits harder. Against an enemy that casts spells, use no shock until it starts one, then Earth Shock (**E**) stops it.
 5. Fire Nova (**Shift-4**, from 12) when a Fire totem is down and you have mana to spare; mostly against more enemies.
 6. Rage of the Farseer (**Q**, from 40) for an elite or a big pull.
 7. Otherwise just keep hitting.
@@ -2891,18 +2891,24 @@ local ORDER_EXTRA = {
 	-- "life tap staat ook in de volgorde, en eigenlijk moet je die gebruiken als je low op mana bent toch?"); the
 	-- Warrior's Thunder Clap ("Several enemies?") and the Shaman's Earth Shock ("for when the enemy casts") the same way.
 	-- 30 Nov 2026 (Shaman check A+B, Rob's standing yes via Sparring, ronde B's tested form): step = also a STEP of the
-	-- row for that direction (Earth Shock is Enhancement's main shock, Icy Veins Enh "Cast Earth Shock on cooldown");
+	-- row for that direction (was: Earth Shock for Enhancement, Icy Veins Enh "Cast Earth Shock on cooldown"; see SH below);
 	-- pair = a second spell on the SAME line (two icons, one label: Earthbind/Frost Shock, Cure Poison/Cure Disease).
-	-- Flame Shock is for Enhancement a group line (Icy Veins Enh: "Alternate Flame Shock & Earth Shock in groups"; the
-	-- shocks share one 6 s cooldown, DB2 Category 19). Lightning Mastery / Rage of the Farseer (3 min) and Nature's
+	-- 6 Dec 2026 (point SH, Rob via Sparring: "ja"; two Opus rounds, shaman_shocks_A/B_2026-12-06.md): Earth Shock is no
+	-- step any more, also not for Enhancement. Flame Shock is Enhancement's step on an enemy that lives 12+ s (Mobalytics
+	-- 4 Dec, Method 24 Nov, ForeverDB, Icy Veins Rotation; FS r2 ~99 dmg / 95 mana vs ES r3 ~70 / 85, DB2 71309), Earth
+	-- Shock instead on one that dies sooner, and for every direction one line right under the row (s.order): no shock
+	-- against a caster until it starts a spell (only Earth Shock interrupts, Effect 68; the shocks share one 6 s cooldown,
+	-- DB2 Category 19). The old "In a group? take turns" line (Icy Veins Leveling alone) is gone. Lightning Mastery / Rage of the Farseer (3 min) and Nature's
 	-- Swiftness are lines, not steps (T1/T2). Lesser Healing Wave is a heal (F6). A Resto Shaman alone: Flame Shock,
 	-- then Lightning Bolt (T3; no wand).
 	SHAMAN = { heal = { "Healing Wave", "Lesser Healing Wave" }, solo = { "Flame Shock", "Lightning Bolt" },
 		groupHeal = { "Riptide", "Chain Heal", "Healing Wave", "Lesser Healing Wave" },
 		soloKey = "FHOWTO_EARLY_SOLOSH_FMT",
-		situ = { { "Earth Shock", "FHOWTO_EARLY_INTERRUPT_FMT", step = 2 },
+		-- needs = the Flame Shock ranks (ForeverSpellIds): no "instead of Flame Shock" before you know it
+		situ = { { "Earth Shock", "FHOWTO_EARLY_ESHOCK_SOON_FMT", band = 2, order = true, after = { 8050 }, -- Flame Shock
+				needs = { 8050, 8052, 8053, 10447, 10448, 29228 } },
+			{ "Earth Shock", "FHOWTO_EARLY_ESHOCK_CAST_FMT", order = true },
 			{ "Earthbind Totem", "FHOWTO_EARLY_SLOW_FMT", band = 1, pair = { "Frost Shock", "FHOWTO_EARLY_SLOW2_FMT" } },
-			{ "Flame Shock", "FHOWTO_EARLY_FSHOCK_GRP_FMT", band = 2, after = { 8042 } }, -- Earth Shock
 			{ "Lightning Mastery", "FHOWTO_EARLY_STRONG_FMT" }, { "Rage of the Farseer", "FHOWTO_EARLY_STRONG_FMT" },
 			{ "Nature's Swiftness", "FHOWTO_EARLY_NSWIFT_FMT", healer = true, after = { 331 } }, -- Healing Wave
 			{ "Cure Poison", "FHOWTO_EARLY_DISPEL_FMT", healer = true, pair = { "Cure Disease", "FHOWTO_EARLY_DISPEL2_FMT" } },
@@ -4347,7 +4353,15 @@ local function EarlyBlock(token, opt)
 				{ en = "Lightning Bolt", ok = roleBand == 2 and not healer,
 					text = function() return ns:L("FHOWTO_EARLY_LBOLT_ENH_TIP_FMT"):format(SN(408498)) end },
 				{ en = "Flame Shock", ok = true,
-					text = function() return ns:L("FHOWTO_EARLY_SHOCKCD_TIP_FMT"):format(SN(8042), SN(8056)) end },
+					text = function() return ns:L("FHOWTO_EARLY_SHOCKCD_TIP_FMT"):format(SN(8042), SN(8056), SN(8042)) end },
+				-- 6 Dec 2026 (point SH, item 4): with a row for more enemies, the one with the most health first (Mobalytics
+				-- 4 Dec). No "2 enemies at most": Call of Flame (16038) makes it last longer (check round B), so no numbers.
+				{ en = "Flame Shock", ok = aoeRow ~= nil,
+					text = function() return ns:L("FHOWTO_EARLY_FSHOCK_AOE_TIP") end },
+				-- check round B (6 Dec 2026): Stormstrike makes the next Earth Shock hit harder (DB2 17364); from 25 the
+				-- guides press Earth Shock right after it (Icy Veins, Method, ForeverDB, Mobalytics)
+				{ en = "Stormstrike", ok = roleBand == 2 and not healer,
+					text = function() return ns:L("FHOWTO_EARLY_SSTRIKE_TIP_FMT"):format(SN(17364), SN(8042)) end },
 				{ en = "Searing Totem", ok = aoeRow ~= nil and magma and KnownAny(magma) and HasTotemItem(5176),
 					text = function() return ns:L("FHOWTO_EARLY_MAGMA_TIP_FMT"):format(SN(8190)) end },
 			}
@@ -4554,7 +4568,10 @@ local function EarlyBlock(token, opt)
 				for _, id in ipairs(s.after or {}) do
 					args[#args + 1] = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(id)) or EnglishOf(id) or "?"
 				end
-				Situ(ns:L(s[2]):format((unpack or table.unpack)(args)), { k })
+				-- s.order (6 Dec 2026, point SH: "waar de speler het ziet"): the line stands right under the 1-enemy row
+				-- (data.orderNotes, like ORDER_BEHIND), not folded away among the situation lines; only when that row is there
+				local place = s.order and data and data.seq and #data.seq > 0 and "order" or nil
+				Situ(ns:L(s[2]):format((unpack or table.unpack)(args)), { k }, nil, place)
 			end
 		end
 		-- 2 Dec 2026: your RACE's fight buttons (RACE_SITU above). On a block key (Shift-E, the Rogue's F4 …) that key;

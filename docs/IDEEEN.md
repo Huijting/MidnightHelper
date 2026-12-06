@@ -26,6 +26,17 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever Shaman: Earth Shock is je interrupt, Flame Shock je shock-stap (vraag van Rob, 6 dec) — ✅ JA · GEBOUWD 6 dec, wacht op test
+- Rob via Sparring 06-12, letterlijk: *"ik speel nu een shaman. Het valt me op dat, als ik één vijand heb, ik Earth Shock
+  moet doen aan het einde, en als ik meerdere vijanden heb, moet ik Flame Shock doen. Ik heb het gevoel dat dat niet
+  helemaal klopt. Ik heb meer het idee dat Earth Shock een interrupt meer is dan iets wat je erop doet. Kan je dat eens
+  even goed uitzoeken?"* en *"niet zomaar zeggen dat ik gelijk heb"*; op het voorstel: *"ja"*.
+- Onderzoek A+B (Opus): Rob had deels gelijk. Alleen Earth Shock onderbreekt; de shocks delen 6 s; Flame Shock eerst als de
+  vijand 12+ s leeft (Mobalytics, Method, ForeverDB …); alleen Icy Veins Leveling zei "Earth Shock on cooldown".
+- GEBOUWD 6 dec (Bouwchat 06-12 (5)): rij Enhancement Searing → Lightning Bolt → Flame Shock; onder de rij "binnen 12 s
+  dood? Earth Shock" en (alle richtingen) "caster? geen shock tot hij cast, dan Earth Shock"; groepsregel weg; tooltips.
+  TESTLIJST "6 dec (shaman shocks)".
+
 ### Geen pop-ups bij een level-up in een gevecht of dungeon (idee van Samtat, Discord #suggestions, 6 dec) — ✅ JA (A) · GEBOUWD 6 dec, wacht op test
 - Samtat: *"When in combat or in dungeons get lvl, i hope, that midnight helper do not make any pop up on screen, it's
   bit annoying."* Rob via Sparring 06-12, letterlijk: *"doe maar A"* (A = wachten tot uit gevecht én uit de instance,

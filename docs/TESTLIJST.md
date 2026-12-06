@@ -35,6 +35,26 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 6 dec (shaman shocks) — FOREVER: Shaman Flame Shock in de rij, Earth Shock om te onderbreken (`/reload`; punt SH)
+
+Rob via Sparring, letterlijk: *"Ik heb meer het idee dat Earth Shock een interrupt meer is dan iets wat je erop doet"*, en
+op het voorstel: *"ja"*. Buiten het spel gezien in de class_check-dump (level 18 Enhancement). NIET in het spel gezien.
+Waar: MH → Forever → "Wat druk je in", met je Shaman (Enhancement), level 10 of hoger.
+- [ ] **Rij "1 vijand":** Searing Totem (4) → Lightning Bolt (1) → Flame Shock (2). Earth Shock (E) staat er NIET meer in.
+- [ ] **Direct onder die rij** (niet weggevouwen) twee regels: "Enemy will die within 12 seconds, or is it already
+  burning? Earth Shock (**E**) instead of Flame Shock." en "Enemy that casts spells? Use no shock until it starts a spell, then Earth Shock (**E**)
+  stops it. All shocks share one cooldown."
+- [ ] De oude regel "In a group? Flame Shock (2) one time, Earth Shock the next: take turns." is WEG.
+- [ ] **Muis op het Flame Shock-icoon:** "… keep it free for Earth Shock." en (vanaf 12, als er een rij voor meer vijanden
+  is) "Several enemies: first on the one with the most health, then on another enemy that will live long."
+- [ ] **Vanaf 25, met Stormstrike:** muis op het Stormstrike-icoon: "After Stormstrike your next Earth Shock hits harder:
+  use it now if the shocks are ready." (Buiten het spel NIET te zien: de checker kent geen talenten.)
+- [ ] **Rij voor meer vijanden** blijft Searing Totem → Fire Nova → Flame Shock.
+- [ ] Zo speel je → Enhancement, stap 4: "Flame Shock (2, from 10) on an enemy that will live 12 more seconds. Already
+  burning, or the enemy will die sooner: Earth Shock (E). With Stormstrike (from 25), press it right after Stormstrike …"
+- [ ] (Als je een Elemental of Restoration Shaman hebt) de caster-regel staat daar ook onder de rij; de rij zelf is niet
+  veranderd.
+
 ## 6 dec (rust bij level-up) — FOREVER + MIDNIGHT: geen pop-ups bij een level-up in een gevecht of dungeon — 🔴 spel HELEMAAL herstarten (nieuw bestand)
 
 Samtat (Discord #suggestions): *"When in combat or in dungeons get lvl, i hope, that midnight helper do not make any pop

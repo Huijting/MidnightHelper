@@ -17,8 +17,22 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 6 dec (Bouwchat 06-12) — de stand
 
-SH. 🌩️ **Forever Shaman: Earth Shock vs Flame Shock in de class-teksten — OPEN, voor de opvolger (Robs ja staat er)**.
-   Bouwchat 06-12 (4) gaf het meteen door wegens grote context (niets aan gebouwd). Rob via Sparring, letterlijk:
+SH. 🌩️ **Forever Shaman: Earth Shock vs Flame Shock in de class-teksten — GEBOUWD door Bouwchat 06-12 (5), wacht op test**
+   (TESTLIJST "6 dec (shaman shocks)", IDEEEN bovenaan; `/reload`). Wat er nu staat (GEMETEN in de class_check-dump):
+   Enhancement-rij 1 vijand = Searing Totem → Lightning Bolt → Flame Shock (Earth Shock geen stap meer, ook niet `step`);
+   onder de rij via nieuw `s.order` (data.orderNotes, zoals ORDER_BEHIND) `FHOWTO_EARLY_ESHOCK_SOON_FMT` (band 2, needs de
+   Flame Shock-ranks uit ForeverSpellIds) en `FHOWTO_EARLY_ESHOCK_CAST_FMT` (alle richtingen; vervangt INTERRUPT voor de
+   Shaman). Weg: FHOWTO_EARLY_FSHOCK_GRP_FMT (key uit alle packs). Tooltips: SHOCKCD (nu 3x %s), FSHOCK_AOE_TIP (zonder
+   getallen: Call of Flame 16038 maakt FS langer), SSTRIKE_TIP_FMT (Stormstrike 17364 + Earth Shock, clientnamen; NIET in de
+   dump te zien, checker kent geen talenten). Enh-stap 4 herschreven in enUS + 7 ForeverHowToPlay-vertalingen (FS vóór ES).
+   Controleronde A+B (Opus): `C:\Users\RobHu\Tools\verhuizing\shaman_shocks_controle_{A,B}_2026-12-06.md`. Feiten KLOPT
+   (DB2 71309). Gebouwd uit B (vaste ja): AoE-tip zonder "hooguit 2", vanaf 25 Earth Shock direct na Stormstrike, "brandt
+   al? Earth Shock". Bewust NIET: CAST-regel alleen band 2 (A; de oude interrupt-regel stond ook bij alle richtingen);
+   SHOCKCD noemt Frost Shock al vóór 20 (A; was al zo). Open bijvangst (A): frFR RMAC_SH_FLAMESHOCK "Horion de flamme" →
+   client "Horion de flammes" (Translations2026.lua ~23808). Level 4-9: Earth Shock staat niet in de rij (was al zo;
+   Mobalytics zegt daar "on cooldown") — niet aangeraakt. Checks: class_check 0 FOUT / 60 NAKIJKEN, drift alleen de 3
+   oude, lint HARD 0.
+   Oorspronkelijk: Bouwchat 06-12 (4) gaf het meteen door wegens grote context. Rob via Sparring, letterlijk:
    *"ik speel nu een shaman. Het valt me op dat, als ik één vijand heb, ik Earth Shock moet doen aan het einde, en als ik
    meerdere vijanden heb, moet ik Flame Shock doen. Ik heb het gevoel dat dat niet helemaal klopt. Ik heb meer het idee
    dat Earth Shock een interrupt meer is dan iets wat je erop doet. Kan je dat eens even goed uitzoeken?"* en *"niet

@@ -926,7 +926,7 @@ Antes de começar: buff de arma ligado (bloco D), Escudo de Raios (**Shift-Z**),
 1. Puxe com Raio (**1**). **Puxar** = acertar um inimigo de longe, para ele vir até você.
 2. Ataque da Tempestade (**1**, a partir do 25) sempre que estiver pronto.
 3. Raio (**1**) com 5 acúmulos de Arma da Voragem (a partir do 35): aí ele é instantâneo e de graça.
-4. Choque Terreno (**E**). Em grupo, alterne com Choque Flamejante (**2**).
+4. Choque Flamejante (**2**, a partir do 10) num inimigo que vai viver ainda 12 segundos ou mais. Já está queimando, ou o inimigo vai morrer antes? Então Choque Terreno (**E**); a partir do 25, logo depois de Ataque da Tempestade, porque aí ele acerta mais forte. Contra um inimigo que lança feitiços: nenhum choque até ele começar um feitiço; então Choque Terreno (**E**) o interrompe.
 5. Nova de Fogo (**Shift-4**, a partir do 12) quando um totem de Fogo está no chão e sobra mana; mais contra vários inimigos.
 6. Fúria do Clarividente (**Q**, a partir do 40) para um elite ou uma puxada grande.
 7. Fora isso, só continue batendo.
