@@ -17,6 +17,32 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 6 dec (Bouwchat 06-12) — de stand
 
+S. 🛏️ **Forever: quest-helper Cozy Sleeping Bag — OPEN, voor de opvolger** (idee van Samtat, Discord #suggestions; Rob
+   via Sparring 06-12, letterlijk: *"Ja slaapzak"*). Bouwchat 06-12 (3) gaf het door wegens grote context.
+   Onderzoek: `C:\Users\RobHu\Tools\verhuizing\slaapzak_ronde_A_2026-12-06.md` en `..._ronde_B_2026-12-06.md` (B =
+   bevestigd, met bron per cel). Keten: H 79007 / A 79008 → 79192 → 79980 → 79974 → 79975 → 79976 (beloning item
+   211527); vereist level 14; alleen wereldobjecten. Onzeker: eindobject stap 1 (415107/415106 vs plank 424010/417072,
+   zelfde plek) en de zone van 415106 (3 bronnen Barrens, Wowhead-tooltip Westfall) → in de diagnose melden, niet raden.
+   Objectnamen per taal: mh-research-a loopt → `docs/forever/SLAAPZAK_OBJNAMEN_2026-12-06.md` (gestart door (3)).
+   Sparrings plan (Robs ja geldt hiervoor):
+   1. In de ForeverClassQuests-motor, maar voor iedereen: kaartje per stap, knop = onze pijl, weg via de reisplanner.
+   2. Vóór de eerste quest een tip in "Doe dit nu" vanaf level 14 (pijl naar het startobject van jouw factie); weg zodra
+      je 211527 hebt of 79976 done is; laag (zoals Study, `low = true`).
+   3. Klaar → vuurwerk via dezelfde deur als LevelUpFireworks.
+   4. Bronnen: Zygor/Wowhead/DB2 (bron per regel); Polestar (GPL) en Questie alleen vergelijken.
+   5. Geen game-ping (SendMacroPing protected) — onze pijl.
+   6. Diagnose via `/mh classquest`, offline `tools/fcq_check.lua` (H en A), niet dood/geest, 7 talen (objectnamen =
+      clientnaam), TESTLIJST, IDEEEN (Robs woorden + "idee van Samtat"), lint HARD 0, Sparring kort melden.
+   GELEZEN door (3) in ForeverClassQuests.lua (alleen Forever-toc, `if not ns.IS_FOREVER`): `CHAINS[CLASS]` = lijst
+   ketens `{ key, nameKey, level, faction, races, low, spell, doneAfter, quests = { { q, alt, from, to, objs } } }`;
+   plekken `{ npc = "Naam", obj = <objectid>, m, x, y }` — een object-plek gebruikt `OBJ_NAMES[obj]` (r. ~2557, per
+   locale) via `NpcName` (r. 2563; zonder `npc` geeft hij "?"!). `MyChains()` (r. 2597) leest alleen
+   `CHAINS[classToken]` → daar een tweede bron bij (bv. `CHAINS.ALL`) voor class-loze ketens. `Ready` (r. 2653: level +
+   needs), `Current` (r. 2702: laatste done/in-log beslist), `StepRaw` (r. 2985: spell known / doneAfter / get / do /
+   turn), `NowPick` (r. 3377: pass 4 = `low`). Zonder `spell` is het een item-keten: `NowSkip` verbergt die na
+   level+10 (`ITEM_CHAIN_SPAN`) tenzij `always = true` — voor de slaapzak `always` overwegen, en "klaar" = item 211527
+   in bezit (eigen veld, bv. `doneItem`). Vuurwerk: zoek de deur in LevelUpFireworks.lua.
+
 R2. 🚀 **RELEASE 5.18.2** (Rob via Sparring 06-12, letterlijk: *"Testronje voor Midnight Forever is goed gegaan. Je hebt
    een go voor 5.18.2."*). Alles van v5.18.1 t/m 1b7545b + de release-commit: V (Midnight-vliegklok), D2 (dood/geest),
    M (post-envelop + 38 dorpsbussen), K (Kor Gem/Verigan doneAfter, bedankt Samtat). In-game CHANGELOG_5182_1-4;
