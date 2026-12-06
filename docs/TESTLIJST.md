@@ -35,16 +35,32 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 6 dec (Kor Gem) — FOREVER: een zij-quest blijft niet meer hangen na de hoofdketen (`/reload`; Discord-melding)
+
+Samtat (Discord): *"Is this a notification from Midnighthelper? How can I get rid of it? I completed that questline the
+day before yesterday."* Zijn Home-kaart bleef "Seeking the Kor Gem" tonen, terwijl hij Wolfsbane al af had.
+- Buiten het spel getest (scratch fcqgem, 5/5): Undead Paladin 26 met Wolfsbane af en 95042 nooit ingeleverd → "not
+  needed any more: quest 95036 of the main chain is done"; zonder 95036 wordt de Kor Gem nog wél gevraagd (controle);
+  Alliance-tweeling Verigan's Fist: erts- en gem-quest niet meer nodig na 1654.
+- [ ] **Rob heeft geen Undead Paladin 20+.** Wie er wel een heeft: `/mh classquest` toont bij de Kor Gem de reden hierboven,
+  en de Home-kaart toont de volgende keten.
+
 ## 6 dec (post) — FOREVER: envelopje in "Doe dit nu" als er post klaarstaat (`/reload`)
 
 Rob, letterlijk: *"Kunnen wij in (doe ik nu in het fancy onderin links naast de gear) een envelopje krijgen? En als ik
 die aanklik, de link naar de dichtstbijzijnde brievenbus"*. Dorpsbrievenbussen (Robs "B") komen later, na onderzoek
 ronde B; nu kent MH de bussen in de hoofdsteden, Gadgetzan en Everlook.
-- [ ] **Eerst één keer, in Forever:** `/run print(HasNewMail)`. Zegt de chat "function: …", dan kan MH het lezen.
-  Zegt hij "nil", geef dat door (dan kan het envelopje niet werken).
-- [ ] **Post klaar (bijv. van de auction house):** onderin "Doe dit nu", links naast het getal van je gear, staat een
+- [x] **Eerst één keer, in Forever:** `/run print(HasNewMail)`. Zegt de chat "function: …", dan kan MH het lezen.
+  Zegt hij "nil", geef dat door (dan kan het envelopje niet werken). ✅ Rob 6 dec, letterlijk: *"Als ik die opdracht
+  "print has new mail" doe, dan krijg ik `true`."* → HasNewMail bestaat in Forever en werkt (GEMETEN).
+- [x] **Post klaar (bijv. van de auction house):** onderin "Doe dit nu", links naast het getal van je gear, staat een
   klein envelopje. Muis erop: "You have mail" en "Nearest mailbox: <plek>, <afstand>". Klik: de pijl gaat naar die bus.
-- [ ] **Post opgehaald:** het envelopje is weg.
+  ✅ Rob 6 dec (screenshots: "Je hebt post / Dichtstbijzijnde brievenbus: Orgrimmar, 2327 meter / Klik: …"; pijl "de
+  flight master: vlieg naar Orgrimmar, Durotar 480 m", Rob in The Barrens), letterlijk: *"Ik krijg inderdaad een keurig
+  envelopje … en als ik die aandruk, dan krijg ik keurig de pijl … Dus dat stukje werkt."* Na de dorpsbussen hoort hier
+  Crossroads te winnen.
+- [x] **Post opgehaald:** het envelopje is weg. ✅ Rob 6 dec, letterlijk: *"Ik heb mijn post opgehaald. Er zat allemaal
+  geld in, dus daar was ik blij mee. Even kijken: het envelopje is inderdaad verdwenen, dus dat kan je ook afvinken."*
 - [ ] **In een gevecht, als geest, of in een dungeon:** geen envelopje.
 - [ ] **Zonder echte post:** `/mh mail test` toont het envelopje (zelfde knop en pijl); `/mh mail stop` haalt het weg.
   `/mh mail` zegt of het spel post meldt en welke bus het dichtst bij is.

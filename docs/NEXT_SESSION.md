@@ -17,6 +17,16 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 6 dec (Bouwchat 06-12) — de stand
 
+K. 🐞 **Discord (Samtat): Kor Gem bleef hangen — GEREPAREERD** (Rob: *"Kijk maar eventjes."*; Discord-fouten mogen
+   gerepareerd worden). ForeverClassQuests.lua: nieuw veld `doneAfter` op een zijketen = klaar zodra die quest van de
+   hoofdketen af is (StepRaw, reden in /mh classquest). wolfsbanegem doneAfter 95036; veriganore + verigangem doneAfter
+   1654 (zelfde patroon, Alliance). Dekking: de andere ketens met chain-`needs` (whirlwind, bhossca, holylight, mage
+   items, tempest, training, firstweapon, notes) zijn geen "haal iets voor de hoofdquest"-zijketens. Offline scratch
+   fcqgem 5/5. AFGELEID (niet gemeten in QuestV2): 95036/1654 vragen de gems/het erts (onze eigen objectieven) → de
+   zij-quest is daarna niet meer nodig. Het × bestaat WEL (GEMETEN door Sparring: ForeverClassQuests.lua ~4053-4058,
+   `cqwClosedFor = f.stepId`), maar een gewone variabele, dus na /reload of inloggen komt de kaart terug (AFGELEID).
+   Samtat kan tot de update op × klikken (helpt tot de volgende /reload). OPEN, lage voorrang (Sparring: "alleen als jij
+   het nodig vindt"): × onthouden in ns.db per stap.
 M. ✉️ **Forever-post: envelopje GEBOUWD, dorpsbussen OPEN** (Rob via Sparring 06-12, letterlijk: *"Kunnen wij in (doe ik
    nu in het fancy onderin links naast de gear) een envelopje krijgen? En als ik die aanklik, de link naar de
    dichtstbijzijnde brievenbus"*; *"ik kies ook B, ook dorpen"*). Code: ForeverVendors.lua (ForeverMailWaiting/Nearest/
@@ -24,7 +34,9 @@ M. ✉️ **Forever-post: envelopje GEBOUWD, dorpsbussen OPEN** (Rob via Sparrin
    MAIL_CLOSED). TESTLIJST "6 dec (post)". OPEN voor de opvolger: (1) ronde B (`DORPSBUSSEN_RONDE_B_2026-12-06.md`,
    mh-research) afwachten/lezen, dan de 2+-bronnen-rijen in ForeverCitySpots.lua (kind "mail", bron per regel, zelfde
    vorm als de stadsrijen; ONE SOURCE als commentaar); (2) Sparring melden hoeveel. Ronde A: 38 live / 21 één bron;
-   Lakeshire twijfel (Zygor x 26.4 tegen wowfdb/Wowhead 21.3-21.6). HasNewMail niet gemeten.
+   Lakeshire twijfel (Zygor x 26.4 tegen wowfdb/Wowhead 21.3-21.6). HasNewMail GEMETEN in Forever (Rob: `true`);
+   envelop + tooltip + klik = pijl getest door Rob (*"Dus dat stukje werkt."*), en weg na ophalen ook (*"het
+   envelopje is inderdaad verdwenen"*). Open: alleen de dorpsbussen.
 V. ✈️ **Vliegklok ook voor Midnight — OPEN** (Rob, letterlijk: *"Kunnen we dit ook in de Midnight Helper zelf voor
    Midnight bouwen, of zit dat er nu al in?"* en *"Ja."*). Sparrings opdracht: aftelklok + tooltip-vliegtijd + netter
    leren ook in Midnight; gedeelde kern i.p.v. kopie, Forever-gedrag ongewijzigd. Eerst meten: FlightMapFrame-pins

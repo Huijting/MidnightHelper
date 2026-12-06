@@ -1329,9 +1329,12 @@ CHAINS.PALADIN = {
 	} },
 	-- Verigan's Fist (20). The two side quests of 1654 stand first, so they are asked before the dungeons; they open
 	-- after 1653 (AFGELEID). 1652 also teaches Sense Undead 5502 (Wowhead).
-	{ key = "veriganore", nameKey = "FCQ_CHAIN_PA_VERIGAN_ORE", level = 20, needs = 1653, faction = "Alliance", quests = {
+	-- doneAfter 1654 (6 Dec 2026, same Discord report on the Horde twin): 1654 asks for the ore and the gems.
+	{ key = "veriganore", nameKey = "FCQ_CHAIN_PA_VERIGAN_ORE", level = 20, needs = 1653, doneAfter = 1654,
+		faction = "Alliance", quests = {
 		{ q = 1655, from = PA.bailor, objs = { O(PA.bailorsOre, "FCQ_OBJ_PA_ORECRATE", 1) }, to = PA.bailor } } },
-	{ key = "verigangem", nameKey = "FCQ_CHAIN_PA_VERIGAN_GEM", level = 20, needs = 1653, faction = "Alliance", quests = {
+	{ key = "verigangem", nameKey = "FCQ_CHAIN_PA_VERIGAN_GEM", level = 20, needs = 1653, doneAfter = 1654,
+		faction = "Alliance", quests = {
 		{ q = 1442, from = PA.thundris, objs = { O(PA.bfd, "FCQ_OBJ_PA_KORGEM", 1) }, to = PA.thundris } } },
 	{ key = "verigan", nameKey = "FCQ_CHAIN_PA_VERIGAN", level = 20, faction = "Alliance", quests = {
 		{ q = 1793, alt = { 1794 }, from = PA.duthorian, to = PA.duthorian },
@@ -1423,7 +1426,9 @@ CHAINS.PALADIN = {
 		{ q = 94441, from = PA.billmuth, to = PA.danitha },
 	} },
 	-- Wolfsbane (item 267369), NEW in Forever. 91858 can be taken from level 18, 95036 needs 20: level 20 here.
-	{ key = "wolfsbanegem", nameKey = "FCQ_CHAIN_PA_WOLFSBANE_GEM", level = 20, needs = 95034, faction = "Horde", races = UD,
+	-- doneAfter 95036: that quest asks for the 4 purified gems (objective below), so once it is in, this one is not needed.
+	{ key = "wolfsbanegem", nameKey = "FCQ_CHAIN_PA_WOLFSBANE_GEM", level = 20, needs = 95034, doneAfter = 95036,
+		faction = "Horde", races = UD,
 		quests = { { q = 95042, from = PA.ulric, objs = { O(PA.bfd, "FCQ_OBJ_PA_KORGEM", 1) }, to = PA.ulric } } },
 	{ key = "wolfsbane", nameKey = "FCQ_CHAIN_PA_WOLFSBANE", level = 20, faction = "Horde", races = UD, quests = {
 		{ q = 91858, from = PA.danitha, to = PA.trevan },
@@ -2982,6 +2987,12 @@ local function StepRaw(c)
 	-- Moonglade: learn spell 19027 -> 18960, guides), so the chain runs until that quest is handed in.
 	if c.spell and not c.untilDone and Known(c.spell) then
 		return nil, "spell known"
+	end
+	-- doneAfter (6 Dec 2026, Discord, Samtat: "How can I get rid of it? I completed that questline the day before
+	-- yesterday."): a side chain that only fetches something for a quest of the main chain is done once THAT quest is
+	-- handed in, whether or not its own quest ever was (e.g. Kor Gem 95042 -> Wolfsbane 95036 asks for the 4 gems).
+	if c.doneAfter and Done(c.doneAfter) then
+		return nil, ("not needed any more: quest %d of the main chain is done"):format(c.doneAfter)
 	end
 	local e = Current(c)
 	if not e then

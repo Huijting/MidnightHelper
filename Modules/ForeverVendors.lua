@@ -798,7 +798,8 @@ end
 -- nu in het fancy onderin links naast de gear) een envelopje krijgen? En als ik die aanklik, de link naar de
 -- dichtstbijzijnde brievenbus", and "ik kies ook B, ook dorpen"). The envelope itself is drawn by ForeverDoNow.lua.
 -- HasNewMail is the client's own answer (the minimap envelope uses it, with UPDATE_PENDING_MAIL); nil = the client has
--- no such function, which is said as such, never read as "no mail". /mh mail test = pretend there is mail: only that
+-- no such function, which is said as such, never read as "no mail". GEMETEN in Forever 6 Dec 2026: Rob's
+-- /run print(HasNewMail()) gave true with mail waiting, and the envelope + arrow worked. /mh mail test = pretend there is mail: only that
 -- input changes, the envelope, the nearest box and the arrow go through the same code.
 --------------------------------------------------------------------------------
 local mailTest = false
