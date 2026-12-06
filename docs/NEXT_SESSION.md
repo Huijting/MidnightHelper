@@ -27,7 +27,11 @@ K. 🐞 **Discord (Samtat): Kor Gem bleef hangen — GEREPAREERD** (Rob: *"Kijk 
    `cqwClosedFor = f.stepId`), maar een gewone variabele, dus na /reload of inloggen komt de kaart terug (AFGELEID).
    Samtat kan tot de update op × klikken (helpt tot de volgende /reload). OPEN, lage voorrang (Sparring: "alleen als jij
    het nodig vindt"): × onthouden in ns.db per stap.
-M. ✉️ **Forever-post: envelopje GEBOUWD, dorpsbussen OPEN** (Rob via Sparring 06-12, letterlijk: *"Kunnen wij in (doe ik
+M. ✉️ **Forever-post: envelopje GEBOUWD + getest; dorpsbussen GEBOUWD** — 37 rijen + Booty Bay live (ForeverCitySpots.lua,
+   blok "Village mailboxes", uit ronde B hoofdstuk 8; 37 GEMETEN met grep). Niet erin: de 24 met één bron (Hyjal 2482,
+   Zephras 2521, Riverglades 2548, Alterac 1416, Felwood alleen H, …). Ronde B: Hyjal-id 198 was FOUT (2482); Lakeshire
+   21.3,46.5 (Zygor in het Classic-kader). TESTLIJST "6 dec (post)" punt dorpsbussen. Oude kop hieronder:
+   **Forever-post: envelopje GEBOUWD, dorpsbussen OPEN** (Rob via Sparring 06-12, letterlijk: *"Kunnen wij in (doe ik
    nu in het fancy onderin links naast de gear) een envelopje krijgen? En als ik die aanklik, de link naar de
    dichtstbijzijnde brievenbus"*; *"ik kies ook B, ook dorpen"*). Code: ForeverVendors.lua (ForeverMailWaiting/Nearest/
    GoNearest/Slash), ForeverDoNow.lua (MailText links naast DurText; events UPDATE_PENDING_MAIL/MAIL_INBOX_UPDATE/

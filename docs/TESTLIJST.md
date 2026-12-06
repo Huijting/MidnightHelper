@@ -61,6 +61,9 @@ ronde B; nu kent MH de bussen in de hoofdsteden, Gadgetzan en Everlook.
   Crossroads te winnen.
 - [x] **Post opgehaald:** het envelopje is weg. ✅ Rob 6 dec, letterlijk: *"Ik heb mijn post opgehaald. Er zat allemaal
   geld in, dus daar was ik blij mee. Even kijken: het envelopje is inderdaad verdwenen, dus dat kan je ook afvinken."*
+- [ ] **Dorpsbussen (nieuw, `/reload`):** met post in The Barrens bij de Crossroads: de muis op het envelopje noemt nu
+  The Barrens met een korte afstand (de bus van Crossroads), niet meer Orgrimmar. Ook te zien zonder post met
+  `/mh mail test`. In Find → Mailbox staan nu ook de dorpen.
 - [ ] **In een gevecht, als geest, of in een dungeon:** geen envelopje.
 - [ ] **Zonder echte post:** `/mh mail test` toont het envelopje (zelfde knop en pijl); `/mh mail stop` haalt het weg.
   `/mh mail` zegt of het spel post meldt en welke bus het dichtst bij is.

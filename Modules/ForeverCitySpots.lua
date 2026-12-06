@@ -136,7 +136,7 @@ ns.FOREVER_CITY_SPOTS = {
 	{ kind = "bank", npc = 2625, name = "Viznik Goldgrubber", side = "both", map = 1434, x = 26.53, y = 76.57 }, -- Booty Bay (Stranglethorn Vale); Zygor Forever NPCData.lua + Wowhead Forever npc=2625; GEMETEN 2026-11-17; Wowhead agrees (medoid 26.6,76.4 of 2 pts)
 	{ kind = "bank", npc = 8123, name = "Rickle Goldgrubber", side = "both", map = 1434, x = 26.51, y = 76.46 }, -- Booty Bay (Stranglethorn Vale); Zygor Forever NPCData.lua + Wowhead Forever npc=8123; GEMETEN 2026-11-17; Wowhead agrees (medoid 26.4,76.4 of 2 pts)
 	{ kind = "inn", npc = 6807, name = "Innkeeper Skindle", side = "both", map = 1434, x = 27.03, y = 77.31, area = 35, town = "Booty Bay" }, -- Booty Bay (Stranglethorn Vale); Zygor Forever NPCData.lua + Wowhead Forever npc=6807; GEMETEN 2026-11-17; Wowhead agrees (medoid 27.0,77.2 of 1 pts)
-	-- ONE SOURCE: { kind = "mail", npc = nil, name = nil, side = "both", map = 1434, x = 26.70, y = 76.36 }, -- Booty Bay (Stranglethorn Vale); Zygor Forever _MailboxData (value); GEMETEN 2026-11-17; one source only, not taken as a live row
+	{ kind = "mail", npc = nil, name = nil, side = "both", map = 1434, x = 26.70, y = 76.36 }, -- Booty Bay (Stranglethorn Vale); Zygor Forever _MailboxData (value) + wowfdb 26.7,76.4 agrees; GEMETEN 2026-12-06 (DORPSBUSSEN_RONDE_B); 2 sources agree
 	-- Valanaar (Zephras Isle)
 	{ kind = "auction", npc = 257037, name = "Zelena Favorbreeze", side = "both", map = 2521, x = 57.80, y = 77.00 }, -- Valanaar (Zephras Isle); Zygor Forever NPCData.lua + Wowhead Forever npc=257037; GEMETEN 2026-11-17; Wowhead agrees (medoid 57.8,77.0 of 1 pts); wowfdb agrees (57.9,77.0); which auction house she opens (faction or neutral) is NOT measured
 	{ kind = "bank", npc = 257036, name = "Baelann Favorbreeze", side = "both", map = 2521, x = 57.60, y = 77.00 }, -- Valanaar (Zephras Isle); Zygor Forever NPCData.lua + Wowhead Forever npc=257036; GEMETEN 2026-11-17; Wowhead agrees (medoid 57.6,77.0 of 1 pts); wowfdb agrees (57.7,77.1)
@@ -167,6 +167,53 @@ ns.FOREVER_CITY_SPOTS = {
 	-- ONE SOURCE: { kind = "mail", npc = nil, name = nil, side = "A", map = 1416, x = 19.20, y = 73.70 }, -- Dalaran (Alterac Mountains); wowfdb.com (value); GEMETEN 2026-11-17; one source only, not taken as a live row; side AFGELEID from the city
 	-- ONE SOURCE: { kind = "mail", npc = nil, name = nil, side = "A", map = 1416, x = 20.70, y = 64.50 }, -- Dalaran (Alterac Mountains); wowfdb.com (value); GEMETEN 2026-11-17; one source only, not taken as a live row; side AFGELEID from the city
 	-- ONE SOURCE: { kind = "mail", npc = nil, name = nil, side = "A", map = 1416, x = 20.70, y = 65.70 }, -- Dalaran (Alterac Mountains); wowfdb.com (value); GEMETEN 2026-11-17; one source only, not taken as a live row; side AFGELEID from the city
+	-- Village mailboxes (kind "mail"), 6 Dec 2026. Rob via Sparring 06-12, letterlijk: "ik kies ook B, ook dorpen, want
+	-- we willen natuurlijk wel dat we wat dichterbij kunnen." Research: docs/forever/DORPSBUSSEN_RONDE_A_2026-12-06.md
+	-- (mh-research-a) + DORPSBUSSEN_RONDE_B_2026-12-06.md (mh-research, chapter 8 = this list). Same rule as the city
+	-- mailboxes: live only when 2+ sources agree. Z = Zygor Forever ZGV._MailboxData (the value), F = wowfdb.com zone map,
+	-- W = Wowhead Forever mailbox object; all GEMETEN 6 Dec 2026. uiMap ids GEMETEN in the Forever DB2 UiMap (71309).
+	-- side: Zygor's flag, checked against the faction tags of the NPCs around each box on wowfdb (tags GEMETEN, side
+	-- AFGELEID). The 24 one-source boxes (Hyjal 2482, Zephras Isle 2521, Riverglades 2548, Alterac/Dalaran 1416, Felwood,
+	-- Mulgore 33.8,21.9 …) are NOT here. Gadgetzan and Everlook are in the block above. 37 rows here + Booty Bay above.
+	-- The town names in the comments are labels (AFGELEID from the research tables); map, x, y and side are the data.
+	{ kind = "mail", side = "H", map = 1417, x = 73.85, y = 33.10 }, -- Arathi Highlands (Hammerfall); Z+F+W agree
+	{ kind = "mail", side = "H", map = 1418, x = 3.82, y = 47.29 }, -- Badlands (Kargath); Z+F+W agree
+	{ kind = "mail", side = "A", map = 1419, x = 64.05, y = 19.21 }, -- Blasted Lands (Nethergarde Keep); Z+F+W agree
+	{ kind = "mail", side = "A", map = 1426, x = 47.02, y = 52.58 }, -- Dun Morogh (Kharanos); Z+F+W agree
+	{ kind = "mail", side = "A", map = 1431, x = 73.72, y = 46.10 }, -- Duskwood (Darkshire); Z+F+W agree
+	{ kind = "mail", side = "A", map = 1429, x = 42.91, y = 65.51 }, -- Elwynn Forest (Goldshire); Z+F+W agree
+	{ kind = "mail", side = "both", map = 1423, x = 71.2, y = 48.9 }, -- Eastern Plaguelands (Light's Hope); F + W 181236 agree (no Zygor row; EPL has a different map frame in Forever, wowfdb is in it)
+	{ kind = "mail", side = "A", map = 1424, x = 50.41, y = 58.69 }, -- Hillsbrad Foothills (Southshore); Z+F+W agree; Zygor flag A
+	{ kind = "mail", side = "H", map = 1424, x = 62.37, y = 19.70 }, -- Hillsbrad Foothills (Tarren Mill); Z+F+W agree; Zygor flag H
+	{ kind = "mail", side = "A", map = 1432, x = 34.81, y = 47.73 }, -- Loch Modan (Thelsamar); Z+F+W agree
+	{ kind = "mail", side = "A", map = 1433, x = 21.3, y = 46.5 }, -- Redridge Mountains (Lakeshire); F + W 21.4-21.6 agree; Zygor 26.41 is the Classic map frame (Redridge moved 5.086 in Forever, GEMETEN by round B) = not used
+	{ kind = "mail", side = "H", map = 1421, x = 43.40, y = 41.52 }, -- Silverpine Forest (The Sepulcher); Z+F+W agree
+	{ kind = "mail", side = "H", map = 1434, x = 32.51, y = 28.65 }, -- Stranglethorn Vale (Grom'gol); Z+F+W agree
+	{ kind = "mail", side = "H", map = 1435, x = 45.44, y = 55.13 }, -- Swamp of Sorrows (Stonard); Z+F+W agree
+	{ kind = "mail", side = "A", map = 1425, x = 14.04, y = 45.70 }, -- The Hinterlands (Aerie Peak); Z+F+W agree; Zygor flag A
+	{ kind = "mail", side = "H", map = 1425, x = 78.84, y = 80.50 }, -- The Hinterlands (Revantusk Village); Z+F+W agree; Zygor flag H
+	{ kind = "mail", side = "H", map = 1420, x = 61.49, y = 53.07 }, -- Tirisfal Glades (Brill); Z+F+W agree
+	{ kind = "mail", side = "A", map = 1436, x = 53.10, y = 53.33 }, -- Westfall (Sentinel Hill); Z+F+W agree
+	{ kind = "mail", side = "A", map = 1437, x = 10.85, y = 59.72 }, -- Wetlands (Menethil Harbor); Z+F+W agree
+	{ kind = "mail", side = "A", map = 1440, x = 36.33, y = 50.22 }, -- Ashenvale (Astranaar); Z+F+W agree; Zygor flag A
+	{ kind = "mail", side = "H", map = 1440, x = 73.62, y = 60.88 }, -- Ashenvale (Splintertree Post); Z+F+W agree; Zygor flag H
+	{ kind = "mail", side = "A", map = 1439, x = 37.32, y = 43.73 }, -- Darkshore (Auberdine); Z+F+W agree
+	{ kind = "mail", side = "H", map = 1443, x = 24.78, y = 68.75 }, -- Desolace (Shadowprey Village); Z+F+W agree; Zygor flag H
+	{ kind = "mail", side = "A", map = 1443, x = 65.43, y = 6.80 }, -- Desolace (Nijel's Point); Z+F+W agree; Zygor flag A
+	{ kind = "mail", side = "H", map = 1411, x = 51.90, y = 42.15 }, -- Durotar (Razor Hill); Z+F+W agree
+	{ kind = "mail", side = "A", map = 1445, x = 65.96, y = 45.28 }, -- Dustwallow Marsh (Theramore); Z+F+W agree
+	{ kind = "mail", side = "A", map = 1444, x = 31.26, y = 43.80 }, -- Feralas (Feathermoon Stronghold); Z+F+W agree; Zygor flag A
+	{ kind = "mail", side = "H", map = 1444, x = 74.87, y = 44.00 }, -- Feralas (Camp Mojache); Z+F+W agree; Zygor flag H
+	{ kind = "mail", side = "H", map = 1412, x = 46.24, y = 63.50 }, -- Mulgore (Bloodhoof Village); Z+F+W agree (Zygor already in the Forever map frame)
+	{ kind = "mail", side = "both", map = 1451, x = 51.74, y = 37.96 }, -- Silithus (Cenarion Hold); Z+F+W agree
+	{ kind = "mail", side = "A", map = 1442, x = 36.01, y = 7.20 }, -- Stonetalon Mountains (Stonetalon Peak); Z+F+W agree; Zygor flag A
+	{ kind = "mail", side = "H", map = 1442, x = 48.00, y = 61.13 }, -- Stonetalon Mountains (Sun Rock Retreat); Z+F+W agree; Zygor flag H
+	{ kind = "mail", side = "A", map = 1438, x = 56.11, y = 58.42 }, -- Teldrassil (Dolanaar); Z+F+W agree
+	{ kind = "mail", side = "H", map = 1413, x = 52.02, y = 30.43 }, -- The Barrens (Crossroads); Z+F+W agree; Zygor flag H
+	{ kind = "mail", side = "both", map = 1413, x = 62.16, y = 39.18 }, -- The Barrens (Ratchet); Z+F+W agree
+	{ kind = "mail", side = "H", map = 1413, x = 45.07, y = 58.67 }, -- The Barrens (Camp Taurajo); Z+F+W agree; Zygor flag H
+	{ kind = "mail", side = "H", map = 1441, x = 45.85, y = 51.05 }, -- Thousand Needles (Freewind Post); Z+F+W agree
+
 	-- Every other inn (kind "inn"), 20 Nov 2026. Rob via sparring: "Zoek online uit waar dan overal herbergen zijn, onder
 	-- andere ook voor Richard." (= Ratchet). Two sources for EVERY row, GEMETEN 20 Nov 2026: Zygor Forever
 	-- Libs-Forever/LibRover-1.0/data_inns.lua (the value, per the coordinate rule: HandyNotes_WoWForever has no inns,

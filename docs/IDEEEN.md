@@ -26,7 +26,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Forever-post: envelopje in "Doe dit nu" + pijl naar de dichtstbijzijnde brievenbus (6 dec) — ✅ JA · envelop GEBOUWD 6 dec, dorpsbussen na ronde B
+### Forever-post: envelopje in "Doe dit nu" + pijl naar de dichtstbijzijnde brievenbus (6 dec) — ✅ JA · GEBOUWD 6 dec (envelop getest door Rob; 38 dorpsbussen erbij, wacht op test)
 - Rob via Sparring 06-12, letterlijk: *"Er staat post voor me klaar, in dit geval van de auction house. Kunnen wij in
   (doe ik nu in het fancy onderin links naast de gear) een envelopje krijgen? En als ik die aanklik, de link naar de
   dichtstbijzijnde brievenbus"* en *"Ja, ik bedoel: het scherm doet dit nu, en ik kies ook B, ook dorpen, want we willen
