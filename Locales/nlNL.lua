@@ -6068,6 +6068,7 @@ ns._mhLocales.nlNL = {
 	FCQ_EXTRA_ST_LATER_FMT = "Kan vanaf level %d.",
 	FCQ_EXTRA_ST_OFF = "Nog niet begonnen. Druk op Help me hiermee, of neem zelf de eerste quest aan.",
 	FCQ_EXTRA_NONE = "Nu geen extra's voor dit character.",
+	FCQ_CARD_EXTRA_HEAD_FMT = "Extra · vanaf level %d",
 	FCQ_SALVE_TIP_FMT = "Gebruik de zalf alleen als je NIET in gevecht bent: in een gevecht kost het een dosis maar telt het niet. %d doses, niet bij te vullen. Eén kwijt? Geef de quest op en haal hem opnieuw bij %s.",
 	FCQ_SALVE_LEFT_FMT = "Doses over: %d, nog nodig: %d.",
 	FCQ_SALVE_COMBAT = "Gebruik de zalf alleen als je NIET in gevecht bent: in een gevecht kost het een dosis maar telt het niet.",

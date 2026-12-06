@@ -2020,7 +2020,7 @@ do
 	local function Bag(faction, q, start, finish, plank)
 		-- optIn (6 Dec 2026, Rob via Sparring: "in 'doe dit nu' wordt het een beetje verplicht, en dat klopt niet" →
 		-- "optie A"): an extra. Never in "Do this now", never picked by the arrow by itself; only once you pressed "Help
-		-- me with this" on the Extras page (ns.db.fcqExtras[key]) or took its first quest yourself.
+		-- me with this" on the Extras page (per character: ExtraDB) or took its first quest yourself.
 		return { key = "sleepingbag", general = true, optIn = true, low = true, always = true, doneItem = 211527,
 			nameItem = 211527, extraBody = "FCQ_SB_BODY",
 			nameFallback = "Cozy Sleeping Bag", level = 14, faction = faction, quests = {
@@ -3472,18 +3472,50 @@ end
 
 --- 6 Dec 2026 (the Extras page): is this opt-in extra switched on? Chosen with "Help me with this", or a quest of it
 --- taken / done by the player. @return on, why
+--- 6 Dec 2026 (Rob, level-14 Shaman: "Ik krijg onverwachts deze meldingen tussendoor"; Sparring GEMETEN: the old
+--- ns.db.fcqExtras was ACCOUNT-wide, so "Help me with this" on one character switched it on for all): per character
+--- now, ns.db.fcqExtrasChar[<player GUID>][key]. The old account flag is thrown away, not copied to every character.
+--- @return the table for this character (create = make it), or nil
+local function ExtraDB(create)
+	if type(ns.db) ~= "table" then
+		return nil
+	end
+	if ns.db.fcqExtras ~= nil then
+		ns.db.fcqExtras = nil
+		ns.db.fcqExtrasOldDropped = true
+	end
+	local name = UnitName and UnitName("player") or "?"
+	local realm = GetRealmName and GetRealmName() or "?"
+	local key = ns.ForeverCharKey and ns.ForeverCharKey("fcqExtras", tostring(name) .. "-" .. tostring(realm), nil,
+		{ copy = false }) or (tostring(name) .. "-" .. tostring(realm))
+	local all = type(ns.db.fcqExtrasChar) == "table" and ns.db.fcqExtrasChar or nil
+	if not all and create then
+		all = {}
+		ns.db.fcqExtrasChar = all
+	end
+	if not all then
+		return nil
+	end
+	if type(all[key]) ~= "table" and create then
+		all[key] = {}
+	end
+	return type(all[key]) == "table" and all[key] or nil
+end
+
 local function ExtraOn(c)
 	if not c.optIn then
 		return true, "not an extra"
 	end
-	local db = type(ns.db) == "table" and ns.db.fcqExtras
+	local db = ExtraDB(false)
 	if type(db) == "table" and db[c.key] then
-		return true, "chosen on the Extras page (Help me with this)"
+		return true, "chosen on THIS character's Extras page (Help me with this)"
 	end
 	if Started(c) then
 		return true, "you took a quest of it yourself"
 	end
-	return false, "an extra, not started: only on the Extras page until you press Help me with this or take its first quest"
+	return false, "an extra, not started on this character: only on the Extras page until you press Help me with this"
+		.. " or take its first quest" .. ((type(ns.db) == "table" and ns.db.fcqExtrasOldDropped)
+		and " (the old account-wide switch was thrown away on 6 Dec)" or "")
 end
 
 --- withExtras: also the extras you switched on (the card and the arrow); "Do this now" never shows extras.
@@ -3600,6 +3632,7 @@ local function CardData()
 		way = p and ns.ForeverWayLine and ns.ForeverWayLine(p.m, p.x, p.y) or nil,
 		note = note,
 		item = s.item, need = s.need,
+		extra = c.optIn and c.key or nil, -- 6 Dec 2026: an opt-in extra (its own head; comes up only when asked)
 	}
 end
 
@@ -3937,7 +3970,7 @@ function ns.ForeverClassQuestSlash(arg)
 		-- 6 Dec 2026 (Cozy Sleeping Bag): what the sources do not agree on, said here instead of guessed
 		if c.general then
 			local on, onWhy = ExtraOn(c)
-			print(("    extra switched on: %s (%s); never in Do this now"):format(tostring(on), onWhy))
+			print(("    extra switched on for this character: %s (%s); never in Do this now"):format(tostring(on), onWhy))
 			print(("    for every class; reward item %d in your bags: %s; fireworks: %s"):format(c.doneItem or 0,
 				tostring(c.doneItem and HaveItem(c.doneItem)), tostring(ns._fcqGeneralFireworks or "last quest not handed in this session")))
 			print("    NOT SURE: step 1 ends at Burned-Out Remains (Polestar, QuestieDB) or Nailed Plank 424010 (Zygor, Horde);"
@@ -4042,7 +4075,7 @@ end
 -- sleeping bag, zodat dat ergens een soort iets apart wordt. Want hierbij, 'doe dit nu', wordt het een beetje verplicht,
 -- en dat klopt niet. Mensen moeten ook verteld worden: hé, je kan een sleeping bag krijgen, je moet dan dit en zus en
 -- zo doen" → "Ik kies voor optie A". Every optional chain of CHAINS.ALL for your faction, with what you get and what to
--- do; "Help me with this" switches it on (ns.db.fcqExtras[key]) and points the arrow at its step.
+-- do; "Help me with this" switches it on for this character (ExtraDB) and points the arrow at its step.
 --------------------------------------------------------------------------------
 local function ExtraBody(c)
 	if not c.extraBody then
@@ -4135,6 +4168,10 @@ local CQW_W, CQW_ICON, CQW_LEFT = 340, 40, 62
 local cqw
 local cqwWhy = "not looked yet"
 local cqwClosedFor -- the id of the step the player closed the window on
+-- 6 Dec 2026 (Rob: "ineens stond hij weer in beeld"): an extra's card only comes UP after "Help me with this" or when
+-- you take or hand in one of its quests yourself (extraWake = why); never on login, a zone or a quest-log refresh. A
+-- card that is up already keeps following its steps.
+local extraWake
 
 function ns.IsForeverCQWindowOn()
 	return not (type(ns.db) == "table" and ns.db.foreverCQWindow == false)
@@ -4308,10 +4345,21 @@ CQWUpdate = function()
 	if cqwClosedFor == d.id then
 		return CQWHide("you closed it on this step; it comes back with the next one")
 	end
+	if d.extra then
+		local up = cqw and cqw:IsShown() and cqw.extraKey == d.extra
+		if not up and not extraWake then
+			return CQWHide("an extra (" .. d.extra .. "): its card only comes up after Help me with this, or when you"
+				.. " take or hand in one of its quests yourself")
+		end
+	end
+	extraWake = nil
 	cqwClosedFor = nil
 	local f = CQWBuild()
+	f.extraKey = d.extra
 	-- The class name as the client says it; capitals only for plain ASCII (the small-caps font does the rest).
-	local head = ("%s · %s"):format((UnitClass("player")) or "", ns:L("FOV_LEVEL_FMT"):format(d.level))
+	-- 6 Dec 2026: an extra is for every class, so "Extra · from level 14" instead of "Shaman · level 14" (Sparring)
+	local head = d.extra and ns:L("FCQ_CARD_EXTRA_HEAD_FMT"):format(d.level)
+		or ("%s · %s"):format((UnitClass("player")) or "", ns:L("FOV_LEVEL_FMT"):format(d.level))
 	if not head:gsub("·", ""):find("[\128-\255]") then
 		head = head:upper()
 	end
@@ -4352,7 +4400,7 @@ do
 		"PLAYER_REGEN_ENABLED" }) do
 		pcall(ev.RegisterEvent, ev, e)
 	end
-	ev:SetScript("OnEvent", function(_, event, questID)
+	ev:SetScript("OnEvent", function(_, event, questID, arg2)
 		if event == "PLAYER_LEVEL_UP" and ns.IsCalm and ns.WhenCalm and not ns.IsCalm() then
 			ns._fcqLevelHold = true
 			ns.WhenCalm("classquest card", function()
@@ -4362,6 +4410,30 @@ do
 		end
 		-- 6 Dec 2026 (Sparring's plan for the Cozy Sleeping Bag, point 3): the last quest of a general chain handed in =
 		-- fireworks, through the level-up door (its switch, its wait for the end of a fight).
+		-- 6 Dec 2026: you took or handed in a quest of a switched-on extra yourself → its card may come up (after a fight
+		-- or an instance, through Calm.lua). Login, zones and quest-log refreshes never wake it.
+		-- QUEST_ACCEPTED: retail passes the questID first, older clients (logIndex, questID) — as ResetRoutine reads it
+		local qid = event == "QUEST_ACCEPTED" and (type(arg2) == "number" and arg2 or questID) or questID
+		if (event == "QUEST_ACCEPTED" or event == "QUEST_TURNED_IN") and type(qid) == "number" then
+			for _, c in ipairs(MyChains()) do
+				if c.optIn then
+					for _, e in ipairs(c.quests) do
+						if e.q == qid or e.alt == qid then
+							local why = ("you %s quest %d of %s"):format(event == "QUEST_ACCEPTED" and "took" or "handed in",
+								qid, tostring(c.key))
+							if ns.IsCalm and ns.WhenCalm and not ns.IsCalm() then
+								ns.WhenCalm("extra card", function()
+									extraWake = why
+									CQWUpdate()
+								end, "extra card")
+							else
+								extraWake = why
+							end
+						end
+					end
+				end
+			end
+		end
 		if event == "QUEST_TURNED_IN" and type(questID) == "number" then
 			for _, c in ipairs(CHAINS.ALL or {}) do
 				local lastQ = c.quests[#c.quests]
@@ -4388,11 +4460,12 @@ end
 function ns.ForeverExtraStart(key)
 	for _, c in ipairs(MyChains()) do
 		if c.optIn and c.key == key then
-			if type(ns.db) == "table" then
-				ns.db.fcqExtras = type(ns.db.fcqExtras) == "table" and ns.db.fcqExtras or {}
-				ns.db.fcqExtras[key] = true
+			local db = ExtraDB(true)
+			if db then
+				db[key] = true
 			end
 			cqwClosedFor = nil
+			extraWake = "you pressed Help me with this"
 			pcall(CQWUpdate)
 			local s = Step(c)
 			if not s then

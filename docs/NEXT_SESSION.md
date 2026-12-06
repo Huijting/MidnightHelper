@@ -17,6 +17,18 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 6 dec (Bouwchat 06-12) — de stand
 
+SB. 🛏️ **Slaapzak-kaartje sprong ongevraagd in beeld — GEREPAREERD door Bouwchat 06-12 (5), wacht op test** (taak van
+   Sparring; Rob, letterlijk: *"Ik krijg onverwachts deze meldingen tussendoor … ineens stond hij weer in beeld."*).
+   Oorzaak GEMETEN door Sparring in de account-SavedVariables: `fcqExtras = { sleepingbag = true }` gold voor het hele
+   account. Nu `ExtraDB()` in `Modules/ForeverClassQuests.lua`: `ns.db.fcqExtrasChar[<player GUID via ns.ForeverCharKey,
+   copy=false>][key]`; de oude `ns.db.fcqExtras` wordt weggegooid (`fcqExtrasOldDropped`), niet overgezet. Kaartje voor
+   een extra (`d.extra` uit CardData) komt alleen op met `extraWake`: "Help me with this" (ForeverExtraStart) of
+   QUEST_ACCEPTED/QUEST_TURNED_IN van een quest van die keten (via ns.WhenCalm; QUEST_ACCEPTED leest `arg2 or questID`
+   zoals ResetRoutine). Al open = blijft volgen. Kop `FCQ_CARD_EXTRA_HEAD_FMT` (7 talen, door ons vertaald).
+   `/mh classquest`: "extra switched on for this character: … (waarom)" + de kaartregel zegt waarom hij wegbleef.
+   Gemeld, NIET veranderd: de class-quest-kaartjes zelf komen wél ongevraagd op (login, zone, questlog-ververs), zo
+   ontworpen; Escape-dicht komt terug bij de volgende quest-update. Checks: fcq_check OK, luac OK, drift 3 oude, lint.
+
 SH. 🌩️ **Forever Shaman: Earth Shock vs Flame Shock in de class-teksten — GEBOUWD door Bouwchat 06-12 (5), wacht op test**
    (TESTLIJST "6 dec (shaman shocks)", IDEEEN bovenaan; `/reload`). Wat er nu staat (GEMETEN in de class_check-dump):
    Enhancement-rij 1 vijand = Searing Totem → Lightning Bolt → Flame Shock (Earth Shock geen stap meer, ook niet `step`);

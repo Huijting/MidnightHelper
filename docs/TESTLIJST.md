@@ -35,6 +35,22 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 6 dec (slaapzak-kaartje) — FOREVER: het slaapzak-kaartje springt niet meer ongevraagd in beeld (`/reload`)
+
+Rob (level-14 Shaman), letterlijk: *"Ik krijg onverwachts deze meldingen tussendoor. Zie je dat ik eigenlijk niet precies
+weet wanneer die kwam, maar ineens stond hij weer in beeld."* Oorzaak (Sparring GEMETEN in de SavedVariables): het
+"aan"-vinkje gold voor je hele account. Buiten het spel: fcq_check OK, luac OK. NIET in het spel gezien.
+- [ ] **Na `/reload` op een character waar je niets met de slaapzak deed:** het kaartje komt NIET. `/mh classquest` zegt
+  bij Cozy Sleeping Bag "extra switched on for this character: false (…)" en onderaan "small step window: … an extra
+  (sleepingbag): its card only comes up after Help me with this …".
+- [ ] **Inloggen, andere zone, quest aannemen van iets anders:** het slaapzak-kaartje komt niet uit zichzelf.
+- [ ] **Overzicht → Your class → Extras → "Help me with this":** nu komt het kaartje wel. Bovenaan staat "EXTRA · FROM
+  LEVEL 14" (niet meer "SHAMAN · LEVEL 14").
+- [ ] **Zelf een quest van de slaapzak aannemen of inleveren:** het kaartje komt (in een gevecht of dungeon pas daarna).
+- [ ] **Kaartje met Escape weg:** het komt pas terug bij de volgende slaapzak-quest of als je weer op de knop drukt.
+- [ ] **Een ander character:** moet zelf op "Help me with this" drukken; het vinkje van je Shaman geldt daar niet meer.
+  (Het oude account-vinkje is weggegooid; ook je Shaman moet één keer opnieuw drukken, tenzij hij de quest al heeft.)
+
 ## 6 dec (shaman shocks) — FOREVER: Shaman Flame Shock in de rij, Earth Shock om te onderbreken (`/reload`; punt SH)
 
 Rob via Sparring, letterlijk: *"Ik heb meer het idee dat Earth Shock een interrupt meer is dan iets wat je erop doet"*, en
@@ -85,6 +101,8 @@ Alliance in Westfall. Buiten het spel getest (scratch fcqsb 16/16; fcq_check 0 f
 - [ ] **Druk op "Help me with this":** de pijl gaat naar het eerste ding (Horde: The Barrens 46.4, 73.9; Alliance: Westfall
   37.4, 50.7) en het losse kaartje verschijnt ("For every class · reward: Cozy Sleeping Bag"). De knop heet nu "Show the way".
 - [ ] **Zonder de knop, maar zelf de eerste quest aangenomen:** het kaartje komt ook (de slaapzak staat dan "aan").
+  (6 dec later: kop "EXTRA · FROM LEVEL 14", en het kaartje komt alleen op dat moment, niet bij elke login; zie
+  "slaapzak-kaartje".)
 - [ ] **Na elke stap:** het kaartje wijst naar het volgende ding; na "Wijs de weg" loopt de pijl vanzelf mee.
 - [ ] **Stap 1 inleveren:** klik je op Burned-Out Remains of op een Nailed Plank? (De bronnen zijn het oneens; ze liggen
   op dezelfde plek.) Zeg welke het was, dan zetten we de goede naam erin. `/mh classquest` zegt hetzelfde bij "NOT SURE".

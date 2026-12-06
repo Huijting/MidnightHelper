@@ -2634,6 +2634,7 @@ for k, v in pairs({
 	FCQ_EXTRA_ST_LATER_FMT = "Möglich ab Stufe %d.",
 	FCQ_EXTRA_ST_OFF = "Noch nicht begonnen. Drück auf Hilf mir dabei oder nimm die erste Quest selbst an.",
 	FCQ_EXTRA_NONE = "Für diesen Charakter gibt es gerade keine Extras.",
+	FCQ_CARD_EXTRA_HEAD_FMT = "Extra · ab Stufe %d",
 }) do
 	if t[k] == nil or (en and t[k] == en[k]) then
 		t[k] = v

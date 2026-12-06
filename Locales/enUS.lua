@@ -8251,6 +8251,8 @@ ns._mhLocales.enUS = {
 	FCQ_EXTRA_ST_LATER_FMT = "Possible from level %d.",
 	FCQ_EXTRA_ST_OFF = "Not started. Press Help me with this, or take the first quest yourself.",
 	FCQ_EXTRA_NONE = "No extras for this character right now.",
+	-- 6 Dec 2026: the small card's head for an extra (every class)
+	FCQ_CARD_EXTRA_HEAD_FMT = "Extra · from level %d",
 	FCQ_SALVE_TIP_FMT = "Use the salve only when you are NOT in combat: in combat it uses a dose but does not count. %d doses, no refill. Lost one? Abandon the quest and take it again from %s.",
 	FCQ_SALVE_LEFT_FMT = "Doses left: %d, still needed: %d.",
 	FCQ_SALVE_COMBAT = "Use the salve only when you are NOT in combat: in combat it uses a dose but does not count.",

@@ -46,6 +46,10 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   open; al open = blijft), "You are 90" (Midnight). TESTLIJST "6 dec (rust bij level-up)".
 
 ### Forever: questketen Cozy Sleeping Bag, voor elke class (idee van Samtat, Discord #suggestions, 6 dec) — ✅ JA · GEBOUWD 6 dec, wacht op test
+- FOUT-REPARATIE 6 dec (Bouwchat 06-12 (5), taak van Sparring): Rob, letterlijk: *"Ik krijg onverwachts deze meldingen
+  tussendoor. … ineens stond hij weer in beeld."* "Aan" geldt nu per character (oude account-vlag weggegooid); het
+  kaartje komt alleen na "Help me with this" of als je zelf een slaapzak-quest aanneemt/inlevert; kop "EXTRA · FROM
+  LEVEL 14". TESTLIJST "6 dec (slaapzak-kaartje)".
 - Rob via Sparring 06-12, letterlijk: *"Ja slaapzak"*. Idee van Samtat (Discord #suggestions).
 - GEBOUWD 6 dec (Bouwchat 06-12 (4)) in de ForeverClassQuests-motor: `CHAINS.ALL` (voor elke class), H 79007 / A 79008 →
   79192 → 79980 → 79974 → 79975 → 79976, vanaf level 14. Tip in "Doe dit nu" (laag) tot je begint, daarna het kaartje;

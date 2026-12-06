@@ -2660,6 +2660,7 @@ for k, v in pairs({
 	FCQ_EXTRA_ST_LATER_FMT = "Доступно с %d-го уровня.",
 	FCQ_EXTRA_ST_OFF = "Не начато. Нажмите «Помогите мне с этим» или возьмите первое задание сами.",
 	FCQ_EXTRA_NONE = "Сейчас для этого персонажа нет дополнительного.",
+	FCQ_CARD_EXTRA_HEAD_FMT = "Дополнительно · с уровня %d",
 }) do
 	if t[k] == nil then
 		t[k] = v
