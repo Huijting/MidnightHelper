@@ -2746,3 +2746,65 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
                  `Forever*.lua`. grep `step %d of %d` in enUS: alleen MOUNTRUN/TRAVEL/PGUIDE, geen questketen.
                  Uitkomst: bestaat niet voor Forever.
 - Rob zegt:      (open)
+
+- [2026-12-06] 💡 **Ideeënbus** — 2 voorstellen; gelezen: CurseForge-reacties (API via Exa, nieuwste 7 okt: niets
+  binnen 14 dagen), GitHub-issues Huijting/MidnightHelper (0 sinds 22 nov; nieuwste issue is van 8 aug), Wowhead Blue
+  Tracker (Forever-hotfixes 1, 3 en 4 dec; Midnight-hotfixes 2 en 4 dec), Blizzard-forum New Player Help (lijst t/m
+  2 dec: geen bruikbare vraag), gidspagina's over Forever-world-buffs (25-30 nov, alleen als kandidaat-data). Geen
+  Reddit-pagina zelf geopend; de zoekronde gaf alleen forum- en gidspagina's. Afgevallen na meting: Onyxia-attunement
+  (Drakefire Amulet staat al in `ForeverDungeonQuestsData.lua:530` en `FWIW_RAIDS_B`).
+
+### Forever: "world buff komt eraan — blijf staan" bij de roep van de Herald/Crier
+- Voor wie:      allebei (nieuweling weet niet dat de roep een gratis buff van een uur betekent; veteraan wil hem niet
+                 missen door net weg te vliegen of een loading screen in te gaan)
+- Moment:        als een Herald of Thrall / Stormwind Crier roept dat Rend (en na 9 dec Onyxia) verslagen is, terwijl
+                 je in Orgrimmar, de Crossroads, Razor Hill, Stormwind, Goldshire, Redridge of Sentinel Hill staat
+- Spel:          Forever
+- Bron:          Blizzard, WoW: Forever Hotfixes 3 dec 2026,
+                 https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-4-2026 (3 dec 2026):
+                 "A Stormwind Crier now informs players that great heroes of the Alliance have slain Rend Blackhand …
+                 as Major Mattingly prepares to deliver news about a certain black dragon's demise." Zelfde pagina,
+                 23 nov: world buffs vallen niet meer af bij een zonewissel, wél bij het betreden van een raid.
+                 Onyxia's Lair opent 9 dec (al in `FWIW_RAIDS_B`).
+- Bouwt op:      "Do this now" (`Modules/ForeverDoNow.lua`) voor de regel; `Modules/EventSniffer.lua` luistert al naar
+                 CHAT_MSG_MONSTER_YELL (alleen als diagnose); de uitleg "wat is een world buff" kan in de Forever-zoekbalk
+                 naast `FWIW_TRIBUTE_*` (`Locales/enUS.lua:6598`)
+- Data:          nog te meten: NPC-id's van Herald of Thrall en Stormwind Crier, de spell-id's van Warchief's Blessing,
+                 Might of Stormwind en Rallying Cry (wago wowf), en de roep-tekst per taal (of beter: herkennen op
+                 NPC-GUID in plaats van tekst). De bufflijst op gidssites is kandidaat, geen meting.
+- Vindbaar:      vanzelf: één regel in "Do this now" / chat op het moment van de roep ("Might of Stormwind lands in a few
+                 seconds — stay in town, don't zone"); `/mh worldbuff` zegt welke roep gezien is en waarom wel/niet gemeld
+- Werk:          klein
+- Site:          ja, als het uit is
+- Bestaat al?:   grep `world ?buff|Rallying Cry|Warchief's Blessing|Dragonslayer|Songflower|Dire Maul Tribute|Fengus|Slip'kik`
+                 in `Modules/`, `Locales/enUS.lua`, `docs/IDEEEN.md`: positieve controle "Fengus"/"Slip'kik" gevonden
+                 (`ForeverDungeonGuideData.lua:1338-1345`, `FWIW_TRIBUTE_K`), "Rallying Cry" alleen als retail-warriorspell;
+                 "world buff" en "Warchief's Blessing" nul keer. grep `MONSTER_YELL` in `Modules/`: alleen
+                 `EventSniffer.lua:47`. Uitkomst: bestaat niet.
+- Rob zegt:      (open)
+
+### Midnight: reservekopie van je toetsen en macro's (na Blizzards verlies-bug)
+- Voor wie:      allebei (iedereen die ooit toetsen en macro's heeft ingesteld; de nieuweling heeft er het meest last van
+                 omdat die niet weet hoe het was)
+- Moment:        bij inloggen, als MH ziet dat het aantal macro's of toetsbindingen ineens veel lager is dan bij de vorige
+                 login op dit character ("je hebt 0 macro's, vorige keer 14 — terugzetten?")
+- Spel:          Midnight (de code zou ook in Forever werken)
+- Bron:          Blizzard, Hotfixes 4 dec 2026,
+                 https://www.wowhead.com/blue-tracker/news/us/hotfixes-december-4-2026-world-of-warcraft-blizzard-news-24315749
+                 (4 dec 2026): "Fixed an issue that could cause the loss of macros, UI settings, or keybinds. Developers'
+                 notes: We're continuing to dig into whether previously lost settings can be restored."
+- Bouwt op:      `Modules/KeyBlock.lua` (maakt al een snapshot van toetsen via GetBindingAction, r. 1358-1369, en zet die
+                 terug bij `/mh block undo` — maar alleen voor de toetsen die het blok zelf aanraakt)
+- Data:          nog te meten: of GetBinding/GetMacroInfo bij inloggen al gevuld zijn (account-data laadt soms later),
+                 of terugzetten via SetBinding/SaveBindings en CreateMacro buiten combat schoon werkt, en of de
+                 SavedVariables van MH zelf zo'n verlies overleven (AFGELEID: ze staan lokaal, de verloren data komt van
+                 de server — niet gemeten)
+- Vindbaar:      vanzelf: een melding bij inloggen alleen als er een grote daling is, met een knop "terugzetten";
+                 `/mh backup` laat zien wat er bewaard is en wanneer
+- Werk:          middel
+- Site:          ja, als het uit is
+- Bestaat al?:   grep `GetBinding|SaveBindings|SetBinding|CreateMacro|GetMacroInfo` in `Modules/`: positieve controle
+                 gevonden (`KeyBlock.lua:536-540, 689-690, 1369`; `ForeverSmartBuff.lua:126-133`), maar alleen voor eigen
+                 wijzigingen. grep `backup|snapshot` in `Modules/*.lua`: alleen `accountSnapshot` (valuta/weekoverzicht).
+                 Uitkomst: een algemene reservekopie van toetsen en macro's bestaat niet.
+- Rob zegt:      (open)
