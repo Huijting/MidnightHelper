@@ -29,8 +29,9 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 ---
 
 ## 6 dec 2026 — RELEASE 5.18.1 (Forever: vluchten, gebied-tip, gear-tip, spell-tooltips, rare-knop, Hearthstone; fout in een gevecht weg)
-- Tag + commit:   v5.18.1 / de release-commit "Release 5.18.1"
-- Status:         getagd
+- Tag + commit:   v5.18.1 / 8dec061, run 47643332993 groen
+- Status:         staat op CurseForge (GEMETEN, CF-API 6 dec): 10082742 MidnightHelper-v5.18.1.zip (12.0.7-12.1.7),
+                  10082771 MidnightHelper-v5.18.1-forever.zip (1.60.1), beide status 4 (goedgekeurd), release
 - Mag op de site: ja zodra "staat op CurseForge" (Rob via Sparring 06-12: "go voor 5.18.1"). Nieuws:
                   `docs/CURSEFORGE_5.18.1.md` (= `RELEASE_NOTES.md`). Cijferstrook: versie 5.18.1, datum 6 dec 2026.
                   Forever: herstart nodig; Midnight: /reload.
@@ -42,7 +43,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 6 dec 2026 — Forever: aftelklok tijdens een vlucht + vliegtijd op de vliegkaart
 - Tag + commit:   v5.18.1 (in de release hierboven)
-- Status:         getagd
+- Status:         staat op CurseForge
 - Mag op de site: ja zodra 5.18.1 "staat op CurseForge"
 - Speler ziet:    tijdens een vlucht een klein paneel dat aftelt tot de landing, met een balkje; op de vliegkaart de
                   vliegtijd in de tooltip van een vliegpunt. Eerst een schatting (~), na één keer vliegen de echte tijd.

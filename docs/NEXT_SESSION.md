@@ -30,8 +30,8 @@ D2. 💀 **Fout-reparatie: geen "doe iets"-meldingen als je dood/geest bent** (R
 R. 🚀 **RELEASE 5.18.1** (Rob via Sparring 06-12, letterlijk: *"go voor 5.18.1"*). Alles van v5.18.0 t/m dd4da20 + de
    release-commit: vluchten (F), gebied-tip (A), gear-tip (B/C), secret-tooltip-fix (E), How you play-tooltips en
    rare-knop/Hearthstone (5 dec). In-game CHANGELOG_5181_1-5; RELEASE_NOTES = docs/CURSEFORGE_5.18.1.md (byte-gelijk,
-   GEMETEN). class_check 0 FOUT, gather-seed 115 plekken. Forever herstart, Midnight /reload. Tag v5.18.1: zie de regel
-   hieronder voor run en CurseForge zodra nagemeten.
+   GEMETEN). class_check 0 FOUT, gather-seed 115 plekken. Forever herstart, Midnight /reload. Tag v5.18.1 op 8dec061,
+   run 47643332993 groen; staat op CurseForge (GEMETEN, CF-API): 10082742 (Midnight) + 10082771 (Forever), status 4.
 F. ✈️ **Forever-vluchten GEBOUWD** (Bouwchat 06-12 (2); Rob via Sparring 06-12, letterlijk: *"1, 2 ,3 ja , 4 nee"*).
   Nieuw `Modules/ForeverFlightTimer.lua` (alleen Forever-toc → HERSTART): aftelpaneel tijdens een vlucht, vliegtijd in
   de vliegpunt-tooltip, `/mh flighttimer [test|stop]`, schakelaar FFLY_SW (Quiet helpers). ForeverTravel.lua:
