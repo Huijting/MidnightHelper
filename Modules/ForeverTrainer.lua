@@ -2039,6 +2039,13 @@ end
 -- Level-up: wait a moment (the new level settles), never pop up in combat.
 local pendingLevel
 local function OnLevel(level)
+	-- 6 Dec 2026: a fight began in the 2 s after the ding, or you are in an instance: wait again (Calm.lua)
+	if ns.IsCalm and ns.WhenCalm and not ns.IsCalm() then
+		ns.WhenCalm("trainer", function()
+			OnLevel(level)
+		end, ("level %s: trainer page"):format(tostring(level)))
+		return
+	end
 	if InCombatLockdown and InCombatLockdown() then
 		pendingLevel = level -- fought straight after the ding: PLAYER_REGEN_ENABLED tries again
 		return
@@ -2080,11 +2087,30 @@ ev:RegisterEvent("PLAYER_REGEN_ENABLED")
 ev:SetScript("OnEvent", function(_, event, level)
 	if event == "PLAYER_LEVEL_UP" then
 		pendingLevel = tonumber(level) or UnitLevel("player")
+		-- 6 Dec 2026 (Samtat on Discord, Rob: "doe maar A"): in a fight or an instance the line and the trainer page wait
+		-- until both are over (Calm.lua), once, for the newest level.
+		if ns.WhenCalm then
+			local function Go()
+				local lv = pendingLevel
+				pendingLevel = nil
+				if lv then
+					OnLevel(lv)
+				end
+			end
+			ns.WhenCalm("trainer", function()
+				if C_Timer and C_Timer.After then
+					C_Timer.After(2, Go)
+				else
+					Go()
+				end
+			end, ("level %s: trainer page"):format(tostring(pendingLevel)))
+			return
+		end
 		if InCombatLockdown and InCombatLockdown() then
 			return
 		end
-	elseif not pendingLevel then
-		return
+	elseif not pendingLevel or ns.WhenCalm then
+		return -- with Calm.lua the wait is there; PLAYER_REGEN_ENABLED is only the fallback without it
 	end
 	local lv = pendingLevel
 	pendingLevel = nil

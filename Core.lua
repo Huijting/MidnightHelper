@@ -1769,6 +1769,14 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		return
 	end
 
+	-- /mh calm — what waits for the end of a fight / instance before it shows (Calm.lua, 6 Dec 2026).
+	if msg == "calm" then
+		if ns.CalmSlash then
+			ns.CalmSlash()
+		end
+		return
+	end
+
 	-- /mh maxlevel [popup] — the "you reached the top level" popup (MaxLevelWelcome.lua, retail, 16 Nov 2026).
 	if msg == "maxlevel" or msg == "maxlevel popup" then
 		if ns.HandleMaxLevelCommand then

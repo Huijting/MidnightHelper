@@ -4227,6 +4227,11 @@ CQWUpdate = function()
 	if not ns.IsForeverCQWindowOn() then
 		return CQWHide("switched off (Quiet helpers)")
 	end
+	-- 6 Dec 2026 (Samtat on Discord, Rob: "doe maar A"): a level-up in a fight or an instance does not bring the card UP;
+	-- it comes once you are out of both (Calm.lua). A card that is up already stays.
+	if ns._fcqLevelHold and not (cqw and cqw:IsShown()) then
+		return CQWHide("a level-up came in a fight or an instance: the card comes once you are out of both (/mh calm)")
+	end
 	local ok, d = pcall(CardData)
 	if not ok or not d then
 		return CQWHide(ok and "no class quest step right now" or ("error: " .. tostring(d)))
@@ -4279,6 +4284,13 @@ do
 		pcall(ev.RegisterEvent, ev, e)
 	end
 	ev:SetScript("OnEvent", function(_, event, questID)
+		if event == "PLAYER_LEVEL_UP" and ns.IsCalm and ns.WhenCalm and not ns.IsCalm() then
+			ns._fcqLevelHold = true
+			ns.WhenCalm("classquest card", function()
+				ns._fcqLevelHold = nil
+				CQWUpdate()
+			end, "class quest card")
+		end
 		-- 6 Dec 2026 (Sparring's plan for the Cozy Sleeping Bag, point 3): the last quest of a general chain handed in =
 		-- fireworks, through the level-up door (its switch, its wait for the end of a fight).
 		if event == "QUEST_TURNED_IN" and type(questID) == "number" then

@@ -26,6 +26,14 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Geen pop-ups bij een level-up in een gevecht of dungeon (idee van Samtat, Discord #suggestions, 6 dec) — ✅ JA (A) · GEBOUWD 6 dec, wacht op test
+- Samtat: *"When in combat or in dungeons get lvl, i hope, that midnight helper do not make any pop up on screen, it's
+  bit annoying."* Rob via Sparring 06-12, letterlijk: *"doe maar A"* (A = wachten tot uit gevecht én uit de instance,
+  dan één keer, nieuwste stand; chatregels mogen blijven).
+- GEBOUWD 6 dec (Bouwchat 06-12 (4)): nieuw `Modules/Calm.lua` (beide toc's): `ns.WhenCalm(key, fn, why)`, `ns.IsCalm()`,
+  `/mh calm`. Erdoor: vuurwerk (ook de slaapzak), trainer-pagina (Forever), "Doe dit nu" en class-quest-kaartje (gaan niet
+  open; al open = blijft), "You are 90" (Midnight). TESTLIJST "6 dec (rust bij level-up)".
+
 ### Forever: questketen Cozy Sleeping Bag, voor elke class (idee van Samtat, Discord #suggestions, 6 dec) — ✅ JA · GEBOUWD 6 dec, wacht op test
 - Rob via Sparring 06-12, letterlijk: *"Ja slaapzak"*. Idee van Samtat (Discord #suggestions).
 - GEBOUWD 6 dec (Bouwchat 06-12 (4)) in de ForeverClassQuests-motor: `CHAINS.ALL` (voor elke class), H 79007 / A 79008 →
@@ -34,7 +42,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   Objectnamen per taal uit `docs/forever/SLAAPZAK_OBJNAMEN_2026-12-06.md`. Twijfel (eindobject stap 1, zone van 415106)
   staat in `/mh classquest`. TESTLIJST "6 dec (slaapzak)".
 
-### Forever-post: envelopje in "Doe dit nu" + pijl naar de dichtstbijzijnde brievenbus (6 dec) — ✅ JA · GEBOUWD 6 dec (envelop getest door Rob; 38 dorpsbussen erbij, wacht op test)
+### Forever-post: envelopje in "Doe dit nu" + pijl naar de dichtstbijzijnde brievenbus (6 dec) — ✅ JA · GEBOUWD 6 dec (envelop getest door Rob; dorpsbussen GETEST 6 dec: Crossroads, Rob via Sparring)
 - Rob via Sparring 06-12, letterlijk: *"Er staat post voor me klaar, in dit geval van de auction house. Kunnen wij in
   (doe ik nu in het fancy onderin links naast de gear) een envelopje krijgen? En als ik die aanklik, de link naar de
   dichtstbijzijnde brievenbus"* en *"Ja, ik bedoel: het scherm doet dit nu, en ik kies ook B, ook dorpen, want we willen

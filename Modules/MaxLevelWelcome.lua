@@ -11,7 +11,8 @@ local _, ns = ...
 	own there) with three buttons: "My gear: what now?" (GearLadder.lua), "Start Here", and "Later".
 	- Only on PLAYER_LEVEL_UP to the max level of the player's expansion (GetMaxLevelForPlayerExpansion), never on login:
 	  a character that is already 90 never sees it.
-	- Once per character (ns.db.maxLevelWelcome[guid]). In a fight it waits until the fight ends.
+	- Once per character (ns.db.maxLevelWelcome[guid]). In a fight or an instance it waits until both are over
+	  (Calm.lua, 6 Dec 2026).
 	- Retail only: Forever has its own level path (the file stops there).
 
 	/mh maxlevel        what MH would do for this character, and why (silence rule, CLAUDE.md)
@@ -78,28 +79,19 @@ local function Show()
 	StaticPopup_Show(POPUP_KEY)
 end
 
-local waiting = false
 local f = CreateFrame("Frame")
 
+-- 6 Dec 2026 (Samtat on Discord, Rob: "doe maar A"): not in a fight AND not in an instance (Calm.lua, /mh calm).
 local function ShowWhenCalm()
-	if InCombatLockdown and InCombatLockdown() then
-		waiting = true
-		f:RegisterEvent("PLAYER_REGEN_ENABLED")
-		return
+	if ns.WhenCalm then
+		ns.WhenCalm("maxlevel", Show, "max-level welcome")
+	else
+		Show()
 	end
-	waiting = false
-	Show()
 end
 
 f:RegisterEvent("PLAYER_LEVEL_UP")
-f:SetScript("OnEvent", function(self, event, newLevel)
-	if event == "PLAYER_REGEN_ENABLED" then
-		self:UnregisterEvent("PLAYER_REGEN_ENABLED")
-		if waiting then
-			ShowWhenCalm()
-		end
-		return
-	end
+f:SetScript("OnEvent", function(_, _, newLevel)
 	local max = MaxLevel()
 	local guid = Guid()
 	local seen = Seen()

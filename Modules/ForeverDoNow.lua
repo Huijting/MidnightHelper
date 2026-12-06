@@ -875,7 +875,15 @@ function Collect()
 end
 
 --- Shown or not, and why (for /mh donow check and Update).
+-- 6 Dec 2026 (Samtat on Discord: "When in combat or in dungeons get lvl, i hope, that midnight helper do not make any pop
+-- up on screen"; Rob via Sparring: "doe maar A"): a level-up in a fight or an instance does not OPEN this window; it
+-- opens once you are out of both (Calm.lua). A window that is already up stays as it is.
+local levelHold = false
+
 local function Decision(info)
+	if levelHold and not (win and win:IsShown()) and forced == nil then
+		return false, "a level-up came in a fight or an instance: it opens once you are out of both (/mh calm)"
+	end
 	if InCombatLockdown and InCombatLockdown() then
 		if not KeepInCombat() then
 			return false, "in combat (back after the fight); setting 'keep it up in a fight' is off"
@@ -1743,6 +1751,13 @@ for _, e in ipairs({ "TRAIT_TREE_CURRENCY_INFO_UPDATED", "TRAIT_CONFIG_UPDATED",
 end
 local queued = false
 ev:SetScript("OnEvent", function(_, event)
+	if event == "PLAYER_LEVEL_UP" and ns.IsCalm and ns.WhenCalm and not ns.IsCalm() then
+		levelHold = true
+		ns.WhenCalm("donow", function()
+			levelHold = false
+			Update()
+		end, "Do this now window")
+	end
 	if event == "PLAYER_REGEN_DISABLED" then
 		if not KeepInCombat() then
 			if win then

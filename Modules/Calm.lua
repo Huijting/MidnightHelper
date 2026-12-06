@@ -1,0 +1,125 @@
+local _, ns = ...
+
+--[[
+	Calm.lua — "not now, in a moment": things MH shows on screen because of a level-up wait until you are out of a fight
+	AND not in an instance (dungeon, raid, scenario/delve, battleground, arena). Midnight and WoW Forever.
+
+	Discord #suggestions (Samtat, 6 Dec 2026): "When in combat or in dungeons get lvl, i hope, that midnight helper do not
+	make any pop up on screen, it's bit annoying." Rob via Sparring 06-12, letterlijk: "doe maar A" — A = every popup,
+	window or firework MH shows at (or straight because of) a level-up waits until out of combat and out of an instance,
+	then comes once, with the newest state. Chat lines may stay.
+
+	ns.WhenCalm(key, fn, why)  calm now: fn() at once. Otherwise fn waits under `key` (a newer call with the same key
+	                           replaces it: one time, the newest state) and runs on the first PLAYER_REGEN_ENABLED,
+	                           PLAYER_ENTERING_WORLD or ZONE_CHANGED_NEW_AREA where it is calm.
+	ns.IsCalm()                true, or false + why ("in a fight", "in an instance (party)").
+	ns.CalmWaiting(key)        true while something waits under that key.
+	/mh calm                   calm now or not, and what waits since when (silence rule, CLAUDE.md).
+
+	Instance = IsInInstance() with type party, raid, scenario (delves), pvp or arena. Other types (none, and whatever
+	housing gives) count as calm: AFGELEID, not measured in a housing plot.
+]]
+
+local BUSY_TYPES = { party = true, raid = true, scenario = true, pvp = true, arena = true }
+
+local pending = {} -- key -> { fn, why, since }
+local order = {} -- keys in the order they first waited
+local lastRun = "nothing waited yet this session"
+
+function ns.IsCalm()
+	if InCombatLockdown and InCombatLockdown() then
+		return false, "in a fight"
+	end
+	if IsInInstance then
+		local ok, inInst, kind = pcall(IsInInstance)
+		if ok and inInst and BUSY_TYPES[kind or ""] then
+			return false, ("in an instance (%s)"):format(tostring(kind))
+		end
+	end
+	return true, "calm"
+end
+
+local ev = CreateFrame("Frame")
+
+local function Flush()
+	if not next(pending) then
+		return
+	end
+	local calm = ns.IsCalm()
+	if not calm then
+		return
+	end
+	local keys = order
+	local list = pending
+	pending, order = {}, {}
+	ev:UnregisterEvent("PLAYER_REGEN_ENABLED")
+	local ran = {}
+	for _, k in ipairs(keys) do
+		local p = list[k]
+		if p then
+			ran[#ran + 1] = k
+			local ok, err = pcall(p.fn)
+			if not ok then
+				ran[#ran] = k .. " (error: " .. tostring(err) .. ")"
+			end
+		end
+	end
+	lastRun = "ran after the wait: " .. table.concat(ran, ", ")
+end
+
+ev:SetScript("OnEvent", function(_, event)
+	-- Entering a world: IsInInstance can still say the old place for a moment, so look again shortly after.
+	if event == "PLAYER_ENTERING_WORLD" and C_Timer and C_Timer.After then
+		C_Timer.After(2, Flush)
+	else
+		Flush()
+	end
+end)
+pcall(ev.RegisterEvent, ev, "PLAYER_ENTERING_WORLD")
+pcall(ev.RegisterEvent, ev, "ZONE_CHANGED_NEW_AREA")
+
+function ns.WhenCalm(key, fn, why)
+	if type(fn) ~= "function" then
+		return
+	end
+	key = tostring(key or "?")
+	local calm, reason = ns.IsCalm()
+	if calm and not pending[key] then
+		fn()
+		return true
+	end
+	if not pending[key] then
+		order[#order + 1] = key
+	end
+	pending[key] = { fn = fn, why = tostring(why or "") .. " — " .. tostring(reason),
+		since = GetTime and GetTime() or 0 }
+	pcall(ev.RegisterEvent, ev, "PLAYER_REGEN_ENABLED")
+	if calm then -- calm already, but an older call of this key waited: run the newest now
+		Flush()
+		return true
+	end
+	return false
+end
+
+function ns.CalmWaiting(key)
+	return pending[tostring(key)] ~= nil
+end
+
+function ns.CalmSlash()
+	local calm, reason = ns.IsCalm()
+	local P = "|cffffcc00Midnight Helper:|r "
+	print(P .. ("level-up popups: %s. Last: %s."):format(calm and "calm, they show at once" or ("waiting: " .. reason),
+		lastRun))
+	local now = GetTime and GetTime() or 0
+	local n = 0
+	for _, k in ipairs(order) do
+		local p = pending[k]
+		if p then
+			n = n + 1
+			print(("  waits: %s (%s), for %d s"):format(k, p.why, math.floor(now - p.since)))
+		end
+	end
+	if n == 0 then
+		print("  nothing waits.")
+	end
+end

@@ -28,6 +28,16 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 6 dec 2026 — Geen pop-ups bij een level-up in een gevecht of dungeon (idee van Samtat)
+- Tag + commit:   geen tag (commit: zie git log, "level-up")
+- Status:         alleen op main
+- Mag op de site: nee (nog niet getest, niet uit)
+- Speler ziet:    levelt hij in een gevecht of dungeon, dan komen vuurwerk en vensters van MH pas als hij eruit is,
+                  één keer. Chatregels blijven.
+- Knoplabels:     geen nieuwe
+- Commando's:     /mh calm (diagnose, meetknop)
+- Spel:           allebei
+
 ## 6 dec 2026 — Forever: questketen Cozy Sleeping Bag, voor elke class (idee van Samtat)
 - Tag + commit:   geen tag (commit: zie git log, "slaapzak")
 - Status:         alleen op main

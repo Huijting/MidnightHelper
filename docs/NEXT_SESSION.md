@@ -17,6 +17,20 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 6 dec (Bouwchat 06-12) — de stand
 
+C. 🤫 **Geen pop-ups bij een level-up in een gevecht of dungeon — GEBOUWD door Bouwchat 06-12 (4), wacht op test** (idee
+   van Samtat, Discord #suggestions; Rob via Sparring 06-12, letterlijk: *"doe maar A"*). Nieuw `Modules/Calm.lua` (beide
+   toc's → spel herstarten): `ns.WhenCalm(key, fn, why)` (rustig = niet InCombatLockdown én IsInInstance-type niet
+   party/raid/scenario/pvp/arena; wacht op PLAYER_REGEN_ENABLED / PLAYER_ENTERING_WORLD (+2 s) / ZONE_CHANGED_NEW_AREA;
+   zelfde key = vervangen, dus één keer de nieuwste stand), `ns.IsCalm()`, `/mh calm` (Core.lua + CommandList).
+   Dekking, alle 14 PLAYER_LEVEL_UP-modules GELEZEN: erdoor gaan LevelUpFireworks (`ns.FireFireworks`; de oude
+   "max 60 s"-regel is weg), ForeverTrainer (OnLevel: regel + trainer-pagina), ForeverDoNow (`levelHold`: gaat niet open,
+   al open blijft), ForeverClassQuests (kaartje, `ns._fcqLevelHold`), MaxLevelWelcome (Midnight "You are 90").
+   Niets op het scherm (alleen data/chat/verversen van wat al open is): ForeverChars, ForeverHowToPlay (2×), ForeverMacros,
+   SpellbookDump, PlayCardWindow, KeyboardLayoutPrototype, ZoneLevelGate, EventProbe. Bewust NIET: Openables (klein
+   secure knopje, al verborgen in gevecht; in een dungeon blijft het, ook voor gewone buit) — gemeld aan Sparring.
+   AFGELEID: housing telt als rustig (niet gemeten). Offline: scratch calmtest 12/12, fcq_check 0 fouten.
+   TESTLIJST "6 dec (rust bij level-up)".
+
 S. 🛏️ **Forever: quest-helper Cozy Sleeping Bag — GEBOUWD door Bouwchat 06-12 (4), wacht op test** (idee van Samtat,
    Discord #suggestions; Rob via Sparring 06-12, letterlijk: *"Ja slaapzak"*).
    GEBOUWD (GEMETEN in de code): ForeverClassQuests.lua `CHAINS.ALL` (blok "Cozy Sleeping Bag", 2 ketens H/A, velden

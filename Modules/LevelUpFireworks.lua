@@ -10,7 +10,7 @@ local _, ns = ...
 	- No sound. The first version played SOUNDKIT.UI_EPICLOOT_TOAST; Rob, the same night: "het geluid is een tik, maar wow
 	  zelf geeft natuurlijk al een DING geluid dus geluid is niet nodig en mag weg". Sound and its switch removed.
 	- Players choose: one switch, ON by default (Settings, and /mh fireworks on|off).
-	- Not in a fight: then it waits for the end of the fight (up to 60 s, else it is skipped).
+	- Not in a fight and not in an instance: then it waits until both are over (Calm.lua, 6 Dec 2026, /mh calm).
 	- Midnight at max level: the "You are 90" popup comes 3 s after the level-up (MaxLevelWelcome.lua), so the
 	  fireworks are over first.
 	/mh fireworks        the switches and what happened at the last level-up (silence rule, CLAUDE.md)
@@ -121,40 +121,34 @@ local function Play()
 	end
 end
 
-local waitingSince
 local ev = CreateFrame("Frame")
 ev:RegisterEvent("PLAYER_LEVEL_UP")
-ev:SetScript("OnEvent", function(self, event, newLevel)
-	if event == "PLAYER_REGEN_ENABLED" then
-		self:UnregisterEvent("PLAYER_REGEN_ENABLED")
-		if waitingSince and GetTime and GetTime() - waitingSince <= 60 then
-			last = last .. "; shown after the fight"
-			Play()
-		elseif waitingSince then
-			last = last .. "; fight lasted over 60 s, skipped"
-		end
-		waitingSince = nil
-		return
-	end
+ev:SetScript("OnEvent", function(_, _, newLevel)
 	ns.FireFireworks(("level %s"):format(tostring(newLevel)))
 end)
 
---- The one door for every burst (6 Dec 2026: also the Cozy Sleeping Bag chain, ForeverClassQuests.lua): the same
---- switch and the same wait for the end of a fight as at a level-up. `why` goes into /mh fireworks.
+--- The one door for every burst (6 Dec 2026: also the Cozy Sleeping Bag chain, ForeverClassQuests.lua): the switch,
+--- and the wait (Calm.lua, same day; Samtat on Discord, Rob: "doe maar A"): in a fight or an instance it waits until
+--- both are over and then plays once. This replaced the old "wait up to 60 s for the end of a fight". `why` goes into
+--- /mh fireworks.
 function ns.FireFireworks(why)
 	why = tostring(why or "?")
 	if not FireworksOn() then
 		last = why .. ": fireworks are off"
 		return
 	end
-	if InCombatLockdown and InCombatLockdown() then
-		last = why .. ": in a fight, waiting for its end"
-		waitingSince = GetTime and GetTime() or 0
-		ev:RegisterEvent("PLAYER_REGEN_ENABLED")
-		return
+	local function Go()
+		last = why .. ": shown"
+		Play()
 	end
-	last = why .. ": shown"
-	Play()
+	if ns.WhenCalm then
+		if not ns.WhenCalm("fireworks", Go, why) then
+			local _, reason = ns.IsCalm()
+			last = why .. ": waiting (" .. tostring(reason) .. "), see /mh calm"
+		end
+	else
+		Go()
+	end
 end
 
 --- Settings (SettingsDefs.lua) and /mh fireworks.
@@ -176,6 +170,6 @@ function ns.HandleFireworksCommand(arg)
 	elseif arg == "on" or arg == "off" then
 		ns.SetLevelUpFireworks(arg == "on")
 	end
-	print(P .. ("level-up fireworks: %s. Last level-up: %s. /mh fireworks test = see it."):format(
+	print(P .. ("level-up fireworks: %s. Last burst: %s. /mh fireworks test = see it."):format(
 		FireworksOn() and "on" or "off", last))
 end

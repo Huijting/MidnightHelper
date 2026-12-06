@@ -300,6 +300,8 @@ Modules\ForeverItemTips.lua
 # Class quests step by step, first the Druid's Bear Form (Rob, 16 Nov 2026, via sparring).
 Modules\ForeverClassQuestAreas.lua
 Modules\ForeverClassQuests.lua
+# Level-up popups wait for the end of a fight and for leaving an instance (Samtat, Discord; Rob: "doe maar A").
+Modules\Calm.lua
 # Level-up fireworks, both games (Rob, 16 Nov 2026, via sparring: "ja dat wil ik, dat vuurwerk, evt met geluid").
 Modules\LevelUpFireworks.lua
 Modules\KeysHub.lua

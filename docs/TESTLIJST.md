@@ -35,6 +35,22 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 6 dec (rust bij level-up) — FOREVER + MIDNIGHT: geen pop-ups bij een level-up in een gevecht of dungeon — 🔴 spel HELEMAAL herstarten (nieuw bestand)
+
+Samtat (Discord #suggestions): *"When in combat or in dungeons get lvl, i hope, that midnight helper do not make any pop
+up on screen, it's bit annoying."* Rob via Sparring, letterlijk: *"doe maar A"*. Buiten het spel getest (scratch
+calmtest 12/12; fcq_check 0 fouten). NIET in het spel gezien.
+- [ ] **Level-up buiten een dungeon en buiten een gevecht:** alles zoals altijd en meteen: vuurwerk, en (Forever) de
+  trainer-pagina en "Doe dit nu" als er iets nieuws is.
+- [ ] **Level-up in een dungeon (of delve):** geen vuurwerk, geen trainer-pagina, "Doe dit nu" en het class-quest-kaartje
+  gaan niet open. Chatregels mogen wel. `/mh calm` zegt "waiting: in an instance (party)" en wat er wacht.
+- [ ] **Daarna de dungeon uit:** binnen een paar tellen komt alles één keer, met je nieuwste level (bij twee level-ups
+  in de dungeon dus niet twee keer vuurwerk).
+- [ ] **Level-up midden in een gevecht (buiten):** hetzelfde, en het komt zodra het gevecht klaar is.
+- [ ] **Stond "Doe dit nu" al open in de dungeon?** Dan blijft hij gewoon open.
+- [ ] **Midnight, max level halen in een dungeon:** het "You are 90"-venstertje komt pas als je eruit bent.
+- [ ] `/mh fireworks` zegt nu "Last burst: …" (met "waiting" als hij wacht).
+
 ## 6 dec (slaapzak) — FOREVER: questketen Cozy Sleeping Bag, voor elke class (`/reload`; idee van Samtat)
 
 Rob via Sparring, letterlijk: *"Ja slaapzak"*. Zes quests, alleen dingen op de grond die je aanklikt. Horde begint in
@@ -82,9 +98,11 @@ ronde B; nu kent MH de bussen in de hoofdsteden, Gadgetzan en Everlook.
   Crossroads te winnen.
 - [x] **Post opgehaald:** het envelopje is weg. ✅ Rob 6 dec, letterlijk: *"Ik heb mijn post opgehaald. Er zat allemaal
   geld in, dus daar was ik blij mee. Even kijken: het envelopje is inderdaad verdwenen, dus dat kan je ook afvinken."*
-- [ ] **Dorpsbussen (nieuw, `/reload`):** met post in The Barrens bij de Crossroads: de muis op het envelopje noemt nu
+- [x] **Dorpsbussen (nieuw, `/reload`):** met post in The Barrens bij de Crossroads: de muis op het envelopje noemt nu
   The Barrens met een korte afstand (de bus van Crossroads), niet meer Orgrimmar. Ook te zien zonder post met
-  `/mh mail test`. In Find → Mailbox staan nu ook de dorpen.
+  `/mh mail test`. In Find → Mailbox staan nu ook de dorpen. ✅ Rob 6 dec via Sparring, letterlijk: *"En ik heb net ook
+  weer post gekregen, en hij stuurt me inderdaad keurig naar de dichtstbijzijnde brievenbus … Als de post opgehaald
+  heb, dan gaat het envelopje ook weer weg."* en *"En het was de briefbus in Crossroads."*
 - [ ] **In een gevecht, als geest, of in een dungeon:** geen envelopje.
 - [ ] **Zonder echte post:** `/mh mail test` toont het envelopje (zelfde knop en pijl); `/mh mail stop` haalt het weg.
   `/mh mail` zegt of het spel post meldt en welke bus het dichtst bij is.
