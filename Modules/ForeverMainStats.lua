@@ -25,7 +25,8 @@ ns.FOREVER_MAIN_STATS = {
 	WARRIOR = { main = { "STRENGTH", "AGILITY" }, stamTie = true, lead = "dps" },
 	-- 6 Dec 2026 (Rob via Sparring 06-12: "alles ja"): the same `minor` rule as the Shaman (Agility gives a Paladin crit
 	-- and armor, no attack power, like the Shaman); the Shaman's weights, not researched for the Paladin on their own.
-	PALADIN = { main = { "STRENGTH", "INTELLECT" }, stamTie = true, lead = "dpsspell", spellW = 0.5, schools = { "HOLY" },
+	-- stamTie off since Stamina is in `minor` (controleronde A F5: the tie sentence undersold what the tooltip does).
+	PALADIN = { main = { "STRENGTH", "INTELLECT" }, stamTie = false, lead = "dpsspell", spellW = 0.5, schools = { "HOLY" },
 		later = { talent = "Champion of the Light", main = { "INTELLECT", "STRENGTH" } },
 		minor = { AGILITY = 0.2, STAMINA = 0.3, ARMOR = 0.02 } },
 	-- 25 Nov 2026: text lead = the RANGED weapon's damage per second (Sparring's research; the second check kept Agility,
@@ -104,7 +105,7 @@ local BY_TREE = {
 			minor = { ARMOR = 0.025, INTELLECT = 0.15, STRENGTH = 0.1, AGILITY = 0.1 } },
 		-- Ret: Icy Veins Int > Str, SixtySim Str first, Blizzard silent → equal.
 		-- 25 Nov 2026: lead = weapon DPS and spell damage (Holy Strike, seals and Judgement grow with spell damage).
-		[3] = { role = "melee", main = { "STRENGTH", "INTELLECT" }, stamTie = true, equal = true, lead = "dpsspell",
+		[3] = { role = "melee", main = { "STRENGTH", "INTELLECT" }, stamTie = false, equal = true, lead = "dpsspell",
 			spellW = 0.5, schools = { "HOLY" }, minor = { AGILITY = 0.2, STAMINA = 0.3, ARMOR = 0.02 } }, -- 6 Dec: as the Shaman
 	},
 	PRIEST = {

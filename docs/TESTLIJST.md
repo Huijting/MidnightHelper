@@ -43,7 +43,8 @@ Waar: Forever, de tooltip van een item in je tas (de groene regel "MH: …" onde
   dit nu" komt hij als upgrade met [Wear it].
 - [ ] **Shaman: een item met alleen meer Strength:** de reden blijft "(main stats for a Shaman)".
 - [ ] **Paladin (zonder richting of Retribution):** zelfde soort riem → ook een groene regel, met "(the extra stats
-  outweigh it for a Paladin)".
+  outweigh it for a Paladin)". In "Doe dit nu" staat bij de stats NIET meer de zin over Stamina bij een gelijkspel
+  (Stamina telt nu altijd een beetje mee, zoals bij de Shaman).
 - [ ] **Hunter zonder richting / Beast Mastery / Marksmanship:** in "Doe dit nu" staat bij de stats nu ook de zin dat
   Stamina een gelijkspel beslist (zoals bij de andere classes). Twee items met dezelfde Agility: meer Stamina wint.
 - [ ] **Paladin met richting Protection (tank):** een item met meer Stamina en iets minder armor heet nu "beter"

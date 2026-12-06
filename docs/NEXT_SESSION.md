@@ -40,7 +40,12 @@ C. 🔨 **Shaman gear-tip, optie A** (Rob via Sparring 06-12: *"optie a , trek a
    (afronden). Offline qhtest 11/11. Controleronde op de delta van vandaag: zie D.
 D. 🔎 **Controleronde (releasepoort) op de delta van 6 dec** (Hunter-zin, gear-tip Shaman/Paladin/Prot, reden-teksten,
    gebied-tip-teksten): ronde A (mh-research-a) → ronde B (mh-research) → `docs/forever/CONTROLERONDE_A/B_2026-12-06.md`.
-   Loopt. Vóór een release met deze wijzigingen moet die af zijn (geheugen class-texts-release-gate).
+   Ronde A KLAAR: 0 FOUT, 7 twijfel. Meteen gerepareerd (vaste ja controleronde): F10 deDE "für einen %s" → "für die
+   Klasse %s" in FQH_WHY_MAIN_FMT, FQH_WHY_MINOR_FMT en (zelfde soort) FHOWTO_NOT_WRITTEN_FMT ("Für den %s");
+   F5 Paladin + Ret stamTie=false (Stamina zit al in minor; de gelijkspel-zin in "Doe dit nu" valt voor hen weg);
+   F14 zonetabel: ook NA de uitschieters minstens 3 sub-gebieden → Deadwind Pass eruit (40 gebieden). Alleen
+   genoteerd: F4 (Ret-gewichten = Shaman-kopie), F11 (de "Gebiet" vs client "Zone"), F12 (itIT valt terug op Engels).
+   Ronde B loopt. Vóór een release moet die af zijn (geheugen class-texts-release-gate).
 
 0. 📏 **NEXT_SESSION gesplitst** (vaste regel; Sparring 06-12 akkoord): bij "1 dec middag (… WACHTRIJ …)", 18 secties /
    462 regels naar het archief (proefrun eerst, `--resplit`). Geen verwijzing vanuit de nieuwere secties (GEMETEN, grep).

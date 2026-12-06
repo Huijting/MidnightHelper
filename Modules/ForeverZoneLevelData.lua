@@ -27,7 +27,6 @@ ns.FOREVER_ZONE_LEVELS = {
 	[1427] = { 43, 48, "B", 1415 }, -- Searing Gorge
 	[1428] = { 50, 59, "B", 1415 }, -- Burning Steppes
 	[1429] = { 1, 10, "A", 1415 }, -- Elwynn Forest
-	[1430] = { 57, 60, "B", 1415 }, -- Deadwind Pass
 	[1431] = { 19, 30, "B", 1415 }, -- Duskwood
 	[1432] = { 10, 18, "A", 1415 }, -- Loch Modan
 	[1433] = { 15, 25, "B", 1415 }, -- Redridge Mountains

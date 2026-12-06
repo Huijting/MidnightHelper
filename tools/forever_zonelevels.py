@@ -10,7 +10,8 @@ docs/forever/ZONE_LEVELS_RONDE_A_2026-12-06.md and ZONE_LEVELS_RONDE_B_2026-12-0
 - ONE rule for outliers: the lowest or highest level is dropped while it lies more than 5 levels from its neighbour
   (drops e.g. Razorfen Downs 33 in the Barrens, Jaguero Isle 50 in Stranglethorn, Darkened Bank 10 in Duskwood, Alcaz
   Island 61 in Dustwallow). A first try with median +/- 10 kept Jaguero Isle, Martsirt 56 and Sea of Cinders 56.
-- A zone with fewer than 3 levelled sub-areas is no quest zone (Moonglade: 2).
+- A zone with fewer than 3 levelled sub-areas is no quest zone (Moonglade: 2), also counted AFTER the outliers are
+  dropped (controleronde A F14, 6 Dec: Deadwind Pass kept only 2 sub-areas at 57-60 and became the tip for level 58).
 - Start zones begin at 1: a range whose low end is 5 or lower starts at 1 (the starting valleys have level 0 and level
   1-2 mobs walk there; round B).
 - Faction = AreaTable.FactionGroupMask of the ZONE row: 2 = Alliance, 4 = Horde, 0 = both.
@@ -77,6 +78,10 @@ def main(argv):
         while len(kept) > 2 and kept[-1] - kept[-2] > GAP:
             kept.pop()
         dropped = sorted(set(levels) - set(kept))
+        inside = [v for v in levels if kept[0] <= v <= kept[-1]]
+        if len(inside) < MIN_SUBAREAS:
+            skipped.append("%s %s: only %d sub-area(s) left after outliers" % (mid, m["Name_lang"], len(inside)))
+            continue
         lo, hi = min(kept), max(kept)
         if lo <= 5:
             lo = 1
