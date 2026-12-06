@@ -2620,6 +2620,12 @@ for k, v in pairs({
 	FTRAVEL_NOTE_UC = "Pegue um elevador até as ruínas e saia para o norte. A torre fica na colina perto da estrada para Montalvo. Lado oeste: Orgrimmar. Lado leste: Grom'gol.",
 	-- Penhasco do Trovão, Ilha de Zefras = AreaTable 1638 / UiMap 2521 (70959, measured).
 	FTRAVEL_NOTE_TB = "Procurando um zepelim? Penhasco do Trovão não tem. Se você conhece o ponto de voo de Orgrimmar, voe até lá com o mestre de voo e pegue o zepelim; na primeira vez é preciso ir a pé, pelos Sertões. Este rasgacéus vai para a Ilha de Zefras.",
+	-- Cozy Sleeping Bag chain (6 Dec 2026): translated by Bouwchat 06-12 (4), not by a native speaker. %s = client names.
+	FCQ_GEN_LINE_FMT = "%s (a partir do nível %d), uma série de missões para todas as classes: %s",
+	FCQ_GEN_TITLE_FMT = "Série de missões: %s",
+	FCQ_CARD_GEN_FMT = "Para todas as classes · recompensa: %s",
+	FCQ_SB_TIP_WALL = "no alto da muralha; a pé, suba pelo lado de %s passando por uma carroça",
+	FCQ_SB_TIP_FIGURINE = "numa saliência acima da cachoeira, abaixo da represa; pule com cuidado",
 }) do
 	if t[k] == nil or (en and t[k] == en[k]) then
 		t[k] = v

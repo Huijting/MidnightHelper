@@ -27,7 +27,7 @@ local COLORS = {
 local STARS_PER_BURST = 12
 local BURSTS = { { x = 0, y = 120, t = 0 }, { x = -180, y = 200, t = 0.45 }, { x = 170, y = 190, t = 0.9 } }
 
-local last = "no level-up seen yet this session"
+local last = "none yet this session"
 
 local function FireworksOn()
 	return not (ns.db and ns.db.levelUpFireworks == false)
@@ -136,19 +136,26 @@ ev:SetScript("OnEvent", function(self, event, newLevel)
 		waitingSince = nil
 		return
 	end
+	ns.FireFireworks(("level %s"):format(tostring(newLevel)))
+end)
+
+--- The one door for every burst (6 Dec 2026: also the Cozy Sleeping Bag chain, ForeverClassQuests.lua): the same
+--- switch and the same wait for the end of a fight as at a level-up. `why` goes into /mh fireworks.
+function ns.FireFireworks(why)
+	why = tostring(why or "?")
 	if not FireworksOn() then
-		last = ("level %s: fireworks are off"):format(tostring(newLevel))
+		last = why .. ": fireworks are off"
 		return
 	end
 	if InCombatLockdown and InCombatLockdown() then
-		last = ("level %s: in a fight, waiting for its end"):format(tostring(newLevel))
+		last = why .. ": in a fight, waiting for its end"
 		waitingSince = GetTime and GetTime() or 0
-		self:RegisterEvent("PLAYER_REGEN_ENABLED")
+		ev:RegisterEvent("PLAYER_REGEN_ENABLED")
 		return
 	end
-	last = ("level %s: shown"):format(tostring(newLevel))
+	last = why .. ": shown"
 	Play()
-end)
+end
 
 --- Settings (SettingsDefs.lua) and /mh fireworks.
 function ns.IsLevelUpFireworksOn()

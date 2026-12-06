@@ -156,7 +156,8 @@ local function NowItems()
 		end
 		rich.classquest = {
 			kind = "classquest",
-			title = ns:L("FOV_CQ_TITLE_FMT"):format(cq.chain or "?"),
+			-- 6 Dec 2026: a chain for every class (Cozy Sleeping Bag) is not a class quest
+			title = ns:L(cq.general and "FCQ_GEN_TITLE_FMT" or "FOV_CQ_TITLE_FMT"):format(cq.chain or "?"),
 			what = what,
 			place = Place(cq.zone, cq.x, cq.y),
 			go = cq.zone and ns.ForeverClassQuestGo or nil,

@@ -28,6 +28,16 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 6 dec 2026 — Forever: questketen Cozy Sleeping Bag, voor elke class (idee van Samtat)
+- Tag + commit:   geen tag (commit: zie git log, "slaapzak")
+- Status:         alleen op main
+- Mag op de site: nee (nog niet getest, niet uit)
+- Speler ziet:    vanaf level 14 een tip in "Do this now" voor de slaapzak-keten (6 quests, dingen op de grond); daarna
+                  een kaartje per stap met de pijl, en vuurwerk als je de Cozy Sleeping Bag hebt.
+- Knoplabels:     FCQ_GEN_LINE_FMT, FCQ_GEN_TITLE_FMT, FCQ_CARD_GEN_FMT
+- Commando's:     /mh classquest (diagnose), /mh fireworks
+- Spel:           Forever
+
 ## 6 dec 2026 — RELEASE 5.18.2 (Midnight: vliegklok; Forever: post-envelop + dorpsbussen, class-quest-fix; geen meldingen als je dood bent)
 - Tag + commit:   v5.18.2 / 355bb46, run 47683319376 groen
 - Status:         staat op CurseForge (GEMETEN, CF-API 6 dec): 10092509 MidnightHelper-v5.18.2.zip (12.0.7-12.1.7),

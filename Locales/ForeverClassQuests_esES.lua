@@ -2667,6 +2667,12 @@ for k, v in pairs({
 	FTRAVEL_NOTE_UC = "Sube en un ascensor hasta las ruinas y sal hacia el norte. La torre está en la colina junto al camino a Rémol. Lado oeste: Orgrimmar. Lado este: Grom'gol.",
 	-- Cima del Trueno, Isla de Zephras = AreaTable 1638 / UiMap 2521 (70959, measured; esMX: Isla Zephras, see esMX file).
 	FTRAVEL_NOTE_TB = "¿Buscas un zepelín? Cima del Trueno no tiene. Si conoces el punto de vuelo de Orgrimmar, vuela allí con el maestro de vuelo y toma el zepelín; la primera vez tienes que ir a pie, por Los Baldíos. Este cortacielos va a la Isla de Zephras.",
+	-- Cozy Sleeping Bag chain (6 Dec 2026): translated by Bouwchat 06-12 (4), not by a native speaker. %s = client names.
+	FCQ_GEN_LINE_FMT = "%s (desde el nivel %d), una cadena de misiones para todas las clases: %s",
+	FCQ_GEN_TITLE_FMT = "Cadena de misiones: %s",
+	FCQ_CARD_GEN_FMT = "Para todas las clases · recompensa: %s",
+	FCQ_SB_TIP_WALL = "en lo alto del muro; a pie, sube por el lado de %s pasando por un carro",
+	FCQ_SB_TIP_FIGURINE = "en una cornisa sobre la cascada, debajo de la presa; salta con cuidado",
 }) do
 	if t[k] == nil or (en and t[k] == en[k]) then
 		t[k] = v

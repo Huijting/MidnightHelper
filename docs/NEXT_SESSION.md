@@ -17,8 +17,19 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 6 dec (Bouwchat 06-12) — de stand
 
-S. 🛏️ **Forever: quest-helper Cozy Sleeping Bag — OPEN, voor de opvolger** (idee van Samtat, Discord #suggestions; Rob
-   via Sparring 06-12, letterlijk: *"Ja slaapzak"*). Bouwchat 06-12 (3) gaf het door wegens grote context.
+S. 🛏️ **Forever: quest-helper Cozy Sleeping Bag — GEBOUWD door Bouwchat 06-12 (4), wacht op test** (idee van Samtat,
+   Discord #suggestions; Rob via Sparring 06-12, letterlijk: *"Ja slaapzak"*).
+   GEBOUWD (GEMETEN in de code): ForeverClassQuests.lua `CHAINS.ALL` (blok "Cozy Sleeping Bag", 2 ketens H/A, velden
+   `general`, `low`, `always`, `doneItem = 211527`, `nameItem` = clientnaam van het item); MyChains leest CHAINS.ALL;
+   StepRaw "done: item in your bags"; Listed verbergt `general` (geen class-quest-pagina/Zo speel je); CardData pas na
+   de eerste quest (`Started`); plek-veld `tip`/`tipMap` (muur Arathi met clientnaam Hillsbrad 1424, richel Loch Modan);
+   OBJ_NAMES +9 objecten (63/63 uit het meetbestand); QUEST_TURNED_IN 79976 → `ns.FireFireworks` (nieuw in
+   LevelUpFireworks.lua, zelfde schakelaar + gevecht-wacht als de level-up). Overzicht-titel "Quest chain: %s". 5 nieuwe
+   teksten (enUS + nlNL + de/fr/es/pt/ru in ForeverClassQuests_<taal>.lua, door ons vertaald; it valt terug op Engels).
+   UiMap 1442 Stonetalon / 1417 Arathi / 1424 Hillsbrad GEMETEN (DB2 71309). Offline: fcq_check 0 fouten (1.039.501
+   runs), scratch fcqsb 16/16; lua_syntax OK; check_drift alleen de 3 oude; lint HARD 0. NIET in het spel gezien.
+   TESTLIJST "6 dec (slaapzak)", IDEEEN, SITE_SEIN. Open: welk object stap 1 echt afsluit (Rob/testers melden).
+   Hieronder de oude opdracht (ter info):
    Onderzoek: `C:\Users\RobHu\Tools\verhuizing\slaapzak_ronde_A_2026-12-06.md` en `..._ronde_B_2026-12-06.md` (B =
    bevestigd, met bron per cel). Keten: H 79007 / A 79008 → 79192 → 79980 → 79974 → 79975 → 79976 (beloning item
    211527); vereist level 14; alleen wereldobjecten. Onzeker: eindobject stap 1 (415107/415106 vs plank 424010/417072,

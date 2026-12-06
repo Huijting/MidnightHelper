@@ -35,6 +35,27 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 6 dec (slaapzak) — FOREVER: questketen Cozy Sleeping Bag, voor elke class (`/reload`; idee van Samtat)
+
+Rob via Sparring, letterlijk: *"Ja slaapzak"*. Zes quests, alleen dingen op de grond die je aanklikt. Horde begint in
+The Barrens, Alliance in Westfall. Buiten het spel getest (scratch fcqsb, 16/16; fcq_check 0 fouten). NIET in het spel gezien.
+- [ ] **Level 13 of lager, zonder de slaapzak:** niets over de slaapzak in "Doe dit nu".
+- [ ] **Level 14+, keten niet begonnen:** onderaan "Doe dit nu", bij de tips (ná de gewone to-do's): "Cozy Sleeping Bag
+  (from level 14), a quest chain for every class: get the quest from Burned-Out Remains, …". Horde: The Barrens (46.4,
+  73.9); Alliance: Westfall (37.4, 50.7). De knop zet de pijl erop. Nog GEEN los kaartje (dat komt pas na de eerste quest).
+- [ ] **Na de eerste quest:** het losse kaartje verschijnt (onderaan: "For every class · reward: Cozy Sleeping Bag") en
+  wijst naar het volgende ding. Horde: Westfall; Alliance: The Barrens. Na "Wijs de weg" loopt de pijl vanzelf mee.
+- [ ] **Stap 1 inleveren:** klik je op Burned-Out Remains of op een Nailed Plank? (De bronnen zijn het oneens; ze liggen
+  op dezelfde plek.) Zeg welke het was, dan zetten we de goede naam erin. `/mh classquest` zegt hetzelfde bij "NOT SURE".
+- [ ] **Loch Modan (Carved Figurine):** de plek-regel zegt "on a ledge above the waterfall, below the dam; jump down
+  carefully". Klopt dat?
+- [ ] **Arathi (Messenger Bag en de slaapzak zelf):** de plek-regel zegt "on top of the wall; on foot, climb up from the
+  Hillsbrad Foothills side over a cart". Klopt dat?
+- [ ] **Laatste quest ingeleverd:** vuurwerk (zoals bij een level-up; in een gevecht pas daarna). `/mh fireworks` zegt
+  "Last burst: Cozy Sleeping Bag: shown". Daarna is de slaapzak weg uit "Doe dit nu" en van het kaartje.
+- [ ] **Class quests-pagina:** de slaapzak staat daar NIET (het is geen class quest).
+- [ ] **Duits of Frans (wie dat heeft):** de dingen heten zoals het spel ze noemt, bv. deDE "Ausgebrannte Überreste".
+
 ## 6 dec (Kor Gem) — FOREVER: een zij-quest blijft niet meer hangen na de hoofdketen (`/reload`; Discord-melding)
 
 Samtat (Discord): *"Is this a notification from Midnighthelper? How can I get rid of it? I completed that questline the

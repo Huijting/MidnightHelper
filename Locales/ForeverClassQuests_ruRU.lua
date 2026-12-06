@@ -2639,6 +2639,12 @@ for k, v in pairs({
 	FOV_TIP_PROF_SW_USEDFOR = "«Используется» на реагентах, «ваш класс никогда не сможет это использовать» и «нужно для задания в вашем журнале». То же, что /mh usedfor on|off.",
 	FOV_PROF_SW_TOOLGUARD = "Предупреждать, прежде чем вы потеряете последний инструмент",
 	FOV_TIP_PROF_SW_TOOLGUARD = "Красная строка в подсказке у торговца, заметка, когда вы его удаляете, и кнопка «Выкупить», если вы его все-таки продали. То же, что /mh toolguard on|off.",
+	-- Cozy Sleeping Bag chain (6 Dec 2026): translated by Bouwchat 06-12 (4), not by a native speaker. %s = client names.
+	FCQ_GEN_LINE_FMT = "%s (с %d-го уровня), цепочка заданий для всех классов: %s",
+	FCQ_GEN_TITLE_FMT = "Цепочка заданий: %s",
+	FCQ_CARD_GEN_FMT = "Для всех классов · награда: %s",
+	FCQ_SB_TIP_WALL = "на вершине стены; пешком поднимитесь по телеге со стороны локации «%s»",
+	FCQ_SB_TIP_FIGURINE = "на уступе над водопадом, ниже плотины; спрыгивайте осторожно",
 }) do
 	if t[k] == nil then
 		t[k] = v

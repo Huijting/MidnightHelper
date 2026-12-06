@@ -1985,6 +1985,57 @@ table.insert(CHAINS.SHAMAN, { key = "tempest", nameKey = "FCQ_CHAIN_SH_TEMPEST",
 --
 
 --------------------------------------------------------------------------------
+-- Cozy Sleeping Bag (6 Dec 2026). Idea of Samtat (Discord #suggestions); Rob via Sparring 06-12, letterlijk: "Ja
+-- slaapzak". Not a class chain: CHAINS.ALL is read for every class (MyChains), `general` keeps it off the class quest
+-- page and away from the card until you started it (the tip in "Do this now" comes first, `low`).
+-- Research: Tools\verhuizing\slaapzak_ronde_A/B_2026-12-06.md (B = second, independent round, source per cell).
+-- Chain GEMETEN in Polestar (P, GPL: only compared), QuestieDB (Q), Zygor (Z) and Wowhead Forever (W):
+--   H 79007 / A 79008 -> 79192 -> 79980 -> 79974 -> 79975 -> 79976; required level 14 (P); reward item 211527 (W, D).
+-- Every start and end is a world object you click (P: no objectives). Places: Zygor (Z) unless noted; map ids GEMETEN
+-- in UiMap 1.60.1.71309 (1413 Barrens, 1436 Westfall, 1442 Stonetalon, 1432 Loch Modan, 1417 Arathi).
+-- NOT SURE (said in /mh classquest, not guessed): the object that ENDS step 1 — P and Q say Burned-Out Remains
+-- (415107 in Westfall / 415106 in the Barrens), Z lets the Horde click Nailed Plank 424010. Both lie on the same spot,
+-- so the arrow is right either way; the name on the card follows P and Q. And Wowhead's tooltip puts 415106 in
+-- Westfall, while P, Q and Z put it in the Barrens (used here: three sources against one).
+-- Object names per client language: docs/forever/SLAAPZAK_OBJNAMEN_2026-12-06.md (63 of 63 GEMETEN, Wowhead tooltips).
+--------------------------------------------------------------------------------
+do
+	local SB = {
+		remainsBarrens = { npc = "Burned-Out Remains", obj = 415106, m = 1413, x = 46.36, y = 73.90 }, -- P, Q, Z
+		remainsWestfall = { npc = "Burned-Out Remains", obj = 415107, m = 1436, x = 37.41, y = 50.70 }, -- P, Q, Z
+		plankWestfall = { npc = "Nailed Plank", obj = 424010, m = 1436, x = 37.43, y = 50.81 }, -- Z
+		plankBarrens = { npc = "Nailed Plank", obj = 417072, m = 1413, x = 46.39, y = 73.82 }, -- Q
+		litter = { npc = "Pocket Litter", obj = 424005, m = 1442, x = 40.75, y = 52.57 },
+		dirt = { npc = "Mound of Dirt", obj = 424012, m = 1442, x = 39.62, y = 49.80 },
+		figurine = { npc = "Carved Figurine", obj = 424007, m = 1432, x = 49.42, y = 12.90, tip = "FCQ_SB_TIP_FIGURINE" },
+		-- On top of Thoradin's Wall; on foot you climb up from the Hillsbrad side over a cart (Z: Hillsbrad 87.58, 47.88,
+		-- "only if walking"). tipMap 1424 = Hillsbrad Foothills: the zone name comes from the client.
+		bag = { npc = "Messenger Bag", obj = 406918, m = 1417, x = 22.48, y = 24.13, tip = "FCQ_SB_TIP_WALL", tipMap = 1424 },
+		satchel = { npc = "Hastily Rolled-Up Satchel", obj = 424006, m = 1417, x = 22.48, y = 24.13, tip = "FCQ_SB_TIP_WALL",
+			tipMap = 1424 },
+	}
+	-- figurine tip: Z "small eagle statue ... on the ledge, overlooking the waterfall" and the route over the dam
+	-- (Loch Modan 40.61, 13.54) with "jump down carefully" at 49.50, 13.38 (facts only, our own words)
+	-- Step 2 starts at the plank where you handed in step 1 (Q traces: Horde at 424010; P lists both planks).
+	local function Bag(faction, q, start, finish, plank)
+		return { key = "sleepingbag", general = true, low = true, always = true, doneItem = 211527, nameItem = 211527,
+			nameFallback = "Cozy Sleeping Bag", level = 14, faction = faction, quests = {
+			{ q = q, from = start, to = finish },
+			{ q = 79192, from = plank, to = SB.litter },
+			{ q = 79980, from = SB.litter, to = SB.dirt },
+			{ q = 79974, from = SB.dirt, to = SB.figurine },
+			{ q = 79975, from = SB.figurine, to = SB.bag },
+			{ q = 79976, from = SB.bag, to = SB.satchel },
+		} }
+	end
+	CHAINS.ALL = {
+		-- Horde: Barrens -> Westfall; Alliance: Westfall -> Barrens (P, Q, Z agree).
+		Bag("Horde", 79007, SB.remainsBarrens, SB.remainsWestfall, SB.plankWestfall),
+		Bag("Alliance", 79008, SB.remainsWestfall, SB.remainsBarrens, SB.plankBarrens),
+	}
+end
+
+--------------------------------------------------------------------------------
 -- The level 1 notes (Rob 22 Nov 2026 via sparring, verbatim: "b"): the quest that sends a new character to the class
 -- trainer. All 56 class/race combinations of CharBaseInfo 71037; Skyborne have theirs at level 2. A note opens once
 -- one quest of the same giver is handed in (needs): Zygor's order 52 of 52, Spoken prev 45 and 7 silent. It teaches
@@ -2558,6 +2609,18 @@ local OBJ_NAMES = {
 	[61934] = { deDE = "Kohlenpfanne der schlafenden Flamme", frFR = "Brasero de la Flamme Dormante", esES = "Blandón de la Llama Latente", esMX = "Blandón de la Llama Latente", ptBR = "Braseiro da Chama Latente", ruRU = "Жаровня Дремлющего Пламени" },
 	[113791] = { deDE = "Kohlenpfanne von Everfount", frFR = "Brasero d'Everfount", esES = "Blandón de Siemprefuente", ptBR = "Braseiro da Fonteterna", ruRU = "Жаровня Вечного источника" },
 	[619896] = { deDE = "Vergessener Schrein", frFR = "Sanctuaire oublié", esES = "Santuario olvidado", esMX = "Santuario olvidado", ptBR = "Santuário Esquecido", ruRU = "Забытое святилище" },
+	-- Cozy Sleeping Bag chain (6 Dec 2026): docs/forever/SLAAPZAK_OBJNAMEN_2026-12-06.md, 63 of 63 GEMETEN in Wowhead
+	-- Forever tooltips. The two Nailed Planks have different names in deDE/frFR: per id, not per name. deDE 424007
+	-- "Geschnitzte Figure" is copied as the source has it.
+	[415106] = { deDE = "Ausgebrannte Überreste", frFR = "Restes brûlés", esES = "Restos carbonizados", esMX = "Restos quemados", ptBR = "Restos Queimados", ruRU = "Прогоревшие останки" },
+	[415107] = { deDE = "Ausgebrannte Überreste", frFR = "Restes brûlés", esES = "Restos carbonizados", esMX = "Restos quemados", ptBR = "Restos Queimados", ruRU = "Прогоревшие останки" },
+	[424010] = { deDE = "Planke mit Nagel", frFR = "Planche clouée", esES = "Tablón claveteado", esMX = "Tabla clavada", ptBR = "Tábua com Pregos", ruRU = "Доска с гвоздями" },
+	[417072] = { deDE = "Festgenagelte Planke", frFR = "Planche à clous", esES = "Tablón claveteado", esMX = "Tabla clavada", ptBR = "Tábua com Pregos", ruRU = "Доска с гвоздями" },
+	[424005] = { deDE = "Taschenmüll", frFR = "Litière de poche", esES = "Basura de bolsillo", esMX = "Basura de bolsillo", ptBR = "Lixo de Bolso", ruRU = "Карманный мусор" },
+	[424012] = { deDE = "Erdhaufen", frFR = "Monticule de terre", esES = "Túmulo de barro", esMX = "Túmulo de barro", ptBR = "Monturo de Terra", ruRU = "Куча грязи" },
+	[424007] = { deDE = "Geschnitzte Figure", frFR = "Figurine sculptée", esES = "Figurilla tallada", esMX = "Figurilla tallada", ptBR = "Estatueta Entalhada", ruRU = "Вырезанная статуэтка" },
+	[406918] = { deDE = "Kuriertasche", frFR = "Sac de messager", esES = "Bolsa de mensajero", esMX = "Bolso de mensajero", ptBR = "Bolsa de Mensageiro", ruRU = "Сумка посланника" },
+	[424006] = { deDE = "Hastig eingerollter Beutel", frFR = "Besace roulée à la hâte", esES = "Cartera enrollada a toda prisa", esMX = "Cartera enrollada a las apuradas", ptBR = "Algibeira Enrolada às Pressas", ruRU = "Наскоро завернутая сумка" },
 }
 
 local function NpcName(p)
@@ -2611,7 +2674,14 @@ local function MyChains()
 		return false
 	end
 	local own, foreign, ownActive = {}, {}, {}
-	for _, c in ipairs(CHAINS[token] or {}) do
+	-- 6 Dec 2026: the class chains, then the ones for every class (CHAINS.ALL, the Cozy Sleeping Bag)
+	local src = {}
+	for _, list in ipairs({ CHAINS[token] or {}, CHAINS.ALL or {} }) do
+		for _, c in ipairs(list) do
+			src[#src + 1] = c
+		end
+	end
+	for _, c in ipairs(src) do
 		if c.faction == faction then
 			if not c.races or (race and c.races[race]) then
 				own[#own + 1] = c
@@ -2650,6 +2720,16 @@ end
 
 --- Can this chain start now? Level reached, and its `needs` quest done (a chain that only opens after another one,
 --- e.g. the warrior Whirlwind weapon after The Affray 1719).
+--- A quest of this chain is done or in your log.
+local function Started(c)
+	for _, e in ipairs(c.quests) do
+		if AnyDone(e) or LogQuest(e) then
+			return true
+		end
+	end
+	return false
+end
+
 local function Ready(c, level)
 	if level < c.level or (c.needs and not Done(c.needs)) then
 		return false
@@ -2658,12 +2738,7 @@ local function Ready(c, level)
 	-- (or came into by the other way) is not held back.
 	local gate = c.quests[1] and c.quests[1].gate
 	if gate and not Done(gate) then
-		for _, e in ipairs(c.quests) do
-			if AnyDone(e) or LogQuest(e) then
-				return true
-			end
-		end
-		return false
+		return Started(c)
 	end
 	return true
 end
@@ -2671,6 +2746,10 @@ end
 --- Is this chain on the class quest lists? A note only while you can take it, carry it or once it is done (an intro
 --- never as done: its spell chain lists that quest). Everything else always.
 local function Listed(c, level)
+	-- 6 Dec 2026: a chain for every class (Cozy Sleeping Bag) is not a class quest: not on those lists
+	if c.general then
+		return false
+	end
 	if not c.note then
 		return true
 	end
@@ -2994,6 +3073,10 @@ local function StepRaw(c)
 	if c.doneAfter and Done(c.doneAfter) then
 		return nil, ("not needed any more: quest %d of the main chain is done"):format(c.doneAfter)
 	end
+	-- doneItem (6 Dec 2026, Cozy Sleeping Bag): the reward is in your bags = done, also when the quest flags say nothing
+	if c.doneItem and HaveItem(c.doneItem) then
+		return nil, ("done: item %d is in your bags"):format(c.doneItem)
+	end
 	local e = Current(c)
 	if not e then
 		return nil, "all quests done"
@@ -3279,6 +3362,10 @@ local function ChainName(c)
 	if c.nameKey then
 		return ns:L(c.nameKey)
 	end
+	-- 6 Dec 2026: the reward item's own name, as this client says it (Cozy Sleeping Bag)
+	if c.nameItem then
+		return ItemName(c.nameItem, c.nameFallback)
+	end
 	return SpellName(c.spell)
 end
 
@@ -3319,6 +3406,10 @@ local function Where(p)
 	if p.areas then
 		s = s .. " · " .. ns:L("FCQ_AREAS_FMT"):format(p.areas)
 	end
+	-- 6 Dec 2026: how to reach a small object (the sleeping bag chain: on top of Thoradin's Wall, a ledge in Loch Modan)
+	if p.tip then
+		s = s .. " · " .. (p.tipMap and ns:L(p.tip):format(ZoneName(p.tipMap)) or ns:L(p.tip))
+	end
 	return s
 end
 
@@ -3342,7 +3433,8 @@ local function StepWhat(s)
 end
 
 local function StepText(c, s)
-	return ns:L("FCQ_LINE_FMT"):format(ChainName(c), c.level, StepWhat(s))
+	-- 6 Dec 2026: a chain for every class does not say "class quest"
+	return ns:L(c.general and "FCQ_GEN_LINE_FMT" or "FCQ_LINE_FMT"):format(ChainName(c), c.level, StepWhat(s))
 end
 
 --- For "Do this now": the line for the first chain you can do now, and its step (for the arrow).
@@ -3411,7 +3503,7 @@ function ns.ForeverClassQuestNowParts()
 		return nil
 	end
 	local p = s.place
-	local out = { chain = ChainName(c), level = c.level, kind = s.kind }
+	local out = { chain = ChainName(c), level = c.level, kind = s.kind, general = c.general == true, low = c.low == true }
 	if p then
 		out.npc = p.npc and NpcName(p) or nil
 		out.zone, out.x, out.y = ZoneName(p.m) .. UpNote(p), p.x, p.y
@@ -3434,6 +3526,11 @@ end
 local function CardData()
 	local c, s = NowPick()
 	if not c then
+		return nil
+	end
+	-- 6 Dec 2026: a chain for every class (Cozy Sleeping Bag) gets a card only once you started it; before that it is a
+	-- tip in "Do this now" (Sparring's plan, point 2), so the card does not sit there for players who do not want it.
+	if c.general and not Started(c) then
 		return nil
 	end
 	local p, who = s.place, nil
@@ -3461,9 +3558,14 @@ local function CardData()
 	if p and p.areas then
 		where = where .. "  ·  " .. ns:L("FCQ_AREAS_FMT"):format(p.areas)
 	end
+	if p and p.tip then
+		where = where .. "\n" .. (p.tipMap and ns:L(p.tip):format(ZoneName(p.tipMap)) or ns:L(p.tip))
+	end
 	local note
 	if c.note then
 		note = ns:L("FCQ_CARD_NOTE")
+	elseif c.general then
+		note = ns:L("FCQ_CARD_GEN_FMT"):format(ChainName(c))
 	elseif c.spell then
 		note = ns:L("FCQ_CARD_SPELL_FMT"):format(SpellName(c.spell))
 	else
@@ -3814,6 +3916,13 @@ function ns.ForeverClassQuestSlash(arg)
 			skip and (" — not in Do this now: " .. skip) or ""))
 		if s and s.place and s.place.src then
 			print(("    place of %s from: %s"):format(NpcName(s.place), s.place.src))
+		end
+		-- 6 Dec 2026 (Cozy Sleeping Bag): what the sources do not agree on, said here instead of guessed
+		if c.general then
+			print(("    for every class; reward item %d in your bags: %s; fireworks: %s"):format(c.doneItem or 0,
+				tostring(c.doneItem and HaveItem(c.doneItem)), tostring(ns._fcqGeneralFireworks or "last quest not handed in this session")))
+			print("    NOT SURE: step 1 ends at Burned-Out Remains (Polestar, QuestieDB) or Nailed Plank 424010 (Zygor, Horde);"
+				.. " same spot. Wowhead puts object 415106 in Westfall, the other three sources in the Barrens.")
 		end
 		for _, e in ipairs(c.quests) do
 			local q = LogQuest(e) or e.q
@@ -4169,7 +4278,24 @@ do
 		"PLAYER_REGEN_ENABLED" }) do
 		pcall(ev.RegisterEvent, ev, e)
 	end
-	ev:SetScript("OnEvent", Soon)
+	ev:SetScript("OnEvent", function(_, event, questID)
+		-- 6 Dec 2026 (Sparring's plan for the Cozy Sleeping Bag, point 3): the last quest of a general chain handed in =
+		-- fireworks, through the level-up door (its switch, its wait for the end of a fight).
+		if event == "QUEST_TURNED_IN" and type(questID) == "number" then
+			for _, c in ipairs(CHAINS.ALL or {}) do
+				local lastQ = c.quests[#c.quests]
+				if lastQ and lastQ.q == questID then
+					ns._fcqGeneralFireworks = ("quest %d handed in: %s"):format(questID,
+						ns.FireFireworks and "fireworks asked (see /mh fireworks)" or "no fireworks module")
+					if ns.FireFireworks then
+						pcall(ns.FireFireworks, ChainName(c))
+					end
+					break
+				end
+			end
+		end
+		Soon()
+	end)
 end
 
 function ns.ForeverCQWindowLine()

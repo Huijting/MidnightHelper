@@ -2613,6 +2613,12 @@ for k, v in pairs({
 	FOV_TIP_PROF_SW_USEDFOR = "\"Verwendet für\" bei Reagenzien, \"deine Klasse kann das nie benutzen\" und \"gebraucht für eine Quest in deinem Log\". Dasselbe wie /mh usedfor on|off.",
 	FOV_PROF_SW_TOOLGUARD = "Warnen, bevor du dein letztes Werkzeug verlierst",
 	FOV_TIP_PROF_SW_TOOLGUARD = "Eine rote Zeile im Tooltip bei einem Händler, ein Hinweis, wenn du es zerstörst, und ein Knopf Zurückkaufen, wenn du es doch verkauft hast. Dasselbe wie /mh toolguard on|off.",
+	-- Cozy Sleeping Bag chain (6 Dec 2026): translated by Bouwchat 06-12 (4), not by a native speaker. %s = client names.
+	FCQ_GEN_LINE_FMT = "%s (ab Stufe %d), eine Questreihe für jede Klasse: %s",
+	FCQ_GEN_TITLE_FMT = "Questreihe: %s",
+	FCQ_CARD_GEN_FMT = "Für jede Klasse · Belohnung: %s",
+	FCQ_SB_TIP_WALL = "oben auf der Mauer; zu Fuß kletterst du auf der Seite von %s über einen Karren hinauf",
+	FCQ_SB_TIP_FIGURINE = "auf einem Felsvorsprung über dem Wasserfall, unterhalb des Damms; spring vorsichtig hinunter",
 }) do
 	if t[k] == nil or (en and t[k] == en[k]) then
 		t[k] = v
