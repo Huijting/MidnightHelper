@@ -1,17 +1,17 @@
-# Midnight Helper 5.18.1
+# Midnight Helper 5.18.2
 
-An update for WoW Forever, plus a fix for everyone. WoW Forever: restart the game after updating (a `/reload` is not enough). Midnight: a `/reload` is enough.
+The flight timer comes to Midnight, plus updates for WoW Forever. Restart the game after updating, in both Midnight and WoW Forever (a `/reload` is not enough).
+
+## Midnight
+
+- **Flight timer.** During a flight, a small panel counts down to the landing, with a bar that empties. The first time you fly a route it counts up; after that it knows the real time. A `/reload` in the air does not reset it, and you can drag the panel where you like. Switch: "Flight timer and flight times" under Route arrow in the settings.
+- **Flight times on the flight map.** Hover a flight point you have flown to before: the tooltip shows the flight time.
 
 ## WoW Forever
 
-- **Flight timer.** During a flight, a small panel counts down to the landing, with a bar that empties. On a route you have not flown yet it shows an estimate (~); after one flight it knows the real time. A `/reload` in the air does not reset it, and you can drag the panel where you like. If you use FlightGames, Midnight Helper leaves the timer to FlightGames. Switch: "Flight timer and flight times" in Quiet helpers.
-- **Flight times on the flight map.** Hover a flight point: the tooltip shows the flight time ("about" while it is still an estimate).
-- **Time for a new zone.** When your zone gets too low for your level, "Do this now" names the next zone with its levels. The "Next zone" button sets the arrow there. It stays quiet while a quest guide (Polestar, Zygor) runs.
-- **Better gear advice for Shaman and Paladin.** Agility, Stamina and Armor now count a little, so an item with slightly less Strength but more of the rest can be an upgrade. Protection Paladins weigh Armor more. Hunters: when two items have the same Agility, more Stamina wins.
-- **Spell tooltips in How you play.** Hover a spell name to see the game's own tooltip; shift-click puts it in chat.
-- **Rare window.** The Target button no longer gives an error. When the rare is too far away to target, it says "Target: come closer".
-- **Hearthstone on your own map.** The route arrow can now suggest your Hearthstone when it is ready and walking would take more than 3 minutes longer.
+- **Mail waiting.** When mail is waiting for you, a small envelope shows in "Do this now". Hover it to see the nearest mailbox and how far it is; click it and the arrow takes you there. Village mailboxes count too, not only the ones in the capitals.
+- **Class quests.** A side quest (like "Seeking the Kor Gem") no longer stays on your Home card after you finished its main questline. Thanks to Samtat for reporting this on our Discord!
 
 ## For everyone
 
-- **No more error in a fight** when you hover a spell in Blizzard's damage meter. Midnight Helper's other tooltip lines got the same check. Thanks to Samtat for reporting this on our Discord!
+- **No reminders while you are dead.** The "do something" reminders (a missing buff, the open button for something in your bags, "Do this now", interrupt and dispel prompts) stay away while you are dead or a ghost, and come back once you are alive again.

@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented in this file.
 
+## 5.18.2
+
+📌 **2026-12-06, RELEASE (Rob via Sparring 06-12, letterlijk: "Testronje voor Midnight Forever is goed gegaan. Je hebt
+een go voor 5.18.2."; gewone release, geen beta).** Commits v5.18.1..HEAD + deze release-commit. In-game:
+CHANGELOG_5182_1 t/m _4. `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.18.2.md` (byte-gelijk). Nieuwe bestanden in beide
+toc's (FlightTrips.lua; retail ook FlightTripsMidnight.lua + ForeverFlightTimer.lua) → herstart in beide spellen.
+Geen class-teksten in de delta (alleen doneAfter-logica); class_check 0 FOUT.
+
+- **Midnight vliegklok + gedeelde kern** FlightTrips.lua; vroeg landen telt niet (1b7545b).
+- **Geen "doe iets"-meldingen als dood/geest** (a601b38).
+- **Forever post:** envelop in Doe dit nu, klik = pijl naar de dichtstbijzijnde bus (ac48059); 38 dorpsbussen (42535f3).
+- **Forever class quests:** zij-keten klaar na de hoofdketen (doneAfter; Kor Gem, Verigan) (cb3d202). Thanks to
+  Samtat for reporting this on our Discord!
+- Gather-seed opnieuw gebouwd (116 plekken op 5 kaarten).
+- Dev: `/mh mail [test|stop]`, `/mh flighttimer` in Midnight; Discord-bot leest ook #suggestions en #support (buiten
+  de repo).
+
 ## 5.18.1
 
 📌 **2026-12-06, RELEASE (Rob via Sparring 06-12, letterlijk: "go voor 5.18.1"; gewone release, geen beta).** Commits

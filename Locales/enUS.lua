@@ -4296,6 +4296,10 @@ ns._mhLocales.enUS = {
 	CHANGELOG_5170_3 = "Forever: Which weapon? explains for every class what a new weapon type means. How to play has more When needed tips (Cold Snap, Seal of Wisdom, Curse of the Elements, Dampen Magic, Shaman cleansing totems and more).",
 	CHANGELOG_5170_4 = "Forever: Skill up shows roughly what buying the rest of your ingredients costs.",
 	-- 5.18.1, 6 Dec 2026 (Rob via Sparring 06-12: "go voor 5.18.1"). Player things only.
+	CHANGELOG_5182_1 = "Midnight: the flight timer is here too. During a flight a small panel counts down to the landing; the first time on a route it counts up, after that it knows the time and the flight map tooltip shows it. Switch: Flight timer and flight times under Route arrow in the settings.",
+	CHANGELOG_5182_2 = "No more \"do something\" reminders while you are dead or a ghost (missing buff, the open button, Do this now, interrupt/dispel prompts); they come back when you are alive again.",
+	CHANGELOG_5182_3 = "Forever: an envelope in Do this now when mail is waiting; hover it for the nearest mailbox, click it for the arrow. Village mailboxes count too.",
+	CHANGELOG_5182_4 = "Forever class quests: a side quest (like Seeking the Kor Gem) no longer stays on your Home card after you finished its main questline. Thanks to Samtat for reporting this on our Discord!",
 	CHANGELOG_5181_1 = "Forever: a flight timer counts down to the landing during a flight, and the flight map shows the flight time when you hover a flight point (an estimate until you have flown the route once). Switch: Flight timer and flight times in Quiet helpers.",
 	CHANGELOG_5181_2 = "Forever, Do this now: when your zone gets too low for your level it names the next zone with its levels; the Next zone button sets the arrow there (quiet while Polestar or Zygor runs).",
 	CHANGELOG_5181_3 = "Forever, gear advice: for Shaman and Paladin, Agility, Stamina and Armor count a little; Protection Paladins weigh Armor more; for Hunters more Stamina wins a tie.",

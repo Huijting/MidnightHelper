@@ -28,10 +28,22 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 6 dec 2026 — RELEASE 5.18.2 (Midnight: vliegklok; Forever: post-envelop + dorpsbussen, class-quest-fix; geen meldingen als je dood bent)
+- Tag + commit:   v5.18.2 / (release-commit, zie git log)
+- Status:         getagd
+- Mag op de site: ja zodra "staat op CurseForge" (Rob via Sparring 06-12: "Je hebt een go voor 5.18.2"). Nieuws:
+                  `docs/CURSEFORGE_5.18.2.md` (= `RELEASE_NOTES.md`). Cijferstrook: versie 5.18.2, datum 6 dec 2026.
+                  Herstart nodig in Midnight én Forever.
+- Speler ziet:    zie de release-tekst. Rob: "Testronje voor Midnight Forever is goed gegaan" *(getest door Rob; welke
+                  punten precies staat in TESTLIJST)*; post-envelop + pijl *(getest door Rob)*.
+- Knoplabels:     FFLY_SW (Midnight: instellingen → Route arrow)
+- Commando's:     geen nieuwe voor spelers
+- Spel:           allebei
+
 ## 6 dec 2026 — Vliegklok ook in Midnight (punt V)
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit, nog niet in het spel getest)
+- Tag + commit:   v5.18.2
+- Status:         getagd (zie RELEASE 5.18.2)
+- Mag op de site: ja zodra 5.18.2 op CurseForge staat
 - Speler ziet:    Tijdens een vlucht telt een klein paneel af tot de landing. De eerste keer op een route telt het op;
                   daarna weet MH de tijd en staat die ook in de tooltip van het vliegpunt op de vliegkaart.
 - Knoplabels:     FFLY_SW, FFLY_SW_DESC_MN (instellingen, kopje Route-pijl)

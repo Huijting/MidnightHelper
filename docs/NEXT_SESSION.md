@@ -17,6 +17,12 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 6 dec (Bouwchat 06-12) — de stand
 
+R2. 🚀 **RELEASE 5.18.2** (Rob via Sparring 06-12, letterlijk: *"Testronje voor Midnight Forever is goed gegaan. Je hebt
+   een go voor 5.18.2."*). Alles van v5.18.1 t/m 1b7545b + de release-commit: V (Midnight-vliegklok), D2 (dood/geest),
+   M (post-envelop + 38 dorpsbussen), K (Kor Gem/Verigan doneAfter, bedankt Samtat). In-game CHANGELOG_5182_1-4;
+   RELEASE_NOTES = docs/CURSEFORGE_5.18.2.md. Gather-seed 116 plekken. Herstart in beide spellen. Tag v5.18.2;
+   CurseForge-stand: zie SITE_SEIN (wordt bijgewerkt na de CF-meting).
+
 K. 🐞 **Discord (Samtat): Kor Gem bleef hangen — GEREPAREERD** (Rob: *"Kijk maar eventjes."*; Discord-fouten mogen
    gerepareerd worden). ForeverClassQuests.lua: nieuw veld `doneAfter` op een zijketen = klaar zodra die quest van de
    hoofdketen af is (StepRaw, reden in /mh classquest). wolfsbanegem doneAfter 95036; veriganore + verigangem doneAfter

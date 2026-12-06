@@ -4,6 +4,16 @@ local changelogFrame
 
 local CHANGELOG_ENTRIES = {
 	{
+		version = "5.18.2",
+		lines = {
+			-- 6 Dec 2026, release on Rob's "Je hebt een go voor 5.18.2" (via Sparring 06-12).
+			"CHANGELOG_5182_1",
+			"CHANGELOG_5182_2",
+			"CHANGELOG_5182_3",
+			"CHANGELOG_5182_4",
+		},
+	},
+	{
 		version = "5.18.1",
 		lines = {
 			-- 6 Dec 2026, release on Rob's "go voor 5.18.1" (via Sparring 06-12); check round A + B on the 6 Dec delta done.
