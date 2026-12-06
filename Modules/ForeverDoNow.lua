@@ -378,6 +378,7 @@ local ACTS = {
 		end
 	end, label = "FPROF_TITLE" },
 	dungeons = { fn = function() if ns.ShowForeverDungeons then ns.ShowForeverDungeons() end end, label = "FDUNG_BTN" },
+	zonetip = { fn = function() if ns.ForeverZoneTipGo then ns.ForeverZoneTipGo() end end, label = "FZONE_BTN" },
 	legacy = { page = "legacy", label = "FOV_TAB_LEGACY" },
 	-- 21 Nov 2026 (Wolfsbane): Find on Two-Handed Swords (spell 202) with the arrow to the nearest weapon master.
 	twohand = { fn = function()
@@ -453,6 +454,16 @@ function Collect()
 			out.tips[#out.tips + 1] = tip
 			item(tip, "dungeons", true)
 			out.actions.dungeons = true
+		end
+	end
+	-- 6 Dec 2026 (Rob via Sparring 06-12: "alles ja"): your zone is getting too low → the next zone (ForeverZoneTip.lua).
+	-- A tip: it does not make the window appear by itself.
+	if ns.ForeverZoneTipLine then
+		local okZ, zt = pcall(ns.ForeverZoneTipLine)
+		if okZ and type(zt) == "string" then
+			out.tips[#out.tips + 1] = zt
+			item(zt, "zonetip", true)
+			out.actions.zonetip = true
 		end
 	end
 	-- Best stats for you now (tips: they never open the window by themselves).
@@ -1151,6 +1162,9 @@ local function Build()
 	f.btnTurnIn = Btn(f, 10, function()
 		ACTS.turnin.fn()
 	end)
+	f.btnZone = Btn(f, 10, function()
+		ACTS.zonetip.fn()
+	end)
 	-- 17 Nov 2026 (product plan step 2): the same list, bigger, with a button per line.
 	f.btnOverview = Btn(f, 10, function()
 		if ns.ShowForeverOverviewPage then
@@ -1441,6 +1455,7 @@ local function Render(info)
 	f.btnDungeons:SetText(ns:L("FDUNG_BTN"))
 	f.btnClassQuest:SetText(ns:L("FCQ_BTN"))
 	f.btnTurnIn:SetText(ns:L("FQDB_BTN_TURNIN"))
+	f.btnZone:SetText(ns:L("FZONE_BTN"))
 	f.btnOverview:SetText(ns:L("FDONOW_OPEN_OVERVIEW"))
 	f.btnPlay:SetText(ns:L("FOV_TAB_PLAY"))
 	-- Buttons only for what is on the list; they close up from the left. Each as wide as its own text (Rob's 21.png,
@@ -1449,7 +1464,7 @@ local function Render(info)
 	for _, pair in ipairs({ { f.btnClassQuest, info.actions.classquest },
 		{ f.btnTrainer, info.actions.trainer }, { f.btnRanks, info.actions.ranks },
 		{ f.btnWeapons, info.actions.weapons }, { f.btnProfs, info.actions.profs },
-		{ f.btnDungeons, info.actions.dungeons }, { f.btnTurnIn, info.actions.turnin },
+		{ f.btnDungeons, info.actions.dungeons }, { f.btnTurnIn, info.actions.turnin }, { f.btnZone, info.actions.zonetip },
 		{ f.btnOverview, ns.ShowForeverOverviewPage ~= nil }, { f.btnPlay, ns.ShowPlayCardWindow ~= nil } }) do
 		local b, on = pair[1], pair[2]
 		if on then

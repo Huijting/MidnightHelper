@@ -20622,6 +20622,7 @@ if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 	FQH_WHY_ARMOR = "mehr Rüstung, kein Unterschied bei den Werten",
 	FQH_WHY_DPS = "mehr Schaden pro Sekunde, kein Unterschied bei den Werten",
 	FQH_WHY_MAIN_FMT = "Hauptwerte für einen %s",
+	FQH_WHY_MINOR_FMT = "die zusätzlichen Werte wiegen für einen %s mehr",
 	FQH_TAKE_EMPTY_FMT = "Nimm %s: %s (%s). Dieser Platz ist gerade leer.",
 	FQH_TAKE_FMT = "Nimm %s: %s gegenüber dem, was du trägst (%s).",
 	FGEAR_TIP_FMT = "MH: %s gegenüber dem, was du trägst (%s).",
@@ -20865,6 +20866,7 @@ if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 	FQH_WHY_ARMOR = "plus d'armure, pas de différence de caractéristiques",
 	FQH_WHY_DPS = "plus de dégâts par seconde, pas de différence de caractéristiques",
 	FQH_WHY_MAIN_FMT = "caractéristiques principales pour un %s",
+	FQH_WHY_MINOR_FMT = "les caractéristiques en plus comptent davantage pour un %s",
 	FQH_TAKE_EMPTY_FMT = "Prends %s : %s (%s). Cet emplacement est vide pour l'instant.",
 	FQH_TAKE_FMT = "Prends %s : %s par rapport à ce que tu portes (%s).",
 	FGEAR_TIP_FMT = "MH: %s par rapport à ce que tu portes (%s).",
@@ -21108,6 +21110,7 @@ if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 	FQH_WHY_ARMOR = "más armadura, sin diferencia de atributos",
 	FQH_WHY_DPS = "más daño por segundo, sin diferencia de atributos",
 	FQH_WHY_MAIN_FMT = "atributos principales para un %s",
+	FQH_WHY_MINOR_FMT = "los atributos extra pesan más para un %s",
 	FQH_TAKE_EMPTY_FMT = "Toma %s: %s (%s). Esa ranura está vacía ahora.",
 	FQH_TAKE_FMT = "Toma %s: %s más que lo que llevas puesto (%s).",
 	FGEAR_TIP_FMT = "MH: %s más que lo que llevas puesto (%s).",
@@ -21351,6 +21354,7 @@ if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 	FQH_WHY_ARMOR = "mais armadura, sem diferença de atributos",
 	FQH_WHY_DPS = "mais dano por segundo, sem diferença de atributos",
 	FQH_WHY_MAIN_FMT = "atributos principais de %s",
+	FQH_WHY_MINOR_FMT = "os atributos extras pesam mais para %s",
 	FQH_TAKE_EMPTY_FMT = "Pegue %s: %s (%s). Esse espaço está vazio agora.",
 	FQH_TAKE_FMT = "Pegue %s: %s a mais do que o que você está usando (%s).",
 	FGEAR_TIP_FMT = "MH: %s a mais do que o que você está usando (%s).",
@@ -25388,6 +25392,10 @@ if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 	FPROFG_TITLE_NOTE = "In Forever nennt der Titel eines Lehrers einen Rang höher als das, was er lehrt. Die Liste unten zeigt das echte Maximum.",
 	FPROFG_BUY = "Wo kaufen",
 	FDONOW_PROF_ONE = "Du kannst noch 1 Hauptberuf lernen.",
+	FZONE_TIP_FMT = "Dein Gebiet wird zu niedrig für deine Stufe. Nächstes Gebiet: %s (Stufe %d-%d).",
+	FZONE_BTN = "Nächstes Gebiet",
+	FZONE_ARROW_FMT = "Pfeil nach %s (Stufe %d-%d): die Mitte des Gebiets.",
+	FZONE_NONE = "Gerade kein nächstes Gebiet.",
 	FDONOW_PROF_TWO = "Du kannst noch 2 Hauptberufe lernen.",
 }) end
 
@@ -25424,6 +25432,10 @@ if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 	FPROFG_TITLE_NOTE = "Dans Forever, le titre d'un maître indique un rang au-dessus de ce qu'il enseigne. La liste ci-dessous montre le vrai maximum.",
 	FPROFG_BUY = "Où acheter",
 	FDONOW_PROF_ONE = "Tu peux encore apprendre 1 métier principal.",
+	FZONE_TIP_FMT = "Ta zone devient trop basse pour ton niveau. Zone suivante : %s (niveaux %d-%d).",
+	FZONE_BTN = "Zone suivante",
+	FZONE_ARROW_FMT = "Flèche vers %s (niveaux %d-%d) : le centre de la zone.",
+	FZONE_NONE = "Pas de zone suivante pour l'instant.",
 	FDONOW_PROF_TWO = "Tu peux encore apprendre 2 métiers principaux.",
 }) end
 
@@ -25460,6 +25472,10 @@ if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 	FPROFG_TITLE_NOTE = "En Forever, el título de un instructor indica un rango más alto del que enseña. La lista de abajo muestra el máximo real.",
 	FPROFG_BUY = "Dónde comprar",
 	FDONOW_PROF_ONE = "Aún puedes aprender 1 profesión principal.",
+	FZONE_TIP_FMT = "Tu zona se está quedando baja para tu nivel. Siguiente zona: %s (niveles %d-%d).",
+	FZONE_BTN = "Siguiente zona",
+	FZONE_ARROW_FMT = "Flecha a %s (niveles %d-%d): el centro de la zona.",
+	FZONE_NONE = "Ahora no hay una siguiente zona.",
 	FDONOW_PROF_TWO = "Aún puedes aprender 2 profesiones principales.",
 }) end
 
@@ -25496,6 +25512,10 @@ if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 	FPROFG_TITLE_NOTE = "No Forever, o título de um treinador indica um grau acima do que ele ensina. A lista abaixo mostra o máximo real.",
 	FPROFG_BUY = "Onde comprar",
 	FDONOW_PROF_ONE = "Você ainda pode aprender 1 profissão principal.",
+	FZONE_TIP_FMT = "Sua zona está ficando baixa para o seu nível. Próxima zona: %s (níveis %d-%d).",
+	FZONE_BTN = "Próxima zona",
+	FZONE_ARROW_FMT = "Seta para %s (níveis %d-%d): o centro da zona.",
+	FZONE_NONE = "Nenhuma próxima zona agora.",
 	FDONOW_PROF_TWO = "Você ainda pode aprender 2 profissões principais.",
 }) end
 

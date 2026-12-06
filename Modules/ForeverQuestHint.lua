@@ -249,6 +249,9 @@ local WEIGHT = { 1, 0.5 } -- first main stat counts fully, the second half (Fore
 local curSpellW = 0
 local curHeal = false -- the role heals: Spell Healing counts, Spell Damage does not
 local curSchools = {} -- schools whose own damage line counts for this spec (ForeverMainStats.lua `schools`)
+-- 6 Dec 2026 (Rob via Sparring 06-12, Shaman belt: "optie a , trek aan"): stats that count "a little" for this def, per
+-- point (ForeverMainStats.lua `minor`, e.g. AGILITY / STAMINA / ARMOR). Never a stat that is already a main stat.
+local curMinor = {}
 
 --- The spell value of a stats table for the role in use: spell power (damage AND healing) plus, for a healer, the
 --- healing-only line and half the mana per 5 seconds (AFGELEID, "small"); for a damage role the damage-only line and
@@ -296,11 +299,25 @@ local function MainFor(def)
 	for _, s in ipairs((def and def.schools) or {}) do
 		curSchools[s] = true
 	end
+	curMinor = {}
 	if not def then
 		return nil
 	end
+	local main = def.main
 	if def.later and ns.ForeverKnownSpell and ns.ForeverKnownSpell(def.later.talent) then
-		return def.later.main
+		main = def.later.main
+	end
+	local inMain = {}
+	for _, k in ipairs(main or {}) do
+		inMain[k] = true
+	end
+	for k, w in pairs(def.minor or {}) do
+		if not inMain[k] and type(w) == "number" and w > 0 then
+			curMinor[k] = w
+		end
+	end
+	if main ~= def.main then
+		return main
 	end
 	-- 16 Nov 2026: a role row where the guides disagree counts both stats the same (ForeverMainStats.lua, choice 3).
 	if def.equal then
@@ -327,11 +344,24 @@ local function Score(stats, main, stamTie)
 			staInMain = true
 		end
 	end
-	local tie = (stamTie and not staInMain) and ((stats and stats.STAMINA) or 0) or 0
+	local tie = (stamTie and not staInMain and not curMinor.STAMINA) and ((stats and stats.STAMINA) or 0) or 0
 	if curSpellW > 0 then
 		s = s + SpellValue(stats) * curSpellW
 	end
+	for k, w in pairs(curMinor) do
+		s = s + ((stats and stats[k]) or 0) * w
+	end
 	return s, tie
+end
+
+--- The main stats alone (no minor stats, no spell damage): to tell whether the minor stats decided a verdict.
+local function MainOnly(stats, main)
+	local s = 0
+	for i, k in ipairs(main or {}) do
+		local w = (main.equal and i == 2) and 1 or (WEIGHT[i] or 0)
+		s = s + ((stats and stats[k]) or 0) * w
+	end
+	return s
 end
 
 --- What the player wears in ONE slot: main score, stamina, armor, stats, link, equipLoc.
@@ -500,6 +530,11 @@ local function Explain(row, main, stamTie, token)
 	if stamTie then
 		shown[#shown + 1] = "STAMINA"
 	end
+	for _, k in ipairs({ "AGILITY", "STAMINA" }) do -- 6 Dec 2026: the minor stats too (Armor has its own part below)
+		if curMinor[k] then
+			shown[#shown + 1] = k
+		end
+	end
 	for _, k in ipairs(shown) do
 		if not done[k] then
 			done[k] = true
@@ -530,6 +565,10 @@ local function Explain(row, main, stamTie, token)
 	local why
 	if row.ds == 0 and row.dsta == 0 then
 		why = (row.ddps and row.ddps >= 0.05) and ns:L("FQH_WHY_DPS") or ns:L("FQH_WHY_ARMOR")
+	elseif next(curMinor) and row.ds > 0
+		and MainOnly(row.stats, main) - MainOnly(row.worn and row.worn.stats, main) <= 0 then
+		-- 6 Dec 2026: the main stats alone do not win; the minor stats (Agility, Stamina, Armor) tip it.
+		why = ns:L("FQH_WHY_MINOR_FMT"):format(WhoFor(token))
 	else
 		why = ns:L("FQH_WHY_MAIN_FMT"):format(WhoFor(token))
 	end
@@ -776,7 +815,9 @@ local function Sidegrade(row)
 	if row.ddps and row.ddps >= 0.05 then
 		return false -- more weapon damage as well: a real upgrade for a fighter
 	end
-	local loss = math.max(0, -(row.dsta or 0)) + math.max(0, -(row.darm or 0)) / SIDE_ARMOR_PER_POINT
+	-- 6 Dec 2026: a stat this def already weighs as `minor` is inside row.ds; do not count its loss a second time.
+	local loss = math.max(0, -(row.dsta or 0))
+		+ (curMinor.ARMOR and 0 or math.max(0, -(row.darm or 0)) / SIDE_ARMOR_PER_POINT)
 	return loss > 0 and loss >= row.ds
 end
 

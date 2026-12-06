@@ -5392,6 +5392,7 @@ ns._mhLocales.enUS = {
 	FQH_WHY_ARMOR = "more armor, no stat difference",
 	FQH_WHY_DPS = "more damage per second, no stat difference",
 	FQH_WHY_MAIN_FMT = "main stats for a %s",
+	FQH_WHY_MINOR_FMT = "the extra stats outweigh it for a %s",
 	FQH_TAKE_EMPTY_FMT = "Take %s: %s (%s). That slot is empty now.",
 	FQH_TAKE_FMT = "Take %s: %s over what you wear (%s).",
 	-- Forever gear tooltip line (ForeverQuestHint.lua, Rob 11 Nov 2026): first %s = "+3 Strength, +12 Armor", second = why.
@@ -8146,6 +8147,11 @@ ns._mhLocales.enUS = {
 	FPROFG_TITLE_NOTE = "In Forever a trainer's title names one rank higher than what it teaches. The list below shows the real maximum.",
 	FPROFG_BUY = "Where to buy",
 	FDONOW_PROF_ONE = "You can still learn 1 main profession.",
+	-- 6 Dec 2026: the "next zone" tip (ForeverZoneTip.lua). %s = the client's zone name.
+	FZONE_TIP_FMT = "Your zone is getting too low for your level. Next zone: %s (levels %d-%d).",
+	FZONE_BTN = "Next zone",
+	FZONE_ARROW_FMT = "Arrow to %s (levels %d-%d): the middle of the zone.",
+	FZONE_NONE = "No next zone to show right now.",
 	FDONOW_PROF_TWO = "You can still learn 2 main professions.",
 	-- 12 Nov 2026: "Do this now / All caught up / Coming up" (ForeverDoNow.lua).
 	FDONOW_TITLE = "Do this now",

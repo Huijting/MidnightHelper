@@ -26,30 +26,36 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Forever "Doe dit nu": volgende quest-stap + volgend questgebied (idee uit New Player Companion, 6 dec) — ✅ JA voor STAP 0 (meten/onderzoek); bouwen pas na de meting + Robs nieuwe ja
-- Rob via Sparring 06-12, letterlijk: *"werk een plan uit voor eeen en twee"*, en op Sparrings keuzes 1A/2A/3B: *"jouw
-  advies 🙂 en ik gebruik nu zelf polestar voor forever :)"*.
-- Wat: (1) in "Doe dit nu" de volgende stap van een quest in je log (waar naartoe, of "klaar: inleveren bij …").
-  (2) een gebied-tip "je gebied wordt te laag voor je level; volgende gebied: X".
-- Gekozen: 1A = alles in "Doe dit nu", geen eigen venster. 2A = de gebied-tip alleen als je huidige gebied te laag wordt.
-  3B = de gebied-tip verbergen als een quest-gids aan staat (Polestar, Zygor; dat Zygor erbij hoort is Sparrings lezing,
-  AFGELEID uit Robs zin).
+### Forever "Doe dit nu": volgend questgebied (idee 2 uit New Player Companion, 6 dec) — ✅ JA, GEBOUWD 6 dec, wacht op test · idee 1 (volgende quest-stap) — ❌ NEE
+- Rob via Sparring 06-12, letterlijk: *"werk een plan uit voor eeen en twee"*, op 1A/2A/3B: *"jouw advies 🙂 en ik
+  gebruik nu zelf polestar voor forever :)"*, daarna op "idee 2 bouwen": *"alles ja, paladin is best belangrijk en word
+  het meest voor tanken gebruikt,,"*.
+- ❌ Idee 1 NEE. Rob, letterlijk: *"ik stap van idee 1 af, het maakt dat mensen misschien te vaak heen en weer moeten
+  lopen, we zijn geen levelingsguide met hoe je het snelste levelt"*.
 - Herkomst: New Player Companion 0.0.37 (Forever) heeft geen licentie: alleen het idee, niets van code, tekst of data.
-  Zijn gebied-levels komen van xproute.com: niet gebruiken.
-- Stap 0 idee 1 GEBOUWD 6 dec: stille meting `/mh queststeps` (onderaan ForeverQuestieDB.lua) schrijft naar
-  `ns.db.questStepsProbe` wat Forever per quest teruggeeft (GetInfo, GetNextWaypoint(+Text), ReadyForTurnIn, IsComplete,
-  GetQuestObjectives, GetQuestWatchType, IsOnMap, GetQuestDifficultyLevel; plus GetQuestsOnMap van je kaart). Per call
-  "missing" / "error" / "nil" apart (nil ≠ afwezig). Erbij voor idee 2: C_Map.GetMapLevels voor je kaart, Forevers eigen
-  gebieden en alle zones onder de continenten, en UnitQuestTrivialLevelRange. Spelers zien niets. Offline getest met
-  nagebootste API (alle soorten antwoord komen goed in de tabel); NIET in het spel gezien. Test: TESTLIJST "6 dec".
-- Stap 0 idee 2 (onderzoek): level-bereik per Forever-gebied uit Blizzards eigen data (wago DB2). Ronde A klaar
-  (`docs/forever/ZONE_LEVELS_RONDE_A_2026-12-06.md`): geen zone-bereik in de DB2, wel een level per sub-gebied
-  (AreaTable.ExplorationLevel) waaruit een bereik per zone volgt (AFGELEID); Mount Hyjal en Shen'dralas zonder data.
-  Ronde B klaar (`ZONE_LEVELS_RONDE_B_2026-12-06.md`): bevestigd; startzones beginnen op 1, één regel voor uitschieters
-  kiezen, factie uit AreaTable.FactionGroupMask van de zone-rij. Wacht nu op Robs meting (`/mh queststeps`) en zijn ja.
-- Al bekend (GEMETEN grep 6 dec): `C_Map.GetMapLevels` werkt op retail (ZoneLevelGate.lua:141-150), op Forever nooit
-  gemeten (REVIEW_OPENMAP_2026-11-07.md voorstel 4). `UnitQuestTrivialLevelRange` bestaat in de 71037-API, nooit gelezen.
-- Voor wie: N. Spel: F. Werk: stap 0 klein; de bouw zelf middel (AFGELEID).
+  Zijn gebied-levels komen van xproute.com: niet gebruikt.
+- Meting (`/mh queststeps`, gebouwd en weer weggehaald 6 dec). GEMETEN door Sparring in Robs SavedVariables, run 1 in
+  Orgrimmar (1454), run 2 in The Barrens (1413): GetNextWaypoint/GetNextWaypointText altijd nil, ook naast de
+  inleveraar; GetQuestsOnMap geeft x/y + hasLocalPOI; ReadyForTurnIn en de objectives-tekst werken; C_Map.GetMapLevels
+  geeft 0 voor ELKE zone. Dus: eigen zonetabel nodig.
+- Onderzoek: `docs/forever/ZONE_LEVELS_RONDE_A_2026-12-06.md` + `..._RONDE_B_...`: geen zone-bereik in de Forever-DB2,
+  wel AreaTable.ExplorationLevel per sub-gebied; factie = FactionGroupMask van de zone-rij.
+- GEBOUWD 6 dec (2A + 3B):
+  - `tools/forever_zonelevels.py` → `Modules/ForeverZoneLevelData.lua` (41 gebieden, build 1.60.1.71309). Eén vaste
+    regel voor uitschieters: de laagste/hoogste waarde valt weg zolang hij meer dan 5 levels van zijn buur ligt
+    (mediaan ±10 hield Jaguero Isle 50, Martsirt 56 en Sea of Cinders 56 vast). Startgebieden vanaf 1. Minder dan 3
+    sub-gebieden met een level = geen questgebied (Moonglade). Steden, Mount Hyjal en Shen'dralas doen niet mee.
+  - `Modules/ForeverZoneTip.lua`: tip in "Doe dit nu" (tip = opent het venster niet zelf) "Your zone is getting too low
+    for your level. Next zone: X (levels A-B)." + knop "Next zone" (pijl naar het midden van dat gebied). Te laag = je
+    level boven het hoogste level van je gebied. Volgend gebied: laagste level ≤ jouw level + 1 en hoogste ≥ jouw level
+    + 2, jouw factie of beide, eerst hetzelfde continent, dan het midden het dichtst bij je level (AFGELEID, MH's keuze).
+    Stil in een gevecht, in een instance, in een stad, en als Polestar, Zygor of de Forever Leveling Guide geladen is.
+    Zonenaam = clientnaam (C_Map.GetMapInfo).
+  - Diagnose `/mh zonetip` (beslissing + reden) en `/mh zonetip test <level>` (zelfde beslissing met dat level, en de
+    knop). 4 nieuwe teksten, 6 talen van ons (itIT valt terug op Engels, zoals de rest van "Doe dit nu").
+  - Offline getest (scratch zttest, 13 gevallen). NIET in het spel gezien. Nieuw bestand → spel herstarten.
+    Test: TESTLIJST "6 dec (gebied-tip)".
+- Voor wie: N. Spel: F. Werk: middel.
 
 ### Code-doorlichting van 5 dec (onderhoud, Sparring) — ✅ JA, deels GEBOUWD 5 dec, wacht op test
 - Rob via Sparring 05-12, letterlijk: *"begin met 1 t/m 7 , we hebben nog 30 min met fable en als we eerder klaar zijn

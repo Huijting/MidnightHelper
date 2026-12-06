@@ -27,7 +27,8 @@ ns.FOREVER_MAIN_STATS = {
 		later = { talent = "Champion of the Light", main = { "INTELLECT", "STRENGTH" } } },
 	-- 25 Nov 2026: text lead = the RANGED weapon's damage per second (Sparring's research; the second check kept Agility,
 	-- Spirit and the Careful Aim flip as they are).
-	HUNTER = { main = { "AGILITY", "SPIRIT" }, stamTie = false, lead = "rdps",
+	-- 6 Dec 2026 (Rob via Sparring 06-12: "alles ja"): stamTie on, like Survival (was false: Stamina never counted).
+	HUNTER = { main = { "AGILITY", "SPIRIT" }, stamTie = true, lead = "rdps",
 		later = { talent = "Careful Aim", main = { "AGILITY", "INTELLECT" } } },
 	ROGUE = { main = { "AGILITY", "STRENGTH" }, stamTie = true, lead = "mhdps" }, -- 25 Nov 2026: main-hand weapon DPS first
 	PRIEST = { main = { "INTELLECT", "SPIRIT" }, stamTie = true, lead = "spell", spellW = 1, schools = { "SHADOW", "HOLY" } },

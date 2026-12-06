@@ -3025,14 +3025,14 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		return
 	end
 
-	-- /mh queststeps — WoW Forever: what the game's own quest API answers per quest in your log + zone levels
-	-- (ForeverQuestieDB.lua, bottom; Rob via Sparring 06-12: "werk een plan uit voor eeen en twee"). Diagnosis only,
-	-- writes ns.db.questStepsProbe.
-	if msg:lower() == "queststeps" then
-		if ns.ForeverQuestStepsSlash then
-			ns.ForeverQuestStepsSlash()
+	-- /mh zonetip [test <level>] — WoW Forever: the "next zone" tip's decision and why (ForeverZoneTip.lua; Rob via
+	-- Sparring 06-12: "alles ja"). `test <level>` runs the same decision with that level.
+	local zoneArg = msg:lower() == "zonetip" and "" or msg:lower():match("^zonetip%s+(.+)$")
+	if zoneArg then
+		if ns.ForeverZoneTipSlash then
+			ns.ForeverZoneTipSlash(zoneArg)
 		else
-			print("|cffffcc00Midnight Helper:|r /mh queststeps is for WoW: Forever.")
+			print("|cffffcc00Midnight Helper:|r /mh zonetip is for WoW: Forever (a new file: restart the game once).")
 		end
 		return
 	end
