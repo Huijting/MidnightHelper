@@ -26,6 +26,24 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever-vluchten: aftelklok, vliegtijd in de tooltip, netter leren (idee uit FlightGames, 6 dec) — ✅ JA voor 1, 2, 3 · ❌ NEE voor 4 · nog te bouwen
+- Rob via Sparring 06-12, letterlijk: *"1, 2 ,3 ja , 4 nee"*.
+- Herkomst: FlightGames 3.0.1 (Foofi, CurseForge 1790857); geen licentiebestand = alleen het idee, geen code of tekst.
+- MH heeft al: `foreverFlightTimes` (ForeverTravel.lua ~917-952, hooksecurefunc TakeTaxiNode + PLAYER_CONTROL_LOST/
+  GAINED), 30 yd/s GEMETEN, het FlightMapHint-label.
+- 1. Aftelklok tijdens een vlucht: klein paneel "nog 2:41" + balkje dat leegloopt. Geleerde tijd, anders een schatting
+  uit afstand / 30 yd/s (+ kleine hop-toeslag zoals FLY_HOP), duidelijk als schatting gemarkeerd; onbekend = optellen.
+  Versleepbaar buiten een gevecht, weg bij de landing, aan/uit-schakelaar, `/mh flighttimer` (beslissing + reden, en
+  een test zonder echte vlucht via dezelfde deur).
+- 2. Vliegtijd in de tooltip van een vliegpunt op de Forever-vliegkaart: "Vliegtijd: 2:44" (geleerd) of "ongeveer 2:40"
+  (schatting, afgerond op 10 s). Classic TaxiFrame-knoppen en/of FlightMap-pins: meten wat Forever heeft.
+- 3. Netter leren: vlucht met een laadscherm ertussen telt niet (PLAYER_ENTERING_WORLD tijdens de vlucht); landing ver
+  onder de bekende tijd (< 70%) telt niet; gewogen gemiddelde i.p.v. (oud+nieuw)/2; bij /reload in de lucht loopt de
+  klok door (starttijd per char opslaan, GetServerTime).
+- 4. ❌ NEE: de vliegkaart niet automatisch openen bij de flight master.
+- Teksten in 7 talen (nl handmatig), lint/check_drift, TESTLIJST-punten (herstart bij een nieuw bestand).
+- Voor wie: N + V. Spel: F. Werk: middel.
+
 ### Forever "Doe dit nu": volgend questgebied (idee 2 uit New Player Companion, 6 dec) — ✅ JA, GEBOUWD 6 dec, wacht op test · idee 1 (volgende quest-stap) — ❌ NEE
 - Rob via Sparring 06-12, letterlijk: *"werk een plan uit voor eeen en twee"*, op 1A/2A/3B: *"jouw advies 🙂 en ik
   gebruik nu zelf polestar voor forever :)"*, daarna op "idee 2 bouwen": *"alles ja, paladin is best belangrijk en word

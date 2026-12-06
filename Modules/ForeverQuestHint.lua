@@ -351,6 +351,9 @@ local function Score(stats, main, stamTie)
 	for k, w in pairs(curMinor) do
 		s = s + ((stats and stats[k]) or 0) * w
 	end
+	-- 6 Dec 2026 (controleronde B G2): 3 Agility x 0.2 against 2 Stamina x 0.3 left 1e-16 of rounding noise, which made
+	-- an exact tie a green "better". Round the score to 6 decimals.
+	s = math.floor(s * 1e6 + 0.5) / 1e6
 	return s, tie
 end
 
@@ -565,26 +568,31 @@ local function Explain(row, main, stamTie, token)
 		parts[#parts + 1] = ("%+.1f %s"):format(row.ddps, (type(w) == "string" and w ~= "") and w or "damage per second")
 	end
 	local why
-	if row.ds == 0 and row.dsta == 0 then
-		why = (row.ddps and row.ddps >= 0.05) and ns:L("FQH_WHY_DPS") or ns:L("FQH_WHY_ARMOR")
-	elseif next(curMinor) and row.ds > 0
-		and MainOnly(row.stats, main) - MainOnly(row.worn and row.worn.stats, main) <= 0 then
-		-- 6 Dec 2026: the main stats alone do not win; the minor stats (Agility, Stamina, Armor) tip it. Only Armor
-		-- differs (no stat at all): the old "more armor" reason.
-		local statDiff = false
+	if not next(curMinor) then
+		if row.ds == 0 and row.dsta == 0 then
+			why = (row.ddps and row.ddps >= 0.05) and ns:L("FQH_WHY_DPS") or ns:L("FQH_WHY_ARMOR")
+		else
+			why = ns:L("FQH_WHY_MAIN_FMT"):format(WhoFor(token))
+		end
+	else
+		-- 6 Dec 2026 (controleronde B G1/G3): with `minor` stats, "no stat difference" only when NO stat changes at all
+		-- (main or minor) and no spell damage; the main stats winning on their own = "main stats"; otherwise the extra
+		-- stats decided it.
+		local mainDiff = MainOnly(row.stats, main) - MainOnly(row.worn and row.worn.stats, main)
+		local statDiff = math.abs(mainDiff) > 1e-6
 		for k in pairs(curMinor) do
 			if k ~= "ARMOR" and ((row.stats and row.stats[k]) or 0) ~= ((row.worn and row.worn.stats and row.worn.stats[k]) or 0) then
 				statDiff = true
 			end
 		end
 		local spellDiff = curSpellW > 0 and math.abs(SpellValue(row.stats) - SpellValue(row.worn and row.worn.stats)) >= 0.5
-		if statDiff or spellDiff then
-			why = ns:L("FQH_WHY_MINOR_FMT"):format(WhoFor(token))
+		if not statDiff and not spellDiff then
+			why = (row.ddps and row.ddps >= 0.05) and ns:L("FQH_WHY_DPS") or ns:L("FQH_WHY_ARMOR")
+		elseif mainDiff > 1e-6 and row.ds > 0 then
+			why = ns:L("FQH_WHY_MAIN_FMT"):format(WhoFor(token))
 		else
-			why = ns:L("FQH_WHY_ARMOR")
+			why = ns:L("FQH_WHY_MINOR_FMT"):format(WhoFor(token))
 		end
-	else
-		why = ns:L("FQH_WHY_MAIN_FMT"):format(WhoFor(token))
 	end
 	return parts, why
 end
@@ -878,7 +886,8 @@ local function IsBetter(row)
 	if dd and dd > 0 then
 		return row.dsta >= 0 -- more DPS but less Stamina = mixed too: silent
 	end
-	return row.dsta > 0 or (row.dsta == 0 and row.darm > 0)
+	-- 6 Dec 2026 (controleronde B G3): when Armor is a `minor` stat it is already in row.ds; no second count as tie-break.
+	return row.dsta > 0 or (row.dsta == 0 and row.darm > 0 and not curMinor.ARMOR)
 end
 
 --- Is reward row a a better pick than row b? The same order as IsBetter: main stats, then DPS, Stamina, armor.

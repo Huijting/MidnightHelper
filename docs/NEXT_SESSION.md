@@ -17,6 +17,11 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 6 dec (Bouwchat 06-12) — de stand
 
+▶ **VOOR DE OPVOLGER, EERST: Forever-vluchten bouwen** (Rob via Sparring 06-12, letterlijk: *"1, 2 ,3 ja , 4 nee"*).
+  Aftelklok tijdens de vlucht, vliegtijd in de vliegpunt-tooltip, netter leren in `foreverFlightTimes`; NIET de
+  vliegkaart automatisch openen. Alles staat in IDEEEN bovenaan ("Forever-vluchten"). Begin met meten wat Forever heeft
+  (TaxiFrame-knoppen of FlightMap-pins) en lees ForeverTravel.lua ~917-952. Meld per stuk kort aan Sparring.
+
 A. 🔨 **Gebied-tip GEBOUWD** (Rob via Sparring 06-12, letterlijk: *"alles ja, paladin is best belangrijk en word het
    meest voor tanken gebruikt,,"*; idee 1 NEE: *"we zijn geen levelingsguide …"*). Nieuw: `tools/forever_zonelevels.py`
    → `Modules/ForeverZoneLevelData.lua` (41 gebieden), `Modules/ForeverZoneTip.lua` (tip + knop "Next zone" + `/mh
@@ -45,7 +50,15 @@ D. 🔎 **Controleronde (releasepoort) op de delta van 6 dec** (Hunter-zin, gear
    F5 Paladin + Ret stamTie=false (Stamina zit al in minor; de gelijkspel-zin in "Doe dit nu" valt voor hen weg);
    F14 zonetabel: ook NA de uitschieters minstens 3 sub-gebieden → Deadwind Pass eruit (40 gebieden). Alleen
    genoteerd: F4 (Ret-gewichten = Shaman-kopie), F11 (de "Gebiet" vs client "Zone"), F12 (itIT valt terug op Engels).
-   Ronde B loopt. Vóór een release moet die af zijn (geheugen class-texts-release-gate).
+   Ronde B KLAAR (`CONTROLERONDE_B_2026-12-06.md`): 3 FOUT, 7 twijfel. Gerepareerd: G1 "no stat difference" terwijl
+   een hoofdstat afging (Explain kijkt nu ook naar de hoofdstats); G2 rekenruis (1e-16) maakte een exacte gelijkstand
+   "beter" (Score rondt af op 6 decimalen); G3 armor telde dubbel als tiebreak bij minor.ARMOR (IsBetter slaat die nu
+   over); G7 gebied-tip zweeg/ sprong op 58-59 (volgend gebied: hoogste ≥ level+1, was +2). Offline qhtest 14/14,
+   zttest goed. Genoteerd, NIET gedaan: G4 Hunter met alleen meer Stamina ziet "main stats" (oud patroon, alle
+   stamTie-classes); G5 "the extra stats outweigh it" ook zonder iets te compenseren (onduidelijk, niet onwaar); G6
+   Paladin/Ret-gewichten niet apart onderzocht; G8 vanaf Zephras Isle springt de tip per level tussen continenten;
+   G9 FZONE in fr/es/ru letterlijk; G10 dubbele haakjes "(main stats for a Hunter (Beast Mastery))" (sinds 26 nov).
+   ➡️ Controleronde op de delta van 6 dec is hiermee AF (A + B, bevestigde fouten gerepareerd).
 
 0. 📏 **NEXT_SESSION gesplitst** (vaste regel; Sparring 06-12 akkoord): bij "1 dec middag (… WACHTRIJ …)", 18 secties /
    462 regels naar het archief (proefrun eerst, `--resplit`). Geen verwijzing vanuit de nieuwere secties (GEMETEN, grep).

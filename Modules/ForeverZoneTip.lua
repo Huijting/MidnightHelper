@@ -11,7 +11,7 @@ local _, ns = ...
 	AreaTable.ExplorationLevel). MEASURED 6 Dec in Rob's client: C_Map.GetMapLevels gives 0 for every Forever zone, so
 	MH needs its own table. Zone names: the client's own (C_Map.GetMapInfo), never from the table.
 	Rule (AFGELEID, MH's own choice): "too low" = your level is above the zone's highest level. A next zone fits when its
-	lowest level is at most your level + 1 and its highest at least your level + 2; your faction or both; same continent
+	lowest level is at most your level + 1 and its highest at least your level + 1; your faction or both; same continent
 	first, then the one whose middle is closest to your level.
 	Silent in combat, in an instance, with a quest guide, in a city or a zone MH has no levels for: /mh zonetip says why.
 	/mh zonetip test <level> runs the same decision with that level instead of yours (no real level-up needed); it skips
@@ -109,7 +109,9 @@ local function Decide(level, testing)
 	local best, bestScore
 	for id, z in pairs(Z) do
 		local lo, hi, f, parent = z[1], z[2], z[3], z[4]
-		if id ~= cur and lo <= level + 1 and hi >= level + 2 and (f == "B" or f == fac) then
+		-- hi >= level + 1 (was + 2 until controleronde B G7: at 58-59 Eastern Plaguelands / Burning Steppes, top 59, fell
+		-- away and the tip went silent or jumped to another continent)
+		if id ~= cur and lo <= level + 1 and hi >= level + 1 and (f == "B" or f == fac) then
 			local score = math.abs((lo + hi) / 2 - level) + ((parent == here[4]) and 0 or 100)
 			if not bestScore or score < bestScore or (score == bestScore and id < best) then
 				best, bestScore = id, score
