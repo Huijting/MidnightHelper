@@ -797,6 +797,9 @@ function ns.ForeverBuffsSlash(arg)
 	local on = not (ns.IsMissingBuffEnabled and ns.IsMissingBuffEnabled() == false)
 	print(P .. ("buffs: %s, class %s, auras readable %s (/mh buffs on||off)"):format(on and "on" or "off",
 		tostring(token), tostring(ns.Aura and ns.Aura.Trusted and ns.Aura.Trusted())))
+	if ns.PlayerDeadOrGhost and ns.PlayerDeadOrGhost() then
+		print("  icon hidden: you are dead or a ghost (it comes back when you live again)")
+	end
 	local defs = DEFS[token] or {}
 	if #defs == 0 then
 		print("  no buffs on the list for this class (on purpose: see ForeverBuffs.lua)")

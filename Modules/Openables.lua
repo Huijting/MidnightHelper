@@ -603,6 +603,15 @@ function ns.UpdateOpenables()
 		lastCount = 0
 		return
 	end
+	-- 6 Dec 2026 (Rob as a ghost: reminders that ask for an action wait until you live again): dead or a ghost = no
+	-- "open this" button; PLAYER_ALIVE / PLAYER_UNGHOST bring it back.
+	if ns.PlayerDeadOrGhost and ns.PlayerDeadOrGhost() then
+		if frame then
+			frame:Hide()
+		end
+		lastCount = 0
+		return
+	end
 	local list = ScanOpenables()
 
 	-- ⚠️ TOEGEVOEGD 15 aug. Rob, over een bundel die niet open kon: "hij blijft in beeld
@@ -716,6 +725,9 @@ ev:RegisterEvent("GET_ITEM_INFO_RECEIVED") -- item-info kwam alsnog binnen (leve
 -- verandert de uitkomst. Een beroep leren of laden is dezelfde soort gebeurtenis.
 ev:RegisterEvent("SKILL_LINES_CHANGED")
 ev:RegisterEvent("TRADE_SKILL_LIST_UPDATE")
+pcall(ev.RegisterEvent, ev, "PLAYER_DEAD") -- 6 Dec 2026: hide while dead or a ghost, back when alive
+pcall(ev.RegisterEvent, ev, "PLAYER_ALIVE")
+pcall(ev.RegisterEvent, ev, "PLAYER_UNGHOST")
 
 local function Schedule()
 	if throttle > 0 then
@@ -753,6 +765,9 @@ function ns.OpenablesSlash(arg)
 	print(P .. ("open: %s; %d to open now, %d locked (Pick Lock or a key first, not offered), %d for a higher level; in combat: %s"):format(
 		Enabled() and "on" or "off (/mh open on)", lastScan.open, lastScan.locked, lastScan.lowLevel,
 		tostring(InCombatLockdown and InCombatLockdown() or false)))
+	if ns.PlayerDeadOrGhost and ns.PlayerDeadOrGhost() then
+		print("  button hidden: you are dead or a ghost (it comes back when you live again)")
+	end
 	for i = 1, math.min(5, #list) do
 		local e = list[i]
 		print(("  %d. %s (bag %d slot %d, %s)"):format(i, tostring(e.name), e.bag, e.slot, e.kind))

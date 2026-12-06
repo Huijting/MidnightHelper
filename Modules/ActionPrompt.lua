@@ -489,6 +489,14 @@ local function Update()
 		end
 		return
 	end
+	-- 6 Dec 2026 (Rob as a ghost: reminders that ask for an action wait until you live again): dead = no "interrupt
+	-- now" / "dispel now"; the next cast event after you live again draws it.
+	if ns.PlayerDeadOrGhost and ns.PlayerDeadOrGhost() then
+		if frame then
+			frame:Hide()
+		end
+		return
+	end
 	EnsureFrame()
 	frame:Show()
 	if frame.idle then

@@ -17,6 +17,16 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 6 dec (Bouwchat 06-12) — de stand
 
+D2. 💀 **Fout-reparatie: geen "doe iets"-meldingen als je dood/geest bent** (Rob via Sparring 06-12, letterlijk: *"Kunnen
+   we deze meldingen weghalen totdat ik weer tot leven ben, zodat ze niet hinderlijk in het scherm staan?"*). NIET in
+   5.18.1. `ns.PlayerDeadOrGhost` (MissingBuff.lua, UnitIsDeadOrGhost + secret-check). Toegepast: MissingBuff (buff-,
+   wapen- en pet-melding, beide spellen; ook Forever via GetForeverMissingBuffs), Openables ("open"-knop), ForeverDoNow
+   (Decision), ActionPrompt (interrupt/dispel, Midnight), DelveItemsPopup (alleen auto-show; verbergt bij doodgaan).
+   Events PLAYER_DEAD/ALIVE/UNGHOST (pcall). Diagnoses: /mh buffs, /mh open, /mh donow check, Midnight-buffcheck.
+   Bewust NIET: PotionButton en ForeverBlessTip (verborgen toetsknoppen, geen melding), ForeverDisenchant (tas-icoon/
+   tooltip), ReadyBoards (alleen bij een ready check / op afroep), PickupUpgrade (je kunt als geest niet looten),
+   ForeverRares (informatie over de wereld), het "Je bent dood"-venster en de reisroute (die heb je als geest juist nodig).
+   TESTLIJST "6 dec (dood)". luac schoon; NIET in het spel gezien.
 R. 🚀 **RELEASE 5.18.1** (Rob via Sparring 06-12, letterlijk: *"go voor 5.18.1"*). Alles van v5.18.0 t/m dd4da20 + de
    release-commit: vluchten (F), gebied-tip (A), gear-tip (B/C), secret-tooltip-fix (E), How you play-tooltips en
    rare-knop/Hearthstone (5 dec). In-game CHANGELOG_5181_1-5; RELEASE_NOTES = docs/CURSEFORGE_5.18.1.md (byte-gelijk,

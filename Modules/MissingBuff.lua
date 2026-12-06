@@ -132,6 +132,21 @@ local function PlayerMounted()
 	return false
 end
 
+--- 6 Dec 2026 (Rob, Forever Shaman as a ghost: "Je shield is weg, lightning shield. Klik op het icoon om te casten.
+--- Maar dat kan pas als ik weer in leven ben … weghalen totdat ik weer tot leven ben"): dead or a ghost = no reminder
+--- that asks you to cast or use something. Shared, so every such reminder asks the same question (ns.PlayerDeadOrGhost).
+local function PlayerDeadOrGhost()
+	if not UnitIsDeadOrGhost then
+		return false
+	end
+	local ok, v = pcall(UnitIsDeadOrGhost, "player")
+	if not ok or (issecretvalue and issecretvalue(v)) then
+		return false
+	end
+	return v and true or false
+end
+ns.PlayerDeadOrGhost = PlayerDeadOrGhost
+
 --------------------------------------------------------------------------------
 -- Missende-buff-berekening
 --------------------------------------------------------------------------------
@@ -501,6 +516,9 @@ function ns.PrintMissingBuffDebug()
 		print(("  → form: GetShapeshiftForm=%s  secret=%s  inCombat=%s"):format(
 			okF and (isSecret and "?" or tostring(idx)) or "err", tostring(isSecret),
 			tostring(InCombatLockdown and InCombatLockdown() and true or false)))
+	end
+	if PlayerDeadOrGhost() then
+		print("     |cffff6060(verborgen: dead/ghost — komt terug als je weer leeft)|r")
 	end
 	if enabled == false then
 		print("     |cffff6060(UIT → aanzetten in Settings → missende buff)|r")
@@ -961,6 +979,14 @@ function ns.UpdateMissingBuff()
 		HideSecure()
 		return
 	end
+	-- 6 Dec 2026: dead or a ghost = nothing to cast; it comes back on PLAYER_ALIVE / PLAYER_UNGHOST (events below).
+	if PlayerDeadOrGhost() then
+		if frame and not (ns.IsMoveModeOn and ns.IsMoveModeOn()) then
+			frame:Hide()
+		end
+		HideSecure()
+		return
+	end
 	-- 🔑 12 Nov 2026 (Rob: "Eerst meten" → measured): when auras are secret (a dungeon fight) an aura-based "missing"
 	-- cannot be believed, so those stay silent as before (Cisca's shield spam, 5 Jul). But the Paladin aura and the
 	-- Warrior stances are read through GetShapeshiftForm, not auras. GEMETEN on Rob's Prot Paladin in a follower-dungeon
@@ -1038,6 +1064,10 @@ ev:RegisterEvent("PLAYER_REGEN_ENABLED")
 ev:RegisterEvent("PLAYER_REGEN_DISABLED")
 pcall(ev.RegisterEvent, ev, "PLAYER_MOUNT_DISPLAY_CHANGED")
 ev:RegisterEvent("GROUP_ROSTER_UPDATE") -- ally-buffs: groep verandert
+-- 6 Dec 2026: dying hides the reminder, living again brings it back (ALIVE also fires when you become a ghost).
+pcall(ev.RegisterEvent, ev, "PLAYER_DEAD")
+pcall(ev.RegisterEvent, ev, "PLAYER_ALIVE")
+pcall(ev.RegisterEvent, ev, "PLAYER_UNGHOST")
 pcall(ev.RegisterEvent, ev, "PLAYER_ROLES_ASSIGNED") -- healer-in-groep-detectie
 --- 🔴 WHERE YOU ARE IS PART OF THE ANSWER, SO ARRIVING HAS TO RECOUNT. Fourteen events
 --- were registered and not one of them was a zone change. Ally-buffs depend on whether

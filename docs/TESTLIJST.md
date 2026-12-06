@@ -35,6 +35,20 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 6 dec (dood) — FOREVER + MIDNIGHT: geen "doe iets"-meldingen als je dood of een geest bent (`/reload`; niet in 5.18.1)
+
+Rob, letterlijk: *"Nu staat er midden in het beeld: 'Je shield is weg, lightning shield. Klik op het icoon om te casten.'
+Maar dat kan pas als ik weer in leven ben."*
+- [ ] **Forever, Shaman zonder Lightning Shield: ga dood.** De buff-melding midden in beeld (icoon + "Je shield is weg …")
+  verdwijnt. Ook als geest blijft hij weg.
+- [ ] **Revive (bij je lijk of de Spirit Healer):** de melding komt meteen terug.
+- [ ] **Als geest `/mh buffs`:** de chat zegt "icon hidden: you are dead or a ghost".
+- [ ] **"Doe dit nu" open, ga dood:** het venster gaat weg; `/mh donow check` zegt "you are dead or a ghost". Na reviven
+  komt het terug (als er iets te doen is). Het venster "Je bent dood" zelf blijft gewoon.
+- [ ] **Iets om te openen in je tas (knop "open"), ga dood:** de knop gaat weg; na reviven terug.
+- Midnight (zelfde regel, niet apart te zien zonder doodgaan): de buff-melding, de "open"-knop, de interrupt/dispel-
+  melding en het Delve-itemsvenster (alleen als het vanzelf opende).
+
 ## 6 dec (vluchten) — FOREVER: aftelklok tijdens een vlucht, vliegtijd op de vliegkaart — 🔴 spel HELEMAAL herstarten
 
 🔴 Nieuw bestand: sluit WoW helemaal af en start opnieuw (een `/reload` is niet genoeg).

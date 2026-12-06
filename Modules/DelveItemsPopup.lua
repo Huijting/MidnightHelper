@@ -1951,6 +1951,10 @@ function ns:MaybeAutoShowDelveItemsPopup()
 	if autoShowSuppressed or (popupFrame and popupFrame._userClosed) then
 		return
 	end
+	-- 6 Dec 2026 (Rob as a ghost: reminders that ask for an action wait until you live again).
+	if ns.PlayerDeadOrGhost and ns.PlayerDeadOrGhost() then
+		return
+	end
 	if not PlayerHasDelveConsumablesInBags() then
 		return
 	end
@@ -1979,7 +1983,22 @@ eventFrame:RegisterEvent("PLAYER_REGEN_ENABLED")
 eventFrame:RegisterUnitEvent("UNIT_AURA", "player")
 eventFrame:RegisterUnitEvent("UNIT_SPELLCAST_START", "player")
 eventFrame:RegisterUnitEvent("UNIT_SPELLCAST_SUCCEEDED", "player")
+-- 6 Dec 2026: away while dead or a ghost (nothing can be used then), back when you live again. ALIVE also fires when you
+-- become a ghost, hence the check instead of trusting the event name.
+pcall(eventFrame.RegisterEvent, eventFrame, "PLAYER_DEAD")
+pcall(eventFrame.RegisterEvent, eventFrame, "PLAYER_ALIVE")
+pcall(eventFrame.RegisterEvent, eventFrame, "PLAYER_UNGHOST")
 eventFrame:SetScript("OnEvent", function(_, event, arg1, arg2, arg3)
+	if event == "PLAYER_DEAD" or event == "PLAYER_ALIVE" or event == "PLAYER_UNGHOST" then
+		if ns.PlayerDeadOrGhost and ns.PlayerDeadOrGhost() then
+			if popupFrame and popupFrame:IsShown() then
+				ns:HideDelveItemsPopup()
+			end
+		else
+			ns:MaybeAutoShowDelveItemsPopup()
+		end
+		return
+	end
 	if event == "ADDON_LOADED" then
 		if arg1 ~= addonName then
 			return

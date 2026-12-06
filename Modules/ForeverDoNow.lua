@@ -889,6 +889,11 @@ local function Decision(info)
 	if forced ~= nil then
 		return forced, forced and "shown by /mh donow" or "hidden by /mh donow (this session)"
 	end
+	-- 6 Dec 2026 (Rob as a ghost: "weghalen totdat ik weer tot leven ben"): nothing here can be done while dead or a
+	-- ghost ([Wear it], casting, training). Back on PLAYER_ALIVE / PLAYER_UNGHOST. The "you died" window stays.
+	if ns.PlayerDeadOrGhost and ns.PlayerDeadOrGhost() then
+		return false, "you are dead or a ghost (back when you live again)"
+	end
 	local m = Mode()
 	if m == "off" then
 		return false, "switched off (Settings, or /mh donow auto|always)"
@@ -1640,7 +1645,8 @@ end
 local ev = CreateFrame("Frame")
 for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_LEVEL_UP", "SPELLS_CHANGED", "PLAYER_REGEN_ENABLED",
 	"PLAYER_REGEN_DISABLED", "BAG_UPDATE_DELAYED", "ACTIONBAR_SLOT_CHANGED", "SKILL_LINES_CHANGED", "PLAYER_MONEY",
-	"UNIT_PET", "UPDATE_BINDINGS", "QUEST_LOG_UPDATE" }) do -- QUEST_LOG_UPDATE: class-quest steps (16 Nov 2026; exists in Forever, snapshot)
+	"UNIT_PET", "UPDATE_BINDINGS", "QUEST_LOG_UPDATE", -- QUEST_LOG_UPDATE: class-quest steps (16 Nov 2026; exists in Forever, snapshot)
+	"PLAYER_DEAD", "PLAYER_ALIVE", "PLAYER_UNGHOST" }) do -- 6 Dec 2026: away while dead or a ghost, back when alive
 	pcall(ev.RegisterEvent, ev, e)
 end
 pcall(ev.RegisterUnitEvent, ev, "UNIT_AURA", "player")
