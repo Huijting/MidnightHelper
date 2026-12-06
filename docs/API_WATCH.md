@@ -13695,3 +13695,201 @@ Elke regel: `- [JJJJ-MM-DD]` + emoji + vette kop, met de code-toetsing erin
     **`28acec7`** *"Nachtcontrole 2026-12-05"*, `git pull --rebase origin main` gaf **"Already up to date"**, en
     `docs/API_WATCH.md` stond op **13479** regels met **geen** `[2026-12-05]`-kop — ik overschrijf dus niemand.
     `docs/NEXT_SESSION.md` heb ik bewust **niet** bijgewerkt: mijn opdracht verbiedt elk ander bestand dan dit.
+
+- [2026-12-06] 🔴 **Nul [MOET GEFIKST]. Stille dag aan de buitenkant — geen nieuwe client-build en nul nieuwe
+  Blizzard-UI-code sinds gisteren — maar binnen wél twee dingen die er gisteren en voorgisteren nog niet stonden:
+  één 12.2.0-enumwijziging die een BESTAANDE waarde van betekenis verandert (niet alleen nieuwe toevoegt), en de
+  vaststelling dat mijn toets van 4 dec op dat punt op de verkeerde plek keek.**
+  ⚠️ Methodenoot. De werkkopie is nog steeds een **shallow clone** (`git rev-parse --is-shallow-repository` =
+  `true`) en `HEAD` stond **weer losgeslagen** (`56cc2bb`, *"Nachtcontrole 2026-12-06"*) terwijl `main` en de
+  lokale `origin/main` nog op `28acec7` stonden. Na `git fetch` bleek `origin/main` = **`427cc26`**
+  *"PTR-watch 2026-12-06"* en bleek `56cc2bb` daar een **voorouder** van (`git merge-base --is-ancestor` → ja),
+  dus er was niets van een andere wachter onderweg kwijt; ik ben daarna naar `main` geschakeld.
+  `Gethe/wow-ui-source` heb ik opnieuw apart in de scratchpad gekloond (`--depth=6`, zes takken), dus elke diff
+  hieronder is eerstehands.
+  🔴 Positieve controle in dezelfde run, dezelfde scope, dezelfde vlaggen (`--include=*.lua,*.xml,*.toc`, zonder
+  `.git`/`docs`/`tools`/`dist`): `InCombatLockdown` **96** bestanden / **528** treffers, `C_Traits` **14**/**175**,
+  `GetInstanceInfo` **37**/**115**, `Raptor Strike` **10** bestanden, regexklasse `spellID = <4+ cijfers>` **8** en
+  `id = <4+ cijfers>` **2702** treffers, `system ==` **16×** in `Modules/EditModeBackup.lua`; en in Blizzards eigen
+  bron op `live`: `SecretArguments` **341** bestanden, `RequiresPlayerPositionAccess` **2**. De greps werken, de
+  nullen hieronder zijn echt. Op dit logboek vóór deze regel: `AllowTargeting` **0**, `Action Bar flyouts` **0**,
+  `Vote to Kick` **0**, `mouseover targeting` **0**, `Adventure Guide` **0**, `Calibration Chamber` **0**,
+  `71321` **0** — die komen hier voor het eerst voor. ⚠️ En omgekeerd gemeten, zodat ik niets dubbel meld:
+  `FlyoutsStride`, `CustomizeFlyouts` en `LegacyBoss` stonden er **al** (regel 13382-13384, mijn eigen regel van
+  4 dec). De enum-toevoegingen zijn dus **géén** nieuws van vandaag; wat hieronder nieuw is, zeg ik er per punt bij.
+  - 🎛️ **[AL AFGEDEKT] — maar dit is een AANSCHERPING van mijn eigen toets van 4 dec, en één 12.2.0-wijziging die
+    ik toen miste.** Op 4 dec toetste ik `Enum.EditModeActionBarSetting` **op naam** en vond twee treffers
+    (`Modules/BarInventory.lua:334-340`, `Modules/BarPreset.lua:36`). Dat was te smal: **de plek waar MH die
+    instellingen echt schrijft noemt de enum nergens en hardcodeert blote nummers**, dus een naam-grep ziet hem
+    niet. GEMETEN vandaag in `Modules/EditModeBackup.lua`: `SetSetting(…)` met vaste nummers op `:1336` (0),
+    `:1337` (1), `:1338` (2), `:1341` (9), `:1346` (5), `:1349` (3), `:1360-1366` (0,1,2,5,9,3), `:1378-1379`
+    (6,8), `:1427` (5), `:1441-1442` (0,1), `:1468` (0), `:1527` (5), plus `GetSetting(…, 3)` op `:1328` en
+    `GetSetting(…, 4)` op `:1193`. **Allemaal 0-9**, en die waarden zijn in de 12.2.0-delta onveranderd (alles
+    nieuws is ≥10 toegevoegd) → afgedekt. Dat is nu gelezen in plaats van gehoopt.
+    🆕 **Wat ik 4 dec wél miste en vandaag gemeten heb: één bestaande enumwaarde wordt afgekeurd, niet toegevoegd.**
+    GEMETEN in de diff `live` (71319) → `ptr2` (71269) van
+    `Blizzard_APIDocumentationGenerated/EditModeManagerConstantsDocumentation.lua`:
+    `EditModePersonalResourceDisplaySetting` gaat van **16** naar **17** waarden, en waarde **15** heet niet langer
+    `AllowMouseoverThrough` maar **`DeprecatedAllowMouseoverThrough`**, met een nieuwe **`AllowTargeting` = 16**
+    ernaast. Ook nieuw t.o.v. mijn regel van 4 dec: `BossFrameGrowDirection` gaat van **3** naar **5** waarden
+    (`Up` 3, `Down` 4) en `EditModeSettingDisplayType` krijgt **`Divider` = 3**.
+    ✅ Toets: `PersonalResourceDisplay` **0** bestanden, `nameplateShowSelf` **0**, `FlyoutButton` **0** — MH raakt
+    de Personal Resource Display nergens aan, dus de afgekeurde waarde 15 kan ons niet raken. En de
+    Boss-hernummering (`EditModeUnitFrameSystemIndices` 6 → `LegacyBoss`, nieuw `Boss` = 9) raakt ons ook niet via
+    de nummerlussen in `EditModeBackup.lua`: `{5,6,7}` op `:1146`, `{1,4,5,6,7}` op `:1327`/`:1333` en `{2,3}` op
+    `:1425` zijn **action-bar-indices** (`BAR_FRAME_NAMES`, `:649-651`), geen unit-frame-`systemIndex`. GEMETEN:
+    `UnitFrame` en `system == 3` geven **0** treffers in `EditModeBackup.lua`, `ForeverLayoutCarry.lua` en
+    `BarInventory.lua` (positieve controle: `system ==` **16×** in datzelfde bestand, dus de grep raakt wél iets).
+    📌 **En één geruststelling die ik vandaag voor het eerst gemeten heb: `Enum.EditModeSystem` is op `live`
+    (71319) en `ptr2` (71269) IDENTIEK** — 32 waarden, `MicroMenu` 13, `Bags` 14, `StatusTrackingBar` 15,
+    `MainActionBarEndCap` 26, `LossOfControl` 28. 12.2.0 schuift de systemen dus **niet** opnieuw op, en MH's
+    vaste nummers op `Modules/EditModeBackup.lua:1277` blijven kloppen. (Die vraag lag er sinds de 26 → 28-schuif
+    van 15 nov.)
+    ⚠️ **NIET GEMETEN en ik gok er niet naar:** of een op 12.2.0 bewaarde Edit Mode-layout de nieuwe instellingen
+    10-14 **heelhuids** door MH's back-up heen komt. In de code gelezen: `Sanitize` (`:36-55`) is een generieke
+    deep copy over `pairs()` die onbekende sleutels meeneemt en alleen niet-scalaire bladeren weggooit, dus
+    AFGELEID dat de rondgang verliesvrij is — niet getest op een client, en ik heb er geen.
+  - 📰 **[RAAKT ONS NIET] + AANVULLING op mijn regel van 4 dec — de 12.2.0-devnotes hebben wél een
+    UI-sectie, en die had ik niet gelezen.** Op 4 dec schreef ik dat er "nog géén Blizzard-tekst over de
+    addon-API van 12.2.0" is. Dat klopt nog steeds (zie het wiki-punt hieronder), maar ik had alleen de
+    **forumcategorie-lijst** en de client-diff gelezen, niet de devnotes-post zelf. Die post
+    (*"Midnight: Eclipse PTR Development Notes"*, `us.forums.blizzard.com/en/wow/t/2437748`, Linxy,
+    **3 dec 17:52**, plus reply #6 van 4 dec 18:01 die alleen class-tuning is) heeft een sectie **USER INTERFACE
+    AND ACCESSIBILITY** met negen regels. Vandaag volledig gelezen en per regel getoetst:
+    1) *"Added new customization options to Action Bar flyouts in Edit Mode."* → onze flyout-code gebruikt de
+    globals `GetFlyoutInfo`/`GetFlyoutSlotInfo`, élke keer achter een bestaanscheck plus `pcall`:
+    `Modules/KeybindAutoMap.lua:130-134`, `Modules/KeyBlock.lua:692-693`, `Modules/BarInventory.lua:146-147`,
+    `Modules/ForeverBlock.lua:1618`. MH skint geen flyout-frames (`FlyoutButton` **0**). Afgedekt.
+    2) *"Added the option for mouseover targeting on the Personal Resource Display in Edit Mode."* → dit is de
+    `AllowTargeting`-16 hierboven; `PersonalResourceDisplay` **0**. 3) *"PvP Seasonal Journey award information and
+    progress now appear in the Adventure Guide and the Group Finder PvP tab."* → `AdventureGuide` **0**; onze
+    `EncounterJournal`-treffers (**30** in **10** bestanden) zijn de Encounter-Journal-API, niet die tab.
+    4) *"Stats can now be inputted into the Auction House search bar…"* plus de token-uitleg (`-`, `|`, spatie,
+    aanhalingstekens) → `AuctionHouse` **47** treffers in **5** bestanden, maar dit is een zoekveld van Blizzards
+    eigen UI; er is géén API-wijziging aangekondigd en de delta raakt geen AH-documentatiebestand. 5) *"Vote to
+    Kick reasons are now preselected options."* → `VoteToKick` **0**. 6) *"Fixed a text box resizing issue in the
+    Communities create and edit dialogs."* → `CommunitiesFrame` **0**. 7) *"Added a help tip to inform players they
+    do not have a PvP trinket equipped…"* → `HelpTip` **0**. 8) *"Minor labeling changes to improve clarity in
+    Journeys."* → geen API, maar wél een mogelijke tekstkwestie: MH beschríjft dat venster in
+    `Locales/enUS.lua:3284` (`CODEX_127_RITUALRENOWN_BODY`, *"an account-wide renown track (8 ranks) in the
+    Journeys window"*) en in de zes andere packs; verandert Blizzard die labels, dan verouderen die zinnen. Dat is
+    `docs/CONTENT_WATCH.md`-terrein, ik verander niets. 9) *"The cooldown of Nature's Guardian can now be tracked
+    in the Cooldown Manager."* → `Nature's Guardian` **0**, `CooldownManager` **0**; onze `CooldownViewer`-treffers
+    (`Modules/EditModeBackup.lua:1386`/`:1413-1417`) ankeren alléén op framenaam en lezen de inhoud niet.
+  - 🧬 **[RAAKT ONS NIET] — 12.2.0 haalt talenten weg en hernoemt er één, en de drie namen die bij ons voorkomen
+    zijn de BASISspells, niet de hernoemde talenten.** GEMETEN per naam: `Chrono Loop` **0**, `Wicked Claws` **0**,
+    `Into the Fray` **0**, `Phase Shift` **0**, `Improved Mass Dispel` **0**, `Mass Abolish` **0**. Wat wél
+    voorkomt: *Mass Dispel* = spell **32375** in `Modules/RetailTopMacros.lua:277`,
+    `Modules/KeybindRoles_Priest.lua:87` (`category = "dispel_cc"`) en de twee locale-zinnen
+    `Locales/enUS.lua:3615`/`:3621` — en 12.2.0 hernoemt het **talent** *Improved Mass Dispel* naar *Mass Abolish*,
+    niet het basisspell, dus geen van die regels wordt onwaar. *Time Stop* (**378441**) staat alleen in een
+    kopcommentaar (`Modules/KeybindRoles_Evoker.lua:16`) en in geen enkele tabel, dus de nieuwe
+    ally-werking/incapacitate-DR verandert geen classificatie van ons. *Dancing Rune Weapon*
+    (`Modules/KeybindRoles_DeathKnight.lua`, `Modules/TankToolkit.lua`) wordt alleen als interactie van
+    `Echoing Fury` geraakt, niet als spell.
+    📌 **En de structurele vraag erachter — "schuift de talentboom onze coach om?" — is NEE, gemeten.** Alle
+    **175** `C_Traits`-aanroepen in **14** bestanden zijn ontdekkingsaanroepen (`GetTreeNodes` → `GetNodeInfo` →
+    `GetEntryInfo` → `GetDefinitionInfo`, plus `GetConfigIDByTreeID`/`GetTreeCurrencyInfo`); er staat **nergens**
+    een vast `nodeID = <4+ cijfers>` of `entryID = <4+ cijfers>` (positieve controle op dezelfde regexklasse:
+    `spellID = <4+ cijfers>` **8** en `id = <4+ cijfers>` **2702** treffers). *"Many talents have changed
+    locations in the talent tree"* kan de coach dus niet structureel breken. ⚠️ 12.2.0 staat op de PTR en kan nog
+    veranderen.
+  - 📄 **[RAAKT ONS NIET] — de wiki: er is nog steeds GEEN addon-notitiepagina voor 12.1.7 of 12.2.0, en dat is
+    met een positieve controle gemeten in plaats van uit een leeg resultaat geconcludeerd.** GEMETEN met
+    cache-buster, zelfde tool, zelfde run: `Patch_12.1.7/API_changes/notes` **CRAWL_NOT_FOUND** en
+    `Patch_12.2.0/API_changes/notes` **CRAWL_NOT_FOUND**, terwijl `Patch_12.1.5/API_changes/notes` wél zijn inhoud
+    teruggaf (de disclaimer *"These notes are for addon authors…"* plus de vier datumkoppen 3/16/22/29 sep). De
+    afwezigheid is dus echt en geen tool-artefact. 12.1.7 is nu vijf dagen live zónder zo'n pagina. De pagina's
+    zelf: `Patch_12.1.7/API_changes` **onveranderd** (de GUID-regel staat er nog steeds mét *"This change will be
+    available for testing in a future build of 12.1.7"*, plus de TOC-variabelenregel die hier op regel 6184 al als
+    [RAAKT ONS NIET] staat); `Patch_12.2.0/API_changes` heeft een **Summary die letterlijk `...`** is, TOC
+    `120200`, en noemt `Patch 12.2.5` als *"Next patch"*; `Patch_1.60.1/API_changes` onveranderd (notable changes
+    t/m **7 okt**, blue posts t/m **16 okt**); `Patch_1.60.2/API_changes` bestaat nog steeds **niet**.
+  - 🏗️ **[RAAKT ONS NIET] — geen nieuwe build op enige tak die wij uitleveren, en nul nieuwe Blizzard-UI-code.**
+    GEMETEN eerstehands met `git ls-remote`: `live` = **`440c243e`** (`version.txt` = `12.1.7.71319`, commit 5 dec
+    02:46:17 UTC), `forever` = **`e52e9b10`** (`1.60.1.71309`, 5 dec 01:01:18 UTC), `ptr2` = **`74ed16a8`**,
+    `ptr` = **`81c2cff5`**, `beta` = **`078d0cf7`**, `forever_ptr` = **`2883784e`** — **alle zes identiek aan
+    gisteren**, dus er is vandaag niets te diffen. GEMETEN op `wago.tools/builds?nocache=20261206`: `wow` **71319**
+    (5 dec 02:44:02), `wowf` **71309** (5 dec 00:57:08), `wowxptr` **71269** (3 dec 18:06:03) — alle drie
+    onveranderd. 🔴 Cachecontrole: het nieuwste dat ik zie is **niet ouder** dan wat mijn eigen logboek gisteren
+    noemde, dus dit is echte stilte en geen cache. Nieuw sinds gisteren alleen op takken die wij **niet**
+    uitleveren: `wow_anniversary` 2.5.6 (**71321**, 5 dec 02:24:06), `wow_classic` 5.5.4 (71317),
+    `wow_classic_era` 1.15.9 (71313), `wow_classic_titan` 3.80.2 (71312). 📌 Onze TOC's: `MidnightHelper.toc:1`
+    `## Interface: 120007, 120100, 120105, 120107`, `MidnightHelper_Camelot.toc:1` `## Interface: 16001` —
+    ongewijzigd; `## Version` staat in beide nu op **5.18.0** (was 5.17.1 in mijn regel van gisteren — Robs
+    release, geen API-zaak). 🟠 De keuze om **`120200`** aan de retail-TOC toe te voegen blijft open.
+  - 💬 **[RAAKT ONS NIET] — UI-and-Macro: GEEN nieuwe draad sinds gisteren, één nieuw bericht, en nog altijd nergens
+    een blue.** Hele lijst gelezen (`c/guides/ui-macro/35?nocache=20261206`) en de twee bewegende draden volledig.
+    *"Retail - 12.1.7 - NPCtime addon broken"* (`t/2436176`) ging van vijf naar **zes** berichten: LaplaceDae,
+    **5 dec 06:12**, letterlijk *"Adding a +1 to this. I understand people were utilizing the relevant string of
+    data in the GUID to force-hop layers on Forever, but there has GOT to be a workaround elsewhere. Literally
+    anyone doing any rarespawn camping in Retail has just been thrown back into the stone age."*
+    *"Revert obfuscation of time data"* (`t/2436811`) staat nog steeds op **drie** berichten,
+    *"Debuff blacklist or filtering"* (`t/2438796`) op **nul** antwoorden, de loss-of-control-draad (`t/2438503`)
+    op **één**, en de `IsSpellCrowdControl`-draad op **één**. Vier dagen na de landing heeft Blizzard dus nog
+    steeds **geen woord** over de GUID-obfuscatie gezegd; mijn correctie van 3 dec blijft daarmee staan zoals hij
+    staat — **gemeten door ánderen**, niet door Blizzard bevestigd.
+    📌 Eén nieuwe draad bij de PTR die ik noem omdat het dezelfde familie is als het instellingenverlies op live:
+    *"PTR deleted all UI and character warband list got shuffled"* (Midnight: Eclipse PTR, **5 dec**, nul
+    antwoorden, geen blue). Spelersmelding, geen API-feit; onze kant (`SetBinding`/`SaveBindings` in
+    `Modules/KeyBlock.lua`, élke keer achter `if SaveBindings and GetCurrentBindingSet then` plus `pcall`) staat
+    onveranderd zoals gisteren gemeten.
+  - 📰 **[RAAKT ONS NIET] — hotfixes: geen nieuw artikel en geen nieuwe datumsectie.** GEMETEN eerstehands op
+    Blizzards eigen spiegel met cache-buster (`worldofwarcraft.blizzard.com/en-us/news/24315749` en `/24315281`):
+    in **beide** is de nieuwste sectie nog steeds **December 4, 2026**, woordelijk zoals ik hem gisteren citeerde
+    (retail: de UI-regel *"Fixed an issue that could cause the loss of macros, UI settings, or keybinds."* met
+    *"Developers' notes: We're continuing to dig into whether previously lost settings can be restored."*).
+    Wowheads blue tracker (cache-buster) geeft als nieuwste blue de Dec-4-hotfixplaatsing zelf (5 dec 02:14-02:24
+    UTC); niets nieuwer. Geen enkele API-, addon- of eventregel vandaag.
+  - 🧰 **SimC-addon: geen nieuwe release sinds `12.1.5-05`** (20 nov, *"Handle the API changes Blizz made to stop
+    layer jumping forever addons"*). GEMETEN eerstehands met `git ls-remote --tags` op
+    `simulationcraft/simc-addon`: **292** tag-refs (hetzelfde aantal als 4 én 5 dec), de 12-reeks loopt
+    `12.1.5-01` t/m **`12.1.5-05`**, en er is géén `12.1.7`- of `12.2.0`-tag. Niets te toetsen aan `ItemString` of
+    `ns.BuildSimcProfile` in `Modules/SimcExport.lua`. ⚠️ Blijft opletten: 12.1.7 is nu vijf dagen live en 12.2.0
+    staat op de PTR — twee patches waar de SimC-addon nog niet op gereageerd heeft.
+  - **Forever:** ✅ **geen nieuwe Forever-build, dus de DB2-rijvergelijking die `docs/WATCHER_FOREVER.md` bij een
+    nieuwe build eist is vandaag niet aan de orde.** GEMETEN: `refs/heads/forever` = **`e52e9b10`**
+    (`1.60.1.71309`) onveranderd, `wago.tools` geeft op `wowf` nog steeds **71309** (5 dec 00:57:08) als nieuwste,
+    en `forever_ptr` = **`2883784e`** onveranderd. Er is dus niets om 71309 tegen af te zetten dat ik gisteren niet
+    al deed; het **open punt blijft open**: de volledige tabellen (`ChrClasses`, `SpellShapeshiftForm`,
+    `ItemDamageTwoHand`/`OneHand`, de talentbomen) zijn nog steeds niet rij voor rij vergeleken, omdat
+    `wago.tools` hier egress-geblokkeerd is voor scripts en de paginaweergave na ±25 rijen afkapt. Het Forever-
+    hotfixartikel heeft geen sectie nieuwer dan 4 dec (zelf nagekeken, zie hierboven), en de 12.2.0-devnotes gaan
+    uitsluitend over retail — geen Forever-regel erin. De wiki-pagina `Patch_1.60.1/API_changes` is onveranderd.
+    - ⚔️ **Wapenadvies: niets dat het register raakt.** Gelezen mét de trefwoordenlijst van
+      `docs/forever/WAPENADVIES_FEITEN.md` ernaast: het Forever-hotfixartikel (volledig, geen nieuwe sectie), het
+      retail-hotfixartikel, de hele UI-and-Macro-lijst plus de twee bewegende draden, de 12.2.0-devnotes inclusief
+      de UI-sectie, de vier wiki-API-pagina's, Wowheads blue tracker en de buildtabel. **Nul** trefwoordtreffers in
+      enige nieuwe Blizzard-tekst, en geen van de 🟠-rijen (BETWIST / NIET GEMETEN) is aangeraakt. Het punt van
+      gisteren staat onveranderd open en is er één voor de sparring-chat, niet voor mij: de hotfix van 4 dec zegt
+      *"Strider Kick now shares a cooldown with Aimed Shot and Multi-Shot"*, terwijl
+      `Modules/ForeverHowToPlay.lua:902` *"Strider Kick (from 30) every time it is ready"* zegt en `:885` die
+      gedeelde cooldown alleen bij Aimed Shot/Multi-Shot noemt. **Ik verander niets.**
+  - ⏳ **Nog open uit eerdere runs.** **Eén punt is vandaag GESLOTEN** (hierboven gemeten): 12.2.0 schuift
+    `Enum.EditModeSystem` **niet** opnieuw op, dus de vraag die de 26 → 28-schuif van 15 nov opriep is beantwoord.
+    **Nieuw open vandaag:** of een op 12.2.0 bewaarde Edit Mode-layout de nieuwe instellingen 10-14 verliesvrij
+    door MH's back-up heen komt (vraagt een 12.2-client), en of Blizzards labelwijziging in het Journeys-venster
+    `CODEX_127_RITUALRENOWN_BODY` (`Locales/enUS.lua:3284` + zes packs) verouderd maakt — dat laatste is
+    content-terrein. De rest is **ongewijzigd en vandaag NIET opnieuw gemeten** en staat onveranderd in mijn regels
+    van [2026-12-04] en [2026-12-05]: wát de toegang tot de spelerspositie beperkt
+    (`RequiresPlayerPositionAccess`); of addon-code `hassecrettag`/`secretwrapwithtag` mag aanroepen; `120200` in
+    de retail-TOC; de volledige telling van `:SetTexCoord(` (34×) en `:SetRotation(` (6×); de `tostring()`-kant van
+    `GetFrameStrata` in `Modules/PartyTargets.lua:646-670`; de in-game-test of `@focus` op de Forever-client
+    oplost (`Modules/ForeverPartyProbe.lua:120-130`); het tweede loot-frame bij `Modules/ForeverBagFull.lua:625`;
+    de ongestempelde-Edit-Mode-restore-keuze; of een geobfusceerd GUID-veld leeg of met koppelteken kan zijn; de
+    realm-ID-vraag rond `GetRealmName`/`GetNormalizedRealmName`; de twee 🟠-punten van 27 nov
+    (`Modules/ForeverHowToPlay.lua:71`, `Modules/ForeverRanks.lua:1378-1382`); de twee registervragen van 26 nov
+    (`413`/`414` versus `293`, en de Shaman-rij voor Dual Wield met `Availability 0`); de vier DB2-tabellen die
+    niet in één Exa-pagina passen; of 71091/71139 de realm-ID-obfuscatie bevat; de dode `PickupItem`-takken; de
+    vijf decoratieve `GetItemInfo`-terugvaltakken; de verouderde namespace-lijst in `docs/WATCHER_API_PROMPT.md`
+    (18 aug — en vandaag opnieuw aangetoond dat hij achterloopt: die zegt `C_Traits` **74**/**6**, ik meet
+    **175**/**14**); de client-test voor `/mh raidbots`; `GetTimerDuration` toevoegen aan
+    `Modules/ApiProbe.lua:377`; de shift-klik-taintvraag op `Modules/Achievements.lua:1561`/`:1910`; de
+    in-game-test van `ns.SelfCastMacroWarning` (`Core.lua:4318`); de `interfaceStyle`-serializervraag
+    (`Modules/ForeverLayoutCarry.lua:165-173`); en de drie `WOW_PROJECT_MAINLINE`-takken in
+    `Libs/LibDBIcon-1.0.lua:533`/`:572`/`:607`.
+  - 🔧 **Repo-staat: alleen `docs/API_WATCH.md` aangeraakt.** GEMETEN vóór het schrijven: `git status --short`
+    **leeg**, `HEAD` eerst **losgeslagen** op `56cc2bb` en daarna op `main` = `origin/main` = **`427cc26`**
+    *"PTR-watch 2026-12-06"* (de PTR-wachter had vanmorgen al gepusht, in een ánder bestand), en
+    `docs/API_WATCH.md` stond op **13697** regels met **geen** `[2026-12-06]`-kop — ik overschrijf dus niemand.
+    `docs/NEXT_SESSION.md` heb ik bewust **niet** bijgewerkt: mijn opdracht verbiedt elk ander bestand dan dit.
