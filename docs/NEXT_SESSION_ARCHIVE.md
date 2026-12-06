@@ -38,7 +38,471 @@ Split again on this run: 591 lines moved here from the live file (it had 1673).
 
 Split again on this run: 679 lines moved here from the live file (it had 1616).
 
+Split again on this run: 462 lines moved here from the live file (it had 1495).
+
 ---
+
+## ▶▶▶ 1 dec middag (Bouwchat 01-12): WACHTRIJ beginnersvragen Forever — Robs go (via Sparring), geen tag
+
+Rob (voor de lunch, via Sparring): *"Zoek eens even goed rond ... dat als ik volgende keer weer een andere ga proberen te
+levelen, dat ik niet weer tegen diezelfde vragen aanloop"* en *"Tot die tijd heb je de go. Eventueel ook voor het maken
+van dingen die eigenlijk best wel heel erg logisch zijn."* Bron per punt: `C:\Users\RobHu\Tools\verhuizing\
+beginnersvragen-forever-2026-12-01.md` (secties per class) + Sparrings berichten 1 dec (lijst 1-6). Elk punt zelf
+nameten vóór bouwen; gidsen oneens = opties; clientnamen per taal meten; per brok testpunt; class-controleronde per
+class NA zijn aanvulling (releasepoort). Volgorde (Sparring): F1-F4 eerst, dan Hunter, Algemeen (rijden op 40 bovenaan),
+dan Warlock/Paladin/Mage/Priest-gaten, Warrior/Rogue, Shaman/Druid. Find-categorieën (Pet trainer, Stable master,
+Riding trainer) na de tekstrondes. Growl-waarschuwing naar Forever = keuze voor Rob (PetTauntProbe.lua staat NIET in
+de Forever-toc, GEMETEN).
+Stand (bijwerken bij elke commit):
+- ✅ (Bouwchat 01-12 (4), Sparrings volgorde na Robs go "tot je echt helemaal niet meer verder kan"):
+  - Shaman Water Breathing 131 → Shiny Fish Scales 17057 en Water Walking 546 → Fish Oil 17058 in MADE_SUPPLIES
+    (ForeverClassVendors.lua): reagent-regel zonder verkoper-klik. forever_classvendors.py leest nu BaseLevel of
+    SpellLevel (was alleen BaseLevel = 0 voor die twee).
+  - frFR ForeverHowToPlay: "Premiers soins" → "Secourisme" (SkillLine 129/2942 frFR, GEMETEN; de andere frFR-bestanden
+    hadden het al goed). Itemnaam "Trousse de premiers soins" ongemoeid. Sweep van alle beroepsnamen (mh-sweep, 14 beroepen × 6
+    talen, SkillLine 71139): deDE/esMX/ptBR/ruRU 0 verschillen; frFR Ingénierie al goed. OPEN, niet aangepast: esES
+    heeft per beroep TWEE SkillLines: 182 "Botánica" + 2944 "Herboristería", 197 "Costura" + 2948 "Sastrería"
+    (GEMETEN); het pack gebruikt meest de tweede. Welke het esES-beroepenvenster toont = niet gemeten (in-game:
+    GetProfessionInfo-naam op een esES-client). frFR 129 én 2942 = "Secourisme", dus daar was het zeker.
+  - Earth Shock rank 1 als goedkope interrupt: alleen testpunt (TESTLIJST 1 dec), nog niets gebouwd.
+- ✅ GEBOUWD (Bouwchat 01-12 (5), Robs go via Sparring "tot je echt helemaal niet meer verder kan"), NIET in het spel
+  gezien: testpunten TESTLIJST "1 dec (avond)".
+  1. Lijst 7 punt 1 + Hunter 10: Find kreeg 4 categorieën, elk alleen voor de class die ze nodig heeft
+     (ForeverVendors.lua CATS `classes`): Pet Trainer + Stable Master (Hunter), Demon Trainer (Warlock), Portal Trainer
+     (Mage). Ook in "Which city?" (ForeverCityServiceRows). Aliassen `/mh vendor pet|stablemaster|demon|portal`. Data:
+     ForeverCitySpots.lua kinds pettrainer (17), demontrainer (12), portaltrainer (6), stable (46), GEMETEN mh-research
+     1 dec (Wowhead Forever-tooltip, spawn-midden, Zygor NPCData-controle; HandyNotes_ClassTrainers alleen vergeleken).
+     Categorienamen = NPC-ondertitel per taal (Wowhead per locale GEMETEN, niet in de client). De class-trainer-pijl
+     (ForeverTrainer.lua `not node.kind`) blijft ze bewust overslaan: de pijl zit nu op de Find-rij.
+     Open: geen stable master gevonden in Stonetalon Peak, Light's Hope, Valanaar/Shen'dar, Riverglades, Hyjal,
+     Azshara-dorpen; Banteazo 228176 (Moonglade) weggelaten (geen ondertitel op Wowhead); welke stad elke portal trainer
+     leert = AFGELEID (eigen stad); Penny 9982 (Redridge) 21.53 gekozen boven Zygor 26.80 (AFGELEID Forever-kaartmaat);
+     Killium 10061 side A = AFGELEID. Venster `/mh vendor` (660x480) had al meer knoppen dan hoogte (oud, niet vandaag).
+  2. Lijst 7 punt 2: Troll-warlock krijgt de Orgrimmar-ketens op 20/30/40 terug (ForeverClassQuests.lua WL_ORC =
+     ORCTROLL). Wowhead Forever zegt nu "Orc, Undead, Troll" op 1507-1513/1515, 6560x, 2996/3001/180x, 3631 (GEMETEN).
+     Bijvangst, niet aangepast: imp 1485 / voidwalker 1501+1504 race-masks verschillen per bron (SP/QDB/WH).
+  3. Lijst 7 punt 3: Skyborne-druid keten "moonglade" (spell 18960): H 94911 Muln Earthfury → Turak → 94913 → Dendrite;
+     A 94912 Alfina Nightgaze → Sheldras → 94914 → Dendrite. 94912 → 94914 en "leert Teleport: Moonglade" = AFGELEID.
+     NPC_NAMES voor 259118/270459/5504 in 6 talen GEMETEN (Turak als controle).
+  Controlerondes per class: later (Sparring), niet vandaag. ⚠️ Releasepoort: de nieuwe Find-teksten (SUB_*) en de
+  ketens zijn class-teksten → class_check + controleronde vóór een release.
+- ✅ STAP 4 GEBOUWD (Bouwchat 01-12 (4)): Warrior/Rogue/Shaman/Druid-gaten + COMMON "healing potions via First Aid" in
+  ForeverHowToPlay.lua (korte blokken), uit `C:\Users\RobHu\Tools\verhuizing\GATEN_WAR_ROGUE_2026-12-01.md` en
+  `...\GATEN_SHAM_DRUID_2026-12-01.md`. Fout gerepareerd: Rogue "You move at half speed" gold alleen rank 1 (DB2
+  1784-1787: -50/-40/-35/-30%). Bewust niet: Redirect (niet bewezen leerbaar), tankwapen-snelheid, "vecht tegen
+  geel/groen", Earth Shock rank 1 als interrupt (Robs macrotest nodig), Flametongue/Windfury Totem (alleen gidsen),
+  Int/Natural Shapeshifter (gidsen oneens), Polymorph bij "een vorm bevrijdt je". Vertaald door 2× mh-writer (namen
+  uit de gamedata-cache). Open uit het Shaman-rapport: reagent-regel Water Breathing 131 → Shiny Fish Scales 17057 en
+  Water Walking 546 → Fish Oil 17058 (geen verkoper; generator forever_classvendors.py r.137 leest alleen BaseLevel = 0
+  voor die twee). Releasepoort: controleronde per class nog te doen.
+  Open uit de vertaalronde: frFR schrijft overal "Premiers soins" (spell 3273), maar het BEROEP heet in SkillLine
+  129/2942 frFR "Secourisme" (GEMETEN cache 71139) — pack-breed nakijken, ouder dan vandaag. deDE: Pick Lock-knop
+  "Schloss knacken" vs skill 1809 "Schlossknacken" (spell van Pick Lock zelf niet gemeten).
+- ✅ GEBOUWD (vaste ja; Rob via Sparring: "ja goed zo"): 3 fouten in "Wat druk je in". (1) ShortSitu toonde alleen de
+  vraag → "Nog geen Rage?" las als "druk 1". Nu: de hele zin als er na de vraag meer dan 4 woorden staan (zonder
+  spellnamen en haakjes). (2) HS_RAGE en BEAR_RAGE staan op het paneel onder "Volgorde nu" (data.orderNotes), niet in
+  "Als het nodig is"; class_check_dump geeft ze als U/FU-regels door (C1 blijft werken). Tekst ongewijzigd. (3) Kop
+  FORDER_H_KEEP_RENEW ("opnieuw zetten als hij weg is") zodra er een buff met duur bij staat; stances/auras/forms/
+  aspects/tracking houden "Laat aan staan" (KeepIsToggle, op Engelse naam). Battle Shout 3 min GEMETEN (SpellMisc 6673
+  DurationIndex 25 = 180000 ms). 7 talen zelf vertaald. NIET in het spel gezien: testpunt TESTLIJST 1 dec.
+- ✅ GEBOUWD (Bouwchat 01-12 (4), Robs vraag via Sparring, letterlijk: "dat ik kan doen alsof ik me ga looten ... maar dat
+  hij dan toch de database vult", daarna ":)"): ForeverGatherSpots.lua bewaart een plek ook bij een rechtsklik ZONDER
+  beroep. UI_ERROR_MESSAGE-tekst vergeleken met client-strings (UNIT_SKINNABLE_HERB/_ROCK, ERR_USE_LOCKED_WITH_SPELL_S
+  en _KNOWN_SI + spellnaam 2366/2575; GEMETEN GlobalStrings 71139; alleen enUS in het spel gezien, andere talen
+  AFGELEID). Node = laatste GameObject uit de tooltip-data (Object) of PLAYER_SOFT_INTERACT_CHANGED, binnen 3 s.
+  `/mh gather` toont de beslissing + laatste node. forever_nodes.py scant nu ook 656100-656300: GEMETEN (Wowhead Forever-tooltips)
+  656160 Wilted Peacebloom en 656161 Stunted Silverleaf, herb skill 1; ForeverNodeSkillData.lua nu 76 nodes. NIET in het spel getest: testpunt TESTLIJST 1 dec.
+- ✅ STAP 3 GEBOUWD (Bouwchat 01-12 (4), 1 dec, Robs go via Sparring): gaten Warlock/Paladin/Mage/Priest + COMMON
+  mana-regel (5 seconden) in ForeverHowToPlay.lua (korte class-blokken, niet de ROLES), uit de twee GATEN-rapporten.
+  Warlock: soul bags ("de gidsen zeggen"), healthstone weggeven, Soulstone 30 min, Subjugate Demon 30, Felsteed 40 +
+  Apprentice Riding (Blizzard 9 nov), Dreadsteed 60 + Journeyman (25 nov), Fear-fout. Paladin: Crusader-Judgement,
+  Judgement/HoJ 10 yd, HoJ 1 min, BoP vervangt je blessing, Redemption veel mana, Plate Mail bij de trainer + paard op
+  40, Charger 60. Mage: Polymorph-types, Nova breekt door Blizzard (13 nov), Conjure 2/cast +2/level, Well Fed, Blink,
+  Evocation 8 min, armor-keuze, Arcane Brilliance-boek 56, Immune. Priest: race-spells uitgelegd, PW:S pushback +
+  rage (Blizzard 30 sep), Inner Fire 20, Psychic Scream-risico, Fear Ward, Mind Control, Codex-naam. Bewust NIET:
+  Warhorse-riding (bronnen oneens), drop-plekken boeken, Dalaran-trainer, BoP-niet-op-tank, frost-immune mobs.
+  Vertaald door 2× mh-writer (7 packs). ⚠️ Releasepoort: class_check + controleronde per class nog te doen.
+- ✅ DEMON-KNOP (Bouwchat 01-12 (3), vaste ja, Robs test 1 dec: icoon zei "Summon Imp" terwijl hij alleen was):
+  ForeverBuffs.lua PickDemon/DemonAdvice: eigen keuze eerst; anders alleen + Voidwalker bekend + Soul Shard (item
+  6265, GEMETEN in CLIENT_NAMES_FOREVER) = Voidwalker, groep of geen shard = Imp; reden in de zin onder het icoon
+  (MBUFF_PET_WHY_SOLO/GROUP/NOSHARD, 7 talen + nl, zelf vertaald). Keuze onder nieuwe sleutel warlockDemon2: de oude
+  bewaarde ook de Imp van level 1-9. Een summon telt alleen als keuze als hij afwijkt van het advies; het advies volgen
+  wist de keuze. `/mh buffs` toont de beslissing. NIET in het spel gezien: testpunt TESTLIJST 1 dec.
+  ✅ Rob testte solo: goed (2 screenshots, via Sparring). Groep en geen-shard nog niet getest.
+- ✅ GEBOUWD, Robs ja via Sparring (letterlijk: "Ja, de welkomkaart is een absolute topper. En de goal [Growl] staat
+  aan de groep is ook absoluut een topper. Dus zeker doen."):
+  - Welkomstkaart "5 things to know" (NewChoices.lua id fivethings, per character, vanzelf t/m level 15, `/mh new`
+    altijd): ranks/trainer, elite, rested XP, doodgaan, sparen voor rijden; knoppen naar What is what-onderwerpen en
+    Find riding. Bewust NIET Sparrings "één vijand tegelijk / eten" (geen gemeten onderwerp) en niets uit Algemeen 3-9.
+    Vertaald door mh-writer (namen uit FWIW_* per pack); itIT-blok met Engelse namen (Forever-itIT-client is Engels).
+  - Growl-waarschuwing op Forever: PetTauntProbe.lua nu ook in MidnightHelper_Camelot.toc (⚠️ HERSTART). Taunts =
+    Growl 2649, Torment 3716, Suffering 17735 (Wowhead Forever-tooltips "Taunt…", GEMETEN 1 dec), op Forever ook op
+    NAAM (veel rank-id's). Geen rolcheck voor jezelf op Forever (hunter/warlock tanken niet: AFGELEID); rol "NONE"
+    van anderen = onbekend = toch melden. NIET GEMETEN: of GetPetActionInfo op Forever de autocast-vlag geeft (1/nil
+    of true/false; beide geaccepteerd) → testpunt `/mh pet`.
+- In-game testlijst ververst (1 dec 15:38, was 21 nov); Robs 4 vinkjes uit het spel eerst in TESTLIJST gezet.
+- ✅ GEBOUWD, Robs ja via Sparring ("En ja op je vraag over die region-regel onderin de do-this naam"): een eigen regel
+  boven het geld in Do this now (ForeverDoNow.lua SupText, data ns.ForeverClassSupplies in ForeverClassVendors.lua):
+  icoon + aantal van wat je class NU gebruikt (reagents van bekende spells uit FOREVER_CLASS_REAGENTS, ammo bij een
+  boog/geweer, Soul Shards vanaf 10). Rood = 0 (ammo < 200), oranje < 5 (eigen keuze). Tooltip + klik naar Find.
+  Zelfde schakelaar als de reagent-regels. Eigen regel omdat de geld-rij al vol is (W 300). Sparrings Blinding Powder
+  (34) zit niet in de DB2-data van FOREVER_CLASS_REAGENTS, dus niet getoond. Vertalingen zelf gemaakt.
+- STAP 3 deels: rapport Warlock/Paladin binnen (`C:\Users\RobHu\AppData\Local\Temp\claude\GATEN_WL_PAL_2026-12-01.md`).
+  ✅ Fout gerepareerd (vaste ja): Retribution-60 "the Charger quest (Alliance)" → "(Human, Dwarf and Forsaken; it also
+  teaches Journeyman Riding)" in 8 talen; Journeyman Riding per taal GEMETEN (SpellName 33391 wowf 71139: de Geübtes
+  Reiten, fr Compagnon cavalier, es/esMX Oficial jinete, pt Profissional de Montaria, ru Верховая езда (подмастерье)).
+  Rasnamen = zoals die packs ze al schreven. Drain Soul-claim van ronde 1 verworpen (DB2: kans per tik).
+  Rest van de gaten (soul bags, Healthstone, Soulstone, Subjugate Demon, Felsteed/Dreadsteed-riding, Seal of the
+  Crusader, BoP, Redemption, Plate Mail bij trainer): ✅ gebouwd 1 dec (zie STAP 3 bovenaan) — releasepoort blijft.
+- Reagent-regel: Blinding Powder erbij voor Rogues (Blind 2094 → item 5530, SpellReagents 71139 GEMETEN), zonder
+  verkoper-klik (zelf maken). Priest zat er al in (Prayer of Fortitude → Holy/Sacred Candle, vanaf 48).
+- ✅ ALGEMEEN 3-9 + RIDING: tweede ronde klaar en vergeleken → `C:\Users\RobHu\Tools\verhuizing\algemeen3-9-beide-eens-01-12.md`.
+  Gebouwd: 7 What is what-onderwerpen (GROUPFIND, COLORS, BAGS, ARMOR40, SLEEPBAG, FIRSTAID, RIDING; enUS +
+  WIW_TOPICS in ForeverOverview.lua), vertaling door mh-writer. Niet gebouwd (nog open uit de lijst): Do this now-tips
+  op 14 (sleeping bag) / 40 (mail/plate) en de schedel. Rapporten gekopieerd naar `C:\Users\RobHu\Tools\verhuizing\`.
+- ALLE DRIE RAPPORTEN BINNEN (scratchpad `C:\Users\RobHu\AppData\Local\Temp\claude\`): ALGEMEEN3-9_RONDE2_2026-12-01.md,
+  GATEN_WL_PAL_2026-12-01.md, GATEN_MAGE_PRIEST_2026-12-01.md. Mage/Priest: geen foute zin, wel gaten (5-secondenregel,
+  Conjure 2/cast +2/level, Polymorph-types, Inner Fire 20, PW:S geen pushback + geen rage-verlies, Fear Ward-uitleg …).
+- LOOPT: tweede ronde Algemeen 3-9 + Riding (mh-research, zonder ronde 1), en gaten-check Warlock/Paladin en
+  Mage/Priest (rapporten komen in de scratchpad, worden naar `C:\Users\RobHu\Tools\verhuizing\` gekopieerd).
+- ✅ GEDAAN + gepusht (commit "Hunter beginner questions …"): F1 (Priest: Fear Ward-zin weg), F2 (Warlock: Ritual of
+  Summoning herschreven), F3 (Portal Trainer), Hunter 1-9/11-15 in How to play (nieuwe sectie "Your pet", Cheetah,
+  Tracking, Feign Death, Hunter's Mark-opties, 2 beginnersfouten, Improved Tracking), FWADV_HUN_4 (ammo slepen),
+  FWIW_PETTRICKS_B (Beast Training-tab + Alliance-trainers). 7 talen (mh-writer), namen GEMETEN; niet gemeten en door
+  de vertaler gekozen: "meeting stones", "dazed", Xao'tsu per taal, de/fr-NPC-namen (Wowhead gaf Engels). Hunter-punt
+  10 (Find-categorieën) en de Growl-waarschuwing op Forever: open (zie boven).
+- F4 ONDERZOCHT (mh-research, rapport `C:\Users\RobHu\Tools\verhuizing\F4_undead_charger_2026-12-01.md`): de Forsaken
+  Charger-keten is compleet in Forever (12 quests 97174-97186, QuestV2 71139 GEMETEN; spelers + Blizzard-hotfix 25 nov
+  "Justice and Retribution"). Beloning mount 3001 / spell 1296534 (teach 1296537 geeft ook Journeyman Riding 33391).
+  Nieuwe NPC's: Zayus 5994, Nathanos 11878, evt. Alodan 246344. AFGELEID: inlevering 97182/97185 en gever 97183
+  (in dungeons). ✅ F4 GEBOUWD (Bouwchat 01-12 (2), 1 dec): keten "charger" Horde/UD, strict, spell 1296534, 11
+  stappen (97186 binnen 97182) in ForeverClassQuests.lua; nieuwe plekken Zayus 5994 (Wowhead, 35.5,87.4) en Nathanos
+  11878 (Zygor 1423 22.23,63.52) + hun namen in 6 talen (Wowhead Forever, GEMETEN). Teksten = de bestaande Alliance-
+  FCQ_OBJ_PA_*-sleutels; ptBR SATCHEL noemde "Lorde Grayson" → algemeen gemaakt. Oude header-opmerking bijgewerkt.
+  fcq_check: 0 fouten, 348 sleutels compleet (GEMETEN). Testpunt in TESTLIJST (4 AFGELEIDE punten). Niet gedaan:
+  Alodan 246344 als extra gever (zelfde quest-id, niet nodig). Releasepoort Paladin (controleronde) blijft gelden.
+- RIJDEN OP 40 ONDERZOCHT (rapport `C:\Users\RobHu\Tools\verhuizing\RIDING40_2026-12-01.md`): Apprentice Riding 33388
+  (teach 33389), Journeyman 33391; "Learning to Ride" = 9 quests, één per ras (97170, 97018, 97188, 97074, 97194, 97200,
+  97203, 97204, 97205 Skyborne), trainer/verkoper per ras met NPC-id + Zygor-coördinaten in het rapport; eerste mount
+  gratis, training ~100 g (90 bij Honored; serverfeit = "about"). ⚠️ CORRECTIE op Sparrings lijst: Blizzard 9 nov =
+  alleen de Warlock-quest op 40 (Felsteed) geeft riding; 25 nov = level 60 voor beide classes. Voor de Paladin op 40
+  GEEN Blizzard-regel, en spelers melden dat Alliance-paladins 33388 dan NIET kennen. Dus niet "nooit betalen" voor
+  paladins; niet alleen op 33388 vertrouwen. ERR_NO_RIDING_SKILL zegt in Forever nog "level 10": niet hergebruiken.
+- ✅ ALGEMEEN 1+2 GEBOUWD (Bouwchat 01-12 (2), 1 dec): rijden op 40. ForeverCitySpots.lua: 9 rij-trainers (kind
+  "riding", Zygor-coördinaten, race-token) + ns.ForeverRidingTrainerOf. ForeverVendors.lua: Find-categorie "Riding
+  Trainers" (svc riding, jouw ras gemarkeerd FCITY_RIDING_YOURS, alias /mh vendor ride). ForeverDoNow.lua: 30-39 tip
+  "sparen", 40+ to-do met de zone van je eigen trainer (geen NPC-naam: data = Engels), Warlock-zin (Felsteed-quest,
+  Blizzard 9 nov), Felsteed bekend maar geen riding = "summon hem één keer" (Blizzard-ontwikkelaarsnoot), Paladin =
+  eerlijke "niet zeker"-zin. ACTS.riding = Find + pijl. Riding bekend = 33388 of 33391 (Knows). 9 sleutels in 7 talen
+  (zelf vertaald, niet door een moedertaalspreker nagekeken); questnaam per taal en "Honored" GEMETEN (Wowhead /
+  GlobalStrings 71139), esMX-overlay apart. Prijzen = "about" (niet door Blizzard gepost). Offline: syntax 12
+  bestanden OK, 9 trainers per ras gevonden, %s-tellingen kloppen. NIET offline getest: de Do-this-now-regel zelf.
+  ⚠️ Releasepoort: de Warlock/Paladin-zin is class-tekst.
+- ALGEMEEN 3-9 ONDERZOCHT (1 ronde mh-research, rapport `C:\Users\RobHu\Tools\verhuizing\ALGEMEEN3-9_2026-12-01.md`),
+  NOG NIET GEBOUWD. What is what-regel = twee onafhankelijke rondes eens → eerst een tweede ronde (andere helper, zonder
+  het eerste rapport), dan bouwen. Kern: geen Dungeon Finder, listing-tool (toets I volgens beta-bron, naam oneens:
+  Looking For Group / Group Finder); kleuren kloppen maar grijs-grens oneens (vast 5 of formule); rugzak 16 + 4 met
+  Authenticator+SMS (Wowhead zegt 20 voor iedereen: conflict), Reagent Bag-vak bestaat; Mail/Plate MinLevel 40
+  GEMETEN (prijs oneens); Cozy Sleeping Bag = GEEN tas maar XP-item 211527 (+1%/stack, max 3), de 12-vaks tas = Old
+  Toolbox 221498, keten start bij objecten (79007/79008…); First Aid/Cooking NIET gratis (1 zilver), Minor Healing
+  Potion zit in Forever onder First Aid (DB2). 4 dingen alleen in het spel te meten (staan in het rapport).
+- Ook open: What is what "Riding" (feiten uit 1 ronde; tweede ronde nodig).
+- VOLGENDE: rest van lijst 2-7 (Hunter-woorden meten, Warlock/Paladin/Mage/Priest-gaten …). Oud: Algemeen 1 (Do this now-regel op 40 + Find-categorie "Riding trainer"). Onderzoek loopt
+  (mh-research, 1 dec middag): rapporten komen in `C:\Users\RobHu\Tools\verhuizing\F4_undead_charger_2026-12-01.md`
+  en `...\RIDING40_2026-12-01.md` — eerst daar kijken, niet opnieuw laten zoeken.
+- ✅ GEMETEN (Bouwchat 01-12 (2), 1 dec) de 4 woorden: "Dazed" = SpellName 15571 per taal (de Benommen, fr Hébétement,
+  es/esMX Atontado: klopten; ptBR "tonto" → "Estonteado", ruRU "головокружение" → «Замедление»). "Meeting stone" =
+  GlobalStrings ERR_MEETING_STONE_* (de/fr/pt/ru klopten; esES+esMX "piedras" → "rocas de encuentro"). Pet-trainers
+  + Präriewolfalpha per taal (Wowhead Forever) en 9 plaatsnamen (AreaTable 71139): alles klopte behalve ruRU
+  Xao'tsu → "Ксао'цу". Klaar voor de controleronde Hunter (releasepoort).
+- F3 gedaan (Engels + vertaling in deze ronde): teleports/portals van de Portal Trainer van die stad (Wowhead Forever
+  3567→Thuul 5958, 3561→Larimaine Purdue 2485, GEMETEN; class trainer niet = AFGELEID, testpunt). Code: LearnNow
+  plakt FHOWTO_EARLY_PORTAL_FMT met de stadsnaam uit C_Map.GetAreaInfo (PORTAL_AREA). F4 (Undead Charger) nog open.
+- Hunter-feiten GEMETEN (mh-research): Track Beasts lvl 1, één tracking tegelijk; Improved Tracking 24293 = +5%
+  schade tegen het gevolgde type; Feign Death 6 min; Tame Beast 20 s/armor -100%/60% basismana/"lose the beast's
+  attention"; Revive Pet 10 s/100%/15%; Dismiss −50 geluk. Pet trainers A: 2879 SW, 10090 IF, 10089 Darn, 258930
+  Goldshire, 2878 Kharanos; H: 3688, 10086, 10088 Org. Portal trainers: 2485, 5958, 2489, 4165, 5957 (staat in TB),
+  2492.
+- Open meting: verbruikt Forever ammo? (testpunt).
+- Lijst 7 (lokale addons, achteraan): (1) pijl naar pet-/demon-/portal-trainers: ForeverTrainer.lua r.1150
+  `not node.kind` en ForeverTrainerSpots.lua r.8 slaan die soorten uit HandyNotes over; zonder HandyNotes een eigen
+  lijst met npc-id's uit Zygor (portal: 2485, 2489, 4165, 5958, 2492, 5957; demon o.a. 6376, 12776, 5749; pet: zie
+  rapport) — lost ook de Find-categorieën op. (2) Troll-warlock keten 20/30/40 (MHQ r.325-328 sluit uit; Spoken
+  SP:1326 quest 1507 hele Horde, SP:4805 quest 98575): opnieuw meten, bij zekerheid uitsluiting weg. (3) Skyborne-druid
+  Child of Nature (H 94911, A 94912) + Moonglade 94913/94914: bouwen in MHQ. (4) Rogue Lockpicking-oefenplekken + Thieves'
+  Tools (Gerald Crawley 3090). (5) Alleen idee: voer-check pet, Claw/Dash-rangen door temmen, Warrior-pantserketen 20,
+  Tiara of the Deep, Cloak of the Divine Storm, Polestar-ideeën (Restock-knop, kaart per keten).
+
+## ▶▶▶ 1 dec (Bouwchat 01-12): Warlock-demonen uitgelegd (`/reload`; geen tag) — ⚠️ CLASS-TEKST: releasepoort
+
+- Rob (via Sparring): *"moet ik die nu standaard gebruiken ? … moet ik ook meer leren nu voor de pets van een warlock ?"*
+  Feiten: twee mh-research-rondes van Sparring (eens) + twee eigen meet-rondes (mh-research) voor de namen.
+- How to play WARLOCK "Your demon": 3 nieuwe regels (welke demon; demon-spells = boeken/Grimoire bij de Demon Trainer,
+  8 trainers met plaats; Voidwalker-boeken 16/18/20/24, Torment rank 2 meteen op 20). Drain Soul: shard-kans tijdens de
+  schade, shards stapelen niet. Demonology "- 10:"/"- 20:": "book". "Wat druk je in": FHOWTO_EARLY_VWSOLO_FMT (Summon
+  Voidwalker met de echte toets via LiveD, Summon Imp in een groep; client-namen 697/688).
+- 7 vertalingen door mh-writer, namen GEMETEN: spells/items/plaatsen DB2 Forever 1.60.1.71139 (ook AreaTable.esMX
+  bestaat, eerdere aanname "geen esMX" klopte niet voor deze build), NPC-namen + ondertitels Wowhead Forever. Let op:
+  Forever deDE houdt "Undercity"/"Ironforge" Engels; frFR Firebolt = "Eclair de feu" zonder accent; ptBR ondertitel
+  "Treinamento de Demônios" (Wowhead-patroon, de client zegt elders "Instrutor": NIET in een ptBR-client gezien).
+  Dorpen Goldshire/Kharanos/Razor Hill/Brill: AFGELEID uit coördinaten naast de herbergier.
+- 🔴 Releasepoort (Rob 30 nov): vóór de volgende release class_check schoon + een controleronde Warlock (1-60).
+  Sparring 1 dec: die ronde NIET nu, maar één keer per class zodra de beginnersvragen-aanvullingen (8 helpers, lijst
+  per class volgt van Sparring) erin zitten.
+- ✅ esMX-plaatsnamen nagelopen (Sparring, vaste ja): AreaTable esES vs esMX 71139 = 122 verschillen (GEMETEN, cache
+  gamedata). Gezocht in ForeverClassQuests_esES/esMX, ForeverHowToPlay_esES/esMX en esMX.lua: 4 namen komen voor.
+  Gerepareerd in de esMX-overlay: "La Muralla de Cringris" (was Cringrís) en FCQ_CHAIN_PA_KEEP "Fuerte de Bandarion"
+  (nieuwe esMX-regel). Al goed: Isla Zephras (3 regels in de overlay), "La Marra" voor The Maul; Dire Maul = "La Masacre"
+  in esES én esMX (2557/2577), dus de dungeonregels kloppen. Niet doorzocht: Forever-esES-teksten buiten die 5 bestanden.
+
+## ▶▶▶ 1 dec (Bouwchat 01-12): /mh macros zonder "Ctrl = maken" bij Healthstone/Soulstone (`/reload`; geen tag)
+
+- Rob testte A+C: *"ja werkt :)"* (afgevinkt). B-testpunt (drankje bijvullen) nog open.
+- Sparring (vaste ja): de Handy-macros-rij Healthstone zonder Ctrl-regel, en Soulstone/Mana Gem nalopen.
+  GEMETEN: ItemSparse wowf 1.60.1.71139 MaxCount = 1 voor 5512/5509/9421 (Healthstone), 5232/16896 (Soulstone),
+  5514/8008 (Mana Gem). Dus "Ctrl = nog een steen maken" kon nooit iets doen → weg bij Healthstone en Soulstone
+  (ForeverMacros.lua + FMAC_C_WARLOCK_* in 7 talen). Mana Gem NIET veranderd: daar is Ctrl = Evocation, een andere
+  spell; dezelfde Ctrl-valkuil als alle "Ctrl throughout"-rijen (r.482, /mh macros keys waarschuwt).
+
+## ▶▶▶ 1 dec (Bouwchat 01-12): healthstone A+B+C (`/reload`; geen tag)
+
+- Meting eerst (GEMETEN in Robs SV en macros-cache): Ima Warlocky heeft MH's 12x4-blok (account-stijl 12x4, export
+  layout=12x4). Healthstone = Ctrl-C (vast item-vak), Shift-T hoort bij het oude blok. Er was geen "MH+ Healthstone":
+  die maakt alleen de Make-knop in /mh macros. 15 macro's, 3 vrij.
+- Rob (via Sparring): *"A, B, and C."*
+  - A: `ForeverBlock_Warlock.lua` STONE_CMD op keys["SHIFT-T"] en keys12["CTRL-C"] (cmd.textFn: steen in tas =
+    `/use item:<id>` uit FOREVER_CONSUMABLES.hs, anders `/cast <Create Healthstone>`). BEWUST zonder `[mod:ctrl]`: op
+    Ctrl-C is Ctrl altijd ingedrukt. `ForeverBlock.lua`: BodyRaw kent cmd.textFn; ForeverKeyBlockBuild slaat een
+    `fallbackFixed`-key over als alle macroplekken vol zijn (dan het item; trace in /mh block why);
+    `ns.ForeverRefreshDynamicMacros`.
+  - B: `KeyBlock.lua` watcher ook op BAG_UPDATE_DELAYED (pcall), zelfde 2 s-wachten, CheckNew wacht op einde gevecht,
+    herschrijft eerst de tas-macro's. MissingRows: een item op een vast vak telt als vrij als daar nu een macro hoort
+    (anders kwam de macro op een andere toets). Geldt ook in Midnight voor vaste vakken.
+  - C: `ForeverHowToPlay.lua` StoneLines (+ `ns.LiveKeyForAction` in LiveKeys.lua): healthstone- en drankregel met de
+    echte toets; namen = client-namen op runtime (GetItemNameByID / GetSpellName). 4 sleutels FHOWTO_EARLY_ITEM*/HSMAKE*
+    in 7 talen (de/fr/es/pt/ru zelf vertaald).
+- ⚠️ Gevonden, NIET gerepareerd: de Handy-macros-rij "Healthstone" (ForeverMacros.lua WarlockHealthstoneTpl) heeft
+  `[mod:ctrl] = maken`; sleept iemand die naar een Ctrl-toets, dan maakt hij altijd en gebruikt nooit. Gemeld aan Sparring.
+- Offline: stone_test 15/15 (A-tekst, C-regels). B en het plaatsen zelf NIET offline getest.
+
+## ▶▶▶ 1 dec (Bouwchat 01-12): Robs uitslag na de herstart
+
+- Rob (via Sparring): *"de eerste 3 zijn goed , de 4e geeft netjes aan dat ik hier te weinig heb gevonden (ik ben in
+  orgrimmar op dit moment) en test dat zo in durator weer"*. Afgevinkt in TESTLIJST: keuzekaartje, ronde stipjes,
+  skill-balk (Herbalism). Rondje: alleen de "te weinig"-melding gezien; het echte rondje in Durotar is OPEN.
+
+## ▶▶▶ 1 dec (Bouwchat 01-12): eenmalige vraag verzamelplekken aan/uit (`/reload` genoeg ná de herstart hieronder; geen tag)
+
+- Rob (via Sparring, letterlijk in IDEEEN.md): bij het aannemen van het beroep één keer de keuze aan/uit, met uitleg.
+- Kaartje `gatherspots` in `NewChoices.lua` (kop = FGATHER_SW, tekst NEWC_GATHER_BODY met %s = FOV_SUB_QUIET),
+  per ACCOUNT (de schakelaar `ns.db.foreverGatherOn` is per account). avail = `ns.ForeverGatherHasProfession()`.
+  Bestaande spelers met het beroep: bij de volgende login (gewone login-ronde). Leren tijdens het spelen:
+  `ForeverGatherSpots.lua` kijkt bij SKILL_LINES_CHANGED of je van geen naar wel een verzamelberoep gaat en roept dan
+  `ns.NewChoicesCheckNow` (nieuw; zelfde wachtregels als bij login). GEMETEN in de code: met de schakelaar uit wordt er
+  niets onthouden (LOOT_OPENED-pad), dus de uitleg zegt dat.
+- AFGELEID: de venstertitel kan dan "New in this version" zijn (OpenMode: account-kaartje + eerder venster gezien).
+  Sparring: "prima".
+- Beroepsnamen in de uitleg GEMETEN (SkillLine 182/186, DB2 wowf 1.60.1.71139): de Kräuterkunde/Bergbau, fr
+  Herboristerie/Minage, esES Botánica/Minería, esMX Herboristería/Minería (eigen regel in ForeverClassQuests_esMX),
+  ptBR Herborismo/Mineração, ru Травничество/Горное дело.
+- Offline: 27/27 (nieuw: geen beroep → geen vraag; Mining geleerd → 1×; skillpunt erna → niet opnieuw). Het venster
+  zelf is NIET offline getest.
+
+## ▶▶▶ 1 dec (Bouwchat 01-12): verzamelrondje + meegestuurde plekken (HERSTART: nieuw bestand; geen tag)
+
+- Rob via Sparring (letterlijk in IDEEEN.md): routeplanner voor Mining/Herbalism met een knop, en zijn plekken bij een
+  update meesturen, "niet in plaats van".
+- Rondje: `ForeverGatherSpots.lua` (Candidates/Pick/Advance/RouteTick), pijl-owner `gather` (groen, NativeArrow
+  OWNER_STYLE; NIET in de loslaat-bij-aankomst-lijst: het rondje gaat zelf door). Dichtstbijzijnde niet-bezochte plek
+  op de huidige kaart; skillfilter via `FOREVER_NODE_SKILL` (onbekende node = mag); 15 yd = door, pluk binnen 40 yd =
+  door; bezocht telt 600 s; alles bezocht → langst geleden. Neemt een andere route de pijl, dan stopt het rondje stil
+  en laat die pijl met rust. Knop `f.loop` in `/mh skillup` (plek van de route-knop). `/mh gather route herb|ore`, `stop`.
+- Meesturen: `Modules/ForeverGatherSeed.lua` (beide toc's, vóór GatherSpots; nu LEEG), `tools/build_gather_seed.py`
+  (proefrun GEMETEN: Robs SV 3 spots op 1411). `SpotsOn(map)` telt seed op bij eigen plekken (dubbel binnen 1,2% = één
+  plek), schrijft nooit in `ns.db`. `clear` wist alleen eigen plekken. Stap in RELEASE_CHECKLIST §1.
+- Teksten: 8 sleutels FGATHER_ROUTE_* in enUS, nlNL, de/fr/es/pt/ru (ForeverClassQuests_*); de/fr/es/pt/ru zijn door
+  ons vertaald, niet nagekeken door een moedertaalspreker. itIT valt terug op Engels (zoals FGATHER_SW).
+- Offline: gather_test 9/9, gather_map_test 24/24 GEMETEN. De knop en de pijl in het spel: NIET getest.
+
+## ▶▶▶ 1 dec (Bouwchat 01-12): ronde stipjes + skill-balk bij de verzamelberoepen (`/reload`; geen tag)
+
+- Rob: a7280c8 werkt met én zonder OpenMap (screenshots via Sparring). De laag-reparatie was dus de oplossing
+  (AFGELEID welke van de twee; beide staan erin).
+- Rond (Rob: *"kunnen we van die vierkantjes rondjes maken?"*): elk stipje = klein frame met een donkere rand + gekleurde
+  vulling, beide met het ronde masker `TempPortraitAlphaMask` (al in gebruik in ForeverStyle.lua op Forever); geen eigen
+  plaatje. Kaart: maat max(8, canvasbreedte/110); minimap: 8.
+- Balk (Rob: *"En ja, wat betreft de balken voor herbalism, mining, skinning en fishing."*): `GatherText` geeft nu ook
+  de "nu"-regel en de skill; `Fill` toont dezelfde balk (50/125/200) en gebruikt de bestaande route-sleutels
+  (FSROUTE_NOW_RANK/BOOK, FSROUTE_NEXT_RANK(_NOW)/BOOK, FSROUTE_RANK_WHAT). Rangen per 75 (cap + 75), Fishing
+  Expert/Artisan = boek/quest-regel. Geen nieuwe tekstsleutels.
+- Offline: 9/9 + 11/11 (nieuw: rond stipje = 2 texturen + 2 maskers). De balk is NIET offline getest.
+
+## ▶▶▶ 1 dec (Bouwchat 01-12): FOUT geen stipje op Blizzards wereldkaart — reparatie + diagnose (`/reload`; geen tag)
+
+Rob: minimap-stipjes ✅; op de grote kaart geen stipje, ook met OpenMap uit. Oorzaak NIET gemeten; twee kandidaten in
+de code: (1) onze laag op canvas-level +20 onder Blizzards eigen kaartlagen (AFGELEID), (2) `shownMap` werd gezet
+vóór de maatcontrole, dus een canvas zonder maat werd nooit opnieuw getekend. Beide gerepareerd: laag = hoogste frame
+op het canvas +10 (gemeten bij elk tekenen, max 9000); zonder maat → `shownMap = nil` → OnUpdate probeert opnieuw.
+`/mh gather` toont nu canvasmaat, canvas-level, hoogste frame, onze laag, en de positie van het eerste stipje.
+Offline 9/9 + 10/10. Rob: stappen in TESTLIJST ("Wereldkaart, ronde 3").
+
+## ▶▶▶ 1 dec (Bouwchat 01-12): verzamelplekken ook op OpenMap en de minimap (`/reload`; geen tag)
+
+Rob: onthouden werkt (screenshot: node 1619 op 1411). Stipje niet gezien: *"Ik gebruik OpenMap … ook op de minimap
+zetten. Allebei"*. `ForeverGatherSpots.lua`:
+- OpenMap: alleen hun publieke `OpenMapAPI` aanroepen (MIT, niets gekopieerd). Gestitcht → elke opgeslagen plek via
+  `WorldFromMap(kaart,x,y)` → `MapFromWorld(WorldMapFrame:GetMapID(),u,v)` op het canvas; laag boven `ArtTopLevel()`;
+  hertekenen op `OpenMap_ViewChanged`/`StitchedChanged`. AFGELEID: de "host"-kaart = WorldMapFrame:GetMapID() (API.lua
+  zegt dat de kaart eronder het beeld volgt). `CanvasFromWorldPos` bewust niet: yards in een volgorde waar OpenMap zelf
+  beide probeert (Dungeons.lua r.2300).
+- Minimap: plekken van je huidige kaart binnen de cirkel; yards uit `GetWorldPosFromMapPos` (afstand, dus volgorde maakt
+  niet uit); minimapdiameter per zoom = klassieke waarden (AFGELEID, niet in Forever gemeten); rotateMinimap +
+  GetPlayerFacing; 5× per seconde, alleen als de schakelaar aan staat.
+- `/mh gather` zegt op welke kaart MH tekent (Blizzard/OpenMap) en waarom, en de minimap-stand.
+- Offline: gather_test 9/9 + gather_map_test 10/10 (kaart, OpenMap, OpenMap geladen maar uit → Blizzard, minimap
+  noord-boven en draaiend, buiten bereik, uit).
+- Rob: *"Niet iedereen heeft open map natuurlijk, dus het moet ook op de andere manier wel kunnen blijven werken."* →
+  OpenMap is een extra, nooit een vereiste: zonder OpenMap of met `IsStitched() = false` tekent MH op Blizzards kaart.
+
+## ▶▶▶ 1 dec (Bouwchat 01-12): verzamelplekken op de kaart GEBOUWD (HERSTART; geen tag)
+
+Rob via Sparring: *"ja bouwen maar"*. `Modules/ForeverGatherSpots.lua` (Camelot-toc na ForeverNodeSkillData):
+UNIT_SPELLCAST_SUCCEEDED (Herbalism 2366/2368/3570/11993, Mining 2575/2576/3564/10248; DB2 wowf GEMETEN) + binnen 5 s
+LOOT_OPENED → GetLootSourceInfo(1) GameObject-GUID veld 6 = node-id + spelerpositie → `ns.db.foreverGather.maps[map]`
+= "kind:node:x:y:n" (x/y in 1/1000). Samenvoegen binnen 1,2%, max 400 per kaart. Stipjes = eigen textures op
+`WorldMapFrame:GetCanvas()` (geen Blizzard-pinpools), alleen eigen beroepen, niet als GatherMate2 geladen is.
+Schakelaar `FGATHER_SW` in Quiet helpers (standaard uit), `/mh gather [on|off|clear]`. Offline 9/9 (scratch
+`gather_test.lua`). NIET getest: het tekenen op de kaart, en een ader (AFGELEID dezelfde weg). TESTLIJST 1 dec.
+🔴 Rob, 1 dec (via Sparring): *"We gaan alleen zelf verzamelen :)"* — geen externe node-data in MH, nu en later
+(IDEEEN.md "Forever beroepen (3)": waarom geen bron schoon is).
+
+## ▶▶▶ 1 dec (Bouwchat 01-12): node-meting kruid gedaan (idee beroepen (3)); niets gebouwd
+
+- Rob (via Sparring): `CAST 2366 Herbalism`, `LOOT true false GameObject-…-1617-… 1`, `[Silverleaf]`. GetLootSourceInfo
+  werkt in Forever; node-id 1617 = Silverleaf (`ForeverNodeSkillData.lua`). Ader en vissen nog niet. In IDEEEN.md bij
+  "Forever beroepen (3)" en in de TESTLIJST (met de twee /run-regels uit het archief, r.196-197). Keuze bij Rob.
+
+## ▶▶▶ 1 dec (Bouwchat 01-12): Forever-uitslag Rob + skill per plant/erts (`/reload`; geen tag)
+
+- Rob in Forever (via Sparring): Demon Skin a-1 *"1 staat goed"*; changelog alleen 5.14.0 + "Oudere versies" (screenshot);
+  Skill up Herbalism zichtbaar en *"en hij update dynamisch :)"*. "Your quests here" nog niet te testen (geen quest).
+- FOUT (Sparring zag het op de screenshot; GEMETEN in `ForeverNodeSkillData.lua`): "Met je skill 34: pluk … Mageroyal"
+  terwijl Mageroyal 50 vraagt (Bruiseweed 100, Silver 75, Gold 155, Truesilver 230). Reparatie: `ITEM_NEED` in
+  `ForeverSkillup.lua`; een item boven je skill krijgt "(from N)" (`FSKILL_GATHER_FROM_FMT`, 7 talen). Skinning en
+  Fishing hadden dit niet (skinregel per skill; elke visband begint boven de minimumskill van de zone).
+
+## ▶▶▶ 1 dec (Bouwchat 01-12): PTR-uitslag + Polestar-idee 4 stap 1 "Your quests here" (`/reload`; geen tag)
+
+- PTR (Rob via Sparring: punten 2, 3, 4, 6a gezien). Punt 5 en 6b GEMETEN in de code, niet kapot: het campagneblok staat
+  onderaan "This Week" in "Also handy" (standaard dicht, Robs keuze 21 okt); Vyranoth staat onder "Collected" als ✓
+  zonder uitleg als je hem al hebt (AFGELEID dat Rob hem heeft). Mijn PTR-testlijst wees de verkeerde plek aan.
+- Polestar-idee 4 (Rob: *"4 en 1+2 ja"*; alleen het idee, Polestar = GPLv3): `ns.ForeverDungeonQuestsInLog(map)` in
+  `ForeverDungeonQuests.lua` + blok "Your quests here" bovenaan de bazengids (`ForeverDungeonGuide.lua`), met de
+  doelregels van `C_QuestLog.GetQuestObjectives`; ververst op QUEST_LOG_UPDATE (0,5 s). Niet in het spel getest.
+  Stap 2 (baas → quest-item) wacht op data (mh-research loopt) en op Robs `/run` ENCOUNTER_START/END-meting (TESTLIJST).
+- Idee 1+2 GEBOUWD (later dezelfde dag): `ForeverSkillup.lua` `GATHER` + `GatherText`: per verzamelberoep een regel
+  voor je skill-band (wat, welke zone, vanaf welk level) + de volgende band + knop "The way to <zone>". Bronnen en
+  licenties: scratchpad `polestar_research.md` (mh-research 1 dec). Forever Nodes/GatherLite NIET gebruikt (GatherLite:
+  GPL-3.0-melding sinds 8.2.0). "from level" = Zygor-levelgids-bracket (AFGELEID). Open: Forever-nieuwe nodes (Heavy
+  Thorium, Marefoil, Demonsage, Death Lotus) zonder id; welk leer per band niet gemeten.
+- ✅ Polestar `recorded.json` in `ForeverReagentSourceData.lua` r.14-20: GEMETEN bij de bron (GitHub fitzforge/polestar
+  op commit 7ea56b6, THIRD_PARTY.md: "our own recordings", CC BY 4.0; LICENSE r.13: "Third-party components and data
+  keep their own licences") en in Robs geïnstalleerde Polestar_Codex/LICENSE-DATA.txt ("Polestar's own recordings: CC
+  BY 4.0"). MH's vermelding heeft titel, makers, bron-URL, licentie + link, wat veranderd is en "do not endorse". Mag
+  blijven; niets aangepast (Sparring 01-12).
+- Quest 3527 (Mosh'aru) alleen nog onder ZF: `QUEST_ONLY_IN` in `tools/build_dungeon_quests.py`, data opnieuw
+  gegenereerd (precies 2 regels weg, GEMETEN met git diff --stat).
+- TESTLIJST: PTR-punten Folio-intro, runen, Codex, campagne en Vyranoth afgevinkt; nulmeting 99509/99647 = false.
+  Daarna ook PTR 1 (geen fout), 7 (Talebound bij Venomstones) en 8 (Aqir weg) afgevinkt (Rob: "geen fout meldingen",
+  "7 en 8 ja"). Meetpunten A, B (na stap 6) en C: morgen 2 dec na het EU-onderhoud op de echte server.
+- Stap 2 dungeons: inventaris klaar (56 quests met een baas-item, scratchpad `polestar_research.md` taak 3), nog niet
+  gebouwd: wacht op Robs ENCOUNTER-meting. Data-noot: quest 3527 staat onder LBRS, ST én ZF (tabletten 1-2 = ZF).
+- IDEEEN.md: beide ideeën met Robs woorden.
+
+## ▶▶▶ 1 dec (Bouwchat 01-12): Demon Skin "D" (FOUT, Rob) + changelog alleen nieuw (`/reload`; geen tag)
+
+- **Demon Skin "D"** (Rob, Warlock 9: *"de knop D is een movement key dus kan nooit demon skin zijn, hij staat op alt 1
+  !!"*). Oorzaak GEMETEN in de code: `code = "D"` is in `ForeverHowToPlay.lua` het teken voor "blok D, geen vaste
+  toets"; het paneel drukte dat af als toets (`ShortKey(k.code)`). Elke "D"-entry (blok-D-spells, KEEP_ALWAYS: armors /
+  aspects / auras, Righteous Fury, Aspect of the Monkey) gaat nu door `LiveD`: de echte toets van de speler via
+  `ns.LiveKeyForSpell` (label "Alt-1", icoon "a-1"), anders geen letter. Cache ververst op ACTIONBAR_SLOT_CHANGED /
+  UPDATE_BINDINGS. Niet in het spel getest. Waarom Demon Skin niet uit het blok (Shift-Z) kwam: AFGELEID, Rob gebruikt
+  (nog) zijn eigen indeling; niet gemeten.
+- **Changelog** (Rob: *"Changelog, jouw advies"* → B): `Changelog.lua` toont alleen versies nieuwer dan
+  `db.changelog.lastShownVersion` (anders `lastSeenVersion`; onbekend = alleen de nieuwste), knop "Older versions" /
+  "Only what is new". Offline test 8/8 (scratch `cl_test.lua`). Midnight én Forever (zelfde bestand in beide TOC's).
+- Frans: 3 runenamen met `’` zoals de client.
+- Ochtendronde-regel (gids-addons: "wat kunnen wij leren?" + elke versie melden): NIET in `OCHTENDRONDE.md` gezet;
+  CLAUDE.md zegt recepten alleen op Robs eigen woorden in deze chat. Gevraagd aan Sparring.
+
+## ▶▶▶ 1 dec (Bouwchat 01-12): PTR-kopie, testlijst afgevinkt, Venomstones-regel, Folio-runenamen per taal (`/reload`; geen tag)
+
+Na Sparring 01-12 (push = ja; Rob "1 ja" voor de Venomstones-regel; runenamen = vaste ja, bevestigde fout tegen 20 okt).
+- e18955d gepusht en `copy_to_ptr.bat` gedraaid (GEMETEN: nieuwe code staat in `_ptr_`). PTR-testlijst naar Sparring.
+- TESTLIJST: Venomstones-lijstje (28 nov), één venster/Back-Home (27 nov) en "Move MH elements" (26 nov) afgevinkt met
+  Robs woorden; het kaart-deelpunt van 27 nov vervallen (Rob: "4 afgehandeld").
+- `CODEX_VENOMSTONE_BODY` (9 talen): de crest-cap-regel is geen bolletje in "Where they drop" meer maar een eigen regel
+  eronder (scratch `venom_move.py`, proefrun eerst).
+- Oude Folio-runenamen: mijn restpunt was FOUT. De 13 namen stonden al goed in it/de/fr/es/pt via `fill()` in
+  `Translations2026.lua` (GEMETEN: gelijk aan DB2 SpellName 12.1.7.71138; lint [3] vond het toen ik ze dubbel zette, dus
+  teruggedraaid). Echt gerepareerd: de rij-titel `OMNIUM_ROW_LING` (stond "Rune of Lingering (…)" in 5 talen) en
+  esMX-overrides voor alle 15 runenamen (esMX-client spelt anders dan esES). ru had alles al; nl/en blijven Engels.
+  Open (klein): fr-fill gebruikt `'` waar de client `’` toont; beschrijvingen noemen soms "Lingering"/"Core Rune".
+- Polestar (Forever) 0.4.3.1 → 0.4.4.1: `addon_updates` zag hem vanochtend WEL (+21 modules, plus nieuw
+  Polestar_FreeMode); ik liet hem weg uit mijn samenvatting aan Sparring. Fout van mij, niet van het script.
+
+## ▶▶▶ 1 dec (Bouwchat 01-12): patchdag 12.1.7 (VS) — Folio, Codex, campagne (`/reload`; geen tag; zichtbaar pas op 12.1.7)
+
+Opdracht: Sparring 01-12 (vaste ja van Rob 30 nov voor bevestigde fouten; geen tag). Alles GEMETEN in live build
+12.1.7.71138 (wago DB2) en Wowhead-tooltips van 1 dec.
+- **Folio:** `OMNIUM_INTRO` zei op 12.1.7 nog "Five rows … All five". Nu `OMNIUM_INTRO_1217` (8 talen). Twee nieuwe rijen
+  (`rows1217` in `OmniumFolioData.lua`): Rune of Empowerment 1324888 (TraitNode 113632, naast de stat-rij) en Rune of
+  Critical Mass 1324904 (node 113576, nieuwe rij onder de capstone, die schoof naar y 3900). Beide zonder keuze. Welke van
+  stap 6/7 welke rune opent is NIET gemeten → label "Step 6 or 7", en na stap 6 "one of these two is open now".
+- **Codex** `CODEX_FOLIO_BODY_1217` (9 talen): stap 6 heet live "Archival Logic" (was "Core Logic"); stap 7 heeft 2 routes
+  (Traveling Raven óf 40 Imprinted Tales, item 288441); bijhalen alleen voor stap 1-5 beweerd.
+- **Campagne:** QuestLine 6210 = "The Coreway Advance", 14 quests (95287 … 95307). "Return to Dornogal" = Blizzards
+  verhaalnaam in de notes, dezelfde campagne (AFGELEID: geen aparte questline met die naam, positieve controle "Coreway"
+  wel raak). Nieuw blok `COREWAY` in `CampaignLeadIn.lua` met `needs1217` (EU = morgen). Geen startcoördinaten, gate of
+  beloning: niet gemeten.
+- Namen per taal GEMETEN (QuestLine/SpellName/AreaTable). Questtitels niet te meten (Wowhead heeft nog geen vertaling) →
+  Engels. Vertalingen door mh-writer, niet door een moedertaalspreker nagekeken.
+- Ook: `event_snapshot --write` (ptr 71087 → 71138); handoff gesplitst bij "28 nov ochtend" (1965 → 1210 regels).
+- **Open:** TESTLIJST "1 dec" (welke rune na stap 6, 99509 of 99647 voor de Mote, startplek campagne). Oude Folio-packs
+  houden Engelse rune-namen (oude regel); de nieuwe twee volgen de 20-okt-regel. Gelijktrekken = apart klusje.
+
+## ✅ Het vorige lijstje 'Ouder, maar nog niet af' (vervangen bij deze splitsing)
+
+De historie is afgesplitst (2 sep en 6 nov). Deze secties lezen daar nog als OPEN, dus ze
+staan hier bij naam — een openstaand punt mag niet verdwijnen door oud te zijn.
+
+⚠️ Bewust te ruim: de lijst kijkt alleen naar de kop. Is een punt af, zet een stukje van de
+kop met de reden in `KNOWN_DONE` in `tools/split_handoff.py` en draai
+`python "<repo>/tools/_probe.py" run split_handoff --reindex --write`. Niet met de hand
+bewerken: dan loopt de lijst binnen een week uit de pas met het archief.
+
+- ▶▶ VOLGENDE BOUWCHAT (21 nov, avond): nieuwe Forever-reeks "leren van Polestar/FlowUp" — punt 4 en 2 GEBOUWD, 1 = B, 3 rust
+- ▶▶ VOLGENDE BOUWCHAT: Forever-overzicht "D" — stap 1 en 3 gebouwd; stap 2 wacht op Robs screenshots (20 nov, avond)
+- ⏭️ VOLGENDE BOUWCHAT (Bouwchat 17-11 (3) draagt over; laatste commit 542715e, alles gepusht, geen release)
+- ▶ OPEN OPDRACHT: `/mh selftest` + vensterlijst (opdracht 7, sparring-chat; Rob: "niks later", dus al op 11 nov)
+- 🔜 OPEN na 28 okt (overdracht naar de bouwchat van 29 okt)
+- 🔜 OPEN na 26 okt (overdracht naar de bouwchat van 27 okt)
+- 🔜 OPEN na 23 okt (overdracht naar de bouwchat van 24 okt)
+- 🌅 VOLGENDE CHAT EERST (stand eind 16 okt; bouwchat gearchiveerd door Rob)
+- 🌅 16 okt — MORGEN EERST (Rob, 15 okt nacht: "onthoud dit dan kunnen we morgen verder")
+- (verslag) 🔴 VOOR MORGEN — Venom Lancer Ori'kassi is geen rare maar een SCENARIO
+- 🔴 9 sep — de weekly-vinkjes rusten op bewijs dat niets waard is (OPEN)
+- 🆕 30 aug — waar komen onaangeleerde recepten vandaan? (OPEN)
+- 🔵 OPEN 29 aug — de SMC-pin zet TWEE waypoints, plus één die niemand vroeg
+- 💡 ROB-VERZOEK 19 AUG — "dit soort info moeten wij ook gaan bieden!!!"
+- 🎯 MORGEN 19 AUG — PRIORITEIT: de EU-seizoensstart
+- ⚠️ OPEN, en het raakt alle vertaalwerk
+- 🌅 MORGENVROEG — twee dingen, en Rob brengt data mee
+- 🔴 De grootste openstaande vraag (Rob, 11 aug)
+- ⏳ Wacht op Rob
+
+📌 Al het afgeronde werk staat in het archief; daar wordt niets meer aan
+toegevoegd. Nieuwe regels horen bovenaan dit bestand.
 
 ## ▶▶▶ 30 nov (Bouwchat 30-11): RELEASE 5.14.0 (Rob via Sparring 30-11: *"Go"*)
 

@@ -26,6 +26,30 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever "Doe dit nu": volgende quest-stap + volgend questgebied (idee uit New Player Companion, 6 dec) — ✅ JA voor STAP 0 (meten/onderzoek); bouwen pas na de meting + Robs nieuwe ja
+- Rob via Sparring 06-12, letterlijk: *"werk een plan uit voor eeen en twee"*, en op Sparrings keuzes 1A/2A/3B: *"jouw
+  advies 🙂 en ik gebruik nu zelf polestar voor forever :)"*.
+- Wat: (1) in "Doe dit nu" de volgende stap van een quest in je log (waar naartoe, of "klaar: inleveren bij …").
+  (2) een gebied-tip "je gebied wordt te laag voor je level; volgende gebied: X".
+- Gekozen: 1A = alles in "Doe dit nu", geen eigen venster. 2A = de gebied-tip alleen als je huidige gebied te laag wordt.
+  3B = de gebied-tip verbergen als een quest-gids aan staat (Polestar, Zygor; dat Zygor erbij hoort is Sparrings lezing,
+  AFGELEID uit Robs zin).
+- Herkomst: New Player Companion 0.0.37 (Forever) heeft geen licentie: alleen het idee, niets van code, tekst of data.
+  Zijn gebied-levels komen van xproute.com: niet gebruiken.
+- Stap 0 idee 1 GEBOUWD 6 dec: stille meting `/mh queststeps` (onderaan ForeverQuestieDB.lua) schrijft naar
+  `ns.db.questStepsProbe` wat Forever per quest teruggeeft (GetInfo, GetNextWaypoint(+Text), ReadyForTurnIn, IsComplete,
+  GetQuestObjectives, GetQuestWatchType, IsOnMap, GetQuestDifficultyLevel; plus GetQuestsOnMap van je kaart). Per call
+  "missing" / "error" / "nil" apart (nil ≠ afwezig). Erbij voor idee 2: C_Map.GetMapLevels voor je kaart, Forevers eigen
+  gebieden en alle zones onder de continenten, en UnitQuestTrivialLevelRange. Spelers zien niets. Offline getest met
+  nagebootste API (alle soorten antwoord komen goed in de tabel); NIET in het spel gezien. Test: TESTLIJST "6 dec".
+- Stap 0 idee 2 (onderzoek): level-bereik per Forever-gebied uit Blizzards eigen data (wago DB2). Ronde A klaar
+  (`docs/forever/ZONE_LEVELS_RONDE_A_2026-12-06.md`): geen zone-bereik in de DB2, wel een level per sub-gebied
+  (AreaTable.ExplorationLevel) waaruit een bereik per zone volgt (AFGELEID); Mount Hyjal en Shen'dralas zonder data.
+  Ronde B (mh-research) loopt.
+- Al bekend (GEMETEN grep 6 dec): `C_Map.GetMapLevels` werkt op retail (ZoneLevelGate.lua:141-150), op Forever nooit
+  gemeten (REVIEW_OPENMAP_2026-11-07.md voorstel 4). `UnitQuestTrivialLevelRange` bestaat in de 71037-API, nooit gelezen.
+- Voor wie: N. Spel: F. Werk: stap 0 klein; de bouw zelf middel (AFGELEID).
+
 ### Code-doorlichting van 5 dec (onderhoud, Sparring) — ✅ JA, deels GEBOUWD 5 dec, wacht op test
 - Rob via Sparring 05-12, letterlijk: *"begin met 1 t/m 7 , we hebben nog 30 min met fable en als we eerder klaar zijn
   ook door met de rest"* en *"go tot je klaar bent voor 9.59 mijn tijd voor alles"*. Rapport:

@@ -107,6 +107,8 @@ ns.MH_UNLISTED_ON_PURPOSE = {
 	"charkey",
 	-- 23 Nov 2026: QuestieDB measurement (ForeverQuestieDB.lua, Forever only; Rob: "quest a").
 	"questiedb", "questiedb here", "questiedb why",
+	-- 6 Dec 2026: quest API + zone level measurement (ForeverQuestieDB.lua bottom, Forever only; step 0, nothing built).
+	"queststeps",
 	-- 23 Nov 2026: upgrades in Do this now (ForeverWear.lua, Forever only; Rob: "Ja, doe maar OR-B.").
 	"wear", "wear why", "wear reset",
 	-- 27 Nov 2026: one window at a time (WindowStack.lua): the report and the switch (also in Settings).

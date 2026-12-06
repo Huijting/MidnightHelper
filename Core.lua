@@ -3025,6 +3025,18 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		return
 	end
 
+	-- /mh queststeps — WoW Forever: what the game's own quest API answers per quest in your log + zone levels
+	-- (ForeverQuestieDB.lua, bottom; Rob via Sparring 06-12: "werk een plan uit voor eeen en twee"). Diagnosis only,
+	-- writes ns.db.questStepsProbe.
+	if msg:lower() == "queststeps" then
+		if ns.ForeverQuestStepsSlash then
+			ns.ForeverQuestStepsSlash()
+		else
+			print("|cffffcc00Midnight Helper:|r /mh queststeps is for WoW: Forever.")
+		end
+		return
+	end
+
 	-- /mh partytest [clear] — WoW Forever: measure what a party panel would need (ForeverPartyProbe.lua; Rob, 11 Nov
 	-- 2026: "maak die meting maar"). Diagnosis only, writes ns.db.partyProbe.
 	local partyArg = msg:lower() == "partytest" and "" or msg:lower():match("^partytest%s+(.+)$")

@@ -35,6 +35,16 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 6 dec — FOREVER: meting voor "volgende quest-stap" en "volgend gebied" (`/reload`)
+
+Alleen een meting: je ziet niets nieuws, MH schrijft op wat het spel antwoordt. Daarna lezen wij het bestand.
+Waar: Forever, buiten een gevecht, met een paar quests in je log: het liefst één die **klaar is om in te leveren** en
+één met een doel **vlakbij** (op dezelfde kaart). Een quest met een doel op een andere kaart is ook mooi.
+- [ ] **`/reload`, dan `/mh queststeps` typen.** In de chat komt "Quest steps test:" met je level, je kaart en per
+  quest een regel (waypoint, ready, watch). Onderaan: hoeveel gebieden een level-bereik hebben, en dat van jouw gebied.
+- [ ] **Daarna nog één keer `/reload`.** Dan staat alles in het bestand. Zeg het tegen Sparring: wij lezen het.
+- Buiten het spel getest met nagebootste spelfuncties: alle soorten antwoord komen goed in de tabel.
+
 ## 5 dec (avond) — FOREVER: Target-knop van het rare-venster + Hearthstone op dezelfde kaart (`/reload`)
 
 **Rare-venster, knop Target** (Rob kreeg 2× "[ADDON_ACTION_FORBIDDEN] … RunMacroText()" bij Captain Flat Tusk).
