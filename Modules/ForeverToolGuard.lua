@@ -138,7 +138,11 @@ local function OnItemTooltip(tooltip, data)
 		return
 	end
 	local id = type(data) == "table" and data.id
-	local t = id and TOOLS[id]
+	-- 6 Dec 2026: a secret id (tooltips in combat) cannot be used as a table key; check first.
+	if type(id) ~= "number" or (issecretvalue and issecretvalue(id)) then
+		return
+	end
+	local t = TOOLS[id]
 	if not t or t.sell == false then
 		return
 	end

@@ -145,7 +145,13 @@ end
 if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and Enum.TooltipDataType
 	and Enum.TooltipDataType.Spell then
 	TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Spell, function(tooltip, data)
-		if tooltip ~= GameTooltip or type(data) ~= "table" or data.id ~= 1302508 then
+		-- 6 Dec 2026 (player via Discord): Forever's damage meter shows spell tooltips with a SECRET id in combat;
+		-- comparing it errored ("attempt to compare field 'id' (a secret number value)"). Check first, compare after.
+		if tooltip ~= GameTooltip or type(data) ~= "table" then
+			return
+		end
+		local id = data.id
+		if type(id) ~= "number" or (issecretvalue and issecretvalue(id)) or id ~= 1302508 then
 			return
 		end
 		pcall(function()

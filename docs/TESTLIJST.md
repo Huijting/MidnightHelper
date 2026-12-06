@@ -35,6 +35,17 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 6 dec (secret-tooltip) — FOREVER + MIDNIGHT: geen foutmelding meer bij spell-tooltips in een gevecht (`/reload`)
+
+Een speler kreeg via Discord "ForeverProfGuide.lua:148: attempt to compare field 'id' (a secret number value …)". Dat
+gebeurde met de muis op een spell in Blizzards damage meter, in een gevecht.
+- [ ] **Forever, in een gevecht:** open Blizzards damage meter en ga met de muis over de spells. BugSack blijft stil.
+- [ ] **Mage, buiten een gevecht:** de tooltip van Study (spell 1302508) toont nog steeds de bibliotheek-regel en de
+  veren-regel.
+- [ ] **Bij een verkoper, met je laatste beroeps-tool in je tas:** de rode regel "dit is je laatste" staat er nog.
+- Buiten het spel: lint-regel [35] keurt alle 17 tooltip-plekken goed. Een secret value kun je niet nabouwen, dus
+  alleen in het spel echt te zien.
+
 ## 6 dec (gear-tip) — FOREVER: Agility, Stamina en Armor tellen een beetje mee (Shaman, Paladin, Prot); Hunter (`/reload`)
 
 Waar: Forever, de tooltip van een item in je tas (de groene regel "MH: …" onderaan).

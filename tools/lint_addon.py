@@ -706,6 +706,63 @@ def _global_leaks_in(lines):
         depth = max(0, depth + code.count("{") - code.count("}"))
 
 
+_POSTCALL_RE = re.compile(r"AddTooltipPostCall\s*,?\s*\(?[^,]*,\s*(function\s*\(\s*[^)]*\)|[A-Za-z_]\w*)")
+_FIELD_USE_RE = re.compile(r"\b(data|tooltipData)\s*(\.\s*\w+|\[)")
+_SECRET_GUARD_RE = re.compile(r"issecretvalue|\bReadable\s*\(|\bSecret\s*\(|\bClean\s*\(|\bUsable\s*\(")
+_POSTCALL_BODY = 30
+
+
+def _postcall_unguarded(body_lines):
+    """True when a tooltip PostCall body reads a field of its tooltip data but has no secret-value check."""
+    text = "\n".join(line.split("--", 1)[0] for line in body_lines)
+    return bool(_FIELD_USE_RE.search(text)) and not _SECRET_GUARD_RE.search(text)
+
+
+def check_tooltip_secret_guard(root):
+    """[35] (6 Dec 2026, Rob via Sparring 06-12: "de Discord-fout, ja, die mag natuurlijk gerepareerd worden en alle
+    zestien tooltplekken nalopen"). A player's error: ForeverProfGuide's Spell PostCall compared `data.id` while
+    Forever's damage meter showed a spell tooltip with a SECRET id in combat. Every TooltipDataProcessor PostCall whose
+    callback (inline, or a named local function) reads a field of its data (`data.x`, `tooltipData.x`, `data[...]`)
+    must check for a secret value first (issecretvalue or a helper named Readable/Secret/Clean/Usable) within its first
+    30 lines. HARD. Returns (hits, control_ok)."""
+    control_ok = (_postcall_unguarded(["function(tooltip, data)", "if data.id ~= 5 then return end"])
+                  and not _postcall_unguarded(["function(tooltip, data)", "local id = data.id",
+                                               "if issecretvalue(id) then return end"])
+                  and not _postcall_unguarded(["function(tooltip)", "local _, link = tooltip:GetItem()"]))
+    paths = sorted(glob.glob(os.path.join(root, "*.lua"))) + module_files(root)
+    hits, seen = [], set()
+    for path in paths:
+        if path in seen or not os.path.exists(path):
+            continue
+        seen.add(path)
+        lines = read_lines(path)
+        for n, line in enumerate(lines, 1):
+            if line.lstrip().startswith("--"):
+                continue
+            m = _POSTCALL_RE.search(line)
+            if not m:
+                continue
+            cb = m.group(1)
+            if cb.startswith("function"):
+                body = lines[n - 1:n - 1 + _POSTCALL_BODY]
+            else:
+                start = None
+                for i, l2 in enumerate(lines):
+                    if re.match(r"\s*(local\s+)?function\s+" + re.escape(cb) + r"\s*\(", l2):
+                        start = i
+                        break
+                if start is None:
+                    continue  # a callback we cannot find (a field of a table): not judged
+                body = lines[start:start + _POSTCALL_BODY]
+            check_tooltip_secret_guard.judged += 1
+            if _postcall_unguarded(body):
+                hits.append((os.path.relpath(path, root).replace("\\", "/"), n, cb[:40]))
+    return hits, control_ok
+
+
+check_tooltip_secret_guard.judged = 0
+
+
 def check_global_leaks(root):
     """[33] (code review A3, 5 Dec 2026): a name set at the top of a file without `local` lands in _G, where any other
     addon can overwrite it or be overwritten by it. Returns (hits, control_ok)."""
@@ -2144,6 +2201,18 @@ def main() -> int:
         soft += (1 if tm or tf else 0) + (0 if t_ok else 1)
     except Exception as exc:  # noqa: BLE001
         print(f"\n[34] Toc sync: NOT CHECKED — {type(exc).__name__}: {exc}")
+        soft += 1
+
+    # [35] Tooltip PostCalls must check tooltip data for secret values (6 Dec 2026, a player's Discord error). HARD.
+    try:
+        ts, ts_ok = check_tooltip_secret_guard(root)
+        print(f"\n[35] Tooltip PostCalls that read their data without a secret-value check: {len(ts)}  "
+              f"({check_tooltip_secret_guard.judged} PostCall sites judged; control {'OK' if ts_ok else 'FAILED'})")
+        for rel, n, cb in ts[:40]:
+            print(f"     HARD  {rel}:{n}  callback {cb}")
+        hard += len(ts) + (0 if ts_ok else 1)
+    except Exception as exc:  # noqa: BLE001
+        print(f"\n[35] Tooltip secret guard: NOT CHECKED — {type(exc).__name__}: {exc}")
         soft += 1
 
     print("=" * 70)

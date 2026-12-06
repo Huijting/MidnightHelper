@@ -77,10 +77,14 @@ local function Init()
 		if type(data) ~= "table" then
 			return
 		end
-		local link = data.hyperlink
+		-- 6 Dec 2026: a field of the tooltip data can be secret (in combat); never use one without checking.
+		local function Usable(v)
+			return type(v) == "string" and not (issecretvalue and issecretvalue(v)) and v or nil
+		end
+		local link = Usable(data.hyperlink)
 		if not link and TooltipUtil and TooltipUtil.GetDisplayedItem then
-			local _, l = TooltipUtil.GetDisplayedItem(tooltip)
-			link = l
+			local okL, _, l = pcall(TooltipUtil.GetDisplayedItem, tooltip)
+			link = okL and Usable(l) or nil
 		end
 		if not link then
 			return

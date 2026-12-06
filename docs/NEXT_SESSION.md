@@ -22,6 +22,17 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
   vliegkaart automatisch openen. Alles staat in IDEEEN bovenaan ("Forever-vluchten"). Begin met meten wat Forever heeft
   (TaxiFrame-knoppen of FlightMap-pins) en lees ForeverTravel.lua ~917-952. Meld per stuk kort aan Sparring.
 
+E. 🐞 **Discord-fout gerepareerd: secret spell-id in tooltip** (Rob via Sparring 06-12, letterlijk: *"de Discord-fout, ja,
+   die mag natuurlijk gerepareerd worden en alle zestien tooltplekken nalopen."*). Speler: "ForeverProfGuide.lua:148:
+   attempt to compare field 'id' (a secret number value …)" via Blizzard_DamageMeter (Forever heeft de damage meter; in
+   een gevecht is de spell-id geheim). Gerepareerd: ForeverProfGuide (eerst type + issecretvalue, dan == 1302508),
+   ForeverToolGuard (TOOLS[id] zonder check), LootUpgrade (data.hyperlink + GetDisplayedItem in pcall), DelveBossShowcase
+   (poiId alleen als leesbaar getal). Nagelopen en in orde (GEMETEN, gelezen): AltProfTip, CraftShoppingList, ForeverBagFull,
+   ForeverBlessTip (Clean), ForeverCrates, ForeverDisenchant (geen data-veld), ForeverGatherSpots, ForeverItemTips,
+   ForeverQuestHint (link-check; CannotUse in pcall), ForeverSkillup, ForeverWrits, ReagentUse; Achievements.lua:2216 is
+   geen tooltip (eigen popup-data). Nieuwe lint-regel **[35]** (HARD): een PostCall die een data-veld leest zonder
+   secret-check; 17 plekken beoordeeld, 0 fout, controle OK. NIET in het spel nagespeeld (secret value kun je niet
+   nabouwen). Geen release: Sparring stelt 5.18.1 voor, Robs go apart. TESTLIJST "6 dec (secret-tooltip)".
 A. 🔨 **Gebied-tip GEBOUWD** (Rob via Sparring 06-12, letterlijk: *"alles ja, paladin is best belangrijk en word het
    meest voor tanken gebruikt,,"*; idee 1 NEE: *"we zijn geen levelingsguide …"*). Nieuw: `tools/forever_zonelevels.py`
    → `Modules/ForeverZoneLevelData.lua` (41 gebieden), `Modules/ForeverZoneTip.lua` (tip + knop "Next zone" + `/mh

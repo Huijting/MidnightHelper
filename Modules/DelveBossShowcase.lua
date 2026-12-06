@@ -1244,9 +1244,14 @@ function ns.HookDelveStoryTooltip()
 			if not tooltipData or type(tooltipData) ~= "table" then
 				return
 			end
-			local poiId = tooltipData.areaPoiID or tooltipData.areaPOIID or tooltipData.poiID or tooltipData.poiId
-			if not poiId then
-				poiId = tooltipData.id
+			-- 6 Dec 2026: tooltip-data fields can be secret (in combat); only a readable number is used.
+			local poiId
+			for _, k in ipairs({ "areaPoiID", "areaPOIID", "poiID", "poiId", "id" }) do
+				local v = tooltipData[k]
+				if type(v) == "number" and not (issecretvalue and issecretvalue(v)) then
+					poiId = v
+					break
+				end
 			end
 			if not poiId or not IsKnownDelvePoiId(poiId) then
 				return
