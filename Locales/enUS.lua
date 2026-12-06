@@ -4295,6 +4295,12 @@ ns._mhLocales.enUS = {
 	CHANGELOG_5170_2 = "Midnight, In the game now: the December events with their dates, a short Talebound explanation, and a warning with how to back up your settings (some players lose Edit Mode layouts, keybinds and macros since 12.1.7).",
 	CHANGELOG_5170_3 = "Forever: Which weapon? explains for every class what a new weapon type means. How to play has more When needed tips (Cold Snap, Seal of Wisdom, Curse of the Elements, Dampen Magic, Shaman cleansing totems and more).",
 	CHANGELOG_5170_4 = "Forever: Skill up shows roughly what buying the rest of your ingredients costs.",
+	-- 5.18.1, 6 Dec 2026 (Rob via Sparring 06-12: "go voor 5.18.1"). Player things only.
+	CHANGELOG_5181_1 = "Forever: a flight timer counts down to the landing during a flight, and the flight map shows the flight time when you hover a flight point (an estimate until you have flown the route once). Switch: Flight timer and flight times in Quiet helpers.",
+	CHANGELOG_5181_2 = "Forever, Do this now: when your zone gets too low for your level it names the next zone with its levels; the Next zone button sets the arrow there (quiet while Polestar or Zygor runs).",
+	CHANGELOG_5181_3 = "Forever, gear advice: for Shaman and Paladin, Agility, Stamina and Armor count a little; Protection Paladins weigh Armor more; for Hunters more Stamina wins a tie.",
+	CHANGELOG_5181_4 = "Forever: spell names in How you play show the game's tooltip; the rare window's Target button no longer gives an error; the route arrow can use your Hearthstone on your own map when walking takes 3+ minutes longer.",
+	CHANGELOG_5181_5 = "No more error in a fight when you hover a spell in Blizzard's damage meter; other tooltip lines got the same check. Thanks to Samtat for reporting it on our Discord!",
 	-- 5.18.0, 5 Dec 2026 (Rob via Sparring 05-12: "Go"). Player things only.
 	CHANGELOG_5180_1 = "Forever, key block: a key that does nothing in your form (Bear, Cat, Stealth, a stance) shows an empty square; the spell comes back when you leave the form.",
 	CHANGELOG_5180_2 = "Forever: \"Do this now\" stays open in a fight (on by default; switch it off with \"Keep it up in a fight\" on the cog of the window).",

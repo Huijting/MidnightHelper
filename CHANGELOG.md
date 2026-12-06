@@ -2,6 +2,27 @@
 
 All notable changes to this project are documented in this file.
 
+## 5.18.1
+
+📌 **2026-12-06, RELEASE (Rob via Sparring 06-12, letterlijk: "go voor 5.18.1"; gewone release, geen beta).** Commits
+v5.18.0..HEAD + deze release-commit. In-game: CHANGELOG_5181_1 t/m _5. `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.18.1.md`
+(byte-gelijk). Forever-toc kreeg nieuwe bestanden (ForeverZoneLevelData, ForeverZoneTip, ForeverFlightTimer) → herstart;
+Midnight-toc alleen het versienummer → /reload. Controleronde A + B op de delta van 6 dec (CONTROLERONDE_A/B_2026-12-06,
+fouten gerepareerd in b856300 en 7fe1823); class_check 0 FOUT.
+
+- **Forever vluchten:** aftelklok, vliegtijd in de vliegpunt-tooltip, netter leren; stil als FlightGames geladen is
+  (57e71be, dd4da20).
+- **Forever gebied-tip** in Doe dit nu + knop "Next zone" (f07728e, controleronde-reparaties b856300/7fe1823).
+- **Forever gear-tip:** Agility/Stamina/Armor tellen mee voor Shaman en Paladin, Prot Paladin weegt Armor, Hunter
+  stamTie (f07728e, 7dd8a61, 4f5d67e).
+- **Forever How you play:** spellnamen tonen de tooltip van het spel (9e30bc6).
+- **Forever rare-venster:** Target-knop zonder macrotext (geen ADDON_ACTION_FORBIDDEN meer); Hearthstone op je eigen
+  kaart bij 3+ min winst (053a34d).
+- **Secret spell-id in tooltips** (Discord-melding): ForeverProfGuide, ForeverToolGuard, LootUpgrade, DelveBossShowcase;
+  lint-regel [35] (1f08d48). Thanks to Samtat for reporting this on our Discord! (Rob via Sparring 06-12: bedanken.)
+- Gather-seed opnieuw gebouwd (115 plekken op 5 kaarten).
+- Dev: `/mh queststeps` meting gebouwd en weer weggehaald; `/mh flighttimer` diagnose; Discord-bot buiten de repo.
+
 ## 5.18.0
 
 📌 **2026-12-05, RELEASE (Rob via Sparring 05-12, letterlijk: "Go"; gewone release, geen beta).** Commits
