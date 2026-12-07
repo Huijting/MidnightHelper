@@ -26,6 +26,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever class-quest-kaartje: hoeveel stappen (vraag van Rob, 7 dec) — ✅ JA ("doe alleen maar de stappen") · GEBOUWD 7 dec, wacht op test
+- Rob: *"Kunnen wij ook aangeven in ons schermpje hoeveel stappen het zijn, zodat we dat beetje het idee hebben van: ik
+  heb wat langer nodig dan die 5 minuten die ik hoopte?"* Tijd bewust NIET (Rob: *"de tijd doen we niet"*).
+- Gebouwd: "Quest N of M" bovenaan het kaartje. Details: NEXT_SESSION punt SN. Test: TESTLIJST "7 dec (stappen op het kaartje)".
+
 ### Forever gear-tip: uitleg bij "net niet beter" door een enchant (vraag van Rob, 7 dec) — ✅ JA ("ja doe maar") · GEBOUWD 7 dec · GETEST 7 dec (één naam-fix wacht nog op een blik)
 - Rob, Shaman 19: *"waarom geen advies voor deze ??"* (Grizzly Jerkin of Spirit tegen zijn vest met Light Armor Kit).
 - Gebouwd: grijze tooltipregel "MH: not better: you would lose the enchant on what you wear: …" en een eerlijker

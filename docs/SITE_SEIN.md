@@ -28,9 +28,20 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 7 dec 2026 — Forever: het class-quest-kaartje zegt "Quest N of M"
+- Tag + commit:   geen tag (commit: zie git log, "Quest N of M")
+- Status:         alleen op main
+- Mag op de site: nee (nog niet getest, niet uit)
+- Speler ziet:    bovenaan elk class-quest-kaartje klein "Quest 3 of 9 · Shaman · Level 20": hoeveel quests de keten
+                  heeft en waar je zit. Geen tijd. Niet bij ketens met twee takken tegelijk.
+- Knoplabels:     FCQ_CARD_STEP_FMT (bestond al)
+- Commando's:     geen
+- Spel:           Forever
+
 ## 7 dec 2026 — RELEASE 5.18.3 (Forever: nieuwe Extras-tab; rust bij level-up; gear-tip enchant; Shaman shocks; fixes)
-- Tag + commit:   v5.18.3 / release-commit "Release 5.18.3" (hash: zie git log)
-- Status:         getagd
+- Tag + commit:   v5.18.3 / 6a57cba, run 47905832212 groen
+- Status:         staat op CurseForge (GEMETEN, CF-API 7 dec): 10120359 MidnightHelper-v5.18.3.zip (12.0.7-12.1.7),
+                  10120399 MidnightHelper-v5.18.3-forever.zip (1.60.1), beide status 4 (goedgekeurd), release
 - Mag op de site: ja zodra "staat op CurseForge" (Rob via Sparring 07-12: "Go voor 5.18.3. Vermeld ook duidelijk bij de
                   changelog dat we nu een tabblad Extra's hebben voor de extra dingen die we zoveel mogelijk gaan vullen
                   in de komende tijd."). Nieuws: `docs/CURSEFORGE_5.18.3.md` (= `RELEASE_NOTES.md`). Cijferstrook:
@@ -43,7 +54,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 7 dec 2026 — Forever Extras: drie grotere tassen en de gratis eerste mount
 - Tag + commit:   v5.18.3
-- Status:         getagd (in 5.18.3)
+- Status:         staat op CurseForge (in 5.18.3)
 - Mag op de site: ja, met de release (getest door Rob)
 - Speler ziet:    op de Extras-pagina staan nu ook Explorer's Knapsack (14 vakjes, vanaf 35), Red Bag (16, vanaf 55),
                   Hyjal Postal Satchel (18 + trinket, vanaf 56) en "Your first mount (free)" (vanaf 40, per ras,
@@ -54,7 +65,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 6 dec 2026 — Geen pop-ups bij een level-up in een gevecht of dungeon (idee van Samtat)
 - Tag + commit:   v5.18.3
-- Status:         getagd (in 5.18.3)
+- Status:         staat op CurseForge (in 5.18.3)
 - Mag op de site: ja, met de release
 - Speler ziet:    levelt hij in een gevecht of dungeon, dan komen vuurwerk en vensters van MH pas als hij eruit is,
                   één keer. Chatregels blijven.
@@ -64,7 +75,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 6 dec 2026 — Forever: questketen Cozy Sleeping Bag, voor elke class (idee van Samtat)
 - Tag + commit:   v5.18.3
-- Status:         getagd (in 5.18.3)
+- Status:         staat op CurseForge (in 5.18.3)
 - Mag op de site: ja, met de release
 - Speler ziet:    (bijgewerkt 7 dec: Extras is nu een eigen tab, niet meer onder Your class) nieuw tabje "Extras" (Overzicht → Your class) met uitleg over de Cozy Sleeping Bag (6 quests, dingen op
                   de grond) en een knop "Help me with this"; pas dan een kaartje per stap met de pijl, en vuurwerk als je

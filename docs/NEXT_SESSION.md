@@ -21,7 +21,16 @@ R3. 🚀 **RELEASE 5.18.3 — getagd door Bouwchat 07-12 (3)** (Rob via Sparring
    Vermeld ook duidelijk bij de changelog dat we nu een tabblad Extra's hebben voor de extra dingen die we zoveel mogelijk
    gaan vullen in de komende tijd. Zoiets."*). Bevat alles v5.18.2..HEAD (Extras-tab, rust bij level-up, class-quest-
    kaartje, Shaman shocks, gear-tip enchant, fixes). class_check 0 FOUT (Forever build 1.60.1.71309), gather-seed 119
-   plekken. CurseForge-stand: zie SITE_SEIN bovenaan.
+   plekken. ✅ **Staat op CurseForge** (GEMETEN, CF-API 7 dec): 10120359 MidnightHelper-v5.18.3.zip (12.0.7-12.1.7),
+   10120399 MidnightHelper-v5.18.3-forever.zip (1.60.1), beide status 4, release; run 47905832212 groen.
+
+SN. 🔢 **"Quest N of M" op het gewone class-quest-kaartje — GEBOUWD door Bouwchat 07-12 (3), wacht op test, NIET in
+   5.18.3** (Rob via Sparring 07-12, letterlijk: *"Kunnen wij ook aangeven in ons schermpje hoeveel stappen het zijn"*
+   … *"Ja, doe alleen maar de stappen, en de tijd doen we niet."*). ForeverClassQuests.lua: `StepLineOf(c)` = plek
+   van `Current(c)` in `c.quests` / aantal (een alt-quest = dezelfde stap). Weggelaten bij een keten van 1 quest en bij
+   `strict`-ketens (takken naast elkaar: Dreadsteed, Charger). CQWUpdate zet hem vóór "SHAMAN · LEVEL 20"; extra's
+   gebruiken dezelfde hulp (de oude vergelijking `e.alt == s.q` raakte nooit: alt is een lijst). fcq_check 0 fouten.
+   Open (klein, niet van deze klus): itIT heeft geen `FCQ_CARD_STEP_FMT` (valt terug op Engels "Quest %d of %d").
 
 GT. 🦺 **GETEST door Rob 7 dec (via Sparring 07-12: *"Volgens mij gaat alles goed zo, toch?"*) — Forever draag-advies
    zwijgt bij een upgrade** (Rob via Sparring 07-12, letterlijk: *"ja doe maar"*). Na de test (GEMETEN op Robs nlNL-

@@ -3810,6 +3810,25 @@ end
 -- for, until it is done or you press Show the way in Do this now.
 local cardPrefer
 
+--- "Quest N of M" for a chain, or nil when it cannot be counted honestly. 7 Dec 2026 (Rob via Sparring 07-12: "Kunnen
+--- wij ook aangeven in ons schermpje hoeveel stappen het zijn" … "Ja, doe alleen maar de stappen, en de tijd doen we
+--- niet"). N = the place of the current quest in the chain (Current: an alternative quest of a step is the same step);
+--- M = the quests in the chain. Left out: a chain of one quest (the level 1 note: "1 of 1" says nothing) and a strict
+--- chain, whose branches run side by side (Dreadsteed, Charger): there "the next one" is not one number.
+local function StepLineOf(c)
+	if c.strict or not (c.quests and #c.quests >= 2) then
+		return nil
+	end
+	local e = Current(c)
+	for i, x in ipairs(c.quests) do
+		if x == e then
+			return ns:L("FCQ_CARD_STEP_FMT"):format(i, #c.quests)
+		end
+	end
+	return nil
+end
+ns.ForeverCQStepLineOf = StepLineOf -- for the scratch test
+
 local function CardData()
 	-- 6 Dec 2026: an extra (Cozy Sleeping Bag) only once you switched it on (ExtraOn), never before
 	local c, s = nil, nil
@@ -3878,14 +3897,11 @@ local function CardData()
 	-- 7 Dec 2026 (Rob on the sleeping bag card: "bovenaan grooter gewoon staan dat dit dus voor de cozy bag is … Dus dat
 	-- plaatje moet fysiek iets anders"): an extra's card leads with its reward (big, with the reward's icon); the quest
 	-- and "Quest N of M" go small above it; the "reward: …" line at the bottom is gone.
-	local stepLine, reward, rewardIcon
+	-- 7 Dec 2026: every card says "Quest N of M" now, not only an extra's (StepLineOf; it used to match s.q against e.alt,
+	-- which is a list, so an alternative quest never matched).
+	local stepLine = StepLineOf(c)
+	local reward, rewardIcon
 	if c.optIn then
-		for i, e in ipairs(c.quests) do
-			if e.q == s.q or e.alt == s.q then
-				stepLine = ns:L("FCQ_CARD_STEP_FMT"):format(i, #c.quests)
-				break
-			end
-		end
 		reward = ChainName(c)
 		rewardIcon = c.icon
 		if c.nameItem then
@@ -4708,6 +4724,11 @@ CQWUpdate = function()
 	-- 6 Dec 2026: an extra is for every class, so "Extra · from level 14" instead of "Shaman · level 14" (Sparring)
 	local head = d.extra and ns:L("FCQ_CARD_EXTRA_HEAD_FMT"):format(d.level)
 		or ("%s · %s"):format((UnitClass("player")) or "", ns:L("FOV_LEVEL_FMT"):format(d.level))
+	-- 7 Dec 2026 (Rob: how many steps): a class quest card puts "Quest N of M" in front of its head, as an extra's card
+	-- does (same key, same line); nothing when the chain cannot be counted honestly (StepLineOf)
+	if not d.extra and d.stepLine then
+		head = d.stepLine .. " · " .. head
+	end
 	if not head:gsub("·", ""):find("[\128-\255]") then
 		head = head:upper()
 	end

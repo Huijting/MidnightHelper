@@ -35,6 +35,18 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 7 dec (stappen op het kaartje) — FOREVER: het class-quest-kaartje zegt "Quest N of M" (`/reload`; na 5.18.3)
+
+Rob via Sparring 07-12, letterlijk: *"Kunnen wij ook aangeven in ons schermpje hoeveel stappen het zijn"* … *"Ja, doe
+alleen maar de stappen, en de tijd doen we niet."* Buiten het spel getest (fcq_check: 0 fouten). NIET in het spel gezien.
+NIET in 5.18.3: komt in de volgende versie.
+- [ ] **Shaman level 20 (Call of Water, Horde):** bovenaan het kaartje klein "QUEST 1 VAN 9 · SHAMAN · LEVEL 20" (Engelse
+  client: "QUEST 1 OF 9"; dezelfde tekst als bij de extra's). Na elke ingeleverde quest gaat het getal één omhoog; bij de
+  laatste quest staat er "9 of 9".
+- [ ] **Een extra (slaapzak, tas):** onveranderd "Quest N of M · <questnaam>" boven de beloning.
+- [ ] **Geen getal** bij een keten van één quest (de level 1-brief) en bij de lange ketens met twee takken tegelijk
+  (Warlock Dreadsteed, Paladin Charger): daar is "de volgende" geen één getal.
+
 ## 7 dec (gear-tip enchant) — FOREVER: grijze regel "not better: you would lose the enchant" (`/reload`; punt GT)
 
 Rob via Sparring 07-12, letterlijk: *"ja doe maar"*. Buiten het spel getest met Robs eigen getallen (scratch gt_test: 0
