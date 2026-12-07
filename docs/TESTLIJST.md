@@ -38,29 +38,36 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 ## 7 dec (gear-tip enchant) — FOREVER: grijze regel "not better: you would lose the enchant" (`/reload`; punt GT)
 
 Rob via Sparring 07-12, letterlijk: *"ja doe maar"*. Buiten het spel getest met Robs eigen getallen (scratch gt_test: 0
-fouten; de oude score -0.2 kwam exact terug). NIET in het spel gezien.
-- [ ] **Shaman 19, muis op Grizzly Jerkin of Spirit in je tas** (je draagt Burnt Leather Vest met de Light Armor Kit):
+fouten; de oude score -0.2 kwam exact terug).
+✅ **Getest 7 dec** (Rob via Sparring 07-12, letterlijk: *"Zoals je op het plaatje kan zien, heeft hij het inderdaad
+aangepast. Ik heb daarna ook een enchant op hetzelfde chest gedaan en daarna die why gedaan. ... Volgens mij gaat alles
+goed zo, toch?"*). Op zijn screenshot stond de naam dubbel: "Armor +8, Stamina +1 (+8 Armor, +1 Stamina)"; de client
+noemt hem "Stamina +1 and Armor +8". Gerepareerd: alleen nog de stats (nieuwe regel hieronder).
+- [x] **Shaman 19, muis op Grizzly Jerkin of Spirit in je tas** (je draagt Burnt Leather Vest met de Light Armor Kit):
   onder de tooltip een GRIJZE regel "MH: not better: you would lose the enchant on what you wear: <naam> (+8 Armor,
   +1 Stamina)." De naam is wat MH voor enchant 15 vindt; klopt hij niet met je tooltip, zeg het.
-- [ ] **`/mh wear why`:** de regel van de Jerkin zegt nu "score -0.2 = main stats +0 + minor [...]; stamina -1, armor
+- [x] **`/mh wear why`:** de regel van de Jerkin zegt nu "score -0.2 = main stats +0 + minor [...]; stamina -1, armor
   +5 ... without that enchant it WOULD be better: ...". Eerst stond er "main -0.2, stamina +0".
-- [ ] **Geen ruis:** muis op een duidelijk slechter stuk (bv. Patched Leather Belt of Canvas Bracers): GEEN grijze
+- [x] **Geen ruis:** muis op een duidelijk slechter stuk (bv. Patched Leather Belt of Canvas Bracers): GEEN grijze
   regel. Stuur de `/mh wear why`-regels van die twee mee: daar zie je nu waar hun "-1.52" uit bestaat.
-- [ ] **Doe dit nu:** de Jerkin komt NIET als upgrade ("Wear it"). Zelfde oordeel als de tooltip.
+- [ ] **Doe dit nu:** de Jerkin komt NIET als upgrade ("Wear it"). Zelfde oordeel als de tooltip. (Niet apart genoemd.)
+- [ ] **Nieuw (na de test):** de grijze regel noemt de enchant nog maar één keer: "MH: niet beter: je verliest de
+  enchant op wat je draagt: +8 Armor, +1 Stamina." (Leg de kit weer op het oude vest om dit te zien.)
 
 ## 7 dec (Extras-tab + kaartje) — FOREVER: Extras is een eigen tab; het kaartje van een extra toont de beloning groot (`/reload`)
 
 Rob via Sparring 07-12, letterlijk: *"Ja, de [Extras] krijgt een eigen tabblad"* en over het slaapzak-kaartje: *"bovenaan
 grooter gewoon staan dat dit dus voor de cozy bag is"*. Buiten het spel getest (fcqextras, fcqsbB, fcqquiet: 0 fouten).
-NIET in het spel gezien.
-- [ ] **`/mh overview`:** rechts staan nu de tabs Now · Your class · **Extras** · Find · … Extras staat NIET meer onder
+✅ **Goedgekeurd 7 dec** (Rob via Sparring 07-12, letterlijk: *"Ook heb ik de extra's bekeken, en dat is goedgekeurd, dus
+we gaan de goede kant op."*).
+- [x] **`/mh overview`:** rechts staan nu de tabs Now · Your class · **Extras** · Find · … Extras staat NIET meer onder
   Your class. Klik Extras: dezelfde pagina als eerst (slaapzak, tassen, eerste mount).
-- [ ] **Zoekbalk "sleeping bag" / "bag" / "mount":** klik → de Extras-tab gaat open. "Help me with this" werkt zoals eerst.
-- [ ] **Het kaartje van een extra** (na "Help me with this"): bovenaan klein "Quest 1 of 6 · <questnaam>", daaronder GROOT
+- [x] **Zoekbalk "sleeping bag" / "bag" / "mount":** klik → de Extras-tab gaat open. "Help me with this" werkt zoals eerst.
+- [x] **Het kaartje van een extra** (na "Help me with this"): bovenaan klein "Quest 1 of 6 · <questnaam>", daaronder GROOT
   de beloning ("Cozy Sleeping Bag", "Red Bag", …) met links het icoon van dat item (bij de eerste mount een paardje).
   Het regeltje "For every class · reward: …" onderaan is weg.
-- [ ] **Een gewoon class-quest-kaartje:** onveranderd (class-icoon, "SHAMAN · LEVEL 19", questnaam groot).
-- [ ] **Oude indeling** (als je die nog gebruikt): 8 tabs naast elkaar passen in de rij.
+- [x] **Een gewoon class-quest-kaartje:** onveranderd (class-icoon, "SHAMAN · LEVEL 19", questnaam groot).
+- [x] **Oude indeling** (als je die nog gebruikt): 8 tabs naast elkaar passen in de rij.
 
 ## 7 dec (teksten na Robs test) — FOREVER: vliegzin, bootzin en de Knapsack-rol (`/reload`)
 

@@ -26,7 +26,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Forever gear-tip: uitleg bij "net niet beter" door een enchant (vraag van Rob, 7 dec) — ✅ JA ("ja doe maar") · GEBOUWD 7 dec, wacht op test
+### Forever gear-tip: uitleg bij "net niet beter" door een enchant (vraag van Rob, 7 dec) — ✅ JA ("ja doe maar") · GEBOUWD 7 dec · GETEST 7 dec (één naam-fix wacht nog op een blik)
 - Rob, Shaman 19: *"waarom geen advies voor deze ??"* (Grizzly Jerkin of Spirit tegen zijn vest met Light Armor Kit).
 - Gebouwd: grijze tooltipregel "MH: not better: you would lose the enchant on what you wear: …" en een eerlijker
   `/mh wear why`-regel. Details: NEXT_SESSION punt GT. Test: TESTLIJST "7 dec (gear-tip enchant)".
@@ -42,7 +42,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Open: (1) aantrekken met een knop werkt waarschijnlijk alleen buiten een gevecht — AFGELEID, eerst meten. (2) Rob dacht
   aan meer icoonknoppen in Doe dit nu (open, train, repair, sell, show the way) — niet besloten.
 
-### Forever Extras: grotere tassen en andere bijzondere beloningen (vraag van Rob, 7 dec) — ✅ JA ("Alles bouwen") · GEBOUWD 7 dec, wacht op test
+### Forever Extras: grotere tassen en andere bijzondere beloningen (vraag van Rob, 7 dec) — ✅ JA ("Alles bouwen") · GEBOUWD 7 dec · ✅ AF: Extras-tab goedgekeurd door Rob 7 dec ("dat is goedgekeurd")
 - Rob via Sparring 07-12, letterlijk: *"Alles bouwen"*. GEBOUWD (Bouwchat 07-12 (2)): Explorer's Knapsack, Red Bag, Hyjal
   Postal Satchel en de gratis eerste mount (alle 9 rassen; Tauren later op 7 dec, gever Harb Clawhoof gevonden in Spoken)
   als opt-in extra's in `ForeverClassQuests.lua` (CHAINS.ALL, `BothFactions`). Data: `Tools\verhuizing\extras_data_*_2026-12-07.md`;

@@ -17,8 +17,12 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 7 dec (Bouwchat 07-12 (2)) — de stand
 
-GT. 🦺 **GEBOUWD door Bouwchat 07-12 (3), wacht op test — Forever draag-advies zwijgt bij een upgrade** (Rob via
-   Sparring 07-12, letterlijk: *"ja doe maar"*). Uitkomst B (GEMETEN in een Lua-test met Robs getallen, scratch gt_test,
+GT. 🦺 **GETEST door Rob 7 dec (via Sparring 07-12: *"Volgens mij gaat alles goed zo, toch?"*) — Forever draag-advies
+   zwijgt bij een upgrade** (Rob via Sparring 07-12, letterlijk: *"ja doe maar"*). Na de test (GEMETEN op Robs nlNL-
+   screenshot): de naam stond dubbel, "Armor +8, Stamina +1 (+8 Armor, +1 Stamina)", en onze naam is niet die van de
+   client ("Stamina +1 and Armor +8"). Gerepareerd: `EnchantCost` geeft nu alleen de stats; de naam alleen voor een
+   enchant zonder weegbare stats. Wacht op één testregel (TESTLIJST "Nieuw (na de test)"). Belt/Bracers (b) dicht:
+   why "score -1.52 = main stats -1.5 + minor [...]; stamina +0, armor -1" leest logisch. Uitkomst B (GEMETEN in een Lua-test met Robs getallen, scratch gt_test,
    score -0.2 exact terug): "main -0.2" was de HELE score (main stats + `minor` Stamina 0,3 / Armor 0,02 / Agility 0,2
    per punt). Nieuw 71 armor = 1,42; gedragen 58 + 8 (kit) armor = 1,32 plus 1 Stamina = 0,3 → -0,2. Spirit telt niet
    voor Enhancement. "stamina +0" was een fout in het why-regeltje: Stamina is `minor`, dus de tie-kolom is altijd 0.
@@ -55,7 +59,8 @@ alleen vergelijken, GPL), Zygor (`Guides-Forever`, `Data-Forever\QuestDBData.lua
 "NIET GEMETEN" zeggen. Snel: een scratch-script dat `os.walk` over `_forever_\Interface\AddOns` doet en per id een stukje
 context print (zo vond ik op 7 dec in één run: Tauren-gever, 97446, de exclusieve mount-groep, Sebastians tweede bron).
 
-ET. 🗂️ **Extras eigen tab + kaartje van een extra — GEBOUWD door Bouwchat 07-12 (2), wacht op test** (Rob via
+ET. 🗂️ **Extras eigen tab + kaartje van een extra — ✅ GOEDGEKEURD door Rob 7 dec** (via Sparring 07-12: *"Ook heb ik de
+   extra's bekeken, en dat is goedgekeurd"*) (Rob via
    Sparring 07-12, letterlijk: *"Ja, de [Extras] krijgt een eigen tabblad, en ik volg jouw advies waar je hem neerzet"*; en
    *"bovenaan grooter gewoon staan dat dit dus voor de cozy bag is"*). ForeverOverview.lua: TABS Now · Your class ·
    **Extras** · Find …; weg uit GROUPS.class; TAB_SLOTS 7 → 8 (layout D: 96 + 8×46 + 4×30 = 584 van 600 px, AFGELEID uit

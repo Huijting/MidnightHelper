@@ -922,12 +922,14 @@ local function EnchantCost(row, main, stamTie)
 				bare[k] = (bare[k] or 0) - v -- a part with no word here (spell power ...): out of the sum, not in the text
 			end
 		end
-		local name = ns.ForeverEnchantName and ns.ForeverEnchantName(en.id)
+		-- 7 Dec 2026 (Rob's nlNL screenshot via Sparring): "name (stats)" read "Armor +8, Stamina +1 (+8 Armor, +1 Stamina)"
+		-- - the same twice, and our name is not the client's ("Stamina +1 and Armor +8"). The stats alone when MH knows
+		-- them (client words); the name only for an enchant without weighable stats.
 		local stats = table.concat(parts, ", ")
-		if name and stats ~= "" then
-			names[#names + 1] = ("%s (%s)"):format(name, stats)
+		if stats ~= "" then
+			names[#names + 1] = stats
 		else
-			names[#names + 1] = name or (stats ~= "" and stats) or ("#" .. en.id)
+			names[#names + 1] = (ns.ForeverEnchantName and ns.ForeverEnchantName(en.id)) or ("#" .. en.id)
 		end
 	end
 	local s, sta = Score(bare, main, stamTie)
