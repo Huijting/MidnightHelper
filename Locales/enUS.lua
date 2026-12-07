@@ -4298,7 +4298,12 @@ ns._mhLocales.enUS = {
 	CHANGELOG_5170_3 = "Forever: Which weapon? explains for every class what a new weapon type means. How to play has more When needed tips (Cold Snap, Seal of Wisdom, Curse of the Elements, Dampen Magic, Shaman cleansing totems and more).",
 	CHANGELOG_5170_4 = "Forever: Skill up shows roughly what buying the rest of your ingredients costs.",
 	-- 5.18.1, 6 Dec 2026 (Rob via Sparring 06-12: "go voor 5.18.1"). Player things only.
-	CHANGELOG_5182_1 = "Midnight: the flight timer is here too. During a flight a small panel counts down to the landing; the first time on a route it counts up, after that it knows the time and the flight map tooltip shows it. Switch: Flight timer and flight times under Route arrow in the settings.",
+	CHANGELOG_5183_1 = "Forever: new Extras tab in the overview window, for optional, handy things you can go and get. We will keep adding to it. Now: the Cozy Sleeping Bag, Explorer's Knapsack (14), Red Bag (16), Hyjal Postal Satchel (18) and your free first mount at 40. \"Help me with this\" guides you with a card, the arrow and fireworks at the end.",
+	CHANGELOG_5183_2 = "No pop-ups when you level up in a fight or a dungeon: fireworks and windows wait until you are out, then show once. Thanks to Samtat for the ideas on our Discord!",
+	CHANGELOG_5183_3 = "Forever gear tips: a grey line says when an item is just not better because of the enchant you would lose. Enchants are shown as their stats in the game's own words.",
+	CHANGELOG_5183_4 = "Forever: the class quest card only comes up for a new step. Shaman: Flame Shock is in your row, Earth Shock is your interrupt.",
+	CHANGELOG_5183_5 = "Forever fixes: hidden talents no longer count for your spec advice, no wrong percentage on Hemorrhage, clearer route sentences for flights and boats.",
+	CHANGELOG_5182_1 ="Midnight: the flight timer is here too. During a flight a small panel counts down to the landing; the first time on a route it counts up, after that it knows the time and the flight map tooltip shows it. Switch: Flight timer and flight times under Route arrow in the settings.",
 	CHANGELOG_5182_2 = "No more \"do something\" reminders while you are dead or a ghost (missing buff, the open button, Do this now, interrupt/dispel prompts); they come back when you are alive again.",
 	CHANGELOG_5182_3 = "Forever: an envelope in Do this now when mail is waiting; hover it for the nearest mailbox, click it for the arrow. Village mailboxes count too.",
 	CHANGELOG_5182_4 = "Forever class quests: a side quest (like Seeking the Kor Gem) no longer stays on your Home card after you finished its main questline. Thanks to Samtat for reporting this on our Discord!",

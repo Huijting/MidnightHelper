@@ -2,6 +2,27 @@
 
 All notable changes to this project are documented in this file.
 
+## 5.18.3
+
+📌 **2026-12-07, RELEASE (Rob via Sparring 07-12, letterlijk: "Go voor 5.18.3. Vermeld ook duidelijk bij de changelog
+dat we nu een tabblad Extra's hebben voor de extra dingen die we zoveel mogelijk gaan vullen in de komende tijd.
+Zoiets."; gewone release, geen beta).** Commits v5.18.2..HEAD + deze release-commit. In-game: CHANGELOG_5183_1 t/m _5.
+`RELEASE_NOTES.md` = `docs/CURSEFORGE_5.18.3.md` (byte-gelijk). Nieuw bestand Calm.lua in beide toc's → herstart in
+beide spellen. class_check vóór de tag: 0 FOUT (Forever build 1.60.1.71309).
+
+- **Forever Extras-tab** (2de8cf4): Cozy Sleeping Bag (5b340e6, 14b535c, dd1d4be, 0c5752c, 00d17db), drie tassen +
+  gratis eerste mount (8dfa324), Tauren + één mount-quest per character (dad2a10). Kaartje met beloning bovenaan.
+- **Rust bij level-up** in gevecht/dungeon, Forever + Midnight (bbb74bf, Calm.lua). Thanks to Samtat for the ideas on
+  our Discord!
+- **Forever class-quest-kaartje** alleen bij een nieuwe stap (4143259).
+- **Forever Shaman** Flame Shock in de rij, Earth Shock om te onderbreken (3afbcb5).
+- **Forever gear-tip** grijze regel "net niet beter door je enchant", eerlijker `/mh wear why`, enchants overal als
+  stats in clientwoorden (eb42488, b203c0e, 750927c).
+- **Fixes:** verborgen talenten tellen niet mee + Hemorrhage zonder percentage (1dbd5bf); vlieg-/bootzinnen en
+  Knapsack-rol (798fa47).
+- Gather-seed opnieuw gebouwd (119 plekken op 5 kaarten).
+- Dev: `/mh calm`, `/mh classquest`, `/mh wear why` uitgebreid.
+
 ## 5.18.2
 
 📌 **2026-12-06, RELEASE (Rob via Sparring 06-12, letterlijk: "Testronje voor Midnight Forever is goed gegaan. Je hebt

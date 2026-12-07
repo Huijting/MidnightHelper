@@ -28,10 +28,23 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 7 dec 2026 — RELEASE 5.18.3 (Forever: nieuwe Extras-tab; rust bij level-up; gear-tip enchant; Shaman shocks; fixes)
+- Tag + commit:   v5.18.3 / release-commit "Release 5.18.3" (hash: zie git log)
+- Status:         getagd
+- Mag op de site: ja zodra "staat op CurseForge" (Rob via Sparring 07-12: "Go voor 5.18.3. Vermeld ook duidelijk bij de
+                  changelog dat we nu een tabblad Extra's hebben voor de extra dingen die we zoveel mogelijk gaan vullen
+                  in de komende tijd."). Nieuws: `docs/CURSEFORGE_5.18.3.md` (= `RELEASE_NOTES.md`). Cijferstrook:
+                  versie 5.18.3, datum 7 dec 2026. Herstart nodig in Midnight én Forever (nieuw bestand Calm.lua).
+- Speler ziet:    zie de release-tekst; bovenaan de Extras-tab die we de komende tijd verder vullen. Extras-tab en
+                  kaartje *(getest door Rob: "dat is goedgekeurd")*; gear-tip enchant *(getest door Rob)*.
+- Knoplabels:     FOV_TAB_EXTRAS, FCQ_EXTRA_HELP, FCQ_EXTRA_GO, FGEAR_ENCH_COST_FMT
+- Commando's:     geen nieuwe voor spelers
+- Spel:           allebei (Extras, gear-tip, Shaman, fixes: Forever; rust bij level-up: allebei)
+
 ## 7 dec 2026 — Forever Extras: drie grotere tassen en de gratis eerste mount
-- Tag + commit:   geen tag (commit: zie git log, "Forever Extras: three bags")
-- Status:         alleen op main
-- Mag op de site: nee (nog niet getest, niet uit)
+- Tag + commit:   v5.18.3
+- Status:         getagd (in 5.18.3)
+- Mag op de site: ja, met de release (getest door Rob)
 - Speler ziet:    op de Extras-pagina staan nu ook Explorer's Knapsack (14 vakjes, vanaf 35), Red Bag (16, vanaf 55),
                   Hyjal Postal Satchel (18 + trinket, vanaf 56) en "Your first mount (free)" (vanaf 40, per ras,
                   alle 9 rassen; Tauren sinds de tweede commit van 7 dec). "Help me with this" geeft kaartje + pijl per stap. De zoekbalk vindt ze.
@@ -40,9 +53,9 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 - Spel:           Forever
 
 ## 6 dec 2026 — Geen pop-ups bij een level-up in een gevecht of dungeon (idee van Samtat)
-- Tag + commit:   geen tag (commit: zie git log, "level-up")
-- Status:         alleen op main
-- Mag op de site: nee (nog niet getest, niet uit)
+- Tag + commit:   v5.18.3
+- Status:         getagd (in 5.18.3)
+- Mag op de site: ja, met de release
 - Speler ziet:    levelt hij in een gevecht of dungeon, dan komen vuurwerk en vensters van MH pas als hij eruit is,
                   één keer. Chatregels blijven.
 - Knoplabels:     geen nieuwe
@@ -50,10 +63,10 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 - Spel:           allebei
 
 ## 6 dec 2026 — Forever: questketen Cozy Sleeping Bag, voor elke class (idee van Samtat)
-- Tag + commit:   geen tag (commit: zie git log, "slaapzak")
-- Status:         alleen op main
-- Mag op de site: nee (nog niet getest, niet uit)
-- Speler ziet:    nieuw tabje "Extras" (Overzicht → Your class) met uitleg over de Cozy Sleeping Bag (6 quests, dingen op
+- Tag + commit:   v5.18.3
+- Status:         getagd (in 5.18.3)
+- Mag op de site: ja, met de release
+- Speler ziet:    (bijgewerkt 7 dec: Extras is nu een eigen tab, niet meer onder Your class) nieuw tabje "Extras" (Overzicht → Your class) met uitleg over de Cozy Sleeping Bag (6 quests, dingen op
                   de grond) en een knop "Help me with this"; pas dan een kaartje per stap met de pijl, en vuurwerk als je
                   hem hebt. NIET in "Do this now" (Rob: "optie A").
 - Knoplabels:     FOV_TAB_EXTRAS, FCQ_EXTRA_HELP, FCQ_EXTRA_GO, FCQ_CARD_GEN_FMT

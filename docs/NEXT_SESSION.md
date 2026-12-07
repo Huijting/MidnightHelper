@@ -17,6 +17,12 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 7 dec (Bouwchat 07-12 (2)) — de stand
 
+R3. 🚀 **RELEASE 5.18.3 — getagd door Bouwchat 07-12 (3)** (Rob via Sparring 07-12, letterlijk: *"Go voor 5.18.3.
+   Vermeld ook duidelijk bij de changelog dat we nu een tabblad Extra's hebben voor de extra dingen die we zoveel mogelijk
+   gaan vullen in de komende tijd. Zoiets."*). Bevat alles v5.18.2..HEAD (Extras-tab, rust bij level-up, class-quest-
+   kaartje, Shaman shocks, gear-tip enchant, fixes). class_check 0 FOUT (Forever build 1.60.1.71309), gather-seed 119
+   plekken. CurseForge-stand: zie SITE_SEIN bovenaan.
+
 GT. 🦺 **GETEST door Rob 7 dec (via Sparring 07-12: *"Volgens mij gaat alles goed zo, toch?"*) — Forever draag-advies
    zwijgt bij een upgrade** (Rob via Sparring 07-12, letterlijk: *"ja doe maar"*). Na de test (GEMETEN op Robs nlNL-
    screenshot): de naam stond dubbel, "Armor +8, Stamina +1 (+8 Armor, +1 Stamina)", en onze naam is niet die van de
