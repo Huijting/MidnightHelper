@@ -5335,6 +5335,11 @@ local CITY_WORDS = {
 -- Extra search words per extra (ForeverExtrasList key), on top of "extra optional" and its client name.
 local EXTRA_WORDS = {
 	sleepingbag = "sleeping bag cozy bag rest camp",
+	-- 7 Dec 2026: the bags and the first mount
+	knapsack = "bag bags slots explorer knapsack cortello riddle treasure",
+	hyjalsatchel = "bag bags slots hyjal postal satchel clasp trinket mail",
+	redbag = "bag bags slots red bag",
+	firstmount = "mount riding ride horse first free",
 }
 local SEARCH_TTL = 15 -- seconds: NavSearch asks on every keystroke; the lists change only with level, bags or a zone
 

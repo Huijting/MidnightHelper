@@ -318,6 +318,12 @@ for k, v in pairs({
 	FCQ_OBJ_SH_TWISTED_WATER = "derrota a múrlocs Ancalodo para conseguir 5 Tótem de agua retorcido (son de nivel 35-38)",
 	FCQ_OBJ_SH_TWISTED_EARTH = "derrota a Perdidos para conseguir 5 Tótem de tierra retorcido (son de nivel 34-39)",
 	FCQ_OBJ_SH_TEMPEST_RITUAL = "en las pozas de vapor, ve al pequeño círculo azul con la bolsa e inicia el ritual (haz clic en la bolsa o usa los Tótems corruptos de tus bolsas); derrota a los elementales, luego al Ravaging Tempest CERCA del círculo, y despoja el Ojo de la tempestad (élites de nivel 40: lleva ayuda)",
+	-- 7 Dec 2026, Extras (bag chains + free mount): esMX GlobalStrings 71309 INVTYPE_TRINKET "Abalorio" (esES Alhaja),
+	-- EXHAUSTION_LABEL "Fatiga" (esES Cansancio), FACTION_STANDING_LABEL6 "Honorable" (esES Honrado). Rest = esES.
+	FCQ_HY_BODY = "%s (una bolsa de 18 huecos) y %s (un abalorio: 5%% más rápido al correr y al nadar). Tres misiones desde el nivel %d, para todas las clases. Empieza en %s, luego %s: allí consigues 4 cartas de los yetis y después vuelves.",
+	FCQ_RB_TIP_SWIM = "mar adentro, en la plataforma petrolífera: bebe la poción de la misión (nadar más rápido) y nada hacia el sur, más allá de la primera isla, hasta la plataforma; sube por la rampa hasta arriba. Nadas por la zona de fatiga, así que no te detengas. Los jugadores dicen que otros efectos de nado no se suman a la poción. ¿Perdiste la poción? Un vendedor de Bahía del Botín vende una nueva.",
+	FCQ_MOUNT_BODY = "Desde el nivel %d, el instructor de equitación de tu raza en %s te da una misión: aprender a montar. Eso se lo compras al instructor: 100 de oro (90 de oro cuando tu reputación con la facción de tu raza sea Honorable). Entrega esa misión al vendedor de monturas que está cerca (Cielonatos: al mismo instructor), que te da una segunda misión. Mira las monturas que hay allí y elige una: esa montura es gratis.",
+	FCQ_OBJ_MOUNT_LEARN = "Aprende a montar aquí: 100 de oro (90 de oro en Honorable)",
 	FCAMP_BAG_SLEEP_FMT = "Estás junto a una bolsa de dormir: acuéstate dentro. Cada minuto da una acumulación de %s (+1%% de experiencia cada una); tienes %d de %d.",
 	FCAMP_BAG_MOUNTED = "Estás junto a una bolsa de dormir, pero sobre una montura: bájate primero, no puedes dormir en ella sobre una montura.",
 	FDG_DROWN_2_D1 = "Dos sacerdotisas escamasalada lo sanan.",

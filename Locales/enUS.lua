@@ -8255,6 +8255,26 @@ ns._mhLocales.enUS = {
 	FCQ_CARD_EXTRA_HEAD_FMT = "Extra · from level %d",
 	FCQ_CARD_STEP_FMT = "Quest %d of %d",
 	FCQ_CARD_OPEN_TAXI = "Talk to a flight master once, so MH knows where you can fly. Until then MH counts no flights.",
+	-- More extras (7 Dec 2026, Rob: "Alles bouwen"). Facts: Tools\verhuizing\extras_tassen_B + extras_data_*_2026-12-07.md.
+	-- FCQ_KS_BODY: %s item, %d level, then 4 zone names (client): Stranglethorn, Swamp of Sorrows, Dustwallow, Hinterlands.
+	FCQ_KS_BODY = "%s: a bag with 14 slots. Three quests from level %d, for every class. It starts with a scroll on the pirate ships in %s; the pirates around it are level 42-48 (none are elite). Then you go to %s, %s and %s.",
+	FCQ_KS_TIP_SHIPS = "inside a pirate ship, on the middle or lower deck; it can also lie on one of the other ships",
+	FCQ_KS_TIP_BRIDGE = "under the bridge, under water",
+	FCQ_KS_TIP_CAVE = "inside a small cave",
+	FCQ_KS_TIP_FALLS = "at the bottom of the waterfall, under water",
+	-- FCQ_HY_BODY: %s bag, %s trinket (client names), %d level, then Mount Hyjal and Winterspring (client)
+	FCQ_HY_BODY = "%s (a bag with 18 slots) and %s (a trinket: 5%% faster running and swimming). Three quests from level %d, for every class. It starts in %s, then %s: there you collect 4 letters from yetis, and then you go back.",
+	FCQ_HY_TIP_INSIDE = "inside the building",
+	FCQ_OBJ_HY_MAIL = "Get the 4 letters from the yetis east of the town (the quest text says north)",
+	-- FCQ_RB_BODY: %s item, %d level, then Tanaris, Winterspring, Burning Steppes (client)
+	FCQ_RB_BODY = "%s: a bag with 16 slots. Four quests from level %d, for every class. It starts on the beach in %s, then a swim out to sea, then %s and %s. Rogues and Druids: while the bag is equipped, your stealth is 2 levels weaker.",
+	FCQ_RB_TIP_SWIM = "out at sea, on the oil rig: drink the quest's potion (faster swimming) and swim south, past the first island, to the rig; take the ramp to the top. You swim through the fatigue zone, so do not stop. Players say other swim effects do not add up with the potion. Lost the potion? A vendor in Booty Bay sells a new one.",
+	FCQ_RB_TIP_CAMP = "on a table in the camp",
+	-- The free first mount (level 40, per race). FCQ_MOUNT_BODY: %d level, %s the zone of your race's riding trainer (client)
+	FCQ_MOUNT_NAME = "Your first mount (free)",
+	FCQ_MOUNT_BODY = "From level %d your race's riding trainer in %s gives a quest: learn to ride. You buy that from the trainer: 100 gold (90 gold once your race's reputation is Honored). Hand that quest in at the mount seller nearby (Skyborne: at the same trainer), who gives a second quest. Look at the mounts standing there and pick one: that mount is free.",
+	FCQ_OBJ_MOUNT_LEARN = "Learn to ride here: 100 gold (90 gold at Honored)",
+	FCQ_OBJ_MOUNT_LOOK = "Look at the mounts standing here (click them)",
 	FCQ_SALVE_TIP_FMT = "Use the salve only when you are NOT in combat: in combat it uses a dose but does not count. %d doses, no refill. Lost one? Abandon the quest and take it again from %s.",
 	FCQ_SALVE_LEFT_FMT = "Doses left: %d, still needed: %d.",
 	FCQ_SALVE_COMBAT = "Use the salve only when you are NOT in combat: in combat it uses a dose but does not count.",

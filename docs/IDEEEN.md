@@ -26,7 +26,13 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Forever Extras: grotere tassen en andere bijzondere beloningen (vraag van Rob, 7 dec) — UITGEZOCHT 7 dec, wacht op Robs keuze
+### Forever Extras: grotere tassen en andere bijzondere beloningen (vraag van Rob, 7 dec) — ✅ JA ("Alles bouwen") · GEBOUWD 7 dec, wacht op test
+- Rob via Sparring 07-12, letterlijk: *"Alles bouwen"*. GEBOUWD (Bouwchat 07-12 (2)): Explorer's Knapsack, Red Bag, Hyjal
+  Postal Satchel en de gratis eerste mount (8 rassen; Tauren NIET: gever van 96982 niet gemeten, `/mh classquest` zegt het)
+  als opt-in extra's in `ForeverClassQuests.lua` (CHAINS.ALL, `BothFactions`). Data: `Tools\verhuizing\extras_data_*_2026-12-07.md`;
+  controleronde A+B: `extras_teksten_controle_{A,B}_2026-12-07.md` (mount-keten en Red Bag-teksten daarna verbeterd).
+  Bijvangst: het kaartje volgt nu de extra waarvoor je "Help me with this" drukte (`cardPrefer`). TESTLIJST "7 dec (tassen + eerste mount)".
+- Nog open (bewust niet gebouwd): Thawpelt Sack (Uldaman), Demon Hide Sack (19-22 stappen, elite), Barkskin Satchel (rep-grind).
 - Rob via Sparring 07-12, letterlijk: *"Zijn er meer dingen die we in de extras kunnen stoppen, zoals grotere tassen die
   mensen kunnen verdienen? Want dat is een van die dingen die toch best wel een pijnpunt zijn in Forever."*
 - Onderzoek A (mh-research-a) + B (mh-research, Opus): `C:\Users\RobHu\Tools\verhuizing\extras_tassen_{A,B}_2026-12-07.md`.

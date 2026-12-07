@@ -2637,6 +2637,24 @@ for k, v in pairs({
 	FCQ_CARD_EXTRA_HEAD_FMT = "Extra · ab Stufe %d",
 	FCQ_CARD_STEP_FMT = "Quest %d von %d",
 	FCQ_CARD_OPEN_TAXI = "Sprich einmal mit einem Flugmeister, dann weiß MH, wohin du fliegen kannst. Bis dahin rechnet MH keine Flüge mit.",
+	-- Extras: three bag chains + the free first mount (7 Dec 2026), not by a native speaker. GlobalStrings 71309:
+	-- INVTYPE_TRINKET Schmuck, EXHAUSTION_LABEL Erschöpfung, FACTION_STANDING_LABEL6 Wohlwollend; ChrRaces 95/96
+	-- Himmelsgeborene; Booty Bay = AreaTable 35 (see FCITY_SUB_AUCTION).
+	FCQ_KS_BODY = "%s: eine Tasche mit 14 Plätzen. Drei Quests ab Stufe %d, für jede Klasse. Es beginnt mit einer Schriftrolle auf den Piratenschiffen in %s; die Piraten dort sind Stufe 42-48 (keine Elites). Dann geht es nach %s, %s und %s.",
+	FCQ_KS_TIP_SHIPS = "in einem Piratenschiff, auf dem mittleren oder unteren Deck; sie kann auch auf einem der anderen Schiffe liegen",
+	FCQ_KS_TIP_BRIDGE = "unter der Brücke, unter Wasser",
+	FCQ_KS_TIP_CAVE = "in einer kleinen Höhle",
+	FCQ_KS_TIP_FALLS = "unten am Wasserfall, unter Wasser",
+	FCQ_HY_BODY = "%s (eine Tasche mit 18 Plätzen) und %s (Schmuck: 5%% schneller laufen und schwimmen). Drei Quests ab Stufe %d, für jede Klasse. Es beginnt in %s, dann %s: Dort holst du 4 Briefe von Yetis, und dann gehst du zurück.",
+	FCQ_HY_TIP_INSIDE = "im Gebäude",
+	FCQ_OBJ_HY_MAIL = "Hol die 4 Briefe von den Yetis östlich des Ortes (im Questtext steht Norden)",
+	FCQ_RB_BODY = "%s: eine Tasche mit 16 Plätzen. Vier Quests ab Stufe %d, für jede Klasse. Es beginnt am Strand in %s, dann schwimmst du hinaus aufs Meer, danach %s und %s. Schurken und Druiden: Solange die Tasche angelegt ist, ist deine Verstohlenheit 2 Stufen schwächer.",
+	FCQ_RB_TIP_SWIM = "draußen auf dem Meer, auf der Bohrinsel: Trink den Trank der Quest (schneller schwimmen) und schwimm nach Süden, an der ersten Insel vorbei, zur Bohrinsel; nimm die Rampe nach oben. Du schwimmst durch die Zone der Erschöpfung, also halt nicht an. Spieler sagen, dass andere Schwimm-Effekte nicht zum Trank dazukommen. Trank verloren? Ein Händler in Booty Bay verkauft einen neuen.",
+	FCQ_RB_TIP_CAMP = "auf einem Tisch im Lager",
+	FCQ_MOUNT_NAME = "Dein erstes Reittier (gratis)",
+	FCQ_MOUNT_BODY = "Ab Stufe %d gibt dir der Reitlehrer deines Volkes in %s eine Quest: Reiten lernen. Das kaufst du beim Lehrer: 100 Gold (90 Gold, sobald dein Ruf bei der Fraktion deines Volkes Wohlwollend ist). Gib diese Quest beim Reittierhändler in der Nähe ab (Himmelsgeborene: beim selben Lehrer); er gibt dir eine zweite Quest. Schau dir die Reittiere an, die dort stehen, und wähl eins: Dieses Reittier ist gratis.",
+	FCQ_OBJ_MOUNT_LEARN = "Lerne hier reiten: 100 Gold (90 Gold bei Wohlwollend)",
+	FCQ_OBJ_MOUNT_LOOK = "Schau dir die Reittiere an, die hier stehen (klick sie an)",
 }) do
 	if t[k] == nil or (en and t[k] == en[k]) then
 		t[k] = v

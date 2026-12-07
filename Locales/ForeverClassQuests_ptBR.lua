@@ -2644,6 +2644,24 @@ for k, v in pairs({
 	FCQ_CARD_EXTRA_HEAD_FMT = "Extra · a partir do nível %d",
 	FCQ_CARD_STEP_FMT = "Missão %d de %d",
 	FCQ_CARD_OPEN_TAXI = "Fale uma vez com um mestre de voo e o MH saberá para onde você pode voar. Até lá, o MH não conta nenhum voo.",
+	-- Extras: three bag chains + the free first mount (7 Dec 2026), not by a native speaker. GlobalStrings 71309:
+	-- INVTYPE_TRINKET Berloque, EXHAUSTION_LABEL Fadiga, FACTION_STANDING_LABEL6 Honrado; ChrRaces 95/96 Celonato;
+	-- Angra do Butim = AreaTable 35.
+	FCQ_KS_BODY = "%s: uma bolsa de 14 espaços. Três missões a partir do nível %d, para todas as classes. Começa com um pergaminho nos navios piratas em %s; os piratas em volta são de nível 42-48 (nenhum é elite). Depois você vai para %s, %s e %s.",
+	FCQ_KS_TIP_SHIPS = "dentro de um navio pirata, no convés do meio ou no de baixo; ele também pode estar em um dos outros navios",
+	FCQ_KS_TIP_BRIDGE = "debaixo da ponte, embaixo d'água",
+	FCQ_KS_TIP_CAVE = "dentro de uma pequena caverna",
+	FCQ_KS_TIP_FALLS = "no pé da cachoeira, embaixo d'água",
+	FCQ_HY_BODY = "%s (uma bolsa de 18 espaços) e %s (um berloque: 5%% mais rápido correndo e nadando). Três missões a partir do nível %d, para todas as classes. Começa em %s, depois %s: lá você pega 4 cartas dos yetis e depois volta.",
+	FCQ_HY_TIP_INSIDE = "dentro do prédio",
+	FCQ_OBJ_HY_MAIL = "Pegue as 4 cartas dos yetis a leste da vila (o texto da missão diz norte)",
+	FCQ_RB_BODY = "%s: uma bolsa de 16 espaços. Quatro missões a partir do nível %d, para todas as classes. Começa na praia em %s, depois você nada mar adentro, depois %s e %s. Ladinos e Druidas: enquanto a bolsa estiver equipada, sua Furtividade fica 2 níveis mais fraca.",
+	FCQ_RB_TIP_SWIM = "em alto-mar, na plataforma de petróleo: beba a poção da missão (nadar mais rápido) e nade para o sul, passando a primeira ilha, até a plataforma; suba pela rampa até o topo. Você nada pela zona de fadiga, então não pare. Jogadores dizem que outros efeitos de nado não se somam à poção. Perdeu a poção? Um vendedor em Angra do Butim vende uma nova.",
+	FCQ_RB_TIP_CAMP = "em uma mesa no acampamento",
+	FCQ_MOUNT_NAME = "Sua primeira montaria (grátis)",
+	FCQ_MOUNT_BODY = "A partir do nível %d, o instrutor de montaria da sua raça em %s dá uma missão: aprender a montar. Você compra isso do instrutor: 100 de ouro (90 de ouro quando a sua reputação com a facção da sua raça for Honrado). Entregue essa missão ao vendedor de montarias ali perto (Celonatos: ao mesmo instrutor), que dá uma segunda missão. Olhe as montarias que estão ali e escolha uma: essa montaria é grátis.",
+	FCQ_OBJ_MOUNT_LEARN = "Aprenda a montar aqui: 100 de ouro (90 de ouro em Honrado)",
+	FCQ_OBJ_MOUNT_LOOK = "Olhe as montarias que estão aqui (clique nelas)",
 }) do
 	if t[k] == nil or (en and t[k] == en[k]) then
 		t[k] = v

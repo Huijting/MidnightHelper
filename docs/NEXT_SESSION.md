@@ -15,6 +15,26 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    noodknoppen) blijven `mh-research` (Opus). Geef helpers alleen de bestanden/regels die ze nodig hebben, nooit
    "lees alles".
 
+## ▶▶▶ 7 dec (Bouwchat 07-12 (2)) — de stand
+
+XB. 🎒 **Forever Extras: drie tassen + gratis eerste mount — GEBOUWD door Bouwchat 07-12 (2), wacht op test** (Rob via
+   Sparring 07-12, letterlijk: *"Alles bouwen"*). `ForeverClassQuests.lua`, na de slaapzak: `BothFactions(make)` zet een
+   keten voor beide facties in CHAINS.ALL. Keys `knapsack` (11324; 624 → 626, start item 4056 uit object 2554 op de STV-
+   schepen, `e.item`), `hyjalsatchel` (260307 + Clasp 260308; 93197 → 93406 met objs idx 1 → 93269), `redbag` (226697;
+   84135 → 84146), `firstmount` (per ras via `races`, 8 rassen incl. Skyborne beide facties; leer-quest objs idx 1 bij de
+   trainer, inleveren bij de mount-verkoper; mount-quest 3-4 "look"-doelen). Tauren bewust weg (`MOUNT_NOT_SHOWN`, in
+   `/mh classquest`). Nieuw in de motor: `c.bodyArgs(c, H)` voor eigen Extras-teksten, `c.unsure` (lijst "NOT SURE" in
+   /mh classquest, ook de slaapzak-regel nu zo), `cardPrefer` (kaartje volgt de extra van "Help me with this"; Show the way
+   in Do this now zet het terug; te zien in de kaartregel van /mh classquest). NPC/OBJ-namen per taal: 25 nieuwe regels
+   (WH-tooltips). Zoekwoorden: EXTRA_WORDS in ForeverOverview.lua. Teksten: 15 keys enUS + nlNL, de/fr/es/pt/ru door
+   mh-writer (door ons vertaald). Data: `Tools\verhuizing\extras_data_{knapsack,hyjal,redbag,mount}_2026-12-07.md`;
+   controleronde `extras_teksten_controle_{A,B}_2026-12-07.md` → gebouwd uit B (vaste ja): mount-inlevering bij de
+   verkoper, Red Bag stealth -2 voor Rogues/Druids + fatigue + nieuwe potion in Booty Bay, Knapsack "none are elite".
+   NIET ZEKER (in /mh classquest): plek Sebastian Jurgens (59.2, 99.6 uit Icy Veins/reactie; Zephras 55.3, 95.5), Red Bag
+   op Wowhead nog "unconfirmed", Hyjal req 56 uit één database, rijles 100g uit gidsen (niet in-game).
+   Checks: scratch fcqextras 0 fouten (10 ras/factie-combinaties), fcqsbB 4/4, fcqquiet 16/16, fcq_check 0 fouten,
+   luac OK, lint 0 HARD, SelftestData opnieuw (data_check --emit). TESTLIJST "7 dec (tassen + eerste mount)", SITE_SEIN.
+
 ## ▶▶▶ 7 dec (Bouwchat 07-12) — de stand
 
 Ochtend: werkmap schoon op dd1d4be; pull bracht 57c78bd (alleen docs van de nachtwachters). Gereleased: 5.18.2.

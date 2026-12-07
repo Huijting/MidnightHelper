@@ -2023,6 +2023,8 @@ do
 		-- me with this" on the Extras page (per character: ExtraDB) or took its first quest yourself.
 		return { key = "sleepingbag", general = true, optIn = true, low = true, always = true, doneItem = 211527,
 			nameItem = 211527, extraBody = "FCQ_SB_BODY",
+			unsure = { "step 1 ends at Burned-Out Remains (Polestar, QuestieDB) or Nailed Plank 424010 (Zygor, Horde);"
+				.. " same spot. Wowhead puts object 415106 in Westfall, the other three sources in the Barrens." },
 			nameFallback = "Cozy Sleeping Bag", level = 14, faction = faction, quests = {
 			{ q = q, from = start, to = finish },
 			{ q = 79192, from = plank, to = SB.litter },
@@ -2037,6 +2039,175 @@ do
 		Bag("Horde", 79007, SB.remainsBarrens, SB.remainsWestfall, SB.plankWestfall),
 		Bag("Alliance", 79008, SB.remainsWestfall, SB.remainsBarrens, SB.plankBarrens),
 	}
+end
+
+--------------------------------------------------------------------------------
+-- More extras (7 Dec 2026). Rob via Sparring 07-12, letterlijk: "Zijn er meer dingen die we in de extras kunnen
+-- stoppen, zoals grotere tassen …" → "Alles bouwen". Research: Tools\verhuizing\extras_tassen_A/B_2026-12-07.md (which)
+-- and extras_data_<chain>_2026-12-07.md (places, ids, names per language; source per cell). Same rules as the sleeping
+-- bag: opt-in, per character, never in "Do this now". A chain for both factions is listed once per faction.
+--------------------------------------------------------------------------------
+local function BothFactions(make)
+	CHAINS.ALL[#CHAINS.ALL + 1] = make("Alliance")
+	CHAINS.ALL[#CHAINS.ALL + 1] = make("Horde")
+end
+
+-- Explorer's Knapsack 11324 (14 slots). Item 4056 Cortello's Riddle (begins 624, WH) lies in object 2554 on the pirate
+-- ships in Stranglethorn (8 WH spawns in three groups; Zygor 29.20,88.60 / 30.64,90.17 / 33.39,88.17; the middle one is
+-- the arrow's point). 624 → object 2553 (Swamp of Sorrows) → 625 → 2555 (Dustwallow) → 626 → 2556 (Hinterlands).
+-- Give/hand-in: Zygor, Polestar (compared only) and Spoken agree. Places: Zygor. UiMap 1434 STV, 1435 Swamp of Sorrows,
+-- 1445 Dustwallow Marsh, 1425 The Hinterlands (DB2 71309). Req level 35 (WH item, Polestar); no faction limit found.
+-- Bloodsail on the ships: Sea Dog 1565 and Elder Magus 1653 level 44-45, captains 46-48 (WH).
+do
+	local KS = {
+		riddle = { npc = "Cortello's Riddle", obj = 2554, m = 1434, x = 30.64, y = 90.17, tip = "FCQ_KS_TIP_SHIPS" },
+		soggy = { npc = "A Soggy Scroll", obj = 2553, m = 1435, x = 22.86, y = 48.19, tip = "FCQ_KS_TIP_BRIDGE" },
+		musty = { npc = "Musty Scroll", obj = 2555, m = 1445, x = 31.10, y = 66.15, tip = "FCQ_KS_TIP_CAVE" },
+		treasure = { npc = "Cortello's Treasure", obj = 2556, m = 1425, x = 80.81, y = 46.81, tip = "FCQ_KS_TIP_FALLS" },
+	}
+	BothFactions(function(faction)
+		return { key = "knapsack", general = true, optIn = true, low = true, always = true, doneItem = 11324,
+			nameItem = 11324, nameFallback = "Explorer's Knapsack", extraBody = "FCQ_KS_BODY", level = 35,
+			faction = faction,
+			bodyArgs = function(c, H)
+				return H.Chain(c), c.level, H.Zone(1434), H.Zone(1435), H.Zone(1445), H.Zone(1425)
+			end,
+			unsure = { "the three quests have no objective index in any source: each step waits until the client says"
+				.. " the quest is complete; the scroll on the ships lies in one of 8 spots (arrow: the middle ship)" },
+			quests = {
+				{ q = 624, item = 4056, from = KS.riddle, to = KS.soggy },
+				{ q = 625, from = KS.soggy, to = KS.musty },
+				{ q = 626, from = KS.musty, to = KS.treasure },
+			} }
+	end)
+end
+
+-- Hyjal Postal Satchel 260307 (18 slots) + Hyjal Postal Clasp 260308 (trinket, 5% faster running and swimming; WH,
+-- Icy Veins DB), both from the last quest. 93197 Sebelia 243815 → Innkeeper Vizzie 11118 (Everlook); 93406 Vizzie →
+-- Vizzie, objective 1 = 4 Missing Mail 258323 from Ice Thistle yetis 7458/7459/7460 (Zygor q 93406/1, point 67.65,41.75;
+-- guides: the quest text says north, the yetis are east/south-east); 93269 Vizzie → Sebelia. Both factions, the same
+-- places (Zygor Alliance + Horde, QuestieDB; Polestar compared only). Req level 56 (Icy Veins DB, tassen_B row 1).
+-- UiMap 2482 Mount Hyjal, 1452 Winterspring (DB2 71309). Places: Zygor (Alliance file).
+do
+	local HY = {
+		sebelia = { npc = "Sebelia", id = 243815, m = 2482, x = 70.88, y = 51.57, tip = "FCQ_HY_TIP_INSIDE" },
+		vizzie = { npc = "Innkeeper Vizzie", id = 11118, m = 1452, x = 61.36, y = 38.84 },
+		yetis = { m = 1452, x = 67.65, y = 41.75 },
+	}
+	BothFactions(function(faction)
+		return { key = "hyjalsatchel", general = true, optIn = true, low = true, always = true, doneItem = 260307,
+			nameItem = 260307, nameFallback = "Hyjal Postal Satchel", extraBody = "FCQ_HY_BODY", level = 56,
+			faction = faction,
+			bodyArgs = function(c, H)
+				return H.Chain(c), H.Item(260308, "Hyjal Postal Clasp"), c.level, H.Zone(2482), H.Zone(1452)
+			end,
+			unsure = { "req level 56 comes from one database (Icy Veins); Polestar names it only on 93406. Zygor and"
+				.. " Polestar differ by 0.2 on Sebelia's y (51.57 vs 51.38): Zygor used" },
+			quests = {
+				{ q = 93197, from = HY.sebelia, to = HY.vizzie },
+				{ q = 93406, from = HY.vizzie, objs = { O(HY.yetis, "FCQ_OBJ_HY_MAIL", 1) }, to = HY.vizzie },
+				{ q = 93269, from = HY.vizzie, to = HY.sebelia },
+			} }
+	end)
+end
+
+-- Red Bag 226697 (16 slots). 84135 Half-Buried Mech 456682 → Access Hatch 456685 (Tanaris, same spot); 84137 Access
+-- Hatch → Sebastian Jurgens 228956 on the oil rig out at sea (swim with the quest's Guided Buoyancy Accelerant: +125%
+-- swim speed, 4 min, 3 charges, WH News 19 Nov 2026); 84138 Sebastian → Nami 228216 (Everlook); 84146 Nami → the Red
+-- Bag 457056 on a table in a camp in Burning Steppes. Both factions, req 55 (WH Forever, Icy Veins DB). Places: WH
+-- Forever tooltips (Zygor has no coordinates for it); Sebastian has none there: 59.2, 99.6 from Icy Veins DB and a WH
+-- comment (Zephras says 55.3, 95.5). UiMap 1446 Tanaris, 1452 Winterspring, 1428 Burning Steppes (DB2 71309).
+do
+	local RB = {
+		mech = { npc = "Half-Buried Mech", obj = 456682, m = 1446, x = 59.2, y = 91.5 },
+		hatch = { npc = "Access Hatch", obj = 456685, m = 1446, x = 59.2, y = 91.5 },
+		sebastian = { npc = "Sebastian Jurgens", id = 228956, m = 1446, x = 59.2, y = 99.6, tip = "FCQ_RB_TIP_SWIM" },
+		nami = { npc = "Nami", id = 228216, m = 1452, x = 61.2, y = 37.0 },
+		bag = { npc = "Red Bag", obj = 457056, m = 1428, x = 53.0, y = 24.5, tip = "FCQ_RB_TIP_CAMP" },
+	}
+	BothFactions(function(faction)
+		return { key = "redbag", general = true, optIn = true, low = true, always = true, doneItem = 226697,
+			nameItem = 226697, nameFallback = "Red Bag", extraBody = "FCQ_RB_BODY", level = 55, faction = faction,
+			bodyArgs = function(c, H)
+				return H.Chain(c), c.level, H.Zone(1446), H.Zone(1452), H.Zone(1428)
+			end,
+			unsure = { "Sebastian Jurgens (oil rig) has no spawn on Wowhead: 59.2, 99.6 from Icy Veins DB and a comment;"
+				.. " Zephras says 55.3, 95.5. Wowhead's item page still said 'unconfirmed' for the Red Bag itself" },
+			quests = {
+				{ q = 84135, from = RB.mech, to = RB.hatch },
+				{ q = 84137, from = RB.hatch, to = RB.sebastian },
+				{ q = 84138, from = RB.sebastian, to = RB.nami },
+				{ q = 84146, from = RB.nami, to = RB.bag },
+			} }
+	end)
+end
+
+-- The free first mount at level 40, per race (extras_data_mount_2026-12-07.md). Two quests: "Learning to Ride" (objective
+-- 1 = learn Apprentice Riding: you buy it at the trainer; 100 gold, 90 at Honored: Wowhead guide Nodge 21 Nov 2026,
+-- Warcraft Tavern, tassen_B row 3; Zygor's discountgold(…, 1000000)) and "Your First <mount>" (look at the mounts
+-- standing there, objectives /1-/4, then pick one). Givers, places and objective indexes: Zygor (Alliance file for
+-- Human, Dwarf, Gnome, Night Elf, Skyborne; Horde file for Orc, Troll, Undead); NPC names WH Forever tooltips. UiMap DB2
+-- 71309. Race limits: Zygor's "only if <race>" (no DB2 table found). Tauren: 97204 at Kar Stormsinger is known, but who
+-- gives 96982 is NOT measured (Zygor's block is a copy of the Orc one) → no Tauren chain; /mh classquest says why.
+local MOUNT_NOT_SHOWN = {
+	Tauren = "first mount: not shown for Tauren yet: who gives quest 96982 (Your First Riding Kodo) is not measured"
+		.. " (Harb Clawhoof or Kar Stormsinger?); Zygor's Tauren block is a copy of the Orc one",
+}
+do
+	local function M(m, npc, id, x, y)
+		return { npc = npc, id = id, m = m, x = x, y = y }
+	end
+	local function Spot(m, x, y)
+		return { m = m, x = x, y = y }
+	end
+	-- race, faction, learn quest, trainer, mount quest, mount giver, the mounts to look at (objective order)
+	local RACES = {
+		{ "Human", "Alliance", 97170, M(1429, "Randal Hunter", 4732, 84.32, 64.86), 97045,
+			M(1429, "Katie Hunter", 384, 84.15, 65.49),
+			{ Spot(1429, 83.99, 64.84), Spot(1429, 84.26, 64.51), Spot(1429, 84.73, 64.75) } },
+		{ "Dwarf", "Alliance", 97018, M(1426, "Ultham Ironhorn", 4772, 63.94, 50.10), 97017,
+			M(1426, "Veron Amberstill", 1261, 63.47, 50.58),
+			{ Spot(1426, 64.34, 50.16), Spot(1426, 64.09, 50.15), Spot(1426, 63.98, 50.49) } },
+		{ "Gnome", "Alliance", 97188, M(1426, "Binjy Featherwhistle", 7954, 49.15, 48.13), 97046,
+			M(1426, "Milli Featherwhistle", 7955, 49.12, 47.96),
+			{ Spot(1426, 49.03, 48.08), Spot(1426, 49.10, 48.22), Spot(1426, 49.06, 48.17), Spot(1426, 49.17, 48.25) } },
+		{ "NightElf", "Alliance", 97074, M(1457, "Jartsam", 4753, 38.42, 15.82), 95511,
+			M(1457, "Lelanai", 4730, 38.00, 15.35),
+			{ Spot(1457, 38.68, 15.17), Spot(1457, 38.89, 15.34), Spot(1457, 39.22, 15.76), Spot(1457, 39.09, 15.49) } },
+		{ "Orc", "Horde", 97194, M(1454, "Kildar", 4752, 69.39, 13.11), 96994,
+			M(1454, "Ogunaro Wolfrunner", 3362, 69.60, 12.60),
+			{ Spot(1454, 69.88, 12.50), Spot(1454, 69.82, 11.99), Spot(1454, 69.58, 12.89), Spot(1454, 69.51, 11.59) } },
+		{ "Troll", "Horde", 97200, M(1411, "Xar'Ti", 7953, 55.25, 75.57), 96989,
+			M(1411, "Zjolnir", 7952, 55.22, 75.64),
+			{ Spot(1411, 55.19, 75.70), Spot(1411, 55.18, 75.28), Spot(1411, 55.16, 75.79) } },
+		{ "Scourge", "Horde", 97203, M(1420, "Velma Warnam", 4773, 60.09, 52.56), 96997,
+			M(1420, "Zachariah Post", 4731, 59.87, 52.68),
+			{ Spot(1420, 60.00, 52.70), Spot(1420, 59.84, 52.50), Spot(1420, 59.90, 52.86), Spot(1420, 59.92, 52.34) } },
+	}
+	-- Skyborne: Genn Fairweather 265756 does all of it, for both factions (Zephras Isle).
+	local genn = M(2521, "Genn Fairweather", 265756, 53.83, 81.33)
+	local gennMounts = { Spot(2521, 53.60, 81.38), Spot(2521, 53.66, 81.42), Spot(2521, 53.73, 81.36) }
+	RACES[#RACES + 1] = { "Skyborne", "Alliance", 97205, genn, 96996, genn, gennMounts }
+	RACES[#RACES + 1] = { "Skyborne", "Horde", 97205, genn, 96996, genn, gennMounts }
+	for _, r in ipairs(RACES) do
+		local race, faction, learnQ, trainer, mountQ, giver, mounts = r[1], r[2], r[3], r[4], r[5], r[6], r[7]
+		local look = {}
+		for i, spot in ipairs(mounts) do
+			look[i] = O(spot, "FCQ_OBJ_MOUNT_LOOK", i)
+		end
+		CHAINS.ALL[#CHAINS.ALL + 1] = { key = "firstmount", general = true, optIn = true, low = true, always = true,
+			nameKey = "FCQ_MOUNT_NAME", extraBody = "FCQ_MOUNT_BODY", level = 40, faction = faction,
+			races = { [race] = true },
+			bodyArgs = function(c, H)
+				return c.level, H.Zone(trainer.m)
+			end,
+			unsure = { "the race limit comes from Zygor only; req level 40 is measured for 4 of the 16 quests" },
+			quests = {
+				-- handed in at the mount seller next to the trainer (controleronde B: QuestieDB; Skyborne: Genn both)
+				{ q = learnQ, from = trainer, objs = { O(trainer, "FCQ_OBJ_MOUNT_LEARN", 1) }, to = giver },
+				{ q = mountQ, from = giver, objs = look, to = giver },
+			} }
+	end
 end
 
 --------------------------------------------------------------------------------
@@ -2604,6 +2775,27 @@ local NPC_NAMES = {
 	[8395] = { deDE = "Sanath Lim-yo", frFR = "Sanath Lim-yo", esES = "Sanath Lim-yo", ptBR = "Sanath Lim-yo", ruRU = "Санат Лим-Йо" },
 	[14368] = { deDE = "Hüter des Wissens Lydros", frFR = "Gardien du savoir Lydros", esES = "Tradicionalista Lydros", esMX = "Tradicionalista Lydros", ptBR = "Erudito Lydros", ruRU = "Сказитель Лидрос" },
 	[10922] = { deDE = "Greta Mosshoof", frFR = "Greta Mosshoof", esES = "Greta Pezuñamusgo", esMX = "Greta Pezuñamusgo", ptBR = "Greta Musgo no Casco", ruRU = "Грета Замшелое Копыто" },
+	-- Extras (7 Dec 2026): extras_data_hyjal/redbag_2026-12-07.md, GEMETEN in Wowhead Forever tooltips (esMX Sebelia
+	-- not translated there: English). Sebastian Jurgens 228956 is English in every language.
+	[243815] = { deDE = "Sebelia", frFR = "Sebelia", esES = "Sebelia", ptBR = "Sabélia", ruRU = "Себелия" },
+	[11118] = { deDE = "Gastwirt Vizzie", frFR = "Aubergiste Vizzie", esES = "Tabernera Vizzie", esMX = "Tabernera Vizzie", ptBR = "Estalajadeira Vizzi", ruRU = "Хозяйка таверны Виззи" },
+	[228216] = { ruRU = "Нами" },
+	-- First mount (7 Dec 2026): extras_data_mount_2026-12-07.md point 7, WH Forever tooltips per locale.
+	[4732] = { esES = "Randal Predatio", esMX = "Randal Predatio", ptBR = "Randal Caçador", ruRU = "Рандал Охотник" },
+	[384] = { esMX = "Katie Cazadora", ptBR = "Carina Caçador", ruRU = "Кати Охотница" },
+	[4772] = { esES = "Ulthaan Ferrocorno", esMX = "Ulthaan Ferrocorno", ptBR = "Ultham Chifrerro", ruRU = "Ультам Громовой Рог" },
+	[1261] = { esES = "Veron Calmámbar", esMX = "Veron Semperámbar", ptBR = "Veron Ambarmanso", ruRU = "Верон Янтарлен" },
+	[7954] = { esES = "Binjy Plumasilba", esMX = "Binjy Plumasilba", ptBR = "Binjy Penapita", ruRU = "Бинджи Перосвист" },
+	[7955] = { esES = "Milli Plumasilba", esMX = "Milli Plumasilba", ptBR = "Milli Penapita", ruRU = "Милли Перосвист" },
+	[4753] = { ruRU = "Джартсам" },
+	[4730] = { ruRU = "Леланай" },
+	[4752] = { ruRU = "Кильдар" },
+	[3362] = { esES = "Ogunaro Correlobo", esMX = "Ogunaro Correlobo", ptBR = "Ogunaro Correlobos", ruRU = "Огунаро Волкопас" },
+	[7953] = { ruRU = "Ксар'Ти" },
+	[7952] = { ruRU = "Зьольнир" },
+	[4773] = { ptBR = "Vilma Warnam", ruRU = "Вельма Варнам" },
+	[4731] = { esES = "Zacarías Posta", ptBR = "Zacarias Pústulo", ruRU = "Захария Пост" },
+	[265756] = { frFR = "Genn Beautemps", esES = "Genn Buentiempo", esMX = "Genn Buentiempo", ptBR = "Genn Bontempo", ruRU = "Генн Чистое Небо" },
 	[259023] = { deDE = "Veyric Thunderhame", frFR = "Veyric Hametonne", esES = "Veyric Tronador", esMX = "Veyric Horcatrueno", ptBR = "Veyric Tonitrular", ruRU = "Вейрик Громоцеп" },
 }
 
@@ -2624,6 +2816,17 @@ local OBJ_NAMES = {
 	[424012] = { deDE = "Erdhaufen", frFR = "Monticule de terre", esES = "Túmulo de barro", esMX = "Túmulo de barro", ptBR = "Monturo de Terra", ruRU = "Куча грязи" },
 	[424007] = { deDE = "Geschnitzte Figure", frFR = "Figurine sculptée", esES = "Figurilla tallada", esMX = "Figurilla tallada", ptBR = "Estatueta Entalhada", ruRU = "Вырезанная статуэтка" },
 	[406918] = { deDE = "Kuriertasche", frFR = "Sac de messager", esES = "Bolsa de mensajero", esMX = "Bolso de mensajero", ptBR = "Bolsa de Mensageiro", ruRU = "Сумка посланника" },
+	-- Explorer's Knapsack chain (7 Dec 2026): Tools\verhuizing\extras_data_knapsack_2026-12-07.md, GEMETEN in Wowhead
+	-- Forever tooltips per locale.
+	-- Red Bag chain (7 Dec 2026): extras_data_redbag_2026-12-07.md, GEMETEN in Wowhead Forever tooltips; es has no
+	-- translation for the mech and the hatch (English there).
+	[456682] = { deDE = "Halbvergrabener Mech", frFR = "Méca à moitié enterré", ptBR = "Meca Semienterrado", ruRU = "Полузакопанный механизм" },
+	[456685] = { deDE = "Zugangsluke", frFR = "Trappe d'accès", ptBR = "Escotilha de Acesso", ruRU = "Люк" },
+	[457056] = { deDE = "Rote Tasche", frFR = "Sac rouge", esES = "Bolsa roja", esMX = "Bolsa roja", ptBR = "Bolsa Vermelha", ruRU = "Красная сумка" },
+	[2553] = { deDE = "Eine glitschige Rolle", frFR = "Un parchemin trempé", esES = "Un viejo pergamino", esMX = "Un viejo pergamino", ptBR = "Pergaminho Encharcado", ruRU = "Промокший свиток" },
+	[2554] = { deDE = "Cortellos Rätsel", frFR = "Devinette de Cortello", esES = "El enigma de Cortello", esMX = "El enigma de Cortello", ptBR = "Charada do Cortello", ruRU = "Загадка Кортелло" },
+	[2555] = { deDE = "Modrige Rolle", frFR = "Parchemin moisi", esES = "Pergamino enmohecido", esMX = "Pergamino mohoso", ptBR = "Pergaminho Mofado", ruRU = "Заплесневелый свиток" },
+	[2556] = { deDE = "Cortellos Schatz", frFR = "Trésor de Cortello", esES = "El tesoro de Cortello", esMX = "El tesoro de Cortello", ptBR = "Tesouro de Cortello", ruRU = "Сокровище Кортелло" },
 	[424006] = { deDE = "Hastig eingerollter Beutel", frFR = "Besace roulée à la hâte", esES = "Cartera enrollada a toda prisa", esMX = "Cartera enrollada a las apuradas", ptBR = "Algibeira Enrolada às Pressas", ruRU = "Наскоро завернутая сумка" },
 }
 
@@ -3576,9 +3779,30 @@ end
 
 --- The same step for the small card (22 Nov 2026, Rob: "b"): short lines.
 --- @return { id, level, title, who, place, note } or nil
+-- 7 Dec 2026 (offline test of the bags): "Help me with this" on an extra while a class quest is open showed the class
+-- quest's card (NowPick puts extras last); only the arrow went to the extra. The card now follows the extra you asked
+-- for, until it is done or you press Show the way in Do this now.
+local cardPrefer
+
 local function CardData()
 	-- 6 Dec 2026: an extra (Cozy Sleeping Bag) only once you switched it on (ExtraOn), never before
-	local c, s = NowPick(true)
+	local c, s = nil, nil
+	if cardPrefer then
+		for _, x in ipairs(MyChains()) do
+			if x.optIn and x.key == cardPrefer then
+				local st = Step(x)
+				if st then
+					c, s = x, st
+				end
+			end
+		end
+		if not c then
+			cardPrefer = nil
+		end
+	end
+	if not c then
+		c, s = NowPick(true)
+	end
 	if not c then
 		return nil
 	end
@@ -3972,6 +4196,11 @@ function ns.ForeverClassQuestSlash(arg)
 	print(PREFIX .. ("class quests: %d chain(s) for your class and faction; level %s"):format(#chains,
 		tostring(UnitLevel and UnitLevel("player"))))
 	local level = UnitLevel and UnitLevel("player") or 1
+	-- 7 Dec 2026: an extra left out for this race on purpose says so (silence rule)
+	local notShown = MOUNT_NOT_SHOWN[RaceToken() or ""]
+	if notShown then
+		print("  " .. notShown)
+	end
 	for _, c in ipairs(chains) do
 		local s, why = Step(c)
 		local skip = NowSkip(c, level)
@@ -3987,8 +4216,10 @@ function ns.ForeverClassQuestSlash(arg)
 			print(("    extra switched on for this character: %s (%s); never in Do this now"):format(tostring(on), onWhy))
 			print(("    for every class; reward item %d in your bags: %s; fireworks: %s"):format(c.doneItem or 0,
 				tostring(c.doneItem and HaveItem(c.doneItem)), tostring(ns._fcqGeneralFireworks or "last quest not handed in this session")))
-			print("    NOT SURE: step 1 ends at Burned-Out Remains (Polestar, QuestieDB) or Nailed Plank 424010 (Zygor, Horde);"
-				.. " same spot. Wowhead puts object 415106 in Westfall, the other three sources in the Barrens.")
+			-- 7 Dec 2026: per extra (c.unsure), no longer only the sleeping bag's
+			for _, u in ipairs(c.unsure or {}) do
+				print("    NOT SURE: " .. u)
+			end
 		end
 		for _, e in ipairs(c.quests) do
 			local q = LogQuest(e) or e.q
@@ -4094,6 +4325,15 @@ end
 local function ExtraBody(c)
 	if not c.extraBody then
 		return ""
+	end
+	-- 7 Dec 2026 (the bags and the first mount): an extra with its own words passes its own values. The chain tables sit
+	-- above these helpers, so they get them handed in.
+	if c.bodyArgs then
+		local ok, s = pcall(function()
+			return ns:L(c.extraBody):format(c.bodyArgs(c, { Zone = ZoneName, Chain = ChainName, Item = ItemName,
+				Spell = SpellName, Npc = NpcName }))
+		end)
+		return ok and s or ""
 	end
 	local e1 = c.quests[1]
 	local function zone(p)
@@ -4523,8 +4763,9 @@ do
 end
 
 function ns.ForeverCQWindowLine()
-	return ("small step window: %s (Quiet helpers); %s; last step it came up for: %s"):format(
-		ns.IsForeverCQWindowOn() and "on" or "off", cqwWhy, tostring(CardSeen() or "none yet"))
+	return ("small step window: %s (Quiet helpers); %s; last step it came up for: %s; follows extra: %s"):format(
+		ns.IsForeverCQWindowOn() and "on" or "off", cqwWhy, tostring(CardSeen() or "none yet"),
+		tostring(cardPrefer or "no (shows what Do this now points at)"))
 end
 
 --- 6 Dec 2026 (the Extras page, Rob: "optie A"): "Help me with this" switches the extra on, shows its card and follows
@@ -4538,6 +4779,7 @@ function ns.ForeverExtraStart(key)
 			end
 			cqwClosedFor = nil
 			extraWake = "you pressed Help me with this"
+			cardPrefer = key
 			pcall(CQWUpdate)
 			local s = Step(c)
 			if not s then
@@ -4559,6 +4801,7 @@ do
 	function ns.ForeverClassQuestGo()
 		local ok = GoPlain()
 		cqwClosedFor = nil
+		cardPrefer = nil -- the card shows what Do this now points at again
 		cardWake = "you pressed Show the way"
 		pcall(CQWUpdate)
 		cardWake = nil

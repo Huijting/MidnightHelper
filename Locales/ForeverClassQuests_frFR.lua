@@ -2653,6 +2653,24 @@ for k, v in pairs({
 	FCQ_CARD_EXTRA_HEAD_FMT = "Extra · dès le niveau %d",
 	FCQ_CARD_STEP_FMT = "Quête %d sur %d",
 	FCQ_CARD_OPEN_TAXI = "Parle une fois à un maître de vol, et MH saura où tu peux voler. D'ici là, MH ne compte aucun vol.",
+	-- Extras: three bag chains + the free first mount (7 Dec 2026), not by a native speaker. GlobalStrings 71309:
+	-- INVTYPE_TRINKET Bijou, EXHAUSTION_LABEL Fatigue, FACTION_STANDING_LABEL6 Honoré; ChrRaces 95/96 Éolide;
+	-- Baie-du-Butin = AreaTable 35 (see FCITY_SUB_AUCTION).
+	FCQ_KS_BODY = "%s : un sac de 14 emplacements. Trois quêtes à partir du niveau %d, pour toutes les classes. Ça commence par un parchemin sur les navires pirates, zone : %s ; les pirates autour sont de niveau 42-48 (aucun n'est élite). Ensuite : %s, %s et %s.",
+	FCQ_KS_TIP_SHIPS = "dans un navire pirate, sur le pont du milieu ou du bas ; il peut aussi être sur un des autres navires",
+	FCQ_KS_TIP_BRIDGE = "sous le pont, sous l'eau",
+	FCQ_KS_TIP_CAVE = "dans une petite grotte",
+	FCQ_KS_TIP_FALLS = "au pied de la cascade, sous l'eau",
+	FCQ_HY_BODY = "%s (un sac de 18 emplacements) et %s (un bijou : 5%% plus vite en courant et en nageant). Trois quêtes à partir du niveau %d, pour toutes les classes. Ça commence à %s, puis %s : là, tu récupères 4 lettres sur des yétis, puis tu reviens.",
+	FCQ_HY_TIP_INSIDE = "à l'intérieur du bâtiment",
+	FCQ_OBJ_HY_MAIL = "Récupère les 4 lettres sur les yétis à l'est du village (le texte de la quête dit nord)",
+	FCQ_RB_BODY = "%s : un sac de 16 emplacements. Quatre quêtes à partir du niveau %d, pour toutes les classes. Ça commence sur la plage, zone : %s, puis tu nages vers le large, puis %s et %s. Voleurs et Druides : tant que le sac est équipé, ton Camouflage est 2 niveaux plus faible.",
+	FCQ_RB_TIP_SWIM = "en mer, sur la plate-forme pétrolière : bois la potion de la quête (nage plus rapide) et nage vers le sud, après la première île, jusqu'à la plate-forme ; prends la rampe jusqu'en haut. Tu nages à travers la zone de fatigue, alors ne t'arrête pas. Les joueurs disent que les autres effets de nage ne s'ajoutent pas à la potion. Potion perdue ? Un marchand de Baie-du-Butin en vend une nouvelle.",
+	FCQ_RB_TIP_CAMP = "sur une table dans le camp",
+	FCQ_MOUNT_NAME = "Ta première monture (gratuite)",
+	FCQ_MOUNT_BODY = "À partir du niveau %d, l'instructeur de monte de ta race (zone : %s) te donne une quête : apprendre à monter. Tu l'achètes chez l'instructeur : 100 pièces d'or (90 pièces d'or dès que ta réputation avec la faction de ta race est Honoré). Rends cette quête au vendeur de montures tout près (Éolides : au même instructeur), qui te donne une deuxième quête. Regarde les montures qui sont là et choisis-en une : cette monture est gratuite.",
+	FCQ_OBJ_MOUNT_LEARN = "Apprends à monter ici : 100 pièces d'or (90 pièces d'or à Honoré)",
+	FCQ_OBJ_MOUNT_LOOK = "Regarde les montures qui sont ici (clique dessus)",
 }) do
 	if t[k] == nil or (en and t[k] == en[k]) then
 		t[k] = v

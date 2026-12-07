@@ -2691,6 +2691,24 @@ for k, v in pairs({
 	FCQ_CARD_EXTRA_HEAD_FMT = "Extra · desde el nivel %d",
 	FCQ_CARD_STEP_FMT = "Misión %d de %d",
 	FCQ_CARD_OPEN_TAXI = "Habla una vez con un maestro de vuelo y MH sabrá adónde puedes volar. Hasta entonces, MH no cuenta ningún vuelo.",
+	-- Extras: three bag chains + the free first mount (7 Dec 2026), not by a native speaker. GlobalStrings 71309:
+	-- INVTYPE_TRINKET Alhaja, EXHAUSTION_LABEL Cansancio, FACTION_STANDING_LABEL6 Honrado; ChrRaces 95/96 Cielonato;
+	-- Bahía del Botín = AreaTable 35. esMX differs (Abalorio, Fatiga, Honorable): see ForeverClassQuests_esMX.lua.
+	FCQ_KS_BODY = "%s: una bolsa de 14 huecos. Tres misiones desde el nivel %d, para todas las clases. Empieza con un pergamino en los barcos piratas de %s; los piratas de alrededor son de nivel 42-48 (ninguno es élite). Luego vas a %s, %s y %s.",
+	FCQ_KS_TIP_SHIPS = "dentro de un barco pirata, en la cubierta del medio o la de abajo; también puede estar en uno de los otros barcos",
+	FCQ_KS_TIP_BRIDGE = "debajo del puente, bajo el agua",
+	FCQ_KS_TIP_CAVE = "dentro de una cueva pequeña",
+	FCQ_KS_TIP_FALLS = "al pie de la cascada, bajo el agua",
+	FCQ_HY_BODY = "%s (una bolsa de 18 huecos) y %s (una alhaja: 5%% más rápido al correr y al nadar). Tres misiones desde el nivel %d, para todas las clases. Empieza en %s, luego %s: allí consigues 4 cartas de los yetis y después vuelves.",
+	FCQ_HY_TIP_INSIDE = "dentro del edificio",
+	FCQ_OBJ_HY_MAIL = "Consigue las 4 cartas de los yetis al este del pueblo (el texto de la misión dice norte)",
+	FCQ_RB_BODY = "%s: una bolsa de 16 huecos. Cuatro misiones desde el nivel %d, para todas las clases. Empieza en la playa de %s, luego nadas mar adentro y después %s y %s. Pícaros y Druidas: mientras llevas la bolsa equipada, tu Sigilo es 2 niveles más débil.",
+	FCQ_RB_TIP_SWIM = "mar adentro, en la plataforma petrolífera: bebe la poción de la misión (nadar más rápido) y nada hacia el sur, más allá de la primera isla, hasta la plataforma; sube por la rampa hasta arriba. Nadas por la zona de cansancio, así que no te detengas. Los jugadores dicen que otros efectos de nado no se suman a la poción. ¿Perdiste la poción? Un vendedor de Bahía del Botín vende una nueva.",
+	FCQ_RB_TIP_CAMP = "sobre una mesa en el campamento",
+	FCQ_MOUNT_NAME = "Tu primera montura (gratis)",
+	FCQ_MOUNT_BODY = "Desde el nivel %d, el instructor de equitación de tu raza en %s te da una misión: aprender a montar. Eso se lo compras al instructor: 100 de oro (90 de oro cuando tu reputación con la facción de tu raza sea Honrado). Entrega esa misión al vendedor de monturas que está cerca (Cielonatos: al mismo instructor), que te da una segunda misión. Mira las monturas que hay allí y elige una: esa montura es gratis.",
+	FCQ_OBJ_MOUNT_LEARN = "Aprende a montar aquí: 100 de oro (90 de oro en Honrado)",
+	FCQ_OBJ_MOUNT_LOOK = "Mira las monturas que hay aquí (haz clic en ellas)",
 }) do
 	if t[k] == nil or (en and t[k] == en[k]) then
 		t[k] = v
