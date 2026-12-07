@@ -17,6 +17,25 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 7 dec (Bouwchat 07-12 (2)) — de stand
 
+GT. 🦺 **OPEN — eerste klus voor de opvolger: Forever draag-advies zwijgt bij een upgrade** (Rob via Sparring 07-12,
+   letterlijk: *"ja doe maar"*; NIET begonnen, Bouwchat 07-12 (2) gaf het door wegens volle context). Aanleiding: Rob,
+   Ima Shammydude, Shaman 19 Enhancement, Forever. In zijn tas Grizzly Jerkin of Spirit (71 armor, +4 Spirit, BoE); hij
+   draagt Burnt Leather Vest (58 armor, +2 Spirit, enchant "Stamina +1 and Armor +8"). Pawn en Polestar: +38% tot +88%.
+   MH zwijgt. Rob: *"waarom geen advies voor deze ??"* `/mh wear why`: "[Grizzly Jerkin of Spirit] (INVTYPE_CHEST, bag 0
+   slot 20): not better (main -0.2, stamina +0, armor +5, dps n/a, spell damage +0 x 0; enchant(s) you would lose: 15)".
+   Ook Patched Leather Belt / Canvas Bracers met "main -1.52".
+   A. Bouwen: als MH een draagbaar stuk "net niet beter" vindt, vooral door een enchant die je kwijtraakt, een grijze
+      MH-regel in de tooltip met de reden, bv. "MH: not better: you would lose your enchant (+8 Armor, +1 Stamina)" — de
+      enchant zoals de client hem noemt. 7 talen. Zelfde deur als `ns.ForeverGearTipText` (ForeverQuestHint.lua:1192),
+      zodat tooltip, Doe dit nu en `/mh wear why` het eens zijn. Geen regel bij duidelijk slechtere spullen (geen ruis).
+   B. Uitzoeken + fixen als het fout is: waar komt "main -0.2" vandaan als geen van beide Str/Agi heeft (telt Spirit
+      negatief? `Score` in ForeverQuestHint.lua:338)? Waarom "stamina +0" terwijl de enchant +1 Stamina geeft (en "armor
+      +5": 71 − 58 − 8 = 5, dus de enchant-armor telt wél)? Meet met echte itemdata (gamedata item-tooltips; id's uit de
+      links in Robs chat-dump/SavedVariables), per punt GEMETEN of AFGELEID.
+   Testregel in TESTLIJST, lint 0 HARD, commit-hash naar Sparring 07-12. Geen release zonder Robs letterlijke go.
+   Werk: eerst `docs/OCHTENDRONDE`-achtig ophalen (git status, pull --rebase), dan ForeverQuestHint.lua lezen rond 338 en
+   1192 en ForeverWear.lua (`/mh wear why`).
+
 🔴 **WERKREGEL (Sparring 07-12, op Robs vraag *"Zijn alle vragen eerst goed onderzocht in de addons en online?"*): bij elk
 "niet te meten" eerst ALLE lokale addons van `_forever_` grepen** — Spoken (`SpokenQuests*\generated\*_lookups.lua`,
 `text_table.lua`: gever/inleveraar/questtekst), Polestar (`Polestar_QuestDB\Quests.lua` + `Npcs.lua`, `Polestar_Codex`:
