@@ -84,8 +84,40 @@ local function ShortName(spell)
 	return tail or n
 end
 
---- The enchant's name for an enchant id (the gear tooltip uses it for "you lose the enchant"), or nil.
+--- "+8 Armor, +1 Stamina" for an enchant id, in the client's own stat words (ns.FOREVER_ENCH_STATS, DB2), or nil when
+--- the enchant has no stat MH can word (a proc, weapon damage ...).
+local ENCH_STAT_ORDER = { { "ARMOR", "ARMOR" }, { "STRENGTH", "ITEM_MOD_STRENGTH_SHORT" },
+	{ "AGILITY", "ITEM_MOD_AGILITY_SHORT" }, { "STAMINA", "ITEM_MOD_STAMINA_SHORT" },
+	{ "INTELLECT", "ITEM_MOD_INTELLECT_SHORT" }, { "SPIRIT", "ITEM_MOD_SPIRIT_SHORT" } }
+local ENCH_STAT_EN = { ARMOR = "Armor", STRENGTH = "Strength", AGILITY = "Agility", STAMINA = "Stamina",
+	INTELLECT = "Intellect", SPIRIT = "Spirit" }
+
+local function EnchantStatsText(enchantID)
+	local es = ns.FOREVER_ENCH_STATS and ns.FOREVER_ENCH_STATS[enchantID]
+	if type(es) ~= "table" then
+		return nil
+	end
+	local parts = {}
+	for _, p in ipairs(ENCH_STAT_ORDER) do
+		local v = es[p[1]]
+		if type(v) == "number" and v ~= 0 then
+			local g = _G[p[2]]
+			parts[#parts + 1] = ("%+d %s"):format(v, (type(g) == "string" and g ~= "") and g or ENCH_STAT_EN[p[1]])
+		end
+	end
+	return #parts > 0 and table.concat(parts, ", ") or nil
+end
+
+--- The enchant's name for an enchant id, for every place a player reads it (gear tooltip "you lose the enchant", the
+--- grey "not better" line, the enchant check window), or nil. 7 Dec 2026 (GT, Rob's nlNL screenshot via Sparring 07-12):
+--- the spell's name ("Armor +8, Stamina +1" for enchant 15) is NOT what the client calls the enchant ("Stamina +1 and
+--- Armor +8"). Now the stats in client words first ("+8 Armor, +1 Stamina"); the spell name only for an enchant
+--- without stats MH can word (Crusader, a weapon-damage enchant ...).
 function ns.ForeverEnchantName(enchantID)
+	local stats = EnchantStatsText(enchantID)
+	if stats then
+		return stats
+	end
 	local spell = ns.FOREVER_ENCH_BY_ID and ns.FOREVER_ENCH_BY_ID[enchantID]
 	return spell and ShortName(spell) or nil
 end
@@ -192,8 +224,7 @@ local function Read()
 				row.enchantID = e
 				if e and e > 0 then
 					row.state = "on"
-					local spell = ns.FOREVER_ENCH_BY_ID and ns.FOREVER_ENCH_BY_ID[e]
-					row.name = spell and ShortName(spell) or nil
+					row.name = ns.ForeverEnchantName(e) -- 7 Dec 2026 (GT): stats in client words, same door as the gear tip
 				elseif slot.onlyOn then
 					row.state = "other" -- nothing on a late-enchant slot: not listed, not counted
 				else

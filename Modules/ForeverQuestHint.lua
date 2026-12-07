@@ -908,29 +908,15 @@ local function EnchantCost(row, main, stamTie)
 	local names = {}
 	for _, en in ipairs(lost) do
 		local es = (ns.FOREVER_ENCH_STATS and ns.FOREVER_ENCH_STATS[en.id]) or {}
-		local parts = {}
-		for _, k in ipairs({ "ARMOR", "STRENGTH", "AGILITY", "STAMINA", "INTELLECT", "SPIRIT" }) do
-			local v = es[k]
-			if type(v) == "number" and v ~= 0 then
-				bare[k] = (bare[k] or 0) - v
-				parts[#parts + 1] = ("%+d %s"):format(v, k == "ARMOR" and ((type(ARMOR) == "string" and ARMOR) or "Armor")
-					or StatName(k))
-			end
-		end
 		for k, v in pairs(es) do
-			if k ~= "x" and type(v) == "number" and not STAT_NAME[k] and k ~= "ARMOR" then
-				bare[k] = (bare[k] or 0) - v -- a part with no word here (spell power ...): out of the sum, not in the text
+			if k ~= "x" and type(v) == "number" then
+				bare[k] = (bare[k] or 0) - v
 			end
 		end
-		-- 7 Dec 2026 (Rob's nlNL screenshot via Sparring): "name (stats)" read "Armor +8, Stamina +1 (+8 Armor, +1 Stamina)"
-		-- - the same twice, and our name is not the client's ("Stamina +1 and Armor +8"). The stats alone when MH knows
-		-- them (client words); the name only for an enchant without weighable stats.
-		local stats = table.concat(parts, ", ")
-		if stats ~= "" then
-			names[#names + 1] = stats
-		else
-			names[#names + 1] = (ns.ForeverEnchantName and ns.ForeverEnchantName(en.id)) or ("#" .. en.id)
-		end
+		-- 7 Dec 2026 (Rob's nlNL screenshot via Sparring): "name (stats)" read "Armor +8, Stamina +1 (+8 Armor, +1 Stamina)".
+		-- One door for the enchant's words now: ns.ForeverEnchantName (ForeverEnchantCheck.lua) = the stats in client
+		-- words, the spell name only for an enchant without stats MH can word.
+		names[#names + 1] = (ns.ForeverEnchantName and ns.ForeverEnchantName(en.id)) or ("#" .. en.id)
 	end
 	local s, sta = Score(bare, main, stamTie)
 	local worn = { slot = row.worn.slot, link = row.worn.link, stats = bare, enchs = {}, s = s, sta = sta,

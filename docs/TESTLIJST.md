@@ -53,6 +53,10 @@ noemt hem "Stamina +1 and Armor +8". Gerepareerd: alleen nog de stats (nieuwe re
 - [ ] **Doe dit nu:** de Jerkin komt NIET als upgrade ("Wear it"). Zelfde oordeel als de tooltip. (Niet apart genoemd.)
 - [ ] **Nieuw (na de test):** de grijze regel noemt de enchant nog maar één keer: "MH: niet beter: je verliest de
   enchant op wat je draagt: +8 Armor, +1 Stamina." (Leg de kit weer op het oude vest om dit te zien.)
+- [ ] **Nieuw: overal dezelfde woorden** (Sparring 07-12: "doe de hele soort"). Waar MH een enchant noemt, staan nu de
+  stats in de woorden van je client, niet meer onze eigen naam: (1) de GROENE upgrade-regel "… Je verliest de enchant op
+  wat je draagt: +8 Armor, +1 Stamina."; (2) dezelfde zin in de oppak-melding en in Doe dit nu; (3) de Gear check naast
+  je karakterscherm (open je karakterscherm, C): "Chest: +8 Armor, +1 Stamina" (de woorden van je client). Een enchant zonder zulke stats (bv. Crusader) houdt zijn naam.
 
 ## 7 dec (Extras-tab + kaartje) — FOREVER: Extras is een eigen tab; het kaartje van een extra toont de beloning groot (`/reload`)
 

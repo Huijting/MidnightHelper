@@ -21,7 +21,11 @@ GT. 🦺 **GETEST door Rob 7 dec (via Sparring 07-12: *"Volgens mij gaat alles g
    zwijgt bij een upgrade** (Rob via Sparring 07-12, letterlijk: *"ja doe maar"*). Na de test (GEMETEN op Robs nlNL-
    screenshot): de naam stond dubbel, "Armor +8, Stamina +1 (+8 Armor, +1 Stamina)", en onze naam is niet die van de
    client ("Stamina +1 and Armor +8"). Gerepareerd: `EnchantCost` geeft nu alleen de stats; de naam alleen voor een
-   enchant zonder weegbare stats. Wacht op één testregel (TESTLIJST "Nieuw (na de test)"). Belt/Bracers (b) dicht:
+   enchant zonder weegbare stats. Daarna de hele soort (Sparring 07-12, onder Robs ja): `ns.ForeverEnchantName`
+   (ForeverEnchantCheck.lua) geeft nu zelf de stats in clientwoorden, de spellnaam alleen zonder stats; zo volgen de
+   groene upgrade-regel (LoseText), de oppak-melding, Doe dit nu, de grijze regel én het enchant-overzicht (row.name)
+   dezelfde deur. Gegrept: dit waren de enige plekken waar FOREVER_ENCH_BY_ID als naam naar de speler gaat. Wacht op
+   twee testregels (TESTLIJST "Nieuw (na de test)" en "Nieuw: overal dezelfde woorden"). Belt/Bracers (b) dicht:
    why "score -1.52 = main stats -1.5 + minor [...]; stamina +0, armor -1" leest logisch. Uitkomst B (GEMETEN in een Lua-test met Robs getallen, scratch gt_test,
    score -0.2 exact terug): "main -0.2" was de HELE score (main stats + `minor` Stamina 0,3 / Armor 0,02 / Agility 0,2
    per punt). Nieuw 71 armor = 1,42; gedragen 58 + 8 (kit) armor = 1,32 plus 1 Stamina = 0,3 → -0,2. Spirit telt niet
