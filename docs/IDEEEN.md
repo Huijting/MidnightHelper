@@ -26,6 +26,14 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever: class-quest-kaartje rustiger, net als de slaapzak (vraag van Rob, 6 dec) — ✅ JA · GEBOUWD 7 dec, wacht op test
+- Rob, 6 dec avond in Sparring 06-12, op het voorstel "class-quest-kaartjes rustiger maken zoals de slaapzak (niet bij
+  login/zone/questlog-ververs, alleen bij een nieuwe stap)", letterlijk: *"Ja maar dat doen we morgen"*.
+- GEBOUWD 7 dec (Bouwchat 07-12): het kaartje komt alleen nog op voor een stap waarvoor het bij dit character nog niet
+  opkwam. Inloggen, laadscherm, zone, questlog-ververs: nooit. Kruisje en Escape houden het weg tot de volgende stap, ook
+  na `/reload` (punt K komt zo vanzelf mee). Nieuwe stap in een gevecht of dungeon: pas daarna. "Show the way" en het
+  aanzetten in Quiet helpers halen het terug. TESTLIJST "7 dec (class-quest-kaartje rustig)".
+
 ### Forever Shaman: Earth Shock is je interrupt, Flame Shock je shock-stap (vraag van Rob, 6 dec) — ✅ JA · GEBOUWD 6 dec, wacht op test
 - Rob via Sparring 06-12, letterlijk: *"ik speel nu een shaman. Het valt me op dat, als ik één vijand heb, ik Earth Shock
   moet doen aan het einde, en als ik meerdere vijanden heb, moet ik Flame Shock doen. Ik heb het gevoel dat dat niet

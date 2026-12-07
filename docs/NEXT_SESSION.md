@@ -15,6 +15,25 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    noodknoppen) blijven `mh-research` (Opus). Geef helpers alleen de bestanden/regels die ze nodig hebben, nooit
    "lees alles".
 
+## ▶▶▶ 7 dec (Bouwchat 07-12) — de stand
+
+Ochtend: werkmap schoon op dd1d4be; pull bracht 57c78bd (alleen docs van de nachtwachters). Gereleased: 5.18.2.
+
+CQ. 🤫 **Forever: class-quest-kaartje rustiger, net als de slaapzak — GEBOUWD door Bouwchat 07-12, wacht op test** (Rob, 6 dec
+   in Sparring 06-12, letterlijk: *"Ja maar dat doen we morgen"*; Sparring 07-12 gaf het door als "Ga"). ForeverClassQuests.lua,
+   blok bij `cqwClosedFor`: `CardSeen(id)` = per character (`ns.db.fcqCardSeenChar[<GUID via ns.ForeverCharKey("fcqCardSeen",
+   copy=false)>]`) de stap-id waarvoor het kaartje laatst opkwam of stil genoteerd werd. CQWUpdate: kaartje niet op en geen
+   `extraWake`/`cardWake` → (a) binnen `CARD_QUIET_S` = 10 s na PLAYER_ENTERING_WORLD (QUEST_LOG_UPDATE rekt dat met 3 s, nooit
+   voorbij 30 s) alleen noteren; (b) zelfde id als genoteerd → weg; (c) nieuwe id maar niet `ns.IsCalm()` → `ns.WhenCalm(
+   "classquest new step", CQWUpdate)`; anders op + noteren. Al open = blijft volgen. `cardWake`: "Show the way"
+   (`ns.ForeverClassQuestGo` wordt onderaan het bestand ingepakt) en aanzetten in Quiet helpers. Kruisje/Escape houden het nu ook
+   na /reload weg (punt K hieronder is daarmee opgelost). `/mh classquest`: reden + "last step it came up for". Geen nieuwe teksten.
+   Offline: scratch fcqquiet 16/16 (login, zone, questlog, nieuwe stap, Escape, /reload, Go, gevecht, laat-ladende log,
+   schakelaar), fcq_check 0 fouten. TESTLIJST "7 dec (class-quest-kaartje rustig)", IDEEEN bovenaan. AFGELEID, niet gemeten:
+   10 s is genoeg voor de questlog in Forever na het inloggen (zo niet: een stap die later "landt" geeft nog één keer het kaartje).
+   NIET in deze opdracht (Sparring legt het eerst aan Rob voor): [MOET GEFIKST] SpecBand ForeverMacros.lua:933 + Hemorrhage-tekst
+   ForeverHowToPlay.lua:836.
+
 ## ▶▶▶ 6 dec (Bouwchat 06-12) — de stand
 
 SB. 🛏️ **Slaapzak-kaartje sprong ongevraagd in beeld — GEREPAREERD door Bouwchat 06-12 (5), wacht op test** (taak van
@@ -26,8 +45,8 @@ SB. 🛏️ **Slaapzak-kaartje sprong ongevraagd in beeld — GEREPAREERD door B
    QUEST_ACCEPTED/QUEST_TURNED_IN van een quest van die keten (via ns.WhenCalm; QUEST_ACCEPTED leest `arg2 or questID`
    zoals ResetRoutine). Al open = blijft volgen. Kop `FCQ_CARD_EXTRA_HEAD_FMT` (7 talen, door ons vertaald).
    `/mh classquest`: "extra switched on for this character: … (waarom)" + de kaartregel zegt waarom hij wegbleef.
-   Gemeld, NIET veranderd: de class-quest-kaartjes zelf komen wél ongevraagd op (login, zone, questlog-ververs), zo
-   ontworpen; Escape-dicht komt terug bij de volgende quest-update. Checks: fcq_check OK, luac OK, drift 3 oude, lint.
+   Gemeld, toen NIET veranderd: de class-quest-kaartjes zelf kwamen wél ongevraagd op (login, zone, questlog-ververs) —
+   ✅ 7 dec veranderd, zie CQ hierboven. Checks: fcq_check OK, luac OK, drift 3 oude, lint.
 
 SH. 🌩️ **Forever Shaman: Earth Shock vs Flame Shock in de class-teksten — GEBOUWD door Bouwchat 06-12 (5), wacht op test**
    (TESTLIJST "6 dec (shaman shocks)", IDEEEN bovenaan; `/reload`). Wat er nu staat (GEMETEN in de class_check-dump):
@@ -141,8 +160,8 @@ K. 🐞 **Discord (Samtat): Kor Gem bleef hangen — GEREPAREERD** (Rob: *"Kijk 
    fcqgem 5/5. AFGELEID (niet gemeten in QuestV2): 95036/1654 vragen de gems/het erts (onze eigen objectieven) → de
    zij-quest is daarna niet meer nodig. Het × bestaat WEL (GEMETEN door Sparring: ForeverClassQuests.lua ~4053-4058,
    `cqwClosedFor = f.stepId`), maar een gewone variabele, dus na /reload of inloggen komt de kaart terug (AFGELEID).
-   Samtat kan tot de update op × klikken (helpt tot de volgende /reload). OPEN, lage voorrang (Sparring: "alleen als jij
-   het nodig vindt"): × onthouden in ns.db per stap.
+   Samtat kan tot de update op × klikken (helpt tot de volgende /reload). ✅ 7 dec meegekomen met CQ: × (en Escape) wordt
+   nu per character in ns.db onthouden (fcqCardSeenChar), ook na /reload — wacht op test.
 M. ✉️ **Forever-post: envelopje GEBOUWD + getest; dorpsbussen GEBOUWD** — 37 rijen + Booty Bay live (ForeverCitySpots.lua,
    blok "Village mailboxes", uit ronde B hoofdstuk 8; 37 GEMETEN met grep). Niet erin: de 24 met één bron (Hyjal 2482,
    Zephras 2521, Riverglades 2548, Alterac 1416, Felwood alleen H, …). Ronde B: Hyjal-id 198 was FOUT (2482); Lakeshire

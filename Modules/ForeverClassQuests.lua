@@ -4160,8 +4160,8 @@ end
 -- dat we een extra venstertje krijgen wat we los kunnen plaatsen. Al dan niet met een aan- en uitknop in onze
 -- settings." → "Doe het nu maar."). Since 22 Nov 2026 a card (Rob via sparring: "b"): class icon and border in the
 -- class colour, the quest's own name, who, where, what the step is for, and Show the way.
--- It follows the step by itself; no step = hidden. Movable (place remembered), Shift+scroll = size; the cross hides it
--- until the step changes, Escape until the next quest update. Switch in Quiet helpers, on by default: ns.db.foreverCQWindow ~= false.
+-- It follows the step by itself; no step = hidden. Movable (place remembered), Shift+scroll = size; since 7 Dec 2026 it
+-- only comes UP for a new step (or Show the way), so the cross and Escape both hide it until the next step. Switch in Quiet helpers, on by default: ns.db.foreverCQWindow ~= false.
 -- Silence rule: /mh classquest prints whether it shows and why.
 --------------------------------------------------------------------------------
 local CQW_W, CQW_ICON, CQW_LEFT = 340, 40, 62
@@ -4172,6 +4172,36 @@ local cqwClosedFor -- the id of the step the player closed the window on
 -- you take or hand in one of its quests yourself (extraWake = why); never on login, a zone or a quest-log refresh. A
 -- card that is up already keeps following its steps.
 local extraWake
+-- 7 Dec 2026 (Rob on "the class quest cards quieter, like the sleeping bag": "Ja maar dat doen we morgen"): a class quest
+-- card only comes UP for a NEW step, one this character's card has not come up for (or quietly noted) before. Login, a
+-- loading screen, a zone or a quest-log refresh never bring it up; a card that is up keeps following its steps. The step
+-- it last came up for is kept per character (ns.db.fcqCardSeenChar[<player GUID>]), so the cross and Escape also hold
+-- after /reload. "Show the way" and switching the card on bring it up on purpose (cardWake = why).
+local cardWake
+local CARD_QUIET_S = 10 -- after a login or loading screen: steps are noted, the card stays down
+local cardQuietUntil, cardQuietCap = 0, 0
+
+local function CardSeenKey()
+	local legacy = tostring(UnitName and UnitName("player") or "?") .. "-" .. tostring(GetRealmName and GetRealmName() or "?")
+	return ns.ForeverCharKey and ns.ForeverCharKey("fcqCardSeen", legacy, nil, { copy = false }) or legacy
+end
+
+--- id given = remember it as this character's last card step; returns the remembered id (or nil)
+local function CardSeen(id)
+	if type(ns.db) ~= "table" then
+		return nil
+	end
+	local all = type(ns.db.fcqCardSeenChar) == "table" and ns.db.fcqCardSeenChar or nil
+	if id ~= nil then
+		if not all then
+			all = {}
+			ns.db.fcqCardSeenChar = all
+		end
+		all[CardSeenKey()] = id
+		return id
+	end
+	return all and all[CardSeenKey()] or nil
+end
 
 function ns.IsForeverCQWindowOn()
 	return not (type(ns.db) == "table" and ns.db.foreverCQWindow == false)
@@ -4187,6 +4217,7 @@ function ns.SetForeverCQWindow(on)
 	if on then
 		ns.db.foreverCQWindow = nil
 		cqwClosedFor = nil
+		cardWake = "you switched the card on"
 	else
 		ns.db.foreverCQWindow = false
 	end
@@ -4352,8 +4383,27 @@ CQWUpdate = function()
 				.. " take or hand in one of its quests yourself")
 		end
 	end
+	-- 7 Dec 2026: only a NEW step brings the card up (see cardWake above)
+	if not (cqw and cqw:IsShown()) and not extraWake and not cardWake then
+		local now = GetTime and GetTime() or 0
+		if now < cardQuietUntil then
+			CardSeen(d.id)
+			return CQWHide("just logged in or after a loading screen: this step noted quietly; the card comes with the next"
+				.. " step, or press Show the way")
+		end
+		if CardSeen() == d.id then
+			return CQWHide("its card came up for this step before (or it was noted at login); it comes with the next step,"
+				.. " or press Show the way")
+		end
+		if ns.IsCalm and ns.WhenCalm and not ns.IsCalm() then
+			ns.WhenCalm("classquest new step", CQWUpdate, "class quest card (new step)")
+			return CQWHide("a new step, in a fight or an instance: the card comes once you are out of both (/mh calm)")
+		end
+	end
 	extraWake = nil
+	cardWake = nil
 	cqwClosedFor = nil
+	CardSeen(d.id)
 	local f = CQWBuild()
 	f.extraKey = d.extra
 	-- The class name as the client says it; capitals only for plain ASCII (the small-caps font does the rest).
@@ -4401,6 +4451,13 @@ do
 		pcall(ev.RegisterEvent, ev, e)
 	end
 	ev:SetScript("OnEvent", function(_, event, questID, arg2)
+		-- 7 Dec 2026: a login or loading screen notes the step quietly; while the quest log is still filling in, a few
+		-- seconds more (never past 30 s), so a step that only settles late does not count as new
+		if event == "PLAYER_ENTERING_WORLD" and GetTime then
+			cardQuietUntil, cardQuietCap = GetTime() + CARD_QUIET_S, GetTime() + 30
+		elseif event == "QUEST_LOG_UPDATE" and GetTime and GetTime() < cardQuietUntil then
+			cardQuietUntil = math.min(math.max(cardQuietUntil, GetTime() + 3), cardQuietCap)
+		end
 		if event == "PLAYER_LEVEL_UP" and ns.IsCalm and ns.WhenCalm and not ns.IsCalm() then
 			ns._fcqLevelHold = true
 			ns.WhenCalm("classquest card", function()
@@ -4452,7 +4509,8 @@ do
 end
 
 function ns.ForeverCQWindowLine()
-	return ("small step window: %s (Quiet helpers); %s"):format(ns.IsForeverCQWindowOn() and "on" or "off", cqwWhy)
+	return ("small step window: %s (Quiet helpers); %s; last step it came up for: %s"):format(
+		ns.IsForeverCQWindowOn() and "on" or "off", cqwWhy, tostring(CardSeen() or "none yet"))
 end
 
 --- 6 Dec 2026 (the Extras page, Rob: "optie A"): "Help me with this" switches the extra on, shows its card and follows
@@ -4478,4 +4536,18 @@ function ns.ForeverExtraStart(key)
 		end
 	end
 	return false
+end
+
+--- 7 Dec 2026: "Show the way" (Do this now, the overview, /mh classquest go) also brings the card up on purpose: the
+--- one way to get it back for a step it already came up for. Wrapped here: it needs cardWake/cqwClosedFor from above.
+do
+	local GoPlain = ns.ForeverClassQuestGo
+	function ns.ForeverClassQuestGo()
+		local ok = GoPlain()
+		cqwClosedFor = nil
+		cardWake = "you pressed Show the way"
+		pcall(CQWUpdate)
+		cardWake = nil
+		return ok
+	end
 end

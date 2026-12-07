@@ -35,6 +35,21 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 7 dec (class-quest-kaartje rustig) — FOREVER: het class-quest-kaartje komt alleen nog bij een nieuwe stap (`/reload`)
+
+Rob, 6 dec in Sparring 06-12, letterlijk: *"Ja maar dat doen we morgen"*. Buiten het spel getest (scratch fcqquiet 16/16,
+fcq_check 0 fouten). NIET in het spel gezien. Het gaat om het kleine kaartje met je class-icoon (de class-quest-stap).
+- [ ] **Na `/reload` en na inloggen:** het kaartje komt NIET vanzelf in beeld, ook niet als het vóór de reload open
+  stond. `/mh classquest` zegt onderaan "small step window: … just logged in or after a loading screen: this step noted
+  quietly …".
+- [ ] **Andere zone, vliegen, dungeon in/uit, een quest van iets anders aannemen:** het kaartje komt niet.
+- [ ] **Een nieuwe stap** (class-quest aannemen, een doel afronden, inleveren, level-up met een nieuwe class-quest): het
+  kaartje komt. Gebeurt dat in een gevecht of dungeon, dan pas als je daaruit bent.
+- [ ] **Kaartje open en je loopt verder:** het blijft staan en volgt de stappen, zoals altijd.
+- [ ] **Kaartje dicht met Escape of het kruisje, daarna `/reload`:** het blijft weg tot de volgende stap.
+- [ ] **"Show the way"** (Doe dit nu of het overzicht): het kaartje komt meteen terug.
+- [ ] `/mh classquest` noemt onderaan ook "last step it came up for: …".
+
 ## 6 dec (slaapzak-kaartje) — FOREVER: het slaapzak-kaartje springt niet meer ongevraagd in beeld (`/reload`)
 
 Rob (level-14 Shaman), letterlijk: *"Ik krijg onverwachts deze meldingen tussendoor. Zie je dat ik eigenlijk niet precies
