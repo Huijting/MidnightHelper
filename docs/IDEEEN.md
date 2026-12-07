@@ -26,6 +26,25 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever: slaapzak-gids met vliegadvies en route-begeleiding (idee van Samtat, Discord #suggestions, 6 dec) — ✅ JA (uitzoeken) · VOORSTEL 7 dec, wacht op Robs keuze
+- Samtat (6 dec 13:59): *"it should advise use flight path instead of running, if you got fp's and it should escort saves
+  routes"* (+ *"use game ping to show where to go"*). Rob via Sparring 07-12, letterlijk: *"Ja, vliegadvies over slaapzak
+  uitzoeken en de route onthouden en begeleiden. Laten we dat toch maar gaan doen, want we doen geen leveling guide maar dit
+  zijn natuurlijk wel bijzondere dingen."*
+- GEMETEN in de code (Bouwchat 07-12): het meeste bestaat al en de slaapzak gebruikt het, omdat hij in de class-quest-motor
+  zit. (a) Reisplanner `ForeverTravel.lua` `Plan`: vliegen alleen náár punten die dit character kent (geleerd bij elke
+  vluchtkaart, `C_TaxiMap.GetAllTaxiNodes`; de wereldkaart-lijst is onbruikbaar, Forever noemt alles "discovered", GEMETEN
+  door Rob 26 nov), boten/zeppelins, Hearthstone, teleports. (b) Kaartje: regel "The way there: …" (`ForeverWayLine`).
+  (c) Routepaneel met genummerde stappen + gouden ring "MH: fly here" op de vluchtkaart (je klikt zelf; MH roept
+  TakeTaxiNode nooit aan). (d) Na "Help me with this" volgt de pijl de keten stap voor stap (`ForeverExtraStart` → follow).
+  Game ping: kan niet (SendMacroPing is protected).
+- Gaten: (1) een character dat nog nooit een vluchtkaart opende, heeft voor MH nul bekende vliegpunten, dus geen vliegadvies,
+  en dat zie je nergens; (2) je ziet niet hoe lang de keten nog is ("stap 3 van 6, daarna …").
+- Voorstel aan Rob: A = niets nieuw bouwen, alleen in het spel testen dat kaartje + routepaneel het vliegadvies geven;
+  B (advies) = A + op het slaapzak-kaartje "stap N van 6" en, als MH nog geen vliegpunten van je kent, de regel "Open één
+  keer een vluchtkaart, dan kan MH vliegen meetellen"; C = een eigen route-optimalisatie over alle punten: NIET doen, de
+  quests moeten toch op volgorde.
+
 ### Forever: verborgen talenten niet meetellen + Hemorrhage-getal weg (API-wachter 7 dec, REGIE r.107) — ✅ JA · GEBOUWD 7 dec, wacht op test
 - Rob via Sparring 07-12, op "moet de bouwchat dat fixen, ja of nee?", letterlijk: *"Op vraag twee en drie is het antwoord ja."*
 - GEBOUWD 7 dec (Bouwchat 07-12): `SpecBand` (ForeverMacros.lua) telt talenten buiten het raster niet meer mee (GEMETEN in

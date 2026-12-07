@@ -33,6 +33,11 @@ CQ. 🤫 **Forever: class-quest-kaartje rustiger, net als de slaapzak — GEBOUW
    10 s is genoeg voor de questlog in Forever na het inloggen (zo niet: een stap die later "landt" geeft nog één keer het kaartje).
    Commit 4143259.
 
+SV. ✈️ **Slaapzak: vliegadvies + route-begeleiding — VOORSTEL, wacht op Robs keuze A/B** (Samtat; Rob via Sparring 07-12:
+   *"Ja, vliegadvies over slaapzak uitzoeken en de route onthouden en begeleiden."*). Niets gebouwd. Het meeste bestaat al
+   (reisplanner, "The way there", routepaneel, ring op de vluchtkaart, pijl volgt de keten); gaten en opties staan in
+   IDEEEN bovenaan.
+
 RF. 🛠️ **Regie r.107 [MOET GEFIKST] — GEBOUWD door Bouwchat 07-12, wacht op test** (Rob via Sparring 07-12, letterlijk:
    *"Op vraag twee en drie is het antwoord ja."*).
    1. `SpecBand` (ForeverMacros.lua ~933): nodes buiten X 800-11100 / Y 1900-6000 tellen niet mee; de reden ("N hidden
