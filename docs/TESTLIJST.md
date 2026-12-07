@@ -35,6 +35,16 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 7 dec (regie-fixes) — FOREVER: verborgen talenten tellen niet mee + Hemorrhage zonder percentage (`/reload`)
+
+Rob via Sparring 07-12, letterlijk: *"Op vraag twee en drie is het antwoord ja."* Buiten het spel getest (scratch specband
+5/5). NIET in het spel gezien.
+- [ ] **Elke class, `/mh macros check`:** de regel "spec: …" noemt dezelfde richting als vóór de update (je eigen talenten zijn
+  niet veranderd). Alleen wie met een macro een verborgen talent kocht, ziet erachter "[… hidden talent(s) off the grid
+  not counted …]".
+- [ ] **Rogue, MH → Forever → Zo speel je → Subtlety, regel "30: Hemorrhage":** er staat "your Rupture and Garrote do
+  more damage to that enemy", zonder "15%". (Ook in het Nederlands: "meer schade op die vijand".)
+
 ## 7 dec (class-quest-kaartje rustig) — FOREVER: het class-quest-kaartje komt alleen nog bij een nieuwe stap (`/reload`)
 
 Rob, 6 dec in Sparring 06-12, letterlijk: *"Ja maar dat doen we morgen"*. Buiten het spel getest (scratch fcqquiet 16/16,

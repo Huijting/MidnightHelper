@@ -31,8 +31,26 @@ CQ. 🤫 **Forever: class-quest-kaartje rustiger, net als de slaapzak — GEBOUW
    Offline: scratch fcqquiet 16/16 (login, zone, questlog, nieuwe stap, Escape, /reload, Go, gevecht, laat-ladende log,
    schakelaar), fcq_check 0 fouten. TESTLIJST "7 dec (class-quest-kaartje rustig)", IDEEEN bovenaan. AFGELEID, niet gemeten:
    10 s is genoeg voor de questlog in Forever na het inloggen (zo niet: een stap die later "landt" geeft nog één keer het kaartje).
-   NIET in deze opdracht (Sparring legt het eerst aan Rob voor): [MOET GEFIKST] SpecBand ForeverMacros.lua:933 + Hemorrhage-tekst
-   ForeverHowToPlay.lua:836.
+   Commit 4143259.
+
+RF. 🛠️ **Regie r.107 [MOET GEFIKST] — GEBOUWD door Bouwchat 07-12, wacht op test** (Rob via Sparring 07-12, letterlijk:
+   *"Op vraag twee en drie is het antwoord ja."*).
+   1. `SpecBand` (ForeverMacros.lua ~933): nodes buiten X 800-11100 / Y 1900-6000 tellen niet mee; de reden ("N hidden
+      talent(s) off the grid not counted, M point(s) in them") komt in `/mh macros check` en ForeverDirection. GEMETEN (DB2 TraitNode
+      1.60.1.71309, scratch traitpos): 470 nodes in de 9 bomen; 467 in X 1020-10880 / Y 2120-5740; buiten het raster: Hunter
+      104982 (X 102800), Hunter 105003 (Y 39300), Priest 105865 (Y 21300). AFGELEID: posX/posY van C_Traits.GetNodeInfo =
+      de DB2-getallen (dat nam de band-code al aan). Zonder posY telt een node zoals vroeger. Scratch specband 5/5.
+      Niet aangeraakt: `Modules/SimcExport.lua:407-412` (zelfde vorm; exporteert een gekocht verborgen talent mee naar
+      Raidbots) — vraag voor Sparring.
+   2. Hemorrhage (ForeverHowToPlay.lua:836 + de/fr/es/esMX/pt/ru/nl, itIT valt terug op enUS): "15%" weg → "do more damage".
+      Ronde A (mh-research-a): Kaivax' Forever-post zegt 40% (was 15%); DB2 71309 (5 dec) nog 15% (SpellEffect 693309), geen
+      hotfix van 7 dec gevonden → live niet bevestigd. 35 Energy (SpellPower 181408), 1 cp (SpellEffect 693308), 15 s
+      (SpellDuration 8), level 30, Serrated Blades ervoor (TraitEdge 132628) GEMETEN. Ronde B (mh-research, Opus) op r. 824 +
+      836: alles KLOPT (ook "elk wapen, harder met dagger": SpellEquippedItems 173555; bonus-masker 0x100100 = Garrote +
+      Rupture; Preparation 10 min); "van voren" AFGELEID (geen Behind-vlag). Kaivax' post maakt niets anders onwaar. Open,
+      niet gebouwd: Boot Knife krijgt volgens de post ook "volgende finisher 10 Energy minder" (r. 836 onvolledig, niet
+      onwaar); r. 824 "levelen trager dan Combat" niet getoetst.
+   Checks: check_drift alleen de 3 oude. TESTLIJST "7 dec (regie-fixes)", IDEEEN bovenaan.
 
 ## ▶▶▶ 6 dec (Bouwchat 06-12) — de stand
 

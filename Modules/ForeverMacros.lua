@@ -952,23 +952,36 @@ local function SpecBand()
 			return nil, nil, "no config"
 		end
 		local p = { 0, 0, 0 }
+		local hidden, hiddenPts = 0, 0
 		for _, id in ipairs(C_Traits.GetTreeNodes(tree) or {}) do
 			local n = C_Traits.GetNodeInfo(cfg, id)
 			if n and type(n.posX) == "number" then
-				local b = n.posX < 4000 and 1 or (n.posX < 8000 and 2 or 3)
-				p[b] = p[b] + (n.ranksPurchased or 0)
+				-- 7 Dec 2026 (API watcher, Rob: "Op vraag twee en drie is het antwoord ja."): Forever still has hidden talents,
+				-- pushed far off the grid, and a macro can buy them. GEMETEN in DB2 TraitNode 1.60.1.71309: 467 of the 470
+				-- nodes of these 9 trees lie in X 1020-10880, Y 2120-5740; the 3 others are Hunter 104982 (X 102800),
+				-- Hunter 105003 (Y 39300) and Priest 105865 (Y 21300). Those do not count for a tree.
+				local y = type(n.posY) == "number" and n.posY or 4000
+				if n.posX < 800 or n.posX > 11100 or y < 1900 or y > 6000 then
+					hidden = hidden + 1
+					hiddenPts = hiddenPts + (n.ranksPurchased or 0)
+				else
+					local b = n.posX < 4000 and 1 or (n.posX < 8000 and 2 or 3)
+					p[b] = p[b] + (n.ranksPurchased or 0)
+				end
 			end
 		end
+		local note = hidden > 0 and ("%d hidden talent(s) off the grid not counted, %d point(s) in them"):format(hidden,
+			hiddenPts) or nil
 		local top = (p[1] >= p[2] and p[1] >= p[3]) and 1 or (p[2] >= p[3] and 2 or 3)
 		if p[top] == 0 then
-			return nil, p, "no points"
+			return nil, p, "no points" .. (note and ("; " .. note) or "")
 		end
 		for b = 1, 3 do
 			if b ~= top and p[b] == p[top] then
-				return nil, p, "tie"
+				return nil, p, "tie" .. (note and ("; " .. note) or "")
 			end
 		end
-		return top, p
+		return top, p, note
 	end)
 	if not ok then
 		return nil, nil, "error: " .. tostring(best)

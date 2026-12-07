@@ -26,6 +26,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever: verborgen talenten niet meetellen + Hemorrhage-getal weg (API-wachter 7 dec, REGIE r.107) — ✅ JA · GEBOUWD 7 dec, wacht op test
+- Rob via Sparring 07-12, op "moet de bouwchat dat fixen, ja of nee?", letterlijk: *"Op vraag twee en drie is het antwoord ja."*
+- GEBOUWD 7 dec (Bouwchat 07-12): `SpecBand` (ForeverMacros.lua) telt talenten buiten het raster niet meer mee (GEMETEN in
+  DB2 71309: 3 van 470 nodes, Hunter 104982 en 105003, Priest 105865). Hemorrhage (Rogue Subtlety, 30): "15%" weggehaald in
+  enUS + 7 vertalingen; Blizzard maakt het 40%, maar dat is niet bevestigd live. TESTLIJST "7 dec (regie-fixes)".
+
 ### Forever: class-quest-kaartje rustiger, net als de slaapzak (vraag van Rob, 6 dec) — ✅ JA · GEBOUWD 7 dec, wacht op test
 - Rob, 6 dec avond in Sparring 06-12, op het voorstel "class-quest-kaartjes rustiger maken zoals de slaapzak (niet bij
   login/zone/questlog-ververs, alleen bij een nieuwe stap)", letterlijk: *"Ja maar dat doen we morgen"*.
