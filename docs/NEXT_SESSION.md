@@ -44,7 +44,8 @@ SV. ✈️ **Slaapzak: vliegadvies + route-begeleiding — optie B GEBOUWD, wach
    Uitgezocht, NIET gebouwd (Rob kiest): zoekbalk vindt "sleeping bag" NIET (GEMETEN: Listed() false voor c.general;
    Extras-rij zoekt alleen in "Extras" + FOV_TIP_TAB_EXTRAS). Voorstel: in SearchRows (ForeverOverview.lua ~5423) per
    extra uit ns.ForeverExtrasList één rij (label = clientnaam, zoekwoorden "extra sleeping bag cozy bag rest camp"),
-   klik → Extras-pagina. ~15 regels, geen nieuwe teksten. Tassen/extra's: onderzoek A+B loopt.
+   klik → Extras-pagina. ~15 regels, geen nieuwe teksten. Tassen/extra's: onderzoek A+B KLAAR, lijst + advies in IDEEEN
+   bovenaan ("grotere tassen"), wacht op Robs keuze.
 
 RF. 🛠️ **Regie r.107 [MOET GEFIKST] — GEBOUWD door Bouwchat 07-12, wacht op test** (Rob via Sparring 07-12, letterlijk:
    *"Op vraag twee en drie is het antwoord ja."*).

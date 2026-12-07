@@ -26,6 +26,23 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever Extras: grotere tassen en andere bijzondere beloningen (vraag van Rob, 7 dec) — UITGEZOCHT 7 dec, wacht op Robs keuze
+- Rob via Sparring 07-12, letterlijk: *"Zijn er meer dingen die we in de extras kunnen stoppen, zoals grotere tassen die
+  mensen kunnen verdienen? Want dat is een van die dingen die toch best wel een pijnpunt zijn in Forever."*
+- Onderzoek A (mh-research-a) + B (mh-research, Opus): `C:\Users\RobHu\Tools\verhuizing\extras_tassen_{A,B}_2026-12-07.md`.
+  MH had hier nog niets over (alleen het tas-vol-venster). Uitkomst na B (GEMETEN tenzij gezegd):
+  1. **Hyjal Postal Satchel** (260307, 18 vakjes) + Hyjal Postal Clasp: 93197 (Sebelia, Mount Hyjal 70.8,51.4) → 93406
+     (yeti-post bij Everlook) → 93269; level 56, beide facties, geen dungeon.
+  2. **Red Bag** (226697, 16 vakjes): 84135 → 84137 → 84138 → 84146; level 55, beide facties; zit wél in Forever (in
+     DB2-tabel Item, niet in ItemSparse); er zit een zwemtocht in.
+  3. **Gratis eerste mount** op level 40: per ras eigen quests (Human 97170 → 97045); rijles blijft 100g. Tauren-id niet
+     gevonden.
+  4. Lichter: Explorer's Knapsack (11324, 14 vakjes; 624 → 625 → 626, level 35, start op piratenschepen STV).
+  Niet als eerste helper (AFGELEID): Thawpelt Sack (Uldaman uitspelen), Demon Hide Sack (19-22 stappen, elite-slot),
+  Barkskin Satchel (reputatie Honored, Barkskin Burrow).
+- Advies: 1 en 2 als extra's op dezelfde manier als de slaapzak (opt-in, Extras → "Help me with this"); 3 daarna, eerst
+  de ids per ras meten. Nog in het spel te zien: yeti-plek 93406, zwemstap Red Bag, Tauren-mountquest.
+
 ### Forever: slaapzak-gids met vliegadvies en route-begeleiding (idee van Samtat, Discord #suggestions, 6 dec) — ✅ JA (B) · GEBOUWD 7 dec, wacht op test
 - Rob via Sparring 07-12, letterlijk: *"ik volg jouw advies met betrekking tot de slaapzak"* (= B). GEBOUWD (Bouwchat 07-12):
   slaapzak-kaartje "Quest N of 6" + "Talk to a flight master once …" zolang MH geen vliegpunten van dit character kent
