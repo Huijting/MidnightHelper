@@ -5332,6 +5332,10 @@ local CITY_WORDS = {
 	-- 28 Nov 2026 (Craftsman's Writs).
 	writs = "writ writs craftsman craftsmans order customer sealed journeyman expert artisan deliver trade",
 }
+-- Extra search words per extra (ForeverExtrasList key), on top of "extra optional" and its client name.
+local EXTRA_WORDS = {
+	sleepingbag = "sleeping bag cozy bag rest camp",
+}
 local SEARCH_TTL = 15 -- seconds: NavSearch asks on every keystroke; the lists change only with level, bags or a zone
 
 local function SearchRows()
@@ -5434,6 +5438,17 @@ local function SearchRows()
 					go()
 				end, "content", ((e.npc and (e.npc .. ", ") or "") .. (e.zone or "")) .. " · " .. wayWord, "quest")
 			end
+		end
+	end
+
+	-- Extras (7 Dec 2026, Rob via Sparring 07-12: "Ja dat mag gebouwd worden"): one row per optional thing, by the
+	-- client's own name; a hit opens the Extras page. A new extra comes along by itself ("extra optional"); its own words
+	-- go into EXTRA_WORDS.
+	if ns.ForeverExtrasList then
+		local okE, list = pcall(ns.ForeverExtrasList)
+		for _, e in ipairs(okE and type(list) == "table" and list or {}) do
+			row(e.title, "extra optional " .. (EXTRA_WORDS[e.key] or ""), page("extras"), "content",
+				ns:L("FOV_TAB_EXTRAS"), "tab")
 		end
 	end
 

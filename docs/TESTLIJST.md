@@ -35,6 +35,15 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 7 dec (zoekbalk extra's) — FOREVER: de zoekbalk vindt de slaapzak (`/reload`)
+
+Rob via Sparring 07-12, letterlijk: *"Ja dat mag gebouwd worden"*. Buiten het spel getest (scratch fovxsearch 4/4).
+NIET in het spel gezien. Open het Forever-overzicht (`/mh overview`) en typ in de zoekbalk bovenaan.
+- [ ] Typ **"sleeping bag"**: in de lijst staat "Cozy Sleeping Bag" met eronder "Extras".
+- [ ] Typ ook eens **"cozy"**, **"camp"** en **"extra"**: dezelfde regel komt.
+- [ ] Klik erop: het overzicht springt naar de pagina **Extras**, met de slaapzak erop.
+- [ ] **Andere taal (bv. Duits):** de regel heet zoals jouw client de slaapzak noemt; Engelse woorden als "sleeping bag" vinden hem ook.
+
 ## 7 dec (slaapzak B) — FOREVER: slaapzak-kaartje zegt "Quest N of 6" en vraagt om een flight master (`/reload`)
 
 Idee van Samtat; Rob via Sparring 07-12, letterlijk: *"ik volg jouw advies met betrekking tot de slaapzak"* (= optie B).

@@ -41,10 +41,12 @@ SV. ✈️ **Slaapzak: vliegadvies + route-begeleiding — optie B GEBOUWD, wach
    ForeverTravel.lua) 0 is. 2 teksten in enUS/nlNL + ForeverClassQuests_{de,es,fr,pt,ru}.lua (door ons vertaald; termen
    als FTRAVEL_FLY_FMT: Flugmeister, maître de vol, maestro de vuelo, mestre de voo, распорядитель полетов). Scratch
    fcqsbB 4/4, fcq_check 0 fouten. TESTLIJST "7 dec (slaapzak B)".
-   Uitgezocht, NIET gebouwd (Rob kiest): zoekbalk vindt "sleeping bag" NIET (GEMETEN: Listed() false voor c.general;
-   Extras-rij zoekt alleen in "Extras" + FOV_TIP_TAB_EXTRAS). Voorstel: in SearchRows (ForeverOverview.lua ~5423) per
-   extra uit ns.ForeverExtrasList één rij (label = clientnaam, zoekwoorden "extra sleeping bag cozy bag rest camp"),
-   klik → Extras-pagina. ~15 regels, geen nieuwe teksten. Tassen/extra's: onderzoek A+B KLAAR, lijst + advies in IDEEEN
+   ✅ Zoekbalk vindt de extra's — GEBOUWD door Bouwchat 07-12 (2), wacht op test (Rob via Sparring 07-12, letterlijk:
+   *"Ja dat mag gebouwd worden"*). SearchRows (ForeverOverview.lua, blok "Extras" na de class quests): per extra uit
+   ns.ForeverExtrasList één rij, label = e.title (clientnaam), zoekwoorden "extra optional " .. EXTRA_WORDS[e.key]
+   (tabel boven SEARCH_TTL; sleepingbag = "sleeping bag cozy bag rest camp"), context FOV_TAB_EXTRAS, klik →
+   ShowForeverOverviewPage("extras"). Nieuwe extra = vanzelf mee; eigen woorden in EXTRA_WORDS. Geen nieuwe teksten.
+   Scratch fovxsearch 4/4 (96 rijen totaal), luac OK. TESTLIJST "7 dec (zoekbalk extra's)". Tassen/extra's: onderzoek A+B KLAAR, lijst + advies in IDEEEN
    bovenaan ("grotere tassen"), wacht op Robs keuze.
 
 RF. 🛠️ **Regie r.107 [MOET GEFIKST] — GEBOUWD door Bouwchat 07-12, wacht op test** (Rob via Sparring 07-12, letterlijk:

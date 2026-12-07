@@ -47,6 +47,10 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Rob via Sparring 07-12, letterlijk: *"ik volg jouw advies met betrekking tot de slaapzak"* (= B). GEBOUWD (Bouwchat 07-12):
   slaapzak-kaartje "Quest N of 6" + "Talk to a flight master once …" zolang MH geen vliegpunten van dit character kent
   (`ns.ForeverTaxiLearnedCount`). 7 talen (it valt terug op enUS). TESTLIJST "7 dec (slaapzak B)".
+- ✅ JA · GEBOUWD 7 dec (Bouwchat 07-12 (2)), wacht op test: **de zoekbalk vindt de extra's.** Rob via Sparring 07-12,
+  letterlijk: *"Ja dat mag gebouwd worden"*. `SearchRows` (ForeverOverview.lua) maakt per extra uit `ns.ForeverExtrasList`
+  één rij: label = de clientnaam, zoekwoorden "extra optional" + `EXTRA_WORDS[key]` (slaapzak: "sleeping bag cozy bag rest
+  camp"), klik → Extras-pagina. Een nieuwe extra komt vanzelf mee. Geen nieuwe teksten. TESTLIJST "7 dec (zoekbalk extra's)".
 - Samtat (6 dec 13:59): *"it should advise use flight path instead of running, if you got fp's and it should escort saves
   routes"* (+ *"use game ping to show where to go"*). Rob via Sparring 07-12, letterlijk: *"Ja, vliegadvies over slaapzak
   uitzoeken en de route onthouden en begeleiden. Laten we dat toch maar gaan doen, want we doen geen leveling guide maar dit
