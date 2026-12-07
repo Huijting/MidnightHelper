@@ -35,6 +35,20 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 7 dec (Extras-tab + kaartje) — FOREVER: Extras is een eigen tab; het kaartje van een extra toont de beloning groot (`/reload`)
+
+Rob via Sparring 07-12, letterlijk: *"Ja, de [Extras] krijgt een eigen tabblad"* en over het slaapzak-kaartje: *"bovenaan
+grooter gewoon staan dat dit dus voor de cozy bag is"*. Buiten het spel getest (fcqextras, fcqsbB, fcqquiet: 0 fouten).
+NIET in het spel gezien.
+- [ ] **`/mh overview`:** rechts staan nu de tabs Now · Your class · **Extras** · Find · … Extras staat NIET meer onder
+  Your class. Klik Extras: dezelfde pagina als eerst (slaapzak, tassen, eerste mount).
+- [ ] **Zoekbalk "sleeping bag" / "bag" / "mount":** klik → de Extras-tab gaat open. "Help me with this" werkt zoals eerst.
+- [ ] **Het kaartje van een extra** (na "Help me with this"): bovenaan klein "Quest 1 of 6 · <questnaam>", daaronder GROOT
+  de beloning ("Cozy Sleeping Bag", "Red Bag", …) met links het icoon van dat item (bij de eerste mount een paardje).
+  Het regeltje "For every class · reward: …" onderaan is weg.
+- [ ] **Een gewoon class-quest-kaartje:** onveranderd (class-icoon, "SHAMAN · LEVEL 19", questnaam groot).
+- [ ] **Oude indeling** (als je die nog gebruikt): 8 tabs naast elkaar passen in de rij.
+
 ## 7 dec (teksten na Robs test) — FOREVER: vliegzin, bootzin en de Knapsack-rol (`/reload`)
 
 Rob testte 7 dec in Forever (Shaman 19, Crossroads, nlNL); geen MH-fouten (*"We hebben geen foutmelding gehad"*), en

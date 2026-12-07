@@ -44,6 +44,9 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   controleronde A+B: `extras_teksten_controle_{A,B}_2026-12-07.md` (mount-keten en Red Bag-teksten daarna verbeterd).
   Bijvangst: het kaartje volgt nu de extra waarvoor je "Help me with this" drukte (`cardPrefer`). TESTLIJST "7 dec (tassen + eerste mount)".
 - Nog open (bewust niet gebouwd): Thawpelt Sack (Uldaman), Demon Hide Sack (19-22 stappen, elite), Barkskin Satchel (rep-grind).
+- ✅ JA · GEBOUWD 7 dec, wacht op test: Extras een **eigen tab** (Rob: *"Ja, de [Extras] krijgt een eigen tabblad"*) en het
+  kaartje van een extra met de **beloning groot + haar icoon** (Rob: *"bovenaan grooter … dat dit dus voor de cozy bag is"*).
+  TESTLIJST "7 dec (Extras-tab + kaartje)". Bewust niet: tip in Doe dit nu.
 - Rob via Sparring 07-12, letterlijk: *"Zijn er meer dingen die we in de extras kunnen stoppen, zoals grotere tassen die
   mensen kunnen verdienen? Want dat is een van die dingen die toch best wel een pijnpunt zijn in Forever."*
 - Onderzoek A (mh-research-a) + B (mh-research, Opus): `C:\Users\RobHu\Tools\verhuizing\extras_tassen_{A,B}_2026-12-07.md`.

@@ -2209,6 +2209,8 @@ do
 		end
 		CHAINS.ALL[#CHAINS.ALL + 1] = { key = "firstmount", general = true, optIn = true, low = true, always = true,
 			nameKey = "FCQ_MOUNT_NAME", extraBody = "FCQ_MOUNT_BODY", level = 40, faction = faction,
+			-- the card's icon (no reward item: you pick one of three or four); a stock riding icon
+			icon = "Interface\\Icons\\Ability_Mount_RidingHorse",
 			races = { [race] = true }, doneAny = MOUNT_GROUP,
 			bodyArgs = function(c, H)
 				return c.level, H.Zone(trainer.m)
@@ -3873,15 +3875,29 @@ local function CardData()
 	-- 7 Dec 2026 (Samtat's idea; Rob via Sparring: "ik volg jouw advies met betrekking tot de slaapzak" = option B): an
 	-- extra's card says which quest of the chain this is, and asks to open a flight map once when MH knows none of this
 	-- character's flight points yet (then the way line can only count walking, boats and teleports).
+	-- 7 Dec 2026 (Rob on the sleeping bag card: "bovenaan grooter gewoon staan dat dit dus voor de cozy bag is … Dus dat
+	-- plaatje moet fysiek iets anders"): an extra's card leads with its reward (big, with the reward's icon); the quest
+	-- and "Quest N of M" go small above it; the "reward: …" line at the bottom is gone.
+	local stepLine, reward, rewardIcon
 	if c.optIn then
 		for i, e in ipairs(c.quests) do
 			if e.q == s.q or e.alt == s.q then
-				note = ns:L("FCQ_CARD_STEP_FMT"):format(i, #c.quests) .. "\n" .. note
+				stepLine = ns:L("FCQ_CARD_STEP_FMT"):format(i, #c.quests)
 				break
 			end
 		end
+		reward = ChainName(c)
+		rewardIcon = c.icon
+		if c.nameItem then
+			local getIcon = (C_Item and C_Item.GetItemIconByID) or GetItemIcon
+			if getIcon then
+				local ok, tex = pcall(getIcon, c.nameItem)
+				rewardIcon = ok and tex or rewardIcon
+			end
+		end
+		note = ""
 		if ns.ForeverTaxiLearnedCount and ns.ForeverTaxiLearnedCount() == 0 then
-			note = note .. "\n" .. ns:L("FCQ_CARD_OPEN_TAXI")
+			note = ns:L("FCQ_CARD_OPEN_TAXI")
 		end
 	end
 	local at = p and (p.static or p)
@@ -3897,6 +3913,7 @@ local function CardData()
 		note = note,
 		item = s.item, need = s.need,
 		extra = c.optIn and c.key or nil, -- 6 Dec 2026: an opt-in extra (its own head; comes up only when asked)
+		stepLine = stepLine, reward = reward, rewardIcon = rewardIcon,
 	}
 end
 
@@ -4538,7 +4555,8 @@ local function CQWBuild()
 	f.icon:SetSize(CQW_ICON, CQW_ICON)
 	f.icon:SetPoint("TOPLEFT", 12, -12)
 	if token then
-		f.icon:SetTexture("Interface\\Icons\\ClassIcon_" .. token:sub(1, 1) .. token:sub(2):lower())
+		f.classIcon = "Interface\\Icons\\ClassIcon_" .. token:sub(1, 1) .. token:sub(2):lower()
+		f.icon:SetTexture(f.classIcon)
 	end
 	local width = CQW_W - CQW_LEFT - 12
 	local function line(role, size, color, w)
@@ -4693,8 +4711,15 @@ CQWUpdate = function()
 	if not head:gsub("·", ""):find("[\128-\255]") then
 		head = head:upper()
 	end
+	local title = d.title
+	-- 7 Dec 2026: an extra leads with its reward and its icon; the quest name and "Quest N of M" sit small above it
+	if d.extra and d.reward then
+		head = (d.stepLine and (d.stepLine .. " · ") or "") .. (d.title or "")
+		title = d.reward
+	end
+	f.icon:SetTexture(d.extra and d.rewardIcon or f.classIcon)
 	f.head:SetText(head)
-	f.title:SetText(d.title)
+	f.title:SetText(title)
 	f.who:SetText(d.who)
 	f.item, f.need = d.item, d.need
 	f.whoHover:EnableMouse(d.item ~= nil) -- only then: elsewhere the card stays draggable

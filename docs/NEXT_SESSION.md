@@ -24,6 +24,21 @@ alleen vergelijken, GPL), Zygor (`Guides-Forever`, `Data-Forever\QuestDBData.lua
 "NIET GEMETEN" zeggen. Snel: een scratch-script dat `os.walk` over `_forever_\Interface\AddOns` doet en per id een stukje
 context print (zo vond ik op 7 dec in één run: Tauren-gever, 97446, de exclusieve mount-groep, Sebastians tweede bron).
 
+ET. 🗂️ **Extras eigen tab + kaartje van een extra — GEBOUWD door Bouwchat 07-12 (2), wacht op test** (Rob via
+   Sparring 07-12, letterlijk: *"Ja, de [Extras] krijgt een eigen tabblad, en ik volg jouw advies waar je hem neerzet"*; en
+   *"bovenaan grooter gewoon staan dat dit dus voor de cozy bag is"*). ForeverOverview.lua: TABS Now · Your class ·
+   **Extras** · Find …; weg uit GROUPS.class; TAB_SLOTS 7 → 8 (layout D: 96 + 8×46 + 4×30 = 584 van 600 px, AFGELEID uit
+   de constanten, niet in het spel gezien). Optie C (tip in Doe dit nu), B en D bewust NIET (Rob 6 dec: Doe dit nu voelt
+   dan "verplicht"). Kaartje (ForeverClassQuests.lua CardData/CQWUpdate): voor `c.optIn` → head = "Quest N of M ·
+   <questnaam>", title = beloning (ChainName), icoon = `C_Item.GetItemIconByID(nameItem)` of `c.icon` (mount:
+   Ability_Mount_RidingHorse, ook gebruikt in ForeverKeyExtras.lua); de note houdt alleen "open a flight map". Gewone
+   kaartjes: class-icoon terug via `f.classIcon`. Tests fcqextras/fcqsbB/fcqquiet 0 fouten.
+   Checker-uitzoekwerk (Sparring vroeg): de 7 zachte C6-FOUT (Rogue 12x4 lvl 27 met Priest-macro's) kwamen NIET terug:
+   `run class_check --keep` op dezelfde bestanden = 0 FOUT (GEMETEN). Oorzaak AFGELEID: twee lint-runs tegelijk (de
+   stop-hook van Sparring en mijn eigen) schrijven hetzelfde `class_check_dump.txt` in de gamedata-cache; de M-regels
+   (macro's) hangen aan het laatst geschreven scherm, dus een gemengd bestand plakt Priest-macro's aan een Rogue-scherm.
+   Fix-idee (niet gebouwd): een dumpnaam per run (pid) in class_check.py.
+
 RT. 🧪 **Robs test 7 dec (Shaman 19, Crossroads, nlNL) — 3 zinnen gerepareerd, wacht op test** (Sparring 07-12; bugs
    onder Robs eerdere ja). Afgevinkt in TESTLIJST: shaman-rij + 2 regels, class-quest-kaartje en slaapzak komen niet
    vanzelf; Midnight-herstart zonder fouten. Gerepareerd: (1) `ns.ArrowAtStepText` (NativeArrow.lua): `linkKind ==

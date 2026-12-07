@@ -42,7 +42,8 @@ local function Circle(parent, _, layerSub)
 end
 local W, H = 920, 520
 -- Header: title row, then a row of tabs (room for 7: plan step 1), then the line and the content.
-local TAB_Y, LINE_Y, TOP_Y, TAB_SLOTS = -50, -82, -96, 7
+-- 7 Dec 2026: 8 slots (Extras became a tab). Layout D's column: 96 + 8 x 46 + 4 sub-tabs x 30 = 584 of 600 px.
+local TAB_Y, LINE_Y, TOP_Y, TAB_SLOTS = -50, -82, -96, 8
 local LEFT_W = 176
 -- 20 Nov 2026, layout D (Rob via sparring: "Ik ga toch voor d", then "Ja" to the plan with an old/new switch): the tabs
 -- as a column of tall buttons on the RIGHT (idea from CharacterScape; no code of it: no licence found), the window
@@ -227,6 +228,9 @@ end
 local TABS = {
 	{ key = "FOV_TAB_NOW", tip = "FOV_TIP_TAB_NOW", page = "now" },
 	{ key = "FOV_TAB_CLASS", tip = "FOV_TIP_TAB_CLASS", group = "class" },
+	-- 7 Dec 2026 (Rob via Sparring 07-12: "Ja, de [Extras] krijgt een eigen tabblad, en ik volg jouw advies waar je hem
+	-- neerzet"): Extras was a page under Your class; he looked for it as a tab. Bags and a mount are not class things.
+	{ key = "FOV_TAB_EXTRAS", tip = "FOV_TIP_TAB_EXTRAS", page = "extras" },
 	{ key = "FOV_TAB_FIND", tip = "FOV_TIP_TAB_FIND", page = "find" },
 	{ key = "FOV_TAB_PROFS", tip = "FOV_TIP_TAB_PROFS", page = "profs" },
 	{ key = "FOV_TAB_DUNG", tip = "FOV_TIP_TAB_DUNG", page = "dungeons" },
@@ -239,9 +243,7 @@ local GROUPS = {
 		{ page = "play", key = "FOV_TAB_PLAY", tip = "FOV_TIP_TAB_PLAY" },
 		{ page = "cq", key = "FOV_TAB_CQ", tip = "FOV_TIP_TAB_CQ" },
 		{ page = "camp", key = "FOV_TAB_CAMP", tip = "FOV_TIP_TAB_CAMP" },
-		-- 6 Dec 2026 (Rob via Sparring: "Ik kies voor optie A"): optional things like the Cozy Sleeping Bag, each with
-		-- what you get and what to do; nothing here is put in "Do this now".
-		{ page = "extras", key = "FOV_TAB_EXTRAS", tip = "FOV_TIP_TAB_EXTRAS" },
+		-- (6 Dec 2026, "optie A": Extras sat here; since 7 Dec it is a tab of its own, see TABS)
 	},
 	chars = {
 		{ page = "chars", key = "FCHARS_TITLE", tip = "FOV_TIP_SUB_CHARS" },
