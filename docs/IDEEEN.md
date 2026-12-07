@@ -26,6 +26,17 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever "Doe dit nu": een aantrekknop met eigen icoon i.p.v. de aantrektekst (idee van Rob, 7 dec) — IDEE, nog niet bouwen
+- Rob via Sparring 07-12, letterlijk: *"Het is niks om uit te voeren maar we kunnen misschien wel vast met Comfy UI een mooi
+  icoontje maken, waarbij we in plaats van de aantrektekst een mooie aantrekknop kunnen maken."*
+- Icoon gekozen, Rob letterlijk: *"ik kies 1.2 zet die maar vast"* = borstplaat met groene pijl, in
+  `Downloads\MH_iconen_wear_proef\gekozen\` (ComfyUI 07-12, seed-reeks 71202601-605).
+- GEMETEN in de code (Bouwchat 07-12 (2)): er is nu al een tekstknop: `FWEAR_BTN` "Wear it" en `FWEAR_SKIP` "Not this one"
+  (`ForeverWear.lua:179/198`, in de rij van `ForeverOverview.lua:109`; een tas zegt "Put it on / Swap" via
+  `ns.ForeverWearLabel`). Het idee = die tekstknop een icoonknop maken.
+- Open: (1) aantrekken met een knop werkt waarschijnlijk alleen buiten een gevecht — AFGELEID, eerst meten. (2) Rob dacht
+  aan meer icoonknoppen in Doe dit nu (open, train, repair, sell, show the way) — niet besloten.
+
 ### Forever Extras: grotere tassen en andere bijzondere beloningen (vraag van Rob, 7 dec) — ✅ JA ("Alles bouwen") · GEBOUWD 7 dec, wacht op test
 - Rob via Sparring 07-12, letterlijk: *"Alles bouwen"*. GEBOUWD (Bouwchat 07-12 (2)): Explorer's Knapsack, Red Bag, Hyjal
   Postal Satchel en de gratis eerste mount (alle 9 rassen; Tauren later op 7 dec, gever Harb Clawhoof gevonden in Spoken)
