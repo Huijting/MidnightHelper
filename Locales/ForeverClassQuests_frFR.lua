@@ -672,6 +672,8 @@ for k, v in pairs({
 	FCQWIN_SW_DESC = "Une carte que tu peux déplacer, avec ton étape de quête de classe : la quête, qui voir et où, et un bouton pour le chemin. Elle suit l'étape toute seule et disparaît quand il n'y en a pas. Si tu la fermes, elle revient à l'étape suivante.",
 	FCQ_WIN_TITLE = "Quête de classe",
 	FCQ_CARD_GET_FMT = "Prends-la auprès de %s",
+	FCQ_CARD_PICKUP_FMT = "Ramasse ici %s ; en l'utilisant, tu lances la quête",
+	FCQ_PICKUP_FMT = "ramasse %s, %s ; en l'utilisant, tu lances la quête.",
 	FCQ_CARD_NOTE = "Réservée à ta classe · te mène à ton maître de classe",
 	FCQ_CARD_SPELL_FMT = "Réservée à ta classe · t'apprend %s",
 	FCQ_CARD_FOR_FMT = "Réservée à ta classe · pour : %s",
@@ -1907,6 +1909,9 @@ for k, v in pairs({
 	FCITY_SUB_TRANSPORT = "Chaque bateau, zeppelin, le Tram des profondeurs et chaque portail de ton côté et les neutres, nommés d'après leur destination. Le plus proche d'abord. « Montrer le chemin » t'emmène à l'arrêt.",
 	FCITY_SUB_FLIGHT = "Les maîtres de vol de ton côté et les neutres. Le plus proche d'abord. Parle une fois à l'un d'eux pour apprendre ce point de vol ; ensuite tu peux y voler depuis n'importe quel autre point connu du même continent.",
 	FTRAVEL_FEATHERMOON = "Bastion de Pennelune",
+	-- AreaTable 392 / 35 frFR (7 Dec 2026)
+	FTRAVEL_RATCHET = "Cabestan",
+	FTRAVEL_BOOTYBAY = "Baie-du-Butin",
 	FTRAVEL_NOTE_ORG = "Hors d'Orgrimmar : sors par la porte principale (sud) puis tourne à gauche (est) et monte jusqu'à la tour. Côté sud : Fossoyeuse. Côté nord : Grom'gol.",
 	FTRAVEL_NOTE_UC = "Prends un ascenseur jusqu'aux ruines et sors vers le nord. La tour se dresse sur la colline au bord de la route de Brill. Côté ouest : Orgrimmar. Côté est : Grom'gol.",
 	-- Thunder Bluff, Île de Zéphras = AreaTable 1638 / UiMap 2521 (70959, measured).

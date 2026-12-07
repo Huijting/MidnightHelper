@@ -35,6 +35,16 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 7 dec (teksten na Robs test) — FOREVER: vliegzin, bootzin en de Knapsack-rol (`/reload`)
+
+Rob testte 7 dec in Forever (Shaman 19, Crossroads, nlNL); geen MH-fouten (*"We hebben geen foutmelding gehad"*), en
+Midnight na een volledige herstart: *"dat werkte zonder problemen, geen foutmeldingen."* Drie zinnen lazen raar; zo nu:
+- [ ] **Bij een flight master met de pijl** (midden in beeld): "Je staat bij de flight master: vlieg naar Ratchet, The
+  Barrens. Na de landing wijst de pijl verder." (niet meer "loop erdoor").
+- [ ] **Knapsack-kaartje, "Zo kom je er":** "… dan de boot naar Booty Bay, vanuit Ratchet." (niet meer "naar Stranglethorn
+  Vale in The Barrens"). Elke boot/tram/portal-regel zegt nu "…, vanuit <plek>".
+- [ ] **Knapsack stap 1:** "Pak hier Cortello's Riddle op; als je die gebruikt, begint de quest" (niet meer "Haal hem bij").
+
 ## 7 dec (tassen + eerste mount) — FOREVER: drie tassen en de gratis eerste mount als Extras (`/reload`)
 
 Rob via Sparring 07-12, letterlijk: *"Alles bouwen"*. Buiten het spel getest (scratch fcqextras 0 fouten over 10
@@ -94,7 +104,8 @@ Rob via Sparring 07-12, letterlijk: *"Op vraag twee en drie is het antwoord ja."
 
 Rob, 6 dec in Sparring 06-12, letterlijk: *"Ja maar dat doen we morgen"*. Buiten het spel getest (scratch fcqquiet 16/16,
 fcq_check 0 fouten). NIET in het spel gezien. Het gaat om het kleine kaartje met je class-icoon (de class-quest-stap).
-- [ ] **Na `/reload` en na inloggen:** het kaartje komt NIET vanzelf in beeld, ook niet als het vóór de reload open
+- [x] *(Rob, 7 dec, Shaman 19 in Crossroads, via Sparring: "Er komt geen Class Quest-kaartje vanzelf in beeld op dit
+  moment.")* **Na `/reload` en na inloggen:** het kaartje komt NIET vanzelf in beeld, ook niet als het vóór de reload open
   stond. `/mh classquest` zegt onderaan "small step window: … just logged in or after a loading screen: this step noted
   quietly …".
 - [ ] **Andere zone, vliegen, dungeon in/uit, een quest van iets anders aannemen:** het kaartje komt niet.
@@ -110,10 +121,10 @@ fcq_check 0 fouten). NIET in het spel gezien. Het gaat om het kleine kaartje met
 Rob (level-14 Shaman), letterlijk: *"Ik krijg onverwachts deze meldingen tussendoor. Zie je dat ik eigenlijk niet precies
 weet wanneer die kwam, maar ineens stond hij weer in beeld."* Oorzaak (Sparring GEMETEN in de SavedVariables): het
 "aan"-vinkje gold voor je hele account. Buiten het spel: fcq_check OK, luac OK. NIET in het spel gezien.
-- [ ] **Na `/reload` op een character waar je niets met de slaapzak deed:** het kaartje komt NIET. `/mh classquest` zegt
+- [x] *(Rob, 7 dec: "Ik zie ook geen slaapzak meer in beeld komen.")* **Na `/reload` op een character waar je niets met de slaapzak deed:** het kaartje komt NIET. `/mh classquest` zegt
   bij Cozy Sleeping Bag "extra switched on for this character: false (…)" en onderaan "small step window: … an extra
   (sleepingbag): its card only comes up after Help me with this …".
-- [ ] **Inloggen, andere zone, quest aannemen van iets anders:** het slaapzak-kaartje komt niet uit zichzelf.
+- [x] *(Rob, 7 dec, zelfde zin)* **Inloggen, andere zone, quest aannemen van iets anders:** het slaapzak-kaartje komt niet uit zichzelf.
 - [ ] **Overzicht → Your class → Extras → "Help me with this":** nu komt het kaartje wel. Bovenaan staat "EXTRA · FROM
   LEVEL 14" (niet meer "SHAMAN · LEVEL 14").
 - [ ] **Zelf een quest van de slaapzak aannemen of inleveren:** het kaartje komt (in een gevecht of dungeon pas daarna).
@@ -126,8 +137,9 @@ weet wanneer die kwam, maar ineens stond hij weer in beeld."* Oorzaak (Sparring 
 Rob via Sparring, letterlijk: *"Ik heb meer het idee dat Earth Shock een interrupt meer is dan iets wat je erop doet"*, en
 op het voorstel: *"ja"*. Buiten het spel gezien in de class_check-dump (level 18 Enhancement). NIET in het spel gezien.
 Waar: MH → Forever → "Wat druk je in", met je Shaman (Enhancement), level 10 of hoger.
-- [ ] **Rij "1 vijand":** Searing Totem (4) → Lightning Bolt (1) → Flame Shock (2). Earth Shock (E) staat er NIET meer in.
-- [ ] **Direct onder die rij** (niet weggevouwen) twee regels: "Enemy will die within 12 seconds, or is it already
+- [x] *(Rob, 7 dec, Shaman 19: screenshot toont deze rij; Sparring: "Klopt.")* **Rij "1 vijand":** Searing Totem (4) →
+  Lightning Bolt (1) → Flame Shock (2). Earth Shock (E) staat er NIET meer in.
+- [x] *(zelfde screenshot)* **Direct onder die rij** (niet weggevouwen) twee regels: "Enemy will die within 12 seconds, or is it already
   burning? Earth Shock (**E**) instead of Flame Shock." en "Enemy that casts spells? Use no shock until it starts a spell, then Earth Shock (**E**)
   stops it. All shocks share one cooldown."
 - [ ] De oude regel "In a group? Flame Shock (2) one time, Earth Shock the next: take turns." is WEG.

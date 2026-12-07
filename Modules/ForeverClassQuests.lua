@@ -2060,7 +2060,9 @@ end
 -- Bloodsail on the ships: Sea Dog 1565 and Elder Magus 1653 level 44-45, captains 46-48 (WH).
 do
 	local KS = {
-		riddle = { npc = "Cortello's Riddle", obj = 2554, m = 1434, x = 30.64, y = 90.17, tip = "FCQ_KS_TIP_SHIPS" },
+		-- pickup: you pick the scroll up here (it starts the quest); nobody gives it to you
+		riddle = { npc = "Cortello's Riddle", obj = 2554, m = 1434, x = 30.64, y = 90.17, tip = "FCQ_KS_TIP_SHIPS",
+			pickup = true },
 		soggy = { npc = "A Soggy Scroll", obj = 2553, m = 1435, x = 22.86, y = 48.19, tip = "FCQ_KS_TIP_BRIDGE" },
 		musty = { npc = "Musty Scroll", obj = 2555, m = 1445, x = 31.10, y = 66.15, tip = "FCQ_KS_TIP_CAVE" },
 		treasure = { npc = "Cortello's Treasure", obj = 2556, m = 1425, x = 80.81, y = 46.81, tip = "FCQ_KS_TIP_FALLS" },
@@ -3646,7 +3648,7 @@ end
 local function StepWhat(s)
 	local p = s.place
 	if s.kind == "get" then
-		return ns:L("FCQ_GET_FMT"):format(NpcName(p), Where(p))
+		return ns:L(p and p.pickup and "FCQ_PICKUP_FMT" or "FCQ_GET_FMT"):format(NpcName(p), Where(p))
 	elseif s.kind == "use" then
 		local name
 		if C_Item and C_Item.GetItemNameByID then
@@ -3830,7 +3832,9 @@ local function CardData()
 	end
 	local p, who = s.place, nil
 	if s.kind == "get" then
-		who = ns:L("FCQ_CARD_GET_FMT"):format(NpcName(p))
+		-- 7 Dec 2026 (Rob: "Haal hem bij Cortello's Riddle" while the scroll itself has that name): a place where you
+		-- pick up the item that starts the quest says so
+		who = ns:L(p and p.pickup and "FCQ_CARD_PICKUP_FMT" or "FCQ_CARD_GET_FMT"):format(NpcName(p))
 	elseif s.kind == "turn" then
 		who = ns:L("FOV_CQ_TURN_FMT"):format(NpcName(p))
 	elseif s.kind == "use" then

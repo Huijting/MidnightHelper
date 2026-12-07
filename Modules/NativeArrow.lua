@@ -168,6 +168,11 @@ end
 local RIDE_KINDS = { boat = true, zeppelin = true, tram = true, sky = true, loop = true }
 function ns.ArrowAtStepText(step, name)
 	local kind = step and step.linkKind
+	-- 7 Dec 2026 (Rob at a Forever flight master: "Begrijp ik dat ik dan door hele bedden door moet lopen?"): a flight is
+	-- taken, not walked through. Its own sentence, with where to fly (client name of the flight point).
+	if kind == "flight" and step.flyTo then
+		return ns:L("ARROW_AT_FLIGHT_FMT"):format(step.flyTo)
+	end
 	local sentence = false
 	local hubKey = step and type(step.source) == "string" and step.source:match("^MOUNTRUN_HUBS%.(.+)$")
 	if hubKey then

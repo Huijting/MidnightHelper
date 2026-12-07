@@ -697,6 +697,8 @@ for k, v in pairs({
 	FCQWIN_SW_DESC = "Una tarjeta que puedes mover, con tu paso de misión de clase: la misión, a quién ver y dónde, y un botón para el camino. Sigue el paso sola y se oculta cuando no hay ninguno. Si la cierras, vuelve con el paso siguiente.",
 	FCQ_WIN_TITLE = "Misión de clase",
 	FCQ_CARD_GET_FMT = "Acéptala de %s",
+	FCQ_CARD_PICKUP_FMT = "Recoge aquí %s; al usarlo empieza la misión",
+	FCQ_PICKUP_FMT = "recoge %s, %s; al usarlo empieza la misión.",
 	FCQ_CARD_NOTE = "Solo para tu clase · te lleva a tu instructor",
 	FCQ_CARD_SPELL_FMT = "Solo para tu clase · te enseña %s",
 	FCQ_CARD_FOR_FMT = "Solo para tu clase · para: %s",
@@ -2666,6 +2668,9 @@ for k, v in pairs({
 	FCITY_SUB_TRANSPORT = "Cada barco, zepelín, el Tranvía Subterráneo y cada portal de tu bando y los neutrales, con el nombre de su destino. El más cercano primero. «Mostrar el camino» te lleva a la parada.",
 	FCITY_SUB_FLIGHT = "Los maestros de vuelo de tu bando y los neutrales. El más cercano primero. Habla una vez con uno para aprender ese punto de vuelo; después puedes volar allí desde cualquier otro punto que conozcas del mismo continente.",
 	FTRAVEL_FEATHERMOON = "Bastión Plumaluna",
+	-- AreaTable 392 / 35 esES = esMX (7 Dec 2026)
+	FTRAVEL_RATCHET = "Trinquete",
+	FTRAVEL_BOOTYBAY = "Bahía del Botín",
 	FTRAVEL_NOTE_ORG = "Fuera de Orgrimmar: sal por la puerta principal (sur) y gira a la izquierda (este), sube hasta la torre. Lado sur: Entrañas. Lado norte: Grom'gol.",
 	FTRAVEL_NOTE_UC = "Sube en un ascensor hasta las ruinas y sal hacia el norte. La torre está en la colina junto al camino a Rémol. Lado oeste: Orgrimmar. Lado este: Grom'gol.",
 	-- Cima del Trueno, Isla de Zephras = AreaTable 1638 / UiMap 2521 (70959, measured; esMX: Isla Zephras, see esMX file).

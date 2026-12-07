@@ -24,6 +24,16 @@ alleen vergelijken, GPL), Zygor (`Guides-Forever`, `Data-Forever\QuestDBData.lua
 "NIET GEMETEN" zeggen. Snel: een scratch-script dat `os.walk` over `_forever_\Interface\AddOns` doet en per id een stukje
 context print (zo vond ik op 7 dec in één run: Tauren-gever, 97446, de exclusieve mount-groep, Sebastians tweede bron).
 
+RT. 🧪 **Robs test 7 dec (Shaman 19, Crossroads, nlNL) — 3 zinnen gerepareerd, wacht op test** (Sparring 07-12; bugs
+   onder Robs eerdere ja). Afgevinkt in TESTLIJST: shaman-rij + 2 regels, class-quest-kaartje en slaapzak komen niet
+   vanzelf; Midnight-herstart zonder fouten. Gerepareerd: (1) `ns.ArrowAtStepText` (NativeArrow.lua): `linkKind ==
+   "flight"` → nieuw `ARROW_AT_FLIGHT_FMT` ("fly to %s … where you land") i.p.v. "go through". (2) `FTRAVEL_IN_FMT` enUS
+   "%s, from %s" (nl "vanuit", es "desde", pt "saindo de", ru "отправление:"; de "ab"/fr "depuis" bleven) + vertrek-haven
+   bij naam: step `fromName` = link.aName/bName; N1 kreeg `FTRAVEL_RATCHET`/`FTRAVEL_BOOTYBAY` (AreaTable 392/35, GEMETEN
+   per taal; ⚠️ gamedata `--locale` wil de VOLLEDIGE code, `frFR`; `fr`/`de` geven stil Engels). (3) Plek met `pickup =
+   true` (Knapsack-rol) → `FCQ_CARD_PICKUP_FMT`/`FCQ_PICKUP_FMT`. Slaapzak heeft dit patroon niet (daar geeft een object
+   de quest). Open (Rob kiest): Extras beter vindbaar — opties in het bericht aan Sparring.
+
 XT. 🐂 **Tauren-mount + twijfels — GEBOUWD door Bouwchat 07-12 (2), wacht op test** (Sparring 07-12, onder Robs
    "Alles bouwen"). GEMETEN in lokale addons: 97204 Kar 3690 → Harb Clawhoof 3685 (Polestar Quests.lua ender 3685); 96982
    Harb → Harb (Spoken questlog_npc_lookups + quest_id_lookups "Harb Clawhoof" = 96982; Polestar hetzelfde), doelen Grey

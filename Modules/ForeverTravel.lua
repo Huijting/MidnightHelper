@@ -57,7 +57,9 @@ local LINKS = {
 	{ id = "A6", kind = "tram", side = "A", a = { MAP.STORMWIND, 69.31, 30.56 }, b = { MAP.IRONFORGE, 76.58, 51.14 } },
 	{ id = "H1", kind = "zeppelin", side = "H", a = { MAP.DUROTAR, 50.98, 13.91 }, b = { MAP.TIRISFAL, 60.64, 58.93 } }, -- 302
 	{ id = "H2", kind = "zeppelin", side = "H", a = { MAP.DUROTAR, 50.47, 12.69 }, b = { MAP.STV, 31.17, 30.45 } }, -- 285
-	{ id = "N1", kind = "boat", a = { MAP.BARRENS, 63.80, 38.75 }, b = { MAP.STV, 25.67, 73.08 } }, -- 241
+	-- 7 Dec 2026: the ports by name (AreaTable 392 Ratchet, 35 Booty Bay; client names per language, GEMETEN 71309)
+	{ id = "N1", kind = "boat", a = { MAP.BARRENS, 63.80, 38.75 }, b = { MAP.STV, 25.67, 73.08 }, -- 241
+		aName = "FTRAVEL_RATCHET", bName = "FTRAVEL_BOOTYBAY" },
 	{ id = "N2", kind = "boat", a = { MAP.TANARIS, 68.58, 22.99 }, b = { MAP.RIVERGLADES, 80.60, 54.61 } }, -- 11391
 	{ id = "S1", kind = "sky", side = "A", a = { MAP.ZEPHRAS, 65.84, 83.81 }, b = { MAP.ALTERAC, 12.83, 51.17 }, bName = "FTRAVEL_DALARAN" }, -- 11398
 	{ id = "S2", kind = "sky", side = "H", a = { MAP.ZEPHRAS, 57.78, 81.01 }, b = { MAP.MULGORE, 34.33, 26.05 } }, -- 11457
@@ -1334,7 +1336,8 @@ local function Plan(tmap, tx, ty)
 					-- 21 Nov 2026: the platform's master (two zeppelins at one tower), and how close counts as "you are
 					-- at it" (half the way to the nearest other stop on that map, at most 2 map-%).
 					local fromEnd = (c.edge.toEnd == "b") and "a" or "b"
-					local m = MASTERS[(c.edge.link.id or "") .. fromEnd]
+					st.fromName = c.edge.link[fromEnd .. "Name"] -- 7 Dec 2026: a named port says where you board
+						local m = MASTERS[(c.edge.link.id or "") .. fromEnd]
 					if m then
 						st.x, st.y = m.x, m.y
 						st.label = st.label .. " " .. PlatformText(m)
@@ -1418,7 +1421,7 @@ function ns.ForeverTravelStepText(s)
 	elseif s.kind == "travel" and s.flyTo then
 		return ns:L("FTRAVEL_FLY_IN_FMT"):format(MapName(s.mapID), s.flyTo)
 	elseif s.kind == "travel" then
-		return ns:L("FTRAVEL_IN_FMT"):format(s.label, MapName(s.mapID))
+		return ns:L("FTRAVEL_IN_FMT"):format(s.label, s.fromName and ns:L(s.fromName) or MapName(s.mapID))
 	end
 	return nil
 end

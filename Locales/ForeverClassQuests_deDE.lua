@@ -656,6 +656,8 @@ for k, v in pairs({
 	FCQWIN_SW_DESC = "Eine Karte, die du verschieben kannst, mit deinem aktuellen Klassenquest-Schritt: die Quest, bei wem und wo, und ein Knopf für den Weg. Sie folgt dem Schritt von selbst und verschwindet, wenn es keinen gibt. Schließt du sie, kommt sie beim nächsten Schritt zurück.",
 	FCQ_WIN_TITLE = "Klassenquest",
 	FCQ_CARD_GET_FMT = "Hol sie bei %s",
+	FCQ_CARD_PICKUP_FMT = "Heb hier %s auf; wenn du es benutzt, beginnt die Quest",
+	FCQ_PICKUP_FMT = "heb %s auf, %s; wenn du es benutzt, beginnt die Quest.",
 	FCQ_CARD_NOTE = "Nur für deine Klasse · führt dich zu deinem Lehrer",
 	FCQ_CARD_SPELL_FMT = "Nur für deine Klasse · bringt dir %s bei",
 	FCQ_CARD_FOR_FMT = "Nur für deine Klasse · für: %s",
@@ -1917,6 +1919,9 @@ for k, v in pairs({
 	FCITY_SUB_TRANSPORT = "Jedes Schiff, jeder Zeppelin, die Tiefenbahn und jedes Portal deiner Seite und die neutralen, benannt nach ihrem Ziel. Das nächste zuerst. „Zeig den Weg“ bringt dich zur Haltestelle.",
 	FCITY_SUB_FLIGHT = "Die Flugmeister deiner Seite und die neutralen. Der nächste zuerst. Sprich einmal mit einem, um diesen Flugpunkt zu lernen; danach kannst du von jedem anderen bekannten Punkt auf demselben Kontinent dorthin fliegen.",
 	FTRAVEL_FEATHERMOON = "Festung Feathermoon",
+	-- AreaTable 392 / 35 deDE (7 Dec 2026)
+	FTRAVEL_RATCHET = "Ratchet",
+	FTRAVEL_BOOTYBAY = "Booty Bay",
 	FTRAVEL_NOTE_ORG = "Außerhalb von Orgrimmar: geh durch das Haupttor (Süden) und dann nach links (Osten), hinauf zum Turm. Südseite: Undercity. Nordseite: Grom'gol.",
 	FTRAVEL_NOTE_UC = "Nimm einen Aufzug hinauf zu den Ruinen und geh nach Norden hinaus. Der Turm steht auf dem Hügel an der Straße nach Brill. Westseite: Orgrimmar. Ostseite: Grom'gol.",
 	-- Thunder Bluff, Insel Zephras = AreaTable 1638 / UiMap 2521 (70959, measured). The flight master by role, not by name.

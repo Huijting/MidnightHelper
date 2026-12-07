@@ -661,6 +661,8 @@ for k, v in pairs({
 	FCQWIN_SW_DESC = "Um cartão que você pode mover, com a sua etapa de missão de classe: a missão, com quem falar e onde, e um botão para o caminho. Ele segue a etapa sozinho e some quando não há nenhuma. Se você fechar, ele volta na próxima etapa.",
 	FCQ_WIN_TITLE = "Missão de classe",
 	FCQ_CARD_GET_FMT = "Pegue com %s",
+	FCQ_CARD_PICKUP_FMT = "Pegue %s aqui; ao usar, a missão começa",
+	FCQ_PICKUP_FMT = "pegue %s, %s; ao usar, a missão começa.",
 	FCQ_CARD_NOTE = "Só para a sua classe · leva você ao seu treinador",
 	FCQ_CARD_SPELL_FMT = "Só para a sua classe · ensina %s",
 	FCQ_CARD_FOR_FMT = "Só para a sua classe · para: %s",
@@ -2619,6 +2621,9 @@ for k, v in pairs({
 	FCITY_SUB_TRANSPORT = "Cada barco, zepelim, o Metrô Correfundo e cada portal da sua facção e os neutros, com o nome do destino. O mais próximo primeiro. \"Ir até lá\" leva você até a parada.",
 	FCITY_SUB_FLIGHT = "Os mestres de voo da sua facção e os neutros. O mais próximo primeiro. Fale uma vez com um para aprender esse ponto de voo; depois você pode voar até lá de qualquer outro ponto que conheça no mesmo continente.",
 	FTRAVEL_FEATHERMOON = "Domínio de Plumaluna",
+	-- AreaTable 392 / 35 ptBR (7 Dec 2026)
+	FTRAVEL_RATCHET = "Vila Catraca",
+	FTRAVEL_BOOTYBAY = "Angra do Butim",
 	FTRAVEL_NOTE_ORG = "Fora de Orgrimmar: saia pelo portão principal (sul) e vire à esquerda (leste), subindo até a torre. Lado sul: Cidade Baixa. Lado norte: Grom'gol.",
 	FTRAVEL_NOTE_UC = "Pegue um elevador até as ruínas e saia para o norte. A torre fica na colina perto da estrada para Montalvo. Lado oeste: Orgrimmar. Lado leste: Grom'gol.",
 	-- Penhasco do Trovão, Ilha de Zefras = AreaTable 1638 / UiMap 2521 (70959, measured).
