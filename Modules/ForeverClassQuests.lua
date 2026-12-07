@@ -2121,7 +2121,9 @@ do
 	local RB = {
 		mech = { npc = "Half-Buried Mech", obj = 456682, m = 1446, x = 59.2, y = 91.5 },
 		hatch = { npc = "Access Hatch", obj = 456685, m = 1446, x = 59.2, y = 91.5 },
-		sebastian = { npc = "Sebastian Jurgens", id = 228956, m = 1446, x = 59.2, y = 99.6, tip = "FCQ_RB_TIP_SWIM" },
+		-- 7 Dec 2026 (second look, local addons): Zephras 55.3, 95.5 and Polestar's NPC data (compared only) agree; Icy
+		-- Veins DB and one WH comment say 59.2, 99.6. Two against one: 55.3, 95.5.
+		sebastian = { npc = "Sebastian Jurgens", id = 228956, m = 1446, x = 55.3, y = 95.5, tip = "FCQ_RB_TIP_SWIM" },
 		nami = { npc = "Nami", id = 228216, m = 1452, x = 61.2, y = 37.0 },
 		bag = { npc = "Red Bag", obj = 457056, m = 1428, x = 53.0, y = 24.5, tip = "FCQ_RB_TIP_CAMP" },
 	}
@@ -2131,8 +2133,11 @@ do
 			bodyArgs = function(c, H)
 				return H.Chain(c), c.level, H.Zone(1446), H.Zone(1452), H.Zone(1428)
 			end,
-			unsure = { "Sebastian Jurgens (oil rig) has no spawn on Wowhead: 59.2, 99.6 from Icy Veins DB and a comment;"
-				.. " Zephras says 55.3, 95.5. Wowhead's item page still said 'unconfirmed' for the Red Bag itself" },
+			unsure = { "Sebastian Jurgens (oil rig) has no spawn on Wowhead: the arrow uses 55.3, 95.5 (Zephras, Polestar"
+				.. " agrees); Icy Veins DB and one comment say 59.2, 99.6",
+				"the Red Bag as the reward: WH News and Icy Veins say so; Polestar lists no reward item for 84146 and the"
+				.. " quest text only says you find the bag on the table (Nami offers a book). Wowhead's item page still said"
+				.. " 'unconfirmed'" },
 			quests = {
 				{ q = 84135, from = RB.mech, to = RB.hatch },
 				{ q = 84137, from = RB.hatch, to = RB.sebastian },
@@ -2147,12 +2152,14 @@ end
 -- Warcraft Tavern, tassen_B row 3; Zygor's discountgold(…, 1000000)) and "Your First <mount>" (look at the mounts
 -- standing there, objectives /1-/4, then pick one). Givers, places and objective indexes: Zygor (Alliance file for
 -- Human, Dwarf, Gnome, Night Elf, Skyborne; Horde file for Orc, Troll, Undead); NPC names WH Forever tooltips. UiMap DB2
--- 71309. Race limits: Zygor's "only if <race>" (no DB2 table found). Tauren: 97204 at Kar Stormsinger is known, but who
--- gives 96982 is NOT measured (Zygor's block is a copy of the Orc one) → no Tauren chain; /mh classquest says why.
-local MOUNT_NOT_SHOWN = {
-	Tauren = "first mount: not shown for Tauren yet: who gives quest 96982 (Your First Riding Kodo) is not measured"
-		.. " (Harb Clawhoof or Kar Stormsinger?); Zygor's Tauren block is a copy of the Orc one",
-}
+-- 71309. Race limits: Zygor's "only if <race>" (no DB2 table found). Tauren (7 Dec 2026, Sparring 07-12 found it in the
+-- local addons): 97204 Kar Stormsinger 3690 → hand in at Harb Clawhoof 3685, who gives and takes 96982 (Spoken
+-- questlog_npc_lookups + quest_id_lookups "Harb Clawhoof" = 96982; Polestar the same, compared only; Zygor's Tauren block
+-- is a copy of the Orc one). Objectives Grey /1, Brown /2, White /3 (WH quest tooltip order; Polestar the same). Harb:
+-- WH spawn 46.6, 62.0; Kar and the kodos: Zygor. 97446 at Tylana Clawhoof (Stonetalon) is the same quest elsewhere.
+-- Every "Your First …" quest is in one group of which a character can do only one (Polestar, compared only): doneAny.
+local MOUNT_NOT_SHOWN = {} -- race → why a race gets no first-mount chain (said in /mh classquest); none left
+local MOUNT_GROUP = { 95511, 96982, 96989, 96994, 96996, 96997, 97017, 97045, 97046, 97171, 97446, 98166, 99326 }
 do
 	local function M(m, npc, id, x, y)
 		return { npc = npc, id = id, m = m, x = x, y = y }
@@ -2183,6 +2190,9 @@ do
 		{ "Scourge", "Horde", 97203, M(1420, "Velma Warnam", 4773, 60.09, 52.56), 96997,
 			M(1420, "Zachariah Post", 4731, 59.87, 52.68),
 			{ Spot(1420, 60.00, 52.70), Spot(1420, 59.84, 52.50), Spot(1420, 59.90, 52.86), Spot(1420, 59.92, 52.34) } },
+		{ "Tauren", "Horde", 97204, M(1412, "Kar Stormsinger", 3690, 46.77, 61.98), 96982,
+			M(1412, "Harb Clawhoof", 3685, 46.6, 62.0),
+			{ Spot(1412, 46.88, 62.05), Spot(1412, 46.81, 62.05), Spot(1412, 46.94, 62.00) } },
 	}
 	-- Skyborne: Genn Fairweather 265756 does all of it, for both factions (Zephras Isle).
 	local genn = M(2521, "Genn Fairweather", 265756, 53.83, 81.33)
@@ -2197,11 +2207,14 @@ do
 		end
 		CHAINS.ALL[#CHAINS.ALL + 1] = { key = "firstmount", general = true, optIn = true, low = true, always = true,
 			nameKey = "FCQ_MOUNT_NAME", extraBody = "FCQ_MOUNT_BODY", level = 40, faction = faction,
-			races = { [race] = true },
+			races = { [race] = true }, doneAny = MOUNT_GROUP,
 			bodyArgs = function(c, H)
 				return c.level, H.Zone(trainer.m)
 			end,
-			unsure = { "the race limit comes from Zygor only; req level 40 is measured for 4 of the 16 quests" },
+			unsure = { "the race limit comes from Zygor only; req level 40 is measured for 4 of the 16 quests; the 100 gold"
+				.. " comes from Zygor's gold check and guides (the quest text says only 'for a fee'), not measured in game",
+				race == "Tauren" and "Tylana Clawhoof in Stonetalon gives the same kodo quest (97446); MH points at Harb"
+				.. " Clawhoof next to the trainer; either one counts" or nil },
 			quests = {
 				-- handed in at the mount seller next to the trainer (controleronde B: QuestieDB; Skyborne: Genn both)
 				{ q = learnQ, from = trainer, objs = { O(trainer, "FCQ_OBJ_MOUNT_LEARN", 1) }, to = giver },
@@ -2795,6 +2808,8 @@ local NPC_NAMES = {
 	[7952] = { ruRU = "Зьольнир" },
 	[4773] = { ptBR = "Vilma Warnam", ruRU = "Вельма Варнам" },
 	[4731] = { esES = "Zacarías Posta", ptBR = "Zacarias Pústulo", ruRU = "Захария Пост" },
+	[3690] = { esES = "Kar Tormensón", esMX = "Kar Tormensón", ptBR = "Kar Tormenta Cantante", ruRU = "Кар Певец Бури" },
+	[3685] = { esES = "Harb Faucegarra", esMX = "Harb Garrapezuña", ptBR = "Harb Casco Afiado", ruRU = "Харб Острое Копыто" },
 	[265756] = { frFR = "Genn Beautemps", esES = "Genn Buentiempo", esMX = "Genn Buentiempo", ptBR = "Genn Bontempo", ruRU = "Генн Чистое Небо" },
 	[259023] = { deDE = "Veyric Thunderhame", frFR = "Veyric Hametonne", esES = "Veyric Tronador", esMX = "Veyric Horcatrueno", ptBR = "Veyric Tonitrular", ruRU = "Вейрик Громоцеп" },
 }
@@ -3281,6 +3296,13 @@ local function StepRaw(c)
 		return nil, ("not needed any more: quest %d of the main chain is done"):format(c.doneAfter)
 	end
 	-- doneItem (6 Dec 2026, Cozy Sleeping Bag): the reward is in your bags = done, also when the quest flags say nothing
+	-- doneAny (7 Dec 2026, the first mount): quests of which a character can do only one (Polestar exclusive group,
+	-- compared only); one of them done = this chain is done too, wherever it was done.
+	for _, dq in ipairs(c.doneAny or {}) do
+		if Done(dq) then
+			return nil, ("done: quest %d is done (only one of this group per character)"):format(dq)
+		end
+	end
 	if c.doneItem and HaveItem(c.doneItem) then
 		return nil, ("done: item %d is in your bags"):format(c.doneItem)
 	end

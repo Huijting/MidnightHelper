@@ -28,7 +28,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ### Forever Extras: grotere tassen en andere bijzondere beloningen (vraag van Rob, 7 dec) — ✅ JA ("Alles bouwen") · GEBOUWD 7 dec, wacht op test
 - Rob via Sparring 07-12, letterlijk: *"Alles bouwen"*. GEBOUWD (Bouwchat 07-12 (2)): Explorer's Knapsack, Red Bag, Hyjal
-  Postal Satchel en de gratis eerste mount (8 rassen; Tauren NIET: gever van 96982 niet gemeten, `/mh classquest` zegt het)
+  Postal Satchel en de gratis eerste mount (alle 9 rassen; Tauren later op 7 dec, gever Harb Clawhoof gevonden in Spoken)
   als opt-in extra's in `ForeverClassQuests.lua` (CHAINS.ALL, `BothFactions`). Data: `Tools\verhuizing\extras_data_*_2026-12-07.md`;
   controleronde A+B: `extras_teksten_controle_{A,B}_2026-12-07.md` (mount-keten en Red Bag-teksten daarna verbeterd).
   Bijvangst: het kaartje volgt nu de extra waarvoor je "Help me with this" drukte (`cardPrefer`). TESTLIJST "7 dec (tassen + eerste mount)".

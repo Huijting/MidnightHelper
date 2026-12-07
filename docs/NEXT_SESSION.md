@@ -17,13 +17,33 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 7 dec (Bouwchat 07-12 (2)) — de stand
 
+🔴 **WERKREGEL (Sparring 07-12, op Robs vraag *"Zijn alle vragen eerst goed onderzocht in de addons en online?"*): bij elk
+"niet te meten" eerst ALLE lokale addons van `_forever_` grepen** — Spoken (`SpokenQuests*\generated\*_lookups.lua`,
+`text_table.lua`: gever/inleveraar/questtekst), Polestar (`Polestar_QuestDB\Quests.lua` + `Npcs.lua`, `Polestar_Codex`:
+alleen vergelijken, GPL), Zygor (`Guides-Forever`, `Data-Forever\QuestDBData.lua`, `Chains.lua`), QuestieDB. Pas daarna
+"NIET GEMETEN" zeggen. Snel: een scratch-script dat `os.walk` over `_forever_\Interface\AddOns` doet en per id een stukje
+context print (zo vond ik op 7 dec in één run: Tauren-gever, 97446, de exclusieve mount-groep, Sebastians tweede bron).
+
+XT. 🐂 **Tauren-mount + twijfels — GEBOUWD door Bouwchat 07-12 (2), wacht op test** (Sparring 07-12, onder Robs
+   "Alles bouwen"). GEMETEN in lokale addons: 97204 Kar 3690 → Harb Clawhoof 3685 (Polestar Quests.lua ender 3685); 96982
+   Harb → Harb (Spoken questlog_npc_lookups + quest_id_lookups "Harb Clawhoof" = 96982; Polestar hetzelfde), doelen Grey
+   267226 /1, Brown 267227 /2, White 267216 /3 (Polestar + WH-volgorde). 97446 = dezelfde kodo-quest bij Tylana Clawhoof
+   269152, Stonetalon 46.0, 59.9 (Spoken + Polestar). Alle "Your First …"-quests (13 id's) zijn één exclusieve groep
+   (Polestar): nieuw `c.doneAny` in Step → één ervan af = mount klaar (ook 97171/98166/99326, de andere Human-paarden).
+   `MOUNT_NOT_SHOWN` is nu leeg (mechaniek blijft). Twijfels: (a) Sebastian: Polestar Npcs 55.3, 95.5 = Zephras → pijl
+   verplaatst van 59.2, 99.6 naar 55.3, 95.5 (twee tegen één, Icy Veins + één reactie). (b) Red Bag als beloning: NIET
+   lokaal te bewijzen; Polestar heeft geen beloning voor 84146, de questtekst (Spoken) zegt alleen dat je de tas op de tafel
+   vindt; WH News en Icy Veins zeggen Red Bag 226697 (NIET 10959, dat is de Demon Hide Sack). Open → Rob in het spel.
+   (c) Rijprijs: Spoken-questtekst zegt alleen "for a fee"; Zygor discountgold(…,1000000) = 100g; gidsen 100/90g. In-game
+   prijs open → Rob. Alles staat in `/mh classquest` (NOT SURE). Checks: fcqextras 0 fouten (incl. Tauren, 97446, 97171),
+   fcq_check 0 fouten.
+
 XB. 🎒 **Forever Extras: drie tassen + gratis eerste mount — GEBOUWD door Bouwchat 07-12 (2), wacht op test** (Rob via
    Sparring 07-12, letterlijk: *"Alles bouwen"*). `ForeverClassQuests.lua`, na de slaapzak: `BothFactions(make)` zet een
    keten voor beide facties in CHAINS.ALL. Keys `knapsack` (11324; 624 → 626, start item 4056 uit object 2554 op de STV-
    schepen, `e.item`), `hyjalsatchel` (260307 + Clasp 260308; 93197 → 93406 met objs idx 1 → 93269), `redbag` (226697;
    84135 → 84146), `firstmount` (per ras via `races`, 8 rassen incl. Skyborne beide facties; leer-quest objs idx 1 bij de
-   trainer, inleveren bij de mount-verkoper; mount-quest 3-4 "look"-doelen). Tauren bewust weg (`MOUNT_NOT_SHOWN`, in
-   `/mh classquest`). Nieuw in de motor: `c.bodyArgs(c, H)` voor eigen Extras-teksten, `c.unsure` (lijst "NOT SURE" in
+   trainer, inleveren bij de mount-verkoper; mount-quest 3-4 "look"-doelen). Tauren eerst weg, ✅ later toegevoegd (XT). Nieuw in de motor: `c.bodyArgs(c, H)` voor eigen Extras-teksten, `c.unsure` (lijst "NOT SURE" in
    /mh classquest, ook de slaapzak-regel nu zo), `cardPrefer` (kaartje volgt de extra van "Help me with this"; Show the way
    in Do this now zet het terug; te zien in de kaartregel van /mh classquest). NPC/OBJ-namen per taal: 25 nieuwe regels
    (WH-tooltips). Zoekwoorden: EXTRA_WORDS in ForeverOverview.lua. Teksten: 15 keys enUS + nlNL, de/fr/es/pt/ru door

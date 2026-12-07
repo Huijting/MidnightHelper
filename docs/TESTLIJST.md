@@ -42,7 +42,10 @@ ras/factie-combinaties, fcq_check 0 fouten, oude tests slaapzak 4/4 en kaartje 1
 Open `/mh overview` → Extras.
 - [ ] Op de Extras-pagina staan (naast de slaapzak): **Explorer's Knapsack**, **Red Bag**, **Hyjal Postal Satchel** en
   **Your first mount (free)**, elk met een uitleg en de knop "Help me with this". Te laag level: "Possible from level N."
-- [ ] **Tauren:** geen "Your first mount". `/mh classquest` zegt bovenaan waarom (wie de Kodo-quest geeft, is niet gemeten).
+- [ ] **Tauren (later op 7 dec toegevoegd):** "Your first mount" staat er wel. Rijles bij Kar Stormsinger (Mulgore), inleveren
+  bij Harb Clawhoof ernaast, dan de drie kodo's bekijken. Wie de kodo al bij Tylana Clawhoof in Stonetalon haalde: "Done".
+- [ ] **Al eerder een eerste mount gehaald** (ook ergens anders, bv. de Black Stallion in Wetlands): op Extras "Done: you have it."
+- [ ] **Red Bag, meet:** staat de pijl bij Sebastian Jurgens nu goed (55.3, 95.5 in Tanaris)?
 - [ ] **Help me with this terwijl er een class quest openstaat:** het kaartje toont de tas/mount ("Quest 1 of 3"), niet de
   class quest. "Show the way" in Do this now zet het kaartje terug op de class quest. (Ook gerepareerd voor de slaapzak.)
 - [ ] **Knapsack (vanaf 35):** pijl naar het middelste piratenschip in Stranglethorn; onder op het kaartje "inside a pirate
@@ -51,7 +54,7 @@ Open `/mh overview` → Extras.
 - [ ] **Hyjal Satchel (vanaf 56):** Sebelia in Mount Hyjal ("inside the building") → Innkeeper Vizzie in Everlook → de yeti's
   ten oosten van Everlook ("the quest text says north") → terug. **Meet:** staat de pijl goed bij Sebelia en de yeti's?
 - [ ] **Red Bag (vanaf 55):** Half-Buried Mech op het strand van Tanaris → zwemmen naar het booreiland. **Meet:** staat
-  Sebastian Jurgens echt rond 59.2, 99.6 (Tanaris)? Of rond 55.3, 95.5? Krijg je de Red Bag echt?
+  Sebastian Jurgens echt rond 55.3, 95.5 (Tanaris)? Of rond 59.2, 99.6? Krijg je de Red Bag echt?
 - [ ] **Eerste mount (vanaf 40):** stap 1 "Learn to ride here: 100 gold (90 gold at Honored)" bij de rij-trainer, inleveren
   bij de mount-verkoper ernaast, dan "Look at the mounts standing here". Klopt de prijs?
 - [ ] Na de laatste quest: vuurwerk, en op Extras "Done: you have it."

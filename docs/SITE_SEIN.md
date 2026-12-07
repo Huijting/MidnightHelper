@@ -34,7 +34,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 - Mag op de site: nee (nog niet getest, niet uit)
 - Speler ziet:    op de Extras-pagina staan nu ook Explorer's Knapsack (14 vakjes, vanaf 35), Red Bag (16, vanaf 55),
                   Hyjal Postal Satchel (18 + trinket, vanaf 56) en "Your first mount (free)" (vanaf 40, per ras,
-                  niet voor Tauren). "Help me with this" geeft kaartje + pijl per stap. De zoekbalk vindt ze.
+                  alle 9 rassen; Tauren sinds de tweede commit van 7 dec). "Help me with this" geeft kaartje + pijl per stap. De zoekbalk vindt ze.
 - Knoplabels:     FCQ_EXTRA_HELP, FCQ_EXTRA_GO (bestonden al); FCQ_MOUNT_NAME
 - Commando's:     /mh classquest (diagnose)
 - Spel:           Forever
