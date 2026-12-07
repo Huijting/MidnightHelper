@@ -5449,6 +5449,7 @@ ns._mhLocales.enUS = {
 	FENCH_TITLE = "Gear check: enchants",
 	FENCH_NONE = "no enchant",
 	FGEAR_LOSE_FMT = "You lose the enchant on what you wear: %s.",
+	FGEAR_ENCH_COST_FMT = "MH: not better: you would lose the enchant on what you wear: %s.",
 	FGEAR_SPELLS_LOST_FMT = "With this you can no longer use %s.",
 	FALT_FACQ_FMT = "%s (faction ?)",
 	FALT_OTHERFAC_FMT = " · other faction, can't mail: %s",

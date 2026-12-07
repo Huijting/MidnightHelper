@@ -35,6 +35,19 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 7 dec (gear-tip enchant) — FOREVER: grijze regel "not better: you would lose the enchant" (`/reload`; punt GT)
+
+Rob via Sparring 07-12, letterlijk: *"ja doe maar"*. Buiten het spel getest met Robs eigen getallen (scratch gt_test: 0
+fouten; de oude score -0.2 kwam exact terug). NIET in het spel gezien.
+- [ ] **Shaman 19, muis op Grizzly Jerkin of Spirit in je tas** (je draagt Burnt Leather Vest met de Light Armor Kit):
+  onder de tooltip een GRIJZE regel "MH: not better: you would lose the enchant on what you wear: <naam> (+8 Armor,
+  +1 Stamina)." De naam is wat MH voor enchant 15 vindt; klopt hij niet met je tooltip, zeg het.
+- [ ] **`/mh wear why`:** de regel van de Jerkin zegt nu "score -0.2 = main stats +0 + minor [...]; stamina -1, armor
+  +5 ... without that enchant it WOULD be better: ...". Eerst stond er "main -0.2, stamina +0".
+- [ ] **Geen ruis:** muis op een duidelijk slechter stuk (bv. Patched Leather Belt of Canvas Bracers): GEEN grijze
+  regel. Stuur de `/mh wear why`-regels van die twee mee: daar zie je nu waar hun "-1.52" uit bestaat.
+- [ ] **Doe dit nu:** de Jerkin komt NIET als upgrade ("Wear it"). Zelfde oordeel als de tooltip.
+
 ## 7 dec (Extras-tab + kaartje) — FOREVER: Extras is een eigen tab; het kaartje van een extra toont de beloning groot (`/reload`)
 
 Rob via Sparring 07-12, letterlijk: *"Ja, de [Extras] krijgt een eigen tabblad"* en over het slaapzak-kaartje: *"bovenaan

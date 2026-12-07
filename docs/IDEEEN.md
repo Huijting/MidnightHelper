@@ -26,6 +26,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever gear-tip: uitleg bij "net niet beter" door een enchant (vraag van Rob, 7 dec) — ✅ JA ("ja doe maar") · GEBOUWD 7 dec, wacht op test
+- Rob, Shaman 19: *"waarom geen advies voor deze ??"* (Grizzly Jerkin of Spirit tegen zijn vest met Light Armor Kit).
+- Gebouwd: grijze tooltipregel "MH: not better: you would lose the enchant on what you wear: …" en een eerlijker
+  `/mh wear why`-regel. Details: NEXT_SESSION punt GT. Test: TESTLIJST "7 dec (gear-tip enchant)".
+
 ### Forever "Doe dit nu": een aantrekknop met eigen icoon i.p.v. de aantrektekst (idee van Rob, 7 dec) — IDEE, nog niet bouwen
 - Rob via Sparring 07-12, letterlijk: *"Het is niks om uit te voeren maar we kunnen misschien wel vast met Comfy UI een mooi
   icoontje maken, waarbij we in plaats van de aantrektekst een mooie aantrekknop kunnen maken."*

@@ -17,8 +17,20 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 7 dec (Bouwchat 07-12 (2)) — de stand
 
-GT. 🦺 **OPEN — eerste klus voor de opvolger: Forever draag-advies zwijgt bij een upgrade** (Rob via Sparring 07-12,
-   letterlijk: *"ja doe maar"*; NIET begonnen, Bouwchat 07-12 (2) gaf het door wegens volle context). Aanleiding: Rob,
+GT. 🦺 **GEBOUWD door Bouwchat 07-12 (3), wacht op test — Forever draag-advies zwijgt bij een upgrade** (Rob via
+   Sparring 07-12, letterlijk: *"ja doe maar"*). Uitkomst B (GEMETEN in een Lua-test met Robs getallen, scratch gt_test,
+   score -0.2 exact terug): "main -0.2" was de HELE score (main stats + `minor` Stamina 0,3 / Armor 0,02 / Agility 0,2
+   per punt). Nieuw 71 armor = 1,42; gedragen 58 + 8 (kit) armor = 1,32 plus 1 Stamina = 0,3 → -0,2. Spirit telt niet
+   voor Enhancement. "stamina +0" was een fout in het why-regeltje: Stamina is `minor`, dus de tie-kolom is altijd 0.
+   Het OORDEEL klopt (netto +5 armor, -1 Stamina, +2 Spirit = bijna gelijk); Pawn/Polestar rekenen de kit AFGELEID niet
+   mee. Gebouwd A: `EnchantCost` (ForeverQuestHint.lua, na IsBetter): hetzelfde IsBetter-oordeel op het gedragen stuk
+   ZONDER de enchant(s) die je kwijtraakt; zegt dat "beter", dan 9e return van `ns.ForeverGearTipText` = grijze
+   tooltipregel `FGEAR_ENCH_COST_FMT` (8 talen: enUS/nl/ru + de/fr/es/pt/it in Translations2026, door ons vertaald) met
+   naam (`ns.ForeverEnchantName`) + stats ("+8 Armor, +1 Stamina", client-woorden). Gaat vóór de gele sidegrade-regel.
+   `/mh wear why` toont nu "score … = main stats … + minor [..]; stamina <echt>, … without that enchant it WOULD be
+   better: …". Doe dit nu/Wear it lezen alleen de 1e return: blijven stil (zelfde deur). Belt/Bracers "-1.52": niet te
+   meten zonder hun links; Rob stuurt de nieuwe why-regels (TESTLIJST). Testregel in TESTLIJST "7 dec (gear-tip enchant)".
+   Oude tekst van het punt: Aanleiding: Rob,
    Ima Shammydude, Shaman 19 Enhancement, Forever. In zijn tas Grizzly Jerkin of Spirit (71 armor, +4 Spirit, BoE); hij
    draagt Burnt Leather Vest (58 armor, +2 Spirit, enchant "Stamina +1 and Armor +8"). Pawn en Polestar: +38% tot +88%.
    MH zwijgt. Rob: *"waarom geen advies voor deze ??"* `/mh wear why`: "[Grizzly Jerkin of Spirit] (INVTYPE_CHEST, bag 0

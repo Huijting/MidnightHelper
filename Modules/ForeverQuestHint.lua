@@ -890,6 +890,57 @@ local function IsBetter(row)
 	return row.dsta > 0 or (row.dsta == 0 and row.darm > 0 and not curMinor.ARMOR)
 end
 
+--- 7 Dec 2026 (GT, Rob via Sparring 07-12: "ja doe maar"). Rob's Shaman 19 wore Burnt Leather Vest (58 armor, +2
+--- Spirit, enchant 15 = Armor +8, Stamina +1); Grizzly Jerkin of Spirit (71 armor, +4 Spirit) was "not better" and MH
+--- said nothing, while Pawn and Polestar said +38% to +88%. The kit decided it. When the SAME verdict on the worn piece
+--- without its enchant(s) says "better", the enchant you would lose is the reason: the grey line says so. Never for gear
+--- that is worse on its own (no noise). Returns the enchant names (client name, else the stats) or nil.
+local function EnchantCost(row, main, stamTie)
+	local lost = Lost(row)
+	if #lost == 0 or not (row.worn and row.worn.stats) then
+		return nil
+	end
+	local bare = {}
+	for k, v in pairs(row.worn.stats) do
+		bare[k] = v
+	end
+	bare.ench = nil
+	local names = {}
+	for _, en in ipairs(lost) do
+		local es = (ns.FOREVER_ENCH_STATS and ns.FOREVER_ENCH_STATS[en.id]) or {}
+		local parts = {}
+		for _, k in ipairs({ "ARMOR", "STRENGTH", "AGILITY", "STAMINA", "INTELLECT", "SPIRIT" }) do
+			local v = es[k]
+			if type(v) == "number" and v ~= 0 then
+				bare[k] = (bare[k] or 0) - v
+				parts[#parts + 1] = ("%+d %s"):format(v, k == "ARMOR" and ((type(ARMOR) == "string" and ARMOR) or "Armor")
+					or StatName(k))
+			end
+		end
+		for k, v in pairs(es) do
+			if k ~= "x" and type(v) == "number" and not STAT_NAME[k] and k ~= "ARMOR" then
+				bare[k] = (bare[k] or 0) - v -- a part with no word here (spell power ...): out of the sum, not in the text
+			end
+		end
+		local name = ns.ForeverEnchantName and ns.ForeverEnchantName(en.id)
+		local stats = table.concat(parts, ", ")
+		if name and stats ~= "" then
+			names[#names + 1] = ("%s (%s)"):format(name, stats)
+		else
+			names[#names + 1] = name or (stats ~= "" and stats) or ("#" .. en.id)
+		end
+	end
+	local s, sta = Score(bare, main, stamTie)
+	local worn = { slot = row.worn.slot, link = row.worn.link, stats = bare, enchs = {}, s = s, sta = sta,
+		arm = bare.ARMOR or 0, dps = row.worn.dps, equipLoc = row.worn.equipLoc }
+	local r2 = { link = row.link, equipLoc = row.equipLoc, stats = row.stats, worn = worn, ds = row.ds + row.worn.s - s,
+		dsta = row.dsta + row.worn.sta - sta, darm = (row.stats.ARMOR or 0) - worn.arm, ddps = row.ddps }
+	if not IsBetter(r2) then
+		return nil
+	end
+	return table.concat(names, ", ")
+end
+
 --- Is reward row a a better pick than row b? The same order as IsBetter: main stats, then DPS, Stamina, armor.
 local function Outranks(a, b)
 	if a.ds ~= b.ds then
@@ -1232,15 +1283,30 @@ function ns.ForeverGearTipText(link)
 			lost[#lost + 1] = en.id .. (en.x and " (cannot weigh it)" or "")
 		end
 		local unk = SpellUnweighable(stats) or SpellUnweighable(worn.stats)
+		-- 9th return (7 Dec 2026, GT): "not better only because of the enchant you would lose", for the grey tooltip line.
+		local enchCost = EnchantCost(row, main, stamTie)
+		-- 7 Dec 2026 (GT, B): "main" used to print row.ds, the WHOLE score (main stats + the `minor` stats + spell
+		-- damage), and "stamina" the tie-breaker, which is always 0 when Stamina is `minor` (Shaman, Paladin). Rob's
+		-- vest read "main -0.2, stamina +0" while he lost 1 Stamina. Now: score, main stats alone, the real Stamina.
+		local minorTxt = {}
+		for k, w in pairs(curMinor) do
+			minorTxt[#minorTxt + 1] = ("%s x%g"):format(k:lower(), w)
+		end
+		table.sort(minorTxt)
+		local staD = ((stats.STAMINA or 0) - ((worn.stats and worn.stats.STAMINA) or 0))
 		-- 7th return (26 Nov 2026): the "about equal" line, for the tooltip only. The callers that act on an upgrade
 		-- (Do this now, the pickup notice, Wear it) read only the 1st return, so a sidegrade never says "Upgrade".
-		return nil, ("%s (main %+g, stamina %+g, armor %+d, dps %s, spell %s %+g x %s; enchant(s) you would "
-			.. "lose: %s%s)"):format(row.side and "about equal (sidegrade)" or "not better", row.ds, row.dsta, row.darm,
-			row.ddps and ("%+.1f"):format(row.ddps) or "n/a",
+		return nil, ("%s (score %+g = main stats %+g + minor [%s] + spell; stamina %+d, armor %+d, dps %s, spell %s "
+			.. "%+g x %s; enchant(s) you would lose: %s%s%s)"):format(
+			row.side and "about equal (sidegrade)" or "not better", row.ds,
+			MainOnly(stats, main) - MainOnly(worn.stats, main), #minorTxt > 0 and table.concat(minorTxt, ", ") or "none",
+			staD, row.darm, row.ddps and ("%+.1f"):format(row.ddps) or "n/a",
 			curHeal and "healing" or "damage", SpellValue(stats) - SpellValue(worn.stats), tostring(curSpellW),
 			#lost > 0 and table.concat(lost, ", ") or "none",
+			enchCost and ("; without that enchant it WOULD be better: " .. enchCost) or "",
 			(unk and curSpellW > 0) and ("; spell line MH does not weigh here: " .. unk) or ""),
-			nil, nil, nil, nil, row.side and SideText(row, token) or nil
+			nil, nil, nil, nil, (row.side and not enchCost) and SideText(row, token) or nil, nil,
+			enchCost and ns:L("FGEAR_ENCH_COST_FMT"):format(enchCost) or nil
 	end
 	local parts, why = Explain(row, main, stamTie, token)
 	local gains = table.concat(parts, ", ")
@@ -1268,12 +1334,14 @@ if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and
 				tipLast = "red line in the tooltip: you cannot use or wear it (yet)"
 				return
 			end
-			local text, why, _, _, _, _, side, spellsLost = ns.ForeverGearTipText(link)
+			local text, why, _, _, _, _, side, spellsLost, enchCost = ns.ForeverGearTipText(link)
 			tipLast = text and ("shown: " .. text) or why
 			if text then
 				tooltip:AddLine(text, 0.37, 1, 0.33, true)
 			elseif spellsLost then
 				tooltip:AddLine("MH: " .. spellsLost, 1, 0.6, 0.25, true) -- orange: this weapon switches spells off
+			elseif enchCost then
+				tooltip:AddLine(enchCost, 0.62, 0.62, 0.62, true) -- grey (7 Dec 2026, GT): only the enchant keeps it out
 			elseif side then
 				tooltip:AddLine(side, 1, 0.82, 0.3, true) -- yellow: neither better nor worse
 			end
@@ -1289,7 +1357,7 @@ if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and
 				end
 			end
 			tipLast = tipLast .. "; direction: " .. tostring(fitText or fitWhy)
-			if text or side or spellsLost or fitText then
+			if text or side or spellsLost or enchCost or fitText then
 				tooltip:Show()
 			end
 		end)
