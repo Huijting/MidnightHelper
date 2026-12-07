@@ -26,7 +26,10 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Forever: slaapzak-gids met vliegadvies en route-begeleiding (idee van Samtat, Discord #suggestions, 6 dec) — ✅ JA (uitzoeken) · VOORSTEL 7 dec, wacht op Robs keuze
+### Forever: slaapzak-gids met vliegadvies en route-begeleiding (idee van Samtat, Discord #suggestions, 6 dec) — ✅ JA (B) · GEBOUWD 7 dec, wacht op test
+- Rob via Sparring 07-12, letterlijk: *"ik volg jouw advies met betrekking tot de slaapzak"* (= B). GEBOUWD (Bouwchat 07-12):
+  slaapzak-kaartje "Quest N of 6" + "Talk to a flight master once …" zolang MH geen vliegpunten van dit character kent
+  (`ns.ForeverTaxiLearnedCount`). 7 talen (it valt terug op enUS). TESTLIJST "7 dec (slaapzak B)".
 - Samtat (6 dec 13:59): *"it should advise use flight path instead of running, if you got fp's and it should escort saves
   routes"* (+ *"use game ping to show where to go"*). Rob via Sparring 07-12, letterlijk: *"Ja, vliegadvies over slaapzak
   uitzoeken en de route onthouden en begeleiden. Laten we dat toch maar gaan doen, want we doen geen leveling guide maar dit

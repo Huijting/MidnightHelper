@@ -35,6 +35,17 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 7 dec (slaapzak B) — FOREVER: slaapzak-kaartje zegt "Quest N of 6" en vraagt om een flight master (`/reload`)
+
+Idee van Samtat; Rob via Sparring 07-12, letterlijk: *"ik volg jouw advies met betrekking tot de slaapzak"* (= optie B).
+Buiten het spel getest (scratch fcqsbB 4/4, fcq_check 0 fouten). NIET in het spel gezien. Eerst Extras → Cozy Sleeping
+Bag → "Help me with this".
+- [ ] Onder op het slaapzak-kaartje staat "Quest 1 of 6" (bij de tweede quest "Quest 2 of 6", enz.).
+- [ ] **Een character dat nog nooit met een flight master praatte:** onderaan staat "Talk to a flight master once, so MH
+  knows where you can fly. Until then MH counts no flights."
+- [ ] **Na één keer de vluchtkaart open:** die regel is weg; "The way there: …" kan nu een vlucht noemen als dat sneller is.
+- [ ] De gewone class-quest-kaartjes (niet de slaapzak) zijn niet veranderd: geen "Quest N of …", geen flight-master-regel.
+
 ## 7 dec (regie-fixes) — FOREVER: verborgen talenten tellen niet mee + Hemorrhage zonder percentage (`/reload`)
 
 Rob via Sparring 07-12, letterlijk: *"Op vraag twee en drie is het antwoord ja."* Buiten het spel getest (scratch specband

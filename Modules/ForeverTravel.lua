@@ -692,6 +692,18 @@ local function LearnedTaxi(create)
 	return db[k]
 end
 
+--- 7 Dec 2026 (sleeping bag card, Rob: "ik volg jouw advies" = option B): how many flight points MH learned for this
+--- character (at a flight map). 0 = MH cannot count flying yet; the card then asks to open a flight map once.
+function ns.ForeverTaxiLearnedCount()
+	local n = 0
+	for id in pairs(LearnedTaxi(false) or {}) do
+		if type(id) == "number" then
+			n = n + 1
+		end
+	end
+	return n
+end
+
 --- The world map's flight point list (GetTaxiNodesForMap) for one continent map: { [nodeID] = true } of the points it
 --- calls discovered, and whether that list can be trusted. Trusted only when it visibly filters: it marks a point of
 --- your side undiscovered, or it gives fewer points of your side than exist on that continent. (A list with every point

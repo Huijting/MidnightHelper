@@ -2642,6 +2642,8 @@ for k, v in pairs({
 	FCQ_EXTRA_ST_OFF = "Não começou. Clique em Me ajude com isso, ou aceite você mesmo a primeira missão.",
 	FCQ_EXTRA_NONE = "Nenhum extra para este personagem agora.",
 	FCQ_CARD_EXTRA_HEAD_FMT = "Extra · a partir do nível %d",
+	FCQ_CARD_STEP_FMT = "Missão %d de %d",
+	FCQ_CARD_OPEN_TAXI = "Fale uma vez com um mestre de voo e o MH saberá para onde você pode voar. Até lá, o MH não conta nenhum voo.",
 }) do
 	if t[k] == nil or (en and t[k] == en[k]) then
 		t[k] = v

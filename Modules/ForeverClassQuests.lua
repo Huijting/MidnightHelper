@@ -3620,6 +3620,20 @@ local function CardData()
 	else
 		note = ns:L("FCQ_CARD_FOR_FMT"):format(ChainName(c))
 	end
+	-- 7 Dec 2026 (Samtat's idea; Rob via Sparring: "ik volg jouw advies met betrekking tot de slaapzak" = option B): an
+	-- extra's card says which quest of the chain this is, and asks to open a flight map once when MH knows none of this
+	-- character's flight points yet (then the way line can only count walking, boats and teleports).
+	if c.optIn then
+		for i, e in ipairs(c.quests) do
+			if e.q == s.q or e.alt == s.q then
+				note = ns:L("FCQ_CARD_STEP_FMT"):format(i, #c.quests) .. "\n" .. note
+				break
+			end
+		end
+		if ns.ForeverTaxiLearnedCount and ns.ForeverTaxiLearnedCount() == 0 then
+			note = note .. "\n" .. ns:L("FCQ_CARD_OPEN_TAXI")
+		end
+	end
 	local at = p and (p.static or p)
 	return {
 		-- Which step this is, whatever the words say (a name or an item that loads late is not a new step).

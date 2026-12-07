@@ -33,10 +33,18 @@ CQ. 🤫 **Forever: class-quest-kaartje rustiger, net als de slaapzak — GEBOUW
    10 s is genoeg voor de questlog in Forever na het inloggen (zo niet: een stap die later "landt" geeft nog één keer het kaartje).
    Commit 4143259.
 
-SV. ✈️ **Slaapzak: vliegadvies + route-begeleiding — VOORSTEL, wacht op Robs keuze A/B** (Samtat; Rob via Sparring 07-12:
-   *"Ja, vliegadvies over slaapzak uitzoeken en de route onthouden en begeleiden."*). Niets gebouwd. Het meeste bestaat al
-   (reisplanner, "The way there", routepaneel, ring op de vluchtkaart, pijl volgt de keten); gaten en opties staan in
-   IDEEEN bovenaan.
+SV. ✈️ **Slaapzak: vliegadvies + route-begeleiding — optie B GEBOUWD, wacht op test** (Samtat; Rob via Sparring 07-12:
+   *"Ja, vliegadvies over slaapzak uitzoeken en de route onthouden en begeleiden."* → *"ik volg jouw advies met betrekking
+   tot de slaapzak"* = B). Het meeste bestond al (reisplanner, "The way there", routepaneel, ring op de vluchtkaart, pijl
+   volgt de keten). Nieuw: CardData (ForeverClassQuests.lua) zet voor een extra (`c.optIn`) "Quest N of #c.quests"
+   (`FCQ_CARD_STEP_FMT`) vóór de note, en `FCQ_CARD_OPEN_TAXI` erachter als `ns.ForeverTaxiLearnedCount()` (nieuw,
+   ForeverTravel.lua) 0 is. 2 teksten in enUS/nlNL + ForeverClassQuests_{de,es,fr,pt,ru}.lua (door ons vertaald; termen
+   als FTRAVEL_FLY_FMT: Flugmeister, maître de vol, maestro de vuelo, mestre de voo, распорядитель полетов). Scratch
+   fcqsbB 4/4, fcq_check 0 fouten. TESTLIJST "7 dec (slaapzak B)".
+   Uitgezocht, NIET gebouwd (Rob kiest): zoekbalk vindt "sleeping bag" NIET (GEMETEN: Listed() false voor c.general;
+   Extras-rij zoekt alleen in "Extras" + FOV_TIP_TAB_EXTRAS). Voorstel: in SearchRows (ForeverOverview.lua ~5423) per
+   extra uit ns.ForeverExtrasList één rij (label = clientnaam, zoekwoorden "extra sleeping bag cozy bag rest camp"),
+   klik → Extras-pagina. ~15 regels, geen nieuwe teksten. Tassen/extra's: onderzoek A+B loopt.
 
 RF. 🛠️ **Regie r.107 [MOET GEFIKST] — GEBOUWD door Bouwchat 07-12, wacht op test** (Rob via Sparring 07-12, letterlijk:
    *"Op vraag twee en drie is het antwoord ja."*).
