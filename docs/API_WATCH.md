@@ -13893,3 +13893,146 @@ Elke regel: `- [JJJJ-MM-DD]` + emoji + vette kop, met de code-toetsing erin
     *"PTR-watch 2026-12-06"* (de PTR-wachter had vanmorgen al gepusht, in een ánder bestand), en
     `docs/API_WATCH.md` stond op **13697** regels met **geen** `[2026-12-06]`-kop — ik overschrijf dus niemand.
     `docs/NEXT_SESSION.md` heb ik bewust **niet** bijgewerkt: mijn opdracht verbiedt elk ander bestand dan dit.
+- [2026-12-07] 🔴 **Eén [MOET GEFIKST] én één FOUT GETAL in een MH-tekst. Aan de buitenkant de stilste dag sinds de
+  12.1.7-landing: nul nieuwe client-builds, nul nieuwe Blizzard-UI-code, nul nieuwe hotfixartikelen, nul nieuwe
+  API-wijzigingen. Maar vannacht is er een CLIENT-DATA-bug in Forever openbaar geworden (verborgen talent-nodes die
+  met een macro te kopen zijn) en die raakt twee plekken in onze eigen `C_Traits`-code — één daarvan is al afgedekt,
+  de andere niet. En de Rogue-tuning die Blizzard voor vandaag aankondigde maakt één getal in
+  `Modules/ForeverHowToPlay.lua:836` onwaar.**
+  ⚠️ Methodenoot. `HEAD` stond **weer losgeslagen** (`d8233ee1`, *"Nachtcontrole 2026-12-07"*) en na `git checkout
+  main` meldde git dat `main` en `origin/main` **50 en 50** commits uit elkaar lagen (shallow kopie met een eigen
+  rebase-geschiedenis). `git pull --rebase origin main` loste dat op; daarna `HEAD` = `origin/main` = **`d8233ee1`**
+  en `git status --short` **leeg**. `us.forums.blizzard.com` is in deze sessie **niet** te benaderen met WebFetch
+  (`getaddrinfo ENOTFOUND`, egress) — alle forumtekst hieronder is eerstehands gelezen via Exa **met**
+  cache-buster `?nocache=20261207`, niet uit een samenvatting.
+  🔴 Positieve controle in dezelfde run, dezelfde scope, dezelfde vlaggen (`--include=*.lua`, zonder
+  `.git`/`docs`/`tools`/`dist`): `Backstab` → **5** treffers, `Mutilate` → **10**, spel-id `399956` → **3**,
+  `C_Traits` → **14** bestanden, `posX` → treffers in `Modules/ForeverMacros.lua:957-958`. Mijn lege resultaten
+  hieronder (spel-id `19494`, `posY` als node-filter) komen dus van een patroon dat in dezelfde run bewézen iets
+  vindt. Op `wago.tools` idem: het filter `PosY=21300` gaf **één** rij terug, en `TraitTreeID=1114` gaf een volle
+  pagina rijen — een leeg filter zou daar dus opvallen.
+  - 🏗️ **[RAAKT ONS NIET] — geen nieuwe client-build, derde dag.** GEMETEN eerstehands op
+    `wago.tools/builds?nocache=20261207`: nieuwste retail = **12.1.7 (71319)**, `wow`, gedetecteerd **5 dec
+    02:44:02**; nieuwste `wowf` = **1.60.1 (71309)**, **5 dec 00:57:08**; `wowxptr` = **12.2.0 (71269)**, 3 dec
+    18:06:03. Alle drie identiek aan wat ik gisteren schreef. Geen build van 6 of 7 dec, op geen enkele tak.
+  - 🧱 **[RAAKT ONS NIET] — nul nieuwe Blizzard-UI-code.** GEMETEN eerstehands met `git ls-remote --heads` op
+    `Gethe/wow-ui-source`: `live` = **`440c243e`**, `forever` = **`e52e9b10`**, `ptr2` = **`74ed16a8`**,
+    `ptr` = **`81c2cff5`**, `beta` = **`078d0cf7`**, `forever_ptr` = **`2883784e`** — **alle zes byte-voor-byte
+    gelijk** aan mijn meting van gisteren. Er is dus geen diff om te toetsen; onze TOC's blijven kloppen.
+  - 📚 **[RAAKT ONS NIET] — de vier wiki-API-pagina's zijn onveranderd.** `Patch_12.1.7/API_changes`: nog steeds
+    dezelfde twee Summary-items (GUID server-/spawn-ID-obfuscatie met *"This change will be available for testing
+    in a future build of 12.1.7"*; en *"TOC directives no longer expand variables such as [Game] or [Family].
+    Instead, these lines are entirely skipped"*). `Patch_12.2.0/API_changes`: Summary nog steeds **leeg** (`...`),
+    TOC `120200`. `Patch_1.60.1/API_changes`: notable changes nog t/m **7 okt** (build 70291), blue posts t/m
+    **16 okt**. Geen nieuwe pagina voor een hogere patch gevonden.
+  - 📰 **[RAAKT ONS NIET] — geen nieuw hotfixartikel.** GEMETEN eerstehands mét cache-buster op Blizzards eigen
+    spiegel (`worldofwarcraft.blizzard.com/en-us/news/24315749` retail en `/24315281` Forever): in **beide** is de
+    nieuwste sectie nog steeds **December 4, 2026**, woordelijk zoals gisteren. Wowheads blue tracker
+    (cache-buster) geeft als nieuwste blues nog steeds de Dec-4-plaatsingen ("2 days ago"); niets nieuwer. Nul
+    API-, addon-, UI- of eventregels.
+  - 💬 **[RAAKT ONS NIET] — UI-and-Macro: twee nieuwe draden, geen API erin.** Nieuw sinds gisteren:
+    *"[Addon] KeyCheck – See the Raider.IO profiles of players already in your Mythic+ group before joining"*
+    (6 dec, 0 antwoorden) en *"Random Mount from list"* (6 dec, 0 antwoorden) — een addon-aankondiging en een
+    macrovraag van een speler. De vier draden die ik al volg bewogen nauwelijks: *"Retail - 12.1.7 - NPCtime addon
+    broken"* ging van zes naar **zeven** berichten (Pikul, 6 dec 18:16), *"Revert obfuscation of time data"* staat
+    nog op **drie**, *"Loss of control alerts are no longer displayed"* op **twee**, de
+    `IsSpellCrowdControl`-draad op **één**. **Vijf dagen na de landing nog steeds geen enkele Blizzard-reactie in
+    één van die vier.** Nog niet eerder door mij genoemd en wél binnen 7 dagen: *"Forever spell ranks"* (2 dec, 0
+    antwoorden) — een spelersvraag, geen blue, geen API.
+  - 🧰 **SimC-addon: geen nieuwe release sinds `12.1.5-05`** (20 nov). GEMETEN eerstehands met `git ls-remote
+    --tags` op `simulationcraft/simc-addon`: **292** tag-refs, hetzelfde aantal als op 4, 5 én 6 dec; de 12-reeks
+    loopt `12.1.5-01` t/m **`12.1.5-05`** en er is géén `12.1.7`- of `12.2.0`-tag. Niets te toetsen aan
+    `ItemString` of `ns.BuildSimcProfile` in `Modules/SimcExport.lua`. ⚠️ 12.1.7 is nu zes dagen live en 12.2.0
+    staat op de PTR; de SimC-addon heeft op geen van beide gereageerd.
+  - 🔴 **NIEUW EN IN ONS TERREIN — verborgen talent-nodes in Forever zijn met een macro te kopen, en onze
+    `C_Traits`-code leest ze mee.** Eerstehands gelezen: Wowheads *"Removed and Hidden Talents Can Be Activated on
+    WoW: Forever According to Dave on Dev YouTube Video"* (Squishei, **7 dec 00:06:56 UTC**) en de twee
+    forumdraden die er vannacht uit volgden: *"[Bug / Exploit] Hidden Talents Still Exist in Game & Can be Taken"*
+    (`t/2441758`, 7 dec 00:06) en *"You can macro into beta talents on live servers because they weren't removed"*
+    (`t/2441741`, 6 dec 23:44). De kern, letterlijk uit de bugmelding: *"Certain talents still exist in-game,
+    they're just pushed to extreme X, Y values off-screen."* Geen Blizzard-reactie, geen hotfix, geen
+    API-wijziging — dit is een **data**-bug, geen API-bug. Wat het voor ons betekent, heb ik wél gemeten:
+    - 🟢 **[AL AFGEDEKT] — `Modules/ForeverTalentNext.lua:365` + `:398` zaten hier al goed, en dat is nu GEMETEN
+      in de bron in plaats van aangenomen.** Het comment op `:365` zegt sinds 21 nov *"Holy Specialization = node
+      110855 (105865 is a stray)"* en `:398` gebruikt `S(110855, 14889, "Holy Specialization", 5)`. GEMETEN op
+      `wago.tools/db2/TraitNode` (build **1.60.1.71309**): node **110855** = tree 1114, PosX **6220**, PosY
+      **2130**, Flags `0x8`; node **105865** = tree 1114, PosX **9280**, PosY **21300**, Flags `0x0`. Die PosY van
+      **21300** is precies het *"extreme Y value off-screen"* uit de bugmelding, en in een steekproef van 25 rijen
+      van tree 1114 liggen de PosY's van gewone nodes tussen **2130** en **5730**. MH wijst dus naar de zichtbare
+      node en niet naar de verborgen kopie. ⚠️ Eerlijke grens: dat is bewezen voor dit ene paar, niet voor alle
+      ~250 node-id's in dat bestand — zie het open punt onderaan.
+    - 🔴 **[MOET GEFIKST] — `Modules/ForeverMacros.lua:955-959` (`SpecBand`) sorteert elke node op `posX` alleen,
+      zonder enige `posY`-grens.** De code is: `for _, id in ipairs(C_Traits.GetTreeNodes(tree) or {})` →
+      `if n and type(n.posX) == "number" then` → `local b = n.posX < 4000 and 1 or (n.posX < 8000 and 2 or 3)` →
+      `p[b] = p[b] + (n.ranksPurchased or 0)`. GEMETEN: de stray node 105865 heeft PosX **9280**, en dat valt
+      **binnen** de band-3-reeks die het comment op `:925-926` zelf noemt (*"9080-10880"*). GEMETEN:
+      `posY` wordt in de **hele** addon nergens gebruikt om nodes te filteren (treffers alleen in
+      `EventsPanel.lua` en `EventScheduler.lua`, over kaartcoördinaten; positieve controle: `posX` **wordt**
+      gebruikt, op `:957-958`). Gevolg: een Priest die met de macro-bug 5 punten in de verborgen Holy
+      Specialization zet, krijgt die punten door MH bij **band 3 (Shadow)** geteld in plaats van band 2 (Holy), en
+      dat kan `SpecBand()` laten omslaan — waarmee MH's macro's en advies de verkeerde spec volgen.
+      `Modules/SimcExport.lua:407-412` heeft dezelfde vorm (`GetTreeNodes` → `GetNodeInfo` →
+      `node.activeEntry.entryID`) en zou de verborgen node mee-exporteren naar Raidbots.
+      ⚠️ **Wat ik NIET weet: naar welke grens het moet.** De richting is duidelijk — ook op `posY` begrenzen —
+      maar ik heb de geldige PosY-reeks **niet gemeten**: `wago.tools` kapt de paginaweergave na ±25 rijen af en
+      is hier egress-geblokkeerd voor scripts, dus ik heb 25 van de nodes van tree 1114 gezien en nul van de acht
+      andere bomen. Ik vul geen getal in. **Nuance voor Rob, zodat dit niet groter lijkt dan het is:** dit bijt
+      alleen bij een speler die bewust een bug misbruikt die Blizzard vermoedelijk op korte termijn wegpoetst, en
+      "niets doen" is hier een verdedigbare keuze. Ik verander niets.
+  - **Forever:** ✅ **geen nieuwe Forever-build, dus de DB2-rijvergelijking die `docs/WATCHER_FOREVER.md` bij een
+    nieuwe build eist is vandaag niet aan de orde.** GEMETEN: `refs/heads/forever` = **`e52e9b10`**
+    (`1.60.1.71309`) onveranderd, `wago.tools` geeft op `wowf` nog steeds **71309** (5 dec 00:57:08) als nieuwste,
+    `forever_ptr` = **`2883784e`** onveranderd. Wél heb ik vandaag uit eigen beweging twee `TraitNode`-rijen op
+    build 71309 gemeten (zie hierboven) — het open punt over de vier grote tabellen blijft onveranderd open.
+    Het Forever-hotfixartikel heeft geen sectie nieuwer dan 4 dec (zelf nagekeken) en `Patch_1.60.1/API_changes`
+    is onveranderd.
+    - ⚔️ **Wapenadvies: twee treffers, en een CORRECTIE op mijn eigen regel van gisteren.** Gelezen mét de
+      trefwoordenlijst van `docs/forever/WAPENADVIES_FEITEN.md` ernaast: Kaivax' *"Class Tuning Incoming –
+      December 4, 7"* (`us.forums.blizzard.com/en/wow/t/class-tuning-incoming-–-december-4-7/2438971`, 4 dec
+      19:36) **opnieuw en nu volledig**, beide hotfixartikelen, de hele UI-and-Macro-lijst plus de vier draden, de
+      vier wiki-API-pagina's, Wowheads blue tracker, de buildtabel en de drie nieuwe Forever-draden.
+      🔴 **CORRECTIE.** Ik schreef gisteren over diezelfde post *"twee trefwoord-treffers"* (Strider Kick en attack
+      power). Dat was **onvolledig**: de Rogue-sectie van die post bevat het trefwoord **dagger** en dat heb ik
+      gemist. De post ging niet over een nieuwe bron maar over een verkeerde telling in mijn eigen regel.
+      1) 🔴 **FOUT GETAL IN EEN MH-TEKST.** Blizzard: Hemorrhage *"increases Rupture and Garrote damage done by
+      the Rogue by 40% (was 15%)"*. GEMETEN: `Modules/ForeverHowToPlay.lua:836` zegt *"for 15 seconds your Rupture
+      and Garrote do 15% more damage to that enemy"* — die **15%** wordt **40%**. GEMETEN: dat getal staat
+      **alleen** daar (`grep 'Rupture and Garrote'` over de hele addon geeft `:836` en `:837`, en **nul** treffers
+      in `Locales/`), dus het is één regel. ⚠️ Kaivax zegt dat de ronde in twee delen live gaat, *"today and on
+      Monday, December 7"*, en het hotfixartikel van 4 dec bevat **alleen** het Hunter-blok — de Rogue-regels zijn
+      dus die van **vandaag** en nog niet in een hotfixlijst bevestigd. Ik verander niets; dit is er één voor de
+      sparring-chat.
+      2) 🟢 **Niet tegengesproken: het dagger-advies zelf.** Blizzard: Hemorrhage *"now deals 145% weapon damage
+      (was 100%), increased to 210% with a dagger equipped (was 145%)"*. `Modules/ForeverHowToPlay.lua:824` zegt
+      *"with a dagger it hits harder"* en noemt géén percentage — dat blijft waar (het verschil wordt zelfs groter:
+      45 → 65 procentpunt). De register-rijen 93 (`Backstab/Ambush: dagger in main hand`) en 94 (`Mutilate vraagt
+      twee daggers`, `FWADV_ROG_4`) worden niet geraakt: Hemorrhage staat niet als dagger-eis in het register en
+      wordt dat ook niet. Geen van de 🟠-rijen (BETWIST / NIET GEMETEN) is door deze post aangeraakt.
+  - ⏳ **Nog open uit eerdere runs.** **Nieuw open vandaag:** (a) de geldige PosY-reeks per Forever-talentboom, die
+    nodig is om `SpecBand()` te begrenzen (nu niet meetbaar: `wago.tools` kapt na ±25 rijen af en is
+    egress-geblokkeerd voor scripts); (b) of nog een van de ~250 node-id's in `Modules/ForeverTalentNext.lua` een
+    off-screen node is — vandaag bewezen voor precies één paar (110855 goed, 105865 vermeden), **niet** voor de
+    rest. De overige punten zijn **ongewijzigd en vandaag NIET opnieuw gemeten** en staan onveranderd in mijn
+    regels van [2026-12-04] t/m [2026-12-06]: de 12.2.0-Edit-Mode-layoutvraag (instellingen 10-14 door MH's
+    back-up heen); `CODEX_127_RITUALRENOWN_BODY` (`Locales/enUS.lua:3284` + zes packs, content-terrein); wát
+    `RequiresPlayerPositionAccess` beperkt; of addon-code `hassecrettag`/`secretwrapwithtag` mag aanroepen;
+    `120200` in de retail-TOC; de telling van `:SetTexCoord(` (34×) en `:SetRotation(` (6×); de
+    `tostring()`-kant van `GetFrameStrata` in `Modules/PartyTargets.lua:646-670`; de in-game-test of `@focus` op
+    de Forever-client oplost (`Modules/ForeverPartyProbe.lua:120-130`); het tweede loot-frame bij
+    `Modules/ForeverBagFull.lua:625`; de ongestempelde-Edit-Mode-restore-keuze; of een geobfusceerd GUID-veld leeg
+    of met koppelteken kan zijn; de realm-ID-vraag rond `GetRealmName`/`GetNormalizedRealmName`; de twee
+    🟠-punten van 27 nov (`Modules/ForeverHowToPlay.lua:71`, `Modules/ForeverRanks.lua:1378-1382`); de twee
+    registervragen van 26 nov; de vier DB2-tabellen die niet in één Exa-pagina passen; of 71091/71139 de
+    realm-ID-obfuscatie bevat; de dode `PickupItem`-takken; de vijf decoratieve `GetItemInfo`-terugvaltakken; de
+    verouderde namespace-lijst in `docs/WATCHER_API_PROMPT.md` (18 aug: die zegt `C_Traits` **74**/**6**, ik meet
+    opnieuw **14** bestanden); de client-test voor `/mh raidbots`; `GetTimerDuration` toevoegen aan
+    `Modules/ApiProbe.lua:377`; de shift-klik-taintvraag op `Modules/Achievements.lua:1561`/`:1910`; de
+    in-game-test van `ns.SelfCastMacroWarning` (`Core.lua:4318`); de `interfaceStyle`-serializervraag
+    (`Modules/ForeverLayoutCarry.lua:165-173`); en de drie `WOW_PROJECT_MAINLINE`-takken in
+    `Libs/LibDBIcon-1.0.lua:533`/`:572`/`:607`. En het punt van gisteren over **Strider Kick**
+    (`Modules/ForeverHowToPlay.lua:902` + `:885`) staat onveranderd open.
+  - 🔧 **Repo-staat: alleen `docs/API_WATCH.md` aangeraakt.** GEMETEN vóór het schrijven: `git status --short`
+    **leeg**, `HEAD` = `main` = `origin/main` = **`d8233ee1`** *"Nachtcontrole 2026-12-07"* (de nachtcontrole had
+    al gepusht, in ándere bestanden), en `docs/API_WATCH.md` stond op **13895** regels met **geen**
+    `[2026-12-07]`-kop — ik overschrijf dus niemand. `docs/NEXT_SESSION.md` heb ik bewust **niet** bijgewerkt:
+    mijn opdracht verbiedt elk ander bestand dan dit.
