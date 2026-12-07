@@ -54,7 +54,16 @@ RF. 🛠️ **Regie r.107 [MOET GEFIKST] — GEBOUWD door Bouwchat 07-12, wacht 
       836: alles KLOPT (ook "elk wapen, harder met dagger": SpellEquippedItems 173555; bonus-masker 0x100100 = Garrote +
       Rupture; Preparation 10 min); "van voren" AFGELEID (geen Behind-vlag). Kaivax' post maakt niets anders onwaar. Open,
       niet gebouwd: Boot Knife krijgt volgens de post ook "volgende finisher 10 Energy minder" (r. 836 onvolledig, niet
-      onwaar); r. 824 "levelen trager dan Combat" niet getoetst.
+      onwaar).
+   Vervolg (Rob via Sparring 07-12, letterlijk: *"En de andere punten die je vroeg, daarbij volg ik jouw advies."*):
+   - SimcExport: GEEN fix nodig. GEMETEN: `Modules\SimcExport.lua` staat alleen in `MidnightHelper.toc` (r. 136), niet in
+     `MidnightHelper_Camelot.toc` (positieve controle: ForeverMacros.lua wél daar, r. 98). AFGELEID: de Forever-client laadt
+     alleen de Camelot-toc, dus de export draait nooit waar verborgen talenten bestaan.
+   - Boot Knife: blijft liggen tot het getal live bevestigd is (Robs keuze).
+   - r. 824 "levelen alleen trager dan met Combat": KLOPT, niet veranderd (mh-research, Opus: Mobalytics 4 dec ×2, timesaver
+     6 dec, Method 14 nov, games.gg 2 dec zeggen Combat voor solo; geen gids zegt het tegendeel). Alle gidsen zijn van vóór
+     of rond de tuning van 4/7 dec, die Subtlety meer gaf dan Combat → over een paar weken opnieuw nakijken. Veiligere
+     zin als het moet: "Most guides advise Combat for levelling alone, and Subtlety in a group or with a good dagger."
    Checks: check_drift alleen de 3 oude. TESTLIJST "7 dec (regie-fixes)", IDEEEN bovenaan.
 
 ## ▶▶▶ 6 dec (Bouwchat 06-12) — de stand
