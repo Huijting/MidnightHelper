@@ -71,6 +71,13 @@ on:
     tags:
       - "v*"
       - "[0-9]*"
+  # 8 Dec 2026: a manual run checks ONLY the gate below, for a tag name you type in. It never packages or
+  # uploads (every packager step requires a tag push). Actions > this workflow > "Run workflow".
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag name to check the gate against, e.g. v5.18.4 (nothing is uploaded)"
+        required: true
 
 jobs:
   package:
@@ -80,6 +87,46 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0 # full history so the packager can build the changelog
+
+      # --- THE GATE, 8 Dec 2026 (Rob via Sparring 08-12: "Ik volg jouw advies ... begin nou met uitvoeren") ---------
+      # Until today everything was checked AFTER the upload (the verify step at the bottom), so a wrong version or a
+      # stale release text was already on CurseForge when we found out. These checks run BEFORE the packager; one
+      # failure stops the run and nothing reaches CurseForge, Wago or GitHub.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: "Gate 1: addon lint (0 HARD)"
+        run: python tools/lint_addon.py
+
+      - name: "Gate 2+3: tag = ## Version in both tocs; RELEASE_NOTES.md = docs/CURSEFORGE_<ver>.md"
+        env:
+          TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          ver="${TAG#v}"
+          ver="${ver%-forever}"
+          echo "tag $TAG -> version $ver"
+          fail=0
+          for toc in MidnightHelper.toc MidnightHelper_Camelot.toc; do
+            got=$(grep -m1 '^## Version:' "$toc" | sed 's/^## Version:[[:space:]]*//' | tr -d '\r[:space:]')
+            if [ "$got" = "$ver" ]; then
+              echo "$toc: ## Version $got - OK"
+            else
+              echo "::error title=Version mismatch::$toc says '## Version: $got' but the tag is $TAG ($ver). Bump the toc or fix the tag."
+              fail=1
+            fi
+          done
+          notes="docs/CURSEFORGE_${ver}.md"
+          if [ ! -f "$notes" ]; then
+            echo "::error title=No release notes::$notes does not exist."
+            fail=1
+          elif cmp -s RELEASE_NOTES.md "$notes"; then
+            echo "RELEASE_NOTES.md = $notes (byte for byte) - OK"
+          else
+            echo "::error title=Release notes differ::RELEASE_NOTES.md is not byte-identical to $notes (CurseForge would get the wrong text)."
+            fail=1
+          fi
+          exit $fail
 
       # --- TWO FILES PER RELEASE since the release after 5.0.0 (Rob, 7 Nov 2026) ----------
       # Why: CurseForge counts downloads per FILE, not per game version. 5.0.0 was one zip
@@ -98,9 +145,12 @@ jobs:
       # MidnightHelper.toc (a packager line; the game ignores it, AFGELEID).
       # Recovery tag: a tag ending in "-forever" (e.g. v5.0.1-forever) runs ONLY the Forever step, for when the Retail
       # half of a release already went out. The packager then keeps the name as is (no double "-forever").
+      # 🔒 PINNED 8 Dec 2026: `@v2` floats (see the note at the top). MEASURED: the v5.18.3 run (47905832212, 7 Dec)
+      # downloaded BigWigsMods/packager@v2 as SHA 01e8631a69c69d7654c788d152630d5fed9e3812, and `git ls-remote --tags`
+      # shows that is v2.7.0 (v2^{} = v2.7.0^{}). Same code as the last good release; a newer packager is now a choice.
       - name: Package and release (Retail)
-        if: ${{ !endsWith(github.ref_name, '-forever') }}
-        uses: BigWigsMods/packager@v2
+        if: ${{ github.event_name == 'push' && !endsWith(github.ref_name, '-forever') }}
+        uses: BigWigsMods/packager@01e8631a69c69d7654c788d152630d5fed9e3812 # v2.7.0
         with:
           args: -g retail
         env:
@@ -116,7 +166,8 @@ jobs:
       # Same tokens, same tag, Forever only. Runs only if the Retail upload succeeded, so a
       # broken build never reaches Forever alone.
       - name: Package and release (Forever)
-        uses: BigWigsMods/packager@v2
+        if: ${{ github.event_name == 'push' }}
+        uses: BigWigsMods/packager@01e8631a69c69d7654c788d152630d5fed9e3812 # v2.7.0
         with:
           args: -g forever
         env:
@@ -129,6 +180,7 @@ jobs:
       # already on CurseForge by now, so this never blocks a release -- it tells us, in the
       # place we look, that the GitHub half did not happen.
       - name: Verify the GitHub Release was created
+        if: ${{ github.event_name == 'push' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

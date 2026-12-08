@@ -17,6 +17,15 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 8 dec (Bouwchat 08-12) — de stand
 
+RS. 🔒 **Slot vóór de release (klus 3)** (Rob via Sparring 08-12, letterlijk: *"Ik volg jouw advies over het verbeteren
+   van ons systeem dus begin nou met uitvoeren."*). `.github/workflows/release.yml`: vóór de packager nu Gate 1 = lint
+   (0 HARD) en Gate 2+3 = tag (zonder `v` en `-forever`) gelijk aan `## Version` in MidnightHelper.toc én
+   MidnightHelper_Camelot.toc, en RELEASE_NOTES.md byte-gelijk (`cmp`) aan docs/CURSEFORGE_<ver>.md. Faalt er één, dan
+   stopt de run vóór CurseForge/Wago/GitHub. Packager vast op `01e8631a…3812 # v2.7.0` (GEMETEN: run 47905832212 van
+   5.18.3 laadde @v2 als die SHA; `git ls-remote --tags`: v2^{} = v2.7.0^{}). Nieuw: `workflow_dispatch` met invoer
+   `tag` draait ALLEEN het slot (alle packager-stappen eisen `github.event_name == 'push'`). Uitslag van de proef: zie
+   hieronder bij de commit / melding aan Sparring.
+
 KB. 🔴 **Blizzard zet op 9 dec (EU 10 dec) toetsen, macro's, CVars en Edit Mode terug** (regie 8 dec, API_WATCH.md
    [2026-12-08]). ✅ **Optie B GEBOUWD** (Rob via Sparring 08-12, letterlijk: *"B"*), wacht op test (TESTLIJST "8 dec
    (toetsen terug na Blizzard)"), NIET gereleased, geen go voor 5.18.4. KeyBlock.lua (blok onder "8 Dec 2026", vóór
