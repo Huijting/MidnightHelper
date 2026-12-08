@@ -17,6 +17,18 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 8 dec (Bouwchat 08-12) — de stand
 
+FX. 🐞 **Fout gerepareerd: de pijl sprong na een keten vanzelf naar een extra — wacht op test, NIET gereleased** (Rob,
+   Shaman 20, net 96 ingeleverd: *"in één keer krijg ik Route Burnout Remains"*; via Sparring 08-12). GEMETEN oorzaak:
+   `FollowStep` (ForeverClassQuests.lua) koos na het einde van de keten met `NowPick(true)`, dus mét aangezette extra's.
+   Op zijn Shaman (GUID Player-6944-011B5537, Enhancement) staan in de Forever-SV `fcqExtrasChar` sleepingbag, knapsack
+   en firstmount AAN (ooit "Help me with this"). Dat botste met Robs keuze van 6 dec (een extra pakt nooit vanzelf de
+   pijl). Reparatie: FollowStep kiest vanzelf alleen class-ketens (`NowPick()`); een extra die je zelf koos via "Show the
+   way" krijgt nu `follow.chain` (zoals "Help me with this" al deed) en wordt dus wél verder gevolgd. Hele soort: de
+   andere plekken die de pijl zetten zijn klikken (Go, ForeverExtraStart, de rij in het overzicht). Diagnose:
+   `/mh classquest` regel "extras here: <key> ON/off (reden) … The arrow moves on by itself to class chains only".
+   Test: scratch lost_test 30/30; tegenproef met de oude `NowPick(true)` gaf precies Robs regel ("moved on to
+   sleepingbag:79007:get:1413,46.36,73.9", pijl op Burned-Out Remains). fcq_check 0 fouten.
+
 LO. 🧪 **"Kwijt of mislukt? Haal een nieuwe" op het class-quest-kaartje — GEBOUWD, wacht op test, NIET gereleased**
    (Rob via Sparring 08-12: *"… dat ze weten dat ze gewoon terug moeten om een nieuw flesje te halen."*). Nieuw veld
    `lost = { q, name, from[, obj] }` op een quest-stap (ForeverClassQuests.lua); StepRaw geeft het mee op de "do"-stap,

@@ -4342,7 +4342,8 @@ function ns.ForeverClassQuestGo()
 		return false
 	end
 	local ok = GoPlace(s.place, StepText(c, s))
-	follow = ok and { id = StepId(c, s) } or nil
+	-- 8 Dec 2026: an extra you chose here (its card's Show the way) is followed as its own chain, like Help me with this
+	follow = ok and { id = StepId(c, s), chain = c.optIn and c or nil } or nil
 	FollowWhy(ok and ("following from " .. follow.id) or "not following: the arrow could not be set")
 	return ok
 end
@@ -4359,7 +4360,11 @@ local function FollowStep()
 		return
 	end
 	-- release check 2 N2: a chain picked by its own "Show the way" is followed by its own steps
-	local c, s = NowPick(true)
+	-- 8 Dec 2026 (Rob, Shaman, right after handing in Call of Water: "in één keer krijg ik Route Burnout Remains"): moving
+	-- on by itself picks class chains only. NowPick(true) let a switched-on extra (sleeping bag, ON for his Shaman since
+	-- he pressed Help me with this there, GEMETEN in his SavedVariables fcqExtrasChar) take the arrow by itself, against
+	-- Rob's choice of 6 Dec ("never picked by the arrow by itself"). An extra you chose is followed through follow.chain.
+	local c, s = NowPick()
 	if follow.chain then
 		c = follow.chain
 		s = Step(c)
@@ -4458,6 +4463,16 @@ function ns.ForeverClassQuestSlash(arg)
 	print(("  get a new one: %s; pressed for: %s"):format(lostWhy, #pressed > 0 and table.concat(pressed, ", ") or "nothing"))
 	-- 30 Nov 2026 (klus 11): does the arrow follow the chain, and why not
 	print("  follow: " .. tostring(type(ns.db) == "table" and ns.db.fcqFollow or "never started (press Show the way)"))
+	-- 8 Dec 2026: which extras are switched on for THIS character, and why (the arrow only follows one you chose)
+	local extras = {}
+	for _, c in ipairs(chains) do
+		if c.optIn then
+			local on, why = ExtraOn(c)
+			extras[#extras + 1] = ("%s %s (%s)"):format(tostring(c.key), on and "ON" or "off", why)
+		end
+	end
+	print("  extras here: " .. (#extras > 0 and table.concat(extras, "; ") or "none for this character")
+		.. ". The arrow moves on by itself to class chains only; an extra only after its Help me with this or Show the way.")
 	if ns.ForeverCQWindowLine then
 		print("  " .. ns.ForeverCQWindowLine())
 	end

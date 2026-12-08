@@ -35,6 +35,16 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 8 dec (pijl springt niet meer naar een extra) — FOREVER (`/reload`; punt FX)
+
+Rob, Shaman 20: *"in één keer krijg ik Route Burnout Remains"*. Buiten het spel getest (Robs eigen situatie nagespeeld;
+met de oude code kwam precies zijn regel terug). NIET in het spel gezien. Niet gereleased.
+- [ ] **Na het inleveren van de laatste quest van een class-keten:** de pijl verdwijnt; er komt GEEN route naar de
+  slaapzak (Burned-Out Remains). `/mh classquest` zegt bij "follow": "stopped: no class quest step left", en bij
+  "extras here": "sleepingbag ON (…)" met de reden.
+- [ ] **Wil je de slaapzak wel:** Extras-tab → "Help me with this" (of de knop "Show the way" op het slaapzak-kaartje):
+  dan volgt de pijl de slaapzak wél, stap voor stap.
+
 ## 8 dec (kwijt? haal een nieuwe) — FOREVER: class-quest-kaartje zegt waar je een nieuwe sapta e.d. haalt (`/reload`; punt LO)
 
 Rob via Sparring 08-12, letterlijk: *"… dat ze weten dat ze gewoon terug moeten om een nieuw flesje te halen."* Buiten het
