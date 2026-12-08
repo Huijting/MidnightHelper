@@ -8307,6 +8307,11 @@ ns._mhLocales.enUS = {
 	FCQ_SALVE_TIP_FMT = "Use the salve only when you are NOT in combat: in combat it uses a dose but does not count. %d doses, no refill. Lost one? Abandon the quest and take it again from %s.",
 	-- 8 Dec 2026: a one-use item used up or the fight lost (ForeverClassQuests.lua, e.lost). NPC, zone, quest title.
 	FCQ_LOST_FMT = "Used it up, or did it go wrong? Get a new one from %s (%s): quest \"%s\".",
+	-- 8 Dec 2026: ForeverBlock.lua, the tooltip of a block macro the game cannot name, and an emptied foreign macro.
+	FBLOCK_TIP_CMD_FMT = "MH: %s",
+	FBLOCK_TIP_KEY_FMT = "MH: this key casts %s.",
+	FBLOCK_TIP_SOON_FMT = "MH: %s — you learn it at level %d. Until then this button does nothing.",
+	FBLOCK_TIP_SOON_NOLVL_FMT = "MH: %s — not learned yet. Until then this button does nothing.",
 	FCQ_LOST_BTN = "Get a new one",
 	FCQ_LOST_BACK_BTN = "Back to the step",
 	-- helper NPC, zone, helper quest, item giver, item quest (Tiev Mordune for Call of Water)

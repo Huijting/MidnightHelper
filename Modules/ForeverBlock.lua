@@ -2269,3 +2269,100 @@ hk:SetScript("OnEvent", function(_, event)
 	end
 	RecheckIcons()
 end)
+
+--------------------------------------------------------------------------------
+-- 8 Dec 2026 (Rob, Shaman 20, mouse on Ctrl-3: "waarom heet dit nog mh ctrl-3 ??"). A block macro the game cannot name
+-- shows only its macro name in the tooltip: a key whose spell is not learned yet (the macro is a bare "#showtooltip";
+-- Shaman Ctrl-3 = Call of the Spirits, level 40, GEMETEN SpellLevels 1.60.1.71309) or a pet command (/petstay has no
+-- spell). One MH line then says what the key is for. Only when the macro resolves no spell or item (GetMacroSpell /
+-- GetMacroItem nil), so a normal block key keeps the game's own tooltip untouched.
+--------------------------------------------------------------------------------
+local function TrainerLevel(name, id)
+	local best
+	for _, list in pairs(ns.FOREVER_TRAINER_SPELLS or {}) do
+		for _, e in ipairs(list) do
+			if ((id and e.id == id) or e.n == name) and type(e.l) == "number" and (not best or e.l < best) then
+				best = e.l
+			end
+		end
+	end
+	return best
+end
+
+-- A pet command in the client's own words (GEMETEN GlobalStrings 1.60.1.71309 deDE: PET "Begleiter", PET_ACTION_WAIT
+-- "Bleiben", PET_ACTION_FOLLOW "Folgen", PET_ACTION_ATTACK "Angreifen"); the class table's English label is the fallback.
+local PET_WORD = { ["/petstay"] = "PET_ACTION_WAIT", ["/petfollow"] = "PET_ACTION_FOLLOW", ["/petattack"] = "PET_ACTION_ATTACK" }
+
+--- The tooltip line for a block key, or nil.
+local function KeyHint(key)
+	local cls = ClassTable()
+	local def = cls and cls.keys and cls.keys[key]
+	if type(def) ~= "table" then
+		return nil
+	end
+	if def.cmd then
+		local g = PET_WORD[def.cmd.text or ""]
+		local word = g and _G[g]
+		local label = (type(word) == "string" and type(_G.PET) == "string") and (_G.PET .. ": " .. word) or def.cmd.label
+		return label and ns:L("FBLOCK_TIP_CMD_FMT"):format(label) or nil
+	end
+	local names = def.base or def.all or def.open
+	local name = type(names) == "table" and names[1] or names
+	if type(name) ~= "string" then
+		return nil
+	end
+	local ids = IdsFor(name)
+	local id = ids and ids[1]
+	local shown = id and ClientName(id, name) or name
+	if Known(name) then
+		return ns:L("FBLOCK_TIP_KEY_FMT"):format(shown)
+	end
+	local lvl = TrainerLevel(name, id)
+	if lvl then
+		return ns:L("FBLOCK_TIP_SOON_FMT"):format(shown, lvl)
+	end
+	return ns:L("FBLOCK_TIP_SOON_NOLVL_FMT"):format(shown)
+end
+ns.ForeverBlockKeyHint = KeyHint -- for the scratch test
+
+--- The key of an MH block macro name ("MH CTRL-3", or an account macro "MH CTRL-3 <tag>"), or nil.
+local function KeyOfMacroName(name)
+	if type(name) ~= "string" or (issecretvalue and issecretvalue(name)) then
+		return nil
+	end
+	if name:sub(1, #MACRO_PREFIX) ~= MACRO_PREFIX then
+		return nil
+	end
+	return name:sub(#MACRO_PREFIX + 1):match("^(%S+)")
+end
+
+local function ActionHint(slot)
+	if not (GetActionInfo and GetActionText) then
+		return nil
+	end
+	local kind = GetActionInfo(slot)
+	if kind ~= "macro" then
+		return nil
+	end
+	local name = GetActionText(slot)
+	local key = KeyOfMacroName(name)
+	if not key then
+		return nil
+	end
+	local idx = GetMacroIndexByName and GetMacroIndexByName(name)
+	if idx and idx > 0 and ((GetMacroSpell and GetMacroSpell(idx)) or (GetMacroItem and GetMacroItem(idx))) then
+		return nil -- the game names it itself
+	end
+	return KeyHint(key)
+end
+ns.ForeverBlockActionHint = ActionHint -- for the scratch test
+
+if GameTooltip and hooksecurefunc then
+	hooksecurefunc(GameTooltip, "SetAction", function(tt, slot)
+		local ok, hint = pcall(ActionHint, slot)
+		if ok and hint then
+			tt:AddLine(hint, 0.31, 0.76, 0.97, true)
+			tt:Show()
+		end
+	end)
+end

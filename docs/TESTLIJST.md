@@ -35,6 +35,14 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 8 dec (tooltip van MH-macro's) — FOREVER: muis op een MH-knop zonder spell (`/reload`; punt TT)
+
+Rob: *"waarom heet dit nog mh ctrl-3 ??"* (Hunter). Buiten het spel getest (scratch fb_test 11/11). NIET in het spel gezien.
+- [ ] **Hunter, muis op Ctrl-3:** onder "MH CTRL-3" een blauwe regel "MH: Pet: Stay" (Ctrl-1 "Pet: Attack", Ctrl-2
+  "Pet: Follow"). Op een Duitse client in de woorden van de client.
+- [ ] **Shaman 20, muis op Ctrl-3 (Call of the Spirits, nog niet geleerd):** "MH: Call of the Spirits — you learn it at
+  level 40. Until then this button does nothing." Een gewone MH-knop met een spell houdt de tooltip van het spel.
+
 ## 8 dec (pijl springt niet meer naar een extra) — FOREVER (`/reload`; punt FX)
 
 Rob, Shaman 20: *"in één keer krijg ik Route Burnout Remains"*. Buiten het spel getest (Robs eigen situatie nagespeeld;

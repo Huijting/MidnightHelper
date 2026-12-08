@@ -17,6 +17,18 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 8 dec (Bouwchat 08-12) — de stand
 
+TT. 🏷️ **Tooltip van een MH-macro die de game niet kan benoemen — GEBOUWD, wacht op test, NIET gereleased** (Rob:
+   *"waarom heet dit nog mh ctrl-3 ??"*, op zijn HUNTER; Sparring 08-12 corrigeerde eerst "Shaman" → Hunter, dus
+   `/petstay` op Ctrl-3 klopt en er is NIETS opgeruimd; een opruim-poging is teruggedraaid vóór de commit).
+   ForeverBlock.lua onderaan: `hooksecurefunc(GameTooltip, "SetAction")` → `ActionHint(slot)`: alleen voor een macro
+   "MH <KEY>" (ook "MH <KEY> <tag>") waar GetMacroSpell/GetMacroItem niets geven. `KeyHint(key)`: pet-commando →
+   "MH: Begleiter: Bleiben" in clientwoorden (PET + PET_ACTION_WAIT/FOLLOW/ATTACK, GEMETEN GlobalStrings deDE 71309;
+   Engelse label als reserve); spell niet geleerd → "MH: Call of the Spirits — you learn it at level 40 …" (level uit
+   FOREVER_TRAINER_SPELLS; GEMETEN SpellLevels 71309: 66844 = 40); geleerd maar niets op te lossen → "MH: this key
+   casts …". 4 teksten FBLOCK_TIP_* in 7 talen. Test: scratch fb_test 11/11 (echte ForeverBlock*.lua: Shaman Ctrl-3
+   level 40, controle met spell = geen regel, niet-MH-macro = niets, Hunter + Warlock Attack/Follow/Stay, deDE-woorden,
+   account-macro met tag). NIET getest: de echte tooltip in het spel.
+
 FX. 🐞 **Fout gerepareerd: de pijl sprong na een keten vanzelf naar een extra — wacht op test, NIET gereleased** (Rob,
    Shaman 20, net 96 ingeleverd: *"in één keer krijg ik Route Burnout Remains"*; via Sparring 08-12). GEMETEN oorzaak:
    `FollowStep` (ForeverClassQuests.lua) koos na het einde van de keten met `NowPick(true)`, dus mét aangezette extra's.
