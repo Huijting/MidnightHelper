@@ -971,6 +971,9 @@ local SH_P = {
 	brine = { npc = "Brine", id = 5899, m = 1413, x = 43.42, y = 77.41 },
 	everfount = { npc = "Brazier of Everfount", obj = 113791, m = 1421, x = 38.28, y = 44.56 },
 	waterSilverpine = { npc = "Minor Manifestation of Water", id = 5895, m = 1421, x = 38.75, y = 44.62 },
+	-- 8 Dec 2026: quest 1103 "Call of Water" (helps you see the pure water spirit again). Place: Polestar_QuestDB Npcs.lua
+	-- (Wowhead Forever lists no spawn); not seen in game.
+	tiev = { npc = "Tiev Mordune", id = 7007, m = 1421, x = 37.3, y = 44.2 },
 	eldrun = { npc = "Eldrun Stormbreaker", id = 258098, m = 1455, x = 47.40, y = 13.40, w = true },
 	norric = { npc = "Norric Lochthane", id = 258043, m = 1432, x = 41.8, y = 19.0 },
 	hervdana = { npc = "Hervdana Saegrund", id = 258203, m = 1437, x = 65.6, y = 76.4 },
@@ -1084,7 +1087,12 @@ CHAINS.SHAMAN = {
 		-- (GEMETEN Polestar_QuestDB Quests.lua:968 + Spoken Compendium:941). See LostLine.
 		{ q = 63, from = S.islen, objs = { O(S.corruptSilverpine, "FCQ_OBJ_SH_BRACERS", 1) }, to = S.everfount,
 			lost = { q = 972, name = "Water Sapta", from = S.islen } },
-		{ q = 100, from = S.everfount, to = S.waterSilverpine },
+		-- lost.help (8 Dec 2026, Sparring 08-12): 1103 "Call of Water" from Tiev Mordune 7007, after 63, asks a Water Sapta
+		-- (GEMETEN Polestar Quests.lua:1100). Spoken text: "Tiev can help you plenty if you be needin' to see the pure water
+		-- spirit again. Bring me a water sapta from Islen".
+		{ q = 100, from = S.everfount, to = S.waterSilverpine,
+			lost = { q = 1103, name = "Call of Water", from = S.tiev, turn = true,
+				help = { q = 972, name = "Water Sapta", from = S.islen } } },
 		{ q = 96, from = S.waterSilverpine, to = S.islen },
 	} },
 	-- 94502 ends at the Forgotten Shrine, not at Norric (Spoken, Polestar; confirmed by Zygor + the quest text, S3).
@@ -2703,6 +2711,8 @@ local NPC_NAMES = {
 	[5900] = { deDE = "Telf Joolam", frFR = "Telf Joolam", esES = "Telf Joolam", esMX = "Telf Joolam", ptBR = "Telf Joolam", ruRU = "Телф Джулам" },
 	[5901] = { deDE = "Islen Waterseer", frFR = "Islen Waterseer", esES = "Islen Vident'aqua", esMX = "Islen Vidente del Agua", ptBR = "Islen Vidente da Água", ruRU = "Ислен Заклинатель Воды" },
 	[5899] = { deDE = "Brine", frFR = "Brine", esES = "Salmuera", esMX = "Salmuera", ptBR = "Salma", ruRU = "Брин" },
+	-- GEMETEN 8 Dec 2026: gamedata npc 7007 --game forever per locale (control: 5901 matches the row above).
+	[7007] = { deDE = "Tiev Mordune", frFR = "Tiev Mordune", esES = "Tiev Mordune", esMX = "Tiev Mordune", ptBR = "Tiev Borduno", ruRU = "Тьев Мордун" },
 	[5895] = { deDE = "Schwache Wassermanifestation", frFR = "Manifestation d'eau mineure", esES = "Manifestación de agua menor", ptBR = "Manifestação Menor da Água", ruRU = "Низшее воплощение воды" },
 	[5905] = { deDE = "Prate Cloudseer", frFR = "Prate Cloudseer", esES = "Prate Nubeprofeta", esMX = "Prate Vidente de las Nubes", ptBR = "Pradosa Fita Nuvens", ruRU = "Пратта Заклинательница Туч" },
 	[3032] = { deDE = "Beram Skychaser", frFR = "Beram Skychaser", esES = "Beram Cazacielo", esMX = "Beram Cazacielo", ptBR = "Beram Persegue-céus", ruRU = "Берам Небесный Охотник" },
@@ -3389,7 +3399,9 @@ local function StepRaw(c)
 	if preTurn then
 		return preTurn
 	end
-	return { kind = "turn", place = e.to, q = q }
+	-- e.lost on a turn-in step only with lost.turn (8 Dec 2026: quest 100, talk to the spirit you can only see with the
+	-- sapta). Without it a finished objective step (63, 1786 …) would still say "went wrong?" at the turn-in.
+	return { kind = "turn", place = e.to, q = q, lost = (e.lost and e.lost.turn) and e.lost or nil }
 end
 
 --------------------------------------------------------------------------------
@@ -3889,12 +3901,18 @@ local function CardData()
 		if salve then
 			who = who .. "\n|cffffb060" .. salve .. "|r"
 		end
-		-- 8 Dec 2026 (Rob, Shaman Call of Water: "dat ze weten dat ze gewoon terug moeten om een nieuw flesje te halen"):
-		-- a one-use item (a sapta, the Symbol of Life, the Divination Scryer) used up or the fight lost -> where to get a new one.
-		if s.lost and s.lost.from then
-			local l = s.lost
-			who = who .. "\n|cffffb060" .. ns:L("FCQ_LOST_FMT"):format(NpcName(l.from), ZoneName(l.from.m),
-				QuestTitle(l.q) or l.name or ("#" .. tostring(l.q))) .. "|r"
+	end
+	-- 8 Dec 2026 (Rob, Shaman Call of Water: "dat ze weten dat ze gewoon terug moeten om een nieuw flesje te halen"):
+	-- a one-use item (a sapta, the Symbol of Life, the Divination Scryer) used up or the fight lost -> where to get a new one.
+	-- lost.help: a helper quest that needs that item first (Tiev Mordune, 1103: "Bring me a water sapta from Islen").
+	if s.lost and s.lost.from then
+		local l = s.lost
+		local title = QuestTitle(l.q) or l.name or ("#" .. tostring(l.q))
+		if l.help then
+			who = who .. "\n|cffffb060" .. ns:L("FCQ_LOST_HELP_FMT"):format(NpcName(l.from), ZoneName(l.from.m), title,
+				NpcName(l.help.from), QuestTitle(l.help.q) or l.help.name) .. "|r"
+		else
+			who = who .. "\n|cffffb060" .. ns:L("FCQ_LOST_FMT"):format(NpcName(l.from), ZoneName(l.from.m), title) .. "|r"
 		end
 	end
 	local where = p and (ZoneName(p.m) .. UpNote(p)) or nil

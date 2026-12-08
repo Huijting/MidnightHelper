@@ -27,10 +27,16 @@ LO. 🧪 **"Kwijt of mislukt? Haal een nieuwe" op het class-quest-kaartje — GE
    972 Water Sapta (Islen, stap 63) · 94616 Water Sapta (Norric, 94502) · 94472 Earth Sapta (Teo, 94374) · 94473 Fire
    Sapta (Braldir, 94467) · 1790 / 1789 The Symbol of Life (Duthorian 1786 / Tiza 1783; tekst: "return to me and I will
    give you another Symbol of Life") · 7666 Again Into the Great Ossuary (Grayson, 7647, alleen bij het Scryer-doel).
-   NIET gebouwd, wel gevonden: 1103 "Call of Water" bij Tiev Mordune (7007, Silverpine 37.3,44.2) = hulp als je te vroeg
-   uit de geestenwereld kwam (stap 100/96, vraagt een sapta); Horde earth/fire-sapta: geen vervang-quest gevonden.
+   ✅ Ook gebouwd (Sparring 08-12: "alleen als je het in de quest-tekst kunt meten"; GEMETEN Spoken 1103: "Tiev can help
+   you plenty if you be needin' to see the pure water spirit again. Bring me a water sapta from Islen"): stap 100
+   (inleveren bij de geest) krijgt `lost.help` + `lost.turn` → `FCQ_LOST_HELP_FMT` "Can't see the spirit any more? Tiev
+   Mordune (Silverpine) … quest Call of Water. First get what he asks for from Islen (quest Water Sapta)". Tiev 7007 in
+   S (plek Polestar Npcs.lua; Wowhead geeft geen spawn) en NPC_NAMES (GEMETEN gamedata per taal: ptBR "Tiev Borduno",
+   ruRU "Тьев Мордун", rest Engels). Een inleverstap toont `lost` alleen met `turn`. Niet bij 96 (inleveren bij Islen).
+   Horde earth/fire-sapta: geen vervang-quest gevonden.
    Andere kandidaten (Warlock Orb of Orahil, Rogue Touch of Zanzil, Warrior Essence of the Exile …) zijn geen vervanging.
-   Test: scratch lost_test 8/8 (63 Engels + clientnaam, controle zonder regel, 94502, 94374, 94467, 1786, 1783);
+   Test: scratch lost_test 11/11 (63 Engels + clientnaam, controle zonder regel, 94502, 94374, 94467, 1786, 1783, 100
+   Tiev + ptBR-naam, controle: inleverstap van 63 zonder regel);
    fcq_check 0 fouten. NIET getest: het 7647-filter.
 
 R4. 🚀 **RELEASE 5.18.4 — getagd door Bouwchat 08-12** (Rob via Sparring 08-12, letterlijk: *"Go voor 5.18.4."*). Bevat

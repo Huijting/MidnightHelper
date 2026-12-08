@@ -42,6 +42,9 @@ spel getest (scratch lost_test: 8 controles, 0 fouten; fcq_check 0 fouten). NIET
 - [ ] **Shaman Call of Water, stap 7 (quest 63, jij nu):** onder de opdracht een oranje regel "Opgebruikt, of ging het mis?
   Haal een nieuwe bij Islen Waterseer (The Barrens): quest "Water Sapta"." Ga erheen, haal de quest, en het kaartje gaat
   verder zoals normaal.
+- [ ] **Later, stap 8 (praten met de waterspirit in Silverpine):** een oranje regel "Zie je de geest niet meer? Tiev Mordune
+  (Silverpine Forest) helpt je hem weer te zien: quest "Call of Water". Haal eerst wat hij vraagt bij Islen Waterseer
+  (quest "Water Sapta")." Staat Tiev daar echt (37.3, 44.2)? Zeg het als je hem niet ziet.
 
 ## 8 dec (eigen foutenlog) — `/mh errors` en de fouten in `/mh report` (HERSTART het spel: nieuw bestand)
 

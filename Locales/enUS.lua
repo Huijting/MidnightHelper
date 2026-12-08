@@ -8307,6 +8307,8 @@ ns._mhLocales.enUS = {
 	FCQ_SALVE_TIP_FMT = "Use the salve only when you are NOT in combat: in combat it uses a dose but does not count. %d doses, no refill. Lost one? Abandon the quest and take it again from %s.",
 	-- 8 Dec 2026: a one-use item used up or the fight lost (ForeverClassQuests.lua, e.lost). NPC, zone, quest title.
 	FCQ_LOST_FMT = "Used it up, or did it go wrong? Get a new one from %s (%s): quest \"%s\".",
+	-- helper NPC, zone, helper quest, item giver, item quest (Tiev Mordune for Call of Water)
+	FCQ_LOST_HELP_FMT = "Can't see the spirit any more? %s (%s) helps you see it again: quest \"%s\". First get what he asks for from %s (quest \"%s\").",
 	FCQ_SALVE_LEFT_FMT = "Doses left: %d, still needed: %d.",
 	FCQ_SALVE_COMBAT = "Use the salve only when you are NOT in combat: in combat it uses a dose but does not count.",
 	FCQ_SALVE_SHORT_FMT = "Not enough: abandon the quest and take it again from %s.",
