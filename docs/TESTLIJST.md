@@ -40,7 +40,10 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 Rob via Sparring 07-12, letterlijk: *"Kunnen wij ook aangeven in ons schermpje hoeveel stappen het zijn"* … *"Ja, doe
 alleen maar de stappen, en de tijd doen we niet."* Buiten het spel getest (fcq_check: 0 fouten). NIET in het spel gezien.
 NIET in 5.18.3: komt in de volgende versie.
-- [ ] **Shaman level 20 (Call of Water, Horde):** bovenaan het kaartje klein "QUEST 1 VAN 9 · SHAMAN · LEVEL 20" (Engelse
+✅ **Getest 8 dec** (Rob via Sparring 08-12, letterlijk: *"1 en 2 gecontroleerd en goed gekeurd"*; punt 1 = deze test in
+het spel, punt 2 = de site /forever/). Alleen de eerste regel is afgevinkt: de andere twee noemde Rob niet apart, en
+Warlock/Paladin kan hij als Shaman niet gezien hebben. Die blijven open.
+- [x] **Shaman level 20 (Call of Water, Horde):** bovenaan het kaartje klein "QUEST 1 VAN 9 · SHAMAN · LEVEL 20" (Engelse
   client: "QUEST 1 OF 9"; dezelfde tekst als bij de extra's). Na elke ingeleverde quest gaat het getal één omhoog; bij de
   laatste quest staat er "9 of 9".
 - [ ] **Een extra (slaapzak, tas):** onveranderd "Quest N of M · <questnaam>" boven de beloning.

@@ -15,6 +15,18 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    noodknoppen) blijven `mh-research` (Opus). Geef helpers alleen de bestanden/regels die ze nodig hebben, nooit
    "lees alles".
 
+## ▶▶▶ 8 dec (Bouwchat 08-12) — de stand
+
+KB. 🔴 **Blizzard zet op 9 dec (EU 10 dec) toetsen, macro's, CVars en Edit Mode terug** (regie 8 dec, API_WATCH.md
+   [2026-12-08]). Alleen gemeten, NIETS gebouwd; opties A/B/C met advies B naar Sparring 08-12, wacht op keuze.
+   GEMETEN: (1) stil fout: KeyBlock denkt "blok staat" (snapshot in SV), maar de login-controle (KeyBlock.lua
+   `CheckLayoutAtLogin`) vergelijkt alleen de indeling, niet of de toetsen er nog op staan (`BlockKeysLive` bestaat al);
+   (2) blind terugzetten bij undo: KeyBlock.lua `ns.KeyBlockUndo` (binds + AutoPush-CVar) en ApplyLayout.lua `undo`
+   (`db.bindSnapshot`, ook van BarEightKeys); (3) veilig: ForeverMacros `UndoFreedKeys` (alleen lege toets),
+   ForeverKeyExtras (alleen als nog van MH), macro's overal op naam. Advies B: login-venster "Blizzard zette je toetsen
+   terug; bloktoetsen terugzetten?" + undo alleen als de toets nog van MH is. Werkt ook als het ná 9 dec uitkomt.
+   Omweg nu al: `/mh block undo`, dan opnieuw plaatsen.
+
 ## ▶▶▶ 7 dec (Bouwchat 07-12 (2)) — de stand
 
 R3. 🚀 **RELEASE 5.18.3 — getagd door Bouwchat 07-12 (3)** (Rob via Sparring 07-12, letterlijk: *"Go voor 5.18.3.
@@ -24,8 +36,9 @@ R3. 🚀 **RELEASE 5.18.3 — getagd door Bouwchat 07-12 (3)** (Rob via Sparring
    plekken. ✅ **Staat op CurseForge** (GEMETEN, CF-API 7 dec): 10120359 MidnightHelper-v5.18.3.zip (12.0.7-12.1.7),
    10120399 MidnightHelper-v5.18.3-forever.zip (1.60.1), beide status 4, release; run 47905832212 groen.
 
-SN. 🔢 **"Quest N of M" op het gewone class-quest-kaartje — GEBOUWD door Bouwchat 07-12 (3), wacht op test, NIET in
-   5.18.3** (Rob via Sparring 07-12, letterlijk: *"Kunnen wij ook aangeven in ons schermpje hoeveel stappen het zijn"*
+SN. 🔢 **"Quest N of M" op het gewone class-quest-kaartje — ✅ GETEST door Rob 8 dec (via Sparring 08-12: *"1 en 2
+   gecontroleerd en goed gekeurd"*; open: de regels "extra onveranderd" en "geen getal bij Dreadsteed/Charger"), NIET in
+   5.18.3, geen go voor een release** (Rob via Sparring 07-12, letterlijk: *"Kunnen wij ook aangeven in ons schermpje hoeveel stappen het zijn"*
    … *"Ja, doe alleen maar de stappen, en de tijd doen we niet."*). ForeverClassQuests.lua: `StepLineOf(c)` = plek
    van `Current(c)` in `c.quests` / aantal (een alt-quest = dezelfde stap). Weggelaten bij een keten van 1 quest en bij
    `strict`-ketens (takken naast elkaar: Dreadsteed, Charger). CQWUpdate zet hem vóór "SHAMAN · LEVEL 20"; extra's
@@ -1209,271 +1222,6 @@ rapporten `Tools\verhuizing\controleronde-delta-02-12.md` (A, 2F/6T) en `-B.md` 
   MIN_RES_SICKNESS_LEVEL 11, CONFIRM_XP_LOSS 25% "equipped and inventory"): FDEATH_COST_NONE (was "durability toch weg"
   = FOUT), FDEATH_COST_FMT (+armor), NEWC_FIVE_4 (vast 25%, tassen, vanaf 11), FWIW_SICK_B (+tassen). 7 talen, zelf vertaald.
   SicknessMinutes() (ForeverTravel.lua r.2208, min(10, level-10)) NIET aangepast: MEETPUNT in de TESTLIJST.
-
-## ▶▶▶ 1 dec avond laat: ROBS FOUT "Wat druk je in" (Priest healer solo) — vaste ja (Sparring 01-12), NOG TE BOUWEN
-
-Rob (Willow; "Aaron" = addon), letterlijk: "Er staat nu volgorde nu. En daaronder krijgen we alleen niemand om te healen.
-Doen we eerst smite, mindblast en shadow with pain. En maak af met je wond. Behalve dat ik mijn wond er niet heb ... Maar
-wat moet ik nou precies doen? ... Of is dat fout van onze Aaron? En als het een fout van onze Aaron is, hebben we meer van
-dit soort fouten." Screenshot: Priest level 10, healer-richting, solo, nlNL. Opdracht Sparring:
-1. SOLO vs GROEP: niet in een groep → "Volgorde nu" = de solo-schadevolgorde, en de heal-volgorde wordt een regel "In een
-   groep: …"; in een groep andersom. Alle healer-richtingen (Priest Holy/Disc, Druid Resto, Shaman Resto, Paladin Holy).
-   Zoek ook andere plekken waar de rol-volgorde solo/groep niet volgt.
-2. WAND: "maak af met je wand" alleen met een wand in het ranged-vak.
-3. LAYOUT: een situatieregel met meerdere iconen + lange tekst overlapt de regel erboven (hoogte/uitlijning).
-4. Daarna een paneel-dump (zoals hunterA_dump.lua 30 nov) per class/richting, level 1-20, solo én groep: past de
-   volgorde, geen spell die je niet hebt, geen item dat je niet draagt, geen afgekapte/overlappende tekst. Melden.
-Wat ik al GEMETEN heb in de code (ForeverHowToPlay.lua, regelnummers 1 dec avond):
-- r.3215 `local healer = opt and opt.healer`; r.3241 healer houdt heals in de rij. ORDER_EXTRA r.2431 PRIEST
-  `solo = { Holy Fire, Smite, Penance, Mind Blast, Shadow Word: Pain }`, Shaman r.2503 `soloKey = FHOWTO_EARLY_SOLOSH_FMT`,
-  Druid r.2461 Wrath-regel FHOWTO_EARLY_SOLO_FMT (healer = true).
-- r.3950-3962: de solo-regel (max 3 iconen) gebruikt FHOWTO_EARLY_SOLOB_FMT = "Alone, nobody to heal? %s, then finish
-  with your wand." ZONDER wand-check. De losse wand-regel r.3883 gebruikt wél `HasWand()` (r.~3860-3882, slot 18,
-  ItemWeaponSubclass Wand 19). ✅ Fix 2 GEBOUWD (1 dec avond): SOLOB alleen als HasWand(), anders SOLOSH ("Alone,
-  nobody to heal? %s."). Niet in het spel gezien. Andere wand-zinnen: r.3883 had de check al.
-- Groep-check: nog niets in deze functie (geen IsInGroup); de volgorde-rij komt uit de rol-tekst (RoleOrderSecs) +
-  data.seq. Het paneel: OrderPanel, rijen data.seq / data.situ / data.orderNotes (r.~4880-4940).
-- Layout: de situ-rijen worden in het paneel getekend rond r.4880-4990 (rijhoogte per regel met iconen).
-- ✅ Fix 1 GEBOUWD (Bouwchat 01-12 (6)): healer NIET in een groep (`IsInGroup()`) → rij = aanvallen (ORDER_EXTRA
-  `solo` / nieuw `soloRow`: Priest Holy Fire/Smite/Penance/Mind Blast/SW:P, Shaman Flame Shock/Lightning Bolt, Druid
-  Moonfire/Wrath, Paladin Seal/Judgement/Holy Strike/Holy Shock — uit MH's eigen roltekst), plus "Low on health?" en
-  een regel "In a group, you heal with: …" (FHOWTO_EARLY_GROUPHEAL_FMT, alleen heals uit `groupHeal`, max 3; 7 talen,
-  zelf vertaald). In een groep: zoals het was (heals in de rij + "Alone, nobody to heal?"). Paneel ververst bij
-  GROUP_ROSTER_UPDATE. Druid "Level as a caster"-regel alleen in een groep (soloOff). Niet in het spel gezien.
-- 🔧 Nieuw: `run panel_dump` (tools/panel_dump.py + class_check_dump.lua "panel"-stand): alle classes/richtingen,
-  level 1-20, alleen + groep, zonder wand → `C:\Users\RobHu\Tools\verhuizing\paneel-dump.md`, met markeringen
-  SPELL/WAND/HEAL-S/HEAL-G/SAME/LONG/ERROR. GEMETEN 1 dec na fix 1: 1080 schermen, 0 errors, healers 10-20 schoon;
-  alleen 68× LONG (regel met 2+ iconen en >90 tekens = fix 3). Onder 10 heeft een class nog geen richting (geen healer).
-- ✅ Fix 3 GEBOUWD: oorzaak GEMETEN in LayoutIcons (When needed-rijen): het label hing met "LEFT" aan "RIGHT" van het
-  laatste icoon, dus verticaal gecentreerd; een label hoger dan het icoon (28 px) stak boven de rij uit. Nu TOPLEFT op
-  de rij (gecentreerd alleen als het label lager is dan het icoon). Niet in het spel gezien.
-- ✅ TALENTEN A+B GEBOUWD (Rob "a en b" via Sparring): ForeverTalentNext.lua. A: healer-richting (Priest Holy/Disc,
-  Shaman Resto, Druid Resto, Paladin Holy) onder 40 → levelvolgorde HEAL_LEVEL (Priest 3 Shadow = Wand Spec 2 + Spirit
-  Tap 5 eerst, Shaman 2 Enh, Druid 2 Feral, Paladin 3 Ret); vanaf 40 de healer-volgorde (Dual Spec). B: schakelaar
-  per character "I heal dungeons from the start" (Stille hulpjes, FTALENT_HEALEARLY_SW, ns.db.foreverHealEarly[GUID],
-  standaard uit). De talentregel in Doe dit nu krijgt dan FTALENT_HEAL_LEVEL (uitleg + naam van de schakelaar).
-  Bronnen GEMETEN door mh-research 1 dec (Wowhead/Icy Veins/Mobalytics/stillsixty/warcraftmaps/conquestcapped): voor
-  alle 5 richtingen levelen de meeste gidsen in de levelboom en kopen ze op 40 Dual Spec. Wij weken af omdat we een
-  DUNGEON-volgorde (warcraftmaps/stillsixty Holy, Holy Specialization 5 eerst) vanaf 10 toonden. Teksten 6 talen
-  (zelf vertaald); itIT niet (Dual Spec-naam in it niet gemeten → Engels). Niet in het spel gezien.
-  Keuzes, Rob via Sparring: "advies": (1) Disc: zo laten (Shadow als levelvolgorde). (2) ✅ Druid Resto onder 40 →
-  Balance-levelvolgorde GEBOUWD: ORDERS.DRUID[1] (wowfdb.com, na Blizzards Balance-rework van 25 nov), HEAL_LEVEL.DRUID
-  = 1. Twee losse mh-research-rondes eens (alle node/spell-paren GEMETEN DB2 71139 boom 1089, rij-eisen OK). Let op: DB2
-  heeft de hotfix nog niet (oude namen, Improved Starfire 5 rangen; hotfix = 2). Bijeffect: richting Balance krijgt nu
-  ook een talentvolgorde (had er geen). Niet in het spel gezien. (3) LATER: vanaf 40 leest MH de ACTIEVE talentset; staat je levelset actief,
-  dan noemt hij toch healer-talenten (bestond al).
-  🔴 Vóór de release: de healer-levelvolgordes van 506fb21 (HEAL_LEVEL) krijgen nog een tweede onafhankelijke
-  controle; ze zijn nu door één onderzoeksronde gemeten (Sparring 01-12, Rob: juistheid gaat voor).
-- Later (Sparring 01-12, Rob): stable masters in de nieuwe gebieden.
-
-## ▶▶▶ 1 dec avond (Bouwchat 01-12 (5)): controleronde op de delta sinds v5.14.0 (bfc36c0), per class A+B
-
-Opdracht Sparring 01-12 (onder Robs go): alleen de tekst die sinds 5.14.0 bij kwam; A (met voordeur) en B (zonder,
-leest A niet) per class; eens = repareren, oneens of keuze = naar Sparring. Diff: `C:\Users\RobHu\Tools\verhuizing\
-delta-01-12.diff`. Rapporten: `...\verhuizing\controleronde-<class>-01-12.md` en `-B.md`.
-Stand per class:
-- ✅ Hunter (A 2F/8T, B 2F/9T). Gerepareerd: mana-regel COMMON (wand alleen Mage/Priest/Warlock, DB2 SkillRaceClassInfo
-  228 ClassMask 400), pet trainers +Harruk/Keldas/Quel'dora (FWIW_PETTRICKS_B/_K), Tracking "all creatures of one kind",
-  stal-reden, FCITY_SUB_PETTRAINER (jij leert, dan Beast Training), Trueshot Aura kop "put back on" (KeepIsToggle;
-  DB2 30 min), en op Sparrings keuze: voorraadregel munitie = wat in je ammo-vak zit (anders meest in tassen; anders
-  beste voor je level; ForeverAmmoHave 2e return), "40: Mail" bij de Hunter, Dismiss Pet "a little less happy".
-  Vertaald door mh-writer (7 packs). Harruk ruRU = Харрук (GEMETEN, gezet). Open: deDE/esES
-  Shaman-tekst zegt "Panzer"/"Armadura de mallas" voor Mail, de client zegt "Schwere Rüstung"/"Mallas" (SkillLine 413,
-  cache 71139) → in de Shaman-ronde meenemen.
-- ✅ Warlock (A 5F/9T, B 6F/5T). Gerepareerd (A+B eens): rijden = gratis via Felsteed-quest (Do this now 30-39 en 40+
-  eigen regels FDONOW_RIDE_SAVE_WARLOCK_FMT / _WARLOCK_ONLY_FMT, knop naar class quest; welkomstkaart NEWC_FIVE_5_WARLOCK
-  → What is what Riding); ForeverBuffs: Imp-advies volgen is geen eigen keuze meer; Summon Incubus in DEMONS; "20:
-  Ritual of Summoning … out of a fight"; Blood Pact = boek vanaf 4 (HTP + MBUFF_PET_WHY_GROUP); Dreadsteed vóór 25 nov
-  → warlock trainer Org/SW gratis; Curse of Recklessness "from 14"; FCITY_SUB_DEMONTRAINER "first villages: only Imp
-  and Voidwalker books, the guides say". FDONOW_RIDE_WARLOCK_FMT wordt niet meer gebruikt (sleutel blijft staan).
-- ✅ Warlock gecommit 6f79870.
-- ✅ Paladin (A 2F/7T, B 2F/7T). Gerepareerd (A+B eens): volgorde "What comes later" (60 onderaan); rijden: paard op
-  40 gratis en zonder rij-skill (DB2 MountCapability 555/556 ReqRidingSkill 0, GEMETEN; in het spel niet gezien) →
-  Do this now eigen takken (FDONOW_RIDE_SAVE_PALADIN_FMT 30-39, _PALADIN_ONLY_FMT 40 zonder paard, _PALADIN_FMT als
-  tip met paard, _PALADIN_CHARGER_FMT met Charger zonder rij-skill → Grayson/Danitha gratis) en welkomstkaart
-  NEWC_FIVE_5_PALADIN; Charger-regel met snelheid en "Did it before that?"; "Forsaken" → "Undead" (ChrRaces). Ook
-  (twee losse B-helpers, Warlock+Paladin): COMMON First Aid "the bigger ones come from manuals".
-  Vertaald (mh-writer). GEMETEN 1 dec: ChrRaces 5 = Untoter/Untote, Mort-vivant, No-muerto, Morto-vivo, Нежить (de
-  meervouden in de tekst volgen daaruit, AFGELEID); SpellName 13819 esES "Invocar a caballo de combate", esMX "Invocar
-  caballo de guerra" (klopt met de packs).
-- ✅ Paladin gecommit e543ded.
-- ✅ Mage (A 2F/8T, B 2F/8T). Gerepareerd (A+B eens): Immune-regel per school (Fire Blast is ook vuur, DB2 SchoolMask
-  4); Conjure rang 60 uit een boek maakt 10 (DB2 28612); Teleport: Dalaran (Alliance 50) niet bij de Portal Trainer,
-  plek onbekend; "his own city" → "their"; Well Fed niet van elk gekookt eten (Charred Wolf Meat, DB2) ook in
-  FWIW_FIRSTAID_B. Vertaling loopt.
-- ✅ Priest (A 1F/5T, B 2F/2T; nieuwe Priest-zinnen zelf kloppen met DB2). Gerepareerd (A+B eens): welkomstkaart
-  NEWC_FIVE_4 (bij lage levels minder of geen Resurrection Sickness; GEEN getal, zie keuzes); Light Feather voor
-  Levitate 1706 in de voorraadregel (MADE_SUPPLIES PRIEST); Touch of Weakness "hits you up close" + 10-min-buff.
-- ✅ Mage + Priest gecommit c4a766b.
-- ✅ Warrior (A 1F/4T, B 2F/3T). Gerepareerd (A+B eens): welkomstkaart punt 1 voor Warrior/Rogue = NEWC_FIVE_1_MELEE
-  (nieuwe rank komt vanzelf op je knop; DB2 SupercedesSpell-ketens GEMETEN, in het spel NIET gezien) en FWIW_RANKS_B
-  (mana-spells houden de oude rank, Warrior/Rogue/Bear-Cat niet); Bloodthrill "30 at the earliest" (rij 5, DB2);
-  "A fight starts with little or no Rage" (Charge geeft 9 vanaf 4) in HS_RAGE-zin en Warrior-tekst r.252.
-- ✅ Warrior gecommit 4a9b92c.
-- ✅ Rogue (A 0F/5T, B 1F/8T; Rogue-spelregels zelf kloppen met DB2). Gerepareerd (A+B eens): Touch of Zanzil krijg je
-  altijd bij de kist en kost Agility; Pick Lock heeft Thieves' Tools nodig (class quest 16 of kopen); Garrote/Ambush-
-  vraag bevat nu "behind the enemy" (het paneel toont alleen de vraag); "no heal spell of its own (some races have
-  one: F4)". Ook (Warrior B T3 + Rogue B F1, twee losse helpers): rijzinnen "next to the trainer" i.p.v. "him" (Velma
-  Warnam is een vrouw) en "on Zephras Isle the trainer does both" (Genn).
-  Vertaald (mh-writer). Open: esMX noemt Lockpicking "Forzar cerraduras" (ForeverClassQuests_esMX r.203) én "Ganzúa"
-  (ForeverHowToPlay_esMX) — SkillLine 633 esMX meten.
-- ✅ Rogue gecommit 33ee73e.
-- ✅ Shaman (A 2F/7T, B 2F/4T). Gerepareerd (A+B eens): de/fr perk-naam Reagenzwirtschaft / Économie des composants
-  (DB2 1225503); Windfury Totem "(32, on the totem bar, needs the Air Totem)"; Astral Recall "(block D)". Ook (A F2 +
-  mijn open punt van vanmiddag, DB2 GEMETEN): Mail-namen es "Mallas", mx "Malla", pt "Malha", de "Panzer" (trainer,
-  SpellName 8737) / "Schwere Rüstung" (vaardigheid) — ook de Hunter-regel deDE. En "40: Mail" in de Shaman-klasseregel
-  (A T6; zelfde DB2-feit als bij de Hunter, Sparring koos dat daar). Vertaling loopt.
-- ✅ Druid (A 1F/5T, B 0F/5T). Gerepareerd (A+B eens): Skyborne-keten "moonglade" `untilDone` (de teleport komt bij het
-  AANNEMEN van de laatste quest, dus de keten loopt tot die is ingeleverd; ForeverClassQuests StepRaw); Teleport:
-  Moonglade "from a quest …"; Feral Swiftness "15 at the earliest" + Dash "R in Cat Form"; "Stuck in roots … From level
-  10 (Bear Form)". Vertaling loopt.
-  Één helper: Maple Seed rood zonder "For Rebirth" (B T4); Alfina-stap misschien overbodig (A T4: meten of Sheldras
-  "Moonglade" ook zonder Child of Nature geeft); Balance 32+ label "Eclipse (3 points)?" kort (A T5, oud).
-  Vertaald. Nog meten: questnaam "Child of Nature" (94911/94912) per taal (staat Engels); deDE "Moonglade"/"Nighthaven"
-  Engels in de packs — AreaTable 493 / 7. deDE meten (Thunder Bluff blijft daar Engels, dus kan kloppen).
-- CONTROLERONDE KLAAR voor alle 9 classes. Daarna: Robs fout hierboven (fix 1, 3, dump), stable masters nieuwe gebieden.
-
-### ▶▶ BESLIST 1 dec laat — Rob via Sparring 01-12, letterlijk "advies" voor ALLE keuzes hieronder. NOG TE BOUWEN.
-Regels (Sparring) voor elk punt, ook de niet genoemde (Rogue/Shaman/Priest/Druid verderop): gemeten feit = repareren;
-gidsen oneens = beide noemen of zachter; alleen in het spel te meten = testpunt en de tekst niet stellig. Rob: juistheid
-gaat voor zuinigheid. Wel: één nette ronde, zelf meten waar het kan, weinig helpers (weeklimiet). Lint, push, geen tag.
-Vertalen: enUS + nlNL zelf, de 5 packs + it via één mh-writer-batch aan het eind.
-- Hunter: afleren/aanvalssnelheid → alleen testpunt. Hunter's Mark → "others skip it on enemies that will die soon (it
-  costs mana)". Kat → "a cat or a raptor". Start-quiver → "keep it: it holds your ammo and shoots faster". Niet temmen
-  boven je level → toevoegen als tooltip/DB2 het bevestigt. Slaapzak Thoradin's Wall → meten (Zygor), dan repareren.
-  "see Your pet" → "(on the Your keys tab)". Ammo (Hunter) → rood bij 0, oranje onder 200.
-- Warlock: "No stone … makes one" → alleen zeggen als de knop de MH-macro is (code). Na 20 → "Alone: the Voidwalker (or
-  Succubus/Incubus)". Soul bags → "the guides say". Felsteed/rijden-detectie → testpunt met de /run uit rapport A.
-- Paladin: Charger-kosten erbij (data heeft MH al). Seal of the Crusader → laten. Symbol of Divinity/Kings → niet
-  rood/oranje. Plate Mail → testpunt op 40 + tekst "at your trainer if the game does not teach it". Holy/Prot-tekst →
-  paard en Charger ook noemen. What is what Riding → Paladin-paard + Journeyman-terugweg toevoegen.
-- Mage: Shift-X op 12x4 (Arcane Brilliance-zin) → juiste toets of geen toets. Teleports in Overzicht/Do this now →
-  Portal Trainer i.p.v. class trainer. Mage Armor vs Ice Armor → één lijn: Ice/Frost Armor bij levelen, Mage Armor als
-  mana het probleem is; paneel en tekst gelijk. "half of your mana keeps coming back" → duidelijker. "Step back before
-  you cast" bij meer vijanden → toevoegen.
-- Overige keuzes in dit blok (Priest/Rogue/Shaman/Druid): volgens de regels hierboven.
-STAND Bouwchat 01-12 (7) (bijwerken per commit; enUS + nlNL zelf, de 5 packs nog NIET vertaald):
-- ✅ Hunter: Hunter's Mark "others skip it on enemies that will die soon"; "a cat or a raptor (both have Claw)" (DB2
-  SkillLineAbility 217 Raptor ↔ 16827 Claw, GEMETEN); koker "Keep … until you have a better one"; temmen boven je level
-  kan niet (GlobalStrings 12194 PETTAME_TOOHIGHLEVEL, GEMETEN; de grens "boven je level" zelf AFGELEID); slaapzak
-  "top of Thoradin's Wall … climb up from the Hillsbrad side, over a cart" (Zygor Forever GEMETEN: Arathi 22.48,24.13,
-  kar Hillsbrad 87.58,47.88); "(see "Your pet", on the Your keys tab)"; Hunter-munitie rood bij 0, oranje onder 200
-  (ForeverClassVendors). Afleren/aanvalssnelheid = testpunt.
-- ✅ Warlock: "No stone … makes one" noemt alleen nog de toets van MH's healthstone-MACRO (ForeverHowToPlay ~r.1340);
-  demon-regel MBUFF_PET_WHY_SOLO_SUCC zodra je Succubus/Incubus hebt; FWIW_BAGS_B "the guides say soul bags fit too".
-  Felsteed = testpunt met de /run uit rapport A.
-- ✅ Paladin: Charger-keten "three dungeons (Stratholme, Dire Maul, Scholomance), materials and 350 gold" (Wowhead
-  Forever, GEMETEN door rapport A); Plate Mail "if the game does not teach it to you by itself" (testpunt op 40);
-  Holy/Prot-teksten noemen nu Warhorse (40) en Charger (60); FWIW_RIDING_B: paard gratis op 40 zonder rij-skill +
-  Journeyman-terugweg (Grayson/Danitha); Symbol of Divinity 17033 / Symbol of Kings 21177 nooit rood/oranje, geen
-  koop-regel, geen opraak-melding (ForeverClassVendors OPTIONAL_REAGENT). Seal of the Crusader: gelaten.
-- ✅ Mage: Arcane Brilliance-zin "your Arcane Intellect key (**Shift-X**)" — vet, dus de 12x4-omzetting pakt hem nu
-  (was platte tekst = niet omgezet; de oorzaak GEMETEN in KeyMap-commentaar r.~1188); teleports/portals uit
-  `now`/`total` van ForeverTrainerCompute naar `out.portal` (Overzicht, Doe dit nu, trainer-pijl tellen ze niet meer;
-  "Learn now" noemt ze nog met hun Portal Trainer); Keep on Ice/Frost Armor + "(mana runs out before your health?
-  Mage Armor instead)" alleen als je Mage Armor kent (KEEP_NOTE `known`); Mage Armor-zin "half of your normal mana
-  regeneration" (DB2 6117, GEMETEN door B); Fire/Frost "step away" vóór Flamestrike/Blizzard. OPEN: de AoE-rij in het
-  paneel zelf heeft geen "stap weg"-noot (AOE_ORDER kent geen noten).
-- ✅ Warrior: "A swing of yours that misses, or that the enemy dodges or parries, gives no Rage."
-- ✅ Priest: Weakened Soul uitgelegd waar hij eerst staat (Human-regel); Mind Control "it is a **channel** …"; nieuwe tip
-  FDONOW_RIDE_FREEMOUNT op 40-41 mét rijden (niet Warlock/Paladin), want de oude regel verdween juist als je de gratis
-  mount kon halen. Res Sickness-grens = testpunt (getal blijft weg).
-- ✅ Rogue: Blind-regel "recipe from your class trainer at 34 (some guides: Poisons 150); Fadeleaf is a herb" (DB2 6510
-  GEMETEN door A); Horde leert Poisons pas bij Serge Hinott (quest 2480, WH GEMETEN door A); Pick Pocket-kistjes "from
-  about level 20" (ItemSparse 16882 iLvl 20, GEMETEN door B); voorraadregel Blinding Powder krijgt tooltip
-  FDONOW_SUP_MAKE_BLIND; welkomstkaart "no extra cost" i.p.v. "free"; esMX FCQ_CHAIN_RO_TOOLS "Ganzúa" (SkillLine 633
-  esMX + esES = Ganzúa, GEMETEN). "most guides" bij Stealth: gelaten (A: 4/5 gidsen).
-- ✅ Shaman: FWIW_REAGENTS_B "players report that Reincarnation still asked for an Ankh, so keep one with you".
-  esES/esMX Plate Mail GEMETEN: SpellName 750 = "Peto de malla" / "Malla de placas", 8737 = "Mallas" / "Malla" (de packs
-  kloppen).
-- ✅ Druid: Maple Seed-tooltip FDONOW_SUP_REBIRTH_HINT; deDE "Moonglade" (AreaTable 493) en "Nighthaven" (2361) zijn in de
-  client Engels (GEMETEN, packs kloppen). OPEN: questnaam "Child of Nature" per taal niet gemeten; Alfina = testpunt.
-- ✅ VERTAALD (één mh-writer-batch, zelf vertaald, niet door moedertaalsprekers nagekeken): ForeverHowToPlay_de/fr/es/
-  esMX/pt/ru, ForeverClassQuests_de/fr/es/esMX/pt/ru, Translations2026 (de/fr/es/pt/it), ruRU.lua. Namen GEMETEN in de
-  gamedata-cache (PETTAME_TOOHIGHLEVEL, Tarren Mill, Hillsbrad, Mage Armor, Rebirth, Succubus/Incubus, Warhorse,
-  Charger; quest 2479 de/fr/es). Engels gebleven: questnaam "Hinott's Assistance" in ptBR/ruRU (niet gemeten);
-  "raptor" als diersoort niet gemeten (CreatureFamily). itIT heeft geen ForeverHowToPlay/ClassQuests-bestand (valt
-  terug op Engels); itIT FWADV_HUN_4 is een oudere korte versie zonder koker-zin. check_drift: 3 oude gedrifte keys
-  (CODEX_VENOMSTONE_BODY, GEARLADDER_FOOT, MBUFF_EUI_OVERLAP_HINT), geen van deze ronde.
-- ✅ DRUID ZONDER BEAR FORM (Rob + Cisca via Sparring, vaste ja): oorzaak GEMETEN — RoleOrderSecs nam `pick or low`, dus
-  de Beer-rol zonder Bear Form (panel_dump: alleen Demoralizing Roar). Nu: geen rol bereikt én de eerste rol mist zijn
-  vorm → nil → de class-volgorde (Moonfire → Wrath) + "You get Bear Form from a class quest: do it now" (dump GEMETEN).
-  `run panel_dump` heeft nu per class-quest-level een scherm "solo, zonder quest N (…)" en de markering LEEG:
-  1551 schermen, 0 errors, LEEG 9 = alleen Paladin 1-3 zonder Seal of Righteousness (quest op 1; dan heb je alleen
-  autoattack en Holy Light: AFGELEID onschuldig, niet aangepast). Cat 20 zonder Cat Form: bleef Bear (al zo sinds 30 nov).
-  Testpunten: TESTLIJST "1 dec (heel laat)".
-
-### 🗳️ Keuzes voor Rob (controleronde) — Sparring legt ze hem voor
-Hunter (elk door één helper gevonden, niet gerepareerd):
-- Pet laten afleren kan ook zijn aanvalssnelheid wissen (A T4; Warcraft Tavern beta, launch-fix alleen tweedehands).
-  a) laten; b) zin "Check your pet's attack speed in its tooltip before and after."; c) één keer laten meten.
-- Hunter's Mark "enemies that need 3 or 4 shots" staat in geen gids (A T3). Voorstel: "others skip it on enemies that
-  will die soon (it costs mana)".
-- Kat is niet als enige het sterkst: raptor doet even veel (B T8).
-- "Do not sell the quiver or pouch you start with" is als vaste regel te streng (B T7).
-- Geen dier boven je eigen level temmen ontbreekt (B T5).
-- Slaapzak (Cozy Sleeping Bag): laatste stap aan de Hillsbrad-kant van Thoradin's Wall; één bron noemt twee tassen (B T9).
-- "see Your pet" op tabblad Levels verwijst naar tabblad Your keys (A T7): a) tekst "(on the Your keys tab)"; b) de
-  sectie naar het eerste tabblad.
-- Munitie wordt rood onder 200 (één stapel), dus na het eerste schot al (B T6, deel 2). Niet aangepast.
-Warlock (één helper):
-- ✅ Greshka (npc 12807, Stonard, "Demon Master") TOEGEVOEGD (Sparring: vaste ja) in Find en de Warlock-tekst.
-  Clientnamen GEMETEN 1 dec (Wowhead per locale + AreaTable 75/8, controle Turak/Thunder Bluff): ru Грешка; Stonard =
-  de Stonard, fr Pierrêche, es/mx Rocal, pt Pedregal, ru Каменор; Swamp of Sorrows = de Sümpfe des Elends, fr Marais
-  des Chagrins, es/mx Pantano de las Penas, pt Pântano das Mágoas, ru Болото Печали. Harruk ru = Харрук (gezet).
-- "No stone in your bags yet: [toets] makes one" kan een gewone Healthstone-itemknop noemen die niets maakt (A F4, code).
-- Na 20 blijft het demon-icoon "Alone: the Voidwalker" zeggen; gidsen: Succubus/Incubus tankt ook (A T8).
-- "Soul bags fit too" (FWIW_BAGS_B) als feit; alleen gidsen (A T9). Voorstel: "(the guides say soul bags fit too…)".
-- Felsteed gedaan, rijden toch niet "bekend": Do this now-regel kan blijven staan (A T6, spelersmeldingen); `/run`
-  in rapport A om te meten. Ook: ziet `Knows(5784)` een Felsteed als verzamel-mount? (B T5).
-- ✅ COMMON First Aid-recepten: gerepareerd (Warlock B T4 + Paladin B T6).
-Paladin (één helper):
-- Charger-keten: kosten (350 goud + spullen + 3 dungeons) staan er niet bij (A T1).
-- Seal of the Crusader: wat doe je na de Judgement? Voorstel A T3 (kost een extra knop per gevecht).
-- Voorraadregel kleurt Symbol of Divinity (30+) / Symbol of Kings (52+) rood/oranje, terwijl de tekst zegt dat je ze
-  bij het levelen niet nodig hebt (A T4). Advies: die twee niet rood maken.
-- Plate Mail "bij de trainer" vs What is what "als hij niet vanzelf komt" (A T5) — Rob kan meten op 40.
-- Holy/Prot-teksten noemen paard en Charger niet, Ret wel (A T7).
-- Welkomstkaart punt 4: Resurrection Sickness pas vanaf ~10 (B T5).
-- What is what "Riding": Paladin-paard en Journeyman-terugweg ontbreken (B T7).
-- Rob kan meten: Paladin 40 na class quest: rijdt het Warhorse zonder Apprentice Riding, en staat die in het spellbook?
-Mage:
-- ✅ GEBOUWD (Sparring: "ja"): Light Feather 17056 in de voorraadregel zodra je Slow Fall 130 kent (MADE_SUPPLIES
-  MAGE, zonder klik); teleport- en portal-levels in de Mage-regel (20/30, 40/50).
-- "In a group, Shift-X casts it" (Arcane Brilliance) klopt niet op 12x4: daar is Shift-X Fire Ward (A F2, code).
-- Teleports/portals tellen in Overzicht/Do this now nog als "bij je class trainer leren" (A T1, code van vóór 5.14.0).
-- Tekst raadt Mage Armor aan, paneel zegt "Keep on: Ice Armor" (A T2).
-- Mage Armor "half of your mana keeps coming back" leest als "helft terug" (B T4).
-- "Stap weg vóór je cast" niet in de regels voor meer vijanden (A T8).
-- "Learning to Ride" geeft zelf geen mount; de mount-verkoper geeft een vervolgquest (B T8). Ook Priest B T2 zegt dit
-  (twee losse B-helpers): ✅ FWIW_RIDING_B en FCITY_SUB_RIDING bijgesteld (Sparring: ja).
-Priest:
-- A en B ONEENS over de levelgrens zonder Resurrection Sickness: B GlobalStrings 20435 "below level 10" (en dan ook
-  geen durability), A volgt MH's dood-venster "below 11" (durability wel). Nu zonder getal ("at low levels less or
-  none"). Meten in het spel: sterf met een character van level 10 en lees de Spirit Healer-vraag. Na die meting ook
-  FWIW_DURABILITY_B ("Spirit Healer costs 25% extra", vast getal) gelijktrekken.
-- "Channel" bij Mind Control niet uitgelegd (A T3); "Weakened Soul" vóór de uitleg (A T4); de "first mount is free"-tip
-  verdwijnt zodra je Apprentice Riding hebt, net als je hem nodig hebt (A T5).
-Warrior:
-- ✅ GEBOUWD (Sparring: "ja"): Warrior/Rogue-munitie rood pas bij 0, oranje onder 20, zonder "one stack"-hint; ook de
-  oude ammo-tip pas onder 20 (ForeverClassVendors). Hunter blijft 200 (keuze Rob).
-- "A miss or a dodge gives no Rage": wiens dodge? Voorstel "A swing of yours that misses, or that the enemy dodges or
-  parries" (A T4).
-- ✅ Skyborne/Genn en "him": gerepareerd (zie Rogue).
-Shaman:
-- ✅ GEBOUWD (Sparring: "optie a", "oranje bij 1"): Fish Oil/Scales tooltip-hint FDONOW_SUP_LOOT_HINT; klik alleen naar
-  verkopers van een rode/oranje regel mét winkel (SupClickKey, ForeverDoNow); Ankh oranje bij 1, rood bij 0.
-- Reincarnation zonder Ankh kan je laten vastzitten tot je opnieuw inlogt (spelers 20/29 nov) (A T7 + B T4, optioneel).
-- FWIW_REAGENTS_B zegt dat de Ankh met de perk niet meer nodig is; spelers melden van wel (B buiten scope).
-- esES/esMX Warrior/Paladin "Peto de malla" / "Malla de placas" (Plate Mail) niet als clientnaam gemeten (writer zag
-  het; SpellName 750 Plate Mail es/mx meten).
-Rogue (één helper):
-- Blinding Powder: recept bij de trainer op 34, Poisons 150 (gidsen), Fadeleaf is een kruid (A T3).
-- Horde: Poisons leer je pas aan het eind bij Serge Hinott (quest 2480) (A T1).
-- "most guides say" bij Stealth: gidsen 4/5 tegen 3 (A zegt "most" mag, B twijfelt).
-- Pick Pocket "locked box" pas vanaf ~20 (B T3); Blinding Powder rood zonder uitleg in de voorraadregel (B T7);
-  welkomstkaart "walk back: that is free" (B T8: doodgaan zelf kost in Classic 10% durability; Forever niet gemeten).
-- MEET (Rob, Warrior 8): Heroic Strike rank 2 kopen, niets slepen: toont je eigen knop nu rank 2?
 
 
 ## 📌 Ouder, maar nog niet af — staat in `docs/NEXT_SESSION_ARCHIVE.md`
