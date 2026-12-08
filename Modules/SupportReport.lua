@@ -144,6 +144,48 @@ local function PlaceLine()
 	return ("%s (%s)"):format(tostring(name), tostring(instanceType))
 end
 
+--- 8 Dec 2026 (Rob via Sparring 08-12: "... begin nou met uitvoeren"): the last 3 MH errors from ErrorLog.lua.
+local function ErrorLines()
+	local out = {}
+	local recent = ns.ErrorLogRecent and ns.ErrorLogRecent(3) or {}
+	if #recent == 0 then
+		out[1] = "MH errors: none saved"
+		return out
+	end
+	out[1] = "Last MH errors:"
+	for i, e in ipairs(recent) do
+		local when = (date and e.last and e.last > 0) and date("%d %b %H:%M", e.last) or "?"
+		out[#out + 1] = ("%d. %dx %s (v%s, %s)"):format(i, e.count or 1, tostring(e.where), tostring(e.ver), when)
+		out[#out + 1] = "   " .. tostring(e.msg):sub(1, 240)
+	end
+	return out
+end
+
+--- The other loaded addons with their versions: a clash with another addon is the first thing to rule out.
+local function AddonsLine()
+	local num = (C_AddOns and C_AddOns.GetNumAddOns and C_AddOns.GetNumAddOns()) or (GetNumAddOns and GetNumAddOns()) or 0
+	local info = (C_AddOns and C_AddOns.GetAddOnInfo) or GetAddOnInfo
+	local loaded = (C_AddOns and C_AddOns.IsAddOnLoaded) or IsAddOnLoaded
+	local meta = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
+	local names = {}
+	for i = 1, num do
+		local okI, name = pcall(info, i)
+		if okI and type(name) == "string" and Safe(name) and name ~= addonName then
+			local okL, isLoaded = pcall(loaded, name)
+			if okL and isLoaded then
+				local okV, v = pcall(meta, name, "Version")
+				v = okV and Safe(v) or nil
+				names[#names + 1] = v and v ~= "" and (name .. " " .. tostring(v)) or name
+			end
+		end
+	end
+	if #names == 0 then
+		return "Other addons: none loaded"
+	end
+	table.sort(names)
+	return ("Other addons (%d): %s"):format(#names, table.concat(names, ", "))
+end
+
 --- Build the pasteable block. `what` is whatever the player typed after /mh report.
 function ns.BuildSupportReport(what)
 	what = (what or ""):gsub("^%s+", ""):gsub("%s+$", "")
@@ -160,11 +202,20 @@ function ns.BuildSupportReport(what)
 		"What I saw:",
 		what,
 		"",
+	}
+	for _, l in ipairs(ErrorLines()) do
+		lines[#lines + 1] = l
+	end
+	lines[#lines + 1] = AddonsLine()
+	lines[#lines + 1] = ""
+	for _, l in ipairs({
 		-- Both destinations, so the player uses whichever is already open rather than
 		-- being sent somewhere. Spec 31 B5.
 		"Send to: https://discord.gg/kBHaHcsASQ",
 		"     or: https://github.com/Huijting/MidnightHelper/issues",
-	}
+	}) do
+		lines[#lines + 1] = l
+	end
 	return table.concat(lines, "\n")
 end
 

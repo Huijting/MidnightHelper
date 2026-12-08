@@ -448,6 +448,11 @@ ns._mhLocales.enUS = {
 	SELFTEST_BUSY = "selftest: already running.",
 	REPORT_TITLE = "Copy this, and tell us what happened",
 	REPORT_CHAT_HINT = "Copy the box and paste it on Discord or GitHub. \"It told me something wrong\" counts — an out-of-date explanation is a worse fault here than an error message.",
+	-- 8 Dec 2026: /mh errors (ErrorLog.lua).
+	ERRLOG_NONE = "No Midnight Helper errors saved.",
+	ERRLOG_HEAD_FMT = "Midnight Helper errors saved: %d (newest first). /mh report sends the last 3 along.",
+	ERRLOG_TEST = "Test: MH now makes a real error on purpose. Type /mh errors to see it in the list.",
+	ERRLOG_CLEARED = "The saved Midnight Helper errors are cleared.",
 	REPORT_NO_DIALOG = "The copy window did not load. Reload with /reload and try again.",
 	CMDLIST_PAWN = "Export this spec's stat weights as a Pawn scale string.",
 	CMDLIST_EXPORT = "Export your gear and the gear in your bags as text for the Armory on midnighthelper.com: quick advice on your best set.",

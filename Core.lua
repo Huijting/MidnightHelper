@@ -2483,6 +2483,13 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 	--- /mh report [what you saw] — a pasteable report, both destinations in it (Spec 31 B5).
 	--- Everything after the word is the player's own description, so `/mh report the vault
 	--- said three slots` works in one go rather than making them find a text box first.
+	-- /mh errors [test|clear] — MH's own last errors (ErrorLog.lua, 8 Dec 2026).
+	if msg == "errors" or msg == "errors test" or msg == "errors clear" then
+		if ns.ErrorLogSlash then
+			ns.ErrorLogSlash(msg:match("^errors%s+(%a+)$"))
+		end
+		return
+	end
 	if msg:match("^report") then
 		local what = msg:match("^report%s+(.+)$")
 		if ns.ShowSupportReport then ns.ShowSupportReport(what) end

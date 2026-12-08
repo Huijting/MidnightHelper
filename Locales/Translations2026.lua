@@ -9608,24 +9608,41 @@ if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 	CMDLIST_REPORT = "Erstellt einen Bericht zum Einfügen — für einen Fehler, oder für etwas, das dir das Addon falsch gesagt hat.",
 	REPORT_TITLE = "Kopiere das, und erzähl uns, was passiert ist",
 	REPORT_CHAT_HINT = "Kopiere den Kasten und füge ihn auf Discord oder GitHub ein. „Es hat mir etwas Falsches gesagt“ zählt auch — eine veraltete Erklärung ist hier ein schlimmerer Fehler als eine Fehlermeldung.",
+	-- 8 Dec 2026 (Bouwchat 08-12): /mh errors, our own translation.
+	ERRLOG_NONE = "Keine Fehler von Midnight Helper gespeichert.",
+	ERRLOG_HEAD_FMT = "Gespeicherte Fehler von Midnight Helper: %d (neueste zuerst). /mh report schickt die letzten 3 mit.",
+	ERRLOG_TEST = "Test: MH erzeugt jetzt absichtlich einen echten Fehler. Gib /mh errors ein, um ihn in der Liste zu sehen.",
+	ERRLOG_CLEARED = "Die gespeicherten Fehler von Midnight Helper sind gelöscht.",
 	REPORT_NO_DIALOG = "Das Kopierfenster wurde nicht geladen. Mach /reload und versuch es noch einmal.",
 }) end
 if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 	CMDLIST_REPORT = "Prépare un rapport à coller — pour un bug, ou pour quelque chose que l'addon t'a dit de faux.",
 	REPORT_TITLE = "Copie ceci, et raconte-nous ce qui s'est passé",
 	REPORT_CHAT_HINT = "Copie le cadre et colle-le sur Discord ou GitHub. « Il m'a dit quelque chose de faux » compte aussi — une explication périmée est ici un défaut plus grave qu'un message d'erreur.",
+	ERRLOG_NONE = "Aucune erreur de Midnight Helper enregistrée.",
+	ERRLOG_HEAD_FMT = "Erreurs de Midnight Helper enregistrées : %d (les plus récentes d'abord). /mh report envoie les 3 dernières avec.",
+	ERRLOG_TEST = "Test : MH provoque maintenant une vraie erreur exprès. Tape /mh errors pour la voir dans la liste.",
+	ERRLOG_CLEARED = "Les erreurs enregistrées de Midnight Helper sont effacées.",
 	REPORT_NO_DIALOG = "La fenêtre de copie ne s'est pas chargée. Fais /reload et réessaie.",
 }) end
 if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 	CMDLIST_REPORT = "Prepara un informe para pegar — para un fallo, o para algo que el addon te dijo mal.",
 	REPORT_TITLE = "Copia esto y cuéntanos qué pasó",
 	REPORT_CHAT_HINT = "Copia el cuadro y pégalo en Discord o GitHub. «Me dijo algo incorrecto» también cuenta — una explicación desfasada es aquí un fallo peor que un mensaje de error.",
+	ERRLOG_NONE = "No hay errores de Midnight Helper guardados.",
+	ERRLOG_HEAD_FMT = "Errores de Midnight Helper guardados: %d (los más nuevos primero). /mh report envía los 3 últimos.",
+	ERRLOG_TEST = "Prueba: MH provoca ahora un error real a propósito. Escribe /mh errors para verlo en la lista.",
+	ERRLOG_CLEARED = "Los errores guardados de Midnight Helper se han borrado.",
 	REPORT_NO_DIALOG = "La ventana de copia no se cargó. Haz /reload e inténtalo otra vez.",
 }) end
 if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 	CMDLIST_REPORT = "Monta um relatório para colar — para um bug, ou para algo que o addon te disse errado.",
 	REPORT_TITLE = "Copie isto e conte o que aconteceu",
 	REPORT_CHAT_HINT = "Copie a caixa e cole no Discord ou no GitHub. “Ele me disse algo errado” também conta — uma explicação desatualizada é aqui um defeito pior do que uma mensagem de erro.",
+	ERRLOG_NONE = "Nenhum erro do Midnight Helper salvo.",
+	ERRLOG_HEAD_FMT = "Erros do Midnight Helper salvos: %d (os mais novos primeiro). /mh report envia os 3 últimos junto.",
+	ERRLOG_TEST = "Teste: o MH agora causa um erro real de propósito. Digite /mh errors para vê-lo na lista.",
+	ERRLOG_CLEARED = "Os erros salvos do Midnight Helper foram apagados.",
 	REPORT_NO_DIALOG = "A janela de cópia não carregou. Faça /reload e tente de novo.",
 }) end
 --- 2 sep — `/mh poisons` was gebouwd maar nergens vermeld, dus onvindbaar. Zie de opmerking
@@ -9651,6 +9668,10 @@ if ns._mhLocales and ns._mhLocales.itIT then fill("itIT", {
 	CMDLIST_REPORT = "Prepara un rapporto da incollare — per un bug, o per qualcosa che l'addon ti ha detto di sbagliato.",
 	REPORT_TITLE = "Copia questo e raccontaci cos'è successo",
 	REPORT_CHAT_HINT = "Copia il riquadro e incollalo su Discord o GitHub. «Mi ha detto una cosa sbagliata» vale eccome — una spiegazione superata qui è un difetto peggiore di un messaggio d'errore.",
+	ERRLOG_NONE = "Nessun errore di Midnight Helper salvato.",
+	ERRLOG_HEAD_FMT = "Errori di Midnight Helper salvati: %d (prima i più recenti). /mh report invia anche gli ultimi 3.",
+	ERRLOG_TEST = "Test: ora MH provoca apposta un vero errore. Scrivi /mh errors per vederlo nell'elenco.",
+	ERRLOG_CLEARED = "Gli errori salvati di Midnight Helper sono stati cancellati.",
 	REPORT_NO_DIALOG = "La finestra di copia non si è caricata. Fai /reload e riprova.",
 }) end
 

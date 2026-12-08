@@ -35,6 +35,18 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 8 dec (eigen foutenlog) — `/mh errors` en de fouten in `/mh report` (HERSTART het spel: nieuw bestand)
+
+Rob via Sparring 08-12, letterlijk: *"Ik volg jouw advies over het verbeteren van ons systeem dus begin nou met
+uitvoeren."* Buiten het spel getest (scratch el_test, het echte ErrorLog.lua + SupportReport.lua: 18 controles, 0 fouten).
+NIET in het spel gezien. Niet gereleased.
+- [ ] **`/mh errors test`:** in chat "Test: MH maakt nu expres een echte fout …". BugSack toont daarna een rode fout van
+  MidnightHelper (dat hoort zo, het is de test). Typ dan `/mh errors`: bovenaan "1x Modules/ErrorLog.lua:<regel>" en
+  onderaan "listening via: BugGrabber …".
+- [ ] **`/mh report`:** in het vakje staat onder "What I saw" nu "Last MH errors:" met die testfout, en een regel
+  "Other addons (…): …" met je andere addons en hun versies.
+- [ ] **`/mh errors clear`**, daarna `/mh errors`: "Geen fouten van Midnight Helper bewaard."
+
 ## 8 dec (toetsen terug na Blizzard) — toetsenblok: vraag "toetsen terugzetten?" en veilig ongedaan maken (`/reload`; punt KB)
 
 Rob via Sparring 08-12, letterlijk: *"B"*. Waarom: op 9 dec (EU 10 dec) zet Blizzard bij veel spelers de toetsen terug naar

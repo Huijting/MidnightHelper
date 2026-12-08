@@ -17,14 +17,30 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 8 dec (Bouwchat 08-12) — de stand
 
+EL. 🧾 **Eigen foutenlog (klus 4)** (zelfde zin van Rob als RS hieronder). GEBOUWD, wacht op test (TESTLIJST "8 dec
+   (eigen foutenlog)", 3 regels; HERSTART: nieuw bestand), NIET gereleased. Nieuw `Modules/ErrorLog.lua`, als eerste van
+   onze bestanden in BEIDE toc's. Bewaart de laatste 20 fouten waarvan tekst of stack "MidnightHelper" noemt in
+   `MidnightHelperDB.errorLog` {msg, where = bestand:regel, stack, ver, first, last, count}; vóór ADDON_LOADED in een
+   wachtrij, bij PLAYER_LOGIN in de db. Drie ingangen, de eerste die bestaat wint (GEMETEN in BugGrabber v12.1.3):
+   (1) BugGrabber: EventRegistry "BugGrabber.BugGrabbed" + `BugGrabber:GetErrorByID` (BugGrabber zet zelf
+   seterrorhandler op een no-op, r. 924); (2) zonder BugGrabber met C_ScriptErrors: eigen SCRIPT_ERROR-luisteraar;
+   (3) anders seterrorhandler-wrapper die de vorige handler ALTIJD aanroept en alleen op de melding beslist. Alles in
+   pcall, secrets worden weggegooid. `/mh errors [test|clear]` (Core.lua) toont lijst + ingang; "test" gooit via
+   C_Timer een echte fout in ErrorLog.lua. `/mh report` (SupportReport.lua): laatste 3 MH-fouten + "Other addons (n):
+   naam versie, …". 4 teksten in 8 talen (de/fr/es/pt/it/ru door ons vertaald). Test: scratch el_test 18/18.
+   NIET getest: of 12.1.7/Forever C_ScriptErrors hebben (ingang 2) en of SCRIPT_ERROR ook vuurt met scriptErrors uit.
+
 RS. 🔒 **Slot vóór de release (klus 3)** (Rob via Sparring 08-12, letterlijk: *"Ik volg jouw advies over het verbeteren
    van ons systeem dus begin nou met uitvoeren."*). `.github/workflows/release.yml`: vóór de packager nu Gate 1 = lint
    (0 HARD) en Gate 2+3 = tag (zonder `v` en `-forever`) gelijk aan `## Version` in MidnightHelper.toc én
    MidnightHelper_Camelot.toc, en RELEASE_NOTES.md byte-gelijk (`cmp`) aan docs/CURSEFORGE_<ver>.md. Faalt er één, dan
    stopt de run vóór CurseForge/Wago/GitHub. Packager vast op `01e8631a…3812 # v2.7.0` (GEMETEN: run 47905832212 van
    5.18.3 laadde @v2 als die SHA; `git ls-remote --tags`: v2^{} = v2.7.0^{}). Nieuw: `workflow_dispatch` met invoer
-   `tag` draait ALLEEN het slot (alle packager-stappen eisen `github.event_name == 'push'`). Uitslag van de proef: zie
-   hieronder bij de commit / melding aan Sparring.
+   `tag` draait ALLEEN het slot (alle packager-stappen eisen `github.event_name == 'push'`). Commit f35b79c. GEMETEN op
+   GitHub: run 48087381533 (tag=v5.18.3) groen, packager-stappen overgeslagen; run 48087389110 (tag=v9.9.9) rood in
+   Gate 2+3 met 3 fouten (beide toc's 5.18.3, docs/CURSEFORGE_9.9.9.md bestaat niet). NIET getest: een rode lint in CI
+   (AFGELEID: lint_addon.py geeft exit 1 bij HARD), het "tekst wijkt af"-pad met een bestaand bestand, de `-forever`-tag
+   en een echte tag-push met de vaste SHA (dat is pas de volgende release).
 
 KB. 🔴 **Blizzard zet op 9 dec (EU 10 dec) toetsen, macro's, CVars en Edit Mode terug** (regie 8 dec, API_WATCH.md
    [2026-12-08]). ✅ **Optie B GEBOUWD** (Rob via Sparring 08-12, letterlijk: *"B"*), wacht op test (TESTLIJST "8 dec
