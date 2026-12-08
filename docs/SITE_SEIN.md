@@ -28,10 +28,24 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 8 dec 2026 — RELEASE 5.18.4 (toetsenblok na Blizzards terugzet; fouten in /mh report; Forever "Quest N of M")
+- Tag + commit:   v5.18.4 / de release-commit "Release 5.18.4" (hash volgt bij "staat op CurseForge")
+- Status:         getagd
+- Mag op de site: ja zodra "staat op CurseForge" (Rob via Sparring 08-12, letterlijk: "Go voor 5.18.4."). Nieuws:
+                  `docs/CURSEFORGE_5.18.4.md` (= `RELEASE_NOTES.md`). Cijferstrook: versie 5.18.4, datum 8 dec 2026.
+                  Herstart nodig in Midnight én Forever (nieuw bestand ErrorLog.lua).
+- Speler ziet:    na Blizzards terugzet van toetsen (9 dec, EU 10 dec) vraagt MH bij het inloggen of hij de bloktoetsen
+                  terug mag zetten: klik "Put keys back" *(getest door Rob)*. Ongedaan maken verandert alleen nog toetsen
+                  die MH zelf zette. /mh report neemt nu de laatste MH-fouten en je andere addons mee *(getest door Rob)*.
+                  Forever: "Quest 3 of 9" op het class-quest-kaartje *(getest door Rob)*.
+- Knoplabels:     KEYBLOCK_KEYS_YES, KEYBLOCK_KEYS_NO, KEYBLOCK_KEYS_ASK_FMT
+- Commando's:     /mh report (bestond al; nu met fouten en addons)
+- Spel:           allebei (toetsenblok, report: allebei; "Quest N of M": Forever)
+
 ## 7 dec 2026 — Forever: het class-quest-kaartje zegt "Quest N of M"
-- Tag + commit:   geen tag (commit: zie git log, "Quest N of M")
-- Status:         alleen op main
-- Mag op de site: nee (nog niet getest, niet uit)
+- Tag + commit:   v5.18.4 (commit fe0df61)
+- Status:         getagd (in 5.18.4)
+- Mag op de site: ja, met de release (getest door Rob 8 dec: "1 en 2 gecontroleerd en goed gekeurd")
 - Speler ziet:    bovenaan elk class-quest-kaartje klein "Quest 3 of 9 · Shaman · Level 20": hoeveel quests de keten
                   heeft en waar je zit. Geen tijd. Niet bij ketens met twee takken tegelijk.
 - Knoplabels:     FCQ_CARD_STEP_FMT (bestond al)

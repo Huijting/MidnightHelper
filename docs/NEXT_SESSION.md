@@ -17,6 +17,11 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 8 dec (Bouwchat 08-12) — de stand
 
+R4. 🚀 **RELEASE 5.18.4 — getagd door Bouwchat 08-12** (Rob via Sparring 08-12, letterlijk: *"Go voor 5.18.4."*). Bevat
+   v5.18.3..HEAD: toetsenblok na Blizzards terugzet (KB), eigen foutenlog + /mh report (EL), Forever "Quest N of M" (SN),
+   gather-seed 120 plekken. `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.18.4.md` (cmp gelijk). Eerste release door het slot
+   (RS). Uitslag run en CurseForge: volgt in de vervolgcommit.
+
 EL. 🧾 **Eigen foutenlog (klus 4)** (zelfde zin van Rob als RS hieronder). ✅ GETEST door Rob 8 dec in Forever na een
    herstart (via Sparring 08-12: *"tot nu toe blijkt het helemaal goed te gaan"*; zijn /mh report toonde de testfout
    ErrorLog.lua:230 en 56 andere addons). NIET gereleased; Sparring vroeg Rob om een go voor 5.18.4. Nieuw `Modules/ErrorLog.lua`, als eerste van

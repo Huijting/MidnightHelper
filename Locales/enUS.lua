@@ -4309,6 +4309,9 @@ ns._mhLocales.enUS = {
 	CHANGELOG_5170_3 = "Forever: Which weapon? explains for every class what a new weapon type means. How to play has more When needed tips (Cold Snap, Seal of Wisdom, Curse of the Elements, Dampen Magic, Shaman cleansing totems and more).",
 	CHANGELOG_5170_4 = "Forever: Skill up shows roughly what buying the rest of your ingredients costs.",
 	-- 5.18.1, 6 Dec 2026 (Rob via Sparring 06-12: "go voor 5.18.1"). Player things only.
+	CHANGELOG_5184_1 = "Key block: on 9 and 10 December Blizzard put many players' keybindings back to an older backup. If your block keys no longer press the block, Midnight Helper asks at login: click \"Put keys back\". Only the keys change; your buttons stay. Undo now only changes keys Midnight Helper set itself.",
+	CHANGELOG_5184_2 = "Reporting a problem? /mh report now adds Midnight Helper's last errors and your other addons, so we can see straight away what went wrong.",
+	CHANGELOG_5184_3 = "Forever: the class quest card shows how far you are, for example \"Quest 3 of 9\".",
 	CHANGELOG_5183_1 = "Forever: new Extras tab in the overview window, for optional, handy things you can go and get. We will keep adding to it. Now: the Cozy Sleeping Bag, Explorer's Knapsack (14), Red Bag (16), Hyjal Postal Satchel (18) and your free first mount at 40. \"Help me with this\" guides you with a card, the arrow and fireworks at the end.",
 	CHANGELOG_5183_2 = "No pop-ups when you level up in a fight or a dungeon: fireworks and windows wait until you are out, then show once. Thanks to Samtat for the ideas on our Discord!",
 	CHANGELOG_5183_3 = "Forever gear tips: a grey line says when an item is just not better because of the enchant you would lose. Enchants are shown as their stats in the game's own words.",

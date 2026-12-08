@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented in this file.
 
+## 5.18.4
+
+📌 **2026-12-08, RELEASE (Rob via Sparring 08-12, letterlijk: "Go voor 5.18.4."; gewone release, geen beta).** Commits
+v5.18.3..HEAD + deze release-commit. In-game: CHANGELOG_5184_1 t/m _3. `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.18.4.md`
+(byte-gelijk). Nieuw bestand Modules/ErrorLog.lua in beide toc's → herstart in beide spellen. Eerste release door het
+nieuwe slot in release.yml (lint, versie = toc's, notes = archief) en met de packager vast op v2.7.0.
+
+- **Toetsenblok na Blizzards terugzet van toetsen (9/10 dec)** (07eadcc): login-vraag "bloktoetsen terugzetten?",
+  `/mh block check [test]`, ongedaan maken (toetsenblok en `/mh apply`) verandert alleen nog toetsen die MH zette.
+  Getest door Rob 8 dec.
+- **Eigen foutenlog** (1b1852c): laatste 20 MH-fouten in SavedVariables, `/mh errors [test|clear]`, `/mh report` met
+  de laatste 3 fouten en de andere addons. Getest door Rob 8 dec in Forever.
+- **Forever class-quest-kaartje "Quest N of M"** (fe0df61). Getest door Rob 8 dec.
+- Gather-seed opnieuw gebouwd (120 plekken op 5 kaarten).
+- Dev: release.yml-slot + vaste packager (f35b79c); `/mh errors`, `/mh block check`.
+
 ## 5.18.3
 
 📌 **2026-12-07, RELEASE (Rob via Sparring 07-12, letterlijk: "Go voor 5.18.3. Vermeld ook duidelijk bij de changelog
