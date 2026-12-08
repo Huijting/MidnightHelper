@@ -14036,3 +14036,235 @@ Elke regel: `- [JJJJ-MM-DD]` + emoji + vette kop, met de code-toetsing erin
     al gepusht, in ándere bestanden), en `docs/API_WATCH.md` stond op **13895** regels met **geen**
     `[2026-12-07]`-kop — ik overschrijf dus niemand. `docs/NEXT_SESSION.md` heb ik bewust **niet** bijgewerkt:
     mijn opdracht verbiedt elk ander bestand dan dit.
+- [2026-12-08] 🔴 **Eén [MOET GEFIKST], en het is er een met een DATUM: Blizzard draait op 9 december (EU: 10
+  december) de keybindings, macro's, CVars én Edit-Mode-instellingen van ÁLLE spelers terug naar een back-up van
+  vóór 12.1.7. MH's eigen geheugen gaat daar niet mee terug, en `Modules/KeyBlock.lua` schrijft dat geheugen bij
+  "ongedaan maken" zonder controle over de teruggezette toetsen heen. Verder is de [MOET GEFIKST] van gisteren
+  dubbel gesloten (in de code én door Blizzard zelf), is er na 17 dagen een nieuwe SimC-addon-release (alleen een
+  TOC-bump) en spreekt de Forever-tuning van vandaag één MH-zin tegen.**
+  ⚠️ Methodenoot. `HEAD` stond los (`73b9300b`), `git checkout main` + `git pull --rebase origin main` gaf 43
+  bestanden aan nieuw werk binnen; daarna `HEAD` = `main` = `origin/main` = **`73b9300b`** *"Nachtcontrole
+  2026-12-08"* en `git status --short` **leeg**. `us.forums.blizzard.com`, `warcraft.wiki.gg` en
+  `news.blizzard.com` zijn in deze sessie **niet** met WebFetch te benaderen (egress); alle forumtekst,
+  wikitekst en hotfixtekst hieronder is eerstehands gelezen via Exa **met** cache-buster `?nocache=20261208` —
+  géén samenvattingen. Discourse-JSON (`/t/<id>.json`, `/raw/<id>/1`, `/search.json`) in plaats van de
+  HTML-pagina's, omdat die de postaantallen en tijdstempels letterlijk geven. De SimC-diff is gemeten in een
+  eigen `--filter=blob:none`-kloon, niet uit releasenotes.
+  🔴 Positieve controle in dezelfde run, dezelfde scope, dezelfde vlaggen (`--include=*.lua`, zonder
+  `.git`/`docs`/`tools`/`dist`): `C_EditMode` → **3** bestanden, `SaveBindings` → **6**, `EditMacro` → **6**,
+  `C_CVar.SetCVar` → **4**, `C_Traits` → **14**, `issecretvalue` → **126**. Mijn nul-resultaten hieronder
+  (`GamePadEnabled` **0**, `C_StableInfo` **0**, `IsSpellCrowdControl` **0**, `edit-mode-cache` **0**) komen dus
+  van een patroon dat in dezelfde run bewézen iets vindt. Op de forum-zoekkant idem: dezelfde `search.json` die
+  **0** posts gaf voor `"12.2.0 PTR Changes"` vond in dezelfde run topic **2442908** en topic **2437287**.
+  - 🔴 **[MOET GEFIKST] — Blizzard rolt op 9 dec (EU/KR/TW: 10 dec) ALLE keybindings, macro's, CVars en
+    Edit-Mode-instellingen terug; MH's eigen snapshot gaat niet mee terug en wordt daarna blind teruggeschreven.**
+    Eerstehands gelezen: blue post van **Linxy**, topic `2442908` *"Keybindings, Macros, CVars, and Edit Mode
+    Settings Restoration Incoming – December 9"*, geplaatst **8 dec 03:12:49 UTC** (dus vannacht; er staat ook
+    een EU-variant *"– 10 December"* van dezelfde hand). Letterlijk: *"With the launch of Talebound last week, we
+    introduced a bug that could overwrite some players' keybindings, macros, Edit Mode settings, and console
+    variables (CVars)."* en *"restoring the affected data requires us to roll back everyone's keybindings,
+    macros, Edit Mode settings, and CVars to our most recent backup taken before the Midnight: Echoes of the
+    Worldcore update. This restoration will take place during a short downtime period on Wednesday, December 9
+    (Thursday, December 10 in EU, KR, and TW)."* De post noemt zelf de vier bestanden die worden teruggezet:
+    `macros-cache.txt`, `bindings-cache.wtf`, `config-cache.wtf` en `edit-mode-cache-account.txt`.
+    - 🔑 **GEMETEN, en dit is de kern:** beide TOC's zeggen `## SavedVariables: MidnightHelperDB`
+      (`MidnightHelper.toc:15`, `MidnightHelper_Camelot.toc:9`), dus MH's hele geheugen staat in
+      `SavedVariables/MidnightHelper.lua` — **geen** van de vier bestanden die Blizzard terugzet. MH's herinnering
+      overleeft dus een terugdraaiing van precies de spelstaat die die herinnering beschrijft. GEMETEN:
+      `edit-mode-cache` komt **0×** in de addon voor, MH leest die bestanden dus niet zelf.
+    - 🟢 **[AL AFGEDEKT] — de macro's.** MH zoekt elke macro vóór het schrijven opnieuw **op naam**, nooit op een
+      opgeslagen index: `Modules/ForeverBlock.lua:1166` (`OwnMacro(key)`) + `:1177-1183`,
+      `Modules/ForeverMacros.lua:1191-1197` (`Exists(d)`), `Modules/ForeverSmartBuff.lua:95` + `:126`
+      (`GetMacroIndexByName`), `Modules/InterruptMacros.lua:756-769`. Een teruggedraaide macrolijst levert dus
+      gewoon een nieuw aangemaakte macro op. Hier hoeft niets te gebeuren.
+    - 🔴 **[MOET GEFIKST] — de toetsen en de CVar-snapshot.** `Modules/KeyBlock.lua:1836-1839` schrijft bij
+      "ongedaan maken" `b.was` uit MH's eigen snapshot rechtstreeks terug met `SetBinding(b.key, b.was)`, en
+      `:1895-1896` zet `snap.autoPush` terug met `C_CVar.SetCVar` — **zonder te kijken of de toets op dat moment
+      nog de toets is die MH er ooit neerzette**. Die snapshot staat in `db.keyBlockSnapshots`
+      (`Modules/KeyBlock.lua:1242-1283`). Na 9/10 dec kan hij een toetsenset beschrijven die niet meer bestaat, en
+      dan schrijft "ongedaan maken" de oude set over de net teruggezette heen. Dezelfde vorm, dezelfde
+      onbeschermdheid: `Modules/BarEightKeys.lua:338-347` en `Modules/ForeverMacros.lua:1351-1362`.
+      ⚠️ **Wat ik NIET weet: waartegen het moet controleren.** De richting is duidelijk (vóór het terugschrijven
+      de huidige binding uitlezen en vergelijken — `Modules/ForeverMacros.lua:1351` doet dat al voor een unbind:
+      *"no command = unbind; verified by reading the key back"*), maar ik weet niet of Rob liever één keer
+      waarschuwt en de snapshot laat staan. Ik verzin geen API en verander niets.
+    - 🟠 **Een KEUZE, geen bug: de Edit-Mode-kant.** `edit-mode-cache-account.txt` gaat mee terug; MH's eigen
+      layoutstrings in `db` niet (`Modules/EditModeBackup.lua`, `Modules/ForeverLayoutCarry.lua`). Opnieuw
+      toepassen is precies waar die modules **voor** zijn, dus "fout" is het niet — maar het maakt Blizzards
+      restauratie stil weer ongedaan. Dat is er een voor Rob, niet voor mij.
+    - ⏰ **Robs eigen datum is 10 december** (EU), dus dit is een waarschuwing van twee dagen. Dat is de reden dat
+      dit vandaag bovenaan staat.
+  - 🟢 **GESLOTEN — mijn [MOET GEFIKST] van gisteren is dubbel afgehandeld, en één open punt is nu gemeten.**
+    1) **In de code.** GEMETEN in de bron: commit `1dbd5bf` (**7 dec 08:55:01 +0100**) *"Forever: hidden talents
+    do not count for the spec; Hemorrhage without a percentage"*, met in het bericht Robs woorden via de sparring
+    *"Op vraag twee en drie is het antwoord ja."* `SpecBand()` begrenst nu op posX **én** posY:
+    `Modules/ForeverMacros.lua:955-962` leest `if n.posX < 800 or n.posX > 11100 or y < 1900 or y > 6000 then` →
+    `hidden`/`hiddenPts`, en de reden komt in `/mh macros check`. **Mijn open punt (a) van gisteren — de geldige
+    PosY-reeks — is daarmee gemeten en vervalt:** het commitbericht noemt DB2 TraitNode `1.60.1.71309`, **467 van
+    de 470** nodes in X 1020-10880 / Y 2120-5740. Punt (b) is deels beantwoord: niet één maar **drie** off-grid
+    nodes — Hunter **104982**, Hunter **105003**, Priest **105865**.
+    2) **Bij Blizzard.** Het Forever-hotfixartikel van **7 dec** zegt letterlijk: *"Fixed an issue where some
+    Priest and Hunter talents from the early development of Forever were unintentionally accessible. Talent points
+    spent on these talents have been refunded."* De trigger is dus óók weg.
+    3) ⚠️ **Wat blijft staan, eerlijk:** `Modules/SimcExport.lua:405-412` heeft nog steeds géén grid-grens
+    (GEMETEN: het exporteert elke node met `ranksPurchased > 0`). Met teruggegeven punten kan geen speler daar nog
+    rangen hebben, dus het is niet meer bereikbaar — **geen [MOET GEFIKST] meer**, wel een latent punt. En er is
+    geen nieuwe client-build, dus de drie off-grid-rijen zitten vermoedelijk nog ín de data van 71309; ik heb ze
+    vandaag **niet** opnieuw gemeten.
+  - 🟢 **[AL AFGEDEKT] + een nieuw feit: de Hemorrhage-40% is nu wél live bevestigd.** Dezelfde commit haalde
+    *"15%"* uit `Modules/ForeverHowToPlay.lua:836` en uit de 7 packs, met als reden dat build 71309 nog 15% zei en
+    *geen hotfix het live bevestigde*. Dat laatste is sinds vandaag onwaar: het Forever-hotfixartikel van 7 dec
+    zegt letterlijk *"Hemorrhage now deals 145% weapon damage (was 100%), increased to 210% with a dagger
+    equipped (was 145%), and increases Rupture and Garrote damage done by the Rogue by 40% (was 15%)."* GEMETEN:
+    `:836` zegt nu *"for 15 seconds your Rupture and Garrote do more damage to that enemy"* — waar, maar zonder
+    getal. Wil Rob de **40%** terug, dan is dat nu te verantwoorden. Ik verander niets.
+  - 🧰 **SimC-addon: NIEUWE RELEASE `12.1.7-01` — de eerste sinds 20 nov — maar het is uitsluitend een TOC-bump.
+    [RAAKT ONS NIET].** GEMETEN eerstehands: `git ls-remote --tags` geeft **293** tag-refs (gisteren **292**), en
+    de nieuwe is `12.1.7-01` = commit `52b37fe`, **7 dec 14:50:09 -0800** (= 22:50 UTC), titel letterlijk *"Update
+    version for 12.1.7 to avoid out-of-date warning"*. De diff `12.1.5-05..12.1.7-01` is in een eigen kloon
+    gemeten en is **één bestand, 2 regels bij, 2 regels weg**: `Simulationcraft.toc` gaat van
+    `## Interface: 120100, 120105, 16001` naar `## Interface: 120105, 120107, 16001` en de versiestring van
+    `12.1.5-05` naar `12.1.7-01`. **Nul codewijzigingen**, dus niets te toetsen aan `ItemString` of
+    `ns.BuildSimcProfile` in `Modules/SimcExport.lua` (dat volgens zijn kopcommentaar `12.1.0-04` +
+    `12.1.0-alpha-06` volgt). Geen nieuw item-modifier-type, geen nieuwe profielregel. 📌 Zijpunt, GEMETEN: MH's
+    retail-TOC noemt `120107` al (`MidnightHelper.toc:1` = `120007, 120100, 120105, 120107`), dus MH heeft geen
+    vergelijkbare bump nodig; SimC liet `120100` juist vallen.
+  - 📰 **Retail-hotfixes van 7 dec: drie regels in ons terrein, geen ervan een API-wijziging.** Eerstehands mét
+    cache-buster op `worldofwarcraft.blizzard.com/en-us/news/24315749` — de nieuwste sectie is nu **December 7,
+    2026** (gisteren was dat nog 4 dec).
+    - 🟠 **`Talebound — "GamePadEnabled is now enabled by default."`** [RAAKT ONS NIET] voor direct gebruik:
+      GEMETEN **0** treffers op `GamePadEnabled` in de addon. Indirect wél iets om te weten: Edit-Mode-layouts
+      worden per UI-type apart opgeslagen (Blizzards eigen 1.60.1-notes van 8 okt: *"Edit Mode layouts are now
+      saved separately for each UI type (mouse and keyboard vs. gamepad)"*), dus een Talebound-character kan op de
+      gamepad-set zitten. 🟢 [AL AFGEDEKT] tegen een indexverschuiving: `Modules/EditModeBackup.lua:1017-1052`
+      zoekt de weg terug **op naam** en doet niets als de naam er niet is (comment `:1022-1024` noemt de derde
+      preset *"Gamepad"* al, GEMETEN op de PTR), en `Modules/ForeverLayoutCarry.lua:155-185` voegt en activeert
+      alleen op naam, alles achter `pcall`. ⚠️ Of de gamepad-set een **andere verzameling layouts** is, kan ik
+      zonder client niet meten; dat voegt zich bij de openstaande `interfaceStyle`-vraag.
+    - 🟢 **`"Hunters with the Animal Companion talent acquired should now have access to their bonus pet slot in
+      the Stable UI."`** [RAAKT ONS NIET]: GEMETEN **0** treffers op `C_StableInfo` en op `StableSlot`. De enige
+      treffer op *Animal Companion* is een comment over passieve nodes (`Modules/KeybindingData.lua:311`) en gaat
+      niet over stalplekken.
+    - 🟢 **`"Fixed a visual issue that occurred when Multisampling Anti-Aliasing and DirectX 11 graphics options
+      were selected."`** [RAAKT ONS NIET]: grafisch, geen API.
+    - 📋 **Known issues bijgewerkt 7 dec 18:52 PST** (topic `2435304`, eerstehands gelezen): *"Some UI settings
+      may reset after switching from Talebound to Midnight"* staat nu op **`fixed`** — dat is de bug waar de
+      restauratie van 9/10 dec bij hoort. Nog **open**: *"Gaining a level while in Edit Mode causes any unsaved
+      changes to reset"* en *"Cooldown Manager shows a 'No buff to track' tooltip for empty trinket buff slots
+      instead of hiding them"*. 🟢 [AL AFGEDEKT]: MH raakt de cooldown-viewers alleen als ankerdoel aan, achter
+      `if s.system == 20 and ... and _G.UtilityCooldownViewer and _G.EssentialCooldownViewer`
+      (`Modules/EditModeBackup.lua:1413-1417`); GEMETEN **1** bestand met `CooldownViewer`, en geen enkele kale
+      aanroep.
+  - 🏗️ **[RAAKT ONS NIET] — geen nieuwe client-build, vierde dag.** GEMETEN eerstehands op
+    `wago.tools/builds?nocache=20261208`: nieuwste retail = **12.1.7 (71319)**, `wow`, gedetecteerd **5 dec
+    02:44:02**; nieuwste `wowf` = **1.60.1 (71309)**, **5 dec 00:57:08**; `wowxptr` = **12.2.0 (71269)**, 3 dec
+    18:06:03. Alle drie identiek aan gisteren. Geen build van 6, 7 of 8 dec, op geen enkele tak.
+  - 🧱 **[RAAKT ONS NIET] — nul nieuwe Blizzard-UI-code.** GEMETEN eerstehands met `git ls-remote --heads` op
+    `Gethe/wow-ui-source`: `live` = **`440c243e`**, `forever` = **`e52e9b10`**, `ptr2` = **`74ed16a8`**,
+    `ptr` = **`81c2cff5`**, `beta` = **`078d0cf7`**, `forever_ptr` = **`2883784e`** — **alle zes byte-voor-byte
+    gelijk** aan mijn meting van gisteren. Er is dus geen diff om te toetsen.
+  - 📚 **[RAAKT ONS NIET] — de drie wiki-API-pagina's zijn onveranderd, en de 12.2.0-API-post bestaat nog niet.**
+    `Patch_12.1.7/API_changes`: nog steeds dezelfde twee Summary-items (GUID server-/spawn-ID-obfuscatie met
+    *"This change will be available for testing in a future build of 12.1.7"*; en *"TOC directives no longer
+    expand variables such as [Game] or [Family]. Instead, these lines are entirely skipped"*).
+    `Patch_12.2.0/API_changes`: Summary nog steeds **leeg** (`...`), TOC `120200`; de pagina verwijst als bronnen
+    naar *"Midnight 12.2.0 PTR Changes"* en *"Midnight: Eclipse PTR Development Notes"* en als volgende patch naar
+    `Patch 12.2.5` — die regels heb ik gisteren niet vastgelegd, dus ik noem ze **niet** nieuw.
+    `Patch_1.60.1/API_changes`: notable changes nog t/m **7 okt** (build 70291), blue posts t/m **16 okt**.
+    🔴 GEMETEN: de addon-gerichte post bestaat nog niet — forum-`search.json` op `"12.2.0 PTR Changes"` geeft
+    **0** posts, en `Patch_12.2.0/API_changes/notes` bestaat niet (`CRAWL_NOT_FOUND`). De 12.2-dev-notes die er
+    wél staan (topic `2437748`, Linxy, 3 dec 17:52, blue tracker meldt een blue van ~9 uur geleden) zijn
+    inhoudelijk: zone, lair, dungeon, raid, class. **Geen addon-/API-sectie.** Dat terrein is verder van de
+    PTR-wachter.
+  - 💬 **UI-and-Macro: één nieuwe draad, geen API, nog steeds geen blue — plus een CORRECTIE op mijn eigen
+    telling.** Nieuw sinds gisteren: *"12.01.26 Shadowlands mission pop up on map border"* (topic `2442479`,
+    **7 dec 18:45:39 UTC**, 2 posts). Een speler ziet een "completed missions"-icoon op de minimap-rand; het
+    antwoord wijst naar het knipperende Omnium-Folio-icoon en zegt *"since Blizz reset the settings with the
+    patch"*. Geen API, geen blue → [RAAKT ONS NIET]. Nog niet eerder door mij genoemd en binnen 7 dagen:
+    *"Debuff blacklist or filtering"* (4 dec, 1 post) — een spelersvraag, geen API.
+    *"Retail - 12.1.7 - NPCtime addon broken"* (topic `2436176`) ging van zeven naar **acht** posts, nieuwste
+    **7 dec 13:14:27 UTC** (Zorlin3321); GEMETEN in de topic-JSON: nog steeds **geen** `community-manager` tussen
+    de posters. Zes dagen na de landing dus nog altijd geen Blizzard-antwoord over de GUID-obfuscatie.
+    🔴 **CORRECTIE op mijn eigen regels van [2026-12-05], [-06] en [-07].** Ik schreef daar dat de
+    `C_Spell.IsSpellCrowdControl`-draad *"op één"* stond. GEMETEN vandaag in `t/2437287.json`: topic `2437287`
+    heeft **2** posts en de laatste is van **3 dec 20:13:05 UTC** — hij had er dus al twee vanaf de dag na
+    opening, en mijn "één" was een telfout, geen verandering. Post 2 is een speler (Elvenbane) die de auteur naar
+    `github.com/Stanzilla/WoWUIBugs/issues` stuurt: *"There seems to be more engagement with the devs there than
+    most places."* Nog steeds geen blue. ⚠️ **Spoor dat ik NIET gevolgd heb** (staat niet in mijn bronnenlijst):
+    die issue-tracker kan Blizzards antwoord op `IsSpellCrowdControl` bevatten — dat is een bron die Rob kan
+    laten toevoegen. *"Revert obfuscation of time data"* en *"Loss of control alerts are no longer displayed"*:
+    ongewijzigd.
+  - **Forever:** ✅ **geen nieuwe Forever-build, dus de DB2-rijvergelijking die `docs/WATCHER_FOREVER.md` bij een
+    nieuwe build eist is vandaag niet aan de orde.** GEMETEN: `refs/heads/forever` = **`e52e9b10`** onveranderd,
+    `wago.tools` geeft op `wowf` nog steeds **71309** (5 dec 00:57:08), `forever_ptr` = **`2883784e`**
+    onveranderd, `Patch_1.60.1/API_changes` onveranderd. Het Forever-hotfixartikel heeft wél een **nieuwe sectie
+    van 7 dec** (gisteren nog 4 dec); de twee dingen daaruit die ons raken — de hidden-talent-fix en Hemorrhage —
+    staan hierboven.
+    - ⚔️ **Wapenadvies: één treffer die een MH-zin tegenspreekt, en vijf die dat niet doen.** Gelezen mét de
+      trefwoordenlijst van `docs/forever/WAPENADVIES_FEITEN.md` ernaast: het hele Forever-hotfixartikel van 7 dec
+      (de volledige tuning-ronde voor Druid, Paladin, Priest, Rogue en Shaman), het retail-hotfixartikel, de hele
+      UI-and-Macro-lijst, de drie wiki-API-pagina's, Wowheads blue tracker, de buildtabel en de twee nieuwe blue
+      posts.
+      1) 🔴 **EEN MH-ZIN DIE NU TE STERK IS.** Blizzard, letterlijk: *"Maelstrom Weapon now also increases Spell
+      Hit chance by 1/3/5/7/9% and increases damage done by Lightning Bolt per stack of Maelstrom by
+      3/6/9/12/15%."* GEMETEN: `Modules/ForeverHowToPlay.lua:962` zegt *"And Maelstrom Weapon only helps Lightning
+      Bolt: not heals, not Chain Lightning."* en `Locales/ForeverHowToPlay_nlNL.lua:936` zegt hetzelfde in het
+      Nederlands (*"helpt alleen Lightning Bolt: geen heals, geen Chain Lightning"*). Spell Hit is niet
+      Lightning-Bolt-specifiek, dus **voor Chain Lightning klopt die zin niet meer**. GEMETEN: de zin staat op
+      precies die twee plekken (`grep "only helps Lightning Bolt"` → **1**; `Maelstrom` in de
+      `ForeverHowToPlay_*`-packs → alleen `nlNL`). ⚠️ **Eerlijke grens:** ik heb de in-game tooltip **niet**
+      gemeten (geen client) en de hotfixtekst beperkt de Spell Hit nergens tot Lightning Bolt — maar hij zegt het
+      ook niet uitdrukkelijk voor alle spells. Het instant-en-gratis deel van de zin blijft ongemoeid. Ik
+      verander niets; dit is er een voor de sparring-chat.
+      2) 🟢 **Niet tegengesproken: Seal of Fury.** Blizzard: *"Damage from Seal of Fury, Judgement of Fury, and
+      Holy Shield reduced by approximately 18%"* en *"Seal of Fury will now convert 100% of the damage it deals
+      into an absorb (was 50%)"*. GEMETEN: `Modules/ForeverHowToPlay.lua:136` zegt *"With a shield, every hit also
+      gives you a small shield"* en noemt géén getal; `:153`, `:1089-1106` noemen alleen rollen en toetsen. Geen
+      register-rij geraakt.
+      3) 🟢 **Niet tegengesproken: Mutilate.** Blizzard: *"Mutilate damage increased to 100% weapon damage (was
+      90%) and now deals 50% increased damage to Poisoned targets (was 20%)"*. GEMETEN: MH noemt bij Mutilate
+      nergens een percentage; register-rij 94 (*Mutilate vraagt twee daggers*, `FWADV_ROG_4`) gaat over een
+      wapeneis en wordt niet geraakt.
+      4) 🟢 **Niet tegengesproken: het dagger-advies bij Hemorrhage.** 210/145 in plaats van 145/100 is een
+      verhouding van **1,448×** tegen **1,45×** — vrijwel gelijk. `Modules/ForeverHowToPlay.lua:824` (*"with a
+      dagger it hits harder"*, zonder getal) blijft dus waar.
+      5) 🟢 **Niet tegengesproken: Lightning Mastery.** Blizzard: cooldown naar **2** minuten (was 3). GEMETEN: MH
+      noemt bij Lightning Mastery geen cooldown (`:921` *"a talent, 40 at the earliest"*, `:418` alleen de toets).
+      6) 🟢 **Twee trefwoord-treffers die het register juist bevestigen:** *"Potion of Demon Slaying and Potion of
+      Beast Slaying weren't granting Ranged Attack Power"* (trefwoord **attack power**) en *"some items were not
+      displaying the expertise they were granting the player (e.g. the 5-piece bonus on the Deathbone set). This
+      was a visual bug"* (raakt **weapon skill**) zijn béide bugfixes die het gedrag herstellen dat het register
+      al beweert. Geen van de 🟠-rijen (BETWIST / NIET GEMETEN) is door deze ronde aangeraakt.
+      7) ⏳ **Strider Kick staat onveranderd open.** GEMETEN: het hotfixartikel van 7 dec noemt Strider Kick
+      **niet**; de belofte uit de 4-dec-sectie (*"The tooltip for these will be updated in a future hotfix"*) is
+      dus nog niet ingelost. `Modules/ForeverHowToPlay.lua:902` + `:885` blijven zoals ze zijn.
+  - ⏳ **Nog open uit eerdere runs.** **Vandaag GESLOTEN:** de PosY-reeks per Forever-talentboom (gemeten in
+    commit `1dbd5bf`: 467/470 in X 1020-10880 / Y 2120-5740) en de `SpecBand()`-begrenzing zelf. **Nieuw open
+    vandaag:** (a) waartegen `Modules/KeyBlock.lua:1836-1839` / `:1895-1896` moet controleren vóór het
+    terugschrijven, en of MH rond 9/10 dec liever eenmalig waarschuwt; (b) of MH's eigen Edit-Mode-restore
+    Blizzards restauratie mag overschrijven; (c) of de gamepad-UI-set een andere verzameling Edit-Mode-layouts is;
+    (d) of `github.com/Stanzilla/WoWUIBugs/issues` als bron aan deze wachter moet worden toegevoegd. De overige
+    punten zijn **ongewijzigd en vandaag NIET opnieuw gemeten** en staan onveranderd in mijn regels van
+    [2026-12-04] t/m [2026-12-07]: `CODEX_127_RITUALRENOWN_BODY` (`Locales/enUS.lua:3284` + zes packs,
+    content-terrein); wát `RequiresPlayerPositionAccess` beperkt; of addon-code
+    `hassecrettag`/`secretwrapwithtag` mag aanroepen; `120200` in de retail-TOC; de telling van `:SetTexCoord(`
+    (34×) en `:SetRotation(` (6×); de `tostring()`-kant van `GetFrameStrata` in
+    `Modules/PartyTargets.lua:646-670`; de in-game-test of `@focus` op de Forever-client oplost
+    (`Modules/ForeverPartyProbe.lua:120-130`); het tweede loot-frame bij `Modules/ForeverBagFull.lua:625`; de
+    ongestempelde-Edit-Mode-restore-keuze; of een geobfusceerd GUID-veld leeg of met koppelteken kan zijn; de
+    realm-ID-vraag rond `GetRealmName`/`GetNormalizedRealmName`; de twee 🟠-punten van 27 nov
+    (`Modules/ForeverHowToPlay.lua:71`, `Modules/ForeverRanks.lua:1378-1382`); de twee registervragen van 26 nov;
+    de vier DB2-tabellen die niet in één Exa-pagina passen; of 71091/71139 de realm-ID-obfuscatie bevat; de dode
+    `PickupItem`-takken; de vijf decoratieve `GetItemInfo`-terugvaltakken; de verouderde namespace-lijst in
+    `docs/WATCHER_API_PROMPT.md` (18 aug: die zegt `C_Traits` **74**/**6**, ik meet opnieuw **14** bestanden); de
+    client-test voor `/mh raidbots`; `GetTimerDuration` toevoegen aan `Modules/ApiProbe.lua:377`; de
+    shift-klik-taintvraag op `Modules/Achievements.lua:1561`/`:1910`; de in-game-test van
+    `ns.SelfCastMacroWarning` (`Core.lua:4318`); de `interfaceStyle`-serializervraag
+    (`Modules/ForeverLayoutCarry.lua:165-173`); en de drie `WOW_PROJECT_MAINLINE`-takken in
+    `Libs/LibDBIcon-1.0.lua:533`/`:572`/`:607`.
+  - 🔧 **Repo-staat: alleen `docs/API_WATCH.md` aangeraakt.** GEMETEN vóór het schrijven: `git status --short`
+    **leeg**, `HEAD` = `main` = `origin/main` = **`73b9300b`** *"Nachtcontrole 2026-12-08: 0 nakijken C1/C2,
+    snapshot repo loopt achter"*, en `docs/API_WATCH.md` stond op **14038** regels met **geen**
+    `[2026-12-08]`-kop — ik overschrijf dus niemand. `docs/NEXT_SESSION.md` heb ik bewust **niet** bijgewerkt:
+    mijn opdracht verbiedt elk ander bestand dan dit. ⚠️ Het punt van 9/10 december hoort wél in
+    `docs/NEXT_SESSION.md` en in `docs/TESTLIJST.md`; dat moet een mens doen.
