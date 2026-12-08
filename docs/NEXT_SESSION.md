@@ -30,7 +30,10 @@ SN. 🔢 **"Quest N of M" op het gewone class-quest-kaartje — GEBOUWD door Bou
    van `Current(c)` in `c.quests` / aantal (een alt-quest = dezelfde stap). Weggelaten bij een keten van 1 quest en bij
    `strict`-ketens (takken naast elkaar: Dreadsteed, Charger). CQWUpdate zet hem vóór "SHAMAN · LEVEL 20"; extra's
    gebruiken dezelfde hulp (de oude vergelijking `e.alt == s.q` raakte nooit: alt is een lijst). fcq_check 0 fouten.
-   Open (klein, niet van deze klus): itIT heeft geen `FCQ_CARD_STEP_FMT` (valt terug op Engels "Quest %d of %d").
+   ✅ itIT zonder `FCQ_CARD_STEP_FMT` is GOED, geen fout (Bouwchat 08-12, 8 dec, GEMETEN): Forever-itIT GlobalStrings
+   (1.60.1.71309) zijn Engels (QUESTS_LABEL "Quests", QUEST_LOG "Quest Log"; controle frFR = "Quêtes"), dus de client
+   toont "Quest". Live itIT zegt "Missioni", maar het kaartje is Forever-only. Zelfde vaste keuze als de andere
+   Forever-blokken in Translations2026.lua ("No itIT: Forever has no Italian client"). Niets aan veranderd.
 
 GT. 🦺 **GETEST door Rob 7 dec (via Sparring 07-12: *"Volgens mij gaat alles goed zo, toch?"*) — Forever draag-advies
    zwijgt bij een upgrade** (Rob via Sparring 07-12, letterlijk: *"ja doe maar"*). Na de test (GEMETEN op Robs nlNL-
