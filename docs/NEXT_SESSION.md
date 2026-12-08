@@ -27,7 +27,8 @@ TT. 🏷️ **Tooltip van een MH-macro die de game niet kan benoemen — GEBOUWD
    FOREVER_TRAINER_SPELLS; GEMETEN SpellLevels 71309: 66844 = 40); geleerd maar niets op te lossen → "MH: this key
    casts …". 4 teksten FBLOCK_TIP_* in 7 talen. Test: scratch fb_test 11/11 (echte ForeverBlock*.lua: Shaman Ctrl-3
    level 40, controle met spell = geen regel, niet-MH-macro = niets, Hunter + Warlock Attack/Follow/Stay, deDE-woorden,
-   account-macro met tag). NIET getest: de echte tooltip in het spel.
+   account-macro met tag). ✅ Pet-regel GEZIEN op Robs screenshot 8 dec (Hunter Ctrl-3 "MH: Pet: Stay"); open: de regel
+   "spell nog niet geleerd" (Shaman Ctrl-3).
 
 FX. 🐞 **Fout gerepareerd: de pijl sprong na een keten vanzelf naar een extra — wacht op test, NIET gereleased** (Rob,
    Shaman 20, net 96 ingeleverd: *"in één keer krijg ik Route Burnout Remains"*; via Sparring 08-12). GEMETEN oorzaak:

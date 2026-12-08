@@ -38,8 +38,10 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 ## 8 dec (tooltip van MH-macro's) — FOREVER: muis op een MH-knop zonder spell (`/reload`; punt TT)
 
 Rob: *"waarom heet dit nog mh ctrl-3 ??"* (Hunter). Buiten het spel getest (scratch fb_test 11/11). NIET in het spel gezien.
-- [ ] **Hunter, muis op Ctrl-3:** onder "MH CTRL-3" een blauwe regel "MH: Pet: Stay" (Ctrl-1 "Pet: Attack", Ctrl-2
-  "Pet: Follow"). Op een Duitse client in de woorden van de client.
+- [x] **Hunter, muis op Ctrl-3:** onder "MH CTRL-3" een blauwe regel "MH: Pet: Stay" (Ctrl-1 "Pet: Attack", Ctrl-2
+  "Pet: Follow"). Op een Duitse client in de woorden van de client. ✅ Gezien op Robs screenshot 8 dec (Hunter, na
+  /reload: "MH CTRL-3" met daaronder in het blauw "MH: Pet: Stay"; via Sparring 08-12). Ctrl-1/Ctrl-2 en de Duitse
+  woorden niet apart gezien.
 - [ ] **Shaman 20, muis op Ctrl-3 (Call of the Spirits, nog niet geleerd):** "MH: Call of the Spirits — you learn it at
   level 40. Until then this button does nothing." Een gewone MH-knop met een spell houdt de tooltip van het spel.
 
