@@ -1050,7 +1050,7 @@ CHAINS.SHAMAN = {
 		{ q = 94373, from = S.teo, objs = { O(S.whelps, "FCQ_OBJ_SH_PENDANTS", 1) }, to = S.teo },
 		-- lost: 94472 "Earth Sapta", giver + ender Teo 257446, after 94373 (GEMETEN Polestar Quests.lua:5291).
 		{ q = 94374, from = S.teo, objs = { O(S.earthDunMorogh, "FCQ_OBJ_SH_EARTHSAPTA") }, to = S.earthDunMorogh,
-			lost = { q = 94472, name = "Earth Sapta", from = S.teo } },
+			lost = { q = 94472, name = "Earth Sapta", from = S.teo, item = 6635 } }, -- 6635 Earth Sapta (ItemSparse 71309)
 		{ q = 94375, from = S.earthDunMorogh, to = S.teo },
 	}),
 	-- Fire (10): Searing Totem 3599 + Fire Totem 5176. Windshapers may not take 1522-1524/2983/2984 (Spoken races 178).
@@ -1086,13 +1086,13 @@ CHAINS.SHAMAN = {
 		-- lost (8 Dec 2026, Rob drank the sapta and lost the fight): 972 "Water Sapta", giver + ender Islen 5901, after 220
 		-- (GEMETEN Polestar_QuestDB Quests.lua:968 + Spoken Compendium:941). See LostLine.
 		{ q = 63, from = S.islen, objs = { O(S.corruptSilverpine, "FCQ_OBJ_SH_BRACERS", 1) }, to = S.everfount,
-			lost = { q = 972, name = "Water Sapta", from = S.islen } },
+			lost = { q = 972, name = "Water Sapta", from = S.islen, item = 6637 } }, -- 6637 Water Sapta (ItemSparse 71309)
 		-- lost.help (8 Dec 2026, Sparring 08-12): 1103 "Call of Water" from Tiev Mordune 7007, after 63, asks a Water Sapta
 		-- (GEMETEN Polestar Quests.lua:1100). Spoken text: "Tiev can help you plenty if you be needin' to see the pure water
 		-- spirit again. Bring me a water sapta from Islen".
 		{ q = 100, from = S.everfount, to = S.waterSilverpine,
 			lost = { q = 1103, name = "Call of Water", from = S.tiev, turn = true,
-				help = { q = 972, name = "Water Sapta", from = S.islen } } },
+				help = { q = 972, name = "Water Sapta", from = S.islen, item = 6637 } } },
 		{ q = 96, from = S.waterSilverpine, to = S.islen },
 	} },
 	-- 94502 ends at the Forgotten Shrine, not at Norric (Spoken, Polestar; confirmed by Zygor + the quest text, S3).
@@ -1331,7 +1331,7 @@ CHAINS.PALADIN = {
 		-- lost: 1790 "The Symbol of Life" from Duthorian 6171 after 1781 (GEMETEN Polestar Quests.lua:1511; Spoken text:
 		-- "If for some reason you fail to help Gazin and Henze, then return to me and I will give you another Symbol of Life").
 		{ q = 1786, from = PA.gazin, objs = { O(PA.henze, "FCQ_OBJ_PA_RESURRECT") }, to = PA.henze,
-			lost = { q = 1790, name = "The Symbol of Life", from = PA.duthorian } },
+			lost = { q = 1790, name = "The Symbol of Life", from = PA.duthorian, item = 6866 } }, -- 6866 Symbol of Life
 		{ q = 1787, from = PA.henze, objs = { O(PA.defiasWizards, "FCQ_OBJ_PA_DEFIAS_SCRIPT", 1) }, to = PA.gazin },
 		{ q = 1788, from = PA.gazin, to = PA.duthorian },
 	} },
@@ -1345,7 +1345,7 @@ CHAINS.PALADIN = {
 		{ q = 1779, from = PA.tiza, to = PA.muiredon },
 		-- lost: 1789 "The Symbol of Life" from Tiza 6179 after 1779 (GEMETEN Polestar Quests.lua:1510; same Spoken text).
 		{ q = 1783, from = PA.muiredon, objs = { O(PA.narm, "FCQ_OBJ_PA_RESURRECT") }, to = PA.narm,
-			lost = { q = 1789, name = "The Symbol of Life", from = PA.tiza } },
+			lost = { q = 1789, name = "The Symbol of Life", from = PA.tiza, item = 6866 } },
 		{ q = 1784, from = PA.narm, objs = { O(PA.darkIronSpies, "FCQ_OBJ_PA_DARKIRON_SCRIPT", 1) }, to = PA.muiredon },
 		{ q = 1785, from = PA.muiredon, to = PA.tiza },
 	} },
@@ -1417,7 +1417,7 @@ CHAINS.PALADIN = {
 		-- Quests.lua:3194; Spoken text: "perhaps you'd like to take another one with you").
 		{ q = 7647, from = PA.grayson, objs = { O(nil, "FCQ_OBJ_PA_SATCHEL", 2), O(PA.fallenCharger, "FCQ_OBJ_PA_SCRYER", 1) },
 			to = PA.fallenCharger, lost = { q = 7666, name = "Again Into the Great Ossuary", from = PA.grayson,
-				obj = "FCQ_OBJ_PA_SCRYER" } },
+				obj = "FCQ_OBJ_PA_SCRYER", item = 18746 } }, -- 18746 Divination Scryer (ItemSparse 71309)
 	} },
 
 	-- Undead. Holy Light (2): opens after The Mindless Ones 364 (Spoken prev). The spell comes when you take 90902
@@ -3314,6 +3314,105 @@ local function SalveLine(s)
 	return out
 end
 
+--------------------------------------------------------------------------------
+-- 8 Dec 2026 — "Get a new one" (Rob via Sparring 08-12, after dying at Call of Water: "ik heb ook een stap nodig
+-- waarmee ik weer terug kan. Dus die optie moet erin zitten. Ik zal echt niet de enige zijn die doodgaat."). A step with
+-- e.lost gets a button on the card; pressed, the step becomes "get the quest from the giver" (the arrow follows, as for
+-- any step). Once the detour quest is in your log: hand it in; then the normal step is back by itself. A detour quest
+-- you took without the button is handled the same way. The button stays away while the step's item (lost.item,
+-- GEMETEN in ItemSparse 71309) is still in your bags. lost.help (Tiev, 1103) wants lost.help.item first: get that
+-- from lost.help.from. Kept per character in ns.db.fcqLost[guid][step quest]; /mh classquest prints the decision.
+--------------------------------------------------------------------------------
+local lostWhy = "no step with a 'get a new one' quest right now"
+
+local function LostStore()
+	if type(ns.db) ~= "table" then
+		return {}
+	end
+	ns.db.fcqLost = ns.db.fcqLost or {}
+	local me = (UnitGUID and UnitGUID("player")) or "?"
+	if issecretvalue and issecretvalue(me) then
+		me = "?"
+	end
+	ns.db.fcqLost[me] = ns.db.fcqLost[me] or {}
+	return ns.db.fcqLost[me]
+end
+
+local function InLog(q)
+	if not (q and C_QuestLog and C_QuestLog.GetLogIndexForQuestID) then
+		return false
+	end
+	local ok, i = pcall(C_QuestLog.GetLogIndexForQuestID, q)
+	return ok and i ~= nil
+end
+
+--- The detour for step e (its quest in your log), or nil. Sets lostWhy.
+local function LostStep(e)
+	local l = e.lost
+	local key = e.q
+	local help = l.help
+	local needHelp = help and help.item and not HaveItem(help.item)
+	if InLog(l.q) then
+		LostStore()[key] = nil -- the detour quest is taken: from here the quest log leads
+		if needHelp then
+			if InLog(help.q) then
+				lostWhy = ("quest %d in your log, item %d missing: hand in %d first"):format(l.q, help.item, help.q)
+				return { kind = "turn", place = help.from, q = help.q, qname = help.name, detour = key }
+			end
+			lostWhy = ("quest %d in your log, item %d missing: get it with quest %d"):format(l.q, help.item, help.q)
+			return { kind = "get", place = help.from, q = help.q, qname = help.name, detour = key }
+		end
+		lostWhy = ("quest %d in your log: hand it in, then back to quest %d"):format(l.q, key)
+		return { kind = "turn", place = l.to or l.from, q = l.q, qname = l.name, detour = key }
+	end
+	if help and InLog(help.q) then
+		lostWhy = ("quest %d in your log (for %d): hand it in"):format(help.q, l.q)
+		return { kind = "turn", place = help.from, q = help.q, qname = help.name, detour = key }
+	end
+	if not LostStore()[key] then
+		lostWhy = ("quest %d: 'get a new one' not pressed; quest %d not in your log"):format(key, l.q)
+		return nil
+	end
+	if needHelp then
+		lostWhy = ("pressed for %d: first item %d via quest %d"):format(key, help.item, help.q)
+		return { kind = "get", place = help.from, q = help.q, qname = help.name, detour = key }
+	end
+	lostWhy = ("pressed for %d: get quest %d"):format(key, l.q)
+	return { kind = "get", place = l.from, q = l.q, qname = l.name, detour = key }
+end
+
+--- Card button for "get a new one": nil (no button), or { key, on }. Hidden while the step's item is in your bags.
+local function LostButton(s)
+	if s.detour then
+		-- a detour quest in your log cannot be "cancelled"; before that, the button takes you back
+		if InLog(s.q) then
+			return nil
+		end
+		return { key = s.detour, on = true }
+	end
+	local l = s.lost
+	if not l then
+		return nil
+	end
+	if l.item and HaveItem(l.item) then
+		lostWhy = ("quest %d: item %d still in your bags, so no 'get a new one' button"):format(s.lostKey or 0, l.item)
+		return nil
+	end
+	return { key = s.lostKey, on = false }
+end
+
+function ns.ForeverCQLostToggle(key)
+	if not key then
+		return
+	end
+	local store = LostStore()
+	store[key] = (not store[key]) or nil
+	if ns.ForeverCQCardRefresh then
+		ns.ForeverCQCardRefresh()
+	end
+	ns.ForeverClassQuestGo()
+end
+
 local function StepRaw(c)
 	-- untilDone (1 Dec 2026, controleronde Druid A F1 + B T1): the spell comes when you ACCEPT the last quest (Skyborne
 	-- Moonglade: learn spell 19027 -> 18960, guides), so the chain runs until that quest is handed in.
@@ -3383,6 +3482,13 @@ local function StepRaw(c)
 	if pre then
 		return pre
 	end
+	-- 8 Dec 2026: the "get a new one" detour (LostStep), while the objective is still open (or on a lost.turn step)
+	if e.lost and (e.lost.turn or (e.objs and not ObjDone(q))) then
+		local d = LostStep(e)
+		if d then
+			return d
+		end
+	end
 	if e.objs and not ObjDone(q) then
 		for _, o in ipairs(e.objs) do
 			if not ObjFinished(q, o) then
@@ -3391,7 +3497,7 @@ local function StepRaw(c)
 				local lost = e.lost and (not e.lost.obj or e.lost.obj == o.textKey) and e.lost or nil
 				return { kind = "do", place = o.place, textKey = o.textKey, q = q, progress = ObjProgress(q, o),
 					item = (o.items and o.items[1]) or (ti and ti[1]), need = o.count or (ti and ti[2]), idx = o.idx,
-					giver = e.from, lost = lost }
+					giver = e.from, lost = lost, lostKey = lost and e.q }
 			end
 		end
 	end
@@ -3401,7 +3507,8 @@ local function StepRaw(c)
 	end
 	-- e.lost on a turn-in step only with lost.turn (8 Dec 2026: quest 100, talk to the spirit you can only see with the
 	-- sapta). Without it a finished objective step (63, 1786 …) would still say "went wrong?" at the turn-in.
-	return { kind = "turn", place = e.to, q = q, lost = (e.lost and e.lost.turn) and e.lost or nil }
+	local turnLost = (e.lost and e.lost.turn) and e.lost or nil
+	return { kind = "turn", place = e.to, q = q, lost = turnLost, lostKey = turnLost and e.q }
 end
 
 --------------------------------------------------------------------------------
@@ -3966,12 +4073,13 @@ local function CardData()
 		id = table.concat({ c.key, tostring(s.q), s.kind, tostring(s.textKey), p and tostring(p.m) or "-",
 			at and tostring(at.x) or "-", at and tostring(at.y) or "-" }, "|"),
 		level = c.level,
-		title = QuestTitle(s.q) or ChainName(c),
+		title = QuestTitle(s.q) or s.qname or ChainName(c),
 		who = who,
 		place = where,
 		way = p and ns.ForeverWayLine and ns.ForeverWayLine(p.m, p.x, p.y) or nil,
 		note = note,
 		item = s.item, need = s.need,
+		lostBtn = LostButton(s), -- 8 Dec 2026: "Get a new one" / "Back to the step"
 		extra = c.optIn and c.key or nil, -- 6 Dec 2026: an opt-in extra (its own head; comes up only when asked)
 		stepLine = stepLine, reward = reward, rewardIcon = rewardIcon,
 	}
@@ -4340,6 +4448,14 @@ function ns.ForeverClassQuestSlash(arg)
 	print("  line in Do this now: " .. (line or "none"))
 	-- 30 Nov 2026 (klus 10): the last door decision (a place inside a cave: door first, then the place)
 	print("  door: " .. tostring(type(ns.db) == "table" and ns.db.fcqDoor or "no door step yet"))
+	-- 8 Dec 2026: the "get a new one" decision (LostStep / LostButton) and what is pressed for this character
+	local pressed = {}
+	for k, v in pairs(LostStore()) do
+		if v then
+			pressed[#pressed + 1] = tostring(k)
+		end
+	end
+	print(("  get a new one: %s; pressed for: %s"):format(lostWhy, #pressed > 0 and table.concat(pressed, ", ") or "nothing"))
 	-- 30 Nov 2026 (klus 11): does the arrow follow the chain, and why not
 	print("  follow: " .. tostring(type(ns.db) == "table" and ns.db.fcqFollow or "never started (press Show the way)"))
 	if ns.ForeverCQWindowLine then
@@ -4566,6 +4682,12 @@ function ns.IsForeverCQWindowOn()
 end
 
 local CQWUpdate -- forward
+-- 8 Dec 2026: the "get a new one" button redraws the card at once (CQWUpdate is set further down)
+ns.ForeverCQCardRefresh = function()
+	if CQWUpdate then
+		CQWUpdate()
+	end
+end
 
 function ns.SetForeverCQWindow(on)
 	if type(ns.db) ~= "table" then
@@ -4705,6 +4827,15 @@ local function CQWBuild()
 	if ns.RegisterMidnightDialogPopup then
 		ns.RegisterMidnightDialogPopup(f) -- Shift+scroll = size (every MH window), Escape closes
 	end
+	-- 8 Dec 2026: "Get a new one" / "Back to the step" (LostButton, LostStep). Made after the register call above, so the
+	-- window check still finds that call close to CreateFrame.
+	f.lostBtn = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+	f.lostBtn:SetSize(130, 22)
+	f.lostBtn:SetPoint("BOTTOMLEFT", 10, 10)
+	f.lostBtn:SetScript("OnClick", function(self)
+		ns.ForeverCQLostToggle(self.key)
+	end)
+	f.lostBtn:Hide()
 	-- Only the cross keeps it away for this step. Escape (which closes every MH window at once, also when you only
 	-- wanted to close the map) hides it until the next quest update brings it back.
 	f:Hide()
@@ -4793,6 +4924,17 @@ CQWUpdate = function()
 	f.way:SetText(d.way or "")
 	f.note:SetText(d.note)
 	f.go:SetShown(d.place ~= nil)
+	if d.lostBtn then
+		f.lostBtn.key = d.lostBtn.key
+		f.lostBtn:SetText(ns:L(d.lostBtn.on and "FCQ_LOST_BACK_BTN" or "FCQ_LOST_BTN"))
+		local lostLabel = f.lostBtn:GetFontString()
+		-- as wide as its words, but never under the "Show the way" button on the right (card 340 wide)
+		f.lostBtn:SetWidth(math.min(CQW_W - 170, math.max(130, (lostLabel and lostLabel:GetStringWidth() or 0) + 24)))
+		f.lostBtn:Show()
+	else
+		f.lostBtn.key = nil
+		f.lostBtn:Hide()
+	end
 	f.stepId = d.id
 	f:Fit()
 	f:Show()

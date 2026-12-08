@@ -34,6 +34,17 @@ LO. 🧪 **"Kwijt of mislukt? Haal een nieuwe" op het class-quest-kaartje — GE
    S (plek Polestar Npcs.lua; Wowhead geeft geen spawn) en NPC_NAMES (GEMETEN gamedata per taal: ptBR "Tiev Borduno",
    ruRU "Тьев Мордун", rest Engels). Een inleverstap toont `lost` alleen met `turn`. Niet bij 96 (inleveren bij Islen).
    Horde earth/fire-sapta: geen vervang-quest gevonden.
+   ✅ **Knop "Nieuwe halen" + omweg** (Rob via Sparring 08-12: *"ik heb ook een stap nodig waarmee ik weer terug kan. Dus
+   die optie moet erin zitten. Ik zal echt niet de enige zijn die doodgaat."*). ForeverClassQuests.lua blok "Get a new
+   one" vóór StepRaw: `LostStep(e)` (in StepRaw na PreStep, alleen bij open doel of `lost.turn`): vervang-quest in log →
+   "turn" bij `lost.to or lost.from` en het gedrukt-merk weg; gedrukt (`ns.db.fcqLost[guid][stap]`) → "get" bij de
+   gever; `lost.help` (Tiev) eerst help.item via help.q. `LostButton(s)` → `d.lostBtn` → knop `f.lostBtn` links onder
+   (FCQ_LOST_BTN / FCQ_LOST_BACK_BTN, 7 talen); weg als `lost.item` in je tas zit (GEMETEN ItemSparse 71309: 6637 Water
+   Sapta, 6635 Earth Sapta, 6866 Symbol of Life, 18746 Divination Scryer; 94502 en 94467 zonder item: daar altijd).
+   Klik = `ns.ForeverCQLostToggle` → kaartje ververst + `ns.ForeverClassQuestGo()` (dezelfde pijl-deur, dus eigenaar en
+   label volgens de route-regels); FollowStep schuift daarna mee. Diagnose: `/mh classquest` regel "get a new one: …;
+   pressed for: …". Test: scratch lost_test 23/23, fcq_check 0 fouten. NIET getest: het venster zelf (knopbreedte,
+   plek) en het spel.
    Andere kandidaten (Warlock Orb of Orahil, Rogue Touch of Zanzil, Warrior Essence of the Exile …) zijn geen vervanging.
    Test: scratch lost_test 11/11 (63 Engels + clientnaam, controle zonder regel, 94502, 94374, 94467, 1786, 1783, 100
    Tiev + ptBR-naam, controle: inleverstap van 63 zonder regel);
