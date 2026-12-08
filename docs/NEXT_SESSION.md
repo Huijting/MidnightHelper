@@ -20,7 +20,9 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 R4. 🚀 **RELEASE 5.18.4 — getagd door Bouwchat 08-12** (Rob via Sparring 08-12, letterlijk: *"Go voor 5.18.4."*). Bevat
    v5.18.3..HEAD: toetsenblok na Blizzards terugzet (KB), eigen foutenlog + /mh report (EL), Forever "Quest N of M" (SN),
    gather-seed 120 plekken. `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.18.4.md` (cmp gelijk). Eerste release door het slot
-   (RS). Uitslag run en CurseForge: volgt in de vervolgcommit.
+   (RS). Release-commit 80a4d90; run 48149000328 groen (slot + vaste SHA 01e8631 GEMETEN in het log). ✅ **Staat op
+   CurseForge** (GEMETEN, CF-API 8 dec): 10144743 MidnightHelper-v5.18.4.zip (12.0.7-12.1.7) en 10144780
+   MidnightHelper-v5.18.4-forever.zip (1.60.1), beide status 4, release.
 
 EL. 🧾 **Eigen foutenlog (klus 4)** (zelfde zin van Rob als RS hieronder). ✅ GETEST door Rob 8 dec in Forever na een
    herstart (via Sparring 08-12: *"tot nu toe blijkt het helemaal goed te gaan"*; zijn /mh report toonde de testfout

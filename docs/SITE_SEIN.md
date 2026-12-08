@@ -29,8 +29,9 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 ---
 
 ## 8 dec 2026 — RELEASE 5.18.4 (toetsenblok na Blizzards terugzet; fouten in /mh report; Forever "Quest N of M")
-- Tag + commit:   v5.18.4 / de release-commit "Release 5.18.4" (hash volgt bij "staat op CurseForge")
-- Status:         getagd
+- Tag + commit:   v5.18.4 / 80a4d90, run 48149000328 groen (ook het nieuwe slot vóór de upload)
+- Status:         staat op CurseForge (GEMETEN, CF-API 8 dec): 10144743 MidnightHelper-v5.18.4.zip (12.0.7-12.1.7),
+                  10144780 MidnightHelper-v5.18.4-forever.zip (1.60.1), beide status 4 (goedgekeurd), release
 - Mag op de site: ja zodra "staat op CurseForge" (Rob via Sparring 08-12, letterlijk: "Go voor 5.18.4."). Nieuws:
                   `docs/CURSEFORGE_5.18.4.md` (= `RELEASE_NOTES.md`). Cijferstrook: versie 5.18.4, datum 8 dec 2026.
                   Herstart nodig in Midnight én Forever (nieuw bestand ErrorLog.lua).
@@ -44,7 +45,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 7 dec 2026 — Forever: het class-quest-kaartje zegt "Quest N of M"
 - Tag + commit:   v5.18.4 (commit fe0df61)
-- Status:         getagd (in 5.18.4)
+- Status:         staat op CurseForge (in 5.18.4)
 - Mag op de site: ja, met de release (getest door Rob 8 dec: "1 en 2 gecontroleerd en goed gekeurd")
 - Speler ziet:    bovenaan elk class-quest-kaartje klein "Quest 3 of 9 · Shaman · Level 20": hoeveel quests de keten
                   heeft en waar je zit. Geen tijd. Niet bij ketens met twee takken tegelijk.
