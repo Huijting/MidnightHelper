@@ -1045,7 +1045,9 @@ CHAINS.SHAMAN = {
 	ShEarth("Alliance", DWARF, {
 		{ q = 98581, gate = 179, alt = { 96243 }, from = S.sten, to = S.teo },
 		{ q = 94373, from = S.teo, objs = { O(S.whelps, "FCQ_OBJ_SH_PENDANTS", 1) }, to = S.teo },
-		{ q = 94374, from = S.teo, objs = { O(S.earthDunMorogh, "FCQ_OBJ_SH_EARTHSAPTA") }, to = S.earthDunMorogh },
+		-- lost: 94472 "Earth Sapta", giver + ender Teo 257446, after 94373 (GEMETEN Polestar Quests.lua:5291).
+		{ q = 94374, from = S.teo, objs = { O(S.earthDunMorogh, "FCQ_OBJ_SH_EARTHSAPTA") }, to = S.earthDunMorogh,
+			lost = { q = 94472, name = "Earth Sapta", from = S.teo } },
 		{ q = 94375, from = S.earthDunMorogh, to = S.teo },
 	}),
 	-- Fire (10): Searing Totem 3599 + Fire Totem 5176. Windshapers may not take 1522-1524/2983/2984 (Spoken races 178).
@@ -1065,7 +1067,9 @@ CHAINS.SHAMAN = {
 		{ q = 94465, from = S.bruegs, to = S.braldir },
 		{ q = 94466, from = S.braldir, objs = { O(S.silverStream, "FCQ_OBJ_SH_FIRETAR_A", 1), O(S.stonesplinter, "FCQ_OBJ_SH_POUCH_A", 2) },
 			to = S.braldir },
-		{ q = 94467, from = S.braldir, objs = { O(S.fireLoch, "FCQ_OBJ_SH_EMBER", 1) }, to = S.brazierLoch },
+		-- lost: 94473 "Fire Sapta", giver + ender Braldir 257808, after 94466 (GEMETEN Polestar Quests.lua:5292).
+		{ q = 94467, from = S.braldir, objs = { O(S.fireLoch, "FCQ_OBJ_SH_EMBER", 1) }, to = S.brazierLoch,
+			lost = { q = 94473, name = "Fire Sapta", from = S.braldir } },
 		{ q = 94468, from = S.brazierLoch, to = S.bruegs },
 	} },
 	-- Water (20): Healing Stream Totem 5394 + Water Totem 5177. Horde = every Horde shaman, Windshapers too (Spoken).
@@ -1076,7 +1080,10 @@ CHAINS.SHAMAN = {
 		{ q = 1536, from = S.brine, objs = { O(S.skinRedH, "FCQ_OBJ_SH_SKIN_RED_H", 1) }, to = S.brine },
 		{ q = 1534, from = S.brine, objs = { O(S.skinBlueH, "FCQ_OBJ_SH_SKIN_BLUE_H", 1) }, to = S.brine },
 		{ q = 220, from = S.brine, to = S.islen },
-		{ q = 63, from = S.islen, objs = { O(S.corruptSilverpine, "FCQ_OBJ_SH_BRACERS", 1) }, to = S.everfount },
+		-- lost (8 Dec 2026, Rob drank the sapta and lost the fight): 972 "Water Sapta", giver + ender Islen 5901, after 220
+		-- (GEMETEN Polestar_QuestDB Quests.lua:968 + Spoken Compendium:941). See LostLine.
+		{ q = 63, from = S.islen, objs = { O(S.corruptSilverpine, "FCQ_OBJ_SH_BRACERS", 1) }, to = S.everfount,
+			lost = { q = 972, name = "Water Sapta", from = S.islen } },
 		{ q = 100, from = S.everfount, to = S.waterSilverpine },
 		{ q = 96, from = S.waterSilverpine, to = S.islen },
 	} },
@@ -1089,7 +1096,9 @@ CHAINS.SHAMAN = {
 		{ q = 94499, from = S.hervdana, objs = { O(S.skinRedA, "FCQ_OBJ_SH_SKIN_RED_A", 1) }, to = S.hervdana },
 		{ q = 94500, from = S.hervdana, objs = { O(S.skinBlueA, "FCQ_OBJ_SH_SKIN_BLUE_A", 1) }, to = S.hervdana },
 		{ q = 94501, from = S.hervdana, to = S.norric },
-		{ q = 94502, from = S.norric, objs = { O(S.shrine, "FCQ_OBJ_SH_BRACERS", 1) }, to = S.shrine },
+		-- lost: 94616 "Water Sapta", giver + ender Norric 258043, after 94501 (GEMETEN Polestar Quests.lua:5324).
+		{ q = 94502, from = S.norric, objs = { O(S.shrine, "FCQ_OBJ_SH_BRACERS", 1) }, to = S.shrine,
+			lost = { q = 94616, name = "Water Sapta", from = S.norric } },
 		{ q = 94503, from = S.shrine, to = S.waterWestfall },
 		{ q = 94505, from = S.waterWestfall, to = S.norric },
 	} },
@@ -1311,7 +1320,10 @@ CHAINS.PALADIN = {
 		{ q = 1644, from = PA.stephanie, objs = { O(nil, "FCQ_OBJ_PA_LINEN", 1) }, to = PA.stephanie },
 		{ q = 1780, from = PA.stephanie, to = PA.duthorian },
 		{ q = 1781, from = PA.duthorian, to = PA.gazin },
-		{ q = 1786, from = PA.gazin, objs = { O(PA.henze, "FCQ_OBJ_PA_RESURRECT") }, to = PA.henze },
+		-- lost: 1790 "The Symbol of Life" from Duthorian 6171 after 1781 (GEMETEN Polestar Quests.lua:1511; Spoken text:
+		-- "If for some reason you fail to help Gazin and Henze, then return to me and I will give you another Symbol of Life").
+		{ q = 1786, from = PA.gazin, objs = { O(PA.henze, "FCQ_OBJ_PA_RESURRECT") }, to = PA.henze,
+			lost = { q = 1790, name = "The Symbol of Life", from = PA.duthorian } },
 		{ q = 1787, from = PA.henze, objs = { O(PA.defiasWizards, "FCQ_OBJ_PA_DEFIAS_SCRIPT", 1) }, to = PA.gazin },
 		{ q = 1788, from = PA.gazin, to = PA.duthorian },
 	} },
@@ -1323,7 +1335,9 @@ CHAINS.PALADIN = {
 		{ q = 1648, from = PA.johnTurner, objs = { O(nil, "FCQ_OBJ_PA_LINEN", 1) }, to = PA.johnTurner },
 		{ q = 1778, from = PA.johnTurner, to = PA.tiza },
 		{ q = 1779, from = PA.tiza, to = PA.muiredon },
-		{ q = 1783, from = PA.muiredon, objs = { O(PA.narm, "FCQ_OBJ_PA_RESURRECT") }, to = PA.narm },
+		-- lost: 1789 "The Symbol of Life" from Tiza 6179 after 1779 (GEMETEN Polestar Quests.lua:1510; same Spoken text).
+		{ q = 1783, from = PA.muiredon, objs = { O(PA.narm, "FCQ_OBJ_PA_RESURRECT") }, to = PA.narm,
+			lost = { q = 1789, name = "The Symbol of Life", from = PA.tiza } },
 		{ q = 1784, from = PA.narm, objs = { O(PA.darkIronSpies, "FCQ_OBJ_PA_DARKIRON_SCRIPT", 1) }, to = PA.muiredon },
 		{ q = 1785, from = PA.muiredon, to = PA.tiza },
 	} },
@@ -1391,8 +1405,11 @@ CHAINS.PALADIN = {
 		{ q = 7646, from = PA.grayson, objs = { O(nil, "FCQ_OBJ_PA_AZEROTHIAN", 1), O(nil, "FCQ_OBJ_PA_BLACKDIAMOND", 2) },
 			to = PA.grayson },
 		-- Open the satchel (objective 2 = the barding), then the Scholomance fight (objective 1 = the soul).
+		-- lost: 7666 "Again Into the Great Ossuary" from Grayson 928 after 7647, a new Divination Scryer (GEMETEN Polestar
+		-- Quests.lua:3194; Spoken text: "perhaps you'd like to take another one with you").
 		{ q = 7647, from = PA.grayson, objs = { O(nil, "FCQ_OBJ_PA_SATCHEL", 2), O(PA.fallenCharger, "FCQ_OBJ_PA_SCRYER", 1) },
-			to = PA.fallenCharger },
+			to = PA.fallenCharger, lost = { q = 7666, name = "Again Into the Great Ossuary", from = PA.grayson,
+				obj = "FCQ_OBJ_PA_SCRYER" } },
 	} },
 
 	-- Undead. Holy Light (2): opens after The Mindless Ones 364 (Spoken prev). The spell comes when you take 90902
@@ -3360,9 +3377,11 @@ local function StepRaw(c)
 		for _, o in ipairs(e.objs) do
 			if not ObjFinished(q, o) then
 				local ti = TIP_ITEMS[o.textKey]
+				-- e.lost (8 Dec 2026): where to get a new one-use item for this step; lost.obj limits it to one objective.
+				local lost = e.lost and (not e.lost.obj or e.lost.obj == o.textKey) and e.lost or nil
 				return { kind = "do", place = o.place, textKey = o.textKey, q = q, progress = ObjProgress(q, o),
 					item = (o.items and o.items[1]) or (ti and ti[1]), need = o.count or (ti and ti[2]), idx = o.idx,
-					giver = e.from }
+					giver = e.from, lost = lost }
 			end
 		end
 	end
@@ -3870,6 +3889,13 @@ local function CardData()
 		if salve then
 			who = who .. "\n|cffffb060" .. salve .. "|r"
 		end
+		-- 8 Dec 2026 (Rob, Shaman Call of Water: "dat ze weten dat ze gewoon terug moeten om een nieuw flesje te halen"):
+		-- a one-use item (a sapta, the Symbol of Life, the Divination Scryer) used up or the fight lost -> where to get a new one.
+		if s.lost and s.lost.from then
+			local l = s.lost
+			who = who .. "\n|cffffb060" .. ns:L("FCQ_LOST_FMT"):format(NpcName(l.from), ZoneName(l.from.m),
+				QuestTitle(l.q) or l.name or ("#" .. tostring(l.q))) .. "|r"
+		end
 	end
 	local where = p and (ZoneName(p.m) .. UpNote(p)) or nil
 	if p and p.m == MOONGLADE and Known(TELEPORT_MOONGLADE) and not InMoonglade() then
@@ -4154,6 +4180,7 @@ local function GoPlace(p, line)
 end
 
 ns.ForeverCQGoPlace = GoPlace -- for the scratch test (door first, 30 Nov 2026)
+ns.ForeverCQCardData = CardData -- for the scratch test (the "lost it?" line, 8 Dec 2026)
 ns.ForeverCQTestPlace = function(k) -- same: a place by its key (P, then the Warrior/other places)
 	return P[k] or WQ_P[k]
 end

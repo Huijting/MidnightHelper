@@ -35,6 +35,14 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 8 dec (kwijt? haal een nieuwe) — FOREVER: class-quest-kaartje zegt waar je een nieuwe sapta e.d. haalt (`/reload`; punt LO)
+
+Rob via Sparring 08-12, letterlijk: *"… dat ze weten dat ze gewoon terug moeten om een nieuw flesje te halen."* Buiten het
+spel getest (scratch lost_test: 8 controles, 0 fouten; fcq_check 0 fouten). NIET in het spel gezien. Niet gereleased.
+- [ ] **Shaman Call of Water, stap 7 (quest 63, jij nu):** onder de opdracht een oranje regel "Opgebruikt, of ging het mis?
+  Haal een nieuwe bij Islen Waterseer (The Barrens): quest "Water Sapta"." Ga erheen, haal de quest, en het kaartje gaat
+  verder zoals normaal.
+
 ## 8 dec (eigen foutenlog) — `/mh errors` en de fouten in `/mh report` (HERSTART het spel: nieuw bestand)
 
 Rob via Sparring 08-12, letterlijk: *"Ik volg jouw advies over het verbeteren van ons systeem dus begin nou met

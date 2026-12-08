@@ -26,7 +26,14 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Forever class-quest-kaartje: hoeveel stappen (vraag van Rob, 7 dec) — ✅ JA ("doe alleen maar de stappen") · GEBOUWD 7 dec, wacht op test
+### Forever class-quest-kaartje: "kwijt of mislukt? haal een nieuwe" (vraag van Rob, 8 dec) — ✅ JA (via Sparring) · GEBOUWD 8 dec, wacht op test
+- Rob, Horde Shaman bij Call of Water stap 7 (Water Sapta gedronken, gevecht verloren, sapta en geest weg): *"Ik moet echt
+  wel terug maar dit vertellen wij volgens mij niet in het kaartje. Misschien is het wel handig dat we dat wel gaan doen,
+  als het mensen ook overkomt, dat ze weten dat ze gewoon terug moeten om een nieuw flesje te halen."*
+- Gebouwd: een oranje regel op 7 stappen (Shaman: Horde water, Alliance water/earth/fire; Paladin: Symbol of Life mens +
+  dwerg; Paladin-charger Divination Scryer). Details: NEXT_SESSION punt LO. Test: TESTLIJST "8 dec (kwijt? haal een nieuwe)".
+
+### Forever class-quest-kaartje: hoeveel stappen (vraag van Rob, 7 dec) — ✅ JA ("doe alleen maar de stappen") · GEBOUWD 7 dec · GETEST 8 dec · in 5.18.4
 - Rob: *"Kunnen wij ook aangeven in ons schermpje hoeveel stappen het zijn, zodat we dat beetje het idee hebben van: ik
   heb wat langer nodig dan die 5 minuten die ik hoopte?"* Tijd bewust NIET (Rob: *"de tijd doen we niet"*).
 - Gebouwd: "Quest N of M" bovenaan het kaartje. Details: NEXT_SESSION punt SN. Test: TESTLIJST "7 dec (stappen op het kaartje)".

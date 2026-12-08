@@ -17,6 +17,22 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 8 dec (Bouwchat 08-12) — de stand
 
+LO. 🧪 **"Kwijt of mislukt? Haal een nieuwe" op het class-quest-kaartje — GEBOUWD, wacht op test, NIET gereleased**
+   (Rob via Sparring 08-12: *"… dat ze weten dat ze gewoon terug moeten om een nieuw flesje te halen."*). Nieuw veld
+   `lost = { q, name, from[, obj] }` op een quest-stap (ForeverClassQuests.lua); StepRaw geeft het mee op de "do"-stap,
+   het kaartje toont `FCQ_LOST_FMT` (oranje, onder SalveLine): NPC (NpcName), zone, questtitel van de client (QuestTitle)
+   of de Engelse naam. 7 talen (geen itIT: Forever-only). `ns.ForeverCQCardData` nieuw voor de scratch-test.
+   Hele soort, GEMETEN: Polestar `ClassRewards.lua` quests-tabel (quest → keten) min alles wat MH kent → 25 kandidaten
+   in ketens die MH volgt; questteksten in Spoken QuestText, gever/inleveraar in Polestar_QuestDB Quests.lua:
+   972 Water Sapta (Islen, stap 63) · 94616 Water Sapta (Norric, 94502) · 94472 Earth Sapta (Teo, 94374) · 94473 Fire
+   Sapta (Braldir, 94467) · 1790 / 1789 The Symbol of Life (Duthorian 1786 / Tiza 1783; tekst: "return to me and I will
+   give you another Symbol of Life") · 7666 Again Into the Great Ossuary (Grayson, 7647, alleen bij het Scryer-doel).
+   NIET gebouwd, wel gevonden: 1103 "Call of Water" bij Tiev Mordune (7007, Silverpine 37.3,44.2) = hulp als je te vroeg
+   uit de geestenwereld kwam (stap 100/96, vraagt een sapta); Horde earth/fire-sapta: geen vervang-quest gevonden.
+   Andere kandidaten (Warlock Orb of Orahil, Rogue Touch of Zanzil, Warrior Essence of the Exile …) zijn geen vervanging.
+   Test: scratch lost_test 8/8 (63 Engels + clientnaam, controle zonder regel, 94502, 94374, 94467, 1786, 1783);
+   fcq_check 0 fouten. NIET getest: het 7647-filter.
+
 R4. 🚀 **RELEASE 5.18.4 — getagd door Bouwchat 08-12** (Rob via Sparring 08-12, letterlijk: *"Go voor 5.18.4."*). Bevat
    v5.18.3..HEAD: toetsenblok na Blizzards terugzet (KB), eigen foutenlog + /mh report (EL), Forever "Quest N of M" (SN),
    gather-seed 120 plekken. `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.18.4.md` (cmp gelijk). Eerste release door het slot

@@ -6100,6 +6100,7 @@ ns._mhLocales.nlNL = {
 	FCQ_OBJ_MOUNT_LEARN = "Leer hier rijden: 100 gold (90 gold bij Honored)",
 	FCQ_OBJ_MOUNT_LOOK = "Bekijk de mounts die hier staan (klik erop)",
 	FCQ_SALVE_TIP_FMT = "Gebruik de zalf alleen als je NIET in gevecht bent: in een gevecht kost het een dosis maar telt het niet. %d doses, niet bij te vullen. Eén kwijt? Geef de quest op en haal hem opnieuw bij %s.",
+	FCQ_LOST_FMT = "Opgebruikt, of ging het mis? Haal een nieuwe bij %s (%s): quest \"%s\".",
 	FCQ_SALVE_LEFT_FMT = "Doses over: %d, nog nodig: %d.",
 	FCQ_SALVE_COMBAT = "Gebruik de zalf alleen als je NIET in gevecht bent: in een gevecht kost het een dosis maar telt het niet.",
 	FCQ_SALVE_SHORT_FMT = "Te weinig: geef de quest op en haal hem opnieuw bij %s.",
