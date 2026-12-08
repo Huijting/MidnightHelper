@@ -883,6 +883,12 @@ ns._mhLocales.enUS = {
 	KEYBLOCK_MISMATCH_CMD = "Type /mh block fix to take it off and place it again.",
 	KEYBLOCK_MISMATCH_FIX = "Fix it now",
 	KEYBLOCK_MISMATCH_LATER = "Later",
+	-- 8 Dec 2026: block keys that no longer press the block (Blizzard's key reset of 9/10 Dec; KeyBlock.lua CheckKeys).
+	KEYBLOCK_KEYS_ASK_FMT = "%d of the %d keys of your key block no longer press the block: %s.\n\nOn 9 and 10 December Blizzard put many players' keybindings back to an older backup. Or you changed these keys yourself.\n\nPut the block keys back? Only the keys change; your buttons stay where they are.\n\nNot now: MH does not ask again for these keys (/mh block check shows them).",
+	KEYBLOCK_KEYS_YES = "Put keys back",
+	KEYBLOCK_KEYS_NO = "Not now",
+	KEYBLOCK_KEYS_BACK_FMT = "%d keys press your key block again.",
+	KEYBLOCK_UNDO_KEYS_KEPT_FMT = "Keys left as they are (they changed after MH set them, so they are yours now): %d — %s",
 	KEYBLOCK_SLOT_BAR_FMT = "Action Bar %d",
 	KEYBLOCK_SLOT_FMT = "%s, button %d",
 	KEYBLOCK_SLOT_KEY_FMT = "key %s",

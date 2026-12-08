@@ -18,7 +18,18 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 ## ▶▶▶ 8 dec (Bouwchat 08-12) — de stand
 
 KB. 🔴 **Blizzard zet op 9 dec (EU 10 dec) toetsen, macro's, CVars en Edit Mode terug** (regie 8 dec, API_WATCH.md
-   [2026-12-08]). Alleen gemeten, NIETS gebouwd; opties A/B/C met advies B naar Sparring 08-12, wacht op keuze.
+   [2026-12-08]). ✅ **Optie B GEBOUWD** (Rob via Sparring 08-12, letterlijk: *"B"*), wacht op test (TESTLIJST "8 dec
+   (toetsen terug na Blizzard)"), NIET gereleased, geen go voor 5.18.4. KeyBlock.lua (blok onder "8 Dec 2026", vóór
+   `ns.KeyBlockUndo`): `KeyMap`/`LostKeys` (welke door MH gezette bloktoetsen iets anders doen), `CheckKeys` bij login
+   (na `CheckLayoutAtLogin`, alleen als de indeling klopt) → StaticPopup `MH_KEYBLOCK_KEYS_LOST`; Ja = `RestoreLostKeys`
+   (alleen die toetsen + AutoPush 0), Nu niet = `db.keyBlockKeysDeclined[MyKey()]` = die sleutelset. `/mh block check
+   [test]` (Core.lua) print beslissing + reden, `db.keyBlockKeyCheck`; "test" haalt echt één bloktoets weg (zelfde deur).
+   Undo: alleen terug als de toets nog doet wat MH zette; nieuw veld `set` in snap.binds (Place, Update) en in
+   `db.bindSnapshot` (ApplyLayout apply/clean, BarEightKeys). Oude rijen zonder `set`: KeyBlock = blokcommando / "" /
+   blokbalk-prefix; ApplyLayout = leeg of ACTIONBUTTON/MULTIACTIONBAR. AutoPush alleen terug als hij nog "0" is.
+   5 nieuwe teksten in 8 talen (enUS, nlNL, ruRU + de/fr/es/pt/it in Translations2026, door ons vertaald; spelwoord
+   KEY_BINDINGS GEMETEN per client in GlobalStrings 12.1.7.71319). Test: scratch kb_test (echte KeyBlock.lua +
+   ApplyLayout.lua, 20 controles, 0 fouten). Oorspronkelijke meting:
    GEMETEN: (1) stil fout: KeyBlock denkt "blok staat" (snapshot in SV), maar de login-controle (KeyBlock.lua
    `CheckLayoutAtLogin`) vergelijkt alleen de indeling, niet of de toetsen er nog op staan (`BlockKeysLive` bestaat al);
    (2) blind terugzetten bij undo: KeyBlock.lua `ns.KeyBlockUndo` (binds + AutoPush-CVar) en ApplyLayout.lua `undo`

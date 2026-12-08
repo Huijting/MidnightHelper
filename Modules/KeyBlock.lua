@@ -1366,7 +1366,8 @@ function ns.KeyBlockPlace()
 		-- EVERY block key goes to its own place, also an empty one (Rob's Hunter, 5 Oct 2026: Shift Z/X/C/V
 		-- still pressed old buttons on bars 3 and 4, because only filled places were bound). An empty
 		-- place's key now does nothing until something lands there — the same key, the same place.
-		snap.binds[#snap.binds + 1] = { key = r.key, was = GetBindingAction and GetBindingAction(r.key) or "" }
+		-- set = what MH puts on the key (8 Dec 2026): undo only puts `was` back while the key still holds `set`.
+		snap.binds[#snap.binds + 1] = { key = r.key, was = GetBindingAction and GetBindingAction(r.key) or "", set = r.command }
 	end
 	-- Which game functions lose their key (shown in the window while placed, and once in chat below).
 	snap.gameKeys = GameKeysTaken(rows)
@@ -1374,7 +1375,7 @@ function ns.KeyBlockPlace()
 	-- key, so undo binds them back exactly as they were.
 	local stale = StaleBlockKeys()
 	for _, s in ipairs(stale) do
-		snap.binds[#snap.binds + 1] = { key = s.key, was = s.was }
+		snap.binds[#snap.binds + 1] = { key = s.key, was = s.was, set = "" }
 	end
 	snap.staleFreed = #stale
 	-- 24 Nov 2026 (Rob: "advies a"): which layout this character's bars now hold. Keys are account-wide, bars are not;
@@ -1821,6 +1822,269 @@ function ns.KeyBlockSlotsSlash()
 	end
 end
 
+--------------------------------------------------------------------------------
+-- 8 Dec 2026 (Rob via Sparring 08-12, letterlijk: "B"): Blizzard puts every player's key bindings, macros, CVars and
+-- Edit Mode back to an older backup on 9 Dec (EU 10 Dec; blue post by Linxy, docs/API_WATCH.md [2026-12-08]). MH's
+-- snapshot lives in SavedVariables and does not go back with it. Two things followed from that, both measured in this
+-- file: the block could stand on the bars while its keys pressed something else, and nothing said so (the login check
+-- only compared layouts); and undo wrote its old keys over whatever stood there now. Since today:
+--   - KeyMap/LostKeys: which command MH gives each block key, and which of the keys MH bound no longer press it;
+--   - CheckKeys: at login (and /mh block check) a question "put the block keys back?" — only the keys, plus AutoPush
+--     off again; the buttons stay. "Not now" is remembered for exactly that set of keys;
+--   - undo only puts a key back while it still does what MH set on it (b.set, written since today; older snapshots
+--     fall back to the block's own command, or "" for a key MH freed, or any block-bar command).
+-- The test goes through the same door: /mh block check test really unbinds one block key, as the reset would.
+--------------------------------------------------------------------------------
+
+--- key -> binding command MH gives that block key, for a layout ("old" or "12x4") on the bars chosen now.
+local function KeyMap(layoutName)
+	local src = (layoutName == "12x4" and (ns.IS_FOREVER and BLOCK_12 or BLOCK_12R)) or BLOCK_OLD
+	local bars = ns.KeyBlockBars()
+	local map = {}
+	for _, bar in ipairs(src) do
+		local info = BarInfo(bars[bar.id])
+		if info then
+			for i, slotDef in ipairs(bar.slots) do
+				map[slotDef.key] = info.prefix .. ButtonFor(i)
+			end
+		end
+	end
+	return map
+end
+
+local function BlockPrefixes()
+	local out = {}
+	local bars = ns.KeyBlockBars()
+	for _, id in ipairs({ "A", "B", "C", "D" }) do
+		local info = BarInfo(bars[id])
+		if info and info.prefix then
+			out[#out + 1] = info.prefix
+		end
+	end
+	return out
+end
+
+local function BindingNow(key)
+	local cmd = GetBindingAction and GetBindingAction(key)
+	return type(cmd) == "string" and cmd or ""
+end
+
+--- Does this recorded key still do what MH set on it?
+local function StillOurs(b, now, map, prefixes)
+	if b.set ~= nil then
+		return now == b.set
+	end
+	local want = map[b.key]
+	if want then
+		if now == want then
+			return true
+		end
+	elseif now == "" then
+		return true -- a key MH freed (the other layout's), still free
+	end
+	for _, pre in ipairs(prefixes) do
+		if now:sub(1, #pre) == pre then
+			return true
+		end
+	end
+	return false
+end
+
+--- The block keys MH bound (snap.binds) that no longer press their block button.
+--- @return lost list of { key, command, now }, total number of block keys checked
+local function LostKeys(snap)
+	local map = KeyMap(snap.layout or "old")
+	local lost, total, seen = {}, 0, {}
+	for _, b in ipairs(snap.binds or {}) do
+		local want = map[b.key]
+		if want and not seen[b.key] then
+			seen[b.key] = true
+			total = total + 1
+			local now = BindingNow(b.key)
+			if now ~= want then
+				lost[#lost + 1] = { key = b.key, command = want, now = now }
+			end
+		end
+	end
+	table.sort(lost, function(a, b)
+		return a.key < b.key
+	end)
+	return lost, total
+end
+
+local function LostSig(lost)
+	local keys = {}
+	for _, l in ipairs(lost) do
+		keys[#keys + 1] = l.key
+	end
+	return table.concat(keys, ",")
+end
+
+local function AutoPushNow()
+	if not (C_CVar and C_CVar.GetCVar) then
+		return nil
+	end
+	local ok, v = pcall(C_CVar.GetCVar, AUTOPUSH_CVAR)
+	return ok and v or nil
+end
+
+--- Put the lost block keys back (only those) and AutoPush off again if MH had turned it off. Never in combat.
+local function RestoreLostKeys()
+	local p = "|cffffcc00Midnight Helper:|r "
+	if InCombatLockdown and InCombatLockdown() then
+		print(p .. "not in combat.")
+		return 0
+	end
+	local snap = GetSnap()
+	if not snap then
+		return 0
+	end
+	local lost = LostKeys(snap)
+	local n = 0
+	for _, l in ipairs(lost) do
+		if SetBinding(l.key, l.command) then
+			n = n + 1
+		end
+	end
+	if snap.autoPush ~= nil and AutoPushNow() ~= "0" and C_CVar and C_CVar.SetCVar then
+		pcall(C_CVar.SetCVar, AUTOPUSH_CVAR, "0")
+	end
+	if SaveBindings and GetCurrentBindingSet and not pcall(SaveBindings, GetCurrentBindingSet()) then
+		print(p .. "the game did not save the keys; they work until you log out.")
+	end
+	print(p .. ns:L("KEYBLOCK_KEYS_BACK_FMT"):format(n))
+	if ns.db then
+		ns.db.keyBlockKeysDeclined = ns.db.keyBlockKeysDeclined or {}
+		ns.db.keyBlockKeysDeclined[MyKey()] = nil
+	end
+	if ns.KeyBlockArmBar1 then
+		ns.KeyBlockArmBar1()
+	end
+	return n
+end
+
+if StaticPopupDialogs then
+	StaticPopupDialogs["MH_KEYBLOCK_KEYS_LOST"] = {
+		text = "%s",
+		button1 = OKAY,
+		button2 = CANCEL,
+		OnAccept = function()
+			RestoreLostKeys()
+		end,
+		OnCancel = function(_, data)
+			if ns.db and type(data) == "string" then
+				ns.db.keyBlockKeysDeclined = ns.db.keyBlockKeysDeclined or {}
+				ns.db.keyBlockKeysDeclined[MyKey()] = data
+			end
+		end,
+		timeout = 0,
+		whileDead = true,
+		hideOnEscape = true,
+		preferredIndex = 3,
+	}
+end
+
+local lastKeyCheck = "not checked yet"
+--- mode "login": ask unless the player said "Not now" to exactly these keys. mode "check": always ask when keys are lost.
+--- @return lost list (or nil when there is no block to check), total
+local function CheckKeys(mode)
+	local snap = GetSnap()
+	if not snap then
+		lastKeyCheck = "no key block placed on this character and spec: nothing to check"
+		return nil
+	end
+	if (snap.layout or "old") ~= LayoutName() then
+		lastKeyCheck = "the block was placed with the other layout: the layout question handles that, not this one"
+		return nil
+	end
+	local lost, total = LostKeys(snap)
+	local sig = LostSig(lost)
+	local declined = ns.db and ns.db.keyBlockKeysDeclined and ns.db.keyBlockKeysDeclined[MyKey()]
+	if #lost == 0 then
+		lastKeyCheck = ("all %d block keys still press the block: nothing to ask"):format(total)
+	elseif mode == "login" and declined == sig then
+		lastKeyCheck = ("%d of %d block keys press something else, but you said Not now to these same keys: not asking again"):format(#lost, total)
+	elseif InCombatLockdown and InCombatLockdown() then
+		lastKeyCheck = ("%d of %d block keys press something else: not asking in combat"):format(#lost, total)
+	else
+		lastKeyCheck = ("%d of %d block keys press something else: asked"):format(#lost, total)
+		local names = {}
+		for i, l in ipairs(lost) do
+			if i > 8 then
+				names[#names + 1] = "…"
+				break
+			end
+			names[#names + 1] = KeyLabel(l.key)
+		end
+		local dlg = StaticPopupDialogs and StaticPopupDialogs["MH_KEYBLOCK_KEYS_LOST"]
+		if dlg then
+			dlg.button1 = ns:L("KEYBLOCK_KEYS_YES")
+			dlg.button2 = ns:L("KEYBLOCK_KEYS_NO")
+		end
+		if StaticPopup_Show then
+			StaticPopup_Show("MH_KEYBLOCK_KEYS_LOST",
+				ns:L("KEYBLOCK_KEYS_ASK_FMT"):format(#lost, total, table.concat(names, ", ")), nil, sig)
+		end
+	end
+	if ns.db then
+		ns.db.keyBlockKeyCheck = { t = time and time() or 0, mode = mode, decision = lastKeyCheck, lost = sig }
+	end
+	return lost, total
+end
+ns.KeyBlockCheckKeysAtLogin = function()
+	return CheckKeys("login")
+end
+
+--- `/mh block check [test]` — the key check's decision and reason; "test" really unbinds one block key first.
+function ns.KeyBlockCheckSlash(arg)
+	local p = "|cffffcc00Midnight Helper:|r "
+	local snap = GetSnap()
+	if arg == "test" then
+		if not snap then
+			print(p .. "test: no key block placed on this character and spec, so there is nothing to take a key off.")
+			return
+		end
+		if InCombatLockdown and InCombatLockdown() then
+			print(p .. "not in combat.")
+			return
+		end
+		local map = KeyMap(snap.layout or "old")
+		local pick
+		for _, b in ipairs(snap.binds or {}) do
+			if map[b.key] and BindingNow(b.key) == map[b.key] then
+				pick = b.key
+				break
+			end
+		end
+		if not pick then
+			print(p .. "test: no block key presses the block right now; the check below says why.")
+		else
+			SetBinding(pick)
+			if SaveBindings and GetCurrentBindingSet then
+				pcall(SaveBindings, GetCurrentBindingSet())
+			end
+			print(p .. ("test: %s no longer presses the block (unbound, as Blizzard's reset does). Answer the question to put it back."):format(KeyLabel(pick)))
+		end
+	end
+	local lost, total = CheckKeys("check")
+	print(p .. "key check: " .. lastKeyCheck)
+	if snap then
+		print(("  placed as %s, layout now %s; AutoPushSpellToActionBar now %s (MH keeps it %s)"):format(
+			tostring(snap.layout or "old"), LayoutName(), tostring(AutoPushNow() or "?"),
+			snap.autoPush ~= nil and "0" or "untouched"))
+		for _, l in ipairs(lost or {}) do
+			print(("  %s: now %s · block: %s"):format(KeyLabel(l.key), l.now ~= "" and l.now or "nothing", l.command))
+		end
+		local d = ns.db and ns.db.keyBlockKeysDeclined and ns.db.keyBlockKeysDeclined[MyKey()]
+		if d then
+			print("  you said Not now to: " .. d)
+		end
+	end
+	if total and #(lost or {}) == 0 then
+		print("  |cff9d9d9d/mh block check test takes one block key off, to see the question.|r")
+	end
+end
+
 function ns.KeyBlockUndo()
 	local p = "|cffffcc00Midnight Helper:|r "
 	local snap = GetSnap()
@@ -1832,11 +2096,22 @@ function ns.KeyBlockUndo()
 		print(p .. "not in combat.")
 		return false
 	end
+	-- 8 Dec 2026: a key goes back only while it still does what MH set on it (see CheckKeys above).
+	local map, prefixes = KeyMap(snap.layout or "old"), BlockPrefixes()
+	local keysBack, keysKept = 0, {}
 	for _, b in ipairs(snap.binds or {}) do
-		if b.was and b.was ~= "" then
-			SetBinding(b.key, b.was)
+		local now, was = BindingNow(b.key), b.was or ""
+		if now == was then
+			keysBack = keysBack + 1
+		elseif StillOurs(b, now, map, prefixes) then
+			if was ~= "" then
+				SetBinding(b.key, was)
+			else
+				SetBinding(b.key)
+			end
+			keysBack = keysBack + 1
 		else
-			SetBinding(b.key)
+			keysKept[#keysKept + 1] = KeyLabel(b.key)
 		end
 	end
 	local restored = 0
@@ -1892,15 +2167,23 @@ function ns.KeyBlockUndo()
 	if SaveBindings and GetCurrentBindingSet then
 		pcall(SaveBindings, GetCurrentBindingSet())
 	end
-	if snap.autoPush ~= nil and C_CVar and C_CVar.SetCVar then
+	-- AutoPush back to the player's old value only while it is still MH's "0" (8 Dec 2026, same rule as the keys).
+	local pushNow = AutoPushNow()
+	if snap.autoPush ~= nil and (pushNow == nil or pushNow == "0") and C_CVar and C_CVar.SetCVar then
 		pcall(C_CVar.SetCVar, AUTOPUSH_CVAR, snap.autoPush)
 	end
 	SetSnap(nil)
-	print(p .. ("key block undone: %d slots and %d keys back as they were."):format(restored, #(snap.binds or {})))
+	if ns.db and ns.db.keyBlockKeysDeclined then
+		ns.db.keyBlockKeysDeclined[MyKey()] = nil
+	end
+	print(p .. ("key block undone: %d slots and %d keys back as they were."):format(restored, keysBack))
 	if #kept > 0 then
 		print("   " .. ns:L("KEYBLOCK_UNDO_KEPT_FMT"):format(#kept, table.concat(kept, ", ")))
 	end
-	ns.db.keyBlockLastUndo = { t = time and time() or 0, restored = restored, kept = kept }
+	if #keysKept > 0 then
+		print("   " .. ns:L("KEYBLOCK_UNDO_KEYS_KEPT_FMT"):format(#keysKept, table.concat(keysKept, ", ")))
+	end
+	ns.db.keyBlockLastUndo = { t = time and time() or 0, restored = restored, kept = kept, keysKept = keysKept }
 	if ns.KeyBlockArmBar1 then
 		ns.KeyBlockArmBar1()
 	end
@@ -2109,7 +2392,7 @@ function ns.KeyBlockUpdate()
 					end
 					if not known then
 						snap.binds = snap.binds or {}
-						snap.binds[#snap.binds + 1] = { key = t.key, was = GetBindingAction(t.key) or "" }
+						snap.binds[#snap.binds + 1] = { key = t.key, was = GetBindingAction(t.key) or "", set = t.command }
 					end
 					SetBinding(t.key, t.command)
 					rebound = true
@@ -2130,7 +2413,7 @@ function ns.KeyBlockUpdate()
 				end
 			end
 			if not known then
-				snap.binds[#snap.binds + 1] = { key = r.key, was = GetBindingAction(r.key) or "" }
+				snap.binds[#snap.binds + 1] = { key = r.key, was = GetBindingAction(r.key) or "", set = r.command }
 				local g = GameKeysTaken({ r })[1]
 				if g then
 					snap.gameKeys = snap.gameKeys or {}
@@ -3327,10 +3610,12 @@ do
 			C_Timer.After(8, function()
 				if not (InCombatLockdown and InCombatLockdown()) then
 					CheckLayoutAtLogin()
+					CheckKeys("login") -- 8 Dec 2026: keys that no longer press the block (Blizzard's reset)
 				end
 			end)
 		else
 			CheckLayoutAtLogin()
+			CheckKeys("login")
 		end
 	end)
 end

@@ -1529,6 +1529,13 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		ns.KeyBlockSetStyle(blockStyle)
 		return
 	end
+	-- /mh block check [test] — do the block keys still press the block? "test" takes one key off first (8 Dec 2026).
+	if msg == "block check" or msg == "block check test" then
+		if ns.KeyBlockCheckSlash then
+			ns.KeyBlockCheckSlash(msg == "block check test" and "test" or nil)
+		end
+		return
+	end
 	if msg == "block why" then
 		if ns.PrintKeyBlockTrace then
 			ns.PrintKeyBlockTrace()

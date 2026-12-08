@@ -334,7 +334,7 @@ function ns.MH_PadKeysApply(confirmed)
 	local snap = {}
 	local done = 0
 	for _, row in ipairs(todo) do
-		snap[#snap + 1] = { key = row.key, was = row.was or "" }
+		snap[#snap + 1] = { key = row.key, was = row.was or "", set = row.target } -- set: see ApplyLayout undo (8 Dec 2026)
 		if row.target and pcall(SetBinding, row.key, row.target) then
 			done = done + 1
 			-- Placed on purpose: that button is now this key's home.

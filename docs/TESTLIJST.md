@@ -35,6 +35,22 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 8 dec (toetsen terug na Blizzard) — toetsenblok: vraag "toetsen terugzetten?" en veilig ongedaan maken (`/reload`; punt KB)
+
+Rob via Sparring 08-12, letterlijk: *"B"*. Waarom: op 9 dec (EU 10 dec) zet Blizzard bij veel spelers de toetsen terug naar
+een oude back-up; MH's geheugen gaat niet mee terug. Buiten het spel getest (scratch kb_test, het echte KeyBlock.lua en
+ApplyLayout.lua: 20 controles, 0 fouten). NIET in het spel gezien. Niet gereleased.
+- [ ] **Op een character met het toetsenblok neergezet:** typ `/mh block check test`. MH haalt echt één bloktoets weg
+  (in chat: "test: Alt 1 no longer presses the block …") en er komt een venster: "1 van de 48 toetsen van je toetsenblok
+  drukken niet meer op het blok: …", met de knoppen "Toetsen terugzetten" en "Nu niet". Druk "Toetsen terugzetten":
+  in chat "1 toetsen drukken weer op je toetsenblok." en die toets werkt weer.
+- [ ] **"Nu niet":** doe `/mh block check test` nog eens en druk "Nu niet". Daarna `/reload`: het venster komt NIET
+  terug (MH onthoudt het voor precies die toets). `/mh block check` laat het wel weer zien; druk dan "Toetsen terugzetten".
+- [ ] **`/mh block check`** zonder test: in chat "key check: all 48 block keys still press the block: nothing to ask",
+  plus een regel met AutoPushSpellToActionBar.
+- [ ] **Na de echte terugzet (10 dec, EU):** log in op een character met het blok. Staan je toetsen terug, dan komt het
+  venster vanzelf, ongeveer 8 seconden na het inloggen. Kwam er niets, stuur dan wat `/mh block check` zegt.
+
 ## 7 dec (stappen op het kaartje) — FOREVER: het class-quest-kaartje zegt "Quest N of M" (`/reload`; na 5.18.3)
 
 Rob via Sparring 07-12, letterlijk: *"Kunnen wij ook aangeven in ons schermpje hoeveel stappen het zijn"* … *"Ja, doe

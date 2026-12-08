@@ -1216,7 +1216,7 @@ function ns.MH_ApplyLayout(arg)
 		end
 		local snap, n = {}, 0
 		for i = 1, #dead do
-			snap[#snap + 1] = { key = dead[i].key, was = dead[i].command }
+			snap[#snap + 1] = { key = dead[i].key, was = dead[i].command, set = "" }
 			if pcall(SetBinding, dead[i].key) then
 				n = n + 1
 			end
@@ -1264,18 +1264,40 @@ function ns.MH_ApplyLayout(arg)
 			print(Prefix() .. " not in combat.")
 			return
 		end
-		local n = 0
+		-- 8 Dec 2026 (Rob via Sparring 08-12: "B"; Blizzard's key reset of 9/10 Dec, see KeyBlock.lua CheckKeys): a key goes
+		-- back only while it still does what MH set on it (row.set, written since today). An older snapshot does not know
+		-- that; MH only ever set an action-bar button or nothing there, so only such a key is put back.
+		local n, keptKeys = 0, {}
 		for i = 1, (haveKeys and #snap or 0) do
 			local row = snap[i]
 			if row and row.key then
-				-- An empty `was` means the key held nothing; clearing restores that.
-				if row.was and row.was ~= "" then
-					SetBinding(row.key, row.was)
+				local now = GetBindingAction and GetBindingAction(row.key) or ""
+				local was = row.was or ""
+				local ours
+				if now == was then
+					ours = nil -- already as it was
+				elseif row.set ~= nil then
+					ours = now == row.set
 				else
-					SetBinding(row.key)
+					ours = now == "" or now:match("^ACTIONBUTTON%d+$") ~= nil or now:match("^MULTIACTIONBAR%dBUTTON%d+$") ~= nil
 				end
-				n = n + 1
+				if ours == false then
+					keptKeys[#keptKeys + 1] = row.key
+				else
+					-- An empty `was` means the key held nothing; clearing restores that.
+					if ours then
+						if was ~= "" then
+							SetBinding(row.key, was)
+						else
+							SetBinding(row.key)
+						end
+					end
+					n = n + 1
+				end
 			end
+		end
+		if #keptKeys > 0 then
+			print(Prefix() .. " " .. ns:L("KEYBLOCK_UNDO_KEYS_KEPT_FMT"):format(#keptKeys, table.concat(keptKeys, ", ")))
 		end
 
 		--- Empty the slots we filled. We only ever placed into slots that were empty,
@@ -1585,7 +1607,7 @@ function ns.MH_ApplyLayout(arg)
 		-- A placement may ALSO move the key. Both halves need remembering, or an undo
 		-- would put the slot back and leave the key pointing at the wrong button.
 		if not p.place or p.rebind then
-			snap[#snap + 1] = { key = p.wowKey, was = GetBindingAction(p.wowKey) or "" }
+			snap[#snap + 1] = { key = p.wowKey, was = GetBindingAction(p.wowKey) or "", set = p.command }
 		end
 	end
 	ns.db.bindSnapshot = snap
