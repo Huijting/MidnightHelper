@@ -40,25 +40,31 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 Rob via Sparring 08-12, letterlijk: *"Ik volg jouw advies over het verbeteren van ons systeem dus begin nou met
 uitvoeren."* Buiten het spel getest (scratch el_test, het echte ErrorLog.lua + SupportReport.lua: 18 controles, 0 fouten).
 NIET in het spel gezien. Niet gereleased.
-- [ ] **`/mh errors test`:** in chat "Test: MH maakt nu expres een echte fout …". BugSack toont daarna een rode fout van
+✅ **Getest 8 dec in Forever, na een herstart** (via Sparring 08-12). Robs /mh report: "Last MH errors: 1. 1x
+Modules/ErrorLog.lua:230 (v5.18.3, 08 Dec 20:32) … attempt to perform indexed assignment on local 'missing'" en "Other
+addons (56): !BugGrabber v12.1.3, …". Rob letterlijk: *"tot nu toe blijkt het helemaal goed te gaan"*. Afgevinkt op
+Sparrings opdracht; de regel "clear" noemde Rob niet apart.
+- [x] **`/mh errors test`:** in chat "Test: MH maakt nu expres een echte fout …". BugSack toont daarna een rode fout van
   MidnightHelper (dat hoort zo, het is de test). Typ dan `/mh errors`: bovenaan "1x Modules/ErrorLog.lua:<regel>" en
   onderaan "listening via: BugGrabber …".
-- [ ] **`/mh report`:** in het vakje staat onder "What I saw" nu "Last MH errors:" met die testfout, en een regel
+- [x] **`/mh report`:** in het vakje staat onder "What I saw" nu "Last MH errors:" met die testfout, en een regel
   "Other addons (…): …" met je andere addons en hun versies.
-- [ ] **`/mh errors clear`**, daarna `/mh errors`: "Geen fouten van Midnight Helper bewaard."
+- [x] **`/mh errors clear`**, daarna `/mh errors`: "Geen fouten van Midnight Helper bewaard."
 
 ## 8 dec (toetsen terug na Blizzard) — toetsenblok: vraag "toetsen terugzetten?" en veilig ongedaan maken (`/reload`; punt KB)
 
 Rob via Sparring 08-12, letterlijk: *"B"*. Waarom: op 9 dec (EU 10 dec) zet Blizzard bij veel spelers de toetsen terug naar
 een oude back-up; MH's geheugen gaat niet mee terug. Buiten het spel getest (scratch kb_test, het echte KeyBlock.lua en
 ApplyLayout.lua: 20 controles, 0 fouten). NIET in het spel gezien. Niet gereleased.
-- [ ] **Op een character met het toetsenblok neergezet:** typ `/mh block check test`. MH haalt echt één bloktoets weg
+✅ **Getest 8 dec** (Rob via Sparring 08-12, letterlijk: *"Ja, de blokken-checktest is helemaal gelukt. Alles wat jij
+gevraagd hebt, heb ik gedaan en kwam positief terug, dus dat is goed."*). Open: de laatste regel (de echte terugzet).
+- [x] **Op een character met het toetsenblok neergezet:** typ `/mh block check test`. MH haalt echt één bloktoets weg
   (in chat: "test: Alt 1 no longer presses the block …") en er komt een venster: "1 van de 48 toetsen van je toetsenblok
   drukken niet meer op het blok: …", met de knoppen "Toetsen terugzetten" en "Nu niet". Druk "Toetsen terugzetten":
   in chat "1 toetsen drukken weer op je toetsenblok." en die toets werkt weer.
-- [ ] **"Nu niet":** doe `/mh block check test` nog eens en druk "Nu niet". Daarna `/reload`: het venster komt NIET
+- [x] **"Nu niet":** doe `/mh block check test` nog eens en druk "Nu niet". Daarna `/reload`: het venster komt NIET
   terug (MH onthoudt het voor precies die toets). `/mh block check` laat het wel weer zien; druk dan "Toetsen terugzetten".
-- [ ] **`/mh block check`** zonder test: in chat "key check: all 48 block keys still press the block: nothing to ask",
+- [x] **`/mh block check`** zonder test: in chat "key check: all 48 block keys still press the block: nothing to ask",
   plus een regel met AutoPushSpellToActionBar.
 - [ ] **Na de echte terugzet (10 dec, EU):** log in op een character met het blok. Staan je toetsen terug, dan komt het
   venster vanzelf, ongeveer 8 seconden na het inloggen. Kwam er niets, stuur dan wat `/mh block check` zegt.

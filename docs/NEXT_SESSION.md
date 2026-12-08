@@ -17,8 +17,9 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 8 dec (Bouwchat 08-12) — de stand
 
-EL. 🧾 **Eigen foutenlog (klus 4)** (zelfde zin van Rob als RS hieronder). GEBOUWD, wacht op test (TESTLIJST "8 dec
-   (eigen foutenlog)", 3 regels; HERSTART: nieuw bestand), NIET gereleased. Nieuw `Modules/ErrorLog.lua`, als eerste van
+EL. 🧾 **Eigen foutenlog (klus 4)** (zelfde zin van Rob als RS hieronder). ✅ GETEST door Rob 8 dec in Forever na een
+   herstart (via Sparring 08-12: *"tot nu toe blijkt het helemaal goed te gaan"*; zijn /mh report toonde de testfout
+   ErrorLog.lua:230 en 56 andere addons). NIET gereleased; Sparring vroeg Rob om een go voor 5.18.4. Nieuw `Modules/ErrorLog.lua`, als eerste van
    onze bestanden in BEIDE toc's. Bewaart de laatste 20 fouten waarvan tekst of stack "MidnightHelper" noemt in
    `MidnightHelperDB.errorLog` {msg, where = bestand:regel, stack, ver, first, last, count}; vóór ADDON_LOADED in een
    wachtrij, bij PLAYER_LOGIN in de db. Drie ingangen, de eerste die bestaat wint (GEMETEN in BugGrabber v12.1.3):
@@ -43,8 +44,8 @@ RS. 🔒 **Slot vóór de release (klus 3)** (Rob via Sparring 08-12, letterlijk
    en een echte tag-push met de vaste SHA (dat is pas de volgende release).
 
 KB. 🔴 **Blizzard zet op 9 dec (EU 10 dec) toetsen, macro's, CVars en Edit Mode terug** (regie 8 dec, API_WATCH.md
-   [2026-12-08]). ✅ **Optie B GEBOUWD** (Rob via Sparring 08-12, letterlijk: *"B"*), wacht op test (TESTLIJST "8 dec
-   (toetsen terug na Blizzard)"), NIET gereleased, geen go voor 5.18.4. KeyBlock.lua (blok onder "8 Dec 2026", vóór
+   [2026-12-08]). ✅ **Optie B GEBOUWD** (Rob via Sparring 08-12, letterlijk: *"B"*) en ✅ GETEST door Rob 8 dec (*"Ja, de
+   blokken-checktest is helemaal gelukt."*); open: de testregel "na de echte terugzet (10 dec)". NIET gereleased. KeyBlock.lua (blok onder "8 Dec 2026", vóór
    `ns.KeyBlockUndo`): `KeyMap`/`LostKeys` (welke door MH gezette bloktoetsen iets anders doen), `CheckKeys` bij login
    (na `CheckLayoutAtLogin`, alleen als de indeling klopt) → StaticPopup `MH_KEYBLOCK_KEYS_LOST`; Ja = `RestoreLostKeys`
    (alleen die toetsen + AutoPush 0), Nu niet = `db.keyBlockKeysDeclined[MyKey()]` = die sleutelset. `/mh block check
