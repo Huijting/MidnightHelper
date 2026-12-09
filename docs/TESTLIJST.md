@@ -35,6 +35,16 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 9 dec (Craftsman's Writ-tekst na Blizzards hotfix) — FOREVER: muis op een writ (`/reload`; punt WR)
+
+Blizzard maakte writs op 8 dec eenmalig en gaf meer reputatie. Buiten het spel gecontroleerd (syntax, lint). NIET in het
+spel gezien. Niet gereleased.
+- [ ] **Muis op een Craftsman's Writ in je tas:** de gele uitleg zegt "Elke writ kun je maar één keer doen" (niet meer
+  "één keer per dag"). De blauwe regel zegt "Levert op: 175 reputatie" (Journeyman), 225 (Expert) of 300 (Artisan),
+  met "(Blizzard)" aan het eind.
+- [ ] **Een writ die je al eens hebt ingeleverd:** de oranje regel zegt "Deze writ heb je al gedaan: elke writ kun je maar
+  één keer doen." Komt de reputatie die je echt krijgt niet overeen met het getal? Zeg het.
+
 ## 8 dec (tooltip van MH-macro's) — FOREVER: muis op een MH-knop zonder spell (`/reload`; punt TT)
 
 Rob: *"waarom heet dit nog mh ctrl-3 ??"* (Hunter). Buiten het spel getest (scratch fb_test 11/11). NIET in het spel gezien.

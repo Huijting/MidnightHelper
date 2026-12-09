@@ -15,6 +15,24 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    noodknoppen) blijven `mh-research` (Opus). Geef helpers alleen de bestanden/regels die ze nodig hebben, nooit
    "lees alles".
 
+## ▶▶▶ 9 dec (Bouwchat 09-12) — de stand
+
+WR. 🛠️ **Forever Craftsman's Writ-tekst bijgewerkt na Blizzards hotfix van 8 dec — wacht op test, NIET gereleased**
+   (Sparring 09-12: *"ja, begin met punt 2"*; geen letterlijke Rob-ja, valt onder zijn vaste "ga door" voor bevestigde
+   fouten; aanleiding CONTENT_WATCH [2026-12-09] + REGIE.md). GEMETEN door mh-research-a (Blizzard "WoW: Forever Hotfixes -
+   December 8, 2026", artikel 24315281, Professions; zelfde tekst bij Wowhead news 384153, Output Lag e.a.): writs zijn
+   nu eenmalige quests (waren daily); Journeyman 175 / Expert 225 / Artisan 300 reputatie (was 75/125/200); Expert eist
+   level 20, Artisan 35 (Wowhead Forever item-tooltips 264060/264100 "Requires Level 20", 264150 "Requires Level 35";
+   Journeyman 264011 "Requires Level 10", onveranderd). Gebouwd: `ForeverWrits.lua` `REP = { 175, 225, 300 }` + kop-
+   commentaar; `/mh writs` zegt "already done (one-time)" i.p.v. "today". Teksten in enUS, nlNL, deDE, esES, esMX
+   (alleen FWRIT_WHAT), frFR, ptBR, ruRU (de/es/fr/pt/ru door ons vertaald): FWRIT_WHAT "only once" i.p.v. "once a
+   day"; FWRIT_DONE_TODAY "You already did this writ: each writ can be done only once."; FWRIT_REWARD_FMT bron
+   "(Wowhead)" → "(Blizzard)". Geen eigen levelregel: het spel toont "Requires Level" al in de item-tooltip (AFGELEID uit
+   de Wowhead-tooltip, niet in de client gezien). NIET gemeten: welke factie de reputatie krijgt en of de Coin Pouch nog
+   een beloning is (staat niet in de hotfix; ongewijzigd gelaten). Niet gebouwd: de twee nieuwe eenmalige quests
+   "You're Hired!" en "Special Deliveries" (geen quest-id's bekend). Test: luac 440 bestanden OK, lint 0 HARD,
+   check_drift geen FWRIT-drift. NIET getest: het spel; `lua5.1 tools/locale_probe.lua` niet gedraaid (geen voordeur-tool).
+
 ## ▶▶▶ 8 dec (Bouwchat 08-12) — de stand
 
 TT. 🏷️ **Tooltip van een MH-macro die de game niet kan benoemen — GEBOUWD, wacht op test, NIET gereleased** (Rob:

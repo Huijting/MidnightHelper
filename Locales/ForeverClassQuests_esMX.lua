@@ -39,7 +39,7 @@ for k, v in pairs({
 	SET_FOREVER_QDB_DESC = "WoW Forever: cuando el addon QuestieDB está instalado y activado, MH lo lee mientras juegas, solo donde MH no tiene un lugar propio: a quién entregar una misión terminada (con \"Muéstrame el camino\"), y quién da las misiones en la lista de misiones de calabozo. Esas líneas dicen (QuestieDB). MH no incluye nada de sus datos. /mh questiedb muestra lo que encuentra.",
 	-- 28 Nov 2026: Craftsman's Writs. esMX: the Sealed Writs are "Libranza … lacrada" and the Coin Pouch "Bolsa de
 	-- monedas" (DB2 ItemSparse 262888-262890 / 284584, esMX vs esES, 1.60.1.71139).
-	FWRIT_WHAT = "MH: una Libranza del artesano es un encargo de un cliente: fabricas el objeto, se lo llevas y recibes reputación y una Bolsa de monedas. Las libranzas salen de las Libranzas lacradas, que caen por todo Azeroth. Puedes hacer cada libranza una vez al día, y no necesitas la profesión tú mismo.",
+	FWRIT_WHAT = "MH: una Libranza del artesano es un encargo de un cliente: fabricas el objeto, se lo llevas y recibes reputación y una Bolsa de monedas. Las libranzas salen de las Libranzas lacradas, que caen por todo Azeroth. Puedes hacer cada libranza solo una vez, y no necesitas la profesión tú mismo.",
 	FWRIT_FIND_NONE = "No llevas ninguna libranza: las Libranzas lacradas caen por todo Azeroth.",
 	-- 28 Nov 2026: "What is what" page, only the keys whose game words differ on esMX (DB2 esMX wowf 1.60.1.71139,
 	-- Wowhead Forever esMX): Libranza … lacrada, Bolsa de monedas, Favor del mercader, Cajón arrebatado, Etiqueta de envío,
