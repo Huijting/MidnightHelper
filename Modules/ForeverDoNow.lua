@@ -217,16 +217,39 @@ local function NoBarSpells()
 	return out, links, ids
 end
 
---- For the learn list (ForeverRanks.lua): the new spells on no bar, { { id, name }, … } (empty while the key block is
---- placed: it asks about new spells itself), and a way to forget one ("never" = never ask about that name again).
-function ns.ForeverNoBarList()
-	if KeyBlockOn() then
-		return {}
+--- 9 Dec 2026 (Rob via Sparring 09-12, letterlijk: "we gaan voor b"; his Hunter learned Eagle Eye, Eyes of the Beast and
+--- Scare Beast and MH said nothing): the spell ids of this class's key-block `listed` names (ForeverBlock_<CLASS>.lua:
+--- "not on the block, place them yourself"), all ranks. By id, not by name: the table is English, the client may not be.
+local function BlockListedIds()
+	local out = {}
+	if not UnitClass then
+		return out
 	end
+	local _, token = UnitClass("player")
+	local cls = token and ns.FOREVER_BLOCK_CLASSES and ns.FOREVER_BLOCK_CLASSES[token]
+	if not (cls and type(cls.listed) == "table" and ns.ForeverSpellIdsFor) then
+		return out
+	end
+	for _, n in ipairs(cls.listed) do
+		local name = type(n) == "table" and n[1] or n
+		for _, id in ipairs(ns.ForeverSpellIdsFor(name) or {}) do
+			out[id] = true
+		end
+	end
+	return out
+end
+
+--- For the learn list (ForeverRanks.lua): the new spells on no bar, { { id, name }, … }, and a way to forget one
+--- ("never" = never ask about that name again). While the key block is placed it asks about the block's own spells
+--- itself (KeyBlock.lua), so this list then holds only the block's `listed` spells (the ones nobody else asks about).
+function ns.ForeverNoBarList()
+	local onlyIds = KeyBlockOn() and BlockListedIds() or nil
 	local names, _, ids = NoBarSpells()
 	local out = {}
 	for i, n in ipairs(names) do
-		out[i] = { id = ids[i], name = n }
+		if not onlyIds or onlyIds[ids[i]] then
+			out[#out + 1] = { id = ids[i], name = n }
+		end
 	end
 	return out
 end

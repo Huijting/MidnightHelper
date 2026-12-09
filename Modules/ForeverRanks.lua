@@ -1015,12 +1015,20 @@ function ns.SetForeverLearnList(on)
 end
 
 --- A free, visible button on Blizzard's bars: its action slot, or nil.
+--- 9 Dec 2026: while the key block is placed, never one of ITS bars (ns.KeyBlockBars, same bar numbers as this list,
+--- KeyBlock.lua BAR_FRAMES): an empty block button is a key kept for a spell you learn later.
 local function FreeSlot()
 	if not HasAction then
 		return nil
 	end
-	for _, prefix in ipairs(BAR_PREFIXES_W) do
-		for i = 1, 12 do
+	local skip = {}
+	if ns.KeyBlockActive and ns.KeyBlockActive() and ns.KeyBlockBars then
+		for _, n in pairs(ns.KeyBlockBars()) do
+			skip[n] = true
+		end
+	end
+	for bi, prefix in ipairs(BAR_PREFIXES_W) do
+		for i = 1, skip[bi] and 0 or 12 do
 			local b = _G[prefix .. i]
 			if b and b.IsVisible and b:IsVisible() then
 				local s = b.action

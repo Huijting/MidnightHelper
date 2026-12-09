@@ -17,6 +17,21 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 9 dec (Bouwchat 09-12) — de stand
 
+LS. 📋 **Forever: met het toetsenblok aan vraagt de lijst na de trainer ook naar de "listed"-spells — GEBOUWD, wacht op
+   test, NIET gereleased** (Rob, Hunter: *"Normaal gesproken krijg ik altijd van: weer dit plaatsen en dit keer niet"*
+   na Eagle Eye, Eyes of the Beast, Scare Beast; via Sparring 09-12 keuze B, Rob letterlijk: *"we gaan voor b"*).
+   GEMETEN oorzaak: alle drie staan in `listed` van ForeverBlock_Hunter.lua:73-75 (Robs keuze 6 nov: zelf plaatsen);
+   de blokvraag MH_KEYBLOCK_NEW gaat alleen over blok-spells (KeyBlock.lua CheckNew/MissingRows) en `ns.ForeverNoBarList`
+   gaf `{}` zodra het blok stond, dus de "You just learned"-lijst (ForeverRanks.lua) zweeg. In Robs Forever-SV stond
+   niets uit (geen keyBlockNewMode, geen listOff). Gebouwd: ForeverDoNow.lua `BlockListedIds()` (ids van de class-
+   `listed`-namen via ns.ForeverSpellIdsFor) en `ns.ForeverNoBarList` geeft met het blok aan alleen die spells (blok-
+   spells blijven bij de blokvraag). ForeverRanks.lua `FreeSlot()` slaat met het blok aan de blokbalken over
+   (ns.KeyBlockBars; zelfde balknummers als KeyBlock BAR_FRAMES): "Op mijn balk" zet nooit iets op een lege bloktoets.
+   De Doe-dit-nu-regel "nieuw, niet op een balk" blijft stil met het blok (niet gevraagd). Test: scratch listed_test
+   (echte ForeverDoNow/ForeverSpellIds/ForeverBlock_Hunter) 7/7, waaronder blok uit = alle 3, blok aan = alleen Eagle Eye
+   + Eyes of the Beast, Never onthoudt; de eerste run vond een eigen fout (`UnitClass and UnitClass()` geeft één
+   waarde), gerepareerd. NIET getest: FreeSlot met het blok (AFGELEID) en het spel.
+
 QV. 🏹 **Forever Hunter: quiver-bonus alleen met boog/kruisboog — GEBOUWD, wacht op test, NIET gereleased** (Rob, Hunter
    "Ima Hunterdude", bij de Medium Quiver: *"waar gebruik ik dat ?"*; via Sparring 09-12, Rob letterlijk: *"ja stuur maar
    door"*). GEMETEN door twee helpers van Sparring (Forever DB2 1.60.1.71346): Medium Quiver 11362 InventoryType 18,

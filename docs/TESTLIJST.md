@@ -35,6 +35,16 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 9 dec (na de trainer: ook spells die niet op het toetsenblok passen) — FOREVER, Hunter (`/reload`; punt LS)
+
+Rob via Sparring: *"we gaan voor b"*. Buiten het spel getest (7 controles, 0 fouten). NIET in het spel gezien.
+- [ ] **Hunter 16 bij de trainer, leer Immolation Trap (staat niet op het blok):** het venstertje "You just learned"
+  komt, met "Immolation Trap: new, not on a bar yet" en de knoppen "On my bar / Not now / Never". Een spell die wél op
+  het blok hoort, krijgt nog steeds de vraag van het toetsenblok, niet deze lijst.
+- [ ] **Klik "On my bar":** de spell komt op een lege knop van een gewone balk, NIET op een lege toets van je
+  toetsenblok. Is er geen plek, dan zegt de chat "no free button on your bars".
+- [ ] **Klik "Never":** bij een volgende rank van dezelfde spell komt hij niet meer terug.
+
 ## 9 dec (quiver alleen met boog of kruisboog) — FOREVER, Hunter (`/reload`; punt QV)
 
 Rob, Hunter, bij de Medium Quiver: *"waar gebruik ik dat ?"* Buiten het spel gecontroleerd (syntax, drift). NIET in het
