@@ -35,6 +35,15 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 9 dec (quiver alleen met boog of kruisboog) — FOREVER, Hunter (`/reload`; punt QV)
+
+Rob, Hunter, bij de Medium Quiver: *"waar gebruik ik dat ?"* Buiten het spel gecontroleerd (syntax, drift). NIET in het
+spel gezien. Niet gereleased.
+- [ ] **Hunter, Wapenadvies (de Ammo-regel):** na "…10 procent sneller" staat nu "maar alleen met het juiste wapen: een
+  quiver met een bow of crossbow, een ammo pouch met een gun."
+- [ ] **"Wat is wat?" → reagents (Hunters schieten pijlen …):** aan het eind staat "(een quiver met een boog of kruisboog,
+  een ammo pouch met een geweer)".
+
 ## 9 dec (Craftsman's Writ-tekst na Blizzards hotfix) — FOREVER: muis op een writ (`/reload`; punt WR)
 
 Blizzard maakte writs op 8 dec eenmalig en gaf meer reputatie. Buiten het spel gecontroleerd (syntax, lint). NIET in het

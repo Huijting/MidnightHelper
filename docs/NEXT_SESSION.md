@@ -17,6 +17,18 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 9 dec (Bouwchat 09-12) — de stand
 
+QV. 🏹 **Forever Hunter: quiver-bonus alleen met boog/kruisboog — GEBOUWD, wacht op test, NIET gereleased** (Rob, Hunter
+   "Ima Hunterdude", bij de Medium Quiver: *"waar gebruik ik dat ?"*; via Sparring 09-12, Rob letterlijk: *"ja stuur maar
+   door"*). GEMETEN door twee helpers van Sparring (Forever DB2 1.60.1.71346): Medium Quiver 11362 InventoryType 18,
+   BagFamily 1; equip-spell 29418 subclass-mask 262148 = Bow + Crossbow; ammo pouch-spell 14824 mask 8 = Gun. Wapen-
+   namen zelf GEMETEN (gamedata ItemSubClass ClassID=2, 1.60.1.71346): deDE Bogen/Armbrust/Schusswaffe, frFR Arc/
+   Arbalète/Arme à feu, esES Arco/Ballesta/Arma de fuego, ptBR Arco/Besta/Arma de fogo, ruRU Лук/Арбалет/Огнестрельное,
+   itIT Engels. Gebouwd: FWADV_HUN_4 (enUS, nlNL, ruRU.lua, Translations2026 de/fr/es/pt) "…10 percent faster, but only
+   with the right weapon: a quiver with a bow or crossbow, an ammo pouch with a gun."; FWIW_REAGENTS_B (enUS, nlNL,
+   ForeverClassQuests de/es/esMX/fr/pt/ru) dezelfde regel tussen haakjes. itIT-FWADV_HUN_4 (oudere, kortere tekst) NIET
+   aangeraakt: Forever heeft geen itIT-client (DB2 geeft Engels). Vertalingen van ons. Test: luac OK, check_drift geen
+   nieuwe drift, lint (zie commit). NIET getest: het spel.
+
 WR. 🛠️ **Forever Craftsman's Writ-tekst bijgewerkt na Blizzards hotfix van 8 dec — wacht op test, NIET gereleased**
    (Sparring 09-12: *"ja, begin met punt 2"*; geen letterlijke Rob-ja, valt onder zijn vaste "ga door" voor bevestigde
    fouten; aanleiding CONTENT_WATCH [2026-12-09] + REGIE.md). GEMETEN door mh-research-a (Blizzard "WoW: Forever Hotfixes -
