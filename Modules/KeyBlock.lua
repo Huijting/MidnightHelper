@@ -2530,7 +2530,9 @@ local watcher = CreateFrame("Frame")
 --- an item never counted as free, so Ctrl-Z kept the Minor Healing Potion it got first. Now, out of combat and after a bag
 --- change, a fixed consumable place (healing potion, mana potion, healthstone, bandage) that holds an item of ITS OWN list
 --- (ForeverReadyBoardData.lua, ns.FOREVER_CONSUMABLES) gets FixedWant's pick: the best one you carry that your level can
---- use. One that ran out (count 0) gives way to the next one down. Something else the player put there is left alone,
+--- use. One that ran out (count 0) gives way to the next one down. The rule is the LIST, not who put it there: a potion from
+--- the same list that the player put there by hand is swapped too (Rob tested that on 10 Dec and wants it so); only an
+--- item outside the list (food, a trinket, another kind of consumable) or a macro is left alone,
 --- and with none of the list in the bags the place keeps what it has. Not with a macro: no macro places used, and bandages
 --- (a channel) would not fall through several /use lines (AFGELEID). In combat nothing changes until the fight ends.
 --- Forever only: Midnight's potions follow the spec's consumables data and were not part of the wish.

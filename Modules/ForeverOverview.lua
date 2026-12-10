@@ -2774,6 +2774,57 @@ local function Build()
 	return f
 end
 
+--- 10 Dec 2026 (Rob via Sparring 10-12: the wear icon "wil ik in 'Doe dit nu'"; IDEEEN "een aantrekknop met eigen
+--- icoon"): a "Wear it" button shows Rob's icon (ns.FOREVER_WEAR_ICON, ForeverWear.lua) instead of the word, square, with
+--- the word in its tooltip. In combat the icon is grey and the tooltip says why (ForeverWearGo refuses then anyway).
+--- A bag's "Put it on" / "Swap" keeps its word. Call this BEFORE SetLabel: SetLabel fits the text to the width.
+local WEAR_ICON_SIZE = 24
+local wearButtons = {}
+local function WearCombatLook(btn)
+	local combat = InCombatLockdown and InCombatLockdown()
+	btn.wearTex:SetDesaturated(combat and true or false)
+	btn.tipBody = combat and ns:L("FWEAR_COMBAT") or btn.wearTipBody
+end
+local function SetWearIcon(btn, on)
+	if not btn.normalW then
+		btn.normalW, btn.normalH = btn:GetWidth(), btn:GetHeight()
+	end
+	if on then
+		if not btn.wearTex then
+			btn.wearTex = btn:CreateTexture(nil, "OVERLAY")
+			btn.wearTex:SetPoint("TOPLEFT", 1, -1)
+			btn.wearTex:SetPoint("BOTTOMRIGHT", -1, 1)
+			btn.wearTex:SetTexture(ns.FOREVER_WEAR_ICON)
+			wearButtons[#wearButtons + 1] = btn
+		end
+		btn.wearTex:Show()
+		btn.label:Hide()
+		btn:SetSize(WEAR_ICON_SIZE, WEAR_ICON_SIZE)
+		btn.wearOn = true
+		btn.wearTipBody = btn.tipBody
+		WearCombatLook(btn)
+	else
+		if btn.wearTex then
+			btn.wearTex:Hide()
+		end
+		btn.label:Show()
+		btn:SetSize(btn.normalW, btn.normalH)
+		btn.wearOn = nil
+	end
+end
+do
+	local wearEv = CreateFrame("Frame")
+	wearEv:RegisterEvent("PLAYER_REGEN_DISABLED")
+	wearEv:RegisterEvent("PLAYER_REGEN_ENABLED")
+	wearEv:SetScript("OnEvent", function()
+		for _, b in ipairs(wearButtons) do
+			if b.wearOn then
+				WearCombatLook(b)
+			end
+		end
+	end)
+end
+
 local function SetGo(btn, fn)
 	if fn then
 		btn:SetScript("OnClick", function()
@@ -3054,8 +3105,15 @@ local function FillNow(f, items, up)
 		f.now.title:SetText(title)
 		f.now.what:SetText(what or "")
 		f.now.place:SetText(main.place or "")
-		f.now.go:SetLabel(ns:L(main.goLabel or "FOV_GO"))
 		f.now.go.tipTitle = ns:L(main.goLabel or "FOV_GO")
+		f.now.go.tipBody = ns:L("FOV_TIP_GO")
+		SetWearIcon(f.now.go, main.goLabel == "FWEAR_BTN")
+		if main.goLabel == "FWEAR_BTN" then
+			f.now.go.wearTipBody, f.now.go.tipBody = nil, nil
+			WearCombatLook(f.now.go)
+		else
+			f.now.go:SetLabel(ns:L(main.goLabel or "FOV_GO"))
+		end
 		SetGo(f.now.go, main.go)
 		-- A detail page for this line (the trainer, plan step 3), when the overview has one.
 		SetGo(f.now.detail, main.page and f.pages[main.page] and function()
@@ -3129,9 +3187,12 @@ local function FillNow(f, items, up)
 			row.hover.tipBody = ns.ForeverCQItemBody(it.item, it.need)
 		end
 		local label = ns:L(it.goLabel or "FOV_GO_SHORT")
-		row.go:SetLabel(label)
 		row.go.tipTitle = label
 		row.go.tipBody = (it.go == ns.ForeverTrainerGo or it.go == ns.ForeverClassQuestGo) and ns:L("FOV_TIP_GO") or nil
+		SetWearIcon(row.go, it.goLabel == "FWEAR_BTN") -- 10 Dec 2026: Rob's wear icon instead of the word
+		if it.goLabel ~= "FWEAR_BTN" then
+			row.go:SetLabel(label)
+		end
 		SetGo(row.go, it.go)
 		local h = (row.text:GetStringHeight() or 14) + (sub and ((row.sub:GetStringHeight() or 12) + 1) or 0) + 4
 		h = h + SpellStrip(row, row, row, 0, math.ceil(h), it.spells)

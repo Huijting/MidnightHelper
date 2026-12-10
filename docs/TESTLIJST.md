@@ -35,12 +35,27 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 10 dec (wear-icoon) — FOREVER, "Doe dit nu" (⚠️ HERSTART het spel, niet alleen `/reload`: er is een nieuw plaatje)
+
+Jouw gekozen icoon 1.2 (borstplaat met groene pijl). Buiten het spel gecontroleerd (syntax, lint). NIET in het spel
+gezien. Niet gereleased.
+- [ ] **Overzicht, kaart "Doe dit nu", met een betere broek/helm/… in je tas:** de knop "Wear it" is nu een vierkant
+  **icoon** (borstplaat met groene pijl). Muis erop: "Wear it". Klik: je trekt het aan.
+- [ ] **Zie je een groen vierkant of niets** in plaats van het icoon? Dan laadt het plaatje niet: stuur een screenshot.
+- [ ] **In een gevecht:** het icoon is grijs; muis erop zegt waarom het nu niet kan.
+- [ ] **Het kleine "Doe dit nu"-venster:** het icoon staat vóór "[Wear it]".
+- [ ] **Een betere tas** houdt gewoon de knop met tekst ("Put it on" / "Swap").
+
 ## 10 dec (beste potion op Ctrl-Z) — FOREVER, toetsenblok (`/reload`)
 
 Rob: *"Ik wil dat automatisch hebben: dat op het moment dat er een betere is, die erin komt."* Buiten het spel
-gecontroleerd (syntax, lint). NIET in het spel gezien. Niet gereleased; mee in 5.18.5 alleen als jij dat zegt.
-- [ ] **Hunter 15 met drie soorten healing potions in je tas:** na de `/reload` (en een paar seconden, buiten een
+gecontroleerd (syntax, lint). Niet gereleased; mee in 5.18.5 alleen als jij dat zegt.
+De regel (GEMETEN in de code): MH kijkt naar de LIJST, niet naar wie het item neerzette. Zet jij zelf een andere healing
+potion op Ctrl-Z, dan zet MH er weer de beste op. Alleen iets buiten de lijst (eten, een trinket, een macro) blijft staan.
+- [x] **Hunter 15 met drie soorten healing potions in je tas:** na de `/reload` (en een paar seconden, buiten een
   gevecht) staat op **Ctrl-Z** de beste: Healing Potion, niet meer de Minor. Je minor en lesser blijven gewoon in je tas.
+  ✅ GETEST 10 dec (Rob via Sparring 10-12: *"Ctrl+Z geeft inderdaad nu de beste potion, en ik had voor de zekerheid even
+  die andere erop gezet. Die heeft hij weer keurig geüpdate."*). De punten hieronder zag hij nog niet.
 - [ ] **Drink je beste potion op** (of verkoop ze): na het gevecht staat op Ctrl-Z de volgende, de Lesser Healing Potion.
 - [ ] **Zelfde voor de andere vaste vakken:** mana potion (Ctrl-X), healthstone (Ctrl-C), bandage (Ctrl-F). Koop of
   maak een betere: hij komt erop.
@@ -51,6 +66,8 @@ gecontroleerd (syntax, lint). NIET in het spel gezien. Niet gereleased; mee in 5
 
 Rob: *"geen pet bij je, call pet, maar die is hartstikke dood"*. Buiten het spel gecontroleerd (syntax). NIET in het spel
 gezien. Niet gereleased.
+✅ **Goedgekeurd op vertrouwen, NIET getest** (Rob via Sparring 10-12: *"En ook doodgaan wil ik niet vrijwillig doen. …
+ook die keuren we maar even goed."*). De vinkjes hieronder blijven open: ziet hij het ooit, dan horen we het graag.
 - [ ] **Laat je pet sterven** (of hij is al dood): de MH-knop toont het icoon van **Revive Pet** met de tekst "REVIVE PET",
   niet meer Call Pet. Klik erop (buiten een gevecht): je pet komt terug en de knop verdwijnt.
 - [ ] **Had je al op Call Pet gedrukt** en zag je de rode tekst "Your pet is dead. Use Revive Pet": de knop wisselt dan

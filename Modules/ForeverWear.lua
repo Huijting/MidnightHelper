@@ -24,6 +24,11 @@ end
 local PREFIX = "|cffffcc00Midnight Helper:|r "
 local GOOD = "|cff7fff7f"
 local UP = "|TInterface\\Buttons\\Arrow-Up-Up:14:14|t"
+-- 10 Dec 2026 (Rob via Sparring 10-12: "we hebben een icoontje laten maken om het aantrekken van gear ... Die wil ik in
+-- 'Doe dit nu'"; the icon he chose on 7 Dec: "ik kies 1.2 zet die maar vast", ComfyUI 07-12, chest plate with a green
+-- arrow). TGA, not the PNG it was made as: every WoW client loads 32-bit TGA, and whether the Forever client loads PNG
+-- was not measured (other Forever addons ship PNGs: a candidate, not proof). Converted 1:1 from wear_1_2_64/128.png.
+ns.FOREVER_WEAR_ICON = "Interface\\AddOns\\MidnightHelper\\Media\\Icons\\forever_wear_64.tga"
 local list = {} -- the last list shown, so a clicked [Wear it] / [Not this one] finds its item (index in the link)
 local lastWhy = "not checked yet"
 
@@ -197,8 +202,10 @@ function ns.ForeverWearLines()
 		else
 			base, label = ns:L("FWEAR_LINE_FMT"):format(e.link, SlotName(e.loc), e.gains or ""), "FWEAR_BTN"
 		end
+		-- 10 Dec 2026: gear (not a bag) gets Rob's wear icon in front of the word, inside the same link.
+		local icon = (not e.isBag) and ("|T" .. ns.FOREVER_WEAR_ICON .. ":18:18|t") or ""
 		local wear = combat and ("|cff9d9d9d" .. ns:L("FWEAR_COMBAT") .. "|r")
-			or ("|Hmhwear:wear:" .. i .. "|h" .. GOOD .. "[" .. ns:L(label) .. "]|r|h")
+			or ("|Hmhwear:wear:" .. i .. "|h" .. icon .. GOOD .. "[" .. ns:L(label) .. "]|r|h")
 		local skip = "|Hmhwear:skip:" .. i .. "|h|cffaaaaaa[" .. ns:L("FWEAR_SKIP") .. "]|r|h"
 		out[#out + 1] = { text = UP .. " " .. GOOD .. base .. "|r  " .. wear .. "  " .. skip, plain = base, n = i,
 			link = e.link }

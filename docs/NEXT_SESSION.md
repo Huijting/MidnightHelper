@@ -17,7 +17,8 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 10 dec (Bouwchat 10-12) — de stand
 
-✅ **GEBOUWD 10 dec (Bouwchat 10-12 (2)), wacht op test, NIET gereleased:** de Forever-knop zit NIET in MissingBuff.lua
+✅ **GEBOUWD 10 dec (Bouwchat 10-12 (2)), door Rob GOEDGEKEURD OP VERTROUWEN (niet getest: "doodgaan wil ik niet
+   vrijwillig doen"), NIET gereleased:** de Forever-knop zit NIET in MissingBuff.lua
    maar in `ForeverBuffs.lua` (`ns.GetMissingBuffs` geeft in Forever meteen `ns.GetForeverMissingBuffs`); daar zat
    hetzelfde gat. Nu: `ns.ForeverPetDeadWhy()` onthoudt per character (`ns.db.foreverPetDead[guid]`) dat de pet dood is,
    uit (a) UnitIsDead("pet") bij UNIT_PET/UNIT_HEALTH/PLAYER_ENTERING_WORLD, (b) COMBAT_LOG UNIT_DIED met de laatst geziene
@@ -40,7 +41,22 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    omzetten (bestaand patroon nakijken); (4) /mh-diagnose die zegt waarom Call Pet of Revive Pet; (5) Midnight (retail)
    zelfde gat? alleen melden. TESTLIJST-regel: laat je pet sterven, de knop zegt Revive Pet.
 
-✅ **GEBOUWD 10 dec (Bouwchat 10-12 (2)), wacht op test, NIET gereleased; mee in 5.18.5 alleen op Robs zin:**
+🆕 **Rob wil er nu twee dingen bij in 5.18.5** (via Sparring 10-12, letterlijk: *"Het ontwerp voor Pussy hier wil ik ook
+   graag in 5.18.5 hebben. En nog iets: we hebben een icoontje laten maken om het aantrekken van gear wat we onderweg
+   krijgen wat mooier te maken. Die wil ik in 'Doe dit nu', overigens. Dat wil ik ook."*; "Pussy" = Poesie, zijn kat,
+   Willow). Dit VERVANGT "pet-ontwerp pas na 5.18.5" hieronder.
+   - **WEAR-ICOON: GEBOUWD 10 dec, wacht op test (HERSTART nodig: nieuw bestand).** `Media/Icons/forever_wear_64.tga` en
+     `_128.tga` (1:1 omgezet uit `Downloads\MH_iconen_wear_proef\gekozen\wear_1_2_64/128.png`; sha256 van de bron =
+     LEESMIJ, GEMETEN). TGA i.p.v. PNG: of Forever PNG laadt is NIET gemeten (andere Forever-addons hebben PNG's =
+     kandidaat); TGA laadt elke client. package.ps1 sluit .tga niet uit (GEMETEN); de Forever-map ziet het bestand
+     (GEMETEN). Code: `ns.FOREVER_WEAR_ICON` (ForeverWear.lua); overzicht `SetWearIcon` (ForeverOverview.lua, vóór SetGo):
+     "Wear it" wordt een vierkant icoon 24 px met de tekst in de tooltip, grijs + FWEAR_COMBAT in een gevecht; tassen
+     houden hun woord. Klein venster: icoon vóór "[Wear it]" in dezelfde link. TESTLIJST "10 dec (wear-icoon)".
+   - **PET-REGEL in "Do this now": nog te bouwen** (ontwerp 🐾 hieronder, met /mh pet-diagnose en IsSpellKnown-meting).
+
+✅ **GEBOUWD 10 dec (Bouwchat 10-12 (2)), Ctrl-Z GETEST door Rob (goed; "op → één lager" niet gezien), NIET gereleased;
+   mee in 5.18.5 alleen op Robs zin.** ⚠️ De regel is de LIJST, niet wie het item neerzette: een potion uit dezelfde lijst
+   die Rob zelf op Ctrl-Z zette, werd weer de beste (Rob: *"Die heeft hij weer keurig geüpdate"*, vindt het goed).
    `ns.KeyBlockSwapConsumables` (KeyBlock.lua, vóór CheckNew). GEMETEN in de code: Update voegde alleen toe; een vast vak
    met een item telde nooit als vrij (alleen leeg, of de Warlock-healthstone-macro). Nu: bij elke CheckNew (tas-wijziging
    en SPELLS_CHANGED, 2 s later, nooit in combat) krijgt elk vast vak potion/manapotion/healthstone/bandage dat een item

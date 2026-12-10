@@ -54,7 +54,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Gebouwd: grijze tooltipregel "MH: not better: you would lose the enchant on what you wear: …" en een eerlijker
   `/mh wear why`-regel. Details: NEXT_SESSION punt GT. Test: TESTLIJST "7 dec (gear-tip enchant)".
 
-### Forever "Doe dit nu": een aantrekknop met eigen icoon i.p.v. de aantrektekst (idee van Rob, 7 dec) — IDEE, nog niet bouwen
+### Forever "Doe dit nu": een aantrekknop met eigen icoon i.p.v. de aantrektekst (idee van Rob, 7 dec) — ✅ JA (Rob 10 dec via Sparring 10-12: *"Die wil ik in 'Doe dit nu', overigens. Dat wil ik ook."*) · GEBOUWD 10 dec, wacht op test (TESTLIJST "10 dec (wear-icoon)")
 - Rob via Sparring 07-12, letterlijk: *"Het is niks om uit te voeren maar we kunnen misschien wel vast met Comfy UI een mooi
   icoontje maken, waarbij we in plaats van de aantrektekst een mooie aantrekknop kunnen maken."*
 - Icoon gekozen, Rob letterlijk: *"ik kies 1.2 zet die maar vast"* = borstplaat met groene pijl, in
