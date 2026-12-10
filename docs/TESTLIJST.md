@@ -145,8 +145,13 @@ gevraagd hebt, heb ik gedaan en kwam positief terug, dus dat is goed."*). Open: 
   terug (MH onthoudt het voor precies die toets). `/mh block check` laat het wel weer zien; druk dan "Toetsen terugzetten".
 - [x] **`/mh block check`** zonder test: in chat "key check: all 48 block keys still press the block: nothing to ask",
   plus een regel met AutoPushSpellToActionBar.
-- [ ] **Na de echte terugzet (10 dec, EU):** log in op een character met het blok. Staan je toetsen terug, dan komt het
+- [x] **Na de echte terugzet (10 dec, EU):** log in op een character met het blok. Staan je toetsen terug, dan komt het
   venster vanzelf, ongeveer 8 seconden na het inloggen. Kwam er niets, stuur dan wat `/mh block check` zegt.
+  ➡️ **10 dec: gedaan, venster niet nodig: geen toets teruggezet** (Rob via Sparring 10-12, screenshot zonder tekst; in
+  zijn chat letterlijk: *"key check: all 48 block keys still press the block: nothing to ask / placed as 12x4, layout now
+  12x4; AutoPushSpellToActionBar now 0 (MH keeps it 0)"*). Het venster is NIET gezien: de echte trigger (een
+  teruggezette toets) kwam niet voor. Sparring GEMETEN: `_retail_\WTF` byte-gelijk aan de kopie van vóór het inloggen.
+  Of Blizzards terugzet al gebeurd was en in welke game (retail of Forever) Rob inlogde: NIET bekend.
 
 ## 7 dec (stappen op het kaartje) — FOREVER: het class-quest-kaartje zegt "Quest N of M" (`/reload`; na 5.18.3)
 

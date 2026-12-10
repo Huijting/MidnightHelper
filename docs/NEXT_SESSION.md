@@ -17,6 +17,13 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 10 dec (Bouwchat 10-12) — de stand
 
+KB. ⌨️ **Toetsen terug na Blizzard (punt KB, TESTLIJST "8 dec (toetsen terug)") — laatste regel gedaan, venster niet
+   nodig.** Rob via Sparring 10-12 (screenshot, zijn chat letterlijk): *"key check: all 48 block keys still press the
+   block: nothing to ask / placed as 12x4, layout now 12x4; AutoPushSpellToActionBar now 0 (MH keeps it 0)"*. GEMETEN
+   in `KeyBlock.lua:2072`: "now 0" is de huidige CVar-waarde, "MH keeps it 0" vaste tekst; alle 48 toetsen werkten. Het
+   venster is dus NIET in het echt gezien (geen toets teruggezet); de test met `/mh block check test` (8 dec) blijft het
+   enige bewijs dat het venster werkt. Niet bekend: of de terugzet al gebeurd was, en retail of Forever.
+
 RR. 🗓️ **Forever raid-tekst `FWIW_RAIDS_B` noemt nu de resetdag — GEBOUWD, wacht op test, NIET gereleased** (Sparring
    10-12: *"begin met 3 (FWIW_RAIDS_B)"*; geen letterlijke Rob-ja, valt onder de vaste ja voor bevestigde fouten;
    aanleiding REGIE.md + CONTENT_WATCH [2026-12-10]). GEMETEN, zelf gelezen via Exa: Blizzard "World of Warcraft:
