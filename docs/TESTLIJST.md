@@ -57,7 +57,9 @@ Rob: *"Je hebt één grijze spullen, samen 73. Dat loopt niet."* Buiten het spel
 ## 10 dec (Writ-tekst in "Wat is wat" en het weekoverzicht) — FOREVER (`/reload`; punt W2)
 
 WR (9 dec) miste deze plekken. Buiten het spel gecontroleerd. NIET in het spel gezien. Niet gereleased.
-- [ ] **Forever-overzicht, tab "Wat is wat" → "Craftsman's Writs":** zegt nu "elke verschillende writ kun je maar één keer
+✅ **Getest 10 dec** (Rob via Sparring 10-12, screenshot nlNL "Wat is wat" > Craftsman's Writs met alle drie de nieuwe
+zinnen). De twee andere regels (reputatie, weekoverzicht) niet apart gezien.
+- [x] **Forever-overzicht, tab "Wat is wat" → "Craftsman's Writs":** zegt nu "elke verschillende writ kun je maar één keer
   doen", reputatie "(175, 225 of 300)", en aan het eind "De writ zelf vraagt level 10 (Journeyman), 20 (Expert) of 35
   (Artisan)." Geen "één keer per dag" meer.
 - [ ] **Reputatie → Merchant-uitleg ("hoe kom je eraan"):** "Craftsman's Writs (elk maar één keer)".

@@ -17,16 +17,47 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 10 dec (Bouwchat 10-12) — de stand
 
+🔴 **EERST — bevestigde fout, mag mee in 5.18.5 (Sparring 10-12, vaste ja): Forever pet-knop zegt Call Pet bij een DODE
+   pet.** Rob letterlijk (Hunter 15): *"Dan krijg ik keurig het icoontje: geen pet bij je, call pet, maar die is
+   hartstikke dood. Ik kan blijven drukken wat ik wil. Het enige wat hij doet, is fluiten, en ik krijg hem niet terug."*
+   Screenshot: rood "Your pet is dead. Use Revive Pet." en onder de MH-knop "Geen pet bij je: Call Pet …".
+   GEMETEN door Sparring: `MissingBuff.lua:388-396` — `not UnitExists("pet")` → MBUFF_TXT_PET + Call Pet; alleen
+   `UnitIsDead("pet")` op een bestaande pet geeft Revive Pet. AFGELEID: in Forever verdwijnt een dode pet als unit.
+   Te doen: (1) onthoud "pet is dood" (UnitIsDead gezien vóór hij verdwijnt, of COMBAT_LOG UNIT_DIED met de pet-GUID, of
+   UI_ERROR_MESSAGE na Call Pet — meet in de Forever-UI-code welke string/constante); (2) zolang dood: knop = Revive Pet
+   (982) met MBUFF_TXT_PET_DEAD; na geslaagde Revive of levende pet weer normaal; (3) secure knop: alleen buiten combat
+   omzetten (bestaand patroon nakijken); (4) /mh-diagnose die zegt waarom Call Pet of Revive Pet; (5) Midnight (retail)
+   zelfde gat? alleen melden. TESTLIJST-regel: laat je pet sterven, de knop zegt Revive Pet.
+
+🐾 **Forever hunter-pet in "Do this now": ONTWERP KLAAR, bouwen PAS NA de tag van 5.18.5** (Rob letterlijk: *"ja, ik volg
+   je advies over de pets."*; main mag 5.18.5 niet ophouden). Ontwerp (kleine versie), van Sparring 10-12:
+   - Plek: regel in "Do this now" voor hunters met pet; alleen bij een nieuw pet-level of vrije trainingspunten.
+   - Inhoud: "<petnaam>: level N (xp/next XP), P punten vrij. Nieuw: <ability> rang R (pet-trainer | tem een dier dat het
+     kent)."
+   - Data (onderzoek A+B Sparring, GEMETEN tenzij gezegd): eis = pet-level = SpellLevel van de TEACH-spell (SkillLine
+     261), niet van de pet-spell; Blizzard_TrainerUI forever: UnitLevel("pet") >= reqLevel. TP-kosten op de rij van de
+     pet-spell (SkillLineAbility CharacterPoints_0); teach-rijen 0. Pet-trainer: Growl R3+ (R1/R2 vanzelf, AcquireMethod
+     1), Great Stamina, Natural Armor, 5 resistances (pet-lvl 20/30/40/50). Temmen: Claw, Bite, Cower, Dash, Prowl
+     (wiki + DB2; trainerlijst = serverdata, niet gemeten). Familie: CreatureFamily → SkillLine (Cat = 2, skill 209).
+     API (wow-ui-source forever 71346): GetPetExperience(), C_PetInfo.GetPetTrainingPoints() (total, used),
+     C_PetInfo.GetPetLoyalty(), UNIT_PET_EXPERIENCE, UNIT_PET_TRAINING_POINTS; Beast Training = Trainer-API.
+   - Weglaten tot gemeten: dierennamen bij temmen; Forever-nieuwe skills (Swipe, Dismember, Web, Tendon Rip, Dust Cloud,
+     Lava Breath, Pinch, Thunderstomp, "Mine!", Savage Rend, Trickster's Dance).
+   - Eerst in het spel testen met een /mh pet-diagnose (beslissing + reden): werkt IsSpellKnown(teachSpellID) voor "de
+     hunter kent deze rang al"? Zo ja: toon alleen wat echt aan te leren is; zo nee: later onthouden via Beast Training.
+   - Bijvangst (klein): FCITY_SUB_PETTRAINER (enUS:6546) zegt "Growl" zonder rang; de trainer leert pas R3+. Nakijken.
+   - IDEEEN.md "pet-XP": Rob zegt is bijgewerkt (zijn eerdere zin); deze ja hoort er ook bij.
+
 🟢 **VOOR DE OPVOLGER — eerst lezen** (Sparring 10-12, eind van de dag):
 1. **5.18.5 wacht op Rob. Geen go = geen tag.** Nog open in TESTLIJST: LS (Hunter 16 trainer, Immolation Trap), W2 (Writ
-   in "Wat is wat"), BG + PL (enkelvoud), NP (twee npc-namen), TT (Shaman Ctrl-3: geen minimumlevel, navraag bij Rob).
+   in "Wat is wat" — ✅ GETEST 10 dec, zie TESTLIJST), BG + PL (enkelvoud), NP (twee npc-namen), TT (Shaman Ctrl-3: geen minimumlevel, navraag bij Rob).
    RR (raid-dag) is door Rob goedgekeurd in "Wat is wat" (zijn letterlijke zin staat bij Sparring). Al getest/goed: FX,
    KB, quiver; LO goedgekeurd op vertrouwen (niet getest).
 2. **Midnight: 80 keys met "%d <meervoud>" (punt PL) — GEPARKEERD, niet doen zonder Sparring.**
 3. **Nieuw, Robs eigen wens: Forever hunter-pet in "Do this now"** (pet-level/XP/trainingspunten, welke rang er nu bij
    komt: pet-trainer of temmen). Rob letterlijk: *"Als ik het mis, dan hoor ik het graag, maar anders vind ik dat het wel
    bij hoort, eigenlijk."* Staat in IDEEEN.md ("Forever, hunter: pet-XP …", Rob zegt bijgewerkt). Ronde A klaar, B loopt
-   bij Sparring. **NIET bouwen voor Sparring het ontwerp stuurt.**
+   bij Sparring. ➡️ Ontwerp is er nu (🐾 hierboven, Rob: "ja"); **bouwen pas NA de tag van 5.18.5.**
 4. Lint [18] SOFT: de 17 `_FMT_ONE`-keys (ns:LN bouwt ze bij het draaien) verschijnen als LONE; later stil maken (bv.
    `_ONE` als runtime-suffix in `tools/lint_addon.py`).
 5. Nachtproef Actions: vergelijken op **17 dec** (punt NA hieronder).

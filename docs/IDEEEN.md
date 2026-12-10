@@ -2885,7 +2885,8 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
 - Rob zegt:      10 dec 2026, via Sparring 10-12, letterlijk: *"Als ik het mis, dan hoor ik het graag, maar anders vind ik
                  dat het wel bij hoort, eigenlijk."* — wens: een "Do this now"-regel met pet-level/XP/trainingspunten en
                  welke rang er nu bij komt (pet-trainer of temmen). Onderzoek ronde A klaar, ronde B loopt bij Sparring.
-                 **NIET bouwen voor Sparring het ontwerp stuurt.**
+                 Daarna, op het ontwerp, letterlijk: *"ja, ik volg je advies over de pets."* Ontwerp staat in
+                 NEXT_SESSION.md (10 dec, 🐾). **Bouwen pas NA de tag van 5.18.5.**
 
 - [2026-11-29] 💡 **Ideeënbus** — 3 voorstellen; gelezen: CurseForge-reacties (API via Exa, nieuwste 7 okt: niets
   binnen 14 dagen), GitHub-issues Huijting/MidnightHelper (0 sinds 15 nov), Wowhead Blue Tracker (Forever-hotfixes
