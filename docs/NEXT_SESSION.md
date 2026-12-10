@@ -27,6 +27,16 @@ RR. 🗓️ **Forever raid-tekst `FWIW_RAIDS_B` noemt nu de resetdag — GEBOUWD
    frFR/ptBR/ruRU (de/es/fr/pt/ru door ons vertaald; deDE schrijft MEZ i.p.v. CET). Test: luac -p op de 8 bestanden OK,
    lint 0 HARD, check_drift alleen de 3 oude keys (geen FWIW). NIET getest: het spel.
 
+R4. 🧹 **Kleine punten uit REGIE.md tabel 2 (rij "DICHT 9 dec" + nachtcontrole) — afgehandeld.**
+   - `DELVE_CHEST_FLOODED_HINT` (hotfix 7 dec, Rune of Unleashed Fire procte te weinig): GEMETEN `enUS.lua:1588`, de tekst
+     noemt de rune alleen als een van drie manieren en zegt niets over hoe vaak hij proc't. Geen tegenspraak, niets veranderd.
+   - Dire Maul Tribute (Forever-hotfixes begin dec: buffs overleven de dood niet; BoP-loot en de Tribute-kist alleen
+     voor wie bij de baas was): GEMETEN `enUS.lua:6649` `FWIW_TRIBUTE_B` zegt over geen van beide iets. Niets veranderd.
+     De hotfix-teksten zelf zijn overgenomen uit CONTENT_WATCH (5722, 5814), niet zelf in het artikel gelezen.
+   - Nachtcontrole-snapshot ververst (`run event_snapshot --write`): live 12.1.7 (71401), ptr 12.1.7 (71238), forever
+     1.60.1 (71346); positieve controle ADDON_LOADED in alle drie. Lint daarna: [23] 0 nakijken, 0 HARD. NIET gedaan: de C2-blinde
+     vlek (802) uitzoeken.
+
 ## ▶▶▶ 9 dec (Bouwchat 09-12) — de stand
 
 LS. 📋 **Forever: met het toetsenblok aan vraagt de lijst na de trainer ook naar de "listed"-spells — GEBOUWD, wacht op
