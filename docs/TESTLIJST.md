@@ -35,6 +35,13 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 10 dec (BugSack-fout na /reload) — FOREVER (`/reload` is genoeg)
+
+Jouw BugSack: *"9x [ADDON_ACTION_FORBIDDEN] AddOn 'MidnightHelper' tried to call the protected function 'UNKNOWN()'"*
+(ForeverBuffs.lua:180). Dat kwam van de dode-pet-reparatie. Weggehaald. NIET in het spel gezien.
+- [ ] **Doe `/reload` in Forever.** BugSack meldt geen nieuwe fout van MidnightHelper meer.
+- [ ] **Laat Poessie sterven (als het toevallig gebeurt):** de knop zegt nog steeds Revive Pet, niet Call Pet.
+
 ## 10 dec (upgrade-venster) — FOREVER (`/reload` is genoeg)
 
 Jouw woorden over het wear-icoon: *"Ik vind dit erg klein en bijna niet te zien."* Nu komt er een eigen venster als er

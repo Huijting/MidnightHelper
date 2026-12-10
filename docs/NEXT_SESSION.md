@@ -39,6 +39,17 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    ✅ **Besloten (Sparring 10-12, 10 dec):** label = "Assumption:" / nlNL "Aanname:" (Robs woord "aannames"). De
    OPVOLGER bouwt, na de tag van 5.18.5, te beginnen met stap 0 + Onyxia. Sparring start die opvolger.
 
+🐞 **FOUT WEG 10 dec (Bouwchat 10-12 (4)): ADDON_ACTION_FORBIDDEN door de dode-pet-fix.** Robs BugSack (Forever, na
+   /reload), letterlijk: *"9x [ADDON_ACTION_FORBIDDEN] AddOn 'MidnightHelper' tried to call the protected function
+   'UNKNOWN()'. … [MidnightHelper/Modules/ForeverBuffs.lua]:180: in main chunk"*. Regel 180 = RegisterEvent
+   COMBAT_LOG_EVENT_UNFILTERED (fb9f05f). pcall vangt een forbidden-actie niet. Weg: de CLEU-registratie, de
+   pet-GUID-sterft-tak en `lastPetGUID`. Dode pet blijft herkend via UnitIsDead("pet") (UNIT_PET/UNIT_HEALTH/login) en
+   UI_ERROR_MESSAGE (PETTAME_DEAD e.d.); `/mh buffs` noemt de reden nog. GEMETEN met grep (hele soort): verder registreert
+   alleen Retrospective.lua CLEU (Midnight, alleen in dungeons/raids, niet in Camelot.toc); EventProbe.lua (`/mh events`,
+   Midnight) probeerde CLEU ook → uit de lijst gehaald. Andere nieuwe registraties sinds v5.18.4 (git log -G): TRAINER_*,
+   UNIT_PET_*, UNIT_SPELLCAST_* (player), PLAYER_REGEN_*, UNIT_PET/UNIT_HEALTH, UI_ERROR_MESSAGE, PLAYER_ENTERING_WORLD —
+   gewone events (lint [23]: bestaan). Syntax OK, lint 0 HARD. NIET in het spel gezien.
+
 📦 **RELEASE 5.18.5 VOORBEREID 10 dec (Bouwchat 10-12 (4)), NIET GETAGD.** Toc's (beide) 5.18.5, Changelog.lua +
    CHANGELOG_5185_1.._5 (enUS), `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.18.5.md`, CHANGELOG.md, SITE_SEIN (2 regels,
    "alleen op main"). Geen beta-alinea: 5.18.0-5.18.4 hadden die ook niet (GEMETEN: grep "Beta" in CURSEFORGE_5.1*.md

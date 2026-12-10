@@ -129,11 +129,15 @@ end
 --- 10 Dec 2026 (Rob, Hunter 15: "geen pet bij je, call pet, maar die is hartstikke dood ... Het enige wat hij doet, is
 --- fluiten"). In Forever a dead hunter pet stops being a unit (UnitExists("pet") false, AFGELEID from his screenshot), so
 --- "no pet" looked like "pet dismissed" and the button offered Call Pet. The death is remembered per character (it lasts
---- through a logout too) from three signs: the pet seen dead, the pet's GUID dying in the combat log, or the game's red
---- error after Call Pet (PETTAME_DEAD "Your pet is dead. Use Revive Pet" / ERR_PET_SPELL_DEAD "Your pet is dead.",
---- GEMETEN in GlobalStrings of Forever build 71346). A living pet clears it. @return the reason, or nil when not dead.
+--- through a logout too) from two signs: the pet seen dead (UNIT_PET / UNIT_HEALTH / login), or the game's red error
+--- after Call Pet (PETTAME_DEAD "Your pet is dead. Use Revive Pet" / ERR_PET_SPELL_DEAD "Your pet is dead.", GEMETEN in
+--- GlobalStrings of Forever build 71346). A living pet clears it. @return the reason, or nil when not dead.
+--- 🔴 10 Dec 2026: NO combat log here. The first version also registered COMBAT_LOG_EVENT_UNFILTERED (the pet's GUID
+--- dying); Rob's BugSack after a /reload, verbatim: "9x [ADDON_ACTION_FORBIDDEN] AddOn 'MidnightHelper' tried to call the
+--- protected function 'UNKNOWN()'. ... [MidnightHelper/Modules/ForeverBuffs.lua]:180". This client refuses that event to
+--- addons, and pcall does NOT catch a forbidden action. Same rule as Midnight (InterruptScore.lua, docs/parked/
+--- GroundSafety.lua); only Retrospective.lua registers it, in Midnight dungeons/raids, and it is not in the Forever toc.
 local PET_DEAD_ERRORS = { "PETTAME_DEAD", "ERR_PET_SPELL_DEAD", "SPELL_FAILED_CUSTOM_ERROR_63" }
-local lastPetGUID
 local function PetDeadStore()
 	if not ns.db then
 		return nil
@@ -163,10 +167,6 @@ local function LookAtPet()
 	if not (UnitExists and UnitExists("pet")) then
 		return
 	end
-	local g = UnitGUID and UnitGUID("pet")
-	if g and not (issecretvalue and issecretvalue(g)) then
-		lastPetGUID = g
-	end
 	if UnitIsDead and UnitIsDead("pet") then
 		SetPetDead("seen dead")
 	else
@@ -177,7 +177,6 @@ local petEv = CreateFrame("Frame")
 pcall(petEv.RegisterUnitEvent, petEv, "UNIT_PET", "player")
 pcall(petEv.RegisterUnitEvent, petEv, "UNIT_HEALTH", "pet")
 pcall(petEv.RegisterEvent, petEv, "UI_ERROR_MESSAGE")
-pcall(petEv.RegisterEvent, petEv, "COMBAT_LOG_EVENT_UNFILTERED")
 pcall(petEv.RegisterEvent, petEv, "PLAYER_ENTERING_WORLD")
 petEv:SetScript("OnEvent", function(_, event, a1, a2)
 	if select(2, UnitClass("player")) ~= "HUNTER" then
@@ -192,16 +191,6 @@ petEv:SetScript("OnEvent", function(_, event, a1, a2)
 				SetPetDead("game said: " .. a2)
 				return
 			end
-		end
-		return
-	end
-	if event == "COMBAT_LOG_EVENT_UNFILTERED" then
-		if not (lastPetGUID and CombatLogGetCurrentEventInfo) then
-			return
-		end
-		local _, sub, _, _, _, _, _, destGUID = CombatLogGetCurrentEventInfo()
-		if sub == "UNIT_DIED" and destGUID == lastPetGUID then
-			SetPetDead("died (combat log)")
 		end
 		return
 	end
