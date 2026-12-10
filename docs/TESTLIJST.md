@@ -38,7 +38,13 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 ## 10 dec (upgrade-venster) — FOREVER (`/reload` is genoeg)
 
 Jouw woorden over het wear-icoon: *"Ik vind dit erg klein en bijna niet te zien."* Nu komt er een eigen venster als er
-een upgrade in je tas valt. Buiten het spel getest met een nep-client. NIET in het spel gezien. Niet gereleased.
+een upgrade in je tas valt. Buiten het spel getest met een nep-client. Niet gereleased.
+✅ **10 dec GEZIEN door Rob (screenshots, nlNL, via Sparring 10-12):** "UPGRADE IN JE TAS / [Embossed Leather Pants] /
++1 Stamina, +10 Armor / Beter dan wat je draagt (hoofdstats voor een Hunter (Beast Mastery)). Je verliest de enchant op
+wat je draagt: +8 Armor, +1 Stamina.", met het grote icoon "Aantrekken" en de knop "Deze niet". De winst is al ná het
+verlies van de enchant (GEMETEN in de code, ForeverQuestHint.lua Stats/WornSlot). Klikken, de wachtrij, het gevecht en
+de instelling: nog niet gemeld.
+- [x] **Het venster zelf** (item, winst groot en groen, groot icoon, "Deze niet"). Gezien 10 dec.
 - [ ] **Snel kijken zonder een item te zoeken:** typ `/mh pickup test`. Er komt een venster met bovenaan het item, de
   winst groot en groen (bijvoorbeeld "+1 Stamina, +10 Armor"), daaronder jouw wear-icoon groot met "Aantrekken" eronder,
   en de knop "Deze niet". Heb je geen upgrade in je tas, dan staat er "(test: geen upgrade)" bij.
@@ -58,8 +64,9 @@ Jouw melding: na het openen van Beast Training stond er "Leer nu aan met Beast T
 Great Stamina (0 Training Points), Great Stamina (0 Training Points)", terwijl Poessie alles al kent. Opgelost: wat de pet
 zelf zegt te kennen gaat nu vóór het venster. Uit het venster komt nooit meer een regel met 0 punten of twee keer
 dezelfde regel. Buiten het spel getest met jouw stand. NIET in het spel gezien. Niet gereleased.
-- [ ] **Doe `/reload`, met Poessie erbij.** In "Doe dit nu" staat weer "… 52 Training Points vrij. Nu niets aan te
-  leren. Op pet-level 18 bij de pet trainer: …". Géén "Leer nu aan …" meer.
+- [x] **Doe `/reload`, met Poessie erbij.** In "Doe dit nu" staat weer "… 52 Training Points vrij. Nu niets aan te
+  leren. Op pet-level 18 bij de pet trainer: …". Géén "Leer nu aan …" meer. ✅ Gezien 10 dec (Robs screenshot: "Poessie,
+  level 15 (414/3600 XP): 52 Training Points vrij. Nu niets aan te leren. Op pet-level 18 …").
 - [ ] **Open Beast Training één keer en sluit het weer.** De regel blijft hetzelfde ("Nu niets aan te leren").
 - [ ] **`/mh pet`** met het Beast Training-venster open: stuur een screenshot van de chat. Onder "teach now" staat nu per
   vaardigheid de reden (bijvoorbeeld "the pet knows it already"). De regel "window as read" laat zien wat het spel over

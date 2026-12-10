@@ -51,7 +51,10 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    3. SITE_SEIN: de release-regel naar "getagd" (+ commit), later "staat op CurseForge" na de CF-API; CHANGELOG.md-kop
       bijwerken met Robs letterlijke ok.
 
-🪟 **UPGRADE-VENSTER GEBOUWD 10 dec (Bouwchat 10-12 (4)), mee in 5.18.5; wacht op Robs /reload-blik.** Rob via Sparring
+🪟 **UPGRADE-VENSTER GEBOUWD 10 dec (Bouwchat 10-12 (4)), mee in 5.18.5. ✅ GEZIEN door Rob 10 dec (screenshot via
+   Sparring: Embossed Leather Pants, "+1 Stamina, +10 Armor" + enchant-verlies-regel, icoon + "Deze niet"); de
+   pet-reparatie ook gezien ("Nu niets aan te leren"). De winst is al ná het enchant-verlies (GEMETEN: Stats() telt de
+   enchant van het gedragen item mee, r.230-238). Tag wacht nog op Robs letterlijke ok via Sparring.** Rob via Sparring
    10-12, letterlijk: *"doe er nu maar in, daarna een release"*; daarna: *"Nee, we checken wel voor we gaan releasen."* →
    GEEN tag bij stilte, alleen na Robs ok (met zijn woorden) via Sparring.
    - `Modules/PickupUpgrade.lua`: drie standen. `ns.GetPickupMode()` / `ns.SetPickupMode(m)`: "window" (Forever-standaard),
