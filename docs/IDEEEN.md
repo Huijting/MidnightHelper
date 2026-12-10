@@ -1679,6 +1679,13 @@ gebruiken."* Uitslag (bouwchat 15-11, alleen op main, NIET in het spel gezien):
 Hier komt wat Rob goedkeurt, ook wat hij rechtstreeks in de bouwchat vraagt (Rob, 10 nov: *"ja we willen het op 1
 lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met de commit erbij. Na zijn test naar **Af**.
 
+### Forever: upgrade-venster als er gear in je tas valt (Aantrekken / Deze niet), met keuze venster / melding / uit — ✅ JA, GEBOUWD 10 dec, wacht op test
+- Bron: Rob 10 dec (via Sparring 10-12), over het wear-icoon in Doe dit nu, letterlijk: *"Ik vind dit erg klein en bijna
+  niet te zien. … Is het idee om een los venster te maken op het moment dat we upgrades hebben om aan te trekken?
+  Uiteraard wil de user dan weer beslissen"*; op "in 5.18.5 of erna": *"doe er nu maar in, daarna een release"*.
+  Spel: F. Voor wie: iedereen (standaard aan als venster; instelling Venster / Korte melding / Uit).
+- Stand: GEBOUWD (Bouwchat 10-12 (4), `/reload`), zie NEXT_SESSION en TESTLIJST "10 dec (upgrade-venster)".
+
 ### Forever: pagina "What is what" — elk Forever-woord in 2-3 zinnen, met een knop naar de plek in MH — ✅ JA, GEBOUWD 28 nov, wacht op test
 - Bron: Rob 28 nov (via Sparring 28-11), letterlijk: *"misschien moeten we inmiddels ook weer een soort info-pagina maken
   voor het forever-gedeelte. Met wat het allemaal is eigenlijk. Want ik heb werkelijk geen idee wat die writs zijn."* →

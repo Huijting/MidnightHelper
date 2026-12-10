@@ -435,6 +435,21 @@ ns._mhLocales.enUS = {
 	-- Forever settings page switch for the same notice (SettingsDefs.lua, 16 Nov 2026).
 	SET_PICKUP_TITLE = "Notice when an upgrade lands in your bags",
 	SET_PICKUP_DESC = "When gear that is better than what you wear comes into your bags, a short notice on screen says so (and one line in chat). Same as /mh pickup on|off.",
+	-- 10 Dec 2026: the upgrade window (WoW Forever, PickupUpgrade.lua) and its three modes.
+	SET_PICKUP_MODE_DESC = "When gear that is better than what you wear comes into your bags. Window: it stays until you choose Wear it or Not this one. Short notice: it fades by itself. Off: nothing. Window and short notice also write one line in chat. Same as /mh pickup window|notice|off.",
+	SET_PICKUP_MODE_WINDOW = "Window",
+	SET_PICKUP_MODE_NOTICE = "Short notice",
+	SET_PICKUP_MODE_OFF = "Off",
+	SET_PICKUP_CHIP_WINDOW = "Window",
+	SET_PICKUP_CHIP_NOTICE = "Notice",
+	SET_PICKUP_CHIP_OFF = "Off",
+	PICKUP_WIN_HEAD = "Upgrade in your bags",
+	PICKUP_WIN_OVER_FMT = "Better than what you wear (%s).",
+	PICKUP_WIN_TEST = "(test: not an upgrade)",
+	PICKUP_WIN_MORE_FMT = "After this one: %d more upgrade(s).",
+	PICKUP_WIN_FOOT = "Rather not this window? /mh pickup notice = the short notice, /mh pickup off = nothing.",
+	PICKUP_WIN_ONLY_FOREVER = "the upgrade window is only in WoW Forever; here you get the short notice.",
+	PICKUP_WINDOW_ON = "upgrade window on: when gear that beats what you wear lands in your bags, a window shows it until you choose Wear it or Not this one.",
 	CMDLIST_PICKUP ="Turn the on-screen notice for an upgrade you just picked up on or off (on|off), and see what MH decided last.",
 	-- /mh selftest (Selftest.lua, Rob 11 Nov 2026)
 	SELFTEST_START_FMT = "selftest: checking %d game numbers…",

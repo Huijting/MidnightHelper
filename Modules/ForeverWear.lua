@@ -261,6 +261,53 @@ function ns.ForeverWearGo(n)
 	return true
 end
 
+--- 10 Dec 2026 (the pickup window, PickupUpgrade.lua; Rob: the icon in Do this now is "erg klein en bijna niet te
+--- zien"): the same [Wear it] and [Not this one], by item link instead of a Do this now line.
+function ns.ForeverWearIsSkipped(link)
+	return link and Skipped()[link] and true or false
+end
+
+function ns.ForeverWearByLink(link)
+	if InCombatLockdown and InCombatLockdown() then
+		print(PREFIX .. ns:L("FWEAR_COMBAT"))
+		return false
+	end
+	local found
+	for _, x in ipairs((Scan())) do
+		if x.link == link then
+			found = x
+			break
+		end
+	end
+	if not found then
+		print(PREFIX .. ns:L("FWEAR_GONE"))
+		return false
+	end
+	local equip = (C_Item and C_Item.EquipItemByName) or EquipItemByName
+	if not equip then
+		print(PREFIX .. "this client has no EquipItemByName.")
+		return false
+	end
+	local ok, err = pcall(equip, found.link, found.inv)
+	if not ok then
+		print(PREFIX .. ns:L("FWEAR_FAILED_FMT"):format(tostring(err)))
+		return false
+	end
+	print(PREFIX .. ns:L("FWEAR_DONE_FMT"):format(found.link))
+	return true
+end
+
+function ns.ForeverWearSkipLink(link)
+	if not link then
+		return
+	end
+	Skipped()[link] = true
+	print(PREFIX .. ns:L("FWEAR_SKIPPED_FMT"):format(link))
+	if ns.ForeverDoNowUpdate then
+		pcall(ns.ForeverDoNowUpdate)
+	end
+end
+
 --- [Not this one] for line n: never offer this item link again.
 function ns.ForeverWearSkip(n)
 	local e = list[tonumber(n) or 1]

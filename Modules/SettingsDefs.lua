@@ -191,12 +191,20 @@ local function Build()
 	-- WoW Forever (16 Nov 2026, Rob via sparring: "a en ja"): the upgrade notice when gear lands in your bags
 	-- (PickupUpgrade.lua) had only /mh pickup. It takes the place of "Upgrade line in item tooltips", which does nothing
 	-- there (see FOREVER_HIDDEN below). Retail unchanged.
+	-- 10 Dec 2026 (Rob: "doe er nu maar in"): three modes instead of on/off — a window until you choose (default), the
+	-- short notice as before, or off (PickupUpgrade.lua, ns.SetPickupMode). New setting id, so no old boolean is read
+	-- as a dropdown value; the old pickupUpgrade flag still decides "off".
 	if ns.IS_FOREVER then
-		Toggle("mh_pickupUpgrade", "SET_PICKUP_TITLE", "SET_PICKUP_DESC", function()
-			return not (ns.db and ns.db.pickupUpgrade == false)
+		Dropdown("mh_pickupMode", "SET_PICKUP_TITLE", "SET_PICKUP_MODE_DESC", "window", {
+			{ value = "window", labelKey = "SET_PICKUP_MODE_WINDOW" },
+			{ value = "notice", labelKey = "SET_PICKUP_MODE_NOTICE" },
+			{ value = "off", labelKey = "SET_PICKUP_MODE_OFF" },
+		}, function()
+			return ns.GetPickupMode and ns.GetPickupMode() or "window"
 		end, function(v)
-			ns.db = ns.db or {}
-			ns.db.pickupUpgrade = v and true or false
+			if ns.SetPickupMode then
+				ns.SetPickupMode(v)
+			end
 		end)
 	end
 	Toggle("mh_lootTips", "SET_LOOTTIPS_TITLE", "SET_LOOTTIPS_DESC", function()

@@ -35,6 +35,23 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 10 dec (upgrade-venster) — FOREVER (`/reload` is genoeg)
+
+Jouw woorden over het wear-icoon: *"Ik vind dit erg klein en bijna niet te zien."* Nu komt er een eigen venster als er
+een upgrade in je tas valt. Buiten het spel getest met een nep-client. NIET in het spel gezien. Niet gereleased.
+- [ ] **Snel kijken zonder een item te zoeken:** typ `/mh pickup test`. Er komt een venster met bovenaan het item, de
+  winst groot en groen (bijvoorbeeld "+1 Stamina, +10 Armor"), daaronder jouw wear-icoon groot met "Aantrekken" eronder,
+  en de knop "Deze niet". Heb je geen upgrade in je tas, dan staat er "(test: geen upgrade)" bij.
+- [ ] **Echt:** loot of koop gear die beter is (verkoper dicht). Het venster komt vanzelf en blijft staan tot je kiest.
+  Komen er twee tegelijk, dan staat er "Hierna nog 1 upgrade(s)" en komt de tweede na je keuze.
+- [ ] **Klik op het icoon:** je trekt het aan. **"Deze niet":** MH biedt dit item nooit meer aan (ook niet in "Doe dit nu").
+- [ ] **Muis op het item of het icoon:** de tooltip van het item, of "Aantrekken".
+- [ ] **In een gevecht:** het venster wacht tot het gevecht voorbij is. Staat het al open, dan is het icoon grijs.
+- [ ] **Versleep het venster**, doe `/reload`: het komt weer op dezelfde plek. Shift+scrollen maakt het groter/kleiner.
+- [ ] **Instelling:** in het overzicht (Instellingen, scherm) en in de spelinstellingen van MH: "Venster / Korte melding /
+  Uit". Kies "Korte melding": dan komt de oude melding weer. `/mh pickup` laat zien wat er gekozen is en waarom.
+- [ ] **"Doe dit nu"** houdt gewoon de regel met het kleine icoon.
+
 ## 10 dec (pet-regel na Beast Training, reparatie) — FOREVER, Hunter (`/reload` is genoeg)
 
 Jouw melding: na het openen van Beast Training stond er "Leer nu aan met Beast Training: Cower (0 Training Points),

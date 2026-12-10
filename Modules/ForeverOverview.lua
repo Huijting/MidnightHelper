@@ -1606,9 +1606,20 @@ local QUIET = {
 	Q("SET_MBUFF_TOGGLE_TITLE", "SET_MBUFF_TOGGLE_DESC", {
 		get = function() return ns.IsMissingBuffEnabled and ns.IsMissingBuffEnabled() end,
 		set = function(on) if ns.SetMissingBuffEnabled then ns.SetMissingBuffEnabled(on) end end }),
-	Q("SET_PICKUP_TITLE", "SET_PICKUP_DESC", {
-		get = function() return not (ns.db and ns.db.pickupUpgrade == false) end,
-		set = function(on) if ns.db then ns.db.pickupUpgrade = on and true or false end end }),
+	-- 10 Dec 2026: window / short notice / off (PickupUpgrade.lua). A cycle chip: 1 = window, 2 = notice, 3 = off.
+	{ title = "SET_PICKUP_TITLE", tip = "SET_PICKUP_MODE_DESC", cycle = { 1, 2, 3 },
+		get = function()
+			local m = ns.GetPickupMode and ns.GetPickupMode() or "window"
+			return (m == "notice" and 2) or (m == "off" and 3) or 1
+		end,
+		set = function(v)
+			if ns.SetPickupMode then
+				ns.SetPickupMode((v == 2 and "notice") or (v == 3 and "off") or "window")
+			end
+		end,
+		fmt = function(v)
+			return ns:L((v == 2 and "SET_PICKUP_CHIP_NOTICE") or (v == 3 and "SET_PICKUP_CHIP_OFF") or "SET_PICKUP_CHIP_WINDOW")
+		end },
 	{ title = "SET_ARROWSIZE_TITLE", tip = "SET_ARROWSIZE_DESC", cycle = { 40, 52, 64, 80, 100, 128, 160 },
 		get = function() return ns.GetNativeArrowSize and ns.GetNativeArrowSize() or 64 end,
 		set = function(v)

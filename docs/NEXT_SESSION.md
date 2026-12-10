@@ -39,6 +39,27 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    ✅ **Besloten (Sparring 10-12, 10 dec):** label = "Assumption:" / nlNL "Aanname:" (Robs woord "aannames"). De
    OPVOLGER bouwt, na de tag van 5.18.5, te beginnen met stap 0 + Onyxia. Sparring start die opvolger.
 
+🪟 **UPGRADE-VENSTER GEBOUWD 10 dec (Bouwchat 10-12 (4)), mee in 5.18.5; wacht op Robs /reload-blik.** Rob via Sparring
+   10-12, letterlijk: *"doe er nu maar in, daarna een release"*; daarna: *"Nee, we checken wel voor we gaan releasen."* →
+   GEEN tag bij stilte, alleen na Robs ok (met zijn woorden) via Sparring.
+   - `Modules/PickupUpgrade.lua`: drie standen. `ns.GetPickupMode()` / `ns.SetPickupMode(m)`: "window" (Forever-standaard),
+     "notice" (oude korte melding), "off". Opslag: `ns.db.pickupMode` = "notice" of nil; `ns.db.pickupUpgrade == false`
+     blijft "uit", dus de oude schakelaar en `/mh pickup on|off` werken nog. Midnight: geen venster (geen wear-icoon of
+     wear-by-link daar) → altijd de korte melding; `/mh pickup window` zegt dat (PICKUP_WIN_ONLY_FOREVER).
+   - Venster `MidnightHelperPickupWindow`: item (icoon + link, tooltip), winst groot groen (ns.ForeverGearTipText, zelfde
+     als Doe dit nu), wear-icoon 64 px als knop (ns.FOREVER_WEAR_ICON), "Deze niet". Eén item tegelijk, de rest in een
+     wachtrij; vóór tonen opnieuw gecontroleerd (nog in de tas, nog beter, niet overgeslagen). Versleepbaar
+     (`ns.db.pickupWindowPos`), Shift+scroll, Escape. In een gevecht wacht het (bestaande queue); open venster → icoon grijs.
+   - `ForeverWear.lua`: nieuw `ns.ForeverWearByLink`, `ns.ForeverWearSkipLink`, `ns.ForeverWearIsSkipped` (zelfde deur
+     als [Wear it]/[Not this one]).
+   - Instellingen: SettingsDefs (Forever) Dropdown `mh_pickupMode`; ForeverOverview cycle-chip (1/2/3). `/mh pickup`
+     [window|notice|off|on|test] toont stand + reden + venster/wachtrij; `test` = venster met gear uit je tassen.
+   - Teksten: enUS + nlNL; de/fr/es/pt/ru in ForeverClassQuests_* (vertalingen van ons); PICKUP_WIN_ONLY_FOREVER (ook
+     Midnight) in Translations2026 + ruRU.lua. check_drift: 3 oude gedrifte keys, geen nieuwe.
+   - Offline getest (nep-UI): venster + wachtrij, Aantrekken → volgende, Deze niet → dicht, standen notice/off/on, test,
+     Midnight = notice. Syntax OK, lint 0 HARD (2 SOFT [28] op f.head/f.foot = vals: dat zijn fontstrings van 296 px,
+     de lint koppelt de 120 px van de skip-knop eraan). NIET in het spel gezien. TESTLIJST "10 dec (upgrade-venster)".
+
 🔧 **PET-REGEL NA BEAST TRAINING GEREPAREERD 10 dec (Bouwchat 10-12 (4)), wacht op test (`/reload`), NIET gereleased,
    mee in 5.18.5 alleen op Robs zin.** Fout (Sparring 10-12, vaste ja; Robs screenshot): na het openen van Beast Training
    "Leer nu aan met Beast Training: Cower (0 TP), Great Stamina (0 TP), Great Stamina (0 TP)", terwijl Poessie alles kent.
