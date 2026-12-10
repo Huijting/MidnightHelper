@@ -14,7 +14,7 @@ local _, ns = ...
 	  3. This character's raid lockouts (GetSavedInstanceInfo). Before 9 Dec 2026 (raids open, Blizzard 20 Oct) one line
 	     that says so.
 	  4. Two fixed lines on what counts per week or day that the calendar does not show: the PvP rank cap (Blizzard
-	     7 Oct) and the crafting writs (once a day each, Wowhead + conquestcapped).
+	     7 Oct) and the crafting writs (once a day each until Blizzard's hotfix of 8 Dec 2026; one-time since).
 	⚠️ AFGELEID, not measured in the Forever client: that these APIs answer there. Every call is guarded; a missing answer
 	   leaves its line out. /mh week prints the raw answers and keeps them in ns.db.foreverWeekDump (a quiet module needs
 	   a way to see that it was quiet on purpose).

@@ -17,6 +17,23 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 10 dec (Bouwchat 10-12) — de stand
 
+W2. 🛠️ **Writ-tekst: de plekken die WR (4febff6) miste — GEBOUWD, wacht op test, NIET gereleased** (Sparring 10-12 vond
+   `FWIW_WRITS_B` met "once a day" en 75/125/200; onder de vaste ja voor bevestigde fouten; Rob keek "Wat is wat":
+   *"De quiven, de witte tekst en de reed dag: als die allemaal in 'wat is wat' staan, staan ze goed."*).
+   - Dekkingscontrole (scratch writ_sweep: elke Lua-regel in Locales/ + Modules/ met een writ-woord in 7 talen én een oud
+     feit; positieve controle 8/8 FWIW_WRITS_B gezien): 3 keys fout, in alle kopieën: `FWIW_WRITS_B` (8 bestanden),
+     `FREP_HOW_MERCHANT` (8), `FWEEK_WRITS` (enUS, nlNL, ruRU, Translations2026 de/fr/es/pt; geen itIT-kopie). Na de
+     reparatie alleen nog: "level 10" bij de Sealed Writs (klopt), ruRU-treffers op "задание" = gewone quests (vals alarm),
+     ForeverTalentNext:615 (geen writ), en oude commentaarregels (ForeverWrits.lua 12/33 noemen "daily until 8 Dec",
+     klopt; ForeverWritData.lua:5 "daily quest" is GEGENEREERD door tools/forever_writs.py, niet aangeraakt).
+   - GEMETEN (Wowhead Forever-tooltips, `gamedata item`): Sealed Journeyman's/Expert's/Artisan's Writ 262888-262890
+     alle drie "Requires Level 10" (dus "(level 10)" bleef staan); Craftsman's Writ 264011 / 264060 / 264150 =
+     level 10 / 20 / 35 (nieuwe zin "De writ zelf vraagt level 10, 20 of 35").
+   - Gebouwd: "once a day" → "only once", 75/125/200 → 175/225/300, plus de levelzin; ForeverWeek.lua kop-commentaar.
+     de/es/esMX/fr/pt/ru door ons vertaald. `check_drift --mark FWEEK_WRITS` (6 talen). Test: luac -p 11 bestanden OK,
+     check_drift daarna alleen de 3 oude keys, lint 0 HARD. NIET getest: het spel. Waar FREP_HOW_MERCHANT en FWEEK_WRITS
+     in het spel staan (TESTLIJST W2) is AFGELEID uit de key-namen, niet in de code nagelopen.
+
 NA. 🤖 **Nachtcontrole zonder Claude, via GitHub Actions — PROEF, draait naast de Claude-routine** (Sparring 10-12:
    *"akkoord met je plan, bouw het"*; advies van Sparring op Robs "Ik volg jouw advies op" over verbruik, geen letterlijke
    Rob-ja op dit plan). 📅 **Afspraak: op 17 dec `docs/NACHTCONTROLE.md` (Claude) en `docs/NACHTCONTROLE_ACTIONS.md`

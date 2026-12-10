@@ -6575,7 +6575,7 @@ ns._mhLocales.enUS = {
 	-- FOV_SUB_WIW, FWIW_SHOWME, FWIW_TIP_SHOWME and FWIW_NONE stand after FOV_CMDS_SEARCH.
 	FOV_TIP_SUB_WIW = "A short explanation of every Forever system, each with a button to its place in Midnight Helper.",
 	FWIW_WRITS_T = "Craftsman's Writs",
-	FWIW_WRITS_B = "A writ is an order: make (or buy) the item it asks for and bring it, with the writ, to the customer. You do not need the profession yourself, and you can do each different writ once a day. It gives reputation with the trade group of your side (75, 125 or 200) and a Coin Pouch, but no Merchant's Favor. Writs come from Sealed Journeyman's, Expert's and Artisan's Writs (level 10), which drop from monsters, more often from treasure chests, and also in dungeons; open one for a random writ of that rank.",
+	FWIW_WRITS_B = "A writ is an order: make (or buy) the item it asks for and bring it, with the writ, to the customer. You do not need the profession yourself, and you can do each different writ only once. It gives reputation with the trade group of your side (175, 225 or 300) and a Coin Pouch, but no Merchant's Favor. Writs come from Sealed Journeyman's, Expert's and Artisan's Writs (level 10), which drop from monsters, more often from treasure chests, and also in dungeons; open one for a random writ of that rank. The writ itself needs level 10 (Journeyman), 20 (Expert) or 35 (Artisan).",
 	FWIW_WRITS_K = "writ, writs, craftsman's writ, sealed writ, journeyman, expert, artisan, coin pouch, order, customer",
 	FWIW_CRATES_T = "Waylaid Crates",
 	FWIW_CRATES_B = "A Waylaid Crate (from level 10) drops from monsters and chests, or you buy one at the Auction House. Read its label to see what goes in, and fill it with one bundle from the list. Bring the sealed crate to the Inventory Intake at the trade hub of your side (Alliance: Marcy Baker, Redridge Mountains; Horde: Dokimi, the Crossroads in The Barrens) for Merchant's Favor, more for a green crate than for a white one. Your first full crate also gives a Shipping Label: its quest gives 50 Merchant's Favor and 2000 reputation once, and you keep the crate.",
@@ -6863,7 +6863,7 @@ ns._mhLocales.enUS = {
 	FREP_HOW_NIGHTCLAW = "Hand in cultist ears on Zephras Isle.",
 	FREP_R_NIGHTCLAW_7 = "Shadowgale Squirrel (a pet)",
 	FREP_R_NIGHTCLAW_8 = "Nightclaw Mantle",
-	FREP_HOW_MERCHANT = "Craftsman's Writs (each once a day), the Shipping Label quest (2000 points), and from Friendly an empty crate with a Forged Delivery Receipt.",
+	FREP_HOW_MERCHANT = "Craftsman's Writs (each only once), the Shipping Label quest (2000 points), and from Friendly an empty crate with a Forged Delivery Receipt.",
 	FREP_R_MERCHANT_5 = "recipes for Merchant's Favor",
 	FREP_HOW_BG = "Play this battleground.",
 	FREP_R_BG_8 = "1 Legacy Point for your account",
@@ -9087,7 +9087,7 @@ ns._mhLocales.enUS = {
 	FWEEK_RAIDS_NONE = "No raid lockout on this character this week.",
 	FWEEK_RAID_FMT = "%s: %d of %d bosses, resets in %s",
 	FWEEK_PVP_FMT = "PvP: your rank can only rise a set amount each week, so a little every week beats a lot in one week. The calendar shows the battleground of the week: it gives extra %s.",
-	FWEEK_WRITS = "Crafting writs: you can do each writ once a day.",
+	FWEEK_WRITS = "Crafting writs: each writ can be done only once, not every day.",
 	-- 9 Nov 2026, WoW Forever: buttons that still cast an old rank after training (ForeverRanks.lua).
 	FRANK_BTN_FMT = "Update bars (%d)",
 	FRANK_BTN_TIP_TITLE = "Old ranks on your bars",

@@ -42,6 +42,15 @@ spel gezien. Niet gereleased.
 - [ ] **Forever-overzicht, tab "Wat is wat" → "Raids en de raid lock":** de tekst zegt nu "Alle raids resetten één keer per week op een vaste
   tijd: Europa op woensdag om 5:00 CET, …" (ook Noord-Amerika, Korea en Taiwan). De zin "Blizzard noemt geen dag" is weg.
 
+## 10 dec (Writ-tekst in "Wat is wat" en het weekoverzicht) — FOREVER (`/reload`; punt W2)
+
+WR (9 dec) miste deze plekken. Buiten het spel gecontroleerd. NIET in het spel gezien. Niet gereleased.
+- [ ] **Forever-overzicht, tab "Wat is wat" → "Craftsman's Writs":** zegt nu "elke verschillende writ kun je maar één keer
+  doen", reputatie "(175, 225 of 300)", en aan het eind "De writ zelf vraagt level 10 (Journeyman), 20 (Expert) of 35
+  (Artisan)." Geen "één keer per dag" meer.
+- [ ] **Reputatie → Merchant-uitleg ("hoe kom je eraan"):** "Craftsman's Writs (elk maar één keer)".
+- [ ] **Weekoverzicht (`/mh week`-venster):** de writ-regel zegt "elke opdracht kan maar één keer, niet elke dag."
+
 ## 10 dec (twee verkeerde npc-namen) — FOREVER (`/reload`; punt NP)
 
 Wowhead Forever gaf voor twee nummers een andere naam dan wij. Buiten het spel gecontroleerd. NIET in het spel gezien.

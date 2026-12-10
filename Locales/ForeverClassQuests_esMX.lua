@@ -45,7 +45,7 @@ for k, v in pairs({
 	-- Wowhead Forever esMX): Libranza … lacrada, Bolsa de monedas, Favor del mercader, Cajón arrebatado, Etiqueta de envío,
 	-- Admisión de suministros, Logística y suministros de Durotar, Hoguera …, Legado, Inventiva, Regateo, Diplomático,
 	-- Analizar pergamino, El Despedazador, Zancaalta, calabozo.
-	FWIW_WRITS_B = "Una libranza es un encargo: fabrica (o compra) el objeto que pide y llévalo, con la libranza, al cliente. No necesitas la profesión tú mismo, y puedes hacer cada libranza distinta una vez al día. Da reputación con el grupo comercial de tu bando (75, 125 o 200) y una Bolsa de monedas, pero no Favor del mercader. Las libranzas salen de las libranzas lacradas (Libranza de oficial lacrada, Libranza de experto lacrada, Libranza de fabricante lacrada, nivel 10), que caen de monstruos, más a menudo de cofres del tesoro, y también en calabozos; abre una para recibir una libranza al azar de ese rango.",
+	FWIW_WRITS_B = "Una libranza es un encargo: fabrica (o compra) el objeto que pide y llévalo, con la libranza, al cliente. No necesitas la profesión tú mismo, y puedes hacer cada libranza distinta solo una vez. Da reputación con el grupo comercial de tu bando (175, 225 o 300) y una Bolsa de monedas, pero no Favor del mercader. Las libranzas salen de las libranzas lacradas (Libranza de oficial lacrada, Libranza de experto lacrada, Libranza de fabricante lacrada, nivel 10), que caen de monstruos, más a menudo de cofres del tesoro, y también en calabozos; abre una para recibir una libranza al azar de ese rango. La libranza en sí pide nivel 10 (oficial), 20 (experto) o 35 (fabricante).",
 	FWIW_WRITS_K = "libranza, libranzas, libranza del artesano, libranza lacrada, oficial, experto, fabricante, bolsa de monedas, encargo, cliente, writ",
 	FWIW_CRATES_T = "Cajones arrebatados",
 	FWIW_CRATES_B = "Un Cajón arrebatado (desde el nivel 10) cae de monstruos y de cofres, o lo compras en la Casa de subastas. Lee su etiqueta para ver qué lleva dentro, y llénalo con un lote de la lista. Lleva el cajón sellado a la Admisión de suministros del centro comercial de tu bando (Alianza: Marcy Baker, Montañas Crestagrana; Horda: Dokimi, El Cruce, Los Baldíos) a cambio de Favor del mercader, más por un cajón verde que por uno blanco. Tu primer cajón lleno da también una Etiqueta de envío: su misión da una sola vez 50 de Favor del mercader y 2000 de reputación, y el cajón te lo quedas.",
@@ -470,7 +470,7 @@ for k, v in pairs({
 	FREP_R_CENARION_5 = "patrones de sastrería y diseños de herrería",
 	FREP_HOW_NIGHTCLAW = "Entrega orejas de cultistas en Isla Zephras.",
 	FREP_R_NIGHTCLAW_7 = "Ardilla Ventarrosombra (una mascota)",
-	FREP_HOW_MERCHANT = "Libranzas del artesano (cada una una vez al día), la misión de la Etiqueta de envío (2000 puntos) y, a partir de Amistoso, un cajón vacío con un Recibo de entrega falsificado.",
+	FREP_HOW_MERCHANT = "Libranzas del artesano (cada una solo una vez), la misión de la Etiqueta de envío (2000 puntos) y, a partir de Amistoso, un cajón vacío con un Recibo de entrega falsificado.",
 	FREP_R_MERCHANT_5 = "recetas por Favor del mercader",
 	FOV_FIND_SEC_RARE = "Criaturas raras",
 	FRARE_SUB = "Criaturas raras con un motivo para ir: una mascota, una misión, una receta o buen botín. Solo las que tu bando puede atacar, la más cercana primero. No se marca nada: el juego no nos dice a quién has matado.",

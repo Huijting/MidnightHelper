@@ -22605,7 +22605,7 @@ if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 	FWEEK_RAIDS_NONE = "Dieser Charakter ist diese Woche in keinem Schlachtzug gesperrt.",
 	FWEEK_RAID_FMT = "%s: %d von %d Bossen, neu in %s",
 	FWEEK_PVP_FMT = "PvP: Dein Rang kann pro Woche nur um ein festes Stück steigen. Jede Woche ein bisschen ist also besser als viel in einer Woche. Der Kalender zeigt das Schlachtfeld der Woche: Es gibt zusätzliche %s.",
-	FWEEK_WRITS = "Berufsaufträge: Jeden Auftrag kannst du einmal am Tag machen.",
+	FWEEK_WRITS = "Berufsaufträge: Jeden Auftrag kannst du nur einmal machen, nicht jeden Tag.",
 	-- 9 Nov 2026: old spell ranks on the bars (Forever). "Rang" measured: wago Spell 5144 NameSubtext deDE, build 1.60.1.70862. Our own translation, not native-checked.
 	FRANK_BTN_FMT = "Leisten anpassen (%d)",
 	FRANK_BTN_TIP_TITLE = "Alte Ränge auf deinen Leisten",
@@ -22899,7 +22899,7 @@ if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 	FWEEK_RAIDS_NONE = "Ce personnage n'est bloqué dans aucun raid cette semaine.",
 	FWEEK_RAID_FMT = "%s : %d boss sur %d, réinitialisation dans %s",
 	FWEEK_PVP_FMT = "JcJ : ton rang ne peut monter que d'une quantité fixe chaque semaine. Un peu chaque semaine vaut donc mieux que beaucoup en une seule semaine. Le calendrier montre le champ de bataille de la semaine : il rapporte un bonus (%s).",
-	FWEEK_WRITS = "Commandes d'artisanat : tu peux faire chaque commande une fois par jour.",
+	FWEEK_WRITS = "Commandes d'artisanat : tu ne peux faire chaque commande qu'une seule fois, pas chaque jour.",
 	-- 9 Nov 2026: old spell ranks on the bars (Forever). "Rang" measured: wago Spell 5144 NameSubtext frFR, build 1.60.1.70862. Our own translation, not native-checked.
 	FRANK_BTN_FMT = "Màj des barres (%d)",
 	FRANK_BTN_TIP_TITLE = "Anciens rangs sur tes barres",
@@ -23193,7 +23193,7 @@ if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 	FWEEK_RAIDS_NONE = "Este personaje no tiene ninguna banda bloqueada esta semana.",
 	FWEEK_RAID_FMT = "%s: %d de %d jefes, se reinicia en %s",
 	FWEEK_PVP_FMT = "JcJ: tu rango solo puede subir una cantidad fija cada semana. Así que un poco cada semana es mejor que mucho en una sola semana. El calendario muestra el campo de batalla de la semana: da %s extra.",
-	FWEEK_WRITS = "Encargos de artesanía: puedes hacer cada encargo una vez al día.",
+	FWEEK_WRITS = "Encargos de artesanía: puedes hacer cada encargo solo una vez, no cada día.",
 	-- 9 Nov 2026: old spell ranks on the bars (Forever). "Rango" measured: wago Spell 5144 NameSubtext esES, build 1.60.1.70862. Our own translation, not native-checked.
 	FRANK_BTN_FMT = "Actualizar barras (%d)",
 	FRANK_BTN_TIP_TITLE = "Rangos antiguos en tus barras",
@@ -23488,7 +23488,7 @@ if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 	FWEEK_RAIDS_NONE = "Este personagem não está preso a nenhuma raide esta semana.",
 	FWEEK_RAID_FMT = "%s: %d de %d chefes, reinicia em %s",
 	FWEEK_PVP_FMT = "JxJ: sua patente só pode subir uma quantidade fixa por semana. Então um pouco toda semana é melhor que muito em uma semana só. O calendário mostra o campo de batalha da semana: ele dá %s extra.",
-	FWEEK_WRITS = "Encomendas de profissão: você pode fazer cada encomenda uma vez por dia.",
+	FWEEK_WRITS = "Encomendas de profissão: você pode fazer cada encomenda só uma vez, não todo dia.",
 	-- 9 Nov 2026: old spell ranks on the bars (Forever). "Grau" measured: wago Spell 5144 NameSubtext ptBR, build 1.60.1.70862. Our own translation, not native-checked.
 	FRANK_BTN_FMT = "Atualizar barras (%d)",
 	FRANK_BTN_TIP_TITLE = "Graus antigos nas suas barras",
