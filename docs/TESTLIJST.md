@@ -42,6 +42,13 @@ spel gezien. Niet gereleased.
 - [ ] **Forever-overzicht, tab "Wat is wat" → "Raids en de raid lock":** de tekst zegt nu "Alle raids resetten één keer per week op een vaste
   tijd: Europa op woensdag om 5:00 CET, …" (ook Noord-Amerika, Korea en Taiwan). De zin "Blizzard noemt geen dag" is weg.
 
+## 10 dec (twee verkeerde npc-namen) — FOREVER (`/reload`; punt NP)
+
+Wowhead Forever gaf voor twee nummers een andere naam dan wij. Buiten het spel gecontroleerd. NIET in het spel gezien.
+- [ ] **Horde, pijlen/kogels of reparatie zoeken in Alterac Mountains:** de verkoper heet nu "Jekyll Flandring" (was
+  "Jorek Ironside"). Staat daar in het spel iemand anders? Zeg het.
+- [ ] **Reparatie zoeken in Mount Hyjal:** de plek bij 69, 47 heet nu "Toron Rockhoof" (was "Bubbling Cauldron").
+
 ## 9 dec (na de trainer: ook spells die niet op het toetsenblok passen) — FOREVER, Hunter (`/reload`; punt LS)
 
 Rob via Sparring: *"we gaan voor b"*. Buiten het spel getest (7 controles, 0 fouten). NIET in het spel gezien.

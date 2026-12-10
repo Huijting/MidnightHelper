@@ -59,6 +59,12 @@ MAP_IS_INSTANCE = {
 }
 # The blind spot: id-looking assignments that no pattern above reads.
 LOOSE = re.compile(r"\b(?:spell|ach|quest|item|map|npc)\w*\s*=\s*\d{3,}", re.I)
+# 10 Dec 2026: `npc = N` lines are counted apart, NOT as blind spot. MEASURED that day: 802 of the blind spot were these
+# (ForeverDungeonQuestsData 505, ForeverDungeonGuideData 266 …), and no DB2 can check them: the Forever Creature table
+# holds 189 rows (pets and such; boss 11517 is not in it). Counting them as blind spot hid every new real gap. A one-off
+# check against Wowhead tooltips exists instead (docs/NEXT_SESSION.md, 10 Dec, punt NP).
+NPC_LINE = re.compile(r"\bnpc(?:ID|Id)?\s*=\s*\d{3,}")
+NPC_LINES = [0]  # set by scan(): lines with an npc number, not checkable through DB2
 # Positive control: Auto Attack and Azeroth exist in all three games. (Not 1415: that is Eastern Kingdoms in Forever
 # only; retail has no row 1415 — measured 10 Nov 2026, the first run failed on exactly that.)
 KNOWN = {"spell": 6603, "map": 947, "instance": 1}  # Map 1 = Kalimdor (expected in all three games; the run proves it)
@@ -115,6 +121,7 @@ def scan(verbose=False):
     """kind -> id -> [(rel, line, games)], and the blind-spot count. The ONE scanner: C2 and /mh selftest both use it."""
     found = {k: {} for k in KINDS}
     loose = 0
+    NPC_LINES[0] = 0
     for p in lua_files():
         rel = os.path.relpath(p, ROOT).replace("\\", "/")
         if p == SELFTEST_FILE:
@@ -133,7 +140,9 @@ def scan(verbose=False):
                         k = "instance" if (kind == "map" and rel in MAP_IS_INSTANCE) else kind
                         found[k].setdefault(int(m.group(1)), []).append((rel, n, games))
                         read_here += 1
-            if not read_here and LOOSE.search(line):
+            if not read_here and NPC_LINE.search(line):
+                NPC_LINES[0] += 1
+            elif not read_here and LOOSE.search(line):
                 loose += 1
                 if verbose and loose <= 40:
                     print("     loose  %s:%d  %s" % (rel, n, line.strip()[:110]))
@@ -230,6 +239,8 @@ def c2():
         if len(bad) > 25:
             print("     ... and %d more" % (len(bad) - 25))
     print("  blind spot: %d lines with an id-looking assignment that no pattern reads (not checked)" % loose)
+    print("  npc lines:  %d lines with `npc = N` (not checkable through DB2: Forever's Creature table has no bosses)"
+          % NPC_LINES[0])
     return total, ok_all
 
 

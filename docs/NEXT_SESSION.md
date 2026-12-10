@@ -34,8 +34,28 @@ R4. 🧹 **Kleine punten uit REGIE.md tabel 2 (rij "DICHT 9 dec" + nachtcontrole
      voor wie bij de baas was): GEMETEN `enUS.lua:6649` `FWIW_TRIBUTE_B` zegt over geen van beide iets. Niets veranderd.
      De hotfix-teksten zelf zijn overgenomen uit CONTENT_WATCH (5722, 5814), niet zelf in het artikel gelezen.
    - Nachtcontrole-snapshot ververst (`run event_snapshot --write`): live 12.1.7 (71401), ptr 12.1.7 (71238), forever
-     1.60.1 (71346); positieve controle ADDON_LOADED in alle drie. Lint daarna: [23] 0 nakijken, 0 HARD. NIET gedaan: de C2-blinde
-     vlek (802) uitzoeken.
+     1.60.1 (71346); positieve controle ADDON_LOADED in alle drie. Lint daarna: [23] 0 nakijken, 0 HARD.
+
+NP. 🔢 **C2-blinde vlek (802) uitgezocht + npc-nummers één keer nagekeken** (Sparring 10-12: *"Doe A nu en B één keer"*;
+   geen letterlijke Rob-ja, onder zijn vaste "ga door").
+   - Oorzaak, GEMETEN (scratch loose_scan): 795 van de 802 waren `npc = N`-regels (ForeverDungeonQuestsData 505,
+     ForeverDungeonGuideData 266, …). Die kan geen DB2 nakijken: de Forever-tabel Creature heeft 189 rijen (huisdieren
+     e.d.; baas 11517 staat er niet in, GEMETEN met `gamedata db2 Creature`).
+   - **A, gebouwd:** `tools/data_check.py` telt `npc = N` nu apart ("npc lines", NPC_LINE/NPC_LINES), niet meer als blinde
+     vlek. `run data_check --c2` na de wijziging: blinde vlek 7, npc lines 795 (samen de oude 802), 0 nakijken, controles OK.
+   - **B, eenmalig** (scratch npc_check.py, alle `npc =`/`npcID =` in alle Lua, Wowhead Forever-tooltip via de gamedata-
+     cache, 0,4 s tussen downloads): 2429 verschillende nummers. Positieve controle 11517 = Oggleflint OK.
+     KLOPT 2338. GEEN NAAM BIJ ONS 82 (bestaan bij Wowhead, niets te vergelijken; vooral ForeverWritData en ForeverTravel).
+     NIET TE METEN 3: 10931 (Medallion of Faith, ForeverDungeonQuestsData:473/488) en 26502 (An Ancient Grudge, :505) geven
+     404 bij Wowhead Forever — NIET in orde verklaard; 243280 (UI.lua:1303) is retail: Wowhead retail zegt Theremis, klopt.
+     KLOPT NIET 6, zelf beoordeeld: 4 zijn groepsgevechten met opzet (`extraNpc` + groepsnaam: 5714 Atal'ai Defenders,
+     6906 The Lost Dwarves, 9039 The Seven, 261811 Tor'Rel & Izha'Rel) — geen fout. 2 echte fouten, **gerepareerd**:
+     13219 heette bij ons "Jorek Ironside", Wowhead Forever zegt Jekyll Flandring <Frostwolf Supply Officer> op precies
+     onze plek 62.8, 59.4 (ForeverClassVendorData:142, :231; ForeverRepairData:307). 243855 heette in ForeverRepairData:338
+     "Bubbling Cauldron", Wowhead zegt Toron Rockhoof <Blacksmithing Supplies> op 69, 47.4 (ForeverVendorSpots had het al
+     goed). Test: luac -p OK, lint 0 HARD. NIET getest: het spel.
+   - ⚠️ Blinde plek van B: retail-bestanden zijn óók tegen de Forever-tooltip gelegd; een retail-nummer dat in Forever
+     een ander wezen is, zou als "klopt niet" verschijnen (gebeurde niet, behalve 243280).
 
 ## ▶▶▶ 9 dec (Bouwchat 09-12) — de stand
 
