@@ -17,6 +17,15 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 10 dec (Bouwchat 10-12) — de stand
 
+T5. 🧪 **Robs testuitslagen 10 dec (voor 5.18.5)** — via Sparring 10-12, letterlijk: *"De Control 3-tooltip kan ik niet
+   zien, want mijn shaman is nog niet zo hoog genoeg. De paalnaamketen, die verdwijnt inderdaad, dus dat is goed. De Water
+   Sapta kan ik ook niet testen, maar die keuren we ook goed. … Vol vertrouwen in jou."*
+   - **FX (pijl na een keten): getest, goed** ("paalnaamketen" = Willow). TESTLIJST eerste FX-regel [x].
+   - **LO (Water Sapta, knop "Nieuwe halen"): goedgekeurd op vertrouwen, NIET getest.** Regels blijven open.
+   - **TT, Shaman-regel: niet gezien.** GEMETEN `ForeverBlock.lua:2297-2367`: geen minimumlevel; de regel staat er
+     juist zolang de spell niet geleerd is (macro "MH CTRL-3" op een actieknop, zonder spell/item). AFGELEID: Rob
+     verwachtte dat hij 40 moest zijn. Navraag via Sparring; niets veranderd.
+
 KB. ⌨️ **Toetsen terug na Blizzard (punt KB, TESTLIJST "8 dec (toetsen terug)") — laatste regel gedaan, venster niet
    nodig.** Rob via Sparring 10-12 (screenshot, zijn chat letterlijk): *"key check: all 48 block keys still press the
    block: nothing to ask / placed as 12x4, layout now 12x4; AutoPushSpellToActionBar now 0 (MH keeps it 0)"*. GEMETEN

@@ -87,14 +87,20 @@ Rob: *"waarom heet dit nog mh ctrl-3 ??"* (Hunter). Buiten het spel getest (scra
   woorden niet apart gezien.
 - [ ] **Shaman 20, muis op Ctrl-3 (Call of the Spirits, nog niet geleerd):** "MH: Call of the Spirits — you learn it at
   level 40. Until then this button does nothing." Een gewone MH-knop met een spell houdt de tooltip van het spel.
+  ➡️ 10 dec: NIET gezien. Rob: *"De Control 3-tooltip kan ik niet zien, want mijn shaman is nog niet zo hoog genoeg."*
+  GEMETEN in de code (ForeverBlock.lua:2297-2367): er is GEEN minimumlevel; de regel komt juist zolang de spell NIET
+  geleerd is. Voorwaarden: de macro "MH CTRL-3" staat op een actieknop en het spel kan er geen spell of item aan koppelen.
+  AFGELEID: een Shaman onder 40 hoort hem te zien. Navraag via Sparring (wat zag Rob precies?).
 
 ## 8 dec (pijl springt niet meer naar een extra) — FOREVER (`/reload`; punt FX)
 
 Rob, Shaman 20: *"in één keer krijg ik Route Burnout Remains"*. Buiten het spel getest (Robs eigen situatie nagespeeld;
 met de oude code kwam precies zijn regel terug). NIET in het spel gezien. Niet gereleased.
-- [ ] **Na het inleveren van de laatste quest van een class-keten:** de pijl verdwijnt; er komt GEEN route naar de
+- [x] **Na het inleveren van de laatste quest van een class-keten:** de pijl verdwijnt; er komt GEEN route naar de
   slaapzak (Burned-Out Remains). `/mh classquest` zegt bij "follow": "stopped: no class quest step left", en bij
   "extras here": "sleepingbag ON (…)" met de reden.
+  ✅ 10 dec getest door Rob (via Sparring 10-12; "paalnaamketen" = Willow voor "pijl na een keten"): *"De paalnaamketen,
+  die verdwijnt inderdaad, dus dat is goed."* De `/mh classquest`-regels niet apart gezien.
 - [ ] **Wil je de slaapzak wel:** Extras-tab → "Help me with this" (of de knop "Show the way" op het slaapzak-kaartje):
   dan volgt de pijl de slaapzak wél, stap voor stap.
 
@@ -102,6 +108,9 @@ met de oude code kwam precies zijn regel terug). NIET in het spel gezien. Niet g
 
 Rob via Sparring 08-12, letterlijk: *"… dat ze weten dat ze gewoon terug moeten om een nieuw flesje te halen."* Buiten het
 spel getest (scratch lost_test: 8 controles, 0 fouten; fcq_check 0 fouten). NIET in het spel gezien. Niet gereleased.
+🤝 **10 dec: goedgekeurd op vertrouwen, NIET getest en NIET gezien** (Rob via Sparring 10-12, letterlijk: *"De Water Sapta
+kan ik ook niet testen, maar die keuren we ook goed. Gaan vanuit, ja, dat dat gewoon goed geschreven is. Vol vertrouwen in
+jou."*). De regels hieronder blijven daarom open; ze tellen niet als gezien.
 - [ ] **Shaman Call of Water, stap 7 (quest 63, jij nu):** onder de opdracht een oranje regel "Opgebruikt, of ging het mis?
   Haal een nieuwe bij Islen Waterseer (The Barrens): quest "Water Sapta"." Ga erheen, haal de quest, en het kaartje gaat
   verder zoals normaal.
