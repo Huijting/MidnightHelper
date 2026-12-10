@@ -17,6 +17,25 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 10 dec (Bouwchat 10-12) — de stand
 
+🟢 **VOOR DE OPVOLGER VAN BOUWCHAT 10-12 (2) — EERST LEZEN.** Gebouwd en gepusht vandaag (laatste 5afbceb + deze
+   handoff): dode pet (fb9f05f, goedgekeurd op vertrouwen), beste potion Ctrl-Z (538c6a9, GETEST goed), wear-icoon
+   (fe88434, wacht op test na herstart), pet-regel stap 1 (5afbceb). Geen tag zonder Robs letterlijke go.
+   **NU TE DOEN: pet-regel STAP 2** ("kan nu aanleren: <ability> rang R (P TP)" / "nieuw bij de pet-trainer of temmen").
+   Meting van Robs `/mh pet` (Sparring 10-12 las de Forever-SV, foreverPetProbe, t=1796904203; GEMETEN):
+   - pet "Poessie" level 15, xp 27/3600, tpTotal 75, tpUsed 8, **tpFree 67**, tpApi C_PetInfo.GetPetTrainingPoints →
+     de API's antwoorden in Forever. (De stap-1-regel toont dus nu al "67 Training Points vrij".)
+   - **IsPlayerSpell(teachSpellID) = de juiste test** voor "de hunter kan dit aanleren": ja voor 5149 (Beast Training),
+     1853 + 14922 (Growl R1/R2), 4195 + 4196 (Great Stamina R1/R2), 1747 (Cower R1), 24547 + 24556 (Natural Armor R1/R2).
+     **IsSpellKnown: alleen 5149** → niet bruikbaar.
+   - Geen Claw/Bite-teach (2980/17254) bij de hunter, wel Cower R1. AFGELEID: de kat kent Claw/Bite vanzelf (getemd);
+     de hunter leert een rang pas om aan te leren door een dier met die rang te temmen.
+   - Nog meten (Sparring-advies): wat de PET zelf al kent (IsSpellKnown(petSpellID, true) of het pet-spellbook), zodat de
+     regel alleen noemt wat Poesie nog niet heeft. Bouw dat in /mh pet erbij als het niet zeker is.
+   - Data nog te maken (tool, niet met de hand): teach-spell → pet-spell (SpellEffect, learn-pet-spell effect) → eis =
+     SpellLevel van de teach-spell, TP-kosten = CharacterPoints_0 op de SkillLineAbility-rij van de PET-spell, familie via
+     CreatureFamily → SkillLine (Cat = 209). Ontwerp verder: blok 🐾 hieronder. De 155 teach-ids staan in ForeverPet.lua.
+   Context Bouwchat 10-12 (2) was vol; daarom deze wissel.
+
 ✅ **GEBOUWD 10 dec (Bouwchat 10-12 (2)), door Rob GOEDGEKEURD OP VERTROUWEN (niet getest: "doodgaan wil ik niet
    vrijwillig doen"), NIET gereleased:** de Forever-knop zit NIET in MissingBuff.lua
    maar in `ForeverBuffs.lua` (`ns.GetMissingBuffs` geeft in Forever meteen `ns.GetForeverMissingBuffs`); daar zat
