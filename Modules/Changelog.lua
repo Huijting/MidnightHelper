@@ -6,8 +6,7 @@ local CHANGELOG_ENTRIES = {
 	{
 		version = "5.18.5",
 		lines = {
-			-- 10 Dec 2026, prepared on Rob's "doe er nu maar in, daarna een release" (via Sparring 10-12); tag only after
-			-- his ok on the /reload check ("Nee, we checken wel voor we gaan releasen.").
+			-- 10 Dec 2026, release on Rob's "ok release" after his /reload check (via Sparring 10-12).
 			"CHANGELOG_5185_1",
 			"CHANGELOG_5185_2",
 			"CHANGELOG_5185_3",
