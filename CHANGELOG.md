@@ -2,6 +2,25 @@
 
 All notable changes to this project are documented in this file.
 
+## 5.18.5
+
+📌 **2026-12-10, RELEASE VOORBEREID, NOG NIET GETAGD** (Rob via Sparring 10-12, letterlijk: "doe er nu maar in, daarna
+een release" en daarna "Nee, we checken wel voor we gaan releasen." → tag pas na zijn ok op de /reload-check). Commits
+v5.18.4..HEAD + deze release-commit. In-game: CHANGELOG_5185_1 t/m _5. `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.18.5.md`
+(byte-gelijk). Nieuwe bestanden ForeverPet.lua + ForeverPetData.lua (Camelot.toc) en Media/Icons/forever_wear_*.tga →
+herstart in Forever.
+
+- **Forever upgrade-venster** (939c933): venster / korte melding / uit; `/mh pickup [window|notice|off|test]`.
+- **Forever pet in Do this now** (5afbceb, 79f7e81, 4f877b3): level, XP, vrije punten, wat nu aan te leren is of de
+  volgende stap; geen "Train all" onder Beast Training. **Dode pet → Revive Pet** (fb9f05f).
+- **Forever toetsenblok:** beste potion/manapotion/healthstone/bandage vanzelf op de toets (538c6a9); tooltipregel voor
+  MH-macro's zonder naam (c3a9778); na de trainer ook vragen over spells buiten het blok (0d6d940).
+- **Forever class quests:** "Get a new one" + de weg terug (5a4288b, 10dfbd4, 2ba2339); de pijl springt niet meer
+  vanzelf naar een extra (183c0bc).
+- **Forever teksten:** writs na Blizzards hotfix van 8 dec (4febff6, ee80252), raidreset per regio (5b78313), koker
+  alleen met boog/kruisboog (9ecba85), twee npc-namen (87f3802), enkelvoud bij 1 (9d4b467, d3152b8), wear-icoon (fe88434).
+- Dev: nachtcontrole via GitHub Actions (705360d, 57f7d67); `/mh pet`, `/mh buffs`, `/mh block potion`.
+
 ## 5.18.4
 
 📌 **2026-12-08, RELEASE (Rob via Sparring 08-12, letterlijk: "Go voor 5.18.4."; gewone release, geen beta).** Commits

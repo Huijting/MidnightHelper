@@ -39,6 +39,18 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    ✅ **Besloten (Sparring 10-12, 10 dec):** label = "Assumption:" / nlNL "Aanname:" (Robs woord "aannames"). De
    OPVOLGER bouwt, na de tag van 5.18.5, te beginnen met stap 0 + Onyxia. Sparring start die opvolger.
 
+📦 **RELEASE 5.18.5 VOORBEREID 10 dec (Bouwchat 10-12 (4)), NIET GETAGD.** Toc's (beide) 5.18.5, Changelog.lua +
+   CHANGELOG_5185_1.._5 (enUS), `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.18.5.md`, CHANGELOG.md, SITE_SEIN (2 regels,
+   "alleen op main"). Geen beta-alinea: 5.18.0-5.18.4 hadden die ook niet (GEMETEN: grep "Beta" in CURSEFORGE_5.1*.md
+   raakt alleen 5.1.0). **Tag pas na Robs ok op zijn /reload-check, met zijn woorden, via Sparring** (Rob: *"Nee, we
+   checken wel voor we gaan releasen."*). Bij de tag, in deze volgorde:
+   1. Rob heeft in Forever een `/reload` gedaan → `run build_gather_seed` (proef), dan `--write` → ForeverGatherSeed.lua
+      (RELEASE_CHECKLIST "Verzamelplekken meesturen"); lint; commit.
+   2. `git tag -a v5.18.5 -m "Midnight Helper 5.18.5 — Forever: upgrade window, hunter pet, best potion on its key"`,
+      `git push origin v5.18.5`; run nakijken (twee zips).
+   3. SITE_SEIN: de release-regel naar "getagd" (+ commit), later "staat op CurseForge" na de CF-API; CHANGELOG.md-kop
+      bijwerken met Robs letterlijke ok.
+
 🪟 **UPGRADE-VENSTER GEBOUWD 10 dec (Bouwchat 10-12 (4)), mee in 5.18.5; wacht op Robs /reload-blik.** Rob via Sparring
    10-12, letterlijk: *"doe er nu maar in, daarna een release"*; daarna: *"Nee, we checken wel voor we gaan releasen."* →
    GEEN tag bij stilte, alleen na Robs ok (met zijn woorden) via Sparring.
