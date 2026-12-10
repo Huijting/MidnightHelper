@@ -20,7 +20,8 @@ from Retail to **Forever** and install it there as well. You get help made for l
 - **Do this now**: a small window with what you can do right now (new spells at your trainer, an old rank on your
   bars, a weapon to learn, a missing buff or tool) and the trainer spells of your next 3 levels. Upgrades in your bags
   come first, with *Wear it* and *Not this one*. Next to your money you see your free bag slots and how worn your gear
-  is (click it for the nearest vendor who repairs), and a button opens *How you play*.
+  is (click it for the nearest vendor who repairs), and a button opens *How you play*. Hunters see their pet there: its
+  level, XP and free Training Points, what it can learn right now with Beast Training, or where the next rank comes from.
 - **Search, Find and the arrow**: type a trainer, shop, dungeon, class quest or place in the search bar. *Find* lists
   trainers, weapon masters, shops, the bank, the auction house, mailboxes, inns, vendors who repair, zeppelins, boats,
   flight masters and the rares worth the trip, nearest first. The arrow takes the quickest way: the flight paths you
@@ -63,7 +64,8 @@ from Retail to **Forever** and install it there as well. You get help made for l
   trainer to druid forms, warlock demons, shaman totems, hunter pets, weapon quests and more; the arrow moves on to the
   next step by itself. *Do this now* tells you
   what to bring before the trip, and a card you can move shows the step you are on, in your class colour: how you get
-  there, the nearest place to kill or collect, and which of your other characters have the item you need.
+  there, the nearest place to kill or collect, and which of your other characters have the item you need. Used up your
+  sapta or lost the fight? The card says where to get a new one, with a *Get a new one* button.
 - **Your race**: what your race gives you, for your own class.
 - **Your trainer**: when you level up, the trainer page in the overview shows every new spell with its rank, its price
   and the key it lands on; *Show the way* points the arrow to your nearest class trainer who can teach you something
@@ -75,7 +77,8 @@ from Retail to **Forever** and install it there as well. You get help made for l
 #### Keys, macros and buffs
 
 - **A key block for every class**: the same task on the same key on every character, the old block or **12 x 4** (see
-  *In both games* below). In Forever, Ctrl holds your bandage, health and mana potion, healthstone and trinket,
+  *In both games* below). In Forever, Ctrl holds your trinket and your bandage, health and mana potion and
+  healthstone (always the best one you carry; when it runs out, the next best takes its place),
   Shift-Space can call your fastest mount, and the buttons show what the key does right now, also in Bear Form or Cat
   Form. A new character gets your bar layout with one click. A better spell takes the main key when you learn it
   (Hunter's Mark, Arcane Blast, Frostbolt for Frost, Stormstrike, Mutilate or Hemorrhage), and MH tells you once. Druid
@@ -143,7 +146,9 @@ from Retail to **Forever** and install it there as well. You get help made for l
   level they wear. In Forever only characters you can mail to (on the same server); when none of your characters
   has the profession, the tooltip says so. Bank characters can be left out.
 - **You picked up an upgrade**: when gear that clearly beats what you wear lands in your bags, a short message on your
-  screen says so.
+  screen says so. In Forever it is a window that stays until you choose: what you gain in big letters, a big icon to
+  wear it, or *Not this one*. Rather have the short message, or nothing? Choose *Window*, *Notice* or *Off* in the
+  settings.
 - **Top macros per class and spec**, ready to make with one click.
 - **One window at a time**: opening a Midnight Helper window closes the others, with **Back** and **Home** to go
   where you were. Rather keep several open? There is a setting for that.

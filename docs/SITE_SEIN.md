@@ -28,21 +28,22 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
-## 10 dec 2026 — RELEASE 5.18.5 VOORBEREID (Forever: upgrade-venster, pet in Do this now, beste potion op de toets)
-- Tag + commit:   geen tag (release-bestanden klaar op main; tag pas na Robs ok op zijn /reload-check)
-- Status:         alleen op main
-- Mag op de site: nee, nog niet. Rob via Sparring 10-12, letterlijk: "doe er nu maar in, daarna een release" en "Nee, we
-                  checken wel voor we gaan releasen." Nieuws straks: `docs/CURSEFORGE_5.18.5.md` (= `RELEASE_NOTES.md`).
+## 10 dec 2026 — RELEASE 5.18.5 (Forever: upgrade-venster, pet in Do this now, beste potion op de toets)
+- Tag + commit:   v5.18.5 / d78bb47, run 48647368649
+- Status:         getagd
+- Mag op de site: ja zodra "staat op CurseForge" (Rob via Sparring 10-12, letterlijk: "ok release"). Nieuws:
+                  `docs/CURSEFORGE_5.18.5.md` (= `RELEASE_NOTES.md`). Cijferstrook: versie 5.18.5, datum 10 dec 2026.
                   Herstart nodig in Forever (nieuwe bestanden ForeverPet.lua, ForeverPetData.lua, het wear-icoon).
-- Speler ziet:    alles in `docs/CURSEFORGE_5.18.5.md`; de twee regels hieronder en hierboven zijn er een deel van.
+- Speler ziet:    alles in `docs/CURSEFORGE_5.18.5.md`; de regels hieronder zijn er een deel van. Upgrade-venster en
+                  pet-regel *(getest door Rob)*.
 - Knoplabels:     zie de regels hieronder
 - Commando's:     /mh pickup [window|notice|off], /mh pet
 - Spel:           Forever (Midnight: alleen de versie)
 
 ## 10 dec 2026 — Forever: upgrade-venster als er betere gear in je tas valt
-- Tag + commit:   geen tag / 939c933
-- Status:         alleen op main
-- Mag op de site: nee (nog niet getest, niet gereleased)
+- Tag + commit:   v5.18.5 / 939c933 (+ 4be0833 onderkant)
+- Status:         getagd
+- Mag op de site: ja zodra 5.18.5 "staat op CurseForge" (zie de release-regel)
 - Speler ziet:    valt er gear in je tas die beter is dan wat je draagt, dan komt een venster met het item, de winst groot
                   en groen, een groot icoon om het aan te trekken en "Not this one". Kiezen in de instellingen: Window /
                   Notice / Off. Alleen in Forever; Midnight houdt de korte melding.
@@ -51,9 +52,9 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 - Spel:           Forever
 
 ## 10 dec 2026 — Forever Hunter: je pet in "Do this now"
-- Tag + commit:   geen tag (git log 10 dec: "pet line step 2")
-- Status:         alleen op main
-- Mag op de site: nee (nog niet getest, niet gereleased)
+- Tag + commit:   v5.18.5 / 79f7e81 (+ 4f877b3)
+- Status:         getagd
+- Mag op de site: ja zodra 5.18.5 "staat op CurseForge" (zie de release-regel)
 - Speler ziet:    met vrije training points zegt "Do this now" wat je pet NU kan leren met Beast Training, of anders de
                   volgende stap (op welk pet-level de pet trainer iets nieuws heeft, of welk dier je tamt). Geen knop
                   "Train all" meer onder het Beast Training-venster.
