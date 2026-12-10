@@ -11,3 +11,5 @@ zonder Claude. Op **17 dec** vergelijken we beide logboeken; de Claude-routine b
 ---
 
 - [2026-12-10 10:42 UTC] 🤖 **Actions-nachtcontrole** (run 48527710633) — C1: **NIET GEDRAAID** (eventlijst ophalen: urlopen error [Errno 111] Connection refused>). C2: **NIET GEDRAAID** (could not read https://wago.tools/api/builds -- <urlopen error [Errno 111] Connection refused>).
+
+- [2026-12-10 10:42 UTC] 🤖 **Actions-nachtcontrole** (run 48527844891) — C1: 0 nakijken (0 nieuw), controle OK, builds live 12.1.7 (71401) / ptr 12.1.7 (71238) / forever 1.60.1 (71346), snapshot repo: actueel. C2: 0 nakijken (0 nieuw), controle OK, blinde vlek 7, npc-regels 795, builds live 12.1.7.71401 / ptr 12.1.7.71238 / forever 1.60.1.71346.
