@@ -151,7 +151,10 @@ gevraagd hebt, heb ik gedaan en kwam positief terug, dus dat is goed."*). Open: 
   zijn chat letterlijk: *"key check: all 48 block keys still press the block: nothing to ask / placed as 12x4, layout now
   12x4; AutoPushSpellToActionBar now 0 (MH keeps it 0)"*). Het venster is NIET gezien: de echte trigger (een
   teruggezette toets) kwam niet voor. Sparring GEMETEN: `_retail_\WTF` byte-gelijk aan de kopie van vóór het inloggen.
-  Of Blizzards terugzet al gebeurd was en in welke game (retail of Forever) Rob inlogde: NIET bekend.
+  Dit was **Forever** (Rob: *"Dit was op Forever die ik getest heb."*); die meting van `_retail_\WTF` gaat dus niet over
+  deze login. Of Forever door de terugzet geraakt wordt: niet bekend. **Midnight daarna ook goed** (Rob: *"In beide
+  feesten staat dus alles goed. … Alles werkt zoals het moet."*); in retail is geen terugzet gezien (bindings en macro's
+  gelijk aan vóór het inloggen, GEMETEN door Sparring).
 
 ## 7 dec (stappen op het kaartje) — FOREVER: het class-quest-kaartje zegt "Quest N of M" (`/reload`; na 5.18.3)
 

@@ -22,7 +22,15 @@ KB. ⌨️ **Toetsen terug na Blizzard (punt KB, TESTLIJST "8 dec (toetsen terug
    block: nothing to ask / placed as 12x4, layout now 12x4; AutoPushSpellToActionBar now 0 (MH keeps it 0)"*. GEMETEN
    in `KeyBlock.lua:2072`: "now 0" is de huidige CVar-waarde, "MH keeps it 0" vaste tekst; alle 48 toetsen werkten. Het
    venster is dus NIET in het echt gezien (geen toets teruggezet); de test met `/mh block check test` (8 dec) blijft het
-   enige bewijs dat het venster werkt. Niet bekend: of de terugzet al gebeurd was, en retail of Forever.
+   enige bewijs dat het venster werkt. **Dit was Forever** (Rob via Sparring, letterlijk: *"Dit was op Forever die ik
+   getest heb."*). Blizzards terugzet noemt alleen de gewone WoW; of Forever geraakt wordt: niet bekend. ⚠️ Sparrings
+   meting "`_retail_\WTF` byte-gelijk" zegt daarom niets over deze login (Forever schrijft in `_forever_\WTF`).
+   **Midnight (retail) daarna ook goed** (Rob via Sparring, letterlijk: *"In beide feesten staat dus alles goed. … Alles
+   werkt zoals het moet."*; "feesten" = games, Willow-dictaat, lezing van Sparring). Sparring GEMETEN na Robs Midnight-
+   login: `bindings-cache.wtf` en `macros-cache.txt` inhoudelijk gelijk aan de kopie van vóór het inloggen (wel herschreven
+   11:17); `edit-mode-cache-account.txt` 14225 → 14130 bytes en `config-cache.wtf` anders (niet uitgezocht). AFGELEID: in
+   retail geen terugzet zichtbaar. Of Blizzard hem nog gaat doen: niet bekend. Komt hij later, dan hoort het venster
+   vanzelf te komen; punt KB staat verder niet open.
 
 RR. 🗓️ **Forever raid-tekst `FWIW_RAIDS_B` noemt nu de resetdag — GEBOUWD, wacht op test, NIET gereleased** (Sparring
    10-12: *"begin met 3 (FWIW_RAIDS_B)"*; geen letterlijke Rob-ja, valt onder de vaste ja voor bevestigde fouten;
