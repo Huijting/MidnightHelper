@@ -1,0 +1,55 @@
+# The nightly check (C1 events + C2 game numbers) WITHOUT Claude — a TRIAL from 10 Dec 2026 (Sparring 10-12).
+# Runs tools/nightcheck_actions.py and writes ONLY docs/NACHTCONTROLE_ACTIONS.md + .json. The Claude routine
+# "MH nachtcontrole" (04:15) stays on; on 17 Dec both logs are compared.
+# Time: 02:37 UTC (03:37 CET) — before every watcher in docs/REGIE.md table 1, and not on minute 0 (GitHub cron
+# at :00 is often late).
+name: nightcheck
+on:
+  schedule:
+    - cron: "37 2 * * *"
+  workflow_dispatch:
+    inputs:
+      break_network:
+        description: "Test only: send all web traffic to a dead proxy, so the run MUST say NIET GEDRAAID"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: nightcheck
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LOCALAPPDATA: ${{ runner.temp }}/appdata
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: DB2 cache (wago CSVs per build never change)
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/appdata/MidnightHelper/gamedata_cache/db2
+          key: wago-db2-${{ github.run_id }}
+          restore-keys: wago-db2-
+      - name: Run C1 + C2 and write the log
+        env:
+          HTTPS_PROXY: ${{ inputs.break_network && 'http://127.0.0.1:9' || '' }}
+          HTTP_PROXY: ${{ inputs.break_network && 'http://127.0.0.1:9' || '' }}
+        run: python tools/nightcheck_actions.py
+      - name: Push the log (pull --rebase, up to 4 tries)
+        run: |
+          git config user.name "mh-nightcheck[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/NACHTCONTROLE_ACTIONS.md docs/NACHTCONTROLE_ACTIONS.json
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Actions-nachtcontrole $(date -u +%F): log (run ${{ github.run_id }})"
+          for i in 1 2 3 4; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            echo "push try $i failed, waiting"; sleep $((i * 15))
+          done
+          echo "push failed 4 times"; exit 1

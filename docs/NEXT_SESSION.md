@@ -17,6 +17,25 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 10 dec (Bouwchat 10-12) — de stand
 
+NA. 🤖 **Nachtcontrole zonder Claude, via GitHub Actions — PROEF, draait naast de Claude-routine** (Sparring 10-12:
+   *"akkoord met je plan, bouw het"*; advies van Sparring op Robs "Ik volg jouw advies op" over verbruik, geen letterlijke
+   Rob-ja op dit plan). 📅 **Afspraak: op 17 dec `docs/NACHTCONTROLE.md` (Claude) en `docs/NACHTCONTROLE_ACTIONS.md`
+   (Actions) naast elkaar leggen; daarna beslissen Sparring en Rob of de Claude-routine uit kan.** (Voor REGIE.md: Sparring
+   neemt het daar op; dat bestand is van de regisseur.)
+   - GEMETEN vooraf met een hand-gestarte proef-workflow (run 48525295951, daarna verwijderd): een GitHub-runner komt bij
+     wago.tools (builds HTTP 200, SpellName-CSV Forever 1.60.1.71346 HTTP 200) en bij Wowhead (HTTP 200). Repo is
+     openbaar (`gh api`: public); dat Actions dan gratis is, is AFGELEID uit GitHubs prijsregels, niet in de facturering gezien.
+   - Gebouwd: `.github/workflows/nightcheck.yml` (cron 02:37 UTC = 03:37 CET, vóór alle wachters van REGIE tabel 1, niet op
+     minuut 0; ook met de hand, met de testknop `break_network`), `tools/nightcheck_actions.py` (C1 = verse eventlijst +
+     event_check, C2 = data_check --c2; per deel "NIET GEDRAAID (reden)" bij netwerk-/scriptfout of falende controle;
+     "nieuw"/"al open sinds" via `docs/NACHTCONTROLE_ACTIONS.json`; builds per tak in elke regel). Pushen: pull --rebase,
+     4 pogingen met wachten. DB2-cache via actions/cache; de builds-lijst wordt elke run vers gehaald (een oude lijst zou
+     een dode wago levend laten lijken). `tools/event_snapshot.py` gebruikt `GITHUB_TOKEN` als die er is (anonieme API-
+     limiet op een gedeelde runner). Lokale proefrun `--dry`: C1 0 / C2 0 nakijken, blinde vlek 7, npc-regels 795.
+   - `.github` in de CurseForge-zip? GELEZEN (niet met een proefpakket gemeten): `tools/package.ps1:23` zet `.github` in
+     `$excludeDirs` (robocopy /XD).
+   - Run-id's van de kapotte en de eerste echte run: zie hieronder zodra ze er zijn.
+
 T5. 🧪 **Robs testuitslagen 10 dec (voor 5.18.5)** — via Sparring 10-12, letterlijk: *"De Control 3-tooltip kan ik niet
    zien, want mijn shaman is nog niet zo hoog genoeg. De paalnaamketen, die verdwijnt inderdaad, dus dat is goed. De Water
    Sapta kan ik ook niet testen, maar die keuren we ook goed. … Vol vertrouwen in jou."*

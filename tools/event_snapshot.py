@@ -32,6 +32,10 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "blizzard_events_
 if "--out" in sys.argv[1:]:  # the nightly watcher writes to a temp file, never into the repo
     OUT = sys.argv[sys.argv.index("--out") + 1]
 HDR = {"User-Agent": "midnight-helper-lint", "Accept": "application/vnd.github+json"}
+# 10 Dec 2026: on a GitHub runner (nightcheck.yml) the anonymous API limit (60/hour) is shared with every other job on
+# that IP. With GITHUB_TOKEN in the environment the calls count against the repo's own, much higher limit.
+if os.environ.get("GITHUB_TOKEN"):
+    HDR["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
 
 
 def get(url, raw=False):
