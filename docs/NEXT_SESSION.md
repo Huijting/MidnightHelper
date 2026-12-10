@@ -29,6 +29,24 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    omzetten (bestaand patroon nakijken); (4) /mh-diagnose die zegt waarom Call Pet of Revive Pet; (5) Midnight (retail)
    zelfde gat? alleen melden. TESTLIJST-regel: laat je pet sterven, de knop zegt Revive Pet.
 
+🧪 **TWEEDE — Forever toetsenblok: beste potion automatisch op Ctrl-Z (en de hele soort). Robs wens, NOG NIET GEBOUWD;
+   mag mee in 5.18.5 als het lukt, anders erna (Rob beslist bij zijn go).** Rob letterlijk (Hunter 15, 12x4-blok): *"Ik
+   heb drie soorten … health potions … minor 88 tot 112 … lesser healing potion 175 tot 225 … healing potion 350 tot 450.
+   Maar als ik ga kijken in mijn bar, zie ik alleen maar Control Z. Daar staat de minor, dus de kleinste. Ik wil dat
+   automatisch hebben: dat op het moment dat er een betere is, die erin komt. Als die op is, dat we dan één stap lager
+   doen, enzovoort. Kan dat?"*
+   - GEMETEN door Sparring: Syndicator (Forever-SV, level-15-regels) toont items 929, 858 en 118; alle drie in
+     `ForeverReadyBoardData.lua:246-260` (hpot, best eerst, 929 lvl 12); `KeyBlock.lua:776-790` kiest dus 929;
+     `KeyBlock.lua:2599-2604` (1 dec): "het blok vult de vaste vakken ... als er zo'n item in de tas komt".
+     AFGELEID (nakijken in de code): het blok vult alleen een LEGE vaste plek; een slechter item wordt niet vervangen
+     door een beter, en bij "op" zakt het niet terug.
+   - Ontwerp-richting (Sparring): Ctrl-Z, en hetzelfde voor de hele soort (mana potion Ctrl-X, healthstone, bandage),
+     wordt een MH-macro die MH buiten combat bij BAG_UPDATE_DELAYED herschrijft naar het beste bruikbare item (patroon:
+     de Warlock-healthstone-macro in ForeverBlock.lua). In combat kan MH niet herschrijven: laat de macro alle gedragen
+     items aflopen, best eerst (meerdere /use-regels; de gedeelde potion-cooldown stopt de rest), of kies iets beters en
+     zeg waarom. `/mh block check` (of een eigen diagnose) zegt welk item op welke plek staat en waarom.
+   - Nog doen: verzoek in IDEEEN.md zetten (vaste vorm, met Robs zin) en een TESTLIJST-regel bij het bouwen.
+
 🐾 **Forever hunter-pet in "Do this now": ONTWERP KLAAR, bouwen PAS NA de tag van 5.18.5** (Rob letterlijk: *"ja, ik volg
    je advies over de pets."*; main mag 5.18.5 niet ophouden). Ontwerp (kleine versie), van Sparring 10-12:
    - Plek: regel in "Do this now" voor hunters met pet; alleen bij een nieuw pet-level of vrije trainingspunten.
