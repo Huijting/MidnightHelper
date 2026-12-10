@@ -17,6 +17,26 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 10 dec (Bouwchat 10-12) — de stand
 
+🏰 **RAIDGIDS (stap 3 van "dungeons en raids") — PLAN, bouwen pas NA de tag van 5.18.5.** Rob via Sparring 10-12:
+   *"Start het onderzoek vast. Uitgebreid !!!"*, *"Nee, nu alles."*, en: onzeker mag erin, maar zeg dat het een aanname
+   is. Onderzoek A+B (tips-xhigh) in `C:\Users\RobHu\Tools\verhuizing\raids\`; bij een verschil wint B. IDEEEN bovenaan.
+   Bestaand (GEMETEN): `ForeverDungeonGuide.lua` + `ForeverDungeonGuideData.lua` (per baas npc, encounter, names per
+   taal, does/tip-keys, `one` = één bron; loot), lijst = `ns.FOREVER_DUNGEONS` (daar staan GEEN raids in).
+   Stappen, elk een eigen commit + TESTLIJST-regel + Robs test:
+   0. **Fundament:** de drie raids in de lijst van de gids (kop "Raids" onder de dungeons; map-id, level, ingang); nieuwe
+      vlag `guess = true` per regel → zichtbaar label "Assumption:" (key FDG_ASSUME, 7 talen); `/mh bosses check` telt
+      de aanname-regels per raid. Generator: een tool in `tools/` (de oude dg_gen.lua stond in een scratchpad).
+   1. **Onyxia** (sterkst): tekst = onyxia_B "definitief"; ingang 52.9,78.2 Dustwallow Marsh; de Horde-amuletketen
+      (17 quests) als één korte regel.
+   2. **Barrow Deeps:** baas 1-4 (barrow_B1) en 5 (B2) vast; 6-8 nog door niemand verslagen → elke regel "Assumption".
+      Ingang: Hyjal ~70,62 + de weg via Blackmaw Hold (zeker); Winterspring-ingang NIET tonen (plek onzeker).
+      Watchers: "genoeg reputatie", geen rang. Quest 96265.
+   3. **Hyjal Summit:** 13 bazen in volgorde (hyjal_B1/B2/B3; B weerlegde 8 punten uit A); ingang uiMap 2482 89,32.
+   4. **Herzien ~17 dec:** één lijst van alle "Assumption"-regels (uit de data gegenereerd) voor een nieuwe ronde.
+   Namen: baas- en raidnaam uit de client of per taal GEMETEN (DB2 DungeonEncounter per locale via gamedata, zoals
+   stap 1); niets met de hand vertalen. Teksten nlNL + de/fr/es/pt/it/ru via mh-writer; daarna `check_drift`.
+   Per stap: syntax, lint, mh-sweep-vergelijking "gebouwde tekst = B-tekst".
+
 ✅ **PET-REGEL STAP 2 GEBOUWD 10 dec (Bouwchat 10-12 (3)), wacht op test (HERSTART: nieuw bestand), NIET gereleased,
    mee in 5.18.5 alleen op Robs zin.** Ook Robs nieuwe fout (Sparring 10-12, vaste ja): "Besteed ze met Beast
    Training" bij 52 punten terwijl het venster leeg was. TESTLIJST "10 dec (pet in "Doe dit nu", stap 2)".

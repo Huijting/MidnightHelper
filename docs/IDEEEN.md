@@ -26,6 +26,15 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever raidgids: Onyxia, Barrow Deeps, Hyjal Summit (stap 3 van "dungeons en raids", 10 dec) — ✅ JA, bouwen NA de tag van 5.18.5 · onderzoek A+B klaar
+- Rob via Sparring 10-12, letterlijk: *"Start het onderzoek vast. Uitgebreid !!!"*, op het advies om ronde B een week te
+  laten wachten: *"Nee, nu alles."*, en *"We kunnen altijd volgende week kijken wat de dingen veranderd zijn en eventueel
+  aanpassen. Dus dan moeten we wel vermelden dat als we niet 100% zeker weten dat dat de aannames zijn."*
+- Regel: onzekere regels WEL tonen, met een label dat de speler ziet ("Assumption: …"); regels met 2 bronnen zonder label.
+  Herzien rond 17 dec. Onderzoek: `C:\Users\RobHu\Tools\verhuizing\raids\` (bij verschil wint B). Plan: NEXT_SESSION,
+  blok "🏰 RAIDGIDS".
+- Voor wie: N + V. Spel: F. Werk: groot (AFGELEID).
+
 ### Forever trainer: waarschuw voor geldtekort bij de volgende 2-3 trainerbezoeken + riding-spaargeld (idee van Rob uit Polestar, 10 dec) — Idee, Rob beslist nog wanneer
 - Rob via Sparring 10-12, letterlijk: *"Wat ik zie, en dat is van Polestar, staat bij Class Training level 16: … Maar hij
   waarschuwt al wel dat ik geld tekort ga komen voor level 18, 20, 22, en dan adviseert hij om goud apart te zetten, zo
