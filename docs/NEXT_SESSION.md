@@ -17,6 +17,20 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 10 dec (Bouwchat 10-12) — de stand
 
+🟢 **VOOR DE OPVOLGER — eerst lezen** (Sparring 10-12, eind van de dag):
+1. **5.18.5 wacht op Rob. Geen go = geen tag.** Nog open in TESTLIJST: LS (Hunter 16 trainer, Immolation Trap), W2 (Writ
+   in "Wat is wat"), BG + PL (enkelvoud), NP (twee npc-namen), TT (Shaman Ctrl-3: geen minimumlevel, navraag bij Rob).
+   RR (raid-dag) is door Rob goedgekeurd in "Wat is wat" (zijn letterlijke zin staat bij Sparring). Al getest/goed: FX,
+   KB, quiver; LO goedgekeurd op vertrouwen (niet getest).
+2. **Midnight: 80 keys met "%d <meervoud>" (punt PL) — GEPARKEERD, niet doen zonder Sparring.**
+3. **Nieuw, Robs eigen wens: Forever hunter-pet in "Do this now"** (pet-level/XP/trainingspunten, welke rang er nu bij
+   komt: pet-trainer of temmen). Rob letterlijk: *"Als ik het mis, dan hoor ik het graag, maar anders vind ik dat het wel
+   bij hoort, eigenlijk."* Staat in IDEEEN.md ("Forever, hunter: pet-XP …", Rob zegt bijgewerkt). Ronde A klaar, B loopt
+   bij Sparring. **NIET bouwen voor Sparring het ontwerp stuurt.**
+4. Lint [18] SOFT: de 17 `_FMT_ONE`-keys (ns:LN bouwt ze bij het draaien) verschijnen als LONE; later stil maken (bv.
+   `_ONE` als runtime-suffix in `tools/lint_addon.py`).
+5. Nachtproef Actions: vergelijken op **17 dec** (punt NA hieronder).
+
 PL. 🔢 **Forever: enkelvoud voor de hele soort "%d <meervoud>" — GEBOUWD, wacht op test, NIET gereleased, mag mee in
    5.18.5** (Sparring 10-12: *"repareer de hele soort, niet alleen de tassen"*; onder de vaste ja).
    - Per key GEMETEN in de code (scratch plural_sites, elke aanroep met 3 regels ervoor), van de 31 resterende keys:

@@ -2882,7 +2882,10 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
                  `ForeverBlock_Hunter.lua:70`. grep `GetPetExperience|pet xp|pet experience` in `Modules/` en enUS: niets.
                  Positieve controle zelfde ronde: `UnitLevel("player")` gevonden in `ForeverDungeons.lua:149`. Uitkomst:
                  bestaat niet.
-- Rob zegt:      (open)
+- Rob zegt:      10 dec 2026, via Sparring 10-12, letterlijk: *"Als ik het mis, dan hoor ik het graag, maar anders vind ik
+                 dat het wel bij hoort, eigenlijk."* — wens: een "Do this now"-regel met pet-level/XP/trainingspunten en
+                 welke rang er nu bij komt (pet-trainer of temmen). Onderzoek ronde A klaar, ronde B loopt bij Sparring.
+                 **NIET bouwen voor Sparring het ontwerp stuurt.**
 
 - [2026-11-29] 💡 **Ideeënbus** — 3 voorstellen; gelezen: CurseForge-reacties (API via Exa, nieuwste 7 okt: niets
   binnen 14 dagen), GitHub-issues Huijting/MidnightHelper (0 sinds 15 nov), Wowhead Blue Tracker (Forever-hotfixes
