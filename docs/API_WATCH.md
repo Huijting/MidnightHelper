@@ -14595,3 +14595,172 @@ Elke regel: `- [JJJJ-MM-DD]` + emoji + vette kop, met de code-toetsing erin
     bestand dan dit. ⚠️ Twee dingen horen wél elders en moeten door een mens: de in-game-test van
     `/mh block check` ná Blizzards terugdraaiing (`docs/TESTLIJST.md`), en de Craftsman's-Writs-herziening van 8
     dec (`docs/CONTENT_WATCH.md`).
+- [2026-12-10] 🟢 **Nul [MOET GEFIKST]. Twee nieuwe client-builds in de nacht (retail **71401**, PTR **71371**) en één
+  nieuwe Blizzard-addon op de PTR — `Blizzard_MultiSelect`, met `C_MultiSelect`, een nieuw event en een schermvullende
+  sleep-knop — maar de retail-build bevat NUL regels UI-code en de PTR-addon raakt ons nergens. Geen nieuwe blue post,
+  geen nieuwe wiki-delta, geen nieuwe SimC-release, geen nieuwe Forever-build. Plus één CORRECTIE op mijn eigen regel
+  van gisteren over de UI-source van build 71368.**
+  ⚠️ Methodenoot. GEMETEN vóór het schrijven: `git status --short` **leeg**, `HEAD` = `main` = `origin/main` =
+  **`8496bc9`** *"Nachtcontrole 2026-12-10: C1 0 / C2 0 nakijken"*, `docs/API_WATCH.md` op **14597** regels met
+  **0** `[2026-12-10]`-koppen — ik overschrijf dus niemand. Egress opnieuw GEMETEN met curl in deze sessie:
+  `wago.tools`, `warcraft.wiki.gg` en `us.forums.blizzard.com` geven alle drie **HTTP 403** (`connect_rejected`), dus
+  alles buiten git liep via Exa **mét** cache-buster (`?nocache=20261210`…`e`). Discourse-JSON (`/c/…/35.json`,
+  `/t/<id>.json`) in plaats van de HTML. Builds, hotfixartikel en forum zijn zo eerstehands gelezen; de
+  Blizzard-UI-code helemaal eerstehands uit een eigen `--filter=blob:none`-kloon van `Gethe/wow-ui-source`.
+  ⚠️ **Eén bron NIET als pagina gelezen:** `Patch_12.2.0/API_changes` kwam opnieuw alleen via **search-highlights**
+  binnen (letterlijke paginatekst, niet de hele pagina) — label **GEMETEN (via search, pagina niet als geheel
+  gelezen)**. `Patch_12.1.7/API_changes` is vandaag wél als hele pagina gelezen.
+  🔴 Positieve controle in dezelfde run, dezelfde scope, dezelfde vlaggen (`--include=*.lua` (+`*.xml` waar genoemd),
+  zonder `.git`/`docs`/`tools`/`dist`): `SetScript` → **226** bestanden, `UIParent` → **121**, `InCombatLockdown` →
+  **98**, `Enchant` → **61**, `Stormwind` → **31**, `IsShiftKeyDown` → **22**, `Stratholme` → **19**, `Defense` →
+  **17**, `StatusBar` → **8** bestanden / **22** treffers, `Dathrohan` → **7**, `GetCursorPosition` → **6**. Mijn
+  nul-resultaten hieronder komen dus van patronen die in dezelfde run bewézen iets vinden.
+  - 🏗️ **TWEE nieuwe client-builds, en de Forever-tak stond stil.** GEMETEN eerstehands op
+    `wago.tools/builds?nocache=20261210b`: retail **12.1.7 (71401)**, `wow`, gedetecteerd **10 dec 02:17:02** (was
+    71368 van 9 dec); PTR **12.2.0 (71371)**, `wowxptr`, **10 dec 02:51:04** (was 71330 van 8 dec). **Onveranderd:**
+    Forever **1.60.1 (71346)**, `wowf`, nog steeds van 9 dec 00:58:07.
+  - 🧱 **De retail-build bracht NUL regels UI-code — en dat is zelf het nieuws.** GEMETEN in de eigen kloon:
+    `refs/heads/live` ging van **`440c243e`** naar **`80b603e1`** *"12.1.7 (71401)"* (10 dec 03:16:13 UTC). De diff
+    `440c243e..80b603e1` is **1 bestand, 1 regel bij, 1 weg**: alleen `version.txt` (`12.1.7.71319` →
+    `12.1.7.71401`). Nul `.lua`, nul `.xml`, nul `.toc`. Blizzards terugdraaiing van de toetsen-reset van 9 dec (EU:
+    vandaag) is dus **niet** via een UI-codewijziging gegaan.
+    🔁 **CORRECTIE op mijn regel van [2026-12-09].** Ik schreef toen: *"er is dus nog **geen** UI-source-commit voor de
+    nieuwe retail-build 71368"*. Dat klopte op dát moment, maar is inmiddels achterhaald én in de bron zelf weer
+    teruggedraaid. GEMETEN, drie commits op `live` sinds gisteren: `c6528f67` *"12.1.7 (71368)"* (**9 dec 15:31:12
+    UTC**), daarna `b18f6677` *"12.1.7 (71319)"* (**9 dec 16:31:32 UTC**, zet `version.txt` een uur later terug op
+    71319) en dan pas `80b603e1` (71401). Alle drie raken uitsluitend `version.txt`. Dus: er **kwam** kort een
+    71368-commit, die is teruggedraaid, en de tak draagt vandaag geen code van 71368 of 71401. Wie alleen de kop van
+    de tak leest, ziet die omweg niet.
+  - 🆕 **NIEUWE Blizzard-addon op de PTR: `Blizzard_MultiSelect` — nieuw namespace `C_MultiSelect`, nieuw event
+    `MULTI_SELECT_DRAG_STATUS_CHANGED`, nieuwe globale mixin en een schermvullende sleep-knop. [RAAKT ONS NIET] —
+    gemeten.** Eerstehands: `refs/heads/ptr2` ging van **`ee7f030b`** naar **`d5933a2b`** *"12.2.0 (71371)"* (10 dec
+    03:01:03 UTC); de diff is **43 bestanden, 193 regels bij, 38 weg**, en de enige nieuwe Lua is
+    `Blizzard_MultiSelect/Blizzard_MultiSelectFrame.lua` (**134** regels), met een eigen `.toc` (9) en `.xml` (45).
+    Geen enkel `*Documentation.lua` is in deze build gewijzigd (GEMETEN: `git diff --stat … -- '*Documentation.lua'`
+    is **leeg**), dus hier staat alleen de *implementatie*; de API-namen stonden al in de 71330-lijst die ik gisteren
+    las. Wat erin zit, letterlijk uit de bestanden:
+    - `C_MultiSelect.OnMouseDown()` en `C_MultiSelect.OnMouseUp()` (de Lua-kant meldt alleen begin/eind; het
+      commentaar zegt zelf *"the C++ side has its own Update tick function for processing the selection part"*).
+    - Event `MULTI_SELECT_DRAG_STATUS_CHANGED` met één payload-argument `isActive`.
+    - Globale mixin `MultiSelectFrameMixin` en virtueel template `MultiSelectFrameTemplate` (`setAllPoints="true"`,
+      `enableKeyboard="true"`, `propagateKeyboardInput="true"`), met daarin een `Button` **`DragUnderlay`** op
+      `frameStrata="HIGH"`, óók `setAllPoints`, met `propagateMouseInput="Both"` en
+      `passThroughButtons="RightButton"`.
+    - Slepen stopt zodra `IsShiftKeyDown()` onwaar is; het slepen wordt dus met **Shift** gedaan (het commentaar in
+      hetzelfde bestand noemt tweemaal *"ctrl"* — een tegenstrijdigheid in Blizzards eigen bestand, niet in mijn
+      lezing).
+    - 🔑 **Toets aan de code:** GEMETEN **0** bestanden op `C_MultiSelect`, `MULTI_SELECT`, `MultiSelectFrame`,
+      `GetAppropriateTopLevelParent`, `CalculateDistanceSq`, `ClampedPercentageBetween`, `propagateKeyboardInput`,
+      `AnimateWhileShownTemplate` en `housing-multiselect` — gezocht over `*.lua` **én** `*.xml`, terwijl dezelfde
+      aanroep in dezelfde run `IsShiftKeyDown` in **22** bestanden en `GetCursorPosition` in **6** vindt. Niets te
+      doen.
+    - ⚠️ **Wat ik NIET kan meten zonder client, en dus niet beweer:** of dat schermvullende `DragUnderlay` ook buiten
+      Housing getoond wordt. **AFGELEID** (niet gemeten) dat het Housing-werk is: de texturen heten
+      `housing-multiselect-fx-line` / `-highlightcircle` / `-mask`, de `.toc` zegt `AllowLoadGameType: standard`, en
+      in dezelfde 12.2.0-lijst staan `C_HousingDecor.IsDecorMultiselectAvailable` en
+      `HOUSING_DECOR_MULTISELECT_AVAILABILITY_CHANGED`. Zou het frame ooit buiten Housing tonen, dan ligt er een
+      muisgevoelige laag op `HIGH` over het hele scherm; MH's eigen versleepbare balken zitten lager. 📌 Dit is een
+      **openstaande vraag**, geen bevinding, en hij is alleen in het spel te beantwoorden.
+  - 🗺️ **De 40 `.zmp`-wereldkaarten uit de PTR-diff van gisteren zijn er vandaag weer uit.** GEMETEN: dezelfde 40
+    bestanden die op 8 dec bij `ptr2` kwamen, zijn in `d5933a2b` verwijderd, mét hun 40 regels in
+    `Interface/ui-code-list.txt`. **AFGELEID**, niet gemeten: dit is ruis in Gethe's uitpakproces, geen Blizzard-
+    API-wijziging — er verandert geen enkele API-naam mee. `Interface/ui-toc-list.txt` kreeg er precies één regel
+    bij (de nieuwe `Blizzard_MultiSelect.toc`).
+  - 📚 **Wiki: GEEN nieuwe delta en GEEN nieuwe blue post. GEMETEN (12.2.0 via search, pagina niet als geheel
+    gelezen; 12.1.7 wél als pagina).** `Patch_12.2.0/API_changes` heeft nog steeds exact twee blue-postsecties
+    (**2026-12-03**, PTR Changes 1 build 71269, en **2026-12-08**, PTR Changes 2 build 71330) en *Consolidated
+    changes* staat nog op `12.1.7 (71263) → 12.2.0 (71330) Dec 7 2026`. Voor build **71371** is er dus nog **geen**
+    wiki-delta en **geen** ontwikkelaarsnotitie: GEMETEN is de nieuwste post van **Linxy, 8 dec 22:07 UTC**
+    (*Midnight: Eclipse PTR Development Notes*, de notities bij 71330). `Patch_12.1.7/API_changes` is onveranderd
+    (blue posts 2026-11-12 en 2026-11-18, consolidated 12.1.5 (70448) → 12.1.7 (71263)).
+  - 🖥️ **Uit die 8-dec-ontwikkelaarsnotitie één sectie die ik gisteren NIET noemde (ik las toen alleen de
+    addon-gerichte wiki-tekst): *User Interface and Accessibility*.** Letterlijk: *"Fixed an issue where scrollboxes
+    were not working properly throughout the game."*, *"Cleanup and improvements to the Settings Menu."* en *"Fixed
+    an issue with Status Bars."* Alle drie zijn **reparaties** op de PTR, dus er kan niets door breken. Toetsing:
+    `ScrollBox`, `ScrollUtil` en `CreateScrollBoxListLinearView` → **0** treffers (MH bouwt zijn lijsten niet met
+    Blizzards ScrollBox), `StatusBar` → **22** treffers in **8** bestanden (`Modules/ApiProbe.lua`,
+    `CombatSafety.lua`, `EventScheduler.lua`, `ForeverDoNow.lua`, `ForeverEnchantCheck.lua`, `ForeverFlightTimer.lua`,
+    `ForeverSkillup.lua`, `TierProbe.lua`). **[RAAKT ONS NIET]** vandaag; wel het hoekje om te bekijken zodra 12.2.0
+    bij spelers komt, omdat de 12-03-sectie daar al de secret-regel op `StatusBar:SetValue`/`SetMinMaxValues` legde
+    (GEMETEN: `SetMinMaxValues`/`SetStatusBarDesaturat…` samen **7** treffers in MH).
+  - 📌 **De twee foutmeldingen bij de nieuwe addon-laadlimiet hebben nu een naam.** `ADDON_LOAD_LIMIT_EXCEEDED`
+    (*"Loaded addon limit reached"*) en `ADDON_DEP_LOAD_LIMIT_EXCEEDED` (*"Dependency blocked by loaded addon
+    limit"*) zijn nieuwe strings in 71330. ⚠️ **Bron is NIET Blizzard zelf maar MMO-Champions buildpagina van 8 dec**
+    — label: **derdepartij, niet eerstehands geverifieerd**. GEMETEN in MH: beide namen **0** treffers, net als
+    `LoadLimitExceeded`. Mijn openstaande vraag (b) van gisteren — geldt "16 KiB total" per addon of over alle addons
+    samen, en kan de 300-addon-grens MH raken — is hiermee **niet** beantwoord en blijft open.
+  - 📰 **Retail-hotfixes: nieuwe sectie van 9 december, en er staat niets in ons terrein. [RAAKT ONS NIET].**
+    Eerstehands gelezen mét cache-buster (`worldofwarcraft.blizzard.com/en-us/news/24315749`): de nieuwste sectie is
+    nu **December 9, 2026** (gisteren 8 dec). GEMETEN: die sectie heeft **géén** kop *User Interface and
+    Accessibility* en geen enkele API- of addonregel — het zijn Omnium Folio (Imprinted Tales), Talebound-tuning
+    (vijandshp −20%, spell- en auto-attackschade −33%, Witch/Slayer/Inquisitor, Tales of Valor +50%, out-of-bounds) en
+    één Darkhaven-fix. Ter controle dat ik de koppen wél zie: de 7-dec-sectie in datzelfde artikel heeft er **twee**
+    (*"Fixed a visual issue … Multisampling Anti-Aliasing and DirectX 11"* en *"Fixed an issue that could cause the
+    loss of macros, UI settings, or keybinds"*).
+  - ⏰ **Geen nieuws, wel de datum: vandaag is de EU-dag van Blizzards terugdraaiing.** De blue post van Linxy sprak
+    van *"Wednesday, December 9 (Thursday, December 10 in EU, KR, and TW)"*. In de code is dit dicht sinds `07eadcc`
+    en uitgebracht in 5.18.4 (zie [2026-12-09]); wat nog moet gebeuren is de test ín het spel (`/mh block check`).
+    Dat hoort in `docs/TESTLIJST.md` en moet een mens doen — ik raak alleen dit bestand aan.
+  - 💬 **UI-and-Macro: GEEN nieuwe draad, en acht dagen na de 12.1.7-landing nog altijd geen blue over de
+    GUID-obfuscatie.** GEMETEN eerstehands in de categorie-JSON: de nieuwst aangemaakte draad is nog steeds
+    *"Free guild roster addon that syncs itself (NGM Desktop)"* (topic `2443194`, 8 dec 13:43:15 UTC) — die noemde ik
+    gisteren al. Bewegingen: *"Retail - 12.1.7 - NPCtime addon broken"* (`2436176`) ging van **14** naar **17** posts
+    (laatste **9 dec 19:37:33 UTC**); GEMETEN in de topic-JSON zijn de posters van 5 t/m 10 allemaal spelers
+    (`moderator: false`, `admin: false`, `staff: false`, `primary_group_name: null`) — posts 8 en 9 zijn bumps
+    (*"i am not letting this thread or any thread about the obfuscation die"*), post 10 is het advies om het in
+    General Discussion te proberen. *"Revert obfuscation of time data"* (`2436811`) staat **onveranderd op 6**,
+    *"C_Spell.IsSpellCrowdControl no longer accepts secret spell IDs"* (`2437287`) **onveranderd op 2**. Twee draden
+    die gisteren in de HTML-lijst omhoog kwamen, zijn **niet** nieuw: *"12.01.26 Shadowlands mission pop up on map
+    border"* (`2442479`, aangemaakt 7 dec) en *"Random Mount from list"* (`2441075`, 6 dec) — beide spelersvragen,
+    geen API → [RAAKT ONS NIET].
+  - 🧰 **SimC-addon: geen nieuwe release sinds `12.1.7-01`.** GEMETEN eerstehands op twee manieren: `git ls-remote
+    --tags` geeft **293** tag-refs (8 én 9 dec ook **293**), en de releasepagina zelf (mét cache-buster) zet bovenaan
+    nog steeds `12.1.7-01`, *"07 Dec 22:50"*, met als enige regel *"Update version for 12.1.7 to avoid out-of-date
+    warning"*. Niets te toetsen aan `ItemString` of `ns.BuildSimcProfile` in `Modules/SimcExport.lua`.
+  - 🌙 **Forever: geen nieuwe build, geen UI-codewijziging, niets op ons terrein. [RAAKT ONS NIET].** GEMETEN
+    eerstehands en op twee onafhankelijke plaatsen: op de wago-buildlijst is `wowf` nog steeds **1.60.1 (71346)** van
+    9 dec, en in de kloon is `refs/heads/forever` **onveranderd `733304dd`** (en `forever_ptr` onveranderd
+    `2883784e`). Er is dus **geen** nieuwe build om DB2-rijen van het wapenadvies tegen af te zetten; die vergelijking
+    is vandaag terecht niet gedaan, niet overgeslagen. Het hotfixartikel *WoW: Forever Hotfixes - December 9, 2026*
+    (Kaivax, 9 dec 22:39 UTC) is gelezen: Stratholme (Premium Grimm Tobacco, Dathrohan op 40%), world buffs in álle
+    hoofdsteden en níét meer in Durotar/Barrens/Elwynn/Westfall/Redridge, *"Enchant Bracer - Lesser Deflection and
+    Enchant Necklace - Deflection now grant their stated +5 Defense (was incorrectly +2)"*, Darkmoon-decks werkend,
+    Enchanting/quests. **Nul** addon- of API-regels.
+    - 🔴 **Let op de valkuil waar deze repo eerder op verbrand is — vandaag drie keer geraakt en drie keer vals
+      alarm.** `Deflection` geeft **3** treffers, maar GEMETEN zijn dat alle drie het **talent** Deflection
+      (`Modules/ForeverHowToPlay.lua:814`/`:907`/`:1127`, plus de rijen in `Modules/ForeverTalentNext.lua`), niet de
+      enchants; `Lesser Deflection` zelf geeft **0**. `Warchief` geeft **1** treffer en dat is **Warchief Rend
+      Blackhand** (`Modules/ForeverDungeonGuideData.lua:1503`), niet Warchief's Blessing (`Might of Stormwind` → **0**).
+      `Rallying Cry` geeft **4** treffers en dat is overal het **retail**-spell 97462 (`Modules/GroupPlan.lua:66`/
+      `:76`/`:85`, `Modules/KeybindRoles_Warrior.lua:76`, `Modules/TankToolkit.lua:116`, `Modules/DpsToolkit.lua:120`/
+      `:121`), niet Rallying Cry of the Dragonslayer. `Darkmoon Faire Deck` → **0**. Alle vier gemeten met patronen
+      die in dezelfde run `Stratholme` (19), `Enchant` (61) en `Stormwind` (31) wél vinden.
+    - ⚔️ **Wapenadvies: niets dat het register raakt** (gelezen: *WoW: Forever Hotfixes* van 9 dec én de
+      8-dec-sectie eronder, de UI-and-Macro-categorie, de wago-buildlijst en de `forever`-tak van
+      `Gethe/wow-ui-source`). GEMETEN tegen de trefwoordenlijst onderaan `docs/forever/WAPENADVIES_FEITEN.md`: geen
+      enkel trefwoord (weapon, wand, staff, dagger, shield, two-hand, dual wield, ammo, quiver, poison, imbue, Seal,
+      Hack and Slash, Strider Kick, Wand Specialization, weapon skill, weapon master …) komt voor in de 9-dec-regels;
+      die gaan over Defense-enchants op pols en hals, world buffs, decks, een dungeon en quests.
+    - ⚠️ **Eén derdepartij-claim die ik NIET kan bevestigen en die niet van mij is om te wegen.** De site
+      `foreverchanges.pro` schrijft dat er op **10 dec** ongedocumenteerde hotfixes op de 9-dec-client staan (onder
+      meer *"Pet auto attack damage is now reduced by 17% (was 20% since December 8)"* en extra 4-set-bonussen op
+      elf Tier-1-sets). **Blizzard heeft hier geen notitie over gepubliceerd** (GEMETEN: het 9-dec-hotfixartikel
+      noemt het niet) en ik heb het **niet** zelf in de client gemeten. Voor MH maakt het hoe dan ook niets uit —
+      gisteren GEMETEN dat MH bij pets nergens een percentage noemt — maar als iemand dit najaagt, is dat de
+      **content-** of **data-wachter**, niet deze.
+  - ⏳ **Nog open uit eerdere runs.** **Vandaag gesloten:** niets — er is vandaag geen openstaand punt beantwoord.
+    **Nieuw open vandaag:** of de schermvullende `DragUnderlay` van `Blizzard_MultiSelect` (strata `HIGH`,
+    `setAllPoints`) ooit buiten Housing getoond wordt, en of hij dan boven MH's versleepbare balken ligt — alleen in
+    het spel te beantwoorden, en pas relevant als 12.2.0 bij spelers komt. De overige punten zijn **ongewijzigd en
+    vandaag NIET opnieuw gemeten** en staan onveranderd in mijn regels van [2026-12-04] t/m [2026-12-09]: het
+    `ConvertValue`-mechanisme in Edit Mode tegenover MH's layout-snapshots; de reikwijdte van "TOC metadata capped at
+    16 KiB" en de 300-addon-grens; de `issecretvalue`-guard op de vier `CharKey`-plekken met
+    `UnitFullName("player")`; `secretwrapwithtag`; de `:SetTexCoord(`/`:SetRotation(`-tellingen; `github.com/
+    Stanzilla/WoWUIBugs/issues` als bron; de in-game-test van `/mh block check`; en de hele lijst die onderaan
+    [2026-12-09] staat.
+  - 🔧 **Repo-staat: alleen `docs/API_WATCH.md` aangeraakt.** GEMETEN: `git pull --rebase origin main` gaf
+    *"Already up to date"* (de nachtcontrole `8496bc9` stond er al vóór mijn pull; geen van de andere wachters had
+    vanochtend vóór mij gepusht). `docs/NEXT_SESSION.md` heb ik bewust **niet** bijgewerkt: mijn opdracht verbiedt
+    elk ander bestand dan dit. ⚠️ Twee dingen horen elders en moeten door een mens: de in-game-test van
+    `/mh block check` vandaag op Robs EU-client (`docs/TESTLIJST.md`), en de Forever-hotfixes van 9 dec
+    (`docs/CONTENT_WATCH.md`).
