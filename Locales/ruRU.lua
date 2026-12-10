@@ -7014,6 +7014,9 @@ ns._mhLocales.ruRU = {
 	FTRAIN_MARK_PLATES_FAIL = "игра не позволила MH их включить. Включите индикаторы здоровья дружественных NPC в настройках игры.",
 	-- 8 Nov 2026: Forever bag/mana warnings and the buff button switch (ForeverWarnings.lua, ForeverBuffs.lua). Our own translation, not native-checked.
 	FWARN_BAGS_LOW_FMT = "Свободных ячеек в сумках: %d",
+	FWARN_BAGS_LOW_ONE = "В сумках осталась 1 свободная ячейка",
+	FWARN_BAGS_GREYS_ONE_FMT = "У вас 1 серый предмет (на %s). Продайте его торговцу.",
+	FWARN_BAGS_GREYS_ONE_NOPRICE = "У вас 1 серый предмет. Продайте его торговцу.",
 	FWARN_BAGS_FULL = "Сумки заполнены",
 	FWARN_BAGS_GREYS_FMT = "Серых предметов у вас: %d (на %s). Продайте их торговцу.",
 	FWARN_BAGS_GREYS_NOPRICE_FMT = "Серых предметов у вас: %d. Продайте их торговцу.",

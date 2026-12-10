@@ -5878,6 +5878,9 @@ ns._mhLocales.enUS = {
 	-- 8 Nov 2026, WoW Forever: bags almost full, low mana/health before a fight (ForeverWarnings.lua), and the
 	-- missing-buff button's switch (ForeverBuffs.lua). The big messages must stay short (one line, huge font).
 	FWARN_BAGS_LOW_FMT = "Only %d free bag slots left",
+	FWARN_BAGS_LOW_ONE = "Only 1 free bag slot left",
+	FWARN_BAGS_GREYS_ONE_FMT = "You have 1 grey item (worth %s): sell it at a vendor.",
+	FWARN_BAGS_GREYS_ONE_NOPRICE = "You have 1 grey item: sell it at a vendor.",
 	FWARN_BAGS_FULL = "Your bags are full",
 	FWARN_BAGS_GREYS_FMT = "You have %d grey items (worth %s): sell them at a vendor.",
 	FWARN_BAGS_GREYS_NOPRICE_FMT = "You have %d grey items: sell them at a vendor.",

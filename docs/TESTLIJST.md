@@ -42,6 +42,14 @@ spel gezien. Niet gereleased.
 - [ ] **Forever-overzicht, tab "Wat is wat" → "Raids en de raid lock":** de tekst zegt nu "Alle raids resetten één keer per week op een vaste
   tijd: Europa op woensdag om 5:00 CET, …" (ook Noord-Amerika, Korea en Taiwan). De zin "Blizzard noemt geen dag" is weg.
 
+## 10 dec (tassen-melding: enkelvoud en punt) — FOREVER, chat (`/reload`; punt BG)
+
+Rob: *"Je hebt één grijze spullen, samen 73. Dat loopt niet."* Buiten het spel gecontroleerd. NIET in het spel gezien.
+- [ ] **Bijna volle tassen, met 1 grijs ding in je tas:** in chat "Nog maar 2 plekken vrij in je tassen. Je hebt 1 grijs
+  ding (waarde …): verkoop het bij een handelaar." (met een punt tussen de twee zinnen).
+- [ ] **Met 2 of meer grijze dingen:** "… Je hebt 3 grijze spullen (samen …): verkoop ze bij een handelaar."
+- [ ] **Nog maar 1 plek vrij:** de grote melding en de chat zeggen "Nog maar 1 plek vrij in je tassen".
+
 ## 10 dec (Writ-tekst in "Wat is wat" en het weekoverzicht) — FOREVER (`/reload`; punt W2)
 
 WR (9 dec) miste deze plekken. Buiten het spel gecontroleerd. NIET in het spel gezien. Niet gereleased.

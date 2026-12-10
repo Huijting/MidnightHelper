@@ -115,15 +115,25 @@ local bagState = { low = false, full = false, pending = nil, lastFree = nil, las
 
 local function BagMessage(free)
 	local s = Settings()
-	local big = free == 0 and ns:L("FWARN_BAGS_FULL") or ns:L("FWARN_BAGS_LOW_FMT"):format(free)
+	-- 10 Dec 2026 (Rob, nlNL: "Je hebt één grijze spullen, samen 73. Dat loopt niet."): a singular for 1 free slot
+	-- and 1 grey item, and ". " between the two sentences (the big alert shows the first one alone, without a period).
+	local big = free == 0 and ns:L("FWARN_BAGS_FULL")
+		or free == 1 and ns:L("FWARN_BAGS_LOW_ONE")
+		or ns:L("FWARN_BAGS_LOW_FMT"):format(free)
 	if ns.FireAccessibleAlert then
 		ns.FireAccessibleAlert(big, false, 6) -- 6 s instead of 2 (Rob: "die was heel snel weg")
 	end
 	local line = big
 	local n, copper = Greys()
 	if n > 0 then
-		line = line .. " " .. (copper > 0 and ns:L("FWARN_BAGS_GREYS_FMT"):format(n, Money(copper))
-			or ns:L("FWARN_BAGS_GREYS_NOPRICE_FMT"):format(n))
+		local greys
+		if n == 1 then
+			greys = copper > 0 and ns:L("FWARN_BAGS_GREYS_ONE_FMT"):format(Money(copper)) or ns:L("FWARN_BAGS_GREYS_ONE_NOPRICE")
+		else
+			greys = copper > 0 and ns:L("FWARN_BAGS_GREYS_FMT"):format(n, Money(copper))
+				or ns:L("FWARN_BAGS_GREYS_NOPRICE_FMT"):format(n)
+		end
+		line = line .. ". " .. greys
 	end
 	print(PREFIX .. line .. " |cff888888" .. ns:L("FWARN_BAGS_OFF_HINT") .. "|r")
 	bagState.lastWhy = ("warned at %d free (limit %d)"):format(free, s.bagsAt)

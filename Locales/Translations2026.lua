@@ -22342,6 +22342,9 @@ if ns._mhLocales and ns._mhLocales.itIT then fill("itIT", {
 -- translation, not native-checked. No itIT: Forever has no Italian client.
 if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 	FWARN_BAGS_LOW_FMT = "Noch %d freie Taschenplätze",
+	FWARN_BAGS_LOW_ONE = "Noch 1 freier Taschenplatz",
+	FWARN_BAGS_GREYS_ONE_FMT = "Du hast 1 grauen Gegenstand (Wert %s): verkauf ihn bei einem Händler.",
+	FWARN_BAGS_GREYS_ONE_NOPRICE = "Du hast 1 grauen Gegenstand: verkauf ihn bei einem Händler.",
 	FWARN_BAGS_FULL = "Taschen sind voll",
 	FWARN_BAGS_GREYS_FMT = "Du hast %d graue Gegenstände (Wert %s): verkauf sie bei einem Händler.",
 	FWARN_BAGS_GREYS_NOPRICE_FMT = "Du hast %d graue Gegenstände: verkauf sie bei einem Händler.",
@@ -22636,6 +22639,9 @@ if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 }) end
 if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 	FWARN_BAGS_LOW_FMT = "Sacs : %d places libres",
+	FWARN_BAGS_LOW_ONE = "Sacs : 1 place libre",
+	FWARN_BAGS_GREYS_ONE_FMT = "Tu as 1 objet gris (valeur %s) : vends-le à un marchand.",
+	FWARN_BAGS_GREYS_ONE_NOPRICE = "Tu as 1 objet gris : vends-le à un marchand.",
 	FWARN_BAGS_FULL = "Sacs pleins",
 	FWARN_BAGS_GREYS_FMT = "Tu as %d objets gris (valeur %s) : vends-les à un marchand.",
 	FWARN_BAGS_GREYS_NOPRICE_FMT = "Tu as %d objets gris : vends-les à un marchand.",
@@ -22930,6 +22936,9 @@ if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 }) end
 if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 	FWARN_BAGS_LOW_FMT = "Bolsas: %d espacios libres",
+	FWARN_BAGS_LOW_ONE = "Bolsas: 1 espacio libre",
+	FWARN_BAGS_GREYS_ONE_FMT = "Tienes 1 objeto gris (vale %s): véndelo a un vendedor.",
+	FWARN_BAGS_GREYS_ONE_NOPRICE = "Tienes 1 objeto gris: véndelo a un vendedor.",
 	FWARN_BAGS_FULL = "Bolsas llenas",
 	FWARN_BAGS_GREYS_FMT = "Tienes %d objetos grises (valen %s): véndelos a un vendedor.",
 	FWARN_BAGS_GREYS_NOPRICE_FMT = "Tienes %d objetos grises: véndelos a un vendedor.",
@@ -23224,6 +23233,9 @@ if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 }) end
 if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 	FWARN_BAGS_LOW_FMT = "Bolsas: %d espaços livres",
+	FWARN_BAGS_LOW_ONE = "Bolsas: 1 espaço livre",
+	FWARN_BAGS_GREYS_ONE_FMT = "Você tem 1 item cinza (vale %s): venda-o a um vendedor.",
+	FWARN_BAGS_GREYS_ONE_NOPRICE = "Você tem 1 item cinza: venda-o a um vendedor.",
 	FWARN_BAGS_FULL = "Bolsas cheias",
 	FWARN_BAGS_GREYS_FMT = "Você tem %d itens cinza (valem %s): venda-os a um vendedor.",
 	FWARN_BAGS_GREYS_NOPRICE_FMT = "Você tem %d itens cinza: venda-os a um vendedor.",

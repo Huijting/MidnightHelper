@@ -17,6 +17,22 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 10 dec (Bouwchat 10-12) — de stand
 
+BG. 🎒 **Forever tassen-melding: enkelvoud en punt — GEBOUWD, wacht op test, NIET gereleased** (Rob, nlNL: *"Je hebt één
+   grijze spullen, samen 73. Dat loopt niet."*; Sparring 10-12, onder de vaste ja voor bevestigde fouten).
+   - Oorzaak (GEMETEN, Sparring + zelf gelezen): `ForeverWarnings.lua` BagMessage plakte LOW_FMT + " " + GREYS_FMT
+     ("tassen Je"); geen enkelvoud voor 1 plek of 1 grijs ding.
+   - Gebouwd: ". " tussen de zinnen in de code (niet in LOW_FMT, want de grote melding toont die zin los, zonder punt);
+     nieuwe keys `FWARN_BAGS_LOW_ONE`, `FWARN_BAGS_GREYS_ONE_FMT`, `FWARN_BAGS_GREYS_ONE_NOPRICE` in enUS, nlNL, ruRU en
+     Translations2026 de/fr/es/pt (esMX krijgt esES; itIT valt terug op Engels, geen Forever-itIT-client). Vertalingen van
+     ons. Test: luac -p OK, check_drift alleen de 3 oude keys, lint 0 HARD ([1] 0 ontbrekende keys). `locale_probe` niet gedraaid. NIET in
+     het spel gezien.
+   - Dekkingscontrole, ALLEEN GEMELD (scratch plural_sweep; positieve controle FWARN_BAGS_LOW_FMT gevonden): 116 enUS-keys
+     met "%d <meervoud>", 34 daarvan in een Forever*-module. Echte "1 …s"-kandidaten o.a. FBAG_SELL_DONE_FMT ("sold %d grey
+     items"), FBAGUP_EMPTY_FMT, FRANK_DONE_FMT / FRANK_HOME_FMT / FRANK_OFFER_FMT ("%d buttons"), FQDB_TURNIN_MORE_FMT,
+     FTRAIN_ALL_CONFIRM_FMT, FCHARS_SEEN_DAYS_FMT ("1 days ago"), FENCH_DONOW_FMT, FGATHER_ROUTE_*. Keys met _MANY
+     (FDONOW_WEAP_MANY_FMT, FTALENT_NEXT_MANY_FMT, FOV_TRAINER_MANY_FMT) hebben AFGELEID al een enkelvoud-broer. Niet
+     per key nagekeken of de code n=1 al apart afvangt.
+
 W2. 🛠️ **Writ-tekst: de plekken die WR (4febff6) miste — GEBOUWD, wacht op test, NIET gereleased** (Sparring 10-12 vond
    `FWIW_WRITS_B` met "once a day" en 75/125/200; onder de vaste ja voor bevestigde fouten; Rob keek "Wat is wat":
    *"De quiven, de witte tekst en de reed dag: als die allemaal in 'wat is wat' staan, staan ze goed."*).
