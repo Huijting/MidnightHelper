@@ -1536,6 +1536,11 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		end
 		return
 	end
+	-- /mh pet (10 Dec 2026, Forever): first the pet line in Do this now and why, plus the teach-spell measurement
+	-- (ForeverPet.lua). No return: the older /mh pet below (the Growl autocast probe) still prints after it.
+	if msg == "pet" and ns.ForeverPetSlash then
+		ns.ForeverPetSlash()
+	end
 	-- /mh block potion (10 Dec 2026, Forever): which potion/bandage/healthstone each fixed place holds and would get, and why.
 	if msg == "block potion" then
 		if ns.KeyBlockSwapSlash then

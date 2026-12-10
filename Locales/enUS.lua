@@ -8210,6 +8210,9 @@ ns._mhLocales.enUS = {
 	FPROFG_COMP_SKILL_NOT = "You do not have the scroll spell yet.",
 	FDONOW_COMP_USE_FMT = "You carry %d untranslated scroll(s): use %s on it (%s tab of your spellbook).",
 	FDONOW_COMP_LEARN_FMT = "You carry %d untranslated scroll(s): learn %s at your mage trainer to read it.",
+	-- 10 Dec 2026 (ForeverPet.lua): pet name, pet level, " (xp/next XP)" or "", free points, the client's
+	-- TRAINING_POINTS_LABEL, the client's name of Beast Training.
+	FDONOW_PET_FMT = "%s, level %d%s: %d %s free. Spend them with %s.",
 	FPROFG_TOOL_FMT = "Tool: %s.",
 	FPROFG_TOOL_NONE = "No tool needed.",
 	FPROFG_TOOL_NONE_FIXED = "No fixed tool.",

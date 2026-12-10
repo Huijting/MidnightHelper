@@ -774,6 +774,7 @@ for k, v in pairs({
 	FPROFG_COMP_SKILL_NOT = "Tu n'as pas encore le sort des parchemins.",
 	FDONOW_COMP_USE_FMT = "Tu portes %d parchemin(s) non traduit(s) : utilise %s dessus (onglet %s de ton grimoire).",
 	FDONOW_COMP_LEARN_FMT = "Tu portes %d parchemin(s) non traduit(s) : apprends %s auprès de ton maître des mages pour le lire.",
+	FDONOW_PET_FMT = "%s, niveau %d%s : %d %s libres. Dépense-les avec %s.",
 	-- 19 Nov 2026: a buff that runs out soon. Our own translation.
 	MBUFF_TXT_EXPIRING = "BIENTÔT FINI",
 	MBUFF_TXT_EXPIRING_SAY = "%s se termine bientôt.",

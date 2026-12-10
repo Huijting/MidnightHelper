@@ -784,6 +784,7 @@ for k, v in pairs({
 	FPROFG_COMP_SKILL_NOT = "Du hast den Schriftrollen-Zauber noch nicht.",
 	FDONOW_COMP_USE_FMT = "Du trägst %d unübersetzte Schriftrolle(n): Benutze %s darauf (Reiter %s deines Zauberbuchs).",
 	FDONOW_COMP_LEARN_FMT = "Du trägst %d unübersetzte Schriftrolle(n): Lerne %s bei deinem Magierlehrer, um sie zu lesen.",
+	FDONOW_PET_FMT = "%s, Stufe %d%s: %d %s frei. Gib sie mit %s aus.",
 	-- 19 Nov 2026: a buff that runs out soon. Our own translation.
 	MBUFF_TXT_EXPIRING = "LÄUFT AB",
 	MBUFF_TXT_EXPIRING_SAY = "%s läuft bald ab.",

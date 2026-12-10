@@ -242,6 +242,8 @@ Modules\ForeverKeyExtras.lua
 # by tools/forever_zonelevels.py from Blizzard's AreaTable.
 Modules\ForeverZoneLevelData.lua
 Modules\ForeverZoneTip.lua
+# Hunter pet: free training points in Do this now + /mh pet (Rob via Sparring 10-12, 10 Dec 2026).
+Modules\ForeverPet.lua
 # "Do this now / All caught up / Coming up" (Rob, 12 Nov 2026, via sparring: "Venster 'Doe dit nu'").
 Modules\ForeverDoNow.lua
 # New overview, rough style A (Rob, 17 Nov 2026, via sparring: "eerst een ruwe versie van A om te bekijken"). /mh overview

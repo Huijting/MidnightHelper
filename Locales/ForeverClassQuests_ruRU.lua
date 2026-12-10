@@ -788,6 +788,7 @@ for k, v in pairs({
 	FPROFG_COMP_SKILL_NOT = "У вас пока нет заклинания для свитков.",
 	FDONOW_COMP_USE_FMT = "У вас %d непереведенных свитков: примените %s (вкладка %s книги заклинаний).",
 	FDONOW_COMP_LEARN_FMT = "У вас %d непереведенных свитков: изучите %s у наставника магов, чтобы прочитать.",
+	FDONOW_PET_FMT = "%s, уровень %d%s: свободно %d (%s). Потратьте их через %s.",
 	-- 19 Nov 2026: a buff that runs out soon. Our own translation.
 	MBUFF_TXT_EXPIRING = "СКОРО КОНЕЦ",
 	MBUFF_TXT_EXPIRING_SAY = "%s скоро закончится.",

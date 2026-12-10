@@ -35,6 +35,16 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 10 dec (pet in "Doe dit nu", stap 1) — FOREVER, Hunter (⚠️ HERSTART het spel: nieuw bestand)
+
+Rob: *"Het ontwerp voor Pussy hier wil ik ook graag in 5.18.5 hebben."* Stap 1 van 2. Buiten het spel gecontroleerd
+(syntax, lint). NIET in het spel gezien. Niet gereleased.
+- [ ] **Heeft je pet vrije trainingspunten** (bijvoorbeeld net een level omhoog): in "Doe dit nu" staat
+  "Poesie, level N (xp/xp XP): P Training Points vrij. Besteed ze met Beast Training."
+- [ ] **Geen vrije punten:** die regel staat er niet.
+- [ ] **`/mh pet`** (met je pet erbij): stuur een screenshot van de chat. Belangrijk: de regel "teach spells: … IsSpellKnown
+  yes for …". Dat getal bepaalt hoe stap 2 ("Nieuw: Claw rang 3") gebouwd wordt. Doe daarna een `/reload`.
+
 ## 10 dec (wear-icoon) — FOREVER, "Doe dit nu" (⚠️ HERSTART het spel, niet alleen `/reload`: er is een nieuw plaatje)
 
 Jouw gekozen icoon 1.2 (borstplaat met groene pijl). Buiten het spel gecontroleerd (syntax, lint). NIET in het spel
@@ -84,8 +94,11 @@ spel gezien. Niet gereleased.
 
 ## 10 dec (tassen-melding: enkelvoud en punt) — FOREVER, chat (`/reload`; punt BG)
 
-Rob: *"Je hebt één grijze spullen, samen 73. Dat loopt niet."* Buiten het spel gecontroleerd. NIET in het spel gezien.
-- [ ] **Bijna volle tassen, met 1 grijs ding in je tas:** in chat "Nog maar 2 plekken vrij in je tassen. Je hebt 1 grijs
+Rob: *"Je hebt één grijze spullen, samen 73. Dat loopt niet."* Buiten het spel gecontroleerd.
+✅ **BG GETEST 10 dec** (Rob via Sparring 10-12, screenshot nlNL zonder tekst: "Nog maar 2 plekken vrij in je tassen. Je
+hebt 1 grijs ding (waarde 1 zilver 46 koper): verkoop het bij een handelaar."): punt tussen de zinnen en het enkelvoud
+"grijs ding" zijn goed. Van PL (enkelvoud overal) is alleen dit voorbeeld gezien; de rest hieronder blijft open.
+- [x] **Bijna volle tassen, met 1 grijs ding in je tas:** in chat "Nog maar 2 plekken vrij in je tassen. Je hebt 1 grijs
   ding (waarde …): verkoop het bij een handelaar." (met een punt tussen de twee zinnen).
 - [ ] **Met 2 of meer grijze dingen:** "… Je hebt 3 grijze spullen (samen …): verkoop ze bij een handelaar."
 - [ ] **Nog maar 1 plek vrij:** de grote melding en de chat zeggen "Nog maar 1 plek vrij in je tassen".

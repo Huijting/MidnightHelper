@@ -507,6 +507,15 @@ function Collect()
 		item(out.now[#out.now], "ranks")
 		out.actions.ranks = true
 	end
+	-- 10 Dec 2026 (Rob: "Het ontwerp voor Pussy hier wil ik ook graag in 5.18.5 hebben"): your hunter pet has free training
+	-- points → spend them with Beast Training (ForeverPet.lua, step 1). A to-do: free points are something to do now.
+	if ns.ForeverPetLine then
+		local okP, petLine = pcall(ns.ForeverPetLine)
+		if okP and type(petLine) == "string" then
+			out.now[#out.now + 1] = petLine
+			item(petLine, "pet", nil, nil, { 5149 })
+		end
+	end
 	-- Class quest that unlocks something (16 Nov 2026, ForeverClassQuests.lua): a to-do, with the arrow button.
 	-- A low-priority one (mage Study, 18 Nov 2026, Rob: "lager zetten") is a tip instead: after every to-do, and it does
 	-- not open the window by itself.

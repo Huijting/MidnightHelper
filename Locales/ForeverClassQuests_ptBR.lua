@@ -1486,6 +1486,7 @@ for k, v in pairs({
 	FPROFG_COMP_SKILL_NOT = "Você ainda não tem o feitiço dos pergaminhos.",
 	FDONOW_COMP_USE_FMT = "Você carrega %d pergaminho(s) não traduzido(s): use %s nele (aba %s do seu grimório).",
 	FDONOW_COMP_LEARN_FMT = "Você carrega %d pergaminho(s) não traduzido(s): aprenda %s com o seu instrutor de magos para lê-lo.",
+	FDONOW_PET_FMT = "%s, nível %d%s: %d %s livres. Gaste-os com %s.",
 	-- 19 Nov 2026: a buff that runs out soon. Our own translation.
 	MBUFF_TXT_EXPIRING = "ACABANDO",
 	MBUFF_TXT_EXPIRING_SAY = "%s acaba em breve.",

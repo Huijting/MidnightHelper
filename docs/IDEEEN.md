@@ -26,6 +26,10 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever hunter-pet in "Doe dit nu" (wens van Rob, 10 dec) — ✅ JA (Rob via Sparring 10-12: *"Het ontwerp voor Pussy hier wil ik ook graag in 5.18.5 hebben."*) · STAP 1 GEBOUWD 10 dec, wacht op test
+- Stap 1: regel bij vrije trainingspunten + `/mh pet`-meting. Stap 2 ("Nieuw: Claw rang 3"): na Robs `/mh pet`-screenshot.
+  TESTLIJST "10 dec (pet in Doe dit nu, stap 1)". Ontwerp: NEXT_SESSION blok 🐾.
+
 ### Forever toetsenblok: altijd de beste potion op Ctrl-Z, op = één stap lager (vraag van Rob, 10 dec) — ✅ JA (via Sparring 10-12) · GEBOUWD 10 dec, wacht op test
 - Rob, Hunter 15, 12x4-blok: *"Ik wil dat automatisch hebben: dat op het moment dat er een betere is, die erin komt. Als
   die op is, dat we dan één stap lager doen, enzovoort. Kan dat?"* Ook voor mana potion, healthstone en bandage.

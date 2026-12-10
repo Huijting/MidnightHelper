@@ -52,7 +52,17 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      (GEMETEN). Code: `ns.FOREVER_WEAR_ICON` (ForeverWear.lua); overzicht `SetWearIcon` (ForeverOverview.lua, vóór SetGo):
      "Wear it" wordt een vierkant icoon 24 px met de tekst in de tooltip, grijs + FWEAR_COMBAT in een gevecht; tassen
      houden hun woord. Klein venster: icoon vóór "[Wear it]" in dezelfde link. TESTLIJST "10 dec (wear-icoon)".
-   - **PET-REGEL in "Do this now": nog te bouwen** (ontwerp 🐾 hieronder, met /mh pet-diagnose en IsSpellKnown-meting).
+   - **PET-REGEL in "Do this now": STAP 1 GEBOUWD 10 dec, wacht op test (HERSTART: nieuw bestand).** Nieuw
+     `Modules/ForeverPet.lua` (alleen Camelot.toc, na ForeverZoneTip): `ns.ForeverPetLine()` = to-do (kind "pet") in
+     ForeverDoNow Collect, alleen bij vrije trainingspunten: "<naam>, level N (xp/next XP): P <TRAINING_POINTS_LABEL> vrij.
+     Besteed ze met <Beast Training>" (label en spellnaam uit de client; 5149 en TRAINING_POINTS_LABEL GEMETEN in Forever
+     71346). Key FDONOW_PET_FMT in enUS, nlNL, ForeverClassQuests_de/fr/es/pt/ru (vertalingen van ons). `/mh pet`: in
+     Forever eerst ForeverPetSlash (beslissing + reden + de meting IsSpellKnown/IsPlayerSpell over de 155 teach-spells van
+     SkillLineAbility SkillLine=261, opgeslagen in `ns.db.foreverPetProbe`), daarna de oude Growl-autocast-probe (geen
+     return ertussen). AFGELEID/niet gemeten: of GetPetExperience en C_PetInfo.GetPetTrainingPoints in Forever antwoorden
+     (pcall; /mh pet zegt het). **STAP 2 = "Nieuw: <ability> rang R (pet-trainer | temmen)"**: pas bouwen na Robs /mh
+     pet-screenshot; data (teach-spell → pet-spell → level, TP-kosten, familie) moet nog gegenereerd worden.
+     BG (tassen-melding) GETEST 10 dec, zie TESTLIJST.
 
 ✅ **GEBOUWD 10 dec (Bouwchat 10-12 (2)), Ctrl-Z GETEST door Rob (goed; "op → één lager" niet gezien), NIET gereleased;
    mee in 5.18.5 alleen op Robs zin.** ⚠️ De regel is de LIJST, niet wie het item neerzette: een potion uit dezelfde lijst

@@ -6027,6 +6027,7 @@ ns._mhLocales.nlNL = {
 	FPROFG_COMP_SKILL_NOT = "Je hebt de scroll-spell nog niet.",
 	FDONOW_COMP_USE_FMT = "Je hebt %d onvertaalde scroll(s): gebruik %s erop (tab %s van je spellboek).",
 	FDONOW_COMP_LEARN_FMT = "Je hebt %d onvertaalde scroll(s): leer %s bij je mage-trainer om hem te lezen.",
+	FDONOW_PET_FMT = "%s, level %d%s: %d %s vrij. Besteed ze met %s.",
 	FPROFG_TOOL_FMT = "Gereedschap: %s.",
 	FPROFG_TOOL_NONE = "Geen gereedschap nodig.",
 	FPROFG_TOOL_NONE_FIXED = "Geen vast gereedschap.",
