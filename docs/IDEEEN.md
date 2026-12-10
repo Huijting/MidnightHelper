@@ -26,9 +26,25 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Forever hunter-pet in "Doe dit nu" (wens van Rob, 10 dec) — ✅ JA (Rob via Sparring 10-12: *"Het ontwerp voor Pussy hier wil ik ook graag in 5.18.5 hebben."*) · STAP 1 GEBOUWD 10 dec, wacht op test
-- Stap 1: regel bij vrije trainingspunten + `/mh pet`-meting. Stap 2 ("Nieuw: Claw rang 3"): na Robs `/mh pet`-screenshot.
-  TESTLIJST "10 dec (pet in Doe dit nu, stap 1)". Ontwerp: NEXT_SESSION blok 🐾.
+### Forever trainer: waarschuw voor geldtekort bij de volgende 2-3 trainerbezoeken + riding-spaargeld (idee van Rob uit Polestar, 10 dec) — Idee, Rob beslist nog wanneer
+- Rob via Sparring 10-12, letterlijk: *"Wat ik zie, en dat is van Polestar, staat bij Class Training level 16: … Maar hij
+  waarschuwt al wel dat ik geld tekort ga komen voor level 18, 20, 22, en dan adviseert hij om goud apart te zetten, zo
+  meteen voor riding en dergelijke. Is dat een idee voor ons om dat erin te bouwen?"*
+- Polestar toont: "Not enough left for Level 18: … short", "NEXT VISITS: Level 18 (4 spells) / 20 (8) / 22 (2)" met
+  kosten, en een vinkje "Set aside for riding: Riding at 40 (90g): … left after visit, … to go". Polestar is GPL: alleen
+  het idee, geen tekst of data.
+- Wat MH al heeft (GEMETEN, grep 10 dec): ForeverTrainer.lua toont geld nu, kosten nu en tekort nu (FTRAIN_SHORT_FMT,
+  r.485) en het eerstvolgende level (r.nextLevel, r.294/519). ForeverDoNow.lua "Coming up" rekent al met
+  `ns.ForeverTrainerCompute(level + 3)`, dus kosten van latere levels zijn uit te rekenen. De spaartip voor riding
+  vanaf level 30 staat al in ForeverDoNow (100 goud, of 90 bij Honored; onzeker, staat zo in de tekst).
+- Wat ontbreekt (AFGELEID): de kosten van de volgende 2-3 bezoeken bij elkaar, en die samen met het riding-spaargeld
+  ("na dit bezoek hou je … over, nog … te gaan").
+- Voor wie: N. Spel: F. Werk: klein-middel (AFGELEID).
+
+### Forever hunter-pet in "Doe dit nu" (wens van Rob, 10 dec) — ✅ JA (Rob via Sparring 10-12: *"Het ontwerp voor Pussy hier wil ik ook graag in 5.18.5 hebben."*) · STAP 1 + 2 GEBOUWD 10 dec (79f7e81), wacht op test
+- Stap 1: regel bij vrije trainingspunten + `/mh pet`-meting. Stap 2: "Teach now: …" alleen als het zeker is, anders de
+  volgende stap (pet trainer op pet-level N, temmen); ook Robs fout "besteed ze" bij een leeg venster, en geen
+  "Alles leren" onder Beast Training. TESTLIJST "10 dec (pet in Doe dit nu, stap 2)". Ontwerp: NEXT_SESSION blok 🐾.
 
 ### Forever toetsenblok: altijd de beste potion op Ctrl-Z, op = één stap lager (vraag van Rob, 10 dec) — ✅ JA (via Sparring 10-12) · GEBOUWD 10 dec, wacht op test
 - Rob, Hunter 15, 12x4-blok: *"Ik wil dat automatisch hebben: dat op het moment dat er een betere is, die erin komt. Als

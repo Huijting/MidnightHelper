@@ -144,6 +144,11 @@ Wowhead Forever gaf voor twee nummers een andere naam dan wij. Buiten het spel g
 ## 9 dec (na de trainer: ook spells die niet op het toetsenblok passen) — FOREVER, Hunter (`/reload`; punt LS)
 
 Rob via Sparring: *"we gaan voor b"*. Buiten het spel getest (7 controles, 0 fouten). NIET in het spel gezien.
+📸 **10 dec, Hunter 16 (Robs screenshot via Sparring 10-12): blokvraag op 16 gezien, listed-deel niet te testen op 16.**
+Het venster zei "Nieuw voor je toetsenblok: Immolation Trap -> Shift 2, Mongoose Bite -> Shift C" [Zet neer] [Later]: de
+vraag van het toetsenblok werkt. Beide spells horen dus wél op het blok (de regel hieronder dacht dat Immolation Trap
+er niet op stond). Op 16 kwam geen spell die niet op het blok past; de drie regels hieronder blijven open tot een
+level waar dat wel gebeurt. "Alles leren" onder de Hunter Trainer: hoort daar, goed (Rob).
 - [ ] **Hunter 16 bij de trainer, leer Immolation Trap (staat niet op het blok):** het venstertje "You just learned"
   komt, met "Immolation Trap: new, not on a bar yet" en de knoppen "On my bar / Not now / Never". Een spell die wél op
   het blok hoort, krijgt nog steeds de vraag van het toetsenblok, niet deze lijst.

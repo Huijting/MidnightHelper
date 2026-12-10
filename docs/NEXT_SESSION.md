@@ -41,6 +41,9 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      ForeverClassQuests_de/fr/es/pt/ru (vertalingen van ons; "Tierausbilder" e.d. uit FCITY_SUB_PETTRAINER).
      FDONOW_PET_FMT is weg. Offline getest met nep-client (7 gevallen, Robs stand); syntax OK, lint 0 HARD.
      NIET in het spel gezien.
+   - Daarna (Sparring 10-12): LS in TESTLIJST bijgewerkt (blokvraag op 16 gezien, listed-deel niet te testen op 16);
+     nieuw idee in IDEEEN.md "Forever trainer: geldtekort volgende 2-3 bezoeken + riding-spaargeld" (Polestar-idee,
+     Rob beslist nog wanneer; NIET bouwen).
 
 🟢 **VOOR DE OPVOLGER VAN BOUWCHAT 10-12 (2) — EERST LEZEN.** Gebouwd en gepusht vandaag (laatste 5afbceb + deze
    handoff): dode pet (fb9f05f, goedgekeurd op vertrouwen), beste potion Ctrl-Z (538c6a9, GETEST goed), wear-icoon
