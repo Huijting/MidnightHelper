@@ -29,8 +29,9 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 ---
 
 ## 10 dec 2026 — RELEASE 5.18.5 (Forever: upgrade-venster, pet in Do this now, beste potion op de toets)
-- Tag + commit:   v5.18.5 / d78bb47, run 48647368649
-- Status:         getagd
+- Tag + commit:   v5.18.5 / d78bb47, run 48647368649 groen
+- Status:         staat op CurseForge (GEMETEN, CF-API 10 dec): 10202562 MidnightHelper-v5.18.5.zip (12.0.7-12.1.7),
+                  10202582 MidnightHelper-v5.18.5-forever.zip (1.60.1), beide status 4 (goedgekeurd), release
 - Mag op de site: ja zodra "staat op CurseForge" (Rob via Sparring 10-12, letterlijk: "ok release"). Nieuws:
                   `docs/CURSEFORGE_5.18.5.md` (= `RELEASE_NOTES.md`). Cijferstrook: versie 5.18.5, datum 10 dec 2026.
                   Herstart nodig in Forever (nieuwe bestanden ForeverPet.lua, ForeverPetData.lua, het wear-icoon).
@@ -42,8 +43,8 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 10 dec 2026 — Forever: upgrade-venster als er betere gear in je tas valt
 - Tag + commit:   v5.18.5 / 939c933 (+ 4be0833 onderkant)
-- Status:         getagd
-- Mag op de site: ja zodra 5.18.5 "staat op CurseForge" (zie de release-regel)
+- Status:         staat op CurseForge
+- Mag op de site: ja (Rob: "ok release")
 - Speler ziet:    valt er gear in je tas die beter is dan wat je draagt, dan komt een venster met het item, de winst groot
                   en groen, een groot icoon om het aan te trekken en "Not this one". Kiezen in de instellingen: Window /
                   Notice / Off. Alleen in Forever; Midnight houdt de korte melding.
@@ -53,8 +54,8 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 10 dec 2026 — Forever Hunter: je pet in "Do this now"
 - Tag + commit:   v5.18.5 / 79f7e81 (+ 4f877b3)
-- Status:         getagd
-- Mag op de site: ja zodra 5.18.5 "staat op CurseForge" (zie de release-regel)
+- Status:         staat op CurseForge
+- Mag op de site: ja (Rob: "ok release")
 - Speler ziet:    met vrije training points zegt "Do this now" wat je pet NU kan leren met Beast Training, of anders de
                   volgende stap (op welk pet-level de pet trainer iets nieuws heeft, of welk dier je tamt). Geen knop
                   "Train all" meer onder het Beast Training-venster.

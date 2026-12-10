@@ -50,9 +50,10 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    UNIT_PET_*, UNIT_SPELLCAST_* (player), PLAYER_REGEN_*, UNIT_PET/UNIT_HEALTH, UI_ERROR_MESSAGE, PLAYER_ENTERING_WORLD —
    gewone events (lint [23]: bestaan). Syntax OK, lint 0 HARD. NIET in het spel gezien.
 
-🚀 **5.18.5 GETAGD 10 dec (Bouwchat 10-12 (4)).** Rob via Sparring 10-12, letterlijk: *"ok release"* (na zijn
-   /reload-check). Gather-seed 131 plekken op 5 kaarten. Tag-commit en run: zie SITE_SEIN (release-regel). Daarna mag de
-   RAIDGIDS beginnen (blok bovenaan; Sparring start de opvolger).
+🚀 **5.18.5 STAAT OP CURSEFORGE 10 dec (Bouwchat 10-12 (4)).** Rob via Sparring 10-12, letterlijk: *"ok release"* (na
+   zijn /reload-check). Tag v5.18.5 op d78bb47, run 48647368649 groen; CF-API: 10202562 (Midnight) + 10202582 (Forever),
+   status 4. Gather-seed 131 plekken op 5 kaarten. CURSEFORGE_DESCRIPTION.md bijgewerkt (eaf50ad): Rob plakt hem zelf.
+   Nu mag de RAIDGIDS beginnen (blok bovenaan; Sparring start de opvolger).
 
 📦 **RELEASE 5.18.5 VOORBEREID 10 dec (Bouwchat 10-12 (4)), NIET GETAGD.** Toc's (beide) 5.18.5, Changelog.lua +
    CHANGELOG_5185_1.._5 (enUS), `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.18.5.md`, CHANGELOG.md, SITE_SEIN (2 regels,
