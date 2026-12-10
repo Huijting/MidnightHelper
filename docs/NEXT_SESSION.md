@@ -36,6 +36,8 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    Namen: baas- en raidnaam uit de client of per taal GEMETEN (DB2 DungeonEncounter per locale via gamedata, zoals
    stap 1); niets met de hand vertalen. Teksten nlNL + de/fr/es/pt/it/ru via mh-writer; daarna `check_drift`.
    Per stap: syntax, lint, mh-sweep-vergelijking "gebouwde tekst = B-tekst".
+   ✅ **Besloten (Sparring 10-12, 10 dec):** label = "Assumption:" / nlNL "Aanname:" (Robs woord "aannames"). De
+   OPVOLGER bouwt, na de tag van 5.18.5, te beginnen met stap 0 + Onyxia. Sparring start die opvolger.
 
 ✅ **PET-REGEL STAP 2 GEBOUWD 10 dec (Bouwchat 10-12 (3)), wacht op test (HERSTART: nieuw bestand), NIET gereleased,
    mee in 5.18.5 alleen op Robs zin.** Ook Robs nieuwe fout (Sparring 10-12, vaste ja): "Besteed ze met Beast
