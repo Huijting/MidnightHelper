@@ -441,7 +441,7 @@ local function Apply(quiet)
 	end
 	if okA then
 		why = ("on: profile %s, %d spells (%s)"):format(ProfileName(), n, sig)
-		print(PREFIX .. ns:L("FCLICK_DONE_FMT"):format(n))
+		print(PREFIX .. ns:LN("FCLICK_DONE_FMT", n, n))
 	else
 		why = ("profile %s made, but not switched on: %s"):format(ProfileName(), tostring(errA))
 		print(PREFIX .. ns:L("FCLICK_MADE_FMT"):format(ProfileName()))

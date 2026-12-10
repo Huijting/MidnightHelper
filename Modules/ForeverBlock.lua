@@ -2038,7 +2038,7 @@ function ns.ForeverMacroClean(say, shared)
 			after = (g1 or 0) + (c1 or 0), names = names }
 	end
 	if say then
-		print(p .. ns:L("FBLOCK_MCLEAN_DONE_FMT"):format(gone, table.concat(names, ", ")))
+		print(p .. ns:LN("FBLOCK_MCLEAN_DONE_FMT", gone, gone, table.concat(names, ", ")))
 	end
 	return gone
 end

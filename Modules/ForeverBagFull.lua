@@ -958,7 +958,7 @@ function ns.ForeverBagUpgradeGo(e)
 		return
 	end
 	if old.used > 0 or e.bag == old.bag then
-		print(PREFIX .. ns:L("FBAGUP_EMPTY_FMT"):format(old.link or "?", old.used))
+		print(PREFIX .. ns:LN("FBAGUP_EMPTY_FMT", old.used, old.link or "?", old.used))
 		return
 	end
 	watch = { kind = "equip", at = GetTime() }
@@ -1011,7 +1011,7 @@ if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and
 			end
 			local small = SmallestBag()
 			if small and BAG_SLOTS[id] > small.slots then
-				tooltip:AddLine(ns:L("FBAGUP_TIP_MORE_FMT"):format(BAG_SLOTS[id] - small.slots, small.link or "?",
+				tooltip:AddLine(ns:LN("FBAGUP_TIP_MORE_FMT", BAG_SLOTS[id] - small.slots, BAG_SLOTS[id] - small.slots, small.link or "?",
 					small.slots), 0.5, 1, 0.5, true)
 				tooltip:Show()
 			end
@@ -1070,7 +1070,7 @@ local function SellJunk()
 		end
 	end
 	if sold > 0 and not Settings().sellBlocked then
-		print(PREFIX .. ns:L("FBAG_SELL_DONE_FMT"):format(sold, Money(copper)))
+		print(PREFIX .. ns:LN("FBAG_SELL_DONE_FMT", sold, sold, Money(copper)))
 	end
 	C_Timer.After(0.8, UpdateSellButton) -- display only
 end

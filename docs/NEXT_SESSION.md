@@ -17,6 +17,26 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 10 dec (Bouwchat 10-12) — de stand
 
+PL. 🔢 **Forever: enkelvoud voor de hele soort "%d <meervoud>" — GEBOUWD, wacht op test, NIET gereleased, mag mee in
+   5.18.5** (Sparring 10-12: *"repareer de hele soort, niet alleen de tassen"*; onder de vaste ja).
+   - Per key GEMETEN in de code (scratch plural_sites, elke aanroep met 3 regels ervoor), van de 31 resterende keys:
+     **al afgevangen** (eigen tekst voor 1): FCHARS_SEEN_DAYS (days==1 → YDAY), FDONOW_WEAP_MANY, FENCH_DONOW,
+     FOV_TRAINER_MANY, FQDB_TURNIN_MORE, FRARE_LOOT, FTALENT_NEXT_MANY (free>1). **Kan geen 1 zijn of is goed Engels**:
+     FDUNG_ONLY_MINE (NEAR = 2, ForeverDungeons.lua:267), FWEEK_RAID ("1 of 10 bosses" klopt), FCQ_SALVE_TIP (data
+     uses = 10), FBAGUP_PUT/SWAP (tasgrootte; AFGELEID nooit 1), FHOWTO_EARLY_ORDER_AOE (min; AFGELEID ≥ 2), FCQ_AREAS
+     (data; AFGELEID ≥ 2). **Gerepareerd (17)**: FBAGUP_EMPTY, FBAGUP_TIP_MORE, FBAG_SELL_DONE, FBLOCK_MCLEAN_DONE,
+     FCHARS_TOTAL_COUNT, FCLICK_DONE, FGATHER_ROUTE_START, FGATHER_ROUTE_FEW, FPROF_COUNT, FRANK_DONE, FRANK_HOME,
+     FRANK_OFFER, FTRAIN_ALL_CONFIRM, FTRAIN_METERS, FTRAIN_YARDS, FVEND_COUNT, FWARN_BAGS_AT (alle `_FMT`).
+   - Gebouwd: één helper `ns:LN(key, n, ...)` in `Locales/Locale.lua` (n == 1 → `<key>_ONE` als die bestaat, zelfde
+     argumenten); 20 aanroepen in 14 modules omgezet; `<key>_ONE` in enUS, nlNL, ruRU en Translations2026 de/fr/es/pt (4
+     nieuwe fill-blokken onderaan; esMX krijgt esES; geen itIT, geen Forever-client). Vertalingen van ons.
+   - Test: scratch plural_check: 119 `_ONE`-waarden, 0 met andere placeholders dan hun meervoud, alle 17 in 7 talen;
+     grep: geen oude `ns:L("<key>"):format` meer voor de 17; luac -p 19 bestanden OK; check_drift alleen de 3 oude keys.
+     NIET in het spel gezien.
+   - **Midnight (retail), alleen geteld:** 80 enUS-keys met "%d <meervoud>" die alleen in niet-Forever-modules staan
+     (o.a. ACCOUNT_WEEKLY_*_FMT, CHARPANEL_ENCH_FMT, CLICK_BLIZZ_DONE_FMT, DEATH_RECAP_TOP_FMT). Niet nagekeken welke al
+     een enkelvoud hebben; niet gerepareerd. Met `ns:LN` is dat later per key één regel code + `_ONE`-teksten.
+
 BG. 🎒 **Forever tassen-melding: enkelvoud en punt — GEBOUWD, wacht op test, NIET gereleased** (Rob, nlNL: *"Je hebt één
    grijze spullen, samen 73. Dat loopt niet."*; Sparring 10-12, onder de vaste ja voor bevestigde fouten).
    - Oorzaak (GEMETEN, Sparring + zelf gelezen): `ForeverWarnings.lua` BagMessage plakte LOW_FMT + " " + GREYS_FMT

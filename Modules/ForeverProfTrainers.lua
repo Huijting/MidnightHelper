@@ -218,7 +218,7 @@ Fill = function()
 	if ns.ForeverProfTrainerList then
 		list, need, posOk = ns.ForeverProfTrainerList(selected)
 	end
-	f.head:SetText(ns:L("FPROF_COUNT_FMT"):format(profName, #list))
+	f.head:SetText(ns:LN("FPROF_COUNT_FMT", #list, profName, #list))
 	local sub
 	if not mine[selected] then
 		sub = ns:L("FPROF_NEW")

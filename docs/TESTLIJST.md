@@ -49,6 +49,10 @@ Rob: *"Je hebt één grijze spullen, samen 73. Dat loopt niet."* Buiten het spel
   ding (waarde …): verkoop het bij een handelaar." (met een punt tussen de twee zinnen).
 - [ ] **Met 2 of meer grijze dingen:** "… Je hebt 3 grijze spullen (samen …): verkoop ze bij een handelaar."
 - [ ] **Nog maar 1 plek vrij:** de grote melding en de chat zeggen "Nog maar 1 plek vrij in je tassen".
+- [ ] **Enkelvoud overal in Forever (punt PL, nieuw 10 dec):** waar MH "1" zegt, staat geen meervoud meer. Makkelijk te
+  zien: (a) verkoop 1 grijs ding met MH's verkoopknop: "1 grijs item verkocht voor …"; (b) staat er 1 knop met een oude
+  rank op je balk: "1 knop op je balken gebruikt nog de oude rank."; (c) bij de trainer met 1 nieuwe spell, knop "alles
+  leren" twee keer: "Klik nog eens: 1 spell, …".
 
 ## 10 dec (Writ-tekst in "Wat is wat" en het weekoverzicht) — FOREVER (`/reload`; punt W2)
 

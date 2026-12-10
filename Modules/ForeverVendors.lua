@@ -438,7 +438,7 @@ Fill = function()
 	end
 	local list, posOk = List(selected)
 	local what = CatName(selected)
-	f.head:SetText(ns:L("FVEND_COUNT_FMT"):format(what, #list))
+	f.head:SetText(ns:LN("FVEND_COUNT_FMT", #list, what, #list))
 	local sub = ns:L((selected.svc and ("FCITY_SUB_" .. selected.svc:upper())) or (selected.kind and "FVEND_SUB_GOODS")
 		or "FVEND_SUB_TOOL")
 	if not posOk then

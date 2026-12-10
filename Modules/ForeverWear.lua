@@ -164,7 +164,7 @@ local function BagLine(e)
 	end
 	local s = ns:L("FBAGUP_SWAP_FMT"):format(e.link or e.name or "?", e.slots or 0, e.old.link or "?", e.old.slots or 0)
 	if (e.old.used or 0) > 0 then
-		s = s .. " " .. ns:L("FBAGUP_EMPTY_FMT"):format(e.old.link or "?", e.old.used)
+		s = s .. " " .. ns:LN("FBAGUP_EMPTY_FMT", e.old.used, e.old.link or "?", e.old.used)
 	end
 	return s, "FBAGUP_BTN_SWAP"
 end

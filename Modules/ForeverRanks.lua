@@ -273,7 +273,7 @@ local function Report(done, failed, reason)
 	elseif reason == "cursor" then
 		print(PREFIX .. ns:L("FRANK_CURSOR"))
 	else
-		print(PREFIX .. ns:L("FRANK_DONE_FMT"):format(done) .. (failed > 0 and (" " .. ns:L("FRANK_FAILED_FMT"):format(failed)) or ""))
+		print(PREFIX .. ns:LN("FRANK_DONE_FMT", done, done) .. (failed > 0 and (" " .. ns:L("FRANK_FAILED_FMT"):format(failed)) or ""))
 	end
 end
 
@@ -465,7 +465,7 @@ function ns.ForeverRankSentence()
 	if #rows > WHICH_MAX then
 		which = which .. "; " .. ns:L("FRANK_HOME_MORE_FMT"):format(#rows - WHICH_MAX)
 	end
-	return ns:L("FRANK_HOME_FMT"):format(#list) .. " " .. ns:L("FRANK_HOME_WHICH_FMT"):format(which)
+	return ns:LN("FRANK_HOME_FMT", #list, #list) .. " " .. ns:L("FRANK_HOME_WHICH_FMT"):format(which)
 end
 
 function ns.ForeverRankFixAll()
@@ -504,7 +504,7 @@ local function AfterLearn()
 			key = table.concat(key, ",")
 			if not said[key] then
 				said[key] = true
-				print(PREFIX .. ns:L("FRANK_OFFER_FMT"):format(#list))
+				print(PREFIX .. ns:LN("FRANK_OFFER_FMT", #list, #list))
 			end
 		end
 	end

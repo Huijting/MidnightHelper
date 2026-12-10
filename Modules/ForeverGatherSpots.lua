@@ -939,9 +939,9 @@ function ns.ForeverGatherRouteStart(kind)
 	end
 	Point(map, s)
 	ROUTE.why = ("started on map %d, %d spots"):format(map, ROUTE.count)
-	print(P .. ns:L("FGATHER_ROUTE_START_FMT"):format(ROUTE.count))
+	print(P .. ns:LN("FGATHER_ROUTE_START_FMT", ROUTE.count, ROUTE.count))
 	if ROUTE.count < FEW then
-		print(P .. ns:L("FGATHER_ROUTE_FEW_FMT"):format(ROUTE.count))
+		print(P .. ns:LN("FGATHER_ROUTE_FEW_FMT", ROUTE.count, ROUTE.count))
 	end
 	return true
 end

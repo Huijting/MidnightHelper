@@ -1357,9 +1357,10 @@ end
 --- Rob, 7 Nov 2026: "wil je hem op meters zetten trouwens").
 local function Distance(yards)
 	if ns.GetNativeArrowMeters and ns.GetNativeArrowMeters() then
-		return ns:L("FTRAIN_METERS_FMT"):format(math.floor(yards * 0.9144 + 0.5))
+		local m = math.floor(yards * 0.9144 + 0.5)
+		return ns:LN("FTRAIN_METERS_FMT", m, m)
 	end
-	return ns:L("FTRAIN_YARDS_FMT"):format(yards)
+	return ns:LN("FTRAIN_YARDS_FMT", yards, yards)
 end
 
 -- The source names as the player reads them ("HandyNotes" is an addon's name and stays).

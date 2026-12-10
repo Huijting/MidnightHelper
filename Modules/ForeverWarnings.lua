@@ -540,7 +540,7 @@ function ns.ForeverBagsSlash(arg)
 	elseif n then
 		s.bagsAt = math.max(0, math.min(10, math.floor(n)))
 		bagState.low, bagState.full = false, false
-		print(PREFIX .. ns:L("FWARN_BAGS_AT_FMT"):format(s.bagsAt))
+		print(PREFIX .. ns:LN("FWARN_BAGS_AT_FMT", s.bagsAt, s.bagsAt))
 		return
 	end
 	local free, read = FreeSlots()

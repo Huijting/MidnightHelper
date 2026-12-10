@@ -172,7 +172,7 @@ local function Refresh()
 		btn:SetText(ns:L("FTRAIN_ALL_BUSY"))
 	elseif btn.armed and #p.rows > 0 then
 		-- 30 Nov 2026: waiting for the second click (see Start)
-		btn:SetText(ns:L("FTRAIN_ALL_CONFIRM_FMT"):format(#p.rows, Money(p.cost)))
+		btn:SetText(ns:LN("FTRAIN_ALL_CONFIRM_FMT", #p.rows, #p.rows, Money(p.cost)))
 	elseif #p.rows > 0 then
 		btn:SetText(ns:L("FTRAIN_ALL_FMT"):format(#p.rows, Money(p.cost)))
 	else

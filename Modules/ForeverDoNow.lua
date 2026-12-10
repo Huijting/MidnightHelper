@@ -503,7 +503,7 @@ function Collect()
 	end
 	local nRank = ns.ForeverRankCount and ns.ForeverRankCount() or 0
 	if nRank > 0 then
-		out.now[#out.now + 1] = (ns.ForeverRankSentence and ns.ForeverRankSentence()) or ns:L("FRANK_HOME_FMT"):format(nRank)
+		out.now[#out.now + 1] = (ns.ForeverRankSentence and ns.ForeverRankSentence()) or ns:LN("FRANK_HOME_FMT", nRank, nRank)
 		item(out.now[#out.now], "ranks")
 		out.actions.ranks = true
 	end
