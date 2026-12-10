@@ -17,6 +17,17 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 10 dec (Bouwchat 10-12) — de stand
 
+✅ **GEBOUWD 10 dec (Bouwchat 10-12 (2)), wacht op test, NIET gereleased:** de Forever-knop zit NIET in MissingBuff.lua
+   maar in `ForeverBuffs.lua` (`ns.GetMissingBuffs` geeft in Forever meteen `ns.GetForeverMissingBuffs`); daar zat
+   hetzelfde gat. Nu: `ns.ForeverPetDeadWhy()` onthoudt per character (`ns.db.foreverPetDead[guid]`) dat de pet dood is,
+   uit (a) UnitIsDead("pet") bij UNIT_PET/UNIT_HEALTH/PLAYER_ENTERING_WORLD, (b) COMBAT_LOG UNIT_DIED met de laatst geziene
+   pet-GUID, (c) UI_ERROR_MESSAGE gelijk aan `PETTAME_DEAD` / `ERR_PET_SPELL_DEAD` / `SPELL_FAILED_CUSTOM_ERROR_63`
+   (GEMETEN in GlobalStrings Forever 71346: "Your pet is dead. Use Revive Pet" / "Your pet is dead."). Een levende pet
+   wist het. Geen pet + onthouden dood → Revive Pet. De secure knop wisselt via ns.UpdateMissingBuff (bestaand: alleen
+   buiten combat). Diagnose: `/mh buffs`, regel "pet: … remembered dead: … -> button …". Syntax OK; NIET in het spel
+   gezien. Midnight (retail): zelfde vorm in MissingBuff.lua:388-396; of een dode retail-pet als unit blijft is NIET
+   gemeten — alleen gemeld, niet aangeraakt. TESTLIJST "10 dec (dode pet)".
+
 🔴 **EERST — bevestigde fout, mag mee in 5.18.5 (Sparring 10-12, vaste ja): Forever pet-knop zegt Call Pet bij een DODE
    pet.** Rob letterlijk (Hunter 15): *"Dan krijg ik keurig het icoontje: geen pet bij je, call pet, maar die is
    hartstikke dood. Ik kan blijven drukken wat ik wil. Het enige wat hij doet, is fluiten, en ik krijg hem niet terug."*

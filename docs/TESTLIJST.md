@@ -35,6 +35,17 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 10 dec (dode pet) — FOREVER, Hunter: de knop "pet ontbreekt" (`/reload`)
+
+Rob: *"geen pet bij je, call pet, maar die is hartstikke dood"*. Buiten het spel gecontroleerd (syntax). NIET in het spel
+gezien. Niet gereleased.
+- [ ] **Laat je pet sterven** (of hij is al dood): de MH-knop toont het icoon van **Revive Pet** met de tekst "REVIVE PET",
+  niet meer Call Pet. Klik erop (buiten een gevecht): je pet komt terug en de knop verdwijnt.
+- [ ] **Had je al op Call Pet gedrukt** en zag je de rode tekst "Your pet is dead. Use Revive Pet": de knop wisselt dan
+  meteen naar Revive Pet.
+- [ ] **`/mh buffs`**: de regel "pet:" zegt "remembered dead: …" en "button Revive Pet". Stuur een screenshot als het
+  anders is.
+
 ## 10 dec (raid-tekst noemt de resetdag) — FOREVER: "Wat is wat" → Raids en de raid lock (`/reload`; punt RR)
 
 Blizzard noemde op 9 dec de vaste resetdag per regio. Buiten het spel gecontroleerd (syntax, lint, drift). NIET in het

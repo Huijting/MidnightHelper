@@ -126,6 +126,88 @@ local function Last()
 	return ns.db.foreverBuffLast
 end
 
+--- 10 Dec 2026 (Rob, Hunter 15: "geen pet bij je, call pet, maar die is hartstikke dood ... Het enige wat hij doet, is
+--- fluiten"). In Forever a dead hunter pet stops being a unit (UnitExists("pet") false, AFGELEID from his screenshot), so
+--- "no pet" looked like "pet dismissed" and the button offered Call Pet. The death is remembered per character (it lasts
+--- through a logout too) from three signs: the pet seen dead, the pet's GUID dying in the combat log, or the game's red
+--- error after Call Pet (PETTAME_DEAD "Your pet is dead. Use Revive Pet" / ERR_PET_SPELL_DEAD "Your pet is dead.",
+--- GEMETEN in GlobalStrings of Forever build 71346). A living pet clears it. @return the reason, or nil when not dead.
+local PET_DEAD_ERRORS = { "PETTAME_DEAD", "ERR_PET_SPELL_DEAD", "SPELL_FAILED_CUSTOM_ERROR_63" }
+local lastPetGUID
+local function PetDeadStore()
+	if not ns.db then
+		return nil
+	end
+	local me = UnitGUID and UnitGUID("player")
+	if not me then
+		return nil
+	end
+	ns.db.foreverPetDead = ns.db.foreverPetDead or {}
+	return ns.db.foreverPetDead, me
+end
+function ns.ForeverPetDeadWhy()
+	local store, me = PetDeadStore()
+	return store and store[me] or nil
+end
+local function SetPetDead(why)
+	local store, me = PetDeadStore()
+	if not store or store[me] == why then
+		return
+	end
+	store[me] = why
+	if ns.UpdateMissingBuff then
+		pcall(ns.UpdateMissingBuff)
+	end
+end
+local function LookAtPet()
+	if not (UnitExists and UnitExists("pet")) then
+		return
+	end
+	local g = UnitGUID and UnitGUID("pet")
+	if g and not (issecretvalue and issecretvalue(g)) then
+		lastPetGUID = g
+	end
+	if UnitIsDead and UnitIsDead("pet") then
+		SetPetDead("seen dead")
+	else
+		SetPetDead(nil) -- alive again (Revive Pet worked, or a new pet)
+	end
+end
+local petEv = CreateFrame("Frame")
+pcall(petEv.RegisterUnitEvent, petEv, "UNIT_PET", "player")
+pcall(petEv.RegisterUnitEvent, petEv, "UNIT_HEALTH", "pet")
+pcall(petEv.RegisterEvent, petEv, "UI_ERROR_MESSAGE")
+pcall(petEv.RegisterEvent, petEv, "COMBAT_LOG_EVENT_UNFILTERED")
+pcall(petEv.RegisterEvent, petEv, "PLAYER_ENTERING_WORLD")
+petEv:SetScript("OnEvent", function(_, event, a1, a2)
+	if select(2, UnitClass("player")) ~= "HUNTER" then
+		return
+	end
+	if event == "UI_ERROR_MESSAGE" then
+		if type(a2) ~= "string" or (issecretvalue and issecretvalue(a2)) then
+			return
+		end
+		for _, k in ipairs(PET_DEAD_ERRORS) do
+			if _G[k] and a2 == _G[k] then
+				SetPetDead("game said: " .. a2)
+				return
+			end
+		end
+		return
+	end
+	if event == "COMBAT_LOG_EVENT_UNFILTERED" then
+		if not (lastPetGUID and CombatLogGetCurrentEventInfo) then
+			return
+		end
+		local _, sub, _, _, _, _, _, destGUID = CombatLogGetCurrentEventInfo()
+		if sub == "UNIT_DIED" and destGUID == lastPetGUID then
+			SetPetDead("died (combat log)")
+		end
+		return
+	end
+	LookAtPet()
+end)
+
 --- The name to cast from a choice: the last one cast (if still known), else the first one known.
 --- Second value (12 Nov 2026, for the tooltip that explains the pick): "last" or "first".
 local function PickChoice(list, key)
@@ -658,7 +740,11 @@ function ns.GetForeverMissingBuffs()
 		local hasPet = UnitExists("pet")
 		local dead = hasPet and UnitIsDead("pet")
 		if token == "HUNTER" and BestRank("Call Pet") then
-			if not hasPet then
+			-- 10 Dec 2026 (Rob, Hunter 15): a dead pet VANISHES as a unit in Forever, so "no pet" offered Call Pet, which
+			-- only whistles. MH remembers the death (ns.ForeverPetDeadWhy) and offers Revive Pet until the pet lives again.
+			if not hasPet and ns.ForeverPetDeadWhy() and BestRank("Revive Pet") then
+				Entry(out, BestRank("Revive Pet"), "MBUFF_TXT_PET_DEAD", true)
+			elseif not hasPet then
 				Entry(out, BestRank("Call Pet"), "MBUFF_TXT_PET", true)
 			elseif dead and BestRank("Revive Pet") then
 				Entry(out, BestRank("Revive Pet"), "MBUFF_TXT_PET_DEAD", true)
@@ -818,7 +904,12 @@ function ns.ForeverBuffsSlash(arg)
 			", id " .. tostring(BestRank(name)) .. ")") or "",
 			pick and (pick == "last" and " [cast last]" or " [none cast yet: first one known]") or ""))
 	end
-	print(("  pet: %s"):format(UnitExists("pet") and (UnitIsDead("pet") and "dead" or "out") or "none"))
+	-- 10 Dec 2026: and whether MH remembers a dead pet (then the button offers Revive Pet, not Call Pet), and why.
+	local deadWhy = ns.ForeverPetDeadWhy()
+	print(("  pet: %s; remembered dead: %s -> button %s"):format(
+		UnitExists("pet") and (UnitIsDead("pet") and "dead" or "out") or "none", tostring(deadWhy or "no"),
+		(UnitExists("pet") and not UnitIsDead("pet")) and "none (pet is out)"
+			or ((deadWhy or UnitExists("pet")) and "Revive Pet" or "Call Pet")))
 	-- Weapon items (16 Nov 2026): per hand the weapon type, whether something is on it, and the decision.
 	local level = UnitLevel and UnitLevel("player") or 1
 	local api = (C_Item and C_Item.GetWeaponEnchantInfo) and "C_Item.GetWeaponEnchantInfo"

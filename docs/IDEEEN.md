@@ -26,6 +26,15 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever toetsenblok: altijd de beste potion op Ctrl-Z, op = één stap lager (vraag van Rob, 10 dec) — ✅ JA (via Sparring 10-12) · in aanbouw
+- Rob, Hunter 15, 12x4-blok: *"Ik wil dat automatisch hebben: dat op het moment dat er een betere is, die erin komt. Als
+  die op is, dat we dan één stap lager doen, enzovoort. Kan dat?"* Ook voor mana potion, healthstone en bandage.
+- Mee in 5.18.5 alleen als Rob dat zegt bij zijn go. Details: NEXT_SESSION, blok "🧪 TWEEDE".
+
+### Forever pet-knop: Revive Pet bij een dode pet (fout van Rob, 10 dec) — ✅ JA (vaste ja bevestigde fouten) · GEBOUWD 10 dec, wacht op test
+- Rob, Hunter 15: *"Dan krijg ik keurig het icoontje: geen pet bij je, call pet, maar die is hartstikke dood."*
+- Gebouwd: MH onthoudt dat de pet dood is en de knop zegt Revive Pet. TESTLIJST "10 dec (dode pet)".
+
 ### Forever class-quest-kaartje: "kwijt of mislukt? haal een nieuwe" (vraag van Rob, 8 dec) — ✅ JA (via Sparring) · GEBOUWD 8 dec, wacht op test
 - Rob, Horde Shaman bij Call of Water stap 7 (Water Sapta gedronken, gevecht verloren, sapta en geest weg): *"Ik moet echt
   wel terug maar dit vertellen wij volgens mij niet in het kaartje. Misschien is het wel handig dat we dat wel gaan doen,
