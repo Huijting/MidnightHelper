@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      LOCALAPPDATA: ${{ runner.temp }}/appdata
+      LOCALAPPDATA: /tmp/mh-appdata  # not runner.temp: the runner context does not exist in job-level env
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
@@ -33,7 +33,7 @@ jobs:
       - name: DB2 cache (wago CSVs per build never change)
         uses: actions/cache@v4
         with:
-          path: ${{ runner.temp }}/appdata/MidnightHelper/gamedata_cache/db2
+          path: /tmp/mh-appdata/MidnightHelper/gamedata_cache/db2
           key: wago-db2-${{ github.run_id }}
           restore-keys: wago-db2-
       - name: Run C1 + C2 and write the log
