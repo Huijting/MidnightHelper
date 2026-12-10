@@ -15,6 +15,18 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    noodknoppen) blijven `mh-research` (Opus). Geef helpers alleen de bestanden/regels die ze nodig hebben, nooit
    "lees alles".
 
+## ▶▶▶ 10 dec (Bouwchat 10-12) — de stand
+
+RR. 🗓️ **Forever raid-tekst `FWIW_RAIDS_B` noemt nu de resetdag — GEBOUWD, wacht op test, NIET gereleased** (Sparring
+   10-12: *"begin met 3 (FWIW_RAIDS_B)"*; geen letterlijke Rob-ja, valt onder de vaste ja voor bevestigde fouten;
+   aanleiding REGIE.md + CONTENT_WATCH [2026-12-10]). GEMETEN, zelf gelezen via Exa: Blizzard "World of Warcraft:
+   Forever Raids Now Live!" (news.blizzard.com artikel 24320506, 9 dec), tabel "Raid Reset Timing": *"All raids in each
+   region reset at the same time weekly."* NA/LatAm dinsdag 7:00 PST, Europa woensdag 5:00 CET, Korea donderdag 8:00
+   KST, Taiwan donderdag 7:00 CST (alle vier GEMETEN). Gebouwd: de zin "Blizzard has not named the day" eruit, de vier
+   resettijden erin, "open" → "opened" (9 dec is voorbij). 8 bestanden: enUS, nlNL, ForeverClassQuests_deDE/esES/esMX/
+   frFR/ptBR/ruRU (de/es/fr/pt/ru door ons vertaald; deDE schrijft MEZ i.p.v. CET). Test: luac -p op de 8 bestanden OK,
+   lint 0 HARD, check_drift alleen de 3 oude keys (geen FWIW). NIET getest: het spel.
+
 ## ▶▶▶ 9 dec (Bouwchat 09-12) — de stand
 
 LS. 📋 **Forever: met het toetsenblok aan vraagt de lijst na de trainer ook naar de "listed"-spells — GEBOUWD, wacht op

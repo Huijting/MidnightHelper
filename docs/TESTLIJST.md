@@ -35,6 +35,13 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 10 dec (raid-tekst noemt de resetdag) — FOREVER: "Wat is wat" → Raids en de raid lock (`/reload`; punt RR)
+
+Blizzard noemde op 9 dec de vaste resetdag per regio. Buiten het spel gecontroleerd (syntax, lint, drift). NIET in het
+spel gezien. Niet gereleased.
+- [ ] **Forever-overzicht, tab "Wat is wat" → "Raids en de raid lock":** de tekst zegt nu "Alle raids resetten één keer per week op een vaste
+  tijd: Europa op woensdag om 5:00 CET, …" (ook Noord-Amerika, Korea en Taiwan). De zin "Blizzard noemt geen dag" is weg.
+
 ## 9 dec (na de trainer: ook spells die niet op het toetsenblok passen) — FOREVER, Hunter (`/reload`; punt LS)
 
 Rob via Sparring: *"we gaan voor b"*. Buiten het spel getest (7 controles, 0 fouten). NIET in het spel gezien.
