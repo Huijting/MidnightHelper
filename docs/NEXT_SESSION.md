@@ -34,7 +34,14 @@ NA. 🤖 **Nachtcontrole zonder Claude, via GitHub Actions — PROEF, draait naa
      limiet op een gedeelde runner). Lokale proefrun `--dry`: C1 0 / C2 0 nakijken, blinde vlek 7, npc-regels 795.
    - `.github` in de CurseForge-zip? GELEZEN (niet met een proefpakket gemeten): `tools/package.ps1:23` zet `.github` in
      `$excludeDirs` (robocopy /XD).
-   - Run-id's van de kapotte en de eerste echte run: zie hieronder zodra ze er zijn.
+   - GEMETEN op GitHub: **expres-kapotte run 48527710633** (`break_network`, alle verkeer naar een dode proxy): C1 en C2
+     allebei "NIET GEDRAAID" met de reden (Connection refused), en tóch gepusht. **Eerste echte run 48527844891** (3 min
+     35 s): C1 0 / C2 0 nakijken, controles OK, builds live 12.1.7 (71401) / ptr 12.1.7 (71238) / forever 1.60.1
+     (71346), blinde vlek 7, npc-regels 795. Eerste nachtelijke run: 11 dec 02:37 UTC.
+   - Waarschuwing van GitHub (niet erg, nakijken): actions/checkout@v4, setup-python@v5 en cache@v4 draaien op Node 20,
+     dat afgeschaft wordt; ze worden nu op Node 24 gedwongen. Bij een volgende ronde de versies ophogen.
+   - Eerste fout bij het bouwen: `runner.temp` mag niet in de job-env (GitHub weigerde de workflow); vaste map
+     `/tmp/mh-appdata` (57f7d67).
 
 T5. 🧪 **Robs testuitslagen 10 dec (voor 5.18.5)** — via Sparring 10-12, letterlijk: *"De Control 3-tooltip kan ik niet
    zien, want mijn shaman is nog niet zo hoog genoeg. De paalnaamketen, die verdwijnt inderdaad, dus dat is goed. De Water
