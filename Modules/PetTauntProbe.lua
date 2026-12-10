@@ -87,7 +87,9 @@ local PET_TAUNTS = {
 --- Each has many rank ids in Forever (SpellName wowf 71139: Growl 17 rows, Torment 20, Suffering 12), and which id
 --- the pet bar reports per rank is not measured. So on Forever the pet bar is ALSO matched by name: the client's own
 --- name of these three ids (any language). On retail nothing changes.
---- NOT MEASURED on Forever: whether GetPetActionInfo returns the autocast flag there (Rob: `/mh pet` with a pet out).
+--- GEMETEN on Forever (10 Dec 2026, Rob's `/mh pet`, Hunter 15, cat): GetPetActionInfo returns the autocast flag
+--- ("Growl in slot 5, autocast reads true … the reminder is buildable"); the pet bar reports Growl as 14916 and Cower as
+--- 1742 (rank ids, so the name match below is needed).
 local FOREVER_TAUNT_IDS = { 2649, 3716, 17735 }
 
 local function SpellNameOf(id)

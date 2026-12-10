@@ -495,7 +495,9 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Lijst met bronnen: `C:\Users\RobHu\Tools\verhuizing\beginnersvragen-forever-2026-12-01.md`. Stand per lijst:
   NEXT_SESSION "WACHTRIJ beginnersvragen". Gedaan 1 dec: Hunter (tekst), F1 Priest Fear Ward, F2 Warlock Ritual of
   Summoning, F3 Mage-teleports (Portal Trainer).
-- Keuzes voor Rob (niet gebouwd): Growl-waarschuwing ook in Forever; welkomstkaart "5 dingen".
+- Keuzes voor Rob: Growl-waarschuwing ook in Forever en welkomstkaart "5 dingen" — allebei GEBOUWD (rechtgezet 10 dec,
+  GEMETEN in de code: PetTauntProbe.lua r.82-93 en r.384-386 voor Forever; NewChoices.lua r.117 "5 things to know").
+  Rob's `/mh pet` 10 dec: in Forever geeft de pet-balk de autocast-vlag van Growl (GEMETEN).
 - Spel: F. Voor wie: N (AFGELEID).
 
 ### Forever Warlock: welke demon, en waar leer je demon-spells (vraag van Rob, 1 dec) — ✅ JA (vaste ja), GEBOUWD 1 dec, wacht op test

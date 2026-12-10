@@ -41,6 +41,12 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      ForeverClassQuests_de/fr/es/pt/ru (vertalingen van ons; "Tierausbilder" e.d. uit FCITY_SUB_PETTRAINER).
      FDONOW_PET_FMT is weg. Offline getest met nep-client (7 gevallen, Robs stand); syntax OK, lint 0 HARD.
      NIET in het spel gezien.
+   - ✅ **GETEST 10 dec (Robs screenshots, nlNL):** tip-regel klopt, met "Nu niets aan te leren". `/mh pet`:
+     IsSpellKnown(petSpell, true) = ja voor Cower 1, GS 2, Growl 2, NA 2 → pet-meting werkt in Forever (GEMETEN); de
+     venster-weg is reserve en niet gezien. Nog open: geen "Alles leren" onder Beast Training, en de klus op pet-level 18.
+     Bijvangst GEMETEN: GetPetActionInfo geeft in Forever de autocast-vlag (Growl slot 5, id 14916; Cower 1742) →
+     PetTauntProbe-commentaar en IDEEEN ("Growl-waarschuwing … niet gebouwd" klopte niet) rechtgezet. `/mh pet` noemt
+     "Beast Training: true" nu alleen nog met een trainer-venster open (zei het eerst ook zonder venster).
    - Daarna (Sparring 10-12): LS in TESTLIJST bijgewerkt (blokvraag op 16 gezien, listed-deel niet te testen op 16);
      nieuw idee in IDEEEN.md "Forever trainer: geldtekort volgende 2-3 bezoeken + riding-spaargeld" (Polestar-idee,
      Rob beslist nog wanneer; NIET bouwen).

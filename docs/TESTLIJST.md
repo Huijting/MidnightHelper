@@ -38,16 +38,22 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 ## 10 dec (pet in "Doe dit nu", stap 2) — FOREVER, Hunter (⚠️ HERSTART het spel: nieuw bestand)
 
 Jouw melding: "Besteed ze met Beast Training" terwijl er niks te trainen viel. Nu zegt MH wat er echt kan, of wat de
-volgende stap is. Buiten het spel getest met jouw stand (pet level 15, 52 punten). NIET in het spel gezien.
-- [ ] **Nu, met Poessie (level 15):** in "Doe dit nu" bij de tips (niet als klus): "Poessie, level 15 (…): 52 Training
+volgende stap is. Buiten het spel getest met jouw stand (pet level 15, 52 punten).
+✅ **10 dec GEZIEN door Rob (screenshots, nlNL, via Sparring 10-12):** "Poessie, level 15 (27/3600 XP): 52 Training Points
+vrij. Nu niets aan te leren. Op pet-level 18 bij de pet trainer: Great Stamina (Rank 3), Natural Armor (Rank 3). Tem een
+dier dat het kent, voor: Cower (Rank 2)." `/mh pet`: IsSpellKnown(petSpell, true) zegt ja voor Cower 1, Great Stamina 2,
+Growl 2, Natural Armor 2 — de pet-meting werkt in Forever (GEMETEN). Daardoor stond "Nu niets aan te leren" er al zonder
+het Beast Training-venster; de weg via het venster is niet gezien en nu alleen een reserve.
+- [x] **Nu, met Poessie (level 15):** in "Doe dit nu" bij de tips (niet als klus): "Poessie, level 15 (…): 52 Training
   Points free. At pet level 18, at the pet trainer: Great Stamina (Rank 3), Natural Armor (Rank 3). Tame a beast that
   knows it for: Cower (Rank 2)." Géén "Spend them with Beast Training" meer.
-- [ ] **Open één keer Beast Training en sluit het weer.** Daarna staat er ook "Nothing to teach now." in die regel.
+- [x] ~~**Open één keer Beast Training en sluit het weer.** Daarna staat er ook "Nothing to teach now." in die regel.~~
+  Vervalt: "Nu niets aan te leren" stond er al (zie hierboven).
 - [ ] **Geen knop "Alles leren"** meer onder het Beast Training-venster. Bij een gewone class trainer staat hij er nog wel.
 - [ ] **Als Poessie level 18 is** en jij nog niet bij de pet trainer was: de regel wordt een klus: "New at the pet trainer:
   Great Stamina (Rank 3), Natural Armor (Rank 3)."
-- [ ] **`/mh pet`**: stuur een screenshot van de chat. Belangrijk: de regels "family: …", "teach now: …" en
-  "IsSpellKnown(petSpell, true) yes for: …".
+- [x] **`/mh pet`**: stuur een screenshot van de chat. Belangrijk: de regels "family: …", "teach now: …" en
+  "IsSpellKnown(petSpell, true) yes for: …". (Gezien 10 dec.)
 
 ## 10 dec (pet in "Doe dit nu", stap 1) — FOREVER, Hunter (⚠️ HERSTART het spel: nieuw bestand)
 

@@ -456,8 +456,14 @@ function ns.ForeverPetSlash()
 		end
 		print(p .. "IsSpellKnown(petSpell, true) yes for: " .. (#pk > 0 and table.concat(pk, ", ") or "none"))
 	end
-	local bo, bwhy = ns.ForeverBeastTrainingOpen()
-	print(p .. ("trainer window counts as Beast Training: %s (%s)"):format(tostring(bo), bwhy))
+	-- Only meaningful with a trainer window open (Rob's /mh pet 10 Dec said "true (no npc …)" with no window at all).
+	local tf = _G.ClassTrainerFrame
+	if tf and tf.IsShown and tf:IsShown() then
+		local bo, bwhy = ns.ForeverBeastTrainingOpen()
+		print(p .. ("trainer window counts as Beast Training: %s (%s)"):format(tostring(bo), bwhy))
+	else
+		print(p .. "trainer window: none open (open Beast Training and type /mh pet again to see how it is told apart)")
+	end
 	-- The measurement: which teach spells does the client call known?
 	local known, player, named = {}, {}, 0
 	for _, id in ipairs(TEACH) do
