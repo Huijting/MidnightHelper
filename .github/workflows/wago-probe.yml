@@ -1,0 +1,22 @@
+# One-off measurement (10 Dec 2026, Sparring 10-12): can a GitHub runner reach wago.tools and Gethe's wow-ui-source?
+# Only started by hand (workflow_dispatch). Remove once the nightly-check trial is decided.
+name: wago probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: wago builds list
+        run: curl -sS -o builds.json -w "HTTP %{http_code}, %{size_download} bytes, %{time_total}s\n" -A "Mozilla/5.0" https://wago.tools/api/builds
+      - name: wago db2 csv (SpellName, latest forever build)
+        run: |
+          B=$(python3 -c "import json;d=json.load(open('builds.json'));print(d['wowf'][0]['version'])")
+          echo "forever build: $B"
+          curl -sS -o spell.csv -w "HTTP %{http_code}, %{size_download} bytes, %{time_total}s\n" -A "Mozilla/5.0" "https://wago.tools/db2/SpellName/csv?build=$B"
+          head -c 200 spell.csv
+      - name: wowhead tooltip (npc 11517, forever)
+        run: curl -sS -w "\nHTTP %{http_code}\n" -A "Mozilla/5.0" https://nether.wowhead.com/forever/tooltip/npc/11517 | head -c 300
