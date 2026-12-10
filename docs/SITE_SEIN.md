@@ -28,6 +28,18 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 10 dec 2026 — Forever Hunter: je pet in "Do this now"
+- Tag + commit:   geen tag (git log 10 dec: "pet line step 2")
+- Status:         alleen op main
+- Mag op de site: nee (nog niet getest, niet gereleased)
+- Speler ziet:    met vrije training points zegt "Do this now" wat je pet NU kan leren met Beast Training, of anders de
+                  volgende stap (op welk pet-level de pet trainer iets nieuws heeft, of welk dier je tamt). Geen knop
+                  "Train all" meer onder het Beast Training-venster.
+- Knoplabels:     FDONOW_PET_HEAD_FMT, FDONOW_PET_TEACH_FMT, FDONOW_PET_TRAINER_NOW_FMT, FDONOW_PET_AT_LEVEL_FMT,
+                  FDONOW_PET_TAME_FMT
+- Commando's:     /mh pet
+- Spel:           Forever
+
 ## 8 dec 2026 — RELEASE 5.18.4 (toetsenblok na Blizzards terugzet; fouten in /mh report; Forever "Quest N of M")
 - Tag + commit:   v5.18.4 / 80a4d90, run 48149000328 groen (ook het nieuwe slot vóór de upload)
 - Status:         staat op CurseForge (GEMETEN, CF-API 8 dec): 10144743 MidnightHelper-v5.18.4.zip (12.0.7-12.1.7),

@@ -1532,7 +1532,12 @@ for k, v in pairs({
 	FPROFG_COMP_SKILL_NOT = "Aún no tienes el hechizo de los pergaminos.",
 	FDONOW_COMP_USE_FMT = "Llevas %d pergamino(s) sin traducir: usa %s sobre él (pestaña %s de tu libro de hechizos).",
 	FDONOW_COMP_LEARN_FMT = "Llevas %d pergamino(s) sin traducir: aprende %s con tu instructor de magos para leerlo.",
-	FDONOW_PET_FMT = "%s, nivel %d%s: %d %s libres. Gástalos con %s.",
+	FDONOW_PET_HEAD_FMT = "%s, nivel %d%s: %d %s libres.",
+	FDONOW_PET_TEACH_FMT = "Enséñale ahora con %s: %s.",
+	FDONOW_PET_TRAINER_NOW_FMT = "Nuevo en el instructor de mascotas: %s.",
+	FDONOW_PET_NOTHING = "Nada que enseñar ahora.",
+	FDONOW_PET_AT_LEVEL_FMT = "Con la mascota en nivel %d, en el instructor de mascotas: %s.",
+	FDONOW_PET_TAME_FMT = "Domestica una bestia que lo sepa, para: %s.",
 	-- 19 Nov 2026: a buff that runs out soon. Our own translation.
 	MBUFF_TXT_EXPIRING = "SE ACABA",
 	MBUFF_TXT_EXPIRING_SAY = "%s se acaba pronto.",

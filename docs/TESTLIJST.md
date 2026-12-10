@@ -35,7 +35,23 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 10 dec (pet in "Doe dit nu", stap 2) — FOREVER, Hunter (⚠️ HERSTART het spel: nieuw bestand)
+
+Jouw melding: "Besteed ze met Beast Training" terwijl er niks te trainen viel. Nu zegt MH wat er echt kan, of wat de
+volgende stap is. Buiten het spel getest met jouw stand (pet level 15, 52 punten). NIET in het spel gezien.
+- [ ] **Nu, met Poessie (level 15):** in "Doe dit nu" bij de tips (niet als klus): "Poessie, level 15 (…): 52 Training
+  Points free. At pet level 18, at the pet trainer: Great Stamina (Rank 3), Natural Armor (Rank 3). Tame a beast that
+  knows it for: Cower (Rank 2)." Géén "Spend them with Beast Training" meer.
+- [ ] **Open één keer Beast Training en sluit het weer.** Daarna staat er ook "Nothing to teach now." in die regel.
+- [ ] **Geen knop "Alles leren"** meer onder het Beast Training-venster. Bij een gewone class trainer staat hij er nog wel.
+- [ ] **Als Poessie level 18 is** en jij nog niet bij de pet trainer was: de regel wordt een klus: "New at the pet trainer:
+  Great Stamina (Rank 3), Natural Armor (Rank 3)."
+- [ ] **`/mh pet`**: stuur een screenshot van de chat. Belangrijk: de regels "family: …", "teach now: …" en
+  "IsSpellKnown(petSpell, true) yes for: …".
+
 ## 10 dec (pet in "Doe dit nu", stap 1) — FOREVER, Hunter (⚠️ HERSTART het spel: nieuw bestand)
+
+⚠️ Vervangen door stap 2 hierboven: de regel "Besteed ze met Beast Training" bestaat niet meer.
 
 Rob: *"Het ontwerp voor Pussy hier wil ik ook graag in 5.18.5 hebben."* Stap 1 van 2. Buiten het spel gecontroleerd
 (syntax, lint). NIET in het spel gezien. Niet gereleased.

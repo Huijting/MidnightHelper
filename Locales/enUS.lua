@@ -8210,9 +8210,15 @@ ns._mhLocales.enUS = {
 	FPROFG_COMP_SKILL_NOT = "You do not have the scroll spell yet.",
 	FDONOW_COMP_USE_FMT = "You carry %d untranslated scroll(s): use %s on it (%s tab of your spellbook).",
 	FDONOW_COMP_LEARN_FMT = "You carry %d untranslated scroll(s): learn %s at your mage trainer to read it.",
-	-- 10 Dec 2026 (ForeverPet.lua): pet name, pet level, " (xp/next XP)" or "", free points, the client's
-	-- TRAINING_POINTS_LABEL, the client's name of Beast Training.
-	FDONOW_PET_FMT = "%s, level %d%s: %d %s free. Spend them with %s.",
+	-- 10 Dec 2026 (ForeverPet.lua, step 2): pet name, pet level, " (xp/next XP)" or "", free points, the client's
+	-- TRAINING_POINTS_LABEL. Then one of the sentences below. TEACH: the client's name of Beast Training, a list
+	-- "Ability (Rank N) (P Training Points)". The lists hold the client's spell names.
+	FDONOW_PET_HEAD_FMT = "%s, level %d%s: %d %s free.",
+	FDONOW_PET_TEACH_FMT = "Teach now with %s: %s.",
+	FDONOW_PET_TRAINER_NOW_FMT = "New at the pet trainer: %s.",
+	FDONOW_PET_NOTHING = "Nothing to teach now.",
+	FDONOW_PET_AT_LEVEL_FMT = "At pet level %d, at the pet trainer: %s.",
+	FDONOW_PET_TAME_FMT = "Tame a beast that knows it for: %s.",
 	FPROFG_TOOL_FMT = "Tool: %s.",
 	FPROFG_TOOL_NONE = "No tool needed.",
 	FPROFG_TOOL_NONE_FIXED = "No fixed tool.",

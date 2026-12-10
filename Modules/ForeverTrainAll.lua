@@ -114,7 +114,14 @@ local function WhyNot(rows)
 			return "a profession trainer: no button there on purpose"
 		end
 	end
-	if UnitIsUnit then
+	-- 10 Dec 2026: Rob's screenshot showed this button under an EMPTY Beast Training window, so the npc==pet test alone
+	-- missed it. ForeverPet.lua also knows when Beast Training was cast just before the window opened.
+	if ns.ForeverBeastTrainingOpen then
+		local ok, v, why = pcall(ns.ForeverBeastTrainingOpen)
+		if ok and v then
+			return "Beast Training (your pet's window, " .. tostring(why) .. "): the game does not let an addon buy there"
+		end
+	elseif UnitIsUnit then
 		local ok, v = pcall(UnitIsUnit, "npc", "pet")
 		if ok and v then
 			return "Beast Training (your pet's window): the game does not let an addon buy there"

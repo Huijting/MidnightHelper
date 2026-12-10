@@ -774,7 +774,12 @@ for k, v in pairs({
 	FPROFG_COMP_SKILL_NOT = "Tu n'as pas encore le sort des parchemins.",
 	FDONOW_COMP_USE_FMT = "Tu portes %d parchemin(s) non traduit(s) : utilise %s dessus (onglet %s de ton grimoire).",
 	FDONOW_COMP_LEARN_FMT = "Tu portes %d parchemin(s) non traduit(s) : apprends %s auprès de ton maître des mages pour le lire.",
-	FDONOW_PET_FMT = "%s, niveau %d%s : %d %s libres. Dépense-les avec %s.",
+	FDONOW_PET_HEAD_FMT = "%s, niveau %d%s : %d %s libres.",
+	FDONOW_PET_TEACH_FMT = "À enseigner maintenant avec %s : %s.",
+	FDONOW_PET_TRAINER_NOW_FMT = "Nouveau chez le maître des familiers : %s.",
+	FDONOW_PET_NOTHING = "Rien à enseigner pour l'instant.",
+	FDONOW_PET_AT_LEVEL_FMT = "Au niveau %d du familier, chez le maître des familiers : %s.",
+	FDONOW_PET_TAME_FMT = "Apprivoise une bête qui le connaît, pour : %s.",
 	-- 19 Nov 2026: a buff that runs out soon. Our own translation.
 	MBUFF_TXT_EXPIRING = "BIENTÔT FINI",
 	MBUFF_TXT_EXPIRING_SAY = "%s se termine bientôt.",

@@ -17,10 +17,35 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 10 dec (Bouwchat 10-12) — de stand
 
+✅ **PET-REGEL STAP 2 GEBOUWD 10 dec (Bouwchat 10-12 (3)), wacht op test (HERSTART: nieuw bestand), NIET gereleased,
+   mee in 5.18.5 alleen op Robs zin.** Ook Robs nieuwe fout (Sparring 10-12, vaste ja): "Besteed ze met Beast
+   Training" bij 52 punten terwijl het venster leeg was. TESTLIJST "10 dec (pet in "Doe dit nu", stap 2)".
+   - Data: nieuw `tools/forever_petdata.py` → `Modules/ForeverPetData.lua` (Camelot.toc vóór ForeverPet.lua). GEMETEN in
+     DB2 Forever 1.60.1.71346: teach → pet-spell = SpellEffect Effect 36 EffectTriggerSpell; level = SpellLevels.SpellLevel
+     van de teach-spell; **TP-kosten staan in `CharacterPoints_1`** (niet _0, zoals hierboven stond) op de rij van de
+     pet-spell; familie via SkillLine (270 = alle families); familienaam per clienttaal → id (UnitCreatureFamily).
+     103 teach-spells, 20 abilities. Weggelaten: de Forever-nieuwe skills (in DB2 level 1 en 0 TP), Harass (geen
+     SpellLevels), Cobra Reflexes (geen familie). Pet-trainer vs temmen = de ontwerplijst op Engelse naam (geen serverdata).
+   - Regel (`ns.ForeverPetLine`, ForeverPet.lua): (1) "Teach now with Beast Training: X (Rank R) (N TP)" = klus, alleen
+     als het zeker is: uit het Beast Training-venster zelf (onthouden per pet, `ns.db.foreverPetWindow`, geldig zolang
+     pet-level, gebruikte punten en de teach-spells van de hunter gelijk blijven) of uit IsSpellKnown(petSpell, true) mét
+     positieve controle (minstens één ja). (2) Pet trainer heeft een rang die de hunter mist en het pet-level mag →
+     "New at the pet trainer: …" = klus. (3) Anders, alleen bij vrije punten: TIP "…: P Training Points free. [Nothing
+     to teach now.] At pet level N, at the pet trainer: …. Tame a beast that knows it for: …" ("Nothing" alleen als
+     gemeten). Temmen noemt alleen een hogere rang van wat de hunter al heeft (een kat kent Claw vanzelf; AFGELEID).
+   - Kosten bij een hogere rang (verschil of vol?): NIET gemeten. Robs getallen (8 → 23 gebruikt na GS2 + NA2) passen
+     bij beide. MH toont de DB2-kosten van de rang, of de kosten uit het venster als dat open was.
+   - "Alles leren" stond onder Beast Training (Robs screenshot): ForeverTrainAll WhyNot vraagt nu
+     `ns.ForeverBeastTrainingOpen()` (Beast Training < 5 s vóór TRAINER_SHOW gecast, of npc = pet, of geen npc).
+   - Keys: FDONOW_PET_HEAD_FMT/TEACH_FMT/TRAINER_NOW_FMT/NOTHING/AT_LEVEL_FMT/TAME_FMT in enUS, nlNL,
+     ForeverClassQuests_de/fr/es/pt/ru (vertalingen van ons; "Tierausbilder" e.d. uit FCITY_SUB_PETTRAINER).
+     FDONOW_PET_FMT is weg. Offline getest met nep-client (7 gevallen, Robs stand); syntax OK, lint 0 HARD.
+     NIET in het spel gezien.
+
 🟢 **VOOR DE OPVOLGER VAN BOUWCHAT 10-12 (2) — EERST LEZEN.** Gebouwd en gepusht vandaag (laatste 5afbceb + deze
    handoff): dode pet (fb9f05f, goedgekeurd op vertrouwen), beste potion Ctrl-Z (538c6a9, GETEST goed), wear-icoon
    (fe88434, wacht op test na herstart), pet-regel stap 1 (5afbceb). Geen tag zonder Robs letterlijke go.
-   **NU TE DOEN: pet-regel STAP 2** ("kan nu aanleren: <ability> rang R (P TP)" / "nieuw bij de pet-trainer of temmen").
+   **(✅ gedaan door Bouwchat 10-12 (3), zie het blok erboven) pet-regel STAP 2** ("kan nu aanleren: <ability> rang R (P TP)" / "nieuw bij de pet-trainer of temmen").
    Meting van Robs `/mh pet` (Sparring 10-12 las de Forever-SV, foreverPetProbe, t=1796904203; GEMETEN):
    - pet "Poessie" level 15, xp 27/3600, tpTotal 75, tpUsed 8, **tpFree 67**, tpApi C_PetInfo.GetPetTrainingPoints →
      de API's antwoorden in Forever. (De stap-1-regel toont dus nu al "67 Training Points vrij".)

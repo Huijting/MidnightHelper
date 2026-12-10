@@ -788,7 +788,12 @@ for k, v in pairs({
 	FPROFG_COMP_SKILL_NOT = "У вас пока нет заклинания для свитков.",
 	FDONOW_COMP_USE_FMT = "У вас %d непереведенных свитков: примените %s (вкладка %s книги заклинаний).",
 	FDONOW_COMP_LEARN_FMT = "У вас %d непереведенных свитков: изучите %s у наставника магов, чтобы прочитать.",
-	FDONOW_PET_FMT = "%s, уровень %d%s: свободно %d (%s). Потратьте их через %s.",
+	FDONOW_PET_HEAD_FMT = "%s, уровень %d%s: свободно %d (%s).",
+	FDONOW_PET_TEACH_FMT = "Обучите сейчас через %s: %s.",
+	FDONOW_PET_TRAINER_NOW_FMT = "Новое у дрессировщика: %s.",
+	FDONOW_PET_NOTHING = "Сейчас нечему обучать.",
+	FDONOW_PET_AT_LEVEL_FMT = "На %d-м уровне питомца, у дрессировщика: %s.",
+	FDONOW_PET_TAME_FMT = "Приручите зверя, который это знает, ради: %s.",
 	-- 19 Nov 2026: a buff that runs out soon. Our own translation.
 	MBUFF_TXT_EXPIRING = "СКОРО КОНЕЦ",
 	MBUFF_TXT_EXPIRING_SAY = "%s скоро закончится.",
