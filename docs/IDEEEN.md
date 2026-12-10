@@ -26,10 +26,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Forever toetsenblok: altijd de beste potion op Ctrl-Z, op = één stap lager (vraag van Rob, 10 dec) — ✅ JA (via Sparring 10-12) · in aanbouw
+### Forever toetsenblok: altijd de beste potion op Ctrl-Z, op = één stap lager (vraag van Rob, 10 dec) — ✅ JA (via Sparring 10-12) · GEBOUWD 10 dec, wacht op test
 - Rob, Hunter 15, 12x4-blok: *"Ik wil dat automatisch hebben: dat op het moment dat er een betere is, die erin komt. Als
   die op is, dat we dan één stap lager doen, enzovoort. Kan dat?"* Ook voor mana potion, healthstone en bandage.
 - Mee in 5.18.5 alleen als Rob dat zegt bij zijn go. Details: NEXT_SESSION, blok "🧪 TWEEDE".
+- Gebouwd: buiten een gevecht, na een tas-wijziging, wisselt MH het item op het vaste vak naar het beste dat je hebt.
+  Diagnose `/mh block potion`. TESTLIJST "10 dec (beste potion op Ctrl-Z)".
 
 ### Forever pet-knop: Revive Pet bij een dode pet (fout van Rob, 10 dec) — ✅ JA (vaste ja bevestigde fouten) · GEBOUWD 10 dec, wacht op test
 - Rob, Hunter 15: *"Dan krijg ik keurig het icoontje: geen pet bij je, call pet, maar die is hartstikke dood."*

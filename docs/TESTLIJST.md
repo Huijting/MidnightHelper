@@ -35,6 +35,18 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 10 dec (beste potion op Ctrl-Z) — FOREVER, toetsenblok (`/reload`)
+
+Rob: *"Ik wil dat automatisch hebben: dat op het moment dat er een betere is, die erin komt."* Buiten het spel
+gecontroleerd (syntax, lint). NIET in het spel gezien. Niet gereleased; mee in 5.18.5 alleen als jij dat zegt.
+- [ ] **Hunter 15 met drie soorten healing potions in je tas:** na de `/reload` (en een paar seconden, buiten een
+  gevecht) staat op **Ctrl-Z** de beste: Healing Potion, niet meer de Minor. Je minor en lesser blijven gewoon in je tas.
+- [ ] **Drink je beste potion op** (of verkoop ze): na het gevecht staat op Ctrl-Z de volgende, de Lesser Healing Potion.
+- [ ] **Zelfde voor de andere vaste vakken:** mana potion (Ctrl-X), healthstone (Ctrl-C), bandage (Ctrl-F). Koop of
+  maak een betere: hij komt erop.
+- [ ] **`/mh block potion`**: per vak staat in de chat wat erop staat, wat het beste is en wat MH doet. Stuur een
+  screenshot als iets niet wisselt.
+
 ## 10 dec (dode pet) — FOREVER, Hunter: de knop "pet ontbreekt" (`/reload`)
 
 Rob: *"geen pet bij je, call pet, maar die is hartstikke dood"*. Buiten het spel gecontroleerd (syntax). NIET in het spel

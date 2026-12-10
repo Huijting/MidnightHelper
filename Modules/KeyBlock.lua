@@ -2525,6 +2525,116 @@ local pending = false
 local bagsChanged = false -- set by the watcher below on BAG_UPDATE_DELAYED (1 Dec 2026)
 local watcher = CreateFrame("Frame")
 
+--- 10 Dec 2026 (Rob, Forever Hunter 15, 12 x 4 block: "Ik wil dat automatisch hebben: dat op het moment dat er een betere
+--- is, die erin komt. Als die op is, dat we dan één stap lager doen"). Update only ADDS, and a fixed place that already held
+--- an item never counted as free, so Ctrl-Z kept the Minor Healing Potion it got first. Now, out of combat and after a bag
+--- change, a fixed consumable place (healing potion, mana potion, healthstone, bandage) that holds an item of ITS OWN list
+--- (ForeverReadyBoardData.lua, ns.FOREVER_CONSUMABLES) gets FixedWant's pick: the best one you carry that your level can
+--- use. One that ran out (count 0) gives way to the next one down. Something else the player put there is left alone,
+--- and with none of the list in the bags the place keeps what it has. Not with a macro: no macro places used, and bandages
+--- (a channel) would not fall through several /use lines (AFGELEID). In combat nothing changes until the fight ends.
+--- Forever only: Midnight's potions follow the spec's consumables data and were not part of the wish.
+--- @param dry boolean only report, change nothing (/mh block potion)
+--- @return table lines { key, fixed, have, want, did }
+local FIXED_LISTS = { potion = "hpot", manapotion = "mpot", healthstone = "hs", bandage = "bandage" }
+function ns.KeyBlockSwapConsumables(dry)
+	local out = {}
+	if not (ns.IS_FOREVER and ns.FOREVER_CONSUMABLES) then
+		return out
+	end
+	local snap = GetSnap()
+	if not snap then
+		return out
+	end
+	local rows = PlacePlan()
+	for _, r in ipairs(rows or {}) do
+		local listKey = r.fixed and FIXED_LISTS[r.fixed]
+		if listKey then
+			local inList = {}
+			for _, e in ipairs(ns.FOREVER_CONSUMABLES[listKey] or {}) do
+				if e.item then
+					inList[e.item] = true
+				end
+			end
+			local kind, id = Occupant(r.slot)
+			local line = { key = r.key, fixed = r.fixed, have = kind and (kind .. ":" .. tostring(id)) or "empty",
+				want = r.want and (r.want.kind .. ":" .. tostring(r.want.id)) or "nothing" }
+			if kind ~= "item" then
+				line.did = kind and "left alone: not an item (yours, or the Warlock's healthstone macro)"
+					or "empty: the normal \"new for your block\" fills it"
+			elseif not inList[id] then
+				line.did = "left alone: not one of MH's " .. r.fixed .. " items (yours)"
+			elseif not (r.want and r.want.kind == "item") then
+				line.did = "kept: none of the list in your bags that your level can use"
+			elseif r.want.id == id then
+				line.did = "kept: already the best you carry"
+			elseif dry then
+				line.did = "WOULD SWAP to the best you carry"
+			elseif InCombatLockdown and InCombatLockdown() then
+				line.did = "waits: in combat"
+			else
+				pcall(function()
+					ClearCursor()
+					if C_Item and C_Item.PickupItem then
+						C_Item.PickupItem(r.want.id)
+					else
+						PickupItem(r.want.id)
+					end
+					PlaceAction(r.slot)
+					ClearCursor() -- the old potion: an item button only, nothing leaves your bags
+				end)
+				pcall(ClearCursor)
+				local k2, i2 = Occupant(r.slot)
+				if k2 == "item" and i2 == r.want.id then
+					line.did = "SWAPPED"
+					-- Undo lifts only what MH left (MayLift): the new item is MH's now, as the old one was.
+					for _, s in ipairs(snap.slots or {}) do
+						if s.slot == r.slot and type(s.ours) == "table" and s.ours.kind == "item" and s.ours.id == id then
+							s.ours = { kind = "item", id = i2 }
+						end
+					end
+				else
+					line.did = "FAILED: the place holds " .. tostring(k2) .. ":" .. tostring(i2) .. " afterwards"
+				end
+			end
+			out[#out + 1] = line
+		end
+	end
+	if not dry then
+		ns.db.keyBlockLastSwap = { t = time and time() or 0, lines = out }
+	end
+	return out
+end
+
+--- /mh block potion: per fixed consumable place what stands there, what MH would put there, and why.
+function ns.KeyBlockSwapSlash()
+	local p = "|cffffcc00Midnight Helper:|r "
+	if not ns.IS_FOREVER then
+		print(p .. "the best-potion swap is for WoW Forever only.")
+		return
+	end
+	if not GetSnap() then
+		print(p .. "the key block is not placed on this character yet.")
+		return
+	end
+	local lines = ns.KeyBlockSwapConsumables(true)
+	if #lines == 0 then
+		print(p .. "this block has no potion, mana potion, healthstone or bandage place.")
+	end
+	for _, l in ipairs(lines) do
+		print(("%s%s (%s): holds %s, best now %s -> %s"):format(p, KeyLabel(l.key), l.fixed, l.have, l.want, l.did))
+	end
+	local last = ns.db and ns.db.keyBlockLastSwap
+	if last and last.lines then
+		for _, l in ipairs(last.lines) do
+			if l.did == "SWAPPED" or (l.did or ""):find("^FAILED") then
+				print(("%slast change%s: %s %s -> %s"):format(p, last.t and date and date(" %H:%M", last.t) or "",
+					KeyLabel(l.key), l.did, l.want))
+			end
+		end
+	end
+end
+
 --- Look for new spells. Never acts in combat: it waits for the fight to end.
 local function CheckNew()
 	pending = false
@@ -2542,6 +2652,9 @@ local function CheckNew()
 			pcall(ns.ForeverRefreshDynamicMacros)
 		end
 	end
+	-- 10 Dec 2026: the best potion/bandage/healthstone on its own fixed place, on every look (a bag change, and a level-up
+	-- that makes a better one usable), BEFORE the "new for your block" list, so a better potion is not offered on another key.
+	pcall(ns.KeyBlockSwapConsumables)
 	local mode = ns.KeyBlockNewMode()
 	if mode == "never" then
 		return

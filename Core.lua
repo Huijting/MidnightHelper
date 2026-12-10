@@ -1536,6 +1536,13 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		end
 		return
 	end
+	-- /mh block potion (10 Dec 2026, Forever): which potion/bandage/healthstone each fixed place holds and would get, and why.
+	if msg == "block potion" then
+		if ns.KeyBlockSwapSlash then
+			ns.KeyBlockSwapSlash()
+		end
+		return
+	end
 	if msg == "block why" then
 		if ns.PrintKeyBlockTrace then
 			ns.PrintKeyBlockTrace()

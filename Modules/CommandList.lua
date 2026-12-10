@@ -117,6 +117,8 @@ ns.MH_UNLISTED_ON_PURPOSE = {
 	"errors", "errors test", "errors clear",
 	-- 8 Dec 2026: do the key block's keys still press the block (KeyBlock.lua CheckKeys).
 	"block check", "block check test",
+	-- 10 Dec 2026: the best potion/bandage/healthstone on its fixed key-block place (KeyBlock.lua, Forever only).
+	"block potion",
 	-- 23 Nov 2026: layer measurement (ForeverLayer.lua, Forever only; layer option A, step 1).
 	"layer", "layer clear",
 	-- 21 Nov 2026: renown measurement (AltOverview.lua).

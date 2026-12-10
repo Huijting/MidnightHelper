@@ -40,6 +40,19 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    omzetten (bestaand patroon nakijken); (4) /mh-diagnose die zegt waarom Call Pet of Revive Pet; (5) Midnight (retail)
    zelfde gat? alleen melden. TESTLIJST-regel: laat je pet sterven, de knop zegt Revive Pet.
 
+✅ **GEBOUWD 10 dec (Bouwchat 10-12 (2)), wacht op test, NIET gereleased; mee in 5.18.5 alleen op Robs zin:**
+   `ns.KeyBlockSwapConsumables` (KeyBlock.lua, vóór CheckNew). GEMETEN in de code: Update voegde alleen toe; een vast vak
+   met een item telde nooit als vrij (alleen leeg, of de Warlock-healthstone-macro). Nu: bij elke CheckNew (tas-wijziging
+   en SPELLS_CHANGED, 2 s later, nooit in combat) krijgt elk vast vak potion/manapotion/healthstone/bandage dat een item
+   uit ZIJN eigen lijst (ns.FOREVER_CONSUMABLES hpot/mpot/hs/bandage) draagt, het item van FixedWant (beste in de tas dat
+   je level mag; count 0 = valt door naar de volgende). Een ander item (van de speler) of een macro blijft staan; geen
+   enkel item uit de lijst = blijft staan. snap.slots[].ours wordt bijgewerkt, zodat Undo (MayLift) het nieuwe item nog
+   als het onze ziet. Draait vóór MissingRows, dus een betere potion wordt niet meer op een ander vak aangeboden.
+   Bewust GEEN macro (keuze bouwchat, gemeld aan Sparring): geen macroplekken, en bandages (channel) vallen AFGELEID niet
+   door meerdere /use-regels; nadeel: wisselt pas na het gevecht. Alleen Forever. Diagnose `/mh block potion`
+   (CommandList, Core.lua); laatste wissel in `ns.db.keyBlockLastSwap`. Syntax OK, lint 0 HARD. NIET in het spel gezien.
+   TESTLIJST "10 dec (beste potion op Ctrl-Z)".
+
 🧪 **TWEEDE — Forever toetsenblok: beste potion automatisch op Ctrl-Z (en de hele soort). Robs wens, NOG NIET GEBOUWD;
    mag mee in 5.18.5 als het lukt, anders erna (Rob beslist bij zijn go).** Rob letterlijk (Hunter 15, 12x4-blok): *"Ik
    heb drie soorten … health potions … minor 88 tot 112 … lesser healing potion 175 tot 225 … healing potion 350 tot 450.
