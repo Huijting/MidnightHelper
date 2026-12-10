@@ -421,7 +421,7 @@ ns._mhLocales.nlNL = {
 	PICKUP_WIN_OVER_FMT = "Beter dan wat je draagt (%s).",
 	PICKUP_WIN_TEST = "(test: geen upgrade)",
 	PICKUP_WIN_MORE_FMT = "Hierna nog %d upgrade(s).",
-	PICKUP_WIN_FOOT = "Liever geen venster? /mh pickup notice = de korte melding, /mh pickup off = niets.",
+	PICKUP_WIN_FOOT = "Liever geen venster? Kies Melding of Uit in de instellingen van Midnight Helper.",
 	PICKUP_WIN_ONLY_FOREVER = "het upgrade-venster is er alleen in WoW Forever; hier krijg je de korte melding.",
 	PICKUP_WINDOW_ON = "upgrade-venster aan: komt er gear in je tas die beter is dan wat je draagt, dan toont een venster dat tot je kiest: Aantrekken of Deze niet.",
 	CMDLIST_PICKUP = "Zet de melding voor een upgrade die je net oppakte aan of uit (on|off), en zie wat MH het laatst besloot.",

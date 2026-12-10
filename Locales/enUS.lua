@@ -447,7 +447,7 @@ ns._mhLocales.enUS = {
 	PICKUP_WIN_OVER_FMT = "Better than what you wear (%s).",
 	PICKUP_WIN_TEST = "(test: not an upgrade)",
 	PICKUP_WIN_MORE_FMT = "After this one: %d more upgrade(s).",
-	PICKUP_WIN_FOOT = "Rather not this window? /mh pickup notice = the short notice, /mh pickup off = nothing.",
+	PICKUP_WIN_FOOT = "Rather not this window? Choose Notice or Off in Midnight Helper's settings.",
 	PICKUP_WIN_ONLY_FOREVER = "the upgrade window is only in WoW Forever; here you get the short notice.",
 	PICKUP_WINDOW_ON = "upgrade window on: when gear that beats what you wear lands in your bags, a window shows it until you choose Wear it or Not this one.",
 	CMDLIST_PICKUP ="Turn the on-screen notice for an upgrade you just picked up on or off (on|off), and see what MH decided last.",

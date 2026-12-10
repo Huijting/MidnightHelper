@@ -1632,7 +1632,7 @@ for k, v in pairs({
 	PICKUP_WIN_OVER_FMT = "Mejor que lo que llevas puesto (%s).",
 	PICKUP_WIN_TEST = "(prueba: no es una mejora)",
 	PICKUP_WIN_MORE_FMT = "Después: %d mejora(s) más.",
-	PICKUP_WIN_FOOT = "¿Prefieres sin ventana? /mh pickup notice = el aviso corto, /mh pickup off = nada.",
+	PICKUP_WIN_FOOT = "¿Prefieres sin ventana? Elige Aviso o No en los ajustes de Midnight Helper.",
 	PICKUP_WINDOW_ON = "ventana de mejora activada: cuando te llega a las bolsas equipo mejor que el que llevas puesto, una ventana lo muestra hasta que eliges Equipar o Este no.",
 	FWEAR_RESET = "todos los objetos que omitiste se volverán a ofrecer.",
 	-- 21 Nov 2026: XP per hour (ForeverXPRate.lua), FXPRATE_* (mh-writer, not reviewed by a native speaker).

@@ -888,7 +888,7 @@ for k, v in pairs({
 	PICKUP_WIN_OVER_FMT = "Лучше, чем то, что на вас надето (%s).",
 	PICKUP_WIN_TEST = "(тест: не улучшение)",
 	PICKUP_WIN_MORE_FMT = "Дальше: еще улучшений: %d.",
-	PICKUP_WIN_FOOT = "Не нужно окно? /mh pickup notice = короткое уведомление, /mh pickup off = ничего.",
+	PICKUP_WIN_FOOT = "Не нужно окно? Выберите «Увед.» или «Выкл.» в настройках Midnight Helper.",
 	PICKUP_WINDOW_ON = "окно улучшений включено: когда в ваши сумки попадает экипировка лучше той, что на вас надета, окно показывает ее, пока вы не выберете «Надеть» или «Не этот».",
 	FWEAR_RESET = "все предметы, которые вы пропустили, снова будут предлагаться.",
 	-- 21 Nov 2026: XP per hour (ForeverXPRate.lua), FXPRATE_* (mh-writer, not reviewed by a native speaker).

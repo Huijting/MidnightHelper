@@ -54,7 +54,13 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 🪟 **UPGRADE-VENSTER GEBOUWD 10 dec (Bouwchat 10-12 (4)), mee in 5.18.5. ✅ GEZIEN door Rob 10 dec (screenshot via
    Sparring: Embossed Leather Pants, "+1 Stamina, +10 Armor" + enchant-verlies-regel, icoon + "Deze niet"); de
    pet-reparatie ook gezien ("Nu niets aan te leren"). De winst is al ná het enchant-verlies (GEMETEN: Stats() telt de
-   enchant van het gedragen item mee, r.230-238). Tag wacht nog op Robs letterlijke ok via Sparring.** Rob via Sparring
+   enchant van het gedragen item mee, r.230-238). Tag wacht nog op Robs letterlijke ok via Sparring.**
+   🔧 Daarna Rob (via Sparring): *"Nee, bij het eerste plaatje zie je: de tekst staat niet goed onderop"*: de voettekst
+   lag op de onderrand en brak midden in "/mh pickup off". Gerepareerd: Layout hangt elke regel aan de bovenrand van het
+   venster (hoogte per tekst uit GetStringHeight; icoon+naam-rij zo hoog als de langste), hoogte = laatste regel + 16 px;
+   één frame na het tonen opnieuw gemeten (Remeasure, GetTop/GetBottom). PICKUP_WIN_FOOT zonder commando ("Kies Melding
+   of Uit in de instellingen van Midnight Helper", 7 talen). Nep-test met lange naam + Duitse tekst: voettekst eindigt
+   16 px boven de rand. NIET in het spel gezien. Rob via Sparring
    10-12, letterlijk: *"doe er nu maar in, daarna een release"*; daarna: *"Nee, we checken wel voor we gaan releasen."* →
    GEEN tag bij stilte, alleen na Robs ok (met zijn woorden) via Sparring.
    - `Modules/PickupUpgrade.lua`: drie standen. `ns.GetPickupMode()` / `ns.SetPickupMode(m)`: "window" (Forever-standaard),

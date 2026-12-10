@@ -884,7 +884,7 @@ for k, v in pairs({
 	PICKUP_WIN_OVER_FMT = "Besser als das, was du trägst (%s).",
 	PICKUP_WIN_TEST = "(Test: keine Aufwertung)",
 	PICKUP_WIN_MORE_FMT = "Danach noch %d Aufwertung(en).",
-	PICKUP_WIN_FOOT = "Lieber kein Fenster? /mh pickup notice = der kurze Hinweis, /mh pickup off = nichts.",
+	PICKUP_WIN_FOOT = "Lieber kein Fenster? Wähle Hinweis oder Aus in den Einstellungen von Midnight Helper.",
 	PICKUP_WINDOW_ON = "Aufwertungsfenster an: Landet Ausrüstung in deinen Taschen, die besser ist als das, was du trägst, zeigt ein Fenster sie, bis du Anlegen oder Diesen nicht wählst.",
 	FWEAR_RESET = "alle Gegenstände, die du übersprungen hast, werden wieder angeboten.",
 	-- 21 Nov 2026: XP per hour (ForeverXPRate.lua), FXPRATE_* (mh-writer, not reviewed by a native speaker).

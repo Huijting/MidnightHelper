@@ -45,6 +45,9 @@ wat je draagt: +8 Armor, +1 Stamina.", met het grote icoon "Aantrekken" en de kn
 verlies van de enchant (GEMETEN in de code, ForeverQuestHint.lua Stats/WornSlot). Klikken, de wachtrij, het gevecht en
 de instelling: nog niet gemeld.
 - [x] **Het venster zelf** (item, winst groot en groen, groot icoon, "Deze niet"). Gezien 10 dec.
+- [ ] **Onderkant van het venster (gerepareerd 10 dec).** Jouw woorden: *"de tekst staat niet goed onderop"*. Doe
+  `/reload` en `/mh pickup test`: de onderste regel ("Liever geen venster? Kies Melding of Uit in de instellingen van
+  Midnight Helper.") staat nu ruim binnen de rand, er staat geen commando meer in, en het venster groeit mee met de tekst.
 - [ ] **Snel kijken zonder een item te zoeken:** typ `/mh pickup test`. Er komt een venster met bovenaan het item, de
   winst groot en groen (bijvoorbeeld "+1 Stamina, +10 Armor"), daaronder jouw wear-icoon groot met "Aantrekken" eronder,
   en de knop "Deze niet". Heb je geen upgrade in je tas, dan staat er "(test: geen upgrade)" bij.

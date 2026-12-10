@@ -383,20 +383,67 @@ local function BuildWindow()
 	return f
 end
 
+--[[ 10 Dec 2026 (Rob's screenshot via Sparring 10-12: "de tekst staat niet goed onderop"): the footer sat on the bottom
+	edge. Now every row hangs from the window's own top edge, one under the other, with the height each text really
+	takes; the window's height = the bottom of the last row + a fixed margin. Measured twice: right away (estimate) and
+	one frame after showing, from the real positions (GetTop / GetBottom), because a font string may report its wrapped
+	height only once it is drawn. ]]
+local PAD, BOTTOM_PAD = 12, 16
+
+local function H(fs, min)
+	local h = fs and fs.GetStringHeight and fs:GetStringHeight()
+	return math.max(min or 0, (type(h) == "number" and h) or 0)
+end
+
 local function Layout(f)
+	local y = -10
+	local function place(obj, x, gap, h)
+		y = y - (gap or 0)
+		obj:ClearAllPoints()
+		obj:SetPoint("TOPLEFT", f, "TOPLEFT", x or PAD, y)
+		y = y - h
+	end
+	place(f.head, PAD, 0, H(f.head, 14))
+	-- icon and name side by side; the row is as tall as the taller of the two (a long name wraps)
+	local rowH = math.max(36, H(f.name, 14))
+	y = y - 8
+	f.icon:ClearAllPoints()
+	f.icon:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, y - (rowH - 36) / 2)
+	f.name:ClearAllPoints()
+	f.name:SetPoint("TOPLEFT", f, "TOPLEFT", PAD + 44, y - (rowH - H(f.name, 14)) / 2)
+	y = y - rowH
+	place(f.gain, PAD, 10, H(f.gain, 20))
+	place(f.reason, PAD, 4, H(f.reason, 0))
+	-- the big icon with its word under it; [Not this one] beside the icon
+	y = y - 12
 	f.wear:ClearAllPoints()
-	f.wear:SetPoint("TOPLEFT", f.reason, "BOTTOMLEFT", 30, -12)
+	f.wear:SetPoint("TOPLEFT", f, "TOPLEFT", PAD + 38, y)
 	f.skip:ClearAllPoints()
-	f.skip:SetPoint("LEFT", f.wear, "RIGHT", 60, 0)
-	f.more:ClearAllPoints()
-	f.more:SetPoint("TOPLEFT", f.wearLabel, "BOTTOMLEFT", -30, -8)
-	f.more:SetPoint("LEFT", f, "LEFT", 12, 0)
-	f.foot:ClearAllPoints()
-	f.foot:SetPoint("TOPLEFT", f.more, "BOTTOMLEFT", 0, -4)
-	local h = 10 + (f.head:GetStringHeight() or 14) + 8 + 36 + 10 + (f.gain:GetStringHeight() or 20) + 4
-		+ (f.reason:GetStringHeight() or 12) + 12 + 64 + 3 + (f.wearLabel:GetStringHeight() or 14) + 8
-		+ (f.more:GetStringHeight() or 0) + 4 + (f.foot:GetStringHeight() or 12) + 12
-	f:SetHeight(math.max(200, h))
+	f.skip:SetPoint("LEFT", f.wear, "RIGHT", 58, 0)
+	y = y - 64 - 3
+	f.wearLabel:ClearAllPoints()
+	f.wearLabel:SetPoint("TOP", f.wear, "BOTTOM", 0, -3)
+	y = y - H(f.wearLabel, 14)
+	if (f.more:GetText() or "") ~= "" then
+		place(f.more, PAD, 8, H(f.more, 12))
+	else
+		f.more:ClearAllPoints()
+		f.more:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, y)
+	end
+	place(f.foot, PAD, 8, H(f.foot, 12))
+	f:SetHeight(math.max(180, -y + BOTTOM_PAD))
+end
+
+--- The second measurement, from the real positions once the window is drawn.
+local function Remeasure(f)
+	if not (f and f:IsShown() and f.GetTop and f.foot.GetBottom) then
+		return
+	end
+	Layout(f) -- the strings know their wrapped height now
+	local top, bottom = f:GetTop(), f.foot:GetBottom()
+	if type(top) == "number" and type(bottom) == "number" and top > bottom then
+		f:SetHeight(math.max(180, (top - bottom) + BOTTOM_PAD))
+	end
 end
 
 local function Fill(f, info)
@@ -426,6 +473,11 @@ ShowNextInWindow = function()
 			fresh.test = info.test
 			Fill(f, fresh)
 			f:Show()
+			if C_Timer and C_Timer.After then
+				C_Timer.After(0, function()
+					Remeasure(f)
+				end)
+			end
 			winWhy = fresh.link .. ": shown in the window"
 			return true
 		end
@@ -449,6 +501,7 @@ local function ToWindow(info)
 			winQueue[#winQueue + 1] = info
 			f.more:SetText(ns:L("PICKUP_WIN_MORE_FMT"):format(#winQueue))
 			Layout(f)
+			Remeasure(f)
 		end
 		return
 	end
