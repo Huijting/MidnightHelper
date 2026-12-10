@@ -35,6 +35,19 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 10 dec (pet-regel na Beast Training, reparatie) — FOREVER, Hunter (`/reload` is genoeg)
+
+Jouw melding: na het openen van Beast Training stond er "Leer nu aan met Beast Training: Cower (0 Training Points),
+Great Stamina (0 Training Points), Great Stamina (0 Training Points)", terwijl Poessie alles al kent. Opgelost: wat de pet
+zelf zegt te kennen gaat nu vóór het venster. Uit het venster komt nooit meer een regel met 0 punten of twee keer
+dezelfde regel. Buiten het spel getest met jouw stand. NIET in het spel gezien. Niet gereleased.
+- [ ] **Doe `/reload`, met Poessie erbij.** In "Doe dit nu" staat weer "… 52 Training Points vrij. Nu niets aan te
+  leren. Op pet-level 18 bij de pet trainer: …". Géén "Leer nu aan …" meer.
+- [ ] **Open Beast Training één keer en sluit het weer.** De regel blijft hetzelfde ("Nu niets aan te leren").
+- [ ] **`/mh pet`** met het Beast Training-venster open: stuur een screenshot van de chat. Onder "teach now" staat nu per
+  vaardigheid de reden (bijvoorbeeld "the pet knows it already"). De regel "window as read" laat zien wat het spel over
+  het venster zei; daarmee zien we waarom het venster alles als "available" doorgaf.
+
 ## 10 dec (pet in "Doe dit nu", stap 2) — FOREVER, Hunter (⚠️ HERSTART het spel: nieuw bestand)
 
 Jouw melding: "Besteed ze met Beast Training" terwijl er niks te trainen viel. Nu zegt MH wat er echt kan, of wat de

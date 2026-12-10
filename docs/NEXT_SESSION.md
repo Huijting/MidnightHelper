@@ -39,6 +39,23 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    ✅ **Besloten (Sparring 10-12, 10 dec):** label = "Assumption:" / nlNL "Aanname:" (Robs woord "aannames"). De
    OPVOLGER bouwt, na de tag van 5.18.5, te beginnen met stap 0 + Onyxia. Sparring start die opvolger.
 
+🔧 **PET-REGEL NA BEAST TRAINING GEREPAREERD 10 dec (Bouwchat 10-12 (4)), wacht op test (`/reload`), NIET gereleased,
+   mee in 5.18.5 alleen op Robs zin.** Fout (Sparring 10-12, vaste ja; Robs screenshot): na het openen van Beast Training
+   "Leer nu aan met Beast Training: Cower (0 TP), Great Stamina (0 TP), Great Stamina (0 TP)", terwijl Poessie alles kent.
+   - GEMETEN in de Forever-SV (`foreverPetWindow.Poessie`, t=1796906564): 7 rijen, alle 7 als "available" gelezen, alle 0
+     punten, zonder rang = precies de 7 rangen die Poessie kent. Rob zag het venster leeg (Available + Unavailable aan).
+     Waarom GetTrainerServiceInfo die rijen "available" noemt: NIET gemeten. ReadWindow slaat nu per rij `raw` (de
+     ruwe sub/state-waarden) op; `/mh pet` toont ze in "window as read". Dat is de volgende meting.
+   - Reparatie (ForeverPet.lua, Plan): IsSpellKnown(petSpell, true) gaat vóór het venster; het venster alleen als die API
+     voor niets ja zegt. Uit het venster: alleen state "available", nooit 0 punten, geen dubbele tekst, genoeg vrije
+     punten. `plan.log` = reden per vaardigheid; `/mh pet` print die (gesorteerd).
+   - ⚠️ GEMETEN in ForeverPetData: Growl kost in alle rangen 0 TP (DB2). Daarom staat de 0-punten-regel alleen in de
+     vensterweg; via IsSpellKnown wordt een nieuwe Growl-rang wel genoemd. Via het venster blijft hij onbenoemd.
+   - Offline getest (nep-client, Robs stand: lvl 15, 75/23 TP, kat, zijn opgeslagen venster): A IsSpellKnown werkt →
+     "Nothing to teach now …" (tip); B IsSpellKnown zwijgt → venster, alle 7 rijen overgeslagen → tip; C een echte
+     vensterrij twee keer → één keer "Teach now"; D pet mist GS 2 + NA 2 → "Teach now: … 2 (5), … 2 (10)". Syntax OK,
+     lint 0 HARD. NIET in het spel gezien. TESTLIJST "10 dec (pet-regel na Beast Training, reparatie)".
+
 ✅ **PET-REGEL STAP 2 GEBOUWD 10 dec (Bouwchat 10-12 (3)), wacht op test (HERSTART: nieuw bestand), NIET gereleased,
    mee in 5.18.5 alleen op Robs zin.** Ook Robs nieuwe fout (Sparring 10-12, vaste ja): "Besteed ze met Beast
    Training" bij 52 punten terwijl het venster leeg was. TESTLIJST "10 dec (pet in "Doe dit nu", stap 2)".

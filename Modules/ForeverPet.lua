@@ -239,18 +239,39 @@ local function Plan(s)
 		end
 	end
 	-- 1. Teach now: the highest rank the hunter has and the pet's level allows, the pet does not know, points enough.
+	-- 10 Dec 2026 (Rob's screenshot after opening Beast Training once): the window route said "Teach now: Cower (0 TP),
+	-- Great Stamina (0 TP), Great Stamina (0 TP)" while Poessie knew all of it. MEASURED in his SV: the saved window had
+	-- 7 rows, all read as "available" at 0 points with no rank = exactly the 7 ranks the pet knows. So: the pet's own
+	-- answer (IsSpellKnown) comes first, the window only when that API says nothing; and from the window never a 0-point
+	-- row and never the same text twice. ⚠️ Growl costs 0 points in the DB2 data (all ranks), so in the window route a
+	-- new Growl rank stays unnamed; the IsSpellKnown route does name it. plan.log = the reason per line.
 	local w, wWhy = Remembered(s)
 	plan.window, plan.windowWhy = w, wWhy
-	if w then
+	plan.log = {}
+	local works = PetApiWorks()
+	if w and not works then
 		plan.source = "Beast Training window"
+		local seen = {}
 		for _, e in ipairs(w.avail or {}) do
-			if (e.points or 0) <= (s.tpFree or 0) then
-				plan.teach[#plan.teach + 1] = { text = e.text, tp = e.points or 0 }
+			local text, pts = e.text or "?", e.points or 0
+			local why
+			if e.state and e.state ~= "available" then
+				why = "skip: state " .. tostring(e.state)
+			elseif pts <= 0 then
+				why = "skip: 0 points in the window (the pet has it already)"
+			elseif seen[text] then
+				why = "skip: same row twice"
+			elseif pts > (s.tpFree or 0) then
+				why = ("skip: costs %d, %d free"):format(pts, s.tpFree or 0)
+			else
+				why = "teach now"
+				plan.teach[#plan.teach + 1] = { text = text, tp = pts }
 			end
+			seen[text] = true
+			plan.log[#plan.log + 1] = text .. " -> " .. why
 		end
 	else
 		local anyUnknown = false
-		local works = PetApiWorks()
 		for name in pairs(best) do
 			-- The highest rank the pet's level allows (a rank above the pet's level waits).
 			local top
@@ -260,14 +281,29 @@ local function Plan(s)
 					top = r
 				end
 			end
-			if top and not top.auto then
+			local why
+			if not top then
+				why = "skip: no rank the hunter has fits pet level " .. tostring(s.level)
+			elseif top.auto then
+				why = "skip: the pet gets it by itself"
+			else
 				local k = PetKnows(top.p, works)
 				if k == nil then
 					anyUnknown = true
-				elseif not k and top.tp <= (s.tpFree or 0) then
+					why = "unknown: the client does not say whether the pet knows it"
+				elseif k then
+					why = "skip: the pet knows it already"
+				elseif top.tp > (s.tpFree or 0) then
+					why = ("skip: costs %d, %d free"):format(top.tp, s.tpFree or 0)
+				else
+					why = "teach now"
 					plan.teach[#plan.teach + 1] = { text = RankText(top), tp = top.tp }
 				end
 			end
+			plan.log[#plan.log + 1] = (top and RankText(top) or name) .. " -> " .. why
+		end
+		if w and works then
+			plan.log[#plan.log + 1] = "Beast Training window ignored: IsSpellKnown(petSpell, true) answers"
 		end
 		plan.source = anyUnknown and "unknown (the client does not say what the pet knows; open Beast Training once)"
 			or "IsSpellKnown(petSpell, true)"
@@ -416,7 +452,10 @@ local function ReadWindow()
 					end
 				end
 				local text = (type(sub) == "string" and sub ~= "" and sub ~= st) and ("%s (%s)"):format(name, sub) or name
-				avail[#avail + 1] = { text = text, points = points }
+				-- raw = what the client returned after the name (10 Dec: 7 rows read as "available" that the window
+				-- itself hid; this shows in /mh pet what the client really said).
+				avail[#avail + 1] = { text = text, points = points, state = st,
+					raw = ("%s | %s"):format(tostring(sub), tostring(state)) }
 			end
 		end
 	end
@@ -445,6 +484,23 @@ function ns.ForeverPetSlash()
 			#plan.teach > 0 and Names(plan.teach) or "-", #plan.trainerNow > 0 and Names(plan.trainerNow) or "-",
 			tostring(plan.nextLevel or "-"), #plan.trainerNext > 0 and Names(plan.trainerNext) or "-",
 			#plan.tame > 0 and Names(plan.tame, 5) or "-"))
+		-- The reason per line (Sparring 10-12, 10 Dec: "/mh pet print de reden per regel").
+		local log = {}
+		for _, l in ipairs(plan.log or {}) do
+			log[#log + 1] = l
+		end
+		table.sort(log)
+		for _, l in ipairs(log) do
+			print(p .. "  " .. l)
+		end
+		if plan.window then
+			local raw = {}
+			for _, e in ipairs(plan.window.avail or {}) do
+				raw[#raw + 1] = ("%s [%s, %s pts]"):format(tostring(e.text), tostring(e.raw or "?"), tostring(e.points))
+			end
+			print(p .. ("window as read (%s rows): %s"):format(tostring(plan.window.rows),
+				#raw > 0 and table.concat(raw, "; ") or "-"))
+		end
 		local pk = {}
 		for _, r in ipairs(ns.FOREVER_PET_TEACH) do
 			if IsSpellKnown then
