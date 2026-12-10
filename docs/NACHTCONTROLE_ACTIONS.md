@@ -1,0 +1,13 @@
+# Nachtcontrole via GitHub Actions — events en spel-nummers (C1 + C2), PROEF
+
+Logboek van `.github/workflows/nightcheck.yml` + `tools/nightcheck_actions.py` (sinds 10 dec 2026, proef; Sparring
+10-12 op Robs "Ik volg jouw advies op" over verbruik). Zelfde vaste scripts als de Claude-routine (`docs/NACHTCONTROLE.md`),
+zonder Claude. Op **17 dec** vergelijken we beide logboeken; de Claude-routine blijft tot dan aan.
+
+- Netwerk weg, wago niet bereikbaar, een script faalt of een positieve controle faalt = **NIET GEDRAAID**, nooit schoon.
+- Per punt: **nieuw** of **al open sinds <datum>** (lijst in `docs/NACHTCONTROLE_ACTIONS.json`).
+- Meldt alleen, repareert nooit. Alles is "nakijken", nooit "fout". Nieuwste regel onderaan.
+
+---
+
+- [2026-12-10 10:42 UTC] 🤖 **Actions-nachtcontrole** (run 48527710633) — C1: **NIET GEDRAAID** (eventlijst ophalen: urlopen error [Errno 111] Connection refused>). C2: **NIET GEDRAAID** (could not read https://wago.tools/api/builds -- <urlopen error [Errno 111] Connection refused>).
