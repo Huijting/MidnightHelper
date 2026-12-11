@@ -26,6 +26,15 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever: "Ik heb 30 minuten" (Sparring-lijst nr. 2) — ✅ JA · gebouwd 11 dec, wacht op Robs test
+- Rob via Sparring 11-12, letterlijk: *"1, 2 en 7."*
+- Gebouwd: `Modules/ForeverTime.lua` (nieuw, HERSTART). Venster op aanvraag (overzicht → Tools "I have some time", of
+  `/mh time`), knoppen 20/30/45/60. MH kiest uit je questlog wat past: plekken via QuestieDB (doel én inleveren), anders
+  de quest-markering van het spel op je kaart; reistijd via de reisplanner; eerst het doel, dan inleveren; eindigt bij
+  de dichtstbijzijnde inn; rested XP van nu (morgen geeft de client niet). Weg-knop per stap. Geen pop-up.
+  `/mh time check [N]` = per stap het waarom.
+- Voor wie: N + V. Spel: F. Werk: middel (AFGELEID).
+
 ### Forever: pull-stoplicht bij je target (Sparring-lijst nr. 1) — ✅ JA · gebouwd 11 dec, wacht op Robs test
 - Rob via Sparring 11-12, letterlijk: *"1, 2 en 7."* Idee uit Scoutkin's PullCheck (GPL): alleen het idee, geen code.
 - Gebouwd: `Modules/ForeverPull.lua` (nieuw, HERSTART). Lampje + woord (Easy/Careful/Risky) boven je target frame,

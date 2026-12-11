@@ -1787,6 +1787,9 @@ local TOOL_EXTRAS = {
 	-- 11 Dec 2026 (day plan of Sparring 11-12, job 3): stuck on a quest (ForeverStuck.lua).
 	{ nameKey = "FSTUCK_TITLE", descKey = "FSTUCK_TOOL_DESC", icon = "Interface\\Icons\\INV_Misc_Map02", slash = "/mh stuck",
 		open = function() if ns.ShowForeverStuck then ns.ShowForeverStuck() end end },
+	-- 11 Dec 2026 (Rob via Sparring: "1, 2 en 7."): "I have 30 minutes" (ForeverTime.lua).
+	{ nameKey = "FTIME_TOOL_NAME", descKey = "FTIME_TOOL_DESC", icon = "Interface\\Icons\\INV_Misc_PocketWatch_01",
+		slash = "/mh time", open = function() if ns.ShowForeverTime then ns.ShowForeverTime() end end },
 	{ nameKey = "FOV_TOOL_BAR", descKey = "CMDLIST_BAR", icon = "Interface\\Icons\\INV_Misc_Bag_08", slash = "/mh bar",
 		open = function() if ns.MH_ToggleQuickBar then ns.MH_ToggleQuickBar() end end },
 	{ nameKey = "FOV_TOOL_NEW", descKey = "CMDLIST_NEW", icon = "Interface\\Icons\\INV_Misc_Note_01", slash = "/mh new",

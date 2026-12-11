@@ -1472,6 +1472,19 @@ function ns.ForeverTravelMinutes(mapID, x, y)
 	return nil
 end
 
+--- 11 Dec 2026 ("I have 30 minutes", ForeverTime.lua): walking minutes between two places that are NOT where you stand,
+--- with the planner's own walk cost and your run speed. nil when they are not on the same land (boats are only planned
+--- from where you stand: ns.ForeverTravelMinutes). Rough, like every planner minute (AFGELEID).
+function ns.ForeverWalkMinutes(m1, x1, y1, m2, x2, y2)
+	local ok, c = pcall(function()
+		return WalkCost(Point(m1, x1, y1), Point(m2, x2, y2))
+	end)
+	if ok and type(c) == "number" then
+		return c * WalkFactor()
+	end
+	return nil
+end
+
 --- 26 Nov 2026 (class quest card, Rob: "waarom alleen maar een pijl die kant op en niet hoe ik kom?"): one line for a
 --- card or chat, "The way there: the zeppelin … (about N min)." or "The way there: walk (about N min).". nil = unknown.
 function ns.ForeverWayLine(mapID, x, y)

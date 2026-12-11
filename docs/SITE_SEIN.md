@@ -28,6 +28,16 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 11 dec 2026 — Forever: "Ik heb 30 minuten"
+- Tag + commit:   geen tag (commit: zie git log, "Forever I have 30 minutes")
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, niet in het spel getest)
+- Speler ziet:    kies 20/30/45/60 minuten; MH kiest quests uit je log die passen, in een handige volgorde, met een
+                  Weg-knop per stap, en eindigt bij de dichtstbijzijnde inn (rested XP).
+- Knoplabels:     FTIME_TOOL_NAME, FTIME_MIN_FMT, FTIME_TITLE_FMT
+- Commando's:     /mh time, /mh time 45, /mh time check
+- Spel:           Forever
+
 ## 11 dec 2026 — Forever: pull-stoplicht bij je target
 - Tag + commit:   geen tag (commit: zie git log, "Forever pull light")
 - Status:         alleen op main

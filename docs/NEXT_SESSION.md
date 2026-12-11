@@ -17,6 +17,22 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 11 dec (Bouwchat 11-12) — de stand
 
+⏱️ **KLUS 2 "IK HEB 30 MINUTEN" GEBOUWD (Bouwchat 11-12 (4)).** Nieuw `Modules/ForeverTime.lua` (alleen Camelot.toc
+   → HERSTART). Venster op aanvraag: overzicht → Tools "I have some time" (FTIME_TOOL_NAME) of `/mh time [N]`
+   (Core: Forever-route vóór de retail-TimePlan; TimePlan.lua staat niet in de Forever-toc), knoppen 20/30/45/60.
+   Plekken: `ns.ForeverQuestieQuestSpot(q, want)` — NIEUWE optionele 2e parameter "target"/"turnin" (zonder = oud gedrag,
+   ForeverStuck ongewijzigd); geen QuestieDB = quest-markering van het spel op je kaart (alleen doel). Reistijd: vanaf
+   jou `ns.ForeverTravelMinutes` (planner, boten/vluchten); tussen latere stops `ns.ForeverWalkMinutes` (NIEUW in
+   ForeverTravel.lua: WalkCost × WalkFactor, nil = ander land). Werk per doel 1 + 0,5 per ding, max 8; zonder getallen 3;
+   geen doelen 5; inleveren 1 (eigen schatting, AFGELEID). Volgorde: telkens de snelste volgende stop die nog ruimte
+   laat om alles wat je begon in te leveren + de inn te halen (rest nearest-first geschat); inleveren altijd na het doel.
+   Inn = dichtstbijzijnde vanaf de laatste stop (ForeverVendorFindRows("inn") + foreverRestSpots); geen stap = geen inn.
+   Rested XP alleen van nu (GetXPExhaustion). Memo per plan + plan max 1× per 2 s per keuze. `/mh time check [N]`.
+   Offline proef (scratch timetest): 24/24, incl. 300 willekeurige questlogs (nooit over tijd, inleveren na doel,
+   begonnen = ingeleverd, geen dubbele) en snelheid (25 quests + 120 inns: ~3100 loopberekeningen, nep-tijd).
+   NIET gemeten: echte C_Map-snelheid in Forever, hoe goed de minuten kloppen. TESTLIJST "11 dec ("Ik heb 30 minuten")".
+   Teksten en + nl van mij; de/fr/es/pt/ru door mh-writer. **Beide avondklussen (1 en 2) zijn hiermee gebouwd.**
+
 🚦 **KLUS 1 PULL-STOPLICHT GEBOUWD (Bouwchat 11-12 (4)).** Nieuw `Modules/ForeverPull.lua` (alleen Camelot.toc →
    HERSTART). Lampje (ronde stip, TempPortraitAlphaMask zoals ForeverGatherSpots) + woord Easy/Careful/Risky, parent
    UIParent, geankerd boven TargetFrame; TargetFrame verborgen → vaste plek boven het midden. Alleen buiten gevecht,

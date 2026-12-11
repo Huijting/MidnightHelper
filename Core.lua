@@ -1492,6 +1492,12 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		end
 		return
 	end
+	-- /mh time [20|30|45|60|check] — WoW Forever: "I have 30 minutes" (ForeverTime.lua, 11 Dec 2026). TimePlan.lua below
+	-- is not in the Forever toc.
+	if (msg == "time" or msg:match("^time%s")) and ns.ForeverTimeSlash then
+		ns.ForeverTimeSlash(msg:match("^time%s+(.+)$"))
+		return
+	end
 	-- /mh time [10|20|40] — what fits in that many minutes, from your own delve/ritual times (TimePlan.lua, 5 Nov 2026).
 	if msg == "time" or msg:match("^time%s+%d+$") then
 		if ns.ShowTimePlan then

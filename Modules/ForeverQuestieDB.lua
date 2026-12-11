@@ -537,8 +537,10 @@ end
 --- spawn belongs to is NOT matched with the client's objective list (AFGELEID: same order in Questie, not checked), so a
 --- finished objective's targets still count. Nearest = same map first (map distance), then any known map.
 --- Returns { m, x, y, kind = "target"|"turnin", n = spots looked at } or nil (lastWhy says why).
+--- want (optional, 11 Dec 2026, "I have 30 minutes"): "target" or "turnin" asks for that place whatever the quest's state
+--- (the time plan needs where to hand in a quest that is not finished yet). Without it: as before, by the quest's state.
 local SPOT_CAP = 4000 -- points looked at per quest, at most (a common mob can have hundreds)
-function ns.ForeverQuestieQuestSpot(q)
+function ns.ForeverQuestieQuestSpot(q, want)
 	if type(q) ~= "number" then
 		return nil
 	end
@@ -590,6 +592,9 @@ function ns.ForeverQuestieQuestSpot(q)
 	end
 	local okC, done = pcall(C_QuestLog and C_QuestLog.IsComplete or function() return false end, q)
 	local kind = (okC and done == true) and "turnin" or "target"
+	if want == "target" or want == "turnin" then
+		kind = want
+	end
 	if kind == "turnin" then
 		local okF, fin = pcall(L.Quest.Get, q, "finishedBy")
 		for _, npc in ipairs(okF and type(fin) == "table" and type(fin[1]) == "table" and fin[1] or {}) do

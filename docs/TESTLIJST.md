@@ -35,6 +35,23 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 11 dec ("Ik heb 30 minuten") — FOREVER (⚠️ HERSTART het spel: nieuw bestand ForeverTime.lua)
+
+Rob koos "2". Een venster dat uit je questlog kiest wat in 20, 30, 45 of 60 minuten past, in een handige volgorde, en
+eindigt bij de dichtstbijzijnde inn. Werkt het best met QuestieDB aan (dan weet MH ook waar je inlevert). Buiten het
+spel getest (nep-client, 24 controles, ook 300 willekeurige questlogs: nooit over de tijd, inleveren altijd na het doel).
+NIET in het spel gezien. Alle tijden zijn een schatting.
+- [ ] **Open het:** overzicht → Tools → **"I have some time"** (nl: "Ik heb even tijd"), of typ `/mh time`. Je ziet
+  "I have 30 minutes", knoppen 20 / 30 / 45 / 60 min, en een genummerde lijst: "1. Do: <quest>" of
+  "Hand in: <quest>", met eronder de zone en "about N min there, N min to do". De laatste regel is "End at the inn: …".
+- [ ] **Klopt de volgorde?** Eerst het doel van een quest, later het inleveren. Dichtbij eerst. Niets van een ander
+  werelddeel tussendoor.
+- [ ] **Klik 20 en dan 60:** bij 60 staan er meer stappen.
+- [ ] **De Weg-knop** bij stap 1: de pijl wijst erheen, chat zegt "the arrow points to …".
+- [ ] **Onderaan:** je rested XP nu ("Rested XP now: N% of a level"), of "No rested XP now".
+- [ ] **Voelt de tijd ongeveer goed?** Speel de 30 minuten en zeg of het veel te veel of te weinig was. `/mh time check`
+  laat per stap de minuten zien.
+
 ## 11 dec (pull-stoplicht) — FOREVER (⚠️ HERSTART het spel: nieuw bestand ForeverPull.lua)
 
 Rob koos "1". Boven je target frame staat nu een klein lampje met een woord: groen **Easy**, oranje **Careful**, rood
