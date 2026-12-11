@@ -31,6 +31,10 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    QuestieDB → teken van het spel → NIEUW ingang van de dungeon (src "dungeon"; Weg = d.go() van het dungeonvenster).
    Wel een plek maar dungeonquest (niet klaar) → tweede regel "Dungeonquest: …". Nieuwe key FSTUCK_DUNGEON_FMT, 7 talen
    van mij (woorden uit FDQ_TITLE_FMT van elk pack). /reload genoeg. NIET in het spel gezien.
+   ✅ **3 low-XP-maat bovenaan.** Rob: *"Geen idee waar het op gebaseerd is."* ForeverStuck Fill(): head + grijze regel
+   FSTUCK_NORM_FMT (mediaan van ALLE quests binnen ±2 levels, dus incl. de quest zelf; het label per quest blijft
+   "de andere" — kan bij 3-4 quests een fractie verschillen, bewust) of FSTUCK_NORM_NONE_FMT (te weinig). Geen XP in
+   het hele log (bv. level 60) = geen regel. Scroll begint op -96 i.p.v. -70. 7 talen van mij (XP-woord per pack).
 
 ⏱️ **KLUS 2 "IK HEB 30 MINUTEN" GEBOUWD (Bouwchat 11-12 (4)).** Nieuw `Modules/ForeverTime.lua` (alleen Camelot.toc
    → HERSTART). Venster op aanvraag: overzicht → Tools "I have some time" (FTIME_TOOL_NAME) of `/mh time [N]`

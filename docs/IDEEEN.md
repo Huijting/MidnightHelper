@@ -59,6 +59,8 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   quest op jouw level.
 - Gebouwd: oranje "low XP" achter "+X XP". Maat (uit de client, geen andermans data): mediaan-XP van de andere quests in
   je log binnen 2 levels, minstens 3; anders geen label. Niet op 60. `/mh stuck check` zegt waarom.
+- 11 dec avond, Rob: *"hij bepaalt nog niet of dat veel of niet veel is. Geen idee waar het op gebaseerd is."* → bovenaan
+  het venster een grijze regel met de maat ("gewone quest ~N XP; minder dan een kwart = weinig XP"). Wacht op test.
 - Voor wie: N + V. Spel: F. Werk: klein (AFGELEID).
 
 ### Forever: quest-XP per quest (dagplan 11 dec, klus 5) — ✅ JA (vrije hand) · onderzoek A+B = JA, "+X XP" gebouwd 11 dec, wacht op Robs test

@@ -35,6 +35,15 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 11 dec (waar "weinig XP" op gebaseerd is) — FOREVER (`/reload` is genoeg)
+
+Rob: *"Geen idee waar het op gebaseerd is."* Bovenaan "Vast bij een quest?" staat nu een grijze regel met de maat.
+- [ ] **Open "Vast bij een quest?"**. Onder de eerste regel: "Een gewone quest voor jouw level geeft ongeveer 1.350 XP
+  (de middelste van 5 quests in je log rond jouw level). Minder dan een kwart daarvan = weinig XP." Klopt het getal
+  ongeveer met de "+X XP" achter je quests?
+- [ ] **Te weinig quests rond jouw level** (minder dan 3): de regel zegt "Je hebt er N met XP; nodig zijn er 3."
+- [ ] **De lijst begint iets lager** dan eerst; niets valt over elkaar.
+
 ## 11 dec (dungeonquests in "Vast bij een quest?") — FOREVER (`/reload` is genoeg)
 
 Rob: *"Slaying the Beast en de Power of Destroy. Dat zijn toevallig Dungeon Quest."* MH kijkt nu in zijn eigen

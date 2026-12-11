@@ -1131,6 +1131,8 @@ for k, v in pairs({
 	FSTUCK_XP_FMT = "+%s EP (%d %% einer Stufe)",
 	FSTUCK_LOW_XP = "wenig EP",
 	FSTUCK_DUNGEON_FMT = "Quest für %s (Eingang: %s)",
+	FSTUCK_NORM_FMT = "Eine normale Quest für deine Stufe gibt etwa %s EP (die mittlere von %d Quests in deinem Log nahe deiner Stufe). Weniger als ein Viertel davon = wenig EP.",
+	FSTUCK_NORM_NONE_FMT = "Wenig EP: MH vergleicht mit Quests in deinem Log bis 2 Stufen um deine. Du hast %d mit EP; nötig sind %d.",
 	FSTUCK_TOOL_DESC = "Jede Quest in deinem Questlog: was sie verlangt und der nächste Ort, mit einem Knopf für den Pfeil.",
 	FDG_CARD_SW = "Kleine Boss-Karte, wenn du einen Boss ins Ziel nimmst",
 	FDG_CARD_SW_DESC = "In einem Dungeon: Nimm einen Boss ins Ziel, und eine kleine Karte zeigt, was er tut, mit einem Tipp. Ein anderes Ziel blendet sie aus. Der Knopf auf der Karte öffnet den ganzen Bossführer.",

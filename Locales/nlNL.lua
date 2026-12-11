@@ -7061,6 +7061,8 @@ ns._mhLocales.nlNL = {
 	FSTUCK_XP_FMT = "+%s XP (%d%% van een level)",
 	FSTUCK_LOW_XP = "weinig XP",
 	FSTUCK_DUNGEON_FMT = "Dungeonquest: %s (ingang: %s)",
+	FSTUCK_NORM_FMT = "Een gewone quest voor jouw level geeft ongeveer %s XP (de middelste van %d quests in je log rond jouw level). Minder dan een kwart daarvan = weinig XP.",
+	FSTUCK_NORM_NONE_FMT = "Weinig XP: MH vergelijkt met quests in je log binnen 2 levels van jou. Je hebt er %d met XP; nodig zijn er %d.",
 	FSTUCK_TOOL_DESC = "Elke quest in je log: wat hij vraagt en de dichtstbijzijnde plek, met een knop voor de pijl.",
 	FDG_CARD_SW = "Klein baaskaartje als je een baas target",
 	FDG_CARD_SW_DESC = "In een dungeon: target een baas en een klein kaartje laat zien wat hij doet, met één tip. Een ander target haalt het weg. De knop op het kaartje opent de hele bazengids.",

@@ -273,7 +273,7 @@ local function Build()
 	f.head:SetPoint("RIGHT", f, "RIGHT", -24, 0)
 	f.head:SetJustifyH("LEFT")
 	local scroll = CreateFrame("ScrollFrame", nil, f, "UIPanelScrollFrameTemplate")
-	scroll:SetPoint("TOPLEFT", 20, -70)
+	scroll:SetPoint("TOPLEFT", 20, -96) -- room for the head + the low-XP measure (up to 3 lines)
 	scroll:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -36, 44)
 	local child = CreateFrame("Frame", nil, scroll)
 	child:SetSize(W - 60, 10)
@@ -322,7 +322,24 @@ Fill = function()
 			return (a.q == focusQ) and not (b.q == focusQ)
 		end)
 	end
-	f.head:SetText(#list == 0 and ns:L("FSTUCK_EMPTY") or ns:L("FSTUCK_HEAD"))
+	-- 11 Dec 2026 (Rob: "hij bepaalt nog niet of dat veel of niet veel is. Geen idee waar het op gebaseerd is."): one line
+	-- under the head with the measure itself, so the verdict is visible also when no quest gets the label.
+	local head = #list == 0 and ns:L("FSTUCK_EMPTY") or ns:L("FSTUCK_HEAD")
+	local anyXP = false
+	for _, e in ipairs(list) do
+		anyXP = anyXP or (e.xp ~= nil)
+	end
+	if anyXP then
+		local norm, peers = XPNorm(list, nil)
+		if norm then
+			local n = math.floor(norm + 0.5)
+			head = head .. "\n|cff9d9d9d" .. ns:L("FSTUCK_NORM_FMT"):format((BreakUpLargeNumbers and BreakUpLargeNumbers(n))
+				or tostring(n), peers) .. "|r"
+		else
+			head = head .. "\n|cff9d9d9d" .. ns:L("FSTUCK_NORM_NONE_FMT"):format(peers, MIN_PEERS) .. "|r"
+		end
+	end
+	f.head:SetText(head)
 	f.note:SetText(ns:L("FSTUCK_NOTE"))
 	local width = W - 60
 	local textW = width - 90

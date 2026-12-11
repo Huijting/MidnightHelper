@@ -7391,6 +7391,8 @@ ns._mhLocales.enUS = {
 	FSTUCK_XP_FMT = "+%s XP (%d%% of a level)",
 	FSTUCK_LOW_XP = "low XP",
 	FSTUCK_DUNGEON_FMT = "Dungeon quest: %s (entrance: %s)",
+	FSTUCK_NORM_FMT = "An ordinary quest for your level gives about %s XP (the middle of %d quests in your log near your level). Less than a quarter of that = low XP.",
+	FSTUCK_NORM_NONE_FMT = "Low XP: MH compares with quests in your log within 2 levels of you. You have %d with XP; it needs %d.",
 	FSTUCK_TOOL_DESC = "Every quest in your log: what it asks and the nearest place to go, with a button for the arrow.",
 	FDG_CARD_SW = "Small boss card when you target a boss",
 	FDG_CARD_SW_DESC = "Inside a dungeon: target a boss and a small card shows what he does, with one tip. Another target hides it. The button on the card opens the whole boss guide.",

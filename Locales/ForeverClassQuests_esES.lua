@@ -1879,6 +1879,8 @@ for k, v in pairs({
 	FSTUCK_XP_FMT = "+%s XP (%d %% de un nivel)",
 	FSTUCK_LOW_XP = "poca XP",
 	FSTUCK_DUNGEON_FMT = "Misión para %s (entrada: %s)",
+	FSTUCK_NORM_FMT = "Una misión normal para tu nivel da unos %s XP (la mediana de %d misiones de tu registro cerca de tu nivel). Menos de una cuarta parte = poca XP.",
+	FSTUCK_NORM_NONE_FMT = "Poca XP: MH compara con las misiones de tu registro a 2 niveles del tuyo. Tienes %d con XP; necesita %d.",
 	FSTUCK_TOOL_DESC = "Cada misión de tu registro: qué pide y el lugar más cercano al que ir, con un botón para la flecha.",
 	FDG_CARD_SW = "Tarjeta pequeña de jefe al poner a un jefe como objetivo",
 	FDG_CARD_SW_DESC = "Dentro de una mazmorra: pon a un jefe como objetivo y una tarjeta pequeña muestra lo que hace, con un consejo. Otro objetivo la oculta. El botón de la tarjeta abre toda la guía de jefes.",
