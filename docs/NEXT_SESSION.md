@@ -32,6 +32,25 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    met contract 4; geweigerd contract → QuestieDB's reden in `why`; fout/afwezig/combat → niets gelezen, met reden.
    NIET bewezen: de echte client (debugstack-naam, laadvolgorde QuestieDB vóór MH bij het eerste lezen; MH leest pas na
    login, AFGELEID uit de code). Rob hoeft niets te testen; bij zijn volgende `/mh questiedb` hoort "via GetLibQuestieDB".
+   ✅ **Klus 2 lint C10 (Forever-rolteksten) AF — hele soort.** 60 NAKIJKEN nagelopen, alle 9 classes. Uitkomst:
+   - **37 waren fouten van de CONTROLE** (60 = 37 + 4 bewust goed + 19 echte gaten) (`tools/class_check.py`), niet van de tekst: (a) een naam die later nog eens
+     staat zonder level ("pick Lacerate and Primal Bite yourself" na "Primal Bite (**3**, from 40)") — nu telt één level
+     per naam per rol; (b) "From N" VÓÓR de naam ("6. From 20: Shadowburn", "From 34 that key is Explosive Trap", "Several
+     enemies (from 14): …") — telt nu als lead-in, alleen bij de eerste vermelding en alleen in dezelfde zin; (c) "at 5
+     stacks" las hij als level 5 — uitgesloten, Maelstrom Weapon als stopwoord.
+   - **Bewust goed, nu met reden in de controle:** Insect Swarm "from 25" (talent tier 4; DB2 zegt 20; DRUID_ROLES-doc
+     r. 117), en 3 namen in een bijzin (Survival: Aimed Shot/Multi-Shot "shares a cooldown"; Subtlety: Evasion na
+     Preparation) via de nieuwe `IGNORE_ROLE` (alleen die rol).
+   - **19 echte gaten in de tekst** (level ontbrak; de data = MH's Forever-trainerlijst/spellsource, GEMETEN): Balance
+     Thorns 6, Moonfire 4; Resto-druid Thorns 6, Rejuvenation 4; Arms Charge 4, Rend 4, Thunder Clap 6; Arcane Frost Nova
+     10; Fire Fire Blast 6, Frost Nova 10; Frost Frost Nova 10, Fire Blast 6, Blink 20; Elemental Earth Shock 4, Earthbind
+     Totem 6; Enhancement Lightning Shield 8, Searing Totem 10, Earth Shock 4; Affliction Drain Life 14. Geen enkele
+     tekst noemde een te VROEG level (0 FOUT). en + nl van mij; de/fr/es/esMX/pt/ru door mh-writer (19/19 per bestand,
+     eigen "vanaf"-vorm van elk bestand: ab, dès, desde el, a partir do, с). Alle 8 bestanden: 18 regels gewijzigd
+     (GEMETEN, git diff --stat). Vertalingen van ons.
+   - `run class_check`: **0 FOUT, 0 NAKIJKEN**, alle controles OK (was 60). Lua syntax OK.
+   🔴 **RELEASEPOORT class-teksten:** deze tekstwijziging gaat NIET naar spelers zonder schone class_check (nu schoon) +
+   een controleronde. De controleronde is nog NIET gedaan. Rob hoeft niets in het spel te zien (alleen "(vanaf N)" erbij).
    ✅ **Klus 3 nachtcontrole "C2 blinde vlek" AF.** Het ging om C1 (`tools/event_check.py`, "calls with a variable"; REGIE
    tabel 5 noemde het C2). GEMETEN 11 dec, de 4 retail-regels: 1 echte (`RoleAcademy.lua:1263`, lus over een vaste lijst
    van 4 events), 1 functie-DEFINITIE (`Core.lua:130` ns.SafeRegisterEvent), 2 `ns.SafeRegisterEvent(f, "LETTERLIJK")`

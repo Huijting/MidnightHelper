@@ -516,8 +516,8 @@ Avant le combat, sous ta forme normale : Marque du fauve (**Shift-X**) et Epines
 			{ band = 1, title = "Equilibre : dégâts à distance", body = [[
 Dès le niveau 1 : Colère est là dès le début, Eclat lunaire arrive au niveau 4. Forme de sélénien est un talent, au plus tôt au niveau 40. Les guides disent que monter de niveau en Equilibre marche, mais plus lentement qu'en félin. Certains guides prennent Forme de sélénien plus tard (Zygor au 53) : 40 n'est pas une règle.
 **Ordre simple :**
-Avant le combat : Marque du fauve (**Shift-X**) et Epines (**Shift-Z**).
-1. Colère (**1**) pour attirer, ou Eclat lunaire (**2**) là où il y a beaucoup de joueurs.
+Avant le combat : Marque du fauve (**Shift-X**) et Epines (**Shift-Z**, dès 6).
+1. Colère (**1**) pour attirer, ou Eclat lunaire (**2**, dès 4) là où il y a beaucoup de joueurs.
 2. Eclat lunaire (**2**).
 3. Essaim d'insectes (**4**, dès 25).
 4. Colère (**1**) pour remplir.
@@ -537,8 +537,8 @@ Peu de mana ? Continue avec Colère : ce sort coûte peu.
 			{ band = 3, title = "Restauration : soigneur", body = [[
 Dès le niveau 1 : Toucher guérisseur est là dès le début. Les guides déconseillent de soigner pour monter de niveau en solo (les ennemis meurent lentement) : monte de niveau avec Colère et Eclat lunaire, et soigne en donjon. Un **HoT** est un soin qui soigne petit à petit.
 **Ordre simple (en groupe) :**
-Avant le combat : Marque du fauve (**Shift-X** ; Don du fauve en groupe) et Epines (**Shift-Z**) sur le tank.
-1. Récupération (**F4**) sur le tank.
+Avant le combat : Marque du fauve (**Shift-X** ; Don du fauve en groupe) et Epines (**Shift-Z**, dès 6) sur le tank.
+1. Récupération (**F4**, dès 4) sur le tank.
 2. Rétablissement (**F2**, dès 12) sur quelqu'un qui a peu de vie.
 3. Prompte guérison (**Shift-F1**, dès 25) : seulement sur quelqu'un qui a ta Récupération ou ton Rétablissement.
 4. Croissance sauvage (**Shift-2**, dès 40) quand plusieurs personnes prennent des dégâts.
@@ -584,14 +584,14 @@ Dès le niveau 10 (Posture défensive, via une quête ; la même quête donne Pr
 Dès le niveau 1. Tu portes une grande arme à deux mains et tu es presque toujours en Posture de combat. Les grandes étapes sont Attaques circulaires au 30 et Frappe mortelle au 40. Une nouvelle arme est ton plus gros gain. Tu n'as pas de soin à toi, sauf Ivresse de la victoire (dès 20), donc garde de la nourriture et des bandages sous la main. Les guides ne sont pas d'accord sur l'arbre le plus rapide pour monter de niveau ; les trois marchent.
 **Ordre simple :**
 1. Posture de combat (**Ctrl-1**), Cri de guerre (**Shift-X**) si tu as la Rage.
-2. Charge (**R**) pour commencer. Rage sanguinaire (**F1**, dès 10) quand tu manques de Rage.
-3. Pourfendre (**Shift-Z**), si l'ennemi va vivre un moment.
+2. Charge (**R**, dès 4) pour commencer. Rage sanguinaire (**F1**, dès 10) quand tu manques de Rage.
+3. Pourfendre (**Shift-Z**, dès 4), si l'ennemi va vivre un moment.
 4. Fulgurance (**2**, dès 12) dès qu'elle s'illumine.
 5. Frappe mortelle (**3**, dès 40) dès qu'elle est prête ; garde 30 de Rage pour elle.
 6. Heurtoir (**Shift-C**, dès 20) juste après un coup normal.
 7. Ennemi sous 20 % de vie : Exécution (**4**, dès 24), quand tu n'as pas besoin de la Rage pour l'ennemi suivant.
 8. Ivresse de la victoire (**F2**, dès 20) après avoir tué un ennemi, quand il te manque de la vie.
-9. Deux ennemis : Attaques circulaires (**Q**, dès 30), puis Enchaînement (**Shift-4**, dès 20). Avant 30 : Coup de tonnerre (**Shift-1**).
+9. Deux ennemis : Attaques circulaires (**Q**, dès 30), puis Enchaînement (**Shift-4**, dès 20). Avant 30 : Coup de tonnerre (**Shift-1**, dès 6).
 10. Rage en trop : Frappe héroïque (**1**).
 **Tous les 10 niveaux :**
 - 10 : Frappe héroïque (**1**), Charge (**R**), Pourfendre (**Shift-Z**), Coup de tonnerre (**Shift-1**), Brise-genou (**V**), Cri de guerre (**Shift-X**), Rage sanguinaire (**F1**). Puis Fulgurance (**2**) au 12, Cri démoralisant (**Shift-2**) au 14.
@@ -636,7 +636,7 @@ Dès le niveau 8 (Projectiles des arcanes). Déflagration des arcanes est un tal
 2. Colère des arcanes (**Shift-F1**, dès 25) dès qu'elle est prête.
 3. Déflagration des arcanes (**1**, dès 20) : une ou deux, sur un boss jusqu'à quatre. Chacune fait coûter plus de mana à la suivante.
 4. Barrage de projectiles (dès 15) s'illumine ? Projectiles des arcanes (**3**) tout de suite : gratuit et deux fois plus rapide.
-5. L'ennemi est près de toi ? Nova de givre (**V**), recule.
+5. L'ennemi est près de toi ? Nova de givre (**V**, dès 10), recule.
 6. Presque mort : ta baguette (**Ctrl-3**, jusqu'au 40) ou Trait de feu (**5**).
 7. Ennemi coriace ou boss : Présence spirituelle (**Shift-3**, dès 30), puis Colère des arcanes pour un gros coup instantané. Dès 40, aussi Pouvoir des arcanes (**Q**).
 Plusieurs ennemis : Nova de givre (**V**), puis Explosion des arcanes (**Shift-2**, dès 14). Peu de mana ? Evocation (**F1**, dès 20).
@@ -656,9 +656,9 @@ Dès le niveau 1 (Boule de feu). Explosion pyrotechnique est un talent, au plus 
 **Ordre simple :**
 1. Ouvre de loin avec Explosion pyrotechnique (**4**, dès 20). Avant ça : Boule de feu (**1**).
 2. Boule de feu (**1**) comme sort normal.
-3. Trait de feu (**5**) dès qu'il est prêt. Dès 25, chaque Trait de feu donne un cumul de Réchauffement.
+3. Trait de feu (**5**, dès 6) dès qu'il est prêt. Dès 25, chaque Trait de feu donne un cumul de Réchauffement.
 4. Trois cumuls de Réchauffement (dès 25) ? Explosion pyrotechnique (**4**).
-5. Ennemi proche : Brûlure (**Ctrl-1**, dès 22) au lieu de Boule de feu, ou Nova de givre (**V**) et recule. Dès 30 : Vague explosive (**F3**) tant que l'ennemi est encore juste à côté de toi (elle ne touche qu'autour de toi).
+5. Ennemi proche : Brûlure (**Ctrl-1**, dès 22) au lieu de Boule de feu, ou Nova de givre (**V**, dès 10) et recule. Dès 30 : Vague explosive (**F3**) tant que l'ennemi est encore juste à côté de toi (elle ne touche qu'autour de toi).
 6. Presque mort : ta baguette (**Ctrl-3**, jusqu'au 40) ou Trait de feu.
 7. Elite ou boss, dès 40 : Combustion (**Q**).
 Plusieurs ennemis : Nova de givre (**V**), éloigne-toi, puis Choc de flammes (**Shift-4**, dès 16). Ses dégâts brisent Nova de givre, donc éloigne-toi avant de le lancer. Vague explosive (**F3**, dès 30) ne touche que les ennemis juste autour de toi : utilise-la quand ils reviennent sur toi.
@@ -678,11 +678,11 @@ Dès le niveau 4 (Eclair de givre) ; Nova de givre arrive au 10. Javelot de glac
 **Ordre simple :**
 1. Eclair de givre (**2**) d'aussi loin que possible. Chaque coup ralentit l'ennemi.
 2. Ennemi Gelé (par Nova de givre, ou par le talent Morsure de givre) ? Javelot de glace (**F**, dès 20).
-3. Ennemi proche ? Nova de givre (**V**), recule, Eclair de givre, puis Javelot de glace.
+3. Ennemi proche ? Nova de givre (**V**, dès 10), recule, Eclair de givre, puis Javelot de glace.
 4. Doigts de givre s'illumine (dès 30) ? Javelot de glace.
 5. Javelot de glace pas prêt et l'ennemi est proche : Cône de froid (**Shift-F**, dès 26).
-6. Presque mort : ta baguette (**Ctrl-3**, jusqu'au 40) ou Trait de feu (**5**).
-Plusieurs ennemis (dès 14) : Nova de givre (**V**), Cône de froid (**Shift-F**, dès 26), Explosion des arcanes (**Shift-2**). Blizzard (**Shift-1**, dès 20) : éloigne-toi d'abord des ennemis gelés, car ses dégâts brisent Nova de givre. Les dégâts de Cône de froid et d'Explosion des arcanes peuvent aussi la briser. En difficulté : Bloc de glace (**C**, dès 25), Transfert (**R**).
+6. Presque mort : ta baguette (**Ctrl-3**, jusqu'au 40) ou Trait de feu (**5**, dès 6).
+Plusieurs ennemis (dès 14) : Nova de givre (**V**), Cône de froid (**Shift-F**, dès 26), Explosion des arcanes (**Shift-2**). Blizzard (**Shift-1**, dès 20) : éloigne-toi d'abord des ennemis gelés, car ses dégâts brisent Nova de givre. Les dégâts de Cône de froid et d'Explosion des arcanes peuvent aussi la briser. En difficulté : Bloc de glace (**C**, dès 25), Transfert (**R**, dès 20).
 **Tous les 10 niveaux :**
 - 10 : Nova de givre (**V**). Premier talent : Eclair de givre amélioré (une incantation plus courte). Puis Morsure de givre (un talent) au 15 : tes ralentissements peuvent geler l'ennemi pendant 5 secondes. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.
 - 20 : Javelot de glace (**F**, un talent) : 300 % de dégâts en plus sur un ennemi Gelé. Blizzard (**Shift-1**), Transfert (**R**), Evocation (**F1**), Bouclier de mana (**Z**). Puis Gardien de givre (**F2**) au 22, Contresort (**E**) au 24, Bloc de glace (**C**, un talent) au 25, Cône de froid (**Shift-F**) au 26.
@@ -907,8 +907,8 @@ Avant de commencer : Bouclier de foudre (**Shift-Z**, dès 8) actif. Totem incen
 3. Eclair (**1**) pour remplir.
 4. Trois ennemis ou plus : Nova de feu (**Shift-4**, dès 12) et Chaîne d'éclairs (**Shift-1**, dès 32) quand elles sont prêtes.
 5. Maîtrise de la foudre (**Q**, dès 40) pour un élite ou un grand groupe.
-6. Garde Horion de terre (**E**) pour le moment où l'ennemi lance un sort : il interrompt le sort.
-Peu de vie : Vague de soins (**C**). Ennemi trop près : Totem de lien terrestre (**V**) ou Horion de givre (**4**, dès 20).
+6. Garde Horion de terre (**E**, dès 4) pour le moment où l'ennemi lance un sort : il interrompt le sort.
+Peu de vie : Vague de soins (**C**). Ennemi trop près : Totem de lien terrestre (**V**, dès 6) ou Horion de givre (**4**, dès 20).
 **Tous les 10 niveaux :**
 - 10 : Eclair (**1**), Horion de terre (**E**, dès 4), Bouclier de foudre (**Shift-Z**, dès 8). Horion de flammes (**2**), Totem incendiaire (**5**, via une quête). Premiers talents : Convection, Commotion (passif). Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux. Puis Nova de feu (**Shift-4**) et Expiation (**Shift-Q**) au 12, Totem de Séisme (**Shift-F**) au 18.
 - 20 : Horion de givre (**4**), Loup fantôme (**R**), Appel des éléments (**Ctrl-1**). Focalisation élémentaire (un talent, passif). Puis Appel totémique (**Shift-R**) au 22. Lien terrestre (un talent) au 25 : Totem de lien terrestre (**V**) immobilise les ennemis pendant 5 secondes, seulement au moment où tu le poses. Totem de Magma (bloc D) au 26.
@@ -923,11 +923,11 @@ Peu de vie : Vague de soins (**C**). Ennemi trop près : Totem de lien terrestre
 			{ band = 2, title = "Amélioration : dégâts au corps à corps", body = [[
 Dès le niveau 1 : tu frappes avec ton arme, avec Arme Croque-roc dessus. Les guides montent de niveau en Amélioration : ils disent que c'est le choix confortable. Prends une arme lente à deux mains. Courroux naturel est un talent, au plus tôt au niveau 25 ; Arme Furie-des-vents arrive au 30 chez le maître de classe. Le mana est ta limite : quand il baisse, arrête de lancer des sorts et continue à frapper. Le conseil d'un guide pour le buff d'arme : Arme Croque-roc seule, Arme Langue de feu en groupe, Arme Furie-des-vents dès 30. En petit groupe, Amélioration peut tanker un moment avec Arme Croque-roc (Armes spirituelles donne alors plus de menace), mais il n'y a ni provocation ni cooldown défensif.
 **Ordre simple :**
-Avant de commencer : buff d'arme actif (bloc D), Bouclier de foudre (**Shift-Z**), Totem incendiaire (**5**) ou tes totems posés.
+Avant de commencer : buff d'arme actif (bloc D), Bouclier de foudre (**Shift-Z**, dès 8), Totem incendiaire (**5**, dès 10) ou tes totems posés.
 1. Attire avec Eclair (**1**). **Attirer** = frapper un ennemi de loin, pour qu'il vienne vers toi.
 2. Courroux naturel (**1**, dès 25) dès qu'il est prêt.
 3. Eclair (**1**) à 5 cumuls d'Arme du Maelström (dès 35) : il est alors instantané et gratuit.
-4. Horion de flammes (**2**, dès 10) sur un ennemi qui va encore vivre 12 secondes ou plus. Il brûle déjà, ou l'ennemi va mourir avant ? Alors Horion de terre (**E**) ; dès 25, juste après Courroux naturel, car il frappe alors plus fort. Contre un ennemi qui lance des sorts : aucun horion avant qu'il commence un sort, puis Horion de terre (**E**) l'interrompt.
+4. Horion de flammes (**2**, dès 10) sur un ennemi qui va encore vivre 12 secondes ou plus. Il brûle déjà, ou l'ennemi va mourir avant ? Alors Horion de terre (**E**, dès 4) ; dès 25, juste après Courroux naturel, car il frappe alors plus fort. Contre un ennemi qui lance des sorts : aucun horion avant qu'il commence un sort, puis Horion de terre (**E**) l'interrompt.
 5. Nova de feu (**Shift-4**, dès 12) quand un totem de Feu est posé et que tu as du mana en trop ; surtout contre plus d'ennemis.
 6. Rage long-voyante (**Q**, dès 40) pour un élite ou un gros groupe attiré.
 7. Sinon, continue simplement à frapper.
@@ -976,7 +976,7 @@ Dès le niveau 4 (Corruption) et 8 (Plaie d'agonie). Tu poses des DoT sur l'enne
 4. Siphon de vie (**F4**, dès 30), seulement sur un ennemi qui va vivre longtemps.
 5. Immolation (**3**) seulement sur un ennemi coriace.
 6. Ennemi coriace : ajoute ta malédiction (**Shift-V**). Les guides ne sont pas d'accord sur le moment.
-7. Pour remplir : jusque vers le niveau 30, ta baguette (Tir ; pas sur le bloc, mets-le sur ta propre barre), puis Drain de vie (**C**). Les guides ne sont pas tout à fait d'accord sur le moment de changer.
+7. Pour remplir : jusque vers le niveau 30, ta baguette (Tir ; pas sur le bloc, mets-le sur ta propre barre), puis Drain de vie (**C**, dès 14). Les guides ne sont pas tout à fait d'accord sur le moment de changer.
 8. Transe de l'ombre s'illumine (Crépuscule, dès 25) ? Trait de l'ombre (**1**) : il est alors instantané.
 9. Dès 40 : Calvaire (bloc D) au lieu de Drain de vie quand ta vie va bien. Pose d'abord tes DoT.
 10. Plus de vie que de mana ? Connexion (**F**, dès 6).

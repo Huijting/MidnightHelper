@@ -531,8 +531,8 @@ Before the fight, as a caster: Mark of the Wild (**Shift-X**) and Thorns (**Shif
 		{ band = 1, title = "Balance: damage from a distance", body = [[
 From level 1: Wrath is there from the start, Moonfire comes at 4. Moonkin Form is a talent, 40 at the earliest. The guides say levelling as Balance works, but it is slower than the cat. Some guides take Moonkin Form later (Zygor at 53): 40 is not a rule.
 **Simple order:**
-Before the fight: Mark of the Wild (**Shift-X**) and Thorns (**Shift-Z**).
-1. Wrath (**1**) to pull, or Moonfire (**2**) where many players are.
+Before the fight: Mark of the Wild (**Shift-X**) and Thorns (**Shift-Z**, from 6).
+1. Wrath (**1**) to pull, or Moonfire (**2**, from 4) where many players are.
 2. Moonfire (**2**).
 3. Insect Swarm (**4**, from 25).
 4. Wrath (**1**) as your filler.
@@ -552,8 +552,8 @@ Low on mana? Keep using Wrath: it is cheap.
 		{ band = 3, title = "Restoration: healer", healer = true, body = [[
 From level 1: Healing Touch is there from the start. The guides do not advise healing for solo levelling (enemies die slowly): level with Wrath and Moonfire, and heal in dungeons. A **HoT** is a heal that heals a little at a time.
 **Simple order (in a group):**
-Before the fight: Mark of the Wild (**Shift-X**; Gift of the Wild in a group) and Thorns (**Shift-Z**) on the tank.
-1. Rejuvenation (**F4**) on the tank.
+Before the fight: Mark of the Wild (**Shift-X**; Gift of the Wild in a group) and Thorns (**Shift-Z**, from 6) on the tank.
+1. Rejuvenation (**F4**, from 4) on the tank.
 2. Regrowth (**F2**, from 12) on someone who is low.
 3. Swiftmend (**Shift-F1**, from 25): only on someone who has your Rejuvenation or Regrowth.
 4. Wild Growth (**Shift-2**, from 40) when more people take damage.
@@ -599,14 +599,14 @@ From level 10 (Defensive Stance, from a quest; the same quest gives Taunt and Su
 From level 1. You carry one big two-handed weapon and almost always stand in Battle Stance. The big steps are Sweeping Strikes at 30 and Mortal Strike at 40. A new weapon is your biggest gain. You have no heal of your own except Victory Rush (from 20), so food and bandages stay handy. The guides disagree on which tree levels fastest; all three work.
 **Simple order:**
 1. Battle Stance (**Ctrl-1**), Battle Shout (**Shift-X**) if you have the Rage.
-2. Charge (**R**) to start. Bloodrage (**F1**, from 10) when you are low on Rage.
-3. Rend (**Shift-Z**), if the enemy will live a while.
+2. Charge (**R**, from 4) to start. Bloodrage (**F1**, from 10) when you are low on Rage.
+3. Rend (**Shift-Z**, from 4), if the enemy will live a while.
 4. Overpower (**2**, from 12) as soon as it lights up.
 5. Mortal Strike (**3**, from 40) whenever it is ready; keep 30 Rage for it.
 6. Slam (**Shift-C**, from 20) right after a normal swing.
 7. Enemy below 20% health: Execute (**4**, from 24), when you do not need the Rage for the next enemy.
 8. Victory Rush (**F2**, from 20) after a kill, when you miss health.
-9. Two enemies: Sweeping Strikes (**Q**, from 30), then Cleave (**Shift-4**, from 20). Before 30: Thunder Clap (**Shift-1**).
+9. Two enemies: Sweeping Strikes (**Q**, from 30), then Cleave (**Shift-4**, from 20). Before 30: Thunder Clap (**Shift-1**, from 6).
 10. Rage left over: Heroic Strike (**1**).
 **Per 10 levels:**
 - 10: Heroic Strike (**1**), Charge (**R**), Rend (**Shift-Z**), Thunder Clap (**Shift-1**), Hamstring (**V**), Battle Shout (**Shift-X**), Bloodrage (**F1**). Then Overpower (**2**) at 12, Demoralizing Shout (**Shift-2**) at 14.
@@ -652,7 +652,7 @@ From level 8 (Arcane Missiles). Arcane Blast is a talent, 20 at the earliest; un
 2. Arcane Wrath (**Shift-F1**, from 25) whenever it is ready.
 3. Arcane Blast (**1**, from 20): one or two, on a boss up to four. Each one makes the next cost more mana.
 4. Missile Barrage (from 15) lights up? Arcane Missiles (**3**) right away: free and twice as fast.
-5. Enemy close to you? Frost Nova (**V**), step away.
+5. Enemy close to you? Frost Nova (**V**, from 10), step away.
 6. Almost dead: your wand (**Ctrl-3**, until 40) or Fire Blast (**5**).
 7. Tough enemy or boss: Presence of Mind (**Shift-3**, from 30), then Arcane Wrath for a big instant hit. From 40 also Arcane Power (**Q**).
 Several enemies: Frost Nova (**V**), then Arcane Explosion (**Shift-2**, from 14). Low on mana? Evocation (**F1**, from 20).
@@ -672,9 +672,9 @@ From level 1 (Fireball). Pyroblast is a talent, 20 at the earliest. The real Fir
 **Simple order:**
 1. Open from far away with Pyroblast (**4**, from 20). Before that: Fireball (**1**).
 2. Fireball (**1**) as your normal spell.
-3. Fire Blast (**5**) whenever it is ready. From 25 each Fire Blast gives a Heating Up stack.
+3. Fire Blast (**5**, from 6) whenever it is ready. From 25 each Fire Blast gives a Heating Up stack.
 4. Three Heating Up stacks (from 25)? Pyroblast (**4**).
-5. Enemy close: Scorch (**Ctrl-1**, from 22) instead of Fireball, or Frost Nova (**V**) and step away. From 30: Blast Wave (**F3**) while the enemy is still right next to you (it only hits around you).
+5. Enemy close: Scorch (**Ctrl-1**, from 22) instead of Fireball, or Frost Nova (**V**, from 10) and step away. From 30: Blast Wave (**F3**) while the enemy is still right next to you (it only hits around you).
 6. Almost dead: your wand (**Ctrl-3**, until 40) or Fire Blast.
 7. Elite or boss, from 40: Combustion (**Q**).
 Several enemies: Frost Nova (**V**), step away, then Flamestrike (**Shift-4**, from 16). Its damage breaks Frost Nova, so step away before you cast. Blast Wave (**F3**, from 30) only hits enemies right around you: use it when they reach you again.
@@ -694,11 +694,11 @@ From level 4 (Frostbolt); Frost Nova comes at 10. Ice Lance is a talent, 20 at t
 **Simple order:**
 1. Frostbolt (**2**) from as far away as you can. Every hit slows the enemy.
 2. Enemy Frozen (by Frost Nova, or by the Frostbite talent)? Ice Lance (**F**, from 20).
-3. Enemy close? Frost Nova (**V**), step away, Frostbolt, then Ice Lance.
+3. Enemy close? Frost Nova (**V**, from 10), step away, Frostbolt, then Ice Lance.
 4. Fingers of Frost lights up (from 30)? Ice Lance.
 5. Ice Lance not ready and the enemy is close: Cone of Cold (**Shift-F**, from 26).
-6. Almost dead: your wand (**Ctrl-3**, until 40) or Fire Blast (**5**).
-Several enemies (from 14): Frost Nova (**V**), Cone of Cold (**Shift-F**, from 26), Arcane Explosion (**Shift-2**). Blizzard (**Shift-1**, from 20): step away from the frozen enemies first, because its damage breaks Frost Nova. The damage of Cone of Cold and Arcane Explosion can break it too. In trouble: Ice Block (**C**, from 25), Blink (**R**).
+6. Almost dead: your wand (**Ctrl-3**, until 40) or Fire Blast (**5**, from 6).
+Several enemies (from 14): Frost Nova (**V**), Cone of Cold (**Shift-F**, from 26), Arcane Explosion (**Shift-2**). Blizzard (**Shift-1**, from 20): step away from the frozen enemies first, because its damage breaks Frost Nova. The damage of Cone of Cold and Arcane Explosion can break it too. In trouble: Ice Block (**C**, from 25), Blink (**R**, from 20).
 **Per 10 levels:**
 - 10: Frost Nova (**V**). First talent: Improved Frostbolt (a shorter cast). Then Frostbite (a talent) at 15: your slows can freeze the enemy for 5 seconds. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
 - 20: Ice Lance (**F**, a talent): 300% more damage on a Frozen enemy. Blizzard (**Shift-1**), Blink (**R**), Evocation (**F1**), Mana Shield (**Z**). Then Frost Ward (**F2**) at 22, Counterspell (**E**) at 24, Ice Block (**C**, a talent) at 25, Cone of Cold (**Shift-F**) at 26.
@@ -926,8 +926,8 @@ Before you start: Lightning Shield (**Shift-Z**, from 8) on. Searing Totem (**5*
 3. Lightning Bolt (**1**) as your filler.
 4. Three or more enemies: Fire Nova (**Shift-4**, from 12) and Chain Lightning (**Shift-1**, from 32) when they are ready.
 5. Lightning Mastery (**Q**, from 40) for an elite or a big group.
-6. Keep Earth Shock (**E**) for when the enemy casts: it interrupts the cast.
-Low on health: Healing Wave (**C**). Enemy too close: Earthbind Totem (**V**) or Frost Shock (**4**, from 20).
+6. Keep Earth Shock (**E**, from 4) for when the enemy casts: it interrupts the cast.
+Low on health: Healing Wave (**C**). Enemy too close: Earthbind Totem (**V**, from 6) or Frost Shock (**4**, from 20).
 **Per 10 levels:**
 - 10: Lightning Bolt (**1**), Earth Shock (**E**, from 4), Lightning Shield (**Shift-Z**, from 8). Flame Shock (**2**), Searing Totem (**5**, from a quest). First talents: Convection, Concussion (passive). Talent levels here are the earliest; a perk can bring them up to 5 levels sooner. Then Fire Nova (**Shift-4**) and Purge (**Shift-Q**) at 12, Tremor Totem (**Shift-F**) at 18.
 - 20: Frost Shock (**4**), Ghost Wolf (**R**), Call of the Elements (**Ctrl-1**). Elemental Focus (a talent, passive). Then Totemic Call (**Shift-R**) at 22. Earthbound (a talent) at 25: Earthbind Totem (**V**) holds enemies in place for 5 seconds, only at the moment you put it down. Magma Totem (block D) at 26.
@@ -942,11 +942,11 @@ Low on health: Healing Wave (**C**). Enemy too close: Earthbind Totem (**V**) or
 		{ band = 2, title = "Enhancement: damage up close", body = [[
 From level 1: you hit with your weapon, with Rockbiter Weapon on it. The guides level as Enhancement: they call it the comfortable choice. Use a slow two-handed weapon. Stormstrike is a talent, 25 at the earliest; Windfury Weapon comes at 30 from the trainer. Mana is your limit: when it runs low, stop casting and keep hitting. One guide's advice for the weapon buff: Rockbiter Weapon alone, Flametongue Weapon in a group, Windfury Weapon from 30. In a small group Enhancement can tank for a while with Rockbiter Weapon (Spirit Weapons then gives more threat), but there is no taunt and no defensive cooldown.
 **Simple order:**
-Before you start: weapon buff on (block D), Lightning Shield (**Shift-Z**), Searing Totem (**5**) or your totems down.
+Before you start: weapon buff on (block D), Lightning Shield (**Shift-Z**, from 8), Searing Totem (**5**, from 10) or your totems down.
 1. Pull with Lightning Bolt (**1**). **Pull** = hit one enemy from a distance so it comes to you.
 2. Stormstrike (**1**, from 25) whenever it is ready.
 3. Lightning Bolt (**1**) at 5 stacks of Maelstrom Weapon (from 35): then it is instant and free.
-4. Flame Shock (**2**, from 10) on an enemy that will live 12 more seconds. Already burning, or the enemy will die sooner: Earth Shock (**E**). With Stormstrike (from 25), press it right after Stormstrike: then it hits harder. Against an enemy that casts spells, use no shock until it starts one, then Earth Shock (**E**) stops it.
+4. Flame Shock (**2**, from 10) on an enemy that will live 12 more seconds. Already burning, or the enemy will die sooner: Earth Shock (**E**, from 4). With Stormstrike (from 25), press it right after Stormstrike: then it hits harder. Against an enemy that casts spells, use no shock until it starts one, then Earth Shock (**E**) stops it.
 5. Fire Nova (**Shift-4**, from 12) when a Fire totem is down and you have mana to spare; mostly against more enemies.
 6. Rage of the Farseer (**Q**, from 40) for an elite or a big pull.
 7. Otherwise just keep hitting.
@@ -996,7 +996,7 @@ From level 4 (Corruption) and 8 (Bane of Agony). You put DoTs on the enemy and l
 4. Siphon Life (**F4**, from 30), only on an enemy that will live long.
 5. Immolate (**3**) only on a tough enemy.
 6. Tough enemy: add your curse (**Shift-V**). The guides differ on how early.
-7. Filler: until about level 30 your wand (Shoot; not on the block, put it on your own bar), then Drain Life (**C**). The guides differ a little on when to switch.
+7. Filler: until about level 30 your wand (Shoot; not on the block, put it on your own bar), then Drain Life (**C**, from 14). The guides differ a little on when to switch.
 8. Shadow Trance lights up (Nightfall, from 25)? Shadow Bolt (**1**): it is instant then.
 9. From 40: Wrack (block D) instead of Drain Life when your health is fine. Put your DoTs on first.
 10. More health than mana? Life Tap (**F**, from 6).

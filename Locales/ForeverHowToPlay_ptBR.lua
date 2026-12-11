@@ -514,8 +514,8 @@ Antes da luta, como conjurador: Marca do Indomado (**Shift-X**) e Espinhos (**Sh
 			{ band = 1, title = "Equilíbrio: dano à distância", body = [[
 A partir do nível 1: Ira está lá desde o começo, Fogo Lunar vem no 4. Forma de Luniscante é um talento, no mínimo nível 40. Os guias dizem que subir de nível como Equilíbrio funciona, mas é mais lento que o felino. Alguns guias pegam a Forma de Luniscante mais tarde (Zygor no 53): 40 não é regra.
 **Ordem simples:**
-Antes da luta: Marca do Indomado (**Shift-X**) e Espinhos (**Shift-Z**).
-1. Ira (**1**) para puxar, ou Fogo Lunar (**2**) onde há muitos jogadores.
+Antes da luta: Marca do Indomado (**Shift-X**) e Espinhos (**Shift-Z**, a partir do 6).
+1. Ira (**1**) para puxar, ou Fogo Lunar (**2**, a partir do 4) onde há muitos jogadores.
 2. Fogo Lunar (**2**).
 3. Nuvem de Insetos (**4**, a partir do 25).
 4. Ira (**1**) para preencher.
@@ -535,8 +535,8 @@ Pouca mana? Continue com Ira: é barata.
 			{ band = 3, title = "Restauração: curandeiro", body = [[
 A partir do nível 1: Toque de Cura está lá desde o começo. Os guias não recomendam curar para subir de nível sozinho (os inimigos morrem devagar): suba de nível com Ira e Fogo Lunar, e cure em masmorras. Um **HoT** é uma cura que cura aos poucos.
 **Ordem simples (em grupo):**
-Antes da luta: Marca do Indomado (**Shift-X**; Dádiva do Indomado em grupo) e Espinhos (**Shift-Z**) no tanque.
-1. Rejuvenescer (**F4**) no tanque.
+Antes da luta: Marca do Indomado (**Shift-X**; Dádiva do Indomado em grupo) e Espinhos (**Shift-Z**, a partir do 6) no tanque.
+1. Rejuvenescer (**F4**, a partir do 4) no tanque.
 2. Recrescimento (**F2**, a partir do 12) em alguém com pouca vida.
 3. Recomposição Rápida (**Shift-F1**, a partir do 25): só em alguém que tem seu Rejuvenescer ou seu Recrescimento.
 4. Crescimento Silvestre (**Shift-2**, a partir do 40) quando mais pessoas levam dano.
@@ -583,14 +583,14 @@ A partir do nível 10 (Postura de Defesa, de uma missão; a mesma missão dá Pr
 A partir do nível 1. Você usa uma arma grande de duas mãos e quase sempre fica na Postura de Batalha. Os grandes passos são Golpes a Esmo no 30 e Golpe Mortal no 40. Uma arma nova é o seu maior ganho. Você não tem cura própria, a não ser Ímpeto da Vitória (a partir do 20), então comida e ataduras continuam úteis. Os guias não concordam sobre qual árvore sobe de nível mais rápido; as três funcionam.
 **Ordem simples:**
 1. Postura de Batalha (**Ctrl-1**), Brado de Batalha (**Shift-X**) se você tiver a Raiva.
-2. Investida (**R**) para começar. Fúria Sanguinária (**F1**, a partir do 10) quando estiver com pouca Raiva.
-3. Dilacerar (**Shift-Z**), se o inimigo vai viver um tempo.
+2. Investida (**R**, a partir do 4) para começar. Fúria Sanguinária (**F1**, a partir do 10) quando estiver com pouca Raiva.
+3. Dilacerar (**Shift-Z**, a partir do 4), se o inimigo vai viver um tempo.
 4. Subjugar (**2**, a partir do 12) assim que acender.
 5. Golpe Mortal (**3**, a partir do 40) sempre que estiver pronto; guarde 30 de Raiva para ele.
 6. Batida (**Shift-C**, a partir do 20) logo depois de um golpe normal.
 7. Inimigo abaixo de 20% de vida: Executar (**4**, a partir do 24), quando você não precisa da Raiva para o próximo inimigo.
 8. Ímpeto da Vitória (**F2**, a partir do 20) depois de matar, quando falta vida.
-9. Dois inimigos: Golpes a Esmo (**Q**, a partir do 30), depois Cutilada (**Shift-4**, a partir do 20). Antes do 30: Trovoada (**Shift-1**).
+9. Dois inimigos: Golpes a Esmo (**Q**, a partir do 30), depois Cutilada (**Shift-4**, a partir do 20). Antes do 30: Trovoada (**Shift-1**, a partir do 6).
 10. Raiva sobrando: Golpe Heroico (**1**).
 **A cada 10 níveis:**
 - 10: Golpe Heroico (**1**), Investida (**R**), Dilacerar (**Shift-Z**), Trovoada (**Shift-1**), Cortar Tendão (**V**), Brado de Batalha (**Shift-X**), Fúria Sanguinária (**F1**). Depois Subjugar (**2**) no 12, Brado Desmoralizador (**Shift-2**) no 14.
@@ -635,7 +635,7 @@ A partir do nível 8 (Mísseis Arcanos). Impacto Arcano é um talento, no mínim
 2. Ira Arcana (**Shift-F1**, a partir do 25) sempre que estiver pronta.
 3. Impacto Arcano (**1**, a partir do 20): um ou dois, num chefe até quatro. Cada um faz o próximo custar mais mana.
 4. Salva de Mísseis (a partir do 15) acendeu? Mísseis Arcanos (**3**) na hora: de graça e duas vezes mais rápido.
-5. Inimigo perto de você? Nova Congelante (**V**), afaste-se.
+5. Inimigo perto de você? Nova Congelante (**V**, a partir do 10), afaste-se.
 6. Quase morto: sua varinha (**Ctrl-3**, até o 40) ou Impacto de Fogo (**5**).
 7. Inimigo difícil ou chefe: Presença de Espírito (**Shift-3**, a partir do 30), depois Ira Arcana para um grande golpe instantâneo. A partir do 40, também Poder Arcano (**Q**).
 Vários inimigos: Nova Congelante (**V**), depois Explosão Arcana (**Shift-2**, a partir do 14). Pouca mana? Evocação (**F1**, a partir do 20).
@@ -655,9 +655,9 @@ A partir do nível 1 (Bola de Fogo). Ignimpacto é um talento, no mínimo nível
 **Ordem simples:**
 1. Abra de longe com Ignimpacto (**4**, a partir do 20). Antes disso: Bola de Fogo (**1**).
 2. Bola de Fogo (**1**) como seu feitiço normal.
-3. Impacto de Fogo (**5**) sempre que estiver pronto. A partir do 25, cada Impacto de Fogo dá um acúmulo de Aquecendo.
+3. Impacto de Fogo (**5**, a partir do 6) sempre que estiver pronto. A partir do 25, cada Impacto de Fogo dá um acúmulo de Aquecendo.
 4. Três acúmulos de Aquecendo (a partir do 25)? Ignimpacto (**4**).
-5. Inimigo perto: Calcinar (**Ctrl-1**, a partir do 22) em vez de Bola de Fogo, ou Nova Congelante (**V**) e afaste-se. A partir do 30: Onda de Impacto (**F3**) enquanto o inimigo ainda estiver bem ao seu lado (só atinge ao seu redor).
+5. Inimigo perto: Calcinar (**Ctrl-1**, a partir do 22) em vez de Bola de Fogo, ou Nova Congelante (**V**, a partir do 10) e afaste-se. A partir do 30: Onda de Impacto (**F3**) enquanto o inimigo ainda estiver bem ao seu lado (só atinge ao seu redor).
 6. Quase morto: sua varinha (**Ctrl-3**, até o 40) ou Impacto de Fogo.
 7. Elite ou chefe, a partir do 40: Combustão (**Q**).
 Vários inimigos: Nova Congelante (**V**), se afaste, depois Golpe Flamejante (**Shift-4**, a partir do 16). O dano dele quebra a Nova Congelante, então se afaste antes de lançar. Onda de Impacto (**F3**, a partir do 30) só atinge inimigos bem ao seu redor: use quando eles voltarem até você.
@@ -677,11 +677,11 @@ A partir do nível 4 (Seta de Gelo); Nova Congelante vem no 10. Lança de Gelo �
 **Ordem simples:**
 1. Seta de Gelo (**2**) do mais longe que puder. Cada acerto deixa o inimigo lento.
 2. Inimigo Congelado (por Nova Congelante, ou pelo talento Queimadura de Frio)? Lança de Gelo (**F**, a partir do 20).
-3. Inimigo perto? Nova Congelante (**V**), afaste-se, Seta de Gelo, depois Lança de Gelo.
+3. Inimigo perto? Nova Congelante (**V**, a partir do 10), afaste-se, Seta de Gelo, depois Lança de Gelo.
 4. Dedos Glaciais acendeu (a partir do 30)? Lança de Gelo.
 5. Lança de Gelo não está pronta e o inimigo está perto: Cone de Frio (**Shift-F**, a partir do 26).
-6. Quase morto: sua varinha (**Ctrl-3**, até o 40) ou Impacto de Fogo (**5**).
-Vários inimigos (a partir do 14): Nova Congelante (**V**), Cone de Frio (**Shift-F**, a partir do 26), Explosão Arcana (**Shift-2**). Nevasca (**Shift-1**, a partir do 20): primeiro se afaste dos inimigos congelados, porque o dano dela quebra a Nova Congelante. O dano de Cone de Frio e Explosão Arcana também pode quebrá-la. Em apuros: Bloco de Gelo (**C**, a partir do 25), Lampejo (**R**).
+6. Quase morto: sua varinha (**Ctrl-3**, até o 40) ou Impacto de Fogo (**5**, a partir do 6).
+Vários inimigos (a partir do 14): Nova Congelante (**V**), Cone de Frio (**Shift-F**, a partir do 26), Explosão Arcana (**Shift-2**). Nevasca (**Shift-1**, a partir do 20): primeiro se afaste dos inimigos congelados, porque o dano dela quebra a Nova Congelante. O dano de Cone de Frio e Explosão Arcana também pode quebrá-la. Em apuros: Bloco de Gelo (**C**, a partir do 25), Lampejo (**R**, a partir do 20).
 **A cada 10 níveis:**
 - 10: Nova Congelante (**V**). Primeiro talento: Seta de Gelo Aprimorada (conjuração mais curta). Depois Queimadura de Frio (um talento) no 15: suas lentidões podem congelar o inimigo por 5 segundos. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis.
 - 20: Lança de Gelo (**F**, um talento): 300% mais dano num inimigo Congelado. Nevasca (**Shift-1**), Lampejo (**R**), Evocação (**F1**), Escudo de Mana (**Z**). Depois Proteção contra Gelo (**F2**) no 22, Contrafeitiço (**E**) no 24, Bloco de Gelo (**C**, um talento) no 25, Cone de Frio (**Shift-F**) no 26.
@@ -906,8 +906,8 @@ Antes de começar: Escudo de Raios (**Shift-Z**, a partir do 8) ligado. Totem Ca
 3. Raio (**1**) para preencher.
 4. Três ou mais inimigos: Nova de Fogo (**Shift-4**, a partir do 12) e Cadeia de Raios (**Shift-1**, a partir do 32) quando estiverem prontas.
 5. Maestria em Raio (**Q**, a partir do 40) para um elite ou um grupo grande.
-6. Guarde Choque Terreno (**E**) para quando o inimigo lançar um feitiço: ele interrompe o feitiço.
-Pouca vida: Onda Curativa (**C**). Inimigo perto demais: Totem de Prisão Terrena (**V**) ou Choque Gélido (**4**, a partir do 20).
+6. Guarde Choque Terreno (**E**, a partir do 4) para quando o inimigo lançar um feitiço: ele interrompe o feitiço.
+Pouca vida: Onda Curativa (**C**). Inimigo perto demais: Totem de Prisão Terrena (**V**, a partir do 6) ou Choque Gélido (**4**, a partir do 20).
 **A cada 10 níveis:**
 - 10: Raio (**1**), Choque Terreno (**E**, a partir do 4), Escudo de Raios (**Shift-Z**, a partir do 8). Choque Flamejante (**2**), Totem Calcinante (**5**, de uma missão). Primeiros talentos: Convecção, Concussão (passivo). Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis. Depois Nova de Fogo (**Shift-4**) e Expurgar (**Shift-Q**) no 12, Totem Sísmico (**Shift-F**) no 18.
 - 20: Choque Gélido (**4**), Lobo Fantasma (**R**), Chamado dos Elementos (**Ctrl-1**). Concentração Elemental (um talento, passivo). Depois Chamado Totêmico (**Shift-R**) no 22. Prisão Terrena (um talento) no 25: Totem de Prisão Terrena (**V**) prende os inimigos no lugar por 5 segundos, só no momento em que você o coloca. Totem de Magma (bloco D) no 26.
@@ -922,11 +922,11 @@ Pouca vida: Onda Curativa (**C**). Inimigo perto demais: Totem de Prisão Terren
 			{ band = 2, title = "Aperfeiçoamento: dano corpo a corpo", body = [[
 A partir do nível 1: você bate com sua arma, com Arma Trinca-pedra nela. Os guias sobem de nível como Aperfeiçoamento: eles dizem que é a escolha confortável. Use uma arma lenta de duas mãos. Ataque da Tempestade é um talento, no mínimo nível 25; Arma de Fúria dos Ventos vem no 30 do treinador. A mana é o seu limite: quando ela fica baixa, pare de lançar e continue batendo. O conselho de um guia para o buff de arma: Arma Trinca-pedra sozinho, Arma de Labaredas em grupo, Arma de Fúria dos Ventos a partir do 30. Num grupo pequeno, Aperfeiçoamento pode tanquear por um tempo com Arma Trinca-pedra (Armas Espirituais então dá mais ameaça), mas não há provocação nem recarga defensiva.
 **Ordem simples:**
-Antes de começar: buff de arma ligado (bloco D), Escudo de Raios (**Shift-Z**), Totem Calcinante (**5**) ou seus totens no chão.
+Antes de começar: buff de arma ligado (bloco D), Escudo de Raios (**Shift-Z**, a partir do 8), Totem Calcinante (**5**, a partir do 10) ou seus totens no chão.
 1. Puxe com Raio (**1**). **Puxar** = acertar um inimigo de longe, para ele vir até você.
 2. Ataque da Tempestade (**1**, a partir do 25) sempre que estiver pronto.
 3. Raio (**1**) com 5 acúmulos de Arma da Voragem (a partir do 35): aí ele é instantâneo e de graça.
-4. Choque Flamejante (**2**, a partir do 10) num inimigo que vai viver ainda 12 segundos ou mais. Já está queimando, ou o inimigo vai morrer antes? Então Choque Terreno (**E**); a partir do 25, logo depois de Ataque da Tempestade, porque aí ele acerta mais forte. Contra um inimigo que lança feitiços: nenhum choque até ele começar um feitiço; então Choque Terreno (**E**) o interrompe.
+4. Choque Flamejante (**2**, a partir do 10) num inimigo que vai viver ainda 12 segundos ou mais. Já está queimando, ou o inimigo vai morrer antes? Então Choque Terreno (**E**, a partir do 4); a partir do 25, logo depois de Ataque da Tempestade, porque aí ele acerta mais forte. Contra um inimigo que lança feitiços: nenhum choque até ele começar um feitiço; então Choque Terreno (**E**) o interrompe.
 5. Nova de Fogo (**Shift-4**, a partir do 12) quando um totem de Fogo está no chão e sobra mana; mais contra vários inimigos.
 6. Fúria do Clarividente (**Q**, a partir do 40) para um elite ou uma puxada grande.
 7. Fora isso, só continue batendo.
@@ -975,7 +975,7 @@ A partir do nível 4 (Corrupção) e 8 (Ruína da Agonia). Você coloca DoTs no 
 4. Sifão de Vida (**F4**, a partir do 30), só num inimigo que vai viver muito.
 5. Imolação (**3**) só num inimigo difícil.
 6. Inimigo difícil: coloque também sua maldição (**Shift-V**). Os guias divergem sobre quão cedo.
-7. Para preencher: até mais ou menos o nível 30, sua varinha (Atirar; não está no bloco, coloque numa barra sua), depois Drenar Vida (**C**). Os guias divergem um pouco sobre quando trocar.
+7. Para preencher: até mais ou menos o nível 30, sua varinha (Atirar; não está no bloco, coloque numa barra sua), depois Drenar Vida (**C**, a partir do 14). Os guias divergem um pouco sobre quando trocar.
 8. Transe Sombrio acendeu (Martelo do Ocaso, a partir do 25)? Seta Sombria (**1**): aí ela é instantânea.
 9. A partir do 40: Destruição (bloco D) em vez de Drenar Vida quando sua vida está boa. Coloque seus DoTs primeiro.
 10. Mais vida que mana? Conversão de Vida (**F**, a partir do 6).

@@ -515,8 +515,8 @@ Vor dem Kampf, als Zauberwirker: Mal der Wildnis (**Shift-X**) und Dornen (**Shi
 			{ band = 1, title = "Gleichgewicht: Schaden aus der Ferne", body = [[
 Ab Stufe 1: Zorn hast du von Anfang an, Mondfeuer kommt mit 4. Moonkingestalt ist ein Talent, frühestens 40. Die Guides sagen, Leveln als Gleichgewicht klappt, ist aber langsamer als die Katze. Manche Guides nehmen Moonkingestalt später (Zygor mit 53): 40 ist keine Regel.
 **Einfache Reihenfolge:**
-Vor dem Kampf: Mal der Wildnis (**Shift-X**) und Dornen (**Shift-Z**).
-1. Zorn (**1**) zum Pullen, oder Mondfeuer (**2**), wo viele Spieler sind.
+Vor dem Kampf: Mal der Wildnis (**Shift-X**) und Dornen (**Shift-Z**, ab 6).
+1. Zorn (**1**) zum Pullen, oder Mondfeuer (**2**, ab 4), wo viele Spieler sind.
 2. Mondfeuer (**2**).
 3. Insektenschwarm (**4**, ab 25).
 4. Zorn (**1**) als Füller.
@@ -536,8 +536,8 @@ Wenig Mana? Bleib bei Zorn: Er ist billig.
 			{ band = 3, title = "Wiederherstellung: Heiler", body = [[
 Ab Stufe 1: Heilende Berührung hast du von Anfang an. Die Guides raten vom Heilen beim Leveln allein ab (Gegner sterben langsam): Level mit Zorn und Mondfeuer und heile in Dungeons. Ein **HoT** ist eine Heilung, die nach und nach heilt.
 **Einfache Reihenfolge (in einer Gruppe):**
-Vor dem Kampf: Mal der Wildnis (**Shift-X**; Gabe der Wildnis in einer Gruppe) und Dornen (**Shift-Z**) auf den Tank.
-1. Verjüngung (**F4**) auf den Tank.
+Vor dem Kampf: Mal der Wildnis (**Shift-X**; Gabe der Wildnis in einer Gruppe) und Dornen (**Shift-Z**, ab 6) auf den Tank.
+1. Verjüngung (**F4**, ab 4) auf den Tank.
 2. Nachwachsen (**F2**, ab 12) auf jemanden mit wenig Gesundheit.
 3. Rasche Heilung (**Shift-F1**, ab 25): nur auf jemanden, der deine Verjüngung oder dein Nachwachsen hat.
 4. Wildwuchs (**Shift-2**, ab 40), wenn mehrere Leute Schaden nehmen.
@@ -584,14 +584,14 @@ Ab Stufe 10 (Verteidigungshaltung, aus einer Quest; dieselbe Quest gibt Spott un
 Ab Stufe 1. Du trägst eine große Zweihandwaffe und stehst fast immer in Kampfhaltung. Die großen Schritte sind Weitreichende Stöße mit 30 und Tödlicher Stoß mit 40. Eine neue Waffe ist dein größter Gewinn. Du hast keine eigene Heilung außer Siegesrausch (ab 20), also halt Essen und Verbände bereit. Die Guides sind sich nicht einig, welcher Baum am schnellsten levelt; alle drei funktionieren.
 **Einfache Reihenfolge:**
 1. Kampfhaltung (**Ctrl-1**), Schlachtruf (**Shift-X**), wenn du die Wut hast.
-2. Sturmangriff (**R**) zum Start. Blutrausch (**F1**, ab 10), wenn du wenig Wut hast.
-3. Verwunden (**Shift-Z**), wenn der Gegner eine Weile lebt.
+2. Sturmangriff (**R**, ab 4) zum Start. Blutrausch (**F1**, ab 10), wenn du wenig Wut hast.
+3. Verwunden (**Shift-Z**, ab 4), wenn der Gegner eine Weile lebt.
 4. Überwältigen (**2**, ab 12), sobald es aufleuchtet.
 5. Tödlicher Stoß (**3**, ab 40), sobald er bereit ist; heb 30 Wut dafür auf.
 6. Zerschmettern (**Shift-C**, ab 20) direkt nach einem normalen Schlag.
 7. Gegner unter 20 % Gesundheit: Hinrichten (**4**, ab 24), wenn du die Wut nicht für den nächsten Gegner brauchst.
 8. Siegesrausch (**F2**, ab 20), nachdem du einen Gegner getötet hast, wenn dir Gesundheit fehlt.
-9. Zwei Gegner: Weitreichende Stöße (**Q**, ab 30), dann Spalten (**Shift-4**, ab 20). Vor 30: Donnerknall (**Shift-1**).
+9. Zwei Gegner: Weitreichende Stöße (**Q**, ab 30), dann Spalten (**Shift-4**, ab 20). Vor 30: Donnerknall (**Shift-1**, ab 6).
 10. Wut übrig: Heldenhafter Stoß (**1**).
 **Alle 10 Stufen:**
 - 10: Heldenhafter Stoß (**1**), Sturmangriff (**R**), Verwunden (**Shift-Z**), Donnerknall (**Shift-1**), Kniesehne (**V**), Schlachtruf (**Shift-X**), Blutrausch (**F1**). Danach Überwältigen (**2**) mit 12, Demoralisierender Ruf (**Shift-2**) mit 14.
@@ -636,7 +636,7 @@ Ab Stufe 8 (Arkane Geschosse). Arkanschlag ist ein Talent, frühestens 20; bis d
 2. Arkaner Zorn (**Shift-F1**, ab 25), sobald er bereit ist.
 3. Arkanschlag (**1**, ab 20): einer oder zwei, auf einem Boss bis zu vier. Jeder macht den nächsten teurer an Mana.
 4. Geschosssalve (ab 15) leuchtet auf? Sofort Arkane Geschosse (**3**): kostenlos und doppelt so schnell.
-5. Gegner nah bei dir? Frostnova (**V**), geh ein Stück weg.
+5. Gegner nah bei dir? Frostnova (**V**, ab 10), geh ein Stück weg.
 6. Fast tot: dein Zauberstab (**Ctrl-3**, bis 40) oder Feuerschlag (**5**).
 7. Zäher Gegner oder Boss: Geistesgegenwart (**Shift-3**, ab 30), dann Arkaner Zorn für einen großen spontanen Treffer. Ab 40 auch Arkane Macht (**Q**).
 Mehrere Gegner: Frostnova (**V**), dann Arkane Explosion (**Shift-2**, ab 14). Wenig Mana? Hervorrufung (**F1**, ab 20).
@@ -656,9 +656,9 @@ Ab Stufe 1 (Feuerball). Pyroschlag ist ein Talent, frühestens 20. Das echte Feu
 **Einfache Reihenfolge:**
 1. Eröffne aus der Ferne mit Pyroschlag (**4**, ab 20). Davor: Feuerball (**1**).
 2. Feuerball (**1**) als dein normaler Zauber.
-3. Feuerschlag (**5**), sobald er bereit ist. Ab 25 gibt jeder Feuerschlag einen Stapel Aufwärmen.
+3. Feuerschlag (**5**, ab 6), sobald er bereit ist. Ab 25 gibt jeder Feuerschlag einen Stapel Aufwärmen.
 4. Drei Stapel Aufwärmen (ab 25)? Pyroschlag (**4**).
-5. Gegner nah: Versengen (**Ctrl-1**, ab 22) statt Feuerball, oder Frostnova (**V**) und geh ein Stück weg. Ab 30: Druckwelle (**F3**), solange der Gegner noch direkt neben dir steht (sie trifft nur um dich herum).
+5. Gegner nah: Versengen (**Ctrl-1**, ab 22) statt Feuerball, oder Frostnova (**V**, ab 10) und geh ein Stück weg. Ab 30: Druckwelle (**F3**), solange der Gegner noch direkt neben dir steht (sie trifft nur um dich herum).
 6. Fast tot: dein Zauberstab (**Ctrl-3**, bis 40) oder Feuerschlag.
 7. Elitegegner oder Boss, ab 40: Verbrennung (**Q**).
 Mehrere Gegner: Frostnova (**V**), geh ein Stück weg, dann Flammenstoß (**Shift-4**, ab 16). Sein Schaden bricht Frostnova, also geh weg, bevor du ihn wirkst. Druckwelle (**F3**, ab 30) trifft nur Gegner direkt um dich herum: nutze sie, wenn sie wieder bei dir sind.
@@ -678,11 +678,11 @@ Ab Stufe 4 (Frostblitz); Frostnova kommt mit 10. Eislanze ist ein Talent, frühe
 **Einfache Reihenfolge:**
 1. Frostblitz (**2**) aus so großer Entfernung wie möglich. Jeder Treffer verlangsamt den Gegner.
 2. Gegner eingefroren (durch Frostnova oder durch das Talent Erfrierung)? Eislanze (**F**, ab 20).
-3. Gegner nah? Frostnova (**V**), geh ein Stück weg, Frostblitz, dann Eislanze.
+3. Gegner nah? Frostnova (**V**, ab 10), geh ein Stück weg, Frostblitz, dann Eislanze.
 4. Eisige Finger leuchtet auf (ab 30)? Eislanze.
 5. Eislanze nicht bereit und der Gegner ist nah: Kältekegel (**Shift-F**, ab 26).
-6. Fast tot: dein Zauberstab (**Ctrl-3**, bis 40) oder Feuerschlag (**5**).
-Mehrere Gegner (ab 14): Frostnova (**V**), Kältekegel (**Shift-F**, ab 26), Arkane Explosion (**Shift-2**). Blizzard (**Shift-1**, ab 20): Geh zuerst von den eingefrorenen Gegnern weg, denn sein Schaden bricht Frostnova. Auch der Schaden von Kältekegel und Arkane Explosion kann sie brechen. In Not: Eisblock (**C**, ab 25), Blinzeln (**R**).
+6. Fast tot: dein Zauberstab (**Ctrl-3**, bis 40) oder Feuerschlag (**5**, ab 6).
+Mehrere Gegner (ab 14): Frostnova (**V**), Kältekegel (**Shift-F**, ab 26), Arkane Explosion (**Shift-2**). Blizzard (**Shift-1**, ab 20): Geh zuerst von den eingefrorenen Gegnern weg, denn sein Schaden bricht Frostnova. Auch der Schaden von Kältekegel und Arkane Explosion kann sie brechen. In Not: Eisblock (**C**, ab 25), Blinzeln (**R**, ab 20).
 **Alle 10 Stufen:**
 - 10: Frostnova (**V**). Erstes Talent: Verbesserter Frostblitz (eine kürzere Zauberzeit). Danach Erfrierung (ein Talent) mit 15: Deine Verlangsamungen können den Gegner 5 Sekunden lang einfrieren. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
 - 20: Eislanze (**F**, ein Talent): 300% mehr Schaden auf einen eingefrorenen Gegner. Blizzard (**Shift-1**), Blinzeln (**R**), Hervorrufung (**F1**), Manaschild (**Z**). Danach Frostzauberschutz (**F2**) mit 22, Gegenzauber (**E**) mit 24, Eisblock (**C**, ein Talent) mit 25, Kältekegel (**Shift-F**) mit 26.
@@ -907,8 +907,8 @@ Bevor du anfängst: Blitzschlagschild (**Shift-Z**, ab 8) an. Totem der Verbrenn
 3. Blitzschlag (**1**) als Füller.
 4. Drei oder mehr Gegner: Feuernova (**Shift-4**, ab 12) und Kettenblitzschlag (**Shift-1**, ab 32), wenn sie bereit sind.
 5. Blitzbeherrschung (**Q**, ab 40) für einen Elitegegner oder eine große Gruppe.
-6. Heb dir Erdschock (**E**) auf, bis der Gegner zaubert: Er unterbricht den Zauber.
-Wenig Gesundheit: Welle der Heilung (**C**). Gegner zu nah: Totem der Erdbindung (**V**) oder Frostschock (**4**, ab 20).
+6. Heb dir Erdschock (**E**, ab 4) auf, bis der Gegner zaubert: Er unterbricht den Zauber.
+Wenig Gesundheit: Welle der Heilung (**C**). Gegner zu nah: Totem der Erdbindung (**V**, ab 6) oder Frostschock (**4**, ab 20).
 **Alle 10 Stufen:**
 - 10: Blitzschlag (**1**), Erdschock (**E**, ab 4), Blitzschlagschild (**Shift-Z**, ab 8). Flammenschock (**2**), Totem der Verbrennung (**5**, aus einer Quest). Erste Talente: Konvektion, Erschütterung (passiv). Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen. Danach Feuernova (**Shift-4**) und Reinigen (**Shift-Q**) mit 12, Totem des Erdstoßes (**Shift-F**) mit 18.
 - 20: Frostschock (**4**), Geisterwolf (**R**), Ruf der Elemente (**Ctrl-1**). Elementarfokus (ein Talent, passiv). Danach Totemischer Ruf (**Shift-R**) mit 22. Erdgebunden (ein Talent) mit 25: Totem der Erdbindung (**V**) hält Gegner 5 Sekunden lang an ihrem Platz fest, nur in dem Moment, in dem du es aufstellst. Totem der glühenden Magma (Block D) mit 26.
@@ -923,11 +923,11 @@ Wenig Gesundheit: Welle der Heilung (**C**). Gegner zu nah: Totem der Erdbindung
 			{ band = 2, title = "Verstärkung: Schaden aus der Nähe", body = [[
 Ab Stufe 1: Du schlägst mit deiner Waffe zu, mit Waffe des Felsbeißers darauf. Die Guides leveln als Verstärkung: Sie nennen es die bequeme Wahl. Nimm eine langsame Zweihandwaffe. Sturmschlag ist ein Talent, frühestens 25; Waffe des Windzorns kommt mit 30 vom Lehrer. Mana ist deine Grenze: Wenn es knapp wird, hör auf zu zaubern und schlag weiter zu. Der Rat eines Guides für den Waffen-Buff: Waffe des Felsbeißers allein, Waffe der Flammenzunge in einer Gruppe, Waffe des Windzorns ab 30. In einer kleinen Gruppe kann Verstärkung mit Waffe des Felsbeißers eine Weile tanken (Waffen der Geister gibt dann mehr Bedrohung), aber es gibt keinen Spott und keine Verteidigungs-Abklingzeit.
 **Einfache Reihenfolge:**
-Bevor du anfängst: Waffen-Buff an (Block D), Blitzschlagschild (**Shift-Z**), Totem der Verbrennung (**5**) oder deine Totems aufstellen.
+Bevor du anfängst: Waffen-Buff an (Block D), Blitzschlagschild (**Shift-Z**, ab 8), Totem der Verbrennung (**5**, ab 10) oder deine Totems aufstellen.
 1. Pullen mit Blitzschlag (**1**). **Pullen** = einen Gegner aus der Ferne treffen, damit er zu dir kommt.
 2. Sturmschlag (**1**, ab 25), sobald er bereit ist.
 3. Blitzschlag (**1**) bei 5 Stapeln Waffe des Mahlstroms (ab 35): Dann ist er spontan und kostenlos.
-4. Flammenschock (**2**, ab 10) auf einen Gegner, der noch 12 Sekunden oder länger lebt. Brennt er schon, oder stirbt der Gegner früher? Dann Erdschock (**E**); ab 25 direkt nach Sturmschlag, denn dann trifft er härter. Gegen einen Gegner, der Zauber wirkt: kein Schock, bis er einen Zauber beginnt, dann unterbricht ihn Erdschock (**E**).
+4. Flammenschock (**2**, ab 10) auf einen Gegner, der noch 12 Sekunden oder länger lebt. Brennt er schon, oder stirbt der Gegner früher? Dann Erdschock (**E**, ab 4); ab 25 direkt nach Sturmschlag, denn dann trifft er härter. Gegen einen Gegner, der Zauber wirkt: kein Schock, bis er einen Zauber beginnt, dann unterbricht ihn Erdschock (**E**).
 5. Feuernova (**Shift-4**, ab 12), wenn ein Feuer-Totem steht und du Mana übrig hast; vor allem gegen mehr Gegner.
 6. Zorn des Scharfsehers (**Q**, ab 40) für einen Elitegegner oder einen großen Pull.
 7. Sonst einfach weiter zuschlagen.
@@ -976,7 +976,7 @@ Ab Stufe 4 (Verderbnis) und 8 (Omen der Pein). Du legst DoTs auf den Gegner und 
 4. Lebensentzug (**F4**, ab 30), nur auf einen Gegner, der lange lebt.
 5. Feuerbrand (**3**) nur auf einen zähen Gegner.
 6. Zäher Gegner: Leg deinen Fluch dazu (**Shift-V**). Die Guides sind sich uneinig, wie früh.
-7. Füller: bis etwa Stufe 30 dein Zauberstab (Schießen; nicht auf dem Block, leg es auf deine eigene Leiste), dann Blutsauger (**C**). Die Guides sind sich etwas uneinig, wann du wechselst.
+7. Füller: bis etwa Stufe 30 dein Zauberstab (Schießen; nicht auf dem Block, leg es auf deine eigene Leiste), dann Blutsauger (**C**, ab 14). Die Guides sind sich etwas uneinig, wann du wechselst.
 8. Schattentrance leuchtet auf (Einbruch der Nacht, ab 25)? Schattenblitz (**1**): Er ist dann spontan.
 9. Ab 40: Zermürben (Block D) statt Blutsauger, wenn deine Gesundheit in Ordnung ist. Leg zuerst deine DoTs an.
 10. Mehr Gesundheit als Mana? Aderlass (**F**, ab 6).

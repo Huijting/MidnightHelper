@@ -57,6 +57,17 @@ IGNORE = {
     # 30 Nov 2026 (GEMETEN, bouwchat): Mana Tide Totem 16190 is a Restoration talent, TraitCond 42810 = 15 points
     # (tree 1082) = level 25; SpellLevels 17354 (rank 2, trainer) = 38. The text's "from 25" is right.
     ("C10", "SHAMAN", "Mana Tide Totem"): "talent at 25 (TraitCond 42810, 15 points); rank 2 at the trainer is 38",
+    # 11 Dec 2026 (Bouwchat 11-12 (3), C10 sweep): Insect Swarm is a Balance talent, tier 4 = 25 (tree GEMETEN in
+    # docs/forever/DRUID_ROLES_2026-11-16.md line 117; DB2 SpellLevels says "requires 20"). The text's 25 follows MH's
+    # rule "talent levels are the earliest", like Lacerate.
+    ("C10", "DRUID", "Insect Swarm"): "talent tier 4 = 25 (DRUID_ROLES doc); SpellLevels says 20",
+}
+# 11 Dec 2026 (Bouwchat 11-12 (3), C10 sweep): names in a SIDE REMARK of one role's Simple order, not a step of it. Key:
+# (check, class, role title prefix, English spell name). Only that role; the class's other roles are still checked.
+IGNORE_ROLE = {
+    ("C10", "HUNTER", "Survival", "Aimed Shot"): "side remark: Strider Kick shares a cooldown with it",
+    ("C10", "HUNTER", "Survival", "Multi-Shot"): "side remark: Strider Kick shares a cooldown with it",
+    ("C10", "ROGUE", "Subtlety", "Evasion"): "side remark: Preparation (from 30) makes it ready again",
 }
 
 # Spells that give Rage at once: a Rage step after one of these is fine (Enrage, GEMETEN ronde B 30 Nov; Bloodrage and
@@ -436,7 +447,8 @@ def main():
     if ctl["C10"]:
         # 30 Nov 2026 (Warrior check T13): passive talents the texts name but ForeverSpellIds does not know. They only end
         # the span of the name before them ("Defensive Stance … With Vanguard (from 25)" is Vanguard's 25, not the stance's).
-        stop_words = {"Vanguard", "Bastion", "Improved Slam", "Tactical Mastery", "Eclipse"}
+        # 11 Dec 2026: + Maelstrom Weapon ("Lightning Bolt at 5 stacks of Maelstrom Weapon (from 35)" is the talent's 35).
+        stop_words = {"Vanguard", "Bastion", "Improved Slam", "Tactical Mastery", "Eclipse", "Maelstrom Weapon"}
         allnames = sorted(set(ids) | stop_words, key=len, reverse=True)
         for r in roles:
             m = re.search(r"\*\*Simple order[^\n]*\*\*\n(.*?)\n\*\*", r["body"], re.S)
@@ -454,19 +466,50 @@ def main():
                             taken[i] = True
             spots.sort()
             fake = {"lay": "text", "cls": r["cls"], "band": r["band"], "lv": r["from"]}
+            # 11 Dec 2026 (Bouwchat 11-12 (3), C10 sweep): a name is judged ONCE per role, on the first "from N" any of its
+            # mentions carries. Before, every mention was judged on its own, so a repeat in the same sentence ("pick
+            # Lacerate and Primal Bite yourself", after "Primal Bite (**3**, from 40)") was reported as a missing level.
+            # A LEAD-IN before the name counts too, but only as "it is not promised earlier": the sentence the name stands
+            # in starts with "From N" ("6. From 20: Shadowburn", "From 34 that key is Explosive Trap"), or has "(from N):"
+            # before it in that sentence ("Several enemies (from 14): …"). A lead-in N above the data is a condition of the step
+            # (Searing Pain "From 25 (Demonic Brand)"), never reported; one below the data is a FOUT like any other.
+            said_by_name, lead_by_name, seen_names = {}, {}, set()
             for j, (a, z, nm) in enumerate(spots):
-                if nm in stop_words:
-                    continue
-                lv = earliest(nm, r["cls"])
-                if lv is None:
-                    continue  # not this class's spell (a pet's, an item, another class's name in a sentence)
-                c10_checked += 1
                 end = spots[j + 1][0] if j + 1 < len(spots) else len(text)
                 line_end = text.find("\n", z)
                 end = min(end, line_end if line_end >= 0 else len(text))
-                # (?![\d%]): "at 20% health" is no level (Paladin check T10, 30 Nov 2026)
-                said = re.search(r"\b(?:from|at)\s+(\d+)(?![\d%])", text[z:end])
-                said = int(said.group(1)) if said else None
+                # (?![\d%]): "at 20% health" is no level (Paladin check T10, 30 Nov 2026); "at 5 stacks" neither (11 Dec)
+                m_said = re.search(r"\b(?:from|at)\s+(\d+)(?![\d%])(?!\s+stacks)", text[z:end])
+                if m_said and nm not in said_by_name:
+                    said_by_name[nm] = int(m_said.group(1))
+                line_start = text.rfind("\n", 0, a) + 1
+                before = text[line_start:a]
+                sentence = re.split(r"[.!]\s+(?=[A-Z0-9])", before)[-1]
+                m_lead = re.match(r"\s*(?:\d+\.\s*)?From\s+(\d+)\b", sentence) or \
+                    re.search(r"\(from\s+(\d+)\):", sentence)
+                # only on the name's FIRST mention: "Fire Blast (**5**) … From 25 each Fire Blast gives …" is Heating Up's 25
+                if m_lead and nm not in seen_names:
+                    lead_by_name[nm] = int(m_lead.group(1))
+                seen_names.add(nm)
+            judged = set()
+            for j, (a, z, nm) in enumerate(spots):
+                if nm in stop_words or nm in judged:
+                    continue
+                judged.add(nm)
+                lv = earliest(nm, r["cls"])
+                if lv is None:
+                    continue  # not this class's spell (a pet's, an item, another class's name in a sentence)
+                if any(k[0] == "C10" and k[1] == r["cls"] and r["title"].startswith(k[2]) and k[3] == nm
+                       for k in IGNORE_ROLE):
+                    continue
+                c10_checked += 1
+                said = said_by_name.get(nm)
+                lead = lead_by_name.get(nm)
+                if said is None and lead is not None:
+                    if lead < lv and ("C10", r["cls"], nm) not in IGNORE:
+                        rep.add("FOUT", "C10", fake, "%s: %s stands after 'From %d', but nobody has it before %d (data)"
+                                % (r["title"], nm, lead, lv))
+                    continue
                 # FOUT = the text promises the spell EARLIER than anyone can have it; NAKIJKEN = no "from N" (the row
                 # shows only what you know, so this is text hygiene) or a later N than the data
                 if lv > r["from"] and said is None and ("C10", r["cls"], nm) not in IGNORE:
@@ -479,6 +522,8 @@ def main():
                     rep.add("NAKIJKEN", "C10", fake, "%s: %s says 'from %d', the data says %d" % (r["title"], nm, said, lv))
     print("  C10 checked %d spell names in the role orders" % c10_checked)
     for k, why in IGNORE.items():
+        print("  on purpose %s: %s" % ("/".join(k), why))
+    for k, why in IGNORE_ROLE.items():
         print("  on purpose %s: %s" % ("/".join(k), why))
     n = rep.show()
     print("\nRESULT: %d FOUT, %d NAKIJKEN (grouped by class/direction/layout; levels as ranges)" % (n["FOUT"], n["NAKIJKEN"]))

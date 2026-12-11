@@ -518,8 +518,8 @@ Antes del combate, como lanzador: Marca de lo salvaje (**Shift-X**) y Espinas (*
 			{ band = 1, title = "Equilibrio: daño a distancia", body = [[
 Desde el nivel 1: Cólera la tienes desde el principio, Fuegolunar llega en el 4. Forma de lechúcico lunar es un talento, como pronto en el 40. Las guías dicen que subir de nivel como Equilibrio funciona, pero es más lento que el felino. Algunas guías toman Forma de lechúcico lunar más tarde (Zygor en el 53): el 40 no es una regla.
 **Orden sencillo:**
-Antes del combate: Marca de lo salvaje (**Shift-X**) y Espinas (**Shift-Z**).
-1. Cólera (**1**) para hacer pull, o Fuegolunar (**2**) donde hay muchos jugadores.
+Antes del combate: Marca de lo salvaje (**Shift-X**) y Espinas (**Shift-Z**, desde el 6).
+1. Cólera (**1**) para hacer pull, o Fuegolunar (**2**, desde el 4) donde hay muchos jugadores.
 2. Fuegolunar (**2**).
 3. Enjambre de insectos (**4**, desde el 25).
 4. Cólera (**1**) como relleno.
@@ -539,8 +539,8 @@ Con Eclipse (3 puntos, desde el 32): una Cólera, y luego dos Fuego estelar (**3
 			{ band = 3, title = "Recuperación: sanador", body = [[
 Desde el nivel 1: Toque curativo lo tienes desde el principio. Las guías no aconsejan curar para subir de nivel en solitario (los enemigos mueren despacio): sube de nivel con Cólera y Fuegolunar, y cura en mazmorras. Un **HoT** es una cura que cura poco a poco.
 **Orden sencillo (en grupo):**
-Antes del combate: Marca de lo salvaje (**Shift-X**; Regalo de lo salvaje en grupo) y Espinas (**Shift-Z**) en el tanque.
-1. Rejuvenecimiento (**F4**) en el tanque.
+Antes del combate: Marca de lo salvaje (**Shift-X**; Regalo de lo salvaje en grupo) y Espinas (**Shift-Z**, desde el 6) en el tanque.
+1. Rejuvenecimiento (**F4**, desde el 4) en el tanque.
 2. Recrecimiento (**F2**, desde el 12) en alguien con poca salud.
 3. Arreglo rápido (**Shift-F1**, desde el 25): solo en alguien que tiene tu Rejuvenecimiento o tu Recrecimiento.
 4. Crecimiento salvaje (**Shift-2**, desde el 40) cuando varias personas reciben daño.
@@ -586,14 +586,14 @@ Desde el nivel 10 (Actitud defensiva, de una misión; la misma misión da Irrita
 Desde el nivel 1. Llevas una gran arma de dos manos y casi siempre estás en Actitud de batalla. Los grandes pasos son Golpes de barrido en el 30 y Golpe mortal en el 40. Un arma nueva es tu mayor mejora. No tienes cura propia, salvo Ataque de la victoria (desde el 20), así que ten a mano comida y vendas. Las guías no se ponen de acuerdo sobre qué árbol sube de nivel más rápido; los tres funcionan.
 **Orden sencillo:**
 1. Actitud de batalla (**Ctrl-1**), Grito de guerra (**Shift-X**) si tienes la Ira.
-2. Embestir (**R**) para empezar. Sanguinario (**F1**, desde el 10) cuando te falte Ira.
-3. Desgarrar (**Shift-Z**), si el enemigo va a vivir un rato.
+2. Embestir (**R**, desde el 4) para empezar. Sanguinario (**F1**, desde el 10) cuando te falte Ira.
+3. Desgarrar (**Shift-Z**, desde el 4), si el enemigo va a vivir un rato.
 4. Abrumar (**2**, desde el 12) en cuanto se ilumine.
 5. Golpe mortal (**3**, desde el 40) cada vez que esté listo; guarda 30 de Ira para él.
 6. Embate (**Shift-C**, desde el 20) justo después de un golpe normal.
 7. Enemigo por debajo del 20% de salud: Ejecutar (**4**, desde el 24), cuando no necesites la Ira para el siguiente enemigo.
 8. Ataque de la victoria (**F2**, desde el 20) después de matar a un enemigo, cuando te falta salud.
-9. Dos enemigos: Golpes de barrido (**Q**, desde el 30), y luego Mellar (**Shift-4**, desde el 20). Antes del 30: Trueno (**Shift-1**).
+9. Dos enemigos: Golpes de barrido (**Q**, desde el 30), y luego Mellar (**Shift-4**, desde el 20). Antes del 30: Trueno (**Shift-1**, desde el 6).
 10. Ira de sobra: Golpe heroico (**1**).
 **Cada 10 niveles:**
 - 10: Golpe heroico (**1**), Embestir (**R**), Desgarrar (**Shift-Z**), Trueno (**Shift-1**), Seccionar (**V**), Grito de guerra (**Shift-X**), Sanguinario (**F1**). Luego Abrumar (**2**) en el 12, Grito desmoralizador (**Shift-2**) en el 14.
@@ -639,7 +639,7 @@ Desde el nivel 8 (Misiles Arcanos). Explosión Arcana es un talento, como pronto
 2. Cólera Arcana (**Shift-F1**, desde el 25) cada vez que esté lista.
 3. Explosión Arcana (**1**, desde el 20): una o dos, contra un jefe hasta cuatro. Cada una hace que la siguiente cueste más maná.
 4. ¿Se ilumina Tromba de misiles (desde el 15)? Misiles Arcanos (**3**) enseguida: gratis y el doble de rápido.
-5. ¿El enemigo está cerca de ti? Nova de Escarcha (**V**), apártate.
+5. ¿El enemigo está cerca de ti? Nova de Escarcha (**V**, desde el 10), apártate.
 6. Casi muerto: tu varita (**Ctrl-3**, hasta el 40) o Explosión de Fuego (**5**).
 7. Enemigo duro o jefe: Presencia mental (**Shift-3**, desde el 30), y luego Cólera Arcana para un gran golpe instantáneo. Desde el 40 también Poder Arcano (**Q**).
 Varios enemigos: Nova de Escarcha (**V**), y luego Deflagración Arcana (**Shift-2**, desde el 14). ¿Poco maná? Evocación (**F1**, desde el 20).
@@ -659,9 +659,9 @@ Desde el nivel 1 (Bola de Fuego). Piroexplosión es un talento, como pronto en e
 **Orden sencillo:**
 1. Abre desde lejos con Piroexplosión (**4**, desde el 20). Antes: Bola de Fuego (**1**).
 2. Bola de Fuego (**1**) como tu hechizo normal.
-3. Explosión de Fuego (**5**) cada vez que esté lista. Desde el 25, cada Explosión de Fuego te da una acumulación de Calentamiento.
+3. Explosión de Fuego (**5**, desde el 6) cada vez que esté lista. Desde el 25, cada Explosión de Fuego te da una acumulación de Calentamiento.
 4. ¿Tres acumulaciones de Calentamiento (desde el 25)? Piroexplosión (**4**).
-5. Enemigo cerca: Chamuscar (**Ctrl-1**, desde el 22) en lugar de Bola de Fuego, o Nova de Escarcha (**V**) y apártate. Desde el 30: Ola explosiva (**F3**) mientras el enemigo siga justo a tu lado (solo alcanza a tu alrededor).
+5. Enemigo cerca: Chamuscar (**Ctrl-1**, desde el 22) en lugar de Bola de Fuego, o Nova de Escarcha (**V**, desde el 10) y apártate. Desde el 30: Ola explosiva (**F3**) mientras el enemigo siga justo a tu lado (solo alcanza a tu alrededor).
 6. Casi muerto: tu varita (**Ctrl-3**, hasta el 40) o Explosión de Fuego.
 7. Élite o jefe, desde el 40: Combustión (**Q**).
 Varios enemigos: Nova de Escarcha (**V**), apártate, y luego Fogonazo (**Shift-4**, desde el 16). Su daño rompe Nova de Escarcha, así que apártate antes de lanzarlo. Ola explosiva (**F3**, desde el 30) solo alcanza a los enemigos que tienes justo alrededor: úsala cuando vuelvan a estar a tu lado.
@@ -681,11 +681,11 @@ Desde el nivel 4 (Descarga de Escarcha); Nova de Escarcha llega en el 10. Lanza 
 **Orden sencillo:**
 1. Descarga de Escarcha (**2**) desde lo más lejos que puedas. Cada golpe ralentiza al enemigo.
 2. ¿El enemigo está Congelado (por Nova de Escarcha, o por el talento Mordiescarcha)? Lanza de hielo (**F**, desde el 20).
-3. ¿El enemigo está cerca? Nova de Escarcha (**V**), apártate, Descarga de Escarcha, y luego Lanza de hielo.
+3. ¿El enemigo está cerca? Nova de Escarcha (**V**, desde el 10), apártate, Descarga de Escarcha, y luego Lanza de hielo.
 4. ¿Se ilumina Dedos de Escarcha (desde el 30)? Lanza de hielo.
 5. Lanza de hielo no está lista y el enemigo está cerca: Cono de frío (**Shift-F**, desde el 26).
-6. Casi muerto: tu varita (**Ctrl-3**, hasta el 40) o Explosión de Fuego (**5**).
-Varios enemigos (desde el 14): Nova de Escarcha (**V**), Cono de frío (**Shift-F**, desde el 26), Deflagración Arcana (**Shift-2**). Ventisca (**Shift-1**, desde el 20): apártate primero de los enemigos congelados, porque su daño rompe Nova de Escarcha. El daño de Cono de frío y Deflagración Arcana también puede romperla. En apuros: Bloqueo de hielo (**C**, desde el 25), Traslación (**R**).
+6. Casi muerto: tu varita (**Ctrl-3**, hasta el 40) o Explosión de Fuego (**5**, desde el 6).
+Varios enemigos (desde el 14): Nova de Escarcha (**V**), Cono de frío (**Shift-F**, desde el 26), Deflagración Arcana (**Shift-2**). Ventisca (**Shift-1**, desde el 20): apártate primero de los enemigos congelados, porque su daño rompe Nova de Escarcha. El daño de Cono de frío y Deflagración Arcana también puede romperla. En apuros: Bloqueo de hielo (**C**, desde el 25), Traslación (**R**, desde el 20).
 **Cada 10 niveles:**
 - 10: Nova de Escarcha (**V**). Primer talento: Descarga de Escarcha mejorada (menos tiempo de lanzamiento). Luego Mordiescarcha (un talento) en el 15: tus ralentizaciones pueden congelar al enemigo durante 5 segundos. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
 - 20: Lanza de hielo (**F**, un talento): un 300% más de daño contra un enemigo Congelado. Ventisca (**Shift-1**), Traslación (**R**), Evocación (**F1**), Escudo de maná (**Z**). Luego Custodia de Escarcha (**F2**) en el 22, Contrahechizo (**E**) en el 24, Bloqueo de hielo (**C**, un talento) en el 25, Cono de frío (**Shift-F**) en el 26.
@@ -910,8 +910,8 @@ Antes de empezar: activa Escudo de relámpagos (**Shift-Z**, desde el 8). Tótem
 3. Descarga de relámpagos (**1**) como relleno.
 4. Tres o más enemigos: Nova de Fuego (**Shift-4**, desde el 12) y Cadena de relámpagos (**Shift-1**, desde el 32) cuando estén listas.
 5. Maestría de Relámpago (**Q**, desde el 40) contra un élite o un grupo grande.
-6. Guarda Choque de tierra (**E**) para cuando el enemigo lance un hechizo: interrumpe el lanzamiento.
-Poca salud: Onda de curación (**C**). Enemigo demasiado cerca: Tótem Nexo Terrestre (**V**) o Choque de Escarcha (**4**, desde el 20).
+6. Guarda Choque de tierra (**E**, desde el 4) para cuando el enemigo lance un hechizo: interrumpe el lanzamiento.
+Poca salud: Onda de curación (**C**). Enemigo demasiado cerca: Tótem Nexo Terrestre (**V**, desde el 6) o Choque de Escarcha (**4**, desde el 20).
 **Cada 10 niveles:**
 - 10: Descarga de relámpagos (**1**), Choque de tierra (**E**, desde el 4), Escudo de relámpagos (**Shift-Z**, desde el 8). Choque de llamas (**2**), Tótem abrasador (**5**, de una misión). Primeros talentos: Convección, Concusión (pasivos). Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles. Luego Nova de Fuego (**Shift-4**) y Purgar (**Shift-Q**) en el 12, Tótem de tremor (**Shift-F**) en el 18.
 - 20: Choque de Escarcha (**4**), Lobo fantasmal (**R**), Llamada de los elementos (**Ctrl-1**). Enfoque elemental (un talento, pasivo). Luego Llamada totémica (**Shift-R**) en el 22. Vinculado a la tierra (un talento) en el 25: Tótem Nexo Terrestre (**V**) deja a los enemigos quietos en su sitio durante 5 segundos, solo en el momento en que lo colocas. Tótem de magma (bloque D) en el 26.
@@ -926,11 +926,11 @@ Poca salud: Onda de curación (**C**). Enemigo demasiado cerca: Tótem Nexo Terr
 			{ band = 2, title = "Mejora: daño cuerpo a cuerpo", body = [[
 Desde el nivel 1: golpeas con tu arma, con Arma comerrocas puesta. Las guías suben de nivel como Mejora: dicen que es la opción cómoda. Usa un arma lenta de dos manos. Golpe de tormenta es un talento, como pronto en el 25; Arma tótem Viento Furioso llega en el 30, del instructor. El maná es tu límite: cuando se acaba, deja de lanzar hechizos y sigue golpeando. El consejo de una guía para el buff de arma: Arma comerrocas en solitario, Arma lengua de Fuego en grupo, Arma tótem Viento Furioso desde el 30. En un grupo pequeño, Mejora puede tanquear un rato con Arma comerrocas (Armas de espíritu da entonces más amenaza), pero no hay provocación ni hechizo defensivo con reutilización.
 **Orden sencillo:**
-Antes de empezar: buff de arma puesto (bloque D), Escudo de relámpagos (**Shift-Z**), Tótem abrasador (**5**) o tus tótems al suelo.
+Antes de empezar: buff de arma puesto (bloque D), Escudo de relámpagos (**Shift-Z**, desde el 8), Tótem abrasador (**5**, desde el 10) o tus tótems al suelo.
 1. Haz pull con Descarga de relámpagos (**1**). **Pull** = golpear a un enemigo desde lejos, para que venga hacia ti.
 2. Golpe de tormenta (**1**, desde el 25) cada vez que esté listo.
 3. Descarga de relámpagos (**1**) con 5 acumulaciones de Arma vorágine (desde el 35): entonces es instantánea y gratis.
-4. Choque de llamas (**2**, desde el 10) contra un enemigo que va a vivir todavía 12 segundos o más. ¿Ya está ardiendo, o el enemigo morirá antes? Entonces Choque de tierra (**E**); desde el 25, justo después de Golpe de tormenta, porque así golpea más fuerte. Contra un enemigo que lanza hechizos: ningún choque hasta que empiece un hechizo; entonces Choque de tierra (**E**) lo interrumpe.
+4. Choque de llamas (**2**, desde el 10) contra un enemigo que va a vivir todavía 12 segundos o más. ¿Ya está ardiendo, o el enemigo morirá antes? Entonces Choque de tierra (**E**, desde el 4); desde el 25, justo después de Golpe de tormenta, porque así golpea más fuerte. Contra un enemigo que lanza hechizos: ningún choque hasta que empiece un hechizo; entonces Choque de tierra (**E**) lo interrumpe.
 5. Nova de Fuego (**Shift-4**, desde el 12) cuando tienes un tótem de Fuego colocado y maná de sobra; sobre todo contra más enemigos.
 6. Ira del clarividente (**Q**, desde el 40) contra un élite o un pull grande.
 7. Si no, sigue golpeando.
@@ -979,7 +979,7 @@ Desde el nivel 4 (Corrupción) y el 8 (Terror de agonía). Pones DoTs sobre el e
 4. Succionar vida (**F4**, desde el 30), solo contra un enemigo que va a vivir mucho.
 5. Inmolar (**3**) solo contra un enemigo duro.
 6. Enemigo duro: añade tu maldición (**Shift-V**). Las guías no coinciden en lo pronto.
-7. Relleno: hasta más o menos el nivel 30, tu varita (Disparar; no está en el bloque, ponla en tu propia barra), y luego Drenar vida (**C**). Las guías no coinciden del todo en cuándo cambiar.
+7. Relleno: hasta más o menos el nivel 30, tu varita (Disparar; no está en el bloque, ponla en tu propia barra), y luego Drenar vida (**C**, desde el 14). Las guías no coinciden del todo en cuándo cambiar.
 8. ¿Se ilumina Trance de las Sombras (Ocaso, desde el 25)? Descarga de las Sombras (**1**): entonces es instantánea.
 9. Desde el 40: Arruinar (bloque D) en lugar de Drenar vida cuando tu salud está bien. Pon antes tus DoTs.
 10. ¿Más salud que maná? Transfusión de vida (**F**, desde el 6).

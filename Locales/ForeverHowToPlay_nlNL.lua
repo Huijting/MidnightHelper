@@ -506,8 +506,8 @@ Vóór het gevecht, als caster: Mark of the Wild (**Shift-X**) en Thorns (**Shif
 			{ band = 1, title = "Balance: schade van een afstand", body = [[
 Vanaf level 1: Wrath heb je vanaf het begin, Moonfire komt op 4. Moonkin Form is een talent, op z'n vroegst 40. De gidsen zeggen dat levelen als Balance werkt, maar trager is dan de Cat. Sommige gidsen nemen Moonkin Form later (Zygor op 53): 40 is geen regel.
 **Simpele volgorde:**
-Vóór het gevecht: Mark of the Wild (**Shift-X**) en Thorns (**Shift-Z**).
-1. Wrath (**1**) om te pullen, of Moonfire (**2**) waar veel spelers zijn.
+Vóór het gevecht: Mark of the Wild (**Shift-X**) en Thorns (**Shift-Z**, vanaf 6).
+1. Wrath (**1**) om te pullen, of Moonfire (**2**, vanaf 4) waar veel spelers zijn.
 2. Moonfire (**2**).
 3. Insect Swarm (**4**, vanaf 25).
 4. Wrath (**1**) als opvuller.
@@ -527,8 +527,8 @@ Weinig mana? Blijf Wrath gebruiken: die is goedkoop.
 			{ band = 3, title = "Restoration: healer", body = [[
 Vanaf level 1: Healing Touch heb je vanaf het begin. De gidsen raden healen niet aan om alleen te levelen (vijanden gaan langzaam dood): level met Wrath en Moonfire, en heal in dungeons. Een **HoT** is een heal die beetje bij beetje healt.
 **Simpele volgorde (in een groep):**
-Vóór het gevecht: Mark of the Wild (**Shift-X**; Gift of the Wild in een groep) en Thorns (**Shift-Z**) op de tank.
-1. Rejuvenation (**F4**) op de tank.
+Vóór het gevecht: Mark of the Wild (**Shift-X**; Gift of the Wild in een groep) en Thorns (**Shift-Z**, vanaf 6) op de tank.
+1. Rejuvenation (**F4**, vanaf 4) op de tank.
 2. Regrowth (**F2**, vanaf 12) op iemand die laag staat.
 3. Swiftmend (**Shift-F1**, vanaf 25): alleen op iemand die jouw Rejuvenation of Regrowth heeft.
 4. Wild Growth (**Shift-2**, vanaf 40) als meer mensen schade krijgen.
@@ -574,14 +574,14 @@ Vanaf level 10 (Defensive Stance, uit een quest; dezelfde quest geeft Taunt en S
 Vanaf level 1. Je draagt één groot tweehandig wapen en staat bijna altijd in Battle Stance. De grote stappen zijn Sweeping Strikes op 30 en Mortal Strike op 40. Een nieuw wapen is je grootste winst. Je hebt geen eigen heal behalve Victory Rush (vanaf 20), dus eten en verband blijven handig. De gidsen zijn het oneens over welke boom het snelst levelt; alle drie werken.
 **Simpele volgorde:**
 1. Battle Stance (**Ctrl-1**), Battle Shout (**Shift-X**) als je de Rage hebt.
-2. Charge (**R**) om te beginnen. Bloodrage (**F1**, vanaf 10) als je weinig Rage hebt.
-3. Rend (**Shift-Z**), als de vijand nog even leeft.
+2. Charge (**R**, vanaf 4) om te beginnen. Bloodrage (**F1**, vanaf 10) als je weinig Rage hebt.
+3. Rend (**Shift-Z**, vanaf 4), als de vijand nog even leeft.
 4. Overpower (**2**, vanaf 12) zodra hij oplicht.
 5. Mortal Strike (**3**, vanaf 40) steeds als hij klaar is; houd er 30 Rage voor over.
 6. Slam (**Shift-C**, vanaf 20) direct na een gewone klap.
 7. Vijand onder 20% health: Execute (**4**, vanaf 24), als je de Rage niet nodig hebt voor de volgende vijand.
 8. Victory Rush (**F2**, vanaf 20) na een kill, als je health mist.
-9. Twee vijanden: Sweeping Strikes (**Q**, vanaf 30), dan Cleave (**Shift-4**, vanaf 20). Vóór 30: Thunder Clap (**Shift-1**).
+9. Twee vijanden: Sweeping Strikes (**Q**, vanaf 30), dan Cleave (**Shift-4**, vanaf 20). Vóór 30: Thunder Clap (**Shift-1**, vanaf 6).
 10. Rage over: Heroic Strike (**1**).
 **Per 10 levels:**
 - 10: Heroic Strike (**1**), Charge (**R**), Rend (**Shift-Z**), Thunder Clap (**Shift-1**), Hamstring (**V**), Battle Shout (**Shift-X**), Bloodrage (**F1**). Daarna Overpower (**2**) op 12, Demoralizing Shout (**Shift-2**) op 14.
@@ -626,7 +626,7 @@ Vanaf level 8 (Arcane Missiles). Arcane Blast is een talent, op z'n vroegst 20; 
 2. Arcane Wrath (**Shift-F1**, vanaf 25) steeds als hij klaar is.
 3. Arcane Blast (**1**, vanaf 20): één of twee, op een baas tot vier. Elke Arcane Blast maakt de volgende duurder in mana.
 4. Licht Missile Barrage op (vanaf 15)? Meteen Arcane Missiles (**3**): gratis en twee keer zo snel.
-5. Vijand dicht bij je? Frost Nova (**V**), stap weg.
+5. Vijand dicht bij je? Frost Nova (**V**, vanaf 10), stap weg.
 6. Bijna dood: je wand (**Ctrl-3**, tot 40) of Fire Blast (**5**).
 7. Taaie vijand of baas: Presence of Mind (**Shift-3**, vanaf 30), dan Arcane Wrath voor een grote instant klap. Vanaf 40 ook Arcane Power (**Q**).
 Meerdere vijanden: Frost Nova (**V**), dan Arcane Explosion (**Shift-2**, vanaf 14). Weinig mana? Evocation (**F1**, vanaf 20).
@@ -646,9 +646,9 @@ Vanaf level 1 (Fireball). Pyroblast is een talent, op z'n vroegst 20. Het echte 
 **Simpele volgorde:**
 1. Open van ver met Pyroblast (**4**, vanaf 20). Daarvoor: Fireball (**1**).
 2. Fireball (**1**) als je gewone spell.
-3. Fire Blast (**5**) steeds als hij klaar is. Vanaf 25 geeft elke Fire Blast een Heating Up-stack.
+3. Fire Blast (**5**, vanaf 6) steeds als hij klaar is. Vanaf 25 geeft elke Fire Blast een Heating Up-stack.
 4. Drie Heating Up-stacks (vanaf 25)? Pyroblast (**4**).
-5. Vijand dichtbij: Scorch (**Ctrl-1**, vanaf 22) in plaats van Fireball, of Frost Nova (**V**) en stap weg. Vanaf 30: Blast Wave (**F3**) zolang de vijand nog vlak naast je staat (hij raakt alleen om je heen).
+5. Vijand dichtbij: Scorch (**Ctrl-1**, vanaf 22) in plaats van Fireball, of Frost Nova (**V**, vanaf 10) en stap weg. Vanaf 30: Blast Wave (**F3**) zolang de vijand nog vlak naast je staat (hij raakt alleen om je heen).
 6. Bijna dood: je wand (**Ctrl-3**, tot 40) of Fire Blast.
 7. Elite of baas, vanaf 40: Combustion (**Q**).
 Meerdere vijanden: Frost Nova (**V**), stap weg, dan Flamestrike (**Shift-4**, vanaf 16). Zijn schade breekt Frost Nova, dus stap weg vóór je cast. Blast Wave (**F3**, vanaf 30) raakt alleen vijanden vlak om je heen: gebruik hem als ze weer bij je zijn.
@@ -668,11 +668,11 @@ Vanaf level 4 (Frostbolt); Frost Nova komt op 10. Ice Lance is een talent, op z'
 **Simpele volgorde:**
 1. Frostbolt (**2**) van zo ver mogelijk. Elke treffer vertraagt de vijand.
 2. Vijand Frozen (door Frost Nova, of door het talent Frostbite)? Ice Lance (**F**, vanaf 20).
-3. Vijand dichtbij? Frost Nova (**V**), stap weg, Frostbolt, dan Ice Lance.
+3. Vijand dichtbij? Frost Nova (**V**, vanaf 10), stap weg, Frostbolt, dan Ice Lance.
 4. Licht Fingers of Frost op (vanaf 30)? Ice Lance.
 5. Ice Lance niet klaar en de vijand is dichtbij: Cone of Cold (**Shift-F**, vanaf 26).
-6. Bijna dood: je wand (**Ctrl-3**, tot 40) of Fire Blast (**5**).
-Meerdere vijanden (vanaf 14): Frost Nova (**V**), Cone of Cold (**Shift-F**, vanaf 26), Arcane Explosion (**Shift-2**). Blizzard (**Shift-1**, vanaf 20): stap eerst weg van de bevroren vijanden, want zijn schade breekt Frost Nova. Ook de schade van Cone of Cold en Arcane Explosion kan hem breken. In nood: Ice Block (**C**, vanaf 25), Blink (**R**).
+6. Bijna dood: je wand (**Ctrl-3**, tot 40) of Fire Blast (**5**, vanaf 6).
+Meerdere vijanden (vanaf 14): Frost Nova (**V**), Cone of Cold (**Shift-F**, vanaf 26), Arcane Explosion (**Shift-2**). Blizzard (**Shift-1**, vanaf 20): stap eerst weg van de bevroren vijanden, want zijn schade breekt Frost Nova. Ook de schade van Cone of Cold en Arcane Explosion kan hem breken. In nood: Ice Block (**C**, vanaf 25), Blink (**R**, vanaf 20).
 **Per 10 levels:**
 - 10: Frost Nova (**V**). Eerste talent: Improved Frostbolt (een kortere cast). Daarna Frostbite (een talent) op 15: je vertragingen kunnen de vijand 5 seconden bevriezen. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
 - 20: Ice Lance (**F**, een talent): 300% meer schade op een Frozen vijand. Blizzard (**Shift-1**), Blink (**R**), Evocation (**F1**), Mana Shield (**Z**). Daarna Frost Ward (**F2**) op 22, Counterspell (**E**) op 24, Ice Block (**C**, een talent) op 25, Cone of Cold (**Shift-F**) op 26.
@@ -900,8 +900,8 @@ Vooraf: Lightning Shield (**Shift-Z**, vanaf 8) aan. Searing Totem (**5**, vanaf
 3. Lightning Bolt (**1**) als opvuller.
 4. Drie of meer vijanden: Fire Nova (**Shift-4**, vanaf 12) en Chain Lightning (**Shift-1**, vanaf 32) als ze klaar zijn.
 5. Lightning Mastery (**Q**, vanaf 40) voor een elite of een grote groep.
-6. Bewaar Earth Shock (**E**) voor als de vijand cast: hij onderbreekt de cast.
-Weinig health: Healing Wave (**C**). Vijand te dichtbij: Earthbind Totem (**V**) of Frost Shock (**4**, vanaf 20).
+6. Bewaar Earth Shock (**E**, vanaf 4) voor als de vijand cast: hij onderbreekt de cast.
+Weinig health: Healing Wave (**C**). Vijand te dichtbij: Earthbind Totem (**V**, vanaf 6) of Frost Shock (**4**, vanaf 20).
 **Per 10 levels:**
 - 10: Lightning Bolt (**1**), Earth Shock (**E**, vanaf 4), Lightning Shield (**Shift-Z**, vanaf 8). Flame Shock (**2**), Searing Totem (**5**, uit een quest). Eerste talenten: Convection, Concussion (passief). Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken. Daarna Fire Nova (**Shift-4**) en Purge (**Shift-Q**) op 12, Tremor Totem (**Shift-F**) op 18.
 - 20: Frost Shock (**4**), Ghost Wolf (**R**), Call of the Elements (**Ctrl-1**). Elemental Focus (een talent, passief). Daarna Totemic Call (**Shift-R**) op 22. Earthbound (een talent) op 25: Earthbind Totem (**V**) zet vijanden 5 seconden vast, alleen op het moment dat je hem neerzet. Magma Totem (blok D) op 26.
@@ -916,11 +916,11 @@ Weinig health: Healing Wave (**C**). Vijand te dichtbij: Earthbind Totem (**V**)
 			{ band = 2, title = "Enhancement: schade van dichtbij", body = [[
 Vanaf level 1: je slaat met je wapen, met Rockbiter Weapon erop. De gidsen levelen als Enhancement: ze noemen het de comfortabele keus. Gebruik een langzaam tweehandig wapen. Stormstrike is een talent, op z'n vroegst 25; Windfury Weapon komt op 30 van de trainer. Mana is je grens: raakt het op, stop dan met casten en blijf slaan. Advies van één gids voor de weapon buff: Rockbiter Weapon als je alleen speelt, Flametongue Weapon in een groep, Windfury Weapon vanaf 30. In een kleine groep kan Enhancement even tanken met Rockbiter Weapon (Spirit Weapons geeft dan meer threat), maar er is geen taunt en geen verdedigings-cooldown.
 **Simpele volgorde:**
-Vooraf: weapon buff aan (blok D), Lightning Shield (**Shift-Z**), Searing Totem (**5**) of je totems neer.
+Vooraf: weapon buff aan (blok D), Lightning Shield (**Shift-Z**, vanaf 8), Searing Totem (**5**, vanaf 10) of je totems neer.
 1. Pull met Lightning Bolt (**1**). **Pullen** = één vijand van een afstand raken, zodat hij naar jou toe komt.
 2. Stormstrike (**1**, vanaf 25) steeds als hij klaar is.
 3. Lightning Bolt (**1**) bij 5 stacks Maelstrom Weapon (vanaf 35): dan is hij direct en gratis.
-4. Flame Shock (**2**, vanaf 10) op een vijand die nog 12 seconden of langer leeft. Brandt hij al, of is de vijand eerder dood? Dan Earth Shock (**E**); vanaf 25 direct na Stormstrike, want dan raakt hij harder. Tegen een vijand die spells cast: geen shock tot hij een spell begint, dan stopt Earth Shock (**E**) hem.
+4. Flame Shock (**2**, vanaf 10) op een vijand die nog 12 seconden of langer leeft. Brandt hij al, of is de vijand eerder dood? Dan Earth Shock (**E**, vanaf 4); vanaf 25 direct na Stormstrike, want dan raakt hij harder. Tegen een vijand die spells cast: geen shock tot hij een spell begint, dan stopt Earth Shock (**E**) hem.
 5. Fire Nova (**Shift-4**, vanaf 12) als er een Fire-totem staat en je mana over hebt; vooral bij meer vijanden.
 6. Rage of the Farseer (**Q**, vanaf 40) voor een elite of een grote pull.
 7. Verder gewoon blijven slaan.
@@ -970,7 +970,7 @@ Vanaf level 4 (Corruption) en 8 (Bane of Agony). Je zet DoTs op de vijand en laa
 4. Siphon Life (**F4**, vanaf 30), alleen op een vijand die lang leeft.
 5. Immolate (**3**) alleen op een taaie vijand.
 6. Taaie vijand: je curse erbij (**Shift-V**). De gidsen verschillen over hoe vroeg.
-7. Opvuller: tot ongeveer level 30 je wand (Shoot; niet op het blok, zet hem op je eigen balk), daarna Drain Life (**C**). De gidsen verschillen een beetje over wanneer je wisselt.
+7. Opvuller: tot ongeveer level 30 je wand (Shoot; niet op het blok, zet hem op je eigen balk), daarna Drain Life (**C**, vanaf 14). De gidsen verschillen een beetje over wanneer je wisselt.
 8. Licht Shadow Trance op (Nightfall, vanaf 25)? Shadow Bolt (**1**): die is dan direct.
 9. Vanaf 40: Wrack (blok D) in plaats van Drain Life als je health goed is. Zet eerst je DoTs erop.
 10. Meer health dan mana? Life Tap (**F**, vanaf 6).
