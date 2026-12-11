@@ -7124,6 +7124,24 @@ ns._mhLocales.enUS = {
 	FDG_RAIDS_HEAD = "Raids",
 	FDG_ENTRANCE_FMT = "Entrance: %s, %s",
 	FDG_RAID_SOON = "MH has no boss guide for this raid yet. It is coming step by step.",
+	-- Onyxia's Lair (raid guide step 1, 11 Dec 2026; facts: onyxia_B, round B of the raid research).
+	FDG_ONY_INFO_AMULET = "To get in you need the Drakefire Amulet in your bags. You earn it with a long quest chain.",
+	FDG_ONY_INFO_ALLY = "Alliance: 16 quests. Start with Dragonkin Menace from Helendis Riverhorn in Burning Steppes.",
+	FDG_ONY_INFO_HORDE = "Horde: 17 quests. Start with Blood and Thunder from Warlord Goretooth in Kargath, Badlands.",
+	FDG_ONY_INFO_FIRE = "Blizzard advises building fire resistance before you go in.",
+	FDG_ONY_1_D1 = "Phase 1: she fights on the ground. Her Flame Breath burns everyone in front of her. Her Tail Sweep knocks back anyone behind her.",
+	FDG_ONY_1_D2 = "At 65% she flies up. She throws fireballs and whelps pour out of the side caves. Now and then she flies across the room and leaves a line of fire: standing in it is almost certain death.",
+	FDG_ONY_1_D3 = "At 40% she lands again. Her roar fears the whole raid, and the cracks in the floor burst into flame.",
+	FDG_ONY_1_D4 = "Against her roar: Fear Ward on the tank, or a Tremor Totem near the raid.",
+	FDG_ONY_1_D5 = "In phase 2, guards come in from the entrance. Give them a tank.",
+	FDG_ONY_1_D6 = "Her Knock Away lowers the tank's threat.",
+	FDG_ONY_1_T = "She can't be taunted, so give the tank a head start. Stand at her sides, never in front or behind. In phase 2, spread out and stay off the lines of fire.",
+	FDG_ONY_L1 = "everyone (bag with 18 slots)",
+	FDG_ONY_L2 = "tank (ring, +50 armor, +8 all resistances, +4 Defense)",
+	FDG_ONY_L3 = "Hunter only",
+	FDG_ONY_L4 = "for Hunter, Mage and Druid",
+	FDG_ONY_L5 = "for Paladin, Rogue and Priest",
+	FDG_ONY_L6 = "for Warrior, Shaman and Warlock",
 	-- 21 Nov 2026: dungeon quests (ForeverDungeonQuests.lua). FDQ_BTN_FMT: %d = quests to pick up now.
 	-- FDQ_TIP_BTN_FMT: %d now, %d in your log, %d inside, %d later in a chain, %d done, %d in all.
 	-- FDQ_ARROW_FMT: %s = the quest giver, %s = the zone, %s = the quest title.

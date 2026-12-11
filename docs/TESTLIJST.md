@@ -35,6 +35,21 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 11 dec (raidgids stap 1: Onyxia) — FOREVER (samen met stap 0: HERSTART)
+
+De bazengids voor Onyxia's Lair. Feiten uit onderzoeksronde B; wat maar één bron heeft staat er met "Aanname:".
+Buiten het spel getest. NIET in het spel gezien.
+- [ ] **`/mh bosses` → Onyxia's Lair.** Onder de ingang staan vier regels: je hebt de Drakefire Amulet in je tassen
+  nodig; de questketen voor JOUW kant (Horde: "17 quests. Begin met Blood and Thunder bij Warlord Goretooth in Kargath,
+  Badlands"; een Alliance-character ziet de Alliance-regel); en "Blizzard raadt aan om fire resistance op te bouwen".
+- [ ] **Daaronder "1. Onyxia"** met wat ze doet in fase 1, op 65% en op 40%, de regel over Fear Ward / Tremor Totem, en
+  twee regels met oranje **"Aanname:"** (bewakers in fase 2, Knock Away). Dan de Tip.
+- [ ] **"Het weten waard":** zes items (tas, Ring of Binding, iets voor Hunters, drie helmen per class). Muis erop = de
+  tooltip van het spel.
+- [ ] **Muis op "1. Onyxia":** een draaiend plaatje van Onyxia naast de gids (lukt het niet, dan verdwijnt het vakje).
+- [ ] **`/mh bosses check`:** "raid Onyxia's Lair (map 249): in the guide, 1 boss(es), 2 assumption line(s)" en onderaan
+  "raids: 3 assumption line(s) in total".
+
 ## 11 dec (raidgids stap 0: de raids in de bazengids) — FOREVER (HERSTART nodig: nieuw bestand)
 
 Jouw woorden via Sparring: *"ja, raidgids"*. Eerst het fundament: de drie raids staan in de bazengids, nog zonder bazen.

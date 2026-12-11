@@ -294,6 +294,11 @@ for k, v in pairs({
 	-- Boss guide (18 Nov 2026): esMX says "calabozo" where esES says "mazmorra" (CLAUDE.md, esMX overlay).
 	FDG_NONE = "MH aún no tiene guía de jefes para este calabozo.",
 	FDG_HINT = "Dentro de un calabozo se abre en ese calabozo. Pon a un jefe como objetivo: MH lo marca. /mh bosses lo abre.",
+	-- Onyxia's Lair (11 Dec 2026): esMX SpellName (wowf 1.60.1.71346) 18435 "Aliento de llamas" (esES Aliento de llamarada),
+	-- 6346 "Resguardo de miedo" (esES Custodia de miedo), 19633 "Empujar" (esES Mamporro). Other ONY names = esES (measured).
+	FDG_ONY_1_D1 = "Fase 1: lucha en el suelo. Su Aliento de llamas quema a todos los que tiene delante. Su Barrido de cola aparta de un golpe a quien esté detrás de ella.",
+	FDG_ONY_1_D4 = "Contra su rugido: Resguardo de miedo en el tanque, o un Tótem de tremor cerca de la banda.",
+	FDG_ONY_1_D6 = "Su Empujar reduce la amenaza del tanque.",
 	-- Dungeon quests (21 Nov 2026): same "calabozo" swap; the other FDQ_* lines come from esES unchanged.
 	FDQ_TIP_BTN_FMT = "Las misiones que debes recoger antes de entrar, quién las da y dónde.\nRecoger ahora: %d · en tu registro de misiones: %d · dentro del calabozo: %d · más tarde en una cadena: %d · hechas: %d (de %d).",
 	FDQ_SEC_INSIDE = "Estas las consigues dentro del calabozo",

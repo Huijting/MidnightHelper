@@ -271,8 +271,13 @@ function ns.ForeverDungeonGuideText(map, split)
 		if ent then
 			parts[#parts + 1] = ent
 		end
+		-- An info line with side = "Alliance"/"Horde" shows only for that side (both when the side is unknown).
+		local mySide = UnitFactionGroup and UnitFactionGroup("player")
 		for _, x in ipairs(g.info or {}) do
-			parts[#parts + 1] = LineText(x)
+			local side = type(x) == "table" and x.side
+			if not side or not mySide or side == mySide then
+				parts[#parts + 1] = LineText(x)
+			end
 		end
 		if #(g.bosses or {}) == 0 then
 			parts[#parts + 1] = " "

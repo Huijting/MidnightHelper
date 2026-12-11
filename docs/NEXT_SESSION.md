@@ -37,6 +37,21 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    - Offline proef (scratch raidtest.lua, en/nl/de/ru): drie pagina's goed, Barrow "Aanname:", RFC ongewijzigd, check
      telt 1 aanname. NIET in het spel gezien. TESTLIJST "11 dec (raidgids stap 0)". Volgende: stap 1 Onyxia.
 
+🐉 **RAIDGIDS STAP 1 (ONYXIA) GEBOUWD 11 dec (Bouwchat 11-12).** `G[249]` in ForeverRaidGuideData.lua: tekst = onyxia_B
+   hoofdstuk 4 (bron per regel in commentaar). info: amulet, Alliance-keten (16, `side = "Alliance"`), Horde-keten (17,
+   `side = "Horde"`; alleen jouw kant wordt getoond, nieuw in de gids), fire resistance (Blizzard). Baas npc 10184 /
+   encounter 1084; namen per taal GEMETEN (Wowhead Forever npc per locale: "Onyxia", ru "Ониксия"). does D1-D4 vast,
+   D5 (bewakers fase 2) en D6 (Knock Away threat) `guess`. "Deep Breath" NIET bij naam (geen spell met die naam in
+   SpellName, onyxia_B 1.5): beschreven als "streep vuur". Buit: 6 items die B zelf "Dropped by: Onyxia" zag. Geen HP,
+   geen drop-%, geen fear-duur (B 4.5). Vertalingen de/fr/es/pt/ru (+esMX waar nodig) door mh-writer, namen GEMETEN.
+   TESTLIJST "11 dec (raidgids stap 1: Onyxia)". Volgende: stap 2 Barrow Deeps (pas na Robs test of go via Sparring).
+   - D4 verbeterd (mh-writer zag het): Tremor Totem staat op de grond, niet "op de tank" → "Fear Ward on the tank, or a
+     Tremor Totem near the raid" (alle 7 talen + esMX met de hand bijgewerkt).
+   - esMX: 3 eigen regels (D1, D4, D6: andere spellnamen GEMETEN). ⚠️ OPEN frFR: npc 9077 heet in de tooltip "Chef de
+     guerre Goretooth", maar de tekst van quest 98325 zegt "seigneur de guerre Sangredent"; tooltip-naam gebruikt, nog
+     door een Franse client te bevestigen. ptBR: Kargath = "Karrath" (GEMETEN, AreaTable + tooltips).
+   - Offline proef 7 talen: alles bouwt, check telt 1 baas / 2 aannames voor Onyxia, 3 totaal.
+
 ## ▶▶▶ 10 dec (Bouwchat 10-12) — de stand
 
 🏰 **RAIDGIDS (stap 3 van "dungeons en raids") — PLAN, bouwen pas NA de tag van 5.18.5.** Rob via Sparring 10-12:
