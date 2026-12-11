@@ -26,6 +26,17 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever: "Vast bij een quest?" (dagplan 11 dec, klus 3) — ✅ JA (vrije hand) · gebouwd 11 dec, wacht op Robs test
+- Rob via Sparring 11-12 (vrije hand voor het dagplan). Klus 3: per quest in je log op te vragen: doel, plek (via de
+  QuestieDB-koppeling), dropkans alleen als we die zelf hebben (hebben we niet: niet getoond). Vanzelf aanbieden
+  (~20 min zonder voortgang, max 1x per quest, nooit in gevecht/dood/dungeon) staat STANDAARD UIT.
+- Gebouwd: venster "Stuck on a quest?" (overzicht → Tools, of `/mh stuck`); plek = QuestieDB (monsters, voorwerpen,
+  wie het item laat vallen; af = wie hem aanneemt), anders het questteken van het spel op deze kaart. Aanbod = tip met
+  knop in "Doe dit nu". Schakelaar in Stille helpers.
+- Let op: dit is GEEN "volgende quest-stap" (Rob 6 dec NEE: "we zijn geen levelingsguide"); het antwoordt alleen als je
+  het vraagt, of één keer als een quest lang stilstaat en je dat aanzette.
+- Voor wie: N. Spel: F. Werk: middel (AFGELEID).
+
 ### Forever: welkom terug na een pauze (dagplan 11 dec, klus 2) — ✅ JA (vrije hand) · gebouwd 11 dec, wacht op Robs test
 - Rob via Sparring 11-12 (vrije hand voor het dagplan, zie klus 1). Klus 2: na 2+ uur pauze een korte terugblik; GEEN
   los venster (Discord-klacht 6 dec over pop-ups), nooit in een gevecht of dungeon, uit te zetten.

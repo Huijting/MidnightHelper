@@ -1441,6 +1441,10 @@ local QUIET = {
 	Q("FWB_SW", "FWB_SW_DESC", {
 		get = function() return ns.IsForeverWelcomeBackOn and ns.IsForeverWelcomeBackOn() end,
 		set = function(on) if ns.SetForeverWelcomeBack then ns.SetForeverWelcomeBack(on) end end }),
+	-- 11 Dec 2026 (day plan of Sparring 11-12): offer "stuck on a quest" by itself (ForeverStuck.lua). OFF by default.
+	Q("FSTUCK_SW", "FSTUCK_SW_DESC", {
+		get = function() return ns.IsForeverStuckOfferOn and ns.IsForeverStuckOfferOn() end,
+		set = function(on) if ns.SetForeverStuckOffer then ns.SetForeverStuckOffer(on) end end }),
 	-- 1 Dec 2026 (Rob via Sparring: "ja bouwen maar"): your own gathering spots on the world map (ForeverGatherSpots.lua).
 	-- OFF by default.
 	Q("FGATHER_SW", "FGATHER_SW_DESC", {
@@ -1775,6 +1779,9 @@ local TOOL_EXTRAS = {
 	{ nameKey = "FOV_TOOL_MOVE", descKey = "CMDLIST_MOVE", icon = "Interface\\Icons\\INV_Misc_Map_01", slash = "/mh move",
 		isOn = function() return ns.IsMoveModeOn and ns.IsMoveModeOn() end,
 		open = function() if ns.MoveModeSlash then ns.MoveModeSlash("") end end },
+	-- 11 Dec 2026 (day plan of Sparring 11-12, job 3): stuck on a quest (ForeverStuck.lua).
+	{ nameKey = "FSTUCK_TITLE", descKey = "FSTUCK_TOOL_DESC", icon = "Interface\\Icons\\INV_Misc_Map02", slash = "/mh stuck",
+		open = function() if ns.ShowForeverStuck then ns.ShowForeverStuck() end end },
 	{ nameKey = "FOV_TOOL_BAR", descKey = "CMDLIST_BAR", icon = "Interface\\Icons\\INV_Misc_Bag_08", slash = "/mh bar",
 		open = function() if ns.MH_ToggleQuickBar then ns.MH_ToggleQuickBar() end end },
 	{ nameKey = "FOV_TOOL_NEW", descKey = "CMDLIST_NEW", icon = "Interface\\Icons\\INV_Misc_Note_01", slash = "/mh new",

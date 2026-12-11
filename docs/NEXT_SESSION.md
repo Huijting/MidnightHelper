@@ -44,6 +44,21 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    (twee keer botsing gehad). Onaf code nooit in `Modules/` laten staan (lint [1]/[2] HARD in Robs live map): eerst
    buiten de map, of meteen af.
 
+🧩 **KLUS 3 "VAST BIJ EEN QUEST?" GEBOUWD 11 dec (Bouwchat 11-12 (2)).** Nieuw `Modules/ForeverStuck.lua` (alleen
+   Camelot.toc → HERSTART) + `ns.ForeverQuestieQuestSpot(q)` in ForeverQuestieDB.lua (deel B, leest live; in gevecht
+   niets). Plek: niet af = spawns van objectives[1] (NPC's), [2] (objects), [3] items → Item npcDrops/objectDrops; af =
+   finishedBy (MH's eigen plek eerst). Veldindeling GEMETEN in QuestieDB 1.1.13 `src/meta/normalize.lua` + itemMeta/
+   objectMeta. Welke spawn bij welk client-doel hoort is NIET gekoppeld (AFGELEID: zelfde volgorde). Max 4000 punten per
+   quest. Terugval: C_QuestLog.GetQuestsOnMap op je eigen kaart (GEMETEN 6 dec: geeft x/y; GetNextWaypoint = nil in
+   Forever, dus niet gebruikt). Venster in de Tools-lijst van het overzicht (TOOL_EXTRAS), `/mh stuck [check|offer
+   on|offer off]` (unlisted). Aanbod (STANDAARD UIT, `ns.db.foreverStuckOffer == true`): elke 60 s; quest 20 min zonder
+   voortgang (som numFulfilled + finished), calm, niet dood, met een plek, max 1x per quest per sessie → tip in Doe dit
+   nu 10 min, ACTS/knop "stuck" (btnStuck). Geen dropkans (hebben we niet zelf). Offline proef (scratch stucktest, nep-
+   QuestieDB met dezelfde veldindeling, 15 controles): alles goed. NIET in het spel gezien; of de QuestieDB-plekken
+   kloppen moet Rob zien. 17 keys: en + nl van mij, 5 talen door mh-writer. TESTLIJST "11 dec (vast bij een quest?)".
+   📌 Bijvangst: Robs QuestieDB is nu 1.1.13, contract 6. De global `LibQuestieDB` (die MH leest) geeft de contract-5-
+   weergave en waarschuwt nog niet (`config.deprecateLibQuestieDBGlobal = false`), maar gaat ooit weg → `GetLibQuestieDB`.
+
 👋 **KLUS 2 "WELKOM TERUG" GEBOUWD 11 dec (Bouwchat 11-12 (2)).** Nieuw `Modules/ForeverWelcomeBack.lua` (alleen
    Camelot.toc → HERSTART). "Weg" = time() min `ns.db.foreverChars[guid].seen` (ForeverChars.lua zet dat bij elke
    snapshot en bij logout), gelezen bij PLAYER_LOGIN, vóór ForeverChars' nieuwe snapshot (PEW + 2 s). Vanaf 2 uur:

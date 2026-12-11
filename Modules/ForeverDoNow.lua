@@ -434,6 +434,8 @@ local ACTS = {
 	-- 23 Nov 2026 (Rob via sparring: "Ik volg jullie advies weer."): the arrow to whoever takes a finished quest, read
 	-- live from QuestieDB when the player has it (ForeverQuestieDB.lua).
 	turnin = { fn = function() if ns.ForeverQuestieGoTurnIn then ns.ForeverQuestieGoTurnIn() end end, label = "FQDB_BTN_TURNIN" },
+	-- 11 Dec 2026 (day plan of Sparring 11-12, job 3): the "stuck on a quest" offer opens that window (ForeverStuck.lua).
+	stuck = { fn = function() if ns.ForeverStuckOpenOffer then ns.ForeverStuckOpenOffer() end end, label = "FSTUCK_BTN" },
 	-- No "enchant" action, on purpose (25 Nov 2026, Rob's BugSack: "TextStatusBar.lua:110: attempt to compare a secret
 	-- number value (execution tainted by 'MidnightHelper')" after ToggleCharacter from this button): opening the
 	-- character window from addon code taints the PlayerFrame bars, even inside a pcall. The line names the player's
@@ -861,6 +863,16 @@ function Collect()
 			item(s, "enchant", true)
 		end
 	end
+	-- 11 Dec 2026 (day plan of Sparring 11-12, job 3): a quest without progress for a long time, when the player switched
+	-- the offer on (off by default; ForeverStuck.lua). A tip: it does not open the window by itself.
+	if ns.ForeverStuckTip then
+		local okS, st = pcall(ns.ForeverStuckTip)
+		if okS and type(st) == "string" then
+			out.tips[#out.tips + 1] = st
+			item(st, "stuck", true)
+			out.actions.stuck = true
+		end
+	end
 	-- 23 Nov 2026: a finished quest and who takes it (QuestieDB, only when the player has it). A tip, not a to-do: it
 	-- does not make the window appear by itself.
 	if ns.ForeverQuestieTurnInLine then
@@ -1223,6 +1235,10 @@ local function Build()
 	end)
 	f.btnTurnIn = Btn(f, 10, function()
 		ACTS.turnin.fn()
+	end)
+	-- 11 Dec 2026: the "stuck on a quest" offer (ForeverStuck.lua; only when the player switched it on).
+	f.btnStuck = Btn(f, 10, function()
+		ACTS.stuck.fn()
 	end)
 	f.btnZone = Btn(f, 10, function()
 		ACTS.zonetip.fn()
@@ -1589,6 +1605,7 @@ local function Render(info)
 	f.btnClassQuest:SetText(ns:L("FCQ_BTN"))
 	f.btnTurnIn:SetText(ns:L("FQDB_BTN_TURNIN"))
 	f.btnZone:SetText(ns:L("FZONE_BTN"))
+	f.btnStuck:SetText(ns:L("FSTUCK_BTN"))
 	f.btnOverview:SetText(ns:L("FDONOW_OPEN_OVERVIEW"))
 	f.btnPlay:SetText(ns:L("FOV_TAB_PLAY"))
 	-- Buttons only for what is on the list; they close up from the left. Each as wide as its own text (Rob's 21.png,
@@ -1598,7 +1615,7 @@ local function Render(info)
 		{ f.btnTrainer, info.actions.trainer }, { f.btnRanks, info.actions.ranks },
 		{ f.btnWeapons, info.actions.weapons }, { f.btnProfs, info.actions.profs },
 		{ f.btnDungeons, info.actions.dungeons }, { f.btnTurnIn, info.actions.turnin }, { f.btnZone, info.actions.zonetip },
-		{ f.btnOverview, ns.ShowForeverOverviewPage ~= nil }, { f.btnPlay, ns.ShowPlayCardWindow ~= nil } }) do
+		{ f.btnStuck, info.actions.stuck }, { f.btnOverview, ns.ShowForeverOverviewPage ~= nil }, { f.btnPlay, ns.ShowPlayCardWindow ~= nil } }) do
 		local b, on = pair[1], pair[2]
 		if on then
 			local fs = b:GetFontString()

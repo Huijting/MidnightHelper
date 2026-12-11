@@ -35,6 +35,23 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 11 dec (vast bij een quest?) — FOREVER (HERSTART nodig: nieuw bestand)
+
+Dagplan van Sparring, klus 3. Een venster met elke quest in je log: wat hij vraagt (de eigen tekst van het spel, met je
+voortgang) en de dichtstbijzijnde plek, met een knop voor de pijl. Plekken uit QuestieDB (als je het hebt), anders het
+eigen questteken van het spel op deze kaart. Buiten het spel getest met een nep-client. NIET in het spel gezien.
+- [ ] **Openen:** overzicht → Tools → "Stuck on a quest?" (of `/mh stuck`). Je ziet al je quests: titel in geel (groen +
+  "ready to turn in" als hij af is), daaronder de doelen ("Raptor slain: 2/8"), daaronder "Nearest place: <zone>
+  (QuestieDB)" of "Turn it in: <zone>".
+- [ ] **Klik "Way ›"** bij een quest. De pijl wijst naar een plek waar die monsters/dingen echt zijn (of naar wie hem
+  aanneemt). Klopt de plek? Dat is de belangrijkste test.
+- [ ] **QuestieDB uit** (Instellingen → "Use QuestieDB if you have it" uit): nu alleen quests met een teken op de kaart
+  waar je staat ("(game marker)"); de rest zegt "MH knows no place for this quest."
+- [ ] **Vanzelf aanbieden (standaard UIT):** Stille helpers → "Hulp aanbieden als een quest niet vooruitkomt" aan. Doe 20
+  minuten niets aan een quest (wel spelen). In "Doe dit nu" komt één tip "No progress on <quest> for a while. Stuck?" met
+  een knop "Where to go". Niet in een gevecht, dungeon of als je dood bent.
+- [ ] **`/mh stuck check`** zegt per quest welke plek MH koos en waar die vandaan komt.
+
 ## 11 dec (welkom terug) — FOREVER (HERSTART nodig: nieuw bestand)
 
 Dagplan van Sparring, klus 2. Na 2 uur of langer weg van een character: één regel in de chat, geen venster. Buiten het

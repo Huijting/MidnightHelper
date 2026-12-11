@@ -505,6 +505,118 @@ function ns.ForeverQuestieNpcInside(npc)
 	return seen or nil
 end
 
+--- 11 Dec 2026 (day plan of Sparring 11-12, job 3 "I'm stuck"): the nearest place for a quest in your log, read live.
+--- Not complete: the spawns of its objective creatures (objectives[1]), objects ([2]), and of the NPCs and objects that
+--- drop its objective items ([3] -> Item npcDrops / objectDrops). Complete: whoever takes it (finishedBy). Field layout
+--- GEMETEN in QuestieDB 1.1.13 src/meta/normalize.lua (objectives = { creature, object, item, reputation, killCredits,
+--- spell }, each { id, text, icon }) and itemMeta.lua (npcDrops = 2, objectDrops = 3). Which of the quest's objectives a
+--- spawn belongs to is NOT matched with the client's objective list (AFGELEID: same order in Questie, not checked), so a
+--- finished objective's targets still count. Nearest = same map first (map distance), then any known map.
+--- Returns { m, x, y, kind = "target"|"turnin", n = spots looked at } or nil (lastWhy says why).
+local SPOT_CAP = 4000 -- points looked at per quest, at most (a common mob can have hundreds)
+function ns.ForeverQuestieQuestSpot(q)
+	if type(q) ~= "number" then
+		return nil
+	end
+	local L = Live()
+	if not L then
+		return nil
+	end
+	local pmap, px, py = PlayerPos()
+	local best, bestScore, seen = nil, nil, 0
+	local function Consider(spawns)
+		if type(spawns) ~= "table" then
+			return
+		end
+		for area, points in pairs(spawns) do
+			local m = areaCache and areaCache[area]
+			if m and type(points) == "table" then
+				for _, pt in ipairs(points) do
+					seen = seen + 1
+					if seen > SPOT_CAP then
+						return
+					end
+					local x, y = pt[1], pt[2]
+					if type(x) == "number" and type(y) == "number" and x > 0 and x < 100 and y > 0 and y < 100 then
+						local score = 1000
+						if m == pmap and px then
+							score = math.sqrt((x - px) ^ 2 + (y - py) ^ 2)
+						end
+						if not bestScore or score < bestScore then
+							best, bestScore = { m = m, x = x, y = y }, score
+						end
+					end
+				end
+			end
+		end
+	end
+	local function Npc(id)
+		local ok, sp = pcall(L.Npc.Get, id, "spawns")
+		if ok then
+			Consider(sp)
+		end
+	end
+	local function Obj(id)
+		if type(L.Object) == "table" and L.Object.Get then
+			local ok, sp = pcall(L.Object.Get, id, "spawns")
+			if ok then
+				Consider(sp)
+			end
+		end
+	end
+	local okC, done = pcall(C_QuestLog and C_QuestLog.IsComplete or function() return false end, q)
+	local kind = (okC and done == true) and "turnin" or "target"
+	if kind == "turnin" then
+		local okF, fin = pcall(L.Quest.Get, q, "finishedBy")
+		for _, npc in ipairs(okF and type(fin) == "table" and type(fin[1]) == "table" and fin[1] or {}) do
+			local m, x, y = OwnPlace(npc)
+			if m then
+				best, bestScore = { m = m, x = x, y = y }, -1
+				break
+			end
+			Npc(npc)
+		end
+		for _, obj in ipairs(okF and type(fin) == "table" and type(fin[2]) == "table" and fin[2] or {}) do
+			Obj(obj)
+		end
+	else
+		local okO, obj = pcall(L.Quest.Get, q, "objectives")
+		if okO and type(obj) == "table" then
+			for _, e in ipairs(type(obj[1]) == "table" and obj[1] or {}) do
+				if type(e) == "table" and type(e[1]) == "number" then
+					Npc(e[1])
+				end
+			end
+			for _, e in ipairs(type(obj[2]) == "table" and obj[2] or {}) do
+				if type(e) == "table" and type(e[1]) == "number" then
+					Obj(e[1])
+				end
+			end
+			if type(L.Item) == "table" and L.Item.Get then
+				for _, e in ipairs(type(obj[3]) == "table" and obj[3] or {}) do
+					if type(e) == "table" and type(e[1]) == "number" then
+						local okN, npcs = pcall(L.Item.Get, e[1], "npcDrops")
+						for _, id in ipairs(okN and type(npcs) == "table" and npcs or {}) do
+							Npc(id)
+						end
+						local okB, objs = pcall(L.Item.Get, e[1], "objectDrops")
+						for _, id in ipairs(okB and type(objs) == "table" and objs or {}) do
+							Obj(id)
+						end
+					end
+				end
+			end
+		end
+	end
+	if not best then
+		lastWhy = ("quest %d: no %s place in QuestieDB on a known map (%d points looked at)"):format(q, kind, seen)
+		return nil
+	end
+	lastWhy = ("quest %d: %s place on map %d (%d points looked at)"):format(q, kind, best.m, seen)
+	best.kind, best.n = kind, seen
+	return best
+end
+
 local function ZoneName(id)
 	if C_Map and C_Map.GetMapInfo then
 		local ok, info = pcall(C_Map.GetMapInfo, id)

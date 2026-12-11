@@ -516,6 +516,8 @@ for k, v in pairs({
 	NEWC_GATHER_BODY = "Tienes Herboristería o Minería. Midnight Helper puede recordar cada lugar donde recoges una hierba o extraes una veta, y así crear tu propia colección de puntos de recolección. Los ves como puntitos en el mapa del mundo y el minimapa, y la ruta de recolección en /mh skillup los usa. Con una actualización se añaden puntos de otros jugadores; nunca se quita nada tuyo.\nDesactivado = MH no recuerda nada nuevo y no muestra puntos (la ruta sigue usando los puntos ya conocidos). Puedes cambiarlo más tarde en %s.",
 	-- 11 Dec 2026, welcome back: dungeon = "calabozo" on esMX (esES "mazmorra"), same as SET_FOREVER_QDB_DESC above.
 	FWB_SW_DESC = "Tras 2 horas o más sin jugar con este personaje: una línea en el chat con cuánto tiempo has estado fuera, dónde estás, qué misiones están a medias o listas para entregar, tu bonificación de descansado y qué hacer ahora. La misma línea se queda 15 minutos en \"Haz esto ahora\". Nunca una ventana, y nunca en combate ni en un calabozo: entonces espera.",
+	-- 11 Dec 2026, stuck on a quest: dungeon = "calabozo" on esMX (esES "mazmorra"), same as FWB_SW_DESC above.
+	FSTUCK_SW_DESC = "Si una misión de tu registro no avanza en 20 minutos de juego, \"Haz esto ahora\" te ofrece ayuda una vez para esa misión: qué pide y el lugar más cercano al que ir. Nunca en combate, en un calabozo ni si estás muerto. Desactivado: aún puedes abrir \"¿Atascado en una misión?\" en la lista Herramientas.",
 }) do
 	es[k] = v
 end

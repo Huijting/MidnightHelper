@@ -105,6 +105,8 @@ ns.MH_UNLISTED_ON_PURPOSE = {
 	"threat show", "threat on", "threat off",
 	-- 11 Dec 2026: welcome back after 2+ hours (ForeverWelcomeBack.lua, Forever only); the switch is in Quiet helpers.
 	"welcome", "welcome show", "welcome on", "welcome off",
+	-- 11 Dec 2026: stuck on a quest (ForeverStuck.lua, Forever only); players open it from the overview's Tools list.
+	"stuck", "stuck check", "stuck offer on", "stuck offer off",
 	-- 1 Dec 2026: your own gathering spots (ForeverGatherSpots.lua, Forever only); the switch is in Quiet helpers.
 	"gather", "gather on", "gather off", "gather clear", "gather route herb", "gather route ore", "gather stop",
 	-- 21 Nov 2026: per-character keys (ForeverCharKey.lua, Forever only).

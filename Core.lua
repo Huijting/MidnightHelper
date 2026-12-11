@@ -1637,6 +1637,11 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		ns.ForeverWelcomeBackSlash(msg:match("^welcome%s+(.+)$"))
 		return
 	end
+	-- /mh stuck [check|offer on|offer off] — WoW Forever: stuck on a quest (ForeverStuck.lua, 11 Dec 2026).
+	if (msg == "stuck" or msg:match("^stuck%s")) and ns.ForeverStuckSlash then
+		ns.ForeverStuckSlash(msg:match("^stuck%s+(.+)$"))
+		return
+	end
 	-- /mh aggro — how the game's own aggro warnings are set (3 Oct 2026; changes nothing).
 	if msg == "aggro" or msg == "threat" then
 		if ns.PrintAggroSettings then
