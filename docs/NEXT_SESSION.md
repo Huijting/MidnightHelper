@@ -17,6 +17,33 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 11 dec (Bouwchat 11-12) — de stand
 
+📋 **DAGPLAN VOOR DE OPVOLGER (Sparring 11-12, 11 dec; Bouwchat 11-12 wisselde vóór klus 1 wegens lengte).** Rob,
+   letterlijk: *"ik ga nu werken en ben vanavond pas weer terug, dus we kunnen voorlopig alleen maar dingen bouwen :)"*,
+   *"Het is weer een lange dienst dus we hebben alle tijd."*, *"ook zitten we pas op 33 procent van onze week dus genoeg
+   tokens, tenslotte is morgen de reset al"*. Rob test pas vanavond: bouwen + buiten het spel testen; per klus een
+   TESTLIJST-regel + IDEEEN-regel + eigen Notion-kaartje. GEEN release. Invulling van Sparring (Rob gaf de vrije hand).
+   Scoutkin = GPL: alleen ideeën, nooit code of data. Meld per klus aan Sparring wat Rob vanavond test.
+   1. **Pijl rustig houden (Forever).** Meet EERST of onze doelen/pijl (ForeverDoNow, NativeArrow, routes) wisselen naar een
+      ander doel terwijl je nog bezig bent. Zo ja: houd het gekozen doel vast (bv. ≥ ~90 s, of tot het af is / je er > X yd
+      vandaan bent). Zo nee: melden en overslaan.
+   2. **Welkom terug (Forever).** Na 2+ uur pauze een korte terugblik (waar je was, welke quests half af, rested XP, wat
+      nu). ⚠️ Discord-klacht over pop-ups (*"i hope, that midnight helper do not make any pop up on screen"*) → GEEN los
+      venster: een regel/kaartje op een bestaande plek (Doe dit nu / overzicht) of één chatregel. Nooit in combat of
+      dungeon. Uit te zetten.
+   3. **"Ik zit vast"-hulp (Forever).** Per quest in je log op te vragen: doel, plek (via de bestaande Questie-runtime-
+      koppeling), dropkans alleen als we die zelf hebben. Vanzelf aanbieden (~20 min zonder voortgang, max 1x per quest,
+      nooit in combat/dood/dungeon) staat STANDAARD UIT.
+   4. **Netjes opzij gaan, hele soort.** Eén lijst van álle MH-functies (Forever én Midnight) die overlappen met een
+      bekende addon (TomTom, Leatrix, Details, DBM, ThreatClassic2, Plater/MFNameplates, Pawn, Auctionator, Questie…):
+      gaat MH al opzij als die geladen is? Gaten vullen. Lijst in `docs/`. (Voorbeeld van vandaag: ForeverThreat.lua.)
+   5. **Quest-XP per quest (Forever).** Eerst onderzoek (mh-research-a, dan mh-research B): geeft de Forever-client zelf
+      de XP van een quest in je log (GetQuestLogRewardXP of zo)? Alleen dan, ZONDER andermans data, "+X XP" / "weinig
+      XP" tonen. Kan het niet: alleen het verslag.
+   NIET vandaag: quests automatisch aannemen/inleveren (keuze voor Rob).
+   Werkwijze die vandaag goed ging: helpers delen de probe-map met jou → gebruik de probe NIET terwijl een helper draait
+   (twee keer botsing gehad). Onaf code nooit in `Modules/` laten staan (lint [1]/[2] HARD in Robs live map): eerst
+   buiten de map, of meteen af.
+
 📊 **THREAT-METER GEBOUWD 11 dec (Bouwchat 11-12).** Rob via Sparring 11-12, letterlijk: *"nee maak hem maar"* (Scoutkin;
    alleen het idee, GPL-3, geen code). Nieuw `Modules/ForeverThreat.lua` (alleen Camelot.toc): UnitDetailedThreatSituation
    (unit, "target") voor player/pet/party(+pets)/raid(+pets), gesorteerd op scaled %, » = isTanking, eigen balk rood
