@@ -1436,6 +1436,11 @@ local QUIET = {
 	Q("FTHREAT_SW", "FTHREAT_SW_DESC", {
 		get = function() return ns.IsForeverThreatOn and ns.IsForeverThreatOn() end,
 		set = function(on) if ns.SetForeverThreat then ns.SetForeverThreat(on) end end }),
+	-- 11 Dec 2026 (day plan of Sparring 11-12): welcome back after 2+ hours away (ForeverWelcomeBack.lua). On by default;
+	-- one chat line and a tip in Do this now, never a window, never in a fight or an instance.
+	Q("FWB_SW", "FWB_SW_DESC", {
+		get = function() return ns.IsForeverWelcomeBackOn and ns.IsForeverWelcomeBackOn() end,
+		set = function(on) if ns.SetForeverWelcomeBack then ns.SetForeverWelcomeBack(on) end end }),
 	-- 1 Dec 2026 (Rob via Sparring: "ja bouwen maar"): your own gathering spots on the world map (ForeverGatherSpots.lua).
 	-- OFF by default.
 	Q("FGATHER_SW", "FGATHER_SW_DESC", {

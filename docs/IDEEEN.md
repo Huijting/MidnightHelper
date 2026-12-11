@@ -26,6 +26,14 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever: welkom terug na een pauze (dagplan 11 dec, klus 2) — ✅ JA (vrije hand) · gebouwd 11 dec, wacht op Robs test
+- Rob via Sparring 11-12 (vrije hand voor het dagplan, zie klus 1). Klus 2: na 2+ uur pauze een korte terugblik; GEEN
+  los venster (Discord-klacht 6 dec over pop-ups), nooit in een gevecht of dungeon, uit te zetten.
+- Gebouwd: één chatregel (hoe lang weg, waar je bent, quests half af / klaar om in te leveren, rested XP, de eerste
+  regel van "Doe dit nu") + dezelfde regel 15 minuten als tip in "Doe dit nu". `/mh welcome` = beslissing + reden,
+  `/mh welcome show` = nu zeggen. Schakelaar in Stille helpers (standaard aan).
+- Voor wie: N + V. Spel: F. Werk: klein (AFGELEID).
+
 ### Forever: pijl rustig houden (dagplan 11 dec, klus 1) — ✅ JA (vrije hand) · gebouwd 11 dec, wacht op Robs test
 - Rob via Sparring 11-12, letterlijk: *"ik ga nu werken en ben vanavond pas weer terug, dus we kunnen voorlopig alleen
   maar dingen bouwen :)"*; Sparring vulde het dagplan in (Rob gaf de vrije hand). Klus 1: meet eerst of de pijl vanzelf

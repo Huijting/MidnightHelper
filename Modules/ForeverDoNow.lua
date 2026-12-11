@@ -458,6 +458,15 @@ function Collect()
 	local function item(text, kind, tip, key, spells, wiw)
 		out.items[#out.items + 1] = { text = text, kind = kind, tip = tip, key = key, spells = spells, wiw = wiw }
 	end
+	-- 11 Dec 2026 (day plan of Sparring 11-12, job 2): after 2+ hours away, the look back (ForeverWelcomeBack.lua) for 15
+	-- minutes. A tip, first in the list: it never opens the window by itself (no pop-ups, Discord 6 Dec).
+	if ns.ForeverWelcomeBackTip then
+		local okB, wb = pcall(ns.ForeverWelcomeBackTip)
+		if okB and type(wb) == "string" then
+			out.tips[#out.tips + 1] = wb
+			item(wb, "welcome", true)
+		end
+	end
 	-- 12 Nov 2026 (O26, Rob via sparring: "A, eerst klein"): room for a main profession. Only when both readings of
 	-- ns.ForeverPrimaryCount agree. A tip, not a to-do: it does NOT make the window appear by itself (most new
 	-- characters have room, and a window that never goes away is noise); it shows when the window is up anyway.

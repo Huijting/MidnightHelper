@@ -35,6 +35,21 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 11 dec (welkom terug) — FOREVER (HERSTART nodig: nieuw bestand)
+
+Dagplan van Sparring, klus 2. Na 2 uur of langer weg van een character: één regel in de chat, geen venster. Buiten het
+spel getest met een nep-client. NIET in het spel gezien.
+- [ ] **Log in op een character waar je 2+ uur niet op speelde.** Na een paar seconden staat in de chat één regel:
+  "Welcome back! You were away … hours. You are in <plek>. Half done: … Ready to turn in: … Rested XP: …% of a level.
+  Next: …". Stukken die niet gelden (geen quests half af, geen rested XP) vallen weg.
+- [ ] **Open "Doe dit nu"** (de eerste 15 minuten): dezelfde regel staat bij de tips. Het venster gaat er NIET vanzelf
+  door open.
+- [ ] **`/reload`**: geen nieuwe regel (je was niet weg). Typ `/mh welcome`: in de chat staat waarom niet ("away … s,
+  says something from 7200 s").
+- [ ] **Zelf zien zonder te wachten:** `/mh welcome show` zegt de regel nu.
+- [ ] **De schakelaar:** Stille helpers → "Welkom terug na een pauze". Uit = geen regel meer.
+- [ ] **In een dungeon inloggen** (als dat zo uitkomt): de regel komt pas als je eruit bent.
+
 ## 11 dec (pijl rustig: verzamelroute) — FOREVER (`/reload` is genoeg)
 
 Dagplan van Sparring: *"pijl rustig houden"*. Gemeten in de code: alle andere Forever-pijlen kies jij met een knop en ze

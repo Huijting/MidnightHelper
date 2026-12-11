@@ -44,6 +44,19 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    (twee keer botsing gehad). Onaf code nooit in `Modules/` laten staan (lint [1]/[2] HARD in Robs live map): eerst
    buiten de map, of meteen af.
 
+👋 **KLUS 2 "WELKOM TERUG" GEBOUWD 11 dec (Bouwchat 11-12 (2)).** Nieuw `Modules/ForeverWelcomeBack.lua` (alleen
+   Camelot.toc → HERSTART). "Weg" = time() min `ns.db.foreverChars[guid].seen` (ForeverChars.lua zet dat bij elke
+   snapshot en bij logout), gelezen bij PLAYER_LOGIN, vóór ForeverChars' nieuwe snapshot (PEW + 2 s). Vanaf 2 uur:
+   na 8 s via `ns.WhenCalm` (Calm.lua: niet in gevecht/instance) één chatregel + 15 min een tip bovenaan de tips van
+   ForeverDoNow Collect (kind "welcome", geen knop, opent het venster niet). Inhoud: GetZoneText/GetSubZoneText,
+   C_QuestLog (half af = een doel begonnen of af, quest niet compleet; klaar = IsComplete), GetXPExhaustion/UnitXPMax,
+   eerste `now`-regel van ns.ForeverDoNowCollect. `/mh welcome [show|on|off]` (Core.lua, CommandList unlisted),
+   schakelaar FWB_SW in Stille helpers (`ns.db.foreverWelcomeBack == false` = uit). 13 keys: en + nl van mij, de/fr/es/
+   pt/ru door mh-writer (Forever-packs). Offline proef (scratch wbtest, 16 controles) ving één echte fout: de uitknop
+   gebruikte `(not on) and false or nil` (= altijd nil) → gerepareerd, daarna alles goed. NIET in het spel gezien;
+   dat C_QuestLog.GetInfo/IsComplete zo in Forever werken is AFGELEID uit ForeverItemTips.lua/ForeverClassQuests.lua
+   (die gebruiken ze al). TESTLIJST "11 dec (welkom terug)". IDEEEN bovenaan.
+
 🧭 **KLUS 1 "PIJL RUSTIG" GEBOUWD 11 dec (Bouwchat 11-12 (2)).** GEMETEN in de code (grep `ns.lastTarget =` in
    Forever*.lua, 15 plekken): elke Forever-pijl komt van een knop/commando en blijft tot aankomst; de Doe-dit-nu-regels
    wisselen hooguit van tekst (bv. "dichtstbijzijnde inlever-NPC"), niet de pijl. Eén uitzondering: de verzamelroute

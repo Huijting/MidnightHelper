@@ -1632,6 +1632,11 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		ns.ForeverThreatSlash(msg:match("^threat%s+(.+)$"))
 		return
 	end
+	-- /mh welcome [show|on|off] — WoW Forever: the look back after 2+ hours away (ForeverWelcomeBack.lua, 11 Dec 2026).
+	if (msg == "welcome" or msg:match("^welcome%s")) and ns.ForeverWelcomeBackSlash then
+		ns.ForeverWelcomeBackSlash(msg:match("^welcome%s+(.+)$"))
+		return
+	end
 	-- /mh aggro — how the game's own aggro warnings are set (3 Oct 2026; changes nothing).
 	if msg == "aggro" or msg == "threat" then
 		if ns.PrintAggroSettings then

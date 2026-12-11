@@ -261,6 +261,8 @@ Modules\ForeverRaidGuideData.lua
 Modules\ForeverDungeonGuide.lua
 # Threat meter, like Scoutkin's (Rob, 11 Dec 2026, via Sparring: "nee maak hem maar").
 Modules\ForeverThreat.lua
+# Welcome back after 2+ hours: one chat line + a tip in Do this now (day plan of Sparring 11-12, 11 Dec 2026).
+Modules\ForeverWelcomeBack.lua
 # Dungeon quests: pick these up first, who gives them, Show the way (Rob, 21 Nov 2026, via sparring: "2 en 1, doe maar").
 Modules\ForeverDungeonQuestsData.lua
 Modules\ForeverDungeonQuests.lua
