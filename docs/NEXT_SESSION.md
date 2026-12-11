@@ -44,6 +44,14 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    (twee keer botsing gehad). Onaf code nooit in `Modules/` laten staan (lint [1]/[2] HARD in Robs live map): eerst
    buiten de map, of meteen af.
 
+🧭 **KLUS 4 "NETJES OPZIJ GAAN" 11 dec (Bouwchat 11-12 (2)).** Lijst `docs/OPZIJ_GAAN_2026-12-11.md` (A: gaat al
+   opzij, B: bewust niet, C: overlap = keuze voor Rob, D: niet gemeten). Bron: mh-sweep (IsAddOnLoaded/rawget, positieve
+   controle ok) + Robs AddOns-mappen Forever en Midnight (GEMETEN, ls). Gevuld: `ForeverThreat.lua` OTHER_METERS +
+   "Scoutkin_Kampf" (toc-Notes "Threat display, …", GEMETEN) + de schakelaartekst in 7 talen (sed, 1 regel per pack).
+   Gevonden en NIET gebouwd: Scoutkin (Fenster.lua) neemt elke vreemde Blizzard-pin over als eigen doel → mogelijk twee
+   pijlen naast MH (C2, eerst in het spel kijken); Polestar zet de pin alleen met nav.blizzardWaypoint (standaard uit).
+   check_drift: 3 oude gedrifte keys (CODEX_VENOMSTONE_BODY, GEARLADDER_FOOT, MBUFF_EUI_OVERLAP_HINT), niet van vandaag.
+
 🧩 **KLUS 3 "VAST BIJ EEN QUEST?" GEBOUWD 11 dec (Bouwchat 11-12 (2)).** Nieuw `Modules/ForeverStuck.lua` (alleen
    Camelot.toc → HERSTART) + `ns.ForeverQuestieQuestSpot(q)` in ForeverQuestieDB.lua (deel B, leest live; in gevecht
    niets). Plek: niet af = spawns van objectives[1] (NPC's), [2] (objects), [3] items → Item npcDrops/objectDrops; af =

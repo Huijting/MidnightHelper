@@ -35,6 +35,15 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 11 dec (netjes opzij gaan) — FOREVER (`/reload` is genoeg)
+
+Dagplan van Sparring, klus 4. De lijst staat in `docs/OPZIJ_GAAN_2026-12-11.md`. Eén gat gevuld: de threat-meter zwijgt
+nu ook als Scoutkin_Kampf geladen is (die heeft een eigen threat-venster). NIET in het spel gezien.
+- [ ] Typ `/mh threat`. In de chat staat "threat meter: hidden — Details_TinyThreat is loaded …" (of Scoutkin_Kampf, als
+  je Details_TinyThreat uitzet). Zo hoort het.
+- [ ] **Kijken, niet bouwen (punt C2 van de lijst):** zet met MH een pijl (bv. Doe dit nu → een knop met een pijl). Zie je
+  dan TWEE pijlen (die van MH en een van Scoutkin)? Zeg het; dan kies jij of MH dan opzij gaat.
+
 ## 11 dec (vast bij een quest?) — FOREVER (HERSTART nodig: nieuw bestand)
 
 Dagplan van Sparring, klus 3. Een venster met elke quest in je log: wat hij vraagt (de eigen tekst van het spel, met je

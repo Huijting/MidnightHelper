@@ -26,6 +26,13 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Netjes opzij gaan, hele soort (dagplan 11 dec, klus 4) — ✅ JA (vrije hand) · lijst + 1 gat gevuld 11 dec; 7 keuzes voor Rob
+- Rob via Sparring 11-12 (vrije hand voor het dagplan). Klus 4: één lijst van alle MH-functies die overlappen met een
+  bekende addon; gaat MH al opzij; gaten vullen. Lijst: `docs/OPZIJ_GAAN_2026-12-11.md`.
+- Gevuld: threat-meter zwijgt ook naast Scoutkin_Kampf. Open als keuze (C1-C7 in de lijst): Pawn naast de upgrade-regel,
+  Scoutkin's tweede pijl (eerst kijken), ForeverDungeonJournal, Hekili, GTFO. Mijn advies staat per regel.
+- Voor wie: N + V. Spel: F + M. Werk: klein (AFGELEID).
+
 ### Forever: "Vast bij een quest?" (dagplan 11 dec, klus 3) — ✅ JA (vrije hand) · gebouwd 11 dec, wacht op Robs test
 - Rob via Sparring 11-12 (vrije hand voor het dagplan). Klus 3: per quest in je log op te vragen: doel, plek (via de
   QuestieDB-koppeling), dropkans alleen als we die zelf hebben (hebben we niet: niet getoond). Vanzelf aanbieden

@@ -1799,7 +1799,7 @@ for k, v in pairs({
 	FTHREAT_OFF = "medidor de amenaza desactivado.",
 	FTHREAT_SHOWN = "medidor de amenaza mostrado durante 20 segundos, con tu objetivo actual.",
 	FTHREAT_SW = "Medidor de amenaza en grupo",
-	FTHREAT_SW_DESC = "En grupo, con algo que puedes atacar como objetivo: una ventana pequeña con una barra por miembro del grupo que muestra cuánta amenaza tiene. » marca a quien ataca el monstruo. Tu barra se pone roja desde el 90 % mientras todavía no te ataca a ti. No aparece si ThreatClassic2, Omen o Details_TinyThreat está cargado.",
+	FTHREAT_SW_DESC = "En grupo, con algo que puedes atacar como objetivo: una ventana pequeña con una barra por miembro del grupo que muestra cuánta amenaza tiene. » marca a quien ataca el monstruo. Tu barra se pone roja desde el 90 % mientras todavía no te ataca a ti. No aparece si ThreatClassic2, Scoutkin_Kampf, Omen o Details_TinyThreat está cargado.",
 	-- Welcome back, 11 Dec 2026 (our own translation).
 	FWB_HEAD_FMT = "¡Hola de nuevo! Has estado fuera %s.",
 	FWB_HOURS_FMT = "%d horas",

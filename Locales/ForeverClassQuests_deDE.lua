@@ -1051,7 +1051,7 @@ for k, v in pairs({
 	FTHREAT_OFF = "Bedrohungsanzeige aus.",
 	FTHREAT_SHOWN = "Bedrohungsanzeige 20 Sekunden lang gezeigt, für dein aktuelles Ziel.",
 	FTHREAT_SW = "Bedrohungsanzeige in einer Gruppe",
-	FTHREAT_SW_DESC = "In einer Gruppe, mit etwas Angreifbarem im Ziel: ein kleines Fenster mit einem Balken pro Gruppenmitglied, der zeigt, wie viel Bedrohung es hat. » steht bei dem, den das Monster angreift. Dein Balken wird ab 90 % rot, solange es dich noch nicht angreift. Bleibt weg, wenn ThreatClassic2, Omen oder Details_TinyThreat geladen ist.",
+	FTHREAT_SW_DESC = "In einer Gruppe, mit etwas Angreifbarem im Ziel: ein kleines Fenster mit einem Balken pro Gruppenmitglied, der zeigt, wie viel Bedrohung es hat. » steht bei dem, den das Monster angreift. Dein Balken wird ab 90 % rot, solange es dich noch nicht angreift. Bleibt weg, wenn ThreatClassic2, Scoutkin_Kampf, Omen oder Details_TinyThreat geladen ist.",
 	-- Welcome back, 11 Dec 2026 (our own translation).
 	FWB_HEAD_FMT = "Willkommen zurück! Du warst %s weg.",
 	FWB_HOURS_FMT = "%d Stunden",

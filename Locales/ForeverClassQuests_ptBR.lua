@@ -1753,7 +1753,7 @@ for k, v in pairs({
 	FTHREAT_OFF = "medidor de ameaça desligado.",
 	FTHREAT_SHOWN = "medidor de ameaça mostrado por 20 segundos, no seu alvo atual.",
 	FTHREAT_SW = "Medidor de ameaça em grupo",
-	FTHREAT_SW_DESC = "Em grupo, com algo que você pode atacar como alvo: uma janela pequena com uma barra por membro do grupo mostrando quanta ameaça ele tem. » marca quem o monstro está atacando. Sua barra fica vermelha a partir de 90% enquanto ele ainda não ataca você. Fica escondido se ThreatClassic2, Omen ou Details_TinyThreat estiver carregado.",
+	FTHREAT_SW_DESC = "Em grupo, com algo que você pode atacar como alvo: uma janela pequena com uma barra por membro do grupo mostrando quanta ameaça ele tem. » marca quem o monstro está atacando. Sua barra fica vermelha a partir de 90% enquanto ele ainda não ataca você. Fica escondido se ThreatClassic2, Scoutkin_Kampf, Omen ou Details_TinyThreat estiver carregado.",
 	-- Welcome back, 11 Dec 2026 (our own translation).
 	FWB_HEAD_FMT = "Que bom te ver de volta! Você ficou fora por %s.",
 	FWB_HOURS_FMT = "%d horas",

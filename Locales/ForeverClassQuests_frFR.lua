@@ -1042,7 +1042,7 @@ for k, v in pairs({
 	FTHREAT_OFF = "jauge de menace désactivée.",
 	FTHREAT_SHOWN = "jauge de menace affichée pendant 20 secondes, sur ta cible actuelle.",
 	FTHREAT_SW = "Jauge de menace en groupe",
-	FTHREAT_SW_DESC = "En groupe, avec une cible que tu peux attaquer : une petite fenêtre avec une barre par membre du groupe qui montre sa menace. » indique celui que le monstre attaque. Ta barre devient rouge à partir de 90 % tant qu'il ne t'attaque pas encore. Reste cachée si ThreatClassic2, Omen ou Details_TinyThreat est chargé.",
+	FTHREAT_SW_DESC = "En groupe, avec une cible que tu peux attaquer : une petite fenêtre avec une barre par membre du groupe qui montre sa menace. » indique celui que le monstre attaque. Ta barre devient rouge à partir de 90 % tant qu'il ne t'attaque pas encore. Reste cachée si ThreatClassic2, Scoutkin_Kampf, Omen ou Details_TinyThreat est chargé.",
 	-- Welcome back, 11 Dec 2026 (our own translation).
 	FWB_HEAD_FMT = "Bon retour ! Ça fait %s que tu n'étais pas là.",
 	FWB_HOURS_FMT = "%d heures",

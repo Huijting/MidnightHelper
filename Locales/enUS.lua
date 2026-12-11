@@ -7311,7 +7311,7 @@ ns._mhLocales.enUS = {
 	FTHREAT_OFF = "threat meter off.",
 	FTHREAT_SHOWN = "threat meter shown for 20 seconds, on your current target.",
 	FTHREAT_SW = "Threat meter in a group",
-	FTHREAT_SW_DESC = "In a group, with something you can attack as your target: a small window with a bar per group member showing how much threat they have. » marks the one it attacks. Your bar turns red from 90% when it is not attacking you yet. Stays away when ThreatClassic2, Omen or Details_TinyThreat is loaded.",
+	FTHREAT_SW_DESC = "In a group, with something you can attack as your target: a small window with a bar per group member showing how much threat they have. » marks the one it attacks. Your bar turns red from 90% when it is not attacking you yet. Stays away when ThreatClassic2, Scoutkin_Kampf, Omen or Details_TinyThreat is loaded.",
 	-- Welcome back (ForeverWelcomeBack.lua, 11 Dec 2026, day plan of Sparring 11-12).
 	FWB_HEAD_FMT = "Welcome back! You were away %s.",
 	FWB_HOURS_FMT = "%d hours",

@@ -26,7 +26,10 @@ end
 
 local P = "|cffffcc00Midnight Helper:|r "
 local W, ROW_H, MAX_ROWS = 220, 16, 10
-local OTHER_METERS = { "ThreatClassic2", "Omen", "Details_TinyThreat" }
+-- 11 Dec 2026 (day plan job 4, "netjes opzij gaan"): + Scoutkin_Kampf. GEMETEN in its toc (Rob's Forever AddOns folder):
+-- "## Notes: Threat display, damage meter, nameplates and boss warnings". Only its name is checked; nothing of Scoutkin
+-- (GPL) is used. Whether its threat display is on cannot be read: /mh threat names it, /mh threat show still shows ours.
+local OTHER_METERS = { "ThreatClassic2", "Omen", "Details_TinyThreat", "Scoutkin_Kampf" }
 
 local win
 local why = "not checked yet"
