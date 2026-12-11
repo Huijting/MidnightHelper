@@ -35,6 +35,17 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 11 dec (pijl rustig: verzamelroute) — FOREVER (`/reload` is genoeg)
+
+Dagplan van Sparring: *"pijl rustig houden"*. Gemeten in de code: alle andere Forever-pijlen kies jij met een knop en ze
+blijven tot je er bent. Alleen de verzamelroute sprong vanzelf naar een ander plekje, bij elke kaartwissel (een
+zonegrens, een grot met een eigen kaart). Nu blijft hij op hetzelfde plekje zolang dat binnen 250 yards is. Buiten het
+spel getest met een nep-client. NIET in het spel gezien.
+- [ ] **Start de route** met `/mh gather route ore` (of `herb`) vlak bij een zonegrens of een mijngrot. Loop over de
+  grens of de grot in. De pijl blijft naar hetzelfde plekje wijzen. Typ `/mh gather`: in de chat staat "kept the spot on
+  map … (… yd away, keeps under 250)".
+- [ ] **Loop ver een andere zone in** (meer dan 250 yards van het plekje). Nu kiest de pijl een plekje in de nieuwe zone.
+
 ## 11 dec (threat-meter) — FOREVER (HERSTART nodig: nieuw bestand)
 
 Jouw woorden via Sparring: *"nee maak hem maar"* (een threat-meter zoals Scoutkin). Buiten het spel getest met een

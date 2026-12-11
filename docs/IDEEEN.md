@@ -26,6 +26,17 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever: pijl rustig houden (dagplan 11 dec, klus 1) — ✅ JA (vrije hand) · gebouwd 11 dec, wacht op Robs test
+- Rob via Sparring 11-12, letterlijk: *"ik ga nu werken en ben vanavond pas weer terug, dus we kunnen voorlopig alleen
+  maar dingen bouwen :)"*; Sparring vulde het dagplan in (Rob gaf de vrije hand). Klus 1: meet eerst of de pijl vanzelf
+  naar een ander doel wisselt; zo ja, houd het doel vast.
+- Gemeten (code, 11 dec): elke Forever-pijl (trainer, vendor, class quest, rare, inleveren, zone-tip, rust, dungeon)
+  komt van een knop en blijft tot je er bent. Eén uitzondering: de verzamelroute koos bij elke kaartwissel een nieuw
+  plekje. Gebouwd: het plekje blijft zolang het binnen 250 yards is (`/mh gather` zegt het).
+- Niet veranderd: de reisroute plant na een echte zonewissel de eerste STAP opnieuw (vlucht of lopen); het doel zelf
+  blijft. Dat is bewust (zie TravelRoute.lua Replan).
+- Voor wie: N + V. Spel: F. Werk: klein (AFGELEID).
+
 ### Forever threat-meter, zoals Scoutkin (11 dec) — ✅ JA · gebouwd 11 dec, wacht op Robs test
 - Rob via Sparring 11-12, letterlijk: *"nee maak hem maar"*, bij zijn screenshot van Scoutkin (venster "Threat", naam van
   het doelwit, per groepslid een balk in classkleur met %, » bij wie het monster aanvalt). Van Scoutkin (GPL-3) alleen het

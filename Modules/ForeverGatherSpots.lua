@@ -819,6 +819,7 @@ local ARRIVE = 15 -- yards: close enough to see whether the node is there
 local NEAR_PICK = 40 -- yards: a pick this close to the target counts as "done here"
 local REVISIT = 600 -- seconds before a visited spot counts as fresh again (nodes respawn)
 local FEW = 5
+local KEEP = 250 -- yards: on another map, the spot you are heading for stays this close (11 Dec 2026)
 local PROF_OF = { H = "HERBALISM", M = "MINING" }
 local ROUTE = { why = "not started", visited = {} }
 
@@ -828,6 +829,25 @@ local function Yards(map, x1, y1, x2, y2)
 		return nil
 	end
 	return math.sqrt(((x1 - x2) * wide) ^ 2 + ((y1 - y2) * high) ^ 2)
+end
+
+--- Yards between a point on map A and one on map B (0-1 coordinates), or nil (other continent, or unreadable).
+--- World positions from the client (C_Map.GetWorldPosFromMapPos), so two different maps compare.
+local function WorldYardsBetween(mapA, xA, yA, mapB, xB, yB)
+	if not (C_Map and C_Map.GetWorldPosFromMapPos and CreateVector2D) then
+		return nil
+	end
+	local okA, cA, pA = pcall(C_Map.GetWorldPosFromMapPos, mapA, CreateVector2D(xA, yA))
+	local okB, cB, pB = pcall(C_Map.GetWorldPosFromMapPos, mapB, CreateVector2D(xB, yB))
+	if not (okA and okB and cA and cB and cA == cB and pA and pB and pA.GetXY and pB.GetXY) then
+		return nil
+	end
+	local ax, ay = pA:GetXY()
+	local bx, by = pB:GetXY()
+	if not (ax and bx) then
+		return nil
+	end
+	return math.sqrt((ax - bx) ^ 2 + (ay - by) ^ 2)
 end
 
 --- The spots of this kind on this map that this character's skill can gather; also how many it cannot yet.
@@ -983,6 +1003,16 @@ local function RouteTick()
 		return
 	end
 	if map ~= ROUTE.map then
+		-- 11 Dec 2026 (day plan of Sparring 11-12, "pijl rustig houden"): GEMETEN in the code, this was the one Forever
+		-- arrow that changed its goal by itself while you were on the way: every map change (a zone border, a cave with its
+		-- own map) picked a new spot, so walking along a border flipped the arrow back and forth. Now the spot you are
+		-- heading for stays while it is within KEEP yards (world distance, same continent); only further away a new pick.
+		local tw = ROUTE.target and ROUTE.map and WorldYardsBetween(ROUTE.map, ROUTE.target.x, ROUTE.target.y, map, px, py)
+		if tw and tw <= KEEP then
+			ROUTE.why = ("on map %d now; kept the spot on map %d (%.0f yd away, keeps under %d)"):format(map, ROUTE.map, tw,
+				KEEP)
+			return
+		end
 		local s = Pick(map, px, py)
 		if s then
 			Point(map, s)

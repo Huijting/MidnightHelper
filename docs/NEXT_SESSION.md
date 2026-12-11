@@ -44,6 +44,16 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    (twee keer botsing gehad). Onaf code nooit in `Modules/` laten staan (lint [1]/[2] HARD in Robs live map): eerst
    buiten de map, of meteen af.
 
+🧭 **KLUS 1 "PIJL RUSTIG" GEBOUWD 11 dec (Bouwchat 11-12 (2)).** GEMETEN in de code (grep `ns.lastTarget =` in
+   Forever*.lua, 15 plekken): elke Forever-pijl komt van een knop/commando en blijft tot aankomst; de Doe-dit-nu-regels
+   wisselen hooguit van tekst (bv. "dichtstbijzijnde inlever-NPC"), niet de pijl. Eén uitzondering: de verzamelroute
+   (`ForeverGatherSpots.lua` RouteTick) koos bij ELKE kaartwissel (zonegrens, grot met eigen kaart) een nieuw plekje.
+   Nu: `WorldYardsBetween` (C_Map.GetWorldPosFromMapPos, zelfde continent) en KEEP = 250 yd: binnen die afstand blijft het
+   plekje, `/mh gather` zegt "kept the spot". TravelRoute Replan (eerste stap opnieuw na een echte zonewissel) NIET
+   aangeraakt: het doel blijft daar al. Offline proef (scratch gathertest, nep-client, 5 gevallen): allemaal goed; dat
+   de proef zonder de wijziging faalt is AFGELEID (oude code koos op kaart 20 direct opnieuw). TESTLIJST "11 dec (pijl
+   rustig: verzamelroute)". IDEEEN bovenaan.
+
 📊 **THREAT-METER GEBOUWD 11 dec (Bouwchat 11-12).** Rob via Sparring 11-12, letterlijk: *"nee maak hem maar"* (Scoutkin;
    alleen het idee, GPL-3, geen code). Nieuw `Modules/ForeverThreat.lua` (alleen Camelot.toc): UnitDetailedThreatSituation
    (unit, "target") voor player/pet/party(+pets)/raid(+pets), gesorteerd op scaled %, » = isTanking, eigen balk rood
