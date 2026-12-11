@@ -586,7 +586,8 @@ Fill = function()
 	f._mhNewFs = nil
 end
 
---- Open (or close) the window. minutes = 20/30/45/60 (any number 5-180 works), optional.
+--- Open (or close) the window. minutes optional; any number goes to the nearest of 20/30/45/60 (Sparring 11-12: the
+--- titles are only right for those four, e.g. the Russian plural of "minutes" differs for 21 or 22).
 function ns.ShowForeverTime(minutes)
 	local f = Build()
 	minutes = tonumber(minutes)
@@ -595,7 +596,13 @@ function ns.ShowForeverTime(minutes)
 		return
 	end
 	if minutes then
-		minutesWanted = math.max(5, math.min(180, math.floor(minutes)))
+		local best = CHOICES[1]
+		for _, c in ipairs(CHOICES) do
+			if math.abs(c - minutes) < math.abs(best - minutes) then
+				best = c
+			end
+		end
+		minutesWanted = best
 	end
 	f.scroll:SetVerticalScroll(0)
 	f:Show()

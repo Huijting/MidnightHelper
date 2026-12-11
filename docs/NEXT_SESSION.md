@@ -32,6 +32,13 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    begonnen = ingeleverd, geen dubbele) en snelheid (25 quests + 120 inns: ~3100 loopberekeningen, nep-tijd).
    NIET gemeten: echte C_Map-snelheid in Forever, hoe goed de minuten kloppen. TESTLIJST "11 dec ("Ik heb 30 minuten")".
    Teksten en + nl van mij; de/fr/es/pt/ru door mh-writer. **Beide avondklussen (1 en 2) zijn hiermee gebouwd.**
+   Nawerk op verzoek van Sparring 11-12: (1) `/mh time <getal>` gaat naar de dichtstbijzijnde van 20/30/45/60 (ruRU-
+   meervoud "минут" klopt alleen voor die vier); proef 26/26. (2) esMX GEMETEN in de lokale Forever-cache
+   GlobalStrings.esMX 1.60.1.71309 (wago gaf een time-out voor 71346): de client zegt "Descansado" (TUTORIAL_TITLE26),
+   "descansado", "posada", "Desconéctate"; "PE de descanso" komt niet voor (positieve controle: "descans" gaf 30
+   treffers). Gelijk aan esES → geen esMX-regel nodig. Open, niet gemeten: frFR "boss hors instance" vs "Boss mondial"
+   en ptBR "chefe mundial" vs "Chefe de mundo" in FPULL_R_BOSS (mh-writer koos, niet tegen de client gelegd).
+   🛑 **Bouwchat 11-12 (4) stopte hierna op verzoek van Sparring (geen opvolger nodig vandaag).**
 
 🚦 **KLUS 1 PULL-STOPLICHT GEBOUWD (Bouwchat 11-12 (4)).** Nieuw `Modules/ForeverPull.lua` (alleen Camelot.toc →
    HERSTART). Lampje (ronde stip, TempPortraitAlphaMask zoals ForeverGatherSpots) + woord Easy/Careful/Risky, parent
@@ -60,7 +67,8 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    Teksten 7 talen van ons ("wenig EP", "peu d'XP", "poca XP", "pouca EXP", "мало опыта"; XP-woord volgt FSTUCK_XP_FMT
    van hetzelfde pack). Offline proef (scratch lowxptest, nep-client, 12 controles incl. "rijen echt getekend"): goed.
    NIET in het spel gezien. TESTLIJST "11 dec (weinig XP-label)". Commit 19bcdf4. Notion-kaartje "Wacht op jou".
-   📋 **VOOR DE OPVOLGER — nog te bouwen (Bouwchat 11-12 (3) wisselde hier, ~200k context):**
+   📋 **VOOR DE OPVOLGER — ✅ AF: klus 1 en 2 gebouwd door Bouwchat 11-12 (4), zie bovenaan (f23bd7d, f71f82d).**
+   (oorspronkelijk: nog te bouwen; Bouwchat 11-12 (3) wisselde hier, ~200k context):
    **1. PULL-STOPLICHT (Forever).** Klein lampje groen/oranje/rood bij je target frame, alleen bij een vijandig target
    (buiten instances mag ook). Groen = kun je aan; oranje = pas op, 1 erbij; rood = elite of 2+ erbij. Eigen regels uit
    de client: levelverschil (UnitLevel), UnitClassification (elite/rare/worldboss), vijandige mobs dichtbij die meedoen
