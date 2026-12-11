@@ -60,8 +60,13 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      eigen "vanaf"-vorm van elk bestand: ab, dès, desde el, a partir do, с). Alle 8 bestanden: 18 regels gewijzigd
      (GEMETEN, git diff --stat). Vertalingen van ons.
    - `run class_check`: **0 FOUT, 0 NAKIJKEN**, alle controles OK (was 60). Lua syntax OK.
-   🔴 **RELEASEPOORT class-teksten:** deze tekstwijziging gaat NIET naar spelers zonder schone class_check (nu schoon) +
-   een controleronde. De controleronde is nog NIET gedaan. Rob hoeft niets in het spel te zien (alleen "(vanaf N)" erbij).
+   🔴 **RELEASEPOORT class-teksten:** schone class_check (ja) + controleronde (ja, zie hieronder) → deze 19 regels mogen
+   mee met een volgende release. Rob hoeft niets in het spel te zien (alleen "(vanaf N)" erbij).
+   ✅ **Controleronde C10 AF** (Sparring 11-12 vroeg erom): ronde A mh-research-a + ronde B mh-research, onafhankelijk,
+   Forever DB2 1.60.1.71346: **19/19 KLOPT, 0 FOUT** (ook de bijgetelde getallen in die zinnen). Verslag
+   `docs/forever/C10_CONTROLERONDE_2026-12-11.md`. Onzeker: ophaal-level van de Shaman-quest "Call of Fire" (Searing
+   Totem rank 1 komt van een quest, niet de trainer). Advies B (geen fout, niet gebouwd, naar Sparring als keuze):
+   "(**5**, from 10, from a quest)" bij Searing Totem.
    ✅ **Klus 3 nachtcontrole "C2 blinde vlek" AF.** Het ging om C1 (`tools/event_check.py`, "calls with a variable"; REGIE
    tabel 5 noemde het C2). GEMETEN 11 dec, de 4 retail-regels: 1 echte (`RoleAcademy.lua:1263`, lus over een vaste lijst
    van 4 events), 1 functie-DEFINITIE (`Core.lua:130` ns.SafeRegisterEvent), 2 `ns.SafeRegisterEvent(f, "LETTERLIJK")`
