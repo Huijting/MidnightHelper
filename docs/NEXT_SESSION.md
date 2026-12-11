@@ -32,6 +32,17 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    met contract 4; geweigerd contract → QuestieDB's reden in `why`; fout/afwezig/combat → niets gelezen, met reden.
    NIET bewezen: de echte client (debugstack-naam, laadvolgorde QuestieDB vóór MH bij het eerste lezen; MH leest pas na
    login, AFGELEID uit de code). Rob hoeft niets te testen; bij zijn volgende `/mh questiedb` hoort "via GetLibQuestieDB".
+   ✅ **Klus 4 lint [34] toc-volgorde: VERSLAG, niets veranderd.** De 8 (PetTauntProbe, MissingBuff, Openables,
+   PickupUpgrade, CameraZoom, ThanksBuff, Calm, LevelUpFireworks) staan in `MidnightHelper_Camelot.toc` in een andere
+   volgorde dan in de retail-toc. Volgorde kan alleen kwaad als code BIJ HET LADEN (niet in een functie of event) iets
+   gebruikt dat een later bestand maakt. GEMETEN met grep (positieve controle: het patroon vond de eigen definities):
+   (1) geen enkel bestand gebruikt de ns-functies van deze 8 op kolom 0, en niemand kopieert ze naar een local
+   (`= ns.IsCalm` e.d.: 0 treffers); (2) de 8 zelf lezen bij het laden alleen `ns.IS_FOREVER` (MissingBuff.lua:1084, Core
+   zet die als eerste); (3) ze voegen bij het laden niets toe aan een gedeelde lijst (geen menu-volgorde die meeschuift).
+   Wat overblijft: twee frames op hetzelfde event (bv. PLAYER_REGEN_ENABLED) vuren in laadvolgorde. Hun handlers hangen
+   niet van elkaar af (`ns.IsCalm()` kijkt live naar InCombatLockdown/IsInInstance) — AFGELEID uit de code, niet in het
+   spel gemeten. Advies: laten staan; pas de volgorde gelijk trekken als iemand de Forever-toc toch aanraakt (dan één
+   HERSTART-test). Lint [34] blijft SOFT.
    ✅ **Klus 2 lint C10 (Forever-rolteksten) AF — hele soort.** 60 NAKIJKEN nagelopen, alle 9 classes. Uitkomst:
    - **37 waren fouten van de CONTROLE** (60 = 37 + 4 bewust goed + 19 echte gaten) (`tools/class_check.py`), niet van de tekst: (a) een naam die later nog eens
      staat zonder level ("pick Lacerate and Primal Bite yourself" na "Primal Bite (**3**, from 40)") — nu telt één level
