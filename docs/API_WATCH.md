@@ -14764,3 +14764,136 @@ Elke regel: `- [JJJJ-MM-DD]` + emoji + vette kop, met de code-toetsing erin
     elk ander bestand dan dit. ⚠️ Twee dingen horen elders en moeten door een mens: de in-game-test van
     `/mh block check` vandaag op Robs EU-client (`docs/TESTLIJST.md`), en de Forever-hotfixes van 9 dec
     (`docs/CONTENT_WATCH.md`).
+- [2026-12-11] 🟢 **Nul [MOET GEFIKST]. Aan de retail-/PTR-kant de stilste dag van de maand: geen nieuwe client-build
+  op ENIGE tak, geen nieuwe UI-source-commit, geen nieuwe wiki-delta, geen nieuwe blue post, nul posts in
+  UI-and-Macro en geen nieuwe SimC-release. Het enige nieuwe item is een **Forever-hotfixsectie van 10 december** —
+  met nul addon- of API-regels. Plus één ding dat ik gisteren moest voorbehouden en vandaag wél eerstehands kon doen:
+  `Patch_12.2.0/API_changes` is nu als HELE pagina gelezen.**
+  ⚠️ Methodenoot. GEMETEN vóór het schrijven: `git status --short` **leeg**, `HEAD` = `main` = `origin/main` =
+  **`d4bdf6f`** *"Nachtcontrole 2026-12-11: C1 0 / C2 0 nakijken, snapshot actueel"*, `docs/API_WATCH.md` op
+  **14766** regels met **0** `[2026-12-11]`-koppen en **1** `[2026-12-10]`-kop — ik overschrijf dus niemand. ⚠️ De
+  sessie startte met een **detached HEAD** op `d4bdf6f` en `origin/main` wees nog op het oudere `552ac8b`; na
+  `git checkout main` + `git fetch` + `git pull --rebase origin main` staan alle drie gelijk. Egress opnieuw GEMETEN
+  met curl in deze sessie: `wago.tools`, `warcraft.wiki.gg`, `us.forums.blizzard.com` én
+  `worldofwarcraft.blizzard.com` geven alle vier **HTTP 403** (`connect_rejected`), dus alles buiten git liep via Exa
+  **mét** cache-buster (`?nocache=20261211a` … `n`). Discourse-JSON (`/c/…/35.json`, `/l/latest.json?order=created`,
+  `/t/<id>.json`, `/posts/<id>.json`) in plaats van de HTML; de Blizzard-UI-code eerstehands uit een eigen
+  `--filter=blob:none`-kloon van `Gethe/wow-ui-source`.
+  🔴 Positieve controle in dezelfde run, dezelfde scope, dezelfde vlaggen (`--include=*.lua` + `*.xml`, zonder
+  `.git`/`docs`/`tools`/`dist`): `issecretvalue` → **631** treffers in **127** bestanden, `Hunter` → **126**
+  bestanden, `Trap` → **72**, `Elite` → **42**, `honor` → **28**, `Stratholme` → **19**, `Scholomance` → **16**,
+  `securecallfunction` → **3** treffers in **1** bestand. Mijn nul-resultaten hieronder komen dus van patronen die in
+  dezelfde run bewézen iets vinden. 📌 Terzijde: de prompt-lijst van 18 aug noemt `issecretvalue` **112×**; het is nu
+  **631×** in 127 bestanden — die lijst is een vertrekpunt, niet de waarheid.
+  - 🏗️ **GEEN nieuwe client-build op enige tak — voor het eerst deze maand drie dagen op rij dezelfde koppen.**
+    GEMETEN eerstehands op `wago.tools/builds?nocache=20261211a`: retail **12.1.7 (71401)**, `wow`, nog steeds
+    gedetecteerd **10 dec 02:17:02**; PTR **12.2.0 (71371)**, `wowxptr`, nog steeds **10 dec 02:51:04**; Forever
+    **1.60.1 (71346)**, `wowf`, nog steeds **9 dec 00:58:07**. Geen enkele rij is nieuwer dan wat mijn regel van
+    gisteren al noemde, en dat is hier dus geen cache-artefact maar de werkelijkheid: er is **niets** bijgekomen.
+    ➡️ Omdat er geen nieuwe `wowf`-build is, is de DB2-vergelijking voor het wapenadvies (`SkillRaceClassInfo`,
+    `SpellLevels`, `SpellEquippedItems`, `ChrClasses`, `SpellShapeshiftForm`, `ItemDamageTwoHand`/`OneHand`) vandaag
+    terecht **niet gedaan**, niet overgeslagen.
+  - 🧱 **UI-source: nul nieuwe commits op alle drie de takken die ons aangaan.** GEMETEN in de eigen kloon:
+    `refs/heads/live` onveranderd **`80b603e1`** *"12.1.7 (71401)"* (10 dec 03:16:13 UTC), `refs/heads/ptr2`
+    onveranderd **`d5933a2b`** *"12.2.0 (71371)"* (10 dec 03:01:03 UTC), `refs/heads/forever` onveranderd
+    **`733304dd`** *"1.60.1 (71346)"* (9 dec 01:01:37 UTC) en `forever_ptr` onveranderd **`2883784e`**. Er is dus geen
+    diff om te lezen en geen enkele API-naam die van vandaag is.
+  - 📚 **Wiki: geen nieuwe delta, geen nieuwe blue post — en vandaag GEMETEN door de hele pagina te lezen, niet via
+    search-highlights.** `Patch_12.2.0/API_changes` heeft nog steeds exact twee blue-postsecties (**2026-12-03**, PTR
+    Changes 1 build 71269, en **2026-12-08**, PTR Changes 2 build 71330) en *Consolidated changes* staat nog op
+    `12.1.7 (71263) → 12.2.0 (71330) Dec 7 2026`. Voor build **71371** is er dus nog **geen** wiki-delta.
+    `Patch_12.1.7/API_changes` is óók onveranderd (blue posts 2026-11-12 en 2026-11-18, consolidated
+    `12.1.5 (70448) → 12.1.7 (71263) Dec 2 2026`). 🔁 **Dit heft het voorbehoud van gisteren op**: ik schreef toen
+    *"GEMETEN (via search, pagina niet als geheel gelezen)"* voor 12.2.0. Vandaag is die pagina als geheel gelezen en
+    de inhoud blijkt identiek aan wat de highlights lieten zien — het voorbehoud was terecht, de conclusie klopte.
+    - ⚠️ **GEMETEN dat er nog geen 12.2.5-pagina bestaat:** `Patch_12.2.5/API_changes` geeft **404**
+      (`CRAWL_NOT_FOUND`), terwijl de 12.2.0-pagina zelf al naar *"Next patch: Patch 12.2.5"* linkt. Er is daar dus
+      niets te lezen, niet "niets gevonden".
+    - 🔎 **Drie secret-gerelateerde globals uit de 12.2.0-lijst getoetst: alle drie 0 treffers. [RAAKT ONS NIET].**
+      GEMETEN: `hassecrettag` **0**, `secretwrapwithtag` **0**, `secureget` **0** — tegenover `issecretvalue` **631**
+      en `securecallfunction` **3** in dezelfde run. De wiki zet een 🆕 vóór `secureget`; **wat dat merkteken daar
+      precies betekent heb ik niet gemeten**, dus ik beweer niet dat het vandaag nieuw is. Hiermee is mijn eigen
+      openstaande punt over `secretwrapwithtag` beantwoord voor de vraag *"gebruiken wij het"* (nee); de vraag of MH
+      het zou MOETEN gebruiken is een ontwerpvraag en niet aan deze wachter.
+  - 💬 **UI-and-Macro: NUL activiteit sinds 9 dec 19:37 UTC — geen nieuwe draad en geen nieuwe post in twee dagen.**
+    GEMETEN eerstehands op twee onafhankelijke sorteringen van dezelfde categorie-JSON: op `bumped_at` is de hoogste
+    waarde in de hele lijst **9 dec 19:37:33 UTC** (*"Retail - 12.1.7 - NPCtime addon broken"*, `2436176`, nog steeds
+    **17** posts), en op `order=created` is de nieuwste draad nog steeds *"Free guild roster addon that syncs itself
+    (NGM Desktop)"* (`2443194`, **8 dec 13:43:15 UTC**). Omdat een nieuwe draad in de `bumped_at`-sortering bovenaan
+    zou staan en in de `created`-sortering ook, sluiten die twee elkaar in: er is op 10 en 11 december niets gepost.
+    `2436811` (*Revert obfuscation of time data*) staat **onveranderd op 6**, `2437287`
+    (*C_Spell.IsSpellCrowdControl no longer accepts secret spell IDs*) **onveranderd op 2**. Negen dagen na de
+    12.1.7-landing is er dus nog altijd **geen blue post over de GUID-obfuscatie**.
+  - 📰 **Retail-hotfixes: geen nieuwe sectie. Nog steeds *Hotfixes: December 9, 2026* bovenaan.** GEMETEN eerstehands
+    mét cache-buster (`worldofwarcraft.blizzard.com/en-us/news/24315749`): het artikel is onveranderd ten opzichte van
+    gisteren — geen 10- of 11-decembersectie, en de 9-decembersectie heeft nog steeds **géén** kop *User Interface and
+    Accessibility*. Ter controle dat ik die koppen wél zie: de 8-dec-sectie in datzelfde artikel heeft er één
+    (*"Fixed a visual issue … Multisampling Anti-Aliasing and DirectX 11"*) en de 7-dec-sectie ook
+    (*"Fixed an issue that could cause the loss of macros, UI settings, or keybinds"*).
+  - 🧰 **SimC-addon: geen nieuwe release sinds `12.1.7-01`.** GEMETEN eerstehands op de releasepagina mét cache-buster:
+    bovenaan staat nog steeds `12.1.7-01`, *"07 Dec 22:50"*, commit `52b37fe`, met als enige regel *"Update version for
+    12.1.7 to avoid out-of-date warning"*. Daaronder `12.1.5-05` van 20 nov. Niets te toetsen aan `ItemString` of
+    `ns.BuildSimcProfile` in `Modules/SimcExport.lua`; dat bestand volgt volgens zijn eigen kopcommentaar nog
+    `12.1.0-04` (+ de race-95/96-takken uit `12.1.0-alpha-06`).
+  - 🌙 **Forever: NIEUWE hotfixsectie van 10 december — en er staat nul addon- of API-regel in. [RAAKT ONS NIET] op
+    mijn as.** GEMETEN eerstehands in de Discourse-JSON van het levende hotfixbericht (`t/2403040`, post 1 van
+    Kaivax): bovenaan staat nu **December 10, 2026**, waar mijn regel van gisteren nog **December 9** als nieuwste had.
+    Wat erin staat, letterlijk samengevat: Hunter-trapfixes (Explosive Trap raakt consistent, Explosive/Frost Trap
+    kunnen nu van meerdere Hunters tegelijk op een doel staan, Explosive Trap activeert Entrapment weer), Blackrock
+    Spire (*"Rend Blackhand, Pyroguard Emberseer, and Lord Valthalak are now classified as Elite"*, Chromatic Elite
+    Guards respawnen met General Drakkisath), Ruins of Lordaeron (Ghoul Plague zwakker), een grote raid-tuningronde met
+    ontwikkelaarsnotitie (*"Many of the early bosses in the raids simply do too much damage or have too much health"*)
+    over **Barrow Deeps** en **Hyjal Summit**, drie Enemies-regels, één item (*"The Draconic Infused Emblem is now
+    correctly unique-equipped"*), PvP (*"Warsong Gulch — Increased honor gained from capturing the flag to 180
+    (was 80)"*) en één Searing Gorge-quest. **Geen** kop over UI, addons of API.
+    - ⚠️ **Wat ik NIET kon meten:** het exacte redactietijdstip van die sectie. De revisie-API
+      (`/posts/30774771/revisions/latest.json`) geeft **403** en de metadata-velden van `/posts/30774771.json` staan
+      achter het volledige artikelbestand, dat Exa afkapt. Dat de sectie van ná mijn run van gisteren is, is dus
+      **AFGELEID** uit mijn eigen logboek (gisteren was 9 dec de kop), niet gemeten aan een timestamp.
+    - 🔑 **Toets aan de code — de namen uit de 10-decregels, over `*.lua` én `*.xml`.** Treffers (bestanden):
+      `Barrow Deeps` **7**, `Hyjal Summit` **7**, `Searing Gorge` **7**, `Explosive Trap` **5**, `Frost Trap` **5**,
+      `Drakkisath` **2**, `Chromatic Elite Guard` **2**, `Entrapment` **2**, `Ruins of Lordaeron` **2**,
+      `Warsong Gulch` **2**, `Rend Blackhand` **1**, `Pyroguard Emberseer` **1**. Nul treffers: `Lord Valthalak`,
+      `Ghoul Plague`, `Draconic Infused Emblem`, `Suntara Stones`. **Geen van deze namen is een API-naam** — het zijn
+      content-namen in de Forever-gidsen — dus op mijn as verandert er niets.
+      - 📌 **Het enige veranderde GETAL is de vlag-honor (180, was 80), en MH noemt dat getal niet.** GEMETEN: de twee
+        `Warsong Gulch`-treffers zijn `Locales/enUS.lua:6679` en `Locales/nlNL.lua:5559`, beide de PvP-uitlegtekst
+        `FWIW_PVP_B`, die alleen de battlegrounds opsomt en de Honor-cap (25000) en rangen 1–14 noemt — geen honor per
+        vlag. De overige honor-treffers in `Modules/Forever*.lua` gaan over de reputatierang *Honored*
+        (`ForeverClassQuests.lua:2178`, `ForeverDoNow.lua:680`, `ForeverLegacy.lua:303`/`:352`) of over de
+        week-regel/currency-naam (`ForeverWeek.lua:278`/`:285`, `ForeverLegacy.lua:476`) — niets dat 80 of 180 beweert.
+      - ⚠️ **Twee van de treffers hierboven verdienen een mens, maar niet op mijn as.** Of MH's Forever-gidsen bij
+        `Rend Blackhand`/`Pyroguard Emberseer` iets beweren wat door de Elite-herclassificatie onwaar wordt, en of de
+        raid-tuning iets raakt wat MH over Barrow Deeps of Hyjal Summit zegt, is een **inhoudelijke** vraag: die hoort
+        in `docs/CONTENT_WATCH.md`, niet hier. Ik meld het en raak niets aan.
+    - ⚔️ **Wapenadvies: niets dat het register raakt.** Gelezen: de 10-decembersectie van *WoW: Forever Hotfixes*
+      (`t/2403040`, post 1) plus de 9-, 8- en 7-decembersecties eronder, de UI-and-Macro-categorie, de wago-buildlijst
+      en de `forever`-tak van `Gethe/wow-ui-source`. GEMETEN met de volledige trefwoordenlijst onderaan
+      `docs/forever/WAPENADVIES_FEITEN.md` (48 termen, als bestand aan `grep -i -F -f` gegeven) tegen de 10-decregels:
+      **twee** treffers, en **beide zijn vals alarm** — `poison` raakt alleen *"Deepfrost Webspinner's **Poison** Spray"*
+      en *"Deepfrost Matriarch's **Poison** Charge"*, twee vijandaanvallen in Barrow Deeps, niet rogue-gif. Nul
+      treffers op weapon, wand, staff, dagger, shield, two-hand, dual wield, ammo, quiver, imbue, Seal, Holy Shield,
+      Hack and Slash, Strider Kick, Wand Specialization, weapon skill, weapon master en de rest. Positieve controle op
+      dezelfde tekst in dezelfde run: `damage` **25**, `health` **16**, `Hunter` **4**, `Barrow Deeps` **2**,
+      `honor` **1**. Er gaat dus **geen** regel naar de sparring-chat.
+    - 🔴 **De derdepartij-claim van gisteren is hiermee NIET bevestigd — en deels tegengesproken.** `foreverchanges.pro`
+      schreef op 10 dec over ongedocumenteerde hotfixes, waaronder *"Pet auto attack damage is now reduced by 17% (was
+      20% since December 8)"*. Blizzard heeft nu wél een 10-decembersectie gepubliceerd, en GEMETEN staat daar **geen
+      enkele** pet- of percentageregel in; de 8-decembersectie zegt nog steeds letterlijk *"Pet auto attack damage
+      reduced by 20%"*. De claim blijft dus **onbevestigd** en is niet van mij om te wegen.
+  - ⏳ **Nog open uit eerdere runs.** **Vandaag gesloten:** (a) het voorbehoud dat `Patch_12.2.0/API_changes` alleen via
+    search-highlights gelezen was — die pagina is vandaag als geheel gelezen; (b) de vraag of MH `secretwrapwithtag`
+    (of `hassecrettag`/`secureget`) gebruikt — GEMETEN nee, 0 treffers. **Nieuw open vandaag:** het redactietijdstip
+    van Forever-hotfixsecties is met de huidige bronnen niet te meten (revisie-API 403), dus "nieuw sinds gisteren"
+    blijft voor dat bericht altijd AFGELEID uit mijn eigen logboek. De overige punten zijn **ongewijzigd en vandaag
+    NIET opnieuw gemeten** en staan onveranderd in mijn regels van [2026-12-04] t/m [2026-12-10]: de schermvullende
+    `DragUnderlay` van `Blizzard_MultiSelect` (strata `HIGH`, `setAllPoints`) tegenover MH's versleepbare balken; het
+    `ConvertValue`-mechanisme in Edit Mode tegenover MH's layout-snapshots; de reikwijdte van "TOC metadata capped at
+    16 KiB" en de 300-addon-grens; de `issecretvalue`-guard op de vier `CharKey`-plekken met `UnitFullName("player")`;
+    de `:SetTexCoord(`/`:SetRotation(`-tellingen; `github.com/Stanzilla/WoWUIBugs/issues` als bron; en de in-game-test
+    van `/mh block check`.
+  - 🔧 **Repo-staat: alleen `docs/API_WATCH.md` aangeraakt.** `docs/NEXT_SESSION.md` heb ik bewust **niet** bijgewerkt:
+    mijn opdracht verbiedt elk ander bestand dan dit. ⚠️ Twee dingen horen elders en moeten door een mens: de
+    in-game-test van `/mh block check` op Robs EU-client (`docs/TESTLIJST.md`), en de Forever-hotfixes van **10 dec**
+    — met name de Elite-herclassificatie in Blackrock Spire en de raid-tuning van Barrow Deeps/Hyjal Summit — tegen
+    wat de Forever-gidsen beweren (`docs/CONTENT_WATCH.md`).
