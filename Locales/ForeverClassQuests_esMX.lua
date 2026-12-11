@@ -299,6 +299,28 @@ for k, v in pairs({
 	FDG_ONY_1_D1 = "Fase 1: lucha en el suelo. Su Aliento de llamas quema a todos los que tiene delante. Su Barrido de cola aparta de un golpe a quien esté detrás de ella.",
 	FDG_ONY_1_D4 = "Contra su rugido: Resguardo de miedo en el tanque, o un Tótem de tremor cerca de la banda.",
 	FDG_ONY_1_D6 = "Su Empujar reduce la amenaza del tanque.",
+	-- The Barrow Deeps (11 Dec 2026): esMX wowf 1.60.1.71346 ItemSparse 277136 "Broche de los Celadores" (esES de las Celadoras),
+	-- Faction 2819 "Los Vigías" (esES Los Observadores), SpellName 1328906 "Ceguera de amor" (esES Loco de amor); "calabozo".
+	-- Map 2974, AreaTable 618, ItemSparse 277154 = esES (measured). Quest 96265 / Thera: Wowhead esMX has no text, esES kept.
+	FDG_BAR_INFO_BLACKMAW = "Otra entrada pasa por el calabozo Bastión Faucenegra (su entrada está en Azshara, 38.7, 33.4).",
+	FDG_BAR_INFO_DOOR = "Los tres últimos jefes están detrás de una puerta cerrada. Para abrirla necesitas el Broche de los Celadores y suficiente reputación con Los Vigías.",
+	FDG_BAR_7_D1 = "Primal Attraction hace que los jugadores caminen hacia su «alma gemela». Si se alcanzan, reciben Ceguera de amor.",
+	FDG_BAR_L_SHARD = "todos (uno de los cinco fragmentos para el Broche de los Celadores)",
+	-- Hyjal Summit (11 Dec 2026): esMX SpellName (wowf 1.60.1.71346) differs from esES for 1269404 "Descarga de velo",
+	-- 1269546 "Chillido", 1289435 "Mente atormentada", 1288559 "Florecer", 1289133 "Enjambre de insectos enorme",
+	-- 1270648 "Despertar sin sueños", 1270262 "Relámpago esmeralda", 1269045 "Azotasueño", 1269047 "Convocar los espíritus",
+	-- 1269585 "Chirrido aterrador"; trinket = "abalorio" (as FDG_ZF_L1). Other HY spell names = esES (measured).
+	FDG_HY_4_D2 = "Descarga de velo se acumula en el tanque, y cada acumulación hace que la siguiente duela más. Los tanques se turnan.",
+	FDG_HY_4_D3 = "Chillido bloquea tus hechizos: interrúmpelo. Mente atormentada es una maldición: quítala.",
+	FDG_HY_9_T = "Sanador: Ala'ro es tu tarea principal. Quita Florecer: es un veneno.",
+	FDG_HY_11_T = "Sanador: quita Enjambre de insectos enorme. Es un veneno.",
+	FDG_HY_12_D2 = "Cuando despierta del sueño (Despertar sin sueños), Nythus queda aturdido y recibe el doble de daño.",
+	FDG_HY_12_D3 = "Relámpago esmeralda salta entre jugadores que están muy juntos.",
+	FDG_HY_12_T = "Guarda tus grandes reutilizaciones de daño para Despertar sin sueños.",
+	FDG_HY_13_D1 = "Azotasueño golpea a toda la banda con daño de Naturaleza cada 2 segundos, y más tarde ya no para nunca. Sanador: reparte bien tu maná y tus reutilizaciones.",
+	FDG_HY_13_D3 = "Convocar los espíritus envía Wild Spirits que se acercan y explotan.",
+	FDG_HY_13_D4 = "Sanador: quita Malignidad (un veneno) y disipa Chirrido aterrador (Magia). Y para Cadena de relámpagos, sepárate de los demás.",
+	FDG_HY_L_TANK = "tanque (abalorio, +10 de Defensa)",
 	-- Dungeon quests (21 Nov 2026): same "calabozo" swap; the other FDQ_* lines come from esES unchanged.
 	FDQ_TIP_BTN_FMT = "Las misiones que debes recoger antes de entrar, quién las da y dónde.\nRecoger ahora: %d · en tu registro de misiones: %d · dentro del calabozo: %d · más tarde en una cadena: %d · hechas: %d (de %d).",
 	FDQ_SEC_INSIDE = "Estas las consigues dentro del calabozo",

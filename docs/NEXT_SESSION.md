@@ -51,6 +51,35 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      guerre Goretooth", maar de tekst van quest 98325 zegt "seigneur de guerre Sangredent"; tooltip-naam gebruikt, nog
      door een Franse client te bevestigen. ptBR: Kargath = "Karrath" (GEMETEN, AreaTable + tooltips).
    - Offline proef 7 talen: alles bouwt, check telt 1 baas / 2 aannames voor Onyxia, 3 totaal.
+   - frFR Goretooth: DB2 Creature heeft in Forever maar 189 rijen (GEMETEN, --count) en Goretooth zit er niet in →
+     niet te meten in DB2; de tooltip-naam blijft. Echt beslissen kan alleen een Franse client.
+
+🏔️ **RAIDGIDS STAP 2 (BARROW DEEPS) + STAP 3 (HYJAL SUMMIT) GEBOUWD 11 dec (Bouwchat 11-12).** Sparring 11-12: *"Ga
+   door met stap 2 ... en daarna stap 3"* (op Robs "ja, raidgids" voor het hele plan). EÉN commit voor beide (afwijking:
+   ze delen ForeverRaidGuideData.lua en zijn tegelijk gebouwd).
+   - Barrow `G[3052]`: info (meer ingangen = lijst geen route; via Blackmaw Hold Azshara 38.7,33.4; deur + brooch +
+     "genoeg reputatie", GEEN rang; scherven → Corrupted Gemstone → quest 96265 Thera Duskwhisper; baas 6-8 op 10 dec
+     onverslagen). Baas 1-5 vast (B1 §10, B2 §9) + Khalith D4 en Amethrax D4 guess; baas 6-8 ALLES guess. Namen Engels
+     (geen locale-namen te meten). Encounter alleen 3491/3483. Buit: 5 scherven + 5 items met "Dropped by".
+     ⚠️ Sonya: "Darkhallow" (Wowhead) of "Darkhollow" (logs)? In het spel kijken.
+   - Hyjal `G[2981]`: 13 bazen met `part`-kopjes (FDGP_HY_*: Eerst / Noordvleugel / Nog een vleugel / De derde vleugel /
+     De laatste drie); vleugelnamen en windrichtingen behalve noord NIET (alleen WT). Teksten B1 §7, B2, B3; de 8
+     weerlegde punten van A niet. Namen naamplaat: "Kathris", "Valdrus Blackthorne, The Wild King". Guess: Gharalis D2+T,
+     Sylvestris D2+D3+T, Council D5, Nythus D3+T. Buit: 9 items (Bandalar 3, Gloomlurker 1, Kathris 2, Stillwind 3
+     laars-tokens; class-verdeling niet genoemd, alleen CC).
+   - 🔴 Lint [30] (eigen characternaam) ving een naam van Rob in de aanvoerdersrij van Time-Lost Battalion → de drie
+     namen uit FDG_HY_6_D1 gehaald (en + nl). De naam NIET opnieuw in tekst zetten.
+   - mh-writer vertaalde Barrow (namen GEMETEN: brooch, gemstone, Blackmaw Hold, The Watchers, Winterspring, quest);
+     de nieuwe raid-spells staan NIET in DB2 SpellName en Wowhead geeft ze in [haken] Engels → Engels gelaten
+     (AFGELEID: client toont Engels; niet in de client zelf gezien). Love Crazed = 1328906 is AFGELEID. Twee Engelse
+     regels verbeterd na zijn opmerking (BAR_1_D3 stalagmites, BAR_5_D4 muur/voorkant).
+     Hyjal-vertaling (mh-writer): ANDERS dan Barrow staan de Hyjal-spells WEL in DB2 SpellName 71346, in alle talen
+     (GEMETEN, 29 id's) → klantnamen gebruikt. Engels gebleven: Wild Slash, Heaven's Wrath, Serrated Barb, Prismatic
+     Aegis (geen enUS-rij; positieve controle raakte wel). ⚠️ 1287976 is NIET Serrated Barb maar Serpent Sting (de
+     helper ving dit; de data-commentaar noemt het id nog als bron van "poison" — B3 las het zo; nakijken in ronde 17
+     dec). 11 esMX-regels. HY_2_T verbeterd: de BAAS reset als hij het water verlaat (B2: "keep him in the water").
+     Open: Barrow BAR_2_D3 "Chain Lightning" staat Engels terwijl DB2 een vertaalde naam kent (id van Barrow onbekend).
+   TESTLIJST "11 dec (raidgids stap 2 en 3)". Volgende: stap 4 (aanname-lijst rond 17 dec) en Robs tests.
 
 ## ▶▶▶ 10 dec (Bouwchat 10-12) — de stand
 

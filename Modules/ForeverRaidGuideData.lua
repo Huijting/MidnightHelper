@@ -84,5 +84,190 @@ G[249] = {
 		{ item = 279033, boss = 10184, role = "FDG_ONY_L6" }, -- Corrupted Helm of the Harbinger: Warrior, Shaman, Warlock
 	},
 }
-G[3052] = { raid = true, recheck = true, bosses = {} }
-G[2981] = { raid = true, recheck = true, bosses = {} }
+-- Step 2 (11 Dec 2026): The Barrow Deeps. Bosses 1-4 = barrow_B1 section 10, boss 5 = barrow_B2 section 9 (2 sources per
+-- line unless guess). Bosses 6-8 had not been beaten by anyone on 10 Dec (B2 section 1): EVERY line is guess.
+-- Boss names: Wowhead Forever gives the English name in every language for these npcs and DB2 DungeonEncounter has no
+-- rows for this raid (B1 section 2, positive control Onyxia 1084) -> English names everywhere, no `names`.
+-- Encounter ids only where two sources have them (Chillhowl 3491, Well of Sorrow 3483: DBM + A); the big spider has
+-- no known npc id. Sonya's spelling: Wowhead "Darkhallow", logs "Darkhollow" (B2) -> open, check in game.
+G[3052] = {
+	raid = true,
+	recheck = true,
+	info = {
+		-- Two ways in (Winterspring first meets Chillhowl, Hyjal first meets Well of Sorrow): B1 section 4 + 11.1.
+		"FDG_BAR_INFO_WAYS",
+		-- Through the dungeon Blackmaw Hold, dungeon entrance Azshara 38.7, 33.4: WFR + UM + WS-IV (B2 section 7). Where
+		-- inside the dungeon: contradicting sources -> not said. The Winterspring entrance: not shown (place unsure).
+		"FDG_BAR_INFO_BLACKMAW",
+		-- Last three bosses behind the brooch door (Vord'anaar Prison): brooch tooltip 277136 + TK + WS-IV. Reputation with
+		-- The Watchers: MN, TK, UM, GC say "enough reputation"; NO rank named (nobody knows it).
+		"FDG_BAR_INFO_DOOR",
+		-- Five shards from the first five bosses -> Corrupted Gemstone 277154 -> quest 96265 to Thera Duskwhisper in
+		-- Winterspring: MN + GC + TK, item and quest tooltips GEMETEN (B2 section 8).
+		"FDG_BAR_INFO_BROOCH",
+		-- Bosses 6-8 not beaten yet on 10 Dec: WFP + TS (B2 section 1).
+		"FDG_BAR_INFO_UNBEATEN",
+	},
+	bosses = {
+		{ npc = 259867, encounter = 3491, name = "Chillhowl",
+			does = { "FDG_BAR_1_D1", "FDG_BAR_1_D2", "FDG_BAR_1_D3" }, -- tooltips 1302609/1302882/1304936/1302770 + K
+			tip = "FDG_BAR_1_T",
+		},
+		{ npc = 259904, name = "Elder Tangleclaw",
+			does = { "FDG_BAR_2_D1", "FDG_BAR_2_D2", "FDG_BAR_2_D3" }, -- 30%, not the tooltip's "0%" (B1 section 6 + 11.3)
+			tip = "FDG_BAR_2_T",
+		},
+		{ npc = 259902, name = "Khalith the Dreadspinner",
+			does = {
+				"FDG_BAR_3_D1", "FDG_BAR_3_D2", "FDG_BAR_3_D3",
+				{ "FDG_BAR_3_D4", guess = true }, -- slow Khalith: K only (B1: "advies: wordt de tip bij een tweede bron")
+			},
+			tip = "FDG_BAR_3_T",
+		},
+		{ npc = 259866, encounter = 3483, name = "Well of Sorrow",
+			does = { "FDG_BAR_4_D1", "FDG_BAR_4_D2", "FDG_BAR_4_D3" },
+			tip = "FDG_BAR_4_T",
+		},
+		{ npc = 259907, name = "Amethrax",
+			does = {
+				"FDG_BAR_5_D1", "FDG_BAR_5_D2", "FDG_BAR_5_D3",
+				{ "FDG_BAR_5_D4", guess = true }, -- back to a wall: MN only
+			},
+			tip = "FDG_BAR_5_T", -- MN + tooltip (cone GEMETEN)
+		},
+		-- 6-8: from the spell tooltips only (GEMETEN); what they mean in the fight is AFGELEID -> guess.
+		{ npc = 259911, name = "Del'lynar Songwood",
+			does = { { "FDG_BAR_6_D1", guess = true }, { "FDG_BAR_6_D2", guess = true }, { "FDG_BAR_6_D3", guess = true } },
+			tip = { "FDG_BAR_6_T", guess = true },
+		},
+		{ npc = 259905, extraNpc = 259906, name = "Ravus and Darlissa",
+			does = { { "FDG_BAR_7_D1", guess = true }, { "FDG_BAR_7_D2", guess = true }, { "FDG_BAR_7_D3", guess = true } },
+			tip = { "FDG_BAR_7_T", guess = true },
+		},
+		{ npc = 259912, name = "Sonya Darkhallow",
+			does = { { "FDG_BAR_8_D1", guess = true }, { "FDG_BAR_8_D2", guess = true }, { "FDG_BAR_8_D3", guess = true } },
+			tip = { "FDG_BAR_8_T", guess = true },
+		},
+	},
+	-- All with "Dropped by" at this boss in the Wowhead Forever tooltip (B1 section 9, B2 section 3). Roles AFGELEID.
+	loot = {
+		{ item = 277172, boss = 259867, role = "FDG_BAR_L_SHARD" }, -- Corrupted Chillhowl Shard
+		{ item = 277175, boss = 259904, role = "FDG_BAR_L_SHARD" }, -- Corrupted Tangleclaw Shard
+		{ item = 277174, boss = 259902, role = "FDG_BAR_L_SHARD" }, -- Corrupted Dreadspinner Shard
+		{ item = 277178, boss = 259866, role = "FDG_BAR_L_SHARD" }, -- Corrupted Sorrowful Shard
+		{ item = 277179, boss = 259907, role = "FDG_BAR_L_SHARD" }, -- Corrupted Amethrax Shard
+		{ item = 279493, boss = 259867, role = "FDG_BAR_L_TANK" }, -- Chillhowl's Dominion: plate hands, ilvl 75
+		{ item = 278666, boss = 259867, role = "FDG_BAR_L_HUNTER" }, -- Crystalstring Hornbow
+		{ item = 278668, boss = 259904, role = "FDG_BAR_L_CASTER" }, -- The Tangleclaw
+		{ item = 278664, boss = 259902, role = "FDG_BAR_L_HEALER" }, -- Gallowsbough
+		{ item = 278661, boss = 259866, role = "FDG_BAR_L_MELEE" }, -- Hexcalibur
+	},
+}
+-- Step 3 (11 Dec 2026): Hyjal Summit, 13 bosses. Texts = hyjal_B1 section 7 (Bandalar, Kathris, Anara, Wild King),
+-- hyjal_B2 "MH-tekst" (Sylvestris, Gloomlurker, Gharalis, Nythus), hyjal_B3 "Final MH text" (Ancient of Decay,
+-- Battalion, Minderel, Stillwind, Council). B refuted 8 points of A; those are NOT here. Two sources per line unless guess.
+-- Route (B1 section 2): Bandalar first, then three wings in any order, then Council -> Nythus -> Wild King. Only the
+-- north wing's order is known; the other wing names/directions are WT only -> generic headers ("Another wing").
+-- Boss names: English everywhere (no measured locale names: B1 section 8.1, B3 "Localized encounter names").
+-- Name plate wins: npc 250077 is "Kathris" (WHT), not "Kathris the Haunted"; npc 250079 "Valdrus Blackthorne" with
+-- the title "The Wild King". Encounter ids: not measured by B for most -> left out.
+G[2981] = {
+	raid = true,
+	recheck = true,
+	info = {
+		"FDG_HY_INFO_ROUTE", -- B1 section 2: WT + ForG (dev) + UM + MOB
+		"FDG_HY_INFO_NOATT", -- no attunement, 20 players: MOB + UM (+ TF, WH for 20)
+	},
+	bosses = {
+		{ part = "FDGP_HY_FIRST", npc = 249790, name = "Bandalar, Summit Guardian",
+			does = { "FDG_HY_1_D1", "FDG_HY_1_D2", "FDG_HY_1_D3" }, -- MMON + WT (+ CC); DB2 1281765 Force of Nature
+			tip = "FDG_HY_1_T", -- Roots are Magic (DB2 1281781/1316480) + MMON + WT + CC
+		},
+		-- North wing, in this order (WT + MOB + CC).
+		{ part = "FDGP_HY_NORTH", npc = 250070, name = "Old Gloomlurker",
+			does = { "FDG_HY_2_D1", "FDG_HY_2_D2", "FDG_HY_2_D3" }, -- WT + CC; Horror WT + TT 1271853/1271866
+			tip = "FDG_HY_2_T",
+		},
+		{ part = "FDGP_HY_NORTH", npc = 250075, name = "Gharalis the Abyssal",
+			does = {
+				"FDG_HY_3_D1", -- acid: TT 1263733/1263738 + CC
+				{ "FDG_HY_3_D2", guess = true }, -- Unstable Possession 1287664 on the boss: spell text only
+			},
+			tip = { "FDG_HY_3_T", guess = true }, -- acid on the floor: DV only
+		},
+		{ part = "FDGP_HY_NORTH", npc = 250077, name = "Kathris",
+			does = { "FDG_HY_4_D1", "FDG_HY_4_D2", "FDG_HY_4_D3" }, -- B1 section 7 (waves 30/20/10: B1 section 4 conflict settled)
+			tip = "FDG_HY_4_T",
+		},
+		-- Second wing (WT: east). Order inside the wing unknown.
+		{ part = "FDGP_HY_WING2", npc = 250076, name = "Ancient of Decay",
+			does = { "FDG_HY_5_D1", "FDG_HY_5_D2", "FDG_HY_5_D3" }, -- MN + UM (+ CC); NOT "the whole raid" (WEERLEGD)
+			tip = "FDG_HY_5_T",
+		},
+		{ part = "FDGP_HY_WING2", name = "Time-Lost Battalion", -- no boss npc (UM); encounter 3339 row (HF)
+			does = { "FDG_HY_6_D1", "FDG_HY_6_D2", "FDG_HY_6_D3" }, -- one at a time (NOT together: WEERLEGD); HF 1291088/1291107
+			tip = "FDG_HY_6_T", -- Prismatic Aegis is a damaging channel, not a shield (WEERLEGD in A)
+		},
+		{ part = "FDGP_HY_WING2", npc = 257638, name = "Sylvestris Dusksong",
+			does = {
+				"FDG_HY_7_D1", -- one health bar: DV + CC
+				{ "FDG_HY_7_D2", guess = true }, -- Elune's Grace 99%: TT 1272794/1272804 only
+				{ "FDG_HY_7_D3", guess = true }, -- Stormwraith 75%, mounted 50%: CC only
+			},
+			tip = { "FDG_HY_7_T", guess = true }, -- AFGELEID from the tooltip
+		},
+		-- Third wing (WT: south). Order inside the wing unknown.
+		{ part = "FDGP_HY_WING3", npc = 249787, name = "Anara Chillwind",
+			does = { "FDG_HY_8_D1", "FDG_HY_8_D2", "FDG_HY_8_D3" }, -- DB2 1271351/1271352/1286114/1293989 + guides
+			tip = "FDG_HY_8_T",
+		},
+		{ part = "FDGP_HY_WING3", npc = 253861, name = "Elder Minderel", -- npc A + UM (not re-measured; only for target marking)
+			does = { "FDG_HY_9_D1", "FDG_HY_9_D2", "FDG_HY_9_D3" }, -- CC + UM + DB2 1288447; Crystallize DB2 1293889 + MN + UM
+			tip = "FDG_HY_9_T", -- Bloom = poison: DB2 DispelType 4 + MN + UM
+		},
+		{ part = "FDGP_HY_WING3", npc = 250074, name = "Tracker Stillwind", -- npc A + UM
+			does = {
+				"FDG_HY_10_D1", "FDG_HY_10_D2", "FDG_HY_10_D3", -- DB2 1288961/1288850 + MN + UM; wind CC + UM
+				"FDG_HY_10_D4", -- Pierce Armor 1288908 swap: DB2 + CC + UM
+			},
+			tip = "FDG_HY_10_T", -- Serrated Barb = POISON (DB2 1287976 + DispelType 4), most damage MN + UM
+		},
+		-- The last three, in this order (WT + MOB + achievements; Wild King last: TF + WT + UM).
+		{ part = "FDGP_HY_LAST", npc = 250082, name = "Council of Thorns", -- npc = Elder Sendariel (GD); the other 3 UM only
+			does = {
+				"FDG_HY_11_D1", "FDG_HY_11_D2", "FDG_HY_11_D3", -- CC + MN + UM; Hurricane DB2 1289130; Tranquility DB2 1280634
+				"FDG_HY_11_D4", -- Tranquilizing Shot removes the enrage: CC + UM
+				{ "FDG_HY_11_D5", guess = true }, -- shared health pool: UM only
+			},
+			tip = "FDG_HY_11_T", -- Mass Insect Swarm 1289133 = poison (DB2) + MN + UM
+		},
+		{ part = "FDGP_HY_LAST", npc = 250078, name = "Nythus the Dreambound",
+			does = {
+				"FDG_HY_12_D1", -- Unstable Dream 1270810 raid buff: TT + CC
+				"FDG_HY_12_D2", -- Dreamless Waking 1270648: Nythus stunned, double damage (TT; phase also CC)
+				{ "FDG_HY_12_D3", guess = true }, -- Emerald Lightning 1270262: TT + AFGELEID
+			},
+			tip = { "FDG_HY_12_T", guess = true }, -- AFGELEID from the confirmed phase
+		},
+		{ part = "FDGP_HY_LAST", npc = 250079, name = "Valdrus Blackthorne, The Wild King",
+			does = {
+				"FDG_HY_13_D1", "FDG_HY_13_D2", "FDG_HY_13_D3", -- DB2 1269045/1269532/1269047 + TF/UM/WT
+				"FDG_HY_13_D4", -- Malignancy poison, Dreadful Screech 1269585 Magic, Chain Lightning spread (B1 section 7)
+			},
+			tip = "FDG_HY_13_T", -- Dire Laceration 1269603: bleed + less healing (DB2) + guides
+		},
+	},
+	-- "Dropped by" in the Wowhead Forever tooltip (B1: Bandalar, Kathris; B2: Gloomlurker) or 2 sources (B3: the boot
+	-- tokens at Stillwind, CC + UM; the class split per token is CC only, so the role line does not name classes).
+	loot = {
+		{ item = 278202, boss = 249790, role = "FDG_HY_L_MELEE" }, -- Dreampiercer: polearm, Str
+		{ item = 278209, boss = 249790, role = "FDG_HY_L_CASTER" }, -- Bandalar's Grasp: fist, +94 spell damage/healing
+		{ item = 278208, boss = 249790, role = "FDG_HY_L_TANK" }, -- Seed of Eternity: trinket, +10 Defense
+		{ item = 278426, boss = 250070, role = "FDG_HY_L_AGI" }, -- Gloomrunner's Ring: Agi, Sta, hit
+		{ item = 278229, boss = 250077, role = "FDG_HY_L_CASTER" }, -- Soulrip Staff: +94 spell, Int/Spi
+		{ item = 278453, boss = 250077, role = "FDG_HY_L_HEALER" }, -- Whisperchain Amulet: crit, healing
+		{ item = 279040, boss = 250074, role = "FDG_HY_L_BOOTS" }, -- Corrupted Boots of the Warden
+		{ item = 279041, boss = 250074, role = "FDG_HY_L_BOOTS" }, -- Corrupted Boots of the Sentinel
+		{ item = 279042, boss = 250074, role = "FDG_HY_L_BOOTS" }, -- Corrupted Boots of the Harbinger
+	},
+}

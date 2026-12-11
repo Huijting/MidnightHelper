@@ -35,6 +35,21 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 11 dec (raidgids stap 2 en 3: Barrow Deeps en Hyjal Summit) — FOREVER (samen met stap 0: HERSTART)
+
+De bazengids voor de andere twee raids. Buiten het spel getest. NIET in het spel gezien.
+- [ ] **`/mh bosses` → The Barrow Deeps.** Bovenaan: meer dan één ingang (de bazen zijn een lijst, geen route), de weg
+  via de dungeon Blackmaw Hold, de dichte deur voor de laatste drie (Brooch of the Wardens + genoeg reputatie bij The
+  Watchers), hoe je aan de broche komt, en dat baas 6-8 op 10 december nog door niemand verslagen waren.
+- [ ] **Daaronder 8 bazen.** Bij baas 6, 7 en 8 staat voor ELKE regel oranje "Aanname:". Bij Khalith en Amethrax staat
+  één regel met "Aanname:".
+- [ ] **"Het weten waard" bij Barrow:** eerst de vijf scherven (voor de broche), dan vijf items.
+- [ ] **`/mh bosses` → Hyjal Summit.** Bovenaan de route (Bandalar eerst, drie vleugels in elke volgorde, dan de laatste
+  drie) en "geen quest nodig, voor 20 spelers". De 13 bazen staan onder kopjes: "Eerst", "Noordvleugel", "Nog een
+  vleugel", "De derde vleugel", "De laatste drie".
+- [ ] **`/mh bosses check`:** Barrow heeft 8 bazen, Hyjal 13. Het totaal aan aannames staat onderaan.
+- [ ] **Als je toevallig in Hyjal of Barrow bent:** target een baas. Het kleine kaartje verschijnt met wat hij doet.
+
 ## 11 dec (raidgids stap 1: Onyxia) — FOREVER (samen met stap 0: HERSTART)
 
 De bazengids voor Onyxia's Lair. Feiten uit onderzoeksronde B; wat maar één bron heeft staat er met "Aanname:".
