@@ -17,6 +17,22 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 11 dec (Bouwchat 11-12) — de stand
 
+🛠️ **MIDDAGPLAN BOUWCHAT 11-12 (3) (Sparring 11-12).** Rob, letterlijk via Sparring: *"Ga door"*. Alleen werk dat Rob
+   NIET in het spel hoeft te zien (hij heeft vanavond al 7 tests). Geen release, geen tag. Volgorde: 1 QuestieDB contract 6,
+   2 lint C10 (Forever-rolteksten), 3 nachtcontrole C2 blinde vlek, 4 lint [34] toc-volgorde (alleen verslag).
+   ✅ **Klus 1 QuestieDB contract 6 AF.** `ForeverQuestieDB.lua` `Lib()`: eerst `GetLibQuestieDB(4, "MidnightHelper")`
+   (naam = eerste waarde van `...`), alleen als die functie ontbreekt de oude global `LibQuestieDB` + RequireContract.
+   Contract blijft 4 (waar MH op gemeten is; QuestieDB 1.1.13 accepteert 1-6). Geen onWarning-handler (bewust: QuestieDB's
+   eigen update-meldingen moeten de speler blijven bereiken). `/mh questiedb` en `/mh questiedb why` zeggen nu "via
+   GetLibQuestieDB" of "via LibQuestieDB global". GEMETEN in QuestieDB 1.1.13 (`src/api.lua`, `src/deprecation.lua`,
+   `deprecations.lua` leeg): beide wegen doen dezelfde contractcheck en geven dezelfde tabel → zelfde gedrag.
+   Offline proef (scratch qdbtest, laadt QuestieDB's ECHTE config/deprecations/deprecation/api.lua, alleen de entiteiten
+   nep): 17/17 goed: zelfde tabel; leest met de global weggehaald; toekomstige QuestieDB met `deprecateLibQuestieDBGlobal`
+   = MH krijgt geen waarschuwing (controle: de global lezen vanaf MH's stack geeft er wél één); oude QuestieDB → terugval
+   met contract 4; geweigerd contract → QuestieDB's reden in `why`; fout/afwezig/combat → niets gelezen, met reden.
+   NIET bewezen: de echte client (debugstack-naam, laadvolgorde QuestieDB vóór MH bij het eerste lezen; MH leest pas na
+   login, AFGELEID uit de code). Rob hoeft niets te testen; bij zijn volgende `/mh questiedb` hoort "via GetLibQuestieDB".
+
 ✅ **DAGPLAN 11 DEC AF (Bouwchat 11-12 (2), stopte daarna op verzoek van Sparring; GEEN opvolger gestart).** Alle 5
    klussen gebouwd, gepusht naar main, GEEN release: ab8fab8 (pijl rustig), efeef49 (welkom terug), 46a2a06 (vast bij een
    quest?), 66e00d4 (netjes opzij gaan), 2fc3ad8 (quest-XP). Elk met TESTLIJST-sectie "11 dec (…)" bovenaan, IDEEEN-regel
@@ -30,9 +46,7 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    - Klus 5: een "weinig XP"-label kan pas met een grens (bv. % van een level); die grens is Robs keuze. Ook: "+X XP" op
      meer plekken (questlog-tooltip, Doe dit nu) alleen als Rob het wil.
    - Klus 3: vanzelf aanbieden staat standaard UIT (zoals het dagplan zei); aan zetten = Robs keuze na zijn test.
-   **Later (techniek):** Robs QuestieDB is 1.1.13, contract 6. MH leest de global `LibQuestieDB` (contract-5-weergave,
-   `config.deprecateLibQuestieDBGlobal = false`, GEMETEN 11 dec). Gaat die global weg, dan ForeverQuestieDB.lua `Lib()`
-   omzetten naar `GetLibQuestieDB`. Nu niets aan doen.
+   **Later (techniek):** ~~global `LibQuestieDB` → `GetLibQuestieDB`~~ AF door Bouwchat 11-12 (3), zie hierboven.
 
 📋 **DAGPLAN VOOR DE OPVOLGER (Sparring 11-12, 11 dec; Bouwchat 11-12 wisselde vóór klus 1 wegens lengte).** Rob,
    letterlijk: *"ik ga nu werken en ben vanavond pas weer terug, dus we kunnen voorlopig alleen maar dingen bouwen :)"*,

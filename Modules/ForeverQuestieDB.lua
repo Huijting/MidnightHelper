@@ -1,4 +1,4 @@
-local _, ns = ...
+local ADDON_NAME, ns = ...
 
 --[[
 	ForeverQuestieDB.lua — WoW Forever: MEASURE whether MH can read QuestieDB while you play, before anything uses it.
@@ -61,23 +61,46 @@ local function AddonState()
 	return "not installed"
 end
 
+-- How MH reached QuestieDB last time: "GetLibQuestieDB" (contract 6 and newer), "LibQuestieDB global" (older), or nil.
+local libVia
+
+-- QuestieDB 1.1.13 (contract 6) added GetLibQuestieDB(contract, addonName) and keeps the LibQuestieDB global only for
+-- consumers released before it ("going away", src/config.lua deprecateLibQuestieDBGlobal). Both make the same contract
+-- check (src/api.lua checkContract) and, while deprecations.lua is empty, hand out the same library table. So: ask by
+-- name when the function is there, the global only as a fallback for an older QuestieDB. No onWarning handler on purpose:
+-- QuestieDB's own update warnings must keep reaching the player.
 local function Lib()
-	local L = rawget(_G, "LibQuestieDB")
-	if type(L) ~= "table" then
-		return nil, "LibQuestieDB is not there: QuestieDB " .. AddonState()
-	end
-	if type(L.RequireContract) ~= "function" then
-		return nil, "LibQuestieDB has no RequireContract: a version MH does not know"
-	end
-	local ok, fits, msg = pcall(L.RequireContract, CONTRACT)
-	if not ok then
-		return nil, "RequireContract failed: " .. tostring(fits)
-	end
-	if not fits then
-		return nil, tostring(msg or "contract does not fit")
+	libVia = nil
+	local L
+	local get = rawget(_G, "GetLibQuestieDB")
+	if type(get) == "function" then
+		local ok, lib, msg = pcall(get, CONTRACT, ADDON_NAME)
+		if not ok then
+			return nil, "GetLibQuestieDB failed: " .. tostring(lib)
+		end
+		if type(lib) ~= "table" then
+			return nil, tostring(msg or "contract does not fit")
+		end
+		L, libVia = lib, "GetLibQuestieDB"
+	else
+		L = rawget(_G, "LibQuestieDB")
+		if type(L) ~= "table" then
+			return nil, "LibQuestieDB is not there: QuestieDB " .. AddonState()
+		end
+		if type(L.RequireContract) ~= "function" then
+			return nil, "LibQuestieDB has no RequireContract: a version MH does not know"
+		end
+		local ok, fits, msg = pcall(L.RequireContract, CONTRACT)
+		if not ok then
+			return nil, "RequireContract failed: " .. tostring(fits)
+		end
+		if not fits then
+			return nil, tostring(msg or "contract does not fit")
+		end
+		libVia = "LibQuestieDB global"
 	end
 	if type(L.Quest) ~= "table" or type(L.Npc) ~= "table" then
-		return nil, "no Quest/Npc readers in LibQuestieDB"
+		return nil, "no Quest/Npc readers in QuestieDB (" .. libVia .. ")"
 	end
 	return L
 end
@@ -276,8 +299,9 @@ local function Probe()
 	end
 	SaveRun(run)
 
-	print(PREFIX .. ("QuestieDB test: %s, version %s, contract %s (MH needs %d), mode %s."):format(run.state,
-		tostring(run.version), tostring(run.contract), CONTRACT, tostring(run.mode)))
+	run.via = libVia
+	print(PREFIX .. ("QuestieDB test: %s, version %s, contract %s (MH needs %d), mode %s, via %s."):format(run.state,
+		tostring(run.version), tostring(run.contract), CONTRACT, tostring(run.mode), tostring(libVia)))
 	print(("  %d quests, %d NPCs. %d+%d reads: quests %.1f ms cold, %.1f ms warm; NPCs %.1f ms cold, %.1f ms warm. %d errors."):format(
 		nq, nn, #qids * #qf, #nids * #nf, cq, wq, cn, wn, run.reads.errors))
 	print(("  Memory of QuestieDB: %s KB."):format(run.memKB and tostring(run.memKB) or "unreadable"))
@@ -702,7 +726,8 @@ end
 
 --- /mh questiedb why: what B decided last, and the turn-ins it sees now.
 local function Why()
-	print(PREFIX .. ("QuestieDB use: %s; last decision: %s."):format(ns.IsForeverQuestieDBOn() and "on" or "off", lastWhy))
+	print(PREFIX .. ("QuestieDB use: %s; last decision: %s; reached via %s."):format(
+		ns.IsForeverQuestieDBOn() and "on" or "off", lastWhy, tostring(libVia or "nothing yet")))
 	local list = TurnIns()
 	print(("  now: %s. %d finished quest(s) with a place:"):format(lastWhy, #list))
 	for i, t in ipairs(list) do
