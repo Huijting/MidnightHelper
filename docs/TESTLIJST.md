@@ -35,6 +35,17 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 11 dec (quest-XP) — FOREVER (samen met "vast bij een quest?": HERSTART)
+
+Dagplan van Sparring, klus 5. Onderzoek A + B: de Forever-client geeft zelf de XP van een quest
+(`docs/forever/QUEST_XP_2026-12-11.md`). Buiten het spel getest met een nep-client. NIET in het spel gezien.
+- [ ] **Eerst de meting:** typ in Forever (met een paar quests in je log):
+  `/run for i=1,C_QuestLog.GetNumQuestLogEntries() do local q=C_QuestLog.GetInfo(i) if q and not q.isHeader then local t,b=GetQuestLogRewardXP(q.questID) print(q.questID,q.title,t,b,HaveQuestRewardData(q.questID)) end end`
+  Per quest: nummer, naam, twee getallen en true/false. Zijn de getallen groter dan 0 en gelijk aan de XP die je
+  questlog zelf toont? Dan klopt het.
+- [ ] **Open "Stuck on a quest?"** (overzicht → Tools): achter elke quest staat grijs "+1,250 XP (13% of a level)".
+  Quests waar het spel nog niets weet, hebben geen XP-stukje (nooit "+0 XP"). Op level 60 staat er nergens XP.
+
 ## 11 dec (netjes opzij gaan) — FOREVER (`/reload` is genoeg)
 
 Dagplan van Sparring, klus 4. De lijst staat in `docs/OPZIJ_GAAN_2026-12-11.md`. Eén gat gevuld: de threat-meter zwijgt

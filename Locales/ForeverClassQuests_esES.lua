@@ -1831,6 +1831,7 @@ for k, v in pairs({
 	FSTUCK_SW = "Ofrecer ayuda cuando una misión no avanza",
 	FSTUCK_SW_DESC = "Si una misión de tu registro no avanza en 20 minutos de juego, \"Haz esto ahora\" te ofrece ayuda una vez para esa misión: qué pide y el lugar más cercano al que ir. Nunca en combate, en una mazmorra ni si estás muerto. Desactivado: aún puedes abrir \"¿Atascado en una misión?\" en la lista Herramientas.",
 	FSTUCK_BTN = "Adónde ir",
+	FSTUCK_XP_FMT = "+%s XP (%d %% de un nivel)",
 	FSTUCK_TOOL_DESC = "Cada misión de tu registro: qué pide y el lugar más cercano al que ir, con un botón para la flecha.",
 	FDG_CARD_SW = "Tarjeta pequeña de jefe al poner a un jefe como objetivo",
 	FDG_CARD_SW_DESC = "Dentro de una mazmorra: pon a un jefe como objetivo y una tarjeta pequeña muestra lo que hace, con un consejo. Otro objetivo la oculta. El botón de la tarjeta abre toda la guía de jefes.",

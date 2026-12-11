@@ -26,6 +26,13 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever: quest-XP per quest (dagplan 11 dec, klus 5) — ✅ JA (vrije hand) · onderzoek A+B = JA, "+X XP" gebouwd 11 dec, wacht op Robs test
+- Rob via Sparring 11-12 (vrije hand). Klus 5: eerst onderzoek of de client zelf de quest-XP geeft; alleen dan tonen,
+  zonder andermans data. Verslag: `docs/forever/QUEST_XP_2026-12-11.md` (A en B eens: GetQuestLogRewardXP, eerste return).
+- Gebouwd: "+X XP (Y% of a level)" achter elke quest in "Stuck on a quest?". Geen "weinig XP"-label (daar is een grens
+  voor nodig: keuze voor Rob). Elders tonen (questlog-tooltip, Doe dit nu) = later, als Rob het wil.
+- Voor wie: N + V. Spel: F. Werk: klein (AFGELEID).
+
 ### Netjes opzij gaan, hele soort (dagplan 11 dec, klus 4) — ✅ JA (vrije hand) · lijst + 1 gat gevuld 11 dec; 7 keuzes voor Rob
 - Rob via Sparring 11-12 (vrije hand voor het dagplan). Klus 4: één lijst van alle MH-functies die overlappen met een
   bekende addon; gaat MH al opzij; gaten vullen. Lijst: `docs/OPZIJ_GAAN_2026-12-11.md`.

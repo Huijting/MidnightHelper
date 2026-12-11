@@ -44,6 +44,15 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    (twee keer botsing gehad). Onaf code nooit in `Modules/` laten staan (lint [1]/[2] HARD in Robs live map): eerst
    buiten de map, of meteen af.
 
+✨ **KLUS 5 "QUEST-XP" 11 dec (Bouwchat 11-12 (2)).** Onderzoek A (mh-research-a) + B (mh-research, controleerde alles
+   zelf): JA. Verslag `docs/forever/QUEST_XP_2026-12-11.md`. Gebouwd in `ForeverStuck.lua` (geen nieuw bestand):
+   `QuestXP(q)` = eerste return van GetQuestLogRewardXP, pcall, ≤0/nil = niets + één RequestLoadQuestByID,
+   QUEST_DATA_LOAD_RESULT vult opnieuw, niets op 60 (vaste 60, GetMaxLevelForPlayerExpansion in Forever NIET gemeten);
+   achter de titel grijs FSTUCK_XP_FMT "+%s XP (%d%% of a level)" (7 talen, XP-woord uit FXPRATE_* per pack: de EP, pt
+   EXP, ru опыта). `/mh stuck check` print per quest totalXp/baseXp/HaveQuestRewardData. Offline proef: 20 controles
+   goed. NIET in het spel gezien: TESTLIJST "11 dec (quest-XP)" heeft Robs /run-regel.
+   📋 **DAGPLAN 11 DEC: ALLE 5 KLUSSEN GEBOUWD.** Wacht op Robs tests vanavond (5 TESTLIJST-secties van 11 dec bovenaan).
+
 🧭 **KLUS 4 "NETJES OPZIJ GAAN" 11 dec (Bouwchat 11-12 (2)).** Lijst `docs/OPZIJ_GAAN_2026-12-11.md` (A: gaat al
    opzij, B: bewust niet, C: overlap = keuze voor Rob, D: niet gemeten). Bron: mh-sweep (IsAddOnLoaded/rawget, positieve
    controle ok) + Robs AddOns-mappen Forever en Midnight (GEMETEN, ls). Gevuld: `ForeverThreat.lua` OTHER_METERS +

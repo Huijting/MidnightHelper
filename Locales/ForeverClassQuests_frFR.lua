@@ -1074,6 +1074,7 @@ for k, v in pairs({
 	FSTUCK_SW = "Proposer de l'aide quand une quête n'avance pas",
 	FSTUCK_SW_DESC = "Quand une quête de ton journal n'a aucun progrès pendant 20 minutes de jeu, \"Fais ça maintenant\" propose de l'aide une fois pour cette quête : ce qu'elle demande et l'endroit le plus proche où aller. Jamais en combat, dans un donjon ou quand tu es mort. Désactivé : tu peux toujours ouvrir \"Bloqué sur une quête ?\" dans la liste Outils.",
 	FSTUCK_BTN = "Où aller",
+	FSTUCK_XP_FMT = "+%s XP (%d %% d'un niveau)",
 	FSTUCK_TOOL_DESC = "Chaque quête de ton journal : ce qu'elle demande et l'endroit le plus proche où aller, avec un bouton pour la flèche.",
 	FDG_CARD_SW = "Petite carte de boss quand tu cibles un boss",
 	FDG_CARD_SW_DESC = "Dans un donjon : cible un boss et une petite carte montre ce qu'il fait, avec un conseil. Une autre cible la cache. Le bouton de la carte ouvre tout le guide des boss.",

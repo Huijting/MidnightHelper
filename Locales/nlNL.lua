@@ -7015,6 +7015,7 @@ ns._mhLocales.nlNL = {
 	FSTUCK_SW = "Hulp aanbieden als een quest niet vooruitkomt",
 	FSTUCK_SW_DESC = "Komt een quest in je log 20 minuten spelen niet vooruit, dan biedt \"Doe dit nu\" één keer hulp aan voor die quest: wat hij vraagt en de dichtstbijzijnde plek. Nooit in een gevecht, een dungeon of als je dood bent. Uit: je kunt \"Vast bij een quest?\" nog steeds openen in de lijst Tools.",
 	FSTUCK_BTN = "Waar heen",
+	FSTUCK_XP_FMT = "+%s XP (%d%% van een level)",
 	FSTUCK_TOOL_DESC = "Elke quest in je log: wat hij vraagt en de dichtstbijzijnde plek, met een knop voor de pijl.",
 	FDG_CARD_SW = "Klein baaskaartje als je een baas target",
 	FDG_CARD_SW_DESC = "In een dungeon: target een baas en een klein kaartje laat zien wat hij doet, met één tip. Een ander target haalt het weg. De knop op het kaartje opent de hele bazengids.",

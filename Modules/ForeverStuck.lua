@@ -76,6 +76,42 @@ local function Place(q)
 	return nil
 end
 
+--- 11 Dec 2026 (day plan job 5, quest XP): the XP this quest gives, from the client itself, or nil.
+--- Research A (mh-research-a) + B (mh-research), both 11 Dec: GetQuestLogRewardXP is in Forever's Wow.exe (GEMETEN), its
+--- shape is `totalXp, baseXp = GetQuestLogRewardXP(questID)` (warcraft.wiki.gg, Forever column 1.60.1), and Forever
+--- loads the Mainline QuestInfo.lua, whose quest log shows the FIRST return (r.636/925; the Vanilla file that sets xp =
+--- 0 loads only for vanilla/tbc). Safety nets from Blizzard's own code: 0 or less = unknown (HaveQuestRewardData false
+--- means "not loaded yet": ask once, the next QUEST_DATA_LOAD_RESULT refills), never "+0 XP", nothing at max level.
+--- That it gives a real number in client 71346 is NOT seen in game yet (TESTLIJST has Rob's /run line).
+local asked = {}
+local function QuestXP(q)
+	if type(GetQuestLogRewardXP) ~= "function" then
+		return nil
+	end
+	local level, maxXP = UnitLevel and UnitLevel("player"), UnitXPMax and UnitXPMax("player")
+	-- Forever's top level is 60 (the raids are level 60, ForeverRaidGuideData.lua). Not GetMaxLevelForPlayerExpansion:
+	-- what it returns in Forever is not measured.
+	local cap = 60
+	if not (Readable(level) and Readable(maxXP)) or (type(level) == "number" and type(cap) == "number" and level >= cap) then
+		return nil
+	end
+	local ok, xp = pcall(GetQuestLogRewardXP, q)
+	if ok and type(xp) == "number" and not (issecretvalue and issecretvalue(xp)) and xp > 0 then
+		local pct = (type(maxXP) == "number" and maxXP > 0) and math.floor(xp / maxXP * 100 + 0.5) or nil
+		return xp, pct
+	end
+	if not asked[q] and C_QuestLog and C_QuestLog.RequestLoadQuestByID then
+		asked[q] = true
+		pcall(C_QuestLog.RequestLoadQuestByID, q)
+	end
+	return nil
+end
+
+local function XPText(xp, pct)
+	local n = (BreakUpLargeNumbers and BreakUpLargeNumbers(xp)) or tostring(xp)
+	return ns:L("FSTUCK_XP_FMT"):format(n, pct or 0)
+end
+
 --- Every quest in your log: { q, title, done (complete), goals = { text, finished }, progress (number) }.
 local function Quests()
 	local out = {}
@@ -248,7 +284,9 @@ Fill = function()
 		r.goals:SetWidth(textW - 8)
 		r.sub:SetWidth(textW - 8)
 		local color = e.done and "|cff7fff7f" or "|cffffd100"
-		r.text:SetText(color .. e.title .. "|r" .. (e.done and (" |cff7fff7f(" .. ns:L("FSTUCK_DONE") .. ")|r") or ""))
+		local xp, pct = QuestXP(e.q)
+		r.text:SetText(color .. e.title .. "|r" .. (e.done and (" |cff7fff7f(" .. ns:L("FSTUCK_DONE") .. ")|r") or "")
+			.. (xp and (" |cff9d9d9d" .. XPText(xp, pct) .. "|r") or ""))
 		local lines = {}
 		for _, g in ipairs(e.goals) do
 			lines[#lines + 1] = (g.finished and "|cff9d9d9d" or "|cffffffff") .. "- " .. g.text .. "|r"
@@ -408,7 +446,8 @@ function ns.ForeverStuckOpenOffer()
 end
 
 local ev = CreateFrame("Frame")
-for _, e in ipairs({ "QUEST_LOG_UPDATE", "QUEST_ACCEPTED", "QUEST_TURNED_IN", "PLAYER_ENTERING_WORLD" }) do
+for _, e in ipairs({ "QUEST_LOG_UPDATE", "QUEST_ACCEPTED", "QUEST_TURNED_IN", "PLAYER_ENTERING_WORLD",
+	"QUEST_DATA_LOAD_RESULT" }) do -- QUEST_DATA_LOAD_RESULT: a quest's XP arrived (11 Dec 2026)
 	pcall(ev.RegisterEvent, ev, e)
 end
 local pending = false
@@ -435,6 +474,7 @@ ev:SetScript("OnUpdate", function(_, el)
 	pcall(LookForStuck)
 end)
 ns._ForeverStuckTrack, ns._ForeverStuckLook = Track, LookForStuck -- the offline test drives them
+ns._ForeverStuckXP = QuestXP
 
 --------------------------------------------------------------------------------
 -- /mh stuck [check | offer on | offer off]
@@ -455,6 +495,13 @@ function ns.ForeverStuckSlash(arg)
 		for _, e in ipairs(list) do
 			local m, x, y, src, kind = Place(e.q)
 			local s = seenProgress[e.q]
+			local okX, tx, bx = false, nil, nil
+			if type(GetQuestLogRewardXP) == "function" then
+				okX, tx, bx = pcall(GetQuestLogRewardXP, e.q)
+			end
+			local okH, have = pcall(HaveQuestRewardData or function() return "?" end, e.q)
+			print(("  %d xp: GetQuestLogRewardXP = %s, %s (ok %s); HaveQuestRewardData = %s"):format(e.q, tostring(tx),
+				tostring(bx), tostring(okX), tostring(okH and have)))
 			print(("  %d %s%s: %s; no progress for %s s"):format(e.q, e.title, e.done and " (complete)" or "",
 				m and ("%s %s, map %d %.1f, %.1f"):format(tostring(src), tostring(kind or "marker"), m, x, y) or "no place",
 				s and tostring(math.floor(now - s.t)) or "?"))
