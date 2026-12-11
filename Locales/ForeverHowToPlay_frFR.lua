@@ -901,7 +901,7 @@ Avant de commencer : Aspect du faucon (**Shift-R**) pendant que tu tires. Dès 3
 			{ band = 1, title = "Elémentaire : dégâts à distance", body = [[
 Dès le niveau 1 : Eclair est là dès le début. La foudre et le feu, à distance. Horion de flammes arrive au 10, Chaîne d'éclairs au 32. Maîtrise de la foudre est un talent, au plus tôt au niveau 40. Les guides montent de niveau en Amélioration : Elémentaire marche, mais ses coûts en mana sont très élevés, tu dois rester immobile pour lancer tes sorts, et beaucoup d'ennemis à la fois, c'est difficile.
 **Ordre simple :**
-Avant de commencer : Bouclier de foudre (**Shift-Z**, dès 8) actif. Totem incendiaire (**5**, dès 10) posé avant d'attirer.
+Avant de commencer : Bouclier de foudre (**Shift-Z**, dès 8) actif. Totem incendiaire (**5**, dès 10, via une quête) posé avant d'attirer.
 1. Ouvre de loin avec Eclair (**1**).
 2. Horion de flammes (**2**, dès 10) sur un ennemi qui va vivre longtemps.
 3. Eclair (**1**) pour remplir.
@@ -923,7 +923,7 @@ Peu de vie : Vague de soins (**C**). Ennemi trop près : Totem de lien terrestre
 			{ band = 2, title = "Amélioration : dégâts au corps à corps", body = [[
 Dès le niveau 1 : tu frappes avec ton arme, avec Arme Croque-roc dessus. Les guides montent de niveau en Amélioration : ils disent que c'est le choix confortable. Prends une arme lente à deux mains. Courroux naturel est un talent, au plus tôt au niveau 25 ; Arme Furie-des-vents arrive au 30 chez le maître de classe. Le mana est ta limite : quand il baisse, arrête de lancer des sorts et continue à frapper. Le conseil d'un guide pour le buff d'arme : Arme Croque-roc seule, Arme Langue de feu en groupe, Arme Furie-des-vents dès 30. En petit groupe, Amélioration peut tanker un moment avec Arme Croque-roc (Armes spirituelles donne alors plus de menace), mais il n'y a ni provocation ni cooldown défensif.
 **Ordre simple :**
-Avant de commencer : buff d'arme actif (bloc D), Bouclier de foudre (**Shift-Z**, dès 8), Totem incendiaire (**5**, dès 10) ou tes totems posés.
+Avant de commencer : buff d'arme actif (bloc D), Bouclier de foudre (**Shift-Z**, dès 8), Totem incendiaire (**5**, dès 10, via une quête) ou tes totems posés.
 1. Attire avec Eclair (**1**). **Attirer** = frapper un ennemi de loin, pour qu'il vienne vers toi.
 2. Courroux naturel (**1**, dès 25) dès qu'il est prêt.
 3. Eclair (**1**) à 5 cumuls d'Arme du Maelström (dès 35) : il est alors instantané et gratuit.

@@ -894,7 +894,7 @@ Vooraf: Aspect of the Hawk (**Shift-R**) zolang je schiet. Vanaf 30 Aspect of th
 			{ band = 1, title = "Elemental: schade van een afstand", body = [[
 Vanaf level 1: Lightning Bolt heb je vanaf het begin. Bliksem en vuur van een afstand. Flame Shock komt op 10, Chain Lightning op 32. Lightning Mastery is een talent, op z'n vroegst 40. De gidsen levelen als Enhancement: Elemental kan, maar kost heel veel mana, je moet stilstaan om te casten, en veel vijanden tegelijk is lastig.
 **Simpele volgorde:**
-Vooraf: Lightning Shield (**Shift-Z**, vanaf 8) aan. Searing Totem (**5**, vanaf 10) neerzetten vóór de pull.
+Vooraf: Lightning Shield (**Shift-Z**, vanaf 8) aan. Searing Totem (**5**, vanaf 10, uit een quest) neerzetten vóór de pull.
 1. Open van een afstand met Lightning Bolt (**1**).
 2. Flame Shock (**2**, vanaf 10) op een vijand die lang leeft.
 3. Lightning Bolt (**1**) als opvuller.
@@ -916,7 +916,7 @@ Weinig health: Healing Wave (**C**). Vijand te dichtbij: Earthbind Totem (**V**,
 			{ band = 2, title = "Enhancement: schade van dichtbij", body = [[
 Vanaf level 1: je slaat met je wapen, met Rockbiter Weapon erop. De gidsen levelen als Enhancement: ze noemen het de comfortabele keus. Gebruik een langzaam tweehandig wapen. Stormstrike is een talent, op z'n vroegst 25; Windfury Weapon komt op 30 van de trainer. Mana is je grens: raakt het op, stop dan met casten en blijf slaan. Advies van één gids voor de weapon buff: Rockbiter Weapon als je alleen speelt, Flametongue Weapon in een groep, Windfury Weapon vanaf 30. In een kleine groep kan Enhancement even tanken met Rockbiter Weapon (Spirit Weapons geeft dan meer threat), maar er is geen taunt en geen verdedigings-cooldown.
 **Simpele volgorde:**
-Vooraf: weapon buff aan (blok D), Lightning Shield (**Shift-Z**, vanaf 8), Searing Totem (**5**, vanaf 10) of je totems neer.
+Vooraf: weapon buff aan (blok D), Lightning Shield (**Shift-Z**, vanaf 8), Searing Totem (**5**, vanaf 10, uit een quest) of je totems neer.
 1. Pull met Lightning Bolt (**1**). **Pullen** = één vijand van een afstand raken, zodat hij naar jou toe komt.
 2. Stormstrike (**1**, vanaf 25) steeds als hij klaar is.
 3. Lightning Bolt (**1**) bij 5 stacks Maelstrom Weapon (vanaf 35): dan is hij direct en gratis.

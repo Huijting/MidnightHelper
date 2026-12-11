@@ -901,7 +901,7 @@ Antes de empezar: Aspecto del halcón (**Shift-R**) mientras disparas. Desde el 
 			{ band = 1, title = "Elemental: daño a distancia", body = [[
 Desde el nivel 1: Descarga de relámpagos la tienes desde el principio. Rayos y fuego desde lejos. Choque de llamas llega en el 10, Cadena de relámpagos en el 32. Maestría en relámpagos es un talento, como pronto en el 40. Las guías suben de nivel como Mejora: Elemental funciona, pero gasta muchísimo maná, tienes que estar quieto para lanzar, y muchos enemigos a la vez son difíciles.
 **Orden sencillo:**
-Antes de empezar: activa Escudo de relámpagos (**Shift-Z**, desde el 8). Tótem abrasador (**5**, desde el 10) al suelo antes del pull.
+Antes de empezar: activa Escudo de relámpagos (**Shift-Z**, desde el 8). Tótem abrasador (**5**, desde el 10, de una misión) al suelo antes del pull.
 1. Abre desde lejos con Descarga de relámpagos (**1**).
 2. Choque de llamas (**2**, desde el 10) contra un enemigo que va a vivir mucho.
 3. Descarga de relámpagos (**1**) como relleno.
@@ -923,7 +923,7 @@ Poca salud: Ola de sanación (**C**). Enemigo demasiado cerca: Tótem Nexo Terre
 			{ band = 2, title = "Mejora: daño cuerpo a cuerpo", body = [[
 Desde el nivel 1: golpeas con tu arma, con Arma Muerdepiedras puesta. Las guías suben de nivel como Mejora: dicen que es la opción cómoda. Usa un arma lenta de dos manos. Golpe de tormenta es un talento, como pronto en el 25; Arma Viento Furioso llega en el 30, del instructor. El maná es tu límite: cuando se acaba, deja de lanzar hechizos y sigue golpeando. El consejo de una guía para el buff de arma: Arma Muerdepiedras sola, Arma Lengua de Fuego en un grupo, Arma Viento Furioso desde el 30. En un grupo pequeño, Mejora puede tanquear un rato con Arma Muerdepiedras (Parar da entonces más amenaza), pero no hay provocación ni reutilización defensiva.
 **Orden sencillo:**
-Antes de empezar: buff de arma puesto (bloque D), Escudo de relámpagos (**Shift-Z**, desde el 8), Tótem abrasador (**5**, desde el 10) o tus tótems al suelo.
+Antes de empezar: buff de arma puesto (bloque D), Escudo de relámpagos (**Shift-Z**, desde el 8), Tótem abrasador (**5**, desde el 10, de una misión) o tus tótems al suelo.
 1. Haz pull con Descarga de relámpagos (**1**). **Pull** = golpear a un enemigo desde lejos, para que venga hacia ti.
 2. Golpe de tormenta (**1**, desde el 25) cada vez que esté listo.
 3. Descarga de relámpagos (**1**) con 5 acumulaciones de Arma vorágine (desde el 35): entonces es instantánea y gratis.

@@ -920,7 +920,7 @@ Before you start: Aspect of the Hawk (**Shift-R**) while you shoot. From 30, Asp
 		{ band = 1, title = "Elemental: damage from a distance", body = [[
 From level 1: Lightning Bolt is there from the start. Lightning and fire from a distance. Flame Shock comes at 10, Chain Lightning at 32. Lightning Mastery is a talent, 40 at the earliest. The guides level as Enhancement: Elemental works, but its mana costs are very high, you have to stand still to cast, and many enemies at once are hard.
 **Simple order:**
-Before you start: Lightning Shield (**Shift-Z**, from 8) on. Searing Totem (**5**, from 10) down before the pull.
+Before you start: Lightning Shield (**Shift-Z**, from 8) on. Searing Totem (**5**, from 10, from a quest) down before the pull.
 1. Open from a distance with Lightning Bolt (**1**).
 2. Flame Shock (**2**, from 10) on an enemy that will live long.
 3. Lightning Bolt (**1**) as your filler.
@@ -942,7 +942,7 @@ Low on health: Healing Wave (**C**). Enemy too close: Earthbind Totem (**V**, fr
 		{ band = 2, title = "Enhancement: damage up close", body = [[
 From level 1: you hit with your weapon, with Rockbiter Weapon on it. The guides level as Enhancement: they call it the comfortable choice. Use a slow two-handed weapon. Stormstrike is a talent, 25 at the earliest; Windfury Weapon comes at 30 from the trainer. Mana is your limit: when it runs low, stop casting and keep hitting. One guide's advice for the weapon buff: Rockbiter Weapon alone, Flametongue Weapon in a group, Windfury Weapon from 30. In a small group Enhancement can tank for a while with Rockbiter Weapon (Spirit Weapons then gives more threat), but there is no taunt and no defensive cooldown.
 **Simple order:**
-Before you start: weapon buff on (block D), Lightning Shield (**Shift-Z**, from 8), Searing Totem (**5**, from 10) or your totems down.
+Before you start: weapon buff on (block D), Lightning Shield (**Shift-Z**, from 8), Searing Totem (**5**, from 10, from a quest) or your totems down.
 1. Pull with Lightning Bolt (**1**). **Pull** = hit one enemy from a distance so it comes to you.
 2. Stormstrike (**1**, from 25) whenever it is ready.
 3. Lightning Bolt (**1**) at 5 stacks of Maelstrom Weapon (from 35): then it is instant and free.

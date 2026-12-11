@@ -900,7 +900,7 @@ Antes de começar: Aspecto do Falcão (**Shift-R**) enquanto você atira. A part
 			{ band = 1, title = "Elemental: dano à distância", body = [[
 A partir do nível 1: Raio está lá desde o começo. Raios e fogo de longe. Choque Flamejante vem no 10, Cadeia de Raios no 32. Maestria em Raio é um talento, no mínimo nível 40. Os guias sobem de nível como Aperfeiçoamento: Elemental funciona, mas o custo de mana é muito alto, você precisa ficar parado para lançar, e muitos inimigos de uma vez são difíceis.
 **Ordem simples:**
-Antes de começar: Escudo de Raios (**Shift-Z**, a partir do 8) ligado. Totem Calcinante (**5**, a partir do 10) no chão antes de puxar.
+Antes de começar: Escudo de Raios (**Shift-Z**, a partir do 8) ligado. Totem Calcinante (**5**, a partir do 10, de uma missão) no chão antes de puxar.
 1. Abra de longe com Raio (**1**).
 2. Choque Flamejante (**2**, a partir do 10) num inimigo que vai viver muito.
 3. Raio (**1**) para preencher.
@@ -922,7 +922,7 @@ Pouca vida: Onda Curativa (**C**). Inimigo perto demais: Totem de Prisão Terren
 			{ band = 2, title = "Aperfeiçoamento: dano corpo a corpo", body = [[
 A partir do nível 1: você bate com sua arma, com Arma Trinca-pedra nela. Os guias sobem de nível como Aperfeiçoamento: eles dizem que é a escolha confortável. Use uma arma lenta de duas mãos. Ataque da Tempestade é um talento, no mínimo nível 25; Arma de Fúria dos Ventos vem no 30 do treinador. A mana é o seu limite: quando ela fica baixa, pare de lançar e continue batendo. O conselho de um guia para o buff de arma: Arma Trinca-pedra sozinho, Arma de Labaredas em grupo, Arma de Fúria dos Ventos a partir do 30. Num grupo pequeno, Aperfeiçoamento pode tanquear por um tempo com Arma Trinca-pedra (Armas Espirituais então dá mais ameaça), mas não há provocação nem recarga defensiva.
 **Ordem simples:**
-Antes de começar: buff de arma ligado (bloco D), Escudo de Raios (**Shift-Z**, a partir do 8), Totem Calcinante (**5**, a partir do 10) ou seus totens no chão.
+Antes de começar: buff de arma ligado (bloco D), Escudo de Raios (**Shift-Z**, a partir do 8), Totem Calcinante (**5**, a partir do 10, de uma missão) ou seus totens no chão.
 1. Puxe com Raio (**1**). **Puxar** = acertar um inimigo de longe, para ele vir até você.
 2. Ataque da Tempestade (**1**, a partir do 25) sempre que estiver pronto.
 3. Raio (**1**) com 5 acúmulos de Arma da Voragem (a partir do 35): aí ele é instantâneo e de graça.

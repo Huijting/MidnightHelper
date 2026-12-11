@@ -901,7 +901,7 @@ Bevor du anfängst: Aspekt des Falken (**Shift-R**), während du schießt. Ab 30
 			{ band = 1, title = "Elementar: Schaden aus der Ferne", body = [[
 Ab Stufe 1: Blitzschlag hast du von Anfang an. Blitz und Feuer aus der Ferne. Flammenschock kommt mit 10, Kettenblitzschlag mit 32. Blitzbeherrschung ist ein Talent, frühestens 40. Die Guides leveln als Verstärkung: Elementar klappt, aber seine Manakosten sind sehr hoch, du musst zum Zaubern stillstehen, und viele Gegner auf einmal sind schwer.
 **Einfache Reihenfolge:**
-Bevor du anfängst: Blitzschlagschild (**Shift-Z**, ab 8) an. Totem der Verbrennung (**5**, ab 10) vor dem Pull aufstellen.
+Bevor du anfängst: Blitzschlagschild (**Shift-Z**, ab 8) an. Totem der Verbrennung (**5**, ab 10, aus einer Quest) vor dem Pull aufstellen.
 1. Eröffne aus der Ferne mit Blitzschlag (**1**).
 2. Flammenschock (**2**, ab 10) auf einen Gegner, der lange lebt.
 3. Blitzschlag (**1**) als Füller.
@@ -923,7 +923,7 @@ Wenig Gesundheit: Welle der Heilung (**C**). Gegner zu nah: Totem der Erdbindung
 			{ band = 2, title = "Verstärkung: Schaden aus der Nähe", body = [[
 Ab Stufe 1: Du schlägst mit deiner Waffe zu, mit Waffe des Felsbeißers darauf. Die Guides leveln als Verstärkung: Sie nennen es die bequeme Wahl. Nimm eine langsame Zweihandwaffe. Sturmschlag ist ein Talent, frühestens 25; Waffe des Windzorns kommt mit 30 vom Lehrer. Mana ist deine Grenze: Wenn es knapp wird, hör auf zu zaubern und schlag weiter zu. Der Rat eines Guides für den Waffen-Buff: Waffe des Felsbeißers allein, Waffe der Flammenzunge in einer Gruppe, Waffe des Windzorns ab 30. In einer kleinen Gruppe kann Verstärkung mit Waffe des Felsbeißers eine Weile tanken (Waffen der Geister gibt dann mehr Bedrohung), aber es gibt keinen Spott und keine Verteidigungs-Abklingzeit.
 **Einfache Reihenfolge:**
-Bevor du anfängst: Waffen-Buff an (Block D), Blitzschlagschild (**Shift-Z**, ab 8), Totem der Verbrennung (**5**, ab 10) oder deine Totems aufstellen.
+Bevor du anfängst: Waffen-Buff an (Block D), Blitzschlagschild (**Shift-Z**, ab 8), Totem der Verbrennung (**5**, ab 10, aus einer Quest) oder deine Totems aufstellen.
 1. Pullen mit Blitzschlag (**1**). **Pullen** = einen Gegner aus der Ferne treffen, damit er zu dir kommt.
 2. Sturmschlag (**1**, ab 25), sobald er bereit ist.
 3. Blitzschlag (**1**) bei 5 Stapeln Waffe des Mahlstroms (ab 35): Dann ist er spontan und kostenlos.
