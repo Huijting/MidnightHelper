@@ -48,6 +48,13 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   `/mh pull` zegt waar en waarom. Wacht op Robs test.
 - Voor wie: N + V. Spel: F. Werk: middel (AFGELEID).
 
+### Forever: zoekbalk vindt bazen, raids en gids-items — ✅ JA · gebouwd 11 dec, wacht op Robs test
+- Rob via Sparring 11-12: *"we hebben een zoekbalk, dus ik zoek gewoon even op die naam, maar dan krijg ik helemaal niks.
+  Ik vind dat we ook de bosses en dat soort dingen allemaal moeten kunnen vinden in de zoekbalk."*
+- Gebouwd: elke baas (dungeons + raids), elke raid/dungeon van de bazengids en elk gids-item in de zoekindex; klik op
+  een baas = gids open op hem (blauw gemarkeerd, in beeld). Nog niet: dungeonquest-titels.
+- Voor wie: N + V. Spel: F. Werk: klein (AFGELEID).
+
 ### Forever: dungeonquests herkennen in "Vast bij een quest?" — ✅ JA · gebouwd 11 dec, wacht op Robs test
 - Rob via Sparring 11-12: *"Slaying the Beast en de Power of Destroy. Dat zijn toevallig Dungeon Quest. ... misschien
   dat we dat kunnen checken en dat ook erbij kunnen vermelden, in plaats van MH weet geen plek voor deze quest."*

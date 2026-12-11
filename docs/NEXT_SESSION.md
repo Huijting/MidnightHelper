@@ -35,6 +35,16 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    FSTUCK_NORM_FMT (mediaan van ALLE quests binnen ±2 levels, dus incl. de quest zelf; het label per quest blijft
    "de andere" — kan bij 3-4 quests een fractie verschillen, bewust) of FSTUCK_NORM_NONE_FMT (te weinig). Geen XP in
    het hele log (bv. level 60) = geen regel. Scroll begint op -96 i.p.v. -70. 7 talen van mij (XP-woord per pack).
+   ✅ Rob testte 1-3 (via Sparring): *"werkt keurig"*.
+   ✅ **4 zoekbalk vindt bazen.** Rob: *"ik vind dat we ook de bosses en dat soort dingen allemaal moeten kunnen vinden
+   in de zoekbalk."* ForeverDungeonGuide.lua: NIEUW `ns.ForeverGuideBosses()`, `ns.ForeverGuidePlaces()`,
+   `ns.ForeverGuideLoot()` (alles uit ns.FOREVER_DGUIDE, dus dungeons + raids; GEMETEN 266 + 21 npc-regels in de data);
+   `ns.ShowForeverDungeonGuide(map, boss)` = tweede parameter markeert hem blauw (">") en scrolt erheen (1 s lang door
+   de late refills heen); andere dungeon kiezen = markering weg. ForeverOverview SearchRows: per gidsplek een rij (raids
+   stonden er nog NIET in; dungeons wel, via het dungeonvenster), per baas (naamplaatnaam + Engelse naam als zoekwoord),
+   per gids-item (clientnaam; nog niet geladen = deze keer niet, wordt aangevraagd). Hele soort GEMETEN in de gids-tekst:
+   dungeon/raid, baas, items, info-regels en tips; info/tips zijn zinnen, geen namen → bewust niet in de index.
+   Wat de zoekbalk nog niet vindt (andere vensters): dungeonquest-titels (dungeonquest-venster). Niet gebouwd.
 
 ⏱️ **KLUS 2 "IK HEB 30 MINUTEN" GEBOUWD (Bouwchat 11-12 (4)).** Nieuw `Modules/ForeverTime.lua` (alleen Camelot.toc
    → HERSTART). Venster op aanvraag: overzicht → Tools "I have some time" (FTIME_TOOL_NAME) of `/mh time [N]`

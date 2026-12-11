@@ -5574,6 +5574,45 @@ local function SearchRows()
 		end
 	end
 
+	-- Boss guide (11 Dec 2026, Rob via Sparring 11-12: "we hebben een zoekbalk, dus ik zoek gewoon even op die naam, maar
+	-- dan krijg ik helemaal niks. Ik vind dat we ook de bosses en dat soort dingen allemaal moeten kunnen vinden in de
+	-- zoekbalk."): every dungeon and raid with a guide page, and every boss in it (the name on his name plate in your
+	-- language, plus the English name as a search word). A boss hit opens the guide on him, marked and scrolled to.
+	if ns.ShowForeverDungeonGuide then
+		local guideWord = ns:L("FDG_TITLE")
+		local raidWord = ns:L("FDG_RAIDS_HEAD")
+		if ns.ForeverGuidePlaces then
+			local okG, list = pcall(ns.ForeverGuidePlaces)
+			for _, p in ipairs(okG and type(list) == "table" and list or {}) do
+				local map = p.map
+				row(p.name, "boss bosses guide encounter " .. (p.raid and "raid " or "dungeon instance ") .. (p.english or ""),
+					function()
+						ns.ShowForeverDungeonGuide(map)
+					end, "content", (p.raid and (raidWord .. " · ") or "") .. guideWord, p.raid and "raid" or "dungeon")
+			end
+		end
+		if ns.ForeverGuideBosses then
+			local okB, list = pcall(ns.ForeverGuideBosses)
+			for _, b in ipairs(okB and type(list) == "table" and list or {}) do
+				local map, boss = b.map, b.boss
+				row(b.name, "boss guide encounter " .. (b.raid and "raid " or "dungeon ") .. (b.english or "") .. " "
+					.. (b.place or ""), function()
+					ns.ShowForeverDungeonGuide(map, boss)
+				end, "content", (b.place or "") .. " · " .. guideWord, "boss")
+			end
+		end
+		-- The guide's items worth knowing (same "whole kind" round): an item hit opens that dungeon's page.
+		if ns.ForeverGuideLoot then
+			local okL, list = pcall(ns.ForeverGuideLoot)
+			for _, l in ipairs(okL and type(list) == "table" and list or {}) do
+				local map = l.map
+				row(l.name, "item loot drop gear guide " .. (l.place or ""), function()
+					ns.ShowForeverDungeonGuide(map)
+				end, "content", (l.place or "") .. " · " .. guideWord, "item")
+			end
+		end
+	end
+
 	-- Macros (Keys & macros).
 	if ns.ForeverMacroViews then
 		local okM, list = pcall(ns.ForeverMacroViews)

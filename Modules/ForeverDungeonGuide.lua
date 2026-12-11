@@ -39,6 +39,10 @@ local W, H, LEFT_W = 660, 470, 170 -- 660 (was 640): room for the list's scroll 
 local win
 local selected -- instance map id
 local targetNpc -- npc id of your target, when it is a boss of this guide
+-- 11 Dec 2026 (Rob: "ik vind dat we ook de bosses ... allemaal moeten kunnen vinden in de zoekbalk"): the boss a search
+-- hit opened the guide on (its data table), marked in blue and scrolled into view; focusUntil = keep scrolling to him
+-- through the window's late refills.
+local focusBoss, focusMap, focusUntil = nil, nil, 0
 
 local function Data()
 	return ns.FOREVER_DGUIDE or {}
@@ -325,6 +329,8 @@ function ns.ForeverDungeonGuideText(map, split)
 		end
 		if here then
 			head = "|cff66ff66> " .. head .. "  " .. ns:L("FDG_TARGET") .. "|r"
+		elseif b == focusBoss then
+			head = "|cff66ccff> " .. head .. "|r" -- the boss a search hit opened the guide on
 		else
 			head = "|cffdbb56b" .. head .. "|r"
 		end
@@ -696,6 +702,10 @@ Fill = function()
 		local here = ns.ForeverCurrentDungeonMap and ns.ForeverCurrentDungeonMap()
 		selected = (here and Data()[here] and here) or (order[1] and order[1].map)
 	end
+	if focusBoss and focusMap ~= selected then
+		focusBoss, focusMap = nil, nil -- another dungeon was chosen: the search mark is done
+	end
+	local focusY
 	for i, b in ipairs(f.btns) do
 		b:SetEnabled(b.map ~= selected)
 		-- Opened on a dungeon further down (its row's button, or you are inside it): scroll the list so it shows. Only
@@ -760,6 +770,9 @@ Fill = function()
 			fs:SetText(blk.text)
 			fs:Show()
 			local h = math.max(12, fs:GetStringHeight() or 12)
+			if focusBoss and blk.boss == focusBoss then
+				focusY = y
+			end
 			local hot = f.blockHot[i]
 			if blk.boss and blk.boss.npc then
 				if not hot then
@@ -828,6 +841,10 @@ Fill = function()
 		f.lootRows[i]:Hide()
 	end
 	f.child:SetHeight(math.max(10, y + 10))
+	if focusY and GetTime and GetTime() < focusUntil then
+		local range = f.scroll:GetVerticalScrollRange() or 0
+		f.scroll:SetVerticalScroll(math.max(0, math.min(focusY - 6, range)))
+	end
 	-- New text strings this fill (another dungeon, more blocks or loot rows): give them the Forever skin font now and lay
 	-- out once more, so heights are measured in the font that is drawn (Rob's screenshot, 19 Nov 2026: long loot lines on
 	-- two rows). The skin skips strings it already did; the flag stops a loop.
@@ -867,11 +884,59 @@ function ns.ForeverDungeonGuideRefresh()
 	end
 end
 
---- Open the guide, on `map` when given (a dungeon row's button), else on where you are.
-function ns.ShowForeverDungeonGuide(map)
+--- Every boss of the guide (dungeons and raids), for the search bar (ForeverOverview.lua SearchRows).
+--- @return { { name, map, place = the dungeon/raid name, raid = true|nil, boss = the data table } }
+function ns.ForeverGuideBosses()
+	local out = {}
+	for _, d in ipairs((Order())) do
+		local g = Data()[d.map]
+		local place = DungeonName(d)
+		for _, b in ipairs(g and g.bosses or {}) do
+			local name = BossName(b)
+			if type(name) == "string" and name ~= "" then
+				out[#out + 1] = { name = name, map = d.map, place = place, raid = g.raid and true or nil, boss = b,
+					english = b.name }
+			end
+		end
+	end
+	return out
+end
+
+--- The items the guide names (its "worth knowing" list), by the client's item name; an item whose name the client has
+--- not loaded yet is asked for and left out this time. @return { { name, map, place, item } }
+function ns.ForeverGuideLoot()
+	local out = {}
+	for _, d in ipairs((Order())) do
+		local g = Data()[d.map]
+		local place = DungeonName(d)
+		for _, l in ipairs(g and g.loot or {}) do
+			local name = l.item and ItemName(l.item)
+			if name then
+				out[#out + 1] = { name = name, map = d.map, place = place, item = l.item }
+			end
+		end
+	end
+	return out
+end
+
+--- Every dungeon and raid that has a guide page: { name, map, raid }.
+function ns.ForeverGuidePlaces()
+	local out = {}
+	for _, d in ipairs((Order())) do
+		out[#out + 1] = { name = DungeonName(d), map = d.map, raid = Data()[d.map].raid and true or nil, english = d.name }
+	end
+	return out
+end
+
+--- Open the guide, on `map` when given (a dungeon row's button), else on where you are. `boss` (a table from
+--- ns.ForeverGuideBosses) = mark him and scroll to him (a search hit, 11 Dec 2026).
+function ns.ShowForeverDungeonGuide(map, boss)
 	local f = Build()
 	if map and Data()[map] then
 		selected = map
+		if boss then
+			focusBoss, focusMap, focusUntil = boss, map, (GetTime and GetTime() or 0) + 1
+		end
 	end
 	if f:IsShown() and not map then
 		f:Hide()

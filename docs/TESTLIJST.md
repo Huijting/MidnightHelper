@@ -35,6 +35,18 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 11 dec (zoekbalk vindt bazen) — FOREVER (`/reload` is genoeg)
+
+Rob: *"ik vind dat we ook de bosses en dat soort dingen allemaal moeten kunnen vinden in de zoekbalk."* De zoekbalk van
+het overzicht vindt nu elke baas uit de bazengids (dungeons én raids), elke raid, en de spullen die de gids noemt.
+- [ ] **Typ een baasnaam** (bv. "Taragaman" of "Mutanus"): je ziet hem met grijs erachter "Ragefire Chasm · Boss guide".
+  Klik: de bazengids opent op die dungeon, de baas staat blauw met ">" ervoor en is in beeld gescrold.
+- [ ] **Typ een raidnaam** (bv. "Barrow Deeps" of "Onyxia's Lair"): je ziet hem met "Raids · Boss guide". Klik: de
+  gids opent op die raid. "Onyxia" zelf geeft ook de baas.
+- [ ] **Typ een item uit de gids** (een naam uit het lijstje "items worth knowing" van een dungeon): klik = de gids op
+  die dungeon.
+- [ ] **Kies in de gids een andere dungeon**: de blauwe markering is weg.
+
 ## 11 dec (waar "weinig XP" op gebaseerd is) — FOREVER (`/reload` is genoeg)
 
 Rob: *"Geen idee waar het op gebaseerd is."* Bovenaan "Vast bij een quest?" staat nu een grijze regel met de maat.
