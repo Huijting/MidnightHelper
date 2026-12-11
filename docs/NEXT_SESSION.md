@@ -32,6 +32,17 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    met contract 4; geweigerd contract → QuestieDB's reden in `why`; fout/afwezig/combat → niets gelezen, met reden.
    NIET bewezen: de echte client (debugstack-naam, laadvolgorde QuestieDB vóór MH bij het eerste lezen; MH leest pas na
    login, AFGELEID uit de code). Rob hoeft niets te testen; bij zijn volgende `/mh questiedb` hoort "via GetLibQuestieDB".
+   ✅ **Klus 3 nachtcontrole "C2 blinde vlek" AF.** Het ging om C1 (`tools/event_check.py`, "calls with a variable"; REGIE
+   tabel 5 noemde het C2). GEMETEN 11 dec, de 4 retail-regels: 1 echte (`RoleAcademy.lua:1263`, lus over een vaste lijst
+   van 4 events), 1 functie-DEFINITIE (`Core.lua:130` ns.SafeRegisterEvent), 2 `ns.SafeRegisterEvent(f, "LETTERLIJK")`
+   (HomeDashboard:1589, LayoutGrowth:224) die al gelezen werden. Forever 3 = dezelfde soort. Nu: definitie telt niet;
+   SafeRegisterEvent = "in pcall" (hij pcallt); een variabele met `for _, v in ipairs({ "A", ... }) do` tot 5 regels erboven
+   wordt uit die lijst gelezen en gecontroleerd; wat overblijft staat als `blind  bestand:regel` in de uitvoer. Uitkomst:
+   retail 0 blind + 1 lus gelezen (4 events, 0 nakijken), Forever 0 blind. Retail "distinct events" 100 → 99 en "in pcall"
+   24 → 26: de SafeRegisterEvent-events tellen nu als bewaakt (AFGELEID uit de regels, niet per event nageteld).
+   `run event_check --selftest` heeft 5 vaste voorbeeldregels (definitie, letterlijk, lus, echte variabele): OK.
+   `nightcheck_actions.py` leest alleen de kopregel en `nakijken`-regels: blijft werken (GEMETEN in de code, niet gedraaid).
+   REGIE.md niet aangeraakt (regie-ronde schrijft daar); rij "C2 blinde vlek" kan dicht.
 
 ✅ **DAGPLAN 11 DEC AF (Bouwchat 11-12 (2), stopte daarna op verzoek van Sparring; GEEN opvolger gestart).** Alle 5
    klussen gebouwd, gepusht naar main, GEEN release: ab8fab8 (pijl rustig), efeef49 (welkom terug), 46a2a06 (vast bij een

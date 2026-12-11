@@ -28,7 +28,17 @@ STALE_DAYS = 28
 SNAP = os.environ.get("MH_EVENT_SNAPSHOT") or os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                                            "blizzard_events_snapshot.json")
 LIT = re.compile(r'(pcall\(\s*)?[\w.:]*Register(?:Unit)?Event[\s(,]*(?:[\w.]+\s*,\s*)?"([A-Z][A-Z0-9_]+)"')
-VAR = re.compile(r'Register(?:Unit)?Event\(\s*[a-z_][\w.]*\s*[,)]')
+# 11 Dec 2026 (Bouwchat 11-12 (3), REGIE tabel 5 "C2 blinde vlek"): GEMETEN that day, the 4 retail "calls with a variable"
+# were 1 real one (RoleAcademy.lua: a loop over a literal list), 1 function DEFINITION (Core.lua ns.SafeRegisterEvent)
+# and 2 ns.SafeRegisterEvent(frame, "LITERAL") calls whose event LIT already reads (the variable there is the frame).
+# Now: a definition is no call; SafeRegisterEvent's event is its 2nd argument and counts as guarded (it pcalls); a
+# variable whose `for _, v in ipairs({ "A", "B" }) do` stands just above is read from that list; only what is left is
+# the blind spot, listed by file:line so it can be looked at.
+VAR = re.compile(r'([\w.:]*?)(Safe)?Register(?:Unit)?Event\(\s*([a-z_][\w.]*)\s*([,)])')
+SAFE_LIT = re.compile(r'SafeRegisterEvent\(\s*[\w.]+\s*,\s*"([A-Z][A-Z0-9_]+)"')
+DEF = re.compile(r'^\s*(?:local\s+)?function\b')
+LOOP = re.compile(r'\bfor\s+[\w_]+\s*,\s*([\w_]+)\s+in\s+i?pairs\(\s*\{([^}]*)\}\s*\)\s*do')
+LOOP_BACK = 5  # lines above the call where its loop may start
 TOP_FOREVER_ONLY = re.compile(r'^if not ns\.IS_FOREVER then\s*(?:return|\r?\n\s*return)', re.M)
 TOP_RETAIL_ONLY = re.compile(r'^if ns\.IS_FOREVER then\s*(?:return|\r?\n\s*return)', re.M)
 
@@ -60,8 +70,43 @@ def build_to_interface(build):
     return int(m.group(1)) * 10000 + int(m.group(2)) * 100 + int(m.group(3)) if m else 0
 
 
-def scan(root, files, skip_re):
-    found, guarded, blind, skipped = {}, {}, 0, []
+def scan_lines(rel, lines, found, guarded, blind_at, resolved_at):
+    for n, line in enumerate(lines, 1):
+        s = line.lstrip()
+        if s.startswith("--"):
+            continue
+        where = "%s:%d" % (rel, n)
+        safe_events = set(SAFE_LIT.findall(line))
+        for m in LIT.finditer(line):
+            ev = m.group(2)
+            if m.group(1) or ev in safe_events:  # pcall(...) or ns.SafeRegisterEvent (pcalls inside)
+                guarded.setdefault(ev, []).append(where)
+            else:
+                found.setdefault(ev, []).append(where)
+        if DEF.match(line):
+            continue  # `function ns.SafeRegisterEvent(frame, event)` is a definition, not a call
+        for m in VAR.finditer(line):
+            var = m.group(3)
+            if m.group(2):  # SafeRegisterEvent(frame, …): the variable is the frame; the event is the 2nd argument
+                rest = line[m.end():]
+                if m.group(4) == "," and re.match(r'\s*"[A-Z]', rest):
+                    continue  # a literal event, read by LIT/SAFE_LIT above
+            names = None
+            for back in range(max(0, n - 1 - LOOP_BACK), n):
+                lm = LOOP.search(lines[back])
+                if lm and lm.group(1) == var:
+                    names = re.findall(r'"([A-Z][A-Z0-9_]+)"', lm.group(2))
+            if names:
+                for ev in names:
+                    (guarded if m.group(2) else found).setdefault(ev, []).append(where)
+                resolved_at.append(where)
+            else:
+                blind_at.append(where)
+
+
+def scan(root, files, skip_re, detail=None):
+    found, guarded, skipped = {}, {}, []
+    blind_at, resolved_at = [], []
     for rel in files:
         p = os.path.join(root, rel)
         if not os.path.isfile(p):
@@ -71,14 +116,10 @@ def scan(root, files, skip_re):
         if skip_re and skip_re.search("\n".join(src.splitlines()[:60])):
             skipped.append(rel)
             continue
-        for n, line in enumerate(src.splitlines(), 1):
-            s = line.lstrip()
-            if s.startswith("--"):
-                continue
-            for m in LIT.finditer(line):
-                (guarded if m.group(1) else found).setdefault(m.group(2), []).append("%s:%d" % (rel, n))
-            blind += len(VAR.findall(line))
-    return found, guarded, blind, skipped
+        scan_lines(rel, src.splitlines(), found, guarded, blind_at, resolved_at)
+    if detail is not None:
+        detail["blind_at"], detail["resolved_at"] = blind_at, resolved_at
+    return found, guarded, len(blind_at), skipped
 
 
 def run(root, extra_src=None):
@@ -106,7 +147,8 @@ def run(root, extra_src=None):
              ("Forever", "MidnightHelper_Camelot.toc", forever_list, TOP_RETAIL_ONLY))
     for game, toc, known, skip_re in games:
         files = toc_files(root, toc)
-        found, guarded, blind, skipped = scan(root, files, skip_re)
+        detail = {}
+        found, guarded, blind, skipped = scan(root, files, skip_re, detail)
         if not known:
             lines.append("%s: NOT CHECKED — no event list for this game in the snapshot" % game)
             continue
@@ -114,7 +156,11 @@ def run(root, extra_src=None):
         gmiss = sorted(e for e in guarded if e not in known)
         total += len(miss)
         lines.append("%s (%s, %d files, %d skipped as other-game-only): %d distinct events, %d in pcall, %d calls with a "
-                     "variable (blind spot)" % (game, toc, len(files), len(skipped), len(found), len(guarded), blind))
+                     "variable (blind spot), %d read from a literal loop list" % (
+                         game, toc, len(files), len(skipped), len(found), len(guarded), blind,
+                         len(detail["resolved_at"])))
+        for w in detail["blind_at"][:10]:
+            lines.append("   blind     %s (event in a variable; not checked)" % w)
         for e in miss:
             lines.append("   nakijken  %-40s %s" % (e, ", ".join(found[e][:3])))
         for e in gmiss:
@@ -139,7 +185,22 @@ def main():
         src = 'f:RegisterEvent("LEARNED_SPELL_IN_TAB")'
         m = LIT.search(src)
         print("selftest: the scanner reads", m and m.group(2), "from", src)
-        return 0 if ok and m and m.group(2) == "LEARNED_SPELL_IN_TAB" else 1
+        # 11 Dec 2026: the variable calls. Each fixture line is what the 4 retail cases looked like that day, plus a real
+        # blind one; the expected outcome is fixed here, so a broken rule fails the selftest instead of hiding a call.
+        fx = [
+            'function ns.SafeRegisterEvent(frame, event)',                         # 1 definition: nothing
+            'ns.SafeRegisterEvent(ev, "WEEKLY_REWARDS_UPDATE")',                  # 2 literal 2nd arg: guarded
+            'for _, e in ipairs({ "ACTIONBAR_SLOT_CHANGED", "UPDATE_BINDINGS" }) do',
+            '\tev:RegisterEvent(e)',                                              # 4 loop list: found x2, resolved
+            'f:RegisterEvent(someVar)',                                           # 5 real blind spot
+        ]
+        f2, g2, b2, r2 = {}, {}, [], []
+        scan_lines("fx.lua", fx, f2, g2, b2, r2)
+        want = (sorted(f2) == ["ACTIONBAR_SLOT_CHANGED", "UPDATE_BINDINGS"] and list(g2) == ["WEEKLY_REWARDS_UPDATE"]
+                and b2 == ["fx.lua:5"] and r2 == ["fx.lua:4"])
+        print("selftest: variable calls -> found %s, guarded %s, blind %s, resolved %s: %s"
+              % (sorted(f2), sorted(g2), b2, r2, "OK" if want else "FAILED"))
+        return 0 if ok and m and m.group(2) == "LEARNED_SPELL_IN_TAB" and want else 1
     return 0
 
 
