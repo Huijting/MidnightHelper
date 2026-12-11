@@ -256,6 +256,8 @@ Modules\ForeverBlessTip.lua
 Modules\ForeverDungeons.lua
 # Boss guide step 1: bosses, what they do, a tip, a few items (Rob, 18 Nov 2026: "Ja bouw maar").
 Modules\ForeverDungeonGuideData.lua
+# Raid guide (Rob, 11 Dec 2026, via Sparring: "ja, raidgids"): the three raids in the same guide.
+Modules\ForeverRaidGuideData.lua
 Modules\ForeverDungeonGuide.lua
 # Dungeon quests: pick these up first, who gives them, Show the way (Rob, 21 Nov 2026, via sparring: "2 en 1, doe maar").
 Modules\ForeverDungeonQuestsData.lua

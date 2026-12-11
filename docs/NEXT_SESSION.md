@@ -23,6 +23,20 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    verwees naar een verhuisde kop (GEMETEN met grep). Index onderaan: 20 open-lezende secties.
    RAIDGIDS wacht nog op Robs go via Sparring.
 
+🏰 **RAIDGIDS STAP 0 GEBOUWD 11 dec (Bouwchat 11-12).** Rob via Sparring 11-12, letterlijk: *"ja, raidgids"*.
+   - Nieuw `Modules/ForeverRaidGuideData.lua` (alleen Camelot.toc, na ForeverDungeonGuideData): `ns.FOREVER_RAIDS` (map,
+     level 60, ingang zone/x/y; Barrow `guess = true`) en lege pagina's in `ns.FOREVER_DGUIDE` (raid = true, recheck).
+     Met de HAND geschreven, bron per regel in commentaar; GEEN generator (de oude dg_gen.lua is weg; afwijking van het
+     plan: voor 3 raids weegt een generator niet op; de aanname-lijst van stap 4 komt uit `/mh bosses check`).
+   - `ForeverDungeonGuide.lua`: lijst = dungeons, kopje FDG_RAIDS_HEAD, raids (rij-y in `b.top`); `LineText()` = regel
+     "KEY" of `{ "KEY", guess = true }` → oranje FDG_ASSUME ervoor (in does, tip, info, ook op het kaartje);
+     raidpagina: ingang (zone uit C_Map) + info + FDG_RAID_SOON zolang er geen bazen zijn; kop "60" i.p.v. "60-60";
+     `/mh bosses check` telt bazen en aanname-regels per raid.
+   - 4 nieuwe keys in 7 talen (en, nl + ForeverClassQuests_de/fr/es/pt/ru; Forever heeft geen itIT). Vertalingen van
+     ons. FDG_RAIDS_HEAD de/es/pt overgenomen uit DGN_WIN_PICK_RAIDS (Midnight); ruRU "Рейды" NIET gemeten (AFGELEID).
+   - Offline proef (scratch raidtest.lua, en/nl/de/ru): drie pagina's goed, Barrow "Aanname:", RFC ongewijzigd, check
+     telt 1 aanname. NIET in het spel gezien. TESTLIJST "11 dec (raidgids stap 0)". Volgende: stap 1 Onyxia.
+
 ## ▶▶▶ 10 dec (Bouwchat 10-12) — de stand
 
 🏰 **RAIDGIDS (stap 3 van "dungeons en raids") — PLAN, bouwen pas NA de tag van 5.18.5.** Rob via Sparring 10-12:

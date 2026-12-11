@@ -7119,6 +7119,11 @@ ns._mhLocales.enUS = {
 	FDG_FROM_FMT = "from %s",
 	FDG_LOOT_NOTE = "A few items from player guides and Wowhead (Forever), not the whole list, and no drop chances.",
 	FDG_HINT = "Inside a dungeon this opens on that dungeon. Target a boss: MH marks him. /mh bosses opens it.",
+	-- Raid guide (11 Dec 2026, Rob via Sparring: "ja, raidgids"; the label word is Rob's "aannames", 10 Dec).
+	FDG_ASSUME = "Assumption:",
+	FDG_RAIDS_HEAD = "Raids",
+	FDG_ENTRANCE_FMT = "Entrance: %s, %s",
+	FDG_RAID_SOON = "MH has no boss guide for this raid yet. It is coming step by step.",
 	-- 21 Nov 2026: dungeon quests (ForeverDungeonQuests.lua). FDQ_BTN_FMT: %d = quests to pick up now.
 	-- FDQ_TIP_BTN_FMT: %d now, %d in your log, %d inside, %d later in a chain, %d done, %d in all.
 	-- FDQ_ARROW_FMT: %s = the quest giver, %s = the zone, %s = the quest title.

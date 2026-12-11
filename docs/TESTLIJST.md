@@ -35,6 +35,21 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 11 dec (raidgids stap 0: de raids in de bazengids) — FOREVER (HERSTART nodig: nieuw bestand)
+
+Jouw woorden via Sparring: *"ja, raidgids"*. Eerst het fundament: de drie raids staan in de bazengids, nog zonder bazen.
+Buiten het spel getest (en, nl, de, ru). NIET in het spel gezien.
+- [ ] **Herstart het spel** (niet alleen `/reload`: er is een nieuw bestand). Typ `/mh bosses`. In de lijst links staat
+  onder de dungeons een kopje **Raids**, met daaronder Onyxia's Lair, The Barrow Deeps en Hyjal Summit (de namen zoals
+  jouw spel ze geeft).
+- [ ] **Klik op Onyxia's Lair.** Bovenaan staat "60" (niet "60-60"). Daaronder: "Ingang: Dustwallow Marsh, 52.9, 78.2" en
+  "MH heeft nog geen bazengids voor deze raid. Die komt stap voor stap."
+- [ ] **Klik op The Barrow Deeps.** Voor de ingang staat in oranje **"Aanname:"** ("Aanname: Ingang: Mount Hyjal, 70.0,
+  62.0"). Zo ziet elke regel eruit waar we nog niet zeker van zijn.
+- [ ] **Typ `/mh bosses check`.** Je ziet per raid een regel, bijvoorbeeld "raid The Barrow Deeps (map 3052): in the
+  guide, 0 boss(es), 1 assumption line(s)", en onderaan "raids: 1 assumption line(s) in total".
+- [ ] **De dungeons doen het nog:** klik een dungeon aan (bijvoorbeeld Ragefire Chasm); de bazen staan er zoals altijd.
+
 ## 10 dec (BugSack-fout na /reload) — FOREVER (`/reload` is genoeg)
 
 Jouw BugSack: *"9x [ADDON_ACTION_FORBIDDEN] AddOn 'MidnightHelper' tried to call the protected function 'UNKNOWN()'"*

@@ -61,7 +61,86 @@ local function Order()
 			end
 		end
 	end
+	-- The raids after the dungeons (raid guide step 0, 11 Dec 2026): ns.FOREVER_RAIDS, rows with raid = true; the list
+	-- puts a header "Raids" above the first one.
+	for _, d in ipairs(ns.FOREVER_RAIDS or {}) do
+		if Data()[d.map] and not seen[d.map] then
+			seen[d.map] = true
+			out[#out + 1] = d
+			range[d.map] = { min = d.min or 0, max = d.max or 0 }
+		end
+	end
 	return out, range
+end
+
+-- One text line: "KEY", or { "KEY", guess = true } -> "Assumption: ..." (raid guide, 11 Dec 2026; Rob, 10 Dec: unsure
+-- may go in, but say it is an assumption).
+local GUESS_COLOR = "|cffff9933"
+local function LineText(x)
+	if type(x) == "table" then
+		local t = ns:L(x[1])
+		if x.guess then
+			return GUESS_COLOR .. ns:L("FDG_ASSUME") .. "|r " .. t
+		end
+		return t
+	end
+	return ns:L(x)
+end
+
+-- The raid's entrance: zone name from the client (C_Map), the coordinates from ns.FOREVER_RAIDS.
+local function RaidRow(map)
+	for _, d in ipairs(ns.FOREVER_RAIDS or {}) do
+		if d.map == map then
+			return d
+		end
+	end
+	return nil
+end
+
+local function EntranceLine(d)
+	if not (d and d.zone and d.x and d.y) then
+		return nil
+	end
+	local zone = "#" .. tostring(d.zone)
+	if C_Map and C_Map.GetMapInfo then
+		local ok, info = pcall(C_Map.GetMapInfo, d.zone)
+		if ok and info and type(info.name) == "string" and info.name ~= "" then
+			zone = info.name
+		end
+	end
+	local line = ns:L("FDG_ENTRANCE_FMT"):format(zone, ("%.1f, %.1f"):format(d.x, d.y))
+	if d.guess then
+		line = GUESS_COLOR .. ns:L("FDG_ASSUME") .. "|r " .. line
+	end
+	return line
+end
+
+--- How many lines of this guide page carry "Assumption:" (entrance, info, does, tip). For /mh bosses check.
+local function CountGuesses(map)
+	local g = Data()[map]
+	if not g then
+		return 0
+	end
+	local n = 0
+	local function one(x)
+		if type(x) == "table" and x.guess then
+			n = n + 1
+		end
+	end
+	local d = RaidRow(map)
+	if d and d.guess then
+		n = n + 1
+	end
+	for _, x in ipairs(g.info or {}) do
+		one(x)
+	end
+	for _, b in ipairs(g.bosses or {}) do
+		for _, x in ipairs(b.does or {}) do
+			one(x)
+		end
+		one(b.tip)
+	end
+	return n
 end
 
 local function DungeonName(d)
@@ -185,6 +264,22 @@ function ns.ForeverDungeonGuideText(map, split)
 		parts[#parts + 1] = "|cffeeb055" .. ns:L("FDG_RECHECK") .. "|r"
 		parts[#parts + 1] = " "
 	end
+	-- A raid (11 Dec 2026): where the entrance is, the lines about the raid itself (how to get in), and a note while
+	-- MH has no bosses for it yet.
+	if g.raid then
+		local ent = EntranceLine(RaidRow(map))
+		if ent then
+			parts[#parts + 1] = ent
+		end
+		for _, x in ipairs(g.info or {}) do
+			parts[#parts + 1] = LineText(x)
+		end
+		if #(g.bosses or {}) == 0 then
+			parts[#parts + 1] = " "
+			parts[#parts + 1] = "|cff9d9d9d" .. ns:L("FDG_RAID_SOON") .. "|r"
+		end
+		parts[#parts + 1] = " "
+	end
 	-- 1 Dec 2026 (Polestar idea 4, Rob via Sparring 01-12: "4 en 1+2 ja"; the idea only): your quests for this dungeon,
 	-- from your quest log, with the objectives and how far you are (the client's own text, so its language). Nothing in
 	-- your log for this dungeon = no block. Which boss drops a quest item is step 2 (needs data of our own).
@@ -222,10 +317,10 @@ function ns.ForeverDungeonGuideText(map, split)
 		parts[#parts + 1] = head
 		headAt[#parts] = b
 		for _, k in ipairs(b.does or {}) do
-			parts[#parts + 1] = "   " .. ns:L(k)
+			parts[#parts + 1] = "   " .. LineText(k)
 		end
 		if b.tip then
-			parts[#parts + 1] = "   |cffeeb055" .. ns:L("FDG_TIP") .. "|r " .. ns:L(b.tip)
+			parts[#parts + 1] = "   |cffeeb055" .. ns:L("FDG_TIP") .. "|r " .. LineText(b.tip)
 		end
 		if b.one then
 			parts[#parts + 1] = "   |cff9d9d9d" .. ns:L("FDG_ONE_SOURCE") .. "|r"
@@ -508,13 +603,22 @@ local function Build()
 	list:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 18, 40)
 	list:SetWidth(LEFT_W)
 	local listChild = CreateFrame("Frame", nil, list)
-	listChild:SetSize(LEFT_W, math.max(10, #order * 28))
 	list:SetScrollChild(listChild)
 	f.list = list
+	-- y of each row; the raids (11 Dec 2026) get a header "Raids" of one row above the first one.
+	local y = 0
 	for i, d in ipairs(order) do
+		if d.raid and not f.raidHead then
+			f.raidHead = listChild:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+			f.raidHead:SetPoint("TOPLEFT", 4, -(y + 6))
+			f.raidHead:SetText(ns:L("FDG_RAIDS_HEAD"))
+			y = y + 28
+		end
 		local b = CreateFrame("Button", nil, listChild, "UIPanelButtonTemplate")
 		b:SetSize(LEFT_W - 4, 24)
-		b:SetPoint("TOPLEFT", 0, -(i - 1) * 28)
+		b:SetPoint("TOPLEFT", 0, -y)
+		b.top = y
+		y = y + 28
 		b.map = d.map
 		b:SetText(DungeonName(d))
 		-- Long names: FitLabel (after the Forever skin, which sets its own larger font on every button), see below.
@@ -524,6 +628,8 @@ local function Build()
 		end)
 		f.btns[i] = b
 	end
+	listChild:SetSize(LEFT_W, math.max(10, y))
+	f.listH = y
 	local rx = 18 + LEFT_W + 34 -- 20 px more since 18 Nov: the list's scroll bar sits to the right of the list
 	f.head = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
 	f.head:SetPoint("TOPLEFT", rx, -52)
@@ -582,9 +688,9 @@ Fill = function()
 		-- when the choice changed (Fable C2: every item/target event refills, and would pull the list back while you
 		-- scroll); marked done only once the scroll range is known (keeps the second Fill at first opening useful).
 		if b.map == selected and f.list and f.scrolledFor ~= selected then
-			local top, view = (i - 1) * 28, f.list:GetHeight() or 0
+			local top, view = b.top or (i - 1) * 28, f.list:GetHeight() or 0
 			local range = f.list:GetVerticalScrollRange() or 0
-			if view > 0 and (range > 0 or #f.btns * 28 <= view) then
+			if view > 0 and (range > 0 or (f.listH or #f.btns * 28) <= view) then
 				local cur = f.list:GetVerticalScroll() or 0
 				if top < cur or top + 28 > cur + view then
 					f.list:SetVerticalScroll(math.max(0, math.min(top, range)))
@@ -601,8 +707,9 @@ Fill = function()
 		end
 	end
 	local r = d and range[d.map]
-	f.head:SetText(d and ("%s  |cff9d9d9d%d-%d|r"):format(DungeonName(d), r and r.min or d.min or 0, r and r.max or d.max or 0)
-		or "")
+	local lo, hi = d and (r and r.min or d.min) or 0, d and (r and r.max or d.max) or 0
+	-- One level (the raids: 60) shows once, not "60-60" (11 Dec 2026).
+	f.head:SetText(d and ("%s  |cff9d9d9d%s|r"):format(DungeonName(d), lo == hi and tostring(lo) or (lo .. "-" .. hi)) or "")
 	-- Another dungeon: its text starts at the top (Fable C3; it kept the old scroll position).
 	if f.shownMap ~= selected then
 		f.shownMap = selected
@@ -828,10 +935,10 @@ end
 local function BossLines(b)
 	local out = {}
 	for _, k in ipairs(b.does or {}) do
-		out[#out + 1] = ns:L(k)
+		out[#out + 1] = LineText(k)
 	end
 	if b.tip then
-		out[#out + 1] = "|cffeeb055" .. ns:L("FDG_TIP") .. "|r " .. ns:L(b.tip)
+		out[#out + 1] = "|cffeeb055" .. ns:L("FDG_TIP") .. "|r " .. LineText(b.tip)
 	end
 	if b.one then
 		out[#out + 1] = "|cff9d9d9d" .. ns:L("FDG_ONE_SOURCE") .. "|r"
@@ -995,6 +1102,16 @@ function ns.ForeverDungeonGuideSlash(arg)
 		print(P .. ("boss guide: %d dungeons, %d bosses, %d items; you are in map %s; target npc %s"):format(#Order(), nB,
 			nL, tostring(ns.ForeverCurrentDungeonMap and ns.ForeverCurrentDungeonMap()), tostring(NpcOf("target"))))
 		print(("  small boss card: %s; last decision: %s"):format(ns.IsForeverBossCardOn() and "on" or "off", cardWhy))
+		-- Raids (11 Dec 2026): bosses per raid and how many lines say "Assumption:" (the review list of ~17 Dec).
+		local nG = 0
+		for _, d in ipairs(ns.FOREVER_RAIDS or {}) do
+			local g = Data()[d.map]
+			local c = CountGuesses(d.map)
+			nG = nG + c
+			print(("  raid %s (map %d): %s, %d boss(es), %d assumption line(s)"):format(d.name, d.map,
+				g and "in the guide" or "NOT in the guide", g and #(g.bosses or {}) or 0, c))
+		end
+		print(("  raids: %d assumption line(s) in total"):format(nG))
 		-- List labels (19 Nov 2026): every name wider than its button, what MH measured and the size it chose.
 		if win and win.btns then
 			local wide = 0

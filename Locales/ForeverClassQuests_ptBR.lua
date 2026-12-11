@@ -1540,6 +1540,10 @@ for k, v in pairs({
 	FDG_FROM_FMT = "de %s",
 	FDG_LOOT_NOTE = "Alguns itens de guias de jogadores e do Wowhead (Forever), não a lista toda, e sem chances de saque.",
 	FDG_HINT = "Dentro de uma masmorra, abre nessa masmorra. Selecione um chefe como alvo: o MH o marca. /mh bosses abre.",
+	FDG_ASSUME = "Suposição:",
+	FDG_RAIDS_HEAD = "Raides",
+	FDG_ENTRANCE_FMT = "Entrada: %s, %s",
+	FDG_RAID_SOON = "O MH ainda não tem guia de chefes para esta raide. Ele vem passo a passo.",
 	-- 21 Nov 2026: dungeon quests (ForeverDungeonQuests.lua), FDQ_* (mh-writer, not reviewed by a native speaker).
 	FDQ_BTN_FMT = "Missões %d",
 	FDQ_TITLE_FMT = "Missões de %s",

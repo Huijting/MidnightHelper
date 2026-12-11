@@ -842,6 +842,10 @@ for k, v in pairs({
 	FDG_FROM_FMT = "от: %s",
 	FDG_LOOT_NOTE = "Несколько предметов из руководств игроков и Wowhead (Forever), не весь список и без шансов выпадения.",
 	FDG_HINT = "В подземелье открывается на этом подземелье. Возьмите босса в цель: MH его отметит. /mh bosses открывает это окно.",
+	FDG_ASSUME = "Предположение:",
+	FDG_RAIDS_HEAD = "Рейды",
+	FDG_ENTRANCE_FMT = "Вход: %s, %s",
+	FDG_RAID_SOON = "У MH пока нет руководства по боссам для этого рейда. Оно появится шаг за шагом.",
 	-- 21 Nov 2026: dungeon quests (ForeverDungeonQuests.lua), FDQ_* (mh-writer, not reviewed by a native speaker).
 	FDQ_BTN_FMT = "Задания %d",
 	FDQ_TITLE_FMT = "Задания: %s",

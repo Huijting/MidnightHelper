@@ -828,6 +828,10 @@ for k, v in pairs({
 	FDG_FROM_FMT = "de %s",
 	FDG_LOOT_NOTE = "Quelques objets tirés de guides de joueurs et de Wowhead (Forever), pas toute la liste, et sans chances de butin.",
 	FDG_HINT = "Dans un donjon, cela s'ouvre sur ce donjon. Cible un boss : MH le marque. /mh bosses l'ouvre.",
+	FDG_ASSUME = "Hypothèse :",
+	FDG_RAIDS_HEAD = "Raids",
+	FDG_ENTRANCE_FMT = "Entrée : %s, %s",
+	FDG_RAID_SOON = "MH n'a pas encore de guide des boss pour ce raid. Il arrive étape par étape.",
 	-- 21 Nov 2026: dungeon quests (ForeverDungeonQuests.lua), FDQ_* (mh-writer, not reviewed by a native speaker).
 	FDQ_BTN_FMT = "Quêtes %d",
 	FDQ_TITLE_FMT = "Quêtes pour %s",
