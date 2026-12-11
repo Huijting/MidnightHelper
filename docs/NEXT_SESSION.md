@@ -17,6 +17,15 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 11 dec (Bouwchat 11-12) — de stand
 
+🌙 **AVONDRONDE BOUWCHAT 11-12 (5)** (Sparring 11-12, Rob test live in Forever). Vijf klussen, volgorde 1-5:
+   1 pull-lampje op het monster, 2 dungeonquests in "Vast bij een quest?", 3 low-XP-maat bovenaan, 4 zoekbalk vindt
+   bazen, 5 richting uit talenten. Per klus commit + push + seintje Sparring. Geen release.
+   ✅ **1 pull-lampje op de nameplate.** Rob: *"die hangt midden in mijn scherm, terwijl ik hem eigenlijk dan liever
+   bovenop mijn target heb."* `ForeverPull.lua` Place(): 1) `C_NamePlate.GetNamePlateForUnit("target")` zichtbaar →
+   BOTTOM op plate TOP; 2) TargetFrame zichtbaar; 3) midden. Reden (ook "nameplates uit") in `/mh pull` "place:".
+   NAME_PLATE_UNIT_REMOVED kijkt een frame later opnieuw. AFGELEID, niet gemeten: GetNamePlateForUnit in Forever.
+   /reload genoeg. TESTLIJST "11 dec (pull-lampje op het monster)".
+
 ⏱️ **KLUS 2 "IK HEB 30 MINUTEN" GEBOUWD (Bouwchat 11-12 (4)).** Nieuw `Modules/ForeverTime.lua` (alleen Camelot.toc
    → HERSTART). Venster op aanvraag: overzicht → Tools "I have some time" (FTIME_TOOL_NAME) of `/mh time [N]`
    (Core: Forever-route vóór de retail-TimePlan; TimePlan.lua staat niet in de Forever-toc), knoppen 20/30/45/60.

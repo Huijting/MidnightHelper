@@ -1,7 +1,7 @@
 local _, ns = ...
 
 --[[
-	ForeverPull.lua — WoW Forever: a pull light next to your target frame. Green = you can take it, orange = careful,
+	ForeverPull.lua — WoW Forever: a pull light on top of your target's nameplate (else the target frame). Green = you can take it, orange = careful,
 	red = risky. Hover it for the WHY, one line per reason.
 	Rob via Sparring 11-12 (11 Dec 2026), letterlijk: "1, 2 en 7." (job 1 of Sparring's idea list: "pull-stoplicht").
 	Only the IDEA comes from Scoutkin's PullCheck (GPL-3): no code, no data. MH only asks Scoutkin, through its public
@@ -23,7 +23,7 @@ local _, ns = ...
 	Secret values (12.x): never compared; a secret level or kind = no light, and /mh pull says why.
 	/mh pull test = show it now for 20 s on your real target, also next to Scoutkin or with the switch off (the same
 	Update as in play; nothing is made up). /mh pull on|off = the switch.
-	Nameplate unit tokens, CheckInteractDistance on hostile units and TargetFrame's place on Forever are NOT measured in
+	Nameplate unit tokens, GetNamePlateForUnit("target"), CheckInteractDistance on hostile units and TargetFrame's place on Forever are NOT measured in
 	the Forever client (AFGELEID from the classic API); /mh pull prints what it found.
 ]]
 
@@ -281,16 +281,30 @@ local function Build()
 	return f
 end
 
---- Where the light sits: above the game's target frame, or a fixed spot when another addon hides that frame.
+--- Where the light sits. Rob, 11 Dec 2026, letterlijk: "die hangt midden in mijn scherm, terwijl ik hem eigenlijk dan
+--- liever bovenop mijn target heb." So: 1) on top of your target's nameplate (it walks along with the monster, so you
+--- see WHICH one you judge); 2) no nameplate showing -> above the game's target frame; 3) only then a fixed spot.
+--- The plate moves by itself; NAME_PLATE_UNIT_ADDED/REMOVED re-place it (a recycled plate never keeps the lamp).
 local function Place(f)
 	f:ClearAllPoints()
+	local plate = C_NamePlate and C_NamePlate.GetNamePlateForUnit and Safe(C_NamePlate.GetNamePlateForUnit, "target")
+	if type(plate) == "table" and plate.IsVisible and plate:IsVisible()
+		and pcall(f.SetPoint, f, "BOTTOM", plate, "TOP", -8, 2) then
+		return "on top of your target's nameplate"
+	end
+	f:ClearAllPoints()
+	local cv = GetCVar and Safe(GetCVar, "nameplateShowEnemies")
+	local noPlate = (cv ~= nil and tostring(cv) ~= "1")
+		and "your target has no nameplate: enemy nameplates are off (V, or the game's options)"
+		or "your target has no nameplate showing (too far, or behind you)"
 	local tf = rawget(_G, "TargetFrame")
 	if type(tf) == "table" and tf.IsVisible and tf:IsVisible() then
 		f:SetPoint("BOTTOMLEFT", tf, "TOPLEFT", 12, -6)
-		return "above the target frame"
+		return "above the target frame — " .. noPlate
 	end
 	f:SetPoint("CENTER", UIParent, "CENTER", 0, 180)
-	return "fixed spot above the middle of the screen (the game's target frame is hidden)"
+	return "fixed spot above the middle of the screen — " .. noPlate
+		.. ", and the game's target frame is hidden (probably by another addon)"
 end
 
 local placedAt = "not placed"
@@ -347,8 +361,12 @@ for _, e in ipairs({ "PLAYER_TARGET_CHANGED", "PLAYER_REGEN_DISABLED", "PLAYER_R
 end
 pcall(ev.RegisterUnitEvent, ev, "UNIT_HEALTH", "player")
 pcall(ev.RegisterUnitEvent, ev, "UNIT_LEVEL", "target")
-ev:SetScript("OnEvent", function()
+ev:SetScript("OnEvent", function(_, e)
 	Update()
+	-- A removed plate may still answer GetNamePlateForUnit during its own event: look again next frame.
+	if e == "NAME_PLATE_UNIT_REMOVED" and C_Timer and C_Timer.After then
+		C_Timer.After(0, Update)
+	end
 	if Safe(UnitExists, "target") then
 		StartTicker()
 	end

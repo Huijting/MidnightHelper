@@ -43,6 +43,9 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   health <60% oranje / <35% rood, mana <25% oranje. Tooltip = het waarom. Stille helpers FPULL_SW (standaard aan).
   Gaat opzij als Scoutkin's eigen pull check aan staat (gevraagd via Scoutkin's eigen schakelaar). `/mh pull`,
   `/mh pull test`.
+- 11 dec avond, Rob via Sparring: *"die hangt midden in mijn scherm, terwijl ik hem eigenlijk dan liever bovenop mijn
+  target heb."* → nu boven de nameplate van je target (C_NamePlate.GetNamePlateForUnit); anders target frame; dan midden.
+  `/mh pull` zegt waar en waarom. Wacht op Robs test.
 - Voor wie: N + V. Spel: F. Werk: middel (AFGELEID).
 
 ### Forever: "weinig XP"-label in "Stuck on a quest?" (Sparring-lijst nr. 7) — ✅ JA · gebouwd 11 dec, wacht op Robs test

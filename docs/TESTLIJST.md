@@ -35,6 +35,16 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 11 dec (pull-lampje op het monster) — FOREVER (`/reload` is genoeg)
+
+Rob: *"liever bovenop mijn target"*. Het lampje hangt nu boven de **nameplate** (het naambalkje boven het monster) van
+je target en loopt met het monster mee. Geen nameplate te zien → boven je target frame; pas dan boven het midden.
+- [ ] **Nameplates van vijanden aan (V)**, target een monster: het lampje + woord staat vlak boven zijn naambalkje.
+  Loop rond: het blijft op dat monster.
+- [ ] **Klik een ander monster aan**: het lampje springt naar dat monster.
+- [ ] **`/mh pull`**: de regel "place:" zegt "on top of your target's nameplate". Nameplates uit (V): het lampje gaat
+  naar je target frame of het midden, en "place:" zegt waarom ("enemy nameplates are off").
+
 ## 11 dec (twee fixes, avond) — FOREVER (`/reload` is genoeg)
 
 - [ ] **`/mh time`** in Forever opent nu het venster "I have 30 minutes" (zei eerst "alleen in Midnight").
