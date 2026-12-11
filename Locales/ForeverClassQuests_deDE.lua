@@ -839,6 +839,7 @@ for k, v in pairs({
 	FDG_LOOT_NOTE = "Ein paar Gegenstände aus Spielerleitfäden und Wowhead (Forever), nicht die ganze Liste und keine Dropchancen.",
 	FDG_HINT = "In einem Dungeon öffnet sich das bei diesem Dungeon. Nimm einen Boss ins Ziel: MH markiert ihn. /mh bosses öffnet es.",
 	FDG_ASSUME = "Annahme:",
+	FDG_TIP_ASSUME = "Tipp (Annahme):",
 	FDG_RAIDS_HEAD = "Schlachtzüge",
 	FDG_ENTRANCE_FMT = "Eingang: %s, %s",
 	FDG_RAID_SOON = "MH hat für diesen Schlachtzug noch keinen Bossführer. Er kommt Schritt für Schritt.",

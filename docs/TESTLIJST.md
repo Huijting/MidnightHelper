@@ -35,6 +35,12 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 11 dec (twee fixes, avond) — FOREVER (`/reload` is genoeg)
+
+- [ ] **`/mh time`** in Forever opent nu het venster "I have 30 minutes" (zei eerst "alleen in Midnight").
+- [ ] **Bazengids, Barrow Deeps baas 8:** de tip begint met één oranje label **"Tip (aanname):"** (en: "Tip
+  (assumption):"), niet meer "Tip: Aanname:".
+
 ## 11 dec ("Ik heb 30 minuten") — FOREVER (⚠️ HERSTART het spel: nieuw bestand ForeverTime.lua)
 
 Rob koos "2". Een venster dat uit je questlog kiest wat in 20, 30, 45 of 60 minuten past, in een handige volgorde, en

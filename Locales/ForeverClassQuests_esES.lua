@@ -1587,6 +1587,7 @@ for k, v in pairs({
 	FDG_LOOT_NOTE = "Algunos objetos de guías de jugadores y de Wowhead (Forever), no la lista completa y sin probabilidades de botín.",
 	FDG_HINT = "Dentro de una mazmorra se abre en esa mazmorra. Pon a un jefe como objetivo: MH lo marca. /mh bosses lo abre.",
 	FDG_ASSUME = "Suposición:",
+	FDG_TIP_ASSUME = "Consejo (suposición):",
 	FDG_RAIDS_HEAD = "Bandas",
 	FDG_ENTRANCE_FMT = "Entrada: %s, %s",
 	FDG_RAID_SOON = "MH aún no tiene guía de jefes para esta banda. Llegará paso a paso.",

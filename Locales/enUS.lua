@@ -7121,6 +7121,7 @@ ns._mhLocales.enUS = {
 	FDG_HINT = "Inside a dungeon this opens on that dungeon. Target a boss: MH marks him. /mh bosses opens it.",
 	-- Raid guide (11 Dec 2026, Rob via Sparring: "ja, raidgids"; the label word is Rob's "aannames", 10 Dec).
 	FDG_ASSUME = "Assumption:",
+	FDG_TIP_ASSUME = "Tip (assumption):",
 	FDG_RAIDS_HEAD = "Raids",
 	FDG_ENTRANCE_FMT = "Entrance: %s, %s",
 	FDG_RAID_SOON = "MH has no boss guide for this raid yet. It is coming step by step.",

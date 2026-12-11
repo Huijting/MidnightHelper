@@ -87,6 +87,15 @@ local function LineText(x)
 	return ns:L(x)
 end
 
+-- The tip line. A tip that is an assumption gets ONE label "Tip (assumption):" in the assumption colour, not
+-- "Tip: Assumption:" (Rob saw both labels at Barrow Deeps boss 8; via Sparring 11-12, letterlijk: "Ja, doe maar.").
+local function TipLine(tip)
+	if type(tip) == "table" and tip.guess then
+		return GUESS_COLOR .. ns:L("FDG_TIP_ASSUME") .. "|r " .. ns:L(tip[1])
+	end
+	return "|cffeeb055" .. ns:L("FDG_TIP") .. "|r " .. LineText(tip)
+end
+
 -- The raid's entrance: zone name from the client (C_Map), the coordinates from ns.FOREVER_RAIDS.
 local function RaidRow(map)
 	for _, d in ipairs(ns.FOREVER_RAIDS or {}) do
@@ -325,7 +334,7 @@ function ns.ForeverDungeonGuideText(map, split)
 			parts[#parts + 1] = "   " .. LineText(k)
 		end
 		if b.tip then
-			parts[#parts + 1] = "   |cffeeb055" .. ns:L("FDG_TIP") .. "|r " .. LineText(b.tip)
+			parts[#parts + 1] = "   " .. TipLine(b.tip)
 		end
 		if b.one then
 			parts[#parts + 1] = "   |cff9d9d9d" .. ns:L("FDG_ONE_SOURCE") .. "|r"
@@ -943,7 +952,7 @@ local function BossLines(b)
 		out[#out + 1] = LineText(k)
 	end
 	if b.tip then
-		out[#out + 1] = "|cffeeb055" .. ns:L("FDG_TIP") .. "|r " .. LineText(b.tip)
+		out[#out + 1] = TipLine(b.tip)
 	end
 	if b.one then
 		out[#out + 1] = "|cff9d9d9d" .. ns:L("FDG_ONE_SOURCE") .. "|r"

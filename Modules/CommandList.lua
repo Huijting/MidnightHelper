@@ -417,16 +417,25 @@ for _, group in ipairs(ns.MH_COMMANDS) do
 	end
 end
 
+--- 11 Dec 2026 (Rob in Forever: /mh time said "only in Midnight"): words whose Midnight version is listed above but that
+--- ALSO have a Forever version of their own. In Forever they are not blocked when that handler is loaded; the listing
+--- keeps the Midnight line (its text is about Midnight). Measured with scratch midonly.py: only "time" (ForeverTime.lua).
+local FOREVER_VERSION = { time = "ForeverTimeSlash" }
+
 --- True when `msg` (what came after /mh) is one of those commands or starts with one ("crests save", "ach 123").
 function ns.IsMidnightOnlyCommand(msg)
 	local m = (msg or ""):lower()
 	if m == "" then
 		return false
 	end
+	local first = m:match("^(%S+)")
+	local fv = first and FOREVER_VERSION[first]
+	if fv and ns[fv] then
+		return false
+	end
 	if midnightOnlySet[m] then
 		return true
 	end
-	local first = m:match("^(%S+)")
 	return first ~= nil and midnightOnlySet[first] == true
 end
 

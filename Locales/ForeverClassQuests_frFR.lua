@@ -829,6 +829,7 @@ for k, v in pairs({
 	FDG_LOOT_NOTE = "Quelques objets tirés de guides de joueurs et de Wowhead (Forever), pas toute la liste, et sans chances de butin.",
 	FDG_HINT = "Dans un donjon, cela s'ouvre sur ce donjon. Cible un boss : MH le marque. /mh bosses l'ouvre.",
 	FDG_ASSUME = "Hypothèse :",
+	FDG_TIP_ASSUME = "Conseil (hypothèse) :",
 	FDG_RAIDS_HEAD = "Raids",
 	FDG_ENTRANCE_FMT = "Entrée : %s, %s",
 	FDG_RAID_SOON = "MH n'a pas encore de guide des boss pour ce raid. Il arrive étape par étape.",

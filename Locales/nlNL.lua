@@ -6808,6 +6808,7 @@ ns._mhLocales.nlNL = {
 	FDG_LOOT_NOTE = "Een paar items uit spelersgidsen en Wowhead (Forever), niet de hele lijst, en geen dropkansen.",
 	FDG_HINT = "In een dungeon opent dit op die dungeon. Target een baas: MH markeert hem. /mh bosses opent het.",
 	FDG_ASSUME = "Aanname:",
+	FDG_TIP_ASSUME = "Tip (aanname):",
 	FDG_RAIDS_HEAD = "Raids",
 	FDG_ENTRANCE_FMT = "Ingang: %s, %s",
 	FDG_RAID_SOON = "MH heeft nog geen bazengids voor deze raid. Die komt stap voor stap.",

@@ -38,6 +38,14 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    "descansado", "posada", "Desconéctate"; "PE de descanso" komt niet voor (positieve controle: "descans" gaf 30
    treffers). Gelijk aan esES → geen esMX-regel nodig. Open, niet gemeten: frFR "boss hors instance" vs "Boss mondial"
    en ptBR "chefe mundial" vs "Chefe de mundo" in FPULL_R_BOSS (mh-writer koos, niet tegen de client gelegd).
+   🔧 **Twee fixes 's avonds (Sparring 11-12, Rob testte in Forever):** (1) `/mh time` in Forever gaf "alleen in
+   Midnight": "time" staat in MIDNIGHT_ONLY (CommandList.lua) en dat blok gaat vóór Core's Forever-route. Nu
+   FOREVER_VERSION = { time = "ForeverTimeSlash" }: in Forever niet geblokt als die handler bestaat; Midnight ongewijzigd.
+   Hele soort GEMETEN (scratch midonly.py, positieve controle "time" gevonden): van de 63 woorden had alleen "time" een
+   Forever-handler; codex/news/folio waren ruis (nagelezen in Core.lua); threat/pull/stuck/welcome/gather/direction staan
+   niet in de lijst. (2) Bazengids "Tip: Aanname:" → één label FDG_TIP_ASSUME "Tip (aanname):" in GUESS_COLOR, 7 talen
+   (uit de eigen FDG_TIP + FDG_ASSUME-woorden van elk pack); Rob via Sparring, letterlijk: *"Ja, doe maar."*
+   TipLine() in ForeverDungeonGuide.lua, beide tip-plekken. /reload genoeg.
    🛑 **Bouwchat 11-12 (4) stopte hierna op verzoek van Sparring (geen opvolger nodig vandaag).**
 
 🚦 **KLUS 1 PULL-STOPLICHT GEBOUWD (Bouwchat 11-12 (4)).** Nieuw `Modules/ForeverPull.lua` (alleen Camelot.toc →
