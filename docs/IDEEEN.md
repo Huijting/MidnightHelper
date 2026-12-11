@@ -26,6 +26,16 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever: pull-stoplicht bij je target (Sparring-lijst nr. 1) — ✅ JA · gebouwd 11 dec, wacht op Robs test
+- Rob via Sparring 11-12, letterlijk: *"1, 2 en 7."* Idee uit Scoutkin's PullCheck (GPL): alleen het idee, geen code.
+- Gebouwd: `Modules/ForeverPull.lua` (nieuw, HERSTART). Lampje + woord (Easy/Careful/Risky) boven je target frame,
+  buiten een gevecht, bij een levend monster dat je kunt aanvallen. Regels: level (+1/+2 oranje, +3/?? rood), elite
+  (alleen rood, in groep oranje), rare oranje, world boss rood, vijanden binnen ~28 yd via nameplates (1 oranje, 2+ rood),
+  health <60% oranje / <35% rood, mana <25% oranje. Tooltip = het waarom. Stille helpers FPULL_SW (standaard aan).
+  Gaat opzij als Scoutkin's eigen pull check aan staat (gevraagd via Scoutkin's eigen schakelaar). `/mh pull`,
+  `/mh pull test`.
+- Voor wie: N + V. Spel: F. Werk: middel (AFGELEID).
+
 ### Forever: "weinig XP"-label in "Stuck on a quest?" (Sparring-lijst nr. 7) — ✅ JA · gebouwd 11 dec, wacht op Robs test
 - Rob via Sparring 11-12, letterlijk: *"1, 2 en 7."* Advies dat hij koos: label bij minder dan een kwart van een gewone
   quest op jouw level.

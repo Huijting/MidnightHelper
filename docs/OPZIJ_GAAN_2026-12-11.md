@@ -17,6 +17,7 @@ Hoe gemaakt:
 | MH-functie | Addon(s) | Wat MH doet | Waar |
 |---|---|---|---|
 | Threat-meter (Forever) | ThreatClassic2, Omen, Details_TinyThreat, **Scoutkin_Kampf (nieuw 11 dec)** | zwijgt; `/mh threat` zegt welke | ForeverThreat.lua OTHER_METERS |
+| Pull-stoplicht (Forever, nieuw 11 dec) | Scoutkin (PullCheck) | zwijgt als Scoutkin's eigen pull check aan staat (gevraagd via `Pfadfinder.ModulAn("pull_check")`, Scoutkin's eigen schakelaar; niet te lezen = aangenomen aan); `/mh pull` zegt het | ForeverPull.lua ScoutkinPull |
 | Verzamelplekken op de kaart (Forever) | GatherMate2 | tekent geen stippen (kaart + minikaart) | ForeverGatherSpots.lua 575, 720 |
 | "Train all"-knop (Forever) | TalentsForeverBook | eigen knop weg in auto-stand | ForeverTrainAll.lua 105 |
 | Gloed op verouderde ranks (Forever) | "Glowing Bars" (naam bevat glowingbars) | gloed uit, tenzij je hem toch aanzet | ForeverRanks.lua 651 |

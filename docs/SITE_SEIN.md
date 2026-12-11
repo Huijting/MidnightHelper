@@ -28,6 +28,16 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 11 dec 2026 — Forever: pull-stoplicht bij je target
+- Tag + commit:   geen tag (commit: zie git log, "Forever pull light")
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, niet in het spel getest)
+- Speler ziet:    buiten een gevecht, bij een monster als target, een klein lampje boven het target frame: groen Easy,
+                  oranje Careful, rood Risky; muis erop = waarom (level, elite/rare, vijanden dichtbij, health/mana).
+- Knoplabels:     FPULL_SW, FPULL_GREEN, FPULL_ORANGE, FPULL_RED
+- Commando's:     /mh pull, /mh pull test, /mh pull on|off
+- Spel:           Forever
+
 ## 10 dec 2026 — RELEASE 5.18.5 (Forever: upgrade-venster, pet in Do this now, beste potion op de toets)
 - Tag + commit:   v5.18.5 / d78bb47, run 48647368649 groen
 - Status:         staat op CurseForge (GEMETEN, CF-API 10 dec): 10202562 MidnightHelper-v5.18.5.zip (12.0.7-12.1.7),

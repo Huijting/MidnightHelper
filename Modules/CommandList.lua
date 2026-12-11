@@ -103,6 +103,8 @@ ns.MH_UNLISTED_ON_PURPOSE = {
 	"writs", "writs test", "writs on", "writs off",
 	-- 11 Dec 2026: the threat meter (ForeverThreat.lua, Forever only); the switch is in Quiet helpers.
 	"threat show", "threat on", "threat off",
+	-- 11 Dec 2026: the pull light (ForeverPull.lua, Forever only); the switch is in Quiet helpers.
+	"pull", "pull test", "pull on", "pull off",
 	-- 11 Dec 2026: welcome back after 2+ hours (ForeverWelcomeBack.lua, Forever only); the switch is in Quiet helpers.
 	"welcome", "welcome show", "welcome on", "welcome off",
 	-- 11 Dec 2026: stuck on a quest (ForeverStuck.lua, Forever only); players open it from the overview's Tools list.

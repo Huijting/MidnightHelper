@@ -30,6 +30,7 @@ LIST_BLOCK = re.compile(r'local SCALABLE_WINDOWS = \{(.*?)\n\}', re.S)
 EXEMPT = {
     # Own Shift+scroll (an OnMouseWheel + IsShiftKeyDown script in the file; measured 11 Nov 2026).
     "MidnightHelperMainUI": "main window: own Shift+scroll (UI.lua)",
+    "MidnightHelperForeverPull": "16 px pull light stuck to the target frame, not a window (ForeverPull.lua)",
     "MidnightHelperConsumableBoard": "own Shift+scroll (ConsumableReadyBoard.lua)",
     "MidnightHelperDelveCoach": "own Shift+scroll (DelveCoach.lua)",
     "MidnightHelperBossWindow": "own Shift+scroll (DungeonBossWindow.lua)",

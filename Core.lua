@@ -1632,6 +1632,11 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		ns.ForeverThreatSlash(msg:match("^threat%s+(.+)$"))
 		return
 	end
+	-- /mh pull [test|on|off] — WoW Forever: the pull light next to the target frame (ForeverPull.lua, 11 Dec 2026).
+	if (msg == "pull" or msg:match("^pull%s")) and ns.ForeverPullSlash then
+		ns.ForeverPullSlash(msg:match("^pull%s+(.+)$"))
+		return
+	end
 	-- /mh welcome [show|on|off] — WoW Forever: the look back after 2+ hours away (ForeverWelcomeBack.lua, 11 Dec 2026).
 	if (msg == "welcome" or msg:match("^welcome%s")) and ns.ForeverWelcomeBackSlash then
 		ns.ForeverWelcomeBackSlash(msg:match("^welcome%s+(.+)$"))

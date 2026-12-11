@@ -35,6 +35,25 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 11 dec (pull-stoplicht) — FOREVER (⚠️ HERSTART het spel: nieuw bestand ForeverPull.lua)
+
+Rob koos "1". Boven je target frame staat nu een klein lampje met een woord: groen **Easy**, oranje **Careful**, rood
+**Risky** (nl: Makkelijk / Pas op / Riskant). Alleen buiten een gevecht, bij een levend monster dat je kunt aanvallen.
+Buiten het spel getest (nep-client, 48 controles). NIET in het spel gezien.
+⚠️ **Jij hebt Scoutkin.** Staat Scoutkin's eigen pull check aan, dan blijft MH's lampje weg (netjes opzij). Typ dan eerst
+`/mh pull`: die zegt "Scoutkin's pull check is on". Test MH's lampje met **`/mh pull test`** (20 seconden), of zet
+Scoutkin's pull check uit in Scoutkin's eigen instellingen.
+- [ ] **Target een gewoon monster van jouw level**, buiten een gevecht. Boven je target frame: groen lampje + "Easy".
+  Muis erop: een lijstje met het waarom ("Level 12: your level or lower.", "No other enemies close to you.").
+- [ ] **Target een monster 1-2 levels hoger** → oranje "Careful". **3+ levels hoger of een elite** (alleen) → rood "Risky".
+- [ ] **Een monster met andere vijanden vlak bij je** (zet nameplates van vijanden aan met V): 1 erbij = oranje, 2+ = rood.
+  Staan nameplates uit, dan zegt de tooltip "Enemy nameplates are off (key V) …" en telt hij niet.
+- [ ] **Met weinig health** (onder 60%) wordt het oranje, onder 35% rood.
+- [ ] **Begin het gevecht**: het lampje gaat weg. Na het gevecht, met een nieuw target, komt het terug.
+- [ ] **Staat je target frame ergens anders** (DandersFrames)? Dan staat het lampje boven het midden van je scherm.
+  `/mh pull` zegt waar ("place: …"). Zeg het als dat niet fijn staat.
+- [ ] **Uit te zetten:** overzicht → Stille helpers → "Pull light next to your target".
+
 ## 11 dec (weinig XP-label) — FOREVER (`/reload` is genoeg; test samen met "quest-XP" hieronder)
 
 Rob koos "7". Achter "+X XP" in "Stuck on a quest?" staat nu oranje **"low XP"** (nl: "weinig XP") als een quest

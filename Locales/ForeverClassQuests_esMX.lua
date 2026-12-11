@@ -518,6 +518,9 @@ for k, v in pairs({
 	FWB_SW_DESC = "Tras 2 horas o más sin jugar con este personaje: una línea en el chat con cuánto tiempo has estado fuera, dónde estás, qué misiones están a medias o listas para entregar, tu bonificación de descansado y qué hacer ahora. La misma línea se queda 15 minutos en \"Haz esto ahora\". Nunca una ventana, y nunca en combate ni en un calabozo: entonces espera.",
 	-- 11 Dec 2026, stuck on a quest: dungeon = "calabozo" on esMX (esES "mazmorra"), same as FWB_SW_DESC above.
 	FSTUCK_SW_DESC = "Si una misión de tu registro no avanza en 20 minutos de juego, \"Haz esto ahora\" te ofrece ayuda una vez para esa misión: qué pide y el lugar más cercano al que ir. Nunca en combate, en un calabozo ni si estás muerto. Desactivado: aún puedes abrir \"¿Atascado en una misión?\" en la lista Herramientas.",
+	-- 11 Dec 2026, pull light: rare = "rara" on esMX (esES "poco común"), same as FRARE_* above (MAP_LEGEND_RARE "Rara").
+	FPULL_R_RARE = "Criatura rara: algo más fuerte que un monstruo normal.",
+	FPULL_SW_DESC = "Fuera de combate, cuando tu objetivo es un monstruo: una luz pequeña junto a tu marco de objetivo. Verde = fácil, naranja = cuidado, rojo = arriesgado. Pasa el ratón por encima para ver por qué: el nivel, élite o rara, otros enemigos cerca de ti, tu salud y tu maná. No aparece si la propia comprobación de pull de Scoutkin está activada.",
 }) do
 	es[k] = v
 end

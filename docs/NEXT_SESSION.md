@@ -17,6 +17,22 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 11 dec (Bouwchat 11-12) — de stand
 
+🚦 **KLUS 1 PULL-STOPLICHT GEBOUWD (Bouwchat 11-12 (4)).** Nieuw `Modules/ForeverPull.lua` (alleen Camelot.toc →
+   HERSTART). Lampje (ronde stip, TempPortraitAlphaMask zoals ForeverGatherSpots) + woord Easy/Careful/Risky, parent
+   UIParent, geankerd boven TargetFrame; TargetFrame verborgen → vaste plek boven het midden. Alleen buiten gevecht,
+   levend monster, aanvalbaar, geen speler, niet tapped door anderen. Regels (eigen drempels): level +1/+2 oranje,
+   +3/?? rood; worldboss rood; elite rood alleen / oranje in groep; rare oranje; vijanden via C_NamePlate +
+   UnitReaction ≤3 + CheckInteractDistance(u,4) (~28 yd), niet target/dood/speler: 1 oranje, 2+ rood; nameplates uit
+   (cvar nameplateShowEnemies) = tooltip zegt het, telt niet mee; health <60 oranje / <35 rood; mana (powertype 0) <25
+   oranje. Kleur = slechtste reden; tooltip = één regel per reden. Secret level/kind = geen lampje + reden.
+   Opzij: Scoutkin geladen → `Pfadfinder.ModulAn("pull_check")` (Scoutkin's publieke schakelaar; alleen aangeroepen, geen
+   code overgenomen); aan of onleesbaar = MH zwijgt. Rob HEEFT Scoutkin → zijn test via `/mh pull test` (20 s, slaat
+   alleen schakelaar + Scoutkin over, zelfde Update). Stille helpers FPULL_SW (ns.db.foreverPull, standaard aan),
+   `/mh pull` = beslissing + reden + plek + redenen. Teksten en + nl van mij; de/fr/es/pt/ru door mh-writer.
+   Offline proef (scratch pulltest, nep-client): 48/48 goed. AFGELEID, niet gemeten in Forever: nameplate-tokens,
+   CheckInteractDistance op vijanden, TargetFrame-plek. TESTLIJST "11 dec (pull-stoplicht)", IDEEEN, OPZIJ_GAAN deel A,
+   SITE_SEIN. Volgende: klus 2 "Ik heb 30 minuten" (let op: `/mh time` bestaat al in retail, Core.lua:1496 ShowTimePlan).
+
 🆕 **AVONDKLUSSEN 11 DEC (Bouwchat 11-12 (3)).** Rob via Sparring 11-12, letterlijk: *"1, 2 en 7."* (Sparrings
    ideeënlijst). Volgorde 7 → 1 → 2. Alles Forever, geen release; per klus TESTLIJST + IDEEEN + Notion-kaartje.
    ✅ **7 "weinig XP"-label GEBOUWD** (`ForeverStuck.lua`): oranje FSTUCK_LOW_XP achter "+X XP" als xp < ¼ van de

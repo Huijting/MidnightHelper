@@ -1436,6 +1436,11 @@ local QUIET = {
 	Q("FTHREAT_SW", "FTHREAT_SW_DESC", {
 		get = function() return ns.IsForeverThreatOn and ns.IsForeverThreatOn() end,
 		set = function(on) if ns.SetForeverThreat then ns.SetForeverThreat(on) end end }),
+	-- 11 Dec 2026 (Rob via Sparring: "1, 2 en 7."): the pull light next to the target frame (ForeverPull.lua). On by
+	-- default; out of a fight only, and quiet when Scoutkin's own pull check is on.
+	Q("FPULL_SW", "FPULL_SW_DESC", {
+		get = function() return ns.IsForeverPullOn and ns.IsForeverPullOn() end,
+		set = function(on) if ns.SetForeverPull then ns.SetForeverPull(on) end end }),
 	-- 11 Dec 2026 (day plan of Sparring 11-12): welcome back after 2+ hours away (ForeverWelcomeBack.lua). On by default;
 	-- one chat line and a tip in Do this now, never a window, never in a fight or an instance.
 	Q("FWB_SW", "FWB_SW_DESC", {
