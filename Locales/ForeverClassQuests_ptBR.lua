@@ -1744,6 +1744,16 @@ for k, v in pairs({
 	FXPRATE_MIN_FMT = "%d min",
 	FXPRATE_LT_MIN = "menos de um minuto",
 	-- 19 Nov 2026: the small boss card. Our own translation.
+	-- Threat meter, 11 Dec 2026 (our own translation).
+	FTHREAT_TITLE = "Ameaça",
+	FTHREAT_NOTARGET = "Sem alvo.",
+	FTHREAT_EMPTY = "Ninguém do seu grupo tem ameaça neste alvo ainda.",
+	FTHREAT_SECRET = "O jogo mantém os valores de ameaça em segredo aqui, então o MH não pode mostrá-los.",
+	FTHREAT_ON = "medidor de ameaça ligado. Ele aparece em grupo quando seu alvo é algo que você pode atacar.",
+	FTHREAT_OFF = "medidor de ameaça desligado.",
+	FTHREAT_SHOWN = "medidor de ameaça mostrado por 20 segundos, no seu alvo atual.",
+	FTHREAT_SW = "Medidor de ameaça em grupo",
+	FTHREAT_SW_DESC = "Em grupo, com algo que você pode atacar como alvo: uma janela pequena com uma barra por membro do grupo mostrando quanta ameaça ele tem. » marca quem o monstro está atacando. Sua barra fica vermelha a partir de 90% enquanto ele ainda não ataca você. Fica escondido se ThreatClassic2, Omen ou Details_TinyThreat estiver carregado.",
 	FDG_CARD_SW = "Cartão pequeno de chefe ao selecionar um chefe",
 	FDG_CARD_SW_DESC = "Dentro de uma masmorra: selecione um chefe como alvo e um cartão pequeno mostra o que ele faz, com uma dica. Outro alvo o esconde. O botão do cartão abre o guia de chefes inteiro.",
 	FGATHER_SW = "Meus pontos de coleta no mapa",

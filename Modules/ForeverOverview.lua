@@ -1431,6 +1431,11 @@ local QUIET = {
 	Q("FDG_CARD_SW", "FDG_CARD_SW_DESC", {
 		get = function() return ns.IsForeverBossCardOn and ns.IsForeverBossCardOn() end,
 		set = function(on) if ns.SetForeverBossCard then ns.SetForeverBossCard(on) end end }),
+	-- 11 Dec 2026 (Rob via Sparring: "nee maak hem maar"): the threat meter (ForeverThreat.lua). On by default; it only
+	-- shows in a group with an attackable target and stays quiet next to another threat meter.
+	Q("FTHREAT_SW", "FTHREAT_SW_DESC", {
+		get = function() return ns.IsForeverThreatOn and ns.IsForeverThreatOn() end,
+		set = function(on) if ns.SetForeverThreat then ns.SetForeverThreat(on) end end }),
 	-- 1 Dec 2026 (Rob via Sparring: "ja bouwen maar"): your own gathering spots on the world map (ForeverGatherSpots.lua).
 	-- OFF by default.
 	Q("FGATHER_SW", "FGATHER_SW_DESC", {

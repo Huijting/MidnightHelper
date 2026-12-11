@@ -26,7 +26,17 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Forever raidgids: Onyxia, Barrow Deeps, Hyjal Summit (stap 3 van "dungeons en raids", 10 dec) — ✅ JA, bouwen NA de tag van 5.18.5 · onderzoek A+B klaar
+### Forever threat-meter, zoals Scoutkin (11 dec) — ✅ JA · gebouwd 11 dec, wacht op Robs test
+- Rob via Sparring 11-12, letterlijk: *"nee maak hem maar"*, bij zijn screenshot van Scoutkin (venster "Threat", naam van
+  het doelwit, per groepslid een balk in classkleur met %, » bij wie het monster aanvalt). Van Scoutkin (GPL-3) alleen het
+  idee, geen code.
+- Invulling van Sparring (Rob niet apart gevraagd): alleen Forever; standaard aan, maar alleen zichtbaar in een groep met
+  een vijandig doelwit; stil als ThreatClassic2, Omen of Details_TinyThreat geladen is; `/mh threat show` toont hem toch
+  (20 s, echt doelwit); `/mh threat` = beslissing + reden; geheime waarden = één regel, geen fout. Schakelaar in Stille
+  helpers, verplaatsbaar.
+- Voor wie: N + V. Spel: F. Werk: middel (AFGELEID).
+
+### Forever raidgids: Onyxia, Barrow Deeps, Hyjal Summit (stap 3 van "dungeons en raids", 10 dec) — ✅ JA · stap 0-3 GEBOUWD 11 dec (9f99311, 9da3042), wacht op Robs test; stap 4 rond 17 dec
 - Rob via Sparring 10-12, letterlijk: *"Start het onderzoek vast. Uitgebreid !!!"*, op het advies om ronde B een week te
   laten wachten: *"Nee, nu alles."*, en *"We kunnen altijd volgende week kijken wat de dingen veranderd zijn en eventueel
   aanpassen. Dus dan moeten we wel vermelden dat als we niet 100% zeker weten dat dat de aannames zijn."*

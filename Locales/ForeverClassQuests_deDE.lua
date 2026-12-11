@@ -1042,6 +1042,16 @@ for k, v in pairs({
 	FXPRATE_MIN_FMT = "%d Min.",
 	FXPRATE_LT_MIN = "unter einer Minute",
 	-- 19 Nov 2026: the small boss card. Our own translation.
+	-- Threat meter, 11 Dec 2026 (our own translation).
+	FTHREAT_TITLE = "Bedrohung",
+	FTHREAT_NOTARGET = "Kein Ziel.",
+	FTHREAT_EMPTY = "Noch niemand in deiner Gruppe hat Bedrohung bei diesem Ziel.",
+	FTHREAT_SECRET = "Das Spiel hält die Bedrohungswerte hier geheim, deshalb kann MH sie nicht zeigen.",
+	FTHREAT_ON = "Bedrohungsanzeige an. Sie erscheint in einer Gruppe, wenn du etwas Angreifbares ins Ziel nimmst.",
+	FTHREAT_OFF = "Bedrohungsanzeige aus.",
+	FTHREAT_SHOWN = "Bedrohungsanzeige 20 Sekunden lang gezeigt, für dein aktuelles Ziel.",
+	FTHREAT_SW = "Bedrohungsanzeige in einer Gruppe",
+	FTHREAT_SW_DESC = "In einer Gruppe, mit etwas Angreifbarem im Ziel: ein kleines Fenster mit einem Balken pro Gruppenmitglied, der zeigt, wie viel Bedrohung es hat. » steht bei dem, den das Monster angreift. Dein Balken wird ab 90 % rot, solange es dich noch nicht angreift. Bleibt weg, wenn ThreatClassic2, Omen oder Details_TinyThreat geladen ist.",
 	FDG_CARD_SW = "Kleine Boss-Karte, wenn du einen Boss ins Ziel nimmst",
 	FDG_CARD_SW_DESC = "In einem Dungeon: Nimm einen Boss ins Ziel, und eine kleine Karte zeigt, was er tut, mit einem Tipp. Ein anderes Ziel blendet sie aus. Der Knopf auf der Karte öffnet den ganzen Bossführer.",
 	FGATHER_SW = "Meine Sammelplätze auf der Karte",

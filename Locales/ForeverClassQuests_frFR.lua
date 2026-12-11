@@ -1033,6 +1033,16 @@ for k, v in pairs({
 	FXPRATE_MIN_FMT = "%d min",
 	FXPRATE_LT_MIN = "moins d'une minute",
 	-- 19 Nov 2026: the small boss card. Our own translation.
+	-- Threat meter, 11 Dec 2026 (our own translation).
+	FTHREAT_TITLE = "Menace",
+	FTHREAT_NOTARGET = "Pas de cible.",
+	FTHREAT_EMPTY = "Personne dans ton groupe n'a encore de menace sur cette cible.",
+	FTHREAT_SECRET = "Le jeu garde les valeurs de menace secrètes ici, donc MH ne peut pas les montrer.",
+	FTHREAT_ON = "jauge de menace activée. Elle apparaît en groupe quand tu cibles quelque chose que tu peux attaquer.",
+	FTHREAT_OFF = "jauge de menace désactivée.",
+	FTHREAT_SHOWN = "jauge de menace affichée pendant 20 secondes, sur ta cible actuelle.",
+	FTHREAT_SW = "Jauge de menace en groupe",
+	FTHREAT_SW_DESC = "En groupe, avec une cible que tu peux attaquer : une petite fenêtre avec une barre par membre du groupe qui montre sa menace. » indique celui que le monstre attaque. Ta barre devient rouge à partir de 90 % tant qu'il ne t'attaque pas encore. Reste cachée si ThreatClassic2, Omen ou Details_TinyThreat est chargé.",
 	FDG_CARD_SW = "Petite carte de boss quand tu cibles un boss",
 	FDG_CARD_SW_DESC = "Dans un donjon : cible un boss et une petite carte montre ce qu'il fait, avec un conseil. Une autre cible la cache. Le bouton de la carte ouvre tout le guide des boss.",
 	FGATHER_SW = "Mes points de récolte sur la carte",

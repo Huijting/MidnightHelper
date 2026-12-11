@@ -17,6 +17,19 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 11 dec (Bouwchat 11-12) — de stand
 
+📊 **THREAT-METER GEBOUWD 11 dec (Bouwchat 11-12).** Rob via Sparring 11-12, letterlijk: *"nee maak hem maar"* (Scoutkin;
+   alleen het idee, GPL-3, geen code). Nieuw `Modules/ForeverThreat.lua` (alleen Camelot.toc): UnitDetailedThreatSituation
+   (unit, "target") voor player/pet/party(+pets)/raid(+pets), gesorteerd op scaled %, » = isTanking, eigen balk rood
+   ≥90% als jij hem niet tankt. Zichtbaar: schakelaar aan (`ns.db.foreverThreat ~= false`, Stille helpers FTHREAT_SW),
+   geen ThreatClassic2/Omen/Details_TinyThreat geladen, in een groep, aanvalbaar target. Geheime waarden: niet vergeleken,
+   één regel FTHREAT_SECRET. `/mh threat` = beslissing + reden; `/mh threat show` = 20 s tonen op je echte target (zelfde
+   Update, alleen de groep- en andere-meter-poort overgeslagen); `/mh threat on|off`. In Midnight blijft `/mh threat` de
+   oude aggro-print (Core.lua). Venster: versleepbaar (`ns.db.foreverThreatPos`), Shift+scroll via
+   MakeMidnightWindowScalable — BEWUST niet RegisterMidnightDialogPopup (geen venster-stapel, geen Escape).
+   Teksten 7 talen van ons; "Threat/Bedrohung/Menace/Amenaza/Ameaça/Угроза" NIET in de client gemeten (AFGELEID).
+   Offline proef (nep-client): groep, geheim, andere meter, show, alleen, geen target, uit/aan: allemaal goed.
+   NIET in het spel gezien. TESTLIJST "11 dec (threat-meter)". IDEEEN bovenaan.
+
 🧹 **NEXT_SESSION.md gesplitst 11 dec** (Sparring 11-12, na de regie-ronde: 1813 regels, grens 1500). `split_handoff
    --resplit "## ▶▶▶ VOOR MORGEN (4 dec) — eerst doen"`: 12 secties (4 dec en ouder, 639 regels) naar
    `NEXT_SESSION_ARCHIVE.md` (archief alleen gegroeid: +641, -0, GEMETEN met git diff --stat). Geen nieuwere sectie

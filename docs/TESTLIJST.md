@@ -35,6 +35,20 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 11 dec (threat-meter) — FOREVER (HERSTART nodig: nieuw bestand)
+
+Jouw woorden via Sparring: *"nee maak hem maar"* (een threat-meter zoals Scoutkin). Buiten het spel getest met een
+nep-client. NIET in het spel gezien.
+- [ ] **Je hebt Details_TinyThreat aan.** Typ `/mh threat`. In de chat staat "threat meter: hidden — Details_TinyThreat is
+  loaded: that meter does the job, MH stays quiet". Zo hoort het: MH zit dan niet dubbel.
+- [ ] **Toch zien:** target een monster en typ `/mh threat show`. 20 seconden lang staat er een klein venster
+  "Threat: <naam>" met per persoon een balk in classkleur en een %. Alleen en buiten een gevecht is het leeg ("Nog
+  niemand in je groep heeft threat op dit target").
+- [ ] **In een groep en in een gevecht** (met `/mh threat show` of met Details_TinyThreat uit): » staat bij wie het
+  monster aanvalt; jouw balk wordt rood vanaf 90% als hij jou nog niet aanvalt.
+- [ ] **Versleep het venster;** na `/reload` staat het op dezelfde plek. Shift+scroll maakt het groter of kleiner.
+- [ ] **De schakelaar:** Stille helpers → "Threat-meter in een groep". Uit = het venster komt niet meer.
+
 ## 11 dec (raidgids stap 2 en 3: Barrow Deeps en Hyjal Summit) — FOREVER (samen met stap 0: HERSTART)
 
 De bazengids voor de andere twee raids. Buiten het spel getest. NIET in het spel gezien.

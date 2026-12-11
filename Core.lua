@@ -1626,6 +1626,12 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		end
 		return
 	end
+	-- /mh threat [show|on|off] — WoW Forever: the threat meter (ForeverThreat.lua, 11 Dec 2026, Rob via Sparring: "nee
+	-- maak hem maar"). Elsewhere /mh threat stays the old aggro-settings print below.
+	if (msg == "threat" or msg:match("^threat%s")) and ns.ForeverThreatSlash then
+		ns.ForeverThreatSlash(msg:match("^threat%s+(.+)$"))
+		return
+	end
 	-- /mh aggro — how the game's own aggro warnings are set (3 Oct 2026; changes nothing).
 	if msg == "aggro" or msg == "threat" then
 		if ns.PrintAggroSettings then

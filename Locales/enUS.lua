@@ -7302,6 +7302,16 @@ ns._mhLocales.enUS = {
 	SET_FOREVER_QDB_TITLE = "Use QuestieDB if you have it",
 	SET_FOREVER_QDB_DESC = "WoW Forever: when the addon QuestieDB is installed and on, MH reads it while you play, only where MH itself has no place: who to turn a finished quest in to (with \"Show the way\"), and quest givers in the dungeon quest list. Those lines say (QuestieDB). MH ships none of its data. /mh questiedb shows what it finds.",
 	-- 19 Nov 2026: the small boss card (ForeverDungeonGuide.lua) and its switch in Quiet helpers.
+	-- Threat meter (ForeverThreat.lua, 11 Dec 2026, Rob via Sparring: "nee maak hem maar").
+	FTHREAT_TITLE = "Threat",
+	FTHREAT_NOTARGET = "No target.",
+	FTHREAT_EMPTY = "Nobody in your group has threat on this target yet.",
+	FTHREAT_SECRET = "The game keeps the threat numbers secret here, so MH cannot show them.",
+	FTHREAT_ON = "threat meter on. It shows in a group when you target something you can attack.",
+	FTHREAT_OFF = "threat meter off.",
+	FTHREAT_SHOWN = "threat meter shown for 20 seconds, on your current target.",
+	FTHREAT_SW = "Threat meter in a group",
+	FTHREAT_SW_DESC = "In a group, with something you can attack as your target: a small window with a bar per group member showing how much threat they have. » marks the one it attacks. Your bar turns red from 90% when it is not attacking you yet. Stays away when ThreatClassic2, Omen or Details_TinyThreat is loaded.",
 	FDG_CARD_SW = "Small boss card when you target a boss",
 	FDG_CARD_SW_DESC = "Inside a dungeon: target a boss and a small card shows what he does, with one tip. Another target hides it. The button on the card opens the whole boss guide.",
 	-- 1 Dec 2026: ForeverGatherSpots.lua (off by default).
