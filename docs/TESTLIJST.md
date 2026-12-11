@@ -35,6 +35,19 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 11 dec (richting uit je talenten) — FOREVER (`/reload` is genoeg)
+
+Rob: *"dat we het kunnen zien aan de talenten."* MH's richting (tank / dps / heal) volgt nu vanzelf je talentpunten: de
+boom met de meeste punten. Wissel je van spec, dan wisselt MH mee. Zelf kiezen kan nog; dat blijft staan tot je
+talenten veranderen. ⚠️ Een keuze van vóór vandaag telt alleen nog als je talenten niets zeggen (geen punten of gelijk).
+- [ ] **Open `/mh direction`**: onderaan staat "Nu: <boom>, uit je talenten (de meeste punten) …", met een vinkje bij
+  die boom.
+- [ ] **Wissel van spec** (dual spec, bv. tank → dps): na ±1 seconde zegt chat "je talenten zijn veranderd: je richting
+  is nu …". "How you play" en de toetsenblokken volgen.
+- [ ] **Kies zelf een andere boom** in `/mh direction`: die blijft staan. Wissel daarna van spec: dan nemen je
+  talenten het weer over.
+- [ ] **`/mh direction check`**: zegt "direction: <boom>, by talents" (of "by own") en waarop je eigen keuze rust.
+
 ## 11 dec (zoekbalk vindt bazen) — FOREVER (`/reload` is genoeg)
 
 Rob: *"ik vind dat we ook de bosses en dat soort dingen allemaal moeten kunnen vinden in de zoekbalk."* De zoekbalk van
@@ -49,6 +62,8 @@ het overzicht vindt nu elke baas uit de bazengids (dungeons én raids), elke rai
 
 ## 11 dec (waar "weinig XP" op gebaseerd is) — FOREVER (`/reload` is genoeg)
 
+✅ **Getest door Rob, 11 dec avond** (via Sparring 11-12, letterlijk: *"werkt keurig"*; geldt voor deze sectie en de
+twee hieronder: dungeonquests en pull-lampje op het monster).
 Rob: *"Geen idee waar het op gebaseerd is."* Bovenaan "Vast bij een quest?" staat nu een grijze regel met de maat.
 - [ ] **Open "Vast bij een quest?"**. Onder de eerste regel: "Een gewone quest voor jouw level geeft ongeveer 1.350 XP
   (de middelste van 5 quests in je log rond jouw level). Minder dan een kwart daarvan = weinig XP." Klopt het getal

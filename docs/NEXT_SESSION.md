@@ -45,6 +45,20 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    per gids-item (clientnaam; nog niet geladen = deze keer niet, wordt aangevraagd). Hele soort GEMETEN in de gids-tekst:
    dungeon/raid, baas, items, info-regels en tips; info/tips zijn zinnen, geen namen → bewust niet in de index.
    Wat de zoekbalk nog niet vindt (andere vensters): dungeonquest-titels (dungeonquest-venster). Niet gebouwd.
+   ✅ **5 richting uit je talenten.** Rob: *"als een speler van tank naar DPS wisselt, moet hij steeds teruggebruiken.
+   Ja, doe dat inderdaad, maar dat we het kunnen zien aan de talenten."* ForeverDirection.lua `ns.GetForeverDirection()`
+   geeft nu band, naam, how ("own"/"talents"). Regel: eigen keuze telt als ns.db.foreverDirectionAt[GUID] (NIEUW: de
+   talent-gok op het moment van kiezen) == de huidige gok, of als de talenten niets zeggen; anders de gok
+   (ns.ForeverSpecBand, memo 2 s). Oude keuzes zonder "at" tellen alleen bij geen/gelijke punten (bewust: Robs wens).
+   Events PLAYER_TALENT_UPDATE/ACTIVE_TALENT_GROUP_CHANGED/CHARACTER_POINTS_CHANGED/TRAIT_CONFIG_UPDATED → 1 s later
+   opnieuw; anders dan vorige band → ForeverDirectionChanged + chat FDIR_FROM_TALENTS_CHAT_FMT (niet bij login).
+   Vraag-kaartje: geen kaartje meer als je talenten al iets zeggen. Nieuwe keys FDIR_FROM_TALENTS_FMT/_CHAT_FMT,
+   en/nl/ru + de/fr/es/pt (Translations2026, woorden voie/camino/caminho van het pack), van mij. AFGELEID, niet gemeten:
+   welke van die 4 events Forever vuurt bij een spec-wissel (pcall-registratie; de memo + PLAYER_ENTERING_WORLD dekken
+   het als er geen vuurt, dan pas bij volgende vraag). /reload genoeg.
+   🅿️ **Nieuwe wens Rob (via Sparring, 11 dec avond), NIET gebouwd:** het lijstje van `/mh time` ("I have 30 minutes")
+   moet zichzelf afvinken terwijl het open staat. Notion "Geparkeerd". IDEEEN "lijstje van /mh time vinkt zichzelf af".
+   🛑 **Bouwchat 11-12 (5) stopt hierna** op verzoek van Sparring (Rob slaapt). Alle 5 klussen gebouwd en gepusht.
 
 ⏱️ **KLUS 2 "IK HEB 30 MINUTEN" GEBOUWD (Bouwchat 11-12 (4)).** Nieuw `Modules/ForeverTime.lua` (alleen Camelot.toc
    → HERSTART). Venster op aanvraag: overzicht → Tools "I have some time" (FTIME_TOOL_NAME) of `/mh time [N]`
@@ -1376,151 +1390,6 @@ D. 🔎 **Controleronde (releasepoort) op de delta van 6 dec** (Hunter-zin, gear
      bouw één regel kiezen. Factie = AreaTable.FactionGroupMask op de ZONE-rij (2 Alliance, 4 Horde, 0 beide). Nieuw:
      CT 6147-6156 zijn levelbanden (13-18 … 46-55) maar geen client-tabel wijst ernaar (AFGELEID: server). Niet gemeten:
      quest-levels zelf, GetMapLevels in de client. Eindrapport aan Sparring gemeld 6 dec.
-
-## ▶▶▶ 5 dec (Bouwchat 05-12) — de stand
-
-0. 🚀 **RELEASE 5.18.0** (Rob via Sparring 05-12, letterlijk: *"Go"*). Tag v5.18.0 op 8c79697, run 47517687817 groen;
-   staat op CurseForge (GEMETEN): 10057927 (Midnight) + 10057968 (Forever), beide goedgekeurd.
-   Eerlijk over de controleronde: ronde A (mh-research-a, Sonnet) vond de 3 hotfix-teksten goed in alle 7 talen, GEMETEN
-   met Blizzards hotfix-pagina en wago DB2 build 71309. Ronde B (Opus) is NIET afgerond (gestopt door Rob of de app);
-   Rob gaf daarna toch zijn go. Vlak vóór de tag: Strider Kick "cooldown 8 seconds" weg in alle talen (ForeverHowToPlay.lua
-   :909 + 7 locales; check_drift en class_check schoon, 0 FOUT). Gather-seed opnieuw gebouwd (110 plekken). Release-tekst:
-   alleen spelersdingen; de stille kamer-meter bewust niet genoemd. Geen beta-alinea (praktijk sinds 5.1.0, GEMETEN).
-   Toc gewijzigd → herstart nodig (staat in de notes).
-0a. 🔁 **Forever-fout: Target-knop van het rare-venster** (Rob, BugSack 2× "[ADDON_ACTION_FORBIDDEN] … RunMacroText()",
-   text "/targetexact Captain Flat Tusk"; via Sparring 05-12, fout-reparatie). ForeverRares.lua: knop was type "macro" +
-   macrotext; nu type "target" + unit = het naamplaatje van die rare (gezocht op GUID, `RareUnit`), anders "target"; geen
-   naamplaatje = geen knop + tekst FRALERT_NO_UNIT "Target: come closer" (7 talen, van ons). Volgt plaatjes bij
-   NAME_PLATE_UNIT_ADDED/REMOVED (buiten gevecht). `/mh rares why` regel "Target button:"; `/mh rares test` gebruikt de
-   GUID van je target, zodat het zonder rare te testen is. AFGELEID dat type "target" werkt in Forever (zelfde soort als
-   type "spell", dat GEMETEN werkt); NIET in het spel gezien. Dekkingscontrole macrotext in de Forever-toc (GEMETEN, grep
-   met positieve controle ForeverRares): **FastMark.lua** (/tm-knoppen, macrotext1) laadt ook in Forever en WERKT daar:
-   Rob 5 dec via Sparring 05-12, letterlijk: *"Tot nu toe, wanneer ik samen in een groep was met mijn zusje, kon ik zonder
-   problemen een marker opzetten"* en *"Dat was in Forever, en ik gebruik dan onze balk, inderdaad, die we hebben
-   gemaakt."* → niet uitzetten, niet ombouwen. Dus "type macro + macrotext doet in Forever niets" geldt NIET voor elke
-   knop; het verschil (/tm vs /targetexact, de template SecureActionButtonTemplate+UIPanelButtonTemplate, of iets
-   anders) is niet bekend. MissingBuff: Forever
-   zet macroTarget = false (ForeverBuffs.lua:179/496), dus geen macrotext. ForeverBlessTip: verborgen knop houdt macrotext,
-   maar de macro klikt hem niet meer (sinds 21 nov EditMacro). ForeverBlock: alleen commentaar. TESTLIJST "5 dec (avond)".
-0c. 🔁 **Hearthstone op dezelfde kaart GEBOUWD** (Rob via Sparring 05-12, letterlijk: *"b"* = alleen als lopen meer dan
-   3 min langer duurt). ForeverTravel.lua Plan(): HS (en Astral Recall, zelfde bind) mag op je eigen kaart als hij klaar
-   is; prijs HEARTH_SAME_MAP_MIN = 3 op de rand, achteraf van de getoonde minuten af. Moonglade/Mage-teleports blijven
-   uit (30 nov-regel). `/mh travel` regel "hearthstone on your own map". Nieuwe offline test
-   `tools/travel_harness/forever_test.lua` (10/10, via scratch ftest.py met class_check.lua_exe): Robs 977 m = lopen
-   (scheelt ~2,8 min), 1200 yd = HS, cooldown/geen HS = lopen, Moonglade/Orgrimmar-teleport nooit, controle andere kaart
-   = HS. Oude harness test.lua 28/28. NIET in het spel gezien. TESTLIJST "5 dec (avond)".
-0b. 🔁 **Tooltips in "Zo speel je" GEBOUWD** (Rob via Sparring 05-12: *"Go"*). `LinkSpells` in ForeverHowToPlay.lua maakt
-   van elke spellnaam (clientnaam + Engels, hele woorden, langste eerst, nooit in opmaak/bestaande link) een spell-link;
-   blauw buiten een kleur, alleen link binnen goud; id = hoogste bekende rang. Gehaakt in ForeverOverview FillPlayPage
-   (ns.ForeverHookLinks op body.child) en het oude venster. Diagnose `/mh howtolinks` (Core.lua, CommandList
-   unlisted). GEMETEN offline (scratch linktest, enUS, 9 classes): 2293 links, 0 opmaakfouten, 6/6 losse gevallen.
-   NIET gemeten: niet-Engelse clients (de offline stub kent alleen Engelse namen). ✅ Getest door Rob (via Sparring
-   05-12: *"onderstaan getest en goed gekeurd :"*): blauw/goud, tooltip, shift-klik; blauw goedgekeurd. Open in TESTLIJST
-   "5 dec (na 5.18.0)": "Heal" in "Healing Touch", andere taal, `/mh howtolinks`.
-1. 🔁 **Drie Forever-teksten gerepareerd na de hotfix van 4 dec** (Rob via Sparring 05-12, letterlijk: *"3 teksten  opzoeken
-   en evt repareren,"*). Bron: CONTENT_WATCH 2026-12-05 (de Blizzard-tekst is niet door de bouwchat zelf gelezen).
-   Lone Wolf 20→15% (ForeverHowToPlay.lua:871 + 7 locales; GEMETEN met grep: elke regel nagekeken); FDG_BMAW_5_D3
-   (Bloodmane-Purge) weg uit `does` + alle 7 packs (positieve controle: D2 nog 7×); Strider Kick-zin + "deelt een cooldown
-   met Aimed Shot en Multi-Shot" (8 talen). check_drift: alleen de 3 oude gedrifte keys; class_check 0 FOUT (61 NAKIJKEN,
-   oud). Wacht op test: TESTLIJST "5 dec". Niet gedaan: Kaivax' class-tuning voor ma 7 dec (nog niet live).
-2. ✅ **Testlijst afgevinkt** (Rob via Sparring 05-12: *"1 t/m 4 is goed gekeurd"*): de secties van 4 dec, behalve Polestar
-   ronde 2, het 36+-muis-over-randje en twee controles in "4 dec" (navraag bij Sparring). Lege vakjes (409d734): Rogue
-   Stealth apart getest (Rob: *"het lege vakje bij rook, dat werkt ook keurig"*); Warrior NIET getest (Rob neemt het
-   aan), dat vakje staat weer open. "Doe dit nu" blijft staan in een gevecht: getest; het [Aantrekken]-grijs ook
-   (Rob 5 dec, screenshot "… na het gevecht [Deze niet]" met *":)"*; daarna *"Ja dat kwam weer terug"*).
-3. ✅ **Paladin slimme zegen nagekeken: NIET kapot, niets gerepareerd** (Rob: *"Paladin blessing checken en evt repareren"*).
-   De overdracht dacht "dood door type macro, zoals de oude C-knop"; dat klopt alleen voor de oude /click-weg van 19-21 nov.
-   Sinds 71521af (21 nov) schrijft MH de /cast-regel IN de macro "MH Smart Bless" zelf (EditMacro), geen verborgen knop.
-   Rob testte dat op 21 nov: *"Ja, hij kreeg werkelijk wat ik gaf. Zowel iemand die niet getarget was, als iemand die wel
-   getarget was."* (TESTLIJST 21 nov). GEMETEN 5 dec: ForeverBlessTip.lua sinds 71521af niet veranderd (git log); in Robs
-   `_forever_/WTF/.../Ima-Pallie/macros-cache` (30 nov) staan twee door MH geschreven bodies (.old: "/cast [@mouseover,
-   help,nodead] Blessing of Wisdom", .txt: de "geen vriendelijke speler"-regel), dus EditMacro werkte nog op 30 nov.
-   Diagnose bestaat al: `/mh blesstip`. Nog open (TESTLIJST 21 nov): geen doelwit = niets, `/mh blesstip`-regels, in een
-   gevecht de laatste keuze, de chatregel. Bijvangst: Ima-Magieman (mage) heeft nog een oude "MH Smart Bless" met
-   "/click MidnightHelperSmartBless" (doet niets; MH werkt hem niet bij voor een niet-paladin). Niet aangeraakt.
-   ✅ **Rest-tests gedaan** (Rob via Sparring 05-12: *"paladin testen zijn afgewerkt en goed gekeurd"*, 2 screenshots:
-   `/mh blesstip` met "mouseover WARRIOR → might", macro "/cast [@mouseover,help,nodead] Blessing of Might", en de
-   chatregel "geen vriendelijke speler"). TESTLIJST 21 nov afgevinkt. Bijvangst gerepareerd: in de `/mh blesstip`-tabel
-   heetten Warrior én Warlock "WAR"; Warlock is nu "WLK" (alleen diagnose, ForeverBlessTip.lua). Wacht op niets.
-4. ✅ **Testlijst 3 dec + 4 dec Upgrade afgevinkt** (Rob via Sparring 05-12, letterlijk: *"1 2 4 en 5 gedaan en goed
-   gekeurd"*): "3 dec (na 5.17.0)" werpbijl-tooltip, "3 dec (nacht)" controleronde (hele sectie, ook Overview), "3 dec —
-   Forever Warrior" nieuwe wapensoort, en "4 dec — geen Upgrade" incl. de 2 controles. Blijft OPEN: "3 dec (later)" When
-   needed + Dampen Magic (punt 3 van Robs lijst), en de andere 3 dec-secties (laat, avond).
-5. 📝 **Nieuw IDEEEN-item, alleen docs:** Forever bazengids "Je bent in: [kamer]" + de baas van die kamer (idee 1 uit het
-   Twinmap-onderzoek). Rob: *"begin met een maar zoek eerst alles af voor dat ik moet gaan meten in een dungeon …"*.
-   JA voor onderzoek; het onderzoek loopt bij Sparring 05-12. NIET bouwen vóór het rapport en Robs ja. Idee 2 en 3
-   (pijl naar groepslid; verdieping per groepslid) nog niet gekozen. Verwijzing staat ook onder het Twinmap-item.
-6. 🔨 **Twee bouwsels** (Rob via Sparring 05-12, letterlijk: *"beide ja en bij 2 standaard aan"*). Wacht op test: TESTLIJST
-   "5 dec (later)".
-   - **A. "Doe dit nu" blijft staan in een gevecht** (ForeverDoNow.lua: KeepInCombat, `ns.db.foreverDoNowKeepCombat`,
-     nil = aan). Tandwieltje 4e regel, Opties-vinkje `mh_foreverDoNowKeepCombat` (SettingsDefs.lua), `/mh donow combat
-     on|off`, `/mh donow check` toont het. Tekenen 0,1 s na PLAYER_REGEN_DISABLED (in dat event zegt InCombatLockdown nog
-     false; AFGELEID uit Blizzards volgorde, niet in Forever gemeten); daarna geen hertekening tot het gevecht voorbij is.
-     5 nieuwe keys + GEAR_TIP en SET_FOREVER_DONOW_DESC aangepast ("Hidden in combat" klopte niet meer), in 7 talen;
-     de/fr/es/pt/ru zijn onze eigen vertaling (niet native nagekeken). itIT valt terug op Engels (had deze keys al niet).
-   - **B. Stille kamer-meter** (onderaan ForeverDungeonGuide.lua) → `ns.db.foreverRoomLog` {rooms, bosses}; max 300
-     rijen elk. `/mh bosses rooms [reset]`. Na Robs dungeon + /reload: de SavedVariables lezen (`_forever_/WTF/Account/
-     …/SavedVariables/MidnightHelper.lua`, sleutel foreverRoomLog) en Sparring het resultaat geven. Pas daarna "Je bent in".
-   - Checks: lua_syntax OK, check_drift alleen de 3 oude keys, class_check 0 FOUT, lint HARD 0 (een `and false or` van
-     mij zelf eerst gerepareerd).
-7. 🔨 **Code-doorlichting** (`C:\Users\RobHu\Tools\verhuizing\code-doorlichting-2026-12-05.md`; Rob via Sparring 05-12:
-   *"begin met 1 t/m 7 …"* en *"go tot je klaar bent voor 9.59 mijn tijd voor alles"*). Wacht op test: TESTLIJST
-   "5 dec (code-doorlichting)". Geen enUS-tekst veranderd (geen check_drift nodig).
-   - Gedaan: A1 PartyTargets `local` (EnsureDispelGlow, ApplyDispelAttributes); A4 rem 1 s in DelveCoach en 0,25 s in
-     DelveItemsPopup (OnUpdate); A7 pcall-uitkomst van EditMacro (InterruptMacros) en SaveBindings (ApplyLayout ×3,
-     BarEightKeys, ForeverMacros ×2) → Engelse chatregel bij mislukken; A2 package.ps1 gelijk aan .pkgmeta (+ Media/.gitkeep
-     in beide); A8 nieuw `ns.SafeRegisterEvent` (Core.lua) in LayoutGrowth en HomeDashboard; A6 NativeArrow hergebruikt de
-     activeLead-tabel (GEMETEN: niets vergelijkt hem als tabel, alleen TargetKey/leadWorldKey-tekst; GetActiveLead geeft een
-     kopie); B1 nieuw `ns.EscapeCloseOutOfCombat` (Core.lua) voor de reispopup (Delves.lua) en het Hearthstone-venster
-     (TravelRoute.lua; daar ook slepen alleen buiten een gevecht, zoals FastMark); B2 migraties (Core.lua
-     RunSchemaMigrations): stopt bij de eerste fout, `schemaVersion` alleen tot de laatste gelukte stap, fout in
-     `db.schemaMigrationError`, bij downgrade blijft het nummer staan; B4 MissingBuff: UNIT_AURA alleen player+party1-4
-     (3 frames), in een raid het oude alle-units-event (wisselt op GROUP_ROSTER_UPDATE/PLAYER_ENTERING_WORLD).
-   - Bewust NIET veranderd: A5 InterruptScore (OnInterrupted stopt al meteen zonder `pending`; RegisterUnitEvent zou
-     vijanden op naamplaatjes missen). B5 CombatSafety: niet aangeraakt, eerst de dungeon-test van B4.
-   - Ronde 2 (Sparring: *"Pak de kleine punten zonder nieuw bestand op"*): B6 Rares + HomeDashboard tekenen het paneel
-     hoogstens 1× per 0,2 s en alleen als het zichtbaar is (HomeDashboard nu IsVisible i.p.v. IsShown); de rare-route
-     (ns.Travel.Refresh) zelf niet geremd. B7 alleen DialogPopup: de schaal-ticker stopt als alle vensters uit de lijst
-     schaal hebben. CombatLogLamp en ClickCard moeten blijven pollen (geen event voor /combatlog of een /df-wissel);
-     Core 1388, NativeArrow, TravelRoute ×3, QuickBar, WindowStack niet bekeken. B10 niet gedaan: VaultReminder knippert
-     alleen zolang het frame zichtbaar is (GEMETEN) en dat op de minimapknop van een andere addon; MissingBuff 750 en
-     CombatSafety 264 niet bekeken.
-   - Ronde 3 (alleen de linter): A3 = nieuwe lint-controle [33] "namen bovenaan een bestand zonder `local`" (komen in
-     _G). HARD (Sparring: *"een echt globaal lek: dat mag HARD"*). Eerste run 93, allemaal vooraf gedeclareerde locals
-     (`local X` … later `X = function`); die slaat hij nu over → 0 (GEMETEN, controle OK). Uitgezonderd: BINDING_*,
-     SLASH_*, MidnightHelper*, _G. Raakt het spel niet.
-   - Ronde 4 (Rob via Sparring: *"we hebben nog 9 minuten dus ik denk dat die 3 er nog voor kunnen :)"* = C1, C3, C4):
-     C4 = lint-controle [34] "Forever-toc vs retail-toc" (SOFT): gedeelde bestanden in een andere volgorde (het kleinste
-     aantal dat moet verhuizen) en bestanden die alleen in de Forever-toc staan. Eerste run: 31 andere volgorde, 0 alleen
-     Forever (GEMETEN; zelfde 31 als het rapport). Die 31 NIET rechtgezet (een toc-wijziging = herstart; eerst kijken of
-     de volgorde ergens toe doet).
-   - C1 GEDAAN en ✅ GETEST (Rob via Sparring, na herstart in Midnight én Forever: *"alles werkt probleemloos zonder
-     fouten."*): 106 van de 107 Forever-bestanden
-     uit MidnightHelper.toc; ze staan nu alleen in MidnightHelper_Camelot.toc. Alleen bestanden die op retail bovenaan
-     stoppen (`if not ns.IS_FOREVER then return end` vóór elke andere regel, alleen `local x = ...` ervoor; GEMETEN per
-     bestand). Dus op retail verandert alleen de laadtijd (~6,5 MB minder). ForeverKeyExtras.lua blijft in beide tocs
-     (stopt niet bovenaan). Lint parse_toc leest nu beide tocs (anders ns-functies "nooit gedefinieerd"); [34] deel b
-     meldt nu alleen een alleen-Forever-bestand dat op retail NIET bovenaan stopt. Andere tools die de toc lezen
-     (event_check, check_drift, release_text_check, locale_probe, i18n_*) nagelopen: geen wijziging nodig (GEMETEN).
-   - C3 BESLOTEN: laten zoals het is (Rob via Sparring: *"jouw advies volg ik op 🙂"*; advies was C). Later eventueel A
-     (aparte dev-addon). Reden: een toc kent geen schakelaar en de probes zijn verplichte diagnoses.
-   - Getest (Rob via Sparring): geen rode fout in Midnight en Forever; buff-melding solo + dungeon *"keurig op tijd"*.
-     Daarmee is de voorwaarde voor B5 (CombatSafety) vervuld: B5 kan later. Niet gebouwd.
-   - Lint [34] na C1: nog 7 gedeelde bestanden in een andere volgorde (was 31; de rest waren Forever-bestanden). Niet rechtgezet.
-   - Vanaf 10:00 geen Fable meer (Rob: *"fable alleen zoals vooraf is afgesproken"*): vaste helper-tabel.
-   - OPEN: B5, B8 gedeeld hulpbestand (nieuw bestand = toc = herstart), B3,
-     rest van B7, B9 (voorvoegsel-per-familie bij [18], nooit-aangeroepen ns-functies bij [9]), B10, C2, C5, C6.
-8. 📝 **Alleen docs** (Rob via Sparring 05-12, letterlijk: *"Beide ja"*):
-   - TESTLIJST opgeschoond: de 21 secties van 2 en 3 dec (87 open punten) staan nu als één sectie "Oude tests 2-3 dec
-     (samengevoegd 5 dec)" met 72 kortere punten. Ingedeeld: Midnight (Overview, december-events), Forever voor elke
-     class, Forever per class, en de meetpunten apart onderaan. Niets afgevinkt. De oude tekst staat ongewijzigd in
-     TESTLIJST_ARCHIEF.md, "Vierde verhuizing, 5 dec" (open punten daar = `[samengevoegd 5 dec]`). 4 dec: 0 open punten (GEMETEN).
-   - 1 dec en ouder: Rob koos B (via Sparring, letterlijk: *"B"*) → naar TESTLIJST_ARCHIEF.md, "Vijfde verhuizing":
-     401 secties, 1577 open punten als `[vervallen, niet getest (Rob 5 dec: B)]`, 355 al-afgevinkte punten zoals ze
-     waren (GEMETEN met het verhuisscript; open voor + na klopt: 1669 = 1577 + 92). In TESTLIJST blijven 12 secties
-     (2-5 dec) met 92 open punten. Telefoonpagina niet opnieuw gebouwd.
-   - IDEEEN: nieuw item "Forever verzamelplekken op de kaart: per soort aan/uit, grijze nodes verbergen, eigen icoon"
-     (Idee, Rob: ja, in de lijst). Alleen het idee, geen Twinmap-code of -data.
 
 
 ## 📌 Ouder, maar nog niet af — staat in `docs/NEXT_SESSION_ARCHIVE.md`

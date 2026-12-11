@@ -63,12 +63,49 @@ function ns.SetForeverDirectionAsk(on)
 	end
 end
 
---- @return band 1-3 or nil, and the tree's client name.
+--------------------------------------------------------------------------------
+-- 11 Dec 2026 — the direction follows your talents. Rob via Sparring 11-12: "als een speler van tank naar DPS wisselt,
+-- moet hij steeds teruggebruiken. Ja, doe dat inderdaad, maar dat we het kunnen zien aan de talenten."
+-- The rule (decision + reason: /mh direction check):
+--   1. Your own choice (the buttons, /mh direction) counts while your talents are still where they were when you chose:
+--      the talent tree with the most points then is stored beside it (ns.db.foreverDirectionAt[GUID]). Another spec
+--      (dual spec) or a re-spec into another tree = your talents decide again, by themselves.
+--   2. Otherwise: the tree with the most points (ns.ForeverSpecBand, ForeverMacros.lua; C_Traits, AFGELEID).
+--   3. No points or a tie: your own choice, whatever it was made on; else none.
+-- A choice saved before 11 Dec has no "at" yet: it counts only while the talents give no answer (rule 3).
+--------------------------------------------------------------------------------
+local guessMemo = { t = -100 }
+local function TalentGuess()
+	local now = GetTime and GetTime() or 0
+	if now - guessMemo.t > 2 then
+		guessMemo.t = now
+		local g, pts, why
+		if ns.ForeverSpecBand then
+			g, pts, why = ns.ForeverSpecBand()
+		end
+		guessMemo.band, guessMemo.pts, guessMemo.why = g, pts, why
+	end
+	return guessMemo.band, guessMemo.pts, guessMemo.why
+end
+
+--- @return band 1-3 or nil, the tree's client name, and how: "own" (your choice) or "talents".
 function ns.GetForeverDirection()
+	local key = CharKey()
 	local all = ns.db and ns.db.foreverDirection
-	local band = all and tonumber(all[CharKey()])
-	if band and band >= 1 and band <= 3 then
-		return band, TreeName(ClassToken(), band)
+	local own = all and tonumber(all[key])
+	if not (own and own >= 1 and own <= 3) then
+		own = nil
+	end
+	local at = ns.db and ns.db.foreverDirectionAt and tonumber(ns.db.foreverDirectionAt[key])
+	local guess = TalentGuess()
+	local band, how
+	if own and (guess == nil or at == guess) then
+		band, how = own, "own"
+	elseif guess then
+		band, how = guess, "talents"
+	end
+	if band then
+		return band, TreeName(ClassToken(), band), how
 	end
 	return nil
 end
@@ -79,10 +116,45 @@ local function SetDirection(band)
 	end
 	ns.db.foreverDirection = ns.db.foreverDirection or {}
 	ns.db.foreverDirection[CharKey()] = band
+	-- Pin the choice to the talents of this moment (nil when they give no answer).
+	guessMemo.t = -100
+	ns.db.foreverDirectionAt = ns.db.foreverDirectionAt or {}
+	ns.db.foreverDirectionAt[CharKey()] = band and TalentGuess() or nil
 	if ns.ForeverDirectionChanged then
 		pcall(ns.ForeverDirectionChanged, band)
 	end
 end
+
+-- Talents changed (a point, a re-spec, the other spec): if that moves the direction, the windows redraw and chat says it
+-- once (a report; the windows themselves show the new direction).
+local lastBand
+local talentEv = CreateFrame("Frame")
+for _, e in ipairs({ "PLAYER_TALENT_UPDATE", "ACTIVE_TALENT_GROUP_CHANGED", "CHARACTER_POINTS_CHANGED",
+	"TRAIT_CONFIG_UPDATED", "PLAYER_ENTERING_WORLD" }) do
+	pcall(talentEv.RegisterEvent, talentEv, e)
+end
+local talentPending = false
+talentEv:SetScript("OnEvent", function(_, e)
+	if talentPending or not (C_Timer and C_Timer.After) then
+		return
+	end
+	talentPending = true
+	C_Timer.After(1, function()
+		talentPending = false
+		guessMemo.t = -100
+		local band, name, how = ns.GetForeverDirection()
+		if band ~= lastBand then
+			local had = lastBand
+			lastBand = band
+			if e ~= "PLAYER_ENTERING_WORLD" and had ~= nil and band and how == "talents" then
+				print(PREFIX .. ns:L("FDIR_FROM_TALENTS_CHAT_FMT"):format(name))
+			end
+			if had ~= nil and ns.ForeverDirectionChanged then
+				pcall(ns.ForeverDirectionChanged, band)
+			end
+		end
+	end)
+end)
 
 --------------------------------------------------------------------------------
 -- Step 1 + 2 (Rob, 12 Nov 2026, via sparring: "1 en 2, de wapens er meteen bij"): what your direction needs, as a block
@@ -282,9 +354,10 @@ local function Decision()
 	if not CLASSES[ClassToken() or ""] then
 		return false, "no direction texts for this class (" .. tostring(ClassToken()) .. ")"
 	end
-	local band, name = ns.GetForeverDirection()
+	local band, name, how = ns.GetForeverDirection()
 	if band then
-		return false, ("already chosen on this character: %s"):format(name)
+		return false, how == "talents" and ("your talents decide: %s"):format(name)
+			or ("already chosen on this character: %s"):format(name)
 	end
 	if laterThisSession then
 		return false, "you said \"Later\" this session"
@@ -300,15 +373,17 @@ local function Refresh()
 	local cls = ClassToken()
 	f.title:SetText(ns:L("FDIR_ASK_TITLE"))
 	f.body:SetText(ns:L("FDIR_ASK_BODY_FMT"):format(ClassName(cls)))
-	local chosen = ns.GetForeverDirection()
+	local chosen, _, how = ns.GetForeverDirection()
 	for band = 1, 3 do
 		local b = f.opt[band]
 		local mark = (chosen == band) and "|TInterface\\RaidFrame\\ReadyCheck-Ready:14|t " or ""
 		b.name:SetText(mark .. GOLD .. TreeName(cls, band) .. "|r")
 		b.line:SetText(ns:L(("FDIR_%s_%d"):format(cls or "WARRIOR", band)))
 	end
-	local guess = ns.ForeverSpecBand and ns.ForeverSpecBand()
-	if chosen then
+	local guess = TalentGuess()
+	if chosen and how == "talents" then
+		f.foot:SetText(GREY .. ns:L("FDIR_FROM_TALENTS_FMT"):format(TreeName(cls, chosen)) .. "|r")
+	elseif chosen then
 		f.foot:SetText(GREY .. ns:L("FDIR_CHOSEN_FMT"):format(TreeName(cls, chosen)) .. "|r")
 	elseif guess then
 		f.foot:SetText(GREY .. ns:L("FDIR_GUESS_FMT"):format(TreeName(cls, guess)) .. "|r")
@@ -405,6 +480,9 @@ local function Build()
 		if ns.db and ns.db.foreverDirection then
 			ns.db.foreverDirection[CharKey()] = nil
 		end
+		if ns.db and ns.db.foreverDirectionAt then
+			ns.db.foreverDirectionAt[CharKey()] = nil
+		end
 		if ns.ForeverDirectionChanged then
 			pcall(ns.ForeverDirectionChanged, nil)
 		end
@@ -480,14 +558,18 @@ end
 function ns.ForeverDirectionSlash(arg)
 	arg = (arg or ""):lower()
 	if arg == "check" or arg == "why" then
+		guessMemo.t = -100
 		local yes, why = Decision()
-		local band, name = ns.GetForeverDirection()
-		local guess, pts, gwhy = nil, nil, nil
-		if ns.ForeverSpecBand then
-			guess, pts, gwhy = ns.ForeverSpecBand()
-		end
-		print(PREFIX .. ("direction: chosen %s; question at login: %s - %s"):format(
-			band and (name .. " (" .. band .. ")") or "none", yes and "would ask" or "no question", why))
+		local band, name, how = ns.GetForeverDirection()
+		local guess, pts, gwhy = TalentGuess()
+		local key = CharKey()
+		local own = ns.db and ns.db.foreverDirection and ns.db.foreverDirection[key]
+		local at = ns.db and ns.db.foreverDirectionAt and ns.db.foreverDirectionAt[key]
+		print(PREFIX .. ("direction: %s, by %s; question at login: %s - %s"):format(
+			band and (name .. " (" .. band .. ")") or "none", tostring(how or "nobody"),
+			yes and "would ask" or "no question", why))
+		print(PREFIX .. ("direction: your own choice %s, made while the talents said %s; it counts only while they still say that (or say nothing)")
+			:format(tostring(own or "none"), tostring(at or "nothing")))
 		print(PREFIX .. ("direction: this login: %s"):format(loginWhy))
 		print(PREFIX .. ("direction: talent points per tree %s; guess %s%s"):format(
 			pts and table.concat(pts, "/") or "?", guess and TreeName(ClassToken(), guess) or "none",

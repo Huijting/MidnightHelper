@@ -48,6 +48,17 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   `/mh pull` zegt waar en waarom. Wacht op Robs test.
 - Voor wie: N + V. Spel: F. Werk: middel (AFGELEID).
 
+### Forever: richting (tank/dps/heal) vanzelf uit je talenten — ✅ JA · gebouwd 11 dec, wacht op Robs test
+- Rob via Sparring 11-12: *"als een speler van tank naar DPS wisselt, moet hij steeds teruggebruiken. Ja, doe dat
+  inderdaad, maar dat we het kunnen zien aan de talenten."*
+- Gebouwd: de boom met de meeste talentpunten beslist (ook na dual-spec-wissel); een eigen keuze geldt zolang je
+  talenten niet veranderen. `/mh direction check` zegt wie beslist.
+- Voor wie: N + V. Spel: F. Werk: klein (AFGELEID).
+
+### Forever: "lijstje van /mh time vinkt zichzelf af" — 🅿️ GEPARKEERD (Rob, 11 dec avond, via Sparring)
+- Wens: terwijl het venster "I have 30 minutes" open staat, vinkt het een stap af zodra je hem gedaan hebt. Niet
+  vannacht bouwen; Notion "Geparkeerd".
+
 ### Forever: zoekbalk vindt bazen, raids en gids-items — ✅ JA · gebouwd 11 dec, wacht op Robs test
 - Rob via Sparring 11-12: *"we hebben een zoekbalk, dus ik zoek gewoon even op die naam, maar dan krijg ik helemaal niks.
   Ik vind dat we ook de bosses en dat soort dingen allemaal moeten kunnen vinden in de zoekbalk."*
