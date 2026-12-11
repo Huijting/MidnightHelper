@@ -48,6 +48,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   `/mh pull` zegt waar en waarom. Wacht op Robs test.
 - Voor wie: N + V. Spel: F. Werk: middel (AFGELEID).
 
+### Forever: dungeonquests herkennen in "Vast bij een quest?" — ✅ JA · gebouwd 11 dec, wacht op Robs test
+- Rob via Sparring 11-12: *"Slaying the Beast en de Power of Destroy. Dat zijn toevallig Dungeon Quest. ... misschien
+  dat we dat kunnen checken en dat ook erbij kunnen vermelden, in plaats van MH weet geen plek voor deze quest."*
+- Gebouwd: MH's eigen dungeonquest-lijst → "Dungeonquest: <dungeon> (ingang: <zone>)" + Weg-knop naar de ingang.
+- Voor wie: N + V. Spel: F. Werk: klein (AFGELEID).
+
 ### Forever: "weinig XP"-label in "Stuck on a quest?" (Sparring-lijst nr. 7) — ✅ JA · gebouwd 11 dec, wacht op Robs test
 - Rob via Sparring 11-12, letterlijk: *"1, 2 en 7."* Advies dat hij koos: label bij minder dan een kwart van een gewone
   quest op jouw level.

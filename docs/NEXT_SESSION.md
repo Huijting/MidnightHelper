@@ -25,6 +25,12 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    BOTTOM op plate TOP; 2) TargetFrame zichtbaar; 3) midden. Reden (ook "nameplates uit") in `/mh pull` "place:".
    NAME_PLATE_UNIT_REMOVED kijkt een frame later opnieuw. AFGELEID, niet gemeten: GetNamePlateForUnit in Forever.
    /reload genoeg. TESTLIJST "11 dec (pull-lampje op het monster)".
+   ✅ **2 dungeonquests in "Vast bij een quest?".** Rob: *"Slaying the Beast en de Power of Destroy. Dat zijn toevallig
+   Dungeon Quest."* Nieuw `ns.ForeverDungeonForQuest(q)` (ForeverDungeonQuests.lua): q → dungeonrij uit
+   ns.ForeverDungeonList() via ns.FOREVER_DUNGEON_QUESTS (GEMETEN: 5725 en 5761 staan onder RFC). ForeverStuck Place():
+   QuestieDB → teken van het spel → NIEUW ingang van de dungeon (src "dungeon"; Weg = d.go() van het dungeonvenster).
+   Wel een plek maar dungeonquest (niet klaar) → tweede regel "Dungeonquest: …". Nieuwe key FSTUCK_DUNGEON_FMT, 7 talen
+   van mij (woorden uit FDQ_TITLE_FMT van elk pack). /reload genoeg. NIET in het spel gezien.
 
 ⏱️ **KLUS 2 "IK HEB 30 MINUTEN" GEBOUWD (Bouwchat 11-12 (4)).** Nieuw `Modules/ForeverTime.lua` (alleen Camelot.toc
    → HERSTART). Venster op aanvraag: overzicht → Tools "I have some time" (FTIME_TOOL_NAME) of `/mh time [N]`

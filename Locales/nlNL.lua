@@ -7060,6 +7060,7 @@ ns._mhLocales.nlNL = {
 	FSTUCK_BTN = "Waar heen",
 	FSTUCK_XP_FMT = "+%s XP (%d%% van een level)",
 	FSTUCK_LOW_XP = "weinig XP",
+	FSTUCK_DUNGEON_FMT = "Dungeonquest: %s (ingang: %s)",
 	FSTUCK_TOOL_DESC = "Elke quest in je log: wat hij vraagt en de dichtstbijzijnde plek, met een knop voor de pijl.",
 	FDG_CARD_SW = "Klein baaskaartje als je een baas target",
 	FDG_CARD_SW_DESC = "In een dungeon: target een baas en een klein kaartje laat zien wat hij doet, met één tip. Een ander target haalt het weg. De knop op het kaartje opent de hele bazengids.",

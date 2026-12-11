@@ -35,6 +35,17 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 11 dec (dungeonquests in "Vast bij een quest?") — FOREVER (`/reload` is genoeg)
+
+Rob: *"Slaying the Beast en de Power of Destroy. Dat zijn toevallig Dungeon Quest."* MH kijkt nu in zijn eigen
+dungeonquest-lijst (die van het dungeonvenster).
+- [ ] **Open "Vast bij een quest?"** met Slaying the Beast en The Power to Destroy... in je log. Onder de quest staat
+  niet meer "MH weet geen plek", maar **"Dungeonquest: Ragefire Chasm (ingang: Orgrimmar)"** (en: "Dungeon quest: …
+  (entrance: …)"), met de knop **Weg**.
+- [ ] **Klik Weg**: de pijl wijst naar de ingang van die dungeon (net als de Weg-knop in het dungeonvenster).
+- [ ] **Heeft MH wél een plek** (QuestieDB aan, of het spel zet een teken op je kaart)? Dan blijft die plek staan en
+  komt "Dungeonquest: …" er als tweede regel onder.
+
 ## 11 dec (pull-lampje op het monster) — FOREVER (`/reload` is genoeg)
 
 Rob: *"liever bovenop mijn target"*. Het lampje hangt nu boven de **nameplate** (het naambalkje boven het monster) van

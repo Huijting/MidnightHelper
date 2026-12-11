@@ -73,6 +73,11 @@ local function Place(q)
 	if m then
 		return m, x, y, "game", nil
 	end
+	-- 11 Dec 2026 (Rob: "Dat zijn toevallig Dungeon Quest"): one of MH's own dungeon quests -> the dungeon's entrance.
+	local d = ns.ForeverDungeonForQuest and ns.ForeverDungeonForQuest(q)
+	if d and d.map and d.x and d.y then
+		return d.map, d.x, d.y, "dungeon", nil, d
+	end
 	return nil
 end
 
@@ -181,10 +186,14 @@ end
 -- The arrow
 --------------------------------------------------------------------------------
 local function GoTo(e)
-	local m, x, y, src = Place(e.q)
+	local m, x, y, src, _, d = Place(e.q)
 	if not m then
 		print(P .. ns:L("FSTUCK_NO_PLACE"))
 		return false
+	end
+	if src == "dungeon" and d and d.go then
+		-- The dungeon window's own way to the entrance (also across seas), not a bare waypoint.
+		return d.go()
 	end
 	if not (ns.SetBlizzardUserWaypoint and ns.SetBlizzardUserWaypoint(m, x, y)) then
 		if not ns._mhWaypointYielded then -- the Forever Leveling Guide steers: Core already said why
@@ -290,9 +299,12 @@ local function Build()
 	return f
 end
 
-local function SubLine(m, src, kind)
+local function SubLine(m, src, kind, d)
 	if not m then
 		return ns:L("FSTUCK_NO_PLACE")
+	end
+	if src == "dungeon" and d then
+		return ns:L("FSTUCK_DUNGEON_FMT"):format(d.name, d.zone)
 	end
 	local key = (kind == "turnin") and "FSTUCK_TURNIN_FMT" or "FSTUCK_WHERE_FMT"
 	return ns:L(key):format(ZoneName(m)) .. ((src == "QuestieDB") and " (QuestieDB)" or (" " .. ns:L("FSTUCK_GAME_MARK")))
@@ -330,8 +342,14 @@ Fill = function()
 			lines[#lines + 1] = (g.finished and "|cff9d9d9d" or "|cffffffff") .. "- " .. g.text .. "|r"
 		end
 		r.goals:SetText(table.concat(lines, "\n"))
-		local m, _, _, src, kind = Place(e.q)
-		r.sub:SetText(SubLine(m, src, kind))
+		local m, _, _, src, kind, d = Place(e.q)
+		local sub = SubLine(m, src, kind, d)
+		-- A dungeon quest with a place from QuestieDB or the game still says which dungeon it belongs to.
+		local dq = src ~= "dungeon" and not e.done and ns.ForeverDungeonForQuest and ns.ForeverDungeonForQuest(e.q)
+		if dq then
+			sub = sub .. "\n" .. ns:L("FSTUCK_DUNGEON_FMT"):format(dq.name, dq.zone)
+		end
+		r.sub:SetText(sub)
 		if m then
 			r.go.e = e
 			r.go:SetText(ns:L("FOV_GO_SHORT"))

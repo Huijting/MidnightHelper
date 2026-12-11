@@ -1832,6 +1832,7 @@ for k, v in pairs({
 	FSTUCK_BTN = "Para onde ir",
 	FSTUCK_XP_FMT = "+%s EXP (%d%% de um nível)",
 	FSTUCK_LOW_XP = "pouca EXP",
+	FSTUCK_DUNGEON_FMT = "Missão de %s (entrada: %s)",
 	FSTUCK_TOOL_DESC = "Cada missão do seu registro: o que ela pede e o lugar mais próximo para ir, com um botão para a seta.",
 	FDG_CARD_SW = "Cartão pequeno de chefe ao selecionar um chefe",
 	FDG_CARD_SW_DESC = "Dentro de uma masmorra: selecione um chefe como alvo e um cartão pequeno mostra o que ele faz, com uma dica. Outro alvo o esconde. O botão do cartão abre o guia de chefes inteiro.",

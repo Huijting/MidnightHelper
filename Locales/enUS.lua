@@ -7390,6 +7390,7 @@ ns._mhLocales.enUS = {
 	FSTUCK_BTN = "Where to go",
 	FSTUCK_XP_FMT = "+%s XP (%d%% of a level)",
 	FSTUCK_LOW_XP = "low XP",
+	FSTUCK_DUNGEON_FMT = "Dungeon quest: %s (entrance: %s)",
 	FSTUCK_TOOL_DESC = "Every quest in your log: what it asks and the nearest place to go, with a button for the arrow.",
 	FDG_CARD_SW = "Small boss card when you target a boss",
 	FDG_CARD_SW_DESC = "Inside a dungeon: target a boss and a small card shows what he does, with one tip. Another target hides it. The button on the card opens the whole boss guide.",

@@ -275,6 +275,37 @@ function ns.ForeverDungeonQuestsInLog(map)
 	return out
 end
 
+--- 11 Dec 2026 (Rob via Sparring 11-12: "Slaying the Beast en de Power of Destroy. Dat zijn toevallig Dungeon Quest. ...
+--- misschien dat we dat kunnen checken en dat ook erbij kunnen vermelden, in plaats van MH weet geen plek voor deze
+--- quest."): is quest q one of MH's own dungeon quests? @return the dungeon's row from ns.ForeverDungeonList() (name,
+--- zone, map/x/y = the entrance, go) or nil. Only MH's own list (ForeverDungeonQuestsData.lua); the first dungeon wins
+--- when a quest sits in more than one list (Scarlet Monastery's wings).
+local questDungeon -- q -> dungeon key, built once
+function ns.ForeverDungeonForQuest(q)
+	if not q then
+		return nil
+	end
+	if not questDungeon then
+		questDungeon = {}
+		for _, d in ipairs(ns.FOREVER_DUNGEONS or {}) do
+			for _, e in ipairs(Data()[d.key] or {}) do
+				questDungeon[e.q] = questDungeon[e.q] or d.key
+			end
+		end
+	end
+	local key = questDungeon[q]
+	if not (key and ns.ForeverDungeonList) then
+		return nil
+	end
+	local ok, list = pcall(ns.ForeverDungeonList)
+	for _, row in ipairs(ok and type(list) == "table" and list or {}) do
+		if row.key == key then
+			return row
+		end
+	end
+	return nil
+end
+
 --- For the overview's dungeon row: how many to pick up now (nil when there is no quest list for this dungeon).
 function ns.ForeverDungeonQuestCounts(key)
 	local _, n, has = Collect(key)

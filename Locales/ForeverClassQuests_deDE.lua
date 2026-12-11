@@ -1130,6 +1130,7 @@ for k, v in pairs({
 	FSTUCK_BTN = "Wohin",
 	FSTUCK_XP_FMT = "+%s EP (%d %% einer Stufe)",
 	FSTUCK_LOW_XP = "wenig EP",
+	FSTUCK_DUNGEON_FMT = "Quest für %s (Eingang: %s)",
 	FSTUCK_TOOL_DESC = "Jede Quest in deinem Questlog: was sie verlangt und der nächste Ort, mit einem Knopf für den Pfeil.",
 	FDG_CARD_SW = "Kleine Boss-Karte, wenn du einen Boss ins Ziel nimmst",
 	FDG_CARD_SW_DESC = "In einem Dungeon: Nimm einen Boss ins Ziel, und eine kleine Karte zeigt, was er tut, mit einem Tipp. Ein anderes Ziel blendet sie aus. Der Knopf auf der Karte öffnet den ganzen Bossführer.",

@@ -1121,6 +1121,7 @@ for k, v in pairs({
 	FSTUCK_BTN = "Où aller",
 	FSTUCK_XP_FMT = "+%s XP (%d %% d'un niveau)",
 	FSTUCK_LOW_XP = "peu d'XP",
+	FSTUCK_DUNGEON_FMT = "Quête pour %s (entrée : %s)",
 	FSTUCK_TOOL_DESC = "Chaque quête de ton journal : ce qu'elle demande et l'endroit le plus proche où aller, avec un bouton pour la flèche.",
 	FDG_CARD_SW = "Petite carte de boss quand tu cibles un boss",
 	FDG_CARD_SW_DESC = "Dans un donjon : cible un boss et une petite carte montre ce qu'il fait, avec un conseil. Une autre cible la cache. Le bouton de la carte ouvre tout le guide des boss.",
