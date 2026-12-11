@@ -27,7 +27,27 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    Niet op 60 (QuestXP geeft daar al nil). `/mh stuck check` print per quest de maat en LOW/not low/te weinig.
    Teksten 7 talen van ons ("wenig EP", "peu d'XP", "poca XP", "pouca EXP", "мало опыта"; XP-woord volgt FSTUCK_XP_FMT
    van hetzelfde pack). Offline proef (scratch lowxptest, nep-client, 12 controles incl. "rijen echt getekend"): goed.
-   NIET in het spel gezien. TESTLIJST "11 dec (weinig XP-label)".
+   NIET in het spel gezien. TESTLIJST "11 dec (weinig XP-label)". Commit 19bcdf4. Notion-kaartje "Wacht op jou".
+   📋 **VOOR DE OPVOLGER — nog te bouwen (Bouwchat 11-12 (3) wisselde hier, ~200k context):**
+   **1. PULL-STOPLICHT (Forever).** Klein lampje groen/oranje/rood bij je target frame, alleen bij een vijandig target
+   (buiten instances mag ook). Groen = kun je aan; oranje = pas op, 1 erbij; rood = elite of 2+ erbij. Eigen regels uit
+   de client: levelverschil (UnitLevel), UnitClassification (elite/rare/worldboss), vijandige mobs dichtbij die meedoen
+   (nameplates in bereik, UnitAffectingCombat / gericht op jou), je eigen health/mana. Tooltip = het WAAROM, één zin per
+   reden. Secret values: niets breekt, dan geen lampje. Standaard AAN, uit te zetten bij Stille helpers; `/mh pull` =
+   beslissing + reden; `/mh pull test` = via dezelfde deur (regel uit CLAUDE.md: geen testMode-tak die het spel
+   overslaat). Gaat opzij als een andere addon dit al doet (Scoutkin PullCheck: GPL, alleen het idee; voeg het toe aan
+   `docs/OPZIJ_GAAN_2026-12-11.md`). Nieuw bestand = alleen in `MidnightHelper_Camelot.toc` → HERSTART in TESTLIJST.
+   Voorbeelden van de vorm in MH: `ForeverThreat.lua` (Forever-only module met schakelaar, `/mh threat show`, andere
+   meter = opzij), Stille helpers-schakelaar FTHREAT_SW. Nameplate-dingen zijn in Forever NIET gemeten: zeg AFGELEID.
+   **2. "IK HEB 30 MINUTEN" (Forever).** Op te vragen (Tools-lijst van het overzicht / `/mh time 30`; keuze 20/30/45/60).
+   MH kiest uit je questlog wat in die tijd past: afstand via `ns.ForeverQuestieQuestSpot` (ForeverQuestieDB.lua) +
+   loop-/vliegtijd zoals de bestaande reisplanner (TravelRoute, `Modules/Travel/`) rekent; inleveren telt mee; logische
+   volgorde; eindigt bij de dichtstbijzijnde inn (rested XP; toon rested van morgen alleen als de client dat geeft,
+   GetXPExhaustion). Eerlijk "ongeveer". Pijl naar stap 1 met de bestaande Go-knop (zoals ForeverStuck GoTo). Geen
+   pop-up, niets vanzelf openen.
+   Per klus: commit + push, TESTLIJST + IDEEEN + Notion-kaartje (data source
+   `collection://4283ebab-867e-8114-b25b-000b8e9b3976`, Kolom "Wacht op jou", Soort "Test voor Rob", Wie "Bouwchat").
+   Geen release. Meld Sparring 11-12 per klus wat Rob test.
 
 🛠️ **MIDDAGPLAN BOUWCHAT 11-12 (3) (Sparring 11-12).** Rob, letterlijk via Sparring: *"Ga door"*. Alleen werk dat Rob
    NIET in het spel hoeft te zien (hij heeft vanavond al 7 tests). Geen release, geen tag. Volgorde: 1 QuestieDB contract 6,
