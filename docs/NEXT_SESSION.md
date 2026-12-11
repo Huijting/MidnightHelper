@@ -17,6 +17,23 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 11 dec (Bouwchat 11-12) — de stand
 
+✅ **DAGPLAN 11 DEC AF (Bouwchat 11-12 (2), stopte daarna op verzoek van Sparring; GEEN opvolger gestart).** Alle 5
+   klussen gebouwd, gepusht naar main, GEEN release: ab8fab8 (pijl rustig), efeef49 (welkom terug), 46a2a06 (vast bij een
+   quest?), 66e00d4 (netjes opzij gaan), 2fc3ad8 (quest-XP). Elk met TESTLIJST-sectie "11 dec (…)" bovenaan, IDEEEN-regel
+   bovenaan en Notion-kaartje (Wacht op jou). Alles NIET in het spel gezien; HERSTART nodig (ForeverWelcomeBack.lua en
+   ForeverStuck.lua zijn nieuw). Details per klus in de blokken hieronder.
+   **Open voor Rob (keuzes, niets gebouwd):**
+   - Klus 4, `docs/OPZIJ_GAAN_2026-12-11.md` deel C: C1 Pawn naast MH's upgrade-regel (advies laten), C2 Scoutkin neemt
+     elke vreemde kaartpin over → mogelijk twee pijlen (eerst in het spel kijken, dan kiezen), C3 Polestar (niets doen),
+     C4 ForeverDungeonJournal naast het baaskaartje, C5 Hekili naast Wat druk je in, C6 GTFO naast Hazards (eerst kijken),
+     C7 DBM (niets doen).
+   - Klus 5: een "weinig XP"-label kan pas met een grens (bv. % van een level); die grens is Robs keuze. Ook: "+X XP" op
+     meer plekken (questlog-tooltip, Doe dit nu) alleen als Rob het wil.
+   - Klus 3: vanzelf aanbieden staat standaard UIT (zoals het dagplan zei); aan zetten = Robs keuze na zijn test.
+   **Later (techniek):** Robs QuestieDB is 1.1.13, contract 6. MH leest de global `LibQuestieDB` (contract-5-weergave,
+   `config.deprecateLibQuestieDBGlobal = false`, GEMETEN 11 dec). Gaat die global weg, dan ForeverQuestieDB.lua `Lib()`
+   omzetten naar `GetLibQuestieDB`. Nu niets aan doen.
+
 📋 **DAGPLAN VOOR DE OPVOLGER (Sparring 11-12, 11 dec; Bouwchat 11-12 wisselde vóór klus 1 wegens lengte).** Rob,
    letterlijk: *"ik ga nu werken en ben vanavond pas weer terug, dus we kunnen voorlopig alleen maar dingen bouwen :)"*,
    *"Het is weer een lange dienst dus we hebben alle tijd."*, *"ook zitten we pas op 33 procent van onze week dus genoeg
