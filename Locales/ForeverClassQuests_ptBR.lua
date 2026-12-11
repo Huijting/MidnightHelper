@@ -1786,6 +1786,7 @@ for k, v in pairs({
 	FSTUCK_SW_DESC = "Se uma missão do seu registro ficar 20 minutos de jogo sem progresso, \"Faça isto agora\" oferece ajuda uma vez para essa missão: o que ela pede e o lugar mais próximo para ir. Nunca em combate, numa masmorra ou se você estiver morto. Desligado: você ainda pode abrir \"Travado numa missão?\" na lista Ferramentas.",
 	FSTUCK_BTN = "Para onde ir",
 	FSTUCK_XP_FMT = "+%s EXP (%d%% de um nível)",
+	FSTUCK_LOW_XP = "pouca EXP",
 	FSTUCK_TOOL_DESC = "Cada missão do seu registro: o que ela pede e o lugar mais próximo para ir, com um botão para a seta.",
 	FDG_CARD_SW = "Cartão pequeno de chefe ao selecionar um chefe",
 	FDG_CARD_SW_DESC = "Dentro de uma masmorra: selecione um chefe como alvo e um cartão pequeno mostra o que ele faz, com uma dica. Outro alvo o esconde. O botão do cartão abre o guia de chefes inteiro.",

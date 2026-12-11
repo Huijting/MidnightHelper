@@ -17,6 +17,18 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 11 dec (Bouwchat 11-12) — de stand
 
+🆕 **AVONDKLUSSEN 11 DEC (Bouwchat 11-12 (3)).** Rob via Sparring 11-12, letterlijk: *"1, 2 en 7."* (Sparrings
+   ideeënlijst). Volgorde 7 → 1 → 2. Alles Forever, geen release; per klus TESTLIJST + IDEEEN + Notion-kaartje.
+   ✅ **7 "weinig XP"-label GEBOUWD** (`ForeverStuck.lua`): oranje FSTUCK_LOW_XP achter "+X XP" als xp < ¼ van de
+   "gewone quest op jouw level". **Maat (vastgelegd):** de MEDIAAN van GetQuestLogRewardXP van de ANDERE quests in je log
+   met questlevel (C_QuestLog.GetInfo .level) binnen ±2 van UnitLevel, alleen bij ≥3 zulke quests; anders geen label.
+   Waarom zo: alleen clientdata (geen vaste XP-tabel in de client gevonden of gezocht; QuestieDB's xpDB is andermans
+   data); mediaan zodat één elite-quest de rest niet "laag" maakt; "andere" zodat de quest zichzelf niet meetelt.
+   Niet op 60 (QuestXP geeft daar al nil). `/mh stuck check` print per quest de maat en LOW/not low/te weinig.
+   Teksten 7 talen van ons ("wenig EP", "peu d'XP", "poca XP", "pouca EXP", "мало опыта"; XP-woord volgt FSTUCK_XP_FMT
+   van hetzelfde pack). Offline proef (scratch lowxptest, nep-client, 12 controles incl. "rijen echt getekend"): goed.
+   NIET in het spel gezien. TESTLIJST "11 dec (weinig XP-label)".
+
 🛠️ **MIDDAGPLAN BOUWCHAT 11-12 (3) (Sparring 11-12).** Rob, letterlijk via Sparring: *"Ga door"*. Alleen werk dat Rob
    NIET in het spel hoeft te zien (hij heeft vanavond al 7 tests). Geen release, geen tag. Volgorde: 1 QuestieDB contract 6,
    2 lint C10 (Forever-rolteksten), 3 nachtcontrole C2 blinde vlek, 4 lint [34] toc-volgorde (alleen verslag).

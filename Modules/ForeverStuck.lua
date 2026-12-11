@@ -112,6 +112,41 @@ local function XPText(xp, pct)
 	return ns:L("FSTUCK_XP_FMT"):format(n, pct or 0)
 end
 
+--- 11 Dec 2026 (Rob via Sparring 11-12, letterlijk: "1, 2 en 7." — 7 = a "low XP" word behind "+X XP"). Sparring's
+--- advice he chose: low = less than a QUARTER of what an ordinary quest at your level gives. "Ordinary" is measured from
+--- the client only, never from someone else's data: the MEDIAN XP of the OTHER quests in your log whose quest level is
+--- within 2 of yours, and only when at least 3 such quests have an XP number. Fewer = no measure = no label (honest
+--- silence; /mh stuck check says why). The median, not the mean: one big elite quest does not make the rest look low.
+--- No label at the top level (QuestXP already gives nil there).
+local LOW_PART, NEAR_LEVELS, MIN_PEERS = 0.25, 2, 3
+local function XPNorm(list, exceptQ)
+	local me = UnitLevel and UnitLevel("player")
+	if not (Readable(me) and type(me) == "number") then
+		return nil, 0
+	end
+	local vals = {}
+	for _, e in ipairs(list) do
+		if e.q ~= exceptQ and type(e.level) == "number" and math.abs(e.level - me) <= NEAR_LEVELS and e.xp then
+			vals[#vals + 1] = e.xp
+		end
+	end
+	if #vals < MIN_PEERS then
+		return nil, #vals
+	end
+	table.sort(vals)
+	local n = #vals
+	local mid = (n % 2 == 1) and vals[(n + 1) / 2] or (vals[n / 2] + vals[n / 2 + 1]) / 2
+	return mid, n
+end
+
+local function IsLowXP(e, list)
+	if not e.xp then
+		return false
+	end
+	local norm = XPNorm(list, e.q)
+	return norm ~= nil and e.xp < norm * LOW_PART
+end
+
 --- Every quest in your log: { q, title, done (complete), goals = { text, finished }, progress (number) }.
 local function Quests()
 	local out = {}
@@ -124,7 +159,9 @@ local function Quests()
 		if okI and type(info) == "table" and not info.isHeader and info.questID and info.questID > 0 then
 			local q = info.questID
 			local okC, done = pcall(C_QuestLog.IsComplete or function() return false end, q)
-			local e = { q = q, title = info.title or ("#" .. q), done = okC and done == true, goals = {}, progress = 0 }
+			local e = { q = q, title = info.title or ("#" .. q), done = okC and done == true, goals = {}, progress = 0,
+				level = (Readable(info.level) and type(info.level) == "number") and info.level or nil }
+			e.xp, e.pct = QuestXP(q)
 			if C_QuestLog.GetQuestObjectives then
 				local okO, objs = pcall(C_QuestLog.GetQuestObjectives, q)
 				for _, o in ipairs(okO and type(objs) == "table" and objs or {}) do
@@ -284,9 +321,10 @@ Fill = function()
 		r.goals:SetWidth(textW - 8)
 		r.sub:SetWidth(textW - 8)
 		local color = e.done and "|cff7fff7f" or "|cffffd100"
-		local xp, pct = QuestXP(e.q)
+		local xp, pct = e.xp, e.pct
 		r.text:SetText(color .. e.title .. "|r" .. (e.done and (" |cff7fff7f(" .. ns:L("FSTUCK_DONE") .. ")|r") or "")
-			.. (xp and (" |cff9d9d9d" .. XPText(xp, pct) .. "|r") or ""))
+			.. (xp and (" |cff9d9d9d" .. XPText(xp, pct) .. "|r") or "")
+			.. (IsLowXP(e, list) and (" |cffff9933" .. ns:L("FSTUCK_LOW_XP") .. "|r") or ""))
 		local lines = {}
 		for _, g in ipairs(e.goals) do
 			lines[#lines + 1] = (g.finished and "|cff9d9d9d" or "|cffffffff") .. "- " .. g.text .. "|r"
@@ -502,6 +540,13 @@ function ns.ForeverStuckSlash(arg)
 			local okH, have = pcall(HaveQuestRewardData or function() return "?" end, e.q)
 			print(("  %d xp: GetQuestLogRewardXP = %s, %s (ok %s); HaveQuestRewardData = %s"):format(e.q, tostring(tx),
 				tostring(bx), tostring(okX), tostring(okH and have)))
+			local norm, peers = XPNorm(list, e.q)
+			print(("  %d low-XP: quest level %s; ordinary = median of %d other quest(s) within %d levels = %s; %s"):format(
+				e.q, tostring(e.level), peers, NEAR_LEVELS, tostring(norm and math.floor(norm) or "none"),
+				not e.xp and "no XP number, no label"
+					or not norm and ("fewer than %d to compare, no label"):format(MIN_PEERS)
+					or (e.xp < norm * LOW_PART) and ("LOW: %d < a quarter of %d"):format(e.xp, math.floor(norm))
+					or "not low"))
 			print(("  %d %s%s: %s; no progress for %s s"):format(e.q, e.title, e.done and " (complete)" or "",
 				m and ("%s %s, map %d %.1f, %.1f"):format(tostring(src), tostring(kind or "marker"), m, x, y) or "no place",
 				s and tostring(math.floor(now - s.t)) or "?"))

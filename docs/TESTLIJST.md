@@ -35,6 +35,18 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 11 dec (weinig XP-label) — FOREVER (`/reload` is genoeg; test samen met "quest-XP" hieronder)
+
+Rob koos "7". Achter "+X XP" in "Stuck on a quest?" staat nu oranje **"low XP"** (nl: "weinig XP") als een quest
+minder dan een kwart geeft van een gewone quest op jouw level. "Gewoon" = de middelste XP (mediaan) van de andere
+quests in je log die binnen 2 levels van jou zitten, en alleen als er minstens 3 zijn. Buiten het spel getest
+(nep-client, 12 controles). NIET in het spel gezien.
+- [ ] **Open "Stuck on a quest?"** (overzicht → Tools) met een paar quests van jouw level in je log. Een quest met
+  heel weinig XP (bv. een "breng dit even naar"-quest) heeft oranje "low XP" achter de grijze XP. Gewone quests niet.
+  Minder dan 3 quests rond jouw level in je log: nergens "low XP" (dan kan MH niet vergelijken). Op level 60 nergens.
+- [ ] **Waarom (of waarom niet):** `/mh stuck check` print per quest: "low-XP: quest level …; ordinary = median of N
+  other quest(s) … ; LOW / not low / fewer than 3 to compare".
+
 ## 11 dec (quest-XP) — FOREVER (samen met "vast bij een quest?": HERSTART)
 
 Dagplan van Sparring, klus 5. Onderzoek A + B: de Forever-client geeft zelf de XP van een quest

@@ -26,6 +26,13 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever: "weinig XP"-label in "Stuck on a quest?" (Sparring-lijst nr. 7) — ✅ JA · gebouwd 11 dec, wacht op Robs test
+- Rob via Sparring 11-12, letterlijk: *"1, 2 en 7."* Advies dat hij koos: label bij minder dan een kwart van een gewone
+  quest op jouw level.
+- Gebouwd: oranje "low XP" achter "+X XP". Maat (uit de client, geen andermans data): mediaan-XP van de andere quests in
+  je log binnen 2 levels, minstens 3; anders geen label. Niet op 60. `/mh stuck check` zegt waarom.
+- Voor wie: N + V. Spel: F. Werk: klein (AFGELEID).
+
 ### Forever: quest-XP per quest (dagplan 11 dec, klus 5) — ✅ JA (vrije hand) · onderzoek A+B = JA, "+X XP" gebouwd 11 dec, wacht op Robs test
 - Rob via Sparring 11-12 (vrije hand). Klus 5: eerst onderzoek of de client zelf de quest-XP geeft; alleen dan tonen,
   zonder andermans data. Verslag: `docs/forever/QUEST_XP_2026-12-11.md` (A en B eens: GetQuestLogRewardXP, eerste return).
