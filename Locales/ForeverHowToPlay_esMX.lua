@@ -127,7 +127,7 @@ Un **sello** es un poder sagrado que te pones a ti mismo. Dura 30 segundos, y so
 		{ "Sellos y auras", [[
 - **Sello de Rectitud** (1): cada golpe hace daño sagrado extra. Un arma lenta hace más por golpe.
 - **Sello del cruzado** (6, en su propia tecla Alt): golpeas más rápido, pero cada golpe hace menos. Su verdadero uso es su Sentencia: el enemigo recibe entonces más daño sagrado durante 40 segundos.
-- **Sello de furia** (10): el sello para tanquear. Con un escudo, cada golpe también te da un pequeño escudo.
+- **Sello de furia** (10): el sello para tanquear. Con un escudo, cada golpe también te da un escudo de absorción tan grande como el daño sagrado del sello en ese golpe.
 - **Sello de orden** (talento, como pronto en el nivel 20): a veces los golpes hacen un gran golpe sagrado extra. En cuanto lo tienes, la tecla 3 lanza este en lugar de Sello de Rectitud.
 - **Sello de Justicia** (22), **Sello de Luz** (30), **Sello de sabiduría** (38), todos en sus propias teclas Alt: a veces los golpes aturden, te curan o te dan maná.
 - **Aura de devoción** (1): más armadura para tu grupo. **Aura de reprensión** (16): daño sagrado a todo lo que golpea a tu grupo. **Aura de concentración** (22): a los lanzadores de tu grupo se les interrumpe menos cuando reciben golpes.
@@ -775,7 +775,7 @@ Desde el nivel 1 (Golpe siniestro y Eviscerar). Luchas cuerpo a cuerpo, con daga
 - 10: ya tienes Golpe siniestro (**1**), Eviscerar (**4**), Puñalada (**2**), Sigilo (**Shift-R**), Gubia (**Shift-Q**) y Evasión (**Z**). Nuevo en el 10: Hacer picadillo (**Shift-4**), Sprint (**R**), Porrazo (**Shift-Q** en Sigilo), y un arma en cada mano (Doble empuñadura). Luego Patada (**E**) en el 12, Garrote (**1** en Sigilo) y Exponer armadura (**Shift-Z**) en el 14, Amago (**F**) en el 16, Emboscada (**2** en Sigilo) y Presto (pasivo) en el 18.
 - 20: Ruptura (**5**). Venenos, de una misión. Luego Esfumarse (**X**) en el 22, Punzar (**Shift-3**) en el 24, Sangre fría (**F1**, un talento) en el 25: tu siguiente Golpe siniestro, Puñalada, Emboscada, Eviscerar o Mutilar es crítico seguro (**crítico** = un golpe de suerte, más fuerte); reutilización de 3 minutos. Golpe bajo (**V** en Sigilo) en el 26. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
 - 30: Veneno (un talento, pasivo: sin tecla): cada Punzar da a tu veneno un 30% más de daño y un 20% más de probabilidad de aplicarse, durante 6 segundos. Golpe en los riñones (**V**). Luego Ceguera (**Shift-V**) en el 34, Sellar destino (un talento, pasivo) en el 35: un crítico con un ataque que da puntos de combo te da un punto extra.
-- 40: Mutilar (**1**, un talento; necesitas Veneno antes): 60 de Energía, golpea con las dos dagas, 2 puntos de combo, un 20% más de daño contra un enemigo envenenado. Luego Hacer picadillo rango 2 en el 42, Punzar rango 2 en el 44.
+- 40: Mutilar (**1**, un talento; necesitas Veneno antes): 60 de Energía, golpea con las dos dagas, 2 puntos de combo, un 50% más de daño contra un enemigo envenenado. Luego Hacer picadillo rango 2 en el 42, Punzar rango 2 en el 44.
 - 50: Mutilar rango 2 y Golpe en los riñones rango 2; nada nuevo para este rol.
 - 60: Mutilar rango 3 y rangos más fuertes; nada nuevo para este rol.
 **Errores de principiante:**
@@ -816,7 +816,7 @@ Desde el nivel 1 (Golpe siniestro y Sigilo). Este árbol lucha desde Sigilo: un 
 **Cada 10 niveles:**
 - 10: ya tienes Golpe siniestro (**1**), Eviscerar (**4**), Puñalada (**2**), Sigilo (**Shift-R**), Gubia (**Shift-Q**) y Evasión (**Z**). Nuevo en el 10: Porrazo (**Shift-Q** en Sigilo), Hacer picadillo (**Shift-4**), Sprint (**R**), y un arma en cada mano. Luego Patada (**E**) en el 12, Garrote (**1** en Sigilo) en el 14, Amago (**F**) en el 16, Emboscada (**2** en Sigilo) y Presto (pasivo) en el 18.
 - 20: Premeditación (**Shift-C**, un talento): 2 puntos de combo sobre tu objetivo; úsalos en 20 segundos, o se pierden; reutilización de 2 minutos. Ruptura (**5**), y Venenos de una misión. Luego Esfumarse (**X**) en el 22, Punzar (**Shift-3**) en el 24, Golpe fantasmal (**Shift-X**, un talento) en el 25: 40 de Energía, 1 punto de combo, un 15% más de esquiva durante 7 segundos; reutilización de 20 segundos. Golpe bajo (**V** en Sigilo) en el 26. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
-- 30: Hemorragia (**1**, un talento; necesitas Espadas dentadas antes): 35 de Energía, 1 punto de combo, funciona de frente; durante 15 segundos tu Ruptura y tu Garrote hacen más daño a ese enemigo. Preparación (**F3**, un talento): deja lista enseguida la reutilización de tus otros hechizos de Pícaro; su propia reutilización es de 10 minutos. Consigues uno de estos dos en el 30, el otro en el 31. Golpe en los riñones (**V**). Luego Ceguera (**Shift-V**) en el 34, Cuchillo de bota (un talento, pasivo) en el 35: Punzar puede dar 2 puntos de combo.
+- 30: Hemorragia (**1**, un talento; necesitas Espadas dentadas antes): 35 de Energía, 1 punto de combo, funciona de frente; durante 15 segundos tu Ruptura y tu Garrote hacen más daño a ese enemigo. Preparación (**F3**, un talento): deja lista enseguida la reutilización de tus otros hechizos de Pícaro; su propia reutilización es de 10 minutos. Consigues uno de estos dos en el 30, el otro en el 31. Golpe en los riñones (**V**). Luego Ceguera (**Shift-V**) en el 34, Cuchillo de bota (un talento, pasivo) en el 35: Punzar puede dar 2 puntos de combo; cuando lo hace, tu siguiente remate cuesta 10 de Energía menos.
 - 40: Marca mortal (**Q**, un talento; necesitas Preparación antes): un remate, 25 de Energía, reutilización de 10 segundos. Durante 6 segundos guarda parte de tu daño (más por punto de combo), y luego lo inflige de una vez, hasta un límite. El daño de Ruptura y de Garrote cuenta doble. Luego Hacer picadillo rango 2 y Esfumarse rango 2 en el 42, Punzar rango 2 en el 44, Marca mortal rango 2 en el 48.
 - 50: Golpe en los riñones rango 2, Marca mortal rango 3 en el 56; nada nuevo para este rol.
 - 60: Marca mortal rango 4 y rangos más fuertes; nada nuevo para este rol.
@@ -899,7 +899,7 @@ Antes de empezar: Aspecto del halcón (**Shift-R**) mientras disparas. Desde el 
 		},
 		SHAMAN = {
 			{ band = 1, title = "Elemental: daño a distancia", body = [[
-Desde el nivel 1: Descarga de relámpagos la tienes desde el principio. Rayos y fuego desde lejos. Choque de llamas llega en el 10, Cadena de relámpagos en el 32. Maestría en relámpagos es un talento, como pronto en el 40. Las guías suben de nivel como Mejora: Elemental funciona, pero gasta muchísimo maná, tienes que estar quieto para lanzar, y muchos enemigos a la vez son difíciles.
+Desde el nivel 1: Descarga de relámpagos la tienes desde el principio. Rayos y fuego desde lejos. Choque de llamas llega en el 10, Cadena de relámpagos en el 32. Maestría en relámpagos es un talento, como pronto en el 40. Las guías suben de nivel como Mejora: Elemental funciona, pero gasta muchísimo maná (desde el 30 el talento Llamada del trueno reduce a la mitad el costo de Descarga de relámpagos y Cadena de relámpagos), tienes que estar quieto para lanzar, y muchos enemigos a la vez son difíciles.
 **Orden sencillo:**
 Antes de empezar: activa Escudo de relámpagos (**Shift-Z**, desde el 8). Tótem abrasador (**5**, desde el 10, de una misión) al suelo antes del pull.
 1. Abre desde lejos con Descarga de relámpagos (**1**).
@@ -913,7 +913,7 @@ Poca salud: Ola de sanación (**C**). Enemigo demasiado cerca: Tótem Nexo Terre
 - 10: Descarga de relámpagos (**1**), Choque de tierra (**E**, desde el 4), Escudo de relámpagos (**Shift-Z**, desde el 8). Choque de llamas (**2**), Tótem abrasador (**5**, de una misión). Primeros talentos: Convección, Conmoción (pasivo). Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles. Luego Nova de Fuego (**Shift-4**) y Purgar (**Shift-Q**) en el 12, Tótem de tremor (**Shift-F**) en el 18.
 - 20: Choque de Escarcha (**4**), Lobo fantasmal (**R**), Llamada de los elementos (**Ctrl-1**). Enfoque elemental (un talento, pasivo). Luego Llamado totémico (**Shift-R**) en el 22. Vinculado a la tierra (un talento) en el 25: Tótem Nexo Terrestre (**V**) retiene a los enemigos en su sitio durante 5 segundos, solo en el momento en que lo colocas. Tótem de Magma (bloque D) en el 26.
 - 30: Llamada del trueno (un talento, pasivo). Tótem derribador (**X**), Llamada de los ancestros (**Ctrl-2**), Reencarnación (pasiva). Sobrecarga eléctrica (un talento, pasivo). Luego Cadena de relámpagos (**Shift-1**) en el 32, Furia elemental (un talento, pasivo) en el 35.
-- 40: Maestría en relámpagos (**Q**, un talento): durante 15 segundos Descarga de relámpagos se lanza 0,5 segundos más rápido y Cadena de relámpagos no tiene reutilización; reutilización de 3 minutos. Llamada de los espíritus (**Ctrl-3**), Sanación en cadena (**Shift-2**). Malla en el instructor.
+- 40: Maestría en relámpagos (**Q**, un talento): durante 15 segundos Descarga de relámpagos se lanza 0,5 segundos más rápido y Cadena de relámpagos no tiene reutilización; reutilización de 2 minutos. Llamada de los espíritus (**Ctrl-3**), Sanación en cadena (**Shift-2**). Malla en el instructor.
 - 50: rangos más fuertes de Descarga de relámpagos, Cadena de relámpagos, Choque de tierra, Choque de llamas, Nova de Fuego y Tótem abrasador; nada nuevo para este rol.
 - 60: otra vez rangos más fuertes; nada nuevo para este rol.
 **Errores de principiante:**
@@ -940,7 +940,7 @@ Después del combate: Ola de sanación (**C**). Emergencia durante un combate: O
 - 50: rangos más fuertes de Arma Viento Furioso, Arma Muerdepiedras, Choque de tierra, Descarga de relámpagos y Tótem Fuerza de la tierra; nada nuevo para este rol.
 - 60: otra vez rangos más fuertes; nada nuevo para este rol.
 **Errores de principiante:**
-- Descarga de relámpagos con menos de 5 acumulaciones de Arma vorágine. Reinicia tu temporizador de golpe. Y Arma vorágine solo ayuda a Descarga de relámpagos: no a las curas, no a Cadena de relámpagos.
+- Descarga de relámpagos con menos de 5 acumulaciones de Arma vorágine. Reinicia tu temporizador de golpe. Las acumulaciones solo sirven para Descarga de relámpagos (más rápida, más barata y más fuerte): no a las curas, no a Cadena de relámpagos.
 - Arma Muerdepiedras en un grupo mientras tú haces el daño, cuando ya tienes Parar. Con Muerdepiedras haces un 30% más de amenaza, sin ella un 30% menos. Usa Lengua de Fuego o Viento Furioso.
 - Buscar una provocación. El Chamán no tiene ninguna. Tótem Garra de piedra (**F**) hace que los enemigos ataquen al tótem, no a ti.]] },
 			{ band = 3, title = "Restauración: sanador", body = [[

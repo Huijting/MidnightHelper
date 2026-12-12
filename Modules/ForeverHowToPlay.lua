@@ -133,7 +133,7 @@ A **seal** is a holy power you put on yourself. It lasts 30 seconds, and you can
 		{ "Seals and auras", [[
 - **Seal of Righteousness** (1): every hit does extra holy damage. A slow weapon does more per hit.
 - **Seal of the Crusader** (6, own Alt key): you swing faster, but each hit does less. Its real use is its Judgement: the enemy then takes more holy damage for 40 seconds.
-- **Seal of Fury** (10): the tank seal. With a shield, every hit also gives you a small shield.
+- **Seal of Fury** (10): the tank seal. With a shield, every hit also gives you an absorb shield as big as the seal's Holy damage on that hit.
 - **Seal of Command** (talent, level 20 at the earliest): hits sometimes do a big extra holy hit. Once you have it, key 3 casts this one instead of Seal of Righteousness.
 - **Seal of Justice** (22), **Seal of Light** (30), **Seal of Wisdom** (38), all on your own Alt keys: hits sometimes stun, heal you, or give you mana.
 - **Devotion Aura** (1): more armor for your group. **Retribution Aura** (16): holy damage to anything that hits your group. **Concentration Aura** (22): casters in your group get interrupted less when they are hit.
@@ -792,7 +792,7 @@ From level 1 (Sinister Strike and Eviscerate). You fight up close, with daggers 
 - 10: you already have Sinister Strike (**1**), Eviscerate (**4**), Backstab (**2**), Stealth (**Shift-R**), Gouge (**Shift-Q**) and Evasion (**Z**). New at 10: Slice and Dice (**Shift-4**), Sprint (**R**), Sap (**Shift-Q** in Stealth), and a weapon in each hand (Dual Wield). Then Kick (**E**) at 12, Garrote (**1** in Stealth) and Expose Armor (**Shift-Z**) at 14, Feint (**F**) at 16, Ambush (**2** in Stealth) and Poised (passive) at 18.
 - 20: Rupture (**5**). Poisons, from a quest. Then Vanish (**X**) at 22, Shank (**Shift-3**) at 24, Cold Blood (**F1**, a talent) at 25: your next Sinister Strike, Backstab, Ambush, Eviscerate or Mutilate is sure to crit (**crit** = a lucky, stronger hit); cooldown 3 minutes. Cheap Shot (**V** in Stealth) at 26. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
 - 30: Venom (a talent, passive: no key): each Shank gives your poison 30% more damage and 20% more chance to land, for 6 seconds. Kidney Shot (**V**). Then Blind (**Shift-V**) at 34, Seal Fate (a talent, passive) at 35: a crit with an attack that gives combo points gives you an extra point.
-- 40: Mutilate (**1**, a talent; you need Venom first): 60 Energy, hits with both daggers, 2 combo points, 20% more damage on a poisoned enemy. Then Slice and Dice rank 2 at 42, Shank rank 2 at 44.
+- 40: Mutilate (**1**, a talent; you need Venom first): 60 Energy, hits with both daggers, 2 combo points, 50% more damage on a poisoned enemy. Then Slice and Dice rank 2 at 42, Shank rank 2 at 44.
 - 50: Mutilate rank 2 and Kidney Shot rank 2; nothing new for this role.
 - 60: Mutilate rank 3 and stronger ranks; nothing new for this role.
 **Beginner mistakes:**
@@ -833,7 +833,7 @@ From level 1 (Sinister Strike and Stealth). This tree fights from Stealth: a str
 **Per 10 levels:**
 - 10: you already have Sinister Strike (**1**), Eviscerate (**4**), Backstab (**2**), Stealth (**Shift-R**), Gouge (**Shift-Q**) and Evasion (**Z**). New at 10: Sap (**Shift-Q** in Stealth), Slice and Dice (**Shift-4**), Sprint (**R**), and a weapon in each hand. Then Kick (**E**) at 12, Garrote (**1** in Stealth) at 14, Feint (**F**) at 16, Ambush (**2** in Stealth) and Poised (passive) at 18.
 - 20: Premeditation (**Shift-C**, a talent): 2 combo points on your target; use them within 20 seconds, or they are gone; cooldown 2 minutes. Rupture (**5**), and Poisons from a quest. Then Vanish (**X**) at 22, Shank (**Shift-3**) at 24, Ghostly Strike (**Shift-X**, a talent) at 25: 40 Energy, 1 combo point, 15% more dodge for 7 seconds; cooldown 20 seconds. Cheap Shot (**V** in Stealth) at 26. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
-- 30: Hemorrhage (**1**, a talent; you need Serrated Blades first): 35 Energy, 1 combo point, works from the front; for 15 seconds your Rupture and Garrote do more damage to that enemy. Preparation (**F3**, a talent): makes the cooldown of your other Rogue spells ready right away; its own cooldown is 10 minutes. You get one of these two at 30, the other at 31. Kidney Shot (**V**). Then Blind (**Shift-V**) at 34, Boot Knife (a talent, passive) at 35: Shank can give 2 combo points.
+- 30: Hemorrhage (**1**, a talent; you need Serrated Blades first): 35 Energy, 1 combo point, works from the front; for 15 seconds your Rupture and Garrote do more damage to that enemy. Preparation (**F3**, a talent): makes the cooldown of your other Rogue spells ready right away; its own cooldown is 10 minutes. You get one of these two at 30, the other at 31. Kidney Shot (**V**). Then Blind (**Shift-V**) at 34, Boot Knife (a talent, passive) at 35: Shank can give 2 combo points; when it does, your next finisher costs 10 Energy less.
 - 40: Death Mark (**Q**, a talent; you need Preparation first): a finisher, 25 Energy, cooldown 10 seconds. For 6 seconds it saves part of your damage (more per combo point), then deals it in one go, up to a limit. Rupture and Garrote damage counts double. Then Slice and Dice rank 2 and Vanish rank 2 at 42, Shank rank 2 at 44, Death Mark rank 2 at 48.
 - 50: Kidney Shot rank 2, Death Mark rank 3 at 56; nothing new for this role.
 - 60: Death Mark rank 4 and stronger ranks; nothing new for this role.
@@ -918,7 +918,7 @@ Before you start: Aspect of the Hawk (**Shift-R**) while you shoot. From 30, Asp
 	-- Shaman: written 17 Nov 2026 by mh-writer from docs/forever/SHAMAN_ROLES_2026-11-17.md (DB2 1.60.1.70938 + guides).
 	SHAMAN = {
 		{ band = 1, title = "Elemental: damage from a distance", body = [[
-From level 1: Lightning Bolt is there from the start. Lightning and fire from a distance. Flame Shock comes at 10, Chain Lightning at 32. Lightning Mastery is a talent, 40 at the earliest. The guides level as Enhancement: Elemental works, but its mana costs are very high, you have to stand still to cast, and many enemies at once are hard.
+From level 1: Lightning Bolt is there from the start. Lightning and fire from a distance. Flame Shock comes at 10, Chain Lightning at 32. Lightning Mastery is a talent, 40 at the earliest. The guides level as Enhancement: Elemental works, but it costs a lot of mana (from 30 the talent Call of Thunder halves the cost of Lightning Bolt and Chain Lightning), you have to stand still to cast, and many enemies at once are hard.
 **Simple order:**
 Before you start: Lightning Shield (**Shift-Z**, from 8) on. Searing Totem (**5**, from 10, from a quest) down before the pull.
 1. Open from a distance with Lightning Bolt (**1**).
@@ -932,7 +932,7 @@ Low on health: Healing Wave (**C**). Enemy too close: Earthbind Totem (**V**, fr
 - 10: Lightning Bolt (**1**), Earth Shock (**E**, from 4), Lightning Shield (**Shift-Z**, from 8). Flame Shock (**2**), Searing Totem (**5**, from a quest). First talents: Convection, Concussion (passive). Talent levels here are the earliest; a perk can bring them up to 5 levels sooner. Then Fire Nova (**Shift-4**) and Purge (**Shift-Q**) at 12, Tremor Totem (**Shift-F**) at 18.
 - 20: Frost Shock (**4**), Ghost Wolf (**R**), Call of the Elements (**Ctrl-1**). Elemental Focus (a talent, passive). Then Totemic Call (**Shift-R**) at 22. Earthbound (a talent) at 25: Earthbind Totem (**V**) holds enemies in place for 5 seconds, only at the moment you put it down. Magma Totem (block D) at 26.
 - 30: Call of Thunder (a talent, passive). Grounding Totem (**X**), Call of the Ancestors (**Ctrl-2**), Reincarnation (passive). Lightning Overload (a talent, passive). Then Chain Lightning (**Shift-1**) at 32, Elemental Fury (a talent, passive) at 35.
-- 40: Lightning Mastery (**Q**, a talent): for 15 seconds Lightning Bolt casts 0.5 seconds faster and Chain Lightning has no cooldown; cooldown 3 minutes. Call of the Spirits (**Ctrl-3**), Chain Heal (**Shift-2**). Mail armor at the trainer.
+- 40: Lightning Mastery (**Q**, a talent): for 15 seconds Lightning Bolt casts 0.5 seconds faster and Chain Lightning has no cooldown; cooldown 2 minutes. Call of the Spirits (**Ctrl-3**), Chain Heal (**Shift-2**). Mail armor at the trainer.
 - 50: stronger ranks of Lightning Bolt, Chain Lightning, Earth Shock, Flame Shock, Fire Nova and Searing Totem; nothing new for this role.
 - 60: stronger ranks again; nothing new for this role.
 **Beginner mistakes:**
@@ -959,7 +959,7 @@ After the fight: Healing Wave (**C**). Emergency during a fight: Lesser Healing 
 - 50: stronger ranks of Windfury Weapon, Rockbiter Weapon, Earth Shock, Lightning Bolt and Strength of Earth Totem; nothing new for this role.
 - 60: stronger ranks again; nothing new for this role.
 **Beginner mistakes:**
-- Lightning Bolt with fewer than 5 stacks of Maelstrom Weapon. It resets your swing timer. And Maelstrom Weapon only helps Lightning Bolt: not heals, not Chain Lightning.
+- Lightning Bolt with fewer than 5 stacks of Maelstrom Weapon. It resets your swing timer. The stacks only work for Lightning Bolt (faster, cheaper and stronger): not heals, not Chain Lightning.
 - Rockbiter Weapon in a group while you deal the damage, once you have Spirit Weapons. With Rockbiter you make 30% more threat, without it 30% less. Use Flametongue or Windfury.
 - Looking for a taunt. The Shaman has none. Stoneclaw Totem (**F**) makes enemies attack the totem, not you.]] },
 		{ band = 3, title = "Restoration: healer", healer = true, body = [[
@@ -2898,7 +2898,7 @@ local ORDER_EXTRA = {
 	-- 4 Dec, Method 24 Nov, ForeverDB, Icy Veins Rotation; FS r2 ~99 dmg / 95 mana vs ES r3 ~70 / 85, DB2 71309), Earth
 	-- Shock instead on one that dies sooner, and for every direction one line right under the row (s.order): no shock
 	-- against a caster until it starts a spell (only Earth Shock interrupts, Effect 68; the shocks share one 6 s cooldown,
-	-- DB2 Category 19). The old "In a group? take turns" line (Icy Veins Leveling alone) is gone. Lightning Mastery / Rage of the Farseer (3 min) and Nature's
+	-- DB2 Category 19). The old "In a group? take turns" line (Icy Veins Leveling alone) is gone. Lightning Mastery (2 min since 7 Dec) / Rage of the Farseer (3 min) and Nature's
 	-- Swiftness are lines, not steps (T1/T2). Lesser Healing Wave is a heal (F6). A Resto Shaman alone: Flame Shock,
 	-- then Lightning Bolt (T3; no wand).
 	SHAMAN = { heal = { "Healing Wave", "Lesser Healing Wave" }, solo = { "Flame Shock", "Lightning Bolt" },

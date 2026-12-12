@@ -125,7 +125,7 @@ Um **selo** é um poder sagrado que você coloca em si mesmo. Dura 30 segundos, 
 		{ "Selos e auras", [[
 - **Selo da Retidão** (1): cada golpe causa dano sagrado extra. Uma arma lenta causa mais por golpe.
 - **Selo do Cruzado** (6, numa tecla Alt sua): você ataca mais rápido, mas cada golpe causa menos. O uso de verdade dele é o Julgamento: o inimigo então recebe mais dano sagrado por 40 segundos.
-- **Selo da Fúria** (10): o selo de tanque. Com um escudo, cada golpe também lhe dá um pequeno escudo.
+- **Selo da Fúria** (10): o selo de tanque. Com um escudo, cada golpe também lhe dá um escudo de absorção do tamanho do dano sagrado do selo nesse golpe.
 - **Selo de Comando** (talento, no mínimo nível 20): às vezes os golpes dão um grande golpe sagrado extra. Quando você o tiver, a tecla 3 lança este em vez do Selo da Retidão.
 - **Selo da Justiça** (22), **Selo da Luz** (30), **Selo da Sabedoria** (38), todos em teclas Alt suas: às vezes os golpes atordoam, curam você ou lhe dão mana.
 - **Aura de Devoção** (1): mais armadura para o seu grupo. **Aura da Retribuição** (16): dano sagrado em tudo que bate no seu grupo. **Aura de Concentração** (22): os conjuradores do seu grupo são menos interrompidos quando levam golpes.
@@ -774,7 +774,7 @@ A partir do nível 1 (Golpe Sinistro e Eviscerar). Você luta de perto, com adag
 - 10: você já tem Golpe Sinistro (**1**), Eviscerar (**4**), Punhalada pelas Costas (**2**), Furtividade (**Shift-R**), Esfaquear (**Shift-Q**) e Evasão (**Z**). Novo no 10: Retalhar (**Shift-4**), Disparada (**R**), Aturdir (**Shift-Q** na Furtividade), e uma arma em cada mão (Empunhar Duas Armas). Depois Chute (**E**) no 12, Garrote (**1** na Furtividade) e Expor Armadura (**Shift-Z**) no 14, Finta (**F**) no 16, Emboscar (**2** na Furtividade) e Presteza (passivo) no 18.
 - 20: Ruptura (**5**). Venenos, de uma missão. Depois Sumir (**X**) no 22, Estocar (**Shift-3**) no 24, Sangue Frio (**F1**, um talento) no 25: seu próximo Golpe Sinistro, Punhalada pelas Costas, Emboscar, Eviscerar ou Mutilar com certeza é crítico (**crítico** = um golpe de sorte, mais forte); recarga de 3 minutos. Golpe Baixo (**V** na Furtividade) no 26. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis.
 - 30: Peçonha (um talento, passivo: sem tecla): cada Estocar dá ao seu veneno 30% mais dano e 20% mais chance de acertar, por 6 segundos. Golpe no Rim (**V**). Depois Cegar (**Shift-V**) no 34, Selar o Destino (um talento, passivo) no 35: um crítico com um ataque que dá Pontos de Combo dá a você um ponto extra.
-- 40: Mutilar (**1**, um talento; você precisa de Peçonha antes): 60 de Energia, acerta com as duas adagas, 2 Pontos de Combo, 20% mais dano num inimigo envenenado. Depois Retalhar Grau 2 no 42, Estocar Grau 2 no 44.
+- 40: Mutilar (**1**, um talento; você precisa de Peçonha antes): 60 de Energia, acerta com as duas adagas, 2 Pontos de Combo, 50% mais dano num inimigo envenenado. Depois Retalhar Grau 2 no 42, Estocar Grau 2 no 44.
 - 50: Mutilar Grau 2 e Golpe no Rim Grau 2; nada novo para esta função.
 - 60: Mutilar Grau 3 e graus mais fortes; nada novo para esta função.
 **Erros de iniciante:**
@@ -815,7 +815,7 @@ A partir do nível 1 (Golpe Sinistro e Furtividade). Esta árvore luta a partir 
 **A cada 10 níveis:**
 - 10: você já tem Golpe Sinistro (**1**), Eviscerar (**4**), Punhalada pelas Costas (**2**), Furtividade (**Shift-R**), Esfaquear (**Shift-Q**) e Evasão (**Z**). Novo no 10: Aturdir (**Shift-Q** na Furtividade), Retalhar (**Shift-4**), Disparada (**R**), e uma arma em cada mão. Depois Chute (**E**) no 12, Garrote (**1** na Furtividade) no 14, Finta (**F**) no 16, Emboscar (**2** na Furtividade) e Presteza (passivo) no 18.
 - 20: Premeditação (**Shift-C**, um talento): 2 Pontos de Combo no seu alvo; use-os em 20 segundos, ou eles somem; recarga de 2 minutos. Ruptura (**5**), e Venenos de uma missão. Depois Sumir (**X**) no 22, Estocar (**Shift-3**) no 24, Golpe Fantasmagórico (**Shift-X**, um talento) no 25: 40 de Energia, 1 Ponto de Combo, 15% mais esquiva por 7 segundos; recarga de 20 segundos. Golpe Baixo (**V** na Furtividade) no 26. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis.
-- 30: Hemorragia (**1**, um talento; você precisa de Lâminas Serrilhadas antes): 35 de Energia, 1 Ponto de Combo, funciona pela frente; por 15 segundos sua Ruptura e seu Garrote causam mais dano a esse inimigo. Preparação (**F3**, um talento): deixa a recarga dos seus outros feitiços de Ladino pronta na hora; a recarga dela mesma é de 10 minutos. Você pega um destes dois no 30, o outro no 31. Golpe no Rim (**V**). Depois Cegar (**Shift-V**) no 34, Faca de Bota (um talento, passivo) no 35: Estocar pode dar 2 Pontos de Combo.
+- 30: Hemorragia (**1**, um talento; você precisa de Lâminas Serrilhadas antes): 35 de Energia, 1 Ponto de Combo, funciona pela frente; por 15 segundos sua Ruptura e seu Garrote causam mais dano a esse inimigo. Preparação (**F3**, um talento): deixa a recarga dos seus outros feitiços de Ladino pronta na hora; a recarga dela mesma é de 10 minutos. Você pega um destes dois no 30, o outro no 31. Golpe no Rim (**V**). Depois Cegar (**Shift-V**) no 34, Faca de Bota (um talento, passivo) no 35: Estocar pode dar 2 Pontos de Combo; quando isso acontece, seu próximo finalizador custa 10 de Energia a menos.
 - 40: Marca da Morte (**Q**, um talento; você precisa de Preparação antes): um finalizador, 25 de Energia, recarga de 10 segundos. Por 6 segundos ela guarda parte do seu dano (mais por Ponto de Combo), depois causa tudo de uma vez, até um limite. O dano de Ruptura e Garrote conta em dobro. Depois Retalhar Grau 2 e Sumir Grau 2 no 42, Estocar Grau 2 no 44, Marca da Morte Grau 2 no 48.
 - 50: Golpe no Rim Grau 2, Marca da Morte Grau 3 no 56; nada novo para esta função.
 - 60: Marca da Morte Grau 4 e graus mais fortes; nada novo para esta função.
@@ -898,7 +898,7 @@ Antes de começar: Aspecto do Falcão (**Shift-R**) enquanto você atira. A part
 		},
 		SHAMAN = {
 			{ band = 1, title = "Elemental: dano à distância", body = [[
-A partir do nível 1: Raio está lá desde o começo. Raios e fogo de longe. Choque Flamejante vem no 10, Cadeia de Raios no 32. Maestria em Raio é um talento, no mínimo nível 40. Os guias sobem de nível como Aperfeiçoamento: Elemental funciona, mas o custo de mana é muito alto, você precisa ficar parado para lançar, e muitos inimigos de uma vez são difíceis.
+A partir do nível 1: Raio está lá desde o começo. Raios e fogo de longe. Choque Flamejante vem no 10, Cadeia de Raios no 32. Maestria em Raio é um talento, no mínimo nível 40. Os guias sobem de nível como Aperfeiçoamento: Elemental funciona, mas custa muita mana (a partir do 30, o talento Chamado do Trovão corta pela metade o custo de Raio e Cadeia de Raios), você precisa ficar parado para lançar, e muitos inimigos de uma vez são difíceis.
 **Ordem simples:**
 Antes de começar: Escudo de Raios (**Shift-Z**, a partir do 8) ligado. Totem Calcinante (**5**, a partir do 10, de uma missão) no chão antes de puxar.
 1. Abra de longe com Raio (**1**).
@@ -912,7 +912,7 @@ Pouca vida: Onda Curativa (**C**). Inimigo perto demais: Totem de Prisão Terren
 - 10: Raio (**1**), Choque Terreno (**E**, a partir do 4), Escudo de Raios (**Shift-Z**, a partir do 8). Choque Flamejante (**2**), Totem Calcinante (**5**, de uma missão). Primeiros talentos: Convecção, Concussão (passivo). Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis. Depois Nova de Fogo (**Shift-4**) e Expurgar (**Shift-Q**) no 12, Totem Sísmico (**Shift-F**) no 18.
 - 20: Choque Gélido (**4**), Lobo Fantasma (**R**), Chamado dos Elementos (**Ctrl-1**). Concentração Elemental (um talento, passivo). Depois Chamado Totêmico (**Shift-R**) no 22. Prisão Terrena (um talento) no 25: Totem de Prisão Terrena (**V**) prende os inimigos no lugar por 5 segundos, só no momento em que você o coloca. Totem de Magma (bloco D) no 26.
 - 30: Chamado do Trovão (um talento, passivo). Totem de Aterramento (**X**), Chamado dos Antepassados (**Ctrl-2**), Reencarnação (passivo). Raios Sobrecarregados (um talento, passivo). Depois Cadeia de Raios (**Shift-1**) no 32, Fúria Elemental (um talento, passivo) no 35.
-- 40: Maestria em Raio (**Q**, um talento): por 15 segundos Raio é lançado 0,5 segundo mais rápido e Cadeia de Raios não tem recarga; recarga de 3 minutos. Chamado dos Espíritos (**Ctrl-3**), Cura Encadeada (**Shift-2**). Malha no treinador.
+- 40: Maestria em Raio (**Q**, um talento): por 15 segundos Raio é lançado 0,5 segundo mais rápido e Cadeia de Raios não tem recarga; recarga de 2 minutos. Chamado dos Espíritos (**Ctrl-3**), Cura Encadeada (**Shift-2**). Malha no treinador.
 - 50: graus mais fortes de Raio, Cadeia de Raios, Choque Terreno, Choque Flamejante, Nova de Fogo e Totem Calcinante; nada novo para esta função.
 - 60: graus mais fortes de novo; nada novo para esta função.
 **Erros de iniciante:**
@@ -939,7 +939,7 @@ Depois da luta: Onda Curativa (**C**). Emergência durante a luta: Onda Curativa
 - 50: graus mais fortes de Arma de Fúria dos Ventos, Arma Trinca-pedra, Choque Terreno, Raio e Totem da Força da Terra; nada novo para esta função.
 - 60: graus mais fortes de novo; nada novo para esta função.
 **Erros de iniciante:**
-- Raio com menos de 5 acúmulos de Arma da Voragem. Ele reinicia o tempo do seu golpe. E Arma da Voragem só ajuda Raio: não as curas, não Cadeia de Raios.
+- Raio com menos de 5 acúmulos de Arma da Voragem. Ele reinicia o tempo do seu golpe. Os acúmulos só funcionam para Raio (mais rápido, mais barato e mais forte): não as curas, não Cadeia de Raios.
 - Arma Trinca-pedra em grupo enquanto você causa o dano, depois de ter Armas Espirituais. Com Trinca-pedra você gera 30% mais ameaça, sem ela 30% menos. Use Labaredas ou Fúria dos Ventos.
 - Procurar uma provocação. O Xamã não tem. Totem da Garra de Pedra (**F**) faz os inimigos atacarem o totem, não você.]] },
 			{ band = 3, title = "Restauração: curandeiro", body = [[

@@ -35,6 +35,18 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 12 dec (class tuning van 7 dec) — FOREVER (`/reload` is genoeg)
+
+Blizzard veranderde op 7 dec een paar class-spells. Zes zinnen in "How you play" zeiden daardoor iets wat niet meer klopt.
+Alleen lezen, niets te doen in een gevecht.
+
+- [ ] Rogue: "How you play" → Assassination, regel "40: Mutilate" zegt **50%** meer schade op een vergiftigde vijand.
+      Subtlety, regel "30: Hemorrhage …" eindigt met Boot Knife: "…your next finisher costs 10 Energy less."
+- [ ] Paladin: "How you play" → regel "Seal of Fury (10)" zegt "an absorb shield as big as the seal's Holy damage". Het
+      wapenadvies voor tanken (Which weapon?) zegt hetzelfde, zonder "small".
+- [ ] Shaman: "How you play" → Elemental "40: Lightning Mastery … cooldown **2 minutes**". Eerste regel van Elemental noemt
+      Call of Thunder vanaf 30. Enhancement: "The stacks only work for Lightning Bolt (faster, cheaper and stronger)".
+
 ## 12 dec (ijsmuur Flooded Chamber, na de hotfix van 7 dec) — MIDNIGHT (geen code veranderd)
 
 Onze tip zegt: alleen vuur smelt de ijsmuur, ook de Omnium Folio-rune Rune of Unleashed Fire. Twee onderzoeksrondes

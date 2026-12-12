@@ -29,6 +29,31 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    4 dec-fix de muur als doel uitsluit; B ziet geen reden (wie de muur target, heeft hem als hoofddoel). Geen speler-
    melding na 4 dec gevonden, niet "werkt" en niet "stuk". → één test in het spel (TESTLIJST "12 dec (ijsmuur)").
    Bewust NIET veranderd: "Core Rune Rune of …" (A: dubbel "Rune"; leest raar maar is niet fout; 8 talen voor cosmetica).
+   ✅ **Klus 2 Class Tuning Forever 7 dec (Druid, Paladin, Priest, Rogue, Shaman).** Per class ronde A + ronde B, allebei
+   mh-research (Opus), onafhankelijk; bronnen GEMETEN: Kaivax forum 2438971 + Blizzard "WoW: Forever Hotfixes" 24315281
+   (t/m 11 dec), DB2 forever 1.60.1.71346. Gebouwd (A+B eens, of A twijfel + B fout; vaste ja controleronde):
+   - Rogue Mutilate "20% more damage on a poisoned enemy" → 50% (A+B FOUT). Boot Knife-zin + "when it does, your next
+     finisher costs 10 Energy less" (A twijfel, B fout).
+   - Paladin Seal of Fury "a small shield" → "an absorb shield as big as the seal's Holy damage on that hit" (100% i.p.v.
+     50% van de schade, GEMETEN DB2 20163 $m2=100); zelfde in FWADV_PAL_4 (A twijfel, B fout).
+   - Shaman Lightning Mastery cooldown 3 → 2 minuten (A+B FOUT, DB2 16166 = 120000 ms). "Maelstrom Weapon only helps
+     Lightning Bolt" → "The stacks only work for Lightning Bolt (faster, cheaper and stronger)" (het talent geeft nu ook
+     spell hit; A+B FOUT). Elemental "mana costs very high" + "(from 30 Call of Thunder halves …)" (A+B twijfel, zelfde
+     voorstel).
+   - Druid 0 fouten (A+B). Priest 0 fouten (A+B).
+   - en + nl van mij; de/fr/es/esMX/pt/ru (+ it voor FWADV_PAL_4) door mh-writer (van ons). git diff: 6 regels per
+     ForeverHowToPlay_<taal>.lua, 5 in Translations2026, 1 in enUS/nlNL/ruRU. class_check 0 FOUT / 0 NAKIJKEN, lint 0 HARD,
+     check_drift alleen de 3 oude keys.
+   🔴 Releasepoort: de NIEUWE zinnen zelf zijn nog niet door een aparte controleronde gegaan (ze komen uit de A+B-rondes).
+   Vóór een release: mini-controleronde A+B op deze 7 Engelse zinnen + de vertalingen.
+   ⏭️ Open, NIET gebouwd: Druid B-twijfels (A zag ze niet): "Lacerate … until it has 5 stacks" (gidsen na de tuning: blijven
+   gebruiken + verversen) en "Bear Form makes a lot more threat" (nog waar; form-modifier 115% ongewijzigd). Shaman B-twijfel
+   "Chain Lightning costs a lot of mana" (A: klopt). Rogue: Hemorrhage 40% en de Aggression-volgorde (Mobalytics van vóór de
+   buff) — alleen B, AFGELEID.
+   ⏭️ **Na de reset van 15 dec (US) / 16 dec (EU)**: Kaivax "WoW Forever Class Tuning Incoming - December 15" (forum
+   2447984): Power Infusion altijd ook op de Priest zelf → ForeverHowToPlay "on yourself or a caster", FHOWTO_EARLY_PINF_FMT
+   en FMAC_S_PRIEST_POWERINFUSE aanpassen; Soul Warding 15% → 60% ("costs less" te zuinig). Ook Paladin, Shaman (healing),
+   Warrior. Eerst in DB2 meten als het live is.
    ✅ **Klus 3 "I have 30 minutes" vinkt zelf af** (ForeverTime.lua). Terwijl het venster open staat: QUEST_LOG_UPDATE,
    QUEST_TURNED_IN, QUEST_REMOVED (pcall) en PLAYER_UPDATE_RESTING → na 0,3 s `Fill(true)` = zelfde plan, per stap
    `StepState`: target "done" als IsComplete (en nog in log) of IsQuestFlaggedCompleted; turnin "done" als

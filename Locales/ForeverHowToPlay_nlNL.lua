@@ -118,7 +118,7 @@ Een **seal** is een heilige kracht die je op jezelf zet. Hij duurt 30 seconden, 
 		{ "Seals en aura's", [[
 - **Seal of Righteousness** (1): elke klap doet extra holy-schade. Een traag wapen doet meer per klap.
 - **Seal of the Crusader** (6, eigen Alt-toets): je slaat sneller, maar elke klap doet minder. Het echte nut is zijn Judgement: de vijand krijgt dan 40 seconden lang meer holy-schade.
-- **Seal of Fury** (10): de tank-seal. Met een schild geeft elke klap je ook een klein schild.
+- **Seal of Fury** (10): de tank-seal. Met een schild geeft elke klap je ook een absorb-schild zo groot als de Holy damage van de seal bij die klap.
 - **Seal of Command** (talent, op z'n vroegst level 20): klappen doen soms een grote extra holy-klap. Heb je hem, dan cast toets 3 deze in plaats van Seal of Righteousness.
 - **Seal of Justice** (22), **Seal of Light** (30), **Seal of Wisdom** (38), allemaal op je eigen Alt-toetsen: klappen geven soms een stun, healen je, of geven je mana.
 - **Devotion Aura** (1): meer armor voor je groep. **Retribution Aura** (16): holy-schade op alles wat je groep slaat. **Concentration Aura** (22): casters in je groep worden minder vaak onderbroken als ze geraakt worden.
@@ -766,7 +766,7 @@ Vanaf level 1 (Sinister Strike en Eviscerate). Je vecht van dichtbij, met dolken
 - 10: je hebt al Sinister Strike (**1**), Eviscerate (**4**), Backstab (**2**), Stealth (**Shift-R**), Gouge (**Shift-Q**) en Evasion (**Z**). Nieuw op 10: Slice and Dice (**Shift-4**), Sprint (**R**), Sap (**Shift-Q** in Stealth), en een wapen in elke hand (Dual Wield). Daarna Kick (**E**) op 12, Garrote (**1** in Stealth) en Expose Armor (**Shift-Z**) op 14, Feint (**F**) op 16, Ambush (**2** in Stealth) en Poised (passief) op 18.
 - 20: Rupture (**5**). Poisons, uit een quest. Daarna Vanish (**X**) op 22, Shank (**Shift-3**) op 24, Cold Blood (**F1**, een talent) op 25: je volgende Sinister Strike, Backstab, Ambush, Eviscerate of Mutilate is zeker een crit (**crit** = een sterkere geluksklap); cooldown 3 minuten. Cheap Shot (**V** in Stealth) op 26. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
 - 30: Venom (een talent, passief: geen toets): elke Shank geeft je gif 6 seconden lang 30% meer schade en 20% meer kans om aan te slaan. Kidney Shot (**V**). Daarna Blind (**Shift-V**) op 34, Seal Fate (een talent, passief) op 35: een crit met een aanval die combo points geeft, geeft je een extra punt.
-- 40: Mutilate (**1**, een talent; je hebt eerst Venom nodig): 60 Energy, slaat met beide dolken, 2 combo points, 20% meer schade op een vergiftigde vijand. Daarna Slice and Dice rank 2 op 42, Shank rank 2 op 44.
+- 40: Mutilate (**1**, een talent; je hebt eerst Venom nodig): 60 Energy, slaat met beide dolken, 2 combo points, 50% meer schade op een vergiftigde vijand. Daarna Slice and Dice rank 2 op 42, Shank rank 2 op 44.
 - 50: Mutilate rank 2 en Kidney Shot rank 2; niets nieuws voor deze rol.
 - 60: Mutilate rank 3 en sterkere ranks; niets nieuws voor deze rol.
 **Beginnersfouten:**
@@ -807,7 +807,7 @@ Vanaf level 1 (Sinister Strike en Stealth). Deze boom vecht vanuit Stealth: een 
 **Per 10 levels:**
 - 10: je hebt al Sinister Strike (**1**), Eviscerate (**4**), Backstab (**2**), Stealth (**Shift-R**), Gouge (**Shift-Q**) en Evasion (**Z**). Nieuw op 10: Sap (**Shift-Q** in Stealth), Slice and Dice (**Shift-4**), Sprint (**R**), en een wapen in elke hand. Daarna Kick (**E**) op 12, Garrote (**1** in Stealth) op 14, Feint (**F**) op 16, Ambush (**2** in Stealth) en Poised (passief) op 18.
 - 20: Premeditation (**Shift-C**, een talent): 2 combo points op je doel; gebruik ze binnen 20 seconden, anders zijn ze weg; cooldown 2 minuten. Rupture (**5**), en Poisons uit een quest. Daarna Vanish (**X**) op 22, Shank (**Shift-3**) op 24, Ghostly Strike (**Shift-X**, een talent) op 25: 40 Energy, 1 combo point, 7 seconden lang 15% meer dodge; cooldown 20 seconden. Cheap Shot (**V** in Stealth) op 26. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
-- 30: Hemorrhage (**1**, een talent; je hebt eerst Serrated Blades nodig): 35 Energy, 1 combo point, werkt van voren; 15 seconden lang doen je Rupture en Garrote meer schade op die vijand. Preparation (**F3**, een talent): zet de cooldown van je andere Rogue-spells meteen op nul; zijn eigen cooldown is 10 minuten. Eén van deze twee krijg je op 30, de andere op 31. Kidney Shot (**V**). Daarna Blind (**Shift-V**) op 34, Boot Knife (een talent, passief) op 35: Shank kan 2 combo points geven.
+- 30: Hemorrhage (**1**, een talent; je hebt eerst Serrated Blades nodig): 35 Energy, 1 combo point, werkt van voren; 15 seconden lang doen je Rupture en Garrote meer schade op die vijand. Preparation (**F3**, een talent): zet de cooldown van je andere Rogue-spells meteen op nul; zijn eigen cooldown is 10 minuten. Eén van deze twee krijg je op 30, de andere op 31. Kidney Shot (**V**). Daarna Blind (**Shift-V**) op 34, Boot Knife (een talent, passief) op 35: Shank kan 2 combo points geven; als dat gebeurt, kost je volgende finisher 10 Energy minder.
 - 40: Death Mark (**Q**, een talent; je hebt eerst Preparation nodig): een finisher, 25 Energy, cooldown 10 seconden. Hij bewaart 6 seconden lang een deel van je schade (meer per combo point) en deelt die daarna in één keer uit, tot een maximum. Schade van Rupture en Garrote telt dubbel. Daarna Slice and Dice rank 2 en Vanish rank 2 op 42, Shank rank 2 op 44, Death Mark rank 2 op 48.
 - 50: Kidney Shot rank 2, Death Mark rank 3 op 56; niets nieuws voor deze rol.
 - 60: Death Mark rank 4 en sterkere ranks; niets nieuws voor deze rol.
@@ -892,7 +892,7 @@ Vooraf: Aspect of the Hawk (**Shift-R**) zolang je schiet. Vanaf 30 Aspect of th
 		-- Shaman (17 nov 2026), zelfde band en volgorde als in Modules/ForeverHowToPlay.lua.
 		SHAMAN = {
 			{ band = 1, title = "Elemental: schade van een afstand", body = [[
-Vanaf level 1: Lightning Bolt heb je vanaf het begin. Bliksem en vuur van een afstand. Flame Shock komt op 10, Chain Lightning op 32. Lightning Mastery is een talent, op z'n vroegst 40. De gidsen levelen als Enhancement: Elemental kan, maar kost heel veel mana, je moet stilstaan om te casten, en veel vijanden tegelijk is lastig.
+Vanaf level 1: Lightning Bolt heb je vanaf het begin. Bliksem en vuur van een afstand. Flame Shock komt op 10, Chain Lightning op 32. Lightning Mastery is een talent, op z'n vroegst 40. De gidsen levelen als Enhancement: Elemental kan, maar kost heel veel mana (vanaf 30 halveert het talent Call of Thunder de kosten van Lightning Bolt en Chain Lightning), je moet stilstaan om te casten, en veel vijanden tegelijk is lastig.
 **Simpele volgorde:**
 Vooraf: Lightning Shield (**Shift-Z**, vanaf 8) aan. Searing Totem (**5**, vanaf 10, uit een quest) neerzetten vóór de pull.
 1. Open van een afstand met Lightning Bolt (**1**).
@@ -906,7 +906,7 @@ Weinig health: Healing Wave (**C**). Vijand te dichtbij: Earthbind Totem (**V**,
 - 10: Lightning Bolt (**1**), Earth Shock (**E**, vanaf 4), Lightning Shield (**Shift-Z**, vanaf 8). Flame Shock (**2**), Searing Totem (**5**, uit een quest). Eerste talenten: Convection, Concussion (passief). Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken. Daarna Fire Nova (**Shift-4**) en Purge (**Shift-Q**) op 12, Tremor Totem (**Shift-F**) op 18.
 - 20: Frost Shock (**4**), Ghost Wolf (**R**), Call of the Elements (**Ctrl-1**). Elemental Focus (een talent, passief). Daarna Totemic Call (**Shift-R**) op 22. Earthbound (een talent) op 25: Earthbind Totem (**V**) zet vijanden 5 seconden vast, alleen op het moment dat je hem neerzet. Magma Totem (blok D) op 26.
 - 30: Call of Thunder (een talent, passief). Grounding Totem (**X**), Call of the Ancestors (**Ctrl-2**), Reincarnation (passief). Lightning Overload (een talent, passief). Daarna Chain Lightning (**Shift-1**) op 32, Elemental Fury (een talent, passief) op 35.
-- 40: Lightning Mastery (**Q**, een talent): 15 seconden lang cast Lightning Bolt 0,5 seconde sneller en heeft Chain Lightning geen cooldown; cooldown 3 minuten. Call of the Spirits (**Ctrl-3**), Chain Heal (**Shift-2**). Mail-armor bij de trainer.
+- 40: Lightning Mastery (**Q**, een talent): 15 seconden lang cast Lightning Bolt 0,5 seconde sneller en heeft Chain Lightning geen cooldown; cooldown 2 minuten. Call of the Spirits (**Ctrl-3**), Chain Heal (**Shift-2**). Mail-armor bij de trainer.
 - 50: sterkere ranks van Lightning Bolt, Chain Lightning, Earth Shock, Flame Shock, Fire Nova en Searing Totem; niets nieuws voor deze rol.
 - 60: weer sterkere ranks; niets nieuws voor deze rol.
 **Beginnersfouten:**
@@ -933,7 +933,7 @@ Na het gevecht: Healing Wave (**C**). In nood tijdens het gevecht: Lesser Healin
 - 50: sterkere ranks van Windfury Weapon, Rockbiter Weapon, Earth Shock, Lightning Bolt en Strength of Earth Totem; niets nieuws voor deze rol.
 - 60: weer sterkere ranks; niets nieuws voor deze rol.
 **Beginnersfouten:**
-- Lightning Bolt met minder dan 5 stacks Maelstrom Weapon. Dat zet je swing timer terug. En Maelstrom Weapon helpt alleen Lightning Bolt: geen heals, geen Chain Lightning.
+- Lightning Bolt met minder dan 5 stacks Maelstrom Weapon. Dat zet je swing timer terug. De stacks werken alleen voor Lightning Bolt (sneller, goedkoper en sterker): geen heals, geen Chain Lightning.
 - Rockbiter Weapon in een groep terwijl jij de schade doet, als je Spirit Weapons hebt. Met Rockbiter maak je 30% meer threat, zonder 30% minder. Gebruik Flametongue of Windfury.
 - Een taunt zoeken. De Shaman heeft er geen. Stoneclaw Totem (**F**) laat vijanden de totem aanvallen, niet jou.]] },
 			{ band = 3, title = "Restoration: healer", body = [[

@@ -126,7 +126,7 @@ Ein **Siegel** ist eine heilige Kraft, die du auf dich legst. Es hält 30 Sekund
 		{ "Siegel und Auren", [[
 - **Siegel der Rechtschaffenheit** (1): Jeder Treffer macht zusätzlichen Heiligschaden. Eine langsame Waffe macht mehr pro Treffer.
 - **Siegel des Kreuzfahrers** (6, eigene Alt-Taste): Du schlägst schneller zu, aber jeder Treffer macht weniger. Sein eigentlicher Nutzen ist sein Richturteil: Der Gegner nimmt dann 40 Sekunden lang mehr Heiligschaden.
-- **Siegel des Furors** (10): das Tank-Siegel. Mit einem Schild gibt dir jeder Treffer auch einen kleinen Schutzschild.
+- **Siegel des Furors** (10): das Tank-Siegel. Mit einem Schild gibt dir jeder Treffer auch einen Schutzschild, so groß wie der Heiligschaden des Siegels bei diesem Treffer.
 - **Siegel des Befehls** (Talent, frühestens Stufe 20): Treffer machen manchmal einen großen zusätzlichen Heiligtreffer. Sobald du es hast, wirkt Taste 3 dieses Siegel statt Siegel der Rechtschaffenheit.
 - **Siegel der Gerechtigkeit** (22), **Siegel des Lichts** (30), **Siegel der Weisheit** (38), alle auf deinen eigenen Alt-Tasten: Treffer betäuben manchmal, heilen dich oder geben dir Mana.
 - **Aura der Hingabe** (1): mehr Rüstung für deine Gruppe. **Aura der Vergeltung** (16): Heiligschaden an alles, was deine Gruppe trifft. **Aura der Konzentration** (22): Zauberwirker in deiner Gruppe werden seltener unterbrochen, wenn sie getroffen werden.
@@ -775,7 +775,7 @@ Ab Stufe 1 (Finsterer Stoß und Ausweiden). Du kämpfst aus der Nähe, mit Dolch
 - 10: Du hast schon Finsterer Stoß (**1**), Ausweiden (**4**), Meucheln (**2**), Verstohlenheit (**Shift-R**), Solarplexus (**Shift-Q**) und Entrinnen (**Z**). Neu mit 10: Zerhäckseln (**Shift-4**), Sprinten (**R**), Kopfnuss (**Shift-Q** in Verstohlenheit) und eine Waffe in jeder Hand (Beidhändigkeit). Danach Tritt (**E**) mit 12, Erdrosseln (**1** in Verstohlenheit) und Rüstung schwächen (**Shift-Z**) mit 14, Finte (**F**) mit 16, Hinterhalt (**2** in Verstohlenheit) und Bereitschaft (passiv) mit 18.
 - 20: Blutung (**5**). Gifte, aus einer Quest. Danach Verschwinden (**X**) mit 22, Scharfe Klinge (**Shift-3**) mit 24, Kaltblütigkeit (**F1**, ein Talent) mit 25: Dein nächster Finsterer Stoß, Meucheln, Hinterhalt, Ausweiden oder Verstümmeln trifft sicher kritisch (**kritischer Treffer** = ein glücklicher, stärkerer Treffer); Abklingzeit 3 Minuten. Fieser Trick (**V** in Verstohlenheit) mit 26. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
 - 30: Toxin (ein Talent, passiv: keine Taste): Jede Scharfe Klinge gibt deinem Gift 6 Sekunden lang 30% mehr Schaden und 20% mehr Chance zu wirken. Nierenhieb (**V**). Danach Blenden (**Shift-V**) mit 34, Schicksal besiegeln (ein Talent, passiv) mit 35: Ein kritischer Treffer mit einem Angriff, der Combopunkte gibt, gibt dir einen Extrapunkt.
-- 40: Verstümmeln (**1**, ein Talent; du brauchst zuerst Toxin): 60 Energie, trifft mit beiden Dolchen, 2 Combopunkte, 20% mehr Schaden auf einen vergifteten Gegner. Danach Zerhäckseln Rang 2 mit 42, Scharfe Klinge Rang 2 mit 44.
+- 40: Verstümmeln (**1**, ein Talent; du brauchst zuerst Toxin): 60 Energie, trifft mit beiden Dolchen, 2 Combopunkte, 50% mehr Schaden auf einen vergifteten Gegner. Danach Zerhäckseln Rang 2 mit 42, Scharfe Klinge Rang 2 mit 44.
 - 50: Verstümmeln Rang 2 und Nierenhieb Rang 2; nichts Neues für diese Rolle.
 - 60: Verstümmeln Rang 3 und stärkere Ränge; nichts Neues für diese Rolle.
 **Anfängerfehler:**
@@ -816,7 +816,7 @@ Ab Stufe 1 (Finsterer Stoß und Verstohlenheit). Dieser Baum kämpft aus der Ver
 **Alle 10 Stufen:**
 - 10: Du hast schon Finsterer Stoß (**1**), Ausweiden (**4**), Meucheln (**2**), Verstohlenheit (**Shift-R**), Solarplexus (**Shift-Q**) und Entrinnen (**Z**). Neu mit 10: Kopfnuss (**Shift-Q** in Verstohlenheit), Zerhäckseln (**Shift-4**), Sprinten (**R**) und eine Waffe in jeder Hand. Danach Tritt (**E**) mit 12, Erdrosseln (**1** in Verstohlenheit) mit 14, Finte (**F**) mit 16, Hinterhalt (**2** in Verstohlenheit) und Bereitschaft (passiv) mit 18.
 - 20: Konzentration (**Shift-C**, ein Talent): 2 Combopunkte auf deinem Ziel; nutz sie innerhalb von 20 Sekunden, sonst sind sie weg; Abklingzeit 2 Minuten. Blutung (**5**) und Gifte aus einer Quest. Danach Verschwinden (**X**) mit 22, Scharfe Klinge (**Shift-3**) mit 24, Geisterhafter Stoß (**Shift-X**, ein Talent) mit 25: 40 Energie, 1 Combopunkt, 7 Sekunden lang 15% mehr Ausweichen; Abklingzeit 20 Sekunden. Fieser Trick (**V** in Verstohlenheit) mit 26. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
-- 30: Blutsturz (**1**, ein Talent; du brauchst zuerst Gezahnte Klingen): 35 Energie, 1 Combopunkt, wirkt von vorn; 15 Sekunden lang machen deine Blutung und dein Erdrosseln an diesem Gegner mehr Schaden. Vorbereitung (**F3**, ein Talent): macht die Abklingzeit deiner anderen Schurkenzauber sofort bereit; ihre eigene Abklingzeit ist 10 Minuten. Eins davon bekommst du mit 30, das andere mit 31. Nierenhieb (**V**). Danach Blenden (**Shift-V**) mit 34, Stiefelmesser (ein Talent, passiv) mit 35: Scharfe Klinge kann 2 Combopunkte geben.
+- 30: Blutsturz (**1**, ein Talent; du brauchst zuerst Gezahnte Klingen): 35 Energie, 1 Combopunkt, wirkt von vorn; 15 Sekunden lang machen deine Blutung und dein Erdrosseln an diesem Gegner mehr Schaden. Vorbereitung (**F3**, ein Talent): macht die Abklingzeit deiner anderen Schurkenzauber sofort bereit; ihre eigene Abklingzeit ist 10 Minuten. Eins davon bekommst du mit 30, das andere mit 31. Nierenhieb (**V**). Danach Blenden (**Shift-V**) mit 34, Stiefelmesser (ein Talent, passiv) mit 35: Scharfe Klinge kann 2 Combopunkte geben; wenn das passiert, kostet dein nächster Finisher 10 Energie weniger.
 - 40: Todesmal (**Q**, ein Talent; du brauchst zuerst Vorbereitung): ein Finisher, 25 Energie, Abklingzeit 10 Sekunden. 6 Sekunden lang speichert es einen Teil deines Schadens (mehr pro Combopunkt) und teilt ihn dann auf einmal aus, bis zu einer Grenze. Schaden von Blutung und Erdrosseln zählt doppelt. Danach Zerhäckseln Rang 2 und Verschwinden Rang 2 mit 42, Scharfe Klinge Rang 2 mit 44, Todesmal Rang 2 mit 48.
 - 50: Nierenhieb Rang 2, Todesmal Rang 3 mit 56; nichts Neues für diese Rolle.
 - 60: Todesmal Rang 4 und stärkere Ränge; nichts Neues für diese Rolle.
@@ -899,7 +899,7 @@ Bevor du anfängst: Aspekt des Falken (**Shift-R**), während du schießt. Ab 30
 		},
 		SHAMAN = {
 			{ band = 1, title = "Elementar: Schaden aus der Ferne", body = [[
-Ab Stufe 1: Blitzschlag hast du von Anfang an. Blitz und Feuer aus der Ferne. Flammenschock kommt mit 10, Kettenblitzschlag mit 32. Blitzbeherrschung ist ein Talent, frühestens 40. Die Guides leveln als Verstärkung: Elementar klappt, aber seine Manakosten sind sehr hoch, du musst zum Zaubern stillstehen, und viele Gegner auf einmal sind schwer.
+Ab Stufe 1: Blitzschlag hast du von Anfang an. Blitz und Feuer aus der Ferne. Flammenschock kommt mit 10, Kettenblitzschlag mit 32. Blitzbeherrschung ist ein Talent, frühestens 40. Die Guides leveln als Verstärkung: Elementar klappt, aber es kostet viel Mana (ab 30 halbiert das Talent Ruf des Donners die Kosten von Blitzschlag und Kettenblitzschlag), du musst zum Zaubern stillstehen, und viele Gegner auf einmal sind schwer.
 **Einfache Reihenfolge:**
 Bevor du anfängst: Blitzschlagschild (**Shift-Z**, ab 8) an. Totem der Verbrennung (**5**, ab 10, aus einer Quest) vor dem Pull aufstellen.
 1. Eröffne aus der Ferne mit Blitzschlag (**1**).
@@ -913,7 +913,7 @@ Wenig Gesundheit: Welle der Heilung (**C**). Gegner zu nah: Totem der Erdbindung
 - 10: Blitzschlag (**1**), Erdschock (**E**, ab 4), Blitzschlagschild (**Shift-Z**, ab 8). Flammenschock (**2**), Totem der Verbrennung (**5**, aus einer Quest). Erste Talente: Konvektion, Erschütterung (passiv). Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen. Danach Feuernova (**Shift-4**) und Reinigen (**Shift-Q**) mit 12, Totem des Erdstoßes (**Shift-F**) mit 18.
 - 20: Frostschock (**4**), Geisterwolf (**R**), Ruf der Elemente (**Ctrl-1**). Elementarfokus (ein Talent, passiv). Danach Totemischer Ruf (**Shift-R**) mit 22. Erdgebunden (ein Talent) mit 25: Totem der Erdbindung (**V**) hält Gegner 5 Sekunden lang an ihrem Platz fest, nur in dem Moment, in dem du es aufstellst. Totem der glühenden Magma (Block D) mit 26.
 - 30: Ruf des Donners (ein Talent, passiv). Totem der Erdung (**X**), Ruf der Urahnen (**Ctrl-2**), Reinkarnation (passiv). Blitzschlag-Überladung (ein Talent, passiv). Danach Kettenblitzschlag (**Shift-1**) mit 32, Elementarfuror (ein Talent, passiv) mit 35.
-- 40: Blitzbeherrschung (**Q**, ein Talent): 15 Sekunden lang wird Blitzschlag 0,5 Sekunden schneller gewirkt, und Kettenblitzschlag hat keine Abklingzeit; Abklingzeit 3 Minuten. Ruf der Geister (**Ctrl-3**), Kettenheilung (**Shift-2**). Panzer beim Lehrer: dann kannst du Schwere Rüstung tragen.
+- 40: Blitzbeherrschung (**Q**, ein Talent): 15 Sekunden lang wird Blitzschlag 0,5 Sekunden schneller gewirkt, und Kettenblitzschlag hat keine Abklingzeit; Abklingzeit 2 Minuten. Ruf der Geister (**Ctrl-3**), Kettenheilung (**Shift-2**). Panzer beim Lehrer: dann kannst du Schwere Rüstung tragen.
 - 50: stärkere Ränge von Blitzschlag, Kettenblitzschlag, Erdschock, Flammenschock, Feuernova und Totem der Verbrennung; nichts Neues für diese Rolle.
 - 60: wieder stärkere Ränge; nichts Neues für diese Rolle.
 **Anfängerfehler:**
@@ -940,7 +940,7 @@ Nach dem Kampf: Welle der Heilung (**C**). Notfall im Kampf: Geringe Welle der H
 - 50: stärkere Ränge von Waffe des Windzorns, Waffe des Felsbeißers, Erdschock, Blitzschlag und Totem der Erdstärke; nichts Neues für diese Rolle.
 - 60: wieder stärkere Ränge; nichts Neues für diese Rolle.
 **Anfängerfehler:**
-- Blitzschlag mit weniger als 5 Stapeln Waffe des Mahlstroms. Er setzt deinen Schlagtimer zurück. Und Waffe des Mahlstroms hilft nur Blitzschlag: nicht Heilungen, nicht Kettenblitzschlag.
+- Blitzschlag mit weniger als 5 Stapeln Waffe des Mahlstroms. Er setzt deinen Schlagtimer zurück. Die Stapel wirken nur für Blitzschlag (schneller, billiger und stärker): nicht Heilungen, nicht Kettenblitzschlag.
 - Waffe des Felsbeißers in einer Gruppe, während du den Schaden machst, sobald du Waffen der Geister hast. Mit Felsbeißer machst du 30% mehr Bedrohung, ohne ihn 30% weniger. Nimm Flammenzunge oder Windzorn.
 - Einen Spott suchen. Der Schamane hat keinen. Totem der Steinklaue (**F**) bringt Gegner dazu, das Totem anzugreifen, nicht dich.]] },
 			{ band = 3, title = "Wiederherstellung: Heiler", body = [[

@@ -127,7 +127,7 @@ Un **sceau** est un pouvoir sacré que tu poses sur toi. Il dure 30 secondes, et
 		{ "Sceaux et auras", [[
 - **Sceau de piété** (1) : chaque coup inflige des dégâts sacrés en plus. Une arme lente en inflige plus par coup.
 - **Sceau du Croisé** (6, sur ta propre touche Alt) : tu frappes plus vite, mais chaque coup fait moins de dégâts. Son vrai intérêt, c'est son Jugement : l'ennemi subit alors plus de dégâts sacrés pendant 40 secondes.
-- **Sceau de fureur** (10) : le sceau du tank. Avec un bouclier, chaque coup te donne aussi un petit bouclier.
+- **Sceau de fureur** (10) : le sceau du tank. Avec un bouclier, chaque coup te donne aussi un bouclier d'absorption aussi grand que les dégâts sacrés du sceau sur ce coup.
 - **Sceau d'autorité** (talent, au plus tôt au niveau 20) : tes coups font parfois un gros coup sacré en plus. Dès que tu l'as, la touche 3 lance celui-ci au lieu de Sceau de piété.
 - **Sceau de justice** (22), **Sceau de lumière** (30), **Sceau de sagesse** (38), tous sur tes propres touches Alt : tes coups peuvent parfois étourdir, te soigner ou te rendre du mana.
 - **Aura de dévotion** (1) : plus d'armure pour ton groupe. **Aura de vindicte** (16) : des dégâts sacrés à tout ce qui frappe ton groupe. **Aura de concentration** (22) : les lanceurs de sorts de ton groupe sont moins souvent interrompus quand ils sont frappés.
@@ -775,7 +775,7 @@ Dès le niveau 1 (Attaque pernicieuse et Eviscération). Tu te bats au corps à 
 - 10 : tu as déjà Attaque pernicieuse (**1**), Eviscération (**4**), Attaque sournoise (**2**), Camouflage (**Shift-R**), Suriner (**Shift-Q**) et Evasion (**Z**). Nouveau au 10 : Débiter (**Shift-4**), Sprint (**R**), Assommer (**Shift-Q** en Camouflage), et une arme dans chaque main (Ambidextrie). Puis Coup de pied (**E**) au 12, Garrot (**1** en Camouflage) et Exposer l'armure (**Shift-Z**) au 14, Feinte (**F**) au 16, Embuscade (**2** en Camouflage) et En garde (passif) au 18.
 - 20 : Rupture (**5**). Poisons, via une quête. Puis Disparition (**X**) au 22, Surin (**Shift-3**) au 24, Sang froid (**F1**, un talent) au 25 : ta prochaine Attaque pernicieuse, Attaque sournoise, Embuscade, Eviscération ou Estropier fait à coup sûr un critique (**critique** = un coup chanceux, plus fort) ; cooldown 3 minutes. Coup bas (**V** en Camouflage) au 26. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.
 - 30 : Toxine (un talent, passif : pas de touche) : chaque Surin donne à ton poison 30 % de dégâts en plus et 20 % de chances en plus de toucher, pendant 6 secondes. Aiguillon perfide (**V**). Puis Cécité (**Shift-V**) au 34, Scelle le destin (un talent, passif) au 35 : un critique avec une attaque qui donne des points de combo te donne un point en plus.
-- 40 : Estropier (**1**, un talent ; il te faut d'abord Toxine) : 60 Énergie, frappe avec les deux dagues, 2 points de combo, 20 % de dégâts en plus sur un ennemi empoisonné. Puis Débiter Rang 2 au 42, Surin Rang 2 au 44.
+- 40 : Estropier (**1**, un talent ; il te faut d'abord Toxine) : 60 Énergie, frappe avec les deux dagues, 2 points de combo, 50 % de dégâts en plus sur un ennemi empoisonné. Puis Débiter Rang 2 au 42, Surin Rang 2 au 44.
 - 50 : Estropier Rang 2 et Aiguillon perfide Rang 2 ; rien de nouveau pour ce rôle.
 - 60 : Estropier Rang 3 et des rangs plus forts ; rien de nouveau pour ce rôle.
 **Erreurs de débutant :**
@@ -816,7 +816,7 @@ Dès le niveau 1 (Attaque pernicieuse et Camouflage). Cet arbre se bat depuis le
 **Tous les 10 niveaux :**
 - 10 : tu as déjà Attaque pernicieuse (**1**), Eviscération (**4**), Attaque sournoise (**2**), Camouflage (**Shift-R**), Suriner (**Shift-Q**) et Evasion (**Z**). Nouveau au 10 : Assommer (**Shift-Q** en Camouflage), Débiter (**Shift-4**), Sprint (**R**), et une arme dans chaque main. Puis Coup de pied (**E**) au 12, Garrot (**1** en Camouflage) au 14, Feinte (**F**) au 16, Embuscade (**2** en Camouflage) et En garde (passif) au 18.
 - 20 : Préméditation (**Shift-C**, un talent) : 2 points de combo sur ta cible ; utilise-les dans les 20 secondes, sinon ils disparaissent ; cooldown 2 minutes. Rupture (**5**), et Poisons via une quête. Puis Disparition (**X**) au 22, Surin (**Shift-3**) au 24, Frappe fantomatique (**Shift-X**, un talent) au 25 : 40 Énergie, 1 point de combo, 15 % d'esquive en plus pendant 7 secondes ; cooldown 20 secondes. Coup bas (**V** en Camouflage) au 26. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.
-- 30 : Hémorragie (**1**, un talent ; il te faut d'abord Lames dentelées) : 35 Énergie, 1 point de combo, marche de face ; pendant 15 secondes, ta Rupture et ton Garrot font plus de dégâts à cet ennemi. Préparation (**F3**, un talent) : rend tes autres sorts de Voleur prêts tout de suite ; son propre cooldown est de 10 minutes. Tu reçois l'un des deux au 30, l'autre au 31. Aiguillon perfide (**V**). Puis Cécité (**Shift-V**) au 34, Couteau de jet (un talent, passif) au 35 : Surin peut donner 2 points de combo.
+- 30 : Hémorragie (**1**, un talent ; il te faut d'abord Lames dentelées) : 35 Énergie, 1 point de combo, marche de face ; pendant 15 secondes, ta Rupture et ton Garrot font plus de dégâts à cet ennemi. Préparation (**F3**, un talent) : rend tes autres sorts de Voleur prêts tout de suite ; son propre cooldown est de 10 minutes. Tu reçois l'un des deux au 30, l'autre au 31. Aiguillon perfide (**V**). Puis Cécité (**Shift-V**) au 34, Couteau de jet (un talent, passif) au 35 : Surin peut donner 2 points de combo ; dans ce cas, ton prochain coup de grâce coûte 10 Énergie de moins.
 - 40 : Marque de mort (**Q**, un talent ; il te faut d'abord Préparation) : un coup de grâce, 25 Énergie, cooldown 10 secondes. Pendant 6 secondes, elle garde une partie de tes dégâts (plus par point de combo), puis les inflige d'un coup, jusqu'à une limite. Les dégâts de Rupture et de Garrot comptent double. Puis Débiter Rang 2 et Disparition Rang 2 au 42, Surin Rang 2 au 44, Marque de mort Rang 2 au 48.
 - 50 : Aiguillon perfide Rang 2, Marque de mort Rang 3 au 56 ; rien de nouveau pour ce rôle.
 - 60 : Marque de mort Rang 4 et des rangs plus forts ; rien de nouveau pour ce rôle.
@@ -899,7 +899,7 @@ Avant de commencer : Aspect du faucon (**Shift-R**) pendant que tu tires. Dès 3
 		},
 		SHAMAN = {
 			{ band = 1, title = "Elémentaire : dégâts à distance", body = [[
-Dès le niveau 1 : Eclair est là dès le début. La foudre et le feu, à distance. Horion de flammes arrive au 10, Chaîne d'éclairs au 32. Maîtrise de la foudre est un talent, au plus tôt au niveau 40. Les guides montent de niveau en Amélioration : Elémentaire marche, mais ses coûts en mana sont très élevés, tu dois rester immobile pour lancer tes sorts, et beaucoup d'ennemis à la fois, c'est difficile.
+Dès le niveau 1 : Eclair est là dès le début. La foudre et le feu, à distance. Horion de flammes arrive au 10, Chaîne d'éclairs au 32. Maîtrise de la foudre est un talent, au plus tôt au niveau 40. Les guides montent de niveau en Amélioration : Elémentaire marche, mais il coûte beaucoup de mana (dès 30, le talent Appel de la foudre divise par deux le coût d'Eclair et de Chaîne d'éclairs), tu dois rester immobile pour lancer tes sorts, et beaucoup d'ennemis à la fois, c'est difficile.
 **Ordre simple :**
 Avant de commencer : Bouclier de foudre (**Shift-Z**, dès 8) actif. Totem incendiaire (**5**, dès 10, via une quête) posé avant d'attirer.
 1. Ouvre de loin avec Eclair (**1**).
@@ -913,7 +913,7 @@ Peu de vie : Vague de soins (**C**). Ennemi trop près : Totem de lien terrestre
 - 10 : Eclair (**1**), Horion de terre (**E**, dès 4), Bouclier de foudre (**Shift-Z**, dès 8). Horion de flammes (**2**), Totem incendiaire (**5**, via une quête). Premiers talents : Convection, Commotion (passif). Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux. Puis Nova de feu (**Shift-4**) et Expiation (**Shift-Q**) au 12, Totem de Séisme (**Shift-F**) au 18.
 - 20 : Horion de givre (**4**), Loup fantôme (**R**), Appel des éléments (**Ctrl-1**). Focalisation élémentaire (un talent, passif). Puis Appel totémique (**Shift-R**) au 22. Lien terrestre (un talent) au 25 : Totem de lien terrestre (**V**) immobilise les ennemis pendant 5 secondes, seulement au moment où tu le poses. Totem de Magma (bloc D) au 26.
 - 30 : Appel de la foudre (un talent, passif). Totem de Glèbe (**X**), Appel des ancêtres (**Ctrl-2**), Réincarnation (passif). Surcharge de foudre (un talent, passif). Puis Chaîne d'éclairs (**Shift-1**) au 32, Fureur élémentaire (un talent, passif) au 35.
-- 40 : Maîtrise de la foudre (**Q**, un talent) : pendant 15 secondes, Eclair s'incante 0,5 seconde plus vite et Chaîne d'éclairs n'a pas de cooldown ; cooldown 3 minutes. Appel des esprits (**Ctrl-3**), Salve de guérison (**Shift-2**). Mailles chez le maître de classe.
+- 40 : Maîtrise de la foudre (**Q**, un talent) : pendant 15 secondes, Eclair s'incante 0,5 seconde plus vite et Chaîne d'éclairs n'a pas de cooldown ; cooldown 2 minutes. Appel des esprits (**Ctrl-3**), Salve de guérison (**Shift-2**). Mailles chez le maître de classe.
 - 50 : rangs plus forts d'Eclair, Chaîne d'éclairs, Horion de terre, Horion de flammes, Nova de feu et Totem incendiaire ; rien de nouveau pour ce rôle.
 - 60 : encore des rangs plus forts ; rien de nouveau pour ce rôle.
 **Erreurs de débutant :**
@@ -940,7 +940,7 @@ Après le combat : Vague de soins (**C**). Urgence pendant un combat : Vague de 
 - 50 : rangs plus forts d'Arme Furie-des-vents, Arme Croque-roc, Horion de terre, Eclair et Totem de Force de la Terre ; rien de nouveau pour ce rôle.
 - 60 : encore des rangs plus forts ; rien de nouveau pour ce rôle.
 **Erreurs de débutant :**
-- Eclair avec moins de 5 cumuls d'Arme du Maelström. Il remet ton temps d'attaque à zéro. Et Arme du Maelström n'aide qu'Eclair : pas les soins, pas Chaîne d'éclairs.
+- Eclair avec moins de 5 cumuls d'Arme du Maelström. Il remet ton temps d'attaque à zéro. Les cumuls ne marchent que pour Eclair (plus rapide, moins cher et plus fort) : pas les soins, pas Chaîne d'éclairs.
 - Arme Croque-roc en groupe quand c'est toi qui fais les dégâts, une fois que tu as Armes spirituelles. Avec Croque-roc, tu crées 30 % de menace en plus, sans elle 30 % en moins. Utilise Langue de feu ou Furie-des-vents.
 - Chercher une provocation. Le Chaman n'en a pas. Totem de Griffes de pierre (**F**) force les ennemis à attaquer le totem, pas toi.]] },
 			{ band = 3, title = "Restauration : soigneur", body = [[
