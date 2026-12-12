@@ -17,6 +17,31 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 12 dec (Bouwchat 12-12) — de stand
 
+🧱 **BOUWCHAT 12-12 (5): Hunter-bouwlijst 1-6 GEBOUWD** (opdracht van Bouwchat (4) via de ingang; punt 6 = Rob via
+   Sparring, letterlijk: *"Altijd vecht-aspect (Aanbevolen)"*). Geen release. Rob test vandaag niet. TESTLIJST "12 dec
+   (Hunter-controleronde: zes reparaties)".
+   1. FMAC_C_HUNTER_PETCARE → "No pet: Call Pet. Pet dead: hold Shift for Revive Pet. Otherwise: Mend Pet (from level 12)."
+      Alleen tekst (macro-code ongewijzigd; `[@pet,dead]` doet in Forever niets, AFGELEID uit Robs melding 10 dec).
+   2. FMAC_C_HUNTER_MELEEWEAVE "otherwise" → "and Raptor Strike on your next swing".
+   3. Ctrl-Z-drankje: NIEUW `ns.ForeverBestConsumable(listKey, lvl, have, maxHealth)` (ForeverReadyBoardData.lua, onderaan).
+      hpot = grootste verwachte heal nu (pct × UnitHealthMax voor Restored), groepen gewoon+rejuv → Discolored → SoD; gelijk =
+      lijstvolgorde. Andere lijsten: lijstvolgorde zoals voorheen. Gebruikt door KeyBlock FixedWant (dus ook de Ctrl-Z-swap)
+      en ForeverHowToPlay StoneLines. heal-getallen GEMETEN (DB2 1.60.1.71346, ItemXItemEffect→ItemEffect→SpellEffect
+      Effect 10 BasePointsF = gemiddelde): Minor 100, Lesser 200, Healing 400, Greater 650, Superior 1000, Major 1750,
+      rejuv 150/938/2000, Discolored 200-3500, SoD 1500/650, Restored = Effect 136 30%. De oude getallen waren ~80%.
+      Offline: scratch potiontest 13/13. ⏭️ mpot heeft ook een gok-plek (Restored Mana 20%): NIET aangeraakt.
+   4. Rapid Fire BM + MM "(…cooldown 5 minutes; Rapid Killing makes it shorter)" (DB2 415405 zelf nagemeten).
+   5. Volley-regel in "What comes later" (DB2 1510 nagemeten); FWADV_HUN_1 + <S:1978> "and your other shots"; SV "From 30, in
+      the row of Strider Kick: …"; Trueshot Aura "party or raid within 45 yards" (DB2 19506); FWIW_REAGENTS_B "(bow or
+      crossbow)"; code-commentaar SV-AOE (Category 2: Multi/Aimed 6 s, Strider Kick 8 s).
+   6. ForeverBuffs hunterAspect `neverPick` Cheetah + Pack: niet onthouden (CHOICE_OF), oude "last" overgeslagen, niet in de
+      tooltip-lijst (NEVER_PICK). Cheetah/Pack AAN telt nog als aanwezig. Aspect-macro FMAC_C_HUNTER_ASPECTS ongewijzigd.
+   en + nl van mij; de/fr/es/esMX/pt/ru/it door mh-writer (van ons).
+   🔴 Releasepoort: deze nieuwe Hunter-zinnen zijn nog niet door een eigen controleronde gegaan.
+   🔄 **ROGUE-controleronde loopt**: 3 stukken × A + B (allemaal mh-research, Opus): 1 = ForeverHowToPlay class 294 + rol 781;
+   2 = macro's, ForeverBlock_Rogue, FHOWTO_EARLY/AOE/dagger, poisons; 3 = FWADV_ROG, FRACE_*_ROG, MainStats/Direction/
+   TalentNext. Rapporten `docs/forever/ROGUE_CONTROLERONDE_{A,B}{1,2,3}_2026-12-12.md`.
+
 🧱 **BOUWCHAT 12-12 (4): klussen 1, 2, 3 en 6** (Rob via Sparring, letterlijk: *"Begin maar met 1, 2, 3 en 6."*). Geen
    release. Rob test vandaag niet.
    ✅ **Klus 1 Omnium Folio-rune (DELVE_CHEST_FLOODED_HINT/_INSIDE/ALL_SKIPPED_FLOODED): KLOPT, niets veranderd.**
@@ -74,7 +99,7 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    - X en Y zijn KLAAR (alle 6 rapporten in docs/forever/). Y: A 0 FOUT/1 TWIJFEL, B 0 FOUT/1 TWIJFEL. X: A 2 FOUT/5 TWIJFEL,
      B 1 FOUT/2 TWIJFEL.
    ⏭️⏭️ **VOOR DE OPVOLGER — HUNTER BOUWLIJST** (gewogen door Bouwchat 12-12 (4); vaste ja controleronde = bevestigde fouten +
-   advies bouwen, keuzes naar Sparring). Nog NIETS van de Hunter gebouwd. Lees de 6 rapporten voor de details.
+   advies bouwen, keuzes naar Sparring). ✅ Punt 1-6 GEBOUWD door Bouwchat 12-12 (5), zie het blok bovenaan.
    Bouwen (A+B eens):
    1. FMAC_C_HUNTER_PETCARE (enUS:6108) + ForeverMacros.lua:416-425: "Dead pet or Shift: Revive Pet" klopt niet — een dode
       pet is in Forever geen unit (Rob 10 dec, ForeverBuffs.lua:129-134), dus `[@pet,dead]` vuurt niet en `[nopet]` geeft

@@ -238,6 +238,7 @@ Aspect of the Monkey on (from 4, block D) until you have Aspect of the Hawk. Hun
 - 32: Flare (block D): throw it at a spot up to 30 yards away, and for 30 seconds every hidden or invisible enemy within 10 yards of it shows up, such as a Rogue in Stealth (cooldown 15 seconds).
 - 26: Rapid Fire on Q. 30: Feign Death on X (stand up again within 6 minutes, or you really die), Aspect of the Beast (block D; a Survival Hunter gets it on a key). 34: Explosive Trap takes over Shift-2.
 - 40: Mail: learn it at your class trainer, then you can wear mail armor.
+- 40: Volley (block D), from the trainer: you keep firing at a spot you pick, and every enemy there takes Arcane damage; use it on a group of enemies.
 - 40: Aspect of the Pack (block D): you and your group within 30 yards run 30% faster, but whoever gets hit is dazed (much slower) for 4 seconds, so use it only to travel.
 - 46: Aspect of the Wild (block D): you and your party and raid members within 30 yards take less damage from Nature spells (Nature resistance 45, and 60 from level 56); it replaces your Aspect of the Hawk, because only one aspect can be on.
 - All four traps (Immolation Trap, Freezing Trap, Frost Trap and Explosive Trap) share one 30-second cooldown; you can have one Fire trap and one Frost trap on the ground at a time, so never Freezing Trap and Frost Trap together.]] },
@@ -855,7 +856,7 @@ Before you start: Aspect of the Hawk on (**Shift-R**). The Deadly Aspects talent
 5. Aimed Shot (**4**, from 20) while you stand still. Two or more enemies: Multi-Shot (**Shift-1**, from 18) instead. They share one cooldown.
 6. Auto Shot (**Shift-Z**) keeps going. Arcane Shot (**3**): before 25, just use it. From 25 only when you already have 2 hawks: it shares a cooldown with Summon Hawk.
 7. Pet almost dead: Mend Pet (**F2**, from 12). Enemy on you: Intimidation (**Shift-3**, from 30) or Disengage (**Z**, from 20). Disengage is no jump: it makes the enemy want you less, up close, and stops your auto-attack. Real trouble: Feign Death (**X**, from 30).
-8. Tough enemy: Bestial Wrath (**F1**, from 40) together with Rapid Fire (**Q**, from 26; cooldown 5 minutes).
+8. Tough enemy: Bestial Wrath (**F1**, from 40) together with Rapid Fire (**Q**, from 26; cooldown 5 minutes; Rapid Killing makes it shorter).
 **Per 10 levels:**
 - 10: your pet, from the class quests. Aspect of the Hawk (**Shift-R**). First talents: Deadly Aspects, Endurance Training. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner. Then Mend Pet (**F2**) at 12, Multi-Shot (**Shift-1**) at 18.
 - 20: Aimed Shot (**4**, from the trainer), Aspect of the Cheetah (**R**), Disengage (**Z**), Freezing Trap (**V**). Talents: Bestial Swiftness (your pet runs 30% faster; you need it for Intimidation), Unleashed Fury, Pathfinding.
@@ -879,11 +880,11 @@ Before you start: Aspect of the Hawk (**Shift-R**) and Trueshot Aura (**Shift-X*
 6. Auto Shot (**Shift-Z**) keeps going.
 7. Two or more enemies: Multi-Shot (**Shift-1**, from 18) instead of Aimed Shot. A big group: Volley (block D, from 40).
 8. Enemy at you: Scatter Shot (**E**, from 30), then step away. Concussive Shot (**Shift-Q**) slows it.
-9. Tough enemy: Rapid Fire (**Q**, from 26; cooldown 5 minutes) at the start.
+9. Tough enemy: Rapid Fire (**Q**, from 26; cooldown 5 minutes; Rapid Killing makes it shorter) at the start.
 **Per 10 levels:**
 - 10: your pet, from the class quests. Aspect of the Hawk (**Shift-R**). First talents: Lethal Attacks, Hawk Eye, Improved Concussive Shot; from 15: Careful Aim, Efficiency, Improved Stings. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner. Then Multi-Shot (**Shift-1**) at 18.
 - 20: Aimed Shot (**4**), from the trainer: a 2-second cast, cooldown 6 seconds, shared with Multi-Shot. Talents: Rapid Killing, Improved Arcane Shot, Lone Wolf. Aspect of the Cheetah (**R**), Disengage (**Z**), Freezing Trap (**V**).
-- 30: Scatter Shot (**E**, a talent): the enemy is confused for 4 seconds, and any damage breaks it; cooldown 30 seconds. Feign Death (**X**). Before that: Trueshot Aura (**Shift-X**, a talent) at 25: more Ranged Attack Power for your party, for 30 minutes. Rapid Fire (**Q**) at 26.
+- 30: Scatter Shot (**E**, a talent): the enemy is confused for 4 seconds, and any damage breaks it; cooldown 30 seconds. Feign Death (**X**). Before that: Trueshot Aura (**Shift-X**, a talent) at 25: more Ranged Attack Power for your party or raid within 45 yards, for 30 minutes. Rapid Fire (**Q**) at 26.
 - 40: Sniper Shot (**Shift-4**, a talent; you need Trueshot Aura first): cooldown 15 seconds, and your next 3 shots reach 10 yards further. Volley (block D). Before that: Trueshot Aura rank 2 at the trainer at 32, Ranged Weapon Specialization (a talent, passive) at 35.
 - 50: stronger ranks: Aimed Shot at 44 and 52, Sniper Shot at 48, Trueshot Aura and Volley at 50. After 40 the guides put your points in Beast Mastery: Summon Hawk (**Shift-F1**) once you have 15 points there.
 - 60: stronger ranks again; nothing new for this role.
@@ -906,7 +907,7 @@ Before you start: Aspect of the Hawk (**Shift-R**) while you shoot. From 30, Asp
 **Per 10 levels:**
 - 10: your pet, from the class quests. Raptor Strike (**5**) you have from level 1. First talents: Improved Tracking (more damage against the kind of enemy you track: switch on the tracking for that kind, for example Track Beasts against animals), Deflection; from 15: Savage Strikes, Survivalist, Entrapment, Improved Wing Clip. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner. Then Wing Clip (**Shift-F**) at 12, Mongoose Bite (**Shift-C**) and Immolation Trap (**Shift-2**) at 16.
 - 20: Deterrence (**C**, a talent): 25% more dodge and parry for 10 seconds; cooldown 5 minutes. Freezing Trap (**V**), Aimed Shot (**4**), Dual Wield (passive, trainer). Disengage (**Z**): no jump; it lowers your **threat** (how much an enemy wants to attack you) up close, and stops your auto-attack. Talents: Surefooted, Clever Traps.
-- 30: Strider Kick (a talent): 100% weapon damage, then you run 30% faster for 3 seconds. Aspect of the Beast (trainer): more Melee Attack Power. With Survival chosen and "Swap keys" on, both have their own key; otherwise they are on block D. Feign Death (**X**). Before that: Counterattack (**Shift-V**, a talent; you need Deterrence first), from 25 or 30 (the sources differ): it becomes active after you parry, and holds the enemy in place for 5 seconds. Predator's Edge (a talent, passive) from 25. Also in this row: Expose Prey, Resourcefulness, Survivalist's Discipline.
+- 30: Strider Kick (a talent): 100% weapon damage, then you run 30% faster for 3 seconds. Aspect of the Beast (trainer): more Melee Attack Power. With Survival chosen and "Swap keys" on, both have their own key; otherwise they are on block D. Feign Death (**X**). Before that: Counterattack (**Shift-V**, a talent; you need Deterrence first), from 25 or 30 (the sources differ): it becomes active after you parry, and holds the enemy in place for 5 seconds. Predator's Edge (a talent, passive) from 25. From 30, in the row of Strider Kick: Expose Prey, Resourcefulness, Survivalist's Discipline.
 - 40: Lacerating Strikes (a talent, passive; you need Expose Prey first): Mongoose Bite also makes the enemy bleed. Before that: Explosive Trap takes **Shift-2** at 34, Lightning Reflexes (a talent, passive) at 35.
 - 50: stronger ranks: Counterattack at 42 and 54, Mongoose Bite at 44, Explosive Trap at 44 and 54, Raptor Strike at 48, Aspect of the Beast at 50. The guides disagree on where your points go after 40.
 - 60: stronger ranks again; nothing new for this role.
@@ -1294,6 +1295,12 @@ local function StoneLines(token)
 		return ok and type(n) == "number" and n or 0
 	end
 	local function best(list)
+		-- 12 Dec 2026: same pick as Ctrl-Z (ns.ForeverBestConsumable: biggest heal for potions, list order else).
+		for key, l in pairs(C) do
+			if l == list and ns.ForeverBestConsumable then
+				return ns.ForeverBestConsumable(key, lvl, function(id) return count(id) > 0 end)
+			end
+		end
 		for _, e in ipairs(list or {}) do
 			if e.item and lvl >= (e.lvl or 1) and count(e.item) > 0 then
 				return e.item
@@ -2595,6 +2602,9 @@ local AOE_ORDER = {
 	-- enemies, and Multi-Shot leaves the 1-enemy row (it shares its cooldown with Aimed Shot, Wowhead 2643; Icy Veins
 	-- BM/MM: "never used in single-target combat … against 2 or more targets, this should always be used"). Survival:
 	-- Explosive Trap leaves the 1-enemy row (Icy Veins SV uses no trap on one enemy; Warcraft Tavern Immolation).
+	-- 12 Dec 2026 (controleronde A2Y, MEASURED SpellCategories/SpellCooldowns 71346): Multi-Shot, Aimed Shot AND Strider
+	-- Kick (1317257) share Category 2: Multi-Shot and Aimed Shot lock the other two for 6 s, Strider Kick for 8 s. So a
+	-- Survival from 30 who uses Multi-Shot on one enemy puts his Strider Kick on hold.
 	HUNTER = {
 		{ band = 1, min = 2, need = { "Multi-Shot" }, drop1 = { "Multi-Shot" },
 			order = { "Multi-Shot", "Explosive Trap", "Volley" } },

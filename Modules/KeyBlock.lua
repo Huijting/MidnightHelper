@@ -778,10 +778,10 @@ local function FixedWant(fixed)
 		local list = listKey and ns.FOREVER_CONSUMABLES[listKey]
 		if listKey then
 			local lvl = (UnitLevel and UnitLevel("player")) or 1
-			for _, e in ipairs(list or {}) do
-				if e.item and lvl >= (e.lvl or 1) and InBags(e.item) then
-					return { kind = "item", id = e.item }
-				end
+			-- 12 Dec 2026: the healing potion is the biggest heal you carry, not the first of the list.
+			local best = ns.ForeverBestConsumable and ns.ForeverBestConsumable(listKey, lvl, InBags)
+			if best then
+				return { kind = "item", id = best }
 			end
 			if not list or #list == 0 then
 				return nil, "no measured " .. fixed .. " ids for Forever yet"

@@ -243,33 +243,37 @@ ns.FOREVER_CONSUMABLES = {
 
 	-- Health potions: plain first, then rejuvenation (also mana), then Discolored (75% comes back as poison/disease),
 	-- then two Season of Discovery copies Wowhead says "may not be in WoW: Forever". All share potion category 4 (120 s).
+	-- 12 Dec 2026: heal = the AVERAGE heal, MEASURED in Forever DB2 1.60.1.71346 (ItemXItemEffect -> ItemEffect.SpellID
+	-- -> SpellEffect Effect 10 EffectBasePointsF; Restored 282011 = spell 1312698, Effect 136 "heal 30% of max").
+	-- The place in this list no longer decides which one Ctrl-Z gets: ns.ForeverBestConsumable (below) takes the
+	-- biggest heal right now (pct x your max health for Restored), plain + rejuvenation first, then Discolored, then SoD.
 	hpot = {
-		{ item = 13446, lvl = 45, heal = 1400 },             -- Major Healing Potion
-		{ item = 282011, lvl = 1, pct = 30 },                -- Restored Healing Potion (BoP, 30% HP; place in the list is a guess)
-		{ item = 3928, lvl = 35, heal = 800 },               -- Superior Healing Potion
-		{ item = 288896, lvl = 1, heal = 800 },              -- Superior Healing Potion (ilvl 30 copy)
-		{ item = 18839, lvl = 35, heal = 800 },              -- Combat Healing Potion (PvP rank 5)
-		{ item = 1710, lvl = 21, heal = 520 },               -- Greater Healing Potion
-		{ item = 287977, lvl = 1, heal = 520 },              -- Greater Healing Potion (account-bound)
-		{ item = 929, lvl = 12, heal = 320 },                -- Healing Potion
-		{ item = 268883, lvl = 12, heal = 320 },             -- Perishable Healing Potion (conjured)
-		{ item = 858, lvl = 3, heal = 160 },                 -- Lesser Healing Potion
-		{ item = 268882, lvl = 3, heal = 160 },              -- Perishable Lesser Healing Potion
-		{ item = 287967, lvl = 1, heal = 160 },              -- Lesser Healing Potion (account copy)
-		{ item = 118, lvl = 1, heal = 80 },                  -- Minor Healing Potion
-		{ item = 268881, lvl = 1, heal = 80 },               -- Perishable Minor Healing Potion
-		{ item = 287966, lvl = 1, heal = 80 },               -- Minor Healing Potion (account-bound)
-		{ item = 18253, lvl = 50, heal = 1600, mana = 1600, kind = "rejuv" }, -- Major Rejuvenation Potion
-		{ item = 9144, lvl = 35, heal = 750, mana = 750, kind = "rejuv" },    -- Wildvine Potion
-		{ item = 2456, lvl = 5, heal = 120, mana = 120, kind = "rejuv" },     -- Minor Rejuvenation Potion
-		{ item = 241650, lvl = 60, heal = 2800, kind = "discolored" },        -- Major Discolored Healing Potion
-		{ item = 247242, lvl = 35, heal = 1600, kind = "discolored" },        -- Superior Discolored Healing Potion
-		{ item = 247241, lvl = 21, heal = 1040, kind = "discolored" },        -- Greater Discolored Healing Potion
-		{ item = 247240, lvl = 12, heal = 640, kind = "discolored" },         -- Discolored Healing Potion
-		{ item = 247239, lvl = 3, heal = 320, kind = "discolored" },          -- Lesser Discolored Healing Potion
-		{ item = 4596, lvl = 5, heal = 160, kind = "discolored" },            -- Minor Discolored Healing Potion
-		{ item = 223913, lvl = 40, heal = 1500, kind = "sod" },               -- Major Healing Potion (SoD)
-		{ item = 223914, lvl = 20, heal = 650, kind = "sod" },                -- Greater Healing Potion (SoD)
+		{ item = 13446, lvl = 45, heal = 1750 },             -- Major Healing Potion (spell 17534)
+		{ item = 282011, lvl = 1, pct = 30 },                -- Restored Healing Potion (BoP, 30% of max health)
+		{ item = 3928, lvl = 35, heal = 1000 },              -- Superior Healing Potion (spell 4042)
+		{ item = 288896, lvl = 1, heal = 1000 },             -- Superior Healing Potion (ilvl 30 copy, spell 4042)
+		{ item = 18839, lvl = 35, heal = 1000 },             -- Combat Healing Potion (PvP rank 5, spell 4042)
+		{ item = 1710, lvl = 21, heal = 650 },               -- Greater Healing Potion (spell 2024)
+		{ item = 287977, lvl = 1, heal = 650 },              -- Greater Healing Potion (account-bound, spell 2024)
+		{ item = 929, lvl = 12, heal = 400 },                -- Healing Potion (spell 441)
+		{ item = 268883, lvl = 12, heal = 400 },             -- Perishable Healing Potion (conjured, spell 441)
+		{ item = 858, lvl = 3, heal = 200 },                 -- Lesser Healing Potion (spell 440)
+		{ item = 268882, lvl = 3, heal = 200 },              -- Perishable Lesser Healing Potion (spell 440)
+		{ item = 287967, lvl = 1, heal = 200 },              -- Lesser Healing Potion (account copy, spell 440)
+		{ item = 118, lvl = 1, heal = 100 },                 -- Minor Healing Potion (spell 439)
+		{ item = 268881, lvl = 1, heal = 100 },              -- Perishable Minor Healing Potion (spell 439)
+		{ item = 287966, lvl = 1, heal = 100 },              -- Minor Healing Potion (account-bound, spell 439)
+		{ item = 18253, lvl = 50, heal = 2000, mana = 1600, kind = "rejuv" }, -- Major Rejuvenation Potion (spell 22729)
+		{ item = 9144, lvl = 35, heal = 938, mana = 938, kind = "rejuv" },    -- Wildvine Potion (spell 11387)
+		{ item = 2456, lvl = 5, heal = 150, mana = 120, kind = "rejuv" },     -- Minor Rejuvenation Potion (spell 2370)
+		{ item = 241650, lvl = 60, heal = 3500, kind = "discolored" },        -- Major Discolored Healing Potion (1231578)
+		{ item = 247242, lvl = 35, heal = 2000, kind = "discolored" },        -- Superior Discolored Healing Potion (1244867)
+		{ item = 247241, lvl = 21, heal = 1300, kind = "discolored" },        -- Greater Discolored Healing Potion (1244866)
+		{ item = 247240, lvl = 12, heal = 800, kind = "discolored" },         -- Discolored Healing Potion (1244865)
+		{ item = 247239, lvl = 3, heal = 400, kind = "discolored" },          -- Lesser Discolored Healing Potion (1244864)
+		{ item = 4596, lvl = 5, heal = 200, kind = "discolored" },            -- Minor Discolored Healing Potion (1244863)
+		{ item = 223913, lvl = 40, heal = 1500, kind = "sod" },               -- Major Healing Potion (SoD, spell 450106)
+		{ item = 223914, lvl = 20, heal = 650, kind = "sod" },                -- Greater Healing Potion (SoD, spell 450107)
 	},
 
 	mpot = {
@@ -325,3 +329,42 @@ ns.FOREVER_CONSUMABLES = {
 		{ item = 1251, lvl = 0, skill = 1 },      -- Linen Bandage, 66 / 6 s
 	},
 }
+
+--- 12 Dec 2026 (Hunter controleronde A2X + B2X, both): Ctrl-Z took the FIRST healing potion of the list you carry, so
+--- a Major Rejuvenation Potion (2000) lost to a Minor Healing Potion (100) and Restored (30%) sat on a guessed place.
+--- One door for "the best one you carry that your level can use" (KeyBlock Ctrl-Z, the Ctrl-Z swap, How to play).
+--- hpot: biggest expected heal NOW (pct x UnitHealthMax for Restored), in three groups: plain + rejuvenation, then
+--- Discolored (75% of it comes back as damage), then the Season of Discovery copies. Equal heal = list order.
+--- Every other list (mpot, hs, bandage): the list order, as before.
+--- @param listKey string "hpot" | "mpot" | "hs" | "bandage"
+--- @param lvl number the player's level
+--- @param have function(itemID) -> boolean: is it in the bags
+--- @param maxHealth number|nil for tests; else UnitHealthMax("player")
+--- @return number|nil itemID
+function ns.ForeverBestConsumable(listKey, lvl, have, maxHealth)
+	local list = ns.FOREVER_CONSUMABLES and ns.FOREVER_CONSUMABLES[listKey]
+	local bestItem, bestGroup, bestHeal
+	for _, e in ipairs(list or {}) do
+		if e.item and (lvl or 1) >= (e.lvl or 1) and have(e.item) then
+			if listKey ~= "hpot" then
+				return e.item
+			end
+			local group = (e.kind == "discolored" and 2) or (e.kind == "sod" and 3) or 1
+			local heal = e.heal or 0
+			if e.pct then
+				local mx = maxHealth
+				if mx == nil and UnitHealthMax then
+					local ok, v = pcall(UnitHealthMax, "player")
+					if ok and not (issecretvalue and issecretvalue(v)) then
+						mx = tonumber(v)
+					end
+				end
+				heal = (mx or 0) * e.pct / 100
+			end
+			if not bestItem or group < bestGroup or (group == bestGroup and heal > bestHeal) then
+				bestItem, bestGroup, bestHeal = e.item, group, heal
+			end
+		end
+	end
+	return bestItem
+end

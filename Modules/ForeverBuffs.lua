@@ -60,8 +60,13 @@ local DEFS = {
 			key = "shamanImbue", textKey = "MBUFF_TXT_IMBUE" },
 	},
 	HUNTER = {
+		-- 12 Dec 2026 (Hunter controleronde A T4 + A2X; Rob via Sparring, letterlijk: "Altijd vecht-aspect (Aanbevolen)"):
+		-- Cheetah and Pack daze you for 4 s on every hit (DB2 5118), so the button never offers them: a cast of one is
+		-- not remembered as your pick, and an old remembered one is skipped. With one of them ON the aspect still counts
+		-- as present (travelling is fine; it is only the offer that is always a fighting aspect).
 		{ choice = { "Aspect of the Hawk", "Aspect of the Monkey", "Aspect of the Cheetah", "Aspect of the Pack",
-			"Aspect of the Wild", "Aspect of the Beast" }, key = "hunterAspect" },
+			"Aspect of the Wild", "Aspect of the Beast" }, key = "hunterAspect",
+			neverPick = { ["Aspect of the Cheetah"] = true, ["Aspect of the Pack"] = true } },
 	},
 }
 
@@ -199,13 +204,15 @@ end)
 
 --- The name to cast from a choice: the last one cast (if still known), else the first one known.
 --- Second value (12 Nov 2026, for the tooltip that explains the pick): "last" or "first".
-local function PickChoice(list, key)
+--- neverPick (12 Dec 2026, Hunter aspects): names that are never offered, not as "last" and not as "first".
+local function PickChoice(list, key, neverPick)
+	neverPick = neverPick or {}
 	local last = Last()[key]
-	if last and BestRank(last) then
+	if last and not neverPick[last] and BestRank(last) then
 		return last, "last"
 	end
 	for _, name in ipairs(list) do
-		if BestRank(name) then
+		if not neverPick[name] and BestRank(name) then
 			return name, "first"
 		end
 	end
@@ -213,10 +220,19 @@ local function PickChoice(list, key)
 end
 
 --- The other names of a choice this player knows (for "cast one of these once and MH offers that one").
+--- 12 Dec 2026: a name in any def's neverPick (Cheetah, Pack) is not named either: MH would never offer it.
+local NEVER_PICK = {}
+for _, defs in pairs(DEFS) do
+	for _, d in ipairs(defs) do
+		for n in pairs(d.neverPick or {}) do
+			NEVER_PICK[n] = true
+		end
+	end
+end
 local function OthersKnown(list, picked)
 	local out = {}
 	for _, name in ipairs(list or {}) do
-		if name ~= picked and BestRank(name) then
+		if name ~= picked and not NEVER_PICK[name] and BestRank(name) then
 			out[#out + 1] = name
 		end
 	end
@@ -339,7 +355,7 @@ local function Evaluate(d)
 	local list = d.choice or { d.buff }
 	local name, pick
 	if d.choice then
-		name, pick = PickChoice(d.choice, d.key)
+		name, pick = PickChoice(d.choice, d.key, d.neverPick)
 	else
 		name = BestRank(d.buff) and d.buff or nil
 	end
@@ -764,17 +780,19 @@ end
 -- Remember the choice the player made: any rank of a choice spell cast by you becomes that choice's default.
 local CHOICE_OF = {}
 do
-	local function add(list, key)
+	local function add(list, key, neverPick)
 		for _, name in ipairs(list) do
-			for _, id in ipairs(IDS[name] or {}) do
-				CHOICE_OF[id] = { key = key, name = name }
+			if not (neverPick and neverPick[name]) then
+				for _, id in ipairs(IDS[name] or {}) do
+					CHOICE_OF[id] = { key = key, name = name }
+				end
 			end
 		end
 	end
 	for _, defs in pairs(DEFS) do
 		for _, d in ipairs(defs) do
 			if d.choice or d.imbue then
-				add(d.choice or d.imbue, d.key)
+				add(d.choice or d.imbue, d.key, d.neverPick)
 			end
 		end
 	end

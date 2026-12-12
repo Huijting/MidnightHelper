@@ -35,6 +35,25 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 12 dec (Hunter-controleronde: zes reparaties) — FOREVER, Hunter (`/reload` is genoeg)
+
+Twee helpers keken alle Hunter-teksten na. Dit is wat er veranderde.
+
+- [ ] **Drankje op Ctrl-Z.** Draag een zwak en een sterk drankje (bv. Minor Healing Potion én een Rejuvenation Potion of
+      Restored Healing Potion). Je ziet op Ctrl-Z het drankje dat het meeste geneest, niet het eerste uit de lijst.
+      Restored geneest 30% van je max leven: hoe meer leven je hebt, hoe eerder hij wint.
+- [ ] **Aspect-knop** (het knopje "buff ontbreekt"). Zet Aspect of the Cheetah aan en daarna weer uit (of klik hem weg).
+      De knop biedt nu Aspect of the Hawk (of Monkey) aan, nooit Cheetah of Pack. Met Cheetah AAN zeurt de knop niet.
+      Muis op de knop: de lijst "andere keuzes" noemt Cheetah en Pack niet.
+- [ ] **Pet-macro "Pet Care"** (MH-macro's): de uitleg zegt nu "Pet dead: hold Shift for Revive Pet". Klopt dat met wat
+      de knop doet als je pet dood is? (Zonder Shift probeert hij Call Pet.)
+- [ ] **Melee-macro**: uitleg zegt "…and Raptor Strike on your next swing" (niet meer "otherwise").
+- [ ] "How you play" → Hunter: in "What comes later" staat nu **Volley** op 40. Marksmanship: Rapid Fire zegt "Rapid
+      Killing makes it shorter"; Trueshot Aura zegt "party or raid within 45 yards". Survival: "From 30, in the row of
+      Strider Kick: Expose Prey, …". Beast Mastery: Rapid Fire ook met "Rapid Killing makes it shorter".
+- [ ] Wapenadvies (Which weapon?): de bow/gun-zin noemt nu ook Serpent Sting en "your other shots". "Wat is wat" →
+      reagents: "arrows (bow or crossbow)".
+
 ## 12 dec (class tuning van 7 dec) — FOREVER (`/reload` is genoeg)
 
 Blizzard veranderde op 7 dec een paar class-spells. Zes zinnen in "How you play" zeiden daardoor iets wat niet meer klopt.

@@ -223,6 +223,7 @@ Aspect of the Monkey aan (vanaf 4, blok D) tot je Aspect of the Hawk hebt. Hunte
 - 32: Flare (blok D): gooi hem naar een plek tot 30 yards weg, en 30 seconden lang wordt elke verborgen of onzichtbare vijand binnen 10 yards ervan zichtbaar, zoals een Rogue in Stealth (cooldown 15 seconden).
 - 26: Rapid Fire op Q. 30: Feign Death op X (sta binnen 6 minuten weer op, anders ga je echt dood), Aspect of the Beast (blok D; een Survival Hunter krijgt hem op een toets). 34: Explosive Trap neemt Shift-2 over.
 - 40: Mail: leer het bij je class trainer, dan kun je mail armor dragen.
+- 40: Volley (blok D), bij de trainer: je blijft schieten op een plek die je kiest, en elke vijand daar krijgt Arcane-schade; gebruik hem op een groep vijanden.
 - 40: Aspect of the Pack (blok D): jij en je groep binnen 30 yards rennen 30% sneller, maar wie geraakt wordt is 4 seconden dazed (veel trager), dus gebruik hem alleen om te reizen.
 - 46: Aspect of the Wild (blok D): jij en je party- en raidleden binnen 30 yards krijgen minder schade van Nature-spells (Nature resistance 45, en 60 vanaf level 56); hij vervangt je Aspect of the Hawk, want er kan maar één aspect aan staan.
 - Alle vier de traps (Immolation Trap, Freezing Trap, Frost Trap en Explosive Trap) delen één cooldown van 30 seconden; je kunt één Fire-trap en één Frost-trap tegelijk op de grond hebben, dus nooit Freezing Trap en Frost Trap samen.]] },
@@ -829,7 +830,7 @@ Vooraf: Aspect of the Hawk aan (**Shift-R**). Het talent Deadly Aspects helpt je
 5. Aimed Shot (**4**, vanaf 20) als je stilstaat. Twee of meer vijanden: Multi-Shot (**Shift-1**, vanaf 18) in plaats daarvan. Ze delen één cooldown.
 6. Auto Shot (**Shift-Z**) loopt door. Arcane Shot (**3**): vóór 25 gewoon gebruiken. Vanaf 25 alleen als je al 2 hawks hebt: hij deelt een cooldown met Summon Hawk.
 7. Pet bijna dood: Mend Pet (**F2**, vanaf 12). Vijand op jou: Intimidation (**Shift-3**, vanaf 30) of Disengage (**Z**, vanaf 20). Disengage is geen sprong: de vijand wil jou dan minder aanvallen, van dichtbij, en je auto-attack stopt. Echt mis: Feign Death (**X**, vanaf 30).
-8. Zware vijand: Bestial Wrath (**F1**, vanaf 40) samen met Rapid Fire (**Q**, vanaf 26; cooldown 5 minuten).
+8. Zware vijand: Bestial Wrath (**F1**, vanaf 40) samen met Rapid Fire (**Q**, vanaf 26; cooldown 5 minuten; Rapid Killing maakt die korter).
 **Per 10 levels:**
 - 10: je pet, uit de class-quests. Aspect of the Hawk (**Shift-R**). Eerste talenten: Deadly Aspects, Endurance Training. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken. Daarna Mend Pet (**F2**) op 12, Multi-Shot (**Shift-1**) op 18.
 - 20: Aimed Shot (**4**, van de trainer), Aspect of the Cheetah (**R**), Disengage (**Z**), Freezing Trap (**V**). Talenten: Bestial Swiftness (je pet loopt 30% sneller; je hebt hem nodig voor Intimidation), Unleashed Fury, Pathfinding.
@@ -853,11 +854,11 @@ Vooraf: Aspect of the Hawk (**Shift-R**) en Trueshot Aura (**Shift-X**, vanaf 25
 6. Auto Shot (**Shift-Z**) loopt door.
 7. Twee of meer vijanden: Multi-Shot (**Shift-1**, vanaf 18) in plaats van Aimed Shot. Een grote groep: Volley (blok D, vanaf 40).
 8. Vijand bij jou: Scatter Shot (**E**, vanaf 30), stap dan weg. Concussive Shot (**Shift-Q**) maakt hem trager.
-9. Zware vijand: Rapid Fire (**Q**, vanaf 26; cooldown 5 minuten) aan het begin.
+9. Zware vijand: Rapid Fire (**Q**, vanaf 26; cooldown 5 minuten; Rapid Killing maakt die korter) aan het begin.
 **Per 10 levels:**
 - 10: je pet, uit de class-quests. Aspect of the Hawk (**Shift-R**). Eerste talenten: Lethal Attacks, Hawk Eye, Improved Concussive Shot; vanaf 15: Careful Aim, Efficiency, Improved Stings. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken. Daarna Multi-Shot (**Shift-1**) op 18.
 - 20: Aimed Shot (**4**), van de trainer: een cast van 2 seconden, cooldown 6 seconden, gedeeld met Multi-Shot. Talenten: Rapid Killing, Improved Arcane Shot, Lone Wolf. Aspect of the Cheetah (**R**), Disengage (**Z**), Freezing Trap (**V**).
-- 30: Scatter Shot (**E**, een talent): de vijand is 4 seconden in de war, en elke schade breekt dat; cooldown 30 seconden. Feign Death (**X**). Daarvoor: Trueshot Aura (**Shift-X**, een talent) op 25: meer Ranged Attack Power voor je party, 30 minuten lang. Rapid Fire (**Q**) op 26.
+- 30: Scatter Shot (**E**, een talent): de vijand is 4 seconden in de war, en elke schade breekt dat; cooldown 30 seconden. Feign Death (**X**). Daarvoor: Trueshot Aura (**Shift-X**, een talent) op 25: meer Ranged Attack Power voor je party of raid binnen 45 yards, 30 minuten lang. Rapid Fire (**Q**) op 26.
 - 40: Sniper Shot (**Shift-4**, een talent; je hebt eerst Trueshot Aura nodig): cooldown 15 seconden, en je volgende 3 schoten reiken 10 yards verder. Volley (blok D). Daarvoor: Trueshot Aura rank 2 bij de trainer op 32, Ranged Weapon Specialization (een talent, passief) op 35.
 - 50: sterkere ranks: Aimed Shot op 44 en 52, Sniper Shot op 48, Trueshot Aura en Volley op 50. Na 40 zetten de gidsen je punten in Beast Mastery: Summon Hawk (**Shift-F1**) zodra je daar 15 punten hebt.
 - 60: weer sterkere ranks; niets nieuws voor deze rol.
@@ -880,7 +881,7 @@ Vooraf: Aspect of the Hawk (**Shift-R**) zolang je schiet. Vanaf 30 Aspect of th
 **Per 10 levels:**
 - 10: je pet, uit de class-quests. Raptor Strike (**5**) heb je vanaf level 1. Eerste talenten: Improved Tracking (meer schade tegen het soort vijand dat je trackt: zet de tracking voor dat soort aan, bijvoorbeeld Track Beasts tegen dieren), Deflection; vanaf 15: Savage Strikes, Survivalist, Entrapment, Improved Wing Clip. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken. Daarna Wing Clip (**Shift-F**) op 12, Mongoose Bite (**Shift-C**) en Immolation Trap (**Shift-2**) op 16.
 - 20: Deterrence (**C**, een talent): 10 seconden lang 25% meer dodge en parry; cooldown 5 minuten. Freezing Trap (**V**), Aimed Shot (**4**), Dual Wield (passief, trainer). Disengage (**Z**): geen sprong; hij verlaagt je **threat** (hoe graag een vijand jou wil aanvallen) van dichtbij, en stopt je auto-attack. Talenten: Surefooted, Clever Traps.
-- 30: Strider Kick (een talent): 100% wapenschade, daarna loop je 3 seconden lang 30% sneller. Aspect of the Beast (trainer): meer Melee Attack Power. Met Survival gekozen en "Toetsen ruilen" aan hebben ze allebei een eigen toets; anders staan ze op blok D. Feign Death (**X**). Daarvoor: Counterattack (**Shift-V**, een talent; je hebt eerst Deterrence nodig), vanaf 25 of 30 (de bronnen verschillen): hij wordt actief nadat je pareert, en zet de vijand 5 seconden vast. Predator's Edge (een talent, passief) vanaf 25. Ook in deze rij: Expose Prey, Resourcefulness, Survivalist's Discipline.
+- 30: Strider Kick (een talent): 100% wapenschade, daarna loop je 3 seconden lang 30% sneller. Aspect of the Beast (trainer): meer Melee Attack Power. Met Survival gekozen en "Toetsen ruilen" aan hebben ze allebei een eigen toets; anders staan ze op blok D. Feign Death (**X**). Daarvoor: Counterattack (**Shift-V**, een talent; je hebt eerst Deterrence nodig), vanaf 25 of 30 (de bronnen verschillen): hij wordt actief nadat je pareert, en zet de vijand 5 seconden vast. Predator's Edge (een talent, passief) vanaf 25. Vanaf 30, in de rij van Strider Kick: Expose Prey, Resourcefulness, Survivalist's Discipline.
 - 40: Lacerating Strikes (een talent, passief; je hebt eerst Expose Prey nodig): Mongoose Bite laat de vijand ook bloeden. Daarvoor: Explosive Trap neemt **Shift-2** over op 34, Lightning Reflexes (een talent, passief) op 35.
 - 50: sterkere ranks: Counterattack op 42 en 54, Mongoose Bite op 44, Explosive Trap op 44 en 54, Raptor Strike op 48, Aspect of the Beast op 50. De gidsen zijn het oneens over waar je punten na 40 heen gaan.
 - 60: weer sterkere ranks; niets nieuws voor deze rol.
