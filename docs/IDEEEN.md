@@ -31,7 +31,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   layout. Snelheid . Opties . Duidelijkheid enz enz"* en op wat te doen met de vondsten: *"Alles meteen laten bouwen"*.
 - Blokken S (snelheid), M (Midnight), F (Forever), K (Robs keuzes K1-K4: back-ups, aanbevolen, resetknop, Vault); per
   blok een commit. FAQ-tab ("Vragen", Rob: *"Tab in het
-  MH-venster"*) wacht op Robs goedgekeurde vragenlijst. Stand per punt: `docs/NEXT_SESSION.md` "12 dec".
+  MH-venster"*) is gebouwd op Robs goedgekeurde lijst ("Gied"), tab "Questions"/"Vragen", Midnight + Forever. Stand per punt: `docs/NEXT_SESSION.md` "12 dec".
 - Voor wie: iedereen. Spel: M + F. Werk: groot (AFGELEID).
 
 ### Forever: "Ik heb 30 minuten" (Sparring-lijst nr. 2) — ✅ JA · gebouwd 11 dec, wacht op Robs test

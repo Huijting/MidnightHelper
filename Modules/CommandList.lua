@@ -202,6 +202,7 @@ ns.MH_COMMANDS = {
 		{ cmd = "/mh settings", descKey = "CMDLIST_SETTINGS" },
 		-- 12 Dec 2026 (checkup M4): the unknown-command line points here.
 		{ cmd = "/mh help", descKey = "CMDLIST_HELP" },
+		{ cmd = "/mh faq", descKey = "CMDLIST_FAQ" }, -- 12 Dec 2026: the Questions tab (Modules/Faq.lua)
 		-- 12 Nov 2026: every MH element on screen with a "drag me" box (MoveMode.lua).
 		{ cmd = "/mh move", descKey = "CMDLIST_MOVE" },
 		-- 12 Nov 2026, WoW Forever: "Do this now" (ForeverDoNow.lua).

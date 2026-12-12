@@ -28,6 +28,18 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 12 dec 2026 — Tab "Questions" (FAQ) in de addon
+- Tag + commit:   geen tag (commit: zie git log, "FAQ-tab")
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit). Bij de release: site-vraag 7 bijwerken (`/mh help` bestaat dan), 13 en 19 erbij.
+- Speler ziet:    een tab "Questions" (nl "Vragen") met 26 vragen (per spel 23): klik = antwoord klapt open; bovenaan de
+                  Discord-link om te kopiëren. Midnight: zijbalk Tools. Forever: tab rechts, na Characters.
+                  De addon-antwoorden zijn de bron; deze wijken af van het concept en horen op de site gelijk te worden:
+                  7, 10, 11, 14, 16, 19, 20, 21 (zie Locales/enUS.lua FAQ_A*; _F = de Forever-versie).
+- Knoplabels:     TAB_FAQ, FAQ_Q1..FAQ_Q26, FAQ_A1..FAQ_A26
+- Commando's:     /mh faq
+- Spel:           allebei
+
 ## 12 dec 2026 — Checkup blok K: resetknop, Vault-herinnering, aanbevolen-stand
 - Tag + commit:   geen tag (commit: zie git log, "checkup blok K")
 - Status:         alleen op main

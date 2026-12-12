@@ -1217,6 +1217,10 @@ for k, v in pairs({
 	HOME_CORE_AVAILABLE = "La campaña de la 12.1.7 ya está disponible: 14 misiones. Recoge la primera, The Coreway Advance, con Lor'themar Theron, en la planta de arriba, en Ciudad de Lunargenta, o pulsa Mayús-J: Guía de aventura -> Contenido sugerido. Te envía a Dornogal.",
 	HOME_CORE_INPROGRESS = "Avance del Paso Horadado en curso: continúala.",
 	CAMPAIGN_CORE_NAME = "Campaña Avance del Paso Horadado",
+	-- 12 Dec 2026, FAQ tab: the button names as esMX shows them (SET_ALL_TITLE "Toda la configuración", TAB_SETTINGS
+	-- "Configuración", both overridden above). The rest of each line is the esES text (Translations2026.lua) unchanged.
+	FAQ_A10 = "Escribe /mh settings. Abre \"Toda la configuración\", la página propia de Midnight Helper con cada ajuste. La barra de búsqueda arriba en la ventana encuentra un ajuste por su nombre.",
+	FAQ_A19 = "Abajo del todo en la pestaña Configuración, haz clic en \"Restablecer Midnight Helper\". Primero pregunta: \"Solo ajustes\" devuelve cada ajuste a su valor inicial, \"También mis datos\" es empezar de cero, como una instalación nueva. Tu idioma, tus ajustes de accesibilidad y el camino de vuelta para barras y teclas se guardan siempre.",
 }) do
 	es[k] = v
 end

@@ -472,7 +472,8 @@ local SIDEBAR_SECTIONS = {
 	{ key = "me_resources", room = "me", titleKey = "SIDEBAR_SECTION_RESOURCES", ids = { "currency", "omnium" } },
 	{ key = "me_alts", room = "me", titleKey = "SIDEBAR_SECTION_ALTS", ids = { "account", "delvelog" } },
 	{ key = "codex", room = "codex", titleKey = "TAB_CODEX", ids = { "codex", "dungeons", "raids", "guide", "smcguide" } },
-	{ key = "tools", room = "tools", titleKey = "SIDEBAR_SECTION_TOOLS", ids = { "toolslaunch", "toolbox", "addons" } },
+	-- "faq" (12 Dec 2026, Rob: "Tab in het MH-venster"): the Questions tab, next to the command list (Modules/Faq.lua).
+	{ key = "tools", room = "tools", titleKey = "SIDEBAR_SECTION_TOOLS", ids = { "toolslaunch", "faq", "toolbox", "addons" } },
 	{ key = "settings", room = "settings", titleKey = "TAB_SETTINGS", ids = { "settings" } },
 }
 
@@ -554,6 +555,7 @@ local FOREVER_TAB_BUILDER = {
 	delvelog = "BuildDelveLogPanel", enchants = "BuildGearEnchantPanel", tier = "BuildTierSetPanel",
 	omnium = "BuildOmniumFolioPanel", currency = "BuildCurrencyGuidePanel", starthere = "BuildStartHerePanel",
 	dungeons = "BuildDungeonGuidePanel", toolslaunch = "BuildToolsLaunchpad", settings = "BuildSettingsPanel",
+	faq = "BuildFaqPanel",
 	-- Toolbox sub-screens (RoomLauncher's Tools cards ask through ns.ForeverScreenLoaded).
 	consumables = "BuildConsumablesPanel", macros = "BuildInterruptMacrosPanel", academy = "BuildRoleAcademyPanel",
 	professionsHub = "BuildProfessionsHubPanel",
@@ -759,7 +761,8 @@ local LOOK_SCREENS = {
 	currency = { stem = "currency", tagline = "TAB_TAGLINE_CURRENCY" },
 	guide = { stem = "guide", tagline = "TAB_TAGLINE_GUIDE" },
 	toolslaunch = { stem = "toolslaunch", tagline = "TAB_TAGLINE_TOOLSLAUNCH" },
-	addons = { stem = "addons", tagline = "TAB_TAGLINE_ADDONS" },
+	faq = { stem = "starthere", tagline = "TAB_TAGLINE_FAQ" },
+	addons ={ stem = "addons", tagline = "TAB_TAGLINE_ADDONS" },
 	settings = { stem = "settings", tagline = "TAB_TAGLINE_SETTINGS" },
 	screens = { stem = "settings", tagline = "TAB_TAGLINE_SCREENS" },
 	allsettings = { stem = "settings", tagline = "TAB_TAGLINE_ALLSETTINGS" },
@@ -2870,6 +2873,7 @@ local TAB_DEFS = {
 	-- Toolbox bundles the former macros/consumables/academy top-level tabs as
 	-- sub-tabs; legacy tab ids still route there via the alias in SelectTab.
 	{ id = "toolslaunch", labelKey = "TAB_TOOLSLAUNCH" },
+	{ id = "faq", labelKey = "TAB_FAQ" },
 	{ id = "toolbox", labelKey = "TAB_TOOLBOX" },
 	{ id = "addons", labelKey = "TAB_ADDONS" },
 	{ id = "settings", labelKey = "TAB_SETTINGS" },
@@ -4188,6 +4192,8 @@ function ns:EnsureMainUI()
 				ns.BuildToolsLaunchpad(panel)
 			elseif tab.id == "settings" and ns.BuildSettingsPanel then
 				ns.BuildSettingsPanel(panel)
+			elseif tab.id == "faq" and ns.BuildFaqPanel then
+				ns.BuildFaqPanel(panel)
 			end
 		end
 	end

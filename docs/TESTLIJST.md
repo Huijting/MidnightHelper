@@ -35,6 +35,19 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 12 dec (FAQ-tab "Questions") — MIDNIGHT + FOREVER (⚠️ nieuw bestand: spel HERSTARTEN, `/reload` is niet genoeg)
+
+Rob: *"Tab in het MH-venster"*.
+- [ ] **Midnight: `/mh` → zijbalk Tools → "Questions"** (of typ `/mh faq`, of zoek "faq" in de zoekbalk). Bovenaan de
+  Discord-link in een vak: klik erin, Ctrl+C, plak hem ergens: het is de goede link. Klik op een vraag: het antwoord klapt
+  open, "+" wordt "-"; nog een klik = dicht. 23 vragen; geen Forever-vragen (11-13).
+- [ ] **Midnight, Tools-kamer:** er staat een kaart "Questions" tussen de kaarten.
+- [ ] **Forever: `/mh` → tab "Questions" rechts, onder Characters** (of `/mh faq`). Zelfde werking; 23 vragen, de
+  Midnight-vragen (balken, gear, vensters) staan er niet in. De rij tabs past nog in het venster.
+- [ ] **In het Nederlands** (`/mh lang nl`): tab "Vragen", alle vragen en antwoorden in het Nederlands. Even in een andere
+  taal kijken mag: de knopnamen in de antwoorden moeten de namen zijn die je in die taal ziet.
+- [ ] **Forever, reset-vraag (K3):** onderaan de popup staat nu dat "Only settings" de Quiet helpers-schakelaars laat staan.
+
 ## 12 dec (checkup, blok K: back-ups, aanbevolen, reset, Vault) — MIDNIGHT + FOREVER (`/reload` is genoeg)
 
 Robs keuzes: K1 *"Alleen actieve layout (Aanbevolen)"*, K2 *"Nee, laten staan (Aanbevolen)"*, K3 *"Ja, met twee keuzes
@@ -52,7 +65,8 @@ Robs keuzes: K1 *"Alleen actieve layout (Aanbevolen)"*, K2 *"Nee, laten staan (A
   taal, toegankelijkheid en de weg terug voor balken/toetsen, en laadt opnieuw.
 - [ ] **K3, Forever: tandwiel → Quiet helpers, helemaal onderaan:** kop "Start over" met dezelfde knop. Zoek "reset" in
   de zoekbalk: hij vindt hem. ⚠️ "Only settings" zet in Forever alleen de instellingen uit Blizzards lijst terug, niet de
-  losse Quiet helpers-schakelaars (die hebben geen vastgelegde beginstand).
+  losse Quiet helpers-schakelaars (die hebben geen vastgelegde beginstand). De vraag-popup zegt dat nu in Forever met een
+  extra zin onderaan.
 - [ ] **K4 (nieuw character of nieuwe installatie):** op Vault-dag alleen de popup en de minimap-regels; geen chatregel
   en het minimap-icoon pulseert niet. Bestaande spelers: alles blijft zoals het stond. "Set everything to recommended"
   zet chat en pulseren nu UIT.

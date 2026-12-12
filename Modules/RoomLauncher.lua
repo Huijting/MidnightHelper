@@ -58,6 +58,7 @@ local TOOLS_CARDS = {
 	{ id = "keyshub", screen = "keyshub", labelKey = "KEYSHUB_TITLE", stem = "toolbox", tagline = "CMDLIST_MYKEYS",
 		action = function() if ns.ShowKeysHub then ns.ShowKeysHub() end end },
 	{ id = "toolslaunch" },
+	{ id = "faq" }, -- 12 Dec 2026: the Questions tab (Modules/Faq.lua)
 	{ id = "consumables", screen = "consumables", labelKey = "TAB_CONSUMABLES" },
 	{ id = "macros", screen = "macros", labelKey = "TAB_MACROS", beta = "macros" },
 	{ id = "academy", screen = "academy", labelKey = "TAB_ACADEMY", beta = "academy" },

@@ -41,6 +41,9 @@ for k, v in pairs({
 	-- monedas" (DB2 ItemSparse 262888-262890 / 284584, esMX vs esES, 1.60.1.71139).
 	FWRIT_WHAT = "MH: una Libranza del artesano es un encargo de un cliente: fabricas el objeto, se lo llevas y recibes reputación y una Bolsa de monedas. Las libranzas salen de las Libranzas lacradas, que caen por todo Azeroth. Puedes hacer cada libranza solo una vez, y no necesitas la profesión tú mismo.",
 	FWRIT_FIND_NONE = "No llevas ninguna libranza: las Libranzas lacradas caen por todo Azeroth.",
+	-- 12 Dec 2026, FAQ tab question 12 (Forever only): the crate as esMX names it (FWIW_CRATES_T below, made singular).
+	-- The other two names are the esES ones, as in this file's FWIW lines.
+	FAQ_Q12 = "¿Qué es una Libranza del artesano, un Cajón arrebatado o un Punto de legado?",
 	-- 28 Nov 2026: "What is what" page, only the keys whose game words differ on esMX (DB2 esMX wowf 1.60.1.71139,
 	-- Wowhead Forever esMX): Libranza … lacrada, Bolsa de monedas, Favor del mercader, Cajón arrebatado, Etiqueta de envío,
 	-- Admisión de suministros, Logística y suministros de Durotar, Hoguera …, Legado, Inventiva, Regateo, Diplomático,

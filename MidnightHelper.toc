@@ -299,6 +299,7 @@ Modules\CombatLogLamp.lua
 Modules\MountRunData.lua
 Modules\MountRun.lua
 Modules\SettingsPage.lua
+Modules\Faq.lua
 Modules\ShardCapAlert.lua
 Modules\WorldContent.lua
 Modules\DelveHistory.lua

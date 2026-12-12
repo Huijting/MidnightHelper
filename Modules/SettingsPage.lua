@@ -1053,7 +1053,9 @@ function ns.AskResetMH()
 		preferredIndex = 3,
 	}
 	StaticPopupDialogs["MH_RESET_CHOOSE"] = {
-		text = ns:L("SET_RESET_ASK"),
+		-- Forever (Sparring 12-12, after K3): the Quiet helpers switches each keep their state in their own module, with no
+		-- written-down start value, so "Only settings" cannot put them back reliably. The popup says so.
+		text = ns:L("SET_RESET_ASK") .. (ns.IS_FOREVER and ("\n\n" .. ns:L("SET_RESET_ASK_QUIET_NOTE")) or ""),
 		button1 = ns:L("SET_RESET_SETTINGS"),
 		button2 = CANCEL,
 		button3 = ns:L("SET_RESET_ALL"),

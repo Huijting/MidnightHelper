@@ -126,13 +126,30 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      mh_vaultChat/mh_vaultPing. MergeDefaults vult alleen ONTBREKENDE sleutels → bestaande spelers ongemoeid (GEMETEN: Core.lua
      MergeDefaults schrijft alleen waar `target[k] == nil`).
    - Vertalingen K: mh-writer (van ons). Commit: zie git log "checkup blok K".
+   🔧 K3-nazorg (Sparring, na de K-commit): in Forever kan "Only settings" de Quiet helpers-schakelaars NIET betrouwbaar
+     terugzetten (GEMETEN ForeverOverview.lua QUIET: de meeste rijen lezen/schrijven via een eigen ns.Is…/ns.Set… in hun
+     module, zonder vastgelegde beginstand; alleen DbFlag/Warn-rijen kennen hun standaard). Dus Sparrings optie 2: de
+     vraag-popup zegt het in Forever (SET_RESET_ASK_QUIET_NOTE), FAQ_A19_F ook.
+   ✅ **FAQ-tab (Bouwchat 12-12 (3))**: NIEUW Modules/Faq.lua (beide toc's). `ns.FaqBuild(child, {text=…})` = één bouwer,
+     klik op een vraag = antwoord klapt open ("+"/"-"), Discord-link in een kopieervak bovenaan (GEMETEN: zelfde link als
+     SupportReport.lua). Midnight: tab "faq" (UI.lua TAB_DEFS, zijbalk Tools naast Pop-out windows, LOOK_SCREENS stem
+     starthere, RoomLauncher-kaart, NavSearch). Forever: tab rechts na Characters (ForeverOverview TABS, pagina "faq",
+     BuildFaqPage/FillFaqPage; zoekbalk vindt hem via TABS). `/mh faq` (Core.lua, MH_COMMANDS CMDLIST_FAQ). Nummers = de
+     nummers van de site. Per spel: 8, 9, 18 alleen Midnight; 11, 12, 13 alleen Forever; 7, 10, 14, 16, 19 hebben een
+     Forever-antwoord (_F). Elk 🔶-punt GEMETEN: 7 Midnight = /mh help opent Pop-out windows met de commandolijst onderaan
+     (Core.lua help → toolslaunch; ToolsLaunchpad BuildCommandList), Forever = "All commands" achter het tandwiel met
+     zoekvak, en alleen wat in Forever werkt (CommandItemShown); 10 Midnight "All settings" + zoekbalk, Forever = het
+     spel-instellingenvenster (site-chat mat UI.lua); 11 = 8 tabs + Questions; 13 "bij veel ervan" (F3 dekt 6 woorden); 14
+     Midnight = zoekbalk + "bijna elk"; 16 Window alleen Forever (PickupUpgrade.lua); 19 = de K3-knop; 20/21 = versies,
+     taal, class, zone, laatste 3 MH-fouten, andere addons (SupportReport.lua); 23 zonder "vensters groter". Vertalingen:
+     mh-writer (van ons). ⚠️ Site: antwoorden 7, 10, 11, 14, 16, 19, 20 en 21 wijken af van het concept; Sparring kreeg ze.
    ⏭️ **VOOR DE OPVOLGER (Sparring 12-12, letterlijk doorgestuurd):**
    1. ✅ AF (zie Blok K hierboven). **Blok K**, Robs letterlijke antwoorden: K1 *"Alleen actieve layout (Aanbevolen)"*, K2 *"Nee, laten staan
       (Aanbevolen)"*, K3 *"Ja, met twee keuzes (Aanbevolen)"*, K4 *"Alleen popup + icoon (Aanbevolen)"*. Uitwerking staat
       hieronder bij K1-K4. K1 raakt Modules/EditModeBackup.lua (MH_EditModeCapture slaat nu `Sanitize(info)` van ALLE
       layouts op, MAX_KEPT 3; restore rond regel 570 en keyBlockLayoutSaved rond 1085/1307): lees de hele module eerst,
       en bewijs undo met een offline test.
-   2. **FAQ-tab** "Vragen"/"FAQ" in het MH-venster, Midnight én Forever (Rob: *"Tab in het MH-venster"*), + `/mh faq` in
+   2. ✅ AF (zie FAQ-tab hierboven). **FAQ-tab** "Vragen"/"FAQ" in het MH-venster, Midnight én Forever (Rob: *"Tab in het MH-venster"*), + `/mh faq` in
       ns.MH_COMMANDS (zoekbalk), Discord-link in de tab, klikbare vragen die uitklappen, 7 talen. Bron (Engels is de
       bron, Rob keurde goed met "Gied" = goed): `C:\Users\RobHu\Tools\verhuizing\FAQ_concept_12-12.md` (26 vragen); elk
       🔶-punt eerst zelf meten. Site-chat mat tegen v5.18.5 (site /faq/ is live): 10 = Forever `/mh settings` opent MH in

@@ -4981,6 +4981,14 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 
 	-- 12 dec 2026 (checkup M4): /mh help and /mh ? open the list of all commands (Forever: the Commands page of the
 	-- overview; Midnight: the Tools tab, where the full list sits at the bottom). The FAQ tab joins later.
+	-- /mh faq — the Questions tab (Modules/Faq.lua; 12 Dec 2026, Rob: "Tab in het MH-venster").
+	if msg == "faq" then
+		if ns.ShowFaq then
+			ns.ShowFaq()
+		end
+		return
+	end
+
 	if msg == "help" or msg == "?" then
 		if ns.IS_FOREVER and ns.ShowForeverOverviewPage then
 			ns.ShowForeverOverviewPage("cmds")

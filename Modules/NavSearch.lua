@@ -182,6 +182,8 @@ local function BuildNavIndex()
 	--- wangen". The list of commands was the one thing you could not search for.
 	tab("TAB_TOOLSLAUNCH", "toolslaunch",
 		"tools launchpad pop-out windows launcher command commands slash /mh chat")
+	-- 12 Dec 2026: the Questions tab (Modules/Faq.lua).
+	tab("TAB_FAQ", "faq", "faq question questions help answer answers problem install discord report bug")
 	tab("TAB_TOOLBOX", "toolbox", "tools utilities")
 	tab("TAB_ADDONS", "addons", "addon panel")
 	tab("TAB_SETTINGS", "settings", "options preferences text size font language scale")

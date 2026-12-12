@@ -237,6 +237,8 @@ local TABS = {
 	{ key = "FOV_TAB_KEYS", tip = "FOV_TIP_TAB_KEYS", page = "keys" },
 	-- Step 8: Legacy moved under Characters (with "This week").
 	{ key = "FOV_TAB_CHARS", tip = "FOV_TIP_TAB_CHARS", group = "chars" },
+	-- 12 Dec 2026 (Rob via Sparring 12-12: "Tab in het MH-venster"): Questions, Midnight and Forever (Modules/Faq.lua).
+	{ key = "TAB_FAQ", tip = "FOV_TIP_TAB_FAQ", page = "faq" },
 }
 local GROUPS = {
 	class = {
@@ -2031,6 +2033,33 @@ local function BuildWiwPage(f, x0, rightW)
 	card.allcls.text:SetJustifyH("RIGHT")
 end
 
+--- Questions (FAQ), 12 Dec 2026: the shared list from Modules/Faq.lua in this window's own fonts.
+local function BuildFaqPage(f, x0, rightW)
+	local card = BuildListPage(f, "faq", x0, rightW, "TAB_FAQ", "FOV_TIP_TAB_FAQ")
+	if not ns.FaqBuild then
+		return
+	end
+	local STYLE = { intro = { "text", 12, A.dim }, head = { "head2", 13, A.label }, q = { "textB", 13 },
+		a = { "text", 12, A.dim } }
+	card.faq = ns.FaqBuild(card.child, {
+		text = function(parent, kind)
+			local s = STYLE[kind] or STYLE.a
+			local fs = Text(parent, s[1], s[2], s[3])
+			fs:SetWordWrap(true)
+			return fs
+		end,
+	})
+	card.faq:Layout(card.rowW)
+end
+
+local function FillFaqPage(f)
+	local card = f.pages.faq and f.pages.faq.card
+	if card and card.faq then
+		card.label:SetText(ns.UTF8Upper(ns:L("TAB_FAQ")))
+		card.faq:Refresh()
+	end
+end
+
 local function WiwRow(card, i)
 	local r = card.rows[i]
 	if r then
@@ -2443,7 +2472,7 @@ local function Build()
 	f.page = "now"
 	f.lastInGroup = {}
 	f.pages = {}
-	for _, key in ipairs({ "now", "play", "cq", "camp", "extras", "legacy", "trainer", "find", "keys", "profs", "dungeons", "chars", "week", "rep", "quiet", "tools", "cmds", "wiw" }) do
+	for _, key in ipairs({ "now", "play", "cq", "camp", "extras", "legacy", "trainer", "find", "keys", "profs", "dungeons", "chars", "week", "rep", "quiet", "tools", "cmds", "wiw", "faq" }) do
 		local p = CreateFrame("Frame", nil, f)
 		p:SetAllPoints(f)
 		p:Hide()
@@ -2783,6 +2812,7 @@ local function Build()
 	BuildListPage(f, "tools", x0, rightW, "FOV_SUB_TOOLS", "FOV_TIP_SUB_TOOLS")
 	BuildCmdsPage(f, x0, rightW)
 	BuildWiwPage(f, x0, rightW)
+	BuildFaqPage(f, x0, rightW)
 	BuildListPage(f, "extras", x0, rightW, "FOV_TAB_EXTRAS", "FOV_TIP_TAB_EXTRAS")
 	-- Find and Professions: distances, names, skills and the tool in your bags change when you change zone, the client
 	-- loads an item name, a skill goes up or your bags change; fill again then (not every 2 s: the order of the list
@@ -5953,6 +5983,9 @@ function ns.ForeverOverviewFill(refresh)
 		return f
 	elseif f.page == "wiw" then
 		FillWiwPage(f, refresh)
+		return f
+	elseif f.page == "faq" then
+		FillFaqPage(f)
 		return f
 	elseif f.page == "extras" then
 		FillExtrasPage(f, refresh)
