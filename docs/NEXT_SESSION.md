@@ -143,6 +143,22 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      Midnight = zoekbalk + "bijna elk"; 16 Window alleen Forever (PickupUpgrade.lua); 19 = de K3-knop; 20/21 = versies,
      taal, class, zone, laatste 3 MH-fouten, andere addons (SupportReport.lua); 23 zonder "vensters groter". Vertalingen:
      mh-writer (van ons). ⚠️ Site: antwoorden 7, 10, 11, 14, 16, 19, 20 en 21 wijken af van het concept; Sparring kreeg ze.
+   ⏭️⏭️ **VOOR DE OPVOLGER VAN BOUWCHAT 12-12 (3) — NIEUWE KLUSSEN** (Sparring 12-12, Rob letterlijk: *"Begin maar met
+   1, 2, 3 en 6."*). In deze volgorde. Geen release. Alles in TESTLIJST, IDEEEN en NEXT_SESSION. Zet elk Notion-kaartje
+   zelf op Nu en daarna op Af of "Wacht op jou". Per klus een korte melding aan 'Sparring 12-12'.
+   1. Delve-tip Omnium Folio-rune klopt niet meer na de hotfix van 7 dec. Kaartje:
+      https://app.notion.com/p/4303ebab867e81a9bfced0cf070da9e3. Uitzoeken volgens de modeltabel: ronde A mh-research-a,
+      ronde B mh-research. Daarna de tekst repareren, in alle talen.
+   2. Class Tuning Forever van ma 7 dec nalopen: kloppen onze class-teksten en "Wat druk je in" nog? Kaartje:
+      https://app.notion.com/p/42d3ebab867e8150b851dee70901cac6. Tactisch advies: mh-research in BEIDE rondes.
+      Releasepoort: class-teksten pas naar spelers na een schone class_check en een controleronde.
+   3. "Ik heb even tijd" (/mh time): de lijst vinkt zichzelf af terwijl hij openstaat. Kaartje:
+      https://app.notion.com/p/4333ebab867e8179811bc5b32292225b. Dubbel kaartje
+      https://app.notion.com/p/4333ebab867e81bba811cb546aab5f00 → op Vervallen.
+   6. De grote klus: alle classes kloppend maken, level 1-60. Kaartje:
+      https://app.notion.com/p/4283ebab867e81c0b4b8c8eb954bb02f. Vandaag één class als begin: de class met de meeste open
+      gaten (docs/forever/DEKKING_GATEN.md); meld Sparring welke en waarom. Ook hier de releasepoort.
+   ForeverWelcomeBack.lua blijft NIET aanraken. Laatste commits vandaag: 64be398 (blok K), 85a03d7 (FAQ-tab).
    ⏭️ **VOOR DE OPVOLGER (Sparring 12-12, letterlijk doorgestuurd):**
    1. ✅ AF (zie Blok K hierboven). **Blok K**, Robs letterlijke antwoorden: K1 *"Alleen actieve layout (Aanbevolen)"*, K2 *"Nee, laten staan
       (Aanbevolen)"*, K3 *"Ja, met twee keuzes (Aanbevolen)"*, K4 *"Alleen popup + icoon (Aanbevolen)"*. Uitwerking staat
