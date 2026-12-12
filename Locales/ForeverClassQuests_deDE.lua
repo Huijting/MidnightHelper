@@ -2651,7 +2651,7 @@ for k, v in pairs({
 	FOV_FIND_CLASS_HINT = "Fehlt ein Lehrer? Stell dich neben ihn und tippe /mh trainer here",
 	FOV_FIND_TEACHES = "Was er lehrt",
 	FOV_FIND_SUB_TOOL = "Der nächste zuerst.",
-	FOV_FIND_WEAP_LEARN_FMT = "Das kannst du jetzt lernen. Es kostet %s.",
+	FOV_FIND_WEAP_LEARN_FMT = "Das kannst du jetzt lernen. Es kostet etwa %s.",
 	FOV_TIP_FIND_BUY = "Zeig die Händler, die das Werkzeug für diesen Beruf verkaufen.",
 	FOV_TR_FIND_BTN = "Alle Lehrer",
 	FOV_TIP_TR_FIND = "Jeder Lehrer deiner Klasse auf deiner Seite, dazu die Berufslehrer, Waffenmeister und Händler (der Reiter Finden).",

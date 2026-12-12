@@ -17,8 +17,20 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 12 dec (Bouwchat 12-12) — de stand
 
+🧱 **BOUWCHAT 12-12 (9): WAPENVAARDIGHEDEN GEBOUWD** (punt 1 hieronder). Geen release. Niet in het spel getest.
+   `ns.ForeverWeaponsAdvice` (ForeverWeapons.lua) beslist voor DoNow én startpagina: richting met `fit` en ≥1 past →
+   to-do "You can learn N weapon skills that fit X (player guides)." + grijze regel "N others … do not need them" (apart
+   veld `nowSub`/item `sub`, NIET in de now-tekst: ForeverWelcomeBack zet de eerste now-regel in een zin); niets past of
+   richting zonder `fit` (casters, Druid) → geen to-do, alleen info bij de trainer op de startpagina; geen richting → tip.
+   Prijs: "It costs **about** %s" (FWEAP_SUB_*, FOV_FIND_WEAP_LEARN_FMT), want 10s/1g is niet gemeten. RecordTrainer slaat
+   nu per rij `c<koper> L<level>` op (GetTrainerServiceCost/LevelReq, pcall); `/mh weapons check` print de rijen + de
+   beslissing. FDONOW_WEAP_FIT_FMT weg. Talen: en/nl zelf; de/fr/es/pt/ru door mh-writer (van ons); it valt terug op
+   Engels (had ook de oude zinnen niet); esMX heeft deze keys niet. ⏭️ Zodra Rob een wapenmeester opende: SV
+   `foreverWeaponSeen` lezen, prijs gemeten → "about" mag weg / DEFAULT_COST bijstellen. TESTLIJST "12 dec
+   (wapenvaardigheden, alle classes)".
+
 ⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 12-12 (9) of later)** — volgorde (Sparring 12-12):
-   1. **WAPENVAARDIGHEDEN-klus** (EERST, vóór de Druid). Rob, letterlijk: *"wat betreft wapenvaardigheden: zoek het
+   1. ✅ AF (Bouwchat 12-12 (9), zie hierboven) — **WAPENVAARDIGHEDEN-klus** (EERST, vóór de Druid). Rob, letterlijk: *"wat betreft wapenvaardigheden: zoek het
       inderdaad maar uit en dan laten bouwen voor alle classes. Het is natuurlijk onzin dat we dat op deze manier doen."*
       Nu: ForeverDoNow.lua ~r.614-626 en HomeDashboard.lua ~r.288 zeggen "Je kunt nu 6 nieuwe wapenvaardigheden leren
       (passend bij Beast Mastery, volgens spelersgidsen: 1)". Moet worden (alle classes): kop alleen wat bij de richting

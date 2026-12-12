@@ -229,6 +229,61 @@ function ns.ForeverWeaponsLearnableCount()
 	return #ns.ForeverWeaponsLearnable()
 end
 
+--[[ 12 Dec 2026 (Rob via Sparring 12-12: "wat betreft wapenvaardigheden: zoek het inderdaad maar uit en dan laten bouwen
+	voor alle classes. Het is natuurlijk onzin dat we dat op deze manier doen."). Before: "You can learn 6 new weapon skills
+	now (fitting Beast Mastery, according to player guides: 1)" — a to-do for six weapons you never use. Now, all classes:
+	  - a direction whose guides name weapon kinds (`fit`), and some learnable ones fit → a to-do with only those ("You can
+	    learn 1 weapon skill that fits Beast Mastery"), and a small grey line "N others you can also learn, but you do not
+	    need them";
+	  - such a direction, but nothing learnable fits → NO to-do; the start page's trainer block says "you do not need one";
+	  - a direction whose guides name no kind (casters, every Druid) → no to-do; the start page: "only for a weapon you use";
+	  - no direction → a tip (it never opens the window by itself): "pick your direction to see which fit".
+	No price in these lines: 10 silver / Polearms 1 gold comes from guides and one player, never read in the game
+	(docs/forever/WAPENVAARDIGHEID_KOSTEN_B_2026-12-12.md). RecordTrainer below now saves the game's own price.
+	Returns nil when there is nothing to learn, else { head, sub (or nil), now = true for a to-do, tip = true for a tip,
+	why = one English line for /mh weapons check }. ]]
+function ns.ForeverWeaponsAdvice()
+	local learn = ns.ForeverWeaponsLearnable()
+	local n = #learn
+	if n == 0 then
+		return nil
+	end
+	local band, tree, fit
+	if ns.ForeverDirectionWeaponFit then
+		band, tree, fit = ns.ForeverDirectionWeaponFit()
+	end
+	local count = (n == 1) and ns:L("FDONOW_WEAP_ONE") or ns:L("FDONOW_WEAP_MANY_FMT"):format(n)
+	if not band then
+		return { head = count .. " " .. ns:L("FDONOW_WEAP_NEED_DIR"), tip = true,
+			why = ("%d learnable, no direction chosen -> a tip, not a to-do"):format(n) }
+	end
+	if not fit then
+		return { head = count .. " " .. ns:L("FDONOW_WEAP_NEED_USE"),
+			why = ("%d learnable, direction %s names no weapon kind -> start page only"):format(n, tostring(tree)) }
+	end
+	local nFit = 0
+	for _, k in ipairs(learn) do
+		if fit[k] then
+			nFit = nFit + 1
+		end
+	end
+	if nFit == 0 then
+		return { head = count .. " " .. ns:L("FDONOW_WEAP_NONE_FIT_FMT"):format(tree),
+			why = ("%d learnable, none fits %s -> start page only"):format(n, tostring(tree)) }
+	end
+	local head = (nFit == 1) and ns:L("FDONOW_WEAP_FIT_ONE_FMT"):format(tree)
+		or ns:L("FDONOW_WEAP_FIT_MANY_FMT"):format(nFit, tree)
+	local other = n - nFit
+	local sub
+	if other == 1 then
+		sub = ns:L("FDONOW_WEAP_OTHER_ONE")
+	elseif other > 1 then
+		sub = ns:L("FDONOW_WEAP_OTHER_MANY_FMT"):format(other)
+	end
+	return { head = head, sub = sub, now = true,
+		why = ("%d learnable, %d fit %s -> a to-do; %d other(s) in the small line"):format(n, nFit, tostring(tree), other) }
+end
+
 --[[ "Which weapon?" for the Druid (25 Nov 2026). Rob via Sparring: "Ik ben met Druid aan het spelen. Ik wil eigenlijk
 	alles kunnen doen met hem … Maar ik ben nog steeds niet helemaal duidelijk uit wat voor wapen ik moet gebruiken. …
 	begin maar met de Druid" → on the plan (second check, then a short weapon text + better stats text): "Ja".
@@ -284,8 +339,8 @@ end
 	  <S:id>        spell name (C_Spell.GetSpellName; every id GEMETEN in DB2 SpellName 1.60.1.71091, 25 Nov)
 	  <G:NAME|en>   a Blizzard global string (GlobalStrings, GEMETEN), English if missing
 	  <I:id|en>     item name (C_Item.GetItemNameByID; may be nil until the client has the item: then English)
-	Shared facts (DB2 SkillRaceClassInfo 71091, GEMETEN): any weapon skill from level 1 (10 silver), Polearms from 20
-	(1 gold), Dual Wield Warrior/Hunter 20, Plate 40 (Warrior/Paladin), Mail 40 (Hunter/Shaman). Racial weapon bonuses are
+	Shared facts (DB2 SkillRaceClassInfo 71091, GEMETEN): any weapon skill from level 1, Polearms from 20 (the price,
+	10 silver / Polearms 1 gold, is from guides and one player, NOT measured: research B 12 Dec 2026), Dual Wield Warrior/Hunter 20, Plate 40 (Warrior/Paladin), Mail 40 (Hunter/Shaman). Racial weapon bonuses are
 	gone: Human 20597 = "Ruthless", Orc 20574 = "Savage" (SpellName). The DB2 Talent table is out of date, so no line names
 	"from level X" for a talent. `learn` = the weapon keys the "still learn" line lists (nil = every weapon of the class). ]]
 local CLASS_LINES = {
@@ -995,7 +1050,23 @@ local function RecordTrainer(npc)
 	for i = 1, n do
 		local ok, name, s1, s2 = pcall(GetTrainerServiceInfo, i)
 		if ok and type(name) == "string" and name ~= "" then
+			-- 12 Dec 2026 (research B, WAPENVAARDIGHEID_KOSTEN_B): also the game's own price (copper) and level, so the
+			-- "10 silver / Polearms 1 gold" from the guides can be checked. "c?" / "L?" = the client gave nothing.
+			local cost, req = "?", "?"
+			if GetTrainerServiceCost then
+				local okC, c = pcall(GetTrainerServiceCost, i)
+				if okC and type(c) == "number" and not (issecretvalue and issecretvalue(c)) then
+					cost = tostring(c)
+				end
+			end
+			if GetTrainerServiceLevelReq then
+				local okL, l = pcall(GetTrainerServiceLevelReq, i)
+				if okL and type(l) == "number" and not (issecretvalue and issecretvalue(l)) then
+					req = tostring(l)
+				end
+			end
 			rows[#rows + 1] = name .. " = " .. tostring(s1) .. (s2 ~= nil and ("/" .. tostring(s2)) or "")
+				.. " c" .. cost .. " L" .. req
 		end
 	end
 	-- The window's own filters can hide rows (TalentsForeverBook, 9 Nov changelog: "filters stay the way you set them").
@@ -1036,8 +1107,16 @@ function ns.ForeverWeaponsSlash(arg)
 		for npc, s in pairs(seen or {}) do
 			n = n + 1
 			print(("  measured %s (%d) on %s: %d rows"):format(s.name or "?", npc, s.at or "?", #(s.rows or {})))
+			-- 12 Dec 2026: the rows themselves (since today with the game's price "c<copper>" and level "L<n>").
+			for _, row in ipairs(s.rows or {}) do
+				print("    " .. row)
+			end
 		end
 		print("  trainer windows measured: " .. n .. " · this session: " .. lastSeen)
+		-- 12 Dec 2026: the weapon line on "Do this now" and the start page, with the reason (it can stay silent).
+		local adv = ns.ForeverWeaponsAdvice()
+		print("  do-this-now weapon line: " .. (adv and (adv.why .. ' -> "' .. adv.head .. '"'
+			.. (adv.sub and (' + small line "' .. adv.sub .. '"') or "")) or "none (nothing to learn)"))
 		return
 	end
 	ns.ShowForeverWeapons()

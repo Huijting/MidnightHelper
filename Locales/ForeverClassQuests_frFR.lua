@@ -2644,7 +2644,7 @@ for k, v in pairs({
 	FOV_FIND_CLASS_HINT = "Il manque un maître ? Place-toi à côté de lui et tape /mh trainer here",
 	FOV_FIND_TEACHES = "Ce qu'il enseigne",
 	FOV_FIND_SUB_TOOL = "Le plus proche d'abord.",
-	FOV_FIND_WEAP_LEARN_FMT = "Tu peux l'apprendre maintenant. Ça coûte %s.",
+	FOV_FIND_WEAP_LEARN_FMT = "Tu peux l'apprendre maintenant. Ça coûte environ %s.",
 	FOV_TIP_FIND_BUY = "Montre les vendeurs de l'outil pour ce métier.",
 	FOV_TR_FIND_BTN = "Tous les maîtres",
 	FOV_TIP_TR_FIND = "Chaque maître de ta classe dans ta faction, et les maîtres de métier, maîtres d'armes et marchands (l'onglet Trouver).",

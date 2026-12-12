@@ -20745,8 +20745,8 @@ if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 	FWEAP_NONE = "MH kennt keine Waffe, die deine Klasse lernen kann.",
 	FWEAP_COUNT_FMT = "%s: %d Waffenmeister für deine Fraktion",
 	FWEAP_SUB_KNOWN = "Diese Waffe kannst du schon.",
-	FWEAP_SUB_LEARN_FMT = "Du kannst das jetzt lernen. Es kostet %s. Der nächste zuerst; Pfeil setzt den Pfeil auf ihn.",
-	FWEAP_SUB_LEVEL_FMT = "Du kannst das ab Stufe %d lernen. Es kostet %s.",
+	FWEAP_SUB_LEARN_FMT = "Du kannst das jetzt lernen. Es kostet etwa %s. Der nächste zuerst; Pfeil setzt den Pfeil auf ihn.",
+	FWEAP_SUB_LEVEL_FMT = "Du kannst das ab Stufe %d lernen. Es kostet etwa %s.",
 	FWEAP_EMPTY = "Kein Waffenmeister deiner Fraktion lehrt das.",
 	FWEAP_HINT = "Waffenmeister stehen nur in den sechs Hauptstädten. Jeder lehrt nur ein paar Waffen, deine eigene Stadt hat deine also vielleicht nicht.",
 	FWEAP_HOME_FMT = "Du kannst jetzt %d neue Waffe(n) lernen.",
@@ -20999,8 +20999,8 @@ if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 	FWEAP_NONE = "MH ne connaît aucune arme que ta classe peut apprendre.",
 	FWEAP_COUNT_FMT = "%s : %d maître(s) d'armes pour ta faction",
 	FWEAP_SUB_KNOWN = "Tu connais déjà celle-ci.",
-	FWEAP_SUB_LEARN_FMT = "Tu peux l'apprendre maintenant. Coût : %s. Le plus proche d'abord ; Flèche place la flèche sur lui.",
-	FWEAP_SUB_LEVEL_FMT = "Tu peux l'apprendre à partir du niveau %d. Coût : %s.",
+	FWEAP_SUB_LEARN_FMT = "Tu peux l'apprendre maintenant. Coût : environ %s. Le plus proche d'abord ; Flèche place la flèche sur lui.",
+	FWEAP_SUB_LEVEL_FMT = "Tu peux l'apprendre à partir du niveau %d. Coût : environ %s.",
 	FWEAP_EMPTY = "Aucun maître d'armes de ta faction n'enseigne cela.",
 	FWEAP_HINT = "Les maîtres d'armes ne se trouvent que dans les six capitales. Chacun n'enseigne que quelques armes, donc ta propre ville n'a peut-être pas la tienne.",
 	FWEAP_HOME_FMT = "Tu peux apprendre %d nouvelle(s) arme(s) maintenant.",
@@ -21253,8 +21253,8 @@ if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 	FWEAP_NONE = "MH no conoce ningún arma que tu clase pueda aprender.",
 	FWEAP_COUNT_FMT = "%s: %d maestro(s) armero(s) para tu facción",
 	FWEAP_SUB_KNOWN = "Esta ya la conoces.",
-	FWEAP_SUB_LEARN_FMT = "Puedes aprenderla ahora. Cuesta %s. El más cercano primero; Flecha pone la flecha sobre él.",
-	FWEAP_SUB_LEVEL_FMT = "Puedes aprenderla a partir del nivel %d. Cuesta %s.",
+	FWEAP_SUB_LEARN_FMT = "Puedes aprenderla ahora. Cuesta aproximadamente %s. El más cercano primero; Flecha pone la flecha sobre él.",
+	FWEAP_SUB_LEVEL_FMT = "Puedes aprenderla a partir del nivel %d. Cuesta aproximadamente %s.",
 	FWEAP_EMPTY = "Ningún maestro armero de tu facción enseña esto.",
 	FWEAP_HINT = "Los maestros armeros solo están en las seis capitales. Cada uno enseña solo unas pocas armas, así que puede que tu propia ciudad no tenga la tuya.",
 	FWEAP_HOME_FMT = "Puedes aprender %d arma(s) nueva(s) ahora.",
@@ -21507,8 +21507,8 @@ if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 	FWEAP_NONE = "O MH não conhece nenhuma arma que a sua classe possa aprender.",
 	FWEAP_COUNT_FMT = "%s: %d mestre(s) de armas para a sua facção",
 	FWEAP_SUB_KNOWN = "Você já conhece esta.",
-	FWEAP_SUB_LEARN_FMT = "Você pode aprender isto agora. Custa %s. O mais próximo primeiro; Seta coloca a seta nele.",
-	FWEAP_SUB_LEVEL_FMT = "Você pode aprender isto a partir do nível %d. Custa %s.",
+	FWEAP_SUB_LEARN_FMT = "Você pode aprender isto agora. Custa cerca de %s. O mais próximo primeiro; Seta coloca a seta nele.",
+	FWEAP_SUB_LEVEL_FMT = "Você pode aprender isto a partir do nível %d. Custa cerca de %s.",
 	FWEAP_EMPTY = "Nenhum mestre de armas da sua facção ensina isto.",
 	FWEAP_HINT = "Os mestres de armas ficam só nas seis capitais. Cada um ensina só algumas armas, então a sua própria cidade pode não ter a sua.",
 	FWEAP_HOME_FMT = "Você pode aprender %d arma(s) nova(s) agora.",
@@ -25421,32 +25421,56 @@ if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 	MOVE_EL_DONOW = "faça isto agora",
 }) end
 
--- 12 Nov 2026: Do this now weapon lines; our own translation (mh-writer), not native-checked.
+-- 12 Nov / 12 Dec 2026: Do this now weapon lines; our own translation (mh-writer), not native-checked.
 if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 	FDONOW_WEAP_ONE = "Du kannst jetzt 1 neue Waffe lernen.",
 	FDONOW_WEAP_MANY_FMT = "Du kannst jetzt %d neue Waffen lernen.",
-	FDONOW_WEAP_FIT_FMT = "(passend zu %s, laut Spieler-Guides: %d)",
+	FDONOW_WEAP_FIT_ONE_FMT = "Du kannst 1 Waffe lernen, die zu %s passt (laut Spieler-Guides).",
+	FDONOW_WEAP_FIT_MANY_FMT = "Du kannst %d Waffen lernen, die zu %s passen (laut Spieler-Guides).",
+	FDONOW_WEAP_OTHER_ONE = "1 weitere kannst du auch lernen, aber du brauchst sie nicht.",
+	FDONOW_WEAP_OTHER_MANY_FMT = "%d weitere kannst du auch lernen, aber du brauchst sie nicht.",
+	FDONOW_WEAP_NEED_DIR = "Du brauchst nur die für Waffen, die du benutzen wirst. Wähl deine Richtung in So spielst du, dann siehst du, welche passen.",
+	FDONOW_WEAP_NEED_USE = "Du brauchst nur eine für eine Waffe, die du benutzen wirst.",
+	FDONOW_WEAP_NONE_FIT_FMT = "Laut Spieler-Guides braucht %s keine neue.",
 }) end
 
--- 12 Nov 2026: Do this now weapon lines; our own translation (mh-writer), not native-checked.
+-- 12 Nov / 12 Dec 2026: Do this now weapon lines; our own translation (mh-writer), not native-checked.
 if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 	FDONOW_WEAP_ONE = "Tu peux apprendre 1 nouvelle arme maintenant.",
 	FDONOW_WEAP_MANY_FMT = "Tu peux apprendre %d nouvelles armes maintenant.",
-	FDONOW_WEAP_FIT_FMT = "(pour %s, d'après les guides de joueurs : %d)",
+	FDONOW_WEAP_FIT_ONE_FMT = "Tu peux apprendre 1 arme qui convient à %s (d'après les guides de joueurs).",
+	FDONOW_WEAP_FIT_MANY_FMT = "Tu peux apprendre %d armes qui conviennent à %s (d'après les guides de joueurs).",
+	FDONOW_WEAP_OTHER_ONE = "1 autre que tu peux aussi apprendre, mais tu n'en as pas besoin.",
+	FDONOW_WEAP_OTHER_MANY_FMT = "%d autres que tu peux aussi apprendre, mais tu n'en as pas besoin.",
+	FDONOW_WEAP_NEED_DIR = "Tu n'as besoin que de celles des armes que tu vas utiliser. Choisis ta voie dans Comment jouer pour voir lesquelles conviennent.",
+	FDONOW_WEAP_NEED_USE = "Tu n'as besoin que d'une seule, pour une arme que tu vas utiliser.",
+	FDONOW_WEAP_NONE_FIT_FMT = "D'après les guides de joueurs, %s n'a pas besoin d'une nouvelle.",
 }) end
 
--- 12 Nov 2026: Do this now weapon lines; our own translation (mh-writer), not native-checked.
+-- 12 Nov / 12 Dec 2026: Do this now weapon lines; our own translation (mh-writer), not native-checked.
 if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 	FDONOW_WEAP_ONE = "Puedes aprender 1 arma nueva ahora.",
 	FDONOW_WEAP_MANY_FMT = "Puedes aprender %d armas nuevas ahora.",
-	FDONOW_WEAP_FIT_FMT = "(para %s, según las guías de jugadores: %d)",
+	FDONOW_WEAP_FIT_ONE_FMT = "Puedes aprender 1 arma que encaja con %s (según las guías de jugadores).",
+	FDONOW_WEAP_FIT_MANY_FMT = "Puedes aprender %d armas que encajan con %s (según las guías de jugadores).",
+	FDONOW_WEAP_OTHER_ONE = "1 más que también puedes aprender, pero no la necesitas.",
+	FDONOW_WEAP_OTHER_MANY_FMT = "%d más que también puedes aprender, pero no las necesitas.",
+	FDONOW_WEAP_NEED_DIR = "Solo necesitas las de las armas que vayas a usar. Elige tu camino en Cómo jugar para ver cuáles encajan.",
+	FDONOW_WEAP_NEED_USE = "Solo necesitas una para un arma que vayas a usar.",
+	FDONOW_WEAP_NONE_FIT_FMT = "Según las guías de jugadores, %s no necesita una nueva.",
 }) end
 
--- 12 Nov 2026: Do this now weapon lines; our own translation (mh-writer), not native-checked.
+-- 12 Nov / 12 Dec 2026: Do this now weapon lines; our own translation (mh-writer), not native-checked.
 if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 	FDONOW_WEAP_ONE = "Você pode aprender 1 arma nova agora.",
 	FDONOW_WEAP_MANY_FMT = "Você pode aprender %d armas novas agora.",
-	FDONOW_WEAP_FIT_FMT = "(para %s, segundo guias de jogadores: %d)",
+	FDONOW_WEAP_FIT_ONE_FMT = "Você pode aprender 1 arma que combina com %s (segundo guias de jogadores).",
+	FDONOW_WEAP_FIT_MANY_FMT = "Você pode aprender %d armas que combinam com %s (segundo guias de jogadores).",
+	FDONOW_WEAP_OTHER_ONE = "Mais 1 que você também pode aprender, mas não precisa dela.",
+	FDONOW_WEAP_OTHER_MANY_FMT = "Mais %d que você também pode aprender, mas não precisa delas.",
+	FDONOW_WEAP_NEED_DIR = "Você só precisa das armas que vai usar. Escolha seu caminho em Como jogar para ver quais combinam.",
+	FDONOW_WEAP_NEED_USE = "Você só precisa de uma, para uma arma que vai usar.",
+	FDONOW_WEAP_NONE_FIT_FMT = "Segundo guias de jogadores, %s não precisa de uma nova.",
 }) end
 
 -- 12 Nov 2026: profession card (ForeverProfGuide.lua); our own translation (mh-writer), not native-checked.

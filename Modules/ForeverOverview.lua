@@ -178,8 +178,9 @@ local function NowItems()
 					rich[it.kind] = nil
 				elseif not (it.kind == "trainer" or it.kind == "classquest") then
 					local go, label = Act(it.kind, it.key)
+					-- what = a small line under the title (12 Dec 2026: the weapon skills you may skip).
 					items[#items + 1] = { kind = it.tip and "tip" or it.kind, title = it.text, go = go, goLabel = label,
-						spells = it.spells }
+						spells = it.spells, what = it.sub }
 				end
 			end
 		end

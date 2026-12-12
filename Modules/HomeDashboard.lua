@@ -281,11 +281,14 @@ local function BuildLayout()
 			-- Rob, 8 Nov 2026: "maak een pagina in de MH om ze te vinden" (ForeverProfTrainers.lua).
 			button(rows, ns:L("FPROF_TITLE"), ns.ShowForeverProfTrainers and function() ns.ShowForeverProfTrainers() end)
 			-- 10 Nov 2026: weapons you could learn now (ForeverWeapons.lua). Said only when there is one.
-			local nWeap = ns.ForeverWeaponsLearnableCount and ns.ForeverWeaponsLearnableCount() or 0
-			if nWeap > 0 then
-				-- 12 Nov 2026 (Rob via sparring: "Ja, ook netjes"): one/more, the same sentences as "Do this now"
-				-- (without the direction part, which was not asked for here).
-				line(rows, (nWeap == 1) and ns:L("FDONOW_WEAP_ONE") or ns:L("FDONOW_WEAP_MANY_FMT"):format(nWeap), COLOR_SOFT)
+			-- 12 Dec 2026 (Rob via Sparring 12-12, weapon skills for all classes): the same decision as "Do this now"
+			-- (ns.ForeverWeaponsAdvice). Here it is also said when nothing fits your direction: this is the trainer block.
+			local adv = ns.ForeverWeaponsAdvice and ns.ForeverWeaponsAdvice()
+			if adv then
+				line(rows, adv.head, adv.now and COLOR_SOFT or COLOR_DIM)
+				if adv.sub then
+					line(rows, adv.sub, COLOR_DIM)
+				end
 				button(rows, ns:L("FWEAP_TITLE"), ns.ShowForeverWeapons)
 			end
 			-- 9 Nov 2026: buttons that still cast an old rank (ForeverRanks.lua). Explained here, where the button is.

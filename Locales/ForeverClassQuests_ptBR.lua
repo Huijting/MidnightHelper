@@ -1185,7 +1185,7 @@ for k, v in pairs({
 	FOV_FIND_CLASS_HINT = "Falta um treinador? Fique ao lado dele e digite /mh trainer here",
 	FOV_FIND_TEACHES = "O que ele ensina",
 	FOV_FIND_SUB_TOOL = "O mais próximo primeiro.",
-	FOV_FIND_WEAP_LEARN_FMT = "Você pode aprender isto agora. Custa %s.",
+	FOV_FIND_WEAP_LEARN_FMT = "Você pode aprender isto agora. Custa cerca de %s.",
 	FOV_TIP_FIND_BUY = "Mostra quem vende a ferramenta desta profissão.",
 	FOV_TR_FIND_BTN = "Todos os treinadores",
 	FOV_TIP_TR_FIND = "Todos os treinadores da sua classe na sua facção, e os treinadores de profissão, mestres de armas e lojas (a aba Encontrar).",

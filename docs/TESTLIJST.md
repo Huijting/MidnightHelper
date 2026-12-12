@@ -35,6 +35,25 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 12 dec (wapenvaardigheden, alle classes) — FOREVER (`/reload` is genoeg)
+
+Rob via Sparring: *"Het is natuurlijk onzin dat we dat op deze manier doen."* Nu telt "Doe dit nu" alleen de wapens die
+bij je richting passen.
+- [ ] Hunter met richting Beast Mastery die nog wapens kan leren: "Doe dit nu" zegt **"You can learn 1 weapon skill that
+      fits Beast Mastery (player guides)."** (of "%d weapon skills"), met daaronder een **kleine grijze regel** "N others you
+      can also learn, but you do not need them." Kijk in het losse Doe dit nu-venster én op de Nu-pagina.
+- [ ] Een character waarvan niets past (bv. Hunter die al alle afstandswapens kent): **geen** wapenregel in "Doe dit nu".
+      Op de startpagina, bij de trainer: "You can learn N new weapon skills now. According to player guides, <richting>
+      does not need a new one." met de knop Weapon trainers.
+- [ ] Caster of Druid met een richting: geen wapenregel in "Doe dit nu"; startpagina: "… You only need one for a weapon
+      you will use."
+- [ ] Een character zonder gekozen richting: de wapenregel staat bij de **tips** (onderaan, het venster komt er niet
+      vanzelf door): "… Pick your direction in How you play to see which fit."
+- [ ] `/mh weapons check`: onderaan de regel "do-this-now weapon line: …" met de reden.
+- [ ] **Prijs meten:** open één keer een wapenmeester (bv. Woo Ping in Stormwind of Hanashi in Orgrimmar), typ daarna
+      `/mh weapons check`. Achter elke rij staat nu "c<koper> L<level>" (1000 = 10 silver). Stuur ons die regels of doe
+      `/reload` (dan lezen wij ze uit de SavedVariables). Het wapenvenster zegt tot dan "It costs **about** 10 silver".
+
 ## 12 dec (Shaman-controleronde) — FOREVER, Shaman (`/reload` is genoeg)
 
 Helpers keken alle Shaman-teksten na (3 stukken × 2), daarna een derde check en een releasepoort (0 fouten). Dit veranderde.

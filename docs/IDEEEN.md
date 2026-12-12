@@ -26,12 +26,16 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Forever: wapenvaardigheden — alleen wat bij je richting past in de kop — ✅ JA · onderzoek loopt (12 dec)
+### Forever: wapenvaardigheden — alleen wat bij je richting past in de kop — ✅ JA · gebouwd 12 dec, wacht op Robs test
 - Rob via Sparring 12-12, letterlijk: *"wat betreft wapenvaardigheden: zoek het inderdaad maar uit en dan laten bouwen voor
   alle classes. Het is natuurlijk onzin dat we dat op deze manier doen."*
 - Nu: "Je kunt nu 6 nieuwe wapenvaardigheden leren (passend bij Beast Mastery, volgens spelersgidsen: 1)". Wordt: kop
   alleen wat past, een kleine regel "N andere kun je ook leren, maar dat hoeft niet", kosten alleen als gemeten. Plan en
   stand: `docs/NEXT_SESSION.md` "VOOR DE OPVOLGER (Bouwchat 12-12 (9))".
+- Gebouwd (Bouwchat 12-12 (9)), alle classes en talen: past iets → to-do met alleen die + grijze regel; past niets of
+  geen wapensoort bij de richting → geen to-do, wel info bij de trainer op de startpagina; geen richting → een tip.
+  Prijs niet als feit ("about"); MH slaat nu de echte prijs op bij een wapenmeester. Test: `docs/TESTLIJST.md` "12 dec
+  (wapenvaardigheden, alle classes)".
 - Voor wie: N. Spel: F. Werk: middel (AFGELEID).
 
 ### Forever: Nu-pagina ververst vanzelf (tas gewisseld, regel bleef staan) — ✅ JA · gebouwd 12 dec, wacht op Robs test

@@ -614,26 +614,25 @@ function Collect()
 			item(out.tips[#out.tips], "study", true, nil, { 1302508 })
 		end
 	end
-	-- 12 Nov 2026 (Rob via sparring: "Ja, alle drie"): one/more as two sentences, and with a direction how many fit
-	-- (the same player-guide fit as the green + in /mh weapons). The start page uses the same one/more sentences (without the direction part).
-	local learn = ns.ForeverWeaponsLearnable and ns.ForeverWeaponsLearnable() or {}
-	if #learn > 0 then
-		local s = (#learn == 1) and ns:L("FDONOW_WEAP_ONE") or ns:L("FDONOW_WEAP_MANY_FMT"):format(#learn)
-		local _, tree, fit = nil, nil, nil
-		if ns.ForeverDirectionWeaponFit then
-			_, tree, fit = ns.ForeverDirectionWeaponFit()
+	-- 12 Dec 2026 (Rob via Sparring 12-12: "Het is natuurlijk onzin dat we dat op deze manier doen"): only the weapon
+	-- skills that fit your direction are a to-do; the rest is a small grey line under it. No direction = a tip; nothing
+	-- fits = no line here (the start page's trainer block says it). The decision lives in ns.ForeverWeaponsAdvice
+	-- (ForeverWeapons.lua); /mh weapons check prints it with the reason.
+	local adv = ns.ForeverWeaponsAdvice and ns.ForeverWeaponsAdvice()
+	if adv and adv.now then
+		-- The small line stays OUT of the now-text: the look back (ForeverWelcomeBack.lua) puts the first now-line in a
+		-- sentence. The window (Render) and the overview's Now card draw it under the line.
+		out.now[#out.now + 1] = adv.head
+		item(adv.head, "weapons")
+		out.items[#out.items].sub = adv.sub
+		if adv.sub then
+			out.nowSub = out.nowSub or {}
+			out.nowSub[adv.head] = adv.sub
 		end
-		if tree and fit then
-			local n = 0
-			for _, k in ipairs(learn) do
-				if fit[k] then
-					n = n + 1
-				end
-			end
-			s = s .. " " .. ns:L("FDONOW_WEAP_FIT_FMT"):format(tree, n)
-		end
-		out.now[#out.now + 1] = s
-		item(s, "weapons")
+		out.actions.weapons = true
+	elseif adv and adv.tip then
+		out.tips[#out.tips + 1] = adv.head
+		item(adv.head, "weapons", true)
 		out.actions.weapons = true
 	end
 	-- 21 Nov 2026 (Rob via sparring: "Ja, doe dat maar"): an unused talent point → the next talent of your order
@@ -1600,6 +1599,10 @@ local function Render(info)
 		for _, s in ipairs(info.now) do
 			if s ~= info.talent then
 				lines[#lines + 1] = "- " .. Q(s)
+				-- 12 Dec 2026: a small grey line under a to-do (the weapon skills you may skip).
+				if info.nowSub and info.nowSub[s] then
+					lines[#lines + 1] = "   |cff999999" .. info.nowSub[s] .. "|r"
+				end
 			end
 		end
 	else
