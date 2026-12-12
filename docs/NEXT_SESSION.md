@@ -17,6 +17,27 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 12 dec (Bouwchat 12-12) — de stand
 
+⏭️⏭️ **VOOR MORGEN (13 dec) — EERST** (Sparring 12-12: *"De Druid en de Priest gaan naar morgen; Rob is moe."*):
+   1. **Druid** (klus 6, aanpak "VOOR DE OPVOLGER (Bouwchat 12-12 (7))" hieronder). Stuk 1 en 2 zijn AL gecontroleerd
+      (ronde A+B, mh-research, gestart 12 dec avond vóór het stopbericht): rapporten `docs/forever/DRUID_CONTROLERONDE_
+      {A,B}{1,2}_2026-12-12.md` (kijk of alle 4 er zijn; brief `druid_brief.md` stond in de scratchpad van (9), inhoud =
+      de Shaman-aanpak + "rapport uiterlijk na 45 beurten"). Nog te doen: stuk 3 (FWADV_DRU_*, FRACE_*_DRU, ForeverMain
+      Stats r.90/187/215, ForeverDirection r.271, ForeverTalentNext r.223, ForeverWeapons "Which weapon?" r.~290-310),
+      derde check, bouwen in alle talen, releasepoort. 2. **Priest** (Power Infusion pas NA de tuning van 16 dec).
+   3. Aspect-knop 1c: Robs "changed by"-regel uit `/mh buffs` afwachten (zie 1c hieronder).
+
+🧱 **BOUWCHAT 12-12 (9): RUST IN DUNGEONS** (Sparring 12-12, spoedklus; Rob: *"Ja"*; Samtat #general: *"when i get lvl
+   in dungeon, addons shouldn't interrupt tanking with popups"*). Geen release (Rob geeft eventueel vanavond go).
+   GEMETEN (Sparring): PickupUpgrade Announce wachtte alleen op InCombatLockdown. Nu via ns.WhenCalm (Calm.lua):
+   PickupUpgrade (venster + korte melding wachten, chatregel meteen; key "pickup-upgrade"), NewChoices TryAutoShow
+   (WhenCalm "new-choices" i.p.v. 10 min pollen), Changelog-boot (WhenCalm "changelog"), Openables (knop + geluid,
+   key "openables"). Dekkingscontrole (gelezen, bewust NIET veranderd): ZoneLevelGate (balk ín het hoofdvenster),
+   PlayCardWindow/ForeverHowToPlay/KeyBlock (alleen op klik), ForeverMacros (alleen chat), ForeverPull (hoort in het
+   gevecht), ForeverReadyBoard (opt-in, bij een ready check), Delve/Dungeon/Raid-coaches + BriefNotice in Labyrinth/
+   RunScorecard/DelveChest (Midnight, horen bij de run), MissingBuff-icoon (buff-herinnering vóór de pull), DialogPopup
+   (alleen positie-hulp). `/mh calm` print "popups and windows: …" + per wachtend ding key, reden, seconden. Lijst ook
+   in de kop van Calm.lua. TESTLIJST "12 dec (avond: rust in dungeons, Samtat)". Niet in het spel getest.
+
 🧱 **BOUWCHAT 12-12 (9): WAPENVAARDIGHEDEN GEBOUWD** (punt 1 hieronder). Geen release. Niet in het spel getest.
    `ns.ForeverWeaponsAdvice` (ForeverWeapons.lua) beslist voor DoNow én startpagina: richting met `fit` en ≥1 past →
    to-do "You can learn N weapon skills that fit X (player guides)." + grijze regel "N others … do not need them" (apart

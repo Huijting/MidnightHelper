@@ -509,9 +509,29 @@ local function ToWindow(info)
 	ShowNextInWindow()
 end
 
-local function Announce(text, info)
-	if InCombatLockdown and InCombatLockdown() then
+local Announce
+--- Everything that waited (a fight, a dungeon) comes now, once. The window re-checks each item (StillUpgrade).
+local function DrainQueued()
+	local list = queued
+	queued = {}
+	for _, q in ipairs(list) do
+		Announce(q.text, q.info, true)
+	end
+end
+
+-- 12 Dec 2026 (Discord #general, Samtat: "when i get lvl in dungeon, addons shouldn't interrupt tanking with popups";
+-- Sparring 12-12, Rob: "Ja"): the window and the brief notice wait until you are out of a fight AND out of a dungeon,
+-- raid, delve or battleground (ns.WhenCalm, Calm.lua); the chat line comes at once. /mh calm shows what waits.
+-- `printed` = the chat line was already said when it was queued.
+Announce = function(text, info, printed)
+	if ns.IsCalm and not ns.IsCalm() then
 		queued[#queued + 1] = { text = text, info = info }
+		if not printed then
+			print(PREFIX .. text)
+		end
+		if ns.WhenCalm then
+			ns.WhenCalm("pickup-upgrade", DrainQueued, ("%d upgrade(s) in your bags"):format(#queued))
+		end
 		return
 	end
 	if Mode() == "window" and info and ns.IS_FOREVER then
@@ -519,7 +539,9 @@ local function Announce(text, info)
 	elseif ns.ShowBriefNotice then
 		ns.ShowBriefNotice(text, 7)
 	end
-	print(PREFIX .. text)
+	if not printed then
+		print(PREFIX .. text)
+	end
 end
 
 local function Consider(link)
@@ -594,12 +616,8 @@ ev:SetScript("OnEvent", function(_, event)
 		if not ok then
 			Note("error: " .. tostring(err))
 		end
-	elseif event == "PLAYER_REGEN_ENABLED" and #queued > 0 then
-		local list = queued
-		queued = {}
-		for _, q in ipairs(list) do
-			Announce(q.text, q.info)
-		end
+	elseif event == "PLAYER_REGEN_ENABLED" and #queued > 0 and not ns.WhenCalm then
+		DrainQueued() -- only without Calm.lua; with it, ns.WhenCalm runs DrainQueued when calm
 	end
 end)
 

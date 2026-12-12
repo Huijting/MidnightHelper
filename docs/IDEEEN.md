@@ -26,6 +26,14 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Rust in dungeons: geen vensters tussen de pulls (Samtat, Discord) — ✅ JA · gebouwd 12 dec, wacht op Robs test
+- Samtat (#general, 12 dec): *"when i get lvl in dungeon, addons shouldn't interrupt tanking with popups"*. Rob via
+  Sparring 12-12: *"Ja"*.
+- Gebouwd (Bouwchat 12-12 (9)): Upgrade-venster, New choices/What's new bij inloggen en de "open dit"-knop wachten op
+  ns.WhenCalm (uit gevecht én uit dungeon/raid/delve/bg). `/mh calm` toont wat wacht. Test: `docs/TESTLIJST.md` "12 dec
+  (avond: rust in dungeons, Samtat)".
+- Voor wie: iedereen. Spel: F + M. Werk: klein (AFGELEID).
+
 ### Forever: wapenvaardigheden — alleen wat bij je richting past in de kop — ✅ JA · gebouwd 12 dec, wacht op Robs test
 - Rob via Sparring 12-12, letterlijk: *"wat betreft wapenvaardigheden: zoek het inderdaad maar uit en dan laten bouwen voor
   alle classes. Het is natuurlijk onzin dat we dat op deze manier doen."*

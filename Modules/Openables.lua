@@ -612,6 +612,19 @@ function ns.UpdateOpenables()
 		lastCount = 0
 		return
 	end
+	-- 12 Dec 2026 (Discord, Samtat: "addons shouldn't interrupt tanking with popups"; Sparring 12-12, Rob: "Ja"): in a
+	-- dungeon, raid, delve or battleground the button (and its sound) waits until you are out (ns.WhenCalm, /mh calm).
+	if ns.IsCalm and ns.WhenCalm then
+		local calm, why = ns.IsCalm()
+		if not calm then
+			if frame then
+				frame:Hide()
+			end
+			lastCount = 0
+			ns.WhenCalm("openables", ns.UpdateOpenables, "the Open this button (" .. tostring(why) .. ")")
+			return
+		end
+	end
 	local list = ScanOpenables()
 
 	-- ⚠️ TOEGEVOEGD 15 aug. Rob, over een bundel die niet open kon: "hij blijft in beeld

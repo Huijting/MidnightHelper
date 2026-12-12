@@ -8,6 +8,12 @@ local _, ns = ...
 	make any pop up on screen, it's bit annoying." Rob via Sparring 06-12, letterlijk: "doe maar A" — A = every popup,
 	window or firework MH shows at (or straight because of) a level-up waits until out of combat and out of an instance,
 	then comes once, with the newest state. Chat lines may stay.
+	12 Dec 2026 (Discord #general, Samtat again: "when i get lvl in dungeon, addons shouldn't interrupt tanking with
+	popups"; Sparring 12-12, Rob: "Ja"): not only level-up things. Also waiting now: the "Upgrade in your bags" window
+	(PickupUpgrade), the New choices / What's new window at login (NewChoices, Changelog) and the Open this button
+	(Openables). Checked and left alone on purpose (they belong in that moment or open only on a click): pull light,
+	threat, ready-check board (opt-in, at a ready check), delve/dungeon/raid coaches, the buff reminder icon, windows
+	you open yourself (How you play, macros, play card), chat-only notices (new macros).
 
 	ns.WhenCalm(key, fn, why)  calm now: fn() at once. Otherwise fn waits under `key` (a newer call with the same key
 	                           replaces it: one time, the newest state) and runs on the first PLAYER_REGEN_ENABLED,
@@ -108,7 +114,7 @@ end
 function ns.CalmSlash()
 	local calm, reason = ns.IsCalm()
 	local P = "|cffffcc00Midnight Helper:|r "
-	print(P .. ("level-up popups: %s. Last: %s."):format(calm and "calm, they show at once" or ("waiting: " .. reason),
+	print(P .. ("popups and windows: %s. Last: %s."):format(calm and "calm, they show at once" or ("waiting: " .. reason),
 		lastRun))
 	local now = GetTime and GetTime() or 0
 	local n = 0

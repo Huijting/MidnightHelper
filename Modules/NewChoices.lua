@@ -1095,9 +1095,23 @@ local function TryAutoShow()
 	end
 	changelogAfter = false
 	local busy = OtherQuestionOpen()
-	if InCombat() or busy then
+	-- 12 Dec 2026 (Discord, Samtat: "addons shouldn't interrupt tanking with popups"; Sparring 12-12, Rob: "Ja"): also
+	-- not in a dungeon, raid, delve or battleground (ns.IsCalm, Calm.lua), not only in a fight.
+	local calm, calmWhy = true, nil
+	if ns.IsCalm then
+		calm, calmWhy = ns.IsCalm()
+	elseif InCombat() then
+		calm, calmWhy = false, "in combat"
+	end
+	-- A dungeon can last longer than the 10 minutes below: then wait for calm itself (/mh calm lists it).
+	if not calm and ns.WhenCalm then
+		lastWhy = "waiting: " .. tostring(calmWhy) .. " (shows when calm, see /mh calm)"
+		ns.WhenCalm("new-choices", TryAutoShow, "the New choices window")
+		return
+	end
+	if not calm or busy then
 		tries = tries + 1
-		lastWhy = InCombat() and "waiting: in combat" or ("waiting: " .. busy .. " is open")
+		lastWhy = (not calm) and ("waiting: " .. tostring(calmWhy)) or ("waiting: " .. busy .. " is open")
 		-- Questions wait as long as the player needs; give up after ~10 minutes and try again next login.
 		if tries < 300 and C_Timer and C_Timer.After then
 			C_Timer.After(2, TryAutoShow)

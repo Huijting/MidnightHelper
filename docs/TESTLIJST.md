@@ -35,6 +35,17 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 12 dec (avond: rust in dungeons, Samtat) — FOREVER en Midnight (`/reload` is genoeg)
+
+Speler Samtat (Discord): *"when i get lvl in dungeon, addons shouldn't interrupt tanking with popups"*.
+- [ ] Raap in een dungeon (tussen twee pulls) een item op dat beter is dan wat je draagt: **geen venster** "Upgrade in
+      your bags", wel één chatregel. Loop de dungeon uit: dan komt het venster (één keer).
+- [ ] In de dungeon `/mh calm`: "popups and windows: waiting: in an instance (party)" en een regel "waits:
+      pickup-upgrade (… upgrade(s) in your bags …)".
+- [ ] Krijg je in een dungeon een tas of kistje: de knop "open dit" (met geluid) komt pas als je buiten bent.
+- [ ] Na een MH-update inloggen of `/reload` in een dungeon: het venster New choices / What's new komt pas buiten.
+- [ ] Buiten een dungeon en buiten een gevecht werkt alles zoals altijd (venster meteen).
+
 ## 12 dec (wapenvaardigheden, alle classes) — FOREVER (`/reload` is genoeg)
 
 Rob via Sparring: *"Het is natuurlijk onzin dat we dat op deze manier doen."* Nu telt "Doe dit nu" alleen de wapens die

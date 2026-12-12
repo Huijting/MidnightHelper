@@ -1920,12 +1920,21 @@ boot:RegisterEvent("PLAYER_ENTERING_WORLD")
 boot:SetScript("OnEvent", function(self)
 	self:UnregisterEvent("PLAYER_ENTERING_WORLD")
 	DevChangelogStaleCheck()
-	-- Rob, 12 Nov 2026 (via sparring): "Keuzes in plaats van changelog (Recommended)". When there is something new to
-	-- choose, NewChoices.lua shows its window instead; its "What else is new?" button opens this one.
-	if ns and ns.NewChoicesTakeOver and ns.NewChoicesTakeOver() then
-		return
+	local function Open()
+		-- Rob, 12 Nov 2026 (via sparring): "Keuzes in plaats van changelog (Recommended)". When there is something new
+		-- to choose, NewChoices.lua shows its window instead; its "What else is new?" button opens this one.
+		if ns and ns.NewChoicesTakeOver and ns.NewChoicesTakeOver() then
+			return
+		end
+		if ns and ns.ShowChangelogWindow then
+			ns:ShowChangelogWindow(false)
+		end
 	end
-	if ns and ns.ShowChangelogWindow then
-		ns:ShowChangelogWindow(false)
+	-- 12 Dec 2026 (Discord, Samtat: "addons shouldn't interrupt tanking with popups"; Sparring 12-12, Rob: "Ja"): a
+	-- login or /reload inside a dungeon or a fight waits until you are out (ns.WhenCalm, /mh calm).
+	if ns and ns.WhenCalm then
+		ns.WhenCalm("changelog", Open, "the What's new / New choices window after an update")
+	else
+		Open()
 	end
 end)
