@@ -329,6 +329,13 @@ function ns.OpenAchievementWindow(achievementID)
 	if not achievementID then
 		return
 	end
+	-- 12 dec 2026 (checkup M11): no UI-panel calls in combat; same rule as ns.OpenNativeSettings.
+	if InCombatLockdown and InCombatLockdown() then
+		if ns.PrintChat then
+			ns:PrintChat(ns:L("PANEL_COMBAT_BLOCKED"))
+		end
+		return
+	end
 	if _G.OpenAchievementFrameToAchievement then
 		_G.OpenAchievementFrameToAchievement(achievementID)
 		return

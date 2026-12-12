@@ -9,7 +9,7 @@
         "MidnightHelper_KeybindToggleMain",
         "MidnightHelper_KeybindSkipNode",
         "MidnightHelper_KeybindClearRoute",
-        "ToggleDelvesDashboard"
+        "MidnightHelper_ToggleDelvesDashboard"
     ],
     "diagnostics.disable": [
         "undefined-global",

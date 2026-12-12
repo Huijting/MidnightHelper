@@ -98,7 +98,8 @@ if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 	SET_CS_IMPORTANT_DESC = "Aus (Standard): warnt vor JEDEM auf dich gerichteten Gegnerzauber. An: nur Zauber, die Blizzard als \"wichtig\" markiert — deutlich weniger, in vielen Tiefen gar keine, sodass die Warnung still bleiben kann. Lass es aus, wenn du findest, es sollte mehr zeigen.",
 	SET_CS_IMPORTANT_TITLE = "Nur \"wichtige\" Zauber",
 	SET_CS_PREVIEW = "Vorschau / Position",
-	SET_CS_SPEAK_DESC = "Nutzt die Text-zu-Sprache deines Spiels, um den Namen des feindlichen Zaubers laut zu sagen. Da 12.x verbirgt, ob ein Zauber auf dich zielt, kündigt es gezielte feindliche Zauber in deiner Nähe innerhalb von Instanzen an (überspringt triviale Gegner, mit Anti-Spam) — in Tiefen/solo faktisch \"Zauber auf dich\". Standardmäßig aus; der Vorschau-Knopf spielt eine Probe.",
+	-- 12 Dec 2026: rewritten for the new, plainer English (our own translation, not native-reviewed).
+	SET_CS_SPEAK_DESC = "Die Stimme deines Spiels (Text-zu-Sprache) sagt den Namen eines feindlichen Zaubers laut. Das Spiel verrät Addons nicht mehr, auf wen ein Zauber zielt. Deshalb sagt sie in Dungeons, Schlachtzügen und Tiefen jeden gezielten feindlichen Zauber in deiner Nähe an (schwache Gegner nicht, und nie zu oft). Solo in einer Tiefe ist das fast immer ein Zauber auf dich. Standardmäßig aus; der Vorschau-Knopf spielt eine Probe.",
 	SET_CS_SPEAK_TITLE = "Zaubernamen aussprechen",
 	SET_CS_TITLE = "Warnung vor gefährlichen Zaubern",
 	SET_CS_TOGGLE_DESC = "Warnt dich, wenn ein feindlicher Zauber auf dich zielt. Zum Verschieben ziehen, Umschalt+Scrollen zum Skalieren.",
@@ -182,7 +183,9 @@ if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 	SET_CS_IMPORTANT_DESC = "Désactivé (défaut) : avertit pour TOUT sort ennemi visant vous. Activé : seulement les sorts que Blizzard marque comme \"importants\" — bien moins, et dans beaucoup de Failles aucun, l’alerte peut donc rester silencieuse. Laissez désactivé si vous pensez qu’elle devrait s’afficher davantage.",
 	SET_CS_IMPORTANT_TITLE = "Seulement les sorts \"importants\"",
 	SET_CS_PREVIEW = "Aperçu / position",
-	SET_CS_SPEAK_DESC = "Utilise la synthèse vocale du jeu pour dire à voix haute le nom du sort ennemi. Comme la 12.x cache si un sort vous vise, elle annonce les sorts ennemis ciblés près de vous dans les instances (ignore les ennemis triviaux, avec anti-spam) — en pratique \"les sorts sur vous\" en Failles/solo. Désactivé par défaut ; le bouton Aperçu joue un échantillon.",
+	-- 12 Dec 2026: rewritten for the new, plainer English (our own translation, not native-reviewed). The old text said
+	-- "Failles"; the frFR client says Gouffres (wago GlobalStrings 52140, build 12.1.7.71423). Kept "vous" as this block.
+	SET_CS_SPEAK_DESC = "La voix du jeu (synthèse vocale) dit à voix haute le nom d'un sort ennemi. Le jeu ne dit plus aux addons qui un sort vise. Donc, dans les donjons, les raids et les gouffres, elle annonce chaque sort ennemi ciblé près de vous (sauf les ennemis faibles, et jamais trop souvent). En solo dans un gouffre, c'est presque toujours un sort sur vous. Désactivé par défaut ; le bouton Aperçu joue un exemple.",
 	SET_CS_SPEAK_TITLE = "Annoncer le nom du sort",
 	SET_CS_TITLE = "Alerte de sort dangereux",
 	SET_CS_TOGGLE_DESC = "Vous avertit quand un sort hostile vous cible. Glissez pour déplacer, Maj+molette pour redimensionner.",
@@ -266,7 +269,8 @@ if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 	SET_CS_IMPORTANT_DESC = "Desactivado (por defecto): avisa de CUALQUIER lanzamiento enemigo dirigido a ti. Activado: solo los que Blizzard marca como \"importantes\" — muchos menos, y en muchas profundidades ninguno, así que el aviso puede quedarse en silencio. Déjalo desactivado si crees que debería mostrar más.",
 	SET_CS_IMPORTANT_TITLE = "Solo lanzamientos \"importantes\"",
 	SET_CS_PREVIEW = "Vista previa / posición",
-	SET_CS_SPEAK_DESC = "Usa la síntesis de voz del juego para decir en voz alta el nombre del hechizo enemigo. Como 12.x oculta si un lanzamiento te apunta, anuncia lanzamientos enemigos dirigidos cerca de ti dentro de instancias (omite enemigos triviales, con anti-spam) — en la práctica \"lanzamientos hacia ti\" en profundidades/solo. Desactivado por defecto; el botón Vista previa reproduce una muestra.",
+	-- 12 Dec 2026: rewritten for the new, plainer English (our own translation, not native-reviewed). esMX: esMX.lua.
+	SET_CS_SPEAK_DESC = "La voz del juego (síntesis de voz) dice en voz alta el nombre de un hechizo enemigo. El juego ya no les dice a los addons a quién apunta un hechizo. Por eso, en mazmorras, bandas y profundidades anuncia cada hechizo enemigo dirigido cerca de ti (sin enemigos débiles, y nunca demasiado a menudo). En solitario en una profundidad, eso casi siempre es un hechizo dirigido a ti. Desactivado por defecto; el botón Vista previa reproduce una muestra.",
 	SET_CS_SPEAK_TITLE = "Decir el nombre del hechizo",
 	SET_CS_TITLE = "Aviso de lanzamiento peligroso",
 	SET_CS_TOGGLE_DESC = "Te avisa cuando un lanzamiento hostil te apunta. Arrastra para mover, Mayús+rueda para redimensionar.",
@@ -350,7 +354,8 @@ if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 	SET_CS_IMPORTANT_DESC = "Desligado (padrão): avisa sobre QUALQUER conjuração inimiga mirada em você. Ligado: apenas as que a Blizzard marca como \"importantes\" — bem menos, e em muitas Imersões nenhuma, então o aviso pode ficar em silêncio. Deixe desligado se achar que deveria mostrar mais.",
 	SET_CS_IMPORTANT_TITLE = "Apenas conjurações \"importantes\"",
 	SET_CS_PREVIEW = "Pré-visualizar / posição",
-	SET_CS_SPEAK_DESC = "Usa a conversão de texto em voz do jogo para dizer em voz alta o nome da magia inimiga. Como a 12.x oculta se uma conjuração mira em você, ela anuncia conjurações inimigas miradas perto de você dentro de instâncias (ignora inimigos triviais, com anti-spam) — na prática \"conjurações em você\" em Imersões/solo. Desligado por padrão; o botão Pré-visualizar toca uma amostra.",
+	-- 12 Dec 2026: rewritten for the new, plainer English (our own translation, not native-reviewed).
+	SET_CS_SPEAK_DESC = "A voz do jogo (conversão de texto em voz) diz em voz alta o nome de uma magia inimiga. O jogo não conta mais aos addons em quem uma magia está mirada. Por isso, em masmorras, raides e Imersões, ela anuncia cada magia inimiga mirada perto de você (sem inimigos fracos, e nunca vezes demais). Sozinho numa Imersão, isso quase sempre é uma magia em você. Desligado por padrão; o botão Pré-visualizar toca uma amostra.",
 	SET_CS_SPEAK_TITLE = "Falar o nome da magia",
 	SET_CS_TITLE = "Aviso de conjuração perigosa",
 	SET_CS_TOGGLE_DESC = "Avisa quando uma conjuração hostil mira em você. Arraste para mover, Shift+rolagem para redimensionar.",
@@ -372,7 +377,8 @@ if ns._mhLocales and ns._mhLocales.itIT then fill("itIT", {
 	SET_CS_IMPORTANT_DESC = "Disattivato (default): avvisa per QUALSIASI cast nemico mirato a te. Attivato: solo i cast che Blizzard segna come \"importanti\" — molti meno, e in molte scorribande nessuno, quindi l’avviso può restare silenzioso. Lascialo disattivato se pensi che dovrebbe mostrarne di più.",
 	SET_CS_IMPORTANT_TITLE = "Solo i cast \"importanti\"",
 	SET_CS_PREVIEW = "Anteprima / posizione",
-	SET_CS_SPEAK_DESC = "Usa la sintesi vocale del gioco per dire ad alta voce il nome della magia nemica. Poiché la 12.x nasconde se un cast è mirato a te, annuncia i cast nemici mirati vicino a te nelle istanze (salta i nemici banali, con anti-spam) — di fatto \"i cast su di te\" nelle scorribande/in solo. Disattivato di default; il pulsante Anteprima riproduce un campione.",
+	-- 12 Dec 2026: rewritten for the new, plainer English (our own translation, not native-reviewed).
+	SET_CS_SPEAK_DESC = "La voce del gioco (sintesi vocale) dice ad alta voce il nome di una magia nemica. Il gioco non dice più agli addon a chi è mirata una magia. Per questo, nei dungeon, nelle incursioni e nelle Scorribande annuncia ogni magia nemica mirata vicino a te (niente nemici deboli, e mai troppo spesso). In solo in una Scorribanda è quasi sempre una magia su di te. Disattivato di default; il pulsante Anteprima riproduce un campione.",
 	SET_CS_SPEAK_TITLE = "Pronuncia il nome della magia",
 	SET_CS_TITLE = "Avviso di cast pericoloso",
 	SET_CS_TOGGLE_DESC = "Ti avvisa quando un cast ostile ti prende di mira. Trascina per spostare, Maiusc+rotellina per ridimensionare.",

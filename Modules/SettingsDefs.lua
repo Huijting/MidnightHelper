@@ -458,7 +458,7 @@ local function Build()
 	end, function(v)
 		if ns.SetBossWindowDiffFilterEnabled then ns.SetBossWindowDiffFilterEnabled(v) end
 	end, true)
-	Slider("mh_bossScale", "SET_BOSSWIN_SCALE", nil, 0.7, 1.8, 0.1, function()
+	Slider("mh_bossScale", "SET_BOSSWIN_SCALE", "SET_BOSSWIN_SCALE_DESC", 0.7, 1.8, 0.1, function()
 		return ns.GetBossWindowScale and ns.GetBossWindowScale()
 	end, function(v)
 		if ns.SetBossWindowScale then ns.SetBossWindowScale(v) end
@@ -712,7 +712,7 @@ local function Build()
 	-- Venster & weergave
 	----------------------------------------------------------------
 	Header("SET_SEC_WINDOW")
-	Toggle("mh_openLogin", "SETTINGS_OPEN_ON_LOGIN", nil, function()
+	Toggle("mh_openLogin", "SETTINGS_OPEN_ON_LOGIN", "SET_OPENLOGIN_DESC", function()
 		return ns.db and ns.db.ui and ns.db.ui.openOnLogin
 	end, function(v)
 		if ns.db and ns.db.ui then ns.db.ui.openOnLogin = v end
@@ -766,7 +766,7 @@ local function Build()
 	end, function(v)
 		if ns.SetWindowsPerCharacter then ns.SetWindowsPerCharacter(v) end
 	end, false)
-	Toggle("mh_compact", "SETTINGS_COMPACT_MODE", nil, function()
+	Toggle("mh_compact", "SETTINGS_COMPACT_MODE", "SET_COMPACT_DESC", function()
 		return ns.IsCompactModeEnabled and ns:IsCompactModeEnabled()
 	end, function(v)
 		if ns.SetCompactModeEnabled then ns:SetCompactModeEnabled(v, true) end
@@ -852,7 +852,7 @@ local function Build()
 	end, function(v)
 		if ns.SetVaultAdvisorOption then ns.SetVaultAdvisorOption("usePawn", v) end
 	end, true)
-	Dropdown("mh_vaultProfile", "SETTINGS_VAULT_ADVISOR_PROFILE_LABEL", nil, "auto", {
+	Dropdown("mh_vaultProfile", "SETTINGS_VAULT_ADVISOR_PROFILE_LABEL", "SET_VAULTPROFILE_DESC", "auto", {
 		{ value = "auto", labelKey = "SETTINGS_VAULT_ADVISOR_PROFILE_AUTO" },
 		{ value = "raid", labelKey = "SETTINGS_VAULT_ADVISOR_PROFILE_RAID" },
 		{ value = "mplus", labelKey = "SETTINGS_VAULT_ADVISOR_PROFILE_MPLUS_BTN" },

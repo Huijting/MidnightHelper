@@ -25,6 +25,8 @@ local _, ns = ...
 -- Gevaarlijke debuffs op de speler → melding. Waarde = locale-key met een
 -- specifieke instructie, of `true` voor een generieke melding met de naam.
 -- Vul aan zodra de logger nieuwe ID's bevestigt (Binding Nebula e.d.).
+-- 🔴 12 dec 2026 (checkup M10): SET_ACCESSALERT_DESC (Locales/SettingsPage.lua) noemt deze lijst
+-- letterlijk ("op dit moment: ..."). Komt er een debuff bij, werk die tekst in alle talen bij.
 ns.DEBUFF_ALERTS = {
 	[440313] = "ALERT_DEBUFF_DEVOURING_RIFT", -- M+ Xal'atath's Bargain: Devour
 }
@@ -83,6 +85,10 @@ local function EnsureFlash()
 	f.bg = bg
 	local t = f:CreateFontString(nil, "OVERLAY", "GameFontNormalHuge")
 	t:SetPoint("CENTER")
+	-- 12 dec 2026 (checkup M10): a width, so a long message (Forever's bag and vendor notices) wraps
+	-- inside the 600 px panel instead of running off both sides. Show() grows the panel to fit.
+	t:SetWidth(570)
+	t:SetWordWrap(true)
 	t:SetJustifyH("CENTER")
 	t:SetTextColor(1, 0.85, 0.1)
 	f.text = t
@@ -105,6 +111,8 @@ end
 local function Show(msg, withSound, hold)
 	local f = EnsureFlash()
 	f.text:SetText(msg or "")
+	local th = f.text:GetStringHeight() or 0
+	f:SetHeight(math.max(110, th + 30))
 	f:Show()
 	f.anim:Stop()
 	-- 2 s stays the default (debuff alerts). Forever's bag message asks for longer (Rob, 8 Nov 2026: "die was heel

@@ -11,6 +11,7 @@
 ## Notes-esES: Ayudante todo en uno para Midnight: planificación semanal, Delves, Great Vault, logros, coach de atajos, ayudas de combate y guía de rutas.
 ## Notes-ptBR: Ajudante tudo-em-um para Midnight: planejamento semanal, Delves, Great Vault, conquistas, coach de atalhos, ajudas de combate e guia de rotas.
 ## Notes-itIT: Aiutante tutto-in-uno per Midnight: pianificazione settimanale, Delves, Great Vault, imprese, coach dei tasti, aiuti in combattimento e guida ai percorsi.
+## Notes-ruRU: Помощник «всё в одном» для Midnight: планирование недели, вылазки, Великое хранилище, охота за достижениями, тренер по клавишам для класса, помощь в бою и маршруты.
 ## IconTexture: Interface\AddOns\MidnightHelper\Media\Addon_Icon
 ## SavedVariables: MidnightHelperDB
 ## AddonCompartmentFunc: MidnightHelper_OnAddonCompartmentClick

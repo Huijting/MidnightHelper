@@ -829,7 +829,8 @@ for k, v in pairs({
 	SETTINGS_VAULT_ADVISOR_SHOW_BLIZZARD = "Mostrar el panel del Consejero de la Gran bóveda junto a la Gran bóveda",
 	SETTINGS_VAULT_ADVISOR_SHOW_BLIZZARD_TT = "Mostrar el panel del Consejero de la Gran bóveda junto a la UI real de reclamación de la Gran bóveda.",
 	SETTINGS_VAULT_REMINDER_ENABLED = "Habilitar recordatorios de la Gran bóveda",
-	SETTINGS_VAULT_REMINDER_ENABLED_TT = "Interruptor principal para recordatorios de la Gran bóveda en la instantánea de cuenta.",
+	-- 12 Dec 2026: rewritten for the new English (our own translation, not native-reviewed).
+	SETTINGS_VAULT_REMINDER_ENABLED_TT = "Activa o desactiva todos los recordatorios de la Gran bóveda, para todos tus personajes. Las opciones de recordatorio de abajo solo funcionan mientras esto esté activado.",
 	SET_ALL_BLIZZARD = "Ventana de configuración del juego",
 	SET_ALL_INTRO = "Toda la configuración de Midnight Helper en una sola página. Pasa el ratón sobre un ajuste para ver qué hace. La ventana de configuración del juego tiene los mismos ajustes; un cambio en una se ve en la otra.",
 	SET_ALL_TITLE = "Toda la configuración",
@@ -843,7 +844,16 @@ for k, v in pairs({
 	SET_CONSREADY_DESC = "Comprueba tu flask, augment rune, pociones, comida y healthstone al entrar en un ritual, un abismo o un calabozo.",
 	SET_CONSREADY_TOGGLE_DESC = "Ejecuta el chequeo de consumibles automáticamente al entrar en un ritual, un abismo o un calabozo. También con /mh readytoggle.",
 	SET_CS_IMPORTANT_DESC = "Desactivado (por defecto): avisa de CUALQUIER lanzamiento enemigo dirigido a ti. Activado: solo los que Blizzard marca como \"importantes\" — muchos menos, y en muchos abismos ninguno, así que el aviso puede quedarse en silencio. Déjalo desactivado si crees que debería mostrar más.",
-	SET_CS_SPEAK_DESC = "Usa la síntesis de voz del juego para decir en voz alta el nombre del hechizo enemigo. Como 12.x oculta si un lanzamiento te apunta, anuncia lanzamientos enemigos dirigidos cerca de ti dentro de instancias (omite enemigos triviales, con anti-spam) — en la práctica \"lanzamientos hacia ti\" en abismos/solo. Desactivado por defecto; el botón Vista previa reproduce una muestra.",
+	-- 12 Dec 2026: rewritten for the new, plainer English (our own translation, not native-reviewed). Same as the esES
+	-- line with the esMX words calabozo / abismo (wago GlobalStrings 52140 "Abismos", build 12.1.7.71423).
+	SET_CS_SPEAK_DESC = "La voz del juego (síntesis de voz) dice en voz alta el nombre de un hechizo enemigo. El juego ya no les dice a los addons a quién apunta un hechizo. Por eso, en calabozos, bandas y abismos anuncia cada hechizo enemigo dirigido cerca de ti (sin enemigos débiles, y nunca demasiado a menudo). En solitario en un abismo, eso casi siempre es un hechizo dirigido a ti. Desactivado por defecto; el botón Vista previa reproduce una muestra.",
+	-- 12 Dec 2026 (2): new / rewritten settings lines, our own translations (not native-reviewed). esMX client words
+	-- (wago build 12.1.7.71423, esMX): Falla devoradora (SpellName 440313), Mítico+ (GlobalStrings 50146), Gran bóveda
+	-- (52150), Travesía de surcabismos (52146); calabozo / abismo as the rest of this file.
+	SET_ACCESSALERT_DESC = "Un aviso grande y tranquilo en pantalla con sonido cuando recibes un debuff peligroso dentro de un calabozo o abismo. Por ahora conoce uno solo: Falla devoradora (Mítico+); se añadirán más cuando los hayamos medido. Pensado para la legibilidad: alto contraste, texto y sonido, no solo color. Desactivado por defecto.",
+	SET_BOSSWIN_SCALE_DESC = "Lo grande que es la ventana de jefes (la ventana con los consejos de jefe dentro de un calabozo o banda). 1.0 = tamaño normal.",
+	SET_VAULTPROFILE_DESC = "Qué estadísticas cuentan más cuando Midnight Helper ordena el equipo de tu Gran bóveda. Auto: estadísticas de Mítico+ si tienes recompensas de calabozo en la bóveda; si no, las de banda. Banda o M+: siempre esa.",
+	DELVES_DASHBOARD_MISSING = "La ventana \"Travesía de surcabismos\" no está disponible ahora (el juego no la cargó).",
 	SET_DEATH_AUTOOPEN_DESC = "En los abismos, los sitios de ritual y los calabozos con seguidores el juego oculta qué te ha matado, así que los addons no te lo pueden decir. El propio Death Recap de Blizzard sí puede — esto lo abre por ti cuando mueres ahí. En los calabozos normales Midnight Helper nombra la causa él mismo y no abre ninguna ventana.",
 	SET_DELVECOACH_AUTO_DESC = "Al entrar en un abismo, la ventana del entrenador se abre sola, con consejos para la ruta y el jefe. Desactívalo si ya conoces los abismos; /mh coach la sigue abriendo.",
 	SET_DELVECOACH_AUTO_TITLE = "Abrir solo el Entrenador de abismos",

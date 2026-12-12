@@ -436,9 +436,10 @@ ns._mhLocales.enUS = {
 	SET_PICKUP_TITLE = "Notice when an upgrade lands in your bags",
 	SET_PICKUP_DESC = "When gear that is better than what you wear comes into your bags, a short notice on screen says so (and one line in chat). Same as /mh pickup on|off.",
 	-- 10 Dec 2026: the upgrade window (WoW Forever, PickupUpgrade.lua) and its three modes.
-	SET_PICKUP_MODE_DESC = "When gear that is better than what you wear comes into your bags. Window: it stays until you choose Wear it or Not this one. Short notice: it fades by itself. Off: nothing. Window and short notice also write one line in chat. Same as /mh pickup window|notice|off.",
+	SET_PICKUP_MODE_DESC = "When gear that is better than what you wear comes into your bags. Window: it stays until you choose Wear it or Not this one. Notice: a short message that fades by itself. Off: nothing. Window and notice also write one line in chat. Same as /mh pickup window|notice|off.",
 	SET_PICKUP_MODE_WINDOW = "Window",
-	SET_PICKUP_MODE_NOTICE = "Short notice",
+	-- 12 Dec 2026 (checkup F15): same word as the chip on Quiet helpers.
+	SET_PICKUP_MODE_NOTICE = "Notice",
 	SET_PICKUP_MODE_OFF = "Off",
 	SET_PICKUP_CHIP_WINDOW = "Window",
 	SET_PICKUP_CHIP_NOTICE = "Notice",
@@ -5224,7 +5225,7 @@ ns._mhLocales.enUS = {
 	SETTINGS_GUIDE_MODE_ALWAYS = "Always show",
 	SETTINGS_GUIDE_MODE_HIDDEN = "Always hide",
 	SETTINGS_GUIDE_MODE_SET = "Leveling Guides tab mode: %s",
-	SETTINGS_HINT = "Use Auto to hide the guide tab at level 90+, or keep it visible for alt/spec lookup.",
+	SETTINGS_HINT = "Auto hides the guide tab once you are level 90 or higher. Keep it visible if you still want to look things up for another character or spec.",
 	SETTINGS_SECTION_GENERAL = "General",
 	SETTINGS_SECTION_LANGUAGE = "Language",
 	SETTINGS_SECTION_GUIDE = "Leveling Guides tab",
@@ -5246,6 +5247,9 @@ ns._mhLocales.enUS = {
 	SET_HOMESOLO_TITLE = "I mostly play solo",
 	SET_HOMESOLO_DESC = "This Week puts delves first (keys, shards, Valeera) and hides group content: Mythic+, raids, the world boss, group buffs and the dungeon weekly. World quests, professions and the Great Vault stay. The same switch sits at the top of This Week.",
 	SETTINGS_COMBAT_BLOCKED = "Can't open settings during combat — try again once you're out of the fight.",
+	PANEL_COMBAT_BLOCKED = "Can't open that window during combat — try again once you're out of the fight.",
+	DELVES_DASHBOARD_MISSING = "The Delver's Journey window is not available right now (the game did not load it).",
+	SVCLEAN_LOGIN_FMT = "%d KB of old measurement data is loaded at every login. |cffffffff/mh cleanup|r shows it.",
 	SETTINGS_MINIMAP_ICON = "Show minimap icon",
 	SETTINGS_MINIMAP_ICON_TT = "Show the Midnight Helper button on the minimap. Turn it off to declutter — you can still open it from the addon compartment (top-right) or with /mh.",
 	SETTINGS_COMPACT_MODE = "Compact mode (denser layout)",
@@ -5276,6 +5280,7 @@ ns._mhLocales.enUS = {
 	NAV_NO_MATCH = "Nothing in this list. Press Enter to search the Codex and guides too.",
 	SET_DEP_OFF_FMT = "Does nothing right now: this only works while \"%s\" is on.",
 	SET_CTRL_RESET_FMT = "Ctrl+click: back to the recommended setting (%s).",
+	SET_DEP_FMT = "Only works while \"%s\" is on.",
 	SET_REC_ON = "on",
 	SET_REC_OFF = "off",
 	SET_PREVIEW_TITLE = "Show me",
@@ -6795,6 +6800,9 @@ ns._mhLocales.enUS = {
 	FOV_TIP_CYCLE = "Click for the next size, right-click for the one before.",
 	-- 26 Nov 2026: a Midnight-only command typed in WoW Forever (Core.lua, CommandList.lua MIDNIGHT_ONLY).
 	CMD_MIDNIGHT_ONLY_FMT = "%s only works in World of Warcraft: Midnight, not in WoW Forever.",
+	-- 12 Dec 2026 (checkup F3/F2): what Forever has instead; a click on the Commands page.
+	CMD_FOREVER_TRY_FMT = "In WoW Forever, try %s.",
+	FOV_CMD_CLICK_TIP = "Click: put it in your chat box (it does not run until you press Enter).",
 	-- 26 Nov 2026: heals on a click on DandersFrames in WoW Forever (ForeverClickCast.lua).
 	FCLICK_HEAD = "Click heals (DandersFrames)",
 	FCLICK_SW = "Heals on a click on your group frames",
@@ -6864,9 +6872,9 @@ ns._mhLocales.enUS = {
 	FWIW_ALLCLASSES = "Show all classes",
 	FWIW_TIP_ALLCLASSES = "Off: topics for one other class (hunter pets, rogue poisons, the mage's Comprehension) stay hidden, here and in the search bar. On: you see every topic.",
 	-- The search bar at the top of the overview (18 Nov 2026).
-	FOV_SEARCH_HINT = "Search everything: trainer, bank, quest, dungeon, macro…",
+	FOV_SEARCH_HINT = "Search everything: trainer, bank, quest, dungeon, boss, macro…",
 	FOV_SEARCH_NONE = "Nothing found. Try another word.",
-	FOV_SEARCH_TIP = "Type a word: a trainer, a profession, a shop, the bank or the inn, a class quest, a dungeon, a macro, a setting or a /mh command. Click a line or press Enter to go there. Start with @ to look in one kind only: @find, @quest, @dungeon, @macro, @setting, @tool, @command.",
+	FOV_SEARCH_TIP = "Type a word: a trainer, a profession, a shop, the bank or the inn, a class quest, a dungeon or raid, a boss or item from the boss guide, a macro, a setting or a /mh command. Click a line or press Enter to go there. Start with @ to look in one kind only: @find, @quest, @dungeon, @raid, @boss, @item, @macro, @setting, @tool, @command.",
 	FOV_SEARCH_CTX_TAB = "Tab",
 	-- Reputations & currencies page (18 Nov 2026). Rewards and "how" lines come from player guides (sources per row in
 	-- ForeverLegacy.lua REP_GROUPS); only the Seed Pod is measured in Blizzard's data.
@@ -6956,6 +6964,10 @@ ns._mhLocales.enUS = {
 	FOV_Q_HEAD_TOOLTIPS = "In tooltips",
 	FOV_Q_HEAD_WARN = "Warnings",
 	FOV_Q_HEAD_SCREEN = "On your screen",
+	-- 12 Dec 2026 (checkup F4): Quiet helpers regrouped.
+	FOV_Q_HEAD_LEVELING = "While levelling",
+	FOV_Q_HEAD_BUFFS = "Buffs for your group",
+	FOV_Q_HEAD_PROFS = "Professions and gathering",
 	FOV_Q_TRAINALL = "Train all button at your class trainer",
 	FOV_Q_TRAINALL_DESC = "A button under the trainer window that buys every spell you can learn, one by one. Same as /mh trainer button on|off.",
 	FOV_Q_TRAINERAUTO = "Trainer page at a level-up",
@@ -9275,7 +9287,7 @@ ns._mhLocales.enUS = {
 	SET_FOREVER_DONOW_TITLE = "\"Do this now\" window",
 	SET_FOREVER_DONOW_DESC = "WoW Forever: a small window with what to do now (spells at your trainer, old ranks on your bars, weapons to learn, a missing buff, a missing tool) and the trainer spells of the next 3 levels. In a fight: see \"keep it up in a fight\". Same as /mh donow auto|always|off.",
 	CMDLIST_DONOW = "WoW Forever: show or hide the \"Do this now\" window. /mh donow check says why it is (not) shown.",
-	CMDLIST_OVERVIEW = "WoW Forever: open or close Midnight Helper's overview, with seven tabs: Now, Your class, Find, Professions, Dungeons & group, Keys & macros and Characters. /mh, Alt+M and the minimap button open it too.",
+	CMDLIST_OVERVIEW = "WoW Forever: open or close Midnight Helper's overview, with eight tabs: Now, Your class, Extras, Find, Professions, Dungeons & group, Keys & macros and Characters. /mh, Alt+M and the minimap button open it too.",
 	MOVE_EL_DONOW = "do this now",
 	-- 12 Nov 2026: the small Forever group panel (ForeverPartyPanel.lua).
 	FPARTY_TITLE = "Group",
@@ -9740,7 +9752,7 @@ ns._mhLocales.enUS = {
 	SETTINGS_VAULT_REMINDER_MINIMAP = "Minimap tooltip lines",
 	SETTINGS_VAULT_REMINDER_PING = "Pulse minimap icon",
 	SETTINGS_VAULT_REMINDER_POPUP = "Popup on login",
-	SETTINGS_VAULT_REMINDER_ENABLED_TT = "Master toggle for Great Vault reminders on this account snapshot.",
+	SETTINGS_VAULT_REMINDER_ENABLED_TT = "Turns every Great Vault reminder on or off, for all your characters. The reminder choices below only work while this is on.",
 	SETTINGS_VAULT_REMINDER_CHAT_TT = "Print a chat summary at login when characters have unclaimed vault rewards.",
 	SETTINGS_VAULT_REMINDER_MINIMAP_TT = "Extra lines on the minimap button tooltip (ready or likely claim).",
 	SETTINGS_VAULT_REMINDER_PING_TT = "Briefly pulse the minimap icon when a vault reward may be ready.",

@@ -54,9 +54,67 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      ToolsLaunchpad openBtn (74-140), MoveMode Done (80-160, tekst eindigt vóór de knop), CommandList cmd-kolom
      (120-200, langer = afbreken, rijhoogte telt cmd mee).
    - M12 ErrorLog: pending → db via dezelfde dubbel-check (zelfde msg = count optellen).
-   ⏭️ **OPEN in blok M (voor de opvolger):** M7, M8, M10, M11, M13. En vertalingen de/fr/es/pt/it/ru van de nieuwe keys
-   (SET_ALL_REC_CONFIRM_FMT, SET_ALL_REC_DONE_FMT, SET_BTN_DONE, SET_FORGET_CONFIRM, SET_WINSCALE_TITLE/_DESC,
-   MAIN_SCALE_FLASH_FMT in Locales/SettingsPage.lua; CMDLIST_HELP in enUS/nlNL) via mh-writer → Translations2026.
+   ✅ **Blok M deel 2 (Bouwchat 12-12 (2))**, elk punt eerst in de code nagekeken:
+   - M7 uitleg erbij: SET_BOSSWIN_SCALE_DESC, SET_OPENLOGIN_DESC, SET_COMPACT_DESC (noemt de 8%: GEMETEN UI.lua
+     `scale * 0.92`), SET_VAULTPROFILE_DESC (Auto = M+ bij dungeon-beloningen, anders raid: GEMETEN VaultAdvisor.lua
+     ResolveContentProfile). Vaktaal weg uit SET_CS_SPEAK_DESC, SETTINGS_HINT, SETTINGS_VAULT_REMINDER_ENABLED_TT
+     ("account snapshot" → "voor al je characters": ns.db = account-breed).
+   - M8 sub-opties: NativeSettings Tip() zet "Only works while "X" is on." (SET_DEP_FMT) onder de uitleg; naam van de
+     ouder uit dezelfde defs. MH's eigen pagina toont die regel nu ook als de ouder AAN staat (grijs). Niets grijs gemaakt.
+   - M10 SET_ACCESSALERT_DESC noemt de ene debuff: Devouring Rift (GEMETEN SpellName 440313, build 12.1.7.71423;
+     positieve controle 8936 Regrowth) en "dungeon of Delve" (GEMETEN: party/scenario). Tekstvak 570 breed + afbreken,
+     paneel groeit mee (Show). 🔴 Nieuwe debuff in ns.DEBUFF_ALERTS = die tekst in alle talen bijwerken (comment staat erbij).
+   - M11 ns.ToggleDelvesDashboard en ns.OpenAchievementWindow: in gevecht niets, chat PANEL_COMBAT_BLOCKED (nieuw; de
+     SETTINGS_-zin zegt "settings"). Engelse print → DELVES_DASHBOARD_MISSING. `_G.ToggleDelvesDashboard`: GEMETEN niemand
+     in de addon roept hem aan (alleen .luarc.json) → nu `MidnightHelper_ToggleDelvesDashboard` (macro's met de oude naam
+     werken niet meer; stond nergens voor spelers beschreven).
+   - M13 SavedVarCleanup loginregel via SVCLEAN_LOGIN_FMT (het `/mh cleanup`-verslag blijft Engels: gereedschap).
+     MidnightHelper.toc kreeg Notes-ruRU (mh-writer). ⚠️ MidnightHelper_Camelot.toc heeft helemaal geen Notes-<taal>.
+   - Vertalingen (mh-writer, van ons, niet door moedertaalsprekers nagelezen): de 8 keys van deel 1 + alle nieuwe en
+     gewijzigde keys van deel 2, de/fr/es/pt/it + ru.
+   - ❌ Niets laten vallen in M.
+   📋 **De open punten, letterlijk uit Sparrings lijst** (regelnummers van de lees-helpers, van vóór vandaag; eerst
+   zelf nakijken, want ze kunnen niet kloppen):
+   - M7 Uitleg voor mh_bossScale, mh_openLogin, mh_compact (zeg ook dat het venster 8% kleiner wordt) en
+     mh_vaultProfile. Vaktaal gewoon maken: enUS:9742, :5226, SET_CS_SPEAK_DESC.
+   - M8 Sub-opties in Blizzards scherm (SettingsDefs.lua:901-912, de PARENT-tabel): voeg aan de uitleg de zin
+     "werkt alleen als X aan staat" toe. Grijs maken NIET.
+   - M10 AccessibleAlerts.lua: maak de tekst eerlijk ("nu voor: ...") en geef het tekstvak een breedte.
+   - M11 Delves.lua:3823-3848 en Achievements.lua:328-342: InCombatLockdown-check met SETTINGS_COMBAT_BLOCKED. De
+     Engelse zin op Delves.lua:3836 via ns:L. Ga na wie _G.ToggleDelvesDashboard gebruikt.
+   - M13 SavedVarCleanup.lua:215-226: de melding via ns:L. De toc krijgt een Notes-ruRU.
+   - F1 Verzamelroute: zet de reden (geen plekken / weinig / gestopt) als regel onder de knop in het
+     Professions-venster, niet alleen in chat. Is er geen plek, dan wordt de knop grijs met een tooltip.
+     (ForeverSkillup.lua:817-832, ForeverGatherSpots.lua:920-998)
+   - F2 Commands-pagina (ForeverOverview.lua:2059-2077, 5120-5165): een regel "niets gevonden"; de zoektekst
+     bijknippen (trim); klik = het commando in het chatvak zetten, NIET uitvoeren; afgekapte tekst krijgt een tooltip.
+   - F3 Een MIDNIGHT_ONLY-melding in Forever wijst naar wat Forever wél heeft (keys → Keys & macros/mykeys,
+     quest → questhint, gear → geartip, zone → zonetip, bosscard → bosses, fp → vluchttimer, map → wat past). De
+     koppeling kies jij en daarna controleer je hem. (CommandList.lua MIDNIGHT_ONLY / FOREVER_VERSION)
+   - F4 Quiet helpers (ForeverOverview.lua:1416-1693): rijen onder de juiste kop zetten. Nieuwe koppen mogen ("Tijdens
+     het levelen", "Beroepen en verzamelen"), in alle talen.
+   - F5 ForeverDirection.lua:146-155: een vlag "eerste keer gemeten" zodat het eerste talentpunt de vensters altijd
+     hertekent.
+   - F6 ForeverDirection.lua:396: toon "No choice" alleen bij how == "own".
+   - F7 Item-treffer in de bazengids: scrollen naar het item en het markeren. Na het laden van itemdata
+     ns.ForeverSearchReset() aanroepen.
+   - F8 Zoekhint en tooltip noemen boss en @boss/@raid/@item (enUS:6866/6868 + talen). De drie gelijke
+     dungeon-treffers krijgen elk een eigen kort achtervoegsel.
+   - F9 :upper() op vertaalde kopjes (ForeverOverview.lua:921 … 5778, ForeverRares.lua:646,
+     ForeverTravel.lua:1871/2412): één UTF-8-hulp voor accenten en Cyrillisch.
+   - F10 Quiet helpers-inleiding (ForeverOverview.lua:1738-1742) en de voettekst van het richting-venster
+     (ForeverDirection.lua:404): meet de hoogte en zet de rest eronder.
+   - F11 RelayoutTabs (ForeverOverview.lua:5734-5780): krimpen als de kolom voorbij H-16 komt.
+   - F12 ForeverGatherSpots.lua:686: een mislukte kaartmeting niet voor de hele sessie onthouden.
+   - F13 ForeverDungeonGuide.lua:844-959: focus vasthouden tot het scrollbereik bekend is, in plaats van 1 seconde.
+   - F14 Tandwiel-tooltip "Click again to go back" klopt niet (ForeverOverview.lua:2276-2285). Laat de klik echt
+     teruggaan, of pas de tekst aan.
+   - F15 Teksten laten kloppen: /mh pickup on|off (enUS:453) tegenover window|notice|off (:439); "Short notice"
+     tegenover "Notice"; 7 of 8 tabs (enUS:9277).
+   - NIET bouwen (ligt bij Rob; K1/K2/K4 zijn inmiddels beslist, zie hieronder): "één gedrag voor de twee
+     aanbevolen-knoppen", "meet-modules uitzetten", "KeybindRoles per class laden", "DelveCoach UNIT_TARGET".
+   - Let op voor M/F: mijn edits van vandaag verschoven regels in SettingsPage.lua, SettingsDefs.lua (+10 rond 800),
+     CommandList.lua, UI.lua (+33 rond 1055), Core.lua en ErrorLog.lua. Zoek op inhoud, niet op regelnummer.
    ⏭️ **Daarna blok F (F1-F15) en blok K** (Robs keuzes via Sparring, letterlijk):
    - K1 Edit Mode-back-ups: *"Alleen actieve layout (Aanbevolen)"*. Alleen de actieve layout bewaren; terugzetten
      blijft werken; keyBlockLayoutSaved liefst alleen wat het toetsenblok verandert; kopieën van verdwenen layouts

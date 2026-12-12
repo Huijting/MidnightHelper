@@ -3820,8 +3820,17 @@ function ns.SyncDelvesAccordion(section)
 	end
 end
 
--- Retail does not ship a global ToggleDelvesDashboard(); macros often assume it exists.
+-- Retail does not ship a global ToggleDelvesDashboard(); a macro can use
+-- /run MidnightHelper_ToggleDelvesDashboard() instead (12 dec 2026: MH prefix, so we never
+-- take a Blizzard-looking global name; nothing inside the addon calls it).
 function ns.ToggleDelvesDashboard()
+	-- ShowUIPanel/HideUIPanel can be blocked in combat (same rule as ns.OpenNativeSettings).
+	if InCombatLockdown and InCombatLockdown() then
+		if ns.PrintChat then
+			ns:PrintChat(ns:L("PANEL_COMBAT_BLOCKED"))
+		end
+		return
+	end
 	if not DelvesDashboardFrame and C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.LoadAddOn then
 		for _, addOnName in ipairs({ "Blizzard_DelvesDashboard", "Blizzard_DelvesDashboardUI" }) do
 			if not C_AddOns.IsAddOnLoaded(addOnName) then
@@ -3833,7 +3842,9 @@ function ns.ToggleDelvesDashboard()
 		end
 	end
 	if not DelvesDashboardFrame then
-		print("|cffffcc00Midnight Helper:|r Delver's Journey UI is not available (dashboard add-on did not load).")
+		if ns.PrintChat then
+			ns:PrintChat(ns:L("DELVES_DASHBOARD_MISSING"))
+		end
 		return
 	end
 	if DelvesDashboardFrame:IsShown() then
@@ -3843,9 +3854,7 @@ function ns.ToggleDelvesDashboard()
 	end
 end
 
-if rawget(_G, "ToggleDelvesDashboard") == nil then
-	_G.ToggleDelvesDashboard = ns.ToggleDelvesDashboard
-end
+_G.MidnightHelper_ToggleDelvesDashboard = ns.ToggleDelvesDashboard
 
 -- Forward-declared so the bountiful button can share the distance scan defined
 -- below (after the world-coord helpers).

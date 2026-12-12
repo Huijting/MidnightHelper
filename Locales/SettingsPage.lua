@@ -21,7 +21,7 @@ merge(ns._mhLocales and ns._mhLocales.enUS, {
 	SET_EYE_TAGLINE = "Your weekly copilot — never lie, six languages.",
 	SET_CAT_ALERTS = "Alerts & popups",
 	SET_ACCESSALERT_TITLE = "Accessible danger alert",
-	SET_ACCESSALERT_DESC = "One big, calm on-screen warning with sound when you get a dangerous debuff. Built for readability: high contrast, text plus sound, not colour alone. Off by default.",
+	SET_ACCESSALERT_DESC = "One big, calm on-screen warning with sound when you get a dangerous debuff inside a dungeon or Delve. Right now it knows one debuff: Devouring Rift (Mythic+); more are added once we have measured them. Built for readability: high contrast, text plus sound, not colour alone. Off by default.",
 	SET_CAT_DUNGEON = "Dungeon Coach",
 	SET_CAT_SHARING = "Sharing",
 	SET_CAT_ADVANCED = "Advanced",
@@ -193,6 +193,10 @@ merge(ns._mhLocales and ns._mhLocales.enUS, {
 	SET_BLESSTIP_TITLE = "Paladin: blessing tip in the tooltip",
 	SET_BLESSTIP_DESC = "WoW Forever: hover a friendly player and the tooltip says which blessing fits their class. Same as /mh blesstip on.",
 	SET_BOSSWIN_SCALE = "Window scale",
+	SET_BOSSWIN_SCALE_DESC = "How big the boss window is (the window with the boss tips inside a dungeon or raid). 1.0 = normal size.",
+	SET_OPENLOGIN_DESC = "Opens the Midnight Helper window by itself every time you log in. Off = it only opens when you click the minimap icon or type /mh.",
+	SET_COMPACT_DESC = "Smaller buttons and less empty space, so more fits on screen. The whole window also gets 8% smaller.",
+	SET_VAULTPROFILE_DESC = "Which stats count most when Midnight Helper ranks the gear in your Great Vault. Auto: Mythic+ stats when you have dungeon rewards in the vault, otherwise raid stats. Raid or M+: always that one.",
 	SET_CONSREADY_TITLE = "Consumable check",
 	SET_CONSREADY_DESC = "Checks your flask, augment rune, potions, food and healthstone when you enter a ritual, delve or dungeon.",
 	SET_CONSREADY_TOGGLE_TITLE = "Show consumable check on entry",
@@ -239,7 +243,7 @@ merge(ns._mhLocales and ns._mhLocales.enUS, {
 	SET_CS_TOGGLE_TITLE = "Show dangerous cast warning",
 	SET_CS_TOGGLE_DESC = "Warns you when a hostile cast targets you. Drag to move, Shift+scroll to resize.",
 	SET_CS_SPEAK_TITLE = "Speak the cast name",
-	SET_CS_SPEAK_DESC = "Uses your game's text-to-speech to say the enemy cast's name aloud. Because 12.x hides whether a cast is aimed at you, it announces targeted enemy casts near you inside instances (skips trivial mobs, with anti-spam) — effectively \"casts at you\" in Delves/solo. Off by default; the Preview button plays a sample.",
+	SET_CS_SPEAK_DESC = "Your game's voice (text-to-speech) says the name of an enemy spell out loud. The game no longer tells addons who a spell is aimed at, so inside dungeons, raids and Delves it speaks every aimed enemy spell near you (weak enemies skipped, never too often). Solo in a Delve, that almost always means a spell aimed at you. Off by default; the Preview button plays a sample.",
 	SET_CS_BARS_TITLE = "Also show cast bars",
 	SET_CS_BARS_DESC = "In addition to the single icon, shows a stack of cast bars (icon + spell name + countdown) so several incoming casts appear at once. The icon always shows the most imminent one; the bars are a separate, draggable stack. Drag a bar (or use Preview) to position it.",
 	SET_CS_IMPORTANT_TITLE = "Only \"important\" casts",
@@ -276,7 +280,9 @@ if ns._mhLocales and ns._mhLocales.itIT then merge(ns._mhLocales and ns._mhLocal
 	SET_EYE_TAGLINE = "Il tuo copilota settimanale — never lie, sei lingue.",
 	SET_CAT_ALERTS = "Avvisi e popup",
 	SET_ACCESSALERT_TITLE = "Avviso di pericolo accessibile",
-	SET_ACCESSALERT_DESC = "Un grande avviso tranquillo a schermo con suono quando ricevi un debuff pericoloso. Pensato per la leggibilità: alto contrasto, testo e suono, non solo colore. Disattivato di default.",
+	-- 12 Dec 2026: rewritten for the new English (our own translation, not native-reviewed). Fenditura Divorante =
+	-- itIT client (wago SpellName 440313, build 12.1.7.71423); Scorribanda / Mitica+ = GlobalStrings 52140 / 50146.
+	SET_ACCESSALERT_DESC = "Un grande avviso tranquillo a schermo con suono quando ricevi un debuff pericoloso dentro un dungeon o una Scorribanda. Per ora ne conosce uno solo: Fenditura Divorante (Mitica+); ne aggiungiamo altri quando li abbiamo misurati. Pensato per la leggibilità: alto contrasto, testo e suono, non solo colore. Disattivato di default.",
 	SET_CAT_DUNGEON = "Dungeon Coach",
 	SET_CAT_SHARING = "Condivisione",
 	SET_CAT_ADVANCED = "Avanzate",
@@ -388,10 +394,24 @@ if ns._mhLocales and ns._mhLocales.itIT then merge(ns._mhLocales and ns._mhLocal
 	SET_ADV_DEBUG_DESC = "Output diagnostico aggiuntivo in chat.",
 	SET_ADV_FORGET_RARES = "Dimentica i modelli dei rare appresi",
 	SET_ADV_FORGET_RARES_DESC = "Cancella gli ID delle creature rare apprese; le anteprime al passaggio del mouse si riapprendono automaticamente quando incontri dei rare.",
+	-- 12 Dec 2026: our own translations (not reviewed by a native speaker).
+	SET_ALL_REC_CONFIRM_FMT = "Riportare ogni funzione di Midnight Helper al suo stato attivo/disattivo consigliato?\n\n%d impostazioni possono cambiare. Lingua, finestra e dimensione restano come sono.",
+	SET_ALL_REC_DONE_FMT = "%d impostazioni riportate al consigliato.",
+	SET_BTN_DONE = "Fatto",
+	SET_FORGET_CONFIRM = "Dimenticare tutti i modelli dei rare che Midnight Helper ha visto? Le schede dei rare mostrano allora un'immagine semplice finché non incontri di nuovo ogni rare.",
+	SET_WINSCALE_TITLE = "Dimensione finestra",
+	SET_WINSCALE_DESC = "Quanto è grande la finestra di Midnight Helper. Shift + rotellina sopra la finestra fa lo stesso. Ctrl+clic su questa riga = torna al 100%.",
+	MAIN_SCALE_FLASH_FMT = "Dimensione finestra: %d%%",
 	SET_ADV_RESET_BOSSWIN = "Ripristina layout finestra boss",
 	SET_ADV_RESET_BOSSWIN_DESC = "Riporta la finestra boss fluttuante alla posizione, larghezza e scala predefinite.",
 	SET_ADV_VERSION_FMT = "Midnight Helper v%s — grazie per aver giocato con noi.",
 	INFO_DRAWER_BODY_SETTINGS = "Personalizza Midnight Helper: lingua, avvisi, il Dungeon Coach e la finestra boss fluttuante. Ogni modifica si applica all'istante — i pulsanti Prova mostrano popup e suoni.",
+	-- 12 Dec 2026 (2): our own translations (not reviewed by a native speaker). Gran Banca, Mitica+ = itIT client
+	-- (wago GlobalStrings 52150 / 50146, build 12.1.7.71423); incursione / dungeon as the pack.
+	SET_BOSSWIN_SCALE_DESC = "Quanto è grande la finestra dei boss (la finestra con i consigli sui boss dentro un dungeon o un'incursione). 1.0 = dimensione normale.",
+	SET_OPENLOGIN_DESC = "Apre da sola la finestra di Midnight Helper a ogni login. Disattivato = si apre solo quando clicchi sull'icona della minimappa o scrivi /mh.",
+	SET_COMPACT_DESC = "Pulsanti più piccoli e meno spazio vuoto, così sullo schermo entra di più. Anche tutta la finestra diventa più piccola dell'8%.",
+	SET_VAULTPROFILE_DESC = "Quali statistiche contano di più quando Midnight Helper classifica l'equipaggiamento nella tua Gran Banca. Auto: statistiche Mitica+ se nella Gran Banca ci sono ricompense dei dungeon, altrimenti quelle da incursione. Incursione o M+: sempre quella.",
 }) end
 
 merge(ns._mhLocales and ns._mhLocales.nlNL, {
@@ -399,7 +419,7 @@ merge(ns._mhLocales and ns._mhLocales.nlNL, {
 	SET_EYE_TAGLINE = "Je wekelijkse copiloot — never lie, zes talen.",
 	SET_CAT_ALERTS = "Meldingen & popups",
 	SET_ACCESSALERT_TITLE = "Toegankelijke gevaarmelding",
-	SET_ACCESSALERT_DESC = "Eén grote, rustige melding op het scherm met geluid zodra je een gevaarlijke debuff krijgt. Gemaakt voor leesbaarheid: hoog contrast, tekst én geluid, niet alleen kleur. Standaard uit.",
+	SET_ACCESSALERT_DESC = "Eén grote, rustige melding op het scherm met geluid zodra je in een dungeon of Delve een gevaarlijke debuff krijgt. Op dit moment kent hij één debuff: Devouring Rift (Mythic+); er komen er meer bij zodra we ze gemeten hebben. Gemaakt voor leesbaarheid: hoog contrast, tekst én geluid, niet alleen kleur. Standaard uit.",
 	SET_CAT_DUNGEON = "Dungeon Coach",
 	SET_CAT_SHARING = "Delen",
 	SET_CAT_ADVANCED = "Geavanceerd",
@@ -557,6 +577,10 @@ merge(ns._mhLocales and ns._mhLocales.nlNL, {
 	SET_BLESSTIP_TITLE = "Paladin: zegen-tip in de tooltip",
 	SET_BLESSTIP_DESC = "WoW Forever: ga met je muis over een vriendelijke speler en de tooltip zegt welke zegen bij zijn class past. Zelfde als /mh blesstip on.",
 	SET_BOSSWIN_SCALE = "Venster-schaal",
+	SET_BOSSWIN_SCALE_DESC = "Hoe groot het bazenvenster is (het venster met de baas-tips in een dungeon of raid). 1.0 = normale grootte.",
+	SET_OPENLOGIN_DESC = "Opent het Midnight Helper-venster vanzelf elke keer dat je inlogt. Uit = het gaat alleen open als je op het minimap-icoon klikt of /mh typt.",
+	SET_COMPACT_DESC = "Kleinere knoppen en minder lege ruimte, zodat er meer op je scherm past. Het hele venster wordt ook 8% kleiner.",
+	SET_VAULTPROFILE_DESC = "Welke stats het zwaarst tellen als Midnight Helper de gear in je Great Vault rangschikt. Auto: Mythic+-stats als er dungeon-beloningen in de vault staan, anders raid-stats. Raid of M+: altijd die.",
 	SET_CONSREADY_TITLE = "Consumable-check",
 	SET_CONSREADY_DESC = "Controleert je flask, augment rune, potions, food en healthstone zodra je een ritual, delve of dungeon binnengaat.",
 	SET_AP_CONSUMABLES_TITLE = "Groepscheck toestaan",
@@ -605,7 +629,7 @@ merge(ns._mhLocales and ns._mhLocales.nlNL, {
 	SET_CS_TOGGLE_TITLE = "Toon waarschuwing gevaarlijke cast",
 	SET_CS_TOGGLE_DESC = "Waarschuwt je zodra een vijandelijke cast op jou is gericht. Sleep om te verplaatsen, Shift+scroll voor grootte.",
 	SET_CS_SPEAK_TITLE = "Spreek de cast-naam uit",
-	SET_CS_SPEAK_DESC = "Gebruikt de text-to-speech van je spel om de naam van de vijandelijke cast hardop te zeggen. Omdat 12.x verbergt of een cast op jóú is gericht, spreekt het gerichte vijandelijke casts in de buurt uit binnen instances (triviale mobs uitgezonderd, met anti-spam) — in Delves/solo in de praktijk \"casts op jou\". Standaard uit; de Voorbeeld-knop speelt een sample.",
+	SET_CS_SPEAK_DESC = "De stem van je spel (text-to-speech) zegt de naam van een vijandelijke spell hardop. Het spel vertelt addons niet meer op wie een spell gericht is. Daarom zegt hij in dungeons, raids en Delves elke gerichte vijandelijke spell bij jou in de buurt (zwakke vijanden niet, en nooit te vaak). Solo in een Delve is dat bijna altijd een spell op jou. Standaard uit; de Voorbeeld-knop laat het horen.",
 	SET_CS_BARS_TITLE = "Toon óók castbalken",
 	SET_CS_BARS_DESC = "Naast het losse icoon een stapel castbalken (icoon + spellnaam + aftelling), zodat meerdere inkomende casts tegelijk verschijnen. Het icoon toont altijd de meest imminente; de balken zijn een aparte, sleepbare stapel. Sleep een balk (of gebruik Voorbeeld) om 'm te plaatsen.",
 	SET_CS_IMPORTANT_TITLE = "Alleen \"belangrijke\" casts",
@@ -642,7 +666,9 @@ if ns._mhLocales and ns._mhLocales.deDE then merge(ns._mhLocales and ns._mhLocal
 	SET_EYE_TAGLINE = "Dein wöchentlicher Copilot — never lie, sechs Sprachen.",
 	SET_CAT_ALERTS = "Meldungen & Popups",
 	SET_ACCESSALERT_TITLE = "Barrierefreie Gefahrenwarnung",
-	SET_ACCESSALERT_DESC = "Eine große, ruhige Bildschirmwarnung mit Ton, wenn du einen gefährlichen Debuff bekommst. Auf Lesbarkeit ausgelegt: hoher Kontrast, Text und Ton, nicht nur Farbe. Standardmäßig aus.",
+	-- 12 Dec 2026: rewritten for the new English (our own translation, not native-reviewed). Verschlingender Riss =
+	-- deDE client (wago SpellName 440313, build 12.1.7.71423); Tiefe / Mythisch+ = GlobalStrings 52140 / 50146.
+	SET_ACCESSALERT_DESC = "Eine große, ruhige Bildschirmwarnung mit Ton, wenn du in einem Dungeon oder einer Tiefe einen gefährlichen Debuff bekommst. Im Moment kennt sie einen Debuff: Verschlingender Riss (Mythisch+); weitere kommen dazu, sobald wir sie gemessen haben. Auf Lesbarkeit ausgelegt: hoher Kontrast, Text und Ton, nicht nur Farbe. Standardmäßig aus.",
 	SET_CAT_DUNGEON = "Dungeon-Coach",
 	SET_CAT_SHARING = "Teilen",
 	SET_CAT_ADVANCED = "Erweitert",
@@ -769,10 +795,24 @@ if ns._mhLocales and ns._mhLocales.deDE then merge(ns._mhLocales and ns._mhLocal
 	SET_ADV_DEBUG_DESC = "Zusätzliche Diagnose-Ausgaben im Chat.",
 	SET_ADV_FORGET_RARES = "Gelernte Rare-Modelle vergessen",
 	SET_ADV_FORGET_RARES_DESC = "Löscht die gelernten Rare-Creature-IDs; Hover-Vorschauen lernen automatisch neu, sobald du Rares begegnest.",
+	-- 12 Dec 2026: our own translations (not reviewed by a native speaker).
+	SET_ALL_REC_CONFIRM_FMT = "Jede Midnight-Helper-Funktion auf ihren empfohlenen Ein/Aus-Zustand zurücksetzen?\n\n%d Einstellungen können sich ändern. Sprache, Fenster und Größe bleiben, wie sie sind.",
+	SET_ALL_REC_DONE_FMT = "%d Einstellungen auf empfohlen zurückgesetzt.",
+	SET_BTN_DONE = "Fertig",
+	SET_FORGET_CONFIRM = "Alle Rare-Modelle vergessen, die Midnight Helper gesehen hat? Die Rare-Karten zeigen dann ein einfaches Bild, bis du jedem Rare wieder begegnest.",
+	SET_WINSCALE_TITLE = "Fenstergröße",
+	SET_WINSCALE_DESC = "Wie groß das Midnight-Helper-Fenster ist. Umschalt + Mausrad über dem Fenster macht dasselbe. Strg+Klick auf diese Zeile = zurück auf 100%.",
+	MAIN_SCALE_FLASH_FMT = "Fenstergröße: %d%%",
 	SET_ADV_RESET_BOSSWIN = "Boss-Fenster-Layout zurücksetzen",
 	SET_ADV_RESET_BOSSWIN_DESC = "Setzt das schwebende Boss-Fenster auf Standardposition, -breite und -skalierung zurück.",
 	SET_ADV_VERSION_FMT = "Midnight Helper v%s — danke fürs Mitspielen.",
 	INFO_DRAWER_BODY_SETTINGS = "Stimme Midnight Helper ab: Sprache, Meldungen, den Dungeon-Coach und das schwebende Boss-Fenster. Jede Änderung gilt sofort — die Test-Knöpfe zeigen Popups und Töne vorab.",
+	-- 12 Dec 2026 (2): our own translations (not reviewed by a native speaker). Große Schatzkammer, Mythisch+ = deDE client
+	-- (wago GlobalStrings 52150 / 50146, build 12.1.7.71423); Schlachtzug / Dungeon as the pack.
+	SET_BOSSWIN_SCALE_DESC = "Wie groß das Boss-Fenster ist (das Fenster mit den Boss-Tipps in einem Dungeon oder Schlachtzug). 1.0 = normale Größe.",
+	SET_OPENLOGIN_DESC = "Öffnet das Midnight-Helper-Fenster bei jedem Login von selbst. Aus = es geht nur auf, wenn du auf das Minimap-Symbol klickst oder /mh eingibst.",
+	SET_COMPACT_DESC = "Kleinere Knöpfe und weniger leerer Raum, damit mehr auf den Bildschirm passt. Das ganze Fenster wird außerdem 8% kleiner.",
+	SET_VAULTPROFILE_DESC = "Welche Werte am meisten zählen, wenn Midnight Helper die Ausrüstung in deiner Großen Schatzkammer einstuft. Auto: Mythisch+-Werte, wenn Dungeon-Belohnungen in der Schatzkammer liegen, sonst Schlachtzugswerte. Schlachtzug oder M+: immer diese.",
 }) end
 
 if ns._mhLocales and ns._mhLocales.frFR then merge(ns._mhLocales and ns._mhLocales.frFR, {
@@ -780,7 +820,9 @@ if ns._mhLocales and ns._mhLocales.frFR then merge(ns._mhLocales and ns._mhLocal
 	SET_EYE_TAGLINE = "Ton copilote hebdomadaire — never lie, six langues.",
 	SET_CAT_ALERTS = "Alertes & popups",
 	SET_ACCESSALERT_TITLE = "Alerte de danger accessible",
-	SET_ACCESSALERT_DESC = "Un grand avertissement calme à l'écran avec son quand tu reçois un debuff dangereux. Pensé pour la lisibilité : fort contraste, texte et son, pas seulement la couleur. Désactivé par défaut.",
+	-- 12 Dec 2026: rewritten for the new English (our own translation, not native-reviewed). Faille dévorante =
+	-- frFR client (wago SpellName 440313, build 12.1.7.71423); gouffre / Mythique + = GlobalStrings 52140 / 50146.
+	SET_ACCESSALERT_DESC = "Un grand avertissement calme à l'écran avec son quand tu reçois un debuff dangereux dans un donjon ou un gouffre. Pour l'instant, il en connaît un seul : Faille dévorante (Mythique +) ; d'autres s'ajouteront une fois que nous les aurons mesurés. Pensé pour la lisibilité : fort contraste, texte et son, pas seulement la couleur. Désactivé par défaut.",
 	SET_CAT_DUNGEON = "Dungeon Coach",
 	SET_CAT_SHARING = "Partage",
 	SET_CAT_ADVANCED = "Avancé",
@@ -889,10 +931,24 @@ if ns._mhLocales and ns._mhLocales.frFR then merge(ns._mhLocales and ns._mhLocal
 	SET_ADV_DEBUG_DESC = "Sorties de diagnostic supplémentaires dans le chat.",
 	SET_ADV_FORGET_RARES = "Oublier les modèles de rares appris",
 	SET_ADV_FORGET_RARES_DESC = "Efface les creature-IDs apprises ; les aperçus au survol réapprennent automatiquement quand tu croises des rares.",
+	-- 12 Dec 2026: our own translations (not reviewed by a native speaker). tu, as most of the pack.
+	SET_ALL_REC_CONFIRM_FMT = "Remettre chaque fonction de Midnight Helper à son état activé/désactivé recommandé ?\n\n%d paramètres peuvent changer. Ta langue, ta fenêtre et sa taille restent comme elles sont.",
+	SET_ALL_REC_DONE_FMT = "%d paramètres remis sur recommandé.",
+	SET_BTN_DONE = "Terminé",
+	SET_FORGET_CONFIRM = "Oublier tous les modèles de rares que Midnight Helper a vus ? Les cartes de rares montrent alors une image simple jusqu'à ce que tu recroises chaque rare.",
+	SET_WINSCALE_TITLE = "Taille de la fenêtre",
+	SET_WINSCALE_DESC = "La taille de la fenêtre de Midnight Helper. Maj + molette au-dessus de la fenêtre fait la même chose. Ctrl+clic sur cette ligne = retour à 100%.",
+	MAIN_SCALE_FLASH_FMT = "Taille de la fenêtre : %d%%",
 	SET_ADV_RESET_BOSSWIN = "Réinitialiser la fenêtre de boss",
 	SET_ADV_RESET_BOSSWIN_DESC = "Remet la fenêtre flottante à sa position, largeur et échelle par défaut.",
 	SET_ADV_VERSION_FMT = "Midnight Helper v%s — merci de jouer avec nous.",
 	INFO_DRAWER_BODY_SETTINGS = "Règle Midnight Helper : langue, alertes, le Dungeon Coach et la fenêtre de boss flottante. Chaque changement s'applique aussitôt — les boutons Test prévisualisent popups et sons.",
+	-- 12 Dec 2026 (2): our own translations (not reviewed by a native speaker). tu, as most of the pack. Grande chambre
+	-- forte, Mythique + = frFR client (wago GlobalStrings 52150 / 50146, build 12.1.7.71423); donjon / raid as the pack.
+	SET_BOSSWIN_SCALE_DESC = "La taille de la fenêtre de boss (la fenêtre avec les conseils de boss dans un donjon ou un raid). 1.0 = taille normale.",
+	SET_OPENLOGIN_DESC = "Ouvre la fenêtre de Midnight Helper toute seule à chaque connexion. Désactivé = elle ne s'ouvre que si tu cliques sur l'icône de la minicarte ou tapes /mh.",
+	SET_COMPACT_DESC = "Des boutons plus petits et moins d'espace vide, pour que plus de choses tiennent à l'écran. Toute la fenêtre devient aussi 8 % plus petite.",
+	SET_VAULTPROFILE_DESC = "Quelles caractéristiques comptent le plus quand Midnight Helper classe l'équipement de ta grande chambre forte. Auto : caractéristiques Mythique + si tu as des récompenses de donjon dans la chambre forte, sinon celles de raid. Raid ou M+ : toujours celles-là.",
 }) end
 
 if ns._mhLocales and ns._mhLocales.esES then merge(ns._mhLocales and ns._mhLocales.esES, {
@@ -900,7 +956,9 @@ if ns._mhLocales and ns._mhLocales.esES then merge(ns._mhLocales and ns._mhLocal
 	SET_EYE_TAGLINE = "Tu copiloto semanal — never lie, seis idiomas.",
 	SET_CAT_ALERTS = "Avisos y popups",
 	SET_ACCESSALERT_TITLE = "Alerta de peligro accesible",
-	SET_ACCESSALERT_DESC = "Un aviso grande y tranquilo en pantalla con sonido cuando recibes un debuff peligroso. Pensado para la legibilidad: alto contraste, texto y sonido, no solo color. Desactivado por defecto.",
+	-- 12 Dec 2026: rewritten for the new English (our own translation, not native-reviewed). Falla devoradora =
+	-- esES client (wago SpellName 440313, build 12.1.7.71423); profundidad / Mítica+ = GlobalStrings 52140 / 50146.
+	SET_ACCESSALERT_DESC = "Un aviso grande y tranquilo en pantalla con sonido cuando recibes un debuff peligroso dentro de una mazmorra o profundidad. Por ahora conoce uno solo: Falla devoradora (Mítica+); se añadirán más cuando los hayamos medido. Pensado para la legibilidad: alto contraste, texto y sonido, no solo color. Desactivado por defecto.",
 	SET_CAT_DUNGEON = "Dungeon Coach",
 	SET_CAT_SHARING = "Compartir",
 	SET_CAT_ADVANCED = "Avanzado",
@@ -1009,10 +1067,24 @@ if ns._mhLocales and ns._mhLocales.esES then merge(ns._mhLocales and ns._mhLocal
 	SET_ADV_DEBUG_DESC = "Salida de diagnóstico extra en el chat.",
 	SET_ADV_FORGET_RARES = "Olvidar modelos de raros aprendidos",
 	SET_ADV_FORGET_RARES_DESC = "Borra los creature-ID aprendidos; las vistas previas se reaprenden solas al encontrar raros.",
+	-- 12 Dec 2026: our own translations (not reviewed by a native speaker).
+	SET_ALL_REC_CONFIRM_FMT = "¿Devolver cada función de Midnight Helper a su estado recomendado de activado/desactivado?\n\n%d ajustes pueden cambiar. Tu idioma, ventana y tamaño se quedan como están.",
+	SET_ALL_REC_DONE_FMT = "%d ajustes devueltos a lo recomendado.",
+	SET_BTN_DONE = "Listo",
+	SET_FORGET_CONFIRM = "¿Olvidar todos los modelos de raros que Midnight Helper ha visto? Las tarjetas de raros muestran entonces una imagen simple hasta que vuelvas a encontrar cada raro.",
+	SET_WINSCALE_TITLE = "Tamaño de la ventana",
+	SET_WINSCALE_DESC = "Lo grande que es la ventana de Midnight Helper. Mayús + rueda del ratón sobre la ventana hace lo mismo. Ctrl+clic en esta fila = volver al 100%.",
+	MAIN_SCALE_FLASH_FMT = "Tamaño de la ventana: %d%%",
 	SET_ADV_RESET_BOSSWIN = "Restablecer la ventana de jefe",
 	SET_ADV_RESET_BOSSWIN_DESC = "Devuelve la ventana flotante a su posición, anchura y escala por defecto.",
 	SET_ADV_VERSION_FMT = "Midnight Helper v%s — gracias por jugar con nosotros.",
 	INFO_DRAWER_BODY_SETTINGS = "Ajusta Midnight Helper: idioma, avisos, el Dungeon Coach y la ventana de jefe flotante. Cada cambio se aplica al instante — los botones Probar muestran popups y sonidos.",
+	-- 12 Dec 2026 (2): our own translations (not reviewed by a native speaker). Gran cámara, Mítica+ = esES client
+	-- (wago GlobalStrings 52150 / 50146, build 12.1.7.71423); mazmorra / banda as the pack. esMX: Locales/esMX.lua.
+	SET_BOSSWIN_SCALE_DESC = "Lo grande que es la ventana de jefes (la ventana con los consejos de jefe dentro de una mazmorra o banda). 1.0 = tamaño normal.",
+	SET_OPENLOGIN_DESC = "Abre sola la ventana de Midnight Helper cada vez que inicias sesión. Desactivado = solo se abre si haces clic en el icono del minimapa o escribes /mh.",
+	SET_COMPACT_DESC = "Botones más pequeños y menos espacio vacío, para que quepa más en pantalla. Toda la ventana también se hace un 8% más pequeña.",
+	SET_VAULTPROFILE_DESC = "Qué estadísticas cuentan más cuando Midnight Helper ordena el equipo de tu Gran cámara. Auto: estadísticas de Mítica+ si tienes recompensas de mazmorra en la cámara; si no, las de banda. Banda o M+: siempre esa.",
 }) end
 
 if ns._mhLocales and ns._mhLocales.ptBR then merge(ns._mhLocales and ns._mhLocales.ptBR, {
@@ -1020,7 +1092,9 @@ if ns._mhLocales and ns._mhLocales.ptBR then merge(ns._mhLocales and ns._mhLocal
 	SET_EYE_TAGLINE = "Seu copiloto semanal — never lie, seis idiomas.",
 	SET_CAT_ALERTS = "Avisos e popups",
 	SET_ACCESSALERT_TITLE = "Alerta de perigo acessível",
-	SET_ACCESSALERT_DESC = "Um aviso grande e calmo na tela com som quando você recebe um debuff perigoso. Feito para legibilidade: alto contraste, texto e som, não só cor. Desativado por padrão.",
+	-- 12 Dec 2026: rewritten for the new English (our own translation, not native-reviewed). Fenda Devoradora =
+	-- ptBR client (wago SpellName 440313, build 12.1.7.71423); Imersão / Mítico+ = GlobalStrings 52140 / 50146.
+	SET_ACCESSALERT_DESC = "Um aviso grande e calmo na tela com som quando você recebe um debuff perigoso dentro de uma masmorra ou Imersão. Por enquanto ele conhece um só: Fenda Devoradora (Mítico+); outros entram quando os tivermos medido. Feito para legibilidade: alto contraste, texto e som, não só cor. Desativado por padrão.",
 	SET_CAT_DUNGEON = "Dungeon Coach",
 	SET_CAT_SHARING = "Compartilhar",
 	SET_CAT_ADVANCED = "Avançado",
@@ -1129,8 +1203,22 @@ if ns._mhLocales and ns._mhLocales.ptBR then merge(ns._mhLocales and ns._mhLocal
 	SET_ADV_DEBUG_DESC = "Saída de diagnóstico extra no chat.",
 	SET_ADV_FORGET_RARES = "Esquecer modelos de raros aprendidos",
 	SET_ADV_FORGET_RARES_DESC = "Limpa os creature-IDs aprendidos; as prévias reaprendem sozinhas ao encontrar raros.",
+	-- 12 Dec 2026: our own translations (not reviewed by a native speaker).
+	SET_ALL_REC_CONFIRM_FMT = "Devolver cada recurso do Midnight Helper ao seu estado recomendado de ligado/desligado?\n\n%d configurações podem mudar. Seu idioma, janela e tamanho continuam como estão.",
+	SET_ALL_REC_DONE_FMT = "%d configurações devolvidas ao recomendado.",
+	SET_BTN_DONE = "Pronto",
+	SET_FORGET_CONFIRM = "Esquecer todos os modelos de raros que o Midnight Helper viu? Os cartões de raros passam a mostrar uma imagem simples até você encontrar cada raro de novo.",
+	SET_WINSCALE_TITLE = "Tamanho da janela",
+	SET_WINSCALE_DESC = "O tamanho da janela do Midnight Helper. Shift + rolagem do mouse sobre a janela faz o mesmo. Ctrl+clique nesta linha = volta para 100%.",
+	MAIN_SCALE_FLASH_FMT = "Tamanho da janela: %d%%",
 	SET_ADV_RESET_BOSSWIN = "Redefinir a janela de chefe",
 	SET_ADV_RESET_BOSSWIN_DESC = "Devolve a janela flutuante à posição, largura e escala padrão.",
 	SET_ADV_VERSION_FMT = "Midnight Helper v%s — obrigado por jogar junto.",
 	INFO_DRAWER_BODY_SETTINGS = "Ajuste o Midnight Helper: idioma, avisos, o Dungeon Coach e a janela de chefe flutuante. Cada mudança vale na hora — os botões Testar mostram popups e sons.",
+	-- 12 Dec 2026 (2): our own translations (not reviewed by a native speaker). Grande Cofre, Mítico+ = ptBR client
+	-- (wago GlobalStrings 52150 / 50146, build 12.1.7.71423); masmorra / raide as the pack.
+	SET_BOSSWIN_SCALE_DESC = "O tamanho da janela de chefes (a janela com as dicas de chefe dentro de uma masmorra ou raide). 1.0 = tamanho normal.",
+	SET_OPENLOGIN_DESC = "Abre a janela do Midnight Helper sozinha toda vez que você faz login. Desativado = ela só abre quando você clica no ícone do minimapa ou digita /mh.",
+	SET_COMPACT_DESC = "Botões menores e menos espaço vazio, para caber mais na tela. A janela inteira também fica 8% menor.",
+	SET_VAULTPROFILE_DESC = "Quais atributos contam mais quando o Midnight Helper classifica o equipamento do seu Grande Cofre. Auto: atributos de Mítico+ quando há recompensas de masmorra no cofre; senão, os de raide. Raide ou M+: sempre esse.",
 }) end

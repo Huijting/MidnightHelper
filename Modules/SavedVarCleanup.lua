@@ -224,7 +224,9 @@ do
 		C_Timer.After(15, function()
 			local list, total = Present()
 			if #list > 0 and total >= NOTICE_KB then
-				print(("|cffffcc00%s|r %d KB of old measurement data is loaded at every login. |cffffffff/mh cleanup|r shows it."):format(
+				-- 12 dec 2026 (checkup M13): the only line here a normal player sees unasked, so it is
+				-- translated; the /mh cleanup report above is a tool and stays English.
+				print(("|cffffcc00%s|r " .. ns:L("SVCLEAN_LOGIN_FMT")):format(
 					ns:L("PRINT_PREFIX"), math.floor(total + 0.5)))
 			end
 		end)

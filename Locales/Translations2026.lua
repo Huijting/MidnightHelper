@@ -27813,3 +27813,57 @@ if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 	FVEND_COUNT_FMT_ONE = "%s: %d vendedor do seu lado",
 	FWARN_BAGS_AT_FMT_ONE = "agora você recebe um aviso com %d espaço livre.",
 }) end
+
+-- 12 Dec 2026: /mh help in the command list (CMDLIST_HELP, enUS + nlNL). Our own translations.
+if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
+	CMDLIST_HELP = "Diese Liste aller Befehle (auch /mh ?).",
+}) end
+if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
+	CMDLIST_HELP = "Cette liste de toutes les commandes (aussi /mh ?).",
+}) end
+if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
+	CMDLIST_HELP = "Esta lista de todos los comandos (también /mh ?).",
+}) end
+if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
+	CMDLIST_HELP = "Esta lista de todos os comandos (também /mh ?).",
+}) end
+if ns._mhLocales and ns._mhLocales.itIT then fill("itIT", {
+	CMDLIST_HELP = "Questo elenco di tutti i comandi (anche /mh ?).",
+}) end
+
+-- 12 Dec 2026 (2): combat-blocked window, missing Delver's Journey window, old-data login note, "only works while"
+-- (enUS + nlNL). Our own translations, not reviewed by a native speaker. SET_DEP_FMT follows each pack's
+-- SET_DEP_OFF_FMT, PANEL_COMBAT_BLOCKED each pack's SETTINGS_COMBAT_BLOCKED. Delver's Journey = the name that client
+-- shows (wago GlobalStrings 52146 DELVES_REPUTATION_BAR_TITLE, build 12.1.7.71423): Reise des Tiefenforschers /
+-- Périple du Gouffre / Viaje de explorador de profundidades (esMX: Travesía de surcabismos, in esMX.lua) /
+-- Jornada do Imersor / Viaggi nelle Scorribande. ruRU: in ruRU.lua.
+if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
+	PANEL_COMBAT_BLOCKED = "Dieses Fenster kann im Kampf nicht geöffnet werden — versuche es erneut, sobald du aus dem Kampf bist.",
+	DELVES_DASHBOARD_MISSING = "Das Fenster „Reise des Tiefenforschers“ ist gerade nicht verfügbar (das Spiel hat es nicht geladen).",
+	SVCLEAN_LOGIN_FMT = "Bei jedem Login werden %d KB alte Messdaten geladen. |cffffffff/mh cleanup|r zeigt sie.",
+	SET_DEP_FMT = "Funktioniert nur, solange \"%s\" an ist.",
+}) end
+if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
+	PANEL_COMBAT_BLOCKED = "Impossible d'ouvrir cette fenêtre en combat — réessaie une fois le combat terminé.",
+	DELVES_DASHBOARD_MISSING = "La fenêtre « Périple du Gouffre » n'est pas disponible pour l'instant (le jeu ne l'a pas chargée).",
+	SVCLEAN_LOGIN_FMT = "À chaque connexion, %d Ko d'anciennes données de mesure sont chargés. |cffffffff/mh cleanup|r les montre.",
+	SET_DEP_FMT = "Ne fonctionne que si « %s » est activé.",
+}) end
+if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
+	PANEL_COMBAT_BLOCKED = "No se puede abrir esa ventana en combate — inténtalo de nuevo cuando salgas del combate.",
+	DELVES_DASHBOARD_MISSING = "La ventana \"Viaje de explorador de profundidades\" no está disponible ahora (el juego no la cargó).",
+	SVCLEAN_LOGIN_FMT = "En cada inicio de sesión se cargan %d KB de datos de medición antiguos. |cffffffff/mh cleanup|r los muestra.",
+	SET_DEP_FMT = "Solo funciona mientras \"%s\" esté activado.",
+}) end
+if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
+	PANEL_COMBAT_BLOCKED = "Não é possível abrir essa janela em combate — tente novamente ao sair do combate.",
+	DELVES_DASHBOARD_MISSING = "A janela \"Jornada do Imersor\" não está disponível agora (o jogo não a carregou).",
+	SVCLEAN_LOGIN_FMT = "A cada login são carregados %d KB de dados de medição antigos. |cffffffff/mh cleanup|r mostra esses dados.",
+	SET_DEP_FMT = "Só funciona enquanto \"%s\" estiver ativado.",
+}) end
+if ns._mhLocales and ns._mhLocales.itIT then fill("itIT", {
+	PANEL_COMBAT_BLOCKED = "Impossibile aprire quella finestra in combattimento — riprova quando sei fuori dal combattimento.",
+	DELVES_DASHBOARD_MISSING = "La finestra \"Viaggi nelle Scorribande\" non è disponibile ora (il gioco non l'ha caricata).",
+	SVCLEAN_LOGIN_FMT = "A ogni login vengono caricati %d KB di vecchi dati di misurazione. |cffffffff/mh cleanup|r li mostra.",
+	SET_DEP_FMT = "Funziona solo mentre \"%s\" è attivo.",
+}) end

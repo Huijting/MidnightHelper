@@ -61,13 +61,16 @@ function ns.RegisterNativeSettings()
 
 		-- ns:L geeft de rauwe key terug als die nergens bestaat; deze guard zorgt
 		-- dat een ontbrekende tooltip leeg blijft i.p.v. een lelijke key toont.
-		local function Tip(key)
-			if not key then
-				return nil
-			end
-			local s = L(key)
+		local function Tip(key, parentNameKey)
+			local s = key and L(key) or nil
 			if s == key then
-				return nil
+				s = nil
+			end
+			-- 12 dec 2026 (checkup M8): Blizzard's panel cannot dim a row the way MH's own page does,
+			-- so a sub-option says in its tooltip which switch it needs (SettingsDefs PARENT table).
+			if parentNameKey then
+				local dep = L("SET_DEP_FMT"):format(L(parentNameKey))
+				s = s and (s .. "\n\n" .. dep) or dep
 			end
 			return s
 		end
@@ -80,7 +83,7 @@ function ns.RegisterNativeSettings()
 
 		-- Bridged checkbox. getFn/setFn zijn de bestaande ns-functies; recVal is
 		-- de aanbevolen stand (nil = niet in de Aanbevolen-preset opnemen).
-		local function AddToggle(variable, nameKey, tipKey, getFn, setFn, recVal)
+		local function AddToggle(variable, nameKey, tipKey, getFn, setFn, recVal, parentNameKey)
 			local cur = false
 			pcall(function()
 				cur = getFn() and true or false
@@ -96,7 +99,7 @@ function ns.RegisterNativeSettings()
 			Settings.SetOnValueChangedCallback(variable, function()
 				pcall(setFn, proxy[variable] and true or false)
 			end)
-			local initializer = Settings.CreateCheckbox(category, setting, Tip(tipKey))
+			local initializer = Settings.CreateCheckbox(category, setting, Tip(tipKey, parentNameKey))
 			settingObjs[variable] = setting
 			if recVal ~= nil then
 				recommended[variable] = recVal and true or false
@@ -104,7 +107,7 @@ function ns.RegisterNativeSettings()
 			return setting, initializer
 		end
 
-		local function AddSlider(variable, nameKey, tipKey, minV, maxV, step, getFn, setFn, fmt, recVal)
+		local function AddSlider(variable, nameKey, tipKey, minV, maxV, step, getFn, setFn, fmt, recVal, parentNameKey)
 			local cur = recVal or minV
 			pcall(function()
 				local v = getFn()
@@ -123,7 +126,7 @@ function ns.RegisterNativeSettings()
 			if opts.SetLabelFormatter and MinimalSliderWithSteppersMixin then
 				opts:SetLabelFormatter(MinimalSliderWithSteppersMixin.Label.Right, fmt or tostring)
 			end
-			Settings.CreateSlider(category, setting, opts, Tip(tipKey))
+			Settings.CreateSlider(category, setting, opts, Tip(tipKey, parentNameKey))
 			settingObjs[variable] = setting
 			if recVal ~= nil then
 				recommended[variable] = recVal
@@ -131,7 +134,7 @@ function ns.RegisterNativeSettings()
 		end
 
 		-- options: array van { value=..., labelKey=... }
-		local function AddDropdown(variable, nameKey, tipKey, default, options, getFn, setFn, recVal)
+		local function AddDropdown(variable, nameKey, tipKey, default, options, getFn, setFn, recVal, parentNameKey)
 			local cur = default
 			pcall(function()
 				local v = getFn()
@@ -152,7 +155,7 @@ function ns.RegisterNativeSettings()
 					c:Add(o.value, L(o.labelKey))
 				end
 				return c:GetData()
-			end, Tip(tipKey))
+			end, Tip(tipKey, parentNameKey))
 			settingObjs[variable] = setting
 			if recVal ~= nil then
 				recommended[variable] = recVal
@@ -163,15 +166,23 @@ function ns.RegisterNativeSettings()
 		-- The main category, section by section, from Modules/SettingsDefs.lua. The reasons for
 		-- each setting and its Recommended value are written beside its entry there.
 		----------------------------------------------------------------
-		for _, section in ipairs(ns.GetSettingsDefs and ns.GetSettingsDefs() or {}) do
+		local allDefs = ns.GetSettingsDefs and ns.GetSettingsDefs() or {}
+		local nameByVar = {}
+		for _, section in ipairs(allDefs) do
+			for _, d in ipairs(section.items) do
+				nameByVar[d.var] = d.name
+			end
+		end
+		for _, section in ipairs(allDefs) do
 			AddHeader(section.header)
 			for _, d in ipairs(section.items) do
+				local pName = d.parent and nameByVar[d.parent] or nil
 				if d.kind == "toggle" then
-					AddToggle(d.var, d.name, d.tip, d.get, d.set, d.rec)
+					AddToggle(d.var, d.name, d.tip, d.get, d.set, d.rec, pName)
 				elseif d.kind == "slider" then
-					AddSlider(d.var, d.name, d.tip, d.min, d.max, d.step, d.get, d.set, d.fmt, d.rec)
+					AddSlider(d.var, d.name, d.tip, d.min, d.max, d.step, d.get, d.set, d.fmt, d.rec, pName)
 				elseif d.kind == "dropdown" then
-					AddDropdown(d.var, d.name, d.tip, d.default, d.options, d.get, d.set, d.rec)
+					AddDropdown(d.var, d.name, d.tip, d.default, d.options, d.get, d.set, d.rec, pName)
 				end
 			end
 		end

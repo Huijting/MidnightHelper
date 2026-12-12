@@ -475,6 +475,12 @@ local function AllShowTip(row)
 	local p = ParentOff(d)
 	if p then
 		GameTooltip:AddLine(ns:L("SET_DEP_OFF_FMT"):format(ns:L(p.name)), 1, 0.6, 0.3, true)
+	elseif d.parent then
+		-- 12 dec 2026 (checkup M8): also say it while the parent is on, so the link is never a surprise.
+		local pd = DefByVar(d.parent)
+		if pd then
+			GameTooltip:AddLine(ns:L("SET_DEP_FMT"):format(ns:L(pd.name)), 0.6, 0.6, 0.6, true)
+		end
 	end
 	local rec = RecText(d)
 	if rec then

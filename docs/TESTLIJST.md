@@ -35,6 +35,52 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 12 dec (checkup, blok F: Forever-overzicht en vensters) — FOREVER (`/reload` is genoeg)
+
+Rob: *"Alles meteen laten bouwen"*.
+- [ ] **Professions-venster, Herbalism of Mining → knop "Gathering loop":** na een klik staat ONDER de knop wat er
+  gebeurt ("Gathering loop: N spots …", of "No spots you can gather on this map yet …"). Stopt het rondje (jij, of een
+  andere pijl neemt het over), dan staat daar "Gathering loop stopped." Geen plekken op deze kaart = de knop is grijs;
+  muis erop = waarom.
+- [ ] **Tandwiel → Commands:** klik op een regel = het commando staat in je chatvak (nog niet verstuurd). Muis erop = het
+  hele commando. Typ iets onzinnigs in het zoekvak: "Nothing found. Try another word." Spaties voor/achter maken niet uit.
+- [ ] **Typ `/mh keys`** (een Midnight-commando): de melding zegt nu ook "In WoW Forever, try /mh mykeys." Zo ook
+  `/mh quest` → /mh stuck, `/mh gear` → /mh geartip, `/mh zone` → /mh zonetip, `/mh bosscard` → /mh bosses,
+  `/mh fp` → /mh flighttimer.
+- [ ] **Tandwiel → Quiet helpers:** nieuwe koppen "While levelling", "Buffs for your group" en "Professions and
+  gathering". Blessing-tip en blessing-knop staan bij elkaar; verzamelplekken en de erts/kruid-icoontjes ook. Zoek
+  "sparkle" in de zoekbalk: hij springt nog steeds naar de goede schakelaar.
+- [ ] **Quiet helpers in het Duits/Russisch:** de inleiding bovenaan loopt niet meer onder de lijst.
+- [ ] **Richting-venster** (`/mh direction`): met een lange tekst staat alles netjes onder elkaar, de knoppen onderaan
+  blijven vrij. "No choice" staat er alleen als jíj de richting koos (niet als je talenten beslissen).
+- [ ] **Eerste talentpunt** op een nieuw character: How you play en /mh weapons tonen meteen de richting (geen chatregel
+  bij inloggen).
+- [ ] **Zoekbalk:** zoek een item uit de bazengids (bv. een wapen uit Deadmines): de gids opent op die dungeon, het item
+  staat blauw gemarkeerd met ">" en is in beeld. Zoek een dungeon: de drie regels eindigen nu verschillend
+  ("Dungeons & group" / "Way" / "Boss guide").
+- [ ] **Tandwiel → klik nog eens:** je gaat terug naar de pagina waar je was (niet altijd naar Now).
+- [ ] **Kopjes in hoofdletters in het Frans/Duits/Russisch** (bv. de Quiet helpers-koppen): letters met accent en
+  Russische letters staan nu ook in hoofdletters.
+- [ ] **Overzicht-tabs rechts:** met Characters open (4 sub-tabs) past de kolom nog in het venster.
+- [ ] **Verzamelplekken-minikaart** direct na een laadscherm: de stipjes komen binnen een paar seconden (gaf soms de hele
+  sessie niets).
+
+## 12 dec (checkup, blok M deel 2: uitleg, gevecht, meldingen) — MIDNIGHT (`/reload` is genoeg)
+
+Rob: *"Alles meteen laten bouwen"*.
+- [ ] **Instellingen van MH, muis op "Window scale" (bazenvenster), "Open Midnight Helper on login", "Compact mode" en
+  "Stat profile" (Vault):** elk heeft nu een uitleg. Bij Compact staat dat het venster ook 8% kleiner wordt.
+- [ ] **Muis op "Speak the cast name"**, "Guide tab" en "Enable vault reminders": gewone woorden, geen vaktaal meer.
+- [ ] **Sub-opties** (bv. "Speak the cast name" onder Combat Safety, of de vault-keuzes): in de uitleg staat
+  "Only works while "…" is on." Dat zie je zowel in MH's eigen instellingen als in Blizzards scherm
+  (Esc → Options → AddOns → Midnight Helper).
+- [ ] **Muis op "Accessible danger alert"**: de tekst noemt nu de ene debuff die hij kent (Devouring Rift, Mythic+).
+  Druk op Preview: de melding staat netjes in het zwarte vak, ook als de tekst lang is.
+- [ ] **In gevecht** Ctrl+klik op een achievement-kaartje: er opent niets, chat zegt "Can't open that window during combat".
+  Buiten gevecht opent het gewoon.
+- [ ] Macro-gebruikers: `/run MidnightHelper_ToggleDelvesDashboard()` opent/sluit Delver's Journey (de oude naam
+  `ToggleDelvesDashboard` zet MH niet meer neer).
+
 ## 12 dec (checkup, blok M deel 1: instellingen en knoppen) — MIDNIGHT + FOREVER (`/reload` is genoeg)
 
 Rob: *"Alles meteen laten bouwen"*.
