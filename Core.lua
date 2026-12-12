@@ -4939,6 +4939,18 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		return
 	end
 
+	-- 12 dec 2026 (checkup M4): /mh help and /mh ? open the list of all commands (Forever: the Commands page of the
+	-- overview; Midnight: the Tools tab, where the full list sits at the bottom). The FAQ tab joins later.
+	if msg == "help" or msg == "?" then
+		if ns.IS_FOREVER and ns.ShowForeverOverviewPage then
+			ns.ShowForeverOverviewPage("cmds")
+		elseif ns.ShowMainUI and ns.SelectTab then
+			ns:ShowMainUI()
+			ns.SelectTab("toolslaunch")
+		end
+		return
+	end
+
 	if msg ~= "" then
 		DEFAULT_CHAT_FRAME:AddMessage(
 			("|cffffcc00%s|r %s"):format(ns:L("PRINT_PREFIX"), ns:L("UNKNOWN_COMMAND"):format(msg))

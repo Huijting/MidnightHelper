@@ -35,6 +35,39 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      scan (HarvestRecentIds/VerifyLookupCoverage, regels 312/361/698) en de kop van SavedVarCleanup zegt al sinds
      11 sep dat ze er bewust af zijn (kwamen na "yes" meteen terug). Het helper-punt klopte niet.
    - S5 ForeverTravel rit-detector: rideState.pos is één tabel, oude waarden eerst naar locals.
+   Commit 9ff61b6. Sparring bevestigde S4 (laten vallen = goed).
+   ✅ **Blok M deel 1** (M1, M2, M3, M4, M5, M6, M9, M12):
+   - M1 SettingsPage "alles op aanbevolen": Confirm-popup MH_SET_ALL_REC met aantal (ns.CountRecommendedSettings,
+     NIEUW in NativeSettings), tooltip SET_RECOMMENDED_TT, regel rechts van de knop SET_ALL_REC_DONE_FMT (aantal dat
+     echt veranderde: ApplyRecommendedSettings geeft nu `true, changed`).
+   - M2 KEEP_ON_RECOMMENDED + mh_homeSolo, mh_windowsSeveral, mh_windowsPerChar (+ mh_windowScale).
+   - M3 NIEUW slider mh_windowScale (SettingsDefs, na mh_fontScale, 50-300%, stap 5%) + ns.SetMainWindowScale (UI.lua,
+     één deur voor slider en Shift+wiel; wiel toont 1,5 s "Window size: N%" bovenin het venster). ⚠️ "Standaard"-knop
+     NIET als aparte knop: Ctrl+klik op de rij = terug naar 100% (bestaand mechanisme van de pagina, tooltip zegt het).
+   - M4 `/mh help` en `/mh ?` (Core.lua, vóór unknown): Forever → overzicht-pagina "cmds"; Midnight → tab
+     toolslaunch. UNKNOWN_COMMAND in alle 8 packs kort ("Typ /mh help."). /mh help in MH_COMMANDS (CMDLIST_HELP en+nl).
+   - M5 FirstRun: vlag pas bij klik (Ja of Later); Esc = nog één keer bij volgende login (firstRunShows ≥2 = klaar);
+     wacht bij gevecht/instance (PLAYER_REGEN_ENABLED, ZONE_CHANGED_NEW_AREA). Oude spelers (firstRunSeen) ongemoeid.
+   - M6 SettingsPage MakeBtn: opts.done = 2 s "Done" (SET_BTN_DONE); "Rare-modellen vergeten" vraagt eerst
+     (SET_FORGET_CONFIRM); fout in onClick → ns.ErrorLogRecord (NIEUW in ErrorLog.lua, zelfde deur als de rest).
+   - M9 knoppen groeien mee + tooltip: SettingsPage MakeBtn (FitButtonToText min w, max 360; ook na taalwissel),
+     ToolsLaunchpad openBtn (74-140), MoveMode Done (80-160, tekst eindigt vóór de knop), CommandList cmd-kolom
+     (120-200, langer = afbreken, rijhoogte telt cmd mee).
+   - M12 ErrorLog: pending → db via dezelfde dubbel-check (zelfde msg = count optellen).
+   ⏭️ **OPEN in blok M (voor de opvolger):** M7, M8, M10, M11, M13. En vertalingen de/fr/es/pt/it/ru van de nieuwe keys
+   (SET_ALL_REC_CONFIRM_FMT, SET_ALL_REC_DONE_FMT, SET_BTN_DONE, SET_FORGET_CONFIRM, SET_WINSCALE_TITLE/_DESC,
+   MAIN_SCALE_FLASH_FMT in Locales/SettingsPage.lua; CMDLIST_HELP in enUS/nlNL) via mh-writer → Translations2026.
+   ⏭️ **Daarna blok F (F1-F15) en blok K** (Robs keuzes via Sparring, letterlijk):
+   - K1 Edit Mode-back-ups: *"Alleen actieve layout (Aanbevolen)"*. Alleen de actieve layout bewaren; terugzetten
+     blijft werken; keyBlockLayoutSaved liefst alleen wat het toetsenblok verandert; kopieën van verdwenen layouts
+     opruimen; offline test bewijst dat undo werkt.
+   - K2 Toegankelijkheid: *"Nee, laten staan (Aanbevolen)"*. mh_csSpeak en mh_accessAlert op KEEP_ON_RECOMMENDED, en
+     de sectieknop (SectionToRecommended) spaart ze ook. (Vervangt "NIET" uit M2.)
+   - K3 *"Ja, met twee keuzes (Aanbevolen)"*: knop onderaan de instellingen, vraagt eerst; keuze 1 "alleen
+     instellingen", keuze 2 "ook mijn gegevens". Midnight én Forever.
+   - K4 Vault-herinnering: *"Alleen popup + icoon (Aanbevolen)"*. Standaard alleen popup + minimap-icoon; chat en
+     pulseren zelf aan te zetten. Bestaande spelers die het zelf instelden NIET aanraken; alleen de standaard.
+   FAQ-tab wacht nog op Robs vragenlijst (Sparring stuurt). ForeverWelcomeBack.lua NIET aanraken.
 
 ## ▶▶▶ 11 dec (Bouwchat 11-12) — de stand
 

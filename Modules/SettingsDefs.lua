@@ -797,6 +797,15 @@ local function Build()
 	end, function(v)
 		return ("%d%%"):format(math.floor(v * 100 + 0.5))
 	end, 1.0)
+	-- 12 dec 2026 (checkup M3): the window size Shift+scroll sets (UI.lua, ns.db.ui.scale, 50-300%) gets a slider too.
+	-- Back to 100% = Ctrl+click the row (the page's own "back to recommended"); Recommended-for-all leaves it alone.
+	Slider("mh_windowScale", "SET_WINSCALE_TITLE", "SET_WINSCALE_DESC", 0.5, 3.0, 0.05, function()
+		return ns.db and ns.db.ui and ns.db.ui.scale or 1
+	end, function(v)
+		if ns.SetMainWindowScale then ns.SetMainWindowScale(v, true) end
+	end, function(v)
+		return ("%d%%"):format(math.floor(v * 100 + 0.5))
+	end, 1.0)
 	Dropdown("mh_guideMode", "SETTINGS_GUIDE_LABEL", "SETTINGS_HINT", "auto", {
 		{ value = "auto", labelKey = "SETTINGS_GUIDE_MODE_AUTO" },
 		{ value = "always", labelKey = "SETTINGS_GUIDE_MODE_ALWAYS" },

@@ -17,13 +17,24 @@ local _, ns = ...
 local POPUP_KEY = "MIDNIGHTHELPER_FIRSTRUN"
 local shownThisSession = false
 
+-- 12 dec 2026 (checkup M5): the flag is set by a button click, not by showing. Closed with Esc (or never answered):
+-- shown once more at the next login, then never again (firstRunShows counts the showings).
+local function MarkSeen()
+	if ns.db then
+		ns.db.firstRunSeen = true
+	end
+end
+
 local function ShowFirstRun()
 	if shownThisSession then
 		return
 	end
 	shownThisSession = true
 	if ns.db then
-		ns.db.firstRunSeen = true -- markeer zodra we tonen; nooit twee keer
+		ns.db.firstRunShows = (tonumber(ns.db.firstRunShows) or 0) + 1
+		if ns.db.firstRunShows >= 2 then
+			MarkSeen() -- second showing is the last one
+		end
 	end
 
 	-- Chathint (blijft staan ook als de popup wordt weggeklikt).
@@ -46,7 +57,13 @@ local function ShowFirstRun()
 	-- Land on the Start Here roadmap, not on a tour of the window's furniture: a
 	-- newcomer's first click should answer "what do I do?", not "where are the
 	-- buttons?". The window tour is still one click away inside Start Here.
+	d.OnCancel = function(_, _, reason)
+		if reason == "clicked" then
+			MarkSeen() -- "Later" is an answer too
+		end
+	end
 	d.OnAccept = function()
+		MarkSeen()
 		if ns.ShowMainUI then
 			ns:ShowMainUI()
 		end
@@ -64,21 +81,40 @@ end
 
 ns.ShowFirstRunExperience = ShowFirstRun
 
+-- 12 dec 2026 (checkup M5): not in combat and not inside an instance; then it waits for the fight to end or for the
+-- next zone change.
+local function Busy()
+	if InCombatLockdown and InCombatLockdown() then
+		return true
+	end
+	local inInst = IsInInstance and IsInInstance()
+	return inInst and true or false
+end
+
+local function TryShow()
+	if type(ns.db) ~= "table" or ns.db.firstRunSeen or shownThisSession then
+		return
+	end
+	if Busy() then
+		return -- PLAYER_REGEN_ENABLED / ZONE_CHANGED_NEW_AREA try again
+	end
+	ShowFirstRun()
+end
+
 local f = CreateFrame("Frame")
 f:RegisterEvent("PLAYER_LOGIN")
-f:SetScript("OnEvent", function()
+f:RegisterEvent("PLAYER_REGEN_ENABLED")
+f:RegisterEvent("ZONE_CHANGED_NEW_AREA")
+f:SetScript("OnEvent", function(_, event)
 	-- ns.db wordt door Core op ADDON_LOADED gezet; dat gaat vooraf aan PLAYER_LOGIN.
-	if type(ns.db) ~= "table" then
+	if type(ns.db) ~= "table" or ns.db.firstRunSeen then
 		return
 	end
-	if ns.db.firstRunSeen then
-		return
-	end
-	-- Even laten bezinken na het inlog-/laadscherm.
+	-- Even laten bezinken na het inlog-/laadscherm (en na een gevecht of zonewissel).
 	if C_Timer and C_Timer.After then
-		C_Timer.After(4, ShowFirstRun)
+		C_Timer.After(event == "PLAYER_LOGIN" and 4 or 2, TryShow)
 	else
-		ShowFirstRun()
+		TryShow()
 	end
 end)
 
@@ -98,6 +134,7 @@ SlashCmdList["MHFIRSTRUN"] = function(msg)
 	if type(msg) == "string" and msg:lower():match("^%s*reset%s*$") then
 		if ns.db then
 			ns.db.firstRunSeen = nil
+			ns.db.firstRunShows = nil
 		end
 		shownThisSession = false
 		local p = (ns.L and ns:L("PRINT_PREFIX")) or "Midnight Helper:"

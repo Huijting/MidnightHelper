@@ -35,6 +35,23 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 12 dec (checkup, blok M deel 1: instellingen en knoppen) — MIDNIGHT + FOREVER (`/reload` is genoeg)
+
+Rob: *"Alles meteen laten bouwen"*.
+- [ ] **Instellingen van MH → "Set everything to recommended"**: er komt eerst een vraag met het aantal instellingen.
+  Ja = rechts van de knop staat "N settings put back to recommended." Muis erop = uitleg.
+- [ ] **Instellingen → Window size** (onder Text size): schuif = het MH-venster wordt groter/kleiner. Ctrl+klik op de
+  regel = terug naar 100%. **Shift + muiswiel** boven het venster: bovenin staat even "Window size: 105%".
+- [ ] **"Set everything to recommended"** laat nu ook "Home solo", "Several windows" en "Windows per character" staan.
+- [ ] **`/mh help`** (of `/mh ?`): Midnight = de Tools-tab (onderaan alle commando's); Forever = de Commands-pagina.
+  **`/mh blabla`** zegt nu kort: "Unknown command "blabla". Type /mh help."
+- [ ] **Instellingen → Advanced**: "Reset boss window", "Reset toast", "Panels back" en "Reset nudges" zeggen 2 s
+  "Done". **"Forget rare models"** vraagt eerst.
+- [ ] **Lange knopteksten** (bv. in het Duits of Russisch) passen nu: knoppen in de instellingen, "Open" in Tools en
+  "Done" van `/mh move` groeien mee. Muis erop = de hele tekst.
+- [ ] **Nieuwe speler (test met `/mhfirstrun reset`, dan uitloggen/inloggen):** de welkom-popup komt; druk Esc. Log
+  opnieuw in: hij komt nog één keer. Daarna niet meer. In een dungeon of gevecht wacht hij tot je eruit bent.
+
 ## 12 dec (checkup, blok S: snelheid) — MIDNIGHT + FOREVER (`/reload` is genoeg)
 
 Rob: *"Alles meteen laten bouwen"*. Niets nieuws om te zien: MH doet minder werk achter de schermen. Wat moet blijven werken:

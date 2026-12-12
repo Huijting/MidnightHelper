@@ -200,6 +200,8 @@ ns.MH_COMMANDS = {
 		-- table - so without this row "macros" found the tab by its name only.
 		{ cmd = "/mh macros", descKey = "CMDLIST_MACROS" },
 		{ cmd = "/mh settings", descKey = "CMDLIST_SETTINGS" },
+		-- 12 Dec 2026 (checkup M4): the unknown-command line points here.
+		{ cmd = "/mh help", descKey = "CMDLIST_HELP" },
 		-- 12 Nov 2026: every MH element on screen with a "drag me" box (MoveMode.lua).
 		{ cmd = "/mh move", descKey = "CMDLIST_MOVE" },
 		-- 12 Nov 2026, WoW Forever: "Do this now" (ForeverDoNow.lua).
@@ -509,10 +511,13 @@ function ns.BuildCommandList(panel, anchorTo, opts)
 			local cmd = child:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 			cmd:SetFontObject(SF("GameFontHighlightSmall"))
 			cmd:SetPoint("TOPLEFT", child, "TOPLEFT", 10, y)
-			cmd:SetWidth(120)
 			cmd:SetJustifyH("LEFT")
+			cmd:SetWordWrap(true)
 			-- Commands are not translated: they are typed literally.
 			cmd:SetText("|cffffd100" .. item.cmd .. "|r")
+			-- 12 dec 2026 (checkup M9): the column grows with a long command (120..200 px); longer still wraps, and the
+			-- row height below counts the command too, so nothing overlaps.
+			cmd:SetWidth(math.max(120, math.min(200, math.ceil((cmd:GetStringWidth() or 0) + 4))))
 
 			local desc = child:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 			desc:SetFontObject(SF("GameFontHighlightSmall"))
@@ -526,7 +531,7 @@ function ns.BuildCommandList(panel, anchorTo, opts)
 			child._mhRows[#child._mhRows + 1] = {
 				cmd = cmd, desc = desc, last = (index == #group.items),
 			}
-			y = y - math.max(16, (desc:GetStringHeight() or 14) + 4)
+			y = y - math.max(16, (desc:GetStringHeight() or 14) + 4, (cmd:GetStringHeight() or 14) + 4)
 			end -- CommandItemShown
 		end
 		y = y - 8
@@ -563,7 +568,7 @@ function ns.BuildCommandList(panel, anchorTo, opts)
 				else
 					row.cmd:ClearAllPoints()
 					row.cmd:SetPoint("TOPLEFT", child, "TOPLEFT", 10, yy)
-					yy = yy - math.max(16, (row.desc:GetStringHeight() or 14) + 4)
+					yy = yy - math.max(16, (row.desc:GetStringHeight() or 14) + 4, (row.cmd:GetStringHeight() or 14) + 4)
 					if row.last then
 						yy = yy - 8
 					end

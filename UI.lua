@@ -1052,6 +1052,40 @@ function ns:RefreshLocaleUI()
 	end
 end
 
+--- The main window's size (ns.db.ui.scale, 50..300%). One door for Shift+scroll and the "Window size" slider
+--- (12 dec 2026, checkup M3). fromSettings = the slider set it (no mirror back needed); flash = show the new percentage
+--- in the window for a moment, so Shift+scroll says what it did.
+function ns.SetMainWindowScale(v, fromSettings, flash)
+	local uiDb = ns.db and ns.db.ui
+	if type(uiDb) ~= "table" or type(v) ~= "number" then
+		return
+	end
+	v = math.max(0.5, math.min(3.0, math.floor(v * 100 + 0.5) / 100))
+	uiDb.scale = v
+	ns:ApplyCompactMode()
+	if not fromSettings and ns.SyncNativeSetting then
+		ns.SyncNativeSetting("mh_windowScale", v)
+	end
+	local main = ns._mhLayoutRefs and ns._mhLayoutRefs.main
+	if flash and main and main.CreateFontString then
+		local fs = main._mhScaleFlash
+		if not fs then
+			fs = main:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+			fs:SetPoint("TOP", main, "TOP", 0, -46)
+			main._mhScaleFlash = fs
+		end
+		fs:SetText(ns:L("MAIN_SCALE_FLASH_FMT"):format(math.floor(v * 100 + 0.5)))
+		fs:Show()
+		local token = {}
+		main._mhScaleFlashToken = token
+		C_Timer.After(1.5, function()
+			if main._mhScaleFlashToken == token then
+				fs:Hide()
+			end
+		end)
+	end
+end
+
 function ns:ApplyCompactMode()
 	local refs = self._mhLayoutRefs
 	if not refs or not refs.main then
@@ -4928,17 +4962,9 @@ function ns:EnsureMainUI()
 	main:SetScript("OnMouseWheel", function(self, delta)
 		if IsShiftKeyDown() then
 			local currentScale = ns.db.ui.scale or 1
-			-- Change scale by 5% per scroll tick
-			local newScale = currentScale + (delta * 0.05)
-
-			-- Keep scale within usable bounds (50% to 300%)
-			newScale = math.max(0.5, math.min(3.0, newScale))
-
-			ns.db.ui.scale = newScale
-			ns:ApplyCompactMode()
-
-			-- Optional: show scale in chat for feedback
-			-- print(string.format("|cffffcc00Midnight Helper:|r Scale: %.2f", newScale))
+			-- Change scale by 5% per scroll tick, within 50% .. 300%; the window shows the new size briefly
+			-- (12 dec 2026, checkup M3).
+			ns.SetMainWindowScale(currentScale + (delta * 0.05), false, true)
 		end
 	end)
 

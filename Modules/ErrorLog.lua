@@ -111,6 +111,12 @@ local function SafeRecord(msg, stack, msgOnly)
 	pcall(Record, msg, stack, msgOnly)
 end
 
+--- For an error MH caught itself with pcall (12 dec 2026, checkup M6: settings-page buttons). Same door as every
+--- other error, so the same "is it ours" test and double-check apply.
+function ns.ErrorLogRecord(msg, stack)
+	SafeRecord(msg, stack)
+end
+
 -- 1. BugGrabber -------------------------------------------------------------------------------------------------
 local function HookBugGrabber()
 	if bgHooked then
@@ -192,10 +198,30 @@ if login then
 			seFrame:UnregisterAllEvents()
 		end
 		-- Errors from before the SavedVariables existed go into the db now, oldest last.
+		-- 12 dec 2026 (checkup M12): through the same double-check as Record — an error already in the db is counted,
+		-- not added a second time.
 		if #pending > 0 and type(ns.db) == "table" then
 			local list = Store()
 			for i = #pending, 1, -1 do
-				table.insert(list, 1, pending[i])
+				local p = pending[i]
+				local merged = false
+				for j, e in ipairs(list) do
+					if e.msg == p.msg then
+						e.count = (e.count or 1) + (p.count or 1)
+						e.last = math.max(e.last or 0, p.last or 0)
+						if p.first and (not e.first or p.first < e.first) then
+							e.first = p.first
+						end
+						e.ver = p.ver or e.ver
+						table.remove(list, j)
+						table.insert(list, 1, e)
+						merged = true
+						break
+					end
+				end
+				if not merged then
+					table.insert(list, 1, p)
+				end
 			end
 			while #list > MAX do
 				table.remove(list)

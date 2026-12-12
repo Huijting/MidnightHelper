@@ -1112,15 +1112,67 @@ function ns.BuildSettingsPanel(panel)
 		ui.texts[#ui.texts + 1] = { obj = obj, key = key, isFS = isFS }
 	end
 
-	local function MakeBtn(w, labelKey, onClick)
+	-- 12 dec 2026 (checkup M6 + M9): a button grows with its text (never below w, at most BTN_MAX_W), shows its full
+	-- text (+ an optional explanation) as a tooltip, can say "Done" for two seconds after a click (opts.done), and an
+	-- error inside onClick goes to MH's own error log instead of vanishing in the pcall.
+	local BTN_MAX_W = 360
+	local function MakeBtn(w, labelKey, onClick, opts)
 		local b = CreateFrame("Button", nil, sheet, "UIPanelButtonTemplate")
 		b:SetSize(w, BTN_H)
 		b:SetText(ns:L(labelKey))
-		b:SetScript("OnClick", function()
-			pcall(onClick)
+		b._mhMinW, b._mhKey = w, labelKey
+		ns.FitButtonToText(b, w, BTN_MAX_W)
+		b:SetScript("OnClick", function(self)
+			local ok, err = pcall(onClick, self)
+			if not ok then
+				if ns.ErrorLogRecord then
+					ns.ErrorLogRecord(err, debugstack and debugstack() or nil)
+				end
+				return
+			end
+			if opts and opts.done and err ~= false then
+				self:SetText(ns:L("SET_BTN_DONE"))
+				self._mhDoneUntil = GetTime() + 2
+				C_Timer.After(2, function()
+					if self._mhDoneUntil and GetTime() >= self._mhDoneUntil - 0.05 then
+						self._mhDoneUntil = nil
+						self:SetText(ns:L(self._mhKey))
+					end
+				end)
+			end
 		end)
+		b:SetScript("OnEnter", function(self)
+			GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+			GameTooltip:SetText(ns:L(self._mhKey), 1, 1, 1, 1, true)
+			if opts and opts.tip then
+				GameTooltip:AddLine(ns:L(opts.tip), nil, nil, nil, true)
+			end
+			GameTooltip:Show()
+		end)
+		b:SetScript("OnLeave", GameTooltip_Hide)
 		track(b, labelKey, false)
 		return b
+	end
+
+	--- A yes/no popup before a button acts (checkup M1/M6). text = the full question.
+	local function Confirm(id, text, onYes)
+		if not (StaticPopupDialogs and StaticPopup_Show) then
+			onYes()
+			return
+		end
+		StaticPopupDialogs[id] = {
+			text = text,
+			button1 = YES,
+			button2 = NO,
+			OnAccept = function()
+				pcall(onYes)
+			end,
+			timeout = 0,
+			whileDead = true,
+			hideOnEscape = true,
+			preferredIndex = 3,
+		}
+		StaticPopup_Show(id)
 	end
 
 	local function MakeHeader(labelKey, anchorTo, gapY)
@@ -1205,15 +1257,26 @@ function ns.BuildSettingsPanel(panel)
 	end)
 	blizzBtn:SetPoint("TOPLEFT", screensBtn, "BOTTOMLEFT", 0, -8)
 
+	-- 12 dec 2026 (checkup M1): asks first, like the section button, and says afterwards how many settings changed.
+	local recResult = MakeFS(sheet, "GameFontHighlightSmall", COLOR_DIM)
 	local recBtn = MakeBtn(260, "SET_BTN_RECOMMENDED", function()
-		if ns.ApplyRecommendedSettings then
-			ns.ApplyRecommendedSettings()
+		if not ns.ApplyRecommendedSettings then
+			return false
 		end
-		if ns.RefreshAllSettingsPanel then
-			ns.RefreshAllSettingsPanel()
-		end
-	end)
+		local total = ns.CountRecommendedSettings and ns.CountRecommendedSettings() or 0
+		Confirm("MH_SET_ALL_REC", ns:L("SET_ALL_REC_CONFIRM_FMT"):format(total), function()
+			local _, changed = ns.ApplyRecommendedSettings()
+			if ns.RefreshAllSettingsPanel then
+				ns.RefreshAllSettingsPanel()
+			end
+			recResult:SetText(ns:L("SET_ALL_REC_DONE_FMT"):format(changed or 0))
+		end)
+		return false
+	end, { tip = "SET_RECOMMENDED_TT" })
 	recBtn:SetPoint("TOPLEFT", blizzBtn, "BOTTOMLEFT", 0, -8)
+	recResult:SetPoint("LEFT", recBtn, "RIGHT", 10, 0)
+	recResult:SetPoint("RIGHT", sheet, "RIGHT", -20, 0)
+	recResult:SetJustifyH("LEFT")
 
 	local hint = MakeFS(sheet, "GameFontHighlightSmall", COLOR_DIM)
 	hint:SetPoint("TOPLEFT", recBtn, "BOTTOMLEFT", 2, -12)
@@ -1269,20 +1332,30 @@ function ns.BuildSettingsPanel(panel)
 
 	-- Geavanceerd (reset-knoppen).
 	local advH = MakeHeader("SET_CAT_ADVANCED", reportBtn, -16)
-	local forgetBtn = MakeBtn(170, "SET_LAUNCH_FORGET", function()
-		if ns.db then ns.db.rareNpcIds = {} end
+	-- 12 dec 2026 (checkup M6): these say "Done" for two seconds; forgetting the rare models asks first.
+	local DONE = { done = true }
+	local forgetBtn
+	forgetBtn = MakeBtn(170, "SET_LAUNCH_FORGET", function()
+		Confirm("MH_SET_FORGET_RARES", ns:L("SET_FORGET_CONFIRM"), function()
+			if ns.db then ns.db.rareNpcIds = {} end
+			forgetBtn:SetText(ns:L("SET_BTN_DONE"))
+			C_Timer.After(2, function()
+				forgetBtn:SetText(ns:L("SET_LAUNCH_FORGET"))
+			end)
+		end)
+		return false
 	end)
 	forgetBtn:SetPoint("TOPLEFT", advH, "BOTTOMLEFT", 0, -6)
 	local resetBossBtn = MakeBtn(170, "SET_LAUNCH_RESETBOSS", function()
 		if ns.ResetBossWindowLayout then ns.ResetBossWindowLayout() end
-	end)
+	end, DONE)
 	resetBossBtn:SetPoint("LEFT", forgetBtn, "RIGHT", 8, 0)
 	local toastResetBtn = MakeBtn(170, "SET_LAUNCH_TOAST_RESET", function()
 		local uiDb = ns.db and ns.db.ui
 		if uiDb and type(uiDb.toast) == "table" then
 			uiDb.toast.pos = nil
 		end
-	end)
+	end, DONE)
 	toastResetBtn:SetPoint("TOPLEFT", forgetBtn, "BOTTOMLEFT", 0, -6)
 	-- `/mh panelreset` (command audit, 6 Oct 2026): side panels back beside their window.
 	local panelResetBtn = MakeBtn(170, "SET_LAUNCH_PANELRESET", function()
@@ -1292,7 +1365,7 @@ function ns.BuildSettingsPanel(panel)
 			ns.db.sidePanelOffsets = nil
 		end
 		print(("|cffffcc00%s|r %s"):format(ns:L("PRINT_PREFIX"), ns:L("SIDEPANEL_RESET_DONE")))
-	end)
+	end, DONE)
 	panelResetBtn:SetPoint("LEFT", toastResetBtn, "RIGHT", 8, 0)
 	-- 🧩 WoW Forever (5 Nov 2026, Rob: "Ja, opruimen"): rares, the boss window, shard caps and the consumable board are
 	-- Midnight parts that the Forever TOC does not load. Their buttons go, and the rows below close up.
@@ -1322,7 +1395,7 @@ function ns.BuildSettingsPanel(panel)
 			end
 			local resetNudgeBtn = MakeBtn(240, "SET_NUDGE_RESET", function()
 				if ns.ResetNudges then ns.ResetNudges() end
-			end)
+			end, DONE)
 			resetNudgeBtn:SetPoint("TOPLEFT", prev, "BOTTOMLEFT", 0, -10)
 			ui.last = resetNudgeBtn
 		end
@@ -1360,10 +1433,10 @@ function ns.RefreshSettingsPanel()
 	ui.eyeVer:SetText(ns:L("SET_ADV_VERSION_FMT"):format(ver))
 	for _, t in ipairs(ui.texts) do
 		if t.obj then
-			if t.isFS then
-				t.obj:SetText(ns:L(t.key))
-			else
-				t.obj:SetText(ns:L(t.key))
+			t.obj:SetText(ns:L(t.key))
+			-- 12 dec 2026 (checkup M9): a button grows with its text in the new language too.
+			if not t.isFS and t.obj._mhMinW then
+				ns.FitButtonToText(t.obj, t.obj._mhMinW, 360)
 			end
 		end
 	end

@@ -362,16 +362,49 @@ local KEEP_ON_RECOMMENDED = {
 	mh_arrowSize = true,
 	mh_arrowMeters = true,
 	mh_bossScale = true,
+	-- 12 dec 2026 (checkup M2): where the window opens and how many windows - layout, not a feature.
+	mh_homeSolo = true,
+	mh_windowsSeveral = true,
+	mh_windowsPerChar = true,
+	mh_windowScale = true,
 }
 
-function ns.ApplyRecommendedSettings()
+--- How many settings "Set everything to recommended" may touch (for its confirm popup, checkup M1 12 dec 2026),
+--- and how many of those differ from recommended right now.
+function ns.CountRecommendedSettings()
+	local total, differ = 0, 0
 	for variable, val in pairs(recommended) do
 		local s = settingObjs[variable]
 		if s and s.SetValue and not KEEP_ON_RECOMMENDED[variable] then
-			pcall(s.SetValue, s, val)
+			total = total + 1
+			if s.GetValue then
+				local ok, cur = pcall(s.GetValue, s)
+				if ok and cur ~= val then
+					differ = differ + 1
+				end
+			end
 		end
 	end
-	return true
+	return total, differ
+end
+
+--- @return true, number of settings that actually changed (12 dec 2026: the page shows "X settings put back").
+function ns.ApplyRecommendedSettings()
+	local changed = 0
+	for variable, val in pairs(recommended) do
+		local s = settingObjs[variable]
+		if s and s.SetValue and not KEEP_ON_RECOMMENDED[variable] then
+			local before
+			if s.GetValue then
+				local ok, cur = pcall(s.GetValue, s)
+				before = ok and cur or nil
+			end
+			if pcall(s.SetValue, s, val) and before ~= val then
+				changed = changed + 1
+			end
+		end
+	end
+	return true, changed
 end
 
 --------------------------------------------------------------------------------
