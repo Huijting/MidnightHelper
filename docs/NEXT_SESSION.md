@@ -156,8 +156,9 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
       https://app.notion.com/p/4333ebab867e8179811bc5b32292225b. Dubbel kaartje
       https://app.notion.com/p/4333ebab867e81bba811cb546aab5f00 → op Vervallen.
    6. De grote klus: alle classes kloppend maken, level 1-60. Kaartje:
-      https://app.notion.com/p/4283ebab867e81c0b4b8c8eb954bb02f. Vandaag één class als begin: de class met de meeste open
-      gaten (docs/forever/DEKKING_GATEN.md); meld Sparring welke en waarom. Ook hier de releasepoort.
+      https://app.notion.com/p/4283ebab867e81c0b4b8c8eb954bb02f. 🔴 Begin met de **Hunter**, daarna de **Rogue** (Rob via
+      Sparring, letterlijk: *"Giet bij 6, maar met de Hunter en daarna de Rogue."*; "Giet" = goed). De class kiezen op de
+      meeste open gaten VERVALT. Ook hier de releasepoort.
    ForeverWelcomeBack.lua blijft NIET aanraken. Laatste commits vandaag: 64be398 (blok K), 85a03d7 (FAQ-tab).
    ⏭️ **VOOR DE OPVOLGER (Sparring 12-12, letterlijk doorgestuurd):**
    1. ✅ AF (zie Blok K hierboven). **Blok K**, Robs letterlijke antwoorden: K1 *"Alleen actieve layout (Aanbevolen)"*, K2 *"Nee, laten staan
