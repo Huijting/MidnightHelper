@@ -34,6 +34,10 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
       Advies B: RecordTrainer (ForeverWeapons.lua r.987-1013) ook GetTrainerServiceCost laten opslaan + tonen in
       `/mh weapons check`, dan meet Rob de prijs bij een wapenmeester. ForeverWeapons.lua r.287-288 noemt de prijs ten
       onrechte "DB2 GEMETEN". Zonder meting uit het spel: prijs NIET als feit in de tekst.
+   1b. **Klein (Sparring 12-12, Rob testte de aspect-knop: werkt; na Cheetah biedt hij Hawk, na Monkey Monkey):** de
+      tooltip zegt "Why Aspect of the Hawk: it is the one you cast last" terwijl Rob als laatste Cheetah castte (MH sloeg
+      Cheetah over, `neverPick` in ForeverBuffs hunterAspect). Fix: is er een neverPick-aspect later gecast, zeg dan "the
+      last fighting aspect you cast" (of zeg dat altijd); zelfde voor `/mh buffs` "[cast last]". Alle talen, TESTLIJST.
    2. **Druid** (zelfde aanpak als Shaman hieronder). Hall of Thanes-zin is al goed. 3. **Priest** (Power Infusion pas
       NA de tuning van 16 dec, eerst DB2 meten).
 
