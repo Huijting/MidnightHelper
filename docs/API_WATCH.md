@@ -14897,3 +14897,176 @@ Elke regel: `- [JJJJ-MM-DD]` + emoji + vette kop, met de code-toetsing erin
     in-game-test van `/mh block check` op Robs EU-client (`docs/TESTLIJST.md`), en de Forever-hotfixes van **10 dec**
     — met name de Elite-herclassificatie in Blackrock Spire en de raid-tuning van Barrow Deeps/Hyjal Summit — tegen
     wat de Forever-gidsen beweren (`docs/CONTENT_WATCH.md`).
+- [2026-12-12] 🟢 **Nul [MOET GEFIKST] op de API-as. Wél een NIEUWE retail-build (12.1.7 **71423**) met drie echte
+  UI-source-wijzigingen — alle drie raken ons niet of zijn al afgedekt — en twee dingen die een mens moeten hebben:
+  een forumpost van 11 dec die beweert dat een Forever-macro alleen op actiebalk 1 werkt (MH levert macro's van
+  precies die vorm én zet acties op bar 7/8), en de Forever-hotfix van 11 dec die ELKE 30-minuten-stat-elixir naar
+  1 uur tilt, waardoor 39 `dur`-waarden in `Modules/ForeverReadyBoardData.lua` verouderd zijn (GEMETEN: geen code
+  leest dat veld, dus niets breekt zichtbaar).**
+  ⚠️ Methodenoot. GEMETEN vóór het schrijven: `git status --short` **leeg**, `HEAD` = `main` = `origin/main` =
+  **`e9c82cd8`** *"Nachtcontrole 2026-12-12: C1 0 nakijken, C2 3 nakijken (ForeverRaidGuideData map-ids), snapshot repo
+  loopt achter"*, `docs/API_WATCH.md` op **14899** regels met **0** `[2026-12-12]`-koppen en **1** `[2026-12-11]`-kop —
+  ik overschrijf dus niemand. ⚠️ De sessie startte met een **detached HEAD**; na `git checkout main` + `git fetch` +
+  `git pull --rebase origin main` staan `HEAD`, `main` en `origin/main` gelijk. Egress opnieuw GEMETEN met curl in deze
+  sessie: `wago.tools`, `warcraft.wiki.gg`, `us.forums.blizzard.com` én `worldofwarcraft.blizzard.com` geven alle vier
+  **HTTP 403** (`connect_rejected`), dus alles buiten git liep via Exa **mét** cache-buster
+  (`?nocache=20261212a` … `k`). Discourse-JSON (`/c/…/35.json`, `?order=created`, `/l/latest.json`, `/t/<id>.json`) in
+  plaats van de HTML; de Blizzard-UI-code eerstehands uit een eigen `--filter=blob:none`-kloon van
+  `Gethe/wow-ui-source`.
+  🔴 Positieve controle in dezelfde run, dezelfde scope, dezelfde vlaggen (`--include=*.lua` + `*.xml`, zonder
+  `.git`/`docs`/`tools`/`dist`): `issecretvalue` → **320** regels / **643** losse treffers in **132** bestanden,
+  `CreateFrame` → **1306** in 234, `InCombatLockdown` → **307** in 99, `C_Container` → **52** in 18,
+  `GetContainerNumSlots` → **41** in 14, `Hunter` → **418** in 95; en als tegenproef `SetSortBagsRightToLeft` → **0**.
+  Mijn nul-resultaten hieronder komen dus van patronen die in dezelfde run bewézen iets vinden. 📌 **CORRECTIE op mijn
+  eigen regel van gisteren:** ik schreef daar `issecretvalue` → *"631 treffers in 127 bestanden"*. Met `grep -rn`
+  (regels) is het **320** en met `grep -ro` (losse treffers) **643**, in **132** bestanden. Het getal 631 was dus een
+  treffer-telling, geen regel-telling, en het bestandsaantal is sindsdien gegroeid; de conclusie (ruim afgedekt) blijft.
+  - 🏗️ **NIEUWE retail-client-build: 12.1.7 (71423).** GEMETEN eerstehands op `wago.tools/builds?nocache=20261212a`:
+    retail **12.1.7 (71423)**, `wow`, gedetecteerd **12 dec 00:55:02** — nieuwer dan de **71401** (10 dec 02:17:02) die
+    mijn regel van gisteren noemde, dus dit is geen cache-artefact. PTR **12.2.0 (71371)**, `wowxptr`, onveranderd
+    **10 dec 02:51:04**. Forever **1.60.1 (71346)**, `wowf`, onveranderd **9 dec 00:58:07**.
+    ➡️ Omdat er **geen** nieuwe `wowf`-build is, is de DB2-vergelijking voor het wapenadvies (`SkillRaceClassInfo`,
+    `SpellLevels`, `SpellEquippedItems`, `ChrClasses`, `SpellShapeshiftForm`, `ItemDamageTwoHand`/`OneHand`) vandaag
+    terecht **niet gedaan**, niet overgeslagen.
+  - 🧱 **UI-source: één nieuwe commit, op de live-tak, met drie echte wijzigingen.** GEMETEN in de eigen kloon:
+    `refs/heads/live` staat nu op **`ff5f9e75`** *"12.1.7 (71423)"* (**12 dec 01:01:14 UTC**), was `80b603e1`
+    *"12.1.7 (71401)"*. `refs/heads/ptr2` onveranderd **`d5933a2b`** *"12.2.0 (71371)"*, `refs/heads/forever`
+    onveranderd **`733304dd`** *"1.60.1 (71346)"*, `forever_ptr` onveranderd **`2883784e`**. De diff
+    `80b603e1..ff5f9e75` raakt **4** bestanden (43 toegevoegde, 16 verwijderde regels), waarvan één `version.txt`:
+    - 🆕 **`ItemButtonMixin:IsExtended()` is nieuw** in `Interface/AddOns/Blizzard_ItemButton/Shared/ItemButtonTemplate.lua`.
+      Letterlijk, inclusief het commentaar: *"Base implementation to indicate if this item button is unlocked by
+      attaching an authenticator to the account."*, en de basis geeft `false` terug. **[RAAKT ONS NIET]** — GEMETEN
+      **0** treffers op `IsExtended`, **0** op `ItemButtonMixin` en **0** op `ItemButtonTemplate` in de hele addon. MH
+      maakt geen eigen item-buttons van dat template; de methode is bovendien toegevoegd, niet veranderd, dus er is
+      niets om naar te migreren.
+    - 🎒 **`ContainerFrame.lua` (Mainline) is op twee plekken aangepast rond diezelfde "extended" slots:** `SortItems`
+      vergelijkt nu eerst `item1:IsExtended()` tegen `item2:IsExtended()` (*"extended slots should come after
+      non-extended slots"*), en `FindTargetExtendedItemButton` stopt niet langer vroegtijdig als
+      `ContainerFrameSettingsManager:IsUsingCombinedBags()` waar is. **[AL AFGEDEKT]** — MH roept geen van die twee
+      functies aan (GEMETEN **0** treffers op `ContainerFrameSettingsManager` en **0** op `IsUsingCombinedBags`), maar
+      loopt wél door dezelfde knoppenlijst: `Modules/BagUpgrade.lua:64` controleert
+      `type(frame.EnumerateValidItems) ~= "function"` en zet elke knop door `pcall(styleButton, button)`
+      (`BagUpgrade.lua:67-69`); `Modules/ForeverDisenchant.lua:204` doet `if not (frame and frame.EnumerateValidItems)`
+      en haalt de iteminfo met `pcall(C_Container.GetContainerItemInfo, …)` (`ForeverDisenchant.lua:209-216`). Een extra
+      authenticator-slot in die lijst is dus hoogstens één knop méér om te beoordelen, en een fout erop wordt
+      opgevangen. ⚠️ **AFGELEID, niet gemeten:** of zo'n slot op Robs account bestaat kan ik hier niet zien; dat is een
+      in-game-vraag.
+    - 🌐 **`Blizzard_SettingsDefinitions_Shared/Languages.lua`:** de taal-dropdown bewaart zijn atlas-callback nu in
+      `self.languageSelectionFunc` en zet hem terug via een nieuwe `BaseLanguageDropdownControlMixin:RestoreLanguageSelectionText()`,
+      aangeroepen uit `InitDropdown` en uit `OnEvent` bij `SETTINGS_HEADER_TEXT_UPDATE`. Letterlijk het nieuwe
+      commentaar: *"InitDropdown and SETTINGS_HEADER_TEXT_UPDATE reset the selection text to getSelectionTextFunc (nil
+      here), dropping the atlas callback."* **[RAAKT ONS NIET]** — GEMETEN **0** treffers op `SettingsLanguage`,
+      `textLocale`, `audioLocale`, `SETTINGS_HEADER_TEXT_UPDATE`, `SetSelectionText` en `UpdateToMenuSelections`.
+      📌 Terzijde: dat `SETTINGS_HEADER_TEXT_UPDATE` een dropdown-callback kan wissen, is wel iets om te onthouden
+      voor MH's eigen instellingenpagina; MH registreert dat event nu niet.
+  - 📚 **Wiki: geen nieuwe delta en geen nieuwe blue post, op geen van de drie pagina's.** GEMETEN mét cache-buster.
+    `Patch_12.1.7/API_changes` is onveranderd: twee blue-postsecties (**2026-11-12**, PTR Changes 5, en **2026-11-18**,
+    PTR Changes 6) en *Consolidated changes* nog steeds `12.1.5 (70448) → 12.1.7 (71263) Dec 2 2026`.
+    `Patch_12.2.0/API_changes` is óók onveranderd: blue posts **2026-12-03** (PTR Changes 1, build 71269) en
+    **2026-12-08** (PTR Changes 2, build 71330), consolidated `12.1.7 (71263) → 12.2.0 (71330) Dec 7 2026`. Voor de
+    nieuwe builds **71423**, **71401** en **71371** is er dus nog **geen** wiki-delta; wat ik hierboven over 71423 meld
+    komt daarom uit de UI-source zelf, niet uit de wiki. `Patch_12.2.5/API_changes` geeft nog steeds **404**
+    (`CRAWL_NOT_FOUND`) — daar is niets te lezen, niet "niets gevonden".
+  - 💬 **UI-and-Macro: twee nieuwe draden op 11 dec, de eerste activiteit in twee dagen — en één ervan gaat ons aan.**
+    GEMETEN op twee onafhankelijke sorteringen van dezelfde categorie-JSON (`?order=created` en `/l/latest.json`).
+    - 🔴 **`2447369` *"Macro Problem-WoW Forever"* (11 dec 18:44:51 UTC, 1 post, 11 views, GEEN blue reply).** De
+      poster citeert zijn macro letterlijk — `#showtooltip` / `/cancelform` /
+      `/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Abolish Poison; [@mouseover,help,nodead][help,nodead][@player] Remove Curse`
+      — en schrijft: *"It works on Action bar 1 but doesnt work anywhere on other action bars, no matter what keybind."*
+      **Dit raakt MH als het waar is.** GEMETEN: MH levert macro's van precies deze vorm — `Modules/ForeverMacros.lua:833`
+      en `:834` hebben `#showtooltip` + `/cancelform` + een `/cast [mod:shift,…]; […]`-regel, `:500` en `:820` ook een
+      `/cancelform`-macro; en MH zet acties zelf op andere balken dan 1 (`Modules/ApplyLayout.lua:912`: *"anything we
+      cannot recreate is MOVED to bars 7 and 8"*, plus 25 echte `PlaceAction(`-aanroepen (34 treffers in totaal) en `Modules/BarEightKeys.lua:319`).
+      ⚠️ **Maar het is GEEN API-wijziging en het is NIET gemeten:** één spelerspost, geen reproductie, geen
+      Blizzard-reactie, en Forever-macroklachten op dit forum zijn vaak gebruikersfouten. Ik verzin hier **geen**
+      oorzaak en **geen** migratie. ➡️ **Wat een mens moet doen:** in-game toetsen of een MH-Forever-macro op balk 2+
+      wél vuurt (hoort in `docs/TESTLIJST.md`, niet in de code). Blijkt het echt, dan raakt het `ForeverMacros.lua` en
+      `ApplyLayout.lua`'s bar-7/8-uitwijk en wordt het pas dan een [MOET GEFIKST].
+    - **`2446966` *"Double-click keybind?"* (11 dec 11:40:20 UTC, 1 post).** Vraagt of dubbelklik als keybind kan.
+      **[RAAKT ONS NIET]** — geen API-bewering, geen naam om te greppen.
+    - 📌 **Nog steeds geen blue post over de GUID-obfuscatie, tien dagen na de 12.1.7-landing.** GEMETEN:
+      `2436176` (*"Retail - 12.1.7 - NPCtime addon broken"*) staat onveranderd op **17** posts, laatste post nog steeds
+      **9 dec 19:37:33 UTC**; de draad is niet gebumpt en staat in de `latest`-sortering onder de twee nieuwe van 11 dec.
+  - 📰 **Retail-hotfixes: NIEUWE sectie *December 11, 2026* — en nul addon-/API-regels.** GEMETEN eerstehands mét
+    cache-buster op `worldofwarcraft.blizzard.com/en-us/news/24315749`: de titel van het artikel is nu *"Hotfixes:
+    December 11, 2026"* (gisteren nog *December 9*). De 11-decembersectie bestaat volledig uit Talebound-tuning
+    (Powers/Glass Cannon, Darkhaven, Greenthistle Wood, Ylska, Granny, Mobog, Greywake's Expedition, Zzyg'th, Chathoa,
+    Grove of the Night Court, Maernok, Tilywth) en heeft **géén** kop *User Interface and Accessibility*.
+    🔴 Positieve controle op dezelfde pagina in dezelfde run: de **8-dec**- en **4-dec**-secties in datzelfde artikel
+    hébben die kop wél (8 dec: *"Fixed a visual issue … Multisampling Anti-Aliasing and DirectX 11"*; 4 dec: *"Fixed an
+    issue that could cause the loss of macros, UI settings, or keybinds"*). Ik zie die koppen dus wanneer ze er staan;
+    op 11 dec staan ze er niet. ➡️ De Talebound-tuning is **inhoudelijk** en hoort in `docs/CONTENT_WATCH.md`, niet hier.
+  - 🌙 **Forever:** één nieuw item, en het heeft gevolgen voor data in de repo.
+    - 🏗️ **Geen nieuwe `wowf`-build en geen nieuwe `forever`-commit** (zie hierboven: 71346 van 9 dec, `733304dd`).
+    - 🔴 **NIEUWE Forever-hotfixsectie van 11 december (thread `2403040`, post 1) — nul addon-/API-regels, maar één
+      inhoudelijke wijziging die 39 `dur`-waarden in MH's data verouderd maakt.** GEMETEN eerstehands mét cache-buster.
+      De koppen van de 11-decembersectie zijn *Classes*, *Dungeons and Raids*, *Enemies*, *Professions* en *Rewards* —
+      geen *User Interface*, geen *Addons*. Wat ons aangaat:
+      - 🧪 **[MOET EEN MENS HEBBEN, niet mijn as] Alchemy-duur.** Letterlijk: *"All stat-increase Elixirs with a
+        30-minute duration have had their duration increased to 1 hour."* en *"Winterfall Firewater and Distilled
+        Firewater now last 30 minutes (was 20 minutes)."* GEMETEN in de code: `Modules/ForeverReadyBoardData.lua` heeft
+        **37** regels `kind = "elixir", dur = 1800` en **2** regels `kind = "elixir", dur = 1200` (op **67** elixirs in
+        totaal; verder 28× `dur = 3600` en 8× `dur = 7200`). De twee van 1200 zijn precies de twee die Blizzard bij naam
+        noemt: **Winterfall Firewater** op `ForeverReadyBoardData.lua:52` en **Distilled Firewater** op `:53` — die
+        moeten `1800` worden. Welke van de 37 elixirs van 1800 "stat-increase" zijn en dus naar `3600` gaan, is een
+        inhoudelijke beoordeling en niet aan mij.
+        🟢 **Niets breekt zichtbaar: GEMETEN dat geen code dat veld leest.** `grep '\.dur'` in de vier bestanden die
+        `ns.FOREVER_CONSUMABLES` gebruiken (`Modules/KeyBlock.lua`, `Modules/ForeverReadyBoard.lua`,
+        `Modules/ForeverHowToPlay.lua`, `Modules/ForeverBlock_Warlock.lua`) geeft **0** treffers, terwijl `.lvl` in de
+        eerste drie en `.aura` in `ForeverReadyBoard.lua` (**9**×) in dezelfde run wél raken. De consumenten lezen
+        `e.item`, `e.aura` en `e.lvl`. `dur` is dus documentatie- en ordeningsdata — maar de eigen kop van dat bestand
+        zegt *"Order inside a list = best first by RequiredLevel, strength, duration"*, dus een mens moet beslissen of
+        de volgorde mee verandert. ➡️ Hoort in `docs/CONTENT_WATCH.md`; ik raak het niet aan.
+      - 🔮 **Enchanting: [RAAKT ONS NIET].** Letterlijk: *"Disenchanting crafted raid items no longer grants a Malleable
+        Essence of Nature."* GEMETEN **0** treffers op `Malleable Essence of Nature`, **0** op `Malleable Essence` en
+        **0** op `Essence of Nature` in de hele addon. `Modules/ForeverDisenchantData.lua` is ilvl/kwaliteit-brackets
+        (`ItemDisenchantLoot`) en noemt geen materialen, dus MH beweert niets wat hierdoor onwaar wordt.
+      - 🌿 **Alchemy-reagentia: [RAAKT ONS NIET].** De sectie verlaagt 26 recepten (bv. *"Flask of the Titans now
+        requires 20 Gromsblood (was 30) and 6 Stonescale Oil (was 10)"*). GEMETEN: MH noemt nergens recept-aantallen —
+        `Gromsblood` en `Dreamfoil` komen alleen voor in `Modules/ForeverNodeSkillData.lua` (als herb-node-skillniveau,
+        `:59`, `:67`, `:73`, `:75`) en in `Modules/ForeverReagentSourceData.lua` (`:76`, `:77`, als bronletter `H`), en
+        `Stonescale Oil` geeft **0** treffers.
+      - 🎁 **Rewards / *Damaged Undermine Supply Crate*: [RAAKT ONS NIET].** GEMETEN **0** treffers op
+        `Undermine Supply Crate`, `Dark Rune`, `Death Lotus`, `Stonescale Eel`, `Devilsaur Leather` en
+        `Raw Winter Squid`. `Huge Emerald` heeft **1** treffer (`Modules/ForeverReagentSourceData.lua:109`, bronletter
+        `M`), maar MH zegt daar alleen waar het vandaan komt, niet dat de crate het geeft.
+      - 🛡️ **Classes (absorb-rangen): [RAAKT ONS NIET].** De sectie verhoogt *base points* van Ice Barrier, Mana
+        Shield, Fire/Frost Ward (Mage), Power Word: Shield (Priest) en Drain Life (Warlock) per rang. GEMETEN: MH noemt
+        die spells vaak (Ice Barrier 26×, Mana Shield 19×, Power Word: Shield 54×, Drain Life 35×, Fire Ward 15×, Frost
+        Ward 15×), maar de getallen op die regels zijn **spell-id's, levels en trainerkosten** (`Modules/ForeverTrainerData.lua`,
+        bv. `:467` `{ l = 46, id = 13031, c = 20000, n = "Ice Barrier" }`) en geen absorb-bedragen. MH beweert nergens
+        hoeveel schade zo'n schild opvangt, dus er is niets om te corrigeren.
+    - ⚔️ **Wapenadvies: niets dat het register raakt.** Gelezen: de 11-decembersectie van *WoW: Forever Hotfixes*
+      (`t/2403040`, post 1), de UI-and-Macro-categorie op twee sorteringen, de wago-buildlijst, de `forever`- en
+      `forever_ptr`-takken van `Gethe/wow-ui-source` en beide API-changes-wikipagina's. GEMETEN met de volledige
+      trefwoordenlijst onderaan `docs/forever/WAPENADVIES_FEITEN.md` (53 termen, als bestand aan `grep -i -F -f`
+      gegeven) tegen de 11-decregels: **drie** termen raken, en **alle drie zijn vals alarm** — `shield` (2×) raakt
+      *"**Mana Shield** base points…"* en *"**Power Word: Shield** base points…"*, twee absorb-spells en geen
+      off-hand-schild; `Rage` (1×) raakt *"**Mighty Rage** Potion"*, een consumable en niet de Warrior-resource;
+      `imbue` (5×) raakt *"**Imbued** Vial"*, een alchemie-flesje en geen wapen-imbue. Nul treffers op weapon, wand,
+      staff, dagger, two-hand, dual wield, polearm, ammo, arrows, quiver, poison, Rockbiter, Flametongue, Frostbrand,
+      Windfury, Seal, Holy Shield, Hack and Slash, Wand Specialization, Shank, Mutilate, Backstab, Ambush,
+      Stormstrike, Raptor Strike, Mongoose Bite, Strider Kick, Careful Aim, Life Tap, Firestone, Spellstone,
+      spell power, spell damage, attack power, weapon skill en weapon master. Positieve controle op dezelfde tekst in
+      dezelfde run: `Elixir` **17**, `Mage` **8**, `damage` **6**, `Alchemy` **2**, `Priest` **1**, `Warlock` **1**,
+      `Hyjal Summit` **1**. Er gaat dus **geen** regel naar de sparring-chat.
+  - 🧰 **SimC-addon: geen nieuwe release sinds `12.1.7-01`.** GEMETEN eerstehands op de releasepagina mét cache-buster
+    (`github.com/simulationcraft/simc-addon/releases?nocache=20261212b`): bovenaan staat nog steeds `12.1.7-01`,
+    *"07 Dec 22:50"*, commit `52b37fe`, met als enige regel *"Update version for 12.1.7 to avoid out-of-date warning"*.
+    Die release is vijf dagen oud en is op [2026-12-08] al getoetst (TOC-bump, geen formaatwijziging), dus er is vandaag
+    niets nieuws te toetsen aan `ItemString` en `ns.BuildSimcProfile` in `Modules/SimcExport.lua`.
+  - ⏳ **Nog open uit eerdere runs.** **Nieuw open vandaag:** (a) de in-game-test of een MH-Forever-macro op actiebalk
+    2 of hoger vuurt (naar aanleiding van forumdraad `2447369`); (b) de 39 verouderde `dur`-waarden in
+    `Modules/ForeverReadyBoardData.lua` (inhoudelijk, voor `docs/CONTENT_WATCH.md`); (c) of er op Robs account een
+    "extended" (authenticator-)bagslot bestaat, want dat kan ik van buitenaf niet meten. **Vandaag gesloten:** niets.
+    De overige punten zijn **ongewijzigd en vandaag NIET opnieuw gemeten** en staan onveranderd in mijn regels van
+    [2026-12-04] t/m [2026-12-11]: de schermvullende `DragUnderlay` van `Blizzard_MultiSelect` tegenover MH's
+    versleepbare balken; het `ConvertValue`-mechanisme in Edit Mode tegenover MH's layout-snapshots; de reikwijdte van
+    "TOC metadata capped at 16 KiB" en de 300-addon-grens; de `issecretvalue`-guard op de vier `CharKey`-plekken met
+    `UnitFullName("player")`; de `:SetTexCoord(`/`:SetRotation(`-tellingen; `github.com/Stanzilla/WoWUIBugs/issues` als
+    bron; het redactietijdstip van Forever-hotfixsecties (revisie-API 403, dus "nieuw sinds gisteren" blijft AFGELEID
+    uit mijn eigen logboek); en de in-game-test van `/mh block check`.
+  - 🔧 **Repo-staat: alleen `docs/API_WATCH.md` aangeraakt.** `docs/NEXT_SESSION.md` heb ik bewust **niet** bijgewerkt:
+    mijn opdracht verbiedt elk ander bestand dan dit. ⚠️ Drie dingen horen elders en moeten door een mens: de twee
+    nieuw-open punten (a) en (b) hierboven, en de Talebound-tuning van 11 dec tegen wat MH over Talebound beweert
+    (`docs/CONTENT_WATCH.md`).
