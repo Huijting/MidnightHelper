@@ -74,8 +74,16 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    - VERWORPEN: Shank/Venom-macro (Mutilate vraagt Venom, TraitEdge 136775); Ghostly Strike (tekst r.337/830 legt het al
      uit); Aggression-volgorde (tuning alleen %, gidsen na 7 dec zelfde plek); Bear Form threat (+115%, ongewijzigd);
      Chain Lightning mana (2,2× Lightning Bolt). Hemorrhage 40% klopte al (B1).
-   🔄 **Releasepoort-ronde loopt**: lijst `docs/forever/RELEASEPOORT_ZINNEN_2026-12-12.md` (27 zinnen: tuning, Hunter, Rogue,
-   Druid), 2 delen × A (mh-research-a) + B (mh-research), rapporten `RELEASEPOORT_{A,B}{1,2}_2026-12-12.md`.
+   ✅ **Releasepoort-ronde gedaan, POORT DICHT** voor de Engelse class-zinnen van 12 dec: lijst
+   `docs/forever/RELEASEPOORT_ZINNEN_2026-12-12.md` (27 zinnen: tuning, Hunter, Rogue, Druid), 2 delen × A (mh-research-a) +
+   B (mh-research), rapporten `RELEASEPOORT_{A,B}{1,2}_2026-12-12.md`. FOUT: 0 in alle vier. Twijfels gewogen:
+   - A1 zin 2 Boot Knife "can" → klopt (rank-curve 83008 20-100%, Rogue-A1). A1 zin 7 Call of Thunder "from 20" → B1 mat
+     de Forever-TraitCond (30 klopt; A keek in de Classic Talent-tabel). A1 zin 27 Lacerate 25 → class_check TraitCond.
+   - A2 (beurtengrens): 15 en 22 niet nagekeken door A (wel door B2: OK). Twijfels 13/18/25 waren eerder vandaag GEMETEN.
+   - B2 zin 16: groepen bewust (Discolored geeft 75% terug als schade). ⏭️ Open: mpot mist de rejuvenation-drankjes;
+     Discolored op netto heal (25%) rekenen i.p.v. als groep 2. B2 zin 26: een steen op het wapen blokkeert het
+     gif-aanbod ("something is on it already"), al vóór vandaag; FWIW_POISONS_B zegt dat beide samen kunnen → TESTLIJST.
+   Niet in de poort: de vertalingen zelf (alleen lint-markup + de vertaler die namen in het bestand/DB2 opzocht).
 
 🧱 **BOUWCHAT 12-12 (4): klussen 1, 2, 3 en 6** (Rob via Sparring, letterlijk: *"Begin maar met 1, 2, 3 en 6."*). Geen
    release. Rob test vandaag niet.
