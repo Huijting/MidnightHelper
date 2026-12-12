@@ -19,6 +19,16 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 🧱 **BOUWCHAT 12-12 (4): klussen 1, 2, 3 en 6** (Rob via Sparring, letterlijk: *"Begin maar met 1, 2, 3 en 6."*). Geen
    release. Rob test vandaag niet.
+   ✅ **Klus 1 Omnium Folio-rune (DELVE_CHEST_FLOODED_HINT/_INSIDE/ALL_SKIPPED_FLOODED): KLOPT, niets veranderd.**
+   Ronde A (mh-research-a) en ronde B (mh-research), onafhankelijk, allebei: geen hotfix (2-11 dec, GEMETEN, Blizzard
+   24315749 + forum 2437078) noemt Ice Wall, Flooded Chamber, Hexmask of de delve. 7 dec = rune proc't vaker (Lingering-
+   doelen, RPPM-telfout); 8 dec = Critical Mass trekt geen doel meer in combat, DPS krijgt evenveel procs; 4 dec = runes
+   kiezen geen out-of-combat doel meer ALS het hoofddoel immuun wordt. Namen GEMETEN (12.1.7.71423): 1279599 Rune of
+   Unleashed Fire (subtitel Core Rune), 1308804 Fiery Hexmask Familiar, npc 270937 Ice Wall. "Frost does nothing" =
+   GEMETEN door Rob 23 okt (Frost Mage, combat log; archief "ijsmuur Flooded Chamber"). Open (AFGELEID, niet gemeten): of de
+   4 dec-fix de muur als doel uitsluit; B ziet geen reden (wie de muur target, heeft hem als hoofddoel). Geen speler-
+   melding na 4 dec gevonden, niet "werkt" en niet "stuk". → één test in het spel (TESTLIJST "12 dec (ijsmuur)").
+   Bewust NIET veranderd: "Core Rune Rune of …" (A: dubbel "Rune"; leest raar maar is niet fout; 8 talen voor cosmetica).
    ✅ **Klus 3 "I have 30 minutes" vinkt zelf af** (ForeverTime.lua). Terwijl het venster open staat: QUEST_LOG_UPDATE,
    QUEST_TURNED_IN, QUEST_REMOVED (pcall) en PLAYER_UPDATE_RESTING → na 0,3 s `Fill(true)` = zelfde plan, per stap
    `StepState`: target "done" als IsComplete (en nog in log) of IsQuestFlaggedCompleted; turnin "done" als

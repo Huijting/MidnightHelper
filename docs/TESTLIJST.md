@@ -35,6 +35,15 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 12 dec (ijsmuur Flooded Chamber, na de hotfix van 7 dec) — MIDNIGHT (geen code veranderd)
+
+Onze tip zegt: alleen vuur smelt de ijsmuur, ook de Omnium Folio-rune Rune of Unleashed Fire. Twee onderzoeksrondes
+vonden geen hotfix die dat verandert. Eén keer in het spel kijken is het enige echte bewijs.
+
+- [ ] Labyrinth of Kindo'jan, kist in de Flooded Chamber. Kies in je Omnium Folio de Core Rune **Rune of Unleashed
+      Fire**. Duik in de ingang onder water. Target de **Ice Wall** en val aan met iets dat GEEN vuur is. Wacht tot de
+      rune afgaat. Valt de muur? Dan klopt de tip nog. Blijft hij staan, ook na een minuut? Meld het: dan past de tip niet meer.
+
 ## 12 dec ("I have 30 minutes" vinkt zelf af) — FOREVER (`/reload` is genoeg)
 
 Rob, 11 dec: *"wanneer ik dingen inlever of doe onderweg terwijl ik hem open heb staan, dan wordt hij niet afgevinkt."*
