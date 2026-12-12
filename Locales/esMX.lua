@@ -18,6 +18,12 @@ if not es then
 end
 
 for k, v in pairs({
+	-- 12 Dec 2026: Rogue macro texts. esMX names (Forever DB2 1.60.1.71346, esMX): Flash Powder 5140 = Pólvora cegadora,
+	-- Blinding Powder 5530 = Partículas cegadoras (esES uses "Partículas cegadoras" for Flash Powder!), Vanish 1856 =
+	-- Esfumarse, Sprint 2983 = Sprint, Blind 2094 = Ceguera, Evasion 5277 = Evasión, Preparation 14185 = Preparación.
+	FMAC_C_ROGUE_BLIND = "Ceguera sobre el enemigo bajo tu ratón; si no, tu foco; si no, tu objetivo, sin cambiar de objetivo. Ceguera gasta unas Partículas cegadoras.",
+	FMAC_C_ROGUE_VANISH = "Esfumarse y Sprint con una sola pulsación: desapareces y corres. Esfumarse gasta una Pólvora cegadora.",
+	FMAC_S_ROGUE_PREPARATION = "Emergencia: Evasión (Shift: Esfumarse) y Sprint; luego Preparación los reinicia, todo en una pulsación. Esfumarse gasta una Pólvora cegadora.",
 	-- 3 Dec 2026: Talebound explained (GameNews.lua). esMX client names (wago DB2 12.1.7.71263, esMX): Relatos (GS 54832),
 	-- the button (GS 60417), Ocultista/Destripador/Inquisidor (GS 60414), Amparo Umbrío, Estelagris, Páramo de la Corte de
 	-- la Noche, Tumbapluma (AreaTable), Heroico (Difficulty 238), cuervo viajero (Achievement 64416), tropa, Modo de edición.

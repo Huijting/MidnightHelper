@@ -64,7 +64,18 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    Stealth toe, het blok toont ze alleen in Stealth (A2 T5 + A3 T3, ontwerpkeuze); Backstab/Ambush dagger niet in de
    Ghostly-macro (B2 T5); Blind/Vanish-macro noemen geen poeder (B2 T6). In het spel testen: Mutilate met dolk + zwaard
    (B3 T1: DB2 noemt geen off-hand-eis).
-   🔴 Releasepoort: de nieuwe Rogue-zinnen hebben nog geen eigen controleronde gehad.
+   ✅ **Derde check** (Sparring 12-12, vaste ja controleronde: "Wat bevestigd is, bouw je meteen … Wat niet bevestigd is,
+   valt af"). Rapporten `docs/forever/ROGUE_DERDE_CHECK_2026-12-12.md` en `KLUS2_DERDE_CHECK_2026-12-12.md`.
+   - BEVESTIGD + gebouwd: Crippling Poison in FWIW_POISONS_B (+ _K) "(20) … 50% slower for 12 seconds (30% chance)";
+     Blind-macro "Blind costs a Blinding Powder", Preparation-macro "Vanish costs a Flash Powder" (SpellReagents 2094→5530,
+     1856→5140); Druid tank Lacerate "build it to 5 stacks, then keep casting it as your filler … (they last 15 seconds)".
+   - BEVESTIGD in de code (zelf GEMETEN) + gebouwd: gif-knop koos het hoogste level van ELKE soort (Crippling II 50 boven
+     Instant IV 44) → ForeverBuffs POISON_PRIO/PICK_ORDER: Instant, dan Deadly, dan de rest (ItemSparse-namen nagemeten).
+   - VERWORPEN: Shank/Venom-macro (Mutilate vraagt Venom, TraitEdge 136775); Ghostly Strike (tekst r.337/830 legt het al
+     uit); Aggression-volgorde (tuning alleen %, gidsen na 7 dec zelfde plek); Bear Form threat (+115%, ongewijzigd);
+     Chain Lightning mana (2,2× Lightning Bolt). Hemorrhage 40% klopte al (B1).
+   🔄 **Releasepoort-ronde loopt**: lijst `docs/forever/RELEASEPOORT_ZINNEN_2026-12-12.md` (27 zinnen: tuning, Hunter, Rogue,
+   Druid), 2 delen × A (mh-research-a) + B (mh-research), rapporten `RELEASEPOORT_{A,B}{1,2}_2026-12-12.md`.
 
 🧱 **BOUWCHAT 12-12 (4): klussen 1, 2, 3 en 6** (Rob via Sparring, letterlijk: *"Begin maar met 1, 2, 3 en 6."*). Geen
    release. Rob test vandaag niet.

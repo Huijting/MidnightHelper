@@ -48,6 +48,11 @@ Alleen lezen, behalve de laatste.
       Subtlety: "Hemorrhage hits harder with a dagger equipped, Ghostly Strike with one in your main hand".
 - [ ] Kies de richting Assassination. Bovenaan "How you play": de Mutilate-regel noemt "at the earliest at level 40". Heb
       je de Legacy-perk Talented, dan staat daar een lager level (40 min je Talented-rang).
+- [ ] **Gif-knop** ("buff ontbreekt", wapen zonder gif): draag Instant Poison én een Crippling of Mind-numbing Poison.
+      De knop biedt Instant Poison aan (daarna Deadly), niet de andere.
+- [ ] MH-macro's: Blind zegt "Blind costs a Blinding Powder", Preparation "Vanish costs a Flash Powder". "Wat is wat" →
+      Poisons noemt nu ook Crippling Poison (50% trager lopen, 12 seconden).
+- [ ] Druid (tank): "How you play" → Bear, regel 5: Lacerate "build it to 5 stacks, then keep casting it as your filler".
 - [ ] Test (als je een Rogue met Mutilate hebt): dolk in de main hand, zwaard in de off-hand. Werkt Mutilate? Onze
       tekst zegt van niet ("needs a dagger in each hand"). Meld wat je ziet.
 

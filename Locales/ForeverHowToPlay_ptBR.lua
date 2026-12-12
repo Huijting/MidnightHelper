@@ -479,7 +479,7 @@ Antes da luta, como conjurador: Marca do Indomado (**Shift-X**) e Espinhos (**Sh
 2. Puxe com Fogo Feérico (**5**, a partir do 18). **Puxar** = acertar um inimigo de longe, para ele vir até você.
 3. Rugido Desmoralizante (**Shift-2**) uma vez.
 4. Mordida Primeva (**3**, a partir do 40, um talento) sempre que estiver pronta.
-5. Lacerar (**2**, a partir do 25, um talento) até ter 5 acúmulos. O conselho de talentos do MH segue o felino: se você tanqueia, escolha Lacerar e Mordida Primeva você mesmo.
+5. Lacerar (**2**, a partir do 25, um talento): suba até 5 acúmulos e depois continue usando para preencher, para que os acúmulos nunca acabem (eles duram 15 segundos). O conselho de talentos do MH segue o felino: se você tanqueia, escolha Lacerar e Mordida Primeva você mesmo.
 6. Raiva sobrando: Malho (**1**) em um inimigo, Patada (**4**, a partir do 16; do grau 2 em diante o jogo a chama de Revés) em dois ou mais.
 7. Rosnar (**F**) quando um inimigo bate em outra pessoa.
 **A cada 10 níveis:**

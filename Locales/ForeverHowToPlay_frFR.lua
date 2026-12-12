@@ -481,7 +481,7 @@ Avant le combat, sous ta forme normale : Marque du fauve (**Shift-X**) et Epines
 2. Attire avec Lucioles (**5**, dès 18). **Attirer** = frapper un ennemi de loin, pour qu'il vienne vers toi.
 3. Rugissement démoralisant (**Shift-2**) une fois.
 4. Morsure primordiale (**3**, dès 40, un talent) dès qu'elle est prête.
-5. Lacérer (**2**, dès 25, un talent) jusqu'à 5 cumuls. Les conseils de talents de MH suivent le félin : si tu tankes, choisis toi-même Lacérer et Morsure primordiale.
+5. Lacérer (**2**, dès 25, un talent) : monte-le à 5 cumuls, puis continue de l'utiliser pour remplir afin que les cumuls ne s'épuisent jamais (ils durent 15 secondes). Les conseils de talents de MH suivent le félin : si tu tankes, choisis toi-même Lacérer et Morsure primordiale.
 6. Rage en trop : Mutiler (**1**) sur un seul ennemi, Balayage (**4**, dès 16) sur deux ennemis ou plus.
 7. Grondement (**F**) quand un ennemi frappe quelqu'un d'autre.
 **Tous les 10 niveaux :**

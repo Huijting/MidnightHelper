@@ -471,7 +471,7 @@ Vóór het gevecht, als caster: Mark of the Wild (**Shift-X**) en Thorns (**Shif
 2. Pull met Faerie Fire (**5**, vanaf 18). **Pullen** = één vijand van een afstand raken, zodat hij naar jou toe komt.
 3. Demoralizing Roar (**Shift-2**) één keer.
 4. Primal Bite (**3**, vanaf 40, een talent) steeds als hij klaar is.
-5. Lacerate (**2**, vanaf 25, een talent) tot hij 5 stacks heeft. Het talentadvies van MH volgt de Cat: tank je, kies Lacerate en Primal Bite dan zelf.
+5. Lacerate (**2**, vanaf 25, een talent): bouw hem op tot 5 stacks en blijf hem daarna gebruiken als vuller, zodat de stacks nooit aflopen (ze blijven 15 seconden). Het talentadvies van MH volgt de Cat: tank je, kies Lacerate en Primal Bite dan zelf.
 6. Rage over: Maul (**1**) op één vijand, Swipe (**4**, vanaf 16) op twee of meer.
 7. Growl (**F**) als een vijand iemand anders slaat.
 **Per 10 levels:**

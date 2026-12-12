@@ -438,6 +438,26 @@ local WEAPON_ITEMS = {
 
 ns.FOREVER_WEAPON_ITEMS = WEAPON_ITEMS -- the group board (ForeverReadyBoard.lua) asks "a stone/oil in your bags?" too
 
+-- 12 Dec 2026 (Rogue controleronde B2 T2, third check in the code by the bouwchat): the list above is by level, so a
+-- Crippling Poison II (50), Mind-numbing III (52) or Wound III (48) beat an Instant Poison IV (44) you also carry, while
+-- "How you play" says Instant Poison on both weapons. The pick now goes Instant, then Deadly, then the rest (Wound,
+-- Crippling, Mind-numbing: mostly PvP, FWIW_POISONS_B), each by level as before; stones and oils keep their order.
+local POISON_PRIO = { [8928] = 1, [8927] = 1, [8926] = 1, [6950] = 1, [6949] = 1, [6947] = 1, -- Instant I-VI
+	[20844] = 2, [8985] = 2, [8984] = 2, [2893] = 2, [2892] = 2 } -- Deadly I-V
+local PICK_ORDER = {}
+for i, d in ipairs(WEAPON_ITEMS) do
+	PICK_ORDER[i] = { d = d, i = i, p = d.rogue and (POISON_PRIO[d.id] or 3) or 4 }
+end
+table.sort(PICK_ORDER, function(a, b)
+	if a.p ~= b.p then
+		return a.p < b.p
+	end
+	return a.i < b.i
+end)
+for i, e in ipairs(PICK_ORDER) do
+	PICK_ORDER[i] = e.d
+end
+
 local function ItemCount(id)
 	local fn = (C_Item and C_Item.GetItemCount) or GetItemCount
 	if not fn then
@@ -559,7 +579,7 @@ local function PickWeaponItem(invSlot, isRogue, level)
 		return nil, "something is on it already"
 	end
 	local carried, fitsNot = 0, 0
-	for _, d in ipairs(WEAPON_ITEMS) do
+	for _, d in ipairs(PICK_ORDER) do
 		if ItemCount(d.id) > 0 and (isRogue or not d.rogue) then
 			carried = carried + 1
 			if level < (d.lvl or 1) then

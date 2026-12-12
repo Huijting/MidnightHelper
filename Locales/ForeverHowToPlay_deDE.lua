@@ -480,7 +480,7 @@ Vor dem Kampf, als Zauberwirker: Mal der Wildnis (**Shift-X**) und Dornen (**Shi
 2. Pullen mit Feenfeuer (**5**, ab 18). **Pullen** = einen Gegner aus der Ferne treffen, damit er zu dir kommt.
 3. Demoralisierendes Gebrüll (**Shift-2**) einmal.
 4. Urtümlicher Biss (**3**, ab 40, ein Talent), sobald er bereit ist.
-5. Aufschlitzen (**2**, ab 25, ein Talent), bis es 5-mal gestapelt ist. MHs Talentrat folgt der Katze: Wenn du tankst, wähl Aufschlitzen und Urtümlicher Biss selbst.
+5. Aufschlitzen (**2**, ab 25, ein Talent): bau es auf 5 Stapel auf und nutz es danach weiter als Füller, damit die Stapel nie auslaufen (sie halten 15 Sekunden). MHs Talentrat folgt der Katze: Wenn du tankst, wähl Aufschlitzen und Urtümlicher Biss selbst.
 6. Wut übrig: Zermalmen (**1**) auf einen Gegner, Prankenhieb (**4**, ab 16) auf zwei oder mehr.
 7. Knurren (**F**), wenn ein Gegner jemand anderen schlägt.
 **Alle 10 Stufen:**

@@ -6011,7 +6011,7 @@ ns._mhLocales.enUS = {
 	FMAC_S_ROGUE_RIPOSTE = "Riposte (only right after you parry) and Sinister Strike in one press, with auto-attack.",
 	FMAC_S_ROGUE_PREMED = "From Stealth: Premeditation (free combo points), then Garrote; hold Shift for Ambush instead.",
 	FMAC_S_ROGUE_GHOSTLY = "Ghostly Strike when it is ready, else Backstab; starts auto-attack once you are out of Stealth.",
-	FMAC_S_ROGUE_PREPARATION = "Emergency: Evasion (Shift: Vanish) and Sprint, then Preparation resets them, all in one press.",
+	FMAC_S_ROGUE_PREPARATION = "Emergency: Evasion (Shift: Vanish) and Sprint, then Preparation resets them, all in one press. Vanish costs a Flash Powder.",
 	FMAC_S_HUNTER_INTIMIDATE = "Sends your pet at your target and uses Intimidation, so the pet's next hit stuns it.",
 	FMAC_S_HUNTER_BESTIALWRATH = "Burst: pet attacks, upper trinket (slot 13) and Bestial Wrath; hold Shift to add Rapid Fire.",
 	FMAC_S_HUNTER_HAWK = "Sends your pet and a hawk (Summon Hawk) at the enemy under your mouse, else your target.",
@@ -6100,7 +6100,7 @@ ns._mhLocales.enUS = {
 	FMAC_C_ROGUE_SAP = "First press enters Stealth; the next press Saps the enemy under your mouse, else your focus, else your target.",
 	FMAC_C_ROGUE_KICK = "Kicks your focus, else the enemy under your mouse, else your target, without changing target.",
 	FMAC_C_ROGUE_PICKPOCKET = "From Stealth: Pick Pocket, then Cheap Shot (from level 26; Shift = Garrote, from 14). Out of Stealth: Sinister Strike.",
-	FMAC_C_ROGUE_BLIND = "Blinds the enemy under your mouse, else your focus, else your target, without changing target.",
+	FMAC_C_ROGUE_BLIND = "Blinds the enemy under your mouse, else your focus, else your target, without changing target. Blind costs a Blinding Powder.",
 	FMAC_C_HUNTER_FEIGN = "Stops your attack, calls your pet back and casts Feign Death, so enemies stop attacking you.",
 	FMAC_C_HUNTER_MELEEWEAVE = "Melee key: Mongoose Bite when it lights up (from level 16), and Raptor Strike on your next swing.",
 	FMAC_C_HUNTER_PETCONTROL = "Sends your pet at the enemy under your mouse, else your target; Shift = pet comes back, Ctrl = pet stays.",
@@ -6717,8 +6717,8 @@ ns._mhLocales.enUS = {
 	FWIW_AUTOATTACK_B = "Attack is the normal automatic attack with your weapon. Shoot is the wand attack of priests, mages and warlocks: 30 yards, and it keeps shooting until you stop. Auto Shot is for hunters only, with a bow, gun or crossbow, from 8 to 35 yards; it starts by itself when you use Serpent Sting or Arcane Shot.",
 	FWIW_AUTOATTACK_K = "attack, auto attack, autoattack, shoot, wand, auto shot, hunter, bow, gun, crossbow, serpent sting, arcane shot",
 	FWIW_POISONS_T = "Rogue poisons",
-	FWIW_POISONS_B = "Rogues learn Poisons with a class quest from level 20 (Alliance: Klaven's Tower, in Westfall; Horde: Hinott's Assistance). You make them yourself, with their own skill Poisons and ingredients from poison vendors. A poison on your weapon lasts 30 minutes and has charges, and each hit has a chance to work: Instant Poison 20% with 60 charges, Deadly Poison 30% with 90 charges (it stacks 5 times). Mind-numbing Poison (24) makes the enemy cast 40% slower for 10 seconds (20% chance, 75 charges), and Wound Poison (32) lowers the healing the enemy gets (30% chance, 90 charges, stacks 5 times); both are mostly for PvP. One poison per weapon. New in Forever: more charges than in Classic, and a poison can be on the same weapon as a Sharpening Stone.",
-	FWIW_POISONS_K = "poison, poisons, rogue, instant poison, deadly poison, charges, poison vendor, klaven's tower, hinott's assistance, sharpening stone, class quest",
+	FWIW_POISONS_B = "Rogues learn Poisons with a class quest from level 20 (Alliance: Klaven's Tower, in Westfall; Horde: Hinott's Assistance). You make them yourself, with their own skill Poisons and ingredients from poison vendors. A poison on your weapon lasts 30 minutes and has charges, and each hit has a chance to work: Instant Poison 20% with 60 charges, Deadly Poison 30% with 90 charges (it stacks 5 times). Crippling Poison (20) makes the enemy move 50% slower for 12 seconds (30% chance). Mind-numbing Poison (24) makes the enemy cast 40% slower for 10 seconds (20% chance, 75 charges), and Wound Poison (32) lowers the healing the enemy gets (30% chance, 90 charges, stacks 5 times); both are mostly for PvP. One poison per weapon. New in Forever: more charges than in Classic, and a poison can be on the same weapon as a Sharpening Stone.",
+	FWIW_POISONS_K = "poison, poisons, rogue, instant poison, deadly poison, crippling poison, charges, poison vendor, klaven's tower, hinott's assistance, sharpening stone, class quest",
 	-- 1 Dec 2026: 7 beginner topics (Rob via Sparring: "dat ik niet weer tegen diezelfde vragen aanloop"). Facts = only
 	-- what two independent rounds agreed on: C:\Users\RobHu\Tools\verhuizing\algemeen3-9-beide-eens-01-12.md.
 	FWIW_GROUPFIND_T = "Finding a group",

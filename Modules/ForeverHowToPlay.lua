@@ -496,7 +496,7 @@ Before the fight, as a caster: Mark of the Wild (**Shift-X**) and Thorns (**Shif
 2. Pull with Faerie Fire (**5**, from 18). **Pull** = hit one enemy from a distance so it comes to you.
 3. Demoralizing Roar (**Shift-2**) once.
 4. Primal Bite (**3**, from 40, a talent) whenever it is ready.
-5. Lacerate (**2**, from 25, a talent) until it has 5 stacks. MH's talent advice follows the cat: if you tank, pick Lacerate and Primal Bite yourself.
+5. Lacerate (**2**, from 25, a talent): build it to 5 stacks, then keep casting it as your filler so the stacks never run out (they last 15 seconds). MH's talent advice follows the cat: if you tank, pick Lacerate and Primal Bite yourself.
 6. Rage left over: Maul (**1**) on one enemy, Swipe (**4**, from 16) on two or more.
 7. Growl (**F**) when an enemy hits someone else.
 **Per 10 levels:**

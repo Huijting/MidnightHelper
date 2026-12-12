@@ -483,7 +483,7 @@ Antes del combate, como lanzador: Marca de lo salvaje (**Shift-X**) y Espinas (*
 2. Haz **pull** con Fuego feérico (**5**, desde el 18). **Pull** = golpear a un enemigo desde lejos, para que venga hacia ti.
 3. Clamor desmoralizador (**Shift-2**) una vez.
 4. Mordisco primigenio (**3**, desde el 40, un talento) cada vez que esté listo.
-5. Lacerar (**2**, desde el 25, un talento) hasta que tenga 5 acumulaciones. El consejo de talentos de MH sigue al felino: si tanqueas, elige tú mismo Lacerar y Mordisco primigenio.
+5. Lacerar (**2**, desde el 25, un talento): súbelo a 5 acumulaciones y luego sigue usándolo como relleno para que las acumulaciones nunca se agoten (duran 15 segundos). El consejo de talentos de MH sigue al felino: si tanqueas, elige tú mismo Lacerar y Mordisco primigenio.
 6. Ira de sobra: Machaque (**1**) contra un enemigo, Flagelo (**4**, desde el 16) contra dos o más.
 7. Bramido (**F**) cuando un enemigo golpea a otra persona.
 **Cada 10 niveles:**
