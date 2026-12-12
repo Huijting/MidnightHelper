@@ -414,7 +414,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_PULL_STANCE_FMT = "Pour attirer un ennemi ? %s (%s) ne marche qu'en %s (%s). Utilise-la là, puis reviens en %s (%s).",
 	FHOWTO_EARLY_HOW_FMT = "Ennemi à 20 %% de vie ou moins, ou qui s'enfuit ? %s (%s).",
 	FHOWTO_EARLY_BIGHIT_FMT = "De gros dégâts arrivent ? %s (%s).",
-	FHOWTO_EARLY_TAUNT2_FMT = "Un ennemi court vers quelqu'un d'autre et %s n'est pas prêt ? %s (%s).",
+	FHOWTO_EARLY_TAUNT2_FMT = "Un ennemi court vers quelqu'un d'autre et %s n'est pas prêt ? %s (%s), avec Sceau de fureur actif.",
 	FHOWTO_EARLY_DISPEL_FMT = "Un effet négatif sur un ami ? %s (%s) le retire.",
 	FHOWTO_EARLY_BIGHEAL_FMT = "Un soin qui doit être gros ? D'abord %s (%s) : ton prochain soin est à coup sûr un critique.",
 	FHOWTO_EARLY_VIGIL_FMT = "Tout le groupe blessé ? %s (%s) sur un joueur, puis %s sur ce même joueur.",
@@ -527,7 +527,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_SSTRIKE_TIP_FMT = "Après %s, ton prochain %s frappe plus fort : utilise-le maintenant si les horions sont prêts.",
 	FHOWTO_EARLY_MAGMA_TIP_FMT = "Contre plusieurs ennemis : plutôt %s (bloc D), si ton mana le permet.",
 	-- 30 Nov 2026 (Warlock check A+B).
-	FHOWTO_EARLY_SHARD_FMT = "Besoin d'un Fragment d'âme ? %s (%s) comme dernier coup : un ennemi tué avec ce sort en donne toujours un.",
+	FHOWTO_EARLY_SHARD_FMT = "Besoin d'un Fragment d'âme ? %s (%s) comme dernier coup : un ennemi tué avec ce sort en donne toujours un (pas les ennemis gris, trop faciles).",
 	FHOWTO_EARLY_FEAR2_FMT = "Deux ennemis ? Des DoT sur le premier, puis %s (%s) sur lui, et bats-toi contre le second. Les dégâts peuvent briser l'effet.",
 	FHOWTO_EARLY_TRANCE_FMT = "%s s'illumine ? %s (%s) : il est maintenant instantané.",
 	FHOWTO_EARLY_SBURN_FMT = "L'ennemi meurt dans les 8 secondes ? %s (%s) : tu récupères le Fragment d'âme. Avec %s 5/5 : chaque fois que le sort est prêt.",

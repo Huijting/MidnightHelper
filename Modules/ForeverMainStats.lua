@@ -10,8 +10,8 @@ local _, ns = ...
 	  - GEMETEN in client strings: Agility gives attack power to Hunter and Rogue, to Druid only in Cat Form, to Warrior only
 	    ranged; Shaman and Paladin get none from Agility.
 	  - The default is the solo leveling role the guides agree on (Retribution, Enhancement, Feral, Shadow).
-	  - Disputed: Ret Paladin (guides split Strength vs Intellect). Chosen: Strength first, flipping to Intellect once the
-	    talent that converts Intellect is known (`later`); the levels are AFGELEID, the talent check is what the hint uses.
+	  - Disputed: Ret Paladin (guides split Strength vs Intellect). Chosen (Rob, 12 Dec 2026): Strength first, Strength and
+	    Intellect the same once Champion of the Light (35) is known (`later`); the talent check is what the hint uses.
 	    Enhancement Shaman had the same flip until 11 Nov 2026; Blizzard settled it on Strength (see the SHAMAN row).
 	main    = in order; the hint weighs the first 1 and the second 0.5 (MH's own choice, AFGELEID).
 	stamTie = Stamina breaks a tie (when it is not already a main stat).
@@ -27,7 +27,9 @@ ns.FOREVER_MAIN_STATS = {
 	-- and armor, no attack power, like the Shaman); the Shaman's weights, not researched for the Paladin on their own.
 	-- stamTie off since Stamina is in `minor` (controleronde A F5: the tie sentence undersold what the tooltip does).
 	PALADIN = { main = { "STRENGTH", "INTELLECT" }, stamTie = false, lead = "dpsspell", spellW = 0.5, schools = { "HOLY" },
-		later = { talent = "Champion of the Light", main = { "INTELLECT", "STRENGTH" } },
+		-- 12 Dec 2026 (Rob via Sparring 12-12: "Wissel op 35 (Aanbevolen)"; Paladin controleronde A3 + B3): Strength first,
+		-- from Champion of the Light (35, GEMETEN) Strength and Intellect the same. Same as the Ret row below.
+		later = { talent = "Champion of the Light", main = { "STRENGTH", "INTELLECT", equal = true } },
 		minor = { AGILITY = 0.2, STAMINA = 0.3, ARMOR = 0.02 } },
 	-- 25 Nov 2026: text lead = the RANGED weapon's damage per second (Sparring's research; the second check kept Agility,
 	-- Spirit and the Careful Aim flip as they are).
@@ -107,7 +109,10 @@ local BY_TREE = {
 			minor = { ARMOR = 0.025, INTELLECT = 0.15, STRENGTH = 0.1, AGILITY = 0.1 } },
 		-- Ret: Icy Veins Int > Str, SixtySim Str first, Blizzard silent → equal.
 		-- 25 Nov 2026: lead = weapon DPS and spell damage (Holy Strike, seals and Judgement grow with spell damage).
-		[3] = { role = "melee", main = { "STRENGTH", "INTELLECT" }, stamTie = false, equal = true, lead = "dpsspell",
+		-- 12 Dec 2026 (Rob via Sparring 12-12: "Wissel op 35 (Aanbevolen)"): was `equal` from level 1, but Intellect gives Ret
+		-- no spell damage before Champion of the Light (35, GEMETEN, A3 + B3). Now Strength first, equal from 35.
+		[3] = { role = "melee", main = { "STRENGTH", "INTELLECT" }, stamTie = false, lead = "dpsspell",
+			later = { talent = "Champion of the Light", main = { "STRENGTH", "INTELLECT", equal = true } },
 			spellW = 0.5, schools = { "HOLY" }, minor = { AGILITY = 0.2, STAMINA = 0.3, ARMOR = 0.02 } }, -- 6 Dec: as the Shaman
 	},
 	PRIEST = {

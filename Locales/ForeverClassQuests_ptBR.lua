@@ -405,7 +405,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_PULL_STANCE_FMT = "Vai puxar um inimigo? %s (%s) só funciona na %s (%s). Use lá, depois volte para a %s (%s).",
 	FHOWTO_EARLY_HOW_FMT = "Inimigo com 20%% de vida ou menos, ou fugindo? %s (%s).",
 	FHOWTO_EARLY_BIGHIT_FMT = "Muito dano chegando? %s (%s).",
-	FHOWTO_EARLY_TAUNT2_FMT = "Um inimigo corre para outra pessoa e %s não está pronto? %s (%s).",
+	FHOWTO_EARLY_TAUNT2_FMT = "Um inimigo corre para outra pessoa e %s não está pronto? %s (%s), com Selo da Fúria ligado.",
 	FHOWTO_EARLY_DISPEL_FMT = "Um efeito ruim num amigo? %s (%s) remove.",
 	FHOWTO_EARLY_BIGHEAL_FMT = "Uma cura que precisa ser grande? Primeiro %s (%s): sua próxima cura com certeza é crítica.",
 	FHOWTO_EARLY_VIGIL_FMT = "O grupo inteiro ferido? %s (%s) em um jogador, depois %s nesse mesmo jogador.",
@@ -518,7 +518,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_SSTRIKE_TIP_FMT = "Depois de %s, seu próximo %s acerta mais forte: use-o agora se os choques estiverem prontos.",
 	FHOWTO_EARLY_MAGMA_TIP_FMT = "Contra vários inimigos: use %s (bloco D) no lugar, se sua mana permitir.",
 	-- 30 Nov 2026 (Warlock check A+B).
-	FHOWTO_EARLY_SHARD_FMT = "Precisa de um Estilhaço de Alma? %s (%s) como último golpe: matar com ele sempre dá um.",
+	FHOWTO_EARLY_SHARD_FMT = "Precisa de um Estilhaço de Alma? %s (%s) como último golpe: matar com ele sempre dá um (não de inimigos cinza, fáceis demais).",
 	FHOWTO_EARLY_FEAR2_FMT = "Dois inimigos? DoTs no primeiro, depois %s (%s) nele, e lute com o segundo. Dano pode quebrar o efeito.",
 	FHOWTO_EARLY_TRANCE_FMT = "%s acendeu? %s (%s): agora ela é instantânea.",
 	FHOWTO_EARLY_SBURN_FMT = "O inimigo morre em até 8 segundos? %s (%s): você recebe o Estilhaço de Alma de volta. Com %s 5/5: toda vez que estiver pronto.",

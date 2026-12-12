@@ -435,7 +435,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_PULL_STANCE_FMT = "¿Vas a atraer a un enemigo? %s (%s) solo funciona en %s (%s). Úsalo ahí y luego vuelve a %s (%s).",
 	FHOWTO_EARLY_HOW_FMT = "¿Enemigo con un 20%% de salud o menos, o huyendo? %s (%s).",
 	FHOWTO_EARLY_BIGHIT_FMT = "¿Llega mucho daño? %s (%s).",
-	FHOWTO_EARLY_TAUNT2_FMT = "¿Un enemigo corre hacia otra persona y %s no está lista? %s (%s).",
+	FHOWTO_EARLY_TAUNT2_FMT = "¿Un enemigo corre hacia otra persona y %s no está lista? %s (%s), con Sello de furia activo.",
 	FHOWTO_EARLY_DISPEL_FMT = "¿Un efecto malo sobre un amigo? %s (%s) lo quita.",
 	FHOWTO_EARLY_BIGHEAL_FMT = "¿Una cura que tiene que ser grande? Primero %s (%s): tu siguiente cura es crítico seguro.",
 	FHOWTO_EARLY_VIGIL_FMT = "¿Todo el grupo herido? %s (%s) sobre un jugador, y luego %s sobre ese mismo jugador.",
@@ -548,7 +548,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_SSTRIKE_TIP_FMT = "Después de %s, tu siguiente %s golpea más fuerte: úsalo ahora si los choques están listos.",
 	FHOWTO_EARLY_MAGMA_TIP_FMT = "Contra varios enemigos: mejor %s (bloque D), si tu maná lo permite.",
 	-- 30 Nov 2026 (Warlock check A+B).
-	FHOWTO_EARLY_SHARD_FMT = "¿Necesitas un Fragmento de alma? %s (%s) como último golpe: matar con él siempre te da uno.",
+	FHOWTO_EARLY_SHARD_FMT = "¿Necesitas un Fragmento de alma? %s (%s) como último golpe: matar con él siempre te da uno (no de enemigos grises, demasiado fáciles).",
 	FHOWTO_EARLY_FEAR2_FMT = "¿Dos enemigos? DoTs en el primero, luego %s (%s) sobre él, y lucha contra el segundo. El daño puede romper el efecto.",
 	FHOWTO_EARLY_TRANCE_FMT = "¿%s se ilumina? %s (%s): ahora es instantánea.",
 	FHOWTO_EARLY_SBURN_FMT = "¿El enemigo muere en menos de 8 segundos? %s (%s): recuperas el Fragmento de alma. Con %s 5/5: cada vez que esté listo.",

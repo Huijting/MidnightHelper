@@ -124,7 +124,7 @@ ns.FOREVER_BLOCK_CLASSES.WARLOCK = {
 		["SHIFT-2"] = { base = "Immolate", why = "fire damage, then more damage over time: on a tough enemy" },
 		["SHIFT-3"] = { base = { "Curse of the Elements", "Curse of Weakness" }, why = "your curse, under Agony on 3" },
 		["SHIFT-4"] = { base = "Shadowburn", why = "second finisher: the shard comes back if it kills (talent)" },
-		["SHIFT-Q"] = { base = "Amplify Curse", why = "second cooldown: next curse or bane 50% stronger (talent)" },
+		["SHIFT-Q"] = { base = "Amplify Curse", why = "second cooldown: next Curse of Weakness or Bane of Agony 50% stronger, Curse of Exhaustion 20% (talent)" },
 		["SHIFT-E"] = { base = { "Will to Survive", "Blood Fury", "Will of the Forsaken", "Escape Artist", "Berserking" },
 			why = "your race spell: Shift-E for every class" },
 		["SHIFT-R"] = { base = "Hellfire", why = "no second movement spell: AoE that also costs you health" },

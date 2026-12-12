@@ -129,7 +129,7 @@ Mark of the Wild (Shift-X) and Thorns (Shift-Z, from 6) on before a fight. Moonf
 	PALADIN = {
 		{ "What it does", [[
 The Paladin is a holy fighter. It hits up close, heals itself and others, and protects friends. It has no shapes and no stances, so every key always does the same thing.
-A **seal** is a holy power you put on yourself. It lasts 30 seconds, and you can have only one at a time. An **aura** is a power you switch on and leave on; it helps your whole group. You can have one aura on at a time. A **blessing** is a buff you put on yourself or a friend; it lasts 60 minutes, and a player can have only one blessing from you. A **buff** is a good effect.]] },
+A **seal** is a holy power you put on yourself. It lasts 30 seconds, and you can have only one at a time. An **aura** is a power you switch on and leave on; it helps your whole group. You can have one aura on at a time. A **blessing** is a buff you put on yourself or a friend; the long ones (Might, Wisdom, Kings) last 60 minutes, and a player can have only one blessing from you. A **buff** is a good effect.]] },
 		{ "Seals and auras", [[
 - **Seal of Righteousness** (1): every hit does extra holy damage. A slow weapon does more per hit.
 - **Seal of the Crusader** (6, own Alt key): you swing faster, but each hit does less. Its real use is its Judgement: the enemy then takes more holy damage for 40 seconds.
@@ -147,7 +147,7 @@ A **seal** is a holy power you put on yourself. It lasts 30 seconds, and you can
 - **1** = Holy Strike (6): your main hit, up close.
 - **Z** = Divine Protection (6): for 6 seconds nothing can hurt you, but you cannot attack either. Cooldown 5 minutes.
 - **E** = Hammer of Justice (8): stuns the enemy. A **stun** means the enemy cannot move or cast for a few seconds. The Paladin has no real interrupt, so this is your "stop that spell" key. Range 10 yards, cooldown 1 minute.
-- **Shift-C** = Purify (8): removes a bad effect from a friend.
+- **Shift-C** = Purify (8): removes one poison and one disease from a friend (not magic, not curses).
 - **Q** = Lay on Hands (10): your emergency button. It heals a friend (or you) by as much as your own maximum health, but uses up all the mana you have left. Cooldown 20 minutes.
 - **Shift-F** = Blessing of Protection (10): saves a friend who is in trouble. For a few seconds physical attacks cannot hurt them, but they cannot attack either. It replaces the blessing you gave them, so put that one back on afterwards.
 - **F** = Seal of Fury (10): a seal for tanking. Its Judgement taunts. **Taunt** = make the enemy attack you.]] },
@@ -437,7 +437,7 @@ Your **pet** is a demon you call up. It fights next to you. You learn the demons
 - Which demon? Alone, from 10: the **Voidwalker**. Enemies attack it, not you. The **Imp** in a group or a dungeon (its Blood Pact, a book from the Demon Trainer from level 4, gives the whole group more health), or when you have no Soul Shard. From 20 the guides differ (Voidwalker, or Succubus/Incubus for more damage): your choice.
 - Your demon's own spells: a few come by themselves (the Voidwalker's first Torment, the Imp's first Firebolt). The others are **books** (Grimoire) that you buy from the **Demon Trainer** in a capital or starting area (Horde: Kurgul in Orgrimmar, Kitha in Razor Hill, Gina Lang in Brill, Martha Strain in the Undercity, Greshka in Stonard (Swamp of Sorrows); Alliance: Spackle Thornberry in Stormwind, Cylina Darkheart in Goldshire, Dannie Fizzwizzle in Kharanos, Jubahl Corpseseeker in Ironforge). Summon the demon, then use the book: the demon learns it.
 - Voidwalker books: Sacrifice (16), Consume Shadows (18; heals it, only out of combat), Torment rank 2 (20), Suffering (24). Buy Torment rank 2 at 20 straight away: rank 1 stops growing at 15.
-- **Inferno** (50) is on **F3**. Each cast needs an Infernal Stone. Cooldown 1 hour.
+- **Inferno** (50) is on **F3**. You learn it from a class quest in Felwood, not from the trainer. Each cast needs an Infernal Stone. Cooldown 1 hour. Only outdoors. The Infernal obeys you for 5 minutes; after that you must take it over with Subjugate Demon (costs a Soul Shard), or it attacks you.
 - The summons are not on the block. They go on your own Alt keys (block D).
 - From your first demon, your pet has three keys: **Ctrl-1** = attack your target, **Ctrl-2** = follow you, **Ctrl-3** = stay where it is.
 - The Voidwalker can taunt (Torment). The Felhunter can stop an enemy's spell (Spell Lock, from 36). These are your demon's own spells, on Blizzard's pet bar.]] },
@@ -458,7 +458,7 @@ Demon out (block D; all but the Imp need a Soul Shard), then send it in (Ctrl-1)
 		{ "What comes later", [[
 - 12: Health Funnel on F2 (heals your demon). 14: Drain Life on C (your own big heal).
 - 16: Unending Breath on Shift-R. 18: Searing Pain (block D), and Create Soulstone (costs a Soul Shard; not on the block, put it on your own bar yourself). Use the soulstone on a friend: if they die within 30 minutes, they can come back to life on the spot. You can use one every 30 minutes.
-- 20: Ritual of Summoning brings a group member to you: you and 2 helpers click the portal, out of a fight, and it costs 1 Soul Shard. In Forever the meeting stones summon nobody, so in a group you will often be asked for it. Curse of Tongues is rarely used. Neither is on the block: put them on your own bar.
+- 20: Ritual of Summoning brings a group member to you: you and 2 helpers click the portal, out of a fight, and it costs 1 Soul Shard. In Forever the meeting stones summon nobody, so in a group you will often be asked for it. Curse of Tongues (from 26) is rarely used. Neither is on the block: put them on your own bar.
 - 20: Rain of Fire on Shift-1 (hits several enemies), Demon Armor on Shift-Z, Curse of the Elements on Shift-V.
 - 28: Banish on Shift-Q. 30: Hellfire on Shift-2, and Subjugate Demon (not on the block): an enemy demon fights for you for up to 5 minutes; costs a Soul Shard. 32: Shadow Ward on Z (soaks up shadow damage; cooldown 30 seconds).
 - 40: Summon Felsteed (class quest): your own horse. Since 9 Nov that quest also teaches you Apprentice Riding (Blizzard). Did it before that? Summon the Felsteed once.
@@ -473,7 +473,7 @@ Demon out (block D; all but the Imp need a Soul Shard), then send it in (Ctrl-1)
 - Banish (Shift-Q) on a normal enemy. It only works on demons and elementals.
 - Bane of Doom (F1) on a player. It cannot be cast on players.
 - Missing your wand. Shoot is not on the block. Drag it from your spellbook to your own bar yourself.
-- Fear (V) on an enemy near another group. A feared enemy runs away, and it can run into more enemies and bring them along. Watch where it runs. Curse of Recklessness (block D, from 14) makes it stop fleeing.]] },
+- Fear (V) on an enemy near another group. A feared enemy runs away, and it can run into more enemies and bring them along. Watch where it runs. (Curse of Recklessness does not help here: an enemy with that curse ignores Fear.)]] },
 	},
 }
 ns.FOREVER_HOWTOPLAY = CLASSES -- the offline check reads it
@@ -1005,7 +1005,7 @@ From level 4 (Corruption) and 8 (Bane of Agony). You put DoTs on the enemy and l
 Two enemies: DoTs on the first, Fear (**V**, from 8) on it, then fight the second. Damage can break Fear, and the guides differ on DoTs before Fear.
 **Per 10 levels:**
 - 10: Drain Soul (**4**), Create Healthstone (block D), the Voidwalker (quest). You already have Shadow Bolt (**1**), Immolate (**3**), Corruption (**2**, 4), Curse of Weakness (**Shift-V**, 4), Life Tap (**F**, 6), Bane of Agony (**5**, 8) and Fear (**V**, 8). First talent: Improved Corruption or Suppression (the guides differ). Talent levels here are the earliest; a perk can bring them up to 5 levels sooner. Then Health Funnel (**F2**) at 12; Drain Life (**C**) and Corruption rank 2 (15 seconds) at 14; Improved Drains and Soul Harvest (talents, passive) from 15; Searing Pain (block D) and Create Soulstone at 18.
-- 20: Amplify Curse (**Shift-3**, a talent): your next Curse of Weakness or Bane of Agony is 50% stronger; cooldown 3 minutes. Curse of the Elements (**Shift-V**), Demon Armor (**Shift-Z**), Rain of Fire (**Shift-1**), the Succubus or Incubus (quest). Then Corruption rank 3 (18 seconds) and Drain Mana at 24. Curse of Exhaustion (**R**, a talent; you need Amplify Curse first) at 25: the enemy is 30% slower for 12 seconds. Nightfall (a talent, passive) at 25: a small chance that your next Shadow Bolt is instant. Banish (**Shift-Q**) at 28.
+- 20: Amplify Curse (**Shift-3**, a talent): your next Curse of Weakness or Bane of Agony is 50% stronger, or your next Curse of Exhaustion 20%; use it within 30 seconds; cooldown 3 minutes. Curse of the Elements (**Shift-V**), Demon Armor (**Shift-Z**), Rain of Fire (**Shift-1**), the Succubus or Incubus (quest). Then Corruption rank 3 (18 seconds) and Drain Mana at 24. Curse of Exhaustion (**R**, a talent; you need Amplify Curse first) at 25: the enemy is 30% slower for 12 seconds. Nightfall (a talent, passive) at 25: a small chance that your next Shadow Bolt is instant. Banish (**Shift-Q**) at 28.
 - 30: Siphon Life (**F4**, a talent): moves health from the enemy to you, for 30 seconds. Soul Siphon (a talent, passive): Drain Life, Drain Soul and Wrack do more for each of your Corruption, Siphon Life and Bane of Agony on the enemy. Drain Life rank 3, Hellfire (**Shift-2**), the Felhunter (quest). Then Shadow Ward (**Z**) at 32, Shadow Mastery (a talent, passive) at 35, Siphon Life rank 2 and Drain Life rank 4 at 38.
 - 40: Wrack (block D, a talent; you need Siphon Life first): a 6-second channel that does damage every second and makes your DoTs on that enemy tick 100% faster. Howl of Terror (**Shift-F**), the Felsteed (quest). Then Death Coil (**X**) at 42, Soul Fire (**Q**) and Siphon Life rank 3 at 48.
 - 50: Inferno (**F3**). Curse of the Elements rank 4. Otherwise stronger ranks.
@@ -1028,10 +1028,10 @@ From level 1 (the Imp), really from 10 (the Voidwalker). Your demon does much of
 9. From 48, with Decimation: enemy under 35% health? Shadow Bolt or Searing Pain, then Soul Fire (**Q**): faster, and no Soul Shard.
 **Per 10 levels:**
 - 10: the Voidwalker (quest; costs 1 Soul Shard). Its Torment gives **threat** (how much an enemy wants to attack it). Drain Soul (**4**) for shards. First talents: Unholy Power, Demonic Embrace, Improved Imp, Improved Health Funnel (passive). Talent levels here are the earliest; a perk can bring them up to 5 levels sooner. Then Health Funnel (**F2**) at 12; Demonic Energies, Fel Vitality and Improved Voidwalker (talents, passive) from 15; Sacrifice (Voidwalker, a book from the Demon Trainer) at 16; Consume Shadows (Voidwalker, book) and Searing Pain (block D) at 18.
-- 20: Demonic Sacrifice (**Shift-C**, a talent): you sacrifice your demon for a buff of 2 hours. Imp: 15% more Shadow damage. Succubus or Incubus: 15% more Fire damage. Voidwalker: mana back. Felhunter: health back. Master Summoner (a talent, passive): summons are faster and cheaper. The Succubus or Incubus (quest). Demon Armor (**Shift-Z**). Torment rank 2 (Voidwalker, book). Then Suffering (Voidwalker, book) at 24. Fel Domination (**Shift-F1**, a talent; you need Master Summoner first) at 25: your next summon is 5.5 seconds faster and 50% cheaper. Demonic Brand and Decimation (talents, passive) from 25.
+- 20: Demonic Sacrifice (**Shift-C**, a talent): you sacrifice your demon for a buff of 2 hours. Imp: 15% more Shadow damage. Succubus or Incubus: 15% more Fire damage. Voidwalker: mana back. Felhunter: health back. Master Summoner (a talent, passive): summons are faster and cheaper. The Succubus or Incubus (quest). Demon Armor (**Shift-Z**). Torment rank 2 (Voidwalker, book). Then Suffering (Voidwalker, book) at 24. Fel Domination (**Shift-F1**, a talent; you need Master Summoner first) at 25: your next Imp, Voidwalker, Succubus, Incubus or Felhunter summon is 6 seconds faster and costs 50% less mana (the Soul Shard is still needed); cooldown 5 minutes. Demonic Brand and Decimation (talents, passive) from 25.
 - 30: Soul Link (**Shift-X**, a talent; you need Demonic Sacrifice first): 30% of the damage on you goes to your demon, and you both do 3% more damage. It lasts as long as your demon is there. The Felhunter (quest; Spell Lock at 36). Demonic Knowledge (a talent, passive). Then Master Demonologist (a talent, passive) from 35.
 - 40: Demonic Pact (a talent, passive; you need Soul Link first): the Demonic Sacrifice buff stays when you summon a different demon. Only now does Demonic Sacrifice pay off. Howl of Terror (**Shift-F**), the Felsteed (quest). Then Death Coil (**X**) at 42, Soul Fire (**Q**) at 48.
-- 50: Inferno (**F3**): an Infernal; 1 Infernal Stone each time; cooldown 1 hour. Otherwise stronger ranks.
+- 50: Inferno (**F3**, class quest in Felwood): an Infernal; 1 Infernal Stone each time; cooldown 1 hour; only outdoors. It obeys you for 5 minutes, then take it over with Subjugate Demon (costs a Soul Shard). Otherwise stronger ranks.
 - 60: Bane of Doom (**F1**). Otherwise stronger ranks.
 **Beginner mistakes:**
 - Searing Pain before you have Demonic Brand. It causes a lot of threat and pulls the enemy off your demon.
@@ -1063,7 +1063,7 @@ From level 1 (Shadow Bolt and Immolate). Big fire and shadow hits, and it costs 
 	-- Paladin: written 17 Nov 2026 by mh-writer from docs/forever/PALADIN_ROLES_2026-11-17.md (DB2 1.60.1.70938 + guides).
 	PALADIN = {
 		{ band = 1, title = "Holy: healer", healer = true, body = [[
-From level 1: Holy Light is there from the start. A **healer** keeps the group alive. The guides disagree on how well Holy levels alone: some say level as Retribution and heal in dungeons, others call Holy a fairly solid levelling tree, best with a friend. The tree's own buttons come at 20 (Divine Favor), 25 (Oath of Light), 30 (Holy Shock) and 40 (Light's Vigil).
+From level 1: Holy Light is there from the start (Undead Paladins get it at 2, from a quest). A **healer** keeps the group alive. The guides disagree on how well Holy levels alone: some say level as Retribution and heal in dungeons, others call Holy a fairly solid levelling tree, best with a friend. The tree's own buttons come at 20 (Divine Favor), 25 (Oath of Light), 30 (Holy Shock) and 40 (Light's Vigil).
 **Simple order (in a group):**
 Before the pull: Blessing of Wisdom (**Shift-V**, from 14) on yourself, Blessing of Kings (**Shift-X**, from 20) on the others. Aura: Retribution Aura (**Ctrl-2**, from 16) while levelling; before 16 Devotion Aura (**Ctrl-1**). Concentration Aura (**Ctrl-3**, from 22) when casters get hit a lot.
 1. Oath of Light (**Shift-R**, from 25) on the tank. It lasts 1 hour, and only one player can have it.
@@ -1072,7 +1072,7 @@ Before the pull: Blessing of Wisdom (**Shift-V**, from 14) on yourself, Blessing
 4. Holy Shock (**F4**, from 30) when there is no time to cast, or while you move.
 5. The whole party hurt: Light's Vigil (**Shift-F1**, from 40) on one player, then Holy Shock (**F4**) on that same player.
 6. Divine Favor (**Shift-3**, from 20) before a heal that must be big.
-7. A bad effect on a friend: Purify (**Shift-C**, from 8), later Cleanse (from 42).
+7. Poison or disease on a friend: Purify (**Shift-C**, from 8); later Cleanse (from 42), which also removes magic.
 8. Emergency: Lay on Hands (**Q**, from 10). It uses up all the mana you have left.
 Nothing to heal: your Seal (**3**), Judgement (**2**, from 4) and Holy Strike (**1**, from 6) up close. Alone: play like a Retribution Paladin; from 30 Holy Shock (**F4**) on the enemy is your one strong damage button.
 **Per 10 levels:**
@@ -1151,7 +1151,7 @@ ns.FOREVER_HOWTOPLAY_ROLES = ROLES -- the offline check reads it
 local PLANS = {
 	PALADIN = { title = "Level as Retribution, tank as Protection", body = [[
 - **Levelling:** the guides call Retribution the fastest way to level alone: one slow **two-handed weapon** and Seal of Righteousness, later Seal of Command (20, a talent). Spend your talent points in Retribution.
-- **Tanking a dungeon** works from your first one, without a respec: Ragefire Chasm for the Horde (from level 13), the Hall of Thanes for the Alliance (about 13): Righteous Fury and Seal of Fury both come at 10. Keep a **one-handed weapon and a shield in your bags**. Before the dungeon: swap to them, put Righteous Fury on (block D) and Seal of Fury (**F**). After it: back to the two-hander, and Righteous Fury off (right-click it at the top right). With Righteous Fury on you pull the enemies away from your group.
+- **Tanking a dungeon** works from your first one, without a respec: Ragefire Chasm (Horde) from level 13, the Hall of Thanes (in an Alliance city, open to both) from 13: Righteous Fury and Seal of Fury both come at 10. Keep a **one-handed weapon and a shield in your bags**. Before the dungeon: swap to them, put Righteous Fury on (block D) and Seal of Fury (**F**). After it: back to the two-hander, and Righteous Fury off (right-click it at the top right). With Righteous Fury on you pull the enemies away from your group.
 - **When it gets easy:** at 30 with Holy Shield (a Protection talent), and properly at 40 with Shieldsworn. If you want to do that, you need Protection talents: **Dual Spec** (from 40) gives you a second set, so you can level as Retribution and tank as Protection. See "Talents: reset and Dual Spec" below.
 - **Stats for tanking:** Stamina first. The guides do not agree on what comes next: wowforeverbuilder says Defense, Stamina, spell power, Intellect (no Strength), another guide puts spell power and Intellect above Strength. Spell power makes Consecration and Holy Shield hold enemies better.
 - **Two-handed sword from Wolfsbane** (the Undead class quest at 20): learn Two-Handed Swords first, from Archibald in Undercity. MH tells you in Do this now.]] },
@@ -1164,7 +1164,7 @@ local PLANS = {
 	DRUID = { title = "Level and tank as a Druid", body = [[
 - **Levelling:** the guides pick Feral: the bear from level 10, the cat from 20. Feral talents work for both, so you level as a cat and tank as a bear with the same talents. You need no shield and no second weapon.
 - **Your weapon counts in a form.** Blizzard: in Bear and Cat Form your normal hits do the damage of the weapon you hold. So keep the best two-handed staff or mace, also for tanking.
-- **Tanking a dungeon** works from your first one: Ragefire Chasm for the Horde (from level 13), the Hall of Thanes for the Alliance (about 13). Bear Form comes from the class quest at 10, with Growl and Maul. In Forever, Bear Form makes a lot more threat than in the old game.
+- **Tanking a dungeon** works from your first one: Ragefire Chasm (Horde) from level 13, the Hall of Thanes (in an Alliance city, open to both) from 13. Bear Form comes from the class quest at 10, with Growl and Maul. In Forever, Bear Form makes a lot more threat than in the old game.
 - **When it gets easy:** Swipe at 16 (more enemies at once), Lacerate at 25 (a talent), and properly at 40 with Dire Bear Form and Primal Bite (a talent).
 - **Healing in a group?** That needs Restoration talents and Intellect gear: **Dual Spec** (from 40) gives you a second set. See "Talents: reset and Dual Spec" below.
 - **Stats for tanking:** the guides disagree. For surviving: armor, then Defense up to 440, then Stamina, then Agility. For threat: weapon damage, then Agility, then Strength. Another guide says weapon damage, Strength, Agility while you level.]] },

@@ -17,7 +17,39 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 12 dec (Bouwchat 12-12) — de stand
 
-🧱 **BOUWCHAT 12-12 (7): Conjure KLAAR; klus 6 Warlock + Paladin bezig.** Geen release.
+⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 12-12 (8) of later) — KLUS 6 GAAT DOOR.** Klaar: Hunter, Rogue, Warrior, Mage,
+   **Warlock, Paladin**. Volgende: **Shaman, Druid, Priest** (Priest: Power Infusion pas aanpassen NA de tuning van 16 dec
+   (EU), eerst in DB2 meten). Twee classes per bouwchat; zelfde aanpak als hieronder (VOOR DE OPVOLGER 12-12 (7)). Druid:
+   de Hall of Thanes-zin is al goed (deze chat). ⚠️ Lessen: (a) Sonnet-helpers (mh-research-a) voor de releasepoort lopen
+   tegen 60 beurten → in de brief "rapport uiterlijk na 40 beurten" (werkte). (b) probe_job.txt botste weer; ≤4 tegelijk.
+   (c) Deze chat wisselde laat (~340k): wissel na elke class als de context boven ~200k zit.
+   Open punten (niet gebouwd): Demonology heeft geen talentvolgorde in ForeverTalentNext.lua (spelers zien "no talent
+   order yet"); FRACE_GNO_2 (algemene Gnome-zin) misschien te stellig over DoTs; Demon Sac-macro zegt "(from level 40)"
+   ook boven 40 zonder Demonic Pact (betere reden-tekst nodig); "Doe dit nu"-statszin (ForeverDoNow r.~328) leest `later`
+   niet, dus Ret toont "Strength, then Intellect" ook na 35; polearm in de Ret-wapenlijst zonder levelgrens (20);
+   Blessing of Freedom (HowToPlay r.~158) zegt niet dat hij je andere blessing vervangt; Seal of Fury duurt 30 s maar de
+   tank-zin zet hem "before the dungeon" (B1 releasepoort, bijvangst, niet nagelezen). Releasepoort-B2 Paladin (TWIJFEL,
+   één helper, niet gebouwd): Light's Vigil geeft alleen je VOLGENDE Holy Shock geen cooldown; Divine Intervention-why
+   noemt Symbol of Divinity en "de vriend kan 3 min niets doen" niet. Hammer of the Righteous: hoe je hem leert is
+   ONBESLIST (TESTLIJST). esMX: Cleanse heet in esMX-HowToPlay "Limpiar", in de esES-macroteksten "Purgación" (oud).
+
+🧱 **BOUWCHAT 12-12 (7): Conjure, WARLOCK en PALADIN KLAAR** (zie hieronder). Geen release.
+   ✅ **Warlock**: controleronde 3×A+B (`WARLOCK_CONTROLERONDE_*`: A1 2F/3T, B1 1F/4T, A2 1F/4T, B2 2F/3T, A3 0F/3T, B3
+   0F/3T); derde check `WARLOCK_DERDE_CHECK_2026-12-12.md`; releasepoort `RELEASEPOORT_WARLOCK_ZINNEN_2026-12-12.md` +
+   `RELEASEPOORT_WARLOCK_{A,B}{1,2}_2026-12-12.md`: **0 FOUT in alle 4, poort dicht**. Gebouwd (de lijst staat in het
+   ZINNEN-bestand): Inferno (class quest Felwood, buiten, 5 min, Subjugate Demon kost een shard), Curse of Tongues 26,
+   Recklessness-zin (negeert Fear), Amplify Curse 50/20%/30 s, Fel Domination 6 s/mana/5 min, Demon Sac-macro alleen met
+   Demonic Pact + zelfde toetsen als Summon (code `WarlockDemonSacTpl`), Fear/Demon Button/Summon-teksten, shard-zin (niet
+   van grijze), Amplify-why, Wizard Oil 30/40 (Blizzard 7 okt: stapelt), Gnome-Eureka (Immolate eerste klap wel).
+   ✅ **Paladin**: controleronde 3×A+B (`PALADIN_CONTROLERONDE_*`: A1 0F/2T, B1 0F/2T, A2 0F/6T, B2 1F/6T, A3 0F/2T, B3
+   0F/2T); derde check `PALADIN_DERDE_CHECK_2026-12-12.md`; releasepoort `RELEASEPOORT_PALADIN_ZINNEN_2026-12-12.md` +
+   `RELEASEPOORT_PALADIN_{A,B}{1,2}_2026-12-12.md`. Gebouwd: Purify/Cleanse, blessings 60 min alleen de lange, Undead
+   Holy Light, Hall of Thanes (ook Druid), why-teksten X (Forbearance), Ctrl-R (Divine Intervention: JIJ sterft), 4
+   (Exorcism), macroteksten Light's Vigil/BoP/Divine Shield/Judgement/Holy Light/Righteous, taunt-zin "with Seal of Fury
+   on", libram-zin zonder level 20. Code: Light's Vigil Shift → Holy Shock op jezelf zonder doel; Righteous-macro zonder
+   Shift (zelfde cooldown 2404). **Ret-stats** (Rob via Sparring, letterlijk: *"Wissel op 35 (Aanbevolen)"*): klasse-rij
+   én BY_TREE.PALADIN[3] = Strength eerst, vanaf Champion of the Light Strength = Intellect (`later.main.equal`).
+   Alle talen (de/fr/es/esMX/pt/ru door mh-writer, van ons). TESTLIJST "12 dec (Warlock- en Paladin-controleronde)".
    ✅ **Conjure Water/Food** (HowToPlay Mage r.182, alle 8 talen; de/fr/es/esMX/pt/ru door mh-writer, van ons): "grows by
    about 2 each level, up to 20. (The level-60 ranks make 10: Conjure Food comes from a book, Conjure Water from a class
    quest.)" GEMETEN DB2 1.60.1.71346 (SpellEffect Effect 24 BasePointsF/RealPointsPerLevel + SpellLevels Base/Max): alle

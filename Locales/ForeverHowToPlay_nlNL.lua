@@ -61,7 +61,7 @@ ns.FOREVER_HOWTOPLAY_L.nlNL = {
 	PLANS = {
 		PALADIN = { title = "Level als Retribution, tank als Protection", body = [[
 - **Levelen:** de gidsen noemen Retribution de snelste manier om alleen te levelen: één traag **tweehandig wapen** en Seal of Righteousness, later Seal of Command (20, een talent). Zet je talentpunten in Retribution.
-- **Een dungeon tanken** gaat vanaf je eerste, zonder respec: Ragefire Chasm voor de Horde (vanaf level 13), de Hall of Thanes voor de Alliance (rond 13). Righteous Fury en Seal of Fury komen allebei op 10. Houd een **eenhandig wapen en een schild in je tassen**. Vóór de dungeon: wissel naar die twee, zet Righteous Fury aan (blok D) en Seal of Fury (**F**). Erna: terug naar het tweehandige wapen, en Righteous Fury uit (rechtsklik erop, rechtsboven in beeld). Met Righteous Fury aan trek je de vijanden weg van je groep.
+- **Een dungeon tanken** gaat vanaf je eerste, zonder respec: Ragefire Chasm (Horde) vanaf level 13, de Hall of Thanes (in een Alliance-stad, open voor beide) vanaf 13. Righteous Fury en Seal of Fury komen allebei op 10. Houd een **eenhandig wapen en een schild in je tassen**. Vóór de dungeon: wissel naar die twee, zet Righteous Fury aan (blok D) en Seal of Fury (**F**). Erna: terug naar het tweehandige wapen, en Righteous Fury uit (rechtsklik erop, rechtsboven in beeld). Met Righteous Fury aan trek je de vijanden weg van je groep.
 - **Wanneer het makkelijk wordt:** op 30 met Holy Shield (een Protection-talent), en echt op 40 met Shieldsworn. Wil je dat, dan heb je Protection-talenten nodig: **Dual Spec** (vanaf 40) geeft je een tweede set, zodat je als Retribution levelt en als Protection tankt. Zie "Talenten: resetten en Dual Spec" hieronder.
 - **Stats om te tanken:** eerst Stamina. De gidsen zijn het oneens over wat daarna komt: wowforeverbuilder zegt Defense, Stamina, spell power, Intellect (geen Strength), een andere gids zet spell power en Intellect boven Strength. Met spell power houden Consecration en Holy Shield vijanden beter vast.
 - **Tweehandig zwaard uit Wolfsbane** (de Undead class-quest op 20): leer eerst Two-Handed Swords, bij Archibald in Undercity. MH zegt het je in Doe dit nu.]] },
@@ -74,7 +74,7 @@ ns.FOREVER_HOWTOPLAY_L.nlNL = {
 		DRUID = { title = "Levelen en tanken als Druid", body = [[
 - **Levelen:** de gidsen kiezen Feral: de Bear vanaf level 10, de Cat vanaf 20. Feral-talenten werken voor allebei, dus je levelt als Cat en tankt als Bear met dezelfde talenten. Je hebt geen schild en geen tweede wapen nodig.
 - **Je wapen telt in een form.** Blizzard: in Bear Form en Cat Form doen je gewone klappen de schade van het wapen dat je vasthoudt. Houd dus de beste tweehandige staf of mace, ook om te tanken.
-- **Een dungeon tanken** gaat vanaf je eerste: Ragefire Chasm voor de Horde (vanaf level 13), de Hall of Thanes voor de Alliance (rond 13). Bear Form komt uit de class-quest op 10, met Growl en Maul. In Forever maakt Bear Form veel meer threat dan in het oude spel.
+- **Een dungeon tanken** gaat vanaf je eerste: Ragefire Chasm (Horde) vanaf level 13, de Hall of Thanes (in een Alliance-stad, open voor beide) vanaf 13. Bear Form komt uit de class-quest op 10, met Growl en Maul. In Forever maakt Bear Form veel meer threat dan in het oude spel.
 - **Wanneer het makkelijk wordt:** Swipe op 16 (meer vijanden tegelijk), Lacerate op 25 (een talent), en echt op 40 met Dire Bear Form en Primal Bite (een talent).
 - **Healen in een groep?** Daarvoor heb je Restoration-talenten en Intellect-gear nodig: **Dual Spec** (vanaf 40) geeft je een tweede set. Zie "Talenten: resetten en Dual Spec" hieronder.
 - **Stats om te tanken:** de gidsen zijn het oneens. Om te overleven: armor, dan Defense tot 440, dan Stamina, dan Agility. Voor threat: wapenschade, dan Agility, dan Strength. Een andere gids zegt wapenschade, Strength, Agility terwijl je levelt.]] },
@@ -114,7 +114,7 @@ Mark of the Wild (Shift-X) en Thorns (Shift-Z, vanaf 6) op vóór een gevecht. E
 	PALADIN = {
 		{ "Wat hij doet", [[
 De Paladin is een heilige vechter. Hij slaat van dichtbij, healt zichzelf en anderen, en beschermt vrienden. Hij heeft geen vormen en geen stances, dus elke toets doet altijd hetzelfde.
-Een **seal** is een heilige kracht die je op jezelf zet. Hij duurt 30 seconden, en je kunt er maar één tegelijk hebben. Een **aura** is een kracht die je aanzet en aan laat staan; hij helpt je hele groep. Je kunt één aura tegelijk aan hebben. Een **blessing** is een buff die je op jezelf of een vriend zet; hij duurt 60 minuten, en een speler kan maar één blessing van jou hebben. Een **buff** is een goed effect.]] },
+Een **seal** is een heilige kracht die je op jezelf zet. Hij duurt 30 seconden, en je kunt er maar één tegelijk hebben. Een **aura** is een kracht die je aanzet en aan laat staan; hij helpt je hele groep. Je kunt één aura tegelijk aan hebben. Een **blessing** is een buff die je op jezelf of een vriend zet; de lange (Might, Wisdom, Kings) duren 60 minuten, en een speler kan maar één blessing van jou hebben. Een **buff** is een goed effect.]] },
 		{ "Seals en aura's", [[
 - **Seal of Righteousness** (1): elke klap doet extra holy-schade. Een traag wapen doet meer per klap.
 - **Seal of the Crusader** (6, eigen Alt-toets): je slaat sneller, maar elke klap doet minder. Het echte nut is zijn Judgement: de vijand krijgt dan 40 seconden lang meer holy-schade.
@@ -132,7 +132,7 @@ Een **seal** is een heilige kracht die je op jezelf zet. Hij duurt 30 seconden, 
 - **1** = Holy Strike (6): je belangrijkste klap, van dichtbij.
 - **Z** = Divine Protection (6): 6 seconden lang kan niets je pijn doen, maar jij kunt ook niet aanvallen. Cooldown 5 minuten.
 - **E** = Hammer of Justice (8): geeft de vijand een stun. Een **stun** betekent dat de vijand een paar seconden niet kan bewegen of casten. De Paladin heeft geen echte interrupt, dus dit is je "stop die spell"-toets. Bereik 10 yards, cooldown 1 minuut.
-- **Shift-C** = Purify (8): haalt een slecht effect weg bij een vriend.
+- **Shift-C** = Purify (8): haalt één poison en één disease weg bij een vriend (geen magie, geen curses).
 - **Q** = Lay on Hands (10): je noodknop. Hij healt een vriend (of jou) met zoveel als je eigen maximale health, maar gebruikt alle mana op die je nog hebt. Cooldown 20 minuten.
 - **Shift-F** = Blessing of Protection (10): redt een vriend die in de problemen zit. Een paar seconden lang kunnen fysieke aanvallen hem geen pijn doen, maar hij kan zelf ook niet aanvallen. Hij vervangt de blessing die je hem gaf, dus zet die daarna weer op.
 - **F** = Seal of Fury (10): een seal om te tanken. Zijn Judgement is een taunt. **Taunt** = de vijand jou laten aanvallen.]] },
@@ -422,7 +422,7 @@ Je **pet** is een demon die je oproept. Hij vecht naast je. De demonen leer je u
 - Welke demon? Alleen, vanaf 10: de **Voidwalker**. Vijanden vallen hem aan, niet jou. De **Imp** in een groep of een dungeon (zijn Blood Pact, een boek van de Demon Trainer vanaf level 4, geeft de hele groep meer health), of als je geen Soul Shard hebt. Vanaf 20 verschillen de gidsen (Voidwalker, of Succubus/Incubus voor meer schade): jij kiest.
 - De eigen spells van je demon: een paar komen vanzelf (de eerste Torment van de Voidwalker, de eerste Firebolt van de Imp). De andere zijn **boeken** (Grimoire) die je koopt bij de **Demon Trainer** in een hoofdstad of startgebied (Horde: Kurgul in Orgrimmar, Kitha in Razor Hill, Gina Lang in Brill, Martha Strain in de Undercity, Greshka in Stonard (Swamp of Sorrows); Alliance: Spackle Thornberry in Stormwind, Cylina Darkheart in Goldshire, Dannie Fizzwizzle in Kharanos, Jubahl Corpseseeker in Ironforge). Roep de demon op en gebruik dan het boek: de demon leert het.
 - Boeken voor de Voidwalker: Sacrifice (16), Consume Shadows (18; healt hem, alleen buiten een gevecht), Torment rank 2 (20), Suffering (24). Koop Torment rank 2 meteen op 20: rank 1 groeit vanaf 15 niet meer mee.
-- **Inferno** (50) staat op **F3**. Elke cast heeft een Infernal Stone nodig. Cooldown 1 uur.
+- **Inferno** (50) staat op **F3**. Je leert hem met een class-quest in Felwood, niet bij de trainer. Elke cast heeft een Infernal Stone nodig. Cooldown 1 uur. Alleen buiten. De Infernal luistert 5 minuten naar je; daarna moet je hem overnemen met Subjugate Demon (kost een Soul Shard), anders valt hij je aan.
 - De summons staan niet op het blok. Ze komen op je eigen Alt-toetsen (blok D).
 - Vanaf je eerste demon heeft je pet drie toetsen: **Ctrl-1** = val je target aan, **Ctrl-2** = volg mij, **Ctrl-3** = blijf waar je bent.
 - De Voidwalker kan taunten (Torment). De Felhunter kan de spell van een vijand stoppen (Spell Lock, vanaf 36). Dat zijn de eigen spells van je demon, op Blizzards pet bar.]] },
@@ -443,7 +443,7 @@ Demon erbij (blok D; alle behalve de Imp hebben een Soul Shard nodig), stuur hem
 		{ "Wat er later komt", [[
 - 12: Health Funnel op F2 (healt je demon). 14: Drain Life op C (je eigen grote heal).
 - 16: Unending Breath op Shift-R. 18: Searing Pain (blok D), en Create Soulstone (kost een Soul Shard; niet op het blok, zet hem zelf op je eigen balk). Gebruik de soulstone op een vriend: gaat hij binnen 30 minuten dood, dan kan hij ter plekke weer tot leven komen. Je kunt er elke 30 minuten een gebruiken.
-- 20: Ritual of Summoning haalt een groepslid naar je toe: jij en 2 helpers klikken op het portaal, buiten een gevecht, en het kost 1 Soul Shard. In Forever roepen de meeting stones niemand op, dus in een groep wordt er vaak om gevraagd. Curse of Tongues gebruik je zelden. Geen van beide staat op het blok: zet ze op je eigen balk.
+- 20: Ritual of Summoning haalt een groepslid naar je toe: jij en 2 helpers klikken op het portaal, buiten een gevecht, en het kost 1 Soul Shard. In Forever roepen de meeting stones niemand op, dus in een groep wordt er vaak om gevraagd. Curse of Tongues (vanaf 26) gebruik je zelden. Geen van beide staat op het blok: zet ze op je eigen balk.
 - 20: Rain of Fire op Shift-1 (raakt meerdere vijanden), Demon Armor op Shift-Z, Curse of the Elements op Shift-V.
 - 28: Banish op Shift-Q. 30: Hellfire op Shift-2, en Subjugate Demon (niet op het blok): een vijandige demon vecht tot 5 minuten lang voor jou; kost een Soul Shard. 32: Shadow Ward op Z (vangt shadow-schade op; cooldown 30 seconden).
 - 40: Summon Felsteed (class-quest): je eigen paard. Sinds 9 nov leert die quest je ook Apprentice Riding (Blizzard). Deed je hem daarvoor? Roep de Felsteed één keer op.
@@ -458,7 +458,7 @@ Demon erbij (blok D; alle behalve de Imp hebben een Soul Shard nodig), stuur hem
 - Banish (Shift-Q) op een gewone vijand. Hij werkt alleen op demons en elementals.
 - Bane of Doom (F1) op een speler. Hij kan niet op spelers gecast worden.
 - Je wand missen. Shoot staat niet op het blok. Sleep hem zelf uit je spellbook naar je eigen balk.
-- Fear (V) op een vijand vlak bij een andere groep. Een vijand met fear rent weg, en hij kan andere vijanden in lopen en die meenemen. Let op waar hij heen rent. Curse of Recklessness (blok D, vanaf 14) zorgt dat hij niet meer vlucht.]] },
+- Fear (V) op een vijand vlak bij een andere groep. Een vijand met fear rent weg, en hij kan andere vijanden in lopen en die meenemen. Let op waar hij heen rent. (Curse of Recklessness helpt hier niet: een vijand met die curse negeert Fear.)]] },
 	},
 	-- Per rol (16 nov 2026), zelfde vorm als ROLES in Modules/ForeverHowToPlay.lua: zelfde band, zelfde volgorde.
 	ROLES = {
@@ -979,7 +979,7 @@ Vanaf level 4 (Corruption) en 8 (Bane of Agony). Je zet DoTs op de vijand en laa
 Twee vijanden: DoTs op de eerste, Fear (**V**, vanaf 8) erop, vecht dan met de tweede. Schade kan Fear breken, en de gidsen verschillen over eerst DoTs of eerst Fear.
 **Per 10 levels:**
 - 10: Drain Soul (**4**), Create Healthstone (blok D), de Voidwalker (quest). Je had al Shadow Bolt (**1**), Immolate (**3**), Corruption (**2**, 4), Curse of Weakness (**Shift-V**, 4), Life Tap (**F**, 6), Bane of Agony (**5**, 8) en Fear (**V**, 8). Eerste talent: Improved Corruption of Suppression (de gidsen verschillen). Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken. Daarna Health Funnel (**F2**) op 12; Drain Life (**C**) en Corruption rank 2 (15 seconden) op 14; Improved Drains en Soul Harvest (talenten, passief) vanaf 15; Searing Pain (blok D) en Create Soulstone op 18.
-- 20: Amplify Curse (**Shift-3**, een talent): je volgende Curse of Weakness of Bane of Agony is 50% sterker; cooldown 3 minuten. Curse of the Elements (**Shift-V**), Demon Armor (**Shift-Z**), Rain of Fire (**Shift-1**), de Succubus of Incubus (quest). Daarna Corruption rank 3 (18 seconden) en Drain Mana op 24. Curse of Exhaustion (**R**, een talent; je hebt eerst Amplify Curse nodig) op 25: de vijand is 12 seconden lang 30% trager. Nightfall (een talent, passief) op 25: een kleine kans dat je volgende Shadow Bolt direct is. Banish (**Shift-Q**) op 28.
+- 20: Amplify Curse (**Shift-3**, een talent): je volgende Curse of Weakness of Bane of Agony is 50% sterker, of je volgende Curse of Exhaustion 20%; gebruik hem binnen 30 seconden; cooldown 3 minuten. Curse of the Elements (**Shift-V**), Demon Armor (**Shift-Z**), Rain of Fire (**Shift-1**), de Succubus of Incubus (quest). Daarna Corruption rank 3 (18 seconden) en Drain Mana op 24. Curse of Exhaustion (**R**, een talent; je hebt eerst Amplify Curse nodig) op 25: de vijand is 12 seconden lang 30% trager. Nightfall (een talent, passief) op 25: een kleine kans dat je volgende Shadow Bolt direct is. Banish (**Shift-Q**) op 28.
 - 30: Siphon Life (**F4**, een talent): haalt 30 seconden lang health van de vijand naar jou. Soul Siphon (een talent, passief): Drain Life, Drain Soul en Wrack doen meer voor elke Corruption, Siphon Life en Bane of Agony van jou op de vijand. Drain Life rank 3, Hellfire (**Shift-2**), de Felhunter (quest). Daarna Shadow Ward (**Z**) op 32, Shadow Mastery (een talent, passief) op 35, Siphon Life rank 2 en Drain Life rank 4 op 38.
 - 40: Wrack (blok D, een talent; je hebt eerst Siphon Life nodig): een kanaal van 6 seconden dat elke seconde schade doet en je DoTs op die vijand 100% sneller laat tikken. Howl of Terror (**Shift-F**), de Felsteed (quest). Daarna Death Coil (**X**) op 42, Soul Fire (**Q**) en Siphon Life rank 3 op 48.
 - 50: Inferno (**F3**). Curse of the Elements rank 4. Verder sterkere ranks.
@@ -1002,10 +1002,10 @@ Vanaf level 1 (de Imp), echt vanaf 10 (de Voidwalker). Je demon doet veel van he
 9. Vanaf 48, met Decimation: vijand onder 35% health? Shadow Bolt of Searing Pain, dan Soul Fire (**Q**): sneller, en zonder Soul Shard.
 **Per 10 levels:**
 - 10: de Voidwalker (quest; kost 1 Soul Shard). Zijn Torment geeft **threat** (hoe graag een vijand hem wil aanvallen). Drain Soul (**4**) voor shards. Eerste talenten: Unholy Power, Demonic Embrace, Improved Imp, Improved Health Funnel (passief). Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken. Daarna Health Funnel (**F2**) op 12; Demonic Energies, Fel Vitality en Improved Voidwalker (talenten, passief) vanaf 15; Sacrifice (Voidwalker, een boek van de Demon Trainer) op 16; Consume Shadows (Voidwalker, boek) en Searing Pain (blok D) op 18.
-- 20: Demonic Sacrifice (**Shift-C**, een talent): je offert je demon voor een buff van 2 uur. Imp: 15% meer Shadow-schade. Succubus of Incubus: 15% meer Fire-schade. Voidwalker: mana terug. Felhunter: health terug. Master Summoner (een talent, passief): oproepen gaat sneller en goedkoper. De Succubus of Incubus (quest). Demon Armor (**Shift-Z**). Torment rank 2 (Voidwalker, boek). Daarna Suffering (Voidwalker, boek) op 24. Fel Domination (**Shift-F1**, een talent; je hebt eerst Master Summoner nodig) op 25: je volgende oproep is 5,5 seconden sneller en 50% goedkoper. Demonic Brand en Decimation (talenten, passief) vanaf 25.
+- 20: Demonic Sacrifice (**Shift-C**, een talent): je offert je demon voor een buff van 2 uur. Imp: 15% meer Shadow-schade. Succubus of Incubus: 15% meer Fire-schade. Voidwalker: mana terug. Felhunter: health terug. Master Summoner (een talent, passief): oproepen gaat sneller en goedkoper. De Succubus of Incubus (quest). Demon Armor (**Shift-Z**). Torment rank 2 (Voidwalker, boek). Daarna Suffering (Voidwalker, boek) op 24. Fel Domination (**Shift-F1**, een talent; je hebt eerst Master Summoner nodig) op 25: je volgende oproep van een Imp, Voidwalker, Succubus, Incubus of Felhunter is 6 seconden sneller en kost 50% minder mana (de Soul Shard heb je nog steeds nodig); cooldown 5 minuten. Demonic Brand en Decimation (talenten, passief) vanaf 25.
 - 30: Soul Link (**Shift-X**, een talent; je hebt eerst Demonic Sacrifice nodig): 30% van de schade op jou gaat naar je demon, en jullie doen allebei 3% meer schade. Hij blijft zolang je demon er is. De Felhunter (quest; Spell Lock op 36). Demonic Knowledge (een talent, passief). Daarna Master Demonologist (een talent, passief) vanaf 35.
 - 40: Demonic Pact (een talent, passief; je hebt eerst Soul Link nodig): de buff van Demonic Sacrifice blijft als je een andere demon oproept. Pas nu loont Demonic Sacrifice. Howl of Terror (**Shift-F**), de Felsteed (quest). Daarna Death Coil (**X**) op 42, Soul Fire (**Q**) op 48.
-- 50: Inferno (**F3**): een Infernal; elke keer 1 Infernal Stone; cooldown 1 uur. Verder sterkere ranks.
+- 50: Inferno (**F3**, class-quest in Felwood): een Infernal; elke keer 1 Infernal Stone; cooldown 1 uur; alleen buiten. Hij luistert 5 minuten naar je; neem hem daarna over met Subjugate Demon (kost een Soul Shard). Verder sterkere ranks.
 - 60: Bane of Doom (**F1**). Verder sterkere ranks.
 **Beginnersfouten:**
 - Searing Pain vóór je Demonic Brand hebt. Hij maakt veel threat en trekt de vijand van je demon af.
@@ -1037,7 +1037,7 @@ Vanaf level 1 (Shadow Bolt en Immolate). Grote vuur- en shadow-klappen, en hij k
 		-- Paladin (17 nov 2026), zelfde band en volgorde als in Modules/ForeverHowToPlay.lua.
 		PALADIN = {
 			{ band = 1, title = "Holy: healer", body = [[
-Vanaf level 1: Holy Light heb je vanaf het begin. Een **healer** houdt de groep in leven. De gidsen zijn het oneens over hoe goed Holy alleen levelt: sommige zeggen level als Retribution en heal in dungeons, andere noemen Holy een vrij stevige boom om te levelen, het best met een vriend. De eigen knoppen van de boom komen op 20 (Divine Favor), 25 (Oath of Light), 30 (Holy Shock) en 40 (Light's Vigil).
+Vanaf level 1: Holy Light heb je vanaf het begin (Undead Paladins krijgen hem op 2, uit een quest). Een **healer**houdt de groep in leven. De gidsen zijn het oneens over hoe goed Holy alleen levelt: sommige zeggen level als Retribution en heal in dungeons, andere noemen Holy een vrij stevige boom om te levelen, het best met een vriend. De eigen knoppen van de boom komen op 20 (Divine Favor), 25 (Oath of Light), 30 (Holy Shock) en 40 (Light's Vigil).
 **Simpele volgorde (in een groep):**
 Vóór de pull: Blessing of Wisdom (**Shift-V**, vanaf 14) op jezelf, Blessing of Kings (**Shift-X**, vanaf 20) op de anderen. Aura: Retribution Aura (**Ctrl-2**, vanaf 16) tijdens het levelen; vóór 16 Devotion Aura (**Ctrl-1**). Concentration Aura (**Ctrl-3**, vanaf 22) als casters veel geraakt worden.
 1. Oath of Light (**Shift-R**, vanaf 25) op de tank. Hij duurt 1 uur, en maar één speler kan hem hebben.
@@ -1046,7 +1046,7 @@ Vóór de pull: Blessing of Wisdom (**Shift-V**, vanaf 14) op jezelf, Blessing o
 4. Holy Shock (**F4**, vanaf 30) als er geen tijd is om te casten, of terwijl je loopt.
 5. De hele groep gewond: Light's Vigil (**Shift-F1**, vanaf 40) op één speler, dan Holy Shock (**F4**) op diezelfde speler.
 6. Divine Favor (**Shift-3**, vanaf 20) vóór een heal die groot moet zijn.
-7. Een slecht effect op een vriend: Purify (**Shift-C**, vanaf 8), later Cleanse (vanaf 42).
+7. Poison of disease op een vriend: Purify (**Shift-C**, vanaf 8); later Cleanse (vanaf 42), die ook magie weghaalt.
 8. Nood: Lay on Hands (**Q**, vanaf 10). Hij gebruikt alle mana op die je nog hebt.
 Niets te healen: je seal (**3**), Judgement (**2**, vanaf 4) en Holy Strike (**1**, vanaf 6) van dichtbij. Alleen: speel zoals een Retribution Paladin; vanaf 30 is Holy Shock (**F4**) op de vijand je ene sterke schadeknop.
 **Per 10 levels:**

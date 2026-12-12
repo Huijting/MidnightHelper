@@ -77,13 +77,13 @@ ns.FOREVER_BLOCK_CLASSES.PALADIN = {
 		["3"] = { base = { "Seal of Command", "Seal of Righteousness" }, why = "your seal: Command once you have it, else Righteousness" },
 		-- 24 Nov 2026 (same fallback as the Warlock's key 3, Sparring 24-11): Hammer of Wrath comes at 44, Exorcism at 20, so
 		-- key 4 was empty from 20 to 43 while Exorcism sat on Shift-4. Exorcism here until you have Hammer of Wrath.
-		["4"] = { base = { "Hammer of Wrath", "Exorcism" }, why = "execute at 20% health; Exorcism until Hammer of Wrath (44)" },
+		["4"] = { base = { "Hammer of Wrath", "Exorcism" }, why = "execute: Hammer of Wrath (44), only on an enemy at 20% health or less; before 44 Exorcism here (Undead and Demons only)" },
 		["Q"] = { base = "Lay on Hands", why = "big cooldown and emergency: full heal, all your mana" },
 		["E"] = { base = "Hammer of Justice", why = "no interrupt: this stun stops a cast" },
 		["R"] = { base = "Blessing of Freedom", why = "movement: nothing can slow you for a while" },
 		["F"] = { base = "Seal of Fury", why = "tank seal: with it on, Judgement taunts" },
 		["Z"] = { base = { "Divine Shield", "Divine Protection" }, why = "your shield: one key, they share a cooldown" },
-		["X"] = { base = "Templar's Bulwark", why = "second defensive: absorbs damage for 8 seconds" },
+		["X"] = { base = "Templar's Bulwark", why = "second defensive: absorbs damage for 8 seconds; not within a minute of Z or Blessing of Protection (Forbearance)" },
 		["C"] = { base = "Holy Light", why = "big heal: your big defensive when you are alone" },
 		-- 24 Nov 2026 (gap check, Sparring 24-11: "zoek het uit en los het op als het zeker is"): Repentance is a deep
 		-- Retribution talent, so V stayed empty for most paladins all game. Turn Undead (trainer, 24) is crowd control too:
@@ -107,6 +107,6 @@ ns.FOREVER_BLOCK_CLASSES.PALADIN = {
 		["CTRL-4"] = { base = "Blessing of Wisdom", why = "Blessing of Wisdom (60 min); the Greater one is on block D" },
 		["CTRL-Q"] = { base = "Blessing of Might", why = "Blessing of Might (60 min); the Greater one is on block D" },
 		["CTRL-E"] = { base = "Blessing of Kings", why = "Blessing of Kings (60 min); the Greater one is on block D" },
-		["CTRL-R"] = { pair = { cond = "[combat]", first = "Divine Intervention", second = "Redemption" }, why = "Redemption brings a friend back; in a fight Divine Intervention" },
+		["CTRL-R"] = { pair = { cond = "[combat]", first = "Divine Intervention", second = "Redemption" }, why = "Redemption brings a friend back; in a fight Divine Intervention: YOU die, and one party member is safe for 3 minutes (1-hour cooldown)" },
 	},
 }

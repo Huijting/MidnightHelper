@@ -392,6 +392,18 @@ local function MageArcanePowerTpl()
 	return "#showtooltip {12042}\n/use 13\n/use 14\n/cast {12042}"
 end
 
+local function WarlockDemonSacTpl()
+	-- 12 Dec 2026 (Warlock controleronde A2 + B2, tooltips 18788/425464 GEMETEN): summoning any demon after Demonic
+	-- Sacrifice removes the buff, unless you have Demonic Pact (425464) and summon a DIFFERENT demon. So this macro
+	-- (sacrifice + summon in one press) only comes with Demonic Pact (40 at the earliest).
+	if not KnownSpell(425464) then
+		return nil, "FMAC_WHY_LEVEL_FMT", (ns.ForeverTalentLevel and ns.ForeverTalentLevel(40)) or 40
+	end
+	-- Same keys as the Summon macro (B2: they differed, an easy way to pick the wrong demon): Imp, Shift = Voidwalker,
+	-- Ctrl = Succubus, Alt = Felhunter.
+	return "#showtooltip {18788}\n/cast {18788}\n/cast [mod:shift] {697}; [mod:ctrl] {712}; [mod:alt] {691}; {688}"
+end
+
 local function DruidProwlTpl()
 	-- The cat's number on the form bar is read from the client (docs §5: it shifts when a druid skipped a form quest).
 	if GetNumShapeshiftForms and GetShapeshiftFormInfo then
@@ -718,7 +730,7 @@ local SPEC_MACROS = {
 		tpl = "#showtooltip {19263}\n/cast {19263}\n/cast !{13163}" },
 	-- PALADIN spec 1
 	{ class = "PALADIN", spec = 1, key = "lightsvigil", name = "Light Vigil", need = 1310911, level = 40, talent = true, warn = nil, credit = "cwf", -- NEW #2 (#1 = built holyshock)
-		tpl = "#showtooltip [mod:shift] {1311606}; {1310911}\n/cast [mod:shift,@mouseover,exists,nodead][mod:shift,exists,nodead] {1311606}; [@mouseover,help,nodead][help,nodead][@player] {1310911}" },
+		tpl = "#showtooltip [mod:shift] {1311606}; {1310911}\n/cast [mod:shift,@mouseover,exists,nodead][mod:shift,exists,nodead][mod:shift,@player] {1311606}; [@mouseover,help,nodead][help,nodead][@player] {1310911}" },
 	{ class = "PALADIN", spec = 1, key = "divinefavor", name = "DivineFavor", need = 20216, level = 20, talent = true, warn = nil, credit = "cwf", -- NEW #3
 		tpl = "#showtooltip [mod:shift] {19750}; {635}\n/cast {20216}\n/cast [mod:shift,@mouseover,help,nodead][mod:shift] {19750}; [@mouseover,help,nodead][help,nodead][@player] {635}",
 		tplShort = "#showtooltip\n/cast {20216}\n/cast [mod:shift] {19750}; [@mouseover,help,nodead][help,nodead][@player] {635}" },
@@ -728,7 +740,9 @@ local SPEC_MACROS = {
 	{ class = "PALADIN", spec = 2, key = "judgement", name = "Judgement", need = 20271, level = 4, talent = false, warn = nil, credit = nil, -- P4 #1
 		tpl = "#showtooltip {20271}\n/cast [mod:shift,@mouseover,harm,nodead][mod:shift] {1310994}; [@mouseover,harm,nodead][] {20271}" },
 	{ class = "PALADIN", spec = 2, key = "righteous", name = "Righteous", need = 407632, level = 40, talent = false, warn = nil, credit = "cwf", -- NEW #2
-		tpl = "#showtooltip [mod:shift] {679}; {407632}\n/startattack\n/cast [mod:shift] {679}; {407632}" },
+		-- 12 Dec 2026 (Paladin derde check punt 1): Shift = Holy Strike was useless, the two share cooldown Category 2404
+		-- (GEMETEN). How 407632 is learned in Forever is not settled (only SoD rune 410013 in DB2) -> TESTLIJST.
+		tpl = "#showtooltip {407632}\n/startattack\n/cast {407632}" },
 	{ class = "PALADIN", spec = 2, key = "holyshield", name = "Holy Shield", need = 20925, level = 30, talent = true, warn = nil, credit = "cwf", -- NEW #3
 		tpl = "#showtooltip {20925}\n/startattack\n/cast {20271}\n/cast {20925}" },
 	-- PALADIN spec 3
@@ -796,8 +810,8 @@ local SPEC_MACROS = {
 		tpl = "#showtooltip {18265}\n/cast [@mouseover,harm,nodead][] {18265}" },
 	-- WARLOCK spec 2
 	{ class = "WARLOCK", spec = 2, key = "demonsac", name = "Demon Sac", need = 18788, level = 20, talent = true, warn = nil, credit = "cwf", -- NEW #2 (#1 = built summon)
-		tpl = "#showtooltip {18788}\n/cast {18788}\n/cast [mod:shift] {688}; [mod:ctrl] {697}; [mod:alt] {712}; {691}",
-		tplShort = "#showtooltip\n/cast {18788}\n/cast [mod:shift] {688}; [mod:ctrl] {697}; [mod:alt] {712}; {691}" },
+		tplFn = WarlockDemonSacTpl,
+		tplShort = "#showtooltip\n/cast {18788}\n/cast [mod:shift] {697}; [mod:ctrl] {712}; [mod:alt] {691}; {688}" },
 	{ class = "WARLOCK", spec = 2, key = "healthfunnel", name = "HealthFunnel", need = 755, level = 12, talent = false, warn = nil, credit = "cwf", -- W3 #3
 		tpl = "#showtooltip {755}\n/stopcasting [mod:shift]\n/stopmacro [mod:shift]\n/cast [@pet,exists,nodead,nochanneling] {755}" },
 	{ class = "WARLOCK", spec = 2, key = "searingpain", name = "Searing Pain", need = 5676, level = 18, talent = false, warn = nil, credit = "cwf", -- NEW #4

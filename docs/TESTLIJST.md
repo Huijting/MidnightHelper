@@ -35,6 +35,36 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 12 dec (Warlock- en Paladin-controleronde) — FOREVER (`/reload` is genoeg)
+
+Twee helpers keken alle Warlock- en Paladin-teksten na, daarna een derde check en een releasepoort. Dit veranderde.
+
+**Warlock**
+- [ ] "How you play" → Warlock: Inferno (class quest in Felwood, alleen buiten, 5 minuten, daarna Subjugate Demon),
+      Curse of Tongues "(from 26)", Fear-fout "Curse of Recklessness does not help here", Amplify Curse "50% … or Curse of
+      Exhaustion 20%; within 30 seconds", Fel Domination "6 seconds … 50% less mana … cooldown 5 minutes".
+- [ ] **Demon Sac-macro** (Demonology): zonder het talent Demonic Pact staat er "(from level 40)" en maakt MH hem niet.
+      Met Demonic Pact: offer je demon en druk een ANDERE toets dan die demon (geen toets = Imp, Shift = Voidwalker, Ctrl =
+      Succubus, Alt = Felhunter, net als je Summon-macro). Kijk of de buff van 2 uur blijft staan.
+- [ ] MH-macro's (muis op de knop): Fear "(then your demon comes back first)", Demon Button "Careful with the Voidwalker",
+      Summon "Fel Domination too (a talent, from level 25)".
+- [ ] Gnome-Warlock met Eureka: zet Immolate op een oefenpop, met en zonder Eureka. In het combat log: de eerste klap
+      hoort 10% hoger, de brand-tikken gelijk. (Helpers: AFGELEID uit de data.)
+- [ ] Een Firestone of Spellstone op je wapen, daarna een wizard oil erop: blijven ze allebei staan? (Blizzard 7 okt zegt ja.)
+
+**Paladin**
+- [ ] "How you play" → Paladin: Purify "one poison and one disease (not magic, not curses)", blessings "the long ones
+      (Might, Wisdom, Kings) last 60 minutes", Hall of Thanes "(in an Alliance city, open to both) from 13" (ook bij de
+      Druid).
+- [ ] Blok-uitleg (muis op de toets): X Templar's Bulwark "not within a minute of Z …", Ctrl-R Divine Intervention "YOU
+      die …", 4 "Hammer of Wrath (44) … before 44 Exorcism (Undead and Demons only)".
+- [ ] **Light's Vigil-macro** (Holy, vanaf 40): Shift ingedrukt zonder doel en zonder muis-over = Holy Shock op jezelf
+      (vroeger Light's Vigil).
+- [ ] **Ret-Paladin, quest-beloning** (Rob koos "Wissel op 35"): onder 35 wint een item met Strength van een item met
+      evenveel Intellect. Vanaf Champion of the Light (35) tellen ze even zwaar. Geldt met en zonder gekozen richting.
+- [ ] **Hammer of the Righteous** (Prot, 40+): typ `/dump IsPlayerSpell(407632)`. true of false? Hoe je hem leert, weten we
+      niet. De macro heeft geen Shift meer (Holy Strike deelt dezelfde cooldown).
+
 ## 12 dec (Mage-controleronde) — FOREVER, Mage (`/reload` is genoeg)
 
 Twee helpers keken alle Mage-teksten na, daarna een derde check en een releasepoort. Dit veranderde.

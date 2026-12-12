@@ -398,7 +398,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_PULL_STANCE_FMT = "Pullen? %s (%s) wirkt nur in %s (%s). Nutz ihn dort, dann zurück in %s (%s).",
 	FHOWTO_EARLY_HOW_FMT = "Gegner bei 20 %% Gesundheit oder weniger, oder läuft er weg? %s (%s).",
 	FHOWTO_EARLY_BIGHIT_FMT = "Großer Schaden kommt? %s (%s).",
-	FHOWTO_EARLY_TAUNT2_FMT = "Läuft ein Gegner zu jemand anderem, und %s ist nicht bereit? %s (%s).",
+	FHOWTO_EARLY_TAUNT2_FMT = "Läuft ein Gegner zu jemand anderem, und %s ist nicht bereit? %s (%s), mit Siegel des Furors aktiv.",
 	FHOWTO_EARLY_DISPEL_FMT = "Ein schlechter Effekt auf einem Freund? %s (%s) entfernt ihn.",
 	FHOWTO_EARLY_BIGHEAL_FMT = "Eine Heilung, die groß sein muss? Zuerst %s (%s): Deine nächste Heilung ist sicher kritisch.",
 	FHOWTO_EARLY_VIGIL_FMT = "Die ganze Gruppe verletzt? %s (%s) auf einen Spieler, dann %s auf denselben Spieler.",
@@ -511,7 +511,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_SSTRIKE_TIP_FMT = "Nach %s trifft dein nächster %s härter: Nutze ihn jetzt, wenn die Schocks bereit sind.",
 	FHOWTO_EARLY_MAGMA_TIP_FMT = "Gegen mehrere Gegner: stattdessen %s (Block D), wenn dein Mana reicht.",
 	-- 30 Nov 2026 (Warlock check A+B).
-	FHOWTO_EARLY_SHARD_FMT = "Brauchst du einen Seelensplitter? %s (%s) als letzter Treffer: Ein Kill damit gibt immer einen.",
+	FHOWTO_EARLY_SHARD_FMT = "Brauchst du einen Seelensplitter? %s (%s) als letzter Treffer: Ein Kill damit gibt immer einen (nicht von grauen, zu leichten Gegnern).",
 	FHOWTO_EARLY_FEAR2_FMT = "Zwei Gegner? DoTs auf den ersten, dann %s (%s) auf ihn, und bekämpf den zweiten. Schaden kann den Effekt brechen.",
 	FHOWTO_EARLY_TRANCE_FMT = "%s leuchtet auf? %s (%s): Jetzt ist der Zauber spontan.",
 	FHOWTO_EARLY_SBURN_FMT = "Stirbt der Gegner innerhalb von 8 Sekunden? %s (%s): Du bekommst den Seelensplitter zurück. Mit %s 5/5: jedes Mal, wenn der Zauber bereit ist.",
