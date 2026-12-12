@@ -38,6 +38,19 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
       tooltip zegt "Why Aspect of the Hawk: it is the one you cast last" terwijl Rob als laatste Cheetah castte (MH sloeg
       Cheetah over, `neverPick` in ForeverBuffs hunterAspect). Fix: is er een neverPick-aspect later gecast, zeg dan "the
       last fighting aspect you cast" (of zeg dat altijd); zelfde voor `/mh buffs` "[cast last]". Alle talen, TESTLIJST.
+   1c. **FOUT aspect-knop (Sparring 12-12).** Rob, letterlijk: *"Als ik Aspect of the Monkey heb gehad, dan krijg ik
+      inderdaad eerst de andere, Aspect of the Hawk. Die ging goed. Ondertussen werd ik aangevallen en dan verdwijnt, zoals
+      afgesproken, de knop. Maar toen ik uit aangevallen was, dus toen ik niet meer in het gevecht was, toen kwam Aspect of
+      the Monkey."* Zelf Monkey aangezet? *"Nee, niets aangezet"*. Rob wil: *"Laatste vecht-aspect"*.
+      Wat (8) zag (GEMETEN in de code, niet in het spel): `Last()[key]` verandert ALLEEN in castEv (ForeverBuffs.lua
+      r.822-842) bij UNIT_SPELLCAST_SUCCEEDED "player" met een spellID uit CHOICE_OF (r.800-820, gevuld uit IDS[name]);
+      er is geen reset bij PLAYER_REGEN in dat stuk. Vermoedens (AFGELEID, nameten): (a) een id in IDS["Aspect of the
+      Monkey"] (of een effect-spell) vuurt ook bij iets anders in een gevecht, bv. een proc of een spell die Monkey zelf
+      opnieuw zet; (b) "Hawk" werd niet als SUCCEEDED gezien (andere rank/id dan in IDS), dus Last bleef Monkey en het
+      aanbieden van Hawk vóór het gevecht kwam via een andere weg (neverPick/huidige aura?) — lees PickChoice r.205-220 en
+      de knop (MissingBuff.lua) samen; (c) de knop leest na het gevecht iets anders dan Last (aura-scan). Bouw ook: sla bij
+      elke wijziging id + naam + tijd op (bv. Last()[key.."_src"]) en laat `/mh buffs` tonen "[cast last: <naam> (id
+      <id>) om <tijd>]". Commit en push.
    2. **Druid** (zelfde aanpak als Shaman hieronder). Hall of Thanes-zin is al goed. 3. **Priest** (Power Infusion pas
       NA de tuning van 16 dec, eerst DB2 meten).
 
