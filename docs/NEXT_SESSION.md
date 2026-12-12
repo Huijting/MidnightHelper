@@ -19,9 +19,9 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 🚀 **RELEASE 5.19.0 (Bouwchat 12-12 (9), 12 dec laat)** — Rob via Sparring, letterlijk: *"Ik heb een reload gedaan. Ik
    krijg geen rode foutmelding, en Wit met helpen gaat normaal open, dus hier komt hij aan, letterlijk go."* Minor-bump
-   (veel nieuwe functies). Gather-seed 134 plekken / 6 kaarten. Tag v5.19.0 gepusht → packager uploadt beide zips. ⏭️
-   Ochtend: CF-API (`curseforge.com/api/v1/mods/1528577/files`) nakijken of BEIDE bestanden er staan, dan SITE_SEIN
-   "getagd" → "staat op CurseForge" (bovenste 5 regels). Druid/Priest zitten er NIET in.
+   (veel nieuwe functies). Gather-seed 134 plekken / 6 kaarten. Tag v5.19.0 (823dd8c), run 49021923683 groen. ✅ STAAT
+   OP CURSEFORGE (GEMETEN, CF-API 12 dec): 10254992 (12.0.7-12.1.7) en 10255061 -forever (1.60.1), beide status 4.
+   SITE_SEIN bijgewerkt, site-chat geseind. Druid/Priest zitten er NIET in.
 
 ⏭️⏭️ **VOOR MORGEN (13 dec) — EERST** (Sparring 12-12: *"De Druid en de Priest gaan naar morgen; Rob is moe."*):
    1. **Druid** (klus 6, aanpak "VOOR DE OPVOLGER (Bouwchat 12-12 (7))" hieronder). Stuk 1 en 2 zijn AL gecontroleerd
@@ -31,6 +31,11 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
       Stats r.90/187/215, ForeverDirection r.271, ForeverTalentNext r.223, ForeverWeapons "Which weapon?" r.~290-310),
       derde check, bouwen in alle talen, releasepoort. 2. **Priest** (Power Infusion pas NA de tuning van 16 dec).
    3. Aspect-knop 1c: Robs "changed by"-regel uit `/mh buffs` afwachten (zie 1c hieronder).
+   4. **Pull-lampje: tekst kloppend maken** (Sparring 12-12, na Robs test: *"het werkt"*, kaartje gezien). NEWC_PULL_BODY
+      en FPULL_SW_DESC zeggen "next to your target frame", maar het lampje staat bovenop de nameplate van je target en
+      alleen zonder nameplate bij het target frame (ForeverPull.lua kop + b4bd4ca). Voorstel: "a small light above your
+      target (on its nameplate)". Alle talen (NEWC_PULL_BODY/FPULL_SW_DESC: enUS, nlNL, ForeverClassQuests_* incl. esMX).
+      Ook FPULL_SW "Pull light next to your target" nalezen.
 
 🧱 **BOUWCHAT 12-12 (9): PULL-LAMPJE STANDAARD UIT** (Rob via Sparring, letterlijk: *"Kan je dat standaard uitzetten als
    mensen dat krijgen, en dat we gewoon een melding gaan maken van: 'Hey, dit is nieuw. Wil je het aan of wil je het uit
