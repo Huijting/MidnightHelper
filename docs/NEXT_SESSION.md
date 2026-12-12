@@ -40,15 +40,32 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      Alliance" → meenemen in hun eigen controleronde. Releasepoort-B1 vond de tank-stats-zin te stellig ("Stamina first";
      drie gidsen zetten Expertise/Hit eerst) — oude tekst, één helper. Bloodrage "a bit more" = precies 10 Rage over 10 s.
    TESTLIJST "12 dec (Warrior-controleronde)".
-   🟡 **Mage (zelfde commit, deels)**: controleronde 3×A+B klaar (`MAGE_CONTROLERONDE_*`: A1 0F/2T, B1 0F/1T, A2 1F/4T,
-   B2 3F/5T, A3 0F/1T, B3 0F/2T). Al gebouwd (A+B eens): Improved Channeling "5 points; with all 5 … 70%" (HowToPlay Arcane
-   "10:"); macroteksten Arcane Wrath "PoM (from 30) … AP (from 40)", Ice Block "Cold Snap (Frost talent, from 30)", Ice Lance
-   "Cone of Cold (from 26)" (alle talen); ForeverMainStats MAGE class-rij `equal = true`. Derde check
-   `MAGE_DERDE_CHECK_2026-12-12.md` binnen, nog te bouwen: AP-macro tplFn zonder Arcane Blast, `/stopcasting` uit Arcane
-   Wrath-macro, FWADV_MAG_7 + zwaard-scroll, KEEP_ALWAYS.MAGE Mage Armor (laatst gecaste armor), dan releasepoort Mage.
+   ✅ **Mage KLAAR** (commit 771084a deels, rest in de volgende commit): controleronde 3×A+B (`MAGE_CONTROLERONDE_*`: A1
+   0F/2T, B1 0F/1T, A2 1F/4T, B2 3F/5T, A3 0F/1T, B3 0F/2T); derde check `MAGE_DERDE_CHECK_2026-12-12.md`; releasepoort
+   `RELEASEPOORT_MAGE_ZINNEN_2026-12-12.md` + `RELEASEPOORT_MAGE_{A,B}{1,2}_2026-12-12.md`: **0 FOUT in alle 4, poort dicht**.
+   Gebouwd: Improved Channeling "5 points; with all 5 … 70%" (HowToPlay Arcane "10:"); macroteksten Arcane Wrath "PoM (from
+   30) … AP (from 40)", Ice Block "Cold Snap (Frost talent, from 30)", Ice Lance "Cone of Cold (from 26)", Arcane Power "then
+   Arcane Blast if you have it (Arcane Blast waits until a channel ends)" (A2+B2 releasepoort: "never cuts off a channel"
+   beloofde te veel); FWADV_MAG_7 + zwaard-scroll 277489 (16 scrolls: 12 staf, 3 dolk, 1 zwaard, GEMETEN SpellEquippedItems);
+   ForeverMainStats MAGE class-rij `equal = true`. Code: `MageArcanePowerTpl` (zonder Arcane Blast 400574 geen AB in de
+   macro; AP vraagt alleen PoM, TraitEdge 124786); `/stopcasting` uit de Arcane Wrath-macro (3,5 s cast brak zichzelf af).
+   Alle talen (it heeft FMAC_S_MAGE_* niet; valt terug op Engels).
+   - VERWORPEN: Ice Barrier + Cold Snap (Cold Snap is de enige ouder, edge 124783); "after Arcane Blast" (edge 136763);
+     keys12 zonder Arcane Intellect/Brilliance (ForeverBlock.lua:74-76 leest `pair` al, zelf GEMETEN); KEEP_ALWAYS.MAGE
+     Mage Armor (al geregeld: noot "(mana runs out before your health? Mage Armor instead)", HowToPlay r.2534, Rob 1 dec).
+   - ⏭️ Open: Conjure Water/Food-getallen (HowToPlay r.182, A1 T2; derde check ONBESLIST, niet gemeten: 10145 stap 2,25,
+     10140 maakt 10, tuning-spell 442543). Releasepoort-B2: Arcane Power kan bij een tweede druk wegvallen (Classic-bug
+     2020; Forever niet gemeten) → TESTLIJST; zo ja `!{12042}`. Fire Blast/Ice Lance delen 8 s (Category 19) — tekst noemt
+     Fire Blast als keuze, niet fout.
+   TESTLIJST "12 dec (Mage-controleronde)".
+   ⚠️ Les: de voordeur (`probe_job.txt`) botste weer vaak; 4 tegelijk is het maximum. Helpers met >5 punten lopen tegen 60
+   beurten: stuur "schrijf NU je rapport".
 
-⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 12-12 (6)) — KLUS 6 GAAT DOOR** (Sparring 12-12; Rob letterlijk: *"Ja ik volg je
-   advies."*). Volgorde: **Warrior, Mage**, dan Warlock, Paladin, Shaman, Druid, Priest. **Twee classes per bouwchat.**
+⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 12-12 (7) of later) — KLUS 6 GAAT DOOR** (Sparring 12-12; Rob letterlijk: *"Ja ik
+   volg je advies."*). Hunter, Rogue, **Warrior, Mage KLAAR** (zie Bouwchat 12-12 (6) hieronder). Volgende: **Warlock,
+   Paladin**, dan Shaman, Druid, Priest. **Twee classes per bouwchat.** Paladin/Druid: neem ook "Hall of Thanes for the
+   Alliance" (HowToPlay r.1154/1167) mee — hij is open voor beide (Warrior-tekst zegt nu "in an Alliance city, open to both").
+   Briefs: zie de WARRIOR_/MAGE_-rapporten (kop) of deze aanpak; regels per class-blok: grep `^\t<CLASS> = {`.
    Per class dezelfde aanpak als Hunter/Rogue:
    1. Volledige controleronde level 1-60, A + B allebei mh-research (Opus), **3 stukken per class** (zoals de Rogue):
       stuk 1 = ForeverHowToPlay class-blok + rol-blok (grep `^\t<CLASS> = {` in Modules/ForeverHowToPlay.lua); stuk 2 =

@@ -383,6 +383,15 @@ local function WarriorChargeTpl()
 	return "#showtooltip\n/startattack\n/cast [nocombat,stance:" .. st .. "] {100}; [combat,stance:3] {20252}; [nocombat] {2457}; {2458}"
 end
 
+local function MageArcanePowerTpl()
+	-- 12 Dec 2026 (Mage derde check punt 2): Arcane Power (12042) needs only Presence of Mind (TraitEdge 124786,
+	-- GEMETEN), so a Mage can have it without the Arcane Blast talent (400574). Then: no Arcane Blast in the macro.
+	if KnownSpell(400574) then
+		return "#showtooltip {400574}\n/use 13\n/use 14\n/cast {12042}\n/cast [nochanneling] {400574}"
+	end
+	return "#showtooltip {12042}\n/use 13\n/use 14\n/cast {12042}"
+end
+
 local function DruidProwlTpl()
 	-- The cat's number on the form bar is read from the client (docs §5: it shifts when a druid skipped a form quest).
 	if GetNumShapeshiftForms and GetShapeshiftFormInfo then
@@ -756,11 +765,14 @@ local SPEC_MACROS = {
 		tpl = "#showtooltip {1064}\n/cast [@mouseover,help,nodead][help,nodead][@player] {1064}" },
 	-- MAGE spec 1
 	{ class = "MAGE", spec = 1, key = "arcanepower", name = "Arcane Power", need = 12042, level = 40, talent = true, warn = nil, credit = "cwf", -- NEW #1
-		tpl = "#showtooltip {400574}\n/use 13\n/use 14\n/cast {12042}\n/cast [nochanneling] {400574}" },
+		tpl = "#showtooltip {400574}\n/use 13\n/use 14\n/cast {12042}\n/cast [nochanneling] {400574}",
+		tplFn = MageArcanePowerTpl },
 	{ class = "MAGE", spec = 1, key = "arcaneblast", name = "Arcane Blast", need = 400574, level = 20, talent = true, warn = nil, credit = "cwf", -- NEW #2
 		tpl = "#showtooltip {400574}\n/cast [mod:shift,nochanneling] {5143}; [mod:ctrl,nochanneling] {116}; [nochanneling] {400574}" },
 	{ class = "MAGE", spec = 1, key = "arcanewrath", name = "Arcane Wrath", need = 1326079, level = 25, talent = true, warn = nil, credit = "cwf", -- NEW #3
-		tpl = "#showtooltip {1326079}\n/stopcasting\n/use [mod:shift] 13\n/use [mod:shift] 14\n/cast [mod:shift] {12042}\n/cast {12043}\n/cast {1326079}" },
+		-- 12 Dec 2026 (Mage derde check punt 3): no /stopcasting. Arcane Wrath has a 3.5 s cast (GEMETEN); without
+		-- Presence of Mind a second press cut off and restarted your own Arcane Wrath.
+		tpl = "#showtooltip {1326079}\n/use [mod:shift] 13\n/use [mod:shift] 14\n/cast [mod:shift] {12042}\n/cast {12043}\n/cast {1326079}" },
 	-- MAGE spec 2
 	{ class = "MAGE", spec = 2, key = "pyroopener", name = "Pyro Opener", need = 11366, level = 20, talent = true, warn = nil, credit = "cwf", -- NEW #1
 		tpl = "#showtooltip [nocombat] {11366}; {133}\n/cast [nocombat] {11366}; {133}" },

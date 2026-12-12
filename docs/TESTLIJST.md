@@ -35,6 +35,24 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 12 dec (Mage-controleronde) — FOREVER, Mage (`/reload` is genoeg)
+
+Twee helpers keken alle Mage-teksten na, daarna een derde check en een releasepoort. Dit veranderde.
+
+- [ ] "How you play" → Arcane, regel "10:": Improved Channeling "(5 points; with all 5, Arcane Missiles is no longer cut
+      short … 70% chance …)".
+- [ ] MH-macro's (muis op de knop): Arcane Wrath "Presence of Mind (from level 30) … Arcane Power (from 40)", Ice Block
+      "Cold Snap (Frost talent, from level 30)", Ice Lance "Cone of Cold (from level 26)", Arcane Power "then Arcane Blast
+      if you have it (Arcane Blast waits until a channel ends)".
+- [ ] **Arcane Wrath-macro** (Arcane, vanaf 25): druk hem twee keer snel achter elkaar zonder Presence of Mind. Je cast
+      gaat gewoon door (vroeger brak de tweede druk hem af en begon hij opnieuw). Druk je hem midden in een Frostbolt, dan
+      wacht hij nu tot die klaar is.
+- [ ] **Arcane Power-macro zonder Arcane Blast** (alleen als je Arcane Power hebt maar Arcane Blast niet koos): het icoon
+      is Arcane Power en de macro geeft geen foutregel. Druk hem ook twee keer: blijft de Arcane Power-buff staan?
+- [ ] Wapen-advies (FWADV, Mage-scrolls): "…a few a dagger, and one (Scroll of Imbue Spark) a sword."
+- [ ] Mage zonder gekozen richting, een item met Intellect en een met Spirit: ze tellen nu even zwaar (zoals al in elke
+      richting).
+
 ## 12 dec (Warrior-controleronde) — FOREVER, Warrior (`/reload` is genoeg)
 
 Twee helpers keken alle Warrior-teksten na, daarna een derde check en een releasepoort. Dit veranderde.
