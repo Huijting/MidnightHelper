@@ -6,7 +6,8 @@ local _, ns = ...
 	Rob, 6 Nov 2026: "Ja, 1 tot en met 5" (after "vertrouw ik op jouw expertise mbt de classes"), so this is the proposal
 	from docs/forever/FOREVER_ROGUE_2026-11-06.md as written. The open questions there were settled with the proposal's
 	own pick: Garrote on 1 in Stealth, Pick Pocket on F in Stealth (Feint on F outside it), racial heals on F4, ranged on
-	Shift-2 by equipped weapon, C stays empty, poisons (items) stay on block D.
+	Shift-2 by equipped weapon, C stays empty, poisons (items) stay on block D. (12 Dec 2026: in the 12 x 4 block, keys12,
+	C holds Preparation; "C stays empty" is the old layout.)
 	Stealth = form 30 with BonusActionBar 1 (DB2 70790); stealth spells guard the base spells with [nobonusbar:1].
 ]]
 

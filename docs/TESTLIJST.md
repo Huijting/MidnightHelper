@@ -35,6 +35,22 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 12 dec (Rogue-controleronde) — FOREVER, Rogue (`/reload` is genoeg)
+
+Alleen lezen, behalve de laatste.
+
+- [ ] "How you play" → Assassination, regel "30: Venom …": Seal Fate "can give you an extra point (a 33% chance per
+      talent point, so always with all 3)".
+- [ ] MH-macro's (muis op de knop): Opener noemt de levels (Ambush 18 met een dagger, Cheap Shot 26, Garrote 14). Pick
+      Pocket: "Cheap Shot (from level 26; Shift = Garrote, from 14)". Stealth: Sprint "from level 10". Finisher: Slice and
+      Dice "from level 10". Cold Blood: "(once you have Mutilate)".
+- [ ] "Which weapon?": Mutilate "level 40 at the earliest, up to 5 levels sooner with the Legacy perk Talented".
+      Subtlety: "Hemorrhage hits harder with a dagger equipped, Ghostly Strike with one in your main hand".
+- [ ] Kies de richting Assassination. Bovenaan "How you play": de Mutilate-regel noemt "at the earliest at level 40". Heb
+      je de Legacy-perk Talented, dan staat daar een lager level (40 min je Talented-rang).
+- [ ] Test (als je een Rogue met Mutilate hebt): dolk in de main hand, zwaard in de off-hand. Werkt Mutilate? Onze
+      tekst zegt van niet ("needs a dagger in each hand"). Meld wat je ziet.
+
 ## 12 dec (Hunter-controleronde: zes reparaties) — FOREVER, Hunter (`/reload` is genoeg)
 
 Twee helpers keken alle Hunter-teksten na. Dit is wat er veranderde.

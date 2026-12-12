@@ -315,7 +315,10 @@ function ns.ForeverDirectionBlock()
 	for _, n in ipairs(g.needs or {}) do
 		local s = ns:L("FDIRB_NEEDS_FMT"):format(SpellNameOf(n[1]), NeedName(n[2]))
 		if n[3] then
-			s = s .. " " .. ns:L("FDIRB_TALENT_FMT"):format(n[3])
+			-- 12 Dec 2026 (Rogue controleronde A3 T2 + B3 F1): the Legacy perk Talented, like everywhere else MH shows a
+			-- talent level (the promise in the header above; Mutilate = 30 points in Assassination, TraitCond 43439).
+			local lvl = ns.ForeverTalentLevel and ns.ForeverTalentLevel(n[3]) or n[3]
+			s = s .. " " .. ns:L("FDIRB_TALENT_FMT"):format(lvl)
 		end
 		lines[#lines + 1] = "- " .. s .. "."
 	end
