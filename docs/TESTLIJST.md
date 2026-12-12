@@ -35,6 +35,20 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 12 dec ("I have 30 minutes" vinkt zelf af) — FOREVER (`/reload` is genoeg)
+
+Rob, 11 dec: *"wanneer ik dingen inlever of doe onderweg terwijl ik hem open heb staan, dan wordt hij niet afgevinkt."*
+
+- [ ] Typ `/mh time 30` en laat het venster open staan. Maak een quest uit de lijst af (alle doelen klaar). Binnen een
+      seconde krijgt de "Do:"-regel van die quest een groen vinkje en wordt grijs; zijn "Way"-knop verdwijnt.
+- [ ] Lever een quest uit de lijst in. Zijn "Hand in:"-regel krijgt een vinkje. De gele regel springt naar de eerste
+      stap die nog open staat.
+- [ ] Gooi een quest uit de lijst weg (abandon). Die regel wordt grijs, zonder vinkje.
+- [ ] Alles gedaan en je loopt de herberg in (rusten): de laatste regel "End at the inn" krijgt ook een vinkje.
+- [ ] Het venster schuift NIET om terwijl het open staat. Dicht en opnieuw open (`/mh time 30`) = een nieuw plan.
+- [ ] Met het venster open: `/mh time check` zegt onderaan "open window (30 min): N of M steps ticked off" en per stap
+      open/done met de reden.
+
 ## 12 dec (FAQ-tab "Questions") — MIDNIGHT + FOREVER (⚠️ nieuw bestand: spel HERSTARTEN, `/reload` is niet genoeg)
 
 Rob: *"Tab in het MH-venster"*.

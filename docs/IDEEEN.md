@@ -63,9 +63,13 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   talenten niet veranderen. `/mh direction check` zegt wie beslist.
 - Voor wie: N + V. Spel: F. Werk: klein (AFGELEID).
 
-### Forever: "lijstje van /mh time vinkt zichzelf af" — 🅿️ GEPARKEERD (Rob, 11 dec avond, via Sparring)
-- Wens: terwijl het venster "I have 30 minutes" open staat, vinkt het een stap af zodra je hem gedaan hebt. Niet
-  vannacht bouwen; Notion "Geparkeerd".
+### Forever: "lijstje van /mh time vinkt zichzelf af" — ✅ JA · gebouwd 12 dec, wacht op Robs test
+- Rob, 11 dec avond: *"wanneer ik dingen inlever of doe onderweg terwijl ik hem open heb staan, dan wordt hij niet
+  afgevinkt."* Ja: Rob via Sparring 12-12, letterlijk *"Begin maar met 1, 2, 3 en 6."* (dit is 3).
+- Gebouwd: terwijl het venster open staat, krijgt een stap een vinkje en wordt grijs zodra hij klaar is (doelen klaar,
+  ingeleverd, of in de herberg aan het rusten). Het plan schuift niet; de gele regel is de eerste open stap.
+  `/mh time check` noemt per stap van het open venster "done/open" en waarom.
+- Voor wie: N + V. Spel: F. Werk: klein.
 
 ### Forever: zoekbalk vindt bazen, raids en gids-items — ✅ JA · gebouwd 11 dec, wacht op Robs test
 - Rob via Sparring 11-12: *"we hebben een zoekbalk, dus ik zoek gewoon even op die naam, maar dan krijg ik helemaal niks.

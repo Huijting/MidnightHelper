@@ -17,6 +17,17 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 12 dec (Bouwchat 12-12) — de stand
 
+🧱 **BOUWCHAT 12-12 (4): klussen 1, 2, 3 en 6** (Rob via Sparring, letterlijk: *"Begin maar met 1, 2, 3 en 6."*). Geen
+   release. Rob test vandaag niet.
+   ✅ **Klus 3 "I have 30 minutes" vinkt zelf af** (ForeverTime.lua). Terwijl het venster open staat: QUEST_LOG_UPDATE,
+   QUEST_TURNED_IN, QUEST_REMOVED (pcall) en PLAYER_UPDATE_RESTING → na 0,3 s `Fill(true)` = zelfde plan, per stap
+   `StepState`: target "done" als IsComplete (en nog in log) of IsQuestFlaggedCompleted; turnin "done" als
+   IsQuestFlaggedCompleted; uit het log zonder inleveren = "gone" (grijs, geen vinkje); herberg "done" als IsResting() én
+   alle andere stappen klaar. Vinkje = ReadyCheck-Ready, grijs, Way-knop weg, geel = eerste open stap. Geen nieuwe
+   teksten. `/mh time check` print de toestand van het open venster. Offline: oude timetest 26/26, nieuwe timetick 15/15
+   (scratch). Events GEMETEN in Forever-gebruik (ForeverStuck, ForeverRestXP); QUEST_REMOVED in Forever NIET gemeten.
+   TESTLIJST "12 dec (I have 30 minutes vinkt zelf af)".
+
 🩺 **CHECKUP 12 DEC** (Sparring 12-12). Rob, letterlijk: *"Run weer een complete checkup van onze addons en website …"*
    en *"Alles meteen laten bouwen"*. Lijst van Sparring (S1-S5, M1-M13, F1-F15), punten van lees-helpers; elk punt
    eerst zelf in de code nagekeken. GEEN release. Rob test vandaag niet. NIET aanraken: ForeverWelcomeBack.lua (Rob:

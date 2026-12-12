@@ -363,6 +363,83 @@ local function MakePlan(budget)
 end
 
 --------------------------------------------------------------------------------
+-- Ticking off while the window is open (12 Dec 2026). Rob 11 Dec, letterlijk: "wanneer ik dingen inlever of doe
+-- onderweg terwijl ik hem open heb staan, dan wordt hij niet afgevinkt." The plan itself stays as it was (no reshuffle);
+-- each step asks the client live whether it is done. Reopening the window (after 2 s) makes a new plan.
+--------------------------------------------------------------------------------
+local function FlaggedDone(q)
+	local f = C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted
+	if not f then
+		return nil
+	end
+	local ok, v = pcall(f, q)
+	return ok and v == true
+end
+
+local function InLog(q)
+	local f = C_QuestLog and C_QuestLog.GetLogIndexForQuestID
+	if not f then
+		return nil
+	end
+	local ok, v = pcall(f, q)
+	return ok and v ~= nil and v ~= 0
+end
+
+local function GoalsDone(q)
+	local okC, c = pcall(C_QuestLog and C_QuestLog.IsComplete or function() return false end, q)
+	return okC and c == true
+end
+
+--- State of one step: "done", "gone" (left your log without being handed in) or nil (still to do), plus the reason.
+local function StepState(s, plan)
+	if s.kind == "inn" then
+		for _, o in ipairs(plan.steps) do
+			if not o.state then
+				return nil, "other steps open"
+			end
+		end
+		local ok, r = pcall(IsResting or function() return false end)
+		if ok and r == true then
+			return "done", "IsResting"
+		end
+		return nil, "not resting"
+	end
+	local q = s.task.q
+	if FlaggedDone(q) then
+		return "done", "handed in"
+	end
+	local inLog = InLog(q)
+	if s.kind == "target" then
+		if inLog ~= false and GoalsDone(q) then
+			return "done", "goals done"
+		end
+	end
+	if inLog == false then
+		return "gone", "not in your log"
+	end
+	return nil, (s.kind == "target") and "goals open" or "not handed in"
+end
+
+--- Ask every step of the plan again. Steps are checked in order, so the inn waits for the rest.
+local function RefreshStates(plan)
+	if not plan then
+		return 0
+	end
+	local n = 0
+	for _, s in ipairs(plan.steps) do
+		s.state, s.stateWhy = StepState(s, plan)
+		if s.state then
+			n = n + 1
+		end
+	end
+	if plan.inn then
+		plan.innStep = plan.innStep or { kind = "inn" }
+		plan.innStep.state, plan.innStep.stateWhy = StepState(plan.innStep, plan)
+	end
+	return n
+end
+
+--------------------------------------------------------------------------------
 -- The arrow
 --------------------------------------------------------------------------------
 local function GoTo(name, m, x, y)
@@ -492,12 +569,13 @@ local function Lines(plan)
 		local text = ("%d. "):format(i) .. ns:L(key):format(t.title)
 		local sub = ns:L("FTIME_SUB_FMT"):format(ZoneName(s.m), Mins(s.travel), Mins(s.work))
 			.. (s.src == "QuestieDB" and " (QuestieDB)" or "")
-		out[#out + 1] = { text = text, sub = sub, target = { name = t.title, m = s.m, x = s.x, y = s.y } }
+		out[#out + 1] = { text = text, sub = sub, target = { name = t.title, m = s.m, x = s.x, y = s.y }, state = s.state }
 	end
 	if plan.inn then
 		out[#out + 1] = { text = ("%d. "):format(#plan.steps + 1) .. ns:L("FTIME_STEP_INN_FMT"):format(plan.inn.name or "?"),
 			sub = ns:L("FTIME_INN_SUB_FMT"):format(ZoneName(plan.inn.m), Mins(plan.innMin)),
-			target = { name = plan.inn.name or "?", m = plan.inn.m, x = plan.inn.x, y = plan.inn.y } }
+			target = { name = plan.inn.name or "?", m = plan.inn.m, x = plan.inn.x, y = plan.inn.y },
+			state = plan.innStep and plan.innStep.state }
 	end
 	return out
 end
@@ -512,7 +590,8 @@ local function RestedLine()
 	return ns:L("FTIME_RESTED_NONE")
 end
 
-Fill = function()
+--- keep = true: an event while the window is open (tick off, do not plan again).
+Fill = function(keep)
 	local f = win
 	if not (f and f:IsShown()) then
 		return
@@ -530,7 +609,7 @@ Fill = function()
 	-- The window fills 2-3 times on opening (skin passes): plan once per choice per 2 seconds.
 	local now = GetTime and GetTime() or 0
 	local plan, why
-	if lastPlan and lastPlan.budget == minutesWanted and now - (lastPlan.at or -99) < 2 then
+	if lastPlan and lastPlan.budget == minutesWanted and (keep or now - (lastPlan.at or -99) < 2) then
 		plan = lastPlan
 	else
 		plan, why = MakePlan(minutesWanted)
@@ -539,6 +618,7 @@ Fill = function()
 		end
 	end
 	lastPlan, lastWhy = plan, plan and plan.why or why
+	RefreshStates(plan)
 	local lines = plan and Lines(plan) or {}
 	if not plan then
 		f.head:SetText(ns:L("FTIME_NOPOS"))
@@ -555,15 +635,24 @@ Fill = function()
 	local width = W - 60
 	local textW = width - 90
 	local y = 0
+	local firstOpen
+	for i, l in ipairs(lines) do
+		if not l.state then
+			firstOpen = i
+			break
+		end
+	end
 	for i, l in ipairs(lines) do
 		local r = Row(f, i)
 		r.text:SetWidth(textW)
 		r.sub:SetWidth(textW - 14)
-		r.text:SetText((i == 1 and "|cffffd100" or "|cffffffff") .. l.text .. "|r")
+		local color = (l.state and "|cff808080") or (i == firstOpen and "|cffffd100") or "|cffffffff"
+		local tick = (l.state == "done") and "|TInterface\\RaidFrame\\ReadyCheck-Ready:14:14|t " or ""
+		r.text:SetText(tick .. color .. l.text .. "|r")
 		r.sub:SetText(l.sub)
 		r.go.target = l.target
 		r.go:SetText(ns:L("FOV_GO_SHORT"))
-		r.go:Show()
+		r.go:SetShown(not l.state)
 		local rh = math.max(22, (r.text:GetStringHeight() or 14) + 2 + (r.sub:GetStringHeight() or 12))
 		r:ClearAllPoints()
 		r:SetPoint("TOPLEFT", f.child, "TOPLEFT", 0, -y)
@@ -579,7 +668,7 @@ Fill = function()
 		f._mhNewFs = nil
 		f._mhRefill = true
 		S.SkinWindow(f, f.title)
-		Fill()
+		Fill(keep)
 		f._mhRefill = nil
 		return
 	end
@@ -616,7 +705,29 @@ function ns.ShowForeverTime(minutes)
 	end
 end
 
+-- While the window is open: quest log changes, hand-ins and resting tick steps off (Fill(true) keeps the plan).
+-- Events GEMETEN in Forever use elsewhere: QUEST_LOG_UPDATE/QUEST_TURNED_IN (ForeverStuck.lua), PLAYER_UPDATE_RESTING
+-- (ForeverRestXP.lua). QUEST_REMOVED is registered in a pcall (an abandoned quest).
+local ev = CreateFrame("Frame")
+for _, e in ipairs({ "QUEST_LOG_UPDATE", "QUEST_TURNED_IN", "QUEST_REMOVED", "PLAYER_UPDATE_RESTING" }) do
+	pcall(ev.RegisterEvent, ev, e)
+end
+local tickPending = false
+ev:SetScript("OnEvent", function()
+	if tickPending or not (win and win:IsShown()) then
+		return
+	end
+	tickPending = true
+	C_Timer.After(0.3, function() -- QUEST_LOG_UPDATE comes in bursts; a hand-in updates the log a moment later
+		tickPending = false
+		if win and win:IsShown() then
+			Fill(true)
+		end
+	end)
+end)
+
 ns._ForeverTimePlan = MakePlan -- the offline test drives it
+ns._ForeverTimeStates = RefreshStates
 
 --- /mh time [20|30|45|60 | check [N]]
 function ns.ForeverTimeSlash(arg)
@@ -638,6 +749,17 @@ function ns.ForeverTimeSlash(arg)
 			end
 			for _, k in ipairs(plan.skipped) do
 				print(("  left out: %s (%d): %s"):format(k.title, k.q, k.why))
+			end
+		end
+		-- The open window's own plan: which steps are ticked off and why (12 Dec 2026).
+		if lastPlan and win and win:IsShown() then
+			local n = RefreshStates(lastPlan)
+			print(("  open window (%d min): %d of %d steps ticked off"):format(lastPlan.budget, n, #lastPlan.steps))
+			for i, s in ipairs(lastPlan.steps) do
+				print(("    %d. %s %s: %s (%s)"):format(i, s.kind, s.task.title, s.state or "open", tostring(s.stateWhy)))
+			end
+			if lastPlan.innStep then
+				print(("    inn: %s (%s)"):format(lastPlan.innStep.state or "open", tostring(lastPlan.innStep.stateWhy)))
 			end
 		end
 		print("  /mh time [20|30|45|60] = the window")
