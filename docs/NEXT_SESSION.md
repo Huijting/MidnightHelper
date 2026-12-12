@@ -26,6 +26,16 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
       derde check, bouwen in alle talen, releasepoort. 2. **Priest** (Power Infusion pas NA de tuning van 16 dec).
    3. Aspect-knop 1c: Robs "changed by"-regel uit `/mh buffs` afwachten (zie 1c hieronder).
 
+🧱 **BOUWCHAT 12-12 (9): PULL-LAMPJE STANDAARD UIT** (Rob via Sparring, letterlijk: *"Kan je dat standaard uitzetten als
+   mensen dat krijgen, en dat we gewoon een melding gaan maken van: 'Hey, dit is nieuw. Wil je het aan of wil je het uit
+   hebben?' Dan gaan we van de week wel even kijken hoe we dat het beste kunnen doen"*). ForeverPull.lua: aan =
+   `ns.db.foreverPull == true` (vroeger werd "aan" als nil opgeslagen, dus niemand is van de standaard te onderscheiden;
+   het lampje was nog niet uitgebracht → iedereen, ook Rob, staat nu op uit). New choices-kaart "pulllight" (FPULL_SW +
+   NEWC_PULL_BODY, On/Off); schakelaar blijft in Quiet helpers. NEWC_PULL_BODY: en/nl + de/fr/es/pt/ru eigen vertaling
+   (ForeverClassQuests_*), it valt terug op Engels. ⏭️ "Van de week": samen kijken hoe de vraag-melding het best kan.
+   TESTLIJST "12 dec (laat: pull-lampje standaard uit)". Druid-rapporten A1/B1/A2/B2 staan er (A1 0F/2T, B1 0F/6T,
+   A2 1F/5T, B2 0F/5T; A2-FOUT Swipe "all enemies" ↔ B2 noemt het niet → derde check).
+
 🧱 **BOUWCHAT 12-12 (9): RUST IN DUNGEONS** (Sparring 12-12, spoedklus; Rob: *"Ja"*; Samtat #general: *"when i get lvl
    in dungeon, addons shouldn't interrupt tanking with popups"*). Geen release (Rob geeft eventueel vanavond go).
    GEMETEN (Sparring): PickupUpgrade Announce wachtte alleen op InCombatLockdown. Nu via ns.WhenCalm (Calm.lua):

@@ -1070,6 +1070,8 @@ for k, v in pairs({
 	FPULL_SHOWN = "voyant d'engagement affiché pendant 20 secondes, sur ta cible actuelle.",
 	FPULL_TEST_NONE = "pas de voyant d'engagement pour l'instant. Cible un monstre vivant que tu peux attaquer, hors combat, et réessaie.",
 	FPULL_SW = "Voyant d'engagement à côté de ta cible",
+	-- 12 Dec 2026: our own translation.
+	NEWC_PULL_BODY = "Nouveau : avant un engagement, un petit voyant à côté du cadre de ta cible indique si le monstre est facile (vert), à surveiller (orange) ou risqué (rouge). Désactivé tant que tu ne l'actives pas.",
 	FPULL_SW_DESC = "Hors combat, quand tu cibles un monstre : un petit voyant à côté du cadre de ta cible. Vert = facile, orange = prudence, rouge = risqué. Survole-le pour savoir pourquoi : le niveau, élite ou rare, les autres ennemis près de toi, ta santé et ton mana. Reste caché quand la vérification d'engagement de Scoutkin lui-même est activée.",
 	-- "I have 30 minutes", 11 Dec 2026 (our own translation).
 	FTIME_TOOL_NAME = "J'ai un peu de temps",

@@ -1079,6 +1079,8 @@ for k, v in pairs({
 	FPULL_SHOWN = "Pull-Licht 20 Sekunden lang gezeigt, für dein aktuelles Ziel.",
 	FPULL_TEST_NONE = "gerade kein Pull-Licht. Nimm außerhalb eines Kampfes ein lebendes Monster ins Ziel, das du angreifen kannst, und versuch es noch einmal.",
 	FPULL_SW = "Pull-Licht neben deinem Ziel",
+	-- 12 Dec 2026: our own translation.
+	NEWC_PULL_BODY = "Neu: Vor einem Pull zeigt ein kleines Licht neben deinem Zielfenster, ob das Monster leicht (grün), Vorsicht (orange) oder riskant (rot) ist. Aus, bis du es einschaltest.",
 	FPULL_SW_DESC = "Außerhalb eines Kampfes, wenn du ein Monster ins Ziel nimmst: ein kleines Licht neben deinem Zielfenster. Grün = leicht, orange = Vorsicht, rot = riskant. Fahr mit der Maus darüber für den Grund: die Stufe, Elite oder selten, andere Gegner in deiner Nähe, deine Gesundheit und dein Mana. Bleibt weg, wenn der eigene Pull-Check von Scoutkin an ist.",
 	-- "I have 30 minutes", 11 Dec 2026 (our own translation).
 	FTIME_TOOL_NAME = "Ich habe etwas Zeit",

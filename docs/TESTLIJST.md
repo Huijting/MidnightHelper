@@ -35,6 +35,16 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 12 dec (laat: pull-lampje standaard uit) — FOREVER (`/reload` is genoeg)
+
+Rob: *"Kan je dat standaard uitzetten als mensen dat krijgen, en dat we gewoon een melding gaan maken van: 'Hey, dit is
+nieuw. Wil je het aan of wil je het uit hebben?'"*
+- [ ] Na `/reload`: het lampje naast je target is **weg** (ook bij jou: "aan" werd vroeger niet opgeslagen, dus jij staat
+      nu ook op uit). `/mh pull` zegt "switch off".
+- [ ] Het venster New choices komt (buiten een gevecht en buiten een dungeon) met de kaart **"Pull light next to your
+      target"** en de knoppen On / Off. Kies On: het lampje komt terug. `/mh new` toont de kaart ook.
+- [ ] Quiet helpers: de schakelaar "Pull light next to your target" staat er nog en volgt je keuze.
+
 ## 12 dec (avond: rust in dungeons, Samtat) — FOREVER en Midnight (`/reload` is genoeg)
 
 Speler Samtat (Discord): *"when i get lvl in dungeon, addons shouldn't interrupt tanking with popups"*.

@@ -384,6 +384,30 @@ local CARDS = {
 			}
 		end,
 	},
+	-- 12 Dec 2026 (Rob via Sparring 12-12, letterlijk: "Kan je dat standaard uitzetten als mensen dat krijgen, en dat we
+	-- gewoon een melding gaan maken van: 'Hey, dit is nieuw. Wil je het aan of wil je het uit hebben?'"): the pull light
+	-- (ForeverPull.lua), off by default. Same on/off as Quiet helpers and /mh pull on|off.
+	{
+		id = "pulllight",
+		head = "FPULL_SW",
+		body = "NEWC_PULL_BODY",
+		avail = function()
+			return ns.IS_FOREVER and ns.SetForeverPull ~= nil and ns.IsForeverPullOn ~= nil
+		end,
+		buttons = function()
+			local on = ns.IsForeverPullOn() and true or false
+			local function set(v)
+				return function()
+					ns.SetForeverPull(v)
+					print(PREFIX .. ns:L(v and "FPULL_ON" or "FPULL_OFF"))
+				end
+			end
+			return {
+				{ text = ns:L("NEWC_ON"), current = on, click = set(true) },
+				{ text = ns:L("NEWC_OFF"), current = not on, click = set(false) },
+			}
+		end,
+	},
 	-- Midnight's own group panel (PartyTargets.lua). Rob's first sentence about this window, 12 Nov 2026: "Misschien ook
 	-- een idee om dit met de party targets te doen, dan weten mensen gelijk dat we het hebben". Same on/off as
 	-- /mh partytargets and the setting.

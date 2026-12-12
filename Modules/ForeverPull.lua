@@ -16,7 +16,7 @@ local _, ns = ...
 	  The light takes the worst colour of all reasons.
 
 	When it shows (decision + reason: /mh pull):
-	  - switch on (Quiet helpers, ns.db.foreverPull ~= false; on by default),
+	  - switch on (Quiet helpers, ns.db.foreverPull == true; OFF by default since 12 Dec 2026, see IsForeverPullOn),
 	  - Scoutkin's own pull check is not on,
 	  - you are NOT in a fight (in a fight the game decides, not a forecast),
 	  - your target is a living monster you can attack (not a player, not someone else's tapped mob).
@@ -48,8 +48,12 @@ local forceUntil = 0
 local lastLevel, lastReasons = nil, {}
 local ticker
 
+-- 12 Dec 2026 (Rob via Sparring 12-12, letterlijk: "Kan je dat standaard uitzetten als mensen dat krijgen, en dat we
+-- gewoon een melding gaan maken van: 'Hey, dit is nieuw. Wil je het aan of wil je het uit hebben?'"): OFF by default.
+-- On = ns.db.foreverPull == true (set by the switch, /mh pull on, or the New choices card). Before this, "on" was
+-- stored as nil, so a player who switched it on cannot be told apart from the default; the light was never released.
 function ns.IsForeverPullOn()
-	return not (type(ns.db) == "table" and ns.db.foreverPull == false)
+	return type(ns.db) == "table" and ns.db.foreverPull == true
 end
 
 local function Secret(v)
@@ -377,7 +381,7 @@ function ns.SetForeverPull(on)
 		return
 	end
 	if on then
-		ns.db.foreverPull = nil
+		ns.db.foreverPull = true
 	else
 		ns.db.foreverPull = false
 	end

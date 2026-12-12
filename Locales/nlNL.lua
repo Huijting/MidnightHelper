@@ -7032,6 +7032,7 @@ ns._mhLocales.nlNL = {
 	FPULL_SHOWN = "pull-lampje 20 seconden getoond, op je huidige target.",
 	FPULL_TEST_NONE = "nu geen pull-lampje. Target een levend monster dat je kunt aanvallen, buiten een gevecht, en probeer opnieuw.",
 	FPULL_SW = "Pull-lampje naast je target",
+	NEWC_PULL_BODY = "Nieuw: vóór een pull zegt een klein lampje naast je target frame of het monster makkelijk is (groen), oppassen (oranje) of riskant (rood). Staat uit tot je hem aanzet.",
 	FPULL_SW_DESC = "Buiten een gevecht, als je een monster target: een klein lampje naast je target frame. Groen = makkelijk, oranje = pas op, rood = riskant. Ga er met je muis op staan voor het waarom: het level, elite of rare, andere vijanden dicht bij je, je health en mana. Blijft weg als Scoutkin's eigen pull check aan staat.",
 	FTIME_TOOL_NAME = "Ik heb even tijd",
 	FTIME_TOOL_DESC = "Kies 20, 30, 45 of 60 minuten. MH kiest quests uit je log die erin passen, in een handige volgorde, en eindigt bij de dichtstbijzijnde inn.",
