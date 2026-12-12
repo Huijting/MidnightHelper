@@ -246,7 +246,7 @@ ns.FOREVER_CONSUMABLES = {
 	-- 12 Dec 2026: heal = the AVERAGE heal, MEASURED in Forever DB2 1.60.1.71346 (ItemXItemEffect -> ItemEffect.SpellID
 	-- -> SpellEffect Effect 10 EffectBasePointsF; Restored 282011 = spell 1312698, Effect 136 "heal 30% of max").
 	-- The place in this list no longer decides which one Ctrl-Z gets: ns.ForeverBestConsumable (below) takes the
-	-- biggest heal right now (pct x your max health for Restored), plain + rejuvenation first, then Discolored, then SoD.
+	-- biggest heal right now (pct x your max health for Restored, Discolored by its net 25%), SoD copies last.
 	hpot = {
 		{ item = 13446, lvl = 45, heal = 1750 },             -- Major Healing Potion (spell 17534)
 		{ item = 282011, lvl = 1, pct = 30 },                -- Restored Healing Potion (BoP, 30% of max health)
@@ -291,6 +291,11 @@ ns.FOREVER_CONSUMABLES = {
 		{ item = 287969, lvl = 1, mana = 320 },              -- Lesser Mana Potion (account copy)
 		{ item = 2455, lvl = 5, mana = 160 },                -- Minor Mana Potion
 		{ item = 287968, lvl = 1, mana = 160 },              -- Minor Mana Potion (account copy)
+		-- 12 Dec 2026 (Sparring): the rejuvenation potions give mana too (MEASURED, SpellEffect Effect 30: 22729 1600,
+		-- 11387 938, 2370 120). They also sit in hpot; the same potion can then show on both keys (one shared cooldown).
+		{ item = 18253, lvl = 50, mana = 1600, kind = "rejuv" }, -- Major Rejuvenation Potion
+		{ item = 9144, lvl = 35, mana = 938, kind = "rejuv" },   -- Wildvine Potion
+		{ item = 2456, lvl = 5, mana = 120, kind = "rejuv" },    -- Minor Rejuvenation Potion
 	},
 
 	-- Healthstones: own cooldown category 1153 (not the potion one). 19004-19013 = Improved Healthstone talent copies.
@@ -336,8 +341,8 @@ ns.FOREVER_CONSUMABLES = {
 --- 12 Dec 2026 (Hunter controleronde A2X + B2X, both): Ctrl-Z took the FIRST healing potion of the list you carry, so
 --- a Major Rejuvenation Potion (2000) lost to a Minor Healing Potion (100) and Restored (30%) sat on a guessed place.
 --- One door for "the best one you carry that your level can use" (KeyBlock Ctrl-Z, the Ctrl-Z swap, How to play).
---- hpot: biggest expected heal NOW (pct x UnitHealthMax for Restored), in three groups: plain + rejuvenation, then
---- Discolored (75% of it comes back as damage), then the Season of Discovery copies. Equal heal = list order.
+--- hpot: biggest expected heal NOW (pct x UnitHealthMax for Restored; Discolored by its net 25%, because 75% comes back
+--- as damage), then the Season of Discovery copies last. Equal heal = list order.
 --- mpot (12 Dec 2026, Sparring): the most mana NOW (pct x UnitPowerMax(player, 0) for Restored), one group.
 --- Every other list (hs, bandage): the list order, as before.
 --- @param listKey string "hpot" | "mpot" | "hs" | "bandage"
@@ -354,8 +359,14 @@ function ns.ForeverBestConsumable(listKey, lvl, have, maxPool)
 			if listKey ~= "hpot" and not isMana then
 				return e.item
 			end
-			local group = (e.kind == "discolored" and 2) or (e.kind == "sod" and 3) or 1
+			-- 12 Dec 2026 (Sparring): Discolored counts by its NET heal in the same group as the rest: "Restores $s1 health
+			-- instantly, however you also suffer $s2% of that amount over time", $s2 = 75 (MEASURED, Spell + SpellEffect
+			-- 1231578 / 1244863-1244867), so 25% stays. SoD copies stay last (maybe not in Forever at all).
+			local group = (e.kind == "sod" and 3) or 1
 			local heal = (isMana and e.mana or e.heal) or 0
+			if e.kind == "discolored" and not isMana then
+				heal = heal * 0.25
+			end
 			if e.pct then
 				local mx = maxPool
 				local f = isMana and UnitPowerMax or UnitHealthMax
