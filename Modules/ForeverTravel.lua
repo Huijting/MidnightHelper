@@ -1868,7 +1868,7 @@ local function PanelUpdate()
 	end
 	local f = BuildPanel()
 	f.leadKey = key
-	f.head:SetText((ns:L("FROUTE_TITLE") .. ": " .. tostring(lead.name or MapName(lead.mapID))):upper())
+	f.head:SetText(ns.UTF8Upper(ns:L("FROUTE_TITLE") .. ": " .. tostring(lead.name or MapName(lead.mapID))))
 	-- Total time, and the straight distance when it can be read (same continent).
 	local sum = 0
 	for _, s in ipairs(steps) do
@@ -2418,7 +2418,7 @@ local function BuildDeathPanel()
 	end
 	f.head = fs("GameFontNormalLarge", 0.75, 0.85, 1)
 	f.head:SetPoint("TOPLEFT", 14, -12)
-	f.head:SetText(ns:L("FDEATH_HEAD"):upper())
+	f.head:SetText(ns.UTF8Upper(ns:L("FDEATH_HEAD")))
 	f.line1 = fs("GameFontHighlight", 1, 1, 1)
 	f.line1:SetPoint("TOPLEFT", f.head, "BOTTOMLEFT", 0, -6)
 	f.line2 = fs("GameFontHighlightSmall", 0.85, 0.85, 0.8)

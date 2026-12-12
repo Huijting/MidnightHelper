@@ -4920,9 +4920,8 @@ CQWUpdate = function()
 	if not d.extra and d.stepLine then
 		head = d.stepLine .. " · " .. head
 	end
-	if not head:gsub("·", ""):find("[\128-\255]") then
-		head = head:upper()
-	end
+	-- 12 Dec 2026 (checkup F9): ns.UTF8Upper also does accents and Cyrillic, so the "ASCII only" guard is gone.
+	head = ns.UTF8Upper(head)
 	local title = d.title
 	-- 7 Dec 2026: an extra leads with its reward and its icon; the quest name and "Quest N of M" sit small above it
 	if d.extra and d.reward then

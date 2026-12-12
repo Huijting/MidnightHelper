@@ -918,7 +918,7 @@ local function BuildKeysPage(f, x0, rightW)
 	left:SetPoint("TOPLEFT", f, "TOPLEFT", x0, TOP_Y)
 	left:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", x0, 16)
 	left:SetWidth(leftW)
-	left.label = Label(left, ns:L("KEYSHUB_TITLE"):upper(), "FOV_TIP_CARD_KEYS")
+	left.label = Label(left, ns.UTF8Upper(ns:L("KEYSHUB_TITLE")), "FOV_TIP_CARD_KEYS")
 	left.sf, left.child = S.Scroll(left, 34, 8, 40)
 	local innerW = leftW - 22 - 12
 	left.child:SetWidth(innerW + 8)
@@ -933,7 +933,7 @@ local function BuildKeysPage(f, x0, rightW)
 		left.doors[i] = { btn = b, desc = t, def = d }
 	end
 	left.swHead = Text(left.child, "head2", 12, A.label)
-	left.swHead:SetText(ns:L("FOV_KEYS_SWITCHES"):upper())
+	left.swHead:SetText(ns.UTF8Upper(ns:L("FOV_KEYS_SWITCHES")))
 	left.switches = {}
 	for i, s in ipairs(KEY_SWITCHES) do
 		left.switches[i] = MakeSwitch(left.child, s, innerW)
@@ -941,7 +941,7 @@ local function BuildKeysPage(f, x0, rightW)
 	local list = Card(page)
 	list:SetPoint("TOPLEFT", left, "TOPRIGHT", 12, 0)
 	list:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -RIGHT_PAD, 16)
-	list.label = Label(list, ns:L("FMAC_TITLE"):upper(), "FOV_TIP_CARD_MACROS")
+	list.label = Label(list, ns.UTF8Upper(ns:L("FMAC_TITLE")), "FOV_TIP_CARD_MACROS")
 	list.sub = Text(list, "text", 12, A.dim)
 	list.sub:SetPoint("TOPLEFT", 14, -32)
 	list.sub:SetPoint("RIGHT", -14, 0)
@@ -1116,7 +1116,7 @@ local function BuildProfsPage(f, x0, rightW)
 		card.sw[i] = MakeSwitch(card, s, innerW)
 	end
 	card.swHead = Text(card, "head2", 12, A.label)
-	card.swHead:SetText(ns:L("FOV_PROF_SWITCHES"):upper())
+	card.swHead:SetText(ns.UTF8Upper(ns:L("FOV_PROF_SWITCHES")))
 	HoverOver(card, card.swHead, ns:L("FOV_PROF_SWITCHES"), ns:L("FOV_TIP_PROF_SWITCHES"))
 	card.sf, card.child = S.Scroll(card, 78, 120, 40)
 	card.text = Text(card.child, "text", 14)
@@ -1270,7 +1270,7 @@ local function BuildCharsPage(f, x0, rightW)
 	local card = Card(page)
 	card:SetPoint("TOPLEFT", f, "TOPLEFT", x0, SUB_TOP)
 	card:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -RIGHT_PAD, 16)
-	card.label = Label(card, ns:L("FCHARS_TITLE"):upper(), "FOV_TIP_SUB_CHARS")
+	card.label = Label(card, ns.UTF8Upper(ns:L("FCHARS_TITLE")), "FOV_TIP_SUB_CHARS")
 	card.total = Text(card, "head2", 14, A.gold)
 	card.total:SetPoint("TOPRIGHT", -16, -12)
 	card.total:SetJustifyH("RIGHT")
@@ -1355,7 +1355,7 @@ local function BuildRepPage(f, x0, rightW)
 	local card = Card(page)
 	card:SetPoint("TOPLEFT", f, "TOPLEFT", x0, SUB_TOP)
 	card:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -RIGHT_PAD, 16)
-	card.label = Label(card, ns:L("FOV_SUB_REP"):upper(), "FOV_TIP_SUB_REP")
+	card.label = Label(card, ns.UTF8Upper(ns:L("FOV_SUB_REP")), "FOV_TIP_SUB_REP")
 	card.sf, card.child = S.Scroll(card, 36, 10, 40)
 	card.text = Text(card.child, "text", 14)
 	card.text:SetPoint("TOPLEFT", 6, 0)
@@ -1414,6 +1414,8 @@ local function Warn(field)
 	}
 end
 local QUIET = {
+	-- 12 dec 2026 (checkup F4): rows regrouped under the right head; what belongs together sits together (blessing tip + button,
+	-- gathering spots + node icons, direction + next talent). The search jump uses the index in this table, so it follows.
 	{ head = "FOV_Q_HEAD_WINDOWS" },
 	Q("FOV_Q_TRAINALL", "FOV_Q_TRAINALL_DESC", {
 		get = function() return DbSub("foreverTrainer", { auto = true }).trainAll ~= "off" end,
@@ -1421,100 +1423,20 @@ local QUIET = {
 	Q("FOV_Q_TRAINERAUTO", "FOV_Q_TRAINERAUTO_DESC", {
 		get = function() return DbSub("foreverTrainer", { auto = true }).auto ~= false end,
 		set = function(on) DbSub("foreverTrainer", { auto = true }).auto = on and true or false end }),
-	Q("FOV_Q_QUESTHINT", "FOV_Q_QUESTHINT_DESC", DbFlag("foreverQuestHint", true)),
-	Q("SET_FOREVER_DIRECTION_TITLE", "SET_FOREVER_DIRECTION_DESC", {
-		get = function() return ns.IsForeverDirectionAskOn and ns.IsForeverDirectionAskOn() end,
-		set = function(on) if ns.SetForeverDirectionAsk then ns.SetForeverDirectionAsk(on) end end }),
-	KeySwitch("SET_FOREVER_BARLAYOUT_TITLE"), -- offer the MH bar layout
-	-- 19 Nov 2026 (Rob: a smaller screen when he targets a boss, "Ja, dat klopt uiteindelijk wel."): the small boss card
-	-- (ForeverDungeonGuide.lua). On by default; players choose.
-	Q("FDG_CARD_SW", "FDG_CARD_SW_DESC", {
-		get = function() return ns.IsForeverBossCardOn and ns.IsForeverBossCardOn() end,
-		set = function(on) if ns.SetForeverBossCard then ns.SetForeverBossCard(on) end end }),
-	-- 11 Dec 2026 (Rob via Sparring: "nee maak hem maar"): the threat meter (ForeverThreat.lua). On by default; it only
-	-- shows in a group with an attackable target and stays quiet next to another threat meter.
-	Q("FTHREAT_SW", "FTHREAT_SW_DESC", {
-		get = function() return ns.IsForeverThreatOn and ns.IsForeverThreatOn() end,
-		set = function(on) if ns.SetForeverThreat then ns.SetForeverThreat(on) end end }),
-	-- 11 Dec 2026 (Rob via Sparring: "1, 2 en 7."): the pull light next to the target frame (ForeverPull.lua). On by
-	-- default; out of a fight only, and quiet when Scoutkin's own pull check is on.
-	Q("FPULL_SW", "FPULL_SW_DESC", {
-		get = function() return ns.IsForeverPullOn and ns.IsForeverPullOn() end,
-		set = function(on) if ns.SetForeverPull then ns.SetForeverPull(on) end end }),
-	-- 11 Dec 2026 (day plan of Sparring 11-12): welcome back after 2+ hours away (ForeverWelcomeBack.lua). On by default;
-	-- one chat line and a tip in Do this now, never a window, never in a fight or an instance.
-	Q("FWB_SW", "FWB_SW_DESC", {
-		get = function() return ns.IsForeverWelcomeBackOn and ns.IsForeverWelcomeBackOn() end,
-		set = function(on) if ns.SetForeverWelcomeBack then ns.SetForeverWelcomeBack(on) end end }),
-	-- 11 Dec 2026 (day plan of Sparring 11-12): offer "stuck on a quest" by itself (ForeverStuck.lua). OFF by default.
-	Q("FSTUCK_SW", "FSTUCK_SW_DESC", {
-		get = function() return ns.IsForeverStuckOfferOn and ns.IsForeverStuckOfferOn() end,
-		set = function(on) if ns.SetForeverStuckOffer then ns.SetForeverStuckOffer(on) end end }),
-	-- 1 Dec 2026 (Rob via Sparring: "ja bouwen maar"): your own gathering spots on the world map (ForeverGatherSpots.lua).
-	-- OFF by default.
-	Q("FGATHER_SW", "FGATHER_SW_DESC", {
-		get = function() return ns.IsForeverGatherOn and ns.IsForeverGatherOn() end,
-		set = function(on) if ns.SetForeverGather then ns.SetForeverGather(on) end end }),
-	{ head = "FOV_Q_HEAD_TOOLTIPS" },
-	PROF_SWITCHES[1], -- Used for / never usable / quest item
-	-- 25 Nov 2026 (Rob via Sparring: "Kun je het voor beide versies maken"): your other characters in recipe and
-	-- ingredient tooltips (AltProfTip.lua). On by default; players choose.
-	Q("FALT_SW", "FALT_SW_DESC", {
-		get = function() return ns.IsAltProfTipOn and ns.IsAltProfTipOn() end,
-		set = function(on) if ns.SetAltProfTip then ns.SetAltProfTip(on) end end }),
+	-- 19 Nov 2026 (Rob: "volg het maar en doe het maar"): the "just learned" list after the trainer (ForeverRanks.lua).
+	Q("FRANK_LIST_SW", "FRANK_LIST_SW_DESC", {
+		get = function() return ns.IsForeverLearnListOn and ns.IsForeverLearnListOn() end,
+		set = function(on) if ns.SetForeverLearnList then ns.SetForeverLearnList(on) end end }),
 	-- 25 Nov 2026 (Rob via Sparring: "het is goed zo met 1, 2 en 3"): the Gear check next to the character window
 	-- (ForeverEnchantCheck.lua). On by default; players choose.
 	Q("FENCH_SW", "FENCH_SW_DESC", {
 		get = function() return ns.IsForeverEnchantCheckOn and ns.IsForeverEnchantCheckOn() end,
 		set = function(on) if ns.SetForeverEnchantCheck then ns.SetForeverEnchantCheck(on) end end }),
-	Q("FOV_Q_GEARTIP", "FOV_Q_GEARTIP_DESC", DbFlag("foreverGearTip", true)),
-	Q("SET_BLESSTIP_TITLE", "SET_BLESSTIP_DESC", DbFlag("foreverBlessTip", false)),
-	-- 19 Nov 2026 (Rob: "Ja, die mogen door"): the smart blessing button (ForeverBlessTip.lua). Off by default; turning it
-	-- on also makes the macro to drag onto a bar.
-	-- 19 Nov 2026 (Rob: "Doe het nu maar"): the small window with only your class quest step (ForeverClassQuests.lua).
-	Q("FCQWIN_SW", "FCQWIN_SW_DESC", {
-		get = function() return ns.IsForeverCQWindowOn and ns.IsForeverCQWindowOn() end,
-		set = function(on) if ns.SetForeverCQWindow then ns.SetForeverCQWindow(on) end end }),
-	-- 19 Nov 2026: thank a stranger for a buff with the game's emote (ThanksBuff.lua). Same setting as /mh thanks.
-	Q("SET_THANKS_TITLE", "SET_THANKS_DESC", {
-		get = function() return ns.IsThanksBuffOn and ns.IsThanksBuffOn() end,
-		set = function(on) if ns.SetThanksBuff then ns.SetThanksBuff(on) end end }),
-	-- 20 Nov 2026 (Rob: "en begin met 4, loot sparkles :)"): quest items sparkle instead of an outline
-	-- (ForeverLootSparkle.lua). Off by default; switching off puts the old graphics settings back.
-	-- 20 Nov 2026 (Rob: "Ja" to layout D with an old/new switch): tabs on the right (new, default) or on top (old).
-	Q("FOV_LAYOUT_SW", "FOV_LAYOUT_SW_DESC", {
-		get = function() return ns.IsForeverNewLayout and ns.IsForeverNewLayout() end,
-		set = function(on) if ns.SetForeverNewLayout then ns.SetForeverNewLayout(on) end end }),
-	-- 20 Nov 2026 (Rob: "doorgaan met REST XP"): the window when you log out outside an inn or a city (ForeverRestXP.lua).
-	Q("FREST_SW", "FREST_SW_DESC", {
-		get = function() return ns.IsForeverRestTipOn and ns.IsForeverRestTipOn() end,
-		set = function(on) if ns.SetForeverRestTip then ns.SetForeverRestTip(on) end end }),
-	-- 21 Nov 2026 (Rob via sparring: "daarna 3 en 4"): XP per hour + time to level under the XP bar (ForeverXPRate.lua).
-	Q("FXPRATE_SW", "FXPRATE_SW_DESC", {
-		get = function() return ns.IsForeverXPRateOn and ns.IsForeverXPRateOn() end,
-		set = function(on) if ns.SetForeverXPRate then ns.SetForeverXPRate(on) end end }),
-	-- 20 Nov 2026 (Rob: "ja doe maar"): worn gear, with the way to the nearest repairer (ForeverDurability.lua).
-	Q("FDUR_SW", "FDUR_SW_DESC", {
-		get = function() return ns.IsForeverDurabilityOn and ns.IsForeverDurabilityOn() end,
-		set = function(on) if ns.SetForeverDurability then ns.SetForeverDurability(on) end end }),
-	-- 21 Nov 2026 (Rob: "Ja doe maar"): Waylaid Crates — bundle list, where to deliver, the window (ForeverCrates.lua).
-	Q("FCRATE_SW", "FCRATE_SW_DESC", {
-		get = function() return ns.IsForeverCratesOn and ns.IsForeverCratesOn() end,
-		set = function(on) if ns.SetForeverCrates then ns.SetForeverCrates(on) end end }),
-	-- 28 Nov 2026 (Rob: "Ja, op A en B."): help with Craftsman's Writs (ForeverWrits.lua). On by default.
-	Q("FWRIT_SW", "FWRIT_SW_DESC", {
-		get = function() return ns.IsForeverWritsOn and ns.IsForeverWritsOn() end,
-		set = function(on) if ns.SetForeverWrits then ns.SetForeverWrits(on) end end }),
-	Q("FLS_SW", "FLS_SW_DESC", {
-		get = function() return ns.IsLootSparkleOn and ns.IsLootSparkleOn() end,
-		set = function(on) if ns.SetLootSparkle then ns.SetLootSparkle(on) end end }),
-	-- 20 Nov 2026 (Rob: "ik wil beide met idd de schakelaars"): ore and herbs, the game's icon (A) and MH's glow (B).
-	Q("FNODE_ICON_SW", "FNODE_ICON_SW_DESC", {
-		get = function() return ns.IsNodeIconOn and ns.IsNodeIconOn() end,
-		set = function(on) if ns.SetNodeIcon then ns.SetNodeIcon(on) end end }),
-	Q("FNODE_GLOW_SW", "FNODE_GLOW_SW_DESC", {
-		get = function() return ns.IsNodeGlowOn and ns.IsNodeGlowOn() end,
-		set = function(on) if ns.SetNodeGlow then ns.SetNodeGlow(on) end end }),
+	KeySwitch("SET_FOREVER_BARLAYOUT_TITLE"), -- offer the MH bar layout
+	{ head = "FOV_Q_HEAD_LEVELING" },
+	Q("SET_FOREVER_DIRECTION_TITLE", "SET_FOREVER_DIRECTION_DESC", {
+		get = function() return ns.IsForeverDirectionAskOn and ns.IsForeverDirectionAskOn() end,
+		set = function(on) if ns.SetForeverDirectionAsk then ns.SetForeverDirectionAsk(on) end end }),
 	-- 21 Nov 2026 (Rob via sparring: "Ja, doe dat maar"): Do this now names the next talent (ForeverTalentNext.lua).
 	Q("FTALENT_SW", "FTALENT_SW_DESC", {
 		get = function() return ns.IsForeverTalentNextOn and ns.IsForeverTalentNextOn() end,
@@ -1524,13 +1446,44 @@ local QUIET = {
 	Q("FTALENT_HEALEARLY_SW", "FTALENT_HEALEARLY_SW_DESC", {
 		get = function() return ns.IsForeverHealEarlyOn and ns.IsForeverHealEarlyOn() end,
 		set = function(on) if ns.SetForeverHealEarly then ns.SetForeverHealEarly(on) end end }),
-	-- 21 Nov 2026 (Rob via sparring: "Ja, wou het maar."): Smart Buff for Mage, Priest and Druid (ForeverSmartBuff.lua).
-	Q("FSBUFF_SW", "FSBUFF_SW_DESC", {
-		get = function() return ns.IsForeverSmartBuffOn and ns.IsForeverSmartBuffOn() end,
-		set = function(on) if ns.SetForeverSmartBuff then ns.SetForeverSmartBuff(on) end end }),
-	Q("FBLESS_BTN_SW", "FBLESS_BTN_SW_DESC", {
-		get = function() return ns.IsForeverSmartBlessOn and ns.IsForeverSmartBlessOn() end,
-		set = function(on) if ns.SetForeverSmartBless then ns.SetForeverSmartBless(on) end end }),
+	Q("FOV_Q_QUESTHINT", "FOV_Q_QUESTHINT_DESC", DbFlag("foreverQuestHint", true)),
+	-- 19 Nov 2026 (Rob: "Doe het nu maar"): the small window with only your class quest step (ForeverClassQuests.lua).
+	Q("FCQWIN_SW", "FCQWIN_SW_DESC", {
+		get = function() return ns.IsForeverCQWindowOn and ns.IsForeverCQWindowOn() end,
+		set = function(on) if ns.SetForeverCQWindow then ns.SetForeverCQWindow(on) end end }),
+	-- 11 Dec 2026 (day plan of Sparring 11-12): offer "stuck on a quest" by itself (ForeverStuck.lua). OFF by default.
+	Q("FSTUCK_SW", "FSTUCK_SW_DESC", {
+		get = function() return ns.IsForeverStuckOfferOn and ns.IsForeverStuckOfferOn() end,
+		set = function(on) if ns.SetForeverStuckOffer then ns.SetForeverStuckOffer(on) end end }),
+	-- 11 Dec 2026 (day plan of Sparring 11-12): welcome back after 2+ hours away (ForeverWelcomeBack.lua). On by default;
+	-- one chat line and a tip in Do this now, never a window, never in a fight or an instance.
+	Q("FWB_SW", "FWB_SW_DESC", {
+		get = function() return ns.IsForeverWelcomeBackOn and ns.IsForeverWelcomeBackOn() end,
+		set = function(on) if ns.SetForeverWelcomeBack then ns.SetForeverWelcomeBack(on) end end }),
+	-- 21 Nov 2026 (Rob via sparring: "daarna 3 en 4"): XP per hour + time to level under the XP bar (ForeverXPRate.lua).
+	Q("FXPRATE_SW", "FXPRATE_SW_DESC", {
+		get = function() return ns.IsForeverXPRateOn and ns.IsForeverXPRateOn() end,
+		set = function(on) if ns.SetForeverXPRate then ns.SetForeverXPRate(on) end end }),
+	-- 20 Nov 2026 (Rob: "doorgaan met REST XP"): the window when you log out outside an inn or a city (ForeverRestXP.lua).
+	Q("FREST_SW", "FREST_SW_DESC", {
+		get = function() return ns.IsForeverRestTipOn and ns.IsForeverRestTipOn() end,
+		set = function(on) if ns.SetForeverRestTip then ns.SetForeverRestTip(on) end end }),
+	-- 26 Nov 2026 (Rob: "weer nuttige info"): the after-death window (ForeverTravel.lua). On by default.
+	Q("FDEATH_SW", "FDEATH_SW_DESC", {
+		get = function() return ns.IsForeverDeathPanelOn and ns.IsForeverDeathPanelOn() end,
+		set = function(on) if ns.SetForeverDeathPanel then ns.SetForeverDeathPanel(on) end end }),
+	-- 21 Nov 2026 (Rob: "Ja doe maar"): Waylaid Crates — bundle list, where to deliver, the window (ForeverCrates.lua).
+	Q("FCRATE_SW", "FCRATE_SW_DESC", {
+		get = function() return ns.IsForeverCratesOn and ns.IsForeverCratesOn() end,
+		set = function(on) if ns.SetForeverCrates then ns.SetForeverCrates(on) end end }),
+	{ head = "FOV_Q_HEAD_TOOLTIPS" },
+	PROF_SWITCHES[1], -- Used for / never usable / quest item
+	-- 25 Nov 2026 (Rob via Sparring: "Kun je het voor beide versies maken"): your other characters in recipe and
+	-- ingredient tooltips (AltProfTip.lua). On by default; players choose.
+	Q("FALT_SW", "FALT_SW_DESC", {
+		get = function() return ns.IsAltProfTipOn and ns.IsAltProfTipOn() end,
+		set = function(on) if ns.SetAltProfTip then ns.SetAltProfTip(on) end end }),
+	Q("FOV_Q_GEARTIP", "FOV_Q_GEARTIP_DESC", DbFlag("foreverGearTip", true)),
 	-- 18 Nov 2026 (Rob: disenchant, "ja"): tooltip line + bag icons (on), and the "Disenchant next" button (off).
 	Q("FOV_Q_DISENCHANT", "FOV_Q_DISENCHANT_DESC", (function()
 		local f = DbFlag("foreverDisenchant", true)
@@ -1539,6 +1492,38 @@ local QUIET = {
 			if ns.ForeverDisenchantRefresh then ns.ForeverDisenchantRefresh() end
 		end }
 	end)()),
+	{ head = "FOV_Q_HEAD_BUFFS" },
+	Q("SET_BLESSTIP_TITLE", "SET_BLESSTIP_DESC", DbFlag("foreverBlessTip", false)),
+	-- 19 Nov 2026 (Rob: "Ja, die mogen door"): the smart blessing button (ForeverBlessTip.lua). Off by default; turning it
+	-- on also makes the macro to drag onto a bar.
+	Q("FBLESS_BTN_SW", "FBLESS_BTN_SW_DESC", {
+		get = function() return ns.IsForeverSmartBlessOn and ns.IsForeverSmartBlessOn() end,
+		set = function(on) if ns.SetForeverSmartBless then ns.SetForeverSmartBless(on) end end }),
+	-- 21 Nov 2026 (Rob via sparring: "Ja, wou het maar."): Smart Buff for Mage, Priest and Druid (ForeverSmartBuff.lua).
+	Q("FSBUFF_SW", "FSBUFF_SW_DESC", {
+		get = function() return ns.IsForeverSmartBuffOn and ns.IsForeverSmartBuffOn() end,
+		set = function(on) if ns.SetForeverSmartBuff then ns.SetForeverSmartBuff(on) end end }),
+	-- 19 Nov 2026: thank a stranger for a buff with the game's emote (ThanksBuff.lua). Same setting as /mh thanks.
+	Q("SET_THANKS_TITLE", "SET_THANKS_DESC", {
+		get = function() return ns.IsThanksBuffOn and ns.IsThanksBuffOn() end,
+		set = function(on) if ns.SetThanksBuff then ns.SetThanksBuff(on) end end }),
+	{ head = "FOV_Q_HEAD_PROFS" },
+	-- 1 Dec 2026 (Rob via Sparring: "ja bouwen maar"): your own gathering spots on the world map (ForeverGatherSpots.lua).
+	-- OFF by default.
+	Q("FGATHER_SW", "FGATHER_SW_DESC", {
+		get = function() return ns.IsForeverGatherOn and ns.IsForeverGatherOn() end,
+		set = function(on) if ns.SetForeverGather then ns.SetForeverGather(on) end end }),
+	-- 20 Nov 2026 (Rob: "ik wil beide met idd de schakelaars"): ore and herbs, the game's icon (A) and MH's glow (B).
+	Q("FNODE_ICON_SW", "FNODE_ICON_SW_DESC", {
+		get = function() return ns.IsNodeIconOn and ns.IsNodeIconOn() end,
+		set = function(on) if ns.SetNodeIcon then ns.SetNodeIcon(on) end end }),
+	Q("FNODE_GLOW_SW", "FNODE_GLOW_SW_DESC", {
+		get = function() return ns.IsNodeGlowOn and ns.IsNodeGlowOn() end,
+		set = function(on) if ns.SetNodeGlow then ns.SetNodeGlow(on) end end }),
+	-- 28 Nov 2026 (Rob: "Ja, op A en B."): help with Craftsman's Writs (ForeverWrits.lua). On by default.
+	Q("FWRIT_SW", "FWRIT_SW_DESC", {
+		get = function() return ns.IsForeverWritsOn and ns.IsForeverWritsOn() end,
+		set = function(on) if ns.SetForeverWrits then ns.SetForeverWrits(on) end end }),
 	Q("FOV_Q_DISENCHANTNEXT", "FOV_Q_DISENCHANTNEXT_DESC", (function()
 		local f = DbFlag("foreverDisenchantNext", false)
 		return { get = f.get, set = function(on)
@@ -1554,12 +1539,18 @@ local QUIET = {
 			if ns.ForeverDisenchantRefresh then ns.ForeverDisenchantRefresh() end
 		end }
 	end)()),
+	PROF_SWITCHES[2], -- last tool
+	PROF_SWITCHES[3], -- missing tool: where to buy
 	{ head = "FOV_Q_HEAD_WARN" },
 	Q("FOV_Q_BAGS", "FOV_Q_BAGS_DESC", Warn("bags")),
 	-- 22 Nov 2026 (Rob via sparring: "tas 1 2 3", 2): the Bags full window already at almost full (ForeverBagFull.lua).
 	Q("FBAG_EARLY_SW", "FBAG_EARLY_SW_DESC", {
 		get = function() return ns.IsForeverBagEarlyOn and ns.IsForeverBagEarlyOn() end,
 		set = function(on) if ns.SetForeverBagEarly then ns.SetForeverBagEarly(on) end end }),
+	-- 27 Nov 2026 (Rob via Sparring 27-11: "ja voor de tas"): a usable or bigger bag in Do this now (ForeverBagFull.lua).
+	Q("FBAGUP_SW", "FBAGUP_SW_DESC", {
+		get = function() return ns.IsForeverBagUpOn and ns.IsForeverBagUpOn() end,
+		set = function(on) if ns.SetForeverBagUp then ns.SetForeverBagUp(on) end end }),
 	-- 27 Nov 2026 (Rob via Sparring 27-11: "nr 4 ja"): class reagents and ammo in Do this now (ForeverClassVendors.lua).
 	Q("FCVEND_SW", "FCVEND_SW_DESC", {
 		get = function() return ns.IsForeverClassVendLineOn and ns.IsForeverClassVendLineOn() end,
@@ -1568,14 +1559,12 @@ local QUIET = {
 	Q("FCVEND_ALERT_SW", "FCVEND_ALERT_SW_DESC", {
 		get = function() return ns.IsForeverRunOutAlertOn and ns.IsForeverRunOutAlertOn() end,
 		set = function(on) if ns.SetForeverRunOutAlert then ns.SetForeverRunOutAlert(on) end end }),
-	-- 27 Nov 2026 (Rob via Sparring 27-11: "ja voor de tas"): a usable or bigger bag in Do this now (ForeverBagFull.lua).
-	Q("FBAGUP_SW", "FBAGUP_SW_DESC", {
-		get = function() return ns.IsForeverBagUpOn and ns.IsForeverBagUpOn() end,
-		set = function(on) if ns.SetForeverBagUp then ns.SetForeverBagUp(on) end end }),
+	-- 20 Nov 2026 (Rob: "ja doe maar"): worn gear, with the way to the nearest repairer (ForeverDurability.lua).
+	Q("FDUR_SW", "FDUR_SW_DESC", {
+		get = function() return ns.IsForeverDurabilityOn and ns.IsForeverDurabilityOn() end,
+		set = function(on) if ns.SetForeverDurability then ns.SetForeverDurability(on) end end }),
 	Q("FOV_Q_REST", "FOV_Q_REST_DESC", Warn("rest")),
 	Q("FOV_Q_POLE", "FOV_Q_POLE_DESC", Warn("pole")),
-	PROF_SWITCHES[2], -- last tool
-	PROF_SWITCHES[3], -- missing tool: where to buy
 	-- 26 Nov 2026 (Rob, Forever: the cast bars showed up and he could not find them: "ja doe maar, en waarom kan ik het
 	-- niet zoeken ?"): the dangerous cast warning (CombatSafety.lua) works in Forever but its switches were only on the
 	-- Midnight settings page. Same functions and texts as there (SettingsDefs.lua "SET_SEC_COMBAT").
@@ -1595,14 +1584,21 @@ local QUIET = {
 	-- The preview: the icon and (with bars on) three sample bars, draggable; click again to hide them.
 	{ action = true, title = "SET_CS_PREVIEW", tip = "SET_CS_DESC",
 		fn = function() if ns.TestCombatSafety then ns.TestCombatSafety() end end },
-	-- 26 Nov 2026 (Rob: "weer nuttige info"): the after-death window (ForeverTravel.lua). On by default.
-	Q("FDEATH_SW", "FDEATH_SW_DESC", {
-		get = function() return ns.IsForeverDeathPanelOn and ns.IsForeverDeathPanelOn() end,
-		set = function(on) if ns.SetForeverDeathPanel then ns.SetForeverDeathPanel(on) end end }),
-	-- 26 Nov 2026 (Rob via Sparring: "Ja, een eigen venstertje voor [rares]"): the rare-in-sight window (ForeverRares.lua).
-	Q("FRALERT_SW", "FRALERT_SW_DESC", {
-		get = function() return ns.IsForeverRareAlertOn and ns.IsForeverRareAlertOn() end,
-		set = function(on) if ns.SetForeverRareAlert then ns.SetForeverRareAlert(on) end end }),
+	-- 19 Nov 2026 (Rob: a smaller screen when he targets a boss, "Ja, dat klopt uiteindelijk wel."): the small boss card
+	-- (ForeverDungeonGuide.lua). On by default; players choose.
+	Q("FDG_CARD_SW", "FDG_CARD_SW_DESC", {
+		get = function() return ns.IsForeverBossCardOn and ns.IsForeverBossCardOn() end,
+		set = function(on) if ns.SetForeverBossCard then ns.SetForeverBossCard(on) end end }),
+	-- 11 Dec 2026 (Rob via Sparring: "nee maak hem maar"): the threat meter (ForeverThreat.lua). On by default; it only
+	-- shows in a group with an attackable target and stays quiet next to another threat meter.
+	Q("FTHREAT_SW", "FTHREAT_SW_DESC", {
+		get = function() return ns.IsForeverThreatOn and ns.IsForeverThreatOn() end,
+		set = function(on) if ns.SetForeverThreat then ns.SetForeverThreat(on) end end }),
+	-- 11 Dec 2026 (Rob via Sparring: "1, 2 en 7."): the pull light next to the target frame (ForeverPull.lua). On by
+	-- default; out of a fight only, and quiet when Scoutkin's own pull check is on.
+	Q("FPULL_SW", "FPULL_SW_DESC", {
+		get = function() return ns.IsForeverPullOn and ns.IsForeverPullOn() end,
+		set = function(on) if ns.SetForeverPull then ns.SetForeverPull(on) end end }),
 	-- 26 Nov 2026 (Rob via Sparring: "2 ja"): heals on a click on DandersFrames (ForeverClickCast.lua). Off by default.
 	{ head = "FCLICK_HEAD" },
 	Q("FCLICK_SW", "FCLICK_SW_DESC", {
@@ -1671,11 +1667,20 @@ local QUIET = {
 	-- 18 Nov 2026: the moving 3D portrait at the top left. OFF by default since the same evening (Rob via sparring:
 	-- "Ja, zet hem standaard op uit" - he finds the round picture nicer); on = the 3D model.
 	Q("FOV_Q_PORTRAIT3D", "FOV_Q_PORTRAIT3D_DESC", DbFlag("foreverPortrait3D", false)),
+	-- 26 Nov 2026 (Rob via Sparring: "Ja, een eigen venstertje voor [rares]"): the rare-in-sight window (ForeverRares.lua).
+	Q("FRALERT_SW", "FRALERT_SW_DESC", {
+		get = function() return ns.IsForeverRareAlertOn and ns.IsForeverRareAlertOn() end,
+		set = function(on) if ns.SetForeverRareAlert then ns.SetForeverRareAlert(on) end end }),
+	-- 20 Nov 2026 (Rob: "en begin met 4, loot sparkles :)"): quest items sparkle instead of an outline
+	-- (ForeverLootSparkle.lua). Off by default; switching off puts the old graphics settings back.
+	Q("FLS_SW", "FLS_SW_DESC", {
+		get = function() return ns.IsLootSparkleOn and ns.IsLootSparkleOn() end,
+		set = function(on) if ns.SetLootSparkle then ns.SetLootSparkle(on) end end }),
+	-- 20 Nov 2026 (Rob: "Ja" to layout D with an old/new switch): tabs on the right (new, default) or on top (old).
+	Q("FOV_LAYOUT_SW", "FOV_LAYOUT_SW_DESC", {
+		get = function() return ns.IsForeverNewLayout and ns.IsForeverNewLayout() end,
+		set = function(on) if ns.SetForeverNewLayout then ns.SetForeverNewLayout(on) end end }),
 	KeySwitch("SET_FOREVER_RANKGLOW_TITLE"), -- old-rank edge
-	-- 19 Nov 2026 (Rob: "volg het maar en doe het maar"): the "just learned" list after the trainer (ForeverRanks.lua).
-	Q("FRANK_LIST_SW", "FRANK_LIST_SW_DESC", {
-		get = function() return ns.IsForeverLearnListOn and ns.IsForeverLearnListOn() end,
-		set = function(on) if ns.SetForeverLearnList then ns.SetForeverLearnList(on) end end }),
 	-- 19 Nov 2026 (Rob via sparring: "Op beide vragen ja"): a door to the rank choice window, right under the old-rank
 	-- switch. An `action` entry: a button instead of an on/off chip (BuildQuietPage / FillQuietPage), and the search
 	-- bar opens the window itself.
@@ -1746,7 +1751,7 @@ local function BuildQuietPage(f, x0, rightW)
 	for i, q in ipairs(QUIET) do
 		if q.head then
 			local h = Text(card.child, "head2", 13, A.label)
-			h:SetText(ns:L(q.head):upper())
+			h:SetText(ns.UTF8Upper(ns:L(q.head)))
 			card.items[i] = { head = h }
 		elseif q.action then
 			local t = Text(card.child, "textB", 13)
@@ -1805,7 +1810,7 @@ local function BuildListPage(f, key, x0, rightW, labelKey, tipKey)
 	local card = Card(page)
 	card:SetPoint("TOPLEFT", f, "TOPLEFT", x0, SUB_TOP)
 	card:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -RIGHT_PAD, 16)
-	card.label = Label(card, ns:L(labelKey):upper(), tipKey)
+	card.label = Label(card, ns.UTF8Upper(ns:L(labelKey)), tipKey)
 	card.sf, card.child = S.Scroll(card, 36, 8, 50)
 	card.rowW = rightW - 22 - 8
 	card.child:SetWidth(card.rowW)
@@ -2072,6 +2077,38 @@ local function CmdRow(card, i)
 	r.desc:SetWidth(card.rowW - 196)
 	r.head = Text(r, "head2", 13, A.label)
 	r.head:SetPoint("TOPLEFT", 4, -6)
+	-- 12 dec 2026 (checkup F2): a click puts the command in the chat box (it does NOT run it: many need a word after
+	-- them); hover shows the whole command, also when the 180 px column cuts it off.
+	r:EnableMouse(true)
+	r:SetScript("OnEnter", function(self)
+		if not self._cmd then
+			return
+		end
+		GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+		GameTooltip:SetText(self._cmd, 1, 0.82, 0.2)
+		if self._desc and self._desc ~= "" then
+			GameTooltip:AddLine(self._desc, 0.9, 0.9, 0.9, true)
+		end
+		GameTooltip:AddLine(ns:L("FOV_CMD_CLICK_TIP"), 0.55, 0.78, 1, true)
+		GameTooltip:Show()
+	end)
+	r:SetScript("OnLeave", function()
+		GameTooltip:Hide()
+	end)
+	r:SetScript("OnMouseUp", function(self)
+		if not self._cmd then
+			return
+		end
+		-- Only the command itself: cut at the first argument hint ("[N]", "<name>", "on|off").
+		local text = self._cmd:match("^(.-)%s+%S*[%[<|]") or self._cmd
+		text = text:gsub("%s+$", "")
+		if text ~= self._cmd then
+			text = text .. " "
+		end
+		if ChatFrame_OpenChat then
+			ChatFrame_OpenChat(text)
+		end
+	end)
 	card.rows[i] = r
 	return r
 end
@@ -2275,9 +2312,13 @@ local function Build()
 	gear.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
 	gear:SetScript("OnClick", function()
 		backTo = nil
+		-- 12 dec 2026 (checkup F14): "Click again to go back" now really goes back to the page you came from (it always
+		-- went to Now). Nothing remembered (opened straight on a gear page) = Now, as before.
 		if PAGE_GROUP[f.page] == "gear" then
-			f.page = "now"
+			f.page = f.beforeGear or "now"
+			f.beforeGear = nil
 		else
+			f.beforeGear = f.page
 			f.page = f.lastInGroup.gear or "quiet"
 		end
 		ns.ForeverOverviewFill()
@@ -2377,6 +2418,7 @@ local function Build()
 		b:SetLabel(ns:L(t.key))
 		b:SetScript("OnClick", function()
 			backTo = nil -- you chose a tab yourself: no way back to show
+			f.beforeGear = nil -- F14: a tab click ends the gear's "go back"
 			if t.group then
 				f.page = f.lastInGroup[t.group] or GROUPS[t.group][1].page
 				ns.ForeverOverviewFill()
@@ -3568,7 +3610,7 @@ local function FillPlayPage(f)
 		secs = tabOf[cur]
 	end
 	local cname = ns.ForeverClassName and ns.ForeverClassName(token) or token
-	body.label:SetText(ns:L("FOV_LABEL_PLAY_FMT"):format(cname:upper()) .. (curLabel and ("  ·  " .. curLabel:upper()) or ""))
+	body.label:SetText(ns:L("FOV_LABEL_PLAY_FMT"):format(ns.UTF8Upper(cname)) .. (curLabel and ("  ·  " .. ns.UTF8Upper(curLabel)) or ""))
 	-- Lay the sections out one under the other; widths are fixed, so the heights are right at once.
 	-- 5 Dec 2026: spell names are the game's spell links (ns.ForeverHowToLinkSpells); hover = the game's tooltip.
 	if ns.ForeverHookLinks then
@@ -3670,6 +3712,12 @@ function ns.ShowForeverOverviewPage(page, toggle)
 	if toggle and f:IsShown() and f.page == page then
 		f:Hide()
 		return
+	end
+	-- F14: opened on a gear page from another page (search, /mh help): the gear's second click goes back there.
+	if PAGE_GROUP[page] == "gear" and PAGE_GROUP[f.page] ~= "gear" and f:IsShown() then
+		f.beforeGear = f.page
+	elseif PAGE_GROUP[page] ~= "gear" then
+		f.beforeGear = nil
 	end
 	f.page = page
 	if f:IsShown() then
@@ -4027,7 +4075,7 @@ local FIND_ROUTES = 8 -- the way there is worked out for the nearest few places 
 
 --- The two mode buttons and the search field (20 Nov 2026, layout D step 3). Returns the search text, lower case.
 local function FindModeHead(cat, city)
-	cat.label:SetText(ns:L("FOV_TAB_FIND"):upper())
+	cat.label:SetText(ns.UTF8Upper(ns:L("FOV_TAB_FIND")))
 	cat.modeWhat:SetActive(not city)
 	cat.modeCity:SetActive(city)
 	local q = (cat.search:GetText() or ""):lower()
@@ -4086,7 +4134,7 @@ local function FillCityPage(f, refresh)
 		btn:SetScript("OnClick", nil)
 		if e.head then
 			btn.sel = false
-			btn.t:SetText(e.head:upper())
+			btn.t:SetText(ns.UTF8Upper(e.head))
 			S.Font(btn.t, A.fonts.head2, 12, A.fallback.head2)
 			btn.col = A.label
 			btn.tipTitle, btn.tipBody = nil, nil
@@ -4133,7 +4181,7 @@ local function FillCityPage(f, refresh)
 		local ok, l = pcall(ns.ForeverCityServiceRows, sel.key)
 		rows = ok and type(l) == "table" and l or {}
 	end
-	list.label:SetText((sel.name or ""):upper())
+	list.label:SetText(ns.UTF8Upper(sel.name or ""))
 	list.head:SetText(sel.zone and (sel.name .. " · " .. sel.zone) or sel.name)
 	-- The way there, once for the whole city (ForeverTravel.lua: Hearthstone / teleports / boats + "(about N min)").
 	local sub
@@ -4258,7 +4306,7 @@ local function FillFindPage(f, refresh)
 			local icon = isOpen and "|TInterface\\Buttons\\UI-MinusButton-Up:14:14:0:0|t "
 				or "|TInterface\\Buttons\\UI-PlusButton-Up:14:14:0:0|t "
 			local n = hiddenIn[e.sec]
-			btn.t:SetText(icon .. e.head:upper() .. ((not isOpen and n) and ("  |cff8a7d6b(" .. n .. ")|r") or ""))
+			btn.t:SetText(icon .. ns.UTF8Upper(e.head) .. ((not isOpen and n) and ("  |cff8a7d6b(" .. n .. ")|r") or ""))
 			S.Font(btn.t, A.fonts.head2, 12, A.fallback.head2)
 			btn.col = A.label
 			btn.tipTitle, btn.tipBody = e.head, ns:L(isOpen and "FOV_FIND_TIP_CLOSE" or "FOV_FIND_TIP_OPEN")
@@ -4316,7 +4364,7 @@ local function FillFindPage(f, refresh)
 	end
 	-- Right: the places.
 	local rows, sub, hint, act = FindPlaces(it, dirText)
-	list.label:SetText((it.name or ""):upper())
+	list.label:SetText(ns.UTF8Upper(it.name or ""))
 	list.head:SetText(ns:L("FOV_FIND_COUNT_FMT"):format(it.name or "?", #rows))
 	list.sub:SetText(sub)
 	list.hint:SetText(hint)
@@ -4573,7 +4621,7 @@ local function FillProfsPage(f, refresh)
 	local comp = sel == "COMPREHENSION"
 	local name = comp and (ns.ForeverCompName and ns.ForeverCompName() or "Comprehension")
 		or (ns.ForeverProfName and ns.ForeverProfName(sel, mine) or sel)
-	card.label:SetText(name:upper())
+	card.label:SetText(ns.UTF8Upper(name))
 	card.trainers:SetScript("OnClick", function()
 		-- Comprehend Scroll is taught by your CLASS trainer: the class row of Find.
 		if comp then
@@ -4961,6 +5009,11 @@ end
 
 local function FillQuietPage(f, refresh)
 	local card = f.pages.quiet.card
+	-- 12 dec 2026 (checkup F10): the intro can wrap to 2-3 lines (longer languages); the list starts under it.
+	if card.sf.SetTop and card.intro then
+		local ih = card.intro:GetStringHeight() or 0
+		card.sf.SetTop(math.max(52, 32 + math.ceil(ih) + 6))
+	end
 	local y = 2
 	for _, it in ipairs(card.items) do
 		local y0 = y
@@ -5117,7 +5170,7 @@ end
 
 local function FillCmdsPage(f, refresh)
 	local card = f.pages.cmds.card
-	local q = (card.search:GetText() or ""):lower()
+	local q = (card.search:GetText() or ""):lower():gsub("^%s+", ""):gsub("%s+$", "") -- F2: trimmed
 	local rows = {}
 	for _, grp in ipairs(ns.MH_COMMANDS or {}) do
 		local items = {}
@@ -5135,14 +5188,25 @@ local function FillCmdsPage(f, refresh)
 			end
 		end
 	end
+	-- F2: nothing matches the word = one line that says so (like the What-is-what page), not an empty card.
+	if #rows == 0 then
+		rows[1] = { none = true }
+	end
 	local y = 0
 	for i, it in ipairs(rows) do
 		local r = CmdRow(card, i)
 		r:ClearAllPoints()
 		r:SetPoint("TOPLEFT", card.child, "TOPLEFT", 0, -y)
 		local h
-		if it.head then
-			r.head:SetText(it.head:upper())
+		r._cmd, r._desc = nil, nil
+		if it.none then
+			r.head:Hide()
+			r.cmd:Hide()
+			r.desc:SetText(ns:L("FOV_SEARCH_NONE"))
+			r.desc:Show()
+			h = 26
+		elseif it.head then
+			r.head:SetText(ns.UTF8Upper(it.head))
 			r.head:Show()
 			r.cmd:Hide()
 			r.desc:Hide()
@@ -5153,6 +5217,7 @@ local function FillCmdsPage(f, refresh)
 			r.desc:SetText(it.desc)
 			r.cmd:Show()
 			r.desc:Show()
+			r._cmd, r._desc = it.cmd, it.desc
 			h = math.max(18, (r.desc:GetStringHeight() or 14) + 6)
 		end
 		r:SetHeight(h)
@@ -5561,7 +5626,10 @@ local function SearchRows()
 		local okD, list = pcall(ns.ForeverDungeonList)
 		for _, d in ipairs(okD and type(list) == "table" and list or {}) do
 			local lv = (d.min and d.max) and (" · %d-%d"):format(d.min, d.max) or ""
-			row(d.name, "dungeon instance group", page("dungeons"), "content", (d.zone or "") .. lv, "dungeon")
+			-- 12 dec 2026 (checkup F8): each of a dungeon's hits ends in its own short word (the tab / Way / the guide),
+			-- so the three rows with the same name can be told apart.
+			row(d.name, "dungeon instance group", page("dungeons"), "content",
+				(d.zone or "") .. lv .. " · " .. ns:L("FOV_TAB_DUNG"), "dungeon")
 			-- Step 2: the entrance, with the arrow - not for a dungeon only the other side can reach (the page shows no
 			-- Way button there either).
 			if d.go and not d.sideLocked then
@@ -5601,13 +5669,14 @@ local function SearchRows()
 				end, "content", (b.place or "") .. " · " .. guideWord, "boss")
 			end
 		end
-		-- The guide's items worth knowing (same "whole kind" round): an item hit opens that dungeon's page.
+		-- The guide's items worth knowing (same "whole kind" round): an item hit opens that dungeon's page, marked and
+		-- scrolled to the item (12 Dec 2026, checkup F7).
 		if ns.ForeverGuideLoot then
 			local okL, list = pcall(ns.ForeverGuideLoot)
 			for _, l in ipairs(okL and type(list) == "table" and list or {}) do
-				local map = l.map
+				local map, item = l.map, l.item
 				row(l.name, "item loot drop gear guide " .. (l.place or ""), function()
-					ns.ShowForeverDungeonGuide(map)
+					ns.ShowForeverDungeonGuide(map, nil, item)
 				end, "content", (l.place or "") .. " · " .. guideWord, "item")
 			end
 		end
@@ -5735,11 +5804,28 @@ local function RelayoutTabs(f, group)
 	local x = W - 16 - VTAB_W
 	local y = TOP_Y
 	local name
+	-- 12 dec 2026 (checkup F11): measured 584 of 600 px with 8 tabs and 4 sub-tabs; one more tab or sub-tab ran under the
+	-- window's edge. Count what will show; when the column would pass H - 16, every step and button shrinks by the same
+	-- factor (never below 70%).
+	local need = 0
+	for _, b in ipairs(f.tabs) do
+		need = need + VTAB_STEP
+		local row = b.group and b.group == group and f.subRows[b.group]
+		need = need + #(row and row.btns or {}) * VSUB_STEP
+	end
+	if group == "gear" and f.subRows.gear then
+		need = need + #(f.subRows.gear.btns or {}) * VSUB_STEP
+	end
+	local room = (f:GetHeight() or H) - 16 + TOP_Y
+	local k = (need > room and need > 0) and math.max(0.7, room / need) or 1
 	local function place(b, inset, h, step)
 		b:ClearAllPoints()
 		b:SetPoint("TOPLEFT", f, "TOPLEFT", x + inset, y)
+		if b.SetHeight then
+			b:SetHeight(math.floor(h * k + 0.5))
+		end
 		b:Show()
-		y = y - step
+		y = y - step * k
 		return b
 	end
 	for _, b in ipairs(f.tabs) do
@@ -5775,7 +5861,7 @@ local function RelayoutTabs(f, group)
 		end
 	end
 	if f.pageName then
-		f.pageName:SetText(name and name:upper() or "")
+		f.pageName:SetText(name and ns.UTF8Upper(name) or "")
 	end
 end
 

@@ -643,7 +643,7 @@ local function ShowAlert(r, name, level, elite, map, x, y, how, npc, guid)
 		return
 	end
 	local f = BuildAlert()
-	f.head:SetText(ns:L("FRALERT_HEAD"):upper())
+	f.head:SetText(ns.UTF8Upper(ns:L("FRALERT_HEAD")))
 	f.name:SetText(name or (r and r.name) or "?")
 	local tag
 	if level and level > 0 then

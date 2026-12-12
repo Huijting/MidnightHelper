@@ -457,7 +457,8 @@ for k, v in pairs({
 	FOV_TIP_LEG_AVAIL = "Puntos que este personaje aún puede gastar. Pulsa el botón Legado en la barra de menú.",
 	-- 17 Nov 2026 (late): overview front door, Now list, trainer page
 	-- Tab names on esMX: "Campamento" and "Legado" (see above).
-	CMDLIST_OVERVIEW = "WoW Forever: abre o cierra el resumen de Midnight Helper, con siete pestañas: Ahora, Tu clase, Buscar, Profesiones, Calabozos y grupo, Teclas y macros y Personajes. /mh, Alt+M y el botón del minimapa también lo abren.",
+	-- 12 Dec 2026: eight tabs, now with Extras. Our own translation, not checked by a native speaker.
+	CMDLIST_OVERVIEW = "WoW Forever: abre o cierra el resumen de Midnight Helper, con ocho pestañas: Ahora, Tu clase, Extras, Buscar, Profesiones, Calabozos y grupo, Teclas y macros y Personajes. /mh, Alt+M y el botón del minimapa también lo abren.",
 	-- 17 Nov 2026, product plan steps 4-5 (Find, Your class, Keys & macros)
 	-- Tab name "Campamento" on esMX ("Acampando" on esES, see above).
 	FOV_TIP_TAB_CLASS = "Cómo se juega tu clase, todas tus misiones de clase y Campamento. Cambia arriba en la página.",
@@ -475,8 +476,9 @@ for k, v in pairs({
 	FOV_DUNG_NONE_FMT = "Aún no hay ningún calabozo para el nivel %d. Los primeros empiezan en el nivel %d. Desactiva \"Solo para mi nivel\" para verlos todos.",
 	FOV_GROUP_XP_RULE = "En un calabozo, nadie del grupo recibe XP por un enemigo si alguien del grupo está más de 12 niveles por encima de él.",
 	-- 18 Nov 2026: search bar, "calabozo" instead of esES "mazmorra".
-	FOV_SEARCH_HINT = "Buscar todo: instructor, banco, misión de clase, calabozo, macro…",
-	FOV_SEARCH_TIP = "Escribe una palabra: un instructor, una profesión, una tienda, el banco o la posada, una misión de clase, un calabozo, una macro, un ajuste o un comando /mh. Haz clic en una línea o pulsa Intro para ir allí. Empieza con @ para buscar en un solo tipo: @find, @quest, @dungeon, @macro, @setting, @tool, @command.",
+	-- 12 Dec 2026: raids, bosses and boss-guide items too (banda, guía de jefes as the esES pack). Our own translation, not checked by a native speaker.
+	FOV_SEARCH_HINT = "Buscar todo: instructor, banco, misión, calabozo, jefe, macro…",
+	FOV_SEARCH_TIP = "Escribe una palabra: un instructor, una profesión, una tienda, el banco o la posada, una misión de clase, un calabozo o banda, un jefe u objeto de la guía de jefes, una macro, un ajuste o un comando /mh. Haz clic en una línea o pulsa Intro para ir allí. Empieza con @ para buscar en un solo tipo: @find, @quest, @dungeon, @raid, @boss, @item, @macro, @setting, @tool, @command.",
 	-- 18 Nov 2026: reputation & currency page, rares, scroll hint
 	-- Only the lines whose game words esMX shows differently, measured in Forever 1.60.1.70959 esMX (ItemSparse,
 	-- ItemSet, AreaTable, CurrencyTypes, SkillLine, SpellName, GlobalStrings: Honorable/Venerado, MAP_LEGEND_RARE

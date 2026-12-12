@@ -40,9 +40,13 @@ local win
 local selected -- instance map id
 local targetNpc -- npc id of your target, when it is a boss of this guide
 -- 11 Dec 2026 (Rob: "ik vind dat we ook de bosses ... allemaal moeten kunnen vinden in de zoekbalk"): the boss a search
--- hit opened the guide on (its data table), marked in blue and scrolled into view; focusUntil = keep scrolling to him
--- through the window's late refills.
-local focusBoss, focusMap, focusUntil = nil, nil, 0
+-- hit opened the guide on (its data table), marked in blue and scrolled into view.
+-- 12 dec 2026 (checkup F7 + F13): an item hit does the same for its loot row (focusItem = item id). The focus is held
+-- (focusPending) until the scroll range is known AND the late font refill (the Fill at 0.25 s) has run, instead of a
+-- blind 1 s;
+-- focusDeadline is only a safety stop.
+local focusBoss, focusMap, focusItem = nil, nil, nil
+local focusPending, focusSince, focusDeadline = false, 0, 0
 
 local function Data()
 	return ns.FOREVER_DGUIDE or {}
@@ -230,6 +234,11 @@ local function ItemName(id)
 				waitingItem[id] = nil
 				if ns.ForeverDungeonGuideRefresh then
 					ns.ForeverDungeonGuideRefresh()
+				end
+				-- 12 dec 2026 (checkup F7): the search index left this item out while its name was missing; forget the
+				-- cached index so the next search finds it.
+				if ns.ForeverSearchReset then
+					ns.ForeverSearchReset()
 				end
 			end)
 		end)
@@ -702,8 +711,9 @@ Fill = function()
 		local here = ns.ForeverCurrentDungeonMap and ns.ForeverCurrentDungeonMap()
 		selected = (here and Data()[here] and here) or (order[1] and order[1].map)
 	end
-	if focusBoss and focusMap ~= selected then
-		focusBoss, focusMap = nil, nil -- another dungeon was chosen: the search mark is done
+	if (focusBoss or focusItem) and focusMap ~= selected then
+		focusBoss, focusMap, focusItem = nil, nil, nil -- another dungeon was chosen: the search mark is done
+		focusPending = false
 	end
 	local focusY
 	for i, b in ipairs(f.btns) do
@@ -814,7 +824,12 @@ Fill = function()
 		r:EnableMouse(true)
 		r.hl:Show()
 		r.text:SetWidth(width)
-		r.text:SetText(l.text)
+		if focusItem and l.item == focusItem then
+			focusY = y
+			r.text:SetText("|cff66ccff>|r " .. l.text) -- the item a search hit opened the guide on
+		else
+			r.text:SetText(l.text)
+		end
 		local h = math.max(14, r.text:GetStringHeight() or 14)
 		r:ClearAllPoints()
 		r:SetPoint("TOPLEFT", f.child, "TOPLEFT", 0, -y)
@@ -841,9 +856,18 @@ Fill = function()
 		f.lootRows[i]:Hide()
 	end
 	f.child:SetHeight(math.max(10, y + 10))
-	if focusY and GetTime and GetTime() < focusUntil then
+	local now = GetTime and GetTime() or 0
+	if focusPending and now > focusDeadline then
+		focusPending = false
+	end
+	if focusY and focusPending then
 		local range = f.scroll:GetVerticalScrollRange() or 0
+		local view = f.scroll:GetHeight() or 0
 		f.scroll:SetVerticalScroll(math.max(0, math.min(focusY - 6, range)))
+		-- Known = there is a range, or everything fits in view (then there is nothing to scroll).
+		if (range > 0 or (view > 0 and y + 10 <= view)) and now - focusSince >= 0.2 then
+			focusPending = false
+		end
 	end
 	-- New text strings this fill (another dungeon, more blocks or loot rows): give them the Forever skin font now and lay
 	-- out once more, so heights are measured in the font that is drawn (Rob's screenshot, 19 Nov 2026: long loot lines on
@@ -929,13 +953,16 @@ function ns.ForeverGuidePlaces()
 end
 
 --- Open the guide, on `map` when given (a dungeon row's button), else on where you are. `boss` (a table from
---- ns.ForeverGuideBosses) = mark him and scroll to him (a search hit, 11 Dec 2026).
-function ns.ShowForeverDungeonGuide(map, boss)
+--- ns.ForeverGuideBosses) = mark him and scroll to him (a search hit, 11 Dec 2026). `item` (an item id from
+--- ns.ForeverGuideLoot) = the same for that loot row (12 Dec 2026).
+function ns.ShowForeverDungeonGuide(map, boss, item)
 	local f = Build()
 	if map and Data()[map] then
 		selected = map
-		if boss then
-			focusBoss, focusMap, focusUntil = boss, map, (GetTime and GetTime() or 0) + 1
+		if boss or item then
+			local now = GetTime and GetTime() or 0
+			focusBoss, focusMap, focusItem = boss, map, item
+			focusPending, focusSince, focusDeadline = true, now, now + 5
 		end
 	end
 	if f:IsShown() and not map then

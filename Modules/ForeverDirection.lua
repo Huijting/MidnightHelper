@@ -128,6 +128,9 @@ end
 -- Talents changed (a point, a re-spec, the other spec): if that moves the direction, the windows redraw and chat says it
 -- once (a report; the windows themselves show the new direction).
 local lastBand
+-- 12 dec 2026 (checkup F5): "measured once" is its own flag. lastBand is nil both before the first measurement and when
+-- you have no talent points yet, so the old `had ~= nil` also swallowed the redraw for your very first talent point.
+local measuredOnce = false
 local talentEv = CreateFrame("Frame")
 for _, e in ipairs({ "PLAYER_TALENT_UPDATE", "ACTIVE_TALENT_GROUP_CHANGED", "CHARACTER_POINTS_CHANGED",
 	"TRAIT_CONFIG_UPDATED", "PLAYER_ENTERING_WORLD" }) do
@@ -143,13 +146,15 @@ talentEv:SetScript("OnEvent", function(_, e)
 		talentPending = false
 		guessMemo.t = -100
 		local band, name, how = ns.GetForeverDirection()
+		local first = not measuredOnce
+		measuredOnce = true
 		if band ~= lastBand then
-			local had = lastBand
 			lastBand = band
-			if e ~= "PLAYER_ENTERING_WORLD" and had ~= nil and band and how == "talents" then
+			-- Chat only for a real change after login; the windows always redraw.
+			if not first and e ~= "PLAYER_ENTERING_WORLD" and band and how == "talents" then
 				print(PREFIX .. ns:L("FDIR_FROM_TALENTS_CHAT_FMT"):format(name))
 			end
-			if had ~= nil and ns.ForeverDirectionChanged then
+			if ns.ForeverDirectionChanged then
 				pcall(ns.ForeverDirectionChanged, band)
 			end
 		end
@@ -393,7 +398,22 @@ local function Refresh()
 	f.later:SetText(ns:L("FDIR_LATER"))
 	f.never:SetText(ns:L("FDIR_NEVER"))
 	f.clear:SetText(ns:L("FDIR_CLEAR"))
-	f.clear:SetShown(chosen ~= nil)
+	-- 12 dec 2026 (checkup F10): measure the texts and put the rest below them (a long translation used to run
+	-- into the option buttons or under the bottom row). Old fixed layout = the minimum.
+	local bodyH = f.body:GetStringHeight() or 0
+	local top = 84 + math.max(0, bodyH - 30)
+	for band = 1, 3 do
+		f.opt[band]:ClearAllPoints()
+		f.opt[band]:SetPoint("TOP", 0, -top - (band - 1) * 58)
+	end
+	local footTop = top + 2 * 58 + 52 + 10
+	f.foot:ClearAllPoints()
+	f.foot:SetPoint("TOP", 0, -footTop)
+	local footH = f.foot:GetStringHeight() or 0
+	f:SetHeight(math.max(330, footTop + footH + 60))
+	-- 12 dec 2026 (checkup F6): "No choice" only when the direction is your own choice; when your talents decide,
+	-- clearing would change nothing you can see.
+	f.clear:SetShown(chosen ~= nil and how == "own")
 end
 
 local function Build()

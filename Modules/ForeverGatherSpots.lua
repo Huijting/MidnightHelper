@@ -677,13 +677,21 @@ local MINI_OUT = { [0] = 466 + 2 / 3, 400, 333 + 1 / 3, 266 + 2 / 3, 200, 133 + 
 local MINI_IN = { [0] = 300, 240, 180, 120, 80, 50 }
 local mini, miniDots, MINI = nil, {}, { why = "not started", drawn = 0 }
 local sizeCache = {}
+-- 12 dec 2026 (checkup F12): a failed measurement is remembered for 5 s only, not the whole session (the map data can
+-- simply not be ready yet right after a loading screen).
+local sizeFailAt = {}
+local SIZE_RETRY = 5
 
---- The map's width and height in yards, or nil (cached per map).
+--- The map's width and height in yards, or nil (cached per map; a failure is retried after SIZE_RETRY seconds).
 local function MapYards(map)
-	if sizeCache[map] ~= nil then
-		return sizeCache[map] or nil, sizeCache[map] and sizeCache[map .. "h"]
+	if sizeCache[map] then
+		return sizeCache[map], sizeCache[map .. "h"]
 	end
-	sizeCache[map] = false
+	local now = GetTime and GetTime() or 0
+	if sizeFailAt[map] and now - sizeFailAt[map] < SIZE_RETRY then
+		return nil
+	end
+	sizeFailAt[map] = now
 	if not (C_Map and C_Map.GetWorldPosFromMapPos and CreateVector2D) then
 		return nil
 	end
@@ -705,6 +713,7 @@ local function MapYards(map)
 		return nil
 	end
 	sizeCache[map], sizeCache[map .. "h"] = wide, high
+	sizeFailAt[map] = nil
 	return wide, high
 end
 
@@ -906,10 +915,22 @@ local function Point(map, s)
 	ns._mhRouteOwner = "gather"
 end
 
+-- 12 dec 2026 (checkup F1): what the loop last said, so the Professions window can show it under its button (chat alone
+-- is a report, not an answer where you clicked). { key, n, few, kind }; read by ns.ForeverGatherRouteNote.
+ROUTE.note = nil
+
+--- Tell the Professions window (if open) to redraw its loop button and line.
+local function NoteChanged()
+	if ns.ForeverSkillupRefresh then
+		pcall(ns.ForeverSkillupRefresh)
+	end
+end
+
 local function Stop(reason, say)
 	if not ROUTE.kind then
 		return
 	end
+	local was = ROUTE.kind
 	ROUTE.kind, ROUTE.target, ROUTE.map = nil, nil, nil
 	ROUTE.why = reason
 	if ns._mhRouteOwner == "gather" then
@@ -918,6 +939,8 @@ local function Stop(reason, say)
 	end
 	if say then
 		print(P .. ns:L("FGATHER_ROUTE_STOPPED"))
+		ROUTE.note = { key = "FGATHER_ROUTE_STOPPED", kind = was }
+		NoteChanged()
 	end
 end
 
@@ -955,6 +978,7 @@ function ns.ForeverGatherRouteStart(kind)
 		ROUTE.why = map and ("no spots you can gather on map %d (%d too high for your skill)"):format(map, ROUTE.tooHigh or 0)
 			or "no position here (instance?)"
 		print(P .. ns:L("FGATHER_ROUTE_NONE"))
+		ROUTE.note = { key = "FGATHER_ROUTE_NONE", kind = kind }
 		return false
 	end
 	Point(map, s)
@@ -963,7 +987,37 @@ function ns.ForeverGatherRouteStart(kind)
 	if ROUTE.count < FEW then
 		print(P .. ns:LN("FGATHER_ROUTE_FEW_FMT", ROUTE.count, ROUTE.count))
 	end
+	ROUTE.note = { key = "FGATHER_ROUTE_START_FMT", n = ROUTE.count, few = ROUTE.count < FEW, kind = kind }
 	return true
+end
+
+--- The loop's last message for `kind` ("H"/"M"), for the line under the Professions button; nil = nothing to say.
+function ns.ForeverGatherRouteNote(kind)
+	local n = ROUTE.note
+	if not (n and n.kind == kind) then
+		return nil
+	end
+	if n.key == "FGATHER_ROUTE_START_FMT" then
+		if ROUTE.kind ~= kind then
+			return nil -- started earlier, stopped silently (restart of the other kind)
+		end
+		local t = ns:LN("FGATHER_ROUTE_START_FMT", n.n, n.n)
+		if n.few then
+			t = t .. " " .. ns:LN("FGATHER_ROUTE_FEW_FMT", n.n, n.n)
+		end
+		return t
+	end
+	return ns:L(n.key)
+end
+
+--- How many spots of `kind` this character can gather on the map you stand on; nil = no position (instance).
+function ns.ForeverGatherSpotsHere(kind)
+	local map = PlayerSpot()
+	if not map then
+		return nil
+	end
+	local c = Candidates(kind, map)
+	return #c
 end
 
 function ns.ForeverGatherRouteStop()

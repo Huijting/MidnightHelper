@@ -373,6 +373,14 @@ function S.Scroll(card, top, bottom, step)
 		track:SetPoint("TOPRIGHT", -6, -top)
 		track:SetPoint("BOTTOMRIGHT", -6, b)
 	end
+	-- 12 dec 2026 (checkup F10): a card whose intro text can wrap moves the list down to where the text ends.
+	function sf.SetTop(v)
+		v = tonumber(v)
+		if v and v ~= top then
+			top = v
+			Place()
+		end
+	end
 	function sf.UpdateThumb()
 		local max = sf:GetVerticalScrollRange() or 0
 		local h = sf:GetHeight() or 0

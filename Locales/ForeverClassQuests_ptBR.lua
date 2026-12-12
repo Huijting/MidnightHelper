@@ -675,7 +675,8 @@ for k, v in pairs({
 	SET_BLESSTIP_TITLE = "Paladino: dica de bênção na dica de tela",
 	SET_BLESSTIP_DESC = "WoW Forever: passe o mouse num jogador aliado e a dica de tela diz qual bênção combina com a classe dele. O mesmo que /mh blesstip on.",
 	-- 17 Nov 2026 (late): overview front door, Now list, trainer page
-	CMDLIST_OVERVIEW = "WoW Forever: abre ou fecha a visão geral do Midnight Helper, com sete abas: Agora, Sua classe, Encontrar, Profissões, Masmorras e grupo, Teclas e macros e Personagens. /mh, Alt+M e o botão do minimapa também a abrem.",
+	-- 12 Dec 2026: eight tabs, now with Extras. Our own translation, not checked by a native speaker.
+	CMDLIST_OVERVIEW = "WoW Forever: abre ou fecha a visão geral do Midnight Helper, com oito abas: Agora, Sua classe, Extras, Encontrar, Profissões, Masmorras e grupo, Teclas e macros e Personagens. /mh, Alt+M e o botão do minimapa também a abrem.",
 	BROKER_TOOLTIP_HINT_FOREVER = "Clique com o botão esquerdo: abre/fecha a visão geral. Clique com o botão direito: configurações.",
 	BROKER_TOOLTIP_BOARD_FOREVER = "Clique do meio: a janela \"Faça isto agora\".",
 	FOV_OLDWIN_BTN = "Tudo",
@@ -1209,6 +1210,9 @@ for k, v in pairs({
 	FOV_TIP_SWITCH = "Clique para ligar ou desligar.",
 	FOV_TIP_CYCLE = "Clique para o próximo tamanho, clique direito para o anterior.",
 	CMD_MIDNIGHT_ONLY_FMT = "%s só funciona em World of Warcraft: Midnight, não no WoW Forever.",
+	-- 12 Dec 2026: what Forever has instead; a click on the Commands page. Our own translation, not checked by a native speaker.
+	CMD_FOREVER_TRY_FMT = "No WoW Forever, tente %s.",
+	FOV_CMD_CLICK_TIP = "Clique: coloca o comando na caixa de chat (ele só é executado quando você aperta Enter).",
 	FCLICK_HEAD = "Cura com clique (DandersFrames)",
 	FCLICK_SW = "Curas com um clique nos seus quadros de grupo",
 	FCLICK_SW_DESC = "Só com o addon DandersFrames. O MH cria um perfil de click-cast com as curas, dissipações e ressurreições que seu personagem conhece, e o atualiza quando você aprende um feitiço ou grau novo. Druida, sacerdote, paladino e xamã. Desligado: volta o que o DandersFrames tinha antes.",
@@ -1253,9 +1257,10 @@ for k, v in pairs({
 	FOV_CMDS_SEARCH = "Procurar:",
 	-- 18 Nov 2026: search bar of the overview. Words as this pack already uses them (treinador, missão de classe,
 	-- masmorra).
-	FOV_SEARCH_HINT = "Procurar tudo: treinador, banco, missão de classe, masmorra, macro…",
+	-- 12 Dec 2026: search now also finds raids, bosses and boss-guide items (raide, guia de chefes as this pack uses them). Our own translation, not checked by a native speaker.
+	FOV_SEARCH_HINT = "Procurar tudo: treinador, banco, missão, masmorra, chefe, macro…",
 	FOV_SEARCH_NONE = "Nada encontrado. Tente outra palavra.",
-	FOV_SEARCH_TIP = "Digite uma palavra: um treinador, uma profissão, uma loja, o banco ou a estalagem, uma missão de classe, uma masmorra, uma macro, uma opção ou um comando /mh. Clique numa linha ou aperte Enter para ir até lá. Comece com @ para procurar em um só tipo: @find, @quest, @dungeon, @macro, @setting, @tool, @command.",
+	FOV_SEARCH_TIP = "Digite uma palavra: um treinador, uma profissão, uma loja, o banco ou a estalagem, uma missão de classe, uma masmorra ou raide, um chefe ou item do guia de chefes, uma macro, uma opção ou um comando /mh. Clique numa linha ou aperte Enter para ir até lá. Comece com @ para procurar em um só tipo: @find, @quest, @dungeon, @raid, @boss, @item, @macro, @setting, @tool, @command.",
 	FOV_SEARCH_CTX_TAB = "Aba",
 	-- 18 Nov 2026: reputation & currency page, rares, scroll hint
 	-- Game names measured in Forever 1.60.1.70959 ptBR (ItemSparse, ItemSet, AreaTable, CurrencyTypes, SkillLine,
@@ -1350,6 +1355,10 @@ for k, v in pairs({
 	FOV_Q_HEAD_TOOLTIPS = "Nas dicas de tela",
 	FOV_Q_HEAD_WARN = "Avisos",
 	FOV_Q_HEAD_SCREEN = "Na sua tela",
+	-- 12 Dec 2026: Quiet helpers regrouped. Our own translation, not checked by a native speaker.
+	FOV_Q_HEAD_LEVELING = "Enquanto sobe de nível",
+	FOV_Q_HEAD_BUFFS = "Buffs para o seu grupo",
+	FOV_Q_HEAD_PROFS = "Profissões e coleta",
 	FOV_Q_TRAINALL = "Botão Aprender tudo no treinador da sua classe",
 	FOV_Q_TRAINALL_DESC = "Um botão embaixo da janela do treinador que compra, um por um, todos os feitiços que você pode aprender. O mesmo que /mh trainer button on|off.",
 	FOV_Q_TRAINERAUTO = "Página do treinador ao subir de nível",
@@ -1720,9 +1729,10 @@ for k, v in pairs({
 	FWEAR_FAILED_FMT = "o jogo não o equipou: %s",
 	FWEAR_SKIPPED_FMT = "%s não será mais oferecido.",
 	-- 10 Dec 2026: the upgrade window (PickupUpgrade.lua) and its three modes (our own translation).
-	SET_PICKUP_MODE_DESC = "Quando um equipamento melhor do que o que você está usando chega às suas bolsas. Janela: fica até você escolher Equipar ou Este não. Aviso curto: some sozinho. Desligado: nada. A janela e o aviso curto também escrevem uma linha no chat. O mesmo que /mh pickup window|notice|off.",
+	-- 12 Dec 2026: the mode is called "Aviso" everywhere (= SET_PICKUP_CHIP_NOTICE). Our own translation, not checked by a native speaker.
+	SET_PICKUP_MODE_DESC = "Quando um equipamento melhor do que o que você está usando chega às suas bolsas. Janela: fica até você escolher Equipar ou Este não. Aviso: uma mensagem curta que some sozinha. Desligado: nada. A janela e o aviso também escrevem uma linha no chat. O mesmo que /mh pickup window|notice|off.",
 	SET_PICKUP_MODE_WINDOW = "Janela",
-	SET_PICKUP_MODE_NOTICE = "Aviso curto",
+	SET_PICKUP_MODE_NOTICE = "Aviso",
 	SET_PICKUP_MODE_OFF = "Desligado",
 	SET_PICKUP_CHIP_WINDOW = "Janela",
 	SET_PICKUP_CHIP_NOTICE = "Aviso",

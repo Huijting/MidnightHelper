@@ -424,6 +424,21 @@ end
 --- keeps the Midnight line (its text is about Midnight). Measured with scratch midonly.py: only "time" (ForeverTime.lua).
 local FOREVER_VERSION = { time = "ForeverTimeSlash" }
 
+--- 12 Dec 2026 (checkup F3): for a blocked word, the Forever command that does the nearest thing. Each one MEASURED in
+--- Core.lua + MidnightHelper_Camelot.toc: mykeys -> ns.ShowKeysHub opens the Keys & macros tab in Forever (KeysHub.lua:120);
+--- stuck (ForeverStuck.lua), geartip / questhint (ForeverQuestHint.lua), zonetip (ForeverZoneTip.lua), bosses
+--- (ForeverDungeonGuide.lua), flighttimer (ForeverFlightTimer.lua). "map" has no Forever counterpart: left out on purpose.
+local FOREVER_ALT = {
+	keys = "/mh mykeys", quest = "/mh stuck", gear = "/mh geartip", zone = "/mh zonetip",
+	bosscard = "/mh bosses", fp = "/mh flighttimer",
+}
+
+--- The Forever command to try instead of the Midnight-only `msg`, or nil.
+function ns.ForeverAlternativeCommand(msg)
+	local first = (msg or ""):lower():match("^(%S+)")
+	return first and FOREVER_ALT[first] or nil
+end
+
 --- True when `msg` (what came after /mh) is one of those commands or starts with one ("crests save", "ach 123").
 function ns.IsMidnightOnlyCommand(msg)
 	local m = (msg or ""):lower()

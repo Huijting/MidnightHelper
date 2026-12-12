@@ -670,7 +670,8 @@ for k, v in pairs({
 	SET_BLESSTIP_TITLE = "Paladin: Segen-Tipp im Tooltip",
 	SET_BLESSTIP_DESC = "WoW Forever: Fahr mit der Maus über einen freundlichen Spieler, und der Tooltip sagt, welcher Segen zu seiner Klasse passt. Wie /mh blesstip on.",
 	-- 17 Nov 2026 (late): overview front door, Now list, trainer page
-	CMDLIST_OVERVIEW = "WoW Forever: die Übersicht von Midnight Helper öffnen oder schließen, mit sieben Reitern: Jetzt, Deine Klasse, Finden, Berufe, Dungeons & Gruppe, Tasten & Makros und Charaktere. /mh, Alt+M und der Knopf an der Minikarte öffnen sie auch.",
+	-- 12 Dec 2026: eight tabs, now with Extras. Our own translation, not checked by a native speaker.
+	CMDLIST_OVERVIEW = "WoW Forever: die Übersicht von Midnight Helper öffnen oder schließen, mit acht Reitern: Jetzt, Deine Klasse, Extras, Finden, Berufe, Dungeons & Gruppe, Tasten & Makros und Charaktere. /mh, Alt+M und der Knopf an der Minikarte öffnen sie auch.",
 	BROKER_TOOLTIP_HINT_FOREVER = "Linksklick: die Übersicht öffnen/schließen. Rechtsklick: Einstellungen.",
 	BROKER_TOOLTIP_BOARD_FOREVER = "Mittelklick: das Fenster \"Mach das jetzt\".",
 	FOV_OLDWIN_BTN = "Werkzeuge",
@@ -1018,9 +1019,10 @@ for k, v in pairs({
 	FWEAR_FAILED_FMT = "das Spiel hat den Gegenstand nicht angelegt: %s",
 	FWEAR_SKIPPED_FMT = "%s wird nicht mehr angeboten.",
 	-- 10 Dec 2026: the upgrade window (PickupUpgrade.lua) and its three modes (our own translation).
-	SET_PICKUP_MODE_DESC = "Wenn Ausrüstung in deine Taschen kommt, die besser ist als das, was du trägst. Fenster: bleibt stehen, bis du Anlegen oder Diesen nicht wählst. Kurzer Hinweis: verschwindet von selbst. Aus: nichts. Fenster und kurzer Hinweis schreiben auch eine Zeile in den Chat. Dasselbe wie /mh pickup window|notice|off.",
+	-- 12 Dec 2026: the mode is called "Hinweis" everywhere (= SET_PICKUP_CHIP_NOTICE). Our own translation, not checked by a native speaker.
+	SET_PICKUP_MODE_DESC = "Wenn Ausrüstung in deine Taschen kommt, die besser ist als das, was du trägst. Fenster: bleibt stehen, bis du Anlegen oder Diesen nicht wählst. Hinweis: eine kurze Meldung, die von selbst verschwindet. Aus: nichts. Fenster und Hinweis schreiben auch eine Zeile in den Chat. Dasselbe wie /mh pickup window|notice|off.",
 	SET_PICKUP_MODE_WINDOW = "Fenster",
-	SET_PICKUP_MODE_NOTICE = "Kurzer Hinweis",
+	SET_PICKUP_MODE_NOTICE = "Hinweis",
 	SET_PICKUP_MODE_OFF = "Aus",
 	SET_PICKUP_CHIP_WINDOW = "Fenster",
 	SET_PICKUP_CHIP_NOTICE = "Hinweis",
@@ -2674,6 +2676,9 @@ for k, v in pairs({
 	FOV_TIP_SWITCH = "Klick, um ihn ein- oder auszuschalten.",
 	FOV_TIP_CYCLE = "Klick für die nächste Größe, Rechtsklick für die vorige.",
 	CMD_MIDNIGHT_ONLY_FMT = "%s funktioniert nur in World of Warcraft: Midnight, nicht in WoW Forever.",
+	-- 12 Dec 2026: what Forever has instead; a click on the Commands page. Our own translation, not checked by a native speaker.
+	CMD_FOREVER_TRY_FMT = "Probier in WoW Forever %s.",
+	FOV_CMD_CLICK_TIP = "Klick: setzt ihn ins Chatfenster (er läuft erst, wenn du Enter drückst).",
 	FCLICK_HEAD = "Klick-Heilung (DandersFrames)",
 	FCLICK_SW = "Heilung per Klick auf deine Gruppenrahmen",
 	FCLICK_SW_DESC = "Nur mit dem Addon DandersFrames. MH erstellt ein Click-Cast-Profil mit den Heilungen, Reinigungen und Wiederbelebungen, die dein Charakter kennt, und hält es aktuell, wenn du einen neuen Zauber oder Rang lernst. Druide, Priester, Paladin und Schamane. Aus: was DandersFrames vorher hatte, kommt zurück.",
@@ -2717,9 +2722,10 @@ for k, v in pairs({
 	FOV_TOOL_CHANGELOG = "Änderungsprotokoll",
 	FOV_CMDS_SEARCH = "Suche:",
 	-- 18 Nov 2026: search bar of the overview. Words as this pack already uses them (Lehrer, Klassenquest, Dungeon).
-	FOV_SEARCH_HINT = "Alles suchen: Lehrer, Bank, Klassenquest, Dungeon, Makro…",
+	-- 12 Dec 2026: search now also finds raids, bosses and boss-guide items (Schlachtzug, Bossführer as this pack uses them). Our own translation, not checked by a native speaker.
+	FOV_SEARCH_HINT = "Alles suchen: Lehrer, Bank, Quest, Dungeon, Boss, Makro…",
 	FOV_SEARCH_NONE = "Nichts gefunden. Versuch ein anderes Wort.",
-	FOV_SEARCH_TIP = "Tippe ein Wort: einen Lehrer, einen Beruf, einen Händler, die Bank oder den Gastwirt, eine Klassenquest, einen Dungeon, ein Makro, eine Einstellung oder einen /mh-Befehl. Klick auf eine Zeile oder drück Enter, um dorthin zu gehen. Mit @ am Anfang suchst du nur in einer Sorte: @find, @quest, @dungeon, @macro, @setting, @tool, @command.",
+	FOV_SEARCH_TIP = "Tippe ein Wort: einen Lehrer, einen Beruf, einen Händler, die Bank oder den Gastwirt, eine Klassenquest, einen Dungeon oder Schlachtzug, einen Boss oder Gegenstand aus dem Bossführer, ein Makro, eine Einstellung oder einen /mh-Befehl. Klick auf eine Zeile oder drück Enter, um dorthin zu gehen. Mit @ am Anfang suchst du nur in einer Sorte: @find, @quest, @dungeon, @raid, @boss, @item, @macro, @setting, @tool, @command.",
 	FOV_SEARCH_CTX_TAB = "Reiter",
 	-- 18 Nov 2026: reputation & currency page, rares, scroll hint
 	-- Game names measured in Forever 1.60.1.70959 deDE (ItemSparse, ItemSet, AreaTable, CurrencyTypes, SkillLine,
@@ -2814,6 +2820,10 @@ for k, v in pairs({
 	FOV_Q_HEAD_TOOLTIPS = "In Tooltips",
 	FOV_Q_HEAD_WARN = "Warnungen",
 	FOV_Q_HEAD_SCREEN = "Auf deinem Bildschirm",
+	-- 12 Dec 2026: Quiet helpers regrouped. Our own translation, not checked by a native speaker.
+	FOV_Q_HEAD_LEVELING = "Beim Leveln",
+	FOV_Q_HEAD_BUFFS = "Buffs für deine Gruppe",
+	FOV_Q_HEAD_PROFS = "Berufe und Sammeln",
 	FOV_Q_TRAINALL = "Knopf Alles lernen bei deinem Klassenlehrer",
 	FOV_Q_TRAINALL_DESC = "Ein Knopf unter dem Lehrerfenster, der jeden Zauber kauft, den du lernen kannst, einen nach dem anderen. Dasselbe wie /mh trainer button on|off.",
 	FOV_Q_TRAINERAUTO = "Lehrerseite beim Stufenaufstieg",

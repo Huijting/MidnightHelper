@@ -700,7 +700,8 @@ for k, v in pairs({
 	SET_BLESSTIP_TITLE = "Паладин: подсказка о благословении",
 	SET_BLESSTIP_DESC = "WoW Forever: наведите курсор на дружественного игрока, и подсказка покажет, какое благословение подходит его классу. То же, что /mh blesstip on.",
 	-- 17 Nov 2026 (late): overview front door, Now list, trainer page
-	CMDLIST_OVERVIEW = "WoW Forever: открыть или закрыть обзор Midnight Helper с семью вкладками: «Сейчас», «Ваш класс», «Поиск», «Профессии», «Подземелья и группа», «Клавиши и макросы» и «Персонажи». Его также открывают /mh, Alt+M и кнопка у миникарты.",
+	-- 12 Dec 2026: eight tabs, now with Extras (Дополнительно). Our own translation, not checked by a native speaker.
+	CMDLIST_OVERVIEW = "WoW Forever: открыть или закрыть обзор Midnight Helper с восемью вкладками: «Сейчас», «Ваш класс», «Дополнительно», «Поиск», «Профессии», «Подземелья и группа», «Клавиши и макросы» и «Персонажи». Его также открывают /mh, Alt+M и кнопка у миникарты.",
 	BROKER_TOOLTIP_HINT_FOREVER = "Левая кнопка мыши: открыть/закрыть обзор. Правая кнопка мыши: настройки.",
 	BROKER_TOOLTIP_BOARD_FOREVER = "Средняя кнопка мыши: окно \"Сделайте сейчас\".",
 	FOV_OLDWIN_BTN = "Инструменты",
@@ -1022,9 +1023,10 @@ for k, v in pairs({
 	FWEAR_FAILED_FMT = "игра не надела предмет: %s",
 	FWEAR_SKIPPED_FMT = "%s больше не будет предлагаться.",
 	-- 10 Dec 2026: the upgrade window (PickupUpgrade.lua) and its three modes (our own translation).
-	SET_PICKUP_MODE_DESC = "Когда в ваши сумки попадает экипировка лучше той, что на вас надета. Окно: остается, пока вы не выберете «Надеть» или «Не этот». Короткое уведомление: исчезает само. Выкл.: ничего. Окно и короткое уведомление также пишут одну строку в чат. То же, что /mh pickup window|notice|off.",
+	-- 12 Dec 2026: the mode is called "Увед." everywhere (= SET_PICKUP_CHIP_NOTICE, short for уведомление). Our own translation, not checked by a native speaker.
+	SET_PICKUP_MODE_DESC = "Когда в ваши сумки попадает экипировка лучше той, что на вас надета. Окно: остается, пока вы не выберете «Надеть» или «Не этот». Увед. (уведомление): короткое сообщение, которое исчезает само. Выкл.: ничего. Окно и уведомление также пишут одну строку в чат. То же, что /mh pickup window|notice|off.",
 	SET_PICKUP_MODE_WINDOW = "Окно",
-	SET_PICKUP_MODE_NOTICE = "Короткое уведомление",
+	SET_PICKUP_MODE_NOTICE = "Уведомление",
 	SET_PICKUP_MODE_OFF = "Выкл.",
 	SET_PICKUP_CHIP_WINDOW = "Окно",
 	SET_PICKUP_CHIP_NOTICE = "Увед.",
@@ -2676,6 +2678,9 @@ for k, v in pairs({
 	FOV_TIP_SWITCH = "Нажмите, чтобы включить или выключить.",
 	FOV_TIP_CYCLE = "Нажмите для следующего размера, правый клик — для предыдущего.",
 	CMD_MIDNIGHT_ONLY_FMT = "%s работает только в World of Warcraft: Midnight, а не в WoW Forever.",
+	-- 12 Dec 2026: what Forever has instead; a click on the Commands page. Our own translation, not checked by a native speaker.
+	CMD_FOREVER_TRY_FMT = "В WoW Forever попробуйте %s.",
+	FOV_CMD_CLICK_TIP = "Щелчок: вставляет команду в окно чата (она выполнится, только когда вы нажмёте Enter).",
 	FCLICK_HEAD = "Исцеление кликом (DandersFrames)",
 	FCLICK_SW = "Исцеление кликом по рамкам группы",
 	FCLICK_SW_DESC = "Только с аддоном DandersFrames. MH создаёт профиль click-cast с исцелениями, рассеиваниями и воскрешением, которые знает ваш персонаж, и обновляет его, когда вы учите новое заклинание или ранг. Друид, жрец, паладин и шаман. Выкл.: возвращается то, что было в DandersFrames раньше.",
@@ -2743,9 +2748,10 @@ for k, v in pairs({
 	FOV_CMDS_SEARCH = "Поиск:",
 	-- 18 Nov 2026: search bar of the overview. Words as this pack already uses them (учитель, классовое задание,
 	-- подземелье); "вы" as in the rest of the pack.
-	FOV_SEARCH_HINT = "Искать всё: учитель, банк, классовое задание, подземелье, макрос…",
+	-- 12 Dec 2026: search now also finds raids, bosses and boss-guide items (рейд, путеводитель по боссам as this pack uses them). Our own translation, not checked by a native speaker.
+	FOV_SEARCH_HINT = "Искать всё: учитель, банк, задание, подземелье, босс, макрос…",
 	FOV_SEARCH_NONE = "Ничего не найдено. Попробуйте другое слово.",
-	FOV_SEARCH_TIP = "Введите слово: учителя, профессию, магазин, банк или таверну, классовое задание, подземелье, макрос, настройку или команду /mh. Щёлкните строку или нажмите Enter, чтобы перейти туда. Начните с @, чтобы искать только в одном виде: @find, @quest, @dungeon, @macro, @setting, @tool, @command.",
+	FOV_SEARCH_TIP = "Введите слово: учителя, профессию, магазин, банк или таверну, классовое задание, подземелье или рейд, босса или предмет из путеводителя по боссам, макрос, настройку или команду /mh. Щёлкните строку или нажмите Enter, чтобы перейти туда. Начните с @, чтобы искать только в одном виде: @find, @quest, @dungeon, @raid, @boss, @item, @macro, @setting, @tool, @command.",
 	FOV_SEARCH_CTX_TAB = "Вкладка",
 	-- 18 Nov 2026: reputation & currency page, rares, scroll hint
 	-- Game names measured in Forever 1.60.1.70959 ruRU (ItemSparse, ItemSet, AreaTable, CurrencyTypes, SkillLine,
@@ -2840,6 +2846,10 @@ for k, v in pairs({
 	FOV_Q_HEAD_TOOLTIPS = "В подсказках",
 	FOV_Q_HEAD_WARN = "Предупреждения",
 	FOV_Q_HEAD_SCREEN = "На вашем экране",
+	-- 12 Dec 2026: Quiet helpers regrouped. Our own translation, not checked by a native speaker.
+	FOV_Q_HEAD_LEVELING = "Во время прокачки",
+	FOV_Q_HEAD_BUFFS = "Баффы для вашей группы",
+	FOV_Q_HEAD_PROFS = "Профессии и сбор",
 	FOV_Q_TRAINALL = "Кнопка «Выучить всё» у учителя вашего класса",
 	FOV_Q_TRAINALL_DESC = "Кнопка под окном учителя, которая покупает все заклинания, которые вы можете выучить, одно за другим. То же, что /mh trainer button on|off.",
 	FOV_Q_TRAINERAUTO = "Страница учителя при новом уровне",

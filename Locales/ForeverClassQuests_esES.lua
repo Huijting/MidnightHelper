@@ -713,7 +713,8 @@ for k, v in pairs({
 	-- 17 Nov 2026 (late): overview front door, Now list, trainer page
 	-- Words as in the es pack: BROKER_TOOLTIP_HINT/BOARD (esES.lua), FDONOW_TITLE "Haz esto ahora", FTRAIN_* (instructor,
 	-- bloque de teclas), FWEEK_* (reinicio, bandas bloqueadas), "oro" as in the class-quest texts; tab names as above.
-	CMDLIST_OVERVIEW = "WoW Forever: abre o cierra el resumen de Midnight Helper, con siete pestañas: Ahora, Tu clase, Buscar, Profesiones, Mazmorras y grupo, Teclas y macros y Personajes. /mh, Alt+M y el botón del minimapa también lo abren.",
+	-- 12 Dec 2026: eight tabs, now with Extras. Our own translation, not checked by a native speaker.
+	CMDLIST_OVERVIEW = "WoW Forever: abre o cierra el resumen de Midnight Helper, con ocho pestañas: Ahora, Tu clase, Extras, Buscar, Profesiones, Mazmorras y grupo, Teclas y macros y Personajes. /mh, Alt+M y el botón del minimapa también lo abren.",
 	BROKER_TOOLTIP_HINT_FOREVER = "Clic izquierdo: abrir/cerrar el resumen. Clic derecho: configuración.",
 	BROKER_TOOLTIP_BOARD_FOREVER = "Clic central: la ventana \"Haz esto ahora\".",
 	FOV_OLDWIN_BTN = "Todo",
@@ -1248,6 +1249,9 @@ for k, v in pairs({
 	FOV_TIP_SWITCH = "Haz clic para activarlo o desactivarlo.",
 	FOV_TIP_CYCLE = "Haz clic para el siguiente tamaño, clic derecho para el anterior.",
 	CMD_MIDNIGHT_ONLY_FMT = "%s solo funciona en World of Warcraft: Midnight, no en WoW Forever.",
+	-- 12 Dec 2026: what Forever has instead; a click on the Commands page. Our own translation, not checked by a native speaker.
+	CMD_FOREVER_TRY_FMT = "En WoW Forever, prueba %s.",
+	FOV_CMD_CLICK_TIP = "Clic: lo pone en el chat (no se ejecuta hasta que pulsas Intro).",
 	FCLICK_HEAD = "Sanación con clic (DandersFrames)",
 	FCLICK_SW = "Sanaciones con un clic en tus marcos de grupo",
 	FCLICK_SW_DESC = "Solo con el addon DandersFrames. MH crea un perfil de click-cast con las sanaciones, disipaciones y resurrecciones que conoce tu personaje, y lo actualiza cuando aprendes un hechizo o rango nuevo. Druida, sacerdote, paladín y chamán. Desactivado: vuelve lo que DandersFrames tenía antes.",
@@ -1289,6 +1293,10 @@ for k, v in pairs({
 	FOV_Q_HEAD_TOOLTIPS = "En los tooltips",
 	FOV_Q_HEAD_WARN = "Avisos",
 	FOV_Q_HEAD_SCREEN = "En tu pantalla",
+	-- 12 Dec 2026: Quiet helpers regrouped. Our own translation, not checked by a native speaker.
+	FOV_Q_HEAD_LEVELING = "Mientras subes de nivel",
+	FOV_Q_HEAD_BUFFS = "Buffs para tu grupo",
+	FOV_Q_HEAD_PROFS = "Profesiones y recolección",
 	FOV_Q_TRAINALL = "Botón Aprender todo con tu instructor de clase",
 	FOV_Q_TRAINALL_DESC = "Un botón bajo la ventana del instructor que compra, uno a uno, todos los hechizos que puedes aprender. Lo mismo que /mh trainer button on|off.",
 	FOV_Q_TRAINERAUTO = "Página del instructor al subir de nivel",
@@ -1369,9 +1377,10 @@ for k, v in pairs({
 	FOV_CMDS_SEARCH = "Buscar:",
 	-- 18 Nov 2026: search bar of the overview. Words as this pack already uses them (instructor, misión de clase,
 	-- mazmorra); esMX says "calabozo" (ForeverClassQuests_esMX.lua).
-	FOV_SEARCH_HINT = "Buscar todo: instructor, banco, misión de clase, mazmorra, macro…",
+	-- 12 Dec 2026: search now also finds raids, bosses and boss-guide items (banda, guía de jefes as this pack uses them). Our own translation, not checked by a native speaker.
+	FOV_SEARCH_HINT = "Buscar todo: instructor, banco, misión, mazmorra, jefe, macro…",
 	FOV_SEARCH_NONE = "No se ha encontrado nada. Prueba otra palabra.",
-	FOV_SEARCH_TIP = "Escribe una palabra: un instructor, una profesión, una tienda, el banco o la posada, una misión de clase, una mazmorra, una macro, un ajuste o un comando /mh. Haz clic en una línea o pulsa Intro para ir allí. Empieza con @ para buscar en un solo tipo: @find, @quest, @dungeon, @macro, @setting, @tool, @command.",
+	FOV_SEARCH_TIP = "Escribe una palabra: un instructor, una profesión, una tienda, el banco o la posada, una misión de clase, una mazmorra o banda, un jefe u objeto de la guía de jefes, una macro, un ajuste o un comando /mh. Haz clic en una línea o pulsa Intro para ir allí. Empieza con @ para buscar en un solo tipo: @find, @quest, @dungeon, @raid, @boss, @item, @macro, @setting, @tool, @command.",
 	FOV_SEARCH_CTX_TAB = "Pestaña",
 	-- 18 Nov 2026: reputation & currency page, rares, scroll hint
 	-- Game names measured in Forever 1.60.1.70959 esES (ItemSparse, ItemSet, AreaTable, CurrencyTypes, SkillLine,
@@ -1766,9 +1775,10 @@ for k, v in pairs({
 	FWEAR_FAILED_FMT = "el juego no lo equipó: %s",
 	FWEAR_SKIPPED_FMT = "%s no se volverá a ofrecer.",
 	-- 10 Dec 2026: the upgrade window (PickupUpgrade.lua) and its three modes (our own translation).
-	SET_PICKUP_MODE_DESC = "Cuando te llega a las bolsas equipo mejor que el que llevas puesto. Ventana: se queda hasta que eliges Equipar o Este no. Aviso corto: desaparece solo. Desactivado: nada. La ventana y el aviso corto también escriben una línea en el chat. Igual que /mh pickup window|notice|off.",
+	-- 12 Dec 2026: the mode is called "Aviso" everywhere (= SET_PICKUP_CHIP_NOTICE). Our own translation, not checked by a native speaker.
+	SET_PICKUP_MODE_DESC = "Cuando te llega a las bolsas equipo mejor que el que llevas puesto. Ventana: se queda hasta que eliges Equipar o Este no. Aviso: un mensaje corto que desaparece solo. Desactivado: nada. La ventana y el aviso también escriben una línea en el chat. Igual que /mh pickup window|notice|off.",
 	SET_PICKUP_MODE_WINDOW = "Ventana",
-	SET_PICKUP_MODE_NOTICE = "Aviso corto",
+	SET_PICKUP_MODE_NOTICE = "Aviso",
 	SET_PICKUP_MODE_OFF = "Desactivado",
 	SET_PICKUP_CHIP_WINDOW = "Ventana",
 	SET_PICKUP_CHIP_NOTICE = "Aviso",

@@ -4486,6 +4486,9 @@
    "ptBR": "d6b32ad594bca5d2",
    "ruRU": "d6b32ad594bca5d2"
   },
+  "CMDLIST_OVERVIEW": {
+   "nlNL": "83ed8f2774dced0b"
+  },
   "CMDLIST_PANELRESET": {
    "deDE": "f06356d335ef2c50",
    "esES": "f06356d335ef2c50",
@@ -15817,6 +15820,12 @@
    "frFR": "29f9791a6543e3f0",
    "ptBR": "29f9791a6543e3f0",
    "ruRU": "29f9791a6543e3f0"
+  },
+  "FOV_SEARCH_HINT": {
+   "nlNL": "b8f58e131d145bcf"
+  },
+  "FOV_SEARCH_TIP": {
+   "nlNL": "39e3a6ff94283982"
   },
   "FPS_CLUTTER": {
    "deDE": "c3349efd54e3b4b9",
@@ -37157,6 +37166,12 @@
    "nlNL": "f48fcd5fee974f2c",
    "ptBR": "f48fcd5fee974f2c",
    "ruRU": "f48fcd5fee974f2c"
+  },
+  "SET_PICKUP_MODE_DESC": {
+   "nlNL": "d4955255687405a5"
+  },
+  "SET_PICKUP_MODE_NOTICE": {
+   "nlNL": "65659145569b894b"
   },
   "SET_PRESSES_DESC": {
    "ruRU": "74683698641fe7db"

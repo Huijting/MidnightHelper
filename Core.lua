@@ -108,6 +108,38 @@ end
 --- Declared here at the top of Core so every module loaded after it can use these
 --- instead of writing a seventh. The six file-locals still stand and can migrate at
 --- leisure; the point is that the NEXT module has something to reach for.
+
+--- 12 Dec 2026 (checkup F9): upper case that also works for our languages. Lua's string.upper only knows a-z, so a
+--- translated heading came out half-capitalised ("DÉJÀ" as "DéJà", Russian not at all). Handles Latin-1 (à-þ, not ÷),
+--- œ, and Cyrillic а-я and ѐ-џ (ё). Anything else is left as it is. Offline test: scratch upper_test (12 Dec 2026).
+local UPPER_PAIRS = {
+	["\197\147"] = "\197\146", -- œ -> Œ
+}
+function ns.UTF8Upper(s)
+	if type(s) ~= "string" then
+		return s
+	end
+	s = s:upper()
+	s = s:gsub("\195([\160-\190])", function(b)
+		local n = b:byte()
+		if n == 183 then -- ÷ (U+00F7) has no upper case
+			return nil
+		end
+		return "\195" .. string.char(n - 32)
+	end)
+	s = s:gsub("\208([\176-\191])", function(b) -- а-п -> А-П
+		return "\208" .. string.char(b:byte() - 32)
+	end)
+	s = s:gsub("\209([\128-\143])", function(b) -- р-я -> Р-Я
+		return "\208" .. string.char(b:byte() + 32)
+	end)
+	s = s:gsub("\209([\144-\159])", function(b) -- ѐ-џ (ё) -> Ѐ-Џ
+		return "\208" .. string.char(b:byte() - 16)
+	end)
+	s = s:gsub("\197\147", UPPER_PAIRS)
+	return s
+end
+
 function ns.IsSecretValue(value)
 	return issecretvalue ~= nil and value ~= nil and issecretvalue(value) == true
 end
@@ -1421,7 +1453,13 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 	-- is alleen maar verwarrend" → "3 ja"): a Midnight-only command (midnightOnly in CommandList.lua, measured per
 	-- command: its handler lives in a file the Forever toc does not load) says so, instead of doing nothing.
 	if ns.IS_FOREVER and ns.IsMidnightOnlyCommand and ns.IsMidnightOnlyCommand(msg) then
-		print(("|cffffcc00%s|r %s"):format(ns:L("PRINT_PREFIX"), ns:L("CMD_MIDNIGHT_ONLY_FMT"):format("/mh " .. msg)))
+		local line = ns:L("CMD_MIDNIGHT_ONLY_FMT"):format("/mh " .. msg)
+		-- 12 Dec 2026 (checkup F3): point to what Forever does have, when there is something close.
+		local alt = ns.ForeverAlternativeCommand and ns.ForeverAlternativeCommand(msg)
+		if alt then
+			line = line .. " " .. ns:L("CMD_FOREVER_TRY_FMT"):format(alt)
+		end
+		print(("|cffffcc00%s|r %s"):format(ns:L("PRINT_PREFIX"), line))
 		return
 	end
 

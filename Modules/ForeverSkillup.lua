@@ -829,6 +829,29 @@ local function Build()
 		end
 		Fill()
 	end)
+	-- 12 dec 2026 (checkup F1): why the loop does or does not run, under its button (also when the arrow took it over).
+	-- No spots on this map = the button is grey and its tooltip says why.
+	if f.loop.SetMotionScriptsWhileDisabled then
+		f.loop:SetMotionScriptsWhileDisabled(true)
+	end
+	f.loop:SetScript("OnEnter", function(self)
+		if self:IsEnabled() then
+			return
+		end
+		GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+		GameTooltip:SetText(self:GetText() or "", 1, 0.82, 0)
+		GameTooltip:AddLine(ns:L("FGATHER_ROUTE_NONE"), 0.9, 0.9, 0.9, true)
+		GameTooltip:Show()
+	end)
+	f.loop:SetScript("OnLeave", function()
+		GameTooltip:Hide()
+	end)
+	f.loopNote = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+	f.loopNote:SetPoint("TOPLEFT", f.loop, "BOTTOMLEFT", 2, -4)
+	f.loopNote:SetWidth(LEFT_W)
+	f.loopNote:SetJustifyH("LEFT")
+	f.loopNote:SetTextColor(0.75, 0.75, 0.75)
+	f.loopNote:Hide()
 	f.loop:Hide()
 	-- 27 Nov 2026 (Rob via Sparring 27-11: "Kunnen we dat eenvoudiger uitleggen?" → "Ja, das klappt so."): the route
 	-- view opens with a bar "62 / 300" (marks at the trainer moments) and one big line with what you do NOW. In the
@@ -1777,6 +1800,14 @@ Fill = function()
 	if loopKind then
 		local running = ns.ForeverGatherRouteKind and ns.ForeverGatherRouteKind() == loopKind
 		f.loop:SetText(ns:L(running and "FGATHER_ROUTE_STOP_BTN" or "FGATHER_ROUTE_BTN"))
+		-- F1: grey when there is nothing to walk to here (nil = no position: leave it clickable, Start explains).
+		local here = (not running) and ns.ForeverGatherSpotsHere and ns.ForeverGatherSpotsHere(loopKind)
+		f.loop:SetEnabled(running or here ~= 0)
+		local note = ns.ForeverGatherRouteNote and ns.ForeverGatherRouteNote(loopKind)
+		f.loopNote:SetText(note or "")
+		f.loopNote:SetShown(note ~= nil and f.loop:IsShown())
+	else
+		f.loopNote:Hide()
 	end
 	local simple = whole and selected and not gather and RouteSimple(selected, mine)
 	f.full:SetShown(simple and true or false)
@@ -1851,6 +1882,13 @@ Fill = function()
 		f.offset, f.lastSelected = 0, selected
 	end
 	f.ApplyScroll()
+end
+
+--- Redraw if the window is open (12 Dec 2026, checkup F1: the gathering loop stopped by itself).
+function ns.ForeverSkillupRefresh()
+	if win and win:IsShown() and Fill then
+		Fill()
+	end
 end
 
 --- Open the window, optionally on one profession key (the Professions page passes its own).
