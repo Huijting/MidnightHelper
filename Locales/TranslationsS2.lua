@@ -109,7 +109,7 @@ if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 	SET_GS_TITLE = "Warnung vor Bodenschaden (BEWEGEN!)",
 	SET_GS_TOGGLE_DESC = "Warnt dich, aus einem schädlichen Bodeneffekt herauszutreten. Standardmäßig aus. Ziehen (über Vorschau) zum Positionieren, Umschalt+Scrollen zum Skalieren.",
 	SET_GS_TOGGLE_TITLE = "BEWEGEN!-Bodenwarnung anzeigen",
-	SET_RECOMMENDED_TT = "Ein Klick setzt jede Midnight-Helper-Funktion auf ihren empfohlenen Ein/Aus-Zustand zurück. Sprache, Fenster und Größe bleiben unberührt.",
+	SET_RECOMMENDED_TT = "Ein Klick setzt jede Midnight-Helper-Funktion auf ihren empfohlenen Ein/Aus-Zustand zurück. Sprache, Fenster und Größe sowie deine Einstellungen zur Barrierefreiheit (gesprochene Warnungen, große Gefahrenwarnung) bleiben unberührt.",
 	SET_SEC_RECOMMENDED = "Empfohlen", SET_BTN_RECOMMENDED = "Alles auf empfohlen setzen",
 }) end
 
@@ -195,7 +195,7 @@ if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 	SET_GS_TITLE = "Alerte de dégâts au sol (BOUGE !)",
 	SET_GS_TOGGLE_DESC = "Vous avertit de sortir d’un effet de sol nuisible. Désactivé par défaut. Glissez (via Aperçu) pour positionner, Maj+molette pour redimensionner.",
 	SET_GS_TOGGLE_TITLE = "Afficher l’alerte au sol BOUGE !",
-	SET_RECOMMENDED_TT = "Un clic remet chaque fonction de Midnight Helper à son état activé/désactivé recommandé. Votre langue, votre fenêtre et sa taille ne sont pas touchées.",
+	SET_RECOMMENDED_TT = "Un clic remet chaque fonction de Midnight Helper à son état activé/désactivé recommandé. Votre langue, votre fenêtre et sa taille, ainsi que vos options d'accessibilité (alertes vocales, grande alerte de danger), ne sont pas touchées.",
 	SET_SEC_RECOMMENDED = "Recommandé", SET_BTN_RECOMMENDED = "Tout mettre sur recommandé",
 }) end
 
@@ -280,7 +280,7 @@ if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 	SET_GS_TITLE = "Aviso de daño en el suelo (¡MUÉVETE!)",
 	SET_GS_TOGGLE_DESC = "Te avisa de salir de un efecto de suelo dañino. Desactivado por defecto. Arrastra (con Vista previa) para colocar, Mayús+rueda para redimensionar.",
 	SET_GS_TOGGLE_TITLE = "Mostrar aviso de suelo ¡MUÉVETE!",
-	SET_RECOMMENDED_TT = "Un clic devuelve cada función de Midnight Helper a su estado recomendado de activado/desactivado. Tu idioma, ventana y tamaño no se tocan.",
+	SET_RECOMMENDED_TT = "Un clic devuelve cada función de Midnight Helper a su estado recomendado de activado/desactivado. Tu idioma, ventana y tamaño, y tus opciones de accesibilidad (avisos hablados, gran alerta de peligro), no se tocan.",
 	SET_SEC_RECOMMENDED = "Recomendado", SET_BTN_RECOMMENDED = "Poner todo en recomendado",
 }) end
 
@@ -365,7 +365,7 @@ if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 	SET_GS_TITLE = "Aviso de dano no chão (MOVA-SE!)",
 	SET_GS_TOGGLE_DESC = "Avisa para sair de um efeito de chão prejudicial. Desligado por padrão. Arraste (via Pré-visualizar) para posicionar, Shift+rolagem para redimensionar.",
 	SET_GS_TOGGLE_TITLE = "Mostrar aviso de chão MOVA-SE!",
-	SET_RECOMMENDED_TT = "Um clique devolve cada recurso do Midnight Helper ao seu estado recomendado de ligado/desligado. Seu idioma, janela e tamanho não são alterados.",
+	SET_RECOMMENDED_TT = "Um clique devolve cada recurso do Midnight Helper ao seu estado recomendado de ligado/desligado. Seu idioma, janela e tamanho e suas opções de acessibilidade (alertas falados, grande alerta de perigo) não são alterados.",
 	SET_SEC_RECOMMENDED = "Recomendado", SET_BTN_RECOMMENDED = "Definir tudo como recomendado",
 }) end
 
@@ -388,7 +388,7 @@ if ns._mhLocales and ns._mhLocales.itIT then fill("itIT", {
 	SET_GS_TITLE = "Avviso danno a terra (MUOVITI!)",
 	SET_GS_TOGGLE_DESC = "Ti avvisa di uscire da un effetto a terra dannoso. Disattivato di default. Trascina (tramite Anteprima) per posizionare, Maiusc+rotellina per ridimensionare.",
 	SET_GS_TOGGLE_TITLE = "Mostra avviso a terra MUOVITI!",
-	SET_RECOMMENDED_TT = "Un clic riporta ogni funzione di Midnight Helper al suo stato attivo/disattivo consigliato. Lingua, finestra e dimensione restano intatte.",
+	SET_RECOMMENDED_TT = "Un clic riporta ogni funzione di Midnight Helper al suo stato attivo/disattivo consigliato. Lingua, finestra, dimensione e le tue opzioni di accessibilità (avvisi vocali, grande avviso di pericolo) restano intatte.",
 	SET_SEC_RECOMMENDED = "Consigliato", SET_BTN_RECOMMENDED = "Imposta tutto sul consigliato",
 }) end
 

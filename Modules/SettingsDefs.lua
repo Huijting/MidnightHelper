@@ -825,19 +825,25 @@ local function Build()
 	Header("SET_CAT_VAULT")
 	local vaultSubs = {
 		{ var = "mh_vaultEnabled", key = "enabled", name = "SETTINGS_VAULT_REMINDER_ENABLED" },
-		{ var = "mh_vaultChat", key = "chat", name = "SETTINGS_VAULT_REMINDER_CHAT" },
+		-- K4 (12 dec 2026, Rob: "Alleen popup + icoon (Aanbevolen)"): chat and pulse recommended off.
+		{ var = "mh_vaultChat", key = "chat", name = "SETTINGS_VAULT_REMINDER_CHAT", rec = false },
 		{ var = "mh_vaultMinimap", key = "minimap", name = "SETTINGS_VAULT_REMINDER_MINIMAP" },
-		{ var = "mh_vaultPing", key = "ping", name = "SETTINGS_VAULT_REMINDER_PING" },
+		{ var = "mh_vaultPing", key = "ping", name = "SETTINGS_VAULT_REMINDER_PING", rec = false },
 		{ var = "mh_vaultPopup", key = "popup", name = "SETTINGS_VAULT_REMINDER_POPUP" },
 	}
 	for _, sub in ipairs(vaultSubs) do
 		local vKey = sub.key
+		local rec = sub.rec ~= false
 		Toggle(sub.var, sub.name, sub.name .. "_TT", function()
 			local vs = ns.GetVaultReminderSettings and ns.GetVaultReminderSettings() or {}
+			-- A missing key reads as its start value (chat and pulse off since K4).
+			if vs[vKey] == nil then
+				return rec
+			end
 			return vs[vKey] ~= false
 		end, function(v)
 			if ns.SetVaultReminderOption then ns.SetVaultReminderOption(vKey, v) end
-		end, true)
+		end, rec)
 	end
 	Toggle("mh_vaultBlizzard", "SETTINGS_VAULT_ADVISOR_SHOW_BLIZZARD", "SETTINGS_VAULT_ADVISOR_SHOW_BLIZZARD_TT", function()
 		local vas = ns.GetVaultAdvisorSettings and ns.GetVaultAdvisorSettings() or {}

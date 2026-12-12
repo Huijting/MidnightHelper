@@ -29,7 +29,8 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 ### Checkup 12 dec: addon + site (layout, snelheid, opties, duidelijkheid) — ✅ JA · in aanbouw 12 dec, wacht op Robs test
 - Rob via Sparring 12-12, letterlijk: *"Run weer een complete checkup van onze addons en website . Denk daar weer aan
   layout. Snelheid . Opties . Duidelijkheid enz enz"* en op wat te doen met de vondsten: *"Alles meteen laten bouwen"*.
-- Blokken S (snelheid), M (Midnight), F (Forever); per blok een commit. FAQ-tab ("Vragen", Rob: *"Tab in het
+- Blokken S (snelheid), M (Midnight), F (Forever), K (Robs keuzes K1-K4: back-ups, aanbevolen, resetknop, Vault); per
+  blok een commit. FAQ-tab ("Vragen", Rob: *"Tab in het
   MH-venster"*) wacht op Robs goedgekeurde vragenlijst. Stand per punt: `docs/NEXT_SESSION.md` "12 dec".
 - Voor wie: iedereen. Spel: M + F. Werk: groot (AFGELEID).
 

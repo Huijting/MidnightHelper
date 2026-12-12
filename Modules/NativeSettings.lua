@@ -378,7 +378,21 @@ local KEEP_ON_RECOMMENDED = {
 	mh_windowsSeveral = true,
 	mh_windowsPerChar = true,
 	mh_windowScale = true,
+	-- 12 dec 2026 (checkup K2), Rob: "Nee, laten staan (Aanbevolen)". Accessibility is something a player needs, not a
+	-- taste: no Recommended button switches it, also not a section's own button ("section" = spared there too).
+	mh_csSpeak = "section",
+	mh_accessAlert = "section",
 }
+
+--- Does a Recommended button leave this setting alone? @param section boolean  asked by a section's own button,
+--- which only spares the "section" entries (a section reset of layout settings stays what it was).
+function ns.KeptOnRecommended(variable, section)
+	local k = KEEP_ON_RECOMMENDED[variable]
+	if section then
+		return k == "section"
+	end
+	return k and true or false
+end
 
 --- How many settings "Set everything to recommended" may touch (for its confirm popup, checkup M1 12 dec 2026),
 --- and how many of those differ from recommended right now.

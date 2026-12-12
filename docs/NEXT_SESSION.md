@@ -103,8 +103,31 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      ⏭️ NIET gedaan: het zonegrens-randgeval van de verzamelroute (ForeverGatherSpots RouteTick) — "alleen samen met de
      offline test"; die test bestaat nog niet.
    - Vertalingen F: mh-writer (van ons).
+   ✅ **Blok K (Bouwchat 12-12 (3))**, elk punt eerst in de code nagekeken:
+   - K1 EditModeBackup.lua: een snapshot bewaart alleen de ACTIEVE layout (`ActiveOnly`; summary noemt nog alle namen).
+     Oude snapshots worden bij de eerstvolgende capture ingekort (`SlimOld`; "before-bars-import" houdt de layout die
+     editModeBarsUndo noemt). Toetsenblok: `keyBlockLayoutSaved[naam] = { partial = true, systems = <alleen wat het blok
+     veranderde, vergeleken, niet uit een lijst>, owner = CharKey of "account" }`; terugzetten = per (system, systemIndex)
+     vervangen (`PutBackSystems`), de rest van de layout blijft zoals hij NU is. Oude volle kopieën zetten nog terug zoals
+     vroeger. SaveLayouts geweigerd = kopie weer weg. Opruimen (`ns.MH_EditModePruneGone`, bij login na de capture): een
+     kopie met owner waarvan de layout 3 logins op rij ontbreekt; oude kopieën zonder owner blijven (kan een layout van een
+     ander character zijn). `/mh editmode` toont de kopieën. Offline test (echte Lua 5.1, nep-Edit Mode, scratch
+     editmode_test.py): 24/24, o.a. bars-import + restore = exact vóór, blok + undo = exact vóór behalve een LATER verplaatste
+     minimap (blijft), opnieuw neerzetten + undo, oude volle kopie, geweigerde save, opruimen.
+   - K2 NativeSettings KEEP_ON_RECOMMENDED: mh_csSpeak en mh_accessAlert = "section"; NIEUW `ns.KeptOnRecommended(var,
+     section)`; SettingsPage sectieknop telt en zet ze niet. SET_RECOMMENDED_TT + SET_ALL_REC_CONFIRM_FMT noemen het.
+   - K3 NIEUW `ns.AskResetMH` (SettingsPage.lua): keuze 1 `ns.ResetMHSettingsOnly` (alle defs naar rec, anders default;
+     NIET mh_locale en toegankelijkheid; verborgen schermen terug), keuze 2 `ns.ResetMHEverything` na een tweede vraag:
+     wist MidnightHelperDB behalve `ns.FreshStartKeeps` (editMode*, keyBlock*, locale*, *Snapshot*, *Undo*) en de twee
+     toegankelijkheid-schakelaars, dan ReloadUI. Midnight: onderaan de Instellingen-tab (kop SET_RESET_HEAD). Forever:
+     onderaan Quiet helpers (action-rij, zoekwoord "reset"). ⚠️ In Forever zet keuze 1 de losse Quiet helpers-schakelaars
+     NIET terug (geen vastgelegde beginstand; AFGELEID). Offline test reset_test.py: alles goed.
+   - K4 Vault-herinnering: DEFAULT_DB en VaultReminder-fallback chat = false, ping = false; SettingsDefs rec false voor
+     mh_vaultChat/mh_vaultPing. MergeDefaults vult alleen ONTBREKENDE sleutels → bestaande spelers ongemoeid (GEMETEN: Core.lua
+     MergeDefaults schrijft alleen waar `target[k] == nil`).
+   - Vertalingen K: mh-writer (van ons). Commit: zie git log "checkup blok K".
    ⏭️ **VOOR DE OPVOLGER (Sparring 12-12, letterlijk doorgestuurd):**
-   1. **Blok K**, Robs letterlijke antwoorden: K1 *"Alleen actieve layout (Aanbevolen)"*, K2 *"Nee, laten staan
+   1. ✅ AF (zie Blok K hierboven). **Blok K**, Robs letterlijke antwoorden: K1 *"Alleen actieve layout (Aanbevolen)"*, K2 *"Nee, laten staan
       (Aanbevolen)"*, K3 *"Ja, met twee keuzes (Aanbevolen)"*, K4 *"Alleen popup + icoon (Aanbevolen)"*. Uitwerking staat
       hieronder bij K1-K4. K1 raakt Modules/EditModeBackup.lua (MH_EditModeCapture slaat nu `Sanitize(info)` van ALLE
       layouts op, MAX_KEPT 3; restore rond regel 570 en keyBlockLayoutSaved rond 1085/1307): lees de hele module eerst,

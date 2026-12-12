@@ -929,7 +929,8 @@ local function SectionToRecommended(si)
 	end
 	for _, row in ipairs(section.rows) do
 		local d = row._def
-		if d and d.rec ~= nil then
+		-- K2 (12 dec 2026): accessibility (spoken alerts, the big debuff alert) is never switched by a Recommended button.
+		if d and d.rec ~= nil and not (ns.KeptOnRecommended and ns.KeptOnRecommended(d.var, true)) then
 			pcall(d.set, d.rec)
 			if ns.SyncNativeSetting then
 				ns.SyncNativeSetting(d.var, d.rec)
@@ -939,6 +940,144 @@ local function SectionToRecommended(si)
 	LayoutAllSettingsPage()
 end
 
+--------------------------------------------------------------------------------
+-- K3 (12 dec 2026, Rob: "Ja, met twee keuzes (Aanbevolen)"): one reset button at the bottom of the settings, Midnight
+-- and Forever. It asks first. Choice 1 = only the settings; choice 2 = also my data (a fresh start, then /reload).
+--------------------------------------------------------------------------------
+
+--- Choice 1: every setting in the shared list back to its start value (Recommended, else the list's own default).
+--- Kept: the language (a reset should not suddenly speak another language) and accessibility (K2: a player who
+--- needs spoken alerts could not switch them back on without them). Every hidden screen comes back.
+--- @return number how many settings changed
+function ns.ResetMHSettingsOnly()
+	local changed = 0
+	for _, section in ipairs(ns.GetSettingsDefs and ns.GetSettingsDefs() or {}) do
+		for _, d in ipairs(section.items or {}) do
+			local value = d.rec
+			if value == nil then
+				value = d.default
+			end
+			local kept = d.var == "mh_locale" or (ns.KeptOnRecommended and ns.KeptOnRecommended(d.var, true))
+			if value ~= nil and not kept and d.set then
+				local okG, cur = pcall(d.get)
+				if pcall(d.set, value) then
+					if ns.SyncNativeSetting then
+						ns.SyncNativeSetting(d.var, value)
+					end
+					if not (okG and cur == value) then
+						changed = changed + 1
+					end
+				end
+			end
+		end
+	end
+	for _, s in ipairs(ns.GetHideableScreens and ns.GetHideableScreens() or {}) do
+		if ns.IsScreenHidden and ns.IsScreenHidden(s.id) and ns.SetScreenHidden then
+			ns.SetScreenHidden(s.id, false)
+			if ns.SyncNativeScreenSetting then
+				ns.SyncNativeScreenSetting(s.id, true)
+			end
+			changed = changed + 1
+		end
+	end
+	return changed
+end
+
+--- What a fresh start KEEPS (choice 2): every way back of something MH changed in the game itself — Edit Mode
+--- back-ups and the key block's undo (EditModeBackup.lua, KeyBlock.lua), the keybind snapshots (ApplyLayout.lua) — and
+--- the language. Wiping those would leave a player with changed bars and no way to put them back.
+local FRESH_START_KEEP_PREFIX = { "editMode", "keyBlock", "locale" }
+local FRESH_START_KEEP_PATTERN = { "Snapshot", "Undo" }
+
+function ns.FreshStartKeeps(key)
+	if type(key) ~= "string" then
+		return false
+	end
+	for _, p in ipairs(FRESH_START_KEEP_PREFIX) do
+		if key:sub(1, #p) == p then
+			return true
+		end
+	end
+	for _, p in ipairs(FRESH_START_KEEP_PATTERN) do
+		if key:find(p, 1, true) then
+			return true
+		end
+	end
+	return false
+end
+
+--- Choice 2: empty MidnightHelperDB except what FreshStartKeeps names, then /reload (MH starts as on a new install).
+--- @return number how many entries were removed
+function ns.ResetMHEverything()
+	local db = MidnightHelperDB
+	if type(db) ~= "table" then
+		return 0
+	end
+	-- Accessibility survives a fresh start too (K2): read it before, write it back after.
+	local speak = ns.IsCombatSafetySpeakEnabled and ns.IsCombatSafetySpeakEnabled()
+	local alert = ns.AccessibleAlertsEnabled and ns.AccessibleAlertsEnabled()
+	local removed = 0
+	for k in pairs(db) do
+		if not ns.FreshStartKeeps(k) then
+			db[k] = nil
+			removed = removed + 1
+		end
+	end
+	if speak then
+		db.ui = { combatSafetySpeak = true }
+	end
+	if alert and ns.SetAccessibleAlertsEnabled then
+		pcall(ns.SetAccessibleAlertsEnabled, true)
+	end
+	return removed
+end
+
+function ns.AskResetMH()
+	if not (StaticPopupDialogs and StaticPopup_Show) then
+		return
+	end
+	StaticPopupDialogs["MH_RESET_SURE_ALL"] = {
+		text = ns:L("SET_RESET_ALL_SURE"),
+		button1 = YES,
+		button2 = NO,
+		OnAccept = function()
+			ns.ResetMHEverything()
+			if ReloadUI then
+				ReloadUI()
+			end
+		end,
+		timeout = 0,
+		whileDead = true,
+		hideOnEscape = true,
+		showAlert = true,
+		preferredIndex = 3,
+	}
+	StaticPopupDialogs["MH_RESET_CHOOSE"] = {
+		text = ns:L("SET_RESET_ASK"),
+		button1 = ns:L("SET_RESET_SETTINGS"),
+		button2 = CANCEL,
+		button3 = ns:L("SET_RESET_ALL"),
+		OnAccept = function()
+			local n = ns.ResetMHSettingsOnly()
+			if ns.RefreshAllSettingsPanel then
+				pcall(ns.RefreshAllSettingsPanel)
+			end
+			print(("|cffffcc00%s|r %s"):format(ns:L("PRINT_PREFIX"), ns:L("SET_RESET_SETTINGS_DONE_FMT"):format(n)))
+		end,
+		OnAlt = function()
+			-- A second question: this one cannot be undone.
+			C_Timer.After(0, function()
+				StaticPopup_Show("MH_RESET_SURE_ALL")
+			end)
+		end,
+		timeout = 0,
+		whileDead = true,
+		hideOnEscape = true,
+		preferredIndex = 3,
+	}
+	StaticPopup_Show("MH_RESET_CHOOSE")
+end
+
 function ns.AskSectionToRecommended(si)
 	local section = allPage and allPage._sections and allPage._sections[si]
 	if not (section and StaticPopupDialogs and StaticPopup_Show) then
@@ -946,7 +1085,7 @@ function ns.AskSectionToRecommended(si)
 	end
 	local count = 0
 	for _, row in ipairs(section.rows) do
-		if row._def and row._def.rec ~= nil then
+		if row._def and row._def.rec ~= nil and not (ns.KeptOnRecommended and ns.KeptOnRecommended(row._def.var, true)) then
 			count = count + 1
 		end
 	end
@@ -1384,7 +1523,7 @@ function ns.BuildSettingsPanel(panel)
 		toastResetBtn:ClearAllPoints()
 		toastResetBtn:SetPoint("TOPLEFT", advH, "BOTTOMLEFT", 0, -6)
 	end
-	ui.last = toastResetBtn -- the lowest widget, for the scroll height (nudges move it down)
+	ui.last = toastResetBtn -- the lowest widget, for the scroll height (nudges and the reset button move it down)
 
 	-- Notifications & tips (Spec 15): permanent, findable home for nudges.
 	if ns.GetSettingsNudges then
@@ -1406,6 +1545,16 @@ function ns.BuildSettingsPanel(panel)
 			ui.last = resetNudgeBtn
 		end
 	end
+
+	-- K3 (12 dec 2026, Rob: "Ja, met twee keuzes (Aanbevolen)"): reset, at the very bottom, Midnight and Forever.
+	-- Asks first with two choices (ns.AskResetMH); "also my data" asks a second time.
+	local resetH = MakeHeader("SET_RESET_HEAD", ui.last, -20)
+	local resetAllBtn = MakeBtn(260, "SET_RESET_BTN", function()
+		ns.AskResetMH()
+		return false
+	end, { tip = "SET_RESET_TT" })
+	resetAllBtn:SetPoint("TOPLEFT", resetH, "BOTTOMLEFT", 0, -6)
+	ui.last = resetAllBtn
 
 	panel:SetScript("OnShow", function()
 		ApplyEyecatcherModel()

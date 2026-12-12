@@ -1695,6 +1695,11 @@ local QUIET = {
 	Q("SET_CAMERAFAR_TITLE", "SET_CAMERAFAR_DESC", {
 		get = function() return ns.IsCameraFarOn and ns.IsCameraFarOn() end,
 		set = function(on) if ns.SetCameraFar then ns.SetCameraFar(on, true) end end }),
+	-- 12 dec 2026 (checkup K3, Rob: "Ja, met twee keuzes (Aanbevolen)"): reset, at the bottom of Forever's settings page.
+	-- The same question as in Midnight (SettingsPage.lua ns.AskResetMH).
+	{ head = "SET_RESET_HEAD" },
+	{ action = true, title = "SET_RESET_BTN", tip = "SET_RESET_TT",
+		fn = function() if ns.AskResetMH then ns.AskResetMH() end end },
 }
 -- 21 Nov 2026 (Rob via sparring: "spar"/"ore"/"herb"/"glow" must find the sparkle and the ore and herb switches): extra
 -- search words, English like the other search words; the switch's own title and text are searched in every language.
@@ -1717,6 +1722,7 @@ local QUIET_WORDS = {
 	FCLICK_KEEP_SW = "click heal left target targeting offheal cat bear form danders",
 	FRALERT_SW = "rare rares elite in sight alert window popup toast nameplate",
 	FDEATH_SW = "death die died dead ghost corpse spirit healer graveyard resurrection sickness run back",
+	SET_RESET_BTN = "reset defaults default start over fresh new install wipe clear data settings", -- K3, 12 dec 2026
 }
 for _, q in ipairs(QUIET) do
 	if q.title and QUIET_WORDS[q.title] then

@@ -28,6 +28,19 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 12 dec 2026 — Checkup blok K: resetknop, Vault-herinnering, aanbevolen-stand
+- Tag + commit:   geen tag (commit: zie git log, "checkup blok K")
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, niet in het spel getest). FAQ-vragen 13 en 19 mogen er bij de release bij (Sparring weet het).
+- Speler ziet:    onderaan de instellingen (Midnight: Instellingen-tab; Forever: tandwiel → Quiet helpers) een knop
+                  "Reset Midnight Helper" met twee keuzes: alleen instellingen, of ook je gegevens (opnieuw beginnen).
+                  Taal, toegankelijkheid en de weg terug voor balken/toetsen blijven altijd. Nieuwe spelers: de Vault-
+                  herinnering is standaard alleen popup + minimap (chat en pulseren zelf aan te zetten). "Alles op
+                  aanbevolen" laat toegankelijkheid (gesproken castnaam, grote gevaar-melding) staan.
+- Knoplabels:     SET_RESET_BTN, SET_RESET_SETTINGS, SET_RESET_ALL, SET_RESET_HEAD
+- Commando's:     geen nieuwe
+- Spel:           allebei
+
 ## 11 dec 2026 — Forever: "Ik heb 30 minuten"
 - Tag + commit:   geen tag (commit: zie git log, "Forever I have 30 minutes")
 - Status:         alleen op main

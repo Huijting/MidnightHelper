@@ -18,14 +18,15 @@ local GREAT_VAULT_Y = 65.19
 local function GetVaultReminderSettings()
 	local ui = ns.db and ns.db.ui
 	if type(ui) ~= "table" then
-		return { enabled = true, chat = true, minimap = true, ping = true }
+		return { enabled = true, chat = false, minimap = true, ping = false, popup = true }
 	end
 	if type(ui.vaultReminder) ~= "table" then
+		-- K4 (12 dec 2026): same start values as DEFAULT_DB in Core.lua: popup + minimap on, chat and pulse off.
 		ui.vaultReminder = {
 			enabled = true,
-			chat = true,
+			chat = false,
 			minimap = true,
-			ping = true,
+			ping = false,
 			popup = true,
 		}
 	end

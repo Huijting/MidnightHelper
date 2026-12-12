@@ -35,6 +35,28 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 12 dec (checkup, blok K: back-ups, aanbevolen, reset, Vault) — MIDNIGHT + FOREVER (`/reload` is genoeg)
+
+Robs keuzes: K1 *"Alleen actieve layout (Aanbevolen)"*, K2 *"Nee, laten staan (Aanbevolen)"*, K3 *"Ja, met twee keuzes
+(Aanbevolen)"*, K4 *"Alleen popup + icoon (Aanbevolen)"*.
+- [ ] **K1, typ `/mh editmode`:** de chat noemt nog al je layouts. Na een `/reload` is het bestand
+  `WTF\Account\…\SavedVariables\MidnightHelper.lua` kleiner (alleen je actieve layout wordt bewaard).
+- [ ] **K1, toetsenblok (Midnight, op een layout van jezelf):** zet het blok neer, `/reload`, verplaats daarna je minimap in
+  Edit Mode, druk dan "Put <layout> back". Je balken staan weer zoals vroeger, en je minimap blijft op de NIEUWE plek.
+  `/mh editmode` noemt onderaan "key block way back: <naam> (N changed system(s))" zolang het blok staat.
+- [ ] **K2, Instellingen → "Set everything to recommended":** staan "Speak the cast name" of "Accessible danger
+  alert" aan, dan blijven ze aan. Zelfde met de knop "Back to recommended" van één blok. De tooltip noemt het nu.
+- [ ] **K3, Midnight: Instellingen-tab helemaal onderaan → "Reset Midnight Helper":** een vraag met "Only settings",
+  "Cancel" en "Also my data". "Only settings" = alles terug op de beginstand (taal en toegankelijkheid blijven), regel in
+  chat met het aantal. ⚠️ Test "Also my data" alleen op een test-account: het vraagt nog één keer, wist dan alles behalve
+  taal, toegankelijkheid en de weg terug voor balken/toetsen, en laadt opnieuw.
+- [ ] **K3, Forever: tandwiel → Quiet helpers, helemaal onderaan:** kop "Start over" met dezelfde knop. Zoek "reset" in
+  de zoekbalk: hij vindt hem. ⚠️ "Only settings" zet in Forever alleen de instellingen uit Blizzards lijst terug, niet de
+  losse Quiet helpers-schakelaars (die hebben geen vastgelegde beginstand).
+- [ ] **K4 (nieuw character of nieuwe installatie):** op Vault-dag alleen de popup en de minimap-regels; geen chatregel
+  en het minimap-icoon pulseert niet. Bestaande spelers: alles blijft zoals het stond. "Set everything to recommended"
+  zet chat en pulseren nu UIT.
+
 ## 12 dec (checkup, blok F: Forever-overzicht en vensters) — FOREVER (`/reload` is genoeg)
 
 Rob: *"Alles meteen laten bouwen"*.

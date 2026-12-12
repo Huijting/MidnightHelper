@@ -158,6 +158,57 @@ local function OtherBuild(stored)
 	return nil
 end
 
+--- How many of Blizzard's presets sit ahead of the saved layouts in activeLayout, or nil when unknown.
+local function PresetCount()
+	if EditModePresetLayoutManager and EditModePresetLayoutManager.GetCopyOfPresetLayouts then
+		local ok, presets = pcall(EditModePresetLayoutManager.GetCopyOfPresetLayouts,
+			EditModePresetLayoutManager)
+		if ok and type(presets) == "table" then
+			return #presets
+		end
+	end
+	return nil
+end
+
+--- 🔴 ONLY THE ACTIVE LAYOUT IS KEPT — checkup K1, 12 Dec 2026, Rob: "Alleen actieve layout (Aanbevolen)".
+--- Each snapshot held a copy of EVERY saved layout (Sanitize(info)), three snapshots deep, read on every login. Nothing
+--- reads the other layouts: the undo (MH_EditModeRestore) looks up ONE layout by name (editModeBarsUndo.layoutName),
+--- and that is the layout that was active when "before-bars-import" was taken (ApplyBars and ApplyKeyBlock both write
+--- into the active layout). The summary still names every layout, so "/mh editmode" can list them.
+--- @param keepName string|nil  keep the layout with this name (old snapshots: the undo's layout)
+--- @return table data  { activeLayout = n, layouts = { <that layout> } } — layouts is empty on a preset
+local function ActiveOnly(info, presets, keepName)
+	local layouts = (type(info) == "table" and info.layouts) or {}
+	local keep
+	if keepName then
+		for _, l in ipairs(layouts) do
+			if type(l) == "table" and l.layoutName == keepName then
+				keep = l
+				break
+			end
+		end
+	end
+	if not keep and presets then
+		keep = layouts[(tonumber(info.activeLayout) or 0) - presets]
+	end
+	return { activeLayout = info.activeLayout, layouts = { keep and Sanitize(keep, 1) or nil } }
+end
+
+--- Snapshots from before K1 hold every layout: cut them down the same way, once. A "before-bars-import" keeps the
+--- layout the undo names; any other keeps the one that was active then (counted with today's preset count, AFGELEID
+--- the same as then; the 12.1.7 Gamepad preset could shift it, which costs a "what did I change" picture, never the undo).
+local function SlimOld(list, presets)
+	local undo = ns.db and ns.db.editModeBarsUndo
+	for _, b in ipairs(list) do
+		local d = b.data
+		if type(d) == "table" and type(d.layouts) == "table" and #d.layouts > 1 then
+			local name = (b.label == "before-bars-import" and undo and undo.layoutName) or nil
+			b.data = ActiveOnly(d, presets, name)
+		end
+	end
+end
+ns.MH_EditModeActiveOnly = ActiveOnly -- the offline test calls it
+
 --- @param label string  why this capture happened, so a list of three is readable
 --- @return boolean ok, string|nil reason  ("unchanged" when nothing new was stored)
 function ns.MH_EditModeCapture(label)
@@ -173,12 +224,14 @@ function ns.MH_EditModeCapture(label)
 	ns.db = ns.db or {}
 	ns.db.editModeBackups = ns.db.editModeBackups or {}
 	local list = ns.db.editModeBackups
+	local presets = PresetCount()
+	SlimOld(list, presets)
 
 	local entry = {
 		label = label or "manual",
 		active = info.activeLayout,
 		summary = Describe(info),
-		data = Sanitize(info, 0),
+		data = ActiveOnly(info, presets),
 		at = time(),
 		iface = Iface(), -- see OtherBuild()
 	}
@@ -289,17 +342,6 @@ local function BarsOnly(layout)
 		layoutType = layout.layoutType,
 		systems = systems,
 	}
-end
-
-local function PresetCount()
-	if EditModePresetLayoutManager and EditModePresetLayoutManager.GetCopyOfPresetLayouts then
-		local ok, presets = pcall(EditModePresetLayoutManager.GetCopyOfPresetLayouts,
-			EditModePresetLayoutManager)
-		if ok and type(presets) == "table" then
-			return #presets
-		end
-	end
-	return nil
 end
 
 --- `/mh editmode export` — the bars, and only the bars.
@@ -659,6 +701,51 @@ local function SetSetting(sys, setting, value)
 		end
 	end
 	sys.settings[#sys.settings + 1] = { setting = setting, value = value }
+end
+
+--- A system is known by (system, systemIndex); systemIndex is nil for single systems (minimap, chat ...).
+local function SysKey(s)
+	return tostring(s.system) .. ":" .. tostring(s.systemIndex)
+end
+
+--- K1 (12 Dec 2026, Rob: "Alleen actieve layout"; Sparring: "liefst alleen wat het toetsenblok verandert"): the way
+--- back keeps only the systems the block changed, as they were BEFORE. Measured by comparison, not by a list, so a
+--- system pinned in place or lifted (Cooldown Manager, Forever bags) is caught too. A plus: a player who moves the
+--- minimap after arranging keeps that move when the block is put back.
+--- @param before table  Sanitize(target.systems) taken before any change
+--- @param after table   target.systems after the changes
+--- @return table list of the "before" copies of every system that differs (or disappeared)
+local function ChangedSystems(before, after)
+	local now = {}
+	for _, s in ipairs(after or {}) do
+		now[SysKey(s)] = s
+	end
+	local out = {}
+	for _, b in ipairs(before or {}) do
+		local a = now[SysKey(b)]
+		if not (a and DeepEqual(b, Sanitize(a, 0), 0)) then
+			out[#out + 1] = b
+		end
+	end
+	return out
+end
+
+--- Put saved systems back into a layout's systems: same key = replaced, missing = added. Everything else stays.
+local function PutBackSystems(systems, saved)
+	local at = {}
+	for i, s in ipairs(systems) do
+		at[SysKey(s)] = i
+	end
+	for _, b in ipairs(saved) do
+		local copy = Sanitize(b, 0)
+		local i = at[SysKey(b)]
+		if i then
+			systems[i] = copy
+		else
+			systems[#systems + 1] = copy
+		end
+	end
+	return systems
 end
 
 local function GetSetting(sys, setting)
@@ -1101,7 +1188,12 @@ function ns.MH_EditModeRestoreKeyBlock()
 	if otherBuild then
 		return false, otherBuild
 	end
-	target.systems = Sanitize(saved, 0)
+	if saved.partial then
+		-- K1 (12 Dec 2026): only the systems the block changed; the rest of the layout stays as it is now.
+		target.systems = PutBackSystems(target.systems or {}, saved.systems or {})
+	else
+		target.systems = Sanitize(saved, 0) -- a copy from before K1: the whole list
+	end
 	if EditModeManagerFrame and EditModeManagerFrame.ReconcileWithModern then
 		pcall(EditModeManagerFrame.ReconcileWithModern, EditModeManagerFrame, target)
 	end
@@ -1303,11 +1395,9 @@ function ns.MH_EditModeApplyKeyBlock(fromPreset)
 		return false, "could not back up your layout, so nothing was changed."
 	end
 	ns.db.editModeBarsUndo = { savedIndex = savedIndex, layoutName = target.layoutName, by = "keyblock" }
-	-- This layout's own way back: a copy of its systems as they are now, under its name.
-	ns.db.keyBlockLayoutSaved = ns.db.keyBlockLayoutSaved or {}
-	ns.db.keyBlockLayoutSaved[layoutName] = Sanitize(target.systems, 0)
-	ns.db.keyBlockLayoutSavedIface = ns.db.keyBlockLayoutSavedIface or {}
-	ns.db.keyBlockLayoutSavedIface[layoutName] = Iface() -- see OtherBuild()
+	-- This layout's own way back: a copy of its systems as they are now. Since K1 (12 Dec 2026) only the systems the
+	-- block really changes are KEPT (see ChangedSystems, after the changes below); this full copy is the comparison.
+	local beforeSystems = Sanitize(target.systems, 0)
 
 	local pinned = 0
 	for _, s in ipairs(target.systems or {}) do
@@ -1474,7 +1564,15 @@ function ns.MH_EditModeApplyKeyBlock(fromPreset)
 	if EditModeManagerFrame and EditModeManagerFrame.ReconcileWithModern then
 		pcall(EditModeManagerFrame.ReconcileWithModern, EditModeManagerFrame, target)
 	end
+	ns.db.keyBlockLayoutSaved = ns.db.keyBlockLayoutSaved or {}
+	ns.db.keyBlockLayoutSaved[layoutName] = { partial = true, systems = ChangedSystems(beforeSystems, target.systems),
+		owner = target.layoutType == (Enum and Enum.EditModeLayoutType and Enum.EditModeLayoutType.Character or 2)
+			and CharKey() or "account" }
+	ns.db.keyBlockLayoutSavedIface = ns.db.keyBlockLayoutSavedIface or {}
+	ns.db.keyBlockLayoutSavedIface[layoutName] = Iface() -- see OtherBuild()
 	if not pcall(C_EditMode.SaveLayouts, info) then
+		ns.db.keyBlockLayoutSaved[layoutName] = nil
+		ns.db.keyBlockLayoutSavedIface[layoutName] = nil
 		return false, "Edit Mode refused the change. Your layout is untouched."
 	end
 	local switched = BarTogglesOn()
@@ -1654,7 +1752,61 @@ function ns.MH_EditModeReport()
 		print(("   |cffffd100%d|r %s |cff9d9d9d(%d system%s)|r"):format(
 			l.index, tostring(l.name), l.systems, l.systems == 1 and "" or "s"))
 	end
+	-- K1 (12 Dec 2026): the key block's ways back, so pruning is never silent.
+	for name, copy in pairs((ns.db and ns.db.keyBlockLayoutSaved) or {}) do
+		local partial = type(copy) == "table" and copy.partial
+		print(("   |cff9d9d9dkey block way back:|r %s |cff9d9d9d(%s%s)|r"):format(tostring(name),
+			partial and (#(copy.systems or {}) .. " changed system(s)") or "whole layout, older copy",
+			(partial and copy.missing) and (", layout missing " .. copy.missing .. "/3 logins") or ""))
+	end
 	print("   |cff9d9d9dRead-only — nothing was changed. |cffffffff/reload|r and the file holds the detail.|r")
+end
+
+--- K1 (12 Dec 2026): "kopieën van verdwenen layouts opruimen". A key block copy whose layout no longer exists is
+--- dropped — but only when we can know it is gone: an account layout ("account") is listed on every character, a
+--- character layout only on its owner (CharKey). A copy from before K1 has no owner: a missing name there may just be
+--- another character's layout, so it stays (AFGELEID safe side; it costs space, never an undo).
+--- @return number how many copies were dropped
+function ns.MH_EditModePruneGone()
+	local saved = ns.db and ns.db.keyBlockLayoutSaved
+	if type(saved) ~= "table" or not (C_EditMode and C_EditMode.GetLayouts) then
+		return 0
+	end
+	local okG, info = pcall(C_EditMode.GetLayouts)
+	if not (okG and type(info) == "table" and type(info.layouts) == "table") then
+		return 0
+	end
+	local here = {}
+	for _, l in ipairs(info.layouts) do
+		if l.layoutName then
+			here[tostring(l.layoutName)] = true
+		end
+	end
+	-- Never on an empty list (Edit Mode not filled in yet).
+	if #info.layouts == 0 then
+		return 0
+	end
+	-- Gone in THREE separate sessions before it is dropped: a list read too early at login (character layouts not
+	-- in yet; AFGELEID possible, not seen) must not cost an undo.
+	local me, dropped = CharKey(), 0
+	for name, copy in pairs(saved) do
+		local owner = type(copy) == "table" and copy.owner
+		if owner and (owner == "account" or owner == me) then
+			if here[name] then
+				copy.missing = nil
+			else
+				copy.missing = (tonumber(copy.missing) or 0) + 1
+				if copy.missing >= 3 then
+					saved[name] = nil
+					if ns.db.keyBlockLayoutSavedIface then
+						ns.db.keyBlockLayoutSavedIface[name] = nil
+					end
+					dropped = dropped + 1
+				end
+			end
+		end
+	end
+	return dropped
 end
 
 --- One capture per session, after Edit Mode has settled. Deliberately not on every
@@ -1671,6 +1823,9 @@ f:SetScript("OnEvent", function()
 	if C_Timer and C_Timer.After then
 		C_Timer.After(10, function()
 			pcall(ns.MH_EditModeCapture, "login")
+			if Ready() then
+				pcall(ns.MH_EditModePruneGone)
+			end
 		end)
 	end
 end)

@@ -284,11 +284,13 @@ local DEFAULT_DB = {
 			filterDundunIncompleteOnly = false,
 		},
 		--- Great Vault reset reminders (chat, minimap tooltip, icon pulse).
+		-- 12 dec 2026 (checkup K4, Rob: "Alleen popup + icoon (Aanbevolen)"): chat and the pulse are off by default, a
+		-- player can switch them on. MergeDefaults only fills MISSING keys, so a player whose table exists keeps it.
 		vaultReminder = {
 			enabled = true,
-			chat = true,
+			chat = false,
 			minimap = true,
-			ping = true,
+			ping = false,
 			popup = true,
 		},
 		--- Great Vault Advisor (guide stats, optional Pawn, raid/M+ profile).
