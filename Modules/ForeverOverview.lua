@@ -85,6 +85,9 @@ end
 -- Data: what the cards say (nothing new is measured here)
 --------------------------------------------------------------------------------
 
+local nowSig -- the Do this now lines the Now page last drew (ns.ForeverDoNowSig)
+local nowWhy = "not checked yet"
+
 --- The "do this now" items, most important first: { title, what, place, go, goLabel, kind, tip }.
 --- 17 Nov 2026 (product plan step 2, Rob: "ja doe maar"): the list is ForeverDoNow's own Collect() — the small "Do this
 --- now" window and this card say the same, line for line. Only the trainer and the class quest get richer parts here
@@ -99,6 +102,7 @@ local function NowItems()
 	if not (okI and type(info) == "table" and type(info.items) == "table") then
 		return items
 	end
+	nowSig = ns.ForeverDoNowSig and ns.ForeverDoNowSig(info) or nil -- what the card shows now (see ForeverOverviewNowChanged)
 	local ACTS = ns.FOREVER_DONOW_ACTS or {}
 	local function Act(kind, key)
 		-- 23 Nov 2026: an upgrade in your bags (ForeverWear.lua): the card's button is "Wear it" for that line.
@@ -5907,6 +5911,36 @@ function ns.ForeverOverviewRefreshIfShown()
 	if w and w:IsShown() then
 		pcall(ns.ForeverOverviewFill, true)
 	end
+end
+
+--- 12 Dec 2026 (Rob via Sparring 12-12: "ik heb de tas gewisseld maar dt blijft in het scherm staan, kan dat dynamisch
+--- worden geupdate ??"): ForeverDoNow.lua calls this after every update (bags, gear, spells, skills, level, quests).
+--- The Now page redraws only when its Do this now lines changed, never in a fight (the next update after it catches up).
+--- /mh donow why prints the decision (ns.ForeverOverviewNowWhy).
+function ns.ForeverOverviewNowChanged(sig)
+	local t = date and date("%H:%M:%S") or "?"
+	if not (win and win:IsShown()) then
+		nowWhy = t .. " overview closed: nothing to redraw"
+		return
+	end
+	if win.page ~= "now" then
+		nowWhy = t .. " another page is open (" .. tostring(win.page) .. ")"
+		return
+	end
+	if sig == nowSig then
+		nowWhy = t .. " the lines did not change"
+		return
+	end
+	if InCombatLockdown and InCombatLockdown() then
+		nowWhy = t .. " lines changed, but in a fight: redraw after the fight"
+		return
+	end
+	pcall(ns.ForeverOverviewFill, true)
+	nowWhy = t .. " lines changed: Now page redrawn"
+end
+
+function ns.ForeverOverviewNowWhy()
+	return nowWhy
 end
 
 function ns.ForeverOverviewFill(refresh)

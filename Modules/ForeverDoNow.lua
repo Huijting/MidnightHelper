@@ -449,6 +449,16 @@ function ns.ForeverDoNowCollect()
 	return Collect()
 end
 
+--- 12 Dec 2026 (Rob via Sparring 12-12: "ik heb de tas gewisseld maar dt blijft in het scherm staan, kan dat dynamisch
+--- worden geupdate ??"): a fingerprint of the lines, so the overview's Now page can tell that the list changed.
+function ns.ForeverDoNowSig(info)
+	local parts = {}
+	for _, it in ipairs(type(info) == "table" and info.items or {}) do
+		parts[#parts + 1] = tostring(it.kind) .. ":" .. tostring(it.text)
+	end
+	return table.concat(parts, "\n")
+end
+
 function Collect()
 	local level = UnitLevel and UnitLevel("player") or 1
 	-- items: every now- and tip-line in order, { text, kind, tip = true for a tip, key = vendor key for a tool }.
@@ -1712,6 +1722,11 @@ local function Update()
 		end
 		return
 	end
+	-- 12 Dec 2026: the overview's Now page shows the same lines; it only refilled when opened or clicked, so a swapped bag,
+	-- a worn upgrade or a learned weapon skill stayed on it. Now every update here tells it (it redraws only on a change).
+	if ns.ForeverOverviewNowChanged then
+		pcall(ns.ForeverOverviewNowChanged, ns.ForeverDoNowSig(info))
+	end
 	-- A new upgrade after you closed the window: it may open again (WEAR_TODO, see closedWear at the top).
 	if WEAR_TODO and forced == false and closedWear then
 		for _, l in ipairs(info.wearLinks or {}) do
@@ -1756,6 +1771,7 @@ function ns.ForeverDoNowSlash(arg)
 		local show, why = Decision(info)
 		print(PREFIX .. ("do this now: mode %s; %s - %s"):format(Mode(), show and "shown" or "not shown", why))
 		print(("  to do now: %d; coming up: %d line(s); last update: %s"):format(#info.now, #info.soon, lastWhy))
+		print("  Now page (overview): " .. tostring(ns.ForeverOverviewNowWhy and ns.ForeverOverviewNowWhy() or "not loaded"))
 		print(("  keep it up in a fight: %s (in combat now: %s; [Wear it] is grey in a fight)"):format(
 			KeepInCombat() and "on" or "off", tostring(InCombatLockdown and InCombatLockdown() or false)))
 		-- Legacy perk Talented (17 Nov 2026): what MH read, so a wrong talent level can be traced (silence rule).
@@ -1808,6 +1824,11 @@ for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_LEVEL_UP", "SPELLS_CHANGED
 	"PLAYER_REGEN_DISABLED", "BAG_UPDATE_DELAYED", "ACTIONBAR_SLOT_CHANGED", "SKILL_LINES_CHANGED", "PLAYER_MONEY",
 	"UNIT_PET", "UPDATE_BINDINGS", "QUEST_LOG_UPDATE", -- QUEST_LOG_UPDATE: class-quest steps (16 Nov 2026; exists in Forever, snapshot)
 	"PLAYER_DEAD", "PLAYER_ALIVE", "PLAYER_UNGHOST" }) do -- 6 Dec 2026: away while dead or a ghost, back when alive
+	pcall(ev.RegisterEvent, ev, e)
+end
+-- 12 Dec 2026: a bag put on or swapped, gear put on, a spell learned. pcall: not every client has every event (a missing
+-- one is skipped; BAG_UPDATE_DELAYED above still comes after a bag swap).
+for _, e in ipairs({ "PLAYERBAGS_CHANGED", "BAG_CONTAINER_UPDATE", "PLAYER_EQUIPMENT_CHANGED", "LEARNED_SPELL_IN_TAB" }) do
 	pcall(ev.RegisterEvent, ev, e)
 end
 pcall(ev.RegisterUnitEvent, ev, "UNIT_AURA", "player")

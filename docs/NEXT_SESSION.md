@@ -17,6 +17,14 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 12 dec (Bouwchat 12-12) — de stand
 
+🧱 **BOUWCHAT 12-12 (8)** — tussendoor (Sparring, Rob speelde): **Nu-pagina ververst vanzelf**. Rob: *"ik heb de tas
+   gewisseld maar dt blijft in het scherm staan"*. Oorzaak GEMETEN: de Nu-pagina (ForeverOverview) tekende alleen bij
+   openen/klik; het losse Doe dit nu-venster wel live. Nu: ForeverDoNow Update → `ns.ForeverOverviewNowChanged(sig)`
+   (`ns.ForeverDoNowSig`), tekent opnieuw bij andere regels, niet in een gevecht; diagnose `/mh donow why` regel "Now
+   page (overview)". Extra events (pcall) PLAYERBAGS_CHANGED, BAG_CONTAINER_UPDATE, PLAYER_EQUIPMENT_CHANGED,
+   LEARNED_SPELL_IN_TAB. TESTLIJST "12 dec (avond: Nu-pagina ververst vanzelf)". Niet in het spel getest.
+   Shaman-controleronde loopt (rapporten `docs/forever/SHAMAN_*`); de Shaman-tekstwijzigingen zitten NIET in deze commit.
+
 ⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 12-12 (8) of later) — KLUS 6 GAAT DOOR.** Klaar: Hunter, Rogue, Warrior, Mage,
    **Warlock, Paladin**. Volgende: **Shaman, Druid, Priest** (Priest: Power Infusion pas aanpassen NA de tuning van 16 dec
    (EU), eerst in DB2 meten). Twee classes per bouwchat; zelfde aanpak als hieronder (VOOR DE OPVOLGER 12-12 (7)). Druid:

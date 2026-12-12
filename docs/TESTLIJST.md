@@ -35,6 +35,15 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 12 dec (avond: Nu-pagina ververst vanzelf) — FOREVER (`/reload` is genoeg)
+
+Rob, letterlijk: *"ik heb de tas gewisseld maar dt blijft in het scherm staan, kan dat dynamisch worden geupdate ??"*
+- [ ] Open het grote venster op **Nu**, laat het open en wissel de tas (knop **Wissel**, of zelf slepen). Binnen een halve
+      seconde is de tas-regel in "Doe dit nu" weg.
+- [ ] Zelfde met een upgrade aantrekken (de regel "Aantrekken" verdwijnt) en na de trainer (wapenvaardigheden of nieuwe
+      spells: de regel verandert of verdwijnt).
+- [ ] Blijft een regel toch staan: typ `/mh donow why`. De regel "Now page (overview): …" zegt wat er gebeurde.
+
 ## 12 dec (Warlock- en Paladin-controleronde) — FOREVER (`/reload` is genoeg)
 
 Twee helpers keken alle Warlock- en Paladin-teksten na, daarna een derde check en een releasepoort. Dit veranderde.
