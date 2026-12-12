@@ -36,6 +36,11 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
       alleen zonder nameplate bij het target frame (ForeverPull.lua kop + b4bd4ca). Voorstel: "a small light above your
       target (on its nameplate)". Alle talen (NEWC_PULL_BODY/FPULL_SW_DESC: enUS, nlNL, ForeverClassQuests_* incl. esMX).
       Ook FPULL_SW "Pull light next to your target" nalezen.
+   5. **FAQ_A16 klopt niet in Midnight** (Site chat 12-12, GEMETEN; door (9) nagemeten): de tekst noemt de instelling
+      "Notice when an upgrade lands in your bags", maar die bestaat alleen in Forever (SettingsDefs.lua r.197 `if
+      ns.IS_FOREVER`, ForeverOverview r.1633). Midnight heeft alleen `/mh pickup on|off`. Kies: A16 → "Type /mh pickup
+      off; /mh pickup on brings it back." (+ een _F-versie met de instelling Window/Notice/Off), óf de instelling ook in
+      Midnight bouwen. Alle talen. De site toont nu al de gemeten versie.
 
 🧱 **BOUWCHAT 12-12 (9): PULL-LAMPJE STANDAARD UIT** (Rob via Sparring, letterlijk: *"Kan je dat standaard uitzetten als
    mensen dat krijgen, en dat we gewoon een melding gaan maken van: 'Hey, dit is nieuw. Wil je het aan of wil je het uit
