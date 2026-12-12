@@ -42,6 +42,8 @@ Twee helpers keken alle Hunter-teksten na. Dit is wat er veranderde.
 - [ ] **Drankje op Ctrl-Z.** Draag een zwak en een sterk drankje (bv. Minor Healing Potion én een Rejuvenation Potion of
       Restored Healing Potion). Je ziet op Ctrl-Z het drankje dat het meeste geneest, niet het eerste uit de lijst.
       Restored geneest 30% van je max leven: hoe meer leven je hebt, hoe eerder hij wint.
+- [ ] **Mana-drankje** (12 x 4-blok, met mana): hetzelfde. Restored Mana Potion geeft 20% van je max mana en wint als
+      dat meer is dan je andere mana-drankje.
 - [ ] **Aspect-knop** (het knopje "buff ontbreekt"). Zet Aspect of the Cheetah aan en daarna weer uit (of klik hem weg).
       De knop biedt nu Aspect of the Hawk (of Monkey) aan, nooit Cheetah of Pack. Met Cheetah AAN zeurt de knop niet.
       Muis op de knop: de lijst "andere keuzes" noemt Cheetah en Pack niet.

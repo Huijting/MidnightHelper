@@ -276,9 +276,12 @@ ns.FOREVER_CONSUMABLES = {
 		{ item = 223914, lvl = 20, heal = 650, kind = "sod" },                -- Greater Healing Potion (SoD, spell 450107)
 	},
 
+	-- 12 Dec 2026 (Sparring, same fix as hpot): mana = the average, MEASURED in Forever DB2 1.60.1.71346 (SpellEffect
+	-- Effect 30 EffectBasePointsF: 437 160, 438 320, 2023 520, 11903 800, 17530 1200, 17531 1800; all matched). Restored
+	-- 282013 = spell 1312702, Effect 137 "20% of max mana". ns.ForeverBestConsumable picks the most mana right now.
 	mpot = {
 		{ item = 13444, lvl = 49, mana = 1800 },             -- Major Mana Potion
-		{ item = 282013, lvl = 1, pct = 20 },                -- Restored Mana Potion (BoP, 20% mana; place is a guess)
+		{ item = 282013, lvl = 1, pct = 20 },                -- Restored Mana Potion (BoP, 20% of max mana)
 		{ item = 13443, lvl = 41, mana = 1200 },             -- Superior Mana Potion
 		{ item = 288897, lvl = 1, mana = 1200 },             -- Superior Mana Potion (ilvl 30 copy)
 		{ item = 18841, lvl = 41, mana = 1200 },             -- Combat Mana Potion (PvP rank 5)
@@ -335,26 +338,29 @@ ns.FOREVER_CONSUMABLES = {
 --- One door for "the best one you carry that your level can use" (KeyBlock Ctrl-Z, the Ctrl-Z swap, How to play).
 --- hpot: biggest expected heal NOW (pct x UnitHealthMax for Restored), in three groups: plain + rejuvenation, then
 --- Discolored (75% of it comes back as damage), then the Season of Discovery copies. Equal heal = list order.
---- Every other list (mpot, hs, bandage): the list order, as before.
+--- mpot (12 Dec 2026, Sparring): the most mana NOW (pct x UnitPowerMax(player, 0) for Restored), one group.
+--- Every other list (hs, bandage): the list order, as before.
 --- @param listKey string "hpot" | "mpot" | "hs" | "bandage"
 --- @param lvl number the player's level
 --- @param have function(itemID) -> boolean: is it in the bags
---- @param maxHealth number|nil for tests; else UnitHealthMax("player")
+--- @param maxPool number|nil for tests: max health (hpot) or max mana (mpot); else read from the client
 --- @return number|nil itemID
-function ns.ForeverBestConsumable(listKey, lvl, have, maxHealth)
+function ns.ForeverBestConsumable(listKey, lvl, have, maxPool)
 	local list = ns.FOREVER_CONSUMABLES and ns.FOREVER_CONSUMABLES[listKey]
 	local bestItem, bestGroup, bestHeal
+	local isMana = listKey == "mpot"
 	for _, e in ipairs(list or {}) do
 		if e.item and (lvl or 1) >= (e.lvl or 1) and have(e.item) then
-			if listKey ~= "hpot" then
+			if listKey ~= "hpot" and not isMana then
 				return e.item
 			end
 			local group = (e.kind == "discolored" and 2) or (e.kind == "sod" and 3) or 1
-			local heal = e.heal or 0
+			local heal = (isMana and e.mana or e.heal) or 0
 			if e.pct then
-				local mx = maxHealth
-				if mx == nil and UnitHealthMax then
-					local ok, v = pcall(UnitHealthMax, "player")
+				local mx = maxPool
+				local f = isMana and UnitPowerMax or UnitHealthMax
+				if mx == nil and f then
+					local ok, v = pcall(f, "player", isMana and 0 or nil)
 					if ok and not (issecretvalue and issecretvalue(v)) then
 						mx = tonumber(v)
 					end
