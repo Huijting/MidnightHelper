@@ -433,9 +433,9 @@ for k, v in pairs({
 	FHOWTO_EARLY_SWDB_FMT = "Certeza de que o inimigo morre com mais um golpe? %s (%s). Se ele sobreviver, você perde 30%% da sua própria vida.",
 	-- 2 Dec 2026 (botões de emergência e dissipar). MEDIDO (GlobalStrings ptBR, Forever 71139): Amedrontado, Aturdido
 	-- (sap), Incapacitado, Horrorizado, Físico, Fogo, Gelo, Sombra, Raiva; SpellName 1784 Furtividade.
-	FHOWTO_EARLY_RETAL_FMT = "Vários inimigos batendo em você de perto? %s (%s): por 15 segundos você revida contra cada inimigo que te acerta pela frente.",
+	FHOWTO_EARLY_RETAL_FMT = "Vários inimigos batendo em você de perto? %s (%s): por 15 segundos você revida contra cada inimigo que te acerta pela frente, até 30 vezes.",
 	FHOWTO_EARLY_PANIC_FMT = "Inimigos demais em você? %s (%s): eles fogem amedrontados por alguns segundos. Dano pode acabar com isso, e, fugindo, eles podem puxar mais inimigos até você.",
-	FHOWTO_EARLY_BRAGE_FMT = "Um inimigo que amedronta ou aturde? Primeiro %s (%s): por 10 segundos você não pode ser amedrontado, aturdido nem incapacitado, e golpes te dão Raiva extra.",
+	FHOWTO_EARLY_BRAGE_FMT = "Um inimigo que amedronta ou aturde? Primeiro %s (%s): por 10 segundos você não pode ser amedrontado, aturdido nem incapacitado, e os golpes que você leva te dão Raiva extra.",
 	FHOWTO_EARLY_BARK_FMT = "Levando golpes de perto? %s (%s): 20%% menos dano físico por 15 segundos, em qualquer forma.",
 	FHOWTO_EARLY_TRANQ_FMT = "O grupo inteiro ferido, e você pode ficar parado? %s (%s): cura todos perto de você por 10 segundos. Mover-se interrompe.",
 	FHOWTO_EARLY_REBIRTH_FMT = "Alguém morreu durante a luta? %s (%s) traz de volta. Precisa de uma semente e tem recarga de 30 minutos.",
@@ -455,7 +455,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_PURGE_FMT = "Um buff mágico num inimigo? %s (%s) tira.",
 	FHOWTO_EARLY_COIL_FMT = "Um inimigo em você, e precisa de vida? %s (%s): ele foge horrorizado por 3 segundos, e você recupera vida.",
 	-- 3 Dec 2026 (stack d A+B): "When needed" lines
-	FHOWTO_EARLY_DISARM_FMT = "Um inimigo forte com uma arma bate muito forte em você? %s (%s) tira a arma dele por 10 segundos. Não funciona em feras. Só na Postura de Defesa.",
+	FHOWTO_EARLY_DISARM_FMT = "Um inimigo forte com uma arma bate muito forte em você? %s (%s) tira a arma dele por 10 segundos. Só funciona em um inimigo que segura uma arma (a maioria das feras não segura). Só na Postura de Defesa.",
 	FHOWTO_EARLY_GROUPTAUNT_FMT = "Em grupo: muitos inimigos atacam seus amigos ao mesmo tempo? %s (%s) faz todos os inimigos perto de você atacarem você por 6 segundos.",
 	FHOWTO_EARLY_NGRASP_FMT = "Um inimigo corre até você para bater? %s (%s) prende ele no lugar quando ele acerta você.",
 	FHOWTO_EARLY_HIBERNATE_FMT = "Uma segunda Fera ou um segundo Draconiano entra na luta? %s (%s) faz ele dormir; lute com ele depois. Qualquer dano acorda ele.",

@@ -35,6 +35,26 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 12 dec (Warrior-controleronde) — FOREVER, Warrior (`/reload` is genoeg)
+
+Twee helpers keken alle Warrior-teksten na, daarna een derde check en een releasepoort. Dit veranderde.
+
+- [ ] "How you play" → "Level and tank as a Warrior": dungeons in deze volgorde: Ragefire Chasm 13, Hall of Thanes 13
+      ("in an Alliance city, open to both"), **Wailing Caverns 15, Deadmines 17**. En: "Defensive Stance raises all your
+      threat by **80%**". Kijk in de dungeonzoeker of WC echt op 15 en DM op 17 openstaat.
+- [ ] Class-blok, toets F1: Bloodrage "costs 20% of your base health". Arms-regel "20:": Spearing Strike "Battle Stance
+      only … Giants, Dragonkin and mounted enemies, and it knocks riders off their mount".
+- [ ] MH-macro's (muis op de knop): Taunt "Mocking Blow (from level 16)", Revenge "Shield Block (from level 16 …)",
+      Shield Bash "Pummel in Berserker Stance (from level 38)", Mortal Strike "(Battle or Berserker Stance)", Death Wish
+      "Bloodrage (costs some health)".
+- [ ] **Charge-macro met Vanguard** (Protection-talent, vanaf 25): sta in Defensive Stance, buiten gevecht, doel op
+      afstand. Eén druk = Charge, en je **blijft** in Defensive Stance (vroeger wisselde hij eerst naar Battle Stance).
+      Zonder Vanguard wisselt hij nog wel eerst naar Battle Stance.
+- [ ] Blok in 12x4 (`/mh block style 12x4`), Battle Stance, Arms met Spearing Strike: hij staat op **Shift-C**.
+- [ ] **Disarm op een beest** (Defensive Stance): lukt dat? Onze tekst zegt nu "It only works on an enemy that holds a
+      weapon (most beasts do not)". Die regel komt uit de oude game; voor Forever niet gemeten.
+- [ ] Wapen-advies (FWADV, Arms): de Weaponmaster-link toont het talent uit je Arms-boom (id 1290261).
+
 ## 12 dec (Rogue-controleronde) — FOREVER, Rogue (`/reload` is genoeg)
 
 Alleen lezen, behalve de laatste.

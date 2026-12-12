@@ -46,7 +46,9 @@ ns.FOREVER_MAIN_STATS = {
 	-- 1 Dec hotfix), Armor 0.02. +3 Strength still beats +3 Stamina +10 Armor; +2 Strength beats +4 Agility.
 	SHAMAN = { main = { "STRENGTH", "INTELLECT" }, stamTie = false, lead = "dps",
 		minor = { AGILITY = 0.2, STAMINA = 0.3, ARMOR = 0.02 } },
-	MAGE = { main = { "INTELLECT", "SPIRIT" }, stamTie = true, lead = "spell", spellW = 1 },
+	-- 12 Dec 2026 (Mage controleronde A3 T1 + B3 T2): `equal` like every BY_TREE.MAGE row below (was Int 1 / Spi 0.5
+	-- before you chose a direction, a mismatch).
+	MAGE = { main = { "INTELLECT", "SPIRIT" }, stamTie = true, equal = true, lead = "spell", spellW = 1 },
 	-- Warlock, 25 Nov 2026: spell damage first, then Intellect and Spirit the same; Stamina is no main stat any more (see
 	-- BY_TREE.WARLOCK for the sources and Rob's choice).
 	WARLOCK = { main = { "INTELLECT", "SPIRIT" }, stamTie = true, equal = true, lead = "spell", spellW = 1, schools = { "SHADOW" } },

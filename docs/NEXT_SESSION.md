@@ -17,6 +17,36 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 12 dec (Bouwchat 12-12) — de stand
 
+🧱 **BOUWCHAT 12-12 (6): klus 6 — WARRIOR KLAAR, Mage bijna** (Sparring: Warrior meteen committen). Geen release.
+   ✅ **Warrior**: controleronde 3 stukken × A+B (mh-research), rapporten `docs/forever/WARRIOR_CONTROLERONDE_{A,B}{1,2,3}_
+   2026-12-12.md` (A1 1F/3T, B1 0F/5T, A2 0F/7T, B2 0F/5T, A3 0F/1T, B3 1F/1T); derde check `WARRIOR_DERDE_CHECK_2026-12-12.md`;
+   releasepoort `RELEASEPOORT_WARRIOR_ZINNEN_2026-12-12.md` + `RELEASEPOORT_WARRIOR_{A,B}{1,2}_2026-12-12.md`: **0 FOUT in
+   alle 4, poort dicht**. Gebouwd (en+nl zelf; de/fr/es/esMX/pt/ru door mh-writer, van ons; it heeft deze keys niet):
+   - Tank-blok: WC 15 / DM 17 (stonden 16/17 omgedraaid; GEMETEN ForeverDungeons + GroupFinderActivity), Hall of Thanes "in
+     an Alliance city, open to both" (LFGDungeons Faction -1), Defensive Stance "+80% threat" (tooltip 71 zelf GEMETEN).
+   - Bloodrage "20% of your base health …" (A+B); Spearing Strike "Battle Stance only … mounted enemies … knocks riders off"
+     (tooltip 1310222 zelf GEMETEN); FWADV_WAR_7 `<S:12281>` → `<S:1290261>` (A3+B3; 12281 hangt aan geen node) in alle talen.
+   - Macroteksten: Taunt/Revenge "(from level 16)", Shield Bash "Pummel … (from level 38)" (trainer GEMETEN), Mortal Strike
+     Hamstring "(Battle or Berserker Stance)", Death Wish "Bloodrage (costs some health)", Berserker Rage "hits you take",
+     Retaliation "up to 30 times" (ProcCharges 30), Disarm "only … an enemy that holds a weapon (most beasts do not)",
+     Charge "+ (with Vanguard, Charge also works in Defensive Stance)".
+   - Code: `WarriorChargeTpl` (ForeverMacros) — met Vanguard 1310317 `[nocombat,stance:1/2]`; keys12 SHIFT-C = Spearing
+     Strike (Battle). Randgeval (B2 releasepoort, niet gebouwd): Warrior zonder Defensive Stance-quest + Vanguard → stance 2 =
+     Berserker; voorstel later `[bonusbar:1/2]`, eerst testen.
+   - ⚠️ Eigen fout teruggedraaid: "For threat: hit and expertise" → "hit" was fout (ik mat alleen ItemSparse bonusStat 37;
+     Expertise bestaat wél: DB2 30919/1213201 + 6 gidsen, releasepoort B1). Overal weer terug, ook in 6 talen.
+   - VERWORPEN: tank Agility vóór Strength (derde check: meeste gidsen 21 nov-11 dec zetten Agility eerst; code klopt).
+   - ⏭️ Open, niet gebouwd: Paladin- en Druid-tankblok (ForeverHowToPlay r.1154/1167) zeggen "Hall of Thanes for the
+     Alliance" → meenemen in hun eigen controleronde. Releasepoort-B1 vond de tank-stats-zin te stellig ("Stamina first";
+     drie gidsen zetten Expertise/Hit eerst) — oude tekst, één helper. Bloodrage "a bit more" = precies 10 Rage over 10 s.
+   TESTLIJST "12 dec (Warrior-controleronde)".
+   🟡 **Mage (zelfde commit, deels)**: controleronde 3×A+B klaar (`MAGE_CONTROLERONDE_*`: A1 0F/2T, B1 0F/1T, A2 1F/4T,
+   B2 3F/5T, A3 0F/1T, B3 0F/2T). Al gebouwd (A+B eens): Improved Channeling "5 points; with all 5 … 70%" (HowToPlay Arcane
+   "10:"); macroteksten Arcane Wrath "PoM (from 30) … AP (from 40)", Ice Block "Cold Snap (Frost talent, from 30)", Ice Lance
+   "Cone of Cold (from 26)" (alle talen); ForeverMainStats MAGE class-rij `equal = true`. Derde check
+   `MAGE_DERDE_CHECK_2026-12-12.md` binnen, nog te bouwen: AP-macro tplFn zonder Arcane Blast, `/stopcasting` uit Arcane
+   Wrath-macro, FWADV_MAG_7 + zwaard-scroll, KEEP_ALWAYS.MAGE Mage Armor (laatst gecaste armor), dan releasepoort Mage.
+
 ⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 12-12 (6)) — KLUS 6 GAAT DOOR** (Sparring 12-12; Rob letterlijk: *"Ja ik volg je
    advies."*). Volgorde: **Warrior, Mage**, dan Warlock, Paladin, Shaman, Druid, Priest. **Twee classes per bouwchat.**
    Per class dezelfde aanpak als Hunter/Rogue:

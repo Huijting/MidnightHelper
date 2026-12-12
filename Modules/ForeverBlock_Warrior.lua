@@ -99,7 +99,9 @@ ns.FOREVER_BLOCK_CLASSES.WARRIOR = {
 		["SHIFT-F"] = { all = "Intimidating Shout", why = "crowd control 2: Intimidating Shout" },
 		["SHIFT-Z"] = { battle = "Rend", defensive = "Rend", why = "bleed: Rend, kept where it was" },
 		["SHIFT-X"] = { all = "Victory Rush", why = "your self heal after a kill: Victory Rush" },
-		-- 27 Nov 2026: Sunder Armor moved to 4 (Defensive Stance); Shift-C is free.
+		-- 27 Nov 2026: Sunder Armor moved to 4 (Defensive Stance). 12 Dec 2026 (Warrior derde check punt 1): Shift-C now
+		-- holds Spearing Strike (talent from 25; ShapeshiftMask 65536 = Battle Stance only, GEMETEN DB2 1310222).
+		["SHIFT-C"] = { battle = "Spearing Strike", why = "talent strike from 25, Battle Stance only" },
 		-- Concussion Blow has no stance limit (GEMETEN: no SpellShapeshift row), so Berserker too.
 		["SHIFT-V"] = { battle = "Concussion Blow", defensive = "Concussion Blow", berserker = "Concussion Blow",
 			why = "crowd control 3: stun, in every stance" },

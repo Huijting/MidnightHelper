@@ -426,9 +426,9 @@ for k, v in pairs({
 	FHOWTO_EARLY_SWDB_FMT = "Stirbt der Gegner sicher am nächsten Treffer? %s (%s). Überlebt er, verlierst du 30 %% deiner eigenen Gesundheit.",
 	-- 2 Dec 2026 (Notfallknöpfe und Bannen). GEMESSEN (GlobalStrings deDE, Forever 71139): Verängstigt,
 	-- Ausgeschaltet, Handlungsunfähig, Entsetzt, Körperlich, Feuer, Frost, Schatten, Wut; SpellName 1784 Verstohlenheit.
-	FHOWTO_EARLY_RETAL_FMT = "Mehrere Gegner schlagen dich aus der Nähe? %s (%s): 15 Sekunden lang schlägst du jeden Gegner zurück, der dich von vorne trifft.",
+	FHOWTO_EARLY_RETAL_FMT = "Mehrere Gegner schlagen dich aus der Nähe? %s (%s): 15 Sekunden lang schlägst du jeden Gegner zurück, der dich von vorne trifft, bis zu 30-mal.",
 	FHOWTO_EARLY_PANIC_FMT = "Zu viele Gegner an dir? %s (%s): Sie fliehen ein paar Sekunden lang verängstigt. Schaden kann es beenden, und auf der Flucht können sie weitere Gegner zu dir ziehen.",
-	FHOWTO_EARLY_BRAGE_FMT = "Ein Gegner, der dich verängstigt oder ausschaltet? Zuerst %s (%s): 10 Sekunden lang kannst du nicht verängstigt, ausgeschaltet oder handlungsunfähig werden, und Treffer geben dir zusätzliche Wut.",
+	FHOWTO_EARLY_BRAGE_FMT = "Ein Gegner, der dich verängstigt oder ausschaltet? Zuerst %s (%s): 10 Sekunden lang kannst du nicht verängstigt, ausgeschaltet oder handlungsunfähig werden, und Treffer, die du einsteckst, geben dir zusätzliche Wut.",
 	FHOWTO_EARLY_BARK_FMT = "Nimmst du Treffer aus der Nähe? %s (%s): 15 Sekunden lang 20 %% weniger körperlichen Schaden, in jeder Gestalt.",
 	FHOWTO_EARLY_TRANQ_FMT = "Die ganze Gruppe verletzt, und du kannst stillstehen? %s (%s): 10 Sekunden lang heilt es alle in deiner Nähe. Bewegen beendet es.",
 	FHOWTO_EARLY_REBIRTH_FMT = "Ist jemand während des Kampfes gestorben? %s (%s) holt ihn zurück. Es braucht einen Samen und hat eine Abklingzeit von 30 Minuten.",
@@ -448,7 +448,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_PURGE_FMT = "Ein Magie-Buff auf einem Gegner? %s (%s) nimmt ihn weg.",
 	FHOWTO_EARLY_COIL_FMT = "Ein Gegner an dir, und du brauchst Gesundheit? %s (%s): Er flieht 3 Sekunden lang entsetzt, und du bekommst Gesundheit zurück.",
 	-- 3 Dec 2026 (stack d A+B): "When needed" lines
-	FHOWTO_EARLY_DISARM_FMT = "Ein starker Gegner mit einer Waffe schlägt dich sehr hart? %s (%s) nimmt ihm 10 Sekunden lang die Waffe weg. Nicht bei Wildtieren. Nur in Verteidigungshaltung.",
+	FHOWTO_EARLY_DISARM_FMT = "Ein starker Gegner mit einer Waffe schlägt dich sehr hart? %s (%s) nimmt ihm 10 Sekunden lang die Waffe weg. Das wirkt nur bei einem Gegner, der eine Waffe hält (die meisten Wildtiere nicht). Nur in Verteidigungshaltung.",
 	FHOWTO_EARLY_GROUPTAUNT_FMT = "In einer Gruppe: Greifen viele Gegner gleichzeitig deine Freunde an? %s (%s) lässt alle Gegner in deiner Nähe 6 Sekunden lang dich angreifen.",
 	FHOWTO_EARLY_NGRASP_FMT = "Läuft ein Gegner auf dich zu, um dich zu schlagen? %s (%s) hält ihn an Ort und Stelle fest, sobald er dich trifft.",
 	FHOWTO_EARLY_HIBERNATE_FMT = "Kommt ein zweites Wildtier oder ein zweiter Drachkin in den Kampf? %s (%s) schläfert ihn ein; bekämpf ihn später. Jeder Schaden weckt ihn auf.",

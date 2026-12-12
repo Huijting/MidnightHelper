@@ -270,7 +270,7 @@ A **stance** is a way of fighting that you switch on with a key. You are always 
 - **Shift-Z** = Rend (4): a **bleed**: damage over a few seconds. Battle and Defensive Stance.
 - **Shift-1** = Thunder Clap (6): hits several enemies at once. Battle and Defensive Stance. Cooldown 6 seconds.
 - **V** = Hamstring (8): slows the enemy a lot for 15 seconds. Battle and Berserker Stance. Use it when an enemy turns to run away, so it cannot bring friends back.
-- **F1** = Bloodrage (10): gives you Rage right away and a bit more over a few seconds. It costs about a fifth of your health. Cooldown 1 minute.
+- **F1** = Bloodrage (10): gives you Rage right away and a bit more over a few seconds. It costs 20% of your base health, so less than a fifth once your gear adds Stamina. Cooldown 1 minute.
 - **Level 10, Defensive Stance** (from a quest): **Ctrl-2** turns it on. The same quest gives **5** = Sunder Armor and, in Defensive Stance, **F** = Taunt. **Taunt** = make the enemy attack you. Cooldown 8 seconds. Taunt holds the enemy for only 3 seconds: hit it right away to keep it.
 - Shoot Bow, Shoot Gun, Shoot Crossbow and Throw go on your own Alt keys (block D). You get the one that fits your ranged weapon. Use it to **pull**: hit one enemy from far away, so it comes to you.]] },
 		{ "Simple order", [[
@@ -611,7 +611,7 @@ From level 1. You carry one big two-handed weapon and almost always stand in Bat
 10. Rage left over: Heroic Strike (**1**).
 **Per 10 levels:**
 - 10: Heroic Strike (**1**), Charge (**R**), Rend (**Shift-Z**), Thunder Clap (**Shift-1**), Hamstring (**V**), Battle Shout (**Shift-X**), Bloodrage (**F1**). Then Overpower (**2**) at 12, Demoralizing Shout (**Shift-2**) at 14.
-- 20: Victory Rush (**F2**), Cleave (**Shift-4**), Slam (**Shift-C**), Retaliation (**C**). Then Execute (**4**) at 24, Spearing Strike (**F3**, a talent) at 25: an extra hard hit on Giants and Dragonkin. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
+- 20: Victory Rush (**F2**), Cleave (**Shift-4**), Slam (**Shift-C**), Retaliation (**C**). Then Execute (**4**) at 24, Spearing Strike (**F3**, a talent, Battle Stance only) at 25: an extra hard hit on Giants, Dragonkin and mounted enemies, and it knocks riders off their mount. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
 - 30: Sweeping Strikes (**Q**, a talent, Battle Stance only): your next 5 hits also hit an enemy next to your target. Berserker Stance (**Ctrl-3**, from a quest) with Intercept (**R**) and Berserker Rage (**Shift-V**). Then Improved Slam (a talent, passive) at 35, Whirlwind (**2** in Berserker Stance) at 36, Pummel (**E** in Berserker Stance) at 38.
 - 40: Mortal Strike (**3**, a talent): the enemy gets 50% less healing for 10 seconds. Plate Mail at the trainer.
 - 50: Recklessness (**Q** in Berserker Stance). Stronger ranks of Mortal Strike.
@@ -658,7 +658,7 @@ From level 8 (Arcane Missiles). Arcane Blast is a talent, 20 at the earliest; un
 7. Tough enemy or boss: Presence of Mind (**Shift-3**, from 30), then Arcane Wrath for a big instant hit. From 40 also Arcane Power (**Q**).
 Several enemies: Frost Nova (**V**), then Arcane Explosion (**Shift-2**, from 14). Low on mana? Evocation (**F1**, from 20).
 **Per 10 levels:**
-- 10: Frost Nova (**V**). First talent: Improved Channeling (Arcane Missiles is no longer cut short when you are hit). Then Arcane Explosion (**Shift-2**) at 14, Missile Barrage (a talent, passive) at 15. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
+- 10: Frost Nova (**V**). First talent: Improved Channeling (5 points; with all 5, Arcane Missiles is no longer cut short when you are hit, and Arcane Blast and Arcane Wrath have a 70% chance not to lose cast time). Then Arcane Explosion (**Shift-2**) at 14, Missile Barrage (a talent, passive) at 15. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
 - 20: Arcane Blast (**1**, a talent). Blink (**R**), Evocation (**F1**), Mana Shield (**Z**). Then Counterspell (**E**) at 24, Arcane Wrath (**Shift-F1**, a talent; you need Arcane Blast first) at 25.
 - 30: Presence of Mind (**Shift-3**, a talent): your next spell with a cast under 10 seconds is instant. Ice Armor (**Shift-Z**). Then Mage Armor (block D) at 34.
 - 40: Arcane Power (**Q**, a talent; you need Presence of Mind first): for 15 seconds your spells do 30% more damage, but cost 30% more mana. Frostfire Bolt takes **Ctrl-3**: put your wand (Shoot) on your own Alt key.
@@ -1157,7 +1157,7 @@ local PLANS = {
 - **Two-handed sword from Wolfsbane** (the Undead class quest at 20): learn Two-Handed Swords first, from Archibald in Undercity. MH tells you in Do this now.]] },
 	WARRIOR = { title = "Level and tank as a Warrior", body = [[
 - **Levelling:** the guides disagree. Most say Protection levels fastest: a two-handed weapon until Revenge at 14, then a **one-handed weapon and a shield**. One guide finds Protection slower alone. Arms or Fury work too; then keep a one-handed weapon and a shield in your bags for tanking.
-- **Tanking a dungeon** works from your first one: Ragefire Chasm (Horde) from level 13, the Hall of Thanes (Alliance) from about 13, the Deadmines from 16, Wailing Caverns from 17. The class quest at 10 gives you Defensive Stance, Taunt and Sunder Armor. In Forever, Defensive Stance makes a lot more threat than in the old game, so enemies stay on you.
+- **Tanking a dungeon** works from your first one: Ragefire Chasm (Horde) from level 13, the Hall of Thanes (in an Alliance city, open to both) from 13, Wailing Caverns from 15, the Deadmines from 17. The class quest at 10 gives you Defensive Stance, Taunt and Sunder Armor. In Forever, Defensive Stance raises all your threat by 80%, so enemies stay on you.
 - **When it gets easy:** at 14-16 with Revenge and Shield Block, and properly at 40 with Shield Slam (a talent) and Plate Mail.
 - **Talents:** with Protection talents you level and tank with one set. Did you level as Arms or Fury? Then **Dual Spec** (from 40) gives you a second set for tanking. See "Talents: reset and Dual Spec" below.
 - **Stats for tanking:** Stamina first. The guides disagree on the rest: one puts Defense last, another wants Defense up to 440 early. For threat: hit and expertise.]] },

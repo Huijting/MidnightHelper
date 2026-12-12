@@ -67,7 +67,7 @@ ns.FOREVER_HOWTOPLAY_L.nlNL = {
 - **Tweehandig zwaard uit Wolfsbane** (de Undead class-quest op 20): leer eerst Two-Handed Swords, bij Archibald in Undercity. MH zegt het je in Doe dit nu.]] },
 		WARRIOR = { title = "Levelen en tanken als Warrior", body = [[
 - **Levelen:** de gidsen zijn het oneens. De meeste zeggen dat Protection het snelst levelt: een tweehandig wapen tot Revenge op 14, daarna een **eenhandig wapen en een schild**. Eén gids vindt Protection alleen trager. Arms of Fury werkt ook; houd dan een eenhandig wapen en een schild in je tassen om te tanken.
-- **Een dungeon tanken** gaat vanaf je eerste: Ragefire Chasm (Horde) vanaf level 13, de Hall of Thanes (Alliance) vanaf ongeveer 13, de Deadmines vanaf 16, Wailing Caverns vanaf 17. De class-quest op 10 geeft je Defensive Stance, Taunt en Sunder Armor. In Forever maakt Defensive Stance veel meer threat dan in het oude spel, dus vijanden blijven bij jou.
+- **Een dungeon tanken** gaat vanaf je eerste: Ragefire Chasm (Horde) vanaf level 13, de Hall of Thanes (in een Alliance-stad, open voor beide) vanaf 13, Wailing Caverns vanaf 15, de Deadmines vanaf 17. De class-quest op 10 geeft je Defensive Stance, Taunt en Sunder Armor. In Forever maakt Defensive Stance al je threat 80% hoger, dus vijanden blijven bij jou.
 - **Wanneer het makkelijk wordt:** op 14-16 met Revenge en Shield Block, en echt op 40 met Shield Slam (een talent) en Plate Mail.
 - **Talenten:** met Protection-talenten level en tank je met één set. Levelde je als Arms of Fury? Dan geeft **Dual Spec** (vanaf 40) je een tweede set om te tanken. Zie "Talenten: resetten en Dual Spec" hieronder.
 - **Stats om te tanken:** eerst Stamina. Over de rest zijn de gidsen het oneens: de ene zet Defense als laatste, een andere wil Defense vroeg tot 440. Voor threat: hit en expertise.]] },
@@ -255,7 +255,7 @@ Een **stance** is een manier van vechten die je met een toets aanzet. Je staat a
 - **Shift-Z** = Rend (4): een **bleed**: schade over een paar seconden. Battle en Defensive Stance.
 - **Shift-1** = Thunder Clap (6): raakt meerdere vijanden tegelijk. Battle en Defensive Stance. Cooldown 6 seconden.
 - **V** = Hamstring (8): vertraagt de vijand flink, 15 seconden lang. Battle en Berserker Stance. Gebruik hem als een vijand zich omdraait om weg te rennen, zodat hij geen vrienden kan halen.
-- **F1** = Bloodrage (10): geeft je meteen Rage en nog wat meer over een paar seconden. Het kost ongeveer een vijfde van je health. Cooldown 1 minuut.
+- **F1** = Bloodrage (10): geeft je meteen Rage en nog wat meer over een paar seconden. Het kost 20% van je basis-health, dus minder dan een vijfde zodra je gear Stamina geeft. Cooldown 1 minuut.
 - **Level 10, Defensive Stance** (uit een quest): **Ctrl-2** zet hem aan. Dezelfde quest geeft **5** = Sunder Armor en, in Defensive Stance, **F** = Taunt. **Taunt** = de vijand jou laten aanvallen. Cooldown 8 seconden. Taunt houdt de vijand maar 3 seconden vast: sla hem meteen om hem te houden.
 - Shoot Bow, Shoot Gun, Shoot Crossbow en Throw komen op je eigen Alt-toetsen (blok D). Je krijgt degene die bij je ranged wapen past. Gebruik hem om te **pullen**: raak één vijand van ver weg, zodat hij naar jou toe komt.]] },
 		{ "Simpele volgorde", [[
@@ -586,7 +586,7 @@ Vanaf level 1. Je draagt één groot tweehandig wapen en staat bijna altijd in B
 10. Rage over: Heroic Strike (**1**).
 **Per 10 levels:**
 - 10: Heroic Strike (**1**), Charge (**R**), Rend (**Shift-Z**), Thunder Clap (**Shift-1**), Hamstring (**V**), Battle Shout (**Shift-X**), Bloodrage (**F1**). Daarna Overpower (**2**) op 12, Demoralizing Shout (**Shift-2**) op 14.
-- 20: Victory Rush (**F2**), Cleave (**Shift-4**), Slam (**Shift-C**), Retaliation (**C**). Daarna Execute (**4**) op 24, Spearing Strike (**F3**, een talent) op 25: een extra harde klap op Giants en Dragonkin. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
+- 20: Victory Rush (**F2**), Cleave (**Shift-4**), Slam (**Shift-C**), Retaliation (**C**). Daarna Execute (**4**) op 24, Spearing Strike (**F3**, een talent, alleen in Battle Stance) op 25: een extra harde klap op Giants, Dragonkin en vijanden op een mount, en hij gooit ruiters van hun mount. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
 - 30: Sweeping Strikes (**Q**, een talent, alleen Battle Stance): je volgende 5 klappen raken ook een vijand naast je doel. Berserker Stance (**Ctrl-3**, uit een quest) met Intercept (**R**) en Berserker Rage (**Shift-V**). Daarna Improved Slam (een talent, passief) op 35, Whirlwind (**2** in Berserker Stance) op 36, Pummel (**E** in Berserker Stance) op 38.
 - 40: Mortal Strike (**3**, een talent): de vijand krijgt 10 seconden lang 50% minder healing. Plate Mail bij de trainer.
 - 50: Recklessness (**Q** in Berserker Stance). Sterkere ranks van Mortal Strike.
@@ -632,7 +632,7 @@ Vanaf level 8 (Arcane Missiles). Arcane Blast is een talent, op z'n vroegst 20; 
 7. Taaie vijand of baas: Presence of Mind (**Shift-3**, vanaf 30), dan Arcane Wrath voor een grote instant klap. Vanaf 40 ook Arcane Power (**Q**).
 Meerdere vijanden: Frost Nova (**V**), dan Arcane Explosion (**Shift-2**, vanaf 14). Weinig mana? Evocation (**F1**, vanaf 20).
 **Per 10 levels:**
-- 10: Frost Nova (**V**). Eerste talent: Improved Channeling (Arcane Missiles wordt niet meer korter als je geraakt wordt). Daarna Arcane Explosion (**Shift-2**) op 14, Missile Barrage (een talent, passief) op 15. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
+- 10: Frost Nova (**V**). Eerste talent: Improved Channeling (5 punten; met alle 5 wordt Arcane Missiles niet meer korter als je geraakt wordt, en hebben Arcane Blast en Arcane Wrath 70% kans om geen cast-tijd te verliezen). Daarna Arcane Explosion (**Shift-2**) op 14, Missile Barrage (een talent, passief) op 15. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
 - 20: Arcane Blast (**1**, een talent). Blink (**R**), Evocation (**F1**), Mana Shield (**Z**). Daarna Counterspell (**E**) op 24, Arcane Wrath (**Shift-F1**, een talent; je hebt eerst Arcane Blast nodig) op 25.
 - 30: Presence of Mind (**Shift-3**, een talent): je volgende spell met een cast korter dan 10 seconden is instant. Ice Armor (**Shift-Z**). Daarna Mage Armor (blok D) op 34.
 - 40: Arcane Power (**Q**, een talent; je hebt eerst Presence of Mind nodig): 15 seconden lang doen je spells 30% meer schade, maar kosten ze 30% meer mana. Frostfire Bolt neemt **Ctrl-3**: zet je wand (Shoot) op je eigen Alt-toets.

@@ -375,6 +375,14 @@ local function HunterAspectTpl()
 	return "#showtooltip\n/cast [mod:ctrl] !{13163}; [combat] !{13165}; " .. (KnownSpell(5118) and "!{5118}" or "!{13165}")
 end
 
+local function WarriorChargeTpl()
+	-- 12 Dec 2026 (Warrior controleronde, derde check punt 4): Vanguard (1310317, Protection talent) gives a Charge that
+	-- also works in Defensive Stance (DB2 forever 1.60.1.71346: aura 332 -> 1240287/1240288/1240289, ShapeshiftMask
+	-- 196608 = Battle + Defensive; plain Charge 65536 = Battle only). GEMETEN. With Vanguard no swap to Battle Stance.
+	local st = KnownSpell(1310317) and "1/2" or "1"
+	return "#showtooltip\n/startattack\n/cast [nocombat,stance:" .. st .. "] {100}; [combat,stance:3] {20252}; [nocombat] {2457}; {2458}"
+end
+
 local function DruidProwlTpl()
 	-- The cat's number on the form bar is read from the client (docs §5: it shifts when a druid skipped a form quest).
 	if GetNumShapeshiftForms and GetShapeshiftFormInfo then
@@ -400,7 +408,8 @@ local CLASS_MACROS = {
 	{ class = "WARRIOR", key = "execute", name = "Execute", need = 5308, level = 24, talent = false, warn = "twopress", -- W3
 		tpl = "#showtooltip {5308}\n/startattack\n/cast [stance:2] {2457}; {5308}" },
 	{ class = "WARRIOR", key = "charge", name = "Charge", need = 100, level = 4, talent = false, warn = "twopress", -- W1
-		tpl = "#showtooltip\n/startattack\n/cast [nocombat,stance:1] {100}; [combat,stance:3] {20252}; [nocombat] {2457}; {2458}" },
+		tpl = "#showtooltip\n/startattack\n/cast [nocombat,stance:1] {100}; [combat,stance:3] {20252}; [nocombat] {2457}; {2458}",
+		tplFn = WarriorChargeTpl },
 	-- ROGUE
 	{ class = "ROGUE", key = "opener", name = "Opener", need = 1752, level = 1, talent = false, warn = nil, -- R2
 		tpl = "#showtooltip\n/cast [stealth,mod:shift] {1833}; [stealth,mod:ctrl] {703}; [stealth] {8676}; {1752}\n/startattack [nostealth]" },

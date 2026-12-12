@@ -442,9 +442,9 @@ for k, v in pairs({
 	FHOWTO_EARLY_SWDB_FMT = "Sûr que l'ennemi meurt au prochain coup ? %s (%s). S'il survit, tu perds 30 %% de ta propre vie.",
 	-- 2 Dec 2026 (boutons d'urgence et dissipations). MESURÉ (GlobalStrings frFR, Forever 71139) : Peur, Assommement,
 	-- Stupéfaction, Horreur, Physique, Feu, Givre, Ombre, Rage ; SpellName 1784 Camouflage.
-	FHOWTO_EARLY_RETAL_FMT = "Plusieurs ennemis te frappent au corps à corps ? %s (%s) : pendant 15 secondes, tu rends les coups à chaque ennemi qui te frappe de face.",
+	FHOWTO_EARLY_RETAL_FMT = "Plusieurs ennemis te frappent au corps à corps ? %s (%s) : pendant 15 secondes, tu rends les coups à chaque ennemi qui te frappe de face, jusqu'à 30 fois.",
 	FHOWTO_EARLY_PANIC_FMT = "Trop d'ennemis sur toi ? %s (%s) : ils s'enfuient de peur pendant quelques secondes. Les dégâts peuvent y mettre fin, et en fuyant ils peuvent attirer d'autres ennemis vers toi.",
-	FHOWTO_EARLY_BRAGE_FMT = "Un ennemi qui fait peur ou assomme ? D'abord %s (%s) : pendant 10 secondes, tu ne peux pas être apeuré, assommé ou stupéfié, et les coups te donnent de la Rage en plus.",
+	FHOWTO_EARLY_BRAGE_FMT = "Un ennemi qui fait peur ou assomme ? D'abord %s (%s) : pendant 10 secondes, tu ne peux pas être apeuré, assommé ou stupéfié, et les coups que tu reçois te donnent de la Rage en plus.",
 	FHOWTO_EARLY_BARK_FMT = "Tu prends des coups au corps à corps ? %s (%s) : 20 %% de dégâts physiques en moins pendant 15 secondes, sous toutes les formes.",
 	FHOWTO_EARLY_TRANQ_FMT = "Tout le groupe blessé, et tu peux rester immobile ? %s (%s) : soigne tous ceux qui sont près de toi pendant 10 secondes. Bouger l'arrête.",
 	FHOWTO_EARLY_REBIRTH_FMT = "Quelqu'un est mort pendant le combat ? %s (%s) le ramène. Il faut une graine, et le temps de recharge est de 30 minutes.",
@@ -464,7 +464,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_PURGE_FMT = "Un buff magique sur un ennemi ? %s (%s) le lui retire.",
 	FHOWTO_EARLY_COIL_FMT = "Un ennemi sur toi, et tu as besoin de vie ? %s (%s) : il s'enfuit d'horreur pendant 3 secondes, et tu récupères de la vie.",
 	-- 3 Dec 2026 (stack d A+B): "When needed" lines
-	FHOWTO_EARLY_DISARM_FMT = "Un ennemi fort avec une arme te frappe très fort ? %s (%s) lui enlève son arme pendant 10 secondes. Pas sur les bêtes. Seulement en Posture défensive.",
+	FHOWTO_EARLY_DISARM_FMT = "Un ennemi fort avec une arme te frappe très fort ? %s (%s) lui enlève son arme pendant 10 secondes. Ça ne marche que sur un ennemi qui tient une arme (la plupart des bêtes n'en ont pas). Seulement en Posture défensive.",
 	FHOWTO_EARLY_GROUPTAUNT_FMT = "En groupe : beaucoup d'ennemis attaquent tes amis en même temps ? %s (%s) force tous les ennemis proches de toi à t'attaquer pendant 6 secondes.",
 	FHOWTO_EARLY_NGRASP_FMT = "Un ennemi court vers toi pour te frapper ? %s (%s) l'immobilise sur place quand il te frappe.",
 	FHOWTO_EARLY_HIBERNATE_FMT = "Une deuxième Bête ou un deuxième Draconien rejoint le combat ? %s (%s) l'endort, combats-le plus tard. Tout dégât le réveille.",

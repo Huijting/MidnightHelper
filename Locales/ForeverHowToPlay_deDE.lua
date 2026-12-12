@@ -75,7 +75,7 @@ ns.FOREVER_HOWTOPLAY_L.deDE = {
 - **Zweihandschwert aus Wolfsbann** (die Klassenquest der Untoten mit 20): Lern zuerst Zweihandschwerter, bei Archibald in Undercity. MH sagt es dir in Mach das jetzt.]] },
 		WARRIOR = { title = "Als Krieger leveln und tanken", body = [[
 - **Leveln:** Die Guides sind sich uneinig. Die meisten sagen, Schutz levelt am schnellsten: eine Zweihandwaffe bis Rache mit 14, dann eine **Einhandwaffe und einen Schild**. Ein Guide findet Schutz allein langsamer. Waffen oder Furor gehen auch; dann behalte eine Einhandwaffe und einen Schild zum Tanken in deinen Taschen.
-- **Einen Dungeon tanken** geht ab deinem ersten: Ragefireabgrund (Horde) ab Stufe 13, die Halle der Thanen (Allianz) ab etwa 13, die Todesminen ab 16, die Höhlen des Wehklagens ab 17. Die Klassenquest mit 10 gibt dir Verteidigungshaltung, Spott und Rüstung zerreißen. In Forever macht Verteidigungshaltung viel mehr Bedrohung als im alten Spiel, also bleiben die Gegner bei dir.
+- **Einen Dungeon tanken** geht ab deinem ersten: Ragefireabgrund (Horde) ab Stufe 13, die Halle der Thanen (in einer Allianz-Stadt, für beide offen) ab 13, die Höhlen des Wehklagens ab 15, die Todesminen ab 17. Die Klassenquest mit 10 gibt dir Verteidigungshaltung, Spott und Rüstung zerreißen. In Forever erhöht Verteidigungshaltung deine gesamte Bedrohung um 80%, also bleiben die Gegner bei dir.
 - **Wann es leicht wird:** mit 14-16 durch Rache und Schildblock, und richtig mit 40 durch Schildschlag (ein Talent) und Plattenpanzer.
 - **Talente:** Mit Schutz-Talenten levelst und tankst du mit einem Satz. Hast du als Waffen oder Furor gelevelt? Dann gibt dir die **Zweite Talentspezialisierung** (ab 40) einen zweiten Satz zum Tanken. Siehe „Talente: zurücksetzen und zweite Spezialisierung“ unten.
 - **Werte zum Tanken:** zuerst Ausdauer. Beim Rest sind sich die Guides uneinig: Einer stellt Verteidigung ans Ende, ein anderer will Verteidigung früh auf 440. Für Bedrohung: Trefferwert und Waffenkunde.]] },
@@ -263,7 +263,7 @@ Eine **Haltung** ist eine Kampfweise, die du mit einer Taste einschaltest. Du bi
 - **Shift-Z** = Verwunden (4): ein **Blutungseffekt**: Schaden über ein paar Sekunden. Kampfhaltung und Verteidigungshaltung.
 - **Shift-1** = Donnerknall (6): trifft mehrere Gegner auf einmal. Kampfhaltung und Verteidigungshaltung. Abklingzeit 6 Sekunden.
 - **V** = Kniesehne (8): verlangsamt den Gegner 15 Sekunden lang stark. Kampfhaltung und Berserkerhaltung. Nutz sie, wenn ein Gegner sich zur Flucht umdreht, damit er keine Freunde holen kann.
-- **F1** = Blutrausch (10): gibt dir sofort Wut und über ein paar Sekunden noch etwas mehr. Es kostet etwa ein Fünftel deiner Gesundheit. Abklingzeit 1 Minute.
+- **F1** = Blutrausch (10): gibt dir sofort Wut und über ein paar Sekunden noch etwas mehr. Es kostet 20% deiner Grundgesundheit, also weniger als ein Fünftel, sobald deine Ausrüstung Ausdauer hinzufügt. Abklingzeit 1 Minute.
 - **Stufe 10, Verteidigungshaltung** (aus einer Quest): **Ctrl-2** schaltet sie ein. Dieselbe Quest gibt dir **5** = Rüstung zerreißen und, in Verteidigungshaltung, **F** = Spott. **Spott** = den Gegner dazu bringen, dich anzugreifen. Abklingzeit 8 Sekunden. Spott hält den Gegner nur 3 Sekunden: Triff ihn sofort, damit er bei dir bleibt.
 - Bogenschuss, Schusswaffe abfeuern, Armbrust abschießen und Werfen kommen auf deine eigenen Alt-Tasten (Block D). Du bekommst den, der zu deiner Fernkampfwaffe passt. Nutz ihn zum **Pullen**: einen Gegner aus der Ferne treffen, damit er zu dir kommt.]] },
 		{ "Einfache Reihenfolge", [[
@@ -596,7 +596,7 @@ Ab Stufe 1. Du trägst eine große Zweihandwaffe und stehst fast immer in Kampfh
 10. Wut übrig: Heldenhafter Stoß (**1**).
 **Alle 10 Stufen:**
 - 10: Heldenhafter Stoß (**1**), Sturmangriff (**R**), Verwunden (**Shift-Z**), Donnerknall (**Shift-1**), Kniesehne (**V**), Schlachtruf (**Shift-X**), Blutrausch (**F1**). Danach Überwältigen (**2**) mit 12, Demoralisierender Ruf (**Shift-2**) mit 14.
-- 20: Siegesrausch (**F2**), Spalten (**Shift-4**), Zerschmettern (**Shift-C**), Gegenschlag (**C**). Danach Hinrichten (**4**) mit 24, Aufspießender Stoß (**F3**, ein Talent) mit 25: ein besonders harter Treffer gegen Riesen und Drachkin. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
+- 20: Siegesrausch (**F2**), Spalten (**Shift-4**), Zerschmettern (**Shift-C**), Gegenschlag (**C**). Danach Hinrichten (**4**) mit 24, Aufspießender Stoß (**F3**, ein Talent, nur in Kampfhaltung) mit 25: ein besonders harter Treffer gegen Riesen, Drachkin und berittene Gegner, und er wirft Reiter von ihrem Reittier. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
 - 30: Weitreichende Stöße (**Q**, ein Talent, nur Kampfhaltung): Deine nächsten 5 Treffer treffen auch einen Gegner neben deinem Ziel. Berserkerhaltung (**Ctrl-3**, aus einer Quest) mit Abfangen (**R**) und Berserkerwut (**Shift-V**). Danach Verbessertes Zerschmettern (ein Talent, passiv) mit 35, Wirbelwind (**2** in Berserkerhaltung) mit 36, Zuschlagen (**E** in Berserkerhaltung) mit 38.
 - 40: Tödlicher Stoß (**3**, ein Talent): Der Gegner bekommt 10 Sekunden lang 50% weniger Heilung. Plattenpanzer beim Lehrer.
 - 50: Tollkühnheit (**Q** in Berserkerhaltung). Stärkere Ränge von Tödlicher Stoß.
@@ -642,7 +642,7 @@ Ab Stufe 8 (Arkane Geschosse). Arkanschlag ist ein Talent, frühestens 20; bis d
 7. Zäher Gegner oder Boss: Geistesgegenwart (**Shift-3**, ab 30), dann Arkaner Zorn für einen großen spontanen Treffer. Ab 40 auch Arkane Macht (**Q**).
 Mehrere Gegner: Frostnova (**V**), dann Arkane Explosion (**Shift-2**, ab 14). Wenig Mana? Hervorrufung (**F1**, ab 20).
 **Alle 10 Stufen:**
-- 10: Frostnova (**V**). Erstes Talent: Verbesserte Kanalisierung (Arkane Geschosse wird nicht mehr verkürzt, wenn du getroffen wirst). Danach Arkane Explosion (**Shift-2**) mit 14, Geschosssalve (ein Talent, passiv) mit 15. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
+- 10: Frostnova (**V**). Erstes Talent: Verbesserte Kanalisierung (5 Punkte; mit allen 5 wird Arkane Geschosse nicht mehr verkürzt, wenn du getroffen wirst, und Arkanschlag und Arkaner Zorn haben eine Chance von 70%, keine Zauberzeit zu verlieren). Danach Arkane Explosion (**Shift-2**) mit 14, Geschosssalve (ein Talent, passiv) mit 15. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
 - 20: Arkanschlag (**1**, ein Talent). Blinzeln (**R**), Hervorrufung (**F1**), Manaschild (**Z**). Danach Gegenzauber (**E**) mit 24, Arkaner Zorn (**Shift-F1**, ein Talent; du brauchst zuerst Arkanschlag) mit 25.
 - 30: Geistesgegenwart (**Shift-3**, ein Talent): Dein nächster Zauber mit einer Zauberzeit unter 10 Sekunden ist spontan. Eisrüstung (**Shift-Z**). Danach Magische Rüstung (Block D) mit 34.
 - 40: Arkane Macht (**Q**, ein Talent; du brauchst zuerst Geistesgegenwart): 15 Sekunden lang machen deine Zauber 30% mehr Schaden, kosten aber 30% mehr Mana. Frostfeuerblitz nimmt **Ctrl-3**: Leg deinen Zauberstab (Schießen) auf deine eigene Alt-Taste.

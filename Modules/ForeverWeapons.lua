@@ -293,7 +293,7 @@ local CLASS_LINES = {
 	-- hit, rage from swing speed), Icy Veins Arms/Fury/Protection (Nov 2026), Warcraft Tavern stats. Rage %: Blizzard
 	-- said 75%, later sources 100% -> no number. Spells: Mortal Strike 12294, Overpower 7384, Slam 1464, Dual Wield 674,
 	-- Defensive Stance 71, Shield Bash 72, Shield Block 2565, Shield Slam 23922, Revenge 6572, Shield (skill) 9116,
-	-- Weaponmaster 12281, Two-Handed Weapon Specialization 12163.
+	-- Weaponmaster 1290261 (talent node 105944; the old 12281 hangs on no node, GEMETEN 12 Dec 2026), Two-Handed Weapon Specialization 12163.
 	-- WAR_9 + WAR_7 tail (3 Dec 2026, Rob: BiS list gave a mace he still had to learn far away): learn before wear
 	-- (Forever GlobalStrings ERR_PROFICIENCY_NEEDED, 1.60.1.71139), new type starts at skill 1, cap 5x level, low skill =
 	-- more misses and glancing blows (Wowhead Forever weapon-skill guide 19 Nov, ATTACK_TOOLTIP_SUBTEXT/GLANCING_TRAILER);

@@ -463,9 +463,9 @@ for k, v in pairs({
 	FHOWTO_EARLY_SWDB_FMT = "¿Seguro que el enemigo muere de un golpe más? %s (%s). Si sobrevive, pierdes un 30%% de tu propia salud.",
 	-- 2 Dec 2026 (botones de emergencia y disipar). MEDIDO (GlobalStrings esES y esMX, Forever 71139, iguales): Asustado,
 	-- Aporreado, Incapacitado, Horrorizado, Físico, Fuego, Escarcha, Sombras, Ira; SpellName 1784 Sigilo.
-	FHOWTO_EARLY_RETAL_FMT = "¿Varios enemigos te golpean de cerca? %s (%s): durante 15 segundos devuelves el golpe a cada enemigo que te golpee de frente.",
+	FHOWTO_EARLY_RETAL_FMT = "¿Varios enemigos te golpean de cerca? %s (%s): durante 15 segundos devuelves el golpe a cada enemigo que te golpee de frente, hasta 30 veces.",
 	FHOWTO_EARLY_PANIC_FMT = "¿Demasiados enemigos encima? %s (%s): huyen asustados unos segundos. El daño puede terminarlo, y al huir pueden atraer a más enemigos hacia ti.",
-	FHOWTO_EARLY_BRAGE_FMT = "¿Un enemigo que asusta o aporrea? Primero %s (%s): durante 10 segundos no te pueden asustar, aporrear ni incapacitar, y los golpes te dan Ira extra.",
+	FHOWTO_EARLY_BRAGE_FMT = "¿Un enemigo que asusta o aporrea? Primero %s (%s): durante 10 segundos no te pueden asustar, aporrear ni incapacitar, y los golpes que recibes te dan Ira extra.",
 	FHOWTO_EARLY_BARK_FMT = "¿Recibes golpes de cerca? %s (%s): un 20%% menos de daño físico durante 15 segundos, en cualquier forma.",
 	FHOWTO_EARLY_TRANQ_FMT = "¿Todo el grupo herido, y puedes quedarte quieto? %s (%s): cura a todos los que están cerca de ti durante 10 segundos. Moverte lo detiene.",
 	FHOWTO_EARLY_REBIRTH_FMT = "¿Alguien murió durante el combate? %s (%s) lo trae de vuelta. Necesita una semilla y tiene un tiempo de reutilización de 30 minutos.",
@@ -485,7 +485,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_PURGE_FMT = "¿Un buff mágico sobre un enemigo? %s (%s) se lo quita.",
 	FHOWTO_EARLY_COIL_FMT = "¿Un enemigo encima, y necesitas salud? %s (%s): huye horrorizado durante 3 segundos, y recuperas salud.",
 	-- 3 Dec 2026 (stack d A+B): "When needed" lines
-	FHOWTO_EARLY_DISARM_FMT = "¿Un enemigo fuerte con un arma te pega muy fuerte? %s (%s) le quita el arma durante 10 segundos. No funciona con bestias. Solo en Actitud defensiva.",
+	FHOWTO_EARLY_DISARM_FMT = "¿Un enemigo fuerte con un arma te pega muy fuerte? %s (%s) le quita el arma durante 10 segundos. Solo funciona con un enemigo que lleva un arma (la mayoría de las bestias no la llevan). Solo en Actitud defensiva.",
 	FHOWTO_EARLY_GROUPTAUNT_FMT = "En grupo: ¿muchos enemigos atacan a la vez a tus amigos? %s (%s) hace que todos los enemigos cerca de ti te ataquen durante 6 segundos.",
 	FHOWTO_EARLY_NGRASP_FMT = "¿Un enemigo corre hacia ti para pegarte? %s (%s) lo inmoviliza en el sitio cuando te golpea.",
 	FHOWTO_EARLY_HIBERNATE_FMT = "¿Se une al combate una segunda Bestia o un segundo Dragonante? %s (%s) lo duerme; lucha contra él más tarde. Cualquier daño lo despierta.",
