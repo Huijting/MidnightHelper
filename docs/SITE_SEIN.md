@@ -28,10 +28,44 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 12 dec 2026 — RELEASE 5.19.0 (Forever: raids in de bazengids, threat meter, "Stuck on a quest?", "I have some time"; rust in dungeons; FAQ-tab)
+- Tag + commit:   v5.19.0 / (de release-commit, zie git log "Release 5.19.0")
+- Status:         getagd (upload loopt; "staat op CurseForge" zodra de CF-API beide bestanden toont)
+- Mag op de site: ja zodra "staat op CurseForge" (Rob via Sparring 12-12, letterlijk: "Ik heb een reload gedaan. Ik krijg
+                  geen rode foutmelding, en Wit met helpen gaat normaal open, dus hier komt hij aan, letterlijk go.").
+                  Nieuws: `docs/CURSEFORGE_5.19.0.md` (= `RELEASE_NOTES.md`). Cijferstrook: versie 5.19.0, datum 12 dec 2026.
+                  **FAQ (Sparring):** bij deze release zet de site FAQ-vragen **7, 13 en 19 live** en trekt **7, 10, 11, 14,
+                  16, 20 en 21** gelijk met de addon-antwoorden (Locales/enUS.lua FAQ_A*; _F = Forever-versie).
+                  Herstart nodig (nieuwe bestanden). Pull-lampje: standaard UIT (zie de regel hieronder).
+- Speler ziet:    alles in `docs/CURSEFORGE_5.19.0.md`; de regels hieronder met "getagd (v5.19.0)" zijn er een deel van.
+- Knoplabels:     zie de regels hieronder
+- Commando's:     /mh faq, /mh help, /mh time, /mh stuck, /mh threat, /mh pull, /mh calm
+- Spel:           allebei
+
+## 12 dec 2026 — Rust in dungeons (idee van Samtat)
+- Tag + commit:   v5.19.0 / 70dbfa8
+- Status:         getagd (v5.19.0)
+- Mag op de site: ja zodra "staat op CurseForge"
+- Speler ziet:    in een dungeon, raid, delve of battleground springen het upgrade-venster, het What's new-venster en de
+                  "Open this"-knop niet meer open; ze komen één keer als je buiten bent. De chatregel komt meteen.
+- Knoplabels:     geen nieuwe
+- Commando's:     /mh calm
+- Spel:           allebei
+
+## 12 dec 2026 — Forever: wapenvaardigheden alleen wat bij je richting past
+- Tag + commit:   v5.19.0 / a26564a, 2279fc1
+- Status:         getagd (v5.19.0)
+- Mag op de site: ja zodra "staat op CurseForge"
+- Speler ziet:    "Do this now" noemt alleen de wapenvaardigheden die bij je richting passen; de rest staat in een kleine
+                  grijze regel. Geen prijsgetal meer (niet gemeten).
+- Knoplabels:     FDONOW_WEAP_FIT_ONE_FMT, FDONOW_WEAP_FIT_MANY_FMT, FDONOW_WEAP_OTHER_MANY_FMT
+- Commando's:     /mh weapons
+- Spel:           Forever
+
 ## 12 dec 2026 — Tab "Questions" (FAQ) in de addon
-- Tag + commit:   geen tag (commit: zie git log, "FAQ-tab")
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit). Bij de release: site-vraag 7 bijwerken (`/mh help` bestaat dan), 13 en 19 erbij.
+- Tag + commit:   v5.19.0 / 85a03d7
+- Status:         getagd (v5.19.0)
+- Mag op de site: ja zodra "staat op CurseForge". Site-vraag 7 bijwerken (`/mh help` bestaat nu), 13 en 19 erbij.
 - Speler ziet:    een tab "Questions" (nl "Vragen") met 26 vragen (per spel 23): klik = antwoord klapt open; bovenaan de
                   Discord-link om te kopiëren. Midnight: zijbalk Tools. Forever: tab rechts, na Characters.
                   De addon-antwoorden zijn de bron; deze wijken af van het concept en horen op de site gelijk te worden:
@@ -41,9 +75,9 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 - Spel:           allebei
 
 ## 12 dec 2026 — Checkup blok K: resetknop, Vault-herinnering, aanbevolen-stand
-- Tag + commit:   geen tag (commit: zie git log, "checkup blok K")
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit, niet in het spel getest). FAQ-vragen 13 en 19 mogen er bij de release bij (Sparring weet het).
+- Tag + commit:   v5.19.0 / 64be398
+- Status:         getagd (v5.19.0)
+- Mag op de site: ja zodra "staat op CurseForge". FAQ-vragen 13 en 19 mogen erbij.
 - Speler ziet:    onderaan de instellingen (Midnight: Instellingen-tab; Forever: tandwiel → Quiet helpers) een knop
                   "Reset Midnight Helper" met twee keuzes: alleen instellingen, of ook je gegevens (opnieuw beginnen).
                   Taal, toegankelijkheid en de weg terug voor balken/toetsen blijven altijd. Nieuwe spelers: de Vault-
@@ -54,9 +88,9 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 - Spel:           allebei
 
 ## 11 dec 2026 — Forever: "Ik heb 30 minuten"
-- Tag + commit:   geen tag (commit: zie git log, "Forever I have 30 minutes")
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit, niet in het spel getest)
+- Tag + commit:   v5.19.0 / f71f82d
+- Status:         getagd (v5.19.0)
+- Mag op de site: ja zodra "staat op CurseForge"
 - Speler ziet:    kies 20/30/45/60 minuten; MH kiest quests uit je log die passen, in een handige volgorde, met een
                   Weg-knop per stap, en eindigt bij de dichtstbijzijnde inn (rested XP).
 - Knoplabels:     FTIME_TOOL_NAME, FTIME_MIN_FMT, FTIME_TITLE_FMT
@@ -64,11 +98,12 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 - Spel:           Forever
 
 ## 11 dec 2026 — Forever: pull-stoplicht bij je target
-- Tag + commit:   geen tag (commit: zie git log, "Forever pull light")
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit, niet in het spel getest)
-- Speler ziet:    buiten een gevecht, bij een monster als target, een klein lampje boven het target frame: groen Easy,
-                  oranje Careful, rood Risky; muis erop = waarom (level, elite/rare, vijanden dichtbij, health/mana).
+- Tag + commit:   v5.19.0 / f23bd7d, b4bd4ca, 2277b11
+- Status:         getagd (v5.19.0)
+- Mag op de site: ja zodra "staat op CurseForge". 🔴 Standaard UIT (Rob 12 dec: "standaard uitzetten"); MH vraagt het
+                  één keer in New choices; aanzetten in Quiet helpers.
+- Speler ziet:    (als hij hem aanzet) buiten een gevecht, bij een monster als target, een klein lampje boven je target:
+                  groen Easy, oranje Careful, rood Risky; muis erop = waarom (level, elite/rare, vijanden dichtbij, health/mana).
 - Knoplabels:     FPULL_SW, FPULL_GREEN, FPULL_ORANGE, FPULL_RED
 - Commando's:     /mh pull, /mh pull test, /mh pull on|off
 - Spel:           Forever

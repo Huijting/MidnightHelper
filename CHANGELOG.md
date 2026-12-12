@@ -2,6 +2,27 @@
 
 All notable changes to this project are documented in this file.
 
+## 5.19.0
+
+📌 **2026-12-12, RELEASE (Rob via Sparring 12-12, letterlijk: "Ik heb een reload gedaan. Ik krijg geen rode
+foutmelding, en Wit met helpen gaat normaal open, dus hier komt hij aan, letterlijk go."; gewone release, geen beta).**
+Minor-bump (5.19.0 i.p.v. 5.18.6): veel nieuwe functies. Gather-seed opnieuw gebouwd: 134 plekken op 6 kaarten. Commits
+v5.18.5..HEAD + deze release-commit. In-game: CHANGELOG_5190_1 t/m _8. `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.19.0.md`.
+Nieuwe bestanden (herstart): Faq.lua, ForeverPull.lua, ForeverRaidGuideData.lua, ForeverStuck.lua, ForeverThreat.lua,
+ForeverTime.lua, ForeverWelcomeBack.lua.
+
+- **Rust in dungeons** (70dbfa8): PickupUpgrade, NewChoices, Changelog-boot en Openables via ns.WhenCalm; `/mh calm`.
+- **FAQ-tab "Questions"** (85a03d7), **checkup** blokken S/M/F/K (9ff61b6, 011ed88, a6222ba, faa0f34, 64be398):
+  resetknop, Venstergrootte, `/mh help`, Vault-herinnering standaard popup + minimap, Edit Mode-back-ups kleiner.
+- **Forever raidgids** Onyxia, Barrow Deeps, Hyjal (a9b6e3e, 9f99311, 9da3042); zoekbalk vindt bazen/raids/items (6f2895b).
+- **Forever threat meter** (a2e44f3); **pull-lampje** (f23bd7d, b4bd4ca), standaard UIT + New choices-kaart (2277b11).
+- **Forever "Stuck on a quest?"** (46a2a06, 2fc3ad8, 19bcdf4, bc34502, d112d3d); **"I have some time"** (f71f82d,
+  ef2f571, 4a04699); **welkom terug** (efeef49); **richting uit talenten** (ee6cd61); verzamelroute houdt zijn plek (ab8fab8).
+- **Forever class-controlerondes** na de tuning van 7 dec: Hunter, Rogue, Warrior, Mage, Warlock, Paladin, Shaman
+  (07059b7, 5753346, 1e44b24, 771084a, df3b4c4, 7ea9ff6, b3ebd6a, ede634f). Druid/Priest-ronde NIET in deze release.
+- **Forever wapenvaardigheden** alleen wat bij je richting past, geen ongemeten prijs (a26564a, 2279fc1); aspect-knop
+  "last fighting aspect" + diagnose; mana-drankje op Ctrl-Z (8a6f51e, f414a1e); Nu-pagina ververst (c7a5b78).
+
 ## 5.18.5
 
 📌 **2026-12-10, RELEASE (Rob via Sparring 10-12, letterlijk: "ok release", na zijn /reload-check; eerder "doe er nu

@@ -17,6 +17,12 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 12 dec (Bouwchat 12-12) — de stand
 
+🚀 **RELEASE 5.19.0 (Bouwchat 12-12 (9), 12 dec laat)** — Rob via Sparring, letterlijk: *"Ik heb een reload gedaan. Ik
+   krijg geen rode foutmelding, en Wit met helpen gaat normaal open, dus hier komt hij aan, letterlijk go."* Minor-bump
+   (veel nieuwe functies). Gather-seed 134 plekken / 6 kaarten. Tag v5.19.0 gepusht → packager uploadt beide zips. ⏭️
+   Ochtend: CF-API (`curseforge.com/api/v1/mods/1528577/files`) nakijken of BEIDE bestanden er staan, dan SITE_SEIN
+   "getagd" → "staat op CurseForge" (bovenste 5 regels). Druid/Priest zitten er NIET in.
+
 ⏭️⏭️ **VOOR MORGEN (13 dec) — EERST** (Sparring 12-12: *"De Druid en de Priest gaan naar morgen; Rob is moe."*):
    1. **Druid** (klus 6, aanpak "VOOR DE OPVOLGER (Bouwchat 12-12 (7))" hieronder). Stuk 1 en 2 zijn AL gecontroleerd
       (ronde A+B, mh-research, gestart 12 dec avond vóór het stopbericht): rapporten `docs/forever/DRUID_CONTROLERONDE_

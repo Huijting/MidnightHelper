@@ -4,6 +4,20 @@ local changelogFrame
 
 local CHANGELOG_ENTRIES = {
 	{
+		version = "5.19.0",
+		lines = {
+			-- 12 Dec 2026, release on Rob's "letterlijk go" after his /reload check (via Sparring 12-12).
+			"CHANGELOG_5190_1",
+			"CHANGELOG_5190_2",
+			"CHANGELOG_5190_3",
+			"CHANGELOG_5190_4",
+			"CHANGELOG_5190_5",
+			"CHANGELOG_5190_6",
+			"CHANGELOG_5190_7",
+			"CHANGELOG_5190_8",
+		},
+	},
+	{
 		version = "5.18.5",
 		lines = {
 			-- 10 Dec 2026, release on Rob's "ok release" after his /reload check (via Sparring 10-12).

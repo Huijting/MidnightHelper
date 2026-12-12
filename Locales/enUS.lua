@@ -4329,7 +4329,16 @@ ns._mhLocales.enUS = {
 	CHANGELOG_5170_4 = "Forever: Skill up shows roughly what buying the rest of your ingredients costs.",
 	-- 5.18.1, 6 Dec 2026 (Rob via Sparring 06-12: "go voor 5.18.1"). Player things only.
 	-- 5.18.5, 10 Dec 2026 (Rob via Sparring 10-12: "doe er nu maar in, daarna een release"). Player things only.
-	CHANGELOG_5185_1 = "Forever: when better gear lands in your bags, a window shows it with what you gain. Click the big icon to wear it, or \"Not this one\". Rather have the short notice, or nothing? Choose Window, Notice or Off in the settings (or /mh pickup).",
+	-- 5.19.0, 12 Dec 2026 (Rob via Sparring 12-12: "letterlijk go"). Player things only.
+	CHANGELOG_5190_1 = "Forever raids in the boss guide: Onyxia's Lair, The Barrow Deeps and Hyjal Summit, with the way in, the bosses and loot. What nobody could confirm yet is marked \"Assumption:\". The search bar now finds bosses, raids and the guide's items.",
+	CHANGELOG_5190_2 = "Forever in a group: a threat meter with a bar per group member (it stays away next to ThreatClassic2, Omen or Details TinyThreat). New and off unless you turn it on: a pull light above your target that says easy, careful or risky, and why.",
+	CHANGELOG_5190_3 = "Forever: \"Stuck on a quest?\" shows the goal and place of each quest in your log, its XP, and whether that XP is low. \"I have some time\" (/mh time) picks quests from your log that fit 20 to 60 minutes and ticks them off while you play.",
+	CHANGELOG_5190_4 = "Forever: back after a break of 2+ hours, one chat line says where you were and what is half done. Your direction (tank, damage, healer) now follows your talents, also after a dual spec switch.",
+	CHANGELOG_5190_5 = "Forever: Do this now only lists the weapon skills that fit your direction. All nine classes' texts were checked again after the 7 Dec tuning; many fixes. The best mana potion goes on its key, rejuvenation potions too.",
+	CHANGELOG_5190_6 = "No popups in a dungeon: the upgrade window, the What's new window and the Open this button wait until you are out of the fight and the dungeon. The chat line still comes at once.",
+	CHANGELOG_5190_7 = "New tab \"Questions\" with answers to common questions, in both games (/mh faq). A reset button at the bottom of the settings, and /mh help. Midnight: a Window size slider and clearer settings texts.",
+	CHANGELOG_5190_8 = "Forever: the Now page refreshes by itself, the gather route keeps its spot across a map change, and the Commands page puts a command in your chat box.",
+	CHANGELOG_5185_1 ="Forever: when better gear lands in your bags, a window shows it with what you gain. Click the big icon to wear it, or \"Not this one\". Rather have the short notice, or nothing? Choose Window, Notice or Off in the settings (or /mh pickup).",
 	CHANGELOG_5185_2 = "Forever hunters: Do this now shows your pet: its level, free Training Points, what it can learn now, or where the next rank comes from (pet trainer or taming). With a dead pet, the pet button offers Revive Pet instead of Call Pet.",
 	CHANGELOG_5185_3 = "Forever key block: the best healing potion, mana potion, healthstone and bandage you carry go on their key by themselves; when one runs out, the next best takes its place. A key with an MH macro the game cannot name now says in its tooltip what it does.",
 	CHANGELOG_5185_4 = "Forever class quests: used up your sapta or lost the fight? The card says where to get a new one, with a \"Get a new one\" button. The arrow no longer moves on to an extra by itself.",
