@@ -46,7 +46,647 @@ Split again on this run: 639 lines moved here from the live file (it had 1813).
 
 Split again on this run: 179 lines moved here from the live file (it had 1572).
 
+Split again on this run: 638 lines moved here from the live file (it had 1827).
+
 ---
+
+## ▶▶▶ 9 dec (Bouwchat 09-12) — de stand
+
+LS. 📋 **Forever: met het toetsenblok aan vraagt de lijst na de trainer ook naar de "listed"-spells — GEBOUWD, wacht op
+   test, NIET gereleased** (Rob, Hunter: *"Normaal gesproken krijg ik altijd van: weer dit plaatsen en dit keer niet"*
+   na Eagle Eye, Eyes of the Beast, Scare Beast; via Sparring 09-12 keuze B, Rob letterlijk: *"we gaan voor b"*).
+   GEMETEN oorzaak: alle drie staan in `listed` van ForeverBlock_Hunter.lua:73-75 (Robs keuze 6 nov: zelf plaatsen);
+   de blokvraag MH_KEYBLOCK_NEW gaat alleen over blok-spells (KeyBlock.lua CheckNew/MissingRows) en `ns.ForeverNoBarList`
+   gaf `{}` zodra het blok stond, dus de "You just learned"-lijst (ForeverRanks.lua) zweeg. In Robs Forever-SV stond
+   niets uit (geen keyBlockNewMode, geen listOff). Gebouwd: ForeverDoNow.lua `BlockListedIds()` (ids van de class-
+   `listed`-namen via ns.ForeverSpellIdsFor) en `ns.ForeverNoBarList` geeft met het blok aan alleen die spells (blok-
+   spells blijven bij de blokvraag). ForeverRanks.lua `FreeSlot()` slaat met het blok aan de blokbalken over
+   (ns.KeyBlockBars; zelfde balknummers als KeyBlock BAR_FRAMES): "Op mijn balk" zet nooit iets op een lege bloktoets.
+   De Doe-dit-nu-regel "nieuw, niet op een balk" blijft stil met het blok (niet gevraagd). Test: scratch listed_test
+   (echte ForeverDoNow/ForeverSpellIds/ForeverBlock_Hunter) 7/7, waaronder blok uit = alle 3, blok aan = alleen Eagle Eye
+   + Eyes of the Beast, Never onthoudt; de eerste run vond een eigen fout (`UnitClass and UnitClass()` geeft één
+   waarde), gerepareerd. NIET getest: FreeSlot met het blok (AFGELEID) en het spel.
+
+QV. 🏹 **Forever Hunter: quiver-bonus alleen met boog/kruisboog — GEBOUWD, wacht op test, NIET gereleased** (Rob, Hunter
+   "Ima Hunterdude", bij de Medium Quiver: *"waar gebruik ik dat ?"*; via Sparring 09-12, Rob letterlijk: *"ja stuur maar
+   door"*). GEMETEN door twee helpers van Sparring (Forever DB2 1.60.1.71346): Medium Quiver 11362 InventoryType 18,
+   BagFamily 1; equip-spell 29418 subclass-mask 262148 = Bow + Crossbow; ammo pouch-spell 14824 mask 8 = Gun. Wapen-
+   namen zelf GEMETEN (gamedata ItemSubClass ClassID=2, 1.60.1.71346): deDE Bogen/Armbrust/Schusswaffe, frFR Arc/
+   Arbalète/Arme à feu, esES Arco/Ballesta/Arma de fuego, ptBR Arco/Besta/Arma de fogo, ruRU Лук/Арбалет/Огнестрельное,
+   itIT Engels. Gebouwd: FWADV_HUN_4 (enUS, nlNL, ruRU.lua, Translations2026 de/fr/es/pt) "…10 percent faster, but only
+   with the right weapon: a quiver with a bow or crossbow, an ammo pouch with a gun."; FWIW_REAGENTS_B (enUS, nlNL,
+   ForeverClassQuests de/es/esMX/fr/pt/ru) dezelfde regel tussen haakjes. itIT-FWADV_HUN_4 (oudere, kortere tekst) NIET
+   aangeraakt: Forever heeft geen itIT-client (DB2 geeft Engels). Vertalingen van ons. Test: luac OK, check_drift geen
+   nieuwe drift, lint (zie commit). NIET getest: het spel.
+
+WR. 🛠️ **Forever Craftsman's Writ-tekst bijgewerkt na Blizzards hotfix van 8 dec — wacht op test, NIET gereleased**
+   (Sparring 09-12: *"ja, begin met punt 2"*; geen letterlijke Rob-ja, valt onder zijn vaste "ga door" voor bevestigde
+   fouten; aanleiding CONTENT_WATCH [2026-12-09] + REGIE.md). GEMETEN door mh-research-a (Blizzard "WoW: Forever Hotfixes -
+   December 8, 2026", artikel 24315281, Professions; zelfde tekst bij Wowhead news 384153, Output Lag e.a.): writs zijn
+   nu eenmalige quests (waren daily); Journeyman 175 / Expert 225 / Artisan 300 reputatie (was 75/125/200); Expert eist
+   level 20, Artisan 35 (Wowhead Forever item-tooltips 264060/264100 "Requires Level 20", 264150 "Requires Level 35";
+   Journeyman 264011 "Requires Level 10", onveranderd). Gebouwd: `ForeverWrits.lua` `REP = { 175, 225, 300 }` + kop-
+   commentaar; `/mh writs` zegt "already done (one-time)" i.p.v. "today". Teksten in enUS, nlNL, deDE, esES, esMX
+   (alleen FWRIT_WHAT), frFR, ptBR, ruRU (de/es/fr/pt/ru door ons vertaald): FWRIT_WHAT "only once" i.p.v. "once a
+   day"; FWRIT_DONE_TODAY "You already did this writ: each writ can be done only once."; FWRIT_REWARD_FMT bron
+   "(Wowhead)" → "(Blizzard)". Geen eigen levelregel: het spel toont "Requires Level" al in de item-tooltip (AFGELEID uit
+   de Wowhead-tooltip, niet in de client gezien). NIET gemeten: welke factie de reputatie krijgt en of de Coin Pouch nog
+   een beloning is (staat niet in de hotfix; ongewijzigd gelaten). Niet gebouwd: de twee nieuwe eenmalige quests
+   "You're Hired!" en "Special Deliveries" (geen quest-id's bekend). Test: luac 440 bestanden OK, lint 0 HARD,
+   check_drift geen FWRIT-drift. NIET getest: het spel; `lua5.1 tools/locale_probe.lua` niet gedraaid (geen voordeur-tool).
+
+## ▶▶▶ 8 dec (Bouwchat 08-12) — de stand
+
+TT. 🏷️ **Tooltip van een MH-macro die de game niet kan benoemen — GEBOUWD, wacht op test, NIET gereleased** (Rob:
+   *"waarom heet dit nog mh ctrl-3 ??"*, op zijn HUNTER; Sparring 08-12 corrigeerde eerst "Shaman" → Hunter, dus
+   `/petstay` op Ctrl-3 klopt en er is NIETS opgeruimd; een opruim-poging is teruggedraaid vóór de commit).
+   ForeverBlock.lua onderaan: `hooksecurefunc(GameTooltip, "SetAction")` → `ActionHint(slot)`: alleen voor een macro
+   "MH <KEY>" (ook "MH <KEY> <tag>") waar GetMacroSpell/GetMacroItem niets geven. `KeyHint(key)`: pet-commando →
+   "MH: Begleiter: Bleiben" in clientwoorden (PET + PET_ACTION_WAIT/FOLLOW/ATTACK, GEMETEN GlobalStrings deDE 71309;
+   Engelse label als reserve); spell niet geleerd → "MH: Call of the Spirits — you learn it at level 40 …" (level uit
+   FOREVER_TRAINER_SPELLS; GEMETEN SpellLevels 71309: 66844 = 40); geleerd maar niets op te lossen → "MH: this key
+   casts …". 4 teksten FBLOCK_TIP_* in 7 talen. Test: scratch fb_test 11/11 (echte ForeverBlock*.lua: Shaman Ctrl-3
+   level 40, controle met spell = geen regel, niet-MH-macro = niets, Hunter + Warlock Attack/Follow/Stay, deDE-woorden,
+   account-macro met tag). ✅ Pet-regel GEZIEN op Robs screenshot 8 dec (Hunter Ctrl-3 "MH: Pet: Stay"); open: de regel
+   "spell nog niet geleerd" (Shaman Ctrl-3).
+
+FX. 🐞 **Fout gerepareerd: de pijl sprong na een keten vanzelf naar een extra — wacht op test, NIET gereleased** (Rob,
+   Shaman 20, net 96 ingeleverd: *"in één keer krijg ik Route Burnout Remains"*; via Sparring 08-12). GEMETEN oorzaak:
+   `FollowStep` (ForeverClassQuests.lua) koos na het einde van de keten met `NowPick(true)`, dus mét aangezette extra's.
+   Op zijn Shaman (GUID Player-6944-011B5537, Enhancement) staan in de Forever-SV `fcqExtrasChar` sleepingbag, knapsack
+   en firstmount AAN (ooit "Help me with this"). Dat botste met Robs keuze van 6 dec (een extra pakt nooit vanzelf de
+   pijl). Reparatie: FollowStep kiest vanzelf alleen class-ketens (`NowPick()`); een extra die je zelf koos via "Show the
+   way" krijgt nu `follow.chain` (zoals "Help me with this" al deed) en wordt dus wél verder gevolgd. Hele soort: de
+   andere plekken die de pijl zetten zijn klikken (Go, ForeverExtraStart, de rij in het overzicht). Diagnose:
+   `/mh classquest` regel "extras here: <key> ON/off (reden) … The arrow moves on by itself to class chains only".
+   Test: scratch lost_test 30/30; tegenproef met de oude `NowPick(true)` gaf precies Robs regel ("moved on to
+   sleepingbag:79007:get:1413,46.36,73.9", pijl op Burned-Out Remains). fcq_check 0 fouten.
+
+LO. 🧪 **"Kwijt of mislukt? Haal een nieuwe" op het class-quest-kaartje — GEBOUWD, wacht op test, NIET gereleased**
+   (Rob via Sparring 08-12: *"… dat ze weten dat ze gewoon terug moeten om een nieuw flesje te halen."*). Nieuw veld
+   `lost = { q, name, from[, obj] }` op een quest-stap (ForeverClassQuests.lua); StepRaw geeft het mee op de "do"-stap,
+   het kaartje toont `FCQ_LOST_FMT` (oranje, onder SalveLine): NPC (NpcName), zone, questtitel van de client (QuestTitle)
+   of de Engelse naam. 7 talen (geen itIT: Forever-only). `ns.ForeverCQCardData` nieuw voor de scratch-test.
+   Hele soort, GEMETEN: Polestar `ClassRewards.lua` quests-tabel (quest → keten) min alles wat MH kent → 25 kandidaten
+   in ketens die MH volgt; questteksten in Spoken QuestText, gever/inleveraar in Polestar_QuestDB Quests.lua:
+   972 Water Sapta (Islen, stap 63) · 94616 Water Sapta (Norric, 94502) · 94472 Earth Sapta (Teo, 94374) · 94473 Fire
+   Sapta (Braldir, 94467) · 1790 / 1789 The Symbol of Life (Duthorian 1786 / Tiza 1783; tekst: "return to me and I will
+   give you another Symbol of Life") · 7666 Again Into the Great Ossuary (Grayson, 7647, alleen bij het Scryer-doel).
+   ✅ Ook gebouwd (Sparring 08-12: "alleen als je het in de quest-tekst kunt meten"; GEMETEN Spoken 1103: "Tiev can help
+   you plenty if you be needin' to see the pure water spirit again. Bring me a water sapta from Islen"): stap 100
+   (inleveren bij de geest) krijgt `lost.help` + `lost.turn` → `FCQ_LOST_HELP_FMT` "Can't see the spirit any more? Tiev
+   Mordune (Silverpine) … quest Call of Water. First get what he asks for from Islen (quest Water Sapta)". Tiev 7007 in
+   S (plek Polestar Npcs.lua; Wowhead geeft geen spawn) en NPC_NAMES (GEMETEN gamedata per taal: ptBR "Tiev Borduno",
+   ruRU "Тьев Мордун", rest Engels). Een inleverstap toont `lost` alleen met `turn`. Niet bij 96 (inleveren bij Islen).
+   Horde earth/fire-sapta: geen vervang-quest gevonden.
+   ✅ **Knop "Nieuwe halen" + omweg** (Rob via Sparring 08-12: *"ik heb ook een stap nodig waarmee ik weer terug kan. Dus
+   die optie moet erin zitten. Ik zal echt niet de enige zijn die doodgaat."*). ForeverClassQuests.lua blok "Get a new
+   one" vóór StepRaw: `LostStep(e)` (in StepRaw na PreStep, alleen bij open doel of `lost.turn`): vervang-quest in log →
+   "turn" bij `lost.to or lost.from` en het gedrukt-merk weg; gedrukt (`ns.db.fcqLost[guid][stap]`) → "get" bij de
+   gever; `lost.help` (Tiev) eerst help.item via help.q. `LostButton(s)` → `d.lostBtn` → knop `f.lostBtn` links onder
+   (FCQ_LOST_BTN / FCQ_LOST_BACK_BTN, 7 talen); weg als `lost.item` in je tas zit (GEMETEN ItemSparse 71309: 6637 Water
+   Sapta, 6635 Earth Sapta, 6866 Symbol of Life, 18746 Divination Scryer; 94502 en 94467 zonder item: daar altijd).
+   Klik = `ns.ForeverCQLostToggle` → kaartje ververst + `ns.ForeverClassQuestGo()` (dezelfde pijl-deur, dus eigenaar en
+   label volgens de route-regels); FollowStep schuift daarna mee. Diagnose: `/mh classquest` regel "get a new one: …;
+   pressed for: …". Test: scratch lost_test 23/23, fcq_check 0 fouten. NIET getest: het venster zelf (knopbreedte,
+   plek) en het spel.
+   Andere kandidaten (Warlock Orb of Orahil, Rogue Touch of Zanzil, Warrior Essence of the Exile …) zijn geen vervanging.
+   Test: scratch lost_test 11/11 (63 Engels + clientnaam, controle zonder regel, 94502, 94374, 94467, 1786, 1783, 100
+   Tiev + ptBR-naam, controle: inleverstap van 63 zonder regel);
+   fcq_check 0 fouten. NIET getest: het 7647-filter.
+
+R4. 🚀 **RELEASE 5.18.4 — getagd door Bouwchat 08-12** (Rob via Sparring 08-12, letterlijk: *"Go voor 5.18.4."*). Bevat
+   v5.18.3..HEAD: toetsenblok na Blizzards terugzet (KB), eigen foutenlog + /mh report (EL), Forever "Quest N of M" (SN),
+   gather-seed 120 plekken. `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.18.4.md` (cmp gelijk). Eerste release door het slot
+   (RS). Release-commit 80a4d90; run 48149000328 groen (slot + vaste SHA 01e8631 GEMETEN in het log). ✅ **Staat op
+   CurseForge** (GEMETEN, CF-API 8 dec): 10144743 MidnightHelper-v5.18.4.zip (12.0.7-12.1.7) en 10144780
+   MidnightHelper-v5.18.4-forever.zip (1.60.1), beide status 4, release.
+
+EL. 🧾 **Eigen foutenlog (klus 4)** (zelfde zin van Rob als RS hieronder). ✅ GETEST door Rob 8 dec in Forever na een
+   herstart (via Sparring 08-12: *"tot nu toe blijkt het helemaal goed te gaan"*; zijn /mh report toonde de testfout
+   ErrorLog.lua:230 en 56 andere addons). NIET gereleased; Sparring vroeg Rob om een go voor 5.18.4. Nieuw `Modules/ErrorLog.lua`, als eerste van
+   onze bestanden in BEIDE toc's. Bewaart de laatste 20 fouten waarvan tekst of stack "MidnightHelper" noemt in
+   `MidnightHelperDB.errorLog` {msg, where = bestand:regel, stack, ver, first, last, count}; vóór ADDON_LOADED in een
+   wachtrij, bij PLAYER_LOGIN in de db. Drie ingangen, de eerste die bestaat wint (GEMETEN in BugGrabber v12.1.3):
+   (1) BugGrabber: EventRegistry "BugGrabber.BugGrabbed" + `BugGrabber:GetErrorByID` (BugGrabber zet zelf
+   seterrorhandler op een no-op, r. 924); (2) zonder BugGrabber met C_ScriptErrors: eigen SCRIPT_ERROR-luisteraar;
+   (3) anders seterrorhandler-wrapper die de vorige handler ALTIJD aanroept en alleen op de melding beslist. Alles in
+   pcall, secrets worden weggegooid. `/mh errors [test|clear]` (Core.lua) toont lijst + ingang; "test" gooit via
+   C_Timer een echte fout in ErrorLog.lua. `/mh report` (SupportReport.lua): laatste 3 MH-fouten + "Other addons (n):
+   naam versie, …". 4 teksten in 8 talen (de/fr/es/pt/it/ru door ons vertaald). Test: scratch el_test 18/18.
+   NIET getest: of 12.1.7/Forever C_ScriptErrors hebben (ingang 2) en of SCRIPT_ERROR ook vuurt met scriptErrors uit.
+
+RS. 🔒 **Slot vóór de release (klus 3)** (Rob via Sparring 08-12, letterlijk: *"Ik volg jouw advies over het verbeteren
+   van ons systeem dus begin nou met uitvoeren."*). `.github/workflows/release.yml`: vóór de packager nu Gate 1 = lint
+   (0 HARD) en Gate 2+3 = tag (zonder `v` en `-forever`) gelijk aan `## Version` in MidnightHelper.toc én
+   MidnightHelper_Camelot.toc, en RELEASE_NOTES.md byte-gelijk (`cmp`) aan docs/CURSEFORGE_<ver>.md. Faalt er één, dan
+   stopt de run vóór CurseForge/Wago/GitHub. Packager vast op `01e8631a…3812 # v2.7.0` (GEMETEN: run 47905832212 van
+   5.18.3 laadde @v2 als die SHA; `git ls-remote --tags`: v2^{} = v2.7.0^{}). Nieuw: `workflow_dispatch` met invoer
+   `tag` draait ALLEEN het slot (alle packager-stappen eisen `github.event_name == 'push'`). Commit f35b79c. GEMETEN op
+   GitHub: run 48087381533 (tag=v5.18.3) groen, packager-stappen overgeslagen; run 48087389110 (tag=v9.9.9) rood in
+   Gate 2+3 met 3 fouten (beide toc's 5.18.3, docs/CURSEFORGE_9.9.9.md bestaat niet). NIET getest: een rode lint in CI
+   (AFGELEID: lint_addon.py geeft exit 1 bij HARD), het "tekst wijkt af"-pad met een bestaand bestand, de `-forever`-tag
+   en een echte tag-push met de vaste SHA (dat is pas de volgende release).
+
+KB. 🔴 **Blizzard zet op 9 dec (EU 10 dec) toetsen, macro's, CVars en Edit Mode terug** (regie 8 dec, API_WATCH.md
+   [2026-12-08]). ✅ **Optie B GEBOUWD** (Rob via Sparring 08-12, letterlijk: *"B"*) en ✅ GETEST door Rob 8 dec (*"Ja, de
+   blokken-checktest is helemaal gelukt."*); open: de testregel "na de echte terugzet (10 dec)". NIET gereleased. KeyBlock.lua (blok onder "8 Dec 2026", vóór
+   `ns.KeyBlockUndo`): `KeyMap`/`LostKeys` (welke door MH gezette bloktoetsen iets anders doen), `CheckKeys` bij login
+   (na `CheckLayoutAtLogin`, alleen als de indeling klopt) → StaticPopup `MH_KEYBLOCK_KEYS_LOST`; Ja = `RestoreLostKeys`
+   (alleen die toetsen + AutoPush 0), Nu niet = `db.keyBlockKeysDeclined[MyKey()]` = die sleutelset. `/mh block check
+   [test]` (Core.lua) print beslissing + reden, `db.keyBlockKeyCheck`; "test" haalt echt één bloktoets weg (zelfde deur).
+   Undo: alleen terug als de toets nog doet wat MH zette; nieuw veld `set` in snap.binds (Place, Update) en in
+   `db.bindSnapshot` (ApplyLayout apply/clean, BarEightKeys). Oude rijen zonder `set`: KeyBlock = blokcommando / "" /
+   blokbalk-prefix; ApplyLayout = leeg of ACTIONBUTTON/MULTIACTIONBAR. AutoPush alleen terug als hij nog "0" is.
+   5 nieuwe teksten in 8 talen (enUS, nlNL, ruRU + de/fr/es/pt/it in Translations2026, door ons vertaald; spelwoord
+   KEY_BINDINGS GEMETEN per client in GlobalStrings 12.1.7.71319). Test: scratch kb_test (echte KeyBlock.lua +
+   ApplyLayout.lua, 20 controles, 0 fouten). Oorspronkelijke meting:
+   GEMETEN: (1) stil fout: KeyBlock denkt "blok staat" (snapshot in SV), maar de login-controle (KeyBlock.lua
+   `CheckLayoutAtLogin`) vergelijkt alleen de indeling, niet of de toetsen er nog op staan (`BlockKeysLive` bestaat al);
+   (2) blind terugzetten bij undo: KeyBlock.lua `ns.KeyBlockUndo` (binds + AutoPush-CVar) en ApplyLayout.lua `undo`
+   (`db.bindSnapshot`, ook van BarEightKeys); (3) veilig: ForeverMacros `UndoFreedKeys` (alleen lege toets),
+   ForeverKeyExtras (alleen als nog van MH), macro's overal op naam. Advies B: login-venster "Blizzard zette je toetsen
+   terug; bloktoetsen terugzetten?" + undo alleen als de toets nog van MH is. Werkt ook als het ná 9 dec uitkomt.
+   Omweg nu al: `/mh block undo`, dan opnieuw plaatsen.
+
+## ▶▶▶ 7 dec (Bouwchat 07-12 (2)) — de stand
+
+R3. 🚀 **RELEASE 5.18.3 — getagd door Bouwchat 07-12 (3)** (Rob via Sparring 07-12, letterlijk: *"Go voor 5.18.3.
+   Vermeld ook duidelijk bij de changelog dat we nu een tabblad Extra's hebben voor de extra dingen die we zoveel mogelijk
+   gaan vullen in de komende tijd. Zoiets."*). Bevat alles v5.18.2..HEAD (Extras-tab, rust bij level-up, class-quest-
+   kaartje, Shaman shocks, gear-tip enchant, fixes). class_check 0 FOUT (Forever build 1.60.1.71309), gather-seed 119
+   plekken. ✅ **Staat op CurseForge** (GEMETEN, CF-API 7 dec): 10120359 MidnightHelper-v5.18.3.zip (12.0.7-12.1.7),
+   10120399 MidnightHelper-v5.18.3-forever.zip (1.60.1), beide status 4, release; run 47905832212 groen.
+
+SN. 🔢 **"Quest N of M" op het gewone class-quest-kaartje — ✅ GETEST door Rob 8 dec (via Sparring 08-12: *"1 en 2
+   gecontroleerd en goed gekeurd"*; open: de regels "extra onveranderd" en "geen getal bij Dreadsteed/Charger"), NIET in
+   5.18.3, geen go voor een release** (Rob via Sparring 07-12, letterlijk: *"Kunnen wij ook aangeven in ons schermpje hoeveel stappen het zijn"*
+   … *"Ja, doe alleen maar de stappen, en de tijd doen we niet."*). ForeverClassQuests.lua: `StepLineOf(c)` = plek
+   van `Current(c)` in `c.quests` / aantal (een alt-quest = dezelfde stap). Weggelaten bij een keten van 1 quest en bij
+   `strict`-ketens (takken naast elkaar: Dreadsteed, Charger). CQWUpdate zet hem vóór "SHAMAN · LEVEL 20"; extra's
+   gebruiken dezelfde hulp (de oude vergelijking `e.alt == s.q` raakte nooit: alt is een lijst). fcq_check 0 fouten.
+   ✅ itIT zonder `FCQ_CARD_STEP_FMT` is GOED, geen fout (Bouwchat 08-12, 8 dec, GEMETEN): Forever-itIT GlobalStrings
+   (1.60.1.71309) zijn Engels (QUESTS_LABEL "Quests", QUEST_LOG "Quest Log"; controle frFR = "Quêtes"), dus de client
+   toont "Quest". Live itIT zegt "Missioni", maar het kaartje is Forever-only. Zelfde vaste keuze als de andere
+   Forever-blokken in Translations2026.lua ("No itIT: Forever has no Italian client"). Niets aan veranderd.
+
+GT. 🦺 **GETEST door Rob 7 dec (via Sparring 07-12: *"Volgens mij gaat alles goed zo, toch?"*) — Forever draag-advies
+   zwijgt bij een upgrade** (Rob via Sparring 07-12, letterlijk: *"ja doe maar"*). Na de test (GEMETEN op Robs nlNL-
+   screenshot): de naam stond dubbel, "Armor +8, Stamina +1 (+8 Armor, +1 Stamina)", en onze naam is niet die van de
+   client ("Stamina +1 and Armor +8"). Gerepareerd: `EnchantCost` geeft nu alleen de stats; de naam alleen voor een
+   enchant zonder weegbare stats. Daarna de hele soort (Sparring 07-12, onder Robs ja): `ns.ForeverEnchantName`
+   (ForeverEnchantCheck.lua) geeft nu zelf de stats in clientwoorden, de spellnaam alleen zonder stats; zo volgen de
+   groene upgrade-regel (LoseText), de oppak-melding, Doe dit nu, de grijze regel én het enchant-overzicht (row.name)
+   dezelfde deur. Gegrept: dit waren de enige plekken waar FOREVER_ENCH_BY_ID als naam naar de speler gaat. Wacht op
+   twee testregels (TESTLIJST "Nieuw (na de test)" en "Nieuw: overal dezelfde woorden"). Belt/Bracers (b) dicht:
+   why "score -1.52 = main stats -1.5 + minor [...]; stamina +0, armor -1" leest logisch. Uitkomst B (GEMETEN in een Lua-test met Robs getallen, scratch gt_test,
+   score -0.2 exact terug): "main -0.2" was de HELE score (main stats + `minor` Stamina 0,3 / Armor 0,02 / Agility 0,2
+   per punt). Nieuw 71 armor = 1,42; gedragen 58 + 8 (kit) armor = 1,32 plus 1 Stamina = 0,3 → -0,2. Spirit telt niet
+   voor Enhancement. "stamina +0" was een fout in het why-regeltje: Stamina is `minor`, dus de tie-kolom is altijd 0.
+   Het OORDEEL klopt (netto +5 armor, -1 Stamina, +2 Spirit = bijna gelijk); Pawn/Polestar rekenen de kit AFGELEID niet
+   mee. Gebouwd A: `EnchantCost` (ForeverQuestHint.lua, na IsBetter): hetzelfde IsBetter-oordeel op het gedragen stuk
+   ZONDER de enchant(s) die je kwijtraakt; zegt dat "beter", dan 9e return van `ns.ForeverGearTipText` = grijze
+   tooltipregel `FGEAR_ENCH_COST_FMT` (8 talen: enUS/nl/ru + de/fr/es/pt/it in Translations2026, door ons vertaald) met
+   naam (`ns.ForeverEnchantName`) + stats ("+8 Armor, +1 Stamina", client-woorden). Gaat vóór de gele sidegrade-regel.
+   `/mh wear why` toont nu "score … = main stats … + minor [..]; stamina <echt>, … without that enchant it WOULD be
+   better: …". Doe dit nu/Wear it lezen alleen de 1e return: blijven stil (zelfde deur). Belt/Bracers "-1.52": niet te
+   meten zonder hun links; Rob stuurt de nieuwe why-regels (TESTLIJST). Testregel in TESTLIJST "7 dec (gear-tip enchant)".
+   Oude tekst van het punt: Aanleiding: Rob,
+   Ima Shammydude, Shaman 19 Enhancement, Forever. In zijn tas Grizzly Jerkin of Spirit (71 armor, +4 Spirit, BoE); hij
+   draagt Burnt Leather Vest (58 armor, +2 Spirit, enchant "Stamina +1 and Armor +8"). Pawn en Polestar: +38% tot +88%.
+   MH zwijgt. Rob: *"waarom geen advies voor deze ??"* `/mh wear why`: "[Grizzly Jerkin of Spirit] (INVTYPE_CHEST, bag 0
+   slot 20): not better (main -0.2, stamina +0, armor +5, dps n/a, spell damage +0 x 0; enchant(s) you would lose: 15)".
+   Ook Patched Leather Belt / Canvas Bracers met "main -1.52".
+   A. Bouwen: als MH een draagbaar stuk "net niet beter" vindt, vooral door een enchant die je kwijtraakt, een grijze
+      MH-regel in de tooltip met de reden, bv. "MH: not better: you would lose your enchant (+8 Armor, +1 Stamina)" — de
+      enchant zoals de client hem noemt. 7 talen. Zelfde deur als `ns.ForeverGearTipText` (ForeverQuestHint.lua:1192),
+      zodat tooltip, Doe dit nu en `/mh wear why` het eens zijn. Geen regel bij duidelijk slechtere spullen (geen ruis).
+   B. Uitzoeken + fixen als het fout is: waar komt "main -0.2" vandaan als geen van beide Str/Agi heeft (telt Spirit
+      negatief? `Score` in ForeverQuestHint.lua:338)? Waarom "stamina +0" terwijl de enchant +1 Stamina geeft (en "armor
+      +5": 71 − 58 − 8 = 5, dus de enchant-armor telt wél)? Meet met echte itemdata (gamedata item-tooltips; id's uit de
+      links in Robs chat-dump/SavedVariables), per punt GEMETEN of AFGELEID.
+   Testregel in TESTLIJST, lint 0 HARD, commit-hash naar Sparring 07-12. Geen release zonder Robs letterlijke go.
+   Werk: eerst `docs/OCHTENDRONDE`-achtig ophalen (git status, pull --rebase), dan ForeverQuestHint.lua lezen rond 338 en
+   1192 en ForeverWear.lua (`/mh wear why`).
+
+🔴 **WERKREGEL (Sparring 07-12, op Robs vraag *"Zijn alle vragen eerst goed onderzocht in de addons en online?"*): bij elk
+"niet te meten" eerst ALLE lokale addons van `_forever_` grepen** — Spoken (`SpokenQuests*\generated\*_lookups.lua`,
+`text_table.lua`: gever/inleveraar/questtekst), Polestar (`Polestar_QuestDB\Quests.lua` + `Npcs.lua`, `Polestar_Codex`:
+alleen vergelijken, GPL), Zygor (`Guides-Forever`, `Data-Forever\QuestDBData.lua`, `Chains.lua`), QuestieDB. Pas daarna
+"NIET GEMETEN" zeggen. Snel: een scratch-script dat `os.walk` over `_forever_\Interface\AddOns` doet en per id een stukje
+context print (zo vond ik op 7 dec in één run: Tauren-gever, 97446, de exclusieve mount-groep, Sebastians tweede bron).
+
+ET. 🗂️ **Extras eigen tab + kaartje van een extra — ✅ GOEDGEKEURD door Rob 7 dec** (via Sparring 07-12: *"Ook heb ik de
+   extra's bekeken, en dat is goedgekeurd"*) (Rob via
+   Sparring 07-12, letterlijk: *"Ja, de [Extras] krijgt een eigen tabblad, en ik volg jouw advies waar je hem neerzet"*; en
+   *"bovenaan grooter gewoon staan dat dit dus voor de cozy bag is"*). ForeverOverview.lua: TABS Now · Your class ·
+   **Extras** · Find …; weg uit GROUPS.class; TAB_SLOTS 7 → 8 (layout D: 96 + 8×46 + 4×30 = 584 van 600 px, AFGELEID uit
+   de constanten, niet in het spel gezien). Optie C (tip in Doe dit nu), B en D bewust NIET (Rob 6 dec: Doe dit nu voelt
+   dan "verplicht"). Kaartje (ForeverClassQuests.lua CardData/CQWUpdate): voor `c.optIn` → head = "Quest N of M ·
+   <questnaam>", title = beloning (ChainName), icoon = `C_Item.GetItemIconByID(nameItem)` of `c.icon` (mount:
+   Ability_Mount_RidingHorse, ook gebruikt in ForeverKeyExtras.lua); de note houdt alleen "open a flight map". Gewone
+   kaartjes: class-icoon terug via `f.classIcon`. Tests fcqextras/fcqsbB/fcqquiet 0 fouten.
+   Checker-uitzoekwerk (Sparring vroeg): de 7 zachte C6-FOUT (Rogue 12x4 lvl 27 met Priest-macro's) kwamen NIET terug:
+   `run class_check --keep` op dezelfde bestanden = 0 FOUT (GEMETEN). Oorzaak AFGELEID: twee lint-runs tegelijk (de
+   stop-hook van Sparring en mijn eigen) schrijven hetzelfde `class_check_dump.txt` in de gamedata-cache; de M-regels
+   (macro's) hangen aan het laatst geschreven scherm, dus een gemengd bestand plakt Priest-macro's aan een Rogue-scherm.
+   Fix-idee (niet gebouwd): een dumpnaam per run (pid) in class_check.py.
+
+RT. 🧪 **Robs test 7 dec (Shaman 19, Crossroads, nlNL) — 3 zinnen gerepareerd, wacht op test** (Sparring 07-12; bugs
+   onder Robs eerdere ja). Afgevinkt in TESTLIJST: shaman-rij + 2 regels, class-quest-kaartje en slaapzak komen niet
+   vanzelf; Midnight-herstart zonder fouten. Gerepareerd: (1) `ns.ArrowAtStepText` (NativeArrow.lua): `linkKind ==
+   "flight"` → nieuw `ARROW_AT_FLIGHT_FMT` ("fly to %s … where you land") i.p.v. "go through". (2) `FTRAVEL_IN_FMT` enUS
+   "%s, from %s" (nl "vanuit", es "desde", pt "saindo de", ru "отправление:"; de "ab"/fr "depuis" bleven) + vertrek-haven
+   bij naam: step `fromName` = link.aName/bName; N1 kreeg `FTRAVEL_RATCHET`/`FTRAVEL_BOOTYBAY` (AreaTable 392/35, GEMETEN
+   per taal; ⚠️ gamedata `--locale` wil de VOLLEDIGE code, `frFR`; `fr`/`de` geven stil Engels). (3) Plek met `pickup =
+   true` (Knapsack-rol) → `FCQ_CARD_PICKUP_FMT`/`FCQ_PICKUP_FMT`. Slaapzak heeft dit patroon niet (daar geeft een object
+   de quest). Open (Rob kiest): Extras beter vindbaar — opties in het bericht aan Sparring.
+
+XT. 🐂 **Tauren-mount + twijfels — GEBOUWD door Bouwchat 07-12 (2), wacht op test** (Sparring 07-12, onder Robs
+   "Alles bouwen"). GEMETEN in lokale addons: 97204 Kar 3690 → Harb Clawhoof 3685 (Polestar Quests.lua ender 3685); 96982
+   Harb → Harb (Spoken questlog_npc_lookups + quest_id_lookups "Harb Clawhoof" = 96982; Polestar hetzelfde), doelen Grey
+   267226 /1, Brown 267227 /2, White 267216 /3 (Polestar + WH-volgorde). 97446 = dezelfde kodo-quest bij Tylana Clawhoof
+   269152, Stonetalon 46.0, 59.9 (Spoken + Polestar). Alle "Your First …"-quests (13 id's) zijn één exclusieve groep
+   (Polestar): nieuw `c.doneAny` in Step → één ervan af = mount klaar (ook 97171/98166/99326, de andere Human-paarden).
+   `MOUNT_NOT_SHOWN` is nu leeg (mechaniek blijft). Twijfels: (a) Sebastian: Polestar Npcs 55.3, 95.5 = Zephras → pijl
+   verplaatst van 59.2, 99.6 naar 55.3, 95.5 (twee tegen één, Icy Veins + één reactie). (b) Red Bag als beloning: NIET
+   lokaal te bewijzen; Polestar heeft geen beloning voor 84146, de questtekst (Spoken) zegt alleen dat je de tas op de tafel
+   vindt; WH News en Icy Veins zeggen Red Bag 226697 (NIET 10959, dat is de Demon Hide Sack). Open → Rob in het spel.
+   (c) Rijprijs: Spoken-questtekst zegt alleen "for a fee"; Zygor discountgold(…,1000000) = 100g; gidsen 100/90g. In-game
+   prijs open → Rob. Alles staat in `/mh classquest` (NOT SURE). Checks: fcqextras 0 fouten (incl. Tauren, 97446, 97171),
+   fcq_check 0 fouten.
+
+XB. 🎒 **Forever Extras: drie tassen + gratis eerste mount — GEBOUWD door Bouwchat 07-12 (2), wacht op test** (Rob via
+   Sparring 07-12, letterlijk: *"Alles bouwen"*). `ForeverClassQuests.lua`, na de slaapzak: `BothFactions(make)` zet een
+   keten voor beide facties in CHAINS.ALL. Keys `knapsack` (11324; 624 → 626, start item 4056 uit object 2554 op de STV-
+   schepen, `e.item`), `hyjalsatchel` (260307 + Clasp 260308; 93197 → 93406 met objs idx 1 → 93269), `redbag` (226697;
+   84135 → 84146), `firstmount` (per ras via `races`, 8 rassen incl. Skyborne beide facties; leer-quest objs idx 1 bij de
+   trainer, inleveren bij de mount-verkoper; mount-quest 3-4 "look"-doelen). Tauren eerst weg, ✅ later toegevoegd (XT). Nieuw in de motor: `c.bodyArgs(c, H)` voor eigen Extras-teksten, `c.unsure` (lijst "NOT SURE" in
+   /mh classquest, ook de slaapzak-regel nu zo), `cardPrefer` (kaartje volgt de extra van "Help me with this"; Show the way
+   in Do this now zet het terug; te zien in de kaartregel van /mh classquest). NPC/OBJ-namen per taal: 25 nieuwe regels
+   (WH-tooltips). Zoekwoorden: EXTRA_WORDS in ForeverOverview.lua. Teksten: 15 keys enUS + nlNL, de/fr/es/pt/ru door
+   mh-writer (door ons vertaald). Data: `Tools\verhuizing\extras_data_{knapsack,hyjal,redbag,mount}_2026-12-07.md`;
+   controleronde `extras_teksten_controle_{A,B}_2026-12-07.md` → gebouwd uit B (vaste ja): mount-inlevering bij de
+   verkoper, Red Bag stealth -2 voor Rogues/Druids + fatigue + nieuwe potion in Booty Bay, Knapsack "none are elite".
+   NIET ZEKER (in /mh classquest): plek Sebastian Jurgens (59.2, 99.6 uit Icy Veins/reactie; Zephras 55.3, 95.5), Red Bag
+   op Wowhead nog "unconfirmed", Hyjal req 56 uit één database, rijles 100g uit gidsen (niet in-game).
+   Checks: scratch fcqextras 0 fouten (10 ras/factie-combinaties), fcqsbB 4/4, fcqquiet 16/16, fcq_check 0 fouten,
+   luac OK, lint 0 HARD, SelftestData opnieuw (data_check --emit). TESTLIJST "7 dec (tassen + eerste mount)", SITE_SEIN.
+
+## ▶▶▶ 7 dec (Bouwchat 07-12) — de stand
+
+Ochtend: werkmap schoon op dd1d4be; pull bracht 57c78bd (alleen docs van de nachtwachters). Gereleased: 5.18.2.
+
+CQ. 🤫 **Forever: class-quest-kaartje rustiger, net als de slaapzak — GEBOUWD door Bouwchat 07-12, wacht op test** (Rob, 6 dec
+   in Sparring 06-12, letterlijk: *"Ja maar dat doen we morgen"*; Sparring 07-12 gaf het door als "Ga"). ForeverClassQuests.lua,
+   blok bij `cqwClosedFor`: `CardSeen(id)` = per character (`ns.db.fcqCardSeenChar[<GUID via ns.ForeverCharKey("fcqCardSeen",
+   copy=false)>]`) de stap-id waarvoor het kaartje laatst opkwam of stil genoteerd werd. CQWUpdate: kaartje niet op en geen
+   `extraWake`/`cardWake` → (a) binnen `CARD_QUIET_S` = 10 s na PLAYER_ENTERING_WORLD (QUEST_LOG_UPDATE rekt dat met 3 s, nooit
+   voorbij 30 s) alleen noteren; (b) zelfde id als genoteerd → weg; (c) nieuwe id maar niet `ns.IsCalm()` → `ns.WhenCalm(
+   "classquest new step", CQWUpdate)`; anders op + noteren. Al open = blijft volgen. `cardWake`: "Show the way"
+   (`ns.ForeverClassQuestGo` wordt onderaan het bestand ingepakt) en aanzetten in Quiet helpers. Kruisje/Escape houden het nu ook
+   na /reload weg (punt K hieronder is daarmee opgelost). `/mh classquest`: reden + "last step it came up for". Geen nieuwe teksten.
+   Offline: scratch fcqquiet 16/16 (login, zone, questlog, nieuwe stap, Escape, /reload, Go, gevecht, laat-ladende log,
+   schakelaar), fcq_check 0 fouten. TESTLIJST "7 dec (class-quest-kaartje rustig)", IDEEEN bovenaan. AFGELEID, niet gemeten:
+   10 s is genoeg voor de questlog in Forever na het inloggen (zo niet: een stap die later "landt" geeft nog één keer het kaartje).
+   Commit 4143259.
+
+SV. ✈️ **Slaapzak: vliegadvies + route-begeleiding — optie B GEBOUWD, wacht op test** (Samtat; Rob via Sparring 07-12:
+   *"Ja, vliegadvies over slaapzak uitzoeken en de route onthouden en begeleiden."* → *"ik volg jouw advies met betrekking
+   tot de slaapzak"* = B). Het meeste bestond al (reisplanner, "The way there", routepaneel, ring op de vluchtkaart, pijl
+   volgt de keten). Nieuw: CardData (ForeverClassQuests.lua) zet voor een extra (`c.optIn`) "Quest N of #c.quests"
+   (`FCQ_CARD_STEP_FMT`) vóór de note, en `FCQ_CARD_OPEN_TAXI` erachter als `ns.ForeverTaxiLearnedCount()` (nieuw,
+   ForeverTravel.lua) 0 is. 2 teksten in enUS/nlNL + ForeverClassQuests_{de,es,fr,pt,ru}.lua (door ons vertaald; termen
+   als FTRAVEL_FLY_FMT: Flugmeister, maître de vol, maestro de vuelo, mestre de voo, распорядитель полетов). Scratch
+   fcqsbB 4/4, fcq_check 0 fouten. TESTLIJST "7 dec (slaapzak B)".
+   ✅ Zoekbalk vindt de extra's — GEBOUWD door Bouwchat 07-12 (2), wacht op test (Rob via Sparring 07-12, letterlijk:
+   *"Ja dat mag gebouwd worden"*). SearchRows (ForeverOverview.lua, blok "Extras" na de class quests): per extra uit
+   ns.ForeverExtrasList één rij, label = e.title (clientnaam), zoekwoorden "extra optional " .. EXTRA_WORDS[e.key]
+   (tabel boven SEARCH_TTL; sleepingbag = "sleeping bag cozy bag rest camp"), context FOV_TAB_EXTRAS, klik →
+   ShowForeverOverviewPage("extras"). Nieuwe extra = vanzelf mee; eigen woorden in EXTRA_WORDS. Geen nieuwe teksten.
+   Scratch fovxsearch 4/4 (96 rijen totaal), luac OK. TESTLIJST "7 dec (zoekbalk extra's)". Tassen/extra's: onderzoek A+B KLAAR, lijst + advies in IDEEEN
+   bovenaan ("grotere tassen"), wacht op Robs keuze.
+
+RF. 🛠️ **Regie r.107 [MOET GEFIKST] — GEBOUWD door Bouwchat 07-12, wacht op test** (Rob via Sparring 07-12, letterlijk:
+   *"Op vraag twee en drie is het antwoord ja."*).
+   1. `SpecBand` (ForeverMacros.lua ~933): nodes buiten X 800-11100 / Y 1900-6000 tellen niet mee; de reden ("N hidden
+      talent(s) off the grid not counted, M point(s) in them") komt in `/mh macros check` en ForeverDirection. GEMETEN (DB2 TraitNode
+      1.60.1.71309, scratch traitpos): 470 nodes in de 9 bomen; 467 in X 1020-10880 / Y 2120-5740; buiten het raster: Hunter
+      104982 (X 102800), Hunter 105003 (Y 39300), Priest 105865 (Y 21300). AFGELEID: posX/posY van C_Traits.GetNodeInfo =
+      de DB2-getallen (dat nam de band-code al aan). Zonder posY telt een node zoals vroeger. Scratch specband 5/5.
+      Niet aangeraakt: `Modules/SimcExport.lua:407-412` (zelfde vorm; exporteert een gekocht verborgen talent mee naar
+      Raidbots) — vraag voor Sparring.
+   2. Hemorrhage (ForeverHowToPlay.lua:836 + de/fr/es/esMX/pt/ru/nl, itIT valt terug op enUS): "15%" weg → "do more damage".
+      Ronde A (mh-research-a): Kaivax' Forever-post zegt 40% (was 15%); DB2 71309 (5 dec) nog 15% (SpellEffect 693309), geen
+      hotfix van 7 dec gevonden → live niet bevestigd. 35 Energy (SpellPower 181408), 1 cp (SpellEffect 693308), 15 s
+      (SpellDuration 8), level 30, Serrated Blades ervoor (TraitEdge 132628) GEMETEN. Ronde B (mh-research, Opus) op r. 824 +
+      836: alles KLOPT (ook "elk wapen, harder met dagger": SpellEquippedItems 173555; bonus-masker 0x100100 = Garrote +
+      Rupture; Preparation 10 min); "van voren" AFGELEID (geen Behind-vlag). Kaivax' post maakt niets anders onwaar. Open,
+      niet gebouwd: Boot Knife krijgt volgens de post ook "volgende finisher 10 Energy minder" (r. 836 onvolledig, niet
+      onwaar).
+   Vervolg (Rob via Sparring 07-12, letterlijk: *"En de andere punten die je vroeg, daarbij volg ik jouw advies."*):
+   - SimcExport: GEEN fix nodig. GEMETEN: `Modules\SimcExport.lua` staat alleen in `MidnightHelper.toc` (r. 136), niet in
+     `MidnightHelper_Camelot.toc` (positieve controle: ForeverMacros.lua wél daar, r. 98). AFGELEID: de Forever-client laadt
+     alleen de Camelot-toc, dus de export draait nooit waar verborgen talenten bestaan.
+   - Boot Knife: blijft liggen tot het getal live bevestigd is (Robs keuze).
+   - r. 824 "levelen alleen trager dan met Combat": KLOPT, niet veranderd (mh-research, Opus: Mobalytics 4 dec ×2, timesaver
+     6 dec, Method 14 nov, games.gg 2 dec zeggen Combat voor solo; geen gids zegt het tegendeel). Alle gidsen zijn van vóór
+     of rond de tuning van 4/7 dec, die Subtlety meer gaf dan Combat → over een paar weken opnieuw nakijken. Veiligere
+     zin als het moet: "Most guides advise Combat for levelling alone, and Subtlety in a group or with a good dagger."
+   Checks: check_drift alleen de 3 oude. TESTLIJST "7 dec (regie-fixes)", IDEEEN bovenaan.
+
+## ▶▶▶ 6 dec (Bouwchat 06-12) — de stand
+
+SB. 🛏️ **Slaapzak-kaartje sprong ongevraagd in beeld — GEREPAREERD door Bouwchat 06-12 (5), wacht op test** (taak van
+   Sparring; Rob, letterlijk: *"Ik krijg onverwachts deze meldingen tussendoor … ineens stond hij weer in beeld."*).
+   Oorzaak GEMETEN door Sparring in de account-SavedVariables: `fcqExtras = { sleepingbag = true }` gold voor het hele
+   account. Nu `ExtraDB()` in `Modules/ForeverClassQuests.lua`: `ns.db.fcqExtrasChar[<player GUID via ns.ForeverCharKey,
+   copy=false>][key]`; de oude `ns.db.fcqExtras` wordt weggegooid (`fcqExtrasOldDropped`), niet overgezet. Kaartje voor
+   een extra (`d.extra` uit CardData) komt alleen op met `extraWake`: "Help me with this" (ForeverExtraStart) of
+   QUEST_ACCEPTED/QUEST_TURNED_IN van een quest van die keten (via ns.WhenCalm; QUEST_ACCEPTED leest `arg2 or questID`
+   zoals ResetRoutine). Al open = blijft volgen. Kop `FCQ_CARD_EXTRA_HEAD_FMT` (7 talen, door ons vertaald).
+   `/mh classquest`: "extra switched on for this character: … (waarom)" + de kaartregel zegt waarom hij wegbleef.
+   Gemeld, toen NIET veranderd: de class-quest-kaartjes zelf kwamen wél ongevraagd op (login, zone, questlog-ververs) —
+   ✅ 7 dec veranderd, zie CQ hierboven. Checks: fcq_check OK, luac OK, drift 3 oude, lint.
+
+SH. 🌩️ **Forever Shaman: Earth Shock vs Flame Shock in de class-teksten — GEBOUWD door Bouwchat 06-12 (5), wacht op test**
+   (TESTLIJST "6 dec (shaman shocks)", IDEEEN bovenaan; `/reload`). Wat er nu staat (GEMETEN in de class_check-dump):
+   Enhancement-rij 1 vijand = Searing Totem → Lightning Bolt → Flame Shock (Earth Shock geen stap meer, ook niet `step`);
+   onder de rij via nieuw `s.order` (data.orderNotes, zoals ORDER_BEHIND) `FHOWTO_EARLY_ESHOCK_SOON_FMT` (band 2, needs de
+   Flame Shock-ranks uit ForeverSpellIds) en `FHOWTO_EARLY_ESHOCK_CAST_FMT` (alle richtingen; vervangt INTERRUPT voor de
+   Shaman). Weg: FHOWTO_EARLY_FSHOCK_GRP_FMT (key uit alle packs). Tooltips: SHOCKCD (nu 3x %s), FSHOCK_AOE_TIP (zonder
+   getallen: Call of Flame 16038 maakt FS langer), SSTRIKE_TIP_FMT (Stormstrike 17364 + Earth Shock, clientnamen; NIET in de
+   dump te zien, checker kent geen talenten). Enh-stap 4 herschreven in enUS + 7 ForeverHowToPlay-vertalingen (FS vóór ES).
+   Controleronde A+B (Opus): `C:\Users\RobHu\Tools\verhuizing\shaman_shocks_controle_{A,B}_2026-12-06.md`. Feiten KLOPT
+   (DB2 71309). Gebouwd uit B (vaste ja): AoE-tip zonder "hooguit 2", vanaf 25 Earth Shock direct na Stormstrike, "brandt
+   al? Earth Shock". Bewust NIET: CAST-regel alleen band 2 (A; de oude interrupt-regel stond ook bij alle richtingen);
+   SHOCKCD noemt Frost Shock al vóór 20 (A; was al zo). Open bijvangst (A): frFR RMAC_SH_FLAMESHOCK "Horion de flamme" →
+   client "Horion de flammes" (Translations2026.lua ~23808). Level 4-9: Earth Shock staat niet in de rij (was al zo;
+   Mobalytics zegt daar "on cooldown") — niet aangeraakt. Checks: class_check 0 FOUT / 60 NAKIJKEN, drift alleen de 3
+   oude, lint HARD 0.
+   Oorspronkelijk: Bouwchat 06-12 (4) gaf het meteen door wegens grote context. Rob via Sparring, letterlijk:
+   *"ik speel nu een shaman. Het valt me op dat, als ik één vijand heb, ik Earth Shock moet doen aan het einde, en als ik
+   meerdere vijanden heb, moet ik Flame Shock doen. Ik heb het gevoel dat dat niet helemaal klopt. Ik heb meer het idee
+   dat Earth Shock een interrupt meer is dan iets wat je erop doet. Kan je dat eens even goed uitzoeken?"* en *"niet
+   zomaar zeggen dat ik gelijk heb"*, en op het voorstel hieronder: *"ja"*.
+   Onderzoek (twee onafhankelijke Opus-helpers, oordeel "deels goed"): `C:\Users\RobHu\Tools\verhuizing\shaman_shocks_A_2026-12-06.md`
+   en `..._B_2026-12-06.md` — lees BEIDE. GEMETEN (DB2 71309, volgens Sparring): alleen Earth Shock onderbreekt (2 s);
+   Earth/Flame/Frost delen 6 s cooldown (Category 19); mana ES r3 85, FS r2 95, Frost 115; FS 12 s DoT. Gidsen na aug
+   (Mobalytics 4 dec, Method 24 nov, ForeverDB, Warcraft Tavern): 1 vijand eerst Flame Shock als hij 12+ s leeft, Earth
+   Shock voor casters/onderbreken; alleen Icy Veins zegt "Earth Shock on cooldown".
+   Voorstel (Robs ja):
+   1. Enhancement-rij "1 vijand" (rond 18-20): Searing Totem → Lightning Bolt → Flame Shock als de vijand nog 12+ s leeft,
+      anders Earth Shock.
+   2. Duidelijke regel: "Caster? Houd je shock vrij en druk Earth Shock zodra hij een spell begint." — waar de speler het
+      ziet (in/bij de rij, niet alleen in een tooltip).
+   3. Tegenspraak weg: E = "your interrupt" + class-tekst regel 404/420 + tooltip "houd er één vrij" moeten bij de rij passen.
+   4. Rij 3+ blijft (Searing → Fire Nova → Flame Shock), met de kanttekening uit het rapport (FS op hooguit 2 vijanden;
+      vanaf 26 Magma Totem) als dat in de bestaande opzet past.
+   5. Dekking: kijk of Elemental en zonder-richting dezelfde Earth-Shock-als-schade-fout hebben (zelfde regel).
+   6. check_drift, class_check, lint HARD 0, controleronde (class-teksten releasepoort: A mh-research-a / B mh-research op
+      Opus; tactisch → A ook Opus), TESTLIJST, IDEEEN met Robs woorden. Meld elke stap aan Sparring.
+
+C. 🤫 **Geen pop-ups bij een level-up in een gevecht of dungeon — GEBOUWD door Bouwchat 06-12 (4), wacht op test** (idee
+   van Samtat, Discord #suggestions; Rob via Sparring 06-12, letterlijk: *"doe maar A"*). Nieuw `Modules/Calm.lua` (beide
+   toc's → spel herstarten): `ns.WhenCalm(key, fn, why)` (rustig = niet InCombatLockdown én IsInInstance-type niet
+   party/raid/scenario/pvp/arena; wacht op PLAYER_REGEN_ENABLED / PLAYER_ENTERING_WORLD (+2 s) / ZONE_CHANGED_NEW_AREA;
+   zelfde key = vervangen, dus één keer de nieuwste stand), `ns.IsCalm()`, `/mh calm` (Core.lua + CommandList).
+   Dekking, alle 14 PLAYER_LEVEL_UP-modules GELEZEN: erdoor gaan LevelUpFireworks (`ns.FireFireworks`; de oude
+   "max 60 s"-regel is weg), ForeverTrainer (OnLevel: regel + trainer-pagina), ForeverDoNow (`levelHold`: gaat niet open,
+   al open blijft), ForeverClassQuests (kaartje, `ns._fcqLevelHold`), MaxLevelWelcome (Midnight "You are 90").
+   Niets op het scherm (alleen data/chat/verversen van wat al open is): ForeverChars, ForeverHowToPlay (2×), ForeverMacros,
+   SpellbookDump, PlayCardWindow, KeyboardLayoutPrototype, ZoneLevelGate, EventProbe. Bewust NIET: Openables (klein
+   secure knopje, al verborgen in gevecht; in een dungeon blijft het, ook voor gewone buit) — gemeld aan Sparring.
+   AFGELEID: housing telt als rustig (niet gemeten). Offline: scratch calmtest 12/12, fcq_check 0 fouten.
+   TESTLIJST "6 dec (rust bij level-up)".
+
+S. 🛏️ **Forever: quest-helper Cozy Sleeping Bag — GEBOUWD door Bouwchat 06-12 (4), wacht op test** (idee van Samtat,
+   Discord #suggestions; Rob via Sparring 06-12, letterlijk: *"Ja slaapzak"*).
+   GEBOUWD (GEMETEN in de code): ForeverClassQuests.lua `CHAINS.ALL` (blok "Cozy Sleeping Bag", 2 ketens H/A, velden
+   `general`, `low`, `always`, `doneItem = 211527`, `nameItem` = clientnaam van het item); MyChains leest CHAINS.ALL;
+   StepRaw "done: item in your bags"; Listed verbergt `general` (geen class-quest-pagina/Zo speel je); CardData pas na
+   de eerste quest (`Started`); plek-veld `tip`/`tipMap` (muur Arathi met clientnaam Hillsbrad 1424, richel Loch Modan);
+   OBJ_NAMES +9 objecten (63/63 uit het meetbestand); QUEST_TURNED_IN 79976 → `ns.FireFireworks` (nieuw in
+   LevelUpFireworks.lua, zelfde schakelaar + gevecht-wacht als de level-up). Overzicht-titel "Quest chain: %s". 5 nieuwe
+   teksten (enUS + nlNL + de/fr/es/pt/ru in ForeverClassQuests_<taal>.lua, door ons vertaald; it valt terug op Engels).
+   UiMap 1442 Stonetalon / 1417 Arathi / 1424 Hillsbrad GEMETEN (DB2 71309). Offline: fcq_check 0 fouten (1.039.501
+   runs), scratch fcqsb 16/16; lua_syntax OK; check_drift alleen de 3 oude; lint HARD 0. NIET in het spel gezien.
+   TESTLIJST "6 dec (slaapzak)", IDEEEN, SITE_SEIN. Open: welk object stap 1 echt afsluit (Rob/testers melden).
+   🔄 VERANDERD (Rob via Sparring: *"… 'doe dit nu', wordt het een beetje verplicht, en dat klopt niet …"* → *"Ik kies
+   voor optie A"*): keten-veld `optIn` + `ExtraOn(c)` (aan = `ns.db.fcqExtras[key]` of zelf een quest genomen);
+   `NowPick(withExtras)`: "Doe dit nu"/NowParts NOOIT extras, kaartje/Go/FollowStep alleen aangezette. Nieuw
+   `ns.ForeverExtrasList()` + `ns.ForeverExtraStart(key)` (onderaan het bestand, na de CQW-locals). Overzicht: page
+   "extras" in groep class (FillExtrasPage, rijen van WiwRow, knop 170 px). 12 nieuwe teksten (FOV_TAB_EXTRAS…,
+   FCQ_EXTRA_*, FCQ_SB_BODY met clientnamen) in 7 talen (door ons vertaald). Scratch fcqsb 16/16, fcq_check 0 fouten.
+   Hieronder de oude opdracht (ter info):
+   Onderzoek: `C:\Users\RobHu\Tools\verhuizing\slaapzak_ronde_A_2026-12-06.md` en `..._ronde_B_2026-12-06.md` (B =
+   bevestigd, met bron per cel). Keten: H 79007 / A 79008 → 79192 → 79980 → 79974 → 79975 → 79976 (beloning item
+   211527); vereist level 14; alleen wereldobjecten. Onzeker: eindobject stap 1 (415107/415106 vs plank 424010/417072,
+   zelfde plek) en de zone van 415106 (3 bronnen Barrens, Wowhead-tooltip Westfall) → in de diagnose melden, niet raden.
+   Objectnamen per taal: KLAAR → `docs/forever/SLAAPZAK_OBJNAMEN_2026-12-06.md` (mh-research-a, 63/63 cellen GEMETEN
+   in Wowhead Forever-tooltips; controle 61934 deDE klopte). Let op: plank 424010 en 417072 heten in deDE/frFR
+   verschillend → per object-id, niet per naam; deDE 424007 "Geschnitzte Figure" letterlijk uit de bron; esMX wijkt af
+   bij 6 objecten. Wowhead zet 415106 wéér in Westfall (37.4,50.6) — de tegenstrijdigheid met P/Q/Z (Barrens) blijft.
+   Sparrings plan (Robs ja geldt hiervoor):
+   1. In de ForeverClassQuests-motor, maar voor iedereen: kaartje per stap, knop = onze pijl, weg via de reisplanner.
+   2. Vóór de eerste quest een tip in "Doe dit nu" vanaf level 14 (pijl naar het startobject van jouw factie); weg zodra
+      je 211527 hebt of 79976 done is; laag (zoals Study, `low = true`).
+   3. Klaar → vuurwerk via dezelfde deur als LevelUpFireworks.
+   4. Bronnen: Zygor/Wowhead/DB2 (bron per regel); Polestar (GPL) en Questie alleen vergelijken.
+   5. Geen game-ping (SendMacroPing protected) — onze pijl.
+   6. Diagnose via `/mh classquest`, offline `tools/fcq_check.lua` (H en A), niet dood/geest, 7 talen (objectnamen =
+      clientnaam), TESTLIJST, IDEEEN (Robs woorden + "idee van Samtat"), lint HARD 0, Sparring kort melden.
+   GELEZEN door (3) in ForeverClassQuests.lua (alleen Forever-toc, `if not ns.IS_FOREVER`): `CHAINS[CLASS]` = lijst
+   ketens `{ key, nameKey, level, faction, races, low, spell, doneAfter, quests = { { q, alt, from, to, objs } } }`;
+   plekken `{ npc = "Naam", obj = <objectid>, m, x, y }` — een object-plek gebruikt `OBJ_NAMES[obj]` (r. ~2557, per
+   locale) via `NpcName` (r. 2563; zonder `npc` geeft hij "?"!). `MyChains()` (r. 2597) leest alleen
+   `CHAINS[classToken]` → daar een tweede bron bij (bv. `CHAINS.ALL`) voor class-loze ketens. `Ready` (r. 2653: level +
+   needs), `Current` (r. 2702: laatste done/in-log beslist), `StepRaw` (r. 2985: spell known / doneAfter / get / do /
+   turn), `NowPick` (r. 3377: pass 4 = `low`). Zonder `spell` is het een item-keten: `NowSkip` verbergt die na
+   level+10 (`ITEM_CHAIN_SPAN`) tenzij `always = true` — voor de slaapzak `always` overwegen, en "klaar" = item 211527
+   in bezit (eigen veld, bv. `doneItem`). Vuurwerk: zoek de deur in LevelUpFireworks.lua.
+
+R2. 🚀 **RELEASE 5.18.2** (Rob via Sparring 06-12, letterlijk: *"Testronje voor Midnight Forever is goed gegaan. Je hebt
+   een go voor 5.18.2."*). Alles van v5.18.1 t/m 1b7545b + de release-commit: V (Midnight-vliegklok), D2 (dood/geest),
+   M (post-envelop + 38 dorpsbussen), K (Kor Gem/Verigan doneAfter, bedankt Samtat). In-game CHANGELOG_5182_1-4;
+   RELEASE_NOTES = docs/CURSEFORGE_5.18.2.md. Gather-seed 116 plekken. Herstart in beide spellen. Tag v5.18.2 op
+   355bb46, run 47683319376 groen; staat op CurseForge (GEMETEN, CF-API): 10092509 (Midnight) + 10092534 (Forever),
+   status 4.
+
+K. 🐞 **Discord (Samtat): Kor Gem bleef hangen — GEREPAREERD** (Rob: *"Kijk maar eventjes."*; Discord-fouten mogen
+   gerepareerd worden). ForeverClassQuests.lua: nieuw veld `doneAfter` op een zijketen = klaar zodra die quest van de
+   hoofdketen af is (StepRaw, reden in /mh classquest). wolfsbanegem doneAfter 95036; veriganore + verigangem doneAfter
+   1654 (zelfde patroon, Alliance). Dekking: de andere ketens met chain-`needs` (whirlwind, bhossca, holylight, mage
+   items, tempest, training, firstweapon, notes) zijn geen "haal iets voor de hoofdquest"-zijketens. Offline scratch
+   fcqgem 5/5. AFGELEID (niet gemeten in QuestV2): 95036/1654 vragen de gems/het erts (onze eigen objectieven) → de
+   zij-quest is daarna niet meer nodig. Het × bestaat WEL (GEMETEN door Sparring: ForeverClassQuests.lua ~4053-4058,
+   `cqwClosedFor = f.stepId`), maar een gewone variabele, dus na /reload of inloggen komt de kaart terug (AFGELEID).
+   Samtat kan tot de update op × klikken (helpt tot de volgende /reload). ✅ 7 dec meegekomen met CQ: × (en Escape) wordt
+   nu per character in ns.db onthouden (fcqCardSeenChar), ook na /reload — wacht op test.
+M. ✉️ **Forever-post: envelopje GEBOUWD + getest; dorpsbussen GEBOUWD** — 37 rijen + Booty Bay live (ForeverCitySpots.lua,
+   blok "Village mailboxes", uit ronde B hoofdstuk 8; 37 GEMETEN met grep). Niet erin: de 24 met één bron (Hyjal 2482,
+   Zephras 2521, Riverglades 2548, Alterac 1416, Felwood alleen H, …). Ronde B: Hyjal-id 198 was FOUT (2482); Lakeshire
+   21.3,46.5 (Zygor in het Classic-kader). TESTLIJST "6 dec (post)" punt dorpsbussen. Oude kop hieronder:
+   **Forever-post: envelopje GEBOUWD, dorpsbussen OPEN** (Rob via Sparring 06-12, letterlijk: *"Kunnen wij in (doe ik
+   nu in het fancy onderin links naast de gear) een envelopje krijgen? En als ik die aanklik, de link naar de
+   dichtstbijzijnde brievenbus"*; *"ik kies ook B, ook dorpen"*). Code: ForeverVendors.lua (ForeverMailWaiting/Nearest/
+   GoNearest/Slash), ForeverDoNow.lua (MailText links naast DurText; events UPDATE_PENDING_MAIL/MAIL_INBOX_UPDATE/
+   MAIL_CLOSED). TESTLIJST "6 dec (post)". OPEN voor de opvolger: (1) ronde B (`DORPSBUSSEN_RONDE_B_2026-12-06.md`,
+   mh-research) afwachten/lezen, dan de 2+-bronnen-rijen in ForeverCitySpots.lua (kind "mail", bron per regel, zelfde
+   vorm als de stadsrijen; ONE SOURCE als commentaar); (2) Sparring melden hoeveel. Ronde A: 38 live / 21 één bron;
+   Lakeshire twijfel (Zygor x 26.4 tegen wowfdb/Wowhead 21.3-21.6). HasNewMail GEMETEN in Forever (Rob: `true`);
+   envelop + tooltip + klik = pijl getest door Rob (*"Dus dat stukje werkt."*), en weg na ophalen ook (*"het
+   envelopje is inderdaad verdwenen"*). Open: alleen de dorpsbussen.
+V. ✈️ **Vliegklok ook voor Midnight — GEBOUWD, wacht op test** (Bouwchat 06-12 (3); Rob, letterlijk: *"Kunnen we dit
+   ook in de Midnight Helper zelf voor Midnight bouwen, of zit dat er nu al in?"* en *"Ja."*). Nieuw
+   `Modules/FlightTrips.lua` (beide toc's): reis in de lucht + leren, ONGEWIJZIGD verhuisd uit ForeverTravel.lua;
+   elk spel geeft een deur via `ns.FlightTripSetup(cfg)`. Forever-deur in ForeverTravel.lua (zelfde db-sleutels
+   foreverFlight*, zelfde landingscheck bij de meester). Nieuw `Modules/FlightTripsMidnight.lua` (alleen retail-toc):
+   van/naar uit de vliegkaart-pins (slotIndexToPin[slot].taxiNodeData.nodeID; state 0 = waar je staat — GEMETEN in
+   Robs SavedVariables taxiSeen, bv. Shadebasin Watch 3129 state 0), terugval GetAllTaxiNodes.slotIndex (NIET gemeten)
+   en de stand bij het openen. GEEN schatting (snelheid niet gemeten): eerste vlucht telt op, tooltip pas na één vlucht.
+   Landing in Midnight niet te controleren → telt tenzij vroeg landen (nieuwe TaxiRequestEarlyLanding-hook, ook
+   Forever), laadscherm of < 70%. db: flightTimes/flightCounts/flightNow. ForeverFlightTimer.lua nu in beide toc's
+   (guard weg, API ns.FlightTrip*, PinSlot-terugval, dood/geest = paneel weg, `/mh flighttimer` noemt het spel en de
+   deur). Schakelaar Midnight: SettingsDefs.lua kopje Route-pijl (FFLY_SW + nieuw FFLY_SW_DESC_MN, 6 talen; it valt
+   terug zoals de andere FFLY_*). Offline 24/24 (scratch flytest2: Midnight leren/70%/vroeg/laadscherm/gemiddelde/
+   /reload, Forever-schatting 110,1 s via de kern), luac schoon, lint HARD 0 ([34]: 7 oude volgordemeldingen, geen
+   nieuwe), drift 3 oude. NIET in het spel gezien. HERSTART beide spellen. TESTLIJST "6 dec (vluchten Midnight)".
+   Open: laadscherm-routes in Midnight leren nooit (zelfde regel als Forever) — alleen aanpassen als Rob het ziet.
+D2. 💀 **Fout-reparatie: geen "doe iets"-meldingen als je dood/geest bent** (Rob via Sparring 06-12, letterlijk: *"Kunnen
+   we deze meldingen weghalen totdat ik weer tot leven ben, zodat ze niet hinderlijk in het scherm staan?"*). NIET in
+   5.18.1. `ns.PlayerDeadOrGhost` (MissingBuff.lua, UnitIsDeadOrGhost + secret-check). Toegepast: MissingBuff (buff-,
+   wapen- en pet-melding, beide spellen; ook Forever via GetForeverMissingBuffs), Openables ("open"-knop), ForeverDoNow
+   (Decision), ActionPrompt (interrupt/dispel, Midnight), DelveItemsPopup (alleen auto-show; verbergt bij doodgaan).
+   Events PLAYER_DEAD/ALIVE/UNGHOST (pcall). Diagnoses: /mh buffs, /mh open, /mh donow check, Midnight-buffcheck.
+   Bewust NIET: PotionButton en ForeverBlessTip (verborgen toetsknoppen, geen melding), ForeverDisenchant (tas-icoon/
+   tooltip), ReadyBoards (alleen bij een ready check / op afroep), PickupUpgrade (je kunt als geest niet looten),
+   ForeverRares (informatie over de wereld), het "Je bent dood"-venster en de reisroute (die heb je als geest juist nodig).
+   TESTLIJST "6 dec (dood)". luac schoon; NIET in het spel gezien.
+R. 🚀 **RELEASE 5.18.1** (Rob via Sparring 06-12, letterlijk: *"go voor 5.18.1"*). Alles van v5.18.0 t/m dd4da20 + de
+   release-commit: vluchten (F), gebied-tip (A), gear-tip (B/C), secret-tooltip-fix (E), How you play-tooltips en
+   rare-knop/Hearthstone (5 dec). In-game CHANGELOG_5181_1-5; RELEASE_NOTES = docs/CURSEFORGE_5.18.1.md (byte-gelijk,
+   GEMETEN). class_check 0 FOUT, gather-seed 115 plekken. Forever herstart, Midnight /reload. Tag v5.18.1 op 8dec061,
+   run 47643332993 groen; staat op CurseForge (GEMETEN, CF-API): 10082742 (Midnight) + 10082771 (Forever), status 4.
+F. ✈️ **Forever-vluchten GEBOUWD** (Bouwchat 06-12 (2); Rob via Sparring 06-12, letterlijk: *"1, 2 ,3 ja , 4 nee"*).
+  Nieuw `Modules/ForeverFlightTimer.lua` (alleen Forever-toc → HERSTART): aftelpaneel tijdens een vlucht, vliegtijd in
+  de vliegpunt-tooltip, `/mh flighttimer [test|stop]`, schakelaar FFLY_SW (Quiet helpers). ForeverTravel.lua:
+  `ns.ForeverFlightSlotTime`, reis bewaard per char (`foreverFlightNow`, /reload in de lucht), netter leren (laadscherm
+  en < 70% tellen niet, gewogen gemiddelde max. 5, `foreverFlightCounts`). Welke vliegkaart Forever heeft (TaxiFrame of
+  FlightMap): NIET gemeten, beide gehaakt; Robs `/mh flighttimer` zegt het. 9 teksten FFLY_* (de/fr/es/pt/ru van ons;
+  it valt terug). Offline 8/8 (scratch flytest), lint HARD 0. NIET in het spel gezien. TESTLIJST "6 dec (vluchten)".
+  FlightGames-dubbeling: Rob via Sparring 06-12, letterlijk: *"ik kies voor a maar ik wil wel een optie voor mezelf om
+  hem te testen"* → GEBOUWD: MH-klok en -tooltipregel zwijgen als FlightGames geladen is (reden in `/mh flighttimer`);
+  `/mh flighttimer force on|off` (`ns.db.foreverFlightTimerForce`, standaard uit) laat MH toch tonen.
+G. 🤖 **Discord-bot #bug-reports** (buiten de repo): `C:\Users\RobHu\Tools\discord_bugs\` (`bug_reader.py`, `nieuw.md`,
+  `bijlagen\`, Taakplanner "MH Discord bug-reader" elk uur). Geheugen-item `discord-bug-reports-bot`. Token nooit lezen.
+
+E. 🐞 **Discord-fout gerepareerd: secret spell-id in tooltip** (Rob via Sparring 06-12, letterlijk: *"de Discord-fout, ja,
+   die mag natuurlijk gerepareerd worden en alle zestien tooltplekken nalopen."*). Speler: "ForeverProfGuide.lua:148:
+   attempt to compare field 'id' (a secret number value …)" via Blizzard_DamageMeter (Forever heeft de damage meter; in
+   een gevecht is de spell-id geheim). Gerepareerd: ForeverProfGuide (eerst type + issecretvalue, dan == 1302508),
+   ForeverToolGuard (TOOLS[id] zonder check), LootUpgrade (data.hyperlink + GetDisplayedItem in pcall), DelveBossShowcase
+   (poiId alleen als leesbaar getal). Nagelopen en in orde (GEMETEN, gelezen): AltProfTip, CraftShoppingList, ForeverBagFull,
+   ForeverBlessTip (Clean), ForeverCrates, ForeverDisenchant (geen data-veld), ForeverGatherSpots, ForeverItemTips,
+   ForeverQuestHint (link-check; CannotUse in pcall), ForeverSkillup, ForeverWrits, ReagentUse; Achievements.lua:2216 is
+   geen tooltip (eigen popup-data). Nieuwe lint-regel **[35]** (HARD): een PostCall die een data-veld leest zonder
+   secret-check; 17 plekken beoordeeld, 0 fout, controle OK. NIET in het spel nagespeeld (secret value kun je niet
+   nabouwen). Geen release: Sparring stelt 5.18.1 voor, Robs go apart. TESTLIJST "6 dec (secret-tooltip)".
+A. 🔨 **Gebied-tip GEBOUWD** (Rob via Sparring 06-12, letterlijk: *"alles ja, paladin is best belangrijk en word het
+   meest voor tanken gebruikt,,"*; idee 1 NEE: *"we zijn geen levelingsguide …"*). Nieuw: `tools/forever_zonelevels.py`
+   → `Modules/ForeverZoneLevelData.lua` (41 gebieden), `Modules/ForeverZoneTip.lua` (tip + knop "Next zone" + `/mh
+   zonetip [test <level>]`), beide alleen in de Forever-toc (HERSTART). Haak in ForeverDoNow.lua (Collect, ACTS.zonetip,
+   f.btnZone). 4 teksten FZONE_* (de/fr/es/pt/ru/nl van ons; it valt terug). `/mh queststeps` weer weg (ForeverQuestieDB,
+   Core, CommandList); meetuitkomst staat in IDEEEN. Offline 13 gevallen goed (scratch zttest). TESTLIJST "6 dec
+   (gebied-tip)". Details en regels: IDEEEN bovenaan.
+B. 🔨 **Hunter zonder richting / BM / MM: stamTie aan** (zelfde ja). ForeverMainStats.lua HUNTER. "Doe dit nu" krijgt
+   daardoor de bestaande Stamina-gelijkspel-zin (class-tekst → releasepoort: controleronde nodig vóór release).
+C. 🔨 **Shaman gear-tip, optie A** (Rob via Sparring 06-12: *"optie a , trek aan"*): rekenwerk GEBOUWD in
+   ForeverQuestHint.lua (`curMinor`, Score, MainOnly, Sidegrade zonder dubbel tellen, Explain toont Agility/Stamina,
+   nieuwe reden FQH_WHY_MINOR_FMT in 6 talen). GEWICHTEN GEBOUWD uit ronde B (`docs/forever/SHAMAN_STATWAARDE_RONDE_B_
+   2026-12-06.md`, AFGELEID): `minor = { AGILITY = 0.2, STAMINA = 0.3, ARMOR = 0.02 }` op SHAMAN + BY_TREE.SHAMAN[2] en
+   (zelfde ja, "dezelfde regel") PALADIN + BY_TREE.PALADIN[3] (Paladin-gewichten niet apart onderzocht). Offline (scratch
+   qhtest): Robs riem = upgrade (+0,18, B noemt het een twijfelgeval), +3 Str wint van +3 Sta +10 armor, +2 Str wint van
+   +4 Agi, Warrior ongewijzigd. TESTLIJST "6 dec (gear-tip)". Controleronde (releasepoort) nog te doen, samen met Prot.
+   Prot Paladin GEBOUWD (ronde A + B: `PROT_PALADIN_STATS_RONDE_A/B_2026-12-06.md`): BY_TREE.PALADIN[2] `minor = { ARMOR =
+   0.025, INTELLECT = 0.15, STRENGTH = 0.1, AGILITY = 0.1 }`, spellW blijft 0,5 (B: 0,4 ook te verdedigen als spell-items
+   te vaak winnen). Defense/Block leest MH niet (sleutelnamen niet gemeten; eerst een /dump van schild 9607). Explain: als
+   alleen armor verschilt blijft de reden "more armor". Bijvangst gerepareerd: spell-damage-verlies -10 stond als -11
+   (afronden). Offline qhtest 11/11. Controleronde op de delta van vandaag: zie D.
+D. 🔎 **Controleronde (releasepoort) op de delta van 6 dec** (Hunter-zin, gear-tip Shaman/Paladin/Prot, reden-teksten,
+   gebied-tip-teksten): ronde A (mh-research-a) → ronde B (mh-research) → `docs/forever/CONTROLERONDE_A/B_2026-12-06.md`.
+   Ronde A KLAAR: 0 FOUT, 7 twijfel. Meteen gerepareerd (vaste ja controleronde): F10 deDE "für einen %s" → "für die
+   Klasse %s" in FQH_WHY_MAIN_FMT, FQH_WHY_MINOR_FMT en (zelfde soort) FHOWTO_NOT_WRITTEN_FMT ("Für den %s");
+   F5 Paladin + Ret stamTie=false (Stamina zit al in minor; de gelijkspel-zin in "Doe dit nu" valt voor hen weg);
+   F14 zonetabel: ook NA de uitschieters minstens 3 sub-gebieden → Deadwind Pass eruit (40 gebieden). Alleen
+   genoteerd: F4 (Ret-gewichten = Shaman-kopie), F11 (de "Gebiet" vs client "Zone"), F12 (itIT valt terug op Engels).
+   Ronde B KLAAR (`CONTROLERONDE_B_2026-12-06.md`): 3 FOUT, 7 twijfel. Gerepareerd: G1 "no stat difference" terwijl
+   een hoofdstat afging (Explain kijkt nu ook naar de hoofdstats); G2 rekenruis (1e-16) maakte een exacte gelijkstand
+   "beter" (Score rondt af op 6 decimalen); G3 armor telde dubbel als tiebreak bij minor.ARMOR (IsBetter slaat die nu
+   over); G7 gebied-tip zweeg/ sprong op 58-59 (volgend gebied: hoogste ≥ level+1, was +2). Offline qhtest 14/14,
+   zttest goed. Genoteerd, NIET gedaan: G4 Hunter met alleen meer Stamina ziet "main stats" (oud patroon, alle
+   stamTie-classes); G5 "the extra stats outweigh it" ook zonder iets te compenseren (onduidelijk, niet onwaar); G6
+   Paladin/Ret-gewichten niet apart onderzocht; G8 vanaf Zephras Isle springt de tip per level tussen continenten;
+   G9 FZONE in fr/es/ru letterlijk; G10 dubbele haakjes "(main stats for a Hunter (Beast Mastery))" (sinds 26 nov).
+   ➡️ Controleronde op de delta van 6 dec is hiermee AF (A + B, bevestigde fouten gerepareerd).
+
+0. 📏 **NEXT_SESSION gesplitst** (vaste regel; Sparring 06-12 akkoord): bij "1 dec middag (… WACHTRIJ …)", 18 secties /
+   462 regels naar het archief (proefrun eerst, `--resplit`). Geen verwijzing vanuit de nieuwere secties (GEMETEN, grep).
+1. 🔬 **Forever "volgende quest-stap" + "volgend questgebied": STAP 0** (Rob via Sparring 06-12, letterlijk: *"werk een
+   plan uit voor eeen en twee"*, en op 1A/2A/3B: *"jouw advies 🙂 en ik gebruik nu zelf polestar voor forever :)"*).
+   NIET bouwen vóór de meting en Robs nieuwe ja. IDEEEN bovenaan.
+   - Idee 1 GEBOUWD: `/mh queststeps` (onderaan ForeverQuestieDB.lua, Core.lua-route, CommandList unlisted) →
+     `ns.db.questStepsProbe` (laatste 5 runs). Per quest: GetInfo, GetNextWaypoint(+Text), ReadyForTurnIn, IsComplete,
+     GetQuestObjectives, GetQuestWatchType, IsOnMap, GetQuestDifficultyLevel; GetQuestsOnMap(je kaart);
+     GetSuperTrackedQuestID; UnitQuestTrivialLevelRange; C_Map.GetMapLevels voor je kaart + 7 vaste ids + alle zones
+     onder de continenten van 947. "missing"/"error: …"/"nil" apart. lua_syntax OK, lint HARD 0, offline stubtest goed
+     (scratch qstest). NIET in het spel gezien. Na Robs test: SavedVariables `_forever_/WTF/Account/…/SavedVariables/
+     MidnightHelper.lua`, sleutel questStepsProbe, lezen en Sparring melden. TESTLIJST "6 dec".
+   - Idee 2 onderzoek: ronde A (mh-research-a) KLAAR → `docs/forever/ZONE_LEVELS_RONDE_A_2026-12-06.md` (build 71309):
+     GEEN zone-bereik in de Forever-DB2 (LFGDungeons TypeID 4 → CT 5146 = nullen; UiMap.ContentTuningID overal 0), dus
+     `C_Map.GetMapLevels` geeft op Forever waarschijnlijk 0 (AFGELEID; de meting hierboven beslist). WEL
+     AreaTable.ExplorationLevel per sub-gebied (707 rijen) → bereik per zone AFGELEID (bv. Durotar 5-10, Barrens 10-25,
+     Riverglades 36-44, Zephras Isle 3-12). Mount Hyjal en Shen'dralas: geen data.
+     Ronde B (mh-research, Opus) KLAAR → `ZONE_LEVELS_RONDE_B_2026-12-06.md`: 1, 3 en 5 BEVESTIGD (GEMETEN); 2 bevestigd
+     met kanttekeningen. Correcties: startzones beginnen op 1 (valleien hebben ExplorationLevel 0; mobs 1-2 in Elwynn/
+     Durotar, Wowhead Forever); A haalt uitschieters niet overal gelijk weg (Duskwood 799, STV Jaguero Isle) → bij de
+     bouw één regel kiezen. Factie = AreaTable.FactionGroupMask op de ZONE-rij (2 Alliance, 4 Horde, 0 beide). Nieuw:
+     CT 6147-6156 zijn levelbanden (13-18 … 46-55) maar geen client-tabel wijst ernaar (AFGELEID: server). Niet gemeten:
+     quest-levels zelf, GetMapLevels in de client. Eindrapport aan Sparring gemeld 6 dec.
+
+## ✅ Het vorige lijstje 'Ouder, maar nog niet af' (vervangen bij deze splitsing)
+
+De historie is afgesplitst (2 sep en 6 nov). Deze secties lezen daar nog als OPEN, dus ze
+staan hier bij naam — een openstaand punt mag niet verdwijnen door oud te zijn.
+
+⚠️ Bewust te ruim: de lijst kijkt alleen naar de kop. Is een punt af, zet een stukje van de
+kop met de reden in `KNOWN_DONE` in `tools/split_handoff.py` en draai
+`python "<repo>/tools/_probe.py" run split_handoff --reindex --write`. Niet met de hand
+bewerken: dan loopt de lijst binnen een week uit de pas met het archief.
+
+- ▶▶▶ VOOR MORGEN (4 dec) — eerst doen
+- ▶▶ VOLGENDE BOUWCHAT (21 nov, avond): nieuwe Forever-reeks "leren van Polestar/FlowUp" — punt 4 en 2 GEBOUWD, 1 = B, 3 rust
+- ▶▶ VOLGENDE BOUWCHAT: Forever-overzicht "D" — stap 1 en 3 gebouwd; stap 2 wacht op Robs screenshots (20 nov, avond)
+- ⏭️ VOLGENDE BOUWCHAT (Bouwchat 17-11 (3) draagt over; laatste commit 542715e, alles gepusht, geen release)
+- ▶ OPEN OPDRACHT: `/mh selftest` + vensterlijst (opdracht 7, sparring-chat; Rob: "niks later", dus al op 11 nov)
+- 🔜 OPEN na 28 okt (overdracht naar de bouwchat van 29 okt)
+- 🔜 OPEN na 26 okt (overdracht naar de bouwchat van 27 okt)
+- 🔜 OPEN na 23 okt (overdracht naar de bouwchat van 24 okt)
+- 🌅 VOLGENDE CHAT EERST (stand eind 16 okt; bouwchat gearchiveerd door Rob)
+- 🌅 16 okt — MORGEN EERST (Rob, 15 okt nacht: "onthoud dit dan kunnen we morgen verder")
+- (verslag) 🔴 VOOR MORGEN — Venom Lancer Ori'kassi is geen rare maar een SCENARIO
+- 🔴 9 sep — de weekly-vinkjes rusten op bewijs dat niets waard is (OPEN)
+- 🆕 30 aug — waar komen onaangeleerde recepten vandaan? (OPEN)
+- 🔵 OPEN 29 aug — de SMC-pin zet TWEE waypoints, plus één die niemand vroeg
+- 💡 ROB-VERZOEK 19 AUG — "dit soort info moeten wij ook gaan bieden!!!"
+- 🎯 MORGEN 19 AUG — PRIORITEIT: de EU-seizoensstart
+- ⚠️ OPEN, en het raakt alle vertaalwerk
+- 🌅 MORGENVROEG — twee dingen, en Rob brengt data mee
+- 🔴 De grootste openstaande vraag (Rob, 11 aug)
+- ⏳ Wacht op Rob
+
+📌 Al het afgeronde werk staat in het archief; daar wordt niets meer aan
+toegevoegd. Nieuwe regels horen bovenaan dit bestand.
 
 ## ▶▶▶ 5 dec (Bouwchat 05-12) — de stand
 
