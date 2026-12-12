@@ -925,6 +925,37 @@ local function DebugPrintCast(unit)
 	))
 end
 
+local function ProcessCast(unit)
+	DebugPrintCast(unit)
+	EvaluateCast(unit)
+	pcall(AnnounceCast, unit)
+end
+
+-- Wachtrij voor de 0,1 s-debounce (checkup S1): unit -> starttijd. Eén vaste flush-functie;
+-- een unit die nog geen 0,1 s wacht, gaat mee met de volgende flush (zelfde vertraging als vroeger).
+local pendingCast = {}
+local pendingFlushQueued = false
+local DEBOUNCE = 0.1
+
+local function FlushPendingCasts()
+	pendingFlushQueued = false
+	local now = GetTime()
+	local wait
+	for unit, t in pairs(pendingCast) do
+		local left = DEBOUNCE - (now - t)
+		if left <= 0.005 then
+			pendingCast[unit] = nil
+			ProcessCast(unit)
+		elseif not wait or left < wait then
+			wait = left
+		end
+	end
+	if wait then
+		pendingFlushQueued = true
+		C_Timer.After(wait, FlushPendingCasts)
+	end
+end
+
 local ev = CreateFrame("Frame")
 ev:RegisterEvent("PLAYER_LOGIN")
 ev:RegisterEvent("PLAYER_ENTERING_WORLD")
@@ -949,17 +980,22 @@ ev:SetScript("OnEvent", function(_, event, unit)
 		return
 	end
 	if event == "UNIT_SPELLCAST_START" or event == "UNIT_SPELLCAST_CHANNEL_START" then
+		-- Uit en geen debug: niets te doen (EvaluateCast en AnnounceCast eisen allebei Enabled();
+		-- DebugPrintCast heeft zijn eigen schakelaar /mhcsdebug en blijft daarom werken).
+		if not Enabled() and not CSDebugOn() then
+			return
+		end
 		-- Kleine debounce: doelwit-info is soms 1 frame later gevuld (TargetedSpells-truc).
+		-- 12 dec 2026 (checkup S1): één vaste timer-functie + een wachtrij per unit, in plaats
+		-- van per cast een nieuwe closure.
 		if C_Timer and C_Timer.After then
-			C_Timer.After(0.1, function()
-				DebugPrintCast(unit)
-				EvaluateCast(unit)
-				pcall(AnnounceCast, unit)
-			end)
+			pendingCast[unit] = GetTime()
+			if not pendingFlushQueued then
+				pendingFlushQueued = true
+				C_Timer.After(0.1, FlushPendingCasts)
+			end
 		else
-			DebugPrintCast(unit)
-			EvaluateCast(unit)
-			pcall(AnnounceCast, unit)
+			ProcessCast(unit)
 		end
 	else
 		-- STOP / CHANNEL_STOP / INTERRUPTED / nameplate weg → cast voorbij (beide weergaves).

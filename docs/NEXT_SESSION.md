@@ -15,6 +15,27 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    noodknoppen) blijven `mh-research` (Opus). Geef helpers alleen de bestanden/regels die ze nodig hebben, nooit
    "lees alles".
 
+## ▶▶▶ 12 dec (Bouwchat 12-12) — de stand
+
+🩺 **CHECKUP 12 DEC** (Sparring 12-12). Rob, letterlijk: *"Run weer een complete checkup van onze addons en website …"*
+   en *"Alles meteen laten bouwen"*. Lijst van Sparring (S1-S5, M1-M13, F1-F15), punten van lees-helpers; elk punt
+   eerst zelf in de code nagekeken. GEEN release. Rob test vandaag niet. NIET aanraken: ForeverWelcomeBack.lua (Rob:
+   *"blijf daar maar even van af"*). FAQ-tab wacht op Robs vragenlijst. TESTLIJST "12 dec (checkup)".
+   🔧 Ook (Site chat 12-12): `tools/build_site.py` guides krijgen skip-link `<a class="skip" href="#main">` +
+   `<main id="main">`. Script NIET opnieuw gedraaid.
+   ✅ **Blok S (snelheid):**
+   - S1 CombatSafety: cast-start doet niets als de module uit staat én /mhcsdebug uit (Evaluate/Announce eisen
+     Enabled(); DebugPrintCast heeft eigen schakelaar → blijft). Eén vaste FlushPendingCasts + wachtrij unit→tijd;
+     elke unit wacht nog steeds ≥0,1 s (wie later binnenkomt, gaat met een volgende flush).
+   - S2 ActionPrompt Schedule(): uit (en geen `/mh prompt test`-proef) = frame verbergen en stoppen, geen timer.
+     Vaste callback RunScheduled.
+   - S3 DispelCapture: scan-rij via vaste LogScanRow(scanned, seen), geen closure per UNIT_AURA.
+   - S4 SavedVarCleanup DUMPS + ptrProbe, ptrProbeCast, ptrProbeSecret (GEMETEN: alleen PtrProbe.lua-commando's
+     schrijven/lezen ze). ❌ **dispelLookupLog en dispelRecentIds NIET toegevoegd**: DispelCapture leest ze bij elke
+     scan (HarvestRecentIds/VerifyLookupCoverage, regels 312/361/698) en de kop van SavedVarCleanup zegt al sinds
+     11 sep dat ze er bewust af zijn (kwamen na "yes" meteen terug). Het helper-punt klopte niet.
+   - S5 ForeverTravel rit-detector: rideState.pos is één tabel, oude waarden eerst naar locals.
+
 ## ▶▶▶ 11 dec (Bouwchat 11-12) — de stand
 
 🌙 **AVONDRONDE BOUWCHAT 11-12 (5)** (Sparring 11-12, Rob test live in Forever). Vijf klussen, volgorde 1-5:

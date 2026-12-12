@@ -35,6 +35,16 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 12 dec (checkup, blok S: snelheid) — MIDNIGHT + FOREVER (`/reload` is genoeg)
+
+Rob: *"Alles meteen laten bouwen"*. Niets nieuws om te zien: MH doet minder werk achter de schermen. Wat moet blijven werken:
+- [ ] **Midnight, dungeon:** het cast-icoon (Combat Safety) verschijnt nog bij een cast op jou, iets na de start van de cast.
+  Zet je Combat Safety uit, dan verschijnt er niets meer.
+- [ ] **Midnight:** het actie-lampje (interrupt/dispel nu) werkt nog in gevecht; uitzetten = het verdwijnt meteen.
+  `/mh prompt test` toont het nog steeds even, ook als het uit staat.
+- [ ] **`/mh cleanup`**: noemt nu ook ptrProbe / ptrProbeCast / ptrProbeSecret als je die ooit maakte (de PTR-proef).
+- [ ] **Forever:** de boot/zeppelin-tijden worden nog steeds geleerd (een rit maken → vertrektijd telt mee).
+
 ## 11 dec (richting uit je talenten) — FOREVER (`/reload` is genoeg)
 
 Rob: *"dat we het kunnen zien aan de talenten."* MH's richting (tank / dps / heal) volgt nu vanzelf je talentpunten: de

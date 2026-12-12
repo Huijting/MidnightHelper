@@ -535,6 +535,31 @@ local function VerifyLookupCoverage()
 	end
 end
 
+-- A blocked scan and a clean player look identical in the capture rows: both record nothing. This row logs the scan
+-- itself so the difference survives. Called through pcall from Capture (checkup S3: was a closure per event).
+local function LogScanRow(scanned, seen)
+	local log = FieldLog()
+	if not log then
+		return
+	end
+	local inCombat = (InCombatLockdown and InCombatLockdown()) and true or false
+	local trusted = (ns.Aura.Trusted and ns.Aura.Trusted()) and true or false
+	local key = ("scan/%s/%s/%s"):format(
+		scanned and "ok" or "blocked",
+		inCombat and "combat" or "idle",
+		trusted and "trusted" or "untrusted")
+	local row = log[key]
+	if not row then
+		row = { scan = scanned and "ok" or "blocked", inCombat = inCombat,
+			trusted = trusted, seen = 0, maxDebuffs = 0 }
+		log[key] = row
+	end
+	row.seen = row.seen + 1
+	if seen > (row.maxDebuffs or 0) then
+		row.maxDebuffs = seen
+	end
+end
+
 local function Capture()
 	if not (ns.Aura and ns.Aura.ForEachPlayerDebuff) then
 		return
@@ -606,28 +631,8 @@ local function Capture()
 
 	-- A blocked scan and a clean player look identical in the rows above: both
 	-- record nothing. Log the scan itself so the difference survives.
-	pcall(function()
-		local log = FieldLog()
-		if not log then
-			return
-		end
-		local inCombat = (InCombatLockdown and InCombatLockdown()) and true or false
-		local trusted = (ns.Aura.Trusted and ns.Aura.Trusted()) and true or false
-		local key = ("scan/%s/%s/%s"):format(
-			scanned and "ok" or "blocked",
-			inCombat and "combat" or "idle",
-			trusted and "trusted" or "untrusted")
-		local row = log[key]
-		if not row then
-			row = { scan = scanned and "ok" or "blocked", inCombat = inCombat,
-				trusted = trusted, seen = 0, maxDebuffs = 0 }
-			log[key] = row
-		end
-		row.seen = row.seen + 1
-		if seen > (row.maxDebuffs or 0) then
-			row.maxDebuffs = seen
-		end
-	end)
+	-- 12 dec 2026 (checkup S3): één vaste functie, geen nieuwe closure per UNIT_AURA.
+	pcall(LogScanRow, scanned, seen)
 end
 
 local f = CreateFrame("Frame")

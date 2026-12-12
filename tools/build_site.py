@@ -344,11 +344,12 @@ def page(path, title, desc, body):
 %s</style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the content</a>
 
 %s
 
 <div class="wrap">
-  <main>
+  <main id="main">
 %s
   </main>
 </div>

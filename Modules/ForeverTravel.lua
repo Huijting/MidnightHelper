@@ -2112,15 +2112,24 @@ if C_Timer and C_Timer.NewTicker then
 			local ok, cur = pcall(GetUnitSpeed, "player")
 			spd = (ok and type(cur) == "number" and not (issecretvalue and issecretvalue(cur))) and cur or 0
 		end
-		local last = rideState.pos
-		rideState.pos = { cont, wx, wy }
-		if not (last and last[1] == cont) then
+		-- 12 dec 2026 (checkup S5): one table for the whole session; the old values go to locals first.
+		local pos = rideState.pos
+		local hadPos = pos ~= nil
+		local lastCont, lastX, lastY
+		if hadPos then
+			lastCont, lastX, lastY = pos[1], pos[2], pos[3]
+		else
+			pos = {}
+			rideState.pos = pos
+		end
+		pos[1], pos[2], pos[3] = cont, wx, wy
+		if not (hadPos and lastCont == cont) then
 			return
 		end
-		local moved = math.sqrt((last[2] - wx) ^ 2 + (last[3] - wy) ^ 2)
+		local moved = math.sqrt((lastX - wx) ^ 2 + (lastY - wy) ^ 2)
 		if not rideState.riding then
 			if spd == 0 and moved > 3 then
-				local l, fromEnd = NearestLinkEnd(cont, last[2], last[3], 120)
+				local l, fromEnd = NearestLinkEnd(cont, lastX, lastY, 120)
 				if l and GetServerTime then
 					rideState.riding = true
 					rideState.key = l.id .. fromEnd

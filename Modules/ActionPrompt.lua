@@ -508,15 +508,25 @@ end
 
 --- Cast events fire in bursts; one update per frame is plenty for something the
 --- eye reads.
+local function RunScheduled()
+	pending = false
+	pcall(Update)
+end
+
 local function Schedule()
+	-- 12 dec 2026 (checkup S2): uit = meteen stoppen, geen timer per event (SPELL_UPDATE_COOLDOWN
+	-- en UNIT_AURA vuren vaak). Verbergen blijft werken; de proef van /mh prompt test loopt gewoon door Update.
+	if not previewUntil and not Enabled() then
+		if frame and frame:IsShown() then
+			frame:Hide()
+		end
+		return
+	end
 	if pending or not (C_Timer and C_Timer.After) then
 		return
 	end
 	pending = true
-	C_Timer.After(0.05, function()
-		pending = false
-		pcall(Update)
-	end)
+	C_Timer.After(0.05, RunScheduled)
 end
 
 local ev = CreateFrame("Frame")

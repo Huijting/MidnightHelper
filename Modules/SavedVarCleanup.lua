@@ -81,6 +81,11 @@ local DUMPS = {
 	{ key = "eventProbe", by = "EventProbe.lua" },
 	{ key = "devShotRects", by = "DevShots.lua" },
 	{ key = "curScan", by = "CurrencyAccount.lua" }, -- /mh curscan (Spec 39), read by nothing
+	-- 12 dec 2026 (checkup S4): written only by the PTR commands (ns.MH_PtrProbe / ns.MH_PtrWatch), read only by
+	-- their own report. dispelLookupLog/dispelRecentIds stay OFF the list: DispelCapture reads them on every scan.
+	{ key = "ptrProbe", by = "PtrProbe.lua" },
+	{ key = "ptrProbeCast", by = "PtrProbe.lua" },
+	{ key = "ptrProbeSecret", by = "PtrProbe.lua" },
 	-- Left behind by code that no longer exists: nothing writes or reads them.
 	{ key = "interruptedByProbe", by = "" },
 	{ key = "braceProbe", by = "" },
