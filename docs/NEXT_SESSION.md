@@ -26,9 +26,14 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
       hoeft niet"; zonder richting een redelijke tekst (zeg welke); past er niets → geen Doe dit nu-regel, alleen info op
       de trainer-pagina. Kosten in de tekst als ze GEMETEN zijn. Alle talen, TESTLIJST, IDEEEN. Geen release.
       Onderzoek: ronde A `docs/forever/WAPENVAARDIGHEID_KOSTEN_A_2026-12-12.md` (10 zilver per vaardigheid, Polearms 1
-      goud, start skill 1, cap 5×level — alles AFGELEID uit gidsen, DB2 heeft geen prijzen). Ronde B (mh-research) liep
-      bij de wissel nog: `WAPENVAARDIGHEID_KOSTEN_B_2026-12-12.md` (ook: hoe MH de lijst bouwt, en of GetTrainerServiceCost
-      de prijs kan meten bij een open trainer). Zonder meting uit het spel: prijs NIET als feit in de tekst.
+      goud, start skill 1, cap 5×level — alles AFGELEID uit gidsen, DB2 heeft geen prijzen). Ronde B (mh-research) KLAAR:
+      `WAPENVAARDIGHEID_KOSTEN_B_2026-12-12.md`. Kern: prijs 10 zilver / Polearms 1 goud = alleen gidsen + 1 speler, NIET
+      in het spel gemeten (rep-korting waarschijnlijk); leren vanaf level 1, Polearms 20 (DB2 SkillRaceClassInfo GEMETEN);
+      start op skill 1 AFGELEID. Waar de regel ontstaat: ForeverWeapons.lua Learnable r.212-230, ForeverDoNow.lua r.617-638
+      + ForeverDirectionWeaponFit (ForeverDirection.lua r.331-339), HomeDashboard.lua r.283-290, enUS r.9272-9274.
+      Advies B: RecordTrainer (ForeverWeapons.lua r.987-1013) ook GetTrainerServiceCost laten opslaan + tonen in
+      `/mh weapons check`, dan meet Rob de prijs bij een wapenmeester. ForeverWeapons.lua r.287-288 noemt de prijs ten
+      onrechte "DB2 GEMETEN". Zonder meting uit het spel: prijs NIET als feit in de tekst.
    2. **Druid** (zelfde aanpak als Shaman hieronder). Hall of Thanes-zin is al goed. 3. **Priest** (Power Infusion pas
       NA de tuning van 16 dec, eerst DB2 meten).
 
