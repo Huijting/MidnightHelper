@@ -26,6 +26,21 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever: wapenvaardigheden — alleen wat bij je richting past in de kop — ✅ JA · onderzoek loopt (12 dec)
+- Rob via Sparring 12-12, letterlijk: *"wat betreft wapenvaardigheden: zoek het inderdaad maar uit en dan laten bouwen voor
+  alle classes. Het is natuurlijk onzin dat we dat op deze manier doen."*
+- Nu: "Je kunt nu 6 nieuwe wapenvaardigheden leren (passend bij Beast Mastery, volgens spelersgidsen: 1)". Wordt: kop
+  alleen wat past, een kleine regel "N andere kun je ook leren, maar dat hoeft niet", kosten alleen als gemeten. Plan en
+  stand: `docs/NEXT_SESSION.md` "VOOR DE OPVOLGER (Bouwchat 12-12 (9))".
+- Voor wie: N. Spel: F. Werk: middel (AFGELEID).
+
+### Forever: Nu-pagina ververst vanzelf (tas gewisseld, regel bleef staan) — ✅ JA · gebouwd 12 dec, wacht op Robs test
+- Rob via Sparring 12-12, letterlijk: *"ik heb de tas gewisseld maar dt blijft in het scherm staan, kan dat dynamisch
+  worden geupdate ??"*
+- Gebouwd (c7a5b78): de Nu-pagina tekent opnieuw zodra de "Doe dit nu"-regels veranderen. TESTLIJST "12 dec (avond:
+  Nu-pagina ververst vanzelf)".
+- Voor wie: iedereen. Spel: F. Werk: klein.
+
 ### Checkup 12 dec: addon + site (layout, snelheid, opties, duidelijkheid) — ✅ JA · in aanbouw 12 dec, wacht op Robs test
 - Rob via Sparring 12-12, letterlijk: *"Run weer een complete checkup van onze addons en website . Denk daar weer aan
   layout. Snelheid . Opties . Duidelijkheid enz enz"* en op wat te doen met de vondsten: *"Alles meteen laten bouwen"*.

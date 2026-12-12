@@ -315,6 +315,13 @@ local function StatSentence(def, fmtKey)
 	if not (main and main[1]) then
 		return nil
 	end
+	-- 12 Dec 2026: the `later` order once its talent is known, like the tooltip and the quest hint (ForeverQuestHint
+	-- MainFor). Before, Ret said "Strength, then Intellect" after 35 and Enhancement only "Strength" after Mental Dexterity.
+	local equal = def.equal
+	if def.later and def.later.main and ns.ForeverLaterKnown and ns.ForeverLaterKnown(def.later) then
+		main = def.later.main
+		equal = main.equal
+	end
 	local order
 	if def.spell and not main[2] then
 		-- Paladin tank (25 Nov 2026): "Stamina, then spell damage"
@@ -325,7 +332,7 @@ local function StatSentence(def, fmtKey)
 		order = ns:L("FDONOW_STATS_THEN_FMT"):format(StatName(main[1]),
 			ns:L("FDONOW_STATS_THEN_FMT"):format(armor, StatName(main[2])))
 	elseif main[2] then
-		order = (def.equal and ns:L("FDONOW_STATS_EQUAL_FMT") or ns:L("FDONOW_STATS_THEN_FMT")):format(StatName(main[1]),
+		order = (equal and ns:L("FDONOW_STATS_EQUAL_FMT") or ns:L("FDONOW_STATS_THEN_FMT")):format(StatName(main[1]),
 			StatName(main[2]))
 	else
 		order = StatName(main[1])
@@ -1795,6 +1802,12 @@ function ns.ForeverDoNowSlash(arg)
 			print(("  stats: class %s, role %s, from %s%s; order %s%s"):format(tostring(token), tostring(role), tostring(src),
 				tree and (" (" .. tostring(tree) .. ")") or "", def and def.main and table.concat(def.main, " > ") or "none",
 				def and def.equal and " (counted the same)" or ""))
+			-- 12 Dec 2026 (Shaman releasepoort A2 T3): the `later` switch and why (silence rule).
+			if def and def.later and ns.ForeverLaterKnown then
+				local known, how = ns.ForeverLaterKnown(def.later)
+				print(("  later: %s -> %s; %s"):format(tostring(def.later.talent),
+					table.concat(def.later.main or {}, " > "), known and ("ON, " .. how) or ("off, " .. how)))
+			end
 			local tank = ns.ForeverTankStatDef and ns.ForeverTankStatDef(token)
 			print("  tank line: " .. (tank and table.concat(tank.main, " > ") or "none (this class cannot tank)"))
 		end

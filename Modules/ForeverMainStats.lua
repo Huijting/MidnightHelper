@@ -21,6 +21,32 @@ if not ns.IS_FOREVER then
 	return
 end
 
+--- 12 Dec 2026 (Shaman releasepoort A2): is the `later` talent known? By English name (ns.ForeverKnownSpell, an English
+--- client) and by its spell id `talentId` (every client: the name lookup fails on de/fr/es/ru, and these talents are not
+--- in FOREVER_SPELL_IDS on purpose: that list feeds the "Not learned yet" line). Ids = ForeverTalentNext.lua's S() rows.
+--- Returns known (true/false) and how it was decided, for /mh donow check.
+function ns.ForeverLaterKnown(later)
+	if type(later) ~= "table" or not later.talent then
+		return false, "no later"
+	end
+	if ns.ForeverKnownSpell and ns.ForeverKnownSpell(later.talent) then
+		return true, "known by name"
+	end
+	local id = later.talentId
+	if id then
+		for _, fn in ipairs({ C_SpellBook and C_SpellBook.IsSpellKnown or false, IsPlayerSpell or false,
+			IsSpellKnown or false }) do
+			if fn then
+				local ok, v = pcall(fn, id)
+				if ok and v == true then
+					return true, "known by id " .. id
+				end
+			end
+		end
+	end
+	return false, "not known (name and id " .. tostring(id) .. ")"
+end
+
 ns.FOREVER_MAIN_STATS = {
 	WARRIOR = { main = { "STRENGTH", "AGILITY" }, stamTie = true, lead = "dps" },
 	-- 6 Dec 2026 (Rob via Sparring 06-12: "alles ja"): the same `minor` rule as the Shaman (Agility gives a Paladin crit
@@ -29,24 +55,28 @@ ns.FOREVER_MAIN_STATS = {
 	PALADIN = { main = { "STRENGTH", "INTELLECT" }, stamTie = false, lead = "dpsspell", spellW = 0.5, schools = { "HOLY" },
 		-- 12 Dec 2026 (Rob via Sparring 12-12: "Wissel op 35 (Aanbevolen)"; Paladin controleronde A3 + B3): Strength first,
 		-- from Champion of the Light (35, GEMETEN) Strength and Intellect the same. Same as the Ret row below.
-		later = { talent = "Champion of the Light", main = { "STRENGTH", "INTELLECT", equal = true } },
+		later = { talent = "Champion of the Light", talentId = 1311084, main = { "STRENGTH", "INTELLECT", equal = true } },
 		minor = { AGILITY = 0.2, STAMINA = 0.3, ARMOR = 0.02 } },
 	-- 25 Nov 2026: text lead = the RANGED weapon's damage per second (Sparring's research; the second check kept Agility,
 	-- Spirit and the Careful Aim flip as they are).
 	-- 6 Dec 2026 (Rob via Sparring 06-12: "alles ja"): stamTie on, like Survival (was false: Stamina never counted).
 	HUNTER = { main = { "AGILITY", "SPIRIT" }, stamTie = true, lead = "rdps",
-		later = { talent = "Careful Aim", main = { "AGILITY", "INTELLECT" } } },
+		later = { talent = "Careful Aim", talentId = 1223984, main = { "AGILITY", "INTELLECT" } } },
 	ROGUE = { main = { "AGILITY", "STRENGTH" }, stamTie = true, lead = "mhdps" }, -- 25 Nov 2026: main-hand weapon DPS first
 	PRIEST = { main = { "INTELLECT", "SPIRIT" }, stamTie = true, lead = "spell", spellW = 1, schools = { "SHADOW", "HOLY" } },
-	-- Enhancement: Strength first, ALWAYS (Rob, 11 Nov 2026: "Ja, repareer"). The flip to Intellect at Mental Dexterity
-	-- is gone: Blizzard's blue post of 6 Nov ("Strength is always their strongest stat ... collect Strength and Attack
+	-- Enhancement: Strength first, ALWAYS (Rob, 11 Nov 2026: "Ja, repareer"). The flip to Intellect FIRST at Mental
+	-- Dexterity is gone (12 Dec 2026: Intellect only counts as the second stat from Mental Dexterity, see the row): Blizzard's blue post of 6 Nov ("Strength is always their strongest stat ... collect Strength and Attack
 	-- Power gear from now on") and the 10 Nov hotfix (Mental Dexterity back to 33/66/100% of Int) undid the reason for
 	-- it. Found by the content watch's Forever catch-up, 11 Nov (read via search on several mirrors, not in the client).
 	-- 6 Dec 2026 (Rob via Sparring 06-12, Fine Leather Belt: "optie a , trek aan"): Agility, Stamina and Armor count a
 	-- little (`minor`, per point, Strength = 1). Weights from docs/forever/SHAMAN_STATWAARDE_RONDE_B_2026-12-06.md
 	-- (mh-research, AFGELEID): Agility 0.2 (crit + 2 armor, no attack power), Stamina 0.3 (15 health per point since the
 	-- 1 Dec hotfix), Armor 0.02. +3 Strength still beats +3 Stamina +10 Armor; +2 Strength beats +4 Agility.
-	SHAMAN = { main = { "STRENGTH", "INTELLECT" }, stamTie = false, lead = "dps",
+	-- 12 Dec 2026 (Shaman controleronde A3 + B3, derde check deel 2: 8 sources put Strength above Intellect and tie
+	-- Intellect to Mental Dexterity 415140, tier 2 = level 15, GEMETEN; none counts Intellect before it): Strength alone
+	-- until Mental Dexterity is known, then Strength > Intellect as before. Strength stays first (Rob, 11 Nov).
+	SHAMAN = { main = { "STRENGTH" }, stamTie = false, lead = "dps",
+		later = { talent = "Mental Dexterity", talentId = 415140, main = { "STRENGTH", "INTELLECT" } },
 		minor = { AGILITY = 0.2, STAMINA = 0.3, ARMOR = 0.02 } },
 	-- 12 Dec 2026 (Mage controleronde A3 T1 + B3 T2): `equal` like every BY_TREE.MAGE row below (was Int 1 / Spi 0.5
 	-- before you chose a direction, a mismatch).
@@ -112,7 +142,7 @@ local BY_TREE = {
 		-- 12 Dec 2026 (Rob via Sparring 12-12: "Wissel op 35 (Aanbevolen)"): was `equal` from level 1, but Intellect gives Ret
 		-- no spell damage before Champion of the Light (35, GEMETEN, A3 + B3). Now Strength first, equal from 35.
 		[3] = { role = "melee", main = { "STRENGTH", "INTELLECT" }, stamTie = false, lead = "dpsspell",
-			later = { talent = "Champion of the Light", main = { "STRENGTH", "INTELLECT", equal = true } },
+			later = { talent = "Champion of the Light", talentId = 1311084, main = { "STRENGTH", "INTELLECT", equal = true } },
 			spellW = 0.5, schools = { "HOLY" }, minor = { AGILITY = 0.2, STAMINA = 0.3, ARMOR = 0.02 } }, -- 6 Dec: as the Shaman
 	},
 	PRIEST = {
@@ -127,7 +157,8 @@ local BY_TREE = {
 	SHAMAN = {
 		[1] = { role = "caster", main = { "INTELLECT", "SPIRIT" }, stamTie = true, lead = "spell", spellW = 1,
 			schools = { "NATURE", "FIRE" } },
-		[2] = { role = "melee", main = { "STRENGTH", "INTELLECT" }, stamTie = false, lead = "dps", -- Blizzard: Strength
+		[2] = { role = "melee", main = { "STRENGTH" }, stamTie = false, lead = "dps", -- Blizzard: Strength
+			later = { talent = "Mental Dexterity", talentId = 415140, main = { "STRENGTH", "INTELLECT" } }, -- 12 Dec 2026: as the class row
 			minor = { AGILITY = 0.2, STAMINA = 0.3, ARMOR = 0.02 } }, -- 6 Dec 2026: as the class row above
 		-- Resto, 25 Nov 2026 (Sparring's research: 6 guides): Intellect above Spirit; was `equal`.
 		[3] = { role = "heal", main = { "INTELLECT", "SPIRIT" }, stamTie = true, lead = "heal", spellW = 1 },

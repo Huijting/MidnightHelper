@@ -17,6 +17,40 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 12 dec (Bouwchat 12-12) — de stand
 
+⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 12-12 (9) of later)** — volgorde (Sparring 12-12):
+   1. **WAPENVAARDIGHEDEN-klus** (EERST, vóór de Druid). Rob, letterlijk: *"wat betreft wapenvaardigheden: zoek het
+      inderdaad maar uit en dan laten bouwen voor alle classes. Het is natuurlijk onzin dat we dat op deze manier doen."*
+      Nu: ForeverDoNow.lua ~r.614-626 en HomeDashboard.lua ~r.288 zeggen "Je kunt nu 6 nieuwe wapenvaardigheden leren
+      (passend bij Beast Mastery, volgens spelersgidsen: 1)". Moet worden (alle classes): kop alleen wat bij de richting
+      past ("Je kunt 1 wapen leren dat bij Beast Mastery past"); kleine regel eronder "N andere kun je ook leren, maar dat
+      hoeft niet"; zonder richting een redelijke tekst (zeg welke); past er niets → geen Doe dit nu-regel, alleen info op
+      de trainer-pagina. Kosten in de tekst als ze GEMETEN zijn. Alle talen, TESTLIJST, IDEEEN. Geen release.
+      Onderzoek: ronde A `docs/forever/WAPENVAARDIGHEID_KOSTEN_A_2026-12-12.md` (10 zilver per vaardigheid, Polearms 1
+      goud, start skill 1, cap 5×level — alles AFGELEID uit gidsen, DB2 heeft geen prijzen). Ronde B (mh-research) liep
+      bij de wissel nog: `WAPENVAARDIGHEID_KOSTEN_B_2026-12-12.md` (ook: hoe MH de lijst bouwt, en of GetTrainerServiceCost
+      de prijs kan meten bij een open trainer). Zonder meting uit het spel: prijs NIET als feit in de tekst.
+   2. **Druid** (zelfde aanpak als Shaman hieronder). Hall of Thanes-zin is al goed. 3. **Priest** (Power Infusion pas
+      NA de tuning van 16 dec, eerst DB2 meten).
+
+🧱 **BOUWCHAT 12-12 (8): SHAMAN KLAAR** (Sparring: klus 6). Geen release.
+   ✅ Controleronde 3×A+B (`SHAMAN_CONTROLERONDE_*`: A1 0F/8T, B1 2F/6T, A2 0F/2T, B2 0F/5T, A3 0F/2T, B3 0F/2T); derde
+   check `SHAMAN_DERDE_CHECK_2026-12-12.md` + `SHAMAN_DERDE_CHECK_DEEL2_2026-12-12.md`; releasepoort
+   `RELEASEPOORT_SHAMAN_ZINNEN_2026-12-12.md` + `RELEASEPOORT_SHAMAN_{A,B}{1,2}_2026-12-12.md`: **0 FOUT in alle 4**.
+   Gebouwd (lijst in het ZINNEN-bestand): Earth Shock uit de "50:"-regels (rangen 48/60), "stronger ranks of your spells,
+   for example"; Stoneskin "you and your group near the totem … Physical damage"; Resto "from friends … (Purge only takes
+   magic off an enemy)"; Ghost Wolf-fout (instant met Improved Ghost Wolf); macroteksten Riptide "while it lasts", Fire
+   Nova "then press again without Shift", Earthbind/Shockswing "(all shocks share one 6-second cooldown)". Alle talen
+   (de/fr/es/esMX/pt/ru door mh-writer, van ons; it heeft deze keys niet).
+   Code: Enhancement-stats `main = { "STRENGTH" }` + `later` Mental Dexterity (8 bronnen, derde check deel 2);
+   **`ns.ForeverLaterKnown`** (ForeverMainStats.lua) zoekt het `later`-talent op naam én `talentId` (ook niet-Engelse
+   clients; zonder spellboek-eis); DoNow StatSentence leest nu `later` (sluit het Ret-open-punt hieronder: "Strength,
+   then Intellect" na 35); `/mh donow check` print de later-beslissing. TalentNext: Stormstrike-commentaar SETTLED.
+   Bevestigd KLOPT (niet veranderd): Windfury "Since 12 Nov", Calls-mana, swing-timer, Flametongue vs Windfury Totem,
+   slijpsteen + imbue, geen Dual Wield, Stormstrike 25, Searing Totem uit een quest.
+   ⏭️ Open: Elemental heeft geen talentvolgorde (B3 T2; keuze voor Rob); Ghost Wolf: wat het spel precies doet bij een
+   cast (TESTLIJST); Reverberation kort de shock-cooldown iets (B1, niet gemeten); B2 T2/T4 macro-randgevallen.
+   TESTLIJST "12 dec (Shaman-controleronde)".
+
 🧱 **BOUWCHAT 12-12 (8)** — tussendoor (Sparring, Rob speelde): **Nu-pagina ververst vanzelf**. Rob: *"ik heb de tas
    gewisseld maar dt blijft in het scherm staan"*. Oorzaak GEMETEN: de Nu-pagina (ForeverOverview) tekende alleen bij
    openen/klik; het losse Doe dit nu-venster wel live. Nu: ForeverDoNow Update → `ns.ForeverOverviewNowChanged(sig)`
@@ -33,8 +67,7 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    (c) Deze chat wisselde laat (~340k): wissel na elke class als de context boven ~200k zit.
    Open punten (niet gebouwd): Demonology heeft geen talentvolgorde in ForeverTalentNext.lua (spelers zien "no talent
    order yet"); FRACE_GNO_2 (algemene Gnome-zin) misschien te stellig over DoTs; Demon Sac-macro zegt "(from level 40)"
-   ook boven 40 zonder Demonic Pact (betere reden-tekst nodig); "Doe dit nu"-statszin (ForeverDoNow r.~328) leest `later`
-   niet, dus Ret toont "Strength, then Intellect" ook na 35; polearm in de Ret-wapenlijst zonder levelgrens (20);
+   ook boven 40 zonder Demonic Pact (betere reden-tekst nodig); ✅ AF (Bouwchat 12-12 (8)): "Doe dit nu"-statszin leest nu `later`; polearm in de Ret-wapenlijst zonder levelgrens (20);
    Blessing of Freedom (HowToPlay r.~158) zegt niet dat hij je andere blessing vervangt; Seal of Fury duurt 30 s maar de
    tank-zin zet hem "before the dungeon" (B1 releasepoort, bijvangst, niet nagelezen). Releasepoort-B2 Paladin (TWIJFEL,
    één helper, niet gebouwd): Light's Vigil geeft alleen je VOLGENDE Holy Shock geen cooldown; Divine Intervention-why

@@ -385,7 +385,7 @@ Ein **Waffen-Buff** legt 60 Minuten lang Kraft auf deine Waffe. Du hast einen gl
 - **C** = Welle der Heilung (1): deine große Heilung.
 - Waffe des Felsbeißers (1) kommt auf Block D (siehe oben).
 - **E** = Erdschock (4): deine **Unterbrechung** (sie stoppt den Zauber eines Gegners), und Schaden.
-- **Z** = Totem der Steinhaut (4, aus einer Quest): Du nimmst weniger Schaden von Nahkampftreffern. **Nahkampf** = Kämpfen aus der Nähe.
+- **Z** = Totem der Steinhaut (4, aus einer Quest): Du und deine Gruppe in der Nähe des Totems nehmt weniger körperlichen Schaden, zum Beispiel durch Nahkampftreffer. **Nahkampf** = Kämpfen aus der Nähe.
 - **V** = Totem der Erdbindung (6): verlangsamt Gegner in seiner Nähe. Abklingzeit 15 Sekunden.
 - **F** = Totem der Steinklaue (8): bringt Gegner um es herum dazu, das Totem anzugreifen. Abklingzeit 30 Sekunden.
 - **Shift-Z** = Blitzschlagschild (8): ein Schild auf dir selbst. Nur ein Schild gleichzeitig.
@@ -415,7 +415,7 @@ Waffen-Buff an (Block D), Blitzschlagschild an (Shift-Z). Totem der Verbrennung 
 - Feuernova (Shift-4) drücken, ohne dass ein Feuer-Totem steht. Es braucht eins deiner Feuer-Totems (wie Totem der Verbrennung oder Totem der glühenden Magma). Es trifft die Gegner nahe diesem Totem, nicht die nahe bei dir.
 - Ein Totem ohne seinen Totem-Gegenstand aufstellen. Jedes Element braucht seinen eigenen Totem-Gegenstand in deinen Taschen (nicht in der Bank), aus einer Klassenquest.
 - Denken, dass ein Widerstandstotem zum Element in seinem Namen gehört. Totem des Frostwiderstands ist ein Feuer-Totem, Totem des Feuerwiderstands ein Wasser-Totem und Totem des Naturwiderstands ein Luft-Totem: Jedes braucht diesen Totem-Gegenstand und ersetzt dein anderes Totem dieses Elements.
-- In Geisterwolf zaubern. Deine Zauber sind nicht für den Wolf gemacht. Verlass zuerst Geisterwolf, dann zaubere.
+- In Geisterwolf zaubern. In Wolfsgestalt kannst du deine Zauber nicht wirken: Verlass sie zuerst. Zurück in den Wolf ist wieder ein Zauber von 3 Sekunden (sofort mit dem Talent Verbesserter Geisterwolf), also zaubere, bevor du die Gestalt wechselst.
 - Den Waffen-Buff vergessen. Er hält 60 Minuten und liegt nicht auf dem Block: Er liegt auf deinen eigenen Alt-Tasten (Block D).
 - Zwei Schilde erwarten. Sobald du Wasserschild hast, wirkt Shift-Z diesen, nicht Blitzschlagschild.]] },
 	},
@@ -915,7 +915,7 @@ Wenig Gesundheit: Welle der Heilung (**C**). Gegner zu nah: Totem der Erdbindung
 - 20: Frostschock (**4**), Geisterwolf (**R**), Ruf der Elemente (**Ctrl-1**). Elementarfokus (ein Talent, passiv). Danach Totemischer Ruf (**Shift-R**) mit 22. Erdgebunden (ein Talent) mit 25: Totem der Erdbindung (**V**) hält Gegner 5 Sekunden lang an ihrem Platz fest, nur in dem Moment, in dem du es aufstellst. Totem der glühenden Magma (Block D) mit 26.
 - 30: Ruf des Donners (ein Talent, passiv). Totem der Erdung (**X**), Ruf der Urahnen (**Ctrl-2**), Reinkarnation (passiv). Blitzschlag-Überladung (ein Talent, passiv). Danach Kettenblitzschlag (**Shift-1**) mit 32, Elementarfuror (ein Talent, passiv) mit 35.
 - 40: Blitzbeherrschung (**Q**, ein Talent): 15 Sekunden lang wird Blitzschlag 0,5 Sekunden schneller gewirkt, und Kettenblitzschlag hat keine Abklingzeit; Abklingzeit 2 Minuten. Ruf der Geister (**Ctrl-3**), Kettenheilung (**Shift-2**). Panzer beim Lehrer: dann kannst du Schwere Rüstung tragen.
-- 50: stärkere Ränge von Blitzschlag, Kettenblitzschlag, Erdschock, Flammenschock, Feuernova und Totem der Verbrennung; nichts Neues für diese Rolle.
+- 50: stärkere Ränge deiner Zauber, zum Beispiel Blitzschlag, Kettenblitzschlag, Flammenschock, Feuernova und Totem der Verbrennung; nichts Neues für diese Rolle.
 - 60: wieder stärkere Ränge; nichts Neues für diese Rolle.
 **Anfängerfehler:**
 - Erdschock für Schaden in einer Gruppe. Er macht viel **Bedrohung** (wie sehr ein Gegner dich angreifen will). Und er teilt seine Abklingzeit mit Flammenschock: Danach hast du keine Unterbrechung.
@@ -938,14 +938,14 @@ Nach dem Kampf: Welle der Heilung (**C**). Notfall im Kampf: Geringe Welle der H
 - 20: Geisterwolf (**R**), Frostschock (**4**), Geringe Welle der Heilung (**F2**), Ruf der Elemente (**Ctrl-1**). Schamanistischer Fokus (ein Talent, passiv): Schocks und Blitzschlagschild kosten 45% weniger Mana. Danach Sturmschlag (**1**, ein Talent) mit 25. Schlaghagel (ein Talent, passiv) ab 25. Verbesserter Geisterwolf (ein Talent) ab 25: Geisterwolf wird schneller gewirkt (spontan mit beiden Punkten) und wirkt auch drinnen; die Guides nehmen ihn auf sehr unterschiedlichen Stufen. Totem der glühenden Magma (Block D) mit 26.
 - 30: Waffe des Windzorns (Block D). Verbesserter Sturmschlag und Waffen der Geister (Talente). Totem der Erdung (**X**), Ruf der Urahnen (**Ctrl-2**). Danach Totem des Windzorns mit 32 (keine Taste: nutz die Totemleiste), Kettenblitzschlag (**Shift-1**) mit 32, Waffe des Mahlstroms (ein Talent, passiv) mit 35.
 - 40: Zorn des Scharfsehers (**Q**, ein Talent): Du schlägst 25 Sekunden lang 30% schneller zu; nur deine Waffentreffer, nicht deine Zauber. Abklingzeit 3 Minuten. Nicht jeder Guide nimmt ihn mit 40: Manche gehen zuerst in Wiederherstellung, für Mana. Ruf der Geister (**Ctrl-3**), Panzer beim Lehrer (Schwere Rüstung), eine stärkere Waffe des Windzorns. Danach Totem der luftgleichen Anmut mit 42 (keine Taste: nutz die Totemleiste).
-- 50: stärkere Ränge von Waffe des Windzorns, Waffe des Felsbeißers, Erdschock, Blitzschlag und Totem der Erdstärke; nichts Neues für diese Rolle.
+- 50: stärkere Ränge deiner Zauber, zum Beispiel Waffe des Windzorns, Waffe des Felsbeißers, Blitzschlag und Totem der Erdstärke; nichts Neues für diese Rolle.
 - 60: wieder stärkere Ränge; nichts Neues für diese Rolle.
 **Anfängerfehler:**
 - Blitzschlag mit weniger als 5 Stapeln Waffe des Mahlstroms. Er setzt deinen Schlagtimer zurück. Die Stapel wirken nur für Blitzschlag (schneller, billiger und stärker): nicht Heilungen, nicht Kettenblitzschlag.
 - Waffe des Felsbeißers in einer Gruppe, während du den Schaden machst, sobald du Waffen der Geister hast. Mit Felsbeißer machst du 30% mehr Bedrohung, ohne ihn 30% weniger. Nimm Flammenzunge oder Windzorn.
 - Einen Spott suchen. Der Schamane hat keinen. Totem der Steinklaue (**F**) bringt Gegner dazu, das Totem anzugreifen, nicht dich.]] },
 			{ band = 3, title = "Wiederherstellung: Heiler", body = [[
-Ab Stufe 1: Welle der Heilung hast du von Anfang an, und sie ist deine wichtigste Heilung beim Leveln. Die Guides raten davon ab, allein als Wiederherstellung zu leveln (Gegner sterben langsam), aber in einer Gruppe ist es gut. Zwischen Dungeons questest du mit Blitzschlag und Flammenschock. Springflut ist ein Talent, frühestens 40. Ein Schamane kann Gift und Krankheit entfernen, aber keine Flüche und keine Magie.
+Ab Stufe 1: Welle der Heilung hast du von Anfang an, und sie ist deine wichtigste Heilung beim Leveln. Die Guides raten davon ab, allein als Wiederherstellung zu leveln (Gegner sterben langsam), aber in einer Gruppe ist es gut. Zwischen Dungeons questest du mit Blitzschlag und Flammenschock. Springflut ist ein Talent, frühestens 40. Ein Schamane kann Gift und Krankheit von Freunden entfernen, aber keine Flüche und keine Magie (Reinigen nimmt nur einem Gegner Magie ab).
 **Einfache Reihenfolge (in einer Gruppe):**
 Bevor du anfängst: Wasserschild (**Shift-Z**, ab 20). Totems aufstellen: Ruf der Elemente (**Ctrl-1**, ab 20), vor dem Pull.
 1. Springflut (**Shift-F1**, ab 40) auf den Tank oder auf den, der Schaden nimmt.

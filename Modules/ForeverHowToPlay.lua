@@ -392,7 +392,7 @@ A **weapon buff** puts power on your weapon for 60 minutes. You have one at a ti
 - **C** = Healing Wave (1): your big heal.
 - Rockbiter Weapon (1) goes on block D (see above).
 - **E** = Earth Shock (4): your **interrupt** (it stops an enemy's spell), and damage.
-- **Z** = Stoneskin Totem (4, from a quest): you take less damage from melee hits. **Melee** = fighting up close.
+- **Z** = Stoneskin Totem (4, from a quest): you and your group near the totem take less Physical damage, such as melee hits. **Melee** = fighting up close.
 - **V** = Earthbind Totem (6): slows enemies near it. Cooldown 15 seconds.
 - **F** = Stoneclaw Totem (8): makes enemies around it attack the totem. Cooldown 30 seconds.
 - **Shift-Z** = Lightning Shield (8): a shield on yourself. Only one shield at a time.
@@ -422,7 +422,7 @@ Weapon buff on (block D), Lightning Shield on (Shift-Z). Searing Totem (5) down.
 - Pressing Fire Nova (Shift-4) with no Fire totem down. It needs one of your Fire totems (like Searing or Magma). It hits the enemies near that totem, not the ones near you.
 - Placing a totem without its Totem item. Each element needs its own Totem item in your bags (not in the bank), from a class quest.
 - Thinking a resistance totem uses the element in its name. Frost Resistance Totem is a Fire totem, Fire Resistance Totem a Water totem and Nature Resistance Totem an Air totem: each needs that Totem item and replaces your other totem of that element.
-- Casting in Ghost Wolf. Your spells are not made for the wolf. Leave Ghost Wolf first, then cast.
+- Casting in Ghost Wolf. Your spells cannot be cast in wolf form: leave it first. Getting back in is another 3-second cast (instant with the Improved Ghost Wolf talent), so cast before you shift.
 - Forgetting the weapon buff. It lasts 60 minutes and it is not on the block: it is on your own Alt keys (block D).
 - Expecting two shields. Once you have Water Shield, Shift-Z casts that one, not Lightning Shield.]] },
 	},
@@ -934,7 +934,7 @@ Low on health: Healing Wave (**C**). Enemy too close: Earthbind Totem (**V**, fr
 - 20: Frost Shock (**4**), Ghost Wolf (**R**), Call of the Elements (**Ctrl-1**). Elemental Focus (a talent, passive). Then Totemic Call (**Shift-R**) at 22. Earthbound (a talent) at 25: Earthbind Totem (**V**) holds enemies in place for 5 seconds, only at the moment you put it down. Magma Totem (block D) at 26.
 - 30: Call of Thunder (a talent, passive). Grounding Totem (**X**), Call of the Ancestors (**Ctrl-2**), Reincarnation (passive). Lightning Overload (a talent, passive). Then Chain Lightning (**Shift-1**) at 32, Elemental Fury (a talent, passive) at 35.
 - 40: Lightning Mastery (**Q**, a talent): for 15 seconds Lightning Bolt casts 0.5 seconds faster and Chain Lightning has no cooldown; cooldown 2 minutes. Call of the Spirits (**Ctrl-3**), Chain Heal (**Shift-2**). Mail armor at the trainer.
-- 50: stronger ranks of Lightning Bolt, Chain Lightning, Earth Shock, Flame Shock, Fire Nova and Searing Totem; nothing new for this role.
+- 50: stronger ranks of your spells, for example Lightning Bolt, Chain Lightning, Flame Shock, Fire Nova and Searing Totem; nothing new for this role.
 - 60: stronger ranks again; nothing new for this role.
 **Beginner mistakes:**
 - Earth Shock for damage in a group. It causes a lot of **threat** (how much an enemy wants to attack you). And it shares its cooldown with Flame Shock: after that you have no interrupt.
@@ -957,14 +957,14 @@ After the fight: Healing Wave (**C**). Emergency during a fight: Lesser Healing 
 - 20: Ghost Wolf (**R**), Frost Shock (**4**), Lesser Healing Wave (**F2**), Call of the Elements (**Ctrl-1**). Shamanistic Focus (a talent, passive): Shocks and Lightning Shield cost 45% less mana. Then Stormstrike (**1**, a talent) at 25. Flurry (a talent, passive) from 25. Improved Ghost Wolf (a talent) from 25: Ghost Wolf casts faster (instant with both points) and works indoors too; the guides take it at very different levels. Magma Totem (block D) at 26.
 - 30: Windfury Weapon (block D). Improved Stormstrike and Spirit Weapons (talents). Grounding Totem (**X**), Call of the Ancestors (**Ctrl-2**). Then Windfury Totem at 32 (no key: use the totem bar), Chain Lightning (**Shift-1**) at 32, Maelstrom Weapon (a talent, passive) at 35.
 - 40: Rage of the Farseer (**Q**, a talent): you hit 30% faster for 25 seconds; only your weapon hits, not your spells. Cooldown 3 minutes. Not every guide takes it at 40: some first go into Restoration for mana. Call of the Spirits (**Ctrl-3**), mail armor, a stronger Windfury Weapon. Then Grace of Air Totem at 42 (no key: use the totem bar).
-- 50: stronger ranks of Windfury Weapon, Rockbiter Weapon, Earth Shock, Lightning Bolt and Strength of Earth Totem; nothing new for this role.
+- 50: stronger ranks of your spells, for example Windfury Weapon, Rockbiter Weapon, Lightning Bolt and Strength of Earth Totem; nothing new for this role.
 - 60: stronger ranks again; nothing new for this role.
 **Beginner mistakes:**
 - Lightning Bolt with fewer than 5 stacks of Maelstrom Weapon. It resets your swing timer. The stacks only work for Lightning Bolt (faster, cheaper and stronger): not heals, not Chain Lightning.
 - Rockbiter Weapon in a group while you deal the damage, once you have Spirit Weapons. With Rockbiter you make 30% more threat, without it 30% less. Use Flametongue or Windfury.
 - Looking for a taunt. The Shaman has none. Stoneclaw Totem (**F**) makes enemies attack the totem, not you.]] },
 		{ band = 3, title = "Restoration: healer", healer = true, body = [[
-From level 1: Healing Wave is there from the start, and it is your main heal while levelling. The guides do not advise levelling alone as Restoration (enemies die slowly), but it is good in a group. Between dungeons you quest with Lightning Bolt and Flame Shock. Riptide is a talent, 40 at the earliest. A Shaman can remove Poison and Disease, but no curses and no magic.
+From level 1: Healing Wave is there from the start, and it is your main heal while levelling. The guides do not advise levelling alone as Restoration (enemies die slowly), but it is good in a group. Between dungeons you quest with Lightning Bolt and Flame Shock. Riptide is a talent, 40 at the earliest. A Shaman can remove Poison and Disease from friends, but no curses and no magic (Purge only takes magic off an enemy).
 **Simple order (in a group):**
 Before you start: Water Shield (**Shift-Z**, from 20). Totems down: Call of the Elements (**Ctrl-1**, from 20), before the pull.
 1. Riptide (**Shift-F1**, from 40) on the tank or on whoever takes damage.

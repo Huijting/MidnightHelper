@@ -386,7 +386,7 @@ Un **buff de arma** pone poder en tu arma durante 60 minutos. Tienes uno a la ve
 - **C** = Ola de sanación (1): tu gran cura.
 - Arma Muerdepiedras (1) va en el bloque D (mira arriba).
 - **E** = Choque de tierra (4): tu **interrupción** (detiene el hechizo de un enemigo), y daño.
-- **Z** = Tótem Piel de piedra (4, de una misión): recibes menos daño de los golpes cuerpo a cuerpo. **Cuerpo a cuerpo** = luchar de cerca.
+- **Z** = Tótem Piel de piedra (4, de una misión): tú y tu grupo cerca del tótem reciben menos daño físico, como el de los golpes cuerpo a cuerpo. **Cuerpo a cuerpo** = luchar de cerca.
 - **V** = Tótem Nexo Terrestre (6): ralentiza a los enemigos que están cerca. Reutilización de 15 segundos.
 - **F** = Tótem Garra de piedra (8): hace que los enemigos de alrededor ataquen al tótem. Reutilización de 30 segundos.
 - **Shift-Z** = Escudo de relámpagos (8): un escudo sobre ti mismo. Solo un escudo a la vez.
@@ -416,7 +416,7 @@ Buff de arma puesto (bloque D), Escudo de relámpagos puesto (Shift-Z). Tótem a
 - Pulsar Nova de Fuego (Shift-4) sin un tótem de Fuego colocado. Necesita uno de tus tótems de Fuego (como Tótem abrasador o Tótem de Magma). Golpea a los enemigos que están cerca de ese tótem, no a los que están cerca de ti.
 - Colocar un tótem sin su objeto Tótem. Cada elemento necesita su propio objeto Tótem en tus bolsas (no en el banco), de una misión de clase.
 - Pensar que un tótem de resistencia usa el elemento de su nombre. Tótem de resistencia a la Escarcha es un tótem de Fuego, Tótem de resistencia al fuego un tótem de Agua y Tótem de resistencia a la Naturaleza un tótem de Aire: cada uno necesita ese objeto Tótem y sustituye a tu otro tótem de ese elemento.
-- Lanzar hechizos en Lobo fantasmal. Tus hechizos no están hechos para el lobo. Sal primero de Lobo fantasmal, y luego lanza.
+- Lanzar hechizos en Lobo fantasmal. En forma de lobo no puedes lanzar tus hechizos: sal de ella primero. Volver a ella es otro lanzamiento de 3 segundos (instantáneo con el talento Lobo fantasmal mejorado), así que lanza antes de cambiar de forma.
 - Olvidar el buff de arma. Dura 60 minutos y no está en el bloque: está en tus propias teclas Alt (bloque D).
 - Esperar dos escudos. En cuanto tienes Escudo de agua, Shift-Z lanza ese, no Escudo de relámpagos.]] },
 	},
@@ -915,7 +915,7 @@ Poca salud: Ola de sanación (**C**). Enemigo demasiado cerca: Tótem Nexo Terre
 - 20: Choque de Escarcha (**4**), Lobo fantasmal (**R**), Llamada de los elementos (**Ctrl-1**). Enfoque elemental (un talento, pasivo). Luego Llamado totémico (**Shift-R**) en el 22. Vinculado a la tierra (un talento) en el 25: Tótem Nexo Terrestre (**V**) retiene a los enemigos en su sitio durante 5 segundos, solo en el momento en que lo colocas. Tótem de Magma (bloque D) en el 26.
 - 30: Llamada del trueno (un talento, pasivo). Tótem derribador (**X**), Llamada de los ancestros (**Ctrl-2**), Reencarnación (pasiva). Sobrecarga eléctrica (un talento, pasivo). Luego Cadena de relámpagos (**Shift-1**) en el 32, Furia elemental (un talento, pasivo) en el 35.
 - 40: Maestría en relámpagos (**Q**, un talento): durante 15 segundos Descarga de relámpagos se lanza 0,5 segundos más rápido y Cadena de relámpagos no tiene reutilización; reutilización de 2 minutos. Llamada de los espíritus (**Ctrl-3**), Sanación en cadena (**Shift-2**). Malla en el instructor.
-- 50: rangos más fuertes de Descarga de relámpagos, Cadena de relámpagos, Choque de tierra, Choque de llamas, Nova de Fuego y Tótem abrasador; nada nuevo para este rol.
+- 50: rangos más fuertes de tus hechizos, por ejemplo Descarga de relámpagos, Cadena de relámpagos, Choque de llamas, Nova de Fuego y Tótem abrasador; nada nuevo para este rol.
 - 60: otra vez rangos más fuertes; nada nuevo para este rol.
 **Errores de principiante:**
 - Choque de tierra para hacer daño en un grupo. Causa mucha **amenaza** (las ganas que tiene un enemigo de atacarte). Y comparte su reutilización con Choque de llamas: después ya no tienes interrupción.
@@ -938,14 +938,14 @@ Después del combate: Ola de sanación (**C**). Emergencia durante un combate: O
 - 20: Lobo fantasmal (**R**), Choque de Escarcha (**4**), Ola de sanación inferior (**F2**), Llamada de los elementos (**Ctrl-1**). Enfoque chamanístico (un talento, pasivo): los choques y Escudo de relámpagos cuestan un 45% menos de maná. Luego Golpe de tormenta (**1**, un talento) en el 25. Aluvión (un talento, pasivo) desde el 25. Lobo fantasmal mejorado (un talento) desde el 25: Lobo fantasmal se lanza más rápido (instantáneo con los dos puntos) y también funciona en interiores; las guías lo toman en niveles muy distintos. Tótem de Magma (bloque D) en el 26.
 - 30: Arma Viento Furioso (bloque D). Golpe de tormenta mejorado y Parar (talentos). Tótem derribador (**X**), Llamada de los ancestros (**Ctrl-2**). Luego Tótem Viento Furioso en el 32 (sin tecla: usa la barra de tótems), Cadena de relámpagos (**Shift-1**) en el 32, Arma vorágine (un talento, pasivo) en el 35.
 - 40: Ira del clarividente (**Q**, un talento): golpeas un 30% más rápido durante 25 segundos; solo golpea tu arma, no tus hechizos. Reutilización de 3 minutos. No todas las guías lo toman en el 40: algunas van primero a Restauración por el maná. Llamada de los espíritus (**Ctrl-3**), Malla en el instructor, un Arma Viento Furioso más fuerte. Luego Tótem Gracia del aire en el 42 (sin tecla: usa la barra de tótems).
-- 50: rangos más fuertes de Arma Viento Furioso, Arma Muerdepiedras, Choque de tierra, Descarga de relámpagos y Tótem Fuerza de la tierra; nada nuevo para este rol.
+- 50: rangos más fuertes de tus hechizos, por ejemplo Arma Viento Furioso, Arma Muerdepiedras, Descarga de relámpagos y Tótem Fuerza de la tierra; nada nuevo para este rol.
 - 60: otra vez rangos más fuertes; nada nuevo para este rol.
 **Errores de principiante:**
 - Descarga de relámpagos con menos de 5 acumulaciones de Arma vorágine. Reinicia tu temporizador de golpe. Las acumulaciones solo sirven para Descarga de relámpagos (más rápida, más barata y más fuerte): no a las curas, no a Cadena de relámpagos.
 - Arma Muerdepiedras en un grupo mientras tú haces el daño, cuando ya tienes Parar. Con Muerdepiedras haces un 30% más de amenaza, sin ella un 30% menos. Usa Lengua de Fuego o Viento Furioso.
 - Buscar una provocación. El Chamán no tiene ninguna. Tótem Garra de piedra (**F**) hace que los enemigos ataquen al tótem, no a ti.]] },
 			{ band = 3, title = "Restauración: sanador", body = [[
-Desde el nivel 1: Ola de sanación la tienes desde el principio, y es tu cura principal mientras subes de nivel. Las guías no aconsejan subir de nivel en solitario como Restauración (los enemigos mueren despacio), pero es buena en grupo. Entre calabozos haces misiones con Descarga de relámpagos y Choque de llamas. Mareas Vivas es un talento, como pronto en el 40. Un Chamán puede quitar Veneno y Enfermedad, pero ni maldiciones ni magia.
+Desde el nivel 1: Ola de sanación la tienes desde el principio, y es tu cura principal mientras subes de nivel. Las guías no aconsejan subir de nivel en solitario como Restauración (los enemigos mueren despacio), pero es buena en grupo. Entre calabozos haces misiones con Descarga de relámpagos y Choque de llamas. Mareas Vivas es un talento, como pronto en el 40. Un Chamán puede quitar Veneno y Enfermedad a sus amigos, pero ni maldiciones ni magia (Purgar solo quita magia a un enemigo).
 **Orden sencillo (en grupo):**
 Antes de empezar: Escudo de agua (**Shift-Z**, desde el 20). Tótems al suelo: Llamada de los elementos (**Ctrl-1**, desde el 20), antes del pull.
 1. Mareas Vivas (**Shift-F1**, desde el 40) en el tanque o en quien reciba daño.

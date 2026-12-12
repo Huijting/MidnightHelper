@@ -386,7 +386,7 @@ Un **buff d'arme** donne de la puissance à ton arme pendant 60 minutes. Tu en a
 - **C** = Vague de soins (1) : ton gros soin.
 - Arme Croque-roc (1) va sur le bloc D (voir plus haut).
 - **E** = Horion de terre (4) : ton **interruption** (elle arrête le sort d'un ennemi), et des dégâts.
-- **Z** = Totem de Peau de pierre (4, via une quête) : tu subis moins de dégâts des coups au corps à corps. **Corps à corps** = se battre de près.
+- **Z** = Totem de Peau de pierre (4, via une quête) : toi et ton groupe près du totem subissez moins de dégâts physiques, comme les coups au corps à corps. **Corps à corps** = se battre de près.
 - **V** = Totem de lien terrestre (6) : ralentit les ennemis près de lui. Cooldown de 15 secondes.
 - **F** = Totem de Griffes de pierre (8) : force les ennemis autour de lui à attaquer le totem. Cooldown de 30 secondes.
 - **Shift-Z** = Bouclier de foudre (8) : un bouclier sur toi. Un seul bouclier à la fois.
@@ -416,7 +416,7 @@ Buff d'arme actif (bloc D), Bouclier de foudre actif (Shift-Z). Pose le Totem in
 - Appuyer sur Nova de feu (Shift-4) sans totem de Feu posé. Elle a besoin d'un de tes totems de Feu (comme Totem incendiaire ou Totem de Magma). Elle frappe les ennemis près de ce totem, pas ceux près de toi.
 - Poser un totem sans son objet totem. Chaque élément a besoin de son propre objet totem dans tes sacs (pas à la banque), reçu avec une quête de classe.
 - Croire qu'un totem de résistance utilise l'élément de son nom. Totem de résistance au Givre est un totem de Feu, Totem de résistance au Feu un totem d'Eau et Totem de résistance à la Nature un totem d'Air : chacun demande cet objet totem et remplace ton autre totem de cet élément.
-- Lancer des sorts en Loup fantôme. Tes sorts ne sont pas faits pour le loup. Quitte d'abord Loup fantôme, puis lance tes sorts.
+- Lancer des sorts en Loup fantôme. Tu ne peux pas lancer tes sorts en forme de loup : quitte-la d'abord. Y revenir demande encore un sort de 3 secondes (instantané avec le talent Loup fantôme amélioré), alors lance tes sorts avant de changer de forme.
 - Oublier le buff d'arme. Il dure 60 minutes et il n'est pas sur le bloc : il est sur tes propres touches Alt (bloc D).
 - Attendre deux boucliers. Dès que tu as Bouclier d’eau, Shift-Z lance celui-ci, pas Bouclier de foudre.]] },
 	},
@@ -915,7 +915,7 @@ Peu de vie : Vague de soins (**C**). Ennemi trop près : Totem de lien terrestre
 - 20 : Horion de givre (**4**), Loup fantôme (**R**), Appel des éléments (**Ctrl-1**). Focalisation élémentaire (un talent, passif). Puis Appel totémique (**Shift-R**) au 22. Lien terrestre (un talent) au 25 : Totem de lien terrestre (**V**) immobilise les ennemis pendant 5 secondes, seulement au moment où tu le poses. Totem de Magma (bloc D) au 26.
 - 30 : Appel de la foudre (un talent, passif). Totem de Glèbe (**X**), Appel des ancêtres (**Ctrl-2**), Réincarnation (passif). Surcharge de foudre (un talent, passif). Puis Chaîne d'éclairs (**Shift-1**) au 32, Fureur élémentaire (un talent, passif) au 35.
 - 40 : Maîtrise de la foudre (**Q**, un talent) : pendant 15 secondes, Eclair s'incante 0,5 seconde plus vite et Chaîne d'éclairs n'a pas de cooldown ; cooldown 2 minutes. Appel des esprits (**Ctrl-3**), Salve de guérison (**Shift-2**). Mailles chez le maître de classe.
-- 50 : rangs plus forts d'Eclair, Chaîne d'éclairs, Horion de terre, Horion de flammes, Nova de feu et Totem incendiaire ; rien de nouveau pour ce rôle.
+- 50 : rangs plus forts de tes sorts, par exemple Eclair, Chaîne d'éclairs, Horion de flammes, Nova de feu et Totem incendiaire ; rien de nouveau pour ce rôle.
 - 60 : encore des rangs plus forts ; rien de nouveau pour ce rôle.
 **Erreurs de débutant :**
 - Horion de terre pour faire des dégâts en groupe. Il crée beaucoup de **menace** (à quel point un ennemi veut t'attaquer). Et il partage son cooldown avec Horion de flammes : après ça, tu n'as plus d'interruption.
@@ -938,14 +938,14 @@ Après le combat : Vague de soins (**C**). Urgence pendant un combat : Vague de 
 - 20 : Loup fantôme (**R**), Horion de givre (**4**), Vague de soins inférieurs (**F2**), Appel des éléments (**Ctrl-1**). Focalisation chamanique (un talent, passif) : les horions et Bouclier de foudre coûtent 45 % de mana en moins. Puis Courroux naturel (**1**, un talent) au 25. Rafale (un talent, passif) dès 25. Loup fantôme amélioré (un talent) dès 25 : Loup fantôme se lance plus vite (instantané avec les deux points) et marche aussi à l'intérieur ; les guides le prennent à des niveaux très différents. Totem de Magma (bloc D) au 26.
 - 30 : Arme Furie-des-vents (bloc D). Frappe-tempête amélioré et Armes spirituelles (des talents). Totem de Glèbe (**X**), Appel des ancêtres (**Ctrl-2**). Puis Totem Furie-des-vents au 32 (pas de touche : utilise la Barre de totems), Chaîne d'éclairs (**Shift-1**) au 32, Arme du Maelström (un talent, passif) au 35.
 - 40 : Rage long-voyante (**Q**, un talent) : tu frappes 30 % plus vite pendant 25 secondes ; seulement les coups de ton arme, pas tes sorts. Cooldown 3 minutes. Tous les guides ne la prennent pas au 40 : certains vont d'abord en Restauration pour le mana. Appel des esprits (**Ctrl-3**), les Mailles, une Arme Furie-des-vents plus forte. Puis Totem de Grâce aérienne au 42 (pas de touche : utilise la Barre de totems).
-- 50 : rangs plus forts d'Arme Furie-des-vents, Arme Croque-roc, Horion de terre, Eclair et Totem de Force de la Terre ; rien de nouveau pour ce rôle.
+- 50 : rangs plus forts de tes sorts, par exemple Arme Furie-des-vents, Arme Croque-roc, Eclair et Totem de Force de la Terre ; rien de nouveau pour ce rôle.
 - 60 : encore des rangs plus forts ; rien de nouveau pour ce rôle.
 **Erreurs de débutant :**
 - Eclair avec moins de 5 cumuls d'Arme du Maelström. Il remet ton temps d'attaque à zéro. Les cumuls ne marchent que pour Eclair (plus rapide, moins cher et plus fort) : pas les soins, pas Chaîne d'éclairs.
 - Arme Croque-roc en groupe quand c'est toi qui fais les dégâts, une fois que tu as Armes spirituelles. Avec Croque-roc, tu crées 30 % de menace en plus, sans elle 30 % en moins. Utilise Langue de feu ou Furie-des-vents.
 - Chercher une provocation. Le Chaman n'en a pas. Totem de Griffes de pierre (**F**) force les ennemis à attaquer le totem, pas toi.]] },
 			{ band = 3, title = "Restauration : soigneur", body = [[
-Dès le niveau 1 : Vague de soins est là dès le début, et c'est ton soin principal pour monter de niveau. Les guides déconseillent de monter de niveau seul en Restauration (les ennemis meurent lentement), mais elle est bonne en groupe. Entre les donjons, tu fais tes quêtes avec Eclair et Horion de flammes. Remous est un talent, au plus tôt au niveau 40. Un Chaman peut retirer le Poison et la Maladie, mais pas les malédictions ni la magie.
+Dès le niveau 1 : Vague de soins est là dès le début, et c'est ton soin principal pour monter de niveau. Les guides déconseillent de monter de niveau seul en Restauration (les ennemis meurent lentement), mais elle est bonne en groupe. Entre les donjons, tu fais tes quêtes avec Eclair et Horion de flammes. Remous est un talent, au plus tôt au niveau 40. Un Chaman peut retirer le Poison et la Maladie de ses amis, mais pas les malédictions ni la magie (Expiation retire seulement la magie d'un ennemi).
 **Ordre simple (en groupe) :**
 Avant de commencer : Bouclier d’eau (**Shift-Z**, dès 20). Totems posés : Appel des éléments (**Ctrl-1**, dès 20), avant d’attirer.
 1. Remous (**Shift-F1**, dès 40) sur le tank ou sur celui qui prend des dégâts.

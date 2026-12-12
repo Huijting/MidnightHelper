@@ -35,6 +35,23 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 12 dec (Shaman-controleronde) — FOREVER, Shaman (`/reload` is genoeg)
+
+Helpers keken alle Shaman-teksten na (3 stukken × 2), daarna een derde check en een releasepoort (0 fouten). Dit veranderde.
+- [ ] "How you play" → Shaman: Stoneskin Totem "you and your group near the totem take less Physical damage, such as melee
+      hits"; Ghost Wolf-fout "cannot be cast in wolf form: leave it first … (instant with the Improved Ghost Wolf talent)".
+- [ ] Elemental en Enhancement, regel "50:": "stronger ranks of your spells, for example …", zonder Earth Shock (die
+      wordt pas op 60 weer sterker).
+- [ ] Restoration: "remove Poison and Disease from friends, but no curses and no magic (Purge only takes magic off an enemy)".
+- [ ] Macroteksten (Toetsen & macro's): Riptide "while it lasts, your Chain Heal on them heals more"; Fire Nova "Shift =
+      drop a Searing Totem, then press again without Shift"; Earthbind en Flame Shock-swing "(all shocks share one
+      6-second cooldown)".
+- [ ] Enhancement onder level 15 (zonder Mental Dexterity): "Doe dit nu" en de groene tooltipregel noemen alleen
+      **Strength**. Met Mental Dexterity: "Strength, then Intellect". Op een Ret Paladin vanaf Champion of the Light (35):
+      "Strength and Intellect count the same". Klopt het niet: `/mh donow check`, regel "later: … ON/off, …".
+- [ ] Ghost Wolf, even proberen: druk in wolfsvorm op Healing Wave. Gaat de wolf weg, of krijg je een rode foutmelding?
+      (Zeg welke; de tekst dekt nu allebei.)
+
 ## 12 dec (avond: Nu-pagina ververst vanzelf) — FOREVER (`/reload` is genoeg)
 
 Rob, letterlijk: *"ik heb de tas gewisseld maar dt blijft in het scherm staan, kan dat dynamisch worden geupdate ??"*

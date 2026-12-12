@@ -304,7 +304,7 @@ local function MainFor(def)
 		return nil
 	end
 	local main = def.main
-	if def.later and ns.ForeverKnownSpell and ns.ForeverKnownSpell(def.later.talent) then
+	if def.later and ns.ForeverLaterKnown and ns.ForeverLaterKnown(def.later) then
 		main = def.later.main
 	end
 	local inMain = {}

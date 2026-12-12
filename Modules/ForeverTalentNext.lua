@@ -42,7 +42,9 @@ local DEFAULT = { PALADIN = 3, SHAMAN = 2, DRUID = 2, MAGE = 3, PRIEST = 3, ROGU
 	`to` = the rank this step brings the talent to (a talent of 5 ranks in one go = one step with to = 5). ]]
 -- 21 Nov 2026, Fable check (one read-only round over all 15 orders, 314 steps, Rob: "om het 1 keer goed na te laten
 -- kijken"): every id, rank, band, source sequence, row gate and prerequisite OK (GEMETEN, two checkers + negative
--- controls). Open, not settled by data: Stormstrike 17364 (SpellLevels 40, untouched from Classic Era; guides 25) and
+-- controls). Stormstrike 17364: SETTLED 12 Dec 2026 (Shaman derde check deel 2): tier 15 points = level 25 (TraitCond,
+-- GEMETEN); SpellLevels 40 is an Era leftover like Mortal Strike/Bloodthirst/Holy Shock (GEMETEN 40 too); players use it
+-- at 25 (Blizzard forum 10 Nov + 7 Dec, 8 guides). Still open, not settled by data:
 -- Vampiric Embrace 15286 (SpellLevels 30, raised from Era 1; guides 25-27). Hunter Counterattack 19306 has the same
 -- pattern (30 on row 4) but is in no order. RequiredLevel is 0 in all 171 TraitCond rows.
 -- Node and spell ids GEMETEN 21 Nov 2026 (mh-research, wago DB2 Forever 1.60.1.71037: SpellName → TraitDefinition →

@@ -107,7 +107,7 @@ for k, v in pairs({
 	FMAC_C_SHAMAN_HEALWAVE = "Ola de sanación sobre el aliado bajo tu ratón; si no, tu objetivo aliado; si no, tú; Shift = Ola de sanación inferior (desde el nivel 20).",
 	FMAC_C_SHAMAN_TOTEMS = "Coloca los tótems de tu barra de tótems; Shift = Regreso totémico (recogerlos), Ctrl = Llamado totémico (traerlos hacia ti, desde el nivel 22).",
 	FMAC_S_SHAMAN_SWIFTWAVE = "Presteza de la Naturaleza y luego una Ola de sanación instantánea bajo tu ratón; si no, tu objetivo; si no, tú; Shift = Sanación en cadena (desde el nivel 40).",
-	FMAC_S_SHAMAN_RIPTIDE = "Mareas Vivas sobre el aliado bajo tu ratón; si no, tu objetivo; si no, tú; tu próxima Sanación en cadena sobre él cura más.",
+	FMAC_S_SHAMAN_RIPTIDE = "Mareas Vivas sobre el aliado bajo tu ratón; si no, tu objetivo; si no, tú; mientras dura, tu Sanación en cadena sobre él cura más.",
 	FMAC_S_SHAMAN_CHAINHEAL = "Sanación en cadena sobre el aliado bajo tu ratón; si no, tu objetivo aliado; si no, tú; salta a más aliados.",
 	FMAC_S_DRUID_SWIFTTOUCH = "Sale de la forma, Presteza de la Naturaleza y luego Toque de sanación instantáneo en ratón/objetivo/tú; Shift = Recrecimiento.",
 	FCQ_OBJ_SUNKEN = "en el calabozo Templo Sumergido (necesitas un grupo), derrota a Atal'alarion para conseguir la Vid pútrida",

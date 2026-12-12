@@ -384,7 +384,7 @@ Um **buff de arma** coloca poder na sua arma por 60 minutos. Você tem um por ve
 - **C** = Onda Curativa (1): sua cura grande.
 - Arma Trinca-pedra (1) vai no bloco D (veja acima).
 - **E** = Choque Terreno (4): sua **interrupção** (ela para o feitiço de um inimigo), e dano.
-- **Z** = Totem Litopele (4, de uma missão): você leva menos dano de golpes corpo a corpo. **Corpo a corpo** = lutar de perto.
+- **Z** = Totem Litopele (4, de uma missão): você e seu grupo perto do totem levam menos dano Físico, como o de golpes corpo a corpo. **Corpo a corpo** = lutar de perto.
 - **V** = Totem de Prisão Terrena (6): deixa lentos os inimigos perto dele. Recarga de 15 segundos.
 - **F** = Totem da Garra de Pedra (8): faz os inimigos ao redor dele atacarem o totem. Recarga de 30 segundos.
 - **Shift-Z** = Escudo de Raios (8): um escudo em você mesmo. Só um escudo por vez.
@@ -414,7 +414,7 @@ Buff de arma ligado (bloco D), Escudo de Raios ligado (Shift-Z). Totem Calcinant
 - Apertar Nova de Fogo (Shift-4) sem um totem de Fogo no chão. Ela precisa de um dos seus totens de Fogo (como Totem Calcinante ou Totem de Magma). Ela atinge os inimigos perto daquele totem, não os que estão perto de você.
 - Colocar um totem sem o item de totem dele. Cada elemento precisa do próprio item de totem nas suas bolsas (não no banco), de uma missão de classe.
 - Achar que um totem de resistência usa o elemento do nome dele. Totem de Resistência ao Gelo é um totem de Fogo, Totem de Resistência ao Fogo um totem de Água e Totem de Resistência à Natureza um totem de Ar: cada um precisa daquele item de totem e substitui seu outro totem daquele elemento.
-- Lançar feitiços no Lobo Fantasma. Seus feitiços não são feitos para o lobo. Saia do Lobo Fantasma primeiro, depois lance.
+- Lançar feitiços no Lobo Fantasma. Na forma de lobo você não consegue lançar seus feitiços: saia dela primeiro. Voltar para ela é outro lançamento de 3 segundos (instantâneo com o talento Lobo Fantasma Aprimorado), então lance antes de mudar de forma.
 - Esquecer o buff de arma. Ele dura 60 minutos e não está no bloco: está em teclas Alt suas (bloco D).
 - Esperar dois escudos. Quando você tem Escudo de Água, o Shift-Z lança esse, não Escudo de Raios.]] },
 	},
@@ -914,7 +914,7 @@ Pouca vida: Onda Curativa (**C**). Inimigo perto demais: Totem de Prisão Terren
 - 20: Choque Gélido (**4**), Lobo Fantasma (**R**), Chamado dos Elementos (**Ctrl-1**). Concentração Elemental (um talento, passivo). Depois Chamado Totêmico (**Shift-R**) no 22. Prisão Terrena (um talento) no 25: Totem de Prisão Terrena (**V**) prende os inimigos no lugar por 5 segundos, só no momento em que você o coloca. Totem de Magma (bloco D) no 26.
 - 30: Chamado do Trovão (um talento, passivo). Totem de Aterramento (**X**), Chamado dos Antepassados (**Ctrl-2**), Reencarnação (passivo). Raios Sobrecarregados (um talento, passivo). Depois Cadeia de Raios (**Shift-1**) no 32, Fúria Elemental (um talento, passivo) no 35.
 - 40: Maestria em Raio (**Q**, um talento): por 15 segundos Raio é lançado 0,5 segundo mais rápido e Cadeia de Raios não tem recarga; recarga de 2 minutos. Chamado dos Espíritos (**Ctrl-3**), Cura Encadeada (**Shift-2**). Malha no treinador.
-- 50: graus mais fortes de Raio, Cadeia de Raios, Choque Terreno, Choque Flamejante, Nova de Fogo e Totem Calcinante; nada novo para esta função.
+- 50: graus mais fortes dos seus feitiços, por exemplo Raio, Cadeia de Raios, Choque Flamejante, Nova de Fogo e Totem Calcinante; nada novo para esta função.
 - 60: graus mais fortes de novo; nada novo para esta função.
 **Erros de iniciante:**
 - Choque Terreno por dano num grupo. Ele causa muita **ameaça** (o quanto um inimigo quer atacar você). E ele compartilha a recarga com Choque Flamejante: depois disso você fica sem interrupção.
@@ -937,14 +937,14 @@ Depois da luta: Onda Curativa (**C**). Emergência durante a luta: Onda Curativa
 - 20: Lobo Fantasma (**R**), Choque Gélido (**4**), Onda Curativa Menor (**F2**), Chamado dos Elementos (**Ctrl-1**). Concentração Xamanística (um talento, passivo): Choques e Escudo de Raios custam 45% menos mana. Depois Ataque da Tempestade (**1**, um talento) no 25. Ímpeto (um talento, passivo) a partir do 25. Lobo Fantasma Aprimorado (um talento) a partir do 25: Lobo Fantasma é lançado mais rápido (instantâneo com os dois pontos) e também funciona em lugares fechados; os guias pegam ele em níveis bem diferentes. Totem de Magma (bloco D) no 26.
 - 30: Arma de Fúria dos Ventos (bloco D). Ataque da Tempestade Aprimorado e Armas Espirituais (talentos). Totem de Aterramento (**X**), Chamado dos Antepassados (**Ctrl-2**). Depois Totem de Fúria dos Ventos no 32 (sem tecla: use a Barra de totens), Cadeia de Raios (**Shift-1**) no 32, Arma da Voragem (um talento, passivo) no 35.
 - 40: Fúria do Clarividente (**Q**, um talento): você bate 30% mais rápido por 25 segundos; só os golpes da arma, não seus feitiços. Recarga de 3 minutos. Nem todo guia pega ela no 40: alguns vão primeiro para Restauração, por mana. Chamado dos Espíritos (**Ctrl-3**), Malha no treinador, uma Arma de Fúria dos Ventos mais forte. Depois Totem da Graça do Ar no 42 (sem tecla: use a Barra de totens).
-- 50: graus mais fortes de Arma de Fúria dos Ventos, Arma Trinca-pedra, Choque Terreno, Raio e Totem da Força da Terra; nada novo para esta função.
+- 50: graus mais fortes dos seus feitiços, por exemplo Arma de Fúria dos Ventos, Arma Trinca-pedra, Raio e Totem da Força da Terra; nada novo para esta função.
 - 60: graus mais fortes de novo; nada novo para esta função.
 **Erros de iniciante:**
 - Raio com menos de 5 acúmulos de Arma da Voragem. Ele reinicia o tempo do seu golpe. Os acúmulos só funcionam para Raio (mais rápido, mais barato e mais forte): não as curas, não Cadeia de Raios.
 - Arma Trinca-pedra em grupo enquanto você causa o dano, depois de ter Armas Espirituais. Com Trinca-pedra você gera 30% mais ameaça, sem ela 30% menos. Use Labaredas ou Fúria dos Ventos.
 - Procurar uma provocação. O Xamã não tem. Totem da Garra de Pedra (**F**) faz os inimigos atacarem o totem, não você.]] },
 			{ band = 3, title = "Restauração: curandeiro", body = [[
-A partir do nível 1: Onda Curativa está lá desde o começo, e é sua cura principal enquanto você sobe de nível. Os guias não aconselham subir de nível sozinho como Restauração (os inimigos morrem devagar), mas ela é boa em grupo. Entre masmorras, você faz missões com Raio e Choque Flamejante. Contracorrente é um talento, no mínimo nível 40. Um Xamã pode remover Veneno e Doença, mas não maldições nem magia.
+A partir do nível 1: Onda Curativa está lá desde o começo, e é sua cura principal enquanto você sobe de nível. Os guias não aconselham subir de nível sozinho como Restauração (os inimigos morrem devagar), mas ela é boa em grupo. Entre masmorras, você faz missões com Raio e Choque Flamejante. Contracorrente é um talento, no mínimo nível 40. Um Xamã pode remover Veneno e Doença de amigos, mas não maldições nem magia (Expurgar só remove magia de um inimigo).
 **Ordem simples (em grupo):**
 Antes de começar: Escudo de Água (**Shift-Z**, a partir do 20). Totens no chão: Chamado dos Elementos (**Ctrl-1**, a partir do 20), antes de puxar.
 1. Contracorrente (**Shift-F1**, a partir do 40) no tanque ou em quem leva dano.

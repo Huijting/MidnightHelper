@@ -377,7 +377,7 @@ Een **weapon buff** zet 60 minuten lang kracht op je wapen. Je hebt er één teg
 - **C** = Healing Wave (1): je grote heal.
 - Rockbiter Weapon (1) komt op blok D (zie hierboven).
 - **E** = Earth Shock (4): je **interrupt** (hij stopt de spell van een vijand), en schade.
-- **Z** = Stoneskin Totem (4, uit een quest): je krijgt minder schade van melee-klappen. **Melee** = van dichtbij vechten.
+- **Z** = Stoneskin Totem (4, uit een quest): jij en je groep bij het totem krijgen minder Physical-schade, zoals melee-klappen. **Melee** = van dichtbij vechten.
 - **V** = Earthbind Totem (6): vertraagt vijanden in de buurt. Cooldown 15 seconden.
 - **F** = Stoneclaw Totem (8): laat vijanden eromheen de totem aanvallen. Cooldown 30 seconden.
 - **Shift-Z** = Lightning Shield (8): een schild op jezelf. Maar één schild tegelijk.
@@ -407,7 +407,7 @@ Weapon buff aan (blok D), Lightning Shield aan (Shift-Z). Searing Totem (5) neer
 - Fire Nova (Shift-4) indrukken zonder Fire-totem op de grond. Hij heeft een van je Fire-totems nodig (zoals Searing of Magma). Hij raakt de vijanden bij die totem, niet die bij jou.
 - Een totem neerzetten zonder zijn Totem-item. Elk element heeft een eigen Totem-item in je tassen nodig (niet in de bank), uit een class-quest.
 - Denken dat een resistance-totem bij het element uit zijn naam hoort. Frost Resistance Totem is een Fire-totem, Fire Resistance Totem een Water-totem en Nature Resistance Totem een Air-totem: elk heeft dat Totem-item nodig en vervangt je andere totem van dat element.
-- Casten in Ghost Wolf. Je spells zijn niet voor de wolf gemaakt. Ga eerst uit Ghost Wolf, cast dan.
+- Casten in Ghost Wolf. In wolfsvorm kun je je spells niet casten: ga er eerst uit. Terug in de wolf is weer een cast van 3 seconden (instant met het talent Improved Ghost Wolf), dus cast voordat je van vorm wisselt.
 - De weapon buff vergeten. Hij duurt 60 minuten en staat niet op het blok: hij staat op je eigen Alt-toetsen (blok D).
 - Twee schilden verwachten. Zodra je Water Shield hebt, cast Shift-Z die, niet Lightning Shield.]] },
 	},
@@ -908,7 +908,7 @@ Weinig health: Healing Wave (**C**). Vijand te dichtbij: Earthbind Totem (**V**,
 - 20: Frost Shock (**4**), Ghost Wolf (**R**), Call of the Elements (**Ctrl-1**). Elemental Focus (een talent, passief). Daarna Totemic Call (**Shift-R**) op 22. Earthbound (een talent) op 25: Earthbind Totem (**V**) zet vijanden 5 seconden vast, alleen op het moment dat je hem neerzet. Magma Totem (blok D) op 26.
 - 30: Call of Thunder (een talent, passief). Grounding Totem (**X**), Call of the Ancestors (**Ctrl-2**), Reincarnation (passief). Lightning Overload (een talent, passief). Daarna Chain Lightning (**Shift-1**) op 32, Elemental Fury (een talent, passief) op 35.
 - 40: Lightning Mastery (**Q**, een talent): 15 seconden lang cast Lightning Bolt 0,5 seconde sneller en heeft Chain Lightning geen cooldown; cooldown 2 minuten. Call of the Spirits (**Ctrl-3**), Chain Heal (**Shift-2**). Mail-armor bij de trainer.
-- 50: sterkere ranks van Lightning Bolt, Chain Lightning, Earth Shock, Flame Shock, Fire Nova en Searing Totem; niets nieuws voor deze rol.
+- 50: sterkere ranks van je spells, bijvoorbeeld Lightning Bolt, Chain Lightning, Flame Shock, Fire Nova en Searing Totem; niets nieuws voor deze rol.
 - 60: weer sterkere ranks; niets nieuws voor deze rol.
 **Beginnersfouten:**
 - Earth Shock voor schade in een groep. Hij maakt veel **threat** (hoe graag een vijand jou wil aanvallen). En hij deelt zijn cooldown met Flame Shock: daarna heb je geen interrupt.
@@ -931,14 +931,14 @@ Na het gevecht: Healing Wave (**C**). In nood tijdens het gevecht: Lesser Healin
 - 20: Ghost Wolf (**R**), Frost Shock (**4**), Lesser Healing Wave (**F2**), Call of the Elements (**Ctrl-1**). Shamanistic Focus (een talent, passief): Shocks en Lightning Shield kosten 45% minder mana. Daarna Stormstrike (**1**, een talent) op 25. Flurry (een talent, passief) vanaf 25. Improved Ghost Wolf (een talent) vanaf 25: Ghost Wolf cast sneller (direct met beide punten) en werkt ook binnen; de gidsen nemen hem op heel verschillende levels. Magma Totem (blok D) op 26.
 - 30: Windfury Weapon (blok D). Improved Stormstrike en Spirit Weapons (talenten). Grounding Totem (**X**), Call of the Ancestors (**Ctrl-2**). Daarna Windfury Totem op 32 (geen toets: gebruik de totem-balk), Chain Lightning (**Shift-1**) op 32, Maelstrom Weapon (een talent, passief) op 35.
 - 40: Rage of the Farseer (**Q**, een talent): je slaat 25 seconden lang 30% sneller; alleen je wapenklappen, niet je spells. Cooldown 3 minuten. Niet elke gids neemt hem op 40: sommige gaan eerst in Restoration voor mana. Call of the Spirits (**Ctrl-3**), mail-armor, een sterkere Windfury Weapon. Daarna Grace of Air Totem op 42 (geen toets: gebruik de totem-balk).
-- 50: sterkere ranks van Windfury Weapon, Rockbiter Weapon, Earth Shock, Lightning Bolt en Strength of Earth Totem; niets nieuws voor deze rol.
+- 50: sterkere ranks van je spells, bijvoorbeeld Windfury Weapon, Rockbiter Weapon, Lightning Bolt en Strength of Earth Totem; niets nieuws voor deze rol.
 - 60: weer sterkere ranks; niets nieuws voor deze rol.
 **Beginnersfouten:**
 - Lightning Bolt met minder dan 5 stacks Maelstrom Weapon. Dat zet je swing timer terug. De stacks werken alleen voor Lightning Bolt (sneller, goedkoper en sterker): geen heals, geen Chain Lightning.
 - Rockbiter Weapon in een groep terwijl jij de schade doet, als je Spirit Weapons hebt. Met Rockbiter maak je 30% meer threat, zonder 30% minder. Gebruik Flametongue of Windfury.
 - Een taunt zoeken. De Shaman heeft er geen. Stoneclaw Totem (**F**) laat vijanden de totem aanvallen, niet jou.]] },
 			{ band = 3, title = "Restoration: healer", body = [[
-Vanaf level 1: Healing Wave heb je vanaf het begin, en het is je hoofd-heal tijdens het levelen. De gidsen raden niet aan om alleen als Restoration te levelen (vijanden gaan langzaam dood), maar in een groep is hij goed. Tussen dungeons door quest je met Lightning Bolt en Flame Shock. Riptide is een talent, op z'n vroegst 40. Een Shaman kan Poison en Disease weghalen, maar geen curses en geen magie.
+Vanaf level 1: Healing Wave heb je vanaf het begin, en het is je hoofd-heal tijdens het levelen. De gidsen raden niet aan om alleen als Restoration te levelen (vijanden gaan langzaam dood), maar in een groep is hij goed. Tussen dungeons door quest je met Lightning Bolt en Flame Shock. Riptide is een talent, op z'n vroegst 40. Een Shaman kan Poison en Disease van vrienden weghalen, maar geen curses en geen magie (Purge haalt alleen magie van een vijand af).
 **Simpele volgorde (in een groep):**
 Vooraf: Water Shield (**Shift-Z**, vanaf 20). Totems neer: Call of the Elements (**Ctrl-1**, vanaf 20), vóór de pull.
 1. Riptide (**Shift-F1**, vanaf 40) op de tank of op wie schade krijgt.
