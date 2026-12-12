@@ -54,6 +54,55 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    2447984): Power Infusion altijd ook op de Priest zelf → ForeverHowToPlay "on yourself or a caster", FHOWTO_EARLY_PINF_FMT
    en FMAC_S_PRIEST_POWERINFUSE aanpassen; Soul Warding 15% → 60% ("costs less" te zuinig). Ook Paladin, Shaman (healing),
    Warrior. Eerst in DB2 meten als het live is.
+   🔄 **Klus 6 grote klus, HUNTER (loopt).** Sparring 12-12 bevestigde de opzet: nieuwe controleronde op de huidige stand,
+   alle Hunter-teksten 1-60 (How you play, Wat druk je in, toetsenblok, macro's, wapenadvies, Doe dit nu, pet), A en B
+   allebei mh-research (Opus), dan bevestigde fouten repareren in alle talen, daarna de ROGUE. Recent werk niet terugdraaien:
+   quiver alleen boog/kruisboog (Rob 10 dec goed), dode pet/potion Ctrl-Z/pet-regel (nog niet getest), Rogue verborgen
+   talenten (1dbd5bf).
+   - Ronde A en B (elk tegen de 60-beurtengrens; rapporten `docs/forever/HUNTER_CONTROLERONDE_{A,B}_2026-12-12.md`):
+     A: FOUT 0, TWIJFEL 5 (FWADV_HUN_1 mist Serpent Sting/Concussive/Scatter als "needs a ranged weapon"; Strider Kick
+     melee-wapen? (test); Volley 40 ontbreekt in "What comes later"; aspect-knop kan Cheetah/Pack aanbieden (ForeverBuffs
+     PickChoice "last" — GEMETEN in de code, keuze-vraag); Scatter/Intimidation "stop a cast").
+     B: FOUT 1 = MM "Rapid Fire … cooldown 5 minutes" terwijl dezelfde tekst Rapid Killing op 20 laat nemen (tooltip 415405
+     "Reduces the cooldown on your Rapid Fire ability by 2 min", GEMETEN); TWIJFEL 4 (SV "Also in this row" = rij 30 niet 25;
+     Trueshot Aura "party or raid within 45 yards"; MM-band 50 noemt Aimed Shot 52; BM Rapid Fire 5 min na Rapid Killing).
+     A en B vonden niet hetzelfde → nog niets gebouwd.
+   - Wat geen van beiden nakeek, nu in 2 stukken × A+B (rapporten `HUNTER_CONTROLERONDE_{A2,B2}_{X,Y}_2026-12-12.md`):
+     X = FMAC_*HUNTER*, FHOWTO_EARLY_* Hunter, FDONOW pet, ForeverPet.lua, ForeverBuffs Hunter, potion-keuze Ctrl-Z;
+     Y = FWADV_HUN_*, FRACE_*_HUN, FWIW quiver/ammo, ForeverMainStats/ForeverDirection Hunter, TalentNext MM/SV,
+     ForeverHowToPlay Hunter-blokken buiten r.199-252/846-916.
+   - X en Y zijn KLAAR (alle 6 rapporten in docs/forever/). Y: A 0 FOUT/1 TWIJFEL, B 0 FOUT/1 TWIJFEL. X: A 2 FOUT/5 TWIJFEL,
+     B 1 FOUT/2 TWIJFEL.
+   ⏭️⏭️ **VOOR DE OPVOLGER — HUNTER BOUWLIJST** (gewogen door Bouwchat 12-12 (4); vaste ja controleronde = bevestigde fouten +
+   advies bouwen, keuzes naar Sparring). Nog NIETS van de Hunter gebouwd. Lees de 6 rapporten voor de details.
+   Bouwen (A+B eens):
+   1. FMAC_C_HUNTER_PETCARE (enUS:6108) + ForeverMacros.lua:416-425: "Dead pet or Shift: Revive Pet" klopt niet — een dode
+      pet is in Forever geen unit (Rob 10 dec, ForeverBuffs.lua:129-134), dus `[@pet,dead]` vuurt niet en `[nopet]` geeft
+      Call Pet. Tekst → "No pet: Call Pet. Pet dead: hold Shift for Revive Pet. Otherwise: Mend Pet (from level 12)." (code-
+      variant met ns.ForeverPetDeadWhy() kan ook; tekst is de veilige keuze). 7 talen.
+   2. FMAC_C_HUNTER_MELEEWEAVE (enUS:6105): "otherwise Raptor Strike" → "and Raptor Strike on your next swing" (Raptor
+      Strike heeft geen GCD, GEMETEN SpellCooldowns 2973 StartRecoveryTime 0). 7 talen.
+   3. Potion op Ctrl-Z (KeyBlock.lua:774-791, lijst `hpot` ForeverReadyBoardData.lua:244-273): neemt de EERSTE uit de lijst;
+      rejuvenation-potions (bv. Major Rejuvenation 18253, 1600) staan onder Minor Healing (80); Restored 282011 (30%) staat
+      op een gok-plek. Advies A+B: sorteer wat je hebt op verwachte heal (procent × UnitHealthMax). Heal-getallen eerst
+      meten (ItemSparse/SpellEffect). Belofte staat in CHANGELOG_5185_3 / FMAC_HEAL_DESC. Offline test erbij.
+   Bouwen (één ronde, maar GEMETEN):
+   4. ForeverHowToPlay.lua:882 (MM) "Rapid Fire … cooldown 5 minutes" terwijl dezelfde tekst Rapid Killing op 20 laat nemen
+      (tooltip 415405 "-2 min", TraitNode MM-rij 3; B). Ook :858 BM (Rapid Killing rond 51-52 in de BM-volgorde). Voorstel:
+      "(cooldown 5 minutes; Rapid Killing makes it shorter)". Even zelf de tooltip nameten.
+   5. Kleine gaten/zinnen (één ronde, zelf even nakijken): Volley 40 in "What comes later" (A); FWADV_HUN_1 + Serpent Sting/
+      Concussive/Scatter als "needs a ranged weapon" (A, SpellEquippedItems); SV ":909 Also in this row" = rij 30, niet 25 (B);
+      Trueshot Aura "party or raid within 45 yards" (B); FWIW_REAGENTS_B "arrows (bow or crossbow)" (B2Y); Survival AOE-
+      commentaar Multi-Shot/Strider Kick delen cooldown (A2Y).
+   KEUZE voor Rob (via Sparring), niet zelf beslissen:
+   6. Aspect-knop (ForeverBuffs.lua PickChoice/CHOICE_OF, en de aspect-macro FMAC enUS:6156): biedt het LAATST gebruikte
+      aspect aan, ook Cheetah/Pack (daze bij een klap, GEMETEN Spell 5118). A en A2X: fout; B2X: in orde. Opties: Cheetah/Pack
+      nooit als keuze onthouden (aanbevolen) / laten zoals het is.
+   Open, niet meetbaar zonder Rob: Strider Kick zonder melee-wapen? (test); pet-training kost hogere rank volle prijs of
+   verschil (ForeverPet.lua:296-300; Beast Training-venster bekijken); Aimed/Multi-macro Ctrl zonder mouseover valt door naar
+   Aimed Shot (code-advies A2X T2).
+   Daarna: class_check, lint, commit, TESTLIJST, melding Sparring, en dan de ROGUE (zelfde opzet, kleinere stukken per
+   helper: A en B liepen bij de Hunter tegen de 60-beurtengrens; deel vooraf op in 3 stukken).
    ✅ **Klus 3 "I have 30 minutes" vinkt zelf af** (ForeverTime.lua). Terwijl het venster open staat: QUEST_LOG_UPDATE,
    QUEST_TURNED_IN, QUEST_REMOVED (pcall) en PLAYER_UPDATE_RESTING → na 0,3 s `Fill(true)` = zelfde plan, per stap
    `StepState`: target "done" als IsComplete (en nog in log) of IsQuestFlaggedCompleted; turnin "done" als
