@@ -34,7 +34,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   stand: `docs/NEXT_SESSION.md` "VOOR DE OPVOLGER (Bouwchat 12-12 (9))".
 - Gebouwd (Bouwchat 12-12 (9)), alle classes en talen: past iets → to-do met alleen die + grijze regel; past niets of
   geen wapensoort bij de richting → geen to-do, wel info bij de trainer op de startpagina; geen richting → een tip.
-  Prijs niet als feit ("about"); MH slaat nu de echte prijs op bij een wapenmeester. Test: `docs/TESTLIJST.md` "12 dec
+  Geen prijsgetal tot MH het bij een wapenmeester las (Sparring); MH slaat nu de echte prijs op. Test: `docs/TESTLIJST.md` "12 dec
   (wapenvaardigheden, alle classes)".
 - Voor wie: N. Spel: F. Werk: middel (AFGELEID).
 

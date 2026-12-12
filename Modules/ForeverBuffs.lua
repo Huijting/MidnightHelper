@@ -209,7 +209,9 @@ local function PickChoice(list, key, neverPick)
 	neverPick = neverPick or {}
 	local last = Last()[key]
 	if last and not neverPick[last] and BestRank(last) then
-		return last, "last"
+		-- 12 Dec 2026 (Sparring 12-12, Rob tested: after Cheetah the tooltip said Hawk "is the one you cast last"): with a
+		-- neverPick list the last cast may be one MH skips, so the tooltip says "the last fighting aspect you cast".
+		return last, next(neverPick) and "lastfight" or "last"
 	end
 	for _, name in ipairs(list) do
 		if not neverPick[name] and BestRank(name) then
@@ -836,6 +838,17 @@ castEv:SetScript("OnEvent", function(_, _, _, _, spellID)
 				Last()[c.key] = (c.name ~= DemonAdvice(c.name ~= "Summon Imp")) and c.name or nil
 			end
 		else
+			-- 12 Dec 2026 (Sparring 12-12, Rob: after a fight the button offered Monkey, "Nee, niets aangezet"): remember
+			-- WHICH cast changed the pick (name, id, time, in a fight or not), the last 5 per key, so /mh buffs can show
+			-- what did it. Kept apart from Last(): ForeverReadyBoard reads that table by key.
+			if Last()[c.key] ~= c.name then
+				ns.db.foreverBuffLastSrc = ns.db.foreverBuffLastSrc or {}
+				local log = ns.db.foreverBuffLastSrc[c.key] or {}
+				table.insert(log, 1, ("%s (id %d) at %s%s, before: %s"):format(c.name, spellID, date("%Y-%m-%d %H:%M:%S"),
+					(InCombatLockdown and InCombatLockdown()) and " IN A FIGHT" or "", tostring(Last()[c.key])))
+				log[6] = nil
+				ns.db.foreverBuffLastSrc[c.key] = log
+			end
 			Last()[c.key] = c.name
 		end
 	end
@@ -929,7 +942,14 @@ function ns.ForeverBuffsSlash(arg)
 		local label = d.buff or table.concat(d.choice or d.imbue, " / ")
 		print(("  %s: %s%s%s"):format(label, why, name and (" -> button casts " .. name .. " (" .. SpellName(BestRank(name)) ..
 			", id " .. tostring(BestRank(name)) .. ")") or "",
-			pick and (pick == "last" and " [cast last]" or " [none cast yet: first one known]") or ""))
+			pick and ((pick == "last" and " [cast last]") or (pick == "lastfight" and " [last fighting aspect you cast]")
+				or " [none cast yet: first one known]") or ""))
+		-- 12 Dec 2026: which casts changed the remembered pick (newest first), see castEv.
+		local src = d.key and ns.db and ns.db.foreverBuffLastSrc and ns.db.foreverBuffLastSrc[d.key]
+		if d.key then
+			print(("    remembered: %s; changed by: %s"):format(tostring(Last()[d.key]),
+				(src and src[1]) and table.concat(src, " | ") or "no change seen since 12 Dec"))
+		end
 	end
 	-- 10 Dec 2026: and whether MH remembers a dead pet (then the button offers Revive Pet, not Call Pet), and why.
 	local deadWhy = ns.ForeverPetDeadWhy()

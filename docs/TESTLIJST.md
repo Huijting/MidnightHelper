@@ -52,7 +52,16 @@ bij je richting passen.
 - [ ] `/mh weapons check`: onderaan de regel "do-this-now weapon line: …" met de reden.
 - [ ] **Prijs meten:** open één keer een wapenmeester (bv. Woo Ping in Stormwind of Hanashi in Orgrimmar), typ daarna
       `/mh weapons check`. Achter elke rij staat nu "c<koper> L<level>" (1000 = 10 silver). Stuur ons die regels of doe
-      `/reload` (dan lezen wij ze uit de SavedVariables). Het wapenvenster zegt tot dan "It costs **about** 10 silver".
+      `/reload` (dan lezen wij ze uit de SavedVariables). Tot dan noemt MH **geen getal**: het wapenvenster zegt "it costs
+      some money". Na het openen van die wapenmeester staat er voor zijn wapens "It costs about <prijs>".
+
+## 12 dec (aspect-knop, Hunter) — FOREVER, Hunter (`/reload` is genoeg)
+
+- [ ] Cast Aspect of the Hawk, daarna Aspect of the Cheetah, en zet hem uit. Muis op de aspect-knop: **"Why Aspect of
+      the Hawk: it is the last fighting aspect you cast."** (niet meer "the one you cast last").
+- [ ] De fout van vandaag (na een gevecht bood de knop Monkey aan): gebeurt het weer, typ dan meteen `/mh buffs`. Onder
+      de aspect-regel staat **"remembered: … ; changed by: …"**: welke spell (naam + id) het onthouden aspect veranderde,
+      hoe laat, en of dat **IN A FIGHT** was. Stuur ons die regel.
 
 ## 12 dec (Shaman-controleronde) — FOREVER, Shaman (`/reload` is genoeg)
 

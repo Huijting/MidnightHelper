@@ -11,7 +11,8 @@ local _, ns = ...
 	  - Who teaches what: Warcraft Tavern (Forever) + classic data + in-game gossip + Zygor agree (DERIVED; Wowhead Forever
 	    has no "Teaches" tab). Disputed (Sayoc + Staves) is left out until measured.
 	  - Which class may learn what: Forever client table SkillRaceClassInfo, build 1.60.1.70862 (MEASURED).
-	  - Cost: 10 silver; Polearms 1 gold from level 20 (client MinLevel + a player report).
+	  - Level: Polearms from level 20 (client MinLevel). Cost: guides say 10 silver / Polearms 1 gold, NOT measured; MH
+	    names a price only once a weapon master's window gave it (MeasuredCost, 12 Dec 2026).
 	MH measures the rest itself: opening one of these eight trainers saves what his window lists to
 	MidnightHelperDB.foreverWeaponSeen (TRAINER_SHOW). /mh weapons check prints that and what MH thinks you know.
 	"Known" = IsPlayerSpell(spell id of the weapon skill) — AFGELEID for Forever, the check shows it.
@@ -25,7 +26,7 @@ end
 local PREFIX = "|cffffcc00Midnight Helper:|r "
 
 -- Weapon skills in list order. classes = class bits (Warrior 1, Paladin 2, Hunter 4, Rogue 8, Priest 16, Shaman 64,
--- Mage 128, Warlock 256, Druid 1024) from the Forever SkillRaceClassInfo rows. cost in copper.
+-- Mage 128, Warlock 256, Druid 1024) from the Forever SkillRaceClassInfo rows.
 local WEAPONS = {
 	{ spell = 198, key = "mace", classes = 1115 }, -- One-Handed Maces
 	{ spell = 199, key = "mace2", classes = 1091 }, -- Two-Handed Maces
@@ -33,7 +34,7 @@ local WEAPONS = {
 	{ spell = 197, key = "axe2", classes = 71 }, -- Two-Handed Axes
 	{ spell = 201, key = "sword", classes = 399 }, -- One-Handed Swords
 	{ spell = 202, key = "sword2", classes = 7 }, -- Two-Handed Swords
-	{ spell = 200, key = "polearm", classes = 1031, level = 20, cost = 10000 }, -- Polearms (Druid: new in Forever)
+	{ spell = 200, key = "polearm", classes = 1031, level = 20 }, -- Polearms (Druid: new in Forever)
 	{ spell = 227, key = "staff", classes = 1493 }, -- Staves
 	{ spell = 1180, key = "dagger", classes = 1501 }, -- Daggers
 	{ spell = 15590, key = "fist", classes = 1101 }, -- Fist Weapons
@@ -42,7 +43,7 @@ local WEAPONS = {
 	{ spell = 266, key = "gun", classes = 13 }, -- Guns
 	{ spell = 2567, key = "thrown", classes = 13 }, -- Thrown
 }
-local DEFAULT_COST = 1000
+-- 12 Dec 2026: no fixed price any more (10 silver / Polearms 1 gold were guides, not measured): MeasuredCost below.
 
 -- city: route key (see Route below). x/y rounded from Zygor / Warcraft Tavern; Woo Ping on the Forever Stormwind map
 -- (63.8,69.0; the 57,57 pins are the classic map).
@@ -177,6 +178,26 @@ local function Money(c)
 		end
 	end
 	return GetCoinTextureString and GetCoinTextureString(c) or (tostring(c) .. "c")
+end
+
+--- 12 Dec 2026 (Sparring 12-12: "We noemen geen getal dat we niet gemeten hebben, ook niet met 'about'"): the price a
+--- weapon master's own window gave (RecordTrainer saves "c<copper>" per row), the lowest one seen for this weapon name,
+--- or nil. Only then does a sentence name a price; else it says only that it costs money.
+--- The row name is the trainer window's service name; that it equals the weapon skill's spell name is AFGELEID.
+local function MeasuredCost(name)
+	local seen = ns.db and ns.db.foreverWeaponSeen
+	local best
+	for _, s in pairs(seen or {}) do
+		for _, row in ipairs(s.rows or {}) do
+			if type(row) == "string" and row:sub(1, #name + 3) == name .. " = " then
+				local c = tonumber(row:match(" c(%d+) "))
+				if c and (not best or c < best) then
+					best = c
+				end
+			end
+		end
+	end
+	return best
 end
 
 local function Teaches(t, spell)
@@ -902,14 +923,16 @@ Fill = function()
 	end
 	local list, pcont = List(cur.w.spell)
 	f.head:SetText(ns:L("FWEAP_COUNT_FMT"):format(cur.name, #list))
-	local cost = Money(cur.w.cost or DEFAULT_COST)
+	local c = MeasuredCost(cur.name)
+	local cost = c and Money(c)
 	local sub
 	if cur.known then
 		sub = ns:L("FWEAP_SUB_KNOWN")
 	elseif cur.w.level and lvl < cur.w.level then
-		sub = ns:L("FWEAP_SUB_LEVEL_FMT"):format(cur.w.level, cost)
+		sub = cost and ns:L("FWEAP_SUB_LEVEL_FMT"):format(cur.w.level, cost)
+			or ns:L("FWEAP_SUB_LEVEL_NOCOST_FMT"):format(cur.w.level)
 	else
-		sub = ns:L("FWEAP_SUB_LEARN_FMT"):format(cost)
+		sub = cost and ns:L("FWEAP_SUB_LEARN_FMT"):format(cost) or ns:L("FWEAP_SUB_LEARN_NOCOST")
 	end
 	if pcont == nil then
 		sub = sub .. "  " .. ns:L("FVEND_NOPOS")
@@ -992,14 +1015,16 @@ function ns.ForeverWeaponFindRows(spell)
 		return {}, false, ns:L("FWEAP_NONE")
 	end
 	local lvl = UnitLevel and UnitLevel("player") or 1
-	local cost = Money(cur.w.cost or DEFAULT_COST)
+	local c = MeasuredCost(cur.name)
+	local cost = c and Money(c)
 	local sub
 	if cur.known then
 		sub = ns:L("FWEAP_SUB_KNOWN")
 	elseif cur.w.level and lvl < cur.w.level then
-		sub = ns:L("FWEAP_SUB_LEVEL_FMT"):format(cur.w.level, cost)
+		sub = cost and ns:L("FWEAP_SUB_LEVEL_FMT"):format(cur.w.level, cost)
+			or ns:L("FWEAP_SUB_LEVEL_NOCOST_FMT"):format(cur.w.level)
 	else
-		sub = ns:L("FOV_FIND_WEAP_LEARN_FMT"):format(cost)
+		sub = cost and ns:L("FOV_FIND_WEAP_LEARN_FMT"):format(cost) or ns:L("FOV_FIND_WEAP_LEARN_NOCOST")
 	end
 	local list, pcont = List(spell)
 	local rows = {}

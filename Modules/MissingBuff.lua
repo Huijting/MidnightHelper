@@ -610,7 +610,8 @@ local function AddTooltipExtras(tip, f)
 		if top.pickWhy == "rule" then -- the Forever demon advice (1 Dec 2026): the reason is already in the sentence
 			tip:AddLine(ns:L("MBUFF_TIP_PICK_RULE_FMT"):format(table.concat(top.pickOthers, " / ")), 1, 0.82, 0.1, true)
 		else
-			local key = top.pickWhy == "last" and "MBUFF_TIP_PICK_LAST_FMT" or "MBUFF_TIP_PICK_FIRST_FMT"
+			local key = (top.pickWhy == "last" and "MBUFF_TIP_PICK_LAST_FMT")
+				or (top.pickWhy == "lastfight" and "MBUFF_TIP_PICK_LASTFIGHT_FMT") or "MBUFF_TIP_PICK_FIRST_FMT"
 			tip:AddLine(ns:L(key):format(top.name or "?", table.concat(top.pickOthers, " / ")), 1, 0.82, 0.1, true)
 		end
 	end

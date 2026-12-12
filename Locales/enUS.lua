@@ -3852,7 +3852,9 @@ ns._mhLocales.enUS = {
 	MBUFF_TXT_AURA = "USE AURA",
 	MBUFF_TIP_HINT = "Click to cast (out of combat) · Shift+scroll to resize · drag to move",
 	-- 12 Nov 2026: every missing buff, and why MH picks this one (MissingBuff.lua AddTooltipExtras). %s = spell names.
-	MBUFF_TIP_PICK_LAST_FMT = "Why %s: it is the one you cast last. Cast another one (%s) once yourself, and MH offers that one from then on.",
+	-- 12 Dec 2026 (Sparring 12-12): Hunter aspects. MH never offers Cheetah or Pack, so "the one you cast last" was wrong after one of those.
+	MBUFF_TIP_PICK_LASTFIGHT_FMT = "Why %s: it is the last fighting aspect you cast. Cast another one (%s) once yourself, and MH offers that one from then on.",
+	MBUFF_TIP_PICK_LAST_FMT ="Why %s: it is the one you cast last. Cast another one (%s) once yourself, and MH offers that one from then on.",
 	MBUFF_TIP_PICK_FIRST_FMT = "Why %s: you have not cast any of these yet, so MH takes the first one you know. Cast another one (%s) once yourself, and MH offers that one from then on.",
 	MBUFF_TIP_ALSO = "Also missing (the small icons; this one first):",
 	MBUFF_TIP_EXTRA = "Also missing. Click the big icon first; this one comes next.",
@@ -5777,6 +5779,10 @@ ns._mhLocales.enUS = {
 	FWEAP_SUB_KNOWN = "You already know this one.",
 	FWEAP_SUB_LEARN_FMT = "You can learn this now. It costs about %s. Nearest first; Arrow puts the arrow on him.",
 	FWEAP_SUB_LEVEL_FMT = "You can learn this from level %d. It costs about %s.",
+	-- 12 Dec 2026 (Sparring 12-12): no number until a weapon master's window gave the price (ForeverWeapons.lua MeasuredCost).
+	FWEAP_SUB_LEARN_NOCOST = "You can learn this now; it costs some money. Nearest first; Arrow puts the arrow on him.",
+	FWEAP_SUB_LEVEL_NOCOST_FMT = "You can learn this from level %d; it costs some money.",
+	FOV_FIND_WEAP_LEARN_NOCOST = "You can learn this now; it costs some money.",
 	FWEAP_EMPTY = "No weapon master on your side teaches this.",
 	FWEAP_HINT = "Weapon masters stand only in the six capitals. Each one teaches a few weapons, so your own city may not have yours.",
 	FWEAP_HOME_FMT = "You can learn %d new weapon(s) now.",
@@ -6678,7 +6684,7 @@ ns._mhLocales.enUS = {
 	FWIW_STATS_B = "Stats make your character stronger. Stamina gives health (1 point = 10 health); Intellect gives mana (1 point = 15 mana) and spell crit; Spirit brings your health back faster outside a fight, and your mana faster while you do not cast (mana from Spirit stops for 5 seconds after you spend mana). Strength gives attack power for melee (and block for classes with a shield); Agility gives crit for attacks, dodge and armor, and ranged attack power (melee attack power too for the rogue, the hunter and a druid in Cat Form). 14 attack power = 1 more damage per second. A melee crit does double damage, a spell or heal crit is 50% stronger. Armor lowers physical damage; how much depends on the attacker's level.",
 	FWIW_STATS_K = "stats, stat, strength, agility, stamina, intellect, spirit, attack power, crit, critical strike, armor, dodge, block, health, mana",
 	FWIW_WEAPONSKILL_T = "Weapon skill and Weapon Masters",
-	FWIW_WEAPONSKILL_B = "Every kind of weapon has its own skill: the higher it is, the more often you hit. It goes up by using that weapon (the message \"Your skill in … has increased\"), and Intellect makes it go up faster. You learn a new kind of weapon from a Weapon Master: there are 8 in the capital cities, each teaching a few kinds, for 10 silver per kind (Polearms 1 gold, from level 20). Priests, mages and warlocks already know Wands: they need no Weapon Master for them.",
+	FWIW_WEAPONSKILL_B = "Every kind of weapon has its own skill: the higher it is, the more often you hit. It goes up by using that weapon (the message \"Your skill in … has increased\"), and Intellect makes it go up faster. You learn a new kind of weapon from a Weapon Master: there are 8 in the capital cities, each teaching a few kinds; each kind costs some money (Polearms from level 20). Priests, mages and warlocks already know Wands: they need no Weapon Master for them.",
 	FWIW_WEAPONSKILL_K = "weapon skill, skill, weapon master, weapon, weapons, train, training, polearm, polearms, wand, wands, hit",
 	FWIW_REPUTATION_T = "Reputation and ranks",
 	FWIW_REPUTATION_B = "Reputation is how much a group likes you, in eight ranks: Hated, Hostile, Unfriendly, Neutral, Friendly, Honored, Revered and Exalted. You get it from quests, monsters and turning in items, different for each group. A higher rank opens items and recipes, and from Honored that group's vendors give 10% off. It takes 3000 points to go up to Friendly, then 6000 to Honored, 12000 to Revered and 21000 to Exalted. The Legacy perk Diplomat gives +10% reputation, and Exalted with a battleground group gives 1 Legacy Point.",

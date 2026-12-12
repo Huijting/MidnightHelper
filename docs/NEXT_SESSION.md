@@ -22,7 +22,9 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    to-do "You can learn N weapon skills that fit X (player guides)." + grijze regel "N others … do not need them" (apart
    veld `nowSub`/item `sub`, NIET in de now-tekst: ForeverWelcomeBack zet de eerste now-regel in een zin); niets past of
    richting zonder `fit` (casters, Druid) → geen to-do, alleen info bij de trainer op de startpagina; geen richting → tip.
-   Prijs: "It costs **about** %s" (FWEAP_SUB_*, FOV_FIND_WEAP_LEARN_FMT), want 10s/1g is niet gemeten. RecordTrainer slaat
+   Prijs (Sparring na a26564a: *"We noemen geen getal dat we niet gemeten hebben, ook niet met 'about'"*): geen vaste prijs
+   meer (DEFAULT_COST weg); `MeasuredCost(naam)` zoekt "c<koper>" in `foreverWeaponSeen`; zonder meting de NOCOST-zinnen
+   ("it costs some money"), met meting "It costs about %s". FWIW_WEAPONSKILL_B zonder 10s/1g. RecordTrainer slaat
    nu per rij `c<koper> L<level>` op (GetTrainerServiceCost/LevelReq, pcall); `/mh weapons check` print de rijen + de
    beslissing. FDONOW_WEAP_FIT_FMT weg. Talen: en/nl zelf; de/fr/es/pt/ru door mh-writer (van ons); it valt terug op
    Engels (had ook de oude zinnen niet); esMX heeft deze keys niet. ⏭️ Zodra Rob een wapenmeester opende: SV
@@ -46,11 +48,20 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
       Advies B: RecordTrainer (ForeverWeapons.lua r.987-1013) ook GetTrainerServiceCost laten opslaan + tonen in
       `/mh weapons check`, dan meet Rob de prijs bij een wapenmeester. ForeverWeapons.lua r.287-288 noemt de prijs ten
       onrechte "DB2 GEMETEN". Zonder meting uit het spel: prijs NIET als feit in de tekst.
-   1b. **Klein (Sparring 12-12, Rob testte de aspect-knop: werkt; na Cheetah biedt hij Hawk, na Monkey Monkey):** de
+   1b. ✅ AF (Bouwchat 12-12 (9)): PickChoice geeft "lastfight" als de def een neverPick heeft → tooltip
+      MBUFF_TIP_PICK_LASTFIGHT_FMT "the last fighting aspect you cast", `/mh buffs` "[last fighting aspect you cast]".
+      **Klein (Sparring 12-12, Rob testte de aspect-knop: werkt; na Cheetah biedt hij Hawk, na Monkey Monkey):** de
       tooltip zegt "Why Aspect of the Hawk: it is the one you cast last" terwijl Rob als laatste Cheetah castte (MH sloeg
       Cheetah over, `neverPick` in ForeverBuffs hunterAspect). Fix: is er een neverPick-aspect later gecast, zeg dan "the
       last fighting aspect you cast" (of zeg dat altijd); zelfde voor `/mh buffs` "[cast last]". Alle talen, TESTLIJST.
-   1c. **FOUT aspect-knop (Sparring 12-12).** Rob, letterlijk: *"Als ik Aspect of the Monkey heb gehad, dan krijg ik
+   1c. 🔶 DIAGNOSE GEBOUWD, oorzaak NIET gevonden (Bouwchat 12-12 (9)): castEv schrijft bij elke wijziging van een
+      keuze naar `ns.db.foreverBuffLastSrc[key]` (laatste 5: naam, id, tijd, "IN A FIGHT", vorige); `/mh buffs` print
+      "remembered: …; changed by: …". Gelezen (GEMETEN in code): IDS Hawk 13165…25296, Monkey alleen 13163; MH-macro's die
+      Monkey casten: HunterAspectTpl alleen met Ctrl, **Deterrence-macro (ForeverMacros r.730) cast `!{13163}` na
+      Deterrence** (Survival-talent, level 20) — als Rob die in een gevecht drukte, wordt Monkey de keuze (AFGELEID, niet
+      bevestigd). SV nu: hunterAspect = Hawk (.bak: Monkey). foreverBuffLast is account-breed (alle hunters delen het).
+      Volgende stap: Robs "changed by"-regel lezen, dan pas repareren. TESTLIJST "12 dec (aspect-knop, Hunter)".
+      **FOUT aspect-knop (Sparring 12-12).** Rob, letterlijk: *"Als ik Aspect of the Monkey heb gehad, dan krijg ik
       inderdaad eerst de andere, Aspect of the Hawk. Die ging goed. Ondertussen werd ik aangevallen en dan verdwijnt, zoals
       afgesproken, de knop. Maar toen ik uit aangevallen was, dus toen ik niet meer in het gevecht was, toen kwam Aspect of
       the Monkey."* Zelf Monkey aangezet? *"Nee, niets aangezet"*. Rob wil: *"Laatste vecht-aspect"*.
