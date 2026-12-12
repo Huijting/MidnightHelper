@@ -17,6 +17,15 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 12 dec (Bouwchat 12-12) — de stand
 
+🧱 **BOUWCHAT 12-12 (7): Conjure KLAAR; klus 6 Warlock + Paladin bezig.** Geen release.
+   ✅ **Conjure Water/Food** (HowToPlay Mage r.182, alle 8 talen; de/fr/es/esMX/pt/ru door mh-writer, van ons): "grows by
+   about 2 each level, up to 20. (The level-60 ranks make 10: Conjure Food comes from a book, Conjure Water from a class
+   quest.)" GEMETEN DB2 1.60.1.71346 (SpellEffect Effect 24 BasePointsF/RealPointsPerLevel + SpellLevels Base/Max): alle
+   trainer-rangen 2 + 2/level over 9 levels = 20 (5504, 587, 597, 990, 6127, 10138, 10139, 10144); Sweet Roll 10145 2 +
+   2,25/level (52→60 = 20); 10140 water en 28612 food basis 10 op level 60. 10140 niet in ForeverTrainerData (GEMETEN), wél
+   class quest 7463 (ForeverClassQuests r.1526/1745, eerdere meting). 442543 = -100% kosten + -300 s cooldown op spell-groepen
+   (aura 108/107), raakt het aantal niet (AFGELEID uit de effecten). Welke spells die groepen precies zijn: niet nagemeten.
+
 🧱 **BOUWCHAT 12-12 (6): klus 6 — WARRIOR KLAAR, Mage bijna** (Sparring: Warrior meteen committen). Geen release.
    ✅ **Warrior**: controleronde 3 stukken × A+B (mh-research), rapporten `docs/forever/WARRIOR_CONTROLERONDE_{A,B}{1,2,3}_
    2026-12-12.md` (A1 1F/3T, B1 0F/5T, A2 0F/7T, B2 0F/5T, A3 0F/1T, B3 1F/1T); derde check `WARRIOR_DERDE_CHECK_2026-12-12.md`;
@@ -63,7 +72,7 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 12-12 (7) of later) — KLUS 6 GAAT DOOR** (Sparring 12-12; Rob letterlijk: *"Ja ik
    volg je advies."*). Hunter, Rogue, **Warrior, Mage KLAAR** (zie Bouwchat 12-12 (6) hieronder).
-   🥇 **EERST** (Sparring 12-12, na Mage): **Conjure Water/Food-getallen meten en goedzetten**, zoals bij de drankjes
+   🥇 ✅ AF (Bouwchat 12-12 (7)) — **EERST** (Sparring 12-12, na Mage): **Conjure Water/Food-getallen meten en goedzetten**, zoals bij de drankjes
    (ForeverReadyBoardData). Tekst: ForeverHowToPlay.lua Mage class-blok ~r.182 ("2, plus 2 per level, up to 20"). Meet in
    Forever DB2 (gamedata db2: SpellEffect/ SpellLevels per rang, ook 10140 water lvl 60 = 10?, 10145 Sweet Roll stap 2,25?,
    tuning-spell 442543 op de water-tooltips) en in ForeverTrainerData welke rangen van de trainer komen. A1-rapport
