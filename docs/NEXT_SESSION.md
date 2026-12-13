@@ -45,7 +45,14 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    FRACE_PRI_OWN quest/trainer = serverkant, niet meetbaar (A1, B1). B1: of de Shadowform-TOETS het ook uitzet is
    niet meetbaar (Cat Form met dezelfde vlag gaat wel uit) — in het spel testen. TalentNext Shadow-note (gidsen) niet
    op het web nagelezen.
-   ⏭️ Shadow-volgorde: wacht nog op Rob (via Sparring). Daarna Power Infusion na 16 dec.
+   ✅ **Shadow-volgorde GEBOUWD** (Rob via Sparring 13-12, letterlijk: *"A en ja"*; A = Wand Specialization ná
+   Shadowform): ForeverTalentNext.lua PRIEST [3], Wand Spec (2 punten) nu direct na Shadowform. Levels AFGELEID (1 punt
+   per level vanaf 10, rijdrempels 10/15/30 Shadow-punten): Mind Flay 20, Vampiric Embrace 25, Shadowform 40, Wand
+   Spec 41-42; totaal 51 punten (31 Shadow + 20 Discipline) onveranderd. Note/source = alleen diagnose (Engels, geen
+   locale-sleutel), dus niets te vertalen; spelerteksten zeiden al 20/25/40. TESTLIJST-punt.
+   ⚠️ Lint [31] gaf één keer 9 "FOUT" C6 (Mage-paneel tegen Hunter-macro's, "richting 1 12x4 level 30"); direct daarna
+   `run class_check` los = 0 FOUT (GEMETEN). Eenmalig/flaky, oorzaak niet gevonden. Ziet de opvolger het weer: uitzoeken.
+   ⏭️ Daarna: Power Infusion na 16 dec (EU), eerst DB2 meten.
 
 ## ▶▶▶ 13 dec (Bouwchat 13-12) — de stand
 

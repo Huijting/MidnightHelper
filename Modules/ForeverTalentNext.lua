@@ -371,11 +371,13 @@ local ORDERS = {
 	-- checked; bouwchat re-checked 130546→105817, 137847→110855). Holy Specialization = node 110855 (105865 is a stray).
 	PRIEST = {
 		-- Shadow (band 3): MMOJUGG "WoW Forever Priest Leveling Guide 1-60" (13 Nov 2026), 20/0/31.
-		[3] = { source = "MMOJUGG, Priest levelling guide (13 Nov 2026)",
+		-- 13 Dec 2026 (Rob via Sparring 13-12: "A en ja"): Wand Specialization moved from first to right after Shadowform,
+		-- so this order meets the levels How you play names: Mind Flay 20 (10 Shadow points), Vampiric Embrace 25 (15),
+		-- Shadowform 40 (30). One point per level from 10 (AFGELEID); the 2 wand points then land at 41-42.
+		[3] = { source = "MMOJUGG, Priest levelling guide (13 Nov 2026), Wand Specialization moved after Shadowform",
 			note = "Every guide levels as Shadow; Icy Veins and Mobalytics stay Discipline-heavy until 40, then respec. "
-				.. "This order takes Vampiric Embrace at 27 (the talent opens at 25): if the game refuses it, MH "
-				.. "names the next talent.", steps = {
-			S(105850, 14524, "Wand Specialization", 2),
+				.. "This order takes Mind Flay at 20, Vampiric Embrace at 25 and Shadowform at 40, Wand Specialization "
+				.. "after that: if the game refuses Vampiric Embrace at 25, MH names the next talent.", steps = {
 			S(105833, 15270, "Spirit Tap", 5),
 			S(105830, 15275, "Improved Shadow Word: Pain", 2),
 			S(110851, 15260, "Shadow Focus", 3),
@@ -390,6 +392,7 @@ local ORDERS = {
 			S(105831, 15273, "Improved Mind Blast", 4),
 			S(105818, 15259, "Darkness", 5),
 			S(105817, 15473, "Shadowform", 1),
+			S(105850, 14524, "Wand Specialization", 2),
 			S(105849, 1225132, "Twin Disciplines", 5),
 			S(105837, 18551, "Mental Strength", 3),
 			S(105843, 14521, "Meditation", 3),

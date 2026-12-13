@@ -54,6 +54,9 @@ Nieuw: rechtsklik op een MH-kaart of -venster op je scherm geeft een menuutje.
 
 - [ ] **Shadow-Priest van 25: heb je Vampiric Embrace al?** (Talentvenster, zonder de Legacy-perk Talented.) MH zegt
       nu 25 (How you play → Priest); de spell-tooltip zegt 30. Lukt het niet op 25-29: meld het, dan gaat het terug.
+- [ ] Shadow-Priest: "Doe dit nu" noemt het volgende talent. Op 20 moet dat **Mind Flay** zijn, op 25 **Vampiric
+      Embrace**, op 40 **Shadowform**. Wand Specialization komt pas daarna (41-42). `/mh talent` toont de hele lijst
+      met "can buy".
 - [ ] In Shadowform: zet de Shadowform-toets het ook UIT als je hem nog eens indrukt? (MH zegt nu: rechtsklik op het
       icoon rechtsboven.) Meld wat je ziet.
 - [ ] Keys/macro's → Renew-macro, tooltip: "Shift = Rank 5 (from level 32; cheaper than your top rank from level 38)".
