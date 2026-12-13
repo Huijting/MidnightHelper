@@ -362,11 +362,11 @@ Palabra de poder: escudo (Z) sobre ti. Palabra de las Sombras: Dolor (2), Explos
 		{ "Lo que llega después", [[
 - 12: Fuego interno en Shift-Z (más armadura; desaparece tras 20 golpes o 10 minutos). 14: Curar enfermedad en Shift-C, Alarido psíquico en V (unos cuantos enemigos a tu alrededor huyen con miedo hasta 8 segundos; el daño puede terminarlo; reutilización de 30 segundos). Cuidado: los enemigos que huyen pueden toparse con otros grupos y traerlos. Guárdalo para una emergencia.
 - 18: Disipar magia en Shift-V. 20: Destello curativo en F2 (cura rápida), Fuego Sagrado en 4, Encadenar no-muerto en Shift-Q, Peste devoradora en Shift-3, el hechizo de tu raza de nivel 20, Custodia de miedo (bloque D; todas las razas; el siguiente Miedo sobre ese amigo falla; dura 3 minutos, reutilización de 3 minutos).
-- 30: Rezo de curación en Shift-2 (cura a tu grupo), Control mental en Shift-F (controlas a un enemigo humanoide hasta 1 minuto, solo uno que no esté mucho por encima de tu nivel; es una **canalización**: solo dura mientras estás quieto y no haces nada más; moverte o lanzar otro hechizo la detiene). 32: Palabra de las Sombras: muerte en Shift-4, Suprimir enfermedad en Shift-C (en lugar de Curar enfermedad). 34: Levitar en R (gasta una Pluma ligera). 48: Rezo de entereza en Shift-X en grupo (de un libro raro, Códice: Rezo de Entereza, no del instructor; otros jugadores pueden venderte el libro; gasta una Vela sagrada).
+- 30: Rezo de curación en Shift-2 (cura al jugador que eliges y a su grupo), Control mental en Shift-F (controlas a un enemigo humanoide hasta 1 minuto, solo uno que no esté mucho por encima de tu nivel; es una **canalización**: solo dura mientras estás quieto y no haces nada más; moverte o lanzar otro hechizo la detiene). 32: Palabra de las Sombras: muerte en Shift-4, Suprimir enfermedad en Shift-C (en lugar de Curar enfermedad). 34: Levitar en R (gasta una Pluma ligera). 48: Rezo de entereza en Shift-X en grupo (de un libro raro, Códice: Rezo de Entereza, no del instructor; otros jugadores pueden venderte el libro; gasta una Vela sagrada).
 - No hacen falta para subir de nivel, todos en el bloque D: 20: Calma mental: durante 15 segundos un enemigo humanoide solo te ve si te acercas 10 metros más de lo normal, así que puedes pasar a su lado sin que te note (rango 1 hasta el nivel 40, los rangos siguientes más alto). 22: Visión mental: durante 1 minuto como máximo ves por los ojos de tu objetivo; es una canalización, así que moverte o lanzar un hechizo la detiene. 24: Quemar maná: un lanzamiento de 3 segundos que quita maná a un enemigo que tiene maná y le hace la mitad de daño; sobre todo un hechizo de JcJ. 30: Protección de las Sombras: un amigo recibe más resistencia a las Sombras durante 10 minutos; pónsela antes de un combate con mucho daño de Sombras. 60: Rezo de espíritu: el buff de Espíritu de Espíritu divino para todo tu grupo, durante 1 hora; gasta una Vela sacra, y antes necesitas Espíritu divino rango 4 (también en el 60).
-- Talentos: Despelleje mental (ocupa la tecla 1), Nova Sagrada en Shift-1 y Enfoque interno en F1, como pronto en el 20. Unirse a vampírica en Ctrl-3, 30. Penitencia en Shift-F1 y Silencio en E (tu **interrupción**: detiene el hechizo de un enemigo), 30. Infusión de poder en Q, Forma de las Sombras en Ctrl-1, Rezo de alivio en Ctrl-2, 40.]] },
+- Talentos: Despelleje mental (ocupa la tecla 1), Nova Sagrada en Shift-1 y Enfoque interno en F1, como pronto en el 20. Unirse a vampírica en Ctrl-3, 25. Penitencia en Shift-F1 y Silencio en E (tu **interrupción**: detiene el hechizo de un enemigo), 30. Infusión de poder en Q, Forma de las Sombras en Ctrl-1, Rezo de alivio en Ctrl-2, 40.]] },
 		{ "Errores de principiante", [[
-- Curar en Forma de las Sombras. Ningún hechizo de curación funciona en Forma de las Sombras. Sal primero: pulsa otra vez Ctrl-1.
+- Curar en Forma de las Sombras. Ningún hechizo de curación funciona en Forma de las Sombras. Sal primero: haz clic derecho en el icono de Forma de las Sombras arriba a la derecha de tu pantalla.
 - Echar de menos Acometida después de elegir Despelleje mental. En cuanto conoces Despelleje mental, la tecla 1 lanza Despelleje mental, no Acometida.
 - Pulsar Disparar (5) sin varita. Primero compra o encuentra una.
 - Buscar una interrupción en E al principio. El Sacerdote solo consigue una con el talento Silencio (como pronto en el 30).
@@ -716,7 +716,7 @@ Desde el nivel 1: Curación inferior la tienes desde el principio. Sus propios h
 - 30: Penitencia (**Shift-F1**, un talento): cura a un amigo o daña a un enemigo; reutilización de 12 segundos. Rezo de curación (**Shift-2**), Espíritu divino (bloque D). Luego Suprimir enfermedad (**Shift-C**) en el 32, Égida divina (un talento, pasivo) en el 35.
 - 40: Infusión de poder (**Q**, un talento; antes necesitas Penitencia): un 20% más de daño y curación con hechizos; reutilización de 3 minutos. Curación superior ocupa **C**.
 - 50: rangos más fuertes de Penitencia, Rezo de curación, Destello curativo y Renovar. Rezo de entereza (**Shift-X** en grupo) en el 48, de un libro raro, no del instructor.
-- 60: otra vez rangos más fuertes; nada nuevo para este rol.
+- 60: otra vez rangos más fuertes, y Rezo de espíritu (bloque D): Espíritu divino para todo tu grupo; gasta una Vela sacra.
 **Errores de principiante:**
 - Poner un escudo al mismo jugador dos veces seguidas. Alma debilitada lo impide. Es por jugador: otra persona puede recibir un escudo enseguida.
 - Penitencia contra un enemigo para curar a tu grupo. Cura o daña, no las dos cosas.
@@ -737,7 +737,7 @@ Desde el nivel 1: Curación inferior la tienes desde el principio. Sagrado es el
 - 30: Rezo de curación (**Shift-2**), Espíritu divino (bloque D). Espíritu de redencción (un talento, pasivo). Luego Suprimir enfermedad (**Shift-C**) en el 32, Curación espiritual (un talento, pasivo) en el 35.
 - 40: Rezo de alivio (**Ctrl-2**, un talento; antes necesitas Espíritu de redencción): cura en cuanto el objetivo recibe daño, y luego salta a otro miembro del grupo, hasta 5 veces; reutilización de 10 segundos. Curación superior ocupa **C**.
 - 50: rangos más fuertes de Rezo de alivio, Nova Sagrada, Rezo de curación y Renovar. Rezo de entereza (**Shift-X** en grupo) en el 48, de un libro raro, no del instructor.
-- 60: otra vez rangos más fuertes; nada nuevo para este rol.
+- 60: otra vez rangos más fuertes, y Rezo de espíritu (bloque D): Espíritu divino para todo tu grupo; gasta una Vela sacra.
 **Errores de principiante:**
 - Rezo de curación en el jugador equivocado. Cura al grupo del jugador que eliges, no al tuyo.
 - Destello curativo para todo. Es rápido pero caro; guárdalo para emergencias.
@@ -751,16 +751,16 @@ Desde el nivel 4 (Palabra de las Sombras: Dolor); Explosión mental llega en el 
 4. Peste devoradora (**Shift-3**, desde el 20) contra un enemigo que va a vivir un rato.
 5. Despelleje mental (**1**, desde el 20), y déjalo llegar hasta el final. Antes: Acometida (**1**).
 6. Remata con tu varita (**5**).
-¿Poco maná? Sáltate Peste devoradora y Despelleje mental, y usa antes tu varita. Palabra de las Sombras: muerte (**Shift-4**, desde el 32) solo cuando va a matar al enemigo: si sobrevive, pierdes un 30% de tu propia salud. Desde el 40: activa Forma de las Sombras (**Ctrl-1**) antes del primer pull, y déjala activa.
+¿Poco maná? Sáltate Peste devoradora y Despelleje mental, y usa antes tu varita. Palabra de las Sombras: muerte (**Shift-4**, desde el 32) solo cuando va a matar al enemigo: si sobrevive, pierdes un 30% de tu salud máxima. Desde el 40: activa Forma de las Sombras (**Ctrl-1**) antes del primer pull, y déjala activa.
 **Cada 10 niveles:**
 - 10: Explosión mental (**3**), reutilización de 8 segundos. Ya tienes Acometida (**1**), Palabra de las Sombras: Dolor (**2**), Palabra de poder: escudo (**Z**), Desvanecer (**F**) y tu varita (**5**). Luego Fuego interno (**Shift-Z**) en el 12, Alarido psíquico (**V**) en el 14.
-- 20: Despelleje mental (un talento): ocupa la tecla **1** en lugar de Acometida. Peste devoradora (**Shift-3**): un DoT que también te cura; reutilización de 24 segundos. Luego Unirse a vampírica (**Ctrl-3**, un talento) en el 30: tú te curas un 20% de tu daño de sombras, y el resto de tu grupo un 10%. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
+- 20: Despelleje mental (un talento): ocupa la tecla **1** en lugar de Acometida. Peste devoradora (**Shift-3**): un DoT que también te cura; reutilización de 24 segundos. Luego Unirse a vampírica (**Ctrl-3**, un talento) en el 25: tú te curas un 20% de tu daño de sombras, y el resto de tu grupo un 10%. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
 - 30: Silencio (**E**, un talento): tu **interrupción** (detiene el hechizo de un enemigo); reutilización de 45 segundos. Control mental (**Shift-F**), Espíritu divino (bloque D). Luego Palabra de las Sombras: muerte (**Shift-4**) en el 32, Levitar (**R**) en el 34.
 - 40: Forma de las Sombras (**Ctrl-1**, un talento; antes necesitas Unirse a vampírica): un 10% más de daño de sombras, los hechizos de sombras cuestan la mitad, recibes un 15% menos de daño físico, pero no tienes hechizos de curación. Antes: Oscuridad (un talento, pasivo) en el 35.
 - 50: rangos más fuertes de Despelleje mental, Explosión mental, Palabra de las Sombras: Dolor, Peste devoradora y Palabra de las Sombras: muerte. Rezo de entereza (**Shift-X** en grupo) en el 48, de un libro raro, no del instructor.
-- 60: rangos más fuertes de Despelleje mental y Peste devoradora; nada nuevo para este rol.
+- 60: rangos más fuertes de Despelleje mental y Peste devoradora, y Rezo de espíritu (bloque D): Espíritu divino para todo tu grupo; gasta una Vela sacra.
 **Errores de principiante:**
-- Palabra de las Sombras: muerte contra un enemigo con mucha salud. Si no muere, pierdes un 30% de tu propia salud.
+- Palabra de las Sombras: muerte contra un enemigo con mucha salud. Si no muere, pierdes un 30% de tu salud máxima.
 - Parar Despelleje mental antes de tiempo. Con el talento Tortura mental mejorada, el último tic es el más fuerte.
 - Abrir con Explosión mental en grupo. Causa mucha amenaza (las ganas que tiene un enemigo de atacarte): deja que el tanque vaya primero. Si un enemigo te ataca: Desvanecer (**F**).]] },
 		},

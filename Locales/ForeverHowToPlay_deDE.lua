@@ -359,11 +359,11 @@ Machtwort: Schild (Z) auf dich. Schattenwort: Schmerz (2), Gedankenschlag (3), d
 		{ "Was später kommt", [[
 - 12: Inneres Feuer auf Shift-Z (mehr Rüstung; es ist nach 20 Treffern oder 10 Minuten weg). 14: Krankheit heilen auf Shift-C, Psychischer Schrei auf V (ein paar Gegner um dich herum laufen bis zu 8 Sekunden lang vor Angst weg; Schaden kann es beenden; Abklingzeit 30 Sekunden). Vorsicht: Die fliehenden Gegner können in andere Gruppen laufen und sie mitbringen. Heb es für einen Notfall auf.
 - 18: Magiebannung auf Shift-V. 20: Blitzheilung auf F2 (schnelle Heilung), Heiliges Feuer auf 4, Untote fesseln auf Shift-Q, Verschlingende Seuche auf Shift-3, der Zauber deines Volkes von Stufe 20, Furchtzauberschutz (Block D; jedes Volk; die nächste Furcht auf diesem Freund schlägt fehl; hält 3 Minuten, Abklingzeit 3 Minuten).
-- 30: Gebet der Heilung auf Shift-2 (heilt deine Gruppe), Gedankenkontrolle auf Shift-F (du steuerst einen humanoiden Gegner bis zu 1 Minute lang, nur einen, der nicht viel über deiner Stufe ist; es ist ein **kanalisierter Zauber**: Er hält nur, solange du stillstehst und sonst nichts tust; Laufen oder Zaubern beendet ihn). 32: Schattenwort: Tod auf Shift-4, Krankheit aufheben auf Shift-C (statt Krankheit heilen). 34: Levitieren auf R (kostet eine Leichte Feder). 48: Gebet der Seelenstärke auf Shift-X in einer Gruppe (aus einem seltenen Buch, Kodex: Gebet der Seelenstärke, nicht vom Lehrer; andere Spieler können dir das Buch verkaufen; kostet eine Heilige Kerze).
+- 30: Gebet der Heilung auf Shift-2 (heilt den Spieler, den du wählst, und seine Gruppe), Gedankenkontrolle auf Shift-F (du steuerst einen humanoiden Gegner bis zu 1 Minute lang, nur einen, der nicht viel über deiner Stufe ist; es ist ein **kanalisierter Zauber**: Er hält nur, solange du stillstehst und sonst nichts tust; Laufen oder Zaubern beendet ihn). 32: Schattenwort: Tod auf Shift-4, Krankheit aufheben auf Shift-C (statt Krankheit heilen). 34: Levitieren auf R (kostet eine Leichte Feder). 48: Gebet der Seelenstärke auf Shift-X in einer Gruppe (aus einem seltenen Buch, Kodex: Gebet der Seelenstärke, nicht vom Lehrer; andere Spieler können dir das Buch verkaufen; kostet eine Heilige Kerze).
 - Zum Leveln nicht nötig, alle auf Block D: 20: Gedankenbesänftigung: 15 Sekunden lang bemerkt dich ein humanoider Gegner erst, wenn du 10 Meter näher kommst als sonst, so kannst du an ihm vorbeischleichen (Rang 1 bis Stufe 40, spätere Ränge höher). 22: Gedankensicht: bis zu 1 Minute lang siehst du durch die Augen deines Ziels; es ist ein kanalisierter Zauber, also beendet Laufen oder Zaubern ihn. 24: Manabrand: ein Zauber mit 3 Sekunden Zauberzeit, der einem Gegner mit Mana Mana entzieht und ihm halb so viel Schaden macht; vor allem ein PvP-Zauber. 30: Schattenschutz: ein Freund bekommt 10 Minuten lang mehr Schattenwiderstand; leg ihn vor einem Kampf mit viel Schattenschaden an. 60: Gebet der Willenskraft: der Willenskraft-Buff von Göttlicher Willen für deine ganze Gruppe, 1 Stunde lang; es kostet eine Hochheilige Kerze, und du brauchst zuerst Göttlicher Willen Rang 4 (auch mit 60).
-- Talente: Gedankenschinden (übernimmt Taste 1), Heilige Nova auf Shift-1 und Innerer Fokus auf F1, frühestens 20. Vampirumarmung auf Ctrl-3, 30. Sühne auf Shift-F1 und Stille auf E (deine **Unterbrechung**: sie stoppt den Zauber eines Gegners), 30. Seele der Macht auf Q, Schattengestalt auf Ctrl-1, Gebet der Besserung auf Ctrl-2, 40.]] },
+- Talente: Gedankenschinden (übernimmt Taste 1), Heilige Nova auf Shift-1 und Innerer Fokus auf F1, frühestens 20. Vampirumarmung auf Ctrl-3, 25. Sühne auf Shift-F1 und Stille auf E (deine **Unterbrechung**: sie stoppt den Zauber eines Gegners), 30. Seele der Macht auf Q, Schattengestalt auf Ctrl-1, Gebet der Besserung auf Ctrl-2, 40.]] },
 		{ "Anfängerfehler", [[
-- In Schattengestalt heilen. Kein Heilzauber wirkt in Schattengestalt. Verlass sie zuerst: Drück Ctrl-1 noch einmal.
+- In Schattengestalt heilen. Kein Heilzauber wirkt in Schattengestalt. Verlass sie zuerst: Klick mit rechts auf das Symbol von Schattengestalt oben rechts auf deinem Bildschirm.
 - Göttliche Pein vermissen, nachdem du Gedankenschinden genommen hast. Sobald du Gedankenschinden kennst, wirkt Taste 1 Gedankenschinden, nicht Göttliche Pein.
 - Schießen (5) ohne Zauberstab drücken. Kauf oder finde zuerst einen.
 - Früh eine Unterbrechung auf E suchen. Der Priester bekommt erst eine mit dem Talent Stille (frühestens 30).
@@ -713,7 +713,7 @@ Ab Stufe 1: Geringes Heilen hast du von Anfang an. Die eigenen Zauber des Baums 
 - 30: Sühne (**Shift-F1**, ein Talent): heilt einen Freund oder verletzt einen Gegner; Abklingzeit 12 Sekunden. Gebet der Heilung (**Shift-2**), Göttlicher Willen (Block D). Danach Krankheit aufheben (**Shift-C**) mit 32, Göttliche Aegis (ein Talent, passiv) mit 35.
 - 40: Seele der Macht (**Q**, ein Talent; du brauchst zuerst Sühne): 20% mehr Zauberschaden und Heilung; Abklingzeit 3 Minuten. Große Heilung übernimmt **C**.
 - 50: stärkere Ränge von Sühne, Gebet der Heilung, Blitzheilung und Erneuerung. Gebet der Seelenstärke (**Shift-X** in einer Gruppe) mit 48, aus einem seltenen Buch, nicht vom Lehrer.
-- 60: wieder stärkere Ränge; nichts Neues für diese Rolle.
+- 60: wieder stärkere Ränge, und Gebet der Willenskraft (Block D): Göttlicher Willen für deine ganze Gruppe; es kostet eine Hochheilige Kerze.
 **Anfängerfehler:**
 - Denselben Spieler zweimal hintereinander abschirmen. Geschwächte Seele verhindert es. Es gilt pro Spieler: Jemand anderes kann sofort einen Schild bekommen.
 - Sühne auf einen Gegner, um deine Gruppe zu heilen. Sie heilt oder verletzt, nicht beides.
@@ -734,7 +734,7 @@ Ab Stufe 1: Geringes Heilen hast du von Anfang an. Heilig ist der Gruppenheiler.
 - 30: Gebet der Heilung (**Shift-2**), Göttlicher Willen (Block D). Geist der Erlösung (ein Talent, passiv). Danach Krankheit aufheben (**Shift-C**) mit 32, Spirituelle Heilung (ein Talent, passiv) mit 35.
 - 40: Gebet der Besserung (**Ctrl-2**, ein Talent; du brauchst zuerst Geist der Erlösung): Es heilt, sobald das Ziel Schaden nimmt, dann springt es zu einem anderen Gruppenmitglied, bis zu 5-mal; Abklingzeit 10 Sekunden. Große Heilung übernimmt **C**.
 - 50: stärkere Ränge von Gebet der Besserung, Heilige Nova, Gebet der Heilung und Erneuerung. Gebet der Seelenstärke (**Shift-X** in einer Gruppe) mit 48, aus einem seltenen Buch, nicht vom Lehrer.
-- 60: wieder stärkere Ränge; nichts Neues für diese Rolle.
+- 60: wieder stärkere Ränge, und Gebet der Willenskraft (Block D): Göttlicher Willen für deine ganze Gruppe; es kostet eine Hochheilige Kerze.
 **Anfängerfehler:**
 - Gebet der Heilung auf den falschen Spieler. Es heilt die Gruppe des Spielers, den du wählst, nicht deine eigene.
 - Blitzheilung für alles. Sie ist schnell, aber teuer; heb sie für Notfälle auf.
@@ -748,16 +748,16 @@ Ab Stufe 4 (Schattenwort: Schmerz); Gedankenschlag kommt mit 10. Gedankenschinde
 4. Verschlingende Seuche (**Shift-3**, ab 20) auf einen Gegner, der eine Weile lebt.
 5. Gedankenschinden (**1**, ab 20), und lass es bis zum Ende laufen. Davor: Göttliche Pein (**1**).
 6. Erledige den Gegner mit deinem Zauberstab (**5**).
-Wenig Mana? Lass Verschlingende Seuche und Gedankenschinden weg und nimm früher deinen Zauberstab. Schattenwort: Tod (**Shift-4**, ab 32) nur, wenn es den Gegner tötet: Überlebt er, verlierst du 30% deiner eigenen Gesundheit. Ab 40: Schattengestalt (**Ctrl-1**) vor dem ersten Pull an, und lass sie an.
+Wenig Mana? Lass Verschlingende Seuche und Gedankenschinden weg und nimm früher deinen Zauberstab. Schattenwort: Tod (**Shift-4**, ab 32) nur, wenn es den Gegner tötet: Überlebt er, verlierst du 30% deiner maximalen Gesundheit. Ab 40: Schattengestalt (**Ctrl-1**) vor dem ersten Pull an, und lass sie an.
 **Alle 10 Stufen:**
 - 10: Gedankenschlag (**3**), Abklingzeit 8 Sekunden. Du hast schon Göttliche Pein (**1**), Schattenwort: Schmerz (**2**), Machtwort: Schild (**Z**), Verblassen (**F**) und deinen Zauberstab (**5**). Danach Inneres Feuer (**Shift-Z**) mit 12, Psychischer Schrei (**V**) mit 14.
-- 20: Gedankenschinden (ein Talent): übernimmt Taste **1** von Göttliche Pein. Verschlingende Seuche (**Shift-3**): ein DoT, der dich auch heilt; Abklingzeit 24 Sekunden. Danach Vampirumarmung (**Ctrl-3**, ein Talent) mit 30: Du wirst um 20% deines Schattenschadens geheilt, der Rest deiner Gruppe um 10%. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
+- 20: Gedankenschinden (ein Talent): übernimmt Taste **1** von Göttliche Pein. Verschlingende Seuche (**Shift-3**): ein DoT, der dich auch heilt; Abklingzeit 24 Sekunden. Danach Vampirumarmung (**Ctrl-3**, ein Talent) mit 25: Du wirst um 20% deines Schattenschadens geheilt, der Rest deiner Gruppe um 10%. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
 - 30: Stille (**E**, ein Talent): deine **Unterbrechung** (sie stoppt den Zauber eines Gegners); Abklingzeit 45 Sekunden. Gedankenkontrolle (**Shift-F**), Göttlicher Willen (Block D). Danach Schattenwort: Tod (**Shift-4**) mit 32, Levitieren (**R**) mit 34.
 - 40: Schattengestalt (**Ctrl-1**, ein Talent; du brauchst zuerst Vampirumarmung): 10% mehr Schattenschaden, Schattenzauber kosten die Hälfte, du nimmst 15% weniger körperlichen Schaden, aber keine Heilzauber. Davor: Dunkelheit (ein Talent, passiv) mit 35.
 - 50: stärkere Ränge von Gedankenschinden, Gedankenschlag, Schattenwort: Schmerz, Verschlingende Seuche und Schattenwort: Tod. Gebet der Seelenstärke (**Shift-X** in einer Gruppe) mit 48, aus einem seltenen Buch, nicht vom Lehrer.
-- 60: stärkere Ränge von Gedankenschinden und Verschlingende Seuche; nichts Neues für diese Rolle.
+- 60: stärkere Ränge von Gedankenschinden und Verschlingende Seuche, und Gebet der Willenskraft (Block D): Göttlicher Willen für deine ganze Gruppe; es kostet eine Hochheilige Kerze.
 **Anfängerfehler:**
-- Schattenwort: Tod auf einen Gegner mit viel Gesundheit. Stirbt er nicht, verlierst du 30% deiner eigenen Gesundheit.
+- Schattenwort: Tod auf einen Gegner mit viel Gesundheit. Stirbt er nicht, verlierst du 30% deiner maximalen Gesundheit.
 - Gedankenschinden zu früh abbrechen. Mit dem Talent Verbessertes Gedankenschinden ist der letzte Tick der stärkste.
 - In einer Gruppe mit Gedankenschlag eröffnen. Er macht viel Bedrohung (wie sehr ein Gegner dich angreifen will): Lass den Tank zuerst gehen. Greift dich ein Gegner an: Verblassen (**F**).]] },
 		},

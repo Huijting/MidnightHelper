@@ -351,11 +351,11 @@ Power Word: Shield (Z) op jezelf. Shadow Word: Pain (2), Mind Blast (3), dan Smi
 		{ "Wat er later komt", [[
 - 12: Inner Fire op Shift-Z (meer armor; hij is weg na 20 klappen of 10 minuten). 14: Cure Disease op Shift-C, Psychic Scream op V (een paar vijanden om je heen rennen tot 8 seconden lang angstig weg; schade kan het stoppen; cooldown 30 seconden). Let op: de vluchtende vijanden kunnen andere groepen in lopen en die meenemen. Bewaar hem voor een noodgeval.
 - 18: Dispel Magic op Shift-V. 20: Flash Heal op F2 (snelle heal), Holy Fire op 4, Shackle Undead op Shift-Q, Devouring Plague op Shift-3, je race-spell van level 20, Fear Ward (blok D; elke race; de volgende Fear op die vriend mislukt; duurt 3 minuten, cooldown 3 minuten).
-- 30: Prayer of Healing op Shift-2 (healt je groep), Mind Control op Shift-F (je bestuurt een humanoid vijand tot 1 minuut lang, alleen een die niet veel boven jouw level is; het is een **channel**: hij duurt alleen zolang je stilstaat en verder niets doet; lopen of een andere spell stopt hem). 32: Shadow Word: Death op Shift-4, Abolish Disease op Shift-C (in plaats van Cure Disease). 34: Levitate op R (kost een Light Feather). 48: Prayer of Fortitude op Shift-X in een groep (uit een zeldzaam boek, Codex: Prayer of Fortitude, niet van de trainer; andere spelers kunnen je het boek verkopen; kost een Holy Candle).
+- 30: Prayer of Healing op Shift-2 (healt de speler die je kiest en zijn groep), Mind Control op Shift-F (je bestuurt een humanoid vijand tot 1 minuut lang, alleen een die niet veel boven jouw level is; het is een **channel**: hij duurt alleen zolang je stilstaat en verder niets doet; lopen of een andere spell stopt hem). 32: Shadow Word: Death op Shift-4, Abolish Disease op Shift-C (in plaats van Cure Disease). 34: Levitate op R (kost een Light Feather). 48: Prayer of Fortitude op Shift-X in een groep (uit een zeldzaam boek, Codex: Prayer of Fortitude, niet van de trainer; andere spelers kunnen je het boek verkopen; kost een Holy Candle).
 - Niet nodig om te levelen, allemaal op blok D: 20: Mind Soothe: 15 seconden lang merkt een humanoid vijand je pas op als je 10 yards dichterbij komt dan normaal, zodat je erlangs kunt sluipen (rank 1 tot level 40, latere ranks hoger). 22: Mind Vision: tot 1 minuut lang kijk je door de ogen van je doel; het is een channel, dus bewegen of casten stopt hem. 24: Mana Burn: een cast van 3 seconden die mana weghaalt bij een vijand die mana heeft en hem half zoveel schade doet; vooral een PvP-spell. 30: Shadow Protection: één vriend krijgt 10 minuten lang meer Shadow-weerstand; zet hem op vóór een gevecht met veel Shadow-schade. 60: Prayer of Spirit: de Spirit-buff van Divine Spirit voor je hele groep, 1 uur lang; hij kost een Sacred Candle, en je hebt eerst Divine Spirit rank 4 nodig (ook op 60).
 - Talents: Mind Flay (neemt toets 1 over), Holy Nova op Shift-1 en Inner Focus op F1, op z'n vroegst 20. Vampiric Embrace op Ctrl-3, 25. Penance op Shift-F1 en Silence op E (je **interrupt**: hij stopt de spell van een vijand), 30. Power Infusion op Q, Shadowform op Ctrl-1, Prayer of Mending op Ctrl-2, 40.]] },
 		{ "Beginnersfouten", [[
-- Healen in Shadowform. Geen enkele heal-spell werkt in Shadowform. Ga er eerst uit: druk nog eens op Ctrl-1.
+- Healen in Shadowform. Geen enkele heal-spell werkt in Shadowform. Ga er eerst uit: klik met rechts op het Shadowform-icoon rechtsboven in je scherm.
 - Smite missen nadat je Mind Flay kiest. Zodra je Mind Flay kent, cast toets 1 Mind Flay, niet Smite.
 - Shoot (5) indrukken zonder wand. Koop of vind er eerst een.
 - Vroeg een interrupt zoeken op E. De Priest krijgt er pas een via het talent Silence (op z'n vroegst 30).
@@ -738,7 +738,7 @@ Vanaf level 4 (Shadow Word: Pain); Mind Blast komt op 10. Mind Flay is een talen
 4. Devouring Plague (**Shift-3**, vanaf 20) op een vijand die nog even leeft.
 5. Mind Flay (**1**, vanaf 20), en laat hem helemaal uitlopen. Daarvoor: Smite (**1**).
 6. Maak af met je wand (**5**).
-Weinig mana? Sla Devouring Plague en Mind Flay over, en gebruik eerder je wand. Shadow Word: Death (**Shift-4**, vanaf 32) alleen als de vijand er dood van gaat: blijft hij leven, dan verlies je 30% van je eigen health. Vanaf 40: Shadowform (**Ctrl-1**) aan vóór de eerste pull, en laat hem aan.
+Weinig mana? Sla Devouring Plague en Mind Flay over, en gebruik eerder je wand. Shadow Word: Death (**Shift-4**, vanaf 32) alleen als de vijand er dood van gaat: blijft hij leven, dan verlies je 30% van je maximale health. Vanaf 40: Shadowform (**Ctrl-1**) aan vóór de eerste pull, en laat hem aan.
 **Per 10 levels:**
 - 10: Mind Blast (**3**), cooldown 8 seconden. Je hebt al Smite (**1**), Shadow Word: Pain (**2**), Power Word: Shield (**Z**), Fade (**F**) en je wand (**5**). Daarna Inner Fire (**Shift-Z**) op 12, Psychic Scream (**V**) op 14.
 - 20: Mind Flay (een talent): neemt toets **1** over van Smite. Devouring Plague (**Shift-3**): een DoT die jou ook healt; cooldown 24 seconden. Daarna Vampiric Embrace (**Ctrl-3**, een talent) op 25: jij wordt geheald voor 20% van je Shadow-schade, en de rest van je groep voor 10%. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
@@ -747,7 +747,7 @@ Weinig mana? Sla Devouring Plague en Mind Flay over, en gebruik eerder je wand. 
 - 50: sterkere ranks van Mind Flay, Mind Blast, Shadow Word: Pain, Devouring Plague en Shadow Word: Death. Prayer of Fortitude (**Shift-X** in een groep) op 48, uit een zeldzaam boek, niet van de trainer.
 - 60: sterkere ranks van Mind Flay en Devouring Plague, en Prayer of Spirit (blok D): Divine Spirit voor je hele groep; hij kost een Sacred Candle.
 **Beginnersfouten:**
-- Shadow Word: Death op een vijand met veel health. Gaat hij niet dood, dan verlies je 30% van je eigen health.
+- Shadow Word: Death op een vijand met veel health. Gaat hij niet dood, dan verlies je 30% van je maximale health.
 - Mind Flay te vroeg afbreken. Met het talent Improved Mind Flay is de laatste tik de sterkste.
 - In een groep openen met Mind Blast. Hij geeft veel threat (hoe graag een vijand jou wil aanvallen): laat de tank eerst gaan. Valt een vijand jou aan: Fade (**F**).]] },
 		},

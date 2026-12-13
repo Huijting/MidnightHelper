@@ -91,7 +91,7 @@ ns.FOREVER_BLOCK_CLASSES.PRIEST = {
 		["SHIFT-X"] = { base = "Dispel Magic", why = "defensive: takes magic off a friend" },
 		["SHIFT-C"] = { base = "Flash Heal", why = "quick heal: one key from your main heal on C" },
 		["SHIFT-V"] = { base = "Shackle Undead", why = "crowd control 3: holds one Undead enemy" },
-		["CTRL-1"] = { base = "Shadowform", why = "your form: press again to leave it, so you can heal" },
+		["CTRL-1"] = { base = "Shadowform", why = "your form: right-click its icon at the top right to leave it, so you can heal" },
 		["CTRL-2"] = { base = "Prayer of Mending", why = "Holy talent: a heal that jumps on" },
 		["CTRL-3"] = { base = "Vampiric Embrace", why = "Shadow talent: your damage heals your group" },
 		["CTRL-4"] = { base = "Holy Fire", why = "opener when Discipline plays alone; Ctrl on the wand key" },

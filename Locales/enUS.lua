@@ -5587,7 +5587,7 @@ ns._mhLocales.enUS = {
 	FRACE_SKY_C_SHA = "In <S:2645> (+40%) <S:1259686> adds nothing. Use it on foot or on your mount.",
 	FRACE_SKY_C_DRU = "In <S:783> (+40%) <S:1259686> adds nothing. Use it on foot or on your mount.",
 	FRACE_SKY_C_HUN = "With <S:5118> (+30%) <S:1259686> adds nothing. Use it on foot or on your mount.",
-	FRACE_PRI_OWN = "Every race also has two Priest spells of its own. You get the first rank of each from a quest (level 10 and 20), stronger ranks from your trainer: see \"Your race\'s own spells\" in Your keys.",
+	FRACE_PRI_OWN = "Every race also has two Priest spells of its own. You get the first rank of each from a quest (level 10 and 20). Your trainer sells stronger ranks of most of them, but not of Elune's Grace (Night Elf) or Confounding Flash (Gnome): see \"Your race\'s own spells\" in Your keys.",
 	FWADV_LEARNANY_FMT = "Weapons you can still learn: %s. /mh weapons shows the way.",
 	FWADV_CAST_1 = "You fight with spells, not with your weapon. Its **<G:ITEM_MOD_DAMAGE_PER_SECOND_SHORT|damage per second>** does not help your spells. Caster weapons even have low weapon damage on purpose: never pick your staff or one-hander by its damage per second. Your wand is the exception (below).",
 	FWADV_CAST_2 = "Look for the green line \"<GF:TOOLTIP_ITEM_STAT_SPELL_POWER_INCREASE|12|Equip: Increases damage and healing done by magical spells and effects by up to 12.>\". Players call this spell damage or <G:ITEM_MOD_SPELL_POWER_SHORT|spell power>; here it is spell damage. More of it makes your spells hit harder. From about level 10 many caster weapons have it. A line for one school (like Fire) only helps that school.",
@@ -9157,7 +9157,9 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_PINF_FMT = "Hard fight? %s (%s) on yourself or a caster.",
 	FHOWTO_EARLY_WAND_PRI_FMT = "Enemy almost dead, or low on mana? %s (%s) with your wand to finish it.",
 	FHOWTO_EARLY_WSOUL_TIP = "Weakened Soul: the same player can get a new shield only after 15 seconds.",
-	FHOWTO_EARLY_HEAL_SFB_FMT = "Low on health, in %s? Press %s again to leave it: no heal works in it. Then %s.",
+	-- 13 Dec 2026 (Priest derde check deel 1): "press again" is not measured on Forever; right-click works in every client.
+	-- Still three %s (name, key, list) so ForeverHowToPlay.lua r.~4496 needs no change.
+	FHOWTO_EARLY_HEAL_SFB_FMT = "Low on health, in %s? Leave it first: right-click its icon at the top right (%s only turns it on). No heal works in it. Then %s.",
 	FHOWTO_EARLY_SWDB_FMT = "Sure the enemy dies from one more hit? %s (%s). If it lives, you lose 30%% of your own health.",
 	-- 2 Dec 2026 (emergency buttons, Sonnet-A + Opus-B, B over A; Rob: "Ja begin met de nood knoppen"): the "When needed"
 	-- lines of the emergency buttons and dispels (ForeverHowToPlay.lua ORDER_EXTRA situ). Facts DB2 71139 + Wowhead Forever.

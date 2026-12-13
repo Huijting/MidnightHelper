@@ -4584,7 +4584,7 @@ ns._mhLocales.nlNL = {
 	FRACE_SKY_C_SHA = "In <S:2645> (+40%) voegt <S:1259686> niets toe. Gebruik hem te voet of op je mount.",
 	FRACE_SKY_C_DRU = "In <S:783> (+40%) voegt <S:1259686> niets toe. Gebruik hem te voet of op je mount.",
 	FRACE_SKY_C_HUN = "Met <S:5118> (+30%) voegt <S:1259686> niets toe. Gebruik hem te voet of op je mount.",
-	FRACE_PRI_OWN = "Elke race heeft ook twee eigen Priest-spells. De eerste rank van elk krijg je uit een quest (level 10 en 20), sterkere ranks van je trainer: zie \"De eigen spells van je race\" in Je toetsen.",
+	FRACE_PRI_OWN = "Elke race heeft ook twee eigen Priest-spells. De eerste rank van elk krijg je uit een quest (level 10 en 20). Je trainer verkoopt sterkere ranks van de meeste, maar niet van Elune's Grace (Night Elf) of Confounding Flash (Gnome): zie \"De eigen spells van je race\" in Je toetsen.",
 	FWADV_LEARNANY_FMT = "Wapens die je nog kunt leren: %s. /mh weapons wijst de weg.",
 	FWADV_CAST_1 = "Je vecht met spells, niet met je wapen. De **<G:ITEM_MOD_DAMAGE_PER_SECOND_SHORT|damage per second>** ervan helpt je spells niet. Caster-wapens hebben zelfs expres weinig wapenschade: kies je staf of eenhandig wapen nooit op damage per second. Je wand is de uitzondering (hieronder).",
 	FWADV_CAST_2 = "Zoek de groene regel \"<GF:TOOLTIP_ITEM_STAT_SPELL_POWER_INCREASE|12|Equip: Increases damage and healing done by magical spells and effects by up to 12.>\". Spelers noemen dit spell damage of <G:ITEM_MOD_SPELL_POWER_SHORT|spell power>; hier heet het spell damage. Hoe meer, hoe harder je spells raken. Vanaf ongeveer level 10 hebben veel caster-wapens hem. Een regel voor één school (zoals Fire) helpt alleen die school.",
@@ -6604,7 +6604,7 @@ ns._mhLocales.nlNL = {
 	FHOWTO_EARLY_PINF_FMT = "Zwaar gevecht? %s (%s) op jezelf of een caster.",
 	FHOWTO_EARLY_WAND_PRI_FMT = "Vijand bijna dood, of weinig mana? %s (%s) met je wand om hem af te maken.",
 	FHOWTO_EARLY_WSOUL_TIP = "Weakened Soul: dezelfde speler kan pas na 15 seconden een nieuw schild krijgen.",
-	FHOWTO_EARLY_HEAL_SFB_FMT = "Weinig health, in %s? Druk %s nog eens om eruit te gaan: daarin werkt geen heal. Dan %s.",
+	FHOWTO_EARLY_HEAL_SFB_FMT = "Weinig health, in %s? Ga er eerst uit: klik met rechts op het icoon rechtsboven (%s zet hem alleen aan). Daarin werkt geen heal. Dan %s.",
 	FHOWTO_EARLY_SWDB_FMT = "Weet je zeker dat de vijand van nog één klap doodgaat? %s (%s). Leeft hij nog, dan verlies je 30%% van je eigen health.",
 	-- 2 Dec 2026 (emergency buttons and dispels, ForeverHowToPlay.lua ORDER_EXTRA situ).
 	FHOWTO_EARLY_RETAL_FMT = "Slaan meerdere vijanden je van dichtbij? %s (%s): 15 seconden sla je terug naar elke vijand die je van voren raakt, maximaal 30 keer.",

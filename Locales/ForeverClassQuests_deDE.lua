@@ -422,7 +422,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_PINF_FMT = "Schwerer Kampf? %s (%s) auf dich oder einen Zauberwirker.",
 	FHOWTO_EARLY_WAND_PRI_FMT = "Gegner fast tot, oder wenig Mana? %s (%s) mit deinem Zauberstab, um ihn zu erledigen.",
 	FHOWTO_EARLY_WSOUL_TIP = "Geschwächte Seele: Derselbe Spieler kann erst nach 15 Sekunden einen neuen Schild bekommen.",
-	FHOWTO_EARLY_HEAL_SFB_FMT = "Wenig Gesundheit, in %s? Drück %s noch einmal, um sie zu verlassen: Darin wirkt keine Heilung. Dann %s.",
+	FHOWTO_EARLY_HEAL_SFB_FMT = "Wenig Gesundheit, in %s? Verlass sie zuerst: Klick mit rechts auf ihr Symbol oben rechts (%s schaltet sie nur ein). Darin wirkt keine Heilung. Dann %s.",
 	FHOWTO_EARLY_SWDB_FMT = "Stirbt der Gegner sicher am nächsten Treffer? %s (%s). Überlebt er, verlierst du 30 %% deiner eigenen Gesundheit.",
 	-- 2 Dec 2026 (Notfallknöpfe und Bannen). GEMESSEN (GlobalStrings deDE, Forever 71139): Verängstigt,
 	-- Ausgeschaltet, Handlungsunfähig, Entsetzt, Körperlich, Feuer, Frost, Schatten, Wut; SpellName 1784 Verstohlenheit.

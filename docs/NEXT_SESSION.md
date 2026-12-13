@@ -59,10 +59,20 @@ FAQ_A16 (15dcb6d), zie punten 4 en 5 in "12 dec" hieronder.
      FMAC_S_PRIEST_INNERFOCUS "your next spell costs no mana and gets 25% more crit chance" (A2+B2).
    - "60: nothing new for this role" → "and Prayer of Spirit (block D): Divine Spirit for your whole group; it costs a
      Sacred Candle" in ALLE DRIE Priest-rolblokken (A1+B1 voor één blok; Prayer of Spirit krijgt elke Priest).
-   ⏭️ Derde check loopt (`PRIEST_DERDE_CHECK_DEEL{1,2}_2026-12-13.md`): SW: Death terugslag (A2 30% max health ↔ A3
-   50% van de schade), SW: Death ranks en "from 32", FRACE_PRI_OWN ranks, Shadowform-toggle, Prayer of Healing = groep
-   van je doel, Talented-perk, "both from a quest", Shadow-volgorde (Wand Spec eerst). Daarna: bouwen, vertalen
-   (mh-writer: VE-getallen, Eureka, Renew, Inner Focus, Prayer of Spirit ×3), releasepoort.
+   ✅ Derde check (`PRIEST_DERDE_CHECK_DEEL{1,2}_2026-12-13.md`) gebouwd: SW: Death "30% of your maximum health"
+   (A3's 50% = SoD-kopie 401955; trainer-ranks 32/40/48/56, "from 32" KLOPT); Shadowform verlaten = "right-click the
+   Shadowform icon at the top right" (HowToPlay r.373, Block_Priest r.94 why, FHOWTO_EARLY_HEAL_SFB_FMT — nog steeds
+   3× %s, dus geen code-wijziging); FRACE_PRI_OWN: Elune's Grace + Confounding Flash hebben geen trainer-ranks;
+   Prayer of Healing "heals the player you pick and their group" (r.369); TalentNext Shadow-note "(the talent opens
+   at 25)". KLOPT: "both from a quest", perk-zin r.728/749. Alle talen: mh-writer (van ons), esMX geen eigen regels.
+   ⏭️ **Keuze bij Sparring (open):** MH's Shadow-volgorde (TalentNext PRIEST [3], MMOJUGG) zet Wand Specialization 2
+   eerst → Mind Flay 22 / VE 27 / Shadowform 42 terwijl de tekst 20/25/40 zegt. A) Wand Spec ná Shadowform (advies),
+   B) extra regel. Zonder antwoord: laten staan.
+   ⏭️ **Priest-releasepoort nog doen** (zinnenlijst zoals RELEASEPOORT_DRUID_ZINNEN, 2 delen × A/B).
+   ⏭️ Open, niet gemeten: esES noemt VE "Unirse a vampírica" (esMX "Abrazo vampírico"); pt/fr FDG_HY_7 schrijft
+   Elune's Grace anders dan gemeten ("Graça de Eluna"/"Grâce d’Élune" ↔ "A graça de Eluna"/"Grâce d'Elune").
+   ⏭️ Alle classes: "N at the earliest" in de class-blokken noemt de Talented-perk niet (derde check deel 2 punt 2);
+   bewust niet alleen voor de Priest aangepast — als het moet, één keer voor alle classes.
 
 🧱 **Upgrade-venster "te smal" = vals alarm van lint [28]** (Sparring 13-12 vroeg het te repareren). GEMETEN:
    PICKUP_WIN_HEAD/FOOT zijn 296 px (`WIN_W - 24`, PickupUpgrade.lua r.263), wrappen, en Layout/Remeasure laten het

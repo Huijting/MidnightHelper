@@ -438,7 +438,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_PINF_FMT = "Combat difficile ? %s (%s) sur toi ou sur un lanceur de sorts.",
 	FHOWTO_EARLY_WAND_PRI_FMT = "Ennemi presque mort, ou peu de mana ? %s (%s) avec ta baguette pour l'achever.",
 	FHOWTO_EARLY_WSOUL_TIP = "Ame affaiblie : le même joueur ne peut recevoir un nouveau bouclier qu'après 15 secondes.",
-	FHOWTO_EARLY_HEAL_SFB_FMT = "Peu de vie, en %s ? Appuie encore sur %s pour en sortir : aucun soin ne marche dedans. Puis %s.",
+	FHOWTO_EARLY_HEAL_SFB_FMT = "Peu de vie, en %s ? Quitte-la d'abord : clic droit sur son icône en haut à droite (%s ne fait que l'activer). Aucun soin ne marche dedans. Puis %s.",
 	FHOWTO_EARLY_SWDB_FMT = "Sûr que l'ennemi meurt au prochain coup ? %s (%s). S'il survit, tu perds 30 %% de ta propre vie.",
 	-- 2 Dec 2026 (boutons d'urgence et dissipations). MESURÉ (GlobalStrings frFR, Forever 71139) : Peur, Assommement,
 	-- Stupéfaction, Horreur, Physique, Feu, Givre, Ombre, Rage ; SpellName 1784 Camouflage.

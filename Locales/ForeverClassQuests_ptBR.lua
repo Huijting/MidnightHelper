@@ -429,7 +429,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_PINF_FMT = "Luta difícil? %s (%s) em você mesmo ou num conjurador.",
 	FHOWTO_EARLY_WAND_PRI_FMT = "Inimigo quase morto, ou pouca mana? %s (%s) com sua varinha para acabar com ele.",
 	FHOWTO_EARLY_WSOUL_TIP = "Alma Enfraquecida: o mesmo jogador só pode receber um novo escudo depois de 15 segundos.",
-	FHOWTO_EARLY_HEAL_SFB_FMT = "Pouca vida, em %s? Aperte %s de novo para sair: nenhuma cura funciona nela. Depois %s.",
+	FHOWTO_EARLY_HEAL_SFB_FMT = "Pouca vida, em %s? Saia dela primeiro: clique com o botão direito no ícone dela no canto superior direito (%s só a liga). Nenhuma cura funciona nela. Depois %s.",
 	FHOWTO_EARLY_SWDB_FMT = "Certeza de que o inimigo morre com mais um golpe? %s (%s). Se ele sobreviver, você perde 30%% da sua própria vida.",
 	-- 2 Dec 2026 (botões de emergência e dissipar). MEDIDO (GlobalStrings ptBR, Forever 71139): Amedrontado, Aturdido
 	-- (sap), Incapacitado, Horrorizado, Físico, Fogo, Gelo, Sombra, Raiva; SpellName 1784 Furtividade.

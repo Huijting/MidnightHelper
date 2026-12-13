@@ -366,11 +366,11 @@ Power Word: Shield (Z) on yourself. Shadow Word: Pain (2), Mind Blast (3), then 
 		{ "What comes later", [[
 - 12: Inner Fire on Shift-Z (more armor; it is gone after 20 hits or 10 minutes). 14: Cure Disease on Shift-C, Psychic Scream on V (a few enemies around you run away in fear for up to 8 seconds; damage can end it; cooldown 30 seconds). Careful: the fleeing enemies can run into other groups and bring them along. Keep it for an emergency.
 - 18: Dispel Magic on Shift-V. 20: Flash Heal on F2 (quick heal), Holy Fire on 4, Shackle Undead on Shift-Q, Devouring Plague on Shift-3, your race spell of level 20, Fear Ward (block D; every race; the next Fear on that friend fails; lasts 3 minutes, cooldown 3 minutes).
-- 30: Prayer of Healing on Shift-2 (heals your group), Mind Control on Shift-F (you control a humanoid enemy for up to 1 minute, only one not much above your level; it is a **channel**: it only lasts while you stand still and do nothing else; moving or casting stops it). 32: Shadow Word: Death on Shift-4, Abolish Disease on Shift-C (instead of Cure Disease). 34: Levitate on R (costs a Light Feather). 48: Prayer of Fortitude on Shift-X in a group (from a rare book, Codex: Prayer of Fortitude, not the trainer; other players can sell you the book; costs a Holy Candle).
+- 30: Prayer of Healing on Shift-2 (heals the player you pick and their group), Mind Control on Shift-F (you control a humanoid enemy for up to 1 minute, only one not much above your level; it is a **channel**: it only lasts while you stand still and do nothing else; moving or casting stops it). 32: Shadow Word: Death on Shift-4, Abolish Disease on Shift-C (instead of Cure Disease). 34: Levitate on R (costs a Light Feather). 48: Prayer of Fortitude on Shift-X in a group (from a rare book, Codex: Prayer of Fortitude, not the trainer; other players can sell you the book; costs a Holy Candle).
 - Not needed to level, all on block D: 20: Mind Soothe: for 15 seconds a humanoid enemy only notices you when you come 10 yards closer than normal, so you can slip past it (rank 1 up to level 40, later ranks higher). 22: Mind Vision: for up to 1 minute you see through your target's eyes; it is a channel, so moving or casting stops it. 24: Mana Burn: a 3-second cast that takes mana from an enemy that has mana and hurts it for half as much; mostly a PvP spell. 30: Shadow Protection: one friend gets more Shadow resistance for 10 minutes; put it on before a fight with a lot of Shadow damage. 60: Prayer of Spirit: the Spirit buff of Divine Spirit for your whole group, for 1 hour; it costs a Sacred Candle, and you need Divine Spirit rank 4 (also at 60) first.
 - Talents: Mind Flay (takes over key 1), Holy Nova on Shift-1 and Inner Focus on F1, 20 at the earliest. Vampiric Embrace on Ctrl-3, 25. Penance on Shift-F1 and Silence on E (your **interrupt**: it stops an enemy's spell), 30. Power Infusion on Q, Shadowform on Ctrl-1, Prayer of Mending on Ctrl-2, 40.]] },
 		{ "Beginner mistakes", [[
-- Healing in Shadowform. No healing spell works in Shadowform. Leave it first: press Ctrl-1 again.
+- Healing in Shadowform. No healing spell works in Shadowform. Leave it first: right-click the Shadowform icon at the top right of your screen.
 - Missing Smite after you take Mind Flay. Once you know Mind Flay, key 1 casts Mind Flay, not Smite.
 - Pressing Shoot (5) without a wand. Buy or find one first.
 - Looking for an interrupt on E early. The Priest only gets one from the Silence talent (30 at the earliest).
@@ -764,7 +764,7 @@ From level 4 (Shadow Word: Pain); Mind Blast comes at 10. Mind Flay is a talent,
 4. Devouring Plague (**Shift-3**, from 20) on an enemy that will live a while.
 5. Mind Flay (**1**, from 20), and let it run to the end. Before that: Smite (**1**).
 6. Finish with your wand (**5**).
-Low on mana? Skip Devouring Plague and Mind Flay, and use your wand sooner. Shadow Word: Death (**Shift-4**, from 32) only when it will kill the enemy: if it lives, you lose 30% of your own health. From 40: Shadowform (**Ctrl-1**) on before the first pull, and leave it on.
+Low on mana? Skip Devouring Plague and Mind Flay, and use your wand sooner. Shadow Word: Death (**Shift-4**, from 32) only when it will kill the enemy: if it lives, you lose 30% of your maximum health. From 40: Shadowform (**Ctrl-1**) on before the first pull, and leave it on.
 **Per 10 levels:**
 - 10: Mind Blast (**3**), cooldown 8 seconds. You already have Smite (**1**), Shadow Word: Pain (**2**), Power Word: Shield (**Z**), Fade (**F**) and your wand (**5**). Then Inner Fire (**Shift-Z**) at 12, Psychic Scream (**V**) at 14.
 - 20: Mind Flay (a talent): takes over key **1** from Smite. Devouring Plague (**Shift-3**): a DoT that also heals you; cooldown 24 seconds. Then Vampiric Embrace (**Ctrl-3**, a talent) at 25: you are healed for 20% of your Shadow damage, and the rest of your group for 10%. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
@@ -773,7 +773,7 @@ Low on mana? Skip Devouring Plague and Mind Flay, and use your wand sooner. Shad
 - 50: stronger ranks of Mind Flay, Mind Blast, Shadow Word: Pain, Devouring Plague and Shadow Word: Death. Prayer of Fortitude (**Shift-X** in a group) at 48, from a rare book, not the trainer.
 - 60: stronger ranks of Mind Flay and Devouring Plague, and Prayer of Spirit (block D): Divine Spirit for your whole group; it costs a Sacred Candle.
 **Beginner mistakes:**
-- Shadow Word: Death on an enemy with lots of health. If it does not die, you lose 30% of your own health.
+- Shadow Word: Death on an enemy with lots of health. If it does not die, you lose 30% of your maximum health.
 - Stopping Mind Flay early. With the Improved Mind Flay talent the last tick is the strongest.
 - Opening with Mind Blast in a group. It causes a lot of threat (how much an enemy wants to attack you): let the tank go first. If an enemy attacks you: Fade (**F**).]] },
 	},

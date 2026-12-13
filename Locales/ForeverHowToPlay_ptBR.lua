@@ -358,11 +358,11 @@ Palavra de Poder: Escudo (Z) em você mesmo. Palavra Sombria: Dor (2), Impacto M
 		{ "O que vem depois", [[
 - 12: Fogo Interior no Shift-Z (mais armadura; some depois de 20 golpes ou 10 minutos). 14: Curar Doença no Shift-C, Grito Psíquico no V (alguns inimigos ao seu redor fogem de medo por até 8 segundos; dano pode acabar com isso; recarga de 30 segundos). Cuidado: os inimigos que fogem podem esbarrar em outros grupos e trazer eles junto. Guarde para uma emergência.
 - 18: Dissipar Magia no Shift-V. 20: Cura Célere no F2 (cura rápida), Fogo Sagrado no 4, Agrilhoar Morto-vivo no Shift-Q, Peste Devoradora no Shift-3, seu feitiço de raça do nível 20, Proteção contra Medo (bloco D; toda raça; o próximo Medo nesse amigo falha; dura 3 minutos, recarga de 3 minutos).
-- 30: Prece de Cura no Shift-2 (cura seu grupo), Controle Mental no Shift-F (você controla um inimigo humanoide por até 1 minuto, só um que não esteja muito acima do seu nível; é um **feitiço canalizado**: só dura enquanto você fica parado e não faz mais nada; se mover ou lançar outro feitiço para ele). 32: Palavra Sombria: Morte no Shift-4, Abolir Doença no Shift-C (no lugar de Curar Doença). 34: Levitar no R (custa uma Pluma). 48: Prece da Fortitude no Shift-X em grupo (de um livro raro, Códice: Prece da Fortitude, não do treinador; outros jogadores podem vender o livro para você; custa uma Vela Sagrada).
+- 30: Prece de Cura no Shift-2 (cura o jogador que você escolhe e o grupo dele), Controle Mental no Shift-F (você controla um inimigo humanoide por até 1 minuto, só um que não esteja muito acima do seu nível; é um **feitiço canalizado**: só dura enquanto você fica parado e não faz mais nada; se mover ou lançar outro feitiço para ele). 32: Palavra Sombria: Morte no Shift-4, Abolir Doença no Shift-C (no lugar de Curar Doença). 34: Levitar no R (custa uma Pluma). 48: Prece da Fortitude no Shift-X em grupo (de um livro raro, Códice: Prece da Fortitude, não do treinador; outros jogadores podem vender o livro para você; custa uma Vela Sagrada).
 - Não precisa para subir de nível, todos no bloco D: 20: Reconforto Mental: por 15 segundos um inimigo humanoide só nota você quando você chega 10 jardas mais perto do que o normal, então você pode passar por ele sem ser visto (grau 1 até o nível 40, graus seguintes mais alto). 22: Visão da Mente: por até 1 minuto você vê pelos olhos do seu alvo; é um feitiço canalizado, então se mover ou lançar um feitiço para ele. 24: Exaurir Mana: uma conjuração de 3 segundos que tira mana de um inimigo que tem mana e causa nele metade disso em dano; é mais um feitiço de JxJ. 30: Proteção Sombria: um amigo recebe mais resistência a Sombra por 10 minutos; coloque antes de uma luta com muito dano de Sombra. 60: Prece do Espírito: o buff de Espírito do Espírito Divino para o seu grupo inteiro, por 1 hora; custa uma Vela Sacra, e antes você precisa do Espírito Divino grau 4 (também no 60).
-- Talentos: Açoite Mental (assume a tecla 1), Nova Sagrada no Shift-1 e Concentração Interior no F1, no mínimo 20. Abraço Vampírico no Ctrl-3, 30. Penitência no Shift-F1 e Silêncio no E (sua **interrupção**: ela para o feitiço de um inimigo), 30. Infusão de Poder no Q, Forma de Sombra no Ctrl-1, Prece da Recomposição no Ctrl-2, 40.]] },
+- Talentos: Açoite Mental (assume a tecla 1), Nova Sagrada no Shift-1 e Concentração Interior no F1, no mínimo 20. Abraço Vampírico no Ctrl-3, 25. Penitência no Shift-F1 e Silêncio no E (sua **interrupção**: ela para o feitiço de um inimigo), 30. Infusão de Poder no Q, Forma de Sombra no Ctrl-1, Prece da Recomposição no Ctrl-2, 40.]] },
 		{ "Erros de iniciante", [[
-- Curar na Forma de Sombra. Nenhum feitiço de cura funciona na Forma de Sombra. Saia dela primeiro: aperte Ctrl-1 de novo.
+- Curar na Forma de Sombra. Nenhum feitiço de cura funciona na Forma de Sombra. Saia dela primeiro: clique com o botão direito no ícone da Forma de Sombra no canto superior direito da tela.
 - Sentir falta da Punição depois de pegar Açoite Mental. Quando você conhece Açoite Mental, a tecla 1 lança Açoite Mental, não Punição.
 - Apertar Atirar (5) sem varinha. Compre ou encontre uma primeiro.
 - Procurar uma interrupção no E cedo. O Sacerdote só ganha uma com o talento Silêncio (no mínimo 30).
@@ -712,7 +712,7 @@ A partir do nível 1: Cura Inferior está lá desde o começo. Os feitiços pró
 - 30: Penitência (**Shift-F1**, um talento): cura um amigo ou fere um inimigo; recarga de 12 segundos. Prece de Cura (**Shift-2**), Espírito Divino (bloco D). Depois Abolir Doença (**Shift-C**) no 32, Égide Divina (um talento, passivo) no 35.
 - 40: Infusão de Poder (**Q**, um talento; você precisa de Penitência antes): 20% mais dano e cura de feitiços; recarga de 3 minutos. Cura Maior assume o **C**.
 - 50: graus mais fortes de Penitência, Prece de Cura, Cura Célere e Renovar. Prece da Fortitude (**Shift-X** em grupo) no 48, de um livro raro, não do treinador.
-- 60: graus mais fortes de novo; nada novo para esta função.
+- 60: graus mais fortes de novo, e Prece do Espírito (bloco D): Espírito Divino para o seu grupo inteiro; custa uma Vela Sacra.
 **Erros de iniciante:**
 - Dar escudo no mesmo jogador duas vezes seguidas. Alma Enfraquecida impede. É por jogador: outra pessoa pode receber um escudo na hora.
 - Penitência num inimigo para curar seu grupo. Ela cura ou fere, não os dois.
@@ -733,7 +733,7 @@ A partir do nível 1: Cura Inferior está lá desde o começo. Sagrado é o cura
 - 30: Prece de Cura (**Shift-2**), Espírito Divino (bloco D). Espírito da Redenção (um talento, passivo). Depois Abolir Doença (**Shift-C**) no 32, Cura Espiritual (um talento, passivo) no 35.
 - 40: Prece da Recomposição (**Ctrl-2**, um talento; você precisa de Espírito da Redenção antes): ela cura assim que o alvo leva dano, depois pula para outro membro do grupo, até 5 vezes; recarga de 10 segundos. Cura Maior assume o **C**.
 - 50: graus mais fortes de Prece da Recomposição, Nova Sagrada, Prece de Cura e Renovar. Prece da Fortitude (**Shift-X** em grupo) no 48, de um livro raro, não do treinador.
-- 60: graus mais fortes de novo; nada novo para esta função.
+- 60: graus mais fortes de novo, e Prece do Espírito (bloco D): Espírito Divino para o seu grupo inteiro; custa uma Vela Sacra.
 **Erros de iniciante:**
 - Prece de Cura no jogador errado. Ela cura o grupo do jogador que você escolhe, não o seu.
 - Cura Célere para tudo. Ela é rápida mas cara; guarde para emergências.
@@ -747,16 +747,16 @@ A partir do nível 4 (Palavra Sombria: Dor); Impacto Mental vem no 10. Açoite M
 4. Peste Devoradora (**Shift-3**, a partir do 20) num inimigo que vai viver um tempo.
 5. Açoite Mental (**1**, a partir do 20), e deixe ele ir até o fim. Antes disso: Punição (**1**).
 6. Termine com sua varinha (**5**).
-Pouca mana? Pule Peste Devoradora e Açoite Mental, e use sua varinha mais cedo. Palavra Sombria: Morte (**Shift-4**, a partir do 32) só quando ela vai matar o inimigo: se ele sobreviver, você perde 30% da sua própria vida. A partir do 40: Forma de Sombra (**Ctrl-1**) ligada antes de puxar o primeiro inimigo, e deixe ligada.
+Pouca mana? Pule Peste Devoradora e Açoite Mental, e use sua varinha mais cedo. Palavra Sombria: Morte (**Shift-4**, a partir do 32) só quando ela vai matar o inimigo: se ele sobreviver, você perde 30% da sua vida máxima. A partir do 40: Forma de Sombra (**Ctrl-1**) ligada antes de puxar o primeiro inimigo, e deixe ligada.
 **A cada 10 níveis:**
 - 10: Impacto Mental (**3**), recarga de 8 segundos. Você já tem Punição (**1**), Palavra Sombria: Dor (**2**), Palavra de Poder: Escudo (**Z**), Desvanecer (**F**) e sua varinha (**5**). Depois Fogo Interior (**Shift-Z**) no 12, Grito Psíquico (**V**) no 14.
-- 20: Açoite Mental (um talento): assume a tecla **1** no lugar de Punição. Peste Devoradora (**Shift-3**): um DoT que também cura você; recarga de 24 segundos. Depois Abraço Vampírico (**Ctrl-3**, um talento) no 30: você é curado em 20% do seu dano de Sombra, e o resto do seu grupo em 10%. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis.
+- 20: Açoite Mental (um talento): assume a tecla **1** no lugar de Punição. Peste Devoradora (**Shift-3**): um DoT que também cura você; recarga de 24 segundos. Depois Abraço Vampírico (**Ctrl-3**, um talento) no 25: você é curado em 20% do seu dano de Sombra, e o resto do seu grupo em 10%. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis.
 - 30: Silêncio (**E**, um talento): sua **interrupção** (ela para o feitiço de um inimigo); recarga de 45 segundos. Controle Mental (**Shift-F**), Espírito Divino (bloco D). Depois Palavra Sombria: Morte (**Shift-4**) no 32, Levitar (**R**) no 34.
 - 40: Forma de Sombra (**Ctrl-1**, um talento; você precisa de Abraço Vampírico antes): 10% mais dano de Sombra, feitiços de Sombra custam metade, 15% menos dano físico recebido, mas nada de feitiços de cura. Antes disso: Trevas (um talento, passivo) no 35.
 - 50: graus mais fortes de Açoite Mental, Impacto Mental, Palavra Sombria: Dor, Peste Devoradora e Palavra Sombria: Morte. Prece da Fortitude (**Shift-X** em grupo) no 48, de um livro raro, não do treinador.
-- 60: graus mais fortes de Açoite Mental e Peste Devoradora; nada novo para esta função.
+- 60: graus mais fortes de Açoite Mental e Peste Devoradora, e Prece do Espírito (bloco D): Espírito Divino para o seu grupo inteiro; custa uma Vela Sacra.
 **Erros de iniciante:**
-- Palavra Sombria: Morte num inimigo com muita vida. Se ele não morrer, você perde 30% da sua própria vida.
+- Palavra Sombria: Morte num inimigo com muita vida. Se ele não morrer, você perde 30% da sua vida máxima.
 - Parar Açoite Mental cedo. Com o talento Açoite Mental Aprimorado, o último tique é o mais forte.
 - Abrir com Impacto Mental num grupo. Ele causa muita ameaça (o quanto um inimigo quer atacar você): deixe o tanque ir primeiro. Se um inimigo atacar você: Desvanecer (**F**).]] },
 		},

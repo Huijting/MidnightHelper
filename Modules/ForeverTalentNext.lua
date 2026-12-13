@@ -373,7 +373,7 @@ local ORDERS = {
 		-- Shadow (band 3): MMOJUGG "WoW Forever Priest Leveling Guide 1-60" (13 Nov 2026), 20/0/31.
 		[3] = { source = "MMOJUGG, Priest levelling guide (13 Nov 2026)",
 			note = "Every guide levels as Shadow; Icy Veins and Mobalytics stay Discipline-heavy until 40, then respec. "
-				.. "This order takes Vampiric Embrace at 27, the game's own data says 30: if the game refuses it, MH "
+				.. "This order takes Vampiric Embrace at 27 (the talent opens at 25): if the game refuses it, MH "
 				.. "names the next talent.", steps = {
 			S(105850, 14524, "Wand Specialization", 2),
 			S(105833, 15270, "Spirit Tap", 5),

@@ -459,7 +459,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_PINF_FMT = "¿Combate difícil? %s (%s) sobre ti o sobre un lanzador.",
 	FHOWTO_EARLY_WAND_PRI_FMT = "¿Enemigo casi muerto, o poco maná? %s (%s) con tu varita para rematarlo.",
 	FHOWTO_EARLY_WSOUL_TIP = "Alma debilitada: el mismo jugador solo puede recibir un escudo nuevo después de 15 segundos.",
-	FHOWTO_EARLY_HEAL_SFB_FMT = "¿Poca salud, en %s? Pulsa %s otra vez para salir: ahí no funciona ninguna cura. Luego %s.",
+	FHOWTO_EARLY_HEAL_SFB_FMT = "¿Poca salud, en %s? Sal primero: haz clic derecho en su icono arriba a la derecha (%s solo la activa). Ahí no funciona ninguna cura. Luego %s.",
 	FHOWTO_EARLY_SWDB_FMT = "¿Seguro que el enemigo muere de un golpe más? %s (%s). Si sobrevive, pierdes un 30%% de tu propia salud.",
 	-- 2 Dec 2026 (botones de emergencia y disipar). MEDIDO (GlobalStrings esES y esMX, Forever 71139, iguales): Asustado,
 	-- Aporreado, Incapacitado, Horrorizado, Físico, Fuego, Escarcha, Sombras, Ira; SpellName 1784 Sigilo.
