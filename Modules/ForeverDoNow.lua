@@ -1017,6 +1017,7 @@ local function Build()
 		return win
 	end
 	local f = CreateFrame("Frame", "MidnightHelperForeverDoNow", UIParent, "BackdropTemplate")
+	if ns.AttachSwitchOff then ns.AttachSwitchOff(f, { var = "mh_foreverDoNowMode", offValue = "off" }) end -- right-click
 	f:SetSize(W, 120)
 	f:SetFrameStrata("MEDIUM")
 	f:SetClampedToScreen(true)

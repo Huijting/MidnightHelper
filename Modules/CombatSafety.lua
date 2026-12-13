@@ -112,6 +112,7 @@ local function EnsureFrame()
 		return frame
 	end
 	local f = CreateFrame("Button", "MidnightHelperCombatSafety", UIParent)
+	if ns.AttachSwitchOff then ns.AttachSwitchOff(f, "mh_combatSafety") end -- right-click: switch this off
 	f:SetSize(210, 52)
 	f:SetFrameStrata("HIGH")
 	f:SetClampedToScreen(true)

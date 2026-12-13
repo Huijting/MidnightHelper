@@ -1,5 +1,36 @@
 # Rechtsklik → "zet dit uit": lijst van alles wat MH zelf op het scherm zet (13 dec 2026)
 
+## ✅ RONDE 1 GEBOUWD (Bouwchat 13-12 (2)) — de echte stand; de ruwe tabel verderop is de oude eerste versie
+
+Meting (GEMETEN, mh-sweep, per cel bestand:regel): `RECHTSKLIK_UITZETTEN_METING_DEEL{1,2}_2026-12-13.md` (54 regels).
+Gedeelde functie: `Modules/SwitchOffMenu.lua` (`ns.AttachSwitchOff`). Menu: titel = naam van de schakelaar, "Switch
+this off", "Show this setting". Uitzetten = dezelfde schakelaar als in Settings (`var` uit SettingsDefs) of in Forever
+→ tandwiel → Quiet helpers (`quiet` = titel-sleutel uit ForeverOverview `QUIET`, via `ns.FindForeverQuiet`). Daarna
+een korte regel op het scherm (BriefNotice, 8 s): "X is off now. To turn it back on: type /mh settings -> sectie ->
+naam" (of "/mh -> the gear button -> Quiet helpers -> naam"). Diagnose: `/mh switchoff`.
+
+**Gekregen (22):** Forever Quiet: class-quest-venster (7, FCQWIN_SW), bazenkaart (8, FDG_CARD_SW), dreigingsmeter (9,
+FTHREAT_SW), pull-lampje (10, FPULL_SW), trainer-venster (12, FOV_Q_TRAINERAUTO = opent niet meer vanzelf), rust-venster
+(36, FREST_SW), doodspaneel (37, FDEATH_SW), kratten (39, FCRATE_SW), vast-zit-kaart (40, FSTUCK_SW), duurzaamheid (41,
+FDUR_SW), vliegtimer (42, FFLY_SW). Settings: upgrade-venster Forever (5, mh_pickupMode → off), Doe dit nu (13,
+mh_foreverDoNowMode → off), delve-bazenkaart (24, mh_delveBossCard), DelveCoach (25, mh_delveCoachAuto = opent niet meer
+vanzelf), Combat safety (27, mh_combatSafety), actie-prompt (28, mh_actionPrompt), groei-tip (34, mh_growthPopup; muis
+nu aan op het frame), rez/lust-venster (50, mh_rezLust), en de toast (16-20) met per soort zijn eigen schakelaar:
+rare (mh_rareAlert), shard-cap (mh_shardCap), delve-bounty (mh_toastBounty), pull-samenvatting (mh_pullSummaryPopup),
+de rest mh_toasts (alle toasts).
+
+**Bewust NIET (reden):**
+- Doorklik-lagen, muis uit met opzet: level-up sterren (1), grote rode alert (14/15), rust-hint (45), ritueel (48),
+  duurzaamheid Midnight (49). Muis aanzetten zou klikken in de wereld blokkeren.
+- Secure / rechts al bezet: Openables (6, rechts = slepen), hearth-venster (30, beschermd), delve-items popup (32),
+  consumable-bord (33), Forever rare-alert (35, secure Target-knop), groepspaneel (43), MissingBuff (51).
+- Geen schakelaar om naar te wijzen: "You are 90" (2, eenmalig), New choices (3, is zelf de keuzeplek), What's new (4,
+  heeft al "never"), schat-hint (22), BriefNotice (23, is de melding zelf), raid-winkel (21), klikkaart (29), Valeera
+  (47), kluis-herinnering (46), tijd-venster (44), curios-popup (53), kluis-banner (54), route-paneel (38, koppeling
+  niet gemeten), KeyBlock (52, dropdown-waarde "uit" niet gemeten), Omnium/Retrospective (21, niet gemeten).
+- Gemeten bijvangst (niet veranderd): `mh_accessAlert` stopt de Forever-waarschuwingen niet (FireAccessibleAlert kijkt
+  er niet naar); `mh_apConsumables` stopt het automatisch openen na zone-in niet (ConsumableReadyCheck.lua:1126).
+
 ⚠️ **RUWE EERSTE VERSIE** (mh-sweep, Haiku, alleen lezen; door Bouwchat 13-12 hier neergezet). Niet volledig:
 veel "UNKNOWN", ForeverOverview FillQuietPage (~r.6011), de rest van `Modules/Travel/` en de secure-controle zijn niet
 nagelopen. Elke regel opnieuw meten vóór je erop bouwt.

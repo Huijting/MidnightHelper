@@ -70,6 +70,8 @@ local function BuildPrompt()
 		return prompt
 	end
 	local f = CreateFrame("Frame", "MidnightHelperGrowthPrompt", UIParent, "BackdropTemplate")
+	-- right-click: switch this off (the mouse was not on for the frame itself, only its buttons)
+	if ns.AttachSwitchOff then ns.AttachSwitchOff(f, "mh_growthPopup", { enableMouse = true }) end
 	f:SetSize(320, 96)
 	f:SetPoint("CENTER", UIParent, "CENTER", 0, 180)
 	f:SetFrameStrata("DIALOG")

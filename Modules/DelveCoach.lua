@@ -858,6 +858,7 @@ local function EnsureCoachFrame()
 	end
 
 	local f = CreateFrame("Frame", "MidnightHelperDelveCoach", UIParent, "BackdropTemplate")
+	if ns.AttachSwitchOff then ns.AttachSwitchOff(f, "mh_delveCoachAuto") end -- right-click: no longer opens by itself
 	f:SetSize(COACH_DEFAULT_W, COACH_DEFAULT_H)
 	BringCoachFrameToFront(f)
 

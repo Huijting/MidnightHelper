@@ -15,6 +15,38 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    noodknoppen) blijven `mh-research` (Opus). Geef helpers alleen de bestanden/regels die ze nodig hebben, nooit
    "lees alles".
 
+## ▶▶▶ 13 dec middag (Bouwchat 13-12 (2)) — de stand
+
+🧱 **RECHTSKLIK → "SWITCH THIS OFF" RONDE 1 GEBOUWD** (taak 3). Geen release. Niet in het spel getest; HERSTART nodig
+   (nieuw bestand `Modules/SwitchOffMenu.lua`, in beide .toc's na BriefNotice). Lijst + wat wel/niet en waarom:
+   `docs/RECHTSKLIK_UITZETTEN_LIJST_2026-12-13.md` bovenaan; metingen `…_METING_DEEL{1,2}_2026-12-13.md`.
+   - `ns.AttachSwitchOff(frame, spec)`: HookScript OnMouseUp RightButton → MenuUtil-menu (titel, "Switch this off",
+     "Show this setting"). spec = Settings-`var` (SettingsDefs; dropdown → offValue "off") of `quiet` = Forever Quiet
+     helpers-titel (nieuw: `ns.FindForeverQuiet`/`ns.FocusForeverQuiet` in ForeverOverview.lua). Na uitzetten: frame weg
+     (in combat niet als het protected is) + BriefNotice 8 s met de weg terug. Diagnose `/mh switchoff`.
+   - 22 kaarten; de toast krijgt per soort zijn schakelaar via `spec.switchVar` (Rares, ShardCap, DelveItemsPopup
+     bounty, TankPullSummary).
+   - SWITCHOFF_* in 8 talen (de/fr/es/pt/it/ru door mh-writer, van ons); locale_probe GEMETEN OK. Draaien:
+     `cd` naar de repo, dan `"C:/Users/RobHu/AppData/Local/Programs/Lua/bin/lua.exe" tools/locale_probe.lua KEY` (er is
+     geen `lua5.1` en geen `run locale_probe`).
+   - **1A (geen "weet je het zeker?") en 2A (kaarten zonder schakelaar nu laten) = keuze Sparring 13-12, Rob kan nog
+     veranderen.** Vervolg na Robs test: IDEEEN "Vindbaarheid van zet dit uit" (lijst van 15 kaarten + tooltip-regel).
+   - Bijvangst GEMETEN, niet veranderd: `mh_accessAlert` stopt de Forever-waarschuwingen niet; `mh_apConsumables` stopt
+     het automatisch openen van het consumable-bord na zone-in niet (ConsumableReadyCheck.lua:1126).
+   TESTLIJST "13 dec (rechtsklik …)".
+
+✅ **PRIEST-RELEASEPOORT** (taak 1): `docs/forever/RELEASEPOORT_PRIEST_ZINNEN_2026-12-13.md` + `RELEASEPOORT_PRIEST_
+   {A,B}{1,2}_2026-12-13.md`. A1 0F/4T, B1 0F/4T, A2 0F/2T, B2 0F/2T. Geen FOUT. Wel gebouwd (B1 zin 4, GEMETEN Renew-ranks:
+   rank 5 6077 lvl 32, rank 6 6078 lvl 38): FMAC_S_PRIEST_RENEW "Shift = Rank 5 (from level 32; cheaper than your top
+   rank from level 38)" in en/nl/de/fr/es/pt/ru (zelf vertaald, van ons; it valt terug op Engels).
+   Twijfels: Vampiric Embrace 25 (boom-poort 15 punten = 25 GEMETEN door B2; spell zelf SpellLevels 30 GEMETEN) = al
+   TESTLIJST-punt "Priest: Vampiric Embrace op 25" — gaat terug naar 30 als het in het spel niet lukt (Talentnote r.376
+   dan ook). Shadowform wegklikken met rechts = niet in het spel gemeten (B2: "kan niet weggeklikt"-bit staat uit).
+   FRACE_PRI_OWN quest/trainer = serverkant, niet meetbaar (A1, B1). B1: of de Shadowform-TOETS het ook uitzet is
+   niet meetbaar (Cat Form met dezelfde vlag gaat wel uit) — in het spel testen. TalentNext Shadow-note (gidsen) niet
+   op het web nagelezen.
+   ⏭️ Shadow-volgorde: wacht nog op Rob (via Sparring). Daarna Power Infusion na 16 dec.
+
 ## ▶▶▶ 13 dec (Bouwchat 13-12) — de stand
 
 Volgorde (Sparring 13-12; Rob: *"Begin eraan, maar met de Druid en daarna hadden we, geloof ik, de Priest nog even
@@ -22,7 +54,7 @@ over."*): Druid afmaken → Priest zonder Power Infusion. Geen release. Af vanda
 FAQ_A16 (15dcb6d), zie punten 4 en 5 in "12 dec" hieronder. Druid AF incl. releasepoort (1c07019, 2c382a8); Priest
 gebouwd in alle talen (5a4a522, 02762a7).
 
-⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 13-12 (2))** — volgorde:
+⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 13-12 (2))** — ✅ punt 1 en 3 gedaan door (2), zie het blok hierboven. Volgorde was:
    1. **Priest-releasepoort**: maak `docs/forever/RELEASEPOORT_PRIEST_ZINNEN_2026-12-13.md` (alle nieuwe/veranderde
       Priest-zinnen uit 5a4a522 + 02762a7: VE 25 ×2, Eureka, FWADV_PRI_5 id, Renew, Inner Focus, Prayer of Spirit ×3,
       SW: Death ×2, Shadowform-verlaten ×3, FRACE_PRI_OWN, Prayer of Healing, TalentNext-note), dan 2 delen × A

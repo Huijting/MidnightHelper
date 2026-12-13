@@ -477,6 +477,7 @@ function ns:MaybeShowDelveBountyToast()
 	bountyToastShownThisDelve = true
 	ns.QueueMidnightToast({
 		id = "delve_bounty",
+		switchVar = "mh_toastBounty", -- right-click on the toast switches this one off (SwitchOffMenu.lua)
 		clickHintKey = "TOAST_CLICK_HINT", -- this one really does open delve items
 		itemID = ITEM_TREASURE,
 		icon = GetItemIcon(ITEM_TREASURE),

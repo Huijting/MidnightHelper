@@ -2247,6 +2247,15 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		return
 	end
 
+	-- /mh switchoff — which cards have the right-click "Switch this off", and which switch each one flips
+	-- (Modules/SwitchOffMenu.lua, 13 Dec 2026).
+	if msg == "switchoff" then
+		if ns.PrintSwitchOffStatus then
+			ns.PrintSwitchOffStatus()
+		end
+		return
+	end
+
 	-- /mh questgate [id] — waarom staat een pin op slot terwijl hij werkt? Twee verklaringen
 	-- zien er van buiten identiek uit: een accountbrede ontgrendeling die wij per character
 	-- toetsen, of een verkeerd quest-ID. De client beslist welke.

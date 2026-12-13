@@ -257,6 +257,7 @@ local function Build()
 	end
 	-- Parent UIParent, only ANCHORED to TargetFrame: a frame that a secure unit frame does not parent stays unprotected.
 	local f = CreateFrame("Frame", "MidnightHelperForeverPull", UIParent)
+	if ns.AttachSwitchOff then ns.AttachSwitchOff(f, { quiet = "FPULL_SW" }) end -- right-click: switch this off
 	f:SetSize(16, 16)
 	f:SetFrameStrata("MEDIUM")
 	f:SetFrameLevel(20)

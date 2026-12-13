@@ -35,10 +35,28 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 13 dec (rechtsklik → "Switch this off") — BEIDE spellen, ⚠️ HERSTART nodig (nieuw bestand)
+
+Nieuw: rechtsklik op een MH-kaart of -venster op je scherm geeft een menuutje.
+- [ ] Forever: rechtsklik op het **Doe dit nu**-kaartje. Je ziet een menu met de naam van de instelling, "Switch this
+      off" en "Show this setting".
+- [ ] Kies **Show this setting**: de instellingen gaan open, liefst op die regel.
+- [ ] Kies **Switch this off**: het kaartje gaat weg en midden-onder op je scherm staat een regel: "… is off now. To turn
+      it back on: type /mh settings -> … -> …". Volg die weg en zet het weer aan.
+- [ ] Forever: zelfde bij een kaart uit Quiet helpers, bv. de **dreigingsmeter** in een groep of het **class-quest-
+      venster**. De regel noemt dan "/mh -> the gear button -> Quiet helpers -> …".
+- [ ] Midnight: rechtsklik op een **toast** (bv. een rare-melding): alleen die soort gaat uit (rare alerts), niet alle
+      toasts.
+- [ ] `/mh switchoff` toont welke kaarten het menu al hebben (een kaart krijgt het pas als hij één keer getoond is).
+- [ ] Linksklik op die kaarten doet nog precies wat het deed.
+
 ## 13 dec (Priest: Vampiric Embrace op 25) — FOREVER, met een Shadow-Priest
 
 - [ ] **Shadow-Priest van 25: heb je Vampiric Embrace al?** (Talentvenster, zonder de Legacy-perk Talented.) MH zegt
       nu 25 (How you play → Priest); de spell-tooltip zegt 30. Lukt het niet op 25-29: meld het, dan gaat het terug.
+- [ ] In Shadowform: zet de Shadowform-toets het ook UIT als je hem nog eens indrukt? (MH zegt nu: rechtsklik op het
+      icoon rechtsboven.) Meld wat je ziet.
+- [ ] Keys/macro's → Renew-macro, tooltip: "Shift = Rank 5 (from level 32; cheaper than your top rank from level 38)".
 
 ## 13 dec (Druid-controleronde) — FOREVER (`/reload` is genoeg), met een Druid
 

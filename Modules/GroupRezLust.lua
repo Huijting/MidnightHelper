@@ -629,6 +629,7 @@ local function EnsurePanel()
 		return panel
 	end
 	local f = CreateFrame("Frame", "MidnightHelperRezLust", UIParent, "BackdropTemplate")
+	if ns.AttachSwitchOff then ns.AttachSwitchOff(f, "mh_rezLust") end -- right-click: switch this off
 	f:SetSize(PANEL_W, 80)
 	f:SetFrameStrata("MEDIUM")
 	f:SetClampedToScreen(true)

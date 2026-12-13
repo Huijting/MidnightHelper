@@ -92,6 +92,7 @@ ns.MH_UNLISTED_ON_PURPOSE = {
 	"presses why", "presses on", "presses off", "presses reset",
 	"blockicons", -- 4 Dec 2026: diagnosis of the empty block squares in a form/stance (ForeverBlock.lua IconRule)
 	"howtolinks", -- 5 Dec 2026: diagnosis of the spell links on How you play (ForeverHowToPlay.lua LinkSpells)
+	"switchoff", -- 13 Dec 2026: diagnosis of the right-click "Switch this off" on cards (SwitchOffMenu.lua)
 	"healbtn", -- 4 Dec 2026: diagnosis of the Forever Druid's secure C-heal button (ForeverBlock.lua HealButton)
 	"mark friends", "mark friend", "tp why", "klikken", "klikken blizz",
 	"toast", "twins", "unlearned", "vignettes", "wb", "whatis", "wiki", "worldboss",

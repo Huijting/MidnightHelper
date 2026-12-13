@@ -121,6 +121,7 @@ local function EnsureFrame()
 		return frame
 	end
 	frame = CreateFrame("Frame", "MidnightHelperActionPrompt", UIParent)
+	if ns.AttachSwitchOff then ns.AttachSwitchOff(frame, "mh_actionPrompt") end -- right-click: switch this off
 	frame:SetSize(ICON * 2 + GAP, ICON)
 	frame:SetFrameStrata("MEDIUM")
 	frame:SetClampedToScreen(true)

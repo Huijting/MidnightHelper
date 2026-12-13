@@ -104,6 +104,7 @@ local function Build()
 		return card
 	end
 	local f = CreateFrame("Frame", "MidnightHelperDelveBossCard", UIParent, "BackdropTemplate")
+	if ns.AttachSwitchOff then ns.AttachSwitchOff(f, "mh_delveBossCard") end -- right-click: switch this off
 	f:SetSize(420, 260)
 	f:SetPoint("RIGHT", UIParent, "RIGHT", -60, 40)
 	f:SetFrameStrata("HIGH")

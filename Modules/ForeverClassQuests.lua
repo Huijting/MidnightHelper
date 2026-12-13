@@ -4724,6 +4724,7 @@ local function CQWBuild()
 		return cqw
 	end
 	local f = CreateFrame("Frame", "MidnightHelperForeverClassQuestWindow", UIParent, "BackdropTemplate")
+	if ns.AttachSwitchOff then ns.AttachSwitchOff(f, { quiet = "FCQWIN_SW" }) end -- right-click: switch this off
 	f:SetSize(CQW_W, 130)
 	f:SetFrameStrata("MEDIUM")
 	f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1 })

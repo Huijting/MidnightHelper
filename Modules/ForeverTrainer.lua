@@ -592,6 +592,8 @@ local function Build()
 		return win
 	end
 	local f = CreateFrame("Frame", "MidnightHelperForeverTrainer", UIParent, "BackdropTemplate")
+	-- right-click: no longer opens by itself (the window stays reachable from the overview)
+	if ns.AttachSwitchOff then ns.AttachSwitchOff(f, { quiet = "FOV_Q_TRAINERAUTO" }) end
 	f:SetSize(BASE_W, 530)
 	f:SetPoint("CENTER", 0, 60)
 	f:SetFrameStrata("DIALOG")

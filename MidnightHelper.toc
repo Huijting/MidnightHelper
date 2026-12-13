@@ -192,6 +192,8 @@ Modules\ProfessionsGuide.lua
 Modules\ReferenceGuide.lua
 Modules\Profession.lua
 Modules\BriefNotice.lua
+# Right-click a card or notice: "Switch this off" (13 Dec 2026, Sparring 13-12 on a CurseForge comment).
+Modules\SwitchOffMenu.lua
 Modules\FlightMapHint.lua
 Modules\Delves.lua
 Modules\DelveChestData.lua

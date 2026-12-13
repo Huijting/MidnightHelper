@@ -5163,6 +5163,25 @@ local function FocusQuietRow(i)
 	end
 end
 
+--- 13 Dec 2026 (right-click "Switch this off", Modules/SwitchOffMenu.lua): a card switches off through the SAME Quiet
+--- helpers row as the gear page, found by its title key, and "Show this setting" lands on that row.
+function ns.FindForeverQuiet(titleKey)
+	for i, q in ipairs(QUIET) do
+		if q.title == titleKey and type(q.set) == "function" then
+			return q, i
+		end
+	end
+end
+
+function ns.FocusForeverQuiet(titleKey)
+	local _, i = ns.FindForeverQuiet(titleKey)
+	if i then
+		FocusQuietRow(i)
+		return true
+	end
+	return false
+end
+
 local function FillToolsPage(f, refresh)
 	local card = f.pages.tools.card
 	local list = {}

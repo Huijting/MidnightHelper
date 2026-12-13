@@ -228,6 +228,7 @@ local function BuildWindow()
 	end
 	local Style = ns.ForeverStyle
 	local f = CreateFrame("Frame", "MidnightHelperPickupWindow", UIParent, "BackdropTemplate")
+	if ns.AttachSwitchOff then ns.AttachSwitchOff(f, { var = "mh_pickupMode", offValue = "off" }) end -- right-click: off
 	f._mhNoDock = true -- a pop-up, not a page of the main window
 	if ns.RegisterMidnightDialogPopup then
 		ns.RegisterMidnightDialogPopup(f) -- Shift+scroll = size (every MH window), Escape closes

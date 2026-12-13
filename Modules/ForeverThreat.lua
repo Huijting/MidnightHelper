@@ -157,6 +157,7 @@ local function Build()
 		return win
 	end
 	local f = CreateFrame("Frame", "MidnightHelperForeverThreat", UIParent, "BackdropTemplate")
+	if ns.AttachSwitchOff then ns.AttachSwitchOff(f, { quiet = "FTHREAT_SW" }) end -- right-click: switch this off
 	f:SetSize(W, 40)
 	f:SetFrameStrata("MEDIUM")
 	f:SetClampedToScreen(true)

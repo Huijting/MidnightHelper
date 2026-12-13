@@ -3305,4 +3305,13 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
                  "To switch it off for good, type /mh settings and type its name in the search bar", `ROOMCARD_HIDE_HINT`
                  voor schermen). Uitkomst: uitzetten bestaat (Settings + zoeken + FAQ), maar vanaf de kaart op je scherm
                  alleen voor de home-nudge en de kamerkaarten — dit is dus "vindbaarheid van uitzetten".
-- Rob zegt:      (open)
+- Rob zegt:      Ja (via Sparring 13-12: *"Is een goed idee om te bouwen"*). Ronde 1 GEBOUWD 13 dec (Bouwchat 13-12 (2)):
+                 22 kaarten, `Modules/SwitchOffMenu.lua`, lijst `docs/RECHTSKLIK_UITZETTEN_LIJST_2026-12-13.md`, TESTLIJST
+                 "13 dec (rechtsklik …)". Geen "weet je het zeker?" (1A) en de kaarten zonder schakelaar nu laten (2A):
+                 keuze van Sparring 13-12, Rob kan nog veranderen.
+- Vervolgstap:   NA ROBS TEST VAN RONDE 1 per kaart kijken of een eigen schakelaar zin heeft (2A). Kaarten zonder
+                 schakelaar (gemeten 13 dec): "You are 90"-popup, New choices, What's new, schat-hint (Achievements),
+                 BriefNotice, raid-winkellijst, klikkaart (ClickCard), Valeera-popup, kluis-herinnering (VaultReminder),
+                 Forever tijd-venster, curios-popup, kluis-adviseur-banner, Forever route-paneel (koppeling FROUTE_SW niet
+                 gemeten), KeyBlock nieuwe-toets-keuze (uit-waarde niet gemeten), Omnium/Retrospective-toast.
+                 Ook: een "Right-click: switch this off"-regel in de tooltips (nu nog nergens).

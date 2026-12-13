@@ -1057,6 +1057,7 @@ local function BuildCard()
 		return card
 	end
 	local f = CreateFrame("Frame", "MidnightHelperForeverBossCard", UIParent, "BackdropTemplate")
+	if ns.AttachSwitchOff then ns.AttachSwitchOff(f, { quiet = "FDG_CARD_SW" }) end -- right-click: switch this off
 	f:SetSize(CARD_W, 120)
 	f:SetFrameStrata("MEDIUM")
 	f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1 })

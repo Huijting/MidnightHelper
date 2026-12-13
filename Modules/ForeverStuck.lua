@@ -251,6 +251,7 @@ local function Build()
 		return win
 	end
 	local f = CreateFrame("Frame", "MidnightHelperForeverStuck", UIParent, "BackdropTemplate")
+	if ns.AttachSwitchOff then ns.AttachSwitchOff(f, { quiet = "FSTUCK_SW" }) end -- right-click: switch this off
 	f:SetSize(W, H)
 	f:SetPoint("CENTER", 20, 30)
 	f:SetFrameStrata("DIALOG")

@@ -3138,6 +3138,7 @@ local function FireRareAlert(rare, npcId, onRoute)
 				RouteRare(rare, false)
 			end
 		end
+		spec.switchVar = "mh_rareAlert" -- right-click on the toast switches rare alerts off (SwitchOffMenu.lua)
 		ns.QueueMidnightToast(spec)
 	end
 	if s.sound ~= false and PlaySound and SOUNDKIT then

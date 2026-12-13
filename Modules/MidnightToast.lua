@@ -175,6 +175,8 @@ local function EnsureToastFrame()
 	end
 
 	local f = CreateFrame("Button", "MidnightHelperToast", UIParent, "BackdropTemplate")
+	-- right-click: switch this kind of toast off (the switch follows the toast on screen, set where it is shown)
+	if ns.AttachSwitchOff then ns.AttachSwitchOff(f, { var = "mh_toasts", label = "toast" }) end
 	f:SetSize(TOAST_W, TOAST_H)
 	f:SetPoint("TOP", UIParent, "TOP", 0, -118)
 	f:SetFrameStrata("FULLSCREEN_DIALOG")
@@ -646,6 +648,18 @@ function ns.ShowNextMidnightToast()
 	end
 
 	activeSpec = spec
+	-- 13 Dec 2026: right-click switches off THIS kind of toast (spec.switchVar: the rare, shard-cap, bounty or pull
+	-- summary switch), else all toasts. Hiding goes through the normal dismiss, so the queue moves on.
+	if _G.MidnightHelperToast then
+		_G.MidnightHelperToast._mhSwitchOff = {
+			var = spec.switchVar or "mh_toasts", label = "toast",
+			hide = function()
+				if ns.DismissMidnightToast then
+					ns.DismissMidnightToast()
+				end
+			end,
+		}
+	end
 	-- Log elke getoonde toast (id + tijd). Op queue-niveau loggen bleek te weinig:
 	-- de bounty-toast verscheen in een follower dungeon terwijl geen enkele bekende
 	-- afzender 'm had gequeued. Hier zie je WAT er in beeld kwam, wie het ook stuurde.

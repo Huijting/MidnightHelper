@@ -215,6 +215,7 @@ local function Build()
 	end
 	local Style = ns.ForeverStyle
 	local f = CreateFrame("Frame", "MidnightHelperForeverFlightTimer", UIParent, "BackdropTemplate")
+	if ns.AttachSwitchOff then ns.AttachSwitchOff(f, { quiet = "FFLY_SW" }) end -- right-click: switch this off
 	f:SetSize(W, H)
 	f:SetFrameStrata("MEDIUM")
 	f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1 })

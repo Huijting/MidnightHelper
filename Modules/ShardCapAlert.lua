@@ -90,6 +90,7 @@ local function Check()
 	if ns.QueueMidnightToast then
 		ns.QueueMidnightToast({
 			id = "shardcap",
+			switchVar = "mh_shardCap", -- right-click on the toast switches this one off (SwitchOffMenu.lua)
 			title = ns:L("SHARD_CAP_TOAST_TITLE_FMT"):format(earned, maxW),
 			body = ns:L("SHARD_CAP_TOAST_BODY"),
 			icon = icon,

@@ -105,6 +105,7 @@ local function Build()
 		return win
 	end
 	local f = CreateFrame("Frame", "MidnightHelperForeverDurability", UIParent, "BackdropTemplate")
+	if ns.AttachSwitchOff then ns.AttachSwitchOff(f, { quiet = "FDUR_SW" }) end -- right-click: switch this off
 	f:SetSize(460, 150)
 	f:SetPoint("CENTER", 0, 180)
 	f:SetFrameStrata("DIALOG")

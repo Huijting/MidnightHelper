@@ -2383,6 +2383,7 @@ local function BuildDeathPanel()
 	end
 	local Style = ns.ForeverStyle
 	local f = CreateFrame("Frame", "MidnightHelperForeverDeathPanel", UIParent, "BackdropTemplate")
+	if ns.AttachSwitchOff then ns.AttachSwitchOff(f, { quiet = "FDEATH_SW" }) end -- right-click: switch this off
 	f:SetSize(340, 120)
 	f:SetFrameStrata("HIGH")
 	f:SetClampedToScreen(true)
