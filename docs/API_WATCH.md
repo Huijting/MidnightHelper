@@ -15070,3 +15070,165 @@ Elke regel: `- [JJJJ-MM-DD]` + emoji + vette kop, met de code-toetsing erin
     mijn opdracht verbiedt elk ander bestand dan dit. ⚠️ Drie dingen horen elders en moeten door een mens: de twee
     nieuw-open punten (a) en (b) hierboven, en de Talebound-tuning van 11 dec tegen wat MH over Talebound beweert
     (`docs/CONTENT_WATCH.md`).
+- [2026-12-13] 🟢 **Nul [MOET GEFIKST]. Aan álle vaste kanten de stilste dag van de maand — geen nieuwe client-build,
+  geen nieuwe Blizzard-UI-commit, geen wiki-delta, geen nieuwe hotfixsectie, geen nieuwe forumdraad — maar wél de
+  eerste echte oogst uit een bron die hier drie dagen als "nog open" stond: `Stanzilla/WoWUIBugs`. Daar staan vier
+  nieuwe issues van 11 en 12 dec, en twee ervan beschrijven precies het soort taint-breuk waar MH gevoelig voor zou
+  kunnen zijn. Alle vier zijn na toetsing [RAAKT ONS NIET], en die uitkomst is GEMETEN, niet aangenomen.**
+  - 🐛 **`WoWUIBugs` is voortaan een GEMETEN bron — openstaand punt DICHT.** Sinds [2026-12-04] stond
+    `github.com/Stanzilla/WoWUIBugs/issues` in mijn "nog open"-regel als bron die ik nog niet zelf gelezen had. Vandaag
+    wél, eerstehands via de GitHub-API mét cache-buster
+    (`api.github.com/repos/Stanzilla/WoWUIBugs/issues?state=all&sort=created&direction=desc&per_page=15&nocache=20261213`).
+    GEMETEN: vier issues binnen de 7-dagengrens, aangemaakt **11 dec 00:17**, **11 dec 21:50**, **11 dec 23:33** en
+    **12 dec 02:57 UTC**; nul Blizzard-reacties op alle vier (`comments: 0`, `author_association: NONE`, status
+    `Backlog`). ⚠️ Dit is een **spelers**-tracker, geen Blizzard-kanaal: een issue hier is een claim van een
+    addon-auteur, geen aangekondigde wijziging. Ik toets ze daarom als "kan dit MH breken", niet als "dit verandert".
+    - 🔴 **`#911` — `Settings.RegisterProxySetting` met een FUNCTIE als `defaultValue` taint de uitvoering.**
+      Letterlijk: *"`Settings.RegisterProxySetting` accepts a function as `defaultValue`, but `ProxySettingMixin:Init`
+      calls that function directly instead of through `securecallfunction`. This taint execution for the rest of the
+      setting's registration."* Gevolg volgens de melder: na login lopen `MultiActionBar_Update` (uit
+      `SETTINGS_LOADED`), `StanceBar:Update`, de action-button-`Update` op `PLAYER_ENTERING_WORLD` en Edit Modes
+      action-bar-layout getaint, en daarna geeft Edit Mode openen/sluiten of een layout wisselen fouten in
+      `CompactUnitFrame` en `DamageMeterEntry`: *"attempt to compare ... (a secret number value, while execution
+      tainted by ' ')"*. De melder noemt zijn omgeving letterlijk: *"Seen on the Forever client (interface 16001). The
+      same code is in the `live` and `classic` branches of the UI source."* ⚠️ Dit is het gevaarlijkste issue van de
+      vier voor ons, want MH heeft een eigen Settings-registratie, raakt Edit Mode aan (`Modules/EditModeBackup.lua`)
+      en leest secret values.
+      🟢 **[RAAKT ONS NIET] — GEMETEN op twee punten.** (1) **MH gebruikt die functie niet**: `grep` over de hele addon
+      (`.lua` + `.xml`, zonder `.git`, `docs`, `tools`, `dist`) geeft **0** treffers op `RegisterProxySetting`, terwijl
+      `RegisterAddOnSetting` in dezelfde run **7** keer raakt en `RegisterVerticalLayoutCategory` **1** keer — dus het
+      patroon vindt wat er zéker is en de nul is echt. (2) **Ook via `RegisterAddOnSetting` geven we nooit een functie
+      mee.** Ik heb alle zeven aanroepen gelezen, niet geteld: `Modules/NativeSettings.lua:96` (`default and true or
+      false`), `:119` (`recVal or cur`, een getal), `:146` (`recVal or default`, een string), `:223`
+      (`..., "boolean", label, true`), `:288` (`..., cur`) en `:310` (`..., true`) — elke `defaultValue` is een kale
+      boolean, een getal of een string, en elke `name` is `L(...)`/`label`, dus ook een string. `GetOrCallDefaultValue`
+      en `GetNameType` (de twee plekken die #911 aanwijst) krijgen bij ons dus nooit iets op te róepen.
+      ⚠️ **Wel een regel om te onthouden, geen actie vandaag:** zou iemand ooit een default in `NativeSettings.lua`
+      veranderen in een functie (bv. `function() return ns.IetsDefault() end` om de aanbevolen stand lui te berekenen),
+      dan komt deze taint mee — en `pcall` rond de registratie (`:53`) houdt taint NIET tegen. Dat is bij ons geen
+      bestaand gat, maar het is de voetangel die er zou komen.
+      📌 Ook relevant voor Forever: `Modules/NativeSettings.lua` staat in `MidnightHelper_Camelot.toc:294`, dus die
+      registratie draait óók op de 16001-client waar de melder het zag. De meting hierboven dekt beide clients, want
+      het is één bestand.
+    - 🟠 **`#910` — `OpenAllBags()` taint `isExtended` op bag-knoppen en blokkeert `UseContainerItem`.** Letterlijk:
+      *"any addon that opens the player's bags causes the game to refuse `UseContainerItem` for the buttons in those
+      bags, for the rest of the session. Right-clicking an item in the bag silently does nothing. There is no Lua error
+      — only an `ADDON_ACTION_FORBIDDEN` event."* De melder noemt het een regressie van het eerder als "fixed in
+      10.2.7" gesloten `#310`, nu via een ánder, ongeguard veld, en wijst als oorzaak een nieuwe **eerste** regel in
+      12.1.7 aan: *"`if self:IsExtended() and InputUtil.IsGamepadUIEnabled() then`"* bovenaan
+      `ContainerFrameItemButtonMixin:OnClick`. Zijn eigen metingen: `CloseAllBags()` blijft schoon, `OpenBackpack()` en
+      `OpenAllBags()` tainten, `securecall(OpenAllBags)` helpt niet, en alleen `/reload` maakt het weer schoon.
+      🟢 **[RAAKT ONS NIET] voor de trigger — GEMETEN.** **0** treffers op `OpenAllBags`, `OpenBackpack`,
+      `ToggleAllBags` én `CloseAllBags` in de hele addon; MH opent de bags van de speler nergens. Positieve controle in
+      dezelfde run en dezelfde reikwijdte: `UseContainerItem` raakt **6** keer en `C_Container` raakt in minstens vijf
+      `Modules/`-bestanden, dus het patroon werkt en de vier nullen zijn echt.
+      🟢 **[AL AFGEDEKT] voor de aanroepkant, en dat wisten we zelf al eerder dan deze tracker.** MH roept
+      `C_Container.UseContainerItem` alleen aan in `Modules/ForeverBagFull.lua:1067` en `:1163-1164`, beide achter
+      `pcall` en achter `if bag and C and C.UseContainerItem then`. Belangrijker: het bestand documenteert ter plekke
+      een eigen meting van Rob die exact dezelfde klasse-fout beschrijft — `:1210`: *"20 Nov 2026, Rob's test: from a
+      timer `UseContainerItem` was `ADDON_ACTION_BLOCKED`"* — en `:701` legt vast dat het **vanaf een klik** niet
+      geblokkeerd werd. Er is dus niets te repareren; onze weg door de knop is de weg die werkt.
+      ⚠️ **Dit raakt openstaand punt (c), maar sluit het NIET.** `#910` bewijst dat `isExtended` een echt veld op
+      Blizzards container-item-knoppen is en dat 12.1.7 het als eerste leest. Dat is nieuwe, GEMETEN API-kennis. Het
+      zegt níets over de vraag die open stond — of er op Robs account een "extended" (authenticator-)bagslot bestaat —
+      en die kan ik van buitenaf nog steeds niet meten. Punt (c) blijft open.
+    - 🟢 **`#913` — API-VERZOEK (geen wijziging): `C_AddOns.GetAddOnContentHash` + een geattesteerde
+      `SendAddonMessage`.** Een addon-auteur vraagt om een in C++ berekende SHA-256 van elke geladen addon plus
+      `C_ChatInfo.SendAttestedAddonMessage`, zodat ontvangers van `CHAT_MSG_ADDON` kunnen zien of iedereen dezelfde
+      ongewijzigde code draait. ⚠️ Dit is een **wens**, niet iets dat Blizzard heeft aangekondigd; ik verzin er geen
+      migratie bij. [RAAKT ONS NIET]: **0** treffers op `GetAddOnContentHash` en `SendAttestedAddonMessage`. Voor de
+      bestaande API is MH al netjes: alle drie de zenders zitten achter een guard —
+      `Modules/RitualShareSync.lua:36`, `Modules/DelveShareSync.lua:45` en `Modules/ConsumableReadyComms.lua:101` en
+      `:187` doen alle vier `if not (C_ChatInfo and C_ChatInfo.SendAddonMessage) then` — en de prefixes worden
+      geregistreerd achter `pcall` (`RitualShareSync:78-79`, `DelveShareSync:87-88`,
+      `ConsumableReadyComms:236-237`, `VersionNotice:178-179`).
+    - 🟢 **`#912` — Blizzard-fout in het Item-Upgrade-venster: `EquipmentFlyout.lua:271`.** Letterlijk: *"The error
+      pops up every time the plus icon gets clicked in Item Upgrade window (Cuzolth, Silvermoon)"*, met de stack
+      *"`Blizzard_FrameXML/EquipmentFlyout.lua:271`: attempt to index field `'PageTurnIndicatorLeft'` (a nil value)"*
+      → `EquipmentFlyout_UpdateItems` → `EquipmentFlyout_Show` → `Blizzard_ItemUpgradeUI.lua:965`.
+      [RAAKT ONS NIET]: **0** treffers op `EquipmentFlyout` en `PageTurnIndicator` in de addon. `Modules/GearLadder.lua`
+      praat alleen met `C_ItemUpgrade`, en elke aanroep daar zit achter een guard plus `pcall` (`:69` `if not
+      (C_ItemUpgrade and C_ItemUpgrade.GetItemUpgradeItemInfo and C_ItemUpgrade.GetItemHyperlink) then`, dan `:72-73`
+      en `:168-171`); het bestand staat ook niet in `MidnightHelper_Camelot.toc`, dus Forever raakt het niet.
+      📌 Eén ding om te weten zonder dat er code moet veranderen: MH stuurt spelers wél naar precies dat venster —
+      `UI.lua:1310` heeft een kaartpin *"Cuzolth — Item Upgrades"*. Als die fout bij Rob ook komt, is het Blizzards
+      venster en niet onze pin.
+  - 📚 **Wiki: beide API-changes-pagina's onveranderd. GEMETEN eerstehands mét cache-buster.**
+    `Patch_12.1.7/API_changes` heeft nog steeds exact twee blue-postsecties (**2026-11-12**, PTR Changes 5, en
+    **2026-11-18**, PTR Changes 6) en één consolidated diff `12.1.5 (70448) → 12.1.7 (71263) Dec 2 2026`.
+    `Patch_12.2.0/API_changes` heeft nog steeds exact twee (**2026-12-03**, PTR Changes 1, build 71269, en
+    **2026-12-08**, PTR Changes 2, build 71330) en één diff `12.1.7 (71263) → 12.2.0 (71330) Dec 7 2026`. Voor de
+    builds **71423**, **71401** en **71371** is er dus nog steeds **geen** wiki-delta — vijfde dag op rij.
+    ⚠️ Een WebSearch op *"Patch 12.2.0/API changes"* vond de pagina vandaag niet in de resultaten en suggereerde dat
+    ze misschien niet bestaat; dat is een zoekmachine-artefact. Ik heb de pagina zélf opgehaald en gelezen, dus de
+    meting hierboven staat en de search-suggestie is onwaar.
+  - 📋 **Known issues (`t/2435304`): onveranderd. GEMETEN op het bericht zelf.** `updated_at` =
+    **2026-12-08T02:52:38Z**, `version` = **15**, en de kop in het bericht zegt nog steeds *"Updated: December 7 at
+    6:52pm PST"* — identiek aan wat ik op [2026-12-08] las. Geen nieuwe fixdatum nieuwer dan 12/7.
+    - 🟢 **Wel één regel die ik zelf nooit bij naam genoemd heb** en die daarom hier hoort, anders leest mijn stilte
+      als "gecontroleerd en in orde": onder *User Interface and Accessibility* staat, nog open, *"Warband characters
+      can change positions in the character select list."* [RAAKT ONS NIET]: het karakterkeuzescherm valt buiten elke
+      addon (geen Lua daar), en MH bewaart niets per positie in die lijst. ⚠️ **Afwijking tussen bron en spiegel:** de
+      wiki-pagina `Patch_12.1.7_(undocumented_changes)` mist deze regel, terwijl ze de andere acht wél heeft. De
+      Blizzard-draad is de bron; de wiki loopt hier achter.
+  - 🏗️ **[RAAKT ONS NIET] — geen nieuwe client-build op geen enkele tak.** GEMETEN eerstehands op
+    `wago.tools/builds?nocache=20261213`: nieuwste retail = **12.1.7 (71423)**, `wow`, gedetecteerd **12 dec
+    00:55:02**; PTR = **12.2.0 (71371)**, `wowxptr`, **10 dec 02:51:04**; Forever = **1.60.1 (71346)**, `wowf`,
+    **9 dec 00:58:07**. Alle drie identiek aan mijn regel van gisteren, en geen van de drie is ouder dan wat ik
+    gisteren noemde — dus geen cache-artefact, maar echt een stille nacht.
+  - 🧱 **[RAAKT ONS NIET] — nul nieuwe Blizzard-UI-code.** GEMETEN eerstehands met `git ls-remote --heads` op
+    `Gethe/wow-ui-source`: `live` = **`ff5f9e75`**, `ptr` = **`81c2cff5`**, `ptr2` = **`d5933a2b`**,
+    `beta` = **`078d0cf7`**, `forever` = **`733304dd`**, `forever_ptr` = **`2883784e`** — **alle zes byte-voor-byte
+    gelijk** aan mijn meting van gisteren. Er is dus geen diff om te toetsen.
+  - 💬 **UI-and-Macro-forum: nul nieuwe draden, twee nieuwe antwoorden, nul blue.** GEMETEN eerstehands op
+    `…/c/guides/ui-macro/35/l/latest.json?nocache=20261213`: de nieuwste draad is nog steeds `2447369` (11 dec). Twee
+    draden kregen op **12 dec 14:56 UTC** een antwoord, beide van speler *Elvenbane* en geen van Blizzard:
+    - **`2447369` *"Macro Problem-WoW Forever"*** staat nu op **2** posts (was 1). Het antwoord is een
+      wedervraag, letterlijk: *"Which part of it doesn't work: Dropping Form? Regular click, shift click, both? If
+      shift doesn't work does the icon still change?"* Er is dus nog **geen** antwoord op de vraag of een macro op
+      actiebalk 2+ vuurt. ⏳ Openstaand punt **(a) blijft open** — de in-game-test of een MH-Forever-macro op balk 2 of
+      hoger vuurt, is nog steeds de enige manier om dit te weten.
+    - **`2446966` *"Double-click keybind?"*** staat nu op **2** posts (was 1). Antwoord: *"Not that I'm aware of"*,
+      met als enige verwijzing een addon die op press vs. release verschillend handelt. [RAAKT ONS NIET]: geen API.
+  - 📰 **Retail-hotfixes: geen nieuwe sectie. Nog steeds *Hotfixes: December 11, 2026* bovenaan.** GEMETEN
+    eerstehands mét cache-buster op `worldofwarcraft.blizzard.com/en-us/news/24315749?nocache=20261213`: titel
+    onveranderd, bovenste sectie onveranderd **December 11, 2026**, en die sectie is op [2026-12-12] al getoetst
+    (Talebound-tuning, nul addon-/API-regels). Geen hotfix van 12 dec, op geen enkele sectie.
+  - 🧰 **SimC-addon: geen nieuwe release sinds `12.1.7-01`.** GEMETEN eerstehands op
+    `github.com/simulationcraft/simc-addon/releases?nocache=20261213`: bovenaan staat nog steeds `12.1.7-01`,
+    *"07 Dec 22:50"*, commit `52b37fe`, met als enige regel *"Update version for 12.1.7 to avoid out-of-date
+    warning"*. Zes dagen oud en op [2026-12-08] al getoetst (TOC-bump, geen formaatwijziging), dus er is niets nieuws
+    te toetsen aan `ItemString` en `ns.BuildSimcProfile` in `Modules/SimcExport.lua`.
+  - 🗡️ **Forever:** geen nieuwe `wowf`-build (**71346**, 9 dec) en geen nieuwe `forever`/`forever_ptr`-commit
+    (**`733304dd`** / **`2883784e`**), dus er is **geen** DB2-vergelijking te maken zoals
+    `docs/WATCHER_FOREVER.md` die voor een nieuwe build vraagt. De Forever-hotfixdraad `t/2403040` heeft als bovenste
+    sectie onveranderd **December 11, 2026**, die ik gisteren al volledig toetste. Het enige Forever-nieuws van vandaag
+    staat hierboven: `WoWUIBugs#911` is door de melder expliciet **op de 16001-client** gezien, en de meting daarvan
+    dekt onze Forever-kant mee omdat `Modules/NativeSettings.lua` in `MidnightHelper_Camelot.toc:294` staat.
+    - ⚔️ **Wapenadvies: niets dat het register raakt (gelezen: de 11-decembersectie van *WoW: Forever Hotfixes*
+      (`t/2403040`, post 1), de UI-and-Macro-categorie via `latest.json`, de wago-buildlijst, de `forever`- en
+      `forever_ptr`-takken van `Gethe/wow-ui-source`, beide API-changes-wikipagina's en de vier nieuwe
+      `WoWUIBugs`-issues).** ⚠️ **Eerlijk over de reikwijdte:** er is vandaag géén nieuwe Blizzard-tekst over Forever
+      bijgekomen, dus er was ook niets nieuws om de 53-termenlijst onderaan `docs/forever/WAPENADVIES_FEITEN.md`
+      tegenaan te leggen. De volledige termentoets van [2026-12-12] op de 11-decsectie staat en blijft gelden (drie
+      treffers, alle drie vals alarm: `shield` via *Mana Shield*/*Power Word: Shield*, `Rage` via *Mighty Rage
+      Potion*, `imbue` via *Imbued Vial*). De vier `WoWUIBugs`-issues gaan over taint en UI-frames en noemen geen
+      wapen, wapenvaardigheid, stat of imbue. Er gaat dus **geen** regel naar de sparring-chat.
+  - ⏳ **Nog open uit eerdere runs.** **Vandaag gesloten:** `github.com/Stanzilla/WoWUIBugs/issues` als bron — vandaag
+    voor het eerst eerstehands gelezen en getoetst (zie boven). **Nieuw open vandaag:** niets. **Ongewijzigd open, en
+    vandaag NIET opnieuw gemeten** (ze staan onveranderd in mijn regels van [2026-12-04] t/m [2026-12-12]): (a) de
+    in-game-test of een MH-Forever-macro op actiebalk 2 of hoger vuurt (vandaag bevestigd nog steeds onbeantwoord op
+    het forum); (b) de 39 verouderde `dur`-waarden in `Modules/ForeverReadyBoardData.lua` (inhoudelijk, voor
+    `docs/CONTENT_WATCH.md`); (c) of er op Robs account een "extended" (authenticator-)bagslot bestaat — `WoWUIBugs#910`
+    raakt het veld maar beantwoordt de vraag niet; de schermvullende `DragUnderlay` van `Blizzard_MultiSelect` tegenover
+    MH's versleepbare balken; het `ConvertValue`-mechanisme in Edit Mode tegenover MH's layout-snapshots; de reikwijdte
+    van "TOC metadata capped at 16 KiB" en de 300-addon-grens; de `issecretvalue`-guard op de vier `CharKey`-plekken met
+    `UnitFullName("player")`; de `:SetTexCoord(`/`:SetRotation(`-tellingen; het redactietijdstip van
+    Forever-hotfixsecties (revisie-API 403, dus "nieuw sinds gisteren" blijft AFGELEID uit mijn eigen logboek); en de
+    in-game-test van `/mh block check`.
+  - 🔧 **Repo-staat: alleen `docs/API_WATCH.md` aangeraakt.** `docs/NEXT_SESSION.md` heb ik bewust **niet** bijgewerkt:
+    mijn opdracht verbiedt elk ander bestand dan dit. ⚠️ Twee dingen horen elders en moeten door een mens: de twee
+    nieuw-open punten (a) en (b) uit gisteren, die nog steeds open zijn, en — nieuw vandaag — de vraag of de
+    `#911`-voetangel een vaste regel in `CLAUDE.md` of in `Modules/NativeSettings.lua` verdient: *geef nooit een
+    functie als `defaultValue` of `name` aan een `Settings.Register*`-aanroep*. Dat is nu geen bug bij ons; het is een
+    regel die een toekomstige bug voorkomt, en of die in de code of in de instructies hoort is Robs keuze.
