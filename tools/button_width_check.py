@@ -88,11 +88,18 @@ def scan_source(src, rel):
     """[(var, width, key, line)] for buttons with a fixed width and a locale text, auto-sizing ones left out."""
     lines = src.splitlines()
     helpers = {}  # helper function name -> fixed width of the button it builds
-    cur_fn, cur_has_btn = None, False
+    cur_fn, cur_has_btn, cur_end = None, False, None
     for line in lines:
         h = HELPER.match(line)
         if h:
             cur_fn, cur_has_btn = h.group(1), False
+            # 13 Dec 2026: the helper ends at an `end` with its own indent. Before, the scan ran on past it, so in
+            # PickupUpgrade.lua the font-string helper `line()` got f.skip's 120 px from 70 lines later (false SOFT).
+            cur_end = line[:len(line) - len(line.lstrip())] + "end"
+            continue
+        if cur_fn and line.rstrip() == cur_end:
+            cur_fn, cur_end = None, None
+            continue
         if cur_fn and "UIPanelButtonTemplate" in line:
             cur_has_btn = True
         if cur_fn and cur_has_btn:

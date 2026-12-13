@@ -15,6 +15,19 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    noodknoppen) blijven `mh-research` (Opus). Geef helpers alleen de bestanden/regels die ze nodig hebben, nooit
    "lees alles".
 
+## ▶▶▶ 13 dec (Bouwchat 13-12) — de stand
+
+Volgorde (Sparring 13-12; Rob: *"Begin eraan, maar met de Druid en daarna hadden we, geloof ik, de Priest nog even
+over."*): Druid afmaken → Priest zonder Power Infusion. Geen release. Af vandaag: pull-lampje-tekst (0535010) en
+FAQ_A16 (15dcb6d), zie punten 4 en 5 in "12 dec" hieronder.
+
+🧱 **Upgrade-venster "te smal" = vals alarm van lint [28]** (Sparring 13-12 vroeg het te repareren). GEMETEN:
+   PICKUP_WIN_HEAD/FOOT zijn 296 px (`WIN_W - 24`, PickupUpgrade.lua r.263), wrappen, en Layout/Remeasure laten het
+   venster meegroeien. De fout zat in `tools/button_width_check.py`: de helper-scan liep door na de `end` van
+   `local function line()` en gaf die f.skip's 120 px (r.335). Nu stopt de scan bij de `end` met dezelfde inspringing.
+   Na de fix: 38 knoppen gecheckt (was 40), PickupUpgrade weg, bewijs + tegenbewijs True. Geen spelwijziging, geen test.
+   Over: routeBtn ruRU ~2 px (schatting, laten staan).
+
 ## ▶▶▶ 12 dec (Bouwchat 12-12) — de stand
 
 🚀 **RELEASE 5.19.0 (Bouwchat 12-12 (9), 12 dec laat)** — Rob via Sparring, letterlijk: *"Ik heb een reload gedaan. Ik
