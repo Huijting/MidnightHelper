@@ -35,6 +35,12 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 13 dec (FAQ_A16) — MIDNIGHT (`/reload` is genoeg)
+
+- [ ] FAQ, vraag over de upgrade-melding in je tassen: het antwoord zegt "Type /mh pickup off. /mh pickup on brings it
+      back." (geen instelling meer: die bestaat alleen in Forever). Typ `/mh pickup off`, dan `/mh pickup on`: chat
+      bevestigt beide.
+
 ## 13 dec (pull-lampje tekst) — FOREVER (`/reload` is genoeg)
 
 Alleen tekst. Het lampje staat boven je target, de tekst zei "naast je target frame".

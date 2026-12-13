@@ -10416,7 +10416,8 @@ ns._mhLocales.enUS = {
 	FAQ_Q15 = "Can pop-ups stay away when I level up in combat or in a dungeon?",
 	FAQ_A15 = "Yes, since version 5.18.3. Fireworks and windows wait until you are out of the fight and out of the dungeon, then show once. You can also switch off \"Fireworks when you level up\".",
 	FAQ_Q16 = "How do I turn off the notice for an upgrade I picked up?",
-	FAQ_A16 = "Type /mh pickup off. Or find \"Notice when an upgrade lands in your bags\" in the settings and choose Notice or Off.",
+	-- 13 Dec 2026: Midnight has no such setting (SettingsDefs.lua: `if ns.IS_FOREVER`), only the slash command.
+	FAQ_A16 = "Type /mh pickup off. /mh pickup on brings it back.",
 	FAQ_A16_F = "Type /mh pickup off. Or find \"Notice when an upgrade lands in your bags\" in the settings and choose Window, Notice or Off.",
 	FAQ_Q17 = "How do I move Midnight Helper's windows and buttons?",
 	FAQ_A17 = "Type /mh move. Every Midnight Helper element gets a \"drag me\" box, so you can put it where you want. Type it again to stop.",
