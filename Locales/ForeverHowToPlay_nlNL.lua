@@ -353,7 +353,7 @@ Power Word: Shield (Z) op jezelf. Shadow Word: Pain (2), Mind Blast (3), dan Smi
 - 18: Dispel Magic op Shift-V. 20: Flash Heal op F2 (snelle heal), Holy Fire op 4, Shackle Undead op Shift-Q, Devouring Plague op Shift-3, je race-spell van level 20, Fear Ward (blok D; elke race; de volgende Fear op die vriend mislukt; duurt 3 minuten, cooldown 3 minuten).
 - 30: Prayer of Healing op Shift-2 (healt je groep), Mind Control op Shift-F (je bestuurt een humanoid vijand tot 1 minuut lang, alleen een die niet veel boven jouw level is; het is een **channel**: hij duurt alleen zolang je stilstaat en verder niets doet; lopen of een andere spell stopt hem). 32: Shadow Word: Death op Shift-4, Abolish Disease op Shift-C (in plaats van Cure Disease). 34: Levitate op R (kost een Light Feather). 48: Prayer of Fortitude op Shift-X in een groep (uit een zeldzaam boek, Codex: Prayer of Fortitude, niet van de trainer; andere spelers kunnen je het boek verkopen; kost een Holy Candle).
 - Niet nodig om te levelen, allemaal op blok D: 20: Mind Soothe: 15 seconden lang merkt een humanoid vijand je pas op als je 10 yards dichterbij komt dan normaal, zodat je erlangs kunt sluipen (rank 1 tot level 40, latere ranks hoger). 22: Mind Vision: tot 1 minuut lang kijk je door de ogen van je doel; het is een channel, dus bewegen of casten stopt hem. 24: Mana Burn: een cast van 3 seconden die mana weghaalt bij een vijand die mana heeft en hem half zoveel schade doet; vooral een PvP-spell. 30: Shadow Protection: één vriend krijgt 10 minuten lang meer Shadow-weerstand; zet hem op vóór een gevecht met veel Shadow-schade. 60: Prayer of Spirit: de Spirit-buff van Divine Spirit voor je hele groep, 1 uur lang; hij kost een Sacred Candle, en je hebt eerst Divine Spirit rank 4 nodig (ook op 60).
-- Talents: Mind Flay (neemt toets 1 over), Holy Nova op Shift-1 en Inner Focus op F1, op z'n vroegst 20. Vampiric Embrace op Ctrl-3, 30. Penance op Shift-F1 en Silence op E (je **interrupt**: hij stopt de spell van een vijand), 30. Power Infusion op Q, Shadowform op Ctrl-1, Prayer of Mending op Ctrl-2, 40.]] },
+- Talents: Mind Flay (neemt toets 1 over), Holy Nova op Shift-1 en Inner Focus op F1, op z'n vroegst 20. Vampiric Embrace op Ctrl-3, 25. Penance op Shift-F1 en Silence op E (je **interrupt**: hij stopt de spell van een vijand), 30. Power Infusion op Q, Shadowform op Ctrl-1, Prayer of Mending op Ctrl-2, 40.]] },
 		{ "Beginnersfouten", [[
 - Healen in Shadowform. Geen enkele heal-spell werkt in Shadowform. Ga er eerst uit: druk nog eens op Ctrl-1.
 - Smite missen nadat je Mind Flay kiest. Zodra je Mind Flay kent, cast toets 1 Mind Flay, niet Smite.
@@ -703,7 +703,7 @@ Vanaf level 1: Lesser Heal heb je vanaf het begin. De eigen spells komen later: 
 - 30: Penance (**Shift-F1**, een talent): healt een vriend of doet schade op een vijand; cooldown 12 seconden. Prayer of Healing (**Shift-2**), Divine Spirit (blok D). Daarna Abolish Disease (**Shift-C**) op 32, Divine Aegis (een talent, passief) op 35.
 - 40: Power Infusion (**Q**, een talent; je hebt eerst Penance nodig): 20% meer spell-schade en healing; cooldown 3 minuten. Greater Heal neemt **C** over.
 - 50: sterkere ranks van Penance, Prayer of Healing, Flash Heal en Renew. Prayer of Fortitude (**Shift-X** in een groep) op 48, uit een zeldzaam boek, niet van de trainer.
-- 60: weer sterkere ranks; niets nieuws voor deze rol.
+- 60: weer sterkere ranks, en Prayer of Spirit (blok D): Divine Spirit voor je hele groep; hij kost een Sacred Candle.
 **Beginnersfouten:**
 - Dezelfde speler twee keer achter elkaar een schild geven. Weakened Soul houdt dat tegen. Het geldt per speler: een ander kan meteen een schild krijgen.
 - Penance op een vijand om je groep te healen. Hij healt óf doet schade, niet allebei.
@@ -724,7 +724,7 @@ Vanaf level 1: Lesser Heal heb je vanaf het begin. Holy is de groeps-healer. All
 - 30: Prayer of Healing (**Shift-2**), Divine Spirit (blok D). Spirit of Redemption (een talent, passief). Daarna Abolish Disease (**Shift-C**) op 32, Spiritual Healing (een talent, passief) op 35.
 - 40: Prayer of Mending (**Ctrl-2**, een talent; je hebt eerst Spirit of Redemption nodig): healt zodra het doel schade krijgt, en springt dan naar een ander groepslid, tot 5 keer; cooldown 10 seconden. Greater Heal neemt **C** over.
 - 50: sterkere ranks van Prayer of Mending, Holy Nova, Prayer of Healing en Renew. Prayer of Fortitude (**Shift-X** in een groep) op 48, uit een zeldzaam boek, niet van de trainer.
-- 60: weer sterkere ranks; niets nieuws voor deze rol.
+- 60: weer sterkere ranks, en Prayer of Spirit (blok D): Divine Spirit voor je hele groep; hij kost een Sacred Candle.
 **Beginnersfouten:**
 - Prayer of Healing op de verkeerde speler. Hij healt de groep van de speler die je kiest, niet je eigen groep.
 - Flash Heal voor alles gebruiken. Hij is snel maar duur; bewaar hem voor nood.
@@ -741,11 +741,11 @@ Vanaf level 4 (Shadow Word: Pain); Mind Blast komt op 10. Mind Flay is een talen
 Weinig mana? Sla Devouring Plague en Mind Flay over, en gebruik eerder je wand. Shadow Word: Death (**Shift-4**, vanaf 32) alleen als de vijand er dood van gaat: blijft hij leven, dan verlies je 30% van je eigen health. Vanaf 40: Shadowform (**Ctrl-1**) aan vóór de eerste pull, en laat hem aan.
 **Per 10 levels:**
 - 10: Mind Blast (**3**), cooldown 8 seconden. Je hebt al Smite (**1**), Shadow Word: Pain (**2**), Power Word: Shield (**Z**), Fade (**F**) en je wand (**5**). Daarna Inner Fire (**Shift-Z**) op 12, Psychic Scream (**V**) op 14.
-- 20: Mind Flay (een talent): neemt toets **1** over van Smite. Devouring Plague (**Shift-3**): een DoT die jou ook healt; cooldown 24 seconden. Daarna Vampiric Embrace (**Ctrl-3**, een talent) op 30: jij wordt geheald voor 20% van je Shadow-schade, en de rest van je groep voor 10%. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
+- 20: Mind Flay (een talent): neemt toets **1** over van Smite. Devouring Plague (**Shift-3**): een DoT die jou ook healt; cooldown 24 seconden. Daarna Vampiric Embrace (**Ctrl-3**, een talent) op 25: jij wordt geheald voor 20% van je Shadow-schade, en de rest van je groep voor 10%. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
 - 30: Silence (**E**, een talent): je **interrupt** (hij stopt de spell van een vijand); cooldown 45 seconden. Mind Control (**Shift-F**), Divine Spirit (blok D). Daarna Shadow Word: Death (**Shift-4**) op 32, Levitate (**R**) op 34.
 - 40: Shadowform (**Ctrl-1**, een talent; je hebt eerst Vampiric Embrace nodig): 10% meer Shadow-schade, Shadow-spells half zo duur, 15% minder fysieke schade, maar geen heal-spells. Daarvoor: Darkness (een talent, passief) op 35.
 - 50: sterkere ranks van Mind Flay, Mind Blast, Shadow Word: Pain, Devouring Plague en Shadow Word: Death. Prayer of Fortitude (**Shift-X** in een groep) op 48, uit een zeldzaam boek, niet van de trainer.
-- 60: sterkere ranks van Mind Flay en Devouring Plague; niets nieuws voor deze rol.
+- 60: sterkere ranks van Mind Flay en Devouring Plague, en Prayer of Spirit (blok D): Divine Spirit voor je hele groep; hij kost een Sacred Candle.
 **Beginnersfouten:**
 - Shadow Word: Death op een vijand met veel health. Gaat hij niet dood, dan verlies je 30% van je eigen health.
 - Mind Flay te vroeg afbreken. Met het talent Improved Mind Flay is de laatste tik de sterkste.

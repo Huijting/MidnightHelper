@@ -47,6 +47,23 @@ FAQ_A16 (15dcb6d), zie punten 4 en 5 in "12 dec" hieronder.
    Wild Thornroot 17026 GEMETEN per locale (mh-writer). ⏭️ Open (oud, niet gemeten): boeknaam esES "Libro: Obsequio de
    las fieras" en ruRU "Книга: дар леса" in ForeverHowToPlay_{esES,ruRU} r.~555/552 → meet item 17682 per locale.
 
+🧱 **PRIEST-CONTROLERONDE (bezig)** — Rob: *"daarna hadden we, geloof ik, de Priest nog even over"*. Power Infusion
+   overgeslagen (alleen genoteerd als "PI — na 16 dec opnieuw" in de rapporten). Rapporten `docs/forever/
+   PRIEST_CONTROLERONDE_{A,B}{1,2,3}_2026-12-13.md` (A1 0F/4T, B1 0F/4T, A2 0F/4T, B2 1F/2T, A3 5F/1T, B3 2F/3T).
+   Gebouwd in en+nl (overige talen NOG NIET, behalve het id in FWADV_PRI_5 = alle talen):
+   - **Vampiric Embrace 25 i.p.v. 30** (HowToPlay r.371 + r.770; TalentNext-commentaar SETTLED). Online onderzoek
+     `PRIEST_VAMPIRIC_EMBRACE_LEVEL_2026-12-13.md`; Sparring 13-12 koos optie B op Robs *"We moeten voorlopig dat de
+     priest zo laten n of goed online checken"* (Sparring's lezing, Rob mag terugdraaien). TESTLIJST-punt.
+   - FRACE_GNO_C_PRI: Eureka niet op Power Word: Shield (A3+B3). FWADV_PRI_5 `<S:6057>` (Mage) → `<S:14524>` (A3+B3),
+     ForeverWeapons-commentaar r.437. FMAC_S_PRIEST_RENEW "cheaper Rank 5 (from level 32)" (A2+B2).
+     FMAC_S_PRIEST_INNERFOCUS "your next spell costs no mana and gets 25% more crit chance" (A2+B2).
+   - "60: nothing new for this role" → "and Prayer of Spirit (block D): Divine Spirit for your whole group; it costs a
+     Sacred Candle" in ALLE DRIE Priest-rolblokken (A1+B1 voor één blok; Prayer of Spirit krijgt elke Priest).
+   ⏭️ Derde check loopt (`PRIEST_DERDE_CHECK_DEEL{1,2}_2026-12-13.md`): SW: Death terugslag (A2 30% max health ↔ A3
+   50% van de schade), SW: Death ranks en "from 32", FRACE_PRI_OWN ranks, Shadowform-toggle, Prayer of Healing = groep
+   van je doel, Talented-perk, "both from a quest", Shadow-volgorde (Wand Spec eerst). Daarna: bouwen, vertalen
+   (mh-writer: VE-getallen, Eureka, Renew, Inner Focus, Prayer of Spirit ×3), releasepoort.
+
 🧱 **Upgrade-venster "te smal" = vals alarm van lint [28]** (Sparring 13-12 vroeg het te repareren). GEMETEN:
    PICKUP_WIN_HEAD/FOOT zijn 296 px (`WIN_W - 24`, PickupUpgrade.lua r.263), wrappen, en Layout/Remeasure laten het
    venster meegroeien. De fout zat in `tools/button_width_check.py`: de helper-scan liep door na de `end` van

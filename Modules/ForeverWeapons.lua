@@ -434,7 +434,7 @@ local CLASS_LINES = {
 	-- tooltips. Icy Veins Frost (17 Nov) says spell damage makes the wand stronger: against Blizzard + DB2 (coefficient
 	-- 0), so Blizzard is followed. Caster weapons have less weapon damage on purpose (~74% staves, ~66% daggers, see the
 	-- Druid note above). No price in silver (not measured). Ids GEMETEN (DB2 SpellName/ItemSparse 71091): Shoot 5019, Wand
-	-- Specialization 6057, Create Firestone 6366, Create Spellstone 2362, Life Tap 1454; items Novice's Practice Wand
+	-- Specialization 6057 (the Mage one; the Priest's is 14524, node 105850 — Priest check A3+B3, 13 Dec 2026), Create Firestone 6366, Create Spellstone 2362, Life Tap 1454; items Novice's Practice Wand
 	-- 247789 (level 1), Lesser Magic Wand 11287 (level 5). GlobalStrings INVTYPE_HOLDABLE "Held In Off-hand",
 	-- ITEM_SPELL_TRIGGER_ONEQUIP "Equip:". The race line of the research = the "already use / still learn" lines.
 	-- `{ key, maxLvl = n }` = only up to that level (the "first wand" line, Fable check 25 Nov). Items requested at load.

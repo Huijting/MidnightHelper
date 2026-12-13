@@ -368,7 +368,7 @@ Power Word: Shield (Z) on yourself. Shadow Word: Pain (2), Mind Blast (3), then 
 - 18: Dispel Magic on Shift-V. 20: Flash Heal on F2 (quick heal), Holy Fire on 4, Shackle Undead on Shift-Q, Devouring Plague on Shift-3, your race spell of level 20, Fear Ward (block D; every race; the next Fear on that friend fails; lasts 3 minutes, cooldown 3 minutes).
 - 30: Prayer of Healing on Shift-2 (heals your group), Mind Control on Shift-F (you control a humanoid enemy for up to 1 minute, only one not much above your level; it is a **channel**: it only lasts while you stand still and do nothing else; moving or casting stops it). 32: Shadow Word: Death on Shift-4, Abolish Disease on Shift-C (instead of Cure Disease). 34: Levitate on R (costs a Light Feather). 48: Prayer of Fortitude on Shift-X in a group (from a rare book, Codex: Prayer of Fortitude, not the trainer; other players can sell you the book; costs a Holy Candle).
 - Not needed to level, all on block D: 20: Mind Soothe: for 15 seconds a humanoid enemy only notices you when you come 10 yards closer than normal, so you can slip past it (rank 1 up to level 40, later ranks higher). 22: Mind Vision: for up to 1 minute you see through your target's eyes; it is a channel, so moving or casting stops it. 24: Mana Burn: a 3-second cast that takes mana from an enemy that has mana and hurts it for half as much; mostly a PvP spell. 30: Shadow Protection: one friend gets more Shadow resistance for 10 minutes; put it on before a fight with a lot of Shadow damage. 60: Prayer of Spirit: the Spirit buff of Divine Spirit for your whole group, for 1 hour; it costs a Sacred Candle, and you need Divine Spirit rank 4 (also at 60) first.
-- Talents: Mind Flay (takes over key 1), Holy Nova on Shift-1 and Inner Focus on F1, 20 at the earliest. Vampiric Embrace on Ctrl-3, 30. Penance on Shift-F1 and Silence on E (your **interrupt**: it stops an enemy's spell), 30. Power Infusion on Q, Shadowform on Ctrl-1, Prayer of Mending on Ctrl-2, 40.]] },
+- Talents: Mind Flay (takes over key 1), Holy Nova on Shift-1 and Inner Focus on F1, 20 at the earliest. Vampiric Embrace on Ctrl-3, 25. Penance on Shift-F1 and Silence on E (your **interrupt**: it stops an enemy's spell), 30. Power Infusion on Q, Shadowform on Ctrl-1, Prayer of Mending on Ctrl-2, 40.]] },
 		{ "Beginner mistakes", [[
 - Healing in Shadowform. No healing spell works in Shadowform. Leave it first: press Ctrl-1 again.
 - Missing Smite after you take Mind Flay. Once you know Mind Flay, key 1 casts Mind Flay, not Smite.
@@ -729,7 +729,7 @@ From level 1: Lesser Heal is there from the start. Its own spells come later: So
 - 30: Penance (**Shift-F1**, a talent): heals a friend or hurts an enemy; cooldown 12 seconds. Prayer of Healing (**Shift-2**), Divine Spirit (block D). Then Abolish Disease (**Shift-C**) at 32, Divine Aegis (a talent, passive) at 35.
 - 40: Power Infusion (**Q**, a talent; you need Penance first): 20% more spell damage and healing; cooldown 3 minutes. Greater Heal takes over **C**.
 - 50: stronger ranks of Penance, Prayer of Healing, Flash Heal and Renew. Prayer of Fortitude (**Shift-X** in a group) at 48, from a rare book, not the trainer.
-- 60: stronger ranks again; nothing new for this role.
+- 60: stronger ranks again, and Prayer of Spirit (block D): Divine Spirit for your whole group; it costs a Sacred Candle.
 **Beginner mistakes:**
 - Shielding the same player twice in a row. Weakened Soul stops it. It is per player: someone else can get a shield right away.
 - Penance on an enemy to heal your group. It heals or hurts, not both.
@@ -750,7 +750,7 @@ From level 1: Lesser Heal is there from the start. Holy is the group healer. Alo
 - 30: Prayer of Healing (**Shift-2**), Divine Spirit (block D). Spirit of Redemption (a talent, passive). Then Abolish Disease (**Shift-C**) at 32, Spiritual Healing (a talent, passive) at 35.
 - 40: Prayer of Mending (**Ctrl-2**, a talent; you need Spirit of Redemption first): it heals as soon as the target takes damage, then jumps to another group member, up to 5 times; cooldown 10 seconds. Greater Heal takes over **C**.
 - 50: stronger ranks of Prayer of Mending, Holy Nova, Prayer of Healing and Renew. Prayer of Fortitude (**Shift-X** in a group) at 48, from a rare book, not the trainer.
-- 60: stronger ranks again; nothing new for this role.
+- 60: stronger ranks again, and Prayer of Spirit (block D): Divine Spirit for your whole group; it costs a Sacred Candle.
 **Beginner mistakes:**
 - Prayer of Healing on the wrong player. It heals the group of the player you pick, not your own.
 - Flash Heal for everything. It is fast but expensive; keep it for emergencies.
@@ -767,11 +767,11 @@ From level 4 (Shadow Word: Pain); Mind Blast comes at 10. Mind Flay is a talent,
 Low on mana? Skip Devouring Plague and Mind Flay, and use your wand sooner. Shadow Word: Death (**Shift-4**, from 32) only when it will kill the enemy: if it lives, you lose 30% of your own health. From 40: Shadowform (**Ctrl-1**) on before the first pull, and leave it on.
 **Per 10 levels:**
 - 10: Mind Blast (**3**), cooldown 8 seconds. You already have Smite (**1**), Shadow Word: Pain (**2**), Power Word: Shield (**Z**), Fade (**F**) and your wand (**5**). Then Inner Fire (**Shift-Z**) at 12, Psychic Scream (**V**) at 14.
-- 20: Mind Flay (a talent): takes over key **1** from Smite. Devouring Plague (**Shift-3**): a DoT that also heals you; cooldown 24 seconds. Then Vampiric Embrace (**Ctrl-3**, a talent) at 30: you are healed for 20% of your Shadow damage, and the rest of your group for 10%. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
+- 20: Mind Flay (a talent): takes over key **1** from Smite. Devouring Plague (**Shift-3**): a DoT that also heals you; cooldown 24 seconds. Then Vampiric Embrace (**Ctrl-3**, a talent) at 25: you are healed for 20% of your Shadow damage, and the rest of your group for 10%. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
 - 30: Silence (**E**, a talent): your **interrupt** (it stops an enemy's spell); cooldown 45 seconds. Mind Control (**Shift-F**), Divine Spirit (block D). Then Shadow Word: Death (**Shift-4**) at 32, Levitate (**R**) at 34.
 - 40: Shadowform (**Ctrl-1**, a talent; you need Vampiric Embrace first): 10% more Shadow damage, Shadow spells cost half, 15% less physical damage taken, but no healing spells. Before that: Darkness (a talent, passive) at 35.
 - 50: stronger ranks of Mind Flay, Mind Blast, Shadow Word: Pain, Devouring Plague and Shadow Word: Death. Prayer of Fortitude (**Shift-X** in a group) at 48, from a rare book, not the trainer.
-- 60: stronger ranks of Mind Flay and Devouring Plague; nothing new for this role.
+- 60: stronger ranks of Mind Flay and Devouring Plague, and Prayer of Spirit (block D): Divine Spirit for your whole group; it costs a Sacred Candle.
 **Beginner mistakes:**
 - Shadow Word: Death on an enemy with lots of health. If it does not die, you lose 30% of your own health.
 - Stopping Mind Flay early. With the Improved Mind Flay talent the last tick is the strongest.

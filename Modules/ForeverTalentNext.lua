@@ -45,7 +45,9 @@ local DEFAULT = { PALADIN = 3, SHAMAN = 2, DRUID = 2, MAGE = 3, PRIEST = 3, ROGU
 -- controls). Stormstrike 17364: SETTLED 12 Dec 2026 (Shaman derde check deel 2): tier 15 points = level 25 (TraitCond,
 -- GEMETEN); SpellLevels 40 is an Era leftover like Mortal Strike/Bloodthirst/Holy Shock (GEMETEN 40 too); players use it
 -- at 25 (Blizzard forum 10 Nov + 7 Dec, 8 guides). Still open, not settled by data:
--- Vampiric Embrace 15286 (SpellLevels 30, raised from Era 1; guides 25-27). Hunter Counterattack 19306 has the same
+-- Vampiric Embrace 15286: SETTLED 13 Dec 2026 at 25 (docs/forever/PRIEST_VAMPIRIC_EMBRACE_LEVEL_2026-12-13.md: tree 1114
+-- has only point gates, 15 points = level 25; Icy Veins 17 Nov "25 | Earliest Vampiric Embrace" + 3 Forever guides;
+-- SpellLevels 30 like Stormstrike; Sparring 13-12 option B on Rob's "goed online checken"). Hunter Counterattack 19306 has the same
 -- pattern (30 on row 4) but is in no order. RequiredLevel is 0 in all 171 TraitCond rows.
 -- Node and spell ids GEMETEN 21 Nov 2026 (mh-research, wago DB2 Forever 1.60.1.71037: SpellName → TraitDefinition →
 -- TraitNodeEntry → TraitNodeXTraitNodeEntry → TraitNode in tree 1100; MaxRanks match every step; the bouwchat re-checked

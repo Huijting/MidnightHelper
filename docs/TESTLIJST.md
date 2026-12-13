@@ -35,6 +35,11 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 13 dec (Priest: Vampiric Embrace op 25) — FOREVER, met een Shadow-Priest
+
+- [ ] **Shadow-Priest van 25: heb je Vampiric Embrace al?** (Talentvenster, zonder de Legacy-perk Talented.) MH zegt
+      nu 25 (How you play → Priest); de spell-tooltip zegt 30. Lukt het niet op 25-29: meld het, dan gaat het terug.
+
 ## 13 dec (Druid-controleronde) — FOREVER (`/reload` is genoeg), met een Druid
 
 Tekst + één macro. Alleen te testen met een Druid; heb je er geen, sla over.
