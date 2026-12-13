@@ -3223,3 +3223,86 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
                  wijzigingen. grep `backup|snapshot` in `Modules/*.lua`: alleen `accountSnapshot` (valuta/weekoverzicht).
                  Uitkomst: een algemene reservekopie van toetsen en macro's bestaat niet.
 - Rob zegt:      (open)
+
+- [2026-12-13] 💡 **Ideeënbus** — 3 voorstellen; gelezen: CurseForge-reacties (API via Exa: één nieuwe, 11 dec),
+  GitHub-issues Huijting/MidnightHelper (0 sinds 29 nov), Wowhead Blue Tracker (Forever-hotfixes 1, 7, 8, 9, 10 en
+  11 dec; Midnight-hotfixes 8, 9 en 11 dec), Blizzard-forum Forever (US 6, 10, 11 en 12 dec; EU 13 dec). Geen
+  Reddit-pagina zelf geopend; de zoekronde gaf alleen forumpagina's. Afgevallen na meting: writ "al gedaan" zien
+  (Blizzard-notitie 8 dec; bestaat al, `ForeverWrits.lua:127` `DoneToday` + `FWRIT_DONE_TODAY`). Bijvangst, geen idee
+  (voor de data-wachters): hotfix 11 dec maakt 30-min-elixirs 1 uur en Firewater 30 min, `ForeverReadyBoardData.lua:29-53`
+  heeft nog `dur = 1800`/`1200`; hotfix 9 dec geeft world buffs in álle hoofdsteden en niet meer in Durotar/Barrens/
+  Elwynn/Westfall/Redridge, dus de plaatsenlijst van het voorstel van 6 dec ("world buff komt eraan") klopt niet meer.
+
+### Forever: escort-quest loopt — "pas op, een layer-wissel laat hem mislukken"
+- Voor wie:      allebei (nieuweling snapt niet waarom de quest ineens faalt; veteraan wil de 10 minuten niet kwijt)
+- Moment:        als het spel een layer-wissel aankondigt (SHARD_TRANSFER_IMMINENT) terwijl je een escort- of
+                 getimede quest open hebt; en één keer bij het aannemen van zo'n quest in een druk gebied
+- Spel:          Forever
+- Bron:          Blizzard-forum EU, "Tested layer change escort quests?",
+                 https://eu.forums.blizzard.com/en/wow/t/tested-layer-change-escort-quests/650594 (13 dec 2026): een
+                 geforceerde layer-wissel liet een escort in Tanaris mislukken; post 10: "Had escorts fail … over 5 layer
+                 change notifications in less than 5 mins".
+- Bouwt op:      `Modules/ForeverLayer.lua` (logt SHARD_TRANSFER/_IMMINENT/_CANCELLED al, toont nog niets aan spelers)
+                 + de questlog-kennis van "Do this now" (`ForeverDoNow.lua`, luistert al naar QUEST_LOG_UPDATE)
+- Data:          nog te meten: of SHARD_TRANSFER_IMMINENT vóór de wissel komt en of de speler hem kan weigeren (het
+                 forum zegt "requests", niet gemeten; staat open in `ForeverLayer.lua:16-17`), en hoe MH een escort
+                 herkent (quest-timer via GetQuestTimers, of een vlag in wago wowf QuestV2). Lukt die herkenning niet:
+                 alleen getimede quests, niet "alle escorts" beloven.
+- Vindbaar:      vanzelf: één regel in "Do this now" / chat op het moment van de aankondiging ("Layer change coming —
+                 your escort quest fails if you are moved"); `/mh layer` zegt wat hij zag en waarom
+                 wel/niet gemeld
+- Werk:          klein (als de meting meezit), anders middel
+- Site:          nee
+- Bestaat al?:   grep `escort` in `Modules/*.lua` en `Locales/enUS.lua`: positieve controle gevonden
+                 (`ForeverClassQuests.lua:1464`, `FCQ_OBJ_PA_ESCORT_LUMINA`, `FDG_WC_8_D1`), niets in `ForeverLayer.lua`;
+                 grep `quest|warn` in `ForeverLayer.lua`: alleen de logregels en party-fase. Uitkomst: bestaat niet.
+- Rob zegt:      (open)
+
+### Forever: balken leeg na laden op je tweede talentenset — "terugzetten?"
+- Voor wie:      allebei (iedereen met Dual Spec vanaf level 40; de nieuweling denkt dat hij zelf iets kapot maakte)
+- Moment:        na een laadscherm, dood, relog of continentwissel, als je op je tweede set zit en MH ziet dat je
+                 balken ineens leeg (of veel leger) zijn dan bij de vorige keer op die set
+- Spel:          Forever
+- Bron:          Blizzard-forum US, "Bugs and quality of life surrounding the UI",
+                 https://us.forums.blizzard.com/en/wow/t/bugs-and-quality-of-life-surrounding-the-ui/2448598 (12 dec
+                 2026): "Whenever I'm in my secondary talents, if I zone out of an instance, die, relog, change
+                 continents … my action bars get completely wiped"; ook "Fix WoW Forever before its gone!",
+                 https://us.forums.blizzard.com/en/wow/t/fix-wow-forever-before-its-gone/2447766 (12 dec 2026): warrior
+                 verliest knoppen bij een spec-wissel.
+- Bouwt op:      `Modules/ForeverDirection.lua` (leest al GetActiveTalentGroup), `Modules/ForeverRanks.lua` en
+                 `ForeverBlock.lua` (lezen/zetten al balkknoppen met GetActionInfo/PlaceAction); de tekst
+                 `FDONOW_DUALSPEC` waarschuwt nu alleen in woorden
+- Data:          nog te meten: of de leegte echt zichtbaar is voor de API direct na PLAYER_ENTERING_WORLD (of de knoppen
+                 later alsnog terugkomen), en of PickupSpell/PlaceAction buiten gevecht in Forever schoon terugzet.
+                 De bug zelf is spelersmelding, niet door ons gemeten.
+- Vindbaar:      vanzelf: een regel in "Do this now" met een knop "Put my bars back" (alleen buiten gevecht, alleen bij
+                 een grote daling); `/mh bars` zegt wat bewaard is per set en waarom wel/niet gemeld
+- Werk:          middel
+- Site:          ja, als het uit is
+- Bestaat al?:   grep `PlaceAction|GetActionInfo|GetActiveTalentGroup` in `Modules/`: positieve controle gevonden
+                 (`ForeverBlock.lua` 11×, `ForeverRanks.lua` 9×, `ForeverDirection.lua` 1×); grep `snapshot|restore|
+                 wiped|empty bar` in `ForeverBlock.lua`, `ForeverRanks.lua`, `ForeverDoNow.lua`: geen balk-reservekopie.
+                 Verwant maar anders: het voorstel van 6 dec (Midnight, toetsen en macro's). Uitkomst: bestaat niet.
+- Rob zegt:      (open)
+
+### Vindbaarheid van "zet dit uit": rechtsklik op een MH-melding of -kaart op je scherm
+- Voor wie:      allebei (wie MH net heeft en overspoeld wordt; veteraan die één ding niet wil)
+- Moment:        als er een MH-kaart, -melding of -venster op je scherm staat die je niet wilt
+- Spel:          allebei
+- Bron:          CurseForge-reactie, https://www.curseforge.com/api/v1/mods/1528577/comments (11 dec 2026, 10:03 UTC):
+                 "can you just give us a way to turn off what we don't want or need?"; antwoord van een andere speler
+                 (11 dec): "Did u checked the settings?"
+- Bouwt op:      de schakelaars en zoekbalk in `Modules/SettingsDefs.lua`/`SettingsPage.lua`, het rechtsklikmenu van de
+                 kamerkaarten (`ROOMCARD_HIDE_HINT`) en "Don't show again" (`NUDGE_HIDE`, `HomeDashboard.lua:541`)
+- Data:          GEMETEN dat de schakelaars bestaan; nog te meten (in de code): welke kaarten/meldingen op het scherm
+                 nog geen eigen weg naar hun schakelaar hebben
+- Vindbaar:      in de kaart zelf: rechtsklik → "Switch this off" (+ "where is this switch?" dat Settings op die regel
+                 opent); één regel in de tooltip van de kaart "Right-click: switch off"
+- Werk:          middel (veel kaarten, één gedeelde functie)
+- Site:          nee
+- Bestaat al?:   grep `turn off|switch this off|don't show|hide for good|NUDGE_HIDE` in `Locales/enUS.lua` en `Modules/`:
+                 positieve controle gevonden (`NUDGE_HIDE` "Don't show again" in `HomeDashboard.lua:541`, `FAQ_Q14`/`FAQ_A14`
+                 "To switch it off for good, type /mh settings and type its name in the search bar", `ROOMCARD_HIDE_HINT`
+                 voor schermen). Uitkomst: uitzetten bestaat (Settings + zoeken + FAQ), maar vanaf de kaart op je scherm
+                 alleen voor de home-nudge en de kamerkaarten — dit is dus "vindbaarheid van uitzetten".
+- Rob zegt:      (open)
