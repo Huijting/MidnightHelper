@@ -319,6 +319,8 @@ end
 	    level (Ley Staff 5.34 vs 7.14 at ilvl 10, Icicle Rod 12.5 vs 16.9, Staff of the Deeproar 33.48 vs 45.0); Blizzard
 	    hotfix 17 Nov (Kaivax, thread 2403040): "74 Spell Power from Weapon damage". So a caster staff hits SOFTER in a
 	    form. The earlier "(GEMETEN) hits as hard" here was a wrong conclusion from the DB2 table alone.
+	    13 Dec 2026 (Druid derde check deel 2): the hotfix's "74 Spell Power" is spell power, not 74% DPS; the ~74% stands
+	    on the tooltip measurements alone (3 staves re-measured, same result). Texts now say "about a quarter less".
 	  - Druid: 2 attack power per Strength, 0 per Agility; Agility gives attack power only in Cat Form (ChrClasses,
 	    GlobalStrings DRUID_AGILITY_TOOLTIP). Bear Form +180% armor from items. (GEMETEN)
 	  - Bear Form 10, Cat Form 20. Form spells 5487 / 768 / 9634 (SpellName, GEMETEN 25 Nov).

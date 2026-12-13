@@ -211,7 +211,8 @@ local TANK = {
 	-- "We are leaning more into Paladin tanks favoring Spell Power as their primary stat for dealing damage". Intellect as
 	-- the second stat is gone (it was the open point "Prot Intellect").
 	PALADIN = { main = { "STAMINA" }, spell = true },
-	-- Bear (25 Nov 2026): weapon damage per second first, then Stamina, Armor, Agility (text: lead + armor).
+	-- Bear: Stamina, then Armor, then Agility (text: armor; no weapon-DPS lead for tanks any more, see above).
+	-- 13 Dec 2026 (Druid check A3 + B3): the 25 Nov comment still said "weapon DPS first"; the data already followed above.
 	DRUID = { main = { "STAMINA", "AGILITY" }, armor = true },
 }
 

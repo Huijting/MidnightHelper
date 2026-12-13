@@ -81,7 +81,7 @@ ns.FOREVER_HOWTOPLAY_L.deDE = {
 - **Werte zum Tanken:** zuerst Ausdauer. Beim Rest sind sich die Guides uneinig: Einer stellt Verteidigung ans Ende, ein anderer will Verteidigung früh auf 440. Für Bedrohung: Trefferwert und Waffenkunde.]] },
 		DRUID = { title = "Als Druide leveln und tanken", body = [[
 - **Leveln:** Die Guides nehmen Wilder Kampf: den Bären ab Stufe 10, die Katze ab 20. Talente in Wilder Kampf wirken für beide, also levelst du als Katze und tankst als Bär mit denselben Talenten. Du brauchst keinen Schild und keine zweite Waffe.
-- **Deine Waffe zählt in einer Gestalt.** Blizzard: In Bärengestalt und Katzengestalt machen deine normalen Treffer den Schaden der Waffe, die du hältst. Behalte also den besten zweihändigen Stab oder Streitkolben, auch zum Tanken.
+- **Deine Waffe zählt in einer Gestalt.** Blizzard: In Bärengestalt, Katzengestalt und Terrorbärengestalt macht dein automatischer Angriff den Schaden pro Sekunde der Waffe, die du hältst; die Gestalt bestimmt das Tempo. Verzauberungen und Procs auf der Waffe wirken auch. Behalte also die Waffe mit dem meisten Schaden pro Sekunde, auch zum Tanken.
 - **Einen Dungeon tanken** geht ab deinem ersten: Ragefireabgrund (Horde) ab Stufe 13, die Halle der Thanen (in einer Allianz-Stadt, für beide offen) ab 13. Bärengestalt kommt aus der Klassenquest mit 10, mit Knurren und Zermalmen. In Forever macht Bärengestalt viel mehr Bedrohung als im alten Spiel.
 - **Wann es leicht wird:** Prankenhieb mit 16 (mehr Gegner auf einmal), Aufschlitzen mit 25 (ein Talent), und richtig mit 40 durch Terrorbärengestalt und Urtümlicher Biss (ein Talent).
 - **Heilen in einer Gruppe?** Dafür brauchst du Wiederherstellungs-Talente und Ausrüstung mit Intelligenz: Die **Zweite Talentspezialisierung** (ab 40) gibt dir einen zweiten Satz. Siehe „Talente: zurücksetzen und zweite Spezialisierung“ unten.
@@ -100,7 +100,7 @@ Eine **Gestalt** ist eine dieser Formen. In einer Gestalt machen viele deiner Ta
 - **Shift-Z** = Dornen (6): noch ein Buff.
 - **V** = Wucherwurzeln (8): hält einen Gegner an seinem Platz fest.
 - **X** = Griff der Natur (10).
-- **Shift-E** = der Zauber deines Volkes (Nachtelf: Schattenmimik, Tauren: Kriegsdonner).
+- **Shift-E** = der Zauber deines Volkes (Nachtelf: Schattenmimik, Tauren: Kriegsdonner, Himmelsgeborener: Luftwandeln).
 - **Stufe 10, Bärengestalt** (aus einer Quest, mit Zermalmen und Knurren): **Ctrl-1** verwandelt dich in einen Bären. Als Bär: **1** = Zermalmen, **F** = Knurren. Demoralisierendes Gebrüll (**Shift-2**) kaufst du bei deinem Lehrer.]] },
 		{ "Einfache Reihenfolge (Zauberwirker)", [[
 Mal der Wildnis (Shift-X) und Dornen (Shift-Z, ab 6) vor einem Kampf anlegen. Mondfeuer (2) zuerst, dann Zorn (1), bis der Gegner tot ist. Wenig Gesundheit? Verjüngung (F4) oder Heilende Berührung (C).]] },
@@ -493,7 +493,7 @@ Vor dem Kampf, als Zauberwirker: Mal der Wildnis (**Shift-X**) und Dornen (**Shi
 **Anfängerfehler:**
 - Wilde Attacke, wenn der Gegner näher als 8 Meter ist. Dort wirkt sie nicht.
 - Wutanfall (**Q**), während du harte Treffer bekommst. Er gibt Wut, aber du hast 27% weniger Grundrüstung (16% in Terrorbärengestalt).
-- Im Kampf die Gestalt hin und her wechseln. Jeder Wechsel in Bärengestalt oder Katzengestalt kostet gut die Hälfte deines Grundmanas, und du startest mit 0 Wut (10 mit dem Talent Ingrimm). Verlässt du die Gestalt, ist deine Wut weg. Außerhalb eines Kampfes kommt dein Mana aber zurück, während du in der Gestalt bleibst. Dein Mana in der Gestalt sehen: Esc > Optionen > Kampf > Persönliche Ressourcenanzeige. Unter deinem Charakter siehst du dann deine Wut und darunter dein Mana; im Bearbeitungsmodus verschiebst du sie.]] },
+- Im Kampf die Gestalt hin und her wechseln. Jeder Wechsel in Bärengestalt oder Katzengestalt kostet gut die Hälfte deines Grundmanas, und du startest mit 0 Wut (10 Wut mit allen 5 Punkten im Talent Ingrimm; mit weniger Punkten ist es eine Chance). Verlässt du die Gestalt, ist deine Wut weg. Außerhalb eines Kampfes kommt dein Mana aber zurück, während du in der Gestalt bleibst. Dein Mana in der Gestalt sehen: Esc > Optionen > Kampf > Persönliche Ressourcenanzeige. Unter deinem Charakter siehst du dann deine Wut und darunter dein Mana; im Bearbeitungsmodus verschiebst du sie.]] },
 			{ band = 2, title = "Katze: Schaden aus der Nähe", body = [[
 Ab Stufe 20 (Katzengestalt, aus einer Quest; Klaue, Schleichen und Zerfetzen bekommst du dazu, Schreddern kaufst du bei deinem Lehrer). Zum Leveln ist sie die erste Wahl der Guides: Sie nennen sie die schnellste und die angenehmste. Die Katze nutzt **Energie**, die sich von selbst füllt. Deine Treffer geben **Combopunkte** (bis zu 5); ein **Finisher** verbraucht sie alle.
 **Einfache Reihenfolge:**
@@ -549,7 +549,7 @@ Vor dem Kampf: Mal der Wildnis (**Shift-X**; Gabe der Wildnis in einer Gruppe) u
 - 20: Wiedergeburt (**F3**, im Kampf). Danach Fluch aufheben (**Shift-V**) mit 24, Vergiftung aufheben (**Shift-C**) mit 26.
 - 30: Schnelligkeit der Natur (**Shift-3**, ein Talent), Gelassenheit (**Q**). Davor: Rasche Heilung (**Shift-F1**, ein Talent) mit 25. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
 - 40: Wildwuchs (**Shift-2**, ein Talent), Anregen (**F1**).
-- 50: Gabe der Wildnis (**Shift-X** in einer Gruppe): aus einem Buch (Buch: Gabe der Wildnis, ein seltener Dungeon-Drop oder aus dem Auktionshaus), nicht vom Lehrer; sie braucht Wilde Beeren. Ein stärkerer Wildwuchs.
+- 50: Gabe der Wildnis (**Shift-X** in einer Gruppe): aus einem Buch (Buch: Gabe der Wildnis; es ist nicht gebunden, also kannst du es auch im Auktionshaus kaufen), nicht vom Lehrer; sie braucht Wilde Beeren. Ein stärkerer Wildwuchs.
 - 60: wieder stärkere Ränge; nichts Neues für diese Rolle.
 **Anfängerfehler:**
 - Heilen in einer Gestalt. Heilungen wirken nur in deiner normalen Gestalt.

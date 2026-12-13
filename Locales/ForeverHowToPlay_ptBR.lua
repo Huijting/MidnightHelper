@@ -80,7 +80,7 @@ ns.FOREVER_HOWTOPLAY_L.ptBR = {
 - **Atributos para tanquear:** Vigor primeiro. Os guias não concordam sobre o resto: um coloca Defesa por último, outro quer Defesa até 440 cedo. Para ameaça: Acerto e Aptidão.]] },
 		DRUID = { title = "Suba de nível e tanqueie como Druida", body = [[
 - **Subir de nível:** os guias escolhem Combate Feral: o urso a partir do nível 10, o felino a partir do 20. Talentos de Combate Feral servem para os dois, então você sobe de nível como felino e tanqueia como urso com os mesmos talentos. Você não precisa de escudo nem de uma segunda arma.
-- **Sua arma conta numa forma.** Blizzard: em Forma de Urso e Forma de Felino, seus golpes normais causam o dano da arma que você segura. Então fique com o melhor cajado ou maça de duas mãos, também para tanquear.
+- **Sua arma conta numa forma.** Blizzard: em Forma de Urso, Forma de Felino e Forma de Urso Hediondo, seu ataque automático causa o dano por segundo da arma que você segura; a forma define a velocidade. Encantamentos e procs na arma também funcionam. Então fique com a arma com mais dano por segundo, também para tanquear.
 - **Tanquear uma masmorra** funciona desde a primeira: Cavernas Ígneas (Horda) a partir do nível 13, Salão dos Thanes (numa cidade da Aliança, aberto às duas facções) a partir do 13. Forma de Urso vem da missão de classe do 10, com Rosnar e Malho. No Forever, Forma de Urso gera muito mais ameaça do que no jogo antigo.
 - **Quando fica fácil:** Patada no 16 (mais inimigos de uma vez), Lacerar no 25 (um talento), e de verdade no 40 com Forma de Urso Hediondo e Mordida Primeva (um talento).
 - **Curar em grupo?** Isso precisa de talentos de Restauração e equipamento com Intelecto: a **Segunda Especialização de Talentos** (a partir do 40) lhe dáum segundo conjunto. Veja "Talentos: redefinir e segunda especialização" abaixo.
@@ -99,7 +99,7 @@ Uma **forma** é cada um desses corpos. Numa forma, muitas das suas teclas fazem
 - **Shift-Z** = Espinhos (6): outro buff.
 - **V** = Raízes Enredantes (8): prende um inimigo no lugar.
 - **X** = Enredamento (10).
-- **Shift-E** = o feitiço da sua raça (Fusão Sombria para um Elfo Noturno, Pisada de Guerra para um Tauren).
+- **Shift-E** = o feitiço da sua raça (Fusão Sombria para um Elfo Noturno, Pisada de Guerra para um Tauren, Andar no Ar para um Celonato).
 - **Nível 10, Forma de Urso** (de uma missão, com Malho e Rosnar): **Ctrl-1** transforma você em urso. Como urso: **1** = Malho, **F** = Rosnar. Rugido Desmoralizante (**Shift-2**) você compra com o treinador da sua classe.]] },
 		{ "Ordem simples (conjurador)", [[
 Marca do Indomado (Shift-X) e Espinhos (Shift-Z, a partir do 6) antes de uma luta. Primeiro Fogo Lunar (2), depois Ira (1) até o inimigo morrer. Pouca vida? Rejuvenescer (F4) ou Toque de Cura (C).]] },
@@ -492,7 +492,7 @@ Antes da luta, como conjurador: Marca do Indomado (**Shift-X**) e Espinhos (**Sh
 **Erros de iniciante:**
 - Investida Feral quando o inimigo está a menos de 8 jardas. Ali ela não funciona.
 - Enfurecer (**Q**) enquanto você leva golpes pesados. Ele dá Raiva, mas você fica com 27% menos armadura base (16% na Forma de Urso Hediondo).
-- Trocar de forma toda hora numa luta. Cada troca para a Forma de Urso ou a Forma de Felino custa um pouco mais da metade da sua mana base, e você começa com 0 de Raiva (10 com o talento Furor). Saiu da forma, sua Raiva some. Fora de combate, sua mana volta sim enquanto você fica na forma. Para ver sua mana na forma: Esc > Opções > Combate > Exibir recursos pessoais. Embaixo do seu personagem aparecem sua Raiva e, abaixo dela, sua mana; no Modo de edição você muda o lugar.]] },
+- Trocar de forma toda hora numa luta. Cada troca para a Forma de Urso ou a Forma de Felino custa um pouco mais da metade da sua mana base, e você começa com 0 de Raiva (10 de Raiva com os 5 pontos no talento Furor; com menos pontos é uma chance). Saiu da forma, sua Raiva some. Fora de combate, sua mana volta sim enquanto você fica na forma. Para ver sua mana na forma: Esc > Opções > Combate > Exibir recursos pessoais. Embaixo do seu personagem aparecem sua Raiva e, abaixo dela, sua mana; no Modo de edição você muda o lugar.]] },
 			{ band = 2, title = "Felino: dano corpo a corpo", body = [[
 A partir do nível 20 (Forma de Felino, de uma missão; Garra, Espreitar e Rasgar vêm junto, Despedaçar você compra com o treinador da sua classe). Para subir de nível, é a primeira escolha dos guias: eles dizem que é a mais rápida e a mais tranquila. O felino usa **Energia**, que enche sozinha. Seus golpes dão **Pontos de Combo** (até 5); um **finalizador** gasta todos eles.
 **Ordem simples:**
@@ -548,7 +548,7 @@ Antes da luta: Marca do Indomado (**Shift-X**; Dádiva do Indomado em grupo) e E
 - 20: Renascimento (**F3**, em combate). Depois Remover Maldição (**Shift-V**) no 24, Abolir Veneno (**Shift-C**) no 26.
 - 30: Rapidez da Natureza (**Shift-3**, um talento), Tranquilidade (**Q**). Antes disso: Recomposição Rápida (**Shift-F1**, um talento) no 25. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis.
 - 40: Crescimento Silvestre (**Shift-2**, um talento), Avivar (**F1**).
-- 50: Dádiva do Indomado (**Shift-X** em grupo): de um livro (Livro: Dádiva do Indomado, um saque raro de masmorra ou da Casa de leilões), não do treinador; ela precisa de Frutas do Bosque. Um Crescimento Silvestre mais forte.
+- 50: Dádiva do Indomado (**Shift-X** em grupo): de um livro (Livro: Dádiva do Indomado; ele não é vinculado, então você também pode comprá-lo na Casa de leilões), não do treinador; ela precisa de Frutas do Bosque. Um Crescimento Silvestre mais forte.
 - 60: graus mais fortes de novo; nada novo para esta função.
 **Erros de iniciante:**
 - Curar numa forma. As curas só funcionam na sua forma normal.

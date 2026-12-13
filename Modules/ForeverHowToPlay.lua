@@ -107,7 +107,7 @@ A **form** is one of those shapes. In a form, many of your keys do something els
 - **Shift-Z** = Thorns (6): another buff.
 - **V** = Entangling Roots (8): holds an enemy in place.
 - **X** = Nature's Grasp (10).
-- **Shift-E** = your race spell (Shadowmeld for a Night Elf, War Stomp for a Tauren).
+- **Shift-E** = your race spell (Shadowmeld for a Night Elf, War Stomp for a Tauren, Walk on Air for a Skyborne).
 - **Level 10, Bear Form** (from a quest, with Maul and Growl): **Ctrl-1** turns you into a bear. As a bear: **1** = Maul, **F** = Growl. Buy Demoralizing Roar (**Shift-2**) at your trainer.]] },
 		{ "Simple order (caster)", [[
 Mark of the Wild (Shift-X) and Thorns (Shift-Z, from 6) on before a fight. Moonfire (2) first, then Wrath (1) until the enemy is dead. Low on health? Rejuvenation (F4) or Healing Touch (C).]] },
@@ -509,7 +509,7 @@ Before the fight, as a caster: Mark of the Wild (**Shift-X**) and Thorns (**Shif
 **Beginner mistakes:**
 - Feral Charge when the enemy is closer than 8 yards. It does not work there.
 - Enrage (**Q**) while you take heavy hits. It gives Rage, but you get 27% less base armor (16% in Dire Bear Form).
-- Switching forms back and forth in a fight. Every switch to Bear or Cat Form costs a good half of your base mana, and you start with 0 Rage (10 with the talent Furor). Leave the form and your Rage is gone. Out of a fight your mana does come back while you stay in the form. To see your mana in the form: Esc > Options > Combat > Personal Resource Display. Under your character you then see your Rage with your mana below it; Edit Mode moves it.]] },
+- Switching forms back and forth in a fight. Every switch to Bear or Cat Form costs a good half of your base mana, and you start with 0 Rage (10 Rage with all 5 points in the talent Furor; with fewer points it is a chance). Leave the form and your Rage is gone. Out of a fight your mana does come back while you stay in the form. To see your mana in the form: Esc > Options > Combat > Personal Resource Display. Under your character you then see your Rage with your mana below it; Edit Mode moves it.]] },
 		{ band = 2, title = "Cat: damage up close", form = "cat", body = [[
 From level 20 (Cat Form, from a quest; Claw, Prowl and Rip come with it, Shred you buy at your trainer). For levelling it is the guides' first choice: they call it the fastest and the smoothest. The cat uses **Energy**, which fills up by itself. Your hits give **combo points** (up to 5); a **finisher** spends them all.
 **Simple order:**
@@ -565,7 +565,7 @@ Before the fight: Mark of the Wild (**Shift-X**; Gift of the Wild in a group) an
 - 20: Rebirth (**F3**, in a fight). Then Remove Curse (**Shift-V**) at 24, Abolish Poison (**Shift-C**) at 26.
 - 30: Nature's Swiftness (**Shift-3**, a talent), Tranquility (**Q**). Before that: Swiftmend (**Shift-F1**, a talent) at 25. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
 - 40: Wild Growth (**Shift-2**, a talent), Innervate (**F1**).
-- 50: Gift of the Wild (**Shift-X** in a group): from a book (Book: Gift of the Wild, a rare dungeon drop or the Auction House), not from the trainer; it needs Wild Berries. A stronger Wild Growth.
+- 50: Gift of the Wild (**Shift-X** in a group): from a book (Book: Gift of the Wild; it is not bound, so you can also buy it on the Auction House), not from the trainer; it needs Wild Berries. A stronger Wild Growth.
 - 60: stronger ranks again; nothing new for this role.
 **Beginner mistakes:**
 - Healing in a form. Heals only work in your normal shape.
@@ -1163,7 +1163,7 @@ local PLANS = {
 - **Stats for tanking:** Stamina first. The guides disagree on the rest: one puts Defense last, another wants Defense up to 440 early. For threat: hit and expertise.]] },
 	DRUID = { title = "Level and tank as a Druid", body = [[
 - **Levelling:** the guides pick Feral: the bear from level 10, the cat from 20. Feral talents work for both, so you level as a cat and tank as a bear with the same talents. You need no shield and no second weapon.
-- **Your weapon counts in a form.** Blizzard: in Bear and Cat Form your normal hits do the damage of the weapon you hold. So keep the best two-handed staff or mace, also for tanking.
+- **Your weapon counts in a form.** Blizzard: in Bear, Cat and Dire Bear Form your auto attack does the damage per second of the weapon you hold; the form sets the speed. Enchants and procs on the weapon work too. So keep the weapon with the most damage per second, also for tanking.
 - **Tanking a dungeon** works from your first one: Ragefire Chasm (Horde) from level 13, the Hall of Thanes (in an Alliance city, open to both) from 13. Bear Form comes from the class quest at 10, with Growl and Maul. In Forever, Bear Form makes a lot more threat than in the old game.
 - **When it gets easy:** Swipe at 16 (more enemies at once), Lacerate at 25 (a talent), and properly at 40 with Dire Bear Form and Primal Bite (a talent).
 - **Healing in a group?** That needs Restoration talents and Intellect gear: **Dual Spec** (from 40) gives you a second set. See "Talents: reset and Dual Spec" below.

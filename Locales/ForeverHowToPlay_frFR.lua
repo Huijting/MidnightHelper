@@ -82,7 +82,7 @@ ns.FOREVER_HOWTOPLAY_L.frFR = {
 - **Caractéristiques pour tanker :** d'abord Endurance. Les guides ne sont pas d'accord sur le reste : l'un met Défense en dernier, un autre veut Défense à 440 tôt. Pour la menace : Toucher et Expertise.]] },
 		DRUID = { title = "Monter de niveau et tanker en Druide", body = [[
 - **Monter de niveau :** les guides choisissent Combat farouche : l'ours dès le niveau 10, le félin dès 20. Les talents Combat farouche servent aux deux, donc tu montes en félin et tu tankes en ours avec les mêmes talents. Il ne te faut ni bouclier ni deuxième arme.
-- **Ton arme compte en forme.** Blizzard : en Forme d’ours et en Forme de félin, tes coups normaux font les dégâts de l'arme que tu tiens. Garde donc le meilleur bâton ou la meilleure masse à deux mains, aussi pour tanker.
+- **Ton arme compte en forme.** Blizzard : en Forme d’ours, en Forme de félin et en Forme d’ours redoutable, ton attaque automatique fait les dégâts par seconde de l'arme que tu tiens ; la forme fixe la vitesse. Les enchantements et les procs de l'arme marchent aussi. Garde donc l'arme qui a le plus de dégâts par seconde, aussi pour tanker.
 - **Tanker un donjon** marche dès ton premier : Gouffre de Ragefeu (Horde) dès le niveau 13, la salle des Thanes (dans une ville de l'Alliance, ouverte aux deux) dès 13. Forme d’ours vient de la quête de classe du 10, avec Grondement et Mutiler. Dans Forever, Forme d’ours crée beaucoup plus de menace que dans l'ancien jeu.
 - **Quand ça devient facile :** Balayage au 16 (plus d'ennemis à la fois), Lacérer au 25 (un talent), et vraiment au 40 avec Forme d’ours redoutable et Morsure primordiale (un talent).
 - **Soigner en groupe ?** Il te faut des talents Restauration et de l'équipement avec de l'Intelligence : la **seconde spécialisation des talents** (dès 40) te donne un deuxième jeu. Voir « Talents : réinitialiser et seconde spécialisation » plus bas.
@@ -101,7 +101,7 @@ Une **forme** est l'une de ces apparences. Dans une forme, beaucoup de tes touch
 - **Shift-Z** = Epines (6) : un autre buff.
 - **V** = Sarments (8) : immobilise un ennemi sur place.
 - **X** = Emprise de la nature (10).
-- **Shift-E** = ton sort racial (Camouflage dans l'ombre pour un Elfe de la nuit, Choc martial pour un Tauren).
+- **Shift-E** = ton sort racial (Camouflage dans l'ombre pour un Elfe de la nuit, Choc martial pour un Tauren, Marche sur l’air pour un Éolide).
 - **Niveau 10, Forme d’ours** (via une quête, avec Mutiler et Grondement) : **Ctrl-1** te transforme en ours. En ours : **1** = Mutiler, **F** = Grondement. Rugissement démoralisant (**Shift-2**), tu l'achètes chez ton maître de classe.]] },
 		{ "Ordre simple (forme normale)", [[
 Marque du fauve (Shift-X) et Epines (Shift-Z, dès 6) avant un combat. D'abord Eclat lunaire (2), puis Colère (1) jusqu'à ce que l'ennemi soit mort. Peu de vie ? Récupération (F4) ou Toucher guérisseur (C).]] },
@@ -494,7 +494,7 @@ Avant le combat, sous ta forme normale : Marque du fauve (**Shift-X**) et Epines
 **Erreurs de débutant :**
 - Charge farouche quand l'ennemi est à moins de 8 mètres. Elle ne marche pas à cette distance.
 - Enrager (**Q**) pendant que tu prends de gros coups. Ça donne de la Rage, mais tu as 27 % d'armure de base en moins (16 % en Forme d’ours redoutable).
-- Changer de forme sans arrêt pendant un combat. Chaque passage en Forme d’ours ou en Forme de félin coûte un peu plus de la moitié de ton mana de base, et tu commences avec 0 Rage (10 avec le talent Fureur). Quitte la forme et ta Rage disparaît. Hors combat, ton mana revient bien pendant que tu restes dans la forme. Pour voir ton mana dans la forme : Échap > Options > Combat > Affichage de la ressource personnelle. Sous ton personnage, tu vois alors ta Rage et, en dessous, ton mana ; le Mode Édition permet de le déplacer.]] },
+- Changer de forme sans arrêt pendant un combat. Chaque passage en Forme d’ours ou en Forme de félin coûte un peu plus de la moitié de ton mana de base, et tu commences avec 0 Rage (10 Rage avec les 5 points dans le talent Fureur ; avec moins de points, c'est une chance). Quitte la forme et ta Rage disparaît. Hors combat, ton mana revient bien pendant que tu restes dans la forme. Pour voir ton mana dans la forme : Échap > Options > Combat > Affichage de la ressource personnelle. Sous ton personnage, tu vois alors ta Rage et, en dessous, ton mana ; le Mode Édition permet de le déplacer.]] },
 			{ band = 2, title = "Félin : dégâts au corps à corps", body = [[
 Dès le niveau 20 (Forme de félin, via une quête ; Griffe, Rôder et Déchirure viennent avec, et tu achètes Lambeau chez ton maître de classe). Pour monter de niveau, c'est le premier choix des guides : ils le disent le plus rapide et le plus agréable. Le félin utilise l'**Énergie**, qui se remplit toute seule. Tes coups te donnent des **points de combo** (jusqu'à 5) ; un **coup de grâce** les utilise tous.
 **Ordre simple :**
@@ -550,7 +550,7 @@ Avant le combat : Marque du fauve (**Shift-X** ; Don du fauve en groupe) et Epin
 - 20 : Renaissance (**F3**, en combat). Puis Délivrance de la malédiction (**Shift-V**) au 24, Abolir le poison (**Shift-C**) au 26.
 - 30 : Rapidité de la nature (**Shift-3**, un talent), Tranquillité (**Q**). Avant ça : Prompte guérison (**Shift-F1**, un talent) au 25. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.
 - 40 : Croissance sauvage (**Shift-2**, un talent), Innervation (**F1**).
-- 50 : Don du fauve (**Shift-X** en groupe) : via un livre (Livre : Don du fauve, un butin rare de donjon, ou à l'Hôtel des ventes), pas chez le maître de classe ; il lui faut des Baies sauvages. Une Croissance sauvage plus forte.
+- 50 : Don du fauve (**Shift-X** en groupe) : via un livre (Livre : Don du fauve ; il n'est pas lié, donc tu peux aussi l'acheter à l'Hôtel des ventes), pas chez le maître de classe ; il lui faut des Baies sauvages. Une Croissance sauvage plus forte.
 - 60 : encore des rangs plus forts ; rien de nouveau pour ce rôle.
 **Erreurs de débutant :**
 - Soigner dans une forme. Les soins ne marchent que sous ta forme normale.

@@ -21,6 +21,22 @@ Volgorde (Sparring 13-12; Rob: *"Begin eraan, maar met de Druid en daarna hadden
 over."*): Druid afmaken → Priest zonder Power Infusion. Geen release. Af vandaag: pull-lampje-tekst (0535010) en
 FAQ_A16 (15dcb6d), zie punten 4 en 5 in "12 dec" hieronder.
 
+🧱 **DRUID-CONTROLERONDE GEBOUWD** (klus 6). Geen release. Niet in het spel getest. Rapporten `docs/forever/
+   DRUID_CONTROLERONDE_{A,B}{1,2}_2026-12-12.md`, `…_{A,B}3_2026-12-13.md`, `DRUID_DERDE_CHECK_DEEL{1,2}_2026-12-13.md`.
+   A+B eens → gebouwd: Shift-E + Walk on Air (Skyborne); Furor "all 5 points / fewer = chance"; toets E why (Feral
+   Charge stopt alleen in Bear Form een cast); **Innervate-macro: nieuwe `DruidInnervateTpl` (ForeverMacros.lua) =
+   `/cancelform [noform:<Moonkin-index>]`**, Moonkin Form 24858 blijft staan (Innervate-masker Moonkin+Tree GEMETEN door
+   A2+B2); FMAC_C_DRUID_HEALTOUCH "Rank 4 (from 20; cheaper from 26)"; twee oude commentaren (TalentNext Improved
+   Starfire, MainStats Bear). Derde check → gebouwd: Swipe "up to 3 nearby enemies" + Swiftmend-why (Block_Druid, alleen
+   Engels); MOONKINHEAL "within 10 seconds"; WILDBUFFS "Thorns (from level 6) … from a book at level 50; needs Wild
+   Berries"; TRAVEL "in the same place"; HowToPlay "weapon counts in a form" (auto attack DPS, form = speed, enchants/
+   procs, Dire Bear) en GotW-boek "not bound … Auction House" (dropplek niet te vinden); FWEAP_DIR_FORM_FMT /
+   FWADV_TWOHAND_FMT / FDIRB_W_DRUIDFORM zonder "a two-hander almost always wins" (caster-staven ~¾); FWADV_DRU_NEWTYPE
+   zonder het onbewezen "form's own skill"-stuk; ForeverWeapons-commentaar: hotfix "74 Spell Power" ≠ 74% DPS.
+   KLOPT (niet veranderd): Teleport Moonglade, perk "5 levels sooner" (Talented), Bear-threat (+115% vs +30%), RFC 13,
+   Dual Spec 40, kruiden in Travel Form, Agility-zin, FRACE_TAU_C_DRU (niet weerlegd). en/nl zelf; overige talen
+   mh-writer (van ons). ⏭️ Releasepoort-ronde nog doen. TESTLIJST "13 dec (Druid-controleronde)".
+
 🧱 **Upgrade-venster "te smal" = vals alarm van lint [28]** (Sparring 13-12 vroeg het te repareren). GEMETEN:
    PICKUP_WIN_HEAD/FOOT zijn 296 px (`WIN_W - 24`, PickupUpgrade.lua r.263), wrappen, en Layout/Remeasure laten het
    venster meegroeien. De fout zat in `tools/button_width_check.py`: de helper-scan liep door na de `end` van

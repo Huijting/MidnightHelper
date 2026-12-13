@@ -84,7 +84,7 @@ ns.FOREVER_HOWTOPLAY_L.esES = {
 - **Estadísticas para tanquear:** primero Aguante. En el resto las guías no se ponen de acuerdo: una pone Defensa al final, otra quiere Defensa hasta 440 pronto. Para la amenaza: Golpe y Pericia.]] },
 		DRUID = { title = "Sube de nivel y tanquea como Druida", body = [[
 - **Subir de nivel:** las guías eligen Combate feral: el oso desde el nivel 10, el felino desde el 20. Los talentos de Combate feral sirven para los dos, así que subes de nivel como felino y tanqueas como oso con los mismos talentos. No necesitas escudo ni una segunda arma.
-- **Tu arma cuenta en una forma.** Blizzard: en Forma de oso y Forma felina, tus golpes normales hacen el daño del arma que llevas. Así que quédate con el mejor bastón o maza de dos manos, también para tanquear.
+- **Tu arma cuenta en una forma.** Blizzard: en Forma de oso, Forma felina y Forma de oso nefasto, tu ataque automático hace el daño por segundo del arma que llevas; la forma marca la velocidad. Los encantamientos y procs del arma también funcionan. Así que quédate con el arma de más daño por segundo, también para tanquear.
 - **Tanquear una mazmorra** funciona desde la primera: Sima Ígnea (Horda) desde el nivel 13, el Salón de los Feudales (en una ciudad de la Alianza, abierto a ambas facciones) desde el 13. Forma de oso llega con la misión de clase del 10, con Bramido y Machaque. En Forever, Forma de oso genera mucha más amenaza que en el juego antiguo.
 - **Cuándo se vuelve fácil:** Flagelo en el 16 (más enemigos a la vez), Lacerar en el 25 (un talento), y de verdad en el 40 con Forma de oso nefasto y Mordisco primigenio (un talento).
 - **¿Curar en grupo?** Para eso necesitas talentos de Recuperación y equipo con Inteligencia: la **segunda especialización de talento** (desde el 40) te da un segundo juego. Mira "Talentos: reiniciar y segunda especialización" más abajo.
@@ -103,7 +103,7 @@ Una **forma** es una de esas figuras. En una forma, muchas de tus teclas hacen o
 - **Shift-Z** = Espinas (6): otro buff.
 - **V** = Enredaderas (8): deja a un enemigo quieto en su sitio.
 - **X** = Gracia de la naturaleza (10).
-- **Shift-E** = el hechizo de tu raza (Fusión de las Sombras para un Elfo de la noche, Pisotón de guerra para un Tauren).
+- **Shift-E** = el hechizo de tu raza (Fusión de las Sombras para un Elfo de la noche, Pisotón de guerra para un Tauren, Caminar sobre el aire para un Cielonato).
 - **Nivel 10, Forma de oso** (de una misión, con Machaque y Bramido): **Ctrl-1** te convierte en oso. Como oso: **1** = Machaque, **F** = Bramido. Clamor desmoralizador (**Shift-2**) lo compras a tu instructor.]] },
 		{ "Orden sencillo (lanzador)", [[
 Marca de lo salvaje (Shift-X) y Espinas (Shift-Z, desde el 6) puestas antes de un combate. Primero Fuegolunar (2), luego Cólera (1) hasta que el enemigo muera. ¿Poca salud? Rejuvenecimiento (F4) o Toque curativo (C).]] },
@@ -496,7 +496,7 @@ Antes del combate, como lanzador: Marca de lo salvaje (**Shift-X**) y Espinas (*
 **Errores de principiante:**
 - Carga feral cuando el enemigo está a menos de 8 metros. Ahí no funciona.
 - Enfurecer (**Q**) mientras recibes golpes fuertes. Te da Ira, pero tienes un 27% menos de armadura base (un 16% en Forma de oso nefasto).
-- Cambiar de forma una y otra vez en combate. Cada cambio a Forma de oso o Forma felina cuesta algo más de la mitad de tu maná base, y empiezas con 0 de Ira (10 con el talento Furor). Si sales de la forma, pierdes tu Ira. Fuera de combate, tu maná sí vuelve mientras sigues en la forma. Para ver tu maná en la forma: Esc > Opciones > Combate > Mostrar recursos personales. Debajo de tu personaje verás tu Ira y, debajo, tu maná; con el Modo edición puedes moverlo.]] },
+- Cambiar de forma una y otra vez en combate. Cada cambio a Forma de oso o Forma felina cuesta algo más de la mitad de tu maná base, y empiezas con 0 de Ira (10 de Ira con los 5 puntos en el talento Furor; con menos puntos es una probabilidad). Si sales de la forma, pierdes tu Ira. Fuera de combate, tu maná sí vuelve mientras sigues en la forma. Para ver tu maná en la forma: Esc > Opciones > Combate > Mostrar recursos personales. Debajo de tu personaje verás tu Ira y, debajo, tu maná; con el Modo edición puedes moverlo.]] },
 			{ band = 2, title = "Felino: daño cuerpo a cuerpo", body = [[
 Desde el nivel 20 (Forma felina, de una misión; Zarpa, Acechar y Destripar vienen con ella, Triturar lo compras a tu instructor). Para subir de nivel es la primera opción de las guías: dicen que es la más rápida y la más cómoda. El felino usa **Energía**, que se rellena sola. Tus golpes te dan **puntos de combo** (hasta 5); un **remate** los gasta todos.
 **Orden sencillo:**
@@ -552,7 +552,7 @@ Antes del combate: Marca de lo salvaje (**Shift-X**; Regalo de lo salvaje en gru
 - 20: Renacer (**F3**, en combate). Luego Deshacer maldición (**Shift-V**) en el 24, Suprimir veneno (**Shift-C**) en el 26.
 - 30: Rapidez de la Naturaleza (**Shift-3**, un talento), Tranquilidad (**Q**). Antes: Arreglo rápido (**Shift-F1**, un talento) en el 25. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
 - 40: Crecimiento salvaje (**Shift-2**, un talento), Enervar (**F1**).
-- 50: Regalo de lo salvaje (**Shift-X** en grupo): de un libro (Libro: Obsequio de las fieras, un botín raro de mazmorra o de la Casa de subastas), no de tu instructor; necesita Frutos silvestres. Un Crecimiento salvaje más fuerte.
+- 50: Regalo de lo salvaje (**Shift-X** en grupo): de un libro (Libro: Obsequio de las fieras; no está ligado, así que también puedes comprarlo en la Casa de subastas), no de tu instructor; necesita Frutos silvestres. Un Crecimiento salvaje más fuerte.
 - 60: otra vez rangos más fuertes; nada nuevo para este rol.
 **Errores de principiante:**
 - Curar en una forma. Las curas solo funcionan en tu forma normal.

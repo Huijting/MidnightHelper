@@ -35,6 +35,20 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 13 dec (Druid-controleronde) — FOREVER (`/reload` is genoeg), met een Druid
+
+Tekst + één macro. Alleen te testen met een Druid; heb je er geen, sla over.
+- [ ] Hoofdvenster → Keys/macro's: **Innervate** (level 40). Ga in **Moonkin Form** staan en druk de macro: je blijft
+      Moonkin en Innervate gaat af. In Bear/Cat Form: je gaat uit de form en Innervate gaat af. `/mh macros check`
+      toont de macrotekst (`/cancelform [noform:N]`).
+- [ ] Tooltip van de macro's Heal Touch, Wild Buffs, Travel, Innervate, Moonkin Heal: de nieuwe zinnen
+      ("Ctrl = Rank 4 (from level 20 …)", "Thorns (from level 6) … from a book at level 50", "in the same place",
+      "Moonkin Form stays", "within 10 seconds").
+- [ ] How you play → Druid: Shift-E noemt ook "Walk on Air for a Skyborne"; Furor "with all 5 points"; Gift of the
+      Wild-boek "not bound … Auction House"; "Your weapon counts in a form" noemt auto attack en enchants/procs.
+- [ ] Wapen-advies (startpagina / Doe dit nu / How you play → Which weapon?): geen "a two-hander almost always wins"
+      meer, wel "some staves have about a quarter less … compare the number".
+
 ## 13 dec (FAQ_A16) — MIDNIGHT (`/reload` is genoeg)
 
 - [ ] FAQ, vraag over de upgrade-melding in je tassen: het antwoord zegt "Type /mh pickup off. /mh pickup on brings it

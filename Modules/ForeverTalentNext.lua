@@ -254,6 +254,8 @@ local ORDERS = {
 		-- row gates and edges walked OK. DB2 still has the pre-hotfix names (Improved Wrath 16814 = Starlight Wrath,
 		-- Improved Moonfire 16821 = Moon and Stars, same ids: Wowhead tooltips) and Improved Starfire MaxRanks 5; Blizzard's
 		-- hotfix of 25 Nov (news article 24315281) made it 2 points, so to = 2 (a client with 5 still moves on at 2).
+		-- 13 Dec 2026 (Druid check A3 + B3): DB2 1.60.1.71346 now has Improved Starfire MaxRanks 2 too; the names are
+		-- still Starlight Wrath / Moon and Stars. to = 2 stays right.
 		[1] = { source = "wowfdb.com, Balance Druid levelling (read 1 Dec 2026)",
 			note = "Written for Blizzard's 25 Nov Balance rework. Wowhead (26 Nov) takes Moon and Stars earlier and skips "
 				.. "Improved Starfire; older lists (Maxroll, stillsixty, Zygor) still name Moonfury, which Blizzard removed.",

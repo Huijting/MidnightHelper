@@ -417,6 +417,23 @@ local function DruidProwlTpl()
 	return nil, "FMAC_WHY_NO_CATFORM"
 end
 
+-- 13 Dec 2026 (Druid check, rounds A2 + B2 agree): Innervate 29166 may be cast in Moonkin Form (SpellShapeshift mask
+-- Moonkin + Tree, GEMETEN DB2 1.60.1.71346), so a plain /cancelform cost a Balance druid his form for nothing. Moonkin's
+-- number on the form bar is read from the client like the cat's in DruidProwlTpl; no Moonkin Form = plain /cancelform.
+local function DruidInnervateTpl()
+	local cancel = "/cancelform"
+	if GetNumShapeshiftForms and GetShapeshiftFormInfo then
+		for i = 1, GetNumShapeshiftForms() or 0 do
+			local ok, _, _, _, sid = pcall(GetShapeshiftFormInfo, i)
+			if ok and sid == 24858 then
+				cancel = ("/cancelform [noform:%d]"):format(i)
+				break
+			end
+		end
+	end
+	return "#showtooltip {29166}\n" .. cancel .. "\n/cast [@mouseover,help,nodead][help,nodead][@player] {29166}"
+end
+
 local CLASS_MACROS = {
 	-- WARRIOR
 	{ class = "WARRIOR", key = "taunt", name = "Taunt", need = 355, level = 10, talent = false, warn = "twopress", -- W6
@@ -527,7 +544,8 @@ local CLASS_MACROS = {
 	{ class = "DRUID", key = "travel", name = "Travel", need = 783, level = 30, talent = false, warn = "formbar", -- D2
 		tpl = "#showtooltip\n/cast [swimming] {1066}; [outdoors] {783}; {768}" },
 	{ class = "DRUID", key = "innervate", name = "Innervate", need = 29166, level = 40, talent = false, warn = nil, -- D4
-		tpl = "#showtooltip {29166}\n/cancelform\n/cast [@mouseover,help,nodead][help,nodead][@player] {29166}" },
+		tpl = "#showtooltip {29166}\n/cancelform\n/cast [@mouseover,help,nodead][help,nodead][@player] {29166}",
+		tplFn = DruidInnervateTpl },
 	-- 17 Nov 2026, the ten macro ideas (Rob via sparring: "Ja, die 10 macro-ideeën zijn een goed idee. Werk maar uit.").
 	-- Ids and levels GEMETEN in wago DB2 wowf 1.60.1.70938, rank-1 ids (docs/forever/MACRO_IDEAS_2026-11-17.md). The
 	-- modifier is Ctrl throughout; /mh macros keys shows when Ctrl+your key belongs to another button. Texts written

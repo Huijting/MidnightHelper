@@ -73,7 +73,7 @@ ns.FOREVER_HOWTOPLAY_L.nlNL = {
 - **Stats om te tanken:** eerst Stamina. Over de rest zijn de gidsen het oneens: de ene zet Defense als laatste, een andere wil Defense vroeg tot 440. Voor threat: hit en expertise.]] },
 		DRUID = { title = "Levelen en tanken als Druid", body = [[
 - **Levelen:** de gidsen kiezen Feral: de Bear vanaf level 10, de Cat vanaf 20. Feral-talenten werken voor allebei, dus je levelt als Cat en tankt als Bear met dezelfde talenten. Je hebt geen schild en geen tweede wapen nodig.
-- **Je wapen telt in een form.** Blizzard: in Bear Form en Cat Form doen je gewone klappen de schade van het wapen dat je vasthoudt. Houd dus de beste tweehandige staf of mace, ook om te tanken.
+- **Je wapen telt in een form.** Blizzard: in Bear Form, Cat Form en Dire Bear Form doet je auto attack de damage per second van het wapen dat je vasthoudt; de form bepaalt de snelheid. Enchants en procs op het wapen werken ook. Houd dus het wapen met de meeste damage per second, ook om te tanken.
 - **Een dungeon tanken** gaat vanaf je eerste: Ragefire Chasm (Horde) vanaf level 13, de Hall of Thanes (in een Alliance-stad, open voor beide) vanaf 13. Bear Form komt uit de class-quest op 10, met Growl en Maul. In Forever maakt Bear Form veel meer threat dan in het oude spel.
 - **Wanneer het makkelijk wordt:** Swipe op 16 (meer vijanden tegelijk), Lacerate op 25 (een talent), en echt op 40 met Dire Bear Form en Primal Bite (een talent).
 - **Healen in een groep?** Daarvoor heb je Restoration-talenten en Intellect-gear nodig: **Dual Spec** (vanaf 40) geeft je een tweede set. Zie "Talenten: resetten en Dual Spec" hieronder.
@@ -92,7 +92,7 @@ Een **form** is zo'n vorm. In een form doen veel van je toetsen iets anders. MH'
 - **Shift-Z** = Thorns (6): nog een buff.
 - **V** = Entangling Roots (8): houdt een vijand op zijn plek.
 - **X** = Nature's Grasp (10).
-- **Shift-E** = je race-spell (Shadowmeld voor een Night Elf, War Stomp voor een Tauren).
+- **Shift-E** = je race-spell (Shadowmeld voor een Night Elf, War Stomp voor een Tauren, Walk on Air voor een Skyborne).
 - **Level 10, Bear Form** (uit een quest, met Maul en Growl): **Ctrl-1** maakt je een Bear. Als Bear: **1** = Maul, **F** = Growl. Demoralizing Roar (**Shift-2**) koop je bij je trainer.]] },
 		{ "Simpele volgorde (caster)", [[
 Mark of the Wild (Shift-X) en Thorns (Shift-Z, vanaf 6) op vóór een gevecht. Eerst Moonfire (2), dan Wrath (1) tot de vijand dood is. Weinig health? Rejuvenation (F4) of Healing Touch (C).]] },
@@ -484,7 +484,7 @@ Vóór het gevecht, als caster: Mark of the Wild (**Shift-X**) en Thorns (**Shif
 **Beginnersfouten:**
 - Feral Charge als de vijand dichterbij is dan 8 yards. Daar werkt hij niet.
 - Enrage (**Q**) terwijl je harde klappen krijgt. Hij geeft Rage, maar je krijgt 27% minder basis-armor (16% in Dire Bear Form).
-- In een gevecht steeds van form wisselen. Elke wissel naar Bear Form of Cat Form kost ruim de helft van je basismana, en je begint met 0 Rage (10 met het talent Furor). Ga je uit de form, dan is je Rage weg. Buiten een gevecht komt je mana wel terug terwijl je in de form blijft. Je mana zien in de form: Esc > Options > Combat > Personal Resource Display. Onder je character zie je dan je Rage met je mana eronder; met Edit Mode zet je hem ergens anders.]] },
+- In een gevecht steeds van form wisselen. Elke wissel naar Bear Form of Cat Form kost ruim de helft van je basismana, en je begint met 0 Rage (10 Rage met alle 5 punten in het talent Furor; met minder punten is het een kans). Ga je uit de form, dan is je Rage weg. Buiten een gevecht komt je mana wel terug terwijl je in de form blijft. Je mana zien in de form: Esc > Options > Combat > Personal Resource Display. Onder je character zie je dan je Rage met je mana eronder; met Edit Mode zet je hem ergens anders.]] },
 			{ band = 2, title = "Cat: schade van dichtbij", body = [[
 Vanaf level 20 (Cat Form, uit een quest; Claw, Prowl en Rip krijg je erbij, Shred koop je bij je trainer). Om te levelen is dit de eerste keus van de gidsen: ze noemen hem de snelste en de soepelste. De Cat gebruikt **Energy**, die vanzelf vol loopt. Je klappen geven **combo points** (tot 5); een **finisher** gebruikt ze allemaal.
 **Simpele volgorde:**
@@ -540,7 +540,7 @@ Vóór het gevecht: Mark of the Wild (**Shift-X**; Gift of the Wild in een groep
 - 20: Rebirth (**F3**, in een gevecht). Daarna Remove Curse (**Shift-V**) op 24, Abolish Poison (**Shift-C**) op 26.
 - 30: Nature's Swiftness (**Shift-3**, een talent), Tranquility (**Q**). Daarvoor: Swiftmend (**Shift-F1**, een talent) op 25. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
 - 40: Wild Growth (**Shift-2**, een talent), Innervate (**F1**).
-- 50: Gift of the Wild (**Shift-X** in een groep): uit een boek (Book: Gift of the Wild, een zeldzame drop in dungeons of uit het Auction House), niet van de trainer; hij heeft Wild Berries nodig. Een sterkere Wild Growth.
+- 50: Gift of the Wild (**Shift-X** in een groep): uit een boek (Book: Gift of the Wild; het is niet gebonden, dus je kunt het ook op het Auction House kopen), niet van de trainer; hij heeft Wild Berries nodig. Een sterkere Wild Growth.
 - 60: weer sterkere ranks; niets nieuws voor deze rol.
 **Beginnersfouten:**
 - Healen in een form. Heals werken alleen in je gewone vorm.
