@@ -109,3 +109,8 @@ Nieuwste regel onderaan.
   - Modules/ForeverRaidGuideData.lua:28 — map = 249 (Onyxia's Lair) staat niet in UiMap; waarschijnlijk instance-Map-id in een `map =`-veld (zoals ForeverDungeons.lua), nakijken of de checker dit veld als instance moet tellen.
   - Modules/ForeverRaidGuideData.lua:31 — map = 3052 (The Barrow Deeps), idem.
   - Modules/ForeverRaidGuideData.lua:35 — map = 2981 (Hyjal Summit), idem.
+
+- [2026-12-13] 🌙 **Nachtcontrole** — C1: NIET GEDRAAID (event_snapshot.py faalde met HTTP 429 Too Many Requests, gemeten twee keer, ook met `env -u GITHUB_TOKEN`; /tmp/mh_events.json is niet geschreven, dus event_check gaf 'snapshot missing' en positieve controle FAILED = niets bewezen; de 429 kwam van een van de ~650 losse raw.githubusercontent.com-aanvragen per tak, de exacte URL print het script niet; api.github.com commits/contents en een los raw-bestand gaven wel 200). Builds via api.github.com (gemeten): live 12.1.7 (71423) / ptr 12.1.7 (71238) / forever 1.60.1 (71346), snapshot repo: loopt achter: live 12.1.7 (71401) -> 12.1.7 (71423); ptr en forever gelijk; bouwchat: run event_snapshot --write. C2: 3 nakijken, controle OK (positieve controles OK; DispelTest 999001-999004 met opzet), blinde vlek 7 (ongewijzigd, 7 regels met id-achtige toewijzing zonder patroon).
+  - Modules/ForeverRaidGuideData.lua:28 — map = 249 (Onyxia's Lair) staat niet in UiMap; nog open sinds 2026-12-12.
+  - Modules/ForeverRaidGuideData.lua:31 — map = 3052 (The Barrow Deeps), nog open sinds 2026-12-12.
+  - Modules/ForeverRaidGuideData.lua:35 — map = 2981 (Hyjal Summit), nog open sinds 2026-12-12.
