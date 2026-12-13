@@ -548,7 +548,7 @@ Antes da luta: Marca do Indomado (**Shift-X**; Dádiva do Indomado em grupo) e E
 - 20: Renascimento (**F3**, em combate). Depois Remover Maldição (**Shift-V**) no 24, Abolir Veneno (**Shift-C**) no 26.
 - 30: Rapidez da Natureza (**Shift-3**, um talento), Tranquilidade (**Q**). Antes disso: Recomposição Rápida (**Shift-F1**, um talento) no 25. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis.
 - 40: Crescimento Silvestre (**Shift-2**, um talento), Avivar (**F1**).
-- 50: Dádiva do Indomado (**Shift-X** em grupo): de um livro (Livro: Dádiva do Indomado; ele não é vinculado, então você também pode comprá-lo na Casa de leilões), não do treinador; ela precisa de Frutas do Bosque. Um Crescimento Silvestre mais forte.
+- 50: Dádiva do Indomado (**Shift-X** em grupo): de um livro (Livro: Dádiva do Indomado; ele não é vinculado, então você também pode comprá-lo na Casa de leilões); ela precisa de Frutas do Bosque. É a Marca do Indomado para todo o seu grupo.
 - 60: graus mais fortes de novo; nada novo para esta função.
 **Erros de iniciante:**
 - Curar numa forma. As curas só funcionam na sua forma normal.

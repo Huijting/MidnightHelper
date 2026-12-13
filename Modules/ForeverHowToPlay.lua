@@ -565,7 +565,7 @@ Before the fight: Mark of the Wild (**Shift-X**; Gift of the Wild in a group) an
 - 20: Rebirth (**F3**, in a fight). Then Remove Curse (**Shift-V**) at 24, Abolish Poison (**Shift-C**) at 26.
 - 30: Nature's Swiftness (**Shift-3**, a talent), Tranquility (**Q**). Before that: Swiftmend (**Shift-F1**, a talent) at 25. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
 - 40: Wild Growth (**Shift-2**, a talent), Innervate (**F1**).
-- 50: Gift of the Wild (**Shift-X** in a group): from a book (Book: Gift of the Wild; it is not bound, so you can also buy it on the Auction House), not from the trainer; it needs Wild Berries. A stronger Wild Growth.
+- 50: Gift of the Wild (**Shift-X** in a group): from a book (Book: Gift of the Wild; it is not bound, so you can also buy it on the Auction House); it needs Wild Berries. It is Mark of the Wild for your whole group.
 - 60: stronger ranks again; nothing new for this role.
 **Beginner mistakes:**
 - Healing in a form. Heals only work in your normal shape.

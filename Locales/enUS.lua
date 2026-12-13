@@ -6151,9 +6151,9 @@ ns._mhLocales.enUS = {
 	-- 13 Dec 2026 (Druid check A2 + B2): Rank 4 = 5188, trainer level 20; Rank 5 (5189) comes at 26 (GEMETEN, trainer data).
 	FMAC_C_DRUID_HEALTOUCH = "Healing Touch on the friend under your mouse, else your friendly target, else you; Ctrl = Rank 4 (from level 20; cheaper than your top rank from level 26).",
 	FMAC_C_DRUID_REJUV = "Rejuvenation on the friend under your mouse, else your friendly target, else you.",
-	FMAC_C_DRUID_WILDBUFFS = "Mark of the Wild on mouseover, else target, else you; Ctrl = Thorns (from level 6), Shift = Gift of the Wild (from a book at level 50; needs Wild Berries).",
+	FMAC_C_DRUID_WILDBUFFS = "Mark of the Wild on mouseover, else target, else you; Ctrl = Thorns (from level 6), Shift = Gift of the Wild (from a book at level 50; needs Wild Berries, or Wild Thornroot once you learn rank 2 from the level-60 book).",
 	FMAC_C_DRUID_TRAVEL = "Aquatic Form in water, Travel Form outdoors, Cat Form indoors. Press again in the same place to leave the form.",
-	FMAC_C_DRUID_INNERVATE = "Leaves Bear, Cat or Travel Form (Moonkin Form stays) and casts Innervate on the friend under your mouse, else your friendly target, else you.",
+	FMAC_C_DRUID_INNERVATE = "Leaves your form (Moonkin Form stays) and casts Innervate on the friend under your mouse, else your friendly target, else you.",
 	-- 17 Nov 2026: the ten macro ideas (ForeverMacros.lua). Ctrl everywhere.
 	FMAC_EAT_TITLE = "Eat and drink",
 	FMAC_EAT_DESC = "Eats your best food and drinks your best water at once, skipping what you are too low for. Mage: Ctrl + press makes water.",

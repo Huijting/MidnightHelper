@@ -549,7 +549,7 @@ Vor dem Kampf: Mal der Wildnis (**Shift-X**; Gabe der Wildnis in einer Gruppe) u
 - 20: Wiedergeburt (**F3**, im Kampf). Danach Fluch aufheben (**Shift-V**) mit 24, Vergiftung aufheben (**Shift-C**) mit 26.
 - 30: Schnelligkeit der Natur (**Shift-3**, ein Talent), Gelassenheit (**Q**). Davor: Rasche Heilung (**Shift-F1**, ein Talent) mit 25. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
 - 40: Wildwuchs (**Shift-2**, ein Talent), Anregen (**F1**).
-- 50: Gabe der Wildnis (**Shift-X** in einer Gruppe): aus einem Buch (Buch: Gabe der Wildnis; es ist nicht gebunden, also kannst du es auch im Auktionshaus kaufen), nicht vom Lehrer; sie braucht Wilde Beeren. Ein stärkerer Wildwuchs.
+- 50: Gabe der Wildnis (**Shift-X** in einer Gruppe): aus einem Buch (Buch: Gabe der Wildnis; es ist nicht gebunden, also kannst du es auch im Auktionshaus kaufen); sie braucht Wilde Beeren. Sie ist Mal der Wildnis für deine ganze Gruppe.
 - 60: wieder stärkere Ränge; nichts Neues für diese Rolle.
 **Anfängerfehler:**
 - Heilen in einer Gestalt. Heilungen wirken nur in deiner normalen Gestalt.

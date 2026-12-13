@@ -550,7 +550,7 @@ Antes del combate: Marca de lo Salvaje (**Shift-X**; Don de lo Salvaje en grupo)
 - 20: Renacer (**F3**, en combate). Luego Eliminar maldición (**Shift-V**) en el 24, Suprimir veneno (**Shift-C**) en el 26.
 - 30: Presteza de la Naturaleza (**Shift-3**, un talento), Tranquilidad (**Q**). Antes: Alivio presto (**Shift-F1**, un talento) en el 25. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
 - 40: Crecimiento salvaje (**Shift-2**, un talento), Estimular (**F1**).
-- 50: Don de lo Salvaje (**Shift-X** en grupo): de un libro (Libro: Don de lo Salvaje; no está ligado, así que también puedes comprarlo en la Casa de subastas), no de tu instructor; necesita Frutos silvestres. Un Crecimiento salvaje más fuerte.
+- 50: Don de lo Salvaje (**Shift-X** en grupo): de un libro (Libro: Don de lo Salvaje; no está ligado, así que también puedes comprarlo en la Casa de subastas); necesita Frutos silvestres. Es Marca de lo Salvaje para todo tu grupo.
 - 60: otra vez rangos más fuertes; nada nuevo para este rol.
 **Errores de principiante:**
 - Curar en una forma. Las curas solo funcionan en tu forma normal.

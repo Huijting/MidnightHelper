@@ -540,7 +540,7 @@ Vóór het gevecht: Mark of the Wild (**Shift-X**; Gift of the Wild in een groep
 - 20: Rebirth (**F3**, in een gevecht). Daarna Remove Curse (**Shift-V**) op 24, Abolish Poison (**Shift-C**) op 26.
 - 30: Nature's Swiftness (**Shift-3**, een talent), Tranquility (**Q**). Daarvoor: Swiftmend (**Shift-F1**, een talent) op 25. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
 - 40: Wild Growth (**Shift-2**, een talent), Innervate (**F1**).
-- 50: Gift of the Wild (**Shift-X** in een groep): uit een boek (Book: Gift of the Wild; het is niet gebonden, dus je kunt het ook op het Auction House kopen), niet van de trainer; hij heeft Wild Berries nodig. Een sterkere Wild Growth.
+- 50: Gift of the Wild (**Shift-X** in een groep): uit een boek (Book: Gift of the Wild; het is niet gebonden, dus je kunt het ook op het Auction House kopen); hij heeft Wild Berries nodig. Het is Mark of the Wild voor je hele groep.
 - 60: weer sterkere ranks; niets nieuws voor deze rol.
 **Beginnersfouten:**
 - Healen in een form. Heals werken alleen in je gewone vorm.

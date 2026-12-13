@@ -550,7 +550,7 @@ Avant le combat : Marque du fauve (**Shift-X** ; Don du fauve en groupe) et Epin
 - 20 : Renaissance (**F3**, en combat). Puis Délivrance de la malédiction (**Shift-V**) au 24, Abolir le poison (**Shift-C**) au 26.
 - 30 : Rapidité de la nature (**Shift-3**, un talent), Tranquillité (**Q**). Avant ça : Prompte guérison (**Shift-F1**, un talent) au 25. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.
 - 40 : Croissance sauvage (**Shift-2**, un talent), Innervation (**F1**).
-- 50 : Don du fauve (**Shift-X** en groupe) : via un livre (Livre : Don du fauve ; il n'est pas lié, donc tu peux aussi l'acheter à l'Hôtel des ventes), pas chez le maître de classe ; il lui faut des Baies sauvages. Une Croissance sauvage plus forte.
+- 50 : Don du fauve (**Shift-X** en groupe) : via un livre (Livre : Don du fauve ; il n'est pas lié, donc tu peux aussi l'acheter à l'Hôtel des ventes) ; il lui faut des Baies sauvages. C'est Marque du fauve pour tout ton groupe.
 - 60 : encore des rangs plus forts ; rien de nouveau pour ce rôle.
 **Erreurs de débutant :**
 - Soigner dans une forme. Les soins ne marchent que sous ta forme normale.

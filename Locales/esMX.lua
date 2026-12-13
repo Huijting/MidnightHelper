@@ -111,7 +111,7 @@ for k, v in pairs({
 	FMAC_S_SHAMAN_CHAINHEAL = "Sanación en cadena sobre el aliado bajo tu ratón; si no, tu objetivo aliado; si no, tú; salta a más aliados.",
 	FMAC_S_DRUID_SWIFTTOUCH = "Sale de la forma, Presteza de la Naturaleza y luego Toque de sanación instantáneo en ratón/objetivo/tú; Shift = Recrecimiento.",
 	-- 13 Dec 2026: names as ForeverHowToPlay_esMX.lua writes them (Don de lo Salvaje, not esES Regalo de lo salvaje).
-	FMAC_C_DRUID_WILDBUFFS = "Marca de lo Salvaje sobre el aliado bajo tu ratón; si no, tu objetivo; si no, tú; Ctrl = Espinas (desde el nivel 6), Shift = Don de lo Salvaje (de un libro en el nivel 50; necesita Frutos silvestres).",
+	FMAC_C_DRUID_WILDBUFFS = "Marca de lo Salvaje sobre el aliado bajo tu ratón; si no, tu objetivo; si no, tú; Ctrl = Espinas (desde el nivel 6), Shift = Don de lo Salvaje (de un libro en el nivel 50; necesita Frutos silvestres, o Raíz de espina salvaje una vez que aprendas el rango 2 del libro del nivel 60).",
 	FCQ_OBJ_SUNKEN = "en el calabozo Templo Sumergido (necesitas un grupo), derrota a Atal'alarion para conseguir la Vid pútrida",
 	-- 9 Nov 2026, Forever: spell 75 is "Disparo automático" on the esMX client (esES: "Tiro automático"), wago 70862.
 	FMAC_ATTACK_DESC_SHOT = "Sin enemigo como objetivo (o está muerto): elige el más cercano y empieza tu Disparo automático a distancia. Pulsar otra vez no lo detiene.",

@@ -35,7 +35,17 @@ FAQ_A16 (15dcb6d), zie punten 4 en 5 in "12 dec" hieronder.
    zonder het onbewezen "form's own skill"-stuk; ForeverWeapons-commentaar: hotfix "74 Spell Power" ≠ 74% DPS.
    KLOPT (niet veranderd): Teleport Moonglade, perk "5 levels sooner" (Talented), Bear-threat (+115% vs +30%), RFC 13,
    Dual Spec 40, kruiden in Travel Form, Agility-zin, FRACE_TAU_C_DRU (niet weerlegd). en/nl zelf; overige talen
-   mh-writer (van ons). ⏭️ Releasepoort-ronde nog doen. TESTLIJST "13 dec (Druid-controleronde)".
+   mh-writer (van ons); esMX.lua kreeg een eigen FMAC_C_DRUID_WILDBUFFS-regel (Don de lo Salvaje).
+   ✅ **Releasepoort** (`RELEASEPOORT_DRUID_ZINNEN_2026-12-13.md` + `RELEASEPOORT_DRUID_{A,B}{1,2}_2026-12-13.md`):
+   A1 0F/1T, B1 1F, A2 1F/4T (onvolledig, beurtgrens), B2 0F/1T. Gebouwd: WILDBUFFS + "or Wild Thornroot once you learn
+   rank 2 from the level-60 book" (B1 + derde check deel 1); INNERVATE "Leaves your form (Moonkin Form stays)" (dekt ook
+   Aquatic, B1); HowToPlay GotW "A stronger Wild Growth" → "It is Mark of the Wild for your whole group" (A2, zelf
+   nagelezen r.560/567) en "not from the trainer" weg (B2: niet te bewijzen; trainerdata = andere addon). Bevestigd
+   GEMETEN: staven 38/59 op 0,73-0,75× (B2), Blizzard Deep Dive 30 sep (news/24301515) voor "weapon counts in a form".
+   Twijfel gelaten: key E "a caster druid has none" (A1, AFGELEID; B1 KLOPT). TESTLIJST "13 dec (Druid-controleronde)".
+   Rob test straks vooral: Innervate in Moonkin Form (form bar in het spel niet gemeten).
+   Wild Thornroot 17026 GEMETEN per locale (mh-writer). ⏭️ Open (oud, niet gemeten): boeknaam esES "Libro: Obsequio de
+   las fieras" en ruRU "Книга: дар леса" in ForeverHowToPlay_{esES,ruRU} r.~555/552 → meet item 17682 per locale.
 
 🧱 **Upgrade-venster "te smal" = vals alarm van lint [28]** (Sparring 13-12 vroeg het te repareren). GEMETEN:
    PICKUP_WIN_HEAD/FOOT zijn 296 px (`WIN_W - 24`, PickupUpgrade.lua r.263), wrappen, en Layout/Remeasure laten het

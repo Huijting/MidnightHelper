@@ -5035,9 +5035,9 @@ ns._mhLocales.nlNL = {
 	FMAC_C_PRIEST_SWPAIN = "Shadow Word: Pain op de vijand onder je muis, anders je target, zonder van target te wisselen.",
 	FMAC_C_DRUID_HEALTOUCH = "Healing Touch op de vriend onder je muis, anders je vriendelijke target, anders jezelf; Ctrl = Rank 4 (vanaf level 20; goedkoper dan je hoogste rank vanaf level 26).",
 	FMAC_C_DRUID_REJUV = "Rejuvenation op de vriend onder je muis, anders je vriendelijke target, anders jezelf.",
-	FMAC_C_DRUID_WILDBUFFS = "Mark of the Wild op je muis, anders je target, anders jezelf; Ctrl = Thorns (vanaf level 6), Shift = Gift of the Wild (uit een boek op level 50; kost Wild Berries).",
+	FMAC_C_DRUID_WILDBUFFS = "Mark of the Wild op je muis, anders je target, anders jezelf; Ctrl = Thorns (vanaf level 6), Shift = Gift of the Wild (uit een boek op level 50; kost Wild Berries, of Wild Thornroot zodra je rank 2 leert uit het boek van level 60).",
 	FMAC_C_DRUID_TRAVEL = "Aquatic Form in het water, Travel Form buiten, Cat Form binnen. Druk op dezelfde plek nog eens om uit de form te gaan.",
-	FMAC_C_DRUID_INNERVATE = "Gaat uit Bear, Cat of Travel Form (Moonkin Form blijft) en doet Innervate op de vriend onder je muis, anders je vriendelijke target, anders jezelf.",
+	FMAC_C_DRUID_INNERVATE = "Gaat uit je form (Moonkin Form blijft) en doet Innervate op de vriend onder je muis, anders je vriendelijke target, anders jezelf.",
 	-- 17 nov 2026: de tien macro-ideeën (ForeverMacros.lua). Overal Ctrl.
 	FMAC_EAT_TITLE = "Eten en drinken",
 	FMAC_EAT_DESC = "Eet je beste eten en drinkt je beste water tegelijk, en slaat over waar je level te laag voor is. Mage: Ctrl + druk maakt water.",

@@ -22464,9 +22464,9 @@ if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 	FMAC_C_PRIEST_SWPAIN = "Schattenwort: Schmerz auf den Gegner unter deiner Maus, sonst auf dein Ziel, ohne dein Ziel zu wechseln.",
 	FMAC_C_DRUID_HEALTOUCH = "Heilende Berührung auf den Freund unter deiner Maus, sonst dein freundliches Ziel, sonst dich; Strg = Rang 4 (ab Stufe 20; ab Stufe 26 billiger als dein höchster Rang).",
 	FMAC_C_DRUID_REJUV = "Verjüngung auf den Freund unter deiner Maus, sonst dein freundliches Ziel, sonst dich.",
-	FMAC_C_DRUID_WILDBUFFS = "Mal der Wildnis auf den Freund unter deiner Maus, sonst dein Ziel, sonst dich; Strg = Dornen (ab Stufe 6), Shift = Gabe der Wildnis (aus einem Buch mit Stufe 50; braucht Wilde Beeren).",
+	FMAC_C_DRUID_WILDBUFFS = "Mal der Wildnis auf den Freund unter deiner Maus, sonst dein Ziel, sonst dich; Strg = Dornen (ab Stufe 6), Shift = Gabe der Wildnis (aus einem Buch mit Stufe 50; braucht Wilde Beeren, oder Wilder Dornwurz, sobald du Rang 2 aus dem Buch mit Stufe 60 lernst).",
 	FMAC_C_DRUID_TRAVEL = "Wassergestalt im Wasser, Reisegestalt im Freien, Katzengestalt drinnen. Nochmal an derselben Stelle drücken verlässt die Gestalt.",
-	FMAC_C_DRUID_INNERVATE = "Verlässt Bärengestalt, Katzengestalt oder Reisegestalt (Moonkingestalt bleibt) und wirkt Anregen auf den Freund unter deiner Maus, sonst dein freundliches Ziel, sonst dich.",
+	FMAC_C_DRUID_INNERVATE = "Verlässt deine Gestalt (Moonkingestalt bleibt) und wirkt Anregen auf den Freund unter deiner Maus, sonst dein freundliches Ziel, sonst dich.",
 	-- 17 Nov 2026: the ten macro ideas. Spell/item/class names measured: wago SpellName/ItemSparse/ChrClasses deDE, wowf 1.60.1.70938. "Mana-Edelstein" is a plain word, not a measured name.
 	FMAC_EAT_TITLE = "Essen und trinken",
 	FMAC_EAT_DESC = "Isst dein bestes Essen und trinkt dein bestes Wasser auf einmal und überspringt, wofür deine Stufe zu niedrig ist. Magier: Strg + drücken erschafft Wasser.",
@@ -22761,9 +22761,9 @@ if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 	FMAC_C_PRIEST_SWPAIN = "Mot de l'ombre : Douleur sur l'ennemi sous ta souris, sinon ta cible, sans changer de cible.",
 	FMAC_C_DRUID_HEALTOUCH = "Toucher guérisseur sur l'allié sous ta souris, sinon ta cible amie, sinon toi ; Ctrl = Rang 4 (dès le niveau 20 ; moins cher que ton rang le plus haut dès le niveau 26).",
 	FMAC_C_DRUID_REJUV = "Récupération sur l'allié sous ta souris, sinon ta cible amie, sinon toi.",
-	FMAC_C_DRUID_WILDBUFFS = "Marque du fauve sur l'allié sous ta souris, sinon ta cible, sinon toi ; Ctrl = Epines (dès le niveau 6), Shift = Don du fauve (via un livre au niveau 50 ; il faut des Baies sauvages).",
+	FMAC_C_DRUID_WILDBUFFS = "Marque du fauve sur l'allié sous ta souris, sinon ta cible, sinon toi ; Ctrl = Epines (dès le niveau 6), Shift = Don du fauve (via un livre au niveau 50 ; il faut des Baies sauvages, ou de la Ronceterre sauvage une fois le rang 2 appris via le livre du niveau 60).",
 	FMAC_C_DRUID_TRAVEL = "Forme aquatique dans l'eau, Forme de voyage en extérieur, Forme de félin en intérieur. Appuie encore au même endroit pour quitter la forme.",
-	FMAC_C_DRUID_INNERVATE = "Quitte la Forme d’ours, la Forme de félin ou la Forme de voyage (la Forme de sélénien reste) et lance Innervation sur l'allié sous ta souris, sinon ta cible amie, sinon toi.",
+	FMAC_C_DRUID_INNERVATE = "Quitte ta forme (la Forme de sélénien reste) et lance Innervation sur l'allié sous ta souris, sinon ta cible amie, sinon toi.",
 	-- 17 Nov 2026: the ten macro ideas. Spell/item/class names measured: wago SpellName/ItemSparse/ChrClasses frFR, wowf 1.60.1.70938. "gemme de mana" is a plain word, not a measured name.
 	FMAC_EAT_TITLE = "Manger et boire",
 	FMAC_EAT_DESC = "Mange ta meilleure nourriture et bois ta meilleure eau en même temps, en sautant ce qui demande un niveau plus élevé que le tien. Mage : Ctrl + appui crée de l'eau.",
@@ -23058,9 +23058,9 @@ if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 	FMAC_C_PRIEST_SWPAIN = "Palabra de las Sombras: Dolor sobre el enemigo bajo tu ratón; si no, tu objetivo, sin cambiar de objetivo.",
 	FMAC_C_DRUID_HEALTOUCH = "Toque curativo sobre el aliado bajo tu ratón; si no, tu objetivo aliado; si no, tú; Ctrl = Rango 4 (desde el nivel 20; más barato que tu rango más alto desde el nivel 26).",
 	FMAC_C_DRUID_REJUV = "Rejuvenecimiento sobre el aliado bajo tu ratón; si no, tu objetivo aliado; si no, tú.",
-	FMAC_C_DRUID_WILDBUFFS = "Marca de lo salvaje sobre el aliado bajo tu ratón; si no, tu objetivo; si no, tú; Ctrl = Espinas (desde el nivel 6), Shift = Regalo de lo salvaje (de un libro en el nivel 50; necesita Frutos silvestres).",
+	FMAC_C_DRUID_WILDBUFFS = "Marca de lo salvaje sobre el aliado bajo tu ratón; si no, tu objetivo; si no, tú; Ctrl = Espinas (desde el nivel 6), Shift = Regalo de lo salvaje (de un libro en el nivel 50; necesita Frutos silvestres, o Raíz de espina salvaje una vez que aprendas el rango 2 del libro del nivel 60).",
 	FMAC_C_DRUID_TRAVEL = "Forma acuática en el agua, Forma de viaje al aire libre, Forma felina en interiores. Pulsa otra vez en el mismo sitio para salir de la forma.",
-	FMAC_C_DRUID_INNERVATE = "Sale de Forma de oso, Forma felina o Forma de viaje (Forma de lechúcico lunar se mantiene) y lanza Enervar sobre el aliado bajo tu ratón; si no, tu objetivo aliado; si no, tú.",
+	FMAC_C_DRUID_INNERVATE = "Sale de tu forma (Forma de lechúcico lunar se mantiene) y lanza Enervar sobre el aliado bajo tu ratón; si no, tu objetivo aliado; si no, tú.",
 	-- 17 Nov 2026: the ten macro ideas. Spell/item/class names measured: wago SpellName/ItemSparse/ChrClasses esES, wowf 1.60.1.70938. "gema de maná" is a plain word, not a measured name.
 	FMAC_EAT_TITLE = "Comer y beber",
 	FMAC_EAT_DESC = "Come tu mejor comida y bebe tu mejor agua a la vez, saltándose lo que pide más nivel del que tienes. Mago: Ctrl + pulsar crea agua.",
@@ -23355,9 +23355,9 @@ if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 	FMAC_C_PRIEST_SWPAIN = "Palavra Sombria: Dor no inimigo sob o seu mouse; se não houver, no seu alvo, sem trocar de alvo.",
 	FMAC_C_DRUID_HEALTOUCH = "Toque de Cura no aliado sob o seu mouse; se não houver, no seu alvo aliado; se não, em você; Ctrl = Grau 4 (a partir do nível 20; mais barato que o seu grau mais alto a partir do nível 26).",
 	FMAC_C_DRUID_REJUV = "Rejuvenescer no aliado sob o seu mouse; se não houver, no seu alvo aliado; se não, em você.",
-	FMAC_C_DRUID_WILDBUFFS = "Marca do Indomado no aliado sob o seu mouse; se não houver, no seu alvo; se não, em você; Ctrl = Espinhos (a partir do nível 6), Shift = Dádiva do Indomado (de um livro no nível 50; precisa de Frutas do Bosque).",
+	FMAC_C_DRUID_WILDBUFFS = "Marca do Indomado no aliado sob o seu mouse; se não houver, no seu alvo; se não, em você; Ctrl = Espinhos (a partir do nível 6), Shift = Dádiva do Indomado (de um livro no nível 50; precisa de Frutas do Bosque, ou de Tuberspinho Selvagem quando você aprender o grau 2 com o livro do nível 60).",
 	FMAC_C_DRUID_TRAVEL = "Forma Aquática na água, Forma de Viagem ao ar livre, Forma de Felino em lugares fechados. Aperte de novo no mesmo lugar para sair da forma.",
-	FMAC_C_DRUID_INNERVATE = "Sai da Forma de Urso, da Forma de Felino ou da Forma de Viagem (a Forma de Luniscante fica) e usa Avivar no aliado sob o seu mouse; se não houver, no seu alvo aliado; se não, em você.",
+	FMAC_C_DRUID_INNERVATE = "Sai da sua forma (a Forma de Luniscante fica) e usa Avivar no aliado sob o seu mouse; se não houver, no seu alvo aliado; se não, em você.",
 	-- 17 Nov 2026: the ten macro ideas. Spell/item/class names measured: wago SpellName/ItemSparse/ChrClasses ptBR, wowf 1.60.1.70938.
 	-- Arcane Brilliance (23028) is "Inteligência Arcana" in ptBR, the same name as Arcane Intellect (1459): measured, so the group version is described. "gema de mana" is a plain word.
 	FMAC_EAT_TITLE = "Comer e beber",
