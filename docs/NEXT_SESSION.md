@@ -31,7 +31,11 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
       Stats r.90/187/215, ForeverDirection r.271, ForeverTalentNext r.223, ForeverWeapons "Which weapon?" r.~290-310),
       derde check, bouwen in alle talen, releasepoort. 2. **Priest** (Power Infusion pas NA de tuning van 16 dec).
    3. Aspect-knop 1c: Robs "changed by"-regel uit `/mh buffs` afwachten (zie 1c hieronder).
-   4. **Pull-lampje: tekst kloppend maken** (Sparring 12-12, na Robs test: *"het werkt"*, kaartje gezien). NEWC_PULL_BODY
+   4. ✅ AF (Bouwchat 13-12): FPULL_SW "above your target", NEWC_PULL_BODY "above the monster you target",
+      FPULL_SW_DESC "on top of its nameplate (no nameplate showing: above your target frame)" — GEMETEN in ForeverPull.lua
+      r.289-309. en/nl zelf; de/fr/es/esMX/pt/ru door mh-writer (van ons), nameplate-woord uit FPULL_R_NOPLATES van elk
+      pack overgenomen (AFGELEID, niet in de client gemeten); it valt terug op Engels. TESTLIJST "13 dec (pull-lampje tekst)".
+      Oud: **Pull-lampje: tekst kloppend maken** (Sparring 12-12, na Robs test: *"het werkt"*, kaartje gezien). NEWC_PULL_BODY
       en FPULL_SW_DESC zeggen "next to your target frame", maar het lampje staat bovenop de nameplate van je target en
       alleen zonder nameplate bij het target frame (ForeverPull.lua kop + b4bd4ca). Voorstel: "a small light above your
       target (on its nameplate)". Alle talen (NEWC_PULL_BODY/FPULL_SW_DESC: enUS, nlNL, ForeverClassQuests_* incl. esMX).

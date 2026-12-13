@@ -35,6 +35,13 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 13 dec (pull-lampje tekst) — FOREVER (`/reload` is genoeg)
+
+Alleen tekst. Het lampje staat boven je target, de tekst zei "naast je target frame".
+- [ ] Settings → Quiet helpers: de schakelaar heet "Pull light above your target". Muis erop: de uitleg zegt "on top of
+      its nameplate (no nameplate showing: above your target frame)".
+- [ ] Als de New choices-kaart "pull light" nog komt: daar staat "a small light above the monster you target".
+
 ## 12 dec (laat: pull-lampje standaard uit) — FOREVER (`/reload` is genoeg)
 
 Rob: *"Kan je dat standaard uitzetten als mensen dat krijgen, en dat we gewoon een melding gaan maken van: 'Hey, dit is

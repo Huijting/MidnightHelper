@@ -7366,10 +7366,11 @@ ns._mhLocales.enUS = {
 	FPULL_OFF = "pull light off.",
 	FPULL_SHOWN = "pull light shown for 20 seconds, on your current target.",
 	FPULL_TEST_NONE = "no pull light now. Target a living monster you can attack, out of a fight, and try again.",
-	FPULL_SW = "Pull light next to your target",
+	-- 13 Dec 2026: "above", not "next to": ForeverPull.lua puts the light on top of the target's nameplate, else above TargetFrame.
+	FPULL_SW = "Pull light above your target",
 	-- 12 Dec 2026: the New choices card (NewChoices.lua "pulllight"); the light is off by default.
-	NEWC_PULL_BODY = "New: before a pull, a small light next to your target frame says whether the monster is easy (green), careful (orange) or risky (red). Off unless you turn it on.",
-	FPULL_SW_DESC = "Out of a fight, when you target a monster: a small light next to your target frame. Green = easy, orange = careful, red = risky. Hover it to see why: the level, elite or rare, other enemies close to you, your health and mana. Stays away when Scoutkin's own pull check is on.",
+	NEWC_PULL_BODY = "New: before a pull, a small light above the monster you target says whether it is easy (green), careful (orange) or risky (red). Off unless you turn it on.",
+	FPULL_SW_DESC = "Out of a fight, when you target a monster: a small light on top of its nameplate (no nameplate showing: above your target frame). Green = easy, orange = careful, red = risky. Hover it to see why: the level, elite or rare, other enemies close to you, your health and mana. Stays away when Scoutkin's own pull check is on.",
 	-- "I have 30 minutes" (ForeverTime.lua, 11 Dec 2026, Rob via Sparring: "1, 2 en 7.").
 	FTIME_TOOL_NAME = "I have some time",
 	FTIME_TOOL_DESC = "Pick 20, 30, 45 or 60 minutes. MH picks quests from your log that fit, in a sensible order, and ends at the nearest inn.",

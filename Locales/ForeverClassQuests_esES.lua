@@ -1835,10 +1835,10 @@ for k, v in pairs({
 	FPULL_OFF = "luz de pull desactivada.",
 	FPULL_SHOWN = "luz de pull mostrada durante 20 segundos, con tu objetivo actual.",
 	FPULL_TEST_NONE = "ahora no hay luz de pull. Pon como objetivo un monstruo vivo que puedas atacar, fuera de combate, y vuelve a intentarlo.",
-	FPULL_SW = "Luz de pull junto a tu objetivo",
+	FPULL_SW = "Luz de pull sobre tu objetivo",
 	-- 12 Dec 2026: our own translation.
-	NEWC_PULL_BODY = "Nuevo: antes de un pull, una luz pequeña junto a tu marco de objetivo indica si el monstruo es fácil (verde), de cuidado (naranja) o arriesgado (rojo). Desactivada hasta que la actives.",
-	FPULL_SW_DESC = "Fuera de combate, cuando tu objetivo es un monstruo: una luz pequeña junto a tu marco de objetivo. Verde = fácil, naranja = cuidado, rojo = arriesgado. Pasa el ratón por encima para ver por qué: el nivel, élite o poco común, otros enemigos cerca de ti, tu salud y tu maná. No aparece si la propia comprobación de pull de Scoutkin está activada.",
+	NEWC_PULL_BODY = "Nuevo: antes de un pull, una luz pequeña sobre el monstruo que tienes como objetivo indica si es fácil (verde), de cuidado (naranja) o arriesgado (rojo). Desactivada hasta que la actives.",
+	FPULL_SW_DESC = "Fuera de combate, cuando tu objetivo es un monstruo: una luz pequeña encima de su placa de nombre (si no se ve ninguna placa de nombre: sobre tu marco de objetivo). Verde = fácil, naranja = cuidado, rojo = arriesgado. Pasa el ratón por encima para ver por qué: el nivel, élite o poco común, otros enemigos cerca de ti, tu salud y tu maná. No aparece si la propia comprobación de pull de Scoutkin está activada.",
 	-- "I have 30 minutes", 11 Dec 2026 (our own translation).
 	FTIME_TOOL_NAME = "Tengo un rato",
 	FTIME_TOOL_DESC = "Elige 20, 30, 45 o 60 minutos. MH elige misiones de tu registro que quepan, en un orden lógico, y termina en la posada más cercana.",

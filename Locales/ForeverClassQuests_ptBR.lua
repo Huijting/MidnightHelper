@@ -1789,10 +1789,10 @@ for k, v in pairs({
 	FPULL_OFF = "luz de puxada desligada.",
 	FPULL_SHOWN = "luz de puxada mostrada por 20 segundos, no seu alvo atual.",
 	FPULL_TEST_NONE = "nenhuma luz de puxada agora. Escolha como alvo um monstro vivo que você possa atacar, fora de combate, e tente de novo.",
-	FPULL_SW = "Luz de puxada ao lado do seu alvo",
+	FPULL_SW = "Luz de puxada acima do seu alvo",
 	-- 12 Dec 2026: our own translation.
-	NEWC_PULL_BODY = "Novo: antes de uma puxada, uma luz pequena ao lado do seu quadro de alvo mostra se o monstro é fácil (verde), pede cuidado (laranja) ou é arriscado (vermelho). Desligada até você ligar.",
-	FPULL_SW_DESC = "Fora de combate, quando seu alvo é um monstro: uma luz pequena ao lado do seu quadro de alvo. Verde = fácil, laranja = cuidado, vermelho = arriscado. Passe o mouse sobre ela para ver o porquê: o nível, elite ou raro, outros inimigos perto de você, sua vida e sua mana. Fica escondida quando a verificação de puxada do próprio Scoutkin está ligada.",
+	NEWC_PULL_BODY = "Novo: antes de uma puxada, uma luz pequena acima do monstro que é seu alvo mostra se ele é fácil (verde), pede cuidado (laranja) ou é arriscado (vermelho). Desligada até você ligar.",
+	FPULL_SW_DESC = "Fora de combate, quando seu alvo é um monstro: uma luz pequena em cima da placa de identificação dele (sem placa de identificação visível: acima do seu quadro de alvo). Verde = fácil, laranja = cuidado, vermelho = arriscado. Passe o mouse sobre ela para ver o porquê: o nível, elite ou raro, outros inimigos perto de você, sua vida e sua mana. Fica escondida quando a verificação de puxada do próprio Scoutkin está ligada.",
 	-- "I have 30 minutes", 11 Dec 2026 (our own translation).
 	FTIME_TOOL_NAME = "Tenho um tempinho",
 	FTIME_TOOL_DESC = "Escolha 20, 30, 45 ou 60 minutos. O MH escolhe missões do seu registro que cabem nesse tempo, numa ordem lógica, e termina na estalagem mais próxima.",
