@@ -19,7 +19,25 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 Volgorde (Sparring 13-12; Rob: *"Begin eraan, maar met de Druid en daarna hadden we, geloof ik, de Priest nog even
 over."*): Druid afmaken → Priest zonder Power Infusion. Geen release. Af vandaag: pull-lampje-tekst (0535010) en
-FAQ_A16 (15dcb6d), zie punten 4 en 5 in "12 dec" hieronder.
+FAQ_A16 (15dcb6d), zie punten 4 en 5 in "12 dec" hieronder. Druid AF incl. releasepoort (1c07019, 2c382a8); Priest
+gebouwd in alle talen (5a4a522, 02762a7).
+
+⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 13-12 (2))** — volgorde:
+   1. **Priest-releasepoort**: maak `docs/forever/RELEASEPOORT_PRIEST_ZINNEN_2026-12-13.md` (alle nieuwe/veranderde
+      Priest-zinnen uit 5a4a522 + 02762a7: VE 25 ×2, Eureka, FWADV_PRI_5 id, Renew, Inner Focus, Prayer of Spirit ×3,
+      SW: Death ×2, Shadowform-verlaten ×3, FRACE_PRI_OWN, Prayer of Healing, TalentNext-note), dan 2 delen × A
+      (mh-research-a) / B (mh-research), max ~4 helpers tegelijk (probe_job.txt botst). Zie het Druid-voorbeeld.
+   2. Sparring-keuze Shadow-volgorde verwerken (zie PRIEST-blok hieronder).
+   3. **Rechtsklik → "zet dit uit"** op meldingen en kaarten (Sparring 13-12, Rob letterlijk: *"Uitzetten vanaf de
+      melding zelf: uitzetten kan al via Settings, de zoekbalk en de FAQ, maar niet vanaf een melding of kaart op je
+      scherm. Het voorstel is daarom rechtsklik → "zet dit uit". Bron: CurseForge-reactie, 11 dec. Is een goed idee om
+      te bouwen"*). Ruwe lijst (34 items, veel "?"): `docs/RECHTSKLIK_UITZETTEN_LIJST_2026-12-13.md`; bestaand idee
+      IDEEEN.md r.~3286-3307; voorbeeld RoomLauncher.lua ShowCardMenu (MenuUtil.CreateContextMenu, r.~408/548).
+      Sparring's aanpak: eerst kijken wat er is; ÉÉN lijst van álle meldingen met de instelling die ze uitzet (geen
+      instelling = in de lijst, niet overslaan); na uitzetten een korte regel ter plekke (wat staat uit + hoe terug via
+      Settings → …), niet alleen chat; let op secure frames (TravelRoute, DelveItemsPopup) en combat; IDEEEN (vaste vorm,
+      Ja), TESTLIJST, Notion. Echte keuze (bv. wel/geen "weet je het zeker?") kort naar Sparring met advies.
+   4. Daarna: Priest Power Infusion pas NA de tuning van 16 dec (EU), eerst DB2 meten.
 
 🧱 **DRUID-CONTROLERONDE GEBOUWD** (klus 6). Geen release. Niet in het spel getest. Rapporten `docs/forever/
    DRUID_CONTROLERONDE_{A,B}{1,2}_2026-12-12.md`, `…_{A,B}3_2026-12-13.md`, `DRUID_DERDE_CHECK_DEEL{1,2}_2026-12-13.md`.
