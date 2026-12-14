@@ -50,7 +50,407 @@ Split again on this run: 638 lines moved here from the live file (it had 1827).
 
 Split again on this run: 442 lines moved here from the live file (it had 1580).
 
+Split again on this run: 398 lines moved here from the live file (it had 1553).
+
 ---
+
+## ▶▶▶ 11 dec (Bouwchat 11-12) — de stand
+
+🌙 **AVONDRONDE BOUWCHAT 11-12 (5)** (Sparring 11-12, Rob test live in Forever). Vijf klussen, volgorde 1-5:
+   1 pull-lampje op het monster, 2 dungeonquests in "Vast bij een quest?", 3 low-XP-maat bovenaan, 4 zoekbalk vindt
+   bazen, 5 richting uit talenten. Per klus commit + push + seintje Sparring. Geen release.
+   ✅ **1 pull-lampje op de nameplate.** Rob: *"die hangt midden in mijn scherm, terwijl ik hem eigenlijk dan liever
+   bovenop mijn target heb."* `ForeverPull.lua` Place(): 1) `C_NamePlate.GetNamePlateForUnit("target")` zichtbaar →
+   BOTTOM op plate TOP; 2) TargetFrame zichtbaar; 3) midden. Reden (ook "nameplates uit") in `/mh pull` "place:".
+   NAME_PLATE_UNIT_REMOVED kijkt een frame later opnieuw. AFGELEID, niet gemeten: GetNamePlateForUnit in Forever.
+   /reload genoeg. TESTLIJST "11 dec (pull-lampje op het monster)".
+   ✅ **2 dungeonquests in "Vast bij een quest?".** Rob: *"Slaying the Beast en de Power of Destroy. Dat zijn toevallig
+   Dungeon Quest."* Nieuw `ns.ForeverDungeonForQuest(q)` (ForeverDungeonQuests.lua): q → dungeonrij uit
+   ns.ForeverDungeonList() via ns.FOREVER_DUNGEON_QUESTS (GEMETEN: 5725 en 5761 staan onder RFC). ForeverStuck Place():
+   QuestieDB → teken van het spel → NIEUW ingang van de dungeon (src "dungeon"; Weg = d.go() van het dungeonvenster).
+   Wel een plek maar dungeonquest (niet klaar) → tweede regel "Dungeonquest: …". Nieuwe key FSTUCK_DUNGEON_FMT, 7 talen
+   van mij (woorden uit FDQ_TITLE_FMT van elk pack). /reload genoeg. NIET in het spel gezien.
+   ✅ **3 low-XP-maat bovenaan.** Rob: *"Geen idee waar het op gebaseerd is."* ForeverStuck Fill(): head + grijze regel
+   FSTUCK_NORM_FMT (mediaan van ALLE quests binnen ±2 levels, dus incl. de quest zelf; het label per quest blijft
+   "de andere" — kan bij 3-4 quests een fractie verschillen, bewust) of FSTUCK_NORM_NONE_FMT (te weinig). Geen XP in
+   het hele log (bv. level 60) = geen regel. Scroll begint op -96 i.p.v. -70. 7 talen van mij (XP-woord per pack).
+   ✅ Rob testte 1-3 (via Sparring): *"werkt keurig"*.
+   ✅ **4 zoekbalk vindt bazen.** Rob: *"ik vind dat we ook de bosses en dat soort dingen allemaal moeten kunnen vinden
+   in de zoekbalk."* ForeverDungeonGuide.lua: NIEUW `ns.ForeverGuideBosses()`, `ns.ForeverGuidePlaces()`,
+   `ns.ForeverGuideLoot()` (alles uit ns.FOREVER_DGUIDE, dus dungeons + raids; GEMETEN 266 + 21 npc-regels in de data);
+   `ns.ShowForeverDungeonGuide(map, boss)` = tweede parameter markeert hem blauw (">") en scrolt erheen (1 s lang door
+   de late refills heen); andere dungeon kiezen = markering weg. ForeverOverview SearchRows: per gidsplek een rij (raids
+   stonden er nog NIET in; dungeons wel, via het dungeonvenster), per baas (naamplaatnaam + Engelse naam als zoekwoord),
+   per gids-item (clientnaam; nog niet geladen = deze keer niet, wordt aangevraagd). Hele soort GEMETEN in de gids-tekst:
+   dungeon/raid, baas, items, info-regels en tips; info/tips zijn zinnen, geen namen → bewust niet in de index.
+   Wat de zoekbalk nog niet vindt (andere vensters): dungeonquest-titels (dungeonquest-venster). Niet gebouwd.
+   ✅ **5 richting uit je talenten.** Rob: *"als een speler van tank naar DPS wisselt, moet hij steeds teruggebruiken.
+   Ja, doe dat inderdaad, maar dat we het kunnen zien aan de talenten."* ForeverDirection.lua `ns.GetForeverDirection()`
+   geeft nu band, naam, how ("own"/"talents"). Regel: eigen keuze telt als ns.db.foreverDirectionAt[GUID] (NIEUW: de
+   talent-gok op het moment van kiezen) == de huidige gok, of als de talenten niets zeggen; anders de gok
+   (ns.ForeverSpecBand, memo 2 s). Oude keuzes zonder "at" tellen alleen bij geen/gelijke punten (bewust: Robs wens).
+   Events PLAYER_TALENT_UPDATE/ACTIVE_TALENT_GROUP_CHANGED/CHARACTER_POINTS_CHANGED/TRAIT_CONFIG_UPDATED → 1 s later
+   opnieuw; anders dan vorige band → ForeverDirectionChanged + chat FDIR_FROM_TALENTS_CHAT_FMT (niet bij login).
+   Vraag-kaartje: geen kaartje meer als je talenten al iets zeggen. Nieuwe keys FDIR_FROM_TALENTS_FMT/_CHAT_FMT,
+   en/nl/ru + de/fr/es/pt (Translations2026, woorden voie/camino/caminho van het pack), van mij. AFGELEID, niet gemeten:
+   welke van die 4 events Forever vuurt bij een spec-wissel (pcall-registratie; de memo + PLAYER_ENTERING_WORLD dekken
+   het als er geen vuurt, dan pas bij volgende vraag). /reload genoeg.
+   🅿️ **Nieuwe wens Rob (via Sparring, 11 dec avond), NIET gebouwd:** het lijstje van `/mh time` ("I have 30 minutes")
+   moet zichzelf afvinken terwijl het open staat. Notion "Geparkeerd". IDEEEN "lijstje van /mh time vinkt zichzelf af".
+   🛑 **Bouwchat 11-12 (5) stopt hierna** op verzoek van Sparring (Rob slaapt). Alle 5 klussen gebouwd en gepusht.
+
+⏱️ **KLUS 2 "IK HEB 30 MINUTEN" GEBOUWD (Bouwchat 11-12 (4)).** Nieuw `Modules/ForeverTime.lua` (alleen Camelot.toc
+   → HERSTART). Venster op aanvraag: overzicht → Tools "I have some time" (FTIME_TOOL_NAME) of `/mh time [N]`
+   (Core: Forever-route vóór de retail-TimePlan; TimePlan.lua staat niet in de Forever-toc), knoppen 20/30/45/60.
+   Plekken: `ns.ForeverQuestieQuestSpot(q, want)` — NIEUWE optionele 2e parameter "target"/"turnin" (zonder = oud gedrag,
+   ForeverStuck ongewijzigd); geen QuestieDB = quest-markering van het spel op je kaart (alleen doel). Reistijd: vanaf
+   jou `ns.ForeverTravelMinutes` (planner, boten/vluchten); tussen latere stops `ns.ForeverWalkMinutes` (NIEUW in
+   ForeverTravel.lua: WalkCost × WalkFactor, nil = ander land). Werk per doel 1 + 0,5 per ding, max 8; zonder getallen 3;
+   geen doelen 5; inleveren 1 (eigen schatting, AFGELEID). Volgorde: telkens de snelste volgende stop die nog ruimte
+   laat om alles wat je begon in te leveren + de inn te halen (rest nearest-first geschat); inleveren altijd na het doel.
+   Inn = dichtstbijzijnde vanaf de laatste stop (ForeverVendorFindRows("inn") + foreverRestSpots); geen stap = geen inn.
+   Rested XP alleen van nu (GetXPExhaustion). Memo per plan + plan max 1× per 2 s per keuze. `/mh time check [N]`.
+   Offline proef (scratch timetest): 24/24, incl. 300 willekeurige questlogs (nooit over tijd, inleveren na doel,
+   begonnen = ingeleverd, geen dubbele) en snelheid (25 quests + 120 inns: ~3100 loopberekeningen, nep-tijd).
+   NIET gemeten: echte C_Map-snelheid in Forever, hoe goed de minuten kloppen. TESTLIJST "11 dec ("Ik heb 30 minuten")".
+   Teksten en + nl van mij; de/fr/es/pt/ru door mh-writer. **Beide avondklussen (1 en 2) zijn hiermee gebouwd.**
+   Nawerk op verzoek van Sparring 11-12: (1) `/mh time <getal>` gaat naar de dichtstbijzijnde van 20/30/45/60 (ruRU-
+   meervoud "минут" klopt alleen voor die vier); proef 26/26. (2) esMX GEMETEN in de lokale Forever-cache
+   GlobalStrings.esMX 1.60.1.71309 (wago gaf een time-out voor 71346): de client zegt "Descansado" (TUTORIAL_TITLE26),
+   "descansado", "posada", "Desconéctate"; "PE de descanso" komt niet voor (positieve controle: "descans" gaf 30
+   treffers). Gelijk aan esES → geen esMX-regel nodig. Open, niet gemeten: frFR "boss hors instance" vs "Boss mondial"
+   en ptBR "chefe mundial" vs "Chefe de mundo" in FPULL_R_BOSS (mh-writer koos, niet tegen de client gelegd).
+   🔧 **Twee fixes 's avonds (Sparring 11-12, Rob testte in Forever):** (1) `/mh time` in Forever gaf "alleen in
+   Midnight": "time" staat in MIDNIGHT_ONLY (CommandList.lua) en dat blok gaat vóór Core's Forever-route. Nu
+   FOREVER_VERSION = { time = "ForeverTimeSlash" }: in Forever niet geblokt als die handler bestaat; Midnight ongewijzigd.
+   Hele soort GEMETEN (scratch midonly.py, positieve controle "time" gevonden): van de 63 woorden had alleen "time" een
+   Forever-handler; codex/news/folio waren ruis (nagelezen in Core.lua); threat/pull/stuck/welcome/gather/direction staan
+   niet in de lijst. (2) Bazengids "Tip: Aanname:" → één label FDG_TIP_ASSUME "Tip (aanname):" in GUESS_COLOR, 7 talen
+   (uit de eigen FDG_TIP + FDG_ASSUME-woorden van elk pack); Rob via Sparring, letterlijk: *"Ja, doe maar."*
+   TipLine() in ForeverDungeonGuide.lua, beide tip-plekken. /reload genoeg.
+   🛑 **Bouwchat 11-12 (4) stopte hierna op verzoek van Sparring (geen opvolger nodig vandaag).**
+
+🚦 **KLUS 1 PULL-STOPLICHT GEBOUWD (Bouwchat 11-12 (4)).** Nieuw `Modules/ForeverPull.lua` (alleen Camelot.toc →
+   HERSTART). Lampje (ronde stip, TempPortraitAlphaMask zoals ForeverGatherSpots) + woord Easy/Careful/Risky, parent
+   UIParent, geankerd boven TargetFrame; TargetFrame verborgen → vaste plek boven het midden. Alleen buiten gevecht,
+   levend monster, aanvalbaar, geen speler, niet tapped door anderen. Regels (eigen drempels): level +1/+2 oranje,
+   +3/?? rood; worldboss rood; elite rood alleen / oranje in groep; rare oranje; vijanden via C_NamePlate +
+   UnitReaction ≤3 + CheckInteractDistance(u,4) (~28 yd), niet target/dood/speler: 1 oranje, 2+ rood; nameplates uit
+   (cvar nameplateShowEnemies) = tooltip zegt het, telt niet mee; health <60 oranje / <35 rood; mana (powertype 0) <25
+   oranje. Kleur = slechtste reden; tooltip = één regel per reden. Secret level/kind = geen lampje + reden.
+   Opzij: Scoutkin geladen → `Pfadfinder.ModulAn("pull_check")` (Scoutkin's publieke schakelaar; alleen aangeroepen, geen
+   code overgenomen); aan of onleesbaar = MH zwijgt. Rob HEEFT Scoutkin → zijn test via `/mh pull test` (20 s, slaat
+   alleen schakelaar + Scoutkin over, zelfde Update). Stille helpers FPULL_SW (ns.db.foreverPull, standaard aan),
+   `/mh pull` = beslissing + reden + plek + redenen. Teksten en + nl van mij; de/fr/es/pt/ru door mh-writer.
+   Offline proef (scratch pulltest, nep-client): 48/48 goed. AFGELEID, niet gemeten in Forever: nameplate-tokens,
+   CheckInteractDistance op vijanden, TargetFrame-plek. TESTLIJST "11 dec (pull-stoplicht)", IDEEEN, OPZIJ_GAAN deel A,
+   SITE_SEIN. Volgende: klus 2 "Ik heb 30 minuten" (let op: `/mh time` bestaat al in retail, Core.lua:1496 ShowTimePlan).
+
+🆕 **AVONDKLUSSEN 11 DEC (Bouwchat 11-12 (3)).** Rob via Sparring 11-12, letterlijk: *"1, 2 en 7."* (Sparrings
+   ideeënlijst). Volgorde 7 → 1 → 2. Alles Forever, geen release; per klus TESTLIJST + IDEEEN + Notion-kaartje.
+   ✅ **7 "weinig XP"-label GEBOUWD** (`ForeverStuck.lua`): oranje FSTUCK_LOW_XP achter "+X XP" als xp < ¼ van de
+   "gewone quest op jouw level". **Maat (vastgelegd):** de MEDIAAN van GetQuestLogRewardXP van de ANDERE quests in je log
+   met questlevel (C_QuestLog.GetInfo .level) binnen ±2 van UnitLevel, alleen bij ≥3 zulke quests; anders geen label.
+   Waarom zo: alleen clientdata (geen vaste XP-tabel in de client gevonden of gezocht; QuestieDB's xpDB is andermans
+   data); mediaan zodat één elite-quest de rest niet "laag" maakt; "andere" zodat de quest zichzelf niet meetelt.
+   Niet op 60 (QuestXP geeft daar al nil). `/mh stuck check` print per quest de maat en LOW/not low/te weinig.
+   Teksten 7 talen van ons ("wenig EP", "peu d'XP", "poca XP", "pouca EXP", "мало опыта"; XP-woord volgt FSTUCK_XP_FMT
+   van hetzelfde pack). Offline proef (scratch lowxptest, nep-client, 12 controles incl. "rijen echt getekend"): goed.
+   NIET in het spel gezien. TESTLIJST "11 dec (weinig XP-label)". Commit 19bcdf4. Notion-kaartje "Wacht op jou".
+   📋 **VOOR DE OPVOLGER — ✅ AF: klus 1 en 2 gebouwd door Bouwchat 11-12 (4), zie bovenaan (f23bd7d, f71f82d).**
+   (oorspronkelijk: nog te bouwen; Bouwchat 11-12 (3) wisselde hier, ~200k context):
+   **1. PULL-STOPLICHT (Forever).** Klein lampje groen/oranje/rood bij je target frame, alleen bij een vijandig target
+   (buiten instances mag ook). Groen = kun je aan; oranje = pas op, 1 erbij; rood = elite of 2+ erbij. Eigen regels uit
+   de client: levelverschil (UnitLevel), UnitClassification (elite/rare/worldboss), vijandige mobs dichtbij die meedoen
+   (nameplates in bereik, UnitAffectingCombat / gericht op jou), je eigen health/mana. Tooltip = het WAAROM, één zin per
+   reden. Secret values: niets breekt, dan geen lampje. Standaard AAN, uit te zetten bij Stille helpers; `/mh pull` =
+   beslissing + reden; `/mh pull test` = via dezelfde deur (regel uit CLAUDE.md: geen testMode-tak die het spel
+   overslaat). Gaat opzij als een andere addon dit al doet (Scoutkin PullCheck: GPL, alleen het idee; voeg het toe aan
+   `docs/OPZIJ_GAAN_2026-12-11.md`). Nieuw bestand = alleen in `MidnightHelper_Camelot.toc` → HERSTART in TESTLIJST.
+   Voorbeelden van de vorm in MH: `ForeverThreat.lua` (Forever-only module met schakelaar, `/mh threat show`, andere
+   meter = opzij), Stille helpers-schakelaar FTHREAT_SW. Nameplate-dingen zijn in Forever NIET gemeten: zeg AFGELEID.
+   **2. "IK HEB 30 MINUTEN" (Forever).** Op te vragen (Tools-lijst van het overzicht / `/mh time 30`; keuze 20/30/45/60).
+   MH kiest uit je questlog wat in die tijd past: afstand via `ns.ForeverQuestieQuestSpot` (ForeverQuestieDB.lua) +
+   loop-/vliegtijd zoals de bestaande reisplanner (TravelRoute, `Modules/Travel/`) rekent; inleveren telt mee; logische
+   volgorde; eindigt bij de dichtstbijzijnde inn (rested XP; toon rested van morgen alleen als de client dat geeft,
+   GetXPExhaustion). Eerlijk "ongeveer". Pijl naar stap 1 met de bestaande Go-knop (zoals ForeverStuck GoTo). Geen
+   pop-up, niets vanzelf openen.
+   Per klus: commit + push, TESTLIJST + IDEEEN + Notion-kaartje (data source
+   `collection://4283ebab-867e-8114-b25b-000b8e9b3976`, Kolom "Wacht op jou", Soort "Test voor Rob", Wie "Bouwchat").
+   Geen release. Meld Sparring 11-12 per klus wat Rob test.
+
+🛠️ **MIDDAGPLAN BOUWCHAT 11-12 (3) (Sparring 11-12).** Rob, letterlijk via Sparring: *"Ga door"*. Alleen werk dat Rob
+   NIET in het spel hoeft te zien (hij heeft vanavond al 7 tests). Geen release, geen tag. Volgorde: 1 QuestieDB contract 6,
+   2 lint C10 (Forever-rolteksten), 3 nachtcontrole C2 blinde vlek, 4 lint [34] toc-volgorde (alleen verslag).
+   ✅ **Klus 1 QuestieDB contract 6 AF.** `ForeverQuestieDB.lua` `Lib()`: eerst `GetLibQuestieDB(4, "MidnightHelper")`
+   (naam = eerste waarde van `...`), alleen als die functie ontbreekt de oude global `LibQuestieDB` + RequireContract.
+   Contract blijft 4 (waar MH op gemeten is; QuestieDB 1.1.13 accepteert 1-6). Geen onWarning-handler (bewust: QuestieDB's
+   eigen update-meldingen moeten de speler blijven bereiken). `/mh questiedb` en `/mh questiedb why` zeggen nu "via
+   GetLibQuestieDB" of "via LibQuestieDB global". GEMETEN in QuestieDB 1.1.13 (`src/api.lua`, `src/deprecation.lua`,
+   `deprecations.lua` leeg): beide wegen doen dezelfde contractcheck en geven dezelfde tabel → zelfde gedrag.
+   Offline proef (scratch qdbtest, laadt QuestieDB's ECHTE config/deprecations/deprecation/api.lua, alleen de entiteiten
+   nep): 17/17 goed: zelfde tabel; leest met de global weggehaald; toekomstige QuestieDB met `deprecateLibQuestieDBGlobal`
+   = MH krijgt geen waarschuwing (controle: de global lezen vanaf MH's stack geeft er wél één); oude QuestieDB → terugval
+   met contract 4; geweigerd contract → QuestieDB's reden in `why`; fout/afwezig/combat → niets gelezen, met reden.
+   NIET bewezen: de echte client (debugstack-naam, laadvolgorde QuestieDB vóór MH bij het eerste lezen; MH leest pas na
+   login, AFGELEID uit de code). Rob hoeft niets te testen; bij zijn volgende `/mh questiedb` hoort "via GetLibQuestieDB".
+   ✅ **Klus 4 lint [34] toc-volgorde: VERSLAG, niets veranderd.** De 8 (PetTauntProbe, MissingBuff, Openables,
+   PickupUpgrade, CameraZoom, ThanksBuff, Calm, LevelUpFireworks) staan in `MidnightHelper_Camelot.toc` in een andere
+   volgorde dan in de retail-toc. Volgorde kan alleen kwaad als code BIJ HET LADEN (niet in een functie of event) iets
+   gebruikt dat een later bestand maakt. GEMETEN met grep (positieve controle: het patroon vond de eigen definities):
+   (1) geen enkel bestand gebruikt de ns-functies van deze 8 op kolom 0, en niemand kopieert ze naar een local
+   (`= ns.IsCalm` e.d.: 0 treffers); (2) de 8 zelf lezen bij het laden alleen `ns.IS_FOREVER` (MissingBuff.lua:1084, Core
+   zet die als eerste); (3) ze voegen bij het laden niets toe aan een gedeelde lijst (geen menu-volgorde die meeschuift).
+   Wat overblijft: twee frames op hetzelfde event (bv. PLAYER_REGEN_ENABLED) vuren in laadvolgorde. Hun handlers hangen
+   niet van elkaar af (`ns.IsCalm()` kijkt live naar InCombatLockdown/IsInInstance) — AFGELEID uit de code, niet in het
+   spel gemeten. Advies: laten staan; pas de volgorde gelijk trekken als iemand de Forever-toc toch aanraakt (dan één
+   HERSTART-test). Lint [34] blijft SOFT.
+   ✅ **Klus 2 lint C10 (Forever-rolteksten) AF — hele soort.** 60 NAKIJKEN nagelopen, alle 9 classes. Uitkomst:
+   - **37 waren fouten van de CONTROLE** (60 = 37 + 4 bewust goed + 19 echte gaten) (`tools/class_check.py`), niet van de tekst: (a) een naam die later nog eens
+     staat zonder level ("pick Lacerate and Primal Bite yourself" na "Primal Bite (**3**, from 40)") — nu telt één level
+     per naam per rol; (b) "From N" VÓÓR de naam ("6. From 20: Shadowburn", "From 34 that key is Explosive Trap", "Several
+     enemies (from 14): …") — telt nu als lead-in, alleen bij de eerste vermelding en alleen in dezelfde zin; (c) "at 5
+     stacks" las hij als level 5 — uitgesloten, Maelstrom Weapon als stopwoord.
+   - **Bewust goed, nu met reden in de controle:** Insect Swarm "from 25" (talent tier 4; DB2 zegt 20; DRUID_ROLES-doc
+     r. 117), en 3 namen in een bijzin (Survival: Aimed Shot/Multi-Shot "shares a cooldown"; Subtlety: Evasion na
+     Preparation) via de nieuwe `IGNORE_ROLE` (alleen die rol).
+   - **19 echte gaten in de tekst** (level ontbrak; de data = MH's Forever-trainerlijst/spellsource, GEMETEN): Balance
+     Thorns 6, Moonfire 4; Resto-druid Thorns 6, Rejuvenation 4; Arms Charge 4, Rend 4, Thunder Clap 6; Arcane Frost Nova
+     10; Fire Fire Blast 6, Frost Nova 10; Frost Frost Nova 10, Fire Blast 6, Blink 20; Elemental Earth Shock 4, Earthbind
+     Totem 6; Enhancement Lightning Shield 8, Searing Totem 10, Earth Shock 4; Affliction Drain Life 14. Geen enkele
+     tekst noemde een te VROEG level (0 FOUT). en + nl van mij; de/fr/es/esMX/pt/ru door mh-writer (19/19 per bestand,
+     eigen "vanaf"-vorm van elk bestand: ab, dès, desde el, a partir do, с). Alle 8 bestanden: 18 regels gewijzigd
+     (GEMETEN, git diff --stat). Vertalingen van ons.
+   - `run class_check`: **0 FOUT, 0 NAKIJKEN**, alle controles OK (was 60). Lua syntax OK.
+   🔴 **RELEASEPOORT class-teksten:** schone class_check (ja) + controleronde (ja, zie hieronder) → deze 19 regels mogen
+   mee met een volgende release. Rob hoeft niets in het spel te zien (alleen "(vanaf N)" erbij).
+   ✅ **Controleronde C10 AF** (Sparring 11-12 vroeg erom): ronde A mh-research-a + ronde B mh-research, onafhankelijk,
+   Forever DB2 1.60.1.71346: **19/19 KLOPT, 0 FOUT** (ook de bijgetelde getallen in die zinnen). Verslag
+   `docs/forever/C10_CONTROLERONDE_2026-12-11.md`. Onzeker: ophaal-level van de Shaman-quest "Call of Fire" (Searing
+   Totem rank 1 komt van een quest, niet de trainer). Advies B: "(**5**, from 10, from a quest)" bij Searing Totem →
+   GEBOUWD op Sparrings ja (Robs vaste ja voor controlerondes, 30 nov: *"kan je ook de volgende keer gewoon doorgaan"*):
+   Elemental en Enhancement "Before you start", 8 talen, elk met de eigen "uit een quest"-vorm die dat bestand al op de
+   regel "**5** = Searing Totem (10, …)" gebruikt (aus einer Quest, via une quête, de una misión, de uma missão, из
+   задания). Questnaam bewust NIET genoemd (ophaal-level onbekend). class_check 0/0; 2 regels per bestand (git diff).
+   ✅ **Klus 3 nachtcontrole "C2 blinde vlek" AF.** Het ging om C1 (`tools/event_check.py`, "calls with a variable"; REGIE
+   tabel 5 noemde het C2). GEMETEN 11 dec, de 4 retail-regels: 1 echte (`RoleAcademy.lua:1263`, lus over een vaste lijst
+   van 4 events), 1 functie-DEFINITIE (`Core.lua:130` ns.SafeRegisterEvent), 2 `ns.SafeRegisterEvent(f, "LETTERLIJK")`
+   (HomeDashboard:1589, LayoutGrowth:224) die al gelezen werden. Forever 3 = dezelfde soort. Nu: definitie telt niet;
+   SafeRegisterEvent = "in pcall" (hij pcallt); een variabele met `for _, v in ipairs({ "A", ... }) do` tot 5 regels erboven
+   wordt uit die lijst gelezen en gecontroleerd; wat overblijft staat als `blind  bestand:regel` in de uitvoer. Uitkomst:
+   retail 0 blind + 1 lus gelezen (4 events, 0 nakijken), Forever 0 blind. Retail "distinct events" 100 → 99 en "in pcall"
+   24 → 26: de SafeRegisterEvent-events tellen nu als bewaakt (AFGELEID uit de regels, niet per event nageteld).
+   `run event_check --selftest` heeft 5 vaste voorbeeldregels (definitie, letterlijk, lus, echte variabele): OK.
+   `nightcheck_actions.py` leest alleen de kopregel en `nakijken`-regels: blijft werken (GEMETEN in de code, niet gedraaid).
+   REGIE.md niet aangeraakt (regie-ronde schrijft daar); rij "C2 blinde vlek" kan dicht.
+
+✅ **DAGPLAN 11 DEC AF (Bouwchat 11-12 (2), stopte daarna op verzoek van Sparring; GEEN opvolger gestart).** Alle 5
+   klussen gebouwd, gepusht naar main, GEEN release: ab8fab8 (pijl rustig), efeef49 (welkom terug), 46a2a06 (vast bij een
+   quest?), 66e00d4 (netjes opzij gaan), 2fc3ad8 (quest-XP). Elk met TESTLIJST-sectie "11 dec (…)" bovenaan, IDEEEN-regel
+   bovenaan en Notion-kaartje (Wacht op jou). Alles NIET in het spel gezien; HERSTART nodig (ForeverWelcomeBack.lua en
+   ForeverStuck.lua zijn nieuw). Details per klus in de blokken hieronder.
+   **Open voor Rob (keuzes, niets gebouwd):**
+   - Klus 4, `docs/OPZIJ_GAAN_2026-12-11.md` deel C: C1 Pawn naast MH's upgrade-regel (advies laten), C2 Scoutkin neemt
+     elke vreemde kaartpin over → mogelijk twee pijlen (eerst in het spel kijken, dan kiezen), C3 Polestar (niets doen),
+     C4 ForeverDungeonJournal naast het baaskaartje, C5 Hekili naast Wat druk je in, C6 GTFO naast Hazards (eerst kijken),
+     C7 DBM (niets doen).
+   - Klus 5: een "weinig XP"-label kan pas met een grens (bv. % van een level); die grens is Robs keuze. Ook: "+X XP" op
+     meer plekken (questlog-tooltip, Doe dit nu) alleen als Rob het wil.
+   - Klus 3: vanzelf aanbieden staat standaard UIT (zoals het dagplan zei); aan zetten = Robs keuze na zijn test.
+   **Later (techniek):** ~~global `LibQuestieDB` → `GetLibQuestieDB`~~ AF door Bouwchat 11-12 (3), zie hierboven.
+
+📋 **DAGPLAN VOOR DE OPVOLGER (Sparring 11-12, 11 dec; Bouwchat 11-12 wisselde vóór klus 1 wegens lengte).** Rob,
+   letterlijk: *"ik ga nu werken en ben vanavond pas weer terug, dus we kunnen voorlopig alleen maar dingen bouwen :)"*,
+   *"Het is weer een lange dienst dus we hebben alle tijd."*, *"ook zitten we pas op 33 procent van onze week dus genoeg
+   tokens, tenslotte is morgen de reset al"*. Rob test pas vanavond: bouwen + buiten het spel testen; per klus een
+   TESTLIJST-regel + IDEEEN-regel + eigen Notion-kaartje. GEEN release. Invulling van Sparring (Rob gaf de vrije hand).
+   Scoutkin = GPL: alleen ideeën, nooit code of data. Meld per klus aan Sparring wat Rob vanavond test.
+   1. **Pijl rustig houden (Forever).** Meet EERST of onze doelen/pijl (ForeverDoNow, NativeArrow, routes) wisselen naar een
+      ander doel terwijl je nog bezig bent. Zo ja: houd het gekozen doel vast (bv. ≥ ~90 s, of tot het af is / je er > X yd
+      vandaan bent). Zo nee: melden en overslaan.
+   2. **Welkom terug (Forever).** Na 2+ uur pauze een korte terugblik (waar je was, welke quests half af, rested XP, wat
+      nu). ⚠️ Discord-klacht over pop-ups (*"i hope, that midnight helper do not make any pop up on screen"*) → GEEN los
+      venster: een regel/kaartje op een bestaande plek (Doe dit nu / overzicht) of één chatregel. Nooit in combat of
+      dungeon. Uit te zetten.
+   3. **"Ik zit vast"-hulp (Forever).** Per quest in je log op te vragen: doel, plek (via de bestaande Questie-runtime-
+      koppeling), dropkans alleen als we die zelf hebben. Vanzelf aanbieden (~20 min zonder voortgang, max 1x per quest,
+      nooit in combat/dood/dungeon) staat STANDAARD UIT.
+   4. **Netjes opzij gaan, hele soort.** Eén lijst van álle MH-functies (Forever én Midnight) die overlappen met een
+      bekende addon (TomTom, Leatrix, Details, DBM, ThreatClassic2, Plater/MFNameplates, Pawn, Auctionator, Questie…):
+      gaat MH al opzij als die geladen is? Gaten vullen. Lijst in `docs/`. (Voorbeeld van vandaag: ForeverThreat.lua.)
+   5. **Quest-XP per quest (Forever).** Eerst onderzoek (mh-research-a, dan mh-research B): geeft de Forever-client zelf
+      de XP van een quest in je log (GetQuestLogRewardXP of zo)? Alleen dan, ZONDER andermans data, "+X XP" / "weinig
+      XP" tonen. Kan het niet: alleen het verslag.
+   NIET vandaag: quests automatisch aannemen/inleveren (keuze voor Rob).
+   Werkwijze die vandaag goed ging: helpers delen de probe-map met jou → gebruik de probe NIET terwijl een helper draait
+   (twee keer botsing gehad). Onaf code nooit in `Modules/` laten staan (lint [1]/[2] HARD in Robs live map): eerst
+   buiten de map, of meteen af.
+
+✨ **KLUS 5 "QUEST-XP" 11 dec (Bouwchat 11-12 (2)).** Onderzoek A (mh-research-a) + B (mh-research, controleerde alles
+   zelf): JA. Verslag `docs/forever/QUEST_XP_2026-12-11.md`. Gebouwd in `ForeverStuck.lua` (geen nieuw bestand):
+   `QuestXP(q)` = eerste return van GetQuestLogRewardXP, pcall, ≤0/nil = niets + één RequestLoadQuestByID,
+   QUEST_DATA_LOAD_RESULT vult opnieuw, niets op 60 (vaste 60, GetMaxLevelForPlayerExpansion in Forever NIET gemeten);
+   achter de titel grijs FSTUCK_XP_FMT "+%s XP (%d%% of a level)" (7 talen, XP-woord uit FXPRATE_* per pack: de EP, pt
+   EXP, ru опыта). `/mh stuck check` print per quest totalXp/baseXp/HaveQuestRewardData. Offline proef: 20 controles
+   goed. NIET in het spel gezien: TESTLIJST "11 dec (quest-XP)" heeft Robs /run-regel.
+   📋 **DAGPLAN 11 DEC: ALLE 5 KLUSSEN GEBOUWD.** Wacht op Robs tests vanavond (5 TESTLIJST-secties van 11 dec bovenaan).
+
+🧭 **KLUS 4 "NETJES OPZIJ GAAN" 11 dec (Bouwchat 11-12 (2)).** Lijst `docs/OPZIJ_GAAN_2026-12-11.md` (A: gaat al
+   opzij, B: bewust niet, C: overlap = keuze voor Rob, D: niet gemeten). Bron: mh-sweep (IsAddOnLoaded/rawget, positieve
+   controle ok) + Robs AddOns-mappen Forever en Midnight (GEMETEN, ls). Gevuld: `ForeverThreat.lua` OTHER_METERS +
+   "Scoutkin_Kampf" (toc-Notes "Threat display, …", GEMETEN) + de schakelaartekst in 7 talen (sed, 1 regel per pack).
+   Gevonden en NIET gebouwd: Scoutkin (Fenster.lua) neemt elke vreemde Blizzard-pin over als eigen doel → mogelijk twee
+   pijlen naast MH (C2, eerst in het spel kijken); Polestar zet de pin alleen met nav.blizzardWaypoint (standaard uit).
+   check_drift: 3 oude gedrifte keys (CODEX_VENOMSTONE_BODY, GEARLADDER_FOOT, MBUFF_EUI_OVERLAP_HINT), niet van vandaag.
+
+🧩 **KLUS 3 "VAST BIJ EEN QUEST?" GEBOUWD 11 dec (Bouwchat 11-12 (2)).** Nieuw `Modules/ForeverStuck.lua` (alleen
+   Camelot.toc → HERSTART) + `ns.ForeverQuestieQuestSpot(q)` in ForeverQuestieDB.lua (deel B, leest live; in gevecht
+   niets). Plek: niet af = spawns van objectives[1] (NPC's), [2] (objects), [3] items → Item npcDrops/objectDrops; af =
+   finishedBy (MH's eigen plek eerst). Veldindeling GEMETEN in QuestieDB 1.1.13 `src/meta/normalize.lua` + itemMeta/
+   objectMeta. Welke spawn bij welk client-doel hoort is NIET gekoppeld (AFGELEID: zelfde volgorde). Max 4000 punten per
+   quest. Terugval: C_QuestLog.GetQuestsOnMap op je eigen kaart (GEMETEN 6 dec: geeft x/y; GetNextWaypoint = nil in
+   Forever, dus niet gebruikt). Venster in de Tools-lijst van het overzicht (TOOL_EXTRAS), `/mh stuck [check|offer
+   on|offer off]` (unlisted). Aanbod (STANDAARD UIT, `ns.db.foreverStuckOffer == true`): elke 60 s; quest 20 min zonder
+   voortgang (som numFulfilled + finished), calm, niet dood, met een plek, max 1x per quest per sessie → tip in Doe dit
+   nu 10 min, ACTS/knop "stuck" (btnStuck). Geen dropkans (hebben we niet zelf). Offline proef (scratch stucktest, nep-
+   QuestieDB met dezelfde veldindeling, 15 controles): alles goed. NIET in het spel gezien; of de QuestieDB-plekken
+   kloppen moet Rob zien. 17 keys: en + nl van mij, 5 talen door mh-writer. TESTLIJST "11 dec (vast bij een quest?)".
+   📌 Bijvangst: Robs QuestieDB is nu 1.1.13, contract 6. De global `LibQuestieDB` (die MH leest) geeft de contract-5-
+   weergave en waarschuwt nog niet (`config.deprecateLibQuestieDBGlobal = false`), maar gaat ooit weg → `GetLibQuestieDB`.
+
+👋 **KLUS 2 "WELKOM TERUG" GEBOUWD 11 dec (Bouwchat 11-12 (2)).** Nieuw `Modules/ForeverWelcomeBack.lua` (alleen
+   Camelot.toc → HERSTART). "Weg" = time() min `ns.db.foreverChars[guid].seen` (ForeverChars.lua zet dat bij elke
+   snapshot en bij logout), gelezen bij PLAYER_LOGIN, vóór ForeverChars' nieuwe snapshot (PEW + 2 s). Vanaf 2 uur:
+   na 8 s via `ns.WhenCalm` (Calm.lua: niet in gevecht/instance) één chatregel + 15 min een tip bovenaan de tips van
+   ForeverDoNow Collect (kind "welcome", geen knop, opent het venster niet). Inhoud: GetZoneText/GetSubZoneText,
+   C_QuestLog (half af = een doel begonnen of af, quest niet compleet; klaar = IsComplete), GetXPExhaustion/UnitXPMax,
+   eerste `now`-regel van ns.ForeverDoNowCollect. `/mh welcome [show|on|off]` (Core.lua, CommandList unlisted),
+   schakelaar FWB_SW in Stille helpers (`ns.db.foreverWelcomeBack == false` = uit). 13 keys: en + nl van mij, de/fr/es/
+   pt/ru door mh-writer (Forever-packs). Offline proef (scratch wbtest, 16 controles) ving één echte fout: de uitknop
+   gebruikte `(not on) and false or nil` (= altijd nil) → gerepareerd, daarna alles goed. NIET in het spel gezien;
+   dat C_QuestLog.GetInfo/IsComplete zo in Forever werken is AFGELEID uit ForeverItemTips.lua/ForeverClassQuests.lua
+   (die gebruiken ze al). TESTLIJST "11 dec (welkom terug)". IDEEEN bovenaan.
+
+🧭 **KLUS 1 "PIJL RUSTIG" GEBOUWD 11 dec (Bouwchat 11-12 (2)).** GEMETEN in de code (grep `ns.lastTarget =` in
+   Forever*.lua, 15 plekken): elke Forever-pijl komt van een knop/commando en blijft tot aankomst; de Doe-dit-nu-regels
+   wisselen hooguit van tekst (bv. "dichtstbijzijnde inlever-NPC"), niet de pijl. Eén uitzondering: de verzamelroute
+   (`ForeverGatherSpots.lua` RouteTick) koos bij ELKE kaartwissel (zonegrens, grot met eigen kaart) een nieuw plekje.
+   Nu: `WorldYardsBetween` (C_Map.GetWorldPosFromMapPos, zelfde continent) en KEEP = 250 yd: binnen die afstand blijft het
+   plekje, `/mh gather` zegt "kept the spot". TravelRoute Replan (eerste stap opnieuw na een echte zonewissel) NIET
+   aangeraakt: het doel blijft daar al. Offline proef (scratch gathertest, nep-client, 5 gevallen): allemaal goed; dat
+   de proef zonder de wijziging faalt is AFGELEID (oude code koos op kaart 20 direct opnieuw). TESTLIJST "11 dec (pijl
+   rustig: verzamelroute)". IDEEEN bovenaan.
+
+📊 **THREAT-METER GEBOUWD 11 dec (Bouwchat 11-12).** Rob via Sparring 11-12, letterlijk: *"nee maak hem maar"* (Scoutkin;
+   alleen het idee, GPL-3, geen code). Nieuw `Modules/ForeverThreat.lua` (alleen Camelot.toc): UnitDetailedThreatSituation
+   (unit, "target") voor player/pet/party(+pets)/raid(+pets), gesorteerd op scaled %, » = isTanking, eigen balk rood
+   ≥90% als jij hem niet tankt. Zichtbaar: schakelaar aan (`ns.db.foreverThreat ~= false`, Stille helpers FTHREAT_SW),
+   geen ThreatClassic2/Omen/Details_TinyThreat geladen, in een groep, aanvalbaar target. Geheime waarden: niet vergeleken,
+   één regel FTHREAT_SECRET. `/mh threat` = beslissing + reden; `/mh threat show` = 20 s tonen op je echte target (zelfde
+   Update, alleen de groep- en andere-meter-poort overgeslagen); `/mh threat on|off`. In Midnight blijft `/mh threat` de
+   oude aggro-print (Core.lua). Venster: versleepbaar (`ns.db.foreverThreatPos`), Shift+scroll via
+   MakeMidnightWindowScalable — BEWUST niet RegisterMidnightDialogPopup (geen venster-stapel, geen Escape).
+   Teksten 7 talen van ons; "Threat/Bedrohung/Menace/Amenaza/Ameaça/Угроза" NIET in de client gemeten (AFGELEID).
+   Offline proef (nep-client): groep, geheim, andere meter, show, alleen, geen target, uit/aan: allemaal goed.
+   NIET in het spel gezien. TESTLIJST "11 dec (threat-meter)". IDEEEN bovenaan.
+
+🧹 **NEXT_SESSION.md gesplitst 11 dec** (Sparring 11-12, na de regie-ronde: 1813 regels, grens 1500). `split_handoff
+   --resplit "## ▶▶▶ VOOR MORGEN (4 dec) — eerst doen"`: 12 secties (4 dec en ouder, 639 regels) naar
+   `NEXT_SESSION_ARCHIVE.md` (archief alleen gegroeid: +641, -0, GEMETEN met git diff --stat). Geen nieuwere sectie
+   verwees naar een verhuisde kop (GEMETEN met grep). Index onderaan: 20 open-lezende secties.
+   RAIDGIDS wacht nog op Robs go via Sparring.
+
+🏰 **RAIDGIDS STAP 0 GEBOUWD 11 dec (Bouwchat 11-12).** Rob via Sparring 11-12, letterlijk: *"ja, raidgids"*.
+   - Nieuw `Modules/ForeverRaidGuideData.lua` (alleen Camelot.toc, na ForeverDungeonGuideData): `ns.FOREVER_RAIDS` (map,
+     level 60, ingang zone/x/y; Barrow `guess = true`) en lege pagina's in `ns.FOREVER_DGUIDE` (raid = true, recheck).
+     Met de HAND geschreven, bron per regel in commentaar; GEEN generator (de oude dg_gen.lua is weg; afwijking van het
+     plan: voor 3 raids weegt een generator niet op; de aanname-lijst van stap 4 komt uit `/mh bosses check`).
+   - `ForeverDungeonGuide.lua`: lijst = dungeons, kopje FDG_RAIDS_HEAD, raids (rij-y in `b.top`); `LineText()` = regel
+     "KEY" of `{ "KEY", guess = true }` → oranje FDG_ASSUME ervoor (in does, tip, info, ook op het kaartje);
+     raidpagina: ingang (zone uit C_Map) + info + FDG_RAID_SOON zolang er geen bazen zijn; kop "60" i.p.v. "60-60";
+     `/mh bosses check` telt bazen en aanname-regels per raid.
+   - 4 nieuwe keys in 7 talen (en, nl + ForeverClassQuests_de/fr/es/pt/ru; Forever heeft geen itIT). Vertalingen van
+     ons. FDG_RAIDS_HEAD de/es/pt overgenomen uit DGN_WIN_PICK_RAIDS (Midnight); ruRU "Рейды" NIET gemeten (AFGELEID).
+   - Offline proef (scratch raidtest.lua, en/nl/de/ru): drie pagina's goed, Barrow "Aanname:", RFC ongewijzigd, check
+     telt 1 aanname. NIET in het spel gezien. TESTLIJST "11 dec (raidgids stap 0)". Volgende: stap 1 Onyxia.
+
+🐉 **RAIDGIDS STAP 1 (ONYXIA) GEBOUWD 11 dec (Bouwchat 11-12).** `G[249]` in ForeverRaidGuideData.lua: tekst = onyxia_B
+   hoofdstuk 4 (bron per regel in commentaar). info: amulet, Alliance-keten (16, `side = "Alliance"`), Horde-keten (17,
+   `side = "Horde"`; alleen jouw kant wordt getoond, nieuw in de gids), fire resistance (Blizzard). Baas npc 10184 /
+   encounter 1084; namen per taal GEMETEN (Wowhead Forever npc per locale: "Onyxia", ru "Ониксия"). does D1-D4 vast,
+   D5 (bewakers fase 2) en D6 (Knock Away threat) `guess`. "Deep Breath" NIET bij naam (geen spell met die naam in
+   SpellName, onyxia_B 1.5): beschreven als "streep vuur". Buit: 6 items die B zelf "Dropped by: Onyxia" zag. Geen HP,
+   geen drop-%, geen fear-duur (B 4.5). Vertalingen de/fr/es/pt/ru (+esMX waar nodig) door mh-writer, namen GEMETEN.
+   TESTLIJST "11 dec (raidgids stap 1: Onyxia)". Volgende: stap 2 Barrow Deeps (pas na Robs test of go via Sparring).
+   - D4 verbeterd (mh-writer zag het): Tremor Totem staat op de grond, niet "op de tank" → "Fear Ward on the tank, or a
+     Tremor Totem near the raid" (alle 7 talen + esMX met de hand bijgewerkt).
+   - esMX: 3 eigen regels (D1, D4, D6: andere spellnamen GEMETEN). ⚠️ OPEN frFR: npc 9077 heet in de tooltip "Chef de
+     guerre Goretooth", maar de tekst van quest 98325 zegt "seigneur de guerre Sangredent"; tooltip-naam gebruikt, nog
+     door een Franse client te bevestigen. ptBR: Kargath = "Karrath" (GEMETEN, AreaTable + tooltips).
+   - Offline proef 7 talen: alles bouwt, check telt 1 baas / 2 aannames voor Onyxia, 3 totaal.
+   - frFR Goretooth: DB2 Creature heeft in Forever maar 189 rijen (GEMETEN, --count) en Goretooth zit er niet in →
+     niet te meten in DB2; de tooltip-naam blijft. Echt beslissen kan alleen een Franse client.
+
+🏔️ **RAIDGIDS STAP 2 (BARROW DEEPS) + STAP 3 (HYJAL SUMMIT) GEBOUWD 11 dec (Bouwchat 11-12).** Sparring 11-12: *"Ga
+   door met stap 2 ... en daarna stap 3"* (op Robs "ja, raidgids" voor het hele plan). EÉN commit voor beide (afwijking:
+   ze delen ForeverRaidGuideData.lua en zijn tegelijk gebouwd).
+   - Barrow `G[3052]`: info (meer ingangen = lijst geen route; via Blackmaw Hold Azshara 38.7,33.4; deur + brooch +
+     "genoeg reputatie", GEEN rang; scherven → Corrupted Gemstone → quest 96265 Thera Duskwhisper; baas 6-8 op 10 dec
+     onverslagen). Baas 1-5 vast (B1 §10, B2 §9) + Khalith D4 en Amethrax D4 guess; baas 6-8 ALLES guess. Namen Engels
+     (geen locale-namen te meten). Encounter alleen 3491/3483. Buit: 5 scherven + 5 items met "Dropped by".
+     ⚠️ Sonya: "Darkhallow" (Wowhead) of "Darkhollow" (logs)? In het spel kijken.
+   - Hyjal `G[2981]`: 13 bazen met `part`-kopjes (FDGP_HY_*: Eerst / Noordvleugel / Nog een vleugel / De derde vleugel /
+     De laatste drie); vleugelnamen en windrichtingen behalve noord NIET (alleen WT). Teksten B1 §7, B2, B3; de 8
+     weerlegde punten van A niet. Namen naamplaat: "Kathris", "Valdrus Blackthorne, The Wild King". Guess: Gharalis D2+T,
+     Sylvestris D2+D3+T, Council D5, Nythus D3+T. Buit: 9 items (Bandalar 3, Gloomlurker 1, Kathris 2, Stillwind 3
+     laars-tokens; class-verdeling niet genoemd, alleen CC).
+   - 🔴 Lint [30] (eigen characternaam) ving een naam van Rob in de aanvoerdersrij van Time-Lost Battalion → de drie
+     namen uit FDG_HY_6_D1 gehaald (en + nl). De naam NIET opnieuw in tekst zetten.
+   - mh-writer vertaalde Barrow (namen GEMETEN: brooch, gemstone, Blackmaw Hold, The Watchers, Winterspring, quest);
+     de nieuwe raid-spells staan NIET in DB2 SpellName en Wowhead geeft ze in [haken] Engels → Engels gelaten
+     (AFGELEID: client toont Engels; niet in de client zelf gezien). Love Crazed = 1328906 is AFGELEID. Twee Engelse
+     regels verbeterd na zijn opmerking (BAR_1_D3 stalagmites, BAR_5_D4 muur/voorkant).
+     Hyjal-vertaling (mh-writer): ANDERS dan Barrow staan de Hyjal-spells WEL in DB2 SpellName 71346, in alle talen
+     (GEMETEN, 29 id's) → klantnamen gebruikt. Engels gebleven: Wild Slash, Heaven's Wrath, Serrated Barb, Prismatic
+     Aegis (geen enUS-rij; positieve controle raakte wel). ⚠️ 1287976 is NIET Serrated Barb maar Serpent Sting (de
+     helper ving dit; de data-commentaar noemt het id nog als bron van "poison" — B3 las het zo; nakijken in ronde 17
+     dec). 11 esMX-regels. HY_2_T verbeterd: de BAAS reset als hij het water verlaat (B2: "keep him in the water").
+     Open: Barrow BAR_2_D3 "Chain Lightning" staat Engels terwijl DB2 een vertaalde naam kent (id van Barrow onbekend).
+   TESTLIJST "11 dec (raidgids stap 2 en 3)". Volgende: stap 4 (aanname-lijst rond 17 dec) en Robs tests.
+
+## ✅ Het vorige lijstje 'Ouder, maar nog niet af' (vervangen bij deze splitsing)
+
+De historie is afgesplitst (2 sep en 6 nov). Deze secties lezen daar nog als OPEN, dus ze
+staan hier bij naam — een openstaand punt mag niet verdwijnen door oud te zijn.
+
+⚠️ Bewust te ruim: de lijst kijkt alleen naar de kop. Is een punt af, zet een stukje van de
+kop met de reden in `KNOWN_DONE` in `tools/split_handoff.py` en draai
+`python "<repo>/tools/_probe.py" run split_handoff --reindex --write`. Niet met de hand
+bewerken: dan loopt de lijst binnen een week uit de pas met het archief.
+
+- ▶▶▶ VOOR MORGEN (4 dec) — eerst doen
+- ▶▶ VOLGENDE BOUWCHAT (21 nov, avond): nieuwe Forever-reeks "leren van Polestar/FlowUp" — punt 4 en 2 GEBOUWD, 1 = B, 3 rust
+- ▶▶ VOLGENDE BOUWCHAT: Forever-overzicht "D" — stap 1 en 3 gebouwd; stap 2 wacht op Robs screenshots (20 nov, avond)
+- ⏭️ VOLGENDE BOUWCHAT (Bouwchat 17-11 (3) draagt over; laatste commit 542715e, alles gepusht, geen release)
+- ▶ OPEN OPDRACHT: `/mh selftest` + vensterlijst (opdracht 7, sparring-chat; Rob: "niks later", dus al op 11 nov)
+- 🔜 OPEN na 28 okt (overdracht naar de bouwchat van 29 okt)
+- 🔜 OPEN na 26 okt (overdracht naar de bouwchat van 27 okt)
+- 🔜 OPEN na 23 okt (overdracht naar de bouwchat van 24 okt)
+- 🌅 VOLGENDE CHAT EERST (stand eind 16 okt; bouwchat gearchiveerd door Rob)
+- 🌅 16 okt — MORGEN EERST (Rob, 15 okt nacht: "onthoud dit dan kunnen we morgen verder")
+- (verslag) 🔴 VOOR MORGEN — Venom Lancer Ori'kassi is geen rare maar een SCENARIO
+- 🔴 9 sep — de weekly-vinkjes rusten op bewijs dat niets waard is (OPEN)
+- 🆕 30 aug — waar komen onaangeleerde recepten vandaan? (OPEN)
+- 🔵 OPEN 29 aug — de SMC-pin zet TWEE waypoints, plus één die niemand vroeg
+- 💡 ROB-VERZOEK 19 AUG — "dit soort info moeten wij ook gaan bieden!!!"
+- 🎯 MORGEN 19 AUG — PRIORITEIT: de EU-seizoensstart
+- ⚠️ OPEN, en het raakt alle vertaalwerk
+- 🌅 MORGENVROEG — twee dingen, en Rob brengt data mee
+- 🔴 De grootste openstaande vraag (Rob, 11 aug)
+- ⏳ Wacht op Rob
+
+📌 Al het afgeronde werk staat in het archief; daar wordt niets meer aan
+toegevoegd. Nieuwe regels horen bovenaan dit bestand.
 
 ## ▶▶▶ 10 dec (Bouwchat 10-12) — de stand
 

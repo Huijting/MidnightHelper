@@ -35,6 +35,17 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (route-lijn op de wereldkaart) — FOREVER (`/reload` is genoeg)
+
+Idee 7: zet een pijl naar iets ver weg (bv. een trainer op een ander continent), zodat het routepaneel stappen toont.
+Open dan de wereldkaart (M).
+- [ ] Zie je een stippellijn van jou naar het doel? Wit = lopen, blauw = boot of zeppelin, goud = vlucht. Op elke stop
+      een grotere gouden stip, op het doel de grootste.
+- [ ] Kijk op de kaart van je zone, van het continent én van de hele wereld (Azeroth). Op welke zie je de lijn wel en
+      op welke niet? Typ `/mh travel` en stuur de regel "map line: …" mee.
+- [ ] Met OpenMap aan: staat de lijn op de goede plek als je inzoomt of schuift?
+- [ ] Zet in Quiet helpers "Route steps next to the arrow" uit: is de lijn dan ook weg?
+
 ## 14 dec (gratis tassen + library books) — FOREVER (`/reload` is genoeg)
 
 Idee 8: in het Forever-overzicht, tab Extras.

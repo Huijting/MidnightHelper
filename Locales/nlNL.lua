@@ -4834,7 +4834,7 @@ ns._mhLocales.nlNL = {
 	FROUTE_TITLE = "Route",
 	FROUTE_WALK_FMT = "loop naar %s",
 	FROUTE_SW = "Routestappen naast de pijl",
-	FROUTE_SW_DESC = "Een klein paneel met elke stap van de weg (vlucht, boot, teleport, lopen), elk met zijn tijd, en het totaal. Stappen vallen weg als je ze gedaan hebt. Op de vliegkaart krijgt de stop waar je op moet klikken een gouden ring.",
+	FROUTE_SW_DESC = "Een klein paneel met elke stap van de weg (vlucht, boot, teleport, lopen), elk met zijn tijd, en het totaal. Stappen vallen weg als je ze gedaan hebt. Op de vliegkaart krijgt de stop waar je op moet klikken een gouden ring. Op de wereldkaart is de weg een stippellijn: wit = lopen, blauw = boot of zeppelin, goud = vlucht.",
 	FFLY_SW = "Vliegklok en vliegtijden",
 	FFLY_SW_DESC = "Tijdens een vlucht telt een klein paneel af tot de landing, met een balkje dat leegloopt. Op de vliegkaart toont de tooltip van een vliegpunt de vliegtijd. Vluchten die je maakt worden geleerd; tot dan is het een schatting (~).",
 	FFLY_TIME_FMT = "Vliegtijd: %s",

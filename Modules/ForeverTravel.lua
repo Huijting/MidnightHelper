@@ -1350,6 +1350,20 @@ local function Plan(tmap, tx, ty)
 				prevFly = nil -- a walk in between: a later flight is a new trip
 			end
 		end
+		-- 14 Dec 2026 (idea 7 of 9 from other Forever addons, the idea only): every point of the chosen way, in order, for
+		-- the line on the world map. kind = how you get to this point: walk, ride (boat, zeppelin, tram, portal), fly, tp.
+		if steps then
+			local path = { { map = nodes[1].map, x = nodes[1].x, y = nodes[1].y, cont = nodes[1].cont, wx = nodes[1].wx,
+				wy = nodes[1].wy, kind = "start" } }
+			for _, c in ipairs(chain) do
+				local n = nodes[c.edge.to]
+				if n then
+					local kind = (c.edge.tp and "tp") or (c.edge.fly and "fly") or (c.edge.link and "ride") or "walk"
+					path[#path + 1] = { map = n.map, x = n.x, y = n.y, cont = n.cont, wx = n.wx, wy = n.wy, kind = kind }
+				end
+			end
+			steps.path = path
+		end
 		if steps then
 			steps[#steps + 1] = { kind = "arrive", mapID = tmap, x = tx, y = ty, min = dist[it] - lastAt }
 			steps.totalMin = dist[it]
@@ -1530,6 +1544,9 @@ function ns.ForeverTravelSlash()
 		end)()))
 	if ns.ForeverRoutePanelLine then
 		print("  " .. ns.ForeverRoutePanelLine())
+	end
+	if ns.ForeverRouteMapLine then
+		print("  " .. ns.ForeverRouteMapLine())
 	end
 	if ns.ForeverTransportLine then
 		print("  " .. ns.ForeverTransportLine())
@@ -2001,6 +2018,232 @@ do
 			end
 		end)
 	end)
+end
+
+--------------------------------------------------------------------------------
+-- The way on the world map (14 Dec 2026; idea 7 of 9 from other Forever addons: Twinmap draws a travel line. The idea
+-- only, no code; Rob via Sparring 14-12 on the list 1-9: "Ehm, alle 9"). The same plan as the arrow and the route
+-- panel (Plan's steps.path), drawn as dots on the open world map: walking white, boat/zeppelin/tram/portal blue, a flight
+-- gold (a straight line between the two flight masters: the real flight path bends, AFGELEID). A teleport is a jump:
+-- no line, only the dot where you land. Shown with the route panel's switch (Quiet helpers). Drawn the way the gather
+-- spots are (ForeverGatherSpots.lua): Blizzard's canvas, or OpenMap's stitched view through its public API.
+-- NOT GEMETEN: C_Map.GetMapPosFromWorldPos onto a continent or the whole world in Forever. A point it cannot place is
+-- skipped and counted; /mh travel prints "map line: ...".
+--------------------------------------------------------------------------------
+do
+	local LINE_COLOR = { walk = { 1, 1, 1 }, ride = { 0.35, 0.7, 1 }, fly = { 1, 0.82, 0.2 } }
+	local CAP = 900
+	local overlay, dots, shown = nil, {}, nil
+	local lineWhy = "the world map was not opened yet"
+
+	local function Canvas()
+		local wm = _G.WorldMapFrame
+		if wm and wm.GetCanvas then
+			local ok, c = pcall(wm.GetCanvas, wm)
+			if ok and c then
+				return c, wm
+			end
+		end
+		return nil, wm
+	end
+
+	local function OpenMap()
+		local api = _G.OpenMapAPI
+		if type(api) == "table" and type(api.IsStitched) == "function" then
+			local ok, on = pcall(api.IsStitched)
+			return api, ok and on == true
+		end
+		return nil, false
+	end
+
+	--- A path point on the shown map (0..1, may lie a bit outside), or nil.
+	local function OnShown(p, map, api, stitched)
+		if stitched then
+			local okU, u, v = pcall(api.WorldFromMap, p.map, p.x / 100, p.y / 100)
+			if okU and u then
+				local okC, cx, cy = pcall(api.MapFromWorld, map, u, v)
+				if okC and cx then
+					return cx, cy
+				end
+			end
+			return nil
+		end
+		if p.map == map then
+			return p.x / 100, p.y / 100
+		end
+		if not (p.cont and p.wx and C_Map and C_Map.GetMapPosFromWorldPos and CreateVector2D) then
+			return nil
+		end
+		local ok, _, pos = pcall(C_Map.GetMapPosFromWorldPos, p.cont, CreateVector2D(p.wx, p.wy), map)
+		if not (ok and pos) then
+			return nil
+		end
+		local okXY, x, y = pcall(pos.GetXY, pos)
+		if not okXY or not x or (issecretvalue and (issecretvalue(x) or issecretvalue(y))) then
+			return nil
+		end
+		return x, y
+	end
+
+	local function Dot(i)
+		local d = dots[i]
+		if not d then
+			d = overlay:CreateTexture(nil, "OVERLAY")
+			d:SetTexture("Interface\\CharacterFrame\\TempPortraitAlphaMask")
+			dots[i] = d
+		end
+		return d
+	end
+
+	local function Draw()
+		local canvas, wm = Canvas()
+		if not canvas then
+			lineWhy = "no WorldMapFrame canvas on this client"
+			return
+		end
+		if not overlay then
+			overlay = CreateFrame("Frame", nil, canvas)
+			overlay:SetAllPoints(canvas)
+		end
+		-- Above everything on the canvas, measured each draw (same reason as the gather dots).
+		local level = (canvas:GetFrameLevel() or 1) + 20
+		if canvas.GetChildren then
+			for _, k in ipairs({ canvas:GetChildren() }) do
+				if k ~= overlay and k.GetFrameLevel then
+					level = math.max(level, (k:GetFrameLevel() or 0) + 12)
+				end
+			end
+		end
+		local api, stitched = OpenMap()
+		if stitched and api.ArtTopLevel then
+			local ok, top = pcall(api.ArtTopLevel)
+			if ok and type(top) == "number" then
+				level = math.max(level, top + 6)
+			end
+		end
+		overlay:SetFrameLevel(math.min(level, 9000))
+		for _, d in ipairs(dots) do
+			d:Hide()
+		end
+		if not ns.IsForeverRoutePanelOn() then
+			lineWhy = "switched off (Quiet helpers, the route panel's switch)"
+			return
+		end
+		local lead = ns.GetActiveArrowLead and ns.GetActiveArrowLead()
+		if not (lead and lead.mapID and lead.x) then
+			lineWhy = "no arrow target"
+			return
+		end
+		local ok, steps, why = pcall(Plan, lead.mapID, lead.x, lead.y)
+		local path = ok and steps and steps.path
+		if not path then
+			lineWhy = "no travel steps: " .. tostring(ok and why or steps)
+			return
+		end
+		local map = wm.GetMapID and wm:GetMapID()
+		local w, h = canvas:GetWidth() or 0, canvas:GetHeight() or 0
+		if not map or w <= 0 or h <= 0 then
+			lineWhy = "the world map has no map id or no size yet"
+			shown = nil
+			return
+		end
+		local size = math.max(5, w / 220)
+		local gap = size * 1.8
+		local i, skipped = 0, 0
+		local function Put(x, y, c, s)
+			if i >= CAP or x < -0.05 or x > 1.05 or y < -0.05 or y > 1.05 then
+				return
+			end
+			i = i + 1
+			local d = Dot(i)
+			d:SetSize(s, s)
+			d:SetVertexColor(c[1], c[2], c[3], 0.95)
+			d:ClearAllPoints()
+			d:SetPoint("CENTER", overlay, "TOPLEFT", x * w, -y * h)
+			d:Show()
+		end
+		local px, py
+		for n, p in ipairs(path) do
+			local x, y = OnShown(p, map, api, stitched)
+			if not x then
+				skipped = skipped + 1
+			end
+			local c = LINE_COLOR[p.kind]
+			if x and px and c then
+				local dx, dy = (x - px) * w, (y - py) * h
+				local len = math.sqrt(dx * dx + dy * dy)
+				local count = math.min(200, math.floor(len / gap))
+				for k = 1, count - 1 do
+					local f = k / count
+					Put(px + (x - px) * f, py + (y - py) * f, c, size)
+				end
+			end
+			if x then
+				-- The stops: bigger gold dots; the target a little bigger still.
+				Put(x, y, LINE_COLOR.fly, (n == #path) and size * 2.6 or size * 2)
+			end
+			px, py = x, y
+		end
+		lineWhy = ("map %d (%s): %d dot(s) for %d point(s), %d point(s) not placeable on this map"):format(map,
+			stitched and "OpenMap" or "Blizzard", i, #path, skipped)
+	end
+
+	local function Redraw()
+		local ok, err = pcall(Draw)
+		if not ok then
+			lineWhy = "error: " .. tostring(err) -- /mh travel shows it (silence rule)
+		end
+	end
+
+	-- While the world map is open: draw again when the shown map or the plan changes (checked twice a second).
+	local watch = CreateFrame("Frame")
+	watch:Hide()
+	watch:SetScript("OnUpdate", function(self, el)
+		self.t = (self.t or 0) + el
+		if self.t < 0.5 then
+			return
+		end
+		self.t = 0
+		local _, wm = Canvas()
+		if not (wm and wm:IsShown()) then
+			self:Hide()
+			return
+		end
+		local lead = ns.GetActiveArrowLead and ns.GetActiveArrowLead()
+		local key = ("%s|%s|%s"):format(tostring(wm.GetMapID and wm:GetMapID()),
+			lead and lead.mapID and ("%d:%.1f:%.1f"):format(lead.mapID, lead.x or 0, lead.y or 0) or "-",
+			tostring(cache.steps and cache.steps.path and #cache.steps.path))
+		if key ~= shown then
+			shown = key
+			Redraw()
+		end
+	end)
+	local ev = CreateFrame("Frame")
+	ev:RegisterEvent("PLAYER_ENTERING_WORLD")
+	ev:SetScript("OnEvent", function(self)
+		self:UnregisterEvent("PLAYER_ENTERING_WORLD")
+		local _, wm = Canvas()
+		if wm and wm.HookScript then
+			wm:HookScript("OnShow", function()
+				shown = nil
+				watch:Show()
+			end)
+		end
+		local api = _G.OpenMapAPI
+		if type(api) == "table" and type(api.RegisterCallback) == "function" then
+			local owner = {}
+			pcall(api.RegisterCallback, owner, "OpenMap_ViewChanged", function()
+				shown = nil
+			end)
+			pcall(api.RegisterCallback, owner, "OpenMap_StitchedChanged", function()
+				shown = nil
+			end)
+		end
+	end)
+
+	function ns.ForeverRouteMapLine()
+		return "map line: " .. (ns.IsForeverRoutePanelOn() and "on" or "off") .. "; " .. lineWhy
+	end
 end
 
 --------------------------------------------------------------------------------

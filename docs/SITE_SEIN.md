@@ -28,6 +28,16 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 14 dec 2026 — Forever: route-lijn op de wereldkaart
+- Tag + commit:   geen tag / de commit die deze regel bevat
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, niet getest)
+- Speler ziet:    Met een pijl naar iets ver weg: op de wereldkaart een stippellijn langs de route (wit lopen, blauw
+                  boot/zeppelin, goud vlucht), dezelfde weg als het routepaneel naast de pijl.
+- Knoplabels:     FROUTE_SW (bestaande schakelaar; uitleg in FROUTE_SW_DESC)
+- Commando's:     geen nieuwe (`/mh travel` noemt de lijn)
+- Spel:           Forever
+
 ## 14 dec 2026 — Forever Extras: library books voor elke class + 8 kleine gratis tassen
 - Tag + commit:   geen tag / de commit die deze regel bevat
 - Status:         alleen op main

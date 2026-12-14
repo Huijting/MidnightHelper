@@ -5852,7 +5852,7 @@ ns._mhLocales.enUS = {
 	FROUTE_TITLE = "Route",
 	FROUTE_WALK_FMT = "walk to %s",
 	FROUTE_SW = "Route steps next to the arrow",
-	FROUTE_SW_DESC = "A small panel with every step of the way (flight, boat, teleport, walk), each with its time, and the total. Steps drop off when you have done them. On the flight map, the stop to click gets a gold ring.",
+	FROUTE_SW_DESC = "A small panel with every step of the way (flight, boat, teleport, walk), each with its time, and the total. Steps drop off when you have done them. On the flight map, the stop to click gets a gold ring. On the world map, the way is a dotted line: white = walk, blue = boat or zeppelin, gold = flight.",
 	-- 6 Dec 2026: flight countdown + flight map times (ForeverFlightTimer.lua).
 	FFLY_SW = "Flight timer and flight times",
 	FFLY_SW_DESC = "During a flight, a small panel counts down to the landing with a bar that empties. On the flight map, a flight point's tooltip shows the flight time. Flights you make are learned; until then it is an estimate (~).",

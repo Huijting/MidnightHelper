@@ -1851,6 +1851,16 @@ gebruiken."* Uitslag (bouwchat 15-11, alleen op main, NIET in het spel gezien):
 Hier komt wat Rob goedkeurt, ook wat hij rechtstreeks in de bouwchat vraagt (Rob, 10 nov: *"ja we willen het op 1
 lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met de commit erbij. Na zijn test naar **Af**.
 
+### Forever: route-lijn op de wereldkaart (boot, zeppelin, vlucht) — ✅ JA, GEBOUWD 14 dec, wacht op test
+- Bron: idee 7 van 9 uit andere Forever-addons (Twinmap, GPL; alleen het idee, geen code). Rob via Sparring 14-12,
+  letterlijk op de lijst 1-9: *"Ehm, alle 9"*. Spel: F. Voor wie: iedereen met een pijl naar iets ver weg (zelfde
+  schakelaar als het routepaneel in Quiet helpers, standaard aan; alleen zichtbaar op de open wereldkaart).
+- Wat: dezelfde route als de pijl en het routepaneel, als stippellijn op de wereldkaart: wit lopen, blauw boot/zeppelin/
+  tram/portaal, goud vlucht (rechte lijn tussen de twee flight masters; de echte vlucht buigt, AFGELEID). Teleport =
+  sprong, geen lijn. Ook in OpenMap. Uitlegzin in FROUTE_SW_DESC (7 talen, zelf vertaald).
+- NIET GEMETEN: of de lijn ook op de continent- en wereldkaart staat (C_Map.GetMapPosFromWorldPos in Forever).
+  Diagnose `/mh travel` → regel "map line: …". Zie TESTLIJST "14 dec (route-lijn op de wereldkaart)".
+
 ### Forever: tank-alarm — een monster loopt bij de tank weg — ✅ JA, stille meting GEBOUWD 14 dec, wacht op Robs meting
 - Bron: idee 1 van 9 uit andere Forever-addons (Forever Coop TankWatch; alleen het idee, geen code). Rob via Sparring
   14-12, letterlijk op de lijst 1-9: *"Ehm, alle 9"*; Sparring: "1 eerst (meten)". Spel: F. Voor wie: tanks in een groep.
