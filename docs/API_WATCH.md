@@ -15232,3 +15232,124 @@ Elke regel: `- [JJJJ-MM-DD]` + emoji + vette kop, met de code-toetsing erin
     `#911`-voetangel een vaste regel in `CLAUDE.md` of in `Modules/NativeSettings.lua` verdient: *geef nooit een
     functie als `defaultValue` of `name` aan een `Settings.Register*`-aanroep*. Dat is nu geen bug bij ons; het is een
     regel die een toekomstige bug voorkomt, en of die in de code of in de instructies hoort is Robs keuze.
+- [2026-12-14] 🟢 **Nul [MOET GEFIKST]. Twee NIEUWE forumdraden, allebei over Forever-macro's, en één ervan landt
+  precies op de macro's die MH zelf schrijft: het antwoord in `2447369` legt uit waarom een macro met een
+  `[mod:shift]`-tak op een Shift-toets zijn andere tak nooit meer vuurt. Dat is bij ons [AL AFGEDEKT] door
+  `/mh macros keys`, GEMETEN in de code. Aan alle andere vaste kanten stil: geen nieuwe Blizzard-UI-commit, geen
+  wiki-bewerking, geen nieuwe hotfixsectie, geen nieuw `WoWUIBugs`-issue, geen nieuwe SimC-release.**
+  ⛔ **Eén bron is vandaag NIET gelezen en dat is geen stilte maar een gat: `wago.tools`.** Zie de regel onderaan.
+  - 🔁 **`2447369` post 3 — het antwoord op "de macro werkt alleen op balk 1", en het is GEEN API-grens.** GEMETEN
+    eerstehands op `…/t/macro-problem-wow-forever/2447369.json?nocache=20261214`: de draad staat op **3** posts (was 2);
+    post 3 is van speler *Tinker* (geen Blizzard), **14 dec 04:05:46 UTC**, letterlijk: *"If the macro is put on an
+    button that has a keybind of “shift-#” (like shift-5) and you are not clicking the button with the mouse but trying
+    to “activate” it by hitting “shift-5” on the keyboard you will never cast Remove Curse. Hold down the shift, the
+    macro swaps to Abolish Poison, hit 5 and Abolish is what it does and you can’t do a Remove Curse."* en *"On the
+    other hand if you put the macro on a keybind of “ctrl-5”, then you can do a remove curse with Ctrl-5 or abolish
+    poison with Ctrl-Shift-5."*
+    ⚠️ **Dit raakt MH rechtstreeks**, want de macro uit de openingspost is vrijwel letterlijk een MH-sjabloon:
+    `Modules/ForeverMacros.lua:475` (Paladin *Holy Light*) is
+    `#showtooltip\n/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] {19750};
+    [@mouseover,help,nodead][help,nodead][@player] {635}` — hetzelfde patroon, andere spreuken. Hetzelfde patroon staat
+    ook op `:496` (Shaman *Healing Wave*) en `:440` (Warrior *Taunt*).
+    🟢 **[AL AFGEDEKT] — GEMETEN door de code te lezen, niet door te hopen.** MH heeft hier sinds 17 nov 2026 een eigen
+    diagnose voor: `/mh macros keys` (`Modules/ForeverMacros.lua:1295-1360` = `MacroMods`/`SplitKey`, en de lus op
+    `:1826-1905`). Die leest per MH+-macro op een Blizzard-balkknop welke modifiers de macro-body test
+    (`MacroMods`, `:1305`) en welke modifier de toets zélf al draagt (`SplitKey`, `:1320`). Staat de macro op
+    `SHIFT-5` en test hij `mod:shift`, dan is `have.SHIFT` waar, slaat de lus die modifier over (`if not have[m] then`,
+    `:1861`) en print de regel **"the key already holds the modifier"** (`:1886`). Het kopcommentaar op `:1819` noemt
+    precies dit geval al als gemeten in de client: *"MH+ Holy Light … key 5: SHIFT-5 is taken by Action Page 5"*, en
+    *"Shift+5 did not cast Flash of Light"*. `Modules/ForeverMacros.lua` staat in `MidnightHelper_Camelot.toc:99`, dus
+    de diagnose draait óók op de 16001-client.
+    ⚠️ **Wel één eerlijk genoteerde NUANCE, geen bug en geen actiepunt.** De melding *"the key already holds the
+    modifier"* zegt wát er aan de hand is, maar niet wát dat kost: dat de andere tak vanaf het toetsenbord
+    **onbereikbaar** is (met de muis werkt hij wel — dat zegt MH al op `:1856`). En bij een macro die **twee of meer**
+    modifiers test en op een toets staat die er één al draagt, verschijnt die melding helemaal niet: de lus controleert
+    dan alleen de ándere modifier en `#parts > 0`, dus de tak die nooit meer vuurt blijft onbenoemd. GEMETEN: **13
+    regels** in `Modules/ForeverMacros.lua` bevatten twee of meer verschillende `mod:`-takken (o.a. `:498` Shaman
+    *Totems* `[mod:shift] … [mod:ctrl] … ; {66842}`, `:524`/`:832` Warlock *Summon*, `:843`). Of dat één extra zin in de
+    melding waard is, is Robs keuze — ik verander niets.
+    ⏳ **Openstaand punt (a) wordt hierdoor SMALLER, maar gaat niet dicht.** Sinds [2026-12-12] staat in mijn logboek de
+    vraag of een MH-Forever-macro op actiebalk 2 of hoger überhaupt vuurt. Post 3 geeft daar een verklaring voor die
+    niets met de balk te maken heeft (de toetsbinding draagt de modifier al), dus de hypothese "balk 2+ vuurt niet" is
+    nu **onondersteund**. ⚠️ AFGELEID, niet bewezen: het is het woord van één speler, Blizzard heeft niet gereageerd en
+    de melder heeft het niet bevestigd. De in-game-test blijft het enige bewijs.
+  - 🔑 **`2448997` — "[spec:n] Conditional Not Working?" (NIEUW, 13 dec).** GEMETEN eerstehands op
+    `…/t/specn-conditional-not-working/2448997.json?nocache=20261214`: aangemaakt **13 dec 07:11:43 UTC**, 3 posts,
+    nul Blizzard-reacties. De melder (*Arawra*, Forever-warlock) letterlijk: *"Is there a way to use the `[spec:n]`
+    conditional in macros in Forever? Even doing `/cast [spec:1] Demon Armor]` always casts no matter which
+    specialization I have currently active, and `[spec:2]` seems to do nothing."* Antwoord van speler *Tinker*
+    (13 dec 14:37): *"I believe the `[known:spell name]` and `[known:spellid]` conditional works in WoWF."*
+    🟢 **[RAAKT ONS NIET] — GEMETEN met positieve controle in dezelfde run.** `grep` over de hele addon (`.lua` +
+    `.xml`, zonder `.git`, `docs`, `tools`, `dist`) geeft **0** treffers op `[spec:` — ook niet samengesteld, want
+    `spec:` zónder haak raakt alleen comments en printregels, nergens een macrotekst. Positieve controle op dezelfde
+    reikwijdte en hetzelfde soort patroon: `[mod:` raakt **97** keer, dus het patroon vindt wat er zéker is en de nul
+    is echt. `[known:` staat er trouwens ook **0** keer: het alternatief uit het antwoord gebruiken wij evenmin.
+  - 💬 **`2449238` — "WowF: Macro to cycle through named targets" (NIEUW, 13 dec 17:07, 1 post, nul antwoorden).**
+    Een speler vraagt om een macro die door benoemde vijanden heen stapt. Geen API-bewering, geen wijziging.
+    [RAAKT ONS NIET].
+  - 🐛 **`WoWUIBugs`: nul nieuwe issues.** GEMETEN eerstehands mét cache-buster op
+    `github.com/Stanzilla/WoWUIBugs/issues?nocache=20261214`: bovenaan staat nog steeds **`#913`** (*"[Retail/Forever]
+    [API Request] Load-Time Addon SHA-256 Content Hash & Origin-Attested `C_ChatInfo.SendAddonMessage`"*, 12 dec),
+    daaronder `#912`, `#911`, `#910` (11 dec) en `#909` (4 dec). Alle vijf zijn op [2026-12-13] al eerstehands getoetst
+    (`#911` en `#910` uitgebreid). Er is niets nieuws om te greppen.
+  - 📚 **Wiki: nul bewerkingen aan de vier API-changes-pagina's sinds 9 dec.** GEMETEN eerstehands via de MediaWiki-API
+    (`warcraft.wiki.gg/api.php?action=query&prop=revisions&titles=…`): nieuwste revisie van
+    `Patch 12.1.0/API changes` = **2026-12-08T05:16:24Z** (Ketho, 66208 b), `Patch 12.1.5/API changes` =
+    **2026-12-08T22:26:17Z** (17765 b, *"/* Blue posts */"*), `Patch 12.1.7/API changes` = **2026-12-08T18:04:24Z**
+    (61576 b, *"/* 2026-11-12 */"*), `Patch 12.2.0/API changes` = **2026-12-09T00:03:13Z** (24826 b, *"/* 2026-12-08
+    */"*). Vijf tot zes dagen oud, en alle vier al in eerdere regels getoetst. Geen delta.
+  - 🧱 **[RAAKT ONS NIET] — nul nieuwe Blizzard-UI-code.** GEMETEN eerstehands met `git ls-remote --heads` op
+    `Gethe/wow-ui-source`: `live` = **`ff5f9e75`**, `ptr` = **`81c2cff5`**, `ptr2` = **`d5933a2b`**,
+    `beta` = **`078d0cf7`**, `forever` = **`733304dd`**, `forever_ptr` = **`2883784e`** — **alle zes byte-voor-byte
+    gelijk** aan mijn meting van gisteren (en van eergisteren). Er is geen diff om te toetsen.
+  - 📰 **Retail-hotfixes: geen nieuwe sectie. Nog steeds *Hotfixes: December 11, 2026* bovenaan.** GEMETEN eerstehands
+    mét cache-buster op `worldofwarcraft.blizzard.com/en-us/news/24315749?nocache=20261214`: titel onveranderd, bovenste
+    sectie onveranderd **December 11, 2026** (Talebound-tuning, Darkhaven, Greenthistle Wood), en die sectie is op
+    [2026-12-12] al getoetst — nul addon-/API-regels. Geen hotfix van 12 of 13 dec.
+  - 🧰 **SimC-addon: geen nieuwe release sinds `12.1.7-01`.** GEMETEN eerstehands mét cache-buster op
+    `github.com/simulationcraft/simc-addon/releases?nocache=20261214`: bovenaan nog steeds `12.1.7-01`,
+    *"07 Dec 22:50"*, commit `52b37fe`, enige regel *"Update version for 12.1.7 to avoid out-of-date warning"*. Zeven
+    dagen oud en op [2026-12-08] al getoetst (TOC-bump, geen formaatwijziging), dus niets nieuws te toetsen aan
+    `ItemString` en `ns.BuildSimcProfile` in `Modules/SimcExport.lua`.
+  - ⛔ **NIET GEMETEN vandaag: `wago.tools`, dus geen build-vergelijking.** Eerlijk melden in plaats van weglaten: ik
+    heb de buildlijst **niet** kunnen lezen. `curl` op `wago.tools` wordt door de netwerkregels van deze cloud-sessie
+    geweigerd (`connect_rejected, HTTP 403`), en **vier** pogingen via Exa — `wago.tools/builds` met drie verschillende
+    cache-busters plus `wago.tools/api/builds` — gaven alle vier `CRAWL_LIVECRAWL_TIMEOUT`. Een WebSearch als
+    tegenlezing leverde niets over een 1.60-build van december op. **Dus: of er sinds gisteren een nieuwe retail-, PTR-
+    of `wowf`-build is, weet ik vandaag niet.** Wat ik er wél naast kan leggen: de zes branch-heads van
+    `Gethe/wow-ui-source` zijn onveranderd (zie boven), en een nieuwe client-build gaat normaal met nieuwe UI-code
+    gepaard — dat maakt een nieuwe build **onwaarschijnlijk**, maar dat is AFGELEID, geen meting. Laatst gemeten stand
+    (gisteren): retail **12.1.7 (71423)**, PTR **12.2.0 (71371)**, Forever **1.60.1 (71346)**.
+  - 🗡️ **Forever:** de twee nieuwe forumdraden hierboven gaan **allebei** over de Forever-client en zijn daar allebei
+    getoetst (`2448997` [RAAKT ONS NIET], `2447369` [AL AFGEDEKT] via `/mh macros keys`, dat in
+    `MidnightHelper_Camelot.toc:99` meelaadt). `forever` en `forever_ptr` van `Gethe/wow-ui-source` staan onveranderd op
+    **`733304dd`** / **`2883784e`**. Omdat `wago.tools` vandaag niet te lezen was, is er **geen** DB2-vergelijking
+    gemaakt zoals `docs/WATCHER_FOREVER.md` die bij een nieuwe `wowf`-build vraagt — en ik kan ook niet bewijzen dát er
+    geen nieuwe build is (zie de regel hierboven). De Forever-hotfixdraad `t/2403040` heeft als bovenste sectie
+    onveranderd **December 11, 2026** (Mage/Priest/Warlock absorb-ranks, Hyjal Summit, Alchemy-reagenskosten), op
+    [2026-12-12] al volledig getoetst.
+    - ⚔️ **Wapenadvies: niets dat het register raakt (gelezen: de 11-decembersectie van *WoW: Forever Hotfixes*
+      (`t/2403040`, post 1), de UI-and-Macro-categorie via `latest.json` plus de drie draden met nieuwe posts, de
+      issuelijst van `Stanzilla/WoWUIBugs`, de vier API-changes-wikipagina's via de MediaWiki-API, en de `forever`- en
+      `forever_ptr`-takken van `Gethe/wow-ui-source`).** ⚠️ **Eerlijk over de reikwijdte:** er is vandaag géén nieuwe
+      Blizzard-tekst over Forever bijgekomen, dus er was niets nieuws om de 53-termenlijst onderaan
+      `docs/forever/WAPENADVIES_FEITEN.md` tegenaan te leggen. De drie nieuwe/bijgewerkte forumdraden gaan over
+      macro-conditionals en toetsbindingen en noemen geen wapen, wapenvaardigheid, stat of imbue. De volledige
+      termentoets van [2026-12-12] op de 11-decsectie staat en blijft gelden. Er gaat dus **geen** regel naar de
+      sparring-chat.
+  - ⏳ **Nog open uit eerdere runs.** **Vandaag gesloten:** niets. **Vandaag smaller geworden:** (a) — zie de nuance bij
+    `2447369` hierboven; de hypothese "balk 2+ vuurt niet" is onondersteund, de in-game-test blijft nodig. **Nieuw open
+    vandaag:** of `wago.tools` morgen wél te lezen is; lukt het twee dagen op rij niet, dan is de build-bewaking
+    structureel kapot en moet er een tweede bron bij. **Ongewijzigd open, en vandaag NIET opnieuw gemeten** (ze staan
+    onveranderd in mijn regels van [2026-12-04] t/m [2026-12-13]): (b) de 39 verouderde `dur`-waarden in
+    `Modules/ForeverReadyBoardData.lua` (inhoudelijk, voor `docs/CONTENT_WATCH.md`); (c) of er op Robs account een
+    "extended" (authenticator-)bagslot bestaat; de schermvullende `DragUnderlay` van `Blizzard_MultiSelect` tegenover
+    MH's versleepbare balken; het `ConvertValue`-mechanisme in Edit Mode tegenover MH's layout-snapshots; de reikwijdte
+    van "TOC metadata capped at 16 KiB" en de 300-addon-grens; de `issecretvalue`-guard op de vier `CharKey`-plekken met
+    `UnitFullName("player")`; de `:SetTexCoord(`/`:SetRotation(`-tellingen; het redactietijdstip van
+    Forever-hotfixsecties (revisie-API 403, dus "nieuw sinds gisteren" blijft AFGELEID uit mijn eigen logboek); en de
+    in-game-test van `/mh block check`.
+  - 🔧 **Repo-staat: alleen `docs/API_WATCH.md` aangeraakt.** `docs/NEXT_SESSION.md` heb ik bewust **niet** bijgewerkt:
+    mijn opdracht verbiedt elk ander bestand dan dit. ⚠️ Twee dingen horen elders en moeten door een mens: de nuance bij
+    `/mh macros keys` (één extra zin in de melding, of niet — `Modules/ForeverMacros.lua:1886` en de 13 multi-modifier-
+    sjablonen), en de `#911`-regel uit gisteren, die nog steeds open staat.
