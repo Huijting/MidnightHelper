@@ -17,6 +17,22 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 14 dec (Bouwchat 14-12) — de stand
 
+⏭️⏭️⏭️⏭️⏭️⏭️⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (12) of later) — DE RIJ** (Bouwchat (11) wisselt om de context;
+   alles gepusht t/m de commit die dit blok bevat; geen release). Klaar in (11): idee 9 optie A (f18bf33), portie 10
+   Evoker (58cb0f3), portie 11 Paladin + DK (2ac83ac). Details: ✅ 🐉 🛡️ hieronder.
+   1. **Portie 12 Rogue 259 (Assassination), 261 (Subtlety)** — de LAATSTE 2 kaarten met `stampOnly` (GEMETEN, grep
+      PlayCards.lua r.323 en r.339). Daarna zijn alle 40 kaarten echt nagekeken voor 12.1.7.
+   2. Wacht op Rob: idee 1 tank-alarm (groepsmeting nodig). Agility Ret/Enh is al gebouwd (f65b000).
+   3. Werkwijze die werkte (portie 10 + 11): A per spec tegelijk (`mh-research`, "~50 stappen", schrijf ruim op tijd,
+      lees DB2-CSV's DIRECT in `%LOCALAPPDATA%\MidnightHelper\gamedata_cache\db2\12.1.7.71423\`, NIET probe_job.txt);
+      na elk A meteen B met A's punten IN de opdracht. Quizregel meegeven (code PlayCards.lua r.694-710: alleen het
+      ANTWOORD mag niet 2x staan; een andere spell 2x mag). en/nl zelf, rest één mh-writer (de/fr/es/pt/it in
+      Translations2026.lua, ruRU.lua, esMX.lua: laat hem esMX-namen nakijken), check_drift --mark, steekproef 1x-regel
+      per taal, syntax, lint als laatste.
+   4. Kleine open punten (niet gebouwd): Unholy 252_HERO1 zegt nog "no extra button … just play the steps" (Frost kreeg
+      de Frostwyrm's Fury-zin; voor Unholy is dat Army of the Dead: NIET nagekeken). Prot 66 HERO1 "lights up" NIET
+      GEMETEN. Ret W4 Greater Judgment in elke build NIET GEMETEN.
+
 🛡️ **PORTIE 11 PALADIN + DK GEBOUWD (Bouwchat 14-12 (11))** — A + B per spec (8× `mh-research`), verslagen
    `docs/speltips_1217/RONDE_{A,B}_{70,66,250,251}_*`. Geen 12.1.7-wijziging voor deze specs gevonden.
    - Ret 70: alleen quiz. S1 noemde Avenging Wrath 2x zonder override → quiz vroeg Wake of Ashes; nu [1] = 343527
