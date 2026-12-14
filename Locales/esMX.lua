@@ -707,7 +707,7 @@ for k, v in pairs({
 	PLAYCARD_1468_S3 = "Gasta Esencia en {SPELL:364343}. ¿Se ilumina Ráfaga esencial? {SPELL:355913}: es gratis.",
 	PLAYCARD_1473_HERO1 = "Celatempus (el mejor esta temporada): {SPELL:370553} también te hace más rápido. Púlsalo siempre que esté listo; júntalo con {SPELL:403631} solo cuando los dos estén listos.",
 	PLAYCARD_1473_HERO2 = "Dracomandante: {SPELL:395160} pega más fuerte. No hay botones nuevos, pero con Maniobrabilidad {SPELL:403631} vuela en línea recta: dirígelo, y vuelve a pulsarlo para aterrizar en cuanto tu escuadrón haya disparado (unos 2 segundos).",
-	PLAYCARD_1480_HERO2 = "Aniquilador (el mejor esta temporada): con 3 acumulaciones de Lluvia del Vacío, {SPELL:1226019} enseguida. En las dos rutas de héroe: como demonio, {SPELL:1221150} siempre que se ilumine.",
+	PLAYCARD_1480_HERO2 = "Aniquilador (más seguro y sencillo, y la mejor opción para M+): con 3 acumulaciones de Lluvia del Vacío, {SPELL:1226019} enseguida. Como demonio, {SPELL:1221150} siempre que se ilumine.",
 	PLAYCARD_251_HERO2 = "Jinete del apocalipsis: ningún botón extra. Los jinetes vienen solos; sigue los pasos de arriba.",
 	PLAYCARD_252_AOE = "Pon {SPELL:43265} debajo del grupo de enemigos (con el talento Ciclo de la muerte). 3 o más enemigos: {SPELL:207317} en vez de {SPELL:47541}. Durante Forbidden Knowledge, espera a que haya 4 enemigos.",
 	PLAYCARD_252_HERO1 = "Jinete del apocalipsis: ningún botón extra. Los jinetes vienen solos; sigue los pasos de arriba.",

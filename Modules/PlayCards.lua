@@ -409,19 +409,24 @@ local CARDS = {
 	},
 	[577] = { -- Havoc Demon Hunter
 		steps = 5, aoe = true, hero = 2,
-		source = "Method 16 Oct · Icy Veins 12 Oct · Wowhead 13 Oct 2026", -- HERO1 rewritten on these, 22 Oct 2026 (playcard-finish)
+		source = "Method 10 Dec · Icy Veins 30 Nov · Wowhead 13 Oct 2026",
 		-- Why lines 11 Oct 2026, docs/WHY_DEMONHUNTER_2026-10-11.md. S1: The Hunt waits for Eye Beam (Eternal Hunt apex).
-		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
+		-- 14 Dec 2026 (12.1.7, docs/speltips_1217/RONDE_{A,B}_577_*): W5 auto attacks are the MAIN Fury source (Demon Blades
+		-- baseline since 12.0, SpecializationSpells 203555); HERO1 "Delves" kept (Wowhead "Delves (Best)", Icy Veins Delve build).
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { [1] = 191427, [3] = 258860, [4] = 162794, [5] = 232893, AOE = 258920 },
 	},
 	[581] = { -- Vengeance Demon Hunter
 		steps = 5, aoe = true, hero = 2,
-		source = "Icy Veins 12 Oct · Method 14 Oct · Wowhead 13 Oct 2026",
+		source = "Method 2 Dec · Icy Veins 30 Nov · Wowhead 24 Nov 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
-		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
+		-- 14 Dec 2026 (12.1.7, docs/speltips_1217/RONDE_{A,B}_581_*): "about a third" -> "a big part" (32.5% bare, ~42% with
+		-- the guide talents, AFGELEID); Untethered Rage 1270448: 6 / 3 souls. Quiz S2 asked Demon Spikes like S1 -> Fiery
+		-- Brand (a talent: a max-level player without it gets no S2 question, B).
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
-		quizAnswer = { [3] = 263642 },
+		quizAnswer = { [2] = 204021, [3] = 263642 },
 	},
 	[1467] = { -- Devastation Evoker
 		steps = 4, aoe = true, hero = 2,
@@ -451,11 +456,15 @@ local CARDS = {
 	},
 	[1480] = { -- Devourer Demon Hunter
 		steps = 5, aoe = true, hero = 2,
-		source = "Wowhead 22 Oct · Method 18 Oct · Icy Veins 12 Oct 2026", -- HERO1 rechecked 9 Nov 2026 (mh-research)
+		source = "Method 2 Dec · Icy Veins 30 Nov · Wowhead 26 Nov 2026",
+		-- 14 Dec 2026 (12.1.7, docs/speltips_1217/RONDE_{A,B}_1480_*): AOE had "Eradicate" as a loose word (2 quiz gaps) and
+		-- "skip plain Reap" (guides: Reap at 4+ souls); hero labels per content (Void-Scarred Delves, Annihilator M+);
+		-- Eradicate grabs 4 souls, 10 with Moment of Craving 1238488 (DB2 1227619 s2 + 1238495 s1, GEMETEN); S4/W4 Soul
+		-- Immolation also as the form ends.
 		-- 9 Nov 2026 (Rob: "los ook de foute demon hunter zo speel je kaarten op"): HERO1 rewritten for 12.1.5, measured in
 		-- DB2 12.1.5.70783 (452409 resets Voidblade + Soul Immolation, 452415: Collapsing Star resets The Hunt) and the
 		-- three guides (The Hunt still right before Meta; Pierce the Veil + Predator's Wake before every Star).
-		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { [2] = 1226019, [5] = 473662 },
 	},

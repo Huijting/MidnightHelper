@@ -35,6 +35,18 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (Demon Hunter-speltips 12.1.7) — MIDNIGHT (`/reload` is genoeg)
+
+Portie 9: de speelkaarten van Havoc, Vengeance en Devourer Demon Hunter zijn nagekeken.
+- [ ] Vengeance, quiz stap 2: vraagt hij nu Fiery Brand (niet weer Demon Spikes, zoals stap 1)? Zonder Fiery Brand
+      als talent hoort stap 2 geen vraag te hebben.
+- [ ] Devourer, quiz bij "meer vijanden": één gat in de zin (Eradicate), niet twee? Typ bij een fout
+      `/mh playcards check` en stuur de regels.
+- [ ] Devourer: lees in het spel de tooltip van Eradicate. Hoeveel souls pakt hij: 4, of 10 met Moment of Craving?
+      Zo zegt de kaart het nu.
+- [ ] Devourer, hero-regels: Void-Scarred "top pick for Delves", Annihilator "top pick for Mythic+"; na de dubbele
+      punt staat nu een spatie.
+
 ## 14 dec (Agility voor Ret en Enh) — FOREVER (`/reload` is genoeg)
 
 Agility telt nu meer mee voor een Retribution Paladin en een Enhancement Shaman (groene regel in de tooltip, de

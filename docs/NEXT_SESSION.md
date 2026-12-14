@@ -20,7 +20,7 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 ⏭️⏭️⏭️⏭️⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (10) of later) — DE RIJ** (Bouwchat (9) stopt: Rob herstart de pc;
    alles gepusht t/m de commit die dit blok bevat; geen release). Klaar in (9): idee 7 route-lijn (90ecf6d), portie 8
    Monk (35dc8c0); details in de blokken 🧘 en 🗺️ hieronder.
-   1. **Portie 9 Demon Hunter 577, 581, 1480: NIET begonnen** (geen helpers gestart, geen verslagen). Begin met 3× ronde A.
+   1. ✅ Portie 9 Demon Hunter: GEBOUWD in (10), zie 😈 bovenaan. Agility Ret/Enh (3b) ook gebouwd (💪).
    2. Daarna idee 9 (kaart per dungeon/raid met bazen + pad, groot); daarna portie 10 Evoker (+ 1473 S4 quiz-override:
       de laatste "2x genoemd").
    3. Wacht op Rob/Sparring (NIET bouwen zonder Robs ja): Agility Ret/Enh (3b) en de tankprobe-uitslag (3c).
@@ -30,6 +30,21 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
       (keuzeknoop met verschillende namen), zie PlayCards.lua `GetPlayCardQuiz`.
    5. Forever 71427: DB2-vergelijking zodra wago hem heeft (regel ⚠️ hieronder).
    6. Grep-valkuil (GEMETEN vandaag): `glob` met `{Modules/…,Locales/…}` gaf vals leeg; zet de map in `path`.
+
+😈 **PORTIE 9 DEMON HUNTER GEBOUWD (Bouwchat 14-12 (10))** — A + B per spec (6× `mh-research`), verslagen
+   `docs/speltips_1217/RONDE_{A,B}_{577,581,1480}_*`. Volgende: idee 9 (groot), dan portie 10 Evoker (+ 1473 S4).
+   - Havoc 577: alleen W5 ("but slowly" fout: auto attacks = HOOFDbron van Fury, Demon Blades baseline sinds 12.0,
+     SpecializationSpells 203555 GEMETEN). HERO1 "Delves" bleef (B: Wowhead "Delves (Best)", Icy Veins Delve-build).
+   - Vengeance 581: S2/W2 "about a third" → "a big part" (32,5% kaal, ~42% met gids-talenten, AFGELEID); W4/TERMS
+     6/3 souls met Untethered Rage 1270448; quiz S2 vroeg Demon Spikes zoals S1 → quizAnswer [2] = 204021 Fiery Brand
+     (talent: zonder hem geen S2-vraag).
+   - Devourer 1480: AOE had los "Eradicate" (2 gaten) + "skip plain Reap" (gidsen: Reap bij 4+) → nieuwe zin; HERO1
+     spatie + labels per inhoud (Void-Scarred Delves, Annihilator M+), "On both hero paths" weg; WAOE: Eradicate 4
+     souls, 10 met Moment of Craving 1238488 (DB2 GEMETEN); S4/W4 Soul Immolation ook als de vorm afloopt.
+   - Vertaald: en/nl zelf, de/fr/es/pt/it/ru(+esMX) via mh-writer; check_drift --mark. Nog 9 kaarten `stampOnly`
+     (GEMETEN, grep: 10 treffers incl. de commentaarregel). TESTLIJST "14 dec (Demon Hunter-speltips 12.1.7)".
+   - ⚠️ Les: helpers delen `probe_job.txt` en overschreven elkaars jobs (A 1480). B-opdrachten lieten ze daarom de
+     gamedata-cache-CSV's direct lezen (`%LOCALAPPDATA%\MidnightHelper\gamedata_cache\db2\12.1.7.71423\`); werkte.
 
 💪 **AGILITY RET/ENH GEBOUWD (Bouwchat 14-12 (10))** — Rob via Sparring 14-12 (2), letterlijk: *"Wat die acute betreft,
    heb ik geen idee waar je het over hebt, dus graag jouw advies."* ("acute" = Agility, Willow) → advies B.
@@ -193,6 +208,10 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
       30 s elke seconde alle nameplate1-40: aanvalbaar, in combat, UnitDetailedThreatSituation("player", plate) ok /
       secret / nil / error, en plate-target = jij? Tellingen + 30 voorbeelden in `ns.db.foreverTankProbe`, samenvatting
       in chat. Wacht op Robs meting in een dungeon (TESTLIJST "14 dec (tank-alarm: eerst meten)"); daarna pas bouwen.
+      🧪 **UITSLAG 1 (Sparring 14-12 (2), 14 dec 21:09, GEMETEN in Forever-SV foreverTankProbe):** beer, in de wereld,
+      30 ticks: plates 66, inCombat 41, threat secret 38 / nil 28, target "you" leesbaar 38 / none 28. Threat-getallen
+      onleesbaar, het doel van een mob via `nameplateN-target` wél (AFGELEID: alarm op target i.p.v. threat). NIET GEMETEN:
+      "target = andere speler" in een groep → later één groeps-/dungeonmeting vragen. Nog niet bouwen (Sparring: eerst DH).
       Volgorde daarna (Sparring 14-12 (2)): idee 2, 6, 8, 7, 9.
    3b. ✅ **GEBOUWD 14 dec avond (Bouwchat 14-12 (10)), zie 💪 bovenaan.** Oud: Agility Ret/Enh GEMETEN, wacht op Rob via Sparring (Sparring 14-12 (2): *"zet het in de rij en laat het
       nameten (A+B), maar BOUW het niet zelf"*). Verslagen `docs/forever/AGI_RET_ENH_{A,B}_2026-12-14.md`. Advies B (naar
