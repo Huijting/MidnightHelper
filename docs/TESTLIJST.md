@@ -42,13 +42,19 @@ Nieuw: je kunt bij Feral kiezen voor beer (tank). Kat blijft standaard.
       Feral staat nu "Do damage as a cat …". Kies de beer-knop. In chat staat "direction for this character: Feral …:
       bear (tank)".
 - [ ] `/mh direction check` zegt onderaan: "Feral as a bear (tank): yes".
-- [x] (Rob, 14 dec, twee screenshots via Sparring 14-12) **Doe dit nu** → stats: "Stamina, then Armor, then Agility"
+- [x] (14 dec: bevestigd met twee screenshots van Rob met de beer-keuze aan, via Sparring 14-12; niet met Robs eigen
+      woorden) **Doe dit nu** → stats: "Stamina, then Armor, then Agility"
       (niet meer Agility/Strength zoals bij de kat).
 - [ ] Heb je een talentpunt vrij: **Doe dit nu** noemt een beer-talent. `/mh talent` toont een beer-lijst (de bron
       noemt de beer).
 - [ ] Muis over een item met veel **Stamina** of **Armor**: de groene regel zegt nu "beter" waar de kat "niet beter"
       zou zeggen. Daaronder een **lichtblauwe** regel: "As a cat (damage) this is not better." Die regel komt alleen
       als kat en beer het oneens zijn.
+- [ ] **Makkelijker (14 dec)**: muis over een stuk gear, typ dan `/mh geartip feral`. Chat zegt "as a cat: …" en "as a
+      bear: …". Staat er bij de één BETTER en bij de ander "not better", dan hoort de lichtblauwe regel in de tooltip.
+      Voorbeeld (AFGELEID): draag je de Bounty Hunter's Ring (+3 Agility, +1 Stamina), dan is een ring met alleen
+      Stamina (+4) beter voor de beer en niet voor de kat.
+- [ ] De groene regel zegt nu "main stats for a Druid, Feral …: bear (tank)" (komma, geen dubbele haakjes).
 - [ ] Kies weer gewoon **Feral** (de kat): alles is zoals eerst; de lichtblauwe regel zegt dan "As a bear (tank) …"
       bij items waar de beer het anders ziet.
 - [x] (Rob, 14 dec, screenshot via Sparring 14-12) **Doe dit nu → Coming up (next 3 levels)**: met je Druid van 22

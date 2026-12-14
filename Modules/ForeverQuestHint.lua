@@ -329,6 +329,8 @@ end
 --- The stat def for this character: by direction/role since 16 Nov 2026 (ns.ForeverStatDef), else the class table.
 -- 14 Dec 2026 (Feral bear, Rob's "A en C"): set only while ns.ForeverGearTipTextAs runs, to "bear" or "cat".
 local forcedAs
+-- 14 Dec 2026: the last item link the tooltip line looked at, for /mh geartip feral (both verdicts without a hunt).
+local tipLastLink
 local function StatDef(token)
 	if ns.ForeverStatDef then
 		return (ns.ForeverStatDef(token, forcedAs))
@@ -499,6 +501,11 @@ local function WhoFor(token)
 	if ns.GetForeverDirection then
 		local ok, band, tree = pcall(ns.GetForeverDirection)
 		if ok and band and type(tree) == "string" and tree ~= "" then
+			-- 14 Dec 2026 (Rob's tooltip: "(Feral Combat: bear (tank)))"): a tree name with its own brackets (the Feral bear)
+			-- gets a comma instead, so the brackets do not nest.
+			if tree:find("(", 1, true) then
+				return ("%s, %s"):format(cls, tree)
+			end
 			return ("%s (%s)"):format(cls, tree)
 		end
 	end
@@ -1350,6 +1357,7 @@ if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and
 				tipLast = "no readable item link"
 				return
 			end
+			tipLastLink = link -- for /mh geartip feral
 			if CannotUse(data) then
 				tipLast = "red line in the tooltip: you cannot use or wear it (yet)"
 				return
@@ -1402,6 +1410,22 @@ end
 --- /mh geartip [on|off]: the switch, and the last decision (its normal result is silence, CLAUDE.md).
 function ns.ForeverGearTipSlash(arg)
 	arg = (arg or ""):lower()
+	-- 14 Dec 2026 (Rob: hard to find an item where cat and bear disagree): the last hovered item, judged as a cat AND as a
+	-- bear, through the same function the light-blue tooltip line uses (ns.ForeverGearTipTextAs). Any Druid.
+	if arg == "feral" then
+		if not tipLastLink then
+			print(PREFIX .. "geartip feral: hover a piece of gear first, then type this again.")
+			return
+		end
+		for _, as in ipairs({ "cat", "bear" }) do
+			local text, why = ns.ForeverGearTipTextAs(tipLastLink, as)
+			print(PREFIX .. ("as a %s: %s"):format(as, text and ("BETTER - " .. text) or ("not better - " .. tostring(why))))
+		end
+		local bear = ns.ForeverFeralBear and ns.ForeverFeralBear()
+		print(PREFIX .. ("your choice now: %s; the light-blue line shows only when the two above differ (better vs not), "
+			.. "and only while your direction is Feral."):format(bear and "bear" or "cat"))
+		return
+	end
 	if arg == "on" or arg == "off" then
 		if ns.db then
 			ns.db.foreverGearTip = (arg == "on")

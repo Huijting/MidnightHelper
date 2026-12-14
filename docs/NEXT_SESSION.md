@@ -37,6 +37,12 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      Daarna Rob *"a:"*: de "For <boom>: <talent> (… level N)"-regel onder Coming up (ForeverDoNow.lua, ns.ForeverDirectionTalents)
      alleen als N ≤ level + 3, voor elke class (was: altijd het volgende talent, ook Primal Bite 40 op level 22).
      ✅ GETEST (Rob, screenshot, fe6279e): op 22 weg. Open: "vanaf 37 wel".
+   - Robs tooltip-test (Bounty Hunter's Ring, leeg slot): groene regel OK, geen lichtblauwe (klopt: leeg slot = beide
+     beter). Nieuw: `/mh geartip feral` = het laatst gehoverde item als kat én als beer (zelfde functie als de regel).
+     "a Druid (Feral Combat: bear (tank))" → "a Druid, Feral Combat: bear (tank)" (WhoFor, ForeverQuestHint.lua).
+     "Scored for Feral · Dungeon" en het blok "Balance / Feral (Damage) / Feral (Tank) …" op zijn screenshot zijn NIET van
+     MH (grep "Scored for" in alle AddOns-lua: 0, positieve controle "over what you wear" wel in MH). Het blok is volgens
+     Rob van Pawn (*"ik denk van pawn"*); van wie "Scored for" komt is niet gemeten.
    - 7 sleutels (FDIR_DRUID_BEAR*, FDIR_DRUID_2_CAT, FGEAR_FERAL_*) in en/nl (zelf) en de/fr/es/pt/ru (mh-writer, van
      ons); itIT bewust Engels zoals alle FDIR-teksten. locale_probe GEMETEN OK.
 
