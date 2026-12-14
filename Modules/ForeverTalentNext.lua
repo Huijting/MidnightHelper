@@ -249,6 +249,41 @@ local ORDERS = {
 			S(104922, 17069, "Naturalist", 5),
 			S(104919, 16833, "Natural Shapeshifter", 1),
 		} },
+		-- Feral as a BEAR (tank), 14 Dec 2026 (Rob via Sparring 14-12: "A en C"; used only when the player picked the bear
+		-- button, ns.ForeverFeralBear, see Order() below). Research docs/forever/DRUID_BEER_TALENTEN_{A,B}_2026-12-14.md:
+		-- every node/spell GEMETEN in DB2 1.60.1.71346 (tree 1089; Lacerate and Primal Bite by A and B, Reflection and
+		-- Swiftmend by B), every step buyable (row gates and arrows, AFGELEID by B). Source = B's advice: the only guide for a
+		-- tank WHILE levelling with an author, a date and all 51 points per level (build 1, 0/34/17). It is a hybrid: it also
+		-- takes cat talents (Furor, Predatory Discipline, Shifting Power) and skips Thick Hide / Natural Reaction, which the
+		-- pure bear lists take (undated sources).
+		bear = { source = "Wowhead, Feral Druid Tank Leveling Guide by L0uki (updated 7 Dec 2026), bear",
+			note = "Bear tank while levelling. Pure bear lists (no author or date) take Thick Hide and Natural Reaction "
+				.. "instead of Furor, Predatory Discipline and Shifting Power.", steps = {
+			S(104938, 16934, "Ferocity", 5),
+			S(104939, 17056, "Furor", 3),
+			S(104943, 17002, "Feral Swiftness", 2),
+			S(104944, 1238122, "Feral Charge", 1),
+			S(104948, 16998, "Savage Fury", 2),
+			S(104946, 16942, "Sharpened Claws", 2),
+			S(104949, 1328617, "Lacerate", 1),
+			S(104951, 1328613, "Predatory Discipline", 1),
+			S(104952, 16972, "Predatory Strikes", 3),
+			S(104955, 17007, "Leader of the Pack", 1),
+			S(104950, 1223242, "Natural Instinct", 2),
+			S(104947, 16958, "Blood Frenzy", 1),
+			S(104939, 17056, "Furor", 4),
+			S(104953, 1223246, "Rend and Tear", 4),
+			S(104939, 17056, "Furor", 5),
+			S(104956, 407995, "Primal Bite", 1),
+			S(113563, 1322605, "Shifting Power", 1),
+			S(104958, 17003, "Heart of the Wild", 5),
+			S(104922, 17069, "Naturalist", 5),
+			S(104919, 16833, "Natural Shapeshifter", 3),
+			S(104920, 17106, "Reflection", 3),
+			S(104912, 18562, "Swiftmend", 1),
+			S(104953, 1223246, "Rend and Tear", 5),
+			S(104947, 16958, "Blood Frenzy", 2),
+		} },
 		-- Balance (band 1), 1 Dec 2026 (Rob via Sparring 01-12: "advies"): the levelling order of a Restoration Druid
 		-- UNDER 40 (HEAL_LEVEL below; MH's Resto panel plays Moonfire/Wrath alone). wowfdb.com "Balance Druid: Leveling"
 		-- (no author/date; written for build 71139 and Blizzard's 25 Nov Balance rework, read 1 Dec). Two independent
@@ -683,6 +718,12 @@ local function Order()
 		band, src = DEFAULT[cls], "no direction chosen: the class's levelling tree"
 	end
 	local byClass = ORDERS[cls]
+	-- 14 Dec 2026 (Rob via Sparring 14-12: "A en C"): a Feral who chose the bear gets the bear order (ns.ForeverFeralBear,
+	-- ForeverDirection.lua). Same tree, same band; only the order differs. src stays "your direction" (the line needs no
+	-- "choose a direction" hint); /mh talent prints the order's source, which names the bear.
+	if cls == "DRUID" and band == 2 and byClass and byClass.bear and ns.ForeverFeralBear and ns.ForeverFeralBear() then
+		return byClass.bear, band, src, cls
+	end
 	return byClass and band and byClass[band], band, src, cls
 end
 

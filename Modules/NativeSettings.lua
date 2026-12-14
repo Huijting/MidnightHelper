@@ -436,7 +436,11 @@ end
 -- Openen (launcher-knop + /mh settings)
 --------------------------------------------------------------------------------
 
-function ns.OpenNativeSettings()
+--- @param elementName string|nil  14 Dec 2026 (Rob's test: "Show this setting" opened the panel at the top, "even
+--- zoeken"): the setting's label, passed as Settings.OpenToCategory's second argument so the panel scrolls to that row.
+--- Found as a candidate in another retail addon (MythicDungeonTools); MEASURED in Forever by Rob, 14 Dec 2026 ("hij
+--- sprong naar de regel"). A client that ignores it opens the panel at the top, as before.
+function ns.OpenNativeSettings(elementName)
 	-- Opening the Blizzard settings calls the protected OpenSettingsPanel(), which is
 	-- blocked in combat (ADDON_ACTION_BLOCKED). Don't attempt it; tell the player instead.
 	if InCombatLockdown and InCombatLockdown() then
@@ -446,10 +450,22 @@ function ns.OpenNativeSettings()
 		return false
 	end
 	if Settings and Settings.OpenToCategory and ns.settingsCategory then
+		if type(elementName) == "string" and elementName ~= "" then
+			local ok = pcall(Settings.OpenToCategory, ns.settingsCategory:GetID(), elementName)
+			ns._lastNativeScrollTo = elementName .. (ok and " (asked)" or " (error; opened without it)")
+			if ok then
+				return true
+			end
+		end
 		Settings.OpenToCategory(ns.settingsCategory:GetID())
 		return true
 	end
 	return false
+end
+
+--- The value Blizzard's panel shows for a variable (its proxy), for /mh switchoff. nil = not in the panel.
+function ns.NativeSettingValue(variable)
+	return proxy[variable]
 end
 
 --------------------------------------------------------------------------------

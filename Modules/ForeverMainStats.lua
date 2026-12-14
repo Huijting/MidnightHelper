@@ -216,10 +216,43 @@ local TANK = {
 	DRUID = { main = { "STAMINA", "AGILITY" }, armor = true },
 }
 
+-- 14 Dec 2026 (Rob via Sparring 14-12: "A en C"): a Feral who chose the bear (ns.ForeverFeralBear) is judged as a tank in
+-- the tooltip, the quest hint and "Do this now". Order = the TANK.DRUID row above (Stamina, Armor, Agility).
+-- Weights per point (Stamina = 1), docs/forever/DRUID_BEER_STATS_{A,B}_2026-12-14.md (A Sonnet, B Opus, both agree):
+--   GEMETEN: Strength = 2 attack power, Agility = 0 attack power in Bear/Dire Bear (ChrClasses); Stamina = 15 health
+--   (hotfix 1 Dec); Bear Form +180% armor from items, Dire Bear Form +360% from level 40.
+--   AFGELEID (sims of Wowhead/Method, scaled): Strength 0.45, Agility 0.4-0.64 (here 0.5 = the second main stat, so the
+--   text keeps "Stamina, then Armor, then Agility"), Armor 0.10 below 40 and 0.17 from 40 (Dire Bear doubles it; B).
+--   Intellect and Spirit 0. Open (only a test in game settles it): is green "+armor" multiplied too?
+local function BearRow(armorW)
+	return { role = "tank", main = { "STAMINA", "AGILITY" }, stamTie = false, armor = true,
+		minor = { STRENGTH = 0.45, ARMOR = armorW } }
+end
+local BEAR_LOW, BEAR_HIGH = BearRow(0.10), BearRow(0.17)
+local DIRE_BEAR_LEVEL = 40 -- Dire Bear Form (B: GEMETEN)
+
 --- The stat def for this class and this character's direction: def, role, source ("direction N" or "class default").
-function ns.ForeverStatDef(token)
+--- `as` (14 Dec 2026, the Feral bear): "bear" or "cat" asks for that Feral row whatever the choice is (the tooltip's
+--- second line for a Feral, ForeverQuestHint.lua); nil = this character's own choice.
+function ns.ForeverStatDef(token, as)
 	local base = ns.FOREVER_MAIN_STATS[token]
 	local band = ns.GetForeverDirection and ns.GetForeverDirection()
+	if token == "DRUID" and (as == "bear" or as == "cat") then
+		band = 2
+	end
+	if token == "DRUID" and band == 2 then
+		local bear
+		if as then
+			bear = (as == "bear")
+		else
+			bear = ns.ForeverFeralBear and ns.ForeverFeralBear() or false
+		end
+		if bear then
+			local lvl = (UnitLevel and UnitLevel("player")) or 1
+			local row = (lvl >= DIRE_BEAR_LEVEL) and BEAR_HIGH or BEAR_LOW
+			return row, row.role, ("direction 2, Feral as a bear (tank), armor x%g (level %d)"):format(row.minor.ARMOR, lvl)
+		end
+	end
 	local row = band and BY_TREE[token] and BY_TREE[token][band]
 	if row then
 		return row, row.role, "direction " .. tostring(band)

@@ -17,6 +17,35 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 14 dec (Bouwchat 14-12) — de stand
 
+🐻 **FOREVER DRUID ALS BEER-TANK GEBOUWD** (Samtat, Discord 13 dec). Rob via Sparring 14-12, letterlijk: *"De optie B
+   leek me namelijk helemaal niks, juist omdat alles dan heen en weer gaat, dus we gaan voor de A en C. Ja, en begin maar
+   met bouwen."* Geen release. Niet in het spel getest; `/reload` is genoeg. TESTLIJST "14 dec (Druid als beer-tank)",
+   IDEEEN "Forever Druid: beer-tank naast de kat".
+   - A: vierde knop "Feral: bear (tank)" in het richting-venster en de keuzekaart (ForeverDirection.lua;
+     `ns.db.foreverFeralBear[GUID]`, `ns.ForeverFeralBear()`; telt alleen als de richting Feral is, ook als de talenten
+     Feral kozen; elke andere knop zet hem uit). Kat blijft standaard. `/mh direction check` toont beer ja/nee + reden.
+   - Stats (ForeverMainStats.lua BEAR_LOW/BEAR_HIGH): Stamina, dan Armor, dan Agility; minor Strength 0.45, Armor 0.10
+     (<40) / 0.17 (40+, Dire Bear). GEMETEN: Str = 2 AP, Agi = 0 AP in beervorm; Stamina 15 health; Bear +180%, Dire Bear
+     +360% vanaf 40. Gewichten AFGELEID (A en B eens). Open (spel-test): wordt groene "+armor" ook vermenigvuldigd?
+     Rapporten `docs/forever/DRUID_BEER_STATS_{A,B}_2026-12-14.md`.
+   - C: lichtblauwe tooltipregel voor een Feral, alleen als het oordeel van de ándere vorm verschilt
+     (ForeverQuestHint.lua `ns.ForeverGearTipTextAs`, `OtherShapeLine`; `/mh geartip` toont "feral: …").
+   - Talenten: ORDERS.DRUID.bear (ForeverTalentNext.lua) = Wowhead L0uki tank-levelgids (7 dec), 24 stappen, 0/34/17;
+     ids GEMETEN door A+B. `docs/forever/DRUID_BEER_TALENTEN_{A,B}_2026-12-14.md`. Twijfel B: L0uki is hybride (Furor,
+     Predatory Discipline, Shifting Power i.p.v. Thick Hide / Natural Reaction).
+   - 7 sleutels (FDIR_DRUID_BEAR*, FDIR_DRUID_2_CAT, FGEAR_FERAL_*) in en/nl (zelf) en de/fr/es/pt/ru (mh-writer, van
+     ons); itIT bewust Engels zoals alle FDIR-teksten. locale_probe GEMETEN OK.
+
+🔧 **RECHTSKLIK "SWITCH THIS OFF": TWEE FOUTEN UIT ROBS TEST GEREPAREERD** (Sparring 14-12). Punt 1 ✅ GETEST door Rob
+   (via Sparring 14-12: *"Dit klopt nu"*); punt 2 ✅ GETEST (*"hij sprong naar de regel"*): het 2e argument van
+   Settings.OpenToCategory werkt in de Forever-client (GEMETEN door Rob).
+   1. Na uitzetten toonde het Blizzard-paneel nog "always": SwitchOff schreef ns.db maar niet de proxy van het paneel
+      (AFGELEID uit de code). Nu `ns.SyncNativeSetting` erna, zoals SettingsPage AllWrite. Geldt voor elke kaart met een
+      Settings-schakelaar.
+   2. "Show this setting" in Forever: `ns.OpenNativeSettings(name)` geeft de naam als 2e argument aan
+      Settings.OpenToCategory (kandidaat uit MythicDungeonTools; NIET gemeten in Forever).
+   `/mh switchoff` toont nu "saved X, Blizzard panel Y" per kaart (rood DIFFERENT) en wat de laatste scroll vroeg.
+
 📦 **Handoff gesplitst** (opdracht Sparring 14-12; regie van vannacht vroeg het ook): 1580 → 1137 regels + index.
    `split_handoff --resplit "## ▶▶▶ 10 dec (Bouwchat 10-12) — de stand" --write`; de secties 10 dec en ouder staan nu
    bovenaan in `docs/NEXT_SESSION_ARCHIVE.md` (archief alleen gegroeid, +444, niets gewist — GEMETEN met git diff --stat).

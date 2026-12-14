@@ -105,15 +105,67 @@ function ns.GetForeverDirection()
 		band, how = guess, "talents"
 	end
 	if band then
-		return band, TreeName(ClassToken(), band), how
+		local cls = ClassToken()
+		-- 14 Dec 2026: a Feral who chose the bear is named so everywhere the direction is shown (How you play, chat).
+		if cls == "DRUID" and band == 2 and ns.db and ns.db.foreverFeralBear and ns.db.foreverFeralBear[key] == true then
+			return band, ns:L("FDIR_DRUID_BEAR_FMT"):format(TreeName(cls, band)), how
+		end
+		return band, TreeName(cls, band), how
 	end
 	return nil
 end
 
-local function SetDirection(band)
+--------------------------------------------------------------------------------
+-- 14 Dec 2026 — Feral as a BEAR (tank). Rob via Sparring 14-12, verbatim: "Ja, op de bear ... ik heb zelf ook een druid
+-- waarmee ik wil tanken. Het gaat ook onder andere over zijn gear"; on the options: "Anders zien A en C goed uit voor mij"
+-- (A = a fourth button "Feral (bear, tank)" beside Feral, cat stays the default, per character; C = an extra tooltip line
+-- for a Feral when the bear verdict differs from the cat one, ForeverQuestHint.lua). Cat and bear share the Feral tree,
+-- so the talents cannot tell them apart: only the player's own button sets it (ns.db.foreverFeralBear[GUID] = true).
+-- It counts whenever the direction is Feral (band 2), also when the talents chose Feral.
+-- Asked by Samtat (Discord #general, 13 Dec): "at lvl 40 dungeons are harder to tank on dps leveling spec".
+--------------------------------------------------------------------------------
+local FERAL_BAND = 2
+
+--- Is this character a Feral Druid who chose the bear (tank)? Second value: why (for the diagnoses).
+function ns.ForeverFeralBear()
+	if ClassToken() ~= "DRUID" then
+		return false, "not a Druid"
+	end
+	local picked = ns.db and ns.db.foreverFeralBear and ns.db.foreverFeralBear[CharKey()] == true
+	if not picked then
+		return false, "bear not chosen (cat = the default)"
+	end
+	local band = ns.GetForeverDirection()
+	if band ~= FERAL_BAND then
+		return false, "bear chosen, but the direction is not Feral now (" .. tostring(band) .. ")"
+	end
+	return true, "bear chosen with the Feral button"
+end
+
+--- The locale key of the sentence beside button i (1-3 = the trees; Druid 2 = the cat now, 4 = the bear).
+local function OptionLineKey(cls, i)
+	if cls == "DRUID" and i == 4 then
+		return "FDIR_DRUID_BEAR"
+	elseif cls == "DRUID" and i == FERAL_BAND then
+		return "FDIR_DRUID_2_CAT"
+	end
+	return ("FDIR_%s_%d"):format(cls or "WARRIOR", i)
+end
+
+local function SetFeralBear(on)
 	if not ns.db then
 		return
 	end
+	ns.db.foreverFeralBear = ns.db.foreverFeralBear or {}
+	ns.db.foreverFeralBear[CharKey()] = on and true or nil
+end
+
+local function SetDirection(band, bear)
+	if not ns.db then
+		return
+	end
+	-- Every button sets the bear flag: only "Feral (bear, tank)" turns it on, any other button turns it off.
+	SetFeralBear(bear)
 	ns.db.foreverDirection = ns.db.foreverDirection or {}
 	ns.db.foreverDirection[CharKey()] = band
 	-- Pin the choice to the talents of this moment (nil when they give no answer).
@@ -381,18 +433,28 @@ local function Refresh()
 	local cls = ClassToken()
 	f.title:SetText(ns:L("FDIR_ASK_TITLE"))
 	f.body:SetText(ns:L("FDIR_ASK_BODY_FMT"):format(ClassName(cls)))
-	local chosen, _, how = ns.GetForeverDirection()
-	for band = 1, 3 do
-		local b = f.opt[band]
-		local mark = (chosen == band) and "|TInterface\\RaidFrame\\ReadyCheck-Ready:14|t " or ""
-		b.name:SetText(mark .. GOLD .. TreeName(cls, band) .. "|r")
-		b.line:SetText(ns:L(("FDIR_%s_%d"):format(cls or "WARRIOR", band)))
+	local chosen, chosenName, how = ns.GetForeverDirection()
+	local bear = ns.ForeverFeralBear()
+	local n = (cls == "DRUID") and 4 or 3 -- 14 Dec 2026: the Druid gets a fourth button, Feral as a bear (tank)
+	local READY = "|TInterface\\RaidFrame\\ReadyCheck-Ready:14|t "
+	for i = 1, 4 do
+		local b = f.opt[i]
+		if i > n then
+			b:Hide()
+		else
+			b:Show()
+			local band = (i == 4) and FERAL_BAND or i
+			local isOn = (chosen == band) and ((i == 4) == (bear and true or false))
+			local name = (i == 4) and ns:L("FDIR_DRUID_BEAR_FMT"):format(TreeName(cls, band)) or TreeName(cls, band)
+			b.name:SetText((isOn and READY or "") .. GOLD .. name .. "|r")
+			b.line:SetText(ns:L(OptionLineKey(cls, i)))
+		end
 	end
 	local guess = TalentGuess()
 	if chosen and how == "talents" then
-		f.foot:SetText(GREY .. ns:L("FDIR_FROM_TALENTS_FMT"):format(TreeName(cls, chosen)) .. "|r")
+		f.foot:SetText(GREY .. ns:L("FDIR_FROM_TALENTS_FMT"):format(chosenName) .. "|r")
 	elseif chosen then
-		f.foot:SetText(GREY .. ns:L("FDIR_CHOSEN_FMT"):format(TreeName(cls, chosen)) .. "|r")
+		f.foot:SetText(GREY .. ns:L("FDIR_CHOSEN_FMT"):format(chosenName) .. "|r")
 	elseif guess then
 		f.foot:SetText(GREY .. ns:L("FDIR_GUESS_FMT"):format(TreeName(cls, guess)) .. "|r")
 	else
@@ -405,11 +467,11 @@ local function Refresh()
 	-- into the option buttons or under the bottom row). Old fixed layout = the minimum.
 	local bodyH = f.body:GetStringHeight() or 0
 	local top = 84 + math.max(0, bodyH - 30)
-	for band = 1, 3 do
-		f.opt[band]:ClearAllPoints()
-		f.opt[band]:SetPoint("TOP", 0, -top - (band - 1) * 58)
+	for i = 1, n do
+		f.opt[i]:ClearAllPoints()
+		f.opt[i]:SetPoint("TOP", 0, -top - (i - 1) * 58)
 	end
-	local footTop = top + 2 * 58 + 52 + 10
+	local footTop = top + (n - 1) * 58 + 52 + 10
 	f.foot:ClearAllPoints()
 	f.foot:SetPoint("TOP", 0, -footTop)
 	local footH = f.foot:GetStringHeight() or 0
@@ -451,10 +513,12 @@ local function Build()
 	f.body:SetJustifyH("LEFT")
 
 	f.opt = {}
-	for band = 1, 3 do
+	for i = 1, 4 do
+		-- 14 Dec 2026: button 4 = Feral as a bear (tank), Druid only (Refresh hides it for the other classes).
+		local band, bear = (i == 4) and FERAL_BAND or i, (i == 4)
 		local b = CreateFrame("Button", nil, f, "BackdropTemplate")
 		b:SetSize(450, 52)
-		b:SetPoint("TOP", 0, -84 - (band - 1) * 58)
+		b:SetPoint("TOP", 0, -84 - (i - 1) * 58)
 		b:SetBackdrop({
 			bgFile = "Interface\\Buttons\\WHITE8x8",
 			edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
@@ -476,11 +540,12 @@ local function Build()
 			self:SetBackdropColor(0.12, 0.12, 0.16, 0.9)
 		end)
 		b:SetScript("OnClick", function()
-			SetDirection(band)
-			print(PREFIX .. ns:L("FDIR_PICKED_CHAT_FMT"):format(TreeName(ClassToken(), band)))
+			SetDirection(band, bear)
+			print(PREFIX .. ns:L("FDIR_PICKED_CHAT_FMT"):format(select(2, ns.GetForeverDirection())
+				or TreeName(ClassToken(), band)))
 			f:Hide()
 		end)
-		f.opt[band] = b
+		f.opt[i] = b
 	end
 
 	f.foot = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
@@ -531,7 +596,7 @@ local function Build()
 	end)
 	if ns.GuardFreshClicks then
 		ns.GuardFreshClicks(f, function(fr)
-			return { fr.opt[1], fr.opt[2], fr.opt[3], fr.later, fr.clear, fr.never }
+			return { fr.opt[1], fr.opt[2], fr.opt[3], fr.opt[4], fr.later, fr.clear, fr.never }
 		end)
 	end
 
@@ -594,6 +659,8 @@ function ns.ForeverDirectionSlash(arg)
 		print(PREFIX .. ("direction: your own choice %s, made while the talents said %s; it counts only while they still say that (or say nothing)")
 			:format(tostring(own or "none"), tostring(at or "nothing")))
 		print(PREFIX .. ("direction: this login: %s"):format(loginWhy))
+		local isBear, bearWhy = ns.ForeverFeralBear()
+		print(PREFIX .. ("direction: Feral as a bear (tank): %s - %s"):format(isBear and "yes" or "no", bearWhy))
 		print(PREFIX .. ("direction: talent points per tree %s; guess %s%s"):format(
 			pts and table.concat(pts, "/") or "?", guess and TreeName(ClassToken(), guess) or "none",
 			gwhy and (" (" .. gwhy .. ")") or ""))
@@ -690,17 +757,20 @@ end
 function ns.ForeverDirectionCardButtons()
 	local cls = ClassToken()
 	local chosen = ns.GetForeverDirection()
+	local bear = ns.ForeverFeralBear()
 	local list = {}
-	for band = 1, 3 do
+	for i = 1, (cls == "DRUID") and 4 or 3 do
+		local band, isBear = (i == 4) and FERAL_BAND or i, (i == 4)
 		list[#list + 1] = {
-			text = TreeName(cls, band),
-			current = (chosen == band),
-			tip = ns:L(("FDIR_%s_%d"):format(cls or "WARRIOR", band)),
+			text = isBear and ns:L("FDIR_DRUID_BEAR_FMT"):format(TreeName(cls, band)) or TreeName(cls, band),
+			current = (chosen == band) and (isBear == (bear and true or false)),
+			tip = ns:L(OptionLineKey(cls, i)),
 			-- Visible beside the button (Rob, 13 Nov 2026: "Laat de uitleg zichtbaar bij elke knop"); the tip stays.
-			line = ns:L(("FDIR_%s_%d"):format(cls or "WARRIOR", band)),
+			line = ns:L(OptionLineKey(cls, i)),
 			click = function()
-				SetDirection(band)
-				print(PREFIX .. ns:L("FDIR_PICKED_CHAT_FMT"):format(TreeName(cls, band)))
+				SetDirection(band, isBear)
+				print(PREFIX .. ns:L("FDIR_PICKED_CHAT_FMT"):format(select(2, ns.GetForeverDirection())
+					or TreeName(cls, band)))
 			end,
 		}
 	end

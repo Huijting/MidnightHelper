@@ -5468,6 +5468,15 @@ ns._mhLocales.enUS = {
 	FDIR_DRUID_1 = "Cast from a distance with moon and nature magic.",
 	FDIR_DRUID_2 = "Do damage as a cat, or take the hits as a bear (tank).",
 	FDIR_DRUID_3 = "Heal, mostly with heals that keep working for a while (healer).",
+	-- 14 Dec 2026: Feral as a bear (tank), a fourth button for the Druid (ForeverDirection.lua). %s = the Feral tree's name.
+	FDIR_DRUID_BEAR_FMT = "%s: bear (tank)",
+	FDIR_DRUID_BEAR = "Take the hits as a bear in a group (tank). MH then suggests bear talents and judges gear for a tank.",
+	FDIR_DRUID_2_CAT = "Do damage as a cat. Want to tank as a bear? Pick the bear button.",
+	-- 14 Dec 2026: the extra tooltip line for a Feral, only when the other shape's verdict differs (ForeverQuestHint.lua).
+	FGEAR_FERAL_BEAR_YES = "As a bear (tank) this would be better.",
+	FGEAR_FERAL_BEAR_NO = "As a bear (tank) this is not better.",
+	FGEAR_FERAL_CAT_YES = "As a cat (damage) this would be better.",
+	FGEAR_FERAL_CAT_NO = "As a cat (damage) this is not better.",
 	-- 7 Nov 2026: the quest reward hint (ForeverQuestHint.lua). %s = item link, stat gains, reason / class name / price.
 	FQH_WHY_ARMOR = "more armor, no stat difference",
 	FQH_WHY_DPS = "more damage per second, no stat difference",

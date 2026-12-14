@@ -327,9 +327,11 @@ local function MainFor(def)
 end
 
 --- The stat def for this character: by direction/role since 16 Nov 2026 (ns.ForeverStatDef), else the class table.
+-- 14 Dec 2026 (Feral bear, Rob's "A en C"): set only while ns.ForeverGearTipTextAs runs, to "bear" or "cat".
+local forcedAs
 local function StatDef(token)
 	if ns.ForeverStatDef then
-		return (ns.ForeverStatDef(token))
+		return (ns.ForeverStatDef(token, forcedAs))
 	end
 	return ns.FOREVER_MAIN_STATS and ns.FOREVER_MAIN_STATS[token]
 end
@@ -1305,6 +1307,36 @@ function ns.ForeverGearTipText(link)
 	return ns:L("FGEAR_TIP_FMT"):format(gains, why) .. lose, nil, gains, why, row.worn and row.worn.slot, lose
 end
 
+--- 14 Dec 2026 (Feral bear, option C; Rob via Sparring 14-12: "Anders zien A en C goed uit voor mij"): the same verdict
+--- as ForeverGearTipText, but counted as a cat or as a bear. Only for a Druid whose direction is Feral.
+function ns.ForeverGearTipTextAs(link, as)
+	forcedAs = as
+	local res = { pcall(ns.ForeverGearTipText, link) }
+	forcedAs = nil
+	if not res[1] then
+		return nil, "error: " .. tostring(res[2])
+	end
+	return unpack(res, 2, 10)
+end
+
+--- The extra tooltip line for a Feral: the OTHER shape's verdict, only when it differs from the one shown (better vs not
+--- better). Returns the text or nil, and why (for /mh geartip).
+local function OtherShapeLine(link, shownBetter)
+	if Token() ~= "DRUID" or not (ns.GetForeverDirection and ns.GetForeverDirection() == 2) then
+		return nil, "not a Feral Druid"
+	end
+	local bear = ns.ForeverFeralBear and ns.ForeverFeralBear() or false
+	local other = bear and "cat" or "bear"
+	local text = ns.ForeverGearTipTextAs(link, other)
+	local otherBetter = text ~= nil
+	if otherBetter == (shownBetter and true or false) then
+		return nil, "as a " .. other .. ": the same verdict"
+	end
+	local key = otherBetter and (bear and "FGEAR_FERAL_CAT_YES" or "FGEAR_FERAL_BEAR_YES")
+		or (bear and "FGEAR_FERAL_CAT_NO" or "FGEAR_FERAL_BEAR_NO")
+	return ns:L(key), "as a " .. other .. ": " .. (otherBetter and "better" or "not better")
+end
+
 if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and Enum.TooltipDataType
 	and Enum.TooltipDataType.Item then
 	TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, function(tooltip, data)
@@ -1345,7 +1377,17 @@ if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and
 				end
 			end
 			tipLast = tipLast .. "; direction: " .. tostring(fitText or fitWhy)
-			if text or side or spellsLost or enchCost or fitText then
+			-- 14 Dec 2026 (Feral bear, C): the other shape's verdict, only when it differs (and not for a weapon that
+			-- switches spells off: that holds for both shapes).
+			local otherText, otherWhy
+			if not spellsLost then
+				otherText, otherWhy = OtherShapeLine(link, text ~= nil)
+			end
+			if otherText then
+				tooltip:AddLine("MH: " .. otherText, 0.6, 0.75, 1, true) -- light blue: the other shape
+			end
+			tipLast = tipLast .. "; feral: " .. tostring(otherText or otherWhy)
+			if text or side or spellsLost or enchCost or fitText or otherText then
 				tooltip:Show()
 			end
 		end)

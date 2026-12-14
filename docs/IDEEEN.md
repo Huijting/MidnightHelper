@@ -3315,3 +3315,23 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
                  Forever tijd-venster, curios-popup, kluis-adviseur-banner, Forever route-paneel (koppeling FROUTE_SW niet
                  gemeten), KeyBlock nieuwe-toets-keuze (uit-waarde niet gemeten), Omnium/Retrospective-toast.
                  Ook: een "Right-click: switch this off"-regel in de tooltips (nu nog nergens).
+
+### Forever Druid: beer-tank naast de kat (talenten én gear)
+- Voor wie:      Forever-spelers met een Feral Druid die in dungeons als beer tanken (ook Rob zelf)
+- Moment:        bij het kiezen van een richting, bij elk talentpunt en bij elk item (tooltip, quest-beloning)
+- Spel:          Forever
+- Bron:          Samtat, Discord #general, 13 dec 2026 01:50/01:51: "there is no guardian talent tree, just feral, now
+                 i'm levelin as tank leveling spec, because at lvl 40 dungeons are harder to tank on dps leveling spec" en
+                 "i change gear for tanking and dps, because it's hybrid spec for dps and tanking".
+- Bouwt op:      `ForeverDirection.lua` (richting), `ForeverMainStats.lua` (stats per rol), `ForeverQuestHint.lua`
+                 (tooltip + quest-hint), `ForeverTalentNext.lua` (volgorde). De toetsen voor de beer bestonden al
+                 (`ForeverBlock_Druid.lua`, bonusbar 3).
+- Bestaat al?:   GEMETEN 14 dec in de code: talentvolgorde alleen kat; tooltip en quest-hint rekenen elke Feral als kat;
+                 TANK.DRUID was alleen een tekstregel in "Doe dit nu". MH kon kat en beer niet uit elkaar houden.
+- Vindbaar:      vierde knop "Feral: bear (tank)" in het richting-venster (`/mh direction`, How you play, keuzevenster)
+- Werk:          middel
+- Site:          nee
+- Rob zegt:      ✅ JA, A + C (via Sparring 14-12, letterlijk: *"De optie B leek me namelijk helemaal niks, juist omdat alles
+                 dan heen en weer gaat, dus we gaan voor de A en C. Ja, en begin maar met bouwen."*). A = eigen knop per
+                 character, kat blijft standaard; C = extra tooltip-regel voor een Feral, alleen als het beer-oordeel anders
+                 is dan het kat-oordeel. Het seintje "beer-talenten gezien" vervalt (Sparring 14-12).

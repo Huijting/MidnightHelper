@@ -108,6 +108,12 @@ local function SwitchOff(spec)
 			off = spec.offValue or "off"
 		end
 		local ok = pcall(d.set, off)
+		-- 14 Dec 2026 (Rob's test via Sparring 14-12: after "Switch this off" Blizzard's panel still said "always"): mirror
+		-- the new value into Blizzard's panel, like MH's own settings page does (SettingsPage.lua AllWrite). The setter
+		-- wrote ns.db, but the panel reads its own proxy table, which still had the old value.
+		if ok and ns.SyncNativeSetting then
+			ns.SyncNativeSetting(d.var, off)
+		end
 		RefreshSettingsViews()
 		return ok
 	end
@@ -162,6 +168,15 @@ function ns.OpenSwitchOffMenu(owner, spec, frameToHide)
 		root:CreateButton(L("SWITCHOFF_BTN"), doOff)
 		if spec.var and ns.FocusSetting and FindDef(spec.var) then
 			root:CreateButton(L("SWITCHOFF_SHOW_SETTING"), function()
+				-- 14 Dec 2026 (Rob: "even zoeken waar precies"): Forever has no MH settings page, only Blizzard's panel;
+				-- ask that panel to scroll to the row (ns.OpenNativeSettings; works in Forever, Rob 14 Dec 2026).
+				if ns.IS_FOREVER and ns.OpenNativeSettings then
+					if ns.HideForeverOverview then
+						ns.HideForeverOverview()
+					end
+					ns.OpenNativeSettings(name)
+					return
+				end
 				if not ns.FocusSetting(spec.var) and ns.SelectTab then
 					ns.SelectTab("allsettings")
 				end
@@ -219,9 +234,17 @@ function ns.PrintSwitchOffStatus()
 		local how = (d and ("setting " .. spec.var)) or (FindQuiet(spec.quiet) and ("quiet " .. spec.quiet))
 			or (spec.set and "own switch") or "|cffff5555NO SWITCH|r"
 		print(("  %s -> %s; back: %s"):format(label, how, WhereOf(spec)))
+		-- 14 Dec 2026 (Rob's test): what MH saved next to what Blizzard's panel shows; they must be the same.
+		if d and type(d.get) == "function" then
+			local okG, saved = pcall(d.get)
+			local panel = ns.NativeSettingValue and ns.NativeSettingValue(spec.var)
+			print(("      saved %s, Blizzard panel %s%s"):format(okG and tostring(saved) or "?", tostring(panel),
+				(okG and panel ~= nil and tostring(saved) ~= tostring(panel)) and "  |cffff5555DIFFERENT|r" or ""))
+		end
 		n = n + 1
 	end
 	if n == 0 then
 		print("  (none yet: a card gets the menu the first time it is built)")
 	end
+	print("  last \"Show this setting\" scroll: " .. tostring(ns._lastNativeScrollTo or "none this session"))
 end

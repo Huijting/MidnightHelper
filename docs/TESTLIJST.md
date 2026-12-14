@@ -35,6 +35,24 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (Druid als beer-tank) — FOREVER (`/reload` is genoeg), met je tank-Druid
+
+Nieuw: je kunt bij Feral kiezen voor beer (tank). Kat blijft standaard.
+- [ ] Typ `/mh direction`. Je ziet nu **vier** knoppen: Balance, Feral, Restoration en **"Feral: bear (tank)"**. Bij
+      Feral staat nu "Do damage as a cat …". Kies de beer-knop. In chat staat "direction for this character: Feral …:
+      bear (tank)".
+- [ ] `/mh direction check` zegt onderaan: "Feral as a bear (tank): yes".
+- [ ] **Doe dit nu** → stats: "Stamina, then Armor, then Agility" (niet meer Agility/Strength zoals bij de kat).
+- [ ] Heb je een talentpunt vrij: **Doe dit nu** noemt een beer-talent. `/mh talent` toont een beer-lijst (de bron
+      noemt de beer).
+- [ ] Muis over een item met veel **Stamina** of **Armor**: de groene regel zegt nu "beter" waar de kat "niet beter"
+      zou zeggen. Daaronder een **lichtblauwe** regel: "As a cat (damage) this is not better." Die regel komt alleen
+      als kat en beer het oneens zijn.
+- [ ] Kies weer gewoon **Feral** (de kat): alles is zoals eerst; de lichtblauwe regel zegt dan "As a bear (tank) …"
+      bij items waar de beer het anders ziet.
+- [ ] Open vraag (alleen jij kunt dit zien): in **Dire Bear Form** (vanaf 40), wordt de groene "+armor" op een item ook
+      groter in je armor-cijfer, of alleen de gewone armor? Meld wat je ziet.
+
 ## 13 dec (rechtsklik → "Switch this off") — BEIDE spellen, ⚠️ HERSTART nodig (nieuw bestand)
 
 Nieuw: rechtsklik op een MH-kaart of -venster op je scherm geeft een menuutje.
@@ -48,6 +66,11 @@ Nieuw: rechtsklik op een MH-kaart of -venster op je scherm geeft een menuutje.
 - [ ] Midnight: rechtsklik op een **toast** (bv. een rare-melding): alleen die soort gaat uit (rare alerts), niet alle
       toasts.
 - [ ] `/mh switchoff` toont welke kaarten het menu al hebben (een kaart krijgt het pas als hij één keer getoond is).
+- [x] (Rob, 14 dec via Sparring 14-12: *"Dit klopt nu"*) **14 dec, reparatie na Robs test** (`/reload`): na **Switch this off** op het Doe dit nu-kaartje staat de keuze in
+      de instellingen (Blizzard-paneel, kop Midnight Helper) nu op **off**, niet meer op "always". `/mh switchoff` toont
+      per kaart "saved … , Blizzard panel …"; die twee moeten gelijk zijn (anders staat er rood DIFFERENT).
+- [x] (Rob, 14 dec via Sparring 14-12: *"hij sprong naar de regel"*) **14 dec**: **Show this setting** in Forever opent het instellingenpaneel en springt (hopelijk) naar die regel. Niet
+      zeker of de Forever-client dat kan; springt hij niet, meld het. `/mh switchoff` zegt onderaan wat MH vroeg.
 - [ ] Linksklik op die kaarten doet nog precies wat het deed.
 
 ## 13 dec (Priest: Vampiric Embrace op 25) — FOREVER, met een Shadow-Priest
