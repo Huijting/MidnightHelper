@@ -17,6 +17,20 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 14 dec (Bouwchat 14-12) — de stand
 
+🐉 **PORTIE 10 EVOKER GEBOUWD (Bouwchat 14-12 (11))** — A + B per spec (6× `mh-research`), verslagen
+   `docs/speltips_1217/RONDE_{A,B}_{1467,1468,1473}_*`. Geen 12.1.7-tuning voor Evoker gevonden (Icy Veins 30 nov,
+   Method 7 dec; Blizzard-hotfixes dec zonder Evoker, niet volledig GEMETEN).
+   - Devastation 1467: AOE Pyre "about 5 or more; as Flameshaper about 3 or more" (Icy Veins 30 nov; Method 4+);
+     WAOE Azure Strike "(3 with a talent)" (Protracted Talons, DB2); HERO1 + Mass Disintegrate eerst, ook op een pack.
+   - Preservation 1468: AOE Stasis bewaart 3 heals (DB2 370537 + 3 gidsen) → "cast 3 heals, at least one Dream Breath
+     and one Emerald Blossom" (klopt voor beide hero trees); TERMS "{Echo} gives a full {Echo}" → "the mark".
+   - Augmentation 1473: S4 noemde Fire Breath 2x → quiz vroeg Ebon Might; nu 1x (de LAATSTE "2x genoemd"-override is
+     weg). HERO1 "best this season" → "best for raids and high keys". Fire Breath-rang: kaart volgt Wowhead + simc APL
+     (top, behalve als Upheaval klaar is); Icy Veins zegt "highest rank", Method "rank 1" (deels oud).
+   - en/nl zelf; de/fr/es/pt/it/ru + esMX (2 HERO1-regels) via mh-writer; check_drift --mark. Nog 6 kaarten
+     `stampOnly` (GEMETEN, grep). TESTLIJST "14 dec (Evoker-speltips 12.1.7)". Volgende portie = 11 Paladin 66, 70 +
+     DK 250, 251.
+
 ✅ **IDEE 9 OPTIE A GEBOUWD (Bouwchat 14-12 (11))** — Rob via Sparring 14-12 (2), letterlijk: *"A"* (ook doorgestuurd
    door de ingang). `ForeverDungeonGuide.lua`: `RunBossDead` onthoudt nu ELKE baas die in de open run sterft
    (`c.killed[index] = hoe`, index in `Data()[map].bosses`), niet alleen de laatste. `ns.ForeverRunKilled(map)` en
@@ -52,8 +66,7 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
       Advies B (naar Sparring gestuurd): volle kaart met stippen/pad NU NIET; WEL klein: vinkje per verslagen baas +
       "volgende baas"-regel; MISSCHIEN plaatje als achtergrond als Robs plaatjestest lukt. Rob meet eerst (deel 8 van B).
       NIET bouwen zonder Robs keuze.
-   2. Daarna portie 10 Evoker 1467, 1468, 1473 (+ 1473 S4 quiz-override: de laatste "2x genoemd"). Nog 9 kaarten
-      `stampOnly`.
+   2. ✅ Portie 10 Evoker GEBOUWD in (11) (zie 🐉 bovenaan). Oude tekst: 1467, 1468, 1473 (+ 1473 S4 quiz-override).
    3. Wacht op Rob: idee 1 tank-alarm (uitslag 1 binnen, zie 3c; groepsmeting nog nodig).
    4. Werkwijze: 3× A tegelijk, na elk A meteen B met A's punten in de opdracht. ⚠️ Helpers delen `probe_job.txt` →
       laat ze de gamedata-cache-CSV's direct lezen (`%LOCALAPPDATA%\MidnightHelper\gamedata_cache\db2\<build>\`).

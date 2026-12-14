@@ -430,27 +430,35 @@ local CARDS = {
 	},
 	[1467] = { -- Devastation Evoker
 		steps = 4, aoe = true, hero = 2,
-		source = "Icy Veins 12 Oct · Method 16 Oct · Wowhead 18 Oct 2026",
+		source = "Icy Veins 30 Nov · Method 16 Oct · Wowhead 18 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
 		-- Why lines 11 Oct 2026, docs/WHY_EVOKER_2026-10-11.md. S4 adds Azure Sweep, AOE holds Eternity Surge longer.
-		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
+		-- 14 Dec 2026 (12.1.7, portie 10; docs/speltips_1217/RONDE_{A,B}_1467_*): AOE Pyre about 5+ (Scalecommander) /
+		-- about 3+ (Flameshaper, Icy Veins 30 Nov; Method 4+); WAOE Azure Strike 3 with Protracted Talons; HERO1
+		-- Mass Disintegrate first, even on a pack (all three guides). No 12.1.7 tuning for Devastation.
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { [1] = 375087, [2] = 357208, [4] = 361469, AOE = 357211 },
 	},
 	[1468] = { -- Preservation Evoker
 		steps = 5, aoe = true, hero = 2,
-		source = "Icy Veins 12 Oct · Method 13 Oct · Wowhead 13 Oct 2026",
+		source = "Icy Veins 30 Nov · Method 2 Dec · Wowhead 13 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
 		-- S4 had no spell (Merithra's Blessing as plain text): now the Reversion button, so the quiz can ask it.
-		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
+		-- 14 Dec 2026 (12.1.7, portie 10; docs/speltips_1217/RONDE_{A,B}_1468_*): AOE Stasis stores 3 heals (DB2 + all
+		-- three guides; wording fits both hero trees); TERMS said "{Echo} gives a full {Echo}" -> "the mark".
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { [3] = 364343, [4] = 1256577, [5] = 360995, AOE = 363534 },
 	},
 	[1473] = { -- Augmentation Evoker
 		steps = 5, aoe = true, hero = 2,
-		source = "Method 25 Aug · Wowhead 17 Aug · Icy Veins 10 Aug 2026",
+		source = "Method 7 Dec · Icy Veins 30 Nov · Wowhead 13 Oct 2026",
 		-- 11 Oct: Fire Breath to the top level unless Upheaval is ready (Icy Veins, Wowhead, APL; Method is stale).
-		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
+		-- 14 Dec 2026 (12.1.7, portie 10; docs/speltips_1217/RONDE_{A,B}_1473_*): S4 named Fire Breath twice, so the quiz
+		-- skipped [4] and asked Ebon Might -> once now (the last "2x genoemd" override). HERO1 "best this season" ->
+		-- "best for raids and high keys" (Icy Veins 30 Nov, Method 7 Dec: Scalecommander for weekly keys).
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { [3] = 403631, [4] = 357208, [5] = 395160 },
 	},

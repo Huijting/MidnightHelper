@@ -35,6 +35,17 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (Evoker-speltips 12.1.7) — MIDNIGHT (`/reload` is genoeg)
+
+Portie 10: de speelkaarten van Devastation, Preservation en Augmentation Evoker zijn nagekeken.
+- [ ] Augmentation, quiz stap 4: vraagt hij nu Fire Breath (niet meer Ebon Might)? Typ bij een fout
+      `/mh playcards check` en stuur de regels.
+- [ ] Augmentation, hero-regel Chronowarden: staat er "best for raids and high keys"?
+- [ ] Preservation, regel bij veel schade: staat er "cast 3 heals" bij Stasis? En zegt de uitleg van Echo "the mark"
+      (niet meer drie keer de Echo-knop)?
+- [ ] Devastation, regel bij veel vijanden: staat er "as Flameshaper about 3 or more"? En bij Scalecommander de zin
+      over Disintegrate eerst?
+
 ## 14 dec (vinkje per baas) — FOREVER (`/reload` is genoeg)
 
 Idee 9, optie A (Rob: *"A"*). In de bazengids ("Bosses" of `/mh bosses`) krijgt elke baas die in deze run stierf een
