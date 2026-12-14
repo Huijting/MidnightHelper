@@ -35,6 +35,18 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (Paladin- en Death Knight-speltips 12.1.7) — MIDNIGHT (`/reload` is genoeg)
+
+Portie 11: de speelkaarten van Retribution en Protection Paladin en van Blood en Frost Death Knight zijn nagekeken.
+- [ ] Retribution, quiz stap 1: vraagt hij nu Execution Sentence (niet meer Wake of Ashes)? Speel je Radiant Glory in
+      plaats van Execution Sentence, dan hoort stap 1 geen vraag te hebben.
+- [ ] Protection, quiz stap 5: vraagt hij nu Hand of Reckoning? En stap 3 nu Judgment (ook met Blessed Hammer)?
+- [ ] Protection stap 4: "Throw Avenger's Shield when Judgment is on cooldown"?
+- [ ] Blood: stap 3 zegt "or right away when it is free"; San'layn "best for raids and Mythic+", Deathbringer
+      "easier, and the guides' pick for Delves"?
+- [ ] Frost: stap 1 noemt "keep 60 Runic Power ready"; Rider zegt dat Frostwyrm's Fury alle 4 de ruiters roept?
+- Bij een quizfout: `/mh playcards check` en stuur de regels.
+
 ## 14 dec (Evoker-speltips 12.1.7) — MIDNIGHT (`/reload` is genoeg)
 
 Portie 10: de speelkaarten van Devastation, Preservation en Augmentation Evoker zijn nagekeken.

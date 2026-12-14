@@ -66,22 +66,29 @@ local AUDITED = { date = "21 Oct 2026", specs = {
 local CARDS = {
 	[70] = { -- Retribution Paladin
 		steps = 4, aoe = false, hero = 2,
-		source = "Icy Veins 12 Oct · Method 13 Oct · Wowhead 13 Oct 2026",
+		source = "Icy Veins 30 Nov · Method 13 Oct · Wowhead 13 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
 		-- Why lines 11 Oct 2026, docs/WHY_PALADIN_2026-10-11.md.
-		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
+		-- 14 Dec 2026 (12.1.7, portie 11; docs/speltips_1217/RONDE_{A,B}_70_*): S1 named Avenging Wrath twice and had no
+		-- override, so the quiz asked Wake of Ashes from the Radiant Glory clause -> [1] = Execution Sentence (in all
+		-- three default builds; ES and Radiant Glory are separate nodes, DB2). Radiant Glory players get no S1 question.
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
-		quizAnswer = { [2] = 383328, [4] = 184575 },
+		quizAnswer = { [1] = 343527, [2] = 383328, [4] = 184575 },
 	},
 	[66] = { -- Protection Paladin
 		-- 3 Oct 2026: fifth step = Hand of Reckoning (Rob's choice; Icy Veins' opener pulls with it,
 		-- and it was on none of the four tabs). HERO2 now says Lightsmith is ONE button.
 		steps = 5, aoe = true, hero = 2,
-		source = "Icy Veins 12 Oct · Method 14 Oct · Wowhead 13 Oct 2026",
+		source = "Icy Veins 30 Nov · Method 2 Dec · Wowhead 13 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
-		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
+		-- 14 Dec 2026 (12.1.7, portie 11; docs/speltips_1217/RONDE_{A,B}_66_*): S5 named Hand of Reckoning twice, so the
+		-- quiz asked Avenger's Shield (= the AOE question) -> once + [5] = 62124 (Rob's choice of 3 Oct now asked).
+		-- S3 asked the "or" hammer (53595; Blessed Hammer players got none) -> [3] = Judgment. S4: Avenger's Shield
+		-- after Judgment (4 of 5 guide lists), not "whenever it is ready".
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
-		quizAnswer = { [1] = 375576, AOE = 31935 },
+		quizAnswer = { [1] = 375576, [3] = 275779, [5] = 62124, AOE = 31935 },
 	},
 	[62] = { -- Arcane Mage
 		steps = 5, aoe = true, hero = 2,
@@ -212,16 +219,21 @@ local CARDS = {
 	},
 	[250] = { -- Blood Death Knight
 		steps = 4, aoe = true, hero = 2,
-		source = "Icy Veins 10 Aug · Method 4 Sep 2026", -- rechecked 3 Oct 2026 (mh-research)
+		source = "Icy Veins 30 Nov · Method 7 Dec · Wowhead 13 Oct 2026",
 		-- Why lines 11 Oct 2026, docs/WHY_DEATHKNIGHT_2026-10-11.md. S2: Ossuary needs 5+ charges, so refresh at 5.
-		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
+		-- 14 Dec 2026 (12.1.7, portie 11; docs/speltips_1217/RONDE_{A,B}_250_*): S3 + "or right away when it is free"
+		-- (Crimson Scourge 81141); hero labels: San'layn raids + M+, Deathbringer easier + Delves (Wowhead, Icy Veins).
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { AOE = 50842 },
 	},
 	[251] = { -- Frost Death Knight
 		steps = 4, aoe = true, hero = 2,
-		source = "Icy Veins 25 Sep · Method 27 Sep 2026", -- rechecked 3 Oct 2026 (mh-research)
-		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
+		source = "Icy Veins 30 Nov · Method 2 Dec · Wowhead 13 Oct 2026",
+		-- 14 Dec 2026 (12.1.7, portie 11; docs/speltips_1217/RONDE_{A,B}_251_*): S1 + "keep 60 Runic Power" for Breath
+		-- (DB2 SpellPower); HERO2 Rider: Frostwyrm's Fury (a talent) calls all 4 horsemen (Apocalypse Now 444040), right
+		-- after Pillar. Icy Veins and Method share one writer (Taeznak).
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { [1] = 51271, [3] = 49143, AOE = 207230 },
 	},

@@ -17,6 +17,20 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 14 dec (Bouwchat 14-12) — de stand
 
+🛡️ **PORTIE 11 PALADIN + DK GEBOUWD (Bouwchat 14-12 (11))** — A + B per spec (8× `mh-research`), verslagen
+   `docs/speltips_1217/RONDE_{A,B}_{70,66,250,251}_*`. Geen 12.1.7-wijziging voor deze specs gevonden.
+   - Ret 70: alleen quiz. S1 noemde Avenging Wrath 2x zonder override → quiz vroeg Wake of Ashes; nu [1] = 343527
+     Execution Sentence (in alle 3 standaardbuilds; ES en Radiant Glory zijn losse knopen, DB2). RG-spelers: geen S1-vraag.
+   - Prot 66: S5 noemde Hand of Reckoning 2x → quiz vroeg Avenger's Shield (= AOE-vraag); nu 1x + [5] = 62124. S3
+     vroeg de "of"-hamer 53595 → [3] = 275779 Judgment. S4 "whenever it is ready" → "when Judgment is on cooldown"
+     (4 van 5 gidslijsten). HERO1 "lights up" NIET GEMETEN (knop wordt 20 s Hammer of Light, DB2 GEMETEN).
+   - Blood 250: S3 + "or right away when it is free" (Crimson Scourge); HERO1 "best for raids and Mythic+", HERO2
+     "easier, and the guides' pick for Delves" (Wowhead + Icy Veins; Method zegt overal San'layn).
+   - Frost 251: S1 + "keep 60 Runic Power ready" (Breath, DB2); HERO2: neem Frostwyrm's Fury (talent), roept alle 4
+     ruiters, direct na Pillar. Icy Veins en Method = dezelfde schrijver (Taeznak).
+   - en/nl zelf; rest via mh-writer; check_drift --mark. Nog 2 kaarten `stampOnly`: Rogue 259, 261 (= portie 12, de
+     laatste; GEMETEN, grep). TESTLIJST "14 dec (Paladin- en Death Knight-speltips 12.1.7)".
+
 🐉 **PORTIE 10 EVOKER GEBOUWD (Bouwchat 14-12 (11))** — A + B per spec (6× `mh-research`), verslagen
    `docs/speltips_1217/RONDE_{A,B}_{1467,1468,1473}_*`. Geen 12.1.7-tuning voor Evoker gevonden (Icy Veins 30 nov,
    Method 7 dec; Blizzard-hotfixes dec zonder Evoker, niet volledig GEMETEN).
