@@ -17,6 +17,28 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 14 dec (Bouwchat 14-12) — de stand
 
+⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (2)) — volgorde van Sparring 14-12** (laatste commit van 14-12 staat hieronder in
+   git log; alles gepusht, geen release). Wissel om de context (regel 3 dec).
+   0. **EERST: drie icoontjes voor "Doe dit nu" in de addon.** Rob via Sparring 14-12, letterlijk (op "Mogen ze in de
+      addon?"): *"ja dat mag"*. Bestanden: `E:\ComfyMCP\mh_iconen\doe_dit_nu\eindversie\` → `dodn_trainer_64.png`,
+      `dodn_beroep_64.png`, `dodn_dungeon_64.png` (PNG 64x64, zelfde patroon als `dungeons_64.png`; lees `LEESMIJ.md`
+      daar). Gekozen: trainer 1, beroep 1, dungeon 3. Zoek eerst hoe `dungeons_64.png` in de code zit (Grep) en doe het net
+      zo. Nieuw bestand = Rob moet HERSTARTEN; zet dat in TESTLIJST.
+   1. **12.1.7-controle consumables** (Rob: *"3. Ja"* op de vraag of de bouwchat speltips en drankjes/eten opnieuw mag
+      controleren tegen 12.1.7). `Modules/ConsumablesWowheadData.lua` (40 spec-blokken, meta-datum 12 okt). Per KLASSE één
+      `mh-research-a` (13 helpers, max ~4 tegelijk: probe_job.txt botst — laat ze de "job:"-regel controleren). Ronde B
+      (`mh-research`) ALLEEN bij een gevonden afwijking; eerst de 3 van de wachter (`docs/CONTENT_WATCH.md` r.~5933:
+      Unholy DK-flask, Protection Paladin-flask, Outlaw Rogue-combatpotion).
+   2. **Speltips: proef met 3 specs** (Holy Paladin 65, Unholy DK 252, Outlaw 260), A + B per spec. `Modules/PlayCards.lua`
+      (bronregel per spec) + `PLAYCARD_<id>_*` in `Locales/enUS.lua`. Neem PLAYCARD_65_S3 mee (enUS r.~2018: Word of Glory
+      85673; Method 13 okt: Eternal Flame; Icy Veins 12 okt: om het even). Daarna beslist Sparring/Rob over de andere 37.
+   3. Bevestigde fouten bouwen onder de vaste ja (controleronde); echte keuzes kort naar Sparring met advies. Vertalen
+      via mh-writer; IDEEEN (vaste vorm), TESTLIJST, Notion-kaartje (Nu → Wacht op jou).
+   Omvangmeting (mh-sweep, 14 dec): 40 specs, 641 PLAYCARD-sleutels, bronnen aug–16 okt, geen 12.1.7; CONTENT_WATCH
+   r.5921/5931: Icy Veins herschreef alle rotatie- en consumables-pagina's op 30 nov voor 12.1.7.
+   Nog open van deze chat (wacht op Rob): blauwe Feral-tooltipregel in het echt, Primal Bite-regel vanaf 37, Dire Bear
+   groene armor. Zie het beer-blok hieronder.
+
 🐻 **FOREVER DRUID ALS BEER-TANK GEBOUWD** (Samtat, Discord 13 dec). Rob via Sparring 14-12, letterlijk: *"De optie B
    leek me namelijk helemaal niks, juist omdat alles dan heen en weer gaat, dus we gaan voor de A en C. Ja, en begin maar
    met bouwen."* Geen release. Niet in het spel getest; `/reload` is genoeg. TESTLIJST "14 dec (Druid als beer-tank)",
