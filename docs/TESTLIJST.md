@@ -40,6 +40,8 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 Nagekeken tegen de 12.1.7-gidsen. Bijna alles bleef hetzelfde; dit is veranderd:
 - [ ] Een **Unholy Death Knight** ziet in het consumables-bord als flask nu **Flask of the Shattered Sun** (was Flask of
       the Magisters; die staat nu als eerste alternatief).
+- [ ] Een **Protection Paladin** ziet als flask nu **Flask of the Shattered Sun** (jouw keuze B), met Flask of the Blood
+      Knights als eerste alternatief.
 - [ ] Een **Arms/Fury Warrior, Affliction Warlock, Assassination Rogue of Devourer Demon Hunter** ziet bij de potions
       ook **Liquid Luster** als alternatief.
 - [ ] Een **tank (Blood DK, Protection Paladin, Protection Warrior)** of **Devourer** ziet bij het eten ook
@@ -58,6 +60,10 @@ Nieuw: jouw drie gekozen icoontjes staan nu vóór drie soorten regels in **Doe 
 - [ ] Open het overzicht (`/mh` → Now): dezelfde icoontjes staan vóór dezelfde regels, ook groot bij de bovenste regel.
 - [ ] Zie je een **groen vierkant of een vraagteken** in plaats van het plaatje: dan is het plaatje niet geladen. Meld het
       (met screenshot).
+- [ ] **Groter (14 dec, jouw "iets groter"; `/reload` is genoeg):** de icoontjes zijn nu ongeveer 1,5× zo hoog als de
+      tekst (klein venster 16 px, regels op de Now-kaart 20 px, de grote bovenste regel 26 px). Is de dungeon-poort nu
+      herkenbaar, en lopen de regels niet over elkaar?
+- [ ] Nieuw: het **trainer-boek** staat ook vóór "You can learn … weapon skill …" (de wapentrainer-regel).
 
 ## 14 dec (Druid als beer-tank) — FOREVER (`/reload` is genoeg), met je tank-Druid
 

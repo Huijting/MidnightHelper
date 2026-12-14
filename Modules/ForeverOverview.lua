@@ -3223,7 +3223,7 @@ local function FillNow(f, items, up)
 			end
 		end
 		S.Font(f.now.title, A.fonts.head, #title > 30 and 17 or 21, A.fallback.head)
-		f.now.title:SetText((ns.ForeverDoNowIcon and ns.ForeverDoNowIcon(main.icon) or "") .. title)
+		f.now.title:SetText((ns.ForeverDoNowIcon and ns.ForeverDoNowIcon(main.icon, 26) or "") .. title) -- ~1.5x (17-21 px)
 		f.now.what:SetText(what or "")
 		f.now.place:SetText(main.place or "")
 		f.now.go.tipTitle = ns:L(main.goLabel or "FOV_GO")
@@ -3298,7 +3298,7 @@ local function FillNow(f, items, up)
 		end
 		row.text:SetTextColor(it.kind == "tip" and A.dim[1] or A.text[1], it.kind == "tip" and A.dim[2] or A.text[2],
 			it.kind == "tip" and A.dim[3] or A.text[3])
-		row.text:SetText((ns.ForeverDoNowIcon and ns.ForeverDoNowIcon(it.icon) or "") .. (it.title or ""))
+		row.text:SetText((ns.ForeverDoNowIcon and ns.ForeverDoNowIcon(it.icon, 20) or "") .. (it.title or "")) -- ~1.5x of 13
 		row.sub:SetText(sub or "")
 		row.hover.tipTitle = it.title
 		row.hover.tipBody = it.what and it.place and (it.what .. "\n" .. it.place) or it.what or it.place

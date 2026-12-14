@@ -452,18 +452,23 @@ ns.FOREVER_DONOW_ACTS = ACTS
 
 -- 14 Dec 2026 (Rob via Sparring 14-12, on "Mogen ze in de addon?": "ja dat mag"): Rob's own icons (ComfyUI; trainer 1,
 -- beroep 1, dungeon 3) in front of the trainer, profession and dungeon lines, here and on the overview's Now card.
--- Size 0 = as tall as the text it stands in.
+-- Rob's test (Sparring 14-12, Rob: "2 iets groter"): at text height the dungeon icon was a green blur. Now about 1.5x
+-- the text: `px` per place (this window 16 on ~10 px text; the overview passes its own). The weapon-trainer line
+-- ("You can learn 1 weapon skill …") gets the trainer book too (Sparring's choice, can go back).
 local ICON_DIR = "Interface\\AddOns\\MidnightHelper\\Media\\Icons\\"
 local KIND_ICON = {
 	trainer = ICON_DIR .. "dodn_trainer_64.png",
+	weapons = ICON_DIR .. "dodn_trainer_64.png",
 	profs = ICON_DIR .. "dodn_beroep_64.png",
 	dungeons = ICON_DIR .. "dodn_dungeon_64.png",
 }
 ns.FOREVER_DONOW_KIND_ICON = KIND_ICON
---- "|T…|t " for a line kind with its own icon, else "".
-function ns.ForeverDoNowIcon(kind)
+local ICON_PX = 16
+--- "|T…|t " for a line kind with its own icon, else "". px = size in pixels (default: this window's 16).
+function ns.ForeverDoNowIcon(kind, px)
 	local p = kind and KIND_ICON[kind]
-	return p and ("|T" .. p .. ":0:0|t ") or ""
+	px = tonumber(px) or ICON_PX
+	return p and ("|T" .. p .. ":" .. px .. ":" .. px .. "|t ") or ""
 end
 
 local Collect -- defined below; ns.ForeverDoNowCollect needs the local

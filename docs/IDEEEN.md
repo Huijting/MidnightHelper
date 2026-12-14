@@ -30,7 +30,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Alle 40 specs: Icy Veins 12.1.7 + Method 12.1.7, ronde A + B. Verslagen in `docs/consumables_1217/`.
 - Gebouwd: Unholy-flask, Liquid Luster / Champion's Bento / nieuwe Midnight-gerechten als alternatief, Devourer-feast.
   Devourer toegevoegd aan `data/vault_stat_catalog.json` (de wekelijkse wachter sloeg hem over).
-- Open: Protection Paladin-flask (Rob kiest A Blood Knights / B Shattered Sun).
+- Protection Paladin-flask: Rob koos B (*"1 b"*) → Shattered Sun, gebouwd 14 dec.
 
 ### Forever "Doe dit nu": eigen icoontjes voor de trainer-, beroepen- en dungeonregel (Rob, 14 dec) — ✅ JA (Rob via Sparring 14-12, op "Mogen ze in de addon?": *"ja dat mag"*) · GEBOUWD 14 dec, wacht op test (TESTLIJST "14 dec (icoontjes Doe dit nu)")
 - Gemaakt door ComfyUI 14-12; Rob koos trainer 1, beroep 1, dungeon 3 (`E:\ComfyMCP\mh_iconen\doe_dit_nu\eindversie\`).
@@ -38,6 +38,8 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   icoon (zo hoog als de tekst) vóór de regel van soort trainer / profs / dungeons, in het kleine venster én op de
   Now-kaart van het overzicht (ForeverOverview.lua). Tekst en knoppen bleven gelijk.
 - Vervolg van het wear-icoon-idee hieronder (Rob dacht aan meer icoontjes in Doe dit nu).
+- Robs test (Hunter 18): dungeon-icoon was een groen vlekje. Rob: *"2 iets groter"* → ~1,5× tekst (16/20/26 px), en het
+  trainer-boek ook bij de wapentrainer-regel (keuze Sparring). Wacht op test.
 
 ### Rust in dungeons: geen vensters tussen de pulls (Samtat, Discord) — ✅ JA · gebouwd 12 dec, wacht op Robs test
 - Samtat (#general, 12 dec): *"when i get lvl in dungeon, addons shouldn't interrupt tanking with popups"*. Rob via

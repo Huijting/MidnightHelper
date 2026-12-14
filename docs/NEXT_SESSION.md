@@ -36,8 +36,9 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
       Warrior/Devourer; Devourer feast → Hearty Parade + Feast of Knowledge alt; Discipline: Loa's Gathering, Feast of
       Knowledge, Venom-Spiced Cutlets als alt (Voidweaver). GEMETEN B1: Silvermoon Parade = Harandar Celebration (zelfde
       buff), dus de IV-vs-ons-feastverschillen bij 10 specs zijn om het even → blijft. Outlaw-potion en mana-potions blijven.
-      ⏳ **Open, keuze bij Rob via Sparring:** Protection Paladin-flask (A blijft Blood Knights / B Shattered Sun; mijn
-      advies B). 🔎 **Devourer stond niet in `data/vault_stat_catalog.json`**: de wekelijkse wachter
+      ✅ Protection Paladin-flask → Shattered Sun, Blood Knights 1e alt (Rob via Sparring 14-12, letterlijk: *"1 b 2
+      iets groter"*). "2 iets groter" = de Doe-dit-nu-icoontjes: nu ~1,5× tekst (`ns.ForeverDoNowIcon(kind, px)`: venster
+      16, Now-regels 20, Now-titel 26) + trainer-boek ook bij soort `weapons` (keuze Sparring, terug te draaien). 🔎 **Devourer stond niet in `data/vault_stat_catalog.json`**: de wekelijkse wachter
       (`check_consumables.py`, CONTENT_WATCH) sloeg Devourer tot nu toe over. Nu toegevoegd (specID 1480, Intellect,
       IV-URL GEMETEN). Was:
       **12.1.7-controle consumables** (Rob: *"3. Ja"* op de vraag of de bouwchat speltips en drankjes/eten opnieuw mag
