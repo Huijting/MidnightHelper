@@ -26,6 +26,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Speltips (speelkaarten) nagekeken tegen 12.1.7 — proef met 3 specs (Sparring, 14 dec) — ✅ JA (Rob via Sparring 14-12: *"3. Ja"*) · GEBOUWD 14 dec, wacht op test (TESTLIJST "14 dec (speelkaarten 12.1.7)")
+- Holy Paladin, Unholy DK, Outlaw: ronde A + B (Opus), verslagen in `docs/speltips_1217/`.
+- Gebouwd: Unholy S1/S3/AOE/TERMS, Holy Paladin HERO1/TERMS, Outlaw S4/W4; bronregel + "waarom"-stempel naar 12.1.7.
+- 🔎 Bijvangst (GEMETEN in de code): 37 andere kaarten hebben de stempel 12.1.5, dus hun "waarom"-regels zijn op een
+  12.1.7-client verborgen (`ns.PlayCardWhyState`). Beslissing over de andere 37 specs: Sparring/Rob.
+
 ### Drankjes en eten opnieuw nagekeken tegen 12.1.7 (Sparring, 14 dec) — ✅ JA (Rob via Sparring 14-12: *"3. Ja"*) · GEBOUWD 14 dec, wacht op test (TESTLIJST "14 dec (drankjes en eten 12.1.7)")
 - Alle 40 specs: Icy Veins 12.1.7 + Method 12.1.7, ronde A + B. Verslagen in `docs/consumables_1217/`.
 - Gebouwd: Unholy-flask, Liquid Luster / Champion's Bento / nieuwe Midnight-gerechten als alternatief, Devourer-feast.

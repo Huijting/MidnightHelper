@@ -35,6 +35,18 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (speelkaarten 12.1.7) — MIDNIGHT (`/reload` is genoeg)
+
+Drie speelkaarten nagekeken tegen de 12.1.7-gidsen. Alleen te zien met een character van die spec (`/mh` → speelkaart).
+- [ ] **Unholy DK**: stap 1 zegt nu dat je Blightfall drukt *vlak voordat Dark Transformation afloopt*, daarna Putrefy.
+      Stap 3 begint met Festering Scythe. AOE zegt: tijdens Forbidden Knowledge pas vanaf 4 vijanden.
+- [ ] **Holy Paladin**: de Herald of the Sun-regel zegt "the guides pick it for raid and M+". De uitleg van Holy Power
+      noemt 4 knoppen die elk 1 punt geven.
+- [ ] **Outlaw**: stap 4 vraagt "Have the Opportunity buff?" in plaats van "lit up".
+- [ ] Bij deze drie kaarten staan de **"waarom"-regels** (de uitleg onder elke stap) er weer. Op andere kaarten nog
+      niet: daar is de stempel nog 12.1.5. Zie je ze bij deze drie niet: `/mh playcards check` en stuur de regel.
+- [ ] Alle spellnamen op de drie kaarten tonen een naam en icoontje (geen "?").
+
 ## 14 dec (drankjes en eten 12.1.7) — MIDNIGHT (`/reload` is genoeg)
 
 Nagekeken tegen de 12.1.7-gidsen. Bijna alles bleef hetzelfde; dit is veranderd:

@@ -17,6 +17,26 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 14 dec (Bouwchat 14-12) — de stand
 
+🃏 **STAP 2 SPELTIPS-PROEF GEBOUWD (Bouwchat 14-12 (3))** — geen release, `/reload` genoeg, niet in het spel gezien.
+   Ronde A + B (alle 6 `mh-research`, Opus) per spec; verslagen `docs/speltips_1217/RONDE_{A,B}_{65,252,260}_*.md`.
+   Bronnen GEMETEN: Icy Veins 30 nov (12.1.7), Method 2 dec (Holy/Unholy) en 5 dec (Outlaw); Wowhead NIET bijgewerkt
+   (13/19 okt).
+   - Unholy 252: S1 Blightfall "just before Dark Transformation ends, then Putrefy" (A+B FOUT); S3 Festering Scythe
+     vooraan (A+B: alle 3 gidsen); AOE + "During Forbidden Knowledge, wait until 4 enemies" (B, Method + Icy); TERMS
+     zonder de niet-gemeten bijzin "number on the button". Soul Reaper ontbreekt op de kaart = KEUZE (Sparring/Rob).
+   - Holy Paladin 65: HERO1 gidsen kiezen Herald ook in M+ (Archon M+: 52,9% Lightsmith, GEMETEN door B); Dawnlight =
+     "next 2 Holy Power spends" (tooltip). TERMS noemt nu Holy Shock, Judgment, Flash of Light, Holy Light (elk 1; Tower
+     of Radiance 231642, SpecializationSpells GEMETEN). HERO2 OK: Holy Armaments begint als Holy Bulwark (TraitDefinition
+     141558 GEMETEN). S3 Word of Glory blijft (Eternal Flame = Herald, TraitDefinition 122704 overrides 85673).
+     Open: moet de quiz bij S3 ook 156322 goedrekenen? Niet bekeken.
+   - Outlaw 260: alles waar. S4/W4 "lit up" (gloei niet gemeten) → "Have the {SPELL:195627} buff?". ⚠️ 12.2 haalt
+     Keep It Rolling weg: dan S2-slotzin eruit (comment in PlayCards.lua).
+   - Bronregel + `why = { checked = "2026-12-14", interface = 120107 }` bij alle drie.
+   - 🔎 **Bijvangst, GEMETEN in de code:** 37 kaarten hebben nog `interface = 120105`; `ns.PlayCardWhyState` verbergt
+     dan de "waarom"-regels op een nieuwere client. Op 12.1.7 (120107, AFGELEID uit de .toc) ziet dus niemand die regels
+     op die 37 kaarten. Weegt mee bij de beslissing over de andere 37 specs.
+   - Vertaald: en/nl zelf; de/fr/es/pt/it/ru/esMX via mh-writer (van ons).
+
 ⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (3))** — Bouwchat 14-12 (2) deed stap 0 en 1 (zie hieronder), wissel om de
    context (~323k, Sparring 14-12). Laatste commits: a573377 (icoontjes), 4cc4112 (consumables 12.1.7), 73ccc73 (Robs
    "1 b 2 iets groter"), plus de TESTLIJST-vinkjes. Alles gepusht, geen release.

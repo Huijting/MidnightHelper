@@ -112,9 +112,11 @@ local CARDS = {
 	},
 	[65] = { -- Holy Paladin
 		steps = 4, aoe = true, hero = 2,
-		source = "Method 27 Aug · Wowhead 20 Sep · Icy Veins 10 Aug 2026", -- rechecked 3 Oct 2026 (mh-research)
+		source = "Icy Veins 30 Nov · Method 2 Dec · Wowhead 13 Oct 2026",
 		-- 11 Oct 2026: Infusion of Light lasts 15 s, not 10 (wago DB2 SpellMisc 54149, both builds).
-		why = { checked = "2026-10-11", interface = 120105 },
+		-- 14 Dec 2026: 12.1.7 recheck (rounds A+B, docs/speltips_1217/): HERO1 guides pick Herald for M+ too,
+		-- TERMS names all 1-point generators (Tower of Radiance, DB2). Holy Armaments starts as Holy Bulwark (DB2).
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { [2] = 19750, [3] = 85673, AOE = 200025 },
 	},
@@ -189,9 +191,10 @@ local CARDS = {
 	},
 	[252] = { -- Unholy Death Knight
 		steps = 5, aoe = true, hero = 2,
-		source = "Icy Veins 12 Oct · Method 13 Oct · Wowhead 13 Oct 2026",
-		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
-		why = { checked = "2026-11-09", interface = 120105 },
+		source = "Icy Veins 30 Nov · Method 2 Dec · Wowhead 13 Oct 2026",
+		-- 14 Dec 2026: 12.1.7 recheck (rounds A+B, docs/speltips_1217/): S1 Blightfall timing, S3 Scythe first,
+		-- AOE Forbidden Knowledge 4+, TERMS lost the unmeasured "number on the button" clause.
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { [1] = 1233448, [3] = 458128, AOE = 207317 },
 	},
@@ -256,9 +259,10 @@ local CARDS = {
 	},
 	[260] = { -- Outlaw Rogue
 		steps = 4, aoe = true, hero = 2,
-		source = "Icy Veins 12 Oct · Method 18 Oct · Wowhead 19 Oct 2026",
-		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
-		why = { checked = "2026-11-09", interface = 120105 },
+		source = "Icy Veins 30 Nov · Method 5 Dec · Wowhead 19 Oct 2026",
+		-- 14 Dec 2026: 12.1.7 recheck (rounds A+B, docs/speltips_1217/): all true; S4/W4 name the Opportunity buff
+		-- instead of an unmeasured "lit up" glow. 12.2 removes Keep It Rolling: S2's last sentence must go then.
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { [1] = 51690, [2] = 1214909, [3] = 315341 },
 	},
