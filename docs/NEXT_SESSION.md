@@ -17,6 +17,17 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 14 dec (Bouwchat 14-12) — de stand
 
+⏭️⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (7)) — DE RIJ** (Bouwchat (6) wisselt om de context; alles gepusht t/m de
+   commit die dit blok bevat; geen release). Klaar in (6): AP-gewicht alle fysieke rollen (28b6306), idee 3 pijl naar
+   ingang (bdf8fb0), idee 4 Tier 1-token (5d1bf65), portie 5 Priest (9ba7f53), idee 1 stille meting + Agility-onderzoek
+   (60844b0). Zie de punten 1-3d hieronder.
+   1. Wacht op Rob/Sparring: Agility Ret/Enh (3b; advies B klaar, NIET bouwen zonder Robs ja via Sparring) en de
+      tankprobe-uitslag (3c).
+   2. Om en om: speltips-portie 6 Shaman 262, 263, 264 en een idee: 2 (talentvenster laten oplichten), dan 6, 8, 7, 9
+      (Notion-kaartje "Ideeën uit andere Forever-addons"). Les uit (6): mh-research-helpers lopen op 60 stappen vast →
+      zet in elke opdracht "~50 stappen, schrijf je verslag ruim op tijd"; A-helpers niet naar `docs/` sturen (hun regel
+      verbiedt het, ze lezen het dan toch niet).
+
 ⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (6)) — DE RIJ** (Sparring 14-12 (2); Bouwchat (5) wisselt om de context).
    Klaar in (5): addon-wachter (buiten de repo, `C:\Users\RobHu\Tools\addon_watch\`, Taakplanner dagelijks 07:15),
    beer-AP (8e1c0d6), portie 4 Hunter (d7560cb), idee 5 deelknop (zie hieronder). Gepusht t/m d7560cb; idee 5 in de
