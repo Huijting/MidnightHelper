@@ -35,6 +35,18 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (dood in een dungeon) — FOREVER (`/reload` is genoeg)
+
+Idee 3: stierf je in een dungeon of raid, dan wijst het venster na je dood de weg naar de ingang.
+- [ ] Zonder dood: typ `/mh ghost test rfc` (of `dm`, `sfk`, `ony`). Je ziet het venster "You died" met "Your corpse lies
+      inside <naam>. The entrance: … away" en de knop "Arrow to the entrance". Klik de knop: de pijl wijst naar de ingang.
+- [ ] Echt: ga dood IN een dungeon. Vóór je op Release drukt staat er "You died inside <naam>. Release: you appear at a
+      graveyard outside…".
+- [ ] Druk op Release. Buiten, als geest, staat er hoe ver de ingang is, en de knop "Arrow to the entrance". De pijl wijst
+      naar de ingang. Zodra je weer leeft, is de pijl weg.
+- [ ] Typ als geest (buiten) `/mh ghost` en stuur de regels "died in" en "corpse position here". Dan weten we wat het
+      spel zelf over je lijk zegt. Staat daar een kaartpositie, dan wijst MH naar je lijk zelf en niet naar de ingang.
+
 ## 14 dec (dungeonquests delen) — FOREVER (`/reload` is genoeg)
 
 Open het dungeonquest-venster van een dungeon waarvan je quests in je log hebt (`/mh dungeons quests`).

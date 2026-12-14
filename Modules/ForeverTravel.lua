@@ -2231,6 +2231,7 @@ local dpDismissed = false -- you closed the window: it stays away until you live
 -- table MH set, the map pin it read back, and the route that ran before (put back when you live again).
 local corpseArrow = { target = nil, pin = nil, prev = nil, why = "no corpse arrow set" }
 local DeathPos -- defined below (the corpse / release position); declared here for ns.ForeverCorpseArrow
+local DiedIn, EntranceFor, DiedInName -- defined below (idea 3: died inside a dungeon or raid)
 
 local function ReadPin()
 	if not (C_Map and C_Map.GetUserWaypoint) then
@@ -2245,18 +2246,30 @@ local function ReadPin()
 end
 
 --- "Arrow to my corpse": the arrow and the map pin on your corpse; the route that ran before is remembered.
-function ns.ForeverCorpseArrow()
+--- `testMap` = /mh ghost test <dungeon key> (the entrance of that place, as if you died there).
+function ns.ForeverCorpseArrow(testMap)
 	local m, x, y = DeathPos("corpse")
+	local label = ns:L("FDEATH_CORPSE")
+	-- Idea 3 (14 Dec 2026): the corpse lies inside a dungeon/raid and you stand outside: the arrow goes to its entrance.
+	local place = testMap or (DiedIn() and DiedIn().map)
+	if not m and place and not (IsInInstance and IsInInstance()) then
+		local d = EntranceFor(place)
+		if d then
+			m, x, y = d.zone, d.x, d.y
+			label = ns:L("FDEATH_ENTRANCE"):format(DiedInName(d))
+		end
+	end
 	-- The route that ran before (a trainer, a quest): put back once you live again (Sparring, 26 Nov 2026).
 	if ns.lastTarget and ns.lastTarget ~= corpseArrow.target then
 		corpseArrow.prev = { target = ns.lastTarget, owner = ns._mhRouteOwner }
 	end
 	if m and ns.SetBlizzardUserWaypoint and ns.SetBlizzardUserWaypoint(m, x, y) then
-		ns.lastTarget = { mapID = m, x = x, y = y, name = ns:L("FDEATH_CORPSE"), via = "/mh ghost", arriveYards = 15 }
+		ns.lastTarget = { mapID = m, x = x, y = y, name = label, via = "/mh ghost", arriveYards = 15 }
 		ns._mhRouteOwner = "waypoint"
 		corpseArrow.target = ns.lastTarget
 		corpseArrow.pin = ReadPin()
-		corpseArrow.why = "set on your corpse" .. (corpseArrow.prev and " (the route from before comes back when you live)" or "")
+		corpseArrow.why = "set on " .. (label == ns:L("FDEATH_CORPSE") and "your corpse" or ("the entrance (" .. label .. ")"))
+			.. (corpseArrow.prev and " (the route from before comes back when you live)" or "")
 		return true
 	end
 	corpseArrow.why = "could not set (no corpse position)"
@@ -2347,6 +2360,72 @@ local function Yards(m1, x1, y1, m2, x2, y2)
 	return nil
 end
 
+-- 14 Dec 2026 (idea 3 of the 9 Forever ideas, Rob via Sparring 14-12: "Ehm, alle 9"; an idea, nothing taken over):
+-- you died inside a dungeon or raid. As a ghost you stand at a graveyard OUTSIDE, and the corpse lies inside, so the
+-- corpse position is not readable there (AFGELEID: the "(instance?)" reason below; what C_DeathInfo really gives there
+-- is NOT measured yet, /mh ghost prints it). Then: the arrow goes to the ENTRANCE of the place you died in. The place =
+-- GetInstanceInfo's instance id at PLAYER_DEAD (kept in ns.db.foreverDiedIn, so a /reload as a ghost keeps it); the
+-- entrance = MH's own lists ns.FOREVER_DUNGEONS + ns.FOREVER_RAIDS (same `map` = instance id). Places with several
+-- entrances (Scarlet Monastery, Dire Maul, Stratholme) = the nearest one. Only when the corpse itself is not readable:
+-- a readable corpse always wins.
+local diedIn -- { map = instance id, name = the client's name } while dead
+function DiedIn()
+	if not diedIn and type(ns.db) == "table" and type(ns.db.foreverDiedIn) == "table" then
+		diedIn = ns.db.foreverDiedIn
+	end
+	return diedIn
+end
+
+local function RememberDeathPlace()
+	diedIn = nil
+	if IsInInstance and IsInInstance() and GetInstanceInfo then
+		local ok, name, _, _, _, _, _, _, id = pcall(GetInstanceInfo)
+		if ok and type(id) == "number" and not (issecretvalue and issecretvalue(id)) then
+			diedIn = { map = id, name = (type(name) == "string" and not (issecretvalue and issecretvalue(name))) and name or nil }
+		end
+	end
+	if type(ns.db) == "table" then
+		ns.db.foreverDiedIn = diedIn
+	end
+end
+
+local function ForgetDeathPlace()
+	diedIn = nil
+	if type(ns.db) == "table" then
+		ns.db.foreverDiedIn = nil
+	end
+end
+
+--- The entrance of instance `map` nearest to you: row, yards (nil = not measurable here), or nil + the reason.
+function EntranceFor(map)
+	local rows = {}
+	for _, list in ipairs({ ns.FOREVER_DUNGEONS or {}, ns.FOREVER_RAIDS or {} }) do
+		for _, d in ipairs(list) do
+			if d.map == map and d.zone and d.x and d.y then
+				rows[#rows + 1] = d
+			end
+		end
+	end
+	if #rows == 0 then
+		return nil, ("instance map %s is not in MH's dungeon/raid list"):format(tostring(map))
+	end
+	local pmap, px, py = PlayerPos()
+	local best, bestYd
+	for _, d in ipairs(rows) do
+		local yd = pmap and px and Yards(pmap, px, py, d.zone, d.x, d.y)
+		if not best or (yd and (not bestYd or yd < bestYd)) then
+			best, bestYd = d, yd
+		end
+	end
+	return best, bestYd
+end
+
+--- The place's name for the texts: the client's own name (what this player's client shows), else MH's English one.
+function DiedInName(d)
+	local di = DiedIn()
+	return (di and di.name) or (d and d.name) or "?"
+end
+
 local function TimeText(secs)
 	if secs < 90 then
 		return ns:L("FDEATH_SEC_FMT"):format(math.max(5, math.floor(secs / 5 + 0.5) * 5))
@@ -2433,7 +2512,7 @@ local function BuildDeathPanel()
 	f.arrow:SetSize(170, 22)
 	f.arrow:SetText(ns:L("FDEATH_ARROW"))
 	f.arrow:SetScript("OnClick", function()
-		ns.ForeverCorpseArrow()
+		ns.ForeverCorpseArrow(f.testMap)
 		-- The arrow does the work now: the window goes away for the rest of this death (Sparring 26 Nov: "jouw keuze").
 		f:Hide()
 	end)
@@ -2454,10 +2533,12 @@ local function BuildDeathPanel()
 	return f
 end
 
-local function DeathUpdate(force)
+--- `testMap` (/mh ghost test <dungeon key>): show the entrance lines for that instance as if you died there.
+local function DeathUpdate(force, testMap)
 	-- Alive again: the corpse arrow goes first, also with the window switched off.
 	if not (UnitIsDeadOrGhost and UnitIsDeadOrGhost("player")) then
 		ReleaseCorpseArrow()
+		ForgetDeathPlace()
 	end
 	if not ns.IsForeverDeathPanelOn() then
 		dpWhy = "switched off (Quiet helpers)"
@@ -2482,7 +2563,23 @@ local function DeathUpdate(force)
 	local speed = GhostSpeed()
 	local l1, l2
 	local cm, cx, cy = DeathPos("corpse")
-	if ghost and cm then
+	local entrance = false -- idea 3: the lines (and the arrow) are about the entrance, not the corpse
+	local inside = IsInInstance and IsInInstance()
+	local placeMap = testMap or (DiedIn() and DiedIn().map)
+	if (ghost or testMap) and not cm and placeMap and not inside then
+		local d, yd = EntranceFor(placeMap)
+		if d and yd then
+			local name = testMap and (GetRealZoneText and select(2, pcall(GetRealZoneText, d.map)) or d.name) or DiedInName(d)
+			if type(name) ~= "string" or name == "" then
+				name = d.name
+			end
+			l1 = ns:L("FDEATH_ENTRANCE_FMT"):format(name, DistText(yd), TimeText(yd / speed))
+			l2 = ns:L("FDEATH_ENTRANCE_ADVICE")
+			entrance = true
+		elseif not d then
+			dpWhy = "dead in an instance; " .. tostring(yd)
+		end
+	elseif ghost and cm then
 		local pmap, px, py = PlayerPos()
 		local yd = pmap and px and Yards(pmap, px, py, cm, cx, cy)
 		if yd then
@@ -2497,6 +2594,10 @@ local function DeathUpdate(force)
 		if yd then
 			l1 = ns:L("FDEATH_RELEASE_FMT"):format(DistText(yd), TimeText(yd / (7 * 1.25)))
 			l2 = (yd / (7 * 1.25) <= 180) and ns:L("FDEATH_ADVICE_RUN") or ns:L("FDEATH_ADVICE_LONG")
+		elseif inside and DiedIn() and EntranceFor(DiedIn().map) then
+			-- Idea 3: dead inside a dungeon/raid, not released: say where you will appear and what MH does then.
+			l1 = ns:L("FDEATH_INSTANCE_RELEASE"):format(DiedInName(EntranceFor(DiedIn().map)))
+			l2 = ""
 		end
 	end
 	if force and not l1 then
@@ -2504,7 +2605,10 @@ local function DeathUpdate(force)
 		l2 = ns:L("FDEATH_ADVICE_RUN")
 	end
 	if not l1 then
-		dpWhy = "dead, but the corpse/release position is not readable here (instance?)"
+		dpWhy = "dead, but the corpse/release position is not readable here" .. (placeMap
+			and (" (died in instance map %s%s; %s)"):format(tostring(placeMap), inside and ", you are inside it" or "",
+				select(2, EntranceFor(placeMap)) and "entrance known" or "no entrance measurable")
+			or " (instance? the place you died in is not known)")
 		SelfHide(f)
 		return
 	end
@@ -2513,7 +2617,9 @@ local function DeathUpdate(force)
 	f.line1:SetText(l1)
 	f.line2:SetText(l2)
 	f.line3:SetText(l3)
-	f.arrow:SetShown(ghost and cm and true or false)
+	f.testMap = testMap
+	f.arrow:SetText(ns:L(entrance and "FDEATH_ARROW_ENTRANCE" or "FDEATH_ARROW"))
+	f.arrow:SetShown(((ghost or testMap) and (cm or entrance)) and true or false)
 	f.arrow:ClearAllPoints()
 	f.arrow:SetPoint("TOPLEFT", f.line3, "BOTTOMLEFT", 0, -8)
 	local h = 12 + (f.head:GetStringHeight() or 16) + 6 + (f.line1:GetStringHeight() or 14) + 6
@@ -2532,6 +2638,7 @@ do
 	ev:SetScript("OnEvent", function(_, event)
 		if event == "PLAYER_DEAD" then
 			dpDismissed = false -- a new death: the window may come once more
+			RememberDeathPlace() -- idea 3: inside a dungeon/raid? (now, before the release takes you outside)
 		end
 		-- PLAYER_ALIVE also fires on release (you are a ghost then): that keeps a closed window closed.
 		C_Timer.After(0.5, function()
@@ -2550,8 +2657,25 @@ end
 
 --- /mh ghost [why|test]
 function ns.ForeverGhostSlash(arg)
-	if (arg or ""):lower() == "test" then
+	local a = (arg or ""):lower()
+	if a == "test" then
 		DeathUpdate(true)
+		return
+	end
+	-- Idea 3: /mh ghost test <key> (rfc, dm, sm_gy, ony, ...) = the entrance window for that place, as if you died there.
+	local key = a:match("^test%s+(%S+)$")
+	if key then
+		for _, list in ipairs({ ns.FOREVER_DUNGEONS or {}, ns.FOREVER_RAIDS or {} }) do
+			for _, d in ipairs(list) do
+				if d.key and d.key:lower() == key then
+					DeathUpdate(true, d.map)
+					print("|cffffcc00Midnight Helper:|r test: died in " .. tostring(d.name) .. " (map " .. tostring(d.map)
+						.. "); " .. dpWhy)
+					return
+				end
+			end
+		end
+		print("|cffffcc00Midnight Helper:|r no dungeon or raid with key '" .. key .. "' (try rfc, dm, sm_gy, brd, ony)")
 		return
 	end
 	print(("|cffffcc00Midnight Helper:|r after-death window: %s; %s; resurrection sickness at your level: %d min; ghost speed %.1f yd/s; corpse API %s, release API %s"):format(
@@ -2565,6 +2689,23 @@ function ns.ForeverGhostSlash(arg)
 		okR, res = pcall(GetResSicknessDuration)
 	end
 	print("  corpse arrow: " .. corpseArrow.why)
+	-- Idea 3: where you died (instance or not), its entrance, and what the corpse API gives right here.
+	local di = DiedIn()
+	if di then
+		local d, yd = EntranceFor(di.map)
+		print(("  died in: %s (instance map %s); entrance: %s"):format(tostring(di.name), tostring(di.map),
+			d and (("%s, %s %.1f %.1f, %s"):format(d.key, tostring(d.zone), d.x, d.y,
+				yd and ("%d yd from you"):format(yd) or "distance not measurable here")) or tostring(yd)))
+	else
+		print("  died in: not inside a dungeon or raid (or alive)")
+	end
+	local cm, cx, cy = DeathPos("corpse")
+	local inInst, instType = false, nil
+	if IsInInstance then
+		inInst, instType = IsInInstance()
+	end
+	print(("  corpse position here: %s; you are %s"):format(cm and ("map %s %.1f %.1f"):format(cm, cx, cy) or "not readable",
+		inInst and ("inside an instance (" .. tostring(instType) .. ")") or "not in an instance"))
 	print(("  client's own sickness duration (GetResSicknessDuration): %s"):format(
 		GetResSicknessDuration and (okR and tostring(res) or "error") or "API missing"))
 end

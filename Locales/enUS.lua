@@ -5879,6 +5879,12 @@ ns._mhLocales.enUS = {
 	FDEATH_CORPSE = "Your corpse",
 	FDEATH_SEC_FMT = "%d s",
 	FDEATH_MIN_FMT = "%d min",
+	-- 14 Dec 2026 (idea 3): died inside a dungeon or raid. %s = the place's name as the client shows it.
+	FDEATH_ENTRANCE_FMT = "Your corpse lies inside %s. The entrance: %s away, about %s as a ghost.",
+	FDEATH_ENTRANCE_ADVICE = "Run to the entrance and go in: your corpse is in there.",
+	FDEATH_INSTANCE_RELEASE = "You died inside %s. Release: you appear at a graveyard outside. This window then shows the way to the entrance.",
+	FDEATH_ARROW_ENTRANCE = "Arrow to the entrance",
+	FDEATH_ENTRANCE = "Entrance: %s",
 	FDEATH_SW = "Window after you die",
 	FDEATH_SW_DESC = "How far your corpse is and how long the run takes as a ghost, what the Spirit Healer costs at your level, and an arrow to your corpse.",
 	-- 26 Nov 2026: the click card (ClickCard.lua), Midnight + Forever.

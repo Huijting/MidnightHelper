@@ -30,10 +30,13 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
       RANGED_ATTACK_POWER lezen = nieuwe STAT_KEY (ITEM_MOD_RANGED_ATTACK_POWER_SHORT, GEMETEN in GlobalStrings). Dan ronde B (`mh-research`, Opus), dan bouwen: `minor.ATTACK_POWER` (en
       evt. ranged AP voor Hunter) in de rijen van `ForeverMainStats.lua`; `STAT_KEY.ATTACK_POWER` leest hij al
       (ForeverQuestHint.lua). Rol zonder bron = terugval (b): bij AP op een item GEEN oordeel (zoals `spellUnknown`).
-   2. **Idee 3** — dood in een dungeon/raid: pijl naar de ingang. Sweep (GEMETEN): corpse-pijl `ForeverTravel.lua`
-      2213-2293, stopt stil in een instance (2506-2510, reden "(instance?)" = AFGELEID), ingangen in `ForeverDungeons.lua:58`
-      (35 rijen) + Onyxia `ForeverRaidGuideData.lua:28`, diagnose `/mh ghost`. Eerst meten wat C_DeathInfo in een
-      instance geeft (via `/mh ghost why`, Rob).
+   2. ✅ **Idee 3 GEBOUWD (Bouwchat 14-12 (6))** — dood in een dungeon/raid: pijl naar de ingang. `ForeverTravel.lua`:
+      PLAYER_DEAD onthoudt GetInstanceInfo's instance-id (`ns.db.foreverDiedIn`, blijft over een /reload); als geest
+      buiten en het lijk NIET leesbaar → ingang uit `ns.FOREVER_DUNGEONS` + `ns.FOREVER_RAIDS` (zelfde `map`;
+      meerdere ingangen = dichtstbijzijnde). Een leesbaar lijk wint altijd. Vóór release binnen: regel "je verschijnt
+      buiten". Nieuwe teksten FDEATH_ENTRANCE*/FDEATH_INSTANCE_RELEASE/FDEATH_ARROW_ENTRANCE in en/nl/de/fr/es/pt/ru
+      (zelf vertaald; itIT heeft geen FDEATH, valt terug op en). NIET GEMETEN: wat C_DeathInfo daar echt geeft →
+      `/mh ghost` print nu "died in" + "corpse position here"; test `/mh ghost test rfc`. TESTLIJST "14 dec (dood in een dungeon)".
    3. **Idee 4** — Tier 1-token: bij welke NPC/quest inleveren. Nu alleen `FDG_ONY_L4` "for Hunter, Mage and Druid"
       (enUS:7192, ForeverRaidGuideData.lua:82). Geen NPC/quest in Modules (GEMETEN). Uit QuestieDB/DB2 meten.
    4. Daarna om en om: speltips-portie 5 (Priest 256, 257, 258 + 258 S3 quiz-override) en een idee (1 meten, 2, 6, 8, 7,

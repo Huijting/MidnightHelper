@@ -1851,6 +1851,17 @@ gebruiken."* Uitslag (bouwchat 15-11, alleen op main, NIET in het spel gezien):
 Hier komt wat Rob goedkeurt, ook wat hij rechtstreeks in de bouwchat vraagt (Rob, 10 nov: *"ja we willen het op 1
 lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met de commit erbij. Na zijn test naar **Af**.
 
+### Forever: dood in een dungeon of raid → pijl naar de ingang — ✅ JA, GEBOUWD 14 dec, wacht op test
+- Bron: idee 3 van 9 uit andere Forever-addons (alleen het idee, geen code). Rob via Sparring 14-12, letterlijk op de
+  lijst 1-9: *"Ehm, alle 9"*. Spel: F. Voor wie: iedereen (het bestaande venster na je dood; schakelaar "Window after
+  you die" in Quiet helpers, standaard aan).
+- Wat: stierf je binnen, dan zegt het venster "Je lijk ligt in <plek>. De ingang: X weg" met de knop "Pijl naar de
+  ingang". Alleen als je lijk zelf NIET te lezen is (een leesbaar lijk wint altijd). Vóór de release: "je verschijnt op
+  een kerkhof buiten". Ingang = MH's eigen dungeon- en raidlijst; meerdere ingangen (SM, DM, Strat) = de dichtstbijzijnde.
+- Stand: GEBOUWD (Bouwchat 14-12 (6), `/reload`). NIET GEMETEN: wat C_DeathInfo in/naast een instance echt geeft.
+  Diagnose `/mh ghost` (regels "died in" en "corpse position here"), test zonder dood `/mh ghost test rfc` (of dm, ony…).
+  Zie TESTLIJST "14 dec (dood in een dungeon)".
+
 ### Forever: knop "Share with group" in het dungeonquest-venster — ✅ JA, GEBOUWD 14 dec, wacht op test
 - Bron: idee 5 van 9 uit andere Forever-addons (alleen het idee, geen code). Rob via Sparring 14-12, letterlijk op de
   lijst 1-9: *"Ehm, alle 9"*. Spel: F. Voor wie: iedereen in een groep (knop staat er alleen als deze dungeon quests in
