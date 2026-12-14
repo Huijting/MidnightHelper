@@ -35,6 +35,14 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (tank-alarm: eerst meten) — FOREVER (`/reload` is genoeg)
+
+Idee 1 (een monster loopt bij de tank weg). Eerst moeten we weten of het spel dit laat lezen. Er verschijnt niets.
+- [ ] Ga tanken in een dungeon. Typ vlak voor een pull `/mh threat tankprobe` en tank 30 seconden. In de chat komt een
+      regel "tank probe done (...)". Stuur die regel. Doe `/reload` en stuur ook het bestand
+      `WTF\Account\<account>\SavedVariables\MidnightHelper.lua` uit de Forever-map (het stuk `foreverTankProbe`).
+- [ ] Als het kan: doe het ook één keer buiten een dungeon (een groepje monsters in de wereld), voor de vergelijking.
+
 ## 14 dec (Priest-speltips 12.1.7) — MIDNIGHT (`/reload` is genoeg)
 
 Portie 5: de speelkaarten van Discipline, Holy en Shadow Priest zijn nagekeken.

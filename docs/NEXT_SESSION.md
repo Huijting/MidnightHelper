@@ -46,9 +46,18 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
       (Wowhead Forever), es/pt Engels (geen vertaling daar). NIET GEMETEN: factie (geen factie in de zin), helm per class.
       Open, later: schouder/borst/laarzen-tokens (Hyjal; quests 99004/98979/98981, 99020/99025, 99042/99039/99036, ook
       bij Loren, B) staan nog niet in MH's lootlijst; handen/benen: geen bron.
-   3b. **Agility Ret/Enh nameten** (Sparring 14-12 (2): *"zet het in de rij en laat het nameten (A+B), maar BOUW het
-      niet zelf"*): `AGILITY = 0.2` in PALADIN/Ret en SHAMAN/Enh staat nu onder AP 0,45; bronnen zetten Agility boven AP
-      (B STR punt 5). Ronde A (mh-research-a) + B (mh-research) → naar Sparring: oud getal, nieuw getal, bronnen.
+   3c. ⏳ **Idee 1 tank-alarm: stille meting GEBOUWD (Bouwchat 14-12 (6))** — `/mh threat tankprobe` (ForeverThreat.lua):
+      30 s elke seconde alle nameplate1-40: aanvalbaar, in combat, UnitDetailedThreatSituation("player", plate) ok /
+      secret / nil / error, en plate-target = jij? Tellingen + 30 voorbeelden in `ns.db.foreverTankProbe`, samenvatting
+      in chat. Wacht op Robs meting in een dungeon (TESTLIJST "14 dec (tank-alarm: eerst meten)"); daarna pas bouwen.
+      Volgorde daarna (Sparring 14-12 (2)): idee 2, 6, 8, 7, 9.
+   3b. ⏳ **Agility Ret/Enh GEMETEN, wacht op Rob via Sparring** (Sparring 14-12 (2): *"zet het in de rij en laat het
+      nameten (A+B), maar BOUW het niet zelf"*). Verslagen `docs/forever/AGI_RET_ENH_{A,B}_2026-12-14.md`. Advies B (naar
+      Sparring gestuurd): Ret 0,2 → 0,7 vast; Enh 0,2 → 0,3 onder level 30, 0,6 vanaf 30 (level-trap zoals BEAR_LOW/HIGH).
+      Bij bouwen ook de commentaarzin "+2 Strength beats +4 Agility" (SHAMAN-rij) aanpassen.
+   3d. Drift: CODEX_VENOMSTONE_BODY, FWIW_POISONS_B, GEARLADDER_FOOT, MBUFF_EUI_OVERLAP_HINT waren al vertaald
+      (mh-writer; steekproef GEMETEN); alleen check_drift --mark. ⚠️ Blinde vlek: FWIW_POISONS_B staat in de
+      ForeverClassQuests_*-packs, die check_drift niet volgt ("onvertaald, niet gemarkeerd").
    4. Daarna om en om: speltips-portie 5 (Priest 256, 257, 258 + 258 S3 quiz-override) en een idee (1 meten, 2, 6, 8, 7,
       9; lijst op Notion-kaartje "Ideeën uit andere Forever-addons"). Elk idee: IDEEEN, TESTLIJST, `/mh`-diagnose, alle
       talen. Echte keuzes kort naar Sparring met advies.

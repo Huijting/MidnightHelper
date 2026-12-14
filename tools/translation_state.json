@@ -5890,13 +5890,13 @@
    "ruRU": "0d0ea9260d96fad9"
   },
   "CODEX_VENOMSTONE_BODY": {
-   "deDE": "eba88f5bc7a1ae21",
-   "esES": "eba88f5bc7a1ae21",
-   "frFR": "eba88f5bc7a1ae21",
-   "itIT": "eba88f5bc7a1ae21",
-   "nlNL": "eba88f5bc7a1ae21",
-   "ptBR": "eba88f5bc7a1ae21",
-   "ruRU": "eba88f5bc7a1ae21"
+   "deDE": "9db56f822d67bf14",
+   "esES": "9db56f822d67bf14",
+   "frFR": "9db56f822d67bf14",
+   "itIT": "9db56f822d67bf14",
+   "nlNL": "9db56f822d67bf14",
+   "ptBR": "9db56f822d67bf14",
+   "ruRU": "9db56f822d67bf14"
   },
   "CODEX_VENOMSTONE_TITLE": {
    "deDE": "30466c4ae67ff5c0",
@@ -16454,7 +16454,7 @@
    "nlNL": "a07f7f9545e82b66"
   },
   "FWIW_POISONS_B": {
-   "nlNL": "c11e77af070e63e5"
+   "nlNL": "9c0f5fc83ab7af5a"
   },
   "FWIW_SICK_B": {
    "nlNL": "4ea3c8a6b7a8dd9d"
@@ -16532,13 +16532,13 @@
    "ruRU": "0663941eecf0386b"
   },
   "GEARLADDER_FOOT": {
-   "deDE": "327e613c3ee9bbd4",
-   "esES": "327e613c3ee9bbd4",
-   "frFR": "327e613c3ee9bbd4",
-   "itIT": "327e613c3ee9bbd4",
-   "nlNL": "327e613c3ee9bbd4",
-   "ptBR": "327e613c3ee9bbd4",
-   "ruRU": "327e613c3ee9bbd4"
+   "deDE": "019f7001e22e1ab4",
+   "esES": "019f7001e22e1ab4",
+   "frFR": "019f7001e22e1ab4",
+   "itIT": "019f7001e22e1ab4",
+   "nlNL": "019f7001e22e1ab4",
+   "ptBR": "019f7001e22e1ab4",
+   "ruRU": "019f7001e22e1ab4"
   },
   "GEARLADDER_ILVL_FMT": {
    "deDE": "9c6b296527c3e5fb",
@@ -21298,13 +21298,13 @@
    "ruRU": "b2c471e00b52030e"
   },
   "MBUFF_EUI_OVERLAP_HINT": {
-   "deDE": "35ffdec0fc61a67e",
-   "esES": "35ffdec0fc61a67e",
-   "frFR": "35ffdec0fc61a67e",
-   "itIT": "35ffdec0fc61a67e",
-   "nlNL": "35ffdec0fc61a67e",
-   "ptBR": "35ffdec0fc61a67e",
-   "ruRU": "35ffdec0fc61a67e"
+   "deDE": "857a7096e092c624",
+   "esES": "857a7096e092c624",
+   "frFR": "857a7096e092c624",
+   "itIT": "857a7096e092c624",
+   "nlNL": "857a7096e092c624",
+   "ptBR": "857a7096e092c624",
+   "ruRU": "857a7096e092c624"
   },
   "MBUFF_TIP_HINT": {
    "deDE": "fd0cff88f48614e6",

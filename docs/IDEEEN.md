@@ -1851,6 +1851,14 @@ gebruiken."* Uitslag (bouwchat 15-11, alleen op main, NIET in het spel gezien):
 Hier komt wat Rob goedkeurt, ook wat hij rechtstreeks in de bouwchat vraagt (Rob, 10 nov: *"ja we willen het op 1
 lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met de commit erbij. Na zijn test naar **Af**.
 
+### Forever: tank-alarm — een monster loopt bij de tank weg — ✅ JA, stille meting GEBOUWD 14 dec, wacht op Robs meting
+- Bron: idee 1 van 9 uit andere Forever-addons (Forever Coop TankWatch; alleen het idee, geen code). Rob via Sparring
+  14-12, letterlijk op de lijst 1-9: *"Ehm, alle 9"*; Sparring: "1 eerst (meten)". Spel: F. Voor wie: tanks in een groep.
+- Stand: MH's threat-meter leest alleen je target. Of Forever de threat van ALLE monsters (nameplates) geeft in een
+  dungeon is NIET GEMETEN (secret values in instances: Scoutkin-notitie). Gebouwd (Bouwchat 14-12 (6)):
+  `/mh threat tankprobe` = 30 s meten, niets op het scherm, uitkomst in `ns.db.foreverTankProbe`. Bouwen pas na de meting.
+  TESTLIJST "14 dec (tank-alarm: eerst meten)".
+
 ### Forever: Tier 1-token — waar lever je hem in — ✅ JA, GEBOUWD 14 dec, wacht op test
 - Bron: idee 4 van 9 uit andere Forever-addons (alleen het idee, geen code). Rob via Sparring 14-12, letterlijk op de
   lijst 1-9: *"Ehm, alle 9"*. Spel: F. Voor wie: wie Onyxia doet (de regel staat altijd in de bazengids).

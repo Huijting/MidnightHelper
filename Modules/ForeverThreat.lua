@@ -308,9 +308,94 @@ function ns.SetForeverThreat(on)
 	Update()
 end
 
---- /mh threat [show | on | off]
+--[[ 14 Dec 2026 (idea 1 of the 9 Forever ideas, Rob via Sparring 14-12: "Ehm, alle 9"; the idea from Forever Coop's
+	TankWatch, no code): a tank alarm "a monster left the tank" needs the threat of EVERY monster around you, not only
+	your target. Whether Forever gives that inside a dungeon is NOT measured (nameplate units, secret values there:
+	Scoutkin's note above). So first a silent measurement, nothing on screen: /mh threat tankprobe reads every
+	nameplate once a second for 30 s and keeps the counts + up to 30 samples in ns.db.foreverTankProbe (SavedVariables),
+	then prints a summary. Rob runs it while tanking a pull in a dungeon; the build waits for that answer. ]]
+local probe, probeTimer -- the timer stays out of `probe`: probe is saved in SavedVariables
+local function ProbeTick()
+	if not probe then
+		return
+	end
+	local inst, itype = false, nil
+	if IsInInstance then
+		inst, itype = IsInInstance()
+	end
+	probe.inInstance, probe.instanceType = inst and true or false, itype
+	probe.ticks = probe.ticks + 1
+	for i = 1, 40 do
+		local u = "nameplate" .. i
+		if UnitExists(u) then
+			local c = probe.counts
+			c.plates = c.plates + 1
+			local okA, attack = pcall(UnitCanAttack, "player", u)
+			if okA and attack and not Secret(attack) then
+				c.attackable = c.attackable + 1
+				local okC, comb = pcall(UnitAffectingCombat, u)
+				if okC and comb and not Secret(comb) then
+					c.inCombat = c.inCombat + 1
+				end
+				local okT, isTanking, status = pcall(UnitDetailedThreatSituation, "player", u)
+				local tState
+				if not okT then
+					tState = "error"
+				elseif isTanking == nil and status == nil then
+					tState = "nil"
+				elseif Secret(isTanking) or Secret(status) then
+					tState = "secret"
+				else
+					tState = "ok"
+				end
+				c["threat_" .. tState] = (c["threat_" .. tState] or 0) + 1
+				local okU, onMe = pcall(UnitIsUnit, u .. "target", "player")
+				local tgt = (not okU and "error") or (Secret(onMe) and "secret") or (UnitExists(u .. "target") and "ok" or "none")
+				c["target_" .. tgt] = (c["target_" .. tgt] or 0) + 1
+				if #probe.samples < 30 then
+					probe.samples[#probe.samples + 1] = ("t%d %s: threat %s (tanking %s, status %s), target %s%s"):format(
+						probe.ticks, u, tState, tState == "ok" and tostring(isTanking) or "-",
+						tState == "ok" and tostring(status) or "-", tgt,
+						(tgt == "ok" and onMe ~= nil and not Secret(onMe)) and (onMe and " = you" or " = not you") or "")
+				end
+			end
+		end
+	end
+	if probe.ticks >= 30 then
+		probe.done = date and date("%Y-%m-%d %H:%M") or true
+		local c = probe.counts
+		print(P .. ("tank probe done (%s): %d ticks, nameplates %d, attackable %d, in combat %d; threat ok %d / secret %d / nil %d / error %d; their target ok %d / secret %d / none %d. Saved in SavedVariables (foreverTankProbe): /reload, then send the file."):format(
+			probe.inInstance and ("in " .. tostring(probe.instanceType)) or "outside an instance", probe.ticks, c.plates,
+			c.attackable, c.inCombat, c.threat_ok or 0, c.threat_secret or 0, c.threat_nil or 0, c.threat_error or 0,
+			c.target_ok or 0, c.target_secret or 0, c.target_none or 0))
+		if probeTimer then
+			probeTimer:Cancel()
+		end
+		probeTimer = nil
+		probe = nil
+	end
+end
+
+local function StartTankProbe()
+	if probe then
+		print(P .. "tank probe already running (" .. probe.ticks .. "/30 s).")
+		return
+	end
+	probe = { ticks = 0, counts = { plates = 0, attackable = 0, inCombat = 0 }, samples = {}, started = date and date("%Y-%m-%d %H:%M") }
+	if type(ns.db) == "table" then
+		ns.db.foreverTankProbe = probe -- the same table: it fills while it runs
+	end
+	probeTimer = C_Timer.NewTicker(1, ProbeTick)
+	print(P .. "tank probe: 30 s, reading every nameplate once a second. Tank a pull now (best in a dungeon). Nothing shows on screen.")
+end
+
+--- /mh threat [show | on | off | tankprobe]
 function ns.ForeverThreatSlash(arg)
 	arg = (arg or ""):lower()
+	if arg == "tankprobe" then
+		StartTankProbe()
+		return
+	end
 	if arg == "on" or arg == "off" then
 		ns.SetForeverThreat(arg == "on")
 		print(P .. (arg == "on" and ns:L("FTHREAT_ON") or ns:L("FTHREAT_OFF")))
@@ -330,5 +415,5 @@ function ns.ForeverThreatSlash(arg)
 		ns.IsForeverThreatOn() and "on" or "off", tostring(OtherMeter() or "none"),
 		tostring(IsInGroup and IsInGroup() or false), tostring(UnitExists("target") and UnitName("target") or "none")))
 	print(("  %d unit(s) with threat on your target; secret values seen: %s"):format(#rows, secret and "yes" or "no"))
-	print("  /mh threat show = show it now for 20 s · /mh threat on|off")
+	print("  /mh threat show = show it now for 20 s · /mh threat on|off · /mh threat tankprobe = 30 s measurement for the tank alarm")
 end
