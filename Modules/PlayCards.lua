@@ -317,10 +317,12 @@ local CARDS = {
 	},
 	[259] = { -- Assassination Rogue
 		steps = 4, aoe = true, hero = 2,
-		source = "Icy Veins 12 Oct · Method 18 Oct · Wowhead 13 Oct 2026",
+		source = "Icy Veins 30 Nov · Method 18 Oct · Wowhead 8 Dec 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
 		-- Why lines 11 Oct 2026, docs/WHY_ROGUE_2026-10-11.md. S1/S2 named the answer once as plain text: now {SPELL}.
-		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
+		-- 14 Dec 2026: 12.1.7 recheck (rounds A+B, docs/speltips_1217/): S2 named Rupture twice, so the quiz asked
+		-- Garrote; now each once. HERO1 "is active" (glow not measured); TERMS "up to 7" (6 with one Stratagem).
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { [1] = 360194, AOE = 1247227 },
 	},
@@ -335,8 +337,11 @@ local CARDS = {
 	},
 	[261] = { -- Subtlety Rogue
 		steps = 4, aoe = true, hero = 2,
-		source = "Wowhead 24 Aug · Method 19 Aug · Icy Veins 10 Aug 2026",
-		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
+		source = "Icy Veins 30 Nov · Method 2 Dec · Wowhead 16 Oct 2026",
+		-- 14 Dec 2026: 12.1.7 recheck (rounds A+B, docs/speltips_1217/): W1 had it backwards (Dance waits for Secret
+		-- Technique, not the other way round); HERO1 6+ points and only on one enemy before ST; HERO2 = 4 Unseen Blade
+		-- hits turn Eviscerate into Coup de Grace (no overlay row: no "lights up"); AOE keeps DN/CdG on Eviscerate.
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { [1] = 185313, [2] = 185438, [3] = 426591, AOE = 197835 },
 	},

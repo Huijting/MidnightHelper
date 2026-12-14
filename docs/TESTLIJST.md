@@ -35,6 +35,20 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (Rogue-speltips 12.1.7, de laatste 2 kaarten) — MIDNIGHT (`/reload` is genoeg)
+
+Portie 12: de speelkaarten van Assassination en Subtlety Rogue zijn nagekeken. Daarmee zijn alle 40 kaarten klaar voor
+12.1.7. `/mh playcards check` hoort nu "stamp only, still to recheck: 0" te tonen.
+- [ ] Assassination, quiz stap 2: vraagt hij nu Rupture (niet meer Garrote)? Staat er "At 5 or more Combo Points, also
+      keep Rupture on it"?
+- [ ] Assassination, hero-regel Deathstalker: staat er "When Darkest Night is active"?
+- [ ] Subtlety, uitleg bij stap 1: staat er "a strong finisher with a short cooldown, so you start the window when it
+      is ready" (niet meer "save it for that window")?
+- [ ] Subtlety, hero-regel Trickster: staat er "After 4 Unseen Blade hits … your Eviscerate button turns into Coup de
+      Grace"? Speel je Trickster: zie je de knop echt veranderen? Licht hij ook op? (NIET GEMETEN)
+- [ ] Subtlety, regel bij veel vijanden: staat er "but Darkest Night and Coup de Grace still go on Eviscerate"?
+- Bij een quizfout: `/mh playcards check` en stuur de regels.
+
 ## 14 dec (Paladin- en Death Knight-speltips 12.1.7) — MIDNIGHT (`/reload` is genoeg)
 
 Portie 11: de speelkaarten van Retribution en Protection Paladin en van Blood en Frost Death Knight zijn nagekeken.

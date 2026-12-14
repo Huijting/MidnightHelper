@@ -17,6 +17,26 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 14 dec (Bouwchat 14-12) — de stand
 
+🗡️ **PORTIE 12 ROGUE GEBOUWD (Bouwchat 14-12 (12)) — ALLE 40 KAARTEN NAGEKEKEN VOOR 12.1.7** — A + B per spec (4×
+   `mh-research`), verslagen `docs/speltips_1217/RONDE_{A,B}_{259_ASSASSINATION,261_SUBTLETY}.md`. Geen 12.1.7-wijziging
+   voor Rogue (Wowhead "no direct class changes", Method "zero changes", hotfixes 2-11 dec niets). `stampOnly`: 0 kaarten
+   (GEMETEN, grep: alleen de commentaarregel r.43 raakt).
+   - Assassination 259: S2 noemde Rupture 2x → quiz vroeg Garrote; nu elk 1x ("At 5 or more Combo Points, also keep
+     Rupture on it"). HERO1 "lights up" → "is active" (gloed NIET GEMETEN). TERMS "up to 7" (6 met één Stratagem, DB2).
+     W4 "just before the buff runs out" BLEEF (A twijfelde; B: Wowhead 8 dec "last 1-2 seconds", Icy Veins idem).
+     source Icy Veins 30 Nov · Method 18 Oct · Wowhead 8 Dec.
+   - Subtlety 261: W1 stond andersom ("save ST for the window") → Dance wacht op Secret Technique (Wowhead). HERO1 6+
+     CP, op één vijand vóór ST. HERO2: 4 Unseen Blade-treffers maken Eviscerate tot Coup de Grace (DB2 441786 / 462128;
+     geen overlay-rij → geen "lights up"). AOE: DN/CdG blijven op Eviscerate. source Icy Veins 30 Nov · Method 2 Dec ·
+     Wowhead 16 Oct. Niet gedaan: "Trickster (recommended)" in het label (Wowhead "all situations"; IV/Method beide).
+   - en/nl zelf; de/fr/es/pt/it/ru + esMX (3 regels) via mh-writer; esMX 261_AOE zelf toegevoegd ("La noche más
+     oscura", stond er nog niet); check_drift --mark (49 taal-regels). TESTLIJST "14 dec (Rogue-speltips 12.1.7)".
+   - Vooruitblik 12.2 (PTR, AFGELEID): Assassination krijgt Shiv in de rotatie (S3-set) → kaart dan opnieuw nakijken.
+
+⏭️⏭️⏭️⏭️⏭️⏭️⏭️⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (13) of later) — DE RIJ**: speltips-klus is AF (alle 40 kaarten).
+   Wacht op Rob: idee 1 tank-alarm (groepsmeting). Geen release. Kleine open punten uit (11) staan in het blok hieronder
+   (punt 4: Unholy HERO1, Prot HERO1 "lights up", Ret W4). Vraag Sparring om de volgende klus.
+
 ⏭️⏭️⏭️⏭️⏭️⏭️⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (12) of later) — DE RIJ** (Bouwchat (11) wisselt om de context;
    alles gepusht t/m de commit die dit blok bevat; geen release). Klaar in (11): idee 9 optie A (f18bf33), portie 10
    Evoker (58cb0f3), portie 11 Paladin + DK (2ac83ac). Details: ✅ 🐉 🛡️ hieronder.
