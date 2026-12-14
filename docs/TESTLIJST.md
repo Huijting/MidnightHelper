@@ -35,6 +35,18 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (drankjes en eten 12.1.7) — MIDNIGHT (`/reload` is genoeg)
+
+Nagekeken tegen de 12.1.7-gidsen. Bijna alles bleef hetzelfde; dit is veranderd:
+- [ ] Een **Unholy Death Knight** ziet in het consumables-bord als flask nu **Flask of the Shattered Sun** (was Flask of
+      the Magisters; die staat nu als eerste alternatief).
+- [ ] Een **Arms/Fury Warrior, Affliction Warlock, Assassination Rogue of Devourer Demon Hunter** ziet bij de potions
+      ook **Liquid Luster** als alternatief.
+- [ ] Een **tank (Blood DK, Protection Paladin, Protection Warrior)** of **Devourer** ziet bij het eten ook
+      **Champion's Bento** als alternatief. Een **Discipline Priest** ziet ook Loa's Gathering, Feast of Knowledge en
+      Venom-Spiced Cutlets.
+- [ ] Nieuwe items tonen een naam en een icoontje (geen "?"). Lukt dat niet, meld het item.
+
 ## 14 dec (icoontjes Doe dit nu) — FOREVER, ⚠️ HERSTART het spel (nieuwe plaatjes; `/reload` is niet genoeg)
 
 Nieuw: jouw drie gekozen icoontjes staan nu vóór drie soorten regels in **Doe dit nu**.

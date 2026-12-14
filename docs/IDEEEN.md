@@ -26,6 +26,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Drankjes en eten opnieuw nagekeken tegen 12.1.7 (Sparring, 14 dec) — ✅ JA (Rob via Sparring 14-12: *"3. Ja"*) · GEBOUWD 14 dec, wacht op test (TESTLIJST "14 dec (drankjes en eten 12.1.7)")
+- Alle 40 specs: Icy Veins 12.1.7 + Method 12.1.7, ronde A + B. Verslagen in `docs/consumables_1217/`.
+- Gebouwd: Unholy-flask, Liquid Luster / Champion's Bento / nieuwe Midnight-gerechten als alternatief, Devourer-feast.
+  Devourer toegevoegd aan `data/vault_stat_catalog.json` (de wekelijkse wachter sloeg hem over).
+- Open: Protection Paladin-flask (Rob kiest A Blood Knights / B Shattered Sun).
+
 ### Forever "Doe dit nu": eigen icoontjes voor de trainer-, beroepen- en dungeonregel (Rob, 14 dec) — ✅ JA (Rob via Sparring 14-12, op "Mogen ze in de addon?": *"ja dat mag"*) · GEBOUWD 14 dec, wacht op test (TESTLIJST "14 dec (icoontjes Doe dit nu)")
 - Gemaakt door ComfyUI 14-12; Rob koos trainer 1, beroep 1, dungeon 3 (`E:\ComfyMCP\mh_iconen\doe_dit_nu\eindversie\`).
 - Gebouwd: `Media/Icons/dodn_{trainer,beroep,dungeon}_64.png`; `ns.ForeverDoNowIcon(kind)` in ForeverDoNow.lua zet het

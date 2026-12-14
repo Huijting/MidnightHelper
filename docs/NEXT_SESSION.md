@@ -28,7 +28,19 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
       `dodn_beroep_64.png`, `dodn_dungeon_64.png` (PNG 64x64, zelfde patroon als `dungeons_64.png`; lees `LEESMIJ.md`
       daar). Gekozen: trainer 1, beroep 1, dungeon 3. Zoek eerst hoe `dungeons_64.png` in de code zit (Grep) en doe het net
       zo. Nieuw bestand = Rob moet HERSTARTEN; zet dat in TESTLIJST.
-   1. **12.1.7-controle consumables** (Rob: *"3. Ja"* op de vraag of de bouwchat speltips en drankjes/eten opnieuw mag
+   1. ✅ **GEBOUWD door Bouwchat 14-12 (2)** (geen release; `/reload` genoeg). Ronde A = 13 × mh-research-a (alle 40
+      IV-pagina's 12.1.7 + Method 12.1.7), ronde B = B1 feasts (DB2 GEMETEN) + B2 flasks (Opus). Alles in
+      `docs/consumables_1217/` (SAMENVATTING_RONDE_A, RONDE_B1_FEASTS, RONDE_B2_FLASKS, ITEMNAMEN met de nieuwe id's).
+      Gebouwd (JSON + generator, kringloop eerst schoon GEMETEN): Unholy-flask → Shattered Sun (Magisters 1e alt);
+      Liquid Luster alt bij Affliction/Arms/Fury/Devourer/Assassination; Champion's Bento alt bij Blood/Prot Pal/Prot
+      Warrior/Devourer; Devourer feast → Hearty Parade + Feast of Knowledge alt; Discipline: Loa's Gathering, Feast of
+      Knowledge, Venom-Spiced Cutlets als alt (Voidweaver). GEMETEN B1: Silvermoon Parade = Harandar Celebration (zelfde
+      buff), dus de IV-vs-ons-feastverschillen bij 10 specs zijn om het even → blijft. Outlaw-potion en mana-potions blijven.
+      ⏳ **Open, keuze bij Rob via Sparring:** Protection Paladin-flask (A blijft Blood Knights / B Shattered Sun; mijn
+      advies B). 🔎 **Devourer stond niet in `data/vault_stat_catalog.json`**: de wekelijkse wachter
+      (`check_consumables.py`, CONTENT_WATCH) sloeg Devourer tot nu toe over. Nu toegevoegd (specID 1480, Intellect,
+      IV-URL GEMETEN). Was:
+      **12.1.7-controle consumables** (Rob: *"3. Ja"* op de vraag of de bouwchat speltips en drankjes/eten opnieuw mag
       controleren tegen 12.1.7). `Modules/ConsumablesWowheadData.lua` (40 spec-blokken, meta-datum 12 okt). Per KLASSE één
       `mh-research-a` (13 helpers, max ~4 tegelijk: probe_job.txt botst — laat ze de "job:"-regel controleren). Ronde B
       (`mh-research`) ALLEEN bij een gevonden afwijking; eerst de 3 van de wachter (`docs/CONTENT_WATCH.md` r.~5933:

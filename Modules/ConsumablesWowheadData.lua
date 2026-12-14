@@ -11,7 +11,7 @@ ns.ConsumablesWowheadMeta = {
 	gameVersion = "12.1",
 	contentPhase = "Midnight Season 2",
 	generatedAt = "2026-05-18",
-	patchedSince = "2026-08-19: Season 2 health potion (Concentrated Silvermoon); 2026-09-14: checked against Icy Veins 12.1 - flask and combat potion agree for all specs, primary-stat feast first for Vengeance, Guardian and Brewmaster; 2026-10-05: 15 flask/potion picks swapped after a three-source check (Icy Veins, Wowhead, Method), duplicates removed, Zealotry dropped, Liquid Luster added as alternate (mh-research cons_review); 2026-10-12: manaPotion (Lightfused Mana Potion) for Holy Paladin, Preservation, Mistweaver (+ Devoured Dreams) and Restoration Druid; it shares the 5-min cooldown with the combat potion (spell category 4). Content-watch flask/potion deviations checked: kept (Wowhead + Method agree with MH)",
+	patchedSince = "2026-08-19: Season 2 health potion (Concentrated Silvermoon); 2026-09-14: checked against Icy Veins 12.1 - flask and combat potion agree for all specs, primary-stat feast first for Vengeance, Guardian and Brewmaster; 2026-10-05: 15 flask/potion picks swapped after a three-source check (Icy Veins, Wowhead, Method), duplicates removed, Zealotry dropped, Liquid Luster added as alternate (mh-research cons_review); 2026-10-12: manaPotion (Lightfused Mana Potion) for Holy Paladin, Preservation, Mistweaver (+ Devoured Dreams) and Restoration Druid; it shares the 5-min cooldown with the combat potion (spell category 4). Content-watch flask/potion deviations checked: kept (Wowhead + Method agree with MH); 2026-12-14: checked against Icy Veins 12.1.7 (all 40 specs) + Method 12.1.7 (docs/consumables_1217): Unholy flask -> Shattered Sun, Liquid Luster alternate for 5 specs, Champion's Bento / Feast of Knowledge / Loa's Gathering / Venom-Spiced Cutlets alternates, Devourer feast Hearty Parade; Silvermoon Parade = Harandar Celebration (measured, same buff)",
 }
 
 ns.ConsumablesWowheadByClassSpec = {}
@@ -49,7 +49,7 @@ ns.ConsumablesWowheadByClassSpec.DEATHKNIGHT = {
 		},
 		personalFood = {
 			best = { 242747 },
-			alternates = { 242275, 268679, 255847 },
+			alternates = { 242275, 268679, 255847, 242746, 242274 },
 			noteKey = "CONS_NOTE_08",
 		},
 	},
@@ -92,8 +92,8 @@ ns.ConsumablesWowheadByClassSpec.DEATHKNIGHT = {
 	},
 	[3] = {
 		flask = {
-			best = { 241322 },
-			alternates = { 241326, 241324, 241320 },
+			best = { 241326 },
+			alternates = { 241322, 241324, 241320 },
 			noteKey = "CONS_NOTE_01",
 		},
 		combatPotion = {
@@ -212,7 +212,7 @@ ns.ConsumablesWowheadByClassSpec.DEMONHUNTER = {
 		},
 		combatPotion = {
 			best = { 241288 },
-			alternates = { 241308, 241309, 241292 },
+			alternates = { 241308, 241309, 241292, 271887, 271886 },
 			noteKey = "CONS_NOTE_14",
 		},
 		healingPotion = {
@@ -231,13 +231,13 @@ ns.ConsumablesWowheadByClassSpec.DEMONHUNTER = {
 			noteKey = "CONS_NOTE_02",
 		},
 		feast = {
-			best = { 255845 },
-			alternates = { 266985, 266996 },
+			best = { 266985 },
+			alternates = { 266996, 255845, 275269, 275266 },
 			noteKey = "CONS_NOTE_06",
 		},
 		personalFood = {
 			best = { 242747 },
-			alternates = { 242275, 268679, 255847 },
+			alternates = { 242275, 268679, 255847, 242746, 242274 },
 			noteKey = "CONS_NOTE_08",
 		},
 	},
@@ -941,7 +941,7 @@ ns.ConsumablesWowheadByClassSpec.PALADIN = {
 		},
 		personalFood = {
 			best = { 242747 },
-			alternates = { 242275, 268679, 255847 },
+			alternates = { 242275, 268679, 255847, 242746, 242274 },
 			noteKey = "CONS_NOTE_08",
 		},
 	},
@@ -1013,12 +1013,12 @@ ns.ConsumablesWowheadByClassSpec.PRIEST = {
 		},
 		feast = {
 			best = { 266996 },
-			alternates = { 255846, 266985 },
+			alternates = { 255846, 266985, 275268, 275265, 275269, 275266 },
 			noteKey = "CONS_NOTE_06",
 		},
 		personalFood = {
 			best = { 242747 },
-			alternates = { 242275, 268679, 255847 },
+			alternates = { 242275, 268679, 255847, 275259, 275258 },
 			noteKey = "CONS_NOTE_08",
 		},
 	},
@@ -1107,7 +1107,7 @@ ns.ConsumablesWowheadByClassSpec.ROGUE = {
 		},
 		combatPotion = {
 			best = { 241308, 241309 },
-			alternates = { 241288, 241292 },
+			alternates = { 241288, 241292, 271887, 271886 },
 			noteKey = "CONS_NOTE_14",
 		},
 		healingPotion = {
@@ -1331,7 +1331,7 @@ ns.ConsumablesWowheadByClassSpec.WARLOCK = {
 		},
 		combatPotion = {
 			best = { 241308, 241309 },
-			alternates = { 241288, 241292 },
+			alternates = { 241288, 241292, 271887, 271886 },
 			noteKey = "CONS_NOTE_14",
 		},
 		healingPotion = {
@@ -1445,7 +1445,7 @@ ns.ConsumablesWowheadByClassSpec.WARRIOR = {
 		},
 		combatPotion = {
 			best = { 241288 },
-			alternates = { 241308, 241309, 241292 },
+			alternates = { 241308, 241309, 241292, 271887, 271886 },
 			noteKey = "CONS_NOTE_14",
 		},
 		healingPotion = {
@@ -1482,7 +1482,7 @@ ns.ConsumablesWowheadByClassSpec.WARRIOR = {
 		},
 		combatPotion = {
 			best = { 241288 },
-			alternates = { 241308, 241309, 241292 },
+			alternates = { 241308, 241309, 241292, 271887, 271886 },
 			noteKey = "CONS_NOTE_14",
 		},
 		healingPotion = {
@@ -1544,7 +1544,7 @@ ns.ConsumablesWowheadByClassSpec.WARRIOR = {
 		},
 		personalFood = {
 			best = { 242747 },
-			alternates = { 242275, 268679, 255847 },
+			alternates = { 242275, 268679, 255847, 242746, 242274 },
 			noteKey = "CONS_NOTE_08",
 		},
 	},

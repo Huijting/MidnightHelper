@@ -5,7 +5,7 @@
     "primarySource": "https://www.wowhead.com",
     "generatedAt": "2026-05-18",
     "localeItemNames": "enUS",
-    "patchedSince": "2026-08-19: Season 2 health potion (Concentrated Silvermoon); 2026-09-14: checked against Icy Veins 12.1 - flask and combat potion agree for all specs, primary-stat feast first for Vengeance, Guardian and Brewmaster; 2026-10-05: 15 flask/potion picks swapped after a three-source check (Icy Veins, Wowhead, Method), duplicates removed, Zealotry dropped, Liquid Luster added as alternate (mh-research cons_review); 2026-10-12: manaPotion (Lightfused Mana Potion) for Holy Paladin, Preservation, Mistweaver (+ Devoured Dreams) and Restoration Druid; it shares the 5-min cooldown with the combat potion (spell category 4). Content-watch flask/potion deviations checked: kept (Wowhead + Method agree with MH)"
+    "patchedSince": "2026-08-19: Season 2 health potion (Concentrated Silvermoon); 2026-09-14: checked against Icy Veins 12.1 - flask and combat potion agree for all specs, primary-stat feast first for Vengeance, Guardian and Brewmaster; 2026-10-05: 15 flask/potion picks swapped after a three-source check (Icy Veins, Wowhead, Method), duplicates removed, Zealotry dropped, Liquid Luster added as alternate (mh-research cons_review); 2026-10-12: manaPotion (Lightfused Mana Potion) for Holy Paladin, Preservation, Mistweaver (+ Devoured Dreams) and Restoration Druid; it shares the 5-min cooldown with the combat potion (spell category 4). Content-watch flask/potion deviations checked: kept (Wowhead + Method agree with MH); 2026-12-14: checked against Icy Veins 12.1.7 (all 40 specs) + Method 12.1.7 (docs/consumables_1217): Unholy flask -> Shattered Sun, Liquid Luster alternate for 5 specs, Champion's Bento / Feast of Knowledge / Loa's Gathering / Venom-Spiced Cutlets alternates, Devourer feast Hearty Parade; Silvermoon Parade = Harandar Celebration (measured, same buff)"
   },
   "Death Knight": {
     "Blood": {
@@ -139,6 +139,16 @@
             "id": 255847,
             "name": "Impossibly Royal Roast",
             "wowheadUrl": "https://www.wowhead.com/item=255847"
+          },
+          {
+            "id": 242746,
+            "name": "Hearty Champion's Bento",
+            "wowheadUrl": "https://www.wowhead.com/item=242746"
+          },
+          {
+            "id": 242274,
+            "name": "Champion's Bento",
+            "wowheadUrl": "https://www.wowhead.com/item=242274"
           }
         ],
         "noteKey": "CONS_NOTE_08"
@@ -319,16 +329,16 @@
       "flask": {
         "best": [
           {
-            "id": 241322,
-            "name": "Flask of the Magisters",
-            "wowheadUrl": "https://www.wowhead.com/item=241322"
+            "id": 241326,
+            "name": "Flask of the Shattered Sun",
+            "wowheadUrl": "https://www.wowhead.com/item=241326"
           }
         ],
         "alternates": [
           {
-            "id": 241326,
-            "name": "Flask of the Shattered Sun",
-            "wowheadUrl": "https://www.wowhead.com/item=241326"
+            "id": 241322,
+            "name": "Flask of the Magisters",
+            "wowheadUrl": "https://www.wowhead.com/item=241322"
           },
           {
             "id": 241324,
@@ -842,6 +852,16 @@
             "id": 241292,
             "name": "Draught of Rampant Abandon",
             "wowheadUrl": "https://www.wowhead.com/item=241292"
+          },
+          {
+            "id": 271887,
+            "name": "Liquid Luster",
+            "wowheadUrl": "https://www.wowhead.com/item=271887"
+          },
+          {
+            "id": 271886,
+            "name": "Liquid Luster",
+            "wowheadUrl": "https://www.wowhead.com/item=271886"
           }
         ],
         "noteKey": "CONS_NOTE_14"
@@ -898,21 +918,31 @@
       "feast": {
         "best": [
           {
-            "id": 255845,
-            "name": "Silvermoon Parade",
-            "wowheadUrl": "https://www.wowhead.com/item=255845"
+            "id": 266985,
+            "name": "Hearty Silvermoon Parade",
+            "wowheadUrl": "https://www.wowhead.com/item=266985"
           }
         ],
         "alternates": [
           {
-            "id": 266985,
-            "name": "Hearty Silvermoon Parade",
-            "wowheadUrl": "https://www.wowhead.com/item=266985"
-          },
-          {
             "id": 266996,
             "name": "Hearty Harandar Celebration",
             "wowheadUrl": "https://www.wowhead.com/item=266996"
+          },
+          {
+            "id": 255845,
+            "name": "Silvermoon Parade",
+            "wowheadUrl": "https://www.wowhead.com/item=255845"
+          },
+          {
+            "id": 275269,
+            "name": "Hearty Feast of Knowledge",
+            "wowheadUrl": "https://www.wowhead.com/item=275269"
+          },
+          {
+            "id": 275266,
+            "name": "Feast of Knowledge",
+            "wowheadUrl": "https://www.wowhead.com/item=275266"
           }
         ],
         "noteKey": "CONS_NOTE_06"
@@ -940,6 +970,16 @@
             "id": 255847,
             "name": "Impossibly Royal Roast",
             "wowheadUrl": "https://www.wowhead.com/item=255847"
+          },
+          {
+            "id": 242746,
+            "name": "Hearty Champion's Bento",
+            "wowheadUrl": "https://www.wowhead.com/item=242746"
+          },
+          {
+            "id": 242274,
+            "name": "Champion's Bento",
+            "wowheadUrl": "https://www.wowhead.com/item=242274"
           }
         ],
         "noteKey": "CONS_NOTE_08"
@@ -3867,6 +3907,16 @@
             "id": 255847,
             "name": "Impossibly Royal Roast",
             "wowheadUrl": "https://www.wowhead.com/item=255847"
+          },
+          {
+            "id": 242746,
+            "name": "Hearty Champion's Bento",
+            "wowheadUrl": "https://www.wowhead.com/item=242746"
+          },
+          {
+            "id": 242274,
+            "name": "Champion's Bento",
+            "wowheadUrl": "https://www.wowhead.com/item=242274"
           }
         ],
         "noteKey": "CONS_NOTE_08"
@@ -4156,6 +4206,26 @@
             "id": 266985,
             "name": "Hearty Silvermoon Parade",
             "wowheadUrl": "https://www.wowhead.com/item=266985"
+          },
+          {
+            "id": 275268,
+            "name": "Hearty Loa's Gathering",
+            "wowheadUrl": "https://www.wowhead.com/item=275268"
+          },
+          {
+            "id": 275265,
+            "name": "Loa's Gathering",
+            "wowheadUrl": "https://www.wowhead.com/item=275265"
+          },
+          {
+            "id": 275269,
+            "name": "Hearty Feast of Knowledge",
+            "wowheadUrl": "https://www.wowhead.com/item=275269"
+          },
+          {
+            "id": 275266,
+            "name": "Feast of Knowledge",
+            "wowheadUrl": "https://www.wowhead.com/item=275266"
           }
         ],
         "noteKey": "CONS_NOTE_06"
@@ -4183,6 +4253,16 @@
             "id": 255847,
             "name": "Impossibly Royal Roast",
             "wowheadUrl": "https://www.wowhead.com/item=255847"
+          },
+          {
+            "id": 275259,
+            "name": "Hearty Venom-Spiced Cutlets",
+            "wowheadUrl": "https://www.wowhead.com/item=275259"
+          },
+          {
+            "id": 275258,
+            "name": "Venom-Spiced Cutlets",
+            "wowheadUrl": "https://www.wowhead.com/item=275258"
           }
         ],
         "noteKey": "CONS_NOTE_08"
@@ -4569,6 +4649,16 @@
             "id": 241292,
             "name": "Draught of Rampant Abandon",
             "wowheadUrl": "https://www.wowhead.com/item=241292"
+          },
+          {
+            "id": 271887,
+            "name": "Liquid Luster",
+            "wowheadUrl": "https://www.wowhead.com/item=271887"
+          },
+          {
+            "id": 271886,
+            "name": "Liquid Luster",
+            "wowheadUrl": "https://www.wowhead.com/item=271886"
           }
         ],
         "noteKey": "CONS_NOTE_14"
@@ -5510,6 +5600,16 @@
             "id": 241292,
             "name": "Draught of Rampant Abandon",
             "wowheadUrl": "https://www.wowhead.com/item=241292"
+          },
+          {
+            "id": 271887,
+            "name": "Liquid Luster",
+            "wowheadUrl": "https://www.wowhead.com/item=271887"
+          },
+          {
+            "id": 271886,
+            "name": "Liquid Luster",
+            "wowheadUrl": "https://www.wowhead.com/item=271886"
           }
         ],
         "noteKey": "CONS_NOTE_14"
@@ -5983,6 +6083,16 @@
             "id": 241292,
             "name": "Draught of Rampant Abandon",
             "wowheadUrl": "https://www.wowhead.com/item=241292"
+          },
+          {
+            "id": 271887,
+            "name": "Liquid Luster",
+            "wowheadUrl": "https://www.wowhead.com/item=271887"
+          },
+          {
+            "id": 271886,
+            "name": "Liquid Luster",
+            "wowheadUrl": "https://www.wowhead.com/item=271886"
           }
         ],
         "noteKey": "CONS_NOTE_14"
@@ -6140,6 +6250,16 @@
             "id": 241292,
             "name": "Draught of Rampant Abandon",
             "wowheadUrl": "https://www.wowhead.com/item=241292"
+          },
+          {
+            "id": 271887,
+            "name": "Liquid Luster",
+            "wowheadUrl": "https://www.wowhead.com/item=271887"
+          },
+          {
+            "id": 271886,
+            "name": "Liquid Luster",
+            "wowheadUrl": "https://www.wowhead.com/item=271886"
           }
         ],
         "noteKey": "CONS_NOTE_14"
@@ -6379,6 +6499,16 @@
             "id": 255847,
             "name": "Impossibly Royal Roast",
             "wowheadUrl": "https://www.wowhead.com/item=255847"
+          },
+          {
+            "id": 242746,
+            "name": "Hearty Champion's Bento",
+            "wowheadUrl": "https://www.wowhead.com/item=242746"
+          },
+          {
+            "id": 242274,
+            "name": "Champion's Bento",
+            "wowheadUrl": "https://www.wowhead.com/item=242274"
           }
         ],
         "noteKey": "CONS_NOTE_08"

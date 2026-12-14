@@ -56,6 +56,16 @@
       "icyVeinsUrl": "https://www.icy-veins.com/wow/vengeance-demon-hunter-pve-tank-stat-priority"
     },
     {
+      "class": "DEMONHUNTER",
+      "specID": 1480,
+      "label": "Devourer Demon Hunter",
+      "role": "dps",
+      "primary": "Intellect",
+      "wowheadClass": "demon-hunter",
+      "wowheadSpec": "devourer",
+      "icyVeinsUrl": "https://www.icy-veins.com/wow/devourer-demon-hunter-pve-dps-stat-priority"
+    },
+    {
       "class": "DRUID",
       "specID": 102,
       "label": "Balance Druid",
