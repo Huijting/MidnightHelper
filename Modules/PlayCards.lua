@@ -134,23 +134,32 @@ local CARDS = {
 	},
 	[71] = { -- Arms Warrior
 		steps = 4, aoe = true, hero = 2,
-		source = "Icy Veins 10 + 25 Aug · Method 25 Sep 2026", -- rechecked 3 Oct 2026 (mh-research)
+		source = "Icy Veins 30 Nov · Method 10 Dec · Wowhead 13 Oct 2026",
 		-- Why lines 11 Oct 2026, docs/WHY_WARRIOR_2026-10-11.md. Overrides: the step's point, not its last spell.
-		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
+		-- 14 Dec 2026: 12.1.7 recheck (A+B, docs/speltips_1217/): S1 Colossus Smash on cooldown, not held for Avatar
+		-- (45 s vs 1.5 min; Icy Veins + Method "on cooldown"). WAOE no "few": 12 hits/30 s, 18 with Improved Sweeping
+		-- Strikes (DB2), so no number on the card.
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { [1] = 167105, [2] = 772, [3] = 12294, [4] = 163201, AOE = 845 },
 	},
 	[72] = { -- Fury Warrior
 		steps = 4, aoe = true, hero = 2,
-		source = "Icy Veins 10 + 25 Aug · Method 11 Aug · Wowhead 12 Aug 2026",
-		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
+		source = "Icy Veins 30 Nov · Method 10 Dec · Wowhead 13 Oct 2026",
+		-- 14 Dec 2026: 12.1.7 recheck (A+B, docs/speltips_1217/): HERO1 Bladestorm on cooldown, early in Recklessness
+		-- is best (all 3 guides), not "wait for it". "lights up" GEMETEN: SpellActivationOverlay rows 3853 (Execute),
+		-- 4471 (Thunder Blast): button glow, no screen art. Not "Bladestorm when it lights up" (Imminent Demise glow).
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { [1] = 1719, [3] = 23881, [4] = 5308, AOE = 190411 },
 	},
 	[73] = { -- Protection Warrior
 		steps = 4, aoe = true, hero = 2,
-		source = "Icy Veins 18 Aug · Method 11 Aug 2026", -- rechecked 3 Oct 2026 (mh-research)
-		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
+		source = "Icy Veins 30 Nov · Method 10 Dec · Wowhead 13 Oct 2026",
+		-- 14 Dec 2026: 12.1.7 recheck (A+B, docs/speltips_1217/): W1 lost "pressing it again adds the time on" (only
+		-- 7.2.5-era sources, not measured for 12.1.7); W4 "Execute hits harder" not always true at 20 Rage, now
+		-- "use Execute instead". S4 Execute over Revenge = Icy Veins + Method Mountain Thane (Colossus list differs, small).
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { [4] = 163201 },
 	},

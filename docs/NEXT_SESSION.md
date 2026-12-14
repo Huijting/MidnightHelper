@@ -25,13 +25,26 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    tegelijk, NIET `_probe.py` als er meer helpers lopen (B mag hem als enige). Verslagen `docs/speltips_1217/`.
    Bevestigde fouten bouwen (vaste ja), niet-gemeten beweringen eruit, vertalen via mh-writer, check_drift --mark, lint.
    Eén à twee porties per bouwchat, wissel volgens de 3-dec-regel. Volgorde (portie → specs):
-   1. ✅ Mage 62, 63, 64 (Bouwchat 14-12 (3); zie hieronder) · 2. Warrior 71, 72, 73 · 3. Druid 102, 103, 104, 105 · 4. Hunter 253, 254, 255 ·
+   1. ✅ Mage 62, 63, 64 (Bouwchat 14-12 (3); zie hieronder) · 2. ✅ Warrior 71, 72, 73 (Bouwchat 14-12 (4)) · 3. Druid 102, 103, 104, 105 · 4. Hunter 253, 254, 255 ·
    5. Priest 256, 257, 258 · 6. Shaman 262, 263, 264 · 7. Warlock 265, 266, 267 · 8. Monk 268, 269, 270 ·
    9. Demon Hunter 577, 581, 1480 · 10. Evoker 1467, 1468, 1473 · 11. Paladin 66, 70 + DK 250, 251 ·
    12. Rogue 259, 261.
    Ook gedaan op "2 ja": Soul Reaper (343294) + Reaping (377514) achter Unholy S2, quizAnswer [2] = Putrefy. En de
    quiz (vaste ja): een spell die in de vraag zelf staat is geen fout antwoord meer (Holy Paladin S3 bood Eternal
    Flame aan als fout, terwijl het voor Herald de knop IS).
+
+⚔️ **PORTIE 2 WARRIOR GEBOUWD (Bouwchat 14-12 (4))** — A + B per spec (alle 6 `mh-research`, Opus, zonder `_probe.py`;
+   DB2-csv's direct uit de cache gelezen), verslagen `docs/speltips_1217/RONDE_{A,B}_7{1,2,3}_*`. Geen enkele FOUT.
+   Gebouwd: Arms S1 (Colossus Smash on cooldown, niet wachten op Avatar; alleen B, GEMETEN in Icy Veins + Method
+   "on cooldown", mijn keuze onder de vaste ja) + WAOE ("next few" weg: 12 klappen/30 s, 18 met Improved Sweeping
+   Strikes, DB2); Fury HERO1 (Bladestorm when ready, early in Recklessness best; A+B); Prot W1 (zin "pressing it while
+   still up adds the time on" eruit: alleen 7.2.5-bronnen, NIET gemeten voor 12.1.7; TESTLIJST vraagt Rob het te
+   testen) + W4 ("use Execute instead"; Execute met 20 Rage zwakker dan Revenge, AFGELEID uit tooltips). Bronregels
+   Icy Veins 30 Nov · Method 10 Dec · Wowhead 13 Oct (Wowhead NIET bijgewerkt voor 12.1.7). `stampOnly` weg bij
+   71/72/73; nog 31 te gaan (GEMETEN, grep). quizAnswer nergens veranderd.
+   Niet gebouwd (optioneel, geen fout): Fury Odyn's Fury in S4/"if you have it" in AOE; Arms Ravager-moment in HERO2;
+   Arms AOE-quiz verklapt 845 via "With the Cleave talent" (niet bekeken hoe de quiz blankt).
+   Vertaald: en/nl zelf; W1-weglating in alle talen zelf; de rest via mh-writer (van ons).
 
 🧙 **PORTIE 1 MAGE GEBOUWD (Bouwchat 14-12 (3))** — A + B per spec, verslagen `docs/speltips_1217/RONDE_{A,B}_6{2,3,4}_*`.
    Geen enkele FOUT in ronde A; B vond: Arcane S2 (Missiles alleen onder 12 Salvo, 15 Spellslinger: alle 3 gidsen);

@@ -35,6 +35,18 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (speelkaarten Warrior, portie 2) — MIDNIGHT (`/reload` is genoeg)
+
+Arms, Fury en Protection nagekeken tegen 12.1.7. Alleen te zien met een Warrior van die spec (`/mh` → speelkaart).
+- [ ] **Arms** stap 1: "Colossus Smash whenever it is ready, with Avatar if that is ready too". AOE-uitleg: "For a
+      while, Sweeping Strikes makes your single-target hits…" (geen "next few" meer).
+- [ ] **Fury** Slayer-regel: "Bladestorm when ready, right after a Rampage; early in Recklessness is best."
+- [ ] **Protection** uitleg Shield Block: de zin "Pressing it while it is still up adds the time on" is weg. Uitleg
+      stap 4 eindigt met "on a nearly dead enemy, use Execute instead".
+- [ ] Wil je de weggehaalde Shield Block-zin terug? Test: druk Shield Block twee keer kort na elkaar. Staat de buff dan
+      op ongeveer 12 seconden (in plaats van 6), meld het; dan zetten we de zin terug.
+- [ ] `/mh playcards check`: "stamp only, still to recheck" is nu **31** (was 34).
+
 ## 14 dec (speelkaarten Mage, portie 1) — MIDNIGHT (`/reload` is genoeg)
 
 Arcane, Fire en Frost nagekeken tegen 12.1.7. Alleen te zien met een Mage van die spec.

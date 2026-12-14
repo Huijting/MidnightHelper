@@ -778,7 +778,7 @@ for k, v in pairs({
 	PLAYCARD_65_HERO2 = "Fragualuz: sin {SPELL:375576}. {SPELL:1289728} empieza como {SPELL:432459}; después de usarlo, el mismo botón se convierte en {SPELL:432472}. Sigue usando las cargas.",
 	PLAYCARD_66_HERO2 = "Fragualuz: un solo botón con 2 cargas (puedes pulsarlo dos veces antes de que tenga que recargarse) que alterna Baluarte sagrado y {SPELL:432472}. Púlsalo cuando {SPELL:31884} (o {SPELL:389539}) no esté activo.",
 	PLAYCARD_71_HERO1 = "Destripador (el mejor esta temporada): {SPELL:227847} durante {SPELL:167105}, si lo elegiste en lugar de {SPELL:228920}. Cada vez que usas {SPELL:163201} iluminado, {SPELL:227847} vuelve antes.",
-	PLAYCARD_72_HERO1 = "Destripador: {SPELL:227847} justo después de {SPELL:184367}, durante {SPELL:1719}. Pulsa {SPELL:5308} cada vez que se ilumine.",
+	PLAYCARD_72_HERO1 = "Destripador: {SPELL:227847} cuando esté listo, justo después de {SPELL:184367}; lo mejor es al principio de {SPELL:1719}. Pulsa {SPELL:5308} cada vez que se ilumine.",
 	PLAYCARD_72_HERO2 = "Señor feudal montés: {SPELL:6343} en vez de {SPELL:190411}. {SPELL:435222} cada vez que se ilumine; no dejes que se acumulen 2.",
 	PLAYCARD_72_S3 = "{SPELL:23881} y {SPELL:85288} generan Ira. Con el talento Abandono temerario, {SPELL:1719} los convierte en versiones más fuertes: sigue pulsándolos.",
 	PLAYCARD_73_HERO1 = "Señor feudal montés: {SPELL:6343} a veces se convierte en {SPELL:435222}. Púlsalo enseguida; {SPELL:107574} te da dos.",
