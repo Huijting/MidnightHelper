@@ -50,6 +50,19 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    - NIET GEMETEN: wie de beloningsquests aan de Horde geeft; inleveren 470/96260 bij dezelfde npc (AFGELEID).
    - Volgende: idee 7 (route-lijn boot/zeppelin), dan 9 (groot); portie 8 Monk ertussen.
 
+⏭️⏭️⏭️⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (9)) — DE RIJ** (Bouwchat (8) wisselt om de context; alles gepusht
+   t/m de commit die dit blok bevat; geen release). Klaar in (8): portie 7 Warlock (70fcc90), idee 8 library books +
+   8 gratis tassen (3e5ab41); details in de blokken 🔥 en 📚 hieronder.
+   1. Wacht op Rob/Sparring (NIET bouwen zonder Robs ja): Agility Ret/Enh (3b) en de tankprobe-uitslag (3c).
+   2. Om en om: speltips-portie 8 Monk 268, 269, 270 (+ 269 S1 quiz-override) en de ideeën 7 (route-lijn
+      boot/zeppelin), 9 (kaart per dungeon, groot). Bij een nieuw idee hoeft het niet eerst langs Sparring (Sparring
+      14-12: Rob zei ja op alle 9); alleen langs Sparring als B het idee weerlegt of als iets vanzelf opduikt bij spelers.
+   3. Werkwijze portie 7 werkte: 3× A tegelijk (`mh-research`, "~50 stappen"), na elk A meteen B; geef in de opdracht
+      mee dat de quiz de LAATSTE {SPELL} pakt (en bij dubbel een andere). en/nl zelf, rest één mh-writer, check_drift
+      --mark. Later (Sparring eens): Demonology Power Siphon boven Hand of Gul'dan zetten.
+   4. Forever-packs (`Locales/ForeverClassQuests_*.lua`) worden NIET gelezen door `tools/locale_probe.lua` en niet
+      gevolgd door check_drift (GEMETEN door mh-writer 14 dec): controleer daar zelf met een grep.
+
 ⏭️⏭️⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (8)) — DE RIJ** (Bouwchat (7) wisselt om de context; alles gepusht t/m
    de commit die dit blok bevat; geen release). Klaar in (7): idee 2 talentrand (ecba622), portie 6 Shaman (e37785b),
    idee 6 run-log (7c6edb3); details punten 3-5 hieronder.
