@@ -35,6 +35,15 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (Agility voor Ret en Enh) — FOREVER (`/reload` is genoeg)
+
+Agility telt nu meer mee voor een Retribution Paladin en een Enhancement Shaman (groene regel in de tooltip, de
+quest-hint en "Do this now").
+- [ ] Ret Paladin: houd je muis op een item met alleen Agility (bv. +4 Agility) en vergelijk met je eigen item met
+      +2 Strength. Zegt de groene regel nu dat het Agility-item beter is?
+- [ ] Enh Shaman onder level 30: daar wint +2 Strength nog van +4 Agility. Vanaf level 30 wint +4 Agility.
+- [ ] Typ `/mh donow check` (Shaman): staat er "Agility x0.3 (level …)" onder 30 en "Agility x0.6" vanaf 30?
+
 ## 14 dec (Monk-speltips 12.1.7) — MIDNIGHT (`/reload` is genoeg)
 
 Portie 8: de speelkaarten van Brewmaster, Windwalker en Mistweaver Monk zijn nagekeken.

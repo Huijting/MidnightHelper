@@ -59,7 +59,9 @@ ns.FOREVER_MAIN_STATS = {
 		-- 12 Dec 2026 (Rob via Sparring 12-12: "Wissel op 35 (Aanbevolen)"; Paladin controleronde A3 + B3): Strength first,
 		-- from Champion of the Light (35, GEMETEN) Strength and Intellect the same. Same as the Ret row below.
 		later = { talent = "Champion of the Light", talentId = 1311084, main = { "STRENGTH", "INTELLECT", equal = true } },
-		minor = { AGILITY = 0.2, STAMINA = 0.3, ARMOR = 0.02, ATTACK_POWER = 0.45 } }, -- AP 14 Dec 2026, as WARRIOR
+		-- AGILITY 14 Dec 2026 (Rob via Sparring 14-12 (2): "graag jouw advies" -> B; AGI_RET_ENH_{A,B}_2026-12-14.md): 0.7 at
+		-- every level (sims 0.59-0.62 at 20, 0.70-0.85 at 30-60, AFGELEID from GEMETEN weights; was 0.2, the Shaman's).
+		minor = { AGILITY = 0.7, STAMINA = 0.3, ARMOR = 0.02, ATTACK_POWER = 0.45 } }, -- AP 14 Dec 2026, as WARRIOR
 	-- 25 Nov 2026: text lead = the RANGED weapon's damage per second (Sparring's research; the second check kept Agility,
 	-- Spirit and the Careful Aim flip as they are).
 	-- 6 Dec 2026 (Rob via Sparring 06-12: "alles ja"): stamTie on, like Survival (was false: Stamina never counted).
@@ -83,13 +85,16 @@ ns.FOREVER_MAIN_STATS = {
 	-- 6 Dec 2026 (Rob via Sparring 06-12, Fine Leather Belt: "optie a , trek aan"): Agility, Stamina and Armor count a
 	-- little (`minor`, per point, Strength = 1). Weights from docs/forever/SHAMAN_STATWAARDE_RONDE_B_2026-12-06.md
 	-- (mh-research, AFGELEID): Agility 0.2 (crit + 2 armor, no attack power), Stamina 0.3 (15 health per point since the
-	-- 1 Dec hotfix), Armor 0.02. +3 Strength still beats +3 Stamina +10 Armor; +2 Strength beats +4 Agility.
+	-- 1 Dec hotfix), Armor 0.02. +3 Strength still beats +3 Stamina +10 Armor.
+	-- 14 Dec 2026 (Rob via Sparring 14-12 (2): "graag jouw advies" -> B; AGI_RET_ENH_{A,B}_2026-12-14.md): Agility 0.3 below
+	-- level 30 and 0.6 from 30 (SixtySim + Rabble 0.27-0.30 at 20, Rabble 0.56-0.71 at 30-60; Flurry ~25). The 0.6 row is
+	-- SHAMAN_AGI_HIGH below, picked in ns.ForeverStatDef. So +2 Strength beats +4 Agility only below 30 now (1.2 < 2).
 	-- 12 Dec 2026 (Shaman controleronde A3 + B3, derde check deel 2: 8 sources put Strength above Intellect and tie
 	-- Intellect to Mental Dexterity 415140, tier 2 = level 15, GEMETEN; none counts Intellect before it): Strength alone
 	-- until Mental Dexterity is known, then Strength > Intellect as before. Strength stays first (Rob, 11 Nov).
 	SHAMAN = { main = { "STRENGTH" }, stamTie = false, lead = "dps",
 		later = { talent = "Mental Dexterity", talentId = 415140, main = { "STRENGTH", "INTELLECT" } },
-		minor = { AGILITY = 0.2, STAMINA = 0.3, ARMOR = 0.02, ATTACK_POWER = 0.45 } }, -- AP 14 Dec 2026, as WARRIOR
+		minor = { AGILITY = 0.3, STAMINA = 0.3, ARMOR = 0.02, ATTACK_POWER = 0.45 } }, -- AP 14 Dec 2026, as WARRIOR
 	-- 12 Dec 2026 (Mage controleronde A3 T1 + B3 T2): `equal` like every BY_TREE.MAGE row below (was Int 1 / Spi 0.5
 	-- before you chose a direction, a mismatch).
 	MAGE = { main = { "INTELLECT", "SPIRIT" }, stamTie = true, equal = true, lead = "spell", spellW = 1 },
@@ -159,7 +164,7 @@ local BY_TREE = {
 		-- no spell damage before Champion of the Light (35, GEMETEN, A3 + B3). Now Strength first, equal from 35.
 		[3] = { role = "melee", main = { "STRENGTH", "INTELLECT" }, stamTie = false, lead = "dpsspell",
 			later = { talent = "Champion of the Light", talentId = 1311084, main = { "STRENGTH", "INTELLECT", equal = true } },
-			spellW = 0.5, schools = { "HOLY" }, minor = { AGILITY = 0.2, STAMINA = 0.3, ARMOR = 0.02, ATTACK_POWER = 0.45 } }, -- 6 Dec: as the Shaman; AP 14 Dec
+			spellW = 0.5, schools = { "HOLY" }, minor = { AGILITY = 0.7, STAMINA = 0.3, ARMOR = 0.02, ATTACK_POWER = 0.45 } }, -- AP + AGILITY 14 Dec, as the class row
 	},
 	PRIEST = {
 		-- Healing: Icy Veins Spi > Int, others Int > Spi → equal.
@@ -175,7 +180,7 @@ local BY_TREE = {
 			schools = { "NATURE", "FIRE" } },
 		[2] = { role = "melee", main = { "STRENGTH" }, stamTie = false, lead = "dps", -- Blizzard: Strength
 			later = { talent = "Mental Dexterity", talentId = 415140, main = { "STRENGTH", "INTELLECT" } }, -- 12 Dec 2026: as the class row
-			minor = { AGILITY = 0.2, STAMINA = 0.3, ARMOR = 0.02, ATTACK_POWER = 0.45 } }, -- 6 Dec 2026: as the class row above; AP 14 Dec
+			minor = { AGILITY = 0.3, STAMINA = 0.3, ARMOR = 0.02, ATTACK_POWER = 0.45 } }, -- as the class row above (AGILITY 0.3/0.6 by level, 14 Dec)
 		-- Resto, 25 Nov 2026 (Sparring's research: 6 guides): Intellect above Spirit; was `equal`.
 		[3] = { role = "heal", main = { "INTELLECT", "SPIRIT" }, stamTie = true, lead = "heal", spellW = 1 },
 	},
@@ -255,6 +260,39 @@ end
 local BEAR_LOW, BEAR_HIGH = BearRow(0.10), BearRow(0.17)
 local DIRE_BEAR_LEVEL = 40 -- Dire Bear Form (B: GEMETEN)
 
+-- 14 Dec 2026 (Rob via Sparring 14-12 (2), advice B; AGI_RET_ENH_B_2026-12-14.md): Enhancement Agility 0.3 below level 30,
+-- 0.6 from 30 (the step lies between 21 and 29, NOT GEMETEN; 30 is the first measured point). Copies of the class row and
+-- BY_TREE.SHAMAN[2] with only `minor` changed; `main`/`later` are shared on purpose (same stats, same Mental Dexterity).
+local SHAMAN_AGI_LEVEL = 30
+local function WithAgility(row, agi)
+	local copy, minor = {}, {}
+	for k, v in pairs(row) do
+		copy[k] = v
+	end
+	for k, v in pairs(row.minor) do
+		minor[k] = v
+	end
+	minor.AGILITY = agi
+	copy.minor = minor
+	return copy
+end
+local SHAMAN_AGI_HIGH = {
+	[ns.FOREVER_MAIN_STATS.SHAMAN] = WithAgility(ns.FOREVER_MAIN_STATS.SHAMAN, 0.6),
+	[BY_TREE.SHAMAN[2]] = WithAgility(BY_TREE.SHAMAN[2], 0.6),
+}
+--- The Enhancement row for this level (the same row below 30), and a note for the diagnosis text.
+local function ShamanAgilityStep(row)
+	local high = row and SHAMAN_AGI_HIGH[row]
+	if not high then
+		return row, ""
+	end
+	local lvl = (UnitLevel and UnitLevel("player")) or 1
+	if lvl >= SHAMAN_AGI_LEVEL then
+		return high, (", Agility x%g (level %d)"):format(high.minor.AGILITY, lvl)
+	end
+	return row, (", Agility x%g (level %d)"):format(row.minor.AGILITY, lvl)
+end
+
 --- The stat def for this class and this character's direction: def, role, source ("direction N" or "class default").
 --- `as` (14 Dec 2026, the Feral bear): "bear" or "cat" asks for that Feral row whatever the choice is (the tooltip's
 --- second line for a Feral, ForeverQuestHint.lua); nil = this character's own choice.
@@ -279,11 +317,13 @@ function ns.ForeverStatDef(token, as)
 	end
 	local row = band and BY_TREE[token] and BY_TREE[token][band]
 	if row then
-		return row, row.role, "direction " .. tostring(band)
+		local stepped, note = ShamanAgilityStep(row)
+		return stepped, row.role, "direction " .. tostring(band) .. note
 	end
 	local role = (token == "HUNTER" and "ranged") or ((token == "MAGE" or token == "WARLOCK" or token == "PRIEST") and "caster")
 		or "melee"
-	return base, role, band and ("direction " .. band .. " (same as the class default)") or "class default (no direction chosen)"
+	local stepped, note = ShamanAgilityStep(base)
+	return stepped, role, (band and ("direction " .. band .. " (same as the class default)") or "class default (no direction chosen)") .. note
 end
 
 --- The tank def for Warrior/Paladin/Druid, else nil.

@@ -31,6 +31,14 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    5. Forever 71427: DB2-vergelijking zodra wago hem heeft (regel ⚠️ hieronder).
    6. Grep-valkuil (GEMETEN vandaag): `glob` met `{Modules/…,Locales/…}` gaf vals leeg; zet de map in `path`.
 
+💪 **AGILITY RET/ENH GEBOUWD (Bouwchat 14-12 (10))** — Rob via Sparring 14-12 (2), letterlijk: *"Wat die acute betreft,
+   heb ik geen idee waar je het over hebt, dus graag jouw advies."* ("acute" = Agility, Willow) → advies B.
+   `ForeverMainStats.lua`: PALADIN + BY_TREE.PALADIN[3] `AGILITY` 0,2 → 0,7 (elk level); SHAMAN + BY_TREE.SHAMAN[2]
+   0,2 → 0,3, en vanaf level 30 0,6 via `SHAMAN_AGI_HIGH` (kopie van de rij, alleen `minor` anders) in
+   `ns.ForeverStatDef`; de bron-tekst (`/mh donow check` e.d.) noemt nu "Agility x0.3/0.6 (level N)". Commentaar "+2
+   Strength beats +4 Agility" aangepast (klopt nu alleen onder 30). Waar de Enh-sprong tussen 21 en 29 ligt: NIET GEMETEN.
+   Geen tekst = niets te vertalen. TESTLIJST "14 dec (Agility voor Ret en Enh)". Daarna rij: portie 9 DH, idee 9.
+
 ⚠️ **Forever 71427 lokaal sinds 14 dec avond** (GEMETEN, `E:\World of Warcraft\.build.info`: wowf 1.60.1.71427; laatste
    bekende 71346). DB2-vergelijking 71346→71427 (WATCHER_FOREVER.md) zodra wago hem heeft — om 14 dec avond nog niet
    (GEMETEN, `gamedata builds`). Hotfix-nieuws sinds 9 dec: `docs/forever/BUILD_71427_2026-12-14.md`.
@@ -186,7 +194,7 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
       secret / nil / error, en plate-target = jij? Tellingen + 30 voorbeelden in `ns.db.foreverTankProbe`, samenvatting
       in chat. Wacht op Robs meting in een dungeon (TESTLIJST "14 dec (tank-alarm: eerst meten)"); daarna pas bouwen.
       Volgorde daarna (Sparring 14-12 (2)): idee 2, 6, 8, 7, 9.
-   3b. ⏳ **Agility Ret/Enh GEMETEN, wacht op Rob via Sparring** (Sparring 14-12 (2): *"zet het in de rij en laat het
+   3b. ✅ **GEBOUWD 14 dec avond (Bouwchat 14-12 (10)), zie 💪 bovenaan.** Oud: Agility Ret/Enh GEMETEN, wacht op Rob via Sparring (Sparring 14-12 (2): *"zet het in de rij en laat het
       nameten (A+B), maar BOUW het niet zelf"*). Verslagen `docs/forever/AGI_RET_ENH_{A,B}_2026-12-14.md`. Advies B (naar
       Sparring gestuurd): Ret 0,2 → 0,7 vast; Enh 0,2 → 0,3 onder level 30, 0,6 vanaf 30 (level-trap zoals BEAR_LOW/HIGH).
       Bij bouwen ook de commentaarzin "+2 Strength beats +4 Agility" (SHAMAN-rij) aanpassen.
