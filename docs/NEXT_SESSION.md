@@ -17,6 +17,16 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 14 dec (Bouwchat 14-12) — de stand
 
+✅ **IDEE 9 OPTIE A GEBOUWD (Bouwchat 14-12 (11))** — Rob via Sparring 14-12 (2), letterlijk: *"A"* (ook doorgestuurd
+   door de ingang). `ForeverDungeonGuide.lua`: `RunBossDead` onthoudt nu ELKE baas die in de open run sterft
+   (`c.killed[index] = hoe`, index in `Data()[map].bosses`), niet alleen de laatste. `ns.ForeverRunKilled(map)` en
+   `ns.ForeverRunNextBoss(map)` (gidsvolgorde, zeldzame bazen tellen niet, met vleugels eerst de vleugel van je laatste
+   kill; false = alles dood). `ForeverDungeonGuideText`: groen vinkje + grijze naam per verslagen baas, bovenaan
+   FDG_NEXT_FMT / FDG_ALL_DOWN (en/nl + de/fr/es/pt/ru in ForeverClassQuests_<taal>.lua, zelf vertaald; itIT valt terug
+   op en, zoals de andere FDG_RUNS_*). `/mh bosses runs` toont per baas "ticked (hoe)" / "not seen dead" en de
+   next-boss-regel. NIET GEMETEN: of Forever ENCOUNTER_END stuurt (terugval: baas dood op target/focus/boss1-5).
+   TESTLIJST "14 dec (vinkje per baas)". Volgende: portie 10 Evoker.
+
 ⏭️⏭️⏭️⏭️⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (10) of later) — DE RIJ** (Bouwchat (9) stopt: Rob herstart de pc;
    alles gepusht t/m de commit die dit blok bevat; geen release). Klaar in (9): idee 7 route-lijn (90ecf6d), portie 8
    Monk (35dc8c0); details in de blokken 🧘 en 🗺️ hieronder.
@@ -34,7 +44,7 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 ⏭️⏭️⏭️⏭️⏭️⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (11) of later) — DE RIJ** (Bouwchat (10) wisselt om de context;
    alles gepusht t/m de commit die dit blok bevat; geen release). Klaar in (10): Agility Ret/Enh (f65b000), portie 9
    Demon Hunter (56a85ed), randje links (a4ad1b6; Rob GETEST: "Bags full" vier kanten). Details: 💪 😈 🖼️ hieronder.
-   1. **Idee 9 (dungeonkaart): WACHT OP ROB via Sparring** — A + B klaar, `docs/forever/IDEE9_DUNGEONKAART_{A,B}_2026-12-14.md`.
+   1. ✅ **Idee 9: Rob koos "A", GEBOUWD in (11)** (zie ✅ bovenaan). Oude tekst: A + B klaar, `docs/forever/IDEE9_DUNGEONKAART_{A,B}_2026-12-14.md`.
       GEMETEN (wago Forever 71346): geen JournalEncounter/Instance, geen dungeon-UiMap (type 4), geen UiMapAssignment
       voor RFC 389 / DM 36, geen tabel met baasposities. Kaartplaatjes wel in ManifestInterfaceData (Ragefire1_1.blp
       449736, TheDeadmines1_1.blp 449591; laden NIET GEMETEN). MH heeft al een genummerde bazenlijst; wijkt af van DB2

@@ -1555,6 +1555,8 @@ for k, v in pairs({
 	FDG_RUNS_LAST_FMT = "Última ida: %s, %d mortes, %s EXP, dinheiro %s",
 	FDG_RUNS_NOBEST = "nenhum ainda (o último chefe precisa morrer)",
 	FDG_RUNS_NOTFULL = "(último chefe não derrotado)",
+	FDG_NEXT_FMT = "Próximo chefe: %s",
+	FDG_ALL_DOWN = "Todos os chefes foram derrotados nesta ida.",
 	FDG_LOOT_NOTE = "Alguns itens de guias de jogadores e do Wowhead (Forever), não a lista toda, e sem chances de saque.",
 	FDG_HINT = "Dentro de uma masmorra, abre nessa masmorra. Selecione um chefe como alvo: o MH o marca. /mh bosses abre.",
 	FDG_ASSUME = "Suposição:",

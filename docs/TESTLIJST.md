@@ -35,6 +35,17 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (vinkje per baas) — FOREVER (`/reload` is genoeg)
+
+Idee 9, optie A (Rob: *"A"*). In de bazengids ("Bosses" of `/mh bosses`) krijgt elke baas die in deze run stierf een
+groen vinkje, en bovenaan staat "Next boss: …".
+- [ ] Doe een dungeon (bijv. Ragefire Chasm). Open na de eerste baas de bazengids. Staat er een groen vinkje vóór die
+      baas, met een grijze naam? Staat bovenaan "Next boss: 2. …" met de goede baas?
+- [ ] Na de laatste baas: staat bovenaan "Every boss is down in this run."?
+- [ ] Geen vinkje gekomen? Typ `/mh bosses runs` en stuur de regels (per baas "ticked" of "not seen dead"). Tip: klik
+      de baas aan als hij dood is; dan ziet MH het ook als het spel geen eindsignaal stuurt.
+- [ ] Ga naar buiten en kom na een uur terug: de vinkjes zijn weg (nieuwe run).
+
 ## 14 dec (gouden randje links) — FOREVER én MIDNIGHT (`/reload` is genoeg)
 
 Rob: *"ik mis hier het linker lijntje"* (venster "Bags almost full"). Alle dunne randen van MH zijn nu minstens één

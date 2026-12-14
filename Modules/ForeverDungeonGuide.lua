@@ -368,6 +368,23 @@ function ns.ForeverDungeonGuideText(map, split)
 			parts[#parts + 1] = " "
 		end
 	end
+	-- 14 Dec 2026 (idea 9, option A; Rob via Sparring 14-12 (2), letterlijk: "A"): while a run of this dungeon is open,
+	-- a tick before every boss that died in it, and one line on top with the next boss. No open run = no ticks, no line.
+	local killed
+	if ns.ForeverRunKilled then
+		local okK, k = pcall(ns.ForeverRunKilled, map)
+		killed = okK and type(k) == "table" and k or nil
+	end
+	if killed and #(g.bosses or {}) > 0 then
+		local okN, ni, nb = pcall(ns.ForeverRunNextBoss, map)
+		if okN and nb then
+			parts[#parts + 1] = "|cff66ccff" .. ns:L("FDG_NEXT_FMT"):format(("%d. %s"):format(ni, BossName(nb))) .. "|r"
+			parts[#parts + 1] = " "
+		elseif okN and ni == false then
+			parts[#parts + 1] = "|cff66ff66" .. ns:L("FDG_ALL_DOWN") .. "|r"
+			parts[#parts + 1] = " "
+		end
+	end
 	local part
 	for i, b in ipairs(g.bosses or {}) do
 		-- A wing starts: its name as a small header (an FDGP_* key, translated; PartName).
@@ -381,7 +398,9 @@ function ns.ForeverDungeonGuideText(map, split)
 		if b.rare then
 			head = head .. "  |cff9d9d9d" .. ns:L("FDG_RARE") .. "|r"
 		end
-		if here then
+		if killed and killed[i] and not here then
+			head = "|TInterface\\RaidFrame\\ReadyCheck-Ready:0|t |cff9d9d9d" .. head .. "|r"
+		elseif here then
 			head = "|cff66ff66> " .. head .. "  " .. ns:L("FDG_TARGET") .. "|r"
 		elseif b == focusBoss then
 			head = "|cff66ccff> " .. head .. "|r" -- the boss a search hit opened the guide on
@@ -1676,10 +1695,37 @@ local function RunXP()
 	c.x, c.xmax, c.lvl = x, m, l
 end
 
+--- Index of boss row `b` in the guide of `map` (the key of c.killed; SavedVariables cannot key by table), or nil.
+local function BossIndex(map, b)
+	local g = Data()[map]
+	for i, x in ipairs((g and g.bosses) or {}) do
+		if x == b then
+			return i
+		end
+	end
+	return nil
+end
+
 local function RunBossDead(b, how)
 	local S = RunStore()
 	local c = S and S.cur
-	if not (c and c.inside and not c.doneAt) then
+	if not (c and c.inside) then
+		return
+	end
+	-- 14 Dec 2026 (idea 9, option A; Rob via Sparring 14-12 (2), letterlijk: "A"): every boss that dies in this run gets
+	-- a tick in the boss list, and the list says which boss is next. Same two ways of seeing a death as the full run.
+	local idx = BossIndex(c.map, b)
+	if idx then
+		c.killed = type(c.killed) == "table" and c.killed or {}
+		if not c.killed[idx] then
+			c.killed[idx] = how
+			runWhy = ("boss %s died (%s)"):format(tostring(b.name), how)
+			if ns.ForeverDungeonGuideRefresh then
+				pcall(ns.ForeverDungeonGuideRefresh)
+			end
+		end
+	end
+	if c.doneAt then
 		return
 	end
 	if IsLastBoss(c.map, b) then
@@ -1800,6 +1846,51 @@ function ns.ForeverRunLogLines(map)
 	return lines
 end
 
+--- 14 Dec 2026 (idea 9, option A): the bosses that died in the open run of this map ({ [index] = how }), or nil when
+--- no run of this map is open. A run stays open for 30 min after you leave (ghost walk), so the ticks do too.
+function ns.ForeverRunKilled(map)
+	local S = RunStore()
+	local c = S and S.cur
+	if not (c and c.map == map) then
+		return nil
+	end
+	return type(c.killed) == "table" and c.killed or {}
+end
+
+--- The next boss for the open run of this map: index + row, or nil (no open run), or false (every boss down).
+--- Order = the guide's list (gidsen; NOT the DB2 OrderIndex, see docs/forever/IDEE9_DUNGEONKAART_B_2026-12-14.md).
+--- Rare bosses never count as "next". With wings: first the wing of the last boss you killed, then the rest.
+function ns.ForeverRunNextBoss(map)
+	local killed = ns.ForeverRunKilled(map)
+	local g = Data()[map]
+	if not (killed and g) then
+		return nil
+	end
+	local list = g.bosses or {}
+	local lastPart, hasPart
+	for i, b in ipairs(list) do
+		if b.part then
+			hasPart = true
+		end
+		if killed[i] and not b.rare then
+			lastPart = b.part
+		end
+	end
+	if hasPart and lastPart then
+		for i, b in ipairs(list) do
+			if not b.rare and not killed[i] and b.part == lastPart then
+				return i, b
+			end
+		end
+	end
+	for i, b in ipairs(list) do
+		if not b.rare and not killed[i] then
+			return i, b
+		end
+	end
+	return false
+end
+
 --- /mh bosses runs [reset]
 function ns.ForeverRunLogSlash(reset)
 	local P = "|cffffcc00Midnight Helper:|r "
@@ -1820,6 +1911,15 @@ function ns.ForeverRunLogSlash(reset)
 		print(("  open run: map %s, started %s ago, inside %s, deaths %d, XP %s, last boss %s"):format(tostring(c.map),
 			Clock(Now() - c.start), tostring(c.inside), c.deaths or 0, Num(c.xp or 0),
 			c.doneAt and ("dead after " .. Clock(c.doneAt - c.start)) or "not seen dead yet"))
+		local g = Data()[c.map]
+		for i, b in ipairs((g and g.bosses) or {}) do
+			local how = type(c.killed) == "table" and c.killed[i]
+			print(("    %d. %s%s: %s"):format(i, tostring(b.name), b.rare and " (rare)" or "",
+				how and ("ticked (" .. tostring(how) .. ")") or "not seen dead"))
+		end
+		local ni, nb = ns.ForeverRunNextBoss(c.map)
+		print("  next boss line: " .. (nb and (ni .. ". " .. tostring(nb.name))
+			or (ni == false and "every boss down" or "none (no open run here)")))
 	end
 	for map, per in pairs(S) do
 		if map ~= "cur" and type(per) == "table" and per.runs then

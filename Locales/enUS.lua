@@ -7182,6 +7182,8 @@ ns._mhLocales.enUS = {
 	FDG_RUNS_LAST_FMT = "Last run: %s, %d deaths, %s XP, money %s",
 	FDG_RUNS_NOBEST = "none yet (the last boss must die)",
 	FDG_RUNS_NOTFULL = "(last boss not killed)",
+	FDG_NEXT_FMT = "Next boss: %s",
+	FDG_ALL_DOWN = "Every boss is down in this run.",
 	FDG_LOOT_NOTE = "A few items from player guides and Wowhead (Forever), not the whole list, and no drop chances.",
 	FDG_HINT = "Inside a dungeon this opens on that dungeon. Target a boss: MH marks him. /mh bosses opens it.",
 	-- Raid guide (11 Dec 2026, Rob via Sparring: "ja, raidgids"; the label word is Rob's "aannames", 10 Dec).

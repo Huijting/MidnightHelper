@@ -844,6 +844,8 @@ for k, v in pairs({
 	FDG_RUNS_LAST_FMT = "Letzter Durchlauf: %s, %d Tode, %s EP, Geld %s",
 	FDG_RUNS_NOBEST = "noch keine (der letzte Boss muss sterben)",
 	FDG_RUNS_NOTFULL = "(letzter Boss nicht besiegt)",
+	FDG_NEXT_FMT = "Nächster Boss: %s",
+	FDG_ALL_DOWN = "In diesem Durchlauf sind alle Bosse besiegt.",
 	FDG_LOOT_NOTE = "Ein paar Gegenstände aus Spielerleitfäden und Wowhead (Forever), nicht die ganze Liste und keine Dropchancen.",
 	FDG_HINT = "In einem Dungeon öffnet sich das bei diesem Dungeon. Nimm einen Boss ins Ziel: MH markiert ihn. /mh bosses öffnet es.",
 	FDG_ASSUME = "Annahme:",

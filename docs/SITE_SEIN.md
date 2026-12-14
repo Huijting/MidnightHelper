@@ -28,6 +28,16 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 14 dec 2026 — Forever: vinkje per verslagen baas + "volgende baas" in de bazengids
+- Tag + commit:   geen tag / de commit die deze regel bevat
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, niet getest)
+- Speler ziet:    In de bazengids krijgt elke baas die in je huidige run stierf een groen vinkje; bovenaan staat
+                  welke baas de volgende is. Geen kaart (Forever heeft geen dungeonkaart).
+- Knoplabels:     FDG_NEXT_FMT, FDG_ALL_DOWN
+- Commando's:     geen nieuwe (`/mh bosses runs` toont per baas of hij gezien is)
+- Spel:           Forever
+
 ## 14 dec 2026 — Forever: route-lijn op de wereldkaart
 - Tag + commit:   geen tag / de commit die deze regel bevat
 - Status:         alleen op main

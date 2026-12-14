@@ -1601,6 +1601,8 @@ for k, v in pairs({
 	FDG_RUNS_LAST_FMT = "Último recorrido: %s, %d muertes, %s XP, dinero %s",
 	FDG_RUNS_NOBEST = "ninguno aún (el último jefe tiene que morir)",
 	FDG_RUNS_NOTFULL = "(último jefe no derrotado)",
+	FDG_NEXT_FMT = "Siguiente jefe: %s",
+	FDG_ALL_DOWN = "Todos los jefes están derrotados en este recorrido.",
 	FDG_LOOT_NOTE = "Algunos objetos de guías de jugadores y de Wowhead (Forever), no la lista completa y sin probabilidades de botín.",
 	FDG_HINT = "Dentro de una mazmorra se abre en esa mazmorra. Pon a un jefe como objetivo: MH lo marca. /mh bosses lo abre.",
 	FDG_ASSUME = "Suposición:",

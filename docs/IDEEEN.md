@@ -1851,6 +1851,18 @@ gebruiken."* Uitslag (bouwchat 15-11, alleen op main, NIET in het spel gezien):
 Hier komt wat Rob goedkeurt, ook wat hij rechtstreeks in de bouwchat vraagt (Rob, 10 nov: *"ja we willen het op 1
 lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met de commit erbij. Na zijn test naar **Af**.
 
+### Forever: bazengids — vinkje per verslagen baas + regel "volgende baas" (idee 9, optie A) — ✅ JA, GEBOUWD 14 dec, wacht op test
+- Bron: idee 9 van 9 uit andere Forever-addons (alleen het idee, geen code). Rob via Sparring 14-12 (2), letterlijk op
+  de keuze A/B/C: *"A"*. A = geen kaart met stippen/pad (Forever heeft geen dungeonkaart en geen baasposities, GEMETEN
+  in DB2: `docs/forever/IDEE9_DUNGEONKAART_{A,B}_2026-12-14.md`). Spel: F. Voor wie: iedereen (in de bazengids; geen
+  open run = niets te zien).
+- Wat: tijdens een run krijgt elke verslagen baas een groen vinkje en grijze naam; bovenaan de lijst "Next boss: N.
+  naam" (of "Every boss is down in this run."). Volgorde = de lijst van de gids (niet de DB2-volgorde; DM en LORD wijken
+  af). Zeldzame bazen tellen niet als "volgende". Met vleugels: eerst de vleugel van je laatste kill.
+- Stand: GEBOUWD (Bouwchat 14-12 (11), `/reload`). Zelfde dood-meting als de run-log: ENCOUNTER_END (NIET GEMETEN of
+  Forever die stuurt) of de baas dood zien op target/focus/boss1-5. Diagnose `/mh bosses runs` (per baas "ticked
+  (hoe)" / "not seen dead" + "next boss line"). TESTLIJST "14 dec (vinkje per baas)".
+
 ### Forever: route-lijn op de wereldkaart (boot, zeppelin, vlucht) — ✅ JA, GEBOUWD 14 dec, wacht op test
 - Bron: idee 7 van 9 uit andere Forever-addons (Twinmap, GPL; alleen het idee, geen code). Rob via Sparring 14-12,
   letterlijk op de lijst 1-9: *"Ehm, alle 9"*. Spel: F. Voor wie: iedereen met een pijl naar iets ver weg (zelfde

@@ -834,6 +834,8 @@ for k, v in pairs({
 	FDG_RUNS_LAST_FMT = "Dernier passage : %s, %d morts, %s XP, argent %s",
 	FDG_RUNS_NOBEST = "aucun pour l'instant (le dernier boss doit mourir)",
 	FDG_RUNS_NOTFULL = "(dernier boss non vaincu)",
+	FDG_NEXT_FMT = "Boss suivant : %s",
+	FDG_ALL_DOWN = "Tous les boss sont vaincus dans ce passage.",
 	FDG_LOOT_NOTE = "Quelques objets tirés de guides de joueurs et de Wowhead (Forever), pas toute la liste, et sans chances de butin.",
 	FDG_HINT = "Dans un donjon, cela s'ouvre sur ce donjon. Cible un boss : MH le marque. /mh bosses l'ouvre.",
 	FDG_ASSUME = "Hypothèse :",
