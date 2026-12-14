@@ -17,6 +17,23 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 14 dec (Bouwchat 14-12) — de stand
 
+⏭️⏭️⏭️⏭️⏭️⏭️⏭️⏭️⏭️⏭️⏭️ **VOOR MORGEN (15 dec) — DE RIJ** (Bouwchat 14-12 (12) stopt op Sparrings verzoek; geen opvolger
+   vannacht; alles gepusht t/m de commit die dit blok bevat; geen release). Speltips-klus AF (alle 40 kaarten).
+   1. Wacht op Rob: idee 1 tank-alarm (groepsmeting nodig).
+   2. Forever 71427: DB2-vergelijking 71346→71427 (WATCHER_FOREVER.md) zodra wago hem heeft (14 dec avond nog niet).
+      Let op: Blizzard kondigde klasse-tuning aan voor onderhoud 15 dec (US) / 16 dec (EU): Warrior, Paladin, Priest,
+      Shaman (`docs/forever/BUILD_71427_2026-12-14.md` r.14).
+   3. Later: Hyjal-tokens (Tier 1 Onyxia → Loren Ravenlock, BUILD_71427 punt 3); idee 9 optie B (groter dan A).
+   4. Kleine open punten uit (11): Unholy 252_HERO1, Prot 66 HERO1 "lights up", Ret W4 (zie blok (12) hieronder, punt 4).
+
+📚 **LIBRARY 20-BOEKEN-TEKST NAGELOPEN (restklus 3): NIETS TE FIXEN** — forumpost (BUILD_71427 r.25): "de 20-boeken-ring
+   is voor iedereen gemaakt in plaats van alleen Rogue". Onze tekst (FCQ_LIB_BODY_FMT) noemt geen class en geen ring.
+   Ronde A + B van idee 8 (`Tools\verhuizing\idee8_library_tassen_{A,B}_2026-12-14.md`) zijn het al eens: 79536 geeft
+   281634 Field Researcher's Loop of 281635 Philanthropist's Ring, tooltip zonder class-regel (GEMETEN, B r.31). "You
+   pick one of two or three items" klopt (2 bij 20, 3 bij 25, A r.32-33). Geen nieuwe helpers ingezet. Open (zelfde
+   forumpost, NIET GEMETEN): bij 25 boeken nam Garion "Necromancy 101" niet aan (18-30 nov; mogelijk gefixt 13 nov-
+   hotfix voor Owen/Garion is ouder).
+
 🧹 **LINT-SOFT'S (Bouwchat 14-12 (12), restklus 2)** — `run data_check --emit` → `Modules/SelftestData.lua` (3 regels);
    lint [26] nu "yes" (GEMETEN). [28] routeBtn DungeonBossWindow.lua:869 ruRU ~2 px: NIET veranderd — staat al sinds 12
    nov bewust zo in de code (r.870-871: binnen de meetfout, breder raakt de "all"-knop bij 340 px venster).
