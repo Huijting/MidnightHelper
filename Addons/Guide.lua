@@ -848,7 +848,7 @@ function ns.SetupUniversalGuideModule()
 		edgeFile = "Interface\\Buttons\\WHITE8X8",
 		tile = true,
 		tileSize = 8,
-		edgeSize = 1,
+		edgeSize = ns.EdgeSize(),
 		insets = { left = 0, right = 0, top = 0, bottom = 0 },
 	}
 	guideThemeGlowOuter = CreateFrame("Frame", "MidnightHelperGuideThemeGlow", scrollHost, "BackdropTemplate")

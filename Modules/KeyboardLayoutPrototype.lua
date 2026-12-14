@@ -737,7 +737,7 @@ local function ProtoAcquireCard(panel)
 			card:SetBackdrop({
 				bgFile = "Interface\\Buttons\\WHITE8X8",
 				edgeFile = "Interface\\Buttons\\WHITE8X8",
-				edgeSize = 1,
+				edgeSize = ns.EdgeSize(),
 				insets = { left = 1, right = 1, top = 1, bottom = 1 },
 			})
 			card:SetBackdropColor(0.12, 0.09, 0.06, 0.92)
@@ -820,7 +820,7 @@ local function ProtoBuildFilterChips(panel)
 			chip:SetBackdrop({
 				bgFile = "Interface\\Buttons\\WHITE8X8",
 				edgeFile = "Interface\\Buttons\\WHITE8X8",
-				edgeSize = 1,
+				edgeSize = ns.EdgeSize(),
 			})
 			chip:SetBackdropBorderColor(0.42, 0.29, 0.11, 1)
 		end
@@ -916,7 +916,7 @@ local function ProtoRenderExtrasBar(panel, host, extras, pad, usableW, topOffset
 			card:SetBackdrop({
 				bgFile = "Interface\\Buttons\\WHITE8X8",
 				edgeFile = "Interface\\Buttons\\WHITE8X8",
-				edgeSize = 1,
+				edgeSize = ns.EdgeSize(),
 				insets = { left = 1, right = 1, top = 1, bottom = 1 },
 			})
 			card:SetBackdropColor(0.12, 0.09, 0.06, 0.92)
@@ -1508,7 +1508,7 @@ function ns.BuildKeyboardLayoutPrototypePanel(panel)
 			bg:SetBackdrop({
 				bgFile = "Interface\\Buttons\\WHITE8X8",
 				tile = false,
-				edgeSize = 1,
+				edgeSize = ns.EdgeSize(),
 				insets = { left = 0, right = 0, top = 0, bottom = 0 },
 			})
 		end

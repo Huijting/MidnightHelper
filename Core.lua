@@ -31,6 +31,21 @@
 
 local addonName, ns = ... ---@type string, MidnightHelperNS
 
+--- The width of a thin edge (backdrop edgeSize) for frame `f` (or UIParent), in UI units: at least ONE screen pixel.
+--- 14 Dec 2026 (Rob via Sparring 14-12 (2), Forever "Bags almost full": "ik mis hier het linker lijntje"): an edge of
+--- 1 UI unit is less than a pixel when the UI scale is below 1, and the game rounds each side of a texture to whole
+--- pixels, so one side can round to zero width while the others keep a pixel (AFGELEID, the usual pixel-snap effect;
+--- Rob's UI scale not measured). One pixel = 768 / screen height / effective scale. GetPhysicalScreenSize: retail API
+--- since 7.x, in Forever AFGELEID; without it the old 1. Used for every `edgeSize` that was 1 (whole kind, 41 places).
+function ns.EdgeSize(f)
+	local h = GetPhysicalScreenSize and select(2, GetPhysicalScreenSize())
+	local scale = (f and f.GetEffectiveScale and f:GetEffectiveScale()) or (UIParent and UIParent:GetEffectiveScale()) or 1
+	if type(h) ~= "number" or h <= 0 or not scale or scale <= 0 then
+		return 1
+	end
+	return math.max(1, 768 / h / scale)
+end
+
 --- 12 Nov 2026 (Rob via sparring: "Alle 18 repareren"): make a button as wide as its own text, between minW and maxW.
 --- Call it right after every SetText. Lint [28] (tools/button_width_check.py) knows this call and stops flagging.
 --- maxW is the room the button really has (its neighbours, the window edge): wider than that would overlap.

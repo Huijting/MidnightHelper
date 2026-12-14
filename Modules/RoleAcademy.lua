@@ -1204,7 +1204,7 @@ function ns.BuildRoleAcademyPanel(panel)
 			edgeFile = "Interface\\Buttons\\WHITE8X8",
 			tile = true,
 			tileSize = 8,
-			edgeSize = 1,
+			edgeSize = ns.EdgeSize(),
 			insets = { left = 1, right = 1, top = 1, bottom = 1 },
 		})
 		preflightBox:SetBackdropColor(0.08, 0.08, 0.1, 0.45)

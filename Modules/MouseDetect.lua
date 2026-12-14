@@ -104,7 +104,7 @@ function ns.StartMouseDetect()
 			frame:SetBackdrop({
 				bgFile = "Interface\\Buttons\\WHITE8X8",
 				edgeFile = "Interface\\Buttons\\WHITE8X8",
-				edgeSize = 1,
+				edgeSize = ns.EdgeSize(),
 			})
 			frame:SetBackdropColor(0, 0, 0, 0.85)
 			frame:SetBackdropBorderColor(0.42, 0.29, 0.11, 1)

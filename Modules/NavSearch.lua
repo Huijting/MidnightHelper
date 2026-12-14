@@ -1556,7 +1556,7 @@ local function EnsureNavDrop()
 			edgeFile = "Interface\\Buttons\\WHITE8X8",
 			tile = true,
 			tileSize = 8,
-			edgeSize = 1,
+			edgeSize = ns.EdgeSize(),
 			insets = { left = 1, right = 1, top = 1, bottom = 1 },
 		})
 		navDrop:SetBackdropColor(0.05, 0.05, 0.07, 0.97)

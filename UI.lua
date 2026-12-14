@@ -2341,7 +2341,7 @@ local function BuildSMCCityGuidePanel(panel)
 			edgeFile = "Interface\\Buttons\\WHITE8X8",
 			tile = true,
 			tileSize = 8,
-			edgeSize = 1,
+			edgeSize = ns.EdgeSize(),
 			insets = { left = 0, right = 0, top = 0, bottom = 0 },
 		})
 		smcRim:SetBackdropColor(0, 0, 0, 0)
@@ -3365,7 +3365,7 @@ function ns:EnsureMainUI()
 			edgeFile = "Interface\\Buttons\\WHITE8X8",
 			tile = true,
 			tileSize = 8,
-			edgeSize = 1,
+			edgeSize = ns.EdgeSize(),
 			insets = { left = 1, right = 1, top = 1, bottom = 1 },
 		})
 		searchEditBg:SetBackdropColor(0.05, 0.05, 0.07, 0.94)

@@ -1776,7 +1776,7 @@ local function BuildPanel()
 	local f = CreateFrame("Frame", "MidnightHelperForeverRoutePanel", UIParent, "BackdropTemplate")
 	f:SetSize(RP_W, 80)
 	f:SetFrameStrata("MEDIUM")
-	f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1 })
+	f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = ns.EdgeSize() })
 	local pos = type(ns.db) == "table" and ns.db.foreverRoutePanelPos
 	if type(pos) == "table" and pos[1] then
 		f:SetPoint(pos[1], UIParent, pos[2] or pos[1], pos[3] or 0, pos[4] or 0)
@@ -2712,7 +2712,7 @@ local function BuildDeathPanel()
 	if ns.RegisterMidnightDialogPopup then
 		ns.RegisterMidnightDialogPopup(f) -- Shift+scroll = size, Escape closes
 	end
-	f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1 })
+	f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = ns.EdgeSize() })
 	f:SetBackdropColor(0.05, 0.05, 0.07, 0.94)
 	f:SetBackdropBorderColor(0.55, 0.65, 0.9, 1)
 	local pos = type(ns.db) == "table" and ns.db.foreverDeathPanelPos

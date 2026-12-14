@@ -31,6 +31,14 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    5. Forever 71427: DB2-vergelijking zodra wago hem heeft (regel ⚠️ hieronder).
    6. Grep-valkuil (GEMETEN vandaag): `glob` met `{Modules/…,Locales/…}` gaf vals leeg; zet de map in `path`.
 
+🖼️ **RANDJE LINKS (Bouwchat 14-12 (10))** — Rob via Sparring 14-12 (2): "Bags almost full" mist het gouden linker
+   lijntje. Oorzaak AFGELEID (niet gemeten op Robs UI-schaal): een rand van 1 UI-eenheid is < 1 pixel bij UI-schaal < 1;
+   elke kant rondt los af, één kant kan 0 worden. Fix voor de hele soort: `ns.EdgeSize(f)` in Core.lua (minstens 1
+   pixel: 768 / schermhoogte / effective scale; GetPhysicalScreenSize in Forever AFGELEID, anders 1). Alle 41
+   `edgeSize = 1` in Modules/ + 2 in UI.lua + 1 in Addons/Guide.lua; ForeverStyle SkinWindow meet hem bij elke skin
+   opnieuw en de knop-randen (SkinButton) ook. Niet aangeraakt: Addons/DetailsProfile.lua (profiel vóór Details!),
+   tools/testlist_addon. TESTLIJST "14 dec (gouden randje links)".
+
 😈 **PORTIE 9 DEMON HUNTER GEBOUWD (Bouwchat 14-12 (10))** — A + B per spec (6× `mh-research`), verslagen
    `docs/speltips_1217/RONDE_{A,B}_{577,581,1480}_*`. Volgende: idee 9 (groot), dan portie 10 Evoker (+ 1473 S4).
    - Havoc 577: alleen W5 ("but slowly" fout: auto attacks = HOOFDbron van Fury, Demon Blades baseline sinds 12.0,

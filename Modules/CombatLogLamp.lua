@@ -60,7 +60,7 @@ local function Build()
 	f:SetFrameStrata("HIGH") -- above the action-bar row Rob keeps at the top of his screen
 	f:SetClampedToScreen(true)
 	if f.SetBackdrop then
-		f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8x8", edgeFile = "Interface\\Buttons\\WHITE8x8", edgeSize = 1 })
+		f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8x8", edgeFile = "Interface\\Buttons\\WHITE8x8", edgeSize = ns.EdgeSize() })
 		f:SetBackdropColor(0, 0, 0, 0.6)
 		f:SetBackdropBorderColor(0.8, 0.15, 0.15, 0.9)
 	end

@@ -2278,7 +2278,7 @@ local function Build()
 	else
 		tinsert(UISpecialFrames, f:GetName())
 	end
-	f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1 })
+	f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = ns.EdgeSize() })
 	-- A solid layer under the gradient (Rob, 17 Nov 2026, after the 1.0 gradient: still "bovenin een beetje" showing
 	-- through). Two opaque layers: nothing of the world can shine through, whatever the gradient does with alpha.
 	f:SetBackdropColor(A.bgBottom[1], A.bgBottom[2], A.bgBottom[3], 1)
@@ -2377,7 +2377,7 @@ local function Build()
 		sb:SetPoint("TOPLEFT", 270, -14)
 		sb:SetPoint("TOPRIGHT", gear, "TOPLEFT", -10, 1)
 		sb:SetHeight(24)
-		sb:SetBackdrop({ bgFile = WHITE8, edgeFile = WHITE8, edgeSize = 1 })
+		sb:SetBackdrop({ bgFile = WHITE8, edgeFile = WHITE8, edgeSize = ns.EdgeSize() })
 		sb:SetBackdropColor(A.card[1], A.card[2], A.card[3], 0.95)
 		sb:SetBackdropBorderColor(A.edge[1], A.edge[2], A.edge[3], 0.9)
 		local box = CreateFrame("EditBox", "MidnightHelperForeverSearchBox", sb)

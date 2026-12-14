@@ -603,7 +603,7 @@ local function EnsureToast()
 		f:SetBackdrop({
 			bgFile = "Interface\\Buttons\\WHITE8X8",
 			edgeFile = "Interface\\Buttons\\WHITE8X8",
-			tile = true, tileSize = 8, edgeSize = 1,
+			tile = true, tileSize = 8, edgeSize = ns.EdgeSize(),
 			insets = { left = 2, right = 2, top = 2, bottom = 2 },
 		})
 		f:SetBackdropColor(0.08, 0.08, 0.10, 0.96)

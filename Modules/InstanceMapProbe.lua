@@ -164,7 +164,7 @@ local function Draw(mapID)
 		win:SetScript("OnDragStart", win.StartMoving)
 		win:SetScript("OnDragStop", win.StopMovingOrSizing)
 		if win.SetBackdrop then
-			win:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8x8", edgeFile = "Interface\\Buttons\\WHITE8x8", edgeSize = 1 })
+			win:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8x8", edgeFile = "Interface\\Buttons\\WHITE8x8", edgeSize = ns.EdgeSize() })
 			win:SetBackdropColor(0, 0, 0, 0.85)
 			win:SetBackdropBorderColor(1, 0.82, 0.2, 0.8)
 		end

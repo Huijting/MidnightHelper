@@ -103,7 +103,7 @@ local function EnsureOverlay()
 		bubble:SetBackdrop({
 			bgFile = "Interface\\Buttons\\WHITE8X8",
 			edgeFile = "Interface\\Buttons\\WHITE8X8",
-			tile = true, tileSize = 8, edgeSize = 1,
+			tile = true, tileSize = 8, edgeSize = ns.EdgeSize(),
 			insets = { left = 1, right = 1, top = 1, bottom = 1 },
 		})
 		bubble:SetBackdropColor(0.10, 0.09, 0.12, 0.98)

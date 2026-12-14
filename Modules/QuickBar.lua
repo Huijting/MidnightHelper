@@ -429,7 +429,7 @@ local function Build()
 		f:SetBackdrop({
 			bgFile = "Interface\\Buttons\\WHITE8X8",
 			edgeFile = "Interface\\Buttons\\WHITE8X8",
-			edgeSize = 1,
+			edgeSize = ns.EdgeSize(),
 			insets = { left = 1, right = 1, top = 1, bottom = 1 },
 		})
 		f:SetBackdropColor(0.05, 0.05, 0.07, 0.85)

@@ -218,7 +218,7 @@ local function Build()
 	if ns.AttachSwitchOff then ns.AttachSwitchOff(f, { quiet = "FFLY_SW" }) end -- right-click: switch this off
 	f:SetSize(W, H)
 	f:SetFrameStrata("MEDIUM")
-	f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1 })
+	f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = ns.EdgeSize() })
 	f:SetBackdropColor(0.03, 0.03, 0.03, 0.85)
 	f:SetBackdropBorderColor(0.3, 0.3, 0.3, 1)
 	local pos = type(ns.db) == "table" and ns.db.foreverFlightTimerPos

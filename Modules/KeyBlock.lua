@@ -2805,7 +2805,7 @@ end
 local function MakeSlot(parent)
 	local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
 	b:SetSize(SLOT_W, SLOT_H)
-	b:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8x8", edgeFile = "Interface\\Buttons\\WHITE8x8", edgeSize = 1 })
+	b:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8x8", edgeFile = "Interface\\Buttons\\WHITE8x8", edgeSize = ns.EdgeSize() })
 	b:SetBackdropColor(0.10, 0.11, 0.14, 0.95)
 	b:SetBackdropBorderColor(0.30, 0.32, 0.38, 1)
 	-- The key on its own strip, so nothing is ever drawn over it.

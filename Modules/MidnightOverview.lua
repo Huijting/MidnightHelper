@@ -238,7 +238,7 @@ local function AcquireCard(i)
 		return f
 	end
 	f = CreateFrame("Frame", nil, ui.child, "BackdropTemplate")
-	f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1 })
+	f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = ns.EdgeSize() })
 	f.title = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
 	f.title:SetFontObject(ns.MHScalableFont("GameFontNormal"))
 	f.title:SetJustifyH("LEFT")

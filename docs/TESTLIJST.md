@@ -35,6 +35,14 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (gouden randje links) — FOREVER én MIDNIGHT (`/reload` is genoeg)
+
+Rob: *"ik mis hier het linker lijntje"* (venster "Bags almost full"). Alle dunne randen van MH zijn nu minstens één
+echte pixel breed (41 plekken + 3 in UI.lua/Guide.lua).
+- [ ] Forever: vul je tassen tot "Bags almost full" opent. Zie je nu ook links het gouden lijntje?
+- [ ] Kijk ook naar een paar andere MH-vensters (Doe dit nu, het Forever-overzicht, de bazengids): zijn alle vier de
+      kanten er? Zijn de randen niet ineens dik geworden?
+
 ## 14 dec (Demon Hunter-speltips 12.1.7) — MIDNIGHT (`/reload` is genoeg)
 
 Portie 9: de speelkaarten van Havoc, Vengeance en Devourer Demon Hunter zijn nagekeken.

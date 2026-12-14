@@ -235,7 +235,7 @@ local function BuildWindow()
 	end
 	f:SetSize(WIN_W, 250)
 	f:SetFrameStrata("HIGH")
-	f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1 })
+	f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = ns.EdgeSize() })
 	f:SetBackdropColor(0.04, 0.04, 0.06, 0.95)
 	f:SetBackdropBorderColor(0.5, 1, 0.5, 1)
 	local pos = type(ns.db) == "table" and ns.db.pickupWindowPos

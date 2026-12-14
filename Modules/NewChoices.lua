@@ -744,7 +744,7 @@ local function CardFrame(i)
 	c:SetBackdrop({
 		bgFile = "Interface\\Buttons\\WHITE8X8",
 		edgeFile = "Interface\\Buttons\\WHITE8X8",
-		edgeSize = 1,
+		edgeSize = ns.EdgeSize(),
 	})
 	c:SetBackdropColor(0, 0, 0, 0.35)
 	c:SetBackdropBorderColor(0.6, 0.5, 0.2, 0.6)

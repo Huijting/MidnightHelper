@@ -161,7 +161,7 @@ local function Build()
 	f:SetSize(W, 40)
 	f:SetFrameStrata("MEDIUM")
 	f:SetClampedToScreen(true)
-	f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1 })
+	f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = ns.EdgeSize() })
 	f:SetBackdropColor(0.04, 0.04, 0.06, 0.85)
 	f:SetBackdropBorderColor(0.6, 0.5, 0.2, 0.9)
 	local pos = type(ns.db) == "table" and ns.db.foreverThreatPos

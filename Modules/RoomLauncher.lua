@@ -480,7 +480,7 @@ end
 local function MakeCard(parent)
 	local LOOK = Palette()
 	local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
-	b:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1 })
+	b:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = ns.EdgeSize() })
 	b:SetBackdropColor(unpack(LOOK.cardBg))
 	b:SetBackdropBorderColor(unpack(LOOK.cardEdge))
 

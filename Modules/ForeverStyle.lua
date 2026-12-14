@@ -207,10 +207,15 @@ function S.HoverOver(parent, region, title, body)
 	return S.Tip(h, title, body)
 end
 
+--- 14 Dec 2026: thin edges at least one pixel (Core.lua ns.EdgeSize; "Bags almost full" missed its left edge).
+function S.EdgeSize(f)
+	return ns.EdgeSize(f)
+end
+
 function S.Card(parent)
 	local t = S.T()
 	local f = CreateFrame("Frame", nil, parent, "BackdropTemplate")
-	f:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
+	f:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = S.EdgeSize(f) })
 	f:SetBackdropColor(t.card[1], t.card[2], t.card[3], t.card[4])
 	f:SetBackdropBorderColor(t.edge[1], t.edge[2], t.edge[3], t.edge[4])
 	return f
@@ -231,7 +236,7 @@ end
 function S.Chip(parent, text, color, w)
 	local c = CreateFrame("Frame", nil, parent, "BackdropTemplate")
 	c:SetSize(w or 64, 18)
-	c:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
+	c:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = S.EdgeSize(c) })
 	c:SetBackdropColor(0, 0, 0, 0.3)
 	c.t = S.Text(c, "head2", 11)
 	c.t:SetPoint("CENTER")
@@ -251,7 +256,7 @@ end
 function S.Button(parent, w)
 	local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
 	b:SetSize(w or 120, 24)
-	b:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
+	b:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = S.EdgeSize(b) })
 	local r, g, bl = S.Accent()
 	b:SetBackdropColor(r * 0.25, g * 0.25, bl * 0.25, 0.95)
 	b:SetBackdropBorderColor(r, g, bl, 0.9)
@@ -510,10 +515,11 @@ local function SkinButton(b)
 		e:SetColorTexture(r, g, bl, 0.9)
 		e:SetPoint(pts[1])
 		e:SetPoint(pts[2])
+		local px = S.EdgeSize(b) -- 14 Dec 2026: at least one pixel, see S.EdgeSize
 		if pts[3] then
-			e:SetHeight(1)
+			e:SetHeight(px)
 		else
-			e:SetWidth(1)
+			e:SetWidth(px)
 		end
 		edge[i] = e
 	end
@@ -565,15 +571,24 @@ function S.SkinWindow(f, title)
 		return
 	end
 	local t = S.T()
+	-- 14 Dec 2026: the gold edge is at least one pixel (S.EdgeSize), measured again on every skin pass (the UI scale can
+	-- change between two showings); the gradient sits inside it.
+	local px = S.EdgeSize(f)
+	if f.SetBackdrop and f._mhEdgePx ~= px then
+		f:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = px })
+		f:SetBackdropColor(t.bgBottom[1], t.bgBottom[2], t.bgBottom[3], 1)
+		f:SetBackdropBorderColor(t.gold[1], t.gold[2], t.gold[3], 1)
+		f._mhEdgePx = px
+	end
+	if f._mhSkinBg then
+		f._mhSkinBg:ClearAllPoints()
+		f._mhSkinBg:SetPoint("TOPLEFT", px, -px)
+		f._mhSkinBg:SetPoint("BOTTOMRIGHT", -px, px)
+	end
 	if not f._mhSkinBg then
-		if f.SetBackdrop then
-			f:SetBackdrop({ bgFile = WHITE, edgeFile = WHITE, edgeSize = 1 })
-			f:SetBackdropColor(t.bgBottom[1], t.bgBottom[2], t.bgBottom[3], 1)
-			f:SetBackdropBorderColor(t.gold[1], t.gold[2], t.gold[3], 1)
-		end
 		local bg = f:CreateTexture(nil, "BACKGROUND", nil, 1)
-		bg:SetPoint("TOPLEFT", 1, -1)
-		bg:SetPoint("BOTTOMRIGHT", -1, 1)
+		bg:SetPoint("TOPLEFT", px, -px)
+		bg:SetPoint("BOTTOMRIGHT", -px, px)
 		bg:SetTexture(WHITE)
 		if bg.SetGradient and CreateColor then
 			bg:SetGradient("VERTICAL", CreateColor(unpack(t.bgBottom)), CreateColor(unpack(t.bgTop)))

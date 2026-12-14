@@ -231,7 +231,7 @@ local function Build()
 	if ns.AttachSwitchOff then ns.AttachSwitchOff(f, { quiet = "FREST_SW" }) end -- right-click: switch this off
 	f:SetSize(360, 140)
 	f:SetFrameStrata("DIALOG")
-	f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1 })
+	f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = ns.EdgeSize() })
 	f:SetPoint("TOP", UIParent, "TOP", 0, -160)
 	f:EnableMouse(true)
 	f:SetMovable(true)

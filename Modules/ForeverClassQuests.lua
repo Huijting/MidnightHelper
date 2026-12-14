@@ -4834,7 +4834,7 @@ local function CQWBuild()
 	if ns.AttachSwitchOff then ns.AttachSwitchOff(f, { quiet = "FCQWIN_SW" }) end -- right-click: switch this off
 	f:SetSize(CQW_W, 130)
 	f:SetFrameStrata("MEDIUM")
-	f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1 })
+	f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = ns.EdgeSize() })
 	local pos = type(ns.db) == "table" and ns.db.foreverCQWindowPos
 	if type(pos) == "table" and pos[1] then
 		f:SetPoint(pos[1], UIParent, pos[2] or pos[1], pos[3] or 0, pos[4] or 0)
