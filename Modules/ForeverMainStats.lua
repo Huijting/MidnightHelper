@@ -48,7 +48,10 @@ function ns.ForeverLaterKnown(later)
 end
 
 ns.FOREVER_MAIN_STATS = {
-	WARRIOR = { main = { "STRENGTH", "AGILITY" }, stamTie = true, lead = "dps" },
+	-- 14 Dec 2026 (Sparring 14-12 (2), keuze a; AP_GEWICHT_STR_{A,B}_2026-12-14.md): green "+Attack Power" counts 0.45 per
+	-- point (1 Strength = 2 AP, ChrClasses GEMETEN; 20+ sims/guides 0.41-0.5, AFGELEID 0.45 so Strength wins a tie). One
+	-- row for all three trees: Protection uses this row too (TANK.WARRIOR below is text only, GEMETEN in the code).
+	WARRIOR = { main = { "STRENGTH", "AGILITY" }, stamTie = true, lead = "dps", minor = { ATTACK_POWER = 0.45 } },
 	-- 6 Dec 2026 (Rob via Sparring 06-12: "alles ja"): the same `minor` rule as the Shaman (Agility gives a Paladin crit
 	-- and armor, no attack power, like the Shaman); the Shaman's weights, not researched for the Paladin on their own.
 	-- stamTie off since Stamina is in `minor` (controleronde A F5: the tie sentence undersold what the tooltip does).
@@ -56,13 +59,22 @@ ns.FOREVER_MAIN_STATS = {
 		-- 12 Dec 2026 (Rob via Sparring 12-12: "Wissel op 35 (Aanbevolen)"; Paladin controleronde A3 + B3): Strength first,
 		-- from Champion of the Light (35, GEMETEN) Strength and Intellect the same. Same as the Ret row below.
 		later = { talent = "Champion of the Light", talentId = 1311084, main = { "STRENGTH", "INTELLECT", equal = true } },
-		minor = { AGILITY = 0.2, STAMINA = 0.3, ARMOR = 0.02 } },
+		minor = { AGILITY = 0.2, STAMINA = 0.3, ARMOR = 0.02, ATTACK_POWER = 0.45 } }, -- AP 14 Dec 2026, as WARRIOR
 	-- 25 Nov 2026: text lead = the RANGED weapon's damage per second (Sparring's research; the second check kept Agility,
 	-- Spirit and the Careful Aim flip as they are).
 	-- 6 Dec 2026 (Rob via Sparring 06-12: "alles ja"): stamTie on, like Survival (was false: Stamina never counted).
+	-- 14 Dec 2026 (Sparring 14-12 (2), keuze a; AP_GEWICHT_AGI_{A,B}_2026-12-14.md, B followed where they differ):
+	-- green "+Attack Power" also gives ranged attack power in Forever (the item-AP enchant spells, e.g. 9136, carry aura 99
+	-- AND aura 124 with the same value: GEMETEN in DB2; 99 = melee, 124 = ranged AFGELEID; a player's test on the
+	-- Blizzard forum 17 Nov + three guides say the same, not measured by us). Six sims of 13 Dec: ranged AP 0.31-0.36
+	-- of Agility -> 0.35 for both lines.
 	HUNTER = { main = { "AGILITY", "SPIRIT" }, stamTie = true, lead = "rdps",
-		later = { talent = "Careful Aim", talentId = 1223984, main = { "AGILITY", "INTELLECT" } } },
-	ROGUE = { main = { "AGILITY", "STRENGTH" }, stamTie = true, lead = "mhdps" }, -- 25 Nov 2026: main-hand weapon DPS first
+		later = { talent = "Careful Aim", talentId = 1223984, main = { "AGILITY", "INTELLECT" } },
+		minor = { ATTACK_POWER = 0.35, RANGED_ATTACK_POWER = 0.35 } },
+	-- 14 Dec 2026: 1 Agility = 1 Strength = 1 attack power for a Rogue (ChrClasses, GEMETEN) -> AP = Strength = 0.5
+	-- (A + B agree; Timesaver 1/1.9). Ranged AP: 0.
+	ROGUE = { main = { "AGILITY", "STRENGTH" }, stamTie = true, lead = "mhdps", -- 25 Nov 2026: main-hand weapon DPS first
+		minor = { ATTACK_POWER = 0.5 } },
 	PRIEST = { main = { "INTELLECT", "SPIRIT" }, stamTie = true, lead = "spell", spellW = 1, schools = { "SHADOW", "HOLY" } },
 	-- Enhancement: Strength first, ALWAYS (Rob, 11 Nov 2026: "Ja, repareer"). The flip to Intellect FIRST at Mental
 	-- Dexterity is gone (12 Dec 2026: Intellect only counts as the second stat from Mental Dexterity, see the row): Blizzard's blue post of 6 Nov ("Strength is always their strongest stat ... collect Strength and Attack
@@ -77,7 +89,7 @@ ns.FOREVER_MAIN_STATS = {
 	-- until Mental Dexterity is known, then Strength > Intellect as before. Strength stays first (Rob, 11 Nov).
 	SHAMAN = { main = { "STRENGTH" }, stamTie = false, lead = "dps",
 		later = { talent = "Mental Dexterity", talentId = 415140, main = { "STRENGTH", "INTELLECT" } },
-		minor = { AGILITY = 0.2, STAMINA = 0.3, ARMOR = 0.02 } },
+		minor = { AGILITY = 0.2, STAMINA = 0.3, ARMOR = 0.02, ATTACK_POWER = 0.45 } }, -- AP 14 Dec 2026, as WARRIOR
 	-- 12 Dec 2026 (Mage controleronde A3 T1 + B3 T2): `equal` like every BY_TREE.MAGE row below (was Int 1 / Spi 0.5
 	-- before you chose a direction, a mismatch).
 	MAGE = { main = { "INTELLECT", "SPIRIT" }, stamTie = true, equal = true, lead = "spell", spellW = 1 },
@@ -87,7 +99,8 @@ ns.FOREVER_MAIN_STATS = {
 	-- 25 Nov 2026 (Fable check): was Agility, then Strength - wrong below 20: a Druid gets 2 attack power per Strength
 	-- and 0 per Agility (ChrClasses, GEMETEN); Agility gives attack power only in Cat Form (768, level 20). Now the same
 	-- as the Feral row: Strength and Agility count the same (`equal`: both weigh 1 in the tooltip math, was 1 / 0.5).
-	DRUID = { main = { "STRENGTH", "AGILITY" }, stamTie = true, equal = true, lead = "dps" },
+	-- 14 Dec 2026: attack power 0.4 as the cat row (BY_TREE.DRUID[2], see there).
+	DRUID = { main = { "STRENGTH", "AGILITY" }, stamTie = true, equal = true, lead = "dps", minor = { ATTACK_POWER = 0.4 } },
 }
 -- `lead` (25 Nov 2026, Rob via Sparring: "begin maar met de Druid" → "Ja"): what comes BEFORE the stats in the "Do this
 -- now" sentence, for text only (the tooltip math reads `main`). dps = weapon damage per second (in a form your attacks
@@ -122,7 +135,10 @@ local BY_TREE = {
 	HUNTER = {
 		-- lead "survival" = ranged weapon DPS below 30, melee weapon DPS from 30 (Strider Kick 1317257 at 30, GEMETEN by
 		-- Sparring; Fable check 25 Nov)
-		[3] = { role = "melee", main = { "AGILITY", "STRENGTH" }, stamTie = true, lead = "survival" },
+		-- 14 Dec 2026 (AP_GEWICHT_AGI_B): melee sims (MythicSim 29 Nov, swingtimer 13 Dec, distillnote 6 Nov) put attack
+		-- power at 0.37-0.46 of Agility and ranged attack power at ~0.04 -> 0.4 and 0.05. (A counted Survival as ranged.)
+		[3] = { role = "melee", main = { "AGILITY", "STRENGTH" }, stamTie = true, lead = "survival",
+			minor = { ATTACK_POWER = 0.4, RANGED_ATTACK_POWER = 0.05 } },
 	},
 	PALADIN = {
 		[1] = { role = "heal", main = { "INTELLECT", "SPIRIT" }, stamTie = true, lead = "heal", spellW = 1 },
@@ -143,7 +159,7 @@ local BY_TREE = {
 		-- no spell damage before Champion of the Light (35, GEMETEN, A3 + B3). Now Strength first, equal from 35.
 		[3] = { role = "melee", main = { "STRENGTH", "INTELLECT" }, stamTie = false, lead = "dpsspell",
 			later = { talent = "Champion of the Light", talentId = 1311084, main = { "STRENGTH", "INTELLECT", equal = true } },
-			spellW = 0.5, schools = { "HOLY" }, minor = { AGILITY = 0.2, STAMINA = 0.3, ARMOR = 0.02 } }, -- 6 Dec: as the Shaman
+			spellW = 0.5, schools = { "HOLY" }, minor = { AGILITY = 0.2, STAMINA = 0.3, ARMOR = 0.02, ATTACK_POWER = 0.45 } }, -- 6 Dec: as the Shaman; AP 14 Dec
 	},
 	PRIEST = {
 		-- Healing: Icy Veins Spi > Int, others Int > Spi → equal.
@@ -159,7 +175,7 @@ local BY_TREE = {
 			schools = { "NATURE", "FIRE" } },
 		[2] = { role = "melee", main = { "STRENGTH" }, stamTie = false, lead = "dps", -- Blizzard: Strength
 			later = { talent = "Mental Dexterity", talentId = 415140, main = { "STRENGTH", "INTELLECT" } }, -- 12 Dec 2026: as the class row
-			minor = { AGILITY = 0.2, STAMINA = 0.3, ARMOR = 0.02 } }, -- 6 Dec 2026: as the class row above
+			minor = { AGILITY = 0.2, STAMINA = 0.3, ARMOR = 0.02, ATTACK_POWER = 0.45 } }, -- 6 Dec 2026: as the class row above; AP 14 Dec
 		-- Resto, 25 Nov 2026 (Sparring's research: 6 guides): Intellect above Spirit; was `equal`.
 		[3] = { role = "heal", main = { "INTELLECT", "SPIRIT" }, stamTie = true, lead = "heal", spellW = 1 },
 	},
@@ -188,7 +204,10 @@ local BY_TREE = {
 		[1] = { role = "caster", main = { "INTELLECT", "SPIRIT" }, stamTie = true, lead = "spell", spellW = 1,
 			schools = { "NATURE", "ARCANE" } },
 		-- Cat: Icy Veins Agi, Mobalytics/ForeverDB Str ≥ Agi → equal.
-		[2] = { role = "melee", main = { "AGILITY", "STRENGTH" }, stamTie = true, equal = true, lead = "dps" },
+		-- 14 Dec 2026 (AP_GEWICHT_AGI_B): attack power 0.4 (seven of eight sources 0.35-0.45; with Heart of the Wild and
+		-- Kings 1 Strength is ~2.4 AP, conquestcapped 25 Nov). A said 0.5 from the bare 2 AP per Strength.
+		[2] = { role = "melee", main = { "AGILITY", "STRENGTH" }, stamTie = true, equal = true, lead = "dps",
+			minor = { ATTACK_POWER = 0.4 } },
 		[3] = { role = "heal", main = { "INTELLECT", "SPIRIT" }, stamTie = true, lead = "heal", spellW = 1 },
 	},
 }

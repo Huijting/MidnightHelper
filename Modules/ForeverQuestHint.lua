@@ -31,11 +31,15 @@ local STAT_KEY = {
 	SPIRIT = "ITEM_MOD_SPIRIT_SHORT", STAMINA = "ITEM_MOD_STAMINA_SHORT",
 	-- 14 Dec 2026 (Sparring 14-12, bear check): 285 Forever items carry attack power as an item stat (ItemSparse stat 38,
 	-- GEMETEN, docs/forever/BEER_ATTACK_POWER_A_2026-12-14.md); the key exists in Forever GlobalStrings (GEMETEN), that
-	-- GetItemStats fills it is AFGELEID. Read for every class; it only COUNTS where a row's `minor` weighs it (the bear).
+	-- GetItemStats fills it is AFGELEID. Read for every class; it only COUNTS where a row's `minor` weighs it (since 14 Dec 2026 every physical
+	-- role: ForeverMainStats.lua).
 	ATTACK_POWER = "ITEM_MOD_ATTACK_POWER_SHORT",
+	-- 14 Dec 2026 (AP_GEWICHT_AGI_B_2026-12-14.md): ranged attack power (ItemSparse stat 39, 20 items, GEMETEN); the key
+	-- is in Forever GlobalStrings (id 19874, GEMETEN by B); that GetItemStats fills it for stat 39 is AFGELEID.
+	RANGED_ATTACK_POWER = "ITEM_MOD_RANGED_ATTACK_POWER_SHORT",
 }
 local STAT_NAME = { STRENGTH = "Strength", AGILITY = "Agility", INTELLECT = "Intellect", SPIRIT = "Spirit",
-	STAMINA = "Stamina", ATTACK_POWER = "Attack Power" }
+	STAMINA = "Stamina", ATTACK_POWER = "Attack Power", RANGED_ATTACK_POWER = "Ranged Attack Power" }
 
 -- equipLoc → the inventory slot(s) it would replace (two for rings, trinkets and one-hand weapons).
 local SLOTS = {
@@ -554,7 +558,7 @@ local function Explain(row, main, stamTie, token)
 	if stamTie then
 		shown[#shown + 1] = "STAMINA"
 	end
-	for _, k in ipairs({ "STRENGTH", "AGILITY", "INTELLECT", "SPIRIT", "STAMINA", "ATTACK_POWER" }) do -- 6 Dec 2026: minor stats too (Armor below)
+	for _, k in ipairs({ "STRENGTH", "AGILITY", "INTELLECT", "SPIRIT", "STAMINA", "ATTACK_POWER", "RANGED_ATTACK_POWER" }) do -- 6 Dec 2026: minor stats too (Armor below)
 		if curMinor[k] then
 			shown[#shown + 1] = k
 		end

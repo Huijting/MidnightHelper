@@ -1872,6 +1872,10 @@ lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met d
 ### Forever: beer — groene "+Attack Power" op items telt mee — ✅ JA, GEBOUWD 14 dec (8e1c0d6), wacht op test
 - Bron: Sparring 14-12 (vaste ja op bevestigde fouten), na een idee uit de changelog van Forever Coop. Spel: F. Voor
   wie: Feral die de beer koos. Andere fysieke rollen: AP-gewicht wordt gemeten (Sparring 14-12 (2): keuze a).
+- ✅ 14 dec (Bouwchat 14-12 (6)): ook GEBOUWD voor de andere fysieke rollen na ronde A + B (`docs/forever/AP_GEWICHT_*`):
+  Warrior (ook Prot), Ret, Enhancement 0,45; Rogue 0,5; kat (en Druid zonder richting) 0,4; Hunter BM/MM AP en ranged
+  AP 0,35; Survival AP 0,4, ranged AP 0,05. Nieuw: stat "Ranged Attack Power" wordt gelezen. TESTLIJST "14 dec (Attack
+  Power telt mee)".
 
 ### Forever: upgrade-venster als er gear in je tas valt (Aantrekken / Deze niet), met keuze venster / melding / uit — ✅ JA, GEBOUWD 10 dec, wacht op test
 - Bron: Rob 10 dec (via Sparring 10-12), over het wear-icoon in Doe dit nu, letterlijk: *"Ik vind dit erg klein en bijna

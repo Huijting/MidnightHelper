@@ -35,6 +35,17 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (Attack Power telt mee) — FOREVER (`/reload` is genoeg)
+
+Groene "+X Attack Power" op een item telt nu mee voor elke fysieke rol (Warrior, Ret, Enhancement, Rogue, Hunter, kat).
+- [ ] Beweeg met de muis over een item met "+Attack Power" (bv. Tracker's Signet of Ferocity, +24 AP) met een Warrior,
+      Rogue of Hunter. De groene regel in de tooltip noemt "Attack Power" bij de stats (een getal erbij). Eerst zei hij
+      niets over AP.
+- [ ] Hunter: een item met "+Ranged Attack Power" noemt nu "Ranged Attack Power". Dat MH die regel kan lezen is NIET
+      gemeten: ziet hij hem niet, stuur dan `/dump C_Item.GetItemStats(<shift-klik het item>)`.
+- [ ] Een gewone "+Attack Power" geeft een Hunter ook ranged AP (DB2 + forum, niet door ons gemeten). Check op het
+      karakterblad: trek het item aan, gaat "Ranged Attack Power" omhoog?
+
 ## 14 dec (dood in een dungeon) — FOREVER (`/reload` is genoeg)
 
 Idee 3: stierf je in een dungeon of raid, dan wijst het venster na je dood de weg naar de ingang.

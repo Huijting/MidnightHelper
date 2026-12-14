@@ -21,15 +21,16 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    Klaar in (5): addon-wachter (buiten de repo, `C:\Users\RobHu\Tools\addon_watch\`, Taakplanner dagelijks 07:15),
    beer-AP (8e1c0d6), portie 4 Hunter (d7560cb), idee 5 deelknop (zie hieronder). Gepusht t/m d7560cb; idee 5 in de
    commit die dit blok bevat. Geen release.
-   1. **AP-gewicht per fysieke rol** (Sparring-keuze a, zijn keuze, geen letterlijke Rob-ja; vaste ja op bevestigde
-      fouten): ✅ ronde A AF voor beide, verslagen `docs/forever/AP_GEWICHT_{STR,AGI}_A_2026-12-14.md`. Voorstellen A
-      (AFGELEID uit sims; AP per stat GEMETEN in DB2 ChrClasses 1.60.1.71346): Arms/Fury, Ret, Enh AP 0,45; Prot 0,27
-      (één zwakke bron); Rogue AP 0,5; kat AP 0,5; Hunter BM/MM/SV RANGED_ATTACK_POWER 0,4 en gewone AP = geen bron
-      (terugval b). Rogue/Hunter/kat-getallen komen uit één bron (Timesaver). Open: telt "+AP" ook voor afstand bij
-      een Hunter (NIET GEMETEN; test: ranged AP op het karakterblad vóór/na Tracker's Signet of Ferocity 275972).
-      RANGED_ATTACK_POWER lezen = nieuwe STAT_KEY (ITEM_MOD_RANGED_ATTACK_POWER_SHORT, GEMETEN in GlobalStrings). Dan ronde B (`mh-research`, Opus), dan bouwen: `minor.ATTACK_POWER` (en
-      evt. ranged AP voor Hunter) in de rijen van `ForeverMainStats.lua`; `STAT_KEY.ATTACK_POWER` leest hij al
-      (ForeverQuestHint.lua). Rol zonder bron = terugval (b): bij AP op een item GEEN oordeel (zoals `spellUnknown`).
+   1. ✅ **AP-gewicht per fysieke rol GEBOUWD (Bouwchat 14-12 (6))** (Sparring-keuze a; vaste ja op bevestigde fouten).
+      Ronde A + B, verslagen `docs/forever/AP_GEWICHT_{STR,AGI}_{A,B}_2026-12-14.md`; waar ze verschillen volgt de bouw B.
+      `minor` in `ForeverMainStats.lua`: WARRIOR (ook Prot: `TANK.WARRIOR` is alleen tekst, GEMETEN — alleen
+      ForeverDoNow leest ForeverTankStatDef) / PALADIN + Ret / SHAMAN + Enh AP 0,45; ROGUE 0,5; DRUID klasse + kat 0,4;
+      HUNTER AP 0,35 + RANGED_ATTACK_POWER 0,35; Survival AP 0,4 + ranged 0,05. Gewone AP geeft in Forever ook ranged AP
+      (B: enchant-spells 9136/15807 aura 99 én 124, GEMETEN in DB2; betekenis AFGELEID; forumtest 17 nov). Nieuwe
+      STAT_KEY RANGED_ATTACK_POWER (GlobalStrings 19874 GEMETEN; GetItemStats vult hem = NIET GEMETEN). TESTLIJST
+      "14 dec (Attack Power telt mee)".
+      ⚠️ Open (B STR punt 5, naar Sparring): Ret/Enh `AGILITY = 0.2` staat nu onder AP 0,45; alle bronnen zetten Agility
+      boven AP. Bestaande waarde (6 dec, Robs "alles ja"), niet aangeraakt.
    2. ✅ **Idee 3 GEBOUWD (Bouwchat 14-12 (6))** — dood in een dungeon/raid: pijl naar de ingang. `ForeverTravel.lua`:
       PLAYER_DEAD onthoudt GetInstanceInfo's instance-id (`ns.db.foreverDiedIn`, blijft over een /reload); als geest
       buiten en het lijk NIET leesbaar → ingang uit `ns.FOREVER_DUNGEONS` + `ns.FOREVER_RAIDS` (zelfde `map`;
