@@ -35,6 +35,16 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (talentvenster) — FOREVER (`/reload` is genoeg)
+
+Idee 2: in het talentvenster knippert een gouden rand om het talent dat "Do this now" noemt.
+- [ ] Heb je een vrij talentpunt? Open zelf je talentvenster (toets N). Om één talent zit een knipperende gouden rand.
+      Is dat hetzelfde talent als de regel "Talent point: put it in …" in Do this now?
+- [ ] Geen vrij punt? Open het talentvenster en typ `/mh talent glow test`. Dan staat de rand er 30 seconden, op het
+      volgende talent van je lijst.
+- [ ] Geen rand te zien? Typ `/mh talent glow` en stuur de regels uit de chat (vooral de regel "edge: …").
+- [ ] Sluit het venster: de rand is weg. Geen rode foutmelding (BugSack)?
+
 ## 14 dec (tank-alarm: eerst meten) — FOREVER (`/reload` is genoeg)
 
 Idee 1 (een monster loopt bij de tank weg). Eerst moeten we weten of het spel dit laat lezen. Er verschijnt niets.

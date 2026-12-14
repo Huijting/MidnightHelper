@@ -27,6 +27,12 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
       (Notion-kaartje "Ideeën uit andere Forever-addons"). Les uit (6): mh-research-helpers lopen op 60 stappen vast →
       zet in elke opdracht "~50 stappen, schrijf je verslag ruim op tijd"; A-helpers niet naar `docs/` sturen (hun regel
       verbiedt het, ze lezen het dan toch niet).
+   3. ✅ **Idee 2 GEBOUWD (Bouwchat 14-12 (7))** — gouden knipperrand om het volgende talent als de speler zelf het
+      talentvenster opent (`ForeverTalentNext.lua`, eigen frame op UIParent, alleen geankerd aan Blizzards knop, poll 0,4 s
+      alleen als PlayerSpellsFrame open is, niet in combat; zelfde schakelaar als de regel). PlayerSpellsFrame = GEMETEN
+      (10 nov); `.TalentsFrame:GetTalentButtonByNodeID` = AFGELEID (retail-UI), terugval EnumerateAllTalentButtons; NIET
+      GEMETEN in Forever. Diagnose `/mh talent glow` (+ `test`: 30 s zonder vrij punt), `/mh talent` noemt de rand ook.
+      Geen tekst = niets te vertalen. TESTLIJST "14 dec (talentvenster)". Volgende idee: 6.
 
 ⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (6)) — DE RIJ** (Sparring 14-12 (2); Bouwchat (5) wisselt om de context).
    Klaar in (5): addon-wachter (buiten de repo, `C:\Users\RobHu\Tools\addon_watch\`, Taakplanner dagelijks 07:15),

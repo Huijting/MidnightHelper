@@ -1877,6 +1877,15 @@ lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met d
   Diagnose `/mh ghost` (regels "died in" en "corpse position here"), test zonder dood `/mh ghost test rfc` (of dm, ony…).
   Zie TESTLIJST "14 dec (dood in een dungeon)".
 
+### Forever: talentvenster — gouden rand om het volgende talent — ✅ JA, GEBOUWD 14 dec, wacht op test
+- Bron: idee 2 van 9 uit andere Forever-addons (Forever Coop; alleen het idee, geen code). Rob via Sparring 14-12,
+  letterlijk op de lijst 1-9: *"Ehm, alle 9"*. Spel: F. Voor wie: iedereen met de talentregel in Do this now (zelfde
+  schakelaar in Quiet helpers, standaard aan).
+- Wat: opent de speler zelf het talentvenster, dan knippert een gouden rand om het talent dat Do this now noemt. MH
+  opent het venster nooit zelf (taint, 22 nov). Niet in combat.
+- Stand: GEBOUWD (Bouwchat 14-12 (7), `/reload`); diagnose `/mh talent glow`, test zonder vrij punt `/mh talent glow
+  test`. Of Forever's venster de knop per node laat vinden = NIET GEMETEN. Zie TESTLIJST "14 dec (talentvenster)".
+
 ### Forever: knop "Share with group" in het dungeonquest-venster — ✅ JA, GEBOUWD 14 dec, wacht op test
 - Bron: idee 5 van 9 uit andere Forever-addons (alleen het idee, geen code). Rob via Sparring 14-12, letterlijk op de
   lijst 1-9: *"Ehm, alle 9"*. Spel: F. Voor wie: iedereen in een groep (knop staat er alleen als deze dungeon quests in

@@ -728,7 +728,8 @@ local function Order()
 end
 
 --- The decision: { free, step, cur, max, name, order, band, src, why }.
-function ns.ForeverTalentNextState()
+--- ignoreFree (14 Dec 2026, "/mh talent glow test"): name the next step even without an unused point.
+function ns.ForeverTalentNextState(ignoreFree)
 	local st = {}
 	if not ns.IsForeverTalentNextOn() then
 		st.why = "switched off (Quiet helpers)"
@@ -750,11 +751,11 @@ function ns.ForeverTalentNextState()
 	st.config = cfg
 	local free, whyF, cur = FreePoints(cfg, tree)
 	st.free, st.currency = free, cur
-	if free == nil then
+	if free == nil and not ignoreFree then
 		st.why = "unused points not readable (" .. tostring(whyF) .. ") — silent on purpose"
 		return st
 	end
-	if free < 1 then
+	if (free or 0) < 1 and not ignoreFree then
 		st.why = "no unused talent point"
 		return st
 	end
@@ -850,8 +851,201 @@ end
 -- re-anchors every action bar, tainted, and the next re-anchor in a fight is blocked (Rob's error of 22 Nov 2026,
 -- "MultiBarBottomRight:SetPointBase()"; docs/forever/TALENTKNOP_TAINT_2026-11-22.md). Rob: "knop weg".
 
---- /mh talent: what MH reads, which order, and why this talent (or why nothing).
-function ns.ForeverTalentSlash()
+--[[ 14 Dec 2026, idea 2 of the 9 Forever ideas (Rob via Sparring 14-12: "Ehm, alle 9"; idea only, nothing copied):
+	when the PLAYER opens the talent window, a pulsing gold edge sits on the talent the Do this now line names.
+	- Never opens or touches the window (see the taint note above): our own frame, parented to UIParent, only ANCHORED to
+	  Blizzard's talent button, and only out of combat. A slow poll (0.4 s, only while the window is shown) instead of
+	  hooks on PlayerSpellsFrame.
+	- That Forever's window is PlayerSpellsFrame = GEMETEN (Rob's SV, docs/forever/FOREVER_MACROS_SPECS_2026-11-10.md).
+	  That it has .TalentsFrame with GetTalentButtonByNodeID = AFGELEID (Blizzard's retail talent UI), NOT measured in
+	  Forever: every call is type-checked, and /mh talent glow prints which path found the button (or why none).
+	- Same switch as the line (Quiet helpers). No text, so nothing to translate.
+	- Test without a free point: open the talent window, /mh talent glow test (30 s, through the same drawing code). ]]
+local GLOW_POLL = 0.4
+local glow, glowPoller
+local glowWhy, glowPath = "not run yet", nil
+local glowTestUntil = 0
+
+local function GlowFrame()
+	if glow then
+		return glow
+	end
+	glow = CreateFrame("Frame", nil, UIParent)
+	glow:Hide()
+	glow.lines = {}
+	for i, pts in ipairs({ { "TOPLEFT", "TOPRIGHT" }, { "BOTTOMLEFT", "BOTTOMRIGHT" }, { "TOPLEFT", "BOTTOMLEFT" },
+		{ "TOPRIGHT", "BOTTOMRIGHT" } }) do
+		local t = glow:CreateTexture(nil, "OVERLAY")
+		t:SetColorTexture(1, 0.82, 0, 1)
+		t:SetPoint(pts[1], glow, pts[1])
+		t:SetPoint(pts[2], glow, pts[2])
+		if i <= 2 then
+			t:SetHeight(3)
+		else
+			t:SetWidth(3)
+		end
+		glow.lines[i] = t
+	end
+	local ag = glow:CreateAnimationGroup()
+	ag:SetLooping("BOUNCE")
+	local a = ag:CreateAnimation("Alpha")
+	a:SetFromAlpha(1)
+	a:SetToAlpha(0.35)
+	a:SetDuration(0.7)
+	glow.pulse = ag
+	return glow
+end
+
+--- The talent button for a node in the open talent window, or nil + why. Read-only calls on Blizzard's frames.
+local function TalentButton(node)
+	local f = _G.PlayerSpellsFrame
+	if not f then
+		return nil, "no PlayerSpellsFrame"
+	end
+	if not (f.IsShown and f:IsShown()) then
+		return nil, "talent window closed"
+	end
+	local tf = f.TalentsFrame
+	if type(tf) ~= "table" then
+		return nil, "no PlayerSpellsFrame.TalentsFrame"
+	end
+	if not (tf.IsVisible and tf:IsVisible()) then
+		return nil, "talent window open, but not on the talents tab"
+	end
+	if type(tf.GetTalentButtonByNodeID) == "function" then
+		local ok, b = pcall(tf.GetTalentButtonByNodeID, tf, node)
+		if ok and type(b) == "table" and b.IsVisible then
+			return b, nil, "GetTalentButtonByNodeID"
+		end
+	end
+	if type(tf.EnumerateAllTalentButtons) == "function" then
+		local ok, it = pcall(tf.EnumerateAllTalentButtons, tf)
+		if ok and type(it) == "function" then
+			for b in it do
+				local id
+				if type(b) == "table" and type(b.GetNodeID) == "function" then
+					local okN, n = pcall(b.GetNodeID, b)
+					id = okN and n or nil
+				end
+				if id == node then
+					return b, nil, "EnumerateAllTalentButtons"
+				end
+			end
+		end
+	end
+	return nil, ("no button found for node %d"):format(node)
+end
+
+local function HideGlow(why)
+	if glow and glow:IsShown() then
+		glow.pulse:Stop()
+		glow:Hide()
+	end
+	if why then
+		glowWhy, glowPath = why, nil
+	end
+end
+
+local function UpdateTalentGlow()
+	local test = GetTime and GetTime() < glowTestUntil
+	local f = _G.PlayerSpellsFrame
+	local shown = f and f.IsShown and f:IsShown()
+	local btn, why, path
+	if not shown then
+		why = "talent window closed"
+	elseif InCombatLockdown and InCombatLockdown() then
+		why = "in combat: hidden"
+	else
+		local ok, st = pcall(ns.ForeverTalentNextState, test)
+		if not (ok and type(st) == "table") then
+			why = "error: " .. tostring(st)
+		elseif not st.step then
+			why = "no talent to name (" .. tostring(st.why) .. ")"
+		else
+			btn, why, path = TalentButton(st.step.node)
+			if btn then
+				why = ("on %s (step %d, node %d)%s"):format(tostring(st.name), st.index or 0, st.step.node,
+					test and " - TEST" or "")
+			end
+		end
+	end
+	glowWhy, glowPath = why, path
+	if btn and btn:IsVisible() then
+		local g = GlowFrame()
+		g:ClearAllPoints()
+		g:SetPoint("TOPLEFT", btn, "TOPLEFT", -3, 3)
+		g:SetPoint("BOTTOMRIGHT", btn, "BOTTOMRIGHT", 3, -3)
+		g:SetFrameStrata(btn:GetFrameStrata())
+		g:SetFrameLevel(btn:GetFrameLevel() + 10)
+		if not g:IsShown() then
+			g:Show()
+			g.pulse:Play()
+		end
+	else
+		HideGlow()
+	end
+end
+
+local function StartGlowPoller()
+	if glowPoller then
+		return
+	end
+	glowPoller = CreateFrame("Frame")
+	local acc = 0
+	glowPoller:SetScript("OnUpdate", function(_, dt)
+		acc = acc + (dt or 0)
+		if acc < GLOW_POLL then
+			return
+		end
+		acc = 0
+		local f = _G.PlayerSpellsFrame
+		if f and f.IsShown and f:IsShown() then
+			local ok, err = pcall(UpdateTalentGlow)
+			if not ok then
+				HideGlow("error: " .. tostring(err))
+			end
+		elseif glow and glow:IsShown() then
+			HideGlow("talent window closed")
+		end
+	end)
+end
+
+do
+	local ev = CreateFrame("Frame")
+	ev:RegisterEvent("PLAYER_LOGIN")
+	ev:SetScript("OnEvent", function()
+		StartGlowPoller()
+	end)
+end
+
+--- /mh talent glow [test]
+local function GlowSlash(arg)
+	if arg == "glow test" then
+		glowTestUntil = (GetTime and GetTime() or 0) + 30
+		print(PREFIX .. "talent window edge: TEST for 30 s, also without an unused point. Open your talent window.")
+	end
+	local ok, err = pcall(UpdateTalentGlow)
+	if not ok then
+		HideGlow("error: " .. tostring(err))
+	end
+	local f = _G.PlayerSpellsFrame
+	local tf = f and type(f.TalentsFrame) == "table" and f.TalentsFrame or nil
+	print(PREFIX .. "talent window edge: " .. (ns.IsForeverTalentNextOn() and "on" or "off") .. " (Quiet helpers).")
+	print(("  PlayerSpellsFrame: %s, shown: %s, TalentsFrame: %s, GetTalentButtonByNodeID: %s"):format(
+		f and "yes" or "no", tostring(f and f.IsShown and f:IsShown() or false), tf and "yes" or "no",
+		(tf and type(tf.GetTalentButtonByNodeID) == "function") and "yes" or "no"))
+	print("  edge: " .. tostring(glowWhy) .. (glowPath and (" (found via " .. glowPath .. ")") or ""))
+	if type(ns.db) == "table" then
+		ns.db.foreverTalentGlowProbe = { why = glowWhy, path = glowPath, at = time and time() or nil }
+	end
+end
+
+--- /mh talent [glow | glow test]: what MH reads, which order, and why this talent (or why nothing).
+function ns.ForeverTalentSlash(arg)
+	if arg == "glow" or arg == "glow test" then
+		GlowSlash(arg)
+		return
+	end
 	local st = ns.ForeverTalentNextState()
 	print(PREFIX .. "next talent: " .. (ns.IsForeverTalentNextOn() and "on" or "off") .. " (Quiet helpers)"
 		.. "; heal dungeons from the start: " .. (ns.IsForeverHealEarlyOn() and "on" or "off") .. ".")
@@ -877,6 +1071,7 @@ function ns.ForeverTalentSlash()
 	print("  decision: " .. (st.step and ("put it in " .. tostring(st.name)) or "nothing to say") .. " — " .. tostring(st.why))
 	local line = ns.ForeverTalentNextLine()
 	print("  line in Do this now: " .. (line or "none"))
+	print("  gold edge in the talent window: " .. tostring(glowWhy) .. " (/mh talent glow for details)")
 	if type(ns.db) == "table" then
 		ns.db.foreverTalentProbe = { free = st.free, config = st.config, band = st.band, why = st.why,
 			index = st.index, at = time and time() or nil }

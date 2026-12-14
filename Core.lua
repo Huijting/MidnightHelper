@@ -4866,9 +4866,11 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 	end
 
 	-- 21 Nov 2026: the next talent point (Forever only, ForeverTalentNext.lua).
-	if msg:lower() == "talent" then
+	-- 14 Dec 2026: "/mh talent glow [test]" = the edge in the talent window (idea 2, ForeverTalentNext.lua).
+	local talentArg = msg:lower():match("^talent%s+(.+)$")
+	if msg:lower() == "talent" or talentArg then
 		if ns.ForeverTalentSlash then
-			ns.ForeverTalentSlash()
+			ns.ForeverTalentSlash(talentArg)
 		else
 			print("|cffffcc00Midnight Helper:|r /mh talent is for WoW Forever.")
 		end
