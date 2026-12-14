@@ -17,6 +17,17 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 14 dec (Bouwchat 14-12) — de stand
 
+⏭️⏭️⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (8)) — DE RIJ** (Bouwchat (7) wisselt om de context; alles gepusht t/m
+   de commit die dit blok bevat; geen release). Klaar in (7): idee 2 talentrand (ecba622), portie 6 Shaman (e37785b),
+   idee 6 run-log (7c6edb3); details punten 3-5 hieronder.
+   1. Wacht op Rob/Sparring (NIET bouwen zonder Robs ja): Agility Ret/Enh (3b) en de tankprobe-uitslag (3c).
+   2. Om en om: speltips-portie 7 Warlock 265, 266, 267 en de ideeën 8 (Library books + gratis tassen-quests), 7
+      (route-lijn boot/zeppelin), 9 (kaart per dungeon, groot). Werkwijze portie 6 werkte: 3× A tegelijk (`mh-research`,
+      Opus, "~50 stappen"), na elk A meteen B; en/nl zelf, rest één mh-writer per klus; check_drift --mark <keys>.
+      B-helpers lezen `docs/` NIET (hun regel): geef A's punten in de opdracht zelf mee.
+   3. Lint-valkuil (GEMETEN 14 dec): een `local s` na een eerdere `("%s ..."):format(` in hetzelfde bestand geeft lint
+      [6] vals HARD "calls s()". Gebruik een langere naam.
+
 ⏭️⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (7)) — DE RIJ** (Bouwchat (6) wisselt om de context; alles gepusht t/m de
    commit die dit blok bevat; geen release). Klaar in (6): AP-gewicht alle fysieke rollen (28b6306), idee 3 pijl naar
    ingang (bdf8fb0), idee 4 Tier 1-token (5d1bf65), portie 5 Priest (9ba7f53), idee 1 stille meting + Agility-onderzoek
