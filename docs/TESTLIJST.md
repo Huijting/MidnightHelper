@@ -39,7 +39,8 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 
 Rob: *"ik mis hier het linker lijntje"* (venster "Bags almost full"). Alle dunne randen van MH zijn nu minstens één
 echte pixel breed (41 plekken + 3 in UI.lua/Guide.lua).
-- [ ] Forever: vul je tassen tot "Bags almost full" opent. Zie je nu ook links het gouden lijntje?
+- [x] Forever: vul je tassen tot "Bags almost full" opent. Zie je nu ook links het gouden lijntje? (Rob via Sparring
+      14-12 (2), screenshot "Bags full": alle vier kanten, ook links; niet dikker.)
 - [ ] Kijk ook naar een paar andere MH-vensters (Doe dit nu, het Forever-overzicht, de bazengids): zijn alle vier de
       kanten er? Zijn de randen niet ineens dik geworden?
 

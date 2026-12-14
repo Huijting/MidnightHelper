@@ -31,6 +31,23 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    5. Forever 71427: DB2-vergelijking zodra wago hem heeft (regel ⚠️ hieronder).
    6. Grep-valkuil (GEMETEN vandaag): `glob` met `{Modules/…,Locales/…}` gaf vals leeg; zet de map in `path`.
 
+⏭️⏭️⏭️⏭️⏭️⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (11) of later) — DE RIJ** (Bouwchat (10) wisselt om de context;
+   alles gepusht t/m de commit die dit blok bevat; geen release). Klaar in (10): Agility Ret/Enh (f65b000), portie 9
+   Demon Hunter (56a85ed), randje links (a4ad1b6; Rob GETEST: "Bags full" vier kanten). Details: 💪 😈 🖼️ hieronder.
+   1. **Idee 9 (dungeonkaart): WACHT OP ROB via Sparring** — A + B klaar, `docs/forever/IDEE9_DUNGEONKAART_{A,B}_2026-12-14.md`.
+      GEMETEN (wago Forever 71346): geen JournalEncounter/Instance, geen dungeon-UiMap (type 4), geen UiMapAssignment
+      voor RFC 389 / DM 36, geen tabel met baasposities. Kaartplaatjes wel in ManifestInterfaceData (Ragefire1_1.blp
+      449736, TheDeadmines1_1.blp 449591; laden NIET GEMETEN). MH heeft al een genummerde bazenlijst; wijkt af van DB2
+      OrderIndex bij DM (Greenskin vóór Smite) en LORD. WMOAreaTable heeft DM-kamernamen; foreverRoomLog is nog leeg.
+      Advies B (naar Sparring gestuurd): volle kaart met stippen/pad NU NIET; WEL klein: vinkje per verslagen baas +
+      "volgende baas"-regel; MISSCHIEN plaatje als achtergrond als Robs plaatjestest lukt. Rob meet eerst (deel 8 van B).
+      NIET bouwen zonder Robs keuze.
+   2. Daarna portie 10 Evoker 1467, 1468, 1473 (+ 1473 S4 quiz-override: de laatste "2x genoemd"). Nog 9 kaarten
+      `stampOnly`.
+   3. Wacht op Rob: idee 1 tank-alarm (uitslag 1 binnen, zie 3c; groepsmeting nog nodig).
+   4. Werkwijze: 3× A tegelijk, na elk A meteen B met A's punten in de opdracht. ⚠️ Helpers delen `probe_job.txt` →
+      laat ze de gamedata-cache-CSV's direct lezen (`%LOCALAPPDATA%\MidnightHelper\gamedata_cache\db2\<build>\`).
+
 🖼️ **RANDJE LINKS (Bouwchat 14-12 (10))** — Rob via Sparring 14-12 (2): "Bags almost full" mist het gouden linker
    lijntje. Oorzaak AFGELEID (niet gemeten op Robs UI-schaal): een rand van 1 UI-eenheid is < 1 pixel bij UI-schaal < 1;
    elke kant rondt los af, één kant kan 0 worden. Fix voor de hele soort: `ns.EdgeSize(f)` in Core.lua (minstens 1
