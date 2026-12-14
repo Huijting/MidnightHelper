@@ -22,8 +22,12 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    beer-AP (8e1c0d6), portie 4 Hunter (d7560cb), idee 5 deelknop (zie hieronder). Gepusht t/m d7560cb; idee 5 in de
    commit die dit blok bevat. Geen release.
    1. **AP-gewicht per fysieke rol** (Sparring-keuze a, zijn keuze, geen letterlijke Rob-ja; vaste ja op bevestigde
-      fouten): ronde A liep bij de wissel, verslagen `docs/forever/AP_GEWICHT_{STR,AGI}_A_2026-12-14.md` (kijk of ze
-      er zijn; anders opnieuw, mh-research-a). Dan ronde B (`mh-research`, Opus), dan bouwen: `minor.ATTACK_POWER` (en
+      fouten): ✅ ronde A AF voor beide, verslagen `docs/forever/AP_GEWICHT_{STR,AGI}_A_2026-12-14.md`. Voorstellen A
+      (AFGELEID uit sims; AP per stat GEMETEN in DB2 ChrClasses 1.60.1.71346): Arms/Fury, Ret, Enh AP 0,45; Prot 0,27
+      (één zwakke bron); Rogue AP 0,5; kat AP 0,5; Hunter BM/MM/SV RANGED_ATTACK_POWER 0,4 en gewone AP = geen bron
+      (terugval b). Rogue/Hunter/kat-getallen komen uit één bron (Timesaver). Open: telt "+AP" ook voor afstand bij
+      een Hunter (NIET GEMETEN; test: ranged AP op het karakterblad vóór/na Tracker's Signet of Ferocity 275972).
+      RANGED_ATTACK_POWER lezen = nieuwe STAT_KEY (ITEM_MOD_RANGED_ATTACK_POWER_SHORT, GEMETEN in GlobalStrings). Dan ronde B (`mh-research`, Opus), dan bouwen: `minor.ATTACK_POWER` (en
       evt. ranged AP voor Hunter) in de rijen van `ForeverMainStats.lua`; `STAT_KEY.ATTACK_POWER` leest hij al
       (ForeverQuestHint.lua). Rol zonder bron = terugval (b): bij AP op een item GEEN oordeel (zoals `spellUnknown`).
    2. **Idee 3** — dood in een dungeon/raid: pijl naar de ingang. Sweep (GEMETEN): corpse-pijl `ForeverTravel.lua`
