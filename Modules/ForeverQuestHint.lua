@@ -500,6 +500,14 @@ local function WhoFor(token)
 	local cls = ClassName(token)
 	if ns.GetForeverDirection then
 		local ok, band, tree = pcall(ns.GetForeverDirection)
+		-- 14 Dec 2026 (Rob's /mh geartip feral: "as a cat" still said "bear (tank)"): while one shape is forced, name that
+		-- shape, not the chosen one.
+		if ok and token == "DRUID" and band == 2 and forcedAs and ns.ForeverSpecName then
+			local okN, feral = pcall(ns.ForeverSpecName, "DRUID", 2)
+			if okN and type(feral) == "string" and feral ~= "" then
+				tree = (forcedAs == "bear") and ns:L("FDIR_DRUID_BEAR_FMT"):format(feral) or feral
+			end
+		end
 		if ok and band and type(tree) == "string" and tree ~= "" then
 			-- 14 Dec 2026 (Rob's tooltip: "(Feral Combat: bear (tank)))"): a tree name with its own brackets (the Feral bear)
 			-- gets a comma instead, so the brackets do not nest.

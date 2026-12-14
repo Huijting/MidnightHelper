@@ -50,7 +50,8 @@ Nieuw: je kunt bij Feral kiezen voor beer (tank). Kat blijft standaard.
 - [ ] Muis over een item met veel **Stamina** of **Armor**: de groene regel zegt nu "beter" waar de kat "niet beter"
       zou zeggen. Daaronder een **lichtblauwe** regel: "As a cat (damage) this is not better." Die regel komt alleen
       als kat en beer het oneens zijn.
-- [ ] **Makkelijker (14 dec)**: muis over een stuk gear, typ dan `/mh geartip feral`. Chat zegt "as a cat: …" en "as a
+- [x] (14 dec: bevestigd met een screenshot van Rob via Sparring 14-12; daarna gerepareerd: "as a cat" noemt nu de kat,
+      niet "bear (tank)") **Makkelijker (14 dec)**: muis over een stuk gear, typ dan `/mh geartip feral`. Chat zegt "as a cat: …" en "as a
       bear: …". Staat er bij de één BETTER en bij de ander "not better", dan hoort de lichtblauwe regel in de tooltip.
       Voorbeeld (AFGELEID): draag je de Bounty Hunter's Ring (+3 Agility, +1 Stamina), dan is een ring met alleen
       Stamina (+4) beter voor de beer en niet voor de kat.
