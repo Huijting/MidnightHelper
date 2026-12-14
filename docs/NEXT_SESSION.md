@@ -17,6 +17,20 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 14 dec (Bouwchat 14-12) — de stand
 
+⏭️⏭️⏭️⏭️⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (10) of later) — DE RIJ** (Bouwchat (9) stopt: Rob herstart de pc;
+   alles gepusht t/m de commit die dit blok bevat; geen release). Klaar in (9): idee 7 route-lijn (90ecf6d), portie 8
+   Monk (35dc8c0); details in de blokken 🧘 en 🗺️ hieronder.
+   1. **Portie 9 Demon Hunter 577, 581, 1480: NIET begonnen** (geen helpers gestart, geen verslagen). Begin met 3× ronde A.
+   2. Daarna idee 9 (kaart per dungeon/raid met bazen + pad, groot); daarna portie 10 Evoker (+ 1473 S4 quiz-override:
+      de laatste "2x genoemd").
+   3. Wacht op Rob/Sparring (NIET bouwen zonder Robs ja): Agility Ret/Enh (3b) en de tankprobe-uitslag (3c).
+   4. Werkwijze die werkte (portie 7 + 8): 3× A tegelijk (`mh-research`, "~50 stappen", schrijf ruim op tijd), na elk A
+      meteen B met A's punten IN de opdracht (B leest docs/ niet); quiz-regel meegeven (LAATSTE {SPELL}, 2x = fout, naam
+      als los woord = gat). en/nl zelf, rest één mh-writer, check_drift, --mark. NIEUW: quizAnswer mag een lijst zijn
+      (keuzeknoop met verschillende namen), zie PlayCards.lua `GetPlayCardQuiz`.
+   5. Forever 71427: DB2-vergelijking zodra wago hem heeft (regel ⚠️ hieronder).
+   6. Grep-valkuil (GEMETEN vandaag): `glob` met `{Modules/…,Locales/…}` gaf vals leeg; zet de map in `path`.
+
 ⚠️ **Forever 71427 lokaal sinds 14 dec avond** (GEMETEN, `E:\World of Warcraft\.build.info`: wowf 1.60.1.71427; laatste
    bekende 71346). DB2-vergelijking 71346→71427 (WATCHER_FOREVER.md) zodra wago hem heeft — om 14 dec avond nog niet
    (GEMETEN, `gamedata builds`). Hotfix-nieuws sinds 9 dec: `docs/forever/BUILD_71427_2026-12-14.md`.
