@@ -234,26 +234,34 @@ local CARDS = {
 	},
 	[253] = { -- Beast Mastery Hunter
 		steps = 4, aoe = true, hero = 2,
-		source = "Icy Veins 12 Oct · Method 13 Oct · Wowhead 13 Oct 2026",
+		source = "Icy Veins 30 Nov · Method 3 Dec · Wowhead 13 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
 		-- Why lines 11 Oct 2026, docs/WHY_HUNTER_2026-10-11.md.
-		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
+		-- 14 Dec 2026: 12.1.7 recheck (A+B, docs/speltips_1217/): S1 "about every 30 seconds" holds (The Beast Within
+		-- 231548, -60 s, 50/50 M+ players). WAOE Wild Thrash hits around the PET (10 yd). W1 extra Barbed Shot only with
+		-- Scent of Blood 193532. HERO2: don't cap Kill Command charges (Method). W4 Killer Cobra kept (true, rarely taken).
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { [1] = 19574, [4] = 193455, AOE = 1264359 },
 	},
 	[254] = { -- Marksmanship Hunter
 		steps = 5, aoe = true, hero = 2,
-		source = "Icy Veins 14 Oct · Method 13 Oct · Wowhead 14 Oct 2026",
+		source = "Icy Veins 30 Nov · Method 3 Dec · Wowhead 14 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
 		-- 12.1.5 removes Unload; S4/W4/TERMS are worded to hold in both builds.
-		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
+		-- 14 Dec 2026: 12.1.7 recheck (A+B, docs/speltips_1217/): AOE named 257620 twice, so the quiz asked Rapid Fire;
+		-- now once. W1 Volley: only Aimed Shot + Rapid Fire bounce (Trick Shots 257621). HERO1 Moonlight Chakram = 1264949.
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { [1] = 212431, [4] = 185358, AOE = 257620 },
 	},
 	[255] = { -- Survival Hunter
 		steps = 4, aoe = true, hero = 2,
-		source = "Wowhead 23 Sep · Method 3 Sep · Icy Veins 30 Aug 2026",
-		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
+		source = "Icy Veins 30 Nov · Method 5 Dec · Wowhead 13 Oct 2026",
+		-- 14 Dec 2026: 12.1.7 recheck (A+B, docs/speltips_1217/): S3 Wildfire Bomb before 2 charges, not "whenever ready"
+		-- (all 3 guides; the quiz now asks it). HERO1 Sentinel's Mark has no overlay row (not "lit up"); Chakram while the
+		-- Takedown boost lasts. HERO2 Stampede = the next Kill Command after Takedown. S4/W4 "every 2nd Raptor" = Icy.
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { [1] = 1250646, AOE = 1261193 },
 	},

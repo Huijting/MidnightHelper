@@ -25,13 +25,27 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    tegelijk, NIET `_probe.py` als er meer helpers lopen (B mag hem als enige). Verslagen `docs/speltips_1217/`.
    Bevestigde fouten bouwen (vaste ja), niet-gemeten beweringen eruit, vertalen via mh-writer, check_drift --mark, lint.
    Eén à twee porties per bouwchat, wissel volgens de 3-dec-regel. Volgorde (portie → specs):
-   1. ✅ Mage 62, 63, 64 (Bouwchat 14-12 (3); zie hieronder) · 2. ✅ Warrior 71, 72, 73 (Bouwchat 14-12 (4)) · 3. ✅ Druid 102, 103, 104, 105 · 4. Hunter 253, 254, 255 ·
+   1. ✅ Mage 62, 63, 64 (Bouwchat 14-12 (3); zie hieronder) · 2. ✅ Warrior 71, 72, 73 (Bouwchat 14-12 (4)) · 3. ✅ Druid 102, 103, 104, 105 · 4. ✅ Hunter 253, 254, 255 (Bouwchat 14-12 (5)) ·
    5. Priest 256, 257, 258 · 6. Shaman 262, 263, 264 · 7. Warlock 265, 266, 267 · 8. Monk 268, 269, 270 ·
    9. Demon Hunter 577, 581, 1480 · 10. Evoker 1467, 1468, 1473 · 11. Paladin 66, 70 + DK 250, 251 ·
    12. Rogue 259, 261.
    Ook gedaan op "2 ja": Soul Reaper (343294) + Reaping (377514) achter Unholy S2, quizAnswer [2] = Putrefy. En de
    quiz (vaste ja): een spell die in de vraag zelf staat is geen fout antwoord meer (Holy Paladin S3 bood Eternal
    Flame aan als fout, terwijl het voor Herald de knop IS).
+
+🏹 **PORTIE 4 HUNTER GEBOUWD (Bouwchat 14-12 (5))** — A + B per spec (6× `mh-research`), verslagen
+   `docs/speltips_1217/RONDE_{A,B}_25{3,4,5}_*`. Volgende portie = 5 Priest 256, 257, 258 (+ 258 S3 quiz-override 335467!).
+   - BM 253: WAOE Wild Thrash raakt rond de PET (tooltip "within 10 yds", A+B); W1 "(Scent of Blood talent)"; HERO2 "do
+     not let Kill Command sit at 2 charges" (B, Method 3 dec). S1 "about every 30 seconds" klopt (The Beast Within
+     231548 −60 s; 50/50 M+-spelers, B). W4 Killer Cobra blijft (waar, zelden gekozen; Sparring 14-12 (2): laten staan).
+   - MM 254: AOE noemde 257620 2x → quiz vroeg stil Rapid Fire (B: code 626-642); nu 1x. W1 Volley: alleen Aimed Shot +
+     Rapid Fire stuiteren (Trick Shots 257621). HERO1 Moonlight Chakram = {SPELL:1264949} (GEMETEN 12.1.7); "best this
+     season" + "5 seconds" blijven (A: Icy Veins 30 nov; B kon Icy niet lezen).
+   - SV 255: S3 Wildfire Bomb "before it reaches 2 charges" (alle 3 gidsen) → quiz [3] vraagt nu Wildfire Bomb. HERO1
+     Sentinel's Mark heeft geen overlay-rij (niet "lit up"); HERO2 Stampede = volgende Kill Command na Takedown. A's
+     FOUT op S4/W4 (Raptor Swipe) weerlegd door B: Icy Veins 30 nov "Every 2nd Raptor is a Swipe".
+   - Vertaald: alles zelf (en/nl/de/fr/es/pt/it/ru + esMX 255 HERO1/2), check_drift --mark (63 taal-regels).
+   - Quiz-overrides 2x genoemd: nog 3 (258 S3, 269 S1, 1473 S4). Nog 24 `stampOnly` op kaarten (GEMETEN, grep `why = {…stampOnly`).
 
 🐻 **BEER: ATTACK POWER TELT NU MEE (Bouwchat 14-12 (5))** — Sparring 14-12, na een idee uit de changelog van Forever Coop
    (geen bron). GEMETEN (DB2 Forever 1.60.1.71346): 285 items met item-stat 38 (attack power), 20 ranged AP, 0 feral AP.

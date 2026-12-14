@@ -35,6 +35,21 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (speelkaarten Hunter, portie 4) — MIDNIGHT (`/reload` is genoeg)
+
+Beast Mastery, Marksmanship en Survival nagekeken tegen 12.1.7. Alleen te zien met een Hunter van die spec.
+- [ ] **Marksmanship, quiz**: de vraag over meerdere vijanden vraagt nu Multi-Shot (vroeger stil Rapid Fire). In de
+      kaart, "meer vijanden": Multi-Shot staat er één keer in, en de zin eindigt op "So fire it again before each of those."
+- [ ] **Marksmanship** Sentinel-regel: "Moonlight Chakram" is nu een link (goud of grijs). Uitleg stap 1: Volley laat
+      alleen Aimed Shot en Rapid Fire stuiteren.
+- [ ] **Beast Mastery** uitleg "meer vijanden": "Wild Thrash makes your pet hit every enemy near it once". Uitleg stap 1
+      noemt "(Scent of Blood talent)". Dark Ranger-regel: "but do not let Kill Command sit at 2 charges".
+- [ ] **Survival** stap 3: "Boomstick whenever ready. Throw Wildfire Bomb before it reaches 2 charges".
+      **Quiz Survival**: vraag 3 vraagt nu Wildfire Bomb.
+- [ ] **Survival** Sentinel-regel: "after Takedown that button becomes Moonlight Chakram once; throw it soon". Wordt de
+      Takedown-knop echt Moonlight Chakram? Meld het als dat niet zo is. Pack Leader-regel: "your next Kill Command sends
+      a Stampede from you toward the target".
+
 ## 14 dec (beer: Attack Power op items) — FOREVER (`/reload` is genoeg)
 
 Alleen met een Feral Druid die de beer koos. Attack Power op een item telt nu mee (0,225 per punt, een halve Strength).
