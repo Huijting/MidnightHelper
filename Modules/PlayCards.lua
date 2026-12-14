@@ -165,35 +165,46 @@ local CARDS = {
 	},
 	[102] = { -- Balance Druid
 		steps = 5, aoe = true, hero = 2,
-		source = "Icy Veins 12 Oct · Method 16 Oct · Wowhead 13 Oct 2026",
+		source = "Icy Veins 30 Nov · Method 2 Dec · Wowhead 13 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
-		-- Why lines 11 Oct 2026, docs/WHY_DRUID_2026-10-11.md. S3 now names Eclipse as {SPELL:1239669} (was plain text).
-		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
+		-- Why lines 11 Oct 2026, docs/WHY_DRUID_2026-10-11.md.
+		-- 14 Dec 2026: 12.1.7 recheck (A+B, docs/speltips_1217/): 1233346 is "Solar Eclipse" (DB2), wrong as plain
+		-- "Eclipse" (Elune's Chosen only gets Lunar). IDEA/S3/W3/TERMS/HERO2 now 1239669 "Eclipse", W1/TERMS name both
+		-- 1233346 + 1233272. S2: renew just before Eclipse, inside only if one fell off (all 3 guides).
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { [1] = 194223, AOE = 191034 },
 	},
 	[103] = { -- Feral Druid
 		steps = 5, aoe = true, hero = 2,
-		source = "Icy Veins 12 Oct · Method 28 Oct · Wowhead 13 Oct 2026",
+		source = "Icy Veins 30 Nov · Method 2 Dec · Wowhead 13 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
-		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
+		-- 14 Dec 2026: 12.1.7 recheck (A+B, docs/speltips_1217/): S1 Incarnation is a choice vs Convoke (TraitNode 82114)
+		-- and takes over Berserk's button (TraitDefinition 108183); Berserk now named once, so [1] works again. S2/W2
+		-- Feral Frenzy on cooldown (Method), inside Tiger's Fury when both are ready. HERO1 Ravage = 441591, glow not measured.
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { [1] = 106951, AOE = 285381 },
 	},
 	[104] = { -- Guardian Druid
 		steps = 4, aoe = true, hero = 2,
-		source = "Icy Veins 12 Oct · Method 14 Oct · Wowhead 19 Oct 2026",
+		source = "Icy Veins 30 Nov · Method 2 Dec · Wowhead 19 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
-		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
+		-- 14 Dec 2026: 12.1.7 recheck (A+B, docs/speltips_1217/): HERO1 "Ravage lights up" not measured (no
+		-- SpellActivationOverlay row); Maul or Raze turns into Ravage 441605 for 20 s, guides press it high (Method >60 Rage).
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { [2] = 33917, [3] = 61336, [4] = 6807 },
 	},
 	[105] = { -- Restoration Druid
 		steps = 4, aoe = true, hero = 2,
-		source = "Icy Veins 10 Aug · Method 13 Sep · Wowhead 12 Aug 2026", -- rechecked 3 Oct 2026 (mh-research)
-		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
+		source = "Icy Veins 30 Nov · Method 10 Dec · Wowhead 30 Oct 2026",
+		-- 14 Dec 2026: 12.1.7 recheck (A+B, docs/speltips_1217/): S1 Lifetreading as {SPELL} (client name); [2] =
+		-- Swiftmend (the last spell, Power of the Archdruid, is a talent, not a button); WAOE Wild Growth "several"
+		-- (up to 5, +2 with Improved Wild Growth).
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
-		quizAnswer = { [1] = 33763, [3] = 8936, AOE = 48438 },
+		quizAnswer = { [1] = 33763, [2] = 18562, [3] = 8936, AOE = 48438 },
 	},
 	[250] = { -- Blood Death Knight
 		steps = 4, aoe = true, hero = 2,

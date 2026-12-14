@@ -35,6 +35,25 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (speelkaarten Druid, portie 3) — MIDNIGHT (`/reload` is genoeg)
+
+Balance, Feral, Guardian en Restoration nagekeken tegen 12.1.7. Alleen te zien met een Druid van die spec.
+- [ ] **Balance**: de kaart noemt nu "Eclipse" (niet overal "Solar Eclipse"). Stap 3: "Press Eclipse when you have
+      Astral Power saved up". Is "Eclipse" in de kaart **goud of grijs**? Grijs = de addon denkt dat je hem niet hebt;
+      meld het dan. De uitleg van stap 1 en de begrippen noemen Solar Eclipse én Lunar Eclipse apart.
+- [ ] **Balance** stap 2: "Renew them just before Eclipse; inside it, only if one fell off."
+- [ ] **Feral** stap 1 eindigt met "Took Incarnation instead of Convoke the Spirits? It takes over the first button".
+      **Quiz Feral**: vraag 1 vraagt nu Berserk (vroeger nooit).
+- [ ] **Feral** stap 2: "Feral Frenzy on cooldown too, inside Tiger's Fury when both are ready."
+- [ ] **Feral** Druid of the Claw-regel: "now and then Ferocious Bite turns into Ravage" (Ravage is nu een link).
+      **Guardian** idem: "Maul (or Raze) sometimes turns into Ravage … Use it soon, if you have Rage to spare."
+      Gloeit de Ravage-knop in het spel? Meld het; dat kon niet gemeten worden.
+- [ ] **Restoration** stap 1: Lifetreading is nu een link. AOE-uitleg: "Wild Growth heals several friends at once".
+      **Quiz Restoration** vraag 2 vraagt nu Swiftmend (was Power of the Archdruid, een talent).
+- [ ] **Unholy DK** stap 1: "…press that just before your big moment ends, then Putrefy." **Quiz Unholy** vraag 1
+      vraagt nu Dark Transformation (vroeger nooit).
+- [ ] `/mh playcards check`: "stamp only, still to recheck" is nu **27** (was 31).
+
 ## 14 dec (speelkaarten Warrior, portie 2) — MIDNIGHT (`/reload` is genoeg)
 
 Arms, Fury en Protection nagekeken tegen 12.1.7. Alleen te zien met een Warrior van die spec (`/mh` → speelkaart).
