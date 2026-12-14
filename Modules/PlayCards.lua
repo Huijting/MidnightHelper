@@ -380,7 +380,8 @@ local CARDS = {
 		source = "Icy Veins 30 Nov · Method 7 Dec · Wowhead 13 Oct 2026",
 		-- 14 Dec 2026: 12.1.7 recheck (A+B, docs/speltips_1217/): S4 Power Siphon at 2 or FEWER Cores (all three guides),
 		-- before Demonbolt; HERO1 "best this season" → best on groups, HERO2 best on one enemy (Icy Veins 30 Nov);
-		-- TERMS shards go BACK to 3. Not done: Power Siphon above Hand of Gul'dan (B option B, guides agree; later).
+		-- TERMS shards go BACK to 3. Later the same day (Sparring 14-12 (2)): B option B, Power Siphon moved from S4 to
+		-- the front of S3, above Hand of Gul'dan (all three guides agree); quiz still asks 105174 (S3) and 264178 (S4).
 		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { [1] = 265187, [2] = 104316, [4] = 264178, AOE = 196277 },

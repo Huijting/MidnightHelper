@@ -17,6 +17,12 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 14 dec (Bouwchat 14-12) — de stand
 
+🔥 **DEMONOLOGY POWER SIPHON BOVEN HAND OF GUL'DAN (Bouwchat 14-12 (12))** — Sparring 14-12 (2): restklus 1, ronde B
+   optie B (controleronde-vaste-ja; alle drie de gidsen eens, `RONDE_B_266_DEMONOLOGY_WARLOCK.md`). S3 begint nu met
+   Power Siphon (2+ imps, 2 of minder Cores), dan Hand of Gul'dan; S4 alleen nog Demonbolt bij 2+ Cores. Quiz blijft
+   105174 (S3, laatste spell) en 264178 (S4). Vertalingen zelf omgezet (zelfde woorden, andere volgorde; esMX heeft
+   deze keys niet); check_drift --mark. TESTLIJST "14 dec (Demonology: Power Siphon eerst)".
+
 🗡️ **PORTIE 12 ROGUE GEBOUWD (Bouwchat 14-12 (12)) — ALLE 40 KAARTEN NAGEKEKEN VOOR 12.1.7** — A + B per spec (4×
    `mh-research`), verslagen `docs/speltips_1217/RONDE_{A,B}_{259_ASSASSINATION,261_SUBTLETY}.md`. Geen 12.1.7-wijziging
    voor Rogue (Wowhead "no direct class changes", Method "zero changes", hotfixes 2-11 dec niets). `stampOnly`: 0 kaarten

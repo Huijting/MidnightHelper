@@ -35,6 +35,12 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (Demonology: Power Siphon eerst) — MIDNIGHT (`/reload` is genoeg)
+
+- [ ] Demonology Warlock, stap 3: begint die nu met "Power Siphon first, if you took it" en daarna "3 or more Soul
+      Shards: Hand of Gul'dan"? Stap 4 zegt alleen nog "2 or more Demonic Cores? Demonbolt"?
+- [ ] Quiz: vraagt stap 3 nog Hand of Gul'dan en stap 4 Demonbolt?
+
 ## 14 dec (Rogue-speltips 12.1.7, de laatste 2 kaarten) — MIDNIGHT (`/reload` is genoeg)
 
 Portie 12: de speelkaarten van Assassination en Subtlety Rogue zijn nagekeken. Daarmee zijn alle 40 kaarten klaar voor
