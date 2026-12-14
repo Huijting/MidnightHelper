@@ -17,6 +17,10 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 14 dec (Bouwchat 14-12) — de stand
 
+🧹 **LINT-SOFT'S (Bouwchat 14-12 (12), restklus 2)** — `run data_check --emit` → `Modules/SelftestData.lua` (3 regels);
+   lint [26] nu "yes" (GEMETEN). [28] routeBtn DungeonBossWindow.lua:869 ruRU ~2 px: NIET veranderd — staat al sinds 12
+   nov bewust zo in de code (r.870-871: binnen de meetfout, breder raakt de "all"-knop bij 340 px venster).
+
 🔥 **DEMONOLOGY POWER SIPHON BOVEN HAND OF GUL'DAN (Bouwchat 14-12 (12))** — Sparring 14-12 (2): restklus 1, ronde B
    optie B (controleronde-vaste-ja; alle drie de gidsen eens, `RONDE_B_266_DEMONOLOGY_WARLOCK.md`). S3 begint nu met
    Power Siphon (2+ imps, 2 of minder Cores), dan Hand of Gul'dan; S4 alleen nog Demonbolt bij 2+ Cores. Quiz blijft
