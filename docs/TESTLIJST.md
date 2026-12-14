@@ -35,6 +35,16 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (Monk-speltips 12.1.7) — MIDNIGHT (`/reload` is genoeg)
+
+Portie 8: de speelkaarten van Brewmaster, Windwalker en Mistweaver Monk zijn nagekeken.
+- [ ] Brewmaster, quiz stap 2: vraagt hij de brew die JIJ gekozen hebt (Celestial Brew of Celestial Infusion)? Typ bij
+      een fout `/mh playcards check` en stuur de regels.
+- [ ] Brewmaster, quiz bij "meer vijanden": vraagt hij nu Exploding Keg (niet Spinning Crane Kick)?
+- [ ] Windwalker, quiz stap 1: vraagt hij nu Zenith (niet Tigereye Brew)? Staat het woord Zenith niet meer los in de vraag?
+- [ ] Mistweaver, stap 5: staat er "5 or more enemies in a dungeon? Spinning Crane Kick"? En vraagt de quiz bij stap 5
+      nog Blackout Kick?
+
 ## 14 dec (route-lijn op de wereldkaart) — FOREVER (`/reload` is genoeg)
 
 Idee 7: zet een pijl naar iets ver weg (bv. een trainer op een ander continent), zodat het routepaneel stappen toont.

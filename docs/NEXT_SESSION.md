@@ -17,6 +17,24 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 14 dec (Bouwchat 14-12) — de stand
 
+⚠️ **Forever 71427 lokaal sinds 14 dec avond** (GEMETEN, `E:\World of Warcraft\.build.info`: wowf 1.60.1.71427; laatste
+   bekende 71346). DB2-vergelijking 71346→71427 (WATCHER_FOREVER.md) zodra wago hem heeft — om 14 dec avond nog niet
+   (GEMETEN, `gamedata builds`). Hotfix-nieuws sinds 9 dec: `docs/forever/BUILD_71427_2026-12-14.md`.
+
+🧘 **PORTIE 8 MONK GEBOUWD (Bouwchat 14-12 (9))** — A + B per spec (6× `mh-research`), verslagen
+   `docs/speltips_1217/RONDE_{A,B}_26{8,9}_*` en `_270_*`. Volgende portie = 9 Demon Hunter 577, 581, 1480.
+   - Brewmaster 268 (Method 10 dec: geen 12.1.7-wijziging): AOE Spinning Crane Kick alleen bij verzamelen (IV Easy Mode
+     30 nov; Shado-Pan-lijsten houden hem nog als vuller), quiz AOE = Exploding Keg; W2 zachter ("just before a big
+     hit"); W4 bleef. Quiz S2 = lijst `{ 322507, 1241059 }`: NIEUW in `GetPlayCardQuiz` — een quizAnswer mag een lijst
+     zijn (keuzeknoop met verschillende namen, geen override, GEMETEN node 101067); op max level pakt hij wat je kent.
+   - Windwalker 269: S1 Zenith 2x → "the buff" (quiz vroeg Tigereye Brew; dat was de 269 S1-override van de lijst);
+     W4 FOUT "Blackout Kick costs little Chi" (kost 3, DB2) → "is your filler". SotW/WDP nog één knoop, gidsen WDP.
+   - Mistweaver 270: MISTAKE Mana Tea "once it has 20 stacks" (max 20); S5 + Spinning Crane Kick bij 5+ in dungeons,
+     quiz [5] = 100784; HERO1 + "casting another heal or attack stops it" (spelltekst 443028).
+   - Vertaald: en/nl zelf, de/fr/es/pt/it/ru(+esMX) via mh-writer; check_drift --mark. Quiz-overrides 2x: nog 1 (1473 S4).
+     Nog 12 `stampOnly` (GEMETEN, grep).
+     TESTLIJST "14 dec (Monk-speltips 12.1.7)".
+
 🗺️ **IDEE 7 GEBOUWD (Bouwchat 14-12 (9))** — route-lijn op de wereldkaart. `ForeverTravel.lua`: `Plan` geeft nu
    `steps.path` (elk punt van de gekozen weg met map/x/y/cont/wx/wy en hoe je er komt: walk/ride/fly/tp); een blok onder
    het vluchtkaart-ringetje tekent die als stippen op WorldMapFrame's canvas of via OpenMapAPI (zoals de gather-stippen).

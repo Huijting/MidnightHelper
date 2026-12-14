@@ -28089,13 +28089,13 @@
    "ruRU": "226d69299b6f7bee"
   },
   "PLAYCARD_268_AOE": {
-   "deDE": "f707de10888f7d18",
-   "esES": "f707de10888f7d18",
-   "frFR": "f707de10888f7d18",
-   "itIT": "f707de10888f7d18",
-   "nlNL": "f707de10888f7d18",
-   "ptBR": "f707de10888f7d18",
-   "ruRU": "f707de10888f7d18"
+   "deDE": "705746ef1c1fd33f",
+   "esES": "705746ef1c1fd33f",
+   "frFR": "705746ef1c1fd33f",
+   "itIT": "705746ef1c1fd33f",
+   "nlNL": "705746ef1c1fd33f",
+   "ptBR": "705746ef1c1fd33f",
+   "ruRU": "705746ef1c1fd33f"
   },
   "PLAYCARD_268_HERO1": {
    "deDE": "e9f43a63051fa4c3",
@@ -28171,13 +28171,13 @@
    "ruRU": "36733c9951b4187c"
   },
   "PLAYCARD_268_W2": {
-   "deDE": "dd8dafa2fd246f5c",
-   "esES": "dd8dafa2fd246f5c",
-   "frFR": "dd8dafa2fd246f5c",
-   "itIT": "dd8dafa2fd246f5c",
-   "nlNL": "dd8dafa2fd246f5c",
-   "ptBR": "dd8dafa2fd246f5c",
-   "ruRU": "dd8dafa2fd246f5c"
+   "deDE": "9f96215ad9267cdf",
+   "esES": "9f96215ad9267cdf",
+   "frFR": "9f96215ad9267cdf",
+   "itIT": "9f96215ad9267cdf",
+   "nlNL": "9f96215ad9267cdf",
+   "ptBR": "9f96215ad9267cdf",
+   "ruRU": "9f96215ad9267cdf"
   },
   "PLAYCARD_268_W3": {
    "deDE": "d25086763c81193e",
@@ -28234,13 +28234,13 @@
    "ruRU": "4ba991c8abbbf992"
   },
   "PLAYCARD_269_S1": {
-   "deDE": "f7cbbfc618f86029",
-   "esES": "f7cbbfc618f86029",
-   "frFR": "f7cbbfc618f86029",
-   "itIT": "f7cbbfc618f86029",
-   "nlNL": "f7cbbfc618f86029",
-   "ptBR": "f7cbbfc618f86029",
-   "ruRU": "f7cbbfc618f86029"
+   "deDE": "031a8c0998d7a0c7",
+   "esES": "031a8c0998d7a0c7",
+   "frFR": "031a8c0998d7a0c7",
+   "itIT": "031a8c0998d7a0c7",
+   "nlNL": "031a8c0998d7a0c7",
+   "ptBR": "031a8c0998d7a0c7",
+   "ruRU": "031a8c0998d7a0c7"
   },
   "PLAYCARD_269_S2": {
    "deDE": "efe98045f29bae60",
@@ -28294,13 +28294,13 @@
    "ruRU": "16db811a5b281c64"
   },
   "PLAYCARD_269_W4": {
-   "deDE": "7e640d9493c3fd4a",
-   "esES": "7e640d9493c3fd4a",
-   "frFR": "7e640d9493c3fd4a",
-   "itIT": "7e640d9493c3fd4a",
-   "nlNL": "7e640d9493c3fd4a",
-   "ptBR": "7e640d9493c3fd4a",
-   "ruRU": "7e640d9493c3fd4a"
+   "deDE": "4be9470b4436b76a",
+   "esES": "4be9470b4436b76a",
+   "frFR": "4be9470b4436b76a",
+   "itIT": "4be9470b4436b76a",
+   "nlNL": "4be9470b4436b76a",
+   "ptBR": "4be9470b4436b76a",
+   "ruRU": "4be9470b4436b76a"
   },
   "PLAYCARD_269_WAOE": {
    "deDE": "111427d9b56102ea",
@@ -28324,13 +28324,13 @@
    "ruRU": "efb1f91a8e2477ee"
   },
   "PLAYCARD_270_HERO1": {
-   "deDE": "ae3a57ca72f884c1",
-   "esES": "ae3a57ca72f884c1",
-   "frFR": "ae3a57ca72f884c1",
-   "itIT": "ae3a57ca72f884c1",
-   "nlNL": "ae3a57ca72f884c1",
-   "ptBR": "ae3a57ca72f884c1",
-   "ruRU": "ae3a57ca72f884c1"
+   "deDE": "9a06748ee68afa07",
+   "esES": "9a06748ee68afa07",
+   "frFR": "9a06748ee68afa07",
+   "itIT": "9a06748ee68afa07",
+   "nlNL": "9a06748ee68afa07",
+   "ptBR": "9a06748ee68afa07",
+   "ruRU": "9a06748ee68afa07"
   },
   "PLAYCARD_270_HERO2": {
    "ruRU": "e0712dfb154f04d2"
@@ -28339,7 +28339,13 @@
    "ruRU": "4b65a09dbe79505d"
   },
   "PLAYCARD_270_MISTAKE": {
-   "ruRU": "05cd39ba1a5e63cf"
+   "deDE": "bb5ce7f4be2f2c13",
+   "esES": "bb5ce7f4be2f2c13",
+   "frFR": "bb5ce7f4be2f2c13",
+   "itIT": "bb5ce7f4be2f2c13",
+   "nlNL": "bb5ce7f4be2f2c13",
+   "ptBR": "bb5ce7f4be2f2c13",
+   "ruRU": "bb5ce7f4be2f2c13"
   },
   "PLAYCARD_270_S1": {
    "ruRU": "863d7b6b46f7a3ba"
@@ -28366,7 +28372,13 @@
    "ruRU": "2f462d924b97977d"
   },
   "PLAYCARD_270_S5": {
-   "ruRU": "4a9d387d0cbf26c1"
+   "deDE": "7e446c4926816cc8",
+   "esES": "7e446c4926816cc8",
+   "frFR": "7e446c4926816cc8",
+   "itIT": "7e446c4926816cc8",
+   "nlNL": "7e446c4926816cc8",
+   "ptBR": "7e446c4926816cc8",
+   "ruRU": "7e446c4926816cc8"
   },
   "PLAYCARD_270_TERMS": {
    "deDE": "95b455dc5b570ae0",

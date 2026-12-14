@@ -37,7 +37,8 @@
 	                a check of the quiz.
 	Frost Mage (64) was the pilot, Elemental Shaman (262) the second; since 11 Oct 2026 every card has them
 	(Rob: "ik wil sowieso voor alles de waarom versie"). Research per class: docs/WHY_<CLASS>_2026-10-11.md.
-	`quizAnswer` takes step numbers and `AOE`.
+	`quizAnswer` takes step numbers and `AOE`; a value may be a list of the entries of one choice node (the quiz asks
+the one the player has).
 
 	`stampOnly = "<date>"` in `why` (Rob via Sparring 14-12: "1c"): the interface was raised WITHOUT rereading the
 	guides, so the why lines show again on 12.1.7. Such a card still has to be rechecked (A + B, docs/speltips_1217/);
@@ -379,28 +380,32 @@ local CARDS = {
 	},
 	[268] = { -- Brewmaster Monk
 		steps = 4, aoe = true, hero = 2,
-		source = "Icy Veins 12 Oct · Method 14 Oct · Wowhead 13 Oct 2026",
-		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
-		-- Why lines 11 Oct 2026, docs/WHY_MONK_2026-10-11.md.
-		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
+		source = "Method 10 Dec · Icy Veins 30 Nov · Wowhead 13 Oct 2026",
+		-- 14 Dec 2026: 12.1.7 recheck (A+B, docs/speltips_1217/; Method 10 Dec: no Brewmaster changes in 12.1.7): AOE Spinning
+		-- Crane Kick only while gathering (Icy Veins Easy Mode 30 Nov), quiz AOE = Exploding Keg (asked SCK before); W2 softer;
+		-- quiz S2 asks Celestial Brew OR Celestial Infusion, whichever you took (choice node 101067, no override, GEMETEN).
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
-		quizAnswer = { [2] = 322507, [3] = 121253, [4] = 132578 },
+		quizAnswer = { [2] = { 322507, 1241059 }, [3] = 121253, [4] = 132578, AOE = 325153 },
 	},
 	[269] = { -- Windwalker Monk
 		steps = 4, aoe = true, hero = 2,
-		source = "Icy Veins 25 Aug · Wowhead 25 Aug · Method 18 Aug 2026", -- rechecked 3 Oct 2026 (mh-research)
+		source = "Method 2 Dec · Icy Veins 30 Nov · Wowhead 13 Oct 2026",
 		-- 11 Oct: S2 dropped Strike of the Windlord (one choice node with Whirling Dragon Punch, which the guides take).
-		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
+		-- 14 Dec 2026: 12.1.7 recheck (A+B, docs/speltips_1217/): still one choice node (101207), the guides still take WDP.
+		-- S1 named Zenith twice (the quiz asked Tigereye Brew) → "the buff"; W4 Blackout Kick costs 3 Chi, not "little".
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { [1] = 1249625, [2] = 113656, AOE = 101546 },
 	},
 	[270] = { -- Mistweaver Monk
 		steps = 5, aoe = true, hero = 2,
-		source = "Icy Veins 12 Oct · Method 14 Oct · Wowhead 13 Oct 2026",
-		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
-		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
+		source = "Icy Veins 30 Nov · Method 7 Dec · Wowhead 13 Oct 2026",
+		-- 14 Dec 2026: 12.1.7 recheck (A+B, docs/speltips_1217/): MISTAKE Mana Tea at 20 stacks (max 20, DB2); S5 + Spinning
+		-- Crane Kick at 5+ in dungeons (Icy Veins, Wowhead), quiz [5] keeps Blackout Kick; HERO1 other casts stop Conduit.
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
-		quizAnswer = { [2] = 107428, [3] = 116680, AOE = 115310 },
+		quizAnswer = { [2] = 107428, [3] = 116680, [5] = 100784, AOE = 115310 },
 	},
 	[577] = { -- Havoc Demon Hunter
 		steps = 5, aoe = true, hero = 2,
@@ -645,6 +650,22 @@ function ns.GetPlayCardQuiz(specID)
 	local out = {}
 	for _, p in ipairs(parts) do
 		local text, answer = raw[p.key], p.override
+		-- 14 Dec 2026 (Brewmaster S2, ronde B): a list = the entries of one choice node with DIFFERENT names (Celestial Brew
+		-- 322507 / Celestial Infusion 1241059, node 101067, no override: GEMETEN). Ask the one this character has; at max
+		-- level with neither, nothing; below max level (or another spec) the first.
+		if type(answer) == "table" then
+			local pick = answer[1]
+			if skipUnknown then
+				pick = nil
+				for _, id in ipairs(answer) do
+					if ns.PlayCardKnowsSpell(id) then
+						pick = id
+						break
+					end
+				end
+			end
+			answer = pick
+		end
 		if not answer then
 			for id in text:gmatch("{SPELL:(%d+)}") do
 				answer = tonumber(id)
