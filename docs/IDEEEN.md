@@ -26,6 +26,14 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Infobalk in één regel, zoals de ForeverCoop-balk (Rob, 14 dec) — ⏸️ GEPARKEERD (niet bouwen)
+- Bron: Rob via Sparring 14-12 (2), letterlijk: *"deze vind ik wel leuk :)"* en *"ja maak er maar een idee van"*.
+- Idee: één smalle balk met coördinaten, level + XP%, vrije tasvakjes, goud, durability %, fps en ping.
+- ⚠️ ForeverCoop heeft geen licentie: alleen het idee, geen code of plaatjes overnemen.
+- Wat MH al heeft (GEMETEN, 15 dec): `Modules/FpsPanel.lua` (`/mh fps`) toont je grafische instellingen. Dat is GEEN
+  fps-teller in een balk. Andere stukjes (tassen vol, durability) bestaan als losse meldingen. Niet nagelopen welke.
+- Voor wie: N + V. Spel: F + M. Werk: middel (AFGELEID).
+
 ### Speltips (speelkaarten) nagekeken tegen 12.1.7 — proef met 3 specs (Sparring, 14 dec) — ✅ JA (Rob via Sparring 14-12: *"3. Ja"*) · GEBOUWD 14 dec, wacht op test (TESTLIJST "14 dec (speelkaarten 12.1.7)")
 - Holy Paladin, Unholy DK, Outlaw: ronde A + B (Opus), verslagen in `docs/speltips_1217/`.
 - Gebouwd: Unholy S1/S3/AOE/TERMS, Holy Paladin HERO1/TERMS, Outlaw S4/W4; bronregel + "waarom"-stempel naar 12.1.7.
