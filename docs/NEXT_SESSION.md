@@ -17,6 +17,22 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 14 dec (Bouwchat 14-12) — de stand
 
+⏭️⏭️⏭️ **VOOR DE OPVOLGER — SPELTIPS: DE 37 ANDERE SPECS NAKIJKEN** (Rob via Sparring 14-12, letterlijk: *"1c en 2 ja"*;
+   1c = eerst de stempel, dan nakijken). ✅ Stempel GEBOUWD: de 37 kaarten hebben `why = { …, interface = 120107,
+   stampOnly = "2026-12-14" }` (PlayCards.lua) = stempel ZONDER controle. `/mh playcards check` telt en noemt ze ("stamp
+   only, still to recheck: N"). Bij elke nagekeken kaart: `stampOnly` weghalen, `checked` = datum, bronregel bijwerken.
+   Aanpak per portie = de proef hieronder: per spec ronde A + ronde B (`mh-research`, Opus; tactisch advies), max 3
+   tegelijk, NIET `_probe.py` als er meer helpers lopen (B mag hem als enige). Verslagen `docs/speltips_1217/`.
+   Bevestigde fouten bouwen (vaste ja), niet-gemeten beweringen eruit, vertalen via mh-writer, check_drift --mark, lint.
+   Eén à twee porties per bouwchat, wissel volgens de 3-dec-regel. Volgorde (portie → specs):
+   1. Mage 62, 63, 64 · 2. Warrior 71, 72, 73 · 3. Druid 102, 103, 104, 105 · 4. Hunter 253, 254, 255 ·
+   5. Priest 256, 257, 258 · 6. Shaman 262, 263, 264 · 7. Warlock 265, 266, 267 · 8. Monk 268, 269, 270 ·
+   9. Demon Hunter 577, 581, 1480 · 10. Evoker 1467, 1468, 1473 · 11. Paladin 66, 70 + DK 250, 251 ·
+   12. Rogue 259, 261.
+   Ook gedaan op "2 ja": Soul Reaper (343294) + Reaping (377514) achter Unholy S2, quizAnswer [2] = Putrefy. En de
+   quiz (vaste ja): een spell die in de vraag zelf staat is geen fout antwoord meer (Holy Paladin S3 bood Eternal
+   Flame aan als fout, terwijl het voor Herald de knop IS).
+
 🃏 **STAP 2 SPELTIPS-PROEF GEBOUWD (Bouwchat 14-12 (3))** — geen release, `/reload` genoeg, niet in het spel gezien.
    Ronde A + B (alle 6 `mh-research`, Opus) per spec; verslagen `docs/speltips_1217/RONDE_{A,B}_{65,252,260}_*.md`.
    Bronnen GEMETEN: Icy Veins 30 nov (12.1.7), Method 2 dec (Holy/Unholy) en 5 dec (Outlaw); Wowhead NIET bijgewerkt

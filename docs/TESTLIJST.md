@@ -43,8 +43,13 @@ Drie speelkaarten nagekeken tegen de 12.1.7-gidsen. Alleen te zien met een chara
 - [ ] **Holy Paladin**: de Herald of the Sun-regel zegt "the guides pick it for raid and M+". De uitleg van Holy Power
       noemt 4 knoppen die elk 1 punt geven.
 - [ ] **Outlaw**: stap 4 vraagt "Have the Opportunity buff?" in plaats van "lit up".
-- [ ] Bij deze drie kaarten staan de **"waarom"-regels** (de uitleg onder elke stap) er weer. Op andere kaarten nog
-      niet: daar is de stempel nog 12.1.5. Zie je ze bij deze drie niet: `/mh playcards check` en stuur de regel.
+- [ ] De **"waarom"-regels** (de uitleg onder elke stap) staan er weer, op ÁLLE kaarten (jouw keuze 1c: de andere 37
+      kregen de stempel 12.1.7 zonder controle). Zie je ze niet: `/mh playcards check` en stuur de regel. Die toont nu ook
+      "stamp only, still to recheck: 37" met de spec-nummers.
+- [ ] **Unholy DK** stap 2 eindigt nu met Soul Reaper: "Enemy below 35% health? Soul Reaper. With the Reaping talent,
+      also a few seconds after Dark Transformation starts."
+- [ ] **Quiz Holy Paladin**: bij de vraag "Spend Holy Power on ______ (with Herald of the Sun: Eternal Flame)" staat
+      Eternal Flame niet meer tussen de foute antwoorden.
 - [ ] Alle spellnamen op de drie kaarten tonen een naam en icoontje (geen "?").
 
 ## 14 dec (drankjes en eten 12.1.7) — MIDNIGHT (`/reload` is genoeg)

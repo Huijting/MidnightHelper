@@ -38,6 +38,10 @@
 	Frost Mage (64) was the pilot, Elemental Shaman (262) the second; since 11 Oct 2026 every card has them
 	(Rob: "ik wil sowieso voor alles de waarom versie"). Research per class: docs/WHY_<CLASS>_2026-10-11.md.
 	`quizAnswer` takes step numbers and `AOE`.
+
+	`stampOnly = "<date>"` in `why` (Rob via Sparring 14-12: "1c"): the interface was raised WITHOUT rereading the
+	guides, so the why lines show again on 12.1.7. Such a card still has to be rechecked (A + B, docs/speltips_1217/);
+	remove `stampOnly` when it is. `/mh playcards check` counts and lists them.
 ]]
 
 local _, ns = ...
@@ -64,7 +68,7 @@ local CARDS = {
 		source = "Icy Veins 12 Oct · Method 13 Oct · Wowhead 13 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
 		-- Why lines 11 Oct 2026, docs/WHY_PALADIN_2026-10-11.md.
-		why = { checked = "2026-11-09", interface = 120105 },
+		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [2] = 383328, [4] = 184575 },
 	},
@@ -74,7 +78,7 @@ local CARDS = {
 		steps = 5, aoe = true, hero = 2,
 		source = "Icy Veins 12 Oct · Method 14 Oct · Wowhead 13 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
-		why = { checked = "2026-11-09", interface = 120105 },
+		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [1] = 375576, AOE = 31935 },
 	},
@@ -83,7 +87,7 @@ local CARDS = {
 		source = "Icy Veins 12 Oct · Method 16 Oct · Wowhead 16 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
 		-- Why lines 11 Oct 2026, docs/WHY_SHAMAN_MAGE_2026-10-11.md.
-		why = { checked = "2026-11-09", interface = 120105 },
+		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [1] = 365350, [3] = 1295924, AOE = 153626 },
 	},
@@ -92,14 +96,14 @@ local CARDS = {
 		source = "Icy Veins 10 Aug · Method 1 Sep · Wowhead 20 Sep 2026", -- rechecked 3 Oct 2026 (mh-research)
 		-- Second why + quiz card (Rob, 11 Oct 2026). The last spell of S3/S4/AOE is not the step's point
 		-- (Flame Shock repeats S2, Earth Shock is the side option, AOE ends on what you stop using).
-		why = { checked = "2026-10-11", interface = 120105 },
+		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [3] = 51505, [4] = 117014, AOE = 61882 },
 	},
 	[63] = { -- Fire Mage
 		steps = 5, aoe = true, hero = 2,
 		source = "Icy Veins 10 Aug · Method 17 Aug · Wowhead 16 Aug 2026", -- rechecked 3 Oct 2026 (mh-research)
-		why = { checked = "2026-10-11", interface = 120105 },
+		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [1] = 190319, [3] = 11366, AOE = 1254851 }, -- 23 Oct 2026: the target Flamestrike, the guides' pick
 	},
@@ -107,7 +111,7 @@ local CARDS = {
 		steps = 5, aoe = true, hero = 2,
 		source = "Icy Veins 10 Aug · Method 11 Aug · Wowhead 29 Aug 2026",
 		-- Pilot for "why" lines + quiz (Rob, 10 Oct 2026, for Carola). See WHY AND QUIZ below.
-		why = { checked = "2026-10-11", interface = 120105 }, -- 11 Oct: Freezing numbers from wago DB2 + TERMS line
+		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" }, -- 11 Oct: Freezing numbers from wago DB2 + TERMS line
 		quiz = true,
 	},
 	[65] = { -- Holy Paladin
@@ -124,21 +128,21 @@ local CARDS = {
 		steps = 4, aoe = true, hero = 2,
 		source = "Icy Veins 10 + 25 Aug · Method 25 Sep 2026", -- rechecked 3 Oct 2026 (mh-research)
 		-- Why lines 11 Oct 2026, docs/WHY_WARRIOR_2026-10-11.md. Overrides: the step's point, not its last spell.
-		why = { checked = "2026-10-11", interface = 120105 },
+		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [1] = 167105, [2] = 772, [3] = 12294, [4] = 163201, AOE = 845 },
 	},
 	[72] = { -- Fury Warrior
 		steps = 4, aoe = true, hero = 2,
 		source = "Icy Veins 10 + 25 Aug · Method 11 Aug · Wowhead 12 Aug 2026",
-		why = { checked = "2026-10-11", interface = 120105 },
+		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [1] = 1719, [3] = 23881, [4] = 5308, AOE = 190411 },
 	},
 	[73] = { -- Protection Warrior
 		steps = 4, aoe = true, hero = 2,
 		source = "Icy Veins 18 Aug · Method 11 Aug 2026", -- rechecked 3 Oct 2026 (mh-research)
-		why = { checked = "2026-10-11", interface = 120105 },
+		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [4] = 163201 },
 	},
@@ -147,7 +151,7 @@ local CARDS = {
 		source = "Icy Veins 12 Oct · Method 16 Oct · Wowhead 13 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
 		-- Why lines 11 Oct 2026, docs/WHY_DRUID_2026-10-11.md. S3 now names Eclipse as {SPELL:1239669} (was plain text).
-		why = { checked = "2026-11-09", interface = 120105 },
+		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [1] = 194223, AOE = 191034 },
 	},
@@ -155,7 +159,7 @@ local CARDS = {
 		steps = 5, aoe = true, hero = 2,
 		source = "Icy Veins 12 Oct · Method 28 Oct · Wowhead 13 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
-		why = { checked = "2026-11-09", interface = 120105 },
+		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [1] = 106951, AOE = 285381 },
 	},
@@ -163,14 +167,14 @@ local CARDS = {
 		steps = 4, aoe = true, hero = 2,
 		source = "Icy Veins 12 Oct · Method 14 Oct · Wowhead 19 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
-		why = { checked = "2026-11-09", interface = 120105 },
+		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [2] = 33917, [3] = 61336, [4] = 6807 },
 	},
 	[105] = { -- Restoration Druid
 		steps = 4, aoe = true, hero = 2,
 		source = "Icy Veins 10 Aug · Method 13 Sep · Wowhead 12 Aug 2026", -- rechecked 3 Oct 2026 (mh-research)
-		why = { checked = "2026-10-11", interface = 120105 },
+		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [1] = 33763, [3] = 8936, AOE = 48438 },
 	},
@@ -178,14 +182,14 @@ local CARDS = {
 		steps = 4, aoe = true, hero = 2,
 		source = "Icy Veins 10 Aug · Method 4 Sep 2026", -- rechecked 3 Oct 2026 (mh-research)
 		-- Why lines 11 Oct 2026, docs/WHY_DEATHKNIGHT_2026-10-11.md. S2: Ossuary needs 5+ charges, so refresh at 5.
-		why = { checked = "2026-10-11", interface = 120105 },
+		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { AOE = 50842 },
 	},
 	[251] = { -- Frost Death Knight
 		steps = 4, aoe = true, hero = 2,
 		source = "Icy Veins 25 Sep · Method 27 Sep 2026", -- rechecked 3 Oct 2026 (mh-research)
-		why = { checked = "2026-10-11", interface = 120105 },
+		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [1] = 51271, [3] = 49143, AOE = 207230 },
 	},
@@ -196,14 +200,16 @@ local CARDS = {
 		-- AOE Forbidden Knowledge 4+, TERMS lost the unmeasured "number on the button" clause.
 		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
-		quizAnswer = { [1] = 1233448, [3] = 458128, AOE = 207317 },
+		-- [2] = Putrefy (W2 explains it): since S2 ends on Soul Reaper/Reaping (Rob via Sparring 14-12: "2 ja") its
+		-- last spell is no longer the step's point.
+		quizAnswer = { [1] = 1233448, [2] = 1247378, [3] = 458128, AOE = 207317 },
 	},
 	[253] = { -- Beast Mastery Hunter
 		steps = 4, aoe = true, hero = 2,
 		source = "Icy Veins 12 Oct · Method 13 Oct · Wowhead 13 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
 		-- Why lines 11 Oct 2026, docs/WHY_HUNTER_2026-10-11.md.
-		why = { checked = "2026-11-09", interface = 120105 },
+		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [1] = 19574, [4] = 193455, AOE = 1264359 },
 	},
@@ -212,14 +218,14 @@ local CARDS = {
 		source = "Icy Veins 14 Oct · Method 13 Oct · Wowhead 14 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
 		-- 12.1.5 removes Unload; S4/W4/TERMS are worded to hold in both builds.
-		why = { checked = "2026-11-09", interface = 120105 },
+		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [1] = 212431, [4] = 185358, AOE = 257620 },
 	},
 	[255] = { -- Survival Hunter
 		steps = 4, aoe = true, hero = 2,
 		source = "Wowhead 23 Sep · Method 3 Sep · Icy Veins 30 Aug 2026",
-		why = { checked = "2026-10-11", interface = 120105 },
+		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [1] = 1250646, AOE = 1261193 },
 	},
@@ -228,7 +234,7 @@ local CARDS = {
 		source = "Icy Veins 12 Oct · Method 13 Oct · Wowhead 13 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
 		-- Why lines 11 Oct 2026, docs/WHY_PRIEST_2026-10-11.md. S4's last spell is the fallback, AOE's the add-on.
-		why = { checked = "2026-11-09", interface = 120105 },
+		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [3] = 17, [4] = 585, AOE = 194509 },
 	},
@@ -236,7 +242,7 @@ local CARDS = {
 		steps = 4, aoe = true, hero = 2,
 		source = "Icy Veins 12 Oct · Method 13 Oct · Wowhead 13 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
-		why = { checked = "2026-11-09", interface = 120105 },
+		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [2] = 2050, AOE = 64843 },
 	},
@@ -244,7 +250,7 @@ local CARDS = {
 		steps = 4, aoe = true, hero = 2,
 		source = "Method 27 Aug · Wowhead 12 Aug · Icy Veins 11 Aug 2026", -- rechecked 3 Oct 2026 (mh-research)
 		-- S1 names Vampiric Touch twice (asked in AOE instead); S2 is about Voidform; S3 ends on Voidform.
-		why = { checked = "2026-10-11", interface = 120105 },
+		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [1] = 589, [2] = 228260, [3] = 335467 },
 	},
@@ -253,7 +259,7 @@ local CARDS = {
 		source = "Icy Veins 12 Oct · Method 18 Oct · Wowhead 13 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
 		-- Why lines 11 Oct 2026, docs/WHY_ROGUE_2026-10-11.md. S1/S2 named the answer once as plain text: now {SPELL}.
-		why = { checked = "2026-11-09", interface = 120105 },
+		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [1] = 360194, AOE = 1247227 },
 	},
@@ -269,7 +275,7 @@ local CARDS = {
 	[261] = { -- Subtlety Rogue
 		steps = 4, aoe = true, hero = 2,
 		source = "Wowhead 24 Aug · Method 19 Aug · Icy Veins 10 Aug 2026",
-		why = { checked = "2026-10-11", interface = 120105 },
+		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [1] = 185313, [2] = 185438, [3] = 426591, AOE = 197835 },
 	},
@@ -277,21 +283,21 @@ local CARDS = {
 		steps = 4, aoe = true, hero = 2,
 		source = "Icy Veins 12 Oct · Method 13 Oct · Wowhead 13 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
-		why = { checked = "2026-11-09", interface = 120105 },
+		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [1] = 114051, AOE = 188443 },
 	},
 	[264] = { -- Restoration Shaman
 		steps = 4, aoe = true, hero = 2,
 		source = "Icy Veins 10 Aug · Method 11 Aug · Wowhead 5 Sep 2026",
-		why = { checked = "2026-10-11", interface = 120105 },
+		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 	},
 	[265] = { -- Affliction Warlock
 		steps = 5, aoe = true, hero = 2,
 		source = "Wowhead 7 Sep · Icy Veins 31 Aug · Method 12 Aug 2026", -- rechecked 3 Oct 2026 (mh-research)
 		-- Why lines 11 Oct 2026, docs/WHY_WARLOCK_2026-10-11.md. AOE now follows Icy Veins 31 Aug + the APL of 27 Aug.
-		why = { checked = "2026-10-11", interface = 120105 },
+		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [1] = 205180, [5] = 686, AOE = 27243 }, -- 23 Oct 2026: Shadow Bolt first, Drain Soul is the other pick
 	},
@@ -299,14 +305,14 @@ local CARDS = {
 		steps = 5, aoe = true, hero = 2,
 		source = "Icy Veins 12 Oct · Method 13 Oct · Wowhead 13 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
-		why = { checked = "2026-11-09", interface = 120105 },
+		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [1] = 265187, [2] = 104316, [4] = 264178, AOE = 196277 },
 	},
 	[267] = { -- Destruction Warlock
 		steps = 5, aoe = true, hero = 2,
 		source = "Icy Veins 31 Aug · Method 15 Aug · Wowhead 12 Aug 2026", -- rechecked 3 Oct 2026 (mh-research)
-		why = { checked = "2026-10-11", interface = 120105 },
+		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [4] = 116858, AOE = 5740 },
 	},
@@ -315,7 +321,7 @@ local CARDS = {
 		source = "Icy Veins 12 Oct · Method 14 Oct · Wowhead 13 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
 		-- Why lines 11 Oct 2026, docs/WHY_MONK_2026-10-11.md.
-		why = { checked = "2026-11-09", interface = 120105 },
+		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [2] = 322507, [3] = 121253, [4] = 132578 },
 	},
@@ -323,7 +329,7 @@ local CARDS = {
 		steps = 4, aoe = true, hero = 2,
 		source = "Icy Veins 25 Aug · Wowhead 25 Aug · Method 18 Aug 2026", -- rechecked 3 Oct 2026 (mh-research)
 		-- 11 Oct: S2 dropped Strike of the Windlord (one choice node with Whirling Dragon Punch, which the guides take).
-		why = { checked = "2026-10-11", interface = 120105 },
+		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [1] = 1249625, [2] = 113656, AOE = 101546 },
 	},
@@ -331,7 +337,7 @@ local CARDS = {
 		steps = 5, aoe = true, hero = 2,
 		source = "Icy Veins 12 Oct · Method 14 Oct · Wowhead 13 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
-		why = { checked = "2026-11-09", interface = 120105 },
+		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [2] = 107428, [3] = 116680, AOE = 115310 },
 	},
@@ -339,7 +345,7 @@ local CARDS = {
 		steps = 5, aoe = true, hero = 2,
 		source = "Method 16 Oct · Icy Veins 12 Oct · Wowhead 13 Oct 2026", -- HERO1 rewritten on these, 22 Oct 2026 (playcard-finish)
 		-- Why lines 11 Oct 2026, docs/WHY_DEMONHUNTER_2026-10-11.md. S1: The Hunt waits for Eye Beam (Eternal Hunt apex).
-		why = { checked = "2026-10-11", interface = 120105 },
+		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [1] = 191427, [3] = 258860, [4] = 162794, [5] = 232893, AOE = 258920 },
 	},
@@ -347,7 +353,7 @@ local CARDS = {
 		steps = 5, aoe = true, hero = 2,
 		source = "Icy Veins 12 Oct · Method 14 Oct · Wowhead 13 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
-		why = { checked = "2026-11-09", interface = 120105 },
+		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [3] = 263642 },
 	},
@@ -356,7 +362,7 @@ local CARDS = {
 		source = "Icy Veins 12 Oct · Method 16 Oct · Wowhead 18 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
 		-- Why lines 11 Oct 2026, docs/WHY_EVOKER_2026-10-11.md. S4 adds Azure Sweep, AOE holds Eternity Surge longer.
-		why = { checked = "2026-11-09", interface = 120105 },
+		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [1] = 375087, [2] = 357208, [4] = 361469, AOE = 357211 },
 	},
@@ -365,7 +371,7 @@ local CARDS = {
 		source = "Icy Veins 12 Oct · Method 13 Oct · Wowhead 13 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
 		-- S4 had no spell (Merithra's Blessing as plain text): now the Reversion button, so the quiz can ask it.
-		why = { checked = "2026-11-09", interface = 120105 },
+		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [3] = 364343, [4] = 1256577, [5] = 360995, AOE = 363534 },
 	},
@@ -373,7 +379,7 @@ local CARDS = {
 		steps = 5, aoe = true, hero = 2,
 		source = "Method 25 Aug · Wowhead 17 Aug · Icy Veins 10 Aug 2026",
 		-- 11 Oct: Fire Breath to the top level unless Upheaval is ready (Icy Veins, Wowhead, APL; Method is stale).
-		why = { checked = "2026-10-11", interface = 120105 },
+		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [3] = 403631, [4] = 357208, [5] = 395160 },
 	},
@@ -383,7 +389,7 @@ local CARDS = {
 		-- 9 Nov 2026 (Rob: "los ook de foute demon hunter zo speel je kaarten op"): HERO1 rewritten for 12.1.5, measured in
 		-- DB2 12.1.5.70783 (452409 resets Voidblade + Soul Immolation, 452415: Collapsing Star resets The Hunt) and the
 		-- three guides (The Hunt still right before Meta; Pierce the Veil + Predator's Wake before every Star).
-		why = { checked = "2026-11-09", interface = 120105 },
+		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
 		quiz = true,
 		quizAnswer = { [2] = 1226019, [5] = 473662 },
 	},
@@ -530,6 +536,10 @@ function ns.PlayCardWhyState(specID)
 		return false, ("checked on %s for interface %d, client is %d: hidden until rechecked")
 			:format(w.checked, w.interface, client)
 	end
+	if w.stampOnly then
+		return true, ("checked on %s; stamped for interface %d on %s WITHOUT a recheck, client is %s")
+			:format(w.checked, w.interface, w.stampOnly, tostring(client))
+	end
 	return true, ("checked on %s for interface %d, client is %s"):format(w.checked, w.interface, tostring(client))
 end
 
@@ -607,9 +617,16 @@ function ns.GetPlayCardQuiz(specID)
 			-- Every mention, not just the first: a step that names the answer twice would give it away.
 			local blanked = text:gsub("{SPELL:" .. answer .. "}", "{BLANK}")
 			local q = Expand(blanked):gsub("{BLANK}", "|cffffffff______|r")
+			-- 14 Dec 2026 (Holy Paladin S3, Sparring 14-12): a spell still visible in the question is no wrong choice.
+			-- "Spend on ______ (with Herald of the Sun: Eternal Flame)" offered Eternal Flame as a wrong answer, while
+			-- for a Herald player it IS the button. Only spells of other steps are the wrong choices.
+			local inStep = {}
+			for id in text:gmatch("{SPELL:(%d+)}") do
+				inStep[tonumber(id)] = true
+			end
 			local wrong = {}
 			for _, id in ipairs(pool) do
-				if id ~= answer then
+				if id ~= answer and not inStep[id] then
 					wrong[#wrong + 1] = id
 				end
 			end
@@ -701,6 +718,20 @@ function ns.PrintPlayCardCheck()
 		local quiz = ns.GetPlayCardQuiz(curID)
 		say(("  spec %s: why lines %s (%s) · quiz: %s"):format(tostring(curID), shown and "SHOWN" or "hidden",
 			reason, quiz and (#quiz .. " questions") or "none"))
+	end
+	-- Cards whose patch stamp was raised without rereading the guides (`stampOnly`): still to recheck.
+	local stamped, rechecked = {}, 0
+	for id, c in pairs(CARDS) do
+		if c.why and c.why.stampOnly then
+			stamped[#stamped + 1] = id
+		elseif c.why then
+			rechecked = rechecked + 1
+		end
+	end
+	table.sort(stamped)
+	say(("  cards rechecked: %d · stamp only, still to recheck: %d"):format(rechecked, #stamped))
+	if #stamped > 0 then
+		say("    " .. table.concat(stamped, " "))
 	end
 	local last = ns._playCardLast
 	if last then

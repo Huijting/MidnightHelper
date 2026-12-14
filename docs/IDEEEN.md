@@ -30,7 +30,10 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Holy Paladin, Unholy DK, Outlaw: ronde A + B (Opus), verslagen in `docs/speltips_1217/`.
 - Gebouwd: Unholy S1/S3/AOE/TERMS, Holy Paladin HERO1/TERMS, Outlaw S4/W4; bronregel + "waarom"-stempel naar 12.1.7.
 - 🔎 Bijvangst (GEMETEN in de code): 37 andere kaarten hebben de stempel 12.1.5, dus hun "waarom"-regels zijn op een
-  12.1.7-client verborgen (`ns.PlayCardWhyState`). Beslissing over de andere 37 specs: Sparring/Rob.
+  12.1.7-client verborgen (`ns.PlayCardWhyState`).
+- ✅ Rob via Sparring 14-12, letterlijk: *"1c en 2 ja"*. 1c: stempel van de 37 nu op 12.1.7 (gemerkt `stampOnly`,
+  gebouwd 14 dec), daarna de 37 nakijken in 12 porties (volgorde in `docs/NEXT_SESSION.md`). 2: Soul Reaper op de
+  Unholy-kaart, gebouwd 14 dec.
 
 ### Drankjes en eten opnieuw nagekeken tegen 12.1.7 (Sparring, 14 dec) — ✅ JA (Rob via Sparring 14-12: *"3. Ja"*) · GEBOUWD 14 dec, wacht op test (TESTLIJST "14 dec (drankjes en eten 12.1.7)")
 - Alle 40 specs: Icy Veins 12.1.7 + Method 12.1.7, ronde A + B. Verslagen in `docs/consumables_1217/`.
