@@ -42,8 +42,10 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    testen) + W4 ("use Execute instead"; Execute met 20 Rage zwakker dan Revenge, AFGELEID uit tooltips). Bronregels
    Icy Veins 30 Nov · Method 10 Dec · Wowhead 13 Oct (Wowhead NIET bijgewerkt voor 12.1.7). `stampOnly` weg bij
    71/72/73; nog 31 te gaan (GEMETEN, grep). quizAnswer nergens veranderd.
-   Niet gebouwd (optioneel, geen fout): Fury Odyn's Fury in S4/"if you have it" in AOE; Arms Ravager-moment in HERO2;
-   Arms AOE-quiz verklapt 845 via "With the Cleave talent" (niet bekeken hoe de quiz blankt).
+   Niet gebouwd (Sparring 14-12: NIET toevoegen, kaarten kort): Fury Odyn's Fury; Arms Ravager-moment.
+   ✅ Quizregel uitgebreid (Sparring 14-12, vaste ja): de naam van het antwoord als GEWOON woord in de zin ("With the
+   Cleave talent, ______") wordt ook blanco (`ns.GetPlayCardQuiz`, hele woord, client-naam, vóór Expand). De regel van
+   b4be05a keek alleen naar {SPELL}-tokens. Hoeveel andere kaarten dit raakt: NIET geteld (de regel dekt ze allemaal).
    Vertaald: en/nl zelf; W1-weglating in alle talen zelf; de rest via mh-writer (van ons).
 
 🧙 **PORTIE 1 MAGE GEBOUWD (Bouwchat 14-12 (3))** — A + B per spec, verslagen `docs/speltips_1217/RONDE_{A,B}_6{2,3,4}_*`.

@@ -46,6 +46,9 @@ Arms, Fury en Protection nagekeken tegen 12.1.7. Alleen te zien met een Warrior 
 - [ ] Wil je de weggehaalde Shield Block-zin terug? Test: druk Shield Block twee keer kort na elkaar. Staat de buff dan
       op ongeveer 12 seconden (in plaats van 6), meld het; dan zetten we de zin terug.
 - [ ] `/mh playcards check`: "stamp only, still to recheck" is nu **31** (was 34).
+- [ ] **Quiz Arms**, AOE-vraag: er staat nu "With the ______ talent, ______ becomes your main button". Het woord
+      Cleave verklapt het antwoord niet meer. (Geldt voor elke quizvraag: staat de naam van het antwoord als gewoon
+      woord in de zin, dan wordt die ook een streepje.)
 
 ## 14 dec (speelkaarten Mage, portie 1) — MIDNIGHT (`/reload` is genoeg)
 

@@ -633,6 +633,17 @@ function ns.GetPlayCardQuiz(specID)
 		if answer and #pool >= 3 then
 			-- Every mention, not just the first: a step that names the answer twice would give it away.
 			local blanked = text:gsub("{SPELL:" .. answer .. "}", "{BLANK}")
+			-- 14 Dec 2026 (Arms AOE, Sparring 14-12): the answer's name as a plain word gives it away too ("With the
+			-- Cleave talent, ______ becomes your main button"). Blank it as well, as a whole word, before the other
+			-- names are filled in (so it can never cut into another spell's name). Uses the client's own name, so it
+			-- works in every language whose text uses that name.
+			local name = C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(answer)
+			if type(name) == "string" and name ~= "" then
+				-- Word edges only where the name itself starts/ends with a letter or digit (a frontier after ")" never fits).
+				local pat = (name:find("^%w") and "%f[%w]" or "") .. name:gsub("[%^%$%(%)%%%.%[%]%*%+%-%?]", "%%%0")
+					.. (name:find("%w$") and "%f[^%w]" or "")
+				blanked = blanked:gsub(pat, "{BLANK}")
+			end
 			local q = Expand(blanked):gsub("{BLANK}", "|cffffffff______|r")
 			-- 14 Dec 2026 (Holy Paladin S3, Sparring 14-12): a spell still visible in the question is no wrong choice.
 			-- "Spend on ______ (with Herald of the Sun: Eternal Flame)" offered Eternal Flame as a wrong answer, while
