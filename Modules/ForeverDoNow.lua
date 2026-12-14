@@ -450,6 +450,22 @@ local ACTS = {
 }
 ns.FOREVER_DONOW_ACTS = ACTS
 
+-- 14 Dec 2026 (Rob via Sparring 14-12, on "Mogen ze in de addon?": "ja dat mag"): Rob's own icons (ComfyUI; trainer 1,
+-- beroep 1, dungeon 3) in front of the trainer, profession and dungeon lines, here and on the overview's Now card.
+-- Size 0 = as tall as the text it stands in.
+local ICON_DIR = "Interface\\AddOns\\MidnightHelper\\Media\\Icons\\"
+local KIND_ICON = {
+	trainer = ICON_DIR .. "dodn_trainer_64.png",
+	profs = ICON_DIR .. "dodn_beroep_64.png",
+	dungeons = ICON_DIR .. "dodn_dungeon_64.png",
+}
+ns.FOREVER_DONOW_KIND_ICON = KIND_ICON
+--- "|T…|t " for a line kind with its own icon, else "".
+function ns.ForeverDoNowIcon(kind)
+	local p = kind and KIND_ICON[kind]
+	return p and ("|T" .. p .. ":0:0|t ") or ""
+end
+
 local Collect -- defined below; ns.ForeverDoNowCollect needs the local
 --- The same lists the window shows, for the overview (pcall'd there).
 function ns.ForeverDoNowCollect()
@@ -1571,7 +1587,12 @@ local function Render(info)
 	local f = Build()
 	f.title:SetText(ns:L("FDONOW_TITLE"))
 	-- line text → " [?]" for the lines whose kind has a topic (the window's own lists hold the same strings as items)
-	local wiw = {}
+	local wiw, ico = {}, {}
+	for _, it in ipairs(info.items or {}) do
+		if type(it.text) == "string" and KIND_ICON[it.kind] then
+			ico[it.text] = ns.ForeverDoNowIcon(it.kind)
+		end
+	end
 	if ns.ForeverWiwLink then
 		for _, it in ipairs(info.items or {}) do
 			local id = it.wiw or WIW_FOR_KIND[it.kind]
@@ -1582,7 +1603,7 @@ local function Render(info)
 		end
 	end
 	local function Q(s)
-		return s .. (wiw[s] or "")
+		return (ico[s] or "") .. s .. (wiw[s] or "")
 	end
 	local lines = {}
 	local wear = info.wear or {}

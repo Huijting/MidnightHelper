@@ -26,6 +26,13 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever "Doe dit nu": eigen icoontjes voor de trainer-, beroepen- en dungeonregel (Rob, 14 dec) — ✅ JA (Rob via Sparring 14-12, op "Mogen ze in de addon?": *"ja dat mag"*) · GEBOUWD 14 dec, wacht op test (TESTLIJST "14 dec (icoontjes Doe dit nu)")
+- Gemaakt door ComfyUI 14-12; Rob koos trainer 1, beroep 1, dungeon 3 (`E:\ComfyMCP\mh_iconen\doe_dit_nu\eindversie\`).
+- Gebouwd: `Media/Icons/dodn_{trainer,beroep,dungeon}_64.png`; `ns.ForeverDoNowIcon(kind)` in ForeverDoNow.lua zet het
+  icoon (zo hoog als de tekst) vóór de regel van soort trainer / profs / dungeons, in het kleine venster én op de
+  Now-kaart van het overzicht (ForeverOverview.lua). Tekst en knoppen bleven gelijk.
+- Vervolg van het wear-icoon-idee hieronder (Rob dacht aan meer icoontjes in Doe dit nu).
+
 ### Rust in dungeons: geen vensters tussen de pulls (Samtat, Discord) — ✅ JA · gebouwd 12 dec, wacht op Robs test
 - Samtat (#general, 12 dec): *"when i get lvl in dungeon, addons shouldn't interrupt tanking with popups"*. Rob via
   Sparring 12-12: *"Ja"*.

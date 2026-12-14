@@ -19,7 +19,11 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (2)) — volgorde van Sparring 14-12** (laatste commit van 14-12 staat hieronder in
    git log; alles gepusht, geen release). Wissel om de context (regel 3 dec).
-   0. **EERST: drie icoontjes voor "Doe dit nu" in de addon.** Rob via Sparring 14-12, letterlijk (op "Mogen ze in de
+   0. ✅ **GEBOUWD door Bouwchat 14-12 (2)**, wacht op Robs test (HERSTART; TESTLIJST "14 dec (icoontjes Doe dit nu)",
+      IDEEEN bovenaan Open). 3 PNG's in `Media/Icons/dodn_*_64.png`; `ns.ForeverDoNowIcon(kind)` (ForeverDoNow.lua) vóór
+      regels van soort trainer/profs/dungeons, in het kleine venster en op de Now-kaart (ForeverOverview.lua, veld `icon`).
+      Niet in het spel gezien. Was:
+      **EERST: drie icoontjes voor "Doe dit nu" in de addon.** Rob via Sparring 14-12, letterlijk (op "Mogen ze in de
       addon?"): *"ja dat mag"*. Bestanden: `E:\ComfyMCP\mh_iconen\doe_dit_nu\eindversie\` → `dodn_trainer_64.png`,
       `dodn_beroep_64.png`, `dodn_dungeon_64.png` (PNG 64x64, zelfde patroon als `dungeons_64.png`; lees `LEESMIJ.md`
       daar). Gekozen: trainer 1, beroep 1, dungeon 3. Zoek eerst hoe `dungeons_64.png` in de code zit (Grep) en doe het net

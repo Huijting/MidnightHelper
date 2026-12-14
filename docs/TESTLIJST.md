@@ -35,6 +35,18 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (icoontjes Doe dit nu) — FOREVER, ⚠️ HERSTART het spel (nieuwe plaatjes; `/reload` is niet genoeg)
+
+Nieuw: jouw drie gekozen icoontjes staan nu vóór drie soorten regels in **Doe dit nu**.
+- [ ] Heb je spells te leren: in het kleine **Doe dit nu**-venster staat het **trainer-icoon** (open boek met gouden
+      veer) vóór "… new to learn now (…)".
+- [ ] Heb je nog plek voor een beroep: het **beroepen-icoon** (hamer en groene flacon) vóór "You can still learn …
+      main profession(s)".
+- [ ] Past er een dungeon bij je level: het **dungeon-icoon** (poort) vóór "Dungeons for your level …".
+- [ ] Open het overzicht (`/mh` → Now): dezelfde icoontjes staan vóór dezelfde regels, ook groot bij de bovenste regel.
+- [ ] Zie je een **groen vierkant of een vraagteken** in plaats van het plaatje: dan is het plaatje niet geladen. Meld het
+      (met screenshot).
+
 ## 14 dec (Druid als beer-tank) — FOREVER (`/reload` is genoeg), met je tank-Druid
 
 Nieuw: je kunt bij Feral kiezen voor beer (tank). Kat blijft standaard.
