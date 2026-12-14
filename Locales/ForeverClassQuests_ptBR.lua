@@ -1713,6 +1713,11 @@ for k, v in pairs({
 	FDQ_CLASS = "missão de classe",
 	FDQ_ARROW_FMT = "seta posta em %s (%s) para \"%s\".",
 	FDQ_NOTE = "Dos guias de missões de masmorra do Zygor; os lugares ainda não foram conferidos no jogo. Os níveis das missões não estão nos nossos dados.",
+	FDQ_SHARE_FMT = "Compartilhar com o grupo (%d)",
+	FDQ_SHARE_TIP = "Oferece ao seu grupo estas missões do seu registro, uma por uma:",
+	FDQ_SHARE_NOGROUP = "Entre num grupo primeiro: compartilhar só funciona com gente do seu grupo.",
+	FDQ_SHARE_NOAPI = "Esta versão do jogo não deixa addons compartilharem missões.",
+	FDQ_SHARE_SENT_FMT = "%d missão(ões) oferecida(s) ao seu grupo. Quem não puder aceitar uma recebe uma mensagem do jogo.",
 	-- 23 Nov 2026: QuestieDB turn-in (ForeverQuestieDB.lua), FQDB_* (mh-writer, not reviewed by a native speaker).
 	FQDB_TURNIN_FMT = "Missão pronta para entregar: \"%s\" para %s, %s (QuestieDB).",
 	FQDB_TURNIN_MORE_FMT = "%d missões prontas para entregar. A mais próxima: \"%s\" para %s, %s (QuestieDB).",

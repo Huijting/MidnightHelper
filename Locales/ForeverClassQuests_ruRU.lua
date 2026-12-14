@@ -1006,6 +1006,11 @@ for k, v in pairs({
 	FDQ_CLASS = "классовое задание",
 	FDQ_ARROW_FMT = "стрелка на %s (%s) для «%s».",
 	FDQ_NOTE = "Из руководств Zygor по заданиям подземелий; места еще не проверены в игре. Уровней заданий в наших данных нет.",
+	FDQ_SHARE_FMT = "Поделиться с группой (%d)",
+	FDQ_SHARE_TIP = "Предлагает вашей группе эти задания из журнала, по одному:",
+	FDQ_SHARE_NOGROUP = "Сначала вступите в группу: делиться можно только с теми, кто в вашей группе.",
+	FDQ_SHARE_NOAPI = "Эта версия игры не дает аддонам делиться заданиями.",
+	FDQ_SHARE_SENT_FMT = "Заданий предложено группе: %d. Кто не может взять задание, получит сообщение от игры.",
 	-- 23 Nov 2026: QuestieDB turn-in (ForeverQuestieDB.lua), FQDB_* (mh-writer, not reviewed by a native speaker).
 	FQDB_TURNIN_FMT = "Можно сдать: «%s» у %s, %s (QuestieDB).",
 	FQDB_TURNIN_MORE_FMT = "Заданий, которые можно сдать: %d. Ближайшее: «%s» у %s, %s (QuestieDB).",

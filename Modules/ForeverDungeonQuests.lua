@@ -499,6 +499,63 @@ local function Row(f, i)
 	return r
 end
 
+--[[ 14 Dec 2026 — idea 5 of 9 (Rob via Sparring 14-12, verbatim: "Ehm, alle 9"; only the IDEA, from another Forever
+	addon — no code). A button offers this dungeon's quests from YOUR log to the group. API names are candidates (seen
+	in other addons, not proof): select the quest (C_QuestLog.SetSelectedQuest(questID), else the classic
+	SelectQuestLogEntry(index)), then QuestLogPushQuest(). Whether a quest can be shared: C_QuestLog.IsPushableQuest(q),
+	else GetQuestLogPushable() after selecting; unknown = try it, the game says no itself. One quest per SHARE_GAP
+	seconds (AFGELEID: the game may refuse rapid pushes). `/mh dungeons quests check` prints the decision and reason. ]]
+local SHARE_GAP = 1.5
+
+--- What the share button would do: { list = { {q, title} }, api = bool, group = bool, why = text }.
+local function ShareState(key)
+	local st = { list = {} }
+	st.api = type(QuestLogPushQuest) == "function"
+		and ((C_QuestLog and C_QuestLog.SetSelectedQuest) or SelectQuestLogEntry) ~= nil
+	st.group = (IsInGroup and IsInGroup()) or false
+	local list = Collect(key)
+	for _, it in ipairs(list or {}) do
+		if it.st == "log" and InLog(it.e.q) then
+			local q, ok, push = it.e.q, true, nil
+			if C_QuestLog and C_QuestLog.IsPushableQuest then
+				ok, push = pcall(C_QuestLog.IsPushableQuest, q)
+			end
+			if not (ok and push == false) then
+				st.list[#st.list + 1] = { q = q, title = Title(q, it.e.en) }
+			end
+		end
+	end
+	st.why = (not st.api and "no share API in this client") or (not st.group and "not in a group")
+		or (#st.list == 0 and "none of this dungeon's quests in your log (or none shareable)") or "ready"
+	return st
+end
+
+local function PushOne(q)
+	if C_QuestLog and C_QuestLog.SetSelectedQuest then
+		pcall(C_QuestLog.SetSelectedQuest, q)
+	elseif SelectQuestLogEntry and C_QuestLog and C_QuestLog.GetLogIndexForQuestID then
+		local ok, idx = pcall(C_QuestLog.GetLogIndexForQuestID, q)
+		if ok and idx then
+			pcall(SelectQuestLogEntry, idx)
+		end
+	end
+	pcall(QuestLogPushQuest)
+end
+
+local function ShareNow(key)
+	local st = ShareState(key)
+	if st.why ~= "ready" then
+		print(PREFIX .. (st.api and ns:L("FDQ_SHARE_NOGROUP") or ns:L("FDQ_SHARE_NOAPI")))
+		return
+	end
+	for i, e in ipairs(st.list) do
+		C_Timer.After((i - 1) * SHARE_GAP, function()
+			PushOne(e.q)
+		end)
+	end
+	print(PREFIX .. ns:L("FDQ_SHARE_SENT_FMT"):format(#st.list))
+end
+
 local function Build()
 	if win then
 		return win
@@ -536,6 +593,35 @@ local function Build()
 	f.note:SetPoint("BOTTOMLEFT", 20, 12)
 	f.note:SetPoint("RIGHT", f, "RIGHT", -24, 0)
 	f.note:SetJustifyH("LEFT")
+	-- 14 Dec 2026, idea 5: share button (bottom right). Shown when this dungeon has quests in your log; greyed out with
+	-- the reason in its tooltip when you are not in a group (the explanation sits on the button, not in chat).
+	local share = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+	share:SetSize(180, 22)
+	share:SetPoint("BOTTOMRIGHT", -24, 8)
+	share:SetMotionScriptsWhileDisabled(true)
+	share:SetScript("OnClick", function()
+		if shownKey then
+			ShareNow(shownKey)
+		end
+	end)
+	share:SetScript("OnEnter", function(self)
+		GameTooltip:SetOwner(self, "ANCHOR_TOP")
+		local st = self.st
+		if st and not st.api then
+			GameTooltip:SetText(ns:L("FDQ_SHARE_NOAPI"), 1, 1, 1, 1, true)
+		elseif st and not st.group then
+			GameTooltip:SetText(ns:L("FDQ_SHARE_NOGROUP"), 1, 1, 1, 1, true)
+		else
+			GameTooltip:SetText(ns:L("FDQ_SHARE_TIP"), 1, 1, 1, 1, true)
+			for _, e in ipairs(st and st.list or {}) do
+				GameTooltip:AddLine("- " .. e.title, 0.9, 0.9, 0.9)
+			end
+		end
+		GameTooltip:Show()
+	end)
+	share:SetScript("OnLeave", GameTooltip_Hide)
+	share:Hide()
+	f.share = share
 	f:SetScript("OnShow", function()
 		Fill()
 	end)
@@ -561,6 +647,17 @@ Fill = function()
 	f.title:SetText(ns:L("FDQ_TITLE_FMT"):format(DungeonName(key)))
 	local list, n, has = Collect(key)
 	f.note:SetText(ns:L("FDQ_NOTE"))
+	local sst = ShareState(key)
+	f.share.st = sst
+	if #sst.list > 0 then
+		f.share:SetText(ns:L("FDQ_SHARE_FMT"):format(#sst.list))
+		f.share:SetEnabled(sst.why == "ready")
+		f.share:Show()
+		f.note:SetPoint("RIGHT", f, "RIGHT", -212, 0)
+	else
+		f.share:Hide()
+		f.note:SetPoint("RIGHT", f, "RIGHT", -24, 0)
+	end
 	local width = W - 60
 	local textW = width - 80
 	local y, i = 0, 0
@@ -727,6 +824,10 @@ function ns.ForeverDungeonQuestsSlash(arg)
 		print(("  %s %d %s: %s%s"):format(it.st or "skip", e.q, Title(e.q, e.en), it.why,
 			e.m and (" · map %d %.1f,%.1f"):format(e.m, e.x, e.y) or ""))
 	end
+	-- 14 Dec 2026, idea 5: the share button's decision and reason
+	local sst = ShareState(key)
+	print(("  share: %s (%d quest(s); push API %s, IsPushableQuest %s, in group %s)"):format(sst.why, #sst.list,
+		tostring(sst.api), tostring(C_QuestLog and C_QuestLog.IsPushableQuest ~= nil), tostring(sst.group)))
 	-- 30 Nov 2026: does the arrow follow the list, and why not
 	print("  follow: " .. tostring(type(ns.db) == "table" and ns.db.fdqFollow or "never started (press Show the way)"))
 end

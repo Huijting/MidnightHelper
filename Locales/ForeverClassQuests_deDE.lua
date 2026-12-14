@@ -1002,6 +1002,11 @@ for k, v in pairs({
 	FDQ_CLASS = "Klassenquest",
 	FDQ_ARROW_FMT = "Pfeil gesetzt zu %s (%s) für \"%s\".",
 	FDQ_NOTE = "Aus den Dungeonquest-Leitfäden von Zygor; die Orte sind noch nicht im Spiel geprüft. Questlevel stehen nicht in unseren Daten.",
+	FDQ_SHARE_FMT = "Mit Gruppe teilen (%d)",
+	FDQ_SHARE_TIP = "Bietet deiner Gruppe diese Quests aus deinem Questlog nacheinander an:",
+	FDQ_SHARE_NOGROUP = "Tritt zuerst einer Gruppe bei: Teilen geht nur mit Leuten in deiner Gruppe.",
+	FDQ_SHARE_NOAPI = "Diese Spielversion lässt Addons keine Quests teilen.",
+	FDQ_SHARE_SENT_FMT = "%d Quest(s) deiner Gruppe angeboten. Wer eine nicht annehmen kann, bekommt eine Meldung vom Spiel.",
 	-- 23 Nov 2026: QuestieDB turn-in (ForeverQuestieDB.lua), FQDB_* (mh-writer, not reviewed by a native speaker).
 	FQDB_TURNIN_FMT = "Bereit zum Abgeben: \"%s\" bei %s, %s (QuestieDB).",
 	FQDB_TURNIN_MORE_FMT = "%d Quests bereit zum Abgeben. Am nächsten: \"%s\" bei %s, %s (QuestieDB).",

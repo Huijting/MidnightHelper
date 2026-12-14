@@ -35,6 +35,15 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (dungeonquests delen) — FOREVER (`/reload` is genoeg)
+
+Open het dungeonquest-venster van een dungeon waarvan je quests in je log hebt (`/mh dungeons quests`).
+- [ ] Rechtsonder staat een knop "Share with group (N)". Niet in een groep: de knop is grijs, en de muis erop zegt
+      "Join a group first". In een groep: de muis erop noemt de quests.
+- [ ] In een groep op de knop drukken: je groepsgenoot krijgt de quests één voor één aangeboden (ongeveer elke 1,5 s).
+      In de chat: "offering N quest(s) to your group". Komt er niets aan? Typ `/mh dungeons quests check` en stuur de
+      regel "share:" (die zegt of het spel de deel-functies heeft; dat konden we niet meten).
+
 ## 14 dec (speelkaarten Hunter, portie 4) — MIDNIGHT (`/reload` is genoeg)
 
 Beast Mastery, Marksmanship en Survival nagekeken tegen 12.1.7. Alleen te zien met een Hunter van die spec.

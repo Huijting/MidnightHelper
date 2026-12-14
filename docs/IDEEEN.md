@@ -1851,6 +1851,17 @@ gebruiken."* Uitslag (bouwchat 15-11, alleen op main, NIET in het spel gezien):
 Hier komt wat Rob goedkeurt, ook wat hij rechtstreeks in de bouwchat vraagt (Rob, 10 nov: *"ja we willen het op 1
 lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met de commit erbij. Na zijn test naar **Af**.
 
+### Forever: knop "Share with group" in het dungeonquest-venster — ✅ JA, GEBOUWD 14 dec, wacht op test
+- Bron: idee 5 van 9 uit andere Forever-addons (alleen het idee, geen code). Rob via Sparring 14-12, letterlijk op de
+  lijst 1-9: *"Ehm, alle 9"*. Spel: F. Voor wie: iedereen in een groep (knop staat er alleen als deze dungeon quests in
+  je log heeft; grijs met uitleg als je niet in een groep zit).
+- Stand: GEBOUWD (Bouwchat 14-12 (5), `/reload`); diagnose in `/mh dungeons quests check` (regel "share:"). Zie
+  TESTLIJST "14 dec (dungeonquests delen)".
+
+### Forever: beer — groene "+Attack Power" op items telt mee — ✅ JA, GEBOUWD 14 dec (8e1c0d6), wacht op test
+- Bron: Sparring 14-12 (vaste ja op bevestigde fouten), na een idee uit de changelog van Forever Coop. Spel: F. Voor
+  wie: Feral die de beer koos. Andere fysieke rollen: AP-gewicht wordt gemeten (Sparring 14-12 (2): keuze a).
+
 ### Forever: upgrade-venster als er gear in je tas valt (Aantrekken / Deze niet), met keuze venster / melding / uit — ✅ JA, GEBOUWD 10 dec, wacht op test
 - Bron: Rob 10 dec (via Sparring 10-12), over het wear-icoon in Doe dit nu, letterlijk: *"Ik vind dit erg klein en bijna
   niet te zien. … Is het idee om een los venster te maken op het moment dat we upgrades hebben om aan te trekken?

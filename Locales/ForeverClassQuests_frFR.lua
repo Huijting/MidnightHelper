@@ -993,6 +993,11 @@ for k, v in pairs({
 	FDQ_CLASS = "quête de classe",
 	FDQ_ARROW_FMT = "flèche placée sur %s (%s) pour \"%s\".",
 	FDQ_NOTE = "Tiré des guides de quêtes de donjon de Zygor ; les endroits ne sont pas encore vérifiés en jeu. Les niveaux des quêtes ne sont pas dans nos données.",
+	FDQ_SHARE_FMT = "Partager au groupe (%d)",
+	FDQ_SHARE_TIP = "Propose à ton groupe ces quêtes de ton journal, une par une :",
+	FDQ_SHARE_NOGROUP = "Rejoins d'abord un groupe : le partage ne marche qu'avec les gens de ton groupe.",
+	FDQ_SHARE_NOAPI = "Cette version du jeu ne laisse pas les addons partager des quêtes.",
+	FDQ_SHARE_SENT_FMT = "%d quête(s) proposée(s) à ton groupe. Qui ne peut pas en prendre une reçoit un message du jeu.",
 	-- 23 Nov 2026: QuestieDB turn-in (ForeverQuestieDB.lua), FQDB_* (mh-writer, not reviewed by a native speaker).
 	FQDB_TURNIN_FMT = "Quête prête à rendre : \"%s\" auprès de %s, %s (QuestieDB).",
 	FQDB_TURNIN_MORE_FMT = "%d quêtes prêtes à rendre. La plus proche : \"%s\" auprès de %s, %s (QuestieDB).",

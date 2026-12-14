@@ -17,6 +17,25 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 14 dec (Bouwchat 14-12) — de stand
 
+⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (6)) — DE RIJ** (Sparring 14-12 (2); Bouwchat (5) wisselt om de context).
+   Klaar in (5): addon-wachter (buiten de repo, `C:\Users\RobHu\Tools\addon_watch\`, Taakplanner dagelijks 07:15),
+   beer-AP (8e1c0d6), portie 4 Hunter (d7560cb), idee 5 deelknop (zie hieronder). Gepusht t/m d7560cb; idee 5 in de
+   commit die dit blok bevat. Geen release.
+   1. **AP-gewicht per fysieke rol** (Sparring-keuze a, zijn keuze, geen letterlijke Rob-ja; vaste ja op bevestigde
+      fouten): ronde A liep bij de wissel, verslagen `docs/forever/AP_GEWICHT_{STR,AGI}_A_2026-12-14.md` (kijk of ze
+      er zijn; anders opnieuw, mh-research-a). Dan ronde B (`mh-research`, Opus), dan bouwen: `minor.ATTACK_POWER` (en
+      evt. ranged AP voor Hunter) in de rijen van `ForeverMainStats.lua`; `STAT_KEY.ATTACK_POWER` leest hij al
+      (ForeverQuestHint.lua). Rol zonder bron = terugval (b): bij AP op een item GEEN oordeel (zoals `spellUnknown`).
+   2. **Idee 3** — dood in een dungeon/raid: pijl naar de ingang. Sweep (GEMETEN): corpse-pijl `ForeverTravel.lua`
+      2213-2293, stopt stil in een instance (2506-2510, reden "(instance?)" = AFGELEID), ingangen in `ForeverDungeons.lua:58`
+      (35 rijen) + Onyxia `ForeverRaidGuideData.lua:28`, diagnose `/mh ghost`. Eerst meten wat C_DeathInfo in een
+      instance geeft (via `/mh ghost why`, Rob).
+   3. **Idee 4** — Tier 1-token: bij welke NPC/quest inleveren. Nu alleen `FDG_ONY_L4` "for Hunter, Mage and Druid"
+      (enUS:7192, ForeverRaidGuideData.lua:82). Geen NPC/quest in Modules (GEMETEN). Uit QuestieDB/DB2 meten.
+   4. Daarna om en om: speltips-portie 5 (Priest 256, 257, 258 + 258 S3 quiz-override) en een idee (1 meten, 2, 6, 8, 7,
+      9; lijst op Notion-kaartje "Ideeën uit andere Forever-addons"). Elk idee: IDEEEN, TESTLIJST, `/mh`-diagnose, alle
+      talen. Echte keuzes kort naar Sparring met advies.
+
 ⏭️⏭️⏭️ **VOOR DE OPVOLGER — SPELTIPS: DE 37 ANDERE SPECS NAKIJKEN** (Rob via Sparring 14-12, letterlijk: *"1c en 2 ja"*;
    1c = eerst de stempel, dan nakijken). ✅ Stempel GEBOUWD: de 37 kaarten hebben `why = { …, interface = 120107,
    stampOnly = "2026-12-14" }` (PlayCards.lua) = stempel ZONDER controle. `/mh playcards check` telt en noemt ze ("stamp
@@ -32,6 +51,13 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    Ook gedaan op "2 ja": Soul Reaper (343294) + Reaping (377514) achter Unholy S2, quizAnswer [2] = Putrefy. En de
    quiz (vaste ja): een spell die in de vraag zelf staat is geen fout antwoord meer (Holy Paladin S3 bood Eternal
    Flame aan als fout, terwijl het voor Herald de knop IS).
+
+🤝 **IDEE 5 GEBOUWD: "Share with group" in het dungeonquest-venster (Bouwchat 14-12 (5))** — idee 5 van de 9
+   Forever-ideeën (Rob via Sparring 14-12: *"Ehm, alle 9"*; alleen ideeën, niets overnemen). `ForeverDungeonQuests.lua`
+   ShareState/PushOne/ShareNow: quests met status "log" van deze dungeon, IsPushableQuest als die er is, één per 1,5 s
+   (AFGELEID). API-namen (SetSelectedQuest/SelectQuestLogEntry + QuestLogPushQuest) = kandidaten uit andere addons, NIET
+   gemeten → knop controleert `type(...)`, diagnose `/mh dungeons quests check` regel "share:". Teksten in alle
+   Forever-talen (FDQ_SHARE_*; itIT valt terug op en, zoals de rest van FDQ). TESTLIJST "14 dec (dungeonquests delen)".
 
 🏹 **PORTIE 4 HUNTER GEBOUWD (Bouwchat 14-12 (5))** — A + B per spec (6× `mh-research`), verslagen
    `docs/speltips_1217/RONDE_{A,B}_25{3,4,5}_*`. Volgende portie = 5 Priest 256, 257, 258 (+ 258 S3 quiz-override 335467!).

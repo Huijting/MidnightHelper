@@ -7327,6 +7327,12 @@ ns._mhLocales.enUS = {
 	FDQ_CLASS = "class quest",
 	FDQ_ARROW_FMT = "arrow set to %s (%s) for \"%s\".",
 	FDQ_NOTE = "From Zygor's dungeon quest guides; places not yet checked in the game. Quest levels are not in our data.",
+	-- 14 Dec 2026 (idea 5 of 9, Rob via Sparring 14-12: "Ehm, alle 9"): share this dungeon's quests from your log.
+	FDQ_SHARE_FMT = "Share with group (%d)",
+	FDQ_SHARE_TIP = "Offers these quests from your log to your group, one by one:",
+	FDQ_SHARE_NOGROUP = "Join a group first: sharing only works with people in your group.",
+	FDQ_SHARE_NOAPI = "This game version does not let addons share quests.",
+	FDQ_SHARE_SENT_FMT = "offering %d quest(s) to your group. Someone who cannot take one gets a message from the game.",
 	-- 23 Nov 2026: QuestieDB read live, only where MH has no place of its own (ForeverQuestieDB.lua; Rob: "Ik volg jullie
 	-- advies weer."). FQDB_TURNIN_FMT: %s = quest title, %s = NPC, %s = zone. FQDB_TURNIN_MORE_FMT: %d = how many, then
 	-- the same three. FQDB_ARROW_FMT: %s = NPC, %s = zone, %s = quest title. "QuestieDB" is an addon name: never translate.
