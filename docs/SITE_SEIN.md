@@ -28,6 +28,16 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 14 dec 2026 — Forever Extras: library books voor elke class + 8 kleine gratis tassen
+- Tag + commit:   geen tag / de commit die deze regel bevat
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, niet getest)
+- Speler ziet:    In het Forever-overzicht, tab Extras: een rij "Library books (every class)" met hoeveel boeken je
+                  inleverde en de volgende beloning, en 8 kleine tassen uit gewone quests (8-12 vakjes) met "Help me with this".
+- Knoplabels:     FCQ_LIB_TITLE, FCQ_EXTRA_HELP
+- Commando's:     geen nieuwe
+- Spel:           Forever
+
 ## 12 dec 2026 — RELEASE 5.19.0 (Forever: raids in de bazengids, threat meter, "Stuck on a quest?", "I have some time"; rust in dungeons; FAQ-tab)
 - Tag + commit:   v5.19.0 / 823dd8c, run 49021923683 groen
 - Status:         staat op CurseForge (GEMETEN, CF-API 12 dec): 10254992 MidnightHelper-v5.19.0.zip (12.0.7-12.1.7),

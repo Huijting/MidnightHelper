@@ -8652,6 +8652,18 @@ ns._mhLocales.enUS = {
 	FCQ_OBJ_HY_MAIL = "Get the 4 letters from the yetis east of the town (the quest text says north)",
 	-- FCQ_RB_BODY: %s item, %d level, then Tanaris, Winterspring, Burning Steppes (client)
 	FCQ_RB_BODY = "%s: a bag with 16 slots. Four quests from level %d, for every class. It starts on the beach in %s, then a swim out to sea, then %s and %s. Rogues and Druids: while the bag is equipped, your stealth is 2 levels weaker.",
+	-- 14 Dec 2026 (idee 8): small free bags from ordinary quests, and library books for every class
+	FCQ_FB_BODY_FMT = "%s: a small free bag with %d slots, from a quest. It starts at %s in %s, from level %d.%s",
+	FCQ_FB_TIP_NALPAK = "in a small cave above the entrance of Wailing Caverns: climb the hill and drop down",
+	FCQ_FB_NOTE_DEVIATE = "You pick one reward: take the bag. The 20 Deviate Hides drop slowly from elite deviates in and around Wailing Caverns: easier with a group.",
+	FCQ_FB_NOTE_ELITE = "First an elite quest: kill Ol' Sooty and bring his head to Daryl. Bring a friend.",
+	FCQ_FB_NOTE_SERIES = "This is the last of three Night Watch quests from her, and you pick one reward: take the bag.",
+	FCQ_FB_NOTE_RARE = "The item for this quest drops rarely: it can take a while.",
+	FCQ_FB_NOTE_SPIDER = "The silk comes from spiders in %s. You pick one reward: this bag or another one.",
+	FCQ_LIB_TITLE = "Library books (every class)",
+	FCQ_LIB_BODY_FMT = "Old books lie on tables all over the world. Click one and hand it in at a librarian: %s in %s or %s in %s. Each book gives a little XP and silver. At 10, 20, 25 and 35 books the librarian has a reward: you pick one of two or three items. The last one comes from the mage trainer next to the librarian.",
+	FCQ_LIB_ST_FMT = "You handed in %d books. Next reward at %d books (from level %d).",
+	FCQ_LIB_ST_ALL_FMT = "You handed in %d books and took all four rewards.",
 	FCQ_RB_TIP_SWIM = "out at sea, on the oil rig: drink the quest's potion (faster swimming) and swim south, past the first island, to the rig; take the ramp to the top. You swim through the fatigue zone, so do not stop. Players say other swim effects do not add up with the potion. Lost the potion? A vendor in Booty Bay sells a new one.",
 	FCQ_RB_TIP_CAMP = "on a table in the camp",
 	-- The free first mount (level 40, per race). FCQ_MOUNT_BODY: %d level, %s the zone of your race's riding trainer (client)

@@ -35,6 +35,17 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (gratis tassen + library books) — FOREVER (`/reload` is genoeg)
+
+Idee 8: in het Forever-overzicht, tab Extras.
+- [ ] Onderaan Extras staat "Library books (every class)", ook op een character dat geen mage is. Je ziet hoeveel boeken
+      je inleverde en bij hoeveel de volgende beloning komt. Klopt het aantal ongeveer?
+- [ ] Alliance, low level: staan er kleine tassen bij, zoals Old Blanchy's Feed Pouch (Westfall) en Wizbang's Gunnysack
+      (Darkshore)? Horde: Scuffed Shipping Crate (Ratchet) en Spidersilk Pouch (Mulgore)?
+- [ ] Druk bij één tas op "Help me with this": wijst de pijl naar de juiste persoon? Een tas die je al hebt of waarvan
+      je de quest al deed, staat op "done".
+- [ ] Horde, met 10+ library books: geeft Owen Thadd in Undercity je de beloning (quest "10 boeken")?
+
 ## 14 dec (Warlock-speltips 12.1.7) — MIDNIGHT (`/reload` is genoeg)
 
 Portie 7: de speelkaarten van Affliction, Demonology en Destruction Warlock zijn nagekeken.

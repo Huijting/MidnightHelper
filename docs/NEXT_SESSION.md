@@ -35,9 +35,20 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      Shadowburn AFGELEID) → TESTLIJST.
    - Vertaald: en/nl zelf, de/fr/es/pt/it/ru + esMX (3 sleutels die daar staan) via mh-writer; check_drift: precies
      deze 11 gedrift, --mark (77 taal-regels). Nog 15 `stampOnly` (GEMETEN). TESTLIJST "14 dec (Warlock-speltips)".
-   - Idee 8 (Library books + tassen-quests): ronde A loopt (`mh-research-a`), verslag
-     `C:\Users\RobHu\Tools\verhuizing\idee8_library_tassen_A_2026-12-14.md`. MH heeft al: mage-boeken
-     (ForeverClassQuests.lua r.3066) en tassen-extra's (7 dec).
+
+📚 **IDEE 8 GEBOUWD (Bouwchat 14-12 (8))** — library books voor elke class + 8 kleine gratis tassen, in de Extras-tab
+   (opt-in, nooit in Doe dit nu; Sparring 14-12: bouwen zonder voorleggen, achteraf melden). Onderzoek A + B + namen:
+   `C:\Users\RobHu\Tools\verhuizing\idee8_{library_tassen_A,library_tassen_B,namen}_2026-12-14.md`.
+   - `ForeverClassQuests.lua`: blok "Small free bags" (na de Red Bag) met `FreeBag(...)` → CHAINS.ALL, key `fb_<naam>`,
+     één gedeelde tekst FCQ_FB_BODY_FMT + notitie FCQ_FB_NOTE_*. Tassen: 2082 (1003, A), 1537 (151, A), 277332 (97253,
+     beide), 918 (1486 Wailing Caverns, beide), 270017 (271 → 531, A, elite), 1729 (58, A), 3352 (470, A), 276891
+     (96260, H). Niet: Captain Sander's Booty Bag (kistje, ~87%).
+   - `ns.ForeverLibraryRow()` (boven ItemName): telt voltooide BOOK_QUESTS + volgende beloning (78150/79536/82208/84394 =
+     10/20/25/35 boeken). Rij onderaan ForeverExtrasList, geen knop. Toont nooit "x van 40": 81951 bestaat niet op
+     Wowhead Forever (B).
+   - NPC/object-namen per taal GEMETEN (Wowhead Forever ?locale=; 2 fr, 3 de, 6 es, 7 ru, 8 pt, 11 esMX).
+   - NIET GEMETEN: wie de beloningsquests aan de Horde geeft; inleveren 470/96260 bij dezelfde npc (AFGELEID).
+   - Volgende: idee 7 (route-lijn boot/zeppelin), dan 9 (groot); portie 8 Monk ertussen.
 
 ⏭️⏭️⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (8)) — DE RIJ** (Bouwchat (7) wisselt om de context; alles gepusht t/m
    de commit die dit blok bevat; geen release). Klaar in (7): idee 2 talentrand (ecba622), portie 6 Shaman (e37785b),

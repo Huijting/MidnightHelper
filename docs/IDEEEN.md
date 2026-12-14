@@ -1886,6 +1886,18 @@ lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met d
 - Stand: GEBOUWD (Bouwchat 14-12 (7), `/reload`); diagnose `/mh talent glow`, test zonder vrij punt `/mh talent glow
   test`. Of Forever's venster de knop per node laat vinden = NIET GEMETEN. Zie TESTLIJST "14 dec (talentvenster)".
 
+### Forever: library books voor elke class + kleine gratis tassen-quests — ✅ JA, GEBOUWD 14 dec, wacht op test
+- Bron: idee 8 van 9 uit andere Forever-addons (Forever Coop, geen licentie: alleen het idee, geen code of data). Rob
+  via Sparring 14-12, letterlijk op de lijst 1-9: *"Ehm, alle 9"*. Spel: F. Voor wie: iedereen, opt-in in de Extras-tab
+  (nooit in Doe dit nu, niets dat vanzelf opduikt).
+- Wat: rij "Library books (every class)" met je aantal ingeleverde boeken en de volgende beloning (10/20/25/35 boeken).
+  Plus 8 kleine tassen (8-12 vakjes) als extra met "Help me with this": Wizbang's Gunnysack, Old Blanchy's Feed Pouch,
+  Scuffed Shipping Crate, Deviate Hide Pack, Hunting Satchel, Gunnysack of the Night Watch, Ooze-covered Bag, Spidersilk
+  Pouch. Niet: Captain Sander's Booty Bag (kistje, tas ~87%, plek niet gemeten).
+- Onderzoek A + B: `C:\Users\RobHu\Tools\verhuizing\idee8_library_tassen_{A,B}_2026-12-14.md`. Stand: GEBOUWD (Bouwchat
+  14-12 (8)). NIET GEMETEN: wie de beloningsquests aan de Horde geeft; of boek 81951 in Forever bestaat. TESTLIJST
+  "14 dec (gratis tassen + library books)".
+
 ### Forever: run-log per dungeon — tijd, doden, XP, geld, snelste tijd — ✅ JA, GEBOUWD 14 dec, wacht op test
 - Bron: idee 6 van 9 uit andere Forever-addons (DungeonJournal; alleen het idee, geen code). Rob via Sparring 14-12,
   letterlijk op de lijst 1-9: *"Ehm, alle 9"*. Spel: F. Voor wie: iedereen (in de bazengids, blok "Your runs here";

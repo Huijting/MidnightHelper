@@ -2174,6 +2174,58 @@ do
 	end)
 end
 
+-- Small free bags from ordinary quests (14 Dec 2026, idee 8 of the Forever-addon ideas; Rob via Sparring 14-12: "Ehm, alle
+-- 9"). Idea from Forever Coop (no licence: only the idea, no code, no data taken over). Facts: ronde A + B,
+-- Tools\verhuizing\idee8_library_tassen_{A,B}_2026-12-14.md (Wowhead Forever quest/npc tooltips 14 Dec 2026, Zygor places).
+-- One shared text (FCQ_FB_BODY_FMT) + an optional note per bag. Left out: Captain Sander's Booty Bag (quest 140 gives a
+-- locker with the bag ~87% of the time; earlier quest ids and the place NOT GEMETEN). UiMap ids as used elsewhere in MH.
+do
+	local FB = {
+		buzz323 = { npc = "Buzzbox 323", obj = 17184, m = 1439, x = 51.28, y = 24.58, pickup = true },
+		buzz525 = { npc = "Buzzbox 525", obj = 17185, m = 1439, x = 41.40, y = 80.56 },
+		verna = { npc = "Verna Furlbrow", id = 238, m = 1436, x = 59.8, y = 19.6 },
+		wrenix = { npc = "Wrenix the Wretched", id = 7161, m = 1413, x = 63.0, y = 36.4 },
+		nalpak = { npc = "Nalpak", id = 5767, m = 1413, x = 45.98, y = 35.66, tip = "FCQ_FB_TIP_NALPAK" },
+		daryl = { npc = "Daryl the Youngling", id = 1187, m = 1432, x = 83.4, y = 65.2 },
+		vyrin = { npc = "Vyrin Swiftwind", id = 1156, m = 1432, x = 81.8, y = 64.2 },
+		althea = { npc = "Commander Althea Ebonlocke", id = 264, m = 1431, x = 73.4, y = 46.8 },
+		sida = { npc = "Sida", id = 2111, m = 1437, x = 11.8, y = 58.0 },
+		yorn = { npc = "Yorn Grimtotem", id = 264072, m = 1412, x = 32.4, y = 20.0 },
+	}
+	-- bag item, fallback name, slots, required level, faction(s), quests, optional note key, optional unsure line
+	local function FreeBag(key, item, name, slots, level, factions, quests, note, unsure)
+		for _, faction in ipairs(factions) do
+			CHAINS.ALL[#CHAINS.ALL + 1] = { key = "fb_" .. key, general = true, optIn = true, low = true, always = true,
+				doneItem = item, nameItem = item, nameFallback = name, extraBody = "FCQ_FB_BODY_FMT", level = level,
+				faction = faction, quests = quests, unsure = unsure and { unsure } or nil,
+				bodyArgs = function(c, H)
+					local giver = c.quests[1].from
+					return H.Chain(c), slots, H.Npc(giver), H.Zone(giver.m), c.level,
+						note and (" " .. ns:L(note):format(H.Zone(1442))) or ""
+				end }
+		end
+	end
+	local ALLI, HORDE, BOTH = { "Alliance" }, { "Horde" }, { "Alliance", "Horde" }
+	FreeBag("wizbang", 2082, "Wizbang's Gunnysack", 8, 7, ALLI, { { q = 1003, from = FB.buzz323, to = FB.buzz525 } }, nil,
+		"quest 1003 is itself called 'Buzzbox 525' and follows 1002 'Buzzbox 323' (series 827, 411, 323, 525); the card"
+			.. " starts at the last one")
+	FreeBag("blanchy", 1537, "Old Blanchy's Feed Pouch", 8, 9, ALLI, { { q = 151, from = FB.verna, to = FB.verna } })
+	FreeBag("crate", 277332, "Scuffed Shipping Crate", 8, 9, BOTH, { { q = 97253, from = FB.wrenix, to = FB.wrenix } })
+	FreeBag("deviate", 918, "Deviate Hide Pack", 10, 13, BOTH, { { q = 1486, from = FB.nalpak, to = FB.nalpak } },
+		"FCQ_FB_NOTE_DEVIATE")
+	FreeBag("hunting", 270017, "Hunting Satchel", 10, 15, ALLI, {
+		{ q = 271, from = FB.vyrin, to = FB.daryl },
+		{ q = 531, from = FB.daryl, to = FB.vyrin },
+	}, "FCQ_FB_NOTE_ELITE", "271 needs 'A Hunter's Challenge' first (Wowhead Forever quest 271); the card starts at 271")
+	FreeBag("nightwatch", 1729, "Gunnysack of the Night Watch", 10, 18, ALLI,
+		{ { q = 58, from = FB.althea, to = FB.althea } }, "FCQ_FB_NOTE_SERIES",
+		"the two earlier Night Watch quests are not in the chain: the card starts at the third (58)")
+	FreeBag("ooze", 3352, "Ooze-covered Bag", 10, 19, ALLI, { { q = 470, from = FB.sida, to = FB.sida } },
+		"FCQ_FB_NOTE_RARE", "hand-in at Sida herself: AFGELEID (ronde B names only the giver)")
+	FreeBag("spidersilk", 276891, "Spidersilk Pouch", 12, 23, HORDE, { { q = 96260, from = FB.yorn, to = FB.yorn } },
+		"FCQ_FB_NOTE_SPIDER", "hand-in at Yorn himself: AFGELEID; the other choice (Spidersilk Sack) NOT GEMETEN")
+end
+
 -- The free first mount at level 40, per race (extras_data_mount_2026-12-07.md). Two quests: "Learning to Ride" (objective
 -- 1 = learn Apprentice Riding: you buy it at the trainer; 100 gold, 90 at Honored: Wowhead guide Nodge 21 Nov 2026,
 -- Warcraft Tavern, tassen_B row 3; Zygor's discountgold(…, 1000000)) and "Your First <mount>" (look at the mounts
@@ -2824,6 +2876,14 @@ local NPC_NAMES = {
 	[243815] = { deDE = "Sebelia", frFR = "Sebelia", esES = "Sebelia", ptBR = "Sabélia", ruRU = "Себелия" },
 	[11118] = { deDE = "Gastwirt Vizzie", frFR = "Aubergiste Vizzie", esES = "Tabernera Vizzie", esMX = "Tabernera Vizzie", ptBR = "Estalajadeira Vizzi", ruRU = "Хозяйка таверны Виззи" },
 	[228216] = { ruRU = "Нами" },
+	-- 14 Dec 2026 (idee 8, free bags + library): Wowhead Forever npc tooltips per locale (Tools\verhuizing\idee8_namen_2026-12-14.md)
+	[238] = { deDE = "Verna Furlbrow", frFR = "Verna Froncebouille", esES = "Verna Cejade", esMX = "Verna Cejade", ptBR = "Vera Taturana", ruRU = "Верна Хмуробров" },
+	[5767] = { ruRU = "Налпак" },
+	[1187] = { deDE = "Daryl der Jüngling", frFR = "Daryl le Jeune", esES = "Daryl el Jovenzuelo", esMX = "Daryl el Jovenzuelo", ptBR = "Dário, o Novato", ruRU = "Дэрил Юный" },
+	[1156] = { esES = "Vyrin Vientoveloz", esMX = "Vyrin Vientoveloz", ptBR = "Vyrin Velozvento", ruRU = "Вайрина Быстрый Ветер" },
+	[264] = { deDE = "Kommandantin Althea Ebonlocke", frFR = "Commandant Althea Ebonlocke", esES = "Comandante Althea Cerranegro", esMX = "Comandante Althea Cerranegro", ptBR = "Comandante Aldora Ebanez", ruRU = "Командир Алтея Чернодрев" },
+	[2111] = { frFR = "Sidonie", esES = "Shida", esMX = "Shida", ptBR = "Cida", ruRU = "Сида" },
+	[264072] = { deDE = "Yorn Grimmtotem", frFR = "Yorn Totem-sinistre", esES = "Yorn Tótem Siniestro", esMX = "Yorn Tótem Siniestro", ptBR = "Yorn Temível Totem", ruRU = "Йорн Зловещий Тотем" },
 	-- First mount (7 Dec 2026): extras_data_mount_2026-12-07.md point 7, WH Forever tooltips per locale.
 	[4732] = { esES = "Randal Predatio", esMX = "Randal Predatio", ptBR = "Randal Caçador", ruRU = "Рандал Охотник" },
 	[384] = { esMX = "Katie Cazadora", ptBR = "Carina Caçador", ruRU = "Кати Охотница" },
@@ -2848,6 +2908,9 @@ local NPC_NAMES = {
 -- Objects that give or take a quest (shaman braziers and a shrine, 17 Nov 2026): name per client language, GEMETEN in
 -- Wowhead Forever object tooltips per locale (mh-research). A place with `obj` instead of `id` uses this table.
 local OBJ_NAMES = {
+	-- 14 Dec 2026 (idee 8): Buzzbox 323 / 525, Wowhead Forever object tooltips per locale
+	[17184] = { deDE = "Dröhnkiste 323", frFR = "Bigobox 323", esES = "Caja mecánica 323", esMX = "Caja mecánica 323", ptBR = "Caixazorra 323", ruRU = "Жужжалка 323" },
+	[17185] = { deDE = "Dröhnkiste 525", frFR = "Bigobox 525", esES = "Caja mecánica 525", esMX = "Caja mecánica 525", ptBR = "Caixazorra 525", ruRU = "Жужжалка 525" },
 	[61934] = { deDE = "Kohlenpfanne der schlafenden Flamme", frFR = "Brasero de la Flamme Dormante", esES = "Blandón de la Llama Latente", esMX = "Blandón de la Llama Latente", ptBR = "Braseiro da Chama Latente", ruRU = "Жаровня Дремлющего Пламени" },
 	[113791] = { deDE = "Kohlenpfanne von Everfount", frFR = "Brasero d'Everfount", esES = "Blandón de Siemprefuente", ptBR = "Braseiro da Fonteterna", ruRU = "Жаровня Вечного источника" },
 	[619896] = { deDE = "Vergessener Schrein", frFR = "Sanctuaire oublié", esES = "Santuario olvidado", esMX = "Santuario olvidado", ptBR = "Santuário Esquecido", ruRU = "Забытое святилище" },
@@ -3098,6 +3161,43 @@ local START_BOOKS = {
 		-- The Dalaran Digest (Ambermill) left out: a level 25 book (second check, 18 Nov 2026).
 	},
 }
+
+-- 14 Dec 2026 (idee 8, Forever Coop's idea; facts ronde A + B, Tools\verhuizing\idee8_library_tassen_{A,B}_2026-12-14.md):
+-- every class can hand books in (78124: Side Both, no class line, GEMETEN; the other 39 AFGELEID). Rewards = quests
+-- 78150 (10 books, req 1), 79536 (20, req 20), 82208 (25, req 35; "25" from comments only), 84394 (35, req 50; Jennea
+-- Cannon 5497 / Oran Snakewrithe 7825, the mage trainers next to the librarians; who gives it to the Horde NOT GEMETEN).
+-- The game counts handed-in books (AFGELEID from comments), so we count completed BOOK_QUESTS. 81951 does not exist on
+-- Wowhead Forever (B): that is why the row shows a count and the next reward, never "x of 40".
+function ns.ForeverLibraryRow()
+	if not (C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted) then
+		return nil
+	end
+	local n = 0
+	for _, q in ipairs(BOOK_QUESTS) do
+		if C_QuestLog.IsQuestFlaggedCompleted(q) then
+			n = n + 1
+		end
+	end
+	local tiers = { { q = 78150, books = 10, level = 1 }, { q = 79536, books = 20, level = 20 },
+		{ q = 82208, books = 25, level = 35 }, { q = 84394, books = 35, level = 50 } }
+	local nextTier
+	for _, t in ipairs(tiers) do
+		if not C_QuestLog.IsQuestFlaggedCompleted(t.q) then
+			nextTier = t
+			break
+		end
+	end
+	local garion = { npc = "Garion Wendell", id = 211033 }
+	local owen = { npc = "Owen Thadd", id = 211022 }
+	local e = { key = "library", title = ns:L("FCQ_LIB_TITLE"), done = nextTier == nil,
+		body = ns:L("FCQ_LIB_BODY_FMT"):format(NpcName(garion), ZoneName(1453), NpcName(owen), ZoneName(1458)) }
+	if nextTier then
+		e.state = ns:L("FCQ_LIB_ST_FMT"):format(n, nextTier.books, nextTier.level)
+	else
+		e.state = ns:L("FCQ_LIB_ST_ALL_FMT"):format(n)
+	end
+	return e
+end
 
 local function ItemName(id, fallback)
 	if C_Item and C_Item.GetItemNameByID then
@@ -4604,6 +4704,13 @@ function ns.ForeverExtrasList()
 				end
 			end
 			out[#out + 1] = e
+		end
+	end
+	-- 14 Dec 2026 (idee 8): library books are for every class; one row with your count, no button.
+	if ns.ForeverLibraryRow then
+		local ok, row = pcall(ns.ForeverLibraryRow)
+		if ok and row then
+			out[#out + 1] = row
 		end
 	end
 	return out
