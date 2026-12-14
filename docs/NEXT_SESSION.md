@@ -62,12 +62,27 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    Bevestigde fouten bouwen (vaste ja), niet-gemeten beweringen eruit, vertalen via mh-writer, check_drift --mark, lint.
    Eén à twee porties per bouwchat, wissel volgens de 3-dec-regel. Volgorde (portie → specs):
    1. ✅ Mage 62, 63, 64 (Bouwchat 14-12 (3); zie hieronder) · 2. ✅ Warrior 71, 72, 73 (Bouwchat 14-12 (4)) · 3. ✅ Druid 102, 103, 104, 105 · 4. ✅ Hunter 253, 254, 255 (Bouwchat 14-12 (5)) ·
-   5. Priest 256, 257, 258 · 6. Shaman 262, 263, 264 · 7. Warlock 265, 266, 267 · 8. Monk 268, 269, 270 ·
+   5. ✅ Priest 256, 257, 258 (Bouwchat 14-12 (6)) · 6. Shaman 262, 263, 264 · 7. Warlock 265, 266, 267 · 8. Monk 268, 269, 270 ·
    9. Demon Hunter 577, 581, 1480 · 10. Evoker 1467, 1468, 1473 · 11. Paladin 66, 70 + DK 250, 251 ·
    12. Rogue 259, 261.
    Ook gedaan op "2 ja": Soul Reaper (343294) + Reaping (377514) achter Unholy S2, quizAnswer [2] = Putrefy. En de
    quiz (vaste ja): een spell die in de vraag zelf staat is geen fout antwoord meer (Holy Paladin S3 bood Eternal
    Flame aan als fout, terwijl het voor Herald de knop IS).
+
+✝️ **PORTIE 5 PRIEST GEBOUWD (Bouwchat 14-12 (6))** — A + B per spec (6× `mh-research`), verslagen
+   `docs/speltips_1217/RONDE_{A,B}_25{6,7,8}_*`. Volgende portie = 6 Shaman 262, 263, 264.
+   - Disc 256: alle teksten OK. Quiz S2 vroeg Void Shield 1253593 (30 s knopwissel van 17, geen bekende spell → stil
+     overgeslagen, AFGELEID) → quizAnswer { [2] = 17, [3] = 47540, [4] = 585, AOE = 194509 }. HERO2 Oracle blijft (Icy +
+     Method tegen Wowhead 13 okt).
+   - Holy 257: HERO1 Surge of Light op Prayer of Healing alleen met Spiritwell 1247178 (keuzeknoop met Realized
+     Potential; Method 10 dec: Spiritwell voor raid) → "Took {SPELL:1247178}? Then spend…". Quiz [3] = 2061 (vroeg het
+     passieve talent 109186).
+   - Shadow 258: S3 noemde 335467 2x (quiz-override, de 258 S3 van de lijst) → 1x, alle talen. HERO1 "cast it if
+     {SPELL:335467} is on the target" (Icy + Method letterlijk). TERMS blijft (PowerType INSANITY RegenCombat 0, GEMETEN).
+   - Vertaald: alles zelf (en/nl/de/fr/es/pt/it/ru; esMX heeft deze sleutels niet), check_drift --mark (21 taal-regels).
+   - Nog 21 `stampOnly` (GEMETEN). Quiz-overrides 2x genoemd: nog 2 (269 S1, 1473 S4).
+   - ⚠️ check_drift toont 4 andere gedrifte sleutels die NIET van deze portie zijn: CODEX_VENOMSTONE_BODY,
+     FWIW_POISONS_B, GEARLADDER_FOOT, MBUFF_EUI_OVERLAP_HINT (+ nlNL 1 extra). Niet aangeraakt.
 
 🤝 **IDEE 5 GEBOUWD: "Share with group" in het dungeonquest-venster (Bouwchat 14-12 (5))** — idee 5 van de 9
    Forever-ideeën (Rob via Sparring 14-12: *"Ehm, alle 9"*; alleen ideeën, niets overnemen). `ForeverDungeonQuests.lua`

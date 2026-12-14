@@ -35,6 +35,17 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (Priest-speltips 12.1.7) — MIDNIGHT (`/reload` is genoeg)
+
+Portie 5: de speelkaarten van Discipline, Holy en Shadow Priest zijn nagekeken.
+- [ ] Holy Priest, kaart "How to play", hero-stap Archon: de zin zegt nu "Took Spiritwell? Then spend Surge of Light on
+      Prayer of Healing…".
+- [ ] Shadow Priest, stap 3: Shadow Word: Madness staat er nog maar één keer in. De quiz vraagt bij stap 3 nu Shadow Word:
+      Madness (eerst vroeg hij Voidform, net als bij stap 2).
+- [ ] Discipline Priest, quiz: stap 2 vraagt Power Word: Shield, stap 3 Penance. Op max level slaat de quiz stap 2 niet
+      meer over.
+- [ ] Holy Priest, quiz: stap 3 vraagt Flash Heal.
+
 ## 14 dec (Tier 1-token inleveren) — FOREVER (`/reload` is genoeg)
 
 Idee 4: onder de drie Onyxia-helmtokens staat nu waar je ze inlevert.

@@ -267,26 +267,35 @@ local CARDS = {
 	},
 	[256] = { -- Discipline Priest
 		steps = 4, aoe = true, hero = 2,
-		source = "Icy Veins 12 Oct · Method 13 Oct · Wowhead 13 Oct 2026",
+		source = "Icy Veins 30 Nov · Method 10 Dec · Wowhead 13 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
 		-- Why lines 11 Oct 2026, docs/WHY_PRIEST_2026-10-11.md. S4's last spell is the fallback, AOE's the add-on.
-		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
+		-- 14 Dec 2026: 12.1.7 recheck (A+B, docs/speltips_1217/): every text holds. S2 asked Void Shield 1253593 (a
+		-- 30 s button swap of 17, not a known spell -> silently skipped, AFGELEID): now [2] = 17, so S3 asks Penance.
+		-- HERO2 Oracle for dungeons: Icy 30 Nov + Method 10 Dec against Wowhead 13 Oct.
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
-		quizAnswer = { [3] = 17, [4] = 585, AOE = 194509 },
+		quizAnswer = { [2] = 17, [3] = 47540, [4] = 585, AOE = 194509 },
 	},
 	[257] = { -- Holy Priest
 		steps = 4, aoe = true, hero = 2,
-		source = "Icy Veins 12 Oct · Method 13 Oct · Wowhead 13 Oct 2026",
+		source = "Icy Veins 30 Nov · Method 10 Dec · Wowhead 13 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
-		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
+		-- 14 Dec 2026: 12.1.7 recheck (A+B, docs/speltips_1217/): HERO1 Surge of Light on Prayer of Healing only with
+		-- Spiritwell 1247178 (choice node vs Realized Potential 1272326; Method 10 Dec: Spiritwell for raid). Quiz [3] =
+		-- Flash Heal: without it S3 asked the passive talent 109186.
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
-		quizAnswer = { [2] = 2050, AOE = 64843 },
+		quizAnswer = { [2] = 2050, [3] = 2061, AOE = 64843 },
 	},
 	[258] = { -- Shadow Priest
 		steps = 4, aoe = true, hero = 2,
-		source = "Method 27 Aug · Wowhead 12 Aug · Icy Veins 11 Aug 2026", -- rechecked 3 Oct 2026 (mh-research)
-		-- S1 names Vampiric Touch twice (asked in AOE instead); S2 is about Voidform; S3 ends on Voidform.
-		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
+		source = "Icy Veins 30 Nov · Method 7 Dec · Wowhead 13 Oct 2026",
+		-- S1 names Vampiric Touch twice (asked in AOE instead); S2 is about Voidform.
+		-- 14 Dec 2026: 12.1.7 recheck (A+B, docs/speltips_1217/): S3 named 335467 twice, so the quiz silently asked Voidform
+		-- (S2's question); now once. HERO1: Mind Flay: Insanity only while Shadow Word: Madness is on the target (Icy
+		-- 30 Nov + Method 7 Dec). TERMS kept (PowerType INSANITY RegenCombat 0, GEMETEN; no drain in combat AFGELEID).
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { [1] = 589, [2] = 228260, [3] = 335467 },
 	},
