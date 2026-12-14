@@ -33,6 +33,9 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    - Talenten: ORDERS.DRUID.bear (ForeverTalentNext.lua) = Wowhead L0uki tank-levelgids (7 dec), 24 stappen, 0/34/17;
      ids GEMETEN door A+B. `docs/forever/DRUID_BEER_TALENTEN_{A,B}_2026-12-14.md`. Twijfel B: L0uki is hybride (Furor,
      Predatory Discipline, Shifting Power i.p.v. Thick Hide / Natural Reaction).
+   - Robs test (Druid 22, via Sparring): stats-regel OK, /mh talent OK (L0uki-lijst, volgende = Ferocity).
+     Daarna Rob *"a:"*: de "For <boom>: <talent> (… level N)"-regel onder Coming up (ForeverDoNow.lua, ns.ForeverDirectionTalents)
+     alleen als N ≤ level + 3, voor elke class (was: altijd het volgende talent, ook Primal Bite 40 op level 22).
    - 7 sleutels (FDIR_DRUID_BEAR*, FDIR_DRUID_2_CAT, FGEAR_FERAL_*) in en/nl (zelf) en de/fr/es/pt/ru (mh-writer, van
      ons); itIT bewust Engels zoals alle FDIR-teksten. locale_probe GEMETEN OK.
 

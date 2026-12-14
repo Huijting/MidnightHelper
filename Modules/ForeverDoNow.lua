@@ -940,7 +940,12 @@ function Collect()
 	if band and ns.ForeverDirectionTalents then
 		local _, cls = UnitClass("player")
 		for _, t in ipairs(ns.ForeverDirectionTalents(cls, band)) do
-			if t.level > level then
+			-- 14 Dec 2026 (Rob via Sparring 14-12, on "only within 3 levels?": "a:"): the same window as the heading "next 3
+			-- levels" and the trainer spells above (level + 3). Before, a Druid of 22 read Primal Bite (40) under that heading.
+			-- The list is sorted by level, so the first talent above your level decides: beyond the window = no line.
+			if t.level > level + 3 then
+				break
+			elseif t.level > level then
 				-- t.level already counts the Legacy perk Talented when its rank is readable; otherwise say it can be sooner.
 				out.soon[#out.soon + 1] = ns:L("FDONOW_TALENT_FMT"):format(tree, SpellLink(t.id, SpellName(t.id)), t.level)
 					.. (t.known and "" or ns:L("FDONOW_TALENTED_HINT"))

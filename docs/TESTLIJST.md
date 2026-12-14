@@ -50,6 +50,9 @@ Nieuw: je kunt bij Feral kiezen voor beer (tank). Kat blijft standaard.
       als kat en beer het oneens zijn.
 - [ ] Kies weer gewoon **Feral** (de kat): alles is zoals eerst; de lichtblauwe regel zegt dan "As a bear (tank) …"
       bij items waar de beer het anders ziet.
+- [ ] **Doe dit nu → Coming up (next 3 levels)**: met je Druid van 22 staat daar **geen** regel "For Feral …: Primal
+      Bite (… level 40)" meer. Zo'n talentregel komt pas als het talent binnen 3 levels valt (Primal Bite vanaf level 37).
+      Geldt voor elke class.
 - [ ] Open vraag (alleen jij kunt dit zien): in **Dire Bear Form** (vanaf 40), wordt de groene "+armor" op een item ook
       groter in je armor-cijfer, of alleen de gewone armor? Meld wat je ziet.
 
