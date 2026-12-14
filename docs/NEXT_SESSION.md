@@ -33,6 +33,14 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    quiz (vaste ja): een spell die in de vraag zelf staat is geen fout antwoord meer (Holy Paladin S3 bood Eternal
    Flame aan als fout, terwijl het voor Herald de knop IS).
 
+🐻 **BEER: ATTACK POWER TELT NU MEE (Bouwchat 14-12 (5))** — Sparring 14-12, na een idee uit de changelog van Forever Coop
+   (geen bron). GEMETEN (DB2 Forever 1.60.1.71346): 285 items met item-stat 38 (attack power), 20 ranged AP, 0 feral AP.
+   ForeverQuestHint las AP niet. Nu: `STAT_KEY.ATTACK_POWER` (sleutel GEMETEN in GlobalStrings; dat GetItemStats hem
+   vult = AFGELEID → TESTLIJST) en de beer-rij `minor.ATTACK_POWER = 0.225` (halve Strength; Method Feral Tank 11 dec).
+   Andere rollen: ongewijzigd. Verslag `docs/forever/BEER_ATTACK_POWER_A_2026-12-14.md`.
+   ⏭️ **OPEN (Sparring 14-12 (2): keuze a):** AP-gewicht per fysieke rol (Warrior, Rogue, Hunter, Ret, Enh, kat) meten
+   met mh-research-a + mh-research B, daarna bouwen; rol zonder bron = geen oordeel bij AP op een item (terugval b).
+
 🌳 **PORTIE 3 DRUID GEBOUWD (Bouwchat 14-12 (4))** — A + B per spec (8× `mh-research`, zonder `_probe.py`), verslagen
    `docs/speltips_1217/RONDE_{A,B}_10{2,3,4,5}_*`. Volgende portie = 4 Hunter 253, 254 (+ 254 AOE quiz-override!), 255.
    - Balance 102 (6 FOUT bij B): {SPELL:1233346} = "Solar Eclipse" (DB2) stond overal voor gewoon Eclipse; Elune's

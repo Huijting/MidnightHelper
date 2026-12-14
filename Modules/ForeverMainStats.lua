@@ -224,9 +224,14 @@ local TANK = {
 --   AFGELEID (sims of Wowhead/Method, scaled): Strength 0.45, Agility 0.4-0.64 (here 0.5 = the second main stat, so the
 --   text keeps "Stamina, then Armor, then Agility"), Armor 0.10 below 40 and 0.17 from 40 (Dire Bear doubles it; B).
 --   Intellect and Spirit 0. Open (only a test in game settles it): is green "+armor" multiplied too?
+--   14 Dec 2026 (Sparring 14-12, after Forever Coop's changelog — an idea, not a source): green "+Attack Power" on an
+--   item counted for nothing, so a clear bear upgrade could say "not better". 285 items carry it (ItemSparse stat 38,
+--   GEMETEN). Weight 0.225 = half of Strength (1 Strength = 2 attack power, GEMETEN; Method Feral Tank 11 Dec 2026:
+--   AP 0.22 vs Str 0.49, one source). Spirit stays 0 (Method: "not important for Bears"). Ranged AP: 0 for a bear.
+--   docs/forever/BEER_ATTACK_POWER_A_2026-12-14.md.
 local function BearRow(armorW)
 	return { role = "tank", main = { "STAMINA", "AGILITY" }, stamTie = false, armor = true,
-		minor = { STRENGTH = 0.45, ARMOR = armorW } }
+		minor = { STRENGTH = 0.45, ATTACK_POWER = 0.225, ARMOR = armorW } }
 end
 local BEAR_LOW, BEAR_HIGH = BearRow(0.10), BearRow(0.17)
 local DIRE_BEAR_LEVEL = 40 -- Dire Bear Form (B: GEMETEN)

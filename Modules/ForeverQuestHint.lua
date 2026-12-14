@@ -29,9 +29,13 @@ local PREFIX = "|cffffcc00Midnight Helper:|r "
 local STAT_KEY = {
 	STRENGTH = "ITEM_MOD_STRENGTH_SHORT", AGILITY = "ITEM_MOD_AGILITY_SHORT", INTELLECT = "ITEM_MOD_INTELLECT_SHORT",
 	SPIRIT = "ITEM_MOD_SPIRIT_SHORT", STAMINA = "ITEM_MOD_STAMINA_SHORT",
+	-- 14 Dec 2026 (Sparring 14-12, bear check): 285 Forever items carry attack power as an item stat (ItemSparse stat 38,
+	-- GEMETEN, docs/forever/BEER_ATTACK_POWER_A_2026-12-14.md); the key exists in Forever GlobalStrings (GEMETEN), that
+	-- GetItemStats fills it is AFGELEID. Read for every class; it only COUNTS where a row's `minor` weighs it (the bear).
+	ATTACK_POWER = "ITEM_MOD_ATTACK_POWER_SHORT",
 }
 local STAT_NAME = { STRENGTH = "Strength", AGILITY = "Agility", INTELLECT = "Intellect", SPIRIT = "Spirit",
-	STAMINA = "Stamina" }
+	STAMINA = "Stamina", ATTACK_POWER = "Attack Power" }
 
 -- equipLoc → the inventory slot(s) it would replace (two for rings, trinkets and one-hand weapons).
 local SLOTS = {
@@ -550,7 +554,7 @@ local function Explain(row, main, stamTie, token)
 	if stamTie then
 		shown[#shown + 1] = "STAMINA"
 	end
-	for _, k in ipairs({ "STRENGTH", "AGILITY", "INTELLECT", "SPIRIT", "STAMINA" }) do -- 6 Dec 2026: minor stats too (Armor below)
+	for _, k in ipairs({ "STRENGTH", "AGILITY", "INTELLECT", "SPIRIT", "STAMINA", "ATTACK_POWER" }) do -- 6 Dec 2026: minor stats too (Armor below)
 		if curMinor[k] then
 			shown[#shown + 1] = k
 		end

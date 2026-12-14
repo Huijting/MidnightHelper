@@ -35,6 +35,15 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (beer: Attack Power op items) — FOREVER (`/reload` is genoeg)
+
+Alleen met een Feral Druid die de beer koos. Attack Power op een item telt nu mee (0,225 per punt, een halve Strength).
+- [ ] Houd de muis op een item met een groene regel "+X Attack Power" (bv. Heavy Earthen Gloves, +16 Attack Power). De
+      MH-regel in de tooltip noemt nu "+16 Attack Power" bij het verschil. Staat er géén Attack Power in die regel, typ
+      dan `/dump C_Item.GetItemStats(<itemlink>)` (shift-klik het item in de chat na de haakjes) en stuur de uitkomst:
+      dan geeft het spel de sleutel ITEM_MOD_ATTACK_POWER_SHORT niet, en dat konden we niet meten.
+- [ ] Een item met alleen Attack Power tegen een kaal item van hetzelfde slot: MH zegt nu "beter" (vroeger "niet beter").
+
 ## 14 dec (speelkaarten Druid, portie 3) — MIDNIGHT (`/reload` is genoeg)
 
 Balance, Feral, Guardian en Restoration nagekeken tegen 12.1.7. Alleen te zien met een Druid van die spec.
