@@ -84,10 +84,12 @@ local CARDS = {
 	},
 	[62] = { -- Arcane Mage
 		steps = 5, aoe = true, hero = 2,
-		source = "Icy Veins 12 Oct · Method 16 Oct · Wowhead 16 Oct 2026",
+		source = "Icy Veins 30 Nov · Method 5 Dec · Wowhead 6 Dec 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
 		-- Why lines 11 Oct 2026, docs/WHY_SHAMAN_MAGE_2026-10-11.md.
-		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
+		-- 14 Dec 2026: 12.1.7 recheck (A+B, docs/speltips_1217/): S2 Missiles only under 12 Salvo (15 Spellslinger).
+		-- "lit up" GEMETEN: SpellActivationOverlay row 3685 (Clearcasting -> Missiles).
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { [1] = 365350, [3] = 1295924, AOE = 153626 },
 	},
@@ -102,16 +104,22 @@ local CARDS = {
 	},
 	[63] = { -- Fire Mage
 		steps = 5, aoe = true, hero = 2,
-		source = "Icy Veins 10 Aug · Method 17 Aug · Wowhead 16 Aug 2026", -- rechecked 3 Oct 2026 (mh-research)
-		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
+		source = "Icy Veins 30 Nov · Method 3 Dec · Wowhead 13 Oct 2026",
+		-- 14 Dec 2026: 12.1.7 recheck (A+B, docs/speltips_1217/): MISTAKE saves charges only right before Combustion
+		-- (Method). "lit up" GEMETEN: SpellActivationOverlay rows for Heating Up, Hot Streak, Pyroclasm (screen) and
+		-- Frostfire Empowerment (button mask). [5] = Fireball: Scorch is a choice talent, so at max level without it
+		-- the step's point (Fireball is the filler) was never asked.
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
-		quizAnswer = { [1] = 190319, [3] = 11366, AOE = 1254851 }, -- 23 Oct 2026: the target Flamestrike, the guides' pick
+		quizAnswer = { [1] = 190319, [3] = 11366, [5] = 133, AOE = 1254851 }, -- 23 Oct 2026: the target Flamestrike, the guides' pick
 	},
 	[64] = { -- Frost Mage
 		steps = 5, aoe = true, hero = 2,
-		source = "Icy Veins 10 Aug · Method 11 Aug · Wowhead 29 Aug 2026",
+		source = "Icy Veins 30 Nov · Method 5 Dec · Wowhead 13 Oct 2026",
 		-- Pilot for "why" lines + quiz (Rob, 10 Oct 2026, for Carola). See WHY AND QUIZ below.
-		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" }, -- 11 Oct: Freezing numbers from wago DB2 + TERMS line
+		-- 14 Dec 2026: 12.1.7 recheck (A+B, docs/speltips_1217/): AOE hard-cast Blizzard is weak; MISTAKE true for both
+		-- hero trees (beam +8, cap 20, DB2). "lit up" GEMETEN: SpellActivationOverlay (Brain Freeze, Fingers, Freezing Rain).
+		why = { checked = "2026-12-14", interface = 120107 }, -- 11 Oct: Freezing numbers from wago DB2 + TERMS line
 		quiz = true,
 	},
 	[65] = { -- Holy Paladin

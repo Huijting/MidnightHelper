@@ -28610,13 +28610,13 @@
    "ruRU": "64db2270b1f6c205"
   },
   "PLAYCARD_62_S2": {
-   "deDE": "b48ebfc0d7c90a77",
-   "esES": "b48ebfc0d7c90a77",
-   "frFR": "b48ebfc0d7c90a77",
-   "itIT": "b48ebfc0d7c90a77",
-   "nlNL": "b48ebfc0d7c90a77",
-   "ptBR": "b48ebfc0d7c90a77",
-   "ruRU": "b48ebfc0d7c90a77"
+   "deDE": "5a130a5a27b45e20",
+   "esES": "5a130a5a27b45e20",
+   "frFR": "5a130a5a27b45e20",
+   "itIT": "5a130a5a27b45e20",
+   "nlNL": "5a130a5a27b45e20",
+   "ptBR": "5a130a5a27b45e20",
+   "ruRU": "5a130a5a27b45e20"
   },
   "PLAYCARD_62_S3": {
    "deDE": "b302b9227a909102",
@@ -28739,13 +28739,13 @@
    "ruRU": "28ff8c761ac4eab4"
   },
   "PLAYCARD_63_MISTAKE": {
-   "deDE": "e453eb1786fa6574",
-   "esES": "e453eb1786fa6574",
-   "frFR": "e453eb1786fa6574",
-   "itIT": "e453eb1786fa6574",
-   "nlNL": "e453eb1786fa6574",
-   "ptBR": "e453eb1786fa6574",
-   "ruRU": "e453eb1786fa6574"
+   "deDE": "fd3ff29f6d4a9c6a",
+   "esES": "fd3ff29f6d4a9c6a",
+   "frFR": "fd3ff29f6d4a9c6a",
+   "itIT": "fd3ff29f6d4a9c6a",
+   "nlNL": "fd3ff29f6d4a9c6a",
+   "ptBR": "fd3ff29f6d4a9c6a",
+   "ruRU": "fd3ff29f6d4a9c6a"
   },
   "PLAYCARD_63_S1": {
    "deDE": "c311ddab36215297",
@@ -28844,12 +28844,13 @@
    "ruRU": "ad9313d8a42ca503"
   },
   "PLAYCARD_64_AOE": {
-   "deDE": "b585640dae0da362",
-   "esES": "b585640dae0da362",
-   "frFR": "b585640dae0da362",
-   "itIT": "b585640dae0da362",
-   "ptBR": "b585640dae0da362",
-   "ruRU": "b585640dae0da362"
+   "deDE": "0a0b24c228ba3ebc",
+   "esES": "0a0b24c228ba3ebc",
+   "frFR": "0a0b24c228ba3ebc",
+   "itIT": "0a0b24c228ba3ebc",
+   "nlNL": "0a0b24c228ba3ebc",
+   "ptBR": "0a0b24c228ba3ebc",
+   "ruRU": "0a0b24c228ba3ebc"
   },
   "PLAYCARD_64_HERO1": {
    "ruRU": "7e659ea89524514f"
@@ -28867,7 +28868,13 @@
    "ruRU": "26739413073f3dd9"
   },
   "PLAYCARD_64_MISTAKE": {
-   "ruRU": "eeb81bb58941f739"
+   "deDE": "eda150e1b55a7676",
+   "esES": "eda150e1b55a7676",
+   "frFR": "eda150e1b55a7676",
+   "itIT": "eda150e1b55a7676",
+   "nlNL": "eda150e1b55a7676",
+   "ptBR": "eda150e1b55a7676",
+   "ruRU": "eda150e1b55a7676"
   },
   "PLAYCARD_64_S1": {
    "ruRU": "d4954e624dd9e1e2"

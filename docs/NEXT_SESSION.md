@@ -25,13 +25,25 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    tegelijk, NIET `_probe.py` als er meer helpers lopen (B mag hem als enige). Verslagen `docs/speltips_1217/`.
    Bevestigde fouten bouwen (vaste ja), niet-gemeten beweringen eruit, vertalen via mh-writer, check_drift --mark, lint.
    Eén à twee porties per bouwchat, wissel volgens de 3-dec-regel. Volgorde (portie → specs):
-   1. Mage 62, 63, 64 · 2. Warrior 71, 72, 73 · 3. Druid 102, 103, 104, 105 · 4. Hunter 253, 254, 255 ·
+   1. ✅ Mage 62, 63, 64 (Bouwchat 14-12 (3); zie hieronder) · 2. Warrior 71, 72, 73 · 3. Druid 102, 103, 104, 105 · 4. Hunter 253, 254, 255 ·
    5. Priest 256, 257, 258 · 6. Shaman 262, 263, 264 · 7. Warlock 265, 266, 267 · 8. Monk 268, 269, 270 ·
    9. Demon Hunter 577, 581, 1480 · 10. Evoker 1467, 1468, 1473 · 11. Paladin 66, 70 + DK 250, 251 ·
    12. Rogue 259, 261.
    Ook gedaan op "2 ja": Soul Reaper (343294) + Reaping (377514) achter Unholy S2, quizAnswer [2] = Putrefy. En de
    quiz (vaste ja): een spell die in de vraag zelf staat is geen fout antwoord meer (Holy Paladin S3 bood Eternal
    Flame aan als fout, terwijl het voor Herald de knop IS).
+
+🧙 **PORTIE 1 MAGE GEBOUWD (Bouwchat 14-12 (3))** — A + B per spec, verslagen `docs/speltips_1217/RONDE_{A,B}_6{2,3,4}_*`.
+   Geen enkele FOUT in ronde A; B vond: Arcane S2 (Missiles alleen onder 12 Salvo, 15 Spellslinger: alle 3 gidsen);
+   Fire MISTAKE (charges pas vlak vóór Combustion sparen, Method) + quizAnswer [5] = Fireball (Scorch is keuzetalent,
+   werd op max level overgeslagen); Frost AOE (trage Blizzard is zwak) + MISTAKE (straal +8, max 20, DB2; klopt voor
+   beide bomen). `stampOnly` weg bij 62/63/64; nog 34 te gaan.
+   🔑 **Tip: "lit up" IS te meten** — DB2 `SpellActivationOverlay` (kolom SpellID = de aura; OverlayFileDataID ≠ 0 =
+   plaatje op het scherm; IconHighlightSpellClassMask ≠ 0 = gloeiende knop, welke knop = AFGELEID via SpellClassOptions).
+   Gemeten: Clearcasting 263725, Hot Streak 48108, Brain Freeze 190446, Fingers 44544 (scherm+knop); Heating Up 48107,
+   Pyroclasm 269651 (scherm); Frostfire Empowerment 431177, Freezing Rain 270232 (knop); Outlaw Opportunity 195627
+   (scherm+knop: Outlaw "lit up" was dus waarschijnlijk wél waar; de nieuwe "buff"-zin is ook juist, blijft).
+   Geef ronde B de voordeur voor DB2 (alleen B; A's zonder).
 
 🃏 **STAP 2 SPELTIPS-PROEF GEBOUWD (Bouwchat 14-12 (3))** — geen release, `/reload` genoeg, niet in het spel gezien.
    Ronde A + B (alle 6 `mh-research`, Opus) per spec; verslagen `docs/speltips_1217/RONDE_{A,B}_{65,252,260}_*.md`.

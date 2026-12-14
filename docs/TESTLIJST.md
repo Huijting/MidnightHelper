@@ -35,6 +35,17 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (speelkaarten Mage, portie 1) — MIDNIGHT (`/reload` is genoeg)
+
+Arcane, Fire en Frost nagekeken tegen 12.1.7. Alleen te zien met een Mage van die spec.
+- [ ] **Arcane** stap 2: "Clearcasting lit up and fewer than 12 Arcane Salvo stacks (15 with Spellslinger)?"
+- [ ] **Fire** "Mistake": spaar Fire Blast-charges pas als Combustion bijna klaar is. De quiz vraagt bij stap 5 nu
+      Fireball.
+- [ ] **Frost** AOE: Blizzard alleen als hij oplicht en instant is. "Mistake": de straal geeft 8 Freezing, max 20.
+- [ ] Speel je Fire met **Frostfire**: gloeit de Frostfire Bolt-knop als hij instant is? (DB2 zegt ja, in het spel niet
+      gezien.) Zo niet: meld het, dan past de HERO2-zin aan.
+- [ ] `/mh playcards check`: "stamp only, still to recheck" is nu **34** (was 37).
+
 ## 14 dec (speelkaarten 12.1.7) — MIDNIGHT (`/reload` is genoeg)
 
 Drie speelkaarten nagekeken tegen de 12.1.7-gidsen. Alleen te zien met een character van die spec (`/mh` → speelkaart).
