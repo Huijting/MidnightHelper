@@ -35,6 +35,17 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (Warlock-speltips 12.1.7) — MIDNIGHT (`/reload` is genoeg)
+
+Portie 7: de speelkaarten van Affliction, Demonology en Destruction Warlock zijn nagekeken.
+- [ ] Affliction, stap 2: "Keep Corruption on the target all the time, and above all Agony". Vraagt de quiz bij stap 2
+      nu Agony?
+- [ ] Affliction met het talent Drain Soul: krijg je in de quiz nog de vraag over Shadow Bolt (stap 5)? Typ ook
+      `/run print(IsPlayerSpell(686), IsSpellKnownOrOverridesKnown(686), C_Spell.GetOverrideSpell(686))` en stuur de regel.
+- [ ] Demonology, stap 4: eerst Power Siphon (bij 2 of minder Demonic Cores), dan Demonbolt.
+- [ ] Destruction, stap 4: gloeit de knop van Shadowburn soms op (ook boven 20% health van de vijand)?
+- [ ] Destruction als Hellcaller: krijg je in de quiz de vraag over Immolate (stap 2), nu je knop Wither heet?
+
 ## 14 dec (run-log) — FOREVER (`/reload` is genoeg)
 
 Idee 6: de bazengids onthoudt je runs per dungeon.

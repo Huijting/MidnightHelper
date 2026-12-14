@@ -17,6 +17,28 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 14 dec (Bouwchat 14-12) — de stand
 
+🔥 **PORTIE 7 WARLOCK GEBOUWD (Bouwchat 14-12 (8))** — A + B per spec (6× `mh-research`), verslagen
+   `docs/speltips_1217/RONDE_{A,B}_26{5,6,7}_*`. Geen FOUT in ronde A; wel bevestigde twijfels gebouwd. Volgende portie =
+   8 Monk 268, 269, 270 (+ 269 S1 quiz-override).
+   - ⚠️ Les (GEMETEN, PlayCards.lua r.33-35 + 638-667): de quiz pakt de LAATSTE {SPELL} van een stap, en bij een spell
+     die 2x in de stap staat kiest hij zelf een andere die er 1x staat. Zet dat in elke A/B-opdracht.
+   - Affliction 265: S2 Agony stond 2x (quiz vroeg daardoor Corruption) → Agony 1x en als laatste; HERO1 "best in
+     dungeons" → "the best pick almost everywhere" + eerst tot 2 shards uitgeven (Icy Veins 30 nov); TERMS shards gaan
+     buiten gevecht TERUG naar 3 (PowerType: midden 3, GEMETEN). AOE "up to about 10" bleef (B: Icy Veins 30 nov).
+   - Demonology 266: S4 Power Siphon bij 2 of MINDER Cores, vóór Demonbolt (alle drie de gidsen); HERO1 "best this
+     season" → "best on groups", HERO2 "best on one enemy"; TERMS idem. Niet gebouwd (B optie B, kan later): Power
+     Siphon BOVEN Hand of Gul'dan zetten (gidsen eens). Open: Method zegt "4-5 shards sparen" vóór Tyrant midden in
+     het gevecht, botst met HERO2 "2 or less" (voor welke hero: NIET GEMETEN).
+   - Destruction 267: AOE Rain of Fire vanaf 5 (was 3 / 4 Hellcaller; Method talents 5 dec + Icy Veins 30 nov; Method
+     rotatie 10 dec zegt 8+ voor Diabolist: NIET toegevoegd); S4 Shadowburn ook onder 20%; HERO-labels per aantal
+     doelen; Ruination = {SPELL:434635}; Hellcaller: Malevolence na Wither. Shadowburn-gloed: overlay-rij 4888 (mask =
+     Shadowburn AFGELEID) → TESTLIJST.
+   - Vertaald: en/nl zelf, de/fr/es/pt/it/ru + esMX (3 sleutels die daar staan) via mh-writer; check_drift: precies
+     deze 11 gedrift, --mark (77 taal-regels). Nog 15 `stampOnly` (GEMETEN). TESTLIJST "14 dec (Warlock-speltips)".
+   - Idee 8 (Library books + tassen-quests): ronde A loopt (`mh-research-a`), verslag
+     `C:\Users\RobHu\Tools\verhuizing\idee8_library_tassen_A_2026-12-14.md`. MH heeft al: mage-boeken
+     (ForeverClassQuests.lua r.3066) en tassen-extra's (7 dec).
+
 ⏭️⏭️⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (8)) — DE RIJ** (Bouwchat (7) wisselt om de context; alles gepusht t/m
    de commit die dit blok bevat; geen release). Klaar in (7): idee 2 talentrand (ecba622), portie 6 Shaman (e37785b),
    idee 6 run-log (7c6edb3); details punten 3-5 hieronder.

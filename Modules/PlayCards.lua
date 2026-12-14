@@ -349,24 +349,31 @@ local CARDS = {
 	},
 	[265] = { -- Affliction Warlock
 		steps = 5, aoe = true, hero = 2,
-		source = "Wowhead 7 Sep · Icy Veins 31 Aug · Method 12 Aug 2026", -- rechecked 3 Oct 2026 (mh-research)
-		-- Why lines 11 Oct 2026, docs/WHY_WARLOCK_2026-10-11.md. AOE now follows Icy Veins 31 Aug + the APL of 27 Aug.
-		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
+		source = "Icy Veins 30 Nov · Method 10 Dec · Wowhead 13 Oct 2026",
+		-- 14 Dec 2026: 12.1.7 recheck (A+B, docs/speltips_1217/): no errors. S2 named Agony twice (the quiz then asked
+		-- Corruption) → Agony once, last; HERO1 "best in dungeons" → almost everywhere, spend down to 2 first; TERMS
+		-- shards go BACK to 3 out of combat (PowerType: centre 3). AOE "up to about 10" kept (Icy Veins 30 Nov, B).
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { [1] = 205180, [5] = 686, AOE = 27243 }, -- 23 Oct 2026: Shadow Bolt first, Drain Soul is the other pick
 	},
 	[266] = { -- Demonology Warlock
 		steps = 5, aoe = true, hero = 2,
-		source = "Icy Veins 12 Oct · Method 13 Oct · Wowhead 13 Oct 2026",
-		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
-		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
+		source = "Icy Veins 30 Nov · Method 7 Dec · Wowhead 13 Oct 2026",
+		-- 14 Dec 2026: 12.1.7 recheck (A+B, docs/speltips_1217/): S4 Power Siphon at 2 or FEWER Cores (all three guides),
+		-- before Demonbolt; HERO1 "best this season" → best on groups, HERO2 best on one enemy (Icy Veins 30 Nov);
+		-- TERMS shards go BACK to 3. Not done: Power Siphon above Hand of Gul'dan (B option B, guides agree; later).
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { [1] = 265187, [2] = 104316, [4] = 264178, AOE = 196277 },
 	},
 	[267] = { -- Destruction Warlock
 		steps = 5, aoe = true, hero = 2,
-		source = "Icy Veins 31 Aug · Method 15 Aug · Wowhead 12 Aug 2026", -- rechecked 3 Oct 2026 (mh-research)
-		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
+		source = "Method 10 Dec · Icy Veins 30 Nov · Wowhead 13 Oct 2026",
+		-- 14 Dec 2026: 12.1.7 recheck (A+B, docs/speltips_1217/): AOE Rain of Fire from 5 targets (Method talents 5 Dec +
+		-- Icy Veins 30 Nov; Method's rotation page says 8+ for Diabolist, not added); S4 Shadowburn also below 20% (SpellEffect);
+		-- HERO labels by target count, Ruination = {SPELL:434635}. Shadowburn glow: overlay row 4888 (mask = Shadowburn AFGELEID).
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { [4] = 116858, AOE = 5740 },
 	},
