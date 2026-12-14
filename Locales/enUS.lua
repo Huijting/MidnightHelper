@@ -7174,6 +7174,14 @@ ns._mhLocales.enUS = {
 	FDG_FROM_FMT = "from %s",
 	-- 14 Dec 2026 (idea 4): under a Tier 1 token. %s npc, %s zone, x, y, %s item, %s item, %s dungeon (client names).
 	FDG_TURNIN_FMT = "Hand it in to %s (%s, %.1f, %.1f) with %s and %s from %s. There you pick your class's helm.",
+	-- 14 Dec 2026 (idea 6): your runs in this dungeon. NOW: time so far, deaths, XP. SUM: number of runs, best time.
+	-- LAST: time, deaths, XP, money (with + or -).
+	FDG_RUNS_HEAD = "Your runs here",
+	FDG_RUNS_NOW_FMT = "This run: %s so far, %d deaths, %s XP",
+	FDG_RUNS_SUM_FMT = "%d runs, best time %s",
+	FDG_RUNS_LAST_FMT = "Last run: %s, %d deaths, %s XP, money %s",
+	FDG_RUNS_NOBEST = "none yet (the last boss must die)",
+	FDG_RUNS_NOTFULL = "(last boss not killed)",
 	FDG_LOOT_NOTE = "A few items from player guides and Wowhead (Forever), not the whole list, and no drop chances.",
 	FDG_HINT = "Inside a dungeon this opens on that dungeon. Target a boss: MH marks him. /mh bosses opens it.",
 	-- Raid guide (11 Dec 2026, Rob via Sparring: "ja, raidgids"; the label word is Rob's "aannames", 10 Dec).

@@ -35,6 +35,16 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (run-log) — FOREVER (`/reload` is genoeg)
+
+Idee 6: de bazengids onthoudt je runs per dungeon.
+- [ ] Loop een dungeon helemaal uit (tot en met de laatste baas). Open daarna de bazengids van die dungeon
+      (`/mh bosses`). Bovenaan staat "Your runs here": aantal runs, snelste tijd, en de vorige run met tijd, doden, XP en
+      geld. Kloppen de doden en ongeveer de tijd?
+- [ ] Open de gids midden in een run: staat er "This run: … so far"?
+- [ ] Staat er bij de snelste tijd "none yet" terwijl de laatste baas wel dood is? Typ `/mh bosses runs` en stuur de
+      regels uit de chat.
+
 ## 14 dec (Shaman-speltips 12.1.7) — MIDNIGHT (`/reload` is genoeg)
 
 Portie 6: de speelkaarten van Elemental, Enhancement en Restoration Shaman zijn nagekeken.

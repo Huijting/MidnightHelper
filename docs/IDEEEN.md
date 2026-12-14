@@ -1886,6 +1886,16 @@ lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met d
 - Stand: GEBOUWD (Bouwchat 14-12 (7), `/reload`); diagnose `/mh talent glow`, test zonder vrij punt `/mh talent glow
   test`. Of Forever's venster de knop per node laat vinden = NIET GEMETEN. Zie TESTLIJST "14 dec (talentvenster)".
 
+### Forever: run-log per dungeon — tijd, doden, XP, geld, snelste tijd — ✅ JA, GEBOUWD 14 dec, wacht op test
+- Bron: idee 6 van 9 uit andere Forever-addons (DungeonJournal; alleen het idee, geen code). Rob via Sparring 14-12,
+  letterlijk op de lijst 1-9: *"Ehm, alle 9"*. Spel: F. Voor wie: iedereen (in de bazengids, blok "Your runs here";
+  niets gelopen = geen blok).
+- Wat: per character en per dungeon/raid: deze run (tijd tot nu, doden, XP), aantal runs, snelste tijd, vorige run
+  (tijd, doden, XP, geld +/−). Snelste tijd telt alleen als de laatste baas stierf. Even naar buiten (geest, repareren)
+  en binnen 30 min terug = dezelfde run.
+- Stand: GEBOUWD (Bouwchat 14-12 (7), `/reload`); diagnose `/mh bosses runs` (+ `reset`). NIET GEMETEN: of Forever
+  ENCOUNTER_END geeft; terugval = de baas dood zien op target/focus/boss1-5. Zie TESTLIJST "14 dec (run-log)".
+
 ### Forever: knop "Share with group" in het dungeonquest-venster — ✅ JA, GEBOUWD 14 dec, wacht op test
 - Bron: idee 5 van 9 uit andere Forever-addons (alleen het idee, geen code). Rob via Sparring 14-12, letterlijk op de
   lijst 1-9: *"Ehm, alle 9"*. Spel: F. Voor wie: iedereen in een groep (knop staat er alleen als deze dungeon quests in

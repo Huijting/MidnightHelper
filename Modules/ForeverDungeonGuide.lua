@@ -357,6 +357,17 @@ function ns.ForeverDungeonGuideText(map, split)
 			parts[#parts + 1] = " "
 		end
 	end
+	-- 14 Dec 2026 (idea 6): your runs here (time, deaths, XP, money, best time). Nothing run yet = no block.
+	if ns.ForeverRunLogLines then
+		local okR, runs = pcall(ns.ForeverRunLogLines, map)
+		if okR and type(runs) == "table" then
+			parts[#parts + 1] = "|cffdbb56b" .. ns:L("FDG_RUNS_HEAD") .. "|r"
+			for _, s in ipairs(runs) do
+				parts[#parts + 1] = "   |cffcfcfcf" .. s .. "|r"
+			end
+			parts[#parts + 1] = " "
+		end
+	end
 	local part
 	for i, b in ipairs(g.bosses or {}) do
 		-- A wing starts: its name as a small header (an FDGP_* key, translated; PartName).
@@ -1280,6 +1291,12 @@ function ns.ForeverDungeonGuideSlash(arg)
 		end
 		return
 	end
+	if arg == "runs" or arg == "runs reset" then
+		if ns.ForeverRunLogSlash then
+			ns.ForeverRunLogSlash(arg == "runs reset")
+		end
+		return
+	end
 	if arg == "rooms" or arg == "rooms reset" then
 		if ns.ForeverRoomMeterSlash then
 			ns.ForeverRoomMeterSlash(arg == "rooms reset")
@@ -1489,5 +1506,326 @@ function ns.ForeverRoomMeterSlash(reset)
 	for _, b in pairs(L.bosses) do
 		print(("  boss: %s (npc %s, encounter %s) · %s · sub '%s' · minimap '%s' (%dx)"):format(tostring(b.name),
 			tostring(b.npc), tostring(b.enc), tostring(b.how), b.s or "", b.m or "", b.c or 1))
+	end
+end
+
+--------------------------------------------------------------------------------
+-- Run log per dungeon (14 Dec 2026, idea 6 of the 9 Forever ideas; Rob via Sparring 14-12: "Ehm, alle 9"; the idea
+-- only, nothing copied). Per character and per dungeon/raid in the guide: every run with its time, deaths, XP and
+-- money, and the best time. Shown in the boss guide under "Your runs here" (no chat line: "niemand kijkt in de chat").
+-- - A run starts when you enter; leaving and coming back within RUN_GAP (ghost walk, repairs) is the same run.
+--   Away longer, or into another instance = the run is closed and saved.
+-- - "Full run" = the LAST boss of the guide (of its wing, for a dungeon with wings; rare bosses do not count) died:
+--   ENCOUNTER_END with success (NOT measured that Forever fires it), or that boss seen dead on target/focus/boss1-5.
+--   Only full runs count for the best time; the time is entering → that kill.
+-- - XP = the sum of PLAYER_XP_UPDATE steps inside (over a level-up: the rest of the old bar + the new XP, as
+--   ForeverXPRate.lua). Money = money when you last left minus money when you entered (repairs count, AFGELEID fair).
+-- - Diagnosis: /mh bosses runs (what is running, why it is or is not "full"), /mh bosses runs reset.
+--------------------------------------------------------------------------------
+local RUN_GAP = 30 * 60
+local RUN_KEEP = 20 -- runs kept per dungeon
+local runWhy = "nothing yet"
+
+local function RunChar()
+	return (UnitGUID and UnitGUID("player")) or (UnitName and UnitName("player")) or "?"
+end
+
+local function RunStore()
+	if type(ns.db) ~= "table" then
+		return nil
+	end
+	ns.db.foreverRuns = type(ns.db.foreverRuns) == "table" and ns.db.foreverRuns or {}
+	local me = RunChar()
+	ns.db.foreverRuns[me] = type(ns.db.foreverRuns[me]) == "table" and ns.db.foreverRuns[me] or {}
+	return ns.db.foreverRuns[me]
+end
+
+local function Now()
+	return (time and time()) or 0
+end
+
+local function XPNow()
+	local okX, x = pcall(UnitXP, "player")
+	local okM, m = pcall(UnitXPMax, "player")
+	local okL, l = pcall(UnitLevel, "player")
+	return okX and tonumber(x) or 0, okM and tonumber(m) or 0, okL and tonumber(l) or 0
+end
+
+local function MoneyNow()
+	local ok, m = pcall(GetMoney)
+	return ok and tonumber(m) or 0
+end
+
+--- The guide map of the instance you are in (a dungeon or raid the guide knows), or nil.
+local function RunMap()
+	if not InDungeon() then
+		return nil
+	end
+	local m = ns.ForeverCurrentDungeonMap and ns.ForeverCurrentDungeonMap()
+	if m and Data()[m] then
+		return m
+	end
+	if GetInstanceInfo then
+		local res = { pcall(GetInstanceInfo) }
+		local iid = res[1] and res[9]
+		if iid and Data()[iid] then
+			return iid
+		end
+	end
+	return nil
+end
+
+--- Is this boss row the last non-rare boss of its wing (or of the dungeon)?
+local function IsLastBoss(map, b)
+	local g = Data()[map]
+	if not (g and b) or b.rare then
+		return false
+	end
+	local last
+	for _, x in ipairs(g.bosses or {}) do
+		if not x.rare and x.part == b.part then
+			last = x
+		end
+	end
+	return last == b
+end
+
+local function CloseRun(why)
+	local S = RunStore()
+	if not (S and S.cur) then
+		return
+	end
+	local c = S.cur
+	S.cur = nil
+	local per = type(S[c.map]) == "table" and S[c.map] or { runs = {} }
+	S[c.map] = per
+	per.runs = per.runs or {}
+	-- Clock time from entering: to the last boss's death, or else to the last time you left (a ghost walk counts).
+	local secs = (c.doneAt or c.leftAt or Now()) - c.start
+	table.insert(per.runs, 1, { at = c.start, secs = secs, full = c.doneAt and true or nil, deaths = c.deaths or 0,
+		xp = c.xp or 0, money = (c.moneyOut or MoneyNow()) - (c.money0 or 0) })
+	while #per.runs > RUN_KEEP do
+		table.remove(per.runs)
+	end
+	if c.doneAt and (not per.best or secs < per.best) then
+		per.best = secs
+	end
+	runWhy = ("run in map %s closed (%s): %d s, %s"):format(tostring(c.map), tostring(why), secs,
+		c.doneAt and "full run" or "last boss not seen")
+	if ns.ForeverDungeonGuideRefresh then
+		pcall(ns.ForeverDungeonGuideRefresh)
+	end
+end
+
+--- Called on every zone change: start, continue or close the run.
+local function RunZone(why)
+	local S = RunStore()
+	if not S then
+		return
+	end
+	local map = RunMap()
+	local c = S.cur
+	if c and not c.inside and Now() - (c.leftAt or 0) >= RUN_GAP then
+		CloseRun("away longer than 30 min")
+		c = nil
+	end
+	if c and map and c.map ~= map then
+		CloseRun("entered another instance")
+		c = nil
+	end
+	if map then
+		if c then
+			if not c.inside then
+				c.inside = true
+				runWhy = ("run in map %d continued (%s)"):format(map, tostring(why))
+			end
+		else
+			local x, m, l = XPNow()
+			S.cur = { map = map, start = Now(), inside = true, deaths = 0, xp = 0, x = x, xmax = m, lvl = l,
+				money0 = MoneyNow() }
+			runWhy = ("run in map %d started (%s)"):format(map, tostring(why))
+		end
+	elseif c and c.inside then
+		c.inside = false
+		c.leftAt = Now()
+		c.moneyOut = MoneyNow()
+		if c.doneAt then
+			CloseRun("left after the last boss")
+		else
+			runWhy = ("left map %s; the run stays open for 30 min (%s)"):format(tostring(c.map), tostring(why))
+		end
+	end
+end
+
+local function RunXP()
+	local S = RunStore()
+	local c = S and S.cur
+	if not (c and c.inside) then
+		return
+	end
+	local x, m, l = XPNow()
+	local gain
+	if l > (c.lvl or l) then
+		gain = math.max(0, (c.xmax or 0) - (c.x or 0)) + x
+	else
+		gain = x - (c.x or x)
+	end
+	if gain > 0 then
+		c.xp = (c.xp or 0) + gain
+	end
+	c.x, c.xmax, c.lvl = x, m, l
+end
+
+local function RunBossDead(b, how)
+	local S = RunStore()
+	local c = S and S.cur
+	if not (c and c.inside and not c.doneAt) then
+		return
+	end
+	if IsLastBoss(c.map, b) then
+		c.doneAt = Now()
+		runWhy = ("last boss %s died (%s): full run, %d s"):format(tostring(b.name), how, c.doneAt - c.start)
+		if ns.ForeverDungeonGuideRefresh then
+			pcall(ns.ForeverDungeonGuideRefresh)
+		end
+	end
+end
+
+local function RunCheckUnits(how)
+	for _, u in ipairs({ "target", "focus", "boss1", "boss2", "boss3", "boss4", "boss5" }) do
+		local b = BossByNpc(NpcOf(u))
+		if b then
+			local ok, dead = pcall(UnitIsDead, u)
+			if ok and dead == true then
+				RunBossDead(b, how .. " (" .. u .. " dead)")
+			end
+		end
+	end
+end
+
+local runEv = CreateFrame("Frame")
+for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "ZONE_CHANGED_NEW_AREA", "PLAYER_XP_UPDATE", "PLAYER_MONEY",
+	"PLAYER_DEAD", "PLAYER_TARGET_CHANGED", "UNIT_HEALTH", "ENCOUNTER_END", "PLAYER_REGEN_ENABLED" }) do
+	pcall(runEv.RegisterEvent, runEv, e)
+end
+runEv:SetScript("OnEvent", function(_, event, a1, _, _, _, a5)
+	if event == "PLAYER_ENTERING_WORLD" or event == "ZONE_CHANGED_NEW_AREA" then
+		pcall(RunZone, event)
+		return
+	end
+	local S = RunStore()
+	local c = S and S.cur
+	if not (c and c.inside) then
+		return
+	end
+	if event == "PLAYER_XP_UPDATE" then
+		pcall(RunXP)
+	elseif event == "PLAYER_MONEY" then
+		c.moneyOut = MoneyNow()
+	elseif event == "PLAYER_DEAD" then
+		c.deaths = (c.deaths or 0) + 1
+	elseif event == "ENCOUNTER_END" then
+		if a5 == 1 then
+			local b = BossByEncounter(a1)
+			if b then
+				RunBossDead(b, "ENCOUNTER_END")
+			end
+		end
+	elseif event == "UNIT_HEALTH" then
+		if a1 == "target" or a1 == "focus" or (type(a1) == "string" and a1:find("^boss%d")) then
+			pcall(RunCheckUnits, "health")
+		end
+	else
+		pcall(RunCheckUnits, event)
+	end
+end)
+
+local function Clock(secs)
+	secs = math.max(0, math.floor(secs or 0))
+	if secs >= 3600 then
+		return ("%d:%02d:%02d"):format(math.floor(secs / 3600), math.floor(secs % 3600 / 60), secs % 60)
+	end
+	return ("%d:%02d"):format(math.floor(secs / 60), secs % 60)
+end
+
+local function Num(n)
+	if BreakUpLargeNumbers then
+		local ok, s = pcall(BreakUpLargeNumbers, n)
+		if ok and type(s) == "string" then
+			return s
+		end
+	end
+	return tostring(n)
+end
+
+local function Coins(copper)
+	local sign = copper < 0 and "-" or "+"
+	local abs = math.abs(copper)
+	local coinText
+	if C_CurrencyInfo and C_CurrencyInfo.GetCoinTextureString then
+		local ok, t = pcall(C_CurrencyInfo.GetCoinTextureString, abs)
+		coinText = ok and t or nil
+	end
+	if not coinText and GetCoinTextureString then
+		local ok, t = pcall(GetCoinTextureString, abs)
+		coinText = ok and t or nil
+	end
+	coinText = coinText or (("%dg %ds %dc"):format(math.floor(abs / 10000), math.floor(abs % 10000 / 100), abs % 100))
+	return sign .. coinText
+end
+
+--- The lines for "Your runs here" in the guide of this map (nil = nothing to show yet).
+function ns.ForeverRunLogLines(map)
+	local S = RunStore()
+	if not S then
+		return nil
+	end
+	local lines = {}
+	local c = S.cur
+	if c and c.map == map then
+		local secs = (c.doneAt or (c.inside and Now()) or c.leftAt or Now()) - c.start
+		lines[#lines + 1] = ns:L("FDG_RUNS_NOW_FMT"):format(Clock(secs), c.deaths or 0, Num(c.xp or 0))
+	end
+	local per = S[map]
+	if type(per) == "table" and per.runs and #per.runs > 0 then
+		lines[#lines + 1] = ns:L("FDG_RUNS_SUM_FMT"):format(#per.runs,
+			per.best and Clock(per.best) or ns:L("FDG_RUNS_NOBEST"))
+		local r = per.runs[1]
+		lines[#lines + 1] = ns:L("FDG_RUNS_LAST_FMT"):format(Clock(r.secs), r.deaths or 0, Num(r.xp or 0),
+			Coins(r.money or 0)) .. (r.full and "" or (" " .. ns:L("FDG_RUNS_NOTFULL")))
+	end
+	if #lines == 0 then
+		return nil
+	end
+	return lines
+end
+
+--- /mh bosses runs [reset]
+function ns.ForeverRunLogSlash(reset)
+	local P = "|cffffcc00Midnight Helper:|r "
+	local S = RunStore()
+	if not S then
+		print(P .. "run log: no SavedVariables yet.")
+		return
+	end
+	if reset then
+		ns.db.foreverRuns[RunChar()] = nil
+		print(P .. "run log: emptied for this character.")
+		return
+	end
+	pcall(RunZone, "/mh bosses runs")
+	print(P .. "run log: " .. runWhy .. "; you are in guide map " .. tostring(RunMap()) .. ".")
+	local c = S.cur
+	if c then
+		print(("  open run: map %s, started %s ago, inside %s, deaths %d, XP %s, last boss %s"):format(tostring(c.map),
+			Clock(Now() - c.start), tostring(c.inside), c.deaths or 0, Num(c.xp or 0),
+			c.doneAt and ("dead after " .. Clock(c.doneAt - c.start)) or "not seen dead yet"))
+	end
+	for map, per in pairs(S) do
+		if map ~= "cur" and type(per) == "table" and per.runs then
+			local g = Data()[map]
+			print(("  map %s (%s): %d run(s), best %s"):format(tostring(map), tostring(g and g.name or "?"), #per.runs,
+				per.best and Clock(per.best) or "none"))
+		end
 	end
 end

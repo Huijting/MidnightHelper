@@ -47,6 +47,13 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
       - Vertaald: en/nl zelf, de/fr/es/pt/it/ru/esMX via mh-writer (van ons), check_drift --mark (11 sleutels, 77 taal-regels;
         vóór --mark waren precies deze 11 gedrift, GEMETEN).
       - Nog 18 `stampOnly` (GEMETEN, grep). Quiz-overrides 2x genoemd: nog 2 (269 S1, 1473 S4).
+   5. ✅ **Idee 6 GEBOUWD (Bouwchat 14-12 (7))** — run-log per dungeon, onderaan `ForeverDungeonGuide.lua` (blok
+      "Your runs here" in de bazengids; `ns.db.foreverRuns[GUID][map]`, max 20 runs, `cur` = lopende run). Start bij
+      binnenkomen (guide-map via ForeverCurrentDungeonMap of GetInstanceInfo-id), zelfde run als je binnen 30 min terug
+      bent. "Volle run" = laatste niet-rare baas van de (vleugel van de) gids dood: ENCOUNTER_END (NIET GEMETEN in
+      Forever) of UnitIsDead op target/focus/boss1-5 met die npc. XP zoals ForeverXPRate, geld = uit − in. Teksten
+      FDG_RUNS_* in en/nl/de/fr/es/pt/ru (zelf vertaald; itIT valt terug op en zoals de rest van FDG). Diagnose
+      `/mh bosses runs` (+ reset). TESTLIJST "14 dec (run-log)". Volgende: portie 7 Warlock, dan idee 8.
 
 ⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (6)) — DE RIJ** (Sparring 14-12 (2); Bouwchat (5) wisselt om de context).
    Klaar in (5): addon-wachter (buiten de repo, `C:\Users\RobHu\Tools\addon_watch\`, Taakplanner dagelijks 07:15),
