@@ -17,6 +17,22 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 14 dec (Bouwchat 14-12) — de stand
 
+⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (3))** — Bouwchat 14-12 (2) deed stap 0 en 1 (zie hieronder), wissel om de
+   context (~323k, Sparring 14-12). Laatste commits: a573377 (icoontjes), 4cc4112 (consumables 12.1.7), 73ccc73 (Robs
+   "1 b 2 iets groter"), plus de TESTLIJST-vinkjes. Alles gepusht, geen release.
+   - ✅ Icoontjes Doe dit nu: GOEDGEKEURD door Rob (via Sparring 14-12, letterlijk: *"Eén tot en met vier zijn
+     goedgekeurd"*: dungeon herkenbaar, boek bij wapentrainer, groter op Now-kaart, geen regels over elkaar). Nog open in
+     TESTLIJST: trainer- en beroepen-regel apart, "groen vierkant"-check.
+   - ✅ Consumables 12.1.7 gebouwd, wacht op test (TESTLIJST "14 dec (drankjes en eten 12.1.7)").
+   - ▶ **BEGIN MET STAP 2: speltips-proef met 3 specs** (Holy Paladin 65, Unholy DK 252, Outlaw 260), per spec ronde A
+     + ronde B (`mh-research`). Speltips = tactisch advies, dus volgens de regel van 3 dec ook ronde A op Opus
+     (`mh-research`). Bestanden: `Modules/PlayCards.lua` (bronregel per spec) + `PLAYCARD_<id>_*` in `Locales/enUS.lua`.
+     Neem PLAYCARD_65_S3 mee (zie punt 2 hieronder). Bevestigde fouten bouwen onder de vaste ja; vertalen via mh-writer;
+     daarna beslist Sparring/Rob over de andere 37 specs.
+   - Werkwijze-tip van (2): helpers geen `_probe.py` als er meer tegelijk lopen (probe_job.txt botst); één helper met
+     DB2-werk kan wel (job in de scratchpad van de sessie). Itemnamen meten: `run gamedata db2 ItemSparse
+     "Display_lang~woord" --cols ID,Display_lang` (aanhalingstekens; geen losse apostrof in de jobregel).
+
 ⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (2)) — volgorde van Sparring 14-12** (laatste commit van 14-12 staat hieronder in
    git log; alles gepusht, geen release). Wissel om de context (regel 3 dec).
    0. ✅ **GEBOUWD door Bouwchat 14-12 (2)**, wacht op Robs test (HERSTART; TESTLIJST "14 dec (icoontjes Doe dit nu)",

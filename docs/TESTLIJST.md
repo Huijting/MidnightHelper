@@ -56,14 +56,17 @@ Nieuw: jouw drie gekozen icoontjes staan nu vóór drie soorten regels in **Doe 
       veer) vóór "… new to learn now (…)".
 - [ ] Heb je nog plek voor een beroep: het **beroepen-icoon** (hamer en groene flacon) vóór "You can still learn …
       main profession(s)".
-- [ ] Past er een dungeon bij je level: het **dungeon-icoon** (poort) vóór "Dungeons for your level …".
-- [ ] Open het overzicht (`/mh` → Now): dezelfde icoontjes staan vóór dezelfde regels, ook groot bij de bovenste regel.
+- [x] (Rob, 14 dec, via Sparring 14-12: *"Eén tot en met vier zijn goedgekeurd"*, punt 1: herkenbaar) Past er een
+      dungeon bij je level: het **dungeon-icoon** (poort) vóór "Dungeons for your level …".
+- [x] (Rob, 14 dec, via Sparring 14-12, punt 3: groter op de Now-kaart) Open het overzicht (`/mh` → Now): dezelfde
+      icoontjes staan vóór dezelfde regels, ook groot bij de bovenste regel.
 - [ ] Zie je een **groen vierkant of een vraagteken** in plaats van het plaatje: dan is het plaatje niet geladen. Meld het
       (met screenshot).
-- [ ] **Groter (14 dec, jouw "iets groter"; `/reload` is genoeg):** de icoontjes zijn nu ongeveer 1,5× zo hoog als de
+- [x] (Rob, 14 dec, via Sparring 14-12, punten 1, 3 en 4: herkenbaar, groter, geen regels over elkaar)
+      **Groter (14 dec, jouw "iets groter"; `/reload` is genoeg):** de icoontjes zijn nu ongeveer 1,5× zo hoog als de
       tekst (klein venster 16 px, regels op de Now-kaart 20 px, de grote bovenste regel 26 px). Is de dungeon-poort nu
       herkenbaar, en lopen de regels niet over elkaar?
-- [ ] Nieuw: het **trainer-boek** staat ook vóór "You can learn … weapon skill …" (de wapentrainer-regel).
+- [x] (Rob, 14 dec, via Sparring 14-12, punt 2) Nieuw: het **trainer-boek** staat ook vóór "You can learn … weapon skill …" (de wapentrainer-regel).
 
 ## 14 dec (Druid als beer-tank) — FOREVER (`/reload` is genoeg), met je tank-Druid
 
