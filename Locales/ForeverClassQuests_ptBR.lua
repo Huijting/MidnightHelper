@@ -1548,6 +1548,7 @@ for k, v in pairs({
 	FDG_LOOT_HEAD = "Vale a pena saber",
 	FDG_MYQ_HEAD = "Suas missões aqui",
 	FDG_FROM_FMT = "de %s",
+	FDG_TURNIN_FMT = "Entregue a %s (%s, %.1f, %.1f), junto com %s e %s de %s. Lá você escolhe o elmo da sua classe.",
 	FDG_LOOT_NOTE = "Alguns itens de guias de jogadores e do Wowhead (Forever), não a lista toda, e sem chances de saque.",
 	FDG_HINT = "Dentro de uma masmorra, abre nessa masmorra. Selecione um chefe como alvo: o MH o marca. /mh bosses abre.",
 	FDG_ASSUME = "Suposição:",

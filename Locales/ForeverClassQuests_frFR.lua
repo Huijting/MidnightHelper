@@ -827,6 +827,7 @@ for k, v in pairs({
 	FDG_LOOT_HEAD = "Bon à savoir",
 	FDG_MYQ_HEAD = "Tes quêtes ici",
 	FDG_FROM_FMT = "de %s",
+	FDG_TURNIN_FMT = "À rendre à %s (%s, %.1f, %.1f), avec %s et %s de %s. Tu y choisis le casque de ta classe.",
 	FDG_LOOT_NOTE = "Quelques objets tirés de guides de joueurs et de Wowhead (Forever), pas toute la liste, et sans chances de butin.",
 	FDG_HINT = "Dans un donjon, cela s'ouvre sur ce donjon. Cible un boss : MH le marque. /mh bosses l'ouvre.",
 	FDG_ASSUME = "Hypothèse :",

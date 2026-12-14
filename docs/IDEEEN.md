@@ -1851,6 +1851,13 @@ gebruiken."* Uitslag (bouwchat 15-11, alleen op main, NIET in het spel gezien):
 Hier komt wat Rob goedkeurt, ook wat hij rechtstreeks in de bouwchat vraagt (Rob, 10 nov: *"ja we willen het op 1
 lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met de commit erbij. Na zijn test naar **Af**.
 
+### Forever: Tier 1-token — waar lever je hem in — ✅ JA, GEBOUWD 14 dec, wacht op test
+- Bron: idee 4 van 9 uit andere Forever-addons (alleen het idee, geen code). Rob via Sparring 14-12, letterlijk op de
+  lijst 1-9: *"Ehm, alle 9"*. Spel: F. Voor wie: wie Onyxia doet (de regel staat altijd in de bazengids).
+- Stand: GEBOUWD (Bouwchat 14-12 (6), `/reload`): grijze regel onder de drie Onyxia-helmtokens (NPC, plek, de twee
+  Blackrock Spire-items). Bronnen `docs/forever/TIER1_TOKENS_{A,B}_2026-12-14.md`. Andere tokens (Hyjal): later.
+  TESTLIJST "14 dec (Tier 1-token inleveren)".
+
 ### Forever: dood in een dungeon of raid → pijl naar de ingang — ✅ JA, GEBOUWD 14 dec, wacht op test
 - Bron: idee 3 van 9 uit andere Forever-addons (alleen het idee, geen code). Rob via Sparring 14-12, letterlijk op de
   lijst 1-9: *"Ehm, alle 9"*. Spel: F. Voor wie: iedereen (het bestaande venster na je dood; schakelaar "Window after

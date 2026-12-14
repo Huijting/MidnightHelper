@@ -6848,6 +6848,7 @@ ns._mhLocales.nlNL = {
 	FDG_LOOT_HEAD = "Het weten waard",
 	FDG_MYQ_HEAD = "Jouw quests hier",
 	FDG_FROM_FMT = "van %s",
+	FDG_TURNIN_FMT = "Inleveren bij %s (%s, %.1f, %.1f), samen met %s en %s uit %s. Daar kies je de helm van je class.",
 	FDG_LOOT_NOTE = "Een paar items uit spelersgidsen en Wowhead (Forever), niet de hele lijst, en geen dropkansen.",
 	FDG_HINT = "In een dungeon opent dit op die dungeon. Target een baas: MH markeert hem. /mh bosses opent het.",
 	FDG_ASSUME = "Aanname:",

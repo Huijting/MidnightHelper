@@ -35,6 +35,16 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (Tier 1-token inleveren) — FOREVER (`/reload` is genoeg)
+
+Idee 4: onder de drie Onyxia-helmtokens staat nu waar je ze inlevert.
+- [ ] Open de bazengids van Onyxia's Lair (`/mh dungeons`, raid Onyxia). Onder "Corrupted Helm of the Warden" (en de
+      Sentinel en Harbinger) staat een grijze regel: "Hand it in to Loren Ravenlock (Mount Hyjal, 68.6, 47.6) with Eye of
+      Blackhand and Eye of Drakkisath from Blackrock Spire (Upper)…". Staat er "#285808" of zo? Dan was het item nog niet
+      geladen: sluit en open de gids nog eens.
+- [ ] Als je er toevallig bent: staat Loren Ravenlock echt daar op Mount Hyjal, en kan je character (Horde of Alliance)
+      de quest krijgen? Dat laatste is niet gemeten.
+
 ## 14 dec (Attack Power telt mee) — FOREVER (`/reload` is genoeg)
 
 Groene "+X Attack Power" op een item telt nu mee voor elke fysieke rol (Warrior, Ret, Enhancement, Rogue, Hunter, kat).

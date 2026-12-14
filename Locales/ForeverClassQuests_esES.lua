@@ -1594,6 +1594,7 @@ for k, v in pairs({
 	FDG_LOOT_HEAD = "Conviene saber",
 	FDG_MYQ_HEAD = "Tus misiones aquí",
 	FDG_FROM_FMT = "de %s",
+	FDG_TURNIN_FMT = "Entrégalo a %s (%s, %.1f, %.1f), junto con %s y %s de %s. Allí eliges el yelmo de tu clase.",
 	FDG_LOOT_NOTE = "Algunos objetos de guías de jugadores y de Wowhead (Forever), no la lista completa y sin probabilidades de botín.",
 	FDG_HINT = "Dentro de una mazmorra se abre en esa mazmorra. Pon a un jefe como objetivo: MH lo marca. /mh bosses lo abre.",
 	FDG_ASSUME = "Suposición:",

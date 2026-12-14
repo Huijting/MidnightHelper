@@ -7172,6 +7172,8 @@ ns._mhLocales.enUS = {
 	FDG_LOOT_HEAD = "Worth knowing",
 	FDG_MYQ_HEAD = "Your quests here",
 	FDG_FROM_FMT = "from %s",
+	-- 14 Dec 2026 (idea 4): under a Tier 1 token. %s npc, %s zone, x, y, %s item, %s item, %s dungeon (client names).
+	FDG_TURNIN_FMT = "Hand it in to %s (%s, %.1f, %.1f) with %s and %s from %s. There you pick your class's helm.",
 	FDG_LOOT_NOTE = "A few items from player guides and Wowhead (Forever), not the whole list, and no drop chances.",
 	FDG_HINT = "Inside a dungeon this opens on that dungeon. Target a boss: MH marks him. /mh bosses opens it.",
 	-- Raid guide (11 Dec 2026, Rob via Sparring: "ja, raidgids"; the label word is Rob's "aannames", 10 Dec).

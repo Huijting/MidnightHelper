@@ -43,6 +43,21 @@ if type(G) ~= "table" then
 	ns.FOREVER_DGUIDE = G
 end
 
+-- 14 Dec 2026 (idea 4 of the 9 Forever ideas, Rob via Sparring 14-12: "Ehm, alle 9"; an idea, nothing taken over):
+-- where a Tier 1 token goes. docs/forever/TIER1_TOKENS_{A,B}_2026-12-14.md (A Sonnet, B Opus, agree):
+--   GEMETEN (Wowhead Forever tooltips + DB2, 14 Dec): the three Onyxia helm tokens are quest items for Loren Ravenlock
+--   (npc 268044), Mount Hyjal (uiMap 2482, DB2) 68.6, 47.6 (one of his three spawns); quests 98970 (Warden), 98974
+--   (Sentinel), 98969 (Harbinger) each ask the token + Eye of Blackhand 285808 + Eye of Drakkisath 285868 (Upper
+--   Blackrock Spire, map 229). You pick your class's helm at the end (which helm per class: NOT GEMETEN).
+--   NOT GEMETEN: faction (Wowhead says Horde on these three, None on other token quests; a guide says both) -> the
+--   line names no faction. The NPC name per client: de/fr/ru GEMETEN (Wowhead Forever per locale, 14 Dec); es/pt have
+--   no translation there (bracketed English) -> English. Item, zone and dungeon names come from the client itself.
+local TOKEN_LOREN = { npc = 268044, name = "Loren Ravenlock",
+	names = { deDE = "Loren Rabenlocke", frFR = "Loren Corverrou", ruRU = "Лорен Рейвенлок" },
+	zone = 2482, zoneName = "Mount Hyjal", x = 68.6, y = 47.6 }
+local ONY_HELM_TURNIN = { at = TOKEN_LOREN, needs = { { 285808, "Eye of Blackhand" }, { 285868, "Eye of Drakkisath" } },
+	from = 229, fromName = "Blackrock Spire", fromPart = "FDGP_UPPER" }
+
 -- Step 1 (11 Dec 2026): Onyxia. Text = onyxia_B section 4 "FINAL text proposal" (2 sources per line unless guess).
 -- Boss name per language = the name plate (Wowhead Forever npc 10184 per locale, GEMETEN 11 Dec: "Onyxia" in
 -- en/de/fr/es/esMX/pt, "Ониксия" in ru), as Rob chose "B" for the dungeons (18 Nov 2026).
@@ -79,9 +94,9 @@ G[249] = {
 		{ item = 17966, boss = 10184, role = "FDG_ONY_L1" }, -- Onyxia Hide Backpack, 18-slot bag
 		{ item = 18813, boss = 10184, role = "FDG_ONY_L2" }, -- Ring of Binding: +50 armor, +8 all res, +4 defense
 		{ item = 18705, boss = 10184, role = "FDG_ONY_L3" }, -- Mature Black Dragon Sinew: Hunter only, ilvl 71
-		{ item = 279031, boss = 10184, role = "FDG_ONY_L4" }, -- Corrupted Helm of the Warden: Hunter, Mage, Druid
-		{ item = 279032, boss = 10184, role = "FDG_ONY_L5" }, -- Corrupted Helm of the Sentinel: Paladin, Rogue, Priest
-		{ item = 279033, boss = 10184, role = "FDG_ONY_L6" }, -- Corrupted Helm of the Harbinger: Warrior, Shaman, Warlock
+		{ item = 279031, boss = 10184, role = "FDG_ONY_L4", turnIn = ONY_HELM_TURNIN }, -- Corrupted Helm of the Warden: Hunter, Mage, Druid (quest 98970)
+		{ item = 279032, boss = 10184, role = "FDG_ONY_L5", turnIn = ONY_HELM_TURNIN }, -- Corrupted Helm of the Sentinel: Paladin, Rogue, Priest (quest 98974)
+		{ item = 279033, boss = 10184, role = "FDG_ONY_L6", turnIn = ONY_HELM_TURNIN }, -- Corrupted Helm of the Harbinger: Warrior, Shaman, Warlock (quest 98969)
 	},
 }
 -- Step 2 (11 Dec 2026): The Barrow Deeps. Bosses 1-4 = barrow_B1 section 10, boss 5 = barrow_B2 section 9 (2 sources per

@@ -38,8 +38,17 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
       buiten". Nieuwe teksten FDEATH_ENTRANCE*/FDEATH_INSTANCE_RELEASE/FDEATH_ARROW_ENTRANCE in en/nl/de/fr/es/pt/ru
       (zelf vertaald; itIT heeft geen FDEATH, valt terug op en). NIET GEMETEN: wat C_DeathInfo daar echt geeft →
       `/mh ghost` print nu "died in" + "corpse position here"; test `/mh ghost test rfc`. TESTLIJST "14 dec (dood in een dungeon)".
-   3. **Idee 4** — Tier 1-token: bij welke NPC/quest inleveren. Nu alleen `FDG_ONY_L4` "for Hunter, Mage and Druid"
-      (enUS:7192, ForeverRaidGuideData.lua:82). Geen NPC/quest in Modules (GEMETEN). Uit QuestieDB/DB2 meten.
+   3. ✅ **Idee 4 GEBOUWD (Bouwchat 14-12 (6))** — Tier 1-token: waar inleveren. Ronde A + B
+      (`docs/forever/TIER1_TOKENS_{A,B}_2026-12-14.md`, eens): Onyxia-helmtokens → Loren Ravenlock (npc 268044), Mount
+      Hyjal 68.6, 47.6 (uiMap 2482 GEMETEN), quests 98970/98974/98969, + Eye of Blackhand 285808 + Eye of Drakkisath
+      285868 (Upper Blackrock Spire). Grijze regel onder elk token in de raidgids (`turnIn` in ForeverRaidGuideData.lua,
+      `TurnInText` in ForeverDungeonGuide.lua; FDG_TURNIN_FMT en/nl/de/fr/es/pt/ru). NPC-naam per taal: de/fr/ru GEMETEN
+      (Wowhead Forever), es/pt Engels (geen vertaling daar). NIET GEMETEN: factie (geen factie in de zin), helm per class.
+      Open, later: schouder/borst/laarzen-tokens (Hyjal; quests 99004/98979/98981, 99020/99025, 99042/99039/99036, ook
+      bij Loren, B) staan nog niet in MH's lootlijst; handen/benen: geen bron.
+   3b. **Agility Ret/Enh nameten** (Sparring 14-12 (2): *"zet het in de rij en laat het nameten (A+B), maar BOUW het
+      niet zelf"*): `AGILITY = 0.2` in PALADIN/Ret en SHAMAN/Enh staat nu onder AP 0,45; bronnen zetten Agility boven AP
+      (B STR punt 5). Ronde A (mh-research-a) + B (mh-research) → naar Sparring: oud getal, nieuw getal, bronnen.
    4. Daarna om en om: speltips-portie 5 (Priest 256, 257, 258 + 258 S3 quiz-override) en een idee (1 meten, 2, 6, 8, 7,
       9; lijst op Notion-kaartje "Ideeën uit andere Forever-addons"). Elk idee: IDEEEN, TESTLIJST, `/mh`-diagnose, alle
       talen. Echte keuzes kort naar Sparring met advies.

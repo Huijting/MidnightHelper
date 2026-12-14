@@ -247,6 +247,40 @@ local function ItemName(id)
 	return nil
 end
 
+--- 14 Dec 2026 (idea 4): where a token goes, from a loot row's `turnIn` (ForeverRaidGuideData.lua). Names as THIS
+--- client shows them: the NPC from `names` (measured per locale), the zone from C_Map, the items and the dungeon from
+--- the client (English fallback while an item is not loaded yet).
+local function TurnInText(t)
+	if type(t) ~= "table" or type(t.at) ~= "table" then
+		return nil
+	end
+	local at = t.at
+	local loc = GetLocale and GetLocale()
+	local who = (loc and at.names and at.names[loc]) or at.name
+	local zone = at.zoneName
+	if C_Map and C_Map.GetMapInfo and at.zone then
+		local ok, info = pcall(C_Map.GetMapInfo, at.zone)
+		if ok and type(info) == "table" and type(info.name) == "string" and info.name ~= "" then
+			zone = info.name
+		end
+	end
+	local items = {}
+	for _, n in ipairs(t.needs or {}) do
+		items[#items + 1] = (n[1] and ItemName(n[1])) or n[2] or "?"
+	end
+	local place = t.fromName or "?"
+	if t.from and GetRealZoneText then
+		local ok, v = pcall(GetRealZoneText, t.from)
+		if ok and type(v) == "string" and v ~= "" then
+			place = v
+		end
+	end
+	if t.fromPart then
+		place = place .. " (" .. PartName(t.fromPart) .. ")"
+	end
+	return ns:L("FDG_TURNIN_FMT"):format(who, zone, at.x or 0, at.y or 0, items[1] or "?", items[2] or "?", place)
+end
+
 local function ItemColor(id)
 	if C_Item and C_Item.GetItemQualityByID then
 		local ok, q = pcall(C_Item.GetItemQualityByID, id)
@@ -366,6 +400,10 @@ function ns.ForeverDungeonGuideText(map, split)
 			local line = ("   %s%s%s|r  %s"):format(l.part and ("|cff9d9d9d" .. PartName(l.part) .. ":|r ") or "",
 				ItemColor(l.item), name or ("#" .. l.item), ns:L(l.role))
 				.. (boss and ("  |cff9d9d9d" .. ns:L("FDG_FROM_FMT"):format(BossName(boss)) .. "|r") or "")
+			local turnIn = TurnInText(l.turnIn) -- 14 Dec 2026 (idea 4): where the token goes, on its own line
+			if turnIn then
+				line = line .. "\n      |cff9d9d9d" .. turnIn .. "|r"
+			end
 			rows[#rows + 1] = { item = l.item, text = line }
 			if not split then
 				parts[#parts + 1] = line
