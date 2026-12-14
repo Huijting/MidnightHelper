@@ -95,12 +95,15 @@ local CARDS = {
 	},
 	[262] = { -- Elemental Shaman
 		steps = 5, aoe = true, hero = 2,
-		source = "Icy Veins 10 Aug · Method 1 Sep · Wowhead 20 Sep 2026", -- rechecked 3 Oct 2026 (mh-research)
+		source = "Icy Veins 30 Nov · Method 2 Dec · Wowhead 13 Oct 2026",
 		-- Second why + quiz card (Rob, 11 Oct 2026). The last spell of S3/S4/AOE is not the step's point
 		-- (Flame Shock repeats S2, Earth Shock is the side option, AOE ends on what you stop using).
-		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
+		-- 14 Dec 2026: 12.1.7 recheck (A+B, docs/speltips_1217/): S2 asks Flame Shock 470411 (the talent Voltaic Blaze was
+		-- skipped by whoever did not take it); HERO2 "button turns into Tempest" (no overlay row, GEMETEN); W2 ~0.6 s lost
+		-- at 6 s (pandemic 30% of 18 s); W3 Lava Burst 8 Maelstrom vs Lightning Bolt 6, not "a lot".
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
-		quizAnswer = { [3] = 51505, [4] = 117014, AOE = 61882 },
+		quizAnswer = { [2] = 470411, [3] = 51505, [4] = 117014, AOE = 61882 },
 	},
 	[63] = { -- Fire Mage
 		steps = 5, aoe = true, hero = 2,
@@ -326,17 +329,23 @@ local CARDS = {
 	},
 	[263] = { -- Enhancement Shaman
 		steps = 4, aoe = true, hero = 2,
-		source = "Icy Veins 12 Oct · Method 13 Oct · Wowhead 13 Oct 2026",
+		source = "Icy Veins 30 Nov · Method 10 Dec · Wowhead 13 Oct 2026",
 		-- 9 Nov 2026 card audit (Rob: begin maar met 1)
-		why = { checked = "2026-11-09", interface = 120107, stampOnly = "2026-12-14" },
+		-- 14 Dec 2026: 12.1.7 recheck (A+B, docs/speltips_1217/): no errors. HERO2: Hot Hand lights the Lava Lash BUTTON
+		-- (SpellActivationOverlay, GEMETEN); Hot Hand, Primordial Storm, Windstrike now tokens. Open (B): Surging Totem
+		-- "every minute" = the guides, DB2 says 25 s cooldown (TESTLIJST).
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
 		quizAnswer = { [1] = 114051, AOE = 188443 },
 	},
 	[264] = { -- Restoration Shaman
 		steps = 4, aoe = true, hero = 2,
-		source = "Icy Veins 10 Aug · Method 11 Aug · Wowhead 5 Sep 2026",
-		why = { checked = "2026-10-11", interface = 120107, stampOnly = "2026-12-14" },
+		source = "Icy Veins 30 Nov · Method 10 Dec · Wowhead 13 Oct 2026",
+		-- 14 Dec 2026: 12.1.7 recheck (A+B, docs/speltips_1217/): the upgraded totem lasts 15 s, the UPGRADE (buff 1267089)
+		-- waits a minute and stacks twice (S1/W1); Tidal Waves = {SPELL:51564}; quiz [1] asked Riptide twice (S1+S2).
+		why = { checked = "2026-12-14", interface = 120107 },
 		quiz = true,
+		quizAnswer = { [1] = 5394 },
 	},
 	[265] = { -- Affliction Warlock
 		steps = 5, aoe = true, hero = 2,
@@ -722,7 +731,9 @@ end
 -- Two versions of the same button from one choice node, with the same name: knowing one counts as knowing the other,
 -- or the card greys the word the player sees on his own bar. MEASURED 23 Oct 2026 (wago 12.1.5.70529): Flamestrike
 -- 2120 (at a location) and 1254851 (at your target) are the two entries of one Fire choice node.
-local CHOICE_TWINS = { [2120] = 1254851, [1254851] = 2120 }
+-- 14 Dec 2026 (Elemental ronde B, DB2 12.1.7.71423): Earthquake 61882 (at a location) and 462620 (at your target) are
+-- the two entries of choice node 80985 (GEMETEN), so the Elemental AOE quiz works for both picks.
+local CHOICE_TWINS = { [2120] = 1254851, [1254851] = 2120, [61882] = 462620, [462620] = 61882 }
 
 local function KnowsOne(id)
 	local ok, yes = pcall(function()

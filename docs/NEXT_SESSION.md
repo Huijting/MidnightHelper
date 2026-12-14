@@ -33,6 +33,20 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
       (10 nov); `.TalentsFrame:GetTalentButtonByNodeID` = AFGELEID (retail-UI), terugval EnumerateAllTalentButtons; NIET
       GEMETEN in Forever. Diagnose `/mh talent glow` (+ `test`: 30 s zonder vrij punt), `/mh talent` noemt de rand ook.
       Geen tekst = niets te vertalen. TESTLIJST "14 dec (talentvenster)". Volgende idee: 6.
+   4. ✅ **Portie 6 Shaman GEBOUWD (Bouwchat 14-12 (7))** — A + B per spec (6× `mh-research`), verslagen
+      `docs/speltips_1217/RONDE_{A,B}_26{2,3,4}_*`. Volgende portie = 7 Warlock 265, 266, 267.
+      - Elemental 262: geen FOUT. S2 quiz [2] = 470411 Flame Shock (vroeg keuzetalent Voltaic Blaze); HERO2 "button turns
+        into Tempest" (geen overlay-rij, GEMETEN); W2 bij 6 s gaat ~0,6 s verloren (30% van 18 s); W3 "a lot" → "more
+        than Lightning Bolt" (8 vs 6, GEMETEN). S1 "2 to 3 minutes" blijft (First Ascendant −60 s, B). Earthquake
+        61882/462620 = keuzeknoop 80985 → CHOICE_TWINS in PlayCards.lua.
+      - Enhancement 263: geen FOUT. HERO2: Hot Hand laat de Lava Lash-KNOP gloeien (overlay GEMETEN); Hot Hand, Primordial
+        Storm, Windstrike nu tokens. Open: Surging Totem "every minute" (gidsen) vs DB2 cooldown 25 s → TESTLIJST.
+      - Resto 264: S1/W1 de sterke totem duurt 15 s, de UPGRADE (buff 1267089) wacht een minuut en stapelt 2x (A+B FOUT);
+        "Stormstream Totem" als gewoon woord weg; W2 Tidal Waves = {SPELL:51564}; HERO1 "best on Chain Heal" (Icy, B);
+        AOE neutraal "Healing Tide or Ascendance, whichever you took"; quiz [1] = 5394 (vroeg 2x Riptide).
+      - Vertaald: en/nl zelf, de/fr/es/pt/it/ru/esMX via mh-writer (van ons), check_drift --mark (11 sleutels, 77 taal-regels;
+        vóór --mark waren precies deze 11 gedrift, GEMETEN).
+      - Nog 18 `stampOnly` (GEMETEN, grep). Quiz-overrides 2x genoemd: nog 2 (269 S1, 1473 S4).
 
 ⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (6)) — DE RIJ** (Sparring 14-12 (2); Bouwchat (5) wisselt om de context).
    Klaar in (5): addon-wachter (buiten de repo, `C:\Users\RobHu\Tools\addon_watch\`, Taakplanner dagelijks 07:15),

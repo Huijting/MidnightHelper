@@ -35,6 +35,18 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 14 dec (Shaman-speltips 12.1.7) — MIDNIGHT (`/reload` is genoeg)
+
+Portie 6: de speelkaarten van Elemental, Enhancement en Restoration Shaman zijn nagekeken.
+- [ ] Resto Shaman, quiz: stap 1 vraagt nu Healing Stream Totem (eerst vroeg stap 1 Riptide, net als stap 2).
+- [ ] Resto Shaman, stap 1: de zin zegt nu "the upgrade waits up to a minute and can stack twice" (niet meer dat de
+      totem een minuut blijft staan). "Tidal Waves" in de uitleg is nu een spellnaam met icoon.
+- [ ] Elemental Shaman, quiz: stap 2 vraagt nu Flame Shock. Werkt de quiz bij "meer vijanden" ook als je Earthquake op
+      je doel (in plaats van op de grond) koos?
+- [ ] Elemental Shaman, Stormbringer: "When your Lightning Bolt button turns into Tempest, cast it." Klopt dat in het spel?
+- [ ] Enhancement Shaman, Totemic: gloeit bij Hot Hand de knop Lava Lash? En kijk één keer op de tooltip van Surging
+      Totem: hoe lang is de cooldown (de kaart zegt "every minute", de spelgegevens zeggen 25 seconden)?
+
 ## 14 dec (talentvenster) — FOREVER (`/reload` is genoeg)
 
 Idee 2: in het talentvenster knippert een gouden rand om het talent dat "Do this now" noemt.
