@@ -119,3 +119,8 @@ Nieuwste regel onderaan.
   - Modules/ForeverRaidGuideData.lua:28 — map = 249 (Onyxia's Lair) staat niet in UiMap; nog open sinds 2026-12-12.
   - Modules/ForeverRaidGuideData.lua:31 — map = 3052 (The Barrow Deeps), nog open sinds 2026-12-12.
   - Modules/ForeverRaidGuideData.lua:35 — map = 2981 (Hyjal Summit), nog open sinds 2026-12-12.
+
+- [2026-12-15] 🌙 **Nachtcontrole** — C1: 0 nakijken, controle OK (positieve controle ADDON_LOADED in live/ptr/forever; PLAYER_LOGIN in retail-lijst, LEARNED_SPELL_IN_TAB niet), builds live 12.1.7 (71423) / ptr 12.1.7 (71238) / forever 1.60.1 (71427), snapshot repo: loopt achter: live 12.1.7 (71401) -> 12.1.7 (71423); forever 1.60.1 (71346) -> 1.60.1 (71427); ptr gelijk; bouwchat: run event_snapshot --write. Retail 99 events (26 in pcall, 0 aanroepen met variabele, 1 uit letterlijke lijst), Forever 59 events (56 in pcall, 0 blinde vlek). Geen netwerkfout; event_snapshot faalde eerst weer met HTTP 404 (raw.githubusercontent.com, GITHUB_TOKEN in omgeving) en liep schoon met `env -u GITHUB_TOKEN`. C2: 3 nakijken, controle OK (positieve controles OK; DispelTest 999001-999004 met opzet), blinde vlek 7 (ongewijzigd). DB2-builds live 12.1.7.71423, ptr 12.1.7.71238, forever 1.60.1.71427. Aantallen: spell 1128 / achievement 39 / quest 355 / item 595 / map 77 / instance 28.
+  - Modules/ForeverRaidGuideData.lua:28 — map = 249 (Onyxia's Lair) staat niet in UiMap; nog open sinds 2026-12-12.
+  - Modules/ForeverRaidGuideData.lua:31 — map = 3052 (The Barrow Deeps), nog open sinds 2026-12-12.
+  - Modules/ForeverRaidGuideData.lua:35 — map = 2981 (Hyjal Summit), nog open sinds 2026-12-12.
