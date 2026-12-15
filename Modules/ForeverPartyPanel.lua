@@ -34,10 +34,13 @@ local W, ROW_H, HEAD_H, PAD = 220, 24, 20, 6
 local FILTER = "HARMFUL|RAID"
 
 -- First = right-click, second = Shift+right-click. Order only; known-or-not comes from the client.
+-- 15 Dec 2026 (Rob via Sparring 15-12, "A+ kleur"): the Druid swapped: right-click = poison, Shift = curse. Rob
+-- GEMETEN that day: a two-line macro "Remove Curse, then poison" does not work, Forever casts a dispel with nothing to
+-- remove (GCD), so the poison line never ran. Poison is the one he needs most, so it got the plain click.
 local DISPELS = {
 	PALADIN = { { "Cleanse", "Purify" } },
 	PRIEST = { { "Dispel Magic" }, { "Abolish Disease", "Cure Disease" } },
-	DRUID = { { "Remove Curse" }, { "Abolish Poison", "Cure Poison" } },
+	DRUID = { { "Abolish Poison", "Cure Poison" }, { "Remove Curse" } },
 	SHAMAN = { { "Cure Poison" }, { "Cure Disease" } },
 	MAGE = { { "Remove Lesser Curse" } },
 }
@@ -201,55 +204,20 @@ end
 --------------------------------------------------------------------------------
 -- Click buttons (secure, NO scripts)
 --------------------------------------------------------------------------------
--- 15 Dec 2026 (Rob via Sparring 15-12: "dat ik daar gewoon met mijn rechtermuisknop snel op kan drukken, zodat hij dan
--- de juiste kiest curse of poison"): for these classes right-click is ONE macro with both dispels, first the curse
--- one, then the poison one. Auras cannot be read in a fight and attributes cannot change there (header r.18-19), so
--- the game has to pick: the idea is that the first /cast fails without a global cooldown when there is no curse, and
--- the second line then runs. NOT MEASURED in Forever: if a dispel with nothing to remove still casts, the second line
--- is blocked (then right-click only removes curses, and Shift+right-click stays the poison one). Only the Druid now:
--- the Priest's Dispel Magic and the Shaman's poison/disease pair wait for that test. To undo: remove DRUID here.
-local SMART_RIGHT = { DRUID = true }
-local smartWhy = "not built yet"
-
-local function ClientSpellName(id)
-	if C_Spell and C_Spell.GetSpellName then
-		local ok, n = pcall(C_Spell.GetSpellName, id)
-		if ok and type(n) == "string" and n ~= "" then
-			return n
-		end
-	end
-	if GetSpellInfo then
-		local ok, n = pcall(GetSpellInfo, id)
-		if ok and type(n) == "string" and n ~= "" then
-			return n
-		end
-	end
-	return nil
-end
-
+-- 15 Dec 2026: the "both dispels in one right-click" macro (SMART_RIGHT) is gone again: Rob GEMETEN that Forever casts
+-- Remove Curse with no curse (GCD), so the poison line never ran. See DISPELS above for what replaced it.
 local function ApplyDispels()
 	if InCombat() then
 		pending = true
 		return
 	end
 	local a, _, b = MyDispels()
-	local _, cls = UnitClass("player")
-	local an, bn = a and ClientSpellName(a), b and ClientSpellName(b)
-	local smart = SMART_RIGHT[cls or ""] and an and bn
-	smartWhy = (not SMART_RIGHT[cls or ""] and "not for your class (only the Druid for now)")
-		or (not (an and bn) and "you do not know both dispels yet") or "on: one right-click tries both dispels"
 	for i = 1, ROWS do
 		local btn = buttons[i]
 		if btn then
-			if smart then
-				btn:SetAttribute("type2", "macro")
-				btn:SetAttribute("spell2", nil)
-				btn:SetAttribute("macrotext2", ("/cast [@%s] %s\n/cast [@%s] %s"):format(UNITS[i], an, UNITS[i], bn))
-			else
-				btn:SetAttribute("type2", a and "spell" or nil)
-				btn:SetAttribute("spell2", a)
-				btn:SetAttribute("macrotext2", nil)
-			end
+			btn:SetAttribute("type2", a and "spell" or nil)
+			btn:SetAttribute("spell2", a)
+			btn:SetAttribute("macrotext2", nil) -- clears the 15 Dec macro on a /reload-less switch
 			btn:SetAttribute("shift-type2", b and "spell" or nil)
 			btn:SetAttribute("shift-spell2", b)
 		end
@@ -609,10 +577,9 @@ function ns.ForeverPartyPanelCheck()
 	print(("  also when alone: %s"):format(SoloOn() and "on" or "off (/mh partytargets solo)"))
 	print(("  right-click: %s; shift+right-click: %s"):format(a and (an .. " (" .. a .. ")") or "none",
 		b and (bn .. " (" .. b .. ")") or "none"))
-	print(("  right-click tries both dispels: %s"):format(smartWhy))
 	if buttons[1] then
-		print(("  your row's right-click: type %s, %s"):format(tostring(buttons[1]:GetAttribute("type2")),
-			tostring(buttons[1]:GetAttribute("macrotext2") or buttons[1]:GetAttribute("spell2"))))
+		print(("  your row's right-click: type %s, spell %s"):format(tostring(buttons[1]:GetAttribute("type2")),
+			tostring(buttons[1]:GetAttribute("spell2"))))
 	end
 	local n = 0
 	for i = 1, ROWS do

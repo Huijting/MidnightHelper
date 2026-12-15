@@ -9387,10 +9387,10 @@ ns._mhLocales.enUS = {
 	FPARTY_ON = "group panel: on. It shows when you are in a group: left-click a row = target, right-click = your dispel on that player (Shift+right-click = your second dispel). A red edge = something you can remove.",
 	FPARTY_OFF = "group panel: off. /mh partytargets turns it back on.",
 	-- 15 Dec 2026 (Rob via Sparring 15-12): the group panel also when you are alone.
-	FPARTY_SOLO_ON = "group panel: now also when you are alone (only your own row). Right-click it to remove a curse or poison from yourself.",
+	FPARTY_SOLO_ON = "group panel: now also when you are alone (only your own row). Right-click it for your dispel on yourself, Shift+right-click for your second one.",
 	FPARTY_SOLO_OFF = "group panel: only in a group again.",
 	SET_FOREVER_PARTY_SOLO_TITLE = "Group panel also when alone",
-	SET_FOREVER_PARTY_SOLO_DESC = "WoW Forever: show the group panel also when you are alone, with only your own row. Right-click it to cast your dispel on yourself. Druid: right-click tries Remove Curse first and then your poison dispel. Same as /mh partytargets solo.",
+	SET_FOREVER_PARTY_SOLO_DESC = "WoW Forever: show the group panel also when you are alone, with only your own row. Right-click it to cast your dispel on yourself. Druid: right-click removes poison, Shift+right-click a curse. Same as /mh partytargets solo.",
 	FPARTY_NO_DISPEL = "group panel: this character knows no dispel yet, so right-click does nothing. Left-click still targets.",
 	FPARTY_NOT_IN_COMBAT = "group panel: not in combat. Try again after the fight.",
 	SET_FOREVER_PARTY_TITLE = "Group panel",

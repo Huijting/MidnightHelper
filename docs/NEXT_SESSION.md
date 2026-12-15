@@ -22,11 +22,14 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      MemberCount = 1). `/mh partytargets solo` (Core.lua; zet ook het paneel zelf aan), instelling
      `mh_foreverPartyPanelSolo` (SettingsDefs.lua). NIET op de groepskaart van het overzicht (GROUP_SWITCHES): of een
      derde schakelaar daar past is niet gemeten.
-   - Rechtsklik: `SMART_RIGHT = { DRUID = true }` → type2 "macro", macrotext2 "/cast [@unit] Remove Curse\n/cast [@unit]
-     <poison>" (clientnamen via C_Spell.GetSpellName/GetSpellInfo). Shift+rechtsklik blijft de poison-dispel. Terugdraaien
-     = DRUID uit die tabel halen. Priest/Shaman bewust NIET: eerst Robs test of een dispel zonder doel de tweede regel
-     blokkeert (NIET GEMETEN).
-   - `/mh partytargets check` toont solo aan/uit, "right-click tries both dispels" en de echte type2/macrotext2 van jouw rij.
+   - Rechtsklik, ronde 2 (Rob via Sparring 15-12, letterlijk: *"A+ kleur"*): de twee-regels-macro (SMART_RIGHT) is weer
+     WEG. Rob GEMETEN in Cat Form, solo, alleen poison: Forever castte Remove Curse zonder curse (GCD), de poison-regel
+     kwam niet. Ook GEMETEN: een dispel haalt je zelf uit Cat Form (auto-unshift, dus ook formDispel klopt). Nu: Druid
+     DISPELS omgedraaid → rechtsklik = Abolish/Cure Poison, Shift+rechtsklik = Remove Curse. Andere classes ongewijzigd.
+   - KLEUR per debufftype (het "+ kleur"-deel): NIET gebouwd. Auras lezen in een gevecht is geweigerd (GEMETEN 12 nov);
+     of Blizzards AuraContainer per type kan filteren of kleuren, is NIET bekend (geen lokale bron gevonden). Aan Sparring
+     voorgelegd met een meetvoorstel, wacht op antwoord.
+   - `/mh partytargets check` toont solo aan/uit en de echte type2/spell2 van jouw rij.
    - GEMETEN: MH zelf toont in Forever solo niets bij een poison (alleen het paneel leest HARMFUL; grep). Wat Rob "ziet als
      ik een poison op me heb" is dus AFGELEID Blizzards eigen debuff-icoon.
    - Teksten: FPARTY_SOLO_ON/OFF, SET_FOREVER_PARTY_SOLO_TITLE/DESC; en/nl + de/fr/es/pt (Translations2026) + ru, zelf,

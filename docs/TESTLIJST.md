@@ -39,11 +39,12 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 
 - [ ] Alleen (geen groep): typ `/mh partytargets solo`. Chat: "group panel: now also when you are alone …". Het
       groepspaneel verschijnt met alleen jouw eigen rij.
-- [ ] Druid, alleen een POISON op jezelf: rechtsklik op je rij. Gaat de poison eraf? (Dit is de belangrijkste test:
-      lukt dit niet, dan blokkeert Remove Curse de tweede regel en schakelen we het terug.)
-- [ ] Druid, alleen een CURSE op jezelf: rechtsklik. Gaat de curse eraf?
-- [ ] Shift+rechtsklik blijft altijd de poison-dispel.
-- [ ] `/mh partytargets check` zegt "also when alone: on" en "right-click tries both dispels: on …".
+- [x] (Rob GEMETEN 15 dec, via Sparring) De twee-regels-rechtsklik werkte NIET: Forever castte Remove Curse zonder curse.
+      Vervangen (Rob: "A+ kleur"): zie de punten hieronder.
+- [ ] Druid, alleen een POISON op jezelf: gewone rechtsklik op je rij → poison weg (ook vanuit Cat Form).
+- [ ] Druid, alleen een CURSE op jezelf: Shift+rechtsklik → curse weg.
+- [ ] `/mh partytargets check` zegt "also when alone: on" en "right-click: Abolish Poison (…) / Cure Poison; shift+right-click:
+      Remove Curse (…)".
 - [ ] Nog een keer `/mh partytargets solo`: het paneel verdwijnt weer als je alleen bent.
 - [ ] Instellingen: er staat een schakelaar "Group panel also when alone" onder "Group panel".
 
