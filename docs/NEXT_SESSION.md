@@ -17,6 +17,19 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 15 dec (Bouwchat 15-12) — de stand
 
+✏️ **DRIE KLEINE SPELTIPS-PUNTEN AF (Bouwchat 15-12 (2))** — punt 4 van de rij (Sparring 15-12; controleronde-vaste-ja:
+   alleen wat al GEMETEN was, ronde B-advies gevolgd). Quiz raakt het niet: die gebruikt alleen S1-S5 en AOE (GEMETEN,
+   PlayCards.lua r.657-661).
+   - Prot 66 HERO1: "lights up" → "its button turns into {SPELL:427453} for 20 seconds" (ronde B 66 r.130-141: 427441
+     aura 332 → 427453, duur 20 s, GEMETEN). Naam nu via de client in alle talen.
+   - Ret 70 W4: "With the talent {SPELL:231663}, {SPELL:20271} also makes…" (Greater Judgment = talent, def 107595,
+     GEMETEN in ronde B 70; of elke build hem neemt blijft NIET GEMETEN, daarom de zin met "talent").
+   - Unholy 252 HERO1: "With {SPELL:444040}, {SPELL:42650} calls all 4 at once, so keep it together with
+     {SPELL:1233448} as above." Apocalypse Now-tekst GEMETEN (ronde B 251 r.55); 42650 en 444040 zijn talenten
+     (TraitDefinition 101335 en 122650, GEMETEN vandaag; controle 279302 = 101238 raakte ook).
+   - en/nl + de/fr/es/pt/it (Translations2026) + ru + esMX (2 regels) zelf vertaald; check_drift --mark (21 regels).
+     TESTLIJST "15 dec (speltips: drie kleine zinnen)". Over van punt 4: vangst "Bubbling Cauldron" (243855).
+
 🎨 **KLEUR PER DEBUFFTYPE OP HET FOREVER-GROEPSPANEEL — GEBOUWD (Bouwchat 15-12 (2))** — punt 1 van de rij hieronder.
    - Bron (GEMETEN, gelezen 15 dec): `Blizzard_CustomAuraButton.lua` in Gethe/wow-ui-source, branch `live`.
      `AddDispelTypeTexture(texture, options)`, geen return; options via
@@ -52,7 +65,7 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    2. Wacht op Rob: tank-alarm meting 2 (`/mh threat tankprobe` v2, als tank in een dungeon).
    3. Te testen door Rob (TESTLIJST 15 dec): pop-ups in een gevecht, repair-pijl, Faerie Fire-/kat-regels, dispel
       vanuit Cat Form, groepspaneel solo + rechtsklik poison/Shift curse.
-   4. Kleine open punten (oud): Unholy 252_HERO1, Prot 66 HERO1 "lights up", Ret W4; vangst "Bubbling Cauldron" (243855)
+   4. ✅ Unholy/Prot/Ret AF (zie ✏️ hierboven). Nog open: vangst "Bubbling Cauldron" (243855)
       in de repair-lijst.
 
 👥 **FOREVER GROEPSPANEEL: OOK ALLEEN + SLIMME RECHTSKLIK (Bouwchat 15-12)** — Rob via Sparring 15-12 (zie IDEEEN).

@@ -35,6 +35,15 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 15 dec (speltips: drie kleine zinnen) — MIDNIGHT (`/reload` is genoeg)
+
+- [ ] Speltips-kaart **Protection Paladin**, regel Templar: "after Divine Toll, its button turns into Hammer of Light
+      for 20 seconds". Beide namen in goud (spell-links).
+- [ ] Kaart **Retribution Paladin**, uitleg bij stap 4: "With the talent Greater Judgment, Judgment also makes the enemy
+      take more damage…". Greater Judgment in goud.
+- [ ] Kaart **Unholy Death Knight**, regel Rider of the Apocalypse: "With Apocalypse Now, Army of the Dead calls all 4 at
+      once…". Drie namen in goud.
+
 ## 15 dec (kleur per debuff: gebouwd) — FOREVER (`/reload` is genoeg)
 
 - [ ] Groepspaneel aan, ook alleen (`/mh partytargets solo`). Loop een poison op (bv. een spin of slang). Je rij in het
