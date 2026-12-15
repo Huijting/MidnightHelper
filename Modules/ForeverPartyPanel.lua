@@ -3,7 +3,8 @@ local _, ns = ...
 --[[
 	ForeverPartyPanel.lua — WoW Forever: a small group panel. One row per group member (you + party1-4): name in class
 	colour and role. Left-click = target that member. Right-click = your dispel on them (Shift+right-click = your second
-	dispel, for the classes that have two). Blizzard's own red edge shows when a member carries something you can remove.
+	dispel, for the classes that have two). Blizzard's own red edge shows when a member carries something you can remove
+	(since 15 Dec 2026 coloured by type through the engine: poison green, curse purple, disease brown, magic blue).
 
 	Rob, 12 Nov 2026 (via sparring, choice verbatim): "A, eerst klein" — rows, click = target, right-click = dispel, the
 	game's red edge; NO stop-spell button (that is option B, maybe step 2); off by default, behind a switch.
@@ -115,6 +116,46 @@ local function RowTop(i)
 	return -(HEAD_H + PAD + (i - 1) * ROW_H)
 end
 
+--[[ 15 Dec 2026 (Rob via Sparring 15-12, "A+ kleur"): a colour per debuff type. We may not read auras in a fight
+	(GEMETEN 12 Nov), so the ENGINE colours: the slot is a CustomAuraButton, and its AddDispelTypeTexture(texture, options)
+	(Blizzard_CustomAuraButton.lua, wow-ui-source live, read 15 Dec) recolours a texture we hand it from the slot's own
+	aura (dispelName), also in a fight. Style PreserveAsset = keep our texture, only colour it (AuraUtil.SetAuraBorderColor),
+	then customDispelColorMap on top (key = dispelName or "None"). colorprobe (GEMETEN, Forever) saw the method on the slot.
+	Fallback ladder: with our colour map -> without it (Blizzard's own colours) -> the old fixed red. ]]
+local DT_BAR = { Poison = { 0.10, 0.90, 0.10 }, Curse = { 0.75, 0.20, 1.00 }, Disease = { 0.85, 0.60, 0.10 },
+	Magic = { 0.25, 0.65, 1.00 }, Bleed = { 1.00, 0.12, 0.025 }, None = { 1.00, 0.12, 0.025 } }
+local DT_WASH = { Poison = { 0.02, 0.45, 0.02 }, Curse = { 0.40, 0.02, 0.60 }, Disease = { 0.45, 0.28, 0.02 },
+	Magic = { 0.05, 0.30, 0.60 }, Bleed = { 0.62, 0.010, 0.006 }, None = { 0.62, 0.010, 0.006 } }
+local colorState -- nil = no slot painted yet; else what the last slot got (for /mh partytargets check)
+
+local function DtOptions(map, withMap)
+	local style = Enum and Enum.CustomAuraButtonDispelTypeTextureStyle
+		and Enum.CustomAuraButtonDispelTypeTextureStyle.PreserveAsset or 3
+	local o = { showWhenHarmful = true, showWithoutDispelType = true, style = style }
+	if withMap and CreateColor then
+		local m = {}
+		for k, c in pairs(map) do
+			m[k] = CreateColor(c[1], c[2], c[3], 1)
+		end
+		o.customDispelColorMap = m
+	end
+	return o
+end
+
+--- Hand one texture to the slot's engine colouring. Returns "map", "plain" or nil (= not taken, keep fixed red).
+local function TakeDispelColour(slot, tex, map)
+	if not (slot.AddDispelTypeTexture) then
+		return nil
+	end
+	if pcall(slot.AddDispelTypeTexture, slot, tex, DtOptions(map, true)) then
+		return "map"
+	end
+	if pcall(slot.AddDispelTypeTexture, slot, tex, DtOptions(map, false)) then
+		return "plain"
+	end
+	return nil
+end
+
 local function PaintSlot(slot)
 	local f, idx = slot, nil
 	for _ = 1, 6 do
@@ -138,12 +179,24 @@ local function PaintSlot(slot)
 	end
 	canvas:EnableMouse(false)
 	ns._mhFppFirstSlot = ns._mhFppFirstSlot or slot -- for /mh partytargets colorprobe: what a slot carries
+	-- White base + the engine's vertex colour = the type colour; not taken -> back to the fixed red of 12 Nov.
+	local got = {}
+	local function Colour(tex, map, r, g, b, a)
+		tex:SetColorTexture(1, 1, 1, a)
+		local how = TakeDispelColour(slot, tex, map)
+		if how then
+			got[how] = (got[how] or 0) + 1
+		else
+			tex:SetColorTexture(r, g, b, a)
+			got.red = (got.red or 0) + 1
+		end
+	end
 	local wash = canvas:CreateTexture(nil, "OVERLAY", nil, 1)
 	wash:SetAllPoints()
-	wash:SetColorTexture(0.62, 0.010, 0.006, 0.55)
+	Colour(wash, DT_WASH, 0.62, 0.010, 0.006, 0.55)
 	for _, side in ipairs({ "TOP", "BOTTOM", "LEFT", "RIGHT" }) do
 		local bar = canvas:CreateTexture(nil, "OVERLAY", nil, 2)
-		bar:SetColorTexture(1, 0.12, 0.025, 1)
+		Colour(bar, DT_BAR, 1, 0.12, 0.025, 1)
 		if side == "TOP" or side == "BOTTOM" then
 			bar:SetHeight(2)
 			bar:SetPoint(side .. "LEFT", canvas, side .. "LEFT", 0, 0)
@@ -154,6 +207,8 @@ local function PaintSlot(slot)
 			bar:SetPoint("BOTTOM" .. side, canvas, "BOTTOM" .. side, 0, 0)
 		end
 	end
+	colorState = ("MH colours %d, Blizzard colours %d, fixed red %d (of 5 pieces)%s"):format(got.map or 0,
+		got.plain or 0, got.red or 0, slot.AddDispelTypeTexture and "" or "; the slot has no AddDispelTypeTexture")
 end
 
 local function BuildGlow(i)
@@ -715,6 +770,9 @@ function ns.ForeverPartyPanelCheck()
 	end
 	print(("  red edge: %s"):format(glowWhy and ("not available: " .. glowWhy) or
 		(panel and (n .. " of " .. ROWS .. " containers built, filter HARMFUL||RAID") or "not built yet (panel never shown)")))
+	-- The engine paints a slot only when a debuff you can remove lands; before that there is nothing to report.
+	print(("  colour per type: %s"):format(colorState or
+		"no edge painted yet this session (needs a debuff you can remove; poison = green, curse = purple, disease = brown, magic = blue, other = red)"))
 	local live = 0
 	for i = 1, ROWS do
 		if buttons[i] and buttons[i]:IsShown() then

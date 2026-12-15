@@ -17,9 +17,28 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 15 dec (Bouwchat 15-12) — de stand
 
+🎨 **KLEUR PER DEBUFFTYPE OP HET FOREVER-GROEPSPANEEL — GEBOUWD (Bouwchat 15-12 (2))** — punt 1 van de rij hieronder.
+   - Bron (GEMETEN, gelezen 15 dec): `Blizzard_CustomAuraButton.lua` in Gethe/wow-ui-source, branch `live`.
+     `AddDispelTypeTexture(texture, options)`, geen return; options via
+     `C_AuraContainerUtil.ProcessCustomAuraButtonDispelTypeTextureOptions` (AuraContainerUtilDocumentation.lua):
+     showWhenHarmful, showWithoutDispelType, style (enum CustomAuraButtonDispelTypeTextureStyle: 0 Border,
+     1 BorderWithIcon, 2 Icon, 3 PreserveAsset, 4 CustomAsset), customDispelColorMap (sleutel = dispelName of "None";
+     toegepast met `color:GetRGBA()`). De engine doet zelf Show/Hide en SetVertexColor per aura, ook in een gevecht.
+     Ook: `SetDispelTypeText(fontString, options)` (+ customDispelTextMap) bestaat; NIET gebruikt.
+   - `ForeverPartyPanel.lua` PaintSlot: de waas en de 4 randstukken zijn nu wit en gaan via `TakeDispelColour` naar de
+     engine (style PreserveAsset + eigen kleurenkaart DT_BAR / DT_WASH; poison groen, curse paars, disease bruin, magic
+     blauw, None/Bleed rood). Ladder: met kaart → zonder kaart (Blizzards eigen tinten) → oude vaste rode kleur.
+     showWithoutDispelType = true, zodat iets zonder type rood blijft (zoals vroeger).
+   - `/mh partytargets check`: nieuwe regel "colour per type" (hoeveel stukken MH-kleur / Blizzard-kleur / rood).
+   - NIET GEMETEN: of de Forever-client dezelfde Blizzard_CustomAuraButton-code heeft als retail live (colorprobe zag de
+     methodes op het slot, dus AFGELEID ja); of CreateColor-objecten door de optie-check komen (anders valt hij terug
+     op Blizzards tinten). Een debuff nabootsen kan niet (de engine maakt die toestand). TESTLIJST "15 dec (kleur per
+     debuff: gebouwd)". De colorprobe blijft staan. Geen release.
+
 ⏭️ **VOOR DE OPVOLGER (Bouwchat 15-12 (2)) — DE RIJ** (Bouwchat 15-12 wisselt om de context; alles gepusht t/m de commit
    die dit blok bevat; geen release).
-   1. **Kleur per debufftype op het Forever-groepspaneel** (Rob: *"A+ kleur"*; Sparring 15-12 gaf de opdracht). Uitslag
+   1. ✅ GEBOUWD door Bouwchat 15-12 (2), zie het 🎨-blok hierboven; wacht op Robs test.
+      **Kleur per debufftype op het Forever-groepspaneel** (Rob: *"A+ kleur"*; Sparring 15-12 gaf de opdracht). Uitslag
       colorprobe (GEMETEN, SV foreverColorProbe 22:18:40, via Sparring): GEEN filter per type (|POISON, |CURSE, |DISEASE,
       |MAGIC ongeldig; geldig: HARMFUL, |RAID, |RAID_PLAYER_DISPELLABLE, |DISPELLABLE, |RAID_IN_COMBAT, |CROWD_CONTROL,
       |IMPORTANT). Tellen zegt niets (pool, IsShown secret). MAAR het rode-rand-slot heeft de methodes

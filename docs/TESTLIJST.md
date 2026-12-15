@@ -35,6 +35,17 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 15 dec (kleur per debuff: gebouwd) — FOREVER (`/reload` is genoeg)
+
+- [ ] Groepspaneel aan, ook alleen (`/mh partytargets solo`). Loop een poison op (bv. een spin of slang). Je rij in het
+      paneel krijgt nu een **groene** rand en waas in plaats van rood. Een curse geeft **paars**, een disease **bruin**,
+      magic **blauw**. Iets zonder type blijft **rood**.
+- [ ] Ook in een gevecht: de kleur komt en gaat met de debuff, net als de rode rand eerst.
+- [ ] Rechtsklik op die rij haalt de poison weg (Druid); de kleur verdwijnt dan.
+- [ ] Na de eerste debuff: typ `/mh partytargets check`. De regel "colour per type" moet zeggen "MH colours 5". Zegt hij
+      "Blizzard colours 5", dan kleurt het ook, maar met Blizzards eigen tinten. "fixed red 5" = de kleur werkt niet;
+      stuur dan die regel naar Sparring.
+
 ## 15 dec (kleur per debuff: meting) — FOREVER (`/reload` is genoeg)
 
 - [ ] Druid (of een class met een dispel), buiten een gevecht, zonder debuff: typ `/mh partytargets colorprobe`. Er komt

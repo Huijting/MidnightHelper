@@ -33,6 +33,10 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   één macro "Remove Curse, dan je poison-dispel". NIET GEMETEN of een dispel zonder iets weg te halen de tweede regel
   blokkeert. Priest/Shaman nog niet (wachten op die test).
 - Voor wie: N + V. Spel: F.
+- Ronde 2 (Rob via Sparring 15-12, letterlijk: *"A+ kleur"*): de macro is weer weg; Druid rechtsklik = poison,
+  Shift+rechtsklik = curse. **+ kleur GEBOUWD 15 dec (Bouwchat 15-12 (2))**: de rand kleurt per debufftype (poison
+  groen, curse paars, disease bruin, magic blauw, rest rood), getekend door Blizzards engine, ook in een gevecht.
+  Wacht op test (TESTLIJST "15 dec (kleur per debuff: gebouwd)").
 
 ### Forever: repair-pijl stuurde naar Sergeant Ba'sha, die niet repareert (Rob, 15 dec) — 🐞 BUG · GEBOUWD 15 dec, wacht op test (TESTLIJST "15 dec (repair-pijl: geen Ba'sha meer)")
 - Bron: Rob in het spel, via Sparring 15-12: *"Ik kom eraan, maar hij kan het helemaal niet repareren, dus er gaat iets mis."*
