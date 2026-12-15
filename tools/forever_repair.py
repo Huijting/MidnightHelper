@@ -31,6 +31,21 @@ OUT = os.path.join(ROOT, "Modules", "ForeverRepairData.lua")
 SHIFT = {1433: (-5.15, 0.0)}
 SKIP_MAPS = {1459: "Alterac Valley (a battleground: no walking route there)"}
 SIDE = {"A": "A", "H": "H", "B": "both"}
+# 15 Dec 2026 (Rob in game, via Sparring 15-12: sent to Sergeant Ba'sha in Orgrimmar, "hij kan het helemaal niet
+# repareren"). Zygor's Repair block also holds NPCs an ordinary player cannot use. Left out here (never by hand in the
+# generated file); the reason goes into ns.FOREVER_REPAIR_SKIPPED so `/mh vendor check` can say why. Research:
+# Tools\verhuizing\repair_npcs_{A1,A2,B}_2026-12-15.md.
+SKIP_NPCS = {
+    # Rounds A and B agree. Unsure and KEPT (in-game test asked): 2404 Verringtan, 3528/3530/3532 Pyrewood (Alliance,
+    # day only), 222684-222687 Emerald Wardens quartermasters.
+    # npc: (name as Wowhead gives it, why)
+    12799: ("Sergeant Ba'sha", "the old PvP quartermaster: no title, sells nothing, does not repair (Rob in game, 15 Dec 2026)"),
+    12805: ("Officer Areyn", "the old PvP quartermaster, like Sergeant Ba'sha in Orgrimmar: sells nothing"),
+    11278: ("Magnus Frostwake", "a ghost in Caer Darrow: you only see him after the Scholomance quest chain (Spectral Essence)"),
+    240568: ("Haunted Anvil", "in the Karazhan Crypts village, which is not open in WoW: Forever"),
+    242954: ("Anvil", "at the Scarlet Enclave, which is not open in WoW: Forever"),
+    235164: ("G00 DV-1B3 Generator", "an Engineering device players put down themselves, not a fixed vendor"),
+}
 ROW = re.compile(r"^\s*(\d+)=s([AHB])\|m(\d+)\|x([\d.]+)\|y([\d.]+)")
 
 
@@ -44,7 +59,7 @@ def main():
         n = re.match(r'\s*\[(\d+)\]\s*=\s*"((?:\\.|[^"\\])*)"', line)
         if n:
             names[int(n.group(1))] = n.group(2).replace('\\"', '"')
-    rows, skipped, shifted = [], 0, 0
+    rows, skipped, shifted, left_out = [], 0, 0, []
     for line in m.group(1).split("\n"):
         if line.strip().startswith("--") or not line.strip():
             skipped += 1 if line.strip() else 0
@@ -57,6 +72,9 @@ def main():
         if mp in SKIP_MAPS:
             skipped += 1
             continue
+        if npc in SKIP_NPCS:
+            left_out.append((npc, names.get(npc) or SKIP_NPCS[npc][0], SKIP_NPCS[npc][1]))
+            continue
         # Only the old (Classic) NPCs sit in the old frame; Forever's own new NPCs (ids from 200000) are in the Forever
         # frame already (GEMETEN: 256730 Stondry Darkhammer was 5.2 off after the shift, right before it).
         if mp in SHIFT and npc < 200000:
@@ -65,6 +83,11 @@ def main():
         rows.append((npc, names.get(npc), SIDE[side], mp, round(x, 2), round(y, 2)))
     print("repair rows %d, skipped %d (commented or unreadable), Redridge shifted %d, without a name in Zygor %d" % (
         len(rows), skipped, shifted, sum(1 for r in rows if not r[1])))
+    # Positive control for the skip list: every SKIP_NPCS id must really be in Zygor's block, else the list is stale.
+    print("left out on purpose: %d of %d in SKIP_NPCS" % (len(left_out), len(SKIP_NPCS)))
+    missing = sorted(set(SKIP_NPCS) - set(n for n, _, _ in left_out))
+    if missing:
+        print("  NOT in Zygor's Repair block any more (stale skip entries): %s" % missing)
     # Second source per row: the Wowhead Forever tooltip (name, subtitle, spawns), through tools/gamedata.py's cache.
     sys.path.insert(0, HERE)
     import gamedata as gd
@@ -116,6 +139,12 @@ def main():
         for npc, name, side, mp, x, y, sub, note in rows:
             out.append('\t{ kind = "repair", npc = %d, name = %s, tag = %s, side = "%s", map = %d, x = %s, y = %s }, -- %s' % (
                 npc, q(name), q(sub), side, mp, x, y, note))
+        out += ["}", "",
+                "-- Left out on purpose (tools/forever_repair.py SKIP_NPCS): an ordinary player cannot repair there.",
+                "-- /mh vendor check lists these with the reason.",
+                "ns.FOREVER_REPAIR_SKIPPED = {"]
+        for npc, name, why in sorted(left_out):
+            out.append('\t[%d] = { name = %s, why = %s },' % (npc, q(name), q(why)))
         out += ["}", ""]
         with io.open(OUT + ".tmp", "w", encoding="utf-8", newline="\n") as f:
             f.write("\n".join(out))

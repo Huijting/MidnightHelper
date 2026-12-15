@@ -17,6 +17,19 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 15 dec (Bouwchat 15-12) — de stand
 
+🔧 **FOREVER REPAIR-PIJL: 6 NPC'S ERUIT (Bouwchat 15-12)** — bug van Rob in het spel (Sergeant Ba'sha, Orgrimmar, kan
+   niet repareren; via Sparring 15-12). IDEEEN bovenaan "Open", TESTLIJST "15 dec (repair-pijl: geen Ba'sha meer)".
+   - `tools/forever_repair.py`: `SKIP_NPCS = {npc: (naam, reden)}`, met positieve controle (6 van 6 gevonden in Zygors
+     blok; een oude id wordt gemeld). Gegenereerd: 359 → 353 rijen + `ns.FOREVER_REPAIR_SKIPPED`. `/mh vendor check`
+     (ForeverVendors.lua) toont die lijst met de reden.
+   - Weg (ronde A + B eens): 12799, 12805, 11278, 240568, 242954, 235164. Onzeker en BLIJVEN staan: 2404 Verringtan,
+     Pyrewood 3528/3530/3532, kwartiermeesters 222684-222687. Rob test Kyleen/Verringtan als hij er langskomt.
+   - Vangst bij het opnieuw genereren (verse Wowhead-tooltips): 13219 heet nu "Jorek Ironside" (was "Jekyll
+     Flandring"), 243855 "Bubbling Cauldron" (was "Toron Rockhoof", tag Blacksmithing Supplies, map 2482): VERDACHT, niet
+     nagekeken. 275622 Kerta the Bold: "Wowhead has no spawns" (was agrees). NIET aangepast.
+   - Vervangers in Orgrimmar die wél repareren volgens Fextralife (Lady Palanseer, Sergeant Thunderhorn) staan NIET in
+     Zygors lijst (GEMETEN, grep). MH voegt ze vanzelf toe zodra iemand er een vendorvenster opent.
+
 🛡️ **TANK-ALARM (idee 1) — UITSLAG 2 VAN DE PROBE (via Sparring 15-12; niets bouwen)** — GEMETEN in Forever-SV
    `foreverTankProbe`: Rob als DPS in een dungeon (party), 15 dec 09:17-09:18, 30 ticks: plates 393, attackable 273,
    inCombat 40; threat secret 28 / nil 245 / ok 0; target ok 0 / secret 23 / none 250. Uitslag 1 (wereld, solo, beer =

@@ -1347,6 +1347,18 @@ function ns.ForeverVendorSlash(arg)
 			print(("  repair: %d data rows, %d learned at a vendor window, %d dropped (that vendor did not repair). %s"):format(
 				#(ns.FOREVER_REPAIR_SPOTS or {}), nSeen, nNo, ns.ForeverRepairWhy and ns.ForeverRepairWhy() or ""))
 			print("  learning: " .. (ns._mhRepairLearnWhy or "no vendor window seen this session"))
+			-- 15 Dec 2026 (Rob was sent to Sergeant Ba'sha, who cannot repair): NPCs left out of the data on purpose, and why.
+			local skipped = {}
+			for npc, s in pairs(ns.FOREVER_REPAIR_SKIPPED or {}) do
+				skipped[#skipped + 1] = { npc = npc, s = s }
+			end
+			table.sort(skipped, function(a, b)
+				return a.npc < b.npc
+			end)
+			print(("  left out on purpose (an ordinary player cannot repair there): %d"):format(#skipped))
+			for _, e in ipairs(skipped) do
+				print(("    %d %s: %s"):format(e.npc, tostring(e.s.name or "?"), tostring(e.s.why or "?")))
+			end
 		end
 		for _, c in ipairs(CATS) do
 			local list = List(c)

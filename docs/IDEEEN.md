@@ -26,6 +26,16 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever: repair-pijl stuurde naar Sergeant Ba'sha, die niet repareert (Rob, 15 dec) — 🐞 BUG · GEBOUWD 15 dec, wacht op test (TESTLIJST "15 dec (repair-pijl: geen Ba'sha meer)")
+- Bron: Rob in het spel, via Sparring 15-12: *"Ik kom eraan, maar hij kan het helemaal niet repareren, dus er gaat iets mis."*
+- Hele soort nagelopen: de 14 regels zonder echte verkoperstitel (ronde A Sonnet ×2 + ronde B Opus,
+  `Tools\verhuizing\repair_npcs_{A1,A2,B}_2026-12-15.md`). Weg (A en B eens): 12799 Ba'sha, 12805 Areyn, 11278 Magnus
+  Frostwake, 240568 Haunted Anvil, 242954 Anvil, 235164 G00 Generator. Via `SKIP_NPCS` in `tools/forever_repair.py`;
+  reden staat in `ns.FOREVER_REPAIR_SKIPPED`, te zien met `/mh vendor check`.
+- Onzeker, BLIJVEN staan tot een test: 2404 Verringtan, 3528/3530/3532 Pyrewood (Alliance, alleen overdag),
+  222684-222687 Emerald Wardens-kwartiermeesters.
+- Voor wie: N + V. Spel: F.
+
 ### Belofte: geen pop-ups in een gevecht (Lumens-onderzoek + Samtat, 15 dec) — ✅ JA (Rob via Sparring 15-12: *"doe maar alleen 1"*, daarna *"B met rare toast als je die hebt aangezet"*) · GEBOUWD 15 dec, wacht op test (TESTLIJST "15 dec (geen pop-ups in een gevecht)")
 - Bron: idee 2 uit `Tools\verhuizing\lumens_addons_A_2026-12-15.md` (Lumens StayFit: "never in a fight"); Samtat
   (Discord) klaagde over pop-ups tijdens tanken.

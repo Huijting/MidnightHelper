@@ -35,6 +35,16 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 15 dec (repair-pijl: geen Ba'sha meer) — FOREVER (`/reload` is genoeg)
+
+- [ ] Horde in Orgrimmar, bij Ba'sha in de buurt: `/mh` → Find → "Repair & sell". Bovenaan staat NIET meer Sergeant
+      Ba'sha, maar een andere verkoper in Orgrimmar. Loop erheen: kun je daar repareren?
+- [ ] Typ `/mh vendor check`. Er staat "left out on purpose …: 6" met daaronder Ba'sha, Officer Areyn, Magnus
+      Frostwake, Haunted Anvil, Anvil en de G00 DV-1B3 Generator, elk met de reden.
+- [ ] (als je er toch langskomt) Quartermaster Kyleen in Ashenvale, rond 89.4, 40.4: staat ze er, en opent ze een
+      venster waar je kunt repareren? En Blacksmith Verringtan in Southshore (Alliance): kan hij repareren? Zeg het
+      Sparring: dan halen we ze weg of houden we ze.
+
 ## 15 dec (tank-alarm meting 2) — FOREVER (`/reload` is genoeg)
 
 - [ ] Als TANK in een dungeon, met groepsgenoten die zelf iets targeten. Typ vlak voor een pull `/mh threat tankprobe`
