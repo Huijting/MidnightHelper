@@ -33,3 +33,8 @@ zonder Claude. Op **17 dec** vergelijken we beide logboeken; de Claude-routine b
   - nakijken `C2 map 249` (Modules/ForeverRaidGuideData.lua:28) — al open sinds 2026-12-11
   - nakijken `C2 map 2981` (Modules/ForeverRaidGuideData.lua:35) — al open sinds 2026-12-11
   - nakijken `C2 map 3052` (Modules/ForeverRaidGuideData.lua:31) — al open sinds 2026-12-11
+
+- [2026-12-15 22:04 UTC] 🤖 **Actions-nachtcontrole** (run 49658783149) — C1: 0 nakijken (0 nieuw), controle OK, builds live 12.1.7 (71423) / ptr 12.1.7 (71238) / forever 1.60.1 (71427), snapshot repo: achter (live 12.1.7 (71401) -> 12.1.7 (71423); forever 1.60.1 (71346) -> 1.60.1 (71427)). C2: 3 nakijken (0 nieuw), controle OK, blinde vlek 7, npc-regels 817, builds live 12.1.7.71423 / ptr 12.1.7.71238 / forever 1.60.1.71427.
+  - nakijken `C2 map 249` (Modules/ForeverRaidGuideData.lua:28) — al open sinds 2026-12-11
+  - nakijken `C2 map 2981` (Modules/ForeverRaidGuideData.lua:35) — al open sinds 2026-12-11
+  - nakijken `C2 map 3052` (Modules/ForeverRaidGuideData.lua:31) — al open sinds 2026-12-11
