@@ -28,7 +28,14 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      {SPELL:1233448} as above." Apocalypse Now-tekst GEMETEN (ronde B 251 r.55); 42650 en 444040 zijn talenten
      (TraitDefinition 101335 en 122650, GEMETEN vandaag; controle 279302 = 101238 raakte ook).
    - en/nl + de/fr/es/pt/it (Translations2026) + ru + esMX (2 regels) zelf vertaald; check_drift --mark (21 regels).
-     TESTLIJST "15 dec (speltips: drie kleine zinnen)". Over van punt 4: vangst "Bubbling Cauldron" (243855).
+     TESTLIJST "15 dec (speltips: drie kleine zinnen)".
+   - "Bubbling Cauldron" (243855) OPGELOST: geen nieuwe fout, maar een TERUGGEKEERDE. 87f3802 (10 dec) had 243855 → Toron
+     Rockhoof en 13219 → Jekyll Flandring met de hand in het gegenereerde bestand gezet; de `--emit` van 15 dec zette
+     Zygors oude namen terug (de vangst-regel hieronder las het dus andersom). GEMETEN 15 dec, Wowhead Forever-tooltip:
+     243855 = Toron Rockhoof, Blacksmithing Supplies, 69,47.4; 13219 = Jekyll Flandring, Frostwolf Supply Officer.
+     `tools/forever_repair.py`: Wowheads naam wint nu van Zygor; een verschil komt in de uitvoer en in het rij-commentaar
+     ("Zygor says …"). Hele soort: 353 rijen, precies 2 verschillen (die twee). Opnieuw gegenereerd. Robs test van
+     10 dec (Notion "twee verkeerde npc-namen") geldt weer.
 
 🎨 **KLEUR PER DEBUFFTYPE OP HET FOREVER-GROEPSPANEEL — GEBOUWD (Bouwchat 15-12 (2))** — punt 1 van de rij hieronder.
    - Bron (GEMETEN, gelezen 15 dec): `Blizzard_CustomAuraButton.lua` in Gethe/wow-ui-source, branch `live`.
@@ -65,7 +72,7 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    2. Wacht op Rob: tank-alarm meting 2 (`/mh threat tankprobe` v2, als tank in een dungeon).
    3. Te testen door Rob (TESTLIJST 15 dec): pop-ups in een gevecht, repair-pijl, Faerie Fire-/kat-regels, dispel
       vanuit Cat Form, groepspaneel solo + rechtsklik poison/Shift curse.
-   4. ✅ Unholy/Prot/Ret AF (zie ✏️ hierboven). Nog open: vangst "Bubbling Cauldron" (243855)
+   4. ✅ Unholy/Prot/Ret AF en "Bubbling Cauldron" (243855) opgelost (zie ✏️ hierboven). Was: vangst "Bubbling Cauldron" (243855)
       in de repair-lijst.
 
 👥 **FOREVER GROEPSPANEEL: OOK ALLEEN + SLIMME RECHTSKLIK (Bouwchat 15-12)** — Rob via Sparring 15-12 (zie IDEEEN).
@@ -135,7 +142,7 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      Pyrewood 3528/3530/3532, kwartiermeesters 222684-222687. Rob test Kyleen/Verringtan als hij er langskomt.
    - Vangst bij het opnieuw genereren (verse Wowhead-tooltips): 13219 heet nu "Jorek Ironside" (was "Jekyll
      Flandring"), 243855 "Bubbling Cauldron" (was "Toron Rockhoof", tag Blacksmithing Supplies, map 2482): VERDACHT, niet
-     nagekeken. 275622 Kerta the Bold: "Wowhead has no spawns" (was agrees). NIET aangepast.
+     nagekeken. ✅ Later dezelfde dag opgelost: andersom gelezen, Zygor zette de oude foute namen terug (zie ✏️ bovenaan). 275622 Kerta the Bold: "Wowhead has no spawns" (was agrees). NIET aangepast.
    - Vervangers in Orgrimmar die wél repareren volgens Fextralife (Lady Palanseer, Sergeant Thunderhorn) staan NIET in
      Zygors lijst (GEMETEN, grep). MH voegt ze vanzelf toe zodra iemand er een vendorvenster opent.
 

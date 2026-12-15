@@ -301,7 +301,7 @@ ns.FOREVER_REPAIR_SPOTS = {
 	{ kind = "repair", npc = 12045, name = "Hae'Wilani", tag = "Axecrafter", side = "H", map = 1443, x = 25.8, y = 71.01 }, -- Wowhead agrees (0.3)
 	{ kind = "repair", npc = 12942, name = "Leonard Porter", tag = "Leatherworking Supplies", side = "A", map = 1422, x = 43.07, y = 84.3 }, -- Wowhead agrees (0.1)
 	{ kind = "repair", npc = 13217, name = "Thanthaldis Snowgleam", tag = "Stormpike Supply Officer", side = "A", map = 1416, x = 39.44, y = 81.65 }, -- Wowhead agrees (0.1)
-	{ kind = "repair", npc = 13219, name = "Jorek Ironside", tag = "Frostwolf Supply Officer", side = "H", map = 1416, x = 62.83, y = 59.27 }, -- Wowhead agrees (0.1)
+	{ kind = "repair", npc = 13219, name = "Jekyll Flandring", tag = "Frostwolf Supply Officer", side = "H", map = 1416, x = 62.83, y = 59.27 }, -- Wowhead agrees (0.1); Zygor says Jorek Ironside
 	{ kind = "repair", npc = 14301, name = "Brinna Valanaar", tag = "Bowyer", side = "A", map = 1447, x = 12.0, y = 78.38 }, -- Wowhead agrees (0.2)
 	{ kind = "repair", npc = 14624, name = "Master Smith Burninate", tag = "The Thorium Brotherhood", side = "both", map = 1427, x = 38.8, y = 28.5 }, -- Wowhead agrees (0.2)
 	{ kind = "repair", npc = 14737, name = "Smith Slagtree", tag = "Blacksmithing Supplies", side = "H", map = 1425, x = 77.52, y = 80.35 }, -- Wowhead agrees (0.2)
@@ -329,7 +329,7 @@ ns.FOREVER_REPAIR_SPOTS = {
 	{ kind = "repair", npc = 268238, name = "Nordun Steadysight", tag = "Traveling Ranged Weapon Salesman", side = "A", map = 1429, x = 42.0, y = 66.5 }, -- Wowhead agrees (0.1)
 	{ kind = "repair", npc = 222687, name = "Quartermaster Valdane", tag = "Level 50 Humanoid (Normal)", side = "both", map = 1444, x = 48.55, y = 12.52 }, -- Wowhead agrees (0.1)
 	{ kind = "repair", npc = 264797, name = "Aisarra Nightmeadow", tag = "Keeper of Knowledge", side = "A", map = 2482, x = 71.0, y = 51.2 }, -- Wowhead agrees (0.0)
-	{ kind = "repair", npc = 243855, name = "Bubbling Cauldron", tag = "Blacksmithing Supplies", side = "A", map = 2482, x = 69.0, y = 47.4 }, -- Wowhead agrees (0.0)
+	{ kind = "repair", npc = 243855, name = "Toron Rockhoof", tag = "Blacksmithing Supplies", side = "A", map = 2482, x = 69.0, y = 47.4 }, -- Wowhead agrees (0.0); Zygor says Bubbling Cauldron
 	{ kind = "repair", npc = 265866, name = "Trigg Ironhand", tag = "Repairs", side = "A", map = 2482, x = 15.6, y = 50.6 }, -- Wowhead agrees (0.0)
 	{ kind = "repair", npc = 256730, name = "Stondry Darkhammer", tag = "Blacksmith", side = "A", map = 1433, x = 10.4, y = 74.5 }, -- Wowhead agrees (0.1)
 	{ kind = "repair", npc = 260566, name = "Fizzix Boomshot", tag = "Gunsmith", side = "both", map = 2548, x = 78.55, y = 53.55 }, -- Wowhead agrees (0.1)

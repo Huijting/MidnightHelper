@@ -92,7 +92,7 @@ def main():
     sys.path.insert(0, HERE)
     import gamedata as gd
     import json
-    checked, agree, far, nowh, tags = [], 0, 0, 0, {}
+    checked, agree, far, nowh, tags, renamed = [], 0, 0, 0, {}, []
     for npc, name, side, mp, x, y in rows:
         url = "https://nether.wowhead.com/forever/tooltip/npc/%d" % npc
         cpath = os.path.join(gd.CACHE, "tooltip", "forever", "npc", "%d.enUS.json" % npc)
@@ -120,9 +120,19 @@ def main():
             far += 1
             note = "Wowhead nearest %.1f off" % d if pts else "Wowhead has no spawns"
         tags[sub] = tags.get(sub, 0) + 1
-        checked.append((npc, name or j["name"], side, mp, x, y, sub, note))
+        # 15 Dec 2026: Wowhead's Forever name wins over Zygor's. On 10 Dec (87f3802) two names were fixed by hand in the
+        # generated file (243855 Toron Rockhoof, Zygor "Bubbling Cauldron"); the --emit of 15 Dec put Zygor's back.
+        # Wowhead's tooltip is the Forever client's own data (GEMETEN 15 Dec: 243855 = Toron Rockhoof, Blacksmithing
+        # Supplies, at 69,47.4), Zygor's name list is older. A disagreement is printed and kept in the row comment.
+        if name and name != j["name"]:
+            renamed.append((npc, name, j["name"]))
+            note += "; Zygor says %s" % name
+        checked.append((npc, j["name"], side, mp, x, y, sub, note))
     rows = checked
     print("Wowhead: agree within 1.0: %d, further off: %d, no Wowhead data: %d" % (agree, far, nowh))
+    print("names where Wowhead and Zygor differ (Wowhead used): %d" % len(renamed))
+    for npc, zy, wh in renamed:
+        print("  %d: Zygor %r -> Wowhead %r" % (npc, zy, wh))
     print("subtitles: %s" % sorted(tags.items(), key=lambda kv: -kv[1])[:15])
     # positive control: 54 Corina Steele (Goldshire armorer) must be there
     ctl = [r for r in rows if r[0] == 54]
