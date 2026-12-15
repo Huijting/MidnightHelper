@@ -603,6 +603,12 @@ local function Build()
 		end, function(v)
 			if ns.SetForeverPartyPanel then ns.SetForeverPartyPanel(v) end
 		end, false)
+		-- 15 Dec 2026 (Rob via Sparring 15-12): the group panel also when alone (only your row). Off by default.
+		Toggle("mh_foreverPartyPanelSolo", "SET_FOREVER_PARTY_SOLO_TITLE", "SET_FOREVER_PARTY_SOLO_DESC", function()
+			return ns.IsForeverPartyPanelSoloOn and ns.IsForeverPartyPanelSoloOn()
+		end, function(v)
+			if ns.SetForeverPartyPanelSolo then ns.SetForeverPartyPanelSolo(v) end
+		end, false)
 		-- 12 Nov 2026 (Rob, via sparring: "Ja, laat hem dat uitzoeken en bouwen"): the game says a tool is missing →
 		-- the nearest seller with "Show the way" (ForeverVendors.lua). On by default; /mh vendor tip on|off.
 		-- 23 Nov 2026 (Rob, via sparring: "Ja, doe maar OR-B."): upgrades in your bags in Do this now, with Wear it

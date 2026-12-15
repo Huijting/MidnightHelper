@@ -15848,6 +15848,22 @@
   "FOV_SEARCH_TIP": {
    "nlNL": "39e3a6ff94283982"
   },
+  "FPARTY_SOLO_OFF": {
+   "deDE": "826f0c95d159296d",
+   "esES": "826f0c95d159296d",
+   "frFR": "826f0c95d159296d",
+   "nlNL": "826f0c95d159296d",
+   "ptBR": "826f0c95d159296d",
+   "ruRU": "826f0c95d159296d"
+  },
+  "FPARTY_SOLO_ON": {
+   "deDE": "31630db83914f937",
+   "esES": "31630db83914f937",
+   "frFR": "31630db83914f937",
+   "nlNL": "31630db83914f937",
+   "ptBR": "31630db83914f937",
+   "ruRU": "31630db83914f937"
+  },
   "FPS_CLUTTER": {
    "deDE": "c3349efd54e3b4b9",
    "esES": "c3349efd54e3b4b9",
@@ -36924,6 +36940,22 @@
    "nlNL": "a497b3787cb11cd7",
    "ptBR": "a497b3787cb11cd7",
    "ruRU": "a497b3787cb11cd7"
+  },
+  "SET_FOREVER_PARTY_SOLO_DESC": {
+   "deDE": "889bf1aa03a5dbc0",
+   "esES": "889bf1aa03a5dbc0",
+   "frFR": "889bf1aa03a5dbc0",
+   "nlNL": "889bf1aa03a5dbc0",
+   "ptBR": "889bf1aa03a5dbc0",
+   "ruRU": "889bf1aa03a5dbc0"
+  },
+  "SET_FOREVER_PARTY_SOLO_TITLE": {
+   "deDE": "07ae186bd74386f7",
+   "esES": "07ae186bd74386f7",
+   "frFR": "07ae186bd74386f7",
+   "nlNL": "07ae186bd74386f7",
+   "ptBR": "07ae186bd74386f7",
+   "ruRU": "07ae186bd74386f7"
   },
   "SET_GROWTH_POPUP_DESC": {
    "ruRU": "d1ed2b4e8dc52509"

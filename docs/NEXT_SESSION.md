@@ -17,6 +17,21 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 15 dec (Bouwchat 15-12) — de stand
 
+👥 **FOREVER GROEPSPANEEL: OOK ALLEEN + SLIMME RECHTSKLIK (Bouwchat 15-12)** — Rob via Sparring 15-12 (zie IDEEEN).
+   - `ForeverPartyPanel.lua`: `ns.db.foreverPartyPanelSolo` (standaard uit); Wanted() laat solo toe (één rij,
+     MemberCount = 1). `/mh partytargets solo` (Core.lua; zet ook het paneel zelf aan), instelling
+     `mh_foreverPartyPanelSolo` (SettingsDefs.lua). NIET op de groepskaart van het overzicht (GROUP_SWITCHES): of een
+     derde schakelaar daar past is niet gemeten.
+   - Rechtsklik: `SMART_RIGHT = { DRUID = true }` → type2 "macro", macrotext2 "/cast [@unit] Remove Curse\n/cast [@unit]
+     <poison>" (clientnamen via C_Spell.GetSpellName/GetSpellInfo). Shift+rechtsklik blijft de poison-dispel. Terugdraaien
+     = DRUID uit die tabel halen. Priest/Shaman bewust NIET: eerst Robs test of een dispel zonder doel de tweede regel
+     blokkeert (NIET GEMETEN).
+   - `/mh partytargets check` toont solo aan/uit, "right-click tries both dispels" en de echte type2/macrotext2 van jouw rij.
+   - GEMETEN: MH zelf toont in Forever solo niets bij een poison (alleen het paneel leest HARMFUL; grep). Wat Rob "ziet als
+     ik een poison op me heb" is dus AFGELEID Blizzards eigen debuff-icoon.
+   - Teksten: FPARTY_SOLO_ON/OFF, SET_FOREVER_PARTY_SOLO_TITLE/DESC; en/nl + de/fr/es/pt (Translations2026) + ru, zelf,
+     zonder spellnamen in de vertalingen (clientnamen niet gemeten).
+
 💧 **DRUID: DISPEL VANUIT CAT/BEAR IN ÉÉN DRUK (Bouwchat 15-12)** — Rob via Sparring 15-12, letterlijk: *"als ik in katvorm
    ben en ik wil mezelf even snel dispellen, dan moet ik eerst uit katvorm gaan, dan ook weer terug in katvorm gaan.
    kunnen we dat beter maken ?"* Sparring-advies gevolgd.

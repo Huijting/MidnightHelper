@@ -26,6 +26,14 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever groepspaneel ook als je alleen bent + rechtsklik kiest zelf curse of poison (Rob, 15 dec) — ✅ JA (Rob via Sparring 15-12) · GEBOUWD 15 dec, wacht op test (TESTLIJST "15 dec (groepspaneel ook alleen + rechtsklik …)")
+- Bron: Rob via Sparring 15-12: *"Kan ik er ook voor kiezen om ons groep-paneeltje ook te zien als ik alleen ben, … en dat
+  ik daar gewoon met mijn rechtermuisknop snel op kan drukken, zodat hij dan de juiste kiest curse of poison ?"*
+- Gebouwd: schakelaar "ook als je alleen bent" (standaard uit, `/mh partytargets solo`, instellingen). Druid: rechtsklik =
+  één macro "Remove Curse, dan je poison-dispel". NIET GEMETEN of een dispel zonder iets weg te halen de tweede regel
+  blokkeert. Priest/Shaman nog niet (wachten op die test).
+- Voor wie: N + V. Spel: F.
+
 ### Forever: repair-pijl stuurde naar Sergeant Ba'sha, die niet repareert (Rob, 15 dec) — 🐞 BUG · GEBOUWD 15 dec, wacht op test (TESTLIJST "15 dec (repair-pijl: geen Ba'sha meer)")
 - Bron: Rob in het spel, via Sparring 15-12: *"Ik kom eraan, maar hij kan het helemaal niet repareren, dus er gaat iets mis."*
 - Hele soort nagelopen: de 14 regels zonder echte verkoperstitel (ronde A Sonnet ×2 + ronde B Opus,

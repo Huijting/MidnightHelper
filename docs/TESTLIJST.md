@@ -35,6 +35,18 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 15 dec (groepspaneel ook alleen + rechtsklik kiest curse of poison) — FOREVER (`/reload` is genoeg)
+
+- [ ] Alleen (geen groep): typ `/mh partytargets solo`. Chat: "group panel: now also when you are alone …". Het
+      groepspaneel verschijnt met alleen jouw eigen rij.
+- [ ] Druid, alleen een POISON op jezelf: rechtsklik op je rij. Gaat de poison eraf? (Dit is de belangrijkste test:
+      lukt dit niet, dan blokkeert Remove Curse de tweede regel en schakelen we het terug.)
+- [ ] Druid, alleen een CURSE op jezelf: rechtsklik. Gaat de curse eraf?
+- [ ] Shift+rechtsklik blijft altijd de poison-dispel.
+- [ ] `/mh partytargets check` zegt "also when alone: on" en "right-click tries both dispels: on …".
+- [ ] Nog een keer `/mh partytargets solo`: het paneel verdwijnt weer als je alleen bent.
+- [ ] Instellingen: er staat een schakelaar "Group panel also when alone" onder "Group panel".
+
 ## 15 dec (Druid: dispel vanuit Cat Form in één druk) — FOREVER (`/reload` is genoeg; MH schrijft zijn MH-macro's dan zelf bij)
 
 - [ ] Cat Form, een curse op jezelf: druk de curse-toets (oud blok Shift-V, 12×4 Ctrl-E). Ga je in één druk uit Cat Form

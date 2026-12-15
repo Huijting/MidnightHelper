@@ -3894,6 +3894,15 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		end
 		return
 	end
+	-- 15 Dec 2026 (Rob via Sparring 15-12): the Forever group panel also when you are alone (your own row).
+	if msg == "partytargets solo" then
+		if ns.ToggleForeverPartyPanelSolo then
+			ns.ToggleForeverPartyPanelSolo()
+		else
+			print("|cffffcc00Midnight Helper:|r /mh partytargets solo is for WoW: Forever.")
+		end
+		return
+	end
 	if msg == "partytargets probe" or msg == "partytarget" then
 		if ns.PrintPartyTargetProbe then
 			ns.PrintPartyTargetProbe()

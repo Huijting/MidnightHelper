@@ -51,6 +51,12 @@ local function Enabled()
 	return ns.db and ns.db.foreverPartyPanel == true
 end
 
+-- 15 Dec 2026 (Rob via Sparring 15-12: "Kan ik er ook voor kiezen om ons groep-paneeltje ook te zien als ik alleen
+-- ben"): a second switch, off by default. Alone, only your own row shows (party1-4 do not exist; RegisterUnitWatch).
+local function SoloOn()
+	return ns.db and ns.db.foreverPartyPanelSolo == true
+end
+
 local function Known(id)
 	if IsPlayerSpell then
 		local ok, k = pcall(IsPlayerSpell, id)
@@ -195,17 +201,55 @@ end
 --------------------------------------------------------------------------------
 -- Click buttons (secure, NO scripts)
 --------------------------------------------------------------------------------
+-- 15 Dec 2026 (Rob via Sparring 15-12: "dat ik daar gewoon met mijn rechtermuisknop snel op kan drukken, zodat hij dan
+-- de juiste kiest curse of poison"): for these classes right-click is ONE macro with both dispels, first the curse
+-- one, then the poison one. Auras cannot be read in a fight and attributes cannot change there (header r.18-19), so
+-- the game has to pick: the idea is that the first /cast fails without a global cooldown when there is no curse, and
+-- the second line then runs. NOT MEASURED in Forever: if a dispel with nothing to remove still casts, the second line
+-- is blocked (then right-click only removes curses, and Shift+right-click stays the poison one). Only the Druid now:
+-- the Priest's Dispel Magic and the Shaman's poison/disease pair wait for that test. To undo: remove DRUID here.
+local SMART_RIGHT = { DRUID = true }
+local smartWhy = "not built yet"
+
+local function ClientSpellName(id)
+	if C_Spell and C_Spell.GetSpellName then
+		local ok, n = pcall(C_Spell.GetSpellName, id)
+		if ok and type(n) == "string" and n ~= "" then
+			return n
+		end
+	end
+	if GetSpellInfo then
+		local ok, n = pcall(GetSpellInfo, id)
+		if ok and type(n) == "string" and n ~= "" then
+			return n
+		end
+	end
+	return nil
+end
+
 local function ApplyDispels()
 	if InCombat() then
 		pending = true
 		return
 	end
 	local a, _, b = MyDispels()
+	local _, cls = UnitClass("player")
+	local an, bn = a and ClientSpellName(a), b and ClientSpellName(b)
+	local smart = SMART_RIGHT[cls or ""] and an and bn
+	smartWhy = (not SMART_RIGHT[cls or ""] and "not for your class (only the Druid for now)")
+		or (not (an and bn) and "you do not know both dispels yet") or "on: one right-click tries both dispels"
 	for i = 1, ROWS do
 		local btn = buttons[i]
 		if btn then
-			btn:SetAttribute("type2", a and "spell" or nil)
-			btn:SetAttribute("spell2", a)
+			if smart then
+				btn:SetAttribute("type2", "macro")
+				btn:SetAttribute("spell2", nil)
+				btn:SetAttribute("macrotext2", ("/cast [@%s] %s\n/cast [@%s] %s"):format(UNITS[i], an, UNITS[i], bn))
+			else
+				btn:SetAttribute("type2", a and "spell" or nil)
+				btn:SetAttribute("spell2", a)
+				btn:SetAttribute("macrotext2", nil)
+			end
 			btn:SetAttribute("shift-type2", b and "spell" or nil)
 			btn:SetAttribute("shift-spell2", b)
 		end
@@ -453,7 +497,10 @@ local function Wanted()
 		return false, "in a raid (the panel is for a group of 5)"
 	end
 	if not (IsInGroup and IsInGroup()) then
-		return false, "not in a group"
+		if SoloOn() then
+			return true, "alone, and 'also when alone' is on: only your own row"
+		end
+		return false, "not in a group ('also when alone' is off: /mh partytargets solo)"
 	end
 	return true, "in a group"
 end
@@ -524,12 +571,49 @@ function ns.TogglePartyTargets()
 	end
 end
 
+function ns.IsForeverPartyPanelSoloOn()
+	return SoloOn() and true or false
+end
+
+function ns.SetForeverPartyPanelSolo(on)
+	if ns.db then
+		ns.db.foreverPartyPanelSolo = on and true or nil
+	end
+	Update()
+end
+
+--- /mh partytargets solo: also when alone. Turning it on also turns the panel itself on (else nothing would show).
+function ns.ToggleForeverPartyPanelSolo()
+	if InCombat() then
+		print(PREFIX .. ns:L("FPARTY_NOT_IN_COMBAT"))
+		return
+	end
+	local on = not SoloOn()
+	if on and not Enabled() then
+		ns.SetForeverPartyPanel(true)
+		if ns.SyncNativeSetting then
+			ns.SyncNativeSetting("mh_foreverPartyPanel", true)
+		end
+	end
+	ns.SetForeverPartyPanelSolo(on)
+	if ns.SyncNativeSetting then
+		ns.SyncNativeSetting("mh_foreverPartyPanelSolo", on)
+	end
+	print(PREFIX .. ns:L(on and "FPARTY_SOLO_ON" or "FPARTY_SOLO_OFF"))
+end
+
 function ns.ForeverPartyPanelCheck()
 	local want, why = Wanted()
 	local a, an, b, bn = MyDispels()
 	print(PREFIX .. ("party panel: %s - %s"):format(want and "shown" or "not shown", why))
+	print(("  also when alone: %s"):format(SoloOn() and "on" or "off (/mh partytargets solo)"))
 	print(("  right-click: %s; shift+right-click: %s"):format(a and (an .. " (" .. a .. ")") or "none",
 		b and (bn .. " (" .. b .. ")") or "none"))
+	print(("  right-click tries both dispels: %s"):format(smartWhy))
+	if buttons[1] then
+		print(("  your row's right-click: type %s, %s"):format(tostring(buttons[1]:GetAttribute("type2")),
+			tostring(buttons[1]:GetAttribute("macrotext2") or buttons[1]:GetAttribute("spell2"))))
+	end
 	local n = 0
 	for i = 1, ROWS do
 		if glows[i] then
