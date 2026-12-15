@@ -35,6 +35,14 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 15 dec (tank-alarm meting 2) — FOREVER (`/reload` is genoeg)
+
+- [ ] Als TANK in een dungeon, met groepsgenoten die zelf iets targeten. Typ vlak voor een pull `/mh threat tankprobe`
+      en tank de pull 30 seconden. Er komt niets op je scherm.
+- [ ] Na 30 s staan in de chat een paar regels: per soort ("target", "focus", "mouseover", "targettarget",
+      "party1target" …) wat er leesbaar was, plus "your threat state (no monster)", en de oude regel "tank probe done".
+- [ ] Daarna `/reload` en zeg het tegen Sparring. Die leest de uitslag zelf (foreverTankProbe in de SavedVariables).
+
 ## 15 dec (geen pop-ups in een gevecht) — BEIDE SPELLEN (`/reload` is genoeg)
 
 - [ ] Midnight, bij een oefenpop (training dummy): sla hem tot je in gevecht bent en typ `/mh calm toast`. Chat zegt

@@ -31,6 +31,12 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      de nameplate-tokens, niet op threat zelf.
    - Mogelijke volgende meting (wacht op Robs A/B): dezelfde vraag via target, focus, mouseover, targettarget en
      party1-4target.
+   - ✅ Rob koos A, via Sparring 15-12, letterlijk: *"voor de volgende keer 2a"*. GEBOUWD (Bouwchat 15-12):
+     `/mh threat tankprobe` (ForeverThreat.lua) meet nu óók per tick, per token (target, focus, mouseover, targettarget,
+     party1-4target): threat ok/secret/nil/error (+ tanking) en target ok/secret/none/error (+ "= you"), max 60 samples
+     in `foreverTankProbe.tokenSamples`, plus UnitThreatSituation("player") in `.overall`. `version = 2` in de SV. Chat:
+     één regel per gezien token. Raid-tokens niet meegenomen. Rob meet de volgende keer dat hij tankt (TESTLIJST "15 dec
+     (tank-alarm meting 2)"); Sparring leest de SV. Niets aan het alarm zelf gebouwd.
    - Voor later (Rob beslist): OtherMeter() kijkt alleen of een andere meter-addon GELADEN is, niet of zijn venster
      zichtbaar is. TinyThreat stond aan zonder open venster, en MH week toch opzij.
 

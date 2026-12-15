@@ -315,6 +315,8 @@ end
 	nameplate once a second for 30 s and keeps the counts + up to 30 samples in ns.db.foreverTankProbe (SavedVariables),
 	then prints a summary. Rob runs it while tanking a pull in a dungeon; the build waits for that answer. ]]
 local probe, probeTimer -- the timer stays out of `probe`: probe is saved in SavedVariables
+local PROBE_TOKENS = { "target", "focus", "mouseover", "targettarget", "party1target", "party2target", "party3target",
+	"party4target" }
 local function ProbeTick()
 	if not probe then
 		return
@@ -361,8 +363,58 @@ local function ProbeTick()
 			end
 		end
 	end
+	-- 15 Dec 2026 (measurement 2, Rob via Sparring 15-12: "voor de volgende keer 2a"): the nameplate tokens were 100%
+	-- secret in a dungeon, yet the threat meter showed bars there (UnitDetailedThreatSituation via "target"). So the same
+	-- two questions through the other tokens, counted per token: threat ok / secret / nil / error (+ tanking yes/no when
+	-- ok) and "does it attack you" ok / secret / none / error (+ = you / = not you when ok).
+	for _, x in ipairs(PROBE_TOKENS) do
+		if UnitExists(x) then
+			local tc = probe.tokens[x]
+			tc.seen = tc.seen + 1
+			local okT, isTanking, status = pcall(UnitDetailedThreatSituation, "player", x)
+			local tState = (not okT and "error") or ((isTanking == nil and status == nil) and "nil")
+				or ((Secret(isTanking) or Secret(status)) and "secret") or "ok"
+			tc["threat_" .. tState] = (tc["threat_" .. tState] or 0) + 1
+			if tState == "ok" then
+				local k = isTanking and "tanking_yes" or "tanking_no"
+				tc[k] = (tc[k] or 0) + 1
+			end
+			local okU, onMe = pcall(UnitIsUnit, x .. "target", "player")
+			local tgt = (not okU and "error") or (Secret(onMe) and "secret") or (UnitExists(x .. "target") and "ok" or "none")
+			tc["target_" .. tgt] = (tc["target_" .. tgt] or 0) + 1
+			if tgt == "ok" then
+				local k = onMe and "onMe_yes" or "onMe_no"
+				tc[k] = (tc[k] or 0) + 1
+			end
+			if #probe.tokenSamples < 60 then
+				probe.tokenSamples[#probe.tokenSamples + 1] = ("t%d %s: threat %s (tanking %s, status %s), target %s%s"):format(
+					probe.ticks, x, tState, tState == "ok" and tostring(isTanking) or "-",
+					tState == "ok" and tostring(status) or "-", tgt,
+					tgt == "ok" and (onMe and " = you" or " = not you") or "")
+			end
+		end
+	end
+	-- And the player's overall threat state, without a monster.
+	local okS, sit = pcall(UnitThreatSituation, "player")
+	local sState = (not okS and "error") or (sit == nil and "nil") or (Secret(sit) and "secret") or ("ok_" .. tostring(sit))
+	probe.overall[sState] = (probe.overall[sState] or 0) + 1
 	if probe.ticks >= 30 then
 		probe.done = date and date("%Y-%m-%d %H:%M") or true
+		-- One line per token that was seen (silence rule: the summary says what was measured, also when it was nothing).
+		for _, x in ipairs(PROBE_TOKENS) do
+			local tc = probe.tokens[x]
+			if tc.seen > 0 then
+				print(("  %s: seen %d; threat ok %d (tanking %d) / secret %d / nil %d / error %d; target ok %d (= you %d) / secret %d / none %d"):format(
+					x, tc.seen, tc.threat_ok or 0, tc.tanking_yes or 0, tc.threat_secret or 0, tc.threat_nil or 0,
+					tc.threat_error or 0, tc.target_ok or 0, tc.onMe_yes or 0, tc.target_secret or 0, tc.target_none or 0))
+			end
+		end
+		local parts = {}
+		for k, v in pairs(probe.overall) do
+			parts[#parts + 1] = k .. " " .. v
+		end
+		table.sort(parts)
+		print("  your threat state (no monster): " .. (#parts > 0 and table.concat(parts, ", ") or "nothing"))
 		local c = probe.counts
 		print(P .. ("tank probe done (%s): %d ticks, nameplates %d, attackable %d, in combat %d; threat ok %d / secret %d / nil %d / error %d; their target ok %d / secret %d / none %d. Saved in SavedVariables (foreverTankProbe): /reload, then send the file."):format(
 			probe.inInstance and ("in " .. tostring(probe.instanceType)) or "outside an instance", probe.ticks, c.plates,
@@ -381,7 +433,11 @@ local function StartTankProbe()
 		print(P .. "tank probe already running (" .. probe.ticks .. "/30 s).")
 		return
 	end
-	probe = { ticks = 0, counts = { plates = 0, attackable = 0, inCombat = 0 }, samples = {}, started = date and date("%Y-%m-%d %H:%M") }
+	probe = { ticks = 0, counts = { plates = 0, attackable = 0, inCombat = 0 }, samples = {}, started = date and date("%Y-%m-%d %H:%M"),
+		version = 2, tokens = {}, tokenSamples = {}, overall = {} }
+	for _, x in ipairs(PROBE_TOKENS) do
+		probe.tokens[x] = { seen = 0 }
+	end
 	if type(ns.db) == "table" then
 		ns.db.foreverTankProbe = probe -- the same table: it fills while it runs
 	end
