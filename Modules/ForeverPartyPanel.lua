@@ -570,18 +570,25 @@ local function CpKeys(t, max)
 	return out
 end
 
+-- 15 Dec 2026 (Rob's BugSack, first colorprobe): IsShown on an engine aura slot can be a SECRET boolean (GEMETEN);
+-- comparing it errors. So: count secret ones apart, never compare them. Returns { shown, secret, kids }.
 local function CpShown(c)
-	local n = 0
+	local r = { shown = 0, secret = 0, kids = 0 }
 	local ok, kids = pcall(function() return { c:GetChildren() } end)
-	if ok then
+	if ok and type(kids) == "table" then
+		r.kids = #kids
 		for _, k in ipairs(kids) do
 			local okS, s = pcall(k.IsShown, k)
-			if okS and s == true then
-				n = n + 1
+			if okS then
+				if issecretvalue and issecretvalue(s) then
+					r.secret = r.secret + 1
+				elseif s == true then
+					r.shown = r.shown + 1
+				end
 			end
 		end
 	end
-	return n
+	return r
 end
 
 function ns.ForeverColorProbe()
@@ -628,7 +635,8 @@ function ns.ForeverColorProbe()
 		if c.UpdateAllAuras then
 			pcall(c.UpdateAllAuras, c)
 		end
-		r.shown[f] = CpShown(c)
+		local okC, cnt = pcall(CpShown, c) -- never let one box stop the rest of the probe
+		r.shown[f] = okC and cnt or { error = tostring(cnt) }
 	end
 	if anyBox then
 		r.containerKeys = CpKeys(anyBox, 80)
@@ -645,11 +653,14 @@ function ns.ForeverColorProbe()
 		if r.valid[f] == "true" then
 			valid[#valid + 1] = f:gsub("^HARMFUL|", "")
 		end
-		if (r.shown[f] or 0) > 0 then
-			filled[#filled + 1] = f:gsub("^HARMFUL|", "") .. "=" .. r.shown[f]
+		-- Same day (Sparring: Rob's BugSack came OUT of a fight): IsShown of an engine slot is secret also out of a fight,
+		-- so "shown" can never be counted. The number of slot frames (kids) can: a slot frame exists = the engine made one.
+		local s = r.shown[f]
+		if type(s) == "table" and ((s.kids or 0) > 0 or (s.shown or 0) > 0) then
+			filled[#filled + 1] = ("%s=%d slot(s), %d secret"):format(f:gsub("^HARMFUL|", ""), s.kids or 0, s.secret or 0)
 		end
 	end
-	print(PREFIX .. ("colour probe (%s): valid filters: %s; filled slots now: %s. Saved (foreverColorProbe): /reload, then tell Sparring."):format(
+	print(PREFIX .. ("colour probe (%s): valid filters: %s; slot frames per filter: %s (whether a slot shows is secret, so MH counts the frames, not what you see). Saved (foreverColorProbe): /reload, then tell Sparring."):format(
 		r.inCombat and "in a fight" or "out of a fight", #valid > 0 and table.concat(valid, ", ") or "none",
 		#filled > 0 and table.concat(filled, ", ") or "none"))
 end

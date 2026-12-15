@@ -33,6 +33,13 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      HARMFUL|NOT_A_REAL_TOKEN_XYZ ongeldig), bouwt buiten een gevecht per geldig filter een onzichtbare testcontainer op
      "player" en telt zichtbare slots, plus de sleutels van container (+ metatable) en van het eerste rode-rand-slot. SV
      `foreverColorProbe`, één chatregel. TESTLIJST "15 dec (kleur per debuff: meting)". Kleur zelf: wacht op de uitslag.
+   - 🐞 GEFIKST (Rob's BugSack, eerste run): r.579 "attempt to compare … secret boolean" in CpShown. GEMETEN: IsShown van
+     een engine-aura-slot (Blizzard_AuraContainerFrameProviders.lua:184) is SECRET, ook BUITEN een gevecht (Rob's eerste
+     run, via Sparring). Tellen via IsShown kan dus nooit; de chatregel noemt nu het aantal slot-frames (kids, leesbaar).
+     Nu: issecretvalue → apart
+     geteld, `shown[f] = { shown, secret, kids }`, en elke box in pcall zodat de rest van de probe doorloopt.
+     Dekkingscontrole: de overige IsShown in dit bestand en ForeverThreat gaan over MH's eigen frames (geen engine-slots;
+     niet-secret AFGELEID).
    - `/mh partytargets check` toont solo aan/uit en de echte type2/spell2 van jouw rij.
    - GEMETEN: MH zelf toont in Forever solo niets bij een poison (alleen het paneel leest HARMFUL; grep). Wat Rob "ziet als
      ik een poison op me heb" is dus AFGELEID Blizzards eigen debuff-icoon.
