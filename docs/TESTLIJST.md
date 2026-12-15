@@ -35,7 +35,12 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
-## 15 dec (Druid kat: Faerie Fire-tip) — FOREVER (`/reload` is genoeg)
+## 15 dec (Druid kat: Faerie Fire-tip + regel voor 2+ vijanden) — FOREVER (`/reload` is genoeg)
+
+- [ ] Druid (level 16 of hoger, Swipe geleerd), richting kat: `/mh` → Your class → How you play. Er staat een nieuwe
+      regel "Two or more enemies? In Cat Form you only ever hit one at a time. In Bear Form, Swipe (4) hits up to
+      three." Staat er echt "(4)" achter Swipe?
+- [ ] In Bear Form verandert er niets: daar blijft de oude Swipe-regel / de rij voor 2+ vijanden.
 
 - [ ] Druid in Cat Form: `/mh` → Your class → How you play. De regel over Faerie Fire zegt nu "whenever you are not in
       Prowl, for example right after your opener. Not during Prowl: it breaks Prowl." (nl: "zodra je niet in Prowl

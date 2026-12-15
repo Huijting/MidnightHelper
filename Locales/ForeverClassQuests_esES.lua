@@ -490,6 +490,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_NGRASP_FMT = "¿Un enemigo corre hacia ti para pegarte? %s (%s) lo inmoviliza en el sitio cuando te golpea.",
 	FHOWTO_EARLY_HIBERNATE_FMT = "¿Se une al combate una segunda Bestia o un segundo Dragonante? %s (%s) lo duerme; lucha contra él más tarde. Cualquier daño lo despierta.",
 	FHOWTO_EARLY_DASH_FMT = "¿Tienes que irte rápido? %s (%s) te hace correr mucho más rápido durante 15 segundos. Solo en Forma felina.",
+	FHOWTO_EARLY_CAT_AOE_FMT = "¿Dos enemigos o más? En Forma felina solo golpeas a uno cada vez. En Forma de oso, %s (%s) golpea hasta a tres.",
 	FHOWTO_EARLY_THREAT_FMT = "En grupo: ¿un enemigo deja al tanque y te pega a ti? %s (%s) reduce tu amenaza.",
 	FHOWTO_EARLY_FROSTTRAP_FMT = "¿Un enemigo deja a tu mascota y corre hacia ti? Pon %s (%s) a tus pies; ralentiza mucho a los enemigos. Da un paso atrás.",
 	FHOWTO_EARLY_MSHIELD_FMT = "¿Los enemigos te golpean fuerte y aún tienes mucho maná? %s (%s) absorbe los golpes con maná en lugar de salud.",

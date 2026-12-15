@@ -6669,6 +6669,7 @@ ns._mhLocales.nlNL = {
 	FHOWTO_EARLY_NGRASP_FMT = "Rent een vijand op je af om te slaan? %s (%s) zet hem vast zodra hij je raakt.",
 	FHOWTO_EARLY_HIBERNATE_FMT = "Doet een tweede Beast of Dragonkin mee? %s (%s) laat hem slapen, vecht later met hem. Elke schade maakt hem wakker.",
 	FHOWTO_EARLY_DASH_FMT = "Moet je snel weg? %s (%s) laat je 15 seconden veel sneller rennen. Alleen in Cat Form.",
+	FHOWTO_EARLY_CAT_AOE_FMT = "Twee of meer vijanden? In Cat Form raak je er altijd maar één tegelijk. In Bear Form raakt %s (%s) er tot drie.",
 	FHOWTO_EARLY_THREAT_FMT = "In een groep: laat een vijand de tank los en slaat hij jou? %s (%s) verlaagt je threat.",
 	FHOWTO_EARLY_FROSTTRAP_FMT = "Laat een vijand je pet los en rent hij op je af? Leg %s (%s) aan je voeten; vijanden worden veel trager. Stap terug.",
 	FHOWTO_EARLY_MSHIELD_FMT = "Word je hard geraakt en heb je nog veel mana? %s (%s) vangt de klappen op met mana in plaats van health.",

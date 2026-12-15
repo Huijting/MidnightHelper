@@ -453,6 +453,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_NGRASP_FMT = "Läuft ein Gegner auf dich zu, um dich zu schlagen? %s (%s) hält ihn an Ort und Stelle fest, sobald er dich trifft.",
 	FHOWTO_EARLY_HIBERNATE_FMT = "Kommt ein zweites Wildtier oder ein zweiter Drachkin in den Kampf? %s (%s) schläfert ihn ein; bekämpf ihn später. Jeder Schaden weckt ihn auf.",
 	FHOWTO_EARLY_DASH_FMT = "Musst du schnell weg? %s (%s) lässt dich 15 Sekunden lang viel schneller rennen. Nur in Katzengestalt.",
+	FHOWTO_EARLY_CAT_AOE_FMT = "Zwei oder mehr Gegner? In Katzengestalt triffst du immer nur einen. In Bärengestalt trifft %s (%s) bis zu drei.",
 	FHOWTO_EARLY_THREAT_FMT = "In einer Gruppe: Lässt ein Gegner den Tank los und schlägt dich? %s (%s) senkt deine Bedrohung.",
 	FHOWTO_EARLY_FROSTTRAP_FMT = "Lässt ein Gegner deinen Begleiter los und läuft auf dich zu? Leg %s (%s) zu deinen Füßen; sie verlangsamt Gegner stark. Geh einen Schritt zurück.",
 	FHOWTO_EARLY_MSHIELD_FMT = "Treffen dich Gegner hart, und du hast noch viel Mana? %s (%s) fängt die Treffer mit Mana statt mit Gesundheit ab.",

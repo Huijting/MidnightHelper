@@ -2863,6 +2863,11 @@ local ORDER_EXTRA = {
 		{ "Nature's Grasp", "FHOWTO_EARLY_NGRASP_FMT", caster = true },
 		{ "Hibernate", "FHOWTO_EARLY_HIBERNATE_FMT", caster = true },
 		{ "Dash", "FHOWTO_EARLY_DASH_FMT", form = "cat" },
+		-- 15 Dec 2026 (Rob via Sparring 15-12: "vanaf wanneer kan je in katvorm eigenlijk een beetje goed damage doen aan
+		-- meerdere vijanden?"; rounds A + B agree, Tools\verhuizing\kat_aoe_{A,B}_2026-12-15.md): never, every Cat Form
+		-- spell hits one target, Swipe is Bear only (mask 144, DB2 71427). So for the cat a line that points to the Bear's
+		-- Swipe, only once Swipe is learned (16). Its key comes from KeyOfMap (Swipe = 4, the bear key; AFGELEID).
+		{ "Swipe", "FHOWTO_EARLY_CAT_AOE_FMT", form = "cat" },
 		-- 4 Dec 2026 (order check, ronde A + B agree; DB2 71139 Ferocious Bite 1328618 from 24): one finisher moment,
 		-- Rip (the step) on an enemy that lives long, Ferocious Bite on one that dies soon (:517)
 		{ "Ferocious Bite", "FHOWTO_EARLY_FBITE_FMT", form = "cat", after = { 1079 } }, -- Rip

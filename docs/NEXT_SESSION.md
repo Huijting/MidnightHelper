@@ -22,7 +22,14 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    (ForeverHowToPlay.lua r.2849): "whenever you are not in Prowl, for example right after your opener. Not during Prowl:
    it breaks Prowl." en/nl + de/fr/es/pt/ru zelf (ForeverClassQuests_<taal>.lua, dezelfde woorden als ervoor; itIT valt
    terug op en). check_drift --mark: alleen nlNL gemarkeerd; de Forever-packs ziet check_drift niet ("onvertaald"),
-   zoals eerder. TESTLIJST "15 dec (Druid kat: Faerie Fire-tip)". Sparring stuurt mogelijk nog een tweede kat-regel.
+   zoals eerder. TESTLIJST "15 dec (Druid kat: Faerie Fire-tip + regel voor 2+ vijanden)".
+   - Tweede kat-regel (Sparring 15-12, controleronde-vaste-ja; Rob vroeg: *"En vanaf wanneer kan je in katvorm eigenlijk
+     een beetje goed damage doen aan meerdere vijanden?"*; ronde A + B eens: nooit, Swipe is alleen Bear, mask 144, DB2
+     71427; verslagen `Tools\verhuizing\kat_aoe_{A,B}_2026-12-15.md`): nieuwe situatieregel `{ "Swipe",
+     "FHOWTO_EARLY_CAT_AOE_FMT", form = "cat" }` (ForeverHowToPlay.lua, na Dash), alleen als Swipe geleerd is. Toets via
+     KeyOfMap = 4 (AFGELEID, in het spel nameten). Bear Form Ctrl-1 staat NIET in de tekst (geen toets-lookup voor een
+     vorm hier). 7 talen zelf (zelfde vormnamen als de packs; esMX gelijk aan esES, gemeten). Releasepoort class-teksten
+     geldt.
 
 🔧 **FOREVER REPAIR-PIJL: 6 NPC'S ERUIT (Bouwchat 15-12)** — bug van Rob in het spel (Sergeant Ba'sha, Orgrimmar, kan
    niet repareren; via Sparring 15-12). IDEEEN bovenaan "Open", TESTLIJST "15 dec (repair-pijl: geen Ba'sha meer)".

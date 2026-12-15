@@ -469,6 +469,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_NGRASP_FMT = "Un ennemi court vers toi pour te frapper ? %s (%s) l'immobilise sur place quand il te frappe.",
 	FHOWTO_EARLY_HIBERNATE_FMT = "Une deuxième Bête ou un deuxième Draconien rejoint le combat ? %s (%s) l'endort, combats-le plus tard. Tout dégât le réveille.",
 	FHOWTO_EARLY_DASH_FMT = "Tu dois partir vite ? %s (%s) te fait courir bien plus vite pendant 15 secondes. Seulement en Forme de félin.",
+	FHOWTO_EARLY_CAT_AOE_FMT = "Deux ennemis ou plus ? En Forme de félin, tu ne touches jamais qu'une cible à la fois. En forme d'ours, %s (%s) touche jusqu'à trois cibles.",
 	FHOWTO_EARLY_THREAT_FMT = "En groupe : un ennemi quitte le tank et te frappe ? %s (%s) baisse ta menace.",
 	FHOWTO_EARLY_FROSTTRAP_FMT = "Un ennemi quitte ton familier et court vers toi ? Pose %s (%s) à tes pieds ; il ralentit beaucoup les ennemis. Recule d'un pas.",
 	FHOWTO_EARLY_MSHIELD_FMT = "Les ennemis te frappent fort et il te reste beaucoup de mana ? %s (%s) encaisse les coups avec ton mana au lieu de ta vie.",

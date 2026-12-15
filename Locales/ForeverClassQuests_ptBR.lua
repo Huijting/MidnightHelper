@@ -460,6 +460,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_NGRASP_FMT = "Um inimigo corre até você para bater? %s (%s) prende ele no lugar quando ele acerta você.",
 	FHOWTO_EARLY_HIBERNATE_FMT = "Uma segunda Fera ou um segundo Draconiano entra na luta? %s (%s) faz ele dormir; lute com ele depois. Qualquer dano acorda ele.",
 	FHOWTO_EARLY_DASH_FMT = "Precisa sair rápido? %s (%s) faz você correr muito mais rápido por 15 segundos. Só na Forma de Felino.",
+	FHOWTO_EARLY_CAT_AOE_FMT = "Dois inimigos ou mais? Na Forma de Felino você só acerta um de cada vez. Na Forma de Urso, %s (%s) atinge até três.",
 	FHOWTO_EARLY_THREAT_FMT = "Em grupo: um inimigo larga o tanque e bate em você? %s (%s) diminui sua ameaça.",
 	FHOWTO_EARLY_FROSTTRAP_FMT = "Um inimigo larga seu ajudante e corre até você? Coloque %s (%s) aos seus pés; ela deixa os inimigos bem lentos. Dê um passo para trás.",
 	FHOWTO_EARLY_MSHIELD_FMT = "Inimigos batem forte em você e você ainda tem muita mana? %s (%s) absorve os golpes com mana em vez de vida.",

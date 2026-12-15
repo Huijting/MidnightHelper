@@ -9281,6 +9281,8 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_NGRASP_FMT = "An enemy runs up to hit you? %s (%s) roots it in place when it hits you.",
 	FHOWTO_EARLY_HIBERNATE_FMT = "A second Beast or Dragonkin joins the fight? %s (%s) puts it to sleep, fight it later. Any damage wakes it.",
 	FHOWTO_EARLY_DASH_FMT = "You must get away fast? %s (%s) makes you run much faster for 15 seconds. Cat Form only.",
+	-- 15 Dec 2026 (Rob via Sparring 15-12; kat-AoE rounds A + B): the cat never hits more than one; point to the Bear.
+	FHOWTO_EARLY_CAT_AOE_FMT = "Two or more enemies? In Cat Form you only ever hit one at a time. In Bear Form, %s (%s) hits up to three.",
 	FHOWTO_EARLY_THREAT_FMT = "In a group: an enemy leaves the tank and hits you? %s (%s) lowers your threat.",
 	FHOWTO_EARLY_FROSTTRAP_FMT = "An enemy leaves your pet and runs at you? Drop %s (%s) at your feet; it slows enemies a lot. Step back.",
 	FHOWTO_EARLY_MSHIELD_FMT = "Enemies hit you hard and you still have lots of mana? %s (%s) takes the hits with mana instead of health.",
