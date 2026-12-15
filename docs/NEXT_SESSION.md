@@ -15,6 +15,26 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    noodknoppen) blijven `mh-research` (Opus). Geef helpers alleen de bestanden/regels die ze nodig hebben, nooit
    "lees alles".
 
+## ▶▶▶ 15 dec (Bouwchat 15-12) — de stand
+
+🕰️ **FOREVER 71427: DB2-VERGELIJKING AF — RAAKT ONS NIET** (punt 2 van "VOOR MORGEN (15 dec)"). Wago had hem op 15 dec
+   wel (GEMETEN, `run gamedata builds`: wowf 1.60.1.71427, 14 dec 18:41). De API-wachter deed vannacht al
+   SkillRaceClassInfo, SpellShapeshiftForm en ItemDamageTwoHand t/m ilvl 89 (API_WATCH.md [2026-12-15]). Ik deed de rest,
+   hele CSV's 71346 vs 71427, met positieve controle (één veranderde cel per tabel wordt gezien). GEMETEN:
+   - Identiek (zelfde md5): ChrClasses, ItemDamageOneHand, ItemDamageTwoHand (alle 100 rijen), Talent (432), TalentTab
+     (27), SkillRaceClassInfo, SpellShapeshiftForm, SkillLine, SkillLineAbility.
+   - SpellEquippedItems: 7 rijen erbij (monster-spells 1299876-1308857, o.a. Rupture, Shoot, Mortal Strike). 0 in MH.
+   - SpellLevels: 100 rijen erbij (spells 1250468-1335347, vooral monsters/bazen) + 3 veranderd: 17288 Balnazzar
+     Transform (lvl 30 → 0), 24905 **Moonkin Form (Passive)** (Base/SpellLevel 40 → 0), 1288972 Enrage (1 → 0).
+     Van de nieuwe staat alleen 1291088 Boulder Toss in MH (ForeverRaidGuideData.lua r.223, als id in een
+     commentaar; alleen een rij erbij, niets veranderd).
+   - Moonkin: MH zegt "Moonkin Form is a talent, 40 at the earliest" (ForeverHowToPlay.lua r.125/533/547, ForeverMacros
+     r.872 level = 40). De hoofdspell 24858 en de Talent-tabel bewogen NIET (GEMETEN). Dat 24905 = alleen de passieve
+     aura en de zin dus klopt: AFGELEID. Niets aangepast.
+   - Scripts: scratchpad `forever_diff.py` en `forever_diff2.py` (niet in de repo).
+   - Klasse-tuning onderhoud 15/16 dec (Warrior, Paladin, Priest, Shaman): NIET in deze build te zien (server-kant);
+     de wachters lezen de hotfix-artikelen.
+
 ## ▶▶▶ 14 dec (Bouwchat 14-12) — de stand
 
 ⏭️⏭️⏭️⏭️⏭️⏭️⏭️⏭️⏭️⏭️⏭️ **VOOR MORGEN (15 dec) — DE RIJ** (Bouwchat 14-12 (12) stopt op Sparrings verzoek; geen opvolger
