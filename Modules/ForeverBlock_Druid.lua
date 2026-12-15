@@ -56,8 +56,11 @@ ns.FOREVER_BLOCK_CLASSES.DRUID = {
 		["V"] = { bear = "Bash", cat = "Pounce", base = "Entangling Roots" },
 		["SHIFT-Q"] = { base = "Hibernate" },
 		["SHIFT-F"] = { bear = "Challenging Roar", base = "Soothe Animal" },
-		["SHIFT-V"] = { base = "Remove Curse" },
-		["SHIFT-C"] = { base = { "Abolish Poison", "Cure Poison" } },
+		-- 15 Dec 2026 (Rob via Sparring 15-12: dispel in Cat Form without first leaving it by hand): formDispel = in Bear or
+		-- Cat Form one press leaves the form and dispels a friend under the mouse, your friendly target, or you
+		-- (ForeverBlock.lua BodyRaw). Back into the form: its own key.
+		["SHIFT-V"] = { base = "Remove Curse", formDispel = true },
+		["SHIFT-C"] = { base = { "Abolish Poison", "Cure Poison" }, formDispel = true },
 		["R"] = { cat = "Dash", swim = "Aquatic Form", base = "Travel Form", open = true },
 		["SHIFT-R"] = { cat = "Prowl" },
 		["F"] = { bear = "Growl", cat = "Cower" },
@@ -107,7 +110,10 @@ ns.FOREVER_BLOCK_CLASSES.DRUID = {
 		["SHIFT-2"] = { base = "Wild Growth", why = "group heal: Wild Growth (the bear's Demoralizing Roar is on X)" },
 		["SHIFT-3"] = { base = "Nature's Swiftness", why = "cooldown: next nature spell is instant, then Healing Touch (C)" },
 		["SHIFT-4"] = { base = "Swiftmend", why = "Swiftmend: an instant heal on someone who has your Rejuvenation or Regrowth (the cat's Ferocious Bite is on X)" },
-		["SHIFT-Q"] = { bear = "Challenging Roar", base = { "Abolish Poison", "Cure Poison" }, why = "bear: group taunt cooldown; caster: remove poison" },
+		-- 15 Dec 2026: formDispel (see SHIFT-V in the old block): in Cat Form one press leaves it and removes poison; the bear
+		-- keeps Challenging Roar.
+		["SHIFT-Q"] = { bear = "Challenging Roar", base = { "Abolish Poison", "Cure Poison" }, formDispel = true,
+			why = "bear: group taunt cooldown; caster: remove poison (in Cat Form one press leaves the form for it)" },
 		["SHIFT-E"] = { all = { "Shadowmeld", "War Stomp", "Walk on Air" }, why = "your race spell" },
 		["SHIFT-R"] = { cat = "Prowl", base = "Soothe Animal", why = "get past enemies: Prowl as cat, Soothe Animal on a beast" },
 		["SHIFT-F"] = { all = "Faerie Fire", why = "pull and weaken, next to Growl; works in almost every form" },
@@ -120,7 +126,8 @@ ns.FOREVER_BLOCK_CLASSES.DRUID = {
 		["CTRL-2"] = { open = true, base = "Cat Form", why = "Cat Form: the same key in and out" },
 		["CTRL-3"] = { open = true, base = "Moonkin Form", why = "Moonkin Form: the same key in and out" },
 		["CTRL-Q"] = { base = "Innervate", why = "mana cooldown, for you or another healer" },
-		["CTRL-E"] = { base = "Remove Curse", why = "remove a curse from a friend" },
+		["CTRL-E"] = { base = "Remove Curse", formDispel = true,
+			why = "remove a curse from a friend (in Bear or Cat Form one press leaves the form for it)" },
 		["CTRL-R"] = { pair = { cond = "[combat]", first = "Rebirth", second = "Revive" }, open = true, -- open: see F3 above
 			why = "bring a friend back: Revive, in a fight Rebirth" },
 	},

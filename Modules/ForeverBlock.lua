@@ -42,7 +42,7 @@ local MACRO_ICON = "INV_MISC_QUESTIONMARK"
 --- keys12 keeps its old keys (the switch refuses 12x4 for it, so this is only a safety net).
 --- Every spell name a keys table names, in a stable order (fields that are not spells are skipped).
 local SKIP_FIELD = { open = true, bang = true, why = true, cmd = true, pair = true, swapNote = true, guardFree = true,
-	guard = true, formHeal = true } -- formHeal: its spell has its own key (Rejuvenation), C only borrows it in a form
+	guard = true, formHeal = true, formDispel = true } -- formHeal: its spell has its own key (Rejuvenation), C only borrows it in a form
 local function KeyNames(keys)
 	local list, seen = {}, {}
 	local function add(v)
@@ -909,6 +909,39 @@ BodyRaw = function(cls, key)
 				for _, inner in ipairs(inners) do
 					clauses[#clauses + 1] = "[" .. inner .. ",@player] " .. use(hName, hId, hEn)
 				end
+			end
+		end
+	end
+	-- 15 Dec 2026 (Rob via Sparring 15-12: "als ik in katvorm ben en ik wil mezelf even snel dispellen, dan moet ik eerst
+	-- uit katvorm gaan ... kunnen we dat beter maken ?"): def.formDispel = true -> in a guarded form that has no spell of
+	-- its own on this key, the key casts the base dispel (Remove Curse, Abolish/Cure Poison) on a friend under the mouse,
+	-- else your friendly target, else yourself. Forever leaves the form for you (Rob GEMETEN 30 Nov for Rejuvenation,
+	-- see formHeal above; for dispels AFGELEID). One clause per target with all bars in it ("bonusbar:1/2/3"), the
+	-- length rule of formHeal. No way back into the form here: that stays one press on the form key (GCD).
+	if def.formDispel then
+		local dName, dId, dEn = FirstFor(cls, key, def.base)
+		if dName then
+			local bars = {}
+			for _, st in ipairs(cls.states or {}) do
+				local inner = st.guards and st.cond:match("^%[(.-)%]$")
+				local b = inner and inner:match("^bonusbar:([%d/]+)$")
+				if b and not FirstFor(cls, key, def[st.name]) then
+					for n in b:gmatch("%d+") do
+						bars[#bars + 1] = tonumber(n)
+					end
+					guarded = true
+				end
+			end
+			if #bars > 0 then
+				table.sort(bars)
+				local s = {}
+				for _, n in ipairs(bars) do
+					s[#s + 1] = tostring(n)
+				end
+				local bb = "bonusbar:" .. table.concat(s, "/")
+				clauses[#clauses + 1] = "[" .. bb .. ",@mouseover,help,nodead] " .. use(dName, dId, dEn)
+				clauses[#clauses + 1] = "[" .. bb .. ",help,nodead] " .. use(dName, dId, dEn)
+				clauses[#clauses + 1] = "[" .. bb .. ",@player] " .. use(dName, dId, dEn)
 			end
 		end
 	end

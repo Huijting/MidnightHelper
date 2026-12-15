@@ -17,6 +17,21 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 15 dec (Bouwchat 15-12) — de stand
 
+💧 **DRUID: DISPEL VANUIT CAT/BEAR IN ÉÉN DRUK (Bouwchat 15-12)** — Rob via Sparring 15-12, letterlijk: *"als ik in katvorm
+   ben en ik wil mezelf even snel dispellen, dan moet ik eerst uit katvorm gaan, dan ook weer terug in katvorm gaan.
+   kunnen we dat beter maken ?"* Sparring-advies gevolgd.
+   - `ForeverBlock.lua` BodyRaw: nieuw `def.formDispel = true`. In een bewaakte vorm zonder eigen spell op die toets:
+     `[bonusbar:…,@mouseover,help,nodead]`, `[bonusbar:…,help,nodead]`, `[bonusbar:…,@player]` + de base-dispel. Geen
+     castsequence terug (anders dan formHeal). SKIP_FIELD + ForeverTrainer slaan het veld over.
+   - `ForeverBlock_Druid.lua`: oud blok SHIFT-V (Remove Curse) en SHIFT-C (poison); 12×4 CTRL-E (curse) en SHIFT-Q
+     (poison; de beer houdt Challenging Roar). GEMETEN in de class_check-dump: ~200 tekens, en bij SHIFT-Q
+     "[bonusbar:3] Challenging Roar; [bonusbar:1/2,@mouseover,help,nodead] Abolish Poison; …".
+   - ForeverHowToPlay: eigen Druid-regels FHOWTO_EARLY_POISON_DRUID_FMT (niet in Bear Form) en _CURSE_DRUID_FMT, nu ook
+     in een vorm ("one press leaves the form. Your form key brings you back."). 7 talen zelf. De gedeelde
+     POISON/CURSE-sleutels van andere classes bleven gelijk.
+   - AFGELEID (niet gemeten): dat Forever ook bij een dispel zelf de vorm verlaat (bij Rejuvenation wel GEMETEN door Rob).
+     TESTLIJST "15 dec (Druid: dispel vanuit Cat Form in één druk)". class_check 0 FOUT. Geen release.
+
 🐱 **DRUID KAT: FAERIE FIRE-TIP RUIMER (Bouwchat 15-12)** — Rob via Sparring 15-12, letterlijk: *"Overigens, ik gebruik hem
    wel, maar dan gewoon wanneer ik uit Prowl ben, dus misschien is dat een handige tip voor erin."* FHOWTO_EARLY_FF_CAT_FMT
    (ForeverHowToPlay.lua r.2849): "whenever you are not in Prowl, for example right after your opener. Not during Prowl:

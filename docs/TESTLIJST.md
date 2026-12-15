@@ -35,6 +35,18 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 15 dec (Druid: dispel vanuit Cat Form in één druk) — FOREVER (`/reload` is genoeg; MH schrijft zijn MH-macro's dan zelf bij)
+
+- [ ] Cat Form, een curse op jezelf: druk de curse-toets (oud blok Shift-V, 12×4 Ctrl-E). Ga je in één druk uit Cat Form
+      EN is de curse weg? (Dat Forever hiervoor zelf de vorm verlaat, is nog niet gemeten.)
+- [ ] Hetzelfde met poison (oud blok Shift-C, 12×4 Shift-Q).
+- [ ] In een groep: muis op een groepsgenoot met een curse of poison (of hem als target) en druk de toets in Cat Form:
+      gaat de dispel naar HEM?
+- [ ] 12×4 in Bear Form: Shift-Q doet nog steeds Challenging Roar.
+- [ ] Terug naar Cat Form: één druk op de Cat Form-toets (Ctrl-2).
+- [ ] `/mh` → Your class → How you play, in Cat Form: de regel "Poison on you or a friend? … also from Cat Form: one
+      press leaves the form. Your form key brings you back."
+
 ## 15 dec (Druid kat: Faerie Fire-tip + regel voor 2+ vijanden) — FOREVER (`/reload` is genoeg)
 
 - [ ] Druid (level 16 of hoger, Swipe geleerd), richting kat: `/mh` → Your class → How you play. Er staat een nieuwe

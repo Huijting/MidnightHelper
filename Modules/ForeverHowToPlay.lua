@@ -2849,14 +2849,17 @@ local ORDER_EXTRA = {
 		{ "Faerie Fire", "FHOWTO_EARLY_FF_CAT_FMT", form = "cat" },
 		{ "Pounce", "FHOWTO_EARLY_POUNCE_FMT", form = "cat", after = { 6785, 5221 } }, -- Ravage, Shred (stack a rest A+B)
 		-- 2 Dec 2026 (emergency buttons A+B): Barkskin in every form (physical damage only); Tranquility for the healer
-		-- in a group; Rebirth in a group (30 min, a seed); poison/curse as a caster (Moonkin/Tree too; in Bear/Cat those
-		-- keys do nothing). Frenzied Regeneration already has the Bear's "Low on health?" line.
+		-- in a group; Rebirth in a group (30 min, a seed); poison/curse (until 15 Dec 2026 caster only; now also in a form,
+		-- see below). Frenzied Regeneration already has the Bear's "Low on health?" line.
 		{ "Barkskin", "FHOWTO_EARLY_BARK_FMT" },
 		{ "Tranquility", "FHOWTO_EARLY_TRANQ_FMT", healer = true, soloOff = true },
 		{ "Rebirth", "FHOWTO_EARLY_REBIRTH_FMT", group = true },
-		{ "Abolish Poison", "FHOWTO_EARLY_POISON_FMT", caster = true },
-		{ "Cure Poison", "FHOWTO_EARLY_POISON_FMT", caster = true },
-		{ "Remove Curse", "FHOWTO_EARLY_CURSE_FMT", caster = true },
+		-- 15 Dec 2026 (Rob via Sparring 15-12, dispel from Cat Form): the dispel keys got formDispel (ForeverBlock_Druid.lua),
+		-- so in a form one press leaves it and dispels. Own Druid texts that say so, now also in a form. Poison not in Bear
+		-- Form: in 12 x 4 its key (Shift-Q) is Challenging Roar there. That Forever leaves the form for a dispel is AFGELEID.
+		{ "Abolish Poison", "FHOWTO_EARLY_POISON_DRUID_FMT", noform = "bear" },
+		{ "Cure Poison", "FHOWTO_EARLY_POISON_DRUID_FMT", noform = "bear" },
+		{ "Remove Curse", "FHOWTO_EARLY_CURSE_DRUID_FMT" },
 		-- 3 Dec 2026 (stack d A+B agreed): Nature's Grasp works in forms, but its key X is a different spell in Bear/Cat
 		-- Form, so a caster line; Hibernate Balance + Resto (advice: not Feral); Dash and Cower for the cat, Challenging
 		-- Roar for the bear. Cower and Challenging Roar only in a group (they share the Rogue's / Warrior's text).

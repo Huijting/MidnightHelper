@@ -9230,8 +9230,10 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_BARK_FMT = "Taking hits up close? %s (%s): 20%% less physical damage for 15 seconds, in every form.",
 	FHOWTO_EARLY_TRANQ_FMT = "Whole group hurt, and you can stand still? %s (%s): it heals everyone near you for 10 seconds. Moving stops it.",
 	FHOWTO_EARLY_REBIRTH_FMT = "Someone died during the fight? %s (%s) brings them back. It needs a seed and has a 30-minute cooldown.",
-	FHOWTO_EARLY_POISON_FMT = "Poison on you or a friend? %s (%s) removes it.",
 	FHOWTO_EARLY_CURSE_FMT = "A curse on you or a friend? %s (%s) removes it.",
+	-- 15 Dec 2026 (Rob via Sparring 15-12): the Druid's dispel keys also work from Cat (and Bear) Form (formDispel).
+	FHOWTO_EARLY_POISON_DRUID_FMT = "Poison on you or a friend? %s (%s) removes it, also from Cat Form: one press leaves the form. Your form key brings you back.",
+	FHOWTO_EARLY_CURSE_DRUID_FMT = "A curse on you or a friend? %s (%s) removes it, also from Bear or Cat Form: one press leaves the form. Your form key brings you back.",
 	FHOWTO_EARLY_DISEASE_FMT = "A disease on you or a friend? %s (%s) removes it.",
 	-- 3 Dec 2026 (check round A+B): the cleansing totems remove one poison/disease every 5 s from group members near the
 	-- totem, and take your Water totem slot; the dispel lines above ("removes it") did not fit them
