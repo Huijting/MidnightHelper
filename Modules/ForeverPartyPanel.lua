@@ -137,6 +137,7 @@ local function PaintSlot(slot)
 		canvas:SetAllPoints(slot)
 	end
 	canvas:EnableMouse(false)
+	ns._mhFppFirstSlot = ns._mhFppFirstSlot or slot -- for /mh partytargets colorprobe: what a slot carries
 	local wash = canvas:CreateTexture(nil, "OVERLAY", nil, 1)
 	wash:SetAllPoints()
 	wash:SetColorTexture(0.62, 0.010, 0.006, 0.55)
@@ -537,6 +538,120 @@ function ns.TogglePartyTargets()
 	if on and not a then
 		print(PREFIX .. ns:L("FPARTY_NO_DISPEL"))
 	end
+end
+
+--[[ 15 Dec 2026 (Rob via Sparring 15-12, "A+ kleur" → option 1): a colour per debuff type (poison, curse, disease,
+	magic) on the rows. We may not read auras in a fight (GEMETEN 12 Nov), so the only way is Blizzard's AuraContainer
+	doing the work: one slot per type filter. Whether such filters exist in Forever is NOT known, so first this silent
+	measurement: /mh partytargets colorprobe. Nothing on screen (the test containers sit at alpha 0); one chat line;
+	the details in ns.db.foreverColorProbe (SavedVariables). Run it once without and once WITH a poison on you, best in
+	a fight too: then "shown slots" per filter says whether a type filter really fills. ]]
+local CP_FILTERS = {
+	"HARMFUL", "HARMFUL|RAID", -- positive controls: these must be valid (HARMFUL|RAID is the red edge's filter)
+	"HARMFUL|NOT_A_REAL_TOKEN_XYZ", -- negative control: must be invalid
+	"HARMFUL|POISON", "HARMFUL|CURSE", "HARMFUL|DISEASE", "HARMFUL|MAGIC",
+	"HARMFUL|RAID|POISON", "HARMFUL|RAID|CURSE",
+	"HARMFUL|RAID_PLAYER_DISPELLABLE", "HARMFUL|DISPELLABLE", "HARMFUL|RAID_IN_COMBAT", "HARMFUL|CROWD_CONTROL",
+	"HARMFUL|IMPORTANT",
+}
+local cpBoxes = {} -- filter -> test container (built once, kept: building in a fight is not allowed)
+
+local function CpKeys(t, max)
+	local out = {}
+	if type(t) ~= "table" then
+		return out
+	end
+	for k, v in pairs(t) do
+		if type(k) == "string" and #out < (max or 80) then
+			out[#out + 1] = k .. ":" .. type(v)
+		end
+	end
+	table.sort(out)
+	return out
+end
+
+local function CpShown(c)
+	local n = 0
+	local ok, kids = pcall(function() return { c:GetChildren() } end)
+	if ok then
+		for _, k in ipairs(kids) do
+			local okS, s = pcall(k.IsShown, k)
+			if okS and s == true then
+				n = n + 1
+			end
+		end
+	end
+	return n
+end
+
+function ns.ForeverColorProbe()
+	local r = { at = date and date("%Y-%m-%d %H:%M:%S") or true, inCombat = InCombat() and true or false,
+		valid = {}, shown = {}, built = {}, containerKeys = {}, slotKeys = {} }
+	if C_AddOns and C_AddOns.LoadAddOn then
+		pcall(C_AddOns.LoadAddOn, "Blizzard_AuraContainer")
+	end
+	local hasCheck = AuraUtil and AuraUtil.IsValidFilterString
+	for _, f in ipairs(CP_FILTERS) do
+		if hasCheck then
+			local ok, v = pcall(AuraUtil.IsValidFilterString, f)
+			r.valid[f] = ok and tostring(v) or ("error: " .. tostring(v))
+		else
+			r.valid[f] = "no AuraUtil.IsValidFilterString"
+		end
+	end
+	-- Test containers on "player" for every valid filter (not the controls' negative one). Built out of a fight only.
+	for _, f in ipairs(CP_FILTERS) do
+		if r.valid[f] == "true" and not cpBoxes[f] and not InCombat() then
+			local okC, c = pcall(CreateFrame, "AuraContainer", nil, UIParent, "CustomAuraContainerTemplate")
+			if okC and c and c.SetUnit and c.AddAuraSlot and c.SetEnabled then
+				pcall(c.SetPoint, c, "CENTER", UIParent, "CENTER", 0, 0)
+				pcall(c.SetSize, c, 40, 40)
+				pcall(c.SetAlpha, c, 0)
+				pcall(c.SetUnit, c, "player")
+				local okS = pcall(c.AddAuraSlot, c, "mhColorProbe", f, {})
+				pcall(c.Show, c)
+				pcall(c.SetEnabled, c, true)
+				cpBoxes[f] = c
+				r.built[f] = okS and "slot added" or "AddAuraSlot failed"
+			else
+				r.built[f] = "container failed: " .. tostring(c)
+			end
+		elseif cpBoxes[f] then
+			r.built[f] = "built earlier"
+		elseif r.valid[f] == "true" then
+			r.built[f] = "not built (in a fight; run it once out of a fight first)"
+		end
+	end
+	local anyBox
+	for f, c in pairs(cpBoxes) do
+		anyBox = anyBox or c
+		if c.UpdateAllAuras then
+			pcall(c.UpdateAllAuras, c)
+		end
+		r.shown[f] = CpShown(c)
+	end
+	if anyBox then
+		r.containerKeys = CpKeys(anyBox, 80)
+		local mt = getmetatable(anyBox)
+		r.containerMethods = CpKeys(mt and type(mt.__index) == "table" and mt.__index or nil, 120)
+	end
+	r.slotKeys = CpKeys(ns._mhFppFirstSlot, 80)
+	r.slotSeen = ns._mhFppFirstSlot and "a red-edge slot was seen this session" or "no red-edge slot seen yet (needs a debuff you can remove, panel on)"
+	if type(ns.db) == "table" then
+		ns.db.foreverColorProbe = r
+	end
+	local valid, filled = {}, {}
+	for _, f in ipairs(CP_FILTERS) do
+		if r.valid[f] == "true" then
+			valid[#valid + 1] = f:gsub("^HARMFUL|", "")
+		end
+		if (r.shown[f] or 0) > 0 then
+			filled[#filled + 1] = f:gsub("^HARMFUL|", "") .. "=" .. r.shown[f]
+		end
+	end
+	print(PREFIX .. ("colour probe (%s): valid filters: %s; filled slots now: %s. Saved (foreverColorProbe): /reload, then tell Sparring."):format(
+		r.inCombat and "in a fight" or "out of a fight", #valid > 0 and table.concat(valid, ", ") or "none",
+		#filled > 0 and table.concat(filled, ", ") or "none"))
 end
 
 function ns.IsForeverPartyPanelSoloOn()

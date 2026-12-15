@@ -35,6 +35,14 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 15 dec (kleur per debuff: meting) — FOREVER (`/reload` is genoeg)
+
+- [ ] Druid (of een class met een dispel), buiten een gevecht, zonder debuff: typ `/mh partytargets colorprobe`. Er komt
+      één chatregel "colour probe (out of a fight): valid filters: …". Niets op je scherm.
+- [ ] Haal een POISON op je (of een curse) en typ in een GEVECHT nog een keer `/mh partytargets colorprobe`. De regel zegt
+      nu "in a fight" en "filled slots now: …".
+- [ ] Daarna `/reload` en zeg het tegen Sparring (die leest foreverColorProbe in de SavedVariables).
+
 ## 15 dec (groepspaneel ook alleen + rechtsklik kiest curse of poison) — FOREVER (`/reload` is genoeg)
 
 - [ ] Alleen (geen groep): typ `/mh partytargets solo`. Chat: "group panel: now also when you are alone …". Het

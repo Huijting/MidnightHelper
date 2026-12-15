@@ -28,7 +28,11 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      DISPELS omgedraaid → rechtsklik = Abolish/Cure Poison, Shift+rechtsklik = Remove Curse. Andere classes ongewijzigd.
    - KLEUR per debufftype (het "+ kleur"-deel): NIET gebouwd. Auras lezen in een gevecht is geweigerd (GEMETEN 12 nov);
      of Blizzards AuraContainer per type kan filteren of kleuren, is NIET bekend (geen lokale bron gevonden). Aan Sparring
-     voorgelegd met een meetvoorstel, wacht op antwoord.
+     voorgelegd; Sparring koos optie 1 (meting eerst). GEBOUWD: `/mh partytargets colorprobe` (ForeverPartyPanel.lua,
+     Core.lua). Test met AuraUtil.IsValidFilterString 14 filters (controles: HARMFUL en HARMFUL|RAID geldig,
+     HARMFUL|NOT_A_REAL_TOKEN_XYZ ongeldig), bouwt buiten een gevecht per geldig filter een onzichtbare testcontainer op
+     "player" en telt zichtbare slots, plus de sleutels van container (+ metatable) en van het eerste rode-rand-slot. SV
+     `foreverColorProbe`, één chatregel. TESTLIJST "15 dec (kleur per debuff: meting)". Kleur zelf: wacht op de uitslag.
    - `/mh partytargets check` toont solo aan/uit en de echte type2/spell2 van jouw rij.
    - GEMETEN: MH zelf toont in Forever solo niets bij een poison (alleen het paneel leest HARMFUL; grep). Wat Rob "ziet als
      ik een poison op me heb" is dus AFGELEID Blizzards eigen debuff-icoon.

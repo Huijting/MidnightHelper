@@ -3895,6 +3895,15 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		return
 	end
 	-- 15 Dec 2026 (Rob via Sparring 15-12): the Forever group panel also when you are alone (your own row).
+	-- 15 Dec 2026: silent measurement for a colour per debuff type on the Forever group panel (ForeverPartyPanel.lua).
+	if msg == "partytargets colorprobe" then
+		if ns.ForeverColorProbe then
+			ns.ForeverColorProbe()
+		else
+			print("|cffffcc00Midnight Helper:|r /mh partytargets colorprobe is for WoW: Forever.")
+		end
+		return
+	end
 	if msg == "partytargets solo" then
 		if ns.ToggleForeverPartyPanelSolo then
 			ns.ToggleForeverPartyPanelSolo()
