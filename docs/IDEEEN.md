@@ -26,6 +26,18 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Belofte: geen pop-ups in een gevecht (Lumens-onderzoek + Samtat, 15 dec) — ✅ JA (Rob via Sparring 15-12: *"doe maar alleen 1"*, daarna *"B met rare toast als je die hebt aangezet"*) · GEBOUWD 15 dec, wacht op test (TESTLIJST "15 dec (geen pop-ups in een gevecht)")
+- Bron: idee 2 uit `Tools\verhuizing\lumens_addons_A_2026-12-15.md` (Lumens StayFit: "never in a fight"); Samtat
+  (Discord) klaagde over pop-ups tijdens tanken.
+- GEMETEN vóór de bouw: grote vensters wachtten al (Calm.lua `ns.WhenCalm`). Zonder gevecht-check: de toasts
+  (MidnightToast), de vervagende melding (BriefNotice), het Vault-venster (VaultReminder) en het automatisch openen van
+  Blizzards Death Recap (Retrospective).
+- Gebouwd: `ns.AfterFight` (Calm.lua) wacht alleen op het einde van het gevecht; die vier lopen er nu door. De rare-toast
+  mag in een gevecht (`spec.duringFight`); de schakelaar `mh_rareAlert` staat standaard AAN (GEMETEN, SettingsDefs.lua).
+  De zin FIGHT_PROMISE / FIGHT_PROMISE_F onder de intro van All settings en Quiet helpers, en in
+  CURSEFORGE_DESCRIPTION.md (Rob plakt die zelf op CurseForge).
+- Voor wie: N + V. Spel: F + M.
+
 ### Infobalk in één regel, zoals de ForeverCoop-balk (Rob, 14 dec) — ⏸️ GEPARKEERD (niet bouwen)
 - Bron: Rob via Sparring 14-12 (2), letterlijk: *"deze vind ik wel leuk :)"* en *"ja maak er maar een idee van"*.
 - Idee: één smalle balk met coördinaten, level + XP%, vrije tasvakjes, goud, durability %, fps en ping.

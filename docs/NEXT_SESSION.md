@@ -17,6 +17,31 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 15 dec (Bouwchat 15-12) — de stand
 
+🛑 **GEEN POP-UPS IN EEN GEVECHT — GEBOUWD (Bouwchat 15-12)** — Rob via Sparring 15-12, letterlijk: *"doe maar alleen 1"*
+   en daarna *"B met rare toast als je die hebt aangezet"*. IDEEEN bovenaan "Open", TESTLIJST "15 dec (geen pop-ups in
+   een gevecht)", SITE_SEIN 15 dec. Geen release.
+   - GEMETEN vóór de bouw (helper-sweep, de hoofdpunten zelf nagegrept met een positieve controle in Calm.lua): zonder
+     gevecht-check waren MidnightToast, BriefNotice, VaultReminder en Retrospective (automatisch openen van Death Recap).
+   - `Calm.lua`: nieuw `ns.AfterFight(key, fn, why)` en `ns.MHInFight()`. Wacht ALLEEN op PLAYER_REGEN_ENABLED (niet op
+     het verlaten van een instance, anders dan WhenCalm), zodat meldingen in een dungeon tussen de pulls nog komen. Zelfde
+     sleutelregel: een nieuwere oproep met dezelfde sleutel vervangt de wachtende. `/mh calm` toont ook wat op het einde
+     van een gevecht wacht; `/mh calm toast` stuurt een testtoast door de gewone deur (Core.lua).
+   - `MidnightToast.lua` ShowNextMidnightToast: in een gevecht blijft de rij staan en loopt na het gevecht verder; alleen
+     een spec met `duringFight` mag (springt voor). `Rares.lua` zet `duringFight` op de rare-toast. `mh_rareAlert` staat
+     standaard AAN (GEMETEN, SettingsDefs.lua r.245 `s.enabled ~= false`, r.994) → voor de meeste spelers komt de rare in
+     een gevecht dus gewoon. Gemeld aan Sparring.
+   - `BriefNotice.lua`, `VaultReminder.lua` (popupDone pas gezet als hij echt toont), `Retrospective.lua` (alleen het
+     automatisch openen van Blizzards recap + de vraag daarna; de dood-toast liep al via de toast-motor). Dat je na je dood
+     meestal al uit het gevecht bent: AFGELEID, niet gemeten.
+   - Zin: FIGHT_PROMISE (Midnight, met rare-melding) en FIGHT_PROMISE_F (Forever, met pull-lampje) als tweede regel onder
+     SET_ALL_INTRO (SettingsPage.lua) en FOV_Q_INTRO (ForeverOverview.lua; de lijst schuift mee, r.5055). en/nl zelf, de
+     rest via mh-writer (Translations2026.lua + ruRU.lua; esMX niet nodig), onze eigen vertaling. check_drift 0, --mark
+     gedaan. Te checken: itIT "luce di pull" is zelf bedacht (geen itIT Forever-pack); deDE gebruikt "seltenem Gegner"
+     (SETTINGS_RARE_ALERT), terwijl SET_LAUNCH_TEST_RARE "Rare-Meldung" zegt. CURSEFORGE_DESCRIPTION.md r.8-9: Rob plakt die zelf op CurseForge (pas bij de volgende release).
+   - NIET gedekt (bewust, combat-hulp): waarschuwingen (FireAccessibleAlert), threat, pull-lampje, baasknopje,
+     ontbrekende buff. Level-up-vuurwerk wacht al (GEMETEN, LevelUpFireworks.lua r.145 ns.WhenCalm). Niet nagelopen door
+     de sweep: o.a. DelveBossCard-trigger, KeyBlock reload/switch-vraag, CraftShopping-vraag (trigger onbekend).
+
 🕰️ **FOREVER 71427: DB2-VERGELIJKING AF — RAAKT ONS NIET** (punt 2 van "VOOR MORGEN (15 dec)"). Wago had hem op 15 dec
    wel (GEMETEN, `run gamedata builds`: wowf 1.60.1.71427, 14 dec 18:41). De API-wachter deed vannacht al
    SkillRaceClassInfo, SpellShapeshiftForm en ItemDamageTwoHand t/m ilvl 89 (API_WATCH.md [2026-12-15]). Ik deed de rest,

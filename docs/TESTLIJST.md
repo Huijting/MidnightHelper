@@ -35,6 +35,19 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 15 dec (geen pop-ups in een gevecht) — BEIDE SPELLEN (`/reload` is genoeg)
+
+- [ ] Midnight, bij een oefenpop (training dummy): sla hem tot je in gevecht bent en typ `/mh calm toast`. Chat zegt
+      "you are in a fight, so it waits"; er verschijnt GEEN melding. Loop weg tot het gevecht stopt: de testmelding
+      verschijnt dan bovenin.
+- [ ] Nog in gevecht: typ `/mh calm`. Onderaan staat "waits for the fight to end: toasts (...)".
+- [ ] Buiten gevecht: `/mh calm toast` → de melding komt meteen.
+- [ ] Midnight: `/mh` → tandwiel/All settings. Onder de intro staat een tweede regel "No windows or pop-ups in a fight
+      ..." (nl: "Geen vensters of pop-ups in een gevecht ..."). De lijst eronder schuift mee en wordt niet overlapt.
+- [ ] Forever: `/mh` → tandwiel → Quiet helpers. Onder de intro staat dezelfde soort regel, met "the pull light".
+      Ook in een lange taal (Deutsch) geen overlap met de eerste schakelaar.
+- [ ] Gewoon spelen: zie je een rare spawnen terwijl je vecht, dan komt de rare-melding wél meteen (zolang die aanstaat).
+
 ## 14 dec (Demonology: Power Siphon eerst) — MIDNIGHT (`/reload` is genoeg)
 
 - [ ] Demonology Warlock, stap 3: begint die nu met "Power Siphon first, if you took it" en daarna "3 or more Soul

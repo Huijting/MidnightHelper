@@ -3139,6 +3139,9 @@ local function FireRareAlert(rare, npcId, onRoute)
 			end
 		end
 		spec.switchVar = "mh_rareAlert" -- right-click on the toast switches rare alerts off (SwitchOffMenu.lua)
+		-- 15 Dec 2026: the one toast that may show in a fight (Rob: "met rare toast als je die hebt aangezet"); every other
+		-- toast waits for the fight to end (MidnightToast.lua, ShowNextMidnightToast).
+		spec.duringFight = true
 		ns.QueueMidnightToast(spec)
 	end
 	if s.sound ~= false and PlaySound and SOUNDKIT then

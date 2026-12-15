@@ -28,6 +28,16 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 15 dec 2026 — Geen pop-ups in een gevecht
+- Tag + commit:   geen tag / zie de commit van deze regel
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit; Rob via Sparring 15-12: "doe maar alleen 1", "B met rare toast als je die hebt aangezet")
+- Speler ziet:    In een gevecht wachten MH's meldingen, de vervagende berichtjes en het Vault-venster tot het gevecht
+                  voorbij is. Alleen gevechtshulp en de rare-melding tonen iets tijdens een gevecht.
+- Knoplabels:     FIGHT_PROMISE, FIGHT_PROMISE_F (de zin onder de intro van All settings / Quiet helpers)
+- Commando's:     geen voor spelers (/mh calm en /mh calm toast zijn onze diagnose; niet op de site)
+- Spel:           allebei
+
 ## 14 dec 2026 — Forever: vinkje per verslagen baas + "volgende baas" in de bazengids
 - Tag + commit:   geen tag / de commit die deze regel bevat
 - Status:         alleen op main

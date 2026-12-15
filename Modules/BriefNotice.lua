@@ -133,6 +133,14 @@ function ns.ShowBriefNotice(text, seconds)
 	if type(text) ~= "string" or text == "" then
 		return
 	end
+	-- 15 Dec 2026 (Rob via Sparring 15-12: "B"): in a fight the notice waits and comes right after it. Same rule as on
+	-- screen: a newer notice replaces the waiting one. /mh calm shows what waits.
+	if ns.MHInFight and ns.MHInFight() and ns.AfterFight then
+		ns.AfterFight("fading notice", function()
+			ns.ShowBriefNotice(text, seconds)
+		end, text:sub(1, 40))
+		return
+	end
 	local f = Ensure()
 	f._text:SetText(text)
 

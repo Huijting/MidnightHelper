@@ -111,9 +111,79 @@ function ns.CalmWaiting(key)
 	return pending[tostring(key)] ~= nil
 end
 
-function ns.CalmSlash()
+--[[
+	15 Dec 2026 — ns.AfterFight: the lighter sister of WhenCalm. Waits ONLY for the end of a fight (not for leaving an
+	instance), so a toast or notice in a dungeon still comes between pulls. Discord (Samtat, again) about popups while
+	tanking; Sparring 15-12, Rob, letterlijk: "B met rare toast als je die hebt aangezet". B = toasts (MidnightToast),
+	the fading notice (BriefNotice) and the vault reminder window wait in a fight and come after it. The rare toast may
+	show in a fight (spec.duringFight, Rares.lua): it only exists while the rare alert switch is on.
+	Same key rule as WhenCalm: a newer call under the same key replaces the waiting one. /mh calm lists these too.
+]]
+local fightPending = {} -- key -> { fn, why, since }
+local fightOrder = {}
+local fightLastRun = "nothing waited for a fight yet this session"
+local fightEv = CreateFrame("Frame")
+
+local function InFight()
+	return InCombatLockdown and InCombatLockdown() or false
+end
+ns.MHInFight = InFight
+
+local function FlushFight()
+	if InFight() or not next(fightPending) then
+		return
+	end
+	local keys, list = fightOrder, fightPending
+	fightPending, fightOrder = {}, {}
+	fightEv:UnregisterEvent("PLAYER_REGEN_ENABLED")
+	local ran = {}
+	for _, k in ipairs(keys) do
+		local p = list[k]
+		if p then
+			ran[#ran + 1] = k
+			local ok, err = pcall(p.fn)
+			if not ok then
+				ran[#ran] = k .. " (error: " .. tostring(err) .. ")"
+			end
+		end
+	end
+	fightLastRun = "ran after the fight: " .. table.concat(ran, ", ")
+end
+fightEv:SetScript("OnEvent", FlushFight)
+
+--- Run fn now when not in a fight; otherwise once, right after the fight. Returns true when it ran now.
+function ns.AfterFight(key, fn, why)
+	if type(fn) ~= "function" then
+		return
+	end
+	key = tostring(key or "?")
+	if not InFight() and not fightPending[key] then
+		fn()
+		return true
+	end
+	if not fightPending[key] then
+		fightOrder[#fightOrder + 1] = key
+	end
+	fightPending[key] = { fn = fn, why = tostring(why or ""), since = GetTime and GetTime() or 0 }
+	pcall(fightEv.RegisterEvent, fightEv, "PLAYER_REGEN_ENABLED")
+	if not InFight() then
+		FlushFight()
+		return true
+	end
+	return false
+end
+
+function ns.CalmSlash(sendTestToast)
 	local calm, reason = ns.IsCalm()
 	local P = "|cffffcc00Midnight Helper:|r "
+	-- /mh calm toast: a sample toast through the normal door (ns.QueueMidnightToast). In a fight (a training dummy) it
+	-- must wait and show right after; out of a fight it shows at once. No test branch: it is an ordinary toast.
+	if sendTestToast and ns.QueueMidnightToast then
+		ns.QueueMidnightToast({ id = "mh_calm_test", title = "Midnight Helper",
+			body = "Test toast (/mh calm toast). In a fight it waits until the fight is over." })
+		print(P .. (InFight() and "test toast sent: you are in a fight, so it waits. Leave the fight and it shows."
+			or "test toast sent: not in a fight, so it shows now."))
+	end
 	print(P .. ("popups and windows: %s. Last: %s."):format(calm and "calm, they show at once" or ("waiting: " .. reason),
 		lastRun))
 	local now = GetTime and GetTime() or 0
@@ -127,5 +197,19 @@ function ns.CalmSlash()
 	end
 	if n == 0 then
 		print("  nothing waits.")
+	end
+	-- 15 Dec 2026: toasts, the fading notice and the vault window wait for the end of a fight only (ns.AfterFight).
+	print(P .. ("toasts and notices: %s. Last: %s."):format(InFight() and "in a fight, they wait (the rare toast may show)"
+		or "not in a fight, they show at once", fightLastRun))
+	local m = 0
+	for _, k in ipairs(fightOrder) do
+		local p = fightPending[k]
+		if p then
+			m = m + 1
+			print(("  waits for the fight to end: %s (%s), for %d s"):format(k, p.why, math.floor(now - p.since)))
+		end
+	end
+	if m == 0 then
+		print("  nothing waits for a fight.")
 	end
 end

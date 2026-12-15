@@ -634,7 +634,24 @@ function ns.ShowNextMidnightToast()
 		return
 	end
 
-	local spec = table.remove(queue, 1)
+	-- 15 Dec 2026 (Rob via Sparring 15-12: "B met rare toast als je die hebt aangezet"): in a fight a toast waits in
+	-- the queue and comes right after it (ns.AfterFight, Calm.lua). Only a spec with duringFight (the rare toast,
+	-- which exists only while its switch is on) may show in a fight; it jumps ahead of the waiting ones.
+	local pick = 1
+	if ns.MHInFight and ns.MHInFight() and ns.AfterFight then
+		pick = nil
+		for i = 1, #queue do
+			if queue[i].duringFight then
+				pick = i
+				break
+			end
+		end
+		if not pick then
+			ns.AfterFight("toasts", ns.ShowNextMidnightToast, ("%d toast(s) in the queue"):format(#queue))
+			return
+		end
+	end
+	local spec = table.remove(queue, pick)
 
 	-- Een toast zonder titel én zonder tekst heeft niets te melden: laten vallen in
 	-- plaats van een leeg venster tonen. (Zolang ApplyToastContent hier hardcoded

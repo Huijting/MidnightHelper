@@ -579,13 +579,22 @@ local function ShowRestrictedDeathLesson()
 		-- Small delay: at PLAYER_DEAD the recap is not populated yet, so opening
 		-- immediately would risk an empty window.
 		C_Timer.After(1, function()
-			local opened = false
-			pcall(function()
-				opened = OpenBlizzardRecap()
-			end)
-			-- Only ask about a behaviour the player actually just saw happen.
-			if opened then
-				MaybeAskAboutAutoOpen()
+			local function open()
+				local opened = false
+				pcall(function()
+					opened = OpenBlizzardRecap()
+				end)
+				-- Only ask about a behaviour the player actually just saw happen.
+				if opened then
+					MaybeAskAboutAutoOpen()
+				end
+			end
+			-- 15 Dec 2026 (Rob via Sparring 15-12: "B"): no window in a fight. Dead usually means out of the fight already
+			-- (AFGELEID, not measured); if not, the recap opens right after it.
+			if ns.AfterFight then
+				ns.AfterFight("death recap", open, "Blizzard's Death Recap")
+			else
+				open()
 			end
 		end)
 	end

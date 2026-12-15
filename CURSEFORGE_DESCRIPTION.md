@@ -4,6 +4,9 @@
 in plain language and in your own language, and then takes you there.
 
 Free, no ads, [open source](https://github.com/Huijting/MidnightHelper), eight languages, no other addons needed.
+
+**No windows or pop-ups in a fight:** MH waits until the fight is over. Only the fight helpers (warnings, threat, boss
+help) and the rare alert show during a fight, and each has its own switch.
 Up to date for Midnight patch 12.1.7 and Season 2, and for WoW Forever 1.60.
 
 ### 🛡️ Playing WoW Forever? This is for you too

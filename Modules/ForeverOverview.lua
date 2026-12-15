@@ -1758,7 +1758,8 @@ local function BuildQuietPage(f, x0, rightW)
 	card.intro = Text(card, "text", 12, A.dim)
 	card.intro:SetPoint("TOPLEFT", 14, -32)
 	card.intro:SetPoint("RIGHT", -14, 0)
-	card.intro:SetText(ns:L("FOV_Q_INTRO"))
+	-- 15 Dec 2026: the fight promise as a second line (the list moves down with the intro's height, FillQuietPage).
+	card.intro:SetText(ns:L("FOV_Q_INTRO") .. "|n" .. ns:L("FIGHT_PROMISE_F"))
 	card.sf, card.child = S.Scroll(card, 52, 8, 50)
 	local w = rightW - 22 - 12
 	card.child:SetWidth(w + 8)

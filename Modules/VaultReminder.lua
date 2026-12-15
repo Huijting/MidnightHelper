@@ -353,6 +353,11 @@ local function ShowVaultReminderPopup()
 	if popupDone then
 		return
 	end
+	-- 15 Dec 2026 (Rob via Sparring 15-12: "B"): no window in a fight; it comes right after it, with the newest state.
+	if ns.MHInFight and ns.MHInFight() and ns.AfterFight then
+		ns.AfterFight("vault reminder window", ShowVaultReminderPopup, "Great Vault reminder")
+		return
+	end
 	popupDone = true
 
 	local f = EnsureVaultPopup()

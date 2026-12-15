@@ -1871,9 +1871,9 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 	end
 
 	-- /mh calm — what waits for the end of a fight / instance before it shows (Calm.lua, 6 Dec 2026).
-	if msg == "calm" then
+	if msg == "calm" or msg == "calm toast" then
 		if ns.CalmSlash then
-			ns.CalmSlash()
+			ns.CalmSlash(msg == "calm toast")
 		end
 		return
 	end

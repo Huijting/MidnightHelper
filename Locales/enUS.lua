@@ -6998,6 +6998,11 @@ ns._mhLocales.enUS = {
 	FRARE_WHY_10644 = "Drops the Wolf Whistle: calls a wolf to help you.",
 	FRARE_WHY_TAME = "Hunters: a new beast to tame in Forever.",
 	FOV_Q_INTRO = "These work by themselves, while you play. Switch off what you do not want. Everything else is in the settings.",
+	-- 15 Dec 2026 (Rob via Sparring 15-12: "doe maar alleen 1", then "B met rare toast als je die hebt aangezet"): the
+	-- promise under the intro of Quiet helpers (Forever) and All settings (Midnight). True since toasts, the fading notice
+	-- and the vault window wait for the end of a fight (ns.AfterFight, Calm.lua).
+	FIGHT_PROMISE = "No windows or pop-ups in a fight: Midnight Helper waits until the fight is over. Only the fight helpers (warnings, threat, boss help) and the rare alert show during a fight; each has its own switch.",
+	FIGHT_PROMISE_F = "No windows or pop-ups in a fight: Midnight Helper waits until the fight is over. Only the fight helpers (warnings, threat, the pull light) show during a fight; each has its own switch.",
 	FOV_Q_ALLSETTINGS = "All settings ›",
 	FOV_TIP_Q_ALLSETTINGS = "Opens Midnight Helper in the game's settings (Options → AddOns).",
 	FOV_Q_HEAD_WINDOWS = "At the game's windows",
