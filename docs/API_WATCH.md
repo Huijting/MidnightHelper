@@ -15353,3 +15353,165 @@ Elke regel: `- [JJJJ-MM-DD]` + emoji + vette kop, met de code-toetsing erin
     mijn opdracht verbiedt elk ander bestand dan dit. ⚠️ Twee dingen horen elders en moeten door een mens: de nuance bij
     `/mh macros keys` (één extra zin in de melding, of niet — `Modules/ForeverMacros.lua:1886` en de 13 multi-modifier-
     sjablonen), en de `#911`-regel uit gisteren, die nog steeds open staat.
+- [2026-12-15] 🟢 **Nul [MOET GEFIKST]. Een NIEUWE Forever-client-build (1.60.1 **71427**) die aan de UI-kant
+  léég is — één regel in `version.txt`, nul Lua/XML — plus voor het eerst sinds dagen weer een leesbare
+  `wago.tools`, waarmee de DB2-vergelijking die `docs/WATCHER_FOREVER.md` bij een nieuwe `wowf`-build vraagt
+  vandaag écht gedaan is in plaats van overgeslagen. Verder één nieuw `WoWUIBugs`-issue (**#914**) dat precies de
+  Blizzard-`AuraContainer` raakt die MH zélf bouwt, en dat na lezing tóch [RAAKT ONS NIET] is — om een reden die
+  het onthouden waard is. En één nieuwe wiki-sectie met vier echte nieuwe methodes.**
+  - 🗡️ **[RAAKT ONS NIET] — nieuwe Forever-build 1.60.1 (71427), maar de UI-code is onveranderd.** GEMETEN langs
+    twee onafhankelijke wegen die elkaar op de minuut bevestigen: `wago.tools/builds` (mét cache-buster) noemt
+    `wowf` **1.60.1 (71427)**, *detected at* **2026-12-14 18:41:06**, en `git ls-remote --heads` op
+    `Gethe/wow-ui-source` geeft `forever` = **`28a0b341`** (was `733304dd`), commitdatum **14 dec 18:46:20 UTC**,
+    titel *"1.60.1 (71427)"*. De diff `733304dd..28a0b341` is eerstehands opgehaald (shallow fetch) en bestaat uit
+    **één bestand, één regel**: `version.txt` van `1.60.1.71346` naar `1.60.1.71427`. Nul `.lua`, nul `.xml`, dus
+    aan de API-kant is er niets te toetsen. `forever_ptr` staat onveranderd op **`2883784e`**.
+  - 🧪 **[AL AFGEDEKT, in de zin van: niets bewoog] — de DB2-vergelijking bij de nieuwe `wowf`-build, GEMETEN
+    byte-voor-byte.** `docs/WATCHER_FOREVER.md` vraagt bij een nieuwe Forever-build om de registerrijen uit
+    `docs/forever/WAPENADVIES_FEITEN.md` naast de vorige build te leggen. Gedaan, met de CSV-endpoints van
+    wago.tools (`/db2/<tabel>/csv?build=…`) voor **71427** én **71346**:
+    - **`SkillRaceClassInfo`: identiek.** Beide volledig opgehaald (187 regels, kop plus 186 rijen) en met `md5sum`
+      vergeleken: **`d651dedb720ae6158e136a732a57dfae`** voor allebei, `diff` leeg. 🔴 Positieve controle in
+      dezelfde run: een canary-kopie waarin ik in rij `136,229,7,128,0,20,0` de `MinLevel` 20 in 99 verander,
+      wordt door dezelfde `diff` wél gemeld — de nul is dus echt en niet een kapotte vergelijking. Daarmee staan
+      de registerrijen "welke class welk wapen mag" (`ClassMask`) en "Polearms vanaf 20" (rij 136 en 2483,
+      `SkillID 229`, `MinLevel 20`) ongewijzigd, net als de bekende misleidende rij **2455** (`SkillID 118` Dual
+      Wield, `ClassMask 64` = Shaman), die er nog steeds precies zo in staat.
+    - **`SpellShapeshiftForm`: identiek.** Beide volledig (33 rijen), regel voor regel gelijk. De waarden die het
+      register noemt staan er onveranderd in: `Cat Form` `CombatRoundTime` **1000**, `Bear Form` en `Dire Bear
+      Form` **2500**, `DamageVariance` **0.40000000596** — dus FWADV_FORM_FMT (Cat 1,0 s / Bear 2,5 s) klopt nog.
+    - **`ItemDamageTwoHand`: identiek voor ilvl 1 t/m 89, daarna NIET gelezen.** Beide ophalingen werden op exact
+      hetzelfde teken (9756) afgekapt en zijn tot daar regel voor regel gelijk. Dat de afkapgrens voor beide
+      builds hetzelfde is, is zelf een aanwijzing dat de bestanden tot daar even lang zijn, maar **AFGELEID**, geen
+      meting, voor alles boven ilvl 89.
+    - ⛔ **NIET gemeten vandaag, eerlijk benoemd:** `SpellLevels`, `SpellEquippedItems`, `ChrClasses`,
+      `ItemDamageOneHand` en de talentbomen 1112/1114/1116. Die tabellen passen niet in één ophaling en ik heb de
+      budgetruimte aan de drie hierboven besteed. Met een onveranderde UI-tak en drie identieke tabellen is een
+      stille wijziging in die vijf **onwaarschijnlijk**, maar dat is AFGELEID en geen bewijs.
+  - 🧩 **[RAAKT ONS NIET] — NIEUW op de wiki: een `ScriptObjects`-sectie in *Patch 12.2.0/API changes* met vier
+    toegevoegde methodes op `UnitHealPredictionCalculator`.** GEMETEN via de MediaWiki-API (`action=compare`,
+    `fromrev=7004024&torev=7007683`): de nieuwste revisie is **2026-12-14T10:03:38Z** (Ketho, 25559 b, samenvatting
+    *"/* Consolidated changes */ ScriptObjects"*). Toegevoegd **(4)**, verwijderd **(0)**:
+    `UnitHealPredictionCalculator:EvaluateEffectiveHealthPercent`, `:GetEffectiveHealth`,
+    `:GetEffectiveHealthPercent`, `:GetTotalModifiedMaxHealthPercent`. De rest van die diff is **geen** nieuwe API:
+    vier regels verhuizen alfabetisch (`C_Spell.GetSpellDispelTypeInfo`,
+    `C_TrainingRoom.GetTrainingRoomItemLevelRange`, `AccountStoreUtil.FormatCurrencyDisplayWithWarning`,
+    `FriendsListUtil.HasCharacterRuleSetOrServerToDisplay`) en er komt een 🆕-emoji bij de build-kop. ⚠️ Dit gaat
+    over **12.2.0 PTR build 71330** — ongereleaset, kan nog veranderen.
+    🟢 Toetsing: **0** treffers op `UnitHealPredictionCalculator` in de hele addon (`.lua` + `.xml`, zonder `.git`,
+    `docs`, `tools`, `dist`), en ook **0** op `healprediction`, `GetTotalModifiedMaxHealth`,
+    `EvaluateEffectiveHealth` en `GetEffectiveHealth` (hoofdletterongevoelig). Positieve controle in dezelfde run
+    en dezelfde reikwijdte: `issecretvalue` **326**, `CreateFrame` **1319**, `InCombatLockdown` **313**,
+    `C_UnitAuras` **81**, `CreateAnimationGroup` **15** — het patroon vindt dus wat er zéker is. MH leest überhaupt
+    bijna geen health: `UnitHealth(` raakt **1** keer en dat is een *comment* in
+    `Modules/ForeverHowToPlay.lua:6452`, `UnitHealthMax(` en `UnitGetTotalAbsorbs` **0**. Er is hier geen
+    aanraakvlak.
+  - 🧱 **[RAAKT ONS NIET] — *Patch 12.1.7/API changes* bewoog wél, maar zonder inhoud.** Revisie **7007685**,
+    **2026-12-14T10:08:23Z**, 61602 b (was 61576 b), samenvatting *"/* Widgets */"*. De diff tegen 7003920 is
+    **+26 bytes** en bestaat uitsluitend uit een lege kop: `===ScriptObjects===` met eronder `None`. Geen enkele
+    API-naam toegevoegd of verwijderd. 📌 CORRECTIE op mijn eigen regel van [2026-12-14], waar ik voor beide
+    pagina's "vijf tot zes dagen oud, geen delta" schreef: die meting was van **2026-12-08** en sindsdien zijn
+    **allebei** de pagina's op 14 dec bewerkt. Mijn conclusie "geen delta" blijft staan voor 12.1.7, maar voor
+    12.2.0 was hij onjuist — daar is wél iets bijgekomen (zie hierboven). *Patch 12.1.0/API changes*
+    (**2026-12-08T05:16:24Z**, 66208 b) en *Patch 12.1.5/API changes* (**2026-12-08T22:26:17Z**, 17765 b) staan
+    onveranderd en zijn in eerdere regels al getoetst.
+  - 🐛 **`WoWUIBugs` #914 — "Aura Containers replay animations on UNIT_FLAGS events and do unnecessary work"
+    (NIEUW, 15 dec 03:09 UTC, jforq, open, getagd `[Retail/Forever]`).** Letterlijk: *"With includeSpellIDs or
+    excludeSpellIDs defined, an aura container registers for UNIT_FLAGS and UNIT_FACTION events and rebuilds its
+    auras when they fire for either the player or the container's unit, which can happen quite a lot in combat.
+    This causes shown/assigned animations to replay even when there is no change to the aura that a button is
+    showing."* De melder stelt voor om pas te verversen als `UnitIsPlayerControlledOrGroupMember(unit)` of
+    `UnitCanAssist("player", unit)` echt veranderd is, en levert een reproductiescript mee. ⚠️ Dit is een
+    **spelers**-tracker: een claim van een addon-auteur, geen aangekondigde wijziging.
+    🟢 **[RAAKT ONS NIET] — maar dit is de dichtste bij van de maand, en de reden telt.** MH bóuwt Blizzards
+    `AuraContainer` zelf: **22** treffers op `AuraContainer`, **8** op `CustomAuraContainerTemplate`, **6** op
+    `UpdateAllAuras`. Toch raakt #914 ons niet, GEMETEN op drie punten door de aanroepen te LEZEN:
+    1. **De trigger ontbreekt.** `candidateFilters`, `includeSpellIDs`, `excludeSpellIDs` en `AddAuraGroup` geven
+       alle vier **0** treffers. MH bouwt niet via `AddAuraGroup` maar via `AddAuraSlot(<naam>, <filterstring>,
+       { initializeFrame = … })`: `Modules/ForeverPartyPanel.lua:183`, `Modules/PartyTargets.lua:529` en
+       `Modules/ForeverPartyProbe.lua:109`. Het filter is in beide gevallen de kale string `"HARMFUL|RAID"`
+       (`ForeverPartyPanel.lua:34`, `PartyTargets.lua:128`), eerst nog gevalideerd met
+       `AuraUtil.IsValidFilterString` — nergens een spell-ID-lijst.
+    2. **Er is geen animatie om te herhalen.** `AddAuraShownAnimation` en `AddAuraAssignedAnimation`: **0** in de
+       hele addon, en **0** `CreateAnimationGroup` in álle drie de containerbestanden. Het zichtbare symptoom uit
+       #914 kan bij ons dus niet optreden.
+    3. **Wij luisteren niet naar die events.** `UNIT_FLAGS` en `UNIT_FACTION`: **0** treffers in de hele addon
+       (positieve controle dezelfde run: `UNIT_AURA` **46**, `RegisterUnitEvent` **41**).
+    ⚠️ **Wel de voetangel noteren, geen actie vandaag:** zodra iemand aan die dispel-rijen een spell-ID-filter
+    hangt (bijvoorbeeld om één debuff uit te sluiten) óf er een shown-animatie aan toevoegt, landt dit issue
+    alsnog op ons — en de `pcall`'s rondom de bouw vangen een overbodige rebuild niet af, want er is geen fout.
+    📌 Raakt beide clients: `ForeverPartyPanel.lua` en `ForeverPartyProbe.lua` staan in
+    `MidnightHelper_Camelot.toc`, `PartyTargets.lua` en `PtrProbe.lua` in `MidnightHelper.toc` — GEMETEN per
+    bestand, niet aangenomen.
+  - 💬 **[RAAKT ONS NIET] — één nieuwe forumdraad, en het is een vraag, geen aankondiging.** `2450714`
+    *"Add-on Development Question: Cinematic Camera Controls and ToS Compliance"* (**14 dec 23:00:51 UTC**,
+    ThatWytch, 1 post, **nul** Blizzard-reactie). De auteur vraagt of een cinematografie-addon op de Forever-client
+    binnen de UI-policy valt en noemt letterlijk de functies die hij gebruikt: *"MoveViewLeftStart/Stop,
+    MoveViewUpStart/Stop, CameraZoomIn/Out, Camera-related CVars, C_Timer for timed camera movements"*. Er staat
+    dus **geen** antwoord van Blizzard in — ik verzin er geen policy-uitspraak bij.
+    🟢 Toetsing: **0** treffers op `MoveViewLeftStart`, `MoveViewUpStart`, `MoveViewIn`, `MoveViewOut`,
+    `CameraZoomIn`, `CameraZoomOut`, `SaveView` en `FlipCameraYaw`. `SetView` geeft **8** treffers, en die heb ik
+    GELEZEN in plaats van geteld: het zijn allemaal een eigen lokale functie `SetViewMode(mode)` in
+    `Modules/DungeonGuide.lua:448` en `Modules/WorldContent.lua:463` (tabbladen in onze eigen vensters), niet
+    Blizzards camera-`SetView`. MH raakt de camera-API nergens aan.
+  - 💬 **Overige draden: niets nieuws van betekenis.** `2399233` *"[UI Request] Nameplate Anchors for
+    Non-Attackable Opposite-Faction Players"* kreeg **15 dec 00:19** zijn eerste reactie in zes weken, en die is
+    *"I'd like this too. I'll even take just being able to change the font for the floating names"* — een +1 van
+    een speler, geen Blizzard-woord, niets te toetsen. `2449238`, `2447369` en `2448997` staan onveranderd ten
+    opzichte van [2026-12-14] en zijn daar al getoetst.
+  - 📰 **[RAAKT ONS NIET] — retail-hotfixes: nog steeds geen nieuwe sectie.** GEMETEN mét cache-buster op
+    `worldofwarcraft.blizzard.com/en-us/news/24315749?nocache=20261215`: titel en bovenste sectie onveranderd
+    **December 11, 2026** (Talebound-powers, Darkhaven, Greenthistle Wood, Greywake's Expedition, Grove of the
+    Night Court), op [2026-12-12] al volledig getoetst — nul addon-/API-regels. Er is dus **geen** hotfix van 12,
+    13 of 14 december. Retail-build staat nog op **12.1.7 (71423)** (12 dec), PTR op **12.2.0 (71371)** (10 dec),
+    en de takken `live` (`ff5f9e75`), `ptr` (`81c2cff5`), `ptr2` (`d5933a2b`) en `beta` (`078d0cf7`) zijn
+    byte-voor-byte gelijk aan gisteren.
+  - 🧰 **SimC-addon: geen nieuwe release sinds `12.1.7-01` — en vandaag voor het eerst EERSTEHANDS gemeten zonder
+    Exa.** `git ls-remote --tags` op `simulationcraft/simc-addon` geeft als nieuwste versietag **`12.1.7-01`**
+    (commit **`52b37fe`**), en `git ls-remote --heads` geeft `master` = **dezelfde** commit `52b37fe` — er ligt dus
+    niets ná de laatste release. 📌 Dit is een betere bron dan de releases-pagina via Exa: `git ls-remote` praat
+    rechtstreeks met GitHub en kan per definitie geen verouderde cache teruggeven, dus de cache-busterval bestaat
+    hier niet. Niets nieuws om te toetsen aan `ItemString` en `ns.BuildSimcProfile` in `Modules/SimcExport.lua`.
+  - 🗡️ **Forever: NIEUWE hotfixsectie van 14 december — en nul addon-/API-regels erin.** De draad heet nu
+    letterlijk *"WoW: Forever Hotfixes - December 14, 2026"* (`t/2403040`, Kaivax), waar gisteren nog 11 december
+    bovenaan stond. Volledig gelezen. Inhoud: **Mage** (*"Winter's Chill's chance to apply with Frostbolt is based
+    on the cast time of the Frostbolt spell compared to the maximum cast time of Frostbolt"*), **Barrow Deeps**
+    (Power Overwhelming + Clearcasting), **Hyjal Summit** (Underdusk Frenzies), **Items** (*"Most gear rewards from
+    raid encounters in Barrow Deeps, Hyjal Summit, and Onyxia's Lair have been modestly improved"*), **NPCs**,
+    **Quests** (Lady Katrana Prestor) en **Spells** (Power Overwhelming niet meer buiten raids). Geen enkele regel
+    over de UI, de API, macro's, secure frames of taint → **[RAAKT ONS NIET]** op mijn as. 📌 Doorverwijzing zonder
+    het werk over te doen: de regels over raid-gear en Winter's Chill horen bij `docs/CONTENT_WATCH.md`
+    (klopt wat de addon BEWEERT nog) — ik raak dat bestand niet aan.
+    - ⚔️ **Wapenadvies: niets dat het register raakt (gelezen: de volledige 14-decembersectie van *WoW: Forever
+      Hotfixes* (`t/2403040`, post 1), de UI-and-Macro-categorie via `latest.json` plus de nieuwe draad `2450714`
+      en de nieuwe reactie in `2399233`, de issuelijst van `Stanzilla/WoWUIBugs` plus issue #914 zelf, de vier
+      API-changes-wikipagina's via de MediaWiki-API, de `forever`- en `forever_ptr`-takken van
+      `Gethe/wow-ui-source` mét de volledige diff, en de drie DB2-tabellen hierboven).** Ik heb de 53 trefwoorden
+      onderaan `docs/forever/WAPENADVIES_FEITEN.md` tegen de nieuwe hotfixsectie gelegd: **geen enkele** komt erin
+      voor. Winter's Chill gaat over casttijd van Frostbolt, niet over een wapen, wand, stat of imbue; de
+      gear-regel verbetert de beloningen van drie raids maar raakt geen van de registerformules (de
+      twee-hand-≈1,3×-één-hand-rij komt uit `ItemDamageTwoHand`/`OneHand`, en `ItemDamageTwoHand` is vandaag
+      ongewijzigd gemeten voor ilvl 1–89). Sterker nog: de DB2-vergelijking hierboven is zélf de scherpste
+      wapenadvies-controle van de week, want die toetst de registerrijen rechtstreeks in de nieuwe build in plaats
+      van via een Blizzard-tekst. Er gaat dus **geen** regel naar de sparring-chat.
+  - ⏳ **Nog open uit eerdere runs.** **Vandaag GESLOTEN:** het punt van gisteren — of `wago.tools` weer leesbaar
+    zou zijn. Dat is het: de buildlijst én de CSV-endpoints werkten vandaag via Exa mét cache-buster (`curl` blijft
+    geweigerd door de netwerkregels van deze cloud-sessie, dus de route loopt via Exa, niet via de shell). De
+    build-bewaking is dus niet structureel kapot en er hoeft geen tweede bron bij. **Vandaag smaller geworden:**
+    niets. **Nieuw open vandaag:** `SpellLevels`, `SpellEquippedItems`, `ChrClasses`, `ItemDamageOneHand` en de
+    talentbomen 1112/1114/1116 zijn bij deze build **niet** vergeleken (te groot voor één ophaling) — bij de
+    vólgende `wowf`-build eerst die vijf, dan pas de drie van vandaag. **Ongewijzigd open, en vandaag NIET opnieuw
+    gemeten** (ze staan onveranderd in mijn regels van [2026-12-04] t/m [2026-12-14]): (a) de in-game-test of balk
+    2+ van `/mh macros keys` vuurt; (b) de 39 verouderde `dur`-waarden in `Modules/ForeverReadyBoardData.lua`
+    (inhoudelijk, voor `docs/CONTENT_WATCH.md`); (c) of er op Robs account een "extended" (authenticator-)bagslot
+    bestaat; de schermvullende `DragUnderlay` van `Blizzard_MultiSelect` tegenover MH's versleepbare balken; het
+    `ConvertValue`-mechanisme in Edit Mode tegenover MH's layout-snapshots; de reikwijdte van "TOC metadata capped
+    at 16 KiB" en de 300-addon-grens; de `issecretvalue`-guard op de vier `CharKey`-plekken met
+    `UnitFullName("player")`; de `:SetTexCoord(`/`:SetRotation(`-tellingen; het redactietijdstip van
+    Forever-hotfixsecties (revisie-API 403, dus "nieuw sinds gisteren" blijft AFGELEID uit mijn eigen logboek); en
+    de in-game-test van `/mh block check`.
+  - 🔧 **Repo-staat: alleen `docs/API_WATCH.md` aangeraakt.** `docs/NEXT_SESSION.md` heb ik bewust **niet**
+    bijgewerkt: mijn opdracht verbiedt elk ander bestand dan dit. ⚠️ Twee dingen horen elders en moeten door een
+    mens: de voetangel bij #914 (een regel in de buurt van `ForeverPartyPanel.lua:183` en `PartyTargets.lua:529`
+    dat een spell-ID-filter of een shown-animatie dáár een bekende Blizzard-bug binnenhaalt), en de `#911`-regel
+    uit [2026-12-13], die nog steeds open staat.
