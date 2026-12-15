@@ -17,6 +17,25 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 15 dec (Bouwchat 15-12) — de stand
 
+⏭️ **VOOR DE OPVOLGER (Bouwchat 15-12 (2)) — DE RIJ** (Bouwchat 15-12 wisselt om de context; alles gepusht t/m de commit
+   die dit blok bevat; geen release).
+   1. **Kleur per debufftype op het Forever-groepspaneel** (Rob: *"A+ kleur"*; Sparring 15-12 gaf de opdracht). Uitslag
+      colorprobe (GEMETEN, SV foreverColorProbe 22:18:40, via Sparring): GEEN filter per type (|POISON, |CURSE, |DISEASE,
+      |MAGIC ongeldig; geldig: HARMFUL, |RAID, |RAID_PLAYER_DISPELLABLE, |DISPELLABLE, |RAID_IN_COMBAT, |CROWD_CONTROL,
+      |IMPORTANT). Tellen zegt niets (pool, IsShown secret). MAAR het rode-rand-slot heeft de methodes
+      AddDispelTypeTexture, GetDispelTypeTexture, GetDispelTypeTextureCount, ClearDispelTypeTextures, GetDispelTypeText,
+      ClearDispelTypeText (+ Icon/SpellName/Duration-regio's). AFGELEID: de engine kan zelf het type tonen. Bouw: in
+      `PaintSlot` (ForeverPartyPanel.lua) per slot een DispelTypeTexture (evt. icoon) via die methodes, zodat poison
+      groen / curse paars enz. door de engine getekend wordt, ook in een gevecht. EERST de signatuur van
+      AddDispelTypeTexture vinden (Blizzard_AuraContainer in wow-ui-source, Forever- of retail-tak; let op: Grep in de
+      Forever-Interface-map liep vast, zet een smaller pad). Niet te vinden → één kleine probe. Diagnose in `/mh
+      partytargets check`. TESTLIJST: Rob met een poison op zich, solo-paneel aan. De colorprobe mag blijven of weg.
+   2. Wacht op Rob: tank-alarm meting 2 (`/mh threat tankprobe` v2, als tank in een dungeon).
+   3. Te testen door Rob (TESTLIJST 15 dec): pop-ups in een gevecht, repair-pijl, Faerie Fire-/kat-regels, dispel
+      vanuit Cat Form, groepspaneel solo + rechtsklik poison/Shift curse.
+   4. Kleine open punten (oud): Unholy 252_HERO1, Prot 66 HERO1 "lights up", Ret W4; vangst "Bubbling Cauldron" (243855)
+      in de repair-lijst.
+
 👥 **FOREVER GROEPSPANEEL: OOK ALLEEN + SLIMME RECHTSKLIK (Bouwchat 15-12)** — Rob via Sparring 15-12 (zie IDEEEN).
    - `ForeverPartyPanel.lua`: `ns.db.foreverPartyPanelSolo` (standaard uit); Wanted() laat solo toe (één rij,
      MemberCount = 1). `/mh partytargets solo` (Core.lua; zet ook het paneel zelf aan), instelling
