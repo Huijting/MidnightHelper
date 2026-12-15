@@ -325,7 +325,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_FAR_FMT = "Ennemi entre 8 et 25 mètres ? %s (%s) : tu charges, il ne peut ni bouger ni lancer de sort pendant 4 secondes.",
 	FHOWTO_EARLY_SOLO_FMT = "Seul, personne à soigner ? Monte de niveau en forme normale : %s, puis %s (%s).",
 	FHOWTO_EARLY_KEEP_CASTER = "(en forme normale, avant la forme d'ours ou de félin)",
-	FHOWTO_EARLY_FF_CAT_FMT ="Ennemi coriace ? %s (%s) après ton ouverture : si tu le lances avant, Rôder prend fin.",
+	FHOWTO_EARLY_FF_CAT_FMT ="Ennemi coriace ? %s (%s) dès que tu n'es pas en Rôder, par exemple juste après ton ouverture. Pas pendant Rôder : il y met fin.",
 	FHOWTO_EARLY_CQ_FMT = "**Tu obtiens %s avec une quête de classe : fais-la maintenant.** D'ici là, tu joues comme avant.",
 	FHOWTO_EARLY_CQ_AT_FMT = "Étape suivante : %s, %s.",
 	FHOWTO_EARLY_ORDER_AOE_FMT = "%d ennemis ou plus :",

@@ -17,6 +17,13 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 15 dec (Bouwchat 15-12) — de stand
 
+🐱 **DRUID KAT: FAERIE FIRE-TIP RUIMER (Bouwchat 15-12)** — Rob via Sparring 15-12, letterlijk: *"Overigens, ik gebruik hem
+   wel, maar dan gewoon wanneer ik uit Prowl ben, dus misschien is dat een handige tip voor erin."* FHOWTO_EARLY_FF_CAT_FMT
+   (ForeverHowToPlay.lua r.2849): "whenever you are not in Prowl, for example right after your opener. Not during Prowl:
+   it breaks Prowl." en/nl + de/fr/es/pt/ru zelf (ForeverClassQuests_<taal>.lua, dezelfde woorden als ervoor; itIT valt
+   terug op en). check_drift --mark: alleen nlNL gemarkeerd; de Forever-packs ziet check_drift niet ("onvertaald"),
+   zoals eerder. TESTLIJST "15 dec (Druid kat: Faerie Fire-tip)". Sparring stuurt mogelijk nog een tweede kat-regel.
+
 🔧 **FOREVER REPAIR-PIJL: 6 NPC'S ERUIT (Bouwchat 15-12)** — bug van Rob in het spel (Sergeant Ba'sha, Orgrimmar, kan
    niet repareren; via Sparring 15-12). IDEEEN bovenaan "Open", TESTLIJST "15 dec (repair-pijl: geen Ba'sha meer)".
    - `tools/forever_repair.py`: `SKIP_NPCS = {npc: (naam, reden)}`, met positieve controle (6 van 6 gevonden in Zygors

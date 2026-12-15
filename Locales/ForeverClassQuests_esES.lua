@@ -346,7 +346,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_FAR_FMT = "¿Enemigo a entre 8 y 25 metros? %s (%s): cargas contra él y no puede moverse ni lanzar hechizos durante 4 segundos.",
 	FHOWTO_EARLY_SOLO_FMT = "¿Solo, sin nadie a quien sanar? Sube de nivel en forma normal: %s y luego %s (%s).",
 	FHOWTO_EARLY_KEEP_CASTER = "(en forma normal, antes de la forma de oso o felina)",
-	FHOWTO_EARLY_FF_CAT_FMT ="¿Enemigo duro? %s (%s) después de tu apertura: si lo lanzas antes, rompe Acechar.",
+	FHOWTO_EARLY_FF_CAT_FMT ="¿Enemigo duro? %s (%s) siempre que no estés en Acechar, por ejemplo justo después de tu apertura. No durante Acechar: lo rompe.",
 	FHOWTO_EARLY_CQ_FMT = "**%s lo consigues con una misión de clase: hazla ahora.** Hasta entonces, juegas como antes.",
 	FHOWTO_EARLY_CQ_AT_FMT = "Siguiente paso: %s, %s.",
 	FHOWTO_EARLY_ORDER_AOE_FMT = "%d enemigos o más:",

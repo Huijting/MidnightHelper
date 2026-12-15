@@ -9075,7 +9075,9 @@ ns._mhLocales.enUS = {
 	-- 30 Nov 2026, klus 7: with a second row for several enemies, the first one says it is for one
 	FHOWTO_EARLY_ORDER1 = "Order now, 1 enemy:",
 	-- 30 Nov 2026: the cat's Faerie Fire is a line, not a step (it breaks Prowl; Rob GEMETEN)
-	FHOWTO_EARLY_FF_CAT_FMT = "Tough enemy? %s (%s) after your opener: cast before it, it breaks Prowl.",
+	-- 15 Dec 2026 (Rob via Sparring 15-12: "ik gebruik hem wel, maar dan gewoon wanneer ik uit Prowl ben"): any time out of
+	-- Prowl, not only right after the opener.
+	FHOWTO_EARLY_FF_CAT_FMT = "Tough enemy? %s (%s) whenever you are not in Prowl, for example right after your opener. Not during Prowl: it breaks Prowl.",
 	-- 30 Nov 2026 (Druid check, Rob: "ik volg uiteraard je advies"): Balance Starfire with Eclipse (F4), Bear Feral
 	-- Charge on a far enemy (T11), Resto alone (F3), the Druid's buffs only as a caster (T1)
 	-- the spell names in ECLIPSE (Eclipse, Wrath) and SOLO (Moonfire) come from the client (ORDER_EXTRA `names`)

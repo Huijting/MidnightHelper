@@ -309,7 +309,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_FAR_FMT = "Gegner 8 bis 25 Meter entfernt? %s (%s): du stürmst hin, er kann sich 4 Sekunden nicht bewegen oder zaubern.",
 	FHOWTO_EARLY_SOLO_FMT = "Allein, niemand zu heilen? Steig in Normalgestalt auf: %s, dann %s (%s).",
 	FHOWTO_EARLY_KEEP_CASTER = "(in Normalgestalt, vor Bären- oder Katzengestalt)",
-	FHOWTO_EARLY_FF_CAT_FMT ="Zäher Gegner? %s (%s) nach deinem Eröffner: davor beendet er dein Schleichen.",
+	FHOWTO_EARLY_FF_CAT_FMT ="Zäher Gegner? %s (%s), sobald du nicht schleichst, zum Beispiel direkt nach deinem Eröffner. Nicht während Schleichen: er beendet dein Schleichen.",
 	FHOWTO_EARLY_CQ_FMT = "**%s bekommst du durch eine Klassenquest: mach sie jetzt.** Bis dahin spielst du wie bisher.",
 	FHOWTO_EARLY_CQ_AT_FMT = "Nächster Schritt: %s, %s.",
 	FHOWTO_EARLY_ORDER_AOE_FMT = "%d oder mehr Gegner:",
