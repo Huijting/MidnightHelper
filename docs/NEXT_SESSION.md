@@ -25,6 +25,14 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      wereld was "= you" wel leesbaar. "Secret" zou dus zelf het signaal "niet jij" kunnen zijn. NIET bewezen.
    - Nodig: één meting als TANK in een dungeon (blijft "= you" leesbaar, en wordt het secret als een mob wegloopt?).
      Sparring vraagt Rob die meting. Tot dan wacht idee 1.
+   - UITSLAG 3 (als tank, dungeon, 09:25, GEMETEN): nameplateN target secret 85 / ok 0, threat secret 83 / nil 83.
+   - WEL leesbaar (Rob zag het, via Sparring): balkjes in de MH-threatmeter in een Forever-dungeon, nadat hij
+     Details_TinyThreat uitzette. Dus UnitDetailedThreatSituation(u, "target") werkt daar. AFGELEID: het secret zit op
+     de nameplate-tokens, niet op threat zelf.
+   - Mogelijke volgende meting (wacht op Robs A/B): dezelfde vraag via target, focus, mouseover, targettarget en
+     party1-4target.
+   - Voor later (Rob beslist): OtherMeter() kijkt alleen of een andere meter-addon GELADEN is, niet of zijn venster
+     zichtbaar is. TinyThreat stond aan zonder open venster, en MH week toch opzij.
 
 🛑 **GEEN POP-UPS IN EEN GEVECHT — GEBOUWD (Bouwchat 15-12)** — Rob via Sparring 15-12, letterlijk: *"doe maar alleen 1"*
    en daarna *"B met rare toast als je die hebt aangezet"*. IDEEEN bovenaan "Open", TESTLIJST "15 dec (geen pop-ups in
