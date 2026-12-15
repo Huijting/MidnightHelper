@@ -17,6 +17,15 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 15 dec (Bouwchat 15-12) — de stand
 
+🛡️ **TANK-ALARM (idee 1) — UITSLAG 2 VAN DE PROBE (via Sparring 15-12; niets bouwen)** — GEMETEN in Forever-SV
+   `foreverTankProbe`: Rob als DPS in een dungeon (party), 15 dec 09:17-09:18, 30 ticks: plates 393, attackable 273,
+   inCombat 40; threat secret 28 / nil 245 / ok 0; target ok 0 / secret 23 / none 250. Uitslag 1 (wereld, solo, beer =
+   tank): target ok 38 (allemaal "= you"), secret 0.
+   - AFGELEID: valt een mob iemand ANDERS aan (hier de tank), dan is UnitIsUnit(plate-target, "player") secret. In de
+     wereld was "= you" wel leesbaar. "Secret" zou dus zelf het signaal "niet jij" kunnen zijn. NIET bewezen.
+   - Nodig: één meting als TANK in een dungeon (blijft "= you" leesbaar, en wordt het secret als een mob wegloopt?).
+     Sparring vraagt Rob die meting. Tot dan wacht idee 1.
+
 🛑 **GEEN POP-UPS IN EEN GEVECHT — GEBOUWD (Bouwchat 15-12)** — Rob via Sparring 15-12, letterlijk: *"doe maar alleen 1"*
    en daarna *"B met rare toast als je die hebt aangezet"*. IDEEEN bovenaan "Open", TESTLIJST "15 dec (geen pop-ups in
    een gevecht)", SITE_SEIN 15 dec. Geen release.
