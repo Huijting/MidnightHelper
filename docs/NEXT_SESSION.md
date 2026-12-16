@@ -63,7 +63,9 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      Schakelaar FTOUR_OFFER_SW (`ns.db.foreverTourOffer == false` = nooit). `/mh tour reset` = opnieuw vragen.
    - `/mh tour` (Forever: Forever-tour; retail: de Midnight-tour), `/mh tour check`, `/mh tour reset`; "/mh tour" in de
      spelers-commandolijst (CMDLIST_TOUR).
-   - Teksten: en/nl + de/fr/es/pt/it (Translations2026, eigen blok) + ru (ruRU.lua), zelf, zonder spelnamen. NIET GEMETEN:
+   - Teksten: en/nl + de/fr/es/pt (Translations2026, eigen blok) + ru (ruRU.lua), zelf, zonder spelnamen. itIT alleen
+     de twee gedeelde keys (TOUR_STEP_FMT, CMDLIST_TOUR): Forever heeft geen Italiaanse client (GlobalStrings itIT =
+     Engels, GEMETEN 8 en 16 dec), vaste regel; de Forever-only itIT-regels zijn weer weg (Sparring 16-12). NIET GEMETEN:
      of de StaticPopup boven het venster komt (strata opgetild, AFGELEID), en de stappen in het spel.
    - ✅ Daarna GEBOUWD (Sparring 16-12, Rob letterlijk: *"Kunnen we hier ook meters kiezen in plaats van yards?"*):
      afstandsband in meters volgens de routepijl-instelling "Show route distance in meters" (`ns.GetNativeArrowMeters`,
