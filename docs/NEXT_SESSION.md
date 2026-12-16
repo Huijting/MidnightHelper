@@ -23,6 +23,24 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    Gather-seed en `/mh selftest` zijn NIET gedaan vóór de tag (go kwam zonder; Sparring: niet blokkeren).
    b57d1a6 heeft per ongeluk de commit-tekst van 06b2d3b (inhoud: SITE_SEIN "getagd" + handoff); bewust zo gelaten.
 
+🛑 **STAND BIJ HET AFSLUITEN, 16 dec laat (Bouwchat 16-12 (6))** — Rob is 17-19 dec in Londen; pc uit tot zaterdagavond of
+   zondag. Werkmap schoon, alles gepusht (zie `git log -1`).
+   **Rij voor de volgende bouwchat:**
+   1. Dungeon-controleronde verder met **R9** (ST 1096-1158, BRD 1159-1293), dan R10 DIRE, R11 BRS, R12 SCHOLO + STRAT.
+      Werkwijze en brief-sjablonen: `docs/forever/DGCHECK_BOUW_2026-12-16.md`. R1-R8 klaar (R8 B: alleen Gizlock gebouwd).
+      ⚠️ Regelnummers in de rondelijst schuiven: R8 verplaatste een blok binnen MARA (aantal regels gelijk).
+   2. **Winter Veil-gids voor Forever** — Notion-kaartje "Forever: Winter Veil-gids (quests, cadeau 25 dec, Smokywood,
+      pijl)": https://app.notion.com/p/4383ebab867e814ebc99e19e06e2db57. Rob via Sparring, letterlijk: *"Ja, zet het idee
+      maar klaar. Kijk even of het haalbaar is"*. Ronde A gedaan (haalbaar, klein tot middel); quest-id's, NPC's en open
+      punten voor ronde B staan op het kaartje. Rob mat dat C_Calendar Winter Veil toont in Forever. Plan Sparring:
+      zondag ronde B, bouwen, testen, begin volgende week een kleine update.
+   3. Wachtlijst nieuwe spelerteksten voor Rob: zie "NIEUWE SPELERTEKSTEN" hieronder, punt 12-15 zijn nieuw (R7 B, R8 B).
+   **Ideeën, nog NIET gevraagd om te bouwen (na Londen met Rob wegen):**
+   - "This week" (Forever, `ForeverWeek.lua`, holiday-regels uit C_Calendar): Robs screenshot toont "Feast of Winter Veil
+     (until 2/1)" en "Call to Arms: Arathi Basin (until 22/12)". Een US-speler leest "2/1" als 1 februari. Voorstel: de
+     einddatum met de maandnaam van de client, bv. "until 2 Jan".
+   - Slaapzak: andere characters bij Rix Xizzix kopen (nog niet in het spel getest).
+
 🧭 **SLAAPZAK-PIJL VIA DE PASSAGES — GEBOUWD (Bouwchat 16-12 (6)), voor de volgende versie, wacht op test.** Rob via
    Sparring (zijn zin in IDEEEN) + rechtstreeks: *"polestar gaf wel de juiste richting"*, *"zygor gaat voor"*.
    `Modules/ForeverClassQuests.lua`: `p.doors` (lijst tussenpunten; `NextDoor` kiest het eerste punt waar je nog niet
@@ -31,7 +49,10 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    en Polestar-KANDIDATEN (rand kamp Stonetalon 39.9,52.2; rivieroever Wetlands 64.4,79.4). Tips per kant (Alliance litter,
    Horde figurine). 7 talen zelf, check_drift 0, Lua-syntax OK (GEMETEN). AFGELEID, niet in het spel gezien: of "voorbij"
    bij de rivieroever goed kiest. TESTLIJST "16 dec (slaapzak: pijl via de passages)".
-   R8 B (mh-research) loopt (gestart door (6)); verslag `docs/forever/DGCHECK_R8_B_2026-12-16.md`.
+   ✅ R8 B KLAAR + GEBOUWD (Bouwchat 16-12 (6)): Tinkerer Gizlock (npc 13601) staat nu tussen Razorlash en Vyletongue,
+   `part = "FDGP_PURPLE_SIDE"` (DB2 DungeonEncounter OrderIndex 1500, CQ 9 dec; de MEASURE-noot is beantwoord). Geen
+   teksten veranderd. ZF en ULDA kloppen (B vond CQ 7 nov + IVC 3 dec voor ZF). ULDA_8 MEASURE (aantal spelers op het
+   altaar) blijft open. Rotgrip/Theradras: niets. Optionele nieuwe tekst MARA_L5 = punt 15 van de wachtlijst.
    R7 B: niets te bouwen; 3 nieuwe spelerteksten (Doan "Past Due", Whitemane/Mograine-loot, SM_L7 vertraging) = punt 12-14
    van de lijst "NIEUWE SPELERTEKSTEN" (wacht op Rob).
 
@@ -88,7 +109,7 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      Nova, BFD_7_D2 "you can interrupt" weg (bronnen botsen); 7 talen zelf · ✅ R6 A+B KLAAR + GEBOUWD: RFK_8_D2/_T
      (Blind Hunter: de vleermuizen silencen; Amnennar "rug naar de tent" KLOPT) · ⏸️ R7 SM: A KLAAR (DGCHECK_R7_A, 0 FOUT,
      4 ONZEKER), B NIET gestart — Sparring 16-12: rondes stil tot na de release · nog te doen: R6 GNOMER 510-554,
-     RFK 555-611, RFD 759-803 · R7 SM 612-695 (4 vleugels) · R8 ULDA 855-911, ZF 912-992, MARA 993-1056 ·
+     RFK 555-611, RFD 759-803 · ✅ R7 SM 612-695 (A+B, niets te bouwen) · ✅ R8 ULDA 855-911, ZF 912-992, MARA 993-1056 (A+B, Gizlock verplaatst) ·
      R9 ST 1096-1158, BRD 1159-1293 · R10 DIRE 1294-1416 · R11 BRS 1417-1530 · R12 SCHOLO 1675-1767, STRAT 1768-1893.
    - **Rob via Sparring 16-12, letterlijk: *"Voor de eerste 4 jaar je advies"*** → GEBOUWD (Bouwchat 16-12 (4)):
      1. FDG_DAL_8_T + "When his mana runs out, hide behind a wall so the polymorph misses you."
@@ -124,7 +145,11 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
          lost." (Wowhead Forever Dungeon Journal, wow-forever.gg; mogelijk één oorsprong). Advies JA.
      14. (R7 B, optioneel) FDG_SM_L7 Ravager: "two-hand melee (axe with a spin-attack proc that also slows you)" (DB2
          spell 9632, 80% trager). Advies JA (klein, gemeten).
-     (Nieuwe punten uit R8-R12 hieronder aanvullen, genummerd vanaf 15.)
+     15. (R8 B, optioneel) Maraudon Gizlock-buit, nieuwe rij `{ item = 17719, boss = 13601, role = "FDG_MARA_L5", part =
+         "FDGP_PURPLE_SIDE" }` tussen de rijen van 17744 en 17752, enUS FDG_MARA_L5 = "caster/healer (main-hand sword,
+         +60 spell power)". Item "Inventor's Focal Sword" (Wowhead Forever tooltip 16 dec; 31.74% drop; CQ 9 dec). Advies
+         JA (gemeten, klein); vraagt 7 talen.
+     (Nieuwe punten uit R9-R12 hieronder aanvullen, genummerd vanaf 16.)
    - **Opvolger starten als je vol zit en Sparring er niet is** (Sparring 16-12, voor 17-19 dec): stuur de ingang
      "Master-PC MH 16-12" (session_01AezjgkJij8ZZpArayfGzFx) een verzoek met `mcp__claude-code-remote__send_message`
      (of `SendMessage` naar "Master-PC MH 16-12" als die in ListAgents staat): "Start een opvolger voor Bouwchat …,

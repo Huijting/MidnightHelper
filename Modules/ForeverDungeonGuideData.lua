@@ -1004,6 +1004,13 @@ ns.FOREVER_DGUIDE = {
 				tip = "FDG_MARA_2_T",
 				-- src: 2x WT+IVC (WOWF, CQ ook); tip 2x WT+IVC (CQ ook)
 			},
+			-- 16 Dec 2026 (DGCHECK_R8 A+B): moved here from Earth Song Falls, part = purple side
+			{ npc = 13601, encounter = 427, name = "Tinkerer Gizlock", part = "FDGP_PURPLE_SIDE",
+				names = { deDE = "Tüftler Gizlock", frFR = "Artisan Gizlock", esES = "Manitas Gizlock", esMX = "Manitas Gizlock", ptBR = "Engenhoqueiro Bugitranca", ruRU = "Ремонтник Гизлок" },
+				does = { "FDG_MARA_7_D1", "FDG_MARA_7_D2" },
+				tip = "FDG_MARA_7_T",
+				-- src: vuur + explosieven 2x WT+CQ (IVC, WOWF ook); schieten 2x WT+CQ (WHC ook); tip 2x WT+CQ (WHC, WFBE ook; IVC Classic: casters juist op afstand) | Part: purple side in Forever: DB2 DungeonEncounter OrderIndex 1500 (Razorlash 1000, Vyletongue 2000), build 1.60.1.71427, 16 Dec 2026; CQ 9 Dec 2026 "Gizlock waits in The Wicked Grotto on the purple side". IVC 3 Dec 2026 still end area (Classic text).
+			},
 			{ npc = 12236, encounter = 424, name = "Lord Vyletongue", part = "FDGP_PURPLE_SIDE",
 				names = { deDE = "Lord Schlangenzunge", frFR = "Seigneur Vylelangue", esES = "Lord Lenguavil", esMX = "Lord Lenguavil", ptBR = "Lorde Torpelíngua", ruRU = "Лорд Злоязыкий" },
 				does = { "FDG_MARA_3_D1", "FDG_MARA_3_D2", "FDG_MARA_3_D3" },
@@ -1027,12 +1034,6 @@ ns.FOREVER_DGUIDE = {
 				does = { "FDG_MARA_6_D1", "FDG_MARA_6_D2" },
 				tip = "FDG_MARA_6_T",
 				-- src: stun + helpers 2x CQ+WT (IVC ook); helpers sterven mee 2x CQ+WT; knockback 2x WT+IVC; tip muur 2x WT+CQ (IVC ook), negeren 2x WT+CQ
-			},
-			{ npc = 13601, encounter = 427, name = "Tinkerer Gizlock", part = "FDGP_EARTH_SONG_FALLS",
-				names = { deDE = "Tüftler Gizlock", frFR = "Artisan Gizlock", esES = "Manitas Gizlock", esMX = "Manitas Gizlock", ptBR = "Engenhoqueiro Bugitranca", ruRU = "Ремонтник Гизлок" },
-				does = { "FDG_MARA_7_D1", "FDG_MARA_7_D2" },
-				tip = "FDG_MARA_7_T",
-				-- src: vuur + explosieven 2x WT+CQ (IVC, WOWF ook); schieten 2x WT+CQ (WHC ook); tip 2x WT+CQ (WHC, WFBE ook; IVC Classic: casters juist op afstand) | MEASURE: Part: Classic had him in Earth Song Falls (IVC Inner, WHC, WT text, WOWF; WW: moved to the Wicked Grotto in patch 4.0.3). CQ, WFBE, wowfdb and the retail Journal (UiMap 280) put him on the purple side. Which one in Forever?
 			},
 			{ npc = 13596, encounter = 428, name = "Rotgrip", part = "FDGP_EARTH_SONG_FALLS",
 				names = { deDE = "Faulschnapper", frFR = "Grippe-charogne", esES = "Escamapodrida", esMX = "Escamapodrida", ptBR = "Putrigarra", ruRU = "Гнилопасть" },

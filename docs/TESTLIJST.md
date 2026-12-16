@@ -53,6 +53,8 @@ Slaapzak-kaartje (Extras → Cozy Sleeping Bag → Show the way). De pijl gaat n
 ## 16 dec (dungeongids: controleronde 9 nieuwe dungeons) — FOREVER (`/reload` is genoeg)
 
 Rob is 17-19 dec weg; testen na terugkomst. Bazengids (`/mh bosses`, of target een baas in de dungeon).
+- [ ] Maraudon: Tinkerer Gizlock staat nu tussen Razorlash en Lord Vyletongue, onder de paarse kant (niet meer bij
+  Earth Song Falls). Staat hij in het spel echt in de paarse grot? (R8 B, 16 dec)
 - [ ] **Blackmaw Hold**: Impaan staat nu bovenaan, vóór Withermaw. Onderaan twee nieuwe rares: **Mopes** ("A rare imp:
   not always there." / "It only casts shadow bolts: interrupt them.") en **Sabella No-Eyes** ("It only fights in melee.").
   Target je Mopes of Sabella in de dungeon, dan hoort het kaartje te verschijnen.
