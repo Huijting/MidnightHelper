@@ -30,7 +30,9 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 16 dec 2026 — RELEASE 5.20.0 (Forever: rondleiding, afstandsband, groepspaneel, tank-alarm, schild-balk, Legacy-klik, bazengids nagekeken)
 - Tag + commit:   v5.20.0 / 06b2d3b (Rob via Sparring 16-12, letterlijk: "go voor 5.20.0")
-- Status:         getagd (release-run gestart 16 dec 21:04 UTC; CurseForge nog NIET nagemeten)
+- Status:         staat op CurseForge (GEMETEN 16 dec ~21:12 UTC: release-run 49904392108 success; CF-API toont
+                  MidnightHelper-v5.20.0.zip (id 10364350, 12.0.7-12.1.7) en MidnightHelper-v5.20.0-forever.zip
+                  (id 10364372, 1.60.1), beide status 4, release)
 - Mag op de site: pas als de status "staat op CurseForge" is
 - Speler ziet:    alles in `docs/CURSEFORGE_5.20.0.md` (= `RELEASE_NOTES.md`), met onderaan Robs persoonlijke regel over
                   een city trip naar Londen en daarna Winter Veil in Forever. Getest door Rob: rondleiding, afstandsband,
@@ -41,7 +43,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 16 dec 2026 — Forever: rondleiding met Next
 - Tag + commit:   geen tag / zie de commit van deze regel
-- Status:         alleen op main
+- Status:         staat op CurseForge (in 5.20.0)
 - Mag op de site: nee (in bouw, niet getest)
 - Speler ziet:    "? Tour" bovenin het Forever-venster: een rondleiding van ~14 stappen met Back / Next / Skip, een gouden
                   kader om elk onderdeel en "Step N of M". De eerste keer dat je het venster opent, één keer de vraag
@@ -52,7 +54,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 16 dec 2026 — Forever: afstand tot je target + schild-balk
 - Tag + commit:   geen tag / zie de commit van deze regel
-- Status:         alleen op main
+- Status:         staat op CurseForge (in 5.20.0)
 - Mag op de site: nee (in bouw, niet getest; beide standaard uit)
 - Speler ziet:    Onder je target frame hoe ver je vijand is, gemeten met je eigen spells (Melee Range, "30 yd range",
                   "Target too close" voor een Hunter, "Out of range"). Onder je player frame een balk zolang je eigen
@@ -63,7 +65,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 15 dec 2026 — Geen pop-ups in een gevecht
 - Tag + commit:   geen tag / zie de commit van deze regel
-- Status:         alleen op main
+- Status:         staat op CurseForge (in 5.20.0)
 - Mag op de site: nee (nog niet uit; Rob via Sparring 15-12: "doe maar alleen 1", "B met rare toast als je die hebt aangezet")
 - Speler ziet:    In een gevecht wachten MH's meldingen, de vervagende berichtjes en het Vault-venster tot het gevecht
                   voorbij is. Alleen gevechtshulp en de rare-melding tonen iets tijdens een gevecht.
@@ -73,7 +75,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 14 dec 2026 — Forever: vinkje per verslagen baas + "volgende baas" in de bazengids
 - Tag + commit:   geen tag / de commit die deze regel bevat
-- Status:         alleen op main
+- Status:         staat op CurseForge (in 5.20.0)
 - Mag op de site: nee (nog niet uit, niet getest)
 - Speler ziet:    In de bazengids krijgt elke baas die in je huidige run stierf een groen vinkje; bovenaan staat
                   welke baas de volgende is. Geen kaart (Forever heeft geen dungeonkaart).
@@ -83,7 +85,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 14 dec 2026 — Forever: route-lijn op de wereldkaart
 - Tag + commit:   geen tag / de commit die deze regel bevat
-- Status:         alleen op main
+- Status:         staat op CurseForge (in 5.20.0)
 - Mag op de site: nee (nog niet uit, niet getest)
 - Speler ziet:    Met een pijl naar iets ver weg: op de wereldkaart een stippellijn langs de route (wit lopen, blauw
                   boot/zeppelin, goud vlucht), dezelfde weg als het routepaneel naast de pijl.
@@ -93,7 +95,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 14 dec 2026 — Forever Extras: library books voor elke class + 8 kleine gratis tassen
 - Tag + commit:   geen tag / de commit die deze regel bevat
-- Status:         alleen op main
+- Status:         staat op CurseForge (in 5.20.0)
 - Mag op de site: nee (nog niet uit, niet getest)
 - Speler ziet:    In het Forever-overzicht, tab Extras: een rij "Library books (every class)" met hoeveel boeken je
                   inleverde en de volgende beloning, en 8 kleine tassen uit gewone quests (8-12 vakjes) met "Help me with this".

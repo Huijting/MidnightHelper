@@ -17,7 +17,13 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 16 dec (Bouwchat 16-12) — de stand
 
-📦 **RELEASE 5.20.0 KLAARGEZET, NIET GETAGD (Bouwchat 16-12 (5))** — Sparring 16-12; Rob, letterlijk: *"ik wil vanavond
+✅ **5.20.0 STAAT OP CURSEFORGE** (Bouwchat 16-12 (6), GEMETEN 16 dec ~21:12 UTC): Rob via Sparring, letterlijk *"go
+   voor 5.20.0"*; (5) tagde v5.20.0 op 06b2d3b; release-run 49904392108 success; CF-API: 10364350 MidnightHelper-v5.20.0.zip
+   en 10364372 MidnightHelper-v5.20.0-forever.zip, beide status 4. SITE_SEIN bijgewerkt (blok + 6 losse regels).
+   Gather-seed en `/mh selftest` zijn NIET gedaan vóór de tag (go kwam zonder; Sparring: niet blokkeren).
+   b57d1a6 heeft per ongeluk de commit-tekst van 06b2d3b (inhoud: SITE_SEIN "getagd" + handoff); bewust zo gelaten.
+
+📦 (oud) **RELEASE 5.20.0 KLAARGEZET, NIET GETAGD (Bouwchat 16-12 (5))** — Sparring 16-12; Rob, letterlijk: *"ik wil vanavond
    een update uitbrengen omdat ik een paar dagen weg ben :)"* = nog GEEN go. Tag alleen met Robs letterlijke zin.
    - Klaar: beide .toc 5.20.0; Changelog.lua + CHANGELOG_5200_1 t/m _6 (enUS); RELEASE_NOTES.md = docs/CURSEFORGE_5.20.0.md
      (met Robs regel over Londen en Winter Veil, onderaan); CHANGELOG.md; SITE_SEIN (status "alleen op main");
