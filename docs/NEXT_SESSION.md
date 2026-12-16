@@ -17,6 +17,40 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 16 dec (Bouwchat 16-12) — de stand
 
+📥 **OPEN VOOR DE OPVOLGER (Bouwchat 16-12 (4)) — DUNGEON-CONTROLERONDE, ALLE 35**
+   Sparring 16-12 (Rob is 17-19 dec weg; letterlijk: *"We zijn donderdag, vrijdag en zaterdag de hele dag weg … dus er
+   zal er weinig aan de add-on gewerkt worden. Dus we houden in principe bijna 3 dagen over."*): na de 9 nieuwe ook de
+   26 klassieke. A = mh-research-a, B = mh-research (B leest A pas na eigen controle), 3 per ronde. Bouw ALLEEN wat B
+   bevestigt (vaste ja controleronde). Nieuwe spelerteksten NIET bouwen → lijst hieronder, met advies; Rob kiest na
+   terugkomst. Geen release. Meld Sparring na elke ronde in één regel. Verslagen: `docs/forever/DGCHECK_R<n>_{A,B}_2026-12-16.md`,
+   wat gebouwd is: `docs/forever/DGCHECK_BOUW_2026-12-16.md`.
+   - ⚠️ Helpers delen `probe_job.txt` (zelfde session-id): ze overschreven elkaars job. Max 2 helpers tegelijk die de
+     voordeur gebruiken, en zeg in de brief: controleer de "job:"-regel. Ronde B liep 1x tegen 60 beurten: zeg "compact".
+   - Rondes (regels in `Modules/ForeverDungeonGuideData.lua`):
+     ✅ R1 Thanes 51-83, Lordaeron 84-134, Excavation 420-452 · ✅ R2 Dalaran 453-509, Drowned 696-758, Krol'dok 804-854 ·
+     ✅ R3 Alcaz 1057-1095, Blackmaw 1531-1599, Shaper's 1600-1674 (R1-R3: 24 correcties + Robs 4 punten gebouwd, 7 talen + esMX, TESTLIJST "16 dec (dungeongids: controleronde 9 nieuwe dungeons)") ·
+     ⏳ R4 RFC 18-50, WC 135-197, DM 198-254 · R5 SFK 255-317, STOCKS 318-362, BFD 363-419 · R6 GNOMER 510-554,
+     RFK 555-611, RFD 759-803 · R7 SM 612-695 (4 vleugels) · R8 ULDA 855-911, ZF 912-992, MARA 993-1056 ·
+     R9 ST 1096-1158, BRD 1159-1293 · R10 DIRE 1294-1416 · R11 BRS 1417-1530 · R12 SCHOLO 1675-1767, STRAT 1768-1893.
+   - **Rob via Sparring 16-12, letterlijk: *"Voor de eerste 4 jaar je advies"*** → GEBOUWD (Bouwchat 16-12 (4)):
+     1. FDG_DAL_8_T + "When his mana runs out, hide behind a wall so the polymorph misses you."
+     2. FDG_KROL_2_T + eigen woorden (Sparring: neutraal, niet van Wowhead): "Near the end of the fight he gets stronger:
+        keep your healing and defensive spells for that moment."
+     3. Blackmaw rares Mopes (npc 247412) en Sabella No-Eyes (npc 269151): eigen kaart, FDG_BMAW_11_* / 12_*; namen per
+        taal GEMETEN (Wowhead Forever tooltip 16 dec: de Miesepeter / Sabella Ohne-Augen, fr Broie-du-noir / Sabella
+        Sans-Regard, es Tristón, esMX Mustio, pt Mopes, ru Куксь / Сабелла Безглазая).
+     4. Blackmaw: Impaan vóór Withermaw.
+   - **NIEUWE SPELERTEKSTEN, wachten op Rob (NIET bouwen)** — met advies:
+     5. Hall of Thanes Plunder "Charges a random player and stuns him."; Excavation Relic Guardian "The tank turns it
+        away from the group." — advies NEE (weinig waarde). Sparring legt Rob eerst uit waarom.
+     (Nieuwe punten uit R4-R12 hieronder aanvullen, genummerd vanaf 6.)
+   - **Opvolger starten als je vol zit en Sparring er niet is** (Sparring 16-12, voor 17-19 dec): stuur de ingang
+     "Master-PC MH 16-12" (session_01AezjgkJij8ZZpArayfGzFx) een verzoek met `mcp__claude-code-remote__send_message`
+     (of `SendMessage` naar "Master-PC MH 16-12" als die in ListAgents staat): "Start een opvolger voor Bouwchat …,
+     lees NEXT_SESSION blok OPEN VOOR DE OPVOLGER." Eerst handoff bijwerken en pushen. Niet zelf testen of het werkt
+     (dat start echt een chat); NIET GEMETEN of het van een lokale chat naar de ingang aankomt — controleer daarna met
+     ListAgents of de nieuwe chat draait (geheugen night-handover-verify-new-chat).
+
 ✅ **CLIENTNAMEN RAIDGIDS — AF (Bouwchat 16-12 (4))**. Geen release. Verslag + tabel: `docs/forever/RAIDNAMES_2026-12-16.md`.
    - GEMETEN (DB2 SpellName per locale, Forever build 71427; positieve controle 18435 Flammenatem; scratch raidnames.py
      liep alle FDG_ONY/BAR/HY-regels van enUS naast de 5 packs + esMX): Onyxia al goed (spells, plaatsen AreaTable,

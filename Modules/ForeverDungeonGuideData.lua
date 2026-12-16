@@ -1530,17 +1530,19 @@ ns.FOREVER_DGUIDE = {
 	},
 	[2974] = { -- BMAW
 		bosses = {
+			-- 16 Dec 2026 (Rob via Sparring 16-12: "Voor de eerste 4 jaar je advies"): Impaan first, then Withermaw
+			-- (DGCHECK_R3_B: WT, Destructoid, Method put Impaan first).
+			{ npc = 247206, encounter = 3316, name = "Impaan the Imprisoner", recheck = true,
+				names = { deDE = "Impaan der Kerkermeister", frFR = "Diablaan l'Enfermeur", esES = "Diapaan el Diabólico", esMX = "Diablaan, el Carcelero diabólico", ptBR = "Diabraan, o Diabrisionador", ruRU = "Бесаан Бесноватый" },
+				does = { "FDG_BMAW_2_D1", "FDG_BMAW_2_D2" },
+				tip = "FDG_BMAW_2_T",
+				-- src: demon 2x WHT+CQ (WT: satyr); heuvelpad 2x WT+MOBU; imps 2x WT+MOBU (MMN, DBS 1243318 ook); onderbreken 2x MOBU+MMN; imps snel doden 2x MOBU+MMN (WT ook). 16 Dec: 3 imps, ~99% less damage while they live (DGCHECK_R3 A + B, Method)
+			},
 			{ npc = 247195, encounter = 3315, name = "Withermaw", recheck = true,
 				names = { deDE = "Welkschlund", frFR = "Flétrigueule", esES = "Faucemarchita", esMX = "Faucemarchita", ptBR = "Putrigórjeo", ruRU = "Сухозев" },
 				does = { "FDG_BMAW_1_D1", "FDG_BMAW_1_D2", "FDG_BMAW_1_D3" },
 				tip = "FDG_BMAW_1_T",
 				-- src: beer in grot 2x WT+MOBU (HBW/BLZ-video: 'rotting bear'); maden 2x WT+MOBU (MMN, DBS 1302780 ook); fear 2x WT+MOBU (MMN ook); tegen fear 2x WT+MOBU; maden oppakken/samen doden 2x WT+MMN. Weggelaten: ziektes (alleen WT), lava (CQ; HBW zegt 'larvae')
-			},
-			{ npc = 247206, encounter = 3316, name = "Impaan the Imprisoner", recheck = true,
-				names = { deDE = "Impaan der Kerkermeister", frFR = "Diablaan l'Enfermeur", esES = "Diapaan el Diabólico", esMX = "Diablaan, el Carcelero diabólico", ptBR = "Diabraan, o Diabrisionador", ruRU = "Бесаан Бесноватый" },
-				does = { "FDG_BMAW_2_D1", "FDG_BMAW_2_D2" },
-				tip = "FDG_BMAW_2_T",
-				-- src: demon 2x WHT+CQ (WT: satyr); heuvelpad 2x WT+MOBU; imps 2x WT+MOBU (MMN, DBS 1243318 ook); onderbreken 2x MOBU+MMN; imps snel doden 2x MOBU+MMN (WT ook)
 			},
 			{ npc = 247198, encounter = 3322, name = "Bonesnout the Unbroken", recheck = true,
 				names = { deDE = "Knochenschnauze der Ungebrochene", frFR = "Muflos l'Indompté", esES = "Morrohueso el Inquebrantable", esMX = "Hocicóseo, el Irrompible", ptBR = "Focinhosso, o Inquebrável", ruRU = "Костерыл Несломленный" },
@@ -1589,6 +1591,20 @@ ns.FOREVER_DGUIDE = {
 				does = { "FDG_BMAW_10_D1" },
 				tip = "FDG_BMAW_10_T",
 				-- src: rare 2x WT+MMN (WHT 'Rare Elite'); spin 2x WHT+FDJ; tip 1x WT. Plek: geen bron
+			},
+			-- 16 Dec 2026 (Rob via Sparring 16-12: "Voor de eerste 4 jaar je advies"): two rares that were missing
+			-- (DGCHECK_R3_B). npc + type + names per locale GEMETEN: Wowhead Forever tooltip 16 Dec ('Rare Elite').
+			{ npc = 247412, name = "Mopes", rare = true, one = true,
+				names = { deDE = "Miesepeter", frFR = "Broie-du-noir", esES = "Tristón", esMX = "Mustio", ptBR = "Mopes", ruRU = "Куксь" },
+				does = { "FDG_BMAW_11_D1" },
+				tip = "FDG_BMAW_11_T",
+				-- src: Demon, Rare Elite (WHT); only shadow bolts (DGCHECK_R3_B). Plek: geen bron
+			},
+			{ npc = 269151, name = "Sabella No-Eyes", rare = true, one = true,
+				names = { deDE = "Sabella Ohne-Augen", frFR = "Sabella Sans-Regard", esES = "Sabella Sin Ojos", esMX = "Sabella Sin Ojos", ptBR = "Sabella Sem-olho", ruRU = "Сабелла Безглазая" },
+				does = { "FDG_BMAW_12_D1" },
+				tip = "FDG_BMAW_12_T",
+				-- src: Beast, Rare Elite (WHT); melee only (DGCHECK_R3_B). Plek: geen bron
 			},
 		},
 		loot = {

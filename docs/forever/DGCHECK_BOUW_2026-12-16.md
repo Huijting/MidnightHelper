@@ -1,0 +1,58 @@
+# Dungeon-controleronde 16 dec 2026 — wat er gebouwd is (Bouwchat 16-12 (4))
+
+Opdracht: Sparring 16-12 (vaste ja controleronde; Rob: "dat geldt voor elke dungeon en raid"). Alleen de 9 nieuwe
+Forever-dungeons; de 26 klassieke NIET (Sparring legt dat Rob apart voor).
+Verslagen: `DGCHECK_R{1,2,3}_{A,B}_2026-12-16.md` (A = mh-research-a Sonnet, B = mh-research Opus; B wint).
+
+## Clientnamen (stap 1)
+GEMETEN (scratch dgnames.py: elke hoofdletter-frase in de enUS FDG_-dungeonregels die exact een SpellName- of
+ItemSparse-naam is, Forever build 71427, positieve controle 18435 Flammenatem): alleen "Rend" (BRS_15) en "Smokey"
+(STRAT_2_D3) bleven Engels, en dat zijn npc-namen (Rend Blackhand, Smokey LaRue), geen spells. Niets te repareren.
+Blinde vlek: namen die geen spell/item zijn (npc, quest, plaats) controleert dit script niet.
+
+## Gebouwde correcties (enUS; daarna nlNL/de/fr/es/esMX/pt/ru via mh-writer)
+| Sleutel | Bron (B) |
+|---|---|
+| FDG_THANES_4_T | Tremor Totem stopt zijn fear: WT, wowforeverguides, Dlonem |
+| FDG_LORD_2_D2 | Knockout 17307 = knockback + stun (DB2); bijna halve health: Method, Hearthproof |
+| FDG_LORD_2_T | rug tegen de muur: WT, Undying, onlyfarms; stuns: Wowhead/Method (zelfde schrijver) |
+| FDG_LORD_3_D2 | Leech Poison: Method, Overgear, Undying |
+| FDG_LORD_7_D1 | niet elke run: WT, Undying; "na alle bazen" niet hard |
+| FDG_EXCAV_2_T | baai links, reset bij eerste baas: Wowhead 1 dec + Outputlag + captain-carry + Mobalytics |
+| FDG_EXCAV_4_D2 | War Stomp 1300625 "nearby enemies … stuns" (DB2) + Method, Outputlag |
+| FDG_DAL_3_T | meelopen met de straal, nooit oversteken: wowfdb, wowhandbook, forg.gg |
+| FDG_ALCAZ_4_D1 | zwarte draak (niet rood): Wowhead-nieuws, wiki, gamingcy, Destructoid |
+| FDG_ALCAZ_4_D2 | fear op iedereen behalve tank, 4 s: Method, MMN, WH-gids, gamingcy (A en B eens) |
+| FDG_BMAW_2_D2 | 3 imps, bijna geen schade zolang ze leven: Method (B) + A |
+| FDG_BMAW_4_T | alleen het totem waar de elder op kanaliseert is te raken: Method (B) + A |
+| FDG_BMAW_6_D1 | furbolg: lightning bolts, kan de Behemoth vol healen (B, zacht) |
+| FDG_BMAW_7_T | weggetrokken speler loopt weg; interrupt volley + fear (B) |
+| FDG_BMAW_8_T / 9_T / 10_T | "nothing special is known" was verouderd (B, lage prio, 1 bron) |
+| FDG_SHAPER_1_D2 | geen staart; Mighty Blow slaat de tank weg (A en B eens) |
+| FDG_SHAPER_2_D1 | "not elite" weg: Tor'Rel/Izha'Rel Beast (Elite), GEMETEN gamedata 16 dec |
+| FDG_SHAPER_6_D2 | tank 4 s in brand, panic (B) |
+| FDG_SHAPER_8_D2 / 8_T | Howling Blast rondom doel, 8 yd (A en B); geen kristallen-tip |
+| FDG_SHAPER_10_T | "use stuns" in geen gids; afstand 10 yd van de tank (A en B) |
+| FDG_SHAPER_11_T | wegdraaien, uit blizzard/gifwolk, spreiden (B; "resistance gear" geen bron) |
+
+Niet gebouwd: FDG_LORD_6_D2 (B-voorstel zegt hetzelfde als de huidige tekst). B wees af: THANES_3_D2 schrappen
+(5 bronnen noemen de charge), BMAW_1_D3 (blijft), KROL_4_D3 (20 s en 50% allebei waar: Convert 1280259 Duration 20 s,
+DB2). LORD_5_D1 knockback blijft ONZEKER (Rob kan het zien).
+
+## Vertalingen (door ons: mh-writer)
+nlNL/deDE/ruRU (1 writer) en frFR/esES/esMX/ptBR (1 writer), 30 sleutels. Spellnamen GEMETEN (DB2 SpellName, build
+71427): Tremor Totem, Fear Ward, Leech Poison, Moonfire, Mighty Blow (de "Mächtiger Schlag" = 2 van 3 id's, AFGELEID),
+Polymorph. esMX: 4 eigen regels (BMAW_8_T Fuego lunar, EXCAV_2_T Resguardo de miedo, LORD_3_D2 Marchitacolmillos,
+SHAPER_1_D2 "va tras"). Witherfang per taal uit de `names` in ForeverDungeonGuideData (niet opnieuw gemeten).
+Open twijfels: "crocolisk cove" vertaald als gewoon woord (geen gemeten plaatsnaam); ru ONY_1_D4 schrijft Tremor
+Totem/Fear Ward zonder «», de nieuwe regels met.
+
+## Gebouwd na Robs ja (Sparring 16-12: "Voor de eerste 4 jaar je advies")
+DAL_8_T + muur tegen polymorph; KROL_2_T + "Near the end of the fight he gets stronger …" (eigen woorden); Blackmaw
+rares Mopes 247412 + Sabella No-Eyes 269151 (FDG_BMAW_11_*/12_*, namen per taal GEMETEN Wowhead Forever 16 dec);
+Impaan vóór Withermaw.
+
+## Wacht op Rob (nieuwe spelerteksten, NIET gebouwd)
+DAL_8_T aanvulling (achter een muur tegen de polymorph), KROL_2_T aanvulling (enrage bij lage health), BMAW rares
+Mopes (npc 247412) en Sabella No-Eyes (npc 269151) als eigen bazenkaart, Impaan vóór Withermaw in de lijst,
+optioneel THANES_3_D2 "and stuns him", EXCAV_4_T "The tank turns it away from the group."

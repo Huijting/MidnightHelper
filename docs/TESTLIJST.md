@@ -35,6 +35,19 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 16 dec (dungeongids: controleronde 9 nieuwe dungeons) — FOREVER (`/reload` is genoeg)
+
+Rob is 17-19 dec weg; testen na terugkomst. Bazengids (`/mh bosses`, of target een baas in de dungeon).
+- [ ] **Blackmaw Hold**: Impaan staat nu bovenaan, vóór Withermaw. Onderaan twee nieuwe rares: **Mopes** ("A rare imp:
+  not always there." / "It only casts shadow bolts: interrupt them.") en **Sabella No-Eyes** ("It only fights in melee.").
+  Target je Mopes of Sabella in de dungeon, dan hoort het kaartje te verschijnen.
+- [ ] Blackmaw, Impaan: "Calls three imps; while they live he takes almost no damage."
+- [ ] **Alcaz Prison**, laatste baas: "… turns into a black dragon" (was red) en "fears everyone except the tank for 4 seconds".
+- [ ] **The Shaper's Terrace**, eerste baas: "Its Mighty Blow knocks the tank back …" (was: staart).
+- [ ] **City of Dalaran**, laatste baas, tip eindigt nu met "… hide behind a wall so the polymorph misses you."
+- [ ] **Krol'dok Stronghold**, Zarmok, tip eindigt nu met "Near the end of the fight he gets stronger …".
+- [ ] **Ruins of Lordaeron**, The Baron: "Knocks the tank back and stuns him; this takes almost half his health …".
+
 ## 16 dec (raidgids: spellnamen in je eigen taal) — FOREVER (`/reload` is genoeg)
 
 Alleen te zien met de spel-taal op Deutsch, Français, Español, Português of Русский (Rob speelt Engels: dit hoeft
