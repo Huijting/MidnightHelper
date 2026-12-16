@@ -25,7 +25,9 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    - Sparring akkoord (16-12): Legacy-knop laten staan (Rob testte hem, 5 vinkjes), geen beta.
    - Na Robs go, vóór de tag (RELEASE_CHECKLIST): Rob `/reload` in Forever → `run build_gather_seed` (proefrun) →
      `--write`; Rob `/mh selftest`; dan `git tag v5.20.0` + push tag; daarna SITE_SEIN naar "getagd"/"staat op CurseForge".
-   - Dungeon-rondes staan STIL tot na de release (R7 B, R8-R12 open; zie blok hieronder).
+   - Sparring 16-12 (Rob: *"ga nog maar even door …"*): rondes gaan door naast de klare release. Komt Robs go midden in
+     een ronde: stap afmaken of terugzetten (werkmap schoon, lint 0 HARD), dan HEAD taggen; B-bevestigde teksten mogen mee.
+     R7 B loopt (Bouwchat 16-12 (5)); daarna R8-R12.
 
 📥 **OPEN VOOR DE OPVOLGER (Bouwchat 16-12 (4)) — DUNGEON-CONTROLERONDE, ALLE 35**
    Sparring 16-12 (Rob is 17-19 dec weg; letterlijk: *"We zijn donderdag, vrijdag en zaterdag de hele dag weg … dus er
