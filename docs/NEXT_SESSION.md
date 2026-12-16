@@ -33,7 +33,9 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      Dazed) · ✅ R4 B KLAAR + GEBOUWD (Bouwchat 16-12 (5)): DM_3_D2 Pierce Armor (zonder naam), DM_4_D1 (threat-zin
      weg, vertraging erbij), WC_3_D1 Dazed (naam per taal GEMETEN, spell 1604), WC_8_D2 stun erbij; 7 talen zelf ·
      R5 SFK 255-317, STOCKS 318-362, BFD 363-419 (A KLAAR:
-     DGCHECK_R5_A, 6 FOUT o.a. SFK_6_D2 voidwalkers pas na zijn dood; R5 B loopt) · R6 GNOMER 510-554,
+     DGCHECK_R5_A) · ✅ R5 B KLAAR + GEBOUWD (Bouwchat 16-12 (5)): SFK_3_T curse weghalen, SFK_6_D1 poison 2 min
+     (DB2 7125 DispelType Poison), SFK_6_D2 vier voidwalkers bij zijn dood (2 gidsen: al op de helft), BFD_5_D2 Frost
+     Nova, BFD_7_D2 "you can interrupt" weg (bronnen botsen); 7 talen zelf · ⏳ R6 GNOMER 510-554,
      RFK 555-611, RFD 759-803 · R7 SM 612-695 (4 vleugels) · R8 ULDA 855-911, ZF 912-992, MARA 993-1056 ·
      R9 ST 1096-1158, BRD 1159-1293 · R10 DIRE 1294-1416 · R11 BRS 1417-1530 · R12 SCHOLO 1675-1767, STRAT 1768-1893.
    - **Rob via Sparring 16-12, letterlijk: *"Voor de eerste 4 jaar je advies"*** → GEBOUWD (Bouwchat 16-12 (4)):
@@ -52,7 +54,11 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      6. (R4 B) WC Pythas, FDG_WC_4_T nu "Ranged: stay away from him." → voorstel "A Druid of the Fang and a Deviate
         Shambler stand with him: crowd-control the druid and kill the Shambler first. Ranged: stay away from him."
         (Wowhead WC 27 okt, Method 17 nov). Advies JA: nu staat nergens dat hij helpers heeft.
-     (Nieuwe punten uit R5-R12 hieronder aanvullen, genummerd vanaf 7.)
+     7. (R5 B) SFK Arugal, nieuwe regel FDG_SFK_8_D4 "Stuns people close to him for a few seconds." (Thundershock
+        7803 in DB2; wowforeverinfo 20 okt, Wowhead-gids 11 okt). Vraagt ook een regel in de datafile. Advies JA.
+     8. (R5 B, optioneel) SFK Deathsworn Captain, nieuwe regel FDG_SFK_9_D3 "Cleaves hard: turn him away from the
+        group." (Wowhead 11 okt, Warcraft Tavern, wowforeverguides; Icy Veins zegt niets). Advies: mag, lage prio.
+     (Nieuwe punten uit R6-R12 hieronder aanvullen, genummerd vanaf 9.)
    - **Opvolger starten als je vol zit en Sparring er niet is** (Sparring 16-12, voor 17-19 dec): stuur de ingang
      "Master-PC MH 16-12" (session_01AezjgkJij8ZZpArayfGzFx) een verzoek met `mcp__claude-code-remote__send_message`
      (of `SendMessage` naar "Master-PC MH 16-12" als die in ListAgents staat): "Start een opvolger voor Bouwchat …,

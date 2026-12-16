@@ -75,6 +75,9 @@ Impaan vóór Withermaw.
   ru Удар по дуге.
 - R4 (DGCHECK_R4_B): DM_3_D2, DM_4_D1, WC_3_D1 (Dazed 1604: de Benommen, fr Hébétement, es/esMX Atontado, pt
   Estonteado, ru Замедление), WC_8_D2. 7 talen zelf. Niet gebouwd: WC_4_T Pythas (nieuwe spelerstekst → handoff 6).
+- R5 (DGCHECK_R5_B): SFK_3_T, SFK_6_D1, SFK_6_D2, BFD_5_D2, BFD_7_D2. 7 talen zelf, geen spellnamen in de tekst. B wees
+  af (blijven): SFK_1_D1, SFK_5_D2, SFK_8_D3, BFD_5_D1. Niet gebouwd: SFK_8_D4 Arugal Thundershock, SFK_9_D3 Captain
+  cleave (nieuwe spelerteksten → handoff 7, 8).
 
 ## Wacht op Rob (nieuwe spelerteksten, NIET gebouwd)
 DAL_8_T aanvulling (achter een muur tegen de polymorph), KROL_2_T aanvulling (enrage bij lage health), BMAW rares

@@ -53,6 +53,9 @@ Rob is 17-19 dec weg; testen na terugkomst. Bazengids (`/mh bosses`, of target e
 - [ ] **Deadmines**: Miner Johnson "Lowers the tank's armor for a while …" (was "Just a tougher Defias Miner."); Gilnid
   "… and slows the tank's attacks and movement." **Wailing Caverns**: Kresh "… his hits can leave you Dazed."; Mutanus
   "Hits and stuns everyone around him …".
+- [ ] **Shadowfang Keep**: Fenrus "His spit is a poison … for 2 minutes; cure it." en "Four voidwalkers come when he
+  dies …"; Silverlaine-tip "… remove the curse if you can …". **Blackfathom Deeps**: Aquanis "… freezes people near him
+  in place."; Kelris "Hits one player hard with a shadow blast." (zonder "you can interrupt").
 
 ## 16 dec (raidgids: spellnamen in je eigen taal) — FOREVER (`/reload` is genoeg)
 
