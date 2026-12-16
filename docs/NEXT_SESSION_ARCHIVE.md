@@ -52,7 +52,677 @@ Split again on this run: 442 lines moved here from the live file (it had 1580).
 
 Split again on this run: 398 lines moved here from the live file (it had 1553).
 
+Split again on this run: 668 lines moved here from the live file (it had 1570).
+
 ---
+
+## ▶▶▶ 12 dec (Bouwchat 12-12) — de stand
+
+🚀 **RELEASE 5.19.0 (Bouwchat 12-12 (9), 12 dec laat)** — Rob via Sparring, letterlijk: *"Ik heb een reload gedaan. Ik
+   krijg geen rode foutmelding, en Wit met helpen gaat normaal open, dus hier komt hij aan, letterlijk go."* Minor-bump
+   (veel nieuwe functies). Gather-seed 134 plekken / 6 kaarten. Tag v5.19.0 (823dd8c), run 49021923683 groen. ✅ STAAT
+   OP CURSEFORGE (GEMETEN, CF-API 12 dec): 10254992 (12.0.7-12.1.7) en 10255061 -forever (1.60.1), beide status 4.
+   SITE_SEIN bijgewerkt, site-chat geseind. Druid/Priest zitten er NIET in.
+
+⏭️⏭️ **VOOR MORGEN (13 dec) — EERST** (Sparring 12-12: *"De Druid en de Priest gaan naar morgen; Rob is moe."*):
+   1. **Druid** (klus 6, aanpak "VOOR DE OPVOLGER (Bouwchat 12-12 (7))" hieronder). Stuk 1 en 2 zijn AL gecontroleerd
+      (ronde A+B, mh-research, gestart 12 dec avond vóór het stopbericht): rapporten `docs/forever/DRUID_CONTROLERONDE_
+      {A,B}{1,2}_2026-12-12.md` (kijk of alle 4 er zijn; brief `druid_brief.md` stond in de scratchpad van (9), inhoud =
+      de Shaman-aanpak + "rapport uiterlijk na 45 beurten"). Nog te doen: stuk 3 (FWADV_DRU_*, FRACE_*_DRU, ForeverMain
+      Stats r.90/187/215, ForeverDirection r.271, ForeverTalentNext r.223, ForeverWeapons "Which weapon?" r.~290-310),
+      derde check, bouwen in alle talen, releasepoort. 2. **Priest** (Power Infusion pas NA de tuning van 16 dec).
+   3. Aspect-knop 1c: Robs "changed by"-regel uit `/mh buffs` afwachten (zie 1c hieronder).
+   4. ✅ AF (Bouwchat 13-12): FPULL_SW "above your target", NEWC_PULL_BODY "above the monster you target",
+      FPULL_SW_DESC "on top of its nameplate (no nameplate showing: above your target frame)" — GEMETEN in ForeverPull.lua
+      r.289-309. en/nl zelf; de/fr/es/esMX/pt/ru door mh-writer (van ons), nameplate-woord uit FPULL_R_NOPLATES van elk
+      pack overgenomen (AFGELEID, niet in de client gemeten); it valt terug op Engels. TESTLIJST "13 dec (pull-lampje tekst)".
+      Oud: **Pull-lampje: tekst kloppend maken** (Sparring 12-12, na Robs test: *"het werkt"*, kaartje gezien). NEWC_PULL_BODY
+      en FPULL_SW_DESC zeggen "next to your target frame", maar het lampje staat bovenop de nameplate van je target en
+      alleen zonder nameplate bij het target frame (ForeverPull.lua kop + b4bd4ca). Voorstel: "a small light above your
+      target (on its nameplate)". Alle talen (NEWC_PULL_BODY/FPULL_SW_DESC: enUS, nlNL, ForeverClassQuests_* incl. esMX).
+      Ook FPULL_SW "Pull light next to your target" nalezen.
+   5. ✅ AF (Bouwchat 13-12, optie A = keuze van Sparring 13-12 namens Rob, Rob: *"Bij punt 7: geen idee wat ik precies
+      moet kiezen."*; mag terug): FAQ_A16 = "Type /mh pickup off. /mh pickup on brings it back." (en/nl + de/fr/es/pt/it
+      in Translations2026 + ruRU.lua, van ons). FAQ_A16_F bestond al met de instelling, ongewijzigd. `/mh pickup on|off`
+      in Midnight GEMETEN in PickupUpgrade.lua r.653-663. TESTLIJST "13 dec (FAQ_A16)". Site chat geseind.
+      Oud: **FAQ_A16 klopt niet in Midnight** (Site chat 12-12, GEMETEN; door (9) nagemeten): de tekst noemt de instelling
+      "Notice when an upgrade lands in your bags", maar die bestaat alleen in Forever (SettingsDefs.lua r.197 `if
+      ns.IS_FOREVER`, ForeverOverview r.1633). Midnight heeft alleen `/mh pickup on|off`. Kies: A16 → "Type /mh pickup
+      off; /mh pickup on brings it back." (+ een _F-versie met de instelling Window/Notice/Off), óf de instelling ook in
+      Midnight bouwen. Alle talen. De site toont nu al de gemeten versie.
+
+🧱 **BOUWCHAT 12-12 (9): PULL-LAMPJE STANDAARD UIT** (Rob via Sparring, letterlijk: *"Kan je dat standaard uitzetten als
+   mensen dat krijgen, en dat we gewoon een melding gaan maken van: 'Hey, dit is nieuw. Wil je het aan of wil je het uit
+   hebben?' Dan gaan we van de week wel even kijken hoe we dat het beste kunnen doen"*). ForeverPull.lua: aan =
+   `ns.db.foreverPull == true` (vroeger werd "aan" als nil opgeslagen, dus niemand is van de standaard te onderscheiden;
+   het lampje was nog niet uitgebracht → iedereen, ook Rob, staat nu op uit). New choices-kaart "pulllight" (FPULL_SW +
+   NEWC_PULL_BODY, On/Off); schakelaar blijft in Quiet helpers. NEWC_PULL_BODY: en/nl + de/fr/es/pt/ru eigen vertaling
+   (ForeverClassQuests_*), it valt terug op Engels. ⏭️ "Van de week": samen kijken hoe de vraag-melding het best kan.
+   TESTLIJST "12 dec (laat: pull-lampje standaard uit)". Druid-rapporten A1/B1/A2/B2 staan er (A1 0F/2T, B1 0F/6T,
+   A2 1F/5T, B2 0F/5T; A2-FOUT Swipe "all enemies" ↔ B2 noemt het niet → derde check).
+
+🧱 **BOUWCHAT 12-12 (9): RUST IN DUNGEONS** (Sparring 12-12, spoedklus; Rob: *"Ja"*; Samtat #general: *"when i get lvl
+   in dungeon, addons shouldn't interrupt tanking with popups"*). Geen release (Rob geeft eventueel vanavond go).
+   GEMETEN (Sparring): PickupUpgrade Announce wachtte alleen op InCombatLockdown. Nu via ns.WhenCalm (Calm.lua):
+   PickupUpgrade (venster + korte melding wachten, chatregel meteen; key "pickup-upgrade"), NewChoices TryAutoShow
+   (WhenCalm "new-choices" i.p.v. 10 min pollen), Changelog-boot (WhenCalm "changelog"), Openables (knop + geluid,
+   key "openables"). Dekkingscontrole (gelezen, bewust NIET veranderd): ZoneLevelGate (balk ín het hoofdvenster),
+   PlayCardWindow/ForeverHowToPlay/KeyBlock (alleen op klik), ForeverMacros (alleen chat), ForeverPull (hoort in het
+   gevecht), ForeverReadyBoard (opt-in, bij een ready check), Delve/Dungeon/Raid-coaches + BriefNotice in Labyrinth/
+   RunScorecard/DelveChest (Midnight, horen bij de run), MissingBuff-icoon (buff-herinnering vóór de pull), DialogPopup
+   (alleen positie-hulp). `/mh calm` print "popups and windows: …" + per wachtend ding key, reden, seconden. Lijst ook
+   in de kop van Calm.lua. TESTLIJST "12 dec (avond: rust in dungeons, Samtat)". Niet in het spel getest.
+
+🧱 **BOUWCHAT 12-12 (9): WAPENVAARDIGHEDEN GEBOUWD** (punt 1 hieronder). Geen release. Niet in het spel getest.
+   `ns.ForeverWeaponsAdvice` (ForeverWeapons.lua) beslist voor DoNow én startpagina: richting met `fit` en ≥1 past →
+   to-do "You can learn N weapon skills that fit X (player guides)." + grijze regel "N others … do not need them" (apart
+   veld `nowSub`/item `sub`, NIET in de now-tekst: ForeverWelcomeBack zet de eerste now-regel in een zin); niets past of
+   richting zonder `fit` (casters, Druid) → geen to-do, alleen info bij de trainer op de startpagina; geen richting → tip.
+   Prijs (Sparring na a26564a: *"We noemen geen getal dat we niet gemeten hebben, ook niet met 'about'"*): geen vaste prijs
+   meer (DEFAULT_COST weg); `MeasuredCost(naam)` zoekt "c<koper>" in `foreverWeaponSeen`; zonder meting de NOCOST-zinnen
+   ("it costs some money"), met meting "It costs about %s". FWIW_WEAPONSKILL_B zonder 10s/1g. RecordTrainer slaat
+   nu per rij `c<koper> L<level>` op (GetTrainerServiceCost/LevelReq, pcall); `/mh weapons check` print de rijen + de
+   beslissing. FDONOW_WEAP_FIT_FMT weg. Talen: en/nl zelf; de/fr/es/pt/ru door mh-writer (van ons); it valt terug op
+   Engels (had ook de oude zinnen niet); esMX heeft deze keys niet. ⏭️ Zodra Rob een wapenmeester opende: SV
+   `foreverWeaponSeen` lezen, prijs gemeten → "about" mag weg / DEFAULT_COST bijstellen. TESTLIJST "12 dec
+   (wapenvaardigheden, alle classes)".
+
+⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 12-12 (9) of later)** — volgorde (Sparring 12-12):
+   1. ✅ AF (Bouwchat 12-12 (9), zie hierboven) — **WAPENVAARDIGHEDEN-klus** (EERST, vóór de Druid). Rob, letterlijk: *"wat betreft wapenvaardigheden: zoek het
+      inderdaad maar uit en dan laten bouwen voor alle classes. Het is natuurlijk onzin dat we dat op deze manier doen."*
+      Nu: ForeverDoNow.lua ~r.614-626 en HomeDashboard.lua ~r.288 zeggen "Je kunt nu 6 nieuwe wapenvaardigheden leren
+      (passend bij Beast Mastery, volgens spelersgidsen: 1)". Moet worden (alle classes): kop alleen wat bij de richting
+      past ("Je kunt 1 wapen leren dat bij Beast Mastery past"); kleine regel eronder "N andere kun je ook leren, maar dat
+      hoeft niet"; zonder richting een redelijke tekst (zeg welke); past er niets → geen Doe dit nu-regel, alleen info op
+      de trainer-pagina. Kosten in de tekst als ze GEMETEN zijn. Alle talen, TESTLIJST, IDEEEN. Geen release.
+      Onderzoek: ronde A `docs/forever/WAPENVAARDIGHEID_KOSTEN_A_2026-12-12.md` (10 zilver per vaardigheid, Polearms 1
+      goud, start skill 1, cap 5×level — alles AFGELEID uit gidsen, DB2 heeft geen prijzen). Ronde B (mh-research) KLAAR:
+      `WAPENVAARDIGHEID_KOSTEN_B_2026-12-12.md`. Kern: prijs 10 zilver / Polearms 1 goud = alleen gidsen + 1 speler, NIET
+      in het spel gemeten (rep-korting waarschijnlijk); leren vanaf level 1, Polearms 20 (DB2 SkillRaceClassInfo GEMETEN);
+      start op skill 1 AFGELEID. Waar de regel ontstaat: ForeverWeapons.lua Learnable r.212-230, ForeverDoNow.lua r.617-638
+      + ForeverDirectionWeaponFit (ForeverDirection.lua r.331-339), HomeDashboard.lua r.283-290, enUS r.9272-9274.
+      Advies B: RecordTrainer (ForeverWeapons.lua r.987-1013) ook GetTrainerServiceCost laten opslaan + tonen in
+      `/mh weapons check`, dan meet Rob de prijs bij een wapenmeester. ForeverWeapons.lua r.287-288 noemt de prijs ten
+      onrechte "DB2 GEMETEN". Zonder meting uit het spel: prijs NIET als feit in de tekst.
+   1b. ✅ AF (Bouwchat 12-12 (9)): PickChoice geeft "lastfight" als de def een neverPick heeft → tooltip
+      MBUFF_TIP_PICK_LASTFIGHT_FMT "the last fighting aspect you cast", `/mh buffs` "[last fighting aspect you cast]".
+      **Klein (Sparring 12-12, Rob testte de aspect-knop: werkt; na Cheetah biedt hij Hawk, na Monkey Monkey):** de
+      tooltip zegt "Why Aspect of the Hawk: it is the one you cast last" terwijl Rob als laatste Cheetah castte (MH sloeg
+      Cheetah over, `neverPick` in ForeverBuffs hunterAspect). Fix: is er een neverPick-aspect later gecast, zeg dan "the
+      last fighting aspect you cast" (of zeg dat altijd); zelfde voor `/mh buffs` "[cast last]". Alle talen, TESTLIJST.
+   1c. 🔶 DIAGNOSE GEBOUWD, oorzaak NIET gevonden (Bouwchat 12-12 (9)): castEv schrijft bij elke wijziging van een
+      keuze naar `ns.db.foreverBuffLastSrc[key]` (laatste 5: naam, id, tijd, "IN A FIGHT", vorige); `/mh buffs` print
+      "remembered: …; changed by: …". Gelezen (GEMETEN in code): IDS Hawk 13165…25296, Monkey alleen 13163; MH-macro's die
+      Monkey casten: HunterAspectTpl alleen met Ctrl, **Deterrence-macro (ForeverMacros r.730) cast `!{13163}` na
+      Deterrence** (Survival-talent, level 20) — als Rob die in een gevecht drukte, wordt Monkey de keuze (AFGELEID, niet
+      bevestigd). SV nu: hunterAspect = Hawk (.bak: Monkey). foreverBuffLast is account-breed (alle hunters delen het).
+      Volgende stap: Robs "changed by"-regel lezen, dan pas repareren. TESTLIJST "12 dec (aspect-knop, Hunter)".
+      **FOUT aspect-knop (Sparring 12-12).** Rob, letterlijk: *"Als ik Aspect of the Monkey heb gehad, dan krijg ik
+      inderdaad eerst de andere, Aspect of the Hawk. Die ging goed. Ondertussen werd ik aangevallen en dan verdwijnt, zoals
+      afgesproken, de knop. Maar toen ik uit aangevallen was, dus toen ik niet meer in het gevecht was, toen kwam Aspect of
+      the Monkey."* Zelf Monkey aangezet? *"Nee, niets aangezet"*. Rob wil: *"Laatste vecht-aspect"*.
+      Wat (8) zag (GEMETEN in de code, niet in het spel): `Last()[key]` verandert ALLEEN in castEv (ForeverBuffs.lua
+      r.822-842) bij UNIT_SPELLCAST_SUCCEEDED "player" met een spellID uit CHOICE_OF (r.800-820, gevuld uit IDS[name]);
+      er is geen reset bij PLAYER_REGEN in dat stuk. Vermoedens (AFGELEID, nameten): (a) een id in IDS["Aspect of the
+      Monkey"] (of een effect-spell) vuurt ook bij iets anders in een gevecht, bv. een proc of een spell die Monkey zelf
+      opnieuw zet; (b) "Hawk" werd niet als SUCCEEDED gezien (andere rank/id dan in IDS), dus Last bleef Monkey en het
+      aanbieden van Hawk vóór het gevecht kwam via een andere weg (neverPick/huidige aura?) — lees PickChoice r.205-220 en
+      de knop (MissingBuff.lua) samen; (c) de knop leest na het gevecht iets anders dan Last (aura-scan). Bouw ook: sla bij
+      elke wijziging id + naam + tijd op (bv. Last()[key.."_src"]) en laat `/mh buffs` tonen "[cast last: <naam> (id
+      <id>) om <tijd>]". Commit en push.
+   2. **Druid** (zelfde aanpak als Shaman hieronder). Hall of Thanes-zin is al goed. 3. **Priest** (Power Infusion pas
+      NA de tuning van 16 dec, eerst DB2 meten).
+
+🧱 **BOUWCHAT 12-12 (8): SHAMAN KLAAR** (Sparring: klus 6). Geen release.
+   ✅ Controleronde 3×A+B (`SHAMAN_CONTROLERONDE_*`: A1 0F/8T, B1 2F/6T, A2 0F/2T, B2 0F/5T, A3 0F/2T, B3 0F/2T); derde
+   check `SHAMAN_DERDE_CHECK_2026-12-12.md` + `SHAMAN_DERDE_CHECK_DEEL2_2026-12-12.md`; releasepoort
+   `RELEASEPOORT_SHAMAN_ZINNEN_2026-12-12.md` + `RELEASEPOORT_SHAMAN_{A,B}{1,2}_2026-12-12.md`: **0 FOUT in alle 4**.
+   Gebouwd (lijst in het ZINNEN-bestand): Earth Shock uit de "50:"-regels (rangen 48/60), "stronger ranks of your spells,
+   for example"; Stoneskin "you and your group near the totem … Physical damage"; Resto "from friends … (Purge only takes
+   magic off an enemy)"; Ghost Wolf-fout (instant met Improved Ghost Wolf); macroteksten Riptide "while it lasts", Fire
+   Nova "then press again without Shift", Earthbind/Shockswing "(all shocks share one 6-second cooldown)". Alle talen
+   (de/fr/es/esMX/pt/ru door mh-writer, van ons; it heeft deze keys niet).
+   Code: Enhancement-stats `main = { "STRENGTH" }` + `later` Mental Dexterity (8 bronnen, derde check deel 2);
+   **`ns.ForeverLaterKnown`** (ForeverMainStats.lua) zoekt het `later`-talent op naam én `talentId` (ook niet-Engelse
+   clients; zonder spellboek-eis); DoNow StatSentence leest nu `later` (sluit het Ret-open-punt hieronder: "Strength,
+   then Intellect" na 35); `/mh donow check` print de later-beslissing. TalentNext: Stormstrike-commentaar SETTLED.
+   Bevestigd KLOPT (niet veranderd): Windfury "Since 12 Nov", Calls-mana, swing-timer, Flametongue vs Windfury Totem,
+   slijpsteen + imbue, geen Dual Wield, Stormstrike 25, Searing Totem uit een quest.
+   ⏭️ Open: Elemental heeft geen talentvolgorde (B3 T2; keuze voor Rob); Ghost Wolf: wat het spel precies doet bij een
+   cast (TESTLIJST); Reverberation kort de shock-cooldown iets (B1, niet gemeten); B2 T2/T4 macro-randgevallen.
+   TESTLIJST "12 dec (Shaman-controleronde)".
+
+🧱 **BOUWCHAT 12-12 (8)** — tussendoor (Sparring, Rob speelde): **Nu-pagina ververst vanzelf**. Rob: *"ik heb de tas
+   gewisseld maar dt blijft in het scherm staan"*. Oorzaak GEMETEN: de Nu-pagina (ForeverOverview) tekende alleen bij
+   openen/klik; het losse Doe dit nu-venster wel live. Nu: ForeverDoNow Update → `ns.ForeverOverviewNowChanged(sig)`
+   (`ns.ForeverDoNowSig`), tekent opnieuw bij andere regels, niet in een gevecht; diagnose `/mh donow why` regel "Now
+   page (overview)". Extra events (pcall) PLAYERBAGS_CHANGED, BAG_CONTAINER_UPDATE, PLAYER_EQUIPMENT_CHANGED,
+   LEARNED_SPELL_IN_TAB. TESTLIJST "12 dec (avond: Nu-pagina ververst vanzelf)". Niet in het spel getest.
+   Shaman-controleronde loopt (rapporten `docs/forever/SHAMAN_*`); de Shaman-tekstwijzigingen zitten NIET in deze commit.
+
+⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 12-12 (8) of later) — KLUS 6 GAAT DOOR.** Klaar: Hunter, Rogue, Warrior, Mage,
+   **Warlock, Paladin**. Volgende: **Shaman, Druid, Priest** (Priest: Power Infusion pas aanpassen NA de tuning van 16 dec
+   (EU), eerst in DB2 meten). Twee classes per bouwchat; zelfde aanpak als hieronder (VOOR DE OPVOLGER 12-12 (7)). Druid:
+   de Hall of Thanes-zin is al goed (deze chat). ⚠️ Lessen: (a) Sonnet-helpers (mh-research-a) voor de releasepoort lopen
+   tegen 60 beurten → in de brief "rapport uiterlijk na 40 beurten" (werkte). (b) probe_job.txt botste weer; ≤4 tegelijk.
+   (c) Deze chat wisselde laat (~340k): wissel na elke class als de context boven ~200k zit.
+   Open punten (niet gebouwd): Demonology heeft geen talentvolgorde in ForeverTalentNext.lua (spelers zien "no talent
+   order yet"); FRACE_GNO_2 (algemene Gnome-zin) misschien te stellig over DoTs; Demon Sac-macro zegt "(from level 40)"
+   ook boven 40 zonder Demonic Pact (betere reden-tekst nodig); ✅ AF (Bouwchat 12-12 (8)): "Doe dit nu"-statszin leest nu `later`; polearm in de Ret-wapenlijst zonder levelgrens (20);
+   Blessing of Freedom (HowToPlay r.~158) zegt niet dat hij je andere blessing vervangt; Seal of Fury duurt 30 s maar de
+   tank-zin zet hem "before the dungeon" (B1 releasepoort, bijvangst, niet nagelezen). Releasepoort-B2 Paladin (TWIJFEL,
+   één helper, niet gebouwd): Light's Vigil geeft alleen je VOLGENDE Holy Shock geen cooldown; Divine Intervention-why
+   noemt Symbol of Divinity en "de vriend kan 3 min niets doen" niet. Hammer of the Righteous: hoe je hem leert is
+   ONBESLIST (TESTLIJST). esMX: Cleanse heet in esMX-HowToPlay "Limpiar", in de esES-macroteksten "Purgación" (oud).
+
+🧱 **BOUWCHAT 12-12 (7): Conjure, WARLOCK en PALADIN KLAAR** (zie hieronder). Geen release.
+   ✅ **Warlock**: controleronde 3×A+B (`WARLOCK_CONTROLERONDE_*`: A1 2F/3T, B1 1F/4T, A2 1F/4T, B2 2F/3T, A3 0F/3T, B3
+   0F/3T); derde check `WARLOCK_DERDE_CHECK_2026-12-12.md`; releasepoort `RELEASEPOORT_WARLOCK_ZINNEN_2026-12-12.md` +
+   `RELEASEPOORT_WARLOCK_{A,B}{1,2}_2026-12-12.md`: **0 FOUT in alle 4, poort dicht**. Gebouwd (de lijst staat in het
+   ZINNEN-bestand): Inferno (class quest Felwood, buiten, 5 min, Subjugate Demon kost een shard), Curse of Tongues 26,
+   Recklessness-zin (negeert Fear), Amplify Curse 50/20%/30 s, Fel Domination 6 s/mana/5 min, Demon Sac-macro alleen met
+   Demonic Pact + zelfde toetsen als Summon (code `WarlockDemonSacTpl`), Fear/Demon Button/Summon-teksten, shard-zin (niet
+   van grijze), Amplify-why, Wizard Oil 30/40 (Blizzard 7 okt: stapelt), Gnome-Eureka (Immolate eerste klap wel).
+   ✅ **Paladin**: controleronde 3×A+B (`PALADIN_CONTROLERONDE_*`: A1 0F/2T, B1 0F/2T, A2 0F/6T, B2 1F/6T, A3 0F/2T, B3
+   0F/2T); derde check `PALADIN_DERDE_CHECK_2026-12-12.md`; releasepoort `RELEASEPOORT_PALADIN_ZINNEN_2026-12-12.md` +
+   `RELEASEPOORT_PALADIN_{A,B}{1,2}_2026-12-12.md`. Gebouwd: Purify/Cleanse, blessings 60 min alleen de lange, Undead
+   Holy Light, Hall of Thanes (ook Druid), why-teksten X (Forbearance), Ctrl-R (Divine Intervention: JIJ sterft), 4
+   (Exorcism), macroteksten Light's Vigil/BoP/Divine Shield/Judgement/Holy Light/Righteous, taunt-zin "with Seal of Fury
+   on", libram-zin zonder level 20. Code: Light's Vigil Shift → Holy Shock op jezelf zonder doel; Righteous-macro zonder
+   Shift (zelfde cooldown 2404). **Ret-stats** (Rob via Sparring, letterlijk: *"Wissel op 35 (Aanbevolen)"*): klasse-rij
+   én BY_TREE.PALADIN[3] = Strength eerst, vanaf Champion of the Light Strength = Intellect (`later.main.equal`).
+   Alle talen (de/fr/es/esMX/pt/ru door mh-writer, van ons). TESTLIJST "12 dec (Warlock- en Paladin-controleronde)".
+   ✅ **Conjure Water/Food** (HowToPlay Mage r.182, alle 8 talen; de/fr/es/esMX/pt/ru door mh-writer, van ons): "grows by
+   about 2 each level, up to 20. (The level-60 ranks make 10: Conjure Food comes from a book, Conjure Water from a class
+   quest.)" GEMETEN DB2 1.60.1.71346 (SpellEffect Effect 24 BasePointsF/RealPointsPerLevel + SpellLevels Base/Max): alle
+   trainer-rangen 2 + 2/level over 9 levels = 20 (5504, 587, 597, 990, 6127, 10138, 10139, 10144); Sweet Roll 10145 2 +
+   2,25/level (52→60 = 20); 10140 water en 28612 food basis 10 op level 60. 10140 niet in ForeverTrainerData (GEMETEN), wél
+   class quest 7463 (ForeverClassQuests r.1526/1745, eerdere meting). 442543 = -100% kosten + -300 s cooldown op spell-groepen
+   (aura 108/107), raakt het aantal niet (AFGELEID uit de effecten). Welke spells die groepen precies zijn: niet nagemeten.
+
+🧱 **BOUWCHAT 12-12 (6): klus 6 — WARRIOR KLAAR, Mage bijna** (Sparring: Warrior meteen committen). Geen release.
+   ✅ **Warrior**: controleronde 3 stukken × A+B (mh-research), rapporten `docs/forever/WARRIOR_CONTROLERONDE_{A,B}{1,2,3}_
+   2026-12-12.md` (A1 1F/3T, B1 0F/5T, A2 0F/7T, B2 0F/5T, A3 0F/1T, B3 1F/1T); derde check `WARRIOR_DERDE_CHECK_2026-12-12.md`;
+   releasepoort `RELEASEPOORT_WARRIOR_ZINNEN_2026-12-12.md` + `RELEASEPOORT_WARRIOR_{A,B}{1,2}_2026-12-12.md`: **0 FOUT in
+   alle 4, poort dicht**. Gebouwd (en+nl zelf; de/fr/es/esMX/pt/ru door mh-writer, van ons; it heeft deze keys niet):
+   - Tank-blok: WC 15 / DM 17 (stonden 16/17 omgedraaid; GEMETEN ForeverDungeons + GroupFinderActivity), Hall of Thanes "in
+     an Alliance city, open to both" (LFGDungeons Faction -1), Defensive Stance "+80% threat" (tooltip 71 zelf GEMETEN).
+   - Bloodrage "20% of your base health …" (A+B); Spearing Strike "Battle Stance only … mounted enemies … knocks riders off"
+     (tooltip 1310222 zelf GEMETEN); FWADV_WAR_7 `<S:12281>` → `<S:1290261>` (A3+B3; 12281 hangt aan geen node) in alle talen.
+   - Macroteksten: Taunt/Revenge "(from level 16)", Shield Bash "Pummel … (from level 38)" (trainer GEMETEN), Mortal Strike
+     Hamstring "(Battle or Berserker Stance)", Death Wish "Bloodrage (costs some health)", Berserker Rage "hits you take",
+     Retaliation "up to 30 times" (ProcCharges 30), Disarm "only … an enemy that holds a weapon (most beasts do not)",
+     Charge "+ (with Vanguard, Charge also works in Defensive Stance)".
+   - Code: `WarriorChargeTpl` (ForeverMacros) — met Vanguard 1310317 `[nocombat,stance:1/2]`; keys12 SHIFT-C = Spearing
+     Strike (Battle). Randgeval (B2 releasepoort, niet gebouwd): Warrior zonder Defensive Stance-quest + Vanguard → stance 2 =
+     Berserker; voorstel later `[bonusbar:1/2]`, eerst testen.
+   - ⚠️ Eigen fout teruggedraaid: "For threat: hit and expertise" → "hit" was fout (ik mat alleen ItemSparse bonusStat 37;
+     Expertise bestaat wél: DB2 30919/1213201 + 6 gidsen, releasepoort B1). Overal weer terug, ook in 6 talen.
+   - VERWORPEN: tank Agility vóór Strength (derde check: meeste gidsen 21 nov-11 dec zetten Agility eerst; code klopt).
+   - ⏭️ Open, niet gebouwd: Paladin- en Druid-tankblok (ForeverHowToPlay r.1154/1167) zeggen "Hall of Thanes for the
+     Alliance" → meenemen in hun eigen controleronde. Releasepoort-B1 vond de tank-stats-zin te stellig ("Stamina first";
+     drie gidsen zetten Expertise/Hit eerst) — oude tekst, één helper. Bloodrage "a bit more" = precies 10 Rage over 10 s.
+   TESTLIJST "12 dec (Warrior-controleronde)".
+   ✅ **Mage KLAAR** (commit 771084a deels, rest in de volgende commit): controleronde 3×A+B (`MAGE_CONTROLERONDE_*`: A1
+   0F/2T, B1 0F/1T, A2 1F/4T, B2 3F/5T, A3 0F/1T, B3 0F/2T); derde check `MAGE_DERDE_CHECK_2026-12-12.md`; releasepoort
+   `RELEASEPOORT_MAGE_ZINNEN_2026-12-12.md` + `RELEASEPOORT_MAGE_{A,B}{1,2}_2026-12-12.md`: **0 FOUT in alle 4, poort dicht**.
+   Gebouwd: Improved Channeling "5 points; with all 5 … 70%" (HowToPlay Arcane "10:"); macroteksten Arcane Wrath "PoM (from
+   30) … AP (from 40)", Ice Block "Cold Snap (Frost talent, from 30)", Ice Lance "Cone of Cold (from 26)", Arcane Power "then
+   Arcane Blast if you have it (Arcane Blast waits until a channel ends)" (A2+B2 releasepoort: "never cuts off a channel"
+   beloofde te veel); FWADV_MAG_7 + zwaard-scroll 277489 (16 scrolls: 12 staf, 3 dolk, 1 zwaard, GEMETEN SpellEquippedItems);
+   ForeverMainStats MAGE class-rij `equal = true`. Code: `MageArcanePowerTpl` (zonder Arcane Blast 400574 geen AB in de
+   macro; AP vraagt alleen PoM, TraitEdge 124786); `/stopcasting` uit de Arcane Wrath-macro (3,5 s cast brak zichzelf af).
+   Alle talen (it heeft FMAC_S_MAGE_* niet; valt terug op Engels).
+   - VERWORPEN: Ice Barrier + Cold Snap (Cold Snap is de enige ouder, edge 124783); "after Arcane Blast" (edge 136763);
+     keys12 zonder Arcane Intellect/Brilliance (ForeverBlock.lua:74-76 leest `pair` al, zelf GEMETEN); KEEP_ALWAYS.MAGE
+     Mage Armor (al geregeld: noot "(mana runs out before your health? Mage Armor instead)", HowToPlay r.2534, Rob 1 dec).
+   - ⏭️ Open: Conjure Water/Food-getallen (HowToPlay r.182, A1 T2; derde check ONBESLIST, niet gemeten: 10145 stap 2,25,
+     10140 maakt 10, tuning-spell 442543). Releasepoort-B2: Arcane Power kan bij een tweede druk wegvallen (Classic-bug
+     2020; Forever niet gemeten) → TESTLIJST; zo ja `!{12042}`. Fire Blast/Ice Lance delen 8 s (Category 19) — tekst noemt
+     Fire Blast als keuze, niet fout.
+   TESTLIJST "12 dec (Mage-controleronde)".
+   ⚠️ Les: de voordeur (`probe_job.txt`) botste weer vaak; 4 tegelijk is het maximum. Helpers met >5 punten lopen tegen 60
+   beurten: stuur "schrijf NU je rapport".
+
+⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 12-12 (7) of later) — KLUS 6 GAAT DOOR** (Sparring 12-12; Rob letterlijk: *"Ja ik
+   volg je advies."*). Hunter, Rogue, **Warrior, Mage KLAAR** (zie Bouwchat 12-12 (6) hieronder).
+   🥇 ✅ AF (Bouwchat 12-12 (7)) — **EERST** (Sparring 12-12, na Mage): **Conjure Water/Food-getallen meten en goedzetten**, zoals bij de drankjes
+   (ForeverReadyBoardData). Tekst: ForeverHowToPlay.lua Mage class-blok ~r.182 ("2, plus 2 per level, up to 20"). Meet in
+   Forever DB2 (gamedata db2: SpellEffect/ SpellLevels per rang, ook 10140 water lvl 60 = 10?, 10145 Sweet Roll stap 2,25?,
+   tuning-spell 442543 op de water-tooltips) en in ForeverTrainerData welke rangen van de trainer komen. A1-rapport
+   `MAGE_CONTROLERONDE_A1_2026-12-12.md` T2 en `MAGE_DERDE_CHECK_2026-12-12.md` punt 1 hebben de kandidaten. Daarna pas:
+   Volgende: **Warlock, Paladin**, dan Shaman, Druid, Priest. **Twee classes per bouwchat.** Paladin/Druid: neem ook "Hall of Thanes for the
+   Alliance" (HowToPlay r.1154/1167) mee — hij is open voor beide (Warrior-tekst zegt nu "in an Alliance city, open to both").
+   Briefs: zie de WARRIOR_/MAGE_-rapporten (kop) of deze aanpak; regels per class-blok: grep `^\t<CLASS> = {`.
+   Per class dezelfde aanpak als Hunter/Rogue:
+   1. Volledige controleronde level 1-60, A + B allebei mh-research (Opus), **3 stukken per class** (zoals de Rogue):
+      stuk 1 = ForeverHowToPlay class-blok + rol-blok (grep `^\t<CLASS> = {` in Modules/ForeverHowToPlay.lua); stuk 2 =
+      ForeverMacros-sjablonen + FMAC_*<CLASS>* + ForeverBlock_<Class>.lua + FHOWTO_EARLY/AOE-rijen + ForeverBuffs-deel;
+      stuk 3 = FWADV_<CLS>_*, FRACE_*_<CLS>, ForeverMainStats/ForeverDirection/ForeverTalentNext. Rapporten
+      `docs/forever/<CLASS>_CONTROLERONDE_{A,B}{1,2,3}_<datum>.md`. Briefs: kopieer die van de Rogue (zie dit blok).
+   2. A+B eens (of zelf GEMETEN) → bouwen in alle talen (en+nl zelf, rest mh-writer; esMX.lua apart nakijken bij namen).
+   3. Twijfels van maar één helper → beslissende derde check (mh-research), deels zelf in de code; bevestigd = bouwen.
+   4. Als laatste de releasepoort-ronde (lijst van nieuwe zinnen + 2 delen × A mh-research-a / B mh-research).
+   Per class een korte melding aan Sparring. Geen release. Priest: Power Infusion pas aanpassen NA de tuning van 16 dec
+   (EU) — eerst in DB2 meten.
+   ⚠️ Lessen van vandaag: (a) alle helpers delen één `probe_job.txt` (zelfde sessie-id) → ze botsen; zeg in elke brief
+   "controleer dat de regel `job:` de jouwe is", en start niet meer dan ~4 tegelijk. (b) Helpers lopen tegen 60 beurten:
+   houd stukken klein; bij de grens: SendMessage "schrijf NU je rapport". (c) Een getal per talentpunt staat in een
+   rank-curve (TraitDefinitionEffectPoints → CurvePoint), niet in SpellEffect; een helper die alleen SpellEffect leest
+   meldt vals "fout" (Flash of Steel, Boot Knife). (d) Sonnet-A keek in de Classic Talent-tabel; Forever-levels komen uit
+   TraitCond (B1 zag dat goed).
+
+🧱 **BOUWCHAT 12-12 (5): Hunter-bouwlijst 1-6 GEBOUWD** (opdracht van Bouwchat (4) via de ingang; punt 6 = Rob via
+   Sparring, letterlijk: *"Altijd vecht-aspect (Aanbevolen)"*). Geen release. Rob test vandaag niet. TESTLIJST "12 dec
+   (Hunter-controleronde: zes reparaties)".
+   1. FMAC_C_HUNTER_PETCARE → "No pet: Call Pet. Pet dead: hold Shift for Revive Pet. Otherwise: Mend Pet (from level 12)."
+      Alleen tekst (macro-code ongewijzigd; `[@pet,dead]` doet in Forever niets, AFGELEID uit Robs melding 10 dec).
+   2. FMAC_C_HUNTER_MELEEWEAVE "otherwise" → "and Raptor Strike on your next swing".
+   3. Ctrl-Z-drankje: NIEUW `ns.ForeverBestConsumable(listKey, lvl, have, maxHealth)` (ForeverReadyBoardData.lua, onderaan).
+      hpot = grootste verwachte heal nu (pct × UnitHealthMax voor Restored), groepen gewoon+rejuv → Discolored → SoD; gelijk =
+      lijstvolgorde. Andere lijsten: lijstvolgorde zoals voorheen. Gebruikt door KeyBlock FixedWant (dus ook de Ctrl-Z-swap)
+      en ForeverHowToPlay StoneLines. heal-getallen GEMETEN (DB2 1.60.1.71346, ItemXItemEffect→ItemEffect→SpellEffect
+      Effect 10 BasePointsF = gemiddelde): Minor 100, Lesser 200, Healing 400, Greater 650, Superior 1000, Major 1750,
+      rejuv 150/938/2000, Discolored 200-3500, SoD 1500/650, Restored = Effect 136 30%. De oude getallen waren ~80%.
+      Offline: scratch potiontest 13/13. ✅ Daarna (Sparring) ook mpot: meeste mana nu (Restored Mana 282013 = spell
+      1312702 Effect 137, 20% × UnitPowerMax(player,0)); mana-getallen GEMETEN, klopten al. potiontest 19/19.
+   4. Rapid Fire BM + MM "(…cooldown 5 minutes; Rapid Killing makes it shorter)" (DB2 415405 zelf nagemeten).
+   5. Volley-regel in "What comes later" (DB2 1510 nagemeten); FWADV_HUN_1 + <S:1978> "and your other shots"; SV "From 30, in
+      the row of Strider Kick: …"; Trueshot Aura "party or raid within 45 yards" (DB2 19506); FWIW_REAGENTS_B "(bow or
+      crossbow)"; code-commentaar SV-AOE (Category 2: Multi/Aimed 6 s, Strider Kick 8 s).
+   6. ForeverBuffs hunterAspect `neverPick` Cheetah + Pack: niet onthouden (CHOICE_OF), oude "last" overgeslagen, niet in de
+      tooltip-lijst (NEVER_PICK). Cheetah/Pack AAN telt nog als aanwezig. Aspect-macro FMAC_C_HUNTER_ASPECTS ongewijzigd.
+   en + nl van mij; de/fr/es/esMX/pt/ru/it door mh-writer (van ons).
+   🔴 Releasepoort: deze nieuwe Hunter-zinnen zijn nog niet door een eigen controleronde gegaan.
+   ✅ **ROGUE-controleronde gedaan + gebouwd**: 3 stukken × A + B (allemaal mh-research, Opus): 1 = ForeverHowToPlay class
+   294 + rol 781; 2 = macro's, ForeverBlock_Rogue, FHOWTO_EARLY/AOE/dagger, poisons; 3 = FWADV_ROG, FRACE_*_ROG, MainStats/
+   Direction/TalentNext. Rapporten `docs/forever/ROGUE_CONTROLERONDE_{A,B}{1,2,3}_2026-12-12.md`. Tellingen: A1 1F/1T, B1
+   1F/1T, A2 0F/6T, B2 1F/6T, A3 0F/4T, B3 1F/2T. ⚠️ Alle zes deelden één scratchpad (probe_job.txt); ze botsten soms en
+   checkten zelf de "job:"-regel. Volgende keer: elke helper een eigen job-bestand of na elkaar.
+   Gebouwd (A+B eens, of zelf GEMETEN):
+   - Seal Fate (HowToPlay Assa 30): "can give you an extra point (a 33% chance per talent point, so always with all 3)"
+     (A FOUT + B TWIJFEL; CurvePoint 83040 33/66/100 zelf nagemeten).
+   - Opener-macro FMAC_C_ROGUE_OPENER: levels erbij (Ambush 18 + dagger, Cheap Shot 26, Garrote 14) (A T1 + B F1).
+     Pick Pocket-macro: Cheap Shot 26, Garrote 14 (A T2 + B T3). Cold Blood-macro "(once you have Mutilate)" (A T4 + B T4).
+     Stealth-macro Sprint en Finisher-macro Slice and Dice "(from level 10)" (alleen A T3, levels zelf GEMETEN in
+     ForeverTrainerData). Levels allemaal GEMETEN in ForeverTrainerData.
+   - FWADV_ROG_4 Mutilate "…up to 5 levels sooner with the Legacy perk Talented" + ForeverDirection.lua: het talent-level
+     in het richtingblok gaat nu door ns.ForeverTalentLevel (A T2 + B F1; TraitCond 43439 30 punten).
+   - FWADV_ROG_5: Hemorrhage "with a dagger equipped", Ghostly Strike "in your main hand" (A T4 + B T2).
+   - ForeverBlock_Rogue.lua kop-commentaar "C stays empty" bijgewerkt (A T6).
+   NIET gebouwd: Flash of Steel "2 seconds" (B FOUT "2.5") — A mat de rank-curve 128124: -400…-2000 ms, ZELF nagemeten →
+   "up to 2 seconds" klopt, B had het mis. Preparation-lijsten (A T1): de tooltip zegt "your other Rogue abilities"
+   (GEMETEN 14185); onze zinnen noemen voorbeelden → niet fout.
+   ⏭️ Open (één ronde, niet gebouwd, voor Sparring): Crippling Poison ontbreekt in FWIW_POISONS_B (A3 T1); de gif-knop
+   (ForeverBuffs 411-422/562-571) neemt het eerste gif uit de lijst, ook Crippling/Wound boven Instant (B2 T2, code);
+   shankvenom-rij kijkt naar Mutilate i.p.v. talent Venom 1329328 (B2 T1); Ghostly Strike laat Ambush/Garrote zonder
+   Stealth toe, het blok toont ze alleen in Stealth (A2 T5 + A3 T3, ontwerpkeuze); Backstab/Ambush dagger niet in de
+   Ghostly-macro (B2 T5); Blind/Vanish-macro noemen geen poeder (B2 T6). In het spel testen: Mutilate met dolk + zwaard
+   (B3 T1: DB2 noemt geen off-hand-eis).
+   ✅ **Derde check** (Sparring 12-12, vaste ja controleronde: "Wat bevestigd is, bouw je meteen … Wat niet bevestigd is,
+   valt af"). Rapporten `docs/forever/ROGUE_DERDE_CHECK_2026-12-12.md` en `KLUS2_DERDE_CHECK_2026-12-12.md`.
+   - BEVESTIGD + gebouwd: Crippling Poison in FWIW_POISONS_B (+ _K) "(20) … 50% slower for 12 seconds (30% chance)";
+     Blind-macro "Blind costs a Blinding Powder", Preparation-macro "Vanish costs a Flash Powder" (SpellReagents 2094→5530,
+     1856→5140); Druid tank Lacerate "build it to 5 stacks, then keep casting it as your filler … (they last 15 seconds)".
+   - BEVESTIGD in de code (zelf GEMETEN) + gebouwd: gif-knop koos het hoogste level van ELKE soort (Crippling II 50 boven
+     Instant IV 44) → ForeverBuffs POISON_PRIO/PICK_ORDER: Instant, dan Deadly, dan de rest (ItemSparse-namen nagemeten).
+   - VERWORPEN: Shank/Venom-macro (Mutilate vraagt Venom, TraitEdge 136775); Ghostly Strike (tekst r.337/830 legt het al
+     uit); Aggression-volgorde (tuning alleen %, gidsen na 7 dec zelfde plek); Bear Form threat (+115%, ongewijzigd);
+     Chain Lightning mana (2,2× Lightning Bolt). Hemorrhage 40% klopte al (B1).
+   ✅ **Releasepoort-ronde gedaan, POORT DICHT** voor de Engelse class-zinnen van 12 dec: lijst
+   `docs/forever/RELEASEPOORT_ZINNEN_2026-12-12.md` (27 zinnen: tuning, Hunter, Rogue, Druid), 2 delen × A (mh-research-a) +
+   B (mh-research), rapporten `RELEASEPOORT_{A,B}{1,2}_2026-12-12.md`. FOUT: 0 in alle vier. Twijfels gewogen:
+   - A1 zin 2 Boot Knife "can" → klopt (rank-curve 83008 20-100%, Rogue-A1). A1 zin 7 Call of Thunder "from 20" → B1 mat
+     de Forever-TraitCond (30 klopt; A keek in de Classic Talent-tabel). A1 zin 27 Lacerate 25 → class_check TraitCond.
+   - A2 (beurtengrens): 15 en 22 niet nagekeken door A (wel door B2: OK). Twijfels 13/18/25 waren eerder vandaag GEMETEN.
+   - B2 zin 16: ✅ daarna gebouwd (Sparring): mpot heeft nu ook de 3 rejuvenation-drankjes (mana 1600/938/120, GEMETEN);
+     Discolored telt in hpot op netto heal = 25% ("you also suffer $s2% of that amount over time", $s2 = 75, GEMETEN
+     Spell 1231578/1244863), in dezelfde groep; SoD blijft laatst. potiontest 26/26. B2 zin 26: een steen op het wapen blokkeert het
+     gif-aanbod ("something is on it already"), al vóór vandaag; FWIW_POISONS_B zegt dat beide samen kunnen → TESTLIJST.
+   Niet in de poort: de vertalingen zelf (alleen lint-markup + de vertaler die namen in het bestand/DB2 opzocht).
+
+🧱 **BOUWCHAT 12-12 (4): klussen 1, 2, 3 en 6** (Rob via Sparring, letterlijk: *"Begin maar met 1, 2, 3 en 6."*). Geen
+   release. Rob test vandaag niet.
+   ✅ **Klus 1 Omnium Folio-rune (DELVE_CHEST_FLOODED_HINT/_INSIDE/ALL_SKIPPED_FLOODED): KLOPT, niets veranderd.**
+   Ronde A (mh-research-a) en ronde B (mh-research), onafhankelijk, allebei: geen hotfix (2-11 dec, GEMETEN, Blizzard
+   24315749 + forum 2437078) noemt Ice Wall, Flooded Chamber, Hexmask of de delve. 7 dec = rune proc't vaker (Lingering-
+   doelen, RPPM-telfout); 8 dec = Critical Mass trekt geen doel meer in combat, DPS krijgt evenveel procs; 4 dec = runes
+   kiezen geen out-of-combat doel meer ALS het hoofddoel immuun wordt. Namen GEMETEN (12.1.7.71423): 1279599 Rune of
+   Unleashed Fire (subtitel Core Rune), 1308804 Fiery Hexmask Familiar, npc 270937 Ice Wall. "Frost does nothing" =
+   GEMETEN door Rob 23 okt (Frost Mage, combat log; archief "ijsmuur Flooded Chamber"). Open (AFGELEID, niet gemeten): of de
+   4 dec-fix de muur als doel uitsluit; B ziet geen reden (wie de muur target, heeft hem als hoofddoel). Geen speler-
+   melding na 4 dec gevonden, niet "werkt" en niet "stuk". → één test in het spel (TESTLIJST "12 dec (ijsmuur)").
+   Bewust NIET veranderd: "Core Rune Rune of …" (A: dubbel "Rune"; leest raar maar is niet fout; 8 talen voor cosmetica).
+   ✅ **Klus 2 Class Tuning Forever 7 dec (Druid, Paladin, Priest, Rogue, Shaman).** Per class ronde A + ronde B, allebei
+   mh-research (Opus), onafhankelijk; bronnen GEMETEN: Kaivax forum 2438971 + Blizzard "WoW: Forever Hotfixes" 24315281
+   (t/m 11 dec), DB2 forever 1.60.1.71346. Gebouwd (A+B eens, of A twijfel + B fout; vaste ja controleronde):
+   - Rogue Mutilate "20% more damage on a poisoned enemy" → 50% (A+B FOUT). Boot Knife-zin + "when it does, your next
+     finisher costs 10 Energy less" (A twijfel, B fout).
+   - Paladin Seal of Fury "a small shield" → "an absorb shield as big as the seal's Holy damage on that hit" (100% i.p.v.
+     50% van de schade, GEMETEN DB2 20163 $m2=100); zelfde in FWADV_PAL_4 (A twijfel, B fout).
+   - Shaman Lightning Mastery cooldown 3 → 2 minuten (A+B FOUT, DB2 16166 = 120000 ms). "Maelstrom Weapon only helps
+     Lightning Bolt" → "The stacks only work for Lightning Bolt (faster, cheaper and stronger)" (het talent geeft nu ook
+     spell hit; A+B FOUT). Elemental "mana costs very high" + "(from 30 Call of Thunder halves …)" (A+B twijfel, zelfde
+     voorstel).
+   - Druid 0 fouten (A+B). Priest 0 fouten (A+B).
+   - en + nl van mij; de/fr/es/esMX/pt/ru (+ it voor FWADV_PAL_4) door mh-writer (van ons). git diff: 6 regels per
+     ForeverHowToPlay_<taal>.lua, 5 in Translations2026, 1 in enUS/nlNL/ruRU. class_check 0 FOUT / 0 NAKIJKEN, lint 0 HARD,
+     check_drift alleen de 3 oude keys.
+   🔴 Releasepoort: de NIEUWE zinnen zelf zijn nog niet door een aparte controleronde gegaan (ze komen uit de A+B-rondes).
+   Vóór een release: mini-controleronde A+B op deze 7 Engelse zinnen + de vertalingen.
+   ⏭️ Open, NIET gebouwd: Druid B-twijfels (A zag ze niet): "Lacerate … until it has 5 stacks" (gidsen na de tuning: blijven
+   gebruiken + verversen) en "Bear Form makes a lot more threat" (nog waar; form-modifier 115% ongewijzigd). Shaman B-twijfel
+   "Chain Lightning costs a lot of mana" (A: klopt). Rogue: Hemorrhage 40% en de Aggression-volgorde (Mobalytics van vóór de
+   buff) — alleen B, AFGELEID.
+   ⏭️ **Na de reset van 15 dec (US) / 16 dec (EU)**: Kaivax "WoW Forever Class Tuning Incoming - December 15" (forum
+   2447984): Power Infusion altijd ook op de Priest zelf → ForeverHowToPlay "on yourself or a caster", FHOWTO_EARLY_PINF_FMT
+   en FMAC_S_PRIEST_POWERINFUSE aanpassen; Soul Warding 15% → 60% ("costs less" te zuinig). Ook Paladin, Shaman (healing),
+   Warrior. Eerst in DB2 meten als het live is.
+   🔄 **Klus 6 grote klus, HUNTER (loopt).** Sparring 12-12 bevestigde de opzet: nieuwe controleronde op de huidige stand,
+   alle Hunter-teksten 1-60 (How you play, Wat druk je in, toetsenblok, macro's, wapenadvies, Doe dit nu, pet), A en B
+   allebei mh-research (Opus), dan bevestigde fouten repareren in alle talen, daarna de ROGUE. Recent werk niet terugdraaien:
+   quiver alleen boog/kruisboog (Rob 10 dec goed), dode pet/potion Ctrl-Z/pet-regel (nog niet getest), Rogue verborgen
+   talenten (1dbd5bf).
+   - Ronde A en B (elk tegen de 60-beurtengrens; rapporten `docs/forever/HUNTER_CONTROLERONDE_{A,B}_2026-12-12.md`):
+     A: FOUT 0, TWIJFEL 5 (FWADV_HUN_1 mist Serpent Sting/Concussive/Scatter als "needs a ranged weapon"; Strider Kick
+     melee-wapen? (test); Volley 40 ontbreekt in "What comes later"; aspect-knop kan Cheetah/Pack aanbieden (ForeverBuffs
+     PickChoice "last" — GEMETEN in de code, keuze-vraag); Scatter/Intimidation "stop a cast").
+     B: FOUT 1 = MM "Rapid Fire … cooldown 5 minutes" terwijl dezelfde tekst Rapid Killing op 20 laat nemen (tooltip 415405
+     "Reduces the cooldown on your Rapid Fire ability by 2 min", GEMETEN); TWIJFEL 4 (SV "Also in this row" = rij 30 niet 25;
+     Trueshot Aura "party or raid within 45 yards"; MM-band 50 noemt Aimed Shot 52; BM Rapid Fire 5 min na Rapid Killing).
+     A en B vonden niet hetzelfde → nog niets gebouwd.
+   - Wat geen van beiden nakeek, nu in 2 stukken × A+B (rapporten `HUNTER_CONTROLERONDE_{A2,B2}_{X,Y}_2026-12-12.md`):
+     X = FMAC_*HUNTER*, FHOWTO_EARLY_* Hunter, FDONOW pet, ForeverPet.lua, ForeverBuffs Hunter, potion-keuze Ctrl-Z;
+     Y = FWADV_HUN_*, FRACE_*_HUN, FWIW quiver/ammo, ForeverMainStats/ForeverDirection Hunter, TalentNext MM/SV,
+     ForeverHowToPlay Hunter-blokken buiten r.199-252/846-916.
+   - X en Y zijn KLAAR (alle 6 rapporten in docs/forever/). Y: A 0 FOUT/1 TWIJFEL, B 0 FOUT/1 TWIJFEL. X: A 2 FOUT/5 TWIJFEL,
+     B 1 FOUT/2 TWIJFEL.
+   ⏭️⏭️ **VOOR DE OPVOLGER — HUNTER BOUWLIJST** (gewogen door Bouwchat 12-12 (4); vaste ja controleronde = bevestigde fouten +
+   advies bouwen, keuzes naar Sparring). ✅ Punt 1-6 GEBOUWD door Bouwchat 12-12 (5), zie het blok bovenaan.
+   Bouwen (A+B eens):
+   1. FMAC_C_HUNTER_PETCARE (enUS:6108) + ForeverMacros.lua:416-425: "Dead pet or Shift: Revive Pet" klopt niet — een dode
+      pet is in Forever geen unit (Rob 10 dec, ForeverBuffs.lua:129-134), dus `[@pet,dead]` vuurt niet en `[nopet]` geeft
+      Call Pet. Tekst → "No pet: Call Pet. Pet dead: hold Shift for Revive Pet. Otherwise: Mend Pet (from level 12)." (code-
+      variant met ns.ForeverPetDeadWhy() kan ook; tekst is de veilige keuze). 7 talen.
+   2. FMAC_C_HUNTER_MELEEWEAVE (enUS:6105): "otherwise Raptor Strike" → "and Raptor Strike on your next swing" (Raptor
+      Strike heeft geen GCD, GEMETEN SpellCooldowns 2973 StartRecoveryTime 0). 7 talen.
+   3. Potion op Ctrl-Z (KeyBlock.lua:774-791, lijst `hpot` ForeverReadyBoardData.lua:244-273): neemt de EERSTE uit de lijst;
+      rejuvenation-potions (bv. Major Rejuvenation 18253, 1600) staan onder Minor Healing (80); Restored 282011 (30%) staat
+      op een gok-plek. Advies A+B: sorteer wat je hebt op verwachte heal (procent × UnitHealthMax). Heal-getallen eerst
+      meten (ItemSparse/SpellEffect). Belofte staat in CHANGELOG_5185_3 / FMAC_HEAL_DESC. Offline test erbij.
+   Bouwen (één ronde, maar GEMETEN):
+   4. ForeverHowToPlay.lua:882 (MM) "Rapid Fire … cooldown 5 minutes" terwijl dezelfde tekst Rapid Killing op 20 laat nemen
+      (tooltip 415405 "-2 min", TraitNode MM-rij 3; B). Ook :858 BM (Rapid Killing rond 51-52 in de BM-volgorde). Voorstel:
+      "(cooldown 5 minutes; Rapid Killing makes it shorter)". Even zelf de tooltip nameten.
+   5. Kleine gaten/zinnen (één ronde, zelf even nakijken): Volley 40 in "What comes later" (A); FWADV_HUN_1 + Serpent Sting/
+      Concussive/Scatter als "needs a ranged weapon" (A, SpellEquippedItems); SV ":909 Also in this row" = rij 30, niet 25 (B);
+      Trueshot Aura "party or raid within 45 yards" (B); FWIW_REAGENTS_B "arrows (bow or crossbow)" (B2Y); Survival AOE-
+      commentaar Multi-Shot/Strider Kick delen cooldown (A2Y).
+   KEUZE voor Rob (via Sparring), niet zelf beslissen:
+   6. Aspect-knop (ForeverBuffs.lua PickChoice/CHOICE_OF, en de aspect-macro FMAC enUS:6156): biedt het LAATST gebruikte
+      aspect aan, ook Cheetah/Pack (daze bij een klap, GEMETEN Spell 5118). A en A2X: fout; B2X: in orde. Opties: Cheetah/Pack
+      nooit als keuze onthouden (aanbevolen) / laten zoals het is.
+   Open, niet meetbaar zonder Rob: Strider Kick zonder melee-wapen? (test); pet-training kost hogere rank volle prijs of
+   verschil (ForeverPet.lua:296-300; Beast Training-venster bekijken); Aimed/Multi-macro Ctrl zonder mouseover valt door naar
+   Aimed Shot (code-advies A2X T2).
+   Daarna: class_check, lint, commit, TESTLIJST, melding Sparring, en dan de ROGUE (zelfde opzet, kleinere stukken per
+   helper: A en B liepen bij de Hunter tegen de 60-beurtengrens; deel vooraf op in 3 stukken).
+   ✅ **Klus 3 "I have 30 minutes" vinkt zelf af** (ForeverTime.lua). Terwijl het venster open staat: QUEST_LOG_UPDATE,
+   QUEST_TURNED_IN, QUEST_REMOVED (pcall) en PLAYER_UPDATE_RESTING → na 0,3 s `Fill(true)` = zelfde plan, per stap
+   `StepState`: target "done" als IsComplete (en nog in log) of IsQuestFlaggedCompleted; turnin "done" als
+   IsQuestFlaggedCompleted; uit het log zonder inleveren = "gone" (grijs, geen vinkje); herberg "done" als IsResting() én
+   alle andere stappen klaar. Vinkje = ReadyCheck-Ready, grijs, Way-knop weg, geel = eerste open stap. Geen nieuwe
+   teksten. `/mh time check` print de toestand van het open venster. Offline: oude timetest 26/26, nieuwe timetick 15/15
+   (scratch). Events GEMETEN in Forever-gebruik (ForeverStuck, ForeverRestXP); QUEST_REMOVED in Forever NIET gemeten.
+   TESTLIJST "12 dec (I have 30 minutes vinkt zelf af)".
+
+🩺 **CHECKUP 12 DEC** (Sparring 12-12). Rob, letterlijk: *"Run weer een complete checkup van onze addons en website …"*
+   en *"Alles meteen laten bouwen"*. Lijst van Sparring (S1-S5, M1-M13, F1-F15), punten van lees-helpers; elk punt
+   eerst zelf in de code nagekeken. GEEN release. Rob test vandaag niet. NIET aanraken: ForeverWelcomeBack.lua (Rob:
+   *"blijf daar maar even van af"*). FAQ-tab wacht op Robs vragenlijst. TESTLIJST "12 dec (checkup)".
+   🔧 Ook (Site chat 12-12): `tools/build_site.py` guides krijgen skip-link `<a class="skip" href="#main">` +
+   `<main id="main">`. Script NIET opnieuw gedraaid.
+   ✅ **Blok S (snelheid):**
+   - S1 CombatSafety: cast-start doet niets als de module uit staat én /mhcsdebug uit (Evaluate/Announce eisen
+     Enabled(); DebugPrintCast heeft eigen schakelaar → blijft). Eén vaste FlushPendingCasts + wachtrij unit→tijd;
+     elke unit wacht nog steeds ≥0,1 s (wie later binnenkomt, gaat met een volgende flush).
+   - S2 ActionPrompt Schedule(): uit (en geen `/mh prompt test`-proef) = frame verbergen en stoppen, geen timer.
+     Vaste callback RunScheduled.
+   - S3 DispelCapture: scan-rij via vaste LogScanRow(scanned, seen), geen closure per UNIT_AURA.
+   - S4 SavedVarCleanup DUMPS + ptrProbe, ptrProbeCast, ptrProbeSecret (GEMETEN: alleen PtrProbe.lua-commando's
+     schrijven/lezen ze). ❌ **dispelLookupLog en dispelRecentIds NIET toegevoegd**: DispelCapture leest ze bij elke
+     scan (HarvestRecentIds/VerifyLookupCoverage, regels 312/361/698) en de kop van SavedVarCleanup zegt al sinds
+     11 sep dat ze er bewust af zijn (kwamen na "yes" meteen terug). Het helper-punt klopte niet.
+   - S5 ForeverTravel rit-detector: rideState.pos is één tabel, oude waarden eerst naar locals.
+   Commit 9ff61b6. Sparring bevestigde S4 (laten vallen = goed).
+   ✅ **Blok M deel 1** (M1, M2, M3, M4, M5, M6, M9, M12):
+   - M1 SettingsPage "alles op aanbevolen": Confirm-popup MH_SET_ALL_REC met aantal (ns.CountRecommendedSettings,
+     NIEUW in NativeSettings), tooltip SET_RECOMMENDED_TT, regel rechts van de knop SET_ALL_REC_DONE_FMT (aantal dat
+     echt veranderde: ApplyRecommendedSettings geeft nu `true, changed`).
+   - M2 KEEP_ON_RECOMMENDED + mh_homeSolo, mh_windowsSeveral, mh_windowsPerChar (+ mh_windowScale).
+   - M3 NIEUW slider mh_windowScale (SettingsDefs, na mh_fontScale, 50-300%, stap 5%) + ns.SetMainWindowScale (UI.lua,
+     één deur voor slider en Shift+wiel; wiel toont 1,5 s "Window size: N%" bovenin het venster). ⚠️ "Standaard"-knop
+     NIET als aparte knop: Ctrl+klik op de rij = terug naar 100% (bestaand mechanisme van de pagina, tooltip zegt het).
+   - M4 `/mh help` en `/mh ?` (Core.lua, vóór unknown): Forever → overzicht-pagina "cmds"; Midnight → tab
+     toolslaunch. UNKNOWN_COMMAND in alle 8 packs kort ("Typ /mh help."). /mh help in MH_COMMANDS (CMDLIST_HELP en+nl).
+   - M5 FirstRun: vlag pas bij klik (Ja of Later); Esc = nog één keer bij volgende login (firstRunShows ≥2 = klaar);
+     wacht bij gevecht/instance (PLAYER_REGEN_ENABLED, ZONE_CHANGED_NEW_AREA). Oude spelers (firstRunSeen) ongemoeid.
+   - M6 SettingsPage MakeBtn: opts.done = 2 s "Done" (SET_BTN_DONE); "Rare-modellen vergeten" vraagt eerst
+     (SET_FORGET_CONFIRM); fout in onClick → ns.ErrorLogRecord (NIEUW in ErrorLog.lua, zelfde deur als de rest).
+   - M9 knoppen groeien mee + tooltip: SettingsPage MakeBtn (FitButtonToText min w, max 360; ook na taalwissel),
+     ToolsLaunchpad openBtn (74-140), MoveMode Done (80-160, tekst eindigt vóór de knop), CommandList cmd-kolom
+     (120-200, langer = afbreken, rijhoogte telt cmd mee).
+   - M12 ErrorLog: pending → db via dezelfde dubbel-check (zelfde msg = count optellen).
+   ✅ **Blok M deel 2 (Bouwchat 12-12 (2))**, elk punt eerst in de code nagekeken:
+   - M7 uitleg erbij: SET_BOSSWIN_SCALE_DESC, SET_OPENLOGIN_DESC, SET_COMPACT_DESC (noemt de 8%: GEMETEN UI.lua
+     `scale * 0.92`), SET_VAULTPROFILE_DESC (Auto = M+ bij dungeon-beloningen, anders raid: GEMETEN VaultAdvisor.lua
+     ResolveContentProfile). Vaktaal weg uit SET_CS_SPEAK_DESC, SETTINGS_HINT, SETTINGS_VAULT_REMINDER_ENABLED_TT
+     ("account snapshot" → "voor al je characters": ns.db = account-breed).
+   - M8 sub-opties: NativeSettings Tip() zet "Only works while "X" is on." (SET_DEP_FMT) onder de uitleg; naam van de
+     ouder uit dezelfde defs. MH's eigen pagina toont die regel nu ook als de ouder AAN staat (grijs). Niets grijs gemaakt.
+   - M10 SET_ACCESSALERT_DESC noemt de ene debuff: Devouring Rift (GEMETEN SpellName 440313, build 12.1.7.71423;
+     positieve controle 8936 Regrowth) en "dungeon of Delve" (GEMETEN: party/scenario). Tekstvak 570 breed + afbreken,
+     paneel groeit mee (Show). 🔴 Nieuwe debuff in ns.DEBUFF_ALERTS = die tekst in alle talen bijwerken (comment staat erbij).
+   - M11 ns.ToggleDelvesDashboard en ns.OpenAchievementWindow: in gevecht niets, chat PANEL_COMBAT_BLOCKED (nieuw; de
+     SETTINGS_-zin zegt "settings"). Engelse print → DELVES_DASHBOARD_MISSING. `_G.ToggleDelvesDashboard`: GEMETEN niemand
+     in de addon roept hem aan (alleen .luarc.json) → nu `MidnightHelper_ToggleDelvesDashboard` (macro's met de oude naam
+     werken niet meer; stond nergens voor spelers beschreven).
+   - M13 SavedVarCleanup loginregel via SVCLEAN_LOGIN_FMT (het `/mh cleanup`-verslag blijft Engels: gereedschap).
+     MidnightHelper.toc kreeg Notes-ruRU (mh-writer). ⚠️ MidnightHelper_Camelot.toc heeft helemaal geen Notes-<taal>.
+   - Vertalingen (mh-writer, van ons, niet door moedertaalsprekers nagelezen): de 8 keys van deel 1 + alle nieuwe en
+     gewijzigde keys van deel 2, de/fr/es/pt/it + ru.
+   - ❌ Niets laten vallen in M. Commit a6222ba.
+   ✅ **Blok F (Bouwchat 12-12 (2))**, elk punt eerst in de code nagekeken:
+   - F1 ForeverGatherSpots: ROUTE.note + `ns.ForeverGatherRouteNote(kind)` (start / weinig / geen / gestopt, ook bij
+     overname van de pijl) en `ns.ForeverGatherSpotsHere(kind)`. ForeverSkillup: regel f.loopNote onder de knop; 0 plekken
+     op deze kaart = knop grijs + tooltip FGATHER_ROUTE_NONE; NIEUW `ns.ForeverSkillupRefresh()`. Bestaande teksten.
+   - F2 Commands-pagina: klik = ChatFrame_OpenChat(commando tot het eerste argument), NIET uitvoeren; tooltip met het hele
+     commando + FOV_CMD_CLICK_TIP; 0 treffers = FOV_SEARCH_NONE; zoektekst getrimd.
+   - F3 `ns.ForeverAlternativeCommand` (CommandList.lua FOREVER_ALT) + CMD_FOREVER_TRY_FMT achter de melding. Elk doel
+     GEMETEN: keys→/mh mykeys (KeysHub.lua:120 opent in Forever de Keys & macros-tab), quest→/mh stuck, gear→/mh geartip,
+     zone→/mh zonetip, bosscard→/mh bosses, fp→/mh flighttimer. "map" bewust zonder (geen tegenhanger).
+   - F4 Quiet helpers opnieuw ingedeeld (script, alleen verplaatst): nieuwe koppen FOV_Q_HEAD_LEVELING / _BUFFS / _PROFS;
+     sterfvenster → levelen, rare-venster → op je scherm, beroep-waarschuwingen → beroepen. Zoeksprong GEMETEN: gebruikt
+     de index uit dezelfde tabel (FocusQuietRow(i)), volgt dus mee.
+   - F5 ForeverDirection: vlag measuredOnce; vensters hertekenen altijd, chatregel niet bij de eerste meting.
+   - F6 "No choice" alleen bij how == "own".
+   - F7 item-treffer → ShowForeverDungeonGuide(map, nil, item): ">" blauw + scrollen; item geladen → ns.ForeverSearchReset().
+   - F8 zoekhint/tooltip noemen boss/raid/item + @raid/@boss/@item; dungeonregel 1 eindigt nu op de tabnaam.
+   - F9 NIEUW `ns.UTF8Upper` (Core.lua; Latin-1, œ, Cyrillisch). 20 plekken omgezet (ForeverOverview, ForeverRares,
+     ForeverTravel 2×, ForeverClassQuests: de "alleen ASCII"-uitzondering is weg). Offline test in echte Lua 5.1
+     (scratch upper_test.py): 14/14.
+   - F10 Quiet helpers: `sf.SetTop` (NIEUW in ForeverStyle S.Scroll), lijst begint onder de inleiding. Richting-venster
+     meet body en voet, opties/voet schuiven, venster groeit (min. 330).
+   - F11 RelayoutTabs: krimpt stappen en knoppen (min. 70%) als de kolom voorbij H-16 komt.
+   - F12 MapYards: mislukte meting 5 s onthouden i.p.v. de hele sessie.
+   - F13 bazengids: focus blijft tot het scrollbereik bekend is én de late refill (0,25 s) geweest is; vangnet 5 s.
+   - F14 tandwiel: tweede klik gaat terug naar de pagina van waar je kwam (f.beforeGear); tab-klik wist het.
+   - F15 SET_PICKUP_DESC met "on|off" wordt NERGENS getoond (GEMETEN: alleen in locale-bestanden) → niets te doen.
+     "Short notice" → overal "Notice" (dropdown = chip). CMDLIST_OVERVIEW: acht tabs incl. Extras (GEMETEN: TABS heeft er 8).
+     ⏭️ NIET gedaan: het zonegrens-randgeval van de verzamelroute (ForeverGatherSpots RouteTick) — "alleen samen met de
+     offline test"; die test bestaat nog niet.
+   - Vertalingen F: mh-writer (van ons).
+   ✅ **Blok K (Bouwchat 12-12 (3))**, elk punt eerst in de code nagekeken:
+   - K1 EditModeBackup.lua: een snapshot bewaart alleen de ACTIEVE layout (`ActiveOnly`; summary noemt nog alle namen).
+     Oude snapshots worden bij de eerstvolgende capture ingekort (`SlimOld`; "before-bars-import" houdt de layout die
+     editModeBarsUndo noemt). Toetsenblok: `keyBlockLayoutSaved[naam] = { partial = true, systems = <alleen wat het blok
+     veranderde, vergeleken, niet uit een lijst>, owner = CharKey of "account" }`; terugzetten = per (system, systemIndex)
+     vervangen (`PutBackSystems`), de rest van de layout blijft zoals hij NU is. Oude volle kopieën zetten nog terug zoals
+     vroeger. SaveLayouts geweigerd = kopie weer weg. Opruimen (`ns.MH_EditModePruneGone`, bij login na de capture): een
+     kopie met owner waarvan de layout 3 logins op rij ontbreekt; oude kopieën zonder owner blijven (kan een layout van een
+     ander character zijn). `/mh editmode` toont de kopieën. Offline test (echte Lua 5.1, nep-Edit Mode, scratch
+     editmode_test.py): 24/24, o.a. bars-import + restore = exact vóór, blok + undo = exact vóór behalve een LATER verplaatste
+     minimap (blijft), opnieuw neerzetten + undo, oude volle kopie, geweigerde save, opruimen.
+   - K2 NativeSettings KEEP_ON_RECOMMENDED: mh_csSpeak en mh_accessAlert = "section"; NIEUW `ns.KeptOnRecommended(var,
+     section)`; SettingsPage sectieknop telt en zet ze niet. SET_RECOMMENDED_TT + SET_ALL_REC_CONFIRM_FMT noemen het.
+   - K3 NIEUW `ns.AskResetMH` (SettingsPage.lua): keuze 1 `ns.ResetMHSettingsOnly` (alle defs naar rec, anders default;
+     NIET mh_locale en toegankelijkheid; verborgen schermen terug), keuze 2 `ns.ResetMHEverything` na een tweede vraag:
+     wist MidnightHelperDB behalve `ns.FreshStartKeeps` (editMode*, keyBlock*, locale*, *Snapshot*, *Undo*) en de twee
+     toegankelijkheid-schakelaars, dan ReloadUI. Midnight: onderaan de Instellingen-tab (kop SET_RESET_HEAD). Forever:
+     onderaan Quiet helpers (action-rij, zoekwoord "reset"). ⚠️ In Forever zet keuze 1 de losse Quiet helpers-schakelaars
+     NIET terug (geen vastgelegde beginstand; AFGELEID). Offline test reset_test.py: alles goed.
+   - K4 Vault-herinnering: DEFAULT_DB en VaultReminder-fallback chat = false, ping = false; SettingsDefs rec false voor
+     mh_vaultChat/mh_vaultPing. MergeDefaults vult alleen ONTBREKENDE sleutels → bestaande spelers ongemoeid (GEMETEN: Core.lua
+     MergeDefaults schrijft alleen waar `target[k] == nil`).
+   - Vertalingen K: mh-writer (van ons). Commit: zie git log "checkup blok K".
+   🔧 K3-nazorg (Sparring, na de K-commit): in Forever kan "Only settings" de Quiet helpers-schakelaars NIET betrouwbaar
+     terugzetten (GEMETEN ForeverOverview.lua QUIET: de meeste rijen lezen/schrijven via een eigen ns.Is…/ns.Set… in hun
+     module, zonder vastgelegde beginstand; alleen DbFlag/Warn-rijen kennen hun standaard). Dus Sparrings optie 2: de
+     vraag-popup zegt het in Forever (SET_RESET_ASK_QUIET_NOTE), FAQ_A19_F ook.
+   ✅ **FAQ-tab (Bouwchat 12-12 (3))**: NIEUW Modules/Faq.lua (beide toc's). `ns.FaqBuild(child, {text=…})` = één bouwer,
+     klik op een vraag = antwoord klapt open ("+"/"-"), Discord-link in een kopieervak bovenaan (GEMETEN: zelfde link als
+     SupportReport.lua). Midnight: tab "faq" (UI.lua TAB_DEFS, zijbalk Tools naast Pop-out windows, LOOK_SCREENS stem
+     starthere, RoomLauncher-kaart, NavSearch). Forever: tab rechts na Characters (ForeverOverview TABS, pagina "faq",
+     BuildFaqPage/FillFaqPage; zoekbalk vindt hem via TABS). `/mh faq` (Core.lua, MH_COMMANDS CMDLIST_FAQ). Nummers = de
+     nummers van de site. Per spel: 8, 9, 18 alleen Midnight; 11, 12, 13 alleen Forever; 7, 10, 14, 16, 19 hebben een
+     Forever-antwoord (_F). Elk 🔶-punt GEMETEN: 7 Midnight = /mh help opent Pop-out windows met de commandolijst onderaan
+     (Core.lua help → toolslaunch; ToolsLaunchpad BuildCommandList), Forever = "All commands" achter het tandwiel met
+     zoekvak, en alleen wat in Forever werkt (CommandItemShown); 10 Midnight "All settings" + zoekbalk, Forever = het
+     spel-instellingenvenster (site-chat mat UI.lua); 11 = 8 tabs + Questions; 13 "bij veel ervan" (F3 dekt 6 woorden); 14
+     Midnight = zoekbalk + "bijna elk"; 16 Window alleen Forever (PickupUpgrade.lua); 19 = de K3-knop; 20/21 = versies,
+     taal, class, zone, laatste 3 MH-fouten, andere addons (SupportReport.lua); 23 zonder "vensters groter". Vertalingen:
+     mh-writer (van ons). ⚠️ Site: antwoorden 7, 10, 11, 14, 16, 19, 20 en 21 wijken af van het concept; Sparring kreeg ze.
+   ⏭️⏭️ **VOOR DE OPVOLGER VAN BOUWCHAT 12-12 (3) — NIEUWE KLUSSEN** (Sparring 12-12, Rob letterlijk: *"Begin maar met
+   1, 2, 3 en 6."*). In deze volgorde. Geen release. Alles in TESTLIJST, IDEEEN en NEXT_SESSION. Zet elk Notion-kaartje
+   zelf op Nu en daarna op Af of "Wacht op jou". Per klus een korte melding aan 'Sparring 12-12'.
+   1. Delve-tip Omnium Folio-rune klopt niet meer na de hotfix van 7 dec. Kaartje:
+      https://app.notion.com/p/4303ebab867e81a9bfced0cf070da9e3. Uitzoeken volgens de modeltabel: ronde A mh-research-a,
+      ronde B mh-research. Daarna de tekst repareren, in alle talen.
+   2. Class Tuning Forever van ma 7 dec nalopen: kloppen onze class-teksten en "Wat druk je in" nog? Kaartje:
+      https://app.notion.com/p/42d3ebab867e8150b851dee70901cac6. Tactisch advies: mh-research in BEIDE rondes.
+      Releasepoort: class-teksten pas naar spelers na een schone class_check en een controleronde.
+   3. "Ik heb even tijd" (/mh time): de lijst vinkt zichzelf af terwijl hij openstaat. Kaartje:
+      https://app.notion.com/p/4333ebab867e8179811bc5b32292225b. Dubbel kaartje
+      https://app.notion.com/p/4333ebab867e81bba811cb546aab5f00 → op Vervallen.
+   6. De grote klus: alle classes kloppend maken, level 1-60. Kaartje:
+      https://app.notion.com/p/4283ebab867e81c0b4b8c8eb954bb02f. 🔴 Begin met de **Hunter**, daarna de **Rogue** (Rob via
+      Sparring, letterlijk: *"Giet bij 6, maar met de Hunter en daarna de Rogue."*; "Giet" = goed). De class kiezen op de
+      meeste open gaten VERVALT. Ook hier de releasepoort.
+   ForeverWelcomeBack.lua blijft NIET aanraken. Laatste commits vandaag: 64be398 (blok K), 85a03d7 (FAQ-tab).
+   ⏭️ **VOOR DE OPVOLGER (Sparring 12-12, letterlijk doorgestuurd):**
+   1. ✅ AF (zie Blok K hierboven). **Blok K**, Robs letterlijke antwoorden: K1 *"Alleen actieve layout (Aanbevolen)"*, K2 *"Nee, laten staan
+      (Aanbevolen)"*, K3 *"Ja, met twee keuzes (Aanbevolen)"*, K4 *"Alleen popup + icoon (Aanbevolen)"*. Uitwerking staat
+      hieronder bij K1-K4. K1 raakt Modules/EditModeBackup.lua (MH_EditModeCapture slaat nu `Sanitize(info)` van ALLE
+      layouts op, MAX_KEPT 3; restore rond regel 570 en keyBlockLayoutSaved rond 1085/1307): lees de hele module eerst,
+      en bewijs undo met een offline test.
+   2. ✅ AF (zie FAQ-tab hierboven). **FAQ-tab** "Vragen"/"FAQ" in het MH-venster, Midnight én Forever (Rob: *"Tab in het MH-venster"*), + `/mh faq` in
+      ns.MH_COMMANDS (zoekbalk), Discord-link in de tab, klikbare vragen die uitklappen, 7 talen. Bron (Engels is de
+      bron, Rob keurde goed met "Gied" = goed): `C:\Users\RobHu\Tools\verhuizing\FAQ_concept_12-12.md` (26 vragen); elk
+      🔶-punt eerst zelf meten. Site-chat mat tegen v5.18.5 (site /faq/ is live): 10 = Forever `/mh settings` opent MH in
+      de spel-instellingen (UI.lua:5147), Midnight "All settings"; 11 = 8 tabs incl. Extras; 4 = knoppen in de
+      Forever-client heten als in Retail; 14 = alleen het Forever-deel (Quiet helpers) en "X" i.p.v. "rode X" — meet waar
+      dit in Midnight staat, vul aan en meld Sparring (site past dan aan); 20/21 = `/mh report` geeft "laatste fouten +
+      lijst andere addons" (meet Core.lua ~2532); 23 = zonder "vensters groter maken"; 7 = in de addon mag `/mh help`
+      erin (zelfde release); zet in docs/SITE_SEIN.md dat de site bij die release vraag 7 bijwerkt en 13 en 19 toevoegt.
+   3. **Meld Sparring zodra F3 (✅ gebouwd, deze commit) en K3 klaar zijn**: dan zet de site FAQ-vragen 13 en 19 erbij.
+   Geen release, geen tag. ForeverWelcomeBack.lua NIET aanraken.
+   📋 **De open punten, letterlijk uit Sparrings lijst** (regelnummers van de lees-helpers, van vóór vandaag; eerst
+   zelf nakijken, want ze kunnen niet kloppen):
+   - M7 Uitleg voor mh_bossScale, mh_openLogin, mh_compact (zeg ook dat het venster 8% kleiner wordt) en
+     mh_vaultProfile. Vaktaal gewoon maken: enUS:9742, :5226, SET_CS_SPEAK_DESC.
+   - M8 Sub-opties in Blizzards scherm (SettingsDefs.lua:901-912, de PARENT-tabel): voeg aan de uitleg de zin
+     "werkt alleen als X aan staat" toe. Grijs maken NIET.
+   - M10 AccessibleAlerts.lua: maak de tekst eerlijk ("nu voor: ...") en geef het tekstvak een breedte.
+   - M11 Delves.lua:3823-3848 en Achievements.lua:328-342: InCombatLockdown-check met SETTINGS_COMBAT_BLOCKED. De
+     Engelse zin op Delves.lua:3836 via ns:L. Ga na wie _G.ToggleDelvesDashboard gebruikt.
+   - M13 SavedVarCleanup.lua:215-226: de melding via ns:L. De toc krijgt een Notes-ruRU.
+   - F1 Verzamelroute: zet de reden (geen plekken / weinig / gestopt) als regel onder de knop in het
+     Professions-venster, niet alleen in chat. Is er geen plek, dan wordt de knop grijs met een tooltip.
+     (ForeverSkillup.lua:817-832, ForeverGatherSpots.lua:920-998)
+   - F2 Commands-pagina (ForeverOverview.lua:2059-2077, 5120-5165): een regel "niets gevonden"; de zoektekst
+     bijknippen (trim); klik = het commando in het chatvak zetten, NIET uitvoeren; afgekapte tekst krijgt een tooltip.
+   - F3 Een MIDNIGHT_ONLY-melding in Forever wijst naar wat Forever wél heeft (keys → Keys & macros/mykeys,
+     quest → questhint, gear → geartip, zone → zonetip, bosscard → bosses, fp → vluchttimer, map → wat past). De
+     koppeling kies jij en daarna controleer je hem. (CommandList.lua MIDNIGHT_ONLY / FOREVER_VERSION)
+   - F4 Quiet helpers (ForeverOverview.lua:1416-1693): rijen onder de juiste kop zetten. Nieuwe koppen mogen ("Tijdens
+     het levelen", "Beroepen en verzamelen"), in alle talen.
+   - F5 ForeverDirection.lua:146-155: een vlag "eerste keer gemeten" zodat het eerste talentpunt de vensters altijd
+     hertekent.
+   - F6 ForeverDirection.lua:396: toon "No choice" alleen bij how == "own".
+   - F7 Item-treffer in de bazengids: scrollen naar het item en het markeren. Na het laden van itemdata
+     ns.ForeverSearchReset() aanroepen.
+   - F8 Zoekhint en tooltip noemen boss en @boss/@raid/@item (enUS:6866/6868 + talen). De drie gelijke
+     dungeon-treffers krijgen elk een eigen kort achtervoegsel.
+   - F9 :upper() op vertaalde kopjes (ForeverOverview.lua:921 … 5778, ForeverRares.lua:646,
+     ForeverTravel.lua:1871/2412): één UTF-8-hulp voor accenten en Cyrillisch.
+   - F10 Quiet helpers-inleiding (ForeverOverview.lua:1738-1742) en de voettekst van het richting-venster
+     (ForeverDirection.lua:404): meet de hoogte en zet de rest eronder.
+   - F11 RelayoutTabs (ForeverOverview.lua:5734-5780): krimpen als de kolom voorbij H-16 komt.
+   - F12 ForeverGatherSpots.lua:686: een mislukte kaartmeting niet voor de hele sessie onthouden.
+   - F13 ForeverDungeonGuide.lua:844-959: focus vasthouden tot het scrollbereik bekend is, in plaats van 1 seconde.
+   - F14 Tandwiel-tooltip "Click again to go back" klopt niet (ForeverOverview.lua:2276-2285). Laat de klik echt
+     teruggaan, of pas de tekst aan.
+   - F15 Teksten laten kloppen: /mh pickup on|off (enUS:453) tegenover window|notice|off (:439); "Short notice"
+     tegenover "Notice"; 7 of 8 tabs (enUS:9277).
+   - NIET bouwen (ligt bij Rob; K1/K2/K4 zijn inmiddels beslist, zie hieronder): "één gedrag voor de twee
+     aanbevolen-knoppen", "meet-modules uitzetten", "KeybindRoles per class laden", "DelveCoach UNIT_TARGET".
+   - Let op voor M/F: mijn edits van vandaag verschoven regels in SettingsPage.lua, SettingsDefs.lua (+10 rond 800),
+     CommandList.lua, UI.lua (+33 rond 1055), Core.lua en ErrorLog.lua. Zoek op inhoud, niet op regelnummer.
+   ⏭️ **Daarna blok F (F1-F15) en blok K** (Robs keuzes via Sparring, letterlijk):
+   - K1 Edit Mode-back-ups: *"Alleen actieve layout (Aanbevolen)"*. Alleen de actieve layout bewaren; terugzetten
+     blijft werken; keyBlockLayoutSaved liefst alleen wat het toetsenblok verandert; kopieën van verdwenen layouts
+     opruimen; offline test bewijst dat undo werkt.
+   - K2 Toegankelijkheid: *"Nee, laten staan (Aanbevolen)"*. mh_csSpeak en mh_accessAlert op KEEP_ON_RECOMMENDED, en
+     de sectieknop (SectionToRecommended) spaart ze ook. (Vervangt "NIET" uit M2.)
+   - K3 *"Ja, met twee keuzes (Aanbevolen)"*: knop onderaan de instellingen, vraagt eerst; keuze 1 "alleen
+     instellingen", keuze 2 "ook mijn gegevens". Midnight én Forever.
+   - K4 Vault-herinnering: *"Alleen popup + icoon (Aanbevolen)"*. Standaard alleen popup + minimap-icoon; chat en
+     pulseren zelf aan te zetten. Bestaande spelers die het zelf instelden NIET aanraken; alleen de standaard.
+   FAQ-tab wacht nog op Robs vragenlijst (Sparring stuurt). ForeverWelcomeBack.lua NIET aanraken.
+
+## ✅ Het vorige lijstje 'Ouder, maar nog niet af' (vervangen bij deze splitsing)
+
+De historie is afgesplitst (2 sep en 6 nov). Deze secties lezen daar nog als OPEN, dus ze
+staan hier bij naam — een openstaand punt mag niet verdwijnen door oud te zijn.
+
+⚠️ Bewust te ruim: de lijst kijkt alleen naar de kop. Is een punt af, zet een stukje van de
+kop met de reden in `KNOWN_DONE` in `tools/split_handoff.py` en draai
+`python "<repo>/tools/_probe.py" run split_handoff --reindex --write`. Niet met de hand
+bewerken: dan loopt de lijst binnen een week uit de pas met het archief.
+
+- ▶▶▶ VOOR MORGEN (4 dec) — eerst doen
+- ▶▶ VOLGENDE BOUWCHAT (21 nov, avond): nieuwe Forever-reeks "leren van Polestar/FlowUp" — punt 4 en 2 GEBOUWD, 1 = B, 3 rust
+- ▶▶ VOLGENDE BOUWCHAT: Forever-overzicht "D" — stap 1 en 3 gebouwd; stap 2 wacht op Robs screenshots (20 nov, avond)
+- ⏭️ VOLGENDE BOUWCHAT (Bouwchat 17-11 (3) draagt over; laatste commit 542715e, alles gepusht, geen release)
+- ▶ OPEN OPDRACHT: `/mh selftest` + vensterlijst (opdracht 7, sparring-chat; Rob: "niks later", dus al op 11 nov)
+- 🔜 OPEN na 28 okt (overdracht naar de bouwchat van 29 okt)
+- 🔜 OPEN na 26 okt (overdracht naar de bouwchat van 27 okt)
+- 🔜 OPEN na 23 okt (overdracht naar de bouwchat van 24 okt)
+- 🌅 VOLGENDE CHAT EERST (stand eind 16 okt; bouwchat gearchiveerd door Rob)
+- 🌅 16 okt — MORGEN EERST (Rob, 15 okt nacht: "onthoud dit dan kunnen we morgen verder")
+- (verslag) 🔴 VOOR MORGEN — Venom Lancer Ori'kassi is geen rare maar een SCENARIO
+- 🔴 9 sep — de weekly-vinkjes rusten op bewijs dat niets waard is (OPEN)
+- 🆕 30 aug — waar komen onaangeleerde recepten vandaan? (OPEN)
+- 🔵 OPEN 29 aug — de SMC-pin zet TWEE waypoints, plus één die niemand vroeg
+- 💡 ROB-VERZOEK 19 AUG — "dit soort info moeten wij ook gaan bieden!!!"
+- 🎯 MORGEN 19 AUG — PRIORITEIT: de EU-seizoensstart
+- ⚠️ OPEN, en het raakt alle vertaalwerk
+- 🌅 MORGENVROEG — twee dingen, en Rob brengt data mee
+- 🔴 De grootste openstaande vraag (Rob, 11 aug)
+- ⏳ Wacht op Rob
+
+📌 Al het afgeronde werk staat in het archief; daar wordt niets meer aan
+toegevoegd. Nieuwe regels horen bovenaan dit bestand.
 
 ## ▶▶▶ 11 dec (Bouwchat 11-12) — de stand
 
