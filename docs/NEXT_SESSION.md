@@ -17,6 +17,23 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 16 dec (Bouwchat 16-12) — de stand
 
+🛡️ **TANK-ALARM + PARTYPROBE (Bouwchat 16-12 (2))** — Rob via Sparring 16-12: *"beide ja"*. Legacy-adviesregel NIET
+   gebouwd (Rob besliste nog niet). Geen release.
+   - GEMETEN (Forever DB2 GlobalStrings 71427, 6 talen): COMBAT_THREAT_DECREASE_2 "Losing Threat" (de Bedrohung sinkt,
+     fr Perte de menace, es Perdiendo amenaza, pt Perdendo ameaça, ru Снижение уровня угрозы), _1 "Changed Target!",
+     UNIT_NAMEPLATES_THREAT_DISPLAY "Aggro Display" (de Aggroanzeige …), _HEALTHBAR_COLOR "Health Bar Color", TANK
+     (de **Schutz**, fr Tank, es/pt Tanque, ru Танк). In de code komen ze uit de client (rawget), Engels als terugval.
+   - ForeverThreat.lua: `ns.ForeverIsTank()` (groepsrol TANK, of Warrior richting 3 = Protection AFGELEID uit de
+     boomvolgorde, of ForeverStatDef-rol "tank" = Prot Paladin / Feral-beer). Ticker 0,25 s alleen in een gevecht;
+     alarm alleen bij een daling op HETZELFDE target (reset bij target-wissel en gevechtsbegin). `ns.db.foreverTankAlarm`
+     nil = niet gekozen = uit. `/mh threat alarm [on|off|test|reset]`; test gaat door dezelfde Fire().
+   - NewChoices.lua kaart "tankalarm" (bodyFn = uitleg + tip), alleen als tank en nog niet gekozen.
+   - `/mh threat partyprobe`: 30 s, vak bovenaan met SetText(naam) per party1-4target; telt name/icon ok/secret/nil per
+     fight/calm in `ns.db.foreverPartyTargetProbe`. Secret wordt nooit vergeleken of aan tekst geplakt.
+   - NIET gemeten: of het alarm in het echt afgaat (status-dalingen in een dungeon), en of het venster van New choices
+     de kaart op een tank laat zien. TESTLIJST "16 dec (tank-alarm + meting doel van groepsleden)".
+   - Niet gedaan (optie voor later): een schakelaar in Quiet helpers; nu alleen de kaart en /mh threat alarm.
+
 ⏱️ **AFTELCIJFER OP DE DEBUFFRAND (Bouwchat 16-12 (2))** — Party Target Master idee 1, via Sparring 16-12 na Robs
    kleurtest (GEMETEN 16 dec, screenshot dungeon: paars bij curse op Ima en Ragnor; TESTLIJST afgevinkt). Geen release.
    - GEMETEN: het engine-vakje van de rand heeft SetDurationText/SetDurationCooldown/SetDurationBar (Robs

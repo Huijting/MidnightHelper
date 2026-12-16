@@ -26,6 +26,18 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever: tank-alarm op je eigen target + meting doel van groepsleden (Rob, 16 dec) — ✅ JA (Rob via Sparring 16-12: *"beide ja"*) · GEBOUWD 16 dec, wacht op test (TESTLIJST "16 dec (tank-alarm + meting doel van groepsleden)")
+- Bron: tank-meting 2 (GEMETEN 16 dec: alleen je eigen target geeft threat; al het andere secret), advies Bouwchat
+  16-12 (2) via Sparring, Rob: *"beide ja"*. Rob eerder over nieuwe dingen: *"Als die maar wel bij nieuwe gebruikers eerst
+  gevraagd wordt: wil je het hebben, ja of nee?"*
+- (a) Gebouwd: `ForeverThreat.lua` alarm "Losing Threat" (status 3→2) en "Changed Target!" (2/3→0/1), de woorden van de
+  client, met geluid via ns.FireAccessibleAlert; alleen voor tanks; uit tot de speler kiest (New choices-kaart
+  "tankalarm"); tip "Aggro Display" → "Health Bar Color" (clientnamen GEMETEN in 6 talen). `/mh threat alarm
+  [on|off|test|reset]`.
+- (b) Alleen een meting: `/mh threat partyprobe` (UnitName + GetRaidTargetIndex van party1-4target, en of SetText de
+  naam toont). Idee 2 zelf wacht op die uitslag.
+- Voor wie: N (tanks). Spel: F. Werk: klein (AFGELEID).
+
 ### Forever: Legacy klikbaar maken in Your path (Rob, 16 dec) — ✅ JA (Rob via Sparring 16-12: *"jou advies"*) · GEBOUWD 16 dec, wacht op test (TESTLIJST "16 dec (Legacy klikbaar in Your path)")
 - Bron: Rob via Sparring 16-12, letterlijk, bij de Now-tooltip ("You have 1 unused Legacy Points…"): *"Kunnen we dat
   hier ook klikbaar maken, dat hij automatisch dat Legacy Points-venster opent?"*

@@ -9404,6 +9404,13 @@ ns._mhLocales.enUS = {
 	-- added to the line above only when a key is set; and the click line on the Now node in Your path (%s = LEGACY_BUTTON).
 	FLEGACY_KEY_FMT = "Or press %s.",
 	FLEGACY_CLICK_FMT = "Click to open %s.",
+	-- 16 Dec 2026: tank alarm (ForeverThreat.lua). The alarm itself uses the client's COMBAT_THREAT_DECREASE_1/2; the tip's
+	-- %s = the client's UNIT_NAMEPLATES_THREAT_DISPLAY ("Aggro Display") and ..._HEALTHBAR_COLOR ("Health Bar Color").
+	FTANKALARM_SW = "Tank alarm",
+	NEWC_TANKALARM_BODY = "New, for tanks: a warning with a sound when the enemy you have targeted stops attacking you, or when you are about to lose it. Only your own target: the game does not let addons see the others. Off until you choose.",
+	FTANKALARM_TIP_FMT = "Tip for the other enemies: in the game's options, set \"%s\" to \"%s\". The game then colours every nameplate whose enemy is not on you.",
+	FTANKALARM_ON = "Tank alarm on.",
+	FTANKALARM_OFF = "Tank alarm off. Switch it on again with /mh threat alarm on.",
 	-- Camping step 1 (ForeverCamp.lua, 17 Nov 2026). %s = the client's names of Welcoming Campfire and Camp Benefits.
 	FCAMP_SIT_FMT = "There is a campfire near you: sit down close to it (crafting is fine, walking is not). After 1 minute of %s you get %s for 1 hour.",
 	FCAMP_BAG_SLEEP_FMT = "You are at a sleeping bag: lie down in it. Every minute gives one stack of %s (+1%% experience each); you have %d of %d.",

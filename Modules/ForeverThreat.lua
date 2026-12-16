@@ -445,11 +445,307 @@ local function StartTankProbe()
 	print(P .. "tank probe: 30 s, reading every nameplate once a second. Tank a pull now (best in a dungeon). Nothing shows on screen.")
 end
 
---- /mh threat [show | on | off | tankprobe]
+--------------------------------------------------------------------------------
+-- Tank alarm (16 Dec 2026). Rob via Sparring 16-12, verbatim: "beide ja" (on the advice after tank probe 2).
+-- GEMETEN (Rob's foreverTankProbe, dungeon, 16 Dec 11:43): only the token "target" gives threat (28 of 29 readable:
+-- tanking true 21x, false 7x, status 3/2/0); nameplates, partyNtarget, targettarget and mouseover are nil or secret,
+-- and "is its target me" is secret everywhere. So the alarm watches YOUR OWN target only:
+--   status 3 -> 2 = "you are losing it"   (the client's own words COMBAT_THREAT_DECREASE_2 "Losing Threat")
+--   status 2/3 -> 0/1 = "it is not on you" (COMBAT_THREAT_DECREASE_1 "Changed Target!")
+-- GEMETEN in Forever DB2 GlobalStrings 71427: those two strings and the nameplate option UNIT_NAMEPLATES_THREAT_DISPLAY
+-- "Aggro Display" with UNIT_NAMEPLATES_THREAT_DISPLAY_HEALTHBAR_COLOR "Health Bar Color" (the tip for the other enemies).
+-- Only for a tank; off until the player chooses (Rob: new things are asked first, the New choices card, NewChoices.lua).
+-- The alert goes through ns.FireAccessibleAlert (text in the middle + the raid warning sound); /mh threat alarm test
+-- uses the same Fire(). /mh threat alarm = the decision and why (silence rule).
+--------------------------------------------------------------------------------
+local alarmWhy, alarmLast, alarmPrev, alarmTicker = "not checked yet", nil, nil, nil
+
+local function Client(key, fallback)
+	local v = rawget(_G, key)
+	return (type(v) == "string" and v ~= "") and v or fallback
+end
+
+--- nil = not chosen yet (off), true / false = the player's choice.
+function ns.ForeverTankAlarmChoice()
+	if type(ns.db) ~= "table" then
+		return nil
+	end
+	return ns.db.foreverTankAlarm
+end
+
+function ns.IsForeverTankAlarmOn()
+	return type(ns.db) == "table" and ns.db.foreverTankAlarm == true
+end
+
+--- Is this character a tank? true / false, and why.
+function ns.ForeverIsTank()
+	if UnitGroupRolesAssigned then
+		local ok, r = pcall(UnitGroupRolesAssigned, "player")
+		if ok and not Secret(r) and r == "TANK" then
+			return true, "group role Tank"
+		end
+	end
+	local _, token = UnitClass("player")
+	-- Warrior: Protection is tree 3 (AFGELEID from the tree order Arms, Fury, Protection; ForeverMainStats has no tank
+	-- row for it, the Warrior's class row is used for every tree).
+	if token == "WARRIOR" and ns.GetForeverDirection then
+		local okD, band = pcall(ns.GetForeverDirection)
+		if okD and band == 3 then
+			return true, "Warrior, direction Protection"
+		end
+	end
+	if token and ns.ForeverStatDef then
+		local okS, _, role = pcall(ns.ForeverStatDef, token)
+		if okS and role == "tank" then
+			return true, "direction: tank (Protection Paladin or Feral as a bear)"
+		end
+	end
+	return false, "not a tank (no Tank group role, no tank direction)"
+end
+
+--- The tip for the enemies MH cannot see: the game's own nameplate option, in this client's words.
+function ns.ForeverTankAlarmTip()
+	return ns:L("FTANKALARM_TIP_FMT"):format(Client("UNIT_NAMEPLATES_THREAT_DISPLAY", "Aggro Display"),
+		Client("UNIT_NAMEPLATES_THREAT_DISPLAY_HEALTHBAR_COLOR", "Health Bar Color"))
+end
+
+--- The one door to the screen, for the real alarm and for /mh threat alarm test.
+local function Fire(kind)
+	local msg = kind == "losing" and Client("COMBAT_THREAT_DECREASE_2", "Losing Threat")
+		or Client("COMBAT_THREAT_DECREASE_1", "Changed Target!")
+	local fired = ns.FireAccessibleAlert and ns.FireAccessibleAlert(msg, true, 1.5)
+	alarmLast = { kind = kind, at = GetTime(), fired = fired and true or false }
+end
+
+local function AlarmTick()
+	if not ns.IsForeverTankAlarmOn() then
+		alarmWhy = ns.ForeverTankAlarmChoice() == nil and "not chosen yet, so off (the New choices card asks tanks)"
+			or "switched off (/mh threat alarm on)"
+		alarmPrev = nil
+		return
+	end
+	local tank, tw = ns.ForeverIsTank()
+	if not tank then
+		alarmWhy, alarmPrev = tw, nil
+		return
+	end
+	local okC, can = pcall(UnitCanAttack, "player", "target")
+	if not UnitExists("target") or not okC or Secret(can) or not can then
+		alarmWhy, alarmPrev = "no enemy targeted", nil
+		return
+	end
+	local ok, _, status = pcall(UnitDetailedThreatSituation, "player", "target")
+	if not ok or Secret(status) or type(status) ~= "number" then
+		alarmWhy = "the threat on your target is not readable now (" .. (not ok and "error" or (Secret(status) and "secret"
+			or "nil")) .. "): silent"
+		return
+	end
+	if alarmPrev and alarmPrev >= 3 and status == 2 then
+		Fire("losing")
+	elseif alarmPrev and alarmPrev >= 2 and status <= 1 then
+		Fire("lost")
+	end
+	alarmPrev = status
+	alarmWhy = ("watching your target (threat status %d; 3 = firmly on you)"):format(status)
+end
+
+do
+	local aev = CreateFrame("Frame")
+	aev:RegisterEvent("PLAYER_REGEN_DISABLED")
+	aev:RegisterEvent("PLAYER_REGEN_ENABLED")
+	aev:RegisterEvent("PLAYER_TARGET_CHANGED")
+	aev:SetScript("OnEvent", function(_, event)
+		alarmPrev = nil -- a new target or a new fight: only a drop on the same target counts
+		if event == "PLAYER_REGEN_DISABLED" then
+			if ns.IsForeverTankAlarmOn() and not alarmTicker and C_Timer and C_Timer.NewTicker then
+				alarmTicker = C_Timer.NewTicker(0.25, AlarmTick)
+			end
+			AlarmTick()
+		elseif event == "PLAYER_REGEN_ENABLED" then
+			if alarmTicker then
+				alarmTicker:Cancel()
+				alarmTicker = nil
+			end
+		end
+	end)
+end
+
+function ns.SetForeverTankAlarm(on)
+	if type(ns.db) == "table" then
+		ns.db.foreverTankAlarm = on and true or false
+	end
+	if not on and alarmTicker then
+		alarmTicker:Cancel()
+		alarmTicker = nil
+	end
+	alarmPrev = nil
+end
+
+local function AlarmSlash(sub)
+	if sub == "on" or sub == "off" then
+		ns.SetForeverTankAlarm(sub == "on")
+		print(P .. ns:L(sub == "on" and "FTANKALARM_ON" or "FTANKALARM_OFF"))
+		if sub == "on" then
+			print(P .. ns.ForeverTankAlarmTip())
+		end
+		return
+	end
+	if sub == "test" then
+		Fire("losing")
+		print(P .. "tank alarm test: \"" .. Client("COMBAT_THREAT_DECREASE_2", "Losing Threat")
+			.. "\" through the same door as the real alarm" .. (alarmLast and alarmLast.fired and "" or " (it waited: another alert was just shown)"))
+		return
+	end
+	if sub == "reset" then
+		if type(ns.db) == "table" then
+			ns.db.foreverTankAlarm = nil
+		end
+		print(P .. "tank alarm: back to \"not chosen yet\" (off); /mh new shows the card again for a tank.")
+		return
+	end
+	AlarmTick()
+	local c = ns.ForeverTankAlarmChoice()
+	local tank, tw = ns.ForeverIsTank()
+	print(P .. ("tank alarm: %s — %s"):format(ns.IsForeverTankAlarmOn() and "on" or "off", alarmWhy))
+	print(("  choice: %s; tank: %s (%s); watching in a fight: %s"):format(c == nil and "not chosen yet" or tostring(c),
+		tank and "yes" or "no", tw, alarmTicker and "yes" or "no"))
+	if alarmLast then
+		print(("  last alarm: %s, %.0f s ago%s"):format(alarmLast.kind == "losing" and "losing it" or "not on you",
+			GetTime() - alarmLast.at, alarmLast.fired and "" or " (not shown: another alert was just up)"))
+	else
+		print("  last alarm: none since the /reload")
+	end
+	print("  " .. ns.ForeverTankAlarmTip())
+	print("  /mh threat alarm on|off|test|reset")
+end
+
+--------------------------------------------------------------------------------
+-- Party target probe (16 Dec 2026, Party Target Master idea 2; Rob via Sparring 16-12: "beide ja"). ONLY a measurement:
+-- for party1-4target, once a second for 30 s: does it exist, is UnitName readable / secret / nil, is GetRaidTargetIndex
+-- readable / secret, in or out of a fight. And: does a FontString show the name when it is secret (SetText of the
+-- value itself, never compared or joined)? A small box at the top of the screen shows the four names for those 30 s,
+-- so Rob can SEE it. Everything goes to ns.db.foreverPartyTargetProbe (/reload writes it to disk).
+--------------------------------------------------------------------------------
+local ptProbe, ptTimer, ptBox
+
+local function Kind(v)
+	-- Secret first: even `v == nil` must not touch a secret value.
+	if Secret(v) then
+		return "secret"
+	end
+	if v == nil then
+		return "nil"
+	end
+	return "ok"
+end
+
+local function PtBox()
+	if ptBox then
+		return ptBox
+	end
+	local f = CreateFrame("Frame", nil, UIParent, "BackdropTemplate")
+	f:SetSize(260, 98)
+	f:SetPoint("TOP", UIParent, "TOP", 0, -120)
+	f:SetFrameStrata("HIGH")
+	f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8" })
+	f:SetBackdropColor(0, 0, 0, 0.7)
+	f.head = f:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+	f.head:SetPoint("TOP", 0, -6)
+	f.head:SetText("MH probe: party targets (30 s)")
+	f.rows = {}
+	for i = 1, 4 do
+		local label = f:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+		label:SetPoint("TOPLEFT", 8, -8 - i * 18)
+		label:SetText("party" .. i .. "target:")
+		local val = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+		val:SetPoint("LEFT", label, "RIGHT", 6, 0)
+		val:SetWidth(160)
+		val:SetJustifyH("LEFT")
+		f.rows[i] = val
+	end
+	f:Hide()
+	ptBox = f
+	return f
+end
+
+local function PtTick()
+	local pr = ptProbe
+	if not pr then
+		return
+	end
+	pr.ticks = pr.ticks + 1
+	local fight = InCombatLockdown and InCombatLockdown() and "fight" or "calm"
+	local box = PtBox()
+	for i = 1, 4 do
+		local u = "party" .. i .. "target"
+		local c = pr.units[u]
+		local okE, ex = pcall(UnitExists, u)
+		local exists = okE and not Secret(ex) and ex and true or false
+		if exists then
+			local okN, name = pcall(UnitName, u)
+			local nk = okN and Kind(name) or "error"
+			c[fight .. "_name_" .. nk] = (c[fight .. "_name_" .. nk] or 0) + 1
+			local okR, ri = pcall(GetRaidTargetIndex, u)
+			local rk = okR and Kind(ri) or "error"
+			c[fight .. "_icon_" .. rk] = (c[fight .. "_icon_" .. rk] or 0) + 1
+			-- Show it: SetText with the value itself (a secret is never compared or joined to other text).
+			local okT = okN and nk ~= "nil" and pcall(box.rows[i].SetText, box.rows[i], name)
+			c["settext_" .. (okT and "ok" or "failed")] = (c["settext_" .. (okT and "ok" or "failed")] or 0) + 1
+			if not okT then
+				box.rows[i]:SetText(nk)
+			end
+			if #pr.samples < 40 then
+				pr.samples[#pr.samples + 1] = ("t%d %s %s: name %s, icon %s, SetText %s"):format(pr.ticks, fight, u, nk, rk,
+					okT and "ok" or "failed")
+			end
+		else
+			c[fight .. "_none"] = (c[fight .. "_none"] or 0) + 1
+			box.rows[i]:SetText("-")
+		end
+	end
+	if pr.ticks >= 30 then
+		if ptTimer then
+			ptTimer:Cancel()
+		end
+		ptTimer = nil
+		pr.done = date and date("%Y-%m-%d %H:%M")
+		box:Hide()
+		print(P .. "party target probe done. Did you see the names in the box? Tell Sparring, then /reload (foreverPartyTargetProbe).")
+		ptProbe = nil
+	end
+end
+
+local function StartPartyTargetProbe()
+	if ptProbe then
+		print(P .. "party target probe already running (" .. ptProbe.ticks .. "/30 s).")
+		return
+	end
+	ptProbe = { ticks = 0, units = {}, samples = {}, started = date and date("%Y-%m-%d %H:%M") }
+	for i = 1, 4 do
+		ptProbe.units["party" .. i .. "target"] = {}
+	end
+	if type(ns.db) == "table" then
+		ns.db.foreverPartyTargetProbe = ptProbe -- the same table: it fills while it runs
+	end
+	PtBox():Show()
+	ptTimer = C_Timer.NewTicker(1, PtTick)
+	print(P .. "party target probe: 30 s, once a second. Best in a group, first out of a fight, then in one. A small box at the top shows what the game gives.")
+end
+
+--- /mh threat [show | on | off | tankprobe | alarm … | partyprobe]
 function ns.ForeverThreatSlash(arg)
 	arg = (arg or ""):lower()
 	if arg == "tankprobe" then
 		StartTankProbe()
+		return
+	end
+	if arg == "partyprobe" then
+		StartPartyTargetProbe()
+		return
+	end
+	local sub = arg:match("^alarm%s*(.*)$")
+	if sub then
+		AlarmSlash(sub)
 		return
 	end
 	if arg == "on" or arg == "off" then

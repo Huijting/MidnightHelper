@@ -433,6 +433,34 @@ local CARDS = {
 			}
 		end,
 	},
+	-- 16 Dec 2026 (Rob via Sparring 16-12, verbatim: "beide ja"; asked first, as Rob wants for new things): the tank
+	-- alarm (ForeverThreat.lua). Only for a tank who has not chosen yet; off until then. Same on/off as /mh threat alarm.
+	{
+		id = "tankalarm",
+		head = "FTANKALARM_SW",
+		bodyFn = function()
+			return ns:L("NEWC_TANKALARM_BODY") .. "\n\n" .. (ns.ForeverTankAlarmTip and ns.ForeverTankAlarmTip() or "")
+		end,
+		avail = function()
+			if not (ns.IS_FOREVER and ns.SetForeverTankAlarm and ns.ForeverIsTank and ns.ForeverTankAlarmChoice) then
+				return false
+			end
+			return ns.ForeverTankAlarmChoice() == nil and ns.ForeverIsTank() and true or false
+		end,
+		buttons = function()
+			local on = ns.IsForeverTankAlarmOn and ns.IsForeverTankAlarmOn() and true or false
+			local function set(v)
+				return function()
+					ns.SetForeverTankAlarm(v)
+					print(PREFIX .. ns:L(v and "FTANKALARM_ON" or "FTANKALARM_OFF"))
+				end
+			end
+			return {
+				{ text = ns:L("NEWC_ON"), current = on, click = set(true) },
+				{ text = ns:L("NEWC_OFF"), current = not on, click = set(false) },
+			}
+		end,
+	},
 	-- Midnight's own group panel (PartyTargets.lua). Rob's first sentence about this window, 12 Nov 2026: "Misschien ook
 	-- een idee om dit met de party targets te doen, dan weten mensen gelijk dat we het hebben". Same on/off as
 	-- /mh partytargets and the setting.

@@ -35,6 +35,21 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 16 dec (tank-alarm + meting doel van groepsleden) — FOREVER (`/reload` is genoeg)
+
+Rob via Sparring 16-12: *"beide ja"*. Met een TANK-character (groepsrol Tank, of richting Protection / Feral als beer).
+- [ ] Na de `/reload` vraagt het venster "New choices" (of `/mh new`) met de kaart "Tank alarm": aan of uit. Onderaan
+      de kaart staat de tip "zet "Aggro Display" op "Health Bar Color"". Op een niet-tank-character komt die kaart niet.
+- [ ] Kies **On**. Typ `/mh threat alarm test`: midden in je scherm "Losing Threat" met het raid-warning-geluid.
+- [ ] In een dungeon: tank een mob die je als target hebt. Raakt een groepslid hem bijna van je af: "Losing Threat" +
+      geluid. Gaat hij echt naar iemand anders: "Changed Target!" + geluid. (Een ander target kiezen geeft geen alarm.)
+- [ ] Na het gevecht: `/mh threat alarm` zegt "tank: yes (...)" en bij "last alarm" welke het laatst was.
+- [ ] De tip proberen: Opties van het spel, zoek "Aggro Display", kies "Health Bar Color". Een mob die niet op jou zit
+      krijgt dan een andere kleur naamplaat (dat doet het spel zelf).
+- [ ] MEETING voor idee 2 (doel van een groepslid): in een groep `/mh threat partyprobe`. 30 s lang staat bovenaan een
+      klein vak met "party1target: …" t/m 4. Eerst buiten een gevecht, dan een gevecht in. Zie je NAMEN in het vak, of
+      alleen "secret"/"-"? Zeg het tegen Sparring, daarna `/reload` (Sparring leest foreverPartyTargetProbe).
+
 ## 16 dec (aftelcijfer op de debuffrand) — FOREVER (`/reload` is genoeg)
 
 Party Target Master idee 1 (Rob: *"ik volg je advies"*, na de kleurtest). Groepspaneel aan, een debuff die jij kunt
