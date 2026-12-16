@@ -41,7 +41,18 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      `map =` in het bestand en het zijn instance-Map-id's (kop r.13). Advies aan Sparring: het bestand toevoegen aan
      `MAP_IS_INSTANCE` in `tools/data_check.py` (zoals ForeverDungeons.lua op 15 nov). ✅ GEDAAN na Sparrings ja
      (controleronde-vaste-ja). GEMETEN `run data_check --c2`: 0 nakijken, instance 28 → 31, map 77 → 74, controles OK.
-   - Daarna: GEEN nieuwe klus (Sparring 16-12). Wacht op Rob. Hyjal-tokens en idee 9 B staan op "later", door Rob nog
+   - Daarna: GEEN nieuwe klus (Sparring 16-12). Wacht op Rob.
+
+📦 **WAYLAID CRATES + MAGE STUDY: TESTS TERUG (Bouwchat 16-12)** — Rob via Sparring 16-12, letterlijk: *"ik volg je
+   advies"* (nu testen; goed = site mag). De 11 punten uit TESTLIJST_ARCHIEF (21 nov, "vervallen, niet getest") staan
+   nu in TESTLIJST "16 dec (Forever: Waylaid Crates en mage Study …)". Eerst in de code nagekeken (GEMETEN 16 dec):
+   `/mh crates` en `crates test` (ForeverCrates.lua r.481-531, Core.lua r.4933), tooltipregels FCRATE_*, Find → In town
+   "Deliver crates" en "Library (Study)" (ForeverVendors.lua r.64), Quiet helpers FCRATE_SW (ForeverOverview.lua
+   r.1484), Comprehension-kaartje (ForeverProfGuide.lua r.233-242), Study-tooltip (r.144-154), Do this now
+   FDONOW_STUDY_READY_FMT (ForeverDoNow.lua r.633). SITE_SEIN "21 nov Waylaid Crates": "Mag op de site: na Robs test
+   (16 dec)". Geen release.
+   - Party Target Master (Sparring 16-12): Rob koos idee 1 = aftelcijfer op de debuffrand van het groepspaneel. Bouwen
+     pas NA Robs kleur-test bij een echte poison. Idee 2 (doel van een groepslid) pas na tank-meting 2. Nu niets. Hyjal-tokens en idee 9 B staan op "later", door Rob nog
      niet gestart.
 
 ## ▶▶▶ 15 dec (Bouwchat 15-12) — de stand

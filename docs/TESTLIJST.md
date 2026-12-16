@@ -35,6 +35,41 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 16 dec (Forever: Waylaid Crates en mage Study — terug uit het archief) — FOREVER (`/reload` is genoeg)
+
+Rob via Sparring 16-12, letterlijk: *"ik volg je advies"* (advies: nu testen; goed = de site-chat mag het op de site
+zetten). Gebouwd op 21 nov, zit sinds 5.7.0 in de addon. Deze punten stonden in het archief als "vervallen, niet getest".
+Op 16 dec in de code nagekeken: alles bestaat nog.
+
+**Waylaid Crates** (een character van level 10 of hoger):
+- [ ] Typ `/mh crates`. In de chat staan nu: je Merchant's Favor, je rang bij je handelsgroep (Alliance: Azeroth
+      Commerce Authority, Horde: Durotar Supply and Logistics), of je eerste Shipping Label al gedaan is, en bij wie je
+      inlevert. Daarna `/reload` en zeg het tegen Sparring: die leest dan wat de game over je kratten zegt.
+- [ ] Muis op een krat met een soort erachter, bijvoorbeeld "Waylaid Crate: Apprentice Herbs". Onder de tooltip staat een
+      gele regel "fill it with ONE of these bundles". Daaronder elke bundel met "you have N", met een groen vinkje als je
+      genoeg hebt en een rood kruisje als dat niet zo is. Kloppen de aantallen met je tassen en bank? Maak een screenshot.
+- [ ] Muis op een lege "Waylaid Crate": de regel "Right-click to read the label …".
+- [ ] Muis op een dichte (verzegelde) krat of een Shipping Label: "Deliver it to Marcy Baker" (Alliance) of "Dokimi"
+      (Horde), met de zone en de afstand. Heb je je eerste label nog niet ingeleverd, dan staat er ook een regel "Your
+      first shipping label gives once …".
+- [ ] Komt er een verzegelde krat of een Shipping Label in je tas, dan verschijnt een klein venster "…: ready to deliver"
+      met een knop "Show the way". Zet die knop de pijl naar Marcy Baker (Redridge Mountains) of Dokimi (The Barrens)?
+      Klopt de plek? Geen krat bij de hand? Typ `/mh crates test`, dan zie je het venster meteen.
+- [ ] Hoofdvenster → Find → In town → "Deliver crates": één regel voor jouw kant, met bovenaan je Favor en je rang.
+      "Show the way" zet de pijl.
+- [ ] Hoofdvenster → Quiet helpers → zet "Help with Waylaid Crates" uit. Nu komen er geen regels in de tooltip en geen
+      venster meer. Zet hem daarna weer aan.
+
+**Mage: waar je Study kunt doen** (een mage die Study kent):
+- [ ] Hoofdvenster → Overview → Professions → het Comprehension-kaartje. Daar staat een regel "Library for Study: Garion
+      Wendell, Stormwind City, …" (Alliance) of "Owen Thadd, Undercity, …" (Horde), en een regel "Light Feather: you have
+      N. Not sold by vendors …".
+- [ ] Hoofdvenster → Find → In town → "Library (Study)": één regel voor jouw kant. "Show the way" zet de pijl naar de
+      bibliothecaris. Andere classes zien deze regel niet.
+- [ ] Open je spellbook en zet de muis op Study: dezelfde twee regels staan onder de tooltip van het spel.
+- [ ] Is Study klaar (geen wachttijd meer)? Dan staat bij Do this now, bij de tips: "Study is ready. Library for Study: …".
+      Werkt Study echt als je bij die bibliothecaris staat?
+
 ## 16 dec (raidgids Barrow Deeps: Honored + Umbrinoth) — FOREVER (`/reload` is genoeg)
 
 - [ ] Open de bazengids in Forever, kopje Raids, **The Barrow Deeps**. Bovenaan bij de uitleg over de deur staat nu:

@@ -1353,6 +1353,10 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 - Tag + commit:   v5.7.0 (commit: zie git log, "Forever: Waylaid Crates")
 - Status:         staat op CurseForge
 - Mag op de site: nee (in bouw, niet getest)
+                  Mag op de site: na Robs test (16 dec). Rob via Sparring 16-12, letterlijk: *"ik volg je advies"*
+                  (advies: nu testen, goed = de site-chat mag het op de site zetten). De mage Study-tip (eigen kop
+                  hier ontbreekt; zie 5.7.0 hierboven) hoort bij dezelfde test. Test: TESTLIJST "16 dec (Forever:
+                  Waylaid Crates en mage Study …)".
 - Speler ziet:    in de tooltip van een krat elke bundel die erin mag en hoeveel je hebt (tassen + bank); een verzegelde
                   krat of Shipping Label zegt bij wie je inlevert (Marcy Baker / Dokimi); komt er een in je tas, dan een
                   klein venster met Show the way. In Find -> In town: "Deliver crates", met je Merchant's Favor en rang.
