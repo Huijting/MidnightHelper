@@ -35,6 +35,15 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 16 dec (raidgids: spellnamen in je eigen taal) — FOREVER (`/reload` is genoeg)
+
+Alleen te zien met de spel-taal op Deutsch, Français, Español, Português of Русский (Rob speelt Engels: dit hoeft
+alleen als je toch eens een andere taal probeert; Cisca of een speler mag het ook).
+- [ ] **The Barrow Deeps**, raidgids, Chillhowl: in het Duits staat nu "Legt Bittere Kälte auf seinen Tank …" in
+  plaats van "Bitter Cold". Zo ook de andere bazen 1-8 (bv. Arcane Orb → "Arkane Kugel").
+- [ ] **Hyjal Summit**, Bandalar: in het Duits "Wildes Schlitzen" en "Zorn des Himmels" (was Wild Slash, Heaven's Wrath).
+- [ ] Bazennamen (Khalith, Sonya, Kathris …) blijven Engels: daar heeft het spel nog geen vertaling voor.
+
 ## 16 dec (raidgids: vier nieuwe regels) — FOREVER (`/reload` is genoeg)
 
 Rob via Sparring 16-12, op de 7 voorstellen: *"Advies"*.

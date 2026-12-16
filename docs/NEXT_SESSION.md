@@ -17,8 +17,23 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 16 dec (Bouwchat 16-12) — de stand
 
+✅ **CLIENTNAMEN RAIDGIDS — AF (Bouwchat 16-12 (4))**. Geen release. Verslag + tabel: `docs/forever/RAIDNAMES_2026-12-16.md`.
+   - GEMETEN (DB2 SpellName per locale, Forever build 71427; positieve controle 18435 Flammenatem; scratch raidnames.py
+     liep alle FDG_ONY/BAR/HY-regels van enUS naast de 5 packs + esMX): Onyxia al goed (spells, plaatsen AreaTable,
+     npc 9562/9077). Hyjal: alleen HY_1_D1 Wild Slash + HY_1_D2 Heaven's Wrath nog Engels → zelf gerepareerd.
+     Barrow Deeps: 25 spellnamen in bazen 1-8 nog Engels in alle 5 packs → 2 mh-writers (de/fr/ru en es/pt/esMX),
+     20 sleutels per taal; esMX 11 nieuwe regels (ForeverClassQuests_esMX.lua, na FDG_BAR_L_SHARD). Tweede meting na
+     de bouw: 0 spellnamen meer Engels.
+   - Blijven Engels (NIET te meten): bazen- en add-namen; Wowhead Forever deDE geeft "[Sonya Darkhallow]" en
+     "[Kathris]" (haken = geen vertaling). Corrupted Tears / Avatar + Spirits of Vengeance: spellnaam ≠ bewezen npc-naam.
+     "Blizzard" in ONY_INFO_FIRE en BAR_INFO_UMBRINOTH = het bedrijf.
+   - AFGELEID: Stalagmite Upheaval frFR "Soulèvement de stalagmite" (4 van 5 id's; 1320984 zegt "Agitation des
+     stalagmites"; welke id de cast is niet gemeten). ru: namen soms verbogen binnen «» (bv. «Снежную бурю»).
+   - TESTLIJST "16 dec (raidgids: spellnamen in je eigen taal)".
+   - Volgende: dungeons (zelfde werkwijze) — eerst melden bij Sparring.
+
 📥 **OPEN VOOR DE OPVOLGER (Bouwchat 16-12 (3))**:
-   1. **Clientnamen in ALLE raidgids-regels (de/fr/es/pt/ru)** — Sparring 16-12: bevestigde regelbreuk, de vaste ja van
+   1. ✅ AF (zie blok hierboven). **Clientnamen in ALLE raidgids-regels (de/fr/es/pt/ru)** — Sparring 16-12: bevestigde regelbreuk, de vaste ja van
       de controleronde geldt, als hele soort. Eén controle over ALLE `FDG_ONY_*`, `FDG_BAR_*`, `FDG_HY_*` in
       `Locales/ForeverClassQuests_{deDE,frFR,esES,ptBR,ruRU}.lua` (+ esMX-overrides): elke spellnaam/itemnaam = de
       naam van die client, gemeten in DB2 per locale (`run gamedata db2 SpellName ID=<id> --game forever --locale deDE`;
