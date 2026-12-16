@@ -51,6 +51,8 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   eerst gevraagd wordt: wil je het hebben, ja of nee?"* (op "standaard aan voor iedereen, uit te zetten in Quiet
   helpers"). GEBOUWD: New choices-kaart "distanceband" (On/Off) voor wie nog niets koos; tot de keuze staat de band uit.
   Komt nooit tegelijk met de rondleidingsvraag. `/mh distance reset` = opnieuw vragen. Meters: volgt de routepijl.
+- 16 dec, fijnere stappen. Rob: *"ik wil b proberen"* → meting: IsItemInRange geeft zonder item in de tas geen antwoord
+  (GEMETEN) → Rob, letterlijk: *"a"*. GEBOUWD: vakken uit wat MH al zeker meet ("within 10 yd", "10-28 yd", "28-30 yd").
 
 ### Forever groepspaneel ook als je alleen bent + rechtsklik kiest zelf curse of poison (Rob, 15 dec) — ✅ JA (Rob via Sparring 15-12) · GEBOUWD 15 dec, wacht op test (TESTLIJST "15 dec (groepspaneel ook alleen + rechtsklik …)")
 - Bron: Rob via Sparring 15-12: *"Kan ik er ook voor kiezen om ons groep-paneeltje ook te zien als ik alleen ben, … en dat

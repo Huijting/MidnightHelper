@@ -86,12 +86,14 @@ nieuwe gebruikers eerst gevraagd wordt: wil je het hebben, ja of nee?"*):
 
 **Afstandsband** (elke class):
 - [ ] Hoofdvenster → Quiet helpers → zet "Distance to your target" aan. Of typ `/mh distance on`.
-- [ ] Target een vijand. Onder je target frame staat een klein balkje: groen "Melee Range" of "30 yd range" (het getal
-      hangt af van je spells), rood "Out of range" als je te ver weg bent. Loop ernaartoe en weer weg: verandert het mee?
+- [ ] **Vakken (optie A, Rob: *"a"*).** Target een vijand en loop er langzaam naartoe. Het balkje zegt nu een vak in
+      plaats van één getal. Als Druid bijvoorbeeld: rood "Out of range" → "28-30 yd" → "10-28 yd" → "within 10 yd" →
+      groen "Melee Range" (in Cat/Bear Form). Welke grenzen je ziet, hangt af van je spells. Groen = een spell van je
+      komt erbij, oranje = alleen de afstandscheck van het spel zegt "dichtbij".
 - [ ] **Meters** (Rob: *"Kunnen we hier ook meters kiezen in plaats van yards?"*): zet de instelling van de routepijl
-      "Show route distance in meters" aan. Het balkje zegt nu bijvoorbeeld "27 m range" in plaats van "30 yd range"
-      (MH rekent zelf om: 30 yd = 27 m). Weer uit = weer yards. "Melee Range", "Target too close" en "Out of range"
-      blijven gelijk.
+      "Show route distance in meters" aan. Nu zegt het balkje bijvoorbeeld "9-26 m" in plaats van "10-28 yd" (MH rekent
+      zelf om: 1 yd = 0,9144 m). Weer uit = weer yards. "Melee Range", "Target too close" en "Out of range" blijven
+      gelijk.
 - [ ] Hunter: ga heel dicht bij een vijand staan, maar net niet in melee (zo'n 5-8 stappen). Staat er oranje "Target too
       close (Auto Shot)"?
 - [x] (Rob in het spel, 16 dec, via Sparring: *"buitenom en in gevecht afstands meting, maar volgens mij per 5 yards"*)

@@ -10,8 +10,9 @@ local _, ns = ...
 	How (all from the client, nothing typed in):
 	  - Your spellbook (C_SpellBook, Player bank): every active, harmful spell with a range (C_Spell.GetSpellInfo
 	    minRange / maxRange, C_Spell.IsSpellHarmful). One spell per distinct range is kept.
-	  - Each of those: C_Spell.IsSpellInRange(spell, "target"). The band shows the SMALLEST range you are inside
-	    ("≤ 30 yd"). Inside no range at all = "out of range" (beyond your longest spell).
+	  - Each of those: C_Spell.IsSpellInRange(spell, "target"), plus CheckInteractDistance ~10 and ~28 yd. Since option A
+	    (16 Dec 2026, Rob: "a") the band shows the BOX between the nearest "no" and the nearest "yes": "within 10 yd",
+	    "10-28 yd", "28-30 yd". Inside no edge at all = "out of range" (beyond your longest spell).
 	  - Dead zone: a spell with a minimum range (Hunter's shots, 8 yd) says "not in range" while a spell with a smaller
 	    reach (or CheckInteractDistance index 3, ~10 yd) says "close": then "too close for <spell>".
 	Secret values (12.x): never compared. A secret or failing answer counts as "no answer" and /mh distance says so.
@@ -81,14 +82,29 @@ end
 
 --- 16 Dec 2026 (Rob via Sparring 16-12, letterlijk: "Kunnen we hier ook meters kiezen in plaats van yards?"): the same
 --- unit as the route arrow (setting "Show route distance in meters", ns.GetNativeArrowMeters, as ForeverTrainer.lua
---- Distance does). Meters: MH converts the number itself (1 yd = 0.9144 m, rounded) and uses its own words, because
---- the client's SPELL_RANGE only relabels yards (deDE "%s m Reichweite" with the yard number, GEMETEN 71427).
-local function InRangeText(yd)
-	if ns.GetNativeArrowMeters and ns.GetNativeArrowMeters() then
-		return ns:L("FRANGE_METERS_FMT"):format(math.floor(yd * 0.9144 + 0.5))
+--- Distance does). Meters: MH converts the number itself (1 yd = 0.9144 m, rounded).
+--- The YARD label is the one the client itself uses (GEMETEN 16 Dec 2026, GlobalStrings SPELL_RANGE, Forever 71427:
+--- enUS "%s yd range", deDE "%s m Reichweite", frFR "portée de %s m.", esES/ptBR "Alcance de %s m", ruRU
+--- "Радиус действия: %s м."): so FRANGE_YD_FMT is "%d yd" in English and "%d m" / "%d м" where the client says so.
+local function Meters()
+	return ns.GetNativeArrowMeters and ns.GetNativeArrowMeters() and true or false
+end
+
+local function Num(yd)
+	if Meters() then
+		return math.floor(yd * 0.9144 + 0.5)
 	end
-	local ok, t = pcall(string.format, G("SPELL_RANGE", "%s yd range"), tostring(yd))
-	return ok and t or (tostring(yd) .. " yd")
+	return yd
+end
+
+--- "within 10 yd" / "10-28 yd" (option A, 16 Dec 2026).
+local function BoxText(lo, hi)
+	local unit = ns:L(Meters() and "FRANGE_M_FMT" or "FRANGE_YD_FMT")
+	local top = unit:format(Num(hi))
+	if lo <= 0 then
+		return ns:L("FRANGE_WITHIN_FMT"):format(top)
+	end
+	return ("%d-%s"):format(Num(lo), top)
 end
 
 local function InFight()
@@ -166,6 +182,26 @@ local function Judge()
 		answered = true
 	end
 	local melee = false
+	-- 16 Dec 2026, option A (Rob via Sparring 16-12, letterlijk: "a"): a box between two edges instead of only the
+	-- smallest range. Every answer narrows it: "yes" to an edge = closer than it (hi), "no" = farther (lo). A "no" from a
+	-- spell with a minimum range says nothing (you may be too close), so it never raises lo.
+	local lo, hi = 0, nil
+	local function Yes(yd)
+		if not hi or yd < hi then
+			hi = yd
+		end
+	end
+	local function No(yd)
+		if yd > lo then
+			lo = yd
+		end
+	end
+	if c10state == "ok" then
+		if close10 then Yes(10) else No(10) end
+	end
+	if c28state == "ok" then
+		if close28 then Yes(28) else No(28) end
+	end
 	for _, s in ipairs(spells) do
 		local v, st = Ask(C_Spell and C_Spell.IsSpellInRange, s.id, "target")
 		local shown = st ~= "ok" and st or (v == nil and "no answer" or tostring(v))
@@ -173,17 +209,33 @@ local function Judge()
 			math.floor(s.maxR + 0.5), shown)
 		if st == "ok" and v ~= nil then
 			answered = true
+			local maxY, minY = math.floor(s.maxR + 0.5), math.floor(s.minR + 0.5)
 			if v == true then
 				if s.maxR <= 0 then
 					melee = true
-				elseif not smallestIn then
-					smallestIn = s
+				else
+					if not smallestIn then
+						smallestIn = s
+					end
+					Yes(maxY)
+					if minY > 0 then
+						No(minY)
+					end
 				end
-			elseif s.minR > 0 and not deadFor then
-				deadFor = s
+			elseif s.minR > 0 then
+				if not deadFor then
+					deadFor = s
+				end
+			elseif s.maxR > 0 then
+				No(maxY)
 			end
 		end
 	end
+	-- Two checks that disagree (rounding near an edge): trust the upper edge only.
+	if hi and lo >= hi then
+		lo = 0
+	end
+	lastRows[#lastRows + 1] = ("box: %d to %s yd"):format(lo, hi and tostring(hi) or "beyond every edge")
 	if not answered then
 		return nil, nil, "none of your spells and no distance check gave an answer (in a fight, or secret)"
 	end
@@ -195,11 +247,10 @@ local function Judge()
 	if deadFor and c10state == "ok" and close10 and not smallestIn then
 		return ("%s (%s)"):format(G("SPELL_FAILED_TOO_CLOSE", "Target too close"), deadFor.name), ORANGE
 	end
-	if smallestIn then
-		return InRangeText(math.floor(smallestIn.maxR + 0.5)), GREEN
-	end
-	if c28state == "ok" and close28 then
-		return InRangeText(28), ORANGE
+	-- 3) The box: "within 10 yd", "10-28 yd", "28-30 yd". Green when one of your spells reaches, orange when only the
+	-- game's distance checks say close.
+	if hi then
+		return BoxText(lo, hi), smallestIn and GREEN or ORANGE
 	end
 	return (G("ERR_OUT_OF_RANGE", "Out of range."):gsub("[%.。]$", "")), RED
 end
@@ -345,8 +396,10 @@ function ns.SetForeverRange(on)
 end
 
 --------------------------------------------------------------------------------
--- /mh distance items — MEASUREMENT ONLY (option B, Rob via Sparring 16-12, letterlijk: "ik wil b proberen"). Does
+-- /mh distance items — DIAGNOSIS ONLY (option B, Rob via Sparring 16-12, letterlijk: "ik wil b proberen"). Does
 -- C_Item.IsItemInRange answer on an ENEMY target, out of AND in a fight? Nothing on the band changes.
+-- UITSLAG (Rob in het spel, 16 Dec 2026 09:11, SV foreverRangeItemProbe): all 4 "no answer" with none in the bags,
+-- out of AND in a fight -> B dropped (Rob: "a"). Kept as a diagnosis: with an item in the bags is still NOT MEASURED.
 -- Our own list (MageKit's list is All Rights Reserved), GEMETEN 16 Dec 2026 in Forever DB2 build 1.60.1.71427:
 -- ItemSparse name -> ItemXItemEffect -> ItemEffect.SpellID -> SpellMisc.RangeIndex -> SpellRange.RangeMax_0.
 --   4370 Large Copper Bomb  -> spell 4065, range index 11 = 15 yd

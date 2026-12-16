@@ -74,6 +74,19 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      plakt alleen "m" op het yard-getal (GEMETEN 71427). Melee/te dichtbij/te ver blijven de client-woorden.
      TESTLIJST "16 dec (afstandsband + schild-balk)", punt Meters.
 
+📦 **AFSTANDSBAND OPTIE A: VAKKEN (Bouwchat 16-12)** — Rob via Sparring 16-12, letterlijk: *"a"* (B vervalt).
+   - ForeverRange.lua Judge: elk antwoord maakt het vak smaller. "Ja" op een grens = dichterbij (hi), "nee" = verder
+     (lo). Grenzen: CheckInteractDistance ~10 en ~28 yd (GEMETEN: antwoorden ook in een gevecht) + de max-range van elke
+     eigen harmful spell. Een "nee" van een spell met minimum-range telt niet (kan ook te dichtbij zijn); een "ja" van
+     zo'n spell telt ook zijn minimum als lo. lo ≥ hi (afronding) → alleen hi. Volgorde: Melee Range → dode zone (zoals
+     het was) → vak ("within 10 yd", "10-28 yd", "28-30 yd"; groen als een spell reikt, oranje als alleen de
+     afstandscheck) → "Out of range". `/mh distance` print de regel "box: lo to hi yd".
+   - Eenheid: FRANGE_YD_FMT = het etiket dat de client zelf voor yards gebruikt (GEMETEN GlobalStrings SPELL_RANGE 71427:
+     en "yd"; de/fr/es/pt "m"; ru "м"). Meters (routepijl-instelling): MH rekent om, FRANGE_M_FMT. FRANGE_WITHIN_FMT
+     in 7 talen. FRANGE_METERS_FMT is weg (vervangen).
+   - `/mh distance items` BLIJFT als alleen-diagnose (B-uitslag in het commentaar; "met item in de tas" blijft NIET
+     GEMETEN).
+
 🧪 **AFSTANDSBAND B: PROBE `/mh distance items` (Bouwchat 16-12)** — Rob via Sparring 16-12, letterlijk: *"ik wil b
    proberen"*. Stap 1 = alleen meten; de band zelf is NIET veranderd. Stap 2 (de echte 5-yd-band) pas na de meting;
    zegt IsItemInRange in een gevecht niets of secret, dan valt B af (Sparring legt Rob dan A voor).
