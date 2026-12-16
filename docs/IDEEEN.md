@@ -1956,6 +1956,16 @@ gebruiken."* Uitslag (bouwchat 15-11, alleen op main, NIET in het spel gezien):
 Hier komt wat Rob goedkeurt, ook wat hij rechtstreeks in de bouwchat vraagt (Rob, 10 nov: *"ja we willen het op 1
 lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met de commit erbij. Na zijn test naar **Af**.
 
+### Forever: raidgids zonder verlopen datumregels — ✅ JA, GEBOUWD 16 dec, wacht op test
+- Bron: Rob via Sparring 16-12, letterlijk: *"Ook zag ik dat we dingen hebben, bijvoorbeeld tot 10 december: deze
+  dungeon of deze raid bekeken. Het is inmiddels natuurlijk alweer bijna een week verder, dus die moet wel standaard ook
+  up to date zijn."* Spel: F. Voor wie: iedereen die de bazengids opent.
+- Wat: de regel "On 10 December nobody had beaten bosses 6 to 8 yet." (Barrow Deeps) staat niet meer in de gids. Het
+  was de enige spelertekst met zo'n verlopen datum (GEMETEN, grep enUS). Bazen 6-8 houden hun "Assumption:"-label.
+- Open, NIET begonnen: Robs notitie bij Barrow Deeps, *"inmiddels zal er wel meer info zijn dus uitzoeken, dat geld voor
+  elke dungeon en raid"* = een nieuwe controleronde van de raid- en dungeongids. Ligt bij Sparring (kosten/helpers).
+- Stand: GEBOUWD (Bouwchat 16-12 (3), `/reload`). TESTLIJST "16 dec (raidgids: verlopen datumregel weg)".
+
 ### Forever: bazengids — vinkje per verslagen baas + regel "volgende baas" (idee 9, optie A) — ✅ JA, GEBOUWD 14 dec, wacht op test
 - Bron: idee 9 van 9 uit andere Forever-addons (alleen het idee, geen code). Rob via Sparring 14-12 (2), letterlijk op
   de keuze A/B/C: *"A"*. A = geen kaart met stippen/pad (Forever heeft geen dungeonkaart en geen baasposities, GEMETEN

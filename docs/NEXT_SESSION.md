@@ -17,18 +17,20 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 16 dec (Bouwchat 16-12) — de stand
 
-📥 **OPEN VOOR DE OPVOLGER (Bouwchat 16-12 (2) wisselt om de context)** — twee klusjes van Sparring 16-12, NIET begonnen:
-   1. Rob vulde antwoorden in via /mhtest, letterlijk: *"Controleer die, en je kunt het dan uit de lijst, denk ik."*
-      → voordeur `run testlist_ingame read` (eerst zonder `--write`, kijken), dan `read --write` naar TESTLIJST.md
-      (Goed = afvinken met zijn antwoord, Fout = open met notitie), dan `run testlist_ingame` opnieuw bouwen. Per punt aan
-      Sparring: Goed / Fout + notitie / Overslaan.
-   2. Rob, letterlijk: *"Ook zag ik dat we dingen hebben, bijvoorbeeld tot 10 december: deze dungeon of deze raid
-      bekeken. Het is inmiddels natuurlijk alweer bijna een week verder, dus die moet wel standaard ook up to date zijn."*
-      → zoek de verlopen datum ("10 dec") in spelerteksten (Forever: This week / Do this now / ForeverWeek.lua),
-      in de data, en in Robs /mhtest-notities (SV MidnightHelper_Testlist). Zeg of het handwerk-data is of iets dat
-      zichzelf hoort bij te werken; advies (verlopen regels verbergen / reset-week uit de client / wachter). Alleen iets
-      klein en duidelijk fout mag meteen (een verlopen regel verbergen). Niet gevonden → zeg het, Sparring vraagt een
-      screenshot. Lint, commit, push. Geen release.
+✅ **DE TWEE KLUSJES VAN DE OPVOLGER — AF (Bouwchat 16-12 (3))**. Geen release.
+   1. /mhtest-antwoorden (Rob: *"Controleer die, en je kunt het dan uit de lijst, denk ik."*): GEMETEN via
+      `run testlist_ingame read`: 52 goed, 0 fout, 3 overgeslagen (renown, oude punten). 52 regels afgevinkt in
+      TESTLIJST.md, `run testlist_ingame` opnieuw gebouwd (630 open). Robs notitie bij Barrow Deeps "8 bazen":
+      *"inmiddels zal er wel meer info zijn dus uitzoeken, dat geld voor elke dungeon en raid"* → nieuwe
+      onderzoeksvraag, naar Sparring (NIET begonnen; ForeverRaidGuideData.lua r.16 noemde al een controleronde ~17 dec).
+      Oude notitie (cf64374e91, geen Goed/Fout): *"ik denk dat ik dit op mijn paladin moet testen ?!?"* — dat punt
+      staat niet meer open in de lijst.
+   2. Verlopen datum (Rob: *"bijvoorbeeld tot 10 december: deze dungeon of deze raid bekeken"*): GEMETEN één spelertekst,
+      FDG_BAR_INFO_UNBEATEN "On 10 December nobody had beaten bosses 6 to 8 yet." (raidgids Barrow Deeps, handwerk-data
+      in ForeverRaidGuideData.lua). Verborgen (uit de info-lijst; sleutel blijft in de packs). Bazen 6-8 houden hun
+      "Assumption:"-label. ForeverWeek.lua ("This week") leest alles live uit de client (GEMETEN in de kop + code), dus
+      daar kan niets verlopen. KEYBLOCK_KEYS_ASK_FMT noemt "9 and 10 December" als gebeurtenis, niet als stand: blijft.
+      TESTLIJST "16 dec (raidgids: verlopen datumregel weg)".
 
 🎓 **LEGACY: WELKE PERK EERST (Bouwchat 16-12 (2))** — Rob via Sparring 16-12: *"ja"*. Geen release.
    - Bron: ronde A `docs/forever/LEGACY_ADVIES_A_2026-12-16.md` + ronde B (mh-research Opus, via Sparring): Talented

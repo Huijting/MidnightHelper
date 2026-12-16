@@ -128,8 +128,10 @@ G[3052] = {
 		-- Five shards from the first five bosses -> Corrupted Gemstone 277154 -> quest 96265 to Thera Duskwhisper in
 		-- Winterspring: MN + GC + TK, item and quest tooltips GEMETEN (B2 section 8).
 		"FDG_BAR_INFO_BROOCH",
-		-- Bosses 6-8 not beaten yet on 10 Dec: WFP + TS (B2 section 1).
-		"FDG_BAR_INFO_UNBEATEN",
+		-- Bosses 6-8 not beaten yet on 10 Dec: WFP + TS (B2 section 1). 16 Dec 2026: line HIDDEN (Rob via Sparring 16-12:
+		-- "tot 10 december ... die moet wel standaard ook up to date zijn"). A dated snapshot goes stale by itself; the
+		-- boss 6-8 lines still carry "Assumption:" (guess = true), so the warning stays where it matters. The key
+		-- FDG_BAR_INFO_UNBEATEN stays in the packs, unused, until the raid review round rewrites these bosses.
 	},
 	bosses = {
 		{ npc = 259867, encounter = 3491, name = "Chillhowl",

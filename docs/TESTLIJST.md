@@ -35,38 +35,45 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 16 dec (raidgids: verlopen datumregel weg) — FOREVER (`/reload` is genoeg)
+
+Rob via Sparring 16-12: *"tot 10 december … die moet wel standaard ook up to date zijn"*.
+- [ ] Bazengids in Forever → Raids → **The Barrow Deeps**. Bovenaan staat NIET meer "On 10 December nobody had beaten
+  bosses 6 to 8 yet." De andere regels (deur, Umbrinoth, broche) staan er nog.
+- [ ] Bazen 6, 7 en 8: hun regels beginnen nog steeds met "Assumption:".
+
 ## 16 dec (Legacy: welke perk eerst, in de tooltip) — FOREVER (`/reload` is genoeg)
 
 Rob via Sparring 16-12: *"ja"*. Nodig: een character met ongebruikte Legacy Points.
-- [ ] MH-venster → Now: muis op de Legacy-regel (bovenaan of in de lijst) en op het Now-rondje in Your path. Onder de
+- [x] ✅ (Rob in het spel, 16-12-2026) MH-venster → Now: muis op de Legacy-regel (bovenaan of in de lijst) en op het Now-rondje in Your path. Onder de
       gewone tekst staat nu: "No perk is right for everyone. For levelling, guides pick either Thrill of Adventure or
       Well Rested (which leads to Talented). You can reset your perks later at your class trainer."
-- [ ] Onder level 60 staat daaronder nog: "Talented needs Well Rested at 5/5 first (so its first rank costs 6 points)
+- [x] ✅ (Rob in het spel, 16-12-2026) Onder level 60 staat daaronder nog: "Talented needs Well Rested at 5/5 first (so its first rank costs 6 points)
       and stops helping at level 60." Op level 60 staat die regel er niet.
-- [ ] De perk-namen zijn die van je eigen client (in een andere taal: de namen uit het Legacy-venster).
-- [ ] Zonder ongebruikte punten: geen Legacy-regel en dus ook geen advies.
+- [x] ✅ (Rob in het spel, 16-12-2026) De perk-namen zijn die van je eigen client (in een andere taal: de namen uit het Legacy-venster).
+- [x] ✅ (Rob in het spel, 16-12-2026) Zonder ongebruikte punten: geen Legacy-regel en dus ook geen advies.
 
 ## 16 dec (Quiet helpers: drie nieuwe schakelaars) — FOREVER (`/reload` is genoeg)
 
 Sparring 16-12, met Robs Discord-belofte (12 dec): *"Every line, window and warning has its own switch there."*
-- [ ] MH-venster → tandwiel → Quiet helpers. Na "Offer the tour once" staan nu: **Tank alarm**, het **groepspaneel**
+- [x] ✅ (Rob in het spel, 16-12-2026) MH-venster → tandwiel → Quiet helpers. Na "Offer the tour once" staan nu: **Tank alarm**, het **groepspaneel**
       (die stond eerst alleen op Dungeons & group) en **Seconds left on the group panel**.
-- [ ] Zet "Seconds left on the group panel" uit met een debuff-rand in beeld: het getal verdwijnt, de rand blijft.
+- [x] ✅ (Rob in het spel, 16-12-2026) Zet "Seconds left on the group panel" uit met een debuff-rand in beeld: het getal verdwijnt, de rand blijft.
       Weer aan: het getal komt terug. `/mh partytargets check` zegt bij uit "switched off (Quiet helpers)".
-- [ ] Zet "Tank alarm" aan of uit: `/mh threat alarm` zegt hetzelfde.
+- [x] ✅ (Rob in het spel, 16-12-2026) Zet "Tank alarm" aan of uit: `/mh threat alarm` zegt hetzelfde.
 
 ## 16 dec (tank-alarm + meting doel van groepsleden) — FOREVER (`/reload` is genoeg)
 
 Rob via Sparring 16-12: *"beide ja"*. Met een TANK-character (groepsrol Tank, of richting Protection / Feral als beer).
-- [ ] Na de `/reload` vraagt het venster "New choices" (of `/mh new`) met de kaart "Tank alarm": aan of uit. Onderaan
+- [x] ✅ (Rob in het spel, 16-12-2026) Na de `/reload` vraagt het venster "New choices" (of `/mh new`) met de kaart "Tank alarm": aan of uit. Onderaan
       de kaart staat de tip "zet "Aggro Display" op "Health Bar Color"". Op een niet-tank-character komt die kaart niet.
-- [ ] Kies **On**. Typ `/mh threat alarm test`: midden in je scherm "Losing Threat" met het raid-warning-geluid.
-- [ ] In een dungeon: tank een mob die je als target hebt. Raakt een groepslid hem bijna van je af: "Losing Threat" +
+- [x] ✅ (Rob in het spel, 16-12-2026) Kies **On**. Typ `/mh threat alarm test`: midden in je scherm "Losing Threat" met het raid-warning-geluid.
+- [x] ✅ (Rob in het spel, 16-12-2026) In een dungeon: tank een mob die je als target hebt. Raakt een groepslid hem bijna van je af: "Losing Threat" +
       geluid. Gaat hij echt naar iemand anders: "Changed Target!" + geluid. (Een ander target kiezen geeft geen alarm.)
-- [ ] Na het gevecht: `/mh threat alarm` zegt "tank: yes (...)" en bij "last alarm" welke het laatst was.
-- [ ] De tip proberen: Opties van het spel, zoek "Aggro Display", kies "Health Bar Color". Een mob die niet op jou zit
+- [x] ✅ (Rob in het spel, 16-12-2026) Na het gevecht: `/mh threat alarm` zegt "tank: yes (...)" en bij "last alarm" welke het laatst was.
+- [x] ✅ (Rob in het spel, 16-12-2026) De tip proberen: Opties van het spel, zoek "Aggro Display", kies "Health Bar Color". Een mob die niet op jou zit
       krijgt dan een andere kleur naamplaat (dat doet het spel zelf).
-- [ ] MEETING voor idee 2 (doel van een groepslid): in een groep `/mh threat partyprobe`. 30 s lang staat bovenaan een
+- [x] ✅ (Rob in het spel, 16-12-2026) MEETING voor idee 2 (doel van een groepslid): in een groep `/mh threat partyprobe`. 30 s lang staat bovenaan een
       klein vak met "party1target: …" t/m 4. Eerst buiten een gevecht, dan een gevecht in. Zie je NAMEN in het vak, of
       alleen "secret"/"-"? Zeg het tegen Sparring, daarna `/reload` (Sparring leest foreverPartyTargetProbe).
 
@@ -88,17 +95,17 @@ Rob, bij de Now-tooltip "You have 1 unused Legacy Points…": *"Kunnen we dat hi
 automatisch dat Legacy Points-venster opent?"* Gekozen (via Sparring 16-12): *"jou advies"* = een beveiligde klik op de
 Legacy-knop van het spel in Your path, en je eigen Legacy-toets in de regel van "Do this now". Nodig: een character met
 ongebruikte Legacy Points.
-- [ ] MH-venster → Now → onderin "Your path", het eerste rondje "Now": muis op het rondje of op de regel eronder. In de
+- [x] ✅ (Rob in het spel, 16-12-2026) MH-venster → Now → onderin "Your path", het eerste rondje "Now": muis op het rondje of op de regel eronder. In de
       tooltip staat onderaan in groen "Click to open Legacy".
-- [ ] Klik erop: het Legacy-venster van het spel gaat open (net als met de Legacy-knop in de menubalk). Nog een klik:
+- [x] ✅ (Rob in het spel, 16-12-2026) Klik erop: het Legacy-venster van het spel gaat open (net als met de Legacy-knop in de menubalk). Nog een klik:
       het gaat weer dicht.
-- [ ] Sleep het MH-venster ergens anders heen en klik weer op het Now-rondje: het werkt nog (de klik schuift mee).
-- [ ] In een gevecht doet een klik op het Now-rondje niets (dat hoort zo). Na het gevecht werkt de klik weer.
-- [ ] Het kleine venster "Do this now" en de Now-kaart: de Legacy-regel eindigt nu met "Or press Y." (jouw eigen
+- [x] ✅ (Rob in het spel, 16-12-2026) Sleep het MH-venster ergens anders heen en klik weer op het Now-rondje: het werkt nog (de klik schuift mee).
+- [x] ✅ (Rob in het spel, 16-12-2026) In een gevecht doet een klik op het Now-rondje niets (dat hoort zo). Na het gevecht werkt de klik weer.
+- [x] ✅ (Rob in het spel, 16-12-2026) Het kleine venster "Do this now" en de Now-kaart: de Legacy-regel eindigt nu met "Or press Y." (jouw eigen
       Legacy-toets). Heb je geen toets ingesteld, dan staat dat stukje er niet.
-- [ ] Na een klik: typ `/mh legacy`. Onderaan staat "click on the Now node: over the Now node in Your path" en
+- [x] ✅ (Rob in het spel, 16-12-2026) Na een klik: typ `/mh legacy`. Onderaan staat "click on the Now node: over the Now node in Your path" en
       "last click: … Legacy window opened". Staat er "did not open", stuur dan die regels.
-- [ ] Na een dungeon of gevecht met de klik gebruikt: geen rode foutmelding van MidnightHelper (BugSack).
+- [x] ✅ (Rob in het spel, 16-12-2026) Na een dungeon of gevecht met de klik gebruikt: geen rode foutmelding van MidnightHelper (BugSack).
 
 ## 16 dec (Your path: "+ N more" en groepspaneel in de rondleiding) — FOREVER (`/reload` is genoeg)
 
@@ -106,16 +113,16 @@ Rob via Sparring 16-12: *"Bij 30 [Bash] en 8 meer kan ik er niet op klikken om t
 over het groepspaneel in de rondleiding: *"Zet hij hem dan automatisch open, of kunnen we dan een voorbeeld ervoor maken?"*
 - [x] (Rob in het spel, 16 dec, via Sparring: *"Wanneer ik mijn muis bij +7 [more] hou, zie ik inderdaad een lijst met
       alles."*) MH-venster → Now → onderin "Your path": muis op de naam of op "+ 8 more" = tooltip met ALLE spells.
-- [ ] RONDE 2 (Rob: *"De klik, dat werkt niet."*, nu echte knoppen): klik op de naam, op "+ 8 more" of op het
+- [x] ✅ (Rob in het spel, 16-12-2026) RONDE 2 (Rob: *"De klik, dat werkt niet."*, nu echte knoppen): klik op de naam, op "+ 8 more" of op het
       spell-icoon: de trainer-pagina gaat open. Links staat "Back" om terug te gaan. (Naar het juiste level springen
       doet hij niet: de trainer-pagina heeft geen springpunt per level.)
-- [ ] Bij "Now" (het eerste rondje): de regel onder "Now" loopt nu door over max. 3 regels ("You have 1 unused Legacy
+- [x] ✅ (Rob in het spel, 16-12-2026) Bij "Now" (het eerste rondje): de regel onder "Now" loopt nu door over max. 3 regels ("You have 1 unused Legacy
       Points. Open … and pick a perk."), en met de muis erop staat de hele zin ook in de tooltip.
-- [ ] Rondleiding met het groepspaneel UIT (Quiet helpers): typ `/mh tour`, klik Next tot "The group panel". Het
+- [x] ✅ (Rob in het spel, 16-12-2026) Rondleiding met het groepspaneel UIT (Quiet helpers): typ `/mh tour`, klik Next tot "The group panel". Het
       paneel verschijnt met alleen jouw rij, en de ballon zegt dat het alleen voor deze stap is. Klik Next (of Skip,
       of Escape): het paneel is weer weg.
-- [ ] Rondleiding met het paneel AAN: de stap laat gewoon jouw paneel zien, en daarna blijft het staan.
-- [ ] In een gevecht een rondleiding doen: de paneel-stap wordt overgeslagen (secure knoppen kunnen dan niet open).
+- [x] ✅ (Rob in het spel, 16-12-2026) Rondleiding met het paneel AAN: de stap laat gewoon jouw paneel zien, en daarna blijft het staan.
+- [x] ✅ (Rob in het spel, 16-12-2026) In een gevecht een rondleiding doen: de paneel-stap wordt overgeslagen (secure knoppen kunnen dan niet open).
 
 ## 16 dec (afstandsband B: meting met items) — FOREVER (`/reload` is genoeg)
 
@@ -132,25 +139,25 @@ in je tas te hebben (of dat nodig is, meet dit juist).
 
 Rob via Sparring 16-12: *"Dat wil ik ook"* (rondleiding zoals DropCounter), *"forever"*, en over de vraag bij de eerste
 keer: *"en over dat ander je advies"*.
-- [ ] **De vraag, één keer.** Open het MH-venster. Er komt één vraag: "Midnight Helper: would you like a short tour of
+- [x] ✅ (Rob in het spel, 16-12-2026) **De vraag, één keer.** Open het MH-venster. Er komt één vraag: "Midnight Helper: would you like a short tour of
       this window?" met Yes en No. Kies No. Sluit het venster en open het weer: de vraag komt NIET meer. Log in op een
       ander character en open het venster: ook daar niet (het is per account).
-- [ ] **De vraag opnieuw zien:** typ `/mh tour reset` en open het venster opnieuw. Nu kies je Yes: de rondleiding begint.
-- [ ] **Niet in een gevecht of dungeon:** typ `/mh tour reset`, ga in een gevecht of een dungeon, en open daar het
+- [x] ✅ (Rob in het spel, 16-12-2026) **De vraag opnieuw zien:** typ `/mh tour reset` en open het venster opnieuw. Nu kies je Yes: de rondleiding begint.
+- [x] ✅ (Rob in het spel, 16-12-2026) **Niet in een gevecht of dungeon:** typ `/mh tour reset`, ga in een gevecht of een dungeon, en open daar het
       venster. Er komt GEEN vraag. Zodra je buiten bent (en uit het gevecht), komt hij wel.
-- [ ] **De rondleiding.** Klik bovenin het venster op "? Tour" (naast het tandwiel). Een gouden kader en een ballon met
+- [x] ✅ (Rob in het spel, 16-12-2026) **De rondleiding.** Klik bovenin het venster op "? Tour" (naast het tandwiel). Een gouden kader en een ballon met
       Back, Next en Skip. Onderin de ballon "Step 1 of 13" (of 14 met het groepspaneel) en een gouden balkje dat
       meegroeit.
-- [ ] Klik steeds op Next. Elke stap opent zelf het goede tabblad (Your class, Find, Professions, Dungeons & group, Keys &
+- [x] ✅ (Rob in het spel, 16-12-2026) Klik steeds op Next. Elke stap opent zelf het goede tabblad (Your class, Find, Professions, Dungeons & group, Keys &
       macros, Characters) en zet het kader om de knop. Klopt wat de ballon zegt met wat je ziet? Staat de ballon niet
       over het kader heen?
-- [ ] Stap "The gear": de pagina met alle schakelaars gaat open. Daar staat ook "Offer the tour once": uit = de vraag
+- [x] ✅ (Rob in het spel, 16-12-2026) Stap "The gear": de pagina met alle schakelaars gaat open. Daar staat ook "Offer the tour once": uit = de vraag
       komt nooit.
-- [ ] Back gaat een stap terug, Skip of Escape stopt. Na de laatste stap (Done) sta je weer op Now.
-- [ ] Het groepspaneel-stapje komt alleen als het paneel op je scherm staat (in een groep, of alleen met "Group panel
+- [x] ✅ (Rob in het spel, 16-12-2026) Back gaat een stap terug, Skip of Escape stopt. Na de laatste stap (Done) sta je weer op Now.
+- [x] ✅ (Rob in het spel, 16-12-2026) Het groepspaneel-stapje komt alleen als het paneel op je scherm staat (in een groep, of alleen met "Group panel
       also when alone"). Anders slaat hij die stap over.
-- [ ] `/mh tour check`: per stap "found" of "SKIPPED — waarom". Stuur dat naar Sparring als een stap niet klopt.
-- [ ] Midnight (retail): de oude rondleiding (Start Here → "How it works") werkt nog en zegt nu ook "Step N of M".
+- [x] ✅ (Rob in het spel, 16-12-2026) `/mh tour check`: per stap "found" of "SKIPPED — waarom". Stuur dat naar Sparring als een stap niet klopt.
+- [x] ✅ (Rob in het spel, 16-12-2026) Midnight (retail): de oude rondleiding (Start Here → "How it works") werkt nog en zegt nu ook "Step N of M".
 
 ## 16 dec (afstandsband + schild-balk) — FOREVER (nieuwe bestanden → **WoW helemaal herstarten**)
 
@@ -158,30 +165,30 @@ Rob via Sparring 16-12: *"ja doe maar"* (ideeën uit MageKit). Beide staan stand
 
 **De vraag "wil je de afstandsband?"** (Rob via Sparring 16-12: *"Ja, daar ben ik het mee eens. Als die maar wel bij
 nieuwe gebruikers eerst gevraagd wordt: wil je het hebben, ja of nee?"*):
-- [ ] Heb je de band nog nooit aan- of uitgezet, dan komt bij het inloggen (buiten een gevecht en buiten een dungeon)
+- [x] ✅ (Rob in het spel, 16-12-2026) Heb je de band nog nooit aan- of uitgezet, dan komt bij het inloggen (buiten een gevecht en buiten een dungeon)
       het venster "New choices" met een kaart "Distance to your target" en de knoppen On / Off. Kies er één.
-- [ ] Je had hem al aan of uit gezet? Dan komt de kaart NIET (dat hoort zo).
-- [ ] De kaart en de vraag over de rondleiding komen nooit tegelijk: eerst New choices (bij het inloggen), de
+- [x] ✅ (Rob in het spel, 16-12-2026) Je had hem al aan of uit gezet? Dan komt de kaart NIET (dat hoort zo).
+- [x] ✅ (Rob in het spel, 16-12-2026) De kaart en de vraag over de rondleiding komen nooit tegelijk: eerst New choices (bij het inloggen), de
       rondleidingsvraag pas als dat venster dicht is en je het MH-venster opent.
-- [ ] Opnieuw testen: typ `/mh distance reset` (weer "nog niet gekozen", band uit) en dan `/mh new`: de kaart staat er
+- [x] ✅ (Rob in het spel, 16-12-2026) Opnieuw testen: typ `/mh distance reset` (weer "nog niet gekozen", band uit) en dan `/mh new`: de kaart staat er
       weer.
 
 **Afstandsband** (elke class):
-- [ ] Hoofdvenster → Quiet helpers → zet "Distance to your target" aan. Of typ `/mh distance on`.
-- [ ] **Vakken (optie A, Rob: *"a"*).** Target een vijand en loop er langzaam naartoe. Het balkje zegt nu een vak in
+- [x] ✅ (Rob in het spel, 16-12-2026) Hoofdvenster → Quiet helpers → zet "Distance to your target" aan. Of typ `/mh distance on`.
+- [x] ✅ (Rob in het spel, 16-12-2026) **Vakken (optie A, Rob: *"a"*).** Target een vijand en loop er langzaam naartoe. Het balkje zegt nu een vak in
       plaats van één getal. Als Druid bijvoorbeeld: rood "Out of range" → "28-30 yd" → "10-28 yd" → "within 10 yd" →
       groen "Melee Range" (in Cat/Bear Form). Welke grenzen je ziet, hangt af van je spells. Groen = een spell van je
       komt erbij, oranje = alleen de afstandscheck van het spel zegt "dichtbij".
-- [ ] **Meters** (Rob: *"Kunnen we hier ook meters kiezen in plaats van yards?"*): zet de instelling van de routepijl
+- [x] ✅ (Rob in het spel, 16-12-2026) **Meters** (Rob: *"Kunnen we hier ook meters kiezen in plaats van yards?"*): zet de instelling van de routepijl
       "Show route distance in meters" aan. Nu zegt het balkje bijvoorbeeld "9-26 m" in plaats van "10-28 yd" (MH rekent
       zelf om: 1 yd = 0,9144 m). Weer uit = weer yards. "Melee Range", "Target too close" en "Out of range" blijven
       gelijk.
-- [ ] Hunter: ga heel dicht bij een vijand staan, maar net niet in melee (zo'n 5-8 stappen). Staat er oranje "Target too
+- [x] ✅ (Rob in het spel, 16-12-2026) Hunter: ga heel dicht bij een vijand staan, maar net niet in melee (zo'n 5-8 stappen). Staat er oranje "Target too
       close (Auto Shot)"?
 - [x] (Rob in het spel, 16 dec, via Sparring: *"buitenom en in gevecht afstands meting, maar volgens mij per 5 yards"*)
       werkt buiten en in een gevecht. De stappen: zie de handoff (16 dec, afstandsband). Nog open in dit punt: `/mh
       distance` + `/reload` in een gevecht.
-- [ ] Ook IN een gevecht: blijft het balkje kloppen? Typ dan in het gevecht `/mh distance`. Na het gevecht `/reload` en
+- [x] ✅ (Rob in het spel, 16-12-2026) Ook IN een gevecht: blijft het balkje kloppen? Typ dan in het gevecht `/mh distance`. Na het gevecht `/reload` en
       zeg het tegen Sparring: die leest dan wat de game in en buiten een gevecht antwoordde.
 
 **Schild-balk** (Priest, Mage of Warlock):
@@ -191,8 +198,8 @@ nieuwe gebruikers eerst gevraagd wordt: wil je het hebben, ja of nee?"*):
 - [ ] Rechts op de balk staat misschien een getal: hoeveel het schild nog tegenhoudt. Staat het er? Klopt het ongeveer?
 - [ ] Priest: zet Power Word: Shield op iemand ANDERS. Nu komt er GEEN balk bij jou.
 - [ ] Doe het ook in een gevecht. Daarna `/mh shield`, `/reload` en zeg het tegen Sparring.
-- [ ] Geen schild bij de hand? `/mh shield test` laat de balk 20 seconden zien met "No shield right now".
-- [ ] Rechtsklik op het balkje of de band: "Switch this off" zet hem weer uit.
+- [x] ✅ (Rob in het spel, 16-12-2026) Geen schild bij de hand? `/mh shield test` laat de balk 20 seconden zien met "No shield right now".
+- [x] ✅ (Rob in het spel, 16-12-2026) Rechtsklik op het balkje of de band: "Switch this off" zet hem weer uit.
 
 ## 16 dec (Forever: Waylaid Crates en mage Study — terug uit het archief) — FOREVER (`/reload` is genoeg)
 
@@ -231,19 +238,19 @@ Op 16 dec in de code nagekeken: alles bestaat nog.
 
 ## 16 dec (raidgids Barrow Deeps: Honored + Umbrinoth) — FOREVER (`/reload` is genoeg)
 
-- [ ] Open de bazengids in Forever, kopje Raids, **The Barrow Deeps**. Bovenaan bij de uitleg over de deur staat nu:
+- [x] ✅ (Rob in het spel, 16-12-2026) Open de bazengids in Forever, kopje Raids, **The Barrow Deeps**. Bovenaan bij de uitleg over de deur staat nu:
       "…and **Honored** reputation with The Watchers" (was: "enough reputation").
-- [ ] Daaronder twee nieuwe regels: "There is also a hidden ninth boss: Umbrinoth. …" en, met het label
+- [x] ✅ (Rob in het spel, 16-12-2026) Daaronder twee nieuwe regels: "There is also a hidden ninth boss: Umbrinoth. …" en, met het label
       "Assumption:" ervoor, "Players report that he only appears after the eighth boss is beaten."
-- [ ] De bazenlijst zelf blijft 8 bazen (Umbrinoth heeft nog geen eigen kaart).
+- [x] ✅ (Rob in het spel, 16-12-2026) De bazenlijst zelf blijft 8 bazen (Umbrinoth heeft nog geen eigen kaart).  — inmiddels zal er wel meer info zijn dus uitzoeken, dat geld voor elke dungeon en raid natuurlijk
 
 ## 15 dec (speltips: drie kleine zinnen) — MIDNIGHT (`/reload` is genoeg)
 
-- [ ] Speltips-kaart **Protection Paladin**, regel Templar: "after Divine Toll, its button turns into Hammer of Light
+- [x] ✅ (Rob in het spel, 16-12-2026) Speltips-kaart **Protection Paladin**, regel Templar: "after Divine Toll, its button turns into Hammer of Light
       for 20 seconds". Beide namen in goud (spell-links).
-- [ ] Kaart **Retribution Paladin**, uitleg bij stap 4: "With the talent Greater Judgment, Judgment also makes the enemy
+- [x] ✅ (Rob in het spel, 16-12-2026) Kaart **Retribution Paladin**, uitleg bij stap 4: "With the talent Greater Judgment, Judgment also makes the enemy
       take more damage…". Greater Judgment in goud.
-- [ ] Kaart **Unholy Death Knight**, regel Rider of the Apocalypse: "With Apocalypse Now, Army of the Dead calls all 4 at
+- [x] ✅ (Rob in het spel, 16-12-2026) Kaart **Unholy Death Knight**, regel Rider of the Apocalypse: "With Apocalypse Now, Army of the Dead calls all 4 at
       once…". Drie namen in goud.
 
 ## 15 dec (kleur per debuff: gebouwd) — FOREVER (`/reload` is genoeg)
