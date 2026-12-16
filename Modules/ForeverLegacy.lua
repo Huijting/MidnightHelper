@@ -114,6 +114,44 @@ function ns.ForeverLegacyNow()
 end
 
 --------------------------------------------------------------------------------
+-- Which perk first (16 Dec 2026). Rob via Sparring 16-12, on "Wil je die? Zeg dan 'Legacy ja'", verbatim: "ja".
+-- Research: round A docs/forever/LEGACY_ADVIES_A_2026-12-16.md, round B (mh-research, Opus) against DB2 71427, Blizzard
+-- news 24307383, the hotfix thread of 15 Dec and 5 guides: no guide gives advice per class or role; they pick either
+-- Thrill of Adventure or Well Rested (which leads to Talented). Talented needs Well Rested 5/5 (round B), so its first
+-- rank costs 6 points; Talented and Well Rested stop helping at 60 (AFGELEID, round B). Resetting is at the class
+-- trainer (DB2 string "unlearn all of your legacy perks"); the price is NOT confirmed, so none is named.
+-- Perk names: the client's own spell names (spell ids GEMETEN in LEGACY_VERIFIED ch.9), English only as a fallback.
+-- Only in tooltips, and only while there are unused points.
+--------------------------------------------------------------------------------
+local PERK = { wellRested = { 1225478, "Well Rested" }, thrill = { 1225472, "Thrill of Adventure" },
+	talented = { 1225474, "Talented" } }
+
+local function PerkName(p)
+	if C_Spell and C_Spell.GetSpellName then
+		local ok, n = pcall(C_Spell.GetSpellName, p[1])
+		if ok and type(n) == "string" and n ~= "" and not (issecretvalue and issecretvalue(n)) then
+			return n
+		end
+	end
+	return p[2]
+end
+
+--- The advice lines for a tooltip, or nil when there are no unused points.
+function ns.ForeverLegacyAdvice()
+	local line = ns.ForeverLegacyNow()
+	if not line then
+		return nil
+	end
+	local out = ns:L("FLEGACY_ADVICE_FMT"):format(PerkName(PERK.thrill), PerkName(PERK.wellRested),
+		PerkName(PERK.talented))
+	local lvl = UnitLevel and UnitLevel("player") or 0
+	if type(lvl) == "number" and lvl < 60 then
+		out = out .. "\n\n" .. ns:L("FLEGACY_ADVICE_LOW_FMT"):format(PerkName(PERK.talented), PerkName(PERK.wellRested))
+	end
+	return out
+end
+
+--------------------------------------------------------------------------------
 -- Click to open Legacy (16 Dec 2026). Rob, on the Now tooltip in Your path, verbatim: "Kunnen we dat hier ook klikbaar
 -- maken, dat hij automatisch dat Legacy Points-venster opent?" Rob chose option B ("jou advies", via Sparring 16-12):
 -- a SECURE button that clicks Blizzard's own micro-menu button LegacyMicroButton (type "click"), so the whole opening

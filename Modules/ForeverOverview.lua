@@ -181,7 +181,9 @@ local function NowItems()
 					local go, label = Act(it.kind, it.key)
 					-- what = a small line under the title (12 Dec 2026: the weapon skills you may skip).
 					items[#items + 1] = { kind = it.tip and "tip" or it.kind, title = it.text, go = go, goLabel = label,
-						spells = it.spells, what = it.sub, icon = it.kind }
+						spells = it.spells, what = it.sub, icon = it.kind,
+						-- 16 Dec 2026 (Rob: "ja", Legacy advice): which perk first, tooltip only (ForeverLegacy.lua).
+						advice = it.kind == "legacy" and ns.ForeverLegacyAdvice and ns.ForeverLegacyAdvice() or nil }
 				end
 			end
 		end
@@ -3329,6 +3331,9 @@ local function FillNow(f, items, up)
 		f.now.mainHover.tipLink = "item:" .. main.item
 		f.now.mainHover.tipBody = ns.ForeverCQItemBody(main.item, main.need)
 	end
+	if main and main.advice then
+		f.now.mainHover.tipBody = (f.now.mainHover.tipBody or "") .. "\n\n" .. main.advice
+	end
 	local function H(fs)
 		local t = fs:GetText()
 		return (t and t ~= "") and (fs:GetStringHeight() or 0) or 0
@@ -3376,6 +3381,9 @@ local function FillNow(f, items, up)
 		if it.item and ns.ForeverCQItemBody then
 			row.hover.tipLink = "item:" .. it.item
 			row.hover.tipBody = ns.ForeverCQItemBody(it.item, it.need)
+		end
+		if it.advice then
+			row.hover.tipBody = (row.hover.tipBody or "") .. "\n\n" .. it.advice
 		end
 		local label = ns:L(it.goLabel or "FOV_GO_SHORT")
 		row.go.tipTitle = label
@@ -6206,6 +6214,7 @@ function ns.ForeverOverviewFill(refresh)
 				-- The cut-off line ("You have 1 unused Leg…") in full, in the tooltip.
 				n.textHover.tipTitle = ns:L("FOV_PATH_NOW")
 				n.textHover.tipBody = (main and main.title or ns:L("FOV_ALL_DONE")) .. "|n|n" .. ns:L("FOV_TIP_NODE_NOW")
+					.. (main and main.advice and ("|n|n" .. main.advice) or "")
 				n.textHover.page = nil
 				-- 16 Dec 2026 (Rob: "Kunnen we dat hier ook klikbaar maken"): unused Legacy Points → a secure click on
 				-- Blizzard's own Legacy button over the ring and the text (ForeverLegacy.lua); otherwise it lets go.

@@ -17,6 +17,18 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 16 dec (Bouwchat 16-12) — de stand
 
+🎓 **LEGACY: WELKE PERK EERST (Bouwchat 16-12 (2))** — Rob via Sparring 16-12: *"ja"*. Geen release.
+   - Bron: ronde A `docs/forever/LEGACY_ADVIES_A_2026-12-16.md` + ronde B (mh-research Opus, via Sparring): Talented
+     vereist Well Rested 5/5 (eerste rang = 6 punten); Talented/Well Rested helpen niet meer vanaf 60 (AFGELEID); reset
+     bij de class trainer (DB2-string), prijs NIET bevestigd → niet genoemd; geen gids geeft advies per class/rol.
+     ⚠️ LEGACY_VERIFIED r.370 noemde "5/5" nog AFGELEID; ronde B noemt het bevestigd (dat rapport zag ik niet zelf).
+   - `ns.ForeverLegacyAdvice()` (ForeverLegacy.lua): alleen als ForeverLegacyNow een regel geeft; perk-namen via
+     C_Spell.GetSpellName(1225472 / 1225478 / 1225474, GEMETEN LEGACY_VERIFIED hfst 9), Engels als terugval. Tweede zin
+     alleen onder level 60. ForeverOverview: veld `advice` op het legacy-item → Now-kaart (mainHover), rij-tooltip, en
+     het Now-rondje (textHover + de secure klik-knop krijgt dezelfde tekst).
+   - NIET in het kleine "Do this now"-venster: dat heeft geen tooltip per regel.
+   - Teksten FLEGACY_ADVICE_FMT / _LOW_FMT in 7 talen, zelf. TESTLIJST "16 dec (Legacy: welke perk eerst …)".
+
 🔕 **QUIET HELPERS: 3 SCHAKELAARS ERBIJ (Bouwchat 16-12 (2))** — Sparring 16-12, met Robs Discord-belofte aan Samtat
    (12 dec): *"Every line, window and warning has its own switch there."* Geen release.
    - GEMETEN in ForeverOverview.lua (Quiet-lijst): afstandsband (FRANGE_SW), schild-balk (FSHIELD_SW) en de

@@ -47,6 +47,9 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Gebouwd: `Modules/ForeverLegacy.lua` (secure knop type "click" op LegacyMicroButton, aan UIParent, volgt het
   Now-rondje, verborgen in een gevecht; toets TOGGLELEGACYSYSTEM in de regel; `/mh legacy` meldt de klik).
 - Voor wie: N. Spel: F. Werk: klein (AFGELEID).
+- Ronde 2, welke perk eerst (Rob via Sparring 16-12, op "Wil je die? Zeg dan 'Legacy ja'": *"ja"*): **GEBOUWD 16 dec**,
+  alleen in de tooltip en alleen bij ongebruikte punten. Teksten goedgekeurd door onderzoeksronde B (geen advies per
+  class/rol, want geen gids geeft dat; geen reset-prijs). TESTLIJST "16 dec (Legacy: welke perk eerst, in de tooltip)".
 
 ### Forever: rondleiding met Next, zoals DropCounter (Rob, 16 dec) — ✅ JA (Rob via Sparring 16-12) · GEBOUWD 16 dec, wacht op test (TESTLIJST "16 dec (rondleiding met Next)")
 - Bron: Rob via Sparring 16-12, letterlijk, bij een screenshot van DropCounter ("Guided Tour — Step 11 of 14"): *"hij

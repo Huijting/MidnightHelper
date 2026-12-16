@@ -35,6 +35,17 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 16 dec (Legacy: welke perk eerst, in de tooltip) — FOREVER (`/reload` is genoeg)
+
+Rob via Sparring 16-12: *"ja"*. Nodig: een character met ongebruikte Legacy Points.
+- [ ] MH-venster → Now: muis op de Legacy-regel (bovenaan of in de lijst) en op het Now-rondje in Your path. Onder de
+      gewone tekst staat nu: "No perk is right for everyone. For levelling, guides pick either Thrill of Adventure or
+      Well Rested (which leads to Talented). You can reset your perks later at your class trainer."
+- [ ] Onder level 60 staat daaronder nog: "Talented needs Well Rested at 5/5 first (so its first rank costs 6 points)
+      and stops helping at level 60." Op level 60 staat die regel er niet.
+- [ ] De perk-namen zijn die van je eigen client (in een andere taal: de namen uit het Legacy-venster).
+- [ ] Zonder ongebruikte punten: geen Legacy-regel en dus ook geen advies.
+
 ## 16 dec (Quiet helpers: drie nieuwe schakelaars) — FOREVER (`/reload` is genoeg)
 
 Sparring 16-12, met Robs Discord-belofte (12 dec): *"Every line, window and warning has its own switch there."*

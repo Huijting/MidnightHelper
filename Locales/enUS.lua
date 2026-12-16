@@ -9404,6 +9404,10 @@ ns._mhLocales.enUS = {
 	-- added to the line above only when a key is set; and the click line on the Now node in Your path (%s = LEGACY_BUTTON).
 	FLEGACY_KEY_FMT = "Or press %s.",
 	FLEGACY_CLICK_FMT = "Click to open %s.",
+	-- 16 Dec 2026 (Rob: "ja"): which perk first, tooltip only; text approved by research round B. %s = the client's perk
+	-- names: Thrill of Adventure, Well Rested, Talented (ADVICE) and Talented, Well Rested (ADVICE_LOW, under level 60).
+	FLEGACY_ADVICE_FMT = "No perk is right for everyone. For levelling, guides pick either %s or %s (which leads to %s). You can reset your perks later at your class trainer.",
+	FLEGACY_ADVICE_LOW_FMT = "%s needs %s at 5/5 first (so its first rank costs 6 points) and stops helping at level 60.",
 	-- 16 Dec 2026: tank alarm (ForeverThreat.lua). The alarm itself uses the client's COMBAT_THREAT_DECREASE_1/2; the tip's
 	-- %s = the client's UNIT_NAMEPLATES_THREAT_DISPLAY ("Aggro Display") and ..._HEALTHBAR_COLOR ("Health Bar Color").
 	FTANKALARM_SW = "Tank alarm",
