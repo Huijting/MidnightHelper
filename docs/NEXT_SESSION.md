@@ -30,7 +30,8 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      ✅ R1 Thanes 51-83, Lordaeron 84-134, Excavation 420-452 · ✅ R2 Dalaran 453-509, Drowned 696-758, Krol'dok 804-854 ·
      ✅ R3 Alcaz 1057-1095, Blackmaw 1531-1599, Shaper's 1600-1674 (R1-R3: 24 correcties + Robs 4 punten gebouwd, 7 talen + esMX, TESTLIJST "16 dec (dungeongids: controleronde 9 nieuwe dungeons)") ·
      ⏳ R4 RFC 18-50, WC 135-197, DM 198-254 (A KLAAR: DGCHECK_R4_A, 2 FOUT: DM Miner Johnson Pierce Armor, WC Kresh
-     Dazed; 7 ONZEKER; → VOLGENDE STAP = R4 B starten) · R5 SFK 255-317, STOCKS 318-362, BFD 363-419 · R6 GNOMER 510-554,
+     Dazed; 7 ONZEKER; R4 B loopt (Bouwchat 16-12 (5))) · R5 SFK 255-317, STOCKS 318-362, BFD 363-419 (A KLAAR:
+     DGCHECK_R5_A, 6 FOUT o.a. SFK_6_D2 voidwalkers pas na zijn dood; R5 B loopt) · R6 GNOMER 510-554,
      RFK 555-611, RFD 759-803 · R7 SM 612-695 (4 vleugels) · R8 ULDA 855-911, ZF 912-992, MARA 993-1056 ·
      R9 ST 1096-1158, BRD 1159-1293 · R10 DIRE 1294-1416 · R11 BRS 1417-1530 · R12 SCHOLO 1675-1767, STRAT 1768-1893.
    - **Rob via Sparring 16-12, letterlijk: *"Voor de eerste 4 jaar je advies"*** → GEBOUWD (Bouwchat 16-12 (4)):
@@ -42,8 +43,10 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
         Sans-Regard, es Tristón, esMX Mustio, pt Mopes, ru Куксь / Сабелла Безглазая).
      4. Blackmaw: Impaan vóór Withermaw.
    - **NIEUWE SPELERTEKSTEN, wachten op Rob (NIET bouwen)** — met advies:
-     5. Hall of Thanes Plunder "Charges a random player and stuns him."; Excavation Relic Guardian "The tank turns it
-        away from the group." — advies NEE (weinig waarde). Sparring legt Rob eerst uit waarom.
+     5. ✅ GEBOUWD (Bouwchat 16-12 (5)), Rob via Sparring 16-12, letterlijk: *"Ja, zet die 2 tips maar bij."*
+        THANES_3_D2 "… and stuns them."; EXCAV_4_T begint met "The tank turns it away from the group: its Arcing Smash
+        hits everyone in front of it." (cone GEMETEN in DB2 Spell 8374; dat Relic Guardian hem gebruikt: één bron,
+        Outputlag). 7 talen zelf, namen GEMETEN. IDEEEN + TESTLIJST.
      (Nieuwe punten uit R4-R12 hieronder aanvullen, genummerd vanaf 6.)
    - **Opvolger starten als je vol zit en Sparring er niet is** (Sparring 16-12, voor 17-19 dec): stuur de ingang
      "Master-PC MH 16-12" (session_01AezjgkJij8ZZpArayfGzFx) een verzoek met `mcp__claude-code-remote__send_message`

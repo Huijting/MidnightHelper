@@ -26,6 +26,14 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever dungeongids: twee tips erbij, Plunder + Relic Guardian (controleronde, 16 dec) — ✅ JA (Rob via Sparring 16-12, letterlijk: *"Ja, zet die 2 tips maar bij."*) · GEBOUWD 16 dec, wacht op test (TESTLIJST "16 dec (dungeongids: controleronde 9 nieuwe dungeons)")
+- FDG_THANES_3_D2 "Charges a random player and stuns them." (Undying, Mobalytics, warcraft.wiki.gg; DGCHECK_R1_B).
+- FDG_EXCAV_4_T begint met "The tank turns it away from the group: its Arcing Smash hits everyone in front of it."
+  GEMETEN: Arcing Smash 8374/16169/28168 = "enemies in a cone in front of the caster" (DB2 Spell, Forever 71427).
+  AFGELEID/één bron: dát Relic Guardian hem gebruikt staat alleen bij Outputlag (DGCHECK_R1_A/B). 7 talen zelf, naam
+  per taal GEMETEN (de Bogenzerkracher, fr Frappe en arc de cercle, es/esMX Machaque arqueado, pt Esmagamento em Arco,
+  ru Удар по дуге).
+
 ### Forever: tank-alarm op je eigen target + meting doel van groepsleden (Rob, 16 dec) — ✅ JA (Rob via Sparring 16-12: *"beide ja"*) · GEBOUWD 16 dec, wacht op test (TESTLIJST "16 dec (tank-alarm + meting doel van groepsleden)")
 - Bron: tank-meting 2 (GEMETEN 16 dec: alleen je eigen target geeft threat; al het andere secret), advies Bouwchat
   16-12 (2) via Sparring, Rob: *"beide ja"*. Rob eerder over nieuwe dingen: *"Als die maar wel bij nieuwe gebruikers eerst

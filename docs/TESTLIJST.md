@@ -47,6 +47,9 @@ Rob is 17-19 dec weg; testen na terugkomst. Bazengids (`/mh bosses`, of target e
 - [ ] **City of Dalaran**, laatste baas, tip eindigt nu met "… hide behind a wall so the polymorph misses you."
 - [ ] **Krol'dok Stronghold**, Zarmok, tip eindigt nu met "Near the end of the fight he gets stronger …".
 - [ ] **Ruins of Lordaeron**, The Baron: "Knocks the tank back and stuns him; this takes almost half his health …".
+- [ ] Twee tips erbij (Rob via Sparring 16-12, letterlijk: *"Ja, zet die 2 tips maar bij."*):
+  **Hall of Thanes**, Plunder: "Charges a random player and stuns them." **Excavation Site**, Relic Guardian, tip
+  begint nu met "The tank turns it away from the group: its Arcing Smash hits everyone in front of it."
 
 ## 16 dec (raidgids: spellnamen in je eigen taal) — FOREVER (`/reload` is genoeg)
 
