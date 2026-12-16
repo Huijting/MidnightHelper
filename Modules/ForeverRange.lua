@@ -344,9 +344,73 @@ function ns.SetForeverRange(on)
 	end
 end
 
---- /mh distance [test | on | off]
+--------------------------------------------------------------------------------
+-- /mh distance items — MEASUREMENT ONLY (option B, Rob via Sparring 16-12, letterlijk: "ik wil b proberen"). Does
+-- C_Item.IsItemInRange answer on an ENEMY target, out of AND in a fight? Nothing on the band changes.
+-- Our own list (MageKit's list is All Rights Reserved), GEMETEN 16 Dec 2026 in Forever DB2 build 1.60.1.71427:
+-- ItemSparse name -> ItemXItemEffect -> ItemEffect.SpellID -> SpellMisc.RangeIndex -> SpellRange.RangeMax_0.
+--   4370 Large Copper Bomb  -> spell 4065, range index 11 = 15 yd
+--   4360 Rough Copper Bomb  -> spell 4064, range index 3  = 20 yd
+--   4358 Rough Dynamite     -> spell 4054, range index 4  = 30 yd
+--   1251 Linen Bandage      -> spell 746,  range index 11 = 15 yd (a friendly-target item: the control, expected
+--                              "no answer" on an enemy)
+-- NOT MEASURED: whether the item must be in your bags (MH asks the client to load the item data and also notes
+-- GetItemCount), and whether a bomb (thrown at a spot) answers for a unit at all.
+--------------------------------------------------------------------------------
+local PROBE_ITEMS = {
+	{ id = 4370, yd = 15, name = "Large Copper Bomb" },
+	{ id = 4360, yd = 20, name = "Rough Copper Bomb" },
+	{ id = 4358, yd = 30, name = "Rough Dynamite" },
+	{ id = 1251, yd = 15, name = "Linen Bandage (control: friendly item)" },
+}
+
+local function ItemProbe()
+	local inFight = InFight()
+	local rows = {}
+	for _, it in ipairs(PROBE_ITEMS) do
+		if C_Item and C_Item.RequestLoadItemDataByID then
+			pcall(C_Item.RequestLoadItemDataByID, it.id)
+		end
+		local cached = C_Item and C_Item.IsItemDataCachedByID and Safe(C_Item.IsItemDataCachedByID, it.id)
+		local count = (C_Item and C_Item.GetItemCount and Safe(C_Item.GetItemCount, it.id))
+			or (GetItemCount and Safe(GetItemCount, it.id))
+		local v, st = Ask(C_Item and C_Item.IsItemInRange, it.id, "target")
+		local shown = st ~= "ok" and st or (v == nil and "no answer" or tostring(v))
+		rows[#rows + 1] = ("%s (%d, %d yd): %s · in bags %s · data loaded %s"):format(it.name, it.id, it.yd, shown,
+			tostring(count), tostring(cached))
+	end
+	local c10, s10 = Ask(CheckInteractDistance, "target", 3)
+	local c28, s28 = Ask(CheckInteractDistance, "target", 4)
+	rows[#rows + 1] = ("compare: CheckInteractDistance ~10 yd %s, ~28 yd %s"):format(
+		s10 == "ok" and tostring(c10 and true or false) or s10, s28 == "ok" and tostring(c28 and true or false) or s28)
+	if type(ns.db) == "table" then
+		local p = ns.db.foreverRangeItemProbe
+		if type(p) ~= "table" then
+			p = {}
+			ns.db.foreverRangeItemProbe = p
+		end
+		p[inFight and "inFight" or "outOfFight"] = {
+			at = date and date("%Y-%m-%d %H:%M:%S") or "?",
+			target = Safe(UnitName, "target"),
+			enemy = Safe(UnitCanAttack, "player", "target") and true or false,
+			rows = rows,
+		}
+	end
+	print(P .. ("distance items probe (%s), target: %s"):format(inFight and "IN A FIGHT" or "out of a fight",
+		tostring(Safe(UnitName, "target") or "none")))
+	for _, r in ipairs(rows) do
+		print("  " .. r)
+	end
+	print("  saved in foreverRangeItemProbe; do it once out of and once in a fight, then /reload.")
+end
+
+--- /mh distance [test | on | off | reset | items]
 function ns.ForeverRangeSlash(arg)
 	arg = (arg or ""):lower()
+	if arg == "items" then
+		ItemProbe()
+		return
+	end
 	if arg == "on" or arg == "off" then
 		ns.SetForeverRange(arg == "on")
 		print(P .. ns:L(arg == "on" and "FRANGE_ON" or "FRANGE_OFF"))

@@ -74,6 +74,18 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      plakt alleen "m" op het yard-getal (GEMETEN 71427). Melee/te dichtbij/te ver blijven de client-woorden.
      TESTLIJST "16 dec (afstandsband + schild-balk)", punt Meters.
 
+🧪 **AFSTANDSBAND B: PROBE `/mh distance items` (Bouwchat 16-12)** — Rob via Sparring 16-12, letterlijk: *"ik wil b
+   proberen"*. Stap 1 = alleen meten; de band zelf is NIET veranderd. Stap 2 (de echte 5-yd-band) pas na de meting;
+   zegt IsItemInRange in een gevecht niets of secret, dan valt B af (Sparring legt Rob dan A voor).
+   - Eigen itemlijst, GEMETEN Forever-DB2 71427 (ItemSparse → ItemXItemEffect → ItemEffect.SpellID → SpellMisc.RangeIndex
+     → SpellRange): 4370 Large Copper Bomb 15 yd, 4360 Rough Copper Bomb 20 yd, 4358 Rough Dynamite 30 yd, 1251 Linen
+     Bandage 15 yd (vriendelijk item = controle). Ook gevonden: 4365 Coarse Dynamite 30, 4374 Small Bronze Bomb 20,
+     6451 Heavy Silk Bandage 15. Alleen 15/20/30 dus; voor 5-yd-stappen zijn meer items nodig (later, na de meting).
+   - Probe (ForeverRange.lua ItemProbe): per item IsItemInRange(target) true/false/geen antwoord/secret, GetItemCount,
+     IsItemDataCachedByID (vraagt het laden aan), plus CheckInteractDistance ter vergelijking. SV
+     `foreverRangeItemProbe.inFight / outOfFight`. TESTLIJST "16 dec (afstandsband B: meting met items)".
+   - NIET GEMETEN: of het item in je tas moet zitten, en of een bom (op een plek gegooid) voor een unit antwoordt.
+
 ❓ **AFSTANDSBAND: EERST VRAGEN, DAN AAN (Bouwchat 16-12)** — Rob via Sparring 16-12, letterlijk: *"Ja, daar ben ik het
    mee eens. Als die maar wel bij nieuwe gebruikers eerst gevraagd wordt: wil je het hebben, ja of nee?"*
    - NewChoices.lua: kaart id "distanceband" (head FRANGE_SW, body NEWC_RANGE_BODY, On/Off = ns.SetForeverRange). Geldt

@@ -107,7 +107,7 @@ ns.MH_UNLISTED_ON_PURPOSE = {
 	-- 11 Dec 2026: the pull light (ForeverPull.lua, Forever only); the switch is in Quiet helpers.
 	"pull", "pull test", "pull on", "pull off",
 	-- 16 Dec 2026: the distance band and the shield bar (ForeverRange.lua, ForeverShield.lua, Forever only).
-	"distance", "distance test", "distance on", "distance off", "distance reset", "shield", "shield test", "shield on", "shield off",
+	"distance", "distance test", "distance on", "distance off", "distance reset", "distance items", "shield", "shield test", "shield on", "shield off",
 	-- 16 Dec 2026: the guided tour (Tour.lua, ForeverTour.lua); "tour" itself players start from the "? Tour" button.
 	"tour check", "tour reset", -- (/mh tour itself is listed above)
 	-- 11 Dec 2026: "I have 30 minutes" (ForeverTime.lua, Forever only); players open it from the overview's Tools list.

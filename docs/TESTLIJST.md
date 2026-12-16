@@ -35,6 +35,16 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 16 dec (afstandsband B: meting met items) — FOREVER (`/reload` is genoeg)
+
+Rob via Sparring 16-12: *"ik wil b proberen"*. Alleen een METING: de band zelf verandert niet. Je hoeft de items niet
+in je tas te hebben (of dat nodig is, meet dit juist).
+- [ ] Buiten een gevecht: target een vijand op zo'n 10-25 stappen. Typ `/mh distance items`, wacht 2 tellen en typ het
+      nog een keer (de eerste keer laadt het spel misschien nog de items). In de chat: 4 regels met "true", "false",
+      "no answer" of "secret".
+- [ ] IN een gevecht (dezelfde soort vijand, sla hem): typ weer twee keer `/mh distance items`.
+- [ ] Daarna `/reload` en zeg "klaar" tegen Sparring (die leest `foreverRangeItemProbe` in de SavedVariables).
+
 ## 16 dec (rondleiding met Next) — FOREVER (nieuwe bestanden → **WoW helemaal herstarten**)
 
 Rob via Sparring 16-12: *"Dat wil ik ook"* (rondleiding zoals DropCounter), *"forever"*, en over de vraag bij de eerste
