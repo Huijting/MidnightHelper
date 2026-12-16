@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file.
 
+## 5.20.0
+
+📌 **2026-12-16, KLAARGEZET, NOG NIET GETAGD** (Sparring 16-12; Rob: *"ik wil vanavond een update uitbrengen omdat ik
+een paar dagen weg ben :)"* — dat is nog geen go). Minor-bump: nieuwe functies (Forever-rondleiding, afstandsband,
+groepspaneel, tank-alarm, schild-balk, Legacy-klik). Commits v5.19.0..HEAD. In-game: CHANGELOG_5200_1 t/m _6.
+`RELEASE_NOTES.md` = `docs/CURSEFORGE_5.20.0.md`, met Robs persoonlijke regel (Londen, Winter Veil). Nieuwe bestanden
+(herstart): o.a. ForeverTour.lua, ForeverRange.lua, ForeverShield.lua, ForeverPartyPanel.lua. Intern (niet in de
+spelersnotities): dungeon-controleronde R1-R6 (DGCHECK_*), raidgids-spellnamen per taal, colorprobe, tankprobe.
+
 ## 5.19.0
 
 📌 **2026-12-12, RELEASE (Rob via Sparring 12-12, letterlijk: "Ik heb een reload gedaan. Ik krijg geen rode

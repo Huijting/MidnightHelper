@@ -4339,7 +4339,13 @@ ns._mhLocales.enUS = {
 	-- 5.18.1, 6 Dec 2026 (Rob via Sparring 06-12: "go voor 5.18.1"). Player things only.
 	-- 5.18.5, 10 Dec 2026 (Rob via Sparring 10-12: "doe er nu maar in, daarna een release"). Player things only.
 	-- 5.19.0, 12 Dec 2026 (Rob via Sparring 12-12: "letterlijk go"). Player things only.
-	CHANGELOG_5190_1 = "Forever raids in the boss guide: Onyxia's Lair, The Barrow Deeps and Hyjal Summit, with the way in, the bosses and loot. What nobody could confirm yet is marked \"Assumption:\". The search bar now finds bosses, raids and the guide's items.",
+	CHANGELOG_5200_1 = "Forever: a short tour of the window. Midnight Helper asks once; start it again any time with \"? Tour\" at the top of the window.",
+	CHANGELOG_5200_2 = "Forever, new in Quiet helpers: distance to your target (asks first), and off by default a group panel with dispel colours and seconds left, a tank alarm and a shield bar.",
+	CHANGELOG_5200_3 = "Forever: click the Now step in Your path to open the Legacy window when you have unused Legacy Points. The tooltip says which perk to take first.",
+	CHANGELOG_5200_4 = "Forever boss guide checked again: all raids and many dungeons, many fixes and some new tips. Spell names use your game's language.",
+	CHANGELOG_5200_5 = "Forever: a gold edge on your next talent, Feral as a bear counts as a tank, Priest and Druid texts checked again, right-click a Now card to switch it off.",
+	CHANGELOG_5200_6 = "Both games: no pop-ups in a fight. Midnight: play cards and consumables checked for patch 12.1.7.",
+	CHANGELOG_5190_1 ="Forever raids in the boss guide: Onyxia's Lair, The Barrow Deeps and Hyjal Summit, with the way in, the bosses and loot. What nobody could confirm yet is marked \"Assumption:\". The search bar now finds bosses, raids and the guide's items.",
 	CHANGELOG_5190_2 = "Forever in a group: a threat meter with a bar per group member (it stays away next to ThreatClassic2, Omen or Details TinyThreat). New and off unless you turn it on: a pull light above your target that says easy, careful or risky, and why.",
 	CHANGELOG_5190_3 = "Forever: \"Stuck on a quest?\" shows the goal and place of each quest in your log, its XP, and whether that XP is low. \"I have some time\" (/mh time) picks quests from your log that fit 20 to 60 minutes and ticks them off while you play.",
 	CHANGELOG_5190_4 = "Forever: back after a break of 2+ hours, one chat line says where you were and what is half done. Your direction (tank, damage, healer) now follows your talents, also after a dual spec switch.",

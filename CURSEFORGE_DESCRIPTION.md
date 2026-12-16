@@ -19,7 +19,10 @@ from Retail to **Forever** and install it there as well. You get help made for l
 - **One overview for everything** (`/mh`, Alt+M or the minimap button): seven tabs. *Now* (what to do now and next),
   *Your class* (how you play, your class quests, camping), *Find*, *Professions*, *Dungeons & group*, *Keys & macros*
   and *Characters*. The gear button lists everything MH does by itself, each with a switch. Hover a spell, item, tool
-  or boss loot anywhere in MH for the game's own tooltip.
+  or boss loot anywhere in MH for the game's own tooltip. New to it? MH offers a short tour once, and **? Tour** at
+  the top starts it again: each step opens the right tab and shows you the button.
+- **Legacy in one click**: have unused Legacy Points? Click the *Now* step in *Your path* and the Legacy window opens;
+  the tooltip says which perk to take first.
 - **Do this now**: a small window with what you can do right now (new spells at your trainer, an old rank on your
   bars, a weapon to learn, a missing buff or tool) and the trainer spells of your next 3 levels. Upgrades in your bags
   come first, with *Wear it* and *Not this one*. Next to your money you see your free bag slots and how worn your gear
@@ -122,14 +125,19 @@ from Retail to **Forever** and install it there as well. You get help made for l
 
 - **A boss guide for all 28 dungeons**, because WoW Forever has no Dungeon Journal: who the bosses are, what they do,
   one tip per boss and the items worth knowing. Hover a boss to see him in 3D; target one in a dungeon and a small
-  card shows his tip.
+  card shows his tip. The raids are in it too (Onyxia's Lair, The Barrow Deeps, Hyjal Summit), and the guide was
+  checked again in December against the newest guides, with spell names in your game's language.
 - **Dungeons & group**: which dungeons fit your level, the way to their entrance, your raid lockouts, and a *Quests*
   button per dungeon with what to pick up first and from whom. Have the QuestieDB addon? MH then uses its places where
   it has none of its own. MH warns you when nobody gets XP because someone in the group is more than 12 levels above
   the enemies.
 - **Group check**: at a ready check a window shows who misses a class buff (and who can give it), plus your own
   elixir, food, weapon buff, potions and healthstone. Click a buff you can give to cast it. A small group panel (off
-  until you turn it on): click a player to target them, right-click to cast your dispel on them.
+  until you turn it on): click a player to target them, right-click to cast your dispel on them. Its edge takes the
+  colour of what you can remove (curse, poison, disease, magic), with the seconds left.
+- **In the fight**: how far your enemy target is, in green, orange or red (MH asks first). Off until you turn them on
+  in *Quiet helpers*: a tank alarm when your target stops attacking you, and a bar with your own shield and its
+  seconds left (Priest, Mage, Warlock).
 
 #### Your account
 

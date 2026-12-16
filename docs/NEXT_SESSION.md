@@ -17,6 +17,16 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 16 dec (Bouwchat 16-12) — de stand
 
+📦 **RELEASE 5.20.0 KLAARGEZET, NIET GETAGD (Bouwchat 16-12 (5))** — Sparring 16-12; Rob, letterlijk: *"ik wil vanavond
+   een update uitbrengen omdat ik een paar dagen weg ben :)"* = nog GEEN go. Tag alleen met Robs letterlijke zin.
+   - Klaar: beide .toc 5.20.0; Changelog.lua + CHANGELOG_5200_1 t/m _6 (enUS); RELEASE_NOTES.md = docs/CURSEFORGE_5.20.0.md
+     (met Robs regel over Londen en Winter Veil, onderaan); CHANGELOG.md; SITE_SEIN (status "alleen op main");
+     CURSEFORGE_DESCRIPTION.md (rondleiding, Legacy-klik, raids + nagekeken gids, groepspaneel-kleur, afstand/alarm/schild).
+   - Sparring akkoord (16-12): Legacy-knop laten staan (Rob testte hem, 5 vinkjes), geen beta.
+   - Na Robs go, vóór de tag (RELEASE_CHECKLIST): Rob `/reload` in Forever → `run build_gather_seed` (proefrun) →
+     `--write`; Rob `/mh selftest`; dan `git tag v5.20.0` + push tag; daarna SITE_SEIN naar "getagd"/"staat op CurseForge".
+   - Dungeon-rondes staan STIL tot na de release (R7 B, R8-R12 open; zie blok hieronder).
+
 📥 **OPEN VOOR DE OPVOLGER (Bouwchat 16-12 (4)) — DUNGEON-CONTROLERONDE, ALLE 35**
    Sparring 16-12 (Rob is 17-19 dec weg; letterlijk: *"We zijn donderdag, vrijdag en zaterdag de hele dag weg … dus er
    zal er weinig aan de add-on gewerkt worden. Dus we houden in principe bijna 3 dagen over."*): na de 9 nieuwe ook de
@@ -264,7 +274,7 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      "LEFT" of een functie. Een stap zonder zichtbaar doel valt uit deze run (de teller krimpt mee). Voortgangsbalk +
      TOUR_STEP_FMT "Step N of M". Midnight-tour = "midnight", `ns.StartUITour()` werkt zoals vroeger. ⚠️ Raakt ook
      RETAIL: de oude teller "1 / 5" is nu "Step 1 of 5", en een doel dat bestaat maar verborgen is valt nu uit (eerst
-     kreeg het een kader om niets). Niet in retail getest.
+     kreeg het een kader om niets). ✅ In retail getest door Rob 16-12 (TESTLIJST "16 dec (rondleiding met Next)", laatste punt).
    - Forever-toc: + `Locales\StartHere.lua` (de woorden Back/Next/Skip/Done, TOUR_CM_*, stonden alleen in de retail-toc:
      GEMETEN), + `Modules\Tour.lua`, + `Modules\ForeverTour.lua`.
    - `Modules/ForeverTour.lua`: 14 stappen (jij links, de tabs, zoeken, Now-rij, je pad, Your class, Find, Professions,

@@ -1,27 +1,29 @@
-# Midnight Helper 5.19.0
+# Midnight Helper 5.20.0
 
-A big WoW Forever update: raids in the boss guide, a threat meter, help with stuck quests, and quiet dungeons. Restart the game after updating (a `/reload` is not enough: there are new files).
+Mostly WoW Forever: a short tour of the window, new help in a group, and a boss guide that was checked again. Restart the game after updating (a `/reload` is not enough: there are new files).
 
 Want updates sooner? There are regular beta versions. In the CurseForge app, open Midnight Helper and set the release type to **Beta**. Then you get new things first and can help test: `/mh report`, a comment on CurseForge, or the form on midnighthelper.com.
 
-## Both games
-
-- **No popups in a dungeon.** The upgrade window, the What's new window and the "Open this" button now wait until you are out of the fight **and** out of the dungeon, raid, delve or battleground. Then they come once. A chat line still comes at once. (Thanks, Samtat.)
-- **New tab "Questions".** Answers to common questions, with the Discord link on top. In Midnight under Tools, in Forever as its own tab. Or type `/mh faq`.
-- **Reset button.** At the bottom of the settings: reset only the settings, or start over with your data too. Your language, accessibility options and the way back for your bars and keys always stay.
-- **`/mh help`** opens the command list.
-- **Midnight settings:** a **Window size** slider, clearer texts on many settings, and sub-options say which switch they need. Buttons grow with their text. The Great Vault reminder is a popup and a minimap icon by default for new players.
-
 ## WoW Forever
 
-- **Raids in the boss guide.** Onyxia's Lair, The Barrow Deeps and Hyjal Summit: how to get in, the bosses and their loot. What nobody could confirm yet is marked **"Assumption:"**. The search bar now also finds bosses, raids and the guide's items.
-- **Threat meter in a group.** One bar per group member with the game's threat, the one the monster attacks marked. Your bar turns red when you get close to pulling it off the tank. It stays away when you use ThreatClassic2, Omen or Details TinyThreat. Switch: Quiet helpers.
-- **Pull light (new, off by default).** A small light above your target says whether a pull is easy, careful or risky, and why. Midnight Helper asks once if you want it; you can also turn it on in Quiet helpers.
-- **"Stuck on a quest?"** For each quest in your log: the goal, where to go, the XP it gives, and whether that XP is low for your level. Dungeon quests name their dungeon, with the way to the entrance. Open it from Tools or with `/mh stuck`.
-- **"I have some time."** Pick 20, 30, 45 or 60 minutes (`/mh time`). Midnight Helper picks quests from your log that fit, in a handy order, and ends at the nearest inn. Steps tick themselves off while you play.
-- **Welcome back.** After a break of 2 hours or more, one chat line says where you are, what is half done and how much rested XP you have.
-- **Your direction follows your talents.** Tank, damage or healer now comes from the tree with the most points, also after a dual spec switch.
-- **Weapon skills.** Do this now only lists the weapon skills that fit your direction. The others are a small grey line: you can learn them, but you do not need to.
-- **All class texts checked again** after Blizzard's class tuning of 7 December: Warrior, Mage, Warlock, Paladin, Rogue, Hunter and Shaman got many small fixes (levels, numbers, macros).
-- **Potions on your keys.** The mana potion key picks the one that gives the most mana, rejuvenation potions included.
-- **Smaller things.** The Now page refreshes by itself when something changes. The gather route keeps its spot when you cross a zone border. The Commands page puts a command in your chat box when you click it. The Hunter aspect button always offers a fighting aspect.
+- **A short tour.** The first time you open the window, Midnight Helper asks once if you want a tour. Back, Next and Skip; each step opens the right tab and shows you the button. Start it again any time with **"? Tour"** at the top of the window.
+- **Distance to your target (new, asks first).** Under your target frame: how far your enemy target is, measured with your own spells. Green = in range, orange = too close (a Hunter's shots), red = out of range.
+- **Group panel (off by default).** One row per group member. Left-click = target, right-click = your dispel on that player. The edge gets a colour for what you can remove (curse, poison, disease, magic), with the seconds left on it.
+- **Tank alarm (off by default).** For tanks: a sound and a warning when the enemy you have targeted stops attacking you, or when you are about to lose it.
+- **Shield bar (off by default).** For Priest, Mage and Warlock: your own shield's name and how many seconds are left.
+- You turn these on in **Quiet helpers**.
+- **Legacy in one click.** Have unused Legacy Points? Click the "Now" step in Your path and the Legacy window opens. The tooltip also says which perk to take first. Do this now names your own Legacy key.
+- **Boss guide checked again.** All raids and many dungeons were checked against the newest guides and logs: many fixes, and some new tips (for example Plunder, Relic Guardian, Lord Pythas, Arugal). Spell names in the guide now use the names of your game's language.
+- **Gold edge on your next talent** in the talent window.
+- **Druid:** Feral as a bear counts as a tank. **Priest and Druid:** their texts were checked again, with fixes in all languages.
+- **Smaller things.** Right-click a card on the Now page to switch it off. The repair arrow skips vendors an ordinary player cannot use. Do this now shows the talent line only when it is 3 levels away or less.
+
+## Both games
+
+- **No pop-ups in a fight.** Toasts, notices and the Great Vault window now wait until the fight is over.
+
+## Midnight
+
+- **Play cards and consumables checked for patch 12.1.7**, for all specs.
+
+A small personal note: I'm off on a short city trip to London for a few days. When I'm back, I'll dive into Winter Veil for WoW Forever. 🎄
