@@ -50,6 +50,9 @@ Rob is 17-19 dec weg; testen na terugkomst. Bazengids (`/mh bosses`, of target e
 - [ ] Twee tips erbij (Rob via Sparring 16-12, letterlijk: *"Ja, zet die 2 tips maar bij."*):
   **Hall of Thanes**, Plunder: "Charges a random player and stuns them." **Excavation Site**, Relic Guardian, tip
   begint nu met "The tank turns it away from the group: its Arcing Smash hits everyone in front of it."
+- [ ] **Deadmines**: Miner Johnson "Lowers the tank's armor for a while …" (was "Just a tougher Defias Miner."); Gilnid
+  "… and slows the tank's attacks and movement." **Wailing Caverns**: Kresh "… his hits can leave you Dazed."; Mutanus
+  "Hits and stuns everyone around him …".
 
 ## 16 dec (raidgids: spellnamen in je eigen taal) — FOREVER (`/reload` is genoeg)
 

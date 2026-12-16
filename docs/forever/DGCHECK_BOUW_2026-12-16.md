@@ -68,6 +68,14 @@ DAL_8_T + muur tegen polymorph; KROL_2_T + "Near the end of the fight he gets st
 rares Mopes 247412 + Sabella No-Eyes 269151 (FDG_BMAW_11_*/12_*, namen per taal GEMETEN Wowhead Forever 16 dec);
 Impaan vóór Withermaw.
 
+## Bouwchat 16-12 (5)
+- Robs ja (Sparring 16-12: "Ja, zet die 2 tips maar bij."): THANES_3_D2 "… and stuns them."; EXCAV_4_T + "The tank
+  turns it away from the group: its Arcing Smash hits everyone in front of it." (cone GEMETEN DB2 Spell 8374; caster
+  één bron). Namen: de Bogenzerkracher, fr Frappe en arc de cercle, es/esMX Machaque arqueado, pt Esmagamento em Arco,
+  ru Удар по дуге.
+- R4 (DGCHECK_R4_B): DM_3_D2, DM_4_D1, WC_3_D1 (Dazed 1604: de Benommen, fr Hébétement, es/esMX Atontado, pt
+  Estonteado, ru Замедление), WC_8_D2. 7 talen zelf. Niet gebouwd: WC_4_T Pythas (nieuwe spelerstekst → handoff 6).
+
 ## Wacht op Rob (nieuwe spelerteksten, NIET gebouwd)
 DAL_8_T aanvulling (achter een muur tegen de polymorph), KROL_2_T aanvulling (enrage bij lage health), BMAW rares
 Mopes (npc 247412) en Sabella No-Eyes (npc 269151) als eigen bazenkaart, Impaan vóór Withermaw in de lijst,
