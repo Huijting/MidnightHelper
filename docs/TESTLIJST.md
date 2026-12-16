@@ -35,6 +35,20 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 16 dec (raidgids: controleronde Onyxia + Hyjal) — FOREVER (`/reload` is genoeg)
+
+Rob (in /mhtest): *"inmiddels zal er wel meer info zijn dus uitzoeken, dat geld voor elke dungeon en raid"*.
+- [ ] Bazengids → Raids → **Onyxia's Lair**: de tip zegt nu "Taunt works on her, but give the tank a head start anyway."
+  De ring in de lootlijst: "tank (ring with armor, all resistances and Defense)", zonder getallen. De regel over de
+  guards in fase 2 heeft geen "Assumption:" meer; die over Knock Away nog wel.
+- [ ] **Hyjal Summit**: bovenaan staat niet meer dat alleen de noordvleugel bekend is. Bij Sylvestris: "Stormwraith joins
+  at about 75-80%. From 60% you fight both at once." Bij Stillwind: Serrated Barb is een bloeding, niet te genezen.
+  Bij Council: Sendariel casts Hurricane; Tranquilizing Shot haalt Baelin's Tiger's Fury weg.
+- [ ] Hyjal: Gharalis, Sylvestris, Council en Nythus hebben bijna geen "Assumption:" meer. Ancient of Decay heeft er
+  nu één (de paddenstoelen).
+- [ ] In een Hyjal-run: na de Time-Lost Battalion krijgt die nu ook een vinkje (als het spel ENCOUNTER_END stuurt).
+  `/mh bosses runs` zegt per baas hoe hij is afgevinkt.
+
 ## 16 dec (raidgids: verlopen datumregel weg) — FOREVER (`/reload` is genoeg)
 
 Rob via Sparring 16-12: *"tot 10 december … die moet wel standaard ook up to date zijn"*.

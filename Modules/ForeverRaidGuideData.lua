@@ -83,7 +83,9 @@ G[249] = {
 				"FDG_ONY_1_D2", -- 65% air, fireballs, whelps, fire line across the room: WT + WH + fextra (+ IV), Fireball 18392 TT
 				"FDG_ONY_1_D3", -- 40% lands, roar fears, cracks erupt: WT + IV + WH + fextra
 				"FDG_ONY_1_D4", -- Fear Ward / Tremor Totem on the tank in phase 3: WT + IV + WH + fextra
-				{ "FDG_ONY_1_D5", guess = true }, -- phase-2 guards from the entrance: A only (player comment, IV, fhub); WT silent
+				-- phase-2 guards: 11 Dec A only (guess). 16 Dec CONFIRMED by RAIDCHECK_ONY A + B (pullplan/NAG logs, Campfire,
+				-- conquestcapped, 5+ sources); not on every pull (B: ~70%) -> text says "can come in". guess removed.
+				"FDG_ONY_1_D5",
 				{ "FDG_ONY_1_D6", guess = true }, -- Knock Away lowers the tank's threat: WT only (tooltip does not say it)
 			},
 			tip = "FDG_ONY_1_T", -- no taunt + sides + spread in phase 2: WT + IV + fextra (+ WH)
@@ -193,6 +195,10 @@ G[3052] = {
 -- Battalion, Minderel, Stillwind, Council). B refuted 8 points of A; those are NOT here. Two sources per line unless guess.
 -- Route (B1 section 2): Bandalar first, then three wings in any order, then Council -> Nythus -> Wild King. Only the
 -- north wing's order is known; the other wing names/directions are WT only -> generic headers ("Another wing").
+-- 16 Dec 2026 review round (Rob via Sparring 16-12: "inmiddels zal er wel meer info zijn dus uitzoeken"):
+-- docs/forever/RAIDCHECK_HYJ_{A,B}_2026-12-16.md (A Sonnet, B Opus, B wins). Route: the order inside every wing is
+-- now known (B "Route": MOB 13 Dec, WFB 15 Dec, METH 15 Dec) and matches the order below. Encounter ids GEMETEN by B
+-- (DB2 DungeonEncounter map 2981, build 71427, 3337-3349). Guess flags removed where B confirmed with 2+ sources.
 -- Boss names: English everywhere (no measured locale names: B1 section 8.1, B3 "Localized encounter names").
 -- Name plate wins: npc 250077 is "Kathris" (WHT), not "Kathris the Haunted"; npc 250079 "Valdrus Blackthorne" with
 -- the title "The Wild King". Encounter ids: not measured by B for most -> left out.
@@ -204,80 +210,89 @@ G[2981] = {
 		"FDG_HY_INFO_NOATT", -- no attunement, 20 players: MOB + UM (+ TF, WH for 20)
 	},
 	bosses = {
-		{ part = "FDGP_HY_FIRST", npc = 249790, name = "Bandalar, Summit Guardian",
+		{ part = "FDGP_HY_FIRST", npc = 249790, encounter = 3337, name = "Bandalar, Summit Guardian",
 			does = { "FDG_HY_1_D1", "FDG_HY_1_D2", "FDG_HY_1_D3" }, -- MMON + WT (+ CC); DB2 1281765 Force of Nature
 			tip = "FDG_HY_1_T", -- Roots are Magic (DB2 1281781/1316480) + MMON + WT + CC
 		},
 		-- North wing, in this order (WT + MOB + CC).
-		{ part = "FDGP_HY_NORTH", npc = 250070, name = "Old Gloomlurker",
+		{ part = "FDGP_HY_NORTH", npc = 250070, encounter = 3338, name = "Old Gloomlurker",
 			does = { "FDG_HY_2_D1", "FDG_HY_2_D2", "FDG_HY_2_D3" }, -- WT + CC; Horror WT + TT 1271853/1271866
 			tip = "FDG_HY_2_T",
 		},
-		{ part = "FDGP_HY_NORTH", npc = 250075, name = "Gharalis the Abyssal",
+		{ part = "FDGP_HY_NORTH", npc = 250075, encounter = 3345, name = "Gharalis the Abyssal",
 			does = {
 				"FDG_HY_3_D1", -- acid: TT 1263733/1263738 + CC
-				{ "FDG_HY_3_D2", guess = true }, -- Unstable Possession 1287664 on the boss: spell text only
+				"FDG_HY_3_D2", -- Unstable Possession 1287664: TT + WFB 15 Dec + WBF 16 Dec (RAIDCHECK B; was guess)
 			},
-			tip = { "FDG_HY_3_T", guess = true }, -- acid on the floor: DV only
+			tip = "FDG_HY_3_T", -- acid pools: WBF 16 Dec + WHB 16 Dec + TT 1263738 (RAIDCHECK B; was guess)
 		},
-		{ part = "FDGP_HY_NORTH", npc = 250077, name = "Kathris",
+		{ part = "FDGP_HY_NORTH", npc = 250077, encounter = 3346, name = "Kathris",
 			does = { "FDG_HY_4_D1", "FDG_HY_4_D2", "FDG_HY_4_D3" }, -- B1 section 7 (waves 30/20/10: B1 section 4 conflict settled)
 			tip = "FDG_HY_4_T",
 		},
-		-- Second wing (WT: east). Order inside the wing unknown.
-		{ part = "FDGP_HY_WING2", npc = 250076, name = "Ancient of Decay",
-			does = { "FDG_HY_5_D1", "FDG_HY_5_D2", "FDG_HY_5_D3" }, -- MN + UM (+ CC); NOT "the whole raid" (WEERLEGD)
-			tip = "FDG_HY_5_T",
+		-- Second wing (east, The Verdant Labyrinth). Order inside the wing: this order (RAIDCHECK B "Route", 16 Dec).
+		{ part = "FDGP_HY_WING2", npc = 250076, encounter = 3344, name = "Ancient of Decay",
+			does = {
+				"FDG_HY_5_D1", "FDG_HY_5_D2", -- MN + UM (+ CC); NOT "the whole raid" (WEERLEGD)
+				{ "FDG_HY_5_D3", guess = true }, -- mushrooms: MOB 13 Dec only, the old "5 seconds" in no current source
+			},
+			tip = "FDG_HY_5_T", -- 16 Dec: do NOT cure at once (MOB 13 Dec + EVF 15 Dec; RAIDCHECK B 5_T FOUT)
 		},
-		{ part = "FDGP_HY_WING2", name = "Time-Lost Battalion", -- no boss npc (UM); encounter 3339 row (HF)
+		{ part = "FDGP_HY_WING2", encounter = 3339, name = "Time-Lost Battalion", -- no boss npc (UM); encounter 3339 (DB2, B)
 			does = { "FDG_HY_6_D1", "FDG_HY_6_D2", "FDG_HY_6_D3" }, -- one at a time (NOT together: WEERLEGD); HF 1291088/1291107
 			tip = "FDG_HY_6_T", -- Prismatic Aegis is a damaging channel, not a shield (WEERLEGD in A)
 		},
-		{ part = "FDGP_HY_WING2", npc = 257638, name = "Sylvestris Dusksong",
+		{ part = "FDGP_HY_WING2", npc = 257638, encounter = 3340, name = "Sylvestris Dusksong",
 			does = {
 				"FDG_HY_7_D1", -- one health bar: DV + CC
-				{ "FDG_HY_7_D2", guess = true }, -- Elune's Grace 99%: TT 1272794/1272804 only
-				{ "FDG_HY_7_D3", guess = true }, -- Stormwraith 75%, mounted 50%: CC only
+				"FDG_HY_7_D2", -- Elune's Grace 99%: TT 1272794/1272804 + METH 13 Dec + MOB 13 Dec (B; was guess)
+				"FDG_HY_7_D3", -- 16 Dec: 75-80% / 60% (MOB + METH 13 Dec + WT; A and B agree), not 75/50 (was guess)
 			},
-			tip = { "FDG_HY_7_T", guess = true }, -- AFGELEID from the tooltip
+			tip = "FDG_HY_7_T", -- MOB + METH 13 Dec (B; was guess)
 		},
-		-- Third wing (WT: south). Order inside the wing unknown.
-		{ part = "FDGP_HY_WING3", npc = 249787, name = "Anara Chillwind",
+		-- Third wing (south, The Southern Peaks; Method: "Bear Wing"). Order: this order (RAIDCHECK B "Route", 16 Dec).
+		{ part = "FDGP_HY_WING3", npc = 249787, encounter = 3341, name = "Anara Chillwind",
 			does = { "FDG_HY_8_D1", "FDG_HY_8_D2", "FDG_HY_8_D3" }, -- DB2 1271351/1271352/1286114/1293989 + guides
 			tip = "FDG_HY_8_T",
 		},
-		{ part = "FDGP_HY_WING3", npc = 253861, name = "Elder Minderel", -- npc A + UM (not re-measured; only for target marking)
+		{ part = "FDGP_HY_WING3", npc = 253861, encounter = 3342, name = "Elder Minderel", -- npc A + UM (not re-measured; only for target marking)
 			does = { "FDG_HY_9_D1", "FDG_HY_9_D2", "FDG_HY_9_D3" }, -- CC + UM + DB2 1288447; Crystallize DB2 1293889 + MN + UM
 			tip = "FDG_HY_9_T", -- Bloom = poison: DB2 DispelType 4 + MN + UM
 		},
-		{ part = "FDGP_HY_WING3", npc = 250074, name = "Tracker Stillwind", -- npc A + UM
+		{ part = "FDGP_HY_WING3", npc = 250074, encounter = 3343, name = "Tracker Stillwind", -- npc A + UM; TT 16 Dec (B)
 			does = {
 				"FDG_HY_10_D1", "FDG_HY_10_D2", "FDG_HY_10_D3", -- DB2 1288961/1288850 + MN + UM; wind CC + UM
 				"FDG_HY_10_D4", -- Pierce Armor 1288908 swap: DB2 + CC + UM
 			},
-			tip = "FDG_HY_10_T", -- Serrated Barb = POISON (DB2 1287976 + DispelType 4), most damage MN + UM
+			-- 16 Dec: Serrated Barb is now a Physical bleed, DispelType 0 (DB2 1287976 build 71427 + TT + EVF; B). It was a
+			-- Nature poison (DispelType 4) in the older build of B3.
+			tip = "FDG_HY_10_T",
 		},
 		-- The last three, in this order (WT + MOB + achievements; Wild King last: TF + WT + UM).
-		{ part = "FDGP_HY_LAST", npc = 250082, name = "Council of Thorns", -- npc = Elder Sendariel (GD); the other 3 UM only
+		-- npc = Elder Sendariel; the other three 250083 Lady Starsong, 250084 Baelin Ashleaf, 250085 Mave Whisperwind (TT, B)
+		{ part = "FDGP_HY_LAST", npc = 250082, encounter = 3347, name = "Council of Thorns",
 			does = {
-				"FDG_HY_11_D1", "FDG_HY_11_D2", "FDG_HY_11_D3", -- CC + MN + UM; Hurricane DB2 1289130; Tranquility DB2 1280634
-				"FDG_HY_11_D4", -- Tranquilizing Shot removes the enrage: CC + UM
-				{ "FDG_HY_11_D5", guess = true }, -- shared health pool: UM only
+				"FDG_HY_11_D1", "FDG_HY_11_D3", -- CC + MN + UM; Tranquility DB2 1280634
+				"FDG_HY_11_D2", -- 16 Dec: Sendariel casts Hurricane (MOB 13 Dec + WFB 15 Dec; A and B agree), DB2 1289130
+				"FDG_HY_11_D4", -- 16 Dec: Tranquilizing Shot removes Baelin's Tiger's Fury (MOB + WFB; A and B agree)
+				"FDG_HY_11_D5", -- shared pool: MOB + WFB + WCM (B; was guess); guides: focus Sendariel
 			},
 			tip = "FDG_HY_11_T", -- Mass Insect Swarm 1289133 = poison (DB2) + MN + UM
 		},
-		{ part = "FDGP_HY_LAST", npc = 250078, name = "Nythus the Dreambound",
+		{ part = "FDGP_HY_LAST", npc = 250078, encounter = 3348, name = "Nythus the Dreambound",
 			does = {
 				"FDG_HY_12_D1", -- Unstable Dream 1270810 raid buff: TT + CC
 				"FDG_HY_12_D2", -- Dreamless Waking 1270648: Nythus stunned, double damage (TT; phase also CC)
-				{ "FDG_HY_12_D3", guess = true }, -- Emerald Lightning 1270262: TT + AFGELEID
+				"FDG_HY_12_D3", -- Emerald Lightning 1270262: TT + MOB + WFB + WBF (B; was guess)
 			},
-			tip = { "FDG_HY_12_T", guess = true }, -- AFGELEID from the confirmed phase
+			tip = "FDG_HY_12_T", -- MOB 13 Dec + WFB 15 Dec + WBF 16 Dec (B; was guess)
 		},
-		{ part = "FDGP_HY_LAST", npc = 250079, name = "Valdrus Blackthorne, The Wild King",
+		{ part = "FDGP_HY_LAST", npc = 250079, encounter = 3349, name = "Valdrus Blackthorne, The Wild King",
 			does = {
 				"FDG_HY_13_D1", "FDG_HY_13_D2", "FDG_HY_13_D3", -- DB2 1269045/1269532/1269047 + TF/UM/WT
-				"FDG_HY_13_D4", -- Malignancy poison, Dreadful Screech 1269585 Magic, Chain Lightning spread (B1 section 7)
+				-- Malignancy poison, Dreadful Screech 1269585 Magic (DB2). 16 Dec: Chain Lightning only on the tank, NOT
+				-- spread (MOB 13 Dec + WFB 15 Dec; RAIDCHECK B 13_D4 FOUT).
+				"FDG_HY_13_D4",
 			},
 			tip = "FDG_HY_13_T", -- Dire Laceration 1269603: bleed + less healing (DB2) + guides
 		},

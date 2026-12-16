@@ -17,6 +17,24 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 16 dec (Bouwchat 16-12) — de stand
 
+🔎 **RAIDGIDS CONTROLERONDE 16 DEC (Bouwchat 16-12 (3))** — Rob (via /mhtest): *"inmiddels zal er wel meer info zijn dus
+   uitzoeken, dat geld voor elke dungeon en raid"*; Sparring 16-12: eerst de 3 raids, A (mh-research-a) + B (mh-research),
+   bevestigde fouten bouwen, nieuwe spelersteksten eerst aan Sparring, dungeons pas na melding. Geen release.
+   - Verslagen: `docs/forever/RAIDCHECK_{ONY,HYJ,BAR}_{A,B}_2026-12-16.md` (B wint).
+   - **Onyxia GEBOUWD** (A en B eens): FDG_ONY_1_T taunt werkt wél (was "can't be taunted"); FDG_ONY_L2 ring zonder
+     getallen (hotfix 14 dec: +40/+8/+6, Blizzard past items nog aan); FDG_ONY_1_D5 guards bevestigd → guess eraf, tekst
+     "can come in" (niet elke pull). FDG_ONY_1_D6 Knock Away blijft guess (geen log). 7 talen zelf.
+   - **Hyjal GEBOUWD**: 14 sleutels herschreven via mh-writer in 7 talen (INFO_ROUTE, 3_D2, 5_D3, 5_T, 6_T, 7_D3, 8_D2,
+     9_D2, 10_T, 11_D2, 11_D4, 11_D5, 13_D4, L_CASTER). Guess eraf: 3_D2, 3_T, 7_D2, 7_D3, 7_T, 11_D5, 12_D3, 12_T; guess
+     erbij: 5_D3 (alleen MOB). Encounter-id's 3337-3349 in de data (DB2 build 71427, GEMETEN door B) → ook Time-Lost
+     Battalion kan nu een vinkje krijgen (ENCOUNTER_END; of Forever dat stuurt: NIET GEMETEN). Spellnamen per taal
+     GEMETEN (Prismatic Aegis 1291148, Serrated Barb 1287976, Tiger's Fury); "Druid of the Claw" Engels (npc niet in DB2).
+   - **Barrow Deeps**: ronde A klaar (bazen 6-8 + Umbrinoth verslagen 15-16 dec, npc 259913; spelling Darkhallow);
+     ronde B liep tegen de beurtengrens, verslag gevraagd. NOG NIET GEBOUWD.
+   - **Nieuwe teksten, wachten op Sparring** (NIET gebouwd): Head of Onyxia (18423/18422, quest in je hoofdstad); Hyjal
+     Gharalis-start met parels + Kathris tot 40%; tier-tokens Kathris/Wild King + Tome of Tranquilizing Shot.
+   - TESTLIJST "16 dec (raidgids: controleronde Onyxia + Hyjal)".
+
 ✅ **DE TWEE KLUSJES VAN DE OPVOLGER — AF (Bouwchat 16-12 (3))**. Geen release.
    1. /mhtest-antwoorden (Rob: *"Controleer die, en je kunt het dan uit de lijst, denk ik."*): GEMETEN via
       `run testlist_ingame read`: 52 goed, 0 fout, 3 overgeslagen (renown, oude punten). 52 regels afgevinkt in

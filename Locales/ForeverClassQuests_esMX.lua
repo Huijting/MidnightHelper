@@ -322,7 +322,7 @@ for k, v in pairs({
 	FDG_HY_12_T = "Guarda tus grandes reutilizaciones de daño para Despertar sin sueños.",
 	FDG_HY_13_D1 = "Azotasueño golpea a toda la banda con daño de Naturaleza cada 2 segundos, y más tarde ya no para nunca. Sanador: reparte bien tu maná y tus reutilizaciones.",
 	FDG_HY_13_D3 = "Convocar los espíritus envía Wild Spirits que se acercan y explotan.",
-	FDG_HY_13_D4 = "Sanador: quita Malignidad (un veneno) y disipa Chirrido aterrador (Magia). Y para Cadena de relámpagos, sepárate de los demás.",
+	FDG_HY_13_D4 = "Sanador: quita Malignidad (un veneno) y disipa Chirrido aterrador (Magia). Cadena de relámpagos solo debe alcanzar al tanque: todos los demás se mantienen lejos de él.",
 	FDG_HY_L_TANK = "tanque (abalorio, +10 de Defensa)",
 	-- Dungeon quests (21 Nov 2026): same "calabozo" swap; the other FDQ_* lines come from esES unchanged.
 	FDQ_TIP_BTN_FMT = "Las misiones que debes recoger antes de entrar, quién las da y dónde.\nRecoger ahora: %d · en tu registro de misiones: %d · dentro del calabozo: %d · más tarde en una cadena: %d · hechas: %d (de %d).",
