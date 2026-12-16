@@ -35,6 +35,24 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 16 dec (Legacy klikbaar in Your path) — FOREVER (`/reload` is genoeg)
+
+Rob, bij de Now-tooltip "You have 1 unused Legacy Points…": *"Kunnen we dat hier ook klikbaar maken, dat hij
+automatisch dat Legacy Points-venster opent?"* Gekozen (via Sparring 16-12): *"jou advies"* = een beveiligde klik op de
+Legacy-knop van het spel in Your path, en je eigen Legacy-toets in de regel van "Do this now". Nodig: een character met
+ongebruikte Legacy Points.
+- [ ] MH-venster → Now → onderin "Your path", het eerste rondje "Now": muis op het rondje of op de regel eronder. In de
+      tooltip staat onderaan in groen "Click to open Legacy".
+- [ ] Klik erop: het Legacy-venster van het spel gaat open (net als met de Legacy-knop in de menubalk). Nog een klik:
+      het gaat weer dicht.
+- [ ] Sleep het MH-venster ergens anders heen en klik weer op het Now-rondje: het werkt nog (de klik schuift mee).
+- [ ] In een gevecht doet een klik op het Now-rondje niets (dat hoort zo). Na het gevecht werkt de klik weer.
+- [ ] Het kleine venster "Do this now" en de Now-kaart: de Legacy-regel eindigt nu met "Or press Y." (jouw eigen
+      Legacy-toets). Heb je geen toets ingesteld, dan staat dat stukje er niet.
+- [ ] Na een klik: typ `/mh legacy`. Onderaan staat "click on the Now node: over the Now node in Your path" en
+      "last click: … Legacy window opened". Staat er "did not open", stuur dan die regels.
+- [ ] Na een dungeon of gevecht met de klik gebruikt: geen rode foutmelding van MidnightHelper (BugSack).
+
 ## 16 dec (Your path: "+ N more" en groepspaneel in de rondleiding) — FOREVER (`/reload` is genoeg)
 
 Rob via Sparring 16-12: *"Bij 30 [Bash] en 8 meer kan ik er niet op klikken om te kijken wat er werkelijk meer is."* en

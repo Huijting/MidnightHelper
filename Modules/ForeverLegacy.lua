@@ -102,8 +102,216 @@ function ns.ForeverLegacyNow()
 		local v = rawget(_G, key)
 		return (type(v) == "string" and v ~= "") and v or fallback
 	end
-	return ns:L("FLEGACY_UNUSED_FMT"):format(st.available, G("LEGACY_REWARD_TRACK_POINTS", "Legacy Points"),
-		G("LEGACY_BUTTON", "Legacy")), "unused points"
+	local line = ns:L("FLEGACY_UNUSED_FMT"):format(st.available, G("LEGACY_REWARD_TRACK_POINTS", "Legacy Points"),
+		G("LEGACY_BUTTON", "Legacy"))
+	-- 16 Dec 2026 (Rob via Sparring 16-12: "jou advies", option C): the player's own Legacy key, like the Talents line.
+	-- No button that opens the window from addon code (Talents 22 Nov and Character 25 Nov tainted the bars that way).
+	local key = ns.ForeverLegacyKeyText and ns.ForeverLegacyKeyText()
+	if key then
+		line = line .. " " .. ns:L("FLEGACY_KEY_FMT"):format(key)
+	end
+	return line, "unused points"
+end
+
+--------------------------------------------------------------------------------
+-- Click to open Legacy (16 Dec 2026). Rob, on the Now tooltip in Your path, verbatim: "Kunnen we dat hier ook klikbaar
+-- maken, dat hij automatisch dat Legacy Points-venster opent?" Rob chose option B ("jou advies", via Sparring 16-12):
+-- a SECURE button that clicks Blizzard's own micro-menu button LegacyMicroButton (type "click"), so the whole opening
+-- runs in Blizzard's code and MH never calls ToggleLegacySystemUI itself. GEMETEN (Gethe forever 71427): the micro
+-- button calls ToggleLegacySystemUI → ToggleFrame(LegacySystemFrame), a UI panel; its OnShow touches no action bars.
+-- AFGELEID: the same pattern CharacterForever uses for its micro-button clicks (Navigation.lua, "AnyUp", "AnyDown").
+-- The button hangs on UIParent (a secure frame may not hang on our window: that would lock the window in a fight),
+-- follows the Now node's place on screen out of combat, and a state driver hides it in a fight. Not there = the
+-- tooltip text stays as it was. /mh legacy prints what happened (silence rule).
+--------------------------------------------------------------------------------
+local clickBtn, clickWhy, lastClick, follow = nil, "not asked yet", nil, nil
+
+--- The player's own key for Legacy (binding TOGGLELEGACYSYSTEM, GEMETEN in Bindings_Camelot.xml), as the game writes it.
+function ns.ForeverLegacyKeyText()
+	if not GetBindingKey then
+		return nil
+	end
+	local ok, k = pcall(GetBindingKey, "TOGGLELEGACYSYSTEM")
+	if not (ok and type(k) == "string" and k ~= "") then
+		return nil
+	end
+	if GetBindingText then
+		local okT, t = pcall(GetBindingText, k)
+		if okT and type(t) == "string" and t ~= "" then
+			return t
+		end
+	end
+	return k
+end
+
+local function MicroButton()
+	local b = rawget(_G, "LegacyMicroButton")
+	if type(b) == "table" and b.Click then
+		return b
+	end
+	return nil
+end
+
+local function InFight()
+	return InCombatLockdown and InCombatLockdown() and true or false
+end
+
+--- Put the button over the follow regions (their outer box on screen), or hide it. Out of combat only.
+local function Place()
+	local b = clickBtn
+	if not b or InFight() then
+		return
+	end
+	local regs = follow and follow.regions
+	local l, bo, r, t
+	for _, reg in ipairs(regs or {}) do
+		if reg.IsVisible and reg:IsVisible() then
+			local x, y, w, h = reg:GetRect()
+			if x and w and w > 0 and h > 0 then
+				local s = (reg:GetEffectiveScale() or 1) / (UIParent:GetEffectiveScale() or 1)
+				x, y, w, h = x * s, y * s, w * s, h * s
+				l = l and math.min(l, x) or x
+				bo = bo and math.min(bo, y) or y
+				r = r and math.max(r, x + w) or (x + w)
+				t = t and math.max(t, y + h) or (y + h)
+			end
+		end
+	end
+	if not l then
+		if b:IsShown() then
+			b:Hide()
+		end
+		return
+	end
+	local sig = ("%.1f %.1f %.1f %.1f"):format(l, bo, r, t)
+	if b.sig ~= sig then
+		b.sig = sig
+		b:ClearAllPoints()
+		b:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", l, bo)
+		b:SetSize(r - l, t - bo)
+	end
+	local top = follow.top
+	if top and top.GetFrameLevel then
+		b:SetFrameStrata(top:GetFrameStrata() or "DIALOG")
+		b:SetFrameLevel(math.min(10000, (top:GetFrameLevel() or 1) + 60))
+	end
+	if not b:IsShown() then
+		b:Show()
+	end
+end
+
+local function Build()
+	if clickBtn then
+		return clickBtn
+	end
+	if InFight() then
+		clickWhy = "in a fight when the window filled: the button is made after the fight"
+		return nil
+	end
+	local target = MicroButton()
+	if not target then
+		clickWhy = "Blizzard's LegacyMicroButton is not there: no click, the text stays"
+		return nil
+	end
+	if not (RegisterStateDriver and UIParent) then
+		clickWhy = "no secure state driver in this client: no click, the text stays"
+		return nil
+	end
+	-- No name: an invisible click area, not a window (lint [25]); nothing needs /click on it.
+	local b = CreateFrame("Button", nil, UIParent, "SecureActionButtonTemplate")
+	b:RegisterForClicks("AnyUp", "AnyDown")
+	b:SetAttribute("type", "click")
+	b:SetAttribute("clickbutton", target)
+	b:SetFrameStrata("DIALOG")
+	b:Hide()
+	RegisterStateDriver(b, "visibility", "[combat] hide; nil")
+	b:SetScript("OnEnter", function(self)
+		GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+		GameTooltip:SetText((follow and follow.title) or "", 1, 0.82, 0, 1, true)
+		if follow and follow.body and follow.body ~= "" then
+			GameTooltip:AddLine(follow.body, 1, 1, 1, true)
+		end
+		local name = rawget(_G, "LEGACY_BUTTON")
+		GameTooltip:AddLine(" ")
+		GameTooltip:AddLine(ns:L("FLEGACY_CLICK_FMT"):format((type(name) == "string" and name ~= "") and name or "Legacy"),
+			0.5, 1, 0.5, true)
+		GameTooltip:Show()
+	end)
+	b:SetScript("OnLeave", function()
+		GameTooltip:Hide()
+	end)
+	b:HookScript("PostClick", function(_, _, down)
+		local c = { at = time and time() or 0, down = down and true or false }
+		lastClick = c
+		C_Timer.After(0.3, function()
+			local fr = rawget(_G, "LegacySystemFrame")
+			c.opened = (type(fr) == "table" and fr.IsShown and fr:IsShown()) and true or false
+		end)
+	end)
+	local acc = 0
+	b:SetScript("OnUpdate", function(_, el)
+		acc = acc + (el or 0)
+		if acc >= 0.2 then
+			acc = 0
+			Place()
+		end
+	end)
+	clickBtn = b
+	return b
+end
+
+do
+	local ev = CreateFrame("Frame")
+	ev:RegisterEvent("PLAYER_REGEN_ENABLED")
+	ev:SetScript("OnEvent", function()
+		if follow then
+			if Build() then
+				Place()
+			end
+		end
+	end)
+end
+
+--- The overview's Now node asks for the click (`regions` = the ring and the text, `top` = the window, title/body = the
+--- tooltip it had), or lets go (regions nil). Returns true when the secure button is (or will be) over it.
+function ns.ForeverLegacyClickFollow(regions, top, title, body)
+	if not regions then
+		follow = nil
+		if clickBtn and not InFight() and clickBtn:IsShown() then
+			clickBtn:Hide()
+		end
+		clickWhy = "the Now line is not about Legacy"
+		return false
+	end
+	follow = { regions = regions, top = top, title = title, body = body }
+	local b = Build()
+	if not b then
+		return false
+	end
+	clickWhy = "over the Now node in Your path"
+	Place()
+	return true
+end
+
+--- /mh legacy: the click part.
+local function ClickReport()
+	local mb = MicroButton()
+	print(("  click on the Now node: %s"):format(clickWhy))
+	print(("  Blizzard's Legacy button: %s%s   your Legacy key: %s"):format(mb and "there" or "|cffff5555missing|r",
+		mb and ((mb.IsEnabled and mb:IsEnabled()) and ", enabled" or ", |cffff5555disabled|r") or "",
+		tostring(ns.ForeverLegacyKeyText() or "none set")))
+	if clickBtn then
+		print(("  MH's secure button: %s"):format(clickBtn:IsShown() and "shown" or "hidden"))
+	end
+	if lastClick then
+		print(("  last click: %s ago (%s): Legacy window %s"):format(
+			SecondsToTime and SecondsToTime(math.max(1, (time and time() or 0) - lastClick.at)) or "?",
+			lastClick.down and "key down" or "key up",
+			lastClick.opened == true and "|cff40c040opened|r" or (lastClick.opened == false and "|cffff5555did not open|r"
+				or "?")))
+	else
+		print("  last click: none since the /reload")
+	end
 end
 
 local function V(v)
@@ -127,12 +335,15 @@ function ns.ForeverLegacySlash()
 	local rank = ns.ForeverTalentedRank and ns.ForeverTalentedRank() or nil
 	print(("  Talented rank: %s"):format(V(rank)))
 	print(("  \"Do this now\": %s — %s"):format(line and "|cff40c040shows a line|r" or "silent", tostring(why)))
+	ClickReport()
 	if type(ns.db) == "table" then
 		ns.db.foreverLegacyProbe = {
 			at = time and time() or 0,
 			earned = st.earned, available = st.available, spent = st.spent, cap = st.cap,
 			config = st.config, currency = st.currency, fromClient = st.fromClient, why = st.why,
 			talented = rank, decision = line and "line" or "silent", reason = why,
+			click = clickWhy, microButton = MicroButton() and true or false, key = ns.ForeverLegacyKeyText(),
+			lastClick = lastClick,
 		}
 		print("  saved in SavedVariables (foreverLegacyProbe) — /reload writes it to disk.")
 	end

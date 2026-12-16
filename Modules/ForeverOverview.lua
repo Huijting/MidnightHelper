@@ -6195,6 +6195,15 @@ function ns.ForeverOverviewFill(refresh)
 				n.textHover.tipTitle = ns:L("FOV_PATH_NOW")
 				n.textHover.tipBody = (main and main.title or ns:L("FOV_ALL_DONE")) .. "|n|n" .. ns:L("FOV_TIP_NODE_NOW")
 				n.textHover.page = nil
+				-- 16 Dec 2026 (Rob: "Kunnen we dat hier ook klikbaar maken"): unused Legacy Points → a secure click on
+				-- Blizzard's own Legacy button over the ring and the text (ForeverLegacy.lua); otherwise it lets go.
+				if ns.ForeverLegacyClickFollow then
+					if main and main.kind == "legacy" then
+						ns.ForeverLegacyClickFollow({ n.ring, n.textHover }, f, n.textHover.tipTitle, n.textHover.tipBody)
+					else
+						ns.ForeverLegacyClickFollow(nil)
+					end
+				end
 			else
 				n.ring:SetColorTexture(A.later[1], A.later[2], A.later[3], 1)
 				n.num:SetTextColor(A.text[1], A.text[2], A.text[3])

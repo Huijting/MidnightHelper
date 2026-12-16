@@ -26,6 +26,16 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever: Legacy klikbaar maken in Your path (Rob, 16 dec) — ✅ JA (Rob via Sparring 16-12: *"jou advies"*) · GEBOUWD 16 dec, wacht op test (TESTLIJST "16 dec (Legacy klikbaar in Your path)")
+- Bron: Rob via Sparring 16-12, letterlijk, bij de Now-tooltip ("You have 1 unused Legacy Points…"): *"Kunnen we dat
+  hier ook klikbaar maken, dat hij automatisch dat Legacy Points-venster opent?"*
+- Gekozen uit A (MH opent het venster zelf), B (beveiligde klik op de Legacy-knop van het spel) en C (alleen de toets
+  noemen): B in Your path, C in "Do this now". Reden: Talents (22 nov) en Character (25 nov) gaven taint als MH het
+  venster zelf opende.
+- Gebouwd: `Modules/ForeverLegacy.lua` (secure knop type "click" op LegacyMicroButton, aan UIParent, volgt het
+  Now-rondje, verborgen in een gevecht; toets TOGGLELEGACYSYSTEM in de regel; `/mh legacy` meldt de klik).
+- Voor wie: N. Spel: F. Werk: klein (AFGELEID).
+
 ### Forever: rondleiding met Next, zoals DropCounter (Rob, 16 dec) — ✅ JA (Rob via Sparring 16-12) · GEBOUWD 16 dec, wacht op test (TESTLIJST "16 dec (rondleiding met Next)")
 - Bron: Rob via Sparring 16-12, letterlijk, bij een screenshot van DropCounter ("Guided Tour — Step 11 of 14"): *"hij
   geeft een soort rondleiding met Next en hij elke keer alles keurig aangeeft. Dat wil ik ook. Bedenk daar een goed plan

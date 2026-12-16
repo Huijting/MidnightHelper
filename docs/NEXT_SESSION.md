@@ -17,6 +17,22 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 16 dec (Bouwchat 16-12) — de stand
 
+🖱️ **LEGACY KLIKBAAR IN YOUR PATH (Bouwchat 16-12 (2))** — Rob, letterlijk: *"Kunnen we dat hier ook klikbaar maken, dat
+   hij automatisch dat Legacy Points-venster opent?"*; keuze via Sparring 16-12: *"jou advies"* (B + C). Geen release.
+   - GEMETEN (Gethe forever, build 71427): LegacyMicroButton → `ToggleLegacySystemUI()` → `ToggleFrame(LegacySystemFrame)`
+     (UI-paneel, PortraitFrameTemplate, niet protected). OnShow: geluid, UpdateMicroButtons, punten, talentboom; geen
+     actiebalk/EditMode in de 12 .lua-bestanden. NIET gemeten: UIParent.lua (paneelbeheer, 404 in de spiegel).
+   - B: `ForeverLegacy.lua` maakt één SecureActionButton (type "click", clickbutton = LegacyMicroButton) op UIParent,
+     DIALOG, state driver "[combat] hide; nil". Hij volgt de buitenrand van het Now-rondje + de tekst eronder (OnUpdate
+     0,2 s, alleen buiten een gevecht) en heeft de oude tooltip + groene regel FLEGACY_CLICK_FMT. Alleen als de Now-regel
+     over Legacy gaat (`ns.ForeverLegacyClickFollow`, aangeroepen uit ForeverOverview.lua FillPath). Geen micro-knop =
+     geen klik, tekst blijft. "AnyUp","AnyDown" zoals CharacterForever: of dat één of twee keer schakelt is NIET gemeten
+     (`/mh legacy` zegt "opened" of "did not open").
+   - C: de "Do this now"-regel krijgt FLEGACY_KEY_FMT ("Or press %s.") met de eigen toets TOGGLELEGACYSYSTEM, alleen als
+     er een toets is. Teksten en/nl/de/fr/es/pt/ru, zelf, zonder spelnamen (LEGACY_BUTTON komt van de client); geen itIT.
+   - TESTLIJST "16 dec (Legacy klikbaar in Your path)". IDEEEN bovenaan "Open".
+   - Het bestand `docs/forever/LEGACY_ADVIES_A_2026-12-16.md` (als het er staat) is van de helper van Sparring 16-12.
+
 ✂️ **HANDOFF GESPLITST (Bouwchat 16-12)** — regie meldde 1570 regels (grens 1500). `split_handoff --resplit "## ▶▶▶ 12 dec
    (Bouwchat 12-12) — de stand"`: 668 regels (2 secties vanaf die kop) naar `NEXT_SESSION_ARCHIVE.md`. GEMETEN:
    hier nu 936 regels, archief 29428 (alleen toegevoegd, niets gewist). Geen nieuwere sectie verwees naar die kop (grep).

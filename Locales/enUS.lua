@@ -9400,6 +9400,10 @@ ns._mhLocales.enUS = {
 	FDONOW_TOOL_FMT = "%s: you have no %s yet (%s).",
 	-- Legacy step 1 (ForeverLegacy.lua, 17 Nov 2026). %d = points, %s = the client's "Legacy Points", %s = its button name.
 	FLEGACY_UNUSED_FMT = "You have %d unused %s. Open %s in the game menu bar and pick a perk.",
+	-- 16 Dec 2026 (Rob: "Kunnen we dat hier ook klikbaar maken"): %s = the player's own key for Legacy (TOGGLELEGACYSYSTEM),
+	-- added to the line above only when a key is set; and the click line on the Now node in Your path (%s = LEGACY_BUTTON).
+	FLEGACY_KEY_FMT = "Or press %s.",
+	FLEGACY_CLICK_FMT = "Click to open %s.",
 	-- Camping step 1 (ForeverCamp.lua, 17 Nov 2026). %s = the client's names of Welcoming Campfire and Camp Benefits.
 	FCAMP_SIT_FMT = "There is a campfire near you: sit down close to it (crafting is fine, walking is not). After 1 minute of %s you get %s for 1 hour.",
 	FCAMP_BAG_SLEEP_FMT = "You are at a sleeping bag: lie down in it. Every minute gives one stack of %s (+1%% experience each); you have %d of %d.",
