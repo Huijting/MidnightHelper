@@ -1817,6 +1817,7 @@ for k, v in pairs({
 	FRANGE_ON = "indicador de distância ligado. Ele aparece abaixo do seu quadro de alvo quando seu alvo é um inimigo.",
 	FRANGE_OFF = "indicador de distância desligado.",
 	FRANGE_METERS_FMT = "alcance %d m",
+	NEWC_RANGE_BODY = "Novo: abaixo do seu quadro de alvo, a que distância está o seu alvo inimigo, medida com os seus próprios feitiços (também em combate). Você quer?",
 	FSHIELD_SW = "Barra de escudo",
 	FSHIELD_SW_DESC = "Abaixo do seu quadro de jogador, enquanto um dos seus próprios escudos está ativo (sacerdote, mago, bruxo): o nome dele e quantos segundos faltam. Em combate o jogo esconde os seus bônus: um escudo que quebra antes fica na barra até o tempo dele acabar.",
 	FSHIELD_ON = "barra de escudo ligada. Ela aparece abaixo do seu quadro de jogador enquanto um dos seus escudos está ativo.",

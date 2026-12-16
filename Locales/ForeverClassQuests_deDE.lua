@@ -1106,6 +1106,7 @@ for k, v in pairs({
 	FRANGE_ON = "Entfernungsanzeige an. Sie erscheint unter deinem Zielfenster, wenn du einen Feind ins Ziel nimmst.",
 	FRANGE_OFF = "Entfernungsanzeige aus.",
 	FRANGE_METERS_FMT = "%d m Reichweite",
+	NEWC_RANGE_BODY = "Neu: Unter deinem Zielfenster, wie weit dein feindliches Ziel weg ist, gemessen mit deinen eigenen Zaubern (auch im Kampf). Möchtest du das?",
 	FSHIELD_SW = "Schild-Leiste",
 	FSHIELD_SW_DESC = "Unter deinem Spielerfenster, solange einer deiner eigenen Schilde aktiv ist (Priester, Magier, Hexenmeister): sein Name und wie viele Sekunden noch übrig sind. Im Kampf verbirgt das Spiel deine Buffs: Ein Schild, der früher bricht, bleibt dann auf der Leiste, bis seine Zeit um ist.",
 	FSHIELD_ON = "Schild-Leiste an. Sie erscheint unter deinem Spielerfenster, solange einer deiner Schilde aktiv ist.",

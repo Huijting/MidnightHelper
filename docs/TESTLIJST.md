@@ -63,6 +63,16 @@ keer: *"en over dat ander je advies"*.
 
 Rob via Sparring 16-12: *"ja doe maar"* (ideeën uit MageKit). Beide staan standaard UIT.
 
+**De vraag "wil je de afstandsband?"** (Rob via Sparring 16-12: *"Ja, daar ben ik het mee eens. Als die maar wel bij
+nieuwe gebruikers eerst gevraagd wordt: wil je het hebben, ja of nee?"*):
+- [ ] Heb je de band nog nooit aan- of uitgezet, dan komt bij het inloggen (buiten een gevecht en buiten een dungeon)
+      het venster "New choices" met een kaart "Distance to your target" en de knoppen On / Off. Kies er één.
+- [ ] Je had hem al aan of uit gezet? Dan komt de kaart NIET (dat hoort zo).
+- [ ] De kaart en de vraag over de rondleiding komen nooit tegelijk: eerst New choices (bij het inloggen), de
+      rondleidingsvraag pas als dat venster dicht is en je het MH-venster opent.
+- [ ] Opnieuw testen: typ `/mh distance reset` (weer "nog niet gekozen", band uit) en dan `/mh new`: de kaart staat er
+      weer.
+
 **Afstandsband** (elke class):
 - [ ] Hoofdvenster → Quiet helpers → zet "Distance to your target" aan. Of typ `/mh distance on`.
 - [ ] Target een vijand. Onder je target frame staat een klein balkje: groen "Melee Range" of "30 yd range" (het getal

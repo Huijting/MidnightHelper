@@ -72,6 +72,17 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      plakt alleen "m" op het yard-getal (GEMETEN 71427). Melee/te dichtbij/te ver blijven de client-woorden.
      TESTLIJST "16 dec (afstandsband + schild-balk)", punt Meters.
 
+❓ **AFSTANDSBAND: EERST VRAGEN, DAN AAN (Bouwchat 16-12)** — Rob via Sparring 16-12, letterlijk: *"Ja, daar ben ik het
+   mee eens. Als die maar wel bij nieuwe gebruikers eerst gevraagd wordt: wil je het hebben, ja of nee?"*
+   - NewChoices.lua: kaart id "distanceband" (head FRANGE_SW, body NEWC_RANGE_BODY, On/Off = ns.SetForeverRange). Geldt
+     alleen als `ns.db.foreverRange == nil` (nog niets gekozen; ook bestaande spelers). Tot de keuze: uit. Eén keer per
+     account (newChoicesSeen), wacht op WhenCalm zoals alle kaarten.
+   - Volgorde: New choices komt bij het inloggen; de rondleidingsvraag wacht tot dat venster dicht is (ForeverTour.lua
+     NewChoicesOpen + OnHide). Andersom wacht New choices zolang de rondleidingsvraag of de rondleiding loopt
+     (`ns.ForeverTourBusy` in OtherQuestionOpen). Nooit tegelijk.
+   - `/mh distance reset` = weer "niet gekozen" (testen: daarna `/mh new`). NEWC_RANGE_BODY in en/nl/de/fr/es/pt/ru.
+   - NIET GEMETEN in het spel.
+
 📐 **AFSTANDSBAND: ROBS TEST + WAAROM IN STAPPEN (Bouwchat 16-12, alleen uitgezocht)** — Rob via Sparring 16-12,
    letterlijk: *"buitenom en in gevecht afstands meting, maar volgens mij per 5 yards"*. TESTLIJST afgevinkt.
    - GEMETEN (Robs Forever-SV `foreverRangeProbe`, Druid, 16 dec 08:50 buiten / 08:51 in een gevecht, "Outraged

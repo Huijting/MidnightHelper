@@ -352,6 +352,15 @@ function ns.ForeverRangeSlash(arg)
 		print(P .. ns:L(arg == "on" and "FRANGE_ON" or "FRANGE_OFF"))
 		return
 	end
+	-- 16 Dec 2026: back to "not chosen yet" (off), so the New choices card applies again (/mh new shows it). For testing.
+	if arg == "reset" then
+		if type(ns.db) == "table" then
+			ns.db.foreverRange = nil
+		end
+		Update()
+		print(P .. "distance band: back to \"not chosen yet\" (off). /mh new shows the question card again.")
+		return
+	end
 	spells = nil
 	if arg == "test" then
 		forceUntil = GetTime() + 20

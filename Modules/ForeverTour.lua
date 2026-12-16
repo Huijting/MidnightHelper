@@ -136,6 +136,7 @@ function ns.SetForeverTourOffer(on)
 end
 
 local offerWhy = "not checked yet"
+local NewChoicesOpen -- defined below (Ask uses it)
 
 local function Ask()
 	if type(ns.db) ~= "table" then
@@ -152,6 +153,11 @@ local function Ask()
 	end
 	if not (StaticPopupDialogs and StaticPopup_Show) then
 		offerWhy = "the game's popup is missing"
+		return
+	end
+	-- Also after a wait (WhenCalm): the New choices window may have come in between.
+	if NewChoicesOpen() then
+		offerWhy = "waiting: the New choices window is open (the tour question comes after it)"
 		return
 	end
 	StaticPopupDialogs[POPUP] = StaticPopupDialogs[POPUP] or {
@@ -180,11 +186,43 @@ local function Ask()
 	offerWhy = "asked now"
 end
 
-local function OnWindowShown()
+--- For NewChoices.lua: the tour question is up, or the tour runs (then the New choices window waits).
+function ns.ForeverTourBusy()
+	if ns.IsUITourRunning and ns.IsUITourRunning() then
+		return true
+	end
+	return StaticPopup_Visible and StaticPopup_Visible(POPUP) and true or false
+end
+
+local OnWindowShown
+local ncHooked = false
+
+--- Never at the same time as the New choices window (Sparring 16-12): while it is open, wait for it to close.
+NewChoicesOpen = function()
+	local nc = rawget(_G, "MidnightHelperNewChoices")
+	if nc and nc.IsShown and nc:IsShown() then
+		if not ncHooked and nc.HookScript then
+			ncHooked = true
+			nc:HookScript("OnHide", function()
+				if C_Timer and C_Timer.After then
+					C_Timer.After(1, function() OnWindowShown() end)
+				end
+			end)
+		end
+		return true
+	end
+	return false
+end
+
+OnWindowShown = function()
 	if type(ns.db) ~= "table" or ns.db.foreverTourAsked or not ns.IsForeverTourOfferOn() then
 		return
 	end
 	if ns.IsUITourRunning and ns.IsUITourRunning() then
+		return
+	end
+	if NewChoicesOpen() then
+		offerWhy = "waiting: the New choices window is open (the tour question comes after it)"
 		return
 	end
 	if ns.WhenCalm then

@@ -408,6 +408,31 @@ local CARDS = {
 			}
 		end,
 	},
+	-- 16 Dec 2026 (Rob via Sparring 16-12, letterlijk: "Ja, daar ben ik het mee eens. Als die maar wel bij nieuwe
+	-- gebruikers eerst gevraagd wordt: wil je het hebben, ja of nee?"): the distance band (ForeverRange.lua). Off until
+	-- the player chooses. Only for a player who has not chosen yet (ns.db.foreverRange == nil): whoever already switched
+	-- it on or off is not asked. Same on/off as Quiet helpers and /mh distance on|off.
+	{
+		id = "distanceband",
+		head = "FRANGE_SW",
+		body = "NEWC_RANGE_BODY",
+		avail = function()
+			return ns.IS_FOREVER and ns.SetForeverRange ~= nil and type(ns.db) == "table" and ns.db.foreverRange == nil
+		end,
+		buttons = function()
+			local on = ns.IsForeverRangeOn and ns.IsForeverRangeOn() and true or false
+			local function set(v)
+				return function()
+					ns.SetForeverRange(v)
+					print(PREFIX .. ns:L(v and "FRANGE_ON" or "FRANGE_OFF"))
+				end
+			end
+			return {
+				{ text = ns:L("NEWC_ON"), current = on, click = set(true) },
+				{ text = ns:L("NEWC_OFF"), current = not on, click = set(false) },
+			}
+		end,
+	},
 	-- Midnight's own group panel (PartyTargets.lua). Rob's first sentence about this window, 12 Nov 2026: "Misschien ook
 	-- een idee om dit met de party targets te doen, dan weten mensen gelijk dat we het hebben". Same on/off as
 	-- /mh partytargets and the setting.
@@ -1067,6 +1092,10 @@ local function OtherQuestionOpen()
 	-- question closing and the bar layout question opening there is a moment where neither frame is shown.
 	if ns.ForeverDirectionPending and ns.ForeverDirectionPending() then
 		return "the direction question (still to come or open)"
+	end
+	-- 16 Dec 2026 (Sparring 16-12: never at the same time as the tour question): the tour question or the tour itself.
+	if ns.ForeverTourBusy and ns.ForeverTourBusy() then
+		return "the tour question or the tour (ForeverTour.lua)"
 	end
 	if ns.ForeverBarLayoutPending and ns.ForeverBarLayoutPending() then
 		return "the bar layout question (open, or reload asked)"

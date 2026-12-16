@@ -47,6 +47,10 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - NIET GEMETEN in het spel: of de afstandschecks in een gevecht antwoorden (de diagnose bewaart het); hoeveel het
   schild nog tegenhoudt is in Forever geheim (SecretReturns in Blizzards eigen API-docs), MH probeert het alleen te tonen.
 - Voor wie: N + V. Spel: F. Werk: middel (AFGELEID).
+- 16 dec, Rob via Sparring 16-12, letterlijk: *"Ja, daar ben ik het mee eens. Als die maar wel bij nieuwe gebruikers
+  eerst gevraagd wordt: wil je het hebben, ja of nee?"* (op "standaard aan voor iedereen, uit te zetten in Quiet
+  helpers"). GEBOUWD: New choices-kaart "distanceband" (On/Off) voor wie nog niets koos; tot de keuze staat de band uit.
+  Komt nooit tegelijk met de rondleidingsvraag. `/mh distance reset` = opnieuw vragen. Meters: volgt de routepijl.
 
 ### Forever groepspaneel ook als je alleen bent + rechtsklik kiest zelf curse of poison (Rob, 15 dec) — ✅ JA (Rob via Sparring 15-12) · GEBOUWD 15 dec, wacht op test (TESTLIJST "15 dec (groepspaneel ook alleen + rechtsklik …)")
 - Bron: Rob via Sparring 15-12: *"Kan ik er ook voor kiezen om ons groep-paneeltje ook te zien als ik alleen ben, … en dat

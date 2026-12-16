@@ -7428,6 +7428,7 @@ ns._mhLocales.enUS = {
 	FRANGE_ON = "distance band on. It shows under your target frame when you target an enemy.",
 	FRANGE_OFF = "distance band off.",
 	FRANGE_METERS_FMT = "%d m range",
+	NEWC_RANGE_BODY = "New: under your target frame, how far your enemy target is, measured with your own spells (also in a fight). Do you want it?",
 	FSHIELD_SW = "Shield bar",
 	FSHIELD_SW_DESC = "Under your player frame, while one of your own shields is up (Power Word: Shield on yourself, Ice Barrier, Mana Shield, Fire Ward, Frost Ward, Shadow Ward): its name and how many seconds are left. In a fight the game hides your buffs, so a shield that breaks early stays on the bar until its time runs out.",
 	FSHIELD_ON = "shield bar on. It shows under your player frame while one of your shields is up.",
