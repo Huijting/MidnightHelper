@@ -880,7 +880,9 @@ for k, v in pairs({
 	-- not measured: Arcane Vulnerability (no SpellName row), Corrupted Tear (only "Summon Corrupted Tear", English). Kept English.
 	FDG_BAR_INFO_WAYS = "Der Schlachtzug hat mehr als einen Eingang. Die Bosse unten sind also eine Liste, keine Route.",
 	FDG_BAR_INFO_BLACKMAW = "Ein anderer Weg hinein führt durch den Dungeon Die Schwarzschlundfeste (sein Eingang liegt in Azshara, 38.7, 33.4).",
-	FDG_BAR_INFO_DOOR = "Die letzten drei Bosse sind hinter einer verschlossenen Tür. Dafür brauchst du die Brosche der Wächterinnen und genug Ruf bei der Fraktion Die Behüter.",
+	FDG_BAR_INFO_DOOR = "Die letzten drei Bosse sind hinter einer verschlossenen Tür. Dafür brauchst du die Brosche der Wächterinnen und den Ruf Wohlwollend bei der Fraktion Die Behüter.",
+	FDG_BAR_INFO_UMBRINOTH = "Es gibt auch einen versteckten neunten Boss: Umbrinoth. Blizzard nennt ihn eine optionale Herausforderung. Die anderen Bosse bekommen im Dezember weniger Gesundheit und machen weniger Schaden, er nicht.",
+	FDG_BAR_INFO_UMBRINOTH_HOW = "Spieler berichten, dass er erst erscheint, wenn der achte Boss besiegt ist.",
 	FDG_BAR_INFO_BROOCH = "Für die Brosche: Die ersten fünf Bosse lassen je einen Splitter fallen. Zusammen werden sie zum Verderbten Edelstein. Bring ihn zu Thera Duskwhisper in Winterspring (Quest Das Geheimnis der Tiefengrabhügel).",
 	FDG_BAR_INFO_UNBEATEN = "Am 10. Dezember hatte noch niemand die Bosse 6 bis 8 besiegt. Ihre Zeilen stammen nur aus ihren Zaubertexten.",
 	FDG_BAR_1_D1 = "Legt Bitter Cold auf seinen Tank: Jeder Stapel lässt sein Rime Slam 2% härter treffen. Die Tanks wechseln sich ab.",

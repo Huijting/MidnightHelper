@@ -1591,7 +1591,9 @@ for k, v in pairs({
 	-- not measured: Arcane Vulnerability (no SpellName row), Corrupted Tear (only "Summon Corrupted Tear", English). Kept English.
 	FDG_BAR_INFO_WAYS = "A raide tem mais de uma entrada, então os chefes abaixo são uma lista, não um caminho.",
 	FDG_BAR_INFO_BLACKMAW = "Outra entrada passa pela masmorra Gruta Bocanera (a entrada dela fica em Azshara, 38.7, 33.4).",
-	FDG_BAR_INFO_DOOR = "Os três últimos chefes ficam atrás de uma porta trancada. Para ela, você precisa do Broche dos Guardiões e de reputação suficiente com Os Observadores.",
+	FDG_BAR_INFO_DOOR = "Os três últimos chefes ficam atrás de uma porta trancada. Para ela, você precisa do Broche dos Guardiões e de reputação Honrado com Os Observadores.",
+	FDG_BAR_INFO_UMBRINOTH = "Também existe um nono chefe escondido: Umbrinoth. A Blizzard o chama de desafio opcional. Os outros chefes ficam com menos vida e causam menos dano em dezembro; ele não.",
+	FDG_BAR_INFO_UMBRINOTH_HOW = "Jogadores dizem que ele só aparece depois que o oitavo chefe é derrotado.",
 	FDG_BAR_INFO_BROOCH = "Para o broche: cada um dos cinco primeiros chefes deixa cair um fragmento. Juntos, eles viram uma Gema Corrompida. Leve-a para Thera Murmussombra em Hibérnia (missão Segredos das Profundezas Tumulares).",
 	FDG_BAR_INFO_UNBEATEN = "Em 10 de dezembro, ninguém tinha derrotado os chefes 6 a 8 ainda. As linhas deles vêm só dos textos dos feitiços deles.",
 	FDG_BAR_1_D1 = "Coloca Bitter Cold no tanque dele: cada acúmulo faz o Rime Slam dele bater 2% mais forte. Os tanques se revezam.",

@@ -7218,7 +7218,9 @@ ns._mhLocales.enUS = {
 	-- The Barrow Deeps (raid guide step 2, 11 Dec 2026; facts: barrow_B1 + barrow_B2).
 	FDG_BAR_INFO_WAYS = "The raid has more than one way in, so the bosses below are a list, not a route.",
 	FDG_BAR_INFO_BLACKMAW = "Another way in goes through the Blackmaw Hold dungeon (its entrance is in Azshara, 38.7, 33.4).",
-	FDG_BAR_INFO_DOOR = "The last three bosses are behind a locked door. You need the Brooch of the Wardens for it, and enough reputation with The Watchers.",
+	FDG_BAR_INFO_DOOR = "The last three bosses are behind a locked door. You need the Brooch of the Wardens for it, and Honored reputation with The Watchers.",
+	FDG_BAR_INFO_UMBRINOTH = "There is also a hidden ninth boss: Umbrinoth. Blizzard calls him an optional challenge, and he does not get the lower health and damage that the other bosses are getting in December.",
+	FDG_BAR_INFO_UMBRINOTH_HOW = "Players report that he only appears after the eighth boss is beaten.",
 	FDG_BAR_INFO_BROOCH = "For the brooch: the first five bosses each drop a shard. Together they become a Corrupted Gemstone. Take it to Thera Duskwhisper in Winterspring (quest Secret of the Barrow Deeps).",
 	FDG_BAR_INFO_UNBEATEN = "On 10 December nobody had beaten bosses 6 to 8 yet. Their lines come from their spell texts only.",
 	FDG_BAR_1_D1 = "Stacks Bitter Cold on his tank: every stack makes his Rime Slam hit 2% harder. Tanks swap.",

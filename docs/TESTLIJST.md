@@ -35,6 +35,14 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 16 dec (raidgids Barrow Deeps: Honored + Umbrinoth) — FOREVER (`/reload` is genoeg)
+
+- [ ] Open de bazengids in Forever, kopje Raids, **The Barrow Deeps**. Bovenaan bij de uitleg over de deur staat nu:
+      "…and **Honored** reputation with The Watchers" (was: "enough reputation").
+- [ ] Daaronder twee nieuwe regels: "There is also a hidden ninth boss: Umbrinoth. …" en, met het label
+      "Assumption:" ervoor, "Players report that he only appears after the eighth boss is beaten."
+- [ ] De bazenlijst zelf blijft 8 bazen (Umbrinoth heeft nog geen eigen kaart).
+
 ## 15 dec (speltips: drie kleine zinnen) — MIDNIGHT (`/reload` is genoeg)
 
 - [ ] Speltips-kaart **Protection Paladin**, regel Templar: "after Divine Toll, its button turns into Hammer of Light

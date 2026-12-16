@@ -21,6 +21,27 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    (Bouwchat 12-12) — de stand"`: 668 regels (2 secties vanaf die kop) naar `NEXT_SESSION_ARCHIVE.md`. GEMETEN:
    hier nu 936 regels, archief 29428 (alleen toegevoegd, niets gewist). Geen nieuwere sectie verwees naar die kop (grep).
 
+🏰 **RAIDGIDS BARROW DEEPS: HONORED + UMBRINOTH (Bouwchat 16-12)** — regie/blue-post-wachter 16 dec; Sparring 16-12
+   akkoord ("eerst de bron meten"). Geen release.
+   - Watchers-rang GEMETEN in Blizzard-data (Forever DB2 build 71427): ItemSparse 277153 Intricate Filigree (nodig voor
+     de broche-quest) MinFactionID 2819 = Faction "The Watchers", MinReputation 5 = Honored. FDG_BAR_INFO_DOOR zegt nu
+     "Honored" i.p.v. "enough". Rangnaam per client = MH's eerder gemeten FACTION_STANDING_LABEL6 (de Wohlwollend, fr
+     Honoré, es/pt Honrado, esMX Honorable, ru Уважение).
+   - Umbrinoth GEMETEN: DungeonEncounter 3488 op map 3052, OrderIndex 9000 (Sonya 3490 = 7000). Blizzard-post zelf
+     gelezen (Kaivax, forum 2452302, 16 dec): "will not be adjusted … intended to be an optional challenge". Naam per
+     client GEMETEN: Umbrinoth in en/de/fr/es/esMX/pt, ru Мраконот. npc-id NIET bekend → geen bazenkaart, maar twee
+     info-regels: FDG_BAR_INFO_UMBRINOTH en FDG_BAR_INFO_UMBRINOTH_HOW (guess = true: "verschijnt pas na de achtste
+     baas"; bron alleen Wowhead-nieuws + spiegels + DB2-volgorde). 7 talen zelf (itIT valt terug op en). check_drift
+     --mark: nlNL gemarkeerd; Forever-packs ziet hij niet ("onvertaald"), zoals eerder. TESTLIJST "16 dec (raidgids …)".
+   - Klus 3 (Sparring: alleen uitzoeken): raid-loot ilvl 65 → 68/70/72. GEMETEN: geen MH-tekst of code noemt 65 voor
+     raid-loot (grep met positieve controle "ilvl 75" en VaultAdvisor MIN_GEAR_ILVL). Wowhead Forever-tooltip 16 dec:
+     Hexcalibur 278661 = ilvl 70, speed 3.40 (past bij de hotfix); Chillhowl's Dominion 279493 = ilvl 75 (klopt met
+     het commentaar r.~181). Loot staat NIET in Forever-DB2 ItemSparse (controle 277153 wel). Niets te bouwen.
+   - C2 nachtcontrole (`ForeverRaidGuideData.lua` map = 249/3052/2981): vals alarm. GEMETEN: die 3 regels zijn de enige
+     `map =` in het bestand en het zijn instance-Map-id's (kop r.13). Advies aan Sparring: het bestand toevoegen aan
+     `MAP_IS_INSTANCE` in `tools/data_check.py` (zoals ForeverDungeons.lua op 15 nov). NIET gebouwd (Sparring: "bouw
+     nog niets").
+
 ## ▶▶▶ 15 dec (Bouwchat 15-12) — de stand
 
 ✏️ **DRIE KLEINE SPELTIPS-PUNTEN AF (Bouwchat 15-12 (2))** — punt 4 van de rij (Sparring 15-12; controleronde-vaste-ja:

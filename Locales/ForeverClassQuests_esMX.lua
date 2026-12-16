@@ -306,7 +306,7 @@ for k, v in pairs({
 	-- Faction 2819 "Los Vigías" (esES Los Observadores), SpellName 1328906 "Ceguera de amor" (esES Loco de amor); "calabozo".
 	-- Map 2974, AreaTable 618, ItemSparse 277154 = esES (measured). Quest 96265 / Thera: Wowhead esMX has no text, esES kept.
 	FDG_BAR_INFO_BLACKMAW = "Otra entrada pasa por el calabozo Bastión Faucenegra (su entrada está en Azshara, 38.7, 33.4).",
-	FDG_BAR_INFO_DOOR = "Los tres últimos jefes están detrás de una puerta cerrada. Para abrirla necesitas el Broche de los Celadores y suficiente reputación con Los Vigías.",
+	FDG_BAR_INFO_DOOR = "Los tres últimos jefes están detrás de una puerta cerrada. Para abrirla necesitas el Broche de los Celadores y reputación Honorable con Los Vigías.",
 	FDG_BAR_7_D1 = "Primal Attraction hace que los jugadores caminen hacia su «alma gemela». Si se alcanzan, reciben Ceguera de amor.",
 	FDG_BAR_L_SHARD = "todos (uno de los cinco fragmentos para el Broche de los Celadores)",
 	-- Hyjal Summit (11 Dec 2026): esMX SpellName (wowf 1.60.1.71346) differs from esES for 1269404 "Descarga de velo",

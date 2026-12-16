@@ -1637,7 +1637,9 @@ for k, v in pairs({
 	-- not measured: Arcane Vulnerability (no SpellName row), Corrupted Tear (only "Summon Corrupted Tear", English). Kept English.
 	FDG_BAR_INFO_WAYS = "La banda tiene más de una entrada, así que los jefes de abajo son una lista, no una ruta.",
 	FDG_BAR_INFO_BLACKMAW = "Otra entrada pasa por la mazmorra Bastión Faucenegra (su entrada está en Azshara, 38.7, 33.4).",
-	FDG_BAR_INFO_DOOR = "Los tres últimos jefes están detrás de una puerta cerrada. Para abrirla necesitas el Broche de las Celadoras y suficiente reputación con Los Observadores.",
+	FDG_BAR_INFO_DOOR = "Los tres últimos jefes están detrás de una puerta cerrada. Para abrirla necesitas el Broche de las Celadoras y reputación Honrado con Los Observadores.",
+	FDG_BAR_INFO_UMBRINOTH = "También hay un noveno jefe oculto: Umbrinoth. Blizzard lo llama un desafío opcional. Los demás jefes tienen menos salud y hacen menos daño en diciembre; él no.",
+	FDG_BAR_INFO_UMBRINOTH_HOW = "Los jugadores dicen que solo aparece cuando el octavo jefe está derrotado.",
 	FDG_BAR_INFO_BROOCH = "Para el broche: cada uno de los cinco primeros jefes suelta un fragmento. Juntos forman una Gema corrupta. Llévasela a Thera Susurro del Anochecer, en Cuna del Invierno (misión El secreto de las Cavernas del Túmulo).",
 	FDG_BAR_INFO_UNBEATEN = "El 10 de diciembre nadie había derrotado aún a los jefes 6 a 8. Sus líneas salen solo de los textos de sus hechizos.",
 	FDG_BAR_1_D1 = "Pone Bitter Cold a su tanque: cada acumulación hace que su Rime Slam golpee un 2% más fuerte. Los tanques se turnan.",

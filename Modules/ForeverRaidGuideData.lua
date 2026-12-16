@@ -115,8 +115,16 @@ G[3052] = {
 		-- inside the dungeon: contradicting sources -> not said. The Winterspring entrance: not shown (place unsure).
 		"FDG_BAR_INFO_BLACKMAW",
 		-- Last three bosses behind the brooch door (Vord'anaar Prison): brooch tooltip 277136 + TK + WS-IV. Reputation with
-		-- The Watchers: MN, TK, UM, GC say "enough reputation"; NO rank named (nobody knows it).
+		-- The Watchers: Honored. GEMETEN 16 Dec 2026, Forever DB2 ItemSparse 277153 Intricate Filigree (needed for the
+		-- brooch quest): MinFactionID 2819 (Faction 2819 = The Watchers) + MinReputation 5 (= Honored), build 71427.
 		"FDG_BAR_INFO_DOOR",
+		-- Hidden ninth boss, Umbrinoth: DB2 DungeonEncounter 3488 on map 3052, OrderIndex 9000 (Sonya 3490 = 7000),
+		-- GEMETEN 16 Dec. Blizzard (Kaivax, forum post 2452302, 16 Dec, read): "The recently discovered Umbrinoth will not
+		-- be adjusted. He's intended to be an optional challenge." Name per client GEMETEN (DungeonEncounter per locale):
+		-- Umbrinoth in en/de/fr/es/esMX/pt, ru Мраконот. npc id: NOT known -> no boss card, an info line.
+		"FDG_BAR_INFO_UMBRINOTH",
+		-- How he appears: only Wowhead news + 3 mirrors (blue-post watcher 16 Dec), plus the DB2 order -> guess.
+		{ "FDG_BAR_INFO_UMBRINOTH_HOW", guess = true },
 		-- Five shards from the first five bosses -> Corrupted Gemstone 277154 -> quest 96265 to Thera Duskwhisper in
 		-- Winterspring: MN + GC + TK, item and quest tooltips GEMETEN (B2 section 8).
 		"FDG_BAR_INFO_BROOCH",

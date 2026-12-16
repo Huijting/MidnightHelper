@@ -871,7 +871,9 @@ for k, v in pairs({
 	-- not measured: Arcane Vulnerability (no SpellName row), Corrupted Tear (only "Summon Corrupted Tear", English). Kept English.
 	FDG_BAR_INFO_WAYS = "Le raid a plus d’une entrée : les boss ci-dessous sont donc une liste, pas un itinéraire.",
 	FDG_BAR_INFO_BLACKMAW = "On peut aussi y entrer par le donjon Repaire des Noiregueules (son entrée est en Azshara, 38.7, 33.4).",
-	FDG_BAR_INFO_DOOR = "Les trois derniers boss sont derrière une porte verrouillée. Il te faut pour cela la Broche des Gardiennes, et assez de réputation auprès des Guetteurs.",
+	FDG_BAR_INFO_DOOR = "Les trois derniers boss sont derrière une porte verrouillée. Il te faut pour cela la Broche des Gardiennes, et la réputation Honoré auprès des Guetteurs.",
+	FDG_BAR_INFO_UMBRINOTH = "Il y a aussi un neuvième boss caché : Umbrinoth. Blizzard le présente comme un défi optionnel. Les autres boss ont moins de points de vie et font moins de dégâts en décembre, lui non.",
+	FDG_BAR_INFO_UMBRINOTH_HOW = "Des joueurs disent qu’il n’apparaît qu’une fois le huitième boss vaincu.",
 	FDG_BAR_INFO_BROOCH = "Pour la broche : les cinq premiers boss laissent chacun tomber un éclat. Ensemble, ils deviennent une Gemme corrompue. Apporte-la à Thera Murmesoir au Berceau-de-l’Hiver (quête Secret des profondeurs des Saisons).",
 	FDG_BAR_INFO_UNBEATEN = "Au 10 décembre, personne n’avait encore vaincu les boss 6 à 8. Leurs lignes viennent uniquement des textes de leurs sorts.",
 	FDG_BAR_1_D1 = "Applique Bitter Cold à son tank : chaque cumul fait frapper son Rime Slam 2 % plus fort. Les tanks alternent.",
