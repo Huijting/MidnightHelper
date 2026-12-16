@@ -17,6 +17,21 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 16 dec (Bouwchat 16-12) — de stand
 
+📥 **OPEN VOOR DE OPVOLGER (Bouwchat 16-12 (3))**:
+   1. **Clientnamen in ALLE raidgids-regels (de/fr/es/pt/ru)** — Sparring 16-12: bevestigde regelbreuk, de vaste ja van
+      de controleronde geldt, als hele soort. Eén controle over ALLE `FDG_ONY_*`, `FDG_BAR_*`, `FDG_HY_*` in
+      `Locales/ForeverClassQuests_{deDE,frFR,esES,ptBR,ruRU}.lua` (+ esMX-overrides): elke spellnaam/itemnaam = de
+      naam van die client, gemeten in DB2 per locale (`run gamedata db2 SpellName ID=<id> --game forever --locale deDE`;
+      spell-id's staan in de comments van `Modules/ForeverRaidGuideData.lua` en in `docs/forever/RAIDCHECK_*_B`).
+      Voorbeelden die nu nog Engels staan: Arcane Vulnerability, Arcane Orb, Heartbreak, Passion Nova, Shadow Strike.
+      Al gemeten vandaag (mh-writer): Prismatic Aegis 1291148, Serrated Barb 1287976, Tiger's Fury, Primal Attraction
+      1292375, Arcane Vulnerability 1298674, Shadow Barrage 1305053, Fan of Knives 1292395/6 (id AFGELEID). Bazennamen
+      blijven Engels (geen locale-namen gemeten). Eerst een lijst (welke naam, welke regel, gemeten of niet), dan per
+      raid één mh-writer. Lint, commit, push. Geen release.
+   2. **De 7 nieuwe teksten** (Head of Onyxia, Ravish, Sonya-Avatar, Gharalis/Kathris, tier-tokens, Umbrinoth-kaart,
+      geen vervanger voor de datumregel): liggen bij Rob via Sparring. Pas bouwen na zijn letterlijke ja.
+   3. **Dungeons**: nog niet. Alleen na Sparrings ja.
+
 🔎 **RAIDGIDS CONTROLERONDE 16 DEC (Bouwchat 16-12 (3))** — Rob (via /mhtest): *"inmiddels zal er wel meer info zijn dus
    uitzoeken, dat geld voor elke dungeon en raid"*; Sparring 16-12: eerst de 3 raids, A (mh-research-a) + B (mh-research),
    bevestigde fouten bouwen, nieuwe spelersteksten eerst aan Sparring, dungeons pas na melding. Geen release.
