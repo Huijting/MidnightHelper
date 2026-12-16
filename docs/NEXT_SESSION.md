@@ -17,6 +17,22 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 16 dec (Bouwchat 16-12) — de stand
 
+⏱️ **AFTELCIJFER OP DE DEBUFFRAND (Bouwchat 16-12 (2))** — Party Target Master idee 1, via Sparring 16-12 na Robs
+   kleurtest (GEMETEN 16 dec, screenshot dungeon: paars bij curse op Ima en Ragnor; TESTLIJST afgevinkt). Geen release.
+   - GEMETEN: het engine-vakje van de rand heeft SetDurationText/SetDurationCooldown/SetDurationBar (Robs
+     foreverColorProbe.slotKeys, 15 dec 22:18). Bron (Gethe forever 71427, Blizzard_CustomAuraButton.lua):
+     `SetDurationText(fontString, options)`; opties binding / textFormatter / textFormat / textColor {curve, property}.
+   - GEBOUWD (ForeverPartyPanel.lua PaintSlot): wit getal met rand (OUTLINE), rechts in de rij op -50 px, op het canvas
+     van het vakje (komt en gaat met de rand). Zonder opties = Blizzards standaardformaat; faalt dat, dan nog één keer met
+     `{}`. `/mh partytargets check` regel "seconds left on the edge".
+   - NIET gebouwd: geel 6 s / rood 3 s. De types van textColor.curve/property en het enum staan niet in de spiegel.
+     colorprobe slaat nu `durationInfo` op (methodes van de binding, C_CurveUtil, C_DurationUtil, Enum-namen met
+     Duration/Curve/Timer). Daarna kan stap 2.
+   - TESTLIJST "16 dec (aftelcijfer op de debuffrand)".
+   - Tank-meting 2 (foreverTankProbe 11:43, zelf gelezen): alleen "target" geeft threat (28 van 29 ok; tanking 21 / niet
+     7; status 2 komt voor). Elke "is zijn doel ik?" (UnitIsUnit x.."target","player") is secret, ook voor target zelf.
+     Advies naar Sparring; niets gebouwd. NIET gemeten: UnitName("partyNtarget").
+
 🖱️ **LEGACY KLIKBAAR IN YOUR PATH (Bouwchat 16-12 (2))** — Rob, letterlijk: *"Kunnen we dat hier ook klikbaar maken, dat
    hij automatisch dat Legacy Points-venster opent?"*; keuze via Sparring 16-12: *"jou advies"* (B + C). Geen release.
    - GEMETEN (Gethe forever, build 71427): LegacyMicroButton → `ToggleLegacySystemUI()` → `ToggleFrame(LegacySystemFrame)`

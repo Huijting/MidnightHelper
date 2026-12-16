@@ -127,6 +127,7 @@ local DT_BAR = { Poison = { 0.10, 0.90, 0.10 }, Curse = { 0.75, 0.20, 1.00 }, Di
 local DT_WASH = { Poison = { 0.02, 0.45, 0.02 }, Curse = { 0.40, 0.02, 0.60 }, Disease = { 0.45, 0.28, 0.02 },
 	Magic = { 0.05, 0.30, 0.60 }, Bleed = { 0.62, 0.010, 0.006 }, None = { 0.62, 0.010, 0.006 } }
 local colorState -- nil = no slot painted yet; else what the last slot got (for /mh partytargets check)
+local durState -- the same for the countdown (16 Dec 2026)
 
 local function DtOptions(map, withMap)
 	local style = Enum and Enum.CustomAuraButtonDispelTypeTextureStyle
@@ -209,6 +210,34 @@ local function PaintSlot(slot)
 	end
 	colorState = ("MH colours %d, Blizzard colours %d, fixed red %d (of 5 pieces)%s"):format(got.map or 0,
 		got.plain or 0, got.red or 0, slot.AddDispelTypeTexture and "" or "; the slot has no AddDispelTypeTexture")
+	-- 16 Dec 2026 (Party Target Master idea 1; Rob earlier: "ik volg je advies", after the colour test, GEMETEN by Rob
+	-- that day: purple on a curse): seconds left on the debuff, counted by the ENGINE. The slot has SetDurationText
+	-- (GEMETEN: Rob's foreverColorProbe slotKeys, Forever 15 Dec); Blizzard_CustomAuraButton.lua (Gethe forever 71427):
+	-- SetDurationText(fontString, options), no options = Blizzard's default duration format. MH never reads the time.
+	-- White for now: yellow at 6 s / red at 3 s needs options.textColor { curve, property } whose types are NOT in the
+	-- source mirror; /mh partytargets colorprobe now saves what the binding offers (durationInfo), for step 2.
+	if slot.SetDurationText then
+		local fs = canvas:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+		local font, size = fs:GetFont()
+		if font then
+			pcall(fs.SetFont, fs, font, size or 12, "OUTLINE")
+		end
+		fs:SetPoint("RIGHT", canvas, "RIGHT", -50, 0)
+		fs:SetJustifyH("RIGHT")
+		fs:SetTextColor(1, 1, 1, 1)
+		local okD, err = pcall(slot.SetDurationText, slot, fs)
+		if not okD then
+			-- The wrapper passes securecopy(options) on; if a nil table is refused, an empty one is the same request.
+			local okE, err2 = pcall(slot.SetDurationText, slot, fs, {})
+			okD, err = okE, (okE and nil) or (tostring(err) .. " / with {}: " .. tostring(err2))
+		end
+		durState = okD and "on (white, counted by the game)" or ("SetDurationText failed: " .. tostring(err))
+		if not okD then
+			fs:Hide()
+		end
+	else
+		durState = "the slot has no SetDurationText"
+	end
 end
 
 local function BuildGlow(i)
@@ -725,6 +754,32 @@ function ns.ForeverColorProbe()
 		r.containerMethods = CpKeys(mt and type(mt.__index) == "table" and mt.__index or nil, 120)
 	end
 	r.slotKeys = CpKeys(ns._mhFppFirstSlot, 80)
+	-- 16 Dec 2026 (countdown, step 2 = colour): what the duration text binding offers, and the enums/curve functions a
+	-- colour by time left would need. Only names, never a value of the aura.
+	pcall(function()
+		local d = {}
+		local slot = ns._mhFppFirstSlot
+		if slot and slot.GetDurationTextBinding then
+			local okB, bnd = pcall(slot.GetDurationTextBinding, slot)
+			if okB and bnd then
+				local mt = getmetatable(bnd)
+				d.bindingKeys = CpKeys(mt and type(mt.__index) == "table" and mt.__index or bnd, 80)
+			else
+				d.binding = "GetDurationTextBinding gave nothing"
+			end
+		else
+			d.binding = slot and "the slot has no GetDurationTextBinding" or "no slot seen yet"
+		end
+		d.curveUtil = CpKeys(rawget(_G, "C_CurveUtil"), 40)
+		d.durationUtil = CpKeys(rawget(_G, "C_DurationUtil"), 40)
+		d.enums = {}
+		for k, v in pairs(type(Enum) == "table" and Enum or {}) do
+			if type(k) == "string" and (k:find("Duration") or k:find("Curve") or k:find("Timer")) then
+				d.enums[k] = CpKeys(v, 30)
+			end
+		end
+		r.durationInfo = d
+	end)
 	r.slotSeen = ns._mhFppFirstSlot and "a red-edge slot was seen this session" or "no red-edge slot seen yet (needs a debuff you can remove, panel on)"
 	if type(ns.db) == "table" then
 		ns.db.foreverColorProbe = r
@@ -799,6 +854,7 @@ function ns.ForeverPartyPanelCheck()
 	-- The engine paints a slot only when a debuff you can remove lands; before that there is nothing to report.
 	print(("  colour per type: %s"):format(colorState or
 		"no edge painted yet this session (needs a debuff you can remove; poison = green, curse = purple, disease = brown, magic = blue, other = red)"))
+	print(("  seconds left on the edge: %s"):format(durState or "no edge painted yet this session"))
 	local live = 0
 	for i = 1, ROWS do
 		if buttons[i] and buttons[i]:IsShown() then

@@ -79,6 +79,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   Shift+rechtsklik = curse. **+ kleur GEBOUWD 15 dec (Bouwchat 15-12 (2))**: de rand kleurt per debufftype (poison
   groen, curse paars, disease bruin, magic blauw, rest rood), getekend door Blizzards engine, ook in een gevecht.
   Wacht op test (TESTLIJST "15 dec (kleur per debuff: gebouwd)").
+  ✅ 16 dec GEMETEN door Rob (screenshot dungeon): paars bij curse op 2 rijen. Poison-groen nog niet gezien.
+- Ronde 3, Party Target Master idee 1 (Rob eerder: *"ik volg je advies"*, idee 1 ná de kleurtest; doorgegeven door
+  Sparring 16-12): **aftelcijfer op de debuffrand GEBOUWD 16 dec (Bouwchat 16-12 (2))**, wit, geteld door de engine
+  (`SetDurationText` op het vakje, GEMETEN aanwezig in Forever). Geel bij 6 s en rood bij 3 s NIET gebouwd: de vorm van
+  de kleur-optie (`textColor {curve, property}`) staat niet in de bron; `/mh partytargets colorprobe` meet het nu.
+  TESTLIJST "16 dec (aftelcijfer op de debuffrand)".
 
 ### Forever: repair-pijl stuurde naar Sergeant Ba'sha, die niet repareert (Rob, 15 dec) — 🐞 BUG · GEBOUWD 15 dec, wacht op test (TESTLIJST "15 dec (repair-pijl: geen Ba'sha meer)")
 - Bron: Rob in het spel, via Sparring 15-12: *"Ik kom eraan, maar hij kan het helemaal niet repareren, dus er gaat iets mis."*

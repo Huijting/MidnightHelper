@@ -35,6 +35,18 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 16 dec (aftelcijfer op de debuffrand) — FOREVER (`/reload` is genoeg)
+
+Party Target Master idee 1 (Rob: *"ik volg je advies"*, na de kleurtest). Groepspaneel aan, een debuff die jij kunt
+weghalen (poison, curse …), ook alleen (`/mh partytargets solo`).
+- [ ] Zodra de gekleurde rand verschijnt, staat er rechts in die rij (links van "Tank"/"Damage") een wit getal: de
+      seconden die de debuff nog duurt. Het telt af, ook in een gevecht, en verdwijnt met de rand.
+- [ ] Een debuff zonder eindtijd: geen getal (of een leeg vakje), de rand blijft.
+- [ ] Na de eerste rand: `/mh partytargets check`. De regel "seconds left on the edge" zegt "on (white, counted by the
+      game)". Zegt hij "failed" of "has no SetDurationText", stuur die regel naar Sparring.
+- [ ] Voor de kleur (geel bij 6 s, rood bij 3 s, nog niet gebouwd): met zo'n debuff op je, buiten een gevecht,
+      `/mh partytargets colorprobe`, dan `/reload` en zeg het tegen Sparring (die leest foreverColorProbe.durationInfo).
+
 ## 16 dec (Legacy klikbaar in Your path) — FOREVER (`/reload` is genoeg)
 
 Rob, bij de Now-tooltip "You have 1 unused Legacy Points…": *"Kunnen we dat hier ook klikbaar maken, dat hij
@@ -201,9 +213,11 @@ Op 16 dec in de code nagekeken: alles bestaat nog.
 
 ## 15 dec (kleur per debuff: gebouwd) — FOREVER (`/reload` is genoeg)
 
+- [x] ✅ (Rob 16 dec, screenshot dungeon: paars bij curse op 2 rijen — Ima (Tank) en Ragnor (Damage); de andere drie
+      rijen gewoon) Een curse geeft een **paarse** rand en waas.
 - [ ] Groepspaneel aan, ook alleen (`/mh partytargets solo`). Loop een poison op (bv. een spin of slang). Je rij in het
-      paneel krijgt nu een **groene** rand en waas in plaats van rood. Een curse geeft **paars**, een disease **bruin**,
-      magic **blauw**. Iets zonder type blijft **rood**.
+      paneel krijgt nu een **groene** rand en waas in plaats van rood. Een disease **bruin**, magic **blauw**. Iets
+      zonder type blijft **rood**. (Curse paars: hierboven afgevinkt; poison-groen nog niet gezien.)
 - [ ] Ook in een gevecht: de kleur komt en gaat met de debuff, net als de rode rand eerst.
 - [ ] Rechtsklik op die rij haalt de poison weg (Druid); de kleur verdwijnt dan.
 - [ ] Na de eerste debuff: typ `/mh partytargets check`. De regel "colour per type" moet zeggen "MH colours 5". Zegt hij
