@@ -85,6 +85,10 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      IsItemDataCachedByID (vraagt het laden aan), plus CheckInteractDistance ter vergelijking. SV
      `foreverRangeItemProbe.inFight / outOfFight`. TESTLIJST "16 dec (afstandsband B: meting met items)".
    - NIET GEMETEN: of het item in je tas moet zitten, en of een bom (op een plek gegooid) voor een unit antwoordt.
+   - ✅ UITSLAG (Rob in het spel 16 dec 09:11, SV gelezen door Sparring en door mij): alle 4 items "no answer" (nil),
+     in bags 0, data loaded true, zowel buiten (ver weg) als IN een gevecht (binnen ~10 yd: de bommen hadden true
+     moeten zijn). AFGELEID: zonder item in de tas geen antwoord. Met item in de tas: NIET GEMETEN. Dan werkt B alleen
+     voor wie zulke items bij zich heeft. Niets gebouwd; Rob kiest via Sparring: A, of eerst een meting mét item.
 
 ❓ **AFSTANDSBAND: EERST VRAGEN, DAN AAN (Bouwchat 16-12)** — Rob via Sparring 16-12, letterlijk: *"Ja, daar ben ik het
    mee eens. Als die maar wel bij nieuwe gebruikers eerst gevraagd wordt: wil je het hebben, ja of nee?"*

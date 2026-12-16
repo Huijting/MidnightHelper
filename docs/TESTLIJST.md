@@ -39,11 +39,12 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 
 Rob via Sparring 16-12: *"ik wil b proberen"*. Alleen een METING: de band zelf verandert niet. Je hoeft de items niet
 in je tas te hebben (of dat nodig is, meet dit juist).
-- [ ] Buiten een gevecht: target een vijand op zo'n 10-25 stappen. Typ `/mh distance items`, wacht 2 tellen en typ het
-      nog een keer (de eerste keer laadt het spel misschien nog de items). In de chat: 4 regels met "true", "false",
-      "no answer" of "secret".
-- [ ] IN een gevecht (dezelfde soort vijand, sla hem): typ weer twee keer `/mh distance items`.
-- [ ] Daarna `/reload` en zeg "klaar" tegen Sparring (die leest `foreverRangeItemProbe` in de SavedVariables).
+- [x] GEMETEN (Rob in het spel, 16 dec; SV `foreverRangeItemProbe`, gelezen door Sparring 16-12 én Bouwchat 16-12),
+      doel Crag Boar (vijand). Buiten een gevecht (09:11:33, ~10 en ~28 yd allebei false = ver weg) en IN een gevecht
+      (09:11:49, ~10 en ~28 yd allebei true = dichtbij): alle 4 items "no answer", in bags 0, data loaded true. In het
+      gevecht hadden de drie bommen (15/20/30 yd) "true" moeten zeggen. AFGELEID: zonder het item in je tas antwoordt
+      IsItemInRange in Forever niet. Met het item in de tas: NIET GEMETEN. Rob kiest nu (via Sparring): A bouwen, of
+      eerst één meting met een item in de tas.
 
 ## 16 dec (rondleiding met Next) — FOREVER (nieuwe bestanden → **WoW helemaal herstarten**)
 
