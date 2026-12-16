@@ -29,7 +29,8 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    - Rondes (regels in `Modules/ForeverDungeonGuideData.lua`):
      ✅ R1 Thanes 51-83, Lordaeron 84-134, Excavation 420-452 · ✅ R2 Dalaran 453-509, Drowned 696-758, Krol'dok 804-854 ·
      ✅ R3 Alcaz 1057-1095, Blackmaw 1531-1599, Shaper's 1600-1674 (R1-R3: 24 correcties + Robs 4 punten gebouwd, 7 talen + esMX, TESTLIJST "16 dec (dungeongids: controleronde 9 nieuwe dungeons)") ·
-     ⏳ R4 RFC 18-50, WC 135-197, DM 198-254 · R5 SFK 255-317, STOCKS 318-362, BFD 363-419 · R6 GNOMER 510-554,
+     ⏳ R4 RFC 18-50, WC 135-197, DM 198-254 (A KLAAR: DGCHECK_R4_A, 2 FOUT: DM Miner Johnson Pierce Armor, WC Kresh
+     Dazed; 7 ONZEKER; → VOLGENDE STAP = R4 B starten) · R5 SFK 255-317, STOCKS 318-362, BFD 363-419 · R6 GNOMER 510-554,
      RFK 555-611, RFD 759-803 · R7 SM 612-695 (4 vleugels) · R8 ULDA 855-911, ZF 912-992, MARA 993-1056 ·
      R9 ST 1096-1158, BRD 1159-1293 · R10 DIRE 1294-1416 · R11 BRS 1417-1530 · R12 SCHOLO 1675-1767, STRAT 1768-1893.
    - **Rob via Sparring 16-12, letterlijk: *"Voor de eerste 4 jaar je advies"*** → GEBOUWD (Bouwchat 16-12 (4)):

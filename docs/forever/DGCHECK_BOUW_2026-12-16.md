@@ -4,6 +4,22 @@ Opdracht: Sparring 16-12 (vaste ja controleronde; Rob: "dat geldt voor elke dung
 Forever-dungeons; de 26 klassieke NIET (Sparring legt dat Rob apart voor).
 Verslagen: `DGCHECK_R{1,2,3}_{A,B}_2026-12-16.md` (A = mh-research-a Sonnet, B = mh-research Opus; B wint).
 
+## Brief-sjablonen voor de volgende rondes (zo gebruikt in R1-R4)
+- **A (mh-research-a)**: "Controleronde ronde A (feiten) voor de bazengids van <3 dungeons> in WoW Forever (klassieke
+  dungeons met Forever-aanpassingen). Per dungeon: naam (map), regels in Modules/ForeverDungeonGuideData.lua, sleutels
+  FDG_<PREFIX>_*. Engelse tekst in Locales/enUS.lua. Classic-kennis is niet genoeg: zoek wat in Forever anders is. Per
+  sleutel KLOPT/FOUT/ONZEKER + bron + datum; FOUT/nieuw → kort Engels voorstel. Bronnen: eerst `run gamedata …
+  --game forever` via probe_job.txt + kaal _probe.py (DungeonEncounter werkt, JournalEncounter HTTP 400, `gamedata
+  item` laat Equip-regels weg), dan gidsen/logs/hotfixes. Controleer de "job:"-regel (gedeelde probe_job). GEMETEN/
+  AFGELEID. Compact, beperkt aantal beurten. Verslag docs/forever/DGCHECK_R<n>_A_2026-12-16.md, samenvatting bovenaan.
+  Geen andere repo-bestanden."
+- **B (mh-research)**: zelfde dungeons, "ronde B (onafhankelijk, B wint)": 1) eerst eigen controle zonder A te lezen,
+  2) daarna DGCHECK_R<n>_A lezen en elk FOUT/ONZEKER/NIEUW-punt beslissen (noem ze in de brief), 3) eindlijst per
+  sleutel niets/correctie/nieuw/schrappen + Engels voorstel, en zeg of iets een NIEUWE spelerstekst is. "Houd de lijst
+  klein." Verslag DGCHECK_R<n>_B_2026-12-16.md.
+- Daarna: correcties zelf in enUS (+ data), dan 2 mh-writers (nlNL/deDE/ruRU en frFR/esES/esMX/ptBR) met gemeten
+  spellnamen (scratch raidnames.py-aanpak: DB2 SpellName per locale). check_drift, lint, TESTLIJST, commit, push.
+
 ## Clientnamen (stap 1)
 GEMETEN (scratch dgnames.py: elke hoofdletter-frase in de enUS FDG_-dungeonregels die exact een SpellName- of
 ItemSparse-naam is, Forever build 71427, positieve controle 18435 Flammenatem): alleen "Rend" (BRS_15) en "Smokey"
