@@ -77,7 +77,10 @@ Impaan vóór Withermaw.
   Estonteado, ru Замедление), WC_8_D2. 7 talen zelf. Niet gebouwd: WC_4_T Pythas (nieuwe spelerstekst → handoff 6).
 - R5 (DGCHECK_R5_B): SFK_3_T, SFK_6_D1, SFK_6_D2, BFD_5_D2, BFD_7_D2. 7 talen zelf, geen spellnamen in de tekst. B wees
   af (blijven): SFK_1_D1, SFK_5_D2, SFK_8_D3, BFD_5_D1. Niet gebouwd: SFK_8_D4 Arugal Thundershock, SFK_9_D3 Captain
-  cleave (nieuwe spelerteksten → handoff 7, 8).
+  cleave (nieuwe spelerteksten → handoff 7, 8). Daarna GEBOUWD na Robs "ik volg je advies".
+- Pythas WC_4_T gebouwd na Robs "nieuwe tip ja" (npc-namen per taal GEMETEN, esMX eigen regel).
+- R6 (DGCHECK_R6_B): RFK_8_D2 + RFK_8_T. Niet gebouwd: RFK_5_D2/_T, RFD_5_T, RFK_2_T (handoff 9-11).
+- R7 A klaar; B niet gestart (rondes stil tot na de release, Sparring 16-12).
 
 ## Wacht op Rob (nieuwe spelerteksten, NIET gebouwd)
 DAL_8_T aanvulling (achter een muur tegen de polymorph), KROL_2_T aanvulling (enrage bij lage health), BMAW rares

@@ -298,13 +298,13 @@ ns.FOREVER_DGUIDE = {
 			},
 			{ npc = 4275, encounter = 2755, name = "Archmage Arugal",
 				names = { deDE = "Erzmagier Arugal", frFR = "Archimage Arugal", esES = "Archimago Arugal", esMX = "Archimago Arugal", ptBR = "Arquimago Arugal", ruRU = "Верховный маг Аругал" },
-				does = { "FDG_SFK_8_D1", "FDG_SFK_8_D2", "FDG_SFK_8_D3" },
+				does = { "FDG_SFK_8_D1", "FDG_SFK_8_D2", "FDG_SFK_8_D3", "FDG_SFK_8_D4" },
 				tip = "FDG_SFK_8_T",
 				-- src: bolts 2x IV+MOB; teleport 2x IV+MOB (WH ook); worgen 2x MOB+CQ; tip 2x IV+MOB
 			},
 			{ npc = 3872, name = "Deathsworn Captain", rare = true, one = true,
 				names = { deDE = "Todeshöriger Captain", frFR = "Capitaine Ligemort", esES = "Capitán Juramorte", esMX = "Capitán Juramorte", ptBR = "Capitão Devoto da Morte", ruRU = "Капитан служителей Смерти" },
-				does = { "FDG_SFK_9_D1", "FDG_SFK_9_D2" },
+				does = { "FDG_SFK_9_D1", "FDG_SFK_9_D2", "FDG_SFK_9_D3" },
 				tip = "FDG_SFK_9_T",
 				-- src: rare 1x IV (WHT 'Rare Elite'); helpers 2x IV+WFG; tip 1x IV. Cleave weggelaten: IV zegt 'geen vaardigheden', WT en WFG zeggen cleave
 			},

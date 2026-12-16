@@ -26,6 +26,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever dungeongids: Arugal-stun en Deathsworn Captain-cleave (controleronde R5, 16 dec) — ✅ JA (Rob via Sparring 16-12, letterlijk: *"ik volg je advies"*) · GEBOUWD 16 dec, wacht op test (TESTLIJST "16 dec (dungeongids: controleronde 9 nieuwe dungeons)")
+- Nieuwe regels FDG_SFK_8_D4 "Stuns people close to him for a few seconds." (Thundershock 7803 DB2; wowforeverinfo,
+  Wowhead-gids) en FDG_SFK_9_D3 "Cleaves hard: turn him away from the group." (Wowhead, Warcraft Tavern,
+  wowforeverguides). DGCHECK_R5_B. 7 talen zelf.
+
 ### Forever dungeongids: Pythas-helpers in de tip (controleronde R4, 16 dec) — ✅ JA (Rob via Sparring 16-12, letterlijk: *"nieuwe tip ja"*) · GEBOUWD 16 dec, wacht op test (TESTLIJST "16 dec (dungeongids: controleronde 9 nieuwe dungeons)")
 - FDG_WC_4_T: "A Druid of the Fang and a Deviate Shambler stand with him: crowd-control the druid and kill the Shambler
   first. Ranged: stay away from him." Bron: Wowhead WC 27 okt, Method 17 nov (DGCHECK_R4_B). Npc 3840/5761, namen per

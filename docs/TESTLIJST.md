@@ -55,6 +55,10 @@ Rob is 17-19 dec weg; testen na terugkomst. Bazengids (`/mh bosses`, of target e
   "Hits and stuns everyone around him …".
 - [ ] **Wailing Caverns**, Lord Pythas, nieuwe tip (Rob via Sparring 16-12, letterlijk: *"nieuwe tip ja"*): "A Druid of
   the Fang and a Deviate Shambler stand with him: crowd-control the druid and kill the Shambler first. …"
+- [ ] **Shadowfang Keep**, twee nieuwe regels (Rob via Sparring 16-12: *"ik volg je advies"*): Arugal "Stuns people
+  close to him for a few seconds."; Deathsworn Captain "Cleaves hard: turn him away from the group."
+- [ ] **Razorfen Kraul**, Blind Hunter: "Bats near him join the fight; they silence casters close by." + tip "Clear the
+  bats first …".
 - [ ] **Shadowfang Keep**: Fenrus "His spit is a poison … for 2 minutes; cure it." en "Four voidwalkers come when he
   dies …"; Silverlaine-tip "… remove the curse if you can …". **Blackfathom Deeps**: Aquanis "… freezes people near him
   in place."; Kelris "Hits one player hard with a shadow blast." (zonder "you can interrupt").
