@@ -38,6 +38,8 @@ Locales\esES.lua
 Locales\ptBR.lua
 Locales\itIT.lua
 Locales\nlNL.lua
+# The tour's Back / Next / Skip / Done words (TOUR_CM_*) live here (16 Dec 2026, the Forever tour).
+Locales\StartHere.lua
 Locales\SettingsPage.lua
 Locales\Translations2026.lua
 Locales\TranslationsS2.lua
@@ -269,6 +271,10 @@ Modules\ForeverPull.lua
 # maar"; ideas from MageKit, no code).
 Modules\ForeverRange.lua
 Modules\ForeverShield.lua
+# Guided tour of the window with Back / Next / Skip (Rob, 16 Dec 2026, via Sparring: "Dat wil ik ook" + "forever"):
+# the engine (shared with Midnight), then the Forever steps and the one question at the first opening.
+Modules\Tour.lua
+Modules\ForeverTour.lua
 # Welcome back after 2+ hours: one chat line + a tip in Do this now (day plan of Sparring 11-12, 11 Dec 2026).
 Modules\ForeverWelcomeBack.lua
 # "I'm stuck on a quest": goals + nearest place per quest in your log (day plan of Sparring 11-12, 11 Dec 2026).

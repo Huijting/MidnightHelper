@@ -28,6 +28,17 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 16 dec 2026 — Forever: rondleiding met Next
+- Tag + commit:   geen tag / zie de commit van deze regel
+- Status:         alleen op main
+- Mag op de site: nee (in bouw, niet getest)
+- Speler ziet:    "? Tour" bovenin het Forever-venster: een rondleiding van ~14 stappen met Back / Next / Skip, een gouden
+                  kader om elk onderdeel en "Step N of M". De eerste keer dat je het venster opent, één keer de vraag
+                  of je de rondleiding wilt (per account, nooit in een gevecht of dungeon).
+- Knoplabels:     FOV_TOUR_BTN, FTOUR_OFFER_SW (Quiet helpers)
+- Commando's:     /mh tour (check en reset zijn onze diagnose)
+- Spel:           Forever (de motor ook in Midnight: "Step N of M" in de oude rondleiding)
+
 ## 16 dec 2026 — Forever: afstand tot je target + schild-balk
 - Tag + commit:   geen tag / zie de commit van deze regel
 - Status:         alleen op main

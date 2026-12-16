@@ -1708,6 +1708,19 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		ns.ForeverShieldSlash(msg:match("^shield%s+(.+)$"))
 		return
 	end
+	-- /mh tour [check|reset] — the guided tour (Tour.lua engine; 16 Dec 2026, Rob via Sparring: "Dat wil ik ook").
+	-- Forever: the Forever window's tour (ForeverTour.lua). Midnight: the main window's tour; check works there too.
+	if msg == "tour" or msg:match("^tour%s") then
+		local arg = msg:match("^tour%s+(.+)$")
+		if ns.ForeverTourSlash then
+			ns.ForeverTourSlash(arg)
+		elseif arg == "check" and ns.UITourCheck then
+			ns.UITourCheck("midnight")
+		elseif ns.StartUITour then
+			ns.StartUITour()
+		end
+		return
+	end
 	-- /mh welcome [show|on|off] — WoW Forever: the look back after 2+ hours away (ForeverWelcomeBack.lua, 11 Dec 2026).
 	if (msg == "welcome" or msg:match("^welcome%s")) and ns.ForeverWelcomeBackSlash then
 		ns.ForeverWelcomeBackSlash(msg:match("^welcome%s+(.+)$"))

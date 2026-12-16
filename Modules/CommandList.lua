@@ -108,6 +108,8 @@ ns.MH_UNLISTED_ON_PURPOSE = {
 	"pull", "pull test", "pull on", "pull off",
 	-- 16 Dec 2026: the distance band and the shield bar (ForeverRange.lua, ForeverShield.lua, Forever only).
 	"distance", "distance test", "distance on", "distance off", "shield", "shield test", "shield on", "shield off",
+	-- 16 Dec 2026: the guided tour (Tour.lua, ForeverTour.lua); "tour" itself players start from the "? Tour" button.
+	"tour check", "tour reset", -- (/mh tour itself is listed above)
 	-- 11 Dec 2026: "I have 30 minutes" (ForeverTime.lua, Forever only); players open it from the overview's Tools list.
 	"time check",
 	-- 11 Dec 2026: welcome back after 2+ hours (ForeverWelcomeBack.lua, Forever only); the switch is in Quiet helpers.
@@ -206,6 +208,8 @@ ns.MH_COMMANDS = {
 		-- 12 Dec 2026 (checkup M4): the unknown-command line points here.
 		{ cmd = "/mh help", descKey = "CMDLIST_HELP" },
 		{ cmd = "/mh faq", descKey = "CMDLIST_FAQ" }, -- 12 Dec 2026: the Questions tab (Modules/Faq.lua)
+		-- 16 Dec 2026: the guided tour of the window (Tour.lua; Forever: ForeverTour.lua, also on "? Tour").
+		{ cmd = "/mh tour", descKey = "CMDLIST_TOUR" },
 		-- 12 Nov 2026: every MH element on screen with a "drag me" box (MoveMode.lua).
 		{ cmd = "/mh move", descKey = "CMDLIST_MOVE" },
 		-- 12 Nov 2026, WoW Forever: "Do this now" (ForeverDoNow.lua).

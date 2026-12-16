@@ -26,6 +26,17 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever: rondleiding met Next, zoals DropCounter (Rob, 16 dec) — ✅ JA (Rob via Sparring 16-12) · GEBOUWD 16 dec, wacht op test (TESTLIJST "16 dec (rondleiding met Next)")
+- Bron: Rob via Sparring 16-12, letterlijk, bij een screenshot van DropCounter ("Guided Tour — Step 11 of 14"): *"hij
+  geeft een soort rondleiding met Next en hij elke keer alles keurig aangeeft. Dat wil ik ook. Bedenk daar een goed plan
+  voor."* Op "Forever of Midnight eerst?": *"forever"*. Over de vraag bij de eerste keer: *"en over dat ander je advies"*
+  (advies: één keer vanzelf vragen, daarna alleen via de knop). Alleen het idee van DropCounter, geen code.
+- Gebouwd: één motor (`Modules/Tour.lua`, nu meerdere tours, een stap opent zelf zijn tab, kader over twee frames,
+  voortgangsbalk + "Step N of M"); `Modules/ForeverTour.lua` (14 stappen, `/mh tour [check|reset]`); knop "? Tour"
+  naast het tandwiel; eenmalige vraag per account (`MidnightHelperDB.foreverTourAsked`), via ns.WhenCalm; schakelaar
+  "Offer the tour once" in Stille helpers.
+- Voor wie: N. Spel: F (motor ook M). Werk: middel (AFGELEID).
+
 ### Forever: afstandsband naar je target + schild-balk (ideeën uit MageKit, voor alle classes) — ✅ JA (Rob via Sparring 16-12) · GEBOUWD 16 dec, wacht op test (TESTLIJST "16 dec (afstandsband + schild-balk)")
 - Bron: Rob via Sparring 16-12, letterlijk: *"ja doe maar"*. Idee uit MageKit v1.6.6 (aydinfurkan, All Rights
   Reserved): alleen het idee, geen code of data. Notion: "Ideeën uit MageKit (Forever) voor alle classes".

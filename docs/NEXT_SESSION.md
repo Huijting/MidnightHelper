@@ -43,6 +43,31 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      (controleronde-vaste-ja). GEMETEN `run data_check --c2`: 0 nakijken, instance 28 → 31, map 77 → 74, controles OK.
    - Daarna: GEEN nieuwe klus (Sparring 16-12). Wacht op Rob.
 
+🧭 **RONDLEIDING MET NEXT, FOREVER (Bouwchat 16-12)** — Rob via Sparring 16-12, letterlijk: *"Dat wil ik ook. Bedenk
+   daar een goed plan voor."* (DropCounter-screenshot), *"forever"*, en *"en over dat ander je advies"* (één keer vanzelf
+   vragen). IDEEEN bovenaan "Open", TESTLIJST "16 dec (rondleiding met Next)". Nieuw bestand → HERSTART.
+   - `Modules/Tour.lua` = DE motor (geen tweede): `ns.RegisterUITour(id, def)`, `ns.StartTour(id)`, `ns.UITourCheck(id)`;
+     stap-velden `open` (tab openen), `frameFn` (1 of 2 frames: kader spant), `title`/`body` als functie, `anchor` ook
+     "LEFT" of een functie. Een stap zonder zichtbaar doel valt uit deze run (de teller krimpt mee). Voortgangsbalk +
+     TOUR_STEP_FMT "Step N of M". Midnight-tour = "midnight", `ns.StartUITour()` werkt zoals vroeger. ⚠️ Raakt ook
+     RETAIL: de oude teller "1 / 5" is nu "Step 1 of 5", en een doel dat bestaat maar verborgen is valt nu uit (eerst
+     kreeg het een kader om niets). Niet in retail getest.
+   - Forever-toc: + `Locales\StartHere.lua` (de woorden Back/Next/Skip/Done, TOUR_CM_*, stonden alleen in de retail-toc:
+     GEMETEN), + `Modules\Tour.lua`, + `Modules\ForeverTour.lua`.
+   - `Modules/ForeverTour.lua`: 14 stappen (jij links, de tabs, zoeken, Now-rij, je pad, Your class, Find, Professions,
+     Dungeons & group, Keys & macros, Characters, tandwiel/Quiet helpers, groepspaneel als het zichtbaar is, "? Tour").
+     Knop "? Tour" in de titelrij links van het tandwiel (ForeverOverview.lua; zoekbalk 70 px smaller). `f.leftCard` toegevoegd.
+   - Eenmalige vraag: StaticPopup (YES/NO van de client) bij de eerste opening van het venster, via ns.WhenCalm (niet in
+     een gevecht/instance). Per ACCOUNT: `MidnightHelperDB.foreverTourAsked` (datum), gezet zodra de vraag verschijnt.
+     De Forever-toc heeft alleen `## SavedVariables: MidnightHelperDB` (GEMETEN r.9), geen per-character-bestand.
+     Schakelaar FTOUR_OFFER_SW (`ns.db.foreverTourOffer == false` = nooit). `/mh tour reset` = opnieuw vragen.
+   - `/mh tour` (Forever: Forever-tour; retail: de Midnight-tour), `/mh tour check`, `/mh tour reset`; "/mh tour" in de
+     spelers-commandolijst (CMDLIST_TOUR).
+   - Teksten: en/nl + de/fr/es/pt/it (Translations2026, eigen blok) + ru (ruRU.lua), zelf, zonder spelnamen. NIET GEMETEN:
+     of de StaticPopup boven het venster komt (strata opgetild, AFGELEID), en de stappen in het spel.
+   - ⏭️ Daarna (Sparring 16-12, Rob: "Kunnen we hier ook meters kiezen in plaats van yards?"): afstandsband in meters
+     volgens de routepijl-instelling. Zie het blok hieronder zodra gebouwd.
+
 📏 **AFSTANDSBAND + SCHILD-BALK (Bouwchat 16-12)** — Rob via Sparring 16-12, letterlijk: *"ja doe maar"* (ideeën uit
    MageKit v1.6.6, All Rights Reserved: alleen het idee). Beide nieuw (HERSTART), Stille helpers, standaard UIT
    (Sparrings voorstel; Rob kiest na zijn test). IDEEEN bovenaan "Open", TESTLIJST "16 dec (afstandsband + schild-balk)".

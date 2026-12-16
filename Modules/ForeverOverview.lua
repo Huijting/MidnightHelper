@@ -1616,6 +1616,11 @@ local QUIET = {
 	Q("FSHIELD_SW", "FSHIELD_SW_DESC", {
 		get = function() return ns.IsForeverShieldOn and ns.IsForeverShieldOn() end,
 		set = function(on) if ns.SetForeverShield then ns.SetForeverShield(on) end end }),
+	-- 16 Dec 2026 (Rob via Sparring 16-12: "en over dat ander je advies"): the tour is offered ONCE per account at the
+	-- first opening (ForeverTour.lua). On by default; off = never asked. The tour itself stays on "? Tour".
+	Q("FTOUR_OFFER_SW", "FTOUR_OFFER_SW_DESC", {
+		get = function() return ns.IsForeverTourOfferOn and ns.IsForeverTourOfferOn() end,
+		set = function(on) if ns.SetForeverTourOffer then ns.SetForeverTourOffer(on) end end }),
 	-- 26 Nov 2026 (Rob via Sparring: "2 ja"): heals on a click on DandersFrames (ForeverClickCast.lua). Off by default.
 	{ head = "FCLICK_HEAD" },
 	Q("FCLICK_SW", "FCLICK_SW_DESC", {
@@ -2376,6 +2381,19 @@ local function Build()
 	end)
 	Tip(gear, ns:L("FOV_LABEL_QUIET"), ns:L("FOV_TIP_GEAR"))
 	f.gear = gear
+	-- 16 Dec 2026 (Rob via Sparring 16-12: "Dat wil ik ook" — a guided tour with Next, like DropCounter's; "forever"):
+	-- "? Tour" starts the Forever tour (ForeverTour.lua, on the engine of Tour.lua). Left of the gear.
+	local tourBtn = Button(f, 64)
+	tourBtn:SetHeight(22)
+	tourBtn:SetPoint("TOPRIGHT", gear, "TOPLEFT", -6, 0)
+	tourBtn:SetLabel(ns:L("FOV_TOUR_BTN"))
+	tourBtn:SetScript("OnClick", function()
+		if ns.StartForeverTour then
+			ns.StartForeverTour()
+		end
+	end)
+	Tip(tourBtn, ns:L("FOV_TOUR_BTN"), ns:L("FOV_TIP_TOUR"))
+	f.tourBtn = tourBtn
 	-- The search bar (18 Nov 2026, Rob via sparring: "wat we nog missen in de forever versie is net zo een uitgebreide
 	-- zoek functie (bar) als in de midnight versie" … "in principe moet je alles kunnen vinden"; "ik volg jullie
 	-- advies"). In the title row between the name and the gear. Midnight's matcher (NavSearch.lua) with the list of
@@ -2384,7 +2402,7 @@ local function Build()
 		local WHITE8 = "Interface\\Buttons\\WHITE8X8"
 		local sb = CreateFrame("Frame", nil, f, "BackdropTemplate")
 		sb:SetPoint("TOPLEFT", 270, -14)
-		sb:SetPoint("TOPRIGHT", gear, "TOPLEFT", -10, 1)
+		sb:SetPoint("TOPRIGHT", tourBtn, "TOPLEFT", -10, 1)
 		sb:SetHeight(24)
 		sb:SetBackdrop({ bgFile = WHITE8, edgeFile = WHITE8, edgeSize = ns.EdgeSize() })
 		sb:SetBackdropColor(A.card[1], A.card[2], A.card[3], 0.95)
@@ -2528,6 +2546,7 @@ local function Build()
 	left:SetPoint("TOPLEFT", 16, TOP_Y)
 	left:SetPoint("BOTTOMLEFT", 16, 16)
 	left:SetWidth(LEFT_W)
+	f.leftCard = left -- the tour's first step (ForeverTour.lua)
 	local ring = Circle(left, nil, 1)
 	ring:SetSize(76, 76)
 	ring:SetPoint("TOP", 0, -18)

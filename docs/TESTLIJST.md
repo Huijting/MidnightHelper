@@ -35,6 +35,30 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 16 dec (rondleiding met Next) — FOREVER (nieuwe bestanden → **WoW helemaal herstarten**)
+
+Rob via Sparring 16-12: *"Dat wil ik ook"* (rondleiding zoals DropCounter), *"forever"*, en over de vraag bij de eerste
+keer: *"en over dat ander je advies"*.
+- [ ] **De vraag, één keer.** Open het MH-venster. Er komt één vraag: "Midnight Helper: would you like a short tour of
+      this window?" met Yes en No. Kies No. Sluit het venster en open het weer: de vraag komt NIET meer. Log in op een
+      ander character en open het venster: ook daar niet (het is per account).
+- [ ] **De vraag opnieuw zien:** typ `/mh tour reset` en open het venster opnieuw. Nu kies je Yes: de rondleiding begint.
+- [ ] **Niet in een gevecht of dungeon:** typ `/mh tour reset`, ga in een gevecht of een dungeon, en open daar het
+      venster. Er komt GEEN vraag. Zodra je buiten bent (en uit het gevecht), komt hij wel.
+- [ ] **De rondleiding.** Klik bovenin het venster op "? Tour" (naast het tandwiel). Een gouden kader en een ballon met
+      Back, Next en Skip. Onderin de ballon "Step 1 of 13" (of 14 met het groepspaneel) en een gouden balkje dat
+      meegroeit.
+- [ ] Klik steeds op Next. Elke stap opent zelf het goede tabblad (Your class, Find, Professions, Dungeons & group, Keys &
+      macros, Characters) en zet het kader om de knop. Klopt wat de ballon zegt met wat je ziet? Staat de ballon niet
+      over het kader heen?
+- [ ] Stap "The gear": de pagina met alle schakelaars gaat open. Daar staat ook "Offer the tour once": uit = de vraag
+      komt nooit.
+- [ ] Back gaat een stap terug, Skip of Escape stopt. Na de laatste stap (Done) sta je weer op Now.
+- [ ] Het groepspaneel-stapje komt alleen als het paneel op je scherm staat (in een groep, of alleen met "Group panel
+      also when alone"). Anders slaat hij die stap over.
+- [ ] `/mh tour check`: per stap "found" of "SKIPPED — waarom". Stuur dat naar Sparring als een stap niet klopt.
+- [ ] Midnight (retail): de oude rondleiding (Start Here → "How it works") werkt nog en zegt nu ook "Step N of M".
+
 ## 16 dec (afstandsband + schild-balk) — FOREVER (nieuwe bestanden → **WoW helemaal herstarten**)
 
 Rob via Sparring 16-12: *"ja doe maar"* (ideeën uit MageKit). Beide staan standaard UIT.
