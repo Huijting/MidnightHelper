@@ -15515,3 +15515,251 @@ Elke regel: `- [JJJJ-MM-DD]` + emoji + vette kop, met de code-toetsing erin
     mens: de voetangel bij #914 (een regel in de buurt van `ForeverPartyPanel.lua:183` en `PartyTargets.lua:529`
     dat een spell-ID-filter of een shown-animatie dáár een bekende Blizzard-bug binnenhaalt), en de `#911`-regel
     uit [2026-12-13], die nog steeds open staat.
+
+- [2026-12-16] 🟢 **Nul [MOET GEFIKST]. De grootste dag van de maand: een NIEUWE 12.2.0-PTR-build (**71509**) met
+  121 gewijzigde bestanden, waaronder een deprecation, twee nieuwe slash-commando's, een herschreven
+  naam-maskering, een strenger `SetSVG` en een omgebouwde `AuraContainerMixin` — en van die twintig gekwalificeerde
+  vondsten raakt er geen enkele de addon zonder afdekking.** Gelezen: de vier API-changes-wikipagina's via de
+  MediaWiki-API (mét diff van de nieuwe 12.2.0-revisie), de UI-and-Macro-categorie via `latest.json` plus draad
+  `2450714` zelf, de issuelijst van `Stanzilla/WoWUIBugs`, de retail-hotfixpagina `24315749`, de
+  Forever-hotfixdraad `2403040`, de buildlijst van `wago.tools`, de tags en heads van `simulationcraft/simc-addon`
+  en alle zes takken van `Gethe/wow-ui-source` mét de volledige diff `d5933a2b..f12160a6`.
+  - 🧱 **NIEUWE PTR-build 12.2.0 (71509) — eerstehands gemeten, niet via Exa.** `git ls-remote --heads` op
+    `Gethe/wow-ui-source` geeft `refs/heads/ptr2` = **`f12160a6`** *"12.2.0 (71509)"*, commitdatum **15 dec
+    23:23:27 UTC**, was **`d5933a2b`** *"12.2.0 (71371)"* (10 dec). `version.txt` gaat van `12.2.0.71371` naar
+    `12.2.0.71509`; `wago.tools` bevestigt `wowxptr 12.2.0.71509` om **15 dec 22:31:03**. De diff is eerstehands
+    opgehaald (shallow fetch van beide commits) en raakt **121 bestanden, 4332 toegevoegde en 691 verwijderde
+    regels**. De andere drie takken staan stil: `live` = **`ff5f9e75`** *"12.1.7 (71423)"*, `ptr` =
+    **`81c2cff5`**, `beta` = **`078d0cf7`** — alle drie byte-voor-byte gelijk aan gisteren. Hieronder elk item uit
+    die diff dat op mijn as valt, elk apart getoetst. Positieve controle in dezelfde run, op dezelfde reikwijdte
+    als de nul-beweringen: `C_Timer` **927**, `CreateFrame` **1345**, `issecretvalue` **662** treffers.
+    - 🐾 **[RAAKT ONS NIET] — `PetDefensiveMode` is gedeprecieerd.** `Blizzard_Deprecated/Mainline/Deprecated_12_2_0.lua`
+      krijgt er één regel bij: letterlijk `PetDefensiveMode = PetDefensiveAssistMode;`. Daarnaast komt er een
+      nieuw secure slash-commando `SLASH_COMMAND.PET_DEFENSIVE` bij dat `PetDefensiveAssistMode()` aanroept, en
+      `/petaggressive` zit nu achter een nieuwe check: `if ( C_PetInfo.IsPetAggressiveAvailable() and
+      SecureCmdOptionParse(msg) ) then`. Toetsing: **0** treffers op `PetDefensiveMode`, `PetDefensiveAssistMode`,
+      `PetAssistMode` en `PetAggressiveMode`. De **6** treffers op `C_PetInfo` zijn alle drie dezelfde functie en
+      heb ik GELEZEN: `Modules/ForeverPet.lua:18` (commentaar), `:82` en `:89`, allebei
+      `(C_PetInfo and C_PetInfo.GetPetTrainingPoints) or GetPetTrainingPoints` — een expliciete or-fallback, en
+      `GetPetTrainingPoints` is niet aangeraakt in deze build. 📌 AFGELEID, geen Blizzard-woord: dit ziet eruit
+      als het antwoord op `WoWUIBugs#898` *"/petdefensive"* (15 nov). Blizzard zegt dat nergens; ik leid het af
+      uit de samenval van naam en commando.
+    - 🔢 **[AL AFGEDEKT] — de abbreviate-API wordt strenger én losser tegelijk.** `AbbreviateLargeNumbers` en
+      `AbbreviateNumbers` krijgen allebei `RequiresRestrictedAbbreviationBreakpoints = true`;
+      `CreateAbbreviateConfig` en `AbbreviateConfigAPI.SetAbbreviateNumberData` gaan van
+      `SecretArguments = "NotAllowed"` naar `"AllowedWhenUntainted"`; de vijf velden van de `AbbreviateConfig`-structuur
+      krijgen `NeverSecret = true`. Toetsing: **2 + 2** treffers, en gelezen in plaats van geteld —
+      `Modules/ApiProbe.lua:309` en `:310` doen `Note("AbbreviateNumbers", _G.AbbreviateNumbers)` en
+      `Note("AbbreviateLargeNumbers", _G.AbbreviateLargeNumbers)`: dat is een **bestaanscontrole**, geen aanroep,
+      dus de nieuwe breakpoint-restrictie kan er niet op vallen. **0** treffers op `CreateAbbreviateConfig` en
+      `SetAbbreviateNumberData`.
+    - 🎭 **[RAAKT ONS NIET] — naam-maskering is volledig herschreven, en de nieuwe vorm is een getal.**
+      `NameMaskingUtil.MaskName` gooide `Abc****` terug (eerste 3 tekens, rest sterretjes, `*****` bij markup) en
+      geeft nu `tostring(C_NameUtil.GetMaskedNameNumber(name))`; het commentaar erboven zegt letterlijk
+      *"Replaces the name with a number of 4 to 9 digits. The same name always yields the same number and the name
+      can't be recovered from it."* `C_NameUtil.GetMaskedNameNumber` is nieuw in `NameUtilDocumentation.lua`
+      (`SecretArguments = "AllowedWhenUntainted"`). Toetsing: **0** treffers op `NameMaskingUtil`, `C_NameUtil`,
+      `GetMaskedNameNumber`, `streamerMode` en `streamerNameMasking`. ⚠️ **Wel een nieuw open punt, geen
+      geruststelling:** of deze herschrijving ook iets doet met `UnitFullName("player")` heb ik **niet gemeten**.
+      De route die ik gelezen heb loopt via weergave (`BNet_GetAccountNameForDisplay`, chatregels), niet via
+      `UnitFullName`, maar dat is wat ik gezien heb en geen bewijs van het tegendeel. Dat raakt het openstaande
+      `CharKey`-punt; zie onderaan.
+    - 💬 **[RAAKT ONS NIET] — twee nieuwe slash-commando's: `/streaming` en `/streamanon`.** Nieuw in
+      `SlashCommands.lua`: `STREAMING = "STREAMING"` en `STREAMANON = "STREAMANON"`, met handlers die
+      `SetCVar("streamerMode", ...)` en `SetCVar("streamerNameMasking", ...)` omzetten. MH registreert `/mh` (en
+      `/midnighthelper`); geen van beide nieuwe namen botst daarmee, en **0** treffers op de twee cvars.
+    - 🧹 **[RAAKT ONS NIET] — `Blizzard_CommandLineUtil` is wég, `Blizzard_FuzzySearch` is nieuw.** De hele addon
+      is verdwenen (`.lua` én `.toc` uit `ui-code-list.txt` en `ui-toc-list.txt`), inclusief
+      `CommandLineUtil.BinaryInsert` en `CommandLineUtil.ScoreStrings`; ervoor in de plaats komt
+      `Blizzard_FuzzySearch/Blizzard_FuzzySearch.lua` (144 nieuwe regels) in beide lijsten. Toetsing: **0**
+      treffers op `CommandLineUtil` en **0** op `FuzzySearch`.
+    - 🔒 **[AL AFGEDEKT] — `SecureUnitButton_OnClick` krijgt een extra tak voor modifier-kliks.** Nieuw: als
+      `bindingType == Enum.ClickBindingType.None and modifiers ~= 0`, wordt de klik opnieuw gewogen alsof er geen
+      modifiers zijn — `C_ClickBindings.GetEffectiveInteractionButton(button, 0)` — en bij een treffer wordt het
+      alsnog een `Interaction`-binding. Dat verandert wat een modifier-klik op Blizzards eigen unitframes doet.
+      Toetsing, gelezen: de **1** treffer op `SecureUnitButton_OnClick` is een commentaarregel
+      (`Modules/ClickCast.lua:337`); MH implementeert die handler niet zelf. De **6** treffers op `C_ClickBindings`
+      staan alle in `Modules/ClickCast.lua` (`:336`, `:353`, `:420`, `:478`, `:524`, `:526`) en gaan uitsluitend
+      over `GetProfileInfo`/`SetProfileByInfo`, met op `:524-526` een expliciete guard die bij ontbreken een
+      verdict-string zet in plaats van te crashen. **0** treffers op `ClickBindingType`.
+    - 🩸 **[RAAKT ONS NIET] — en dit is de dichtste bij van de build: `AuraContainerMixin` is omgebouwd naar
+      setters met een dirty-vlag.** `Blizzard_BuffFrame/BuffFrame.lua` (217 gewijzigde regels) vervangt het
+      rechtstreeks schrijven van layoutvelden door `SetIsHorizontal`, `SetIconStride`, `SetIconPadding`,
+      `SetIconScale`, `SetAddIconsToRight`, `SetAddIconsToTop` en `InvalidateLayout`; `currentGridLayoutInfo` is
+      verdwenen en `UpdateGridLayout` is herschreven. `EditModeSystemTemplates.lua` is in dezelfde build
+      meeverhuisd (`self.AuraContainer.isHorizontal = x` → `self.AuraContainer:SetIsHorizontal(x)`). ⚠️ Het
+      gevaar is niet een foutmelding maar stilte: wie zo'n veld nog rechtstreeks zet, zet het wél maar krijgt geen
+      herindeling meer. Toetsing, op drie punten GEMETEN: (1) **0** treffers op `isHorizontal`, `iconStride`,
+      `iconPadding`, `iconScale`, `addIconsToRight`, `addIconsToTop`, `UpdateGridLayout`, `currentGridLayoutInfo`
+      én `AuraContainerMixin`; (2) de **31** treffers op `AuraContainer` heb ik GELEZEN en het is overal
+      `CustomAuraContainerTemplate` uit de ándere addon, `Blizzard_AuraContainer` —
+      `Modules/ForeverPartyPanel.lua:222/232/653/667`, `Modules/PartyTargets.lua:483/495`,
+      `Modules/ForeverPartyProbe.lua:95/109`, `Modules/PtrProbe.lua:391/393`, elk achter een `pcall`; (3)
+      `Blizzard_AuraContainer` komt in deze diff **in het geheel niet voor** — `git diff --name-only | grep -i
+      aura` geeft nul bestanden, terwijl dezelfde diff 121 bestanden lang is. 📌 Voetangel voor later: zodra
+      iemand aan die rijen een eigen layoutveld hangt in plaats van een setter, valt dit alsnog op ons.
+    - 🎒 **[RAAKT ONS NIET] — `ItemButtonMixin:IsExtended()` bestaat nu, en dat versmalt een openstaand punt.**
+      Nieuw onderaan `Blizzard_ItemButton/Shared/ItemButtonTemplate.lua`, met het commentaar letterlijk: *"Base
+      implementation to indicate if this item button is unlocked by attaching an authenticator to the account."*
+      Toetsing: **0** treffers op `IsExtended`. ⚠️ Dit **sluit** punt (c) niet maar maakt het wel smaller:
+      `isExtended` is vanaf 12.2.0 een gedeeld basismechanisme met een naam en een bron, niet alleen een veld uit
+      `WoWUIBugs#910`. Nog steeds NIET gemeten: of er op Robs account zo'n slot bestaat — daar is de client voor nodig.
+    - 🖱️ **[RAAKT ONS NIET] — multiselect en Edit Mode krijgen er haken bij.**
+      `MultiSelectFrameMixin:IsDragActive()` is nieuw (`return self:IsShown() and self.isDragging`), plus twee
+      nieuwe events `MULTI_SELECT_TARGET_ADDED` en `MULTI_SELECT_TARGET_REMOVED` in `MultiSelectUIDocumentation.lua`;
+      `EditModeCastBarSystemMixin:AnchorToManagedFrameContainerWhileHidden()` is nieuw. Toetsing: **0** treffers op
+      `MultiSelectFrameMixin`, `IsDragActive`, `MULTI_SELECT_TARGET` en `AnchorToManagedFrameContainer`. De twee
+      openstaande punten hierover (de schermvullende `DragUnderlay` en `ConvertValue`) staan er onveranderd bij.
+    - 📋 **[RAAKT ONS NIET] — menu's kunnen nu voor hun kinderen tekenen.** `Blizzard_Menu/Menu.lua` krijgt
+      `AncestryHandlesGlobalMouseEvent`: een frame met `handlesGlobalMouseEventInDescendants` handelt het
+      globale-muisevent af voor alles eronder. Toetsing: **0** treffers op `HandlesGlobalMouseEvent` en
+      `handlesGlobalMouseEventInDescendants`.
+    - 🗨️ **[AL AFGEDEKT] — `AddMessage` krijgt er drie parameters bij, achteraan.** Battle.net-toasts worden nu
+      herbouwbaar doorgegeven: `self:AddMessage(MessageFormatter(), info.r, info.g, info.b, info.id, nil, nil,
+      event, eventArgs, MessageFormatter)`, en `ChatFrameUtil` erkent `BN_INLINE_TOAST_ALERT`/`_BROADCAST` als
+      herformatteerbaar. Ook weg: de twee aanroepen van `ChatFrameUtil.RefreshMaskedChatFrame` uit
+      `FCFDock_AddChatFrame`/`FCFDock_RemoveChatFrame`. Toetsing: MH heeft **36** `:AddMessage(`-aanroepen en ik
+      heb de vórm ervan gemeten, niet alleen het aantal: álle 36 geven ten hoogste `(msg, r, g, b)` mee (23 keer
+      alleen een tekst, de rest met kleur). De uitbreiding zit uitsluitend áchter die parameters, dus er is hier
+      geen guard nodig — de wijziging is puur additief. **0** treffers op `RefreshMaskedChatFrame`.
+    - 🧾 **[RAAKT ONS NIET] — acht verwijderde globale functies.** Uit de diff gehaald met
+      `grep '^-function '`: `TabardFrame_OnLoad`, `TabardFrame_OnEvent`, `TabardFrame_UpdateButtons`,
+      `TabardFrame_UpdateTextures`, `TabardCustomization_Left/Right` (het tabard-venster is een mixin geworden),
+      `MoneyInputFrameMixin:OnUpdate` en `:ProcessDpad` (de twee `StaticPopupDialogs`-`OnUpdate`-haken bij
+      `GUILDBANK_WITHDRAW`/`DEPOSIT` zijn mee weg), `PanelTopTabButtonMixin:OnLoad`,
+      `HousingFramesUtil.CopyTargetDecor`/`PasteCopiedDecor`, `HousingEventHandlerMixin:OnDecorPasteResponse` en
+      `Class_Dragonriding_RPE_Watcher:OnCollectionsJournalTabSet`; `BenchmarkUtil.RunBenchmark` kreeg een andere
+      signatuur. Toetsing: **0** treffers op elk van `TabardFrame`, `TabardCustomization`, `MoneyInputFrameMixin`,
+      `PanelTopTabButtonMixin`, `HousingFramesUtil`, `BenchmarkUtil`, `OnDecorPasteResponse` en `Dragonriding_RPE`.
+    - 🏠 **[RAAKT ONS NIET] — de housing-API verschuift flink.**
+      `C_HousingDecorModeShared.GetCopyTargetDecorDyeItems` heet nu `GetCopiedDecorDyeItems`;
+      `HOUSING_DECOR_PASTE_RESPONSE` is gesplitst in `HOUSING_DECOR_PASTE_FAILURE` en `HOUSING_DECOR_PASTE_SUCCESS`;
+      de payload van `HOUSING_DECOR_PLACE_SUCCESS` is vervangen door één structuur `HousingDecorPlacementInfo`;
+      `HOUSING_NUM_DECOR_PLACED_CHANGED` gaat van `SynchronousEvent` naar `UniqueEvent`; er komen drie
+      multiselect-events bij (`..._MULTISELECT_ADDED/_RELEASED/_REMOVED`) plus
+      `HOUSING_NEW_MULTISELECTED_DECOR_PLACE_COMPLETE`; en `C_HousingCatalogSearcher` krijgt
+      `SetBuyFromUIOnly`/`IsBuyFromUIOnlyActive`/`ToggleBuyFromUIOnly` naast een nieuw
+      `C_HousingCatalogUI.GetBuyFromUIInfoForDecor` en event `HOUSING_BUY_FROM_UI_RESPONSE`, terwijl het veld
+      `buyFromUIInfo` uít de catalogus-structuur verdwijnt. Toetsing: **0** treffers op `C_HousingDecorModeShared`
+      en **0** op `HOUSING_DECOR_PASTE`. MH raakt housing nergens aan.
+    - 🖼️ **[RAAKT ONS NIET] — `SetSVG` wordt juist STRENGER, tegen de stroom in.**
+      `SimpleTextureBaseAPI.SetSVG` gaat van `SecretArguments = "AllowedWhenTainted"` naar
+      `"AllowedWhenUntainted"` — dat is een beperking, geen versoepeling, en de enige die ik in deze build zie.
+      Daarnaast krijgen `SimpleAnimVertexColorAPI.GetStartColor`/`GetEndColor` een
+      `SecretReturnsForAspect = { Enum.SecretAspect.VertexColor, Enum.SecretAspect.Alpha }` en
+      `SetStartColor`/`SetEndColor` een `SecretArgumentsAddAspect` met dezelfde twee aspecten. Toetsing: **0**
+      treffers op `SetSVG`, `SetStartColor`, `SetEndColor` en `SecretAspect`, bij `issecretvalue` **662** in
+      dezelfde run.
+    - 🔋 **[RAAKT ONS NIET] — vier enums groeien, drie ervan met gereserveerde plekken.** `Enum.PowerType` gaat van
+      30 naar 32 waarden met `ReservedFuturePatch_1` (30) en `ReservedFuturePatch_2` (31) — namen zonder gedrag.
+      `Enum.AccountTransType` 67 → 69 (`RewardsVc`, `RewardsVcTask`). In `VasTransactionPurchaseResult` komt
+      `ProxyRestrictedFactionBalance` (57) ertussen, waardoor **`EndProxyErrors` van 57 naar 58 schuift** — een
+      waarde die verandert, niet alleen een naam die bijkomt; `EnvironmentCleanup.lua` nilt er een nieuwe
+      `BLIZZARD_STORE_VAS_ERROR_FACTION_BALANCE` bij. Toetsing: **0** treffers op `ReservedFuturePatch`,
+      `AccountTransType` en `VasTransactionPurchaseResult`.
+    - 🔤 **[RAAKT ONS NIET] — drie kleinere gedragswijzigingen.** `TextSizeManagerBase:Init` is `DirtiableMixin`
+      geworden en luistert nu naar `UI_SCALE_CHANGED` en `DISPLAY_SIZE_CHANGED` (met een `initialUpdateComplete`-vlag
+      tegen event-spam bij het slepen van het venster); `NewCosmeticAlertFrameMixin:SetUp` geeft voortaan `false`
+      terug bij een ongeldig item in plaats van een toast te tonen; `C_GameRules.IsHonorSystemEnabled()` is nieuw.
+      Toetsing: **0** treffers op `TextSizeManager`, `UI_SCALE_CHANGED`, `DISPLAY_SIZE_CHANGED`,
+      `NewCosmeticAlertFrameSystem` en `C_GameRules`.
+  - 📚 **[RAAKT ONS NIET] — de wiki bewoog wél, maar het is opmaak, geen API.** *Patch 12.2.0/API changes* staat op
+    revisie **7009842** (**2026-12-15T18:38:29Z**, Ketho, 25559 → 27585 b, samenvatting `/* Consolidated changes */`),
+    was **7007683** op [2026-12-15]. Ik heb de **volledige** diff gelezen (MediaWiki `action=compare`, tot het einde
+    van de pagina): er komt **geen enkele API-naam bij**. Wat er gebeurt, is dat elke 🆕-markering is vervangen door
+    `<span style="text-decoration:underline dotted">` met een nieuwe legenda *"(Underlined APIs denote changes
+    specific to the latest PTR build)"*, en dat achter elke cvar-tooltip een leeg `|list=` is gezet — dat samen
+    verklaart de +2026 bytes. ⚠️ De pagina documenteert nog steeds **build 71330**; de build van vannacht (71509)
+    staat er dus nog niet in, en alles hierboven komt daarom uit de UI-source zelf, niet uit de wiki.
+    *Patch 12.1.7/API changes* is onveranderd op revisie **7007685** (**2026-12-14T10:08:23Z**), op [2026-12-15] al
+    getoetst; *Patch 12.1.0* (**2026-12-08T05:16:24Z**) en *Patch 12.1.5* (**2026-12-08T22:26:17Z**) staan stil.
+    📌 Route: de MediaWiki-API via Exa mét cache-buster — rechtstreeks `curl` naar `warcraft.wiki.gg` wordt in deze
+    cloud-sessie nog steeds geweigerd (`connect_rejected`, HTTP 403 van de proxy), net als naar
+    `us.forums.blizzard.com`.
+  - 💬 **[RAAKT ONS NIET] — één forumdraad kreeg reacties, en geen ervan is van Blizzard.** `2450714` *"Add-on
+    Development Question: Cinematic Camera Controls and ToS Compliance"* ging van 1 naar **3** posts. Beide nieuw en
+    gelezen: post 2 (**15 dec 15:16:36 UTC**, Elvenbane, een speler) is *"If Blizz has an issue with what the API
+    does they stop it doing the thing. Follow your heart."*, post 3 (**15 dec 18:11:16 UTC**) is de vraagsteller zelf
+    die doorvraagt. **Nul** Blizzard-reactie, dus er is nog steeds geen policy-uitspraak over de camera-API, en de
+    toetsing van [2026-12-15] (0 treffers op de camerafuncties) blijft staan. De overige draden met activiteit
+    binnen zeven dagen — `2399233`, `2449238`, `2447369`, `2448997`, `2446966`, `2436176`, `2442479`, `2441075` —
+    staan allemaal al in dit logboek en zijn daar getoetst. Eén draad kwam er nieuw bij in mijn blikveld maar valt
+    buiten mijn as: `199732` *"Speech to text for chat?"* (opgehoogd **15 dec 16:11**), een draad uit 2019 zonder
+    API-inhoud.
+  - 🐞 **[RAAKT ONS NIET] — `WoWUIBugs`: niets nieuwer dan `#914`.** De issuelijst op `created-desc` geeft als
+    nieuwste `#914` (**15 dec**), dat op [2026-12-15] uitgebreid is getoetst; daaronder `#913` (12 dec), `#912`,
+    `#911` en `#910` (11 dec) en `#909` (4 dec), alle vijf al eerstehands behandeld. Er is dus niets nieuws om te
+    greppen. 📌 Routenotitie: `gh api repos/Stanzilla/WoWUIBugs/issues` wordt in deze sessie **geweigerd** (HTTP
+    403, *"GitHub access to this repository is not enabled for this session"*; `add_repo` bevestigt dat alleen
+    anonieme git-reads worden bediend, en issues zitten niet in de git-data). De lijst is daarom via Exa gelezen,
+    mét cache-buster.
+  - 📰 **[RAAKT ONS NIET] — NIEUWE retail-hotfixsectie van 15 december, en nul addon-/API-regels erin.** GEMETEN mét
+    cache-buster op `worldofwarcraft.blizzard.com/en-us/news/24315749?nocache=20261216`: de titel is nu *"Hotfixes:
+    December 15, 2026"*, waar gisteren nog 11 december bovenaan stond. Volledig gelezen. Secties: **Items**
+    (*"Shadowbound Storybook can no longer be ridden while indoors"*), **Omnium Folio** (damage- en healing-runes
+    +200%, Rune of Empowerment naar 50%), **Reputation** (Nightfallen-reputatie hersteld naar Exalted),
+    **Talebound** (vier extra potions bij een extra leven, plus Darkhaven, Greenthistle Wood en Grove of the Night
+    Court) en **Feast of Winter Veil**. Geen enkele regel over de UI, de API, macro's, secure frames of taint.
+    ⚠️ Let op de valse vriend: twee regels zeggen letterlijk *"Added UI highlights to Fairy Courtier's Awaken
+    spell"* en *"Added additional visual effects and UI highlights to Puck's Discordant Fire cast"* — dat zijn
+    telegrafen ín het gevecht, geen addon-API. 📌 Doorverwijzing zonder het werk over te doen: de Omnium Folio- en
+    Nightfallen-regels horen bij `docs/CONTENT_WATCH.md`; ik raak dat bestand niet aan.
+  - 🧰 **SimC-addon: geen nieuwe release sinds `12.1.7-01`.** Opnieuw eerstehands zonder Exa: `git ls-remote --tags`
+    op `simulationcraft/simc-addon` geeft als nieuwste versietag **`12.1.7-01`** (commit **`52b37fe`**) en
+    `git ls-remote --heads` geeft `master` = **dezelfde** commit `52b37fe` — er ligt niets ná de laatste release.
+    Niets om te toetsen aan `ItemString` en `ns.BuildSimcProfile` in `Modules/SimcExport.lua`. 📌 Deze bron kan per
+    definitie geen verouderde cache teruggeven, dus de cache-busterval bestaat hier niet.
+  - 🗡️ **Forever: geen nieuwe client-build, wél een nieuwe hotfixsectie van 15 december — en nul addon-/API-regels
+    erin.** `Gethe/wow-ui-source` geeft `forever` = **`28a0b341`** *"1.60.1 (71427)"* (14 dec 18:46:20 UTC) en
+    `forever_ptr` = **`2883784e`**, allebei onveranderd ten opzichte van [2026-12-15]. Er is dus **geen** nieuwe
+    Forever-build, en daarmee is de DB2-vergelijking uit `docs/WATCHER_FOREVER.md` vandaag niet aan de orde. De
+    hotfixdraad `t/2403040` (Kaivax) heeft nu *"December 15, 2026"* bovenaan, waar gisteren 14 december stond;
+    volledig gelezen. Inhoud: **Classes** (Paladin, Priest en Shaman healing — Holy Shock +100% basis, Soul Warding
+    naar 60%, Riptide-cooldown naar 8 s — plus een Warrior-pass voor PvP), **Dungeons and Raids** (Shaper's Terrace,
+    The Barrow Deeps, Hyjal Summit), **Enemies** (Silverpine Forest), **Items** (4-piece-bonussen van Rock Sentinel
+    Slicer, Matron's Call en Spirit of Eskhandar gerepareerd) en **Quests** (*"The Wild King Must Die"* krijgt een
+    beloning via Rix Xizzix). Geen enkele regel over de UI, de API, macro's, secure frames of taint →
+    **[RAAKT ONS NIET]** op mijn as. 📌 De class- en raidregels horen bij `docs/CONTENT_WATCH.md`.
+    ⚠️ Niet gemeten en al langer open: wannéér zo'n sectie geredigeerd is — de revisie-API van het forum geeft 403,
+    dus "nieuw sinds gisteren" blijft AFGELEID uit mijn eigen logboek.
+    - ⚔️ **Wapenadvies: één treffer, en het register hoeft er niet voor te veranderen.** Ik heb de 53 trefwoorden
+      onderaan `docs/forever/WAPENADVIES_FEITEN.md` tegen de volledige 15-decembersectie gelegd. Drie woorden komen
+      erin voor — *weapon*, *Rage* en *Shield* — en één daarvan landt echt op een registerrij:
+      **Arms: *"Mortal Strike now deals 150% Weapon damage (Was 100%)"***, tegenover rij `FWADV_WAR_2`
+      (*"Mortal Strike, Overpower, Slam voegen één wapenslag toe → langzaam wapen"*, status BRON, spells
+      12294/7384/1464). De **richting** van het advies verandert niet — Mortal Strike schaalt nog steeds met
+      wapenschade, en een grotere vermenigvuldiger maakt een traag wapen met hoge schade juist béter, dus de zin
+      klopt nog en wordt sterker — maar het getal eronder is bewogen en dat is een Blizzard-woord op een
+      registerrij. Die ene regel gaat naar de sparring-chat; ik verander zelf niets.
+      De twee andere trefwoordtreffers zijn vals alarm, GELEZEN in plaats van geteld: *"Spearing Strike now
+      generates 15 Rage (was a cost of 15 Rage)"* gaat over één ability, niet over rij `FWADV_WAR_5` (Rage per
+      wapensnelheid, nog steeds 🟠 BETWIST), en de *Shield* in *"an active Physical damage Absorb (e.g. Ice
+      Barrier, Mana Shield, Power Word: Shield, and Templar's Bulwark)"* is een absorb-spell, niet het uitgeruste
+      schild van rij `FWADV_WAR_4`. Verder geen treffer: Iron Will (5 → 3 punten) gaat over Fear/Stun-duur,
+      Paladins Holy Shock/Oath of Light/Illumination noemen geen Seal en geen wapenterm, Shamans
+      Riptide/Purification/Tidal Focus/Mana Tide noemen geen Rockbiter, Flametongue, Frostbrand of Windfury, en de
+      drie itemnamen uit de Items-regel geven **0** treffers in `WAPENADVIES_FEITEN.md` (het register heeft geen
+      rij over setbonussen).
+  - ⏳ **Nog open uit eerdere runs.** **Vandaag VERSMALD:** punt (c), het "extended" (authenticator-)bagslot —
+    `ItemButtonMixin:IsExtended()` is in 71509 een gedeeld basismechanisme met een eigen commentaar geworden, dus
+    het veld uit `WoWUIBugs#910` is nu gedocumenteerd; wat ontbreekt is alleen nog de meting op Robs eigen account.
+    **Nieuw open vandaag:** of de herschreven naam-maskering van 12.2.0 iets doet met `UnitFullName("player")` —
+    NIET gemeten, en het raakt de vier `CharKey`-plekken. **Ongewijzigd open, en vandaag NIET opnieuw gemeten**
+    (ze staan onveranderd in mijn regels van [2026-12-04] t/m [2026-12-15]): (a) de in-game-test of balk 2+ van
+    `/mh macros keys` vuurt; (b) de 39 verouderde `dur`-waarden in `Modules/ForeverReadyBoardData.lua`
+    (inhoudelijk, voor `docs/CONTENT_WATCH.md`); de vijf DB2-tabellen `SpellLevels`, `SpellEquippedItems`,
+    `ChrClasses`, `ItemDamageOneHand` en de talentbomen 1112/1114/1116 die bij build 71427 niet vergeleken zijn
+    (wachten op de vólgende `wowf`-build); de schermvullende `DragUnderlay` van `Blizzard_MultiSelect` tegenover
+    MH's versleepbare balken; het `ConvertValue`-mechanisme in Edit Mode tegenover MH's layout-snapshots; de
+    reikwijdte van "TOC metadata capped at 16 KiB" en de 300-addon-grens; de `issecretvalue`-guard op de vier
+    `CharKey`-plekken met `UnitFullName("player")`; de `:SetTexCoord(`/`:SetRotation(`-tellingen; en de
+    in-game-test van `/mh block check`.
+    ⚠️ **Eén meting is vandaag niet gelukt en ik laat hem niet weg:** de `wowf`-tak van `wago.tools` heb ik níét
+    gelezen. `api/builds` negeert een `product=`-filter en zet `wowxptr` vooraan, en `api/builds/wowf` geeft
+    `CRAWL_NOT_FOUND`; de Forever-build staat daarom alleen vast via `Gethe/wow-ui-source` (`forever` =
+    `28a0b341`, onveranderd). Voor de vraag van vandaag — is er een nieuwe Forever-build? — is dat voldoende, maar
+    het is één bron in plaats van twee.
+  - 🔧 **Repo-staat: alleen `docs/API_WATCH.md` aangeraakt.** `docs/NEXT_SESSION.md` heb ik bewust **niet**
+    bijgewerkt: mijn opdracht verbiedt elk ander bestand dan dit. ⚠️ Drie dingen horen elders en moeten door een
+    mens: de wapenadvies-regel over Mortal Strike hierboven (naar de sparring-chat), de voetangel bij `#914` uit
+    [2026-12-15], en de `#911`-regel uit [2026-12-13], die nog steeds open staat.
