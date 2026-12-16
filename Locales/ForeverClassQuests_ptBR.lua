@@ -600,6 +600,7 @@ for k, v in pairs({
 	FOV_TIP_CHIP_LATER = "Um nível que ainda está à sua frente (cinza).",
 	FOV_TIP_NODE_NOW = "Você está aqui. A linha abaixo é a primeira coisa em Faça isto agora.",
 	FOV_TIP_NODE_FMT = "Novo no treinador: %s",
+	FOV_TIP_NODE_CLICK = "Clique no nome para a página do treinador com todos.",
 	FOV_CQP_INTRO = "Todas as missões que a sua classe recebe, em ordem de nível. Elas dão feitiços ou itens que você não pode comprar no treinador. A primeira só leva você ao seu treinador.",
 	FOV_CQP_NONE = "Nenhuma missão de classe encontrada para a sua classe e facção.",
 	FOV_CQP_COUNT_FMT = "%d de %d feitas",

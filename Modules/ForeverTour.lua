@@ -92,9 +92,28 @@ local STEPS = {
 	{ open = Page("chars"), frameFn = Tab("chars"), anchor = TabSide, title = L("FOV_TAB_CHARS"), bodyKey = "FTOUR_CHARS_B" },
 	{ open = Page("quiet"), frameFn = function() return W() and W().gear end, anchor = "BELOW",
 		titleKey = "FTOUR_QUIET_T", bodyKey = "FTOUR_QUIET_B" },
-	-- The group panel only stands on screen in a group (or alone with its "also when alone" switch): otherwise skipped.
-	{ frameFn = function() return rawget(_G, "MidnightHelperForeverParty") end, anchor = "RIGHT",
-		titleKey = "FTOUR_PARTY_T", bodyKey = "FTOUR_PARTY_B" },
+	-- The group panel. 16 Dec 2026 (Rob: "Zet hij hem dan automatisch open, of kunnen we dan een voorbeeld ervoor
+	-- maken?"): when it is not on screen, the tour opens it for this step in its solo form (ForeverPartyPanelPreview, out
+	-- of a fight only) and `leave` puts it back. In a fight it cannot open: then the step is skipped, as before.
+	{ open = function()
+		if ns.ForeverPartyPanelPreview then
+			local p = rawget(_G, "MidnightHelperForeverParty")
+			if not (p and p:IsShown()) or ns.IsForeverPartyPanelPreview() then
+				ns.ForeverPartyPanelPreview(true)
+			end
+		end
+	end, leave = function()
+		if ns.ForeverPartyPanelPreview then
+			ns.ForeverPartyPanelPreview(false)
+		end
+	end, frameFn = function() return rawget(_G, "MidnightHelperForeverParty") end, anchor = "RIGHT",
+		titleKey = "FTOUR_PARTY_T", body = function()
+			local b = ns:L("FTOUR_PARTY_B")
+			if ns.IsForeverPartyPanelPreview and ns.IsForeverPartyPanelPreview() then
+				b = b .. "|n|n" .. ns:L("FTOUR_PARTY_PREVIEW")
+			end
+			return b
+		end },
 	{ open = Page("now"), frameFn = function() return W() and W().tourBtn end, anchor = "BELOW",
 		titleKey = "FTOUR_AGAIN_T", bodyKey = "FTOUR_AGAIN_B" },
 }

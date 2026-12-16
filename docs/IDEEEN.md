@@ -36,6 +36,10 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   naast het tandwiel; eenmalige vraag per account (`MidnightHelperDB.foreverTourAsked`), via ns.WhenCalm; schakelaar
   "Offer the tour once" in Stille helpers.
 - Voor wie: N. Spel: F (motor ook M). Werk: middel (AFGELEID).
+- 16 dec, Robs test (rondleiding *"op zich goed"*): *"Bij 30 [Bash] en 8 meer kan ik er niet op klikken om te kijken wat
+  er werkelijk meer is."* en *"Zet hij hem dan automatisch open, of kunnen we dan een voorbeeld ervoor maken?"* GEBOUWD:
+  Your path toont de hele lijst bij hover op naam/"+ N more" + klik naar de trainer; de paneel-stap zet het paneel
+  tijdelijk open (solo, alleen buiten een gevecht) en daarna weer terug.
 
 ### Forever: afstandsband naar je target + schild-balk (ideeën uit MageKit, voor alle classes) — ✅ JA (Rob via Sparring 16-12) · GEBOUWD 16 dec, wacht op test (TESTLIJST "16 dec (afstandsband + schild-balk)")
 - Bron: Rob via Sparring 16-12, letterlijk: *"ja doe maar"*. Idee uit MageKit v1.6.6 (aydinfurkan, All Rights

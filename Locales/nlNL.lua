@@ -5143,6 +5143,7 @@ ns._mhLocales.nlNL = {
 	FOV_TIP_CHIP_LATER = "Een level dat nog komt (grijs).",
 	FOV_TIP_NODE_NOW = "Hier ben je. De regel eronder is het eerste uit Doe dit nu.",
 	FOV_TIP_NODE_FMT = "Nieuw bij de trainer: %s",
+	FOV_TIP_NODE_CLICK = "Klik op de naam voor de trainerpagina met ze allemaal.",
 	-- 17 nov 2026: de pagina Class quests in het overzicht (stap 2 van de huisstijl).
 	FOV_CQP_INTRO = "Elke quest die je class krijgt, op volgorde van level. Ze geven spells of spullen die je niet bij een trainer koopt. De eerste brengt je alleen naar je trainer.",
 	FOV_CQP_NONE = "Geen class-quests gevonden voor je class en kant.",
@@ -7127,6 +7128,7 @@ ns._mhLocales.nlNL = {
 	FTOUR_QUIET_B = "Alles wat Midnight Helper uit zichzelf aan het spel toevoegt, elk met één zin en een schakelaar. Stoort iets je? Zet het hier uit. Klik nog een keer op het tandwiel om terug te gaan.",
 	FTOUR_PARTY_T = "Het groepspaneel",
 	FTOUR_PARTY_B = "Je groep in een klein paneel. Linksklik op een rij om die speler te targeten, rechtsklik om je dispel op hem te casten. Het spel tekent een rode rand als een speler iets heeft dat jij kunt weghalen.",
+	FTOUR_PARTY_PREVIEW = "Hij staat nog niet aan, dus de rondleiding laat hem bij deze stap zien, met alleen je eigen rij. Na de rondleiding is hij weer weg. Aanzetten doe je in de lijst onder het tandwiel: \"Group panel\".",
 	FTOUR_AGAIN_T = "Dat was de rondleiding",
 	FTOUR_AGAIN_B = "Nog een keer zien? Klik hier op \"? Tour\", of typ /mh tour.",
 	FTOUR_ASK = "Midnight Helper: wil je een korte rondleiding door dit venster? Hij laat stap voor stap zien wat waar staat.",

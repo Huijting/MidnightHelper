@@ -2811,6 +2811,19 @@ local function Build()
 		n.sub:SetPoint("TOPLEFT", n.name, "BOTTOMLEFT", 0, -1)
 		n.sub:SetWidth(colW - 44)
 		n.sub:SetWordWrap(false)
+		-- 16 Dec 2026 (Rob, via Sparring 16-12, letterlijk: "Bij 30 [Bash] en 8 meer kan ik er niet op klikken om te kijken
+		-- wat er werkelijk meer is."): the whole list was only on the level circle's tooltip. Now the name and the "+ N more"
+		-- line carry it too (one spell per line), and a click opens the trainer page. On "Now": the full, uncut line.
+		n.textHover = CreateFrame("Frame", nil, f.path)
+		n.textHover:SetPoint("TOPLEFT", n.name, "TOPLEFT", 0, 0)
+		n.textHover:SetPoint("BOTTOMRIGHT", n.sub, "BOTTOMRIGHT", 0, 0)
+		Tip(n.textHover)
+		n.textHover:SetScript("OnMouseUp", function(self)
+			if self.page then
+				backTo = { page = "now" }
+				ns.ShowForeverOverviewPage(self.page)
+			end
+		end)
 		f.path.nodes[i] = n
 	end
 	-- Legend: the colours the nodes really use (Rob's screenshot: three chips, but the nodes used one colour).
@@ -6142,7 +6155,7 @@ function ns.ForeverOverviewFill(refresh)
 	end
 	for i, n in ipairs(f.path.nodes) do
 		local d = nodes[i]
-		local parts = { n.ring, n.dot, n.num, n.icon, n.name, n.sub, n.hover }
+		local parts = { n.ring, n.dot, n.num, n.icon, n.name, n.sub, n.hover, n.textHover }
 		if d then
 			for _, t in ipairs(parts) do
 				t:Show()
@@ -6160,6 +6173,10 @@ function ns.ForeverOverviewFill(refresh)
 				n.sub:SetText(main and main.title or ns:L("FOV_ALL_DONE"))
 				n.hover.tipTitle = ns:L("FOV_LEVEL_FMT"):format(d.l)
 				n.hover.tipBody = ns:L("FOV_TIP_NODE_NOW")
+				-- The cut-off line ("You have 1 unused Leg…") in full, in the tooltip.
+				n.textHover.tipTitle = ns:L("FOV_PATH_NOW")
+				n.textHover.tipBody = (main and main.title or ns:L("FOV_ALL_DONE")) .. "|n|n" .. ns:L("FOV_TIP_NODE_NOW")
+				n.textHover.page = nil
 			else
 				n.ring:SetColorTexture(A.later[1], A.later[2], A.later[3], 1)
 				n.num:SetTextColor(A.text[1], A.text[2], A.text[3])
@@ -6173,7 +6190,12 @@ function ns.ForeverOverviewFill(refresh)
 					names[#names + 1] = e.rank and (e.name .. " (" .. e.rank .. ")") or e.name
 				end
 				n.hover.tipTitle = ns:L("FOV_LEVEL_FMT"):format(d.l)
-				n.hover.tipBody = ns:L("FOV_TIP_NODE_FMT"):format(table.concat(names, ", "))
+				-- One spell per line (16 Dec 2026): a list of 9 in one sentence was hard to read.
+				local list = "|n" .. table.concat(names, "|n")
+				n.hover.tipBody = ns:L("FOV_TIP_NODE_FMT"):format(list) .. "|n|n" .. ns:L("FOV_TIP_NODE_CLICK")
+				n.textHover.tipTitle = n.hover.tipTitle
+				n.textHover.tipBody = n.hover.tipBody
+				n.textHover.page = "trainer"
 			end
 		else
 			for _, t in ipairs(parts) do

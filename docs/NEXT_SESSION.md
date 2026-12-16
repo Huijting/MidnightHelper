@@ -74,6 +74,18 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      plakt alleen "m" op het yard-getal (GEMETEN 71427). Melee/te dichtbij/te ver blijven de client-woorden.
      TESTLIJST "16 dec (afstandsband + schild-balk)", punt Meters.
 
+🧭 **RONDLEIDING: ROBS TEST (Bouwchat 16-12)** — Rob: rondleiding *"op zich goed"*. Twee punten (via Sparring 16-12):
+   - YOUR PATH, Rob letterlijk: *"Bij 30 [Bash] en 8 meer kan ik er niet op klikken om te kijken wat er werkelijk meer
+     is."* GEMETEN: de hele lijst stond alleen in de tooltip van het level-rondje (ForeverOverview.lua FillNow). Nu:
+     `n.textHover` over naam + "+ N more" met dezelfde tooltip (één spell per regel) + klik = trainer-pagina (met Back).
+     Op "Now": de afgekapte regel (main.title) heel in de tooltip. Nieuwe key FOV_TIP_NODE_CLICK (en/nl/de/fr/es/pt/ru).
+   - GROEPSPANEEL-STAP, Rob letterlijk: *"Zet hij hem dan automatisch open, of kunnen we dan een voorbeeld ervoor
+     maken?"* (Sparrings besluit: tijdelijk open in solo-vorm). ForeverPartyPanel.lua: `preview` (niet opgeslagen) in
+     Wanted(); `ns.ForeverPartyPanelPreview(on)` weigert in een gevecht (secure knoppen). Tour.lua: stappen kunnen nu
+     `leave` hebben (bij Next/Back/Skip/Escape/einde en na /mh tour check). ForeverTour.lua: de paneel-stap opent de
+     preview alleen als het paneel niet al echt staat; FTOUR_PARTY_PREVIEW legt het uit (en/nl/de/fr/es/pt/ru). Geen
+     nepspelers of nep-debuffs. TESTLIJST "16 dec (Your path … groepspaneel …)". NIET GEMETEN in het spel.
+
 📦 **AFSTANDSBAND OPTIE A: VAKKEN (Bouwchat 16-12)** — Rob via Sparring 16-12, letterlijk: *"a"* (B vervalt).
    - ForeverRange.lua Judge: elk antwoord maakt het vak smaller. "Ja" op een grens = dichterbij (hi), "nee" = verder
      (lo). Grenzen: CheckInteractDistance ~10 en ~28 yd (GEMETEN: antwoorden ook in een gevecht) + de max-range van elke

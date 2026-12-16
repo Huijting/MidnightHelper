@@ -35,6 +35,20 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 16 dec (Your path: "+ N more" en groepspaneel in de rondleiding) — FOREVER (`/reload` is genoeg)
+
+Rob via Sparring 16-12: *"Bij 30 [Bash] en 8 meer kan ik er niet op klikken om te kijken wat er werkelijk meer is."* en
+over het groepspaneel in de rondleiding: *"Zet hij hem dan automatisch open, of kunnen we dan een voorbeeld ervoor maken?"*
+- [ ] MH-venster → Now → onderin "Your path". Ga met je muis op de naam of op "+ 8 more" staan: een tooltip met ALLE
+      spells van dat level, één per regel.
+- [ ] Klik op die naam of op "+ 8 more": de trainer-pagina gaat open. Links staat "Back" om terug te gaan.
+- [ ] Bij "Now" (het eerste rondje): muis op de afgekapte regel ("You have 1 unused Leg…") laat de hele zin zien.
+- [ ] Rondleiding met het groepspaneel UIT (Quiet helpers): typ `/mh tour`, klik Next tot "The group panel". Het
+      paneel verschijnt met alleen jouw rij, en de ballon zegt dat het alleen voor deze stap is. Klik Next (of Skip,
+      of Escape): het paneel is weer weg.
+- [ ] Rondleiding met het paneel AAN: de stap laat gewoon jouw paneel zien, en daarna blijft het staan.
+- [ ] In een gevecht een rondleiding doen: de paneel-stap wordt overgeslagen (secure knoppen kunnen dan niet open).
+
 ## 16 dec (afstandsband B: meting met items) — FOREVER (`/reload` is genoeg)
 
 Rob via Sparring 16-12: *"ik wil b proberen"*. Alleen een METING: de band zelf verandert niet. Je hoeft de items niet

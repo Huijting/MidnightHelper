@@ -6263,6 +6263,7 @@ ns._mhLocales.enUS = {
 	FOV_TIP_CHIP_LATER = "A level still ahead of you (grey).",
 	FOV_TIP_NODE_NOW = "You are here. The line below is the first thing in Do this now.",
 	FOV_TIP_NODE_FMT = "New at the trainer: %s",
+	FOV_TIP_NODE_CLICK = "Click the name for the trainer page with all of them.",
 	-- 17 Nov 2026: the Class quests page of the overview (step 2 of the house style).
 	FOV_CQP_INTRO = "Every quest your class gets, in level order. They give spells or items you cannot buy at a trainer. The first one only takes you to your trainer.",
 	FOV_CQP_NONE = "No class quests found for your class and side.",
@@ -7460,6 +7461,7 @@ ns._mhLocales.enUS = {
 	FTOUR_QUIET_B = "Everything Midnight Helper adds to the game by itself, each with one sentence and a switch. Something bothers you? Switch it off here. Click the gear again to go back.",
 	FTOUR_PARTY_T = "The group panel",
 	FTOUR_PARTY_B = "Your group in a small panel. Left-click a row to target that player, right-click to cast your dispel on them. The game draws a red edge when a player has something you can remove.",
+	FTOUR_PARTY_PREVIEW = "It is not on yet, so the tour shows it for this step, with only your own row. After the tour it is gone again. Turn it on in the gear's list: \"Group panel\".",
 	FTOUR_AGAIN_T = "That was the tour",
 	FTOUR_AGAIN_B = "Want to see it again? Click \"? Tour\" here, or type /mh tour.",
 	FTOUR_ASK = "Midnight Helper: would you like a short tour of this window? It shows you, step by step, what is where.",

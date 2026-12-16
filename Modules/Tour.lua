@@ -56,6 +56,14 @@ local overlay
 local active = {} -- the steps of this run (a step without a target is dropped when reached)
 local idx = 0
 local hooked = {} -- host frames whose OnHide already ends a tour
+local shownStep -- the step on screen now (its `leave` runs when the tour moves on or ends)
+
+--- A step may have `leave` (16 Dec 2026): undo what its `open` did (the Forever tour opens the group panel for a step).
+local function Leave(step)
+	if step and step.leave then
+		pcall(step.leave)
+	end
+end
 
 function ns.RegisterUITour(id, def)
 	if type(id) == "string" and type(def) == "table" and type(def.steps) == "table" then
@@ -236,6 +244,10 @@ end
 local function ApplyStep(dir)
 	local o = overlay
 	local f, f2
+	if shownStep then
+		Leave(shownStep)
+		shownStep = nil
+	end
 	while true do
 		local step = active[idx]
 		if not step then
@@ -244,8 +256,10 @@ local function ApplyStep(dir)
 		end
 		f, f2 = Resolve(step)
 		if f then
+			shownStep = step
 			break
 		end
+		Leave(step)
 		table.remove(active, idx)
 		if (dir or 1) < 0 then
 			idx = idx - 1
@@ -319,6 +333,10 @@ end
 function ns.EndUITour(finished)
 	local was = current
 	current = nil
+	if shownStep then
+		Leave(shownStep)
+		shownStep = nil
+	end
 	if overlay then
 		overlay:Hide()
 	end
@@ -398,6 +416,7 @@ function ns.UITourCheck(id)
 			print(("  %2d %s: left out (not for you: %s)"):format(i, title, tostring(s.availWhy or "avail = false")))
 		else
 			local f, f2, why = Resolve(s)
+			Leave(s)
 			if f then
 				found = found + 1
 				print(("  %2d %s: found%s"):format(i, title, f2 and " (box over two frames)" or ""))

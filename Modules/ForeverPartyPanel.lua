@@ -513,7 +513,16 @@ local function Build()
 	return f
 end
 
+-- 16 Dec 2026 (Rob via Sparring 16-12, letterlijk: "wat gebeurt er als ik hem niet had opengezet? Zien mensen hem dan
+-- ook? Zet hij hem dan automatisch open, of kunnen we dan een voorbeeld ervoor maken?"): the tour shows the panel for
+-- its one step, in its solo form (only your own row: party1-4 do not exist alone), and puts it back after. Nothing is
+-- saved; only out of a fight (secure buttons). No made-up players or debuffs: the client makes that state.
+local preview = false
+
 local function Wanted()
+	if preview and not (IsInRaid and IsInRaid()) then
+		return true, "tour preview (ForeverTour.lua): shown for one step of the tour, nothing saved"
+	end
 	if not Enabled() then
 		return false, "switched off (/mh partytargets, or the setting)"
 	end
@@ -563,6 +572,23 @@ local function Update()
 	end
 end
 ns.ForeverPartyPanelUpdate = Update
+
+--- The tour's preview (see `preview` above). @return true when the panel stands on screen now; false + why when not.
+function ns.ForeverPartyPanelPreview(on)
+	if on and InCombat() then
+		return false, "in a fight: the panel's buttons are secure, so it cannot be opened now"
+	end
+	if preview == (on and true or false) then
+		return panel ~= nil and panel:IsShown()
+	end
+	preview = on and true or false
+	Update()
+	return panel ~= nil and panel:IsShown()
+end
+
+function ns.IsForeverPartyPanelPreview()
+	return preview
+end
 
 --------------------------------------------------------------------------------
 -- Commands and switch (/mh partytargets is the same command as in Midnight)

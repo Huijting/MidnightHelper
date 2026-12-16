@@ -611,6 +611,7 @@ for k, v in pairs({
 	FOV_TIP_CHIP_LATER = "Un niveau encore devant toi (en gris).",
 	FOV_TIP_NODE_NOW = "Tu es ici. La ligne en dessous est la première chose de « Fais ça maintenant ».",
 	FOV_TIP_NODE_FMT = "Nouveau chez ton maître de classe : %s",
+	FOV_TIP_NODE_CLICK = "Clique sur le nom pour la page du maître avec tous les sorts.",
 	FOV_CQP_INTRO = "Toutes les quêtes de ta classe, par ordre de niveau. Elles donnent des sorts ou des objets que tu ne peux pas acheter chez un maître de classe. La première te mène seulement à ton maître de classe.",
 	FOV_CQP_NONE = "Aucune quête de classe trouvée pour ta classe et ta faction.",
 	FOV_CQP_COUNT_FMT = "%d sur %d terminées",
