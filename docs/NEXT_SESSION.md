@@ -32,9 +32,13 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      RELEASE_NOTES = CURSEFORGE_5.20.0, beschrijving en CHANGELOG_5200_3.
 
 📥 **OPEN VOOR DE OPVOLGER (Bouwchat 16-12 (6))** — laatste commit: zie `git log -1` (na 1744355).
-   1. **5.20.0 wacht op Robs letterlijke go** (via Sparring). Daarna taggen volgens RELEASE_CHECKLIST (zie het
-      release-blok hierboven: /reload, gather-seed, /mh selftest, tag v5.20.0, SITE_SEIN bijwerken). Werkmap eerst schoon
-      en lint 0 HARD.
+   1. ✅ **5.20.0 GETAGD** (Rob via Sparring 16-12, letterlijk: *"go voor 5.20.0"*): tag v5.20.0 op 06b2d3b, gepusht
+      16 dec 21:04 UTC; release-run stond toen "queued". TE DOEN: run nakijken
+      (`api.github.com/repos/Huijting/MidnightHelper/actions/runs?per_page=3`: groen?), dan CurseForge-API
+      (`curseforge.com/api/v1/mods/1528577/files`): twee bestanden (gewoon + -forever)? Dan SITE_SEIN naar "staat op
+      CurseForge" + Sparring melden. ⚠️ NIET gedaan vóór de tag: gather-seed opnieuw bouwen (Rob was niet in Forever
+      voor een /reload; de oude seed van 5.19.0 zit erin) en `/mh selftest` (alleen in het spel). Lokale package.ps1 niet
+      gedraaid; de GitHub-run pakt zelf.
    2. **Dungeons verder met R7 (Scarlet Monastery)**. Bouwchat (5) startte nog twee helpers: R7 B en R8 A (Uldaman,
       Zul'Farrak, Maraudon). Hun verslagen landen als `docs/forever/DGCHECK_R7_B_2026-12-16.md` en
       `DGCHECK_R8_A_2026-12-16.md`, maar NIET gecommit. Kijk of ze er zijn (Glob in `docs/forever`). Zijn ze er: lezen,

@@ -28,11 +28,10 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
-## 16 dec 2026 — RELEASE 5.20.0 KLAARGEZET (Forever: rondleiding, afstandsband, groepspaneel, tank-alarm, schild-balk, Legacy-klik, bazengids nagekeken)
-- Tag + commit:   geen tag (wacht op Robs letterlijke go) / zie de commit van deze regel
-- Status:         alleen op main
-- Mag op de site: nee (nog niet getagd; Rob, letterlijk: "ik wil vanavond een update uitbrengen omdat ik een paar dagen
-                  weg ben :)" — nog geen go)
+## 16 dec 2026 — RELEASE 5.20.0 (Forever: rondleiding, afstandsband, groepspaneel, tank-alarm, schild-balk, Legacy-klik, bazengids nagekeken)
+- Tag + commit:   v5.20.0 / 06b2d3b (Rob via Sparring 16-12, letterlijk: "go voor 5.20.0")
+- Status:         getagd (release-run gestart 16 dec 21:04 UTC; CurseForge nog NIET nagemeten)
+- Mag op de site: pas als de status "staat op CurseForge" is
 - Speler ziet:    alles in `docs/CURSEFORGE_5.20.0.md` (= `RELEASE_NOTES.md`), met onderaan Robs persoonlijke regel over
                   een city trip naar Londen en daarna Winter Veil in Forever. Getest door Rob: rondleiding, afstandsband,
                   tank-alarm, Legacy-klik.
