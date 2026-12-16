@@ -1096,6 +1096,7 @@ for k, v in pairs({
 	FRANGE_SW_DESC = "Sous le cadre de ta cible : à quelle distance se trouve ta cible ennemie, mesurée avec tes propres sorts. Vert = un sort l'atteint (avec sa portée, ou la mêlée), orange = trop près pour un sort à distance minimale (les tirs d'un chasseur), rouge = hors de portée. Aussi en combat.",
 	FRANGE_ON = "indicateur de distance activé. Il s'affiche sous le cadre de ta cible quand tu cibles un ennemi.",
 	FRANGE_OFF = "indicateur de distance désactivé.",
+	FRANGE_METERS_FMT = "portée %d m",
 	FSHIELD_SW = "Barre de bouclier",
 	FSHIELD_SW_DESC = "Sous ton cadre de joueur, tant qu'un de tes propres boucliers est actif (prêtre, mage, démoniste) : son nom et le nombre de secondes restantes. En combat, le jeu cache tes améliorations : un bouclier qui se brise plus tôt reste alors sur la barre jusqu'à la fin de son temps.",
 	FSHIELD_ON = "barre de bouclier activée. Elle s'affiche sous ton cadre de joueur tant qu'un de tes boucliers est actif.",

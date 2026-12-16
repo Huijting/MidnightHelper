@@ -28511,6 +28511,7 @@ if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 }) end
 if ns._mhLocales and ns._mhLocales.itIT then fill("itIT", {
 	TOUR_STEP_FMT = "Passo %d di %d",
+	FRANGE_METERS_FMT = "portata %d m",
 	CMDLIST_TOUR = "Un breve giro della finestra, passo per passo con Avanti.",
 	FOV_TOUR_BTN = "? Giro",
 	FOV_TIP_TOUR = "Un breve giro di questa finestra, passo per passo con Avanti. Anche /mh tour.",

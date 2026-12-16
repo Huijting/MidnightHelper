@@ -1862,6 +1862,7 @@ for k, v in pairs({
 	FRANGE_SW_DESC = "Debajo de tu marco de objetivo: a qué distancia está tu objetivo enemigo, medida con tus propios hechizos. Verde = un hechizo llega (con su alcance, o cuerpo a cuerpo), naranja = demasiado cerca para un hechizo con distancia mínima (los disparos de un cazador), rojo = fuera de alcance. También en combate.",
 	FRANGE_ON = "indicador de distancia activado. Aparece debajo de tu marco de objetivo cuando tu objetivo es un enemigo.",
 	FRANGE_OFF = "indicador de distancia desactivado.",
+	FRANGE_METERS_FMT = "alcance %d m",
 	FSHIELD_SW = "Barra de escudo",
 	FSHIELD_SW_DESC = "Debajo de tu marco de jugador, mientras uno de tus propios escudos está activo (sacerdote, mago, brujo): su nombre y cuántos segundos le quedan. En combate el juego oculta tus beneficios: un escudo que se rompe antes se queda en la barra hasta que se acaba su tiempo.",
 	FSHIELD_ON = "barra de escudo activada. Aparece debajo de tu marco de jugador mientras uno de tus escudos está activo.",

@@ -1816,6 +1816,7 @@ for k, v in pairs({
 	FRANGE_SW_DESC = "Abaixo do seu quadro de alvo: a que distância está o seu alvo inimigo, medida com os seus próprios feitiços. Verde = um feitiço alcança (com o alcance dele, ou corpo a corpo), laranja = perto demais para um feitiço com distância mínima (os tiros de um caçador), vermelho = fora de alcance. Também em combate.",
 	FRANGE_ON = "indicador de distância ligado. Ele aparece abaixo do seu quadro de alvo quando seu alvo é um inimigo.",
 	FRANGE_OFF = "indicador de distância desligado.",
+	FRANGE_METERS_FMT = "alcance %d m",
 	FSHIELD_SW = "Barra de escudo",
 	FSHIELD_SW_DESC = "Abaixo do seu quadro de jogador, enquanto um dos seus próprios escudos está ativo (sacerdote, mago, bruxo): o nome dele e quantos segundos faltam. Em combate o jogo esconde os seus bônus: um escudo que quebra antes fica na barra até o tempo dele acabar.",
 	FSHIELD_ON = "barra de escudo ligada. Ela aparece abaixo do seu quadro de jogador enquanto um dos seus escudos está ativo.",

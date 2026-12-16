@@ -7095,6 +7095,7 @@ ns._mhLocales.nlNL = {
 	FRANGE_SW_DESC = "Onder je target frame: hoe ver je vijandige target is, gemeten met je eigen spells. Groen = een spell komt erbij (\"30 yd range\", of Melee Range), oranje = te dichtbij voor een spell met een minimale afstand (de schoten van een Hunter), rood = te ver weg. Ook in een gevecht.",
 	FRANGE_ON = "afstandsband aan. Hij staat onder je target frame als je een vijand target.",
 	FRANGE_OFF = "afstandsband uit.",
+	FRANGE_METERS_FMT = "%d m bereik",
 	FSHIELD_SW = "Schild-balk",
 	FSHIELD_SW_DESC = "Onder je player frame, zolang een van je eigen schilden aan staat (Power Word: Shield op jezelf, Ice Barrier, Mana Shield, Fire Ward, Frost Ward, Shadow Ward): de naam en hoeveel seconden er nog over zijn. In een gevecht verbergt het spel je buffs. Een schild dat eerder breekt, blijft dan op de balk tot de tijd op is.",
 	FSHIELD_ON = "schild-balk aan. Hij staat onder je player frame zolang een van je schilden aan staat.",

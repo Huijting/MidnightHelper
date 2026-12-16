@@ -79,7 +79,14 @@ local function G(key, fallback)
 	return (type(v) == "string" and v ~= "") and v or fallback
 end
 
+--- 16 Dec 2026 (Rob via Sparring 16-12, letterlijk: "Kunnen we hier ook meters kiezen in plaats van yards?"): the same
+--- unit as the route arrow (setting "Show route distance in meters", ns.GetNativeArrowMeters, as ForeverTrainer.lua
+--- Distance does). Meters: MH converts the number itself (1 yd = 0.9144 m, rounded) and uses its own words, because
+--- the client's SPELL_RANGE only relabels yards (deDE "%s m Reichweite" with the yard number, GEMETEN 71427).
 local function InRangeText(yd)
+	if ns.GetNativeArrowMeters and ns.GetNativeArrowMeters() then
+		return ns:L("FRANGE_METERS_FMT"):format(math.floor(yd * 0.9144 + 0.5))
+	end
 	local ok, t = pcall(string.format, G("SPELL_RANGE", "%s yd range"), tostring(yd))
 	return ok and t or (tostring(yd) .. " yd")
 end

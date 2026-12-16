@@ -65,8 +65,12 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      spelers-commandolijst (CMDLIST_TOUR).
    - Teksten: en/nl + de/fr/es/pt/it (Translations2026, eigen blok) + ru (ruRU.lua), zelf, zonder spelnamen. NIET GEMETEN:
      of de StaticPopup boven het venster komt (strata opgetild, AFGELEID), en de stappen in het spel.
-   - ⏭️ Daarna (Sparring 16-12, Rob: "Kunnen we hier ook meters kiezen in plaats van yards?"): afstandsband in meters
-     volgens de routepijl-instelling. Zie het blok hieronder zodra gebouwd.
+   - ✅ Daarna GEBOUWD (Sparring 16-12, Rob letterlijk: *"Kunnen we hier ook meters kiezen in plaats van yards?"*):
+     afstandsband in meters volgens de routepijl-instelling "Show route distance in meters" (`ns.GetNativeArrowMeters`,
+     zoals ForeverTrainer.lua Distance). Geen nieuwe schakelaar. MH rekent om (×0,9144, afgerond) met een eigen tekst
+     FRANGE_METERS_FMT in 7 talen, want de client heeft geen meters-GlobalString: deDE SPELL_RANGE "%s m Reichweite"
+     plakt alleen "m" op het yard-getal (GEMETEN 71427). Melee/te dichtbij/te ver blijven de client-woorden.
+     TESTLIJST "16 dec (afstandsband + schild-balk)", punt Meters.
 
 📏 **AFSTANDSBAND + SCHILD-BALK (Bouwchat 16-12)** — Rob via Sparring 16-12, letterlijk: *"ja doe maar"* (ideeën uit
    MageKit v1.6.6, All Rights Reserved: alleen het idee). Beide nieuw (HERSTART), Stille helpers, standaard UIT

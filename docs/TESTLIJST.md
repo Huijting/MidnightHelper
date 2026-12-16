@@ -67,6 +67,10 @@ Rob via Sparring 16-12: *"ja doe maar"* (ideeën uit MageKit). Beide staan stand
 - [ ] Hoofdvenster → Quiet helpers → zet "Distance to your target" aan. Of typ `/mh distance on`.
 - [ ] Target een vijand. Onder je target frame staat een klein balkje: groen "Melee Range" of "30 yd range" (het getal
       hangt af van je spells), rood "Out of range" als je te ver weg bent. Loop ernaartoe en weer weg: verandert het mee?
+- [ ] **Meters** (Rob: *"Kunnen we hier ook meters kiezen in plaats van yards?"*): zet de instelling van de routepijl
+      "Show route distance in meters" aan. Het balkje zegt nu bijvoorbeeld "27 m range" in plaats van "30 yd range"
+      (MH rekent zelf om: 30 yd = 27 m). Weer uit = weer yards. "Melee Range", "Target too close" en "Out of range"
+      blijven gelijk.
 - [ ] Hunter: ga heel dicht bij een vijand staan, maar net niet in melee (zo'n 5-8 stappen). Staat er oranje "Target too
       close (Auto Shot)"?
 - [ ] Ook IN een gevecht: blijft het balkje kloppen? Typ dan in het gevecht `/mh distance`. Na het gevecht `/reload` en
