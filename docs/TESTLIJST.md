@@ -35,6 +35,21 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 16 dec (slaapzak: pijl via de passages) — FOREVER (`/reload` is genoeg)
+
+Slaapzak-kaartje (Extras → Cozy Sleeping Bag → Show the way). De pijl gaat nu langs tussenpunten in plaats van recht erop af.
+- [ ] Stepping Stones (naar Stonetalon): de pijl wijst eerst naar **"Path into the hills"** (twee keer), daarna naar
+  Pocket Litter. In de chat: "The arrow takes you to … point by point". Op het kaartje: "on a crate next to the tent; …".
+  Alliance ziet er ook: kom niet via de Barrens maar uit Ashenvale.
+- [ ] Scramble: de pijl wijst eerst naar **"Down the slope here"** (rand van het kamp); de chat zegt "Go down the steep
+  slope carefully …". Daarna naar Mound of Dirt. Zit het punt ernaast? Sta op de goede plek en typ `/mh here`.
+- [ ] Wet Job (Loch Modan): eerst **"Onto the dam"**, dan **"Step down to the ledge here"**, dan Carved Figurine. Kaartje:
+  "step off backwards …". Horde ziet ook: dwergenwachters op de dam.
+- [ ] Eagle's Fist: eerst **"Out of the river here"** (Wetlands, westoever vóór de waterval; chat zegt hoe), dan
+  **"Fallen cart by the wall"** (Hillsbrad), dan Messenger Bag boven op de muur. Ben je er al voorbij (bijv. met je
+  Hearthstone), dan slaat hij de rivier over.
+- [ ] `/mh classquest` noemt bij "door" welk punt hij koos ("point 1 of 2 first" / "point 1 of 2 passed …").
+
 ## 16 dec (dungeongids: controleronde 9 nieuwe dungeons) — FOREVER (`/reload` is genoeg)
 
 Rob is 17-19 dec weg; testen na terugkomst. Bazengids (`/mh bosses`, of target een baas in de dungeon).

@@ -8693,7 +8693,23 @@ ns._mhLocales.enUS = {
 	FCQ_CARD_GEN_FMT = "For every class · reward: %s",
 	-- %s = the client's name of Hillsbrad Foothills
 	FCQ_SB_TIP_WALL = "on top of the wall; on foot, climb up from the %s side over a cart",
-	FCQ_SB_TIP_FIGURINE = "on a ledge above the waterfall, below the dam; jump down carefully",
+	FCQ_SB_TIP_FIGURINE = "on a ledge just below the top of the dam, above the waterfall; step off backwards so you do not jump past it",
+	-- 16 Dec 2026 (Rob: the arrow points straight at it, not through the passage): points along the way + tips. %s = zone
+	-- names from the client. FCQ_SB_TIP_LITTER_A: %s The Barrens, %s Ashenvale. FCQ_SB_TIP_FIGURINE_H: %s Wetlands.
+	-- FCQ_SB_SAY_BANK: %s Arathi Highlands.
+	FCQ_WAY_SAY_FMT = "The arrow takes you to %s point by point; at each point it moves on to the next.",
+	FCQ_SB_TIP_LITTER = "on a crate next to the tent; leave the road where a path climbs west into the hills",
+	FCQ_SB_TIP_LITTER_A = "on a crate next to the tent; leave the road where a path climbs west into the hills. Alliance: the way in from %s passes Horde camps, so come in from %s in the north",
+	FCQ_SB_TIP_DIRT = "on a ledge below the camp; from the camp's west edge, go carefully down the steep slope",
+	FCQ_SB_TIP_FIGURINE_H = "on a ledge just below the top of the dam, above the waterfall; step off backwards so you do not jump past it. Horde: dwarf guards on the dam and in the pass from %s attack you, so do not stop",
+	FCQ_SB_WAY_PATH = "Path into the hills",
+	FCQ_SB_WAY_DROP = "Down the slope here",
+	FCQ_SB_WAY_DAM = "Onto the dam",
+	FCQ_SB_WAY_JUMP = "Step down to the ledge here",
+	FCQ_SB_WAY_BANK = "Out of the river here",
+	FCQ_SB_WAY_CART = "Fallen cart by the wall",
+	FCQ_SB_SAY_DROP = "Go down the steep slope carefully. Slid too far? Walk back up along the cliff.",
+	FCQ_SB_SAY_BANK = "Off the ledge you land in the river. Climb out on the west bank before the waterfall, then take the road north into %s.",
 	-- The Extras page of the overview (6 Dec 2026, Rob: "optie A"). FCQ_SB_BODY: %s item name, %s Well-Rested (client
 	-- names), %d level, then 4 zone names (client): start, Stonetalon, Loch Modan, Arathi.
 	FOV_TAB_EXTRAS = "Extras",

@@ -23,6 +23,18 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    Gather-seed en `/mh selftest` zijn NIET gedaan vóór de tag (go kwam zonder; Sparring: niet blokkeren).
    b57d1a6 heeft per ongeluk de commit-tekst van 06b2d3b (inhoud: SITE_SEIN "getagd" + handoff); bewust zo gelaten.
 
+🧭 **SLAAPZAK-PIJL VIA DE PASSAGES — GEBOUWD (Bouwchat 16-12 (6)), voor de volgende versie, wacht op test.** Rob via
+   Sparring (zijn zin in IDEEEN) + rechtstreeks: *"polestar gaf wel de juiste richting"*, *"zygor gaat voor"*.
+   `Modules/ForeverClassQuests.lua`: `p.doors` (lijst tussenpunten; `NextDoor` kiest het eerste punt waar je nog niet
+   voorbij bent; `WatchDoor` loopt ze af; `d.say` = chatregel bij dat punt; `ZoneText` vult 1 of meer zonenamen in).
+   Punten in het `SB`-blok: Zygor (pad 51.02,52.41 + 46.10,53.58; dam 40.61,13.54 + 49.50,13.38; kar Hillsbrad 87.58,47.88)
+   en Polestar-KANDIDATEN (rand kamp Stonetalon 39.9,52.2; rivieroever Wetlands 64.4,79.4). Tips per kant (Alliance litter,
+   Horde figurine). 7 talen zelf, check_drift 0, Lua-syntax OK (GEMETEN). AFGELEID, niet in het spel gezien: of "voorbij"
+   bij de rivieroever goed kiest. TESTLIJST "16 dec (slaapzak: pijl via de passages)".
+   R8 B (mh-research) loopt (gestart door (6)); verslag `docs/forever/DGCHECK_R8_B_2026-12-16.md`.
+   R7 B: niets te bouwen; 3 nieuwe spelerteksten (Doan "Past Due", Whitemane/Mograine-loot, SM_L7 vertraging) = punt 12-14
+   van de lijst "NIEUWE SPELERTEKSTEN" (wacht op Rob).
+
 📦 (oud) **RELEASE 5.20.0 KLAARGEZET, NIET GETAGD (Bouwchat 16-12 (5))** — Sparring 16-12; Rob, letterlijk: *"ik wil vanavond
    een update uitbrengen omdat ik een paar dagen weg ben :)"* = nog GEEN go. Tag alleen met Robs letterlijke zin.
    - Klaar: beide .toc 5.20.0; Changelog.lua + CHANGELOG_5200_1 t/m _6 (enUS); RELEASE_NOTES.md = docs/CURSEFORGE_5.20.0.md
@@ -105,7 +117,14 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      10. (R6 B, optioneel) RFD Ragglesnout 5_T "… don't kill a player he controls: stun or crowd-control them instead."
         (Hearthproof, zelf onzeker). Advies NEE tot een tweede bron.
      11. (R6 B, optioneel) RFK Aggem 2_T "… and interrupt his heal." (één bron). Advies NEE tot een tweede bron.
-     (Nieuwe punten uit R7-R12 hieronder aanvullen, genummerd vanaf 12.)
+     12. (R7 B) SM Library Doan, nieuwe regel bij FDG_SM_7: "Alliance: the quest Past Due needs a book from his room. If
+         he does not drop it, look on the table to the right." (Wowhead Forever quest 96800 + 4 gidsen; waar het boek ligt
+         verschilt per bron). Advies JA.
+     13. (R7 B) SM Cathedral, nieuwe regel bij FDG_SM_11: "Do not kill Whitemane before she raises Mograine, or his loot is
+         lost." (Wowhead Forever Dungeon Journal, wow-forever.gg; mogelijk één oorsprong). Advies JA.
+     14. (R7 B, optioneel) FDG_SM_L7 Ravager: "two-hand melee (axe with a spin-attack proc that also slows you)" (DB2
+         spell 9632, 80% trager). Advies JA (klein, gemeten).
+     (Nieuwe punten uit R8-R12 hieronder aanvullen, genummerd vanaf 15.)
    - **Opvolger starten als je vol zit en Sparring er niet is** (Sparring 16-12, voor 17-19 dec): stuur de ingang
      "Master-PC MH 16-12" (session_01AezjgkJij8ZZpArayfGzFx) een verzoek met `mcp__claude-code-remote__send_message`
      (of `SendMessage` naar "Master-PC MH 16-12" als die in ListAgents staat): "Start een opvolger voor Bouwchat …,

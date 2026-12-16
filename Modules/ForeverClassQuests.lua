@@ -2030,19 +2030,54 @@ do
 		remainsWestfall = { npc = "Burned-Out Remains", obj = 415107, m = 1436, x = 37.41, y = 50.70 }, -- P, Q, Z
 		plankWestfall = { npc = "Nailed Plank", obj = 424010, m = 1436, x = 37.43, y = 50.81 }, -- Z
 		plankBarrens = { npc = "Nailed Plank", obj = 417072, m = 1413, x = 46.39, y = 73.82 }, -- Q
-		litter = { npc = "Pocket Litter", obj = 424005, m = 1442, x = 40.75, y = 52.57 },
-		dirt = { npc = "Mound of Dirt", obj = 424012, m = 1442, x = 39.62, y = 49.80 },
-		figurine = { npc = "Carved Figurine", obj = 424007, m = 1432, x = 49.42, y = 12.90, tip = "FCQ_SB_TIP_FIGURINE" },
+		litter = { npc = "Pocket Litter", obj = 424005, m = 1442, x = 40.75, y = 52.57, tip = "FCQ_SB_TIP_LITTER",
+			-- 16 Dec 2026 (Rob: "hij zet pijlen rechtstreeks en niet waar je bijvoorbeeld door een passage erheen moet";
+			-- "zygor gaat voor"): the path up into the hills, Z "Follow the path up" 51.02,52.41 and "through the mountains"
+			-- 46.10,53.58 (P has the first one too, 50.9,52.3)
+			doors = {
+				{ m = 1442, x = 51.02, y = 52.41, r = 30, lab = "FCQ_SB_WAY_PATH" },
+				{ m = 1442, x = 46.10, y = 53.58, r = 30, lab = "FCQ_SB_WAY_PATH" },
+			} },
+		-- the drop to the ledge: only P has a point (39.9,52.2, the camp's west edge); Rob: "polestar gaf wel de juiste richting"
+		dirt = { npc = "Mound of Dirt", obj = 424012, m = 1442, x = 39.62, y = 49.80, tip = "FCQ_SB_TIP_DIRT",
+			doors = { { m = 1442, x = 39.9, y = 52.2, r = 8, lab = "FCQ_SB_WAY_DROP", say = "FCQ_SB_SAY_DROP" } } },
+		-- over the dam: Z "Run onto the dam" 40.61,13.54 and "Jump down carefully here" 49.50,13.38
+		figurine = { npc = "Carved Figurine", obj = 424007, m = 1432, x = 49.42, y = 12.90, tip = "FCQ_SB_TIP_FIGURINE",
+			doors = {
+				{ m = 1432, x = 40.61, y = 13.54, r = 30, lab = "FCQ_SB_WAY_DAM" },
+				{ m = 1432, x = 49.50, y = 13.38, r = 10, lab = "FCQ_SB_WAY_JUMP" },
+			} },
 		-- On top of Thoradin's Wall; on foot you climb up from the Hillsbrad side over a cart (Z: Hillsbrad 87.58, 47.88,
 		-- "only if walking"). tipMap 1424 = Hillsbrad Foothills: the zone name comes from the client.
-		bag = { npc = "Messenger Bag", obj = 406918, m = 1417, x = 22.48, y = 24.13, tip = "FCQ_SB_TIP_WALL", tipMap = 1424 },
+		-- 16 Dec 2026: first out of the river below the dam (only P: west bank 64.4,79.4 in the Wetlands, before the
+		-- waterfall), then the cart (Z). Already past the river (a Hearthstone, a flight)? NextDoor skips it.
+		bag = { npc = "Messenger Bag", obj = 406918, m = 1417, x = 22.48, y = 24.13, tip = "FCQ_SB_TIP_WALL", tipMap = 1424,
+			doors = {
+				{ m = 1437, x = 64.4, y = 79.4, r = 12, lab = "FCQ_SB_WAY_BANK", say = "FCQ_SB_SAY_BANK", sayMap = 1417 },
+				{ m = 1424, x = 87.58, y = 47.88, r = 10, lab = "FCQ_SB_WAY_CART" },
+			} },
 		satchel = { npc = "Hastily Rolled-Up Satchel", obj = 424006, m = 1417, x = 22.48, y = 24.13, tip = "FCQ_SB_TIP_WALL",
 			tipMap = 1424 },
 	}
 	-- figurine tip: Z "small eagle statue ... on the ledge, overlooking the waterfall" and the route over the dam
 	-- (Loch Modan 40.61, 13.54) with "jump down carefully" at 49.50, 13.38 (facts only, our own words)
 	-- Step 2 starts at the plank where you handed in step 1 (Q traces: Horde at 424010; P lists both planks).
+	-- 16 Dec 2026, a tip for one side only (P, our own words): Alliance does not come in from the Barrens (Horde camps on
+	-- that road; P: Honor's Stand, Malaka'jin, Sun Rock Retreat) but from Ashenvale in the north; Horde meets dwarf guards
+	-- on the dam and in the pass from the Wetlands (P: Mountaineers, level 30). tipMap as a list = several zone names.
+	local function Side(p, tip, tipMap)
+		local c = {}
+		for k, v in pairs(p) do
+			c[k] = v
+		end
+		c.tip, c.tipMap = tip, tipMap
+		return c
+	end
+	local litterA = Side(SB.litter, "FCQ_SB_TIP_LITTER_A", { 1413, 1440 })
+	local figurineH = Side(SB.figurine, "FCQ_SB_TIP_FIGURINE_H", 1437)
 	local function Bag(faction, q, start, finish, plank)
+		local litter = faction == "Alliance" and litterA or SB.litter
+		local figurine = faction == "Horde" and figurineH or SB.figurine
 		-- optIn (6 Dec 2026, Rob via Sparring: "in 'doe dit nu' wordt het een beetje verplicht, en dat klopt niet" →
 		-- "optie A"): an extra. Never in "Do this now", never picked by the arrow by itself; only once you pressed "Help
 		-- me with this" on the Extras page (per character: ExtraDB) or took its first quest yourself.
@@ -2052,10 +2087,10 @@ do
 				.. " same spot. Wowhead puts object 415106 in Westfall, the other three sources in the Barrens." },
 			nameFallback = "Cozy Sleeping Bag", level = 14, faction = faction, quests = {
 			{ q = q, from = start, to = finish },
-			{ q = 79192, from = plank, to = SB.litter },
-			{ q = 79980, from = SB.litter, to = SB.dirt },
-			{ q = 79974, from = SB.dirt, to = SB.figurine },
-			{ q = 79975, from = SB.figurine, to = SB.bag },
+			{ q = 79192, from = plank, to = litter },
+			{ q = 79980, from = litter, to = SB.dirt },
+			{ q = 79974, from = SB.dirt, to = figurine },
+			{ q = 79975, from = figurine, to = SB.bag },
 			{ q = 79976, from = SB.bag, to = SB.satchel },
 		} }
 	end
@@ -2569,6 +2604,18 @@ local function ZoneName(m)
 		end
 	end
 	return "#" .. tostring(m)
+end
+
+--- A locale text with zone names filled in: maps = nil, one map id, or a list of them (16 Dec 2026).
+local function ZoneText(key, maps)
+	if type(maps) == "table" then
+		local names = {}
+		for i, m in ipairs(maps) do
+			names[i] = ZoneName(m)
+		end
+		return ns:L(key):format(unpack(names))
+	end
+	return maps and ns:L(key):format(ZoneName(maps)) or ns:L(key)
 end
 
 -- NPC names per client language (rule 20 Oct 2026: every game name is the name THAT client shows). Filled from measured
@@ -3879,7 +3926,7 @@ local function Where(p)
 	end
 	-- 6 Dec 2026: how to reach a small object (the sleeping bag chain: on top of Thoradin's Wall, a ledge in Loch Modan)
 	if p.tip then
-		s = s .. " · " .. (p.tipMap and ns:L(p.tip):format(ZoneName(p.tipMap)) or ns:L(p.tip))
+		s = s .. " · " .. ZoneText(p.tip, p.tipMap)
 	end
 	return s
 end
@@ -4130,7 +4177,7 @@ local function CardData()
 		where = where .. "  ·  " .. ns:L("FCQ_AREAS_FMT"):format(p.areas)
 	end
 	if p and p.tip then
-		where = where .. "\n" .. (p.tipMap and ns:L(p.tip):format(ZoneName(p.tipMap)) or ns:L(p.tip))
+		where = where .. "\n" .. ZoneText(p.tip, p.tipMap)
 	end
 	local note
 	if c.note then
@@ -4334,8 +4381,47 @@ end
 -- 30 Nov 2026 (klus 10): a place inside a cave or barrow (p.door): first the door, then (within 10 yd of it, or once you
 -- are nearer the place than the door is) the place itself. Checked once a second; stops when another route takes the
 -- arrow. ns.db.fcqDoor keeps the last decision for /mh classquest (silence rule).
+-- 16 Dec 2026 (Cozy Sleeping Bag, Rob: "hij zet pijlen rechtstreeks en niet waar je door een passage erheen moet"):
+-- p.doors = an ordered list of such points (a path up the hills, the dam, a cart against a wall). Each one is a door:
+-- the arrow goes to the first one you are not past yet, then on. "Past" = you are nearer the place than that point is.
+-- A point may carry its own label (lab, a locale key) and arrive distance (r, yards). p.door stays the one-door form.
+local function DoorList(p)
+	return p.doors or (p.door and { p.door }) or nil
+end
+
+--- The first door of p you are not past yet (index), or nil when you are past them all.
+local function NextDoor(p, list)
+	local px, py, pc = PlayerXY()
+	local tx, ty, tc = WorldXY(p.m, p.x, p.y)
+	local toPlace = Yards(px, py, pc, tx, ty, tc)
+	if not toPlace then
+		return 1 -- position unknown (other continent): start at the first door
+	end
+	for i = #list, 1, -1 do
+		local d = list[i]
+		local dx, dy, dc = WorldXY(d.m, d.x, d.y)
+		local doorToPlace = Yards(dx, dy, dc, tx, ty, tc)
+		local toDoor = Yards(px, py, pc, dx, dy, dc)
+		if (doorToPlace and toPlace < doorToPlace) or (toDoor and toDoor <= (d.r or 10)) then
+			return list[i + 1] and (i + 1) or nil
+		end
+	end
+	return 1
+end
+
+local function DoorLabel(p, d)
+	return d.lab and ns:L(d.lab) or ns:L("FCQ_ARROW_DOOR_FMT"):format(PlaceName(p))
+end
+
+--- What to do at this point (d.say), said in chat when the arrow turns to it; the card's tip says it too.
+local function DoorSay(d)
+	if d.say then
+		print(PREFIX .. ZoneText(d.say, d.sayMap))
+	end
+end
+
 local doorTicker
-local function WatchDoor(p, doorTarget)
+local function WatchDoor(p, doorTarget, list, i)
 	if doorTicker then
 		doorTicker:Cancel()
 		doorTicker = nil
@@ -4344,7 +4430,8 @@ local function WatchDoor(p, doorTarget)
 		return
 	end
 	local tx, ty, tc = WorldXY(p.m, p.x, p.y)
-	local dx, dy, dc = WorldXY(p.door.m, p.door.x, p.door.y)
+	local d = list[i]
+	local dx, dy, dc = WorldXY(d.m, d.x, d.y)
 	doorTicker = C_Timer.NewTicker(1, function(self)
 		if ns.lastTarget ~= doorTarget then -- another route (or the place itself) has the arrow
 			self:Cancel()
@@ -4355,9 +4442,20 @@ local function WatchDoor(p, doorTarget)
 		local toDoor = Yards(px, py, pc, dx, dy, dc)
 		local toPlace = Yards(px, py, pc, tx, ty, tc)
 		local doorToPlace = Yards(dx, dy, dc, tx, ty, tc)
-		if (toDoor and toDoor <= 10) or (toPlace and doorToPlace and toPlace < doorToPlace) then
+		if (toDoor and toDoor <= (d.r or 10)) or (toPlace and doorToPlace and toPlace < doorToPlace) then
 			self:Cancel()
 			doorTicker = nil
+			local nxt = list[i + 1] and NextDoor(p, list)
+			if nxt and nxt > i then
+				if type(ns.db) == "table" then
+					ns.db.fcqDoor = ("point %d of %d passed (%.0f yd from it) -> point %d"):format(i, #list, toDoor or -1, nxt)
+				end
+				if PointAt(list[nxt], DoorLabel(p, list[nxt]), list[nxt].r or 5) then
+					DoorSay(list[nxt])
+					WatchDoor(p, ns.lastTarget, list, nxt)
+				end
+				return
+			end
 			if type(ns.db) == "table" then
 				ns.db.fcqDoor = ("through the door (%.0f yd from it) -> %s"):format(toDoor or -1, PlaceName(p))
 			end
@@ -4374,22 +4472,23 @@ local function GoPlace(p, line)
 		return false
 	end
 	-- 30 Nov 2026 (klus 10): through the door first, unless you are already nearer the place than the door is (inside)
-	if p.door then
-		local px, py, pc = PlayerXY()
-		local tx, ty, tc = WorldXY(p.m, p.x, p.y)
-		local dx, dy, dc = WorldXY(p.door.m, p.door.x, p.door.y)
-		local toPlace, doorToPlace = Yards(px, py, pc, tx, ty, tc), Yards(dx, dy, dc, tx, ty, tc)
-		local inside = toPlace and doorToPlace and toPlace < doorToPlace
+	-- 16 Dec 2026: or along a list of points (p.doors), the first one you are not past yet
+	local list = DoorList(p)
+	if list then
+		local i = NextDoor(p, list)
 		if type(ns.db) == "table" then
-			ns.db.fcqDoor = inside and "already inside: straight to the place" or "door first"
+			ns.db.fcqDoor = (not i) and "already inside: straight to the place"
+				or (#list > 1 and ("point %d of %d first"):format(i, #list)) or "door first"
 		end
-		if not inside then
-			if not PointAt(p.door, ns:L("FCQ_ARROW_DOOR_FMT"):format(PlaceName(p)), 5) then
+		if i then
+			local d = list[i]
+			if not PointAt(d, DoorLabel(p, d), d.r or 5) then
 				return false
 			end
-			WatchDoor(p, ns.lastTarget)
+			WatchDoor(p, ns.lastTarget, list, i)
 			print(PREFIX .. line)
-			print(PREFIX .. ns:L("FCQ_DOOR_SAY_FMT"):format(PlaceName(p)))
+			print(PREFIX .. ns:L(p.doors and "FCQ_WAY_SAY_FMT" or "FCQ_DOOR_SAY_FMT"):format(PlaceName(p)))
+			DoorSay(d)
 			return true
 		end
 	end

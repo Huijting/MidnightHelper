@@ -26,6 +26,20 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever: slaapzak-route via de passages, niet recht erop af (vraag van Rob, 16 dec) — ✅ JA · GEBOUWD 16 dec, wacht op test (TESTLIJST "16 dec (slaapzak: pijl via de passages)")
+- Rob via Sparring 16-12, letterlijk: *"Ik ben nu bezig met de Cozy Sleeping Bag. Daar hebben wij natuurlijk al een mooie
+  route voor geschreven. Het probleem alleen is dat hij pijlen rechtstreeks zet en niet waar je bijvoorbeeld door een
+  passage erheen moet. Nou heeft Polestar deze questlijn ook. Kan je die lezen en daarvan de tips overnemen, zodat het
+  verbeterd kan worden in de volgende versie?"* Rob rechtstreeks in Bouwchat (6): *"polestar gaf wel de juiste richting
+  trouwens"* en *"maar zygor gaat voor idd"*.
+- GEBOUWD (Bouwchat 16-12 (6)): `p.doors` = een lijst tussenpunten; de pijl gaat naar het eerste punt waar je nog niet
+  voorbij bent, dan door (uitbreiding van de bestaande `p.door`-techniek, "deur eerst"). Punten: pad de heuvels in (2,
+  Zygor), rand van het kamp naar de richel (Polestar), de dam op + afstap naar de richel (2, Zygor), uit de rivier vóór
+  de waterval (Polestar), de kar tegen de muur (Zygor). Tips op het kaartje: kist bij de tent, steile helling, achteruit
+  van de dam stappen; Alliance: niet via de Barrens (Horde-kampen), kom uit Ashenvale; Horde: dwergenwachters op de dam.
+  Polestar-code niet overgenomen (GPL), alleen hun stappen gelezen; tekst in eigen woorden. 7 talen zelf (it valt terug
+  op enUS). Polestar-punten zijn KANDIDATEN: Rob meet ze met `/mh here` als de pijl ernaast zit.
+
 ### Forever dungeongids: Arugal-stun en Deathsworn Captain-cleave (controleronde R5, 16 dec) — ✅ JA (Rob via Sparring 16-12, letterlijk: *"ik volg je advies"*) · GEBOUWD 16 dec, wacht op test (TESTLIJST "16 dec (dungeongids: controleronde 9 nieuwe dungeons)")
 - Nieuwe regels FDG_SFK_8_D4 "Stuns people close to him for a few seconds." (Thundershock 7803 DB2; wowforeverinfo,
   Wowhead-gids) en FDG_SFK_9_D3 "Cleaves hard: turn him away from the group." (Wowhead, Warcraft Tavern,
