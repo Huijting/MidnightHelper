@@ -424,7 +424,16 @@ function ns.ForeverDungeonGuideText(map, split)
 	if g.loot and #g.loot > 0 then
 		parts[#parts + 1] = "|cffdbb56b" .. ns:L("FDG_LOOT_HEAD") .. "|r"
 		rows = {}
+		-- 16 Dec 2026: a loot row with side = "Alliance"/"Horde" shows only for that side (both when unknown), like the
+		-- info lines (Head of Onyxia: one item per faction).
+		local lootSide = UnitFactionGroup and UnitFactionGroup("player")
+		local lootRows = {}
 		for _, l in ipairs(g.loot) do
+			if not (l.side and lootSide and l.side ~= lootSide) then
+				lootRows[#lootRows + 1] = l
+			end
+		end
+		for _, l in ipairs(lootRows) do
 			local name = ItemName(l.item)
 			local boss = byNpc[l.boss]
 			local line = ("   %s%s%s|r  %s"):format(l.part and ("|cff9d9d9d" .. PartName(l.part) .. ":|r ") or "",

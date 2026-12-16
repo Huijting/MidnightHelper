@@ -866,6 +866,7 @@ for k, v in pairs({
 	FDG_ONY_L4 = "pour chasseurs, mages et druides",
 	FDG_ONY_L5 = "pour paladins, voleurs et prêtres",
 	FDG_ONY_L6 = "pour guerriers, chamans et démonistes",
+	FDG_ONY_L_HEAD = "lance une quête dans ta capitale (choisis cou, anneau ou bijou)",
 	-- The Barrow Deeps (11 Dec 2026). Measured frFR wowf 1.60.1.71346: ItemSparse 277136/277154, Map 2974, Faction 2819,
 	-- AreaTable 16/618, SpellName 1328906 (Ivre d’amour); Wowhead Forever quest 96265 (title + NPC Thera Murmesoir in its text).
 	-- Boss spells (Bitter Cold ... Spirits of Vengeance): not in DB2 71346; Wowhead Forever frFR gives the English name. Kept English.
@@ -907,10 +908,12 @@ for k, v in pairs({
 	FDG_BAR_7_D2 = "Heartbreak tue instantanément un joueur charmé.",
 	FDG_BAR_7_D3 = "Passion Nova : une incantation de 2 secondes qui frappe chaque joueur à moins de 30 mètres avec des dégâts d’Ombre.",
 	FDG_BAR_7_T = "Donnez à chaque boss son propre tank et gardez les deux boss loin l’un de l’autre. Arrêtez les joueurs charmés avec des immobilisations, des ralentissements ou des étourdissements.",
+	FDG_BAR_7_D4 = "Capture frappe si fort que seul un tank y survit.",
 	FDG_BAR_8_D1 = "Shadow Strike : une dague qui continue de blesser, te ralentit de 25 % et réduit ton armure de 95 %.",
 	FDG_BAR_8_D2 = "Des ombres couvrent le raid et blessent tout le monde chaque seconde. De temps en temps, elle se téléporte vers un joueur et frappe tous ceux qui l’entourent avec Éventail de couteaux.",
 	FDG_BAR_8_D3 = "Barrage d’ombre frappe trois endroits, repousse les joueurs et laisse des flaques d’ombre. Vers 20 % de vie, un Avatar of Vengeance apparaît, avec des Spirits of Vengeance invulnérables.",
 	FDG_BAR_8_T = "Sors vite des flaques d’ombre.",
+	FDG_BAR_8_D4 = "Tuez vite l’Avatar of Vengeance : tant qu’il est en vie, Sonya ne subit presque aucun dégât.",
 	FDG_BAR_L_SHARD = "tout le monde (un des cinq éclats pour la Broche des Gardiennes)",
 	FDG_BAR_L_TANK = "tank (gants en plaques)",
 	FDG_BAR_L_HUNTER = "chasseur",
@@ -939,6 +942,7 @@ for k, v in pairs({
 	FDG_HY_3_D1 = "Il crache des traits d’acide. Chacun inflige des dégâts d’Ombre à tous ceux qui sont près de l’endroit où il tombe.",
 	FDG_HY_3_D2 = "Chaque fois que Kathris le ramène, il inflige 5 % de dégâts en plus, mais en subit 20 % de plus.",
 	FDG_HY_3_T = "Sors de l’acide au sol.",
+	FDG_HY_3_D3 = "Quand Gharalis meurt, Kathris sort. Frappez-la : à 40 %, elle s’envole et le combat est gagné.",
 	FDG_HY_4_D1 = "Le combat commence alors qu’elle est à environ 40 % de vie. À 30 %, 20 % et 10 %, elle appelle des Fragmented Souls (5, puis 8, puis 10). Tuez les âmes avant qu’elles ne l’atteignent.",
 	FDG_HY_4_D2 = "Trait de dissimulation se cumule sur le tank, et chaque cumul rend le suivant plus douloureux. Les tanks alternent.",
 	FDG_HY_4_D3 = "Cri perçant bloque tes sorts : interromps-le. Esprit torturé est une malédiction : retire-la.",

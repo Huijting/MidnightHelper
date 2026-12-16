@@ -1586,6 +1586,7 @@ for k, v in pairs({
 	FDG_ONY_L4 = "para caçadores, magos e druidas",
 	FDG_ONY_L5 = "para paladinos, ladinos e sacerdotes",
 	FDG_ONY_L6 = "para guerreiros, xamãs e bruxos",
+	FDG_ONY_L_HEAD = "inicia uma missão na sua capital (escolha colar, anel ou berloque)",
 	-- The Barrow Deeps (11 Dec 2026). Measured ptBR wowf 1.60.1.71346: ItemSparse 277136/277154, Map 2974, Faction 2819,
 	-- AreaTable 16/618, SpellName 1328906 (Enlouquecido de Amor); Wowhead Forever quest 96265 (title + NPC Thera Murmussombra).
 	-- Boss spells (Bitter Cold ... Spirits of Vengeance): not in DB2 71346; Wowhead Forever ptBR gives the English name. Kept English.
@@ -1627,10 +1628,12 @@ for k, v in pairs({
 	FDG_BAR_7_D2 = "Heartbreak mata na hora um jogador enfeitiçado.",
 	FDG_BAR_7_D3 = "Passion Nova: um lançamento de 2 segundos que atinge cada jogador a até 30 metros com dano de Sombra.",
 	FDG_BAR_7_T = "Deem a cada chefe seu próprio tanque e mantenham os dois chefes bem longe um do outro. Parem os jogadores enfeitiçados com enraizamentos, lentidões ou atordoamentos.",
+	FDG_BAR_7_D4 = "Devassar bate tão forte que só um tanque sobrevive.",
 	FDG_BAR_8_D1 = "Shadow Strike: uma adaga que continua ferindo, te deixa 25% mais lento e reduz sua armadura em 95%.",
 	FDG_BAR_8_D2 = "Sombras cobrem a raide e ferem todos a cada segundo. De vez em quando, ela se teleporta até um jogador e atinge todos em volta dela com Leque de Facas.",
 	FDG_BAR_8_D3 = "Barragem de Sombras atinge três pontos, empurra os jogadores para trás e deixa poças de sombra. Por volta de 20% de vida aparece um Avatar of Vengeance, com Spirits of Vengeance que não podem ser feridos.",
 	FDG_BAR_8_T = "Saia rápido das poças de sombra.",
+	FDG_BAR_8_D4 = "Mate o Avatar of Vengeance rápido: enquanto ele estiver vivo, Sonya quase não sofre dano.",
 	FDG_BAR_L_SHARD = "todos (um dos cinco fragmentos para o Broche dos Guardiões)",
 	FDG_BAR_L_TANK = "tanque (luvas de placa)",
 	FDG_BAR_L_HUNTER = "caçador",
@@ -1659,6 +1662,7 @@ for k, v in pairs({
 	FDG_HY_3_D1 = "Ele cospe projéteis de ácido. Cada um causa dano de Sombra em todos perto de onde cai.",
 	FDG_HY_3_D2 = "Cada vez que Kathris o traz de volta, ele causa 5% mais dano, mas recebe 20% mais.",
 	FDG_HY_3_T = "Saia do ácido no chão.",
+	FDG_HY_3_D3 = "Quando Gharalis morre, Kathris aparece. Bata nela: com 40% ela sai voando, e a luta está ganha.",
 	FDG_HY_4_D1 = "A luta começa com ela em cerca de 40% de vida. Em 30%, 20% e 10% ela chama Fragmented Souls (5, depois 8, depois 10). Matem as almas antes que cheguem até ela.",
 	FDG_HY_4_D2 = "Raio do Acobertamento acumula no tanque, e cada acúmulo faz o próximo doer mais. Os tanques se revezam.",
 	FDG_HY_4_D3 = "Guinchado trava seus feitiços: interrompa. Mente Torturada é uma maldição: remova.",

@@ -28,8 +28,14 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
       1292375, Arcane Vulnerability 1298674, Shadow Barrage 1305053, Fan of Knives 1292395/6 (id AFGELEID). Bazennamen
       blijven Engels (geen locale-namen gemeten). Eerst een lijst (welke naam, welke regel, gemeten of niet), dan per
       raid één mh-writer. Lint, commit, push. Geen release.
-   2. **De 7 nieuwe teksten** (Head of Onyxia, Ravish, Sonya-Avatar, Gharalis/Kathris, tier-tokens, Umbrinoth-kaart,
-      geen vervanger voor de datumregel): liggen bij Rob via Sparring. Pas bouwen na zijn letterlijke ja.
+   2. **De 7 nieuwe teksten** — Rob via Sparring 16-12, letterlijk: *"Advies"*. 1-4 GEBOUWD (Bouwchat 16-12 (3)):
+      FDG_ONY_L_HEAD (lootrijen 18423 Alliance / 18422 Horde met `side`; ForeverDungeonGuide.lua filtert lootrijen nu
+      per factie, net als info-regels), FDG_BAR_7_D4 Ravish (spell 1292465, namen per taal GEMETEN: de Hinreißen, fr
+      Capture, es Destruir, pt Devassar, ru Растление), FDG_BAR_8_D4 Avatar (guess), FDG_HY_3_D3 Kathris na Gharalis.
+      esMX: eigen regel voor FDG_ONY_L_HEAD (abalorio). TESTLIJST "16 dec (raidgids: vier nieuwe regels)".
+      **LATER (Rob: Advies)**: 5 = tier-tokens Kathris/Wild King + Tome of Tranquilizing Shot (eerst item-id's meten);
+      6 = eigen bazenkaart Umbrinoth (npc 259913, encounter 3488, 11 spell-id's in RAIDCHECK_BAR_B; loot NIET bevestigd).
+      **NEE**: 7 = geen vervanger voor de datumregel FDG_BAR_INFO_UNBEATEN (blijft verborgen).
    3. **Dungeons**: nog niet. Alleen na Sparrings ja.
 
 🔎 **RAIDGIDS CONTROLERONDE 16 DEC (Bouwchat 16-12 (3))** — Rob (via /mhtest): *"inmiddels zal er wel meer info zijn dus

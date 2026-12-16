@@ -324,6 +324,8 @@ for k, v in pairs({
 	FDG_HY_13_D3 = "Convocar los espíritus envía Wild Spirits que se acercan y explotan.",
 	FDG_HY_13_D4 = "Sanador: quita Malignidad (un veneno) y disipa Chirrido aterrador (Magia). Cadena de relámpagos solo debe alcanzar al tanque: todos los demás se mantienen lejos de él.",
 	FDG_HY_L_TANK = "tanque (abalorio, +10 de Defensa)",
+	-- 16 Dec 2026: Head of Onyxia; trinket = abalorio in esMX (esES says alhaja).
+	FDG_ONY_L_HEAD = "inicia una misión en tu capital (elige collar, anillo o abalorio)",
 	-- Dungeon quests (21 Nov 2026): same "calabozo" swap; the other FDQ_* lines come from esES unchanged.
 	FDQ_TIP_BTN_FMT = "Las misiones que debes recoger antes de entrar, quién las da y dónde.\nRecoger ahora: %d · en tu registro de misiones: %d · dentro del calabozo: %d · más tarde en una cadena: %d · hechas: %d (de %d).",
 	FDQ_SEC_INSIDE = "Estas las consigues dentro del calabozo",

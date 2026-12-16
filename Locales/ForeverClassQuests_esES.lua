@@ -1632,6 +1632,7 @@ for k, v in pairs({
 	FDG_ONY_L4 = "para cazadores, magos y druidas",
 	FDG_ONY_L5 = "para paladines, pícaros y sacerdotes",
 	FDG_ONY_L6 = "para guerreros, chamanes y brujos",
+	FDG_ONY_L_HEAD = "inicia una misión en tu capital (elige collar, anillo o alhaja)",
 	-- The Barrow Deeps (11 Dec 2026). Measured esES wowf 1.60.1.71346: ItemSparse 277136/277154, Map 2974, Faction 2819,
 	-- AreaTable 16/618, SpellName 1328906 (Loco de amor); Wowhead Forever quest 96265 (title + NPC Thera Susurro del Anochecer).
 	-- Boss spells (Bitter Cold ... Spirits of Vengeance): not in DB2 71346; Wowhead Forever esES gives the English name. Kept English.
@@ -1673,10 +1674,12 @@ for k, v in pairs({
 	FDG_BAR_7_D2 = "Heartbreak mata al instante a un jugador hechizado.",
 	FDG_BAR_7_D3 = "Passion Nova: un lanzamiento de 2 segundos que golpea con daño de Sombras a cada jugador a menos de 30 metros.",
 	FDG_BAR_7_T = "Da a cada jefe su propio tanque y mantén a los dos jefes bien separados. Detén a los jugadores hechizados con enraizamientos, ralentizaciones o aturdimientos.",
+	FDG_BAR_7_D4 = "Destruir golpea tan fuerte que solo un tanque sobrevive.",
 	FDG_BAR_8_D1 = "Shadow Strike: una daga que sigue haciendo daño, te ralentiza un 25% y reduce tu armadura un 95%.",
 	FDG_BAR_8_D2 = "Las sombras cubren la banda y dañan a todos cada segundo. De vez en cuando se teletransporta junto a un jugador y golpea a todos a su alrededor con Abanico de cuchillos.",
 	FDG_BAR_8_D3 = "Tromba de las Sombras golpea tres puntos, empuja a los jugadores hacia atrás y deja charcos de sombras. Hacia el 20% de salud aparece un Avatar of Vengeance, con Spirits of Vengeance que no pueden recibir daño.",
 	FDG_BAR_8_T = "Sal rápido de los charcos de sombras.",
+	FDG_BAR_8_D4 = "Mata rápido al Avatar of Vengeance: mientras siga vivo, Sonya casi no recibe daño.",
 	FDG_BAR_L_SHARD = "todos (uno de los cinco fragmentos para el Broche de las Celadoras)",
 	FDG_BAR_L_TANK = "tanque (guantes de placas)",
 	FDG_BAR_L_HUNTER = "cazador",
@@ -1705,6 +1708,7 @@ for k, v in pairs({
 	FDG_HY_3_D1 = "Escupe proyectiles de ácido. Cada uno hace daño de Sombras a todos los que están cerca de donde cae.",
 	FDG_HY_3_D2 = "Cada vez que Kathris lo trae de vuelta, hace un 5% más de daño, pero recibe un 20% más.",
 	FDG_HY_3_T = "Sal del ácido del suelo.",
+	FDG_HY_3_D3 = "Cuando Gharalis muere, sale Kathris. Golpéala: al 40% sale volando y el combate está ganado.",
 	FDG_HY_4_D1 = "El combate empieza con ella a un 40% de salud más o menos. Al 30%, 20% y 10% llama a Fragmented Souls (5, luego 8, luego 10). Mata a las almas antes de que lleguen hasta ella.",
 	FDG_HY_4_D2 = "Rayo envolvente se acumula en el tanque, y cada acumulación hace que el siguiente duela más. Los tanques se turnan.",
 	FDG_HY_4_D3 = "Graznido bloquea tus hechizos: interrúmpelo. Mente torturada es una maldición: quítala.",

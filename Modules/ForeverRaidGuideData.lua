@@ -99,6 +99,11 @@ G[249] = {
 		{ item = 279031, boss = 10184, role = "FDG_ONY_L4", turnIn = ONY_HELM_TURNIN }, -- Corrupted Helm of the Warden: Hunter, Mage, Druid (quest 98970)
 		{ item = 279032, boss = 10184, role = "FDG_ONY_L5", turnIn = ONY_HELM_TURNIN }, -- Corrupted Helm of the Sentinel: Paladin, Rogue, Priest (quest 98974)
 		{ item = 279033, boss = 10184, role = "FDG_ONY_L6", turnIn = ONY_HELM_TURNIN }, -- Corrupted Helm of the Harbinger: Warrior, Shaman, Warlock (quest 98969)
+		-- 16 Dec 2026 (Rob via Sparring 16-12: "Advies"): Head of Onyxia, GEMETEN RAIDCHECK_ONY_B (Wowhead Forever 16 Dec,
+		-- ~41% each; wowforeverraid 56 kills; quests 7495/7496 Alliance, 7490/7491 Horde in gamedata). side = only that
+		-- faction sees the row (ForeverDungeonGuide.lua loot loop).
+		{ item = 18423, boss = 10184, role = "FDG_ONY_L_HEAD", side = "Alliance" },
+		{ item = 18422, boss = 10184, role = "FDG_ONY_L_HEAD", side = "Horde" },
 	},
 }
 -- Step 2 (11 Dec 2026): The Barrow Deeps. Bosses 1-4 = barrow_B1 section 10, boss 5 = barrow_B2 section 9 (2 sources per
@@ -174,7 +179,10 @@ G[3052] = {
 		},
 		-- DB2 DungeonEncounter 3485 "Torment of the Sayaad" is AFGELEID to be this fight (B) -> not set as encounter.
 		{ npc = 259905, extraNpc = 259906, name = "Ravus and Darlissa",
-			does = { "FDG_BAR_7_D1", "FDG_BAR_7_D2", "FDG_BAR_7_D3" }, -- UM + WCF + tooltips
+			does = {
+				"FDG_BAR_7_D1", "FDG_BAR_7_D2", "FDG_BAR_7_D3", -- UM + WCF + tooltips
+				"FDG_BAR_7_D4", -- Ravish one-shots non-tanks: UM + TS (B; Rob via Sparring 16-12 "Advies")
+			},
 			tip = "FDG_BAR_7_T", -- UM + WCF (own tank each, far apart, stop charmed players)
 		},
 		-- Spelling Darkhallow: DB2 DungeonEncounter 3490 + WH + WCL + many guides (B, 16 Dec).
@@ -183,6 +191,7 @@ G[3052] = {
 				"FDG_BAR_8_D1", -- Shadow Strike on the tank: UM + tooltip 1292387
 				{ "FDG_BAR_8_D2", guess = true }, -- shadows + blink + Fan of Knives: UM only (kill guide)
 				{ "FDG_BAR_8_D3", guess = true }, -- Shadow Barrage + Avatar at ~20%: UM (+ datamine WM/RT)
+				{ "FDG_BAR_8_D4", guess = true }, -- kill the Avatar, Sonya -99%: UM only (Rob "Advies": with Assumption)
 			},
 			tip = "FDG_BAR_8_T", -- UM + another guide 16 Dec
 		},
@@ -234,6 +243,7 @@ G[2981] = {
 			does = {
 				"FDG_HY_3_D1", -- acid: TT 1263733/1263738 + CC
 				"FDG_HY_3_D2", -- Unstable Possession 1287664: TT + WFB 15 Dec + WBF 16 Dec (RAIDCHECK B; was guess)
+				"FDG_HY_3_D3", -- Kathris comes out, flies off at 40% = won: WFB 15 Dec + WBF 16 Dec + WHB (B; Rob "Advies")
 			},
 			tip = "FDG_HY_3_T", -- acid pools: WBF 16 Dec + WHB 16 Dec + TT 1263738 (RAIDCHECK B; was guess)
 		},

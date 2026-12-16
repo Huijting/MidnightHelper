@@ -875,6 +875,7 @@ for k, v in pairs({
 	FDG_ONY_L4 = "für Jäger, Magier und Druiden",
 	FDG_ONY_L5 = "für Paladine, Schurken und Priester",
 	FDG_ONY_L6 = "für Krieger, Schamanen und Hexenmeister",
+	FDG_ONY_L_HEAD = "startet eine Quest in deiner Hauptstadt (wähle Hals, Ring oder Schmuck)",
 	-- The Barrow Deeps (11 Dec 2026). Measured deDE wowf 1.60.1.71346: ItemSparse 277136/277154, Map 2974, Faction 2819,
 	-- AreaTable 16/618, SpellName 1328906 (Liebeskrank); Wowhead Forever quest 96265 (title + NPC Thera Duskwhisper in its text).
 	-- Boss spells (Bitter Cold ... Spirits of Vengeance): not in DB2 71346; Wowhead Forever deDE gives the English name. Kept English.
@@ -916,10 +917,12 @@ for k, v in pairs({
 	FDG_BAR_7_D2 = "Heartbreak tötet einen bezauberten Spieler sofort.",
 	FDG_BAR_7_D3 = "Passion Nova: 2 Sekunden Zauberzeit, dann trifft sie jeden Spieler im Umkreis von 30 Metern mit Schattenschaden.",
 	FDG_BAR_7_T = "Gebt jedem Boss einen eigenen Tank und haltet die beiden Bosse weit auseinander. Stoppt bezauberte Spieler mit Wurzeln, Verlangsamungen oder Betäubungen.",
+	FDG_BAR_7_D4 = "Hinreißen trifft so hart, dass nur ein Tank es überlebt.",
 	FDG_BAR_8_D1 = "Shadow Strike: ein Dolch, der weiter Schaden verursacht, dich um 25% verlangsamt und deine Rüstung um 95% senkt.",
 	FDG_BAR_8_D2 = "Schatten bedecken den Schlachtzug und verletzen jede Sekunde alle. Ab und zu teleportiert sie sich zu einem Spieler und trifft alle um sie herum mit Dolchfächer.",
 	FDG_BAR_8_D3 = "Schattensperrfeuer trifft drei Stellen, stößt Spieler zurück und hinterlässt Schattenpfützen. Bei etwa 20% Gesundheit erscheint ein Avatar of Vengeance, mit Spirits of Vengeance, die man nicht verletzen kann.",
 	FDG_BAR_8_T = "Raus aus Schattenpfützen, und zwar schnell.",
+	FDG_BAR_8_D4 = "Tötet den Avatar of Vengeance schnell: Solange er lebt, erleidet Sonya kaum Schaden.",
 	FDG_BAR_L_SHARD = "alle (einer der fünf Splitter für die Brosche der Wächterinnen)",
 	FDG_BAR_L_TANK = "Tank (Plattenhandschuhe)",
 	FDG_BAR_L_HUNTER = "Jäger",
@@ -948,6 +951,7 @@ for k, v in pairs({
 	FDG_HY_3_D1 = "Er spuckt Säurebälle. Jeder fügt allen in der Nähe der Einschlagstelle Schattenschaden zu.",
 	FDG_HY_3_D2 = "Jedes Mal, wenn Kathris ihn zurückholt, verursacht er 5% mehr Schaden, erleidet aber auch 20% mehr.",
 	FDG_HY_3_T = "Tritt aus der Säure am Boden.",
+	FDG_HY_3_D3 = "Wenn Gharalis stirbt, kommt Kathris heraus. Greift sie an: Bei 40% fliegt sie davon, und der Kampf ist gewonnen.",
 	FDG_HY_4_D1 = "Der Kampf beginnt, wenn sie bei etwa 40% Gesundheit ist. Bei 30%, 20% und 10% ruft sie Fragmented Souls (5, dann 8, dann 10). Tötet die Seelen, bevor sie sie erreichen.",
 	FDG_HY_4_D2 = "Verschleiernder Blitz stapelt sich auf dem Tank, und jeder Stapel lässt den nächsten härter treffen. Die Tanks wechseln sich ab.",
 	FDG_HY_4_D3 = "Schriller Schrei sperrt dein Zaubern: Unterbrich ihn. Gequälter Verstand ist ein Fluch: Entferne ihn.",

@@ -35,6 +35,18 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 16 dec (raidgids: vier nieuwe regels) — FOREVER (`/reload` is genoeg)
+
+Rob via Sparring 16-12, op de 7 voorstellen: *"Advies"*.
+- [ ] **Onyxia's Lair**, lootlijst: onderaan staat nu de Head of Onyxia, "starts a quest in your capital (pick a neck,
+  ring or trinket)". Je ziet alleen het hoofd van je eigen factie (Alliance 18423, Horde 18422). Probeer het op een
+  Horde- én een Alliance-character.
+- [ ] **The Barrow Deeps**, Ravus and Darlissa: nieuwe regel "Ravish hits so hard that only a tank survives it."
+- [ ] Barrow Deeps, Sonya Darkhallow: nieuwe regel met "Assumption:" ervoor: "Kill the Avatar of Vengeance fast …".
+- [ ] **Hyjal Summit**, Gharalis: nieuwe regel "When Gharalis dies, Kathris comes out. Hit her: at 40% she flies off,
+  and the fight is won."
+- [ ] In een andere taal (bv. Deutsch): "Ravish" heet daar "Hinreißen" (de naam uit je eigen spel).
+
 ## 16 dec (raidgids: controleronde Onyxia + Hyjal + Barrow Deeps) — FOREVER (`/reload` is genoeg)
 
 Rob (in /mhtest): *"inmiddels zal er wel meer info zijn dus uitzoeken, dat geld voor elke dungeon en raid"*.

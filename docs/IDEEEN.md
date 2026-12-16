@@ -1956,6 +1956,15 @@ gebruiken."* Uitslag (bouwchat 15-11, alleen op main, NIET in het spel gezien):
 Hier komt wat Rob goedkeurt, ook wat hij rechtstreeks in de bouwchat vraagt (Rob, 10 nov: *"ja we willen het op 1
 lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met de commit erbij. Na zijn test naar **Af**.
 
+### Forever: raidgids controleronde + vier nieuwe regels — ✅ JA, GEBOUWD 16 dec, wacht op test
+- Bron: Rob in /mhtest: *"inmiddels zal er wel meer info zijn dus uitzoeken, dat geld voor elke dungeon en raid"*; op de
+  7 voorstellen via Sparring 16-12, letterlijk: *"Advies"*. Spel: F. Voor wie: iedereen die de bazengids opent.
+- Wat: rondes A+B voor Onyxia, Hyjal, Barrow Deeps (`docs/forever/RAIDCHECK_*`); bevestigde fouten hersteld, veel
+  "Assumption:"-labels eraf. Nieuw: Head of Onyxia (per factie), Ravish, Sonya's Avatar (Assumption), Kathris na Gharalis.
+- Later (Rob: Advies): tier-tokens + Tome of Tranquilizing Shot; Umbrinoth-bazenkaart. Nee: datumregel vervangen.
+- Open: clientnamen in de oudere raidregels (de/fr/es/pt/ru), dungeons (pas na Sparrings ja).
+- Stand: GEBOUWD (Bouwchat 16-12 (3), `/reload`). TESTLIJST "16 dec (raidgids: …)" (drie secties).
+
 ### Forever: raidgids zonder verlopen datumregels — ✅ JA, GEBOUWD 16 dec, wacht op test
 - Bron: Rob via Sparring 16-12, letterlijk: *"Ook zag ik dat we dingen hebben, bijvoorbeeld tot 10 december: deze
   dungeon of deze raid bekeken. Het is inmiddels natuurlijk alweer bijna een week verder, dus die moet wel standaard ook
