@@ -79,6 +79,10 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      is."* GEMETEN: de hele lijst stond alleen in de tooltip van het level-rondje (ForeverOverview.lua FillNow). Nu:
      `n.textHover` over naam + "+ N more" met dezelfde tooltip (één spell per regel) + klik = trainer-pagina (met Back).
      Op "Now": de afgekapte regel (main.title) heel in de tooltip. Nieuwe key FOV_TIP_NODE_CLICK (en/nl/de/fr/es/pt/ru).
+     RONDE 2 (Rob: hover werkt GEMETEN; *"De klik, dat werkt niet."*): textHover is nu een Button (OnClick,
+     RegisterForClicks, framelevel +5) en er is `n.iconBtn` over het icoon (spell-tooltip + klik). Oorzaak van de dode
+     klik NIET GEMETEN (AFGELEID: een Frame met OnMouseUp). `n.sub` loopt nu door (max. 3 regels). Naar het level
+     springen kan de trainer-pagina niet (geen springpunt): gezegd in TESTLIJST.
    - GROEPSPANEEL-STAP, Rob letterlijk: *"Zet hij hem dan automatisch open, of kunnen we dan een voorbeeld ervoor
      maken?"* (Sparrings besluit: tijdelijk open in solo-vorm). ForeverPartyPanel.lua: `preview` (niet opgeslagen) in
      Wanted(); `ns.ForeverPartyPanelPreview(on)` weigert in een gevecht (secure knoppen). Tour.lua: stappen kunnen nu

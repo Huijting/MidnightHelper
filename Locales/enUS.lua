@@ -6263,7 +6263,7 @@ ns._mhLocales.enUS = {
 	FOV_TIP_CHIP_LATER = "A level still ahead of you (grey).",
 	FOV_TIP_NODE_NOW = "You are here. The line below is the first thing in Do this now.",
 	FOV_TIP_NODE_FMT = "New at the trainer: %s",
-	FOV_TIP_NODE_CLICK = "Click the name for the trainer page with all of them.",
+	FOV_TIP_NODE_CLICK = "Click: the trainer page with all of them.",
 	-- 17 Nov 2026: the Class quests page of the overview (step 2 of the house style).
 	FOV_CQP_INTRO = "Every quest your class gets, in level order. They give spells or items you cannot buy at a trainer. The first one only takes you to your trainer.",
 	FOV_CQP_NONE = "No class quests found for your class and side.",

@@ -39,10 +39,13 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 
 Rob via Sparring 16-12: *"Bij 30 [Bash] en 8 meer kan ik er niet op klikken om te kijken wat er werkelijk meer is."* en
 over het groepspaneel in de rondleiding: *"Zet hij hem dan automatisch open, of kunnen we dan een voorbeeld ervoor maken?"*
-- [ ] MH-venster → Now → onderin "Your path". Ga met je muis op de naam of op "+ 8 more" staan: een tooltip met ALLE
-      spells van dat level, één per regel.
-- [ ] Klik op die naam of op "+ 8 more": de trainer-pagina gaat open. Links staat "Back" om terug te gaan.
-- [ ] Bij "Now" (het eerste rondje): muis op de afgekapte regel ("You have 1 unused Leg…") laat de hele zin zien.
+- [x] (Rob in het spel, 16 dec, via Sparring: *"Wanneer ik mijn muis bij +7 [more] hou, zie ik inderdaad een lijst met
+      alles."*) MH-venster → Now → onderin "Your path": muis op de naam of op "+ 8 more" = tooltip met ALLE spells.
+- [ ] RONDE 2 (Rob: *"De klik, dat werkt niet."*, nu echte knoppen): klik op de naam, op "+ 8 more" of op het
+      spell-icoon: de trainer-pagina gaat open. Links staat "Back" om terug te gaan. (Naar het juiste level springen
+      doet hij niet: de trainer-pagina heeft geen springpunt per level.)
+- [ ] Bij "Now" (het eerste rondje): de regel onder "Now" loopt nu door over max. 3 regels ("You have 1 unused Legacy
+      Points. Open … and pick a perk."), en met de muis erop staat de hele zin ook in de tooltip.
 - [ ] Rondleiding met het groepspaneel UIT (Quiet helpers): typ `/mh tour`, klik Next tot "The group panel". Het
       paneel verschijnt met alleen jouw rij, en de ballon zegt dat het alleen voor deze stap is. Klik Next (of Skip,
       of Escape): het paneel is weer weg.

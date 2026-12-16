@@ -2810,20 +2810,37 @@ local function Build()
 		n.sub = Text(f.path, "text", 12, A.dim)
 		n.sub:SetPoint("TOPLEFT", n.name, "BOTTOMLEFT", 0, -1)
 		n.sub:SetWidth(colW - 44)
-		n.sub:SetWordWrap(false)
+		-- 16 Dec 2026 (Rob: "De afgekapte regel zal zeer waarschijnlijk de lengte zijn"): the line may run on, up to 3
+		-- lines (the card has room under the nodes); the whole text also stays in the tooltip.
+		n.sub:SetWordWrap(true)
+		if n.sub.SetMaxLines then
+			n.sub:SetMaxLines(3)
+		end
 		-- 16 Dec 2026 (Rob, via Sparring 16-12, letterlijk: "Bij 30 [Bash] en 8 meer kan ik er niet op klikken om te kijken
 		-- wat er werkelijk meer is."): the whole list was only on the level circle's tooltip. Now the name and the "+ N more"
 		-- line carry it too (one spell per line), and a click opens the trainer page. On "Now": the full, uncut line.
-		n.textHover = CreateFrame("Frame", nil, f.path)
-		n.textHover:SetPoint("TOPLEFT", n.name, "TOPLEFT", 0, 0)
-		n.textHover:SetPoint("BOTTOMRIGHT", n.sub, "BOTTOMRIGHT", 0, 0)
-		Tip(n.textHover)
-		n.textHover:SetScript("OnMouseUp", function(self)
+		-- Round 2 (Rob: "De klik, dat werkt niet."): a plain Frame with OnMouseUp gave the tooltip but no click in his
+		-- test. Now real Buttons (OnClick), one over the text and one over the icon (that one keeps the game's own spell
+		-- tooltip). Both open the trainer page.
+		local function OpenPage(self)
 			if self.page then
 				backTo = { page = "now" }
 				ns.ShowForeverOverviewPage(self.page)
 			end
-		end)
+		end
+		n.textHover = CreateFrame("Button", nil, f.path)
+		n.textHover:SetPoint("TOPLEFT", n.name, "TOPLEFT", 0, 0)
+		n.textHover:SetPoint("BOTTOMRIGHT", n.sub, "BOTTOMRIGHT", 0, 0)
+		n.textHover:SetFrameLevel(f.path:GetFrameLevel() + 5)
+		n.textHover:RegisterForClicks("LeftButtonUp")
+		Tip(n.textHover)
+		n.textHover:SetScript("OnClick", OpenPage)
+		n.iconBtn = CreateFrame("Button", nil, f.path)
+		n.iconBtn:SetAllPoints(n.icon)
+		n.iconBtn:SetFrameLevel(f.path:GetFrameLevel() + 5)
+		n.iconBtn:RegisterForClicks("LeftButtonUp")
+		Tip(n.iconBtn)
+		n.iconBtn:SetScript("OnClick", OpenPage)
 		f.path.nodes[i] = n
 	end
 	-- Legend: the colours the nodes really use (Rob's screenshot: three chips, but the nodes used one colour).
@@ -6155,7 +6172,7 @@ function ns.ForeverOverviewFill(refresh)
 	end
 	for i, n in ipairs(f.path.nodes) do
 		local d = nodes[i]
-		local parts = { n.ring, n.dot, n.num, n.icon, n.name, n.sub, n.hover, n.textHover }
+		local parts = { n.ring, n.dot, n.num, n.icon, n.name, n.sub, n.hover, n.textHover, n.iconBtn }
 		if d then
 			for _, t in ipairs(parts) do
 				t:Show()
@@ -6166,6 +6183,7 @@ function ns.ForeverOverviewFill(refresh)
 				n.ring:SetColorTexture(r, g, b, 1)
 				n.num:SetTextColor(r, g, b)
 				n.icon:Hide()
+				n.iconBtn:Hide()
 				n.icon.tipSpell = nil
 				n.name:SetPoint("TOPLEFT", n.ring, "BOTTOMLEFT", 0, -12)
 				n.name:SetText(ns:L("FOV_PATH_NOW"))
@@ -6196,6 +6214,10 @@ function ns.ForeverOverviewFill(refresh)
 				n.textHover.tipTitle = n.hover.tipTitle
 				n.textHover.tipBody = n.hover.tipBody
 				n.textHover.page = "trainer"
+				-- The icon button: the game's own spell tooltip, our "click" line under it.
+				n.iconBtn.tipSpell = d.list[1].id
+				n.iconBtn.tipBody = ns:L("FOV_TIP_NODE_CLICK")
+				n.iconBtn.page = "trainer"
 			end
 		else
 			for _, t in ipairs(parts) do

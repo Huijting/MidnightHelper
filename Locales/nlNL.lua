@@ -5143,7 +5143,7 @@ ns._mhLocales.nlNL = {
 	FOV_TIP_CHIP_LATER = "Een level dat nog komt (grijs).",
 	FOV_TIP_NODE_NOW = "Hier ben je. De regel eronder is het eerste uit Doe dit nu.",
 	FOV_TIP_NODE_FMT = "Nieuw bij de trainer: %s",
-	FOV_TIP_NODE_CLICK = "Klik op de naam voor de trainerpagina met ze allemaal.",
+	FOV_TIP_NODE_CLICK = "Klik: de trainerpagina met ze allemaal.",
 	-- 17 nov 2026: de pagina Class quests in het overzicht (stap 2 van de huisstijl).
 	FOV_CQP_INTRO = "Elke quest die je class krijgt, op volgorde van level. Ze geven spells of spullen die je niet bij een trainer koopt. De eerste brengt je alleen naar je trainer.",
 	FOV_CQP_NONE = "Geen class-quests gevonden voor je class en kant.",

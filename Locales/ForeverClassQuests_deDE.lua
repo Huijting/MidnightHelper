@@ -595,7 +595,7 @@ for k, v in pairs({
 	FOV_TIP_CHIP_LATER = "Eine Stufe, die noch vor dir liegt (grau).",
 	FOV_TIP_NODE_NOW = "Hier bist du. Die Zeile darunter ist das Erste aus Mach das jetzt.",
 	FOV_TIP_NODE_FMT = "Neu beim Lehrer: %s",
-	FOV_TIP_NODE_CLICK = "Klick auf den Namen für die Lehrerseite mit allen.",
+	FOV_TIP_NODE_CLICK = "Klick: die Lehrerseite mit allen.",
 	FOV_CQP_INTRO = "Jede Quest, die deine Klasse bekommt, nach Stufe sortiert. Sie geben Zauber oder Gegenstände, die du bei keinem Lehrer kaufen kannst. Die erste führt dich nur zu deinem Lehrer.",
 	FOV_CQP_NONE = "Keine Klassenquests für deine Klasse und deine Fraktion gefunden.",
 	FOV_CQP_COUNT_FMT = "%d von %d erledigt",

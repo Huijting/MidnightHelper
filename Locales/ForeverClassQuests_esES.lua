@@ -635,7 +635,7 @@ for k, v in pairs({
 	FOV_TIP_CHIP_LATER = "Un nivel que aún tienes por delante (gris).",
 	FOV_TIP_NODE_NOW = "Estás aquí. La línea de abajo es lo primero de Haz esto ahora.",
 	FOV_TIP_NODE_FMT = "Nuevo con el instructor: %s",
-	FOV_TIP_NODE_CLICK = "Haz clic en el nombre para ver la página del instructor con todos.",
+	FOV_TIP_NODE_CLICK = "Clic: la página del instructor con todos.",
 	FOV_CQP_INTRO = "Todas las misiones que recibe tu clase, por orden de nivel. Dan hechizos u objetos que no puedes comprar a un instructor. La primera solo te lleva a tu instructor.",
 	FOV_CQP_NONE = "No se han encontrado misiones de clase para tu clase y tu bando.",
 	FOV_CQP_COUNT_FMT = "%d de %d hechas",
