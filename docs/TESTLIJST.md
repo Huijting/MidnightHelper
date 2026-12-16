@@ -35,6 +35,15 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 16 dec (Quiet helpers: drie nieuwe schakelaars) — FOREVER (`/reload` is genoeg)
+
+Sparring 16-12, met Robs Discord-belofte (12 dec): *"Every line, window and warning has its own switch there."*
+- [ ] MH-venster → tandwiel → Quiet helpers. Na "Offer the tour once" staan nu: **Tank alarm**, het **groepspaneel**
+      (die stond eerst alleen op Dungeons & group) en **Seconds left on the group panel**.
+- [ ] Zet "Seconds left on the group panel" uit met een debuff-rand in beeld: het getal verdwijnt, de rand blijft.
+      Weer aan: het getal komt terug. `/mh partytargets check` zegt bij uit "switched off (Quiet helpers)".
+- [ ] Zet "Tank alarm" aan of uit: `/mh threat alarm` zegt hetzelfde.
+
 ## 16 dec (tank-alarm + meting doel van groepsleden) — FOREVER (`/reload` is genoeg)
 
 Rob via Sparring 16-12: *"beide ja"*. Met een TANK-character (groepsrol Tank, of richting Protection / Feral als beer).

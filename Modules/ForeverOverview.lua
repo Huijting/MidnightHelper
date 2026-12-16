@@ -1621,6 +1621,18 @@ local QUIET = {
 	Q("FTOUR_OFFER_SW", "FTOUR_OFFER_SW_DESC", {
 		get = function() return ns.IsForeverTourOfferOn and ns.IsForeverTourOfferOn() end,
 		set = function(on) if ns.SetForeverTourOffer then ns.SetForeverTourOffer(on) end end }),
+	-- 16 Dec 2026 (Sparring 16-12; Rob's Discord promise of 12 Dec: "Every line, window and warning has its own switch
+	-- there"): the tank alarm (ForeverThreat.lua; off until chosen), the small group panel (until now only on the
+	-- Dungeons & group page) and its countdown on the debuff edge (ForeverPartyPanel.lua).
+	Q("FTANKALARM_SW", "FTANKALARM_SW_DESC", {
+		get = function() return ns.IsForeverTankAlarmOn and ns.IsForeverTankAlarmOn() end,
+		set = function(on) if ns.SetForeverTankAlarm then ns.SetForeverTankAlarm(on) end end }),
+	Q("SET_FOREVER_PARTY_TITLE", "SET_FOREVER_PARTY_DESC", {
+		get = function() return ns.IsForeverPartyPanelOn and ns.IsForeverPartyPanelOn() end,
+		set = function(on) if ns.SetForeverPartyPanel then ns.SetForeverPartyPanel(on) end end }),
+	Q("FPARTY_DUR_SW", "FPARTY_DUR_SW_DESC", {
+		get = function() return ns.IsForeverPartyCountdownOn and ns.IsForeverPartyCountdownOn() end,
+		set = function(on) if ns.SetForeverPartyCountdown then ns.SetForeverPartyCountdown(on) end end }),
 	-- 26 Nov 2026 (Rob via Sparring: "2 ja"): heals on a click on DandersFrames (ForeverClickCast.lua). Off by default.
 	{ head = "FCLICK_HEAD" },
 	Q("FCLICK_SW", "FCLICK_SW_DESC", {

@@ -17,6 +17,19 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 
 ## ▶▶▶ 16 dec (Bouwchat 16-12) — de stand
 
+🔕 **QUIET HELPERS: 3 SCHAKELAARS ERBIJ (Bouwchat 16-12 (2))** — Sparring 16-12, met Robs Discord-belofte aan Samtat
+   (12 dec): *"Every line, window and warning has its own switch there."* Geen release.
+   - GEMETEN in ForeverOverview.lua (Quiet-lijst): afstandsband (FRANGE_SW), schild-balk (FSHIELD_SW) en de
+     rondleidingsvraag (FTOUR_OFFER_SW) stonden er al. Ontbraken: het tank-alarm, het aftelcijfer, en het groepspaneel
+     zelf (stond alleen op Dungeons & group, GROUP_SWITCHES). Alle drie toegevoegd na FTOUR_OFFER_SW.
+   - Aftelcijfer: `ns.db.foreverPartyCountdown` (nil/true = aan, false = uit); `ns.SetForeverPartyCountdown` geeft de al
+     gebouwde vakjes ClearDurationText/SetDurationText (lijst durSlots). Nieuwe teksten FTANKALARM_SW_DESC, FPARTY_DUR_SW,
+     FPARTY_DUR_SW_DESC in 7 talen (zelf; de/fr/es/pt/ru-woord voor debuff AFGELEID, niet gemeten in GlobalStrings).
+   - TESTLIJST "16 dec (Quiet helpers: drie nieuwe schakelaars)".
+   - ✅ Daarmee is de bouwchat KLAAR voor vandaag: geen open bouwklus. Volgende stappen hangen af van Robs tests
+     (Legacy-klik, aftelcijfer + colorprobe voor geel/rood, tank-alarm, partyprobe voor idee 2). Legacy-adviesregel:
+     wacht op Robs besluit.
+
 🛡️ **TANK-ALARM + PARTYPROBE (Bouwchat 16-12 (2))** — Rob via Sparring 16-12: *"beide ja"*. Legacy-adviesregel NIET
    gebouwd (Rob besliste nog niet). Geen release.
    - GEMETEN (Forever DB2 GlobalStrings 71427, 6 talen): COMBAT_THREAT_DECREASE_2 "Losing Threat" (de Bedrohung sinkt,

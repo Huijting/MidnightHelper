@@ -128,6 +128,45 @@ local DT_WASH = { Poison = { 0.02, 0.45, 0.02 }, Curse = { 0.40, 0.02, 0.60 }, D
 	Magic = { 0.05, 0.30, 0.60 }, Bleed = { 0.62, 0.010, 0.006 }, None = { 0.62, 0.010, 0.006 } }
 local colorState -- nil = no slot painted yet; else what the last slot got (for /mh partytargets check)
 local durState -- the same for the countdown (16 Dec 2026)
+local durSlots = {} -- { slot, fs } per painted slot, so the Quiet helpers switch reaches the ones already built
+
+-- 16 Dec 2026 (Sparring 16-12, Rob's Discord promise of 12 Dec: "Every line, window and warning has its own switch"):
+-- the countdown has its own switch in Quiet helpers. On by default (it only shows with the edge).
+function ns.IsForeverPartyCountdownOn()
+	return not (type(ns.db) == "table" and ns.db.foreverPartyCountdown == false)
+end
+
+--- Hand the font string to the engine (on) or take it back (off).
+local function DurApply(slot, fs, on)
+	if not on then
+		if slot.ClearDurationText then
+			pcall(slot.ClearDurationText, slot)
+		end
+		fs:Hide()
+		durState = "switched off (Quiet helpers)"
+		return
+	end
+	fs:Show()
+	local okD, err = pcall(slot.SetDurationText, slot, fs)
+	if not okD then
+		-- The wrapper passes securecopy(options) on; if a nil table is refused, an empty one is the same request.
+		local okE, err2 = pcall(slot.SetDurationText, slot, fs, {})
+		okD, err = okE, (okE and nil) or (tostring(err) .. " / with {}: " .. tostring(err2))
+	end
+	durState = okD and "on (white, counted by the game)" or ("SetDurationText failed: " .. tostring(err))
+	if not okD then
+		fs:Hide()
+	end
+end
+
+function ns.SetForeverPartyCountdown(on)
+	if type(ns.db) == "table" then
+		ns.db.foreverPartyCountdown = on and true or false
+	end
+	for _, d in ipairs(durSlots) do
+		DurApply(d.slot, d.fs, on and true or false)
+	end
+end
 
 local function DtOptions(map, withMap)
 	local style = Enum and Enum.CustomAuraButtonDispelTypeTextureStyle
@@ -225,16 +264,8 @@ local function PaintSlot(slot)
 		fs:SetPoint("RIGHT", canvas, "RIGHT", -50, 0)
 		fs:SetJustifyH("RIGHT")
 		fs:SetTextColor(1, 1, 1, 1)
-		local okD, err = pcall(slot.SetDurationText, slot, fs)
-		if not okD then
-			-- The wrapper passes securecopy(options) on; if a nil table is refused, an empty one is the same request.
-			local okE, err2 = pcall(slot.SetDurationText, slot, fs, {})
-			okD, err = okE, (okE and nil) or (tostring(err) .. " / with {}: " .. tostring(err2))
-		end
-		durState = okD and "on (white, counted by the game)" or ("SetDurationText failed: " .. tostring(err))
-		if not okD then
-			fs:Hide()
-		end
+		durSlots[#durSlots + 1] = { slot = slot, fs = fs }
+		DurApply(slot, fs, ns.IsForeverPartyCountdownOn())
 	else
 		durState = "the slot has no SetDurationText"
 	end
