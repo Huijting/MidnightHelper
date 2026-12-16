@@ -35,7 +35,7 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
-## 16 dec (raidgids: controleronde Onyxia + Hyjal) — FOREVER (`/reload` is genoeg)
+## 16 dec (raidgids: controleronde Onyxia + Hyjal + Barrow Deeps) — FOREVER (`/reload` is genoeg)
 
 Rob (in /mhtest): *"inmiddels zal er wel meer info zijn dus uitzoeken, dat geld voor elke dungeon en raid"*.
 - [ ] Bazengids → Raids → **Onyxia's Lair**: de tip zegt nu "Taunt works on her, but give the tank a head start anyway."
@@ -46,6 +46,9 @@ Rob (in /mhtest): *"inmiddels zal er wel meer info zijn dus uitzoeken, dat geld 
   Bij Council: Sendariel casts Hurricane; Tranquilizing Shot haalt Baelin's Tiger's Fury weg.
 - [ ] Hyjal: Gharalis, Sylvestris, Council en Nythus hebben bijna geen "Assumption:" meer. Ancient of Decay heeft er
   nu één (de paddenstoelen).
+- [ ] **The Barrow Deeps**: bij Del'lynar Songwood en Ravus and Darlissa staat geen "Assumption:" meer. Bij Sonya
+  Darkhallow nog twee regels met "Assumption:" (Fan of Knives, Avatar of Vengeance bij ongeveer 20%). Bovenaan bij de
+  deur: "Only the player who makes the brooch needs Honored …". Bij Umbrinoth: "He only appears after Sonya …".
 - [ ] In een Hyjal-run: na de Time-Lost Battalion krijgt die nu ook een vinkje (als het spel ENCOUNTER_END stuurt).
   `/mh bosses runs` zegt per baas hoe hij is afgevinkt.
 

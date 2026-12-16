@@ -29,8 +29,17 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      erbij: 5_D3 (alleen MOB). Encounter-id's 3337-3349 in de data (DB2 build 71427, GEMETEN door B) → ook Time-Lost
      Battalion kan nu een vinkje krijgen (ENCOUNTER_END; of Forever dat stuurt: NIET GEMETEN). Spellnamen per taal
      GEMETEN (Prismatic Aegis 1291148, Serrated Barb 1287976, Tiger's Fury); "Druid of the Claw" Engels (npc niet in DB2).
-   - **Barrow Deeps**: ronde A klaar (bazen 6-8 + Umbrinoth verslagen 15-16 dec, npc 259913; spelling Darkhallow);
-     ronde B liep tegen de beurtengrens, verslag gevraagd. NOG NIET GEBOUWD.
+   - **Barrow Deeps GEBOUWD**: bazen 6-8 + Umbrinoth verslagen 15-16 dec (GEMETEN door A en B: WCL/AWF/UM). Guess eraf:
+     INFO_UMBRINOTH_HOW, 3_D4, 5_D4, 6_D1-3, 6_T, 7_D1-3, 7_T, 8_D1, 8_T. Herschreven (mh-writer, 7 talen): INFO_DOOR
+     (alleen wie de broche maakt heeft Honored nodig), INFO_UMBRINOTH_HOW (na Sonya: lijk opwekken, praten, gang in),
+     6_T, 7_D1, 7_T, 8_D2, 8_D3 (8_D2/8_D3 blijven guess: één kill-gids, UM). Sonya encounter = 3490 (DB2, B).
+     Ravus "Torment of the Sayaad" 3485 is AFGELEID → NIET in de data. Spelling Darkhallow GEMETEN. Ronde B kwam niet
+     toe aan bazen 1-5 (behalve 2_D1/D3, 3_D1, 5_T: klopt) en INFO_BLACKMAW → die zijn NIET opnieuw nagelopen.
+     check_drift nlNL: 2 sleutels gemarkeerd. ⚠️ check_drift ziet de ForeverClassQuests_*-packs niet ("onvertaald").
+   - ⚠️ **Open, hele soort** (mh-writer zag het): in de/fr/es/pt/ru staan in OUDERE raidgids-regels nog Engelse
+     spellnamen (Arcane Vulnerability, Arcane Orb, Heartbreak, Passion Nova, Shadow Strike …), terwijl de nieuwe regels
+     de clientnaam hebben. Tegen de clientnaam-regel. Niet gerepareerd; aparte klus (één dekkingscontrole over alle
+     FDG_-regels van de raids).
    - **Nieuwe teksten, wachten op Sparring** (NIET gebouwd): Head of Onyxia (18423/18422, quest in je hoofdstad); Hyjal
      Gharalis-start met parels + Kathris tot 40%; tier-tokens Kathris/Wild King + Tome of Tranquilizing Shot.
    - TESTLIJST "16 dec (raidgids: controleronde Onyxia + Hyjal)".

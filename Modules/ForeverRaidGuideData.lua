@@ -126,7 +126,9 @@ G[3052] = {
 		-- Umbrinoth in en/de/fr/es/esMX/pt, ru Мраконот. npc id: NOT known -> no boss card, an info line.
 		"FDG_BAR_INFO_UMBRINOTH",
 		-- How he appears: only Wowhead news + 3 mirrors (blue-post watcher 16 Dec), plus the DB2 order -> guess.
-		{ "FDG_BAR_INFO_UMBRINOTH_HOW", guess = true },
+		-- 16 Dec review round (RAIDCHECK_BAR A + B agree): after Sonya, resurrect her corpse, talk, follow the passage
+		-- (UM, HS, EC, WFB, TS; maybe one shared origin, B counts it as 2). npc 259913. guess removed.
+		"FDG_BAR_INFO_UMBRINOTH_HOW",
 		-- Five shards from the first five bosses -> Corrupted Gemstone 277154 -> quest 96265 to Thera Duskwhisper in
 		-- Winterspring: MN + GC + TK, item and quest tooltips GEMETEN (B2 section 8).
 		"FDG_BAR_INFO_BROOCH",
@@ -147,7 +149,7 @@ G[3052] = {
 		{ npc = 259902, name = "Khalith the Dreadspinner",
 			does = {
 				"FDG_BAR_3_D1", "FDG_BAR_3_D2", "FDG_BAR_3_D3",
-				{ "FDG_BAR_3_D4", guess = true }, -- slow Khalith: K only (B1: "advies: wordt de tip bij een tweede bron")
+				"FDG_BAR_3_D4", -- slow the small spider: K 9 Dec + WCF 16 Dec (RAIDCHECK_BAR B; was guess)
 			},
 			tip = "FDG_BAR_3_T",
 		},
@@ -158,22 +160,31 @@ G[3052] = {
 		{ npc = 259907, name = "Amethrax",
 			does = {
 				"FDG_BAR_5_D1", "FDG_BAR_5_D2", "FDG_BAR_5_D3",
-				{ "FDG_BAR_5_D4", guess = true }, -- back to a wall: MN only
+				"FDG_BAR_5_D4", -- back to a wall: MN 10 Dec + WCF 16 Dec (RAIDCHECK_BAR B; was guess)
 			},
 			tip = "FDG_BAR_5_T", -- MN + tooltip (cone GEMETEN)
 		},
-		-- 6-8: from the spell tooltips only (GEMETEN); what they mean in the fight is AFGELEID -> guess.
+		-- 6-8: 11 Dec from the spell tooltips only -> all guess. 16 Dec review round (RAIDCHECK_BAR A + B): all three
+		-- beaten on 15-16 Dec (WCL/AWF/UM); lines checked against a kill guide (UM) + WCF. Guess removed where B
+		-- confirmed with 2 sources; 6_T and 7_T rewritten to the 2-source tip of B; 8_D2/8_D3 rewritten (B: the old
+		-- Shadowstep/Shadow Wave line was "not cast in the kills so far") but stay guess: one kill guide only.
 		{ npc = 259911, name = "Del'lynar Songwood",
-			does = { { "FDG_BAR_6_D1", guess = true }, { "FDG_BAR_6_D2", guess = true }, { "FDG_BAR_6_D3", guess = true } },
-			tip = { "FDG_BAR_6_T", guess = true },
+			does = { "FDG_BAR_6_D1", "FDG_BAR_6_D2", "FDG_BAR_6_D3" }, -- UM + TS + tooltips (B1)
+			tip = "FDG_BAR_6_T", -- UM + WCF
 		},
+		-- DB2 DungeonEncounter 3485 "Torment of the Sayaad" is AFGELEID to be this fight (B) -> not set as encounter.
 		{ npc = 259905, extraNpc = 259906, name = "Ravus and Darlissa",
-			does = { { "FDG_BAR_7_D1", guess = true }, { "FDG_BAR_7_D2", guess = true }, { "FDG_BAR_7_D3", guess = true } },
-			tip = { "FDG_BAR_7_T", guess = true },
+			does = { "FDG_BAR_7_D1", "FDG_BAR_7_D2", "FDG_BAR_7_D3" }, -- UM + WCF + tooltips
+			tip = "FDG_BAR_7_T", -- UM + WCF (own tank each, far apart, stop charmed players)
 		},
-		{ npc = 259912, name = "Sonya Darkhallow",
-			does = { { "FDG_BAR_8_D1", guess = true }, { "FDG_BAR_8_D2", guess = true }, { "FDG_BAR_8_D3", guess = true } },
-			tip = { "FDG_BAR_8_T", guess = true },
+		-- Spelling Darkhallow: DB2 DungeonEncounter 3490 + WH + WCL + many guides (B, 16 Dec).
+		{ npc = 259912, encounter = 3490, name = "Sonya Darkhallow",
+			does = {
+				"FDG_BAR_8_D1", -- Shadow Strike on the tank: UM + tooltip 1292387
+				{ "FDG_BAR_8_D2", guess = true }, -- shadows + blink + Fan of Knives: UM only (kill guide)
+				{ "FDG_BAR_8_D3", guess = true }, -- Shadow Barrage + Avatar at ~20%: UM (+ datamine WM/RT)
+			},
+			tip = "FDG_BAR_8_T", -- UM + another guide 16 Dec
 		},
 	},
 	-- All with "Dropped by" at this boss in the Wowhead Forever tooltip (B1 section 9, B2 section 3). Roles AFGELEID.
