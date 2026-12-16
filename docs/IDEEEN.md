@@ -26,6 +26,17 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever: afstandsband naar je target + schild-balk (ideeën uit MageKit, voor alle classes) — ✅ JA (Rob via Sparring 16-12) · GEBOUWD 16 dec, wacht op test (TESTLIJST "16 dec (afstandsband + schild-balk)")
+- Bron: Rob via Sparring 16-12, letterlijk: *"ja doe maar"*. Idee uit MageKit v1.6.6 (aydinfurkan, All Rights
+  Reserved): alleen het idee, geen code of data. Notion: "Ideeën uit MageKit (Forever) voor alle classes".
+- Gebouwd: `Modules/ForeverRange.lua` (afstand onder je target frame, gemeten met je EIGEN spells: Melee Range / "30 yd
+  range" / "Target too close (Auto Shot)" / "Out of range"; woorden uit de client zelf) en `Modules/ForeverShield.lua`
+  (balk onder je player frame: naam + seconden; start op je eigen cast, duur uit DB2). Beide NIEUW (herstart), beide
+  in Stille helpers, standaard UIT. `/mh distance [test|on|off]`, `/mh shield [test|on|off]`.
+- NIET GEMETEN in het spel: of de afstandschecks in een gevecht antwoorden (de diagnose bewaart het); hoeveel het
+  schild nog tegenhoudt is in Forever geheim (SecretReturns in Blizzards eigen API-docs), MH probeert het alleen te tonen.
+- Voor wie: N + V. Spel: F. Werk: middel (AFGELEID).
+
 ### Forever groepspaneel ook als je alleen bent + rechtsklik kiest zelf curse of poison (Rob, 15 dec) — ✅ JA (Rob via Sparring 15-12) · GEBOUWD 15 dec, wacht op test (TESTLIJST "15 dec (groepspaneel ook alleen + rechtsklik …)")
 - Bron: Rob via Sparring 15-12: *"Kan ik er ook voor kiezen om ons groep-paneeltje ook te zien als ik alleen ben, … en dat
   ik daar gewoon met mijn rechtermuisknop snel op kan drukken, zodat hij dan de juiste kiest curse of poison ?"*

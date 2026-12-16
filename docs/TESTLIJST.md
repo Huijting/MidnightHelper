@@ -35,6 +35,29 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 16 dec (afstandsband + schild-balk) — FOREVER (nieuwe bestanden → **WoW helemaal herstarten**)
+
+Rob via Sparring 16-12: *"ja doe maar"* (ideeën uit MageKit). Beide staan standaard UIT.
+
+**Afstandsband** (elke class):
+- [ ] Hoofdvenster → Quiet helpers → zet "Distance to your target" aan. Of typ `/mh distance on`.
+- [ ] Target een vijand. Onder je target frame staat een klein balkje: groen "Melee Range" of "30 yd range" (het getal
+      hangt af van je spells), rood "Out of range" als je te ver weg bent. Loop ernaartoe en weer weg: verandert het mee?
+- [ ] Hunter: ga heel dicht bij een vijand staan, maar net niet in melee (zo'n 5-8 stappen). Staat er oranje "Target too
+      close (Auto Shot)"?
+- [ ] Ook IN een gevecht: blijft het balkje kloppen? Typ dan in het gevecht `/mh distance`. Na het gevecht `/reload` en
+      zeg het tegen Sparring: die leest dan wat de game in en buiten een gevecht antwoordde.
+
+**Schild-balk** (Priest, Mage of Warlock):
+- [ ] Quiet helpers → zet "Shield bar" aan. Of typ `/mh shield on`.
+- [ ] Zet je schild op jezelf (Priest: Power Word: Shield op jezelf; Mage: Ice Barrier, Mana Shield, Fire Ward of
+      Frost Ward; Warlock: Shadow Ward). Onder je player frame komt een balk met de naam en de seconden. Hij loopt leeg.
+- [ ] Rechts op de balk staat misschien een getal: hoeveel het schild nog tegenhoudt. Staat het er? Klopt het ongeveer?
+- [ ] Priest: zet Power Word: Shield op iemand ANDERS. Nu komt er GEEN balk bij jou.
+- [ ] Doe het ook in een gevecht. Daarna `/mh shield`, `/reload` en zeg het tegen Sparring.
+- [ ] Geen schild bij de hand? `/mh shield test` laat de balk 20 seconden zien met "No shield right now".
+- [ ] Rechtsklik op het balkje of de band: "Switch this off" zet hem weer uit.
+
 ## 16 dec (Forever: Waylaid Crates en mage Study — terug uit het archief) — FOREVER (`/reload` is genoeg)
 
 Rob via Sparring 16-12, letterlijk: *"ik volg je advies"* (advies: nu testen; goed = de site-chat mag het op de site

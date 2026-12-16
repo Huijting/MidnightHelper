@@ -7421,6 +7421,17 @@ ns._mhLocales.enUS = {
 	-- 12 Dec 2026: the New choices card (NewChoices.lua "pulllight"); the light is off by default.
 	NEWC_PULL_BODY = "New: before a pull, a small light above the monster you target says whether it is easy (green), careful (orange) or risky (red). Off unless you turn it on.",
 	FPULL_SW_DESC = "Out of a fight, when you target a monster: a small light on top of its nameplate (no nameplate showing: above your target frame). Green = easy, orange = careful, red = risky. Hover it to see why: the level, elite or rare, other enemies close to you, your health and mana. Stays away when Scoutkin's own pull check is on.",
+	-- 16 Dec 2026: distance band + shield bar (ForeverRange.lua, ForeverShield.lua). The words ON the band come from the
+	-- client's own GlobalStrings; these keys are only the switch, its text, the chat lines and "no shield".
+	FRANGE_SW = "Distance to your target",
+	FRANGE_SW_DESC = "Under your target frame: how far your enemy target is, measured with your own spells. Green = a spell reaches (\"30 yd range\", or Melee Range), orange = too close for a spell with a minimum range (a Hunter's shots), red = out of range. Also in a fight.",
+	FRANGE_ON = "distance band on. It shows under your target frame when you target an enemy.",
+	FRANGE_OFF = "distance band off.",
+	FSHIELD_SW = "Shield bar",
+	FSHIELD_SW_DESC = "Under your player frame, while one of your own shields is up (Power Word: Shield on yourself, Ice Barrier, Mana Shield, Fire Ward, Frost Ward, Shadow Ward): its name and how many seconds are left. In a fight the game hides your buffs, so a shield that breaks early stays on the bar until its time runs out.",
+	FSHIELD_ON = "shield bar on. It shows under your player frame while one of your shields is up.",
+	FSHIELD_OFF = "shield bar off.",
+	FSHIELD_NONE = "No shield right now",
 	-- "I have 30 minutes" (ForeverTime.lua, 11 Dec 2026, Rob via Sparring: "1, 2 en 7.").
 	FTIME_TOOL_NAME = "I have some time",
 	FTIME_TOOL_DESC = "Pick 20, 30, 45 or 60 minutes. MH picks quests from your log that fit, in a sensible order, and ends at the nearest inn.",

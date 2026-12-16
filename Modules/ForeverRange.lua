@@ -1,0 +1,372 @@
+local _, ns = ...
+
+--[[
+	ForeverRange.lua — WoW Forever: how far your enemy target is, under the target frame ("≤ 30 yd", "too close",
+	"out of range"; the words are the client's own, see G() below). For every class: a Hunter's dead zone, a caster's reach, a Rogue walking back to melee.
+	Rob via Sparring 16-12 (16 Dec 2026), letterlijk: "ja doe maar" (idea from MageKit, Sparring's job 1).
+	Only the IDEA comes from MageKit (aydinfurkan, All Rights Reserved): no code, no data. MageKit's item list of known
+	ranges is NOT used; MH only asks the client about YOUR OWN spells.
+
+	How (all from the client, nothing typed in):
+	  - Your spellbook (C_SpellBook, Player bank): every active, harmful spell with a range (C_Spell.GetSpellInfo
+	    minRange / maxRange, C_Spell.IsSpellHarmful). One spell per distinct range is kept.
+	  - Each of those: C_Spell.IsSpellInRange(spell, "target"). The band shows the SMALLEST range you are inside
+	    ("≤ 30 yd"). Inside no range at all = "out of range" (beyond your longest spell).
+	  - Dead zone: a spell with a minimum range (Hunter's shots, 8 yd) says "not in range" while a spell with a smaller
+	    reach (or CheckInteractDistance index 3, ~10 yd) says "close": then "too close for <spell>".
+	Secret values (12.x): never compared. A secret or failing answer counts as "no answer" and /mh distance says so.
+
+	NOT MEASURED in the Forever client (16 Dec 2026, AFGELEID from the retail/classic API): whether IsSpellInRange and
+	CheckInteractDistance give a plain answer on a hostile target IN A FIGHT, and whether the spellbook walk sees every
+	rank. /mh distance prints, per call, what came back (true / false / no answer / secret) and keeps the last reading
+	in and out of a fight in MidnightHelperDB.foreverRangeProbe, so one /reload settles it.
+
+	When it shows (decision + reason: /mh distance):
+	  - switch on (Quiet helpers, ns.db.foreverRange == true; OFF by default until Rob has tested it),
+	  - a living enemy target you can attack,
+	  - at least one of your spells (or CheckInteractDistance) gave an answer.
+	/mh distance test = show it now for 20 s on your real target, also with the switch off (the same Update as in play).
+	/mh distance on|off = the switch.
+]]
+
+if not ns.IS_FOREVER then
+	return
+end
+
+local P = "|cffffcc00Midnight Helper:|r "
+local GREEN, ORANGE, RED = { 0.3, 0.9, 0.35 }, { 1, 0.6, 0.1 }, { 1, 0.25, 0.2 }
+
+local band
+local why = "not checked yet"
+local forceUntil = 0
+local ticker
+local spells -- { { id, name, minR, maxR } ... } sorted by maxR
+local scanWhy = "not scanned yet"
+local lastRows = {}
+
+function ns.IsForeverRangeOn()
+	return type(ns.db) == "table" and ns.db.foreverRange == true
+end
+
+local function Secret(v)
+	return issecretvalue and issecretvalue(v)
+end
+
+--- A call that may fail or return a secret. @return value, state ("ok" / "secret" / "error" / "missing")
+local function Ask(fn, ...)
+	if type(fn) ~= "function" then
+		return nil, "missing"
+	end
+	local ok, v = pcall(fn, ...)
+	if not ok then
+		return nil, "error"
+	end
+	if Secret(v) then
+		return nil, "secret"
+	end
+	return v, "ok"
+end
+
+local function Safe(fn, ...)
+	return (Ask(fn, ...))
+end
+
+--- The words on the band come from the client itself, so they are in the player's language without our translation
+--- (GlobalStrings GEMETEN 16 Dec 2026, Forever 71427: SPELL_RANGE "%s yd range" (deDE "%s m Reichweite"), MELEE_RANGE
+--- "Melee Range", ERR_OUT_OF_RANGE "Out of range.", SPELL_FAILED_TOO_CLOSE "Target too close"). English if missing.
+local function G(key, fallback)
+	local v = rawget(_G, key)
+	return (type(v) == "string" and v ~= "") and v or fallback
+end
+
+local function InRangeText(yd)
+	local ok, t = pcall(string.format, G("SPELL_RANGE", "%s yd range"), tostring(yd))
+	return ok and t or (tostring(yd) .. " yd")
+end
+
+local function InFight()
+	return (Safe(UnitAffectingCombat, "player") or (InCombatLockdown and InCombatLockdown())) and true or false
+end
+
+--- Your harmful spells with a range, one per distinct range, from the spellbook.
+local function Scan()
+	spells = {}
+	if not (C_SpellBook and C_SpellBook.GetSpellBookItemInfo and C_SpellBook.GetNumSpellBookSkillLines
+		and C_SpellBook.GetSpellBookSkillLineInfo and Enum and Enum.SpellBookSpellBank and C_Spell
+		and C_Spell.GetSpellInfo) then
+		scanWhy = "the client has no spellbook or spell-info API"
+		return
+	end
+	local bank = Enum.SpellBookSpellBank.Player
+	local spellType = Enum.SpellBookItemType and Enum.SpellBookItemType.Spell
+	local n = Safe(C_SpellBook.GetNumSpellBookSkillLines) or 0
+	local seen, items, kept = {}, 0, 0
+	for li = 1, n do
+		local line = Safe(C_SpellBook.GetSpellBookSkillLineInfo, li)
+		if type(line) == "table" and line.itemIndexOffset and line.numSpellBookItems and not line.shouldHide then
+			for i = line.itemIndexOffset + 1, line.itemIndexOffset + line.numSpellBookItems do
+				items = items + 1
+				local info = Safe(C_SpellBook.GetSpellBookItemInfo, i, bank)
+				local id = type(info) == "table" and (info.spellID or info.actionID)
+				if id and not info.isPassive and (not spellType or info.itemType == spellType) then
+					local si = Safe(C_Spell.GetSpellInfo, id)
+					local maxR = type(si) == "table" and tonumber(si.maxRange)
+					local minR = type(si) == "table" and tonumber(si.minRange) or 0
+					local harmful = C_Spell.IsSpellHarmful and Safe(C_Spell.IsSpellHarmful, id)
+					-- maxRange 0 = melee (or a spell without a target, which answers nothing): keep up to 6 of those,
+					-- one per distinct range for the rest.
+					if maxR and maxR >= 0 and harmful then
+						local key = ("%d:%d"):format(math.floor(minR + 0.5), math.floor(maxR + 0.5))
+						if maxR <= 0 then
+							seen.melee = (seen.melee or 0) + 1
+							key = seen.melee <= 6 and ("melee" .. seen.melee) or "melee"
+						end
+						if not seen[key] then
+							seen[key] = true
+							kept = kept + 1
+							spells[#spells + 1] = { id = id, name = si.name or info.name or tostring(id), minR = minR,
+								maxR = maxR }
+						end
+					end
+				end
+			end
+		end
+	end
+	table.sort(spells, function(a, b)
+		if a.maxR ~= b.maxR then
+			return a.maxR < b.maxR
+		end
+		return a.minR < b.minR
+	end)
+	scanWhy = ("%d skill lines, %d spellbook items, %d harmful spells with a distinct range"):format(n, items, kept)
+end
+
+--- The reading on your target. @return text, colour or nil, whyNot
+local function Judge()
+	if not spells then
+		Scan()
+	end
+	lastRows = {}
+	local smallestIn, deadFor
+	local answered = false
+	local close10, c10state = Ask(CheckInteractDistance, "target", 3)
+	lastRows[#lastRows + 1] = ("CheckInteractDistance(target, 3) ~10 yd: %s"):format(c10state == "ok"
+		and tostring(close10 and true or false) or c10state)
+	local close28, c28state = Ask(CheckInteractDistance, "target", 4)
+	lastRows[#lastRows + 1] = ("CheckInteractDistance(target, 4) ~28 yd: %s"):format(c28state == "ok"
+		and tostring(close28 and true or false) or c28state)
+	if c10state == "ok" or c28state == "ok" then
+		answered = true
+	end
+	local melee = false
+	for _, s in ipairs(spells) do
+		local v, st = Ask(C_Spell and C_Spell.IsSpellInRange, s.id, "target")
+		local shown = st ~= "ok" and st or (v == nil and "no answer" or tostring(v))
+		lastRows[#lastRows + 1] = ("%s (%s, %d-%d yd): %s"):format(s.name, tostring(s.id), math.floor(s.minR + 0.5),
+			math.floor(s.maxR + 0.5), shown)
+		if st == "ok" and v ~= nil then
+			answered = true
+			if v == true then
+				if s.maxR <= 0 then
+					melee = true
+				elseif not smallestIn then
+					smallestIn = s
+				end
+			elseif s.minR > 0 and not deadFor then
+				deadFor = s
+			end
+		end
+	end
+	if not answered then
+		return nil, nil, "none of your spells and no distance check gave an answer (in a fight, or secret)"
+	end
+	-- 1) A melee spell reaches: melee.
+	if melee then
+		return G("MELEE_RANGE", "Melee Range"), GREEN
+	end
+	-- 2) Dead zone: a spell with a minimum range says no while the ~10 yd check says close, and nothing ranged reaches.
+	if deadFor and c10state == "ok" and close10 and not smallestIn then
+		return ("%s (%s)"):format(G("SPELL_FAILED_TOO_CLOSE", "Target too close"), deadFor.name), ORANGE
+	end
+	if smallestIn then
+		return InRangeText(math.floor(smallestIn.maxR + 0.5)), GREEN
+	end
+	if c28state == "ok" and close28 then
+		return InRangeText(28), ORANGE
+	end
+	return (G("ERR_OUT_OF_RANGE", "Out of range."):gsub("[%.。]$", "")), RED
+end
+
+local function Decide()
+	local forced = GetTime() < forceUntil
+	if not ns.IsForeverRangeOn() and not forced then
+		return false, "switched off (Quiet helpers or /mh distance off)"
+	end
+	if not Safe(UnitExists, "target") then
+		return false, "no target"
+	end
+	if Safe(UnitIsDead, "target") then
+		return false, "your target is dead"
+	end
+	if not Safe(UnitCanAttack, "player", "target") then
+		return false, "your target is not something you can attack"
+	end
+	return true, forced and "test (/mh distance test)" or "an enemy target"
+end
+
+local function Build()
+	if band then
+		return band
+	end
+	-- Parent UIParent, only ANCHORED to TargetFrame: stays unprotected (like ForeverPull's light).
+	local f = CreateFrame("Frame", "MidnightHelperForeverRange", UIParent)
+	if ns.AttachSwitchOff then ns.AttachSwitchOff(f, { quiet = "FRANGE_SW" }) end -- right-click: switch this off
+	f:SetSize(110, 16)
+	f:SetFrameStrata("MEDIUM")
+	f:SetFrameLevel(20)
+	local bg = f:CreateTexture(nil, "BACKGROUND")
+	bg:SetColorTexture(0, 0, 0, 0.55)
+	bg:SetAllPoints(f)
+	f.text = f:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+	f.text:SetPoint("CENTER", f, "CENTER", 0, 0)
+	f:EnableMouse(true)
+	f:Hide()
+	band = f
+	return f
+end
+
+local placedAt = "not placed"
+
+local function Place(f)
+	f:ClearAllPoints()
+	local tf = rawget(_G, "TargetFrame")
+	if type(tf) == "table" and tf.IsVisible and tf:IsVisible() then
+		f:SetPoint("TOP", tf, "BOTTOM", -20, 18)
+		return "under the target frame"
+	end
+	f:SetPoint("CENTER", UIParent, "CENTER", 0, -140)
+	return "fixed spot under the middle of the screen (the game's target frame is hidden, probably by another addon)"
+end
+
+local function Probe(text)
+	if type(ns.db) ~= "table" then
+		return
+	end
+	local p = ns.db.foreverRangeProbe
+	if type(p) ~= "table" then
+		p = {}
+		ns.db.foreverRangeProbe = p
+	end
+	p[InFight() and "inFight" or "outOfFight"] = {
+		at = date and date("%Y-%m-%d %H:%M:%S") or "?",
+		target = Safe(UnitName, "target"),
+		shown = text,
+		rows = lastRows,
+		scan = scanWhy,
+	}
+end
+
+local function Update()
+	local show, reason = Decide()
+	why = reason
+	if not show then
+		if band then
+			band:Hide()
+		end
+		return
+	end
+	local text, colour, whyNot = Judge()
+	Probe(text or ("nothing: " .. tostring(whyNot)))
+	if not text then
+		why = whyNot
+		if band then
+			band:Hide()
+		end
+		return
+	end
+	local f = Build()
+	placedAt = Place(f)
+	f.text:SetText(text)
+	f.text:SetTextColor(colour[1], colour[2], colour[3])
+	f:SetWidth(math.max(60, (f.text:GetStringWidth() or 60) + 14))
+	f:Show()
+end
+
+local function StartTicker()
+	if ticker or not (C_Timer and C_Timer.NewTicker) then
+		return
+	end
+	ticker = C_Timer.NewTicker(0.25, function()
+		Update()
+		if not Safe(UnitExists, "target") then
+			ticker:Cancel()
+			ticker = nil
+		end
+	end)
+end
+
+local ev = CreateFrame("Frame")
+for _, e in ipairs({ "PLAYER_TARGET_CHANGED", "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED", "PLAYER_ENTERING_WORLD",
+	"SPELLS_CHANGED", "LEARNED_SPELL_IN_SKILL_LINE" }) do
+	pcall(ev.RegisterEvent, ev, e)
+end
+ev:SetScript("OnEvent", function(_, e)
+	if e == "SPELLS_CHANGED" or e == "LEARNED_SPELL_IN_SKILL_LINE" then
+		spells = nil
+	end
+	if not ns.IsForeverRangeOn() and GetTime() >= forceUntil then
+		if band then
+			band:Hide()
+		end
+		return
+	end
+	Update()
+	if Safe(UnitExists, "target") then
+		StartTicker()
+	end
+end)
+
+function ns.SetForeverRange(on)
+	if type(ns.db) ~= "table" then
+		return
+	end
+	ns.db.foreverRange = on and true or false
+	Update()
+	if on and Safe(UnitExists, "target") then
+		StartTicker()
+	end
+end
+
+--- /mh distance [test | on | off]
+function ns.ForeverRangeSlash(arg)
+	arg = (arg or ""):lower()
+	if arg == "on" or arg == "off" then
+		ns.SetForeverRange(arg == "on")
+		print(P .. ns:L(arg == "on" and "FRANGE_ON" or "FRANGE_OFF"))
+		return
+	end
+	spells = nil
+	if arg == "test" then
+		forceUntil = GetTime() + 20
+		Update()
+		StartTicker()
+		if C_Timer and C_Timer.After then
+			C_Timer.After(20.5, Update)
+		end
+	else
+		Update()
+	end
+	local shown = band and band:IsShown()
+	print(P .. ("distance band: %s — %s"):format(shown and ("showing \"" .. tostring(band.text:GetText()) .. "\"")
+		or "hidden", why))
+	print(("  switch %s; in a fight: %s; target: %s; spellbook: %s"):format(ns.IsForeverRangeOn() and "on" or "off",
+		tostring(InFight()), tostring(Safe(UnitName, "target") or "none"), scanWhy))
+	if shown then
+		print("  place: " .. placedAt)
+	end
+	for _, r in ipairs(lastRows) do
+		print("  " .. r)
+	end
+	print("  saved in foreverRangeProbe (" .. (InFight() and "in a fight" or "out of a fight") .. "); /reload writes it.")
+	print("  /mh distance test = show it now for 20 s on your target · /mh distance on|off")
+end

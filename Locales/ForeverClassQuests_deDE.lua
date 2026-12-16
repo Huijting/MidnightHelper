@@ -1100,6 +1100,16 @@ for k, v in pairs({
 	-- 12 Dec 2026: our own translation.
 	NEWC_PULL_BODY = "Neu: Vor einem Pull zeigt ein kleines Licht über dem Monster in deinem Ziel, ob es leicht (grün), Vorsicht (orange) oder riskant (rot) ist. Aus, bis du es einschaltest.",
 	FPULL_SW_DESC = "Außerhalb eines Kampfes, wenn du ein Monster ins Ziel nimmst: ein kleines Licht oben auf seiner Namensplakette (keine Namensplakette zu sehen: über deinem Zielfenster). Grün = leicht, orange = Vorsicht, rot = riskant. Fahr mit der Maus darüber für den Grund: die Stufe, Elite oder selten, andere Gegner in deiner Nähe, deine Gesundheit und dein Mana. Bleibt weg, wenn der eigene Pull-Check von Scoutkin an ist.",
+	-- 16 Dec 2026: distance band + shield bar (our own translation; no spell names, their client names are not measured).
+	FRANGE_SW = "Entfernung zu deinem Ziel",
+	FRANGE_SW_DESC = "Unter deinem Zielfenster: wie weit dein feindliches Ziel weg ist, gemessen mit deinen eigenen Zaubern. Grün = ein Zauber reicht hin (\"30 m Reichweite\" oder Nahkampfreichweite), orange = zu nah für einen Zauber mit Mindestentfernung (die Schüsse eines Jägers), rot = außer Reichweite. Auch im Kampf.",
+	FRANGE_ON = "Entfernungsanzeige an. Sie erscheint unter deinem Zielfenster, wenn du einen Feind ins Ziel nimmst.",
+	FRANGE_OFF = "Entfernungsanzeige aus.",
+	FSHIELD_SW = "Schild-Leiste",
+	FSHIELD_SW_DESC = "Unter deinem Spielerfenster, solange einer deiner eigenen Schilde aktiv ist (Priester, Magier, Hexenmeister): sein Name und wie viele Sekunden noch übrig sind. Im Kampf verbirgt das Spiel deine Buffs: Ein Schild, der früher bricht, bleibt dann auf der Leiste, bis seine Zeit um ist.",
+	FSHIELD_ON = "Schild-Leiste an. Sie erscheint unter deinem Spielerfenster, solange einer deiner Schilde aktiv ist.",
+	FSHIELD_OFF = "Schild-Leiste aus.",
+	FSHIELD_NONE = "Gerade kein Schild",
 	-- "I have 30 minutes", 11 Dec 2026 (our own translation).
 	FTIME_TOOL_NAME = "Ich habe etwas Zeit",
 	FTIME_TOOL_DESC = "Wähle 20, 30, 45 oder 60 Minuten. MH wählt passende Quests aus deinem Questlog, in einer sinnvollen Reihenfolge, und endet am nächsten Gasthaus.",

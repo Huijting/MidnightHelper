@@ -28,6 +28,17 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 16 dec 2026 — Forever: afstand tot je target + schild-balk
+- Tag + commit:   geen tag / zie de commit van deze regel
+- Status:         alleen op main
+- Mag op de site: nee (in bouw, niet getest; beide standaard uit)
+- Speler ziet:    Onder je target frame hoe ver je vijand is, gemeten met je eigen spells (Melee Range, "30 yd range",
+                  "Target too close" voor een Hunter, "Out of range"). Onder je player frame een balk zolang je eigen
+                  schild aan staat (Priest, Mage, Warlock): naam en seconden.
+- Knoplabels:     FRANGE_SW, FSHIELD_SW (Quiet helpers)
+- Commando's:     /mh distance [on|off], /mh shield [on|off] (test en de kale vorm zijn onze diagnose)
+- Spel:           Forever
+
 ## 15 dec 2026 — Geen pop-ups in een gevecht
 - Tag + commit:   geen tag / zie de commit van deze regel
 - Status:         alleen op main

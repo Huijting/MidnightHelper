@@ -1811,6 +1811,16 @@ for k, v in pairs({
 	-- 12 Dec 2026: our own translation.
 	NEWC_PULL_BODY = "Novo: antes de uma puxada, uma luz pequena acima do monstro que é seu alvo mostra se ele é fácil (verde), pede cuidado (laranja) ou é arriscado (vermelho). Desligada até você ligar.",
 	FPULL_SW_DESC = "Fora de combate, quando seu alvo é um monstro: uma luz pequena em cima da placa de identificação dele (sem placa de identificação visível: acima do seu quadro de alvo). Verde = fácil, laranja = cuidado, vermelho = arriscado. Passe o mouse sobre ela para ver o porquê: o nível, elite ou raro, outros inimigos perto de você, sua vida e sua mana. Fica escondida quando a verificação de puxada do próprio Scoutkin está ligada.",
+	-- 16 Dec 2026: distance band + shield bar (our own translation; no spell names, their client names are not measured).
+	FRANGE_SW = "Distância até o seu alvo",
+	FRANGE_SW_DESC = "Abaixo do seu quadro de alvo: a que distância está o seu alvo inimigo, medida com os seus próprios feitiços. Verde = um feitiço alcança (com o alcance dele, ou corpo a corpo), laranja = perto demais para um feitiço com distância mínima (os tiros de um caçador), vermelho = fora de alcance. Também em combate.",
+	FRANGE_ON = "indicador de distância ligado. Ele aparece abaixo do seu quadro de alvo quando seu alvo é um inimigo.",
+	FRANGE_OFF = "indicador de distância desligado.",
+	FSHIELD_SW = "Barra de escudo",
+	FSHIELD_SW_DESC = "Abaixo do seu quadro de jogador, enquanto um dos seus próprios escudos está ativo (sacerdote, mago, bruxo): o nome dele e quantos segundos faltam. Em combate o jogo esconde os seus bônus: um escudo que quebra antes fica na barra até o tempo dele acabar.",
+	FSHIELD_ON = "barra de escudo ligada. Ela aparece abaixo do seu quadro de jogador enquanto um dos seus escudos está ativo.",
+	FSHIELD_OFF = "barra de escudo desligada.",
+	FSHIELD_NONE = "Nenhum escudo agora",
 	-- "I have 30 minutes", 11 Dec 2026 (our own translation).
 	FTIME_TOOL_NAME = "Tenho um tempinho",
 	FTIME_TOOL_DESC = "Escolha 20, 30, 45 ou 60 minutos. O MH escolhe missões do seu registro que cabem nesse tempo, numa ordem lógica, e termina na estalagem mais próxima.",

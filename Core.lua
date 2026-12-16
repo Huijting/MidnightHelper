@@ -1698,6 +1698,16 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		ns.ForeverPullSlash(msg:match("^pull%s+(.+)$"))
 		return
 	end
+	-- /mh distance [test|on|off] and /mh shield [test|on|off] — WoW Forever: the distance band and the shield bar
+	-- (ForeverRange.lua, ForeverShield.lua, 16 Dec 2026, Rob via Sparring: "ja doe maar").
+	if (msg == "distance" or msg:match("^distance%s")) and ns.ForeverRangeSlash then
+		ns.ForeverRangeSlash(msg:match("^distance%s+(.+)$"))
+		return
+	end
+	if (msg == "shield" or msg:match("^shield%s")) and ns.ForeverShieldSlash then
+		ns.ForeverShieldSlash(msg:match("^shield%s+(.+)$"))
+		return
+	end
 	-- /mh welcome [show|on|off] — WoW Forever: the look back after 2+ hours away (ForeverWelcomeBack.lua, 11 Dec 2026).
 	if (msg == "welcome" or msg:match("^welcome%s")) and ns.ForeverWelcomeBackSlash then
 		ns.ForeverWelcomeBackSlash(msg:match("^welcome%s+(.+)$"))

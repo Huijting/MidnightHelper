@@ -1608,6 +1608,14 @@ local QUIET = {
 	Q("FPULL_SW", "FPULL_SW_DESC", {
 		get = function() return ns.IsForeverPullOn and ns.IsForeverPullOn() end,
 		set = function(on) if ns.SetForeverPull then ns.SetForeverPull(on) end end }),
+	-- 16 Dec 2026 (Rob via Sparring 16-12: "ja doe maar"; ideas from MageKit): the distance band under the target frame
+	-- (ForeverRange.lua) and the shield bar under the player frame (ForeverShield.lua). Both OFF until Rob has tested.
+	Q("FRANGE_SW", "FRANGE_SW_DESC", {
+		get = function() return ns.IsForeverRangeOn and ns.IsForeverRangeOn() end,
+		set = function(on) if ns.SetForeverRange then ns.SetForeverRange(on) end end }),
+	Q("FSHIELD_SW", "FSHIELD_SW_DESC", {
+		get = function() return ns.IsForeverShieldOn and ns.IsForeverShieldOn() end,
+		set = function(on) if ns.SetForeverShield then ns.SetForeverShield(on) end end }),
 	-- 26 Nov 2026 (Rob via Sparring: "2 ja"): heals on a click on DandersFrames (ForeverClickCast.lua). Off by default.
 	{ head = "FCLICK_HEAD" },
 	Q("FCLICK_SW", "FCLICK_SW_DESC", {

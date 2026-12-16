@@ -43,6 +43,26 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      (controleronde-vaste-ja). GEMETEN `run data_check --c2`: 0 nakijken, instance 28 → 31, map 77 → 74, controles OK.
    - Daarna: GEEN nieuwe klus (Sparring 16-12). Wacht op Rob.
 
+📏 **AFSTANDSBAND + SCHILD-BALK (Bouwchat 16-12)** — Rob via Sparring 16-12, letterlijk: *"ja doe maar"* (ideeën uit
+   MageKit v1.6.6, All Rights Reserved: alleen het idee). Beide nieuw (HERSTART), Stille helpers, standaard UIT
+   (Sparrings voorstel; Rob kiest na zijn test). IDEEEN bovenaan "Open", TESTLIJST "16 dec (afstandsband + schild-balk)".
+   - `Modules/ForeverRange.lua`: je eigen harmful spells met een bereik uit het spellbook (C_SpellBook + C_Spell.GetSpellInfo
+     min/maxRange), per spell C_Spell.IsSpellInRange; plus CheckInteractDistance 3 (~10 yd) en 4 (~28 yd). Woorden uit
+     de client (GlobalStrings GEMETEN 71427: SPELL_RANGE, MELEE_RANGE, ERR_OUT_OF_RANGE, SPELL_FAILED_TOO_CLOSE).
+     `/mh distance [test|on|off]`; SV `foreverRangeProbe` (in / buiten een gevecht).
+   - `Modules/ForeverShield.lua`: schilden GEMETEN (DB2 71427, SkillLineAbility + SpellMisc/SpellDuration): PW:S 10 ranks
+     30 s, Ice Barrier 4 / Mana Shield 6 = 60 s, Fire Ward 5 / Frost Ward 5 / Shadow Ward 4 = 30 s. Start op je eigen
+     cast (UNIT_SPELLCAST_SUCCEEDED; PW:S alleen als UNIT_SPELLCAST_SENT jou noemde); buiten een gevecht leest hij de
+     buff (echte eindtijd, weg = balk weg). In een gevecht: eigen buffs onleesbaar (GEMETEN 2 dec), dus de klok beslist.
+     Hoeveelheid: UnitGetTotalAbsorbs = `SecretReturns = true` (Forever API-docs, Gethe forever 71427, gelezen) →
+     alleen aan SetText gegeven, nooit vergeleken. `/mh shield [test|on|off]`; SV `foreverShieldProbe`.
+   - API-feiten (Gethe/wow-ui-source forever 1.60.1 (71427), gelezen 16 dec): IsSpellInRange, GetSpellInfo,
+     IsSpellHarmful, C_SpellBook-functies en C_Item.IsItemInRange hebben géén SecretReturns; GetPlayerAuraBySpellID
+     heeft SecretWhenUnitAuraRestricted + RequiresNonSecretAura; CheckInteractDistance staat niet in de docs.
+   - NIET GEMETEN in het spel: of IsSpellInRange/CheckInteractDistance op een vijand in een gevecht antwoorden; of
+     UNIT_SPELLCAST_SENT de doelnaam leesbaar geeft; of de geheime hoeveelheid op de tekst mag. Voidwalker's Sacrifice
+     niet meegenomen (pet-spell, aura niet gemeten).
+
 📦 **WAYLAID CRATES + MAGE STUDY: TESTS TERUG (Bouwchat 16-12)** — Rob via Sparring 16-12, letterlijk: *"ik volg je
    advies"* (nu testen; goed = site mag). De 11 punten uit TESTLIJST_ARCHIEF (21 nov, "vervallen, niet getest") staan
    nu in TESTLIJST "16 dec (Forever: Waylaid Crates en mage Study …)". Eerst in de code nagekeken (GEMETEN 16 dec):

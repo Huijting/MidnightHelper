@@ -1857,6 +1857,16 @@ for k, v in pairs({
 	-- 12 Dec 2026: our own translation.
 	NEWC_PULL_BODY = "Nuevo: antes de un pull, una luz pequeña sobre el monstruo que tienes como objetivo indica si es fácil (verde), de cuidado (naranja) o arriesgado (rojo). Desactivada hasta que la actives.",
 	FPULL_SW_DESC = "Fuera de combate, cuando tu objetivo es un monstruo: una luz pequeña encima de su placa de nombre (si no se ve ninguna placa de nombre: sobre tu marco de objetivo). Verde = fácil, naranja = cuidado, rojo = arriesgado. Pasa el ratón por encima para ver por qué: el nivel, élite o poco común, otros enemigos cerca de ti, tu salud y tu maná. No aparece si la propia comprobación de pull de Scoutkin está activada.",
+	-- 16 Dec 2026: distance band + shield bar (our own translation; no spell names, their client names are not measured).
+	FRANGE_SW = "Distancia a tu objetivo",
+	FRANGE_SW_DESC = "Debajo de tu marco de objetivo: a qué distancia está tu objetivo enemigo, medida con tus propios hechizos. Verde = un hechizo llega (con su alcance, o cuerpo a cuerpo), naranja = demasiado cerca para un hechizo con distancia mínima (los disparos de un cazador), rojo = fuera de alcance. También en combate.",
+	FRANGE_ON = "indicador de distancia activado. Aparece debajo de tu marco de objetivo cuando tu objetivo es un enemigo.",
+	FRANGE_OFF = "indicador de distancia desactivado.",
+	FSHIELD_SW = "Barra de escudo",
+	FSHIELD_SW_DESC = "Debajo de tu marco de jugador, mientras uno de tus propios escudos está activo (sacerdote, mago, brujo): su nombre y cuántos segundos le quedan. En combate el juego oculta tus beneficios: un escudo que se rompe antes se queda en la barra hasta que se acaba su tiempo.",
+	FSHIELD_ON = "barra de escudo activada. Aparece debajo de tu marco de jugador mientras uno de tus escudos está activo.",
+	FSHIELD_OFF = "barra de escudo desactivada.",
+	FSHIELD_NONE = "Ahora no hay escudo",
 	-- "I have 30 minutes", 11 Dec 2026 (our own translation).
 	FTIME_TOOL_NAME = "Tengo un rato",
 	FTIME_TOOL_DESC = "Elige 20, 30, 45 o 60 minutos. MH elige misiones de tu registro que quepan, en un orden lógico, y termina en la posada más cercana.",

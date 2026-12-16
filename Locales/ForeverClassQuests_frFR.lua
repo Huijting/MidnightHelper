@@ -1091,6 +1091,16 @@ for k, v in pairs({
 	-- 12 Dec 2026: our own translation.
 	NEWC_PULL_BODY = "Nouveau : avant un engagement, un petit voyant au-dessus du monstre que tu cibles indique s'il est facile (vert), à surveiller (orange) ou risqué (rouge). Désactivé tant que tu ne l'actives pas.",
 	FPULL_SW_DESC = "Hors combat, quand tu cibles un monstre : un petit voyant posé sur sa barre d'info (pas de barre d'info visible : au-dessus du cadre de ta cible). Vert = facile, orange = prudence, rouge = risqué. Survole-le pour savoir pourquoi : le niveau, élite ou rare, les autres ennemis près de toi, ta santé et ton mana. Reste caché quand la vérification d'engagement de Scoutkin lui-même est activée.",
+	-- 16 Dec 2026: distance band + shield bar (our own translation; no spell names, their client names are not measured).
+	FRANGE_SW = "Distance jusqu'à ta cible",
+	FRANGE_SW_DESC = "Sous le cadre de ta cible : à quelle distance se trouve ta cible ennemie, mesurée avec tes propres sorts. Vert = un sort l'atteint (avec sa portée, ou la mêlée), orange = trop près pour un sort à distance minimale (les tirs d'un chasseur), rouge = hors de portée. Aussi en combat.",
+	FRANGE_ON = "indicateur de distance activé. Il s'affiche sous le cadre de ta cible quand tu cibles un ennemi.",
+	FRANGE_OFF = "indicateur de distance désactivé.",
+	FSHIELD_SW = "Barre de bouclier",
+	FSHIELD_SW_DESC = "Sous ton cadre de joueur, tant qu'un de tes propres boucliers est actif (prêtre, mage, démoniste) : son nom et le nombre de secondes restantes. En combat, le jeu cache tes améliorations : un bouclier qui se brise plus tôt reste alors sur la barre jusqu'à la fin de son temps.",
+	FSHIELD_ON = "barre de bouclier activée. Elle s'affiche sous ton cadre de joueur tant qu'un de tes boucliers est actif.",
+	FSHIELD_OFF = "barre de bouclier désactivée.",
+	FSHIELD_NONE = "Aucun bouclier pour l'instant",
 	-- "I have 30 minutes", 11 Dec 2026 (our own translation).
 	FTIME_TOOL_NAME = "J'ai un peu de temps",
 	FTIME_TOOL_DESC = "Choisis 20, 30, 45 ou 60 minutes. MH choisit des quêtes de ton journal qui tiennent dans ce temps, dans un ordre logique, et finit à l'auberge la plus proche.",
