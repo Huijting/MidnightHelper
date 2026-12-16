@@ -56,6 +56,9 @@ KINDS = {
 # header says so, and HandyNotes calls the same numbers instanceID).
 MAP_IS_INSTANCE = {
     "Modules/ForeverDungeons.lua": "the map column is the instance Map id (see the comment at the top of the module)",
+    # 16 Dec 2026: the nightly check flagged 249/3052/2981 here 5 nights running (12-16 Dec). MEASURED: these three are
+    # the only `map =` in the file, and its header says "map = instance Map id".
+    "Modules/ForeverRaidGuideData.lua": "the raid rows' map column is the instance Map id (see the comment at the top)",
 }
 # The blind spot: id-looking assignments that no pattern above reads.
 LOOSE = re.compile(r"\b(?:spell|ach|quest|item|map|npc)\w*\s*=\s*\d{3,}", re.I)

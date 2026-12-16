@@ -39,8 +39,10 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      het commentaar r.~181). Loot staat NIET in Forever-DB2 ItemSparse (controle 277153 wel). Niets te bouwen.
    - C2 nachtcontrole (`ForeverRaidGuideData.lua` map = 249/3052/2981): vals alarm. GEMETEN: die 3 regels zijn de enige
      `map =` in het bestand en het zijn instance-Map-id's (kop r.13). Advies aan Sparring: het bestand toevoegen aan
-     `MAP_IS_INSTANCE` in `tools/data_check.py` (zoals ForeverDungeons.lua op 15 nov). NIET gebouwd (Sparring: "bouw
-     nog niets").
+     `MAP_IS_INSTANCE` in `tools/data_check.py` (zoals ForeverDungeons.lua op 15 nov). ✅ GEDAAN na Sparrings ja
+     (controleronde-vaste-ja). GEMETEN `run data_check --c2`: 0 nakijken, instance 28 → 31, map 77 → 74, controles OK.
+   - Daarna: GEEN nieuwe klus (Sparring 16-12). Wacht op Rob. Hyjal-tokens en idee 9 B staan op "later", door Rob nog
+     niet gestart.
 
 ## ▶▶▶ 15 dec (Bouwchat 15-12) — de stand
 
