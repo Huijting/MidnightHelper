@@ -72,6 +72,20 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
      plakt alleen "m" op het yard-getal (GEMETEN 71427). Melee/te dichtbij/te ver blijven de client-woorden.
      TESTLIJST "16 dec (afstandsband + schild-balk)", punt Meters.
 
+📐 **AFSTANDSBAND: ROBS TEST + WAAROM IN STAPPEN (Bouwchat 16-12, alleen uitgezocht)** — Rob via Sparring 16-12,
+   letterlijk: *"buitenom en in gevecht afstands meting, maar volgens mij per 5 yards"*. TESTLIJST afgevinkt.
+   - GEMETEN (Robs Forever-SV `foreverRangeProbe`, Druid, 16 dec 08:50 buiten / 08:51 in een gevecht, "Outraged
+     Pillager"): IsSpellInRange en CheckInteractDistance(3/4) geven OOK in een gevecht gewone true/false. Zijn edges:
+     melee-spells (0 yd: Claw/Bash/Growl/Ferocious Bite false, War Stomp/Demoralizing Roar geen antwoord), Feral Charge
+     (Bear) 8-25, Entangling Roots 0-30, Soothe Animal 0-40 (geen antwoord: alleen op beesten), CID 3 ~10, CID 4 ~28.
+     Getoond beide keren "30 yd range" (CID 3 zei in het gevecht al true = binnen ~10 yd).
+   - Waarom stappen: de band toont alleen de KLEINSTE spell-range waar je binnen zit. Voor deze Druid dus "30 yd range"
+     van 5 tot 30 yd; CID 3 (~10) en 4 (~28) worden gemeten maar alleen gebruikt voor de dode zone / als terugval.
+   - Fijner kan op twee manieren (Sparring legt Rob de keuze voor): A) zonder nieuwe data een vak "10-28 yd" uit wat we
+     al meten; B) vaste items met een bekende range via C_Item.IsItemInRange (MageKit's idee; hun itemlijst is ARR, dus
+     eigen lijst uit Forever-DB2). Forever API-docs: IsItemInRange heeft alleen `SecretArguments = "AllowedWhenUntainted"`,
+     geen SecretReturns. Of hij op een vijand IN een gevecht antwoordt: NIET GEMETEN (eerst één probe in het spel).
+
 📏 **AFSTANDSBAND + SCHILD-BALK (Bouwchat 16-12)** — Rob via Sparring 16-12, letterlijk: *"ja doe maar"* (ideeën uit
    MageKit v1.6.6, All Rights Reserved: alleen het idee). Beide nieuw (HERSTART), Stille helpers, standaard UIT
    (Sparrings voorstel; Rob kiest na zijn test). IDEEEN bovenaan "Open", TESTLIJST "16 dec (afstandsband + schild-balk)".

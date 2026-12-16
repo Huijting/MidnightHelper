@@ -73,6 +73,9 @@ Rob via Sparring 16-12: *"ja doe maar"* (ideeën uit MageKit). Beide staan stand
       blijven gelijk.
 - [ ] Hunter: ga heel dicht bij een vijand staan, maar net niet in melee (zo'n 5-8 stappen). Staat er oranje "Target too
       close (Auto Shot)"?
+- [x] (Rob in het spel, 16 dec, via Sparring: *"buitenom en in gevecht afstands meting, maar volgens mij per 5 yards"*)
+      werkt buiten en in een gevecht. De stappen: zie de handoff (16 dec, afstandsband). Nog open in dit punt: `/mh
+      distance` + `/reload` in een gevecht.
 - [ ] Ook IN een gevecht: blijft het balkje kloppen? Typ dan in het gevecht `/mh distance`. Na het gevecht `/reload` en
       zeg het tegen Sparring: die leest dan wat de game in en buiten een gevecht antwoordde.
 
