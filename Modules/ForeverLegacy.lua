@@ -117,8 +117,9 @@ end
 -- Which perk first (16 Dec 2026). Rob via Sparring 16-12, on "Wil je die? Zeg dan 'Legacy ja'", verbatim: "ja".
 -- Research: round A docs/forever/LEGACY_ADVIES_A_2026-12-16.md, round B (mh-research, Opus) against DB2 71427, Blizzard
 -- news 24307383, the hotfix thread of 15 Dec and 5 guides: no guide gives advice per class or role; they pick either
--- Thrill of Adventure or Well Rested (which leads to Talented). Talented needs Well Rested 5/5 (round B), so its first
--- rank costs 6 points; Talented and Well Rested stop helping at 60 (AFGELEID, round B). Resetting is at the class
+-- Thrill of Adventure or Well Rested (which leads to Talented). The edge Well Rested -> Talented and its 5-point gate are
+-- GEMETEN (DB2 TraitEdge/TraitCond, round B); that Well Rested must be 5/5 for it is AFGELEID (edge type; Method 9 Oct and
+-- allthings.how 11 Nov say the same), so its first rank costs 6 points; Talented and Well Rested stop helping at 60 (AFGELEID, round B). Resetting is at the class
 -- trainer (DB2 string "unlearn all of your legacy perks"); the price is NOT confirmed, so none is named.
 -- Perk names: the client's own spell names (spell ids GEMETEN in LEGACY_VERIFIED ch.9), English only as a fallback.
 -- Only in tooltips, and only while there are unused points.

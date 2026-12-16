@@ -21,7 +21,10 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    - Bron: ronde A `docs/forever/LEGACY_ADVIES_A_2026-12-16.md` + ronde B (mh-research Opus, via Sparring): Talented
      vereist Well Rested 5/5 (eerste rang = 6 punten); Talented/Well Rested helpen niet meer vanaf 60 (AFGELEID); reset
      bij de class trainer (DB2-string), prijs NIET bevestigd → niet genoemd; geen gids geeft advies per class/rol.
-     ⚠️ LEGACY_VERIFIED r.370 noemde "5/5" nog AFGELEID; ronde B noemt het bevestigd (dat rapport zag ik niet zelf).
+     ⚠️ Rechtgezet door Sparring 16-12 (ronde B letterlijk): de koppeling Well Rested → Talented en de poort op 5
+     punten zijn GEMETEN (DB2 TraitEdge/TraitCond); dat Well Rested daarvoor 5/5 moet zijn is AFGELEID (uit het type
+     koppeling; Method 9 okt en allthings.how 11 nov zeggen hetzelfde). Dus NIET bevestigd, zoals LEGACY_VERIFIED r.370
+     al zei. De spelerstekst blijft.
    - `ns.ForeverLegacyAdvice()` (ForeverLegacy.lua): alleen als ForeverLegacyNow een regel geeft; perk-namen via
      C_Spell.GetSpellName(1225472 / 1225478 / 1225474, GEMETEN LEGACY_VERIFIED hfst 9), Engels als terugval. Tweede zin
      alleen onder level 60. ForeverOverview: veld `advice` op het legacy-item → Now-kaart (mainHover), rij-tooltip, en
