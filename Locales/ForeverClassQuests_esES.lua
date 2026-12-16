@@ -2845,7 +2845,7 @@ for k, v in pairs({
 	FDG_WC_3_T = "Tiene mucha armadura: los ataques que reducen la armadura ayudan.",
 	FDG_WC_4_D1 = "Los mismos hechizos de druida.",
 	FDG_WC_4_D2 = "Pisotea: daño a todos a su alrededor.",
-	FDG_WC_4_T = "A distancia: mantente lejos de él.",
+	FDG_WC_4_T = "Con él hay un Druida del Colmillo y un Arrastrado descarriado: controla al druida y mata primero al Arrastrado descarriado. A distancia: mantente lejos de él.",
 	FDG_WC_5_D1 = "Lanza rayos que saltan entre personas que están juntas.",
 	FDG_WC_5_T = "Un combate fácil: tanquear y pegar.",
 	FDG_WC_6_D1 = "Solo los hechizos de druida, nada más.",

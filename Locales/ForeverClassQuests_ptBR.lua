@@ -2798,7 +2798,7 @@ for k, v in pairs({
 	FDG_WC_3_T = "Ele tem armadura grossa: ataques que reduzem a armadura ajudam.",
 	FDG_WC_4_D1 = "Os mesmos feitiços de druida.",
 	FDG_WC_4_D2 = "Pisoteia: dano em todos ao redor dele.",
-	FDG_WC_4_T = "À distância: fique longe dele.",
+	FDG_WC_4_T = "Com ele estão um Druida da Presa e um Trôpego Anormal: controle o druida e mate primeiro o Trôpego Anormal. À distância: fique longe dele.",
 	FDG_WC_5_D1 = "Lança raios que saltam entre pessoas que estão juntas.",
 	FDG_WC_5_T = "Uma luta fácil: é só tanquear e bater.",
 	FDG_WC_6_D1 = "Só os feitiços de druida, nada a mais.",

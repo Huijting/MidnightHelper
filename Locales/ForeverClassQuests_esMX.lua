@@ -445,6 +445,8 @@ for k, v in pairs({
 	FDG_EXCAV_2_T = "Limpia primero los raptores ocultos en la hierba; lucha en la cala de los crocoliscos ya limpia, a la izquierda. No lo lleves de vuelta al primer jefe, o se reinicia. Un Tótem de tremor o Resguardo de miedo ayuda contra su miedo.",
 	FDG_LORD_3_D2 = "Luego un combate normal: golpea fuerte al tanque y lo envenena, como Marchitacolmillos.",
 	FDG_SHAPER_1_D2 = "Su Arremetida poderosa empuja al tanque hacia atrás; luego el jefe va tras otro jugador.",
+	-- esMX client: Deviate Shambler 5761 = Arrastrapiés descarriado (Wowhead Forever tooltip, 16 Dec 2026; esES Arrastrado descarriado).
+	FDG_WC_4_T = "Con él hay un Druida del Colmillo y un Arrastrapiés descarriado: controla al druida y mata primero al Arrastrapiés descarriado. A distancia: mantente lejos de él.",
 	-- esMX client says Forzar cerradura for Pick Lock 1804 (DB2 70959, measured; esES Ganzúa).
 	FOV_Q_OPENABLES_DESC = "Un botón que aparece cuando tus bolsas tienen una caja, una bolsita o una almeja que puedes abrir. Un clic abre una. Las cajas cerradas con llave se quedan fuera (primero Forzar cerradura de un pícaro o una llave). Oculto en combate. Lo mismo que /mh open on|off.",
 	FCQ_PRE_WL_POTION = "primero compra Pociones enigmáticas a Gorzeeki Ojovago (unas 6 de oro por 3): las necesitas para atravesar Jaedenar. Lleva también 150 de oro para el Polvo estelar xorothiano de después",

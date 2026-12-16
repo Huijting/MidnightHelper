@@ -53,6 +53,8 @@ Rob is 17-19 dec weg; testen na terugkomst. Bazengids (`/mh bosses`, of target e
 - [ ] **Deadmines**: Miner Johnson "Lowers the tank's armor for a while …" (was "Just a tougher Defias Miner."); Gilnid
   "… and slows the tank's attacks and movement." **Wailing Caverns**: Kresh "… his hits can leave you Dazed."; Mutanus
   "Hits and stuns everyone around him …".
+- [ ] **Wailing Caverns**, Lord Pythas, nieuwe tip (Rob via Sparring 16-12, letterlijk: *"nieuwe tip ja"*): "A Druid of
+  the Fang and a Deviate Shambler stand with him: crowd-control the druid and kill the Shambler first. …"
 - [ ] **Shadowfang Keep**: Fenrus "His spit is a poison … for 2 minutes; cure it." en "Four voidwalkers come when he
   dies …"; Silverlaine-tip "… remove the curse if you can …". **Blackfathom Deeps**: Aquanis "… freezes people near him
   in place."; Kelris "Hits one player hard with a shadow blast." (zonder "you can interrupt").

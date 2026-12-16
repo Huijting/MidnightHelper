@@ -2078,7 +2078,7 @@ for k, v in pairs({
 	FDG_WC_3_T = "Il a une armure épaisse : les attaques qui baissent l’armure aident.",
 	FDG_WC_4_D1 = "Mêmes sorts de druide.",
 	FDG_WC_4_D2 = "Piétine : dégâts à tous ceux autour de lui.",
-	FDG_WC_4_T = "Distance : reste loin de lui.",
+	FDG_WC_4_T = "Un Druide du Croc et un Glacial déviant sont avec lui : contrôle le druide et tue d'abord le Glacial déviant. Distance : reste loin de lui.",
 	FDG_WC_5_D1 = "Lance des éclairs qui rebondissent entre les gens proches les uns des autres.",
 	FDG_WC_5_T = "Un combat facile : on le tanke et on tape.",
 	FDG_WC_6_D1 = "Seulement les sorts de druide, rien de plus.",

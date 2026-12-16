@@ -2087,7 +2087,7 @@ for k, v in pairs({
 	FDG_WC_3_T = "Er hat dicke Rüstung: Angriffe, die Rüstung senken, helfen.",
 	FDG_WC_4_D1 = "Dieselben Druidenzauber.",
 	FDG_WC_4_D2 = "Stampft: Schaden an alle um ihn herum.",
-	FDG_WC_4_T = "Fernkämpfer: Halte Abstand zu ihm.",
+	FDG_WC_4_T = "Bei ihm stehen ein Druide des Giftzahns und ein Deviatschlurfer: kontrolliere den Druiden und töte zuerst den Deviatschlurfer. Fernkämpfer: Halte Abstand zu ihm.",
 	FDG_WC_5_D1 = "Wirkt Blitze, die zwischen Leuten überspringen, die nah beieinanderstehen.",
 	FDG_WC_5_T = "Ein leichter Kampf: tanken und draufhauen.",
 	FDG_WC_6_D1 = "Nur die Druidenzauber, sonst nichts.",

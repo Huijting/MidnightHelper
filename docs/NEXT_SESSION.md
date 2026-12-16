@@ -51,7 +51,7 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
         THANES_3_D2 "… and stuns them."; EXCAV_4_T begint met "The tank turns it away from the group: its Arcing Smash
         hits everyone in front of it." (cone GEMETEN in DB2 Spell 8374; dat Relic Guardian hem gebruikt: één bron,
         Outputlag). 7 talen zelf, namen GEMETEN. IDEEEN + TESTLIJST.
-     6. (R4 B) WC Pythas, FDG_WC_4_T nu "Ranged: stay away from him." → voorstel "A Druid of the Fang and a Deviate
+     6. ✅ GEBOUWD (Bouwchat 16-12 (5); Rob via Sparring: *"nieuwe tip ja"*; namen per taal GEMETEN, esMX eigen regel). (R4 B) WC Pythas, FDG_WC_4_T nu "Ranged: stay away from him." → voorstel "A Druid of the Fang and a Deviate
         Shambler stand with him: crowd-control the druid and kill the Shambler first. Ranged: stay away from him."
         (Wowhead WC 27 okt, Method 17 nov). Advies JA: nu staat nergens dat hij helpers heeft.
      7. (R5 B) SFK Arugal, nieuwe regel FDG_SFK_8_D4 "Stuns people close to him for a few seconds." (Thundershock

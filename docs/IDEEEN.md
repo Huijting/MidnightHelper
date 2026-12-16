@@ -26,6 +26,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever dungeongids: Pythas-helpers in de tip (controleronde R4, 16 dec) — ✅ JA (Rob via Sparring 16-12, letterlijk: *"nieuwe tip ja"*) · GEBOUWD 16 dec, wacht op test (TESTLIJST "16 dec (dungeongids: controleronde 9 nieuwe dungeons)")
+- FDG_WC_4_T: "A Druid of the Fang and a Deviate Shambler stand with him: crowd-control the druid and kill the Shambler
+  first. Ranged: stay away from him." Bron: Wowhead WC 27 okt, Method 17 nov (DGCHECK_R4_B). Npc 3840/5761, namen per
+  taal GEMETEN (Wowhead Forever tooltip 16 dec); esMX eigen regel (Arrastrapiés descarriado).
+
 ### Forever dungeongids: twee tips erbij, Plunder + Relic Guardian (controleronde, 16 dec) — ✅ JA (Rob via Sparring 16-12, letterlijk: *"Ja, zet die 2 tips maar bij."*) · GEBOUWD 16 dec, wacht op test (TESTLIJST "16 dec (dungeongids: controleronde 9 nieuwe dungeons)")
 - FDG_THANES_3_D2 "Charges a random player and stuns them." (Undying, Mobalytics, warcraft.wiki.gg; DGCHECK_R1_B).
 - FDG_EXCAV_4_T begint met "The tank turns it away from the group: its Arcing Smash hits everyone in front of it."
