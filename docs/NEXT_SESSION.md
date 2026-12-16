@@ -28,6 +28,22 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    - Sparring 16-12 (Rob: *"ga nog maar even door …"*): rondes gaan door naast de klare release. Komt Robs go midden in
      een ronde: stap afmaken of terugzetten (werkmap schoon, lint 0 HARD), dan HEAD taggen; B-bevestigde teksten mogen mee.
      R7 B loopt (Bouwchat 16-12 (5)); daarna R8-R12.
+   - Perk-zin gerepareerd (Sparring: advies is neutraal): "The tooltip also gives a short tip for your first perk." in
+     RELEASE_NOTES = CURSEFORGE_5.20.0, beschrijving en CHANGELOG_5200_3.
+
+📥 **OPEN VOOR DE OPVOLGER (Bouwchat 16-12 (6))** — laatste commit: zie `git log -1` (na 1744355).
+   1. **5.20.0 wacht op Robs letterlijke go** (via Sparring). Daarna taggen volgens RELEASE_CHECKLIST (zie het
+      release-blok hierboven: /reload, gather-seed, /mh selftest, tag v5.20.0, SITE_SEIN bijwerken). Werkmap eerst schoon
+      en lint 0 HARD.
+   2. **Dungeons verder met R7 (Scarlet Monastery)**. Bouwchat (5) startte nog twee helpers: R7 B en R8 A (Uldaman,
+      Zul'Farrak, Maraudon). Hun verslagen landen als `docs/forever/DGCHECK_R7_B_2026-12-16.md` en
+      `DGCHECK_R8_A_2026-12-16.md`, maar NIET gecommit. Kijk of ze er zijn (Glob in `docs/forever`). Zijn ze er: lezen,
+      R7 B-correcties bouwen (7 talen, namen per taal meten), R8 B starten. Niet compleet of er niet: die ronde opnieuw
+      starten. Daarna R9-R12 (zie de rondelijst hieronder).
+   3. Werkwijze per ronde: zie `docs/forever/DGCHECK_BOUW_2026-12-16.md` (brief-sjablonen). Spellnamen/npc-namen per taal:
+      `run gamedata db2 SpellName ID=… --game forever --locale deDE` en `run gamedata npc <id> --game forever --locale
+      deDE` (esMX apart meten; wijkt het af, dan een regel in ForeverClassQuests_esMX.lua). Push na elke stap: Rob zet de
+      pc uit.
 
 📥 **OPEN VOOR DE OPVOLGER (Bouwchat 16-12 (4)) — DUNGEON-CONTROLERONDE, ALLE 35**
    Sparring 16-12 (Rob is 17-19 dec weg; letterlijk: *"We zijn donderdag, vrijdag en zaterdag de hele dag weg … dus er

@@ -22,7 +22,7 @@ from Retail to **Forever** and install it there as well. You get help made for l
   or boss loot anywhere in MH for the game's own tooltip. New to it? MH offers a short tour once, and **? Tour** at
   the top starts it again: each step opens the right tab and shows you the button.
 - **Legacy in one click**: have unused Legacy Points? Click the *Now* step in *Your path* and the Legacy window opens;
-  the tooltip says which perk to take first.
+  the tooltip gives a short tip for your first perk.
 - **Do this now**: a small window with what you can do right now (new spells at your trainer, an old rank on your
   bars, a weapon to learn, a missing buff or tool) and the trainer spells of your next 3 levels. Upgrades in your bags
   come first, with *Wear it* and *Not this one*. Next to your money you see your free bag slots and how worn your gear

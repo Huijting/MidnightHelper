@@ -4341,7 +4341,7 @@ ns._mhLocales.enUS = {
 	-- 5.19.0, 12 Dec 2026 (Rob via Sparring 12-12: "letterlijk go"). Player things only.
 	CHANGELOG_5200_1 = "Forever: a short tour of the window. Midnight Helper asks once; start it again any time with \"? Tour\" at the top of the window.",
 	CHANGELOG_5200_2 = "Forever, new in Quiet helpers: distance to your target (asks first), and off by default a group panel with dispel colours and seconds left, a tank alarm and a shield bar.",
-	CHANGELOG_5200_3 = "Forever: click the Now step in Your path to open the Legacy window when you have unused Legacy Points. The tooltip says which perk to take first.",
+	CHANGELOG_5200_3 = "Forever: click the Now step in Your path to open the Legacy window when you have unused Legacy Points. The tooltip gives a short tip for your first perk.",
 	CHANGELOG_5200_4 = "Forever boss guide checked again: all raids and many dungeons, many fixes and some new tips. Spell names use your game's language.",
 	CHANGELOG_5200_5 = "Forever: a gold edge on your next talent, Feral as a bear counts as a tank, Priest and Druid texts checked again, right-click a Now card to switch it off.",
 	CHANGELOG_5200_6 = "Both games: no pop-ups in a fight. Midnight: play cards and consumables checked for patch 12.1.7.",

@@ -12,7 +12,7 @@ Want updates sooner? There are regular beta versions. In the CurseForge app, ope
 - **Tank alarm (off by default).** For tanks: a sound and a warning when the enemy you have targeted stops attacking you, or when you are about to lose it.
 - **Shield bar (off by default).** For Priest, Mage and Warlock: your own shield's name and how many seconds are left.
 - You turn these on in **Quiet helpers**.
-- **Legacy in one click.** Have unused Legacy Points? Click the "Now" step in Your path and the Legacy window opens. The tooltip also says which perk to take first. Do this now names your own Legacy key.
+- **Legacy in one click.** Have unused Legacy Points? Click the "Now" step in Your path and the Legacy window opens. The tooltip also gives a short tip for your first perk. Do this now names your own Legacy key.
 - **Boss guide checked again.** All raids and many dungeons were checked against the newest guides and logs: many fixes, and some new tips (for example Plunder, Relic Guardian, Lord Pythas, Arugal). Spell names in the guide now use the names of your game's language.
 - **Gold edge on your next talent** in the talent window.
 - **Druid:** Feral as a bear counts as a tank. **Priest and Druid:** their texts were checked again, with fixes in all languages.
