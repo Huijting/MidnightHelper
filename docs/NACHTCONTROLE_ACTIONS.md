@@ -41,3 +41,5 @@ zonder Claude. Op **17 dec** vergelijken we beide logboeken; de Claude-routine b
 
 - [2026-12-16 13:42 UTC] 🤖 **Actions-nachtcontrole** (run 49810603307) — C1: 0 nakijken (0 nieuw), controle OK, builds live 12.1.7 (71423) / ptr 12.1.7 (71238) / forever 1.60.1 (71427), snapshot repo: achter (live 12.1.7 (71401) -> 12.1.7 (71423); forever 1.60.1 (71346) -> 1.60.1 (71427)). C2: 0 nakijken (0 nieuw), controle OK, blinde vlek 7, npc-regels 817, builds live 12.1.7.71423 / ptr 12.1.7.71238 / forever 1.60.1.71427.
   - niet meer gezien (C2): `C2 map 249`, `C2 map 2981`, `C2 map 3052`
+
+- [2026-12-17 08:47 UTC] 🤖 **Actions-nachtcontrole** (run 50013627664) — C1: 0 nakijken (0 nieuw), controle OK, builds live 12.1.7 (71423) / ptr 12.1.7 (71238) / forever 1.60.1 (71427), snapshot repo: actueel. C2: 0 nakijken (0 nieuw), controle OK, blinde vlek 7, npc-regels 819, builds live 12.1.7.71423 / ptr 12.1.7.71238 / forever 1.60.1.71427.
