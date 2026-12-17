@@ -35,7 +35,11 @@ Rob is 17-19 dec in Londen; push na elke ronde. Sparring 17-12 = session_01Aezjg
   Forevers API-documentatie (wow-ui-source forever 71427), GlobalStrings GEMETEN (DB2 71427). NIET gemeten: of Forevers
   wardrobe gear een look geeft (zie de "no look data"-teller). IDEEEN + TESTLIJST "17 dec (disenchant: set-items en
   looks bewaren)". 2) tekstvoorstel = wachtlijst punt 19. 3) geparkeerd (Sparring, Notion).
-- ▶ Volgende: R11 BRS (A loopt), dan R12 SCHOLO + STRAT.
+- ✅ R11 (BRS) A+B KLAAR + GEBOUWD: BRS_1_D3/3_D2/10_D3 "Can drop" (de gems zijn een kans), BRS_5_D2 Mother's Milk
+  zet vast i.p.v. stun (DB2 16468). 7 talen + esMX zelf. Valthalak = wachtlijst punt 20.
+- ⏳ R12 (SCHOLO, STRAT): A loopt (`DGCHECK_R12_A_2026-12-17.md`), dan B en bouwen. Daarna is de controleronde rond.
+- 📨 Sparring 17-12 alleen via de LOKALE SendMessage (to: "Sparring 17-12"); de remote send_message geeft Rob een
+  "Allow once"-vraag.
 
 ## ▶▶▶ 16 dec (Bouwchat 16-12) — de stand
 
@@ -183,7 +187,11 @@ Rob is 17-19 dec in Londen; push na elke ronde. Sparring 17-12 = session_01Aezjg
          "disenchant" in ForeverSkill*.lua = 0). Concept enUS: "Disenchant your green items too: that can also raise your
          Enchanting skill." Meting tot nu toe (Rob): Brown Linen Robe (groen, req 5) gedisenchant bij Enchanting 40 → 41
          (1 van 1). Nodig: meer metingen (hoe vaak, tot welk niveau). Advies: JA na 3-5 metingen.
-     (Nieuwe punten uit R11-R12 hieronder aanvullen, genummerd vanaf 20.)
+     20. (R11 B) Blackrock Spire: Lord Valthalak (encounter 3070, npc 16042) als optionele baas toevoegen. Alleen D1:
+         "Optional: only there if a player summons him in The Beast's room, at the end of a long quest chain." (DB2 +
+         Wowhead Forever + hotfix 10 dec; tactiek alleen uit Classic-bronnen, dus niet). Advies: mag, lage prio.
+         Mor Grayhoof (3761): B zegt niet toevoegen (geen Forever-bron dat je hem kunt oproepen).
+     (Nieuwe punten uit R12 hieronder aanvullen, genummerd vanaf 21.)
    - **Opvolger starten als je vol zit en Sparring er niet is** (Sparring 16-12, voor 17-19 dec): stuur de ingang
      "Master-PC MH 16-12" (session_01AezjgkJij8ZZpArayfGzFx) een verzoek met `mcp__claude-code-remote__send_message`
      (of `SendMessage` naar "Master-PC MH 16-12" als die in ListAgents staat): "Start een opvolger voor Bouwchat …,

@@ -403,7 +403,7 @@ for k, v in pairs({
 	FDG_DIRE_10_D3 = "Recorrido de tributo: ponte un Disfraz de ogro Gordok y habla con él; se marcha.",
 	FDG_DIRE_L1 = "lanzador de hechizos/sanador (maza de mano derecha, +68 de poder con hechizos)",
 	FDG_DIRE_L7 = "lanzador de hechizos (espada de mano derecha, +72 de poder con hechizos)",
-	FDG_BRS_1_D3 = "Suelta una de las tres gemas para el Sello de ascensión, la llave de Cumbre de Roca Negra superior.",
+	FDG_BRS_1_D3 = "Puede soltar una de las tres gemas para el Sello de ascensión, la llave de Cumbre de Roca Negra superior.",
 	FDG_BRS_8_D2 = "Poco después de que muera, entra corriendo Gizrul el Esclavista.",
 	FDG_BRS_11_D1 = "La puerta de Cumbre de Roca Negra superior solo se abre si alguien del grupo lleva el Sello de ascensión, de una cadena de misiones que empieza en Cumbre de Roca Negra inferior.",
 	FDG_BRS_12_D1 = "Opcional: toca la Llama paternal al fondo de la sala de los huevos para iniciar oleadas de dragonantes; él llega el último.",

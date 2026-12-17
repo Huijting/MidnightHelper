@@ -88,6 +88,9 @@ Impaan vóór Withermaw.
 - R10 (DGCHECK_R10_B_2026-12-17): DIRE_12_D3 (tribute-kist: reset kost een Rare-item, Kromcrush op zijn post ook).
   Niet gebouwd: DIRE_12_D4 BoP alleen voor aanwezigen, Isalien, Hel'nurath (nieuwe spelerteksten → handoff 16-18).
 - 7 talen zelf; Kromcrush per taal uit `names` in ForeverDungeonGuideData (eerder gemeten, niet opnieuw).
+- R11 (DGCHECK_R11_B_2026-12-17): BRS_1_D3, BRS_3_D2, BRS_10_D3 "Can drop" (kans, Method.gg 30 nov); BRS_5_D2 Mother's
+  Milk 16468 = vastzetten, geen stun (DB2 forever 71427). 7 talen + esMX-regel zelf. Niet gebouwd: Lord Valthalak
+  (nieuwe baas → handoff 20); Mor Grayhoof niet toevoegen (B). B wees af: 6_T pike, 4_D1 Bannok, 17_D1 wachters.
 
 ## Wacht op Rob (nieuwe spelerteksten, NIET gebouwd)
 DAL_8_T aanvulling (achter een muur tegen de polymorph), KROL_2_T aanvulling (enrage bij lage health), BMAW rares

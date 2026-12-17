@@ -49,7 +49,7 @@ Op een character met Enchanting. Rob: *"testen hieran wordt pas later :)"*.
 - [ ] Heb je een item met "You haven't collected this appearance" in de tooltip: dat wordt ook bewaard.
 - [ ] `/mh disenchant keep off`: alles gaat weer zoals vroeger. `/mh disenchant keep on` zet het terug.
 
-## 17 dec (dungeongids: controleronde Blackrock Depths + Dire Maul) — FOREVER (`/reload` is genoeg)
+## 17 dec (dungeongids: controleronde Blackrock Depths + Dire Maul + Blackrock Spire) — FOREVER (`/reload` is genoeg)
 
 Rob is 17-19 dec weg; testen na terugkomst. Bazengids (`/mh bosses`, of target een baas in de dungeon).
 - [ ] **Blackrock Depths**, Plugger Spazzring: "Optional: he only fights if you start it (pickpocketing him or stealing
@@ -57,6 +57,9 @@ Rob is 17-19 dec weg; testen na terugkomst. Bazengids (`/mh bosses`, of target e
 - [ ] **Dire Maul** (noord), King Gordok, de regel over de bewakers: "Talk to each guard still alive for a buff. Never let a
   guard, the captain or the king reset: each reset costs the chest a rare item, and so does leaving Captain Kromcrush at
   his post." (was: "the more guards alive, the better that chest"). Kloppen de kisten in het spel?
+- [ ] **Blackrock Spire** (lower): Highlord Omokk, War Master Voone en Overlord Wyrmthalak zeggen nu "**Can drop** … gem for the Seal of Ascension" (was "Drops": het is een kans).
+- [ ] Blackrock Spire, Mother Smolderweb: "Poisons players near her; until it is cured, it now and then roots them and
+  anyone standing close." (was: "stun").
 
 ## 16 dec (slaapzak: pijl via de passages) — FOREVER (`/reload` is genoeg)
 
