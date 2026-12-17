@@ -8557,6 +8557,12 @@ ns._mhLocales.enUS = {
 	FOV_Q_DISENCHANTCLICK_DESC = "Hold Ctrl+Shift and click an item in your bags (Blizzard's bags or Baganator): MH disenchants it. Only items that can, only on a character with Enchanting, never in combat. Without Ctrl+Shift your bags work as always. Same as /mh disenchant click on|off.",
 	FDE_CLICK_HINT = "Ctrl+Shift+click: disenchant this item",
 	FDE_CLICK_ARMED = "Click now: Disenchant this item (one click is one Disenchant). Let go of Ctrl+Shift and your bag works as always.",
+	-- Kept out of the quick disenchant paths (17 Dec 2026). The reason is normally the client's own GlobalString
+	-- (EQUIPMENT_SETS / TRANSMOGRIFY_TOOLTIP_APPEARANCE_UNKNOWN); FDE_KEEP_SET/LOOK are only the fallback.
+	FDE_KEEP_FMT = "MH keeps it: %s. The Disenchant button and Ctrl+Shift+click skip it.",
+	FDE_KEEP_SET = "in an equipment set",
+	FDE_KEEP_LOOK = "appearance not collected yet",
+	FDE_NEXT_KEPT_FMT = "%d item(s) kept: in an equipment set, or with an appearance you have not collected yet.",
 	FOV_FIND_TIP_OPEN = "Click to open this heading. MH remembers it.",
 	FOV_FIND_TIP_CLOSE = "Click to fold this heading away. MH remembers it; the search bar still finds what is inside.",
 	FCITY_CAT_TRANSPORT = "Boats, zeppelins & portals",

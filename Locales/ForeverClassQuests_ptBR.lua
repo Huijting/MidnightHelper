@@ -1470,6 +1470,10 @@ for k, v in pairs({
 	FOV_Q_DISENCHANTCLICK_DESC = "Segure Ctrl+Shift e clique num item das suas bolsas (bolsas da Blizzard ou Baganator): o MH o desencanta. Só itens que podem, só com Encantamento, nunca em combate. Sem Ctrl+Shift suas bolsas funcionam como sempre. O mesmo que /mh disenchant click on|off.",
 	FDE_CLICK_HINT = "Ctrl+Shift+clique: desencantar este item",
 	FDE_CLICK_ARMED = "Clique agora: desencantar este item (um clique é um Desencantar). Solte Ctrl+Shift e sua bolsa funciona como sempre.",
+	FDE_KEEP_FMT = "O MH guarda este item: %s. O botão Desencantar e Ctrl+Shift+clique o pulam.",
+	FDE_KEEP_SET = "em um conjunto de equipamento",
+	FDE_KEEP_LOOK = "aparência ainda não coletada",
+	FDE_NEXT_KEPT_FMT = "%d item(ns) guardado(s): em um conjunto de equipamento ou com uma aparência que você ainda não coletou.",
 	-- Ranks choice window (18 Nov 2026). "grau" as in the FRANK_* lines of Translations2026.lua.
 	FRANK_WIN_TITLE = "Graus antigos nas suas barras",
 	FRANK_WIN_SUB = "Marque o que deve ir para o seu grau mais alto. Uma barra ou um botão que você mantém de propósito num grau mais baixo (para poupar mana, por exemplo): marque \"nunca\". O MH lembra disso para este personagem.",

@@ -35,6 +35,20 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 17 dec (disenchant: set-items en looks bewaren) — FOREVER (`/reload` is genoeg)
+
+Op een character met Enchanting. Rob: *"testen hieran wordt pas later :)"*.
+- [ ] Zet een groen of blauw item dat gedisenchant kan worden in een **equipment set** (Character → Equipment Manager),
+  doe het uit en leg het in je tas. Hover erover: onder "Disenchantable" staat nu grijs "MH keeps it: Equipment Sets:
+  <naam>. The Disenchant button and Ctrl+Shift+click skip it." Ctrl+Shift+klik doet niets (geen paars vlak).
+- [ ] Knop "Disenchant next" aan (`/mh disenchant next on`): hij slaat dat item over. Hover over de knop: een grijze regel
+  "1 item(s) kept: …".
+- [ ] Typ `/mh disenchant`. De laatste regel telt: hoeveel "yes" items in een set zitten, en hoe de looks staan. Staan
+  ze allemaal bij **"no look data"**, dan geeft Forever gear geen look en slaat MH op looks niets over. Stuur die regel
+  naar ons, dan weten we het.
+- [ ] Heb je een item met "You haven't collected this appearance" in de tooltip: dat wordt ook bewaard.
+- [ ] `/mh disenchant keep off`: alles gaat weer zoals vroeger. `/mh disenchant keep on` zet het terug.
+
 ## 17 dec (dungeongids: controleronde Blackrock Depths + Dire Maul) — FOREVER (`/reload` is genoeg)
 
 Rob is 17-19 dec weg; testen na terugkomst. Bazengids (`/mh bosses`, of target een baas in de dungeon).

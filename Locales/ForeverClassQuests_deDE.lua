@@ -758,6 +758,10 @@ for k, v in pairs({
 	FOV_Q_DISENCHANTCLICK_DESC = "Halte Strg+Umschalt und klicke auf einen Gegenstand in deinen Taschen (Blizzard-Taschen oder Baganator): MH entzaubert ihn. Nur Gegenstände, die es können, nur mit Verzauberkunst, nie im Kampf. Ohne Strg+Umschalt funktionieren deine Taschen wie immer. Dasselbe wie /mh disenchant click on|off.",
 	FDE_CLICK_HINT = "Strg+Umschalt+Klick: diesen Gegenstand entzaubern",
 	FDE_CLICK_ARMED = "Jetzt klicken: diesen Gegenstand entzaubern (ein Klick ist ein Entzaubern). Lässt du Strg+Umschalt los, funktioniert deine Tasche wie immer.",
+	FDE_KEEP_FMT = "MH behält ihn: %s. Der Entzaubern-Knopf und Strg+Umschalt+Klick überspringen ihn.",
+	FDE_KEEP_SET = "in einem Ausrüstungsset",
+	FDE_KEEP_LOOK = "Aussehen noch nicht gesammelt",
+	FDE_NEXT_KEPT_FMT = "%d Gegenstand/Gegenstände behalten: in einem Ausrüstungsset oder mit einem Aussehen, das du noch nicht gesammelt hast.",
 	-- Ranks choice window (18 Nov 2026). "Rang" as in the FRANK_* lines of Translations2026.lua; "Aktionsleiste %d" comes
 	-- from the client (HUD_EDIT_MODE_ACTION_BAR_LABEL), not from here.
 	FRANK_WIN_TITLE = "Alte Ränge auf deinen Leisten",

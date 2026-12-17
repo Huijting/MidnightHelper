@@ -26,6 +26,21 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever: Disenchant next en Ctrl+Shift+klik slaan set-items en niet verzamelde looks over (idee uit What to Disenchant, 17 dec) — ✅ JA · GEBOUWD 17 dec, wacht op test (TESTLIJST "17 dec (disenchant: set-items en looks bewaren)")
+- Rob liet Sparring 17-12 What to Disenchant (Foofi) nakijken: alleen ideeën, geen code (licentie onbekend). Op het
+  voorstel "1 en 2 na ronde 9 aan de Bouwchat, 3 parkeren", Rob letterlijk: *"ja doe maar, testen hieran wordt pas later :)"*.
+- 1 GEBOUWD (Bouwchat 17-12): `Modules/ForeverDisenchant.lua` deel 1b. Een item in een equipment set
+  (`C_Container.GetContainerItemEquipmentSetInfo`) of met een look die je nog kunt verzamelen (`C_TransmogCollection`:
+  GetItemInfo geeft een source + PlayerHasTransmogByItemInfo false + PlayerCanCollectSource niet "nee") wordt
+  overgeslagen door de knop "Disenchant next" en door Ctrl+Shift+klik. De tooltip van het item zegt waarom, in de woorden
+  van de client (EQUIPMENT_SETS / TRANSMOGRIFY_TOOLTIP_APPEARANCE_UNKNOWN; GEMETEN in GlobalStrings Forever 71427). Geen
+  nieuwe schakelaar in het menu; wel `/mh disenchant keep on|off` (standaard aan). De tas-icoontjes en de regel
+  "Disenchantable" blijven: dat klopt nog steeds. GEMETEN: de API's staan in Forevers API-documentatie (wow-ui-source,
+  branch forever, 71427). NIET gemeten: of Forevers wardrobe gear een look geeft; geeft de client geen source, dan slaat
+  MH niets over op looks, en `/mh disenchant` telt dat ("no look data").
+- 2 ALLEEN TEKST (niet gebouwd): "disenchanten geeft ook Enchanting-skill" → wachtlijst NIEUWE SPELERTEKSTEN in
+  `docs/NEXT_SESSION.md`. 3 (nooit-lijst, dimmen, meldingen via UIErrorsFrame) geparkeerd door Sparring in Notion.
+
 ### Forever: slaapzak-route via de passages, niet recht erop af (vraag van Rob, 16 dec) — ✅ JA · GEBOUWD 16 dec, wacht op test (TESTLIJST "16 dec (slaapzak: pijl via de passages)")
 - Rob via Sparring 16-12, letterlijk: *"Ik ben nu bezig met de Cozy Sleeping Bag. Daar hebben wij natuurlijk al een mooie
   route voor geschreven. Het probleem alleen is dat hij pijlen rechtstreeks zet en niet waar je bijvoorbeeld door een

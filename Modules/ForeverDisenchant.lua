@@ -35,6 +35,9 @@ local _, ns = ...
 	   holding another item = disarm. Blizzard bag buttons and Baganator's live buttons both have GetBagID()/GetID()
 	   (GEMETEN: Baganator ItemViewCommon/ItemButton.lua:628).
 
+	5. Kept items (17 Dec 2026, section 1b): "Disenchant next" and Ctrl+Shift+click skip an item in an equipment set or
+	   with an appearance you can still collect; the item's tooltip says why. /mh disenchant keep on|off.
+
 	/mh disenchant prints every decision (CLAUDE.md: a module that can stay quiet needs that).
 ]]
 
@@ -127,6 +130,82 @@ function ns.ForeverDisenchantVerdict(item)
 		return "unsure", "FDE_WHY_NOPRICE"
 	end
 	return "yes"
+end
+
+--------------------------------------------------------------------------------
+-- 1b. Items MH keeps out of "Disenchant next" and Ctrl+Shift+click (17 Dec 2026). Rob via Sparring 17-12, letterlijk:
+-- "ja doe maar, testen hieran wordt pas later :)" (idea seen in What to Disenchant by Foofi; licence unknown, nothing
+-- taken from it, own build). The tooltip line and the bag icons still say "can be disenchanted": that stays true.
+-- GEMETEN in Forever's API documentation (Gethe/wow-ui-source, branch forever, 1.60.1 (71427)):
+--   C_Container.GetContainerItemEquipmentSetInfo(bag, slot) -> inSet, setList;
+--   C_TransmogCollection.GetItemInfo, PlayerHasTransmogByItemInfo, PlayerCanCollectSource (TransmogItemsDocumentation).
+-- GEMETEN in Forever's GlobalStrings (DB2 71427): EQUIPMENT_SETS "Equipment Sets: %s" and
+--   TRANSMOGRIFY_TOOLTIP_APPEARANCE_UNKNOWN "You haven't collected this appearance": each client says it in its own words.
+-- NOT measured: whether Forever's wardrobe gives gear an appearance at all (the API can exist with nothing behind it).
+-- So "not collected" only counts when the client names a source for the item; no source = no opinion, and
+-- /mh disenchant counts those, so a silent check is visible.
+--------------------------------------------------------------------------------
+local function KeepOn()
+	return not (ns.db and ns.db.foreverDisenchantKeep == false)
+end
+
+--- Appearance state of an item: "missing" (you can still collect it), "have", "notmine" (your character cannot collect
+--- it), "none" (the client names no appearance for it), "unknown" (no API, or it failed).
+local function LookState(link)
+	local T = C_TransmogCollection
+	if not (link and T and T.GetItemInfo and T.PlayerHasTransmogByItemInfo) then
+		return "unknown"
+	end
+	local ok, _, sourceID = pcall(T.GetItemInfo, link)
+	if not ok then
+		return "unknown"
+	end
+	if not sourceID then
+		return "none"
+	end
+	local okH, has = pcall(T.PlayerHasTransmogByItemInfo, link)
+	if not okH or has == nil then
+		return "unknown"
+	end
+	if has then
+		return "have"
+	end
+	if T.PlayerCanCollectSource then
+		local okC, hasData, canCollect = pcall(T.PlayerCanCollectSource, sourceID)
+		if okC and hasData and canCollect == false then
+			return "notmine"
+		end
+	end
+	return "missing"
+end
+
+local function SetsOf(bag, slot)
+	if not (bag and slot and C_Container and C_Container.GetContainerItemEquipmentSetInfo) then
+		return nil
+	end
+	local ok, inSet, setList = pcall(C_Container.GetContainerItemEquipmentSetInfo, bag, slot)
+	if ok and inSet then
+		return type(setList) == "string" and setList ~= "" and setList or "?"
+	end
+	return nil
+end
+
+--- Why MH keeps this bag item out of the quick disenchant paths, as the line to show; nil = it does not keep it.
+local function KeptLine(bag, slot, link)
+	if not KeepOn() then
+		return nil
+	end
+	local sets = SetsOf(bag, slot)
+	if sets then
+		local word = type(EQUIPMENT_SETS) == "string" and EQUIPMENT_SETS:format(sets) or ns:L("FDE_KEEP_SET")
+		return ns:L("FDE_KEEP_FMT"):format(word), "in equipment set(s) " .. sets
+	end
+	if LookState(link) == "missing" then
+		local word = type(TRANSMOGRIFY_TOOLTIP_APPEARANCE_UNKNOWN) == "string" and TRANSMOGRIFY_TOOLTIP_APPEARANCE_UNKNOWN
+			or ns:L("FDE_KEEP_LOOK")
+		return ns:L("FDE_KEEP_FMT"):format(word), "appearance not collected"
+	end
+	return nil
 end
 
 local last = { tip = "none yet", bags = "none yet", baganator = "not seen", next = "off", click = "no bag item hovered yet" }
@@ -294,7 +373,10 @@ end
 local skip = {} -- itemLink → true for this session (right-click)
 local btn
 
+local keptCount = 0 -- "yes" items the last PickNext passed over because KeptLine kept them
+
 local function PickNext()
+	keptCount = 0
 	if not (C_Container and C_Container.GetContainerNumSlots) then
 		return nil
 	end
@@ -304,7 +386,11 @@ local function PickNext()
 			local okI, info = pcall(C_Container.GetContainerItemInfo, bag, slot)
 			local link = okI and info and info.hyperlink
 			if link and not info.isLocked and not skip[link] and ns.ForeverDisenchantVerdict(link) == "yes" then
-				return bag, slot, link, info.iconFileID
+				if KeptLine(bag, slot, link) then
+					keptCount = keptCount + 1
+				else
+					return bag, slot, link, info.iconFileID
+				end
 			end
 		end
 	end
@@ -336,7 +422,7 @@ local function UpdateNext()
 		btn.icon:SetDesaturated(false)
 		btn.label:SetText(ns:L("FDE_NEXT_FMT"):format(link))
 		btn.link = link
-		last.next = ("bag %d slot %d: %s"):format(bag, slot, link)
+		last.next = ("bag %d slot %d: %s (kept before it: %d)"):format(bag, slot, link, keptCount)
 	else
 		btn:SetAttribute("type1", nil)
 		btn:SetAttribute("target-bag", nil)
@@ -345,7 +431,7 @@ local function UpdateNext()
 		btn.icon:SetDesaturated(true)
 		btn.label:SetText(ns:L("FDE_NEXT_NONE"))
 		btn.link = nil
-		last.next = "nothing to disenchant in your bags"
+		last.next = ("nothing to disenchant in your bags (kept: %d)"):format(keptCount)
 	end
 	RegisterStateDriver(btn, "visibility", "[combat] hide; show")
 end
@@ -403,6 +489,9 @@ local function MakeButton()
 			GameTooltip:SetText(ns:L("FDE_NEXT_NONE"))
 		end
 		GameTooltip:AddLine(ns:L("FDE_NEXT_TIP"), 1, 1, 1, true)
+		if keptCount > 0 then
+			GameTooltip:AddLine(ns:L("FDE_NEXT_KEPT_FMT"):format(keptCount), 0.6, 0.6, 0.6, true)
+		end
 		GameTooltip:Show()
 	end)
 	btn:HookScript("OnLeave", function()
@@ -585,6 +674,16 @@ ClickHover = function(tooltip, link)
 		last.click = "the item in that slot is not the tooltip's item"
 		return
 	end
+	-- Kept (equipment set, appearance not collected): say so on the item itself, and never arm the click.
+	local keptLine, keptWhy = KeptLine(bag, slot, link)
+	if keptLine then
+		tooltip:AddLine(keptLine, 0.6, 0.6, 0.6, true)
+		if hover and hover.owner == owner then
+			hover = nil
+		end
+		last.click = ("kept, not armed: bag %d slot %d, %s"):format(bag, slot, keptWhy)
+		return
+	end
 	if InCombatLockdown and InCombatLockdown() then
 		last.click = "not in combat"
 		return
@@ -610,6 +709,9 @@ ev:RegisterEvent("PLAYER_REGEN_ENABLED")
 ev:RegisterEvent("SKILL_LINES_CHANGED")
 ev:RegisterEvent("MODIFIER_STATE_CHANGED")
 ev:RegisterEvent("PLAYER_REGEN_DISABLED")
+-- A set saved or a look collected changes what "Disenchant next" keeps (both in Forever's event list: lint check 23).
+pcall(ev.RegisterEvent, ev, "EQUIPMENT_SETS_CHANGED")
+pcall(ev.RegisterEvent, ev, "TRANSMOG_COLLECTION_UPDATED")
 ev:SetScript("OnEvent", function(_, event, arg1)
 	if event == "PLAYER_LOGIN" then
 		HookBags()
@@ -639,6 +741,9 @@ ev:SetScript("OnEvent", function(_, event, arg1)
 		if event == "BAG_UPDATE_DELAYED" and armedFor then
 			hover = nil
 			Disarm("your bags changed")
+		elseif (event == "EQUIPMENT_SETS_CHANGED" or event == "TRANSMOG_COLLECTION_UPDATED") and armedFor then
+			hover = nil
+			Disarm("an equipment set or your appearances changed")
 		end
 		UpdateNext()
 		if event == "SKILL_LINES_CHANGED" then
@@ -676,6 +781,10 @@ function ns.ForeverDisenchantSlash(arg)
 		ns.db.foreverDisenchantClick = nil
 	elseif arg == "click off" then
 		ns.db.foreverDisenchantClick = false
+	elseif arg == "keep on" then
+		ns.db.foreverDisenchantKeep = nil
+	elseif arg == "keep off" then
+		ns.db.foreverDisenchantKeep = false
 	end
 	ns.ForeverDisenchantRefresh()
 	local known = false
@@ -684,6 +793,7 @@ function ns.ForeverDisenchantSlash(arg)
 		known = ok and k
 	end
 	local yes, unsure, no = 0, 0, 0
+	local inSet, looks = 0, { missing = 0, have = 0, notmine = 0, none = 0, unknown = 0 }
 	if C_Container and C_Container.GetContainerNumSlots then
 		for bag = 0, (NUM_BAG_SLOTS or 4) do
 			local okN, n = pcall(C_Container.GetContainerNumSlots, bag)
@@ -693,6 +803,11 @@ function ns.ForeverDisenchantSlash(arg)
 					local v, why = ns.ForeverDisenchantVerdict(info.hyperlink)
 					if v == "yes" then
 						yes = yes + 1
+						if SetsOf(bag, slot) then
+							inSet = inSet + 1
+						end
+						local st = LookState(info.hyperlink)
+						looks[st] = (looks[st] or 0) + 1
 					elseif v == "unsure" then
 						unsure = unsure + 1
 					elseif v == "no" and why ~= "FDE_WHY_KIND" then
@@ -708,4 +823,11 @@ function ns.ForeverDisenchantSlash(arg)
 	print("  last tooltip: " .. last.tip .. " | bags: " .. last.bags .. " | Baganator: " .. last.baganator)
 	print("  next button: " .. last.next)
 	print(("  Ctrl+Shift+click: %s; last: %s"):format(ClickOn() and "on" or "off", last.click))
+	-- Of the "yes" items: what the keep check (next button + Ctrl+Shift+click) sees. "no look data" = the client names no
+	-- appearance for the item, so MH has no opinion; all of them there means Forever's wardrobe gives gear no look.
+	print(("  keep (equipment sets + looks not collected): %s; of the %d yes: %d in a set, looks %d not collected, %d collected, %d not for this character, %d no look data, %d API missing/failed (set API: %s, look API: %s)"):format(
+		KeepOn() and "on" or "off (/mh disenchant keep on)", yes, inSet, looks.missing, looks.have, looks.notmine, looks.none,
+		looks.unknown,
+		tostring(C_Container and C_Container.GetContainerItemEquipmentSetInfo ~= nil),
+		tostring(C_TransmogCollection and C_TransmogCollection.PlayerHasTransmogByItemInfo ~= nil)))
 end

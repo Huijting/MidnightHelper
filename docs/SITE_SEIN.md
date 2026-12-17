@@ -28,6 +28,16 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 17 dec 2026 — Forever: disenchant bewaart set-items en niet verzamelde looks
+- Tag + commit:   geen tag / zie de commit van deze regel
+- Status:         alleen op main
+- Mag op de site: nee (niet getest)
+- Speler ziet:    De knop "Disenchant next" en Ctrl+Shift+klik slaan een item over dat in een equipment set zit of een
+                  look heeft die je nog niet verzameld hebt. De tooltip van het item zegt waarom ("MH keeps it: …").
+- Knoplabels:     FDE_KEEP_FMT, FDE_NEXT_KEPT_FMT
+- Commando's:     /mh disenchant keep on|off
+- Spel:           Forever
+
 ## 16 dec 2026 — RELEASE 5.20.0 (Forever: rondleiding, afstandsband, groepspaneel, tank-alarm, schild-balk, Legacy-klik, bazengids nagekeken)
 - Tag + commit:   v5.20.0 / 06b2d3b (Rob via Sparring 16-12, letterlijk: "go voor 5.20.0")
 - Status:         staat op CurseForge (GEMETEN 16 dec ~21:12 UTC: release-run 49904392108 success; CF-API toont

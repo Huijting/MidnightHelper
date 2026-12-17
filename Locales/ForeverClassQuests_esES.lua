@@ -1516,6 +1516,10 @@ for k, v in pairs({
 	FOV_Q_DISENCHANTCLICK_DESC = "Mantén Ctrl+Mayús y haz clic en un objeto de tus bolsas (bolsas de Blizzard o Baganator): MH lo desencanta. Solo objetos que se pueden, solo con Encantamiento, nunca en combate. Sin Ctrl+Mayús tus bolsas funcionan como siempre. Lo mismo que /mh disenchant click on|off.",
 	FDE_CLICK_HINT = "Ctrl+Mayús+clic: desencantar este objeto",
 	FDE_CLICK_ARMED = "Haz clic ahora: desencantar este objeto (un clic es un Desencantar). Suelta Ctrl+Mayús y tu bolsa funciona como siempre.",
+	FDE_KEEP_FMT = "MH lo guarda: %s. El botón Desencantar y Ctrl+Mayús+clic lo saltan.",
+	FDE_KEEP_SET = "en un conjunto de equipo",
+	FDE_KEEP_LOOK = "apariencia aún no conseguida",
+	FDE_NEXT_KEPT_FMT = "%d objeto(s) guardado(s): en un conjunto de equipo o con una apariencia que aún no tienes.",
 	-- Ranks choice window (18 Nov 2026). "rango" as in the FRANK_* lines of Translations2026.lua.
 	FRANK_WIN_TITLE = "Rangos antiguos en tus barras",
 	FRANK_WIN_SUB = "Marca lo que quieres en tu rango más alto. Una barra o un botón que mantienes a propósito en un rango más bajo (para ahorrar maná, por ejemplo): marca \"nunca\". MH lo recuerda para este personaje.",

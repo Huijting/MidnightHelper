@@ -29,11 +29,13 @@ Rob is 17-19 dec in Londen; push na elke ronde. Sparring 17-12 = session_01Aezjg
   die tests kwamen pas daarna. 3 nieuwe spelerteksten → wachtlijst punt 16-18.
 - Beide: 7 talen zelf (Kromcrush-namen uit de `names`-tabel van de datafile), check_drift 0, lint 0 HARD, Lua OK
   (GEMETEN). TESTLIJST "17 dec (dungeongids: controleronde Blackrock Depths + Dire Maul)".
-- ▶ Volgende: disenchant-klus (Sparring 17-12, Rob letterlijk: *"ja doe maar, testen hieran wordt pas later :)"*):
-  1) `ForeverDisenchant.lua` "Disenchant next" + Ctrl+Shift-klik slaan items in een equipment set en met een niet
-  verzamelde transmog over (API's eerst meten in Forever), reden in tooltip en `/mh disenchant`; 2) ALLEEN tekstvoorstel
-  "disenchanten geeft ook Enchanting-skill" naar de wachtlijst (Rob mat: Brown Linen Robe bij 40 → 41). 3) geparkeerd.
-  Daarna R11 BRS, R12 SCHOLO + STRAT.
+- ✅ Disenchant-klus (Sparring 17-12, Rob letterlijk: *"ja doe maar, testen hieran wordt pas later :)"*): 1) GEBOUWD,
+  `ForeverDisenchant.lua` deel 1b: "Disenchant next" + Ctrl+Shift-klik slaan items in een equipment set en met een niet
+  verzamelde look over; reden in de itemtooltip (client-woorden) en `/mh disenchant` (+ `keep on|off`). API's GEMETEN in
+  Forevers API-documentatie (wow-ui-source forever 71427), GlobalStrings GEMETEN (DB2 71427). NIET gemeten: of Forevers
+  wardrobe gear een look geeft (zie de "no look data"-teller). IDEEEN + TESTLIJST "17 dec (disenchant: set-items en
+  looks bewaren)". 2) tekstvoorstel = wachtlijst punt 19. 3) geparkeerd (Sparring, Notion).
+- ▶ Volgende: R11 BRS (A loopt), dan R12 SCHOLO + STRAT.
 
 ## ▶▶▶ 16 dec (Bouwchat 16-12) — de stand
 
@@ -176,7 +178,12 @@ Rob is 17-19 dec in Londen; push na elke ronde. Sparring 17-12 = session_01Aezjg
      18. (R10 B) Lord Hel'nurath (encounter 2793) toevoegen? Alleen in het warlock Dreadsteed-ritueel; mechanics alleen
          uit Classic-bronnen. Advies NEE. Zo ja: D1 "Quest boss: only appears in the warlock Dreadsteed ritual in
          Immol'thar's room."
-     (Nieuwe punten uit R11-R12 hieronder aanvullen, genummerd vanaf 19.)
+     19. (Sparring 17-12, What to Disenchant-idee 2; ALLEEN tekstvoorstel, pas bouwen na meer metingen + Robs ja) De
+         Enchanting-route (`ForeverSkillup*.lua`) zegt nergens dat disenchanten skill geeft (Sparring GEMETEN: grep
+         "disenchant" in ForeverSkill*.lua = 0). Concept enUS: "Disenchant your green items too: that can also raise your
+         Enchanting skill." Meting tot nu toe (Rob): Brown Linen Robe (groen, req 5) gedisenchant bij Enchanting 40 → 41
+         (1 van 1). Nodig: meer metingen (hoe vaak, tot welk niveau). Advies: JA na 3-5 metingen.
+     (Nieuwe punten uit R11-R12 hieronder aanvullen, genummerd vanaf 20.)
    - **Opvolger starten als je vol zit en Sparring er niet is** (Sparring 16-12, voor 17-19 dec): stuur de ingang
      "Master-PC MH 16-12" (session_01AezjgkJij8ZZpArayfGzFx) een verzoek met `mcp__claude-code-remote__send_message`
      (of `SendMessage` naar "Master-PC MH 16-12" als die in ListAgents staat): "Start een opvolger voor Bouwchat …,
