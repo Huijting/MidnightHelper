@@ -15,6 +15,16 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
    noodknoppen) blijven `mh-research` (Opus). Geef helpers alleen de bestanden/regels die ze nodig hebben, nooit
    "lees alles".
 
+## ▶▶▶ 17 dec (Bouwchat 17-12) — de stand
+
+Rob is 17-19 dec in Londen; push na elke ronde. Sparring 17-12 = session_01AezjgjHxoeqjZ1fdFV8Fdg.
+- Ochtendronde: werkmap schoon, pull 48d769f → 6adf859 (API-wachter 0 MOET GEFIKST; nachtcontrole: snapshot achter).
+  `run event_snapshot --write` gedaan (live 71423, ptr 71238, forever 71427; GEMETEN).
+- ⏳ R9 (ST, BRD): A KLAAR (`docs/forever/DGCHECK_R9_A_2026-12-17.md`: 32 KLOPT, 0 FOUT, 4 ONZEKER). B loopt.
+- ⏳ R10 (DIRE): A KLAAR (`DGCHECK_R10_A_2026-12-17.md`: 20 KLOPT, 1 FOUT DIRE_12_D3 tribute-kist, 5 ONZEKER; Isalien en
+  Hel'nurath ontbreken). B loopt. Daarna R11 BRS, R12 SCHOLO + STRAT.
+- Komen de B-verslagen er niet (pc uit): B opnieuw starten met de brief uit DGCHECK_BOUW_2026-12-16.md.
+
 ## ▶▶▶ 16 dec (Bouwchat 16-12) — de stand
 
 ✅ **5.20.0 STAAT OP CURSEFORGE** (Bouwchat 16-12 (6), GEMETEN 16 dec ~21:12 UTC): Rob via Sparring, letterlijk *"go
