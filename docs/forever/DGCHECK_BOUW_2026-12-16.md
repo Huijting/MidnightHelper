@@ -82,6 +82,13 @@ Impaan vóór Withermaw.
 - R6 (DGCHECK_R6_B): RFK_8_D2 + RFK_8_T. Niet gebouwd: RFK_5_D2/_T, RFD_5_T, RFK_2_T (handoff 9-11).
 - R7 A klaar; B niet gestart (rondes stil tot na de release, Sparring 16-12).
 
+## Bouwchat 17-12
+- R9 (DGCHECK_R9_B_2026-12-17): BRD_16_D2 (Plugger: zakkenrollen/stelen van zijn tafel). Verder niets; B wees A's
+  ONZEKER-punten af.
+- R10 (DGCHECK_R10_B_2026-12-17): DIRE_12_D3 (tribute-kist: reset kost een Rare-item, Kromcrush op zijn post ook).
+  Niet gebouwd: DIRE_12_D4 BoP alleen voor aanwezigen, Isalien, Hel'nurath (nieuwe spelerteksten → handoff 16-18).
+- 7 talen zelf; Kromcrush per taal uit `names` in ForeverDungeonGuideData (eerder gemeten, niet opnieuw).
+
 ## Wacht op Rob (nieuwe spelerteksten, NIET gebouwd)
 DAL_8_T aanvulling (achter een muur tegen de polymorph), KROL_2_T aanvulling (enrage bij lage health), BMAW rares
 Mopes (npc 247412) en Sabella No-Eyes (npc 269151) als eigen bazenkaart, Impaan vóór Withermaw in de lijst,

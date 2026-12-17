@@ -20,10 +20,20 @@ groeien tot ~900k context (elke stap herleest alles; één beurt Bouwchat 02-12 
 Rob is 17-19 dec in Londen; push na elke ronde. Sparring 17-12 = session_01AezjgjHxoeqjZ1fdFV8Fdg.
 - Ochtendronde: werkmap schoon, pull 48d769f → 6adf859 (API-wachter 0 MOET GEFIKST; nachtcontrole: snapshot achter).
   `run event_snapshot --write` gedaan (live 71423, ptr 71238, forever 71427; GEMETEN).
-- ⏳ R9 (ST, BRD): A KLAAR (`docs/forever/DGCHECK_R9_A_2026-12-17.md`: 32 KLOPT, 0 FOUT, 4 ONZEKER). B loopt.
-- ⏳ R10 (DIRE): A KLAAR (`DGCHECK_R10_A_2026-12-17.md`: 20 KLOPT, 1 FOUT DIRE_12_D3 tribute-kist, 5 ONZEKER; Isalien en
-  Hel'nurath ontbreken). B loopt. Daarna R11 BRS, R12 SCHOLO + STRAT.
-- Komen de B-verslagen er niet (pc uit): B opnieuw starten met de brief uit DGCHECK_BOUW_2026-12-16.md.
+- ✅ R9 (ST, BRD) A+B KLAAR + GEBOUWD: alleen FDG_BRD_16_D2 (Plugger: zakkenrollen of stelen van zijn tafel, niet "too
+  many mugs"; WFDB 12 dec + Icy Veins 7 dec). B wees de 4 ONZEKER van A af (ST_1 stun GEMETEN WFDB, BRD_15 quest bestaat,
+  BRD_18 timer: 4 bronnen).
+- ✅ R10 (DIRE) A+B KLAAR + GEBOUWD: FDG_DIRE_12_D3 tribute-kist (elke reset kost een Rare-item, Kromcrush op zijn post
+  ook; Wowhead Forever-tests 28 nov, timesaver 16 dec; NIET door Blizzard bevestigd). ⚠️ Op 29 nov koos Sparring nog
+  "DIRE_12_D3 ongewijzigd, tribute zonder kistgetallen" (archief r.4543); de nieuwe tekst noemt ook geen getallen en
+  die tests kwamen pas daarna. 3 nieuwe spelerteksten → wachtlijst punt 16-18.
+- Beide: 7 talen zelf (Kromcrush-namen uit de `names`-tabel van de datafile), check_drift 0, lint 0 HARD, Lua OK
+  (GEMETEN). TESTLIJST "17 dec (dungeongids: controleronde Blackrock Depths + Dire Maul)".
+- ▶ Volgende: disenchant-klus (Sparring 17-12, Rob letterlijk: *"ja doe maar, testen hieran wordt pas later :)"*):
+  1) `ForeverDisenchant.lua` "Disenchant next" + Ctrl+Shift-klik slaan items in een equipment set en met een niet
+  verzamelde transmog over (API's eerst meten in Forever), reden in tooltip en `/mh disenchant`; 2) ALLEEN tekstvoorstel
+  "disenchanten geeft ook Enchanting-skill" naar de wachtlijst (Rob mat: Brown Linen Robe bij 40 → 41). 3) geparkeerd.
+  Daarna R11 BRS, R12 SCHOLO + STRAT.
 
 ## ▶▶▶ 16 dec (Bouwchat 16-12) — de stand
 
@@ -159,7 +169,14 @@ Rob is 17-19 dec in Londen; push na elke ronde. Sparring 17-12 = session_01Aezjg
          "FDGP_PURPLE_SIDE" }` tussen de rijen van 17744 en 17752, enUS FDG_MARA_L5 = "caster/healer (main-hand sword,
          +60 spell power)". Item "Inventor's Focal Sword" (Wowhead Forever tooltip 16 dec; 31.74% drop; CQ 9 dec). Advies
          JA (gemeten, klein); vraagt 7 talen.
-     (Nieuwe punten uit R9-R12 hieronder aanvullen, genummerd vanaf 16.)
+     16. (R10 B) Dire Maul King Gordok, nieuwe regel FDG_DIRE_12_D4: "Only players who were there when the king died
+         can get the chest's bind-on-pickup loot." (Blizzard-hotfix 7 dec, geciteerd op wowforeverguides 8 dec). Advies JA.
+     17. (R10 B) Isalien (encounter 3759) als baas toevoegen? Alleen via de quest (Brazier of Beckoning). Advies NEE. Zo
+         ja, alleen D1 "Quest boss: only appears when summoned with the Brazier of Beckoning; not part of a normal clear."
+     18. (R10 B) Lord Hel'nurath (encounter 2793) toevoegen? Alleen in het warlock Dreadsteed-ritueel; mechanics alleen
+         uit Classic-bronnen. Advies NEE. Zo ja: D1 "Quest boss: only appears in the warlock Dreadsteed ritual in
+         Immol'thar's room."
+     (Nieuwe punten uit R11-R12 hieronder aanvullen, genummerd vanaf 19.)
    - **Opvolger starten als je vol zit en Sparring er niet is** (Sparring 16-12, voor 17-19 dec): stuur de ingang
      "Master-PC MH 16-12" (session_01AezjgkJij8ZZpArayfGzFx) een verzoek met `mcp__claude-code-remote__send_message`
      (of `SendMessage` naar "Master-PC MH 16-12" als die in ListAgents staat): "Start een opvolger voor Bouwchat …,

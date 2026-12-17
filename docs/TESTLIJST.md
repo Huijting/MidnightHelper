@@ -35,6 +35,15 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 17 dec (dungeongids: controleronde Blackrock Depths + Dire Maul) — FOREVER (`/reload` is genoeg)
+
+Rob is 17-19 dec weg; testen na terugkomst. Bazengids (`/mh bosses`, of target een baas in de dungeon).
+- [ ] **Blackrock Depths**, Plugger Spazzring: "Optional: he only fights if you start it (pickpocketing him or stealing
+  from his table counts), and then the whole bar fights too." (was: "taking too many mugs").
+- [ ] **Dire Maul** (noord), King Gordok, de regel over de bewakers: "Talk to each guard still alive for a buff. Never let a
+  guard, the captain or the king reset: each reset costs the chest a rare item, and so does leaving Captain Kromcrush at
+  his post." (was: "the more guards alive, the better that chest"). Kloppen de kisten in het spel?
+
 ## 16 dec (slaapzak: pijl via de passages) — FOREVER (`/reload` is genoeg)
 
 Slaapzak-kaartje (Extras → Cozy Sleeping Bag → Show the way). De pijl gaat nu langs tussenpunten in plaats van recht erop af.
