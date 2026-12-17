@@ -57,6 +57,10 @@ Rob is 17-19 dec weg; testen na terugkomst. Bazengids (`/mh bosses`, of target e
 - [ ] **Dire Maul** (noord), King Gordok, de regel over de bewakers: "Talk to each guard still alive for a buff. Never let a
   guard, the captain or the king reset: each reset costs the chest a rare item, and so does leaving Captain Kromcrush at
   his post." (was: "the more guards alive, the better that chest"). Kloppen de kisten in het spel?
+- [ ] Dire Maul, King Gordok: nieuwe regel "Only players who were there when the king died can get the chest's 'Binds when
+  picked up' loot." (in het spel met gewone aanhalingstekens) (Rob via Sparring 17-12: "1 en 2 ja").
+- [ ] **Stratholme**, Balnazzar: "Starts as Grand Crusader Dathrohan; at 40% health he turns into the demon Balnazzar."
+  (was: "partway through the fight").
 - [ ] **Blackrock Spire** (lower): Highlord Omokk, War Master Voone en Overlord Wyrmthalak zeggen nu "**Can drop** … gem for the Seal of Ascension" (was "Drops": het is een kans).
 - [ ] Blackrock Spire, Mother Smolderweb: "Poisons players near her; until it is cured, it now and then roots them and
   anyone standing close." (was: "stun").

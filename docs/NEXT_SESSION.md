@@ -41,8 +41,12 @@ Rob is 17-19 dec in Londen; push na elke ronde. Sparring 17-12 = session_01Aezjg
   Encasing Webs root GEMETEN, 45 min blijft). 2 nieuwe spelerteksten = wachtlijst 21-22.
 - 🏁 DUNGEON-CONTROLERONDE ROND (R1-R12, alle 35 dungeons). Wacht op Rob: wachtlijst NIEUWE SPELERTEKSTEN punt 9-22
   (punt 5-8 al gebouwd) + TESTLIJST 16 en 17 dec.
-- ▶ Volgende: niets uit de rij meer open behalve Winter Veil-gids (wacht op Sparring/Rob, plan zondag). Ideeën zonder
-  vraag (This week-datum, slaapzak andere characters) pas na Londen met Rob.
+- ✅ Robs antwoord op de wachtlijst (via Sparring 17-12, letterlijk *"1 en 2 ja"*): 16 + 22 GEBOUWD (Dire Maul
+  FDG_DIRE_12_D4 BoP-loot alleen voor aanwezigen, "Binds when picked up" per taal = GlobalString ITEM_BIND_ON_PICKUP,
+  GEMETEN DB2 71427; Stratholme STRAT_11_D1 "at 40% health"). 17 + 18 NEE. 20 + 21 LATER (na Londen). 19 pas na 3-5
+  metingen van Rob. 9-15 nog NIET beantwoord.
+- ⏳ Winter Veil-gids ronde B (Rob via Sparring: *"1 en 2 ja"*, alleen onderzoek): zie hieronder bij het afsluiten.
+- Ideeën zonder vraag (This week-datum, slaapzak andere characters) pas na Londen met Rob.
 - 📨 Sparring 17-12 alleen via de LOKALE SendMessage (to: "Sparring 17-12"); de remote send_message geeft Rob een
   "Allow once"-vraag.
 

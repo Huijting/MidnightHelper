@@ -26,6 +26,13 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever dungeongids: Dire Maul-kist alleen voor aanwezigen + Dathrohan bij 40% (controleronde R10/R12, 17 dec) — ✅ JA (Rob via Sparring 17-12, letterlijk: *"1 en 2 ja"*) · GEBOUWD 17 dec, wacht op test (TESTLIJST "17 dec (dungeongids: …)")
+- Wachtlijst punt 16: nieuwe regel FDG_DIRE_12_D4 (Blizzard-hotfix 7 dec). "Binds when picked up" per taal = de
+  GlobalString ITEM_BIND_ON_PICKUP van die client (GEMETEN DB2 Forever 71427, enUS/de/fr/es/pt/ru; esMX niet apart).
+- Wachtlijst punt 22: FDG_STRAT_11_D1 "at 40% health" (Blizzard-hotfix 9 dec). 7 talen zelf.
+- Zelfde antwoord van Rob: 17 Isalien en 18 Hel'nurath NEE; 20 Valthalak en 21 Jarien/Sothos LATER (na Londen);
+  19 (disenchant geeft skill) pas na 3-5 metingen van Rob. 9-15 nog niet beantwoord.
+
 ### Forever: Disenchant next en Ctrl+Shift+klik slaan set-items en niet verzamelde looks over (idee uit What to Disenchant, 17 dec) — ✅ JA · GEBOUWD 17 dec, wacht op test (TESTLIJST "17 dec (disenchant: set-items en looks bewaren)")
 - Rob liet Sparring 17-12 What to Disenchant (Foofi) nakijken: alleen ideeën, geen code (licentie onbekend). Op het
   voorstel "1 en 2 na ronde 9 aan de Bouwchat, 3 parkeren", Rob letterlijk: *"ja doe maar, testen hieran wordt pas later :)"*.

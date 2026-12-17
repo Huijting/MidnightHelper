@@ -1362,7 +1362,7 @@ ns.FOREVER_DGUIDE = {
 			},
 			{ npc = 11501, encounter = 368, name = "King Gordok", part = "FDGP_NORTH",
 				names = { deDE = "König Gordok", frFR = "Roi Gordok", esES = "Rey Gordok", esMX = "Rey Gordok", ptBR = "Rei Gordok", ruRU = "Король Гордок" },
-				does = { "FDG_DIRE_12_D1", "FDG_DIRE_12_D2", "FDG_DIRE_12_D3" },
+				does = { "FDG_DIRE_12_D1", "FDG_DIRE_12_D2", "FDG_DIRE_12_D3", "FDG_DIRE_12_D4" }, -- D4: Blizzard-hotfix 7 dec 2026 (DGCHECK_R10_B); Rob via Sparring 17-12: "1 en 2 ja"
 				tip = "FDG_DIRE_12_T",
 				-- src: samen 2x WH+CQ (WTC ook); charge 2x WH+WMC; stomp 2x WH+WTC; tribute + buffs + kist 2x WH+CQ (WTC ook); praten met Mizzle 2x WH+CQ, buff per wachter WH (controle 2b DE R1); meer wachters = betere kist 2x WH+CQ (WTC ook); tip 2x WH+WTC (CQ ook)
 			},
