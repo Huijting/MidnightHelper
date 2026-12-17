@@ -91,6 +91,9 @@ Impaan vóór Withermaw.
 - R11 (DGCHECK_R11_B_2026-12-17): BRS_1_D3, BRS_3_D2, BRS_10_D3 "Can drop" (kans, Method.gg 30 nov); BRS_5_D2 Mother's
   Milk 16468 = vastzetten, geen stun (DB2 forever 71427). 7 talen + esMX-regel zelf. Niet gebouwd: Lord Valthalak
   (nieuwe baas → handoff 20); Mor Grayhoof niet toevoegen (B). B wees af: 6_T pike, 4_D1 Bannok, 17_D1 wachters.
+- R12 (DGCHECK_R12_B_2026-12-17): niets gebouwd (0 correcties). Nieuw voor Rob: Jarien and Sothos, STRAT_11_D1 40%
+  (handoff 21-22). B wees A af: SCHOLO_1_D1 "Large" (fout: Powerful = Blasting 300), STRAT_13_D2 snare, STRAT_19_D1 45 min.
+- Controleronde rond op 17 dec (R1-R12).
 
 ## Wacht op Rob (nieuwe spelerteksten, NIET gebouwd)
 DAL_8_T aanvulling (achter een muur tegen de polymorph), KROL_2_T aanvulling (enrage bij lage health), BMAW rares

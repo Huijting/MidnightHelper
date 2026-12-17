@@ -37,7 +37,12 @@ Rob is 17-19 dec in Londen; push na elke ronde. Sparring 17-12 = session_01Aezjg
   looks bewaren)". 2) tekstvoorstel = wachtlijst punt 19. 3) geparkeerd (Sparring, Notion).
 - ✅ R11 (BRS) A+B KLAAR + GEBOUWD: BRS_1_D3/3_D2/10_D3 "Can drop" (de gems zijn een kans), BRS_5_D2 Mother's Milk
   zet vast i.p.v. stun (DB2 16468). 7 talen + esMX zelf. Valthalak = wachtlijst punt 20.
-- ⏳ R12 (SCHOLO, STRAT): A loopt (`DGCHECK_R12_A_2026-12-17.md`), dan B en bouwen. Daarna is de controleronde rond.
+- ✅ R12 (SCHOLO, STRAT) A+B KLAAR: 0 correcties (B wees A's twijfels af: "Powerful Seaforium" GEMETEN Blasting 300,
+  Encasing Webs root GEMETEN, 45 min blijft). 2 nieuwe spelerteksten = wachtlijst 21-22.
+- 🏁 DUNGEON-CONTROLERONDE ROND (R1-R12, alle 35 dungeons). Wacht op Rob: wachtlijst NIEUWE SPELERTEKSTEN punt 9-22
+  (punt 5-8 al gebouwd) + TESTLIJST 16 en 17 dec.
+- ▶ Volgende: niets uit de rij meer open behalve Winter Veil-gids (wacht op Sparring/Rob, plan zondag). Ideeën zonder
+  vraag (This week-datum, slaapzak andere characters) pas na Londen met Rob.
 - 📨 Sparring 17-12 alleen via de LOKALE SendMessage (to: "Sparring 17-12"); de remote send_message geeft Rob een
   "Allow once"-vraag.
 
@@ -191,7 +196,14 @@ Rob is 17-19 dec in Londen; push na elke ronde. Sparring 17-12 = session_01Aezjg
          "Optional: only there if a player summons him in The Beast's room, at the end of a long quest chain." (DB2 +
          Wowhead Forever + hotfix 10 dec; tactiek alleen uit Classic-bronnen, dus niet). Advies: mag, lage prio.
          Mor Grayhoof (3761): B zegt niet toevoegen (geen Forever-bron dat je hem kunt oproepen).
-     (Nieuwe punten uit R12 hieronder aanvullen, genummerd vanaf 21.)
+     21. (R12 B) Stratholme: Jarien and Sothos als optionele baas (encounter 3760, npc 16101 + extraNpc 16102, part
+         FDGP_MAIN_GATE, optional, one; na Balnazzar). D1: "Optional: only for the Dungeon Set 2 quests; summon them in
+         Balnazzar's room with the brazier from those quests." Optioneel D2: "Since the 1 December hotfix their loot goes
+         to the whole group." (DB2 + 4 gidsen nov-dec; hotfix 1 dec). Geen tip (niet gemeten). Advies: mag, lage prio.
+     22. (R12 B) FDG_STRAT_11_D1 preciezer: "Starts as Grand Crusader Dathrohan; at 40% health he turns into the demon
+         Balnazzar." (Blizzard-hotfix 9 dec: "always transform when his health reaches 40%"). Huidige zin "partway
+         through" is niet onwaar. Advies JA (klein, gemeten).
+     (Controleronde rond: R1-R12 klaar, 17 dec.)
    - **Opvolger starten als je vol zit en Sparring er niet is** (Sparring 16-12, voor 17-19 dec): stuur de ingang
      "Master-PC MH 16-12" (session_01AezjgkJij8ZZpArayfGzFx) een verzoek met `mcp__claude-code-remote__send_message`
      (of `SendMessage` naar "Master-PC MH 16-12" als die in ListAgents staat): "Start een opvolger voor Bouwchat …,
