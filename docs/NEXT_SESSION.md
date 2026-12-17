@@ -1,5 +1,19 @@
 # Midnight Helper — waar we staan
 
+## ☁️ Voor een cloud-chat tijdens Londen (17-19 dec)
+Rob, via Sparring 17-12: *"alles staat dan in de github ?? zodat ik als ik de kriebels onderweg krijg we iets kunnen
+doen ??"* De pc staat uit. Een cloud-chat (claude.ai/code, env "Midnight Helper") heeft GEEN geheugen en GEEN helpers.
+- Lees eerst `CLAUDE.md`, dit blok en "🛑 STAND BIJ HET AFSLUITEN, 17 dec" hieronder.
+- Praat Nederlands met Rob, korte simpele zinnen. Zeg per bewering GEMETEN of AFGELEID.
+- Geen release of tag zonder Robs letterlijke zin. Geen class-teksten naar spelers zonder schone class_check + controleronde.
+- Clientnaam-regel: in de/fr/es/pt/it/ru de naam die DIE client toont; enUS en nlNL Engels. nl altijd "spells", nooit "spreuken".
+- Nieuwe spelertekst: feiten in 2 onafhankelijke rondes (zonder helpers: zelf 2 bronnen), 7 talen, `check_drift`,
+  lint (`tools/lint_addon.py`) als laatste vóór de commit, TESTLIJST + deze handoff in dezelfde commit.
+- In-game testen kan niet: alles is "wacht op Robs test".
+- De shell-hook (bash_guard) en de Windows-paden gelden niet in de cloud. Push met `git push -u origin <branch>`, nooit force.
+- Kleine klusjes die wél kunnen: wachtlijst-punten met Robs ja (lijst "NIEUWE SPELERTEKSTEN" hieronder), de Winter
+  Veil-gids bouwen als Rob dat zegt (voorstel: `docs/forever/WINTERVEIL_B_2026-12-17.md`).
+
 ## 🔴 VASTE REGELS TEGOED SPAREN — sinds 3 dec 2026 (elke bouwchat leest dit)
 
 Rob via Sparring 03-12, letterlijk: *"ja doe 1 en 2 maar"*. Aanleiding, GEMETEN met session-report 26 nov-3 dec:
@@ -45,7 +59,35 @@ Rob is 17-19 dec in Londen; push na elke ronde. Sparring 17-12 = session_01Aezjg
   FDG_DIRE_12_D4 BoP-loot alleen voor aanwezigen, "Binds when picked up" per taal = GlobalString ITEM_BIND_ON_PICKUP,
   GEMETEN DB2 71427; Stratholme STRAT_11_D1 "at 40% health"). 17 + 18 NEE. 20 + 21 LATER (na Londen). 19 pas na 3-5
   metingen van Rob. 9-15 nog NIET beantwoord.
-- ⏳ Winter Veil-gids ronde B (Rob via Sparring: *"1 en 2 ja"*, alleen onderzoek): zie hieronder bij het afsluiten.
+- ✅ Winter Veil-gids ronde B KLAAR (Rob via Sparring: *"1 en 2 ja"*, alleen onderzoek, NIET gebouwd): zie hieronder.
+
+🛑 **STAND BIJ HET AFSLUITEN, 17 dec (Bouwchat 17-12)** — Rob is tot en met 19 dec in Londen; pc uit (Rob via Sparring:
+   *"waneer jullie klaar zijn mag de pc uit"*). Werkmap schoon, alles gepusht (zie `git log -1`). Geen release.
+   **Gebouwd vandaag (alles wacht op Robs test, TESTLIJST "17 dec …"):** dungeon-controleronde R9-R12 (BRD Plugger, DIRE
+   tribute-kist + BoP-regel, BRS gems "Can drop" + Mother's Milk, STRAT Dathrohan 40%); disenchant bewaart set-items en
+   niet verzamelde looks (`/mh disenchant keep on|off`); event-snapshot bijgewerkt.
+   **Wachtlijst NIEUWE SPELERTEKSTEN (hieronder, punt 9-22), Robs antwoorden 17 dec:** 16 + 22 gebouwd; 17 + 18 NEE;
+   20 + 21 LATER (na Londen); 19 pas na 3-5 metingen; **9-15 nog niet beantwoord**.
+   **Winter Veil-gids, ronde B** (`docs/forever/WINTERVEIL_B_2026-12-17.md`, mh-research; liep tegen de beurtengrens,
+   verslag daarna afgemaakt):
+   - A klopt grotendeels (Holidays 141: 15 dec 06:00 – 2 jan 06:00 realmtijd, GEMETEN DB2 71427). Fouten in A: Metzen
+     staat in Searing Gorge 68.8,34.2 óf Tanaris 73.4,48.1; Horde-keten lvl 10 = Furmund → Sagorne Creststrider 13417
+     (Orgrimmar 38.6,36.2, niet TB) → 7061 → Cairne; er zijn 10 Smokywood-verkopers in 5 steden (IF, SW, Org, TB, UC) +
+     startquests 7023 SW, 7021 TB, 7024 UC (verkopers GEMETEN, quests AFGELEID).
+   - OPEN: het uur van de cadeaus op 25 dec (niet in de client); wie quest 99145 geeft en wat in item 286210 zit;
+     id van Carefully Wrapped Present.
+   - MH nu (GEMETEN): de GameNews-regel `ev_winterveil_26` staat alleen in de retail-toc, niet in
+     `MidnightHelper_Camelot.toc` (zelf nagemeten 17 dec: ForeverWeek r.99 en ForeverVendorSpots r.105 wel, GameNews
+     niet); Forever toont Winter Veil alleen via de feestdagregel in `ForeverWeek.lua`.
+   - **Bouwvoorstel (middel):** nieuwe `Modules/ForeverWinterVeil.lua`, alleen in de Camelot-toc na ForeverVendorSpots;
+     aan/uit via de feestdag uit C_Calendar (reserve: venster Holidays 141); pijl `ns._mhRouteOwner = "winterveil"`;
+     pins zoals ForeverVendorSpots. ~10 kaarten (banner, lvl 1 Winter's Presents, lvl 10 Greatfather + Treats + Reason
+     for the Season per kant, lvl 30 Greench, lvl 40 Metzen, Cooking 300 Hero of the Day, 25 dec cadeaus + 99145,
+     verkoper-pins). ~16-20 enUS-teksten + 6 talen, ~30 coördinaten, spelnamen per taal nog meten. Engelse
+     conceptteksten in het verslag.
+   - **Rob meet in het spel:** uur van de cadeaus op 25 dec (EU, kijk rond 00:00 en 06:00); Stormwind-plek Khole/Guchie;
+     waar Metzen staat; wie 99145 geeft + inhoud 286210; level op 7043/6983; titel/eventID in de ForeverWeek-debug.
+   - Bouwen pas op Robs ja (via Sparring). Krap voor 25 dec: kan in een cloud-chat (zie ☁️-blok bovenaan).
 - Ideeën zonder vraag (This week-datum, slaapzak andere characters) pas na Londen met Rob.
 - 📨 Sparring 17-12 alleen via de LOKALE SendMessage (to: "Sparring 17-12"); de remote send_message geeft Rob een
   "Allow once"-vraag.
