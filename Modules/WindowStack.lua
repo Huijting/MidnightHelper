@@ -39,6 +39,7 @@ local PAGES = {
 	"MidnightHelperForeverMacros", "MidnightHelperForeverProfTrainers", "MidnightHelperForeverRanks",
 	"MidnightHelperForeverLearnList", "MidnightHelperForeverRestWindow", "MidnightHelperForeverSkillup",
 	"MidnightHelperForeverTrainer", "MidnightHelperForeverVendors", "MidnightHelperForeverWeapons",
+	"MidnightHelperForeverWinterVeil",
 }
 local IS_PAGE = {}
 for _, n in ipairs(PAGES) do

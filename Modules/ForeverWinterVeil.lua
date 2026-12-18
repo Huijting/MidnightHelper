@@ -246,7 +246,154 @@ local function GoTo(pin)
 end
 
 --------------------------------------------------------------------------------
--- /mh winterveil [go <n>]
+-- The window (Rob, 18 Dec 2026: "Alle 4"): one row per step, an Arrow button per row. Same shape as the Handy macros
+-- window (ForeverMacros.lua Build): own frame on UIParent, ForeverStyle skin, registered for Shift+scroll resizing.
+--------------------------------------------------------------------------------
+local W, H = 520, 460
+local win
+
+local function StepState(s, lvl, t)
+	if s.from and not GiftsOpen(t) then
+		return "later", ns:L("FWV_LATER_DATE")
+	end
+	if lvl < s.lvl then
+		return "later", ns:L("FWV_LATER_FMT"):format(s.lvl)
+	end
+	return "now", ""
+end
+
+local function Fill()
+	local f = win
+	if not f then
+		return
+	end
+	local active, why = IsActive()
+	local side = Side()
+	local lvl = UnitLevel and UnitLevel("player") or 1
+	local t = RealmNow()
+	f.title:SetText(ns:L("FWV_WIN_TITLE"))
+	f.sub:SetText(ns:L(active and "FWV_WIN_SUB_ON" or "FWV_WIN_SUB_OFF"))
+	f.hint:SetText(ns:L("FWV_WIN_HINT"))
+	local y = 0
+	for i, s in ipairs(STEPS) do
+		local r = f.rows[i]
+		if not r then
+			r = CreateFrame("Frame", nil, f.child)
+			r.text = r:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+			r.text:SetPoint("TOPLEFT", 0, -4)
+			r.text:SetJustifyH("LEFT")
+			r.text:SetJustifyV("TOP")
+			r.go = CreateFrame("Button", nil, r, "UIPanelButtonTemplate")
+			r.go:SetSize(92, 22)
+			r.go:SetPoint("TOPRIGHT", 0, -3)
+			r.go:SetScript("OnClick", function(self)
+				local pin = self._pin
+				if pin then
+					GoTo(pin)
+				end
+			end)
+			f.rows[i] = r
+		end
+		local state, note = StepState(s, lvl, t)
+		local keys = (side == "H") and s.pinsH or s.pinsA
+		local pin = Choose(keys)
+		r:ClearAllPoints()
+		r:SetPoint("TOPLEFT", f.child, "TOPLEFT", 0, -y)
+		r:SetWidth(W - 64)
+		r.text:SetWidth(W - 64 - 104)
+		local color = state == "now" and "|cffffffff" or "|cff9d9d9d"
+		local flag = (pin and (pin.cand or pin.approx)) and " |cffffcc00~|r" or ""
+		r.text:SetText(("%s%d. %s%s|r%s"):format(color, i, StepText(s, side), note, flag))
+		r.go._pin = pin
+		r.go:SetText(ns:L(pin and "FWV_BTN_ARROW" or "FWV_BTN_NOPIN"))
+		if pin then
+			r.go:Enable()
+		else
+			r.go:Disable()
+		end
+		local h = math.max(30, (r.text:GetStringHeight() or 14) + 10)
+		r:SetHeight(h)
+		r:Show()
+		y = y + h + 2
+	end
+	for i = #STEPS + 1, #f.rows do
+		f.rows[i]:Hide()
+	end
+	f.child:SetHeight(math.max(10, y))
+end
+
+local function Build()
+	if win then
+		return win
+	end
+	local f = CreateFrame("Frame", "MidnightHelperForeverWinterVeil", UIParent, "BackdropTemplate")
+	f:SetSize(W, H)
+	f:SetPoint("CENTER", 0, 40)
+	f:SetFrameStrata("DIALOG")
+	f:SetBackdrop({
+		bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
+		edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Gold-Border",
+		tile = true, tileSize = 32, edgeSize = 32,
+		insets = { left = 11, right = 12, top = 12, bottom = 11 },
+	})
+	f:SetBackdropColor(0.05, 0.05, 0.08, 0.97)
+	f:EnableMouse(true)
+	f:SetMovable(true)
+	f:RegisterForDrag("LeftButton")
+	f:SetScript("OnDragStart", f.StartMoving)
+	f:SetScript("OnDragStop", f.StopMovingOrSizing)
+	f.title = f:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+	f.title:SetPoint("TOPLEFT", 22, -18)
+	local close = CreateFrame("Button", nil, f, "UIPanelCloseButton")
+	close:SetPoint("TOPRIGHT", -6, -6)
+	f.sub = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+	f.sub:SetPoint("TOPLEFT", 22, -44)
+	f.sub:SetPoint("RIGHT", f, "RIGHT", -24, 0)
+	f.sub:SetJustifyH("LEFT")
+	local scroll = CreateFrame("ScrollFrame", nil, f, "UIPanelScrollFrameTemplate")
+	scroll:SetPoint("TOPLEFT", 20, -78)
+	scroll:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -40, 52)
+	local child = CreateFrame("Frame", nil, scroll)
+	child:SetSize(W - 64, 10)
+	scroll:SetScrollChild(child)
+	f.scroll, f.child, f.rows = scroll, child, {}
+	f.hint = f:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+	f.hint:SetPoint("BOTTOMLEFT", 22, 18)
+	f.hint:SetPoint("RIGHT", f, "RIGHT", -24, 0)
+	f.hint:SetJustifyH("LEFT")
+	f:SetScript("OnShow", Fill)
+	if ns.RegisterMidnightDialogPopup then
+		ns.RegisterMidnightDialogPopup(f)
+	else
+		tinsert(UISpecialFrames, f:GetName())
+	end
+	if ns.ForeverStyle and ns.ForeverStyle.SkinPanel then
+		ns.ForeverStyle.SkinPanel(f, Fill)
+	end
+	f:Hide()
+	win = f
+	return f
+end
+
+local function ToggleWindow()
+	local ok, f = pcall(Build)
+	if not ok or not f then
+		-- A broken window must not break the commands: say so where the player looks, and fall back to the list.
+		print(PREFIX .. ns:L("FWV_WIN_FAILED"))
+		return false
+	end
+	if f:IsShown() then
+		f:Hide()
+	else
+		f:Show()
+	end
+	return true
+end
+
+--------------------------------------------------------------------------------
+-- /mh winterveil            = the window
+-- /mh winterveil why        = the decision and the reason, plus the steps (the diagnostic)
+-- /mh winterveil go <n>     = the arrow to step n
 --------------------------------------------------------------------------------
 function ns.ForeverWinterVeilSlash(arg)
 	local active, why = IsActive()
@@ -273,11 +420,17 @@ function ns.ForeverWinterVeilSlash(arg)
 		GoTo(pin)
 		return
 	end
-	print(PREFIX .. ns:L("FWV_DECISION_FMT"):format(tostring(active), why or "?", side or "?", lvl,
-		t and ("%d-%02d-%02d %02d:%02d"):format(t.year or 0, t.month, t.monthDay, t.hour or 0, t.minute or 0) or "nil"))
-	for i, s in ipairs(STEPS) do
-		local mark = (lvl >= s.lvl and (not s.from or GiftsOpen(t))) and "" or ns:L("FWV_LATER_FMT"):format(s.lvl)
-		print(("   %d. %s%s"):format(i, StepText(s, side), mark))
+	if arg == "why" or arg == "status" or arg == "list" then
+		print(PREFIX .. ns:L("FWV_DECISION_FMT"):format(tostring(active), why or "?", side or "?", lvl,
+			t and ("%d-%02d-%02d %02d:%02d"):format(t.year or 0, t.month, t.monthDay, t.hour or 0, t.minute or 0) or "nil"))
+		for i, s in ipairs(STEPS) do
+			local _, note = StepState(s, lvl, t)
+			print(("   %d. %s%s"):format(i, StepText(s, side), note))
+		end
+		print(PREFIX .. ns:L("FWV_GO_HINT"))
+		return
 	end
-	print(PREFIX .. ns:L("FWV_GO_HINT"))
+	if not ToggleWindow() then
+		ns.ForeverWinterVeilSlash("why")
+	end
 end

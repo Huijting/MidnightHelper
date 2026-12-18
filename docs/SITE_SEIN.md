@@ -32,12 +32,12 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 - Tag + commit:   geen tag / zie de commit van deze regel
 - Status:         alleen op main
 - Mag op de site: nee (niet getest)
-- Speler ziet:    Zolang Feast of Winter Veil loopt: een regel op de startpagina en `/mh winterveil` met de stappen
+- Speler ziet:    Zolang Feast of Winter Veil loopt: een regel op de startpagina en `/mh winterveil` (een venster) met de stappen
                   (Winter's Presents, Greatfather Winter, Treats, Reason for the Season, Greench, Metzen, Hero of the
                   Day, cadeaus 25 dec) en een pijl per stap. Plekken uit één bron of het midden van een stuk zijn
                   kandidaten; de pijl kan er naast uitkomen.
-- Knoplabels:     geen (alleen tekstregels FWV_*)
-- Commando's:     /mh winterveil, /mh winterveil go <nummer>
+- Knoplabels:     FWV_BTN_ARROW, FWV_BTN_NOPIN
+- Commando's:     /mh winterveil, /mh winterveil go <nummer>, /mh winterveil why
 - Spel:           Forever
 
 ## 17 dec 2026 — Forever: disenchant bewaart set-items en niet verzamelde looks

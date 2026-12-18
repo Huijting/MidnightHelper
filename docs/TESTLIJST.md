@@ -36,9 +36,9 @@ gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met 
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
 ## 18 dec (Winter Veil-gids) — FOREVER (`/reload` is genoeg)
-- [ ] `/mh winterveil`: eerste regel zegt "Winter Veil on: true" en WAAROM (calendar of window). Noteer de titel en eventID die erbij staat (nodig voor de aan/uit-regel).
-- [ ] `/mh winterveil`: de 8 stappen staan er, in je eigen taal-pack (Engels in de/fr/es/pt/it/ru is bedoeld), met "(from level …)" achter stappen die nog te hoog zijn.
-- [ ] `/mh winterveil go 2`: pijl wijst naar Wulmort (Alliance) of Kaymard (Horde); in de hoofdstad zelf kiest hij de pin op je eigen kaart. Staat de NPC er echt? Meld afwijkingen groter dan een paar stappen.
+- [ ] `/mh winterveil why`: eerste regel zegt "Winter Veil on: true" en WAAROM (calendar of window). Noteer de titel en eventID die erbij staat (nodig voor de aan/uit-regel).
+- [ ] `/mh winterveil`: het VENSTER opent met de 8 stappen en per stap een knop Pijl; grijs = later; sleep, sluit met Esc, Shift+scroll maakt het groter/kleiner. Ziet het er normaal uit (Forever-stijl, tekst past, geen overlap)?
+- [ ] Knop Pijl bij stap 2 (of `/mh winterveil go 2`): pijl wijst naar Wulmort (Alliance) of Kaymard (Horde); in de hoofdstad zelf kiest hij de pin op je eigen kaart. Staat de NPC er echt? Meld afwijkingen groter dan een paar stappen.
 - [ ] `/mh winterveil go 5`: Strange Snowman in Alterac Mountains (35.4, 72.5).
 - [ ] `/mh winterveil go 6`: Metzen. Waar staat hij echt (Searing Gorge, Tanaris of allebei)?
 - [ ] Startpagina (Home): banner "Feast of Winter Veil is on" + max. 3 stappen onder "This week".
