@@ -3229,6 +3229,15 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		end
 		return
 	end
+	-- /mh winterveil [go N] — Forever: the Feast of Winter Veil in steps, with an arrow (ForeverWinterVeil.lua, 18 Dec 2026).
+	if msg:lower() == "winterveil" or msg:lower():match("^winterveil%s") then
+		if ns.ForeverWinterVeilSlash then
+			ns.ForeverWinterVeilSlash((msg:lower():gsub("^winterveil%s*", "")))
+		else
+			print("|cffffcc00Midnight Helper:|r /mh winterveil is for WoW: Forever.")
+		end
+		return
+	end
 	-- /mh macros on Forever = the Handy macros window (ForeverMacros.lua). On retail ForeverMacrosSlash does not exist and
 	-- the line falls through to the Macros tab further down, as before.
 	-- 2 Dec 2026 (Rob via Sparring 02-12: "Ja, die mogen weggehaald worden."): /mh macros clean = delete MH's old key

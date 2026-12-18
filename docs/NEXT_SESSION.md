@@ -1,5 +1,8 @@
 # Midnight Helper — waar we staan
 
+## 🎄 18 dec (cloud-chat, Rob uit Londen): Winter Veil-gids GEBOUWD, wacht op Robs test
+Rob rechtstreeks, 18-12: *"Begin maar met maken zover je kan"*. NIEUW: `Modules/ForeverWinterVeil.lua` (alleen Camelot-toc), `/mh winterveil` (+ `go <n>`), rijen op de startpagina via `ForeverWeek.lua` (`ns.ForeverTodayEvents`, `ns.ForeverWinterVeilRows`), 18 FWV_-teksten in enUS + nlNL. De andere 5 talen vallen terug op Engels (clientnamen niet gemeten). GEMETEN: lint 0 HARD, Lua 5.1-syntax OK op 5 bestanden; NIET gedaan: `check_drift` (geen `lua`), in-game test, release/tag. OPEN voor Rob: uur cadeaus 25-12, quest 99145, Metzen-plek, Khole-cluster, Horde-Operator, titel/eventID van Winter Veil in `/mh week`. Pins met `cand`/`approx` zijn kandidaten of midden van een stuk.
+
 ## ☁️ Voor een cloud-chat tijdens Londen (17-19 dec)
 Rob, via Sparring 17-12: *"alles staat dan in de github ?? zodat ik als ik de kriebels onderweg krijg we iets kunnen
 doen ??"* De pc staat uit. Een cloud-chat (claude.ai/code, env "Midnight Helper") heeft GEEN geheugen en GEEN helpers.

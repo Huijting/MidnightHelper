@@ -174,6 +174,8 @@ local function TodayEvents()
 	end
 	return out, ("%d events, offset %d"):format(n, off)
 end
+-- 18 Dec 2026: ForeverWinterVeil.lua reads today's holidays through this (one calendar reader, not two).
+ns.ForeverTodayEvents = TodayEvents
 
 --------------------------------------------------------------------------------
 -- Raid lockouts of this character.
@@ -259,6 +261,14 @@ function ns.ForeverWeekRows()
 			if e.about then
 				add("   " .. e.about, "dim")
 			end
+		end
+	end
+
+	-- 18 Dec 2026: Winter Veil steps while the feast is on (ForeverWinterVeil.lua; empty otherwise).
+	if ns.ForeverWinterVeilRows then
+		local okV, vrows = pcall(ns.ForeverWinterVeilRows)
+		for _, r in ipairs(okV and type(vrows) == "table" and vrows or {}) do
+			add(r.text, r.tone)
 		end
 	end
 
