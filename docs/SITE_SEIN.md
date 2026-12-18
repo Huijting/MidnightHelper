@@ -30,7 +30,7 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 18 dec 2026 — Midnight: Winter Veil-kaart in de Codex
 - Tag + commit:   geen tag / zie de commit van deze regel
-- Status:         alleen op een branch (claude/winterveil-midnight), nog niet op main
+- Status:         op main (18 dec 2026, Robs ja: "Ja doe maar"), ongetest in het spel
 - Mag op de site: nee (niet getest; teksten uit Wowhead, MMO-Champion en wow.gg, niet in de client gemeten)
 - Speler ziet:    In het Codex, onder "Weekly loop", een kaart over de Feast of Winter Veil 2026: wanneer, waar je begint,
                   de Greench-daily met de nieuwe mount, het Throw Bow-cadeau van 25 dec, en de housing-decor. De kaart
