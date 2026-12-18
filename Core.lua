@@ -3233,8 +3233,10 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 	if msg:lower() == "winterveil" or msg:lower():match("^winterveil%s") then
 		if ns.ForeverWinterVeilSlash then
 			ns.ForeverWinterVeilSlash((msg:lower():gsub("^winterveil%s*", "")))
-		else
-			print("|cffffcc00Midnight Helper:|r /mh winterveil is for WoW: Forever.")
+		elseif ns.OpenMidnightCodex then
+			-- Midnight (retail): the Winter Veil card sits in the Codex under "weekly" (18 Dec 2026), 1 Dec - 9 Jan only.
+			ns.OpenMidnightCodex("weekly")
+			print("|cffffcc00Midnight Helper:|r " .. ns:L("WINTERVEIL_CODEX_HINT"))
 		end
 		return
 	end

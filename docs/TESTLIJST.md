@@ -35,6 +35,12 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 18 dec (Winter Veil-kaart in de Codex) — MIDNIGHT/RETAIL (`/reload` is genoeg)
+- [ ] `/mh winterveil` op Midnight: de Codex opent op "Weekly loop" en er staat een regel dat de kaart er is. Staat de kaart "Feast of Winter Veil 2026 (15 Dec - 2 Jan)" in de lijst?
+- [ ] Zoek in NavSearch op "winter veil", "kerst", "greench" of "throw bow": vindt hij de kaart?
+- [ ] Klopt de tekst met wat je ziet? Let vooral op: Greench-plek (Growless Cave, Hillsbrad Foothills), de verkopers Holly Twinklebright en Jolli Maxiboom, en of het Throw Bow-cadeau er op 25 dec is. Wijkt iets af: zeg het, dan gaat de tekst eruit of wordt hij aangepast.
+- [ ] Na 9 januari is de kaart weg (controle: zet de datum van je pc op 10 jan en `/reload`).
+
 ## 18 dec (Winter Veil-gids) — FOREVER (`/reload` is genoeg)
 - [ ] `/mh winterveil why`: eerste regel zegt "Winter Veil on: true" en WAAROM (calendar of window). Noteer de titel en eventID die erbij staat (nodig voor de aan/uit-regel).
 - [ ] `/mh winterveil`: het VENSTER opent met de 8 stappen en per stap een knop Pijl; grijs = later; sleep, sluit met Esc, Shift+scroll maakt het groter/kleiner. Ziet het er normaal uit (Forever-stijl, tekst past, geen overlap)?

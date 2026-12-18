@@ -28,6 +28,17 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 18 dec 2026 — Midnight: Winter Veil-kaart in de Codex
+- Tag + commit:   geen tag / zie de commit van deze regel
+- Status:         alleen op een branch (claude/winterveil-midnight), nog niet op main
+- Mag op de site: nee (niet getest; teksten uit Wowhead, MMO-Champion en wow.gg, niet in de client gemeten)
+- Speler ziet:    In het Codex, onder "Weekly loop", een kaart over de Feast of Winter Veil 2026: wanneer, waar je begint,
+                  de Greench-daily met de nieuwe mount, het Throw Bow-cadeau van 25 dec, en de housing-decor. De kaart
+                  staat er alleen van 1 december tot 9 januari. `/mh winterveil` opent het Codex.
+- Knoplabels:     geen
+- Commando's:     /mh winterveil (op Midnight: opent het Codex; op Forever: het Winter Veil-venster)
+- Spel:           Midnight
+
 ## 18 dec 2026 — Forever: Winter Veil-gids met pijl
 - Tag + commit:   geen tag / zie de commit van deze regel
 - Status:         alleen op main

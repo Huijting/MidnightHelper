@@ -108,6 +108,22 @@ ns.CODEX_ARTICLES = {
 		minInterface = 120107,
 		searchKeys = "lorewalking lorewalker li li stormstout story jaina thrall titans tyr decor verhaal",
 	},
+	--- Feast of Winter Veil 2026 (Rob, 18 Dec 2026: "Ja en bouw maar vast iets" for the Midnight version). TEXT ONLY, no
+	--- arrow and no coordinates: the only coordinates found (Growless Cave 44.6/39.4, hub spots) come from one guide each
+	--- and the uiMapIDs of the housing neighbourhoods are not measured. Facts here are those that Wowhead's holiday guide
+	--- (retrieved 17 Dec), MMO-Champion's "Feast of Winter Veil 2026 Holiday Updates" and wow.gg (15 Dec) AGREE on. Left
+	--- out on purpose, because the sources disagree or only one has it: the names of the Enchanted Snowflake vendors and
+	--- of the five daily activities, the Greench's level requirement, item ids, the hour the presents appear. The start hour (10:00 realm time) is the DB2 value measured 3 Dec 2026 (GameNews.lua).
+	--- Shown only 1 Dec - 9 Jan (showWindow) so it is gone by itself and does not read as stale in March.
+	{
+		id = "winter_veil_2026",
+		category = "weekly",
+		titleKey = "CODEX_WINTERVEIL_TITLE",
+		bodyKey = "CODEX_WINTERVEIL_BODY",
+		sort = 20,
+		showWindow = { 12, 1, 1, 9 },
+		searchKeys = "winter veil feast of winter veil christmas kerst kerstmis december holiday feest greatfather winter greench mount winterrrgl throw bow present gift snowflakes decor housing wreath sweatsuit petite snow buddy tree-fense metzen smokywood",
+	},
 	-- Omnium Folio: live since 12.0.7, still active in 12.1 (checked 3 Oct 2026).
 	{
 		id = "omnium_folio",
@@ -872,9 +888,22 @@ do
 		local _, _, _, n = GetBuildInfo()
 		iface = tonumber(n) or 0
 	end
+	-- showWindow = { fromMonth, fromDay, toMonth, toDay }: a seasonal article, hidden outside its dates (may wrap the year).
+	local now = date and date("*t") or nil
+	local function InShowWindow(w)
+		if type(w) ~= "table" or not now then
+			return true -- no clock, no hiding: better a late article than a missing one
+		end
+		local today, from, to = now.month * 100 + now.day, w[1] * 100 + w[2], w[3] * 100 + w[4]
+		if from <= to then
+			return today >= from and today <= to
+		end
+		return today >= from or today <= to
+	end
 	for i = #ns.CODEX_ARTICLES, 1, -1 do
 		local a = ns.CODEX_ARTICLES[i]
-		if (a.minInterface and iface < a.minInterface) or (a.maxInterface and iface > a.maxInterface) then
+		if (a.minInterface and iface < a.minInterface) or (a.maxInterface and iface > a.maxInterface)
+			or (a.showWindow and not InShowWindow(a.showWindow)) then
 			table.remove(ns.CODEX_ARTICLES, i)
 		end
 	end
