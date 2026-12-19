@@ -626,12 +626,30 @@ local function BuildAlert()
 	f:Hide()
 	raWin = f
 	-- The secure Target button: UIParent's child, never anchored to the window.
-	raTarget = CreateFrame("Button", "MidnightHelperForeverRareTarget", UIParent,
-		"SecureActionButtonTemplate,UIPanelButtonTemplate")
+	-- 19 Dec 2026 (Rob's BugGrabber, Forever: "[ADDON_ACTION_FORBIDDEN] … 'TargetUnit()'", self =
+	-- MidnightHelperForeverRareTarget, unit = "nameplate7", no MH line in the stack): the click was tainted before
+	-- Blizzard's own SECURE_ACTIONS.target ran. This was the ONLY MH secure button built with a second template,
+	-- UIPanelButtonTemplate, which brings its own scripts onto the secure button (ActionPrompt.lua: "scripts on one of
+	-- those taint it", the 3 Aug party-target break). The 5 Dec macrotext version failed the same way, so the action type
+	-- was never the cause (AFGELEID). Now the recipe that targets fine in Forever (ForeverPartyPanel.lua MakeButton):
+	-- a bare SecureActionButtonTemplate, no scripts at all, the look drawn with textures and a font string only.
+	raTarget = CreateFrame("Button", "MidnightHelperForeverRareTarget", UIParent, "SecureActionButtonTemplate")
 	raTarget:SetSize(84, 22)
 	raTarget:SetFrameStrata("DIALOG")
 	raTarget:RegisterForClicks("AnyUp", "AnyDown")
-	raTarget:SetText(ns:L("FRALERT_TARGET"))
+	local bg = raTarget:CreateTexture(nil, "BACKGROUND")
+	bg:SetAllPoints()
+	bg:SetColorTexture(0.9, 0.3, 0.3, 0.9) -- the window's red edge
+	local inner = raTarget:CreateTexture(nil, "BORDER")
+	inner:SetPoint("TOPLEFT", 1, -1)
+	inner:SetPoint("BOTTOMRIGHT", -1, 1)
+	inner:SetColorTexture(0.22, 0.04, 0.04, 0.95)
+	local hl = raTarget:CreateTexture(nil, "HIGHLIGHT") -- drawn by the engine on hover; no script
+	hl:SetAllPoints()
+	hl:SetColorTexture(1, 1, 1, 0.15)
+	local label = raTarget:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+	label:SetPoint("CENTER")
+	label:SetText(ns:L("FRALERT_TARGET"))
 	raTarget:Hide()
 	return f
 end
@@ -992,6 +1010,20 @@ function ns.ForeverRareAlertSlash(arg)
 		ns.IsForeverRareAlertOn() and "on" or "off (Quiet helpers)", (function() local c = 0 for _ in pairs(raBy) do c = c + 1 end return c end)(), n))
 	print("  last decision: " .. raWhy)
 	print("  Target button: " .. targetWhy)
+	if raTarget then
+		-- 19 Dec 2026: what the secure button really holds, read back from the client, so "click does nothing / error"
+		-- can be told apart from "points at the wrong unit". Built bare (no UIPanelButtonTemplate scripts) since 19 Dec.
+		local okT, ty = pcall(raTarget.GetAttribute, raTarget, "type")
+		local okU, un = pcall(raTarget.GetAttribute, raTarget, "unit")
+		local exists = "?"
+		if okU and type(un) == "string" and UnitExists then
+			local okE, e = pcall(UnitExists, un)
+			exists = (okE and Plain(e) ~= nil) and tostring(e and true or false) or "unreadable"
+		end
+		print(("  Target button holds: type=%s unit=%s (exists %s), shown %s, in combat %s, template: bare secure (19 Dec)")
+			:format(tostring(okT and ty), tostring(okU and un), exists,
+				tostring(raTarget:IsShown()), tostring(InCombatLockdown and InCombatLockdown() or false)))
+	end
 	print("  3D model: " .. raModelWhy)
 	local db = type(ns.db) == "table" and type(ns.db.foreverRareLoot) == "table" and ns.db.foreverRareLoot or {}
 	local nr = 0

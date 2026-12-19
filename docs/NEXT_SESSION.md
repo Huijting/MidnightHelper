@@ -57,6 +57,13 @@ Rob reist terug uit Londen; vragen via Sparring 19-12. Ochtend: pull 6336d89 →
   Gebruikt in NativeArrow.lua (t.name vooraan de pijlregel) en ForeverTravel.lua r.1917 (routevenster). Teksten zelf
   ongewijzigd: in zinnen (FTRAVEL_CHAT_FIRST_FMT, FTRAVEL_THEN, ForeverTravelSentence) blijft het klein. Test
   (scratch capfirst_test.lua, leest Core.lua zelf): 13/13 OK. Wacht op Robs test.
+- 🐞 Rare-venster Target-knop (Rob 19 dec ~19:12, BugGrabber Forever: ADDON_ACTION_FORBIDDEN TargetUnit, self =
+  MidnightHelperForeverRareTarget, unit nameplate7, geen MH-regel in de stack). GEMETEN: de enige MH-secure-knop met een
+  tweede template (UIPanelButtonTemplate); ForeverPartyPanel targett met een kale SecureActionButtonTemplate en werkt.
+  AFGELEID: de scripts van UIPanelButtonTemplate besmetten de klik (ook waarom de macrotext van 5 dec faalde). GEBOUWD:
+  kale secure knop, look met textures + fontstring, geen scripts; `/mh rares why` toont wat de knop vasthoudt.
+  NIET bewezen tot Rob klikt (TESTLIJST "19 dec (rare-venster …)"). Bijvangst ForeverPartyPanel "secret boolean"
+  (15 dec): al gerepareerd, r.724 `issecretvalue(s)` vóór de vergelijking (GEMETEN).
 - ✅ Winter Veil-uitleg GEBOUWD (Rob *"Allebei, ja."*): ronde A (Sonnet) + B (Opus) los, alleen wat B BEVESTIGDE.
   Nieuw FWV_WIN_INTRO (periode 15 dec - 2 jan: DB2 Holidays 141 + Blizzard News 15 dec; Greatfather Winter in IF/Org;
   cadeaus 25 dec), als eerste blok in het scrollgebied (ForeverWinterVeil.lua Fill). Beloningen in de staptekst: Treats

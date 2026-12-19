@@ -35,6 +35,10 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 19 dec (rare-venster: Target-knop zonder fout) — FOREVER (`/reload` is genoeg)
+- [ ] Bij de volgende rare: klik in het rare-venster op **Target** (rode knop links onder). Je target de rare, en er komt GEEN BugSack-fout "tried to call the protected function TargetUnit()". De knop ziet er nu anders uit: rood vlak met witte rand, zonder de gewone Blizzard-knoprand.
+- [ ] Werkt het niet: typ `/mh rares why` en stuur de regels "Target button" en "Target button holds: type=… unit=…" mee.
+
 ## 19 dec (Winter Veil: uitleg en beloningen) — FOREVER + MIDNIGHT (`/reload` is genoeg)
 - [ ] Forever, `/mh winterveil`: bovenaan in het venster (in goud) 3 zinnen wat het feest is: 15 december tot 2 januari, Greatfather Winter in Ironforge en Orgrimmar, cadeaus onder de boom op 25 december. Daaronder de stappen. Past alles, en kun je scrollen tot de laatste stap?
 - [ ] Bij de stappen staat nu de beloning: Treats → Smokywood Pastures Gift Pack; Greench-reeks → de laatste quest geeft een Smokywood Pastures Special Gift; Metzen → 5 Preserved Holly. Hero of the Day zegt nu "for a master cook" (niet meer "Cooking 300"). Cadeaus: ook "A Winter Veil Gift" (nieuw in Forever, inhoud onbekend). Klopt wat je krijgt?
