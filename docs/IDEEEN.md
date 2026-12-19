@@ -775,7 +775,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   leren, maar je slaat er bijna nooit mee), FWADV_DRU_NEWTYPE (in Bear/Cat telt de eigen form-skill, alleen damage per
   second). A (Sonnet) + B (Opus) per groep, eens. Niet genoemd: wand-skill (niet gemeten), Intellect-regel. GEBOUWD 3 dec.
 
-### Forever: dekkingsgaten uitleggen, per klasse (2 dec) — ✅ JA (Rob: "Begin nu maar met het testen." en "ja, maak ze maar af"), BEZIG
+### Forever: dekkingsgaten uitleggen, per klasse (2 dec) — ✅ JA (Rob: "Begin nu maar met het testen." en "ja, maak ze maar af") · GEBOUWD voor alle classes (sinds 5.15.0; 19 dec rechtgezet, GEMETEN: lint [32] "0 spells explained nowhere")
 - Werkwijze: ronde A mh-research op Sonnet, ronde B Opus los, dan B over A; alleen A+B-feiten. Volgorde Mage (GEBOUWD
   2 dec), Hunter, Shaman, dan Priest+Warlock+Paladin+Druid+Rogue. "Niet in Wat druk je in" (146) is een aparte keuze.
 
@@ -1716,7 +1716,8 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Rob zegt:      ✅ JA (20 nov via sparring, letterlijk: *"en begin met 4, loot sparkles :)"*). GEBOUWD 20 nov:
                  `Modules/ForeverLootSparkle.lua`, schakelaar `FLS_SW` (standaard uit), `/mh sparkle [on|off]`.
                  GEMETEN in Robs client (probe cvp1/cvp2): alle vijf outline-CVars en vijf SoftTarget-CVars bestaan.
-                 Kruiden/erts NIET gebouwd (welke waarden: niet gemeten). Wacht op Robs test.
+                 Kruiden/erts: eerst niet gebouwd; later wel, zie hieronder (19 dec rechtgezet, code GEMETEN:
+                 `FNODE_ICON_SW` in ForeverOverview.lua). Wacht op Robs test.
                  Kruiden/erts: Rob *"ja graag"* (20 nov via sparring) op "eerst uitzoeken, dan meet jij, dan bouwen".
                  UITGEZOCHT (mh-research): GEEN glinster-CVar voor nodes in Blizzards Forever-UI-code; node-addons zetten
                  soft-targeting aan (de game kiest één object bij je, "softinteract") en tekenen zelf. Meting gebouwd:
@@ -2422,7 +2423,8 @@ lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met d
 - Onderzoek (sparring, mh-research Opus, 17 nov): `docs/forever/LEGACY_RESEARCH_2026-11-17.md`. Voorstel: uitlegkaart
   Legacy, "Do this now" ongebruikte punten (alleen als gemeten), `/mh legacy`-diagnose, de Talented-fix.
 - Stand 17 nov: (a) Talented-fix GEBOUWD (rang uit de actieve tier-entry, commit 369ee9d; wacht op Robs probe). (b) Legacy
-  zelf nog niet gebouwd. Fable-controle KLAAR → `docs/forever/LEGACY_VERIFIED_2026-11-17.md` (79 ✅, 2 ❌, 1 ❓).
+  zelf toen nog niet gebouwd; sindsdien WEL (19 dec rechtgezet, GEMETEN: `Modules/ForeverLegacy.lua` in
+  MidnightHelper_Camelot.toc r.183, `/mh legacy`). Fable-controle KLAAR → `docs/forever/LEGACY_VERIFIED_2026-11-17.md` (79 ✅, 2 ❌, 1 ❓).
   🔑 API GEMETEN in Blizzards UI-code 70938 (spiegel Gethe/wow-ui-source, branch forever): punten =
   `C_Traits.GetTreeCurrencyInfo(C_Traits.GetConfigIDByTreeID(1187), 1187, false)[1]`, verdiend totaal =
   `C_MajorFactions.GetCurrentRenownLevel(2802)`. Blizzard gebruikt GetConfigIDBySystemID(45) NIET (onze Talented-

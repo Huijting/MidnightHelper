@@ -674,7 +674,8 @@ Rob is 17-19 dec in Londen; push na elke ronde. Sparring 17-12 = session_01Aezjg
      WEG. Rob GEMETEN in Cat Form, solo, alleen poison: Forever castte Remove Curse zonder curse (GCD), de poison-regel
      kwam niet. Ook GEMETEN: een dispel haalt je zelf uit Cat Form (auto-unshift, dus ook formDispel klopt). Nu: Druid
      DISPELS omgedraaid → rechtsklik = Abolish/Cure Poison, Shift+rechtsklik = Remove Curse. Andere classes ongewijzigd.
-   - KLEUR per debufftype (het "+ kleur"-deel): NIET gebouwd. Auras lezen in een gevecht is geweigerd (GEMETEN 12 nov);
+   - KLEUR per debufftype (het "+ kleur"-deel): toen NIET gebouwd; later WEL (15 dec, IDEEEN "A+ kleur"; 19 dec
+     rechtgezet, GEMETEN: `customDispelColorMap` in ForeverPartyPanel.lua r.180). Auras lezen in een gevecht is geweigerd (GEMETEN 12 nov);
      of Blizzards AuraContainer per type kan filteren of kleuren, is NIET bekend (geen lokale bron gevonden). Aan Sparring
      voorgelegd; Sparring koos optie 1 (meting eerst). GEBOUWD: `/mh partytargets colorprobe` (ForeverPartyPanel.lua,
      Core.lua). Test met AuraUtil.IsValidFilterString 14 filters (controles: HARMFUL en HARMFUL|RAID geldig,
