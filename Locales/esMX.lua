@@ -1233,6 +1233,13 @@ for k, v in pairs({
 	-- "Configuración", both overridden above). The rest of each line is the esES text (Translations2026.lua) unchanged.
 	FAQ_A10 = "Escribe /mh settings. Abre \"Toda la configuración\", la página propia de Midnight Helper con cada ajuste. La barra de búsqueda arriba en la ventana encuentra un ajuste por su nombre.",
 	FAQ_A19 = "Abajo del todo en la pestaña Configuración, haz clic en \"Restablecer Midnight Helper\". Primero pregunta: \"Solo ajustes\" devuelve cada ajuste a su valor inicial, \"También mis datos\" es empezar de cero, como una instalación nueva. Tu idioma, tus ajustes de accesibilidad y el camino de vuelta para barras y teclas se guardan siempre.",
+	-- 19 Dec 2026: Forever Winter Veil guide. Only the words the esMX client says differently, MEASURED 19 Dec 2026:
+	-- Holiday Spices 17194 = "Especias festivas" (esES "Especias de vacaciones", ItemSparse wago Forever 1.60.1.71542);
+	-- Sagorne 13417 = "Sagorne Zanca Cresta" (esES "Zancresta") and quest 8827 = "Regalos del invierno" (esES "Regalos
+	-- invernales"), both Wowhead Forever tooltips esMX. Other esMX NPC names: Wowhead has none, so the esES ones stay.
+	FWV_PRESENTS = "Nivel 1+: Regalos del invierno. Pregunta al Operador Formavillosa en Ciudad de Ventormenta (Alianza) el camino hasta Gran Padre Invierno.",
+	FWV_TREATS = "Nivel 10+: lleva 5x Galleta de jengibre y 1x Leche fría como el hielo a Gran Padre Invierno. El puesto vende la receta y Especias festivas; también necesitas 5x Huevo pequeño.",
+	FWV_REASON_H = "Nivel 10+: Furmund, luego Sagorne Zanca Cresta en Orgrimmar y luego Cairne Pezuña de Sangre en Cima del Trueno.",
 }) do
 	es[k] = v
 end

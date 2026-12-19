@@ -49,6 +49,7 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 - [ ] `/mh winterveil go 6`: Metzen. Waar staat hij echt (Searing Gorge, Tanaris of allebei)?
 - [ ] Startpagina (Home): banner "Feast of Winter Veil is on" + max. 3 stappen onder "This week".
 - [ ] Meten: uur cadeaus op 25-12 (kijk rond 00:00 en 06:00), wie quest 99145 geeft + inhoud item 286210, Khole-plek in Stormwind, Wonderform Operator voor Horde.
+- [ ] (19 dec, nieuw) Op een Duitse, Franse, Spaanse, Portugese of Russische client: `/mh winterveil` toont de stappen in die taal, met de namen zoals jouw spel ze toont (bv. Duits "Altvater Winter", "Winterhauchfest"). Past de tekst in het venster? Een Italiaanse client ziet Engels (Forever heeft geen Italiaans).
 
 ## 17 dec (disenchant: set-items en looks bewaren) — FOREVER (`/reload` is genoeg)
 

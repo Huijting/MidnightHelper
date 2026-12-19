@@ -1,5 +1,16 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 19 dec (Bouwchat 19-12) — de stand
+Rob reist terug uit Londen; vragen via Sparring 19-12. Ochtend: pull 6336d89 → 150413f (19 commits, cloud-chat 18 dec + wachters).
+- ✅ Stap 1 (Sparring 19-12): check_drift = 0 drift in alle talen (GEMETEN), niets te repareren.
+- ✅ Stap 2: de 26 FWV_-teksten (Forever Winter Veil) vertaald in deDE/frFR/esES/ptBR (`Translations2026.lua`), ruRU
+  (`ruRU.lua`) en 3 esMX-regels (`esMX.lua`). Geen itIT (Forever heeft geen Italiaanse client). Alle spelnamen GEMETEN
+  19 dec (wago Forever 1.60.1.71542 + Wowhead Forever-tooltips per taal): tabel in `docs/forever/WINTERVEIL_NAMEN_METEN.md`.
+  locale_probe: alle 5 talen OK; check_drift 0; Lua OK. Wacht op Robs test (TESTLIJST "18 dec (Winter Veil-gids)", laatste punt).
+  Bijvangst (GEMETEN, Wowhead): Metzen heeft alleen spawns in Searing Gorge, niet in Tanaris; tekst nog niet aangepast.
+- Stap 3 (Wonderform-operator Powderfuse Port) en stap 4 (2 MOET GEFIKST: Camp Chair "Clashes", Apprentice Riding):
+  alleen uitzoeken, niet bouwen. Zie hieronder zodra klaar.
+
 ## 🎄 18 dec (cloud-chat, Rob uit Londen): Winter Veil-gids GEBOUWD, wacht op Robs test
 Rob rechtstreeks, 18-12: *"Begin maar met maken zover je kan"*. NIEUW: `Modules/ForeverWinterVeil.lua` (alleen Camelot-toc), `/mh winterveil` (VENSTER, Forever-stijl; `why` = diagnose, `go <n>` = pijl), rijen op de startpagina via `ForeverWeek.lua` (`ns.ForeverTodayEvents`, `ns.ForeverWinterVeilRows`), 18 FWV_-teksten in enUS + nlNL. De andere 5 talen vallen terug op Engels (clientnamen niet gemeten). GEMETEN: lint 0 HARD, Lua 5.1-syntax OK op 5 bestanden; Proefrun met nagebootste spel-API: `why`, venster, `go`, rijen draaien zonder fout (echte opmaak ongetest). NIET gedaan: `check_drift` (geen `lua`), in-game test, release/tag, namen per taal meten (wago/wowhead geblokkeerd in de cloud: zie `docs/forever/WINTERVEIL_NAMEN_METEN.md`). MIDNIGHT (retail), 18-12 *"Ja en bouw maar vast iets"*: Codex-kaart `winter_veil_2026` (categorie weekly, alleen 1 dec - 9 jan via nieuw `showWindow`-veld in `MidnightCodexData.lua`), `/mh winterveil` opent op retail het Codex; alleen tekst, GEEN pijl/coördinaten (bronnen spreken elkaar tegen; weggelaten: namen Snowflake-verkopers, level Greench, uur cadeaus). Bronnen: Wowhead-gids (17-12), MMO-Champion, wow.gg, ExpCarry; niets in de client gemeten. GameNews NIET aangepast: `ev_winterveil_26` is een Retail-regel met Retail-tijd en hoort niet in Forever. OPEN voor Rob: uur cadeaus 25-12, quest 99145, Metzen-plek, Khole-cluster, Horde-Operator, titel/eventID van Winter Veil in `/mh week`. Pins met `cand`/`approx` zijn kandidaten of midden van een stuk.
 
