@@ -1137,7 +1137,11 @@ Rob is 17-19 dec in Londen; push na elke ronde. Sparring 17-12 = session_01Aezjg
       9; lijst op Notion-kaartje "Ideeën uit andere Forever-addons"). Elk idee: IDEEEN, TESTLIJST, `/mh`-diagnose, alle
       talen. Echte keuzes kort naar Sparring met advies.
 
-⏭️⏭️⏭️ **VOOR DE OPVOLGER — SPELTIPS: DE 37 ANDERE SPECS NAKIJKEN** (Rob via Sparring 14-12, letterlijk: *"1c en 2 ja"*;
+✅ **KLAAR (19 dec rechtgezet, GEMETEN in git log + code): alle 12 porties GEBOUWD op 14 dec.** 6 Shaman e37785b, 7 Warlock
+   70fcc90, 8 Monk 35dc8c0, 9 DH 56a85ed, 10 Evoker 58cb0f3, 11 Pal+DK 2ac83ac, 12 Rogue 8806a5c. Grep `stampOnly` in
+   Modules/: alleen de code in PlayCards.lua (r.43-45, 640-642, 852-855), geen kaart meer met een stempel-zonder-controle.
+   Het blok hieronder is geschiedenis.
+⏭️⏭️⏭️ **(was) VOOR DE OPVOLGER — SPELTIPS: DE 37 ANDERE SPECS NAKIJKEN** (Rob via Sparring 14-12, letterlijk: *"1c en 2 ja"*;
    1c = eerst de stempel, dan nakijken). ✅ Stempel GEBOUWD: de 37 kaarten hebben `why = { …, interface = 120107,
    stampOnly = "2026-12-14" }` (PlayCards.lua) = stempel ZONDER controle. `/mh playcards check` telt en noemt ze ("stamp
    only, still to recheck: N"). Bij elke nagekeken kaart: `stampOnly` weghalen, `checked` = datum, bronregel bijwerken.
@@ -1146,9 +1150,9 @@ Rob is 17-19 dec in Londen; push na elke ronde. Sparring 17-12 = session_01Aezjg
    Bevestigde fouten bouwen (vaste ja), niet-gemeten beweringen eruit, vertalen via mh-writer, check_drift --mark, lint.
    Eén à twee porties per bouwchat, wissel volgens de 3-dec-regel. Volgorde (portie → specs):
    1. ✅ Mage 62, 63, 64 (Bouwchat 14-12 (3); zie hieronder) · 2. ✅ Warrior 71, 72, 73 (Bouwchat 14-12 (4)) · 3. ✅ Druid 102, 103, 104, 105 · 4. ✅ Hunter 253, 254, 255 (Bouwchat 14-12 (5)) ·
-   5. ✅ Priest 256, 257, 258 (Bouwchat 14-12 (6)) · 6. Shaman 262, 263, 264 · 7. Warlock 265, 266, 267 · 8. Monk 268, 269, 270 ·
-   9. Demon Hunter 577, 581, 1480 · 10. Evoker 1467, 1468, 1473 · 11. Paladin 66, 70 + DK 250, 251 ·
-   12. Rogue 259, 261.
+   5. ✅ Priest 256, 257, 258 (Bouwchat 14-12 (6)) · 6. ✅ Shaman 262, 263, 264 · 7. ✅ Warlock 265, 266, 267 · 8. ✅ Monk 268, 269, 270 ·
+   9. ✅ Demon Hunter 577, 581, 1480 · 10. ✅ Evoker 1467, 1468, 1473 · 11. ✅ Paladin 66, 70 + DK 250, 251 ·
+   12. ✅ Rogue 259, 261.
    Ook gedaan op "2 ja": Soul Reaper (343294) + Reaping (377514) achter Unholy S2, quizAnswer [2] = Putrefy. En de
    quiz (vaste ja): een spell die in de vraag zelf staat is geen fout antwoord meer (Holy Paladin S3 bood Eternal
    Flame aan als fout, terwijl het voor Herald de knop IS).
