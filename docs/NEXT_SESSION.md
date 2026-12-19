@@ -57,6 +57,13 @@ Rob reist terug uit Londen; vragen via Sparring 19-12. Ochtend: pull 6336d89 →
   Gebruikt in NativeArrow.lua (t.name vooraan de pijlregel) en ForeverTravel.lua r.1917 (routevenster). Teksten zelf
   ongewijzigd: in zinnen (FTRAVEL_CHAT_FIRST_FMT, FTRAVEL_THEN, ForeverTravelSentence) blijft het klein. Test
   (scratch capfirst_test.lua, leest Core.lua zelf): 13/13 OK. Wacht op Robs test.
+- ✅ Zoekbalk, hele soort (Sparring 19-12, onder Robs "we moeten het kunnen vinden …"): GEMETEN dat de Forever-zoekbalk
+  NavSearch's CMD_KEYWORDS nooit zag (Forever gebruikt alleen ForeverSearchIndex). Nu een veld `words` per commando in
+  CommandList.lua; ForeverOverview SearchRows en NavSearch lezen het allebei. Test (scratch search_words_test.lua, leest de
+  echte CommandList.lua): 47/47 in Forever zichtbare commando's vindbaar met een spelerswoord buiten de commandonaam. De 7
+  "onbekende" openers (travel, ghost, mail, wear, zonetip, questiedb, charkey) zijn GEMETEN diagnose-/schakelcommando's,
+  geen eigen vensters; ghost-venster en mail-envelop gaan vanzelf open, hun schakelaar staat in Quiet helpers (zoekbaar).
+  Woorden alleen Engels: het label is de vertaalde beschrijving, dus de eigen taal zoekt via het label.
 - ✅ Winter Veil vindbaar (Rob via Sparring 19-12, letterlijk *"Ja, en we moeten het kunnen vinden, natuurlijk, als ik
   het in de zoekbalk zet en zoek op winter veil"*): ForeverWinterVeilRows geeft onClick (ns.ForeverWinterVeilOpen, nieuw,
   opent ook buiten het feest; het venster zegt dan "not on"). HomeDashboard tekent zo'n regel als link; ForeverOverview

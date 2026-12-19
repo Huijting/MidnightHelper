@@ -193,58 +193,63 @@ ns.MH_COMMANDS = {
 	--- The measurement: 149 routed names against 44 listed. Most of the gap is dev
 	--- probes (`auradump`, `eventspy`, `rarescan`) which correctly stay out. These
 	--- nine are the ones a player is meant to find, and could not.
+	--- 19 Dec 2026 (Rob via Sparring 19-12: "we moeten het kunnen vinden, natuurlijk, als ik het in de zoekbalk zet"):
+	--- `words` = what a player types for this window, also without spaces ("whatsnew"). Both search bars read it
+	--- (NavSearch.lua for Midnight, ForeverOverview.lua SearchRows for Forever: the Forever bar never saw NavSearch's
+	--- CMD_KEYWORDS). English only on purpose: the label is the translated description, so the player's own language
+	--- is already searchable through it; no new translations are made up here.
 	{ headKey = "CMDLIST_GRP_MAIN", items = {
-		{ cmd = "/mh", descKey = "CMDLIST_MAIN" },
+		{ cmd = "/mh", descKey = "CMDLIST_MAIN", words = "main window home start menu open addon" },
 		{ cmd = "/mh setup", descKey = "CMDLIST_SETUP" },
 		{ cmd = "/mh codex", descKey = "CMDLIST_CODEX" },
 		-- 4.1.0: the "How you play" card for every spec (also the gold button in the search bar).
-		{ cmd = "/mh play", descKey = "CMDLIST_PLAY" },
+		{ cmd = "/mh play", descKey = "CMDLIST_PLAY", words = "how to play howtoplay rotation class guide spec playcard" },
 		-- 27 Sep 2026: the floor plan of the dungeon or raid you are in (Rob, after Cisca lost her group).
 		{ cmd = "/mh map", descKey = "CMDLIST_MAP" },
 		-- 10 Sep 2026 (Spec 33 §2b): the Macros tab had no command, and NavSearch indexes this
 		-- table - so without this row "macros" found the tab by its name only.
-		{ cmd = "/mh macros", descKey = "CMDLIST_MACROS" },
-		{ cmd = "/mh settings", descKey = "CMDLIST_SETTINGS" },
+		{ cmd = "/mh macros", descKey = "CMDLIST_MACROS", words = "macro macros macrolist handy macros" },
+		{ cmd = "/mh settings", descKey = "CMDLIST_SETTINGS", words = "settings options config configuration preferences" },
 		-- 12 Dec 2026 (checkup M4): the unknown-command line points here.
-		{ cmd = "/mh help", descKey = "CMDLIST_HELP" },
-		{ cmd = "/mh faq", descKey = "CMDLIST_FAQ" }, -- 12 Dec 2026: the Questions tab (Modules/Faq.lua)
+		{ cmd = "/mh help", descKey = "CMDLIST_HELP", words = "help commands command list slash commandlist" },
+		{ cmd = "/mh faq", descKey = "CMDLIST_FAQ", words = "faq questions question answers problem howto" }, -- 12 Dec 2026: the Questions tab (Modules/Faq.lua)
 		-- 16 Dec 2026: the guided tour of the window (Tour.lua; Forever: ForeverTour.lua, also on "? Tour").
-		{ cmd = "/mh tour", descKey = "CMDLIST_TOUR" },
+		{ cmd = "/mh tour", descKey = "CMDLIST_TOUR", words = "tour tutorial walkthrough intro introduction explain window" },
 		-- 12 Nov 2026: every MH element on screen with a "drag me" box (MoveMode.lua).
-		{ cmd = "/mh move", descKey = "CMDLIST_MOVE" },
+		{ cmd = "/mh move", descKey = "CMDLIST_MOVE", words = "move drag position unlock layout place frames" },
 		-- 12 Nov 2026, WoW Forever: "Do this now" (ForeverDoNow.lua).
-		{ cmd = "/mh donow", descKey = "CMDLIST_DONOW", foreverOnly = true },
+		{ cmd = "/mh donow", descKey = "CMDLIST_DONOW", foreverOnly = true, words = "do this now donow next todo what now nextstep advice" },
 		-- 28 Nov 2026, WoW Forever: the small order panel (ForeverHowToPlay.lua).
-		{ cmd = "/mh order", descKey = "CMDLIST_ORDER", foreverOnly = true },
+		{ cmd = "/mh order", descKey = "CMDLIST_ORDER", foreverOnly = true, words = "order rotation priority what to press next spell nextspell" },
 		-- 17 Nov 2026, WoW Forever: the overview (ForeverOverview.lua) — also what /mh and Alt+M open there.
-		{ cmd = "/mh overview", descKey = "CMDLIST_OVERVIEW", foreverOnly = true },
+		{ cmd = "/mh overview", descKey = "CMDLIST_OVERVIEW", foreverOnly = true, words = "overview main window home hub start" },
 		-- 12 Nov 2026: "New in this version: your choice" (NewChoices.lua).
-		{ cmd = "/mh new", descKey = "CMDLIST_NEW" },
+		{ cmd = "/mh new", descKey = "CMDLIST_NEW", words = "new whatsnew what's new choices update features" },
 		-- 12 Nov 2026, WoW Forever: "Your characters" (ForeverChars.lua).
-		{ cmd = "/mh alts", descKey = "CMDLIST_ALTS", foreverOnly = true },
+		{ cmd = "/mh alts", descKey = "CMDLIST_ALTS", foreverOnly = true, words = "alts alt characters chars twinks toons altoverview" },
 		-- 26 Nov 2026, WoW Forever: heals on a click on DandersFrames (ForeverClickCast.lua).
-		{ cmd = "/mh clickheal", descKey = "CMDLIST_CLICKHEAL", foreverOnly = true },
+		{ cmd = "/mh clickheal", descKey = "CMDLIST_CLICKHEAL", foreverOnly = true, words = "click heal clickcast click-cast mouseover healer dandersframes" },
 		-- 26 Nov 2026, both games: which click heals what, as a big card (ClickCard.lua).
-		{ cmd = "/mh clickcard", descKey = "CMDLIST_CLICKCARD" },
+		{ cmd = "/mh clickcard", descKey = "CMDLIST_CLICKCARD", words = "click card clickcast mouse buttons heal" },
 		-- 26 Nov 2026, WoW Forever: the rare-in-sight window (ForeverRares.lua).
-		{ cmd = "/mh rares", descKey = "CMDLIST_RARES", foreverOnly = true },
-		{ cmd = "/mh mouse", descKey = "CMDLIST_MOUSE" },
+		{ cmd = "/mh rares", descKey = "CMDLIST_RARES", foreverOnly = true, words = "rare rares elite silver dragon rarespawn named" },
+		{ cmd = "/mh mouse", descKey = "CMDLIST_MOUSE", words = "mouse cursor ring circle find pointer" },
 		-- 21 Oct 2026: one door to all keybind help (KeysHub.lua). NavSearch indexes this table, so "keys",
 		-- "keybinds" and the window's own name find it from the search bar.
-		{ cmd = "/mh mykeys", descKey = "CMDLIST_MYKEYS" },
+		{ cmd = "/mh mykeys", descKey = "CMDLIST_MYKEYS", words = "keys keybind keybinds keybinding hotkeys binds keyboard" },
 		-- 5 Nov 2026: "I have 20 minutes: what fits?" (TimePlan.lua).
 		{ cmd = "/mh time", descKey = "CMDLIST_TIME" },
-		{ cmd = "/mh apply", descKey = "CMDLIST_APPLY" },
+		{ cmd = "/mh apply", descKey = "CMDLIST_APPLY", words = "keybinds set keys layout bind undo" },
 		-- 4 Oct 2026: the fixed key block, as a picture (KeyBlock.lua).
-		{ cmd = "/mh block", descKey = "CMDLIST_BLOCK" },
+		{ cmd = "/mh block", descKey = "CMDLIST_BLOCK", words = "keyblock key block keyboard layout actionbar action bar" },
 		-- 8 Nov 2026: what the colours on your MF Nameplates mean (NameplateColors.lua).
 		-- needsMF: only listed (here and in the search bar) when MF Nameplates is loaded (Rob, 8 Nov 2026: "verberg het
 		-- die optie daar ook maar voor mensen zonder die MF nameplates").
-		{ cmd = "/mh colors", descKey = "CMDLIST_COLORS", needsMF = true },
+		{ cmd = "/mh colors", descKey = "CMDLIST_COLORS", needsMF = true, words = "colors colours nameplate colours legend mf nameplates" },
 		-- 9 Oct 2026: which spells you press most, on which key (KeyPresses.lua).
-		{ cmd = "/mh presses", descKey = "CMDLIST_PRESSES" },
-		{ cmd = "/mh changelog", descKey = "CMDLIST_CHANGELOG" },
-		{ cmd = "/mh lang", descKey = "CMDLIST_LANG" },
+		{ cmd = "/mh presses", descKey = "CMDLIST_PRESSES", words = "presses most used spells usage count" },
+		{ cmd = "/mh changelog", descKey = "CMDLIST_CHANGELOG", words = "changelog changes patchnotes patch notes version whatsnew" },
+		{ cmd = "/mh lang", descKey = "CMDLIST_LANG", words = "language lang locale translation switch" },
 		-- Both carry NavSearch keyword blocks ("community help support invite chat
 		-- server", "help translate localisation language") that could never match,
 		-- because NavSearch indexes this table and nothing else. Typing "discord" into
@@ -253,19 +258,19 @@ ns.MH_COMMANDS = {
 		{ cmd = "/mh translate", descKey = "CMDLIST_TRANSLATE" },
 		-- Sits with the other two on purpose: this is the third door out of the addon,
 		-- and the only one a player uses when something is WRONG rather than missing.
-		{ cmd = "/mh report", descKey = "CMDLIST_REPORT" },
+		{ cmd = "/mh report", descKey = "CMDLIST_REPORT", words = "report bug bugreport error lua error problem" },
 		-- /mh selftest (Selftest.lua) is NOT listed since 12 Nov 2026 (Rob: "Ja, haal hem weg"): it is our test tool,
 		-- not something players use. It still works; it sits in MH_UNLISTED_ON_PURPOSE. CMDLIST_SELFTEST is kept.
 		-- 11 Nov 2026 (step d): the upgrade-you-just-picked-up notice's switch (PickupUpgrade.lua).
-		{ cmd = "/mh pickup", descKey = "CMDLIST_PICKUP" },
+		{ cmd = "/mh pickup", descKey = "CMDLIST_PICKUP", words = "pickup upgrade loot notice better item popup" },
 		-- 1 Oct 2026: the two-minute survey on midnighthelper.com (SurveyInvite.lua).
-		{ cmd = "/mh survey", descKey = "CMDLIST_SURVEY" },
+		{ cmd = "/mh survey", descKey = "CMDLIST_SURVEY", words = "survey questionnaire feedback poll opinion" },
 		-- 25 Nov 2026: which of your other characters can use a recipe or ingredient, in its tooltip (AltProfTip.lua).
-		{ cmd = "/mh alttip", descKey = "CMDLIST_ALTTIP" },
+		{ cmd = "/mh alttip", descKey = "CMDLIST_ALTTIP", words = "alt tooltip recipe ingredient profession alts reagent" },
 		-- 16 Nov 2026: "Camera further away" (CameraZoom.lua); on/off are listed in its description.
-		{ cmd = "/mh camera", descKey = "CMDLIST_CAMERA" },
+		{ cmd = "/mh camera", descKey = "CMDLIST_CAMERA", words = "camera zoom distance further away view" },
 		-- 19 Nov 2026: thank a stranger for a buff with the game's emote (ThanksBuff.lua).
-		{ cmd = "/mh thanks", descKey = "CMDLIST_THANKS" },
+		{ cmd = "/mh thanks", descKey = "CMDLIST_THANKS", words = "thanks thank buff emote stranger" },
 	} },
 	{ headKey = "CMDLIST_GRP_WEEK", items = {
 		{ cmd = "/mh milestones", descKey = "CMDLIST_MILESTONES" },
@@ -286,7 +291,7 @@ ns.MH_COMMANDS = {
 	{ headKey = "CMDLIST_GRP_GEAR", items = {
 		{ cmd = "/mh tracks", descKey = "CMDLIST_TRACKS" },
 		{ cmd = "/mh loot", descKey = "CMDLIST_LOOT" },
-		{ cmd = "/mh enchant", descKey = "CMDLIST_ENCHANT" },
+		{ cmd = "/mh enchant", descKey = "CMDLIST_ENCHANT", words = "enchant enchants missing enchantment gear check" },
 		{ cmd = "/mh stats", descKey = "CMDLIST_STATS" },
 		{ cmd = "/mh pawn", descKey = "CMDLIST_PAWN" },
 		-- 28 Sep 2026: gear + bags as text for the Midnight Helper Armory website (GearExport.lua).
@@ -297,10 +302,10 @@ ns.MH_COMMANDS = {
 		{ cmd = "/mh bagarrows", descKey = "CMDLIST_BAGARROWS" },
 	} },
 	{ headKey = "CMDLIST_GRP_GROUP", items = {
-		{ cmd = "/mh partytargets", descKey = "CMDLIST_PARTYTARGETS" },
-		{ cmd = "/mh mark", descKey = "CMDLIST_MARK" },
+		{ cmd = "/mh partytargets", descKey = "CMDLIST_PARTYTARGETS", words = "party panel group frames partyframes dispel debuff" },
+		{ cmd = "/mh mark", descKey = "CMDLIST_MARK", words = "mark markers raid target skull fastmark world marker" },
 		-- 10 Oct 2026: your own marker for the friend button (FriendMarks.lua).
-		{ cmd = "/mh mark me", descKey = "CMDLIST_MARK_ME" },
+		{ cmd = "/mh mark me", descKey = "CMDLIST_MARK_ME", words = "own marker friend star icon symbol" },
 		{ cmd = "/mh ready", descKey = "CMDLIST_READY" },
 		{ cmd = "/mh gbuffs", descKey = "CMDLIST_GBUFFS" },
 		{ cmd = "/mh pullsummary", descKey = "CMDLIST_PULLSUMMARY" },
@@ -327,15 +332,15 @@ ns.MH_COMMANDS = {
 		{ cmd = "/mh roomcard", descKey = "CMDLIST_ROOMCARD" },
 		{ cmd = "/mh hazards", descKey = "CMDLIST_HAZARDS" },
 		{ cmd = "/mh keys", descKey = "CMDLIST_KEYS" },
-		{ cmd = "/mh board", descKey = "CMDLIST_BOARD" },
+		{ cmd = "/mh board", descKey = "CMDLIST_BOARD", words = "board readyboard consumables flask food buffs" },
 		{ cmd = "/mh items", descKey = "CMDLIST_ITEMS" },
 		{ cmd = "/mh surge", descKey = "CMDLIST_SURGE" },
 	} },
 	{ headKey = "CMDLIST_GRP_ROUTE", items = {
-		{ cmd = "/mh arrow", descKey = "CMDLIST_ARROW" },
+		{ cmd = "/mh arrow", descKey = "CMDLIST_ARROW", words = "arrow route waypoint direction navigation tomtom" },
 		-- 15 Oct 2026: is the game writing the combat log? (CombatLogLamp.lua)
 		{ cmd = "/mh combatlog", descKey = "CMDLIST_COMBATLOG" },
-		{ cmd = "/mh arrowsize", descKey = "CMDLIST_ARROWSIZE" },
+		{ cmd = "/mh arrowsize", descKey = "CMDLIST_ARROWSIZE", words = "bigger smaller resize scale route" },
 		{ cmd = "/mh fp", descKey = "CMDLIST_FP" },
 		{ cmd = "/mh course", descKey = "CMDLIST_COURSE" },
 		{ cmd = "/mh academy", descKey = "CMDLIST_ACADEMY" },
@@ -345,18 +350,18 @@ ns.MH_COMMANDS = {
 		-- 2 sep: `/mh poisons` is een alias van `/mh curios` geworden en staat daarom
 		-- niet meer los in de lijst. Het stond hier bij de ROUTE-groep, wat het sowieso
 		-- niet was. Beide namen staan nu in MH_UNLISTED_ON_PURPOSE.
-		{ cmd = "/mh goto", descKey = "CMDLIST_GOTO" },
-		{ cmd = "/mh clear", descKey = "CMDLIST_CLEAR" },
-		{ cmd = "/mh skip", descKey = "CMDLIST_SKIP" },
+		{ cmd = "/mh goto", descKey = "CMDLIST_GOTO", words = "waypoint coordinates coords way point arrow" },
+		{ cmd = "/mh clear", descKey = "CMDLIST_CLEAR", words = "stop route remove arrow waypoint cancel" },
+		{ cmd = "/mh skip", descKey = "CMDLIST_SKIP", words = "next target route step jump over" },
 		{ cmd = "/mh plan", descKey = "CMDLIST_PLAN" },
 		{ cmd = "/mh zone", descKey = "CMDLIST_ZONE" },
 	} },
 	{ headKey = "CMDLIST_GRP_LOOK", items = {
-		{ cmd = "/mh size", descKey = "CMDLIST_SIZE" },
-		{ cmd = "/mh framesize", descKey = "CMDLIST_FRAMESIZE" },
-		{ cmd = "/mh panelreset", descKey = "CMDLIST_PANELRESET" },
-		{ cmd = "/mh bar", descKey = "CMDLIST_BAR" },
-		{ cmd = "/mh fps", descKey = "CMDLIST_FPS" },
+		{ cmd = "/mh size", descKey = "CMDLIST_SIZE", words = "window bigger smaller scale resize" },
+		{ cmd = "/mh framesize", descKey = "CMDLIST_FRAMESIZE", words = "window bigger smaller scale resize" },
+		{ cmd = "/mh panelreset", descKey = "CMDLIST_PANELRESET", words = "side panel back position reset lost" },
+		{ cmd = "/mh bar", descKey = "CMDLIST_BAR", words = "quickbar quick toolbar buttons" },
+		{ cmd = "/mh fps", descKey = "CMDLIST_FPS", words = "framerate frames lag performance graphics slow" },
 	} },
 	--- Lookup tools rather than features: they answer a question about your own
 	--- character and change nothing. Grouped apart so the list above stays "what
@@ -390,10 +395,10 @@ ns.MH_COMMANDS = {
 		{ cmd = "/mh folio", descKey = "CMDLIST_FOLIO" },
 		{ cmd = "/mh nodes", descKey = "CMDLIST_NODES" },
 		{ cmd = "/mh trail", descKey = "CMDLIST_TRAIL" },
-		{ cmd = "/mh mbuff", descKey = "CMDLIST_MBUFF" },
+		{ cmd = "/mh mbuff", descKey = "CMDLIST_MBUFF", words = "missing buff reminder check" },
 		{ cmd = "/mh quest", descKey = "CMDLIST_QUEST" },
 		{ cmd = "/mh npc", descKey = "CMDLIST_NPC" },
-		{ cmd = "/mh cleanup", descKey = "CMDLIST_CLEANUP" },
+		{ cmd = "/mh cleanup", descKey = "CMDLIST_CLEANUP", words = "clean saved data old measurements space" },
 	} },
 }
 

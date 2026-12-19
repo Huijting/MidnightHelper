@@ -35,6 +35,14 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 19 dec (zoekbalk: spelerswoorden voor elk venster) — FOREVER + MIDNIGHT (`/reload` is genoeg)
+Typ in de zoekbalk van het Forever-venster (en daarna in Midnight) en kijk of het juiste venster bovenaan staat; klik opent het.
+- [ ] `twinks` of `characters` → Your characters (/mh alts).
+- [ ] `whatsnew` → New in this version (/mh new).
+- [ ] `rotation` → het order-paneel of How you play.
+- [ ] `keybinds` → My keys; `framerate` → de fps-uitleg; `bugreport` → Report.
+- [ ] `rarespawn` → het rare-venster; `clickcast` → Click heal.
+
 ## 19 dec (Winter Veil vindbaar: klik en zoekbalk) — FOREVER + MIDNIGHT (`/reload` is genoeg)
 - [ ] Forever, startpagina (Home) onder "This week in Forever": de Winter Veil-regels staan in linkkleur. Klik erop: het Winter Veil-venster opent.
 - [ ] Forever-overzicht, kaart "This week" (op Now en op de week-pagina): onder de tekst een knop **Open the Winter Veil guide**. Klik: het venster opent.

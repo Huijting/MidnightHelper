@@ -5954,7 +5954,8 @@ local function SearchRows()
 			local cmd = item.cmd
 			if type(cmd) == "string" and cmd ~= "" and (not ns.CommandItemShown or ns.CommandItemShown(item)) then
 				local sub = cmd:match("^/mh%s+(.+)$") or ""
-				row(item.descKey and ns:L(item.descKey) or cmd, "command slash " .. cmd, function()
+				-- 19 Dec 2026: + the command's own player words (CommandList.lua `words`); before, this bar never saw them.
+				row(item.descKey and ns:L(item.descKey) or cmd, "command slash " .. cmd .. " " .. (item.words or ""), function()
 					if SlashCmdList and SlashCmdList["MIDNIGHTHELPER"] then
 						SlashCmdList["MIDNIGHTHELPER"](sub)
 					end

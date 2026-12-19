@@ -1023,7 +1023,7 @@ local function BuildNavIndex()
 				local sub = cmd:match("^/mh%s+(.+)$") or ""
 				local desc = item.descKey and L(item.descKey) or cmd
 				add(desc,
-					"command slash " .. cmd .. " " .. (CMD_KEYWORDS[sub] or ""),
+					"command slash " .. cmd .. " " .. (CMD_KEYWORDS[sub] or "") .. " " .. (item.words or ""),
 					function()
 						if SlashCmdList and SlashCmdList["MIDNIGHTHELPER"] then
 							SlashCmdList["MIDNIGHTHELPER"](sub)
