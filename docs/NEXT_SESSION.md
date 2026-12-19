@@ -1,5 +1,18 @@
 # Midnight Helper — waar we staan
 
+## 🌅 MORGEN, zo 20 dec — eerst dit (Sparring 19-12, slot Bouwchat 19-12)
+Rob over de release, 19 dec: *"Dat wordt idd morgen."* Dat is GEEN go voor een tag: de tag komt pas na zijn testronde,
+met zijn letterlijke zin.
+1. **Robs korte testronde** (TESTLIJST "19 dec …"): Codex-kaart Winter Veil (Midnight), zoeken op `winterveil` (Forever +
+   Midnight), `/mh play` kampbuff (Camping "Clashes") + gratis riding (paladin/warlock), één dungeontip (bv. Whitemane),
+   Riptide of Power Infusion.
+2. Daarna **release 5.21.0 voorbereiden**: versie in de toc, Changelog (CHANGELOG_5210_*, Engels), RELEASE_NOTES =
+   alleen spelersdingen (geen /mh selftest e.d.), docs/CURSEFORGE_5.21.0.md byte-gelijk, SITE_SEIN bijwerken.
+   Class-teksten (Riptide/Power Infusion/Soul Warding): class_check + controleronde zijn 19 dec gedaan (schoon).
+3. **Wachten op Robs letterlijke go** via Sparring. Geen tag zonder.
+Stand 19 dec avond: alles gepusht, laatste commit zie `git log -1`. addon_watch (Tools, buiten de repo) maakt morgen om
+07:15 zijn eerste kopie (52 MB); diffs pas vanaf de volgende nieuwe versie van een addon.
+
 ## ▶▶▶ 19 dec (Bouwchat 19-12) — de stand
 Rob reist terug uit Londen; vragen via Sparring 19-12. Ochtend: pull 6336d89 → 150413f (19 commits, cloud-chat 18 dec + wachters).
 - ✅ Stap 1 (Sparring 19-12): check_drift = 0 drift in alle talen (GEMETEN), niets te repareren.
