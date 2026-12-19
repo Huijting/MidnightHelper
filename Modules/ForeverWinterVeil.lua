@@ -275,7 +275,18 @@ local function Fill()
 	f.title:SetText(ns:L("FWV_WIN_TITLE"))
 	f.sub:SetText(ns:L(active and "FWV_WIN_SUB_ON" or "FWV_WIN_SUB_OFF"))
 	f.hint:SetText(ns:L("FWV_WIN_HINT"))
-	local y = 0
+	-- 19 Dec 2026 (Rob: "Allebei, ja."): what the feast is, as the first block of the scroll area, so a long text in
+	-- any language scrolls with the steps instead of pushing them out of the window.
+	if not f.intro then
+		f.intro = f.child:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+		f.intro:SetJustifyH("LEFT")
+		f.intro:SetJustifyV("TOP")
+	end
+	f.intro:ClearAllPoints()
+	f.intro:SetPoint("TOPLEFT", f.child, "TOPLEFT", 0, -2)
+	f.intro:SetWidth(W - 64)
+	f.intro:SetText(ns:L("FWV_WIN_INTRO"))
+	local y = (f.intro:GetStringHeight() or 14) + 12
 	for i, s in ipairs(STEPS) do
 		local r = f.rows[i]
 		if not r then

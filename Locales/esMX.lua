@@ -1238,7 +1238,7 @@ for k, v in pairs({
 	-- Sagorne 13417 = "Sagorne Zanca Cresta" (esES "Zancresta") and quest 8827 = "Regalos del invierno" (esES "Regalos
 	-- invernales"), both Wowhead Forever tooltips esMX. Other esMX NPC names: Wowhead has none, so the esES ones stay.
 	FWV_PRESENTS = "Nivel 1+: Regalos del invierno. Pregunta al Operador Formavillosa en Ciudad de Ventormenta (Alianza) el camino hasta Gran Padre Invierno.",
-	FWV_TREATS = "Nivel 10+: lleva 5x Galleta de jengibre y 1x Leche fría como el hielo a Gran Padre Invierno. El puesto vende la receta y Especias festivas; también necesitas 5x Huevo pequeño.",
+	FWV_TREATS = "Nivel 10+: lleva 5x Galleta de jengibre y 1x Leche fría como el hielo a Gran Padre Invierno. El puesto vende la receta y Especias festivas; también necesitas 5x Huevo pequeño. Recompensa: Caja con obsequio de Pastos de Bosquehumeante.",
 	FWV_REASON_H = "Nivel 10+: Furmund, luego Sagorne Zanca Cresta en Orgrimmar y luego Cairne Pezuña de Sangre en Cima del Trueno.",
 }) do
 	es[k] = v

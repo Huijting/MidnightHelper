@@ -35,6 +35,11 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 19 dec (Winter Veil: uitleg en beloningen) — FOREVER + MIDNIGHT (`/reload` is genoeg)
+- [ ] Forever, `/mh winterveil`: bovenaan in het venster (in goud) 3 zinnen wat het feest is: 15 december tot 2 januari, Greatfather Winter in Ironforge en Orgrimmar, cadeaus onder de boom op 25 december. Daaronder de stappen. Past alles, en kun je scrollen tot de laatste stap?
+- [ ] Bij de stappen staat nu de beloning: Treats → Smokywood Pastures Gift Pack; Greench-reeks → de laatste quest geeft een Smokywood Pastures Special Gift; Metzen → 5 Preserved Holly. Hero of the Day zegt nu "for a master cook" (niet meer "Cooking 300"). Cadeaus: ook "A Winter Veil Gift" (nieuw in Forever, inhoud onbekend). Klopt wat je krijgt?
+- [ ] Midnight, `/mh winterveil` (opent het Codex): de Winter Veil-kaart begint nu met "What is it." Op een niet-Engelse/niet-Nederlandse client is de kaart nog Engels (zo was hij al).
+
 ## 19 dec (hoofdletter in de route) — FOREVER (`/reload` is genoeg)
 - [ ] Laat de pijl een route lopen met een vlucht of boot (bv. `/mh winterveil go 2` als Horde). De pijlregel begint nu met een hoofdletter: "The flight master: fly to …" (was "the flight master"). In het routevenster: "1. The flight master in The Barrens: …".
 - [ ] In een zin midden in een regel blijft het klein, bv. in het chatbericht "Way to …: first the boat to …". Klopt dat?
