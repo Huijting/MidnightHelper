@@ -622,19 +622,21 @@ local function UpdateArrow()
 				aim = fp
 			end
 		end
+		-- 19 Dec 2026: the name opens the line, so a route step ("the flight master: …") gets a capital (ns.CapFirst).
+		local tname = (ns.CapFirst and ns.CapFirst(t.name or "")) or t.name or ""
 		if standingCast then
 			-- Forever: the first step is a teleport you cast here. One instruction, no direction.
-			f.label:SetText(("%s  |cffffd100%s|r"):format(t.name or "", standingCast))
+			f.label:SetText(("%s  |cffffd100%s|r"):format(tname, standingCast))
 		elseif standingOnStep then
 			-- You are on it. One instruction, no direction, no distance.
 			f.label:SetText(("|cffffd100%s|r"):format(ns.ArrowAtStepText(standingStep, standingOnStep)))
 		elseif hearthLine then
-			f.label:SetText(("%s  %s  |cff8fd3ff%s|r"):format(t.name or "", other, hearthLine))
+			f.label:SetText(("%s  %s  |cff8fd3ff%s|r"):format(tname, other, hearthLine))
 		elseif aim then
 			f.label:SetText(("%s  %s  |cff8fd3ff%s|r"):format(
-				t.name or "", other, aimIsSentence and aim or (ns:L("ARROW_FLY_TO")):format(aim)))
+				tname, other, aimIsSentence and aim or (ns:L("ARROW_FLY_TO")):format(aim)))
 		else
-			f.label:SetText((t.name or "") .. "  " .. other)
+			f.label:SetText(tname .. "  " .. other)
 		end
 		lastLabelName, lastLabelVal, lastLabelUnit = nil, nil, nil -- invalidate label cache
 		return
@@ -711,7 +713,7 @@ local function UpdateArrow()
 		or hint ~= lastLabelHint then
 		lastLabelName, lastLabelVal, lastLabelUnit = t.name, shownInt, unit
 		lastLabelHint = hint
-		local text = ("%s  %d %s"):format(t.name or "", shownInt, unit)
+		local text = ("%s  %d %s"):format((ns.CapFirst and ns.CapFirst(t.name or "")) or t.name or "", shownInt, unit)
 		if hint then
 			--- ⚠️ THIS LOOKUP IS INVISIBLE TO THE LINTER. Check [1] only resolves locale
 			--- keys written as literals, and says so itself — "dynamic refs skipped,

@@ -1914,7 +1914,7 @@ local function PanelUpdate()
 		local text = (s.kind == "arrive") and ns:L("FROUTE_WALK_FMT"):format(tostring(lead.name or MapName(lead.mapID)))
 			or ns.ForeverTravelStepText(s) or s.label or "?"
 		r.icon:SetTexture(StepIcon(s))
-		r.text:SetText(("%d. %s"):format(i, text))
+		r.text:SetText(("%d. %s"):format(i, (ns.CapFirst and ns.CapFirst(text)) or text)) -- 19 Dec 2026: capital, the text stays lower case
 		r.min:SetText(MinText(s.min))
 		r.icon:ClearAllPoints()
 		r.icon:SetPoint("TOPLEFT", 12, -y)

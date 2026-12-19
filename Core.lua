@@ -5115,3 +5115,46 @@ function ns.SelfCastMacroWarning(body)
 	end
 	return "|cffffd200" .. ns:L("MACROS_WARN_SELFCAST_FMT"):format(key) .. "|r"
 end
+
+--------------------------------------------------------------------------------
+-- 19 Dec 2026 (Rob via Sparring 19-12, letterlijk: "Allebei, ja."): a capital first letter where a route step stands
+-- on its own (the arrow line, the route window). The texts stay lower case on purpose: the same FTRAVEL_* pieces sit
+-- inside sentences too ("Way to %s: first %s.", ", then "), so only the display spot capitalises.
+-- string.upper only knows ASCII, so the first UTF-8 letter goes through a table: Latin-1 (à-þ, the accents of
+-- de/fr/es/pt) and Cyrillic (а-я, ё) for ruRU. A leading |cffxxxxxx colour code is kept in front. Anything else
+-- (a secret value, a non-string, an unknown first letter) comes back unchanged.
+--------------------------------------------------------------------------------
+local CAP_FIRST = {}
+for c = 0xA0, 0xBE do
+	if c ~= 0xB7 then -- U+00F7 division sign has no capital
+		CAP_FIRST["\195" .. string.char(c)] = "\195" .. string.char(c - 32) -- à (C3 A0) -> À (C3 80)
+	end
+end
+CAP_FIRST["\197\147"] = "\197\146" -- œ -> Œ
+for c = 0xB0, 0xBF do
+	CAP_FIRST["\208" .. string.char(c)] = "\208" .. string.char(c - 32) -- а..п (D0 B0..BF) -> А..П (D0 90..9F)
+end
+for c = 0x80, 0x8F do
+	CAP_FIRST["\209" .. string.char(c)] = "\208" .. string.char(c + 32) -- р..я (D1 80..8F) -> Р..Я (D0 A0..AF)
+end
+CAP_FIRST["\209\145"] = "\208\129" -- ё -> Ё
+
+function ns.CapFirst(s)
+	if type(s) ~= "string" or s == "" or (issecretvalue and issecretvalue(s)) then
+		return s
+	end
+	local pre, rest = s:match("^(|c%x%x%x%x%x%x%x%x)(.+)$")
+	if not pre then
+		pre, rest = "", s
+	end
+	local b = rest:byte(1)
+	if b and b < 128 then
+		return pre .. rest:sub(1, 1):upper() .. rest:sub(2)
+	end
+	local ch = rest:match("^[\194-\244][\128-\191]+")
+	local up = ch and CAP_FIRST[ch]
+	if up then
+		return pre .. up .. rest:sub(#ch + 1)
+	end
+	return s
+end

@@ -35,6 +35,11 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 19 dec (hoofdletter in de route) — FOREVER (`/reload` is genoeg)
+- [ ] Laat de pijl een route lopen met een vlucht of boot (bv. `/mh winterveil go 2` als Horde). De pijlregel begint nu met een hoofdletter: "The flight master: fly to …" (was "the flight master"). In het routevenster: "1. The flight master in The Barrens: …".
+- [ ] In een zin midden in een regel blijft het klein, bv. in het chatbericht "Way to …: first the boat to …". Klopt dat?
+- [ ] Op een Franse, Duitse, Spaanse, Portugese of Russische client: ook daar een hoofdletter (ook met accent of Cyrillisch).
+
 ## 19 dec (class-tuning 15 dec: Riptide, Power Infusion, Soul Warding) — FOREVER (`/reload` is genoeg)
 - [ ] Resto Shaman op 40+: `/mh play`, regel op level 40 zegt nu dat Riptide meteen heelt, Chain Heal erop 50% meer heelt en de cooldown 8 seconden is. Klopt de tooltip van Riptide in je spellbook daarmee (8 sec)?
 - [ ] Priest: `/mh play`, Power Infusion "on a caster: you always get it too", en Soul Warding "costs 60% less mana". Zet je Power Infusion op een ander: krijg jij de buff ook?
