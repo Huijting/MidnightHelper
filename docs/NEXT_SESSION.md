@@ -70,8 +70,12 @@ Rob reist terug uit Londen; vragen via Sparring 19-12. Ochtend: pull 6336d89 →
   → Gift Pack 17727; Greench-reeks → laatste quest Special Gift 17726; Metzen → 5 Preserved Holly 21213; gifts + "A Winter
   Veil Gift" 286210 (inhoud onbekend). WEG omdat B ze niet in Forever kon bevestigen: "one of six holiday recipes"
   (FWV_GREENCH) en "Cooking 300" (FWV_HERO → "for a master cook", de questtekst). Itemnamen per taal GEMETEN (ItemSparse
-  71542). 7 talen + esMX-regel. Midnight Codex: "What is it."-alinea in enUS + nlNL. ⚠️ GAT: CODEX_WINTERVEIL_BODY/TITLE
-  bestaan alleen in enUS + nlNL (cloud-chat 18 dec); de/fr/es/pt/it/ru zien de kaart in het Engels. Niet vertaald.
+  71542). 7 talen + esMX-regel. Midnight Codex: "What is it."-alinea in enUS + nlNL.
+- ✅ Codex Winter Veil-kaart VERTAALD (Sparring 19-12; Robs "Ja en bouw maar vast iets" + "Allebei, ja."): mh-writer,
+  de/fr/es/pt/it in Translations2026, ruRU, esMX (BODY; Founder's Point en meer woorden anders). Namen GEMETEN retail DB2
+  12.1.7.71586 + Wowhead-tooltips (lijst in het commentaar boven de blokken). Engels gebleven (niet gemeten): Holly
+  Twinklebright, Jolli Maxiboom, Hobbs Copperpinch, Guardian of the Tree, Tree-fense. locale_probe: alle 7 OK (zelf).
+  Let op: Stolen Present/Gently Shaken Gift hebben meerdere items met dezelfde Engelse naam (gekozen 116762/286667).
 
 ## 🎄 18 dec (cloud-chat, Rob uit Londen): Winter Veil-gids GEBOUWD, wacht op Robs test
 Rob rechtstreeks, 18-12: *"Begin maar met maken zover je kan"*. NIEUW: `Modules/ForeverWinterVeil.lua` (alleen Camelot-toc), `/mh winterveil` (VENSTER, Forever-stijl; `why` = diagnose, `go <n>` = pijl), rijen op de startpagina via `ForeverWeek.lua` (`ns.ForeverTodayEvents`, `ns.ForeverWinterVeilRows`), 18 FWV_-teksten in enUS + nlNL. De andere 5 talen vallen terug op Engels (clientnamen niet gemeten). GEMETEN: lint 0 HARD, Lua 5.1-syntax OK op 5 bestanden; Proefrun met nagebootste spel-API: `why`, venster, `go`, rijen draaien zonder fout (echte opmaak ongetest). NIET gedaan: `check_drift` (geen `lua`), in-game test, release/tag, namen per taal meten (wago/wowhead geblokkeerd in de cloud: zie `docs/forever/WINTERVEIL_NAMEN_METEN.md`). MIDNIGHT (retail), 18-12 *"Ja en bouw maar vast iets"*: Codex-kaart `winter_veil_2026` (categorie weekly, alleen 1 dec - 9 jan via nieuw `showWindow`-veld in `MidnightCodexData.lua`), `/mh winterveil` opent op retail het Codex; alleen tekst, GEEN pijl/coördinaten (bronnen spreken elkaar tegen; weggelaten: namen Snowflake-verkopers, level Greench, uur cadeaus). Bronnen: Wowhead-gids (17-12), MMO-Champion, wow.gg, ExpCarry; niets in de client gemeten. GameNews NIET aangepast: `ev_winterveil_26` is een Retail-regel met Retail-tijd en hoort niet in Forever. OPEN voor Rob: uur cadeaus 25-12, quest 99145, Metzen-plek, Khole-cluster, Horde-Operator, titel/eventID van Winter Veil in `/mh week`. Pins met `cand`/`approx` zijn kandidaten of midden van een stuk.

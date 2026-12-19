@@ -54,6 +54,10 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 - Knoplabels:     geen
 - Commando's:     /mh winterveil (op Midnight: opent het Codex; op Forever: het Winter Veil-venster)
 - Spel:           Midnight
+- Bijgewerkt 19 dec 2026: de kaart begint met "What is it." en staat nu in alle 8 talen (de/fr/es/pt/it/ru + esMX,
+                  spelnamen gemeten in de retail-DB2 12.1.7.71586). Nog Engels in elke taal: Holly Twinklebright, Jolli
+                  Maxiboom, Hobbs Copperpinch, Guardian of the Tree, Tree-fense (niet gemeten). Forever-venster: uitleg
+                  bovenaan + beloningen per stap (19 dec). Nog steeds: alleen op main, niet getest.
 
 ## 18 dec 2026 — Forever: Winter Veil-gids met pijl
 - Tag + commit:   geen tag / zie de commit van deze regel
