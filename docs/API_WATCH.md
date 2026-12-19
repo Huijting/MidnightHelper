@@ -16099,3 +16099,177 @@ Elke regel: `- [JJJJ-MM-DD]` + emoji + vette kop, met de code-toetsing erin
     Ravasaur (naar `docs/CONTENT_WATCH.md` / `docs/PTR_12.0.7_DATA.md`), de wapenadvies-regel over Mortal Strike uit
     [2026-12-16] (naar de sparring-chat), de voetangel bij `#914` uit [2026-12-15], en de `#911`-regel uit
     [2026-12-13] — die laatste drie staan alle nog open.
+- [2026-12-19] 🟠 **Twee [MOET GEFIKST], en allebei komen ze uit de Forever-hotfix van 18 december, niet uit een
+  API-wijziging. Op mijn eigen as — Lua-API, secure frames, taint, secret values — is het een NUL-dag met harde
+  bewijslast: twee nieuwe client-builds (retail-live **71586** en 12.2.0-PTR **71569**) en allebei zijn het KALE
+  buildbumps, `version.txt | 2 +-` en verder niets.** Gelezen: de heads van vijf takken van `Gethe/wow-ui-source` plus
+  de volledige diffs van `live` en `ptr2` (eerstehands, `git ls-remote` + `git fetch --depth=4` + `git diff`), de drie
+  API-changes-wikipagina's via de MediaWiki-API, de UI-and-Macro-categorie via `latest.json` plus de twee nieuwe draden
+  `2455704` en `2455470`, de issuelijst van `Stanzilla/WoWUIBugs` (`sort:updated-desc`), de Forever-hotfixdraad
+  `2403040` (sectie 18 december volledig, uit de thread-JSON), de retail-hotfixdraad `2437078`, de buildlijst van
+  `wago.tools` en de tags en heads van `simulationcraft/simc-addon`.
+  📌 Methode, ongewijzigd t.o.v. gisteren: `curl` wordt in deze sessie door de proxy geweigerd (`connect_rejected`,
+  HTTP 403) voor `warcraft.wiki.gg`, `wago.tools` én `us.forums.blizzard.com` — vandaag opnieuw gemeten, alle drie
+  teruggevallen op Exa mét cache-buster `?nocache=20261219`. De git-metingen zijn wél eerstehands.
+  ✅ **Positieve controle tegen een cache-val, in dezelfde haal:** de 18-decembersectie van `t/2403040` is nieuw, en de
+  17-decembersectie eronder bevat woord-voor-woord dezelfde regels die ik gisteren las (Leader of the Pack/Moonkin Aura
+  met de Camp Chair-buff, Arcane Wrath + Eureka!, de Wild King-typo "40% was what was intended"). De nieuwste sectie is
+  dus géén oudere snapshot.
+  - 🧪 **[RAAKT ONS NIET] — beide nieuwe builds zijn nul API-delta, eerstehands gemeten.** `live` ging van `f5e304d2`
+    (71535) naar **`1b7e7107`** = **12.1.7 (71586)**, **18 dec 23:01:28 UTC**; `version.txt` `12.1.7.71535` →
+    `12.1.7.71586`. `ptr2` ging van `f3b5d359` (71543) naar **`c774b447`** = **12.2.0 (71569)**, **18 dec 18:16:31 UTC**;
+    `version.txt` `12.2.0.71543` → `12.2.0.71569`. `git diff` tussen de oude en de nieuwe commit geeft voor ALLEBEI
+    letterlijk `version.txt | 2 +-`, *1 file changed, 1 insertion(+), 1 deletion(-)* — geen enkel Lua-, XML- of
+    TOC-bestand, dus ook geen nieuw deprecatiebestand zoals in 71535. Tweede bron voor de PTR in dezelfde run:
+    `wago.tools/api/builds` geeft voor `wowxptr` **12.2.0.71569**, `created_at` **2026-12-18 18:02:03**. Niets te
+    toetsen. ⚠️ Let op dat dit betekent dat de `BNIsSelf` → `C_BattleNet.IsSelf`-deprecatie van 71535 de enige echte
+    API-wijziging van deze week blijft; hij is op [2026-12-18] al getoetst (**0** treffers, vandaag herhaald).
+  - 📚 **De wiki stond voor de derde dag op rij stil en loopt nu vijf builds achter.** Via
+    `action=query&prop=revisions` byte-voor-byte gelijk aan gisteren én eergisteren: `Patch 12.2.0/API changes` rev
+    **7011122** (**2026-12-16T14:38:06Z**, Ketho, 30728 b), `Patch 12.1.7/API changes` rev **7007685**
+    (**2026-12-14T10:08:23Z**, 61602 b), `Patch 12.1.5/API changes` rev **7003938** (**2026-12-08T22:26:17Z**,
+    17765 b). Voor 71535, 71542, 71543, 71569 en 71586 bestaat Blizzards eigen lijst dus nog steeds niet; alles
+    hierboven komt eerstehands uit de UI-source, niet uit een samenvatting.
+  - 🐞 **`Stanzilla/WoWUIBugs`: tweede dag op rij nul beweging.** `sort:updated-desc` begint onveranderd met `#903`
+    (gesloten **15 dec**) en `#914` (geopend **15 dec**), daaronder `#913` (12 dec), `#912`, `#911`, `#910` (11 dec),
+    `#828`/`#896` (bijgewerkt 10 dec). Op 17 én 18 december is er in de hele repo niets geopend, gesloten of
+    bijgewerkt. Geen nieuw item, dus geen nieuwe toetsing. ⚠️ Via de HTML-issuelijst gelezen, niet via de API
+    (`api.github.com` valt buiten mijn GitHub-scope).
+  - 💬 **[RAAKT ONS NIET] — twee NIEUWE forumdraden, allebei zonder één letter van Blizzard.** (1) `2455470`
+    *"WoW Forever: How do I restore Aggressive and Stay to the controller pet wheel?"* (Siouxii,
+    **18 dec 22:07:50 UTC**, 1 post): beide commando's ontbreken op het pet-wiel van de native controller-UI, ze laten
+    zich niet uit het pet-spellbook slepen, een `/reload` helpt niet, en de vrager wil nadrukkelijk *"a server-side fix,
+    not an addon"* omdat hij via GeForce NOW speelt. Een client-UI-klacht zonder API-feit. GEMETEN dat MH hier niets mee
+    doet: **0** treffers op pet-wiel-API in de addon. (2) `2455704` *"[Addon] [WoW Forever] Herald XP, Sleeping Bag
+    Companion, Portal Cab"* (Ludwigvii, **19 dec 02:29:11 UTC**, 1 post): een aankondiging van drie eigen addons, met
+    onderaan letterlijk *"AI Disclaimer: An AI assistant helped me write this code and this post."* Geen API-inhoud →
+    **[RAAKT ONS NIET]** op mijn as. 📌 Wel het vermelden waard voor Rob, niet als bug maar als landschap: *Herald XP*
+    beschrijft zichzelf als *"A route planner with three styles, a world arrow that works across zones, a one-click
+    target for the monster your quest needs, flight-point alerts"* en *Sleeping Bag Companion* als *"Rested XP for every
+    alt, a sleeping bag buff tracker with a nap reminder, a full Cozy Sleeping Bag quest guide with an arrow, and
+    unspent Legacy point warnings"* — dat is vrijwel één-op-één wat MH's Forever-reisplanner, `ForeverRestXP.lua`,
+    de Cozy-Sleeping-Bag-keten en de Legacy-kaart doen. Dat is een keuze voor de sparring-chat, niet voor mij.
+    GEMETEN dat het geen oude draden zijn: allebei `posts_count` 1 en de poster is de OP; in de `users`-lijst van
+    `latest.json` hebben Siouxii-2608523 (`trust_level` 0) en Ludwigvii-872977 (`trust_level` 1) géén `admin`,
+    `moderator` of `community-manager`-vlag.
+    ⏳ De draad `2436176` (GUID-obfuscatie, NPCtime) kreeg sinds gisteren GEEN nieuwe post — nog steeds post 18 van
+    **18 dec 00:06:13 UTC** — maar wel meer lezers: 489 views en 46 likes (gisteren 472 / 44). Na 18 posts nog altijd
+    geen enkele Blizzard-reactie. Draden `2453498`, `2450714` en `2452516` zijn onveranderd.
+  - 🧰 **SimC-addon: geen nieuwe release sinds `12.1.7-01`.** Eerstehands zonder Exa: `git ls-remote --tags` geeft als
+    hoogste 12.x-tag **`12.1.7-01`** en `git ls-remote --heads` geeft `master` = **`52b37fe`** — exact dezelfde commit
+    als die tag én als gisteren, dus er ligt niets ná de laatste release. Niets te toetsen aan `ItemString` en
+    `ns.BuildSimcProfile` in `Modules/SimcExport.lua` (kopcommentaar: wij volgen `12.1.0-04` plus de race-takken uit
+    `12.1.0-alpha-06`). 📌 Deze bron kan per definitie geen verouderde cache teruggeven.
+  - 🗡️ **Forever: GEEN nieuwe client-build (nog steeds 1.60.1 **71542**), maar wél een hotfixsectie van 18 december —
+    en daar komen mijn twee [MOET GEFIKST] vandaan.**
+    - 🧱 **Geen build, dus geen DB2-vergelijking.** `git ls-remote --heads` geeft voor `forever` onveranderd
+      **`d3c9f5a2`** = **1.60.1 (71542)**, **18 dec 01:01:32 UTC** — identiek aan gisteren. `docs/WATCHER_FOREVER.md`
+      vraagt de DB2-rijen alleen te vergelijken *bij een NIEUWE Forever-build*, dus vandaag is er niets te vergelijken.
+      ⚠️ De vijf tabellen die sinds 71427→71542 open bleven (`SpellLevels`, `SpellEquippedItems`, `ItemDamageOneHand`,
+      `ItemDamageTwoHand`, talentbomen 1112/1114/1116) staan daarmee ONGEWIJZIGD open; ze worden hierdoor niet dichter.
+    - 🔴 **[MOET GEFIKST] #1 — de hotfix maakt MH's Camping-uitleg letterlijk onwaar, in één zin én in tien regels
+      eronder.** De 18-decembersectie zegt woordelijk: *"Camping buffs are no longer lost when a player receives a
+      similar buff."* met als Developers' note: *"Now, the Camping buff shifts to provide 0 value while the non-Camping
+      buff is active, but the Camping buff remains in place and resumes its effect once the non-Camping buff expires or
+      is cancelled. For example, if a Paladin buffs a player with Blessing of Wisdom and the player has an active Mana
+      Well buff, the Mana Well buff will be set to 0mp5 until the Blessing of Wisdom is removed. This applies to any
+      rank of Blessing of Wisdom even if it is weaker than the currently active Mana Well buff."*
+      MH zegt in `Modules/ForeverHowToPlay.lua:42` het tegenovergestelde: *"**Clashes:** you cannot have a camp buff and
+      the class buff named below at the same time."* Dat kan nu wél: je hebt ze allebei, de kampbuff staat alleen op 0
+      en komt terug. Daaronder staan tien regels `Modules/ForeverHowToPlay.lua:43-51` in de vorm *"Clashes with
+      Moonkin Aura"*, *"Clashes with Blessing of Wisdom"*, enzovoort; die kloppen nog qua paar (welke classbuff welke
+      kampbuff overstemt), maar het wóórd "clashes" betekent nu "zet op 0", niet "ben je kwijt". Dat verschil is voor
+      een speler groot: de kampbuff duurt een uur en de kamponderdelen delen een cooldown van een uur, dus "kwijt"
+      betekende opnieuw kamperen en "op 0" niet. Zelfde tekst in het Nederlands:
+      `Locales/ForeverHowToPlay_nlNL.lua:27` e.v. (*"Botst met Moonkin Aura"*). GEMETEN reikwijdte van de herschrijving:
+      `grep -rIn "Clashes\|clashes\|at the same time"` over de addon geeft deze elf regels in `ForeverHowToPlay.lua`
+      plus één Nederlandse kopie-blok; de overige treffers (`ForeverMacros.lua` `MacroClashes`, `NewChoices.lua:1124`,
+      `DungeonGuide.lua:561`) gaan over iets anders.
+      ⚠️ **Wat ik NIET weet en dus niet invul:** of het wóórd dat de client zelf gebruikt verandert, en of de kampbuff
+      op 0 nog een eigen regel in de Camp Benefits-tooltip houdt. Ik verzin geen vervangende zin — dit is tekstwerk en
+      het hoort langs de sparring-chat, niet langs mij.
+      ✅ **De CODE eronder is wél in orde — [AL AFGEDEKT].** `Modules/ForeverCamp.lua` leest uitsluitend AANWEZIGHEID van
+      de paraplu-aura's, niet de waarde per kamponderdeel: `ForeverCamp.lua:52-62` (`Read(id)` → `ns.Aura.HasPlayerAura`
+      in een `pcall`, driewaardig true/false/**nil** waarbij nil = onleesbaar) en `ForeverCamp.lua:135-153`, waar de
+      "Do this now"-beslissing hangt aan Camp Benefits **1229741** en Welcoming Campfire **1229739/1289723**. Die aura's
+      verschijnen en verdwijnen door de hotfix niet anders, dus `/mh camp` en de Camping-kaart
+      (`Modules/ForeverOverview.lua:3596-3612`) blijven kloppen. 📌 En de guard staat er al goed in: alles wat
+      onleesbaar is, is stil (`ForeverCamp.lua:18-19`, letterlijk *"Anything unreadable = silent (the ns.Aura rule)"*),
+      plus een `issecretvalue`-controle op de spelnaam (`ForeverCamp.lua:66-68`) en op de stacks
+      (`ForeverCamp.lua:93-96`). Dit is dus precies het soort wijziging waar MH's eigen leesregel tegen bestand is.
+    - 🔴 **[MOET GEFIKST] #2 — dezelfde hotfix geeft een GRATIS oplossing voor iets waar MH nu "ongeveer 100 goud" voor
+      vraagt, en de twee NPC's staan al in de addon.** De sectie Mounts zegt: *"Added an option to various NPCs to allow
+      paladins and warlocks who are missing their apprentice riding skill after completing their level 40 class quest to
+      be given the training for free."* met vier namen: **Danitha Morr** in Bandarion Keep (Forsaken Paladins),
+      **Lord Grayson Shadowbreaker** in de Stormwind Cathedral (Alliance Paladins), **Zevrost** aan de Cleft of Shadow
+      in Orgrimmar (Horde Warlocks) en **Ursula Deline** bij de Slaughtered Lamb in Stormwind (Alliance Warlocks).
+      Toetsing, GEMETEN per plek:
+      (a) `Locales/enUS.lua:6643` `FDONOW_RIDE_PALADIN_FMT` — de regel die vuurt voor exact het gehotfixte geval (een
+      paladin mét Warhorse en zonder riding, `Modules/ForeverDoNow.lua:758-761`) — zegt nu: *"Not there? Your race's
+      riding trainer teaches it (about 100 gold, 90 at Honored)."* Dat is sinds gisteren onnodig duur advies.
+      (b) `Locales/enUS.lua:6644` `FDONOW_RIDE_SAVE_PALADIN_FMT` zegt *"whether the class quest teaches that too is not
+      certain (players report both)"*; dat Blizzard nu een gratis inhaalroute bouwt voor wie het mist, maakt die
+      onzekerheid kleiner, al is het **AFGELEID** en geen harde uitspraak over de quest zelf.
+      (c) `Modules/ForeverHowToPlay.lua:464` en `Locales/ForeverHowToPlay_nlNL.lua:449` geven de warlock alleen
+      Blizzards oude route van 9 november: *"Did it before that? Summon the Felsteed once."* / *"Roep de Felsteed één
+      keer op."* Dat blijft waar, maar er is nu een tweede weg (Zevrost / Ursula Deline). Zelfde voor
+      `Locales/enUS.lua:6646` `FDONOW_RIDE_FELSTEED_FMT`.
+      (d) `Locales/enUS.lua:6793` `FWIW_RIDING_B` en `Locales/nlNL.lua:5650` noemen Grayson en Danitha al, maar
+      uitdrukkelijk alléén voor **Journeyman** Riding na de Charger-quest op 60 — net als
+      `FDONOW_RIDE_PALADIN_CHARGER_FMT` (`enUS.lua:6645`). Dat ze nu óók **Apprentice** Riding gratis geven, staat
+      nergens.
+      📌 De vier NPC's zijn MH al bekend en hoeven niet opgezocht te worden: `Modules/ForeverTrainerSpots.lua:119`
+      (Grayson, npc 928), `:219` (Ursula Deline, npc 5495), `:223` (Zevrost, npc 3326) en
+      `Modules/ForeverClassQuests.lua:1284` (Danitha Morr, npc 246378) / `:1269` / `:297`.
+      ⚠️ **Wat ik NIET gemeten heb:** of de optie bij die NPC's een gesprekskeuze is of een quest, en of de client er
+      een eigen tekst voor heeft. Blizzard zegt alleen *"an option"*. Niet invullen.
+    - 📰 **De rest van de 18-decembersectie: [RAAKT ONS NIET] op mijn as, en het hoort bij de contentwachter.**
+      **Classes** (Warrior: *"Fixed a bug where Iron Will was failing to grant reduction to fears and stuns"* — GEMETEN
+      **0** treffers op `Iron Will` in de hele addon), **Dungeons and Raids** (Blackmaw Hold: het quest-item voor *"The
+      Reliquary of Tyr"* is nu door meerdere spelers in één party te looten; Gadgetzan: *"Player spells should no longer
+      behave erratically"*; Mauraudon: Shadowshard Fragments droppen voor de hele groep; The Barrow Deeps / Sonya
+      Darkhallow: niet meer vast in combat in de Seat of the Raven, en Cache of the Wardens niet meer op slot),
+      **Holidays** (de goblins van Powderfuse Port hebben hun Winter Wonderform gerepareerd) en **Items** (*"Fixed a bug
+      preventing some creature-specific Attack Power set bonuses from correctly affecting Ranged Attack Power"*). Geen
+      enkele regel over de UI, de API, macro's, secure frames of taint.
+    - ⚔️ **Wapenadvies: niets dat het register raakt** (gelezen: de volledige 18-decembersectie van `t/2403040`, tegen
+      de 53 trefwoorden onderaan `docs/forever/WAPENADVIES_FEITEN.md`). Twee bijna-treffers, allebei GELEZEN in plaats
+      van geteld. (1) *"creature-specific Attack Power set bonuses … Ranged Attack Power"* raakt trefwoord **attack
+      power**, maar het gaat om een setbonus op items ("tegen soort X"), niet om wapenkeuze of statweging; `grep -i
+      "attack power"` op het register geeft **1** regel en dat is de trefwoordenlijst zelf (regel 120), **0**
+      beweringsrijen, en `grep -i "set bonus\|setbonus"` geeft **0**. De twee rijen die wél over ranged gaan
+      (`FWADV_PAL_5`, `FWADV_HUN_8`) zeggen niets over setbonussen. (2) *"Winter Wonderform"* bevat trefwoord **form**,
+      maar dat is een feestdagen-transformatie, geen druïde-shapeshift. Verder geen treffer: geen weapon, wand, staff,
+      dagger, shield, off-hand, two-hand, dual wield, polearm, ammo, quiver, poison, imbue, Rockbiter, Flametongue,
+      Frostbrand, Windfury, Seal, Judgement, Hack and Slash, Stormstrike, Shank, Mutilate, Backstab, Ambush, Strider
+      Kick, Careful Aim, Life Tap, Firestone, Spellstone, spell power, spell damage, weapon skill of weapon master in de
+      hele sectie. Positieve controle op het register in dezelfde run, zodat die nullen iets betekenen: `Stormstrike`
+      **1**, `Agility` **4**, `Seal` **3**, `Cat Form` **4**, `wand` **7** regels.
+  - 🔢 **Nulbeweringen van vandaag, met positieve controle in dezelfde run en op dezelfde reikwijdte**
+    (`grep -rIn --include='*.lua' --include='*.toc' --include='*.xml'`, zonder `.git`, `docs`, `tools`, `dist`; ik tel
+    REGELS en zeg dat erbij, zoals afgesproken op [2026-12-18]). Nul: `BNIsSelf` **0**, `C_BattleNet.IsSelf` **0**,
+    `C_NameUtil` **0**, `NameMaskingUtil` **0**, `EquipmentFlyout` **0**, `C_CatalogShop` **0**,
+    `InterfaceUtilOverrides` **0**, `Iron Will` **0**. Positief, zelfde run: `C_Timer` **675**, `issecretvalue`
+    **331**, `C_Secrets` **18**, `C_UnitAuras` **83**, `InCombatLockdown` **318**, `ns.Aura` **88**.
+    📌 `issecretvalue` was gisteren **330** regels en is nu **331**: de repo is sindsdien zelf verder gegaan (HEAD staat
+    op `8d74f86`, de nachtcontrole van vannacht, met de Winter Veil-commits ervoor). Dat is een wijziging van ONS, geen
+    wijziging van Blizzard; ik noteer het alleen zodat een volgende run niet over dat ene verschil valt.
+  - ⏳ **Nog open uit eerdere runs.** **Vandaag NIET versmald** (er was geen nieuwe Forever-build en de wiki stond stil).
+    Ongewijzigd open, en vandaag niet opnieuw gemeten — ze staan onveranderd in mijn regels van [2026-12-04] t/m
+    [2026-12-18]: of de naam-maskering van 12.2.0 iets doet met `UnitFullName("player")` op de vier `CharKey`-plekken
+    (71569 verandert daar niets aan, **0** treffers op `C_NameUtil` en `NameMaskingUtil`, vandaag gemeten); (a) de
+    in-game-test of balk 2+ van `/mh macros keys` vuurt; (b) de 39 verouderde `dur`-waarden in
+    `Modules/ForeverReadyBoardData.lua`; (c) het "extended" (authenticator-)bagslot uit `WoWUIBugs#910`; `SpellLevels`,
+    `SpellEquippedItems`, `ItemDamageOneHand`, `ItemDamageTwoHand` en de talentbomen 1112/1114/1116 voor Forever; de
+    schermvullende `DragUnderlay` van `Blizzard_MultiSelect`; het `ConvertValue`-mechanisme in Edit Mode tegenover MH's
+    layout-snapshots; de reikwijdte van "TOC metadata capped at 16 KiB" en de 300-addon-grens; de
+    `issecretvalue`-guard op de vier `CharKey`-plekken; de `:SetTexCoord(`/`:SetRotation(`-tellingen; en de
+    in-game-test van `/mh block check`.
+  - 🔧 **Repo-staat: alleen `docs/API_WATCH.md` aangeraakt.** `docs/NEXT_SESSION.md` heb ik bewust **niet** bijgewerkt:
+    mijn opdracht verbiedt elk ander bestand dan dit, en de twee [MOET GEFIKST] van vandaag zijn tekstwerk waar een mens
+    over gaat. ⚠️ Wat elders hoort en door een mens moet: de twee [MOET GEFIKST] hierboven (de Camping-"Clashes"-tekst
+    en de gratis Apprentice Riding bij vier NPC's) naar de sparring-chat en `docs/CONTENT_WATCH.md`; de drie
+    addon-overlappen uit draad `2455704` naar de sparring-chat; de Forever-hotfixregels van 18 december over Iron Will,
+    Reliquary of Tyr, Shadowshard Fragments, Gadgetzan en de Attack-Power-setbonussen naar `docs/CONTENT_WATCH.md` /
+    `docs/PTR_12.0.7_DATA.md`; en nog steeds open uit eerdere runs: de wapenadvies-regel over Mortal Strike uit
+    [2026-12-16], de voetangel bij `#914` uit [2026-12-15] en de `#911`-regel uit [2026-12-13].
