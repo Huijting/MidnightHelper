@@ -66,7 +66,7 @@ Bazengids (`/mh bosses`, of target een baas in de dungeon).
 - [ ] `/mh winterveil`: het VENSTER opent met de 8 stappen en per stap een knop Pijl; grijs = later; sleep, sluit met Esc, Shift+scroll maakt het groter/kleiner. Ziet het er normaal uit (Forever-stijl, tekst past, geen overlap)?
 - [ ] Knop Pijl bij stap 2 (of `/mh winterveil go 2`): pijl wijst naar Wulmort (Alliance) of Kaymard (Horde); in de hoofdstad zelf kiest hij de pin op je eigen kaart. Staat de NPC er echt? Meld afwijkingen groter dan een paar stappen.
 - [ ] `/mh winterveil go 5`: Strange Snowman in Alterac Mountains (35.4, 72.5).
-- [ ] `/mh winterveil go 6`: Metzen. Waar staat hij echt (Searing Gorge, Tanaris of allebei)?
+- [ ] `/mh winterveil go 6`: Metzen. Waar staat hij echt (Searing Gorge, Tanaris of allebei)? (19 dec: stap 6 zegt nu "He is listed in Searing Gorge and in Tanaris: go to the nearest one first." Let op: de pijl kiest Searing Gorge, behalve als je al in Tanaris bent.)
 - [ ] Startpagina (Home): banner "Feast of Winter Veil is on" + max. 3 stappen onder "This week".
 - [ ] Meten: uur cadeaus op 25-12 (kijk rond 00:00 en 06:00), wie quest 99145 geeft + inhoud item 286210, Khole-plek in Stormwind, Wonderform Operator voor Horde.
 - [ ] (19 dec, nieuw) Op een Duitse, Franse, Spaanse, Portugese of Russische client: `/mh winterveil` toont de stappen in die taal, met de namen zoals jouw spel ze toont (bv. Duits "Altvater Winter", "Winterhauchfest"). Past de tekst in het venster? Een Italiaanse client ziet Engels (Forever heeft geen Italiaans).

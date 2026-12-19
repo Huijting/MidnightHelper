@@ -13,7 +13,8 @@ local _, ns = ...
 	OPEN, not measured (Rob measures in game, see the report, "Wat Rob in het spel moet meten"):
 	  - the hour the presents appear on 25 Dec (not in the client: Holidays 141 has one phase only);
 	  - who gives quest 99145 "A Winter Veil Gift" and what item 286210 holds; the id of "Carefully Wrapped Present";
-	  - which Stormwind cluster is right for Khole (55,59.6 or 62.2,70.4); where Metzen stands (SG, Tanaris or both);
+	  - which Stormwind cluster is right for Khole (55,59.6 or 62.2,70.4); Metzen: Wowhead Forever NPC page + 6 sources
+	    list both SG and Tanaris (19 Dec 2026); whether both spawns are active at the same time is OPEN;
 	  - where the Wonderform Operator stands outside Stormwind (so the Horde has no pin for step 1);
 	  - the game names in de/fr/es/pt/it/ru: NOT measured per client yet, so those packs fall back to English (ns:L).
 
