@@ -307,7 +307,8 @@ local function BuildLayout()
 				addFull(function(rows)
 					header(rows, ns:L("FWEEK_HEADER"), "fweek")
 					for _, r in ipairs(wRows) do
-						line(rows, r.text, tone[r.tone] or COLOR_SOFT)
+						-- 19 Dec 2026: a row with onClick (Winter Veil) is a link here, like navLine.
+						line(rows, r.text, r.onClick and COLOR_LINK or (tone[r.tone] or COLOR_SOFT), r.onClick)
 					end
 				end)
 			end

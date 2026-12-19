@@ -9608,6 +9608,8 @@ ns._mhLocales.enUS = {
 	FWV_GIFTS = "From December 25: open your presents under the tree in Ironforge or Orgrimmar. Some need level 10, 20 or 40. The hour they appear is not known yet. New in Forever: A Winter Veil Gift; what is in it is not known yet.",
 	-- 19 Dec 2026 (Rob via Sparring 19-12: "Allebei, ja."): what the feast is, on top of the window. Period: DB2 Holidays
 	-- 141 + Blizzard News 15 Dec 2026; where and the presents: Blizzard News 15 Dec 2026 (two research rounds agreed).
+	FWV_OPEN_BTN = "Open the Winter Veil guide",
+	FWV_SEARCH_OFF = "Not on right now (15 December - 2 January)",
 	FWV_WIN_INTRO = "The Feast of Winter Veil runs from 15 December to 2 January. Greatfather Winter stands in Ironforge and Orgrimmar, thanks to Smokywood Pastures: he and the vendors next to him give the holiday quests. On 25 December he leaves presents under the tree there.",
 	FWV_NO_WAYPOINT = "Could not set the waypoint.",
 	FWV_ARROW_FMT = "Arrow set to %s (%s).",

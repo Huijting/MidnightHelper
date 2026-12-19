@@ -35,6 +35,12 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 19 dec (Winter Veil vindbaar: klik en zoekbalk) — FOREVER + MIDNIGHT (`/reload` is genoeg)
+- [ ] Forever, startpagina (Home) onder "This week in Forever": de Winter Veil-regels staan in linkkleur. Klik erop: het Winter Veil-venster opent.
+- [ ] Forever-overzicht, kaart "This week" (op Now en op de week-pagina): onder de tekst een knop **Open the Winter Veil guide**. Klik: het venster opent.
+- [ ] Forever-zoekbalk: typ `winter veil`, `winterveil`, `greatfather`, `smokywood` of `greench`. Bovenaan staat "Feast of Winter Veil"; klik: het venster opent. Op een Duitse/Franse/… client werkt ook het woord uit jouw spel (bv. `altvater`, `kokelwälder`).
+- [ ] Midnight-zoekbalk: typ `winter veil` of `winterveil`. De Codex-kaart "Feast of Winter Veil 2026" komt; klik: het Codex opent op die kaart.
+
 ## 19 dec (rare-venster: Target-knop zonder fout) — FOREVER (`/reload` is genoeg)
 - [ ] Bij de volgende rare: klik in het rare-venster op **Target** (rode knop links onder). Je target de rare, en er komt GEEN BugSack-fout "tried to call the protected function TargetUnit()". De knop ziet er nu anders uit: rood vlak met witte rand, zonder de gewone Blizzard-knoprand.
 - [ ] Werkt het niet: typ `/mh rares why` en stuur de regels "Target button" en "Target button holds: type=… unit=…" mee.

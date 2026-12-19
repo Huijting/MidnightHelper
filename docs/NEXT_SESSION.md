@@ -57,6 +57,13 @@ Rob reist terug uit Londen; vragen via Sparring 19-12. Ochtend: pull 6336d89 →
   Gebruikt in NativeArrow.lua (t.name vooraan de pijlregel) en ForeverTravel.lua r.1917 (routevenster). Teksten zelf
   ongewijzigd: in zinnen (FTRAVEL_CHAT_FIRST_FMT, FTRAVEL_THEN, ForeverTravelSentence) blijft het klein. Test
   (scratch capfirst_test.lua, leest Core.lua zelf): 13/13 OK. Wacht op Robs test.
+- ✅ Winter Veil vindbaar (Rob via Sparring 19-12, letterlijk *"Ja, en we moeten het kunnen vinden, natuurlijk, als ik
+  het in de zoekbalk zet en zoek op winter veil"*): ForeverWinterVeilRows geeft onClick (ns.ForeverWinterVeilOpen, nieuw,
+  opent ook buiten het feest; het venster zegt dan "not on"). HomeDashboard tekent zo'n regel als link; ForeverOverview
+  "This week"-kaarten (Now + week-pagina) krijgen een knop FWV_OPEN_BTN onder de tekst. Forever-zoekbalk: eigen rij
+  (Engelse woorden + FWV_WIN_TITLE/INTRO/GREENCH = clientnamen per taal); context FWV_OPEN_BTN of FWV_SEARCH_OFF.
+  Midnight Codex searchKeys + "winterveil" + Greatfather per taal. Rob: rare-knop gaf geen fout meer ("ik kreeg dit keer
+  geen foutmelding"); of hij ook target, vraagt Sparring na.
 - 🐞 Rare-venster Target-knop (Rob 19 dec ~19:12, BugGrabber Forever: ADDON_ACTION_FORBIDDEN TargetUnit, self =
   MidnightHelperForeverRareTarget, unit nameplate7, geen MH-regel in de stack). GEMETEN: de enige MH-secure-knop met een
   tweede template (UIPanelButtonTemplate); ForeverPartyPanel targett met een kale SecureActionButtonTemplate en werkt.

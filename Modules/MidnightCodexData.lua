@@ -122,7 +122,9 @@ ns.CODEX_ARTICLES = {
 		bodyKey = "CODEX_WINTERVEIL_BODY",
 		sort = 20,
 		showWindow = { 12, 1, 1, 9 },
-		searchKeys = "winter veil feast of winter veil christmas kerst kerstmis december holiday feest greatfather winter greench mount winterrrgl throw bow present gift snowflakes decor housing wreath sweatsuit petite snow buddy tree-fense metzen smokywood",
+		-- 19 Dec 2026: + "winterveil" as one word, and Greatfather Winter's name per client (retail tooltip 13444, measured
+		-- by mh-writer 19 Dec for the translation; the feast's own name per language is already in the translated title).
+		searchKeys = "winterveil altvater grandpère gran padre invierno papai inverno дедушка зима winter veil feast of winter veil christmas kerst kerstmis december holiday feest greatfather winter greench mount winterrrgl throw bow present gift snowflakes decor housing wreath sweatsuit petite snow buddy tree-fense metzen smokywood",
 	},
 	-- Omnium Folio: live since 12.0.7, still active in 12.1 (checked 3 Oct 2026).
 	{

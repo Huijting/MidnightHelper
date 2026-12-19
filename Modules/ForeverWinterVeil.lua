@@ -187,7 +187,11 @@ function ns.ForeverWinterVeilRows()
 	if not active then
 		return rows
 	end
-	rows[#rows + 1] = { text = ns:L("FWV_BANNER"), tone = "good" }
+	-- 19 Dec 2026 (Rob via Sparring 19-12, letterlijk: "Ja, en we moeten het kunnen vinden, natuurlijk, als ik het in de
+	-- zoekbalk zet en zoek op winter veil"): every row opens the window (onClick; the start page draws it as a link, the
+	-- overview card adds a button under its text).
+	local open = ns.ForeverWinterVeilOpen
+	rows[#rows + 1] = { text = ns:L("FWV_BANNER"), tone = "good", onClick = open }
 	local side = Side()
 	local lvl = UnitLevel and UnitLevel("player") or 1
 	local t = RealmNow()
@@ -204,7 +208,7 @@ function ns.ForeverWinterVeilRows()
 	for _, s in ipairs(order) do
 		local open = lvl >= s.lvl and (not s.from or GiftsOpen(t))
 		if open and shown < 3 then
-			rows[#rows + 1] = { text = "   " .. StepText(s, side), tone = "soft" }
+			rows[#rows + 1] = { text = "   " .. StepText(s, side), tone = "soft", onClick = open }
 			shown = shown + 1
 		end
 	end
@@ -400,6 +404,27 @@ local function ToggleWindow()
 		f:Show()
 	end
 	return true
+end
+
+--- 19 Dec 2026: open (never toggle shut) the window from a click or a search hit. Also outside the feast: the window
+--- itself then says it is not on (FWV_WIN_SUB_OFF), so a search hit still explains instead of doing nothing.
+function ns.ForeverWinterVeilOpen()
+	local ok, f = pcall(Build)
+	if not ok or not f then
+		print(PREFIX .. ns:L("FWV_WIN_FAILED"))
+		ns.ForeverWinterVeilSlash("why")
+		return
+	end
+	if f:IsShown() then
+		Fill()
+	else
+		f:Show()
+	end
+end
+
+--- For the search index and the overview card: is the feast on now (and why).
+function ns.ForeverWinterVeilActive()
+	return IsActive()
 end
 
 --------------------------------------------------------------------------------

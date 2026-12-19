@@ -3409,6 +3409,41 @@ end
 
 --- "This week" card: the rows ForeverWeek.lua gives the start page (resets, events, raids), coloured by tone.
 local WEEK_TONE = { soft = "ffe6dcc8", dim = "ffa89a85", warn = "ffeeb055", good = "ff8fd47a" }
+
+--- 19 Dec 2026 (Rob via Sparring 19-12: "Ja, en we moeten het kunnen vinden …"): a week row can carry onClick (Winter
+--- Veil). The card is one text, so such a row gets a button right under the text. Returns the extra height (0 = none).
+local function WeekOpenButton(card, rows)
+	local click
+	for _, r in ipairs(rows) do
+		if r.onClick then
+			click = r.onClick
+			break
+		end
+	end
+	if not click then
+		if card.openBtn then
+			card.openBtn:Hide()
+		end
+		return 0
+	end
+	if not card.openBtn then
+		card.openBtn = CreateFrame("Button", nil, card.child, "UIPanelButtonTemplate")
+		card.openBtn:SetHeight(22)
+		card.openBtn:SetText(ns:L("FWV_OPEN_BTN"))
+		-- As wide as its text in every language (esES is the longest), plus room for the button's edges.
+		local fs = card.openBtn:GetFontString()
+		card.openBtn:SetWidth(math.max(160, ((fs and fs:GetStringWidth()) or 180) + 28))
+	end
+	local b = card.openBtn
+	b:ClearAllPoints()
+	b:SetPoint("TOPLEFT", card.text, "BOTTOMLEFT", 0, -6)
+	b:SetScript("OnClick", function()
+		click()
+	end)
+	b:Show()
+	return 32
+end
+
 local function FillWeek(f)
 	local rows = {}
 	if ns.ForeverWeekRows then
@@ -3420,7 +3455,8 @@ local function FillWeek(f)
 		lines[#lines + 1] = "|c" .. (WEEK_TONE[r.tone] or WEEK_TONE.soft) .. tostring(r.text or "") .. "|r"
 	end
 	f.week.text:SetText(table.concat(lines, "\n"))
-	f.week.child:SetHeight(math.max(10, (f.week.text:GetStringHeight() or 0) + 8))
+	local extra = WeekOpenButton(f.week, rows)
+	f.week.child:SetHeight(math.max(10, (f.week.text:GetStringHeight() or 0) + 8 + extra))
 	f.week.sf.UpdateThumb()
 end
 
@@ -5051,7 +5087,8 @@ local function FillWeekPage(f, refresh)
 		lines[#lines + 1] = "|c" .. (WEEK_TONE[r.tone] or WEEK_TONE.soft) .. tostring(r.text or "") .. "|r"
 	end
 	card.text:SetText(#lines > 0 and table.concat(lines, "\n") or ns:L("FOV_ST_UNREADABLE"))
-	card.child:SetHeight(math.max(10, (card.text:GetStringHeight() or 0) + 12))
+	local extra = WeekOpenButton(card, rows)
+	card.child:SetHeight(math.max(10, (card.text:GetStringHeight() or 0) + 12 + extra))
 	if refresh then
 		card.sf.UpdateThumb()
 	else
@@ -5868,6 +5905,18 @@ local function SearchRows()
 					FocusQuietRow(i)
 				end, "nav", ns:L("FOV_SUB_QUIET"), "setting")
 		end
+	end
+
+	-- Winter Veil (19 Dec 2026, Rob via Sparring 19-12, letterlijk: "Ja, en we moeten het kunnen vinden, natuurlijk, als
+	-- ik het in de zoekbalk zet en zoek op winter veil"): the window, all year. Outside the feast the hit says so and the
+	-- window itself explains (FWV_WIN_SUB_OFF). Search words: English + the client's own names in the player's language,
+	-- taken from our own measured texts (title = the holiday name, intro = Greatfather Winter + Smokywood Pastures, the
+	-- Greench step), so no separate word list has to be kept per language.
+	if ns.ForeverWinterVeilOpen then
+		local okA, on = pcall(ns.ForeverWinterVeilActive or function() return false end)
+		row(ns:L("FWV_WIN_TITLE"), "holiday event feast winter veil winterveil christmas xmas greatfather smokywood greench "
+			.. "metzen presents gifts tree " .. ns:L("FWV_WIN_TITLE") .. " " .. ns:L("FWV_WIN_INTRO") .. " " .. ns:L("FWV_GREENCH"),
+			ns.ForeverWinterVeilOpen, "nav", ns:L((okA and on) and "FWV_OPEN_BTN" or "FWV_SEARCH_OFF"), "tool")
 	end
 
 	-- Tools (the gear → Tools): the same list as that page.
