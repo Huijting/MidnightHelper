@@ -6641,11 +6641,11 @@ ns._mhLocales.enUS = {
 	-- 1 Dec 2026 (controleronde Paladin A F1/T1 + B F2/T1-T3): the Paladin's own riding lines. Horse at 40 free, no riding
 	-- skill needed (DB2 MountCapability 555); whether the quest teaches riding: not certain. Charger: Blizzard 25 Nov.
 	-- PALADIN_FMT: %s = Summon Warhorse, %s = Apprentice Riding (client names; shown once you have the horse).
-	FDONOW_RIDE_PALADIN_FMT = "You have %s. For other mounts you need %s: after your class quest, look in your spellbook. Not there? Your race's riding trainer teaches it (about 100 gold, 90 at Honored).",
-	FDONOW_RIDE_SAVE_PALADIN_FMT = "At level 40 a class quest gives you %s, your own horse, for free. It starts at a paladin trainer in a capital city. For other mounts you need %s from the riding trainer (about 100 gold); whether the class quest teaches that too is not certain (players report both).",
+	FDONOW_RIDE_PALADIN_FMT = "You have %s. For other mounts you need %s: after your class quest, look in your spellbook. Not there? Lord Grayson Shadowbreaker in Stormwind or Danitha Morr in Bandarion Keep gives it to you for free (Blizzard, 18 Dec).",
+	FDONOW_RIDE_SAVE_PALADIN_FMT = "At level 40 a class quest gives you %s, your own horse, for free. It starts at a paladin trainer in a capital city. For other mounts you need %s; whether the class quest teaches that too is not certain (players report both). If it does not, Lord Grayson Shadowbreaker in Stormwind or Danitha Morr in Bandarion Keep gives it to you for free (Blizzard, 18 Dec).",
 	FDONOW_RIDE_PALADIN_ONLY_FMT = "Learn to ride: do your class quest for %s first. It is free and starts at a paladin trainer in a capital city.",
 	FDONOW_RIDE_PALADIN_CHARGER_FMT = "You have %s, but no riding skill yet. Since 25 Nov the Charger quest teaches Journeyman Riding (Blizzard). Did it before that? Lord Grayson Shadowbreaker in Stormwind or Danitha Morr in Bandarion Keep teaches it for free.",
-	FDONOW_RIDE_FELSTEED_FMT = "Use %s once: since Blizzard's fix of 9 Nov that also teaches you %s, so you do not pay the trainer.",
+	FDONOW_RIDE_FELSTEED_FMT = "Use %s once: since Blizzard's fix of 9 Nov that also teaches you %s, so you do not pay the trainer. Still missing? Zevrost in Orgrimmar or Ursula Deline in Stormwind gives it to you for free (Blizzard, 18 Dec).",
 	FCITY_SUB_CRATES = "Sealed crates and shipping labels go to the trade representative of your side.",
 	FCRATE_SW = "Help with Waylaid Crates",
 	-- 28 Nov 2026: Craftsman's Writs (ForeverWrits.lua). The reward numbers come from Wowhead (Rob: "Ja, op A en B.").

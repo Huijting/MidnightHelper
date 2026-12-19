@@ -39,8 +39,8 @@ local COMMON = {
 - **2. A feature.** Make it with your profession. You need skill 20 to place it. Place it near the fire. The item is used up.
 - **3. Sit down** near the fire. You get **Welcoming Campfire** for 60 seconds. You may craft, but do not walk. Then you get **Camp Benefits** for 1 hour, with one line per feature.
 - **Rules:** all features share a cooldown of 1 hour. Each kind of feature only once per camp.
-- **Clashes:** you cannot have a camp buff and the class buff named below at the same time. Most camp buffs grow with your level.
-- Skinning: **Camp Chair** = critical strike chance. Clashes with Moonkin Aura.
+- **Clashes:** while you have the class buff named below, that camp buff gives nothing. It stays on you and works again when the class buff ends. Most camp buffs grow with your level.
+- Skinning: **Camp Chair** = critical strike chance. Clashes with Moonkin Aura and Leader of the Pack.
 - Blacksmithing: **Sharpening Wheel** = Strength. Clashes with Strength of Earth Totem.
 - Herbalism: **Incense Candle** = Intellect. Clashes with Arcane Intellect.
 - Alchemy: **Mana Well** = mana every 5 seconds. Clashes with Blessing of Wisdom.
@@ -461,7 +461,7 @@ Demon out (block D; all but the Imp need a Soul Shard), then send it in (Ctrl-1)
 - 20: Ritual of Summoning brings a group member to you: you and 2 helpers click the portal, out of a fight, and it costs 1 Soul Shard. In Forever the meeting stones summon nobody, so in a group you will often be asked for it. Curse of Tongues (from 26) is rarely used. Neither is on the block: put them on your own bar.
 - 20: Rain of Fire on Shift-1 (hits several enemies), Demon Armor on Shift-Z, Curse of the Elements on Shift-V.
 - 28: Banish on Shift-Q. 30: Hellfire on Shift-2, and Subjugate Demon (not on the block): an enemy demon fights for you for up to 5 minutes; costs a Soul Shard. 32: Shadow Ward on Z (soaks up shadow damage; cooldown 30 seconds).
-- 40: Summon Felsteed (class quest): your own horse. Since 9 Nov that quest also teaches you Apprentice Riding (Blizzard). Did it before that? Summon the Felsteed once.
+- 40: Summon Felsteed (class quest): your own horse. Since 9 Nov that quest also teaches you Apprentice Riding (Blizzard). Did it before that? Summon the Felsteed once. Still no riding? Zevrost in Orgrimmar or Ursula Deline in Stormwind gives you Apprentice Riding for free (Blizzard, 18 Dec).
 - 40: Howl of Terror on Shift-F (fears several enemies). 42: Death Coil on X (a horror, like fear, and a heal; cooldown 2 minutes).
 - 48: Soul Fire on Q (your biggest hit; costs a Soul Shard; 6-second cast; cooldown 1 minute). 50: Inferno on F3. 60: Bane of Doom on F1. 60: the Dreadsteed quest ("Dreadsteed of Xoroth"): a faster horse, and since 25 Nov it also teaches Journeyman Riding (Blizzard). Did it before that? Your warlock trainer in Orgrimmar or Stormwind teaches it for free.
 - Not on the block, put them on your own bar yourself: 22: Eye of Kilrogg: after a 5-second cast you see through a fast but fragile eye for 45 seconds, to look ahead. 24: Sense Demons shows the demons near you on your minimap until you turn it off; only one kind of tracking works at a time. 26: Detect Invisibility lets a friend see invisible enemies for 10 minutes (rank 1 only the weakest kind, better ranks at 38 and 50); you will rarely need it. 28: Create Firestone and 36: Create Spellstone each cost a Soul Shard and make a stone that you use on your weapon: the Firestone gives more Fire damage and spell crit, the Spellstone more Shadow damage and faster spells; you can carry one of each, and it is gone if you are logged out for more than 15 minutes. 60: Ritual of Doom (class quest from Daio in the Tainted Scar, Blasted Lands): you and 4 group members click the portal, one of you is sacrificed at random, and a Doomguard appears that you must take over at once with Subjugate Demon or it attacks you; it costs a Demonic Figurine and has a 1-hour cooldown.

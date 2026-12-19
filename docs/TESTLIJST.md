@@ -35,6 +35,12 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 19 dec (Camping en gratis Apprentice Riding, na Blizzards hotfix van 17 en 18 dec) — FOREVER (`/reload` is genoeg)
+- [ ] Camping: typ `/mh play`. Het venster "How you play" opent; zoek het stuk **Camping**. De regel **Clashes** zegt nu: zolang je de class-buff hebt, geeft die kampbuff niets, maar hij blijft staan en werkt weer als de class-buff weg is. Bij **Camp Chair** staat nu "Moonkin Aura and Leader of the Pack". Klopt dat met wat je ziet als een druid je buffs geeft? (De kampbuff hoort te blijven staan.)
+- [ ] Paladin op 40 mét Warhorse maar zonder riding: "Do this now" noemt nu Lord Grayson Shadowbreaker in Stormwind of Danitha Morr in Bandarion Keep (gratis), niet meer "about 100 gold". Werkt het echt gratis bij die NPC?
+- [ ] Warlock op 40: "Do this now" (Felsteed-regel) en in `/mh play` de regel op level 40 noemen nu ook Zevrost in Orgrimmar of Ursula Deline in Stormwind (gratis).
+- [ ] Op een Duitse, Franse, Spaanse, Portugese of Russische client: dezelfde regels in die taal, met de namen van jouw spel (bv. Duits "Rudelführer").
+
 ## 18 dec (Winter Veil-kaart in de Codex) — MIDNIGHT/RETAIL (`/reload` is genoeg)
 - [ ] `/mh winterveil` op Midnight: de Codex opent op "Weekly loop" en er staat een regel dat de kaart er is. Staat de kaart "Feast of Winter Veil 2026 (15 Dec - 2 Jan)" in de lijst?
 - [ ] Zoek in NavSearch op "winter veil", "kerst", "greench" of "throw bow": vindt hij de kaart?

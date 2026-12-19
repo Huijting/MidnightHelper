@@ -49,7 +49,11 @@ toont de client het (ptBR "Caerne Casco Sangrento").
 
 ## Nog open
 - De NPC-naam in de pijlregel (`FWV_ARROW_FMT`, "Arrow set to %s") komt uit `pin.name` in de module en is nog Engels.
-- Bijvangst (GEMETEN, Wowhead Forever 19 dec): Metzen 15664 heeft alleen spawns in zone 51 Searing Gorge
-  (68.4-68.6, 34.4-34.6), geen in Tanaris. De tekst zegt nog "Searing Gorge of Tanaris": aanpassen pas op Robs ja.
-- Wonderform Operator 15732: Wowhead heeft alleen spawns in zone 1519 Stormwind (61.6,60.4 / 62,61.6 / 62.2,60.8 /
-  67.8,71.4 / 67.8,71.6).
+- Bijvangst (GEMETEN, Wowhead Forever-tooltip 19 dec): Metzen 15664 heeft spawns in zone 51 Searing Gorge
+  (68.4-68.6, 34.4-34.6). ⚠️ De tooltip geeft maar ÉÉN zone per NPC, dus dit sluit Tanaris NIET uit (eerst te sterk
+  gemeld, 19 dec gecorrigeerd). Uitgezocht 19 dec (mh-research-a): Wowhead Forever npc-pagina zegt "Searing Gorge (4)
+  and Tanaris", plus gids en 6 andere bronnen. De tekst "Searing Gorge of Tanaris" klopt dus en blijft.
+- Powderfuse Port (hotfix 18 dec): PX-238 Winter Wondervolt net buiten de haven, Riverglades 77.8,56.2 (één bron:
+  warcrafttavern). Geen id. Nog niet ingebouwd.
+- Wonderform Operator 15732: de tooltip geeft zone 1519 Stormwind (61.6,60.4 / 62,61.6 / 62.2,60.8 / 67.8,71.4 /
+  67.8,71.6). Zelfde beperking: één zone.
