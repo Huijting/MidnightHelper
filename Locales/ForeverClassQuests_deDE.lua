@@ -419,7 +419,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_FINISHER_TIP = "Ein Finisher: Sammle zuerst Combopunkte (5 ist am besten).",
 	FHOWTO_EARLY_AGGRO_PRI_FMT = "Greift dich in einer Gruppe ein Gegner an statt den Tank? %s (%s). Allein hilft es nicht.",
 	FHOWTO_EARLY_IFOCUS_FMT = "Kommt eine teure Heilung? Zuerst %s (%s): Dann kostet sie kein Mana.",
-	FHOWTO_EARLY_PINF_FMT = "Schwerer Kampf? %s (%s) auf dich oder einen Zauberwirker.",
+	FHOWTO_EARLY_PINF_FMT = "Schwerer Kampf? %s (%s) auf einen Zauberwirker: Du bekommst sie immer auch.",
 	FHOWTO_EARLY_WAND_PRI_FMT = "Gegner fast tot, oder wenig Mana? %s (%s) mit deinem Zauberstab, um ihn zu erledigen.",
 	FHOWTO_EARLY_WSOUL_TIP = "Geschwächte Seele: Derselbe Spieler kann erst nach 15 Sekunden einen neuen Schild bekommen.",
 	FHOWTO_EARLY_HEAL_SFB_FMT = "Wenig Gesundheit, in %s? Verlass sie zuerst: Klick mit rechts auf ihr Symbol oben rechts (%s schaltet sie nur ein). Darin wirkt keine Heilung. Dann %s.",

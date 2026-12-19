@@ -722,10 +722,10 @@ From level 1: Lesser Heal is there from the start. Its own spells come later: So
 4. Your big heal (**C**) for normal damage.
 5. Flash Heal (**F2**, from 20) when C is too slow.
 6. More people hurt: Prayer of Healing (**Shift-2**, from 30).
-7. Inner Focus (**F1**, from 20) before an expensive heal. Power Infusion (**Q**, from 40) on yourself or a caster.
+7. Inner Focus (**F1**, from 20) before an expensive heal. Power Infusion (**Q**, from 40) on a caster: you always get it too.
 **Per 10 levels:**
 - 10: Lesser Heal (**C**), Power Word: Shield (**Z**), Renew (**F4**), Resurrection (**F3**, outside a fight only), Smite (**1**). Then Inner Fire (**Shift-Z**) at 12, Cure Disease (**Shift-C**) at 14, Heal (**C**) at 16, Dispel Magic (**Shift-V**) at 18.
-- 20: Flash Heal (**F2**), Holy Fire (**4**), Fear Ward (block D). Inner Focus (**F1**, a talent): your next spell costs no mana and crits more often; cooldown 3 minutes. Then Soul Warding (a talent, passive) at 25: Shield has no cooldown and costs less. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
+- 20: Flash Heal (**F2**), Holy Fire (**4**), Fear Ward (block D). Inner Focus (**F1**, a talent): your next spell costs no mana and crits more often; cooldown 3 minutes. Then Soul Warding (a talent, passive) at 25: Shield has no cooldown and costs 60% less mana. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
 - 30: Penance (**Shift-F1**, a talent): heals a friend or hurts an enemy; cooldown 12 seconds. Prayer of Healing (**Shift-2**), Divine Spirit (block D). Then Abolish Disease (**Shift-C**) at 32, Divine Aegis (a talent, passive) at 35.
 - 40: Power Infusion (**Q**, a talent; you need Penance first): 20% more spell damage and healing; cooldown 3 minutes. Greater Heal takes over **C**.
 - 50: stronger ranks of Penance, Prayer of Healing, Flash Heal and Renew. Prayer of Fortitude (**Shift-X** in a group) at 48, from a rare book, not the trainer.
@@ -978,7 +978,7 @@ Before you start: Water Shield (**Shift-Z**, from 20). Totems down: Call of the 
 - 10: Healing Wave (**C**). First talents: Improved Healing Wave (a faster Healing Wave), Tidal Focus (passive). Talent levels here are the earliest; a perk can bring them up to 5 levels sooner. Then Ancestral Spirit (**F3**, outside a fight) at 12, Cure Poison (**Shift-C**) at 16, Tremor Totem (**Shift-F**) at 18.
 - 20: Lesser Healing Wave (**F2**), Healing Stream Totem (**F4**, from a quest), Call of the Elements (**Ctrl-1**), Ghost Wolf (**R**). Water Shield (**Shift-Z**, a talent): 3 water globes; when you are hit or one of your spells crits, you get 2% of your mana back per globe. It lasts 10 minutes. From then on Shift-Z casts Water Shield, not Lightning Shield. Then Cure Disease (**Shift-V**) at 22. Mana Tide Totem (**F1**, a talent) at 25: gives your group mana back; cooldown 5 minutes. Mana Spring Totem at 26 (no key: use the totem bar).
 - 30: Nature's Swiftness (**Shift-3**, a talent): your next Nature spell with a cast under 10 seconds is instant; cooldown 3 minutes. Healing Way (a talent, passive). Grounding Totem (**X**), Call of the Ancestors (**Ctrl-2**), Reincarnation (passive). Then Purification (a talent, passive) at 35, a stronger Mana Tide Totem at 38.
-- 40: Chain Heal (**Shift-2**). Riptide (**Shift-F1**, a talent; you need Healing Way first): a heal over 15 seconds, not an instant heal, and a Chain Heal you cast directly on that target heals 25% more; cooldown 12 seconds. Call of the Spirits (**Ctrl-3**), mail armor.
+- 40: Chain Heal (**Shift-2**). Riptide (**Shift-F1**, a talent; you need Healing Way first): it heals right away and then over 15 seconds, and a Chain Heal you cast directly on that target heals 50% more; cooldown 8 seconds. Call of the Spirits (**Ctrl-3**), mail armor.
 - 50: stronger ranks of Riptide, Chain Heal, Healing Wave, Lesser Healing Wave, Mana Tide Totem and Healing Stream Totem; nothing new for this role.
 - 60: stronger ranks again; nothing new for this role.
 **Beginner mistakes:**

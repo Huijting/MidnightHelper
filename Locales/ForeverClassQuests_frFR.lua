@@ -435,7 +435,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_FINISHER_TIP = "Un coup de grâce : accumule d'abord des points de combo (5, c'est le mieux).",
 	FHOWTO_EARLY_AGGRO_PRI_FMT = "En groupe, un ennemi t'attaque au lieu du tank ? %s (%s). Seul, ça ne sert à rien.",
 	FHOWTO_EARLY_IFOCUS_FMT = "Un soin cher arrive ? D'abord %s (%s) : il ne coûte alors pas de mana.",
-	FHOWTO_EARLY_PINF_FMT = "Combat difficile ? %s (%s) sur toi ou sur un lanceur de sorts.",
+	FHOWTO_EARLY_PINF_FMT = "Combat difficile ? %s (%s) sur un lanceur de sorts : tu en profites toujours aussi.",
 	FHOWTO_EARLY_WAND_PRI_FMT = "Ennemi presque mort, ou peu de mana ? %s (%s) avec ta baguette pour l'achever.",
 	FHOWTO_EARLY_WSOUL_TIP = "Ame affaiblie : le même joueur ne peut recevoir un nouveau bouclier qu'après 15 secondes.",
 	FHOWTO_EARLY_HEAL_SFB_FMT = "Peu de vie, en %s ? Quitte-la d'abord : clic droit sur son icône en haut à droite (%s ne fait que l'activer). Aucun soin ne marche dedans. Puis %s.",

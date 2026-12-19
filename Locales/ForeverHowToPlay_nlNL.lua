@@ -696,10 +696,10 @@ Vanaf level 1: Lesser Heal heb je vanaf het begin. De eigen spells komen later: 
 4. Je grote heal (**C**) bij gewone schade.
 5. Flash Heal (**F2**, vanaf 20) als C te langzaam is.
 6. Meer mensen gewond: Prayer of Healing (**Shift-2**, vanaf 30).
-7. Inner Focus (**F1**, vanaf 20) vóór een dure heal. Power Infusion (**Q**, vanaf 40) op jezelf of een caster.
+7. Inner Focus (**F1**, vanaf 20) vóór een dure heal. Power Infusion (**Q**, vanaf 40) op een caster: jij krijgt hem altijd ook.
 **Per 10 levels:**
 - 10: Lesser Heal (**C**), Power Word: Shield (**Z**), Renew (**F4**), Resurrection (**F3**, alleen buiten een gevecht), Smite (**1**). Daarna Inner Fire (**Shift-Z**) op 12, Cure Disease (**Shift-C**) op 14, Heal (**C**) op 16, Dispel Magic (**Shift-V**) op 18.
-- 20: Flash Heal (**F2**), Holy Fire (**4**), Fear Ward (blok D). Inner Focus (**F1**, een talent): je volgende spell kost geen mana en crit vaker; cooldown 3 minuten. Daarna Soul Warding (een talent, passief) op 25: Shield heeft geen cooldown en is goedkoper. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
+- 20: Flash Heal (**F2**), Holy Fire (**4**), Fear Ward (blok D). Inner Focus (**F1**, een talent): je volgende spell kost geen mana en crit vaker; cooldown 3 minuten. Daarna Soul Warding (een talent, passief) op 25: Shield heeft geen cooldown en kost 60% minder mana. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
 - 30: Penance (**Shift-F1**, een talent): healt een vriend of doet schade op een vijand; cooldown 12 seconden. Prayer of Healing (**Shift-2**), Divine Spirit (blok D). Daarna Abolish Disease (**Shift-C**) op 32, Divine Aegis (een talent, passief) op 35.
 - 40: Power Infusion (**Q**, een talent; je hebt eerst Penance nodig): 20% meer spell-schade en healing; cooldown 3 minuten. Greater Heal neemt **C** over.
 - 50: sterkere ranks van Penance, Prayer of Healing, Flash Heal en Renew. Prayer of Fortitude (**Shift-X** in een groep) op 48, uit een zeldzaam boek, niet van de trainer.
@@ -952,7 +952,7 @@ Vooraf: Water Shield (**Shift-Z**, vanaf 20). Totems neer: Call of the Elements 
 - 10: Healing Wave (**C**). Eerste talenten: Improved Healing Wave (een snellere Healing Wave), Tidal Focus (passief). Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken. Daarna Ancestral Spirit (**F3**, buiten een gevecht) op 12, Cure Poison (**Shift-C**) op 16, Tremor Totem (**Shift-F**) op 18.
 - 20: Lesser Healing Wave (**F2**), Healing Stream Totem (**F4**, uit een quest), Call of the Elements (**Ctrl-1**), Ghost Wolf (**R**). Water Shield (**Shift-Z**, een talent): 3 waterbollen; word je geraakt of crit een spell van jou, dan krijg je 2% van je mana terug per bol. Hij duurt 10 minuten. Vanaf dan cast Shift-Z Water Shield, niet meer Lightning Shield. Daarna Cure Disease (**Shift-V**) op 22. Mana Tide Totem (**F1**, een talent) op 25: geeft je groep mana terug; cooldown 5 minuten. Mana Spring Totem op 26 (geen toets: gebruik de totem-balk).
 - 30: Nature's Swiftness (**Shift-3**, een talent): je volgende Nature-spell met een cast korter dan 10 seconden is direct; cooldown 3 minuten. Healing Way (een talent, passief). Grounding Totem (**X**), Call of the Ancestors (**Ctrl-2**), Reincarnation (passief). Daarna Purification (een talent, passief) op 35, een sterkere Mana Tide Totem op 38.
-- 40: Chain Heal (**Shift-2**). Riptide (**Shift-F1**, een talent; je hebt eerst Healing Way nodig): een heal over 15 seconden, geen directe heal, en een Chain Heal die je direct op dat doel cast, healt 25% meer; cooldown 12 seconden. Call of the Spirits (**Ctrl-3**), mail-armor.
+- 40: Chain Heal (**Shift-2**). Riptide (**Shift-F1**, een talent; je hebt eerst Healing Way nodig): hij healt meteen en daarna 15 seconden lang, en een Chain Heal die je direct op dat doel cast, healt 50% meer; cooldown 8 seconden. Call of the Spirits (**Ctrl-3**), mail-armor.
 - 50: sterkere ranks van Riptide, Chain Heal, Healing Wave, Lesser Healing Wave, Mana Tide Totem en Healing Stream Totem; niets nieuws voor deze rol.
 - 60: weer sterkere ranks; niets nieuws voor deze rol.
 **Beginnersfouten:**

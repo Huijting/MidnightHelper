@@ -35,6 +35,10 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 19 dec (class-tuning 15 dec: Riptide, Power Infusion, Soul Warding) — FOREVER (`/reload` is genoeg)
+- [ ] Resto Shaman op 40+: `/mh play`, regel op level 40 zegt nu dat Riptide meteen heelt, Chain Heal erop 50% meer heelt en de cooldown 8 seconden is. Klopt de tooltip van Riptide in je spellbook daarmee (8 sec)?
+- [ ] Priest: `/mh play`, Power Infusion "on a caster: you always get it too", en Soul Warding "costs 60% less mana". Zet je Power Infusion op een ander: krijg jij de buff ook?
+
 ## 19 dec (dungeongids: wachtlijst 9 en 12-15) — FOREVER (`/reload` is genoeg)
 Bazengids (`/mh bosses`, of target een baas in de dungeon).
 - [ ] **Razorfen Kraul**, Agathelos: de tweede regel zegt nu dat hij af en toe een speler neerslaat alsof die dood is, en de tip zegt "Healer and ranged stand apart from him: his rampage stuns everyone close." Klopt dat met het gevecht?

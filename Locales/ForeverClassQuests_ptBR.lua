@@ -426,7 +426,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_FINISHER_TIP = "Um finalizador: junte Pontos de Combo primeiro (5 é o melhor).",
 	FHOWTO_EARLY_AGGRO_PRI_FMT = "Em grupo, um inimigo ataca você em vez do tanque? %s (%s). Sozinho não adianta.",
 	FHOWTO_EARLY_IFOCUS_FMT = "Vem uma cura cara? Primeiro %s (%s): assim ela não custa mana.",
-	FHOWTO_EARLY_PINF_FMT = "Luta difícil? %s (%s) em você mesmo ou num conjurador.",
+	FHOWTO_EARLY_PINF_FMT = "Luta difícil? %s (%s) num conjurador: você também sempre recebe.",
 	FHOWTO_EARLY_WAND_PRI_FMT = "Inimigo quase morto, ou pouca mana? %s (%s) com sua varinha para acabar com ele.",
 	FHOWTO_EARLY_WSOUL_TIP = "Alma Enfraquecida: o mesmo jogador só pode receber um novo escudo depois de 15 segundos.",
 	FHOWTO_EARLY_HEAL_SFB_FMT = "Pouca vida, em %s? Saia dela primeiro: clique com o botão direito no ícone dela no canto superior direito (%s só a liga). Nenhuma cura funciona nela. Depois %s.",

@@ -9310,7 +9310,7 @@ ns._mhLocales.enUS = {
 	-- "(key)" reads as a spell name for the class checker's C6)
 	FHOWTO_EARLY_AGGRO_PRI_FMT = "In a group, an enemy attacks you instead of the tank? %s (%s). Alone it does not help.",
 	FHOWTO_EARLY_IFOCUS_FMT = "Expensive heal coming? %s (%s) first: it costs no mana.",
-	FHOWTO_EARLY_PINF_FMT = "Hard fight? %s (%s) on yourself or a caster.",
+	FHOWTO_EARLY_PINF_FMT = "Hard fight? %s (%s) on a caster: you always get it too.",
 	FHOWTO_EARLY_WAND_PRI_FMT = "Enemy almost dead, or low on mana? %s (%s) with your wand to finish it.",
 	FHOWTO_EARLY_WSOUL_TIP = "Weakened Soul: the same player can get a new shield only after 15 seconds.",
 	-- 13 Dec 2026 (Priest derde check deel 1): "press again" is not measured on Forever; right-click works in every client.

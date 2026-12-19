@@ -456,7 +456,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_FINISHER_TIP = "Un remate: primero acumula puntos de combo (5 es lo mejor).",
 	FHOWTO_EARLY_AGGRO_PRI_FMT = "En grupo, ¿un enemigo te ataca a ti en lugar de al tanque? %s (%s). En solitario no sirve.",
 	FHOWTO_EARLY_IFOCUS_FMT = "¿Viene una cura cara? Primero %s (%s): así no cuesta maná.",
-	FHOWTO_EARLY_PINF_FMT = "¿Combate difícil? %s (%s) sobre ti o sobre un lanzador.",
+	FHOWTO_EARLY_PINF_FMT = "¿Combate difícil? %s (%s) sobre un lanzador: tú también la recibes siempre.",
 	FHOWTO_EARLY_WAND_PRI_FMT = "¿Enemigo casi muerto, o poco maná? %s (%s) con tu varita para rematarlo.",
 	FHOWTO_EARLY_WSOUL_TIP = "Alma debilitada: el mismo jugador solo puede recibir un escudo nuevo después de 15 segundos.",
 	FHOWTO_EARLY_HEAL_SFB_FMT = "¿Poca salud, en %s? Sal primero: haz clic derecho en su icono arriba a la derecha (%s solo la activa). Ahí no funciona ninguna cura. Luego %s.",
