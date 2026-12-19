@@ -26,6 +26,14 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever dungeongids: Agathelos, Doan-boek, Whitemane-buit, Ravager-slow, Gizlock-zwaard (wachtlijst 9 + 12-15, 19 dec) — ✅ JA (Rob via Sparring 19-12, letterlijk: *"Ja op advies"*) · GEBOUWD 19 dec, wacht op test (TESTLIJST "19 dec (dungeongids: wachtlijst 9 en 12-15)")
+- 9: FDG_RFK_5_D2 + _T nieuw (Agathelos slaat een speler neer alsof dood; rampage stunt wie dichtbij staat). DGCHECK_R6_B.
+- 12: FDG_SM_7_D4 nieuw (Alliance-quest Past Due, boek uit Doans kamer; de tekst zegt eerlijk dat gidsen het oneens zijn
+  waar het ligt). Questnaam per taal GEMETEN (Wowhead Forever 96800; esMX eigen naam). DGCHECK_R7_B.
+- 13: FDG_SM_11_D3 nieuw (Whitemane niet doden vóór ze Mograine opwekt). 14: FDG_SM_L7 "+ also slows you" (DB2 9632).
+- 15: nieuwe buit-rij Gizlock, item 17719, FDG_MARA_L5. DGCHECK_R8_B.
+- NEE (Rob: "Ja op advies" = advies NEE): 10 Ragglesnout en 11 Aggem, tot er een tweede bron is.
+
 ### Forever dungeongids: Dire Maul-kist alleen voor aanwezigen + Dathrohan bij 40% (controleronde R10/R12, 17 dec) — ✅ JA (Rob via Sparring 17-12, letterlijk: *"1 en 2 ja"*) · GEBOUWD 17 dec, wacht op test (TESTLIJST "17 dec (dungeongids: …)")
 - Wachtlijst punt 16: nieuwe regel FDG_DIRE_12_D4 (Blizzard-hotfix 7 dec). "Binds when picked up" per taal = de
   GlobalString ITEM_BIND_ON_PICKUP van die client (GEMETEN DB2 Forever 71427, enUS/de/fr/es/pt/ru; esMX niet apart).

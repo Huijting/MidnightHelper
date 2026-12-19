@@ -24,6 +24,10 @@ Rob reist terug uit Londen; vragen via Sparring 19-12. Ochtend: pull 6336d89 →
   (gesprek of quest: niet gemeten). Pijl naar die NPC's: later. ⚠️ locale_probe ziet `ForeverClassQuests_*` niet (leest
   alleen de retail-toc; die bestanden draaien alleen in Forever): dat was al zo. TESTLIJST "19 dec (Camping en gratis
   Apprentice Riding …)".
+- ✅ Wachtlijst NIEUWE SPELERTEKSTEN (Rob via Sparring 19-12: *"Ja op advies"*): 9, 12, 13, 14, 15 GEBOUWD in enUS, nlNL,
+  `ForeverClassQuests_{de,fr,es,pt,ru}.lua` + esMX (2 regels) en `ForeverDungeonGuideData.lua` (does-lijsten, buit-rij
+  17719). 12 zegt eerlijk dat gidsen het oneens zijn waar het boek ligt. Questnaam 96800 per taal GEMETEN. 10 + 11 NEE,
+  20 + 21 LATER. IDEEEN + TESTLIJST "19 dec (dungeongids: wachtlijst 9 en 12-15)".
 
 ## 🎄 18 dec (cloud-chat, Rob uit Londen): Winter Veil-gids GEBOUWD, wacht op Robs test
 Rob rechtstreeks, 18-12: *"Begin maar met maken zover je kan"*. NIEUW: `Modules/ForeverWinterVeil.lua` (alleen Camelot-toc), `/mh winterveil` (VENSTER, Forever-stijl; `why` = diagnose, `go <n>` = pijl), rijen op de startpagina via `ForeverWeek.lua` (`ns.ForeverTodayEvents`, `ns.ForeverWinterVeilRows`), 18 FWV_-teksten in enUS + nlNL. De andere 5 talen vallen terug op Engels (clientnamen niet gemeten). GEMETEN: lint 0 HARD, Lua 5.1-syntax OK op 5 bestanden; Proefrun met nagebootste spel-API: `why`, venster, `go`, rijen draaien zonder fout (echte opmaak ongetest). NIET gedaan: `check_drift` (geen `lua`), in-game test, release/tag, namen per taal meten (wago/wowhead geblokkeerd in de cloud: zie `docs/forever/WINTERVEIL_NAMEN_METEN.md`). MIDNIGHT (retail), 18-12 *"Ja en bouw maar vast iets"*: Codex-kaart `winter_veil_2026` (categorie weekly, alleen 1 dec - 9 jan via nieuw `showWindow`-veld in `MidnightCodexData.lua`), `/mh winterveil` opent op retail het Codex; alleen tekst, GEEN pijl/coördinaten (bronnen spreken elkaar tegen; weggelaten: namen Snowflake-verkopers, level Greench, uur cadeaus). Bronnen: Wowhead-gids (17-12), MMO-Champion, wow.gg, ExpCarry; niets in de client gemeten. GameNews NIET aangepast: `ev_winterveil_26` is een Retail-regel met Retail-tijd en hoort niet in Forever. OPEN voor Rob: uur cadeaus 25-12, quest 99145, Metzen-plek, Khole-cluster, Horde-Operator, titel/eventID van Winter Veil in `/mh week`. Pins met `cand`/`approx` zijn kandidaten of midden van een stuk.
@@ -224,7 +228,9 @@ Rob is 17-19 dec in Londen; push na elke ronde. Sparring 17-12 = session_01Aezjg
         taal GEMETEN (Wowhead Forever tooltip 16 dec: de Miesepeter / Sabella Ohne-Augen, fr Broie-du-noir / Sabella
         Sans-Regard, es Tristón, esMX Mustio, pt Mopes, ru Куксь / Сабелла Безглазая).
      4. Blackmaw: Impaan vóór Withermaw.
-   - **NIEUWE SPELERTEKSTEN, wachten op Rob (NIET bouwen)** — met advies:
+   - **NIEUWE SPELERTEKSTEN** — 19 dec, Rob via Sparring 19-12, letterlijk *"Ja op advies"*: 9, 12, 13, 14, 15 ✅
+     GEBOUWD (Bouwchat 19-12); 10 + 11 NEE (tot een tweede bron); 20 + 21 blijven LATER; 19 blijft na metingen. Wat
+     nog open staat: 17 + 18 NEE (17 dec). Lijst met advies:
      5. ✅ GEBOUWD (Bouwchat 16-12 (5)), Rob via Sparring 16-12, letterlijk: *"Ja, zet die 2 tips maar bij."*
         THANES_3_D2 "… and stuns them."; EXCAV_4_T begint met "The tank turns it away from the group: its Arcing Smash
         hits everyone in front of it." (cone GEMETEN in DB2 Spell 8374; dat Relic Guardian hem gebruikt: één bron,
@@ -1360,129 +1366,6 @@ Rob is 17-19 dec in Londen; push na elke ronde. Sparring 17-12 = session_01Aezjg
    `split_handoff --resplit "## ▶▶▶ 10 dec (Bouwchat 10-12) — de stand" --write`; de secties 10 dec en ouder staan nu
    bovenaan in `docs/NEXT_SESSION_ARCHIVE.md` (archief alleen gegroeid, +444, niets gewist — GEMETEN met git diff --stat).
    Geen code veranderd, geen release.
-
-## ▶▶▶ 13 dec middag (Bouwchat 13-12 (2)) — de stand
-
-🧱 **RECHTSKLIK → "SWITCH THIS OFF" RONDE 1 GEBOUWD** (taak 3). Geen release. Niet in het spel getest; HERSTART nodig
-   (nieuw bestand `Modules/SwitchOffMenu.lua`, in beide .toc's na BriefNotice). Lijst + wat wel/niet en waarom:
-   `docs/RECHTSKLIK_UITZETTEN_LIJST_2026-12-13.md` bovenaan; metingen `…_METING_DEEL{1,2}_2026-12-13.md`.
-   - `ns.AttachSwitchOff(frame, spec)`: HookScript OnMouseUp RightButton → MenuUtil-menu (titel, "Switch this off",
-     "Show this setting"). spec = Settings-`var` (SettingsDefs; dropdown → offValue "off") of `quiet` = Forever Quiet
-     helpers-titel (nieuw: `ns.FindForeverQuiet`/`ns.FocusForeverQuiet` in ForeverOverview.lua). Na uitzetten: frame weg
-     (in combat niet als het protected is) + BriefNotice 8 s met de weg terug. Diagnose `/mh switchoff`.
-   - 22 kaarten; de toast krijgt per soort zijn schakelaar via `spec.switchVar` (Rares, ShardCap, DelveItemsPopup
-     bounty, TankPullSummary).
-   - SWITCHOFF_* in 8 talen (de/fr/es/pt/it/ru door mh-writer, van ons); locale_probe GEMETEN OK. Draaien:
-     `cd` naar de repo, dan `"C:/Users/RobHu/AppData/Local/Programs/Lua/bin/lua.exe" tools/locale_probe.lua KEY` (er is
-     geen `lua5.1` en geen `run locale_probe`).
-   - **1A (geen "weet je het zeker?") en 2A (kaarten zonder schakelaar nu laten) = keuze Sparring 13-12, Rob kan nog
-     veranderen.** Vervolg na Robs test: IDEEEN "Vindbaarheid van zet dit uit" (lijst van 15 kaarten + tooltip-regel).
-   - Bijvangst GEMETEN, niet veranderd: `mh_accessAlert` stopt de Forever-waarschuwingen niet; `mh_apConsumables` stopt
-     het automatisch openen van het consumable-bord na zone-in niet (ConsumableReadyCheck.lua:1126).
-   TESTLIJST "13 dec (rechtsklik …)".
-
-✅ **PRIEST-RELEASEPOORT** (taak 1): `docs/forever/RELEASEPOORT_PRIEST_ZINNEN_2026-12-13.md` + `RELEASEPOORT_PRIEST_
-   {A,B}{1,2}_2026-12-13.md`. A1 0F/4T, B1 0F/4T, A2 0F/2T, B2 0F/2T. Geen FOUT. Wel gebouwd (B1 zin 4, GEMETEN Renew-ranks:
-   rank 5 6077 lvl 32, rank 6 6078 lvl 38): FMAC_S_PRIEST_RENEW "Shift = Rank 5 (from level 32; cheaper than your top
-   rank from level 38)" in en/nl/de/fr/es/pt/ru (zelf vertaald, van ons; it valt terug op Engels).
-   Twijfels: Vampiric Embrace 25 (boom-poort 15 punten = 25 GEMETEN door B2; spell zelf SpellLevels 30 GEMETEN) = al
-   TESTLIJST-punt "Priest: Vampiric Embrace op 25" — gaat terug naar 30 als het in het spel niet lukt (Talentnote r.376
-   dan ook). Shadowform wegklikken met rechts = niet in het spel gemeten (B2: "kan niet weggeklikt"-bit staat uit).
-   FRACE_PRI_OWN quest/trainer = serverkant, niet meetbaar (A1, B1). B1: of de Shadowform-TOETS het ook uitzet is
-   niet meetbaar (Cat Form met dezelfde vlag gaat wel uit) — in het spel testen. TalentNext Shadow-note (gidsen) niet
-   op het web nagelezen.
-   ✅ **Shadow-volgorde GEBOUWD** (Rob via Sparring 13-12, letterlijk: *"A en ja"*; A = Wand Specialization ná
-   Shadowform): ForeverTalentNext.lua PRIEST [3], Wand Spec (2 punten) nu direct na Shadowform. Levels AFGELEID (1 punt
-   per level vanaf 10, rijdrempels 10/15/30 Shadow-punten): Mind Flay 20, Vampiric Embrace 25, Shadowform 40, Wand
-   Spec 41-42; totaal 51 punten (31 Shadow + 20 Discipline) onveranderd. Note/source = alleen diagnose (Engels, geen
-   locale-sleutel), dus niets te vertalen; spelerteksten zeiden al 20/25/40. TESTLIJST-punt.
-   ⚠️ Lint [31] gaf één keer 9 "FOUT" C6 (Mage-paneel tegen Hunter-macro's, "richting 1 12x4 level 30"); direct daarna
-   `run class_check` los = 0 FOUT (GEMETEN). Eenmalig/flaky, oorzaak niet gevonden. Ziet de opvolger het weer: uitzoeken.
-   ⏭️ Daarna: Power Infusion na 16 dec (EU), eerst DB2 meten.
-
-## ▶▶▶ 13 dec (Bouwchat 13-12) — de stand
-
-Volgorde (Sparring 13-12; Rob: *"Begin eraan, maar met de Druid en daarna hadden we, geloof ik, de Priest nog even
-over."*): Druid afmaken → Priest zonder Power Infusion. Geen release. Af vandaag: pull-lampje-tekst (0535010) en
-FAQ_A16 (15dcb6d), zie punten 4 en 5 in "12 dec" hieronder. Druid AF incl. releasepoort (1c07019, 2c382a8); Priest
-gebouwd in alle talen (5a4a522, 02762a7).
-
-⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 13-12 (2))** — ✅ punt 1 en 3 gedaan door (2), zie het blok hierboven. Volgorde was:
-   1. **Priest-releasepoort**: maak `docs/forever/RELEASEPOORT_PRIEST_ZINNEN_2026-12-13.md` (alle nieuwe/veranderde
-      Priest-zinnen uit 5a4a522 + 02762a7: VE 25 ×2, Eureka, FWADV_PRI_5 id, Renew, Inner Focus, Prayer of Spirit ×3,
-      SW: Death ×2, Shadowform-verlaten ×3, FRACE_PRI_OWN, Prayer of Healing, TalentNext-note), dan 2 delen × A
-      (mh-research-a) / B (mh-research), max ~4 helpers tegelijk (probe_job.txt botst). Zie het Druid-voorbeeld.
-   2. Sparring-keuze Shadow-volgorde verwerken (zie PRIEST-blok hieronder).
-   3. **Rechtsklik → "zet dit uit"** op meldingen en kaarten (Sparring 13-12, Rob letterlijk: *"Uitzetten vanaf de
-      melding zelf: uitzetten kan al via Settings, de zoekbalk en de FAQ, maar niet vanaf een melding of kaart op je
-      scherm. Het voorstel is daarom rechtsklik → "zet dit uit". Bron: CurseForge-reactie, 11 dec. Is een goed idee om
-      te bouwen"*). Ruwe lijst (34 items, veel "?"): `docs/RECHTSKLIK_UITZETTEN_LIJST_2026-12-13.md`; bestaand idee
-      IDEEEN.md r.~3286-3307; voorbeeld RoomLauncher.lua ShowCardMenu (MenuUtil.CreateContextMenu, r.~408/548).
-      Sparring's aanpak: eerst kijken wat er is; ÉÉN lijst van álle meldingen met de instelling die ze uitzet (geen
-      instelling = in de lijst, niet overslaan); na uitzetten een korte regel ter plekke (wat staat uit + hoe terug via
-      Settings → …), niet alleen chat; let op secure frames (TravelRoute, DelveItemsPopup) en combat; IDEEEN (vaste vorm,
-      Ja), TESTLIJST, Notion. Echte keuze (bv. wel/geen "weet je het zeker?") kort naar Sparring met advies.
-   4. Daarna: Priest Power Infusion pas NA de tuning van 16 dec (EU), eerst DB2 meten.
-
-🧱 **DRUID-CONTROLERONDE GEBOUWD** (klus 6). Geen release. Niet in het spel getest. Rapporten `docs/forever/
-   DRUID_CONTROLERONDE_{A,B}{1,2}_2026-12-12.md`, `…_{A,B}3_2026-12-13.md`, `DRUID_DERDE_CHECK_DEEL{1,2}_2026-12-13.md`.
-   A+B eens → gebouwd: Shift-E + Walk on Air (Skyborne); Furor "all 5 points / fewer = chance"; toets E why (Feral
-   Charge stopt alleen in Bear Form een cast); **Innervate-macro: nieuwe `DruidInnervateTpl` (ForeverMacros.lua) =
-   `/cancelform [noform:<Moonkin-index>]`**, Moonkin Form 24858 blijft staan (Innervate-masker Moonkin+Tree GEMETEN door
-   A2+B2); FMAC_C_DRUID_HEALTOUCH "Rank 4 (from 20; cheaper from 26)"; twee oude commentaren (TalentNext Improved
-   Starfire, MainStats Bear). Derde check → gebouwd: Swipe "up to 3 nearby enemies" + Swiftmend-why (Block_Druid, alleen
-   Engels); MOONKINHEAL "within 10 seconds"; WILDBUFFS "Thorns (from level 6) … from a book at level 50; needs Wild
-   Berries"; TRAVEL "in the same place"; HowToPlay "weapon counts in a form" (auto attack DPS, form = speed, enchants/
-   procs, Dire Bear) en GotW-boek "not bound … Auction House" (dropplek niet te vinden); FWEAP_DIR_FORM_FMT /
-   FWADV_TWOHAND_FMT / FDIRB_W_DRUIDFORM zonder "a two-hander almost always wins" (caster-staven ~¾); FWADV_DRU_NEWTYPE
-   zonder het onbewezen "form's own skill"-stuk; ForeverWeapons-commentaar: hotfix "74 Spell Power" ≠ 74% DPS.
-   KLOPT (niet veranderd): Teleport Moonglade, perk "5 levels sooner" (Talented), Bear-threat (+115% vs +30%), RFC 13,
-   Dual Spec 40, kruiden in Travel Form, Agility-zin, FRACE_TAU_C_DRU (niet weerlegd). en/nl zelf; overige talen
-   mh-writer (van ons); esMX.lua kreeg een eigen FMAC_C_DRUID_WILDBUFFS-regel (Don de lo Salvaje).
-   ✅ **Releasepoort** (`RELEASEPOORT_DRUID_ZINNEN_2026-12-13.md` + `RELEASEPOORT_DRUID_{A,B}{1,2}_2026-12-13.md`):
-   A1 0F/1T, B1 1F, A2 1F/4T (onvolledig, beurtgrens), B2 0F/1T. Gebouwd: WILDBUFFS + "or Wild Thornroot once you learn
-   rank 2 from the level-60 book" (B1 + derde check deel 1); INNERVATE "Leaves your form (Moonkin Form stays)" (dekt ook
-   Aquatic, B1); HowToPlay GotW "A stronger Wild Growth" → "It is Mark of the Wild for your whole group" (A2, zelf
-   nagelezen r.560/567) en "not from the trainer" weg (B2: niet te bewijzen; trainerdata = andere addon). Bevestigd
-   GEMETEN: staven 38/59 op 0,73-0,75× (B2), Blizzard Deep Dive 30 sep (news/24301515) voor "weapon counts in a form".
-   Twijfel gelaten: key E "a caster druid has none" (A1, AFGELEID; B1 KLOPT). TESTLIJST "13 dec (Druid-controleronde)".
-   Rob test straks vooral: Innervate in Moonkin Form (form bar in het spel niet gemeten).
-   Wild Thornroot 17026 GEMETEN per locale (mh-writer). ⏭️ Open (oud, niet gemeten): boeknaam esES "Libro: Obsequio de
-   las fieras" en ruRU "Книга: дар леса" in ForeverHowToPlay_{esES,ruRU} r.~555/552 → meet item 17682 per locale.
-
-🧱 **PRIEST-CONTROLERONDE (bezig)** — Rob: *"daarna hadden we, geloof ik, de Priest nog even over"*. Power Infusion
-   overgeslagen (alleen genoteerd als "PI — na 16 dec opnieuw" in de rapporten). Rapporten `docs/forever/
-   PRIEST_CONTROLERONDE_{A,B}{1,2,3}_2026-12-13.md` (A1 0F/4T, B1 0F/4T, A2 0F/4T, B2 1F/2T, A3 5F/1T, B3 2F/3T).
-   Gebouwd in en+nl (overige talen NOG NIET, behalve het id in FWADV_PRI_5 = alle talen):
-   - **Vampiric Embrace 25 i.p.v. 30** (HowToPlay r.371 + r.770; TalentNext-commentaar SETTLED). Online onderzoek
-     `PRIEST_VAMPIRIC_EMBRACE_LEVEL_2026-12-13.md`; Sparring 13-12 koos optie B op Robs *"We moeten voorlopig dat de
-     priest zo laten n of goed online checken"* (Sparring's lezing, Rob mag terugdraaien). TESTLIJST-punt.
-   - FRACE_GNO_C_PRI: Eureka niet op Power Word: Shield (A3+B3). FWADV_PRI_5 `<S:6057>` (Mage) → `<S:14524>` (A3+B3),
-     ForeverWeapons-commentaar r.437. FMAC_S_PRIEST_RENEW "cheaper Rank 5 (from level 32)" (A2+B2).
-     FMAC_S_PRIEST_INNERFOCUS "your next spell costs no mana and gets 25% more crit chance" (A2+B2).
-   - "60: nothing new for this role" → "and Prayer of Spirit (block D): Divine Spirit for your whole group; it costs a
-     Sacred Candle" in ALLE DRIE Priest-rolblokken (A1+B1 voor één blok; Prayer of Spirit krijgt elke Priest).
-   ✅ Derde check (`PRIEST_DERDE_CHECK_DEEL{1,2}_2026-12-13.md`) gebouwd: SW: Death "30% of your maximum health"
-   (A3's 50% = SoD-kopie 401955; trainer-ranks 32/40/48/56, "from 32" KLOPT); Shadowform verlaten = "right-click the
-   Shadowform icon at the top right" (HowToPlay r.373, Block_Priest r.94 why, FHOWTO_EARLY_HEAL_SFB_FMT — nog steeds
-   3× %s, dus geen code-wijziging); FRACE_PRI_OWN: Elune's Grace + Confounding Flash hebben geen trainer-ranks;
-   Prayer of Healing "heals the player you pick and their group" (r.369); TalentNext Shadow-note "(the talent opens
-   at 25)". KLOPT: "both from a quest", perk-zin r.728/749. Alle talen: mh-writer (van ons), esMX geen eigen regels.
-   ⏭️ **Keuze bij Sparring (open):** MH's Shadow-volgorde (TalentNext PRIEST [3], MMOJUGG) zet Wand Specialization 2
-   eerst → Mind Flay 22 / VE 27 / Shadowform 42 terwijl de tekst 20/25/40 zegt. A) Wand Spec ná Shadowform (advies),
-   B) extra regel. Zonder antwoord: laten staan.
-   ⏭️ **Priest-releasepoort nog doen** (zinnenlijst zoals RELEASEPOORT_DRUID_ZINNEN, 2 delen × A/B).
-   ⏭️ Open, niet gemeten: esES noemt VE "Unirse a vampírica" (esMX "Abrazo vampírico"); pt/fr FDG_HY_7 schrijft
-   Elune's Grace anders dan gemeten ("Graça de Eluna"/"Grâce d’Élune" ↔ "A graça de Eluna"/"Grâce d'Elune").
-   ⏭️ Alle classes: "N at the earliest" in de class-blokken noemt de Talented-perk niet (derde check deel 2 punt 2);
-   bewust niet alleen voor de Priest aangepast — als het moet, één keer voor alle classes.
-
-🧱 **Upgrade-venster "te smal" = vals alarm van lint [28]** (Sparring 13-12 vroeg het te repareren). GEMETEN:
-   PICKUP_WIN_HEAD/FOOT zijn 296 px (`WIN_W - 24`, PickupUpgrade.lua r.263), wrappen, en Layout/Remeasure laten het
-   venster meegroeien. De fout zat in `tools/button_width_check.py`: de helper-scan liep door na de `end` van
-   `local function line()` en gaf die f.skip's 120 px (r.335). Nu stopt de scan bij de `end` met dezelfde inspringing.
-   Na de fix: 38 knoppen gecheckt (was 40), PickupUpgrade weg, bewijs + tegenbewijs True. Geen spelwijziging, geen test.
-   Over: routeBtn ruRU ~2 px (schatting, laten staan).
 
 
 ## 📌 Ouder, maar nog niet af — staat in `docs/NEXT_SESSION_ARCHIVE.md`

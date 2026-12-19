@@ -582,7 +582,7 @@ ns.FOREVER_DGUIDE = {
 				names = { deDE = "Agathelos der Tobende", frFR = "Agathelos l'Enragé", esES = "Agathelos el Furioso", esMX = "Agathelos el Furioso", ptBR = "Agathelos, o Furioso", ruRU = "Агателос Свирепый" },
 				does = { "FDG_RFK_5_D1", "FDG_RFK_5_D2" },
 				tip = "FDG_RFK_5_T",
-				-- src: hard 2x WH+WT (MOB ook); enrage 2x WH+MOB; tip 2x IV+WH
+				-- src: hard 2x WH+WT (MOB ook); tip 2x IV+WH. 19 Dec 2026 (DGCHECK_R6_B): D2 = player knocked down as if dead, T = rampage stuns everyone close (Hearthproof RFK; spells 8555/8285 DB2); the old "enrage" D2 and "hybrids" tip replaced
 			},
 			{ npc = 4421, encounter = 2778, name = "Charlga Razorflank",
 				names = { deDE = "Charlga Klingenflanke", frFR = "Charlga Trancheflanc", esES = "Charlga Filonavaja", esMX = "Charlga Filonavaja", ptBR = "Charlga Talhaflanco", ruRU = "Чарлга Остробок" },
@@ -649,9 +649,10 @@ ns.FOREVER_DGUIDE = {
 			},
 			{ npc = 6487, encounter = 447, name = "Arcanist Doan", part = "FDGP_LIBRARY",
 				names = { deDE = "Arkanist Doan", frFR = "Arcaniste Doan", esES = "Arcanista Doan", esMX = "Arcanista Doan", ptBR = "Arcanista Doan", ruRU = "Чародей Доан" },
-				does = { "FDG_SM_7_D1", "FDG_SM_7_D2", "FDG_SM_7_D3" },
+				does = { "FDG_SM_7_D1", "FDG_SM_7_D2", "FDG_SM_7_D3", "FDG_SM_7_D4" },
 				tip = "FDG_SM_7_T",
 				-- src: schaap + silence 2x IV+WH (WT, GG ook); grote ontploffing 2x IV+WH (WT, GG, WFDB ook); kist + sleutel 2x IV+WH (WT, MOB, FDJ ook); tip 2x IV+WH (WT: de kamer uit)
+				-- D4 (19 Dec 2026, DGCHECK_R7_B): quest 96800 Past Due, Wowhead Forever + Destructoid, Method, wowfwiki, WH Library guide; where the book lies differs per source, so the text says so
 			},
 			{ npc = 3975, encounter = 448, name = "Herod", part = "FDGP_ARMORY",
 				names = { deDE = "Herod", frFR = "Hérode", esES = "Herod", esMX = "Herod", ptBR = "Herodes", ruRU = "Герод" },
@@ -673,9 +674,10 @@ ns.FOREVER_DGUIDE = {
 			},
 			{ npc = 3977, encounter = 450, name = "High Inquisitor Whitemane", part = "FDGP_CATHEDRAL",
 				names = { deDE = "Hochinquisitor Whitemane", frFR = "Grand Inquisiteur Whitemane", esES = "Alta inquisidora Melenablanca", esMX = "Alta inquisidora Melenablanca", ptBR = "Alta-inquisidora Cristalba", ruRU = "Верховный инквизитор Вайтмейн" },
-				does = { "FDG_SM_11_D1", "FDG_SM_11_D2" },
+				does = { "FDG_SM_11_D1", "FDG_SM_11_D2", "FDG_SM_11_D3" },
 				tip = "FDG_SM_11_T",
 				-- src: komt na Mograine 2x IV+WH (WT, GG, FDJ ook); slaap + opwekken + vol leven 2x IV+WH (GG, WFDB ook); tip 2x IV+WH (WFDB ook)
+				-- D3 (19 Dec 2026, DGCHECK_R7_B): Mograine's loot lost if Whitemane dies before she raises him: Wowhead Forever Dungeon Journal + wow-forever.gg (maybe one origin)
 			},
 		},
 		loot = {
@@ -685,7 +687,7 @@ ns.FOREVER_DGUIDE = {
 			{ item = 7713, boss = 6487, role = "FDG_SM_L4", part = "FDGP_LIBRARY" }, -- src: WHT Dropped by + FC + IV (WH noemt hem ook)
 			{ item = 7710, boss = 3974, role = "FDG_SM_L5", part = "FDGP_LIBRARY" }, -- src: WHT Dropped by + FC + IV
 			{ item = 274293, boss = 6487, role = "FDG_SM_L6", part = "FDGP_LIBRARY" }, -- src: WHT Dropped by + FC + IV
-			{ item = 7717, boss = 3975, role = "FDG_SM_L7", part = "FDGP_ARMORY" }, -- src: WHT Dropped by + FC + IV + WH
+			{ item = 7717, boss = 3975, role = "FDG_SM_L7", part = "FDGP_ARMORY" }, -- src: WHT Dropped by + FC + IV + WH; slow: DB2 spell 9632 (80%), 19 Dec 2026
 			{ item = 7719, boss = 3975, role = "FDG_SM_L8", part = "FDGP_ARMORY" }, -- src: WHT Dropped by + FC + IV + WH
 			{ item = 274295, boss = 3975, role = "FDG_SM_L9", part = "FDGP_ARMORY" }, -- src: WHT Dropped by + IV (FDJ ook; FC en de WH-loottabel noemen hem niet)
 			{ item = 7726, boss = 3976, role = "FDG_SM_L10", part = "FDGP_CATHEDRAL" }, -- src: WHT Dropped by + FC + IV + WH
@@ -1050,6 +1052,7 @@ ns.FOREVER_DGUIDE = {
 		},
 		loot = {
 			{ item = 17744, boss = 13282, role = "FDG_MARA_L1", part = "FDGP_ORANGE_SIDE" }, -- src: WHT Dropped by + FC + CQ
+			{ item = 17719, boss = 13601, role = "FDG_MARA_L5", part = "FDGP_PURPLE_SIDE" }, -- src: WHT 16 Dec (Gizlock, 31.74%) + CQ 9 Dec; DGCHECK_R8_B, added 19 Dec 2026
 			{ item = 17752, boss = 12236, role = "FDG_MARA_L2", part = "FDGP_PURPLE_SIDE" }, -- src: WHT Dropped by + FC + CQ
 			{ item = 17738, boss = 12225, role = "FDG_MARA_L3", part = "FDGP_POISON_FALLS" }, -- src: WHT Dropped by + FC + CQ
 			{ item = 17715, boss = 12201, role = "FDG_MARA_L4", part = "FDGP_EARTH_SONG_FALLS" }, -- src: WHT Dropped by + FC + CQ
