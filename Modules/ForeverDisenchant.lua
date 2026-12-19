@@ -9,7 +9,12 @@ local _, ns = ...
 	Research: docs/forever/DISENCHANT_2026-11-18.md (mh-research + a second, independent Opus check). In short:
 	- GEMETEN (DB2 Forever 1.60.1.70959, ItemDisenchantLoot): only weapons (class 2) and armor (class 4) of quality 2-4
 	  (green, blue, purple) have a result row, per item-level band (ForeverDisenchantData.lua BRACKETS). SkillRequired
-	  is 0 on every row: in Forever no skill gate (AFGELEID; guide + wiki agree), so the line says yes or no.
+	  is 0 on every row (also 1.60.1.71542, 19 Dec 2026). That alone proves nothing: Classic Era 1.15.9 has 0 on every
+	  row too, yet Classic does gate disenchanting by skill (the gate lives on the server). In Forever there is no skill
+	  gate: GEMETEN in creator tests (Kaychak, beta, 1 Nov 2026; We Ding Again, live, 8 Nov 2026: a blue item with
+	  required level 52 at skill 1); Blizzard has not said it outright. Two research rounds agreed, 19 Dec 2026
+	  (mh-research-a + mh-research). The "What to Disenchant" addon shows no skill gate either (CurseForge page and
+	  changelogs, 19 Dec). So the line says yes or no.
 	- GEMETEN: ItemSparse Flags_0 bit 0x8000 (TrinityCore ITEM_FLAG_NO_DISENCHANT) on 1615 items (PvP rank gear,
 	  insignia, enchanter wands, costume sets) → "no". That the server uses the bit = AFGELEID.
 	- No sell price: TrinityCore refuses those; Forever's server NOT measured → "probably, not sure", never "no".
