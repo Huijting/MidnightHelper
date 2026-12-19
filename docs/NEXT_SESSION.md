@@ -64,7 +64,7 @@ Rob reist terug uit Londen; vragen via Sparring 19-12. Ochtend: pull 6336d89 →
   (Engelse woorden + FWV_WIN_TITLE/INTRO/GREENCH = clientnamen per taal); context FWV_OPEN_BTN of FWV_SEARCH_OFF.
   Midnight Codex searchKeys + "winterveil" + Greatfather per taal. Rob: rare-knop gaf geen fout meer ("ik kreeg dit keer
   geen foutmelding"); of hij ook target, vraagt Sparring na.
-- 🐞 Rare-venster Target-knop (Rob 19 dec ~19:12, BugGrabber Forever: ADDON_ACTION_FORBIDDEN TargetUnit, self =
+- ✅ GETEST 19 dec (Rob via Sparring: geen fout + op "werd hij echt je target?" letterlijk *"ja"*) — Rare-venster Target-knop (Rob 19 dec ~19:12, BugGrabber Forever: ADDON_ACTION_FORBIDDEN TargetUnit, self =
   MidnightHelperForeverRareTarget, unit nameplate7, geen MH-regel in de stack). GEMETEN: de enige MH-secure-knop met een
   tweede template (UIPanelButtonTemplate); ForeverPartyPanel targett met een kale SecureActionButtonTemplate en werkt.
   AFGELEID: de scripts van UIPanelButtonTemplate besmetten de klik (ook waarom de macrotext van 5 dec faalde). GEBOUWD:

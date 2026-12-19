@@ -42,8 +42,8 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 - [ ] Midnight-zoekbalk: typ `winter veil` of `winterveil`. De Codex-kaart "Feast of Winter Veil 2026" komt; klik: het Codex opent op die kaart.
 
 ## 19 dec (rare-venster: Target-knop zonder fout) — FOREVER (`/reload` is genoeg)
-- [ ] Bij de volgende rare: klik in het rare-venster op **Target** (rode knop links onder). Je target de rare, en er komt GEEN BugSack-fout "tried to call the protected function TargetUnit()". De knop ziet er nu anders uit: rood vlak met witte rand, zonder de gewone Blizzard-knoprand.
-- [ ] Werkt het niet: typ `/mh rares why` en stuur de regels "Target button" en "Target button holds: type=… unit=…" mee.
+- [x] ✅ GETEST 19 dec (Rob via Sparring 19-12: geen foutmelding, en op "werd hij echt je target? Zag je zijn portret bovenaan je scherm?" letterlijk *"ja"*). Bij de volgende rare: klik in het rare-venster op **Target** (rode knop links onder). Je target de rare, en er komt GEEN BugSack-fout "tried to call the protected function TargetUnit()". De knop ziet er nu anders uit: rood vlak met witte rand, zonder de gewone Blizzard-knoprand.
+- [x] (niet nodig: het werkte) Werkt het niet: typ `/mh rares why` en stuur de regels "Target button" en "Target button holds: type=… unit=…" mee.
 
 ## 19 dec (Winter Veil: uitleg en beloningen) — FOREVER + MIDNIGHT (`/reload` is genoeg)
 - [ ] Forever, `/mh winterveil`: bovenaan in het venster (in goud) 3 zinnen wat het feest is: 15 december tot 2 januari, Greatfather Winter in Ironforge en Orgrimmar, cadeaus onder de boom op 25 december. Daaronder de stappen. Past alles, en kun je scrollen tot de laatste stap?
