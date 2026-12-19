@@ -28,6 +28,22 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 19 dec 2026 — Forever: teksten bijgewerkt na Blizzards hotfixes van 15, 17 en 18 dec
+- Tag + commit:   geen tag / 4c55dca, c093fdb en de commit van deze regel
+- Status:         alleen op main
+- Mag op de site: nee (niet getest; pas bij de volgende release)
+- Speler ziet:    Camping: een kampbuff gaat niet meer weg door een class-buff, hij geeft dan 0 en werkt daarna weer;
+                  Camp Chair botst ook met Leader of the Pack. Riding: een paladin of warlock die na de class quest op
+                  40 nog geen Apprentice Riding heeft, krijgt het gratis bij Lord Grayson Shadowbreaker / Danitha Morr
+                  (paladin) of Zevrost / Ursula Deline (warlock); MH noemt daar geen "100 gold" meer. Andere classes
+                  betalen nog gewoon bij de riding trainer. Class-tuning: Riptide (8 s cooldown, Chain Heal 50% meer,
+                  heelt meteen), Power Infusion (de Priest krijgt hem altijd ook), Soul Warding (60% minder mana).
+                  ⚠️ Staat op de site nog iets over "100 gold voor paladins" of "camp buff weg bij een classbuff", dan
+                  is dat bij de volgende release verouderd.
+- Knoplabels:     geen
+- Commando's:     /mh play (How you play), Do this now, Wat is wat (FWIW_RIDING_B)
+- Spel:           Forever
+
 ## 18 dec 2026 — Midnight: Winter Veil-kaart in de Codex
 - Tag + commit:   geen tag / zie de commit van deze regel
 - Status:         op main (18 dec 2026, Robs ja: "Ja doe maar"), ongetest in het spel

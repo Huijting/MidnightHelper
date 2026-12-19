@@ -51,6 +51,7 @@ Bazengids (`/mh bosses`, of target een baas in de dungeon).
 ## 19 dec (Camping en gratis Apprentice Riding, na Blizzards hotfix van 17 en 18 dec) — FOREVER (`/reload` is genoeg)
 - [ ] Camping: typ `/mh play`. Het venster "How you play" opent; zoek het stuk **Camping**. De regel **Clashes** zegt nu: zolang je de class-buff hebt, geeft die kampbuff niets, maar hij blijft staan en werkt weer als de class-buff weg is. Bij **Camp Chair** staat nu "Moonkin Aura and Leader of the Pack". Klopt dat met wat je ziet als een druid je buffs geeft? (De kampbuff hoort te blijven staan.)
 - [ ] Paladin op 40 mét Warhorse maar zonder riding: "Do this now" noemt nu Lord Grayson Shadowbreaker in Stormwind of Danitha Morr in Bandarion Keep (gratis), niet meer "about 100 gold". Werkt het echt gratis bij die NPC?
+- [ ] (later op 19 dec) "Wat is wat" → Riding: noemt nu ook dat Grayson/Danitha (paladin) en Zevrost/Ursula Deline (warlock) Apprentice Riding gratis geven. En de tip "Save gold for riding" (New choices / Five things) voor een paladin noemt geen 100 goud meer.
 - [ ] Warlock op 40: "Do this now" (Felsteed-regel) en in `/mh play` de regel op level 40 noemen nu ook Zevrost in Orgrimmar of Ursula Deline in Stormwind (gratis).
 - [ ] Op een Duitse, Franse, Spaanse, Portugese of Russische client: dezelfde regels in die taal, met de namen van jouw spel (bv. Duits "Rudelführer").
 
