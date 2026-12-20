@@ -26,6 +26,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever: "je slaapzak is klaar" in Do this now (Rob, 20 dec) — ✅ JA (Rob via Sparring 20-12, letterlijk: *"zoals bij Do This Now, zouden we daar moeten vermelden dat onze rested XP is expired en dat we eventueel onze sleeping bag (als we die natuurlijk hebben) kunnen gebruiken als opmerking?"*; uitwerking op Sparrings advies) · GEBOUWD 20 dec, wacht op test (TESTLIJST "20 dec (slaapzak klaar …)")
+- Eén regel als de Cozy Sleeping Bag in je tassen zit, geen cooldown heeft, en Well-Rested (de buff van de slaapzak) weg is. Niet in gevecht/dungeon, niet op max level, niet als je al bij een slaapzak staat.
+- Bewust gescheiden van de gewone rested XP (herberg/stad, ForeverRestXP.lua); de tekst zegt dat.
+- Idee gezien bij Polestar (XP-regel); niets overgenomen.
+- Spel: F · Voor wie: N (AFGELEID).
+
 ### Kerstthema: winterjasje + aftellen naar oud en nieuw, beide spellen (Rob, 20 dec) — ✅ JA (Rob via Sparring 20-12, letterlijk: *"a en b"*, *"graag ook voor de midnight versie :)"*, over de plaatjes *"en de kerst sfeer is goed"*) · GEBOUWD 20 dec, wacht op test (TESTLIJST "20 dec (kerst: …)")
 - A: logo met kerstmuts, hulst-hoeken + lint (Midnight goud, Forever koper), sneeuw op knoppen; 15 dec - 2 jan (pc-datum).
 - B: 31 dec vanaf 22:00 een klokje tot middernacht (pc-klok), om 0:00 vuurwerk; stil in gevecht/instance.

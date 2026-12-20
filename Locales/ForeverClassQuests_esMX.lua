@@ -368,6 +368,7 @@ for k, v in pairs({
 	FCQ_RB_TIP_SWIM = "mar adentro, en la plataforma petrolífera: bebe la poción de la misión (nadar más rápido) y nada hacia el sur, más allá de la primera isla, hasta la plataforma; sube por la rampa hasta arriba. Nadas por la zona de fatiga, así que no te detengas. Los jugadores dicen que otros efectos de nado no se suman a la poción. ¿Perdiste la poción? Un vendedor de Bahía del Botín vende una nueva.",
 	FCQ_MOUNT_BODY = "Desde el nivel %d, el instructor de equitación de tu raza en %s te da una misión: aprender a montar. Eso se lo compras al instructor: 100 de oro (90 de oro cuando tu reputación con la facción de tu raza sea Honorable). Entrega esa misión al vendedor de monturas que está cerca (Cielonatos: al mismo instructor), que te da una segunda misión. Mira las monturas que hay allí y elige una: esa montura es gratis.",
 	FCQ_OBJ_MOUNT_LEARN = "Aprende a montar aquí: 100 de oro (90 de oro en Honorable)",
+	FCAMP_BAG_READY_FMT = "Se acabó %s de tu bolsa de dormir (el beneficio de experiencia de la propia bolsa, no el descanso de una posada). Tu %s ya está lista otra vez: extiéndela y acuéstate en ella 3 minutos para obtener +3%% de experiencia.",
 	FCAMP_BAG_SLEEP_FMT = "Estás junto a una bolsa de dormir: acuéstate dentro. Cada minuto da una acumulación de %s (+1%% de experiencia cada una); tienes %d de %d.",
 	FCAMP_BAG_MOUNTED = "Estás junto a una bolsa de dormir, pero sobre una montura: bájate primero, no puedes dormir en ella sobre una montura.",
 	FDG_DROWN_2_D1 = "Dos sacerdotisas escamasalada lo sanan.",

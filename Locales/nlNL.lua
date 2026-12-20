@@ -6792,6 +6792,7 @@ ns._mhLocales.nlNL = {
 	FPARTY_DUR_SW = "Seconden op het groepspaneel",
 	FPARTY_DUR_SW_DESC = "Een getal op de gekleurde rand van het groepspaneel: hoeveel seconden de debuff nog duurt. Het spel telt af.",
 	FCAMP_SIT_FMT = "Er is een kampvuur bij je: ga er dichtbij zitten (craften mag, lopen niet). Na 1 minuut %s krijg je 1 uur %s.",
+	FCAMP_BAG_READY_FMT = "%s van je sleeping bag is weg (de eigen XP-buff van de sleeping bag, niet de rested XP van een herberg). Je %s is weer klaar: rol hem uit en lig er 3 minuten in voor +3%% experience.",
 	FCAMP_BAG_SLEEP_FMT = "Je staat bij een sleeping bag: ga erin liggen. Elke minuut geeft een stapel %s (+1%% experience per stapel); je hebt er %d van %d.",
 	FCAMP_BAG_MOUNTED = "Je staat bij een sleeping bag, maar je zit op een mount: stap eerst af, op een mount kun je er niet in slapen.",
 	FDONOW_WEAP_ONE = "Je kunt nu 1 nieuwe wapenvaardigheid leren.",

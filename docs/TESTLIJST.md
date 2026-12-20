@@ -35,6 +35,14 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 20 dec (slaapzak klaar: regel in Do this now) — FOREVER (`/reload` is genoeg)
+Voor een character onder level 60 dat de Cozy Sleeping Bag in zijn tassen heeft.
+- [ ] Is de slaapzak klaar (geen cooldown) en heb je geen Well-Rested op je? Dan zegt "Do this now": "Your sleeping bag's Well-Rested is gone (the bag's own XP buff, not the rested XP from an inn). Your Cozy Sleeping Bag is ready again: unroll it and lie in it for 3 minutes for +3% experience."
+- [ ] Rol hem uit: de regel wordt "You are at a sleeping bag: lie down in it …". Na het slapen (Well-Rested op je) is de regel weg. Het komt pas terug als de buff weg is én het uur cooldown voorbij is.
+- [ ] In een dungeon, in een gevecht of op level 60 komt de regel niet.
+- [ ] Typ `/mh camp`: de regel "sleeping bag reminder: … — <reden>" zegt waarom hij wel of niet komt (bv. "bag on cooldown, 42 min left" of "you still have Well-Rested (3)").
+- [ ] Duitse/Franse/Spaanse/Portugese/Russische client: de buff- en itemnaam van jouw spel.
+
 ## 20 dec (kerst: winterjasje en aftellen naar oud en nieuw) — MIDNIGHT + FOREVER (HERSTART nodig: nieuw bestand)
 Nieuw bestand WinterTheme.lua en nieuwe plaatjes: **het spel helemaal herstarten**, een `/reload` is niet genoeg.
 ⚠️ Ronde 2 (20 dec, na Robs eerste test: hulst onzichtbaar, muts niet te zien, sneeuw over de letters): weer een nieuw

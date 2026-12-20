@@ -28,6 +28,17 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 20 dec 2026 — Forever: "je slaapzak is klaar" in Do this now
+- Tag + commit:   geen tag / de commit van deze regel
+- Status:         alleen op main
+- Mag op de site: nee (niet getest, nog geen tag)
+- Speler ziet:    In "Do this now" een regel als je Cozy Sleeping Bag klaar is en zijn buff Well-Rested weg is: rol
+                  hem uit en lig er 3 minuten in voor +3% XP. Niet in een gevecht of dungeon, niet op level 60. Dit is de
+                  buff van de slaapzak, niet de gewone rested XP van een herberg.
+- Knoplabels:     geen (tekst FCAMP_BAG_READY_FMT)
+- Commando's:     /mh camp (diagnose)
+- Spel:           Forever
+
 ## 20 dec 2026 — 5.21.1: kerst (winterjasje en aftellen naar oud en nieuw)
 - Tag + commit:   v5.21.1 / 4733211
 - Status:         staat op CurseForge (GEMETEN 20 dec 2026 ~10:28 UTC, CurseForge-API mods/1528577/files:

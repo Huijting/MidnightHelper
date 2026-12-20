@@ -9483,7 +9483,9 @@ ns._mhLocales.enUS = {
 	-- Camping step 1 (ForeverCamp.lua, 17 Nov 2026). %s = the client's names of Welcoming Campfire and Camp Benefits.
 	FCAMP_SIT_FMT = "There is a campfire near you: sit down close to it (crafting is fine, walking is not). After 1 minute of %s you get %s for 1 hour.",
 	FCAMP_BAG_SLEEP_FMT = "You are at a sleeping bag: lie down in it. Every minute gives one stack of %s (+1%% experience each); you have %d of %d.",
-	FCAMP_BAG_MOUNTED = "You are at a sleeping bag, but on a mount: get off first, you cannot sleep in it while mounted.",
+	-- 20 Dec 2026 (ForeverCamp.lua BagReadyLine): %1 = the client's name of Well-Rested, %2 = the bag's item name.
+	FCAMP_BAG_READY_FMT = "Your sleeping bag's %s is gone (the bag's own XP buff, not the rested XP from an inn). Your %s is ready again: unroll it and lie in it for 3 minutes for +3%% experience.",
+	FCAMP_BAG_MOUNTED ="You are at a sleeping bag, but on a mount: get off first, you cannot sleep in it while mounted.",
 	FDONOW_WEAP_ONE = "You can learn 1 new weapon skill now.",
 	FDONOW_WEAP_MANY_FMT = "You can learn %d new weapon skills now.",
 	-- 12 Dec 2026 (Rob via Sparring: weapon skills, all classes). %s = the direction's name (talent tree); ns.ForeverWeaponsAdvice.

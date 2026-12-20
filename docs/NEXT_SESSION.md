@@ -78,6 +78,14 @@
 - ✅ TAG v5.21.1 op 4733211 (Sparring: notes nagelezen, "TAG"; grond Robs go hierboven). Release-actie run 50610508373
   groen, GitHub-release met beide zips (GEMETEN). ✅ STAAT OP CURSEFORGE (CF-API ~10:28 UTC: beide zips, GEMETEN);
   SITE_SEIN bijgewerkt, Sparring seint de site-chat.
+- ✅ GEBOUWD (na 5.21.1, voor de volgende versie): "slaapzak klaar"-regel in Forever Do this now (Rob via Sparring:
+  *"… dat onze rested XP is expired en dat we eventueel onze sleeping bag … kunnen gebruiken als opmerking?"*).
+  ForeverCamp.lua BagReadyLine + ns.ForeverCampFireLine (de oude kampvuurregels, ongewijzigd). Volgorde: bij een slaapzak
+  ("lie down") > bij een kampvuur > deze herinnering. GEMETEN Forever DB2 71542: 211527 is GEEN toy (Toy 22 rijen),
+  Unroll Bag 429961 cooldown 1 uur (ItemEffect CategoryCoolDownMSec 3600000; controle 8690), slaapzak ligt 20 min,
+  Well-Rested 429959 duurt 2 uur. De cooldown leest MH uit de client (C_Container.GetItemCooldown), niet uit een getal.
+  Nieuw FCAMP_BAG_READY_FMT in enUS/nlNL/de/fr/es/pt/ru + esMX (door ons; "Erholt/Reposé/Descansado/Бодрость" zoals
+  FREST_WIN_TITLE). /mh camp: regel "sleeping bag reminder: … — reden". Test (scratch bag_test.lua) 10/10 OK; check_drift 0.
 - Controles site-chat (20 dec): (1) deDE Blackrock Depths = "Blackrocktiefen" GEMETEN (gamedata Map 230, Forever
   1.60.1.71542 deDE; positieve controle Map 189 = "Scharlachrotes Kloster"): onze tekst klopt, niets veranderd.
   (2) "Home page" in de 5.21.0-notes: GEMETEN (WindowStack.lua r.26/56) gaat de HOME-knop in Forever naar het

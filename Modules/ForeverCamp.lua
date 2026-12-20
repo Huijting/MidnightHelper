@@ -21,6 +21,7 @@ local _, ns = ...
 	    Rob's first test ("are 1229741 and 1283391 readable?"). Silence must be visible (CLAUDE.md).
 	Buff names come from the client (C_Spell.GetSpellName), so every language shows its own game name.
 	Later steps (after Rob's test): the explanation card (ForeverProfGuide "version B"), the profession hint, tooltips.
+	20 Dec 2026: a reminder when your Cozy Sleeping Bag is ready and its Well-Rested is gone (BagReadyLine, see there).
 ]]
 
 if not ns.IS_FOREVER then
@@ -127,7 +128,85 @@ local function BagLine(st)
 	return ns:L("FCAMP_BAG_SLEEP_FMT"):format(SpellName(AURA.wellRested), n, WELL_RESTED_MAX), "in the bag's area, stacks " .. n
 end
 
+--[[
+	20 Dec 2026 — "your sleeping bag is ready" (Rob via Sparring 20-12, letterlijk: "zoals bij Do This Now, zouden we
+	daar moeten vermelden dat onze rested XP is expired en dat we eventueel onze sleeping bag (als we die natuurlijk
+	hebben) kunnen gebruiken als opmerking?"). Idea seen in Polestar's XP line; nothing taken from it.
+	NOT the rested XP of an inn (ForeverRestXP.lua): this is the bag's own buff Well-Rested, and the text says so.
+	GEMETEN 20 Dec 2026, Forever DB2 1.60.1.71542:
+	  - item 211527 is NOT a toy (Toy has 22 rows, 211527 not among them): it lives in your bags -> GetItemCount;
+	  - its spell 429961 Unroll Bag has a 1-hour category cooldown (ItemEffect CategoryCoolDownMSec 3600000; control row
+	    8690 Hearthstone in the same run) and the bag lies 20 minutes (SpellDuration 40 = 1200000 ms);
+	  - Well-Rested 429959 lasts 2 hours (SpellMisc DurationIndex 367 = 7200000 ms).
+	The line shows only when ALL of these hold (each one a reason in /mh camp): out of combat and calm (no dungeon/raid),
+	not at max level, the bag in your bags, its cooldown over (read from the client, not guessed), Well-Rested readable
+	AND absent, and you are not already at a bag (then BagLine says "lie down").
+]]
+local BAG_ITEM = 211527
+
+local function BagReadyLine(st)
+	if ns.IsCalm then
+		local calm, why = ns.IsCalm()
+		if not calm then
+			return nil, "sleeping bag reminder: " .. tostring(why)
+		end
+	end
+	local lvl = UnitLevel and UnitLevel("player") or 0
+	local okM, maxLvl = pcall(function()
+		return GetMaxPlayerLevel and GetMaxPlayerLevel() or 60
+	end)
+	maxLvl = (okM and type(maxLvl) == "number") and maxLvl or 60
+	if type(lvl) == "number" and lvl >= maxLvl then
+		return nil, "sleeping bag reminder: max level, XP buffs do nothing"
+	end
+	local count = 0
+	local getCount = (C_Item and C_Item.GetItemCount) or GetItemCount
+	if getCount then
+		local okC, n = pcall(getCount, BAG_ITEM)
+		count = (okC and type(n) == "number") and n or 0
+	end
+	if count < 1 then
+		return nil, "sleeping bag reminder: no Cozy Sleeping Bag in your bags"
+	end
+	if st.bagRest == true then
+		return nil, "sleeping bag reminder: you are at a bag already"
+	end
+	local getCd = (C_Container and C_Container.GetItemCooldown) or GetItemCooldown
+	if not getCd then
+		return nil, "sleeping bag reminder: no cooldown API (silent on purpose)"
+	end
+	local okD, start, dur = pcall(getCd, BAG_ITEM)
+	if not okD or type(start) ~= "number" or type(dur) ~= "number"
+		or (issecretvalue and (issecretvalue(start) or issecretvalue(dur))) then
+		return nil, "sleeping bag reminder: cooldown unreadable (silent on purpose)"
+	end
+	if start > 0 and dur > 1.5 then
+		local left = start + dur - (GetTime and GetTime() or 0)
+		if left > 0 then
+			return nil, ("sleeping bag reminder: bag on cooldown, %d min left"):format(math.ceil(left / 60))
+		end
+	end
+	local n = WellRestedStacks()
+	if n == nil then
+		return nil, "sleeping bag reminder: Well-Rested unreadable (silent on purpose)"
+	end
+	if n > 0 then
+		return nil, ("sleeping bag reminder: you still have %s (%d)"):format(SpellName(AURA.wellRested), n)
+	end
+	local bagName
+	local getName = C_Item and C_Item.GetItemNameByID
+	if getName then
+		local okN, nm = pcall(getName, BAG_ITEM)
+		if okN and type(nm) == "string" and nm ~= "" then
+			bagName = nm
+		end
+	end
+	return ns:L("FCAMP_BAG_READY_FMT"):format(SpellName(AURA.wellRested), bagName or ns:L("FWIW_SLEEPBAG_T")),
+		"sleeping bag reminder: bag ready, no Well-Rested"
+end
+
 --- The "Do this now" line, or nil plus the reason it stays silent.
+--- Order: at a bag ("lie down") > by a campfire ("sit down") > the bag reminder ("your bag is ready").
 function ns.ForeverCampNow()
 	if InCombatLockdown and InCombatLockdown() then
 		return nil, "in combat"
@@ -137,6 +216,19 @@ function ns.ForeverCampNow()
 	if bag then
 		return bag, bagWhy
 	end
+	local camp, campWhy = ns.ForeverCampFireLine(st)
+	if camp then
+		return camp, campWhy
+	end
+	local ready, readyWhy = BagReadyLine(st)
+	if ready then
+		return ready, readyWhy
+	end
+	return nil, tostring(campWhy) .. "; " .. tostring(readyWhy)
+end
+
+--- The campfire part of ForeverCampNow (unchanged rules of 17 Nov 2026).
+function ns.ForeverCampFireLine(st)
 	if st.nearby == nil then
 		return nil, "Campfire Nearby unreadable (silent on purpose)"
 	end
@@ -178,6 +270,10 @@ function ns.ForeverCampSlash()
 	print(("  sleeping bag: mounted %s, Well-Rested stacks %s — %s"):format(tostring(Mounted()),
 		tostring(WellRestedStacks()), tostring(bagWhy)))
 	probe.bag = { mounted = Mounted(), stacks = WellRestedStacks(), why = bagWhy }
+	-- 20 Dec 2026: the "your sleeping bag is ready" reminder, with its own reason (silence rule).
+	local ready, readyWhy = BagReadyLine(st)
+	print(("  sleeping bag reminder: %s — %s"):format(ready and "|cff40c040would show|r" or "silent", tostring(readyWhy)))
+	probe.bagReady = { show = ready and true or false, why = readyWhy }
 	print(("  \"Do this now\": %s — %s"):format(line and "|cff40c040shows a line|r" or "silent", tostring(why)))
 	probe.decision = line and "line" or "silent"
 	probe.why = why
