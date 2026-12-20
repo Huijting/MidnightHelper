@@ -78,6 +78,16 @@
 - ✅ TAG v5.21.1 op 4733211 (Sparring: notes nagelezen, "TAG"; grond Robs go hierboven). Release-actie run 50610508373
   groen, GitHub-release met beide zips (GEMETEN). ✅ STAAT OP CURSEFORGE (CF-API ~10:28 UTC: beide zips, GEMETEN);
   SITE_SEIN bijgewerkt, Sparring seint de site-chat.
+- ✅ GEBOUWD: Boss guide v2 deel a) (Rob via Sparring: *"en de boss window volg ik je advies"*). ForeverDungeonGuide.lua:
+  blokken dragen nu `part` (wing) en `owner` (baas); Fill maakt een tabrij (S.Button) per wing tussen kop en kaart (kaart
+  schuift 28 px omlaag), toont alleen de actieve wing (blokken zonder wing op elke tab), laat wing-koppen weg, en
+  klapt kaartjes: open = target/zoekhit (boss of item), anders de eerste baas van de tab; klik op de naamrij (nu een
+  Button met highlight) wisselt, die keuze wint (f.openSet, per sessie). Nieuwe target in een andere wing zet de tab één
+  keer om (f.autoTabKey). Kaartachtergrond per baas (vlak + goud streepje). Portret in het kaartje NIET: Forever DB2
+  Creature heeft 190 rijen zonder deze bazen (GEMETEN, geen display-id) en een PlayerModel in een ScrollFrame knipt niet
+  af (AFGELEID); muis-over-3D blijft. Test (scratch guide_test.lua): 28 pagina's + vensters 0 fouten; SM tabs/kaartjes/
+  klik gecontroleerd. b/c) rol-tips: tips-xhigh ronde A voor SM loopt (→ docs/forever/ROLTIPS_SM_A_2026-12-20.md),
+  daarna controleronde B, dan pas tekst + rol uit talenten.
 - ✅ GEBOUWD: schakelaar "Damage numbers over enemies" (Rob via Sparring: *"kunnen we dat als een knop in de settings
   zetten"*). CameraZoom.lua: ns.IsDamageNumbersOn / ns.SetDamageNumbers over 5 floatingCombatText…_v2-CVars; alleen
   namen die de client kent (C_CVar.GetCVarInfo), de stand = CombatDamage_v2 live gelezen, in gevecht wachten op

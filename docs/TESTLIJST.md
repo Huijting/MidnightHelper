@@ -35,6 +35,16 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 20 dec (Boss guide v2: tab per wing, kaartjes open/dicht) — FOREVER (`/reload` is genoeg)
+Open `/mh bosses` en kies **Scarlet Monastery**.
+- [ ] Onder de naam "Scarlet Monastery 30-46" een rij knoppen: Graveyard, Library, Armory, Cathedral. Eén is gemarkeerd. Klik een andere: alleen de bazen van die wing staan er; geen lange rol meer.
+- [ ] Elke baas is een kaartje (licht vlak met een goud streepje links). Een min-teken = open, een plus-teken = dicht. Open staat: de baas die je target, of (als je niemand target) de eerste baas van de wing.
+- [ ] Klik op de naam van een baas: het kaartje klapt open of dicht. Een kaartje dat je zelf dichtklapte, blijft dicht.
+- [ ] Target een baas in een andere wing (in de dungeon): de gids springt naar die wing en zet zijn kaartje open.
+- [ ] Muis op een baasnaam: het 3D-plaatje naast de gids komt nog. (Een plaatje ín het kaartje kan niet netjes: Forever heeft geen portret-gegevens van deze bazen, en een 3D-model in een schuiflijst tekent buiten de lijst.)
+- [ ] Een dungeon zonder wings (bv. Shadowfang Keep): geen knoppenrij, wel kaartjes.
+- [ ] Zoeken in de zoekbalk op een baas of item: de gids opent op de goede wing, met dat kaartje open.
+
 ## 20 dec (schakelaar: schadecijfers boven vijanden) — MIDNIGHT + FOREVER (`/reload` is genoeg)
 - [ ] Midnight: Settings, schakelaar **Damage numbers over enemies**. Hij staat zoals het spel nu staat (bij jou in Midnight: uit, want je Config.wtf had al 0). Zet hem aan: sla een vijand, de cijfers vliegen weer. Uit: weg. Geen `/reload` nodig.
 - [ ] Forever: Quiet helpers, dezelfde schakelaar (naast Camera further away). Zelfde test. Zoekbalk: `damage numbers` of `fct` vindt hem.

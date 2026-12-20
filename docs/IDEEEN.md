@@ -43,9 +43,9 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Beide met een schakelaar; `/mh xmas` (diagnose) en `/mh xmas test`. Voor 5.21.1 (vóór ~23 dec).
 - Spel: M+F · Voor wie: N+V (AFGELEID).
 
-### Forever bazengids: opmaak kan nog beter (Rob, 20 dec) — ⏳ NA DE RELEASE (Rob via Sparring 20-12, letterlijk: *"Dit ziet er veel beter uit, maar kan beter 🙂 maar dat doen we na de release"*)
-- Wat: de nieuwe opmaak van 5.21.0 (koppen per wing, waarschuwing, buit onder de baas) verder verbeteren.
-- Hoe: nog niet gekozen; Rob kiest straks via Sparring wat beter moet. Niets gebouwd.
+### Forever bazengids: opmaak kan nog beter (Rob, 20 dec) — ✅ JA (Rob via Sparring 20-12, letterlijk: *"en de boss window volg ik je advies"*; eerder *"Dit ziet er veel beter uit, maar kan beter 🙂 maar dat doen we na de release"*) · v2 deel a) GEBOUWD 20 dec, wacht op test (TESTLIJST "20 dec (Boss guide v2 …)")
+- a) Tab per wing, elke baas een kaartje dat open/dicht klikt (target/zoekhit/eerste baas open). Portret ín het kaartje: NIET (geen display-ids in Forever-data, GEMETEN; 3D in een schuiflijst knipt niet af, AFGELEID); het 3D-plaatje bij muis-over blijft.
+- b/c) Rol-tips: zie het punt hieronder; onderzoek Scarlet Monastery loopt (tips-xhigh ronde A).
 - Spel: F · Voor wie: N+V (AFGELEID).
 
 ### Forever bazengids: tips per rol, tank / dps / healer (Rob, 20 dec) — ❓ OPEN (Rob via Sparring 20-12, letterlijk: *"we kunnen natuurlijk ook de tank dps en healer tips toevoegen"*)

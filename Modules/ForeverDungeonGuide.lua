@@ -407,9 +407,14 @@ function ns.ForeverDungeonGuideText(map, split)
 		parts[#parts] = nil
 	end
 	local blocks = {}
+	-- v2 (20 Dec 2026, Rob via Sparring: "en de boss window volg ik je advies"): every block knows its wing (`part`, for
+	-- the wing tabs) and the boss it belongs to (`owner`, for the cards that fold open and shut). Top lines, the loot
+	-- section without a boss and the foot have neither: they show on every tab.
+	local curPart, curOwner
 	local function add(kind, text, extra)
 		local blk = extra or {}
 		blk.kind, blk.text = kind, text
+		blk.part, blk.owner = curPart, (kind ~= "boss" and kind ~= "wing") and curOwner or nil
 		blocks[#blocks + 1] = blk
 		return blk
 	end
@@ -464,8 +469,10 @@ function ns.ForeverDungeonGuideText(map, split)
 		-- A wing starts: a header of its own (an FDGP_* key, translated; PartName); the window draws a rule under it.
 		if b.part and b.part ~= part then
 			part = b.part
-			add("wing", PartName(part))
+			curPart = part
+			add("wing", PartName(part), { partKey = part })
 		end
+		curOwner = b
 		-- extraNpc: Sneed's Shredder marks Sneed too (second check, 18 Nov 2026).
 		local here = IsBoss(b, targetNpc)
 		local head = ("%d. %s"):format(i, BossName(b))
@@ -499,6 +506,7 @@ function ns.ForeverDungeonGuideText(map, split)
 			end
 		end
 	end
+	curPart, curOwner = nil, nil -- what follows belongs to no wing and no boss: it shows on every tab
 	if #lootRest > 0 then
 		add("section", ns:L("FDG_LOOT_HEAD"))
 		for _, l in ipairs(lootRest) do
@@ -815,6 +823,9 @@ local function Build()
 	local card = S.Card(f)
 	card:SetPoint("TOPLEFT", rx, -74)
 	card:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -14, 36)
+	-- v2: the wing tabs sit between the dungeon's name and the card; Fill moves the card down when there are tabs.
+	f.card, f.rx = card, rx
+	f.tabBtns = {}
 	local scroll, child = S.Scroll(card, 8, 8, 40)
 	-- The fade at the top, the mirror of S.Scroll's fade at the bottom: shown while you have scrolled down.
 	local topHost = CreateFrame("Frame", nil, card)
@@ -933,9 +944,142 @@ Fill = function()
 		local t, _, _, b = ns.ForeverDungeonGuideText(selected, true)
 		text, blocks = t, b
 	end
+	--------------------------------------------------------------------------------------------------------------------
+	-- v2 (20 Dec 2026, Rob via Sparring 20-12: "en de boss window volg ik je advies"): one TAB per wing instead of one
+	-- long page, and every boss a CARD that folds open and shut. Open by itself: the boss you target, the boss (or item)
+	-- a search opened the guide on; otherwise the first boss of the tab. A click on a boss's name opens or shuts it, and
+	-- that choice wins for the rest of the session.
+	--------------------------------------------------------------------------------------------------------------------
+	f.partFor, f.openSet = f.partFor or {}, f.openSet or {}
+	local partsList, autoOpen = {}, {}
+	for _, blk in ipairs(blocks or {}) do
+		if blk.kind == "wing" then
+			partsList[#partsList + 1] = { key = blk.partKey, label = blk.text }
+		elseif blk.kind == "boss" and blk.boss and (IsBoss(blk.boss, targetNpc) or blk.boss == focusBoss) then
+			autoOpen[blk.boss] = true
+		elseif blk.kind == "loot" and focusItem and blk.item == focusItem and blk.owner then
+			autoOpen[blk.owner] = true
+		end
+	end
+	local activePart
+	if #partsList > 0 then
+		-- A new target or search hit in another wing moves the tab there, once (afterwards your own tab choice holds).
+		for b in pairs(autoOpen) do
+			if b.part then
+				local key = tostring(selected) .. ":" .. tostring(b.part) .. ":" .. tostring(b.npc)
+				if f.autoTabKey ~= key then
+					f.autoTabKey = key
+					f.partFor[selected] = b.part
+				end
+				break
+			end
+		end
+		activePart = f.partFor[selected]
+		local known = false
+		for _, p in ipairs(partsList) do
+			known = known or p.key == activePart
+		end
+		if not known then
+			activePart = partsList[1].key
+			f.partFor[selected] = activePart
+		end
+	end
+	-- The tab row (S.Button of the Forever kit), between the dungeon's name and the card.
+	local TAB_H = 28
+	f.card:ClearAllPoints()
+	f.card:SetPoint("TOPLEFT", f, "TOPLEFT", f.rx, -74 - ((#partsList > 0) and TAB_H or 0))
+	f.card:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -14, 36)
+	if #partsList > 0 then
+		local room = (f:GetWidth() or W) - f.rx - 14
+		local bw = math.min(130, math.floor((room - (#partsList - 1) * 4) / #partsList))
+		for i, p in ipairs(partsList) do
+			local b = f.tabBtns[i]
+			if not b then
+				b = S.Button(f, bw)
+				b:SetScript("OnClick", function(self)
+					f.partFor[selected] = self.partKey
+					f.scroll:SetVerticalScroll(0)
+					Fill()
+				end)
+				f.tabBtns[i] = b
+			end
+			b:SetWidth(bw)
+			b:ClearAllPoints()
+			b:SetPoint("TOPLEFT", f, "TOPLEFT", f.rx + (i - 1) * (bw + 4), -74)
+			b.partKey = p.key
+			b:SetLabel(p.label)
+			b:SetActive(p.key == activePart)
+			b:Show()
+		end
+	end
+	for i = #partsList + 1, #f.tabBtns do
+		f.tabBtns[i]:Hide()
+	end
+	local function IsOpen(b)
+		if f.openSet[b] ~= nil then
+			return f.openSet[b]
+		end
+		return autoOpen[b] and true or false
+	end
+	-- Nothing open in this tab (no target, no search hit, no choice of yours): the first boss of the tab opens.
+	local firstBoss, anyOpen = nil, false
+	for _, blk in ipairs(blocks or {}) do
+		if blk.kind == "boss" and (not activePart or blk.part == activePart) then
+			firstBoss = firstBoss or blk.boss
+			anyOpen = anyOpen or IsOpen(blk.boss)
+		end
+	end
+	if firstBoss and not anyOpen and f.openSet[firstBoss] == nil then
+		autoOpen[firstBoss] = true
+	end
+	-- The blocks on screen: this tab only (blocks without a wing show on every tab), no wing headers (the tabs replace
+	-- them), and the lines of a shut card left out.
+	if blocks then
+		local shown = {}
+		for _, blk in ipairs(blocks) do
+			local inTab = not (activePart and blk.part and blk.part ~= activePart)
+			local folded = blk.owner and not IsOpen(blk.owner)
+			if inTab and not folded and not (activePart and blk.kind == "wing") then
+				if blk.kind == "boss" then
+					local open = IsOpen(blk.boss)
+					blk.text = (open and "|TInterface\\Buttons\\UI-MinusButton-Up:14:14:0:-1|t "
+						or "|TInterface\\Buttons\\UI-PlusButton-Up:14:14:0:-1|t ") .. blk.text
+					blk.open = open
+				end
+				shown[#shown + 1] = blk
+			end
+		end
+		blocks = shown
+	end
 	local cw = f.child:GetWidth() or 0
 	local width = (cw > 40) and (cw - 6) or f.body:GetWidth() or (W - 200)
 	local y = 0
+	-- The card behind each boss (from its name to its last line): a faint panel with a gold edge on the left.
+	f.bossBg = f.bossBg or {}
+	local nCard, cardTop = 0, nil
+	local function CloseCard(bottom)
+		if not cardTop then
+			return
+		end
+		nCard = nCard + 1
+		local c = f.bossBg[nCard]
+		if not c then
+			c = { bg = f.child:CreateTexture(nil, "BACKGROUND"), edge = f.child:CreateTexture(nil, "BORDER") }
+			f.bossBg[nCard] = c
+		end
+		local tc = (S and S.T and S.T().gold) or { 0.86, 0.71, 0.42 }
+		c.bg:SetColorTexture(1, 1, 1, 0.035)
+		c.edge:SetColorTexture(tc[1], tc[2], tc[3], 0.55)
+		c.bg:ClearAllPoints()
+		c.bg:SetPoint("TOPLEFT", f.child, "TOPLEFT", -2, -(cardTop - 4))
+		c.bg:SetSize(width + 4, math.max(10, bottom - cardTop + 8))
+		c.edge:ClearAllPoints()
+		c.edge:SetPoint("TOPLEFT", c.bg, "TOPLEFT", 0, 0)
+		c.edge:SetSize(2, math.max(10, bottom - cardTop + 8))
+		c.bg:Show()
+		c.edge:Show()
+		cardTop = nil
+	end
 	-- 19 Nov 2026: the text as blocks, one font string each; a boss name is a block of its own with a hover area that
 	-- shows his 3D model beside the guide (ShowModel). Without blocks (no guide for this map): the one body text.
 	-- 20 Dec 2026 (Sparring 20-12 points 2-4): each block is drawn by its kind (BLOCK_STYLE): indent, space above, font,
@@ -975,6 +1119,10 @@ Fill = function()
 		f.body:SetText("")
 		for _, blk in ipairs(blocks) do
 			local st = BLOCK_STYLE[blk.kind] or BLOCK_STYLE.text
+			-- A boss card ends where the next boss starts, or where a line of no boss starts (the foot).
+			if blk.kind == "boss" or (blk.kind ~= "boss" and not blk.owner and cardTop) then
+				CloseCard(y)
+			end
 			local gap = st.gap
 			if not prevKind then
 				gap = 0
@@ -982,6 +1130,9 @@ Fill = function()
 				gap = 6
 			end
 			y = y + gap
+			if blk.kind == "boss" then
+				cardTop = y
+			end
 			local x = st.x
 			if blk.kind == "loot" then
 				-- One Button per item, so the game's own item tooltip shows on hover (19 Nov 2026); line 2 smaller, grey.
@@ -1075,20 +1226,34 @@ Fill = function()
 					focusY = y
 				end
 				local hot = f.blockHot[i]
-				if blk.boss and blk.boss.npc then
+				if blk.boss then
+					-- v2: the whole name row is the card's handle: a click opens or shuts the card; the mouse on it still
+					-- shows the 3D model beside the guide (when the boss has an npc id).
 					if not hot then
-						hot = CreateFrame("Frame", nil, f.child)
+						hot = CreateFrame("Button", nil, f.child)
 						hot:EnableMouse(true)
+						hot:RegisterForClicks("LeftButtonUp")
 						hot:SetScript("OnEnter", function(self)
-							ShowModel(self.boss)
+							if self.boss and self.boss.npc then
+								ShowModel(self.boss)
+							end
 						end)
 						hot:SetScript("OnLeave", HideModel)
+						hot:SetScript("OnClick", function(self)
+							if self.boss then
+								f.openSet[self.boss] = not self.open
+								Fill()
+							end
+						end)
+						local hl = hot:CreateTexture(nil, "HIGHLIGHT")
+						hl:SetAllPoints()
+						hl:SetColorTexture(1, 1, 1, 0.06)
 						f.blockHot[i] = hot
 					end
-					hot.boss = blk.boss
+					hot.boss, hot.open = blk.boss, blk.open
 					hot:ClearAllPoints()
 					hot:SetPoint("TOPLEFT", fs, "TOPLEFT")
-					hot:SetSize(math.max(20, math.min(width, fs:GetStringWidth() or width)), h)
+					hot:SetSize(math.max(20, width - x), h)
 					hot:Show()
 				elseif hot then
 					hot:Hide()
@@ -1098,10 +1263,15 @@ Fill = function()
 			end
 			prevKind = blk.kind
 		end
+		CloseCard(y)
 		y = y + 4
 	else
 		f.body:SetText(text)
 		y = (f.body:GetStringHeight() or 0) + 3
+	end
+	for i = nCard + 1, #f.bossBg do
+		f.bossBg[i].bg:Hide()
+		f.bossBg[i].edge:Hide()
 	end
 	for i = nb + 1, #f.blockFs do
 		f.blockFs[i]:Hide()
