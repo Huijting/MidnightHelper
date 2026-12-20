@@ -78,6 +78,16 @@
 - ✅ TAG v5.21.1 op 4733211 (Sparring: notes nagelezen, "TAG"; grond Robs go hierboven). Release-actie run 50610508373
   groen, GitHub-release met beide zips (GEMETEN). ✅ STAAT OP CURSEFORGE (CF-API ~10:28 UTC: beide zips, GEMETEN);
   SITE_SEIN bijgewerkt, Sparring seint de site-chat.
+- ✅ GEBOUWD: Boss guide v2 deel b/c) rol-tips, PROEF Scarlet Monastery. Ronde A tips-xhigh
+  (docs/forever/ROLTIPS_SM_A_2026-12-20.md: 30 tips, 27 met 2+ bronnen) + controleronde B mh-research
+  (ROLTIPS_SM_B_2026-12-20.md: 16 BEVESTIGD, 9 ZWAKKER, 1 FOUT Fairbanks-schild = DispelType None, 4 ONZEKER; 29/29
+  spell-ids GEMETEN in Forever DB2 71542). In de data alleen B's "safe" lijst (25 regels), als roles = { tank/dps/healer
+  = { key, spell-id of {npc=}, … } } in ForeverDungeonGuideData.lua; namen komen uit de client (C_Spell.GetSpellName,
+  boss names), dus geen spellnaam-meting per taal nodig. Rol: groepsrol, anders ns.ForeverIsTank / IsForeverHealerBand
+  (ns.ForeverGuideMyRole). Labels = client-globals TANK/HEALER/DAMAGER. Blokken rolemine (jouw rol, goud streepje),
+  rolemore (klikbaar, f.rolesOpen), roleother. FDG_ROLE_OTHERS + FDG_SM_*_RT/RD/RH: enUS + nlNL door mij; de/fr/es/pt/ru
+  (+esMX) door mh-writer. Weggelaten (B): Herod Enrage-%, Divine Shield-duur, Deep Sleep breekt op schade?, Doan
+  Polymorph onderbreekbaar?. Test: guide_test.lua (Whitemane-kaart, klik op andere rollen) OK.
 - ✅ GEBOUWD: Boss guide v2 deel a) (Rob via Sparring: *"en de boss window volg ik je advies"*). ForeverDungeonGuide.lua:
   blokken dragen nu `part` (wing) en `owner` (baas); Fill maakt een tabrij (S.Button) per wing tussen kop en kaart (kaart
   schuift 28 px omlaag), toont alleen de actieve wing (blokken zonder wing op elke tab), laat wing-koppen weg, en

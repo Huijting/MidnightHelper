@@ -37,13 +37,22 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 
 ## 20 dec (Boss guide v2: tab per wing, kaartjes open/dicht) — FOREVER (`/reload` is genoeg)
 Open `/mh bosses` en kies **Scarlet Monastery**.
-- [ ] Onder de naam "Scarlet Monastery 30-46" een rij knoppen: Graveyard, Library, Armory, Cathedral. Eén is gemarkeerd. Klik een andere: alleen de bazen van die wing staan er; geen lange rol meer.
-- [ ] Elke baas is een kaartje (licht vlak met een goud streepje links). Een min-teken = open, een plus-teken = dicht. Open staat: de baas die je target, of (als je niemand target) de eerste baas van de wing.
+✅ GEZIEN 20 dec (Rob via Sparring 20-12, letterlijk: *"ziet er tot nu toe goed uit"*; screenshot: Graveyard-tab, Vishas
+open, rest dicht, 3D-paneel bij muis-over op Azshir). Afgevinkt: tabs, kaartjes, 3D-paneel. Open: klik-gedrag, target in een
+andere wing, dungeon zonder wings, zoeken, rol-tips.
+- [x] Onder de naam "Scarlet Monastery 30-46" een rij knoppen: Graveyard, Library, Armory, Cathedral. Eén is gemarkeerd. Klik een andere: alleen de bazen van die wing staan er; geen lange rol meer.
+- [x] Elke baas is een kaartje (licht vlak met een goud streepje links). Een min-teken = open, een plus-teken = dicht. Open staat: de baas die je target, of (als je niemand target) de eerste baas van de wing.
 - [ ] Klik op de naam van een baas: het kaartje klapt open of dicht. Een kaartje dat je zelf dichtklapte, blijft dicht.
 - [ ] Target een baas in een andere wing (in de dungeon): de gids springt naar die wing en zet zijn kaartje open.
-- [ ] Muis op een baasnaam: het 3D-plaatje naast de gids komt nog. (Een plaatje ín het kaartje kan niet netjes: Forever heeft geen portret-gegevens van deze bazen, en een 3D-model in een schuiflijst tekent buiten de lijst.)
+- [x] Muis op een baasnaam: het 3D-plaatje naast de gids komt nog. (Een plaatje ín het kaartje kan niet netjes: Forever heeft geen portret-gegevens van deze bazen, en een 3D-model in een schuiflijst tekent buiten de lijst.)
 - [ ] Een dungeon zonder wings (bv. Shadowfang Keep): geen knoppenrij, wel kaartjes.
 - [ ] Zoeken in de zoekbalk op een baas of item: de gids opent op de goede wing, met dat kaartje open.
+**Rol-tips (proef: alleen Scarlet Monastery)**
+- [ ] Open een kaartje: onder de Tip staat een regel voor JOUW rol, met een goud streepje, bv. "Healer: …". De rol komt uit je groepsrol, anders uit je talentrichting (tank / healer / damage).
+- [ ] Daaronder "Tips for the other roles" met een plus-teken. Klik: de andere twee rollen verschijnen, kleiner. Nog eens klikken: weg.
+- [ ] Spell- en baasnamen in de tips zijn die van jouw spel (bv. bij Whitemane: "Holy Smite hits the tank hard …"; op een Duitse client de Duitse naam).
+- [ ] Bij sommige bazen ontbreekt een rol met opzet (de bronnen waren het niet eens): Vishas (tank), Ironspine (tank), Thalnos (tank, damage), Doan (damage).
+- [ ] Andere dungeons hebben nog geen rol-tips (eerst jouw oordeel over deze proef).
 
 ## 20 dec (schakelaar: schadecijfers boven vijanden) — MIDNIGHT + FOREVER (`/reload` is genoeg)
 - [ ] Midnight: Settings, schakelaar **Damage numbers over enemies**. Hij staat zoals het spel nu staat (bij jou in Midnight: uit, want je Config.wtf had al 0). Zet hem aan: sla een vijand, de cijfers vliegen weer. Uit: weg. Geen `/reload` nodig.

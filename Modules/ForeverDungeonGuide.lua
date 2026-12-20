@@ -291,6 +291,95 @@ local function ItemColor(id)
 	return "|cffffffff"
 end
 
+--[[
+	Role tips (boss guide v2 b/c, 20 Dec 2026; Rob via Sparring: "en de boss window volg ik je advies"). A boss may carry
+	roles = { tank = { key, args... }, dps = {...}, healer = {...} } (ForeverDungeonGuideData.lua). An arg is a spell id
+	(its name from the client: every language its own game name) or { npc = id } (that boss's name in this guide).
+	YOUR role (from your talents, as the tank alarm and How you play know it) stands on top of the card; the other two are
+	folded under "Tips for the other roles". The role words are the client's own (TANK / HEALER / DAMAGER globals).
+]]
+local function MyRole()
+	if UnitGroupRolesAssigned then
+		local ok, r = pcall(UnitGroupRolesAssigned, "player")
+		if ok and type(r) == "string" and not (issecretvalue and issecretvalue(r)) then
+			if r == "TANK" then
+				return "tank", "group role"
+			elseif r == "HEALER" then
+				return "healer", "group role"
+			elseif r == "DAMAGER" then
+				return "dps", "group role"
+			end
+		end
+	end
+	if ns.ForeverIsTank then
+		local ok, tank = pcall(ns.ForeverIsTank)
+		if ok and tank then
+			return "tank", "tank direction"
+		end
+	end
+	local _, token = UnitClass("player")
+	if token and ns.IsForeverHealerBand and ns.GetForeverDirection then
+		local okD, band = pcall(ns.GetForeverDirection)
+		if okD and band and ns.IsForeverHealerBand(token, band) then
+			return "healer", "healer direction"
+		end
+	end
+	return "dps", "no tank or healer direction"
+end
+ns.ForeverGuideMyRole = MyRole
+
+local ROLE_ORDER = { "tank", "healer", "dps" }
+local ROLE_WORD = { tank = "TANK", healer = "HEALER", dps = "DAMAGER" } -- client GlobalStrings
+
+local function RoleWord(role)
+	local w = _G[ROLE_WORD[role]]
+	if type(w) == "string" and w ~= "" then
+		return w
+	end
+	return role == "dps" and "Damage" or (role == "tank" and "Tank" or "Healer")
+end
+
+local function SpellNameOf(id)
+	local n
+	if C_Spell and C_Spell.GetSpellName then
+		local ok, v = pcall(C_Spell.GetSpellName, id)
+		n = ok and v or nil
+	end
+	if not n and GetSpellInfo then
+		local ok, v = pcall(GetSpellInfo, id)
+		n = ok and v or nil
+	end
+	if type(n) ~= "string" or n == "" or (issecretvalue and issecretvalue(n)) then
+		return "#" .. tostring(id)
+	end
+	return n
+end
+
+--- The text of one role entry: the key's sentence with spell and boss names filled in.
+local function RoleText(entry, g)
+	if type(entry) ~= "table" or type(entry[1]) ~= "string" then
+		return nil
+	end
+	local args = {}
+	for i = 2, #entry do
+		local a = entry[i]
+		if type(a) == "number" then
+			args[#args + 1] = SpellNameOf(a)
+		elseif type(a) == "table" and a.npc then
+			local name = "?"
+			for _, b in ipairs(g and g.bosses or {}) do
+				if b.npc == a.npc then
+					local loc = GetLocale and GetLocale()
+					name = (loc and b.names and b.names[loc]) or b.name
+				end
+			end
+			args[#args + 1] = name
+		end
+	end
+	local ok, s = pcall(string.format, ns:L(entry[1]), unpack(args))
+	return ok and s or ns:L(entry[1])
+end
+
 --- 20 Dec 2026 (Sparring 20-12 point 3): is this "does" line a warning ("Do not kill Whitemane before ...")? Decided on
 --- the ENGLISH text of its key, so the same line is a warning in every language without a word list per language.
 --- GEMETEN 20 Dec in enUS.lua: of the 681 FDG_*_D* lines one starts with "Do not" (FDG_SM_11_D3).
@@ -497,6 +586,29 @@ function ns.ForeverDungeonGuideText(map, split)
 		end
 		if b.one then
 			add("note", "|cff9d9d9d" .. ns:L("FDG_ONE_SOURCE") .. "|r")
+		end
+		-- Role tips: yours on top, the others folded (Fill opens them on a click on "Tips for the other roles").
+		if type(b.roles) == "table" then
+			local my = MyRole()
+			local mine = b.roles[my] and RoleText(b.roles[my], g)
+			if mine then
+				add("rolemine", "|cffeeb055" .. RoleWord(my) .. ":|r " .. mine)
+			end
+			local others = {}
+			for _, role in ipairs(ROLE_ORDER) do
+				if role ~= my and b.roles[role] then
+					local t = RoleText(b.roles[role], g)
+					if t then
+						others[#others + 1] = "|cff9d9d9d" .. RoleWord(role) .. ":|r " .. t
+					end
+				end
+			end
+			if #others > 0 then
+				add("rolemore", ns:L("FDG_ROLE_OTHERS"), { roleBoss = b })
+				for _, t in ipairs(others) do
+					add("roleother", t, { roleOf = b })
+				end
+			end
 		end
 		local mine = lootByBoss[b]
 		if mine then
@@ -706,6 +818,10 @@ local BLOCK_STYLE = {
 	warn = { x = 20, gap = 2, role = "textB", size = 12, color = "label", bullet = "!" },
 	tip = { x = 20, gap = 5, role = "text", size = 12, color = "text", bar = true },
 	note = { x = 20, gap = 2, role = "text", size = 11, color = "dim" },
+	-- Role tips (v2): yours bigger with the gold bar; "Tips for the other roles" small and clickable; the others small.
+	rolemine = { x = 20, gap = 6, role = "textB", size = 13, color = "text", bar = true },
+	rolemore = { x = 20, gap = 4, role = "text", size = 11, color = "dim" },
+	roleother = { x = 32, gap = 2, role = "text", size = 11, color = "dim" },
 	loothead = { x = 20, gap = 6, role = "head2", size = 12, color = "dim" },
 	loot = { x = 30, gap = 2 },
 	foot = { x = 0, gap = 12, role = "text", size = 11, color = "dim" },
@@ -1036,9 +1152,14 @@ Fill = function()
 	-- them), and the lines of a shut card left out.
 	if blocks then
 		local shown = {}
+		f.rolesOpen = f.rolesOpen or {}
 		for _, blk in ipairs(blocks) do
 			local inTab = not (activePart and blk.part and blk.part ~= activePart)
-			local folded = blk.owner and not IsOpen(blk.owner)
+			local folded = (blk.owner and not IsOpen(blk.owner)) or (blk.roleOf and not f.rolesOpen[blk.roleOf])
+			if blk.kind == "rolemore" then
+				blk.text = (f.rolesOpen[blk.roleBoss] and "|TInterface\\Buttons\\UI-MinusButton-Up:12:12:0:-1|t "
+					or "|TInterface\\Buttons\\UI-PlusButton-Up:12:12:0:-1|t ") .. blk.text
+			end
 			if inTab and not folded and not (activePart and blk.kind == "wing") then
 				if blk.kind == "boss" then
 					local open = IsOpen(blk.boss)
@@ -1226,7 +1347,7 @@ Fill = function()
 					focusY = y
 				end
 				local hot = f.blockHot[i]
-				if blk.boss then
+				if blk.boss or blk.roleBoss then
 					-- v2: the whole name row is the card's handle: a click opens or shuts the card; the mouse on it still
 					-- shows the 3D model beside the guide (when the boss has an npc id).
 					if not hot then
@@ -1240,7 +1361,10 @@ Fill = function()
 						end)
 						hot:SetScript("OnLeave", HideModel)
 						hot:SetScript("OnClick", function(self)
-							if self.boss then
+							if self.roleBoss then
+								f.rolesOpen[self.roleBoss] = not f.rolesOpen[self.roleBoss]
+								Fill()
+							elseif self.boss then
 								f.openSet[self.boss] = not self.open
 								Fill()
 							end
@@ -1250,7 +1374,7 @@ Fill = function()
 						hl:SetColorTexture(1, 1, 1, 0.06)
 						f.blockHot[i] = hot
 					end
-					hot.boss, hot.open = blk.boss, blk.open
+					hot.boss, hot.open, hot.roleBoss = blk.boss, blk.open, blk.roleBoss
 					hot:ClearAllPoints()
 					hot:SetPoint("TOPLEFT", fs, "TOPLEFT")
 					hot:SetSize(math.max(20, width - x), h)

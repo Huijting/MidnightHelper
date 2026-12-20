@@ -45,13 +45,13 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ### Forever bazengids: opmaak kan nog beter (Rob, 20 dec) — ✅ JA (Rob via Sparring 20-12, letterlijk: *"en de boss window volg ik je advies"*; eerder *"Dit ziet er veel beter uit, maar kan beter 🙂 maar dat doen we na de release"*) · v2 deel a) GEBOUWD 20 dec, wacht op test (TESTLIJST "20 dec (Boss guide v2 …)")
 - a) Tab per wing, elke baas een kaartje dat open/dicht klikt (target/zoekhit/eerste baas open). Portret ín het kaartje: NIET (geen display-ids in Forever-data, GEMETEN; 3D in een schuiflijst knipt niet af, AFGELEID); het 3D-plaatje bij muis-over blijft.
-- b/c) Rol-tips: zie het punt hieronder; onderzoek Scarlet Monastery loopt (tips-xhigh ronde A).
+- b/c) Rol-tips: proef Scarlet Monastery GEBOUWD 20 dec (25 tips: ronde A tips-xhigh + controleronde B mh-research; 1 FOUT en 4 ONZEKER eruit). Rest van de dungeons pas na Robs oordeel.
 - Spel: F · Voor wie: N+V (AFGELEID).
 
-### Forever bazengids: tips per rol, tank / dps / healer (Rob, 20 dec) — ❓ OPEN (Rob via Sparring 20-12, letterlijk: *"we kunnen natuurlijk ook de tank dps en healer tips toevoegen"*)
-- Wat: per baas een tip voor de tank, voor dps en voor de healer, naast de algemene tip.
-- Werk (AFGELEID): groot. 269 bazen; feiten per rol in 2 rondes uitzoeken (mh-research A + B), 7 talen.
-- Nog niets gebouwd of uitgezocht. Rob zegt ja, nee of later.
+### Forever bazengids: tips per rol, tank / dps / healer (Rob, 20 dec) — ✅ JA (Rob via Sparring 20-12: *"we kunnen natuurlijk ook de tank dps en healer tips toevoegen"*, daarna *"en de boss window volg ik je advies"* = manier A, proef één dungeon) · PROEF Scarlet Monastery GEBOUWD 20 dec, wacht op test (TESTLIJST "20 dec (Boss guide v2 …)")
+- Wat: per baas een tip voor tank, dps en healer; jouw rol bovenaan, de andere ingeklapt.
+- Werk (AFGELEID): groot. 269 bazen; feiten per rol in 2 rondes (A tips-xhigh + B mh-research), 7 talen.
+- Proef: 25 tips voor 11 SM-bazen. De rest pas na Robs oordeel.
 - Spel: F · Voor wie: N+V (AFGELEID).
 
 ### Forever dungeongids: Agathelos, Doan-boek, Whitemane-buit, Ravager-slow, Gizlock-zwaard (wachtlijst 9 + 12-15, 19 dec) — ✅ JA (Rob via Sparring 19-12, letterlijk: *"Ja op advies"*) · GEBOUWD 19 dec, wacht op test (TESTLIJST "19 dec (dungeongids: wachtlijst 9 en 12-15)")

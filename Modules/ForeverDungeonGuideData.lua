@@ -615,42 +615,55 @@ ns.FOREVER_DGUIDE = {
 				names = { deDE = "Befrager Vishas", frFR = "Interrogateur Vishas", esES = "Interrogador Vishas", esMX = "Interrogador Vishas", ptBR = "Interrogador Vishas", ruRU = "Дознаватель Вишас" },
 				does = { "FDG_SM_1_D1", "FDG_SM_1_D2" },
 				tip = "FDG_SM_1_T",
+				-- Role tips (20 Dec 2026, boss guide v2): only lines CONFIRMED or WEAKENED by round B
+				-- (docs/forever/ROLTIPS_SM_B_2026-12-20.md "Safe to write"). A number = a spell id (its name comes from the
+				-- client), { npc = id } = that boss's name in this guide. Vishas tank line: UNSURE in B, left out.
+				roles = { healer = { "FDG_SM_1_RH" } },
 				-- src: plek + crusaders 2x IV+WT (WH: meestal een humanoid erbij); dot 2x IV+WH (GG ook; IV/WH vuur, GG schaduw, daarom geen school); alleen hem 2x IV+WH; crusaders eerst 2x WT+WFDB
 			},
 			{ npc = 6490, name = "Azshir the Sleepless", part = "FDGP_GRAVEYARD", rare = true,
 				names = { deDE = "Azshir der Schlaflose", frFR = "Azshir le Sans-sommeil", esES = "Azshir el Insomne", esMX = "Azshir el Insomne", ptBR = "Ashir, o Insone", ruRU = "Азшир Неспящий" },
 				does = { "FDG_SM_2_D1", "FDG_SM_2_D2" },
 				tip = "FDG_SM_2_T",
+				roles = { tank = { "FDG_SM_2_RT" }, dps = { "FDG_SM_2_RD", 9373 }, healer = { "FDG_SM_2_RH", 5137 } },
 				-- src: rare 2x IV+WH (WT, FC, WHT ook); fear 2x IV+WH (WT ook); vloek die later pijn doet 2x WH+WT (GG ook; IV: decursen); tip 2x IV+WH (WT ook)
 			},
 			{ npc = 6488, name = "Fallen Champion", part = "FDGP_GRAVEYARD", rare = true,
 				names = { deDE = "Gestürzter Held", frFR = "Champion mort", esES = "Campeón caído", esMX = "Campeón caído", ptBR = "Campeão Caído", ruRU = "Павший воитель" },
 				does = { "FDG_SM_3_D1", "FDG_SM_3_D2" },
 				tip = "FDG_SM_3_T",
+				roles = { tank = { "FDG_SM_3_RT", 15496 }, dps = { "FDG_SM_3_RD", 15496 }, healer = { "FDG_SM_3_RH", 7160 } },
 				-- src: rare 2x IV+WH (WT, FC, WHT ook); cleave 2x IV+WH (WT, GG ook); tip 2x IV+WH (WT ook). 'Sterker bij weinig leven' weggelaten: alleen IV
 			},
 			{ npc = 6489, name = "Ironspine", part = "FDGP_GRAVEYARD", rare = true,
 				names = { deDE = "Eisenrücken", frFR = "Echine-de-fer", esES = "Dorsacerado", esMX = "Dorsacerado", ptBR = "Espinha de Ferro", ruRU = "Железноспин" },
 				does = { "FDG_SM_4_D1", "FDG_SM_4_D2" },
 				tip = "FDG_SM_4_T",
+				-- Ironspine tank line: UNSURE in B (drag him out of the cloud or not), left out.
+				roles = { dps = { "FDG_SM_4_RD", 21007 }, healer = { "FDG_SM_4_RH", 3815 } },
 				-- src: rare 2x IV+WH (WT, FC, WHT ook); vloek 2x IV+WT (WH, GG ook); wolk 2x IV+WH (WT ook); tip 2x IV+WT
 			},
 			{ npc = 4543, encounter = 2779, name = "Bloodmage Thalnos", part = "FDGP_GRAVEYARD",
 				names = { deDE = "Blutmagier Thalnos", frFR = "Mage de sang Thalnos", esES = "Mago sangriento Thalnos", esMX = "Mago sangriento Thalnos", ptBR = "Mago Sangrento Thalnos", ruRU = "Волшебник Крови Талнос" },
 				does = { "FDG_SM_5_D1", "FDG_SM_5_D2" },
 				tip = "FDG_SM_5_T",
+				-- Thalnos DPS line: UNSURE in B (can Shadow Bolt be interrupted), left out; tank: "nothing special" in A.
+				roles = { healer = { "FDG_SM_5_RH", 8053, 12470 } },
 				-- src: plek 2x IV+WT (WFDB ook); vuur rond hem 2x IV+WH; vuur onder spelers 2x GG+WT (IV ook); ver weg 2x IV+WH (WT ook); uit de vlammen 2x GG+WT. Onderbreken weggelaten: IV ja, WT/WFDB nee
 			},
 			{ npc = 3974, encounter = 446, name = "Houndmaster Loksey", part = "FDGP_LIBRARY",
 				names = { deDE = "Hundemeister Loksey", frFR = "Maître-chien Loksey", esES = "Domador de jaurías Loksey", esMX = "Maestro de canes Loksey", ptBR = "Mestre de Matilha Lobato", ruRU = "Псарь Локси" },
 				does = { "FDG_SM_6_D1", "FDG_SM_6_D2" },
 				tip = "FDG_SM_6_T",
+				roles = { tank = { "FDG_SM_6_RT", 6742 }, dps = { "FDG_SM_6_RD" }, healer = { "FDG_SM_6_RH", 6742 } },
 				-- src: honden 2x IV+WH (WT, GG ook); frenzy bij weinig leven 2x IV+WH (WT ook); tip 2x IV+WH (WT, GG, WFDB ook)
 			},
 			{ npc = 6487, encounter = 447, name = "Arcanist Doan", part = "FDGP_LIBRARY",
 				names = { deDE = "Arkanist Doan", frFR = "Arcaniste Doan", esES = "Arcanista Doan", esMX = "Arcanista Doan", ptBR = "Arcanista Doan", ruRU = "Чародей Доан" },
 				does = { "FDG_SM_7_D1", "FDG_SM_7_D2", "FDG_SM_7_D3", "FDG_SM_7_D4" },
 				tip = "FDG_SM_7_T",
+				-- Doan DPS line: UNSURE in B (can Polymorph be interrupted), left out.
+				roles = { tank = { "FDG_SM_7_RT" }, healer = { "FDG_SM_7_RH", 8988, 13323 } },
 				-- src: schaap + silence 2x IV+WH (WT, GG ook); grote ontploffing 2x IV+WH (WT, GG, WFDB ook); kist + sleutel 2x IV+WH (WT, MOB, FDJ ook); tip 2x IV+WH (WT: de kamer uit)
 				-- D4 (19 Dec 2026, DGCHECK_R7_B): quest 96800 Past Due, Wowhead Forever + Destructoid, Method, wowfwiki, WH Library guide; where the book lies differs per source, so the text says so
 			},
@@ -658,24 +671,35 @@ ns.FOREVER_DGUIDE = {
 				names = { deDE = "Herod", frFR = "Hérode", esES = "Herod", esMX = "Herod", ptBR = "Herodes", ruRU = "Герод" },
 				does = { "FDG_SM_8_D1", "FDG_SM_8_D2" },
 				tip = "FDG_SM_8_T",
+				-- No Enrage % (the sources disagree: 20/30/50%), per B.
+				roles = { tank = { "FDG_SM_8_RT", 8269 }, dps = { "FDG_SM_8_RD", 8989 }, healer = { "FDG_SM_8_RH" } },
 				-- src: cleave 2x IV+WH; spinnen 2x IV+WH (WT, GG, WFDB ook); trainees 2x IV+WH (WT, GG, WFDB, FDJ ook); wegstappen 2x IV+WH (WT, GG ook); samenblijven 2x IV+WH (GG ook). Wanneer hij spint verschilt (IV: vanaf de helft, GG: elke 15-25 s): weggelaten
 			},
 			{ npc = 4542, encounter = 449, name = "High Inquisitor Fairbanks", part = "FDGP_CATHEDRAL", optional = true,
 				names = { deDE = "Hochinquisitor Fairbanks", frFR = "Grand inquisiteur Fairbanks", esES = "Alto inquisidor Ribalimpia", esMX = "Alto inquisidor Ribalimpia", ptBR = "Alto-inquisidor Fairbanks", ruRU = "Верховный инквизитор Фэйрбанкс" },
 				does = { "FDG_SM_9_D1", "FDG_SM_9_D2", "FDG_SM_9_D3" },
 				tip = "FDG_SM_9_T",
+				-- DPS: A said "dispel his shield"; B: WRONG, 11647 has DispelType None in Forever DB2 -> "burn through it".
+				roles = { tank = { "FDG_SM_9_RT", 15090 }, dps = { "FDG_SM_9_RD", 11647, 12039 },
+					healer = { "FDG_SM_9_RH", 8282 } },
 				-- src: optioneel 2x CQ+HP (WFG ook); verborgen kamer rechts 2x IV+WT (WFDB ook); fakkel 2x IV+HP (FDJ zegt een deur); fear + slaap 2x WH+WT (GG, WFDB ook); vloek 2x IV+WH (GG ook); heal 2x IV+WH (WT, GG ook); ligt als dood 2x WH+CQ; tip 2x WH+WT (GG ook) | MEASURE: In game: does the torch in the small side room open his room?
 			},
 			{ npc = 3976, name = "Scarlet Commander Mograine", part = "FDGP_CATHEDRAL",
 				names = { deDE = "Scharlachroter Kommandant Mograine", frFR = "Commandant écarlate Mograine", esES = "Comandante Escarlata Mograine", esMX = "Comandante Escarlata Mograine", ptBR = "Comandante Escarlate Mograine", ruRU = "Командир Могрейн из Алого ордена" },
 				does = { "FDG_SM_10_D1", "FDG_SM_10_D2" },
 				tip = "FDG_SM_10_T",
+				-- No Divine Shield length (8/10/12 s disagree), per B. 642 = "Divine Shield" (name only).
+				roles = { tank = { "FDG_SM_10_RT", 642, 5589 }, dps = { "FDG_SM_10_RD", 642 },
+					healer = { "FDG_SM_10_RH", { npc = 3977 }, { npc = 3976 } } },
 				-- src: plek 2x WH+FDJ (WCALC ook); alles komt mee 2x WH+GG; paladin + stun + schild 2x IV+WH (GG ook); tip 2x WH+GG (WCALC ook) | MEASURE: No DB2 row: DB2 has one encounter for this fight, 450 'High Inquisitor Whitemane'. Does ENCOUNTER_START fire when you pull Mograine, and with which id?
 			},
 			{ npc = 3977, encounter = 450, name = "High Inquisitor Whitemane", part = "FDGP_CATHEDRAL",
 				names = { deDE = "Hochinquisitor Whitemane", frFR = "Grand Inquisiteur Whitemane", esES = "Alta inquisidora Melenablanca", esMX = "Alta inquisidora Melenablanca", ptBR = "Alta-inquisidora Cristalba", ruRU = "Верховный инквизитор Вайтмейн" },
 				does = { "FDG_SM_11_D1", "FDG_SM_11_D2", "FDG_SM_11_D3" },
 				tip = "FDG_SM_11_T",
+				-- Nothing about damage waking you from Deep Sleep (unsure), per B.
+				roles = { tank = { "FDG_SM_11_RT", { npc = 3976 } }, dps = { "FDG_SM_11_RD", 12039, 22187 },
+					healer = { "FDG_SM_11_RH", 9481 } },
 				-- src: komt na Mograine 2x IV+WH (WT, GG, FDJ ook); slaap + opwekken + vol leven 2x IV+WH (GG, WFDB ook); tip 2x IV+WH (WFDB ook)
 				-- D3 (19 Dec 2026, DGCHECK_R7_B): Mograine's loot lost if Whitemane dies before she raises him: Wowhead Forever Dungeon Journal + wow-forever.gg (maybe one origin)
 			},
