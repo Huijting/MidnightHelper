@@ -3641,3 +3641,38 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
                  dan heen en weer gaat, dus we gaan voor de A en C. Ja, en begin maar met bouwen."*). A = eigen knop per
                  character, kat blijft standaard; C = extra tooltip-regel voor een Feral, alleen als het beer-oordeel anders
                  is dan het kat-oordeel. Het seintje "beer-talenten gezien" vervalt (Sparring 14-12).
+
+- [2026-12-20] 💡 **Ideeënbus** — 1 voorstel; gelezen: CurseForge-reacties (API via Exa: nieuwste 11 dec, al
+  verwerkt op 13 dec; niets nieuws), GitHub-issues Huijting/MidnightHelper (0 sinds 6 dec; positieve controle: de lijst
+  geeft wél issue #5 van 8 aug), Blizzard-hotfixes Forever 14, 15, 16, 17 en 18 dec (Wowhead Blue Tracker + Blizzard
+  News) en Midnight 11 en 15 dec, Blizzard-forum Forever US (14, 15, 16 en 19 dec: layers, prijzen, nacht, raids) en
+  EU (14 dec, inlogstoring). Geen Reddit-pagina zelf geopend. Afgevallen na meting: Paladin/Warlock gratis riding
+  (18 dec; lijkt sterk op het voorstel van 29 nov), camp-buff "staat op 0 naast Blessing of Wisdom" (18 dec; staat al
+  zo in `ForeverHowToPlay.lua:42-46`), kookrecepten niet meer BoP (17 dec; data voor de bestaande recept-bronnen in
+  `ForeverSkillup.lua`, geen nieuw idee), drukke layers en eeuwige nacht (forum 14-19 dec; niets dat MH kan meten).
+
+### Forever: dood in Barrow Deeps — "praat met de Fallen Warden, dan sta je bij de Hyjal-ingang"
+- Voor wie:      allebei (nieuweling weet niet dat het kan; veteraan scheelt een lange spookrit om de berg heen)
+- Moment:        als je in The Barrow Deeps sterft en als geest buiten staat; het "You died"-venster toont dan nu de
+                 weg naar één ingang
+- Spel:          Forever
+- Bron:          Blizzard, WoW: Forever Hotfixes 17 dec 2026,
+                 https://www.wowhead.com/forever/blue-tracker/news/us/wow-forever-hotfixes-december-18-2026-world-of-warcraft-blizzard-news-24315281
+                 (17 dec 2026): "Players who die inside the Barrow Deeps raid instance may now speak with a ghostly Fallen
+                 Warden near the Winterspring entrance while in ghost form to teleport their spirit to the Mount Hyjal
+                 entrance."
+- Bouwt op:      het "You died"-venster met ingang-pijl (`Modules/ForeverTravel.lua:2496-2514`, 2809-2821, teksten
+                 `FDEATH_ENTRANCE_*`) en de raidlijst (`Modules/ForeverRaidGuideData.lua:31`, BARROW)
+- Data:          regel GEMETEN (Blizzards tekst). Nog te meten: NPC-id en plek van de Fallen Warden en van de
+                 Winterspring-ingang (`ForeverRaidGuideData.lua:122` zegt "place unsure"), op welk kerkhof een geest uit
+                 de Barrow Deeps uitkomt, en het Hyjal-ingangspunt zelf (nu `guess = true`, 70.0, 62.0)
+- Vindbaar:      vanzelf: één regel extra in het "You died"-venster, alleen bij Barrow Deeps en alleen als de Fallen
+                 Warden dichterbij is dan de Hyjal-ingang, met de pijl naar hem; `/mh ghost test barrow` laat het zien
+- Werk:          klein (als de plek gemeten is)
+- Site:          nee
+- Bestaat al?:   grep `Fallen Warden` in `Modules/`, `Locales/`, `docs/`: alleen `docs/CONTENT_WATCH.md:6008` en
+                 `docs/PTR_12.0.7_DATA.md:1276` (watch-notities, "dekkingsgat"), niets in code. grep `Barrow Deeps` =
+                 positieve controle, 35 bestanden (o.a. `ForeverRaidGuideData.lua:31`). grep `Barrow|BARROW|3052` in
+                 `ForeverTravel.lua`: niets — het venster kiest de dichtstbijzijnde ingang uit de lijst, en daar staat
+                 voor Barrow Deeps alleen de Hyjal-kant. Uitkomst: bestaat niet.
+- Rob zegt:      (open)
