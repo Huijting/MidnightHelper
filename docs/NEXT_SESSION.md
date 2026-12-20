@@ -1,5 +1,15 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 20 dec (Bouwchat 20-12) — de stand
+- Robs testuitslag Midnight (via Sparring 20-12): Midnight en Forever starten zonder fouten; zoekbalk `winterveil` en
+  `greench` vinden de Codex-kaart; kaart begint met "What is it.". Klacht: `/mh winterveil` opende het Codex bovenaan
+  (Weekly reset/Great Vault), hij moest zelf scrollen.
+- ✅ GEBOUWD (Sparring 20-12, vaste ja voor bevestigd ongemak): Core.lua `/mh winterveil` (retail-tak) roept na
+  `OpenMidnightCodex("weekly")` nu `ns.MH_ScrollCodexToArticle("winter_veil_2026")` aan, dezelfde landing als een klik
+  in de zoekbalk (NavSearch.lua r.397). De zoekbalk-landing zelf niet aangeraakt (code gelezen: werkt via
+  pendingArticleId; Rob klaagde er niet over). Wacht op Robs test (TESTLIJST "20 dec").
+- Release 5.21.0: nog NIET klaargezet (Sparring 20-12: eerst Robs volledige testuitslag). Geen tag zonder Robs go.
+
 ## 🌅 MORGEN, zo 20 dec — eerst dit (Sparring 19-12, slot Bouwchat 19-12)
 Rob over de release, 19 dec: *"Dat wordt idd morgen."* Dat is GEEN go voor een tag: de tag komt pas na zijn testronde,
 met zijn letterlijke zin.

@@ -35,6 +35,10 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 20 dec (`/mh winterveil` opent op de kaart) — MIDNIGHT (`/reload` is genoeg)
+- [ ] Typ `/mh winterveil`. Het Codex opent op Weekly loop en springt meteen naar de kaart "Feast of Winter Veil 2026". Je hoeft niet meer te scrollen.
+- [ ] Ter vergelijking: typ `winterveil` in de zoekbalk en klik op de kaart. Ook dan staat de kaart meteen bovenaan in beeld.
+
 ## 19 dec (zoekbalk: spelerswoorden voor elk venster) — FOREVER + MIDNIGHT (`/reload` is genoeg)
 Typ in de zoekbalk van het Forever-venster (en daarna in Midnight) en kijk of het juiste venster bovenaan staat; klik opent het.
 - [ ] `twinks` of `characters` → Your characters (/mh alts).

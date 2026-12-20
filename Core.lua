@@ -3235,7 +3235,11 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 			ns.ForeverWinterVeilSlash((msg:lower():gsub("^winterveil%s*", "")))
 		elseif ns.OpenMidnightCodex then
 			-- Midnight (retail): the Winter Veil card sits in the Codex under "weekly" (18 Dec 2026), 1 Dec - 9 Jan only.
-			ns.OpenMidnightCodex("weekly")
+			-- 20 Dec 2026 (Rob: "hij begint boven aan, en ik moet naar beneden scrollen"): land ON the card, the same
+			-- way a search-bar click does (NavSearch.lua -> MH_ScrollCodexToArticle), not at the top of the shelf.
+			if ns.OpenMidnightCodex("weekly") and ns.MH_ScrollCodexToArticle then
+				ns.MH_ScrollCodexToArticle("winter_veil_2026")
+			end
 			print("|cffffcc00Midnight Helper:|r " .. ns:L("WINTERVEIL_CODEX_HINT"))
 		end
 		return
