@@ -9,7 +9,10 @@
   in de zoekbalk (NavSearch.lua r.397). De zoekbalk-landing zelf niet aangeraakt (code gelezen: werkt via
   pendingArticleId; Rob klaagde er niet over). GETEST: Rob via Sparring 20-12 *"midnight versie goed gekeurd :)"*.
 - ✅ TESTLIJST Midnight afgevinkt (Rob 20 dec): 20 dec punt 1; 18 dec Codex-kaart punt 1 + 2; 19 dec Midnight-zoekbalk
-  en "What is it.". OPEN: 18 dec punt 3 (tekst tegen het spel) en 4 (na 9 jan), 20 dec punt 2. Forever-test volgt.
+  en "What is it.". OPEN: 18 dec punt 3 (tekst tegen het spel) en 4 (na 9 jan), 20 dec punt 2.
+- ✅ TESTLIJST Forever afgevinkt (Rob 20 dec, *"forever 1 goed"* + screenshot Boss guide): 19 dec Camping punt 1;
+  dungeongids Whitemane + Herod/Ravager. Rest open. Rob vindt de Boss guide-layout onoverzichtelijk: Sparring overlegt
+  eerst met hem, NIETS bouwen tot er een opdracht is.
 - Release 5.21.0: nog NIET klaargezet (Sparring 20-12: eerst Robs volledige testuitslag). Geen tag zonder Robs go.
 
 ## 🌅 MORGEN, zo 20 dec — eerst dit (Sparring 19-12, slot Bouwchat 19-12)

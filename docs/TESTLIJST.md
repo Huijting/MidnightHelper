@@ -75,13 +75,13 @@ Typ in de zoekbalk van het Forever-venster (en daarna in Midnight) en kijk of he
 Bazengids (`/mh bosses`, of target een baas in de dungeon).
 - [ ] **Razorfen Kraul**, Agathelos: de tweede regel zegt nu dat hij af en toe een speler neerslaat alsof die dood is, en de tip zegt "Healer and ranged stand apart from him: his rampage stuns everyone close." Klopt dat met het gevecht?
 - [ ] **Scarlet Monastery Library**, Arcanist Doan: nieuwe regel over de Alliance-quest Past Due en het boek (dropt hij het, of ligt het op de tafel rechts?). Kijk waar jij het boek vindt en zeg het, dan maken we de regel precies.
-- [ ] **Scarlet Monastery Cathedral**, Whitemane: nieuwe regel "Do not kill Whitemane before she raises Mograine, or his loot is lost."
-- [ ] **Scarlet Monastery Armory**, buitlijst van Herod: de bijl (Ravager) zegt nu ook "that also slows you".
+- [x] ✅ GETEST 20 dec (Rob via Sparring 20-12: screenshot Boss guide, de regel staat er). **Scarlet Monastery Cathedral**, Whitemane: nieuwe regel "Do not kill Whitemane before she raises Mograine, or his loot is lost."
+- [x] ✅ GETEST 20 dec (Rob via Sparring 20-12: screenshot Boss guide, "that also slows you" staat er). **Scarlet Monastery Armory**, buitlijst van Herod: de bijl (Ravager) zegt nu ook "that also slows you".
 - [ ] **Maraudon**, buitlijst: nieuw bij Tinkerer Gizlock (paarse kant): een zwaard voor caster/healer (+60 spell power).
 - [ ] Op een Duitse, Franse, Spaanse, Portugese of Russische client: dezelfde regels in die taal; de questnaam is die van jouw spel (Duits "Überfällig").
 
 ## 19 dec (Camping en gratis Apprentice Riding, na Blizzards hotfix van 17 en 18 dec) — FOREVER (`/reload` is genoeg)
-- [ ] Camping: typ `/mh play`. Het venster "How you play" opent; zoek het stuk **Camping**. De regel **Clashes** zegt nu: zolang je de class-buff hebt, geeft die kampbuff niets, maar hij blijft staan en werkt weer als de class-buff weg is. Bij **Camp Chair** staat nu "Moonkin Aura and Leader of the Pack". Klopt dat met wat je ziet als een druid je buffs geeft? (De kampbuff hoort te blijven staan.)
+- [x] ✅ GETEST 20 dec (Rob via Sparring 20-12: *"forever 1 goed"*). Camping: typ `/mh play`. Het venster "How you play" opent; zoek het stuk **Camping**. De regel **Clashes** zegt nu: zolang je de class-buff hebt, geeft die kampbuff niets, maar hij blijft staan en werkt weer als de class-buff weg is. Bij **Camp Chair** staat nu "Moonkin Aura and Leader of the Pack". Klopt dat met wat je ziet als een druid je buffs geeft? (De kampbuff hoort te blijven staan.)
 - [ ] Paladin op 40 mét Warhorse maar zonder riding: "Do this now" noemt nu Lord Grayson Shadowbreaker in Stormwind of Danitha Morr in Bandarion Keep (gratis), niet meer "about 100 gold". Werkt het echt gratis bij die NPC?
 - [ ] (later op 19 dec) "Wat is wat" → Riding: noemt nu ook dat Grayson/Danitha (paladin) en Zevrost/Ursula Deline (warlock) Apprentice Riding gratis geven. En de tip "Save gold for riding" (New choices / Five things) voor een paladin noemt geen 100 goud meer.
 - [ ] Warlock op 40: "Do this now" (Felsteed-regel) en in `/mh play` de regel op level 40 noemen nu ook Zevrost in Orgrimmar of Ursula Deline in Stormwind (gratis).
