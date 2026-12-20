@@ -48,8 +48,11 @@ andere wing, dungeon zonder wings, zoeken, rol-tips.
 - [ ] Een dungeon zonder wings (bv. Shadowfang Keep): geen knoppenrij, wel kaartjes.
 - [ ] Zoeken in de zoekbalk op een baas of item: de gids opent op de goede wing, met dat kaartje open.
 **Rol-tips (proef: alleen Scarlet Monastery)**
-- [ ] Open een kaartje: onder de Tip staat een regel voor JOUW rol, met een goud streepje, bv. "Healer: …". De rol komt uit je groepsrol, anders uit je talentrichting (tank / healer / damage).
-- [ ] Daaronder "Tips for the other roles" met een plus-teken. Klik: de andere twee rollen verschijnen, kleiner. Nog eens klikken: weg.
+✅ GEZIEN 20 dec (Rob via Sparring 20-12, letterlijk: *"het ziet er goed uit, maar ik wil het graag ook dynamisch kunnen
+veranderen van rol, bij what 2 press kan ik al de rol kiezen."*). Afgevinkt: rol-regel en "andere rollen". Open: namen op
+een andere client. Rolkeuze in de gids = klus voor 21 dec (IDEEEN).
+- [x] Open een kaartje: onder de Tip staat een regel voor JOUW rol, met een goud streepje, bv. "Healer: …". De rol komt uit je groepsrol, anders uit je talentrichting (tank / healer / damage).
+- [x] Daaronder "Tips for the other roles" met een plus-teken. Klik: de andere twee rollen verschijnen, kleiner. Nog eens klikken: weg.
 - [ ] Spell- en baasnamen in de tips zijn die van jouw spel (bv. bij Whitemane: "Holy Smite hits the tank hard …"; op een Duitse client de Duitse naam).
 - [ ] Bij sommige bazen ontbreekt een rol met opzet (de bronnen waren het niet eens): Vishas (tank), Ironspine (tank), Thalnos (tank, damage), Doan (damage).
 - [ ] Andere dungeons hebben nog geen rol-tips (eerst jouw oordeel over deze proef).

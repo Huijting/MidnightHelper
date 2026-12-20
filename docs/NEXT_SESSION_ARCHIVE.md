@@ -56,7 +56,612 @@ Split again on this run: 668 lines moved here from the live file (it had 1570).
 
 Split again on this run: 157 lines moved here from the live file (it had 1526).
 
+Split again on this run: 603 lines moved here from the live file (it had 1624).
+
 ---
+
+## ▶▶▶ 14 dec (Bouwchat 14-12) — de stand
+
+⏭️⏭️⏭️⏭️⏭️⏭️⏭️⏭️⏭️⏭️⏭️ **VOOR MORGEN (15 dec) — DE RIJ** (Bouwchat 14-12 (12) stopt op Sparrings verzoek; geen opvolger
+   vannacht; alles gepusht t/m de commit die dit blok bevat; geen release). Speltips-klus AF (alle 40 kaarten).
+   1. Wacht op Rob: idee 1 tank-alarm (groepsmeting nodig).
+   2. Forever 71427: DB2-vergelijking 71346→71427 (WATCHER_FOREVER.md) zodra wago hem heeft (14 dec avond nog niet).
+      Let op: Blizzard kondigde klasse-tuning aan voor onderhoud 15 dec (US) / 16 dec (EU): Warrior, Paladin, Priest,
+      Shaman (`docs/forever/BUILD_71427_2026-12-14.md` r.14).
+   3. Later: Hyjal-tokens (Tier 1 Onyxia → Loren Ravenlock, BUILD_71427 punt 3); idee 9 optie B (groter dan A).
+   4. Kleine open punten uit (11): Unholy 252_HERO1, Prot 66 HERO1 "lights up", Ret W4 (zie blok (12) hieronder, punt 4).
+
+📚 **LIBRARY 20-BOEKEN-TEKST NAGELOPEN (restklus 3): NIETS TE FIXEN** — forumpost (BUILD_71427 r.25): "de 20-boeken-ring
+   is voor iedereen gemaakt in plaats van alleen Rogue". Onze tekst (FCQ_LIB_BODY_FMT) noemt geen class en geen ring.
+   Ronde A + B van idee 8 (`Tools\verhuizing\idee8_library_tassen_{A,B}_2026-12-14.md`) zijn het al eens: 79536 geeft
+   281634 Field Researcher's Loop of 281635 Philanthropist's Ring, tooltip zonder class-regel (GEMETEN, B r.31). "You
+   pick one of two or three items" klopt (2 bij 20, 3 bij 25, A r.32-33). Geen nieuwe helpers ingezet. Open (zelfde
+   forumpost, NIET GEMETEN): bij 25 boeken nam Garion "Necromancy 101" niet aan (18-30 nov; mogelijk gefixt 13 nov-
+   hotfix voor Owen/Garion is ouder).
+
+🧹 **LINT-SOFT'S (Bouwchat 14-12 (12), restklus 2)** — `run data_check --emit` → `Modules/SelftestData.lua` (3 regels);
+   lint [26] nu "yes" (GEMETEN). [28] routeBtn DungeonBossWindow.lua:869 ruRU ~2 px: NIET veranderd — staat al sinds 12
+   nov bewust zo in de code (r.870-871: binnen de meetfout, breder raakt de "all"-knop bij 340 px venster).
+
+🔥 **DEMONOLOGY POWER SIPHON BOVEN HAND OF GUL'DAN (Bouwchat 14-12 (12))** — Sparring 14-12 (2): restklus 1, ronde B
+   optie B (controleronde-vaste-ja; alle drie de gidsen eens, `RONDE_B_266_DEMONOLOGY_WARLOCK.md`). S3 begint nu met
+   Power Siphon (2+ imps, 2 of minder Cores), dan Hand of Gul'dan; S4 alleen nog Demonbolt bij 2+ Cores. Quiz blijft
+   105174 (S3, laatste spell) en 264178 (S4). Vertalingen zelf omgezet (zelfde woorden, andere volgorde; esMX heeft
+   deze keys niet); check_drift --mark. TESTLIJST "14 dec (Demonology: Power Siphon eerst)".
+
+🗡️ **PORTIE 12 ROGUE GEBOUWD (Bouwchat 14-12 (12)) — ALLE 40 KAARTEN NAGEKEKEN VOOR 12.1.7** — A + B per spec (4×
+   `mh-research`), verslagen `docs/speltips_1217/RONDE_{A,B}_{259_ASSASSINATION,261_SUBTLETY}.md`. Geen 12.1.7-wijziging
+   voor Rogue (Wowhead "no direct class changes", Method "zero changes", hotfixes 2-11 dec niets). `stampOnly`: 0 kaarten
+   (GEMETEN, grep: alleen de commentaarregel r.43 raakt).
+   - Assassination 259: S2 noemde Rupture 2x → quiz vroeg Garrote; nu elk 1x ("At 5 or more Combo Points, also keep
+     Rupture on it"). HERO1 "lights up" → "is active" (gloed NIET GEMETEN). TERMS "up to 7" (6 met één Stratagem, DB2).
+     W4 "just before the buff runs out" BLEEF (A twijfelde; B: Wowhead 8 dec "last 1-2 seconds", Icy Veins idem).
+     source Icy Veins 30 Nov · Method 18 Oct · Wowhead 8 Dec.
+   - Subtlety 261: W1 stond andersom ("save ST for the window") → Dance wacht op Secret Technique (Wowhead). HERO1 6+
+     CP, op één vijand vóór ST. HERO2: 4 Unseen Blade-treffers maken Eviscerate tot Coup de Grace (DB2 441786 / 462128;
+     geen overlay-rij → geen "lights up"). AOE: DN/CdG blijven op Eviscerate. source Icy Veins 30 Nov · Method 2 Dec ·
+     Wowhead 16 Oct. Niet gedaan: "Trickster (recommended)" in het label (Wowhead "all situations"; IV/Method beide).
+   - en/nl zelf; de/fr/es/pt/it/ru + esMX (3 regels) via mh-writer; esMX 261_AOE zelf toegevoegd ("La noche más
+     oscura", stond er nog niet); check_drift --mark (49 taal-regels). TESTLIJST "14 dec (Rogue-speltips 12.1.7)".
+   - Vooruitblik 12.2 (PTR, AFGELEID): Assassination krijgt Shiv in de rotatie (S3-set) → kaart dan opnieuw nakijken.
+
+⏭️⏭️⏭️⏭️⏭️⏭️⏭️⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (13) of later) — DE RIJ**: speltips-klus is AF (alle 40 kaarten).
+   Wacht op Rob: idee 1 tank-alarm (groepsmeting). Geen release. Kleine open punten uit (11) staan in het blok hieronder
+   (punt 4: Unholy HERO1, Prot HERO1 "lights up", Ret W4). Vraag Sparring om de volgende klus.
+
+⏭️⏭️⏭️⏭️⏭️⏭️⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (12) of later) — DE RIJ** (Bouwchat (11) wisselt om de context;
+   alles gepusht t/m de commit die dit blok bevat; geen release). Klaar in (11): idee 9 optie A (f18bf33), portie 10
+   Evoker (58cb0f3), portie 11 Paladin + DK (2ac83ac). Details: ✅ 🐉 🛡️ hieronder.
+   1. **Portie 12 Rogue 259 (Assassination), 261 (Subtlety)** — de LAATSTE 2 kaarten met `stampOnly` (GEMETEN, grep
+      PlayCards.lua r.323 en r.339). Daarna zijn alle 40 kaarten echt nagekeken voor 12.1.7.
+   2. Wacht op Rob: idee 1 tank-alarm (groepsmeting nodig). Agility Ret/Enh is al gebouwd (f65b000).
+   3. Werkwijze die werkte (portie 10 + 11): A per spec tegelijk (`mh-research`, "~50 stappen", schrijf ruim op tijd,
+      lees DB2-CSV's DIRECT in `%LOCALAPPDATA%\MidnightHelper\gamedata_cache\db2\12.1.7.71423\`, NIET probe_job.txt);
+      na elk A meteen B met A's punten IN de opdracht. Quizregel meegeven (code PlayCards.lua r.694-710: alleen het
+      ANTWOORD mag niet 2x staan; een andere spell 2x mag). en/nl zelf, rest één mh-writer (de/fr/es/pt/it in
+      Translations2026.lua, ruRU.lua, esMX.lua: laat hem esMX-namen nakijken), check_drift --mark, steekproef 1x-regel
+      per taal, syntax, lint als laatste.
+   4. Kleine open punten (niet gebouwd): Unholy 252_HERO1 zegt nog "no extra button … just play the steps" (Frost kreeg
+      de Frostwyrm's Fury-zin; voor Unholy is dat Army of the Dead: NIET nagekeken). Prot 66 HERO1 "lights up" NIET
+      GEMETEN. Ret W4 Greater Judgment in elke build NIET GEMETEN.
+
+🛡️ **PORTIE 11 PALADIN + DK GEBOUWD (Bouwchat 14-12 (11))** — A + B per spec (8× `mh-research`), verslagen
+   `docs/speltips_1217/RONDE_{A,B}_{70,66,250,251}_*`. Geen 12.1.7-wijziging voor deze specs gevonden.
+   - Ret 70: alleen quiz. S1 noemde Avenging Wrath 2x zonder override → quiz vroeg Wake of Ashes; nu [1] = 343527
+     Execution Sentence (in alle 3 standaardbuilds; ES en Radiant Glory zijn losse knopen, DB2). RG-spelers: geen S1-vraag.
+   - Prot 66: S5 noemde Hand of Reckoning 2x → quiz vroeg Avenger's Shield (= AOE-vraag); nu 1x + [5] = 62124. S3
+     vroeg de "of"-hamer 53595 → [3] = 275779 Judgment. S4 "whenever it is ready" → "when Judgment is on cooldown"
+     (4 van 5 gidslijsten). HERO1 "lights up" NIET GEMETEN (knop wordt 20 s Hammer of Light, DB2 GEMETEN).
+   - Blood 250: S3 + "or right away when it is free" (Crimson Scourge); HERO1 "best for raids and Mythic+", HERO2
+     "easier, and the guides' pick for Delves" (Wowhead + Icy Veins; Method zegt overal San'layn).
+   - Frost 251: S1 + "keep 60 Runic Power ready" (Breath, DB2); HERO2: neem Frostwyrm's Fury (talent), roept alle 4
+     ruiters, direct na Pillar. Icy Veins en Method = dezelfde schrijver (Taeznak).
+   - en/nl zelf; rest via mh-writer; check_drift --mark. Nog 2 kaarten `stampOnly`: Rogue 259, 261 (= portie 12, de
+     laatste; GEMETEN, grep). TESTLIJST "14 dec (Paladin- en Death Knight-speltips 12.1.7)".
+
+🐉 **PORTIE 10 EVOKER GEBOUWD (Bouwchat 14-12 (11))** — A + B per spec (6× `mh-research`), verslagen
+   `docs/speltips_1217/RONDE_{A,B}_{1467,1468,1473}_*`. Geen 12.1.7-tuning voor Evoker gevonden (Icy Veins 30 nov,
+   Method 7 dec; Blizzard-hotfixes dec zonder Evoker, niet volledig GEMETEN).
+   - Devastation 1467: AOE Pyre "about 5 or more; as Flameshaper about 3 or more" (Icy Veins 30 nov; Method 4+);
+     WAOE Azure Strike "(3 with a talent)" (Protracted Talons, DB2); HERO1 + Mass Disintegrate eerst, ook op een pack.
+   - Preservation 1468: AOE Stasis bewaart 3 heals (DB2 370537 + 3 gidsen) → "cast 3 heals, at least one Dream Breath
+     and one Emerald Blossom" (klopt voor beide hero trees); TERMS "{Echo} gives a full {Echo}" → "the mark".
+   - Augmentation 1473: S4 noemde Fire Breath 2x → quiz vroeg Ebon Might; nu 1x (de LAATSTE "2x genoemd"-override is
+     weg). HERO1 "best this season" → "best for raids and high keys". Fire Breath-rang: kaart volgt Wowhead + simc APL
+     (top, behalve als Upheaval klaar is); Icy Veins zegt "highest rank", Method "rank 1" (deels oud).
+   - en/nl zelf; de/fr/es/pt/it/ru + esMX (2 HERO1-regels) via mh-writer; check_drift --mark. Nog 6 kaarten
+     `stampOnly` (GEMETEN, grep). TESTLIJST "14 dec (Evoker-speltips 12.1.7)". Volgende portie = 11 Paladin 66, 70 +
+     DK 250, 251.
+
+✅ **IDEE 9 OPTIE A GEBOUWD (Bouwchat 14-12 (11))** — Rob via Sparring 14-12 (2), letterlijk: *"A"* (ook doorgestuurd
+   door de ingang). `ForeverDungeonGuide.lua`: `RunBossDead` onthoudt nu ELKE baas die in de open run sterft
+   (`c.killed[index] = hoe`, index in `Data()[map].bosses`), niet alleen de laatste. `ns.ForeverRunKilled(map)` en
+   `ns.ForeverRunNextBoss(map)` (gidsvolgorde, zeldzame bazen tellen niet, met vleugels eerst de vleugel van je laatste
+   kill; false = alles dood). `ForeverDungeonGuideText`: groen vinkje + grijze naam per verslagen baas, bovenaan
+   FDG_NEXT_FMT / FDG_ALL_DOWN (en/nl + de/fr/es/pt/ru in ForeverClassQuests_<taal>.lua, zelf vertaald; itIT valt terug
+   op en, zoals de andere FDG_RUNS_*). `/mh bosses runs` toont per baas "ticked (hoe)" / "not seen dead" en de
+   next-boss-regel. NIET GEMETEN: of Forever ENCOUNTER_END stuurt (terugval: baas dood op target/focus/boss1-5).
+   TESTLIJST "14 dec (vinkje per baas)". Volgende: portie 10 Evoker.
+
+⏭️⏭️⏭️⏭️⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (10) of later) — DE RIJ** (Bouwchat (9) stopt: Rob herstart de pc;
+   alles gepusht t/m de commit die dit blok bevat; geen release). Klaar in (9): idee 7 route-lijn (90ecf6d), portie 8
+   Monk (35dc8c0); details in de blokken 🧘 en 🗺️ hieronder.
+   1. ✅ Portie 9 Demon Hunter: GEBOUWD in (10), zie 😈 bovenaan. Agility Ret/Enh (3b) ook gebouwd (💪).
+   2. Daarna idee 9 (kaart per dungeon/raid met bazen + pad, groot); daarna portie 10 Evoker (+ 1473 S4 quiz-override:
+      de laatste "2x genoemd").
+   3. Wacht op Rob/Sparring (NIET bouwen zonder Robs ja): Agility Ret/Enh (3b) en de tankprobe-uitslag (3c).
+   4. Werkwijze die werkte (portie 7 + 8): 3× A tegelijk (`mh-research`, "~50 stappen", schrijf ruim op tijd), na elk A
+      meteen B met A's punten IN de opdracht (B leest docs/ niet); quiz-regel meegeven (LAATSTE {SPELL}, 2x = fout, naam
+      als los woord = gat). en/nl zelf, rest één mh-writer, check_drift, --mark. NIEUW: quizAnswer mag een lijst zijn
+      (keuzeknoop met verschillende namen), zie PlayCards.lua `GetPlayCardQuiz`.
+   5. Forever 71427: DB2-vergelijking zodra wago hem heeft (regel ⚠️ hieronder).
+   6. Grep-valkuil (GEMETEN vandaag): `glob` met `{Modules/…,Locales/…}` gaf vals leeg; zet de map in `path`.
+
+⏭️⏭️⏭️⏭️⏭️⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (11) of later) — DE RIJ** (Bouwchat (10) wisselt om de context;
+   alles gepusht t/m de commit die dit blok bevat; geen release). Klaar in (10): Agility Ret/Enh (f65b000), portie 9
+   Demon Hunter (56a85ed), randje links (a4ad1b6; Rob GETEST: "Bags full" vier kanten). Details: 💪 😈 🖼️ hieronder.
+   1. ✅ **Idee 9: Rob koos "A", GEBOUWD in (11)** (zie ✅ bovenaan). Oude tekst: A + B klaar, `docs/forever/IDEE9_DUNGEONKAART_{A,B}_2026-12-14.md`.
+      GEMETEN (wago Forever 71346): geen JournalEncounter/Instance, geen dungeon-UiMap (type 4), geen UiMapAssignment
+      voor RFC 389 / DM 36, geen tabel met baasposities. Kaartplaatjes wel in ManifestInterfaceData (Ragefire1_1.blp
+      449736, TheDeadmines1_1.blp 449591; laden NIET GEMETEN). MH heeft al een genummerde bazenlijst; wijkt af van DB2
+      OrderIndex bij DM (Greenskin vóór Smite) en LORD. WMOAreaTable heeft DM-kamernamen; foreverRoomLog is nog leeg.
+      Advies B (naar Sparring gestuurd): volle kaart met stippen/pad NU NIET; WEL klein: vinkje per verslagen baas +
+      "volgende baas"-regel; MISSCHIEN plaatje als achtergrond als Robs plaatjestest lukt. Rob meet eerst (deel 8 van B).
+      NIET bouwen zonder Robs keuze.
+   2. ✅ Portie 10 Evoker GEBOUWD in (11) (zie 🐉 bovenaan). Oude tekst: 1467, 1468, 1473 (+ 1473 S4 quiz-override).
+   3. Wacht op Rob: idee 1 tank-alarm (uitslag 1 binnen, zie 3c; groepsmeting nog nodig).
+   4. Werkwijze: 3× A tegelijk, na elk A meteen B met A's punten in de opdracht. ⚠️ Helpers delen `probe_job.txt` →
+      laat ze de gamedata-cache-CSV's direct lezen (`%LOCALAPPDATA%\MidnightHelper\gamedata_cache\db2\<build>\`).
+
+🖼️ **RANDJE LINKS (Bouwchat 14-12 (10))** — Rob via Sparring 14-12 (2): "Bags almost full" mist het gouden linker
+   lijntje. Oorzaak AFGELEID (niet gemeten op Robs UI-schaal): een rand van 1 UI-eenheid is < 1 pixel bij UI-schaal < 1;
+   elke kant rondt los af, één kant kan 0 worden. Fix voor de hele soort: `ns.EdgeSize(f)` in Core.lua (minstens 1
+   pixel: 768 / schermhoogte / effective scale; GetPhysicalScreenSize in Forever AFGELEID, anders 1). Alle 41
+   `edgeSize = 1` in Modules/ + 2 in UI.lua + 1 in Addons/Guide.lua; ForeverStyle SkinWindow meet hem bij elke skin
+   opnieuw en de knop-randen (SkinButton) ook. Niet aangeraakt: Addons/DetailsProfile.lua (profiel vóór Details!),
+   tools/testlist_addon. TESTLIJST "14 dec (gouden randje links)".
+
+😈 **PORTIE 9 DEMON HUNTER GEBOUWD (Bouwchat 14-12 (10))** — A + B per spec (6× `mh-research`), verslagen
+   `docs/speltips_1217/RONDE_{A,B}_{577,581,1480}_*`. Volgende: idee 9 (groot), dan portie 10 Evoker (+ 1473 S4).
+   - Havoc 577: alleen W5 ("but slowly" fout: auto attacks = HOOFDbron van Fury, Demon Blades baseline sinds 12.0,
+     SpecializationSpells 203555 GEMETEN). HERO1 "Delves" bleef (B: Wowhead "Delves (Best)", Icy Veins Delve-build).
+   - Vengeance 581: S2/W2 "about a third" → "a big part" (32,5% kaal, ~42% met gids-talenten, AFGELEID); W4/TERMS
+     6/3 souls met Untethered Rage 1270448; quiz S2 vroeg Demon Spikes zoals S1 → quizAnswer [2] = 204021 Fiery Brand
+     (talent: zonder hem geen S2-vraag).
+   - Devourer 1480: AOE had los "Eradicate" (2 gaten) + "skip plain Reap" (gidsen: Reap bij 4+) → nieuwe zin; HERO1
+     spatie + labels per inhoud (Void-Scarred Delves, Annihilator M+), "On both hero paths" weg; WAOE: Eradicate 4
+     souls, 10 met Moment of Craving 1238488 (DB2 GEMETEN); S4/W4 Soul Immolation ook als de vorm afloopt.
+   - Vertaald: en/nl zelf, de/fr/es/pt/it/ru(+esMX) via mh-writer; check_drift --mark. Nog 9 kaarten `stampOnly`
+     (GEMETEN, grep: 10 treffers incl. de commentaarregel). TESTLIJST "14 dec (Demon Hunter-speltips 12.1.7)".
+   - ⚠️ Les: helpers delen `probe_job.txt` en overschreven elkaars jobs (A 1480). B-opdrachten lieten ze daarom de
+     gamedata-cache-CSV's direct lezen (`%LOCALAPPDATA%\MidnightHelper\gamedata_cache\db2\12.1.7.71423\`); werkte.
+
+💪 **AGILITY RET/ENH GEBOUWD (Bouwchat 14-12 (10))** — Rob via Sparring 14-12 (2), letterlijk: *"Wat die acute betreft,
+   heb ik geen idee waar je het over hebt, dus graag jouw advies."* ("acute" = Agility, Willow) → advies B.
+   `ForeverMainStats.lua`: PALADIN + BY_TREE.PALADIN[3] `AGILITY` 0,2 → 0,7 (elk level); SHAMAN + BY_TREE.SHAMAN[2]
+   0,2 → 0,3, en vanaf level 30 0,6 via `SHAMAN_AGI_HIGH` (kopie van de rij, alleen `minor` anders) in
+   `ns.ForeverStatDef`; de bron-tekst (`/mh donow check` e.d.) noemt nu "Agility x0.3/0.6 (level N)". Commentaar "+2
+   Strength beats +4 Agility" aangepast (klopt nu alleen onder 30). Waar de Enh-sprong tussen 21 en 29 ligt: NIET GEMETEN.
+   Geen tekst = niets te vertalen. TESTLIJST "14 dec (Agility voor Ret en Enh)". Daarna rij: portie 9 DH, idee 9.
+
+⚠️ **Forever 71427 lokaal sinds 14 dec avond** (GEMETEN, `E:\World of Warcraft\.build.info`: wowf 1.60.1.71427; laatste
+   bekende 71346). DB2-vergelijking 71346→71427 (WATCHER_FOREVER.md) zodra wago hem heeft — om 14 dec avond nog niet
+   (GEMETEN, `gamedata builds`). Hotfix-nieuws sinds 9 dec: `docs/forever/BUILD_71427_2026-12-14.md`.
+
+🧘 **PORTIE 8 MONK GEBOUWD (Bouwchat 14-12 (9))** — A + B per spec (6× `mh-research`), verslagen
+   `docs/speltips_1217/RONDE_{A,B}_26{8,9}_*` en `_270_*`. Volgende portie = 9 Demon Hunter 577, 581, 1480.
+   - Brewmaster 268 (Method 10 dec: geen 12.1.7-wijziging): AOE Spinning Crane Kick alleen bij verzamelen (IV Easy Mode
+     30 nov; Shado-Pan-lijsten houden hem nog als vuller), quiz AOE = Exploding Keg; W2 zachter ("just before a big
+     hit"); W4 bleef. Quiz S2 = lijst `{ 322507, 1241059 }`: NIEUW in `GetPlayCardQuiz` — een quizAnswer mag een lijst
+     zijn (keuzeknoop met verschillende namen, geen override, GEMETEN node 101067); op max level pakt hij wat je kent.
+   - Windwalker 269: S1 Zenith 2x → "the buff" (quiz vroeg Tigereye Brew; dat was de 269 S1-override van de lijst);
+     W4 FOUT "Blackout Kick costs little Chi" (kost 3, DB2) → "is your filler". SotW/WDP nog één knoop, gidsen WDP.
+   - Mistweaver 270: MISTAKE Mana Tea "once it has 20 stacks" (max 20); S5 + Spinning Crane Kick bij 5+ in dungeons,
+     quiz [5] = 100784; HERO1 + "casting another heal or attack stops it" (spelltekst 443028).
+   - Vertaald: en/nl zelf, de/fr/es/pt/it/ru(+esMX) via mh-writer; check_drift --mark. Quiz-overrides 2x: nog 1 (1473 S4).
+     Nog 12 `stampOnly` (GEMETEN, grep).
+     TESTLIJST "14 dec (Monk-speltips 12.1.7)".
+
+🗺️ **IDEE 7 GEBOUWD (Bouwchat 14-12 (9))** — route-lijn op de wereldkaart. `ForeverTravel.lua`: `Plan` geeft nu
+   `steps.path` (elk punt van de gekozen weg met map/x/y/cont/wx/wy en hoe je er komt: walk/ride/fly/tp); een blok onder
+   het vluchtkaart-ringetje tekent die als stippen op WorldMapFrame's canvas of via OpenMapAPI (zoals de gather-stippen).
+   Zelfde schakelaar als het routepaneel; uitlegzin achter FROUTE_SW_DESC (en/nl/de/fr/es/pt/ru zelf, itIT valt terug
+   op en; check_drift --mark). Diagnose: `/mh travel` → "map line: …". NIET GEMETEN: lijn op continent-/wereldkaart
+   (GetMapPosFromWorldPos in Forever). TESTLIJST "14 dec (route-lijn op de wereldkaart)". Volgende: idee 9 (groot).
+   ⚠️ Ingang van vandaag heet "Master-PC MH 14-12" (Sparring); opvolger aanvragen via Sparring met de commit-hash.
+
+🔥 **PORTIE 7 WARLOCK GEBOUWD (Bouwchat 14-12 (8))** — A + B per spec (6× `mh-research`), verslagen
+   `docs/speltips_1217/RONDE_{A,B}_26{5,6,7}_*`. Geen FOUT in ronde A; wel bevestigde twijfels gebouwd. Volgende portie =
+   8 Monk 268, 269, 270 (+ 269 S1 quiz-override).
+   - ⚠️ Les (GEMETEN, PlayCards.lua r.33-35 + 638-667): de quiz pakt de LAATSTE {SPELL} van een stap, en bij een spell
+     die 2x in de stap staat kiest hij zelf een andere die er 1x staat. Zet dat in elke A/B-opdracht.
+   - Affliction 265: S2 Agony stond 2x (quiz vroeg daardoor Corruption) → Agony 1x en als laatste; HERO1 "best in
+     dungeons" → "the best pick almost everywhere" + eerst tot 2 shards uitgeven (Icy Veins 30 nov); TERMS shards gaan
+     buiten gevecht TERUG naar 3 (PowerType: midden 3, GEMETEN). AOE "up to about 10" bleef (B: Icy Veins 30 nov).
+   - Demonology 266: S4 Power Siphon bij 2 of MINDER Cores, vóór Demonbolt (alle drie de gidsen); HERO1 "best this
+     season" → "best on groups", HERO2 "best on one enemy"; TERMS idem. Niet gebouwd (B optie B, kan later): Power
+     Siphon BOVEN Hand of Gul'dan zetten (gidsen eens). Open: Method zegt "4-5 shards sparen" vóór Tyrant midden in
+     het gevecht, botst met HERO2 "2 or less" (voor welke hero: NIET GEMETEN).
+   - Destruction 267: AOE Rain of Fire vanaf 5 (was 3 / 4 Hellcaller; Method talents 5 dec + Icy Veins 30 nov; Method
+     rotatie 10 dec zegt 8+ voor Diabolist: NIET toegevoegd); S4 Shadowburn ook onder 20%; HERO-labels per aantal
+     doelen; Ruination = {SPELL:434635}; Hellcaller: Malevolence na Wither. Shadowburn-gloed: overlay-rij 4888 (mask =
+     Shadowburn AFGELEID) → TESTLIJST.
+   - Vertaald: en/nl zelf, de/fr/es/pt/it/ru + esMX (3 sleutels die daar staan) via mh-writer; check_drift: precies
+     deze 11 gedrift, --mark (77 taal-regels). Nog 15 `stampOnly` (GEMETEN). TESTLIJST "14 dec (Warlock-speltips)".
+
+📚 **IDEE 8 GEBOUWD (Bouwchat 14-12 (8))** — library books voor elke class + 8 kleine gratis tassen, in de Extras-tab
+   (opt-in, nooit in Doe dit nu; Sparring 14-12: bouwen zonder voorleggen, achteraf melden). Onderzoek A + B + namen:
+   `C:\Users\RobHu\Tools\verhuizing\idee8_{library_tassen_A,library_tassen_B,namen}_2026-12-14.md`.
+   - `ForeverClassQuests.lua`: blok "Small free bags" (na de Red Bag) met `FreeBag(...)` → CHAINS.ALL, key `fb_<naam>`,
+     één gedeelde tekst FCQ_FB_BODY_FMT + notitie FCQ_FB_NOTE_*. Tassen: 2082 (1003, A), 1537 (151, A), 277332 (97253,
+     beide), 918 (1486 Wailing Caverns, beide), 270017 (271 → 531, A, elite), 1729 (58, A), 3352 (470, A), 276891
+     (96260, H). Niet: Captain Sander's Booty Bag (kistje, ~87%).
+   - `ns.ForeverLibraryRow()` (boven ItemName): telt voltooide BOOK_QUESTS + volgende beloning (78150/79536/82208/84394 =
+     10/20/25/35 boeken). Rij onderaan ForeverExtrasList, geen knop. Toont nooit "x van 40": 81951 bestaat niet op
+     Wowhead Forever (B).
+   - NPC/object-namen per taal GEMETEN (Wowhead Forever ?locale=; 2 fr, 3 de, 6 es, 7 ru, 8 pt, 11 esMX).
+   - NIET GEMETEN: wie de beloningsquests aan de Horde geeft; inleveren 470/96260 bij dezelfde npc (AFGELEID).
+   - Volgende: idee 7 (route-lijn boot/zeppelin), dan 9 (groot); portie 8 Monk ertussen.
+
+⏭️⏭️⏭️⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (9)) — DE RIJ** (Bouwchat (8) wisselt om de context; alles gepusht
+   t/m de commit die dit blok bevat; geen release). Klaar in (8): portie 7 Warlock (70fcc90), idee 8 library books +
+   8 gratis tassen (3e5ab41); details in de blokken 🔥 en 📚 hieronder.
+   1. Wacht op Rob/Sparring (NIET bouwen zonder Robs ja): Agility Ret/Enh (3b) en de tankprobe-uitslag (3c).
+   2. Om en om: speltips-portie 8 Monk 268, 269, 270 (+ 269 S1 quiz-override) en de ideeën 7 (route-lijn
+      boot/zeppelin), 9 (kaart per dungeon, groot). Bij een nieuw idee hoeft het niet eerst langs Sparring (Sparring
+      14-12: Rob zei ja op alle 9); alleen langs Sparring als B het idee weerlegt of als iets vanzelf opduikt bij spelers.
+   3. Werkwijze portie 7 werkte: 3× A tegelijk (`mh-research`, "~50 stappen"), na elk A meteen B; geef in de opdracht
+      mee dat de quiz de LAATSTE {SPELL} pakt (en bij dubbel een andere). en/nl zelf, rest één mh-writer, check_drift
+      --mark. Later (Sparring eens): Demonology Power Siphon boven Hand of Gul'dan zetten.
+   4. Forever-packs (`Locales/ForeverClassQuests_*.lua`) worden NIET gelezen door `tools/locale_probe.lua` en niet
+      gevolgd door check_drift (GEMETEN door mh-writer 14 dec): controleer daar zelf met een grep.
+
+⏭️⏭️⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (8)) — DE RIJ** (Bouwchat (7) wisselt om de context; alles gepusht t/m
+   de commit die dit blok bevat; geen release). Klaar in (7): idee 2 talentrand (ecba622), portie 6 Shaman (e37785b),
+   idee 6 run-log (7c6edb3); details punten 3-5 hieronder.
+   1. Wacht op Rob/Sparring (NIET bouwen zonder Robs ja): Agility Ret/Enh (3b) en de tankprobe-uitslag (3c).
+   2. Om en om: speltips-portie 7 Warlock 265, 266, 267 en de ideeën 8 (Library books + gratis tassen-quests), 7
+      (route-lijn boot/zeppelin), 9 (kaart per dungeon, groot). Werkwijze portie 6 werkte: 3× A tegelijk (`mh-research`,
+      Opus, "~50 stappen"), na elk A meteen B; en/nl zelf, rest één mh-writer per klus; check_drift --mark <keys>.
+      B-helpers lezen `docs/` NIET (hun regel): geef A's punten in de opdracht zelf mee.
+   3. Lint-valkuil (GEMETEN 14 dec): een `local s` na een eerdere `("%s ..."):format(` in hetzelfde bestand geeft lint
+      [6] vals HARD "calls s()". Gebruik een langere naam.
+
+⏭️⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (7)) — DE RIJ** (Bouwchat (6) wisselt om de context; alles gepusht t/m de
+   commit die dit blok bevat; geen release). Klaar in (6): AP-gewicht alle fysieke rollen (28b6306), idee 3 pijl naar
+   ingang (bdf8fb0), idee 4 Tier 1-token (5d1bf65), portie 5 Priest (9ba7f53), idee 1 stille meting + Agility-onderzoek
+   (60844b0). Zie de punten 1-3d hieronder.
+   1. Wacht op Rob/Sparring: Agility Ret/Enh (3b; advies B klaar, NIET bouwen zonder Robs ja via Sparring) en de
+      tankprobe-uitslag (3c).
+   2. Om en om: speltips-portie 6 Shaman 262, 263, 264 en een idee: 2 (talentvenster laten oplichten), dan 6, 8, 7, 9
+      (Notion-kaartje "Ideeën uit andere Forever-addons"). Les uit (6): mh-research-helpers lopen op 60 stappen vast →
+      zet in elke opdracht "~50 stappen, schrijf je verslag ruim op tijd"; A-helpers niet naar `docs/` sturen (hun regel
+      verbiedt het, ze lezen het dan toch niet).
+   3. ✅ **Idee 2 GEBOUWD (Bouwchat 14-12 (7))** — gouden knipperrand om het volgende talent als de speler zelf het
+      talentvenster opent (`ForeverTalentNext.lua`, eigen frame op UIParent, alleen geankerd aan Blizzards knop, poll 0,4 s
+      alleen als PlayerSpellsFrame open is, niet in combat; zelfde schakelaar als de regel). PlayerSpellsFrame = GEMETEN
+      (10 nov); `.TalentsFrame:GetTalentButtonByNodeID` = AFGELEID (retail-UI), terugval EnumerateAllTalentButtons; NIET
+      GEMETEN in Forever. Diagnose `/mh talent glow` (+ `test`: 30 s zonder vrij punt), `/mh talent` noemt de rand ook.
+      Geen tekst = niets te vertalen. TESTLIJST "14 dec (talentvenster)". Volgende idee: 6.
+   4. ✅ **Portie 6 Shaman GEBOUWD (Bouwchat 14-12 (7))** — A + B per spec (6× `mh-research`), verslagen
+      `docs/speltips_1217/RONDE_{A,B}_26{2,3,4}_*`. Volgende portie = 7 Warlock 265, 266, 267.
+      - Elemental 262: geen FOUT. S2 quiz [2] = 470411 Flame Shock (vroeg keuzetalent Voltaic Blaze); HERO2 "button turns
+        into Tempest" (geen overlay-rij, GEMETEN); W2 bij 6 s gaat ~0,6 s verloren (30% van 18 s); W3 "a lot" → "more
+        than Lightning Bolt" (8 vs 6, GEMETEN). S1 "2 to 3 minutes" blijft (First Ascendant −60 s, B). Earthquake
+        61882/462620 = keuzeknoop 80985 → CHOICE_TWINS in PlayCards.lua.
+      - Enhancement 263: geen FOUT. HERO2: Hot Hand laat de Lava Lash-KNOP gloeien (overlay GEMETEN); Hot Hand, Primordial
+        Storm, Windstrike nu tokens. Open: Surging Totem "every minute" (gidsen) vs DB2 cooldown 25 s → TESTLIJST.
+      - Resto 264: S1/W1 de sterke totem duurt 15 s, de UPGRADE (buff 1267089) wacht een minuut en stapelt 2x (A+B FOUT);
+        "Stormstream Totem" als gewoon woord weg; W2 Tidal Waves = {SPELL:51564}; HERO1 "best on Chain Heal" (Icy, B);
+        AOE neutraal "Healing Tide or Ascendance, whichever you took"; quiz [1] = 5394 (vroeg 2x Riptide).
+      - Vertaald: en/nl zelf, de/fr/es/pt/it/ru/esMX via mh-writer (van ons), check_drift --mark (11 sleutels, 77 taal-regels;
+        vóór --mark waren precies deze 11 gedrift, GEMETEN).
+      - Nog 18 `stampOnly` (GEMETEN, grep). Quiz-overrides 2x genoemd: nog 2 (269 S1, 1473 S4).
+   5. ✅ **Idee 6 GEBOUWD (Bouwchat 14-12 (7))** — run-log per dungeon, onderaan `ForeverDungeonGuide.lua` (blok
+      "Your runs here" in de bazengids; `ns.db.foreverRuns[GUID][map]`, max 20 runs, `cur` = lopende run). Start bij
+      binnenkomen (guide-map via ForeverCurrentDungeonMap of GetInstanceInfo-id), zelfde run als je binnen 30 min terug
+      bent. "Volle run" = laatste niet-rare baas van de (vleugel van de) gids dood: ENCOUNTER_END (NIET GEMETEN in
+      Forever) of UnitIsDead op target/focus/boss1-5 met die npc. XP zoals ForeverXPRate, geld = uit − in. Teksten
+      FDG_RUNS_* in en/nl/de/fr/es/pt/ru (zelf vertaald; itIT valt terug op en zoals de rest van FDG). Diagnose
+      `/mh bosses runs` (+ reset). TESTLIJST "14 dec (run-log)". Volgende: portie 7 Warlock, dan idee 8.
+
+⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (6)) — DE RIJ** (Sparring 14-12 (2); Bouwchat (5) wisselt om de context).
+   Klaar in (5): addon-wachter (buiten de repo, `C:\Users\RobHu\Tools\addon_watch\`, Taakplanner dagelijks 07:15),
+   beer-AP (8e1c0d6), portie 4 Hunter (d7560cb), idee 5 deelknop (zie hieronder). Gepusht t/m d7560cb; idee 5 in de
+   commit die dit blok bevat. Geen release.
+   1. ✅ **AP-gewicht per fysieke rol GEBOUWD (Bouwchat 14-12 (6))** (Sparring-keuze a; vaste ja op bevestigde fouten).
+      Ronde A + B, verslagen `docs/forever/AP_GEWICHT_{STR,AGI}_{A,B}_2026-12-14.md`; waar ze verschillen volgt de bouw B.
+      `minor` in `ForeverMainStats.lua`: WARRIOR (ook Prot: `TANK.WARRIOR` is alleen tekst, GEMETEN — alleen
+      ForeverDoNow leest ForeverTankStatDef) / PALADIN + Ret / SHAMAN + Enh AP 0,45; ROGUE 0,5; DRUID klasse + kat 0,4;
+      HUNTER AP 0,35 + RANGED_ATTACK_POWER 0,35; Survival AP 0,4 + ranged 0,05. Gewone AP geeft in Forever ook ranged AP
+      (B: enchant-spells 9136/15807 aura 99 én 124, GEMETEN in DB2; betekenis AFGELEID; forumtest 17 nov). Nieuwe
+      STAT_KEY RANGED_ATTACK_POWER (GlobalStrings 19874 GEMETEN; GetItemStats vult hem = NIET GEMETEN). TESTLIJST
+      "14 dec (Attack Power telt mee)".
+      ⚠️ Open (B STR punt 5, naar Sparring): Ret/Enh `AGILITY = 0.2` staat nu onder AP 0,45; alle bronnen zetten Agility
+      boven AP. Bestaande waarde (6 dec, Robs "alles ja"), niet aangeraakt.
+   2. ✅ **Idee 3 GEBOUWD (Bouwchat 14-12 (6))** — dood in een dungeon/raid: pijl naar de ingang. `ForeverTravel.lua`:
+      PLAYER_DEAD onthoudt GetInstanceInfo's instance-id (`ns.db.foreverDiedIn`, blijft over een /reload); als geest
+      buiten en het lijk NIET leesbaar → ingang uit `ns.FOREVER_DUNGEONS` + `ns.FOREVER_RAIDS` (zelfde `map`;
+      meerdere ingangen = dichtstbijzijnde). Een leesbaar lijk wint altijd. Vóór release binnen: regel "je verschijnt
+      buiten". Nieuwe teksten FDEATH_ENTRANCE*/FDEATH_INSTANCE_RELEASE/FDEATH_ARROW_ENTRANCE in en/nl/de/fr/es/pt/ru
+      (zelf vertaald; itIT heeft geen FDEATH, valt terug op en). NIET GEMETEN: wat C_DeathInfo daar echt geeft →
+      `/mh ghost` print nu "died in" + "corpse position here"; test `/mh ghost test rfc`. TESTLIJST "14 dec (dood in een dungeon)".
+   3. ✅ **Idee 4 GEBOUWD (Bouwchat 14-12 (6))** — Tier 1-token: waar inleveren. Ronde A + B
+      (`docs/forever/TIER1_TOKENS_{A,B}_2026-12-14.md`, eens): Onyxia-helmtokens → Loren Ravenlock (npc 268044), Mount
+      Hyjal 68.6, 47.6 (uiMap 2482 GEMETEN), quests 98970/98974/98969, + Eye of Blackhand 285808 + Eye of Drakkisath
+      285868 (Upper Blackrock Spire). Grijze regel onder elk token in de raidgids (`turnIn` in ForeverRaidGuideData.lua,
+      `TurnInText` in ForeverDungeonGuide.lua; FDG_TURNIN_FMT en/nl/de/fr/es/pt/ru). NPC-naam per taal: de/fr/ru GEMETEN
+      (Wowhead Forever), es/pt Engels (geen vertaling daar). NIET GEMETEN: factie (geen factie in de zin), helm per class.
+      Open, later: schouder/borst/laarzen-tokens (Hyjal; quests 99004/98979/98981, 99020/99025, 99042/99039/99036, ook
+      bij Loren, B) staan nog niet in MH's lootlijst; handen/benen: geen bron.
+   3c. ⏳ **Idee 1 tank-alarm: stille meting GEBOUWD (Bouwchat 14-12 (6))** — `/mh threat tankprobe` (ForeverThreat.lua):
+      30 s elke seconde alle nameplate1-40: aanvalbaar, in combat, UnitDetailedThreatSituation("player", plate) ok /
+      secret / nil / error, en plate-target = jij? Tellingen + 30 voorbeelden in `ns.db.foreverTankProbe`, samenvatting
+      in chat. Wacht op Robs meting in een dungeon (TESTLIJST "14 dec (tank-alarm: eerst meten)"); daarna pas bouwen.
+      🧪 **UITSLAG 1 (Sparring 14-12 (2), 14 dec 21:09, GEMETEN in Forever-SV foreverTankProbe):** beer, in de wereld,
+      30 ticks: plates 66, inCombat 41, threat secret 38 / nil 28, target "you" leesbaar 38 / none 28. Threat-getallen
+      onleesbaar, het doel van een mob via `nameplateN-target` wél (AFGELEID: alarm op target i.p.v. threat). NIET GEMETEN:
+      "target = andere speler" in een groep → later één groeps-/dungeonmeting vragen. Nog niet bouwen (Sparring: eerst DH).
+      Volgorde daarna (Sparring 14-12 (2)): idee 2, 6, 8, 7, 9.
+   3b. ✅ **GEBOUWD 14 dec avond (Bouwchat 14-12 (10)), zie 💪 bovenaan.** Oud: Agility Ret/Enh GEMETEN, wacht op Rob via Sparring (Sparring 14-12 (2): *"zet het in de rij en laat het
+      nameten (A+B), maar BOUW het niet zelf"*). Verslagen `docs/forever/AGI_RET_ENH_{A,B}_2026-12-14.md`. Advies B (naar
+      Sparring gestuurd): Ret 0,2 → 0,7 vast; Enh 0,2 → 0,3 onder level 30, 0,6 vanaf 30 (level-trap zoals BEAR_LOW/HIGH).
+      Bij bouwen ook de commentaarzin "+2 Strength beats +4 Agility" (SHAMAN-rij) aanpassen.
+   3d. Drift: CODEX_VENOMSTONE_BODY, FWIW_POISONS_B, GEARLADDER_FOOT, MBUFF_EUI_OVERLAP_HINT waren al vertaald
+      (mh-writer; steekproef GEMETEN); alleen check_drift --mark. ⚠️ Blinde vlek: FWIW_POISONS_B staat in de
+      ForeverClassQuests_*-packs, die check_drift niet volgt ("onvertaald, niet gemarkeerd").
+   4. Daarna om en om: speltips-portie 5 (Priest 256, 257, 258 + 258 S3 quiz-override) en een idee (1 meten, 2, 6, 8, 7,
+      9; lijst op Notion-kaartje "Ideeën uit andere Forever-addons"). Elk idee: IDEEEN, TESTLIJST, `/mh`-diagnose, alle
+      talen. Echte keuzes kort naar Sparring met advies.
+
+✅ **KLAAR (19 dec rechtgezet, GEMETEN in git log + code): alle 12 porties GEBOUWD op 14 dec.** 6 Shaman e37785b, 7 Warlock
+   70fcc90, 8 Monk 35dc8c0, 9 DH 56a85ed, 10 Evoker 58cb0f3, 11 Pal+DK 2ac83ac, 12 Rogue 8806a5c. Grep `stampOnly` in
+   Modules/: alleen de code in PlayCards.lua (r.43-45, 640-642, 852-855), geen kaart meer met een stempel-zonder-controle.
+   Het blok hieronder is geschiedenis.
+⏭️⏭️⏭️ **(was) VOOR DE OPVOLGER — SPELTIPS: DE 37 ANDERE SPECS NAKIJKEN** (Rob via Sparring 14-12, letterlijk: *"1c en 2 ja"*;
+   1c = eerst de stempel, dan nakijken). ✅ Stempel GEBOUWD: de 37 kaarten hebben `why = { …, interface = 120107,
+   stampOnly = "2026-12-14" }` (PlayCards.lua) = stempel ZONDER controle. `/mh playcards check` telt en noemt ze ("stamp
+   only, still to recheck: N"). Bij elke nagekeken kaart: `stampOnly` weghalen, `checked` = datum, bronregel bijwerken.
+   Aanpak per portie = de proef hieronder: per spec ronde A + ronde B (`mh-research`, Opus; tactisch advies), max 3
+   tegelijk, NIET `_probe.py` als er meer helpers lopen (B mag hem als enige). Verslagen `docs/speltips_1217/`.
+   Bevestigde fouten bouwen (vaste ja), niet-gemeten beweringen eruit, vertalen via mh-writer, check_drift --mark, lint.
+   Eén à twee porties per bouwchat, wissel volgens de 3-dec-regel. Volgorde (portie → specs):
+   1. ✅ Mage 62, 63, 64 (Bouwchat 14-12 (3); zie hieronder) · 2. ✅ Warrior 71, 72, 73 (Bouwchat 14-12 (4)) · 3. ✅ Druid 102, 103, 104, 105 · 4. ✅ Hunter 253, 254, 255 (Bouwchat 14-12 (5)) ·
+   5. ✅ Priest 256, 257, 258 (Bouwchat 14-12 (6)) · 6. ✅ Shaman 262, 263, 264 · 7. ✅ Warlock 265, 266, 267 · 8. ✅ Monk 268, 269, 270 ·
+   9. ✅ Demon Hunter 577, 581, 1480 · 10. ✅ Evoker 1467, 1468, 1473 · 11. ✅ Paladin 66, 70 + DK 250, 251 ·
+   12. ✅ Rogue 259, 261.
+   Ook gedaan op "2 ja": Soul Reaper (343294) + Reaping (377514) achter Unholy S2, quizAnswer [2] = Putrefy. En de
+   quiz (vaste ja): een spell die in de vraag zelf staat is geen fout antwoord meer (Holy Paladin S3 bood Eternal
+   Flame aan als fout, terwijl het voor Herald de knop IS).
+
+✝️ **PORTIE 5 PRIEST GEBOUWD (Bouwchat 14-12 (6))** — A + B per spec (6× `mh-research`), verslagen
+   `docs/speltips_1217/RONDE_{A,B}_25{6,7,8}_*`. Volgende portie = 6 Shaman 262, 263, 264.
+   - Disc 256: alle teksten OK. Quiz S2 vroeg Void Shield 1253593 (30 s knopwissel van 17, geen bekende spell → stil
+     overgeslagen, AFGELEID) → quizAnswer { [2] = 17, [3] = 47540, [4] = 585, AOE = 194509 }. HERO2 Oracle blijft (Icy +
+     Method tegen Wowhead 13 okt).
+   - Holy 257: HERO1 Surge of Light op Prayer of Healing alleen met Spiritwell 1247178 (keuzeknoop met Realized
+     Potential; Method 10 dec: Spiritwell voor raid) → "Took {SPELL:1247178}? Then spend…". Quiz [3] = 2061 (vroeg het
+     passieve talent 109186).
+   - Shadow 258: S3 noemde 335467 2x (quiz-override, de 258 S3 van de lijst) → 1x, alle talen. HERO1 "cast it if
+     {SPELL:335467} is on the target" (Icy + Method letterlijk). TERMS blijft (PowerType INSANITY RegenCombat 0, GEMETEN).
+   - Vertaald: alles zelf (en/nl/de/fr/es/pt/it/ru; esMX heeft deze sleutels niet), check_drift --mark (21 taal-regels).
+   - Nog 21 `stampOnly` (GEMETEN). Quiz-overrides 2x genoemd: nog 2 (269 S1, 1473 S4).
+   - ⚠️ check_drift toont 4 andere gedrifte sleutels die NIET van deze portie zijn: CODEX_VENOMSTONE_BODY,
+     FWIW_POISONS_B, GEARLADDER_FOOT, MBUFF_EUI_OVERLAP_HINT (+ nlNL 1 extra). Niet aangeraakt.
+
+🤝 **IDEE 5 GEBOUWD: "Share with group" in het dungeonquest-venster (Bouwchat 14-12 (5))** — idee 5 van de 9
+   Forever-ideeën (Rob via Sparring 14-12: *"Ehm, alle 9"*; alleen ideeën, niets overnemen). `ForeverDungeonQuests.lua`
+   ShareState/PushOne/ShareNow: quests met status "log" van deze dungeon, IsPushableQuest als die er is, één per 1,5 s
+   (AFGELEID). API-namen (SetSelectedQuest/SelectQuestLogEntry + QuestLogPushQuest) = kandidaten uit andere addons, NIET
+   gemeten → knop controleert `type(...)`, diagnose `/mh dungeons quests check` regel "share:". Teksten in alle
+   Forever-talen (FDQ_SHARE_*; itIT valt terug op en, zoals de rest van FDQ). TESTLIJST "14 dec (dungeonquests delen)".
+
+🏹 **PORTIE 4 HUNTER GEBOUWD (Bouwchat 14-12 (5))** — A + B per spec (6× `mh-research`), verslagen
+   `docs/speltips_1217/RONDE_{A,B}_25{3,4,5}_*`. Volgende portie = 5 Priest 256, 257, 258 (+ 258 S3 quiz-override 335467!).
+   - BM 253: WAOE Wild Thrash raakt rond de PET (tooltip "within 10 yds", A+B); W1 "(Scent of Blood talent)"; HERO2 "do
+     not let Kill Command sit at 2 charges" (B, Method 3 dec). S1 "about every 30 seconds" klopt (The Beast Within
+     231548 −60 s; 50/50 M+-spelers, B). W4 Killer Cobra blijft (waar, zelden gekozen; Sparring 14-12 (2): laten staan).
+   - MM 254: AOE noemde 257620 2x → quiz vroeg stil Rapid Fire (B: code 626-642); nu 1x. W1 Volley: alleen Aimed Shot +
+     Rapid Fire stuiteren (Trick Shots 257621). HERO1 Moonlight Chakram = {SPELL:1264949} (GEMETEN 12.1.7); "best this
+     season" + "5 seconds" blijven (A: Icy Veins 30 nov; B kon Icy niet lezen).
+   - SV 255: S3 Wildfire Bomb "before it reaches 2 charges" (alle 3 gidsen) → quiz [3] vraagt nu Wildfire Bomb. HERO1
+     Sentinel's Mark heeft geen overlay-rij (niet "lit up"); HERO2 Stampede = volgende Kill Command na Takedown. A's
+     FOUT op S4/W4 (Raptor Swipe) weerlegd door B: Icy Veins 30 nov "Every 2nd Raptor is a Swipe".
+   - Vertaald: alles zelf (en/nl/de/fr/es/pt/it/ru + esMX 255 HERO1/2), check_drift --mark (63 taal-regels).
+   - Quiz-overrides 2x genoemd: nog 3 (258 S3, 269 S1, 1473 S4). Nog 24 `stampOnly` op kaarten (GEMETEN, grep `why = {…stampOnly`).
+
+🐻 **BEER: ATTACK POWER TELT NU MEE (Bouwchat 14-12 (5))** — Sparring 14-12, na een idee uit de changelog van Forever Coop
+   (geen bron). GEMETEN (DB2 Forever 1.60.1.71346): 285 items met item-stat 38 (attack power), 20 ranged AP, 0 feral AP.
+   ForeverQuestHint las AP niet. Nu: `STAT_KEY.ATTACK_POWER` (sleutel GEMETEN in GlobalStrings; dat GetItemStats hem
+   vult = AFGELEID → TESTLIJST) en de beer-rij `minor.ATTACK_POWER = 0.225` (halve Strength; Method Feral Tank 11 dec).
+   Andere rollen: ongewijzigd. Verslag `docs/forever/BEER_ATTACK_POWER_A_2026-12-14.md`.
+   ⏭️ **OPEN (Sparring 14-12 (2): keuze a):** AP-gewicht per fysieke rol (Warrior, Rogue, Hunter, Ret, Enh, kat) meten
+   met mh-research-a + mh-research B, daarna bouwen; rol zonder bron = geen oordeel bij AP op een item (terugval b).
+
+🌳 **PORTIE 3 DRUID GEBOUWD (Bouwchat 14-12 (4))** — A + B per spec (8× `mh-research`, zonder `_probe.py`), verslagen
+   `docs/speltips_1217/RONDE_{A,B}_10{2,3,4,5}_*`. Volgende portie = 4 Hunter 253, 254 (+ 254 AOE quiz-override!), 255.
+   - Balance 102 (6 FOUT bij B): {SPELL:1233346} = "Solar Eclipse" (DB2) stond overal voor gewoon Eclipse; Elune's
+     Chosen komt alleen in Lunar. IDEA/S3/W3/HERO2/TERMS nu 1239669 "Eclipse" (passief talent, zelfde icoon), W1/TERMS
+     noemen 1233346 + 1233272. S2 "renew just before Eclipse; inside it, only if one fell off". NIET GEMETEN: of
+     1239669 goud is (IsPlayerSpell) → TESTLIJST.
+   - Feral 103: S1 Incarnation = keuze tegen Convoke (TraitNode 82114), neemt Berserk-knop over; Berserk 1x → quiz [1]
+     werkt. S2/W2 Feral Frenzy on cooldown, binnen Tiger's Fury als beide klaar. HERO1 Ravage = {SPELL:441591}.
+   - Guardian 104: HERO1 "Maul (or Raze) sometimes turns into {SPELL:441605}… Use it soon" ("lights up" niet gemeten).
+   - Resto 105: S1 Lifetreading → {SPELL:1217941}; quizAnswer[2] = 18562 (was talent 392302); WAOE "several".
+   - Unholy 252 S1: tweede Dark Transformation → "your big moment" (quiz [1] werkt nu).
+   - Niet gebouwd: Resto Everbloom, HERO1 "best for raids" (B: botst met gidsen), Feral/Incarnation-naam op de kaart
+     (Expand zoekt geen vervangende spell; codepunt, niet gewogen).
+   - Vertaald: en/nl zelf, Resto + Unholy zelf in alle talen, 102-104 via mh-writer (van ons). itIT 103/104 HERO1
+     vrouwelijk voornaamwoord: itIT-clientnaam van Ravage NIET gemeten.
+   - Nog 27 `stampOnly` (GEMETEN). Quiz-overrides 2x genoemd: nog 4 (GEMETEN, scratch quizscan.py): 254 AOE, 258 S3,
+     269 S1, 1473 S4.
+
+⚔️ **PORTIE 2 WARRIOR GEBOUWD (Bouwchat 14-12 (4))** — A + B per spec (alle 6 `mh-research`, Opus, zonder `_probe.py`;
+   DB2-csv's direct uit de cache gelezen), verslagen `docs/speltips_1217/RONDE_{A,B}_7{1,2,3}_*`. Geen enkele FOUT.
+   Gebouwd: Arms S1 (Colossus Smash on cooldown, niet wachten op Avatar; alleen B, GEMETEN in Icy Veins + Method
+   "on cooldown", mijn keuze onder de vaste ja) + WAOE ("next few" weg: 12 klappen/30 s, 18 met Improved Sweeping
+   Strikes, DB2); Fury HERO1 (Bladestorm when ready, early in Recklessness best; A+B); Prot W1 (zin "pressing it while
+   still up adds the time on" eruit: alleen 7.2.5-bronnen, NIET gemeten voor 12.1.7; TESTLIJST vraagt Rob het te
+   testen) + W4 ("use Execute instead"; Execute met 20 Rage zwakker dan Revenge, AFGELEID uit tooltips). Bronregels
+   Icy Veins 30 Nov · Method 10 Dec · Wowhead 13 Oct (Wowhead NIET bijgewerkt voor 12.1.7). `stampOnly` weg bij
+   71/72/73; nog 31 te gaan (GEMETEN, grep). quizAnswer nergens veranderd.
+   Niet gebouwd (Sparring 14-12: NIET toevoegen, kaarten kort): Fury Odyn's Fury; Arms Ravager-moment.
+   ✅ Quizregel uitgebreid (Sparring 14-12, vaste ja): de naam van het antwoord als GEWOON woord in de zin ("With the
+   Cleave talent, ______") wordt ook blanco (`ns.GetPlayCardQuiz`, hele woord, client-naam, vóór Expand). De regel van
+   b4be05a keek alleen naar {SPELL}-tokens. Hoeveel andere kaarten dit raakt: NIET geteld (de regel dekt ze allemaal).
+   🔎 **Dekkingscontrole quizAnswer (Bouwchat 14-12 (4), GEMETEN met scratch quizscan.py over enUS + PlayCards.lua: 40
+   kaarten, 109 overrides):** 6 overrides staan 2x in hun stap, dus de quiz slaat ze ongemerkt over en vraagt een
+   andere spell (regel van 22 okt; Sparring vroeg "waarom niet alle keren blanco?": dat zet Robs klacht van 22 okt over
+   twee streepjes terug, dus tekstfix). Per portie meenemen: ✅ 103 S1 (Berserk 1x, portie 3), ✅ 252 S1 (tweede
+   vermelding → "your big moment", alle talen, Bouwchat 14-12 (4)), 254 AOE
+   (257620), 258 S3 (335467), 269 S1 (1249625), 1473 S4 (357208). Oplossing per kaart: de tweede vermelding als
+   gewoon woord of anders formuleren, zodat de override 1x staat.
+   Vertaald: en/nl zelf; W1-weglating in alle talen zelf; de rest via mh-writer (van ons).
+
+🧙 **PORTIE 1 MAGE GEBOUWD (Bouwchat 14-12 (3))** — A + B per spec, verslagen `docs/speltips_1217/RONDE_{A,B}_6{2,3,4}_*`.
+   Geen enkele FOUT in ronde A; B vond: Arcane S2 (Missiles alleen onder 12 Salvo, 15 Spellslinger: alle 3 gidsen);
+   Fire MISTAKE (charges pas vlak vóór Combustion sparen, Method) + quizAnswer [5] = Fireball (Scorch is keuzetalent,
+   werd op max level overgeslagen); Frost AOE (trage Blizzard is zwak) + MISTAKE (straal +8, max 20, DB2; klopt voor
+   beide bomen). `stampOnly` weg bij 62/63/64; nog 34 te gaan.
+   🔑 **Tip: "lit up" IS te meten** — DB2 `SpellActivationOverlay` (kolom SpellID = de aura; OverlayFileDataID ≠ 0 =
+   plaatje op het scherm; IconHighlightSpellClassMask ≠ 0 = gloeiende knop, welke knop = AFGELEID via SpellClassOptions).
+   Gemeten: Clearcasting 263725, Hot Streak 48108, Brain Freeze 190446, Fingers 44544 (scherm+knop); Heating Up 48107,
+   Pyroclasm 269651 (scherm); Frostfire Empowerment 431177, Freezing Rain 270232 (knop); Outlaw Opportunity 195627
+   (scherm+knop: Outlaw "lit up" was dus waarschijnlijk wél waar; de nieuwe "buff"-zin is ook juist, blijft).
+   Geef ronde B de voordeur voor DB2 (alleen B; A's zonder).
+
+🃏 **STAP 2 SPELTIPS-PROEF GEBOUWD (Bouwchat 14-12 (3))** — geen release, `/reload` genoeg, niet in het spel gezien.
+   Ronde A + B (alle 6 `mh-research`, Opus) per spec; verslagen `docs/speltips_1217/RONDE_{A,B}_{65,252,260}_*.md`.
+   Bronnen GEMETEN: Icy Veins 30 nov (12.1.7), Method 2 dec (Holy/Unholy) en 5 dec (Outlaw); Wowhead NIET bijgewerkt
+   (13/19 okt).
+   - Unholy 252: S1 Blightfall "just before Dark Transformation ends, then Putrefy" (A+B FOUT); S3 Festering Scythe
+     vooraan (A+B: alle 3 gidsen); AOE + "During Forbidden Knowledge, wait until 4 enemies" (B, Method + Icy); TERMS
+     zonder de niet-gemeten bijzin "number on the button". Soul Reaper ontbreekt op de kaart = KEUZE (Sparring/Rob).
+   - Holy Paladin 65: HERO1 gidsen kiezen Herald ook in M+ (Archon M+: 52,9% Lightsmith, GEMETEN door B); Dawnlight =
+     "next 2 Holy Power spends" (tooltip). TERMS noemt nu Holy Shock, Judgment, Flash of Light, Holy Light (elk 1; Tower
+     of Radiance 231642, SpecializationSpells GEMETEN). HERO2 OK: Holy Armaments begint als Holy Bulwark (TraitDefinition
+     141558 GEMETEN). S3 Word of Glory blijft (Eternal Flame = Herald, TraitDefinition 122704 overrides 85673).
+     Open: moet de quiz bij S3 ook 156322 goedrekenen? Niet bekeken.
+   - Outlaw 260: alles waar. S4/W4 "lit up" (gloei niet gemeten) → "Have the {SPELL:195627} buff?". ⚠️ 12.2 haalt
+     Keep It Rolling weg: dan S2-slotzin eruit (comment in PlayCards.lua).
+   - Bronregel + `why = { checked = "2026-12-14", interface = 120107 }` bij alle drie.
+   - 🔎 **Bijvangst, GEMETEN in de code:** 37 kaarten hebben nog `interface = 120105`; `ns.PlayCardWhyState` verbergt
+     dan de "waarom"-regels op een nieuwere client. Op 12.1.7 (120107, AFGELEID uit de .toc) ziet dus niemand die regels
+     op die 37 kaarten. Weegt mee bij de beslissing over de andere 37 specs.
+   - Vertaald: en/nl zelf; de/fr/es/pt/it/ru/esMX via mh-writer (van ons).
+
+⏭️⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (3))** — Bouwchat 14-12 (2) deed stap 0 en 1 (zie hieronder), wissel om de
+   context (~323k, Sparring 14-12). Laatste commits: a573377 (icoontjes), 4cc4112 (consumables 12.1.7), 73ccc73 (Robs
+   "1 b 2 iets groter"), plus de TESTLIJST-vinkjes. Alles gepusht, geen release.
+   - ✅ Icoontjes Doe dit nu: GOEDGEKEURD door Rob (via Sparring 14-12, letterlijk: *"Eén tot en met vier zijn
+     goedgekeurd"*: dungeon herkenbaar, boek bij wapentrainer, groter op Now-kaart, geen regels over elkaar). Nog open in
+     TESTLIJST: trainer- en beroepen-regel apart, "groen vierkant"-check.
+   - ✅ Consumables 12.1.7 gebouwd, wacht op test (TESTLIJST "14 dec (drankjes en eten 12.1.7)").
+   - ▶ **BEGIN MET STAP 2: speltips-proef met 3 specs** (Holy Paladin 65, Unholy DK 252, Outlaw 260), per spec ronde A
+     + ronde B (`mh-research`). Speltips = tactisch advies, dus volgens de regel van 3 dec ook ronde A op Opus
+     (`mh-research`). Bestanden: `Modules/PlayCards.lua` (bronregel per spec) + `PLAYCARD_<id>_*` in `Locales/enUS.lua`.
+     Neem PLAYCARD_65_S3 mee (zie punt 2 hieronder). Bevestigde fouten bouwen onder de vaste ja; vertalen via mh-writer;
+     daarna beslist Sparring/Rob over de andere 37 specs.
+   - Werkwijze-tip van (2): helpers geen `_probe.py` als er meer tegelijk lopen (probe_job.txt botst); één helper met
+     DB2-werk kan wel (job in de scratchpad van de sessie). Itemnamen meten: `run gamedata db2 ItemSparse
+     "Display_lang~woord" --cols ID,Display_lang` (aanhalingstekens; geen losse apostrof in de jobregel).
+
+⏭️⏭️ **VOOR DE OPVOLGER (Bouwchat 14-12 (2)) — volgorde van Sparring 14-12** (laatste commit van 14-12 staat hieronder in
+   git log; alles gepusht, geen release). Wissel om de context (regel 3 dec).
+   0. ✅ **GEBOUWD door Bouwchat 14-12 (2)**, wacht op Robs test (HERSTART; TESTLIJST "14 dec (icoontjes Doe dit nu)",
+      IDEEEN bovenaan Open). 3 PNG's in `Media/Icons/dodn_*_64.png`; `ns.ForeverDoNowIcon(kind)` (ForeverDoNow.lua) vóór
+      regels van soort trainer/profs/dungeons, in het kleine venster en op de Now-kaart (ForeverOverview.lua, veld `icon`).
+      Niet in het spel gezien. Was:
+      **EERST: drie icoontjes voor "Doe dit nu" in de addon.** Rob via Sparring 14-12, letterlijk (op "Mogen ze in de
+      addon?"): *"ja dat mag"*. Bestanden: `E:\ComfyMCP\mh_iconen\doe_dit_nu\eindversie\` → `dodn_trainer_64.png`,
+      `dodn_beroep_64.png`, `dodn_dungeon_64.png` (PNG 64x64, zelfde patroon als `dungeons_64.png`; lees `LEESMIJ.md`
+      daar). Gekozen: trainer 1, beroep 1, dungeon 3. Zoek eerst hoe `dungeons_64.png` in de code zit (Grep) en doe het net
+      zo. Nieuw bestand = Rob moet HERSTARTEN; zet dat in TESTLIJST.
+   1. ✅ **GEBOUWD door Bouwchat 14-12 (2)** (geen release; `/reload` genoeg). Ronde A = 13 × mh-research-a (alle 40
+      IV-pagina's 12.1.7 + Method 12.1.7), ronde B = B1 feasts (DB2 GEMETEN) + B2 flasks (Opus). Alles in
+      `docs/consumables_1217/` (SAMENVATTING_RONDE_A, RONDE_B1_FEASTS, RONDE_B2_FLASKS, ITEMNAMEN met de nieuwe id's).
+      Gebouwd (JSON + generator, kringloop eerst schoon GEMETEN): Unholy-flask → Shattered Sun (Magisters 1e alt);
+      Liquid Luster alt bij Affliction/Arms/Fury/Devourer/Assassination; Champion's Bento alt bij Blood/Prot Pal/Prot
+      Warrior/Devourer; Devourer feast → Hearty Parade + Feast of Knowledge alt; Discipline: Loa's Gathering, Feast of
+      Knowledge, Venom-Spiced Cutlets als alt (Voidweaver). GEMETEN B1: Silvermoon Parade = Harandar Celebration (zelfde
+      buff), dus de IV-vs-ons-feastverschillen bij 10 specs zijn om het even → blijft. Outlaw-potion en mana-potions blijven.
+      ✅ Protection Paladin-flask → Shattered Sun, Blood Knights 1e alt (Rob via Sparring 14-12, letterlijk: *"1 b 2
+      iets groter"*). "2 iets groter" = de Doe-dit-nu-icoontjes: nu ~1,5× tekst (`ns.ForeverDoNowIcon(kind, px)`: venster
+      16, Now-regels 20, Now-titel 26) + trainer-boek ook bij soort `weapons` (keuze Sparring, terug te draaien). 🔎 **Devourer stond niet in `data/vault_stat_catalog.json`**: de wekelijkse wachter
+      (`check_consumables.py`, CONTENT_WATCH) sloeg Devourer tot nu toe over. Nu toegevoegd (specID 1480, Intellect,
+      IV-URL GEMETEN). Was:
+      **12.1.7-controle consumables** (Rob: *"3. Ja"* op de vraag of de bouwchat speltips en drankjes/eten opnieuw mag
+      controleren tegen 12.1.7). `Modules/ConsumablesWowheadData.lua` (40 spec-blokken, meta-datum 12 okt). Per KLASSE één
+      `mh-research-a` (13 helpers, max ~4 tegelijk: probe_job.txt botst — laat ze de "job:"-regel controleren). Ronde B
+      (`mh-research`) ALLEEN bij een gevonden afwijking; eerst de 3 van de wachter (`docs/CONTENT_WATCH.md` r.~5933:
+      Unholy DK-flask, Protection Paladin-flask, Outlaw Rogue-combatpotion).
+   2. **Speltips: proef met 3 specs** (Holy Paladin 65, Unholy DK 252, Outlaw 260), A + B per spec. `Modules/PlayCards.lua`
+      (bronregel per spec) + `PLAYCARD_<id>_*` in `Locales/enUS.lua`. Neem PLAYCARD_65_S3 mee (enUS r.~2018: Word of Glory
+      85673; Method 13 okt: Eternal Flame; Icy Veins 12 okt: om het even). Daarna beslist Sparring/Rob over de andere 37.
+   3. Bevestigde fouten bouwen onder de vaste ja (controleronde); echte keuzes kort naar Sparring met advies. Vertalen
+      via mh-writer; IDEEEN (vaste vorm), TESTLIJST, Notion-kaartje (Nu → Wacht op jou).
+   Omvangmeting (mh-sweep, 14 dec): 40 specs, 641 PLAYCARD-sleutels, bronnen aug–16 okt, geen 12.1.7; CONTENT_WATCH
+   r.5921/5931: Icy Veins herschreef alle rotatie- en consumables-pagina's op 30 nov voor 12.1.7.
+   Nog open van deze chat (wacht op Rob): blauwe Feral-tooltipregel in het echt, Primal Bite-regel vanaf 37, Dire Bear
+   groene armor. Zie het beer-blok hieronder.
+
+🐻 **FOREVER DRUID ALS BEER-TANK GEBOUWD** (Samtat, Discord 13 dec). Rob via Sparring 14-12, letterlijk: *"De optie B
+   leek me namelijk helemaal niks, juist omdat alles dan heen en weer gaat, dus we gaan voor de A en C. Ja, en begin maar
+   met bouwen."* Geen release. Niet in het spel getest; `/reload` is genoeg. TESTLIJST "14 dec (Druid als beer-tank)",
+   IDEEEN "Forever Druid: beer-tank naast de kat".
+   - A: vierde knop "Feral: bear (tank)" in het richting-venster en de keuzekaart (ForeverDirection.lua;
+     `ns.db.foreverFeralBear[GUID]`, `ns.ForeverFeralBear()`; telt alleen als de richting Feral is, ook als de talenten
+     Feral kozen; elke andere knop zet hem uit). Kat blijft standaard. `/mh direction check` toont beer ja/nee + reden.
+   - Stats (ForeverMainStats.lua BEAR_LOW/BEAR_HIGH): Stamina, dan Armor, dan Agility; minor Strength 0.45, Armor 0.10
+     (<40) / 0.17 (40+, Dire Bear). GEMETEN: Str = 2 AP, Agi = 0 AP in beervorm; Stamina 15 health; Bear +180%, Dire Bear
+     +360% vanaf 40. Gewichten AFGELEID (A en B eens). Open (spel-test): wordt groene "+armor" ook vermenigvuldigd?
+     Rapporten `docs/forever/DRUID_BEER_STATS_{A,B}_2026-12-14.md`.
+   - C: lichtblauwe tooltipregel voor een Feral, alleen als het oordeel van de ándere vorm verschilt
+     (ForeverQuestHint.lua `ns.ForeverGearTipTextAs`, `OtherShapeLine`; `/mh geartip` toont "feral: …").
+   - Talenten: ORDERS.DRUID.bear (ForeverTalentNext.lua) = Wowhead L0uki tank-levelgids (7 dec), 24 stappen, 0/34/17;
+     ids GEMETEN door A+B. `docs/forever/DRUID_BEER_TALENTEN_{A,B}_2026-12-14.md`. Twijfel B: L0uki is hybride (Furor,
+     Predatory Discipline, Shifting Power i.p.v. Thick Hide / Natural Reaction).
+   - Robs test (Druid 22, via Sparring): stats-regel OK, /mh talent OK (L0uki-lijst, volgende = Ferocity).
+     Daarna Rob *"a:"*: de "For <boom>: <talent> (… level N)"-regel onder Coming up (ForeverDoNow.lua, ns.ForeverDirectionTalents)
+     alleen als N ≤ level + 3, voor elke class (was: altijd het volgende talent, ook Primal Bite 40 op level 22).
+     ✅ GETEST (Rob, screenshot, fe6279e): op 22 weg. Open: "vanaf 37 wel".
+   - Robs tooltip-test (Bounty Hunter's Ring, leeg slot): groene regel OK, geen lichtblauwe (klopt: leeg slot = beide
+     beter). Nieuw: `/mh geartip feral` = het laatst gehoverde item als kat én als beer (zelfde functie als de regel).
+     "a Druid (Feral Combat: bear (tank))" → "a Druid, Feral Combat: bear (tank)" (WhoFor, ForeverQuestHint.lua).
+     "Scored for Feral · Dungeon" en het blok "Balance / Feral (Damage) / Feral (Tank) …" op zijn screenshot zijn NIET van
+     MH (grep "Scored for" in alle AddOns-lua: 0, positieve controle "over what you wear" wel in MH). Het blok is volgens
+     Rob van Pawn (*"ik denk van pawn"*); van wie "Scored for" komt is niet gemeten.
+   - 7 sleutels (FDIR_DRUID_BEAR*, FDIR_DRUID_2_CAT, FGEAR_FERAL_*) in en/nl (zelf) en de/fr/es/pt/ru (mh-writer, van
+     ons); itIT bewust Engels zoals alle FDIR-teksten. locale_probe GEMETEN OK.
+
+🔧 **RECHTSKLIK "SWITCH THIS OFF": TWEE FOUTEN UIT ROBS TEST GEREPAREERD** (Sparring 14-12). Punt 1 ✅ GETEST door Rob
+   (via Sparring 14-12: *"Dit klopt nu"*); punt 2 ✅ GETEST (*"hij sprong naar de regel"*): het 2e argument van
+   Settings.OpenToCategory werkt in de Forever-client (GEMETEN door Rob).
+   1. Na uitzetten toonde het Blizzard-paneel nog "always": SwitchOff schreef ns.db maar niet de proxy van het paneel
+      (AFGELEID uit de code). Nu `ns.SyncNativeSetting` erna, zoals SettingsPage AllWrite. Geldt voor elke kaart met een
+      Settings-schakelaar.
+   2. "Show this setting" in Forever: `ns.OpenNativeSettings(name)` geeft de naam als 2e argument aan
+      Settings.OpenToCategory (kandidaat uit MythicDungeonTools; NIET gemeten in Forever).
+   `/mh switchoff` toont nu "saved X, Blizzard panel Y" per kaart (rood DIFFERENT) en wat de laatste scroll vroeg.
+
+📦 **Handoff gesplitst** (opdracht Sparring 14-12; regie van vannacht vroeg het ook): 1580 → 1137 regels + index.
+   `split_handoff --resplit "## ▶▶▶ 10 dec (Bouwchat 10-12) — de stand" --write`; de secties 10 dec en ouder staan nu
+   bovenaan in `docs/NEXT_SESSION_ARCHIVE.md` (archief alleen gegroeid, +444, niets gewist — GEMETEN met git diff --stat).
+   Geen code veranderd, geen release.
+
+## ✅ Het vorige lijstje 'Ouder, maar nog niet af' (vervangen bij deze splitsing)
+
+De historie is afgesplitst (2 sep en 6 nov). Deze secties lezen daar nog als OPEN, dus ze
+staan hier bij naam — een openstaand punt mag niet verdwijnen door oud te zijn.
+
+⚠️ Bewust te ruim: de lijst kijkt alleen naar de kop. Is een punt af, zet een stukje van de
+kop met de reden in `KNOWN_DONE` in `tools/split_handoff.py` en draai
+`python "<repo>/tools/_probe.py" run split_handoff --reindex --write`. Niet met de hand
+bewerken: dan loopt de lijst binnen een week uit de pas met het archief.
+
+- ▶▶▶ VOOR MORGEN (4 dec) — eerst doen
+- ▶▶ VOLGENDE BOUWCHAT (21 nov, avond): nieuwe Forever-reeks "leren van Polestar/FlowUp" — punt 4 en 2 GEBOUWD, 1 = B, 3 rust
+- ▶▶ VOLGENDE BOUWCHAT: Forever-overzicht "D" — stap 1 en 3 gebouwd; stap 2 wacht op Robs screenshots (20 nov, avond)
+- ⏭️ VOLGENDE BOUWCHAT (Bouwchat 17-11 (3) draagt over; laatste commit 542715e, alles gepusht, geen release)
+- ▶ OPEN OPDRACHT: `/mh selftest` + vensterlijst (opdracht 7, sparring-chat; Rob: "niks later", dus al op 11 nov)
+- 🔜 OPEN na 28 okt (overdracht naar de bouwchat van 29 okt)
+- 🔜 OPEN na 26 okt (overdracht naar de bouwchat van 27 okt)
+- 🔜 OPEN na 23 okt (overdracht naar de bouwchat van 24 okt)
+- 🌅 VOLGENDE CHAT EERST (stand eind 16 okt; bouwchat gearchiveerd door Rob)
+- 🌅 16 okt — MORGEN EERST (Rob, 15 okt nacht: "onthoud dit dan kunnen we morgen verder")
+- (verslag) 🔴 VOOR MORGEN — Venom Lancer Ori'kassi is geen rare maar een SCENARIO
+- 🔴 9 sep — de weekly-vinkjes rusten op bewijs dat niets waard is (OPEN)
+- 🆕 30 aug — waar komen onaangeleerde recepten vandaan? (OPEN)
+- 🔵 OPEN 29 aug — de SMC-pin zet TWEE waypoints, plus één die niemand vroeg
+- 💡 ROB-VERZOEK 19 AUG — "dit soort info moeten wij ook gaan bieden!!!"
+- 🎯 MORGEN 19 AUG — PRIORITEIT: de EU-seizoensstart
+- ⚠️ OPEN, en het raakt alle vertaalwerk
+- 🌅 MORGENVROEG — twee dingen, en Rob brengt data mee
+- 🔴 De grootste openstaande vraag (Rob, 11 aug)
+- ⏳ Wacht op Rob
+
+📌 Al het afgeronde werk staat in het archief; daar wordt niets meer aan
+toegevoegd. Nieuwe regels horen bovenaan dit bestand.
 
 ## ▶▶▶ 13 dec middag (Bouwchat 13-12 (2)) — de stand
 

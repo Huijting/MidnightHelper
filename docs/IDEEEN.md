@@ -26,6 +26,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever bazengids: rol kiezen in de gids, zoals in What to press (Rob, 20 dec) — ✅ JA, MORGEN 21 dec (Rob via Sparring 20-12, letterlijk: *"het ziet er goed uit, maar ik wil het graag ook dynamisch kunnen veranderen van rol, bij what 2 press kan ik al de rol kiezen."* en *"onthoud dit voor morgen want we gaan slapen"*)
+- Wat: in de bazengids een rolkeuze (tank / healer / damage) die bepaalt welke rol-tip bovenaan staat.
+- Hoe: dezelfde knop en stijl als de rolknoppen in What to press (ForeverHowToPlay.lua: ns.IsForeverOrderRoleButtonsOn, ns.ForeverOrderRoleClick). Is die keuze daar al opgeslagen, dan deelt de gids diezelfde keuze (eerst meten waar en hoe hij bewaard wordt).
+- Daarna (b): dezelfde rol-tips-aanpak (ronde A + B) op de andere dungeons, per stap na Robs ja.
+- Spel: F · Voor wie: N+V (AFGELEID).
+
 ### Schakelaar "Damage numbers over enemies", beide spellen (Rob, 20 dec) — ✅ JA (Rob via Sparring 20-12, letterlijk: *"vliegende cijfers zijn weg met die 2 commando's reload was niet nodig, kunnen we dat als een knop in de settings zetten zodat de user ze aan en uit kunnen zetten ?"*) · GEBOUWD 20 dec, wacht op test (TESTLIJST "20 dec (schakelaar: schadecijfers …)")
 - Eén schakelaar zet floatingCombatText…_v2 (CombatDamage, CombatHealing, CombatLogPeriodicSpells, PetMeleeDamage, PetSpellDamage) aan/uit; alleen namen die de client kent.
 - Toont de echte stand van het spel; verandert niets zonder klik; in gevecht wacht hij. Diagnose in `/mh camera`.
