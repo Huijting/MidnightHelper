@@ -29,8 +29,9 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 ---
 
 ## 20 dec 2026 — 5.21.1: kerst (winterjasje en aftellen naar oud en nieuw)
-- Tag + commit:   v5.21.1 (komt op de release-commit van deze regel; nog niet gezet bij het schrijven)
-- Status:         alleen op main (klaargezet; wordt "getagd" bij de tag)
+- Tag + commit:   v5.21.1 / 4733211
+- Status:         getagd (20 dec 2026 ~10:01 UTC: release-actie run 50610508373 groen, GitHub-release met beide zips
+                  GEMETEN; CurseForge-API toonde om ~10:05 UTC nog 5.21.0 als nieuwste)
 - Mag op de site: ja zodra de status "staat op CurseForge" is (Robs go, letterlijk: "Nee, is goed zo. Doe maar een go.")
 - Speler ziet:    Van 15 dec tot 2 jan: hulst in de hoeken van de MH-vensters, een dunne lijn langs de rand (Midnight
                   goud, Forever koper), een kerstmuts op het logo (minimapknop, titel van het Midnight-venster, QuickBar),

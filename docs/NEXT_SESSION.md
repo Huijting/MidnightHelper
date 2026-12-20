@@ -75,6 +75,9 @@
   Forever): toc's 5.21.1, Changelog 5.21.1 (CHANGELOG_5211_1/_2), RELEASE_NOTES = docs/CURSEFORGE_5.21.1.md (cmp gelijk),
   CHANGELOG.md, SITE_SEIN, gather-seed 158 plekken op 9 kaarten. Notes eerst naar Sparring ter nalezing; tag v5.21.1 pas
   na Sparrings seintje. Midnight-kant van ronde 3 heeft Rob NIET gezien (alleen Forever).
+- ✅ TAG v5.21.1 op 4733211 (Sparring: notes nagelezen, "TAG"; grond Robs go hierboven). Release-actie run 50610508373
+  groen, GitHub-release met beide zips (GEMETEN). CurseForge toonde het om ~10:05 UTC nog niet: SITE_SEIN op "staat op
+  CurseForge" zetten zodra de CF-API of Robs screenshot het toont.
 - Controles site-chat (20 dec): (1) deDE Blackrock Depths = "Blackrocktiefen" GEMETEN (gamedata Map 230, Forever
   1.60.1.71542 deDE; positieve controle Map 189 = "Scharlachrotes Kloster"): onze tekst klopt, niets veranderd.
   (2) "Home page" in de 5.21.0-notes: GEMETEN (WindowStack.lua r.26/56) gaat de HOME-knop in Forever naar het
