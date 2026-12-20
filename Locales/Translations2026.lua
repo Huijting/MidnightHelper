@@ -15972,6 +15972,8 @@ if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 -- The button name in SET_CAMERAFAR_DESC is the client's SETTINGS_DEFAULTS (GlobalStrings 49031, build 12.1.5.70783);
 -- itIT says "visuale" for camera, as the client's CAMERA_LABEL (14288) does.
 if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
+	SET_DMGNUM_TITLE = "Schadenszahlen über Gegnern",
+	SET_DMGNUM_DESC = "Die Zahlen, die über einem Gegner aufsteigen, wenn du ihn triffst oder jemanden heilst. Aus = das Spiel zeigt keine. Dieser Schalter ändert die Einstellung des Spiels selbst (für alle Charaktere); Midnight Helper ändert sie nur, wenn du hier klickst. Im Kampf wartet er, bis der Kampf vorbei ist.",
 	SET_CAMERAFAR_TITLE = "Kamera weiter weg",
 	SET_CAMERAFAR_DESC = "Damit kannst du die Kamera weiter herauszoomen, als die Optionen des Spiels erlauben. Schaltest du es aus, kommt der Abstand zurück, den du vorher hattest.\n\nDie Kamera bewegt sich nicht von selbst: Zoome mit dem Mausrad heraus.\n\nSetzen die Kameraoptionen des Spiels (oder ihr Button „Standard“) sie zurück, stellt Midnight Helper sie bei deinem nächsten Login wieder ein, solange dies an ist. Im Kampf wird nichts geändert: Es wartet, bis der Kampf vorbei ist.",
 	CMDLIST_CAMERA = "Kamera weiter weg: zeigt die aktuelle Zoomgrenze. /mh camera on oder /mh camera off schaltet es ein oder aus.",
@@ -15984,6 +15986,8 @@ if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 	SET_FIREWORKS_DESC = "Ein kurzer Sternenregen in der Mitte deines Bildschirms, wenn du eine Stufe aufsteigst. Er verblasst von selbst und kommt deiner Maus nie in die Quere. Im Kampf wartet er, bis der Kampf vorbei ist. Probier es aus: /mh fireworks test",
 }) end
 if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
+	SET_DMGNUM_TITLE = "Chiffres de dégâts au-dessus des ennemis",
+	SET_DMGNUM_DESC = "Les chiffres qui s'envolent au-dessus d'un ennemi quand tu le frappes ou que tu soignes quelqu'un. Désactivé = le jeu n'en affiche aucun. Ce bouton change le réglage du jeu lui-même (pour tous tes personnages) ; Midnight Helper ne le change que si tu cliques ici. En combat, il attend la fin du combat.",
 	SET_CAMERAFAR_TITLE = "Caméra plus éloignée",
 	SET_CAMERAFAR_DESC = "Permet d'éloigner la caméra plus loin que ne le permettent les options du jeu. Si tu le désactives, la distance que tu avais avant revient.\n\nLa caméra ne bouge pas toute seule : recule-la avec la molette de ta souris.\n\nSi les options de caméra du jeu (ou leur bouton « Par défaut ») la remettent comme avant, Midnight Helper la règle à nouveau à ta prochaine connexion tant que ceci est activé. Rien n'est changé en combat : il attend la fin du combat.",
 	CMDLIST_CAMERA = "Caméra plus éloignée : affiche la limite de zoom actuelle. /mh camera on ou /mh camera off l'active ou la désactive.",
@@ -15996,6 +16000,8 @@ if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 	SET_FIREWORKS_DESC = "Une courte gerbe d'étoiles au milieu de ton écran quand tu gagnes un niveau. Elle s'efface toute seule et ne gêne jamais ta souris. En combat, elle attend la fin du combat. Essaie : /mh fireworks test",
 }) end
 if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
+	SET_DMGNUM_TITLE = "Números de daño sobre los enemigos",
+	SET_DMGNUM_DESC = "Los números que salen volando sobre un enemigo cuando lo golpeas o curas a alguien. Desactivado = el juego no muestra ninguno. Este interruptor cambia el ajuste del propio juego (para todos tus personajes); Midnight Helper solo lo cambia cuando haces clic aquí. En combate, espera a que termine el combate.",
 	SET_CAMERAFAR_TITLE = "Cámara más lejos",
 	SET_CAMERAFAR_DESC = "Te permite alejar la cámara más de lo que permiten las opciones del juego. Si lo desactivas, vuelve la distancia que tenías antes.\n\nLa cámara no se mueve sola: aléjala con la rueda del ratón.\n\nSi las opciones de cámara del juego (o su botón «Predeterm.») la devuelven a como estaba, Midnight Helper la vuelve a ajustar en tu próximo inicio de sesión mientras esto esté activado. No se cambia durante el combate: espera a que termine el combate.",
 	CMDLIST_CAMERA = "Cámara más lejos: muestra el límite de zoom actual. /mh camera on o /mh camera off lo activa o lo desactiva.",
@@ -16008,6 +16014,8 @@ if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 	SET_FIREWORKS_DESC = "Un breve estallido de estrellas en el centro de tu pantalla cuando subes de nivel. Se desvanece solo y nunca estorba a tu ratón. En combate, espera a que termine el combate. Pruébalo: /mh fireworks test",
 }) end
 if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
+	SET_DMGNUM_TITLE = "Números de dano sobre os inimigos",
+	SET_DMGNUM_DESC = "Os números que sobem voando sobre um inimigo quando você o acerta ou cura alguém. Desligado = o jogo não mostra nenhum. Este botão muda a configuração do próprio jogo (para todos os seus personagens); o Midnight Helper só a muda quando você clica aqui. Em combate, ele espera o combate terminar.",
 	SET_CAMERAFAR_TITLE = "Câmera mais distante",
 	SET_CAMERAFAR_DESC = "Permite afastar a câmera mais do que as opções do jogo permitem. Ao desativar, volta a distância que você tinha antes.\n\nA câmera não se move sozinha: afaste com a roda do mouse.\n\nSe as opções de câmera do jogo (ou o botão “Padrões” delas) a voltarem ao normal, o Midnight Helper a ajusta de novo no seu próximo login enquanto isto estiver ativado. Nada muda durante o combate: ele espera o combate terminar.",
 	CMDLIST_CAMERA = "Câmera mais distante: mostra o limite de zoom atual. /mh camera on ou /mh camera off liga ou desliga.",
@@ -16020,6 +16028,8 @@ if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 	SET_FIREWORKS_DESC = "Uma rápida explosão de estrelas no meio da sua tela quando você sobe de nível. Ela some sozinha e nunca atrapalha o seu mouse. Em combate, ela espera o combate terminar. Experimente: /mh fireworks test",
 }) end
 if ns._mhLocales and ns._mhLocales.itIT then fill("itIT", {
+	SET_DMGNUM_TITLE = "Numeri dei danni sopra i nemici",
+	SET_DMGNUM_DESC = "I numeri che volano sopra un nemico quando lo colpisci o curi qualcuno. Disattivato = il gioco non ne mostra nessuno. Questo interruttore cambia l'impostazione del gioco stesso (per tutti i tuoi personaggi); Midnight Helper la cambia solo quando clicchi qui. In combattimento aspetta che il combattimento finisca.",
 	SET_CAMERAFAR_TITLE = "Visuale più lontana",
 	SET_CAMERAFAR_DESC = "Ti permette di allontanare la visuale più di quanto consentano le opzioni del gioco. Se disattivi l'opzione, torna la distanza che avevi prima.\n\nLa visuale non si muove da sola: allontanala con la rotellina del mouse.\n\nSe le opzioni della visuale del gioco (o il loro pulsante «Predefiniti») la riportano com'era, Midnight Helper la reimposta al tuo prossimo accesso finché questa opzione è attiva. In combattimento non cambia nulla: aspetta che il combattimento finisca.",
 	CMDLIST_CAMERA = "Visuale più lontana: mostra il limite di zoom attuale. /mh camera on o /mh camera off la attiva o la disattiva.",

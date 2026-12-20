@@ -26,6 +26,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Schakelaar "Damage numbers over enemies", beide spellen (Rob, 20 dec) — ✅ JA (Rob via Sparring 20-12, letterlijk: *"vliegende cijfers zijn weg met die 2 commando's reload was niet nodig, kunnen we dat als een knop in de settings zetten zodat de user ze aan en uit kunnen zetten ?"*) · GEBOUWD 20 dec, wacht op test (TESTLIJST "20 dec (schakelaar: schadecijfers …)")
+- Eén schakelaar zet floatingCombatText…_v2 (CombatDamage, CombatHealing, CombatLogPeriodicSpells, PetMeleeDamage, PetSpellDamage) aan/uit; alleen namen die de client kent.
+- Toont de echte stand van het spel; verandert niets zonder klik; in gevecht wacht hij. Diagnose in `/mh camera`.
+- Spel: M+F · Voor wie: N+V (AFGELEID).
+
 ### Forever: "je slaapzak is klaar" in Do this now (Rob, 20 dec) — ✅ JA (Rob via Sparring 20-12, letterlijk: *"zoals bij Do This Now, zouden we daar moeten vermelden dat onze rested XP is expired en dat we eventueel onze sleeping bag (als we die natuurlijk hebben) kunnen gebruiken als opmerking?"*; uitwerking op Sparrings advies) · GEBOUWD 20 dec, wacht op test (TESTLIJST "20 dec (slaapzak klaar …)")
 - Eén regel als de Cozy Sleeping Bag in je tassen zit, geen cooldown heeft, en Well-Rested (de buff van de slaapzak) weg is. Niet in gevecht/dungeon, niet op max level, niet als je al bij een slaapzak staat.
 - Bewust gescheiden van de gewone rested XP (herberg/stad, ForeverRestXP.lua); de tekst zegt dat.

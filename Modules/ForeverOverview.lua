@@ -1735,6 +1735,10 @@ local QUIET = {
 	Q("NEWYEAR_SW", "NEWYEAR_SW_DESC", {
 		get = function() return ns.IsNewYearCountdownOn and ns.IsNewYearCountdownOn() end,
 		set = function(on) if ns.SetNewYearCountdown then ns.SetNewYearCountdown(on) end end }),
+	-- 20 Dec 2026 (Rob: "kunnen we dat als een knop in de settings zetten"): the game's damage numbers (CameraZoom.lua).
+	Q("SET_DMGNUM_TITLE", "SET_DMGNUM_DESC", {
+		get = function() return not (ns.IsDamageNumbersOn and ns.IsDamageNumbersOn() == false) end,
+		set = function(on) if ns.SetDamageNumbers then ns.SetDamageNumbers(on) end end }),
 	Q("SET_CAMERAFAR_TITLE", "SET_CAMERAFAR_DESC", {
 		get = function() return ns.IsCameraFarOn and ns.IsCameraFarOn() end,
 		set = function(on) if ns.SetCameraFar then ns.SetCameraFar(on, true) end end }),
@@ -1748,6 +1752,7 @@ local QUIET = {
 -- search words, English like the other search words; the switch's own title and text are searched in every language.
 local QUIET_WORDS = {
 	WINTER_SW = "winter christmas xmas holly snow hat theme look decoration",
+	SET_DMGNUM_TITLE = "damage numbers floating combat text fct healing numbers scrolling text",
 	NEWYEAR_SW = "new year newyear countdown clock midnight fireworks december 31",
 	FLS_SW ="sparkle sparkles loot quest item glow outline",
 	FNODE_ICON_SW = "ore ores herb herbs node nodes vein mining herbalism gather icon sparkle",

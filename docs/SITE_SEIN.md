@@ -28,6 +28,16 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 20 dec 2026 — Schakelaar: schadecijfers boven vijanden (beide spellen)
+- Tag + commit:   geen tag / de commit van deze regel
+- Status:         alleen op main
+- Mag op de site: nee (niet getest, nog geen tag)
+- Speler ziet:    Een schakelaar die de vliegende schade- en heal-cijfers boven vijanden aan of uit zet (de instelling
+                  van het spel zelf). Hij toont de echte stand; in een gevecht wacht hij.
+- Knoplabels:     SET_DMGNUM_TITLE
+- Commando's:     /mh camera (diagnose)
+- Spel:           allebei (Midnight: Settings; Forever: Quiet helpers)
+
 ## 20 dec 2026 — Forever: "je slaapzak is klaar" in Do this now
 - Tag + commit:   geen tag / de commit van deze regel
 - Status:         alleen op main

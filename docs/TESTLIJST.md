@@ -35,6 +35,12 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 20 dec (schakelaar: schadecijfers boven vijanden) — MIDNIGHT + FOREVER (`/reload` is genoeg)
+- [ ] Midnight: Settings, schakelaar **Damage numbers over enemies**. Hij staat zoals het spel nu staat (bij jou in Midnight: uit, want je Config.wtf had al 0). Zet hem aan: sla een vijand, de cijfers vliegen weer. Uit: weg. Geen `/reload` nodig.
+- [ ] Forever: Quiet helpers, dezelfde schakelaar (naast Camera further away). Zelfde test. Zoekbalk: `damage numbers` of `fct` vindt hem.
+- [ ] In een gevecht klikken: er verandert pas iets als het gevecht voorbij is.
+- [ ] Typ `/mh camera`: een tweede regel "damage numbers over enemies: on/off. CombatDamage=…, CombatHealing=…, …". Staat er bij een naam "unknown", dan kent jouw spel die instelling niet (MH raakt hem dan ook niet aan).
+
 ## 20 dec (slaapzak klaar: regel in Do this now) — FOREVER (`/reload` is genoeg)
 Voor een character onder level 60 dat de Cozy Sleeping Bag in zijn tassen heeft.
 - [ ] Is de slaapzak klaar (geen cooldown) en heb je geen Well-Rested op je? Dan zegt "Do this now": "Your sleeping bag's Well-Rested is gone (the bag's own XP buff, not the rested XP from an inn). Your Cozy Sleeping Bag is ready again: unroll it and lie in it for 3 minutes for +3% experience."

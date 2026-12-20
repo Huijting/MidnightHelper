@@ -371,6 +371,8 @@ ns._mhLocales.nlNL = {
 	NEWYEAR_CLOCK_TT = "Telt af tot middernacht op de klok van je computer. Sleep het om het te verplaatsen. Rechtsklik: verbergen voor vannacht.",
 	SET_FIREWORKS_TITLE = "Vuurwerk als je een level omhoog gaat",
 	SET_FIREWORKS_DESC = "Een korte bos sterretjes midden in beeld als je een level omhoog gaat. Het verdwijnt vanzelf en zit je muis nooit in de weg. In een gevecht wacht het tot het gevecht voorbij is. Probeer het: /mh fireworks test",
+	SET_DMGNUM_TITLE = "Schadecijfers boven vijanden",
+	SET_DMGNUM_DESC = "De cijfers die boven een vijand omhoog vliegen als je hem raakt of iemand heelt. Uit = het spel laat ze niet zien. Deze schakelaar verandert de instelling van het spel zelf (voor al je characters); Midnight Helper verandert hem alleen als je hier klikt. In een gevecht wacht hij tot het gevecht voorbij is.",
 	SET_CAMERAFAR_TITLE = "Camera verder weg",
 	SET_CAMERAFAR_DESC = "Hiermee zoom je de camera verder uit dan de opties van het spel toestaan. Zet je hem uit, dan komt je oude afstand terug.\n\nDe camera beweegt niet vanzelf: scroll uit met je muiswiel.\n\nZetten de camera-opties van het spel (of hun knop Defaults) hem terug, dan zet Midnight Helper hem bij je volgende login opnieuw, zolang dit aan staat. In een gevecht verandert er niets: hij wacht tot het gevecht voorbij is.",
 	CMDLIST_CAMERA = "Camera verder weg: laat de huidige zoomgrens zien. /mh camera on of /mh camera off zet hem aan of uit.",

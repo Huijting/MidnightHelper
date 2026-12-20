@@ -575,6 +575,13 @@ local function Build()
 	end, function(v)
 		if ns.SetThanksBuff then ns.SetThanksBuff(v) end
 	end, false)
+	-- 20 Dec 2026 (Rob via Sparring 20-12: "kunnen we dat als een knop in de settings zetten"): the game's own damage
+	-- numbers over enemies (CameraZoom.lua). Shows the game's real setting; changes it only on a click.
+	Toggle("mh_damageNumbers", "SET_DMGNUM_TITLE", "SET_DMGNUM_DESC", function()
+		return not (ns.IsDamageNumbersOn and ns.IsDamageNumbersOn() == false)
+	end, function(v)
+		if ns.SetDamageNumbers then ns.SetDamageNumbers(v) end
+	end)
 	-- 16 Nov 2026 (Rob, via sparring: "beide ja"): "Camera further away" (CameraZoom.lua), retail and Forever.
 	-- Not in the Recommended preset: it changes a game setting, and that is the player's choice.
 	Toggle("mh_cameraFar", "SET_CAMERAFAR_TITLE", "SET_CAMERAFAR_DESC", function()

@@ -158,6 +158,108 @@ function ns.PrintCameraStatus()
 		Num(Read()), Target(), Num(back))
 end
 
+--[[
+	20 Dec 2026 — "Damage numbers over enemies" (Rob via Sparring 20-12, letterlijk: "vliegende cijfers zijn weg met die 2
+	commando's reload was niet nodig, kunnen we dat als een knop in de settings zetten zodat de user ze aan en uit kunnen
+	zetten ?"). The game's own floating combat text over enemies, both games.
+	- GEMETEN by Rob in Forever: `/console floatingCombatTextCombatDamage_v2 0` and `..._CombatHealing_v2 0` remove the
+	  numbers at once, no /reload. His retail Config.wtf already had _v2 = 0 for CombatDamage, CombatHealing,
+	  CombatLogPeriodicSpells, PetMeleeDamage, PetSpellDamage. Since 12.0 only the _v2 names work (research round A).
+	- Which of these names a client KNOWS is not guessed: Known() asks the client (C_CVar.GetCVarInfo / GetCVar), and only
+	  known names are read or written. `/mh camera` lists each name with "unknown" or its value.
+	- The switch shows the game's REAL state (CombatDamage_v2 read live). MH never changes it by itself: only on a click.
+	  In a fight it waits for the end of the fight (same rule as the camera above).
+]]
+local FCT = {
+	"floatingCombatTextCombatDamage_v2",
+	"floatingCombatTextCombatHealing_v2",
+	"floatingCombatTextCombatLogPeriodicSpells_v2",
+	"floatingCombatTextPetMeleeDamage_v2",
+	"floatingCombatTextPetSpellDamage_v2",
+}
+
+local function ReadCVar(name)
+	if C_CVar and C_CVar.GetCVar then
+		local ok, v = pcall(C_CVar.GetCVar, name)
+		if ok then
+			return v
+		end
+	elseif GetCVar then
+		local ok, v = pcall(GetCVar, name)
+		if ok then
+			return v
+		end
+	end
+	return nil
+end
+
+--- Does this client know the CVar? (An unknown name reads as nil.)
+local function Known(name)
+	if C_CVar and C_CVar.GetCVarInfo then
+		local ok, v = pcall(C_CVar.GetCVarInfo, name)
+		if ok then
+			return v ~= nil
+		end
+	end
+	return ReadCVar(name) ~= nil
+end
+
+local fctPending -- "on" / "off" while a fight blocks the change
+
+--- true / false from the game's own CombatDamage_v2; nil when this client does not know it.
+function ns.IsDamageNumbersOn()
+	local v = ReadCVar(FCT[1])
+	if v == nil then
+		return nil
+	end
+	return tostring(v) ~= "0"
+end
+
+local function ApplyFct(want)
+	local n = 0
+	for _, name in ipairs(FCT) do
+		if Known(name) and C_CVar and C_CVar.SetCVar then
+			if pcall(C_CVar.SetCVar, name, want == "on" and "1" or "0") then
+				n = n + 1
+			end
+		end
+	end
+	return n
+end
+
+local fctWaiter = CreateFrame("Frame")
+fctWaiter:SetScript("OnEvent", function(self)
+	self:UnregisterEvent("PLAYER_REGEN_ENABLED")
+	if fctPending then
+		ApplyFct(fctPending)
+		fctPending = nil
+	end
+end)
+
+function ns.SetDamageNumbers(on)
+	local want = on and "on" or "off"
+	if InCombatLockdown and InCombatLockdown() then
+		fctPending = want
+		fctWaiter:RegisterEvent("PLAYER_REGEN_ENABLED")
+		return
+	end
+	fctPending = nil
+	ApplyFct(want)
+end
+
+--- The diagnosis line(s) for `/mh camera`: every name, known or not, and its value now.
+local function PrintFctStatus()
+	local parts = {}
+	for _, name in ipairs(FCT) do
+		local short = name:gsub("^floatingCombatText", ""):gsub("_v2$", "")
+		parts[#parts + 1] = short .. "=" .. (Known(name) and tostring(ReadCVar(name)) or "unknown")
+	end
+	local on = ns.IsDamageNumbersOn()
+	print(("|cffe8c36a%s|r damage numbers over enemies: %s%s. %s"):format(ns:L("MAIN_TITLE"),
+		on == nil and "unknown in this client" or (on and "on" or "off"),
+		fctPending and (" (waits for the end of the fight: " .. fctPending .. ")") or "", table.concat(parts, ", ")))
+end
+
 --- `/mh camera` (Core.lua): "" = status, "on" / "off" = switch and print what the game reads back.
 function ns.HandleCameraCommand(arg)
 	arg = (arg or ""):lower()
@@ -167,5 +269,6 @@ function ns.HandleCameraCommand(arg)
 		ns.SetCameraFar(false, true)
 	else
 		ns.PrintCameraStatus()
+		PrintFctStatus()
 	end
 end

@@ -78,6 +78,13 @@
 - ✅ TAG v5.21.1 op 4733211 (Sparring: notes nagelezen, "TAG"; grond Robs go hierboven). Release-actie run 50610508373
   groen, GitHub-release met beide zips (GEMETEN). ✅ STAAT OP CURSEFORGE (CF-API ~10:28 UTC: beide zips, GEMETEN);
   SITE_SEIN bijgewerkt, Sparring seint de site-chat.
+- ✅ GEBOUWD: schakelaar "Damage numbers over enemies" (Rob via Sparring: *"kunnen we dat als een knop in de settings
+  zetten"*). CameraZoom.lua: ns.IsDamageNumbersOn / ns.SetDamageNumbers over 5 floatingCombatText…_v2-CVars; alleen
+  namen die de client kent (C_CVar.GetCVarInfo), de stand = CombatDamage_v2 live gelezen, in gevecht wachten op
+  PLAYER_REGEN_ENABLED. Settings (Midnight, Toggle zonder rec = niet in "Recommended") + Quiet helpers (Forever, +
+  zoekwoorden). `/mh camera` toont nu ook elke naam met zijn waarde of "unknown". SET_DMGNUM_TITLE/_DESC in 8 talen
+  (door ons). Test (scratch fct_test.lua, client die één naam niet kent) 10/10 OK. Welke namen Forever kent: NIET
+  gemeten, `/mh camera` laat het zien. Daarna klus 2: Boss guide v2.
 - ✅ Kerstthema GEZIEN (Rob via Sparring): Forever ronde 3 *"Nee, is goed zo."*, Midnight *"midnight had ik bekeken en
   daar stond de hulst ook goed"*. TESTLIJST "20 dec (kerst: …)": muts, hulst, effen lijn, sneeuw (Forever) afgevinkt;
   de rest open (What's new, kleine vensters, QuickBar, Midnight-tab-sneeuw, klokje, schakelaars, 31 dec, 2 jan).
