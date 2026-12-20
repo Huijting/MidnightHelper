@@ -2,6 +2,25 @@
 
 All notable changes to this project are documented in this file.
 
+## 5.21.0
+
+📌 **2026-12-20, KLAARGEZET, NOG NIET GETAGD** (Sparring 20-12; Rob: *"ben met je eens dat we klaar zijn voor de release
+maar toch wil ik een betere layout in deze release voor de boss guide"* — dat is nog geen go). Minor-bump: nieuwe
+functies (Forever Winter Veil-gids, nieuwe bazengids-opmaak, Midnight Winter Veil-kaart). Commits v5.20.0..HEAD.
+In-game: CHANGELOG_5210_1 t/m _6. `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.21.0.md` (byte-gelijk). Nieuw bestand
+(Forever herstarten): Modules/ForeverWinterVeil.lua (Camelot.toc). Gather-seed: na Robs go, vóór de tag.
+
+- **Forever Winter Veil-gids** `/mh winterveil` (90050b8, 8b82ad5, 6eb691e, e960d13, 1a9ea07), vindbaar (01f921a).
+- **Midnight Winter Veil-kaart** in het Codex (83a0b95, b946e4b), `/mh winterveil` opent op de kaart (39f3fd2).
+- **Forever bazengids**: nieuwe opmaak (50330f5); controleronde R7 B-R12 (4f575c8, c2bb699, b15bf1b, 9daca64, 5e88e4d,
+  48d769f); wachtlijst 9 en 12-15 (547fbf1).
+- **Forever na Blizzards hotfixes** 15/17/18 dec: Camping, gratis Apprentice Riding (4c55dca, 8dc7d36), class-tuning
+  Riptide/Power Infusion/Soul Warding (c093fdb; class_check + controleronde schoon).
+- **Forever** Disenchant next bewaart set-items en niet verzamelde looks (f50d554); rare-venster Target-knop (5738ec0);
+  slaapzak-pijl via de passages (25df120); hoofdletter in de route (1cc3f1b).
+- **Beide spellen**: zoekbalk met spelerswoorden voor elk venster (ed72fd9).
+- Intern (niet in de spelersnotities): disenchant-onderbouwing (64707f2), wachters, regie, handoff.
+
 ## 5.20.0
 
 📌 **2026-12-16, KLAARGEZET, NOG NIET GETAGD** (Sparring 16-12; Rob: *"ik wil vanavond een update uitbrengen omdat ik

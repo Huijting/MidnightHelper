@@ -4,6 +4,19 @@ local changelogFrame
 
 local CHANGELOG_ENTRIES = {
 	{
+		version = "5.21.0",
+		lines = {
+			-- 20 Dec 2026, prepared on Sparring 20-12 (Rob: "ben met je eens dat we klaar zijn voor de release maar toch wil
+			-- ik een betere layout in deze release voor de boss guide"); tag only on Rob's go.
+			"CHANGELOG_5210_1",
+			"CHANGELOG_5210_2",
+			"CHANGELOG_5210_3",
+			"CHANGELOG_5210_4",
+			"CHANGELOG_5210_5",
+			"CHANGELOG_5210_6",
+		},
+	},
+	{
 		version = "5.20.0",
 		lines = {
 			-- 16 Dec 2026, prepared on Sparring 16-12 (Rob: "ik wil vanavond een update uitbrengen"); tag only on Rob's go.

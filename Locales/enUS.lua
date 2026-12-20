@@ -4342,7 +4342,13 @@ ns._mhLocales.enUS = {
 	-- 5.18.1, 6 Dec 2026 (Rob via Sparring 06-12: "go voor 5.18.1"). Player things only.
 	-- 5.18.5, 10 Dec 2026 (Rob via Sparring 10-12: "doe er nu maar in, daarna een release"). Player things only.
 	-- 5.19.0, 12 Dec 2026 (Rob via Sparring 12-12: "letterlijk go"). Player things only.
-	CHANGELOG_5200_1 = "Forever: a short tour of the window. Midnight Helper asks once; start it again any time with \"? Tour\" at the top of the window.",
+	CHANGELOG_5210_1 = "Forever: a Feast of Winter Veil guide (/mh winterveil): the steps, what you get, and an arrow to the places. Also on the Home page, in This week and in the search bar.",
+	CHANGELOG_5210_2 = "Forever boss guide: a calmer page with a header per wing, warnings in their own colour, and the items under the boss that drops them. More dungeons checked, with new lines.",
+	CHANGELOG_5210_3 = "Forever: texts updated after Blizzard's hotfixes: Camping, free Apprentice Riding for Paladins and Warlocks, Riptide, Power Infusion and Soul Warding.",
+	CHANGELOG_5210_4 = "Forever: Disenchant next keeps set items and looks you have not collected. The rare window's Target button now targets the rare without an error. The sleeping bag quest arrow now leads you through the passes.",
+	CHANGELOG_5210_5 = "Both games: the search bar finds every window by plain words (twinks, keybinds, rotation and more). Forever: route lines start with a capital letter.",
+	CHANGELOG_5210_6 = "Midnight: a Feast of Winter Veil card in the Codex (until 9 January), in all languages. /mh winterveil opens it.",
+	CHANGELOG_5200_1 ="Forever: a short tour of the window. Midnight Helper asks once; start it again any time with \"? Tour\" at the top of the window.",
 	CHANGELOG_5200_2 = "Forever, new in Quiet helpers: distance to your target (asks first), and off by default a group panel with dispel colours and seconds left, a tank alarm and a shield bar.",
 	CHANGELOG_5200_3 = "Forever: click the Now step in Your path to open the Legacy window when you have unused Legacy Points. The tooltip gives a short tip for your first perk.",
 	CHANGELOG_5200_4 = "Forever boss guide checked again: all raids and many dungeons, many fixes and some new tips. Spell names use your game's language.",

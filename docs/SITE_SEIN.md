@@ -28,6 +28,24 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 20 dec 2026 — 5.21.0 klaargezet (Winter Veil, nieuwe bazengids-opmaak, hotfix-teksten)
+- Tag + commit:   geen tag / de commit van deze regel (versie 5.21.0 in beide toc's)
+- Status:         alleen op main
+- Mag op de site: nee (nog geen tag; wacht op Robs letterlijke go)
+- Speler ziet:    Zie `RELEASE_NOTES.md` (= `docs/CURSEFORGE_5.21.0.md`). Kort: Forever Winter Veil-gids met pijl
+                  (`/mh winterveil`, ook op Home, "This week" en de zoekbalk); bazengids rustiger (kop per wing,
+                  waarschuwing in eigen kleur, buit onder de baas, gekozen dungeon gemarkeerd); meer dungeons
+                  nagekeken; Camping, gratis Apprentice Riding (Paladin/Warlock), Riptide/Power Infusion/Soul Warding na
+                  de hotfixes; Disenchant next bewaart set-items en niet verzamelde looks; rare-Target-knop zonder fout;
+                  slaapzak-pijl via de passages. Beide spellen: zoekbalk met spelerswoorden. Midnight: Winter Veil-kaart
+                  in het Codex (tot 9 jan), `/mh winterveil` opent hem. *(Getest door Rob 20 dec: Midnight Winter Veil +
+                  zoekbalk, Forever Camping, bazengids-regels Whitemane/Ravager; de nieuwe bazengids-opmaak nog niet.)*
+- Knoplabels:     FWV_OPEN_BTN, FOV_Q_DISENCHANTNEXT
+- Commando's:     /mh winterveil, /mh bosses
+- Spel:           allebei
+- Let op: Forever moet na de update herstarten (nieuw bestand ForeverWinterVeil.lua). De regels van 17-19 dec hieronder
+  gaan met deze release mee.
+
 ## 19 dec 2026 — Forever: teksten bijgewerkt na Blizzards hotfixes van 15, 17 en 18 dec
 - Tag + commit:   geen tag / 4c55dca, c093fdb en de commit van deze regel
 - Status:         alleen op main

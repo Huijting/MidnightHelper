@@ -25,7 +25,12 @@
   knop per wing (koppen met lijn zijn rustiger; meld het als Rob knoppen wil). Test: offline met nep-API (scratch
   guide_test.lua): 28 pagina's, venster voor alle 28 gevuld, 0 fouten; luac OK. Echte opmaak NIET gezien: wacht op
   Robs test (TESTLIJST "20 dec (Boss guide …)").
-- Release 5.21.0: nog NIET klaargezet (Sparring 20-12: eerst Robs volledige testuitslag). Geen tag zonder Robs go.
+- ✅ Release 5.21.0 KLAARGEZET, NIET GETAGD (Sparring 20-12, Robs *"ben met je eens dat we klaar zijn voor de release
+  maar toch wil ik een betere layout in deze release voor de boss guide"* = ja voor klaarzetten, GEEN tag-go): beide
+  toc's 5.21.0, Changelog.lua + CHANGELOG_5210_1-6 (enUS), RELEASE_NOTES.md = docs/CURSEFORGE_5.21.0.md (cmp: gelijk),
+  CHANGELOG.md, SITE_SEIN. NOG TE DOEN na Robs letterlijke go, vóór de tag: Rob `/reload` in Forever, dan
+  `run build_gather_seed` (proefrun) + `--write`; dan `git tag -a v5.21.0 -m "…"` + push. Forever moet herstarten
+  (nieuw bestand ForeverWinterVeil.lua); Midnight: /reload. Rob heeft de nieuwe bazengids-opmaak nog NIET gezien.
 
 ## 🌅 MORGEN, zo 20 dec — eerst dit (Sparring 19-12, slot Bouwchat 19-12)
 Rob over de release, 19 dec: *"Dat wordt idd morgen."* Dat is GEEN go voor een tag: de tag komt pas na zijn testronde,
