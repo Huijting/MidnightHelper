@@ -37,11 +37,15 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 
 ## 20 dec (kerst: winterjasje en aftellen naar oud en nieuw) — MIDNIGHT + FOREVER (HERSTART nodig: nieuw bestand)
 Nieuw bestand WinterTheme.lua en nieuwe plaatjes: **het spel helemaal herstarten**, een `/reload` is niet genoeg.
-- [ ] Midnight: het logo linksboven in het hoofdvenster en de minimapknop hebben een kerstmuts.
-- [ ] Midnight: rond het hoofdvenster hulst in de vier hoeken en een dun goud lint langs de rand. Het zit ACHTER het venster: alleen het stuk buiten de rand is te zien, er ligt niets over tekst of knoppen.
-- [ ] Midnight: de tabknoppen links hebben bovenaan een randje sneeuw. De tekst op de knop is goed te lezen.
-- [ ] Forever: het overzicht (`/mh`) heeft hulst in de hoeken en een koperkleurig lint. De knoppen (tabs rechts, knoppen in de kaarten) hebben een randje sneeuw. Minimapknop met muts.
-- [ ] Typ `/mh xmas`: 4 regels. "Winter look … -> ON", welke vensters versierd zijn, en "New Year countdown … waiting for 31 December 22:00".
+⚠️ Ronde 2 (20 dec, na Robs eerste test: hulst onzichtbaar, muts niet te zien, sneeuw over de letters): weer een nieuw
+plaatje (de losse muts) = **weer herstarten**.
+- [ ] Minimapknop van MH: het gewone logo (schild met MH) met een grote rode kerstmuts schuin over de rand linksboven.
+- [ ] Midnight: het logo linksboven in het hoofdvenster heeft dezelfde muts. Ook de MH-knop op de QuickBar (als je die gebruikt).
+- [ ] Forever: het overzicht (`/mh`) heeft hulst in de vier hoeken, grotendeels BUITEN het venster, en een koperkleurig lint óp de rand. De titel "MIDNIGHT HELPER" en de X-knop blijven vrij.
+- [ ] Midnight: hetzelfde rond het hoofdvenster, met goud lint.
+- [ ] Sneeuw: een dun randje bovenop de knoppen (Forever: tabs rechts, "What is what", "Camping"; Midnight: de tabs links). Het raakt de letters niet meer.
+- [ ] Typ `/mh xmas`: 4 regels. Regel 2 zegt nu wat er ECHT getekend wordt: "hats: minimap button (drawn) …; holly windows: … (drawn)".
+- [x] (ronde 1, Rob 20 dec via Sparring: werkt) `/mh xmas test`, "Happy New Year!" + uitleg-tooltip.
 - [ ] Typ `/mh xmas test`: bovenaan in beeld een klokje "New Year in 0:10" dat aftelt. Bij 0:00: drie keer vuurwerk en "Happy New Year!" (15 seconden). Daarna weg. In een gevecht wacht het tot het gevecht voorbij is.
 - [ ] Het klokje: slepen kan, Shift + scrollen maakt het groter of kleiner, rechtsklik = weg.
 - [ ] Zet in Settings (Midnight) of Quiet helpers (Forever) **Winter look** uit: muts, hulst en sneeuw zijn meteen weg. Weer aan: terug. Ook **New Year countdown** staat daar.

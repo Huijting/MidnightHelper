@@ -8,11 +8,12 @@ local _, ns = ...
 
 	A) The winter coat, only from 15 December to 2 January (the PC's date, date("*t"): the same clock the Codex uses for
 	   its Winter Veil card, MidnightCodexData.lua InShowWindow):
-	   - the logo with a Christmas hat (minimap button and the Midnight title bar);
-	   - holly in the corners and a thin ribbon around the main window (Midnight gold, Forever copper);
+	   - a Christmas hat over the logo (minimap button, the Midnight title bar, the QuickBar's MH button): the normal
+	     logo stays, the hat is its own picture tilted over the top-left edge;
+	   - holly in the corners and a thin ribbon on the edge of the main window (Midnight gold, Forever copper);
 	   - a line of snow on the top edge of the buttons (Midnight's tab buttons, every button of the Forever kit).
-	   READABLE BY CONSTRUCTION: the corners and the ribbon live on a frame BEHIND the window, so only the part outside
-	   the window's edge shows; the snow is drawn under the button's own text (OVERLAY, sublevel -1, 5 px high).
+	   READABLE: the corners hang mostly outside the window (only ~13x6 px of holly inside), the ribbon is 6 px on the
+	   edge line, the snow sits on top of the button (3 px above, 1 px inside). Mouse goes through all of it.
 	   After 2 January everything is gone by itself. Switch: Settings and Quiet helpers ("Winter look"), on by default.
 	B) The New Year countdown: on 31 December from 22:00 a small clock until midnight; at 0:00 the level-up fireworks,
 	   three times. Time = YOUR computer's clock (date/time), not the realm's: the new year is when it is midnight where
@@ -29,12 +30,18 @@ local _, ns = ...
 
 local MEDIA = "Interface\\AddOns\\MidnightHelper\\Media\\"
 local LOGO = MEDIA .. "Addon_Icon"
-local LOGO_HAT = MEDIA .. "Winter\\logo_hat_128"
+-- 20 Dec 2026, after Rob's first test: the hat is its OWN picture now (cut by colour from the approved
+-- kerstlogo_vol_1024, scratch hat_cut.py), drawn over the NORMAL logo, large and tilted over the edge. The whole hat
+-- logo (logo_hat_*) made the shield ~11% smaller and put the hat in a corner, which a round minimap button cuts off.
+local HAT = MEDIA .. "Winter\\hat_64"
 local SNOW = MEDIA .. "Winter\\snow_button_128x32"
 local SNOW_V = 21 / 32 -- rows 0-20 of the 32 hold the snow (GEMETEN 20 Dec, alpha > 20); the rest is empty
 local CORNER = { midnight = MEDIA .. "Winter\\corner_midnight_128", forever = MEDIA .. "Winter\\corner_forever_128" }
 local RIBBON = { midnight = MEDIA .. "Winter\\ribbon_midnight_128x8", forever = MEDIA .. "Winter\\ribbon_forever_128x8" }
-local CORNER_SIZE, CORNER_OUT, RIBBON_H = 72, 24, 8
+-- The holly cluster fills about the top-left 80x64 of the 128 picture (GEMETEN 20 Dec, opaque pixels per band). At 56 px
+-- that is ~35x28; pushed 22 px out of the window, only ~13x6 px of holly lies inside it: clear of the title (Forever:
+-- x 22, y -14) and of the close button.
+local CORNER_SIZE, CORNER_OUT, RIBBON_H = 56, 22, 6
 local COUNT_FROM_HOUR = 22 -- the clock shows on 31 Dec from 22:00
 local LATE_LIMIT = 15 * 60 -- fireworks that waited for calm: not after 0:15
 
@@ -71,11 +78,49 @@ end
 local decorated = {} -- window -> { deco = frame, variant = "midnight"|"forever", name = "..." }
 local snowy = setmetatable({}, { __mode = "k" }) -- button -> snow texture
 
+local hats = {} -- name -> { tex = texture, where = "..." }
+
+--- The logo stays the normal one (kept for the callers of 20 Dec; the hat is a separate overlay, WinterHat).
 function ns.MHLogoPath()
-	return WinterActive() and LOGO_HAT or LOGO
+	return LOGO
 end
 
---- The snow on one button (made once, shown while the coat is on).
+--- A hat on a logo: `host` = the frame to draw on, `region` = the logo (a texture or a frame) it sits on. `size` = the
+--- hat's size; it hangs over the top-left edge of the logo, tilted. OVERLAY 7: above the logo and its round border.
+local function WinterHat(name, host, region, size, dx, dy)
+	if not (host and host.CreateTexture and region) then
+		return
+	end
+	local h = hats[name]
+	if not h then
+		local t = host:CreateTexture(nil, "OVERLAY", nil, 7)
+		t:SetTexture(HAT)
+		h = { tex = t, where = name }
+		hats[name] = h
+	end
+	h.tex:ClearAllPoints()
+	h.tex:SetSize(size, size)
+	h.tex:SetPoint("CENTER", region, "TOPLEFT", dx or 0, dy or 0)
+	if h.tex.SetRotation then
+		h.tex:SetRotation(math.rad(12)) -- a little tilt, as if it sits on the edge
+	end
+	h.tex:SetShown(WinterActive())
+end
+
+--- For a module that owns a logo button (QuickBar.lua): a hat sized to the button.
+local hatButtons = {} -- name -> button
+function ns.WinterHatOnButton(name, b)
+	if not b then
+		return
+	end
+	hatButtons[name] = b
+	local size = math.max(14, math.floor(((b.GetWidth and b:GetWidth()) or 24) * 0.8 + 0.5))
+	WinterHat(name, b, b, size, size * 0.2, -size * 0.2)
+end
+
+--- The snow on one button (made once, shown while the coat is on). 20 Dec 2026, after Rob's test: on low buttons
+--- ("What is what", "Camping") 5 px inside the button reached the tops of the letters. Now the snow sits ON the top
+--- edge: 4 px high, 3 px of it above the button and 1 px inside, so it never reaches the text.
 function ns.WinterSnowButton(b)
 	if not b or not b.CreateTexture then
 		return
@@ -85,16 +130,16 @@ function ns.WinterSnowButton(b)
 		t = b:CreateTexture(nil, "OVERLAY", nil, -1)
 		t:SetTexture(SNOW)
 		t:SetTexCoord(0, 1, 0, SNOW_V)
-		t:SetPoint("TOPLEFT", b, "TOPLEFT", 1, -1)
-		t:SetPoint("TOPRIGHT", b, "TOPRIGHT", -1, -1)
-		t:SetHeight(5)
+		t:SetPoint("BOTTOMLEFT", b, "TOPLEFT", 1, -1)
+		t:SetPoint("BOTTOMRIGHT", b, "TOPRIGHT", -1, -1)
+		t:SetHeight(4)
 		snowy[b] = t
 	end
 	t:SetShown(WinterActive())
 end
 
 local function Ribbon(deco, path, side)
-	local t = deco:CreateTexture(nil, "BORDER")
+	local t = deco:CreateTexture(nil, "ARTWORK")
 	-- REPEAT along the length: the strip is seamless (made so by ComfyUI's script).
 	t:SetTexture(path, "REPEAT", "REPEAT")
 	t.side = side
@@ -106,18 +151,20 @@ local function LayoutRibbons(d)
 	local horiz, vert = math.max(1, w / 128), math.max(1, h / 128)
 	for _, t in ipairs(d.ribbons) do
 		t:ClearAllPoints()
+		-- ON the edge: centred on the window's border line, half outside and half (3 px) inside.
+		local half = RIBBON_H / 2
 		if t.side == "top" or t.side == "bottom" then
-			local anchor = t.side == "top" and "BOTTOM" or "TOP"
-			local rel = t.side == "top" and "TOP" or "BOTTOM"
-			t:SetPoint(anchor .. "LEFT", d.win, rel .. "LEFT", 0, 0)
-			t:SetPoint(anchor .. "RIGHT", d.win, rel .. "RIGHT", 0, 0)
+			local edge = t.side == "top" and "TOP" or "BOTTOM"
+			-- The strip's top edge sits `half` above the window's line: it then covers line +3 .. line -3.
+			t:SetPoint("TOPLEFT", d.win, edge .. "LEFT", 0, half)
+			t:SetPoint("TOPRIGHT", d.win, edge .. "RIGHT", 0, half)
 			t:SetHeight(RIBBON_H)
 			t:SetTexCoord(0, horiz, 0, 1)
 		else
-			local anchor = t.side == "left" and "RIGHT" or "LEFT"
-			local rel = t.side == "left" and "LEFT" or "RIGHT"
-			t:SetPoint("TOP" .. anchor, d.win, "TOP" .. rel, 0, 0)
-			t:SetPoint("BOTTOM" .. anchor, d.win, "BOTTOM" .. rel, 0, 0)
+			local edge = t.side == "left" and "LEFT" or "RIGHT"
+			local dx = t.side == "left" and -half or half
+			t:SetPoint("TOPLEFT", d.win, "TOP" .. edge, dx, 0)
+			t:SetPoint("BOTTOMLEFT", d.win, "BOTTOM" .. edge, dx, 0)
 			t:SetWidth(RIBBON_H)
 			-- Turned 90 degrees: the strip's length runs down (UL, LL, UR, LR).
 			t:SetTexCoord(0, 0, vert, 0, 0, 1, vert, 1)
@@ -126,23 +173,28 @@ local function LayoutRibbons(d)
 end
 
 local function ShowDeco(d)
-	local on = WinterActive() and d.win:IsShown()
+	local on = WinterActive()
 	if on then
-		d.deco:SetFrameStrata(d.win:GetFrameStrata())
-		d.deco:SetFrameLevel(math.max(0, (d.win:GetFrameLevel() or 1) - 1))
+		-- Above everything in the window (its cards and buttons are children at level +1..+20): mouse goes through.
+		d.deco:SetFrameLevel((d.win:GetFrameLevel() or 1) + 60)
 		LayoutRibbons(d)
 	end
 	d.deco:SetShown(on)
 end
 
---- Holly and a ribbon around `win`, on a frame BEHIND it (only the part outside the edge shows). Called once per window
---- by the window's own build (UI.lua main window, ForeverOverview.lua).
+--- Holly in the four corners and a ribbon ON the edge of `win`. Called once per window by its own build (UI.lua main
+--- window, ForeverOverview.lua).
+--- 20 Dec 2026, after Rob's first test ("volgens mij mis ik dingen, zoals de kerst hulst"): the first version hung a
+--- frame BEHIND the window and showed it from the window's OnShow hook. Nothing showed: AFGELEID from the code, the
+--- Forever overview sets its own OnShow script AFTER this call, and SetScript drops an earlier HookScript. Now the
+--- decoration is a CHILD of the window: it shows and hides with the window by itself, no hook needed. And it lies ON
+--- TOP (mouse goes through), mostly outside the window's edge, so the text stays free.
 function ns.WinterDecorate(win, variant, name)
 	if not win or decorated[win] then
 		return
 	end
 	variant = (variant == "forever") and "forever" or "midnight"
-	local deco = CreateFrame("Frame", nil, UIParent)
+	local deco = CreateFrame("Frame", nil, win)
 	deco:EnableMouse(false)
 	if deco.SetMouseClickEnabled then
 		deco:SetMouseClickEnabled(false)
@@ -168,28 +220,42 @@ function ns.WinterDecorate(win, variant, name)
 		t:SetTexCoord(c[2], c[3], c[4], c[5])
 	end
 	decorated[win] = d
-	win:HookScript("OnShow", function()
-		ShowDeco(d)
-	end)
-	win:HookScript("OnHide", function()
-		deco:Hide()
-	end)
-	win:HookScript("OnSizeChanged", function()
-		if deco:IsShown() then
-			LayoutRibbons(d)
-		end
+	-- The ribbon is tiled by the window's size: lay it out again when the window is resized (Shift+scroll, drag).
+	-- OnSizeChanged of the decoration itself: it is anchored to the window, so it changes size with it.
+	deco:SetScript("OnSizeChanged", function()
+		LayoutRibbons(d)
 	end)
 	ShowDeco(d)
+	-- The Midnight window sets its title logo just before this call: give it its hat now too.
+	if ns.ApplyWinterLook then
+		ns.ApplyWinterLook()
+	end
 end
 
---- Put the whole coat on or off (logo, decorations, snow), e.g. after the switch or at the season's edge.
-local function ApplyWinter()
-	local logo = ns.MHLogoPath()
-	if ns.MHTitleIcon and ns.MHTitleIcon.SetTexture then
-		ns.MHTitleIcon:SetTexture(logo)
+--- The minimap button of LibDBIcon (made at Register in Broker.lua), or nil.
+local function MinimapButton()
+	local lib = LibStub and LibStub:GetLibrary("LibDBIcon-1.0", true)
+	if lib and lib.GetMinimapButton then
+		local ok, b = pcall(lib.GetMinimapButton, lib, "MidnightHelper")
+		if ok then
+			return b
+		end
 	end
-	if ns.MHBrokerObj then
-		ns.MHBrokerObj.icon = logo -- LibDBIcon follows a changed icon attribute (LibDataBroker callback)
+	return nil
+end
+
+--- Put the whole coat on or off (hats, decorations, snow), e.g. after the switch or at the season's edge.
+local function ApplyWinter()
+	-- The hats: on the minimap button (big, over its round edge, like a hat on a ball) and on the Midnight title logo.
+	local mm = MinimapButton()
+	if mm then
+		WinterHat("minimap button", mm, mm, 26, 5, -5)
+	end
+	if ns.MHTitleIcon and ns.MHTitleIcon.GetParent then
+		WinterHat("Midnight title logo", ns.MHTitleIcon:GetParent(), ns.MHTitleIcon, 20, 5, -4)
+	end
+	for name, b in pairs(hatButtons) do
+		ns.WinterHatOnButton(name, b)
 	end
 	for _, d in pairs(decorated) do
 		ShowDeco(d)
@@ -433,6 +499,8 @@ ev:SetScript("OnEvent", function()
 			if active ~= wasActive then
 				wasActive = active
 				ApplyWinter()
+			elseif active and not hats["minimap button"] and MinimapButton() then
+				ApplyWinter() -- the minimap button was made after login (Broker.lua): give it its hat now
 			end
 		end)
 	end
@@ -449,14 +517,21 @@ function ns.HandleXmasCommand(arg)
 		return
 	end
 	local t = date("*t")
-	local nDeco, nShown = 0, 0
+	-- What is really DRAWN (IsVisible: the thing and its window are shown), not what the switch says (20 Dec 2026: the
+	-- first version said "logo: with the hat" while nothing was on screen).
+	local nDeco = 0
 	local names = {}
 	for _, d in pairs(decorated) do
 		nDeco = nDeco + 1
-		if d.deco:IsShown() then
-			nShown = nShown + 1
-		end
-		names[#names + 1] = d.name .. (d.deco:IsShown() and " (shown)" or " (hidden)")
+		local state2 = d.deco:IsVisible() and "drawn" or (d.deco:IsShown() and "on, window closed" or "off")
+		names[#names + 1] = d.name .. " (" .. state2 .. ")"
+	end
+	local hatList = {}
+	if not MinimapButton() then
+		hatList[#hatList + 1] = "minimap button: not found (hidden in Settings, or LibDBIcon missing)"
+	end
+	for name, h in pairs(hats) do
+		hatList[#hatList + 1] = name .. (h.tex:IsVisible() and " (drawn)" or (h.tex:IsShown() and " (on, not on screen)" or " (off)"))
 	end
 	local nSnow = 0
 	for _ in pairs(snowy) do
@@ -465,9 +540,9 @@ function ns.HandleXmasCommand(arg)
 	print(P .. ("Winter look: switch %s; today %d %s by your computer's date, season 15 Dec - 2 Jan: %s -> %s."):format(
 		WinterOn() and "on" or "off", t.day, date("%b"), InSeason(t) and "yes" or "no",
 		WinterActive() and "ON" or "off"))
-	print(P .. ("  logo: %s; decorated windows: %d (%s); buttons with snow: %d."):format(
-		WinterActive() and "with the hat" or "normal", nDeco, #names > 0 and table.concat(names, ", ") or "none opened yet",
-		nSnow))
+	print(P .. ("  hats: %s; holly windows: %d (%s); buttons with snow: %d."):format(
+		#hatList > 0 and table.concat(hatList, ", ") or "none yet", nDeco,
+		#names > 0 and table.concat(names, ", ") or "none opened yet", nSnow))
 	print(P .. ("New Year countdown: switch %s; clock = your computer (%s); now: %s."):format(
 		CountdownOn() and "on" or "off", date("%d %b %H:%M:%S", Now()), state))
 	print(P .. ("  fireworks: %s. /mh xmas test = the last 10 seconds and the fireworks, now."):format(lastFire))

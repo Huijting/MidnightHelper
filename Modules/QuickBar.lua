@@ -452,6 +452,10 @@ local function Build()
 		b:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 		b:SetNormalTexture(act.icon)
 		b:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
+		-- 20 Dec 2026: the MH button gets the Christmas hat, 15 Dec - 2 Jan (WinterTheme.lua).
+		if act.id == "mh" and ns.WinterHatOnButton then
+			ns.WinterHatOnButton("QuickBar MH button", b)
+		end
 		b:SetScript("OnClick", act.OnClick)
 		b:SetScript("OnEnter", function(self)
 			if not GameTooltip then

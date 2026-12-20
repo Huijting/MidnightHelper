@@ -52,6 +52,17 @@
   code). 7 teksten in 7 talen + esMX (door ons; dungeon/delve/raid-woorden uit REZLUST_CLOSE_TIP). Test: scratch
   winter_test.lua met nep-klok, 16/16 OK; luac OK; lint 0 HARD. HERSTART nodig. Wacht op Robs test (TESTLIJST
   "20 dec (kerst: …)"). Niet gedaan: QuickBar-icoon blijft het gewone logo; versienummer 5.21.1 nog niet gezet.
+- 🔧 Kerstthema RONDE 2 (Robs test in Forever, via Sparring: *"volgens mij mis ik dingen, zoals de kerst hulst en mutje
+  op de icoon"*; sneeuw over de letters op lage knoppen; /mh xmas en de test werkten). Oorzaak hulst (AFGELEID uit de
+  code): de deco hing aan het OnShow-hook van het venster, en ForeverOverview zet daarna zijn eigen OnShow (SetScript wist
+  een eerder HookScript). Nu: deco = KIND van het venster (toont/verbergt vanzelf), BOVENOP (level +60, muis erdoor),
+  hoeken 56 px waarvan 22 px buiten de rand (~13x6 px hulst binnen; titel x22 en X-knop vrij), lint 6 px óp de randlijn.
+  Muts: het hele muts-logo had een ~11% kleiner schild en de muts in een hoek die het ronde minimapknopje wegsnijdt. Nu het
+  GEWONE logo + een losse muts (Media/Winter/hat_64.tga, op kleur uitgeknipt uit kluis kerstlogo_vol_1024, scratch
+  hat_cut.py) schuin over de rand: minimapknop (LibDBIcon GetMinimapButton, ook als die na de login komt), Midnight-titel,
+  QuickBar-MH-knop (nieuw: ns.WinterHatOnButton). logo_hat_128/256.tga worden niet meer gebruikt (laten staan). De
+  addonlijst (## IconTexture in de toc) kan niet per datum wisselen: daar geen muts. Sneeuw: 4 px óp de bovenrand (3 px
+  erboven, 1 px erin). /mh xmas meet nu wat GETEKEND wordt (IsVisible). Test nep-klok 19/19 OK. Weer HERSTART (nieuw plaatje).
 
 ## 🌅 MORGEN, zo 20 dec — eerst dit (Sparring 19-12, slot Bouwchat 19-12)
 Rob over de release, 19 dec: *"Dat wordt idd morgen."* Dat is GEEN go voor een tag: de tag komt pas na zijn testronde,
