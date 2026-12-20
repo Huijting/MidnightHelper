@@ -16273,3 +16273,236 @@ Elke regel: `- [JJJJ-MM-DD]` + emoji + vette kop, met de code-toetsing erin
     Reliquary of Tyr, Shadowshard Fragments, Gadgetzan en de Attack-Power-setbonussen naar `docs/CONTENT_WATCH.md` /
     `docs/PTR_12.0.7_DATA.md`; en nog steeds open uit eerdere runs: de wapenadvies-regel over Mortal Strike uit
     [2026-12-16], de voetangel bij `#914` uit [2026-12-15] en de `#911`-regel uit [2026-12-13].
+- [2026-12-20] 🔴 **Drie [MOET GEFIKST], en het is de grootste API-dag sinds de 12.1.7-landing — maar niet op de kant waar
+  ik gisteren keek. Er is een NIEUWE Forever-PTR-build met een NIEUW minor-nummer: `forever_ptr` staat op **1.60.2
+  (71567)**, en Blizzard heeft er twee eigen blue posts bij geschreven die `C_Navigation` grotendeels naar de secure
+  environment verhuizen, `UnitFullName` secret maken en de hele gamepad-input-stack vervangen. Aan de retail-kant is het
+  juist een NUL-dag: alle vijf andere takken staan byte-voor-byte op gisteren.** Gelezen: de heads van álle zes takken
+  van `Gethe/wow-ui-source` plus de volledige tree-diff `forever` → `forever_ptr` (eerstehands, `git ls-remote` +
+  `git fetch --depth` + `git diff`), de **nieuwe** wikipagina `Patch 1.60.2/API changes` (wikitext via de MediaWiki-API),
+  de drie andere API-changes-pagina's via dezelfde API, de UI-and-Macro-categorie via `latest.json`, de issuelijst van
+  `Stanzilla/WoWUIBugs` (`sort:updated-desc`), de thread-metadata van de Forever-hotfixdraad `2403040`, de buildlijst van
+  `wago.tools` en de tags en heads van `simulationcraft/simc-addon`.
+  🔴 **CORRECTIE OP MIJN EIGEN REGELS.** (1) Op [2026-12-13] schreef ik *"`Patch_1.60.2/API_changes` bestaat nog steeds
+  **niet**"*; die pagina bestaat sinds gisteren wél — pageid **731858**, rev **7013534**, **19 dec 22:48:22 UTC**, Ketho,
+  14122 b. (2) Mijn eigen regel van [2026-12-19] zei *"de heads van vijf takken"* en **telde `forever_ptr` niet mee**.
+  Dat is precies hoe deze build een dag onopgemerkt bleef: `forever_ptr` stond sinds **3 dec** stil op `2883784e`
+  (1.60.1 71091) en sprong op **19 dec 00:50:24 UTC** naar **`3b81db76`** *"1.60.2 (71567)"*. Vanaf vandaag tel ik
+  altijd zes takken.
+  📌 Methode, ongewijzigd: `curl` wordt door de proxy geweigerd (`connect_rejected`, HTTP 403) voor `warcraft.wiki.gg`
+  (vandaag opnieuw gemeten) en voor `wago.tools` en `us.forums.blizzard.com`; alle drie teruggevallen op Exa mét
+  cache-buster `?nocache=20261220`. De git-metingen zijn eerstehands.
+  ✅ **Positieve controle tegen een cache-val, in dezelfde haal:** de UI-and-Macro-lijst bevat één draad die nieuwer is
+  dan alles wat ik gisteren zag (`2456325`, 19 dec 17:55:53 UTC) én nog steeds de twee van gisteren (`2455704`
+  19 dec 02:29:11, `2455470` 18 dec 22:07:50). Voor de wiki: de drie oude pagina's zijn byte-voor-byte gelijk aan
+  gisteren (12.2.0 rev **7011122** 16 dec, 12.1.7 rev **7007685** 14 dec, 1.60.1 rev **7003303** 8 dec) terwijl de
+  vierde nieuw is — dus geen oudere snapshot.
+  ✅ **Positieve controle op mijn greps, dezelfde run, dezelfde reikwijdte:** `C_QuestLog` **356**, `UnitName` **187**,
+  `Minimap` **190**, `C_Traits` **153**, `C_CurrencyInfo` **143**, `hooksecurefunc` **81**, `C_SuperTrack` **19**,
+  `NumTaxiNodes` **11**, `issecretvalue` **332**, `CreateFrame` **1338**, `InCombatLockdown` **319**. Elke **0** hieronder
+  is dus een gemeten nul, geen stille grep.
+  - 🧱 **De builds, eerstehands.** `forever_ptr` `2883784e` → **`3b81db76`**, `version.txt` `1.60.1.71091` →
+    **`1.60.2.71567`**, **19 dec 00:50:24 UTC**. De vergelijking die telt is tegen de LIVE Forever-tak: `forever`
+    = **`d3c9f5a2`** = `1.60.1.71542` (18 dec 01:01:32 UTC, onveranderd). `git diff d3c9f5a2 3b81db76` geeft **432
+    bestanden, +20317 / −5659**. De vier andere takken zijn onveranderd: `live` = **`1b7e7107`** (12.1.7 **71586**),
+    `ptr2` = **`c774b447`** (12.2.0 **71569**), `ptr` = **`81c2cff5`**, `beta` = **`078d0cf7`**. `wago.tools/api/builds`
+    bevestigt voor `wowxptr` onveranderd **12.2.0.71569** (18 dec 18:02:03). ⚠️ **NIET GEMETEN:** het Forever-product op
+    `wago.tools`; de buildlijst is één grote JSON en de Forever-producten lagen buiten het stuk dat ik terugkreeg. De
+    1.60.2-build staat dus op twee bronnen (UI-source `version.txt` + de wikipagina's eigen `1.60.2 (71567) Dec 17
+    2026`), niet op drie. ⚠️ En daarmee is óók de DB2-vergelijking die `docs/WATCHER_FOREVER.md` bij een nieuwe
+    Forever-build vraagt (`SpellLevels`, `SpellEquippedItems`, `ItemDamageOneHand/TwoHand`, talentbomen 1112/1114/1116)
+    vandaag **niet gedaan**: ik kon de DB2-CSV's voor deze PTR-build niet bereiken. Dat blijft open, nu voor twee builds.
+  - 🔴 **[MOET GEFIKST] #1 — Blizzard beantwoordt in zijn eigen woorden de vraag die hier sinds 12.2.0 open staat:
+    `UnitFullName` kan nu secret zijn.** De blue post bij build 71347 (**15 dec**, sectie *Addon Security*) zegt
+    woordelijk: *"{{api|UnitFullName}} and {{api|UnitNameUnmodified}} now return secret values under the same conditions
+    as {{api|UnitName}}."* Dat is de regel die mijn open punt van [2026-12-04] t/m [2026-12-19] (*"of de naam-maskering
+    iets doet met `UnitFullName("player")` op de CharKey-plekken"*) voor Forever beslecht.
+    GEMETEN, per plek, `UnitFullName` = **17** treffers en **geen enkele** CharKey-plek guardt de naam vóór hij in een
+    string wordt geplakt:
+    `Modules/ForeverVendors.lua:1058`, `Modules/ForeverWarnings.lua:433`, `Modules/ForeverRanks.lua:97` en
+    `Modules/ClickCast.lua:368` bouwen allevier `legacy = n .. "-" .. r` zonder `issecretvalue`-controle; daarnaast
+    `Modules/VaultReminder.lua:132`, `Modules/AltOverview.lua:470` en `Modules/CurrencyAccount.lua:232`
+    (`issecretvalue` in die drie bestanden: **0 / 0 / 1**, en die ene zit niet op deze regel).
+    ✅ **Wat wél al goed zit, zodat de schade beperkt is:** `ns.ForeverCharKey` guardt zelf wél
+    (`Modules/ForeverCharKey.lua:36` `Secret(v)`, en `:137-139` weigert een GUID die secret is), en de **echte** sleutel
+    die het teruggeeft is de player-GUID — `legacy` is alleen de terugvalsleutel. Ook `Modules/FriendMarks.lua:206`, de
+    enige plek die `UnitFullName(u)` op een ANDERE unit doet, is afgedekt: de naam gaat door `Key()`
+    (`Modules/FriendMarks.lua:34`), dat `nil` teruggeeft zodra `issecretvalue(name)` waar is, en de regel eronder wordt
+    dan niet bereikt. En `/mh charkey` (`ForeverCharKey.lua:161`) print al per module welke sleutel gebruikt is en
+    waarom — de zwijg-diagnose staat er dus.
+    **Wat er moet gebeuren:** op die vier CharKey-helpers dezelfde guard die `FriendMarks.lua:34` al heeft, vóór de
+    concatenatie. ⚠️ **Wat ik NIET weet en dus niet invul:** of de eigen naam (`UnitFullName("player")`) überhaupt
+    gemaskeerd wordt. Blizzard zegt *"under the same conditions as UnitName"* en de nieuwe CVar `streamerNameMasking`
+    (default **1**) beschrijft zichzelf als *"Whether names of other players are masked for the user"* — dus waarschijnlijk
+    niet, maar dat is **AFGELEID**, niet gemeten, en een secret value kan ik hier niet nabouwen. De guard kost één regel
+    en is onafhankelijk van dat antwoord.
+  - 🔴 **[MOET GEFIKST] #2 — de hele gamepad-input-stack is vervangen en de oude globals zijn WEG.** Zelfde blue post
+    (15 dec, *Miscellaneous*), woordelijk: *"The gamepad input stack has been rewritten and moved into the new secure
+    Blizzard_GamepadInputStack addon. The old InputBindingManager globals have been removed. Addons that reference or
+    hook them, or that rely on gamepad keyboard-modifier combos, may break."* met als note: *"Rebinding gamepad input
+    during combat is now restricted."* De wiki bevestigt het met drie verdwenen FrameXML-globals
+    (`DumpGamepadBindingsToClipboard`, `DumpGamepadBindingsToWindow`, `SmartNavigation_UseVerticalCursorForFrame`) en
+    drie nieuwe addons in `ui-toc-list.txt` (`Blizzard_GamepadInputStack`, `Blizzard_GamepadInfoHUD`,
+    `Blizzard_PaginatedContainerGrid`).
+    🟢 **Toetsing, GEMETEN: MH raakt het niet.** `InputBindingManager` **0**, `GamepadInputStack` **0**,
+    `SmartNavigation` **0**, `DumpGamepadBindings` **0** treffers in de hele addon.
+    🔴 **Waarom dit tóch [MOET GEFIKST] is, en niet [RAAKT ONS NIET]:** de nieuwe build zet `MidnightHelper_Camelot.toc`
+    op achterstand. De wikipagina geeft **TOC: 16002** voor 1.60.2, en MH declareert nog **16001** — gemeten:
+    `MidnightHelper_Camelot.toc:1` `## Interface: 16001` en `MidnightHelper.toc` `## Interface-Camelot: 16001`. ⚠️ Dit
+    bijt pas op de dag dat 1.60.2 live gaat, niet nu (de live Forever-client is 16001 en de addon laadt gewoon); het is
+    een datum-item voor de release-checklist, niet iets voor vanavond. Een datum voor die live-gang staat nergens — niet
+    in de blue posts, niet op de wiki. Niet invullen.
+  - 🔴 **[MOET GEFIKST] #3 — `C_Navigation` verhuist grotendeels naar de secure environment en de in-world
+    navigation-frame wordt in Forever UITGEZET.** De blue post bij build 71567 (**18 dec**, *Addon Security*) zegt
+    woordelijk: *"Most C_Navigation APIs have been moved to the secure environment."*, *"The in-world C_Navigation frame
+    is now disabled in Forever."*, *"The in-world C_Navigation frame is now an anchor-restricted frame, and cannot have
+    its on-screen position measured."* en *"SuperTrackedFrame internals have been moved to the secure environment.
+    Addons that customize it must use the new public callbacks and accessors."*
+    Eerstehands bevestigd in de documentatie-bestanden, en **alleen** op deze tak: in
+    `InGameNavigationDocumentation.lua` gaat `Environment` van `"All"` naar **`"SecureOnly"`**, met één uitzondering die
+    expliciet `Environment = "All"` terugkrijgt: **`GetNextWaypointForMap`**. De wiki telt zes verdwenen globals
+    (`C_Navigation.GetDistance`, `.GetFrame`, `.GetNearestPartyMemberToken`, `.GetTargetState`,
+    `.HasValidScreenPosition`, `.WasClampedToScreen`) en één verdwenen event (`NAVIGATION_FRAME_DESTROYED`);
+    `NAVIGATION_FRAME_CREATED` verliest zijn `region`-payload.
+    ✅ **Gemeten dat het NIET op retail staat:** `NAVIGATION_FRAME_DESTROYED` komt 1× voor in `live` (71586), 1× in
+    `ptr2` (71569) en 1× in `forever` (71542), en **0×** in `forever_ptr` (71567); de SuperTrack-`HasRestrictions`-telling
+    is **0 / 0 / 0 / 3**. Dit is dus (nog) een Forever-1.60.2-wijziging, geen retail-wijziging. Of hij naar retail komt is
+    **AFGELEID noch gemeten** — niet invullen.
+    🟢 **Toetsing, GEMETEN:** `C_Navigation` **2** treffers, allebei in `Modules/EventProbe.lua` — regel **122** is een
+    comment dat de 12.1-verhuizing beschrijft en regel **135** is `C_Navigation = { "GetNextWaypointForMap" }` in de
+    probe-lijst. Dat is precies de ENE functie die `Environment = "All"` houdt → **[AL AFGEDEKT]**. `NAVIGATION_FRAME`
+    **0**, `GetNearestPartyMemberToken` **0**, `SuperTrackedFrame` **0** (positieve controle: `CreateFrame` **1338**; MH
+    tekent zijn eigen pijl, `Modules/NativeArrow.lua:737` `CreateFrame("Frame", "MidnightHelperNativeArrow", UIParent)`,
+    en raakt Blizzards SuperTrackedFrame niet aan) → **[RAAKT ONS NIET]**.
+    🔴 **Waar het wél bij ons binnenkomt — en dit is het deel dat een mens moet wegen:** *"SuperTrackManager setters are
+    restricted when invoked on maps that block access to unit position queries"* en *"`C_QuestLog.GetDistanceSqToQuest`
+    now returns nothing when unit position queries are restricted, such as in instanced maps."* MH roept **19×**
+    `C_SuperTrack` aan, waarvan **8 setters**: `SetSuperTrackedUserWaypoint` op `Core.lua:1046`, `UI.lua:1778`,
+    `Modules/CurrencyGuide.lua:174`, `Modules/OmniumFolio.lua:309`, `Modules/DelveTipMarkup.lua:422`,
+    `Modules/TierSet.lua:270`, en `SetSuperTrackedQuestID` op `Modules/CampaignLeadIn.lua:517`. **Allemaal in een
+    `pcall`** → geen harde fout, maar in een instance (een Delve, een dungeon) zet de waypoint zich voortaan mogelijk
+    gewoon niet, en de speler ziet geen uitleg. Dat is exact het faalpatroon waar `CLAUDE.md` tegen is geschreven
+    (*"Bouw je iets dat kan zwijgen, bouw dan een manier om te zien dát het zweeg"*): `/mh arrow` print wie de pijl
+    stuurt, maar niet dat de client de setter heeft geweigerd. **Wat er moet gebeuren:** de returnwaarde van die acht
+    `pcall`s lezen en bij een weigering iets zeggen op de plek van de knop (niet in de chat — Rob: *"niemand kijkt in de
+    chat"*). ⚠️ **Wat ik NIET weet:** of de setter `false` teruggeeft, `nil`, of gewoon stil niets doet; de documentatie
+    zegt alleen `HasRestrictions = true` en geeft geen returnwaarde. Niet invullen — dat is een `/mh`-probe op de
+    Forever-PTR, geen gok.
+    🟢 `GetDistanceSqToQuest` zelf: **0** treffers (positieve controle `C_QuestLog` **356**) → **[RAAKT ONS NIET]**.
+  - 🟢 **[AL AFGEDEKT] — de vijf verdwenen Taxi-globals, en MH had de migratie al voorzien.** De wiki noemt
+    `TaxiFrame_OnLoad`, `TaxiFrame_OnShow`, `TaxiFrame_OnEvent`, `TaxiNodeOnButtonEnter` en `TaxiNodeOnButtonLeave` als
+    verwijderd; eerstehands in de diff zijn het `TaxiFrameMixin:OnLoad/OnShow/OnHide/OnEvent` en
+    `TaxiButtonMixin:OnEnter/OnLeave/OnClick` geworden, en `TaxiFrame` erft nu `GamepadBaseDialogTemplate` in plaats van
+    `BasicFrameTemplateWithInset`. MH heeft **3** treffers, alle drie in `Modules/ForeverFlightTimer.lua`, en ze zijn
+    afgedekt: regel **142** test `type(TaxiNodeOnButtonEnter) == "function"` vóór de `hooksecurefunc` op regel **144**,
+    met als comment er letterlijk boven *"The global enter function exists on older UI code; newer code has a mixin."* —
+    de migratie staat dus beschreven. Belangrijker: de functie overleeft het ook echt, want `HookOpenMap()`
+    (`ForeverFlightTimer.lua:163-177`) hangt los daarvan een `HookScript("OnEnter", …)` aan elke `_G["TaxiButton"..i]`,
+    en die namen zijn ONGEWIJZIGD (gemeten in de nieuwe `TaxiFrame.lua`: `CreateFrame("Button", "TaxiButton"..i,
+    TaxiRouteMap, "TaxiButtonTemplate")`). Regel **434** print de hookstatus al in de diagnose. `TaxiFrame_On` **0**,
+    `TaxiNodeOnButtonLeave` **0**. Ook ongemoeid: `NumTaxiNodes`, `TaxiNodeName`, `TaxiNodeGetType`, `TakeTaxiNode` en
+    `TaxiGetNodeSlot` bestaan nog — de nieuwe mixin-code roept `TaxiNodeGetType` en `TakeTaxiNode` zélf aan.
+  - 🟢 **[AL AFGEDEKT] — `C_ChatInfo.SendAddonMessage` krijgt een strenger `chatType`-argument.** In
+    `ChatInfoDocumentation.lua` gaat `chatType` bij `SendAddonMessage` én `SendAddonMessageLogged` van
+    `{ Type = "cstring", Nilable = true }` naar **`{ Type = "ChatType", Nilable = false, Default = "PARTY" }`**, en bij
+    `SendChatMessage` van `SendChatMessageType` naar `ChatType`. Blizzards eigen regel erbij: *"Addon messages sent with
+    SendAddonMessage on SAY and YELL are now supported in all client flavors, including WoW Forever"*, met de nieuwe
+    `C_ChatInfo.IsSendableAddonMessageType` om vooraf te toetsen.
+    GEMETEN dat MH nooit zonder `chatType` verstuurt: alle veertien verzendplekken lopen via `ns.MH_SendAddon` /
+    `ns.MH_SendChat` in `Modules/Comms.lua:115` en `:131` (beide `pcall`), en élke aanroeper geeft een niet-lege string
+    mee én guardt op `nil`: `Modules/FriendMarks.lua:75` (`if not (ch and …) then return`), `:134`,
+    `Modules/ConsumableReadyComms.lua:105`, `:143`, `:220`, `Modules/VersionNotice.lua:195`, `:206`, en
+    `Modules/DelveShareSync.lua:61` / `Modules/RitualShareSync.lua:52`, die alleen versturen als `channel` letterlijk
+    `"PARTY"`, `"RAID"` of `"INSTANCE_CHAT"` is. `GroupChannel()` kán `nil` teruggeven (solo) en wordt overal opgevangen.
+    ⚠️ **AFGELEID, niet gemeten:** dat een gewone string als `"PARTY"` onder het nieuwe type `ChatType` blijft werken —
+    de documentatie zet er zelf `Default = "PARTY"` neer, dus bijna zeker, maar bewijzen kan alleen de client.
+    `IsSendableAddonMessageType` **0** treffers; geen fix nodig, wel een nettere toets als Rob hem ooit wil.
+  - 🆕 **[RAAKT ONS NIET, maar wel een kans voor `ForeverLegacy.lua`] — er komt een eigen `C_LegacySystem`-namespace.**
+    Nieuw bestand `LegacySystemDocumentation.lua` (102 regels, `Namespace = "C_LegacySystem"`, `Environment = "All"`, dus
+    addons mógen het) met vier functies: `GetCurrentLegacyPoints`, `GetLegacyRewardTrackData`,
+    `GetLegacyRewardTrackLevels` en `GetLegacyRewardTrackRewardsForLevel`, plus de structs `LegacyRewardTrackData`
+    (`name`, `renownLevel`, `maxLevel`, `textureKit`, `factionFontColor`), `LegacyRewardTrackLevelInfo` (`level`,
+    `locked`, `isMilestone`, `isCapstone`) en `LegacyRewardTrackRewardInfo`. In `LegacyConstantsDocumentation.lua` komen
+    er drie constanten bij — **`LEGACY_REWARD_MAX_LEGACY_POINTS = 90`**, `LEGACY_REWARD_TEXTURE_KIT_ID = 5578`,
+    `LEGACY_REWARD_GLOBAL_COLOR_ID = 296` — en een enum `LegacyRewardFlags` (Milestone 1, Capstone 2, Hidden 4). In
+    `CurrencyConstantsDocumentation.lua` verdwijnt **`CURRENCY_ID_RENOWN_LEGACY` (3485)**.
+    Toetsing, GEMETEN: `C_LegacySystem` **0**, `GetCurrentLegacyPoints` **0**, `LegacyRewardFlags` **0** → niets kapot.
+    MH leest de punten nu via `C_Traits.GetTreeCurrencyInfo` + `C_MajorFactions.GetCurrentRenownLevel(2802)`
+    (`Modules/ForeverLegacy.lua:10-15`) en haalt de id's uit `Constants.LegacyConsts` mét hardgecodeerde terugval
+    (`:36-39`), dus de nieuwe constanten breken niets en de oude blijven staan. Twee dingen om te weten:
+    (a) `Modules/ForeverLegacy.lua:400` heeft **3485** in `PROBE_CURRENCIES` staan; die constante is weg, maar een
+    `C_CurrencyInfo`-aanroep op een onbekend id geeft gewoon niets terug — geen fout, alleen een lege proberegel.
+    (b) ⚠️ Het blokcommentaar op `ForeverLegacy.lua:20` noemt als volgende stap een uitlegkaart met *"16 cap"*, en de
+    nieuwe client-constante zegt **90**. Dat hoeft elkaar niet tegen te spreken (de code leest de cap live uit
+    `info.maxQuantity`, `:76`), maar wélk getal de kaart straks moet noemen is **NIET GEMETEN** en het staat nog nergens
+    in een spelerstekst. Niet invullen — dat is een vraag voor de sparring-chat zodra de kaart gebouwd wordt.
+  - 📋 **De rest van de 1.60.2-delta: [RAAKT ONS NIET], alles met een gemeten nul.** Nieuwe globals
+    `C_DistrictUtils.*` (3), `C_DuelInfo.GetDuelerInfo`, `C_MawBuffs.GetMawBuff` / `.HasAnyMawBuffs`,
+    `C_TooltipInfo.GetMawBuff`, `C_PlayerInfo.IsUnitSelfFound`, `C_Texture.GetBestTitleIconVersion`,
+    `C_VoiceChat.IsPartyLeaderInVoiceChat` / `.TryUseHeadsetIcon`, `C_KeyBindings.SetOverrideBindingSignal`,
+    `GetGameFamily`, `GetGameType`, `C_CharacterServices.AssignDatacenterLocalityMigration` en het nieuwe widget
+    `ScriptRegion:Signal` met zijn `OnSignal`-handler — stuk voor stuk **0** treffers (`GetMawBuff` 0,
+    `HasAnyMawBuffs` 0, `IsUnitSelfFound` 0, `SetOverrideBindingSignal` 0, `GetGameFamily` 0, `GetGameType` 0,
+    `GetBestTitleIconVersion` 0, `GetDuelerInfo` 0, `IsPartyLeaderInVoiceChat` 0, `OnSignal` 0). Verdwenen:
+    `C_Bank.ShouldUsePlayerBagsInBank`, `Minimap:UpdateMouseoverAtPoint`, `GetBagIDFromBankTypeAndSlot`, de zes
+    `TabardFrame_*`/`TabardCustomization_*`-globals, de drie `LFGBrowseSearchEntry_*` en
+    `QuestFrame_ActivateRewardsCursor` — allemaal **0** treffers, en de eerste twee had ik voor retail al gelabeld
+    (`docs/API_WATCH.md:10140` en `:14397`); op deze tak is het de Forever-client die bijtrekt, niet iets nieuws.
+    Elf nieuwe CVars (`streamerMode`, `streamerNameMasking` default **1**, `streamerModeChatUnchanged`,
+    `battleTagNameMasking` default **1**, `playerBattleTagNameMasking`, `realIDNameMasking` default **1**,
+    `groupMessageMasking`, `whisperMessageMasking`, drie `hardcoreDeathAlertThrottle*`): **0** treffers op alle elf.
+    Eén nieuw event `COMMODITY_PRICE_UNAVAILABLE_SELF_FOUND`: **0**. En twee bugfixes die ons alleen maar helpen:
+    *"Fixed a bug where code could become tainted after a function that used `securecallfunction` returned"* en
+    *"Fixed a bug where modifier-clicks on secure unit buttons, such as custom party frames, were swallowed when no
+    click binding existed for the held modifier keys"* — die tweede raakt het patroon van `Modules/MissingBuff.lua`
+    gunstig, maar er is niets te repareren.
+  - 🐞 **`Stanzilla/WoWUIBugs`: derde dag op rij nul beweging.** `sort:updated-desc` begint onveranderd met `#903`
+    (gesloten **15 dec**) en `#914` (geopend **15 dec**), daaronder `#913` (12 dec), `#912`, `#911`, `#910` (11 dec),
+    `#828`/`#896` (bijgewerkt 10 dec). Op 17, 18 én 19 december is er in de hele repo niets geopend, gesloten of
+    bijgewerkt. Geen nieuw item, dus geen nieuwe toetsing. ⚠️ Via de HTML-issuelijst gelezen, niet via de API
+    (`api.github.com` valt buiten mijn GitHub-scope).
+  - 💬 **[RAAKT ONS NIET] — één nieuwe forumdraad, opnieuw zonder één letter van Blizzard.** `2456325`
+    *"[Addon][WoW Forever] Clarkson's Forever Companion: level guide to 60, travel routes, attunements"*
+    (Vespis-3464361, **19 dec 17:55:53 UTC**, 1 post, 19 views): *"a companion from level 1 to 60 and past it"*. Geen
+    API-inhoud → niets te toetsen. 📌 Wel, net als `2455704` gisteren, landschap voor Rob en niet voor mij: dit is de
+    tweede Forever-addon in twee dagen die MH's levelgids, reisroutes en attunements overlapt. Dat hoort in de
+    sparring-chat. GEMETEN dat het geen oude draad is: `posts_count` 1, poster is de OP, en in de `users`-lijst van
+    `latest.json` heeft Vespis-3464361 (`trust_level` 1) geen `admin`-, `moderator`- of
+    `community-manager`-vlag. De draden `2436176` (GUID-obfuscatie), `2453498`, `2450714` en `2452516` kregen geen
+    nieuwe post.
+  - 🧰 **SimC-addon: geen nieuwe release sinds `12.1.7-01`.** Eerstehands zonder Exa: `git ls-remote --tags` geeft als
+    hoogste 12.x-tag **`12.1.7-01`** en `git ls-remote --heads` geeft `master` = **`52b37fe`** — exact dezelfde commit
+    als die tag én als gisteren, dus er ligt niets ná de laatste release. Niets te toetsen aan `ItemString` en
+    `ns.BuildSimcProfile` in `Modules/SimcExport.lua` (kopcommentaar: wij volgen `12.1.0-04` plus de race-takken uit
+    `12.1.0-alpha-06`). 📌 Deze bron kan per definitie geen verouderde cache teruggeven.
+  - 🗡️ **Forever: samengevat.** Nieuwe PTR-build **1.60.2 (71567)**, TOC **16002**, met de drie [MOET GEFIKST] hierboven
+    (`UnitFullName`, de TOC-achterstand, `C_Navigation`/`C_SuperTrack`-restricties). Geen nieuwe LIVE Forever-build
+    (`forever` staat onveranderd op 1.60.1 **71542**) en geen nieuwe hotfixsectie: de hotfixdraad `2403040` heeft nog
+    altijd de titel-slug **`wow-forever-hotfixes-december-18-2026`** en `posts_count` **27**, dus na de 18-decembersectie
+    die ik gisteren volledig las is er niets bijgekomen. ⚠️ Eerlijk over de reikwijdte: dat is de thread-metadata plus
+    één post, niet alle 27 posts opnieuw.
+    - ⚔️ **Wapenadvies: niets dat het register raakt** (gelezen: de volledige wikitext van `Patch 1.60.2/API changes`
+      met allebei de Blizzard-blue-posts erin, en de metadata van `t/2403040`, getoetst tegen de 53 trefwoorden onderaan
+      `docs/forever/WAPENADVIES_FEITEN.md`). Geen enkele regel van vandaag gaat over wapens, wapenskills, stats of
+      scaling — het is van begin tot eind addon-security, gamepad, navigation en UI. De 🟠-rijen (BETWIST / NIET GEMETEN)
+      zijn dus onveranderd open.
+  - ⏳ **Nog open uit eerdere runs. Vandaag gedeeltelijk VERSMALD.** Dicht of kleiner geworden: de vraag of
+    `UnitFullName("player")` door de naam-maskering geraakt wordt is nu geen gok meer maar een door Blizzard benoemd
+    risico mét een plek in de code (zie [MOET GEFIKST] #1) — het antwoord voor de EIGEN naam blijft open. Ongewijzigd
+    open en vandaag niet opnieuw gemeten, zoals ze in mijn regels van [2026-12-04] t/m [2026-12-19] staan: (a) de
+    in-game-test of balk 2+ van `/mh macros keys` vuurt; (b) de 39 verouderde `dur`-waarden in
+    `Modules/ForeverReadyBoardData.lua`; (c) het "extended" (authenticator-)bagslot uit `WoWUIBugs#910`; de
+    DB2-vergelijking voor Forever (`SpellLevels`, `SpellEquippedItems`, `ItemDamageOneHand/TwoHand`, talentbomen
+    1112/1114/1116) — nu voor twee builds open, zie hierboven; de schermvullende `DragUnderlay` van
+    `Blizzard_MultiSelect`; het `ConvertValue`-mechanisme in Edit Mode tegenover MH's layout-snapshots; de reikwijdte
+    van "TOC metadata capped at 16 KiB" en de 300-addon-grens; de `:SetTexCoord(`/`:SetRotation(`-tellingen; en de
+    in-game-test van `/mh block check`.
+  - 🔧 **Repo-staat: alleen `docs/API_WATCH.md` aangeraakt.** `docs/NEXT_SESSION.md` en de `.toc`-bestanden heb ik
+    bewust **niet** aangeraakt: mijn opdracht verbiedt elk ander bestand dan dit, en de TOC-bump naar 16002 is een
+    release-beslissing van Rob. ⚠️ Wat elders hoort en door een mens moet: de drie [MOET GEFIKST] hierboven naar de
+    sparring-chat (de `issecretvalue`-guard op de vier CharKey-helpers is het enige dat vandaag al gefikst kán worden;
+    de TOC-bump wacht op de live-gang van 1.60.2; de SuperTrack-restrictie vraagt eerst een probe op de Forever-PTR); de
+    nieuwe addon-overlap uit draad `2456325` naar de sparring-chat, bovenop die van `2455704` van gisteren; en nog
+    steeds open uit eerdere runs: de twee [MOET GEFIKST] van [2026-12-19] (de Camping-"Clashes"-tekst en de gratis
+    Apprentice Riding bij vier NPC's), de wapenadvies-regel over Mortal Strike uit [2026-12-16], de voetangel bij `#914`
+    uit [2026-12-15] en de `#911`-regel uit [2026-12-13].
