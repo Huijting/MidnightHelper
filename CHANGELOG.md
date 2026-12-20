@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented in this file.
 
+## 5.21.1
+
+📌 **2026-12-20, RELEASE (Rob via Sparring 20-12, letterlijk: "Nee, is goed zo. Doe maar een go."; na kerstronde 3 in
+Forever; gewone release, geen beta).** Patch-bump. Gather-seed opnieuw: 158 plekken op 9 kaarten. Commits v5.21.0..HEAD.
+In-game: CHANGELOG_5211_1 en _2. `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.21.1.md` (byte-gelijk). Nieuwe bestanden
+(herstart, beide spellen): Modules/WinterTheme.lua, Media/Winter/*.tga.
+
+- **Kerstthema** (809b6e2, 2a0e4af, d28ef25): winterjasje 15 dec - 2 jan (hulst in elk MH-venster via DialogPopup
+  AttachScaling, effen randlijn goud/koper, muts op minimapknop/Midnight-titel/QuickBar, sneeuw op knoppen) en aftellen
+  naar oud en nieuw (pc-klok, vuurwerk via WhenCalm tot 0:15). Schakelaars WINTER_SW / NEWYEAR_SW. `/mh xmas` (+ test).
+- Notes: de plek van de Winter Veil-regels rechtgezet ("This week in Forever" + knop op de "This week"-kaart).
+- Intern: logo_hat_*.tga weg (9e766e6); controles site-chat (Blackrocktiefen klopt).
+
 ## 5.21.0
 
 📌 **2026-12-20, RELEASE (Rob via Sparring 20-12, letterlijk: "voor nu GO voor 5.21.0"; over de nieuwe bazengids na zijn

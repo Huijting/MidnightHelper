@@ -28,14 +28,17 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
-## 20 dec 2026 — Kerst: winterjasje en aftellen naar oud en nieuw (voor 5.21.1)
-- Tag + commit:   geen tag / de commit van deze regel
-- Status:         alleen op main
-- Mag op de site: nee (niet getest, nog geen tag)
-- Speler ziet:    Van 15 dec tot 2 jan: een kerstmuts op het logo (minimapknop, titel van het Midnight-venster), hulst
-                  in de hoeken en een lint rond het hoofdvenster (Midnight goud, Forever koper), een randje sneeuw op de
-                  knoppen. Op 31 dec vanaf 22:00 (klok van je pc) een klokje tot middernacht, om 0:00 vuurwerk; niet in
-                  een gevecht, dungeon, delve of raid. Beide met een schakelaar.
+## 20 dec 2026 — 5.21.1: kerst (winterjasje en aftellen naar oud en nieuw)
+- Tag + commit:   v5.21.1 (komt op de release-commit van deze regel; nog niet gezet bij het schrijven)
+- Status:         alleen op main (klaargezet; wordt "getagd" bij de tag)
+- Mag op de site: ja zodra de status "staat op CurseForge" is (Robs go, letterlijk: "Nee, is goed zo. Doe maar een go.")
+- Speler ziet:    Van 15 dec tot 2 jan: hulst in de hoeken van de MH-vensters, een dunne lijn langs de rand (Midnight
+                  goud, Forever koper), een kerstmuts op het logo (minimapknop, titel van het Midnight-venster, QuickBar),
+                  een randje sneeuw op de knoppen. Op 31 dec vanaf 22:00 (klok van je pc) een klokje tot middernacht, om
+                  0:00 vuurwerk; niet in een gevecht, dungeon, delve of raid. Beide met een schakelaar.
+                  *(Getest door Rob 20 dec in Forever, ronde 3; Midnight nog niet gezien.)*
+                  Rechtzetting 5.21.0: de Winter Veil-stappen staan in "This week in Forever"; de "This week"-kaart op
+                  Now heeft een knop naar de gids (niet "the Home page").
 - Knoplabels:     WINTER_SW, NEWYEAR_SW
 - Commando's:     /mh xmas, /mh xmas test
 - Spel:           allebei
