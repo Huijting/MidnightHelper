@@ -60,7 +60,14 @@
   Muts: het hele muts-logo had een ~11% kleiner schild en de muts in een hoek die het ronde minimapknopje wegsnijdt. Nu het
   GEWONE logo + een losse muts (Media/Winter/hat_64.tga, op kleur uitgeknipt uit kluis kerstlogo_vol_1024, scratch
   hat_cut.py) schuin over de rand: minimapknop (LibDBIcon GetMinimapButton, ook als die na de login komt), Midnight-titel,
-  QuickBar-MH-knop (nieuw: ns.WinterHatOnButton). logo_hat_128/256.tga worden niet meer gebruikt (laten staan). De
+  QuickBar-MH-knop (nieuw: ns.WinterHatOnButton). logo_hat_128/256.tga weggehaald (Rob via Sparring, letterlijk
+  *"ja op jouw advies"*; ze staan nog in de git-geschiedenis en in de ComfyUI-kluis).
+- Controles site-chat (20 dec): (1) deDE Blackrock Depths = "Blackrocktiefen" GEMETEN (gamedata Map 230, Forever
+  1.60.1.71542 deDE; positieve controle Map 189 = "Scharlachrotes Kloster"): onze tekst klopt, niets veranderd.
+  (2) "Home page" in de 5.21.0-notes: GEMETEN (WindowStack.lua r.26/56) gaat de HOME-knop in Forever naar het
+  overzicht (Now). De klikbare Winter Veil-regels staan in HomeDashboard.lua onder "This week in Forever" (venster
+  "Midnight Helper Forever"); de knop FWV_OPEN_BTN staat op de "This week"-kaart van Now. In de 5.21.1-notes dus niet
+  "Home page" maar die namen. De 5.21.0-tekst op CurseForge blijft staan. De
   addonlijst (## IconTexture in de toc) kan niet per datum wisselen: daar geen muts. Sneeuw: 4 px óp de bovenrand (3 px
   erboven, 1 px erin). /mh xmas meet nu wat GETEKEND wordt (IsVisible). Test nep-klok 19/19 OK. Weer HERSTART (nieuw plaatje).
 
