@@ -49,16 +49,20 @@ Nieuw bestand WinterTheme.lua en nieuwe plaatjes: **het spel helemaal herstarten
 plaatje (de losse muts) = **weer herstarten**.
 🔁 Ronde 3 (20 dec, Rob: *"ik vind de muts mooi maar staat net te ver af, verder hoort de hulst in de schermen, toch ? en
 de wat is nieuw heeft niets"*): `/reload` is genoeg (geen nieuwe bestanden).
-- [ ] Minimapknop: de muts zit nu óp het logo, linksboven, niet meer los ernaast.
-- [ ] Hulst in ÁLLE grotere MH-vensters, ook "What's new" (de changelog), Boss guide, Winter Veil, Settings en de andere vensters. De hoeken zijn ~1,5x groter en zitten duidelijk in de hoeken. Knoppen (ook de X) en kaarten liggen erbovenop.
+✅ GEZIEN 20 dec (Rob via Sparring 20-12): Forever ronde 3, letterlijk *"Nee, is goed zo."* (screenshot Class quests met
+hulst, effen lijn en sneeuw); Midnight, letterlijk *"midnight had ik bekeken en daar stond de hulst ook goed"*. Afgevinkt:
+wat hij zag. Open: "What's new" 5.21.1, kleine vensters, QuickBar-muts, sneeuw op de Midnight-tabs, /mh xmas regel 2,
+klokje, schakelaars, 31 dec en 2 jan.
+- [x] Minimapknop: de muts zit nu óp het logo, linksboven, niet meer los ernaast.
+- [x] Hulst in ÁLLE grotere MH-vensters, ook "What's new" (de changelog), Boss guide, Winter Veil, Settings en de andere vensters. De hoeken zijn ~1,5x groter en zitten duidelijk in de hoeken. Knoppen (ook de X) en kaarten liggen erbovenop.
 - [ ] Kleine vensters (meldingen, het nieuwjaarsklokje) krijgen géén hulst.
-- [ ] Het stippellint is weg: nu een dunne effen lijn langs de rand (Midnight goud, Forever koper).
+- [x] Het stippellint is weg: nu een dunne effen lijn langs de rand (Midnight goud, Forever koper).
 - [ ] "What's new": bovenaan staat 5.21.1 met twee regels over het winterjasje en het aftellen.
-- [ ] Minimapknop van MH: het gewone logo (schild met MH) met een grote rode kerstmuts schuin over de rand linksboven.
+- [x] Minimapknop van MH: het gewone logo (schild met MH) met een grote rode kerstmuts schuin over de rand linksboven.
 - [ ] Midnight: het logo linksboven in het hoofdvenster heeft dezelfde muts. Ook de MH-knop op de QuickBar (als je die gebruikt).
-- [ ] Forever: het overzicht (`/mh`) heeft hulst in de vier hoeken, grotendeels BUITEN het venster, en een koperkleurig lint óp de rand. De titel "MIDNIGHT HELPER" en de X-knop blijven vrij.
-- [ ] Midnight: hetzelfde rond het hoofdvenster, met goud lint.
-- [ ] Sneeuw: een dun randje bovenop de knoppen (Forever: tabs rechts, "What is what", "Camping"; Midnight: de tabs links). Het raakt de letters niet meer.
+- [x] Forever: het overzicht (`/mh`) heeft hulst in de vier hoeken, grotendeels BUITEN het venster, en een koperkleurig lint óp de rand. De titel "MIDNIGHT HELPER" en de X-knop blijven vrij.
+- [x] Midnight: hetzelfde rond het hoofdvenster, met goud lint.
+- [x] (Forever gezien; Midnight-tabs niet apart genoemd) Sneeuw: een dun randje bovenop de knoppen (Forever: tabs rechts, "What is what", "Camping"; Midnight: de tabs links). Het raakt de letters niet meer.
 - [ ] Typ `/mh xmas`: 4 regels. Regel 2 zegt nu wat er ECHT getekend wordt: "hats: minimap button (drawn) …; holly windows: … (drawn)".
 - [x] (ronde 1, Rob 20 dec via Sparring: werkt) `/mh xmas test`, "Happy New Year!" + uitleg-tooltip.
 - [ ] Typ `/mh xmas test`: bovenaan in beeld een klokje "New Year in 0:10" dat aftelt. Bij 0:00: drie keer vuurwerk en "Happy New Year!" (15 seconden). Daarna weg. In een gevecht wacht het tot het gevecht voorbij is.

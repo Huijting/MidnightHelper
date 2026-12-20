@@ -78,6 +78,9 @@
 - ✅ TAG v5.21.1 op 4733211 (Sparring: notes nagelezen, "TAG"; grond Robs go hierboven). Release-actie run 50610508373
   groen, GitHub-release met beide zips (GEMETEN). ✅ STAAT OP CURSEFORGE (CF-API ~10:28 UTC: beide zips, GEMETEN);
   SITE_SEIN bijgewerkt, Sparring seint de site-chat.
+- ✅ Kerstthema GEZIEN (Rob via Sparring): Forever ronde 3 *"Nee, is goed zo."*, Midnight *"midnight had ik bekeken en
+  daar stond de hulst ook goed"*. TESTLIJST "20 dec (kerst: …)": muts, hulst, effen lijn, sneeuw (Forever) afgevinkt;
+  de rest open (What's new, kleine vensters, QuickBar, Midnight-tab-sneeuw, klokje, schakelaars, 31 dec, 2 jan).
 - ✅ GEBOUWD (na 5.21.1, voor de volgende versie): "slaapzak klaar"-regel in Forever Do this now (Rob via Sparring:
   *"… dat onze rested XP is expired en dat we eventueel onze sleeping bag … kunnen gebruiken als opmerking?"*).
   ForeverCamp.lua BagReadyLine + ns.ForeverCampFireLine (de oude kampvuurregels, ongewijzigd). Volgorde: bij een slaapzak
