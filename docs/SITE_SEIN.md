@@ -30,8 +30,10 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ## 20 dec 2026 — 5.21.1: kerst (winterjasje en aftellen naar oud en nieuw)
 - Tag + commit:   v5.21.1 / 4733211
-- Status:         getagd (20 dec 2026 ~10:01 UTC: release-actie run 50610508373 groen, GitHub-release met beide zips
-                  GEMETEN; CurseForge-API toonde om ~10:05 UTC nog 5.21.0 als nieuwste)
+- Status:         staat op CurseForge (GEMETEN 20 dec 2026 ~10:28 UTC, CurseForge-API mods/1528577/files:
+                  MidnightHelper-v5.21.1.zip 10:01:38 en MidnightHelper-v5.21.1-forever.zip 10:03:39, status 4 zoals
+                  5.21.0; release-actie run 50610508373 groen). Ook Rob, via Sparring, letterlijk: "Inmiddels staat ook al
+                  dat de releases zijn approved".
 - Mag op de site: ja zodra de status "staat op CurseForge" is (Robs go, letterlijk: "Nee, is goed zo. Doe maar een go.")
 - Speler ziet:    Van 15 dec tot 2 jan: hulst in de hoeken van de MH-vensters, een dunne lijn langs de rand (Midnight
                   goud, Forever koper), een kerstmuts op het logo (minimapknop, titel van het Midnight-venster, QuickBar),
