@@ -291,6 +291,19 @@ local function ItemColor(id)
 	return "|cffffffff"
 end
 
+--- 20 Dec 2026 (Sparring 20-12 point 3): is this "does" line a warning ("Do not kill Whitemane before ...")? Decided on
+--- the ENGLISH text of its key, so the same line is a warning in every language without a word list per language.
+--- GEMETEN 20 Dec in enUS.lua: of the 681 FDG_*_D* lines one starts with "Do not" (FDG_SM_11_D3).
+local function IsWarning(k)
+	local key = type(k) == "table" and k[1] or k
+	local en = ns._mhLocales and ns._mhLocales.enUS
+	local s = en and type(key) == "string" and en[key]
+	if type(s) ~= "string" then
+		return false
+	end
+	return s:find("^Do not") ~= nil or s:find("^Don't") ~= nil or s:find("^Never") ~= nil
+end
+
 --- The whole text for one dungeon (one font string: simple, and it wraps).
 --- With `split`, the loot is left out of the text and comes back as a second value: a list of { item = id, text = line }
 --- plus the note line as a third. The window draws those as rows of their own, so each item gets the game's tooltip
@@ -302,7 +315,6 @@ function ns.ForeverDungeonGuideText(map, split)
 		return ns:L("FDG_NONE")
 	end
 	local parts = {}
-	local headAt = {} -- line index in `parts` -> boss, for the boss-name lines (split mode: their own hover row)
 	local byNpc = {}
 	local recheck = g.recheck
 	missingItem = false
@@ -385,12 +397,74 @@ function ns.ForeverDungeonGuideText(map, split)
 			parts[#parts + 1] = " "
 		end
 	end
+	-- 20 Dec 2026 (Rob via Sparring 20-12, letterlijk: "toch wil ik een betere layout in deze release voor de boss
+	-- guide"): the page is a list of typed blocks, not one long text. Each block has a `kind` the window draws in its own
+	-- way (Fill): "text" (the top lines), "wing" (a wing header with a rule), "boss", "line" (what he does, a bullet),
+	-- "warn" (a "Do not..." line, a warning colour), "tip", "note", "loothead"/"loot" (the items he drops, UNDER him) and
+	-- at the end "section"/"loot" for items without a boss on this page, and "foot" (the loot note). Only the look
+	-- changes: every text is the same key as before.
+	while #parts > 0 and parts[#parts] == " " do
+		parts[#parts] = nil
+	end
+	local blocks = {}
+	local function add(kind, text, extra)
+		local blk = extra or {}
+		blk.kind, blk.text = kind, text
+		blocks[#blocks + 1] = blk
+		return blk
+	end
+	if #parts > 0 then
+		add("text", table.concat(parts, "\n"))
+	end
+	-- The loot, sorted under the boss that drops it (Sparring 20-12 point 4); a row whose boss is not on this page (or has
+	-- none) goes to the "Worth knowing" section at the end, as before. A side-bound row (Head of Onyxia, 16 Dec 2026)
+	-- shows only for that side (both when the side is unknown).
+	local lootSide = UnitFactionGroup and UnitFactionGroup("player")
+	local lootByBoss, lootRest, anyLoot = {}, {}, false
+	for _, l in ipairs(g.loot or {}) do
+		if not (l.side and lootSide and l.side ~= lootSide) then
+			anyLoot = true
+			local lb = l.boss and byNpc[l.boss]
+			if lb then
+				lootByBoss[lb] = lootByBoss[lb] or {}
+				table.insert(lootByBoss[lb], l)
+			else
+				lootRest[#lootRest + 1] = l
+			end
+		end
+	end
+	local rows = {}
+	-- One loot block: line 1 = the item (quality colour) and who it is for; line 2 (smaller, grey) = the stats between
+	-- the role text's brackets, and where a token goes (14 Dec 2026, idea 4). A role without brackets stays one line.
+	-- (The old "from <boss>" (FDG_FROM_FMT) is no longer needed: the item now stands under its boss.)
+	local function LootBlock(l, withPart)
+		local name = ItemName(l.item)
+		local role = ns:L(l.role)
+		local who, stats = role:match("^(.-)%s*%((.+)%)%s*$")
+		if not who or who == "" then
+			who, stats = role, nil
+		end
+		local line = ("%s%s%s|r  |cffe6dcc8%s|r"):format(
+			(withPart and l.part) and ("|cff9d9d9d" .. PartName(l.part) .. ":|r ") or "",
+			ItemColor(l.item), name or ("#" .. l.item), who)
+		local sub = {}
+		if stats then
+			sub[#sub + 1] = stats
+		end
+		local turnIn = TurnInText(l.turnIn)
+		if turnIn then
+			sub[#sub + 1] = turnIn
+		end
+		local subText = #sub > 0 and table.concat(sub, "\n") or nil
+		rows[#rows + 1] = { item = l.item, text = line .. (subText and ("\n" .. subText) or "") }
+		add("loot", line, { item = l.item, sub = subText })
+	end
 	local part
 	for i, b in ipairs(g.bosses or {}) do
-		-- A wing starts: its name as a small header (an FDGP_* key, translated; PartName).
+		-- A wing starts: a header of its own (an FDGP_* key, translated; PartName); the window draws a rule under it.
 		if b.part and b.part ~= part then
 			part = b.part
-			parts[#parts + 1] = "|cffeeb055— " .. PartName(part) .. " —|r"
+			add("wing", PartName(part))
 		end
 		-- extraNpc: Sneed's Shredder marks Sneed too (second check, 18 Nov 2026).
 		local here = IsBoss(b, targetNpc)
@@ -407,73 +481,47 @@ function ns.ForeverDungeonGuideText(map, split)
 		else
 			head = "|cffdbb56b" .. head .. "|r"
 		end
-		parts[#parts + 1] = head
-		headAt[#parts] = b
+		add("boss", head, { boss = b })
 		for _, k in ipairs(b.does or {}) do
-			parts[#parts + 1] = "   " .. LineText(k)
+			add(IsWarning(k) and "warn" or "line", LineText(k))
 		end
 		if b.tip then
-			parts[#parts + 1] = "   " .. TipLine(b.tip)
+			add("tip", TipLine(b.tip))
 		end
 		if b.one then
-			parts[#parts + 1] = "   |cff9d9d9d" .. ns:L("FDG_ONE_SOURCE") .. "|r"
+			add("note", "|cff9d9d9d" .. ns:L("FDG_ONE_SOURCE") .. "|r")
 		end
-		parts[#parts + 1] = " "
+		local mine = lootByBoss[b]
+		if mine then
+			add("loothead", ns:L("FDG_LOOT_HEAD"))
+			for _, l in ipairs(mine) do
+				LootBlock(l, false)
+			end
+		end
 	end
-	local rows, note
-	if g.loot and #g.loot > 0 then
-		parts[#parts + 1] = "|cffdbb56b" .. ns:L("FDG_LOOT_HEAD") .. "|r"
-		rows = {}
-		-- 16 Dec 2026: a loot row with side = "Alliance"/"Horde" shows only for that side (both when unknown), like the
-		-- info lines (Head of Onyxia: one item per faction).
-		local lootSide = UnitFactionGroup and UnitFactionGroup("player")
-		local lootRows = {}
-		for _, l in ipairs(g.loot) do
-			if not (l.side and lootSide and l.side ~= lootSide) then
-				lootRows[#lootRows + 1] = l
-			end
+	if #lootRest > 0 then
+		add("section", ns:L("FDG_LOOT_HEAD"))
+		for _, l in ipairs(lootRest) do
+			LootBlock(l, true)
 		end
-		for _, l in ipairs(lootRows) do
-			local name = ItemName(l.item)
-			local boss = byNpc[l.boss]
-			local line = ("   %s%s%s|r  %s"):format(l.part and ("|cff9d9d9d" .. PartName(l.part) .. ":|r ") or "",
-				ItemColor(l.item), name or ("#" .. l.item), ns:L(l.role))
-				.. (boss and ("  |cff9d9d9d" .. ns:L("FDG_FROM_FMT"):format(BossName(boss)) .. "|r") or "")
-			local turnIn = TurnInText(l.turnIn) -- 14 Dec 2026 (idea 4): where the token goes, on its own line
-			if turnIn then
-				line = line .. "\n      |cff9d9d9d" .. turnIn .. "|r"
-			end
-			rows[#rows + 1] = { item = l.item, text = line }
-			if not split then
-				parts[#parts + 1] = line
-			end
-		end
+	end
+	local note
+	if anyLoot then
 		note = "|cff9d9d9d" .. ns:L("FDG_LOOT_NOTE") .. "|r"
-		if not split then
-			parts[#parts + 1] = note
+		add("foot", note)
+	end
+	-- First value: the whole page as plain text (one line per block), for anything that wants the text alone.
+	local plain = {}
+	for _, blk in ipairs(blocks) do
+		plain[#plain + 1] = blk.text
+		if blk.sub then
+			plain[#plain + 1] = blk.sub
 		end
 	end
 	if split then
-		-- Fourth value: the same text cut into blocks; a boss-name line is a block of its own with `boss`, so the window
-		-- can give it a hover (the 3D model, 19 Nov 2026). Joined with "\n" the blocks are the first value again.
-		local blocks, cur = {}, {}
-		for i, line in ipairs(parts) do
-			if headAt[i] then
-				if #cur > 0 then
-					blocks[#blocks + 1] = { text = table.concat(cur, "\n") }
-					cur = {}
-				end
-				blocks[#blocks + 1] = { text = line, boss = headAt[i] }
-			else
-				cur[#cur + 1] = line
-			end
-		end
-		if #cur > 0 then
-			blocks[#blocks + 1] = { text = table.concat(cur, "\n") }
-		end
-		return table.concat(parts, "\n"), rows or {}, note, blocks
+		return table.concat(plain, "\n"), rows, note, blocks
 	end
-	return table.concat(parts, "\n")
+	return table.concat(plain, "\n")
 end
 
 --------------------------------------------------------------------------------
@@ -637,6 +685,24 @@ end
 
 local Fill
 
+-- 20 Dec 2026 (Sparring 20-12, Rob's screenshot of Scarlet Monastery: "onoverzichtelijk"): how each kind of block of
+-- ns.ForeverDungeonGuideText is drawn. x = indent, gap = space above, role/size = the kit's font, color = a theme colour
+-- (S.T()); a colour code inside the text still wins (a killed boss is grey, your target green). Rest: a wing gets a
+-- rule under it, a tip a thin gold bar beside it, a line a bullet with a hanging indent, a warning an orange "!".
+local BLOCK_STYLE = {
+	text = { x = 0, gap = 0, role = "text", size = 12, color = "text" },
+	wing = { x = 0, gap = 16, role = "head2", size = 16, color = "label", rule = true },
+	section = { x = 0, gap = 16, role = "head2", size = 16, color = "label", rule = true },
+	boss = { x = 0, gap = 12, role = "head2", size = 14, color = "gold" },
+	line = { x = 20, gap = 2, role = "text", size = 12, color = "text", bullet = "•", bulletColor = "dim" },
+	warn = { x = 20, gap = 2, role = "textB", size = 12, color = "label", bullet = "!" },
+	tip = { x = 20, gap = 5, role = "text", size = 12, color = "text", bar = true },
+	note = { x = 20, gap = 2, role = "text", size = 11, color = "dim" },
+	loothead = { x = 20, gap = 6, role = "head2", size = 12, color = "dim" },
+	loot = { x = 30, gap = 2 },
+	foot = { x = 0, gap = 12, role = "text", size = 11, color = "dim" },
+}
+
 -- 19 Nov 2026 (Rob: "Excavation Site Wetlands, dat die niet helemaal erin past"; after the first fix, 2cc98f6: "staat nog
 -- steeds buiten zijn grenzen"). Why that fix did nothing (GEMETEN in the code): it measured at Build, and the Forever
 -- skin (ForeverStyle.lua SkinButton) sets its own, larger font on every button AFTER that, on show; a disabled button
@@ -704,12 +770,14 @@ local function Build()
 	-- The dungeon list scrolls: 9 dungeons fitted, step 2 brings ~28 (18 Nov 2026). Room for 13 rows of 28 px.
 	f.btns = {}
 	local order = Order()
-	local list = CreateFrame("ScrollFrame", nil, f, "UIPanelScrollFrameTemplate")
-	list:SetPoint("TOPLEFT", 18, -50)
-	list:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 18, 40)
-	list:SetWidth(LEFT_W)
-	local listChild = CreateFrame("Frame", nil, list)
-	list:SetScrollChild(listChild)
+	-- 20 Dec 2026 (Sparring 20-12 point 6: grey squares between the columns and on the right = the up/down buttons of
+	-- Blizzard's UIPanelScrollFrameTemplate, which the Forever skin does not draw): both columns are now a card with the
+	-- kit's own slim scroll bar (S.Scroll: a thin thumb only while it scrolls, a fade + "scroll for more" at the bottom).
+	local listCard = S.Card(f)
+	listCard:SetPoint("TOPLEFT", 14, -46)
+	listCard:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 14, 36)
+	listCard:SetWidth(LEFT_W + 22)
+	local list, listChild = S.Scroll(listCard, 6, 6, 28)
 	f.list = list
 	-- y of each row; the raids (11 Dec 2026) get a header "Raids" of one row above the first one.
 	local y = 0
@@ -736,20 +804,46 @@ local function Build()
 	end
 	listChild:SetSize(LEFT_W, math.max(10, y))
 	f.listH = y
-	local rx = 18 + LEFT_W + 34 -- 20 px more since 18 Nov: the list's scroll bar sits to the right of the list
+	list:HookScript("OnShow", list.UpdateThumb)
+	-- The page: the dungeon's name above a card; the text scrolls INSIDE the card (point 1: the text slid up behind the
+	-- name; now the card's edge is the line it stops at, and a fade at the top shows there is more above).
+	local rx = 14 + LEFT_W + 22 + 10
 	f.head = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-	f.head:SetPoint("TOPLEFT", rx, -52)
+	f.head:SetPoint("TOPLEFT", rx + 2, -52)
 	f.head:SetPoint("RIGHT", f, "RIGHT", -24, 0)
 	f.head:SetJustifyH("LEFT")
-	local scroll = CreateFrame("ScrollFrame", nil, f, "UIPanelScrollFrameTemplate")
-	scroll:SetPoint("TOPLEFT", rx, -76)
-	scroll:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -36, 40)
-	local child = CreateFrame("Frame", nil, scroll)
-	child:SetSize(W - rx - 44, 10)
-	scroll:SetScrollChild(child)
+	local card = S.Card(f)
+	card:SetPoint("TOPLEFT", rx, -74)
+	card:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -14, 36)
+	local scroll, child = S.Scroll(card, 8, 8, 40)
+	-- The fade at the top, the mirror of S.Scroll's fade at the bottom: shown while you have scrolled down.
+	local topHost = CreateFrame("Frame", nil, card)
+	topHost:SetAllPoints(scroll)
+	topHost:SetFrameLevel(scroll:GetFrameLevel() + 10)
+	local topFade = topHost:CreateTexture(nil, "OVERLAY", nil, 7)
+	topFade:SetTexture("Interface\\Buttons\\WHITE8X8")
+	topFade:SetPoint("TOPLEFT", scroll, "TOPLEFT", 0, 0)
+	topFade:SetPoint("TOPRIGHT", scroll, "TOPRIGHT", 0, 0)
+	topFade:SetHeight(18)
+	local tc = S.T().card
+	if topFade.SetGradient and CreateColor then
+		topFade:SetGradient("VERTICAL", CreateColor(tc[1], tc[2], tc[3], 0), CreateColor(tc[1], tc[2], tc[3], 1))
+	else
+		topFade:SetVertexColor(tc[1], tc[2], tc[3], 0.7)
+	end
+	topFade:Hide()
+	local function UpdateScroll()
+		scroll.UpdateThumb()
+		topFade:SetShown((scroll:GetVerticalScroll() or 0) > 1)
+	end
+	f.UpdateScroll = UpdateScroll
+	scroll:HookScript("OnMouseWheel", UpdateScroll)
+	scroll:HookScript("OnVerticalScroll", UpdateScroll)
+	scroll:HookScript("OnScrollRangeChanged", UpdateScroll)
+	child:SetSize(W - rx - 36, 10)
 	f.body = child:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 	f.body:SetPoint("TOPLEFT", 0, 0)
-	f.body:SetWidth(W - rx - 50)
+	f.body:SetWidth(W - rx - 40)
 	f.body:SetJustifyH("LEFT")
 	f.body:SetJustifyV("TOP")
 	if f.body.SetSpacing then
@@ -794,7 +888,12 @@ Fill = function()
 	end
 	local focusY
 	for i, b in ipairs(f.btns) do
-		b:SetEnabled(b.map ~= selected)
+		-- 20 Dec 2026 (Sparring 20-12 point 5): the chosen dungeon was a DISABLED button, which the skin draws like any
+		-- other; now every button stays clickable and the chosen one gets the kit's gold mark (S.SetMarked).
+		b:SetEnabled(true)
+		if S and S.SetMarked then
+			S.SetMarked(b, b.map == selected)
+		end
 		-- Opened on a dungeon further down (its row's button, or you are inside it): scroll the list so it shows. Only
 		-- when the choice changed (Fable C2: every item/target event refills, and would pull the list back while you
 		-- scroll); marked done only once the scroll range is known (keeps the second Fill at first opening useful).
@@ -805,6 +904,9 @@ Fill = function()
 				local cur = f.list:GetVerticalScroll() or 0
 				if top < cur or top + 28 > cur + view then
 					f.list:SetVerticalScroll(math.max(0, math.min(top, range)))
+				end
+				if f.list.UpdateThumb then
+					f.list.UpdateThumb()
 				end
 				f.scrolledFor = selected
 			end
@@ -826,62 +928,177 @@ Fill = function()
 		f.shownMap = selected
 		f.scroll:SetVerticalScroll(0)
 	end
-	local text, rows, note, blocks = ns:L("FDG_NONE"), {}, nil, nil
+	local text, blocks = ns:L("FDG_NONE"), nil
 	if selected then
-		text, rows, note, blocks = ns.ForeverDungeonGuideText(selected, true)
+		local t, _, _, b = ns.ForeverDungeonGuideText(selected, true)
+		text, blocks = t, b
 	end
-	local width = f.body:GetWidth() or (W - 200)
+	local cw = f.child:GetWidth() or 0
+	local width = (cw > 40) and (cw - 6) or f.body:GetWidth() or (W - 200)
 	local y = 0
 	-- 19 Nov 2026: the text as blocks, one font string each; a boss name is a block of its own with a hover area that
 	-- shows his 3D model beside the guide (ShowModel). Without blocks (no guide for this map): the one body text.
+	-- 20 Dec 2026 (Sparring 20-12 points 2-4): each block is drawn by its kind (BLOCK_STYLE): indent, space above, font,
+	-- a bullet, a rule under a wing, a bar beside a tip; loot rows stand under their boss. Fonts are set here (the
+	-- kit's S.Font), so the skin's one-time pass does not freeze a pooled string at the size of its first kind.
 	f.blockFs, f.blockHot = f.blockFs or {}, f.blockHot or {}
-	local nb = 0
+	f.blockBul, f.blockDeco = f.blockBul or {}, f.blockDeco or {}
+	local th = S and S.T and S.T()
+	local function SetFont(fs, role, size)
+		if th and S.Font then
+			S.Font(fs, th.fonts[role] or th.fonts.text, size, th.fallback[role] or th.fallback.text)
+			fs._mhSkinned = true
+		end
+	end
+	local function Color(fs, c)
+		if th and th[c] then
+			fs:SetTextColor(th[c][1], th[c][2], th[c][3])
+		else
+			fs:SetTextColor(1, 1, 1)
+		end
+	end
+	local nb, n, nDeco, prevKind = 0, 0, 0, nil
+	local function Deco(kind)
+		nDeco = nDeco + 1
+		local t = f.blockDeco[nDeco]
+		if not t then
+			t = f.child:CreateTexture(nil, "ARTWORK")
+			f.blockDeco[nDeco] = t
+		end
+		t:ClearAllPoints()
+		local c = th and (kind == "rule" and th.edge or th.gold) or { 0.8, 0.6, 0.3 }
+		t:SetColorTexture(c[1], c[2], c[3], kind == "rule" and 0.9 or 0.7)
+		t:Show()
+		return t
+	end
 	if blocks then
 		f.body:SetText("")
-		for i, blk in ipairs(blocks) do
-			nb = i
-			local fs = f.blockFs[i]
-			if not fs then
-				fs = f.child:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-				fs:SetJustifyH("LEFT")
-				fs:SetJustifyV("TOP")
+		for _, blk in ipairs(blocks) do
+			local st = BLOCK_STYLE[blk.kind] or BLOCK_STYLE.text
+			local gap = st.gap
+			if not prevKind then
+				gap = 0
+			elseif blk.kind == "boss" and prevKind == "wing" then
+				gap = 6
+			end
+			y = y + gap
+			local x = st.x
+			if blk.kind == "loot" then
+				-- One Button per item, so the game's own item tooltip shows on hover (19 Nov 2026); line 2 smaller, grey.
+				n = n + 1
+				local r = LootRow(f, n)
+				r.item = blk.item
+				r:EnableMouse(true)
+				r.hl:Show()
+				SetFont(r.text, "text", 12)
+				Color(r.text, "text")
+				r.text:SetWidth(width - x)
+				if focusItem and blk.item == focusItem then
+					focusY = y
+					r.text:SetText("|cff66ccff>|r " .. blk.text) -- the item a search hit opened the guide on
+				else
+					r.text:SetText(blk.text)
+				end
+				local h = math.max(14, r.text:GetStringHeight() or 14)
+				if not r.sub then
+					r.sub = r:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+					r.sub:SetJustifyH("LEFT")
+					r.sub:SetJustifyV("TOP")
+				end
+				if blk.sub then
+					SetFont(r.sub, "text", 11)
+					Color(r.sub, "dim")
+					r.sub:ClearAllPoints()
+					r.sub:SetPoint("TOPLEFT", r.text, "BOTTOMLEFT", 10, -1)
+					r.sub:SetWidth(width - x - 10)
+					r.sub:SetText(blk.sub)
+					r.sub:Show()
+					h = h + 1 + math.max(10, r.sub:GetStringHeight() or 10)
+				else
+					r.sub:SetText("")
+					r.sub:Hide()
+				end
+				r:ClearAllPoints()
+				r:SetPoint("TOPLEFT", f.child, "TOPLEFT", x, -y)
+				r:SetSize(width - x, h)
+				r:Show()
+				y = y + h
+			else
+				nb = nb + 1
+				local i = nb
+				local fs = f.blockFs[i]
+				if not fs then
+					fs = f.child:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+					fs:SetJustifyH("LEFT")
+					fs:SetJustifyV("TOP")
+					f.blockFs[i] = fs
+				end
+				SetFont(fs, st.role, st.size)
+				Color(fs, st.color)
 				if fs.SetSpacing then
-					fs:SetSpacing(3)
+					fs:SetSpacing(st.spacing or 2)
 				end
-				f.blockFs[i] = fs
-				f._mhNewFs = true
-			end
-			fs:SetWidth(width)
-			fs:ClearAllPoints()
-			fs:SetPoint("TOPLEFT", f.child, "TOPLEFT", 0, -y)
-			fs:SetText(blk.text)
-			fs:Show()
-			local h = math.max(12, fs:GetStringHeight() or 12)
-			if focusBoss and blk.boss == focusBoss then
-				focusY = y
-			end
-			local hot = f.blockHot[i]
-			if blk.boss and blk.boss.npc then
-				if not hot then
-					hot = CreateFrame("Frame", nil, f.child)
-					hot:EnableMouse(true)
-					hot:SetScript("OnEnter", function(self)
-						ShowModel(self.boss)
-					end)
-					hot:SetScript("OnLeave", HideModel)
-					f.blockHot[i] = hot
+				fs:SetWidth(width - x)
+				fs:ClearAllPoints()
+				fs:SetPoint("TOPLEFT", f.child, "TOPLEFT", x, -y)
+				fs:SetText(blk.text)
+				fs:Show()
+				local h = math.max(12, fs:GetStringHeight() or 12)
+				-- The bullet in front of a line (a hanging indent: a wrapped line starts under the text, not the bullet).
+				local bul = f.blockBul[i]
+				if st.bullet then
+					if not bul then
+						bul = f.child:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+						bul:SetJustifyH("LEFT")
+						f.blockBul[i] = bul
+					end
+					SetFont(bul, "textB", st.size)
+					Color(bul, st.bulletColor or st.color)
+					bul:ClearAllPoints()
+					bul:SetPoint("TOPLEFT", f.child, "TOPLEFT", x - 11, -y)
+					bul:SetText(st.bullet)
+					bul:Show()
+				elseif bul then
+					bul:Hide()
 				end
-				hot.boss = blk.boss
-				hot:ClearAllPoints()
-				hot:SetPoint("TOPLEFT", fs, "TOPLEFT")
-				hot:SetSize(math.max(20, math.min(width, fs:GetStringWidth() or width)), h)
-				hot:Show()
-			elseif hot then
-				hot:Hide()
-				hot.boss = nil
+				if st.rule then
+					local t = Deco("rule")
+					t:SetPoint("TOPLEFT", f.child, "TOPLEFT", 0, -(y + h + 3))
+					t:SetSize(width, 1)
+					h = h + 6
+				elseif st.bar then
+					local t = Deco("bar")
+					t:SetPoint("TOPLEFT", f.child, "TOPLEFT", x - 9, -y + 1)
+					t:SetSize(2, h)
+				end
+				if focusBoss and blk.boss == focusBoss then
+					focusY = y
+				end
+				local hot = f.blockHot[i]
+				if blk.boss and blk.boss.npc then
+					if not hot then
+						hot = CreateFrame("Frame", nil, f.child)
+						hot:EnableMouse(true)
+						hot:SetScript("OnEnter", function(self)
+							ShowModel(self.boss)
+						end)
+						hot:SetScript("OnLeave", HideModel)
+						f.blockHot[i] = hot
+					end
+					hot.boss = blk.boss
+					hot:ClearAllPoints()
+					hot:SetPoint("TOPLEFT", fs, "TOPLEFT")
+					hot:SetSize(math.max(20, math.min(width, fs:GetStringWidth() or width)), h)
+					hot:Show()
+				elseif hot then
+					hot:Hide()
+					hot.boss = nil
+				end
+				y = y + h
 			end
-			y = y + h + 3
+			prevKind = blk.kind
 		end
+		y = y + 4
 	else
 		f.body:SetText(text)
 		y = (f.body:GetStringHeight() or 0) + 3
@@ -891,48 +1108,24 @@ Fill = function()
 		if f.blockHot[i] then
 			f.blockHot[i]:Hide()
 		end
-	end
-	-- Loot rows under the text: one Button each, so the item's own tooltip shows on hover (19 Nov 2026).
-	local n = 0
-	for _, l in ipairs(rows or {}) do
-		n = n + 1
-		local r = LootRow(f, n)
-		r.item = l.item
-		r:EnableMouse(true)
-		r.hl:Show()
-		r.text:SetWidth(width)
-		if focusItem and l.item == focusItem then
-			focusY = y
-			r.text:SetText("|cff66ccff>|r " .. l.text) -- the item a search hit opened the guide on
-		else
-			r.text:SetText(l.text)
+		if f.blockBul[i] then
+			f.blockBul[i]:Hide()
 		end
-		local h = math.max(14, r.text:GetStringHeight() or 14)
-		r:ClearAllPoints()
-		r:SetPoint("TOPLEFT", f.child, "TOPLEFT", 0, -y)
-		r:SetSize(width, h)
-		r:Show()
-		y = y + h + 3
 	end
-	if note then
-		n = n + 1
-		local r = LootRow(f, n)
-		r.item = nil
-		r:EnableMouse(false) -- the note is text, not an item: no hover, no highlight
-		r.hl:Hide()
-		r.text:SetWidth(width)
-		r.text:SetText(note)
-		local h = math.max(14, r.text:GetStringHeight() or 14)
-		r:ClearAllPoints()
-		r:SetPoint("TOPLEFT", f.child, "TOPLEFT", 0, -y)
-		r:SetSize(width, h)
-		r:Show()
-		y = y + h + 3
+	for i = nDeco + 1, #f.blockDeco do
+		f.blockDeco[i]:Hide()
 	end
 	for i = n + 1, #(f.lootRows or {}) do
 		f.lootRows[i]:Hide()
 	end
 	f.child:SetHeight(math.max(10, y + 10))
+	-- The slim bar and the fades follow the new height (the range is only known after the next layout pass: again then).
+	if f.UpdateScroll then
+		f.UpdateScroll()
+		if C_Timer and C_Timer.After then
+			C_Timer.After(0, f.UpdateScroll)
+		end
+	end
 	local now = GetTime and GetTime() or 0
 	if focusPending and now > focusDeadline then
 		focusPending = false

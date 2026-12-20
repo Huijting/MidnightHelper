@@ -35,6 +35,16 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 20 dec (Boss guide: nieuwe opmaak) — FOREVER (`/reload` is genoeg)
+Open `/mh bosses` en kies **Scarlet Monastery** (daarna een paar andere, ook een raid).
+- [ ] Links: de gekozen dungeon heeft een goud vlak. De andere knoppen zijn gewoon klikbaar. Geen grijze vierkantjes meer tussen de kolommen of rechts; wel een dun streepje als schuifbalk, alleen als er iets te schuiven valt.
+- [ ] Rechts staat de tekst in een kaart onder de naam "Scarlet Monastery 30-46". Scroll naar beneden: de tekst verdwijnt netjes onder de rand van de kaart (met een zachte vervaging), niet half achter de naam.
+- [ ] Per wing een grote kop (Graveyard, Library, Armory, Cathedral) met een lijn eronder. Tussen de bazen zit ruimte.
+- [ ] Per baas: de naam in goud; daaronder wat hij doet met bolletjes ervoor; de Tip met een goud streepje links. Bij Whitemane staat "Do not kill Whitemane…" in oranje met een "!" ervoor.
+- [ ] De buit staat nu ONDER de baas die hem laat vallen, onder "Worth knowing": regel 1 = item + voor wie, regel 2 kleiner en grijs = de stats. Muis op een item: de tooltip van het spel. Shift-klik: link in de chat.
+- [ ] Muis op een baasnaam: het 3D-plaatje verschijnt nog. Een baas of item zoeken in de zoekbalk springt nog naar die baas of dat item.
+- [ ] Op een Duitse/Franse/… client: dezelfde opmaak (teksten zijn niet veranderd).
+
 ## 20 dec (`/mh winterveil` opent op de kaart) — MIDNIGHT (`/reload` is genoeg)
 - [x] ✅ GETEST 20 dec (Rob via Sparring 20-12: *"midnight versie goed gekeurd :)"*). Typ `/mh winterveil`. Het Codex opent op Weekly loop en springt meteen naar de kaart "Feast of Winter Veil 2026". Je hoeft niet meer te scrollen.
 - [ ] Ter vergelijking: typ `winterveil` in de zoekbalk en klik op de kaart. Ook dan staat de kaart meteen bovenaan in beeld.

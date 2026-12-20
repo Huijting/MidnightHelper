@@ -13,6 +13,18 @@
 - ✅ TESTLIJST Forever afgevinkt (Rob 20 dec, *"forever 1 goed"* + screenshot Boss guide): 19 dec Camping punt 1;
   dungeongids Whitemane + Herod/Ravager. Rest open. Rob vindt de Boss guide-layout onoverzichtelijk: Sparring overlegt
   eerst met hem, NIETS bouwen tot er een opdracht is.
+- ✅ GEBOUWD: Boss guide nieuwe opmaak (Rob via Sparring 20-12, letterlijk *"toch wil ik een betere layout in deze
+  release voor de boss guide"*; Sparring gaf 6 punten). ForeverDungeonGuide.lua: `ForeverDungeonGuideText` geeft nu
+  blokken met een `kind` (text/wing/boss/line/warn/tip/note/loothead/loot/section/foot); `Fill` tekent per soort
+  (BLOCK_STYLE: inspringing, ruimte, lettertype, bolletje, lijn onder een wing, goud streepje bij een tip). Buit staat
+  onder de baas die hem laat vallen (regel 2 = de stats tussen de haakjes van de rol-tekst, kleiner en grijs; in alle 7
+  talen 109 van 113 rol-teksten met haakjes, GEMETEN). Waarschuwing = de ENGELSE tekst van de sleutel begint met
+  "Do not/Don't/Never" (GEMETEN: 1 van 681 regels, FDG_SM_11_D3). Beide kolommen nu S.Card + S.Scroll (slanke balk; de
+  grijze vierkantjes waren de knoppen van UIPanelScrollFrameTemplate, AFGELEID), plus een vervaging bovenaan.
+  Gekozen dungeon: S.SetMarked (goud vlak) i.p.v. een uitgeschakelde knop. Geen teksten veranderd. NIET gedaan: een
+  knop per wing (koppen met lijn zijn rustiger; meld het als Rob knoppen wil). Test: offline met nep-API (scratch
+  guide_test.lua): 28 pagina's, venster voor alle 28 gevuld, 0 fouten; luac OK. Echte opmaak NIET gezien: wacht op
+  Robs test (TESTLIJST "20 dec (Boss guide …)").
 - Release 5.21.0: nog NIET klaargezet (Sparring 20-12: eerst Robs volledige testuitslag). Geen tag zonder Robs go.
 
 ## 🌅 MORGEN, zo 20 dec — eerst dit (Sparring 19-12, slot Bouwchat 19-12)
