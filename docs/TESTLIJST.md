@@ -36,7 +36,7 @@ gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met 
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
 ## 20 dec (`/mh winterveil` opent op de kaart) — MIDNIGHT (`/reload` is genoeg)
-- [ ] Typ `/mh winterveil`. Het Codex opent op Weekly loop en springt meteen naar de kaart "Feast of Winter Veil 2026". Je hoeft niet meer te scrollen.
+- [x] ✅ GETEST 20 dec (Rob via Sparring 20-12: *"midnight versie goed gekeurd :)"*). Typ `/mh winterveil`. Het Codex opent op Weekly loop en springt meteen naar de kaart "Feast of Winter Veil 2026". Je hoeft niet meer te scrollen.
 - [ ] Ter vergelijking: typ `winterveil` in de zoekbalk en klik op de kaart. Ook dan staat de kaart meteen bovenaan in beeld.
 
 ## 19 dec (zoekbalk: spelerswoorden voor elk venster) — FOREVER + MIDNIGHT (`/reload` is genoeg)
@@ -51,7 +51,7 @@ Typ in de zoekbalk van het Forever-venster (en daarna in Midnight) en kijk of he
 - [ ] Forever, startpagina (Home) onder "This week in Forever": de Winter Veil-regels staan in linkkleur. Klik erop: het Winter Veil-venster opent.
 - [ ] Forever-overzicht, kaart "This week" (op Now en op de week-pagina): onder de tekst een knop **Open the Winter Veil guide**. Klik: het venster opent.
 - [ ] Forever-zoekbalk: typ `winter veil`, `winterveil`, `greatfather`, `smokywood` of `greench`. Bovenaan staat "Feast of Winter Veil"; klik: het venster opent. Op een Duitse/Franse/… client werkt ook het woord uit jouw spel (bv. `altvater`, `kokelwälder`).
-- [ ] Midnight-zoekbalk: typ `winter veil` of `winterveil`. De Codex-kaart "Feast of Winter Veil 2026" komt; klik: het Codex opent op die kaart.
+- [x] ✅ GETEST 20 dec (Rob via Sparring 20-12: *"ja ik vind beide"* op `winterveil`/`greench`; *"midnight versie goed gekeurd :)"*). Midnight-zoekbalk: typ `winter veil` of `winterveil`. De Codex-kaart "Feast of Winter Veil 2026" komt; klik: het Codex opent op die kaart.
 
 ## 19 dec (rare-venster: Target-knop zonder fout) — FOREVER (`/reload` is genoeg)
 - [x] ✅ GETEST 19 dec (Rob via Sparring 19-12: geen foutmelding, en op "werd hij echt je target? Zag je zijn portret bovenaan je scherm?" letterlijk *"ja"*). Bij de volgende rare: klik in het rare-venster op **Target** (rode knop links onder). Je target de rare, en er komt GEEN BugSack-fout "tried to call the protected function TargetUnit()". De knop ziet er nu anders uit: rood vlak met witte rand, zonder de gewone Blizzard-knoprand.
@@ -60,7 +60,7 @@ Typ in de zoekbalk van het Forever-venster (en daarna in Midnight) en kijk of he
 ## 19 dec (Winter Veil: uitleg en beloningen) — FOREVER + MIDNIGHT (`/reload` is genoeg)
 - [ ] Forever, `/mh winterveil`: bovenaan in het venster (in goud) 3 zinnen wat het feest is: 15 december tot 2 januari, Greatfather Winter in Ironforge en Orgrimmar, cadeaus onder de boom op 25 december. Daaronder de stappen. Past alles, en kun je scrollen tot de laatste stap?
 - [ ] Bij de stappen staat nu de beloning: Treats → Smokywood Pastures Gift Pack; Greench-reeks → de laatste quest geeft een Smokywood Pastures Special Gift; Metzen → 5 Preserved Holly. Hero of the Day zegt nu "for a master cook" (niet meer "Cooking 300"). Cadeaus: ook "A Winter Veil Gift" (nieuw in Forever, inhoud onbekend). Klopt wat je krijgt?
-- [ ] Midnight, `/mh winterveil` (opent het Codex): de Winter Veil-kaart begint nu met "What is it." Op een niet-Engelse/niet-Nederlandse client is de kaart nog Engels (zo was hij al).
+- [x] ✅ GETEST 20 dec (Rob via Sparring 20-12: *"midnight versie goed gekeurd :)"*). Midnight, `/mh winterveil` (opent het Codex): de Winter Veil-kaart begint nu met "What is it." Op een niet-Engelse/niet-Nederlandse client is de kaart nog Engels (zo was hij al).
 
 ## 19 dec (hoofdletter in de route) — FOREVER (`/reload` is genoeg)
 - [ ] Laat de pijl een route lopen met een vlucht of boot (bv. `/mh winterveil go 2` als Horde). De pijlregel begint nu met een hoofdletter: "The flight master: fly to …" (was "the flight master"). In het routevenster: "1. The flight master in The Barrens: …".
@@ -88,8 +88,8 @@ Bazengids (`/mh bosses`, of target een baas in de dungeon).
 - [ ] Op een Duitse, Franse, Spaanse, Portugese of Russische client: dezelfde regels in die taal, met de namen van jouw spel (bv. Duits "Rudelführer").
 
 ## 18 dec (Winter Veil-kaart in de Codex) — MIDNIGHT/RETAIL (`/reload` is genoeg)
-- [ ] `/mh winterveil` op Midnight: de Codex opent op "Weekly loop" en er staat een regel dat de kaart er is. Staat de kaart "Feast of Winter Veil 2026 (15 Dec - 2 Jan)" in de lijst?
-- [ ] Zoek in NavSearch op "winter veil", "kerst", "greench" of "throw bow": vindt hij de kaart?
+- [x] ✅ GETEST 20 dec (Rob via Sparring 20-12: *"midnight versie goed gekeurd :)"*). `/mh winterveil` op Midnight: de Codex opent op "Weekly loop" en er staat een regel dat de kaart er is. Staat de kaart "Feast of Winter Veil 2026 (15 Dec - 2 Jan)" in de lijst?
+- [x] ✅ GETEST 20 dec (Rob via Sparring 20-12 testte `winterveil` en `greench`: *"ja ik vind beide"*; "kerst" en "throw bow" niet apart getest). Zoek in NavSearch op "winter veil", "kerst", "greench" of "throw bow": vindt hij de kaart?
 - [ ] Klopt de tekst met wat je ziet? Let vooral op: Greench-plek (Growless Cave, Hillsbrad Foothills), de verkopers Holly Twinklebright en Jolli Maxiboom, en of het Throw Bow-cadeau er op 25 dec is. Wijkt iets af: zeg het, dan gaat de tekst eruit of wordt hij aangepast.
 - [ ] Na 9 januari is de kaart weg (controle: zet de datum van je pc op 10 jan en `/reload`).
 

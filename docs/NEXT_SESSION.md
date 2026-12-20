@@ -7,7 +7,9 @@
 - ✅ GEBOUWD (Sparring 20-12, vaste ja voor bevestigd ongemak): Core.lua `/mh winterveil` (retail-tak) roept na
   `OpenMidnightCodex("weekly")` nu `ns.MH_ScrollCodexToArticle("winter_veil_2026")` aan, dezelfde landing als een klik
   in de zoekbalk (NavSearch.lua r.397). De zoekbalk-landing zelf niet aangeraakt (code gelezen: werkt via
-  pendingArticleId; Rob klaagde er niet over). Wacht op Robs test (TESTLIJST "20 dec").
+  pendingArticleId; Rob klaagde er niet over). GETEST: Rob via Sparring 20-12 *"midnight versie goed gekeurd :)"*.
+- ✅ TESTLIJST Midnight afgevinkt (Rob 20 dec): 20 dec punt 1; 18 dec Codex-kaart punt 1 + 2; 19 dec Midnight-zoekbalk
+  en "What is it.". OPEN: 18 dec punt 3 (tekst tegen het spel) en 4 (na 9 jan), 20 dec punt 2. Forever-test volgt.
 - Release 5.21.0: nog NIET klaargezet (Sparring 20-12: eerst Robs volledige testuitslag). Geen tag zonder Robs go.
 
 ## 🌅 MORGEN, zo 20 dec — eerst dit (Sparring 19-12, slot Bouwchat 19-12)
