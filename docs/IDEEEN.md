@@ -26,6 +26,17 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever bazengids: opmaak kan nog beter (Rob, 20 dec) — ⏳ NA DE RELEASE (Rob via Sparring 20-12, letterlijk: *"Dit ziet er veel beter uit, maar kan beter 🙂 maar dat doen we na de release"*)
+- Wat: de nieuwe opmaak van 5.21.0 (koppen per wing, waarschuwing, buit onder de baas) verder verbeteren.
+- Hoe: nog niet gekozen; Rob kiest straks via Sparring wat beter moet. Niets gebouwd.
+- Spel: F · Voor wie: N+V (AFGELEID).
+
+### Forever bazengids: tips per rol, tank / dps / healer (Rob, 20 dec) — ❓ OPEN (Rob via Sparring 20-12, letterlijk: *"we kunnen natuurlijk ook de tank dps en healer tips toevoegen"*)
+- Wat: per baas een tip voor de tank, voor dps en voor de healer, naast de algemene tip.
+- Werk (AFGELEID): groot. 269 bazen; feiten per rol in 2 rondes uitzoeken (mh-research A + B), 7 talen.
+- Nog niets gebouwd of uitgezocht. Rob zegt ja, nee of later.
+- Spel: F · Voor wie: N+V (AFGELEID).
+
 ### Forever dungeongids: Agathelos, Doan-boek, Whitemane-buit, Ravager-slow, Gizlock-zwaard (wachtlijst 9 + 12-15, 19 dec) — ✅ JA (Rob via Sparring 19-12, letterlijk: *"Ja op advies"*) · GEBOUWD 19 dec, wacht op test (TESTLIJST "19 dec (dungeongids: wachtlijst 9 en 12-15)")
 - 9: FDG_RFK_5_D2 + _T nieuw (Agathelos slaat een speler neer alsof dood; rampage stunt wie dichtbij staat). DGCHECK_R6_B.
 - 12: FDG_SM_7_D4 nieuw (Alliance-quest Past Due, boek uit Doans kamer; de tekst zegt eerlijk dat gidsen het oneens zijn

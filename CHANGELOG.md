@@ -4,11 +4,13 @@ All notable changes to this project are documented in this file.
 
 ## 5.21.0
 
-📌 **2026-12-20, KLAARGEZET, NOG NIET GETAGD** (Sparring 20-12; Rob: *"ben met je eens dat we klaar zijn voor de release
-maar toch wil ik een betere layout in deze release voor de boss guide"* — dat is nog geen go). Minor-bump: nieuwe
+📌 **2026-12-20, RELEASE (Rob via Sparring 20-12, letterlijk: "voor nu GO voor 5.21.0"; over de nieuwe bazengids na zijn
+/reload: "Dit ziet er veel beter uit, maar kan beter 🙂 maar dat doen we na de release"; gewone release, geen beta).**
+Gather-seed opnieuw gebouwd: 157 plekken op 9 kaarten. Klaargezet eerder die dag (Rob: *"ben met je eens dat we klaar
+zijn voor de release maar toch wil ik een betere layout in deze release voor de boss guide"*). Minor-bump: nieuwe
 functies (Forever Winter Veil-gids, nieuwe bazengids-opmaak, Midnight Winter Veil-kaart). Commits v5.20.0..HEAD.
 In-game: CHANGELOG_5210_1 t/m _6. `RELEASE_NOTES.md` = `docs/CURSEFORGE_5.21.0.md` (byte-gelijk). Nieuw bestand
-(Forever herstarten): Modules/ForeverWinterVeil.lua (Camelot.toc). Gather-seed: na Robs go, vóór de tag.
+(Forever herstarten): Modules/ForeverWinterVeil.lua (Camelot.toc).
 
 - **Forever Winter Veil-gids** `/mh winterveil` (90050b8, 8b82ad5, 6eb691e, e960d13, 1a9ea07), vindbaar (01f921a).
 - **Midnight Winter Veil-kaart** in het Codex (83a0b95, b946e4b), `/mh winterveil` opent op de kaart (39f3fd2).

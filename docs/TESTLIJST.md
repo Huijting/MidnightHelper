@@ -37,10 +37,13 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 
 ## 20 dec (Boss guide: nieuwe opmaak) — FOREVER (`/reload` is genoeg)
 Open `/mh bosses` en kies **Scarlet Monastery** (daarna een paar andere, ook een raid).
-- [ ] Links: de gekozen dungeon heeft een goud vlak. De andere knoppen zijn gewoon klikbaar. Geen grijze vierkantjes meer tussen de kolommen of rechts; wel een dun streepje als schuifbalk, alleen als er iets te schuiven valt.
-- [ ] Rechts staat de tekst in een kaart onder de naam "Scarlet Monastery 30-46". Scroll naar beneden: de tekst verdwijnt netjes onder de rand van de kaart (met een zachte vervaging), niet half achter de naam.
-- [ ] Per wing een grote kop (Graveyard, Library, Armory, Cathedral) met een lijn eronder. Tussen de bazen zit ruimte.
-- [ ] Per baas: de naam in goud; daaronder wat hij doet met bolletjes ervoor; de Tip met een goud streepje links. Bij Whitemane staat "Do not kill Whitemane…" in oranje met een "!" ervoor.
+✅ GEZIEN 20 dec (Rob via Sparring 20-12, na een /reload in Forever, letterlijk: *"Dit ziet er veel beter uit, maar kan
+beter 🙂 maar dat doen we na de release"*). Afgevinkt: de opmaak (punt 1-4). Open gelaten, niet apart genoemd: tooltip en
+shift-klik op een item, 3D-plaatje en zoeken, andere talen.
+- [x] Links: de gekozen dungeon heeft een goud vlak. De andere knoppen zijn gewoon klikbaar. Geen grijze vierkantjes meer tussen de kolommen of rechts; wel een dun streepje als schuifbalk, alleen als er iets te schuiven valt.
+- [x] Rechts staat de tekst in een kaart onder de naam "Scarlet Monastery 30-46". Scroll naar beneden: de tekst verdwijnt netjes onder de rand van de kaart (met een zachte vervaging), niet half achter de naam.
+- [x] Per wing een grote kop (Graveyard, Library, Armory, Cathedral) met een lijn eronder. Tussen de bazen zit ruimte.
+- [x] Per baas: de naam in goud; daaronder wat hij doet met bolletjes ervoor; de Tip met een goud streepje links. Bij Whitemane staat "Do not kill Whitemane…" in oranje met een "!" ervoor.
 - [ ] De buit staat nu ONDER de baas die hem laat vallen, onder "Worth knowing": regel 1 = item + voor wie, regel 2 kleiner en grijs = de stats. Muis op een item: de tooltip van het spel. Shift-klik: link in de chat.
 - [ ] Muis op een baasnaam: het 3D-plaatje verschijnt nog. Een baas of item zoeken in de zoekbalk springt nog naar die baas of dat item.
 - [ ] Op een Duitse/Franse/… client: dezelfde opmaak (teksten zijn niet veranderd).

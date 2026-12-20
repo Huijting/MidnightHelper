@@ -28,10 +28,10 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
-## 20 dec 2026 — 5.21.0 klaargezet (Winter Veil, nieuwe bazengids-opmaak, hotfix-teksten)
-- Tag + commit:   geen tag / de commit van deze regel (versie 5.21.0 in beide toc's)
-- Status:         alleen op main
-- Mag op de site: nee (nog geen tag; wacht op Robs letterlijke go)
+## 20 dec 2026 — 5.21.0 (Winter Veil, nieuwe bazengids-opmaak, hotfix-teksten)
+- Tag + commit:   v5.21.0 / de commit van deze regel (de release-commit; versie 5.21.0 in beide toc's)
+- Status:         getagd
+- Mag op de site: ja zodra de status "staat op CurseForge" is (Robs go, letterlijk: "voor nu GO voor 5.21.0")
 - Speler ziet:    Zie `RELEASE_NOTES.md` (= `docs/CURSEFORGE_5.21.0.md`). Kort: Forever Winter Veil-gids met pijl
                   (`/mh winterveil`, ook op Home, "This week" en de zoekbalk); bazengids rustiger (kop per wing,
                   waarschuwing in eigen kleur, buit onder de baas, gekozen dungeon gemarkeerd); meer dungeons
@@ -39,7 +39,8 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
                   de hotfixes; Disenchant next bewaart set-items en niet verzamelde looks; rare-Target-knop zonder fout;
                   slaapzak-pijl via de passages. Beide spellen: zoekbalk met spelerswoorden. Midnight: Winter Veil-kaart
                   in het Codex (tot 9 jan), `/mh winterveil` opent hem. *(Getest door Rob 20 dec: Midnight Winter Veil +
-                  zoekbalk, Forever Camping, bazengids-regels Whitemane/Ravager; de nieuwe bazengids-opmaak nog niet.)*
+                  zoekbalk, Forever Camping, bazengids-regels Whitemane/Ravager, en de nieuwe bazengids-opmaak: "Dit ziet er
+                  veel beter uit, maar kan beter".)*
 - Knoplabels:     FWV_OPEN_BTN, FOV_Q_DISENCHANTNEXT
 - Commando's:     /mh winterveil, /mh bosses
 - Spel:           allebei

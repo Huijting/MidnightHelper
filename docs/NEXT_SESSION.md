@@ -30,7 +30,12 @@
   toc's 5.21.0, Changelog.lua + CHANGELOG_5210_1-6 (enUS), RELEASE_NOTES.md = docs/CURSEFORGE_5.21.0.md (cmp: gelijk),
   CHANGELOG.md, SITE_SEIN. NOG TE DOEN na Robs letterlijke go, vóór de tag: Rob `/reload` in Forever, dan
   `run build_gather_seed` (proefrun) + `--write`; dan `git tag -a v5.21.0 -m "…"` + push. Forever moet herstarten
-  (nieuw bestand ForeverWinterVeil.lua); Midnight: /reload. Rob heeft de nieuwe bazengids-opmaak nog NIET gezien.
+  (nieuw bestand ForeverWinterVeil.lua); Midnight: /reload.
+- ✅ RELEASE 5.21.0 (Rob via Sparring 20-12, letterlijk *"voor nu GO voor 5.21.0"*). Rob zag de nieuwe bazengids na een
+  /reload: *"Dit ziet er veel beter uit, maar kan beter 🙂 maar dat doen we na de release"*. Gather-seed opnieuw: 157
+  plekken op 9 kaarten. Tag v5.21.0 op de release-commit. SITE_SEIN = "getagd"; op "staat op CurseForge" zetten zodra
+  de CF-API het bestand toont. NA de release (IDEEEN, niets gebouwd): bazengids kan beter (Rob kiest hoe); tips per rol
+  tank/dps/healer (Rob: *"we kunnen natuurlijk ook de tank dps en healer tips toevoegen"*).
 
 ## 🌅 MORGEN, zo 20 dec — eerst dit (Sparring 19-12, slot Bouwchat 19-12)
 Rob over de release, 19 dec: *"Dat wordt idd morgen."* Dat is GEEN go voor een tag: de tag komt pas na zijn testronde,
