@@ -382,6 +382,14 @@ ns._mhLocales.enUS = {
 	MAXLVL_BTN_GEAR = "My gear",
 	MAXLVL_LATER = "Later",
 	-- Level-up fireworks (LevelUpFireworks.lua, 16 Nov 2026), retail and Forever.
+	-- Winter look + New Year countdown (WinterTheme.lua, 20 Dec 2026), both games.
+	WINTER_SW = "Winter look",
+	WINTER_SW_DESC = "From 15 December to 2 January: a Christmas hat on the Midnight Helper logo, holly and a ribbon around the main window, and a line of snow on the buttons. None of it covers any text. After 2 January it is gone by itself.",
+	NEWYEAR_SW = "New Year countdown",
+	NEWYEAR_SW_DESC = "On 31 December from 22:00 (your computer's clock): a small clock that counts down to midnight, and fireworks at 0:00. It stays away while you are in a fight, or in a dungeon, delve or raid. Try it: /mh xmas test",
+	NEWYEAR_LEFT_FMT = "New Year in %s",
+	NEWYEAR_HAPPY = "Happy New Year!",
+	NEWYEAR_CLOCK_TT = "Counts down to midnight on your computer's clock. Drag it to move it. Right-click: hide it for tonight.",
 	SET_FIREWORKS_TITLE = "Fireworks when you level up",
 	SET_FIREWORKS_DESC = "A short burst of stars in the middle of your screen when you gain a level. It fades by itself and never gets in the way of your mouse. In a fight it waits until the fight ends. Try it: /mh fireworks test",
 	-- "Camera further away" (CameraZoom.lua, 16 Nov 2026), retail and Forever.

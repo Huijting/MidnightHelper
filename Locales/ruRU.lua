@@ -5990,6 +5990,15 @@ ns._mhLocales.ruRU = {
 	CAMERA_COMBAT = "Камера: ты в бою, поэтому это подождёт окончания боя.",
 	CAMERA_WORD_ON = "вкл.",
 	CAMERA_WORD_OFF = "выкл.",
+	-- Winter look + New Year countdown (WinterTheme.lua, 20 Dec 2026). Our own translation (the build chat), not
+	-- native-reviewed; "подземелье, вылазка, рейд" as in REZLUST_CLOSE_TIP.
+	WINTER_SW = "Зимний вид",
+	WINTER_SW_DESC = "С 15 декабря по 2 января: новогодняя шапка на логотипе Midnight Helper, остролист и лента вокруг главного окна и полоска снега на кнопках. Ничто из этого не закрывает текст. После 2 января всё исчезнет само.",
+	NEWYEAR_SW = "Отсчёт до Нового года",
+	NEWYEAR_SW_DESC = "31 декабря с 22:00 (по часам твоего компьютера): маленькие часы с отсчётом до полуночи и фейерверк в 0:00. Их не будет, пока ты в бою, в подземелье, вылазке или рейде. Попробуй: /mh xmas test",
+	NEWYEAR_LEFT_FMT = "До Нового года %s",
+	NEWYEAR_HAPPY = "С Новым годом!",
+	NEWYEAR_CLOCK_TT = "Отсчёт до полуночи по часам твоего компьютера. Перетащи, чтобы передвинуть. Правый клик: скрыть на эту ночь.",
 	SET_FIREWORKS_TITLE = "Фейерверк при повышении уровня",
 	SET_FIREWORKS_DESC = "Короткая россыпь звёзд в центре экрана, когда ты получаешь уровень. Она гаснет сама и никогда не мешает мыши. В бою она ждёт окончания боя. Попробуй: /mh fireworks test",
 	-- Max-level popup (MaxLevelWelcome.lua), 16 Nov 2026. Our own translation, not native-reviewed.

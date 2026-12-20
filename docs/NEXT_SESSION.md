@@ -36,6 +36,22 @@
   plekken op 9 kaarten. Tag v5.21.0 op de release-commit. SITE_SEIN = "getagd"; op "staat op CurseForge" zetten zodra
   de CF-API het bestand toont. NA de release (IDEEEN, niets gebouwd): bazengids kan beter (Rob kiest hoe); tips per rol
   tank/dps/healer (Rob: *"we kunnen natuurlijk ook de tank dps en healer tips toevoegen"*).
+- ✅ 5.21.0 STAAT OP CURSEFORGE (Robs screenshot via Sparring: beide bestanden "Approved"; run 50597447666 groen;
+  GitHub-release met beide zips GEMETEN). SITE_SEIN bijgewerkt; site-chat is door Sparring geseind.
+- ✅ GEBOUWD voor 5.21.1: KERSTTHEMA (Rob via Sparring 20-12: *"a en b"*, *"graag ook voor de midnight versie :)"*,
+  *"en de kerst sfeer is goed"*). NIEUW `Modules/WinterTheme.lua` (beide toc's, na LevelUpFireworks) + `Media/Winter/*.tga`
+  (7 bestanden, gekopieerd uit de kluis E:\ComfyMCP\mh_kerst\00_KLUIS_goedgekeurd via scratch kerst_tga.py; TGA met
+  oorsprong linksboven zoals Addon_Icon.tga, teruggelezen = de PNG, GEMETEN).
+  A winterjasje 15 dec-2 jan (pc-datum, zoals de Codex-kaart): muts-logo (ns.MHLogoPath; UI.lua titel, Broker
+  minimap), hulst + lint ACHTER het hoofdvenster (ns.WinterDecorate in UI.lua en ForeverOverview.lua: alleen het deel
+  buiten de rand zichtbaar), sneeuw 5 px onder de knoptekst (ns.WinterSnowButton: Midnight ns.tabButtons, Forever
+  S.Button). B aftellen: 31 dec vanaf 22:00 PC-klok (bewust niet de realmklok), klokje MidnightHelperNewYearClock
+  (schaalbaar, sleepbaar, rechtsklik = vannacht weg); 0:00 → ns.PlayFireworksShow(3) (nieuw in LevelUpFireworks.lua,
+  los van de level-up-schakelaar) via ns.WhenCalm, maar alleen tot 0:15. Schakelaars WINTER_SW / NEWYEAR_SW in
+  Settings + Quiet helpers (standaard aan). `/mh xmas` (diagnose) + `/mh xmas test` (doet alsof het 23:59:50 is, zelfde
+  code). 7 teksten in 7 talen + esMX (door ons; dungeon/delve/raid-woorden uit REZLUST_CLOSE_TIP). Test: scratch
+  winter_test.lua met nep-klok, 16/16 OK; luac OK; lint 0 HARD. HERSTART nodig. Wacht op Robs test (TESTLIJST
+  "20 dec (kerst: …)"). Niet gedaan: QuickBar-icoon blijft het gewone logo; versienummer 5.21.1 nog niet gezet.
 
 ## 🌅 MORGEN, zo 20 dec — eerst dit (Sparring 19-12, slot Bouwchat 19-12)
 Rob over de release, 19 dec: *"Dat wordt idd morgen."* Dat is GEEN go voor een tag: de tag komt pas na zijn testronde,

@@ -272,7 +272,8 @@ ns.MakeMidnightWindowScalable = AttachScaling
 --- consumable board, party targets, toasts, missing-buff/openables icons), alerts and bars that do not take the mouse,
 --- secure bars, dropdown menus, and the tooltip-strata hover previews (mounts, rares, trading post).
 local SCALABLE_WINDOWS = {
-	"MidnightHelperBriefNotice", "MidnightHelperBarPlanCard", "MidnightHelperAltBoardCard",
+	"MidnightHelperNewYearClock", -- 20 Dec 2026: the New Year countdown clock (WinterTheme.lua)
+	"MidnightHelperBriefNotice","MidnightHelperBarPlanCard", "MidnightHelperAltBoardCard",
 	"MidnightHelperAltBoardWindow", "MidnightHelperChangelogFrame", "MidnightHelperCurioAdvicePanel",
 	"MidnightHelperCraftShoppingList", "MidnightHelperRaidShoppingList", "MidnightHelperDelveCoachPicker",
 	"MidnightHelperDelveCuriosPopup", "MidnightHelperDelveShareCopy", "MidnightHelperDelveItemsPopup",

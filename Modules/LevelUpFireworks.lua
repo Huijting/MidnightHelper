@@ -151,6 +151,20 @@ function ns.FireFireworks(why)
 	end
 end
 
+--- 20 Dec 2026: the New Year fireworks (WinterTheme.lua): `rounds` times the same three bursts, 2.8 s apart. NOT behind
+--- the level-up switch (that one is about level-ups; the countdown has its own switch) and NOT through the calm wait
+--- here: the caller (WinterTheme Celebrate) already went through ns.WhenCalm.
+function ns.PlayFireworksShow(rounds)
+	rounds = math.max(1, math.min(5, tonumber(rounds) or 1))
+	for r = 1, rounds do
+		if r == 1 or not (C_Timer and C_Timer.After) then
+			Play()
+		else
+			C_Timer.After((r - 1) * 2.8, Play)
+		end
+	end
+end
+
 --- Settings (SettingsDefs.lua) and /mh fireworks.
 function ns.IsLevelUpFireworksOn()
 	return FireworksOn()

@@ -35,6 +35,18 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 20 dec (kerst: winterjasje en aftellen naar oud en nieuw) — MIDNIGHT + FOREVER (HERSTART nodig: nieuw bestand)
+Nieuw bestand WinterTheme.lua en nieuwe plaatjes: **het spel helemaal herstarten**, een `/reload` is niet genoeg.
+- [ ] Midnight: het logo linksboven in het hoofdvenster en de minimapknop hebben een kerstmuts.
+- [ ] Midnight: rond het hoofdvenster hulst in de vier hoeken en een dun goud lint langs de rand. Het zit ACHTER het venster: alleen het stuk buiten de rand is te zien, er ligt niets over tekst of knoppen.
+- [ ] Midnight: de tabknoppen links hebben bovenaan een randje sneeuw. De tekst op de knop is goed te lezen.
+- [ ] Forever: het overzicht (`/mh`) heeft hulst in de hoeken en een koperkleurig lint. De knoppen (tabs rechts, knoppen in de kaarten) hebben een randje sneeuw. Minimapknop met muts.
+- [ ] Typ `/mh xmas`: 4 regels. "Winter look … -> ON", welke vensters versierd zijn, en "New Year countdown … waiting for 31 December 22:00".
+- [ ] Typ `/mh xmas test`: bovenaan in beeld een klokje "New Year in 0:10" dat aftelt. Bij 0:00: drie keer vuurwerk en "Happy New Year!" (15 seconden). Daarna weg. In een gevecht wacht het tot het gevecht voorbij is.
+- [ ] Het klokje: slepen kan, Shift + scrollen maakt het groter of kleiner, rechtsklik = weg.
+- [ ] Zet in Settings (Midnight) of Quiet helpers (Forever) **Winter look** uit: muts, hulst en sneeuw zijn meteen weg. Weer aan: terug. Ook **New Year countdown** staat daar.
+- [ ] Op 31 december vanaf 22:00 (klok van je pc) komt het klokje vanzelf; om 0:00 vuurwerk. Na 2 januari is het winterjasje vanzelf weg.
+
 ## 20 dec (Boss guide: nieuwe opmaak) — FOREVER (`/reload` is genoeg)
 Open `/mh bosses` en kies **Scarlet Monastery** (daarna een paar andere, ook een raid).
 ✅ GEZIEN 20 dec (Rob via Sparring 20-12, na een /reload in Forever, letterlijk: *"Dit ziet er veel beter uit, maar kan

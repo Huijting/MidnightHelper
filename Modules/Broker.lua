@@ -457,6 +457,11 @@ function ns:InitMinimapBroker()
 	self._mhLDBObject = obj
 	self._mhMinimapBrokerInited = true
 
+	-- 20 Dec 2026: the winter coat (WinterTheme.lua) swaps the icon for the hat logo, 15 Dec - 2 Jan.
+	ns.MHBrokerObj = obj
+	if ns.MHLogoPath then
+		obj.icon = ns.MHLogoPath()
+	end
 	local ok, err = pcall(function()
 		iconLib:Register(addonName, obj, db)
 	end)

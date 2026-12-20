@@ -28,10 +28,23 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 20 dec 2026 — Kerst: winterjasje en aftellen naar oud en nieuw (voor 5.21.1)
+- Tag + commit:   geen tag / de commit van deze regel
+- Status:         alleen op main
+- Mag op de site: nee (niet getest, nog geen tag)
+- Speler ziet:    Van 15 dec tot 2 jan: een kerstmuts op het logo (minimapknop, titel van het Midnight-venster), hulst
+                  in de hoeken en een lint rond het hoofdvenster (Midnight goud, Forever koper), een randje sneeuw op de
+                  knoppen. Op 31 dec vanaf 22:00 (klok van je pc) een klokje tot middernacht, om 0:00 vuurwerk; niet in
+                  een gevecht, dungeon, delve of raid. Beide met een schakelaar.
+- Knoplabels:     WINTER_SW, NEWYEAR_SW
+- Commando's:     /mh xmas, /mh xmas test
+- Spel:           allebei
+
 ## 20 dec 2026 — 5.21.0 (Winter Veil, nieuwe bazengids-opmaak, hotfix-teksten)
-- Tag + commit:   v5.21.0 / de commit van deze regel (de release-commit; versie 5.21.0 in beide toc's)
-- Status:         getagd
-- Mag op de site: ja zodra de status "staat op CurseForge" is (Robs go, letterlijk: "voor nu GO voor 5.21.0")
+- Tag + commit:   v5.21.0 / 71a3208 (de release-commit; versie 5.21.0 in beide toc's)
+- Status:         staat op CurseForge (20 dec 2026: Robs screenshot, v5.21.0 en v5.21.0-forever op "Approved", via
+                  Sparring 20-12; release-actie run 50597447666 groen, GitHub-release met beide zips GEMETEN)
+- Mag op de site: ja (Robs go, letterlijk: "voor nu GO voor 5.21.0")
 - Speler ziet:    Zie `RELEASE_NOTES.md` (= `docs/CURSEFORGE_5.21.0.md`). Kort: Forever Winter Veil-gids met pijl
                   (`/mh winterveil`, ook op Home, "This week" en de zoekbalk); bazengids rustiger (kop per wing,
                   waarschuwing in eigen kleur, buit onder de baas, gekozen dungeon gemarkeerd); meer dungeons

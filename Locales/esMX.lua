@@ -807,6 +807,9 @@ for k, v in pairs({
 	QUICKBAR_LEAVE_S = "Mayús+clic: abandonar un abismo.",
 	QUICKBAR_MH_R = "Clic derecho: abrir la configuración.",
 	RARES_NEAREST_NO_TRAVEL = "Travel Assistant no disponible (módulo Abismos no cargado).",
+	-- 20 Dec 2026: New Year countdown (WinterTheme.lua): calabozo / abismo as in REZLUST_CLOSE_TIP.
+	NEWYEAR_SW_DESC = "El 31 de diciembre desde las 22:00 (el reloj de tu computadora): un relojito que cuenta hasta la medianoche y fuegos artificiales a las 0:00. No aparece mientras estás en combate, ni en un calabozo, abismo o banda. Pruébalo: /mh xmas test",
+	NEWYEAR_CLOCK_TT = "Cuenta hasta la medianoche según el reloj de tu computadora. Arrástralo para moverlo. Clic derecho: ocultarlo esta noche.",
 	REZLUST_CLOSE_TIP = "Cerrar hasta que salgas de este calabozo, abismo o banda. Para desactivarlo del todo: configuración, Ayuda de calabozo.",
 	REZLUST_TIP_MOVE = "Arrastra para mover. Puedes desactivar este panel en la configuración, en Ayuda de calabozo.",
 	RITUAL_BTN_HUB = "Centro de los Sitios de ritual — Bazar de Ciudad de Lunargenta (challenges y vendedores)",

@@ -294,6 +294,10 @@ function S.Button(parent, w)
 		local k = on and 0.5 or 0.25
 		self:SetBackdropColor(r * k, g * k, bl * k, 0.95)
 	end
+	-- 20 Dec 2026: a line of snow on the top edge, 15 Dec - 2 Jan (WinterTheme.lua; under the label, so it stays readable).
+	if ns.WinterSnowButton then
+		ns.WinterSnowButton(b)
+	end
 	return b
 end
 

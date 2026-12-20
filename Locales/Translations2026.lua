@@ -28729,3 +28729,52 @@ if ns._mhLocales and ns._mhLocales.itIT then fill("itIT", {
 	CODEX_WINTERVEIL_TITLE = "Vigilia di Grande Inverno 2026 (15 dic. - 2 gen.)",
 	CODEX_WINTERVEIL_BODY = "|cffffcc00Che cos'è.|r Una festa d'inverno in tutta Azeroth. Babbo Inverno e i venditori della Masseria Buongusto accanto a lui danno missioni della festa, e il 25 dicembre ci sono regali sotto il suo albero.\n\n|cffffcc00Quando.|r La Vigilia di Grande Inverno dura dal 15 dicembre al 2 gennaio. Inizia alle 10:00, ora del reame (l'orologio del tuo server). Il 25 dicembre i regali di Babbo Inverno compaiono sotto gli alberi di Forgiardente e Orgrimmar, e restano fino al 2 gennaio.\n\n|cffffcc00Da dove iniziare.|r Parla con il venditore della Masseria Buongusto a Forgiardente (Alleanza: Wulmort Taschepiene) o a Orgrimmar (Orda: Kaymard Pinzarame). Ti dà le missioni della festa. La vecchia catena c'è ancora: porta a Babbo Inverno 5x Pan di Zenzero e 1x Latte Ghiacciato, poi fai Il significato delle feste.\n\n|cffffcc00La giornaliera.|r Che cattivone... ti manda dall'Abominevole Greench, alla Caverna Ringhiante nelle Alture di Colletorto. È un nemico Élite forte, quindi porta un gruppo. Ritorna circa ogni 5 minuti. Libera Metzen la Renna, raccogli il Dolce Rubato e consegna la missione per un Regalo Rubato. La nuova cavalcatura, Bastoncino di Zucchero Alimentato a Pini di Inverrrgl, può uscire da lì. La probabilità è bassa e nessuno conosce ancora il numero.\n\n|cffffcc00Regali del 25 dicembre.|r Il regalo di quest'anno è il giocattolo Fiocco da Lancio. Ottenerlo dà l'impresa Fioccano dappertutto, e usarlo 5 volte dà Mettiamoci un bel fiocco. La mascotte Amicuccio di Neve risulta provenire dal Dono Dolcemente Scosso.\n\n|cffffcc00Alloggi.|r Nuove decorazioni si comprano con l'oro da Holly Twinklebright (Punta della Fondazione) e Jolli Maxiboom (Sponde Brezza Aguzza). Altre decorazioni, la Ghirlanda di Grande Inverno (25x Fiocco di Neve Incantato) e il Set: Tuta Rossa e Greench (40) costano Fiocchi di Neve Incantati. Li ottieni con le attività giornaliere della festa nel tuo quartiere. Prendi Guardian of the Tree da Hobbs Copperpinch per la difesa Tree-fense.\n\n|cff9d9d9dAbbiamo scritto questo testo da Wowhead, MMO-Champion e wow.gg prima di provarlo in gioco. Se il gioco mostra qualcosa di diverso, credi al gioco.|r",
 }) end
+
+-- 20 Dec 2026 (Bouwchat 20-12): Winter look + New Year countdown (WinterTheme.lua). Translated by us (the build chat),
+-- not by a native speaker. The words for dungeon / delve / raid are the ones these packs already use in REZLUST_CLOSE_TIP
+-- (esMX: calabozo, abismo, in esMX.lua). No other game names.
+if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
+	WINTER_SW = "Winterlook",
+	WINTER_SW_DESC = "Vom 15. Dezember bis zum 2. Januar: eine Weihnachtsmütze auf dem Logo von Midnight Helper, Stechpalme und ein Band um das Hauptfenster und ein Streifen Schnee auf den Knöpfen. Nichts davon liegt über Text. Nach dem 2. Januar ist es von selbst weg.",
+	NEWYEAR_SW = "Countdown zu Neujahr",
+	NEWYEAR_SW_DESC = "Am 31. Dezember ab 22:00 (die Uhr deines Computers): eine kleine Uhr, die bis Mitternacht herunterzählt, und um 0:00 ein Feuerwerk. Sie bleibt weg, solange du im Kampf bist oder in einem Dungeon, einer Tiefe oder einem Schlachtzug. Probier es aus: /mh xmas test",
+	NEWYEAR_LEFT_FMT = "Neujahr in %s",
+	NEWYEAR_HAPPY = "Frohes neues Jahr!",
+	NEWYEAR_CLOCK_TT = "Zählt bis Mitternacht nach der Uhr deines Computers herunter. Zum Verschieben ziehen. Rechtsklick: für heute Nacht ausblenden.",
+}) end
+if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
+	WINTER_SW = "Look d'hiver",
+	WINTER_SW_DESC = "Du 15 décembre au 2 janvier : un bonnet de Noël sur le logo de Midnight Helper, du houx et un ruban autour de la fenêtre principale, et une bande de neige sur les boutons. Rien de tout cela ne cache du texte. Après le 2 janvier, tout disparaît tout seul.",
+	NEWYEAR_SW = "Compte à rebours du Nouvel An",
+	NEWYEAR_SW_DESC = "Le 31 décembre à partir de 22 h 00 (l'horloge de ton ordinateur) : une petite horloge qui compte jusqu'à minuit, et un feu d'artifice à 0 h 00. Elle reste cachée pendant un combat, ou dans un donjon, un gouffre ou un raid. Essaie : /mh xmas test",
+	NEWYEAR_LEFT_FMT = "Nouvel An dans %s",
+	NEWYEAR_HAPPY = "Bonne année !",
+	NEWYEAR_CLOCK_TT = "Compte jusqu'à minuit selon l'horloge de ton ordinateur. Fais-la glisser pour la déplacer. Clic droit : la cacher pour cette nuit.",
+}) end
+if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
+	WINTER_SW = "Aspecto de invierno",
+	WINTER_SW_DESC = "Del 15 de diciembre al 2 de enero: un gorro de Navidad en el logo de Midnight Helper, acebo y una cinta alrededor de la ventana principal, y una franja de nieve en los botones. Nada de esto tapa texto. Después del 2 de enero desaparece solo.",
+	NEWYEAR_SW = "Cuenta atrás de Año Nuevo",
+	NEWYEAR_SW_DESC = "El 31 de diciembre desde las 22:00 (el reloj de tu ordenador): un relojito que cuenta hasta medianoche y fuegos artificiales a las 0:00. No aparece mientras estás en combate, ni en una mazmorra, profundidad o banda. Pruébalo: /mh xmas test",
+	NEWYEAR_LEFT_FMT = "Año Nuevo en %s",
+	NEWYEAR_HAPPY = "¡Feliz Año Nuevo!",
+	NEWYEAR_CLOCK_TT = "Cuenta hasta medianoche según el reloj de tu ordenador. Arrástralo para moverlo. Clic derecho: ocultarlo esta noche.",
+}) end
+if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
+	WINTER_SW = "Visual de inverno",
+	WINTER_SW_DESC = "De 15 de dezembro a 2 de janeiro: um gorro de Natal no logo do Midnight Helper, azevinho e uma fita em volta da janela principal, e uma faixa de neve nos botões. Nada disso cobre texto. Depois de 2 de janeiro, some sozinho.",
+	NEWYEAR_SW = "Contagem regressiva de Ano-Novo",
+	NEWYEAR_SW_DESC = "Em 31 de dezembro a partir das 22:00 (o relógio do seu computador): um reloginho que conta até a meia-noite e fogos de artifício às 0:00. Ele não aparece enquanto você está em combate, nem em uma masmorra, imersão ou raide. Experimente: /mh xmas test",
+	NEWYEAR_LEFT_FMT = "Ano-Novo em %s",
+	NEWYEAR_HAPPY = "Feliz Ano-Novo!",
+	NEWYEAR_CLOCK_TT = "Conta até a meia-noite pelo relógio do seu computador. Arraste para mover. Clique direito: esconder por esta noite.",
+}) end
+if ns._mhLocales and ns._mhLocales.itIT then fill("itIT", {
+	WINTER_SW = "Aspetto invernale",
+	WINTER_SW_DESC = "Dal 15 dicembre al 2 gennaio: un cappello di Natale sul logo di Midnight Helper, agrifoglio e un nastro intorno alla finestra principale, e una striscia di neve sui pulsanti. Niente di tutto ciò copre il testo. Dopo il 2 gennaio sparisce da solo.",
+	NEWYEAR_SW = "Conto alla rovescia di Capodanno",
+	NEWYEAR_SW_DESC = "Il 31 dicembre dalle 22:00 (l'orologio del tuo computer): un piccolo orologio che conta fino a mezzanotte e fuochi d'artificio alle 0:00. Non compare mentre sei in combattimento, o in un dungeon, una scorribanda o un'incursione. Provalo: /mh xmas test",
+	NEWYEAR_LEFT_FMT = "Capodanno tra %s",
+	NEWYEAR_HAPPY = "Buon anno!",
+	NEWYEAR_CLOCK_TT = "Conta fino a mezzanotte secondo l'orologio del tuo computer. Trascinalo per spostarlo. Clic destro: nascondilo per stanotte.",
+}) end

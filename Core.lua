@@ -1885,6 +1885,13 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		return
 	end
 
+	-- /mh xmas [test] — winter coat + New Year countdown: what is on and why; test = the last 10 s (WinterTheme.lua).
+	if msg == "xmas" or msg == "xmas test" then
+		if ns.HandleXmasCommand then
+			ns.HandleXmasCommand(msg:match("^xmas%s+(.+)$"))
+		end
+		return
+	end
 	-- /mh fireworks [test|on|off] — level-up fireworks (LevelUpFireworks.lua, 16 Nov 2026).
 	if msg == "fireworks" or msg == "fireworks test" or msg == "fireworks on" or msg == "fireworks off" then
 		if ns.HandleFireworksCommand then

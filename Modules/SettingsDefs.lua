@@ -556,6 +556,18 @@ local function Build()
 	end, function(v)
 		if ns.SetLevelUpFireworks then ns.SetLevelUpFireworks(v) end
 	end)
+	-- 20 Dec 2026 (Rob via Sparring 20-12: "a en b", "graag ook voor de midnight versie :)"): the winter coat and the
+	-- New Year countdown (WinterTheme.lua), both games, on by default, only in their own dates.
+	Toggle("mh_winterLook", "WINTER_SW", "WINTER_SW_DESC", function()
+		return ns.IsWinterLookOn and ns.IsWinterLookOn()
+	end, function(v)
+		if ns.SetWinterLook then ns.SetWinterLook(v) end
+	end)
+	Toggle("mh_newYearCountdown", "NEWYEAR_SW", "NEWYEAR_SW_DESC", function()
+		return ns.IsNewYearCountdownOn and ns.IsNewYearCountdownOn()
+	end, function(v)
+		if ns.SetNewYearCountdown then ns.SetNewYearCountdown(v) end
+	end)
 	-- 19 Nov 2026 (Rob, via sparring: "de vaste dingen die de andere addon ook heeft, niet in de whisper"): thank a
 	-- stranger for a buff with the game's THANK emote (ThanksBuff.lua), both games. Off by default.
 	Toggle("mh_thanksBuff", "SET_THANKS_TITLE", "SET_THANKS_DESC", function()

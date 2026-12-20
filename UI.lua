@@ -3035,6 +3035,14 @@ function ns:EnsureMainUI()
 	titleIcon:SetSize(24, 24)
 	titleIcon:SetTexture("Interface\\AddOns\\MidnightHelper\\Media\\Addon_Icon")
 	titleIcon:SetPoint("TOPLEFT", titleBar, "TOPLEFT", 12, -(TITLE_BAR_HEIGHT - 24) / 2)
+	-- 20 Dec 2026: the winter coat (WinterTheme.lua) puts the hat logo here and holly around this window, 15 Dec - 2 Jan.
+	ns.MHTitleIcon = titleIcon
+	if ns.MHLogoPath then
+		titleIcon:SetTexture(ns.MHLogoPath())
+	end
+	if ns.WinterDecorate then
+		ns.WinterDecorate(main, ns.IS_FOREVER and "forever" or "midnight", "main window")
+	end
 
 	-- Title on titleBar, OVERLAY: above bar tint (BACKGROUND) and icon (ARTWORK); thick outline reads as dark edge on gold.
 	local title = titleBar:CreateFontString(nil, "OVERLAY")

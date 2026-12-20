@@ -26,6 +26,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Kerstthema: winterjasje + aftellen naar oud en nieuw, beide spellen (Rob, 20 dec) — ✅ JA (Rob via Sparring 20-12, letterlijk: *"a en b"*, *"graag ook voor de midnight versie :)"*, over de plaatjes *"en de kerst sfeer is goed"*) · GEBOUWD 20 dec, wacht op test (TESTLIJST "20 dec (kerst: …)")
+- A: logo met kerstmuts, hulst-hoeken + lint (Midnight goud, Forever koper), sneeuw op knoppen; 15 dec - 2 jan (pc-datum).
+- B: 31 dec vanaf 22:00 een klokje tot middernacht (pc-klok), om 0:00 vuurwerk; stil in gevecht/instance.
+- Beide met een schakelaar; `/mh xmas` (diagnose) en `/mh xmas test`. Voor 5.21.1 (vóór ~23 dec).
+- Spel: M+F · Voor wie: N+V (AFGELEID).
+
 ### Forever bazengids: opmaak kan nog beter (Rob, 20 dec) — ⏳ NA DE RELEASE (Rob via Sparring 20-12, letterlijk: *"Dit ziet er veel beter uit, maar kan beter 🙂 maar dat doen we na de release"*)
 - Wat: de nieuwe opmaak van 5.21.0 (koppen per wing, waarschuwing, buit onder de baas) verder verbeteren.
 - Hoe: nog niet gekozen; Rob kiest straks via Sparring wat beter moet. Niets gebouwd.

@@ -1728,6 +1728,13 @@ local QUIET = {
 	Q("SET_FIREWORKS_TITLE", "SET_FIREWORKS_DESC", {
 		get = function() return ns.IsLevelUpFireworksOn and ns.IsLevelUpFireworksOn() end,
 		set = function(on) if ns.SetLevelUpFireworks then ns.SetLevelUpFireworks(on) end end }),
+	-- 20 Dec 2026 (Rob via Sparring 20-12: "a en b"): winter coat + New Year countdown (WinterTheme.lua).
+	Q("WINTER_SW", "WINTER_SW_DESC", {
+		get = function() return ns.IsWinterLookOn and ns.IsWinterLookOn() end,
+		set = function(on) if ns.SetWinterLook then ns.SetWinterLook(on) end end }),
+	Q("NEWYEAR_SW", "NEWYEAR_SW_DESC", {
+		get = function() return ns.IsNewYearCountdownOn and ns.IsNewYearCountdownOn() end,
+		set = function(on) if ns.SetNewYearCountdown then ns.SetNewYearCountdown(on) end end }),
 	Q("SET_CAMERAFAR_TITLE", "SET_CAMERAFAR_DESC", {
 		get = function() return ns.IsCameraFarOn and ns.IsCameraFarOn() end,
 		set = function(on) if ns.SetCameraFar then ns.SetCameraFar(on, true) end end }),
@@ -1740,7 +1747,9 @@ local QUIET = {
 -- 21 Nov 2026 (Rob via sparring: "spar"/"ore"/"herb"/"glow" must find the sparkle and the ore and herb switches): extra
 -- search words, English like the other search words; the switch's own title and text are searched in every language.
 local QUIET_WORDS = {
-	FLS_SW = "sparkle sparkles loot quest item glow outline",
+	WINTER_SW = "winter christmas xmas holly snow hat theme look decoration",
+	NEWYEAR_SW = "new year newyear countdown clock midnight fireworks december 31",
+	FLS_SW ="sparkle sparkles loot quest item glow outline",
 	FNODE_ICON_SW = "ore ores herb herbs node nodes vein mining herbalism gather icon sparkle",
 	FNODE_GLOW_SW = "ore ores herb herbs node nodes vein mining herbalism gather glow sparkle",
 	-- 26 Nov 2026: Rob searched "cast bars" and found only the old-rank edge.
@@ -2300,6 +2309,10 @@ local function Build()
 	f:SetSize(W, H)
 	f:SetPoint("CENTER", 0, 60)
 	f:SetFrameStrata("DIALOG")
+	-- 20 Dec 2026: holly and a copper ribbon around the overview, 15 Dec - 2 Jan (WinterTheme.lua).
+	if ns.WinterDecorate then
+		ns.WinterDecorate(f, "forever", "Forever overview")
+	end
 	-- Shift+scroll resizes, Escape closes (DialogPopup.lua).
 	if ns.RegisterMidnightDialogPopup then
 		ns.RegisterMidnightDialogPopup(f)
