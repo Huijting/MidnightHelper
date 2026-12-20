@@ -105,6 +105,12 @@ local function AttachScaling(frame, name)
 		return
 	end
 	frame._mhScalable = true
+	-- 20 Dec 2026 (Rob: "verder hoort de hulst in de schermen, toch ?"): every MH window passes here (registered dialogs
+	-- and the SCALABLE_WINDOWS sweep), so this is the one door for the winter coat's holly (WinterTheme.lua decides
+	-- the season, the switch, small windows and combat).
+	if ns.WinterDecorate then
+		pcall(ns.WinterDecorate, frame, ns.IS_FOREVER and "forever" or "midnight", name)
+	end
 
 	local function RestoreScale(self)
 		local remembered = tonumber(ReadStore("dialogScale", name))

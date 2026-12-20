@@ -4350,7 +4350,9 @@ ns._mhLocales.enUS = {
 	-- 5.18.1, 6 Dec 2026 (Rob via Sparring 06-12: "go voor 5.18.1"). Player things only.
 	-- 5.18.5, 10 Dec 2026 (Rob via Sparring 10-12: "doe er nu maar in, daarna een release"). Player things only.
 	-- 5.19.0, 12 Dec 2026 (Rob via Sparring 12-12: "letterlijk go"). Player things only.
-	CHANGELOG_5210_1 = "Forever: a Feast of Winter Veil guide (/mh winterveil): the steps, what you get, and an arrow to the places. Also on the Home page, in This week and in the search bar.",
+	CHANGELOG_5211_1 = "Both games: a winter look from 15 December to 2 January. Holly in the corners of the Midnight Helper windows, a Christmas hat on the logo and a little snow on the buttons. Switch it off in Settings (Midnight) or Quiet helpers (Forever): Winter look.",
+	CHANGELOG_5211_2 = "Both games: a New Year countdown. On 31 December from 22:00 (your computer's clock) a small clock counts down to midnight, with fireworks at 0:00. Never in a fight, dungeon, delve or raid. Switch: New Year countdown.",
+	CHANGELOG_5210_1 ="Forever: a Feast of Winter Veil guide (/mh winterveil): the steps, what you get, and an arrow to the places. Also on the Home page, in This week and in the search bar.",
 	CHANGELOG_5210_2 = "Forever boss guide: a calmer page with a header per wing, warnings in their own colour, and the items under the boss that drops them. More dungeons checked, with new lines.",
 	CHANGELOG_5210_3 = "Forever: texts updated after Blizzard's hotfixes: Camping, free Apprentice Riding for Paladins and Warlocks, Riptide, Power Infusion and Soul Warding.",
 	CHANGELOG_5210_4 = "Forever: Disenchant next keeps set items and looks you have not collected. The rare window's Target button now targets the rare without an error. The sleeping bag quest arrow now leads you through the passes.",

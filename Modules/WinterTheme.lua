@@ -37,11 +37,19 @@ local HAT = MEDIA .. "Winter\\hat_64"
 local SNOW = MEDIA .. "Winter\\snow_button_128x32"
 local SNOW_V = 21 / 32 -- rows 0-20 of the 32 hold the snow (GEMETEN 20 Dec, alpha > 20); the rest is empty
 local CORNER = { midnight = MEDIA .. "Winter\\corner_midnight_128", forever = MEDIA .. "Winter\\corner_forever_128" }
-local RIBBON = { midnight = MEDIA .. "Winter\\ribbon_midnight_128x8", forever = MEDIA .. "Winter\\ribbon_forever_128x8" }
--- The holly cluster fills about the top-left 80x64 of the 128 picture (GEMETEN 20 Dec, opaque pixels per band). At 56 px
--- that is ~35x28; pushed 22 px out of the window, only ~13x6 px of holly lies inside it: clear of the title (Forever:
--- x 22, y -14) and of the close button.
-local CORNER_SIZE, CORNER_OUT, RIBBON_H = 56, 22, 6
+-- 20 Dec 2026, round 3 (Rob: "verder hoort de hulst in de schermen"; Sparring: about 1.5x bigger, clearly IN the corners,
+-- not over text or buttons). The holly cluster fills about the top-left 80x64 of the 128 picture (GEMETEN 20 Dec). At 84 px
+-- that is ~52x42; 30 px of it hangs outside the window, ~22x12 px of holly lies inside the corner. Buttons and cards of
+-- the window draw ABOVE it (the decoration has the window's own frame level, its children are higher), so a close button
+-- or a card in a corner covers the holly, never the other way round.
+local CORNER_SIZE, CORNER_OUT = 84, 30
+-- The ribbon (a picture strip) read as a dotted line of white dots (Sparring, Rob's screenshot): now a thin plain line
+-- in the window's own metal colour, Midnight gold and Forever copper.
+local LINE_W = 2
+local LINE_COLOR = { midnight = { 0.86, 0.71, 0.42 }, forever = { 0.80, 0.47, 0.25 } }
+-- Small windows (a notice, the New Year clock) get no holly: it would cover them.
+local MIN_W, MIN_H = 260, 160
+local SKIP = { MidnightHelperNewYearClock = true }
 local COUNT_FROM_HOUR = 22 -- the clock shows on 31 Dec from 22:00
 local LATE_LIMIT = 15 * 60 -- fireworks that waited for calm: not after 0:15
 
@@ -138,47 +146,40 @@ function ns.WinterSnowButton(b)
 	t:SetShown(WinterActive())
 end
 
-local function Ribbon(deco, path, side)
-	local t = deco:CreateTexture(nil, "ARTWORK")
-	-- REPEAT along the length: the strip is seamless (made so by ComfyUI's script).
-	t:SetTexture(path, "REPEAT", "REPEAT")
-	t.side = side
+--- A plain line just outside one edge of the window (LINE_W px), in the variant's metal colour.
+local function EdgeLine(deco, win, side, c)
+	local t = deco:CreateTexture(nil, "BORDER")
+	t:SetColorTexture(c[1], c[2], c[3], 0.95)
+	if side == "top" or side == "bottom" then
+		local edge = side == "top" and "TOP" or "BOTTOM"
+		local dy = side == "top" and LINE_W or 0
+		t:SetPoint("TOPLEFT", win, edge .. "LEFT", -LINE_W, dy)
+		t:SetPoint("TOPRIGHT", win, edge .. "RIGHT", LINE_W, dy)
+		t:SetHeight(LINE_W)
+	else
+		local edge = side == "left" and "LEFT" or "RIGHT"
+		local dx = side == "left" and -LINE_W or 0
+		t:SetPoint("TOPLEFT", win, "TOP" .. edge, dx, 0)
+		t:SetPoint("BOTTOMLEFT", win, "BOTTOM" .. edge, dx, 0)
+		t:SetWidth(LINE_W)
+	end
 	return t
 end
 
-local function LayoutRibbons(d)
-	local w, h = d.win:GetWidth() or 0, d.win:GetHeight() or 0
-	local horiz, vert = math.max(1, w / 128), math.max(1, h / 128)
-	for _, t in ipairs(d.ribbons) do
-		t:ClearAllPoints()
-		-- ON the edge: centred on the window's border line, half outside and half (3 px) inside.
-		local half = RIBBON_H / 2
-		if t.side == "top" or t.side == "bottom" then
-			local edge = t.side == "top" and "TOP" or "BOTTOM"
-			-- The strip's top edge sits `half` above the window's line: it then covers line +3 .. line -3.
-			t:SetPoint("TOPLEFT", d.win, edge .. "LEFT", 0, half)
-			t:SetPoint("TOPRIGHT", d.win, edge .. "RIGHT", 0, half)
-			t:SetHeight(RIBBON_H)
-			t:SetTexCoord(0, horiz, 0, 1)
-		else
-			local edge = t.side == "left" and "LEFT" or "RIGHT"
-			local dx = t.side == "left" and -half or half
-			t:SetPoint("TOPLEFT", d.win, "TOP" .. edge, dx, 0)
-			t:SetPoint("BOTTOMLEFT", d.win, "BOTTOM" .. edge, dx, 0)
-			t:SetWidth(RIBBON_H)
-			-- Turned 90 degrees: the strip's length runs down (UL, LL, UR, LR).
-			t:SetTexCoord(0, 0, vert, 0, 0, 1, vert, 1)
-		end
-	end
+local function BigEnough(win)
+	local w, h = win:GetWidth() or 0, win:GetHeight() or 0
+	return w >= MIN_W and h >= MIN_H
 end
 
+--- On in the season; then see-through while the window is too small. Kept SHOWN (not hidden) for the size rule, so its
+--- own OnSizeChanged keeps firing: a window built at size 0 and sized later still gets its holly.
 local function ShowDeco(d)
 	local on = WinterActive()
 	if on then
-		-- Above everything in the window (its cards and buttons are children at level +1..+20): mouse goes through.
-		d.deco:SetFrameLevel((d.win:GetFrameLevel() or 1) + 60)
-		LayoutRibbons(d)
+		-- The window's own level: its children (buttons, cards, the close button) draw above the holly.
+		d.deco:SetFrameLevel(d.win:GetFrameLevel() or 1)
 	end
+	d.deco:SetAlpha(BigEnough(d.win) and 1 or 0)
 	d.deco:SetShown(on)
 end
 
@@ -189,8 +190,14 @@ end
 --- Forever overview sets its own OnShow script AFTER this call, and SetScript drops an earlier HookScript. Now the
 --- decoration is a CHILD of the window: it shows and hides with the window by itself, no hook needed. And it lies ON
 --- TOP (mouse goes through), mostly outside the window's edge, so the text stays free.
+--- Round 3 (20 Dec 2026): called for EVERY MH window by DialogPopup.lua AttachScaling (the door all named MH windows
+--- pass), plus the main window (UI.lua) and the Forever overview. Small windows and the New Year clock are skipped.
 function ns.WinterDecorate(win, variant, name)
-	if not win or decorated[win] then
+	if not win or decorated[win] or (name and SKIP[name]) then
+		return
+	end
+	-- A secure window must not get a new child in a fight (and the sweep runs out of combat anyway).
+	if InCombatLockdown and InCombatLockdown() and win.IsProtected and win:IsProtected() then
 		return
 	end
 	variant = (variant == "forever") and "forever" or "midnight"
@@ -201,9 +208,9 @@ function ns.WinterDecorate(win, variant, name)
 	end
 	deco:SetPoint("TOPLEFT", win, "TOPLEFT", -CORNER_OUT, CORNER_OUT)
 	deco:SetPoint("BOTTOMRIGHT", win, "BOTTOMRIGHT", CORNER_OUT, -CORNER_OUT)
-	local d = { deco = deco, win = win, variant = variant, name = name or "?", ribbons = {} }
+	local d = { deco = deco, win = win, variant = variant, name = name or "?" }
 	for _, side in ipairs({ "top", "bottom", "left", "right" }) do
-		d.ribbons[#d.ribbons + 1] = Ribbon(deco, RIBBON[variant], side)
+		EdgeLine(deco, win, side, LINE_COLOR[variant])
 	end
 	-- The picture is the top-left corner; the others are mirrored with the texture coordinates.
 	local CORNERS = {
@@ -220,10 +227,9 @@ function ns.WinterDecorate(win, variant, name)
 		t:SetTexCoord(c[2], c[3], c[4], c[5])
 	end
 	decorated[win] = d
-	-- The ribbon is tiled by the window's size: lay it out again when the window is resized (Shift+scroll, drag).
-	-- OnSizeChanged of the decoration itself: it is anchored to the window, so it changes size with it.
+	-- A window that grows past (or shrinks under) the minimum size gets (or loses) its holly.
 	deco:SetScript("OnSizeChanged", function()
-		LayoutRibbons(d)
+		ShowDeco(d)
 	end)
 	ShowDeco(d)
 	-- The Midnight window sets its title logo just before this call: give it its hat now too.
@@ -247,9 +253,12 @@ end
 --- Put the whole coat on or off (hats, decorations, snow), e.g. after the switch or at the season's edge.
 local function ApplyWinter()
 	-- The hats: on the minimap button (big, over its round edge, like a hat on a ball) and on the Midnight title logo.
+	-- Round 3 (Rob: "ik vind de muts mooi maar staat net te ver af"): anchored to the logo itself (LibDBIcon's
+	-- button.icon, 17-18 px in the middle of the 31 px button, GEMETEN in Libs/LibDBIcon-1.0.lua r.608-614), not to the
+	-- button's corner, which lay ~7 px away from the logo.
 	local mm = MinimapButton()
 	if mm then
-		WinterHat("minimap button", mm, mm, 26, 5, -5)
+		WinterHat("minimap button", mm, mm.icon or mm, 22, 4, -3)
 	end
 	if ns.MHTitleIcon and ns.MHTitleIcon.GetParent then
 		WinterHat("Midnight title logo", ns.MHTitleIcon:GetParent(), ns.MHTitleIcon, 20, 5, -4)
@@ -519,13 +528,22 @@ function ns.HandleXmasCommand(arg)
 	local t = date("*t")
 	-- What is really DRAWN (IsVisible: the thing and its window are shown), not what the switch says (20 Dec 2026: the
 	-- first version said "logo: with the hat" while nothing was on screen).
-	local nDeco = 0
+	-- Every MH window has a decoration now: count them, and name only the ones drawn right now (open windows).
+	local nDeco, nClosed, nOff = 0, 0, 0
 	local names = {}
 	for _, d in pairs(decorated) do
 		nDeco = nDeco + 1
-		local state2 = d.deco:IsVisible() and "drawn" or (d.deco:IsShown() and "on, window closed" or "off")
-		names[#names + 1] = d.name .. " (" .. state2 .. ")"
+		if not d.deco:IsShown() then
+			nOff = nOff + 1
+		elseif not d.deco:IsVisible() then
+			nClosed = nClosed + 1
+		elseif (d.deco:GetAlpha() or 1) < 0.5 then
+			names[#names + 1] = d.name .. " (too small)"
+		else
+			names[#names + 1] = d.name .. " (drawn)"
+		end
 	end
+	names[#names + 1] = ("%d closed, %d off"):format(nClosed, nOff)
 	local hatList = {}
 	if not MinimapButton() then
 		hatList[#hatList + 1] = "minimap button: not found (hidden in Settings, or LibDBIcon missing)"
@@ -541,8 +559,7 @@ function ns.HandleXmasCommand(arg)
 		WinterOn() and "on" or "off", t.day, date("%b"), InSeason(t) and "yes" or "no",
 		WinterActive() and "ON" or "off"))
 	print(P .. ("  hats: %s; holly windows: %d (%s); buttons with snow: %d."):format(
-		#hatList > 0 and table.concat(hatList, ", ") or "none yet", nDeco,
-		#names > 0 and table.concat(names, ", ") or "none opened yet", nSnow))
+		#hatList > 0 and table.concat(hatList, ", ") or "none yet", nDeco, table.concat(names, ", "), nSnow))
 	print(P .. ("New Year countdown: switch %s; clock = your computer (%s); now: %s."):format(
 		CountdownOn() and "on" or "off", date("%d %b %H:%M:%S", Now()), state))
 	print(P .. ("  fireworks: %s. /mh xmas test = the last 10 seconds and the fireworks, now."):format(lastFire))

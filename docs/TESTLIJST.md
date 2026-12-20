@@ -39,6 +39,13 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 Nieuw bestand WinterTheme.lua en nieuwe plaatjes: **het spel helemaal herstarten**, een `/reload` is niet genoeg.
 ⚠️ Ronde 2 (20 dec, na Robs eerste test: hulst onzichtbaar, muts niet te zien, sneeuw over de letters): weer een nieuw
 plaatje (de losse muts) = **weer herstarten**.
+🔁 Ronde 3 (20 dec, Rob: *"ik vind de muts mooi maar staat net te ver af, verder hoort de hulst in de schermen, toch ? en
+de wat is nieuw heeft niets"*): `/reload` is genoeg (geen nieuwe bestanden).
+- [ ] Minimapknop: de muts zit nu óp het logo, linksboven, niet meer los ernaast.
+- [ ] Hulst in ÁLLE grotere MH-vensters, ook "What's new" (de changelog), Boss guide, Winter Veil, Settings en de andere vensters. De hoeken zijn ~1,5x groter en zitten duidelijk in de hoeken. Knoppen (ook de X) en kaarten liggen erbovenop.
+- [ ] Kleine vensters (meldingen, het nieuwjaarsklokje) krijgen géén hulst.
+- [ ] Het stippellint is weg: nu een dunne effen lijn langs de rand (Midnight goud, Forever koper).
+- [ ] "What's new": bovenaan staat 5.21.1 met twee regels over het winterjasje en het aftellen.
 - [ ] Minimapknop van MH: het gewone logo (schild met MH) met een grote rode kerstmuts schuin over de rand linksboven.
 - [ ] Midnight: het logo linksboven in het hoofdvenster heeft dezelfde muts. Ook de MH-knop op de QuickBar (als je die gebruikt).
 - [ ] Forever: het overzicht (`/mh`) heeft hulst in de vier hoeken, grotendeels BUITEN het venster, en een koperkleurig lint óp de rand. De titel "MIDNIGHT HELPER" en de X-knop blijven vrij.

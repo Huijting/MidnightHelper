@@ -4,6 +4,14 @@ local changelogFrame
 
 local CHANGELOG_ENTRIES = {
 	{
+		version = "5.21.1",
+		lines = {
+			-- 20 Dec 2026 (Rob via Sparring 20-12: "a en b"; "de wat is nieuw heeft niets"). Not tagged yet.
+			"CHANGELOG_5211_1",
+			"CHANGELOG_5211_2",
+		},
+	},
+	{
 		version = "5.21.0",
 		lines = {
 			-- 20 Dec 2026, prepared on Sparring 20-12 (Rob: "ben met je eens dat we klaar zijn voor de release maar toch wil

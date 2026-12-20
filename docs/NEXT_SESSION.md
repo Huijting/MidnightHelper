@@ -62,6 +62,15 @@
   hat_cut.py) schuin over de rand: minimapknop (LibDBIcon GetMinimapButton, ook als die na de login komt), Midnight-titel,
   QuickBar-MH-knop (nieuw: ns.WinterHatOnButton). logo_hat_128/256.tga weggehaald (Rob via Sparring, letterlijk
   *"ja op jouw advies"*; ze staan nog in de git-geschiedenis en in de ComfyUI-kluis).
+- 🔧 Kerstthema RONDE 3 (Rob via Sparring: *"ik vind de muts mooi maar staat net te ver af, verder hoort de hulst in de
+  schermen, toch ? en de wat is nieuw heeft niets"*). (1) Muts aan LibDBIcon's button.icon (17-18 px midden in de 31 px
+  knop, GEMETEN in Libs/LibDBIcon-1.0.lua r.608-614) i.p.v. de knophoek. (2) Hulst in ELK MH-venster: DialogPopup.lua
+  AttachScaling (de deur van alle benoemde MH-vensters) roept ns.WinterDecorate; kleine vensters (<260x160) en het
+  nieuwjaarsklokje niet. Hoeken 84 px, 30 px buiten de rand; deco op het frame-level van het venster zelf, dus knoppen
+  (ook de X) en kaarten liggen erboven. (3) Lint → effen lijn 2 px (goud/koper), Sparrings advies (Rob reageerde niet
+  apart: terugdraaien als hij het niet wil). ribbon_*.tga zijn nu ongebruikt (laten staan: weghalen = Robs ja).
+  (4) Changelog 5.21.1 + CHANGELOG_5211_1/_2 (Engels). /mh xmas telt vensters (drawn / too small / closed / off).
+  Test nep-klok 20/20 OK. `/reload` genoeg. Versie nog 5.21.0 in de toc; geen tag.
 - Controles site-chat (20 dec): (1) deDE Blackrock Depths = "Blackrocktiefen" GEMETEN (gamedata Map 230, Forever
   1.60.1.71542 deDE; positieve controle Map 189 = "Scharlachrotes Kloster"): onze tekst klopt, niets veranderd.
   (2) "Home page" in de 5.21.0-notes: GEMETEN (WindowStack.lua r.26/56) gaat de HOME-knop in Forever naar het
