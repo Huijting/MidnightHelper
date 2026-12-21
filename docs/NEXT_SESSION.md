@@ -1,6 +1,27 @@
 # Midnight Helper — waar we staan
 
 ## ▶▶▶ 21 dec (Bouwchat 21-12) — de stand
+- 📌 Robs besluiten (via Sparring 21-12): (1) volgende grote versie = **6.0 "Role Call"** zodra de rol-tips voor álle
+  dungeons + raids klaar zijn (letterlijk *"2 jouw advies"*); versienummer + tag pas na zijn letterlijke go.
+  (2) elke [MOET GEFIKST] van een wachter wordt dezelfde ochtend een Notion-kaartje "Bouwchat / Wacht op jou"
+  (letterlijk *"1 ja"*; Sparring maakt de kaartjes). Beide in IDEEEN.md.
+- ⏳ Rol-tips alle dungeons + raids: 12 porties (plan: P1 RFC/Thanes/Lordaeron/WC, P2 DM/SFK/Stocks, P3 BFD/Excavation/
+  Dalaran/Gnomer, P4 RFK/Drowned/RFD, P5 Krol/Ulda/ZF, P6 Mara/Alcaz/ST, P7 BRD, P8 DM(Dire Maul), P9 BRS+Blackmaw,
+  P10 Shaper+Scholo, P11 Strat, P12 raids Ony/Barrow/Hyjal). 291 bazen, 11 (SM) al klaar. Bestanden per portie:
+  docs/forever/ROLTIPS_P<n>_A/B_2026-12-21.md. P1 + P2 ronde A gestart 21 dec.
+  Gereedschap (scratchpad Bouwchat 21-12, herbruikbaar; kopieer naar je eigen scratchpad): `roles_insert.py <map.txt>
+  [--write]` (regel per baas `<KEY>_<n> | tank = {...}, ...`, zet `roles =` na de tip-regel, weigert dubbelen) en
+  `roles_check.lua/.py` (elke roles-sleutel: bestaat in enUS, %s-aantal = args in alle 7 talen, {npc=} = baas op
+  dezelfde pagina). ⚠️ `{npc=}` geeft ALLEEN de naam van een BAAS van die pagina (RoleText); bijdieren dus als gewoon
+  woord ("the bats"), spellnamen via spell-id.
+  ⚠️ Twee ronde-B-agenten tegelijk = botsing op probe_job.txt (gamedata). B's dus na elkaar; ronde A mag parallel.
+- ✅ GEBOUWD portie 2 (DM, SFK, Stockade): B = docs/forever/ROLTIPS_P2_B_2026-12-21.md (36 CONFIRMED, 14 WEAKEN met
+  nieuwe tekst, 0 WRONG, 5 UNSURE eruit; 47/47 spell-ids in Forever DB2 71542, controle 8690). 50 rol-tips op 21 bazen
+  (Razorclaw, Bruegal: geen). enUS + nlNL door mij, de/fr/es/pt/ru door mh-writer. Bijdieren als gewoon woord (Watchmen,
+  Blackguards, papegaai, vleermuizen, voidwalkers); Hamhock "lightning spell" (id 421 niet zeker: 2,5 s in DB2, bron
+  zegt 2 s). FOUT IN ONZE TEKST hersteld (B): FDG_SFK_8_D3 "often the tank" weg, in 7 talen (bronnen: willekeurige
+  speler). OPEN (B, onzeker, niet aangeraakt): FDG_SFK_9_D2/_T (Deathsworn Captain "two helpers"; 1 bron),
+  FDG_SFK_1_D1 (drain op de tank? bronnen "a player"), FDG_SFK_5_D1 (aantal vleermuizen), FDG_DM_6_T (doodvolgorde).
 - ✅ GEBOUWD (a) rolkeuze in de Forever Boss guide (Sparring 21-12 "Start (a)", grond Robs zin van 20 dec hieronder).
   GEMETEN eerst: What to press bewaart zijn keuze in `ns.db.foreverOrderView[GUID]` = index in ROLES[token], alleen
   voor Druid/Priest/Paladin/Shaman (ROLE_BUTTONS), aan/uit via `ns.db.foreverOrderRoleBtns` (Quiet helpers).

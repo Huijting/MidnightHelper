@@ -551,6 +551,8 @@ for k, v in pairs({
 	-- 11 Dec 2026, pull light: rare = "rara" on esMX (esES "poco común"), same as FRARE_* above (MAP_LEGEND_RARE "Rara").
 	FPULL_R_RARE = "Criatura rara: algo más fuerte que un monstruo normal.",
 	FPULL_SW_DESC = "Fuera de combate, cuando tu objetivo es un monstruo: una luz pequeña encima de su placa de nombre (si no se ve ninguna placa de nombre: sobre tu marco de objetivo). Verde = fácil, naranja = cuidado, rojo = arriesgado. Pasa el ratón por encima para ver por qué: el nivel, élite o rara, otros enemigos cerca de ti, tu salud y tu maná. No aparece si la propia comprobación de pull de Scoutkin está activada.",
+	-- 21 Dec 2026, role tips portion 2: dungeon = "calabozo" on esMX (esES "mazmorra"), same as FWB_SW_DESC above.
+	FDG_DM_7_RT = "Saca a %s del barco hacia la salida del calabozo, lejos de los élites de la cubierta inferior.",
 }) do
 	es[k] = v
 end

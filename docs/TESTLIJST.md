@@ -35,6 +35,13 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 21 dec (rol-tips portie 2: Deadmines, Shadowfang Keep, Stockade) — FOREVER (`/reload` is genoeg)
+Open `/mh bosses` en kies **The Deadmines**, **Shadowfang Keep** of **The Stockade**. Nu staan de rolknoppen ook bij deze drie.
+- [ ] Open een baaskaartje: onder de Tip staat een regel voor jouw rol (goud streepje), en "Tips for the other roles" met de rest. Klik een andere rolknop: de bovenste regel wisselt mee.
+- [ ] Spell- en baasnamen in de tips zijn die van jouw spel, geen "?" (bv. Gilnid: "While Molten Metal is on you …"; Captain Greenskin: "Cure Poisoned Harpoon on the tank …"; Arugal: "Don't attack an ally under Arugal's Curse …").
+- [ ] Sommige rollen ontbreken met opzet (de bronnen waren het niet eens): o.a. VanCleef damage (de stun-truc), Miner Johnson damage, Gilnid damage, Nandos healer, Deathsworn Captain tank. Razorclaw en Bruegal hebben geen rol-tips.
+- [ ] Arugal: de regel over de worgen-vloek zegt nu "Turns a player into a worgen …" (zonder "often the tank"; de bronnen zeggen een willekeurige speler).
+
 ## 21 dec (naam-veiligheid voor Forever 1.60.2) — MIDNIGHT + FOREVER (`/reload` is genoeg)
 Onzichtbare reparatie: niets ziet er anders uit. Alleen nakijken dat er niets kapot ging.
 - [ ] Forever: `/mh charkey` werkt zoals altijd (per module een sleutel). Geen foutmelding na een `/reload`.

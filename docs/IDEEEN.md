@@ -26,6 +26,16 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Volgende grote versie: 6.0 "Role Call" (Rob, 21 dec) — ✅ JA op de naam (Rob via Sparring 21-12, letterlijk: *"2 jouw advies"*; Sparrings advies: 6.0 "Role Call", zodra de rol-tips voor alle dungeons en raids klaar zijn)
+- Wat: de release waarin de rol-tips (tank / healer / damage) voor alle Forever-dungeons en -raids uitkomen, samen met de rolkeuze in de Boss guide.
+- Wanneer: pas als alle 12 porties rol-tips klaar zijn. Versienummer en tag wachten op Robs letterlijke go.
+- Spel: F (de rol-tips) · Voor wie: N+V (AFGELEID).
+
+### Meldingen van de wachters: elke [MOET GEFIKST] een Notion-kaartje (Rob, 21 dec) — ✅ JA (Rob via Sparring 21-12, letterlijk: *"1 ja"*)
+- Wat: elke [MOET GEFIKST] van een wachter (zoals API_WATCH) wordt dezelfde ochtend een kaartje "Bouwchat / Wacht op jou" op het Notion-bord, zodat het niet blijft liggen.
+- Wie: Sparring regelt de kaartjes; de bouwchat pakt ze op.
+- Aanleiding: de drie Forever-1.60.2-punten van 20 dec bleven liggen (melding ging alleen naar de sparring-chat).
+
 ### Forever bazengids: rol kiezen in de gids, zoals in What to press (Rob, 20 dec) — ✅ JA, MORGEN 21 dec (Rob via Sparring 20-12, letterlijk: *"het ziet er goed uit, maar ik wil het graag ook dynamisch kunnen veranderen van rol, bij what 2 press kan ik al de rol kiezen."* en *"onthoud dit voor morgen want we gaan slapen"*) · GEBOUWD 21 dec (a), wacht op test (TESTLIJST "21 dec (Boss guide: zelf je rol kiezen)")
 - Wat: in de bazengids een rolkeuze (tank / healer / damage) die bepaalt welke rol-tip bovenaan staat.
 - Hoe: dezelfde knop en stijl als de rolknoppen in What to press (ForeverHowToPlay.lua: ns.IsForeverOrderRoleButtonsOn, ns.ForeverOrderRoleClick). Is die keuze daar al opgeslagen, dan deelt de gids diezelfde keuze (eerst meten waar en hoe hij bewaard wordt).
