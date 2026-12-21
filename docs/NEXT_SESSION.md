@@ -1,6 +1,10 @@
 # Midnight Helper — waar we staan
 
 ## ▶▶▶ 21 dec (Bouwchat 21-12) — de stand
+- ✅ GETEST 21 dec (Rob via Sparring 21-12): rolknoppen in de gids, rol-tips (porties 1–11), zoeken = klein kaartje,
+  rol-regel + rolknoppen op het kaartje (*"helemaal goed gekeurd :)"*). TESTLIJST 18 regels afgevinkt, IDEEEN op Af,
+  Notion-kaartjes 43d3… en 43c3… op Af. Nog open: rol-tip in een echte raid, baas zonder rol-tips (geen knoppen),
+  slaapzak-regel, schadecijfers-schakelaar, naam-guard.
 - 📌 Robs besluiten (via Sparring 21-12): (1) volgende grote versie = **6.0 "Role Call"** zodra de rol-tips voor álle
   dungeons + raids klaar zijn (letterlijk *"2 jouw advies"*); versienummer + tag pas na zijn letterlijke go.
   (2) elke [MOET GEFIKST] van een wachter wordt dezelfde ochtend een Notion-kaartje "Bouwchat / Wacht op jou"

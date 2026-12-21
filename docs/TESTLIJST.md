@@ -36,21 +36,24 @@ gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met 
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
 ## 21 dec (rolknoppen op het kleine kaartje) — FOREVER (`/reload` is genoeg)
-- [ ] Zoek op een baas met rol-tips (bv. `Whitemane`) of target er een in een dungeon: links onderaan het kaartje, naast de knop "Boss guide", staan kleine rolknoppen (bv. Healer en Damage bij een Priest). Het kaartje wordt er niet groter van.
-- [ ] Klik een andere rol: de rol-regel op het kaartje wisselt meteen, de knop krijgt een goud vlak. Nog eens klikken: weer automatisch.
-- [ ] Het is dezelfde keuze als in de grote gids en What to press: open daarna What to press of de gids, daar staat dezelfde rol.
+✅ GEZIEN 21 dec (Rob via Sparring 21-12, letterlijk: *"helemaal goed gekeurd :)"*). Afgevinkt wat dat dekt; de rest blijft open.
+- [x] Zoek op een baas met rol-tips (bv. `Whitemane`) of target er een in een dungeon: links onderaan het kaartje, naast de knop "Boss guide", staan kleine rolknoppen (bv. Healer en Damage bij een Priest). Het kaartje wordt er niet groter van.
+- [x] Klik een andere rol: de rol-regel op het kaartje wisselt meteen, de knop krijgt een goud vlak. Nog eens klikken: weer automatisch.
+- [x] Het is dezelfde keuze als in de grote gids en What to press: open daarna What to press of de gids, daar staat dezelfde rol.
 - [ ] Een baas zonder rol-tips (bv. Razorclaw): geen knoppen op het kaartje.
 
 ## 21 dec (zoeken op een baas = het kleine kaartje) — FOREVER (`/reload` is genoeg)
-- [ ] Zoek in de Forever-zoekbalk op een baas, bv. `Taragaman`, en klik de treffer: een klein los kaartje met alleen Taragaman (met de regel voor jouw rol), niet de grote gids. Ook buiten een dungeon, en het kaartje staat bóven het MH-venster.
+✅ GEZIEN 21 dec (Rob via Sparring 21-12, letterlijk: *"krijg inderdaad het kleine kaartje"*). Afgevinkt wat dat dekt; de rest blijft open.
+- [x] Zoek in de Forever-zoekbalk op een baas, bv. `Taragaman`, en klik de treffer: een klein los kaartje met alleen Taragaman (met de regel voor jouw rol), niet de grote gids. Ook buiten een dungeon, en het kaartje staat bóven het MH-venster.
 - [ ] Klik op het kaartje de knop "Boss guide": de grote gids opent op Ragefire Chasm met Taragaman open; het kaartje gaat weg.
 - [ ] Zoek op een dungeon of raid (bv. `Ragefire`) of op een item: dat opent nog steeds de grote gids.
 - [ ] Een baas targetten buiten een dungeon geeft nog steeds GEEN kaartje (alleen een zoektreffer doet dat).
 - [ ] `/mh bosses check` direct na de zoektreffer: "last decision: search hit: Taragaman the Hungerer (shown anywhere …)".
 
 ## 21 dec (rol-tip op het kleine baaskaartje) — FOREVER (`/reload` is genoeg)
+✅ GEZIEN 21 dec (Rob via Sparring 21-12, letterlijk: *"helemaal goed gekeurd :)"*). Afgevinkt wat dat dekt; de rest blijft open.
 In een dungeon (of raid) een baas targetten: het kleine kaartje (rechtsboven) komt.
-- [ ] Onder de Tip staat nu ook één regel voor jouw rol, met de rolnaam ervoor (bv. "Healer: …"). Geen regels voor de andere rollen.
+- [x] Onder de Tip staat nu ook één regel voor jouw rol, met de rolnaam ervoor (bv. "Healer: …"). Geen regels voor de andere rollen.
 - [ ] Kies in de Boss guide (of What to press) een andere rol en target de baas opnieuw: de regel op het kaartje wisselt mee.
 - [ ] Een baas zonder rol-tips (bv. Razorclaw in Shadowfang Keep): het kaartje is zoals vroeger.
 - [ ] In een raid: ook daar komt het kaartje met je rol-regel (offline getest; in het spel nog niet).
@@ -64,75 +67,86 @@ Open `/mh bosses`, onder **Raids**. Zelfde werking als bij de dungeons.
 - [ ] Well of Sorrow: de Tip zegt nu "It is a damage race against an enrage." (geen "about 4 minutes" meer: Blizzard-hotfix 16 dec maakte de enrage later).
 
 ## 21 dec (rol-tips portie 11: Stratholme) — FOREVER (`/reload` is genoeg)
+✅ GEZIEN 21 dec (Rob via Sparring 21-12, letterlijk: *"alles ziet er supergoed uit. Netjes gaat alles van tank naar ... damage als we knopjes drukken"*). Afgevinkt wat dat dekt; de rest blijft open.
 Open `/mh bosses` en kies **Stratholme** (tabs Main Gate / Service Gate). Zelfde werking als bij portie 2.
-- [ ] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
+- [x] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
 - [ ] Namen komen uit jouw spel, geen "?" (bv. Hearthsinger Forresten: "Dispel his Enchanting Lullaby at once …").
 - [ ] Postmaster Malown: "Fears one player at a time and curses players." (eerst: de hele groep). Maleki: "Traps a player in a block of ice that cannot be dispelled; if that is the tank, …" (eerst: altijd de tank).
 - [ ] Skul, Crimson Hammersmith, Stonespine en Black Guard Swordsmith hebben geen rol-tips (geen zekere bron).
 
 ## 21 dec (rol-tips portie 10: Shaper's Terrace, Scholomance) — FOREVER (`/reload` is genoeg)
+✅ GEZIEN 21 dec (Rob via Sparring 21-12, letterlijk: *"alles ziet er supergoed uit. Netjes gaat alles van tank naar ... damage als we knopjes drukken"*). Afgevinkt wat dat dekt; de rest blijft open.
 Open `/mh bosses` en kies **Shaper's Terrace** of **Scholomance**. Zelfde werking als bij portie 2.
-- [ ] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
+- [x] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
 - [ ] Namen komen uit jouw spel, geen "?" (bv. Darkmaster Gandling: "Remove his Curse of the Darkmaster quickly."; Vectus: "If Marduk Blackpool joins, kill Vectus first …").
 - [ ] Vitrix: de Tip zegt nu "Ranged players and the healer stay more than 10 yards from the tank; melee may stay in, …" (eerst moest iedereen behalve de tank weg; 5 bronnen zeggen dat melee mag blijven).
 
 ## 21 dec (rol-tips portie 9: Blackrock Spire, Blackmaw Hold) — FOREVER (`/reload` is genoeg)
+✅ GEZIEN 21 dec (Rob via Sparring 21-12, letterlijk: *"alles ziet er supergoed uit. Netjes gaat alles van tank naar ... damage als we knopjes drukken"*). Afgevinkt wat dat dekt; de rest blijft open.
 Open `/mh bosses` en kies **Blackrock Spire** (tabs Lower / Upper) of **Blackmaw Hold**. Zelfde werking als bij portie 2.
-- [ ] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
+- [x] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
 - [ ] Namen komen uit jouw spel, geen "?" (bv. Mother Smolderweb: "Cure Mother's Milk, except on a player who needs it for the quest."; Rend: "… a second tank picks up Warchief Rend Blackhand …").
 - [ ] Blackmaw: de nummers lopen daar anders dan de lijst. Controle: Varrox (stuk verderop) heeft tank- en healer-tips over pools en een explosie.
 - [ ] Varrox: de Tip zegt nu "The pulled player must walk to him; once free, move away from the group; …" (eerst stond er dat hij meteen wegrent; DB2 + 4 bronnen: hij wordt naar de baas getrokken).
 
 ## 21 dec (rol-tips portie 8: Dire Maul) — FOREVER (`/reload` is genoeg)
+✅ GEZIEN 21 dec (Rob via Sparring 21-12, letterlijk: *"alles ziet er supergoed uit. Netjes gaat alles van tank naar ... damage als we knopjes drukken"*). Afgevinkt wat dat dekt; de rest blijft open.
 Open `/mh bosses` en kies **Dire Maul** (tabs East / North / West). Zelfde werking als bij portie 2.
-- [ ] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
+- [x] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
 - [ ] Namen komen uit jouw spel, geen "?" (bv. Captain Kromcrush: "… Mortal Cleave lowers the healing …"; Cho'Rush: "… holds him away from King Gordok …").
 - [ ] Sommige bazen missen een rol met opzet (bronnen oneens, of de tip zei hetzelfde als de Tip): o.a. Hydrospawn healer, Zevrim tank, Tendris healer, Kalendris tank.
 
 ## 21 dec (rol-tips portie 7: Blackrock Depths) — FOREVER (`/reload` is genoeg)
+✅ GEZIEN 21 dec (Rob via Sparring 21-12, letterlijk: *"alles ziet er supergoed uit. Netjes gaat alles van tank naar ... damage als we knopjes drukken"*). Afgevinkt wat dat dekt; de rest blijft open.
 Open `/mh bosses` en kies **Blackrock Depths**. Zelfde werking als bij portie 2.
-- [ ] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
+- [x] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
 - [ ] Namen komen uit jouw spel, geen "?" (bv. Emperor Dagran Thaurissan: "During Avatar of Flame he is immune to magic …"; Princess Moira: "… Keep her apart from Emperor Dagran Thaurissan …").
 - [ ] De Emperor: de regel zegt nu "… fire on his blows, a stun, and now and then …" ("a stun on the tank" weg: wie de stun krijgt, is betwist).
 - [ ] Met opzet geen rol-tips: Ring of Law, Ribbly Screwspigot. Een paar bazen missen een rol omdat de tip hetzelfde zei als de Tip.
 
 ## 21 dec (rol-tips portie 6: Maraudon, Alcaz Prison, Sunken Temple) — FOREVER (`/reload` is genoeg)
+✅ GEZIEN 21 dec (Rob via Sparring 21-12, letterlijk: *"alles ziet er supergoed uit. Netjes gaat alles van tank naar ... damage als we knopjes drukken"*). Afgevinkt wat dat dekt; de rest blijft open.
 Open `/mh bosses` en kies een van deze drie. Zelfde werking als bij portie 2.
-- [ ] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
+- [x] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
 - [ ] Maraudon heeft wings (tabs): kijk bij Tinkerer Gizlock (paarse kant) dat zijn tips over bommen gaan ("Hunters: keep your pet back …"), en bij Lord Vyletongue over de doodvolgorde. (De nummers in Maraudon lopen anders dan de lijst; dit is de controle dat de tips bij de goede baas staan.)
 - [ ] Blazeroar (Alcaz): de regel zegt nu "… she turns into a dragon …" (zonder kleur: de bronnen zeggen rood of zwart).
 - [ ] Noxxion heeft geen damage-tip (die zei hetzelfde als de Tip). Ook Katerina heeft alleen een healer-tip.
 
 ## 21 dec (rol-tips portie 5: Krol'dok Stronghold, Uldaman, Zul'Farrak) — FOREVER (`/reload` is genoeg)
+✅ GEZIEN 21 dec (Rob via Sparring 21-12, letterlijk: *"alles ziet er supergoed uit. Netjes gaat alles van tank naar ... damage als we knopjes drukken"*). Afgevinkt wat dat dekt; de rest blijft open.
 Open `/mh bosses` en kies een van deze drie. Zelfde werking als bij portie 2.
-- [ ] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
+- [x] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
 - [ ] Namen komen uit jouw spel, geen "?" (bv. Overseer Mugg: "Save your defensive cooldowns for his last weapon set, Set of Mauls."; Sergeant Bly: "… and Sergeant Bly last.").
 - [ ] Helpers die geen baas zijn staan er als gewoon woord ("the shield dwarf", "the wolf"), niet met hun naam.
 - [ ] Met opzet weggelaten (bronnen oneens): o.a. Kroog healer, Revelosh damage. Sandarr Dunereaver heeft geen rol-tips.
 
 ## 21 dec (rol-tips portie 4: Razorfen Kraul, The Drowned City, Razorfen Downs) — FOREVER (`/reload` is genoeg)
+✅ GEZIEN 21 dec (Rob via Sparring 21-12, letterlijk: *"alles ziet er supergoed uit. Netjes gaat alles van tank naar ... damage als we knopjes drukken"*). Afgevinkt wat dat dekt; de rest blijft open.
 Open `/mh bosses` en kies een van deze drie. Zelfde werking als bij portie 2.
-- [ ] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
+- [x] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
 - [ ] Namen komen uit jouw spel, geen "?" (bv. Zul'Alai: "Save a defensive cooldown for Undying Oath …"). Sommige tips zeggen met opzet een gewoon woord ("his lightning spell"), omdat het precieze spell-id niet zeker was.
 - [ ] Blind Hunter: de regel over de vleermuizen zegt nu "… he and the bats silence casters close by." (eerst alleen de vleermuizen). Blind Hunter heeft geen rol-tips (ze zeiden hetzelfde als de Tip).
 - [ ] Met opzet weggelaten (bronnen oneens): o.a. Roogug healer, Aggem healer, Umbra damage. Braxton heeft geen rol-tips.
 
 ## 21 dec (rol-tips portie 3: Blackfathom Deeps, Excavation Site, City of Dalaran, Gnomeregan) — FOREVER (`/reload` is genoeg)
+✅ GEZIEN 21 dec (Rob via Sparring 21-12, letterlijk: *"alles ziet er supergoed uit. Netjes gaat alles van tank naar ... damage als we knopjes drukken"*). Afgevinkt wat dat dekt; de rest blijft open.
 Open `/mh bosses` en kies een van deze vier. Zelfde werking als bij portie 2.
-- [ ] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
+- [x] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
 - [ ] Namen komen uit jouw spel, geen "?" (bv. Lady Sarevess: "Face her away from the group: her Forked Lightning …").
 - [ ] Met opzet weggelaten (bronnen oneens): o.a. Gelihast tank, Aku'mai damage, Highland Horror healer, Arcane Anomaly damage, Mana Devourer damage. Arcane Anomaly, Grubbis en Viscous Fallout hebben geen rol-tips.
 - [ ] Old Serra'kis: de regel zegt nu alleen "The whole fight is under water." ("No special moves" is weg: de bronnen zijn het 2 tegen 2 oneens).
 
 ## 21 dec (rol-tips portie 1: Ragefire Chasm, Hall of Thanes, Ruins of Lordaeron, Wailing Caverns) — FOREVER (`/reload` is genoeg)
+✅ GEZIEN 21 dec (Rob via Sparring 21-12, letterlijk: *"alles ziet er supergoed uit. Netjes gaat alles van tank naar ... damage als we knopjes drukken"*). Afgevinkt wat dat dekt; de rest blijft open.
 Open `/mh bosses` en kies een van deze vier. Zelfde werking als bij portie 2 hieronder.
-- [ ] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
+- [x] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
 - [ ] Namen komen uit jouw spel, geen "?" (bv. Jergosh: "Interrupt his Immolate …"; Viktor the Vile: "… five waves come before Viktor the Vile himself").
 - [ ] Met opzet weggelaten (bronnen oneens): o.a. Plunder tank (de charge), Faldrim damage, Kresh tank, Deviate Faerie Dragon healer. Lordaeron Captain en Deviate Faerie Dragon hebben geen rol-tips.
 
 ## 21 dec (rol-tips portie 2: Deadmines, Shadowfang Keep, Stockade) — FOREVER (`/reload` is genoeg)
+✅ GEZIEN 21 dec (Rob via Sparring 21-12, letterlijk: *"alles ziet er supergoed uit. Netjes gaat alles van tank naar ... damage als we knopjes drukken"*). Afgevinkt wat dat dekt; de rest blijft open.
 Open `/mh bosses` en kies **The Deadmines**, **Shadowfang Keep** of **The Stockade**. Nu staan de rolknoppen ook bij deze drie.
-- [ ] Open een baaskaartje: onder de Tip staat een regel voor jouw rol (goud streepje), en "Tips for the other roles" met de rest. Klik een andere rolknop: de bovenste regel wisselt mee.
+- [x] Open een baaskaartje: onder de Tip staat een regel voor jouw rol (goud streepje), en "Tips for the other roles" met de rest. Klik een andere rolknop: de bovenste regel wisselt mee.
 - [ ] Spell- en baasnamen in de tips zijn die van jouw spel, geen "?" (bv. Gilnid: "While Molten Metal is on you …"; Captain Greenskin: "Cure Poisoned Harpoon on the tank …"; Arugal: "Don't attack an ally under Arugal's Curse …").
 - [ ] Sommige rollen ontbreken met opzet (de bronnen waren het niet eens): o.a. VanCleef damage (de stun-truc), Miner Johnson damage, Gilnid damage, Nandos healer, Deathsworn Captain tank. Razorclaw en Bruegal hebben geen rol-tips.
 - [ ] Arugal: de regel over de worgen-vloek zegt nu "Turns a player into a worgen …" (zonder "often the tank"; de bronnen zeggen een willekeurige speler).
@@ -145,9 +159,10 @@ Onzichtbare reparatie: niets ziet er anders uit. Alleen nakijken dat er niets ka
 - [ ] Midnight: de Great Vault-herinnering noemt je character bij naam als de vault klaar staat.
 
 ## 21 dec (Boss guide: zelf je rol kiezen) — FOREVER (`/reload` is genoeg)
+✅ GEZIEN 21 dec (Rob via Sparring 21-12, letterlijk: *"alles ziet er supergoed uit. Netjes gaat alles van tank naar ... damage als we knopjes drukken"*). Afgevinkt wat dat dekt; de rest blijft open.
 Open `/mh bosses` en kies **Scarlet Monastery** (de enige dungeon met rol-tips). Neem een class met 2 of 3 rollen (bv. Priest, Paladin, Druid, Shaman, Warrior).
-- [ ] Rechts op de regel met de dungeonnaam staan knoppen met de rolnamen van jouw spel (bv. "Healer" en "Damage" bij een Priest; een Warrior ziet "Tank" en "Damage"). De rol die nu getoond wordt, is de lichte knop.
-- [ ] Klik een andere rol: bovenaan elk open baaskaartje staat nu de tip voor die rol. De knop krijgt ook een goud vlak (= door jou gekozen).
+- [x] Rechts op de regel met de dungeonnaam staan knoppen met de rolnamen van jouw spel (bv. "Healer" en "Damage" bij een Priest; een Warrior ziet "Tank" en "Damage"). De rol die nu getoond wordt, is de lichte knop.
+- [x] Klik een andere rol: bovenaan elk open baaskaartje staat nu de tip voor die rol. De knop krijgt ook een goud vlak (= door jou gekozen).
 - [ ] Klik dezelfde knop nog eens: het goud verdwijnt, de gids kiest weer zelf (je groepsrol, anders je talenten).
 - [ ] Eén keuze voor allebei: kies in de gids "Damage" als Priest, open **What to press**: daar staat Shadow gekozen. Klik daar een andere rol (bv. Holy): de gids toont meteen de Healer-tip.
 - [ ] Muis op een rolknop: uitleg (klik = deze rol; nu getoond omdat jij hem koos / vanzelf).
