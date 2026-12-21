@@ -28,6 +28,7 @@ from Retail to **Forever** and install it there as well. You get help made for l
   come first, with *Wear it* and *Not this one*. Next to your money you see your free bag slots and how worn your gear
   is (click it for the nearest vendor who repairs), and a button opens *How you play*. Hunters see their pet there: its
   level, XP and free Training Points, what it can learn right now with Beast Training, or where the next rank comes from.
+  Carry a Cozy Sleeping Bag? It tells you when the bag is ready again and its Well-Rested buff is gone.
 - **Search, Find and the arrow**: type a trainer, shop, dungeon, class quest or place in the search bar. *Find* lists
   trainers, weapon masters, shops, the bank, the auction house, mailboxes, inns, vendors who repair, zeppelins, boats,
   flight masters and the rares worth the trip, nearest first. The arrow takes the quickest way: the flight paths you
@@ -38,7 +39,8 @@ from Retail to **Forever** and install it there as well. You get help made for l
   greets a new character.
 - **Rares and dying**: a window when a rare comes into sight (target it, show it in Find, set a waypoint), the rare in
   3D, and what you looted from it before. After you die: how far your corpse is, the run as a ghost, what the Spirit
-  Healer costs, and an arrow to your corpse.
+  Healer costs, and an arrow to your corpse. Died in a dungeon or raid? The arrow goes to its nearest entrance; at The
+  Barrow Deeps' Winterspring entrance MH tells you about the ghostly Fallen Warden who sends your spirit on.
 
 #### Your class
 
@@ -123,10 +125,14 @@ from Retail to **Forever** and install it there as well. You get help made for l
 
 #### Dungeons and groups
 
-- **A boss guide for all 28 dungeons**, because WoW Forever has no Dungeon Journal: who the bosses are, what they do,
-  one tip per boss and the items worth knowing. Hover a boss to see him in 3D; target one in a dungeon and a small
-  card shows his tip. The raids are in it too (Onyxia's Lair, The Barrow Deeps, Hyjal Summit), and the guide was
-  checked again in December against the newest guides, with spell names in your game's language.
+- **A boss guide for all 28 dungeons and 3 raids** (Onyxia's Lair, The Barrow Deeps, Hyjal Summit), because WoW
+  Forever has no Dungeon Journal: who the bosses are, what they do, and the items worth knowing, with a tab per wing
+  and every boss on a card you can fold open or shut. Spell names are in your game's language.
+- **Role Call: a tip for your role.** Every boss has a tip for Tanks, Healers and Damage dealers, and the guide shows
+  yours first. Pick your role yourself with the buttons in the guide: it is the same choice as in *What to press*,
+  so picking it in one place changes the other too. Search for a boss in the search bar, or target one in a dungeon,
+  and a small card shows only that boss with the tip for your role, with small role buttons of its own. Hover a boss
+  to see him in 3D.
 - **Dungeons & group**: which dungeons fit your level, the way to their entrance, your raid lockouts, and a *Quests*
   button per dungeon with what to pick up first and from whom. Have the QuestieDB addon? MH then uses its places where
   it has none of its own. MH warns you when nobody gets XP because someone in the group is more than 12 levels above
@@ -160,6 +166,8 @@ from Retail to **Forever** and install it there as well. You get help made for l
   screen says so. In Forever it is a window that stays until you choose: what you gain in big letters, a big icon to
   wear it, or *Not this one*. Rather have the short message, or nothing? Choose *Window*, *Notice* or *Off* in the
   settings.
+- **Damage numbers over enemies**: one switch turns the game's own floating damage and healing numbers on or off
+  (Midnight: Settings; Forever: Quiet helpers). It shows the game's real setting and waits until a fight is over.
 - **Top macros per class and spec**, ready to make with one click.
 - **One window at a time**: opening a Midnight Helper window closes the others, with **Back** and **Home** to go
   where you were. Rather keep several open? There is a setting for that.
