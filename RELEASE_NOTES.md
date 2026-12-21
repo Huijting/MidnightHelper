@@ -1,14 +1,19 @@
-# Midnight Helper 5.21.1
+# Midnight Helper 6.0.0 — Role Call
 
-A winter look and a New Year countdown, in both games. Restart the game after updating (a `/reload` is not enough: there are new files).
+Tips for your role, for every boss in WoW Forever. Restart the game after updating (a `/reload` is not enough: there is a new file).
 
 Want updates sooner? There are regular beta versions. In the CurseForge app, open Midnight Helper and set the release type to **Beta**. Then you get new things first and can help test: `/mh report`, a comment on CurseForge, or the form on midnighthelper.com.
 
-## Both games
-
-- **Winter look (15 December to 2 January).** Holly in the corners of the Midnight Helper windows, a thin gold (Midnight) or copper (Forever) line along their edge, a Christmas hat on the Midnight Helper logo, and a little snow on the buttons. Buttons stay on top and text stays readable. After 2 January it is gone by itself. Don't want it? Switch off **Winter look** in Settings (Midnight) or Quiet helpers (WoW Forever).
-- **New Year countdown.** On 31 December from 22:00, a small clock counts down to midnight, with fireworks at 0:00. It uses your computer's clock, so it is midnight where you are. It stays away while you are in a fight, or in a dungeon, delve or raid. Drag the clock to move it, right-click to hide it for the night. Switch: **New Year countdown**.
-
 ## WoW Forever
 
-- **Where the Winter Veil steps are.** The 5.21.0 notes said "the Home page". To be exact: the steps are in the **This week in Forever** list, and the **This week** card on the Now page has a button that opens the Winter Veil guide. You can also type `/mh winterveil`.
+- **Role Call: a tip for your role.** Every boss in all 28 dungeons and the 3 raids (Onyxia's Lair, The Barrow Deeps, Hyjal Summit) now has a tip for Tanks, Healers and Damage dealers. The boss guide shows the one for your role first.
+- **Pick your role yourself.** Buttons on the dungeon's name line in the boss guide switch between Tank, Healer and Damage (only the roles your class can play). It is the same choice as in **What to press**: pick it in one place and the other follows. Click it again to go back to automatic.
+- **A calmer boss guide.** A tab per wing, and every boss is a card you can fold open or shut. Your target opens by itself.
+- **The small boss card.** Search for a boss in the Forever search bar and a small card opens with only that boss and the tip for your role. The card you get when you target a boss in a dungeon shows it too. Both have small role buttons.
+- **Your sleeping bag is ready.** Do this now tells you when your Cozy Sleeping Bag is ready again and its Well-Rested buff is gone: unroll it for +3% experience.
+- **Winter Veil, step 1 for the Horde.** The Winter Veil guide (`/mh winterveil`) now points the Horde to the Wonderform Operator in Durotar, by the zeppelin tower outside Orgrimmar. Both sides also get an arrow to Powderfuse Port in Riverglades, where the goblins fixed their Winter Wonderform.
+- **Died in The Barrow Deeps?** The death window now also knows the Winterspring entrance, and tells you about the ghostly Fallen Warden there: talk to him as a ghost and he sends your spirit to the raid's other entrance.
+
+## Both games
+
+- **Damage numbers over enemies.** A switch that turns the game's own floating damage and healing numbers on or off. Midnight: Settings. WoW Forever: Quiet helpers. It shows the game's real setting, and in a fight it waits until the fight is over.

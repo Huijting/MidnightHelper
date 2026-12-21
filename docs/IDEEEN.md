@@ -31,7 +31,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Wanneer: pas als alle 12 porties rol-tips klaar zijn. Versienummer en tag wachten op Robs letterlijke go.
 - Spel: F (de rol-tips) · Voor wie: N+V (AFGELEID).
 
-### Forever Winter Veil-gids: Wonderform Operator voor de Horde + Powderfuse Port (21 dec) — ✅ JA (Rob via Sparring 21-12, letterlijk: *"we doen ze allemaal voor deze release"*) · GEBOUWD 21 dec, wacht op test (TESTLIJST "21 dec (Winter Veil: Wonderform …)")
+### Forever Winter Veil-gids: Wonderform Operator voor de Horde + Powderfuse Port (21 dec) — ✅ JA (Rob via Sparring 21-12, letterlijk: *"we doen ze allemaal voor deze release"*) · GEBOUWD 21 dec · ✅ AF 21 dec (Rob via Sparring 21-12, letterlijk: *"1 en 2 oke"*)
 - Aanleiding: Forever-hotfix 18 dec ("The goblins of Powderfuse Port have fixed their Winter Wonderform"); REGIE 21 dec: Powderfuse 0× in `ForeverWinterVeil.lua`; stap 1 had geen pin voor de Horde.
 - Gebouwd: pin Durotar 50.0,13.5 bij de zeppelintoren (3 bronnen, ~) en Powderfuse Port 77.8,56.2 (1 bron met coördinaat, ~), beide npc 15732. Horde-tekst FWV_PRESENTS_H in 7 talen + esMX; "Durotar"/"Orgrimmar" per taal GEMETEN (AreaTable 14/1637, wowf 1.60.1.71542).
 - NIET gemeten: of de Operator in Forever de quest geeft (Classic-data zegt ja), en de exacte plekken.
@@ -48,7 +48,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Daarna (b): dezelfde rol-tips-aanpak (ronde A + B) op de andere dungeons, per stap na Robs ja.
 - Spel: F · Voor wie: N+V (AFGELEID).
 
-### Schakelaar "Damage numbers over enemies", beide spellen (Rob, 20 dec) — ✅ JA (Rob via Sparring 20-12, letterlijk: *"vliegende cijfers zijn weg met die 2 commando's reload was niet nodig, kunnen we dat als een knop in de settings zetten zodat de user ze aan en uit kunnen zetten ?"*) · GEBOUWD 20 dec, wacht op test (TESTLIJST "20 dec (schakelaar: schadecijfers …)")
+### Schakelaar "Damage numbers over enemies", beide spellen (Rob, 20 dec) — ✅ JA (Rob via Sparring 20-12, letterlijk: *"vliegende cijfers zijn weg met die 2 commando's reload was niet nodig, kunnen we dat als een knop in de settings zetten zodat de user ze aan en uit kunnen zetten ?"*) · GEBOUWD 20 dec · ✅ AF 21 dec in Forever (Rob via Sparring 21-12, letterlijk: *"1 en 2 oke"*); Midnight nog niet getest
 - Eén schakelaar zet floatingCombatText…_v2 (CombatDamage, CombatHealing, CombatLogPeriodicSpells, PetMeleeDamage, PetSpellDamage) aan/uit; alleen namen die de client kent.
 - Toont de echte stand van het spel; verandert niets zonder klik; in gevecht wacht hij. Diagnose in `/mh camera`.
 - Spel: M+F · Voor wie: N+V (AFGELEID).

@@ -2,6 +2,25 @@
 
 All notable changes to this project are documented in this file.
 
+## 6.0.0 — Role Call
+
+📌 **2026-12-21, RELEASE (Rob via Sparring 21-12, letterlijk: "1 en 2 oke, 3 kan ik nog niet doen\n\nDaarna go"; gewone
+release, geen beta).** Major-bump op Robs naam 6.0 "Role Call" (*"2 jouw advies"*). Gather-seed opnieuw: 164 plekken
+op 9 kaarten. Commits v5.21.1..HEAD. In-game:
+CHANGELOG_600_1 t/m _7. `RELEASE_NOTES.md` = `docs/CURSEFORGE_6.0.0.md` (byte-gelijk). Nieuw bestand (Forever
+herstarten): Modules/ForeverBarsProbe.lua (Camelot.toc).
+
+- **Forever bazengids v2**: tab per wing, elke baas een kaart die vouwt (9eec808); rolkeuze gedeeld met What to press
+  (1e7afbb); rol-tips SM-pilot (ef52261) en porties 1-12, 523 tips op 28 dungeons + 3 raids (876580e … 26ac342).
+- **Klein baaskaartje**: rol-regel (2ee7293), zoektreffer op een baas = kaartje (9042b87), rolknoppen (473c7d2).
+- **Beide spellen**: schakelaar "Damage numbers over enemies" (05bfdf5); `/mh camera` zegt MIXED (cf4976f).
+- **Forever**: slaapzak klaar in Do this now (501ce26); Winter Veil Horde-Operator Durotar + Powderfuse Port (91982e7);
+  Barrow Deeps Winterspring-ingang + Fallen Warden in het doodsvenster (bdc0880); elixir-duur na hotfix 11 dec (d364c8c,
+  alleen data); UnitFullName-guard voor 1.60.2 (1225a06).
+- Intern (niet in de spelersnotities): metingen escort/laagwissel (`/mh layer`) en balken na spec-wissel (`/mh barspec`,
+  91982e7); wachters, regie, handoff.
+- Open bij de release: Barrow Deeps ghost-test (Rob: "3 kan ik nog niet doen"); "Fallen Warden" per taal niet gemeten.
+
 ## 5.21.1
 
 📌 **2026-12-20, RELEASE (Rob via Sparring 20-12, letterlijk: "Nee, is goed zo. Doe maar een go."; na kerstronde 3 in

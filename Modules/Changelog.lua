@@ -4,6 +4,19 @@ local changelogFrame
 
 local CHANGELOG_ENTRIES = {
 	{
+		version = "6.0.0",
+		lines = {
+			-- 21 Dec 2026, "Role Call" (Rob via Sparring 21-12: "1 en 2 oke, 3 kan ik nog niet doen ... Daarna go").
+			"CHANGELOG_600_1",
+			"CHANGELOG_600_2",
+			"CHANGELOG_600_3",
+			"CHANGELOG_600_4",
+			"CHANGELOG_600_5",
+			"CHANGELOG_600_6",
+			"CHANGELOG_600_7",
+		},
+	},
+	{
 		version = "5.21.1",
 		lines = {
 			-- 20 Dec 2026 (Rob via Sparring 20-12: "a en b"; "de wat is nieuw heeft niets"). Not tagged yet.

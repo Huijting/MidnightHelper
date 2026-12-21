@@ -41,8 +41,9 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 - [ ] Sterf je echt in The Barrow Deeps: kom je als geest in Winterspring uit? Staat de Fallen Warden bij de ingang? Werkt praten met hem?
 
 ## 21 dec (Winter Veil: Wonderform Operator voor de Horde + Powderfuse Port) — FOREVER (`/reload` is genoeg)
-- [ ] Horde: open de Winter Veil-gids (`/mh winterveil`). Stap 1 zegt nu "… Wonderform Operator in Durotar, by the zeppelin tower outside Orgrimmar …" en de knop Arrow werkt (pijl naar Durotar 50.0,13.5). Staat hij er echt? Zo niet: waar wel?
-- [ ] Sta je in Riverglades: de pijl van stap 1 wijst naar Powderfuse Port (77.8,56.2), bij de Winter Wondervolt-machine. Klopt de plek? Geeft de Operator daar ook de quest Winter's Presents?
+✅ GEZIEN 21 dec (Rob via Sparring 21-12, letterlijk: *"1 en 2 oke, 3 kan ik nog niet doen"*; 2 = dit blok). Afgevinkt: Horde-Operator en Powderfuse Port; Alliance-regel niet genoemd, blijft open.
+- [x] Horde: open de Winter Veil-gids (`/mh winterveil`). Stap 1 zegt nu "… Wonderform Operator in Durotar, by the zeppelin tower outside Orgrimmar …" en de knop Arrow werkt (pijl naar Durotar 50.0,13.5). Staat hij er echt? Zo niet: waar wel?
+- [x] Sta je in Riverglades: de pijl van stap 1 wijst naar Powderfuse Port (77.8,56.2), bij de Winter Wondervolt-machine. Klopt de plek? Geeft de Operator daar ook de quest Winter's Presents?
 - [ ] Alliance: stap 1 is onveranderd (Stormwind).
 
 ## 21 dec (meting: balken leeg na laden op je tweede talentenset) — FOREVER (⚠️ nieuw bestand: spel HERSTARTEN)
@@ -220,12 +221,13 @@ een andere client. Rolkeuze in de gids = klus voor 21 dec (IDEEEN).
 - [ ] Andere dungeons hebben nog geen rol-tips (eerst jouw oordeel over deze proef).
 
 ## 20 dec (schakelaar: schadecijfers boven vijanden) — MIDNIGHT + FOREVER (`/reload` is genoeg)
+✅ GEZIEN 21 dec in Forever (Rob via Sparring 21-12, letterlijk: *"1 en 2 oke, 3 kan ik nog niet doen"*; 1 = de schakelaar aan/uit, `/mh camera` alle vijf 0, geen MIXED). Midnight en de gevecht-regel niet genoemd: blijven open.
 - [ ] Midnight: Settings, schakelaar **Damage numbers over enemies**. Hij staat zoals het spel nu staat (bij jou in Midnight: uit, want je Config.wtf had al 0). Zet hem aan: sla een vijand, de cijfers vliegen weer. Uit: weg. Geen `/reload` nodig.
-- [ ] Forever: Quiet helpers, dezelfde schakelaar (naast Camera further away). Zelfde test. Zoekbalk: `damage numbers` of `fct` vindt hem.
+- [x] Forever: Quiet helpers, dezelfde schakelaar (naast Camera further away). Zelfde test. Zoekbalk: `damage numbers` of `fct` vindt hem.
 - [ ] In een gevecht klikken: er verandert pas iets als het gevecht voorbij is.
-- [ ] Typ `/mh camera`: een tweede regel "damage numbers over enemies: on/off. CombatDamage=…, CombatHealing=…, …". Staat er bij een naam "unknown", dan kent jouw spel die instelling niet (MH raakt hem dan ook niet aan).
+- [x] Typ `/mh camera`: een tweede regel "damage numbers over enemies: on/off. CombatDamage=…, CombatHealing=…, …". Staat er bij een naam "unknown", dan kent jouw spel die instelling niet (MH raakt hem dan ook niet aan).
   ✅ GEZIEN 21 dec in Forever (Robs screenshot via Sparring 21-12): "off", CombatDamage=0, CombatHealing=0, de andere drie =1.
-- [ ] (nieuw 21 dec) Forever: typ `/mh camera`. Bij jou staat nu achter "off": "(MIXED: … one click on the switch sets all five the same)". Klik de schakelaar één keer aan en weer uit: daarna `/mh camera` = alle vijf 0 en geen "MIXED" meer.
+- [x] (nieuw 21 dec) Forever: typ `/mh camera`. Bij jou staat nu achter "off": "(MIXED: … one click on the switch sets all five the same)". Klik de schakelaar één keer aan en weer uit: daarna `/mh camera` = alle vijf 0 en geen "MIXED" meer.
 
 ## 20 dec (slaapzak klaar: regel in Do this now) — FOREVER (`/reload` is genoeg)
 Voor een character onder level 60 dat de Cozy Sleeping Bag in zijn tassen heeft.

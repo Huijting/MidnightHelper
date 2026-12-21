@@ -4353,6 +4353,13 @@ ns._mhLocales.enUS = {
 	-- 5.18.1, 6 Dec 2026 (Rob via Sparring 06-12: "go voor 5.18.1"). Player things only.
 	-- 5.18.5, 10 Dec 2026 (Rob via Sparring 10-12: "doe er nu maar in, daarna een release"). Player things only.
 	-- 5.19.0, 12 Dec 2026 (Rob via Sparring 12-12: "letterlijk go"). Player things only.
+	CHANGELOG_600_1 = "Forever boss guide (Role Call): a tip for your role (Tank, Healer, Damage) for every boss in all 28 dungeons and the 3 raids. Pick your role with the buttons in the guide: it is the same choice as in What to press.",
+	CHANGELOG_600_2 = "Forever boss guide: a tab per wing, and every boss is a card you can fold open or shut. Your target opens by itself.",
+	CHANGELOG_600_3 = "Forever: search for a boss and a small card opens with only that boss and the tip for your role, with role buttons. The card for your target in a dungeon shows it too.",
+	CHANGELOG_600_4 = "Both games: a switch Damage numbers over enemies turns the game's own floating damage and healing numbers on or off. Midnight: Settings. Forever: Quiet helpers.",
+	CHANGELOG_600_5 = "Forever: Do this now tells you when your Cozy Sleeping Bag is ready again and its Well-Rested buff is gone.",
+	CHANGELOG_600_6 = "Forever Winter Veil guide: step 1 now has an arrow for the Horde too (the Wonderform Operator in Durotar, by the zeppelin tower), and one to Powderfuse Port for both sides.",
+	CHANGELOG_600_7 = "Forever: died in The Barrow Deeps? The death window also knows the Winterspring entrance, and tells you about the Fallen Warden there who sends your spirit to the other entrance.",
 	CHANGELOG_5211_1 = "Both games: a winter look from 15 December to 2 January. Holly in the corners of the Midnight Helper windows, a Christmas hat on the logo and a little snow on the buttons. Switch it off in Settings (Midnight) or Quiet helpers (Forever): Winter look.",
 	CHANGELOG_5211_2 = "Both games: a New Year countdown. On 31 December from 22:00 (your computer's clock) a small clock counts down to midnight, with fireworks at 0:00. Never in a fight, dungeon, delve or raid. Switch: New Year countdown.",
 	CHANGELOG_5210_1 ="Forever: a Feast of Winter Veil guide (/mh winterveil): the steps, what you get, and an arrow to the places. Also on the Home page, in This week and in the search bar.",

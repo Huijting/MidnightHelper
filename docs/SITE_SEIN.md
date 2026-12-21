@@ -28,6 +28,25 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 21 dec 2026 — 6.0.0 "Role Call" (rol-tips voor elke Forever-baas)
+- Tag + commit:   v6.0.0 / de release-commit (hash volgt bij "getagd")
+- Status:         alleen op main
+- Mag op de site: ja zodra de status "staat op CurseForge" is (Robs go, letterlijk: "1 en 2 oke, 3 kan ik nog niet
+                  doen … Daarna go")
+- Speler ziet:    Zie `RELEASE_NOTES.md` (= `docs/CURSEFORGE_6.0.0.md`). Kort: Forever bazengids met een tip per rol
+                  (Tank/Healer/Damage) voor elke baas in alle 28 dungeons en 3 raids; zelf je rol kiezen (zelfde keuze
+                  als What to press); tab per wing, bazen als kaarten die vouwen; zoeken op een baas = klein kaartje met
+                  rolknoppen; slaapzak-regel in Do this now; Winter Veil stap 1 voor de Horde (Durotar) + Powderfuse
+                  Port; Barrow Deeps-ingang in Winterspring + Fallen Warden in het doodsvenster. Beide spellen: schakelaar
+                  "Damage numbers over enemies". *(Getest door Rob 21 dec: rolknoppen, rol-tips, klein kaartje,
+                  schadecijfers-schakelaar in Forever, Winter Veil Horde + Powderfuse. Nog niet: Barrow Deeps, slaapzak.)*
+- Knoplabels:     rolknoppen = de client-woorden TANK / HEALER / DAMAGER (tooltips FDG_ROLE_BTN_PICK/_MINE/_AUTO/_SHARED);
+                  SET_DMGNUM_TITLE
+- Commando's:     /mh bosses, /mh winterveil
+- Spel:           allebei (vooral Forever)
+- Let op: Forever moet na de update herstarten (nieuw bestand). De twee regels van 20 dec hieronder (schadecijfers,
+  slaapzak) gaan met deze release mee.
+
 ## 20 dec 2026 — Schakelaar: schadecijfers boven vijanden (beide spellen)
 - Tag + commit:   geen tag / de commit van deze regel
 - Status:         alleen op main

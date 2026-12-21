@@ -1,7 +1,11 @@
 # Midnight Helper — waar we staan
 
 ## ▶▶▶ SLOT 21 dec (Bouwchat 21-12) — lees dit eerst
-**Stand 6.0 "Role Call"** (nog géén versienummer/tag; alleen op Robs letterlijke go):
+🚀 **6.0.0 "Role Call" RELEASE** (Rob via Sparring 21-12, letterlijk: *"1 en 2 oke, 3 kan ik nog niet doen … Daarna go"*):
+beide toc's 6.0.0, CHANGELOG_600_1-7, `RELEASE_NOTES.md` = `docs/CURSEFORGE_6.0.0.md`, CHANGELOG.md, SITE_SEIN,
+gather-seed 164 plekken / 9 kaarten. Tag v6.0.0; run en CurseForge: zie SITE_SEIN. TESTLIJST: 1 (schadecijfers Forever)
+en 2 (Winter Veil Horde + Powderfuse) afgevinkt; 3 Barrow Deeps blijft open.
+**Stand 6.0 "Role Call"** (wat erin zit):
 - Gebouwd en gepusht (laatste code-commit bdc0880): rolkeuze + 523 rol-tips (28 dungeons + 3 raids, Rob keurde goed),
   rolknoppen op het kaartje (goedgekeurd), en de vijf 6.0-klussen van Robs *"we doen ze allemaal voor deze release"*:
   elixir-duur ✅, Winter Veil Horde/Powderfuse ✅, Barrow Deeps Fallen Warden ✅, escort/laag = METING, balken = METING.
