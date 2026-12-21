@@ -1755,7 +1755,9 @@ local function BuildCard()
 	f.open:SetPoint("BOTTOMRIGHT", -10, 8)
 	f.open:SetScript("OnClick", function(self)
 		f:Hide()
-		ns.ShowForeverDungeonGuide(self.map)
+		-- 21 Dec 2026: opened from a search hit, the button opens the big guide ON that boss (self.boss), as the search
+		-- hit itself did before; from a target the boss is already marked there (self.boss = nil).
+		ns.ShowForeverDungeonGuide(self.map, self.boss)
 	end)
 	if S and S.SkinOnShow then
 		S.SkinOnShow(f)
@@ -1785,8 +1787,31 @@ local function ShowCard(map, b)
 	f.body:SetText(table.concat(BossLines(b, Data()[map]), "\n"))
 	f.open:SetText(ns:L("FDG_TITLE")) -- the guide's own name: this button opens it
 	f.open.map = map
+	f.open.boss = nil -- a search hit sets it after this (ns.ShowForeverBossCard)
+	f:SetFrameStrata("MEDIUM") -- target card: below the MH windows, as before
 	f:SetHeight(10 + (f.title:GetStringHeight() or 14) + 6 + (f.body:GetStringHeight() or 14) + 10 + 20 + 10)
 	f:Show()
+end
+
+--- 21 Dec 2026 (Rob via Sparring 21-12, searching "Taragaman": "eigenlijk verwachte ik een los venster met alleen
+--- Taragaman"): a search hit on a BOSS opens his small card (with your role tip), not the big guide. Shown anywhere,
+--- also outside a dungeon, because you asked for it; the target rule (CardDecision) stays as it is. The card's button
+--- opens the big guide on that boss. Raised to DIALOG: the search sits in the Forever window (DIALOG), and the card's
+--- own MEDIUM would put it behind that window (AFGELEID from the strata).
+function ns.ShowForeverBossCard(map, boss)
+	if not (map and boss and Data()[map]) then
+		return false
+	end
+	ShowCard(map, boss)
+	if card then
+		card.open.boss = boss
+		card:SetFrameStrata("DIALOG")
+		if card.Raise then
+			card:Raise()
+		end
+	end
+	cardWhy = "search hit: " .. tostring(BossName(boss)) .. " (shown anywhere, not only in a dungeon)"
+	return true
 end
 
 local function CardDecision(map, b)

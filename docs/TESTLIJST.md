@@ -35,6 +35,13 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 21 dec (zoeken op een baas = het kleine kaartje) — FOREVER (`/reload` is genoeg)
+- [ ] Zoek in de Forever-zoekbalk op een baas, bv. `Taragaman`, en klik de treffer: een klein los kaartje met alleen Taragaman (met de regel voor jouw rol), niet de grote gids. Ook buiten een dungeon, en het kaartje staat bóven het MH-venster.
+- [ ] Klik op het kaartje de knop "Boss guide": de grote gids opent op Ragefire Chasm met Taragaman open; het kaartje gaat weg.
+- [ ] Zoek op een dungeon of raid (bv. `Ragefire`) of op een item: dat opent nog steeds de grote gids.
+- [ ] Een baas targetten buiten een dungeon geeft nog steeds GEEN kaartje (alleen een zoektreffer doet dat).
+- [ ] `/mh bosses check` direct na de zoektreffer: "last decision: search hit: Taragaman the Hungerer (shown anywhere …)".
+
 ## 21 dec (rol-tip op het kleine baaskaartje) — FOREVER (`/reload` is genoeg)
 In een dungeon (of raid) een baas targetten: het kleine kaartje (rechtsboven) komt.
 - [ ] Onder de Tip staat nu ook één regel voor jouw rol, met de rolnaam ervoor (bv. "Healer: …"). Geen regels voor de andere rollen.

@@ -5860,7 +5860,11 @@ local function SearchRows()
 				local map, boss = b.map, b.boss
 				row(b.name, "boss guide encounter " .. (b.raid and "raid " or "dungeon ") .. (b.english or "") .. " "
 					.. (b.place or ""), function()
-					ns.ShowForeverDungeonGuide(map, boss)
+					-- 21 Dec 2026 (Rob: "eigenlijk verwachte ik een los venster met alleen Taragaman"): a boss hit opens
+					-- his small card; its button opens the big guide on him. Places and items keep the big guide.
+					if not (ns.ShowForeverBossCard and ns.ShowForeverBossCard(map, boss)) then
+						ns.ShowForeverDungeonGuide(map, boss)
+					end
 				end, "content", (b.place or "") .. " · " .. guideWord, "boss")
 			end
 		end

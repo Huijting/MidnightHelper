@@ -46,6 +46,14 @@
   feu, es descarga de sombras/escarcha, nova de fuego).
 - ✅ Rob testte de rol-tips (via Sparring 21-12): *"alles ziet er supergoed uit. Netjes gaat alles van tank naar ...
   damage als we knopjes drukken"*.
+- ✅ GEBOUWD: zoektreffer op een BAAS opent het kleine kaartje (Rob via Sparring 21-12, zoekend op Taragaman:
+  *"eigenlijk verwachte ik een los venster met alleen Taragaman"*). Nieuw ns.ShowForeverBossCard(map, boss) in
+  ForeverDungeonGuide.lua: ShowCard + knop opent de grote gids OP die baas (card.open.boss) + strata DIALOG en Raise
+  (het Forever-venster met de zoekbalk is DIALOG, het kaartje MEDIUM: zou erachter vallen, AFGELEID); cardWhy "search
+  hit: …". ForeverOverview.lua zoekrij "boss": eerst het kaartje, valt terug op de grote gids. Plaatsen (dungeon/raid)
+  en items openen nog de grote gids. Target-regel (CardDecision) ongewijzigd; een target-kaartje zet de strata terug op
+  MEDIUM. Bewust: bij een zoektreffer verschijnt het kaartje ook als het in Quiet helpers uit staat (je vroeg erom).
+  Offline test (card_test.lua) 18/18.
 - ✅ GEBOUWD: rol-tip op het kleine baaskaartje (Robs vraag of je bij een baas een losse pop-up krijgt; Sparrings
   advies). ForeverDungeonGuide.lua BossLines(b, g): na de Tip één regel voor MyRole() (zelfde tekst als de grote gids,
   RoleText + RoleWord), geen "other roles". Geen rol-tip = kaartje ongewijzigd. Diagnose: `/mh bosses check` regel
