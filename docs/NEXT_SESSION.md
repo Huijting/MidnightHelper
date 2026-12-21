@@ -44,6 +44,11 @@
   client): NPC = PNJ (fr/es/pt) / НИП (ru) / NPC (de); burst = Burst/burst/ráfaga de daño/бурст; gewone woorden die
   toevallig op een spellnaam lijken (de Schattenblitz/Frostblitz/Feuernova, fr trait de l'ombre/éclair de givre/nova de
   feu, es descarga de sombras/escarcha, nova de fuego).
+- ✅ GEBOUWD portie 8 (Dire Maul): B = docs/forever/ROLTIPS_P8_B_2026-12-21.md (39 CONFIRMED waarvan 7 "nothing
+  special", 11 WEAKEN, 0 WRONG, 4 UNSURE eruit; ids 22735, 22714, 22421, 22478, 22860, 22859, 22950). 39 rol-tips op 18
+  bazen; weggelaten: 4 die de Tip herhaalden (Lethtendris D, Cho'Rush D, Illyanna D, Tsu'zee D). Klasse-spells
+  (Divine Shield, Ice Block, Fear Ward, Tremor Totem, Sunder/Expose Armor) als gewoon woord. Geen fouten in onze tekst
+  (B). Let op: Wowhead "Spell #11599" (Alzzin) bestaat NIET in Forever DB2 — nooit gebruiken.
 - ✅ GEBOUWD portie 7 (BRD): B = docs/forever/ROLTIPS_P7_B_2026-12-21.md (39 CONFIRMED waarvan 16 "nothing special", 16
   WEAKEN, 1 WRONG gecorrigeerd, 7 UNSURE eruit; ids 13899 Fire Storm, 15636 Avatar of Flame, 17492 Hand of Thaurissan).
   35 rol-tips op 19 bazen; weggelaten: 4 die de Tip herhaalden (Bael'Gar T, Angerforge D, Flamelash D, Magmus T) en Ring
