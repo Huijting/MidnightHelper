@@ -22,6 +22,15 @@
   zegt 2 s). FOUT IN ONZE TEKST hersteld (B): FDG_SFK_8_D3 "often the tank" weg, in 7 talen (bronnen: willekeurige
   speler). OPEN (B, onzeker, niet aangeraakt): FDG_SFK_9_D2/_T (Deathsworn Captain "two helpers"; 1 bron),
   FDG_SFK_1_D1 (drain op de tank? bronnen "a player"), FDG_SFK_5_D1 (aantal vleermuizen), FDG_DM_6_T (doodvolgorde).
+- ✅ GEBOUWD portie 1 (RFC, Thanes, Lordaeron, WC): B = docs/forever/ROLTIPS_P1_B_2026-12-21.md (29 CONFIRMED, 17
+  WEAKEN, 0 WRONG, 13 UNSURE eruit; 22/22 ids in Forever DB2 + 25 extra, controle 8690). 46 rol-tips op 22 bazen.
+  Twee kandidaat-ids (Sleep 700/8040, Cleave, Sinister Strike, Healing Touch) = geen %s maar een gewoon woord
+  ("sleep spell"). Bijdieren als gewoon woord (summoner, golems, spinnen, slangen, "the friendly druid you escorted").
+  Geen fouten in onze tekst bewezen. OPEN (B, betwist): FDG_LORD_2_D2 ("almost half his health … loses threat": geen
+  bron zegt het, DB2 17307 heeft geen threat-effect — sterkste kandidaat voor een fout), FDG_RFC_4_T (doodvolgorde
+  betwist), FDG_THANES_3_D2 (charge betwist), FDG_THANES_1_D3 (interruptbaar onbewezen), FDG_WC_2_D2 ("when low").
+  Witherfang (LORD_1) rol-tips bewust zonder hij/zij ("the boss"): geslacht niet gemeten; de oude LORD_1_T in
+  de/fr/ru zegt "his", enUS is neutraal. Vertalingen portie 1: mh-writer (46 per taal, 0 esMX).
 - ✅ GEBOUWD (a) rolkeuze in de Forever Boss guide (Sparring 21-12 "Start (a)", grond Robs zin van 20 dec hieronder).
   GEMETEN eerst: What to press bewaart zijn keuze in `ns.db.foreverOrderView[GUID]` = index in ROLES[token], alleen
   voor Druid/Priest/Paladin/Shaman (ROLE_BUTTONS), aan/uit via `ns.db.foreverOrderRoleBtns` (Quiet helpers).

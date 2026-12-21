@@ -35,6 +35,12 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 21 dec (rol-tips portie 1: Ragefire Chasm, Hall of Thanes, Ruins of Lordaeron, Wailing Caverns) — FOREVER (`/reload` is genoeg)
+Open `/mh bosses` en kies een van deze vier. Zelfde werking als bij portie 2 hieronder.
+- [ ] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
+- [ ] Namen komen uit jouw spel, geen "?" (bv. Jergosh: "Interrupt his Immolate …"; Viktor the Vile: "… five waves come before Viktor the Vile himself").
+- [ ] Met opzet weggelaten (bronnen oneens): o.a. Plunder tank (de charge), Faldrim damage, Kresh tank, Deviate Faerie Dragon healer. Lordaeron Captain en Deviate Faerie Dragon hebben geen rol-tips.
+
 ## 21 dec (rol-tips portie 2: Deadmines, Shadowfang Keep, Stockade) — FOREVER (`/reload` is genoeg)
 Open `/mh bosses` en kies **The Deadmines**, **Shadowfang Keep** of **The Stockade**. Nu staan de rolknoppen ook bij deze drie.
 - [ ] Open een baaskaartje: onder de Tip staat een regel voor jouw rol (goud streepje), en "Tips for the other roles" met de rest. Klik een andere rolknop: de bovenste regel wisselt mee.
