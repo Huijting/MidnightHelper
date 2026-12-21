@@ -35,6 +35,13 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 21 dec (rol-tips portie 11: Stratholme) — FOREVER (`/reload` is genoeg)
+Open `/mh bosses` en kies **Stratholme** (tabs Main Gate / Service Gate). Zelfde werking als bij portie 2.
+- [ ] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
+- [ ] Namen komen uit jouw spel, geen "?" (bv. Hearthsinger Forresten: "Dispel his Enchanting Lullaby at once …").
+- [ ] Postmaster Malown: "Fears one player at a time and curses players." (eerst: de hele groep). Maleki: "Traps a player in a block of ice that cannot be dispelled; if that is the tank, …" (eerst: altijd de tank).
+- [ ] Skul, Crimson Hammersmith, Stonespine en Black Guard Swordsmith hebben geen rol-tips (geen zekere bron).
+
 ## 21 dec (rol-tips portie 10: Shaper's Terrace, Scholomance) — FOREVER (`/reload` is genoeg)
 Open `/mh bosses` en kies **Shaper's Terrace** of **Scholomance**. Zelfde werking als bij portie 2.
 - [ ] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".

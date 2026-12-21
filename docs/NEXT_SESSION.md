@@ -44,6 +44,13 @@
   client): NPC = PNJ (fr/es/pt) / НИП (ru) / NPC (de); burst = Burst/burst/ráfaga de daño/бурст; gewone woorden die
   toevallig op een spellnaam lijken (de Schattenblitz/Frostblitz/Feuernova, fr trait de l'ombre/éclair de givre/nova de
   feu, es descarga de sombras/escarcha, nova de fuego).
+- ✅ GEBOUWD portie 11 (Stratholme): B = docs/forever/ROLTIPS_P11_B_2026-12-21.md (16 CONFIRMED, 18 WEAKEN, 1 WRONG
+  gecorrigeerd, 22 UNSURE eruit; ids 16798, 7713, 12734, 17293, 4962, 10887, 17307). 28 rol-tips op 14 bazen; weggelaten:
+  6 die de Tip herhaalden + 9 D (herhaalde D3); bazen 1, 8, 12, 15 geen. B beslechtte: STRAT_11_D1 "40%" KLOPT
+  (Blizzard Forever-hotfix 9 dec: "should now always transform when his health reaches 40%"); STRAT_14_T blijft (7
+  bronnen). FOUTEN in onze tekst hersteld (7 talen): STRAT_5_D2 Malown "fears the group" -> "one player at a time" (2
+  onafhankelijke bronnen); STRAT_16_D2/_T Maleki: ijs op "a player" (bronnen 4 tegen 4 tank/speler) en "cannot be
+  dispelled" (DB2 16869 Ice Tomb DispelType 0, 10 s).
 - ✅ GEBOUWD portie 10 (Shaper's Terrace, Scholomance): B = docs/forever/ROLTIPS_P10_B_2026-12-21.md (43 CONFIRMED
   waarvan 8 "nothing special", 10 WEAKEN, 9 WRONG gecorrigeerd, 13 UNSURE eruit; ids 1287756, 27688, 18702). 48 rol-tips
   op 23 bazen; weggelaten: 6 die de Tip (bijna) herhaalden. FOUT in onze tekst hersteld: FDG_SHAPER_10_T (Vitrix)
