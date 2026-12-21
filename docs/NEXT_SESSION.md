@@ -46,6 +46,12 @@
   feu, es descarga de sombras/escarcha, nova de fuego).
 - ✅ Rob testte de rol-tips (via Sparring 21-12): *"alles ziet er supergoed uit. Netjes gaat alles van tank naar ...
   damage als we knopjes drukken"*.
+- ✅ GEBOUWD: rolknoppen op het kleine kaartje (Rob via Sparring 21-12: *"krijg inderdaad het kleine kaartje, maar ik kan
+  daar geen rol in kiezen"*). ForeverDungeonGuide.lua: nieuwe local FillCard(f) (titel, regels, rolknoppen; ook na een
+  klik) + ns.ForeverBossCardRefresh (aangeroepen vanuit ns.ForeverDungeonGuideRefresh, dus een keuze in gids/What to
+  press volgt ook op het kaartje). Knoppen: S.Button 46x18 linksonder op de rij van "Boss guide" (kaartje groeit niet),
+  zelfde regels als de gids (rol-tips + 2+ rollen + knoppen aan), zelfde gedeelde keuze (ns.ForeverGuideRoleClick).
+  Geldt bij target én zoektreffer; de klik laat strata en knop-doel van het kaartje staan. Offline (card_test.lua) 26/26.
 - ✅ GEBOUWD: zoektreffer op een BAAS opent het kleine kaartje (Rob via Sparring 21-12, zoekend op Taragaman:
   *"eigenlijk verwachte ik een los venster met alleen Taragaman"*). Nieuw ns.ShowForeverBossCard(map, boss) in
   ForeverDungeonGuide.lua: ShowCard + knop opent de grote gids OP die baas (card.open.boss) + strata DIALOG en Raise

@@ -1546,6 +1546,10 @@ function ns.ForeverDungeonGuideRefresh()
 	if win and win:IsShown() then
 		Fill()
 	end
+	-- 21 Dec 2026: the small boss card shows a role line and role buttons too
+	if ns.ForeverBossCardRefresh then
+		ns.ForeverBossCardRefresh()
+	end
 end
 
 --- Every boss of the guide (dungeons and raids), for the search bar (ForeverOverview.lua SearchRows).
@@ -1770,6 +1774,69 @@ local function BuildCard()
 	return f
 end
 
+--- Title, lines and role buttons of the card for its current boss (f.curMap, f.curBoss). Also called after a role
+--- button click, so the role line changes at once without touching the card's strata or button target.
+--- 21 Dec 2026 (Rob via Sparring 21-12: "krijg inderdaad het kleine kaartje, maar ik kan daar geen rol in kiezen"):
+--- the same role buttons as the big guide, small, on the row of the "Boss guide" button (bottom-left), so the card does
+--- not grow. Same rules: only when this boss has role tips, your class has 2+ roles and the role buttons are on; the
+--- same shared choice (ns.ForeverGuideRoleClick: What to press + guide + card); clicked again = automatic.
+local function FillCard(f)
+	local map, b = f.curMap, f.curBoss
+	if not b then
+		return
+	end
+	local head = BossName(b)
+	if b.rare then
+		head = head .. "  |cff9d9d9d" .. ns:L("FDG_RARE") .. "|r"
+	end
+	f.title:SetText(head)
+	f.body:SetText(table.concat(BossLines(b, Data()[map]), "\n"))
+	f.roleBtns = f.roleBtns or {}
+	local nR = 0
+	local classRoles = ns.ForeverGuideClassRoles and ns.ForeverGuideClassRoles() or {}
+	local buttonsOn = ns.IsForeverOrderRoleButtonsOn and ns.IsForeverOrderRoleButtonsOn()
+	if type(b.roles) == "table" and #classRoles >= 2 and buttonsOn and S and S.Button then
+		local shownRole = MyRole()
+		local picked = ns.ForeverGuidePickedRole and ns.ForeverGuidePickedRole()
+		local bw, gap = 46, 3
+		for _, role in ipairs(classRoles) do
+			nR = nR + 1
+			local rb = f.roleBtns[nR]
+			if not rb then
+				rb = S.Button(f, bw)
+				rb:SetHeight(18)
+				rb:SetScript("OnClick", function(self)
+					if ns.ForeverGuideRoleClick then
+						ns.ForeverGuideRoleClick(self.role)
+					end
+					FillCard(f)
+				end)
+				f.roleBtns[nR] = rb
+			end
+			rb.role = role
+			rb:ClearAllPoints()
+			rb:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 10 + (nR - 1) * (bw + gap), 9)
+			rb:SetLabel(RoleWord(role))
+			rb:SetActive(role == shownRole)
+			if S.SetMarked then
+				S.SetMarked(rb, role == picked)
+			end
+			rb:Show()
+		end
+	end
+	for j = nR + 1, #f.roleBtns do
+		f.roleBtns[j]:Hide()
+	end
+	f:SetHeight(10 + (f.title:GetStringHeight() or 14) + 6 + (f.body:GetStringHeight() or 14) + 10 + 20 + 10)
+end
+
+--- A role picked elsewhere (big guide, What to press) while the card is up: its role line and buttons follow.
+function ns.ForeverBossCardRefresh()
+	if card and card:IsShown() then
+		FillCard(card)
+	end
+end
+
 --- Show the card for boss `b` of dungeon `map` (nil = hide it).
 local function ShowCard(map, b)
 	if not b then
@@ -1779,17 +1846,12 @@ local function ShowCard(map, b)
 		return
 	end
 	local f = BuildCard()
-	local head = BossName(b)
-	if b.rare then
-		head = head .. "  |cff9d9d9d" .. ns:L("FDG_RARE") .. "|r"
-	end
-	f.title:SetText(head)
-	f.body:SetText(table.concat(BossLines(b, Data()[map]), "\n"))
+	f.curMap, f.curBoss = map, b
 	f.open:SetText(ns:L("FDG_TITLE")) -- the guide's own name: this button opens it
 	f.open.map = map
 	f.open.boss = nil -- a search hit sets it after this (ns.ShowForeverBossCard)
 	f:SetFrameStrata("MEDIUM") -- target card: below the MH windows, as before
-	f:SetHeight(10 + (f.title:GetStringHeight() or 14) + 6 + (f.body:GetStringHeight() or 14) + 10 + 20 + 10)
+	FillCard(f)
 	f:Show()
 end
 

@@ -35,6 +35,12 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 21 dec (rolknoppen op het kleine kaartje) — FOREVER (`/reload` is genoeg)
+- [ ] Zoek op een baas met rol-tips (bv. `Whitemane`) of target er een in een dungeon: links onderaan het kaartje, naast de knop "Boss guide", staan kleine rolknoppen (bv. Healer en Damage bij een Priest). Het kaartje wordt er niet groter van.
+- [ ] Klik een andere rol: de rol-regel op het kaartje wisselt meteen, de knop krijgt een goud vlak. Nog eens klikken: weer automatisch.
+- [ ] Het is dezelfde keuze als in de grote gids en What to press: open daarna What to press of de gids, daar staat dezelfde rol.
+- [ ] Een baas zonder rol-tips (bv. Razorclaw): geen knoppen op het kaartje.
+
 ## 21 dec (zoeken op een baas = het kleine kaartje) — FOREVER (`/reload` is genoeg)
 - [ ] Zoek in de Forever-zoekbalk op een baas, bv. `Taragaman`, en klik de treffer: een klein los kaartje met alleen Taragaman (met de regel voor jouw rol), niet de grote gids. Ook buiten een dungeon, en het kaartje staat bóven het MH-venster.
 - [ ] Klik op het kaartje de knop "Boss guide": de grote gids opent op Ragefire Chasm met Taragaman open; het kaartje gaat weg.
