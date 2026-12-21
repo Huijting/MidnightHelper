@@ -236,6 +236,8 @@ Modules\ForeverQuestieDB.lua
 Modules\ForeverWear.lua
 # Measurement only: what the game says about layers + how busy it is (Rob, 23 Nov 2026: "Ik ga uiteraard weer voor jullie advies.").
 Modules\ForeverLayer.lua
+# Measurement only: do your bars go empty after a load on your second talent set? (Rob via Sparring 21-12: "we doen ze allemaal voor deze release").
+Modules\ForeverBarsProbe.lua
 # Small group panel: rows, click = target, right-click = your dispel, Blizzard's red edge (Rob, 12 Nov 2026: "A, eerst klein").
 Modules\ForeverPartyPanel.lua
 # Group consumable board like Midnight's, with the class buffs (Rob, 24 Nov 2026 via sparring: "Ja maak maar", option A).

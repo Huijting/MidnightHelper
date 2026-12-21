@@ -35,6 +35,21 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 21 dec (Winter Veil: Wonderform Operator voor de Horde + Powderfuse Port) — FOREVER (`/reload` is genoeg)
+- [ ] Horde: open de Winter Veil-gids (`/mh winterveil`). Stap 1 zegt nu "… Wonderform Operator in Durotar, by the zeppelin tower outside Orgrimmar …" en de knop Arrow werkt (pijl naar Durotar 50.0,13.5). Staat hij er echt? Zo niet: waar wel?
+- [ ] Sta je in Riverglades: de pijl van stap 1 wijst naar Powderfuse Port (77.8,56.2), bij de Winter Wondervolt-machine. Klopt de plek? Geeft de Operator daar ook de quest Winter's Presents?
+- [ ] Alliance: stap 1 is onveranderd (Stormwind).
+
+## 21 dec (meting: balken leeg na laden op je tweede talentenset) — FOREVER (⚠️ nieuw bestand: spel HERSTARTEN)
+Nog geen knop voor spelers. Dit is eerst meten; MH verandert niets aan je balken.
+- [ ] Typ `/mh barspec`. Eerste regel: "talent set now 1 (…)" of "2 (…)". Staat er "no talent-group API answered", zeg het: dan moet ik een andere weg zoeken.
+- [ ] Ga op je tweede talentenset staan (vanaf level 40, Dual Spec) en speel gewoon: laadscherm, dood, relog. Gaan je balken leeg? Typ dan `/mh barspec` en stuur de regels onder "drops seen" (of een screenshot). Ook als het NIET gebeurt: na een paar keer laden `/mh barspec`, dan weten we dat ook.
+
+## 21 dec (meting: escort-quest en laagwissel) — FOREVER (`/reload` is genoeg)
+Nog geen melding voor spelers. Dit is eerst meten.
+- [ ] Speel gewoon. Typ af en toe `/mh layer`: onderaan staat "counted since …: SHARD_TRANSFER …, IMMINENT …, CANCELLED …". Zie je ooit IMMINENT boven 0? Zeg het.
+- [ ] Doe een escort-quest (of een quest met een timer), het liefst in een drukke zone. Mislukt hij: typ `/mh layer`. Daar staat "quest <nummer> <naam>: x s after a layer move" of "no layer move seen before it". Stuur die regel (of een screenshot).
+
 ## 21 dec (elixir-duur bijgewerkt na de Forever-hotfix van 11 dec) — FOREVER (`/reload` is genoeg)
 Alleen data: geen code leest deze duur nu, dus je ziet niets veranderen.
 - [ ] `/reload` in Forever: geen foutmelding, en het groepsbord (Ready board) toont de elixir-kolom zoals altijd.

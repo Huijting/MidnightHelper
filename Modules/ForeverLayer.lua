@@ -80,15 +80,106 @@ local function PartyPhases()
 	return out
 end
 
+--[[
+	21 Dec 2026 — escort quest + layer move (IDEEEN "escort-quest loopt"; Rob via Sparring 21-12, letterlijk: "we doen ze
+	allemaal voor deze release"). MEASURED first in Rob's own SavedVariables (layerProbe.log, 40 rows, about 30 hours of
+	play, 19-20 Dec): SHARD_TRANSFER fires often, about 2 s before ZONE_CHANGED_NEW_AREA (a plain zone change too);
+	SHARD_TRANSFER_IMMINENT and _CANCELLED: 0 times. So a warning BEFORE the move cannot be built on what we saw. Step 1
+	is measuring (no player text):
+	  - counts per event that never roll off (d.counts, d.countsSince): does IMMINENT ever come?
+	  - on every move: how many timed quests run (GetQuestTimers) -> row field "timers";
+	  - a quest that turns failed (C_QuestLog.IsFailed) -> d.fails (last 20): quest id + title + seconds since the last
+	    SHARD_TRANSFER. A failure a few seconds after a move is the forum's story; one with no move before it is not.
+]]
+local FAIL_KEEP = 20
+
+local function Count(event)
+	local d = DB()
+	if type(d.counts) ~= "table" then
+		d.counts = {}
+		d.countsSince = time and time() or 0
+	end
+	d.counts[event] = (d.counts[event] or 0) + 1
+end
+
+--- Number of quest timers running now (GetQuestTimers returns one value per timer); nil = no API.
+local function Timers()
+	if not GetQuestTimers then
+		return nil
+	end
+	local ok, n = pcall(function() return select("#", GetQuestTimers()) end)
+	return ok and n or nil
+end
+
+local failedNow -- [questID] = true, the quests that were failed at the last look; nil = not looked yet
+local lastShardT
+
+local function ScanFails()
+	local isFailed = C_QuestLog and C_QuestLog.IsFailed
+	if not (isFailed and C_QuestLog.GetNumQuestLogEntries and C_QuestLog.GetInfo) then
+		return
+	end
+	local now = {}
+	local okN, n = pcall(C_QuestLog.GetNumQuestLogEntries)
+	for i = 1, (okN and tonumber(n)) or 0 do
+		local okI, info = pcall(C_QuestLog.GetInfo, i)
+		local q = okI and type(info) == "table" and not info.isHeader and info.questID
+		if q and Readable(q) and q > 0 then
+			local okF, f = pcall(isFailed, q)
+			if okF and f == true then
+				now[q] = true
+				if failedNow and not failedNow[q] then
+					local d = DB()
+					d.fails = d.fails or {}
+					local t = time and time() or 0
+					table.insert(d.fails, { t = t, q = q, title = Readable(info.title) and info.title or nil, map = Zone(),
+						sinceShard = lastShardT and (t - lastShardT) or nil, timers = Timers() })
+					while #d.fails > FAIL_KEEP do
+						table.remove(d.fails, 1)
+					end
+				end
+			end
+		end
+	end
+	failedNow = now
+end
+
+local scanQueued = false
+local function QueueScan()
+	if scanQueued then
+		return
+	end
+	scanQueued = true
+	local run = function()
+		scanQueued = false
+		pcall(ScanFails)
+	end
+	if C_Timer and C_Timer.After then
+		C_Timer.After(1, run)
+	else
+		run()
+	end
+end
+
 local ev = CreateFrame("Frame")
 for _, e in ipairs({ "SHARD_TRANSFER", "SHARD_TRANSFER_IMMINENT", "SHARD_TRANSFER_CANCELLED", "PARTY_INVITE_REQUEST",
-	"ZONE_CHANGED_NEW_AREA", "PLAYER_ENTERING_WORLD", "GROUP_ROSTER_UPDATE" }) do
+	"ZONE_CHANGED_NEW_AREA", "PLAYER_ENTERING_WORLD", "GROUP_ROSTER_UPDATE", "QUEST_LOG_UPDATE" }) do
 	registered[e] = pcall(ev.RegisterEvent, ev, e) and true or false
 end
 local lastPhases
 ev:SetScript("OnEvent", function(_, event, ...)
 	local ok, err = pcall(function(...)
-		if event == "PARTY_INVITE_REQUEST" then
+		if event == "QUEST_LOG_UPDATE" then
+			QueueScan()
+			return
+		end
+		Count(event)
+		if event == "SHARD_TRANSFER" or event == "SHARD_TRANSFER_IMMINENT" or event == "SHARD_TRANSFER_CANCELLED" then
+			if event == "SHARD_TRANSFER" then
+				lastShardT = time and time() or 0
+			end
+			Note(event, { args = select("#", ...), timers = Timers() })
+		elseif event == "PARTY_INVITE_REQUEST" then
 			local cross = select(6, ...)
 			Note(event, { crossShard = Readable(cross) and tostring(cross) or "unreadable", args = select("#", ...) })
 		elseif event == "GROUP_ROSTER_UPDATE" then
@@ -161,6 +252,9 @@ function ns.ForeverLayerSlash(arg)
 	local d = DB()
 	if arg == "clear" then
 		d.log = {}
+		d.fails = {}
+		d.counts = nil
+		d.countsSince = nil
 		print(PREFIX .. "layer log cleared.")
 		return
 	end
@@ -185,13 +279,25 @@ function ns.ForeverLayerSlash(arg)
 	for i = #d.log, math.max(1, #d.log - 7), -1 do
 		local r = d.log[i]
 		local extra = {}
-		for _, k in ipairs({ "crossShard", "phases", "login", "reload", "args", "combat" }) do
+		for _, k in ipairs({ "crossShard", "phases", "login", "reload", "args", "timers", "combat" }) do
 			if r[k] ~= nil then
 				extra[#extra + 1] = k .. "=" .. tostring(r[k])
 			end
 		end
 		print(("  %s %s map %s %s"):format(date and date("%H:%M:%S", r.t) or r.t, r.ev, tostring(r.map),
 			table.concat(extra, " ")))
+	end
+	-- 21 Dec 2026: the escort measurement (see the block above the event frame).
+	local c = d.counts or {}
+	print(("  counted since %s: SHARD_TRANSFER %d, IMMINENT %d, CANCELLED %d, zone changes %d."):format(
+		d.countsSince and date and date("%d %b %H:%M", d.countsSince) or "now", c.SHARD_TRANSFER or 0,
+		c.SHARD_TRANSFER_IMMINENT or 0, c.SHARD_TRANSFER_CANCELLED or 0, c.ZONE_CHANGED_NEW_AREA or 0))
+	print(("  quest timers running now: %s. Failed quests seen: %d%s"):format(tostring(Timers() or "no API"),
+		d.fails and #d.fails or 0, (d.fails and #d.fails > 0) and ", newest:" or "."))
+	for i = #(d.fails or {}), math.max(1, #(d.fails or {}) - 4), -1 do
+		local f = d.fails[i]
+		print(("  %s quest %d %s: %s"):format(date and date("%d %b %H:%M:%S", f.t) or f.t, f.q, f.title or "",
+			f.sinceShard and (f.sinceShard .. " s after a layer move") or "no layer move seen before it"))
 	end
 	print("  The layer number itself cannot be read in Forever. Switching layer needs another player's invite (layer addons: LayerSwap, Bulo Layer Forever, LayerETA).")
 	print("  /reload writes it to MidnightHelperDB.layerProbe.")

@@ -28591,6 +28591,7 @@ if ns._mhLocales and ns._mhLocales.itIT then fill("itIT", {
 if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 	FWV_BANNER = "Das Winterhauchfest läuft. Quests, Geschenke und Händler: /mh winterveil",
 	FWV_PRESENTS = "Ab Stufe 1: Winters Geschenke. Frag den Bediener des Wunderformers in Sturmwind (Allianz) nach dem Weg zu Altvater Winter.",
+	FWV_PRESENTS_H = "Ab Stufe 1: Winters Geschenke. Frag den Bediener des Wunderformers in Durotar, beim Zeppelinturm vor Orgrimmar, nach dem Weg zu Altvater Winter.",
 	FWV_GW = "Ab Stufe 10: Sprich mit dem Händler von Kokelwälder in deiner Hauptstadt, er schickt dich zu Altvater Winter. Die Stände stehen in Ironforge, Sturmwind, Orgrimmar, Thunder Bluff und Undercity.",
 	FWV_TREATS = "Ab Stufe 10: Bring Altvater Winter 5x Lebkuchen und 1x Eiskalte Milch. Der Stand verkauft das Rezept und Festtagsgewürze; du brauchst auch 5x Kleines Ei. Belohnung: Kokelwälder Geschenkpackung.",
 	FWV_REASON_A = "Ab Stufe 10: Goli Krumn, dann Historiker Karnik, dann König Magni Bronzebeard in Ironforge.",
@@ -28622,6 +28623,7 @@ if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 	FWV_BANNER = "Le Voile d'hiver est en cours. Quêtes, cadeaux et marchands : /mh winterveil",
 	FWV_PRESENTS = "Niveau 1+ : Des cadeaux d'hiver. Demande au Technicien du Fabuloforme à Hurlevent (Alliance) le chemin vers Grandpère Hiver.",
+	FWV_PRESENTS_H = "Niveau 1+ : Des cadeaux d'hiver. Demande au Technicien du Fabuloforme en Durotar, près de la tour des zeppelins devant Orgrimmar, le chemin vers Grandpère Hiver.",
 	FWV_GW = "Niveau 10+ : parle au marchand Gourmandises Fumebois de ta capitale, il t'envoie voir Grandpère Hiver. Les étals sont à Forgefer, Hurlevent, Orgrimmar, Thunder Bluff et Fossoyeuse.",
 	FWV_TREATS = "Niveau 10+ : apporte 5x Biscuit de pain d'épice et 1x Lait glacé à Grandpère Hiver. L'étal vend la recette et des Epices spéciales ; il te faut aussi 5x Petit oeuf. Récompense : Paquet-cadeau de Gourmandises Fumebois.",
 	FWV_REASON_A = "Niveau 10+ : Goli Krumn, puis Historien Karnik, puis Roi Magni Bronzebeard à Forgefer.",
@@ -28653,6 +28655,7 @@ if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 	FWV_BANNER = "El festín del Festival de Invierno está en marcha. Misiones, regalos y vendedores: /mh winterveil",
 	FWV_PRESENTS = "Nivel 1+: Regalos invernales. Pregunta al Operador Formavillosa en Ciudad de Ventormenta (Alianza) el camino hasta Gran Padre Invierno.",
+	FWV_PRESENTS_H = "Nivel 1+: Regalos invernales. Pregunta al Operador Formavillosa en Durotar, junto a la torre de zepelines a las afueras de Orgrimmar, el camino hasta Gran Padre Invierno.",
 	FWV_GW = "Nivel 10+: habla con el vendedor de Pastos de Bosquehumeante de tu capital para que te mande a Gran Padre Invierno. Los puestos están en Forjaz, Ciudad de Ventormenta, Orgrimmar, Cima del Trueno y Entrañas.",
 	FWV_TREATS = "Nivel 10+: lleva 5x Galleta de jengibre y 1x Leche fría como el hielo a Gran Padre Invierno. El puesto vende la receta y Especias de vacaciones; también necesitas 5x Huevo pequeño. Recompensa: Caja con obsequio de Pastos de Bosquehumeante.",
 	FWV_REASON_A = "Nivel 10+: Goli Krumn, luego Karnik el Historiador y luego Rey Magni Barbabronce en Forjaz.",
@@ -28684,6 +28687,7 @@ if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 	FWV_BANNER = "A Festa do Véu de Inverno começou. Missões, presentes e vendedores: /mh winterveil",
 	FWV_PRESENTS = "Nível 1+: Presentes de inverno. Pergunte ao Operador do Formaneiro em Ventobravo (Aliança) o caminho até o Papai Inverno.",
+	FWV_PRESENTS_H = "Nível 1+: Presentes de inverno. Pergunte ao Operador do Formaneiro em Durotar, junto à torre dos zepelins fora de Orgrimmar, o caminho até o Papai Inverno.",
 	FWV_GW = "Nível 10+: fale com o vendedor da Fazenda Bosque Defumado na sua capital para ser enviado ao Papai Inverno. As barracas ficam em Altaforja, Ventobravo, Orgrimmar, Penhasco do Trovão e Cidade Baixa.",
 	FWV_TREATS = "Nível 10+: leve 5x Biscoito de Gengibre e 1x Leite Gelado ao Papai Inverno. A barraca vende a receita e Temperos Festivos; você também precisa de 5x Ovo Pequeno. Recompensa: Pacote de Presentes da Fazenda Bosque Defumado.",
 	FWV_REASON_A = "Nível 10+: Goli Krumn, depois Historiador Karnik, depois Rei Magni Barbabronze em Altaforja.",

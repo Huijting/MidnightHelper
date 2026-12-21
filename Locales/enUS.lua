@@ -10181,6 +10181,7 @@ ns._mhLocales.enUS = {
 	-- Feast of Winter Veil guide (ForeverWinterVeil.lua, 18 Dec 2026; research docs/forever/WINTERVEIL_B_2026-12-17.md)
 	FWV_BANNER = "Feast of Winter Veil is on. Quests, presents and vendors: /mh winterveil",
 	FWV_PRESENTS = "Level 1+: Winter's Presents, ask the Wonderform Operator in Stormwind (Alliance) for the way to Greatfather Winter.",
+	FWV_PRESENTS_H = "Level 1+: Winter's Presents, ask the Wonderform Operator in Durotar, by the zeppelin tower outside Orgrimmar, for the way to Greatfather Winter.",
 	FWV_GW = "Level 10+: talk to the Smokywood Pastures vendor in your capital to be sent to Greatfather Winter. The stalls are in Ironforge, Stormwind, Orgrimmar, Thunder Bluff and Undercity.",
 	FWV_TREATS = "Level 10+: bring 5 Gingerbread Cookies and 1 Ice Cold Milk to Greatfather Winter. The stall sells the recipe and Holiday Spices; you also need 5 Small Eggs. Reward: Smokywood Pastures Gift Pack.",
 	FWV_REASON_A = "Level 10+: Goli Krumn, then Historian Karnik, then King Magni in Ironforge.",

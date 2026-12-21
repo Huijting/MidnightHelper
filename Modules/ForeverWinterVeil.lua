@@ -15,7 +15,7 @@ local _, ns = ...
 	  - who gives quest 99145 "A Winter Veil Gift" and what item 286210 holds; the id of "Carefully Wrapped Present";
 	  - which Stormwind cluster is right for Khole (55,59.6 or 62.2,70.4); Metzen: Wowhead Forever NPC page + 6 sources
 	    list both SG and Tanaris (19 Dec 2026); whether both spawns are active at the same time is OPEN;
-	  - where the Wonderform Operator stands outside Stormwind (so the Horde has no pin for step 1);
+	  - (21 Dec: Durotar + Powderfuse Port added from guides; exact spots still to be seen by Rob);
 	  - the game names in de/fr/es/pt/it/ru: NOT measured per client yet, so those packs fall back to English (ns:L).
 
 	Switch: the calendar holiday of today when it can be read (ForeverWeek.lua TodayEvents; matching on the English title
@@ -51,6 +51,13 @@ local P = {
 	nardstrum = { npc = 13429, name = "Nardstrum Copperpinch", map = 1458, x = 67.9, y = 39.2, approx = true }, -- range 67.2-68.6, 38.4-40
 	-- Step 1
 	operator = { npc = 15732, name = "Wonderform Operator", map = 1453, x = 61.9, y = 61.0, approx = true, cand = true }, -- tooltip shows 1 zone only; start npc from Polestar (AFGELEID)
+	-- 21 Dec 2026 (mh-research; Sparring 21-12, Rob: "we doen ze allemaal voor deze release"). Next to every PX-238 Winter
+	-- Wondervolt (object 180796) stands npc 15732. Horde: Durotar by the Orgrimmar zeppelin tower, 50.0,13.5
+	-- (warcrafttavern + guide.wow4ever.se 2 players + Wowhead npc page "Durotar (2)"). Powderfuse Port (neutral; the
+	-- Forever hotfix of 18 Dec: "The goblins of Powderfuse Port have fixed their Winter Wonderform"): 77.8,56.2, one source
+	-- with a coordinate (warcrafttavern), guide.wow4ever.se "approx. (77, 55)". Wowhead tooltip for 180796 = 404.
+	operatorDur = { npc = 15732, name = "Wonderform Operator", map = 1411, x = 50.0, y = 13.5, approx = true },
+	operatorRG = { npc = 15732, name = "Wonderform Operator", map = 2548, x = 77.8, y = 56.2, approx = true, cand = true },
 	-- Step 3 (Treats): milk and cooking fire
 	milkA = { npc = 5112, name = "Gwenna Firebrew", map = 1455, x = 19.0, y = 52.0, approx = true }, -- range 18.4-19.6, 51.4-52.6
 	milkH = { npc = 5611, name = "Barkeep Morag", map = 1454, x = 54.5, y = 68.0, approx = true }, -- range 54.4-54.6, 68
@@ -79,7 +86,7 @@ local P = {
 --------------------------------------------------------------------------------
 local STEPS = {
 	{ key = "presents", lvl = 1, quests = { 8827, 8828 },
-		pinsA = { "operator" }, pinsH = {} }, -- Horde: operator place OPEN
+		pinsA = { "operator", "operatorRG" }, pinsH = { "operatorDur", "operatorRG" } }, -- RG = Powderfuse Port, both sides
 	{ key = "gw", lvl = 10, quests = { 7022, 6961 }, -- A also 7023 (SW), H also 7021 (TB) and 7024 (UC): AFGELEID
 		pinsA = { "wulmort", "kholeA", "kholeB" }, pinsH = { "kaymard", "whulwert", "nardstrum" } },
 	{ key = "treats", lvl = 10, quests = { 7025, 6962 },
@@ -174,6 +181,8 @@ local function StepText(s, side)
 	local k = "FWV_" .. s.key:upper()
 	if s.key == "reason" then
 		k = k .. "_" .. (side or "A")
+	elseif s.key == "presents" and side == "H" then
+		k = "FWV_PRESENTS_H" -- 21 Dec 2026: the Horde operator in Durotar
 	end
 	return ns:L(k)
 end

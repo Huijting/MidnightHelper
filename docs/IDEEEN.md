@@ -31,6 +31,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Wanneer: pas als alle 12 porties rol-tips klaar zijn. Versienummer en tag wachten op Robs letterlijke go.
 - Spel: F (de rol-tips) · Voor wie: N+V (AFGELEID).
 
+### Forever Winter Veil-gids: Wonderform Operator voor de Horde + Powderfuse Port (21 dec) — ✅ JA (Rob via Sparring 21-12, letterlijk: *"we doen ze allemaal voor deze release"*) · GEBOUWD 21 dec, wacht op test (TESTLIJST "21 dec (Winter Veil: Wonderform …)")
+- Aanleiding: Forever-hotfix 18 dec ("The goblins of Powderfuse Port have fixed their Winter Wonderform"); REGIE 21 dec: Powderfuse 0× in `ForeverWinterVeil.lua`; stap 1 had geen pin voor de Horde.
+- Gebouwd: pin Durotar 50.0,13.5 bij de zeppelintoren (3 bronnen, ~) en Powderfuse Port 77.8,56.2 (1 bron met coördinaat, ~), beide npc 15732. Horde-tekst FWV_PRESENTS_H in 7 talen + esMX; "Durotar"/"Orgrimmar" per taal GEMETEN (AreaTable 14/1637, wowf 1.60.1.71542).
+- NIET gemeten: of de Operator in Forever de quest geeft (Classic-data zegt ja), en de exacte plekken.
+- Spel: F · Voor wie: N+V (AFGELEID).
+
 ### Meldingen van de wachters: elke [MOET GEFIKST] een Notion-kaartje (Rob, 21 dec) — ✅ JA (Rob via Sparring 21-12, letterlijk: *"1 ja"*)
 - Wat: elke [MOET GEFIKST] van een wachter (zoals API_WATCH) wordt dezelfde ochtend een kaartje "Bouwchat / Wacht op jou" op het Notion-bord, zodat het niet blijft liggen.
 - Wie: Sparring regelt de kaartjes; de bouwchat pakt ze op.
@@ -3608,7 +3614,12 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
 - Bestaat al?:   grep `escort` in `Modules/*.lua` en `Locales/enUS.lua`: positieve controle gevonden
                  (`ForeverClassQuests.lua:1464`, `FCQ_OBJ_PA_ESCORT_LUMINA`, `FDG_WC_8_D1`), niets in `ForeverLayer.lua`;
                  grep `quest|warn` in `ForeverLayer.lua`: alleen de logregels en party-fase. Uitkomst: bestaat niet.
-- Rob zegt:      (open)
+- Rob zegt:      ✅ JA (via Sparring 21-12, letterlijk: *"we doen ze allemaal voor deze release"*) · STAP 1 = METING
+                 GEBOUWD 21 dec. GEMETEN in Robs Forever-SavedVariables (layerProbe.log, 40 regels, ±30 uur, 19-20 dec):
+                 SHARD_TRANSFER komt vaak, ±2 s vóór ZONE_CHANGED_NEW_AREA (ook bij een gewone zonewissel);
+                 SHARD_TRANSFER_IMMINENT en _CANCELLED 0×. Een waarschuwing vóóraf is daarmee nu niet te bouwen. Nu meet
+                 `ForeverLayer.lua`: tellers per event, quest-timers bij elke wissel, en elke quest die mislukt met
+                 "x s na een laagwissel". `/mh layer` toont het. Geen spelertekst tot de meting iets laat zien.
 
 ### Forever: balken leeg na laden op je tweede talentenset — "terugzetten?"
 - Voor wie:      allebei (iedereen met Dual Spec vanaf level 40; de nieuweling denkt dat hij zelf iets kapot maakte)
@@ -3635,7 +3646,11 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
                  (`ForeverBlock.lua` 11×, `ForeverRanks.lua` 9×, `ForeverDirection.lua` 1×); grep `snapshot|restore|
                  wiped|empty bar` in `ForeverBlock.lua`, `ForeverRanks.lua`, `ForeverDoNow.lua`: geen balk-reservekopie.
                  Verwant maar anders: het voorstel van 6 dec (Midnight, toetsen en macro's). Uitkomst: bestaat niet.
-- Rob zegt:      (open)
+- Rob zegt:      ✅ JA (via Sparring 21-12, letterlijk: *"we doen ze allemaal voor deze release"*) · STAP 1 = METING
+                 GEBOUWD 21 dec: `Modules/ForeverBarsProbe.lua` (nieuw bestand, alleen Forever-toc) telt je knoppen per
+                 talentenset bij elk laden (meteen, +3 s, +15 s) en bewaart een daling. Zegt ook welke talentset-API
+                 Forever heeft (niet gemeten: GetActiveTalentGroup e.a.; grep in Forever-modules gaf 0). Verandert niets.
+                 `/mh barspec`. De knop "Put my bars back" komt pas als de meting een echte daling laat zien.
 
 ### Vindbaarheid van "zet dit uit": rechtsklik op een MH-melding of -kaart op je scherm
 - Voor wie:      allebei (wie MH net heeft en overspoeld wordt; veteraan die één ding niet wil)

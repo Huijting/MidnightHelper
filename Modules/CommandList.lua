@@ -92,6 +92,7 @@ ns.MH_UNLISTED_ON_PURPOSE = {
 	"presses why", "presses on", "presses off", "presses reset",
 	"blockicons", -- 4 Dec 2026: diagnosis of the empty block squares in a form/stance (ForeverBlock.lua IconRule)
 	"xmas", "xmas test", -- 20 Dec 2026: diagnosis + test of the winter coat and New Year countdown (WinterTheme.lua)
+	"barspec", -- 21 Dec 2026: measurement of empty bars after a load on the second talent set (ForeverBarsProbe.lua)
 	"howtolinks", -- 5 Dec 2026: diagnosis of the spell links on How you play (ForeverHowToPlay.lua LinkSpells)
 	"switchoff", -- 13 Dec 2026: diagnosis of the right-click "Switch this off" on cards (SwitchOffMenu.lua)
 	"healbtn", -- 4 Dec 2026: diagnosis of the Forever Druid's secure C-heal button (ForeverBlock.lua HealButton)

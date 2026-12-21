@@ -8873,6 +8873,7 @@ ns._mhLocales.nlNL = {
 	-- Feast of Winter Veil gids (ForeverWinterVeil.lua, 18 dec 2026)
 	FWV_BANNER = "Feast of Winter Veil is bezig. Quests, cadeaus en verkopers: /mh winterveil",
 	FWV_PRESENTS = "Level 1+: Winter's Presents, vraag de Wonderform Operator in Stormwind (Alliance) de weg naar Greatfather Winter.",
+	FWV_PRESENTS_H = "Level 1+: Winter's Presents, vraag de Wonderform Operator in Durotar, bij de zeppelintoren buiten Orgrimmar, de weg naar Greatfather Winter.",
 	FWV_GW = "Level 10+: praat met de Smokywood Pastures-verkoper in je hoofdstad, dan word je naar Greatfather Winter gestuurd. De kramen staan in Ironforge, Stormwind, Orgrimmar, Thunder Bluff en Undercity.",
 	FWV_TREATS = "Level 10+: breng 5 Gingerbread Cookies en 1 Ice Cold Milk naar Greatfather Winter. De kraam verkoopt het recept en Holiday Spices; je hebt ook 5 Small Eggs nodig. Beloning: Smokywood Pastures Gift Pack.",
 	FWV_REASON_A = "Level 10+: Goli Krumn, dan Historian Karnik, dan King Magni in Ironforge.",

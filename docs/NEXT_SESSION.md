@@ -1,6 +1,18 @@
 # Midnight Helper — waar we staan
 
 ## ▶▶▶ 21 dec (Bouwchat 21-12) — de stand
+- ✅ 6.0-klus 2 Winter Veil: `ForeverWinterVeil.lua` pins operatorDur (Durotar 1411, 50.0,13.5; warcrafttavern +
+  guide.wow4ever.se 2 spelers + Wowhead "Durotar (2)") en operatorRG (Riverglades 2548, 77.8,56.2; alleen
+  warcrafttavern met coördinaat, cand). Stap 1 Horde had geen pin, nu wel; RG voor beide. FWV_PRESENTS_H nieuw
+  (enUS, nlNL, de/fr/es/pt in Translations2026, esMX, ruRU). Object 180796 Winter Wondervolt; Wowhead-tooltip 404.
+  Tirisfal 61.1,59.3 (1 bron) niet ingebouwd. NIET gemeten: geeft de Operator in Forever de quest.
+- ⏳ 6.0-klus 4 (escort + laagwissel), STAP 1 METING gebouwd in `ForeverLayer.lua`: tellers per event (d.counts),
+  quest-timers bij elke wissel, mislukte quests met "x s na een laagwissel" (d.fails), `/mh layer`. GEMETEN vooraf in
+  Robs Forever-SV: 40 logregels, SHARD_TRANSFER ±2 s vóór ZONE_CHANGED_NEW_AREA, IMMINENT/CANCELLED 0×. Dus nu geen
+  waarschuwing vóóraf te bouwen. Offline test: scratchpad `layer_test.lua`.
+- ⏳ 6.0-klus 5 (balken na spec-wissel), STAP 1 METING: nieuw `Modules/ForeverBarsProbe.lua` (alleen Camelot-toc,
+  herstart nodig), `/mh barspec` (Core.lua route, CommandList unlisted). Telt knoppen per talentset bij elk laden
+  (0/+3/+15 s), bewaart dalingen; probeert 3 talentset-API's (geen gemeten). Verandert niets.
 - ✅ Schadecijfers (Robs screenshot via Sparring 21-12: "off", CombatDamage/Healing=0, Periodic/PetMelee/PetSpell=1).
   Geen fout in de schakelaar: een klik zet alle vijf (`ApplyFct`, GEMETEN in code). De gemengde stand komt van Robs twee
   `/console`-commando's van 20 dec. Wel: `/mh camera` zei gewoon "off" en verborg dat. Nu staat er "(MIXED: …)" als de
