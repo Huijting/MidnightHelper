@@ -35,7 +35,18 @@
   nalezen in een controleronde). Twee kandidaat-ids (Knock Away 10101/11130, Fire Shield 184/3053) en niet-gecheckte namen (Wild
   Regeneration, Mana Burn) = geen spellnaam. FOUT/BETWIST in onze tekst: FDG_BFD_6_D1 "No special moves" weggehaald in
   7 talen (bronnen 2 tegen 2: Leech Pulse volgens conquestcapped + WT; geen id gecheckt, dus niets toegevoegd).
-  ⏭️ Sparring 21-12: FDG_LORD_2_D2 (The Baron "almost half his health … loses threat") apart laten nakijken in de
+- ✅ GEBOUWD portie 4 (RFK, Drowned, RFD): B = docs/forever/ROLTIPS_P4_B_2026-12-21.md (27 CONFIRMED, 14 WEAKEN, 2
+  WRONG gecorrigeerd, 16 UNSURE eruit; ids 8286, 8285, 8361, 8270, 1282511, 12255, 12946 in DB2). 41 rol-tips op 21
+  bazen. Spells zonder één gecheckt id als gewoon woord; getallen (seconden, yards, %) weggelaten. Blind Hunter: geen
+  rol-tips (herhaalden de Tip). FOUT in onze tekst hersteld: FDG_RFK_8_D2 zei dat alleen de vleermuizen silencen; nu
+  "he and the bats" (4 bronnen: Sonic Burst van de baas zelf), in 7 talen. "Belnistrasz" (geen baas) = "the friendly NPC".
+  Vertalingen mh-writer (41 per taal, 0 esMX). NALEZEN in een controleronde (nieuwe woorden, niet gemeten tegen de
+  client): NPC = PNJ (fr/es/pt) / НИП (ru) / NPC (de); burst = Burst/burst/ráfaga de daño/бурст; gewone woorden die
+  toevallig op een spellnaam lijken (de Schattenblitz/Frostblitz/Feuernova, fr trait de l'ombre/éclair de givre/nova de
+  feu, es descarga de sombras/escarcha, nova de fuego).
+- ✅ The Baron FDG_LORD_2_D2: P4 B vond bronnen (Wowhead Forever journal "threat drop", Icy Veins 19 okt "knockback that
+  reduces tank threat", Method 17 nov "nearly half of the tank's health"); tekst blijft (Sparrings regel).
+  ⏭️ (afgehandeld) Sparring 21-12: FDG_LORD_2_D2 (The Baron "almost half his health … loses threat") apart laten nakijken in de
   eerstvolgende ronde B (P4 B): Forever DB2 (spells/effects van de baas) + bronnen. Bron gevonden = tekst blijft;
   geen bron = alleen dat zinsdeel weg in alle talen (+ check_drift) en melden in de portie-regel.
   Witherfang (LORD_1) rol-tips bewust zonder hij/zij ("the boss"): geslacht niet gemeten; de oude LORD_1_T in

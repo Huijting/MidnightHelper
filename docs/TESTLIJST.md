@@ -35,6 +35,13 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 21 dec (rol-tips portie 4: Razorfen Kraul, The Drowned City, Razorfen Downs) — FOREVER (`/reload` is genoeg)
+Open `/mh bosses` en kies een van deze drie. Zelfde werking als bij portie 2.
+- [ ] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
+- [ ] Namen komen uit jouw spel, geen "?" (bv. Zul'Alai: "Save a defensive cooldown for Undying Oath …"). Sommige tips zeggen met opzet een gewoon woord ("his lightning spell"), omdat het precieze spell-id niet zeker was.
+- [ ] Blind Hunter: de regel over de vleermuizen zegt nu "… he and the bats silence casters close by." (eerst alleen de vleermuizen). Blind Hunter heeft geen rol-tips (ze zeiden hetzelfde als de Tip).
+- [ ] Met opzet weggelaten (bronnen oneens): o.a. Roogug healer, Aggem healer, Umbra damage. Braxton heeft geen rol-tips.
+
 ## 21 dec (rol-tips portie 3: Blackfathom Deeps, Excavation Site, City of Dalaran, Gnomeregan) — FOREVER (`/reload` is genoeg)
 Open `/mh bosses` en kies een van deze vier. Zelfde werking als bij portie 2.
 - [ ] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
