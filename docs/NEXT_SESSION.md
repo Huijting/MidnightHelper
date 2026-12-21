@@ -1,5 +1,22 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ SLOT 21 dec (Bouwchat 21-12) — lees dit eerst
+**Stand 6.0 "Role Call"** (nog géén versienummer/tag; alleen op Robs letterlijke go):
+- Gebouwd en gepusht (laatste code-commit bdc0880): rolkeuze + 523 rol-tips (28 dungeons + 3 raids, Rob keurde goed),
+  rolknoppen op het kaartje (goedgekeurd), en de vijf 6.0-klussen van Robs *"we doen ze allemaal voor deze release"*:
+  elixir-duur ✅, Winter Veil Horde/Powderfuse ✅, Barrow Deeps Fallen Warden ✅, escort/laag = METING, balken = METING.
+- Klus 4 en 5 zijn nog alleen metingen: de spelerfunctie komt pas als Robs data iets laat zien.
+**Open tests voor Rob** (TESTLIJST, blokken van 21 dec; ⚠️ eerst het spel HERSTARTEN, nieuw `ForeverBarsProbe.lua`):
+- Barrow Deeps `/mh ghost test barrow` (Winterspring vs Hyjal); Winter Veil stap 1 Horde (Durotar) + Powderfuse;
+  `/mh barspec` (talentset-API + dalingen); `/mh layer` (IMMINENT-teller, mislukte escort); `/mh camera` MIXED → één klik
+  aan/uit; elixir: alleen `/reload` zonder fout.
+- Ouder, nog open: rol-tip in een echte raid, baas zonder rol-tips (geen knoppen op het kaartje), slaapzak-regel (zweeg
+  terecht met Well-Rested 3 stacks), naam-guard, schadecijfers-schakelaar zelf.
+**🔴 Open regel-punt:** "Fallen Warden" (npc 281400) in de/fr/es/esMX/pt/ru NIET gemeten. Wowhead-tooltip per taal geeft
+  overal "[Fallen Warden]" (= geen vertaling bij Wowhead); DB2 Creature heeft deze npc niet (controle 15732 ook 0 rijen,
+  dus niets bewezen). Staat nu Engels in FDEATH_BARROW_WARDEN in alle packs. Meten kan alleen in een client van die taal
+  (target de npc, of later Wowhead opnieuw). Tot dan: AFGELEID, niet gemeten.
+
 ## ▶▶▶ 21 dec (Bouwchat 21-12) — de stand
 - ✅ 6.0-klus 3 Barrow Deeps: BARROW-rij in `ForeverRaidGuideData.lua` kreeg `entrances` (Winterspring 1452,
   49.8,47.2, warden = true); `ForeverTravel.lua` EntranceFor leest die (dichtstbijzijnde wint), en bij de
