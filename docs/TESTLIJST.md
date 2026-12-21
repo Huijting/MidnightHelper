@@ -35,6 +35,13 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 21 dec (rol-tips portie 7: Blackrock Depths) — FOREVER (`/reload` is genoeg)
+Open `/mh bosses` en kies **Blackrock Depths**. Zelfde werking als bij portie 2.
+- [ ] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
+- [ ] Namen komen uit jouw spel, geen "?" (bv. Emperor Dagran Thaurissan: "During Avatar of Flame he is immune to magic …"; Princess Moira: "… Keep her apart from Emperor Dagran Thaurissan …").
+- [ ] De Emperor: de regel zegt nu "… fire on his blows, a stun, and now and then …" ("a stun on the tank" weg: wie de stun krijgt, is betwist).
+- [ ] Met opzet geen rol-tips: Ring of Law, Ribbly Screwspigot. Een paar bazen missen een rol omdat de tip hetzelfde zei als de Tip.
+
 ## 21 dec (rol-tips portie 6: Maraudon, Alcaz Prison, Sunken Temple) — FOREVER (`/reload` is genoeg)
 Open `/mh bosses` en kies een van deze drie. Zelfde werking als bij portie 2.
 - [ ] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".

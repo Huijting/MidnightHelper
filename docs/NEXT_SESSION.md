@@ -44,6 +44,17 @@
   client): NPC = PNJ (fr/es/pt) / НИП (ru) / NPC (de); burst = Burst/burst/ráfaga de daño/бурст; gewone woorden die
   toevallig op een spellnaam lijken (de Schattenblitz/Frostblitz/Feuernova, fr trait de l'ombre/éclair de givre/nova de
   feu, es descarga de sombras/escarcha, nova de fuego).
+- ✅ GEBOUWD portie 7 (BRD): B = docs/forever/ROLTIPS_P7_B_2026-12-21.md (39 CONFIRMED waarvan 16 "nothing special", 16
+  WEAKEN, 1 WRONG gecorrigeerd, 7 UNSURE eruit; ids 13899 Fire Storm, 15636 Avatar of Flame, 17492 Hand of Thaurissan).
+  35 rol-tips op 19 bazen; weggelaten: 4 die de Tip herhaalden (Bael'Gar T, Angerforge D, Flamelash D, Magmus T) en Ring
+  of Law (tip over één willekeurige kampioen). B beslechtte: The Seven komt op een timer (BRD_18_D2 blijft), Avatar of
+  Flame = immuun voor magie (DB2 15636 school mask 126), Flamelash-adds = burning spirits, Angerforge-helpers bij lage
+  health (BRD_11_D1 blijft). Onze tekst: FDG_BRD_21_D2 "a stun on the tank" -> "a stun" in 7 talen (betwist wie).
+  ✅ De drie ZF-twijfels (Sparring 21-12) in P7 B via DB2: ZF_4_T Theka BEVESTIGD (11089 transform + immuun physical/
+  shadow); ZF_3_T Antu'sul en ZF_9_D2 Ukorz NIET TE METEN (DB2 heeft geen NPC->spell-koppeling) -> blijven staan.
+  NALEZEN (vertalingen P7, mh-writer): "voidwalkers" verschilt per blok (ptBR SFK_6 "Emissários do Caos" vs BRD_18
+  "caminhantes do vazio"; esES idem) — één woord kiezen; gewone woorden die op clientnamen lijken (fr "choc de feu",
+  "explosion mentale", es/pt "explosión/explosão mental", de "Schattenblitz").
 - ✅ GEBOUWD portie 6 (Maraudon, Alcaz, ST): B = docs/forever/ROLTIPS_P6_B_2026-12-21.md (37 CONFIRMED, 26 WEAKEN, 0
   WRONG, 6 UNSURE eruit; ids 1275847 Reveal Form, 1271604 Searing Scales). 53 rol-tips op 23 bazen (Noxxion damage weg:
   herhaalde MARA_1_T). Vertalingen incl. nlNL: mh-writer. FDG_ALCAZ_4_D1 "black dragon" -> "dragon" in 7 talen
