@@ -35,6 +35,13 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 21 dec (rol-tips portie 6: Maraudon, Alcaz Prison, Sunken Temple) — FOREVER (`/reload` is genoeg)
+Open `/mh bosses` en kies een van deze drie. Zelfde werking als bij portie 2.
+- [ ] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
+- [ ] Maraudon heeft wings (tabs): kijk bij Tinkerer Gizlock (paarse kant) dat zijn tips over bommen gaan ("Hunters: keep your pet back …"), en bij Lord Vyletongue over de doodvolgorde. (De nummers in Maraudon lopen anders dan de lijst; dit is de controle dat de tips bij de goede baas staan.)
+- [ ] Blazeroar (Alcaz): de regel zegt nu "… she turns into a dragon …" (zonder kleur: de bronnen zeggen rood of zwart).
+- [ ] Noxxion heeft geen damage-tip (die zei hetzelfde als de Tip). Ook Katerina heeft alleen een healer-tip.
+
 ## 21 dec (rol-tips portie 5: Krol'dok Stronghold, Uldaman, Zul'Farrak) — FOREVER (`/reload` is genoeg)
 Open `/mh bosses` en kies een van deze drie. Zelfde werking als bij portie 2.
 - [ ] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".

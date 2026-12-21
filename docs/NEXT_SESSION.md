@@ -44,12 +44,23 @@
   client): NPC = PNJ (fr/es/pt) / НИП (ru) / NPC (de); burst = Burst/burst/ráfaga de daño/бурст; gewone woorden die
   toevallig op een spellnaam lijken (de Schattenblitz/Frostblitz/Feuernova, fr trait de l'ombre/éclair de givre/nova de
   feu, es descarga de sombras/escarcha, nova de fuego).
+- ✅ GEBOUWD portie 6 (Maraudon, Alcaz, ST): B = docs/forever/ROLTIPS_P6_B_2026-12-21.md (37 CONFIRMED, 26 WEAKEN, 0
+  WRONG, 6 UNSURE eruit; ids 1275847 Reveal Form, 1271604 Searing Scales). 53 rol-tips op 23 bazen (Noxxion damage weg:
+  herhaalde MARA_1_T). Vertalingen incl. nlNL: mh-writer. FDG_ALCAZ_4_D1 "black dragon" -> "dragon" in 7 talen
+  (bronnen: rood FORG+FDB tegen zwart warcraft.wiki.gg). Geen fouten in onze tekst (B).
+  🔴 GEMETEN (scratch order_check.lua): de tip-nummers volgen NIET altijd de lijstvolgorde. Afwijkend: Maraudon
+  (Gizlock = MARA_7, Vyletongue = MARA_3, Celebras = MARA_4, Meshlok = MARA_5, Landslide = MARA_6) en Blackmaw
+  (Impaan = BMAW_2, Withermaw = BMAW_1). Alle andere 284 bazen: plek = nummer, dus porties 1-5 staan goed.
+  Bij Blackmaw (P9) dus op NAAM koppelen, niet op plek.
 - ✅ GEBOUWD portie 5 (Krol, Uldaman, ZF): B = docs/forever/ROLTIPS_P5_B_2026-12-21.md (21 CONFIRMED, 29 WEAKEN, 5
   WRONG gecorrigeerd, 8 UNSURE eruit; ids 1282071, 1280259, 1282394, 10061, 9482, 3636, 10252, 11836 = elk de enige
   DB2-rij met die naam). 56 rol-tips op 26 bazen. Vertalingen incl. nlNL: mh-writer. Bijdieren/niet-bazen (Terrorhowl,
   Eric/Olaf/Baelog, Murta/Oro/Raven, Geologists) als gewone omschrijving. OPEN (B, niet bewezen, NIET aangeraakt):
   FDG_ZF_3_T (Antu'sul "healing totem": MaxDPS-log toont alleen Earthgrab Totem; 1 bron = niet genoeg), FDG_ZF_9_D2
   (Ukorz enrage), FDG_ZF_4_T (Theka changes form). Naamnoot B: client zegt "Handler Ashka" en "Overseer Mugg".
+  ⏭️ Sparring 21-12: die drie (ZF_3_T, ZF_9_D2, ZF_4_T) mee in de eerstvolgende ronde B (P7 B): Forever DB2 kijken of
+  de spells bij die NPC horen. DB2 bevestigt = blijft; DB2 spreekt tegen = verbeteren in alle talen; niet te meten =
+  laten staan + één regel melden.
   ULDA_4_RT zonder spellnaam (las "piece from Summon Obsidian Shard"), in 7 talen herschreven. NALEZEN: de gewone
   woorden "Kampfrausch", "Schattenblitzsalve", "Heilwelle" (deDE) kunnen ook de clientnaam van een spell zijn.
 - ✅ The Baron FDG_LORD_2_D2: P4 B vond bronnen (Wowhead Forever journal "threat drop", Icy Veins 19 okt "knockback that
