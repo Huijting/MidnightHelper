@@ -44,6 +44,15 @@
   client): NPC = PNJ (fr/es/pt) / НИП (ru) / NPC (de); burst = Burst/burst/ráfaga de daño/бурст; gewone woorden die
   toevallig op een spellnaam lijken (de Schattenblitz/Frostblitz/Feuernova, fr trait de l'ombre/éclair de givre/nova de
   feu, es descarga de sombras/escarcha, nova de fuego).
+- ✅ GEBOUWD portie 9 (BRS, Blackmaw): B = docs/forever/ROLTIPS_P9_B_2026-12-21.md (41 CONFIRMED waarvan 12 "nothing
+  special", 14 WEAKEN, 3 WRONG gecorrigeerd, 29 UNSURE eruit incl. heel Bannok; ids 16468, 16497, 1243318). 36 rol-tips
+  op 19 bazen; weggelaten: tips die (bijna) de Tip herhaalden (Vosh'gajin H, Wyrmthalak T, Jed T, Beast D, Withermaw
+  D/H, Impaan D, Bonesnout H, Unbound D, Varrox D). Bloodmane: alleen "spread out", GEEN doodvolgorde (die is 5 dec bewust
+  weggelaten na de Purge-wijziging; B's bronnen zijn mogelijk van vóór die hotfix).
+  GEMETEN (B, DB2 GroupFinderActivity 71542): UBRS = 10 spelers (837), LBRS = 5 (812); MH heeft al `ten = true`.
+  FOUT in onze tekst hersteld: FDG_BMAW_7_T (Varrox) "runs out of the group at once" -> "must walk to him; once free,
+  move away" (DB2 1246456 Crimson Wrest: fear- + slow-aura; 4 bronnen), in 7 talen. Bijnoot: het Varrox-commentaar in
+  ForeverDungeonGuideData.lua ("alleen MOBU, weggelaten") is verouderd — 4 bronnen zeggen interrupt nu ook.
 - ✅ GEBOUWD portie 8 (Dire Maul): B = docs/forever/ROLTIPS_P8_B_2026-12-21.md (39 CONFIRMED waarvan 7 "nothing
   special", 11 WEAKEN, 0 WRONG, 4 UNSURE eruit; ids 22735, 22714, 22421, 22478, 22860, 22859, 22950). 39 rol-tips op 18
   bazen; weggelaten: 4 die de Tip herhaalden (Lethtendris D, Cho'Rush D, Illyanna D, Tsu'zee D). Klasse-spells

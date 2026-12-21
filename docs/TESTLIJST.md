@@ -35,6 +35,13 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 21 dec (rol-tips portie 9: Blackrock Spire, Blackmaw Hold) — FOREVER (`/reload` is genoeg)
+Open `/mh bosses` en kies **Blackrock Spire** (tabs Lower / Upper) of **Blackmaw Hold**. Zelfde werking als bij portie 2.
+- [ ] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
+- [ ] Namen komen uit jouw spel, geen "?" (bv. Mother Smolderweb: "Cure Mother's Milk, except on a player who needs it for the quest."; Rend: "… a second tank picks up Warchief Rend Blackhand …").
+- [ ] Blackmaw: de nummers lopen daar anders dan de lijst. Controle: Varrox (stuk verderop) heeft tank- en healer-tips over pools en een explosie.
+- [ ] Varrox: de Tip zegt nu "The pulled player must walk to him; once free, move away from the group; …" (eerst stond er dat hij meteen wegrent; DB2 + 4 bronnen: hij wordt naar de baas getrokken).
+
 ## 21 dec (rol-tips portie 8: Dire Maul) — FOREVER (`/reload` is genoeg)
 Open `/mh bosses` en kies **Dire Maul** (tabs East / North / West). Zelfde werking als bij portie 2.
 - [ ] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
