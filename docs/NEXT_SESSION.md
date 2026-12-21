@@ -1,6 +1,14 @@
 # Midnight Helper — waar we staan
 
 ## ▶▶▶ 21 dec (Bouwchat 21-12) — de stand
+- ✅ Elixir-duur (6.0-klus 1, Sparring 21-12, op de vaste ja voor bevestigde fouten): `ForeverReadyBoardData.lua`,
+  38 van de 67 elixir-`dur`-regels gerepareerd. GEMETEN in DB2 wowf 1.60.1.71542 (SpellMisc.DurationIndex →
+  SpellDuration): index 42 = 3600 s voor alle elixirs, behalve Firewater 17038 en SoD Lesser Arcane Elixir 439959:
+  index 30 = 1800 s. Flask 17626 = 367 = 7200 s (controle). Klopt met hotfix 11 dec. GEMETEN: geen code leest
+  `dur` (grep `\.dur\b`, controle ForeverShield raakt), dus speler ziet niets; geen diagnose nodig.
+  World buffs (hotfix 9 dec): MH noemt ze nergens in code of tekst (grep, controle "Rallying Cry" raakt); alleen het
+  niet-gebouwde idee in IDEEEN ("world buff komt eraan") kreeg een ⚠️-regel. REGIE "elixir-duur (75 dur-regels)" is
+  hiermee af (75 = 8 flasks + 67 elixirs; flasks niet aangeraakt).
 - ✅ GETEST 21 dec (Rob via Sparring 21-12): rolknoppen in de gids, rol-tips (porties 1–11), zoeken = klein kaartje,
   rol-regel + rolknoppen op het kaartje (*"helemaal goed gekeurd :)"*). TESTLIJST 18 regels afgevinkt, IDEEEN op Af,
   Notion-kaartjes 43d3… en 43c3… op Af. Nog open: rol-tip in een echte raid, baas zonder rol-tips (geen knoppen),

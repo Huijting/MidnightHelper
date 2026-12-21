@@ -35,6 +35,10 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 21 dec (elixir-duur bijgewerkt na de Forever-hotfix van 11 dec) — FOREVER (`/reload` is genoeg)
+Alleen data: geen code leest deze duur nu, dus je ziet niets veranderen.
+- [ ] `/reload` in Forever: geen foutmelding, en het groepsbord (Ready board) toont de elixir-kolom zoals altijd.
+
 ## 21 dec (rolknoppen op het kleine kaartje) — FOREVER (`/reload` is genoeg)
 ✅ GEZIEN 21 dec (Rob via Sparring 21-12, letterlijk: *"helemaal goed gekeurd :)"*). Afgevinkt wat dat dekt; de rest blijft open.
 - [x] Zoek op een baas met rol-tips (bv. `Whitemane`) of target er een in een dungeon: links onderaan het kaartje, naast de knop "Boss guide", staan kleine rolknoppen (bv. Healer en Damage bij een Priest). Het kaartje wordt er niet groter van.

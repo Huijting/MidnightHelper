@@ -9,6 +9,10 @@ local _, ns = ...
 	- Battle/Guardian elixir groups are NOT in the client data (0x "Elixir" in GlobalStrings): the board treats every
 	  elixir and flask as one column ("one of them on you" = green).
 	- Order inside a list = best first by RequiredLevel, strength, duration: a judgement (AFGELEID), not data.
+	- 21 Dec 2026: elixir `dur` re-measured on wowf 1.60.1.71542 after the Forever hotfix of 11 Dec ("30-min elixirs
+	  last 1 hour, Firewater 30 min"): SpellMisc.DurationIndex 42 = 3600 s for every elixir aura, except Firewater
+	  (17038) and the Season of Discovery Lesser Arcane Elixir (439959): index 30 = 1800 s. 38 lines changed. Flask
+	  17626 = index 367 = 7200 s (control). No code reads `dur` today (grep, 21 Dec): data only.
 ]]
 
 if not ns.IS_FOREVER then
@@ -26,67 +30,67 @@ ns.FOREVER_CONSUMABLES = {
 		{ item = 274274, aura = 1293741, lvl = 55, kind = "flask", dur = 7200 }, -- Flask of Natural Aggression (crit)
 		{ item = 274275, aura = 1293742, lvl = 55, kind = "flask", dur = 7200 }, -- Flask of Natural Precision (dodge/parry)
 		{ item = 274276, aura = 1293743, lvl = 55, kind = "flask", dur = 7200 }, -- Flask of Natural Swiftness (haste); spell is NAMED "Flask of Natural Accuracy"
-		{ item = 250328, aura = 1250918, lvl = 55, kind = "elixir", dur = 1800 }, -- Elixir of Cunning
-		{ item = 250329, aura = 1250920, lvl = 55, kind = "elixir", dur = 1800 }, -- Elixir of the Phalanx
-		{ item = 250333, aura = 1250926, lvl = 55, kind = "elixir", dur = 1800 }, -- Greater Cleric's Elixir
-		{ item = 250335, aura = 1250931, lvl = 55, kind = "elixir", dur = 1800 }, -- Elixir of Greater Fortitude
-		{ item = 250336, aura = 1250932, lvl = 55, kind = "elixir", dur = 1800 }, -- Elixir of Wicked Regeneration
-		{ item = 250337, aura = 1250940, lvl = 55, kind = "elixir", dur = 1800 }, -- Elixir of the Owl
-		{ item = 250338, aura = 1250941, lvl = 55, kind = "elixir", dur = 1800 }, -- Elixir of Sages
-		{ item = 250341, aura = 1250948, lvl = 55, kind = "elixir", dur = 1800 }, -- Greater Mageblood Elixir
-		{ item = 250343, aura = 1250972, lvl = 55, kind = "elixir", dur = 1800 }, -- Elixir of Nature Power
-		{ item = 250347, aura = 1250979, lvl = 55, kind = "elixir", dur = 1800 }, -- Elixir of Greater Spirit
-		{ item = 250348, aura = 1250981, lvl = 55, kind = "elixir", dur = 1800 }, -- Elixir of the Whale
-		{ item = 250350, aura = 1250985, lvl = 55, kind = "elixir", dur = 1800 }, -- Elixir of Ferocity
-		{ item = 250351, aura = 1250986, lvl = 55, kind = "elixir", dur = 1800 }, -- Elixir of the Grizzly
+		{ item = 250328, aura = 1250918, lvl = 55, kind = "elixir", dur = 3600 }, -- Elixir of Cunning
+		{ item = 250329, aura = 1250920, lvl = 55, kind = "elixir", dur = 3600 }, -- Elixir of the Phalanx
+		{ item = 250333, aura = 1250926, lvl = 55, kind = "elixir", dur = 3600 }, -- Greater Cleric's Elixir
+		{ item = 250335, aura = 1250931, lvl = 55, kind = "elixir", dur = 3600 }, -- Elixir of Greater Fortitude
+		{ item = 250336, aura = 1250932, lvl = 55, kind = "elixir", dur = 3600 }, -- Elixir of Wicked Regeneration
+		{ item = 250337, aura = 1250940, lvl = 55, kind = "elixir", dur = 3600 }, -- Elixir of the Owl
+		{ item = 250338, aura = 1250941, lvl = 55, kind = "elixir", dur = 3600 }, -- Elixir of Sages
+		{ item = 250341, aura = 1250948, lvl = 55, kind = "elixir", dur = 3600 }, -- Greater Mageblood Elixir
+		{ item = 250343, aura = 1250972, lvl = 55, kind = "elixir", dur = 3600 }, -- Elixir of Nature Power
+		{ item = 250347, aura = 1250979, lvl = 55, kind = "elixir", dur = 3600 }, -- Elixir of Greater Spirit
+		{ item = 250348, aura = 1250981, lvl = 55, kind = "elixir", dur = 3600 }, -- Elixir of the Whale
+		{ item = 250350, aura = 1250985, lvl = 55, kind = "elixir", dur = 3600 }, -- Elixir of Ferocity
+		{ item = 250351, aura = 1250986, lvl = 55, kind = "elixir", dur = 3600 }, -- Elixir of the Grizzly
 		{ item = 20004, aura = 24361, lvl = 53, kind = "elixir", dur = 3600 },    -- Major Troll's Blood Elixir
 		{ item = 9206, aura = 11405, lvl = 48, kind = "elixir", dur = 3600 },     -- Elixir of Greater Strength
 		{ item = 13454, aura = 17539, lvl = 47, kind = "elixir", dur = 3600 },    -- Greater Arcane Elixir
-		{ item = 13452, aura = 17538, lvl = 46, kind = "elixir", dur = 1800 },    -- Elixir of the Mongoose
+		{ item = 13452, aura = 17538, lvl = 46, kind = "elixir", dur = 3600 },    -- Elixir of the Mongoose
 		{ item = 13453, aura = 17537, lvl = 45, kind = "elixir", dur = 3600 },    -- Elixir of Brute Force
-		{ item = 250332, aura = 1250925, lvl = 45, kind = "elixir", dur = 1800 }, -- Cleric's Elixir
-		{ item = 250334, aura = 1250928, lvl = 45, kind = "elixir", dur = 1800 }, -- Elixir of Fortitude
-		{ item = 250346, aura = 1250978, lvl = 45, kind = "elixir", dur = 1800 }, -- Elixir of Spirit
-		{ item = 250349, aura = 1250984, lvl = 45, kind = "elixir", dur = 1800 }, -- Elixir of Strength
-		{ item = 250354, aura = 1250989, lvl = 45, kind = "elixir", dur = 1800 }, -- Elixir of Intellect
-		{ item = 12820, aura = 17038, lvl = 45, kind = "elixir", dur = 1200 },    -- Winterfall Firewater
-		{ item = 246948, aura = 17038, lvl = 45, kind = "elixir", dur = 1200 },   -- Distilled Firewater (same aura)
+		{ item = 250332, aura = 1250925, lvl = 45, kind = "elixir", dur = 3600 }, -- Cleric's Elixir
+		{ item = 250334, aura = 1250928, lvl = 45, kind = "elixir", dur = 3600 }, -- Elixir of Fortitude
+		{ item = 250346, aura = 1250978, lvl = 45, kind = "elixir", dur = 3600 }, -- Elixir of Spirit
+		{ item = 250349, aura = 1250984, lvl = 45, kind = "elixir", dur = 3600 }, -- Elixir of Strength
+		{ item = 250354, aura = 1250989, lvl = 45, kind = "elixir", dur = 3600 }, -- Elixir of Intellect
+		{ item = 12820, aura = 17038, lvl = 45, kind = "elixir", dur = 1800 },    -- Winterfall Firewater
+		{ item = 246948, aura = 17038, lvl = 45, kind = "elixir", dur = 1800 },   -- Distilled Firewater (same aura)
 		{ item = 13445, aura = 11348, lvl = 43, kind = "elixir", dur = 3600 },    -- Elixir of Greater Defense
 		{ item = 20007, aura = 24363, lvl = 40, kind = "elixir", dur = 3600 },    -- Mageblood Elixir
-		{ item = 9264, aura = 11474, lvl = 40, kind = "elixir", dur = 1800 },     -- Elixir of Shadow Power
-		{ item = 21546, aura = 1310077, lvl = 40, kind = "elixir", dur = 1800 },  -- Elixir of Holy Power
+		{ item = 9264, aura = 11474, lvl = 40, kind = "elixir", dur = 3600 },     -- Elixir of Shadow Power
+		{ item = 21546, aura = 1310077, lvl = 40, kind = "elixir", dur = 3600 },  -- Elixir of Holy Power
 		{ item = 9187, aura = 11334, lvl = 38, kind = "elixir", dur = 3600 },     -- Elixir of Greater Agility
 		{ item = 13447, aura = 17535, lvl = 38, kind = "elixir", dur = 3600 },    -- Elixir of the Sages
-		{ item = 9088, aura = 11371, lvl = 38, kind = "elixir", dur = 1800 },     -- Gift of Arthas
+		{ item = 9088, aura = 11371, lvl = 38, kind = "elixir", dur = 3600 },     -- Gift of Arthas
 		{ item = 9179, aura = 11396, lvl = 37, kind = "elixir", dur = 3600 },     -- Elixir of Greater Intellect
-		{ item = 9155, aura = 11390, lvl = 37, kind = "elixir", dur = 1800 },     -- Arcane Elixir
+		{ item = 9155, aura = 11390, lvl = 37, kind = "elixir", dur = 3600 },     -- Arcane Elixir
 		{ item = 8951, aura = 11349, lvl = 29, kind = "elixir", dur = 3600 },     -- Elixir of Defense
-		{ item = 17708, aura = 21920, lvl = 28, kind = "elixir", dur = 1800 },    -- Elixir of Frost Power
+		{ item = 17708, aura = 21920, lvl = 28, kind = "elixir", dur = 3600 },    -- Elixir of Frost Power
 		{ item = 217398, aura = 439959, lvl = 28, kind = "elixir", dur = 1800 },  -- Lesser Arcane Elixir
 		{ item = 8949, aura = 11328, lvl = 27, kind = "elixir", dur = 3600 },     -- Elixir of Agility
 		{ item = 3826, aura = 3223, lvl = 26, kind = "elixir", dur = 3600 },      -- Troll's Blood Elixir
 		{ item = 3825, aura = 3593, lvl = 25, kind = "elixir", dur = 3600 },      -- Elixir of Lesser Fortitude
-		{ item = 250331, aura = 1250924, lvl = 25, kind = "elixir", dur = 1800 }, -- Lesser Cleric's Elixir
-		{ item = 250340, aura = 1250944, lvl = 25, kind = "elixir", dur = 1800 }, -- Lesser Mageblood Elixir
-		{ item = 250342, aura = 1250971, lvl = 25, kind = "elixir", dur = 1800 }, -- Lesser Arcane Elixir
-		{ item = 250345, aura = 1250976, lvl = 25, kind = "elixir", dur = 1800 }, -- Elixir of Lesser Spirit
-		{ item = 250353, aura = 1250988, lvl = 25, kind = "elixir", dur = 1800 }, -- Elixir of Lesser Intellect
+		{ item = 250331, aura = 1250924, lvl = 25, kind = "elixir", dur = 3600 }, -- Lesser Cleric's Elixir
+		{ item = 250340, aura = 1250944, lvl = 25, kind = "elixir", dur = 3600 }, -- Lesser Mageblood Elixir
+		{ item = 250342, aura = 1250971, lvl = 25, kind = "elixir", dur = 3600 }, -- Lesser Arcane Elixir
+		{ item = 250345, aura = 1250976, lvl = 25, kind = "elixir", dur = 3600 }, -- Elixir of Lesser Spirit
+		{ item = 250353, aura = 1250988, lvl = 25, kind = "elixir", dur = 3600 }, -- Elixir of Lesser Intellect
 		{ item = 3391, aura = 3164, lvl = 20, kind = "elixir", dur = 3600 },      -- Elixir of Ogre Strength
 		{ item = 3390, aura = 3160, lvl = 18, kind = "elixir", dur = 3600 },      -- Elixir of Lesser Agility
-		{ item = 6373, aura = 7844, lvl = 18, kind = "elixir", dur = 1800 },      -- Elixir of Fire Power
+		{ item = 6373, aura = 7844, lvl = 18, kind = "elixir", dur = 3600 },      -- Elixir of Fire Power
 		{ item = 3389, aura = 3220, lvl = 16, kind = "elixir", dur = 3600 },      -- Elixir of Lesser Defense
 		{ item = 3388, aura = 3222, lvl = 15, kind = "elixir", dur = 3600 },      -- Lesser Troll's Blood Elixir
-		{ item = 3383, aura = 3166, lvl = 10, kind = "elixir", dur = 1800 },      -- Elixir of Wisdom
-		{ item = 250330, aura = 1250922, lvl = 5, kind = "elixir", dur = 1800 },  -- Minor Cleric's Elixir
-		{ item = 250339, aura = 1250942, lvl = 5, kind = "elixir", dur = 1800 },  -- Minor Mageblood Elixir
-		{ item = 250344, aura = 1250974, lvl = 5, kind = "elixir", dur = 1800 },  -- Elixir of Minor Spirit
+		{ item = 3383, aura = 3166, lvl = 10, kind = "elixir", dur = 3600 },      -- Elixir of Wisdom
+		{ item = 250330, aura = 1250922, lvl = 5, kind = "elixir", dur = 3600 },  -- Minor Cleric's Elixir
+		{ item = 250339, aura = 1250942, lvl = 5, kind = "elixir", dur = 3600 },  -- Minor Mageblood Elixir
+		{ item = 250344, aura = 1250974, lvl = 5, kind = "elixir", dur = 3600 },  -- Elixir of Minor Spirit
 		{ item = 2457, aura = 2374, lvl = 2, kind = "elixir", dur = 3600 },       -- Elixir of Minor Agility
 		{ item = 2458, aura = 2378, lvl = 2, kind = "elixir", dur = 3600 },       -- Elixir of Minor Fortitude
 		{ item = 2454, aura = 2367, lvl = 1, kind = "elixir", dur = 3600 },       -- Elixir of Minor Strength
 		{ item = 3382, aura = 3219, lvl = 1, kind = "elixir", dur = 3600 },       -- Minor Troll's Blood Elixir
 		{ item = 5997, aura = 673, lvl = 1, kind = "elixir", dur = 3600 },        -- Elixir of Minor Defense
-		{ item = 247754, aura = 1245244, lvl = 1, kind = "elixir", dur = 1800 },  -- Minor Arcane Elixir
-		{ item = 247755, aura = 1245249, lvl = 1, kind = "elixir", dur = 1800 },  -- Elixir of Minor Force
+		{ item = 247754, aura = 1245244, lvl = 1, kind = "elixir", dur = 3600 },  -- Minor Arcane Elixir
+		{ item = 247755, aura = 1245249, lvl = 1, kind = "elixir", dur = 3600 },  -- Elixir of Minor Force
 		-- "Endless" elixirs: in the data, stack to 5, sell for 1 copper; where players get them is NOT measured.
 		{ item = 289083, aura = 1327737, lvl = 1, kind = "elixir", dur = 3600, endless = true }, -- Endless Power
 		{ item = 289086, aura = 1327751, lvl = 1, kind = "elixir", dur = 3600, endless = true }, -- Endless Rapidity

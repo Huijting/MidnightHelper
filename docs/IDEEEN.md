@@ -3524,6 +3524,8 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
                  missen door net weg te vliegen of een loading screen in te gaan)
 - Moment:        als een Herald of Thrall / Stormwind Crier roept dat Rend (en na 9 dec Onyxia) verslagen is, terwijl
                  je in Orgrimmar, de Crossroads, Razor Hill, Stormwind, Goldshire, Redridge of Sentinel Hill staat
+                 ⚠️ 21 dec: plaatsen verouderd. Hotfix 9 dec: world buffs in álle hoofdsteden, niet meer in Durotar/
+                 Barrens/Elwynn/Westfall/Redridge (bron: Ideeënbus 13 dec hieronder). Bij bouwen de hoofdsteden meten.
 - Spel:          Forever
 - Bron:          Blizzard, WoW: Forever Hotfixes 3 dec 2026,
                  https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-4-2026 (3 dec 2026):
@@ -3580,7 +3582,7 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
   Reddit-pagina zelf geopend; de zoekronde gaf alleen forumpagina's. Afgevallen na meting: writ "al gedaan" zien
   (Blizzard-notitie 8 dec; bestaat al, `ForeverWrits.lua:127` `DoneToday` + `FWRIT_DONE_TODAY`). Bijvangst, geen idee
   (voor de data-wachters): hotfix 11 dec maakt 30-min-elixirs 1 uur en Firewater 30 min, `ForeverReadyBoardData.lua:29-53`
-  heeft nog `dur = 1800`/`1200`; hotfix 9 dec geeft world buffs in álle hoofdsteden en niet meer in Durotar/Barrens/
+  heeft nog `dur = 1800`/`1200` (✅ 21 dec gerepareerd: 38 regels, gemeten in DB2 wowf 1.60.1.71542); hotfix 9 dec geeft world buffs in álle hoofdsteden en niet meer in Durotar/Barrens/
   Elwynn/Westfall/Redridge, dus de plaatsenlijst van het voorstel van 6 dec ("world buff komt eraan") klopt niet meer.
 
 ### Forever: escort-quest loopt — "pas op, een layer-wissel laat hem mislukken"
