@@ -44,6 +44,14 @@
   client): NPC = PNJ (fr/es/pt) / НИП (ru) / NPC (de); burst = Burst/burst/ráfaga de daño/бурст; gewone woorden die
   toevallig op een spellnaam lijken (de Schattenblitz/Frostblitz/Feuernova, fr trait de l'ombre/éclair de givre/nova de
   feu, es descarga de sombras/escarcha, nova de fuego).
+- ✅ GEBOUWD portie 5 (Krol, Uldaman, ZF): B = docs/forever/ROLTIPS_P5_B_2026-12-21.md (21 CONFIRMED, 29 WEAKEN, 5
+  WRONG gecorrigeerd, 8 UNSURE eruit; ids 1282071, 1280259, 1282394, 10061, 9482, 3636, 10252, 11836 = elk de enige
+  DB2-rij met die naam). 56 rol-tips op 26 bazen. Vertalingen incl. nlNL: mh-writer. Bijdieren/niet-bazen (Terrorhowl,
+  Eric/Olaf/Baelog, Murta/Oro/Raven, Geologists) als gewone omschrijving. OPEN (B, niet bewezen, NIET aangeraakt):
+  FDG_ZF_3_T (Antu'sul "healing totem": MaxDPS-log toont alleen Earthgrab Totem; 1 bron = niet genoeg), FDG_ZF_9_D2
+  (Ukorz enrage), FDG_ZF_4_T (Theka changes form). Naamnoot B: client zegt "Handler Ashka" en "Overseer Mugg".
+  ULDA_4_RT zonder spellnaam (las "piece from Summon Obsidian Shard"), in 7 talen herschreven. NALEZEN: de gewone
+  woorden "Kampfrausch", "Schattenblitzsalve", "Heilwelle" (deDE) kunnen ook de clientnaam van een spell zijn.
 - ✅ The Baron FDG_LORD_2_D2: P4 B vond bronnen (Wowhead Forever journal "threat drop", Icy Veins 19 okt "knockback that
   reduces tank threat", Method 17 nov "nearly half of the tank's health"); tekst blijft (Sparrings regel).
   ⏭️ (afgehandeld) Sparring 21-12: FDG_LORD_2_D2 (The Baron "almost half his health … loses threat") apart laten nakijken in de
