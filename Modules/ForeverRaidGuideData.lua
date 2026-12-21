@@ -89,6 +89,7 @@ G[249] = {
 				{ "FDG_ONY_1_D6", guess = true }, -- Knock Away lowers the tank's threat: WT only (tooltip does not say it)
 			},
 			tip = "FDG_ONY_1_T", -- no taunt + sides + spread in phase 2: WT + IV + fextra (+ WH)
+			roles = { healer = { "FDG_ONY_1_RH" } },
 		},
 	},
 	-- "Dropped by: Onyxia" seen by A AND B on all six (onyxia_B 1.8; Wowhead Forever). Roles AFGELEID from the stats.
@@ -146,6 +147,7 @@ G[3052] = {
 		{ npc = 259867, encounter = 3491, name = "Chillhowl",
 			does = { "FDG_BAR_1_D1", "FDG_BAR_1_D2", "FDG_BAR_1_D3" }, -- tooltips 1302609/1302882/1304936/1302770 + K
 			tip = "FDG_BAR_1_T",
+			roles = { tank = { "FDG_BAR_1_RT" }, healer = { "FDG_BAR_1_RH" } },
 		},
 		{ npc = 259904, name = "Elder Tangleclaw",
 			does = { "FDG_BAR_2_D1", "FDG_BAR_2_D2", "FDG_BAR_2_D3" }, -- 30%, not the tooltip's "0%" (B1 section 6 + 11.3)
@@ -161,6 +163,7 @@ G[3052] = {
 		{ npc = 259866, encounter = 3483, name = "Well of Sorrow",
 			does = { "FDG_BAR_4_D1", "FDG_BAR_4_D2", "FDG_BAR_4_D3" },
 			tip = "FDG_BAR_4_T",
+			roles = { tank = { "FDG_BAR_4_RT", 1293604 } },
 		},
 		{ npc = 259907, name = "Amethrax",
 			does = {
@@ -168,6 +171,7 @@ G[3052] = {
 				"FDG_BAR_5_D4", -- back to a wall: MN 10 Dec + WCF 16 Dec (RAIDCHECK_BAR B; was guess)
 			},
 			tip = "FDG_BAR_5_T", -- MN + tooltip (cone GEMETEN)
+			roles = { healer = { "FDG_BAR_5_RH" } },
 		},
 		-- 6-8: 11 Dec from the spell tooltips only -> all guess. 16 Dec review round (RAIDCHECK_BAR A + B): all three
 		-- beaten on 15-16 Dec (WCL/AWF/UM); lines checked against a kill guide (UM) + WCF. Guess removed where B
@@ -176,6 +180,7 @@ G[3052] = {
 		{ npc = 259911, name = "Del'lynar Songwood",
 			does = { "FDG_BAR_6_D1", "FDG_BAR_6_D2", "FDG_BAR_6_D3" }, -- UM + TS + tooltips (B1)
 			tip = "FDG_BAR_6_T", -- UM + WCF
+			roles = { dps = { "FDG_BAR_6_RD" } },
 		},
 		-- DB2 DungeonEncounter 3485 "Torment of the Sayaad" is AFGELEID to be this fight (B) -> not set as encounter.
 		{ npc = 259905, extraNpc = 259906, name = "Ravus and Darlissa",
@@ -184,6 +189,7 @@ G[3052] = {
 				"FDG_BAR_7_D4", -- Ravish one-shots non-tanks: UM + TS (B; Rob via Sparring 16-12 "Advies")
 			},
 			tip = "FDG_BAR_7_T", -- UM + WCF (own tank each, far apart, stop charmed players)
+			roles = { tank = { "FDG_BAR_7_RT" } },
 		},
 		-- Spelling Darkhallow: DB2 DungeonEncounter 3490 + WH + WCL + many guides (B, 16 Dec).
 		{ npc = 259912, encounter = 3490, name = "Sonya Darkhallow",
@@ -194,6 +200,7 @@ G[3052] = {
 				{ "FDG_BAR_8_D4", guess = true }, -- kill the Avatar, Sonya -99%: UM only (Rob "Advies": with Assumption)
 			},
 			tip = "FDG_BAR_8_T", -- UM + another guide 16 Dec
+			roles = { healer = { "FDG_BAR_8_RH" } },
 		},
 	},
 	-- All with "Dropped by" at this boss in the Wowhead Forever tooltip (B1 section 9, B2 section 3). Roles AFGELEID.
@@ -238,6 +245,7 @@ G[2981] = {
 		{ part = "FDGP_HY_NORTH", npc = 250070, encounter = 3338, name = "Old Gloomlurker",
 			does = { "FDG_HY_2_D1", "FDG_HY_2_D2", "FDG_HY_2_D3" }, -- WT + CC; Horror WT + TT 1271853/1271866
 			tip = "FDG_HY_2_T",
+			roles = { tank = { "FDG_HY_2_RT", 1306438 }, healer = { "FDG_HY_2_RH", 1271848 } },
 		},
 		{ part = "FDGP_HY_NORTH", npc = 250075, encounter = 3345, name = "Gharalis the Abyssal",
 			does = {
@@ -246,6 +254,7 @@ G[2981] = {
 				"FDG_HY_3_D3", -- Kathris comes out, flies off at 40% = won: WFB 15 Dec + WBF 16 Dec + WHB (B; Rob "Advies")
 			},
 			tip = "FDG_HY_3_T", -- acid pools: WBF 16 Dec + WHB 16 Dec + TT 1263738 (RAIDCHECK B; was guess)
+			roles = { tank = { "FDG_HY_3_RT" }, healer = { "FDG_HY_3_RH" } },
 		},
 		{ part = "FDGP_HY_NORTH", npc = 250077, encounter = 3346, name = "Kathris",
 			does = { "FDG_HY_4_D1", "FDG_HY_4_D2", "FDG_HY_4_D3" }, -- B1 section 7 (waves 30/20/10: B1 section 4 conflict settled)
@@ -258,10 +267,12 @@ G[2981] = {
 				{ "FDG_HY_5_D3", guess = true }, -- mushrooms: MOB 13 Dec only, the old "5 seconds" in no current source
 			},
 			tip = "FDG_HY_5_T", -- 16 Dec: do NOT cure at once (MOB 13 Dec + EVF 15 Dec; RAIDCHECK B 5_T FOUT)
+			roles = { tank = { "FDG_HY_5_RT", 1258572 }, healer = { "FDG_HY_5_RH", 1258753, 1258572 } },
 		},
 		{ part = "FDGP_HY_WING2", encounter = 3339, name = "Time-Lost Battalion", -- no boss npc (UM); encounter 3339 (DB2, B)
 			does = { "FDG_HY_6_D1", "FDG_HY_6_D2", "FDG_HY_6_D3" }, -- one at a time (NOT together: WEERLEGD); HF 1291088/1291107
 			tip = "FDG_HY_6_T", -- Prismatic Aegis is a damaging channel, not a shield (WEERLEGD in A)
+			roles = { healer = { "FDG_HY_6_RH" } },
 		},
 		{ part = "FDGP_HY_WING2", npc = 257638, encounter = 3340, name = "Sylvestris Dusksong",
 			does = {
@@ -270,15 +281,18 @@ G[2981] = {
 				"FDG_HY_7_D3", -- 16 Dec: 75-80% / 60% (MOB + METH 13 Dec + WT; A and B agree), not 75/50 (was guess)
 			},
 			tip = "FDG_HY_7_T", -- MOB + METH 13 Dec (B; was guess)
+			roles = { tank = { "FDG_HY_7_RT", 1272771 }, healer = { "FDG_HY_7_RH", 1272973 } },
 		},
 		-- Third wing (south, The Southern Peaks; Method: "Bear Wing"). Order: this order (RAIDCHECK B "Route", 16 Dec).
 		{ part = "FDGP_HY_WING3", npc = 249787, encounter = 3341, name = "Anara Chillwind",
 			does = { "FDG_HY_8_D1", "FDG_HY_8_D2", "FDG_HY_8_D3" }, -- DB2 1271351/1271352/1286114/1293989 + guides
 			tip = "FDG_HY_8_T",
+			roles = { tank = { "FDG_HY_8_RT", 1270650, 1270651 }, dps = { "FDG_HY_8_RD" }, healer = { "FDG_HY_8_RH" } },
 		},
 		{ part = "FDGP_HY_WING3", npc = 253861, encounter = 3342, name = "Elder Minderel", -- npc A + UM (not re-measured; only for target marking)
 			does = { "FDG_HY_9_D1", "FDG_HY_9_D2", "FDG_HY_9_D3" }, -- CC + UM + DB2 1288447; Crystallize DB2 1293889 + MN + UM
 			tip = "FDG_HY_9_T", -- Bloom = poison: DB2 DispelType 4 + MN + UM
+			roles = { tank = { "FDG_HY_9_RT" } },
 		},
 		{ part = "FDGP_HY_WING3", npc = 250074, encounter = 3343, name = "Tracker Stillwind", -- npc A + UM; TT 16 Dec (B)
 			does = {
@@ -307,6 +321,7 @@ G[2981] = {
 				"FDG_HY_12_D3", -- Emerald Lightning 1270262: TT + MOB + WFB + WBF (B; was guess)
 			},
 			tip = "FDG_HY_12_T", -- MOB 13 Dec + WFB 15 Dec + WBF 16 Dec (B; was guess)
+			roles = { tank = { "FDG_HY_12_RT", 1315237 }, healer = { "FDG_HY_12_RH" } },
 		},
 		{ part = "FDGP_HY_LAST", npc = 250079, encounter = 3349, name = "Valdrus Blackthorne, The Wild King",
 			does = {
@@ -316,6 +331,7 @@ G[2981] = {
 				"FDG_HY_13_D4",
 			},
 			tip = "FDG_HY_13_T", -- Dire Laceration 1269603: bleed + less healing (DB2) + guides
+			roles = { dps = { "FDG_HY_13_RD", 1294510 }, healer = { "FDG_HY_13_RH" } },
 		},
 	},
 	-- "Dropped by" in the Wowhead Forever tooltip (B1: Bandalar, Kathris; B2: Gloomlurker) or 2 sources (B3: the boot

@@ -44,6 +44,19 @@
   client): NPC = PNJ (fr/es/pt) / НИП (ru) / NPC (de); burst = Burst/burst/ráfaga de daño/бурст; gewone woorden die
   toevallig op een spellnaam lijken (de Schattenblitz/Frostblitz/Feuernova, fr trait de l'ombre/éclair de givre/nova de
   feu, es descarga de sombras/escarcha, nova de fuego).
+- ✅ GEBOUWD portie 12 (raids Onyxia, Barrow Deeps, Hyjal): B = docs/forever/ROLTIPS_P12_B_2026-12-21.md (14 CONFIRMED,
+  14 WEAKEN, 1 WRONG, 36 UNSURE eruit — 60 van A's 65 tips hadden één bron, Campfire). 25 rol-tips op 16 bazen; weggelaten:
+  close repeats (HY_4 D/H, HY_9 D). roles_insert.py kreeg tolerantie voor commentaar achter de tip-regel (raid-data).
+  FOUT hersteld (7 talen): FDG_BAR_4_T "about 4 minutes" -> "against an enrage" (Blizzard-hotfix 16 dec, Kaivax post #27:
+  enrage +60 s). NIET overgenomen (B fout): ONY_1_T "Taunt works on her" BLIJFT — B las het oude onyxia_B (11 dec); de
+  raidcheck van 16 dec (docs/forever/RAIDCHECK_ONY_A/B_2026-12-16.md) vond 4 Forever-bronnen dat taunt werkt (WT Forever:
+  "that's not the case in Forever"). Het data-commentaar bij ONY_1_T ("no taunt") is verouderd. OPEN: ONY_1_D4 Tremor
+  "near the raid" (B: alleen eigen party; 1 Forever-bron + 1 Classic-wiki = niet genoeg); HY_12_D1 mist "+15% damage
+  taken" (DB2 1270810) — de nieuwe healer-tip HY_12_RH zegt het wel; HY_12 regen-bug niet beslecht.
+  Venstertest nu MET raids: scratch guide_test2.lua (laadt ook ForeverRaidGuideData.lua): 31 pagina's, 0 fouten,
+  24 rol-blokken op raidpagina's. (De oude guide_test.lua laadde alleen de 28 dungeons.)
+  ✅ ROL-TIPS ALLE DUNGEONS + RAIDS KLAAR (21 dec): 523 rol-tips (incl. SM; geteld door roles_check) op 28 dungeons + 3 raids, in 7 talen.
+  Volgende: Robs test; dan release 6.0 "Role Call" alleen op Robs letterlijke go.
 - ✅ GEBOUWD portie 11 (Stratholme): B = docs/forever/ROLTIPS_P11_B_2026-12-21.md (16 CONFIRMED, 18 WEAKEN, 1 WRONG
   gecorrigeerd, 22 UNSURE eruit; ids 16798, 7713, 12734, 17293, 4962, 10887, 17307). 28 rol-tips op 14 bazen; weggelaten:
   6 die de Tip herhaalden + 9 D (herhaalde D3); bazen 1, 8, 12, 15 geen. B beslechtte: STRAT_11_D1 "40%" KLOPT

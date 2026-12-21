@@ -35,6 +35,13 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 21 dec (rol-tips portie 12: de raids Onyxia, Barrow Deeps, Hyjal Summit) — FOREVER (`/reload` is genoeg)
+Open `/mh bosses`, onder **Raids**. Zelfde werking als bij de dungeons.
+- [ ] Rolknoppen staan er ook bij de raids; een open baaskaartje toont de regel voor jouw rol.
+- [ ] Minder tips dan bij de dungeons: de meeste raid-tips hadden maar één bron en bleven eruit. O.a. Ancient of Decay, Anara Chillwind en Nythus hebben er wel; Kathris niet.
+- [ ] Namen komen uit jouw spel, geen "?" (bv. Ancient of Decay: "Swap tanks on Rotting Breath …").
+- [ ] Well of Sorrow: de Tip zegt nu "It is a damage race against an enrage." (geen "about 4 minutes" meer: Blizzard-hotfix 16 dec maakte de enrage later).
+
 ## 21 dec (rol-tips portie 11: Stratholme) — FOREVER (`/reload` is genoeg)
 Open `/mh bosses` en kies **Stratholme** (tabs Main Gate / Service Gate). Zelfde werking als bij portie 2.
 - [ ] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
