@@ -29,8 +29,10 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 ---
 
 ## 21 dec 2026 — 6.0.0 "Role Call" (rol-tips voor elke Forever-baas)
-- Tag + commit:   v6.0.0 / de release-commit (hash volgt bij "getagd")
-- Status:         alleen op main
+- Tag + commit:   v6.0.0 / 09c876f
+- Status:         getagd (21 dec 2026 ~14:37 UTC; release-actie run 50824202721 groen; GitHub-release heeft beide zips,
+                  MidnightHelper-v6.0.0.zip en MidnightHelper-v6.0.0-forever.zip, GEMETEN. CurseForge-API ~14:45 UTC:
+                  nog niet zichtbaar, nieuwste daar is v5.21.1)
 - Mag op de site: ja zodra de status "staat op CurseForge" is (Robs go, letterlijk: "1 en 2 oke, 3 kan ik nog niet
                   doen … Daarna go")
 - Speler ziet:    Zie `RELEASE_NOTES.md` (= `docs/CURSEFORGE_6.0.0.md`). Kort: Forever bazengids met een tip per rol
