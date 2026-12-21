@@ -231,10 +231,11 @@ een andere client. Rolkeuze in de gids = klus voor 21 dec (IDEEEN).
 
 ## 20 dec (slaapzak klaar: regel in Do this now) — FOREVER (`/reload` is genoeg)
 Voor een character onder level 60 dat de Cozy Sleeping Bag in zijn tassen heeft.
-- [ ] Is de slaapzak klaar (geen cooldown) en heb je geen Well-Rested op je? Dan zegt "Do this now": "Your sleeping bag's Well-Rested is gone (the bag's own XP buff, not the rested XP from an inn). Your Cozy Sleeping Bag is ready again: unroll it and lie in it for 3 minutes for +3% experience."
+✅ GEZIEN 21 dec (Rob via Sparring 21-12, letterlijk: *"slaapzak werkt ook goed, de melding dus die is ook klaar"*; eerder die dag `/mh camp` met de reden "Well-Rested 3 stacks"). Afgevinkt: de melding en `/mh camp`; de rest blijft open.
+- [x] Is de slaapzak klaar (geen cooldown) en heb je geen Well-Rested op je? Dan zegt "Do this now": "Your sleeping bag's Well-Rested is gone (the bag's own XP buff, not the rested XP from an inn). Your Cozy Sleeping Bag is ready again: unroll it and lie in it for 3 minutes for +3% experience."
 - [ ] Rol hem uit: de regel wordt "You are at a sleeping bag: lie down in it …". Na het slapen (Well-Rested op je) is de regel weg. Het komt pas terug als de buff weg is én het uur cooldown voorbij is.
 - [ ] In een dungeon, in een gevecht of op level 60 komt de regel niet.
-- [ ] Typ `/mh camp`: de regel "sleeping bag reminder: … — <reden>" zegt waarom hij wel of niet komt (bv. "bag on cooldown, 42 min left" of "you still have Well-Rested (3)").
+- [x] Typ `/mh camp`: de regel "sleeping bag reminder: … — <reden>" zegt waarom hij wel of niet komt (bv. "bag on cooldown, 42 min left" of "you still have Well-Rested (3)").
 - [ ] Duitse/Franse/Spaanse/Portugese/Russische client: de buff- en itemnaam van jouw spel.
 
 ## 20 dec (kerst: winterjasje en aftellen naar oud en nieuw) — MIDNIGHT + FOREVER (HERSTART nodig: nieuw bestand)

@@ -16,8 +16,9 @@ en 2 (Winter Veil Horde + Powderfuse) afgevinkt; 3 Barrow Deeps blijft open.
 - Barrow Deeps `/mh ghost test barrow` (Winterspring vs Hyjal); Winter Veil stap 1 Horde (Durotar) + Powderfuse;
   `/mh barspec` (talentset-API + dalingen); `/mh layer` (IMMINENT-teller, mislukte escort); `/mh camera` MIXED → één klik
   aan/uit; elixir: alleen `/reload` zonder fout.
-- Ouder, nog open: rol-tip in een echte raid, baas zonder rol-tips (geen knoppen op het kaartje), slaapzak-regel (zweeg
-  terecht met Well-Rested 3 stacks), naam-guard, schadecijfers-schakelaar zelf.
+- Ouder, nog open: rol-tip in een echte raid, baas zonder rol-tips (geen knoppen op het kaartje), naam-guard,
+  schadecijfers in Midnight. ✅ Slaapzak-melding GETEST 21 dec (Rob: *"slaapzak werkt ook goed, de melding dus die is
+  ook klaar"*); IDEEEN op Af (geen Notion-kaartje voor dit punt).
 **🔴 Open regel-punt:** "Fallen Warden" (npc 281400) in de/fr/es/esMX/pt/ru NIET gemeten. Wowhead-tooltip per taal geeft
   overal "[Fallen Warden]" (= geen vertaling bij Wowhead); DB2 Creature heeft deze npc niet (controle 15732 ook 0 rijen,
   dus niets bewezen). Staat nu Engels in FDEATH_BARROW_WARDEN in alle packs. Meten kan alleen in een client van die taal
