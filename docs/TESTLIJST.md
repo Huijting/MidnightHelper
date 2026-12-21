@@ -35,6 +35,13 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 21 dec (naam-veiligheid voor Forever 1.60.2) — MIDNIGHT + FOREVER (`/reload` is genoeg)
+Onzichtbare reparatie: niets ziet er anders uit. Alleen nakijken dat er niets kapot ging.
+- [ ] Forever: `/mh charkey` werkt zoals altijd (per module een sleutel). Geen foutmelding na een `/reload`.
+- [ ] Forever: je hengel-uitrusting, "tool tip gezien" en de ranks zijn er nog (zelfde character, geen data kwijt).
+- [ ] Midnight: het alts-overzicht en de valuta per character tonen je huidige character met zijn naam, zoals altijd.
+- [ ] Midnight: de Great Vault-herinnering noemt je character bij naam als de vault klaar staat.
+
 ## 21 dec (Boss guide: zelf je rol kiezen) — FOREVER (`/reload` is genoeg)
 Open `/mh bosses` en kies **Scarlet Monastery** (de enige dungeon met rol-tips). Neem een class met 2 of 3 rollen (bv. Priest, Paladin, Druid, Shaman, Warrior).
 - [ ] Rechts op de regel met de dungeonnaam staan knoppen met de rolnamen van jouw spel (bv. "Healer" en "Damage" bij een Priest; een Warrior ziet "Tank" en "Damage"). De rol die nu getoond wordt, is de lichte knop.

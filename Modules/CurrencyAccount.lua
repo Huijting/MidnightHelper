@@ -229,8 +229,14 @@ local function Collect(c, info)
 	end
 	-- The very first login, before AltOverview has saved this character: still count it.
 	if not sawYou and info then
-		local nm, realm = UnitFullName and UnitFullName("player")
-		add({ name = nm or (UnitName and UnitName("player")) or "?", realm = realm or "" }, true)
+		-- 21 Dec 2026: ns.PlayerFullName (Core.lua) gives nil for a secret name instead of an error. The name only, as
+		-- before (`UnitFullName and ...` never gave the realm).
+		local nm = ns.PlayerFullName()
+		if not nm then
+			local un = UnitName and UnitName("player")
+			nm = ns.CanAccessText(un) and un or "?"
+		end
+		add({ name = nm, realm = "" }, true)
 	end
 	table.sort(list, function(a, b)
 		if a.known ~= b.known then

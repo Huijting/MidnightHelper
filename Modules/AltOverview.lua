@@ -467,11 +467,12 @@ local function SaveCurrentSnapshot()
 		return
 	end
 
-	local nm, realm = UnitFullName("player")
-	if type(nm) ~= "string" or nm == "" then
+	-- 21 Dec 2026: through ns.PlayerFullName (Core.lua): a secret name or realm comes back as nil, not as an error.
+	local nm, realm = ns.PlayerFullName()
+	if not nm or nm == "" then
 		nm = UnitName("player")
 	end
-	if type(nm) ~= "string" or nm == "" then
+	if not ns.CanAccessText(nm) or nm == "" then
 		nm = "?"
 	end
 	realm = realm or (GetRealmName and GetRealmName()) or ""

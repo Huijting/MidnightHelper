@@ -170,6 +170,24 @@ function ns.CanAccessText(value)
 	return type(value) == "string"
 end
 
+--- 21 Dec 2026: your own name and realm from UnitFullName("player"), each only when MH may read it (else nil).
+--- Why: Forever PTR 1.60.2 (blue post, 15 Dec, docs/API_WATCH.md [2026-12-20] #1): "UnitFullName and
+--- UnitNameUnmodified now return secret values under the same conditions as UnitName". A secret name in an `and`/`or`
+--- or a `..` stops the code with an error. Whether your OWN name is ever secret is not measured (AFGELEID: probably
+--- not, the masking CVar speaks of "other players"); this guard does not depend on that answer.
+--- Also: `UnitFullName and UnitFullName("player")` keeps only the first value, so callers lost the realm; this does not.
+function ns.PlayerFullName()
+	if not UnitFullName then
+		return nil, nil
+	end
+	local ok, name, realm = pcall(UnitFullName, "player")
+	if not ok then
+		return nil, nil
+	end
+	-- Only a secret (or a non-string) becomes nil; "" stays "", so every caller's old key stays the same.
+	return ns.CanAccessText(name) and name or nil, ns.CanAccessText(realm) and realm or nil
+end
+
 --- Register an event without risking a load error. A name the client does not know
 --- ("Attempt to register unknown event", LayoutGrowth's LEARNED_SPELL_IN_TAB on 12.x)
 --- then costs a silent miss instead of an error on every login.

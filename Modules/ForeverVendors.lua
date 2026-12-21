@@ -1055,7 +1055,9 @@ end
 
 -- 21 Nov 2026 (Rob: "A"): the player GUID through ForeverCharKey.lua (the realm is "" since Blizzard's 20 Nov hotfix).
 local function CharKey(tbl)
-	local n, r = UnitFullName and UnitFullName("player")
+	-- 21 Dec 2026: nil when secret (Forever 1.60.2), see Core.lua. The name only: the old `UnitFullName and ...` never
+	-- gave the realm either, so the old key stays exactly the same.
+	local n, r = (ns.PlayerFullName()), nil
 	local legacy = n and (n .. "-" .. (r or (GetRealmName and GetRealmName()) or "")) or nil
 	if legacy and ns.ForeverCharKey then
 		return ns.ForeverCharKey("tool tip (foreverToolTipSeen)", legacy, tbl)

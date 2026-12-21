@@ -18,6 +18,19 @@
   0; luac 455 bestanden OK. Test offline (scratch role_test.lua, echte HowToPlay + gids geladen): 21/21 OK. Echte
   weergave NIET gezien: wacht op Robs test (TESTLIJST "21 dec (Boss guide: zelf je rol kiezen)"). `/reload` genoeg.
 - Open: (b) rol-tips andere dungeons = pas na Robs ja via Sparring; (c) Robs open tests slaapzak + schadecijfers.
+  ⏩ (b) HEEFT NU ROBS JA (via Sparring 21-12, letterlijk: *"Wat betreft de dungeons en de rolls dergelijke: die moeten
+  natuurlijk voor allemaal komen en ook voor de raids."*) — alle dungeons + raids, in porties; "per dungeon Robs ja"
+  vervalt.
+- ✅ GEBOUWD: UnitFullName-guard (API_WATCH [2026-12-20] [MOET GEFIKST] #1, Forever-PTR 1.60.2: "UnitFullName … now
+  return secret values under the same conditions as UnitName"). Sparring 21-12: *"Ja op #1: doe de guard tussendoor, op
+  de 3 Forever-plekken én de 4 retail-plekken"* (vaste ja bevestigde fouten). Nieuw `ns.PlayerFullName()` in Core.lua
+  (pcall + ns.CanAccessText: secret → nil, "" blijft ""). Gebruikt in ForeverWarnings.lua:433, ForeverVendors.lua:1058,
+  ForeverRanks.lua:97 (alleen de naam, zoals de oude `UnitFullName and …` deed → sleutels ongewijzigd),
+  AltOverview.lua:470, VaultReminder.lua:132, CurrencyAccount.lua:232 (alleen naam, als vroeger), ClickCast.lua:368.
+  UnitName-terugval daar ook via CanAccessText. Grep na afloop: 0 kale aanroepen (positieve controle: FriendMarks.lua:206
+  gevonden, die was al afgedekt via Key()). Test offline (scratch fullname_test.lua, de echte functies uit Core.lua) 8/8.
+  Of je EIGEN naam ooit secret wordt: NIET gemeten (AFGELEID waarschijnlijk niet). #2 (TOC 16002) en #3 (SuperTrack in
+  instances): niets gedaan, Sparring zet ze als Notion-kaartje. Live-datum 1.60.2: onbekend (websearch 21 dec).
 
 ## ✔️ (a gedaan 21 dec) MORGEN, ma 21 dec — eerst dit (slot Bouwchat 20-12)
 Rob, 20 dec, via Sparring: *"het ziet er goed uit, maar ik wil het graag ook dynamisch kunnen veranderen van rol, bij

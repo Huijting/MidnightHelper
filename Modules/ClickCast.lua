@@ -363,10 +363,8 @@ end
 
 local function CharKey()
 	-- Not `UnitFullName and UnitFullName(...)`: an `and` keeps only the first return value, and the realm was lost.
-	local name, realm
-	if UnitFullName then
-		name, realm = UnitFullName("player")
-	end
+	-- 21 Dec 2026: through ns.PlayerFullName (Core.lua): a secret name or realm is nil (then "?"), not an error.
+	local name, realm = ns.PlayerFullName()
 	return tostring(name or "?") .. "-" .. tostring(realm or GetRealmName and GetRealmName() or "?")
 end
 

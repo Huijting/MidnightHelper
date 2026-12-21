@@ -129,8 +129,13 @@ function ns.GetVaultReminderState(ignoreEnabled)
 	local liveAuthoritative = (C_WeeklyRewards and C_WeeklyRewards.HasAvailableRewards) and true or false
 
 	if settings.enabled and curGuid and liveReady then
-		local nm, realm = UnitFullName("player")
-		AddEntry(entries, seen, curGuid, nm or UnitName("player"), realm, "ready", true)
+		-- 21 Dec 2026: ns.PlayerFullName (Core.lua) gives nil for a secret name or realm instead of an error.
+		local nm, realm = ns.PlayerFullName()
+		if not nm then
+			local un = UnitName("player")
+			nm = ns.CanAccessText(un) and un or "?"
+		end
+		AddEntry(entries, seen, curGuid, nm, realm, "ready", true)
 	end
 
 	local bag = ns.db and ns.db.charCurrencies
