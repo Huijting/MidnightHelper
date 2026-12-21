@@ -35,6 +35,13 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 21 dec (rol-tips portie 3: Blackfathom Deeps, Excavation Site, City of Dalaran, Gnomeregan) — FOREVER (`/reload` is genoeg)
+Open `/mh bosses` en kies een van deze vier. Zelfde werking als bij portie 2.
+- [ ] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".
+- [ ] Namen komen uit jouw spel, geen "?" (bv. Lady Sarevess: "Face her away from the group: her Forked Lightning …").
+- [ ] Met opzet weggelaten (bronnen oneens): o.a. Gelihast tank, Aku'mai damage, Highland Horror healer, Arcane Anomaly damage, Mana Devourer damage. Arcane Anomaly, Grubbis en Viscous Fallout hebben geen rol-tips.
+- [ ] Old Serra'kis: de regel zegt nu alleen "The whole fight is under water." ("No special moves" is weg: de bronnen zijn het 2 tegen 2 oneens).
+
 ## 21 dec (rol-tips portie 1: Ragefire Chasm, Hall of Thanes, Ruins of Lordaeron, Wailing Caverns) — FOREVER (`/reload` is genoeg)
 Open `/mh bosses` en kies een van deze vier. Zelfde werking als bij portie 2 hieronder.
 - [ ] Rolknoppen staan er; een open baaskaartje toont de regel voor jouw rol, de andere rollen onder "Tips for the other roles".

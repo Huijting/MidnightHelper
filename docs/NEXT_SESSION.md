@@ -29,6 +29,15 @@
   Geen fouten in onze tekst bewezen. OPEN (B, betwist): FDG_LORD_2_D2 ("almost half his health … loses threat": geen
   bron zegt het, DB2 17307 heeft geen threat-effect — sterkste kandidaat voor een fout), FDG_RFC_4_T (doodvolgorde
   betwist), FDG_THANES_3_D2 (charge betwist), FDG_THANES_1_D3 (interruptbaar onbewezen), FDG_WC_2_D2 ("when low").
+- ✅ GEBOUWD portie 3 (BFD, Excavation, Dalaran, Gnomeregan): B = docs/forever/ROLTIPS_P3_B_2026-12-21.md (23
+  CONFIRMED, 15 WEAKEN, 1 WRONG gecorrigeerd, 5 UNSURE eruit; 35/35 ids in Forever DB2, controle 8690). 39 rol-tips op
+  23 bazen (vertalingen mh-writer, 0 esMX; nieuw in de packs: "offensive dispel", "health potion", adds — even
+  nalezen in een controleronde). Twee kandidaat-ids (Knock Away 10101/11130, Fire Shield 184/3053) en niet-gecheckte namen (Wild
+  Regeneration, Mana Burn) = geen spellnaam. FOUT/BETWIST in onze tekst: FDG_BFD_6_D1 "No special moves" weggehaald in
+  7 talen (bronnen 2 tegen 2: Leech Pulse volgens conquestcapped + WT; geen id gecheckt, dus niets toegevoegd).
+  ⏭️ Sparring 21-12: FDG_LORD_2_D2 (The Baron "almost half his health … loses threat") apart laten nakijken in de
+  eerstvolgende ronde B (P4 B): Forever DB2 (spells/effects van de baas) + bronnen. Bron gevonden = tekst blijft;
+  geen bron = alleen dat zinsdeel weg in alle talen (+ check_drift) en melden in de portie-regel.
   Witherfang (LORD_1) rol-tips bewust zonder hij/zij ("the boss"): geslacht niet gemeten; de oude LORD_1_T in
   de/fr/ru zegt "his", enUS is neutraal. Vertalingen portie 1: mh-writer (46 per taal, 0 esMX).
 - ✅ GEBOUWD (a) rolkeuze in de Forever Boss guide (Sparring 21-12 "Start (a)", grond Robs zin van 20 dec hieronder).
