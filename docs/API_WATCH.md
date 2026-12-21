@@ -16506,3 +16506,129 @@ Elke regel: `- [JJJJ-MM-DD]` + emoji + vette kop, met de code-toetsing erin
     steeds open uit eerdere runs: de twee [MOET GEFIKST] van [2026-12-19] (de Camping-"Clashes"-tekst en de gratis
     Apprentice Riding bij vier NPC's), de wapenadvies-regel over Mortal Strike uit [2026-12-16], de voetangel bij `#914`
     uit [2026-12-15] en de `#911`-regel uit [2026-12-13].
+- [2026-12-21] 🟢 **Nul [MOET GEFIKST]. Aan álle zes de takken een NUL-dag: geen nieuwe client-build, geen enkele
+  wiki-bewerking, geen nieuwe Blizzard-blue-post over addons of API, en geen nieuwe hotfixsectie — niet op retail
+  (nieuwste blijft **15 december**) en niet op Forever (nieuwste blijft **18 december**). Wat er wél nieuw is, komt
+  helemaal van de addon-ontwikkelaarskant: één nieuwe `WoWUIBugs`-issue (**#915**, vanochtend 02:46 UTC, Forever
+  focus-frame), één nieuwe reactie op **#818** (minimap-hittest) en één forumpost over `C_Spell.PickupSpell`. Alle drie
+  getoetst; alle drie geen actiepunt.** Gelezen: de heads van álle zes takken van `Gethe/wow-ui-source` (eerstehands
+  `git ls-remote`), de revisie-metadata van de vier API-changes-pagina's én de volledige `allpages`-lijst `Patch 1*` en
+  `Patch 12.*` op warcraft.wiki.gg (MediaWiki-API), de UI-and-Macro-categorie via `latest.json` plus vier losse draden,
+  de issuelijst van `Stanzilla/WoWUIBugs` (`sort:updated-desc`) en de twee issues die bewogen, Wowheads Blue Tracker,
+  de OP van de Forever-hotfixdraad `2403040`, de buildlijst van `wago.tools` en de tags en heads van
+  `simulationcraft/simc-addon`.
+  📌 Methode, ongewijzigd en vandaag opnieuw gemeten: `curl` wordt door de proxy geweigerd (`connect_rejected`,
+  HTTP 403) voor `warcraft.wiki.gg`, `wago.tools` én `us.forums.blizzard.com`; alle drie via Exa mét cache-buster
+  `?nocache=20261221`. ⚠️ **Nieuw vandaag en het vermelden waard:** `gh api` kán `Stanzilla/WoWUIBugs` niet meer lezen
+  — de GitHub-toegang van deze sessie is gescoped op `Huijting/MidnightHelper` en geeft letterlijk *"GitHub access to
+  this repository is not enabled for this session"* (HTTP 403); `api.github.com` via kale `curl` geeft óók 403. De
+  WoWUIBugs-metingen hieronder lopen dus via Exa, niet eerstehands. De git-metingen op `wow-ui-source` en
+  `simc-addon` zijn wél eerstehands (anoniem `git ls-remote` werkt gewoon).
+  ✅ **Positieve controle tegen een cache-val, in dezelfde haal, per bron:** (a) de UI-and-Macro-lijst bevat een draad
+  die nieuwer is dan álles wat ik gisteren zag — `2457458`, aangemaakt **21 dec 04:17:29 UTC**, ruim ná mijn vorige
+  run; (b) de wiki-`allpages`-lijst bevat `Patch 1.60.2/API changes` (pageid **731858**), een pagina die pas sinds
+  19 dec bestaat — een oude cache had hem niet gehad; (c) de `insource:"PickupSpell"`-zoekopdracht geeft **2** echte
+  treffers, dus de zoekindex antwoordt en een leeg resultaat elders is een gemeten nul.
+  ⚠️ **GEEN positieve controle gelukt op de 27 posts van de Forever-hotfixdraad.** Ik las de OP (die bij elke hotfix
+  wordt bijgewerkt) en zijn nieuwste sectie is nog steeds **December 18, 2026**; `t/2403040/last.json` gaf mij een post
+  uit **november** terug in plaats van de laatste, dus het aantal posts heb ik vandaag **niet** kunnen bevestigen. Dat
+  de OP niet uit een cache komt is AFGELEID uit (a) hierboven — zelfde host, verse data — niet uit die URL zelf.
+  ⚠️ **En nog steeds niet gemeten: de Forever-producten op `wago.tools`.** De buildlijst is één JSON van ruim 260 kB en
+  de `wowf`-producten lagen óók vandaag buiten de twee stukken die ik terugkreeg (`/api/builds/wowf` en
+  `/api/builds/wow` geven `CRAWL_NOT_FOUND`). Wat ik wél zag: `wowxptr` onveranderd op **12.2.0.71569**
+  (18 dec 18:02:03). Voor Forever leun ik dus op `wow-ui-source`, één bron, net als gisteren.
+  - 🧱 **De builds, eerstehands: zes van de zes onveranderd.** `live` = **`1b7e7107`**, `ptr` = **`81c2cff5`**,
+    `ptr2` = **`c774b447`**, `beta` = **`078d0cf7`**, `forever` = **`d3c9f5a2`** (1.60.1.71542), `forever_ptr` =
+    **`3b81db76`** (1.60.2.71567) — stuk voor stuk dezelfde commit-hash als gisteren. 📌 Dit is de tweede dag dat ik
+    alle zes tel, zoals ik [2026-12-20] beloofde na de gemiste `forever_ptr`-sprong. Geen nieuwe Forever-build betekent
+    ook: de DB2-vergelijking die `docs/WATCHER_FOREVER.md` bij een nieuwe build vraagt, is vandaag niet opnieuw
+    verschuldigd — maar die van **1.60.2 (71567)** blijft openstaan, nu voor de derde dag.
+  - 📜 **De wiki: vier pagina's, nul bewerkingen.** `Patch 1.60.2/API changes` rev **7013534** (19 dec 22:48:22, Ketho,
+    14122 b), `Patch 12.2.0/API changes` rev **7011122** (16 dec), `Patch 12.1.7/API changes` rev **7007685** (14 dec),
+    `Patch 1.60.1/API changes` rev **7003303** (8 dec) — alle vier byte-voor-byte gelijk aan gisteren. En er is géén
+    nieuwe API-changes-pagina bijgekomen: de volledige `allpages`-lijst kent voor Forever alleen `1.60.1`,
+    `1.60.1/API changes/notes` en `1.60.2`, en voor retail niets ná `12.2.0` (de pagina's `Patch 12.2.5` en
+    `Patch 12.2.7` bestaan wel, maar hebben géén `/API changes`-subpagina).
+  - 🟢 **[RAAKT ONS NIET] — `WoWUIBugs#915`, de nieuwste issue van allemaal (Slothpala, 21 dec 02:46:45 UTC):
+    *"[Forever] Focus frame's threat glow is anchored to TargetFrame (1.60.1.71542)"*.** Woordelijk uit de issue:
+    *"On Forever, the focus frame's threat glow (`FocusFrame.TargetFrameContainer.Flash`, the frame's
+    `threatIndicator`) is drawn on the target frame instead of the focus frame. … Retail is not affected."* De oorzaak
+    staat erbij, in Blizzards eigen `Blizzard_UnitFrame/Camelot/TargetFrame.lua`:
+    `flash:SetPoint("CENTER", TargetFrame.TargetFrameContainer, "CENTER", -1, 1)` — geankerd aan de globale
+    `TargetFrame` in plaats van aan `self`, en `FocusFrame` draait dezelfde `OnLoad`.
+    **Toetsing, GEMETEN:** `TargetFrameContainer` **0**, `threatIndicator` **0**, `TargetFrameMixin` **0**,
+    `BossTargetFrame` **0** treffers in de hele addon. `FocusFrame` heeft **2** treffers en allebei zijn ze onschuldig:
+    `Modules/ForeverPartyProbe.lua:122` schrijft alleen `out.FocusFrame = FocusFrame and "exists" or "missing"` en
+    `:225` print dat weer uit. MH tekent niets op het focus-frame en hangt niets aan Blizzards `Flash`-textuur.
+    ✅ **Wel even nagekeken, want MH ankert zelf óók aan `TargetFrame`** (**7** treffers): `Modules/ForeverRange.lua:300`
+    en `Modules/ForeverPull.lua:305` halen het frame op met `rawget(_G, "TargetFrame")`, controleren
+    `type(tf) == "table" and tf.IsVisible and tf:IsVisible()`, en vallen anders terug op een vaste plek op `UIParent`
+    (`ForeverRange.lua:306`, `ForeverPull.lua:311`) mét een uitlegzin in de tekst die de speler ziet. Beide frames zijn
+    `CreateFrame("Frame", …, UIParent)` — alleen geankerd, niet geparent, precies zoals het comment erboven zegt. Die
+    constructie heeft níéts te maken met de bug in #915 (dat is Blizzard die zijn eigen textuur verkeerd ankert) en
+    wordt er ook niet door geraakt. Geen actie.
+  - 🟢 **[RAAKT ONS NIET] — `WoWUIBugs#818` kreeg een nieuwe reactie (ArcticLunar, 20 dec 15:42:08 UTC): de
+    minimap-hittest, nu óók voor Forever.** Woordelijk: *"This issue also affects WoW Forever. … a method such as
+    `Minimap:SetHitTestShape("SQUARE")` would allow addons to enable mouse interaction across the entire square
+    minimap"*. ⚠️ **Dit is een FEATURE REQUEST van een speler, geen API-wijziging en geen Blizzard-woord** — de issue
+    staat open sinds 6 feb 2026 en Blizzard heeft er niet op geantwoord. `SetHitTestShape` bestaat niet.
+    **Toetsing, GEMETEN:** `SetHitTestShape` **0**, `SetMaskTexture` **0**, `Minimap:SetSize` **0** treffers; MH maakt
+    de minimap dus nergens vierkant en haalt het ronde masker nergens weg. Van de **131** `Minimap`-regels zijn de
+    enige echte frame-aanroepen `HookScript` (2×) en pure leesoproepen (`GetWidth`, `GetHeight`, `GetZoom`,
+    `GetCenter`, `GetFrameLevel`, `GetEffectiveScale`). Niets dat op klikvorm of masker stuurt. Geen actie — wordt dit
+    ooit een echte API, dan is het een kans, geen breuk.
+  - 🟢 **[AL AFGEDEKT] — de enige nieuwe forumpost met daadwerkelijke API-inhoud: `C_Spell.PickupSpell`.** In draad
+    `434654` (*"Macro to craft a specific item"*) plaatst Arawra op **21 dec 03:25:42 UTC** als hele post één regel
+    code: `C_Spell.PickupSpell(SPELL_ID)` — een correctie op post 2 uit 2020, die nog het kale globale
+    `PickupSpell(286547)` adviseerde. ⚠️ **Het is een speler (`trust_level` 1), geen blue post, en hij zegt NIET dat de
+    globale weg is.** Dat heb ik apart nagekeken: `insource:"PickupSpell" intitle:"API changes"` op de wiki geeft
+    **2** treffers — `Patch 1.0.0/API changes` (de oude globale) en `Patch 11.0.0/API changes`, waar
+    `C_Spell.PickupSpell` als TOEGEVOEGD staat. **Geen enkele 12.x-pagina noemt `PickupSpell` als verwijderd.**
+    **Toetsing, GEMETEN, en MH zit goed:** `C_Spell.PickupSpell` **24** treffers tegenover **14** kale `PickupSpell`,
+    en van die kale zijn er **10** een echte aanroep. Alle tien staan in de `else`/`elseif`-tak áchter
+    `if C_Spell and C_Spell.PickupSpell then` — de genamespacede vorm is dus overal het eerste pad:
+    `Modules/KeyBlock.lua:1480, 1659, 2149, 2366`, `Modules/ForeverBlock.lua:1350`, `Modules/ForeverRanks.lua:254,
+    1232` en `Modules/ApplyLayout.lua:1325, 1362, 1634`. De drie in `ApplyLayout.lua` zijn het strakst geschreven
+    (`elseif PickupSpell then`, dus ook de globale zelf wordt gecontroleerd); de andere zeven doen een kale `else`,
+    maar zitten **allemaal** binnen een `pcall(function() … end)` een paar regels hoger (gemeten per plek), dus ook daar
+    kan geen harde fout vallen. 📌 Eén stijlpunt voor als iemand die bestanden tóch openslaat: die zeven `else`-takken
+    mogen `elseif PickupSpell then` worden, net als in `ApplyLayout.lua`. Geen haast, geen bug.
+  - 🧰 **SimC-addon: geen nieuwe release sinds `12.1.7-01`.** Eerstehands zonder Exa: de hoogste 12.x-tag is
+    **`12.1.7-01`** en `git ls-remote --heads` geeft `master` = **`52b37fe`** — dezelfde commit als die tag, en
+    dezelfde als gisteren en eergisteren. Niets te toetsen aan `ItemString` en `ns.BuildSimcProfile` in
+    `Modules/SimcExport.lua` (kopcommentaar: wij volgen `12.1.0-04` plus de race-takken uit `12.1.0-alpha-06`).
+    📌 Deze bron kan per definitie geen verouderde cache teruggeven.
+  - 🗡️ **Forever: samengevat.** Geen nieuwe Forever-build (live `1.60.1 71542`, PTR `1.60.2 71567`, allebei
+    onveranderd), geen nieuwe hotfixsectie ná 18 december, geen bewerking van `Patch 1.60.2/API changes`. De enige
+    nieuwe Forever-feiten van vandaag zijn `WoWUIBugs#915` (hierboven, raakt ons niet) en drie forumdraden zonder
+    API-inhoud: `2457329` *"Forever: Layerswap Host leaves or kicks and you just phase back"* (21 dec 00:10, gedrag van
+    de server, geen Lua), en op `2455470` (het pet-wheel van de controller-UI) een nieuwe post op 20 dec 20:07 die
+    alleen zegt *"it seems like this would be something you set in the options menu"* — een gok van een speler, geen
+    antwoord. De drie [MOET GEFIKST] van gisteren (de `issecretvalue`-guard op de vier CharKey-helpers, de TOC-bump
+    naar 16002, de SuperTrack-restrictie) staan onveranderd open; er kwam vandaag geen nieuw feit bij dat ze kleiner of
+    groter maakt.
+    - ⚔️ **Wapenadvies: niets dat het register raakt** (gelezen: `WoWUIBugs#915` en de nieuwe reactie op `#818`, de
+      vier nieuwe en bijgewerkte forumdraden hierboven, de OP van `t/2403040`, de Blue Tracker en de vier
+      API-changes-pagina's, getoetst tegen de 53 trefwoorden onderaan `docs/forever/WAPENADVIES_FEITEN.md`). Geen
+      enkele nieuwe regel van vandaag gaat over wapens, wapenskills, stats of scaling — het is van begin tot eind
+      unit-frames, minimap-hittest en een macro-vraag. De 🟠-rijen (BETWIST / NIET GEMETEN) zijn dus onveranderd open.
+  - 🔢 **Positieve controle op mijn greps, dezelfde run, dezelfde reikwijdte** (`.lua`/`.toc`/`.xml`, zonder `.git`,
+    `docs`, `tools`, `dist`, geteld per REGEL): `CreateFrame` **1339**, `issecretvalue` **335**, `InCombatLockdown`
+    **321**, `C_QuestLog` **292**, `C_Traits` **153**, `UnitName` **148**, `Minimap` **131**, `hooksecurefunc` **43**,
+    `C_SuperTrack` **19**, `UnitFullName` **17**, `TargetFrame` **7**, `C_Navigation` **2**. Elke **0** hierboven is dus
+    een gemeten nul.
+    ⚠️ **Lees deze getallen NIET als een trend tegenover gisteren.** Mijn regel van [2026-12-20] noemde onder andere
+    `C_QuestLog` **356** en `Minimap` **190**; dat is niet dezelfde meting. Per TREFFER geteld (`grep -o`) kom ik
+    vandaag op `C_QuestLog` **422** en `Minimap` **150** — allebei ongelijk aan gisteren, dus het verschil zit niet
+    alleen in regels-tegen-treffers maar ook in een reikwijdte die ik gisteren niet heb opgeschreven. Ik weet dus
+    **niet** welke telling daar stond, en ik vul dat niet in. Vanaf vandaag staat het commando-bereik er letterlijk
+    bij, zodat morgen wél vergeleken kan worden. De getallen hierboven doen hun werk als positieve controle voor de
+    nullen van vandáág; als tijdreeks zijn ze waardeloos tot er twee runs met hetzelfde bereik naast elkaar liggen.
+  - 🔧 **Repo-staat: alleen `docs/API_WATCH.md` aangeraakt.** ⚠️ Wat elders hoort en door een mens moet: de drie
+    [MOET GEFIKST] van [2026-12-20] naar de sparring-chat (ongewijzigd open), plus de oudere open punten — de twee
+    [MOET GEFIKST] van [2026-12-19] (de Camping-"Clashes"-tekst en de gratis Apprentice Riding bij vier NPC's), de
+    wapenadvies-regel over Mortal Strike uit [2026-12-16], de voetangel bij `#914` uit [2026-12-15] en de
+    `#911`-regel uit [2026-12-13]. Nieuw voor de sparring-chat, maar klein: wéér een Forever-addon met overlap
+    (`2456864`, *"WoW Companion: a second-screen HUD"*, 20 dec 13:23) bovenop die van `2456325` en `2455704`; twee
+    andere aankondigingen (`2456890` *Forever Meridian*, `2457458` *Gear Hunter Navigator 0.6.0*) zijn door hun eigen
+    auteur verwijderd vóór ik ze kon lezen — titels gezien, inhoud niet, en dat vul ik niet in.
