@@ -44,6 +44,11 @@
   client): NPC = PNJ (fr/es/pt) / НИП (ru) / NPC (de); burst = Burst/burst/ráfaga de daño/бурст; gewone woorden die
   toevallig op een spellnaam lijken (de Schattenblitz/Frostblitz/Feuernova, fr trait de l'ombre/éclair de givre/nova de
   feu, es descarga de sombras/escarcha, nova de fuego).
+- ✅ GEBOUWD portie 10 (Shaper's Terrace, Scholomance): B = docs/forever/ROLTIPS_P10_B_2026-12-21.md (43 CONFIRMED
+  waarvan 8 "nothing special", 10 WEAKEN, 9 WRONG gecorrigeerd, 13 UNSURE eruit; ids 1287756, 27688, 18702). 48 rol-tips
+  op 23 bazen; weggelaten: 6 die de Tip (bijna) herhaalden. FOUT in onze tekst hersteld: FDG_SHAPER_10_T (Vitrix)
+  "Everyone except the tank stays more than 10 yards away" -> ranged + healer weg, melee mag blijven (5 bronnen; DB2
+  1312870 Poison Shock = 10-yard gebied rond het doel), in 7 talen. FDG_SHAPER_10_D2 ("very dangerous") blijft.
 - ✅ GEBOUWD portie 9 (BRS, Blackmaw): B = docs/forever/ROLTIPS_P9_B_2026-12-21.md (41 CONFIRMED waarvan 12 "nothing
   special", 14 WEAKEN, 3 WRONG gecorrigeerd, 29 UNSURE eruit incl. heel Bannok; ids 16468, 16497, 1243318). 36 rol-tips
   op 19 bazen; weggelaten: tips die (bijna) de Tip herhaalden (Vosh'gajin H, Wyrmthalak T, Jed T, Beast D, Withermaw
