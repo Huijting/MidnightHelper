@@ -47,7 +47,8 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 
 ## 21 dec (meting: balken leeg na laden op je tweede talentenset) — FOREVER (⚠️ nieuw bestand: spel HERSTARTEN)
 Nog geen knop voor spelers. Dit is eerst meten; MH verandert niets aan je balken.
-- [ ] Typ `/mh barspec`. Eerste regel: "talent set now 1 (…)" of "2 (…)". Staat er "no talent-group API answered", zeg het: dan moet ik een andere weg zoeken.
+- [x] Typ `/mh barspec`. Eerste regel: "talent set now 1 (…)" of "2 (…)". Staat er "no talent-group API answered", zeg het: dan moet ik een andere weg zoeken.
+  ✅ GEZIEN 21 dec 15:01 (Robs screenshot via Sparring 21-12): "talent set now 1 (C_SpecializationInfo.GetActiveSpecGroup), buttons now 25"; set 1 stabiel (25 / 25 / 25), drops 0; set 2 "not seen yet".
 - [ ] Ga op je tweede talentenset staan (vanaf level 40, Dual Spec) en speel gewoon: laadscherm, dood, relog. Gaan je balken leeg? Typ dan `/mh barspec` en stuur de regels onder "drops seen" (of een screenshot). Ook als het NIET gebeurt: na een paar keer laden `/mh barspec`, dan weten we dat ook.
 
 ## 21 dec (meting: escort-quest en laagwissel) — FOREVER (`/reload` is genoeg)

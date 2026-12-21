@@ -6,6 +6,8 @@
   rolknoppen op het kaartje (goedgekeurd), en de vijf 6.0-klussen van Robs *"we doen ze allemaal voor deze release"*:
   elixir-duur ✅, Winter Veil Horde/Powderfuse ✅, Barrow Deeps Fallen Warden ✅, escort/laag = METING, balken = METING.
 - Klus 4 en 5 zijn nog alleen metingen: de spelerfunctie komt pas als Robs data iets laat zien.
+  Klus 5 GEMETEN 21 dec 15:01 (Robs `/mh barspec`): talentset-API in Forever = `C_SpecializationInfo.GetActiveSpecGroup`;
+  set 1 stabiel (25 knoppen bij 0/+3/+15 s), 0 dalingen. Set 2 nog niet gemeten (daar zit de gemelde bug).
 **Open tests voor Rob** (TESTLIJST, blokken van 21 dec; ⚠️ eerst het spel HERSTARTEN, nieuw `ForeverBarsProbe.lua`):
 - Barrow Deeps `/mh ghost test barrow` (Winterspring vs Hyjal); Winter Veil stap 1 Horde (Durotar) + Powderfuse;
   `/mh barspec` (talentset-API + dalingen); `/mh layer` (IMMINENT-teller, mislukte escort); `/mh camera` MIXED → één klik
