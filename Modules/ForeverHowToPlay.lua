@@ -6410,7 +6410,117 @@ function ns.ForeverOrderRoleClick(i)
 	else
 		SetRoleView(i)
 	end
+	-- 21 Dec 2026: the boss guide shares this choice; the newest click wins, so a guide-only pick goes away.
+	if type(ns.db) == "table" and type(ns.db.foreverGuideRole) == "table" then
+		ns.db.foreverGuideRole[ViewKey()] = nil
+	end
 	ns.ForeverOrderPanelRefresh()
+	if ns.ForeverDungeonGuideRefresh then
+		pcall(ns.ForeverDungeonGuideRefresh)
+	end
+end
+
+--[[
+	21 Dec 2026 (Rob, 20 Dec via Sparring: "ik wil het graag ook dynamisch kunnen veranderen van rol, bij what 2 press kan
+	ik al de rol kiezen."): the boss guide (ForeverDungeonGuide.lua) gets role buttons too, and BOTH screens use ONE
+	choice. What to press picks a role of ROLES[token] (Bear, Cat, Holy, ...); the guide knows three roles (tank, healer,
+	dps). A role of ROLES is a tank when its title says "tank", a healer when it carries healer = true, else dps.
+	Store: the What to press pick (ns.db.foreverOrderView) when the class has those buttons and a matching role is
+	playable now; otherwise (Warrior, or under level 10) a guide-only pick in ns.db.foreverGuideRole. Per character.
+]]
+local function GuideRoleOf(token, i)
+	local r = ROLES[token] and ROLES[token][i]
+	if not r then
+		return nil
+	end
+	if r.healer then
+		return "healer"
+	end
+	if type(r.title) == "string" and r.title:lower():find("tank", 1, true) then
+		return "tank"
+	end
+	return "dps"
+end
+
+--- The guide roles your class can play, in the guide's order: { "tank", "healer", "dps" } minus what it cannot.
+function ns.ForeverGuideClassRoles()
+	local token = PlayerToken()
+	local has = {}
+	for i in ipairs(ROLES[token] or {}) do
+		local g = GuideRoleOf(token, i)
+		if g then
+			has[g] = true
+		end
+	end
+	local out = {}
+	for _, g in ipairs({ "tank", "healer", "dps" }) do
+		if has[g] then
+			out[#out + 1] = g
+		end
+	end
+	return out, token
+end
+
+--- The role you picked for the guide, or nil = automatic; plus the reason (for /mh bosses check).
+function ns.ForeverGuidePickedRole()
+	if not ns.IsForeverOrderRoleButtonsOn() then
+		return nil, "role buttons off (Quiet helpers)"
+	end
+	local token = PlayerToken()
+	local key = ViewKey()
+	local own = type(ns.db) == "table" and type(ns.db.foreverGuideRole) == "table" and ns.db.foreverGuideRole[key]
+	if own == "tank" or own == "healer" or own == "dps" then
+		return own, "your button in the boss guide"
+	end
+	local lvl = UnitLevel and UnitLevel("player") or 1
+	local view, why = RoleView(token, lvl)
+	if view then
+		return GuideRoleOf(token, view), "your button in What to press"
+	end
+	return nil, "no button picked (What to press: " .. tostring(why) .. ")"
+end
+
+--- A click on a guide role button: the role you picked, clicked again = automatic; any other = that role.
+function ns.ForeverGuideRoleClick(role)
+	if type(ns.db) ~= "table" or not role then
+		return
+	end
+	local token = PlayerToken()
+	local key = ViewKey()
+	local lvl = UnitLevel and UnitLevel("player") or 1
+	ns.db.foreverGuideRole = ns.db.foreverGuideRole or {}
+	local picked = ns.ForeverGuidePickedRole()
+	if picked == role then
+		ns.db.foreverGuideRole[key] = nil
+		SetRoleView(nil)
+	else
+		-- A What to press role of this kind that you can play now: the one the panel shows already when it matches,
+		-- else the one of your talent direction (band), else the first. None = a guide-only pick.
+		local view = RoleView(token, lvl)
+		local band = ns.GetForeverDirection and ns.GetForeverDirection()
+		local pick, firstJ
+		if RoleButtonList(token, lvl) then
+			for _, j in ipairs(ROLE_BUTTONS[token] or {}) do
+				if GuideRoleOf(token, j) == role and RoleViewPlayable(token, j, lvl) then
+					firstJ = firstJ or j
+					if j == view or (not pick and ROLES[token][j].band == band) then
+						pick = j
+					end
+				end
+			end
+		end
+		pick = pick or firstJ
+		if pick then
+			SetRoleView(pick)
+			ns.db.foreverGuideRole[key] = nil
+		else
+			ns.db.foreverGuideRole[key] = role
+		end
+	end
+	ns.ForeverOrderPanelRefresh()
+	if ns.ForeverDungeonGuideRefresh then
+		pcall(ns.ForeverDungeonGuideRefresh)
+	end
 end
 
 function ns.SetForeverOrderRoleButtons(on)

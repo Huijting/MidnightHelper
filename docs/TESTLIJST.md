@@ -35,6 +35,19 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 21 dec (Boss guide: zelf je rol kiezen) — FOREVER (`/reload` is genoeg)
+Open `/mh bosses` en kies **Scarlet Monastery** (de enige dungeon met rol-tips). Neem een class met 2 of 3 rollen (bv. Priest, Paladin, Druid, Shaman, Warrior).
+- [ ] Rechts op de regel met de dungeonnaam staan knoppen met de rolnamen van jouw spel (bv. "Healer" en "Damage" bij een Priest; een Warrior ziet "Tank" en "Damage"). De rol die nu getoond wordt, is de lichte knop.
+- [ ] Klik een andere rol: bovenaan elk open baaskaartje staat nu de tip voor die rol. De knop krijgt ook een goud vlak (= door jou gekozen).
+- [ ] Klik dezelfde knop nog eens: het goud verdwijnt, de gids kiest weer zelf (je groepsrol, anders je talenten).
+- [ ] Eén keuze voor allebei: kies in de gids "Damage" als Priest, open **What to press**: daar staat Shadow gekozen. Klik daar een andere rol (bv. Holy): de gids toont meteen de Healer-tip.
+- [ ] Muis op een rolknop: uitleg (klik = deze rol; nu getoond omdat jij hem koos / vanzelf).
+- [ ] Een dungeon zonder rol-tips (bv. Shadowfang Keep): geen rolknoppen.
+- [ ] Een class met één rol (Mage, Rogue, Hunter, Warlock): geen rolknoppen.
+- [ ] Quiet helpers, de rolknoppen van What to press uit: ook in de gids weg.
+- [ ] `/mh bosses check`: regel "role tips follow: … — <reden>" (bv. "your button in the boss guide", "your button in What to press", "group role", "healer direction") en "role buttons in the guide: …".
+- [ ] Na een `/reload` is je keuze er nog (per character).
+
 ## 20 dec (Boss guide v2: tab per wing, kaartjes open/dicht) — FOREVER (`/reload` is genoeg)
 Open `/mh bosses` en kies **Scarlet Monastery**.
 ✅ GEZIEN 20 dec (Rob via Sparring 20-12, letterlijk: *"ziet er tot nu toe goed uit"*; screenshot: Graveyard-tab, Vishas

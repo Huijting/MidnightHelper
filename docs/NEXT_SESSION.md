@@ -1,6 +1,25 @@
 # Midnight Helper — waar we staan
 
-## 🌅 MORGEN, ma 21 dec — eerst dit (slot Bouwchat 20-12)
+## ▶▶▶ 21 dec (Bouwchat 21-12) — de stand
+- ✅ GEBOUWD (a) rolkeuze in de Forever Boss guide (Sparring 21-12 "Start (a)", grond Robs zin van 20 dec hieronder).
+  GEMETEN eerst: What to press bewaart zijn keuze in `ns.db.foreverOrderView[GUID]` = index in ROLES[token], alleen
+  voor Druid/Priest/Paladin/Shaman (ROLE_BUTTONS), aan/uit via `ns.db.foreverOrderRoleBtns` (Quiet helpers).
+  Nieuw in ForeverHowToPlay.lua: `ns.ForeverGuideClassRoles`, `ns.ForeverGuidePickedRole`, `ns.ForeverGuideRoleClick`
+  (rol van een ROLES-index: healer = true → healer, "tank" in de titel → tank, anders dps). EÉN keuze: heeft de class
+  What-to-press-knoppen en is een passende rol nu speelbaar, dan zet de gids díe (bij voorkeur de getoonde, anders je
+  talentrichting); anders (Warrior, < level 10) een gids-eigen keuze `ns.db.foreverGuideRole[GUID]`. Nieuwste klik wint:
+  ForeverOrderRoleClick wist de gids-eigen keuze en ververst de gids. ForeverDungeonGuide.lua: MyRole() kijkt eerst naar
+  die keuze (wint ook van de groepsrol); tekstknoppen (S.Button, client-woorden TANK/HEALER/DAMAGER) rechts op de
+  naamregel, alleen op een pagina met rol-tips, class met 2+ rollen, knoppen aan. Getoond = actief, door jou gekozen =
+  goud vlak (S.SetMarked). GEEN iconen: per rol niet voor elke class gemeten (Warrior heeft er geen in ROLE_ICONS).
+  Diagnose: `/mh bosses check` → "role tips follow: <rol> — <reden>" + "role buttons in the guide: …".
+  Teksten: FDG_ROLE_BTN_PICK/_MINE/_AUTO/_SHARED nieuw; FORDER_ROLE_TIP(_DRUID) laatste zin "… this panel and the boss
+  guide show" (was "this panel"). enUS/nlNL/de/fr/es/pt/ru door ons (geen esMX-regel nodig: geen spelwoord). check_drift
+  0; luac 455 bestanden OK. Test offline (scratch role_test.lua, echte HowToPlay + gids geladen): 21/21 OK. Echte
+  weergave NIET gezien: wacht op Robs test (TESTLIJST "21 dec (Boss guide: zelf je rol kiezen)"). `/reload` genoeg.
+- Open: (b) rol-tips andere dungeons = pas na Robs ja via Sparring; (c) Robs open tests slaapzak + schadecijfers.
+
+## ✔️ (a gedaan 21 dec) MORGEN, ma 21 dec — eerst dit (slot Bouwchat 20-12)
 Rob, 20 dec, via Sparring: *"het ziet er goed uit, maar ik wil het graag ook dynamisch kunnen veranderen van rol, bij
 what 2 press kan ik al de rol kiezen."* + *"onthoud dit voor morgen want we gaan slapen"*.
 1. **(a) Rolkeuze in de Forever Boss guide**, op dezelfde manier als in What to press: zelfde knop/stijl

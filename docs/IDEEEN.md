@@ -26,7 +26,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Forever bazengids: rol kiezen in de gids, zoals in What to press (Rob, 20 dec) — ✅ JA, MORGEN 21 dec (Rob via Sparring 20-12, letterlijk: *"het ziet er goed uit, maar ik wil het graag ook dynamisch kunnen veranderen van rol, bij what 2 press kan ik al de rol kiezen."* en *"onthoud dit voor morgen want we gaan slapen"*)
+### Forever bazengids: rol kiezen in de gids, zoals in What to press (Rob, 20 dec) — ✅ JA, MORGEN 21 dec (Rob via Sparring 20-12, letterlijk: *"het ziet er goed uit, maar ik wil het graag ook dynamisch kunnen veranderen van rol, bij what 2 press kan ik al de rol kiezen."* en *"onthoud dit voor morgen want we gaan slapen"*) · GEBOUWD 21 dec (a), wacht op test (TESTLIJST "21 dec (Boss guide: zelf je rol kiezen)")
 - Wat: in de bazengids een rolkeuze (tank / healer / damage) die bepaalt welke rol-tip bovenaan staat.
 - Hoe: dezelfde knop en stijl als de rolknoppen in What to press (ForeverHowToPlay.lua: ns.IsForeverOrderRoleButtonsOn, ns.ForeverOrderRoleClick). Is die keuze daar al opgeslagen, dan deelt de gids diezelfde keuze (eerst meten waar en hoe hij bewaard wordt).
 - Daarna (b): dezelfde rol-tips-aanpak (ronde A + B) op de andere dungeons, per stap na Robs ja.

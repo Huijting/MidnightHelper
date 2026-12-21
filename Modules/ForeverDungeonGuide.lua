@@ -299,6 +299,13 @@ end
 	folded under "Tips for the other roles". The role words are the client's own (TANK / HEALER / DAMAGER globals).
 ]]
 local function MyRole()
+	-- 21 Dec 2026: a role you picked (the guide's role buttons, or What to press) wins; one choice for both screens.
+	if ns.ForeverGuidePickedRole then
+		local ok, picked, why = pcall(ns.ForeverGuidePickedRole)
+		if ok and picked then
+			return picked, why
+		end
+	end
 	if UnitGroupRolesAssigned then
 		local ok, r = pcall(UnitGroupRolesAssigned, "player")
 		if ok and type(r) == "string" and not (issecretvalue and issecretvalue(r)) then
@@ -1131,6 +1138,75 @@ Fill = function()
 	for i = #partsList + 1, #f.tabBtns do
 		f.tabBtns[i]:Hide()
 	end
+	--------------------------------------------------------------------------------------------------------------------
+	-- 21 Dec 2026 (Rob, 20 Dec via Sparring: "ik wil het graag ook dynamisch kunnen veranderen van rol, bij what 2 press
+	-- kan ik al de rol kiezen."): role buttons on the line of the dungeon's name, right side. Only on a page with role
+	-- tips, only for a class with 2+ roles, and only while the role buttons of What to press are on (same switch, same
+	-- choice: ns.ForeverGuideRoleClick in ForeverHowToPlay.lua). The role shown now = the active button; picked by you =
+	-- also the gold mark (as the chosen dungeon in the list). Text buttons with the client's role words: icons per role
+	-- are not measured for every class (What to press has them per spec, and not for the Warrior).
+	--------------------------------------------------------------------------------------------------------------------
+	f.roleBtns = f.roleBtns or {}
+	local nR = 0
+	local hasRoleTips = false
+	for _, blk in ipairs(blocks or {}) do
+		hasRoleTips = hasRoleTips or blk.kind == "rolemine" or blk.kind == "rolemore"
+	end
+	local classRoles = ns.ForeverGuideClassRoles and ns.ForeverGuideClassRoles() or {}
+	local buttonsOn = ns.IsForeverOrderRoleButtonsOn and ns.IsForeverOrderRoleButtonsOn()
+	f.roleWhy = (not hasRoleTips and "this page has no role tips") or (#classRoles < 2 and "your class has one role")
+		or (not buttonsOn and "role buttons off (Quiet helpers)") or "shown"
+	if hasRoleTips and #classRoles >= 2 and buttonsOn then
+		local shownRole, why = MyRole()
+		local picked = ns.ForeverGuidePickedRole and ns.ForeverGuidePickedRole()
+		local bw = 72
+		for j = #classRoles, 1, -1 do
+			local role = classRoles[j]
+			nR = nR + 1
+			local b = f.roleBtns[nR]
+			if not b then
+				b = S.Button(f, bw)
+				b:SetHeight(20)
+				b:SetScript("OnClick", function(self)
+					if ns.ForeverGuideRoleClick then
+						ns.ForeverGuideRoleClick(self.role)
+					end
+				end)
+				b:HookScript("OnEnter", function(self)
+					if GameTooltip then
+						GameTooltip:SetOwner(self, "ANCHOR_TOP")
+						GameTooltip:SetText(self.tipTitle or "", 1, 0.82, 0, 1, true)
+						GameTooltip:AddLine(self.tipBody or "", 1, 1, 1, true)
+						GameTooltip:Show()
+					end
+				end)
+				b:HookScript("OnLeave", function()
+					if GameTooltip then
+						GameTooltip:Hide()
+					end
+				end)
+				f.roleBtns[nR] = b
+			end
+			b.role = role
+			b:ClearAllPoints()
+			b:SetPoint("TOPRIGHT", f, "TOPRIGHT", -14 - (nR - 1) * (bw + 4), -48)
+			b:SetLabel(RoleWord(role))
+			b:SetActive(role == shownRole)
+			if S.SetMarked then
+				S.SetMarked(b, role == picked)
+			end
+			b.tipTitle = RoleWord(role)
+			b.tipBody = ns:L(role ~= shownRole and "FDG_ROLE_BTN_PICK" or (picked and "FDG_ROLE_BTN_MINE"
+				or "FDG_ROLE_BTN_AUTO")) .. "\n\n" .. ns:L("FDG_ROLE_BTN_SHARED")
+			b:Show()
+		end
+		f.roleWhy = "shown; role " .. tostring(shownRole) .. " — " .. tostring(why)
+	end
+	for j = nR + 1, #f.roleBtns do
+		f.roleBtns[j]:Hide()
+	end
+	-- the dungeon's name stops before the buttons
+	f.head:SetPoint("RIGHT", f, "RIGHT", -24 - (nR > 0 and nR * 76 or 0), 0)
 	local function IsOpen(b)
 		if f.openSet[b] ~= nil then
 			return f.openSet[b]
@@ -1773,6 +1849,14 @@ function ns.ForeverDungeonGuideSlash(arg)
 		print(P .. ("boss guide: %d dungeons, %d bosses, %d items; you are in map %s; target npc %s"):format(#Order(), nB,
 			nL, tostring(ns.ForeverCurrentDungeonMap and ns.ForeverCurrentDungeonMap()), tostring(NpcOf("target"))))
 		print(("  small boss card: %s; last decision: %s"):format(ns.IsForeverBossCardOn() and "on" or "off", cardWhy))
+		-- 21 Dec 2026: which role the role tips follow, and why (your pick, group role, talents); and the role buttons.
+		do
+			local okR, role, why = pcall(MyRole)
+			local classRoles = ns.ForeverGuideClassRoles and ns.ForeverGuideClassRoles() or {}
+			print(("  role tips follow: %s — %s; your class can play: %s"):format(tostring(okR and role or "?"),
+				tostring(okR and why or role), table.concat(classRoles, ", ")))
+			print(("  role buttons in the guide: %s"):format(win and win.roleWhy or "guide not opened yet"))
+		end
 		-- Raids (11 Dec 2026): bosses per raid and how many lines say "Assumption:" (the review list of ~17 Dec).
 		local nG = 0
 		for _, d in ipairs(ns.FOREVER_RAIDS or {}) do
