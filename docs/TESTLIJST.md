@@ -35,6 +35,14 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 21 dec (rol-tip op het kleine baaskaartje) — FOREVER (`/reload` is genoeg)
+In een dungeon (of raid) een baas targetten: het kleine kaartje (rechtsboven) komt.
+- [ ] Onder de Tip staat nu ook één regel voor jouw rol, met de rolnaam ervoor (bv. "Healer: …"). Geen regels voor de andere rollen.
+- [ ] Kies in de Boss guide (of What to press) een andere rol en target de baas opnieuw: de regel op het kaartje wisselt mee.
+- [ ] Een baas zonder rol-tips (bv. Razorclaw in Shadowfang Keep): het kaartje is zoals vroeger.
+- [ ] In een raid: ook daar komt het kaartje met je rol-regel (offline getest; in het spel nog niet).
+- [ ] `/mh bosses check`: regel "small boss card role line: healer — …" zegt welke rol het kaartje toonde en waarom.
+
 ## 21 dec (rol-tips portie 12: de raids Onyxia, Barrow Deeps, Hyjal Summit) — FOREVER (`/reload` is genoeg)
 Open `/mh bosses`, onder **Raids**. Zelfde werking als bij de dungeons.
 - [ ] Rolknoppen staan er ook bij de raids; een open baaskaartje toont de regel voor jouw rol.

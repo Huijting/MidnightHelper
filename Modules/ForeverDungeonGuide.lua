@@ -1677,14 +1677,31 @@ function ns.SetForeverBossCard(on)
 	end
 end
 
+local cardRole = "no card shown yet" -- for /mh bosses check: which role the card's role line used, and why
+
 --- The lines for one boss, the same as on his part of the big guide.
-local function BossLines(b)
+--- 21 Dec 2026 (Rob via Sparring 21-12, after testing the role tips; Sparring's advice): the card also shows the role
+--- tip for YOUR role (MyRole: your pick, else group role, else talents), the same line as in the big guide. Only your
+--- role, no "Tips for the other roles", so the card stays small. No role tip for this boss = nothing changes.
+local function BossLines(b, g)
 	local out = {}
 	for _, k in ipairs(b.does or {}) do
 		out[#out + 1] = LineText(k)
 	end
 	if b.tip then
 		out[#out + 1] = TipLine(b.tip)
+	end
+	if type(b.roles) == "table" then
+		local my, why = MyRole()
+		local mine = b.roles[my] and RoleText(b.roles[my], g)
+		if mine then
+			out[#out + 1] = "|cffeeb055" .. RoleWord(my) .. ":|r " .. mine
+			cardRole = tostring(my) .. " — " .. tostring(why)
+		else
+			cardRole = "no " .. tostring(my) .. " tip for this boss — " .. tostring(why)
+		end
+	else
+		cardRole = "this boss has no role tips"
 	end
 	if b.one then
 		out[#out + 1] = "|cff9d9d9d" .. ns:L("FDG_ONE_SOURCE") .. "|r"
@@ -1765,7 +1782,7 @@ local function ShowCard(map, b)
 		head = head .. "  |cff9d9d9d" .. ns:L("FDG_RARE") .. "|r"
 	end
 	f.title:SetText(head)
-	f.body:SetText(table.concat(BossLines(b), "\n"))
+	f.body:SetText(table.concat(BossLines(b, Data()[map]), "\n"))
 	f.open:SetText(ns:L("FDG_TITLE")) -- the guide's own name: this button opens it
 	f.open.map = map
 	f:SetHeight(10 + (f.title:GetStringHeight() or 14) + 6 + (f.body:GetStringHeight() or 14) + 10 + 20 + 10)
@@ -1849,6 +1866,7 @@ function ns.ForeverDungeonGuideSlash(arg)
 		print(P .. ("boss guide: %d dungeons, %d bosses, %d items; you are in map %s; target npc %s"):format(#Order(), nB,
 			nL, tostring(ns.ForeverCurrentDungeonMap and ns.ForeverCurrentDungeonMap()), tostring(NpcOf("target"))))
 		print(("  small boss card: %s; last decision: %s"):format(ns.IsForeverBossCardOn() and "on" or "off", cardWhy))
+		print(("  small boss card role line: %s"):format(cardRole))
 		-- 21 Dec 2026: which role the role tips follow, and why (your pick, group role, talents); and the role buttons.
 		do
 			local okR, role, why = pcall(MyRole)

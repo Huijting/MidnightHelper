@@ -44,6 +44,14 @@
   client): NPC = PNJ (fr/es/pt) / НИП (ru) / NPC (de); burst = Burst/burst/ráfaga de daño/бурст; gewone woorden die
   toevallig op een spellnaam lijken (de Schattenblitz/Frostblitz/Feuernova, fr trait de l'ombre/éclair de givre/nova de
   feu, es descarga de sombras/escarcha, nova de fuego).
+- ✅ Rob testte de rol-tips (via Sparring 21-12): *"alles ziet er supergoed uit. Netjes gaat alles van tank naar ...
+  damage als we knopjes drukken"*.
+- ✅ GEBOUWD: rol-tip op het kleine baaskaartje (Robs vraag of je bij een baas een losse pop-up krijgt; Sparrings
+  advies). ForeverDungeonGuide.lua BossLines(b, g): na de Tip één regel voor MyRole() (zelfde tekst als de grote gids,
+  RoleText + RoleWord), geen "other roles". Geen rol-tip = kaartje ongewijzigd. Diagnose: `/mh bosses check` regel
+  "small boss card role line: <rol> — <reden>". GEMETEN in de code: het kaartje zoekt bazen in ns.FOREVER_DGUIDE, waar
+  ook de raids in staan, en toont alleen als IsInInstance() true is; dat dat in een raid true is, is AFGELEID (API),
+  niet in Forever gemeten. Offline test (scratch card_test.lua: dungeonbaas, rolkeuze, baas zonder tips, raidbaas) 9/9.
 - ✅ GEBOUWD portie 12 (raids Onyxia, Barrow Deeps, Hyjal): B = docs/forever/ROLTIPS_P12_B_2026-12-21.md (14 CONFIRMED,
   14 WEAKEN, 1 WRONG, 36 UNSURE eruit — 60 van A's 65 tips hadden één bron, Campfire). 25 rol-tips op 16 bazen; weggelaten:
   close repeats (HY_4 D/H, HY_9 D). roles_insert.py kreeg tolerantie voor commentaar achter de tip-regel (raid-data).
