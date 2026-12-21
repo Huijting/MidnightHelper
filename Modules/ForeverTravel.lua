@@ -2646,6 +2646,12 @@ function EntranceFor(map)
 		for _, d in ipairs(list) do
 			if d.map == map and d.zone and d.x and d.y then
 				rows[#rows + 1] = d
+				-- 21 Dec 2026: a second way in that is not its own guide row (Barrow Deeps, Winterspring).
+				for _, e in ipairs(d.entrances or {}) do
+					if e.zone and e.x and e.y then
+						rows[#rows + 1] = setmetatable({ zone = e.zone, x = e.x, y = e.y, warden = e.warden }, { __index = d })
+					end
+				end
 			end
 		end
 	end
@@ -2818,6 +2824,10 @@ local function DeathUpdate(force, testMap)
 			end
 			l1 = ns:L("FDEATH_ENTRANCE_FMT"):format(name, DistText(yd), TimeText(yd / speed))
 			l2 = ns:L("FDEATH_ENTRANCE_ADVICE")
+			-- 21 Dec 2026 (Forever hotfix 17 Dec): at the Barrow Deeps' Winterspring entrance a ghost can be sent on.
+			if d.warden then
+				l2 = l2 .. " " .. ns:L("FDEATH_BARROW_WARDEN")
+			end
 			entrance = true
 		elseif not d then
 			dpWhy = "dead in an instance; " .. tostring(yd)

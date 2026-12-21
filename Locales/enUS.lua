@@ -5910,6 +5910,7 @@ ns._mhLocales.enUS = {
 	-- 14 Dec 2026 (idea 3): died inside a dungeon or raid. %s = the place's name as the client shows it.
 	FDEATH_ENTRANCE_FMT = "Your corpse lies inside %s. The entrance: %s away, about %s as a ghost.",
 	FDEATH_ENTRANCE_ADVICE = "Run to the entrance and go in: your corpse is in there.",
+	FDEATH_BARROW_WARDEN = "Or talk to the ghostly Fallen Warden near this entrance: he sends your spirit to the raid's other entrance.",
 	FDEATH_INSTANCE_RELEASE = "You died inside %s. Release: you appear at a graveyard outside. This window then shows the way to the entrance.",
 	FDEATH_ARROW_ENTRANCE = "Arrow to the entrance",
 	FDEATH_ENTRANCE = "Entrance: %s",

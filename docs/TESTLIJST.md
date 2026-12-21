@@ -35,6 +35,11 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 21 dec (Barrow Deeps: dood → ingang in Winterspring + de Fallen Warden) — FOREVER (`/reload` is genoeg)
+- [ ] Sta in Winterspring en typ `/mh ghost test barrow`. Het "You died"-venster wijst naar de ingang in Winterspring (49.8,47.2) en zegt erbij: "Or talk to the ghostly Fallen Warden near this entrance: he sends your spirit to the raid's other entrance."
+- [ ] Sta op Mount Hyjal en doe hetzelfde: nu de Hyjal-ingang, zonder de Fallen Warden-zin.
+- [ ] Sterf je echt in The Barrow Deeps: kom je als geest in Winterspring uit? Staat de Fallen Warden bij de ingang? Werkt praten met hem?
+
 ## 21 dec (Winter Veil: Wonderform Operator voor de Horde + Powderfuse Port) — FOREVER (`/reload` is genoeg)
 - [ ] Horde: open de Winter Veil-gids (`/mh winterveil`). Stap 1 zegt nu "… Wonderform Operator in Durotar, by the zeppelin tower outside Orgrimmar …" en de knop Arrow werkt (pijl naar Durotar 50.0,13.5). Staat hij er echt? Zo niet: waar wel?
 - [ ] Sta je in Riverglades: de pijl van stap 1 wijst naar Powderfuse Port (77.8,56.2), bij de Winter Wondervolt-machine. Klopt de plek? Geeft de Operator daar ook de quest Winter's Presents?

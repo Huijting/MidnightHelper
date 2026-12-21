@@ -3736,4 +3736,9 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
                  positieve controle, 35 bestanden (o.a. `ForeverRaidGuideData.lua:31`). grep `Barrow|BARROW|3052` in
                  `ForeverTravel.lua`: niets — het venster kiest de dichtstbijzijnde ingang uit de lijst, en daar staat
                  voor Barrow Deeps alleen de Hyjal-kant. Uitkomst: bestaat niet.
-- Rob zegt:      (open)
+- Rob zegt:      ✅ JA (via Sparring 21-12, letterlijk: *"we doen ze allemaal voor deze release"*) · GEBOUWD 21 dec, wacht
+                 op test (TESTLIJST "21 dec (Barrow Deeps: …)"). GEMETEN 21 dec: Wowhead Forever npc 281400 "Fallen Warden",
+                 Winterspring 49.4,47.2 / 49.6,47.2; Winterspring-ingang 49.8,47.2 (Icy Veins via wowforeverraid; ~51,47 bij
+                 2 andere sites); Hyjal-ingang 70,62 (4 sites, klopt met onze gok). Geest komt uit in Winterspring
+                 (wowforever.gg 18 dec). AFGELEID: dat 281400 de geest is (er is ook 265729 zonder plek), en dat de
+                 client de naam Engels toont (Wowhead heeft in geen taal een vertaling). Kerkhof: geen bron.

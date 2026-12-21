@@ -28,8 +28,15 @@ ns.FOREVER_RAIDS = {
 	{ key = "ONY", name = "Onyxia's Lair", map = 249, min = 60, max = 60, zone = 1445, x = 52.9, y = 78.2, raid = true },
 	-- Map 3052 (barrow_B1: GEMETEN DB2 Map + DBM zone). Entrance on Mount Hyjal (uiMap 2482) "about 70, 62"
 	-- (barrow_B2 "Ingangen": four sources agree on the place, the exact point is not measured) -> guess.
+	-- 21 Dec 2026 (mh-research; Rob via Sparring 21-12: "we doen ze allemaal voor deze release"): the SECOND way in, on
+	-- Winterspring (uiMap 1452): 49.8,47.2 (wowforeverraid.com from Icy Veins), ~51,47 (warcrafttavern, wowforever.be).
+	-- Forever hotfix 17 Dec: a ghostly Fallen Warden near the Winterspring entrance sends a ghost's spirit to the Mount
+	-- Hyjal entrance; Wowhead Forever npc 281400 "Fallen Warden", zone 618 Winterspring, spawns 49.4,47.2 / 49.6,47.2
+	-- (GEMETEN 21 Dec; that this npc IS the ghost = AFGELEID, a second "Fallen Warden" 265729 has no place). A ghost
+	-- from the raid comes out in Winterspring (wowforever.gg 18 Dec). Only the death window reads `entrances`
+	-- (ForeverTravel EntranceFor), so the raid is not listed twice in the guide.
 	{ key = "BARROW", name = "The Barrow Deeps", map = 3052, min = 60, max = 60, zone = 2482, x = 70.0, y = 62.0,
-		guess = true, raid = true },
+		guess = true, raid = true, entrances = { { zone = 1452, x = 49.8, y = 47.2, warden = true } } },
 	-- Map 2981 (hyjal_B1), 20 players, level 60, no attunement. Entrance uiMap 2482 Mount Hyjal 89.0, 32.0
 	-- (hyjal_B1: GEMETEN UiMap 2482; coordinate BEVESTIGD by WT + MMON).
 	{ key = "HYJAL", name = "Hyjal Summit", map = 2981, min = 60, max = 60, zone = 2482, x = 89.0, y = 32.0, raid = true },

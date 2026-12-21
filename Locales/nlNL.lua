@@ -4872,6 +4872,7 @@ ns._mhLocales.nlNL = {
 	FDEATH_MIN_FMT = "%d min",
 	FDEATH_ENTRANCE_FMT = "Je lijk ligt in %s. De ingang: %s weg, ongeveer %s als geest.",
 	FDEATH_ENTRANCE_ADVICE = "Loop naar de ingang en ga naar binnen: daar ligt je lijk.",
+	FDEATH_BARROW_WARDEN = "Of praat met de geest Fallen Warden bij deze ingang: hij stuurt je geest naar de andere ingang van de raid.",
 	FDEATH_INSTANCE_RELEASE = "Je bent dood in %s. Release: je verschijnt op een kerkhof buiten. Dit venster wijst dan de weg naar de ingang.",
 	FDEATH_ARROW_ENTRANCE = "Pijl naar de ingang",
 	FDEATH_ENTRANCE = "Ingang: %s",

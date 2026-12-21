@@ -7034,6 +7034,7 @@ ns._mhLocales.ruRU = {
 	FDEATH_MIN_FMT = "%d мин.",
 	FDEATH_ENTRANCE_FMT = "Ваше тело внутри (%s). Вход: в %s отсюда, около %s в облике духа.",
 	FDEATH_ENTRANCE_ADVICE = "Бегите ко входу и зайдите внутрь: ваше тело там.",
+	FDEATH_BARROW_WARDEN = "Или поговорите с призраком «Fallen Warden» у этого входа: он отправит ваш дух ко второму входу в рейд.",
 	FDEATH_INSTANCE_RELEASE = "Вы погибли внутри (%s). Если отпустить дух, вы появитесь на кладбище снаружи. Тогда это окно покажет путь ко входу.",
 	FDEATH_ARROW_ENTRANCE = "Стрелка ко входу",
 	FDEATH_ENTRANCE = "Вход: %s",

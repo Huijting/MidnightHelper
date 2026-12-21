@@ -1,6 +1,10 @@
 # Midnight Helper — waar we staan
 
 ## ▶▶▶ 21 dec (Bouwchat 21-12) — de stand
+- ✅ 6.0-klus 3 Barrow Deeps: BARROW-rij in `ForeverRaidGuideData.lua` kreeg `entrances` (Winterspring 1452,
+  49.8,47.2, warden = true); `ForeverTravel.lua` EntranceFor leest die (dichtstbijzijnde wint), en bij de
+  Winterspring-ingang zegt het venster FDEATH_BARROW_WARDEN (7 talen). Gids toont de raid niet dubbel. Bronnen +
+  wat AFGELEID is: IDEEEN "dood in Barrow Deeps". Test: `/mh ghost test barrow` in Winterspring.
 - ✅ 6.0-klus 2 Winter Veil: `ForeverWinterVeil.lua` pins operatorDur (Durotar 1411, 50.0,13.5; warcrafttavern +
   guide.wow4ever.se 2 spelers + Wowhead "Durotar (2)") en operatorRG (Riverglades 2548, 77.8,56.2; alleen
   warcrafttavern met coördinaat, cand). Stap 1 Horde had geen pin, nu wel; RG voor beide. FWV_PRESENTS_H nieuw
