@@ -1,6 +1,13 @@
 # Midnight Helper — waar we staan
 
 ## ▶▶▶ 21 dec (Bouwchat 21-12) — de stand
+- ✅ Schadecijfers (Robs screenshot via Sparring 21-12: "off", CombatDamage/Healing=0, Periodic/PetMelee/PetSpell=1).
+  Geen fout in de schakelaar: een klik zet alle vijf (`ApplyFct`, GEMETEN in code). De gemengde stand komt van Robs twee
+  `/console`-commando's van 20 dec. Wel: `/mh camera` zei gewoon "off" en verborg dat. Nu staat er "(MIXED: …)" als de
+  vijf verschillen (`CameraZoom.lua` PrintFctStatus). NIET gemeten: of Periodic/Pet nog cijfers tonen als CombatDamage=0.
+- 📌 Rob via Sparring 21-12, letterlijk: *"we doen ze allemaal voor deze release"* = ja op de 6.0-lijst (geen tag-go):
+  1 elixirs ✅, 2 Winter Veil Powderfuse Port, 3 Barrow Deeps geest Fallen Warden, 4 escort + layer-wissel, 5 actiebalken
+  na spec-wissel. Slaapzak-regel zweeg terecht (`/mh camp`: Well-Rested 3 stacks); echte melding nog niet gezien.
 - ✅ Elixir-duur (6.0-klus 1, Sparring 21-12, op de vaste ja voor bevestigde fouten): `ForeverReadyBoardData.lua`,
   38 van de 67 elixir-`dur`-regels gerepareerd. GEMETEN in DB2 wowf 1.60.1.71542 (SpellMisc.DurationIndex →
   SpellDuration): index 42 = 3600 s voor alle elixirs, behalve Firewater 17038 en SoD Lesser Arcane Elixir 439959:

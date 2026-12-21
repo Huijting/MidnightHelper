@@ -249,14 +249,29 @@ end
 
 --- The diagnosis line(s) for `/mh camera`: every name, known or not, and its value now.
 local function PrintFctStatus()
+	-- 21 Dec 2026 (Rob's screenshot via Sparring 21-12): "off" with CombatDamage=0 and CombatHealing=0 but the other three
+	-- at 1, left by his two /console commands of 20 Dec. The switch reads CombatDamage only; a click sets all five. Say so
+	-- when the five differ, instead of a plain "off" that hides it.
 	local parts = {}
+	local firstOn, mixed
 	for _, name in ipairs(FCT) do
 		local short = name:gsub("^floatingCombatText", ""):gsub("_v2$", "")
-		parts[#parts + 1] = short .. "=" .. (Known(name) and tostring(ReadCVar(name)) or "unknown")
+		local known = Known(name)
+		local v = known and tostring(ReadCVar(name)) or nil
+		if known then
+			local isOn = v ~= "0"
+			if firstOn == nil then
+				firstOn = isOn
+			elseif isOn ~= firstOn then
+				mixed = true
+			end
+		end
+		parts[#parts + 1] = short .. "=" .. (v or "unknown")
 	end
 	local on = ns.IsDamageNumbersOn()
-	print(("|cffe8c36a%s|r damage numbers over enemies: %s%s. %s"):format(ns:L("MAIN_TITLE"),
+	print(("|cffe8c36a%s|r damage numbers over enemies: %s%s%s. %s"):format(ns:L("MAIN_TITLE"),
 		on == nil and "unknown in this client" or (on and "on" or "off"),
+		mixed and " (MIXED: the switch reads CombatDamage only; one click on the switch sets all five the same)" or "",
 		fctPending and (" (waits for the end of the fight: " .. fctPending .. ")") or "", table.concat(parts, ", ")))
 end
 

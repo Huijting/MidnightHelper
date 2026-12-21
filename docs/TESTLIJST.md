@@ -203,6 +203,8 @@ een andere client. Rolkeuze in de gids = klus voor 21 dec (IDEEEN).
 - [ ] Forever: Quiet helpers, dezelfde schakelaar (naast Camera further away). Zelfde test. Zoekbalk: `damage numbers` of `fct` vindt hem.
 - [ ] In een gevecht klikken: er verandert pas iets als het gevecht voorbij is.
 - [ ] Typ `/mh camera`: een tweede regel "damage numbers over enemies: on/off. CombatDamage=…, CombatHealing=…, …". Staat er bij een naam "unknown", dan kent jouw spel die instelling niet (MH raakt hem dan ook niet aan).
+  ✅ GEZIEN 21 dec in Forever (Robs screenshot via Sparring 21-12): "off", CombatDamage=0, CombatHealing=0, de andere drie =1.
+- [ ] (nieuw 21 dec) Forever: typ `/mh camera`. Bij jou staat nu achter "off": "(MIXED: … one click on the switch sets all five the same)". Klik de schakelaar één keer aan en weer uit: daarna `/mh camera` = alle vijf 0 en geen "MIXED" meer.
 
 ## 20 dec (slaapzak klaar: regel in Do this now) — FOREVER (`/reload` is genoeg)
 Voor een character onder level 60 dat de Cozy Sleeping Bag in zijn tassen heeft.
