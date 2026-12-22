@@ -16632,3 +16632,148 @@ Elke regel: `- [JJJJ-MM-DD]` + emoji + vette kop, met de code-toetsing erin
     (`2456864`, *"WoW Companion: a second-screen HUD"*, 20 dec 13:23) bovenop die van `2456325` en `2455704`; twee
     andere aankondigingen (`2456890` *Forever Meridian*, `2457458` *Gear Hunter Navigator 0.6.0*) zijn door hun eigen
     auteur verwijderd vóór ik ze kon lezen — titels gezien, inhoud niet, en dat vul ik niet in.
+- [2026-12-22] 🟢 **Nul NIEUWE [MOET GEFIKST] — en voor het eerst gaat er eentje DICHT: [MOET GEFIKST] #1 van
+  [2026-12-20] (`UnitFullName` kan secret zijn) is door Rob zelf opgelost op 21 dec, en ik heb de fix in de code
+  nagelezen. De twee andere open punten van die dag staan onveranderd open. Aan de buildkant een NUL-dag: alle zes
+  takken van `Gethe/wow-ui-source` byte-voor-byte op gisteren, geen nieuwe build op welk product dan ook sinds
+  19 dec 00:47, geen bewerking aan één van de vier API-changes-pagina's.** Gelezen: de heads van álle zes takken van
+  `Gethe/wow-ui-source` en de tags+heads van `simulationcraft/simc-addon` (eerstehands, `git ls-remote`), de
+  revisie-metadata van de vier API-changes-pagina's én de wiki-`recentchanges` t/m 22 dec 03:20:20 UTC (MediaWiki-API),
+  de diffs van de wikipagina's `Hotfixes` en `InstanceID`, de volledige buildtabel van `wago.tools/builds`, de
+  UI-and-Macro-categorie via `latest.json` plus de twee draden met een nieuwe post, de issuelijst van
+  `Stanzilla/WoWUIBugs` (`sort:updated-desc`, eerstehands via `api.github.com`), en de retail-hotfix van 21 dec plus de
+  Forever-blue-posts via vier spiegels.
+  📌 Methode, ongewijzigd: `curl` wordt door de proxy geweigerd (`connect_rejected`, HTTP 403) voor `warcraft.wiki.gg`,
+  `wago.tools` en `us.forums.blizzard.com` — alle drie vandaag opnieuw gemeten. Die drie dus via Exa mét cache-buster
+  (`?nocache=20261222`). `api.github.com` en `git ls-remote` gaan wél rechtstreeks: die metingen zijn eerstehands.
+  ✅ **Positieve controle tegen een cache-val, in dezelfde haal, per bron:** (1) de wiki-`recentchanges` loopt door tot
+  **22 dec 03:20:20 UTC**, nieuwer dan álles wat mijn logboek tot gisteren noemde; (2) de UI-and-Macro-lijst heeft als
+  nieuwste `bumped_at` **21 dec 21:37:28 UTC**, óók nieuwer dan gisteren; (3) het hotfix-artikel wordt geserveerd mét
+  een 21-dec-sectie en bewerkt om **22 dec 01:09:19 UTC**. Geen van de drie bronnen gaf dus een oudere snapshot.
+  - 🟢 **DICHT — [MOET GEFIKST] #1 van [2026-12-20] is weg, en ik heb het ZELF in de code gemeten, niet in een
+    aantekening.** Commit **`1225a06`**, *"Guard UnitFullName("player") against secret values (Forever 1.60.2)"*, Rob
+    Huijting, **21 dec 2026 08:21:31 +0100**; het commitbericht citeert mijn eigen regel en Robs ja uit de
+    sparring-chat van 21-12 (*"Ja op #1 … op de 3 Forever-plekken en de 4 retail-plekken"*). **Nagelezen:** er is een
+    nieuwe `ns.PlayerFullName()` in `Core.lua:179-189` die `pcall(UnitFullName, "player")` doet en beide returnwaarden
+    door `ns.CanAccessText` haalt (`Core.lua:163-171`, dat zelf `ns.IsSecretValue` → `issecretvalue` én `canaccessvalue`
+    toetst); een secret wordt `nil`, `""` blijft `""`, dus bestaande sleutels veranderen niet. Alle zeven plekken roepen
+    hem nu aan: `Modules/ForeverVendors.lua:1060`, `Modules/ForeverWarnings.lua:435`, `Modules/ForeverRanks.lua:99`,
+    `Modules/ClickCast.lua:367`, `Modules/VaultReminder.lua:133`, `Modules/AltOverview.lua:471` en
+    `Modules/CurrencyAccount.lua:234`. Van de **18** `UnitFullName`-regels die er nu zijn, zijn de drie resterende
+    kale aanroepen alle drie afgedekt: `Modules/ForeverOverview.lua:3077` via de lokale `str()` op regel **3061**
+    (`type(v) == "string" and not (issecretvalue and issecretvalue(v)) and v ~= "" and v or nil`),
+    `Modules/FriendMarks.lua:206` via `Key()` op regel **34**, en `Modules/PartyTargetProbe.lua:207` via `Ask()` (een
+    diagnose). **Dit punt is dus niet meer open en komt morgen niet terug.**
+    📌 Eén nuance die ik vandaag mat en die **géén** nieuw [MOET GEFIKST] is: in diezelfde functie neemt
+    `Modules/ForeverOverview.lua:3058` `UnitName("player")` *zonder* die `str()` en plakt het op regel **3081** aan een
+    string. Dat is precies hetzelfde patroon als de andere **149** `UnitName`-regels in de addon, en de vraag eronder —
+    *kan je EIGEN naam secret worden?* — is nog steeds **niet gemeten** (Blizzard zegt *"under the same conditions as
+    UnitName"*, de CVar `streamerNameMasking` spreekt van *"names of other players"*; AFGELEID waarschijnlijk niet, en
+    een secret value kan ik hier niet nabouwen). Eén open vraag, geen nieuw defect.
+  - 🔴 **[MOET GEFIKST] #2 van [2026-12-20] — ONVERANDERD OPEN: de TOC staat op 16001, de wiki geeft 16002 voor 1.60.2.**
+    Vandaag opnieuw gemeten, en de 6.0.0-release van gisteren (commit `09c876f`, die beide `.toc`-bestanden aanraakte)
+    heeft het **niet** meegenomen: `MidnightHelper_Camelot.toc:1` `## Interface: 16001` en `MidnightHelper.toc:2`
+    `## Interface-Camelot: 16001`, allebei naast `## Version: 6.0.0`. Blijft een datum-item voor de
+    release-checklist — het bijt pas als 1.60.2 live gaat, en een datum daarvoor staat nergens. Niet invullen.
+  - 🔴 **[MOET GEFIKST] #3 van [2026-12-20] — ONVERANDERD OPEN: de acht SuperTrack-setters gooien hun returnwaarde weg.**
+    Vandaag per plek nagelezen, alle acht nog letterlijk een kale `pcall(…)`: `Core.lua:1064`, `UI.lua:1778`,
+    `Modules/CurrencyGuide.lua:174`, `Modules/OmniumFolio.lua:309`, `Modules/DelveTipMarkup.lua:422`,
+    `Modules/TierSet.lua:270` en `Modules/CampaignLeadIn.lua:517`. Geen nieuw feit vandaag dat dit punt groter of
+    kleiner maakt; wat ik niet weet (geeft de setter `false`, `nil`, of doet hij stil niets?) weet ik nog steeds niet.
+  - 🧱 **De builds — en een CORRECTIE op mijn eigen regel van [2026-12-20].** Eerstehands onveranderd: `live` =
+    **`1b7e7107`** (12.1.7 71586), `ptr` = **`81c2cff5`**, `ptr2` = **`c774b447`** (12.2.0 71569), `beta` =
+    **`078d0cf7`**, `forever` = **`d3c9f5a2`** (1.60.1.71542), `forever_ptr` = **`3b81db76`** (1.60.2.71567).
+    🔵 **CORRECTIE:** op [2026-12-20] schreef ik dat het Forever-product op `wago.tools` **niet gemeten** was en dat
+    1.60.2 daardoor *"op twee bronnen stond, niet op drie"*. Dat is vandaag wél gelukt: de buildtabel geeft
+    `wow_classic_beta` **1.60.2 build 71567**, gedetecteerd **2026-12-19 00:47:04**, en dáárvoor `wow_classic_beta`
+    **1.60.2 build 71347**, **2026-12-15 23:41:05** — exact de build waar de blue post van 15 dec bij hoort. 1.60.2 rust
+    dus nu op drie bronnen. 📌 **Waarom het eerder misging, zodat het niet herhaalt:** `/api/builds` geeft één grote
+    JSON waarin de Forever-producten buiten het teruggegeven stuk vallen; de HTML-pagina **`wago.tools/builds`** geeft
+    de hele tabel nieuwste-eerst in ~25 regels. Vanaf nu die pagina. Verder bevestigt die tabel de retail-kant:
+    `wow` 12.1.7 **71586** (18 dec 22:52:02) en `wowf` 1.60.1 **71542** (18 dec 00:58:07) — allebei gelijk aan de
+    git-meting, en **niets nieuwer dan 19 dec 00:47 op welk product dan ook**.
+    ⚠️ **NIET GEMETEN, en nu voor twee builds open:** de DB2-vergelijking die `docs/WATCHER_FOREVER.md` bij een nieuwe
+    Forever-build vraagt (`SkillRaceClassInfo`, `SpellLevels`, `SpellEquippedItems`, `ItemDamageOneHand/TwoHand`,
+    bomen 1112/1114/1116). De DB2-CSV's voor deze PTR-build blijven onbereikbaar vanaf hier.
+  - 🟢 **[RAAKT ONS NIET] — één nieuwe WoWUIBugs-issue, en het is een wens, geen wijziging.** `#916`
+    *"[Feature Request] `PlayMusic(file [, startSeconds])` to start music at an offset"*, aangemaakt **21 dec
+    19:10:34 UTC**, open, 0 reacties. **Toetsing, GEMETEN:** `PlayMusic` **0** treffers in de hele addon (positieve
+    controle op dezelfde reikwijdte in dezelfde run: `PlaySound` **36**, `PlaySoundFile` **2** — mijn patroon vindt dus
+    wél wat er is). De rest van de issuelijst is ongewijzigd: `#915` en `#818` stonden gisteren al in mijn regel.
+  - 🟡 **Eén nieuwe forumpost, en hij SPREEKT mijn regel van gisteren tegen — maar hij meet niets.** In draad `434654`
+    plaatst Zohan4ever (**`trust_level` 0**) op **21 dec 21:37:28 UTC** als hele post, woordelijk en volledig:
+    *"yea doesnt work in retail i tried"* — een antwoord op Arawra's `C_Spell.PickupSpell(SPELL_ID)` van 21 dec
+    03:25:42, die ik gisteren meldde. ⚠️ **Geen foutmelding, geen build, geen spell-ID, geen blue-reactie**, en ik mat
+    gisteren dat géén enkele 12.x-API-changes-pagina `PickupSpell` als verwijderd noemt. Dit is dus een spelersclaim en
+    niet meer dan dat; of `C_Spell.PickupSpell` het op retail doet kan ik hiervandaan niet meten — alleen Robs client
+    kan dat. **Toetsing onveranderd:** `C_Spell.PickupSpell` **24** treffers, allemaal achter
+    `if C_Spell and C_Spell.PickupSpell then`, met de kale globale alleen in de `else`/`elseif`-tak en bovendien binnen
+    een `pcall` → **[AL AFGEDEKT]**, welke kant de claim ook op valt. 📌 Wel iets om te weten: klopt de claim, dan doet
+    MH's eerste pad stil niets en valt hij terug op precies de globale die post 2 uit 2020 adviseerde — ook geclaimd
+    kapot. Dat is één `/run C_Spell.PickupSpell(<id>)` op een retail-client om te beslechten; geen fix, een probe.
+  - 🗺️ **[RAAKT ONS NIET] — de enige API-raakvlakkige wikibewerking: `InstanceID` krijgt er een Forever-rij bij.**
+    Pageid **225154**, rev **7014460**, **22 dec 02:24:24 UTC**, Linneris; de diff voegt precies één regel toe:
+    `| 2991 || {{Forever-inline}} || [[Zephras Isle]]`. **Toetsing, GEMETEN door te LEZEN:** MH spreekt Zephras Isle
+    uitsluitend aan via uiMapID **`map = 2521`** — **103** regels met letterlijk `map = 2521` (o.a.
+    `Modules/ForeverVendorSpots.lua:294-301`, gemeten 9 nov 2026, en `Modules/ForeverClassVendorData.lua:148`;
+    positieve controle op hetzelfde patroon in dezelfde run: `map = 2509`, `2512` en `2548` komen óók voor, dus de
+    vorm `map = <id>` is de echte schrijfwijze) — en nergens via een instanceID. Waar MH wél instanceID's gebruikt zijn het
+    `Modules/DelveCoach.lua:2184` (`instanceID == 3043`) en de `journalInstanceID`-tabel in
+    `Modules/DungeonRosterData.lua` — geen van beide een Forever-buitenzone.
+    ⚠️ **Methodewaarschuwing voor wie dit naleest:** een kale cijfer-grep op `2991` is hier waardeloos; die geeft
+    **24** treffers die allemaal alleen maar een deelstring zijn van item-ID's als `1229915` in
+    `Modules/CraftShopRecipeItems.lua`. Dat is precies de valkuil van [[silence-is-not-absence]], maar andersom: een
+    grep die iets *vindt* bewijst net zo min als een lege grep.
+  - 🩹 **De retail-hotfix van 21 dec heeft GEEN UI-/addon-sectie.** Het artikel (`worldofwarcraft.blizzard.com`
+    /`news.blizzard.com` artikel **24315749**, geserveerd als *"Hotfixes: December 21, 2026"*, bewerkt
+    **22 dec 01:09:19 UTC**) heeft voor 21 december exact drie secties: **Housing**, **Items** en **Talebound** — géén
+    *"User Interface and Accessibility"*. De vorige UI-sectie was die van **7 dec** (MSAA/DirectX 11). Vier plekken
+    zeggen hetzelfde: het artikel zelf, de Blue Tracker (Linxy, reply #25, 22 dec 01:12), Arctium, en de wikipagina
+    `Hotfixes` (rev **7014450**, 22 dec 01:25:32, waar de postlink van *"December 2-15"* naar *"December 2-21"* gaat).
+    **Label:** de wiki-diff heb ik zelf gelezen (MediaWiki-API, letterlijke wikitext); het Blizzard-artikel is
+    **MEASURED (via search, niet zelf gelezen)** — `news.blizzard.com` blijft EGRESS_BLOCKED voor `curl`.
+  - 🧰 **SimC-addon: geen nieuwe release sinds `12.1.7-01`.** Eerstehands zonder Exa: de hoogste 12.x-tag is
+    **`12.1.7-01`** = **`52b37fef`**, en `git ls-remote --heads` geeft `master` = **`52b37fef`** — dezelfde commit als
+    die tag, en dezelfde als gisteren, eergisteren en de dag daarvoor. Niets te toetsen aan `ItemString` en
+    `ns.BuildSimcProfile` in `Modules/SimcExport.lua` (kopcommentaar: wij volgen `12.1.0-04` plus de race-takken uit
+    `12.1.0-alpha-06`). 📌 Deze bron kan per definitie geen verouderde cache teruggeven.
+  - 🗡️ **Forever: samengevat.** Geen nieuwe Forever-build op geen van beide takken (zie hierboven, drie bronnen), geen
+    hotfix-batch nieuwer dan **18 december** (getoetst op vier spiegels; de Forever-postlink op de wikipagina `Hotfixes`
+    staat onveranderd op *"December 1-18"*), en `Patch 1.60.2/API changes` is byte-voor-byte gelijk aan gisteren (rev
+    **7013534**, 19 dec 22:48:22, Ketho, 14122 b) — net als de drie andere pagina's (12.2.0 rev **7011122** 16 dec,
+    12.1.7 rev **7007685** 14 dec, 1.60.1 rev **7003303** 8 dec). Wél **één nieuwe Forever-blue-post**: *"Mage Tuning
+    Incoming - December 22"* (Kaivax, **21 dec 2026 19:54 UTC**, US- én EU-forum), met zeven kale schadepercentages
+    (Pyroblast +11%, Fire Blast +9%, Fireball +13%, Scorch +12%, Arcane Missiles +13%, Arcane Blast +14%, Arcane Wrath
+    +19%) en de zin *"we expect to make additional class changes in January"*. Geen API, geen UI, geen secure frames →
+    **[RAAKT ONS NIET]** op mijn as; de getallen zijn voor de contentwachter. Ook gelezen maar niet van mij: *"A Letter
+    From the WoW Forever Team"* (19 dec 02:26 UTC) over het tempo van de wijzigingen. Aan de forumkant geen enkele
+    nieuwe Forever-draad met API-inhoud; draad `2457329` (*"Forever: Layerswap Host leaves or kicks and you just phase
+    back"*) kreeg op **21 dec 13:55:27 UTC** zijn eerste antwoord, van een speler (Tinker, `trust_level` 2), die zegt
+    dat layer-plaatsing load balancing van de server is en *"You'll need to contact the addon author"* — geen Lua, geen
+    API, geen blue.
+    - ⚔️ **Wapenadvies: niets dat het register raakt** (gelezen: de Mage-tuning van 21 dec, de Letter van 19 dec,
+      `WoWUIBugs#916`, de nieuwe posts in `434654` en `2457329`, de vier API-changes-pagina's, de wiki-`recentchanges`
+      t/m 22 dec 03:20, de retail-hotfix van 21 dec en de Forever-hotfix van 18 dec, getoetst tegen de 53 trefwoorden
+      onderaan `docs/forever/WAPENADVIES_FEITEN.md`). De Mage-regels gaan over Pyroblast, Fire Blast, Fireball, Scorch,
+      Arcane Missiles, Arcane Blast en Arcane Wrath — kale schadepercentages, geen wapen, wand, stat of weapon skill, en
+      `FWADV_MAG_5` gaat over de wand en Wand Specialization. De 🟠-rijen (BETWIST / NIET GEMETEN) blijven onveranderd
+      open.
+  - 🔢 **Positieve controle op mijn greps, met het bereik er LETTERLIJK bij** (zoals ik [2026-12-21] beloofde):
+    `grep -rn --include=*.lua --include=*.toc --include=*.xml <patroon> .` vanaf de repo-root, minus `./.git`,
+    `./docs`, `./tools` en `./dist`, geteld per **REGEL** (`wc -l`): `CreateFrame` **1340**, `issecretvalue` **337**,
+    `InCombatLockdown` **321**, `C_QuestLog` **297**, `C_Traits` **153**, `UnitName` **149**, `C_CurrencyInfo` **143**,
+    `Minimap` **131**, `GetInstanceInfo` **107**, `hooksecurefunc` **43**, `PlaySound` **36**,
+    `C_Spell.PickupSpell` **24**, `C_SuperTrack` **19**, `UnitFullName` **18**, `C_Navigation` **2**,
+    `PlayMusic` **0**. Elke **0** hierboven is dus een gemeten nul.
+    ✅ **En dit is de eerste dag dat een vergelijking met gisteren iets betekent.** Vier tellingen zijn bewogen:
+    `UnitFullName` 17 → **18**, `CreateFrame` 1339 → **1340**, `issecretvalue` 335 → **337**, `C_QuestLog` 292 → **297**.
+    Dat is **echte code, geen grep-drift**: op 21 dec landde release 6.0.0 met onder andere `09c876f`, `1225a06`,
+    `91982e7` en `bdc0880`, die `Core.lua`, `Locales/enUS.lua`, `Locales/Translations2026.lua`, beide `.toc`-bestanden,
+    `Modules/Changelog.lua`, `Modules/ForeverGatherSeed.lua` en de zeven CharKey-aanroepers raakten. ⚠️ Ik heb **niet**
+    per telling uitgezocht welke commit welk verschil maakt — dat is AFGELEID uit de commitlijst, niet gemeten.
+  - 🔧 **Repo-staat: alleen `docs/API_WATCH.md` aangeraakt.** ⚠️ Wat elders hoort en door een mens moet: de **twee**
+    resterende [MOET GEFIKST] van [2026-12-20] (de TOC-bump naar 16002 en de acht SuperTrack-`pcall`s) — ongewijzigd
+    open, #1 is dicht; de twee [MOET GEFIKST] van [2026-12-19] (de Camping-"Clashes"-tekst en de gratis Apprentice
+    Riding bij vier NPC's); de wapenadvies-regel over Mortal Strike uit [2026-12-16]; de voetangel bij `#914` uit
+    [2026-12-15]; en de `#911`-regel uit [2026-12-13]. Nieuw voor de sparring-chat, maar klein: de retail-claim over
+    `C_Spell.PickupSpell` hierboven is één probe op Robs eigen client waard.
