@@ -26,6 +26,18 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever: Stille hulpjes in dezelfde sfeer als het instellingenvenster (Rob, 23 dec) — ✅ JA (Rob via Sparring 21-12) · GEBOUWD 23 dec · wacht op Robs test
+- Robs woorden, na het zien van `/mh settings`: *"Ik vind het echt supertof uitzien. Alleen op een van de manieren had ik toch ook verwacht dat, wanneer ik op het tandwieltje wat Midnight Helper does Quietly for You doet, het ook in diezelfde sfeer was. Zo had ik het graag willen zien."*
+- Gebouwd: `Modules/ForeverOverview.lua` met de bouwstenen van `Modules/SettingsWindow.lua`. Test: TESTLIJST "23 dec (Stille hulpjes in de nieuwe stijl)".
+- Voorstel, NIET gebouwd: de pagina's Tools, Alle commando's en Wat is wat ook in deze stijl.
+- Spel: F · Voor wie: N+V (AFGELEID).
+
+### Forever-route: liften meenemen (Rob, 23 dec) — ⏸️ LATER (Rob via Sparring 21-12)
+- Rob, letterlijk: *"zet de liften maar op de lijst voor later , Maar die info is vast vrij te vinden online in een of andere Wow-database"*
+- Nu NIET bouwen. Eerste stap: online bronnen zoeken en hun licentie nakijken. Niet Rob laten meten.
+- Notion-kaartje bestaat al (Geparkeerd, gemaakt door Sparring).
+- Spel: F · Voor wie: N+V (AFGELEID).
+
 ### Paneel "Volgende baas" op het tweede scherm van Twinmap (Forever) — ✅ JA (Rob via Sparring 21-12, letterlijk: *"Ik volg sowieso jouw advies, dus ga voorlopig maar door en toon maar initiatief."*) · GEBOUWD 23 dec · wacht op Robs test
 - Zijn ja was het antwoord op: "Zal ik de bouwchat (1) infobalk B laten bouwen, standaard uit, en (2) het venster 'Volgende baas' voor Twinmap?"
 - Gebouwd in `Modules/ForeverTwinmap.lua` + `Modules/ForeverDungeonGuide.lua`. Test: TESTLIJST "23 dec (paneel Volgende baas in Twinmap)".

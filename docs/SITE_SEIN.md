@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 23 dec 2026 — Forever: de pagina Stille hulpjes in de stijl van het nieuwe instellingenvenster
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Speler ziet:    Achter het tandwiel staan de schakelaars niet meer in één lange lijst. Er zijn groepen met een plaatje, kaarten met schuifjes en een uitlegbalk onderin. Een schakelaar die ook in de instellingen staat, gaat daar meteen mee om.
+- Knoplabels:     FOV_LABEL_QUIET, FOV_Q_ALLSETTINGS, SET_RESET_BTN
+- Commando's:     /mh (tandwiel), /mh settings
+- Spel:           Forever
+
 ## 23 dec 2026 — delve-coach: na de dagelijkse reset geen verhaal van gisteren meer
 - Tag + commit:   geen tag
 - Status:         alleen op main

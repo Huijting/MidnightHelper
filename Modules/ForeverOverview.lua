@@ -870,32 +870,12 @@ local function MakeSwitch(parent, def, w)
 	t:SetWidth(w - 60)
 	t:SetText(ns:L(def.title))
 	local hover = HoverOver(parent, t, ns:L(def.title), ns:L(def.tip))
-	local chip = Tip(S.Chip(parent, "", nil, 52), ns:L(def.title), ns:L(def.cycle and "FOV_TIP_CYCLE" or "FOV_TIP_SWITCH"))
-	chip:SetScript("OnMouseUp", function(_, button)
-		if def.cycle then
-			-- 26 Nov 2026: a value instead of on/off (arrow size). Click = next step, right-click = the one before.
-			local cur, list = tonumber(def.get()) or def.cycle[1], def.cycle
-			local pick
-			if button == "RightButton" then
-				for i = #list, 1, -1 do
-					if list[i] < cur - 0.01 then
-						pick = list[i]
-						break
-					end
-				end
-				pick = pick or list[#list]
-			else
-				for i = 1, #list do
-					if list[i] > cur + 0.01 then
-						pick = list[i]
-						break
-					end
-				end
-				pick = pick or list[1]
-			end
-			def.set(pick)
-		else
-			def.set(not def.get())
+	local chip = Tip(S.Chip(parent, "", nil, 52), ns:L(def.title), ns:L("FOV_TIP_SWITCH"))
+	chip:SetScript("OnMouseUp", function()
+		def.set(not def.get())
+		-- 23 Dec 2026: the same switch in Settings follows (SettingsWindow.lua).
+		if ns.SettingChangedByName then
+			ns.SettingChangedByName(def.title)
 		end
 		ns.ForeverOverviewFill(true)
 	end)
@@ -904,12 +884,6 @@ end
 
 --- Show the switch's state on its chip; returns the row height its text needs.
 local function FillSwitch(s)
-	if s.def.cycle then
-		s.chip.t:SetText(s.def.fmt and s.def.fmt(s.def.get()) or tostring(s.def.get()))
-		local r, g, b = Accent()
-		s.chip:SetColor(r, g, b)
-		return math.max(22, (s.text:GetStringHeight() or 16) + 8)
-	end
 	local on = s.def.get() and true or false
 	s.chip.t:SetText(ns:L(on and "FOV_SWITCH_ON" or "FOV_SWITCH_OFF"))
 	if on then
@@ -1662,7 +1636,7 @@ local QUIET = {
 	Q("SET_MBUFF_TOGGLE_TITLE", "SET_MBUFF_TOGGLE_DESC", {
 		get = function() return ns.IsMissingBuffEnabled and ns.IsMissingBuffEnabled() end,
 		set = function(on) if ns.SetMissingBuffEnabled then ns.SetMissingBuffEnabled(on) end end }),
-	-- 10 Dec 2026: window / short notice / off (PickupUpgrade.lua). A cycle chip: 1 = window, 2 = notice, 3 = off.
+	-- 10 Dec 2026: window / short notice / off (PickupUpgrade.lua). `cycle` = a menu of choices: 1 = window, 2 = notice, 3 = off.
 	{ title = "SET_PICKUP_TITLE", tip = "SET_PICKUP_MODE_DESC", cycle = { 1, 2, 3 },
 		get = function()
 			local m = ns.GetPickupMode and ns.GetPickupMode() or "window"
@@ -1723,7 +1697,7 @@ local QUIET = {
 		set = function(on) if ns.SetForeverNewLayout then ns.SetForeverNewLayout(on) end end }),
 	KeySwitch("SET_FOREVER_RANKGLOW_TITLE"), -- old-rank edge
 	-- 19 Nov 2026 (Rob via sparring: "Op beide vragen ja"): a door to the rank choice window, right under the old-rank
-	-- switch. An `action` entry: a button instead of an on/off chip (BuildQuietPage / FillQuietPage), and the search
+	-- switch. An `action` entry: a button instead of a switch (QuietGroups), and the search
 	-- bar opens the window itself.
 	{ action = true, title = "FRANK_CHOOSE_TITLE", tip = "FRANK_CHOOSE_DESC", keys = "FRANK_CHOOSE_KEYS",
 		fn = function() if ns.ShowForeverRanks then ns.ShowForeverRanks() end end },
@@ -1785,9 +1759,141 @@ for _, q in ipairs(QUIET) do
 	end
 end
 
+--- 23 Dec 2026 (Rob on the new Settings window: "Ik vind het echt supertof uitzien", and that he "had ... toch ook
+--- verwacht" this page "in diezelfde sfeer"): Quiet helpers is drawn with the Settings window's own pieces
+--- (SettingsWindow.lua ns.SettingsKit): groups with an icon, cards in two columns, slide switches, and the explanation in
+--- a bar at the bottom. This table only says WHERE a row of QUIET is shown: { head, icon, heads, { title, icon, rows } … }.
+--- A row nobody put here lands by itself on the last card of the group that has its `head` in `heads`.
+local QUIET_GROUPS = {
+	{ "FOV_Q_HEAD_LEVELING", "starthere", { "FOV_Q_HEAD_LEVELING" },
+		{ "FOV_Q_HEAD_LEVELING", "starthere", "SET_FOREVER_DIRECTION_TITLE", "FTALENT_SW", "FTALENT_HEALEARLY_SW",
+			"FOV_Q_QUESTHINT", "FCQWIN_SW", "FSTUCK_SW", "FWB_SW", "FXPRATE_SW", "FREST_SW" },
+		{ "SETWIN_C_ROUTES", "smc_flight", "SET_ARROWSIZE_TITLE", "SET_ARROWUNIT_TITLE", "FROUTE_SW", "FFLY_SW", "FDEATH_SW",
+			"FDENT_SW", "FCRATE_SW" } },
+	{ "FOV_Q_HEAD_WINDOWS", "home", { "FOV_Q_HEAD_WINDOWS", "FOV_Q_HEAD_TOOLTIPS" },
+		{ "FOV_Q_HEAD_WINDOWS", "home", "FOV_Q_TRAINALL", "FOV_Q_TRAINERAUTO", "FRANK_LIST_SW", "FENCH_SW",
+			"SET_FOREVER_BARLAYOUT_TITLE" },
+		{ "FOV_Q_HEAD_TOOLTIPS", "guide", "FOV_PROF_SW_USEDFOR", "FALT_SW", "FOV_Q_GEARTIP", "FOV_Q_DISENCHANT" } },
+	{ "FOV_Q_HEAD_PROFS", "professions", { "FOV_Q_HEAD_PROFS" },
+		{ "FOV_Q_HEAD_PROFS", "smc_herbalism", "FGATHER_SW", "FNODE_ICON_SW", "FNODE_GLOW_SW", "FOV_PROF_SW_TOOLGUARD",
+			"SET_FOREVER_TOOLNEED_TITLE" },
+		{ "FOV_TAB_PROFS", "professions", "FWRIT_SW", "FOV_Q_DISENCHANTNEXT", "FOV_Q_DISENCHANTCLICK" } },
+	{ "FOV_Q_HEAD_WARN", "events", { "FOV_Q_HEAD_WARN" },
+		{ "FOV_Q_HEAD_WARN", "events", "FOV_Q_BAGS", "FBAG_EARLY_SW", "FDUR_SW", "FOV_Q_REST", "FOV_Q_POLE", "FRALERT_SW" },
+		{ "SETWIN_C_REMIND", "consumables", "FBAGUP_SW", "FCVEND_SW", "FCVEND_ALERT_SW", "SET_PICKUP_TITLE" } },
+	{ "SET_SEC_COMBAT", "raids", { "SET_SEC_COMBAT" },
+		{ "SETWIN_C_CASTS", "raids", "SET_CS_TOGGLE_TITLE", "SET_CS_BARS_TITLE", "SET_CS_IMPORTANT_TITLE",
+			"SET_CS_SPEAK_TITLE", "SET_CS_PREVIEW" },
+		{ "FOV_TAB_DUNG", "dungeons", "FDG_CARD_SW", "FTHREAT_SW", "FTANKALARM_SW", "SET_FOREVER_PARTY_TITLE",
+			"FPARTY_DUR_SW", "SET_MARK_TOGGLE_TITLE" },
+		{ "SETWIN_C_OTHER", "tier", "FPULL_SW", "FRANGE_SW", "FSHIELD_SW", "FTOUR_OFFER_SW" } },
+	{ "FOV_Q_HEAD_BUFFS", "academy", { "FOV_Q_HEAD_BUFFS", "FCLICK_HEAD" },
+		{ "FOV_Q_HEAD_BUFFS", "academy", "SET_MBUFF_TOGGLE_TITLE", "SET_BLESSTIP_TITLE", "FBLESS_BTN_SW", "FSBUFF_SW",
+			"SET_THANKS_TITLE" },
+		{ "FCLICK_HEAD", "macros", "FCLICK_SW", "FCLICK_KEEP_SW", "FCARD_OPEN", "FCARD_FADE_SW" } },
+	{ "FOV_Q_HEAD_SCREEN", "toolbox", { "FOV_Q_HEAD_SCREEN" },
+		{ "SETWIN_C_FUN", "achievements", "SET_FIREWORKS_TITLE", "WINTER_SW", "NEWYEAR_SW", "FOV_Q_PORTRAIT3D", "FLS_SW" },
+		{ "SETWIN_C_GAMEVIEW", "world", "SET_DMGNUM_TITLE", "SET_CAMERAFAR_TITLE" },
+		{ "SETWIN_C_BUTTONS", "toolbox", "SETTINGS_MINIMAP_ICON", "SETTINGS_QUICKBAR", "FOV_Q_OPENABLES", "FOV_LAYOUT_SW",
+			"FOV_KEYS_SW_MO", "SET_FOREVER_RANKGLOW_TITLE", "FRANK_CHOOSE_TITLE", "SET_FOREVER_PARTY_TITLE" } },
+}
+local QUIET_RESET = "SET_RESET_BTN" -- not on a card: always in view, under the groups
+
+--- The groups as the kit draws them: { header, icon, cards = { { title, icon, items } } }; every item points back to its
+--- row of QUIET (`index`), so the search and "Show this setting" find it. @return groups, itemOf (index → item), groupOf
+local function QuietGroups()
+	local itemOf, groupOf, free = {}, {}, {}
+	local mirror, titleOf = {}, {}
+	for _, section in ipairs(ns.GetSettingsDefs and ns.GetSettingsDefs() or {}) do
+		for _, d in ipairs(section.items or {}) do
+			mirror[d.name], titleOf[d.var] = d, d.name
+		end
+	end
+	for i, q in ipairs(QUIET) do
+		if q.title then
+			local it = { var = "quiet" .. i, index = i, name = q.title, tip = q.tip, kind = "toggle", get = q.get, set = q.set,
+				mirror = mirror[q.title] }
+			if q.action then
+				it.kind, it.fn, it.button, it.get = "action", q.fn, "FOV_TOOL_OPEN", function() end
+			elseif q.cycle then
+				it.kind, it.fmt, it.options = "dropdown", q.fmt, {}
+				for n, v in ipairs(q.cycle) do
+					it.options[n] = { value = v, text = function() return q.fmt(v) end }
+				end
+			end
+			itemOf[i] = it
+			free[q.title] = free[q.title] or {}
+			table.insert(free[q.title], i) -- a list: the group panel is in QUIET twice
+		end
+	end
+	local groups, byHead = {}, {}
+	for _, plan in ipairs(QUIET_GROUPS) do
+		local g = { header = plan[1], icon = plan[2], cards = {} }
+		groups[#groups + 1] = g
+		for _, head in ipairs(plan[3]) do
+			byHead[head] = g
+		end
+		for c = 4, #plan do
+			local card = { title = plan[c][1], icon = plan[c][2], items = {} }
+			local on = {}
+			for n = 3, #plan[c] do
+				local title = plan[c][n]
+				local i = free[title] and table.remove(free[title], 1)
+				if i then
+					local it = itemOf[i]
+					local p = it.mirror and it.mirror.parent
+					it.parentDef = p and on[titleOf[p]] or nil -- a step in, under the switch it needs
+					on[title] = it
+					card.items[#card.items + 1] = it
+					groupOf[i] = g
+				end
+			end
+			if #card.items > 0 then
+				g.cards[#g.cards + 1] = card
+			end
+		end
+	end
+	local g
+	for i, q in ipairs(QUIET) do
+		if q.head then
+			g = byHead[q.head]
+		elseif not groupOf[i] and q.title ~= QUIET_RESET then
+			g = g or groups[#groups]
+			table.insert(g.cards[#g.cards].items, itemOf[i])
+			groupOf[i] = g
+		end
+	end
+	return groups, itemOf, groupOf
+end
+ns._ForeverQuietGroups = QuietGroups -- for the offline check
+ns._ForeverQuiet = QUIET
+
+--- The kit names the game's fonts; here they are the overview's own.
+local function QuietText(parent, font, justify)
+	local role, size = "text", 13
+	if font == "GameFontNormal" then
+		role, size = "textB", 14
+	elseif font == "GameFontHighlightSmall" then
+		size = 12
+	end
+	local fs = Text(parent, role, size)
+	fs:SetJustifyH(justify or "LEFT")
+	return fs
+end
+
+local function DrawQuiet(card)
+	local kit, V, c = ns.SettingsKit, card.view, ns.SettingsKit.Colors()
+	for i, g in ipairs(card.groups) do
+		kit.PaintGroupButton(card.rail[i], g, g == card.group, false, nil, c)
+	end
+	card.child:SetHeight(kit.LayoutCards(V, card.group.cards, card.full, false, c))
+	kit.PaintInfo(V)
+end
+
 local function BuildQuietPage(f, x0, rightW)
-	local page = f.pages.quiet
+	local page, kit = f.pages.quiet, ns.SettingsKit
 	local card = Card(page)
+	page.card = card
 	card:SetPoint("TOPLEFT", f, "TOPLEFT", x0, SUB_TOP)
 	card:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -RIGHT_PAD, 16)
 	card.label = Label(card, ns:L("FOV_LABEL_QUIET"), "FOV_TIP_CARD_QUIET")
@@ -1801,42 +1907,57 @@ local function BuildQuietPage(f, x0, rightW)
 			ns.ShowSettingsWindow()
 		end
 	end)
-	card.intro = Text(card, "text", 12, A.dim)
-	card.intro:SetPoint("TOPLEFT", 14, -32)
-	card.intro:SetPoint("RIGHT", -14, 0)
-	-- 15 Dec 2026: the fight promise as a second line (the list moves down with the intro's height, FillQuietPage).
-	card.intro:SetText(ns:L("FOV_Q_INTRO") .. "|n" .. ns:L("FIGHT_PROMISE_F"))
-	card.sf, card.child = S.Scroll(card, 52, 8, 50)
-	local w = rightW - 22 - 12
-	card.child:SetWidth(w + 8)
-	card.items = {}
+	if not kit then
+		return -- SettingsWindow.lua did not load: "All settings" says the rest
+	end
+	local TOP, RAIL, INFO = 38, 168, 98
+	card.groups, card.itemOf, card.groupOf = QuietGroups()
+	card.group = card.groups[1]
+	local right = CreateFrame("Frame", nil, card)
+	right:SetPoint("TOPLEFT", RAIL + 12, -TOP)
+	right:SetPoint("BOTTOMRIGHT", 0, 0)
+	card.sf, card.child = S.Scroll(right, 0, INFO + 14, 50)
+	card.full = rightW - RAIL - 12 - 8 - 14 - 4
+	local V = kit.NewView({
+		body = card.child, fs = QuietText, pad = 10, gap = 10, rowMin = 30, infoMin = INFO, choiceW = 92, dots = false, wrapTitles = true,
+		Draw = function()
+			DrawQuiet(card)
+		end,
+		-- 15 Dec 2026: with the promise about fights.
+		Hint = function()
+			return ns:L("FOV_Q_INTRO") .. "|n" .. ns:L("FIGHT_PROMISE_F")
+		end,
+	})
+	card.view = V
+	local bar = kit.MakeInfo(V, right)
+	bar:SetPoint("BOTTOMLEFT", 8, 8)
+	bar:SetPoint("BOTTOMRIGHT", -12, 8)
+	card.rail = {}
+	for i, g in ipairs(card.groups) do
+		local b = kit.MakeGroupButton(V, card, 26)
+		b:SetPoint("TOPLEFT", 8, -(TOP + (i - 1) * 39))
+		b:SetSize(RAIL, 37)
+		kit.Overs(b, V)
+		b:SetScript("OnClick", function()
+			card.group, V.infoDef = g, nil
+			V.Draw()
+			card.sf.Reset()
+		end)
+		card.rail[i] = b
+	end
+	-- 12 Dec 2026 (K3): "Reset Midnight Helper" stays at the bottom and asks first (ns.AskResetMH).
 	for i, q in ipairs(QUIET) do
-		if q.head then
-			local h = Text(card.child, "head2", 13, A.label)
-			h:SetText(ns.UTF8Upper(ns:L(q.head)))
-			card.items[i] = { head = h }
-		elseif q.action then
-			local t = Text(card.child, "textB", 13)
-			t:SetWidth(w - 110)
-			t:SetText(ns:L(q.title))
-			local b = Button(card.child, 96)
-			b:SetHeight(22)
-			b:SetLabel(ns:L("FOV_TOOL_OPEN"))
-			Tip(b, ns:L(q.title), ns:L(q.tip))
-			b:SetScript("OnClick", q.fn)
-			local d = Text(card.child, "text", 12, A.dim)
-			d:SetWidth(w - 110)
-			d:SetText(ns:L(q.tip))
-			card.items[i] = { action = true, text = t, btn = b, desc = d }
-		else
-			local s = MakeSwitch(card.child, q, w)
-			s.desc = Text(card.child, "text", 12, A.dim)
-			s.desc:SetWidth(w - 70)
-			s.desc:SetText(ns:L(q.tip))
-			card.items[i] = s
+		if q.title == QUIET_RESET then
+			card.reset = Button(card, RAIL)
+			card.reset:SetPoint("BOTTOMLEFT", 8, 8)
+			card.reset:SetLabel(ns:L(q.title))
+			card.reset:SetScript("OnClick", q.fn)
+			card.reset:HookScript("OnEnter", function()
+				V.infoDef = card.itemOf[i]
+				V.Draw()
+			end)
 		end
 	end
-	page.card = card
 end
 
 --- Gear → Tools (17 Nov 2026): every tool card the old window had in Forever that has no tab here
@@ -5221,40 +5342,10 @@ end
 
 local function FillQuietPage(f, refresh)
 	local card = f.pages.quiet.card
-	-- 12 dec 2026 (checkup F10): the intro can wrap to 2-3 lines (longer languages); the list starts under it.
-	if card.sf.SetTop and card.intro then
-		local ih = card.intro:GetStringHeight() or 0
-		card.sf.SetTop(math.max(52, 32 + math.ceil(ih) + 6))
+	if not card.view then
+		return
 	end
-	local y = 2
-	for _, it in ipairs(card.items) do
-		local y0 = y
-		if it.head then
-			it.head:ClearAllPoints()
-			it.head:SetPoint("TOPLEFT", card.child, "TOPLEFT", 4, -(y + 6))
-			y = y + 28
-		elseif it.action then
-			it.text:ClearAllPoints()
-			it.text:SetPoint("TOPLEFT", card.child, "TOPLEFT", 4, -y)
-			it.btn:ClearAllPoints()
-			it.btn:SetPoint("TOPRIGHT", card.child, "TOPRIGHT", -6, -y)
-			it.desc:ClearAllPoints()
-			it.desc:SetPoint("TOPLEFT", it.text, "BOTTOMLEFT", 0, -2)
-			y = y + math.max(26, (it.text:GetStringHeight() or 16) + 4 + (it.desc:GetStringHeight() or 14) + 10)
-		else
-			local h = FillSwitch(it)
-			it.text:ClearAllPoints()
-			it.text:SetPoint("TOPLEFT", card.child, "TOPLEFT", 4, -y)
-			it.chip:ClearAllPoints()
-			it.chip:SetPoint("TOPRIGHT", card.child, "TOPRIGHT", -6, -y)
-			it.desc:ClearAllPoints()
-			it.desc:SetPoint("TOPLEFT", it.text, "BOTTOMLEFT", 0, -2)
-			y = y + math.max(h, (it.text:GetStringHeight() or 16) + 4 + (it.desc:GetStringHeight() or 14) + 10)
-		end
-		-- Where this row sits in the list: the search jumps here (FocusQuietRow).
-		it._y, it._h = y0, y - y0
-	end
-	card.child:SetHeight(math.max(10, y))
+	card.view.Draw()
 	if refresh then
 		card.sf.UpdateThumb()
 	else
@@ -5262,69 +5353,38 @@ local function FillQuietPage(f, refresh)
 	end
 end
 
---- 21 Nov 2026 (Rob via sparring: a search hit on a switch opened the long list, "Dan moet ik eerst gaan scrollen naar
---- beneden en kijken waar staat hij ook weer"): open Quiet helpers, scroll row `i` of QUIET into view and let it light
---- up for two seconds. Next frame: the page is filled (and its scroll range known) only after Show.
-local FLASH_TIME = 2
-local function FlashQuietRow(card, it)
-	if not card.flash then
-		card.flash = card.child:CreateTexture(nil, "BACKGROUND")
-		card.flash:SetColorTexture(A.gold[1], A.gold[2], A.gold[3], 1)
-		card.flashEdge = card.child:CreateTexture(nil, "BORDER")
-		card.flashEdge:SetColorTexture(A.gold[1], A.gold[2], A.gold[3], 1)
-		card.flashEdge:SetWidth(3)
-		card.flashTimer = CreateFrame("Frame", nil, card)
-		card.flashTimer:Hide()
-		card.flashTimer:SetScript("OnUpdate", function(self, elapsed)
-			self.left = (self.left or 0) - (elapsed or 0)
-			if self.left <= 0 then
-				card.flash:Hide()
-				card.flashEdge:Hide()
-				self:Hide()
-				return
-			end
-			local a = math.min(1, self.left / 0.8) -- full for the first 1.2 s, then fades out
-			card.flash:SetAlpha(0.22 * a)
-			card.flashEdge:SetAlpha(0.9 * a)
-		end)
+--- 23 Dec 2026: a setting changed somewhere else (the Settings window, "Switch this off", everything to recommended):
+--- the switches on the open page follow. Not the other pages, and in a fight only this one: it has no secure buttons.
+function ns.ForeverSwitchesChanged()
+	if not (win and win:IsShown()) then
+		return
 	end
-	for _, t in ipairs({ card.flash, card.flashEdge }) do
-		t:ClearAllPoints()
-		t:SetPoint("TOPLEFT", card.child, "TOPLEFT", 0, -(it._y - 2))
-		t:SetHeight(math.max(20, (it._h or 30) - 4))
+	local p = win.page
+	if p == "quiet" or ((p == "keys" or p == "profs" or p == "dungeons") and not (InCombatLockdown and InCombatLockdown())) then
+		pcall(ns.ForeverOverviewFill, true)
 	end
-	card.flash:SetPoint("RIGHT", card.child, "RIGHT", 0, 0)
-	card.flash:SetAlpha(0.22)
-	card.flashEdge:SetAlpha(0.9)
-	card.flash:Show()
-	card.flashEdge:Show()
-	card.flashTimer.left = FLASH_TIME
-	card.flashTimer:Show()
 end
 
+--- 21 Nov 2026 (Rob via sparring: a search hit on a switch opened the long list, "Dan moet ik eerst gaan scrollen naar
+--- beneden en kijken waar staat hij ook weer"): open Quiet helpers on the group with row `i` of QUIET, bring that row into
+--- view and let it light up. Next frame: the page is filled only after Show.
 local function FocusQuietRow(i)
 	ns.ShowForeverOverviewPage("quiet")
-	local tries = 0
 	local function go()
-		local f = Build()
-		local card = f.pages.quiet and f.pages.quiet.card
-		local it = card and card.items[i]
-		if not (it and it._y and f.page == "quiet") then
+		local card = win and win.page == "quiet" and win.pages.quiet.card
+		local it = card and card.view and card.itemOf[i]
+		if not it then
 			return
 		end
-		local sf = card.sf
-		local max = sf:GetVerticalScrollRange() or 0
-		local view = sf:GetHeight() or 0
-		-- The scroll range can still read 0 one frame after Show: look once more a moment later.
-		if max < 1 and it._y > view / 3 and tries < 1 and C_Timer and C_Timer.After then
-			tries = tries + 1
-			C_Timer.After(0.05, go)
-			return
+		card.group, card.view.infoDef = card.groupOf[i] or card.group, it
+		card.view.Draw()
+		card.sf.UpdateThumb()
+		ns.SettingsKit.ShowRow(card.view, it, card.sf)
+		card.sf.UpdateThumb()
+		-- The scroll range can still read 0 in the first frame: the thumb once more a moment later.
+		if C_Timer and C_Timer.After then
+			C_Timer.After(0.05, card.sf.UpdateThumb)
 		end
-		-- The row a third from the top, so the heading above it shows too.
-		sf:SetVerticalScroll(math.min(max, math.max(0, it._y - math.floor(view / 3))))
-		sf.UpdateThumb()
-		FlashQuietRow(card, it)
 	end
 	if C_Timer and C_Timer.After then
 		C_Timer.After(0, go)
@@ -5591,7 +5651,7 @@ local function FillExtrasPage(f, refresh)
 end
 
 --- Open What is what on one topic (a search hit): empty the search box, scroll the topic a third from the top and
---- light it up for a moment (the same way FocusQuietRow does it).
+--- light it up for a moment.
 local function FocusWiwTopic(id)
 	local f = Build()
 	if f.pages.wiw and f.pages.wiw.card and f.pages.wiw.card.search then

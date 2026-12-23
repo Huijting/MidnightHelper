@@ -119,7 +119,12 @@ local function SwitchOff(spec)
 	end
 	local q = FindQuiet(spec.quiet)
 	if q then
-		return (pcall(q.set, false))
+		local ok = pcall(q.set, false)
+		-- 23 Dec 2026: many of these are in Settings too, under the same name; both windows and Blizzard's panel follow.
+		if ok and ns.SettingChangedByName then
+			ns.SettingChangedByName(spec.quiet)
+		end
+		return ok
 	end
 	if type(spec.set) == "function" then
 		local ok = pcall(spec.set, false)

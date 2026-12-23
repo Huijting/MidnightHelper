@@ -35,6 +35,17 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 23 dec (Stille hulpjes in de nieuwe stijl) — FOREVER, `/reload` is genoeg
+- [ ] Typ `/mh` en klik op het tandwiel rechtsboven. De pagina "Stille hulpjes" (Engels: "Quiet helpers") heeft nu links 7 groepen met een plaatje en rechts kaarten met schuifjes, net als `/mh settings`. Is dit de sfeer die je bedoelde? Stuur een screenshot.
+- [ ] Ga met je muis over een schakelaar. De uitleg staat in de balk onderin.
+- [ ] Zet een schuifje om en doe `/reload`. Het staat nog zoals jij het zette.
+- [ ] Zet `/mh settings` naast het overzicht. Zet "Route-afstand in meters" om in het ene venster: in het andere gaat hij meteen mee. Probeer het ook andersom.
+- [ ] Groep "Tijdens het levelen", kaart "Routes & vliegen": klik op het getal bij "Route-pijl grootte". Er komt een menu met alle maten. Eerst moest je doorklikken.
+- [ ] Zoek bovenin op een schakelaar, bijvoorbeeld "vuurwerk", en klik op de regel. De juiste groep gaat open en de schakelaar licht even op.
+- [ ] Klik linksonder op "Midnight Helper resetten". Er komt eerst een vraag. Klik op nee.
+- [ ] Groep "Op je scherm": zet "Nieuwe indeling: tabbladen rechts" uit en weer aan. Ziet de pagina er in beide indelingen goed uit? Valt er tekst over elkaar? Stuur een screenshot.
+- [ ] Klik ook op Tools, Alle commando's en Wat is wat. Die horen te werken zoals eerst.
+
 ## 23 dec (delve-verhaal na de dagelijkse reset) — MIDNIGHT, `/reload` is genoeg
 - [ ] Dit is nieuw, ook in het Engels. Ga op de kaart met je muis over een delve en ga hem in. De delve-coach toont het verhaal van vandaag, zoals eerst.
 - [ ] Alleen als je toch laat speelt: kijk na middernacht, maar vóór de dagelijkse reset (volgens de wiki 5 uur 's ochtends in de winter), op de kaart bij een delve die je die avond ook bekeek. Staat er nog hetzelfde verhaal? Zo ja, dan klopt onze aanname dat het pas bij de reset wisselt. Staat er al een ander verhaal, zeg het dan.
@@ -86,7 +97,7 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 - [ ] Klik op de melding: de questlijst van die dungeon gaat open.
 - [ ] Loop naar de ingang van een dungeon van jouw level. Vlak bij de ingang komt dezelfde melding, één keer. Blijf je daar, of ga je naar binnen en weer naar buiten, dan komt hij niet nog eens.
 - [ ] Komt hij niet: typ daar `/mh dungeons entrance` en stuur een screenshot van de chat. Dat zegt hoe ver je bent en waarom.
-- [ ] Rechtsklik op de melding: "zet dit uit". In Stille hulpjes, bij Leveling, staat "Quests over bij een dungeon-ingang" dan uit.
+- [ ] Rechtsklik op de melding: "zet dit uit". In Stille hulpjes, groep "Tijdens het levelen", kaart "Routes & vliegen", staat "Quests over bij een dungeon-ingang" dan uit.
 - [ ] Loot een gewone mob en typ `/mh bosses loot`. Er staat dat dit wezen geen baas uit de gids is. Dan werkt het lezen.
 - [ ] Loot een dungeonbaas en open `/mh bosses`, klik zijn naam open. Onder zijn loot staat "Gevallen bij jouw kills (1): ..." (Engels: "Dropped in your kills (1): ..."). Helemaal onderaan staat dat dit je eigen telling is.
 

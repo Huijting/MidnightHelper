@@ -1,5 +1,25 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — Forever: Stille hulpjes in de stijl van het instellingenvenster GEBOUWD, wacht op Robs blik
+Klus 14 van Sparring 21-12. Alleen Forever (het venster `/mh settings` zelf hoort er in beide spellen hetzelfde uit te zien).
+Alleen op main. Geen nieuwe bestanden, geen nieuwe teksten: `/reload` is genoeg.
+- `SettingsWindow.lua` geeft zijn bouwstenen nu door als `ns.SettingsKit` (`NewView`, `LayoutCards`, `PaintInfo`, `ShowRow`…).
+  Er is geen tweede kopie: het instellingenvenster en Stille hulpjes tekenen met dezelfde code.
+- `ForeverOverview.lua`: `BuildQuietPage` heeft groepen met een plaatje, kaarten in twee kolommen, schuifjes en een uitlegbalk.
+  `QUIET` blijft de bron. `QUIET_GROUPS` zegt alleen wáár een rij staat; een rij die daar niet in staat, landt vanzelf op de
+  laatste kaart van de groep van zijn kop. Een nieuwe schakelaar hoef je dus alleen in `QUIET` te zetten.
+- Gelijklopen: `ns.SettingChangedByName` (overzicht → instellingen) en `ns.ForeverSwitchesChanged` (andersom).
+  Ook "zet dit uit" (`SwitchOffMenu.lua`) roept de eerste aan.
+- Anders dan eerst: de twee keuzes (upgrade oppakken, grootte van de pijl) waren een knop die je doorklikte. Nu is het een
+  menu met alle waarden. Zelfde waarden, zelfde opslag. De tekst `FOV_TIP_CYCLE` wordt niet meer gebruikt; hij staat nog in de packs.
+- GEMETEN (proef buiten het spel met de echte lettertypes, 9 talen × 2 lay-outs, elk ruim 1150 controles, alles goed): 77
+  schakelaars + 2 keuzes + 4 knoppen = 83; 82 op kaarten + de resetknop. Zelfde functies en waarden als de oude pagina. Zoeken
+  springt, licht op en zet de rij in beeld. 24 schakelaars staan in beide vensters en volgen elkaar. Geen tekst over elkaar.
+- GEMETEN: het instellingenvenster houdt 110 instellingen (Midnight) en 58 (Forever). In Midnight is `SETWIN_OPEN_TIP` in
+  de/fr/es/pt/ru nog Engels; die tekst is niet aangeraakt en wordt alleen in Forever gebruikt.
+- AFGELEID: dat het er in het spel net zo uitziet. NIET gemeten: niets in het spel gezien, ook niet tijdens een gevecht.
+- Niet gebouwd: de pagina's Tools, Alle commando's en Wat is wat zien er nog uit zoals eerst (voorstel aan Sparring).
+
 ## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — delves: geen verhaal van gisteren meer, Tal'aman is geen Atal'Aman HERSTELD, wacht op Robs blik
 Klus 13 van Sparring 21-12. Alleen Midnight, alleen op main. Geen nieuwe bestanden: `/reload` is genoeg. **Verandert Engels.**
 - `DelveBossShowcase.lua`, `GetStoryDayKey`: de dag van een verhaal is nu het uur van de volgende dagelijkse reset
