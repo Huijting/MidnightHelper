@@ -1,5 +1,14 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — doodskaart: lava, verdrinken en vallen in de taal van de speler GEBOUWD, wacht op Robs blik
+Klus 12 van Sparring 21-12, deel 2 (punt C, eigen commit). Alleen Midnight, alleen op main. `/reload` is genoeg.
+- `Retrospective.lua`, `EnvironmentName`: de client geeft een vaste code (Falling, Drowning, Fatigue, Fire, Lava, Slime). Het woord
+  komt nu uit `ACTION_ENVIRONMENTAL_DAMAGE_<CODE>`. Onbekende code: MH toont de code zelf. De val-regel vergelijkt nog met de code.
+- GEMETEN (proef buiten het spel, GlobalStrings 12.1.7.71586): Engels oud = nieuw (23 van 23 regels). In de zeven andere talen
+  staat het eigen woord er, en een val geeft overal de val-tekst.
+- NIET gemeten: niets in het spel gezien, geen niet-Engelse client.
+- De reeks "vaste Engelse speltekst" (klus 10 tot en met 12) is hiermee klaar.
+
 ## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — delves: twee verhalen, "Bountiful Delve" en dubbele plaatsnamen HERSTELD, wacht op Robs blik
 Klus 12 van Sparring 21-12, deel 1 (punten A, B, D). Alleen Midnight, alleen op main. Geen nieuwe bestanden: `/reload` is genoeg.
 - A, **verandert Engels** (`DelveStoryData.lua`): de kaart schrijft "Basalisk Blitz" en "Why Did it Have to Be Snakes?". Beide
@@ -52,8 +61,7 @@ Klus 11 van Sparring 21-12, deel 1. Alleen op main; geen release. Geen nieuwe be
 - GEMETEN (proef buiten het spel met clientteksten, 12.1.7.71586 en 1.60.1.71619): Engels oud = nieuw, behalve de al
   verzamelde cosmetic (ook 21776 + 3116 gebruiksregels gelijk). Alle andere talen geven dezelfde uitkomst als Engels.
 - NIET gemeten: niets in het spel gezien, geen niet-Engelse client.
-- VOORSTEL, niet gebouwd: de doodskaart (Retrospective) toont buiten het Engels het Engelse woord (Lava, Drowning); de client
-  heeft er een tekst voor: `_G["ACTION_ENVIRONMENTAL_DAMAGE_" .. type:upper()]`.
+- Het voorstel voor de doodskaart (Lava, Drowning in de taal van de speler) is gebouwd in klus 12, zie bovenaan.
 
 ## ▶▶▶ 23 dec (Bouwchat 23-12) — vaste Engelse speltekst: Openables, "Discovery" en rollen in de bank GEBOUWD, wacht op Robs blik
 Klus 10 van Sparring 21-12. Alleen op main; geen release. Geen nieuwe bestanden: `/reload` is genoeg.

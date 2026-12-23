@@ -287,6 +287,13 @@ local function OnCombatLog()
 	end
 end
 
+--- "Lava", "Drowning", "Falling"... are fixed codes, the same on every client. Blizzard's own Death Recap turns them into
+--- words this way. MEASURED 23 Dec 2026 (GlobalStrings 12.1.7.71586): the English words are the codes themselves.
+local function EnvironmentName(code)
+	local text = _G["ACTION_ENVIRONMENTAL_DAMAGE_" .. code:upper()]
+	return type(text) == "string" and text ~= "" and text or code
+end
+
 -- Pick the biggest blow from the buffer → { label, environmental } or nil.
 local function DeathCauseFromLog()
 	local best, bestAmt
@@ -300,7 +307,7 @@ local function DeathCauseFromLog()
 		return nil
 	end
 	if best.env then
-		return { label = best.env, environmental = true }
+		return { label = EnvironmentName(best.env), environmental = true }
 	end
 	local label = best.spell or best.source
 	if not label then
@@ -342,7 +349,7 @@ local function DeathCauseFromRecap(deathAt)
 	local function Label(e)
 		local env = txt(e.environmentalType)
 		if env then
-			return env, nil, true
+			return EnvironmentName(env), nil, true
 		end
 		local spell = txt(e.spellName)
 		local srcGUID = txt(e.sourceGUID)
@@ -362,7 +369,7 @@ local function DeathCauseFromRecap(deathAt)
 		return nil
 	end
 	local kbLabel, _, kbEnv = Label(kb)
-	if kbEnv and kbLabel == "Falling" then
+	if kbEnv and txt(kb.environmentalType) == "Falling" then -- the code, not the translated word
 		return { fall = true }
 	end
 	-- No hit at the moment of death: something killed instantly (Rob jumped into the Twisting Nether,
