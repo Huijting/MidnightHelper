@@ -28,6 +28,15 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 23 dec 2026 — trainer: genoeg geld voor je volgende bezoeken, en sparen voor riding
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Speler ziet:    Op de trainerpagina staat voor de volgende 3 levels met nieuwe spells wat ze kosten en of zijn geld van nu genoeg is. Plus hoeveel hij nog moet sparen voor riding, met een vinkje om dat geld apart te houden (standaard uit).
+- Knoplabels:     FTRAIN_PLAN_HEAD, FTRAIN_RIDE_KEEP
+- Commando's:     /mh trainer, /mh trainer check (diagnose)
+- Spel:           Forever
+
 ## 23 dec 2026 — paneel "Volgende baas" op het tweede scherm van Twinmap
 - Tag + commit:   geen tag
 - Status:         alleen op main

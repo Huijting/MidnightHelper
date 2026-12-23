@@ -301,6 +301,118 @@ local function Compute(level)
 end
 ns.ForeverTrainerCompute = Compute -- the offline check calls it
 
+--- 23 Dec 2026 (Rob's idea of 10 Dec, seen in Polestar; Sparring 21-12: "het wanneer is nu"): is your money enough for
+--- the next visits, and how far are you with riding? Only the idea is Polestar's (GPL): no text, code or data of it.
+local PLAN_VISITS = 3
+-- 100 gold is NOT posted by Blizzard (guides + one player's 90 g at Honored, see ForeverDoNow.lua), so the texts say "about".
+local RIDE_COST = 100 * 10000
+local OWN_HORSE = { WARLOCK = { 5784 }, PALADIN = { 13819, 1279399 } } -- free at 40 through the class quest
+
+local function AsideStore()
+	if type(ns.db) ~= "table" then
+		return nil
+	end
+	ns.db.foreverRideAside = ns.db.foreverRideAside or {}
+	local t = ns.db.foreverRideAside
+	local key = ns.ForeverCharKey and ns.ForeverCharKey("riding savings", nil, t, { copy = false })
+		or (UnitGUID and UnitGUID("player"))
+	return key and t, key
+end
+
+--- "Keep money aside for riding", per character. Off until you tick it: 100 gold is more than most characters have
+--- before 40, so with it on every visit would say "short" and the answer about your spells would be gone.
+function ns.ForeverRideAside(set)
+	local t, key = AsideStore()
+	if not t then
+		return false
+	end
+	if set ~= nil then
+		t[key] = set and true or nil
+	end
+	return t[key] == true
+end
+
+--- @return { have, visits = { { level, n, cost, left } }, ride = "save" | "free" | nil, rideWhy, horse, aside, toGo }
+--- `left` = your money of now, minus what you can learn now, minus every visit up to this one (negative = short).
+local function MoneyPlan(r)
+	local out = { have = GetMoney and GetMoney() or nil, visits = {}, aside = false }
+	local by = {}
+	for _, e in ipairs(Compute(60).now) do
+		if e.l > r.level then
+			local v = by[e.l]
+			if not v then
+				v = { level = e.l, n = 0, cost = 0 }
+				by[e.l] = v
+				out.visits[#out.visits + 1] = v
+			end
+			v.n, v.cost = v.n + 1, v.cost + e.c
+		end
+	end
+	table.sort(out.visits, function(a, b)
+		return a.level < b.level
+	end)
+	while #out.visits > PLAN_VISITS do
+		table.remove(out.visits)
+	end
+	local own = OWN_HORSE[r.token or ""]
+	if KnownId(33388) or KnownId(33391) then
+		out.rideWhy = "you know riding"
+	elseif own then
+		local has = false
+		for _, id in ipairs(own) do
+			has = has or KnownId(id)
+		end
+		if has then
+			out.rideWhy = "you have your class's own horse"
+		else
+			out.ride, out.rideWhy = "free", "your class gets its own horse for free at 40"
+			local _, race = UnitRace("player")
+			local id = (r.token == "PALADIN" and race == "Scourge") and own[2] or own[1]
+			out.horse = SpellName({ id = id, n = r.token == "PALADIN" and "Summon Warhorse" or "Summon Felsteed" })
+		end
+	else
+		out.ride, out.rideWhy = "save", "riding not known yet"
+		out.aside = ns.ForeverRideAside()
+		out.toGo = out.have and math.max(0, RIDE_COST - out.have) or nil
+	end
+	if out.have then
+		local left = out.have - r.total - (out.aside and RIDE_COST or 0)
+		for _, v in ipairs(out.visits) do
+			left = left - v.cost
+			v.left = left
+		end
+	end
+	return out
+end
+
+--- The plan as rows for the overview's trainer page: { head } / { line } / { line, check, checked }.
+local function MoneyPlanRows(r)
+	local p, rows = MoneyPlan(r), {}
+	if not p.have or (#p.visits == 0 and not p.ride) then
+		return rows
+	end
+	-- no later visits (level 60): the block is only about riding, so riding is its heading
+	rows[1] = { head = #p.visits > 0 and ns:L("FTRAIN_PLAN_HEAD") or SpellName({ id = 33388, n = "Apprentice Riding" }) }
+	for _, v in ipairs(p.visits) do
+		rows[#rows + 1] = { line = ns:L("FTRAIN_PLAN_VISIT_FMT"):format(v.level, v.n, Money(v.cost)) .. "  "
+			.. (v.left < 0 and "|cffff5555" .. ns:L("FTRAIN_SHORT_FMT"):format(Money(-v.left)) .. "|r"
+				or "|cff55dd55" .. ns:L("FTRAIN_PLAN_LEFT_FMT"):format(Money(v.left)) .. "|r") }
+	end
+	if #p.visits > 0 then
+		rows[#rows + 1] = { line = "|cff9d9d9d" .. ns:L("FTRAIN_PLAN_NOTE") .. "|r" }
+	end
+	if p.ride == "free" then
+		rows[#rows + 1] = { line = ns:L("FTRAIN_RIDE_FREE_FMT"):format(p.horse) }
+	elseif p.ride == "save" then
+		rows[#rows + 1] = { line = ns:L("FTRAIN_RIDE_FMT"):format(SpellName({ id = 33388, n = "Apprentice Riding" })) .. " "
+			.. (p.toGo > 0 and ns:L("FTRAIN_RIDE_TOGO_FMT"):format(Money(p.toGo)) or ns:L("FTRAIN_RIDE_ENOUGH")) }
+		if #p.visits > 0 then
+			rows[#rows + 1] = { line = ns:L("FTRAIN_RIDE_KEEP"), check = true, checked = p.aside }
+		end
+	end
+	return rows
+end
+
 local function Line(token, e)
 	local name = SpellName(e)
 	local rank = RankText(e.id)
@@ -574,6 +686,7 @@ function ns.ForeverTrainerPageData(level)
 	for _, e in ipairs(r.next) do
 		out.next[#out.next + 1] = Row(e)
 	end
+	out.plan = MoneyPlanRows(r)
 	local stuck = KnownTotemsMissing(r)
 	out.totems = {}
 	for _, g in ipairs(stuck) do
@@ -1948,6 +2061,16 @@ local function Check()
 	print(PREFIX .. ("trainer check: class %s, level %d, data rows %d"):format(tostring(r.token), level, r.data))
 	print(("  known %d, learn now %d (%s), needs something first %d, next level %s (%d), other race/faction/talent %d")
 		:format(r.known, #r.now, Money(r.total), #r.needs, tostring(r.nextLevel), #r.next, r.other))
+	local p = MoneyPlan(r)
+	print(("  money for the next visits: you have %s; 100 gold aside for riding: %s; riding: %s"):format(
+		p.have and Money(p.have) or "not readable (block hidden)", p.aside and "yes" or "no", tostring(p.rideWhy)))
+	for _, v in ipairs(p.visits) do
+		print(("    level %d: %d spells, %s, %s"):format(v.level, v.n, Money(v.cost), not v.left and "?"
+			or v.left < 0 and ("short " .. Money(-v.left)) or ("left " .. Money(v.left))))
+	end
+	if #p.visits == 0 then
+		print("    no later visits: nothing left to learn at a higher level")
+	end
 	print(("  opens by itself at level-up: %s (/mh trainer auto on|off)"):format(Settings().auto and "yes" or "no"))
 	if ns.ForeverPrintHiddenWindows then
 		ns.ForeverPrintHiddenWindows()

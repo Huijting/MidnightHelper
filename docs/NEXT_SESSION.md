@@ -1,5 +1,23 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 23 dec (Bouwchat 23-12) — trainer: geld voor je volgende bezoeken + sparen voor riding GEBOUWD (alleen Forever), wacht op Robs test
+Robs eigen idee van 10 dec (IDEEEN); het "wanneer is nu" kwam van Sparring 21-12 op zijn *"Ik volg sowieso jouw advies, dus
+ga voorlopig maar door en toon maar initiatief."* Alleen op main; geen release, tag of upload.
+- `ForeverTrainer.lua`: `MoneyPlan(r)` rekent, `MoneyPlanRows(r)` maakt de regels, `ForeverTrainerPageData().plan` geeft ze door.
+  `ForeverOverview.lua` `FillTrainerPage` tekent ze onder "Je kunt er nu N leren". Alleen op die pagina: het oude losse
+  venster (alleen nog zonder overzicht) heeft het niet.
+- De som loopt door: geld van nu, min wat je nu kunt leren, min elk bezoek tot en met die regel. Max 3 levels (`PLAN_VISITS`).
+  Teleports/portals van een Mage en spells die eerst een quest nodig hebben tellen niet mee (zelfde regel als `now`).
+- Vinkje "100 goud apart houden voor rijden": per character (`ns.db.foreverRideAside`), standaard UIT. Reden: bijna niemand
+  heeft 100 goud vóór 40; aan zou elk bezoek "te weinig" zeggen en dan zie je niet meer of je spells te betalen zijn.
+- Warlock en Paladin: geen spaarregel en geen vinkje, wel de zin dat hun eigen paard gratis is. Weg zodra je riding (33388 /
+  33391) of dat paard kent.
+- ⚠️ 100 goud (90 bij Honored) is niet door Blizzard bevestigd; de tekst zegt "ongeveer". Er wordt met 100 gerekend.
+- `/mh trainer check` print het geld, het vinkje, waarom er wel of geen riding-regel is, en per level kosten en tekort.
+- GEMETEN (proef buiten het spel, echte trainerdata): 9 classes x 60 levels zonder fout; de som klopt met een tweede telling.
+- NIET gemeten: niets in het spel gezien, dus ook niet of de lange regels op de pagina passen (2 regels per rij).
+- Teksten FTRAIN_PLAN_* / FTRAIN_RIDE_* in 7 talen + 1 regel esMX: eigen vertalingen; geen Italiaans (geen Forever-client).
+
 ## ▶▶▶ 23 dec (Bouwchat 23-12) — twaalf zinnen in de Forever-bazengids hersteld, in alle talen
 Rob via Sparring 21-12, letterlijk: *"Ik volg sowieso jouw advies, dus ga voorlopig maar door en toon maar initiatief."* Alleen op main;
 geen release of tag. `/reload` is genoeg. Niets in het spel getest. Nagekeken door Sparring in twee losse rondes

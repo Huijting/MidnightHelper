@@ -3936,6 +3936,10 @@ local function FillTrainerPage(f, level, refresh)
 			end
 		end
 	end
+	-- 23 Dec 2026: is your money enough for the next visits, and for riding? (MoneyPlanRows, ForeverTrainer.lua)
+	for _, it in ipairs(d.plan or {}) do
+		list[#list + 1] = it
+	end
 	if #d.needs > 0 then
 		head(ns:L("FTRAIN_NEEDS_HEAD"))
 		for _, n in ipairs(d.needs) do
@@ -3954,6 +3958,21 @@ local function FillTrainerPage(f, level, refresh)
 		local e = it.spell
 		row.head:SetShown(it.head ~= nil)
 		row.line:SetShown(it.line ~= nil)
+		row.line:SetPoint("LEFT", it.check and 28 or 0, 0)
+		if it.check and not row.check then
+			row.check = CreateFrame("CheckButton", nil, row, "UICheckButtonTemplate")
+			row.check:SetSize(22, 22)
+			row.check:SetPoint("LEFT", 0, 0)
+			row.check:SetHitRectInsets(0, -260, 0, 0) -- a click on the words counts too
+			row.check:SetScript("OnClick", function(self)
+				ns.ForeverRideAside(self:GetChecked() and true or false)
+				ns.ForeverOverviewFill(true)
+			end)
+		end
+		if row.check then
+			row.check:SetShown(it.check == true)
+			row.check:SetChecked(it.checked == true)
+		end
 		for _, part in ipairs({ row.icon, row.chip, row.cost, row.name }) do
 			part:SetShown(e ~= nil)
 		end

@@ -35,6 +35,16 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 23 dec (geld voor je volgende trainerbezoeken) — FOREVER, `/reload` is genoeg
+- [ ] Typ `/mh trainer`. Onder de spells die je nu kunt leren staat een blok "Genoeg geld voor je volgende bezoeken?" (Engels: "Enough money for your next visits?") met maximaal 3 levels. Per level: hoeveel spells, de prijs, en in groen wat je overhoudt of in rood wat je tekortkomt.
+- [ ] Daaronder een grijze zin (dit rekent met je geld van nu) en een regel over riding: ongeveer 100 goud, en hoeveel je nog moet sparen.
+- [ ] Vallen er teksten over elkaar of worden ze afgekapt? Stuur een screenshot.
+- [ ] Zet het vinkje "100 goud apart houden" aan (klikken op de woorden mag ook). De bedragen erboven veranderen meteen. Na `/reload` staat het vinkje nog aan.
+- [ ] Log in op een ander character: daar staat het vinkje uit.
+- [ ] Leer een spell of verkoop iets met de pagina open: binnen 2 seconden kloppen de bedragen weer.
+- [ ] Op je Warlock of Paladin (onder 40): geen vinkje, wel een zin dat je eigen paard gratis is.
+- [ ] Klopt er iets niet: typ `/mh trainer check` en stuur een screenshot van de chat.
+
 ## 23 dec (paneel Volgende baas in Twinmap) — FOREVER (na de herstart voor de infobalk is er niets extra nodig; anders `/reload`)
 Nodig: de addon Twinmap én de Twinmap-app op je tweede scherm.
 - [ ] Typ `/mh bosses`. Onder in het venster staat een extra regel: hoe je het paneel in Twinmap toevoegt. Valt er tekst over elkaar? Stuur een screenshot.

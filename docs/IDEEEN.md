@@ -457,7 +457,9 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   blok "🏰 RAIDGIDS".
 - Voor wie: N + V. Spel: F. Werk: groot (AFGELEID).
 
-### Forever trainer: waarschuw voor geldtekort bij de volgende 2-3 trainerbezoeken + riding-spaargeld (idee van Rob uit Polestar, 10 dec) — Idee, Rob beslist nog wanneer
+### Forever trainer: waarschuw voor geldtekort bij de volgende 2-3 trainerbezoeken + riding-spaargeld (idee van Rob uit Polestar, 10 dec) — ✅ JA (Rob via Sparring 21-12, letterlijk: *"Hebben we niets meer ??"* en *"Ik volg sowieso jouw advies, dus ga voorlopig maar door en toon maar initiatief."*) · GEBOUWD 23 dec · wacht op Robs test
+- Gebouwd op de trainerpagina van het overzicht (`/mh trainer`). Het vinkje "100 goud apart houden" staat standaard UIT, per
+  character. Test: TESTLIJST "23 dec (geld voor je volgende trainerbezoeken)".
 - Rob via Sparring 10-12, letterlijk: *"Wat ik zie, en dat is van Polestar, staat bij Class Training level 16: … Maar hij
   waarschuwt al wel dat ik geld tekort ga komen voor level 18, 20, 22, en dan adviseert hij om goud apart te zetten, zo
   meteen voor riding en dergelijke. Is dat een idee voor ons om dat erin te bouwen?"*
