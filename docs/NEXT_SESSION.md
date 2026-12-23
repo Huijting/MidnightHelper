@@ -1,5 +1,21 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 23 dec (Bouwchat 23-12) — twaalf zinnen in de Forever-bazengids hersteld, in alle talen
+Rob via Sparring 21-12, letterlijk: *"Ik volg sowieso jouw advies, dus ga voorlopig maar door en toon maar initiatief."* Alleen op main;
+geen release of tag. `/reload` is genoeg. Niets in het spel getest. Nagekeken door Sparring in twee losse rondes
+(mh-research en tips-xhigh, beide Opus; vooral maxdps Forever-logs, DB2, gidsen); de bouwchat heeft dat niet opnieuw onderzocht.
+- Zinnen van dezelfde baas spraken elkaar tegen of klopten niet: `FDG_ZF_5_RD`, `FDG_KROL_7_T`, `FDG_DM_6_RD`, `FDG_DM_6_D2`,
+  `FDG_DM_5_D2`, `FDG_DM_5_RT`, `FDG_MARA_1_RH`, `FDG_BRD_14_D2`, `_RD`, `_RH`, `FDG_BMAW_7_T`, `FDG_SHAPER_7_T`.
+- ⚠️ Zwak bewijs: Kroog en King Op rusten alleen op gidsen die deels van elkaar overschrijven. De schok van King Op is in
+  Forever niet bevestigd; de tekst zegt daarom "guides name".
+- Spelnamen GEMETEN per taal (SpellName 1.60.1.71619): Thunderclap, Shadow Bolt Volley, Ward of Zum'rah. Daarom heet de ward
+  nu ook in `FDG_ZF_5_D2` en `_T` "guardia" (es) en "guarda" (pt), en zijn er vijf esMX-regels bij (Guarda, Atronar).
+- Commentaar in `ForeverDungeonGuideData.lua` bijgewerkt: Kroog ("geen bron gevonden"), King Op en Varrox ("alleen MOBU")
+  waren verouderd (nagelezen in ROLTIPS_P5_B, P9_A, P9_B en DGCHECK_R3_A).
+- Lengte GEMETEN: langste nieuwe zin 204 tekens (es); het paneel van Twinmap kan 600 per blok aan. Kaartje: groeit mee met
+  de tekst, AFGELEID uit de code, niet gezien.
+- Vertalingen (nl, de, fr, es, pt, ru, esMX) zijn van ons. Geen Italiaans: er is geen Italiaanse Forever-client.
+
 ## ▶▶▶ 23 dec (Bouwchat 23-12) — paneel "Volgende baas" voor Twinmap GEBOUWD (alleen Forever), wacht op Robs test
 Rob via Sparring 21-12, letterlijk: *"Ik volg sowieso jouw advies, dus ga voorlopig maar door en toon maar initiatief."* (de vraag: IDEEEN,
 bovenaan Open). Alleen op main; geen release, tag of upload.
@@ -191,7 +207,7 @@ en 2 (Winter Veil Horde + Powderfuse) afgevinkt; 3 Barrow Deeps blijft open.
   Blackguards, papegaai, vleermuizen, voidwalkers); Hamhock "lightning spell" (id 421 niet zeker: 2,5 s in DB2, bron
   zegt 2 s). FOUT IN ONZE TEKST hersteld (B): FDG_SFK_8_D3 "often the tank" weg, in 7 talen (bronnen: willekeurige
   speler). OPEN (B, onzeker, niet aangeraakt): FDG_SFK_9_D2/_T (Deathsworn Captain "two helpers"; 1 bron),
-  FDG_SFK_1_D1 (✅ 23 dec: tekst zegt nu "a player"), FDG_SFK_5_D1 (aantal vleermuizen), FDG_DM_6_T (doodvolgorde).
+  FDG_SFK_1_D1 (✅ 23 dec: tekst zegt nu "a player"), FDG_SFK_5_D1 (aantal vleermuizen), FDG_DM_6_T (✅ 23 dec: blijft, `_RD` volgt hem nu).
 - ✅ GEBOUWD portie 1 (RFC, Thanes, Lordaeron, WC): B = docs/forever/ROLTIPS_P1_B_2026-12-21.md (29 CONFIRMED, 17
   WEAKEN, 0 WRONG, 13 UNSURE eruit; 22/22 ids in Forever DB2 + 25 extra, controle 8690). 46 rol-tips op 22 bazen.
   Twee kandidaat-ids (Sleep 700/8040, Cleave, Sinister Strike, Healing Touch) = geen %s maar een gewoon woord
@@ -269,7 +285,7 @@ en 2 (Winter Veil Horde + Powderfuse) afgevinkt; 3 Barrow Deeps blijft open.
   GEMETEN (B, DB2 GroupFinderActivity 71542): UBRS = 10 spelers (837), LBRS = 5 (812); MH heeft al `ten = true`.
   FOUT in onze tekst hersteld: FDG_BMAW_7_T (Varrox) "runs out of the group at once" -> "must walk to him; once free,
   move away" (DB2 1246456 Crimson Wrest: fear- + slow-aura; 4 bronnen), in 7 talen. Bijnoot: het Varrox-commentaar in
-  ForeverDungeonGuideData.lua ("alleen MOBU, weggelaten") is verouderd — 4 bronnen zeggen interrupt nu ook.
+  ForeverDungeonGuideData.lua ("alleen MOBU, weggelaten") is verouderd — 4 bronnen zeggen interrupt nu ook (✅ 23 dec bijgewerkt).
 - ✅ GEBOUWD portie 8 (Dire Maul): B = docs/forever/ROLTIPS_P8_B_2026-12-21.md (39 CONFIRMED waarvan 7 "nothing
   special", 11 WEAKEN, 0 WRONG, 4 UNSURE eruit; ids 22735, 22714, 22421, 22478, 22860, 22859, 22950). 39 rol-tips op 18
   bazen; weggelaten: 4 die de Tip herhaalden (Lethtendris D, Cho'Rush D, Illyanna D, Tsu'zee D). Klasse-spells

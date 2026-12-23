@@ -252,14 +252,14 @@ ns.FOREVER_DGUIDE = {
 				does = { "FDG_DM_5_D1", "FDG_DM_5_D2" },
 				tip = "FDG_DM_5_T",
 				roles = { tank = { "FDG_DM_5_RT" }, dps = { "FDG_DM_5_RD" }, healer = { "FDG_DM_5_RH" } },
-				-- src: 2x IV+MOB (IV: 66% en 33%; 'hidden' = MOB+FH)
+				-- src: 2x IV+MOB (IV: 66% en 33%; 'hidden' = MOB+FH); 23 Dec: extra swings after stomp 1, stunning hammer after stomp 2 (Sparring, two rounds, Opus: Forever kill logs at maxdps, DB2, guides; not tested in game)
 			},
 			{ npc = 647, encounter = 2744, name = "Captain Greenskin",
 				names = { deDE = "Kapitän Grünhaut", frFR = "Capitaine Vertepeau", esES = "Capitán Verdepel", esMX = "Capitán Verdetez", ptBR = "Capitão Peleverde", ruRU = "Капитан Зеленямс" },
 				does = { "FDG_DM_6_D1", "FDG_DM_6_D2" },
 				tip = "FDG_DM_6_T",
 				roles = { tank = { "FDG_DM_6_RT" }, dps = { "FDG_DM_6_RD", { npc = 647 } }, healer = { "FDG_DM_6_RH", 5208 } },
-				-- src: cleave 2x IV+MOB; gif 2x MOB+FH; tip 2x IV+MOB
+				-- src: cleave 2x IV+MOB; gif 2x MOB+FH; tip 2x IV+MOB; 23 Dec: poison on his current target; kill order now the same in tip and dps line (Sparring, two rounds, Opus: Forever kill logs at maxdps, DB2, guides; not tested in game)
 			},
 			{ npc = 645, encounter = 2746, name = "Cookie",
 				names = { deDE = "Krümel", frFR = "Macaron", esES = "El Chef", esMX = "Cocinitas", ptBR = "Cuca", ruRU = "Пирожок" },
@@ -963,7 +963,7 @@ ns.FOREVER_DGUIDE = {
 				does = { "FDG_KROL_7_D1" },
 				tip = "FDG_KROL_7_T",
 				roles = { tank = { "FDG_KROL_7_RT" }, dps = { "FDG_KROL_7_RD" } },
-				-- src: rare 2x CQ+FDJ (WHT 'Rare Elite'). Vaardigheden: geen bron gevonden (CQ, WH, WT, MOBU, WFA noemen er geen); tip = eerlijke regel, 0 bronnen
+				-- src: rare 2x CQ+FDJ (WHT 'Rare Elite'). Vaardigheden: alleen gidsen (IV-KROL: Cleave + Strike; BTT, TF: cleave voor hem, ROLTIPS_P5_B); ze schrijven deels van elkaar over; 23 Dec: tip = stand behind him (Sparring, two rounds, Opus: Forever kill logs at maxdps, DB2, guides; not tested in game)
 			},
 		},
 		loot = {
@@ -1072,7 +1072,7 @@ ns.FOREVER_DGUIDE = {
 				does = { "FDG_ZF_5_D1", "FDG_ZF_5_D2", "FDG_ZF_5_D3" },
 				tip = "FDG_ZF_5_T",
 				roles = { dps = { "FDG_ZF_5_RD", { npc = 7271 } } },
-				-- src: zombies 2x CQ+IVC (HP ook); kampen eerst 2x IVC+HP; ward 2x CQ+MOB (HP ook); volley + heal 2x MOB+CQ (IVC ook); tip ward 2x CQ+HP, onderbreken 2x MOB+CQ
+				-- src: zombies 2x CQ+IVC (HP ook); kampen eerst 2x IVC+HP; ward 2x CQ+MOB (HP ook); volley + heal 2x MOB+CQ (IVC ook); tip ward 2x CQ+HP, onderbreken 2x MOB+CQ; 23 Dec: dps line: ward first, then him (Sparring, two rounds, Opus: Forever kill logs at maxdps, DB2, guides; not tested in game)
 			},
 			{ npc = 7796, encounter = 598, name = "Nekrum Gutchewer",
 				names = { deDE = "Nekrum der Ausweider", frFR = "Nekrum Mâchetripes", esES = "Nekrum Cometripas", esMX = "Nekrum Cometripas", ptBR = "Nekrum Cometripas", ruRU = "Некрум Кишкожуй" },
@@ -1136,7 +1136,7 @@ ns.FOREVER_DGUIDE = {
 				does = { "FDG_MARA_1_D1", "FDG_MARA_1_D2", "FDG_MARA_1_D3" },
 				tip = "FDG_MARA_1_T",
 				roles = { tank = { "FDG_MARA_1_RT" }, healer = { "FDG_MARA_1_RH" } },
-				-- src: gif op groep 2x CQ+IVC (WOWF ook); kopieën 2x CQ+IVC (WT ook); Rod 2x CQ+WHT 17702 'Dropped by: Noxxion' (FDJ ook); tip 2x CQ+IVC
+				-- src: gif op groep 2x CQ+IVC (WOWF ook); kopieën 2x CQ+IVC (WT ook); Rod 2x CQ+WHT 17702 'Dropped by: Noxxion' (FDJ ook); tip 2x CQ+IVC; 23 Dec: poison hits the whole group, also at range (Sparring, two rounds, Opus: Forever kill logs at maxdps, DB2, guides; not tested in game)
 			},
 			{ npc = 12258, encounter = 423, name = "Razorlash", part = "FDGP_ORANGE_SIDE",
 				names = { deDE = "Schlingwurzler", frFR = "Tranchefouet", esES = "Latisable", esMX = "Latisable", ptBR = "Azorrague", ruRU = "Бритвохлест" },
@@ -1417,7 +1417,7 @@ ns.FOREVER_DGUIDE = {
 				does = { "FDG_BRD_14_D1", "FDG_BRD_14_D2" },
 				tip = "FDG_BRD_14_T",
 				roles = { tank = { "FDG_BRD_14_RT" }, dps = { "FDG_BRD_14_RD" }, healer = { "FDG_BRD_14_RH" } },
-				-- src: Rocknot + ale + deur 2x WH+CQ (WTC ook); hard + slam + vuurballen 2x WH(lijst)+IVC(Classic) (WTC ook); patrons 2x WH+CQ (WTC ook); healen na vuurballen 2x IVC+WTC (Classic)
+				-- src: Rocknot + ale + deur 2x WH+CQ (WTC ook); hard + slam + vuurballen 2x WH(lijst)+IVC(Classic) (WTC ook); patrons 2x WH+CQ (WTC ook); healen na vuurballen 2x IVC+WTC (Classic); 23 Dec: thunderclap only close to him, fireballs mostly on the tank (Sparring, two rounds, Opus: Forever kill logs at maxdps, DB2, guides; not tested in game)
 			},
 			{ npc = 9543, encounter = 240, name = "Ribbly Screwspigot", optional = true,
 				names = { deDE = "Ribbly Schraubstutz", frFR = "Ribbly Fermevanne", esES = "Ribbly Llavenrosca", esMX = "Ribbly Llavenrosca", ptBR = "Ribas Parafuseta", ruRU = "Риббли Крутипроб" },
@@ -1792,7 +1792,7 @@ ns.FOREVER_DGUIDE = {
 				does = { "FDG_BMAW_7_D1", "FDG_BMAW_7_D2", "FDG_BMAW_7_D3" },
 				tip = "FDG_BMAW_7_T",
 				roles = { tank = { "FDG_BMAW_7_RT" }, healer = { "FDG_BMAW_7_RH" } },
-				-- src: laatste baas 2x WT+MOBU (FDJ, CQ ook: zijn kill telt voor Master Spelunker); na Behemoth 2x WT+MOBU; trekken 2x WT+MOBU (DBS 1246453/1246456); ontploffen + poel 2x WT+MOBU (MMN, DBS 1246362 ook); volley + fear 2x MOBU+MMN; tip 2x MOBU+MMN. Onderbreken van volley/fear: alleen MOBU, weggelaten
+				-- src: laatste baas 2x WT+MOBU (FDJ, CQ ook: zijn kill telt voor Master Spelunker); na Behemoth 2x WT+MOBU; trekken 2x WT+MOBU (DBS 1246453/1246456); ontploffen + poel 2x WT+MOBU (MMN, DBS 1246362 ook); volley + fear 2x MOBU+MMN; tip 2x MOBU+MMN. Onderbreken van volley + fear: ook METH, DEST, WPRO, WHB, EXPC, DSVC (ROLTIPS_P9_A/B), staat in de tip; 23 Dec: marked player is forced to walk to him, runs away after that (Sparring, two rounds, Opus: Forever kill logs at maxdps, DB2, guides; not tested in game)
 			},
 			{ npc = 269104, name = "Moontouched Wanderer", rare = true, one = true, recheck = true,
 				names = { deDE = "Mondbestrahlter Wanderer", frFR = "Vagabond frôlelune", esES = "Errante Lunadón", esMX = "Errante Lunadón", ptBR = "Andarilho Lunamarca", ruRU = "Осененный луной странник" },
@@ -1882,7 +1882,7 @@ ns.FOREVER_DGUIDE = {
 				does = { "FDG_SHAPER_7_D1" },
 				tip = "FDG_SHAPER_7_T",
 				roles = { tank = { "FDG_SHAPER_7_RT" }, dps = { "FDG_SHAPER_7_RD" } },
-				-- src: rare 2x WFA+MMO (WHT 'Rare Elite', IVDB ook); gorilla 2x IVDB+MMO (WFA ook). WT en CQ noemen hem niet. Tip = eerlijke regel, 0 bronnen ('pull it on its own' weggehaald: geen bron)
+				-- src: rare 2x WFA+MMO (WHT 'Rare Elite', IVDB ook); gorilla 2x IVDB+MMO (WFA ook). WT en CQ noemen hem niet. Schok op één speler: alleen gidsen (FEX, DGCHECK_R3_A), niet bevestigd in Forever; SF-S noemt zijn vaardigheden 'unconfirmed'; 23 Dec: tip names the shock as a guide claim (Sparring, two rounds, Opus: Forever kill logs at maxdps, DB2, guides; not tested in game)
 			},
 			{ npc = 262297, encounter = 3597, name = "Snowtalon", recheck = true,
 				names = { deDE = "Schneekralle", frFR = "Serre-neigeuse", esES = "Garfanieve", esMX = "Garranieve", ptBR = "Garra-de-neve", ruRU = "Снежнокоготь" },

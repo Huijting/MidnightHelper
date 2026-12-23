@@ -304,6 +304,13 @@ for k, v in pairs({
 	FDG_ONY_1_D1 = "Fase 1: lucha en el suelo. Su Aliento de llamas quema a todos los que tiene delante. Su Barrido de cola aparta de un golpe a quien esté detrás de ella.",
 	FDG_ONY_1_D4 = "Contra su rugido: Resguardo de miedo en el tanque, o un Tótem de tremor de un chamán del grupo del tanque.",
 	FDG_ONY_1_D6 = "Su Empujar reduce la amenaza del tanque.",
+	-- 23 Dec 2026, dungeon guide: SpellName esMX 1.60.1.71619: 11086 "Guarda de Zum'rah" (esES Guardia), 8078 "Atronar"
+	-- (esES Trueno). The rest of these lines is the esES text.
+	FDG_ZF_5_D2 = "Pone una guarda que no deja de llamar a esqueletos.",
+	FDG_ZF_5_T = "Rompe la guarda enseguida; reserva tus interrupciones para sus descargas de sombras de grupo y su sanación.",
+	FDG_ZF_5_RD = "Rompe su guarda en cuanto aparezca y luego ataca a %s mientras el tanque sujeta a los zombis; interrumpe su salva de descarga de las Sombras y su sanación.",
+	FDG_BRD_14_RD = "A distancia: ponte lo más lejos posible de él. Su Atronar solo alcanza a los jugadores que están cerca de él; separarse unos de otros no ayuda.",
+	FDG_BRD_14_RH = "Ponte bien lejos de él. Su Atronar alcanza a todos los que están cerca de él; sus bolas de fuego alcanzan sobre todo al tanque y a veces también a otros.",
 	-- The Barrow Deeps (11 Dec 2026): esMX wowf 1.60.1.71346 ItemSparse 277136 "Broche de los Celadores" (esES de las Celadoras),
 	-- Faction 2819 "Los Vigías" (esES Los Observadores), SpellName 1328906 "Ceguera de amor" (esES Loco de amor); "calabozo".
 	-- Map 2974, AreaTable 618, ItemSparse 277154 = esES (measured). Quest 96265 / Thera: Wowhead esMX has no text, esES kept.
