@@ -1678,6 +1678,10 @@ local QUIET = {
 	Q("SETTINGS_QUICKBAR", "SETTINGS_QUICKBAR_TT", {
 		get = function() return ns.IsQuickBarShown and ns.IsQuickBarShown() end,
 		set = function(on) if ns.SetQuickBarShown then ns.SetQuickBarShown(on) end end }),
+	-- 23 Dec 2026 (Rob missed "ons minibar aan- en uitknopje" on this page): the info bar (InfoBar.lua). What is on it: Settings.
+	Q("SET_INFOBAR_TITLE", "SET_INFOBAR_DESC", {
+		get = function() return ns.IsInfoBarOn and ns.IsInfoBarOn() end,
+		set = function(on) if ns.SetInfoBar then ns.SetInfoBar(on) end end }),
 	-- 18 Nov 2026: the open-this-box button (Openables.lua). On by default: it only appears when a bag holds something
 	-- you can open, and hides in combat.
 	Q("FOV_Q_OPENABLES", "FOV_Q_OPENABLES_DESC", {
@@ -1751,6 +1755,7 @@ local QUIET_WORDS = {
 	SET_ARROWUNIT_TITLE = "arrow meters metres yards distance route",
 	SETTINGS_MINIMAP_ICON = "minimap icon button",
 	SETTINGS_QUICKBAR = "quick bar quickbar buttons reload",
+	SET_INFOBAR_TITLE = "info bar infobar mini bar minibar level xp gear durability bags gold coordinates fps ping",
 	FCLICK_SW = "click heal heals healing clicks danders dandersframes frames party raid mouse cast offheal",
 	FCLICK_KEEP_SW = "click heal left target targeting offheal cat bear form danders",
 	FRALERT_SW = "rare rares elite in sight alert window popup toast nameplate",
@@ -1798,8 +1803,8 @@ local QUIET_GROUPS = {
 	{ "FOV_Q_HEAD_SCREEN", "toolbox", { "FOV_Q_HEAD_SCREEN" },
 		{ "SETWIN_C_FUN", "achievements", "SET_FIREWORKS_TITLE", "WINTER_SW", "NEWYEAR_SW", "FOV_Q_PORTRAIT3D", "FLS_SW" },
 		{ "SETWIN_C_GAMEVIEW", "world", "SET_DMGNUM_TITLE", "SET_CAMERAFAR_TITLE" },
-		{ "SETWIN_C_BUTTONS", "toolbox", "SETTINGS_MINIMAP_ICON", "SETTINGS_QUICKBAR", "FOV_Q_OPENABLES", "FOV_LAYOUT_SW",
-			"FOV_KEYS_SW_MO", "SET_FOREVER_RANKGLOW_TITLE", "FRANK_CHOOSE_TITLE", "SET_FOREVER_PARTY_TITLE" } },
+		{ "SETWIN_C_BUTTONS", "toolbox", "SETTINGS_MINIMAP_ICON", "SETTINGS_QUICKBAR", "SET_INFOBAR_TITLE", "FOV_Q_OPENABLES",
+			"FOV_LAYOUT_SW", "FOV_KEYS_SW_MO", "SET_FOREVER_RANKGLOW_TITLE", "FRANK_CHOOSE_TITLE", "SET_FOREVER_PARTY_TITLE" } },
 }
 local QUIET_RESET = "SET_RESET_BTN" -- not on a card: always in view, under the groups
 

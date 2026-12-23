@@ -35,6 +35,20 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 23 dec (infobalk klikbaar + schakelaars + kratten) — BEIDE SPELLEN, `/reload` is genoeg
+- [ ] Staat de balk uit? Typ `/mh infobar`. Ga met je muis over elk deel: het licht zacht op en de tooltip zegt wat een klik doet.
+- [ ] Klik op je level: je karaktervenster gaat open. Nog een klik: dicht.
+- [ ] Klik op je vrije tasvakjes: je tas gaat open. Gebruik je losse tassen? Dan opent een klik alleen de rugzak en Shift+klik alles.
+- [ ] Belangrijk: ga daarna een gevecht in. Doen je levensbalk en die van je target het gewoon, zonder foutmelding? Zie je er wel een, stuur een screenshot.
+- [ ] FOREVER: klik op je gear (het procent). De pijl wijst naar de dichtstbijzijnde reparateur.
+- [ ] MIDNIGHT: klik op je gear. Er gebeurt niets; de tooltip zegt dat MH daar geen reparateurs kent.
+- [ ] Sleep de balk aan het level of de tas, Shift+scroll erop en rechtsklik erop. Dat werkt allemaal nog.
+- [ ] In een gevecht klik je dwars door de balk heen.
+- [ ] Doet een klik niets? Typ `/mh infobar why` en stuur een screenshot van de chat.
+- [ ] FOREVER: klik op het tandwiel in `/mh`. Op de kaart "Buttons & bars" staat nu ook de infobalk. Zet hem uit en weer aan.
+- [ ] Typ `/mh settings`, groep "On-screen buttons", kaart "Buttons & bars": de snelbalk (Engels: "Quick bar") staat nu daar.
+- [ ] FOREVER: typ `/mh vendor crates`. Er staan nu twee groepen: "Your crates you can fill now" en "Goods ready, no crate yet". Kloppen de aantallen, en kun je elke regel helemaal lezen?
+
 ## 23 dec (What to press op Twinmap + drie foutjes) — FOREVER, `/reload` is genoeg
 Voor de eerste vijf punten heb je de addon Twinmap én de Twinmap-app op je tweede scherm nodig.
 - [ ] In de Twinmap-app: Edit layout > Add panel > From your addons > "What to press" van Midnight Helper. Je ziet je rol, "Keep on", de volgorde met je toetsen en "When needed". Stuur een screenshot.
@@ -47,7 +61,8 @@ Voor de eerste vijf punten heb je de addon Twinmap én de Twinmap-app op je twee
 - [ ] Open `/mh bosses` met het venster "Do this now" ernaast. Ga met je muis over een baas: het 3D-plaatje ligt niet meer over "Do this now".
 
 ## 23 dec (Stille hulpjes in de nieuwe stijl) — FOREVER, `/reload` is genoeg
-- [ ] Typ `/mh` en klik op het tandwiel rechtsboven. De pagina "Stille hulpjes" (Engels: "Quiet helpers") heeft nu links 7 groepen met een plaatje en rechts kaarten met schuifjes, net als `/mh settings`. Is dit de sfeer die je bedoelde? Stuur een screenshot.
+✅ GEZIEN 23 dec (Rob via Sparring 21-12, letterlijk: *"Ja, ik zag de pagina achter het tandwieltje, dus die is al goedgekeurd."*). Afgevinkt wat dat dekt; de rest blijft open.
+- [x] Typ `/mh` en klik op het tandwiel rechtsboven. De pagina "Stille hulpjes" (Engels: "Quiet helpers") heeft nu links 7 groepen met een plaatje en rechts kaarten met schuifjes, net als `/mh settings`. Is dit de sfeer die je bedoelde? Stuur een screenshot.
 - [ ] Ga met je muis over een schakelaar. De uitleg staat in de balk onderin.
 - [ ] Zet een schuifje om en doe `/reload`. Het staat nog zoals jij het zette.
 - [ ] Zet `/mh settings` naast het overzicht. Zet "Route-afstand in meters" om in het ene venster: in het andere gaat hij meteen mee. Probeer het ook andersom.
@@ -97,8 +112,9 @@ Voor de eerste vijf punten heb je de addon Twinmap én de Twinmap-app op je twee
 - [ ] Typ `/mh bosses` en open deze drie dungeons. Zijn de regels bij de bazen goed leesbaar en passen ze in het venster? Meer hoef je niet te doen.
 
 ## 23 dec (kratten: Favor en wat je nu kunt vullen) — FOREVER, `/reload`
-- [ ] Open één keer je bank en doe hem weer dicht.
-- [ ] Typ `/mh vendor crates`. Onder de handelaar staat "Kratten die je nu kunt vullen: N" (Engels: "Crates you can fill now: N"), met de dag en tijd waarop MH je bank zag. Daaronder per krat welke bundel je compleet hebt en hoeveel Merchant's Favor hij geeft.
+✅ GEZIEN 23 dec (Robs screenshot, via Sparring 21-12: bank gelezen, de tijd klopt, de telling staat er). De rest blijft open.
+- [x] Open één keer je bank en doe hem weer dicht.
+- [x] Typ `/mh vendor crates`. Onder de handelaar staat "Kratten die je nu kunt vullen: N" (sinds klus 16 in twee groepen, zie bovenaan), met de dag en tijd waarop MH je bank zag. Daaronder per krat welke bundel je compleet hebt en hoeveel Merchant's Favor hij geeft.
 - [ ] Leg spullen voor een krat in je bank en doe hem dicht. In de lijst en in de tooltip van de krat staat dan "(N in de bank)".
 - [ ] Ga met je muis over een krat in je tas. Onderaan staat "Vol en ingeleverd: N Merchant's Favor".
 - [ ] Lever een volle krat in. Kreeg je hetzelfde aantal? Typ daarna `/mh crates` en stuur een screenshot van de chat. Bij die krat staat "paid to you" met wat je echt kreeg.

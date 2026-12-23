@@ -531,13 +531,14 @@ function ns.ForeverCrateFindSub()
 	return table.concat(parts, " · ")
 end
 
---- 23 Dec 2026: the crates your bags and bank can fill now, for your level: the ones you hold first, then the most
---- Favor. Rows for the Find page { name, info, why }, the first one is the heading (with how old the bank is).
---- Second result for /mh crates: { ready, level (too high for you), missing (no complete bundle) }.
+--- 23 Dec 2026: the crates your bags and bank can fill now, for your level, in two groups, each with its own heading and
+--- count (Rob's screenshot: "you can fill now: 1" counted a crate he did not have): the crates you hold, then the ones you
+--- only have the goods for. In a group the most Favor first. Rows for the Find page { name, info, why, id }; a heading has
+--- no id. Second result for /mh crates: { held, goods, level (too high for you), missing (no complete bundle), bank }.
 function ns.ForeverCrateReadyRows()
 	local mine = UnitLevel and UnitLevel("player") or 1
 	local fname = Favor() or "Merchant's Favor"
-	local list, n = {}, { ready = 0, level = 0, missing = 0 }
+	local held, goods, n = {}, {}, { level = 0, missing = 0 }
 	for id, c in pairs(ns.FOREVER_CRATES or {}) do
 		local parts = {}
 		for _, b in ipairs(c.b) do
@@ -552,28 +553,31 @@ function ns.ForeverCrateReadyRows()
 		elseif c.level > mine then
 			n.level = n.level + 1
 		else
-			n.ready = n.ready + 1
-			list[#list + 1] = { id = id, held = (Have(id) or 0) > 0, gives = FavorOf(id) or 0, parts = parts }
+			local list = (Have(id) or 0) > 0 and held or goods
+			list[#list + 1] = { id = id, gives = FavorOf(id) or 0, parts = parts }
 		end
 	end
-	table.sort(list, function(a, b)
-		if a.held ~= b.held then
-			return a.held
-		end
-		if a.gives ~= b.gives then
-			return a.gives > b.gives
-		end
-		return a.id < b.id
-	end)
+	n.held, n.goods = #held, #goods
 	local snap = BankSeen()
-	local bank = snap and ns:L("FCRATE_BANK_SEEN_FMT"):format(date("%Y-%m-%d %H:%M", snap.at)) or ns:L("FCRATE_BANK_NEVER")
-	local rows = { { name = ns:L("FCRATE_READY_FMT"):format(n.ready), info = ns:L("FCRATE_READY_SUB"),
-		why = (n.ready == 0 and (ns:L("FCRATE_READY_NONE") .. " ") or "") .. bank } }
-	for _, e in ipairs(list) do
-		rows[#rows + 1] = { name = ItemName(e.id) or ("item " .. e.id),
-			info = (e.gives > 0 and (ns:L("FCRATE_GIVES_FMT"):format(e.gives, fname) .. " · ") or "")
-				.. ns:L(e.held and "FCRATE_HELD" or "FCRATE_NOT_HELD"),
-			why = table.concat(e.parts, " · ") }
+	n.bank = snap and ns:L("FCRATE_BANK_SEEN_FMT"):format(date("%Y-%m-%d %H:%M", snap.at)) or ns:L("FCRATE_BANK_NEVER")
+	local rows = {}
+	local function Group(list, head, why)
+		rows[#rows + 1] = { name = ns:L(head):format(#list), info = ns:L("FCRATE_READY_SUB"), why = why }
+		table.sort(list, function(a, b)
+			if a.gives ~= b.gives then
+				return a.gives > b.gives
+			end
+			return a.id < b.id
+		end)
+		for _, e in ipairs(list) do
+			rows[#rows + 1] = { id = e.id, name = ItemName(e.id) or ("item " .. e.id),
+				info = e.gives > 0 and ns:L("FCRATE_GIVES_FMT"):format(e.gives, fname) or "", why = table.concat(e.parts, " · ") }
+		end
+	end
+	local none = #held == 0 and ns:L(#goods == 0 and "FCRATE_READY_NONE" or "FCRATE_HELD_NONE")
+	Group(held, "FCRATE_READY_FMT", (none and (none .. " ") or "") .. n.bank)
+	if #goods > 0 then
+		Group(goods, "FCRATE_GOODS_FMT", ns:L("FCRATE_GOODS_SUB"))
 	end
 	return rows, n
 end
@@ -670,10 +674,14 @@ function ns.ForeverCratesSlash(arg)
 	-- 23 Dec 2026: the list under "Deliver crates", and the Favor per delivery quest: our value, what this client says
 	-- (when it has an answer) and what a delivery really paid you.
 	local rows, c = ns.ForeverCrateReadyRows()
-	print(("   you can fill now: %d crate(s); %d more need a higher level, %d have no complete bundle. %s"):format(c.ready,
-		c.level, c.missing, rows[1].why))
-	for i = 2, #rows do
-		print(("      %s: %s (%s)"):format(rows[i].name, rows[i].why, rows[i].info))
+	print(("   you have and can fill now: %d crate(s); goods ready but no crate: %d; %d need a higher level, %d have no complete bundle. %s"):format(
+		c.held, c.goods, c.level, c.missing, c.bank))
+	for i, r in ipairs(rows) do
+		if r.id then
+			print(("      %s: %s (%s)"):format(r.name, r.why, r.info))
+		elseif i > 1 or c.held > 0 then
+			print("     " .. r.name)
+		end
 	end
 	print("   the list is on the page of /mh vendor crates")
 	local sealedIds = {}

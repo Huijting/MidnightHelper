@@ -1,5 +1,22 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — infobalk klikbaar, twee schakelaars op de goede plek, kratten in twee groepen GEBOUWD, wacht op Robs blik
+Klus 16 van Sparring 21-12. Alleen op main. Geen nieuwe bestanden: `/reload` is genoeg.
+- **Infobalk** (`InfoBar.lua`, beide spellen): level opent je karakter, tasvakjes openen je tas, gear in Forever = de pijl naar de
+  dichtstbijzijnde reparateur (`ns.ForeverRepairGoNearest`). Goud, coördinaten, fps en ping doen niets.
+- Level en tas gaan NIET via onze eigen code (`ToggleCharacter`/`OpenAllBags` geven taint, 25 nov). Over dat deel ligt een
+  onzichtbare secure knop (naast UIParent, weg in een gevecht) die op de eigen knop van het spel klikt: `CharacterMicroButton` en
+  `MainMenuBarBackpackButton`. Bestaat die knop niet, dan noemt de tooltip de toets. Plaatsen gebeurt alleen buiten een gevecht.
+- Midnight: MH kent daar geen reparateurs. Een klik op gear doet dus niets, en de tooltip zegt dat.
+- Losse tassen: een klik opent alleen de rugzak, Shift+klik alles (zo doet de knop van het spel het).
+- **Schakelaars**: infobalk staat nu ook op de pagina achter het tandwiel, kaart "Buttons & bars". `mh_quickBar` verhuisde in
+  `/mh settings` naar On-screen buttons. De oude kaart heet nu "Minimap & auction house" (Forever: "Minimap").
+- **Kratten** (`ForeverCrates.lua`): twee groepen met een eigen kop en een eigen telling: kratten die je hebt en nu kunt vullen, en
+  kratten waarvoor je alleen de spullen hebt. Ook in `/mh crates`. De afgekapte zin "you do not have this crate yet" is weg.
+- GEMETEN in Blizzards broncode: wat die twee knoppen doen. GEMETEN buiten het spel (nagemaakte vensters, beide spellen, 9
+  talen): elk deel, slepen, Shift+scroll, rechtsklik, geen klik in een gevecht, breedte van de kratten-teksten.
+- AFGELEID: dat deze weg geen taint geeft. NIET gemeten: niets in het spel gezien. Vertalingen zijn van ons.
+
 ## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — Forever: paneel "What to press" op Twinmap + drie foutjes GEBOUWD, wacht op Robs blik
 Klus 15 van Sparring 21-12. Alleen Forever, alleen op main. Geen nieuwe bestanden: `/reload` is genoeg.
 - **Twinmap-paneel** (`ForeverTwinmap.lua`, tweede `Panel`, sleutel `press`). De inhoud komt uit `ns.ForeverOrderInfo()` in
@@ -193,8 +210,8 @@ Idee 2 uit Gulli_by (Robs ja van 28 nov, IDEEEN; alleen het idee, Gulli is GPLv3
 upload. Geen nieuwe bestanden: `/reload` is genoeg (de dungeon-ingang hieronder vraagt nog wel een herstart).
 - `ForeverCrates.lua`: de tooltip van een krat en van een Sealed crate zegt hoeveel Favor hij geeft, en per bundel hoeveel er in
   de bank ligt. Het venster bij een nieuwe Sealed crate noemt de Favor ook.
-- Pagina Vinden → In de stad → Kratten inleveren: onder de handelaar "Kratten die je nu kunt vullen: N", voor jouw level; eerst de
-  kratten die je hebt, dan de meeste Favor. Geen prijzen. `ns.ForeverCrateReadyRows()`.
+- Pagina Vinden → In de stad → Kratten inleveren: onder de handelaar de kratten die je kunt vullen, voor jouw level, de meeste
+  Favor eerst. Geen prijzen. `ns.ForeverCrateReadyRows()`. Sinds klus 16 in twee groepen: zie bovenaan.
 - Bank: MH bewaart per character een foto zolang de bank open is (`foreverCrates.banks`), met de datum erbij in de lijst.
 - Favor-waarden: 5/10/15/20 (gewone spullen) en 10/20/30/40 (gemaakte), uit AllTheThings (MIT, vaste commit 3329f27, in
   `tools/forever_crates.py` en THIRD_PARTY A7). GEMETEN op Wowheads questpagina's: dezelfde waarden. NIET in client-data:
@@ -293,7 +310,7 @@ bovenaan Open). Alleen op main; geen release, tag of upload. ⚠️ Nieuw bestan
 - `Modules/InfoBar.lua`: `MidnightHelperInfoBar`. Opslag `ns.db.infoBar` = on, size, fight, pos (in schermmaat), show.
   Standaard erop: level + XP, gear, vrije tasvakjes, goud. Los aan te zetten: coördinaten, fps, ping (één timer van
   0,5 s, alleen als er zo'n deel aan staat). Op max level geen XP. Leeg = onzichtbaar en geen muis.
-- Gevecht: vaag (0,35) / weg / blijft staan; in alle drie nooit een klik. Slepen, Shift+scrollen, rechtsklik = uitzetten.
+- Gevecht: vaag (0,35) / weg / blijft staan; in alle drie nooit een klik. Slepen, Shift+scrollen, rechtsklik = uitzetten. Klikken: klus 16, bovenaan.
 - Zelfde bron als de waarschuwing: `ns.ForeverDurabilityParts` (Forever), `ns.GetDurabilityState` (Midnight;
   DurabilityWarn.lua staat NIET in de Camelot-toc). Vrije vakjes telt de balk zelf, alleen gewone tassen.
 - Instellingen `mh_infoBar*`: eigen kaart in "On-screen buttons"; "alles op aanbevolen" laat ze met rust. Eén keer

@@ -136,8 +136,8 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 - Tag + commit:   geen tag
 - Status:         alleen op main
 - Mag op de site: nee (nog niet uit, nog niet door Rob getest)
-- Speler ziet:    Bij elke krat hoeveel Merchant's Favor hij oplevert. Op de pagina Vinden, bij Kratten inleveren, een lijst met de kratten die hij nu al kan vullen uit tas en bank (de bank zoals hij het laatst open was). Zonder prijzen.
-- Knoplabels:     FCITY_CAT_CRATES, FCRATE_READY_FMT, FCRATE_GIVES_FMT
+- Speler ziet:    Bij elke krat hoeveel Merchant's Favor hij oplevert. Op de pagina Vinden, bij Kratten inleveren, een lijst met de kratten die hij heeft en nu kan vullen uit tas en bank (de bank zoals hij het laatst open was), en apart de kratten waarvoor hij alleen de spullen heeft. Zonder prijzen.
+- Knoplabels:     FCITY_CAT_CRATES, FCRATE_READY_FMT, FCRATE_GOODS_FMT, FCRATE_GIVES_FMT
 - Commando's:     /mh vendor crates, /mh crates (diagnose)
 - Spel:           Forever
 
@@ -172,7 +172,7 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 - Tag + commit:   geen tag
 - Status:         alleen op main
 - Mag op de site: nee (nog niet uit, nog niet door Rob getest)
-- Speler ziet:    een klein balkje dat je zelf neerzet, met level en XP, gear, vrije tasvakjes en goud. Coördinaten, fps en ping kunnen erbij. Standaard uit. In een gevecht wordt het vaag.
+- Speler ziet:    een klein balkje dat je zelf neerzet, met level en XP, gear, vrije tasvakjes en goud. Coördinaten, fps en ping kunnen erbij. Standaard uit. In een gevecht wordt het vaag. Klik op level = je karakter, op tasvakjes = je tas, en in WoW Forever op gear = de pijl naar de dichtstbijzijnde reparateur.
 - Knoplabels:     SETWIN_C_INFOBAR, SET_INFOBAR_TITLE
 - Commando's:     /mh infobar
 - Spel:           allebei

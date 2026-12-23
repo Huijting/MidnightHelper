@@ -582,6 +582,13 @@ local function Build()
 	end, function(v)
 		if ns.SetDamageNumbers then ns.SetDamageNumbers(v) end
 	end)
+	-- The answer for players whose minimap button disappeared into a button collector, which is how Rob lost reach of the
+	-- shift-click reload. 23 Dec 2026: moved here from Window & display; Rob looked for it under "Buttons & bars".
+	Toggle("mh_quickBar", "SETTINGS_QUICKBAR", "SETTINGS_QUICKBAR_TT", function()
+		return ns.IsQuickBarShown and ns.IsQuickBarShown()
+	end, function(v)
+		if ns.SetQuickBarShown then ns.SetQuickBarShown(v) end
+	end, false)
 	-- 23 Dec 2026 (Rob via Sparring 21-12, design B): the info bar (InfoBar.lua), both games, off by default. Coordinates,
 	-- fps and ping start off too: the game can show those itself. Not touched by "everything to recommended" (layout).
 	Toggle("mh_infoBar", "SET_INFOBAR_TITLE", "SET_INFOBAR_DESC", function()
@@ -849,14 +856,6 @@ local function Build()
 	end, function(v)
 		if ns.SetMinimapIconShown then ns.SetMinimapIconShown(v) end
 	end, true)
-	--- Sits right under the minimap toggle on purpose: it is the answer for players
-	--- whose minimap button disappeared into a button-collector addon, which is how
-	--- Rob lost reach of the shift-click reload.
-	Toggle("mh_quickBar", "SETTINGS_QUICKBAR", "SETTINGS_QUICKBAR_TT", function()
-		return ns.IsQuickBarShown and ns.IsQuickBarShown()
-	end, function(v)
-		if ns.SetQuickBarShown then ns.SetQuickBarShown(v) end
-	end, false)
 	Slider("mh_fontScale", "SETTINGS_TEXT_SIZE_LABEL", "SETTINGS_TEXT_SIZE_DESC", 0.8, 1.6, 0.1, function()
 		return ns.GetContentFontScale and ns.GetContentFontScale()
 	end, function(v)

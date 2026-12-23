@@ -32,10 +32,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Gebouwd: `Modules/ForeverTwinmap.lua` + `ns.ForeverOrderInfo` in `Modules/ForeverHowToPlay.lua`. Test: TESTLIJST "23 dec (What to press op Twinmap + drie foutjes)".
 - Spel: F · Voor wie: N+V (AFGELEID), alleen wie Twinmap heeft.
 
-### Forever: Stille hulpjes in dezelfde sfeer als het instellingenvenster (Rob, 23 dec) — ✅ JA (Rob via Sparring 21-12) · GEBOUWD 23 dec · wacht op Robs test
+### Forever: Stille hulpjes in dezelfde sfeer als het instellingenvenster (Rob, 23 dec) — ✅ JA (Rob via Sparring 21-12) · GEBOUWD 23 dec · ✅ goedgekeurd door Rob 23 dec
+- Rob, 23 dec (via Sparring 21-12), letterlijk: *"Ja, de settings zien er super tof uit. Zo wil ik het echt wel hebben."*
 - Robs woorden, na het zien van `/mh settings`: *"Ik vind het echt supertof uitzien. Alleen op een van de manieren had ik toch ook verwacht dat, wanneer ik op het tandwieltje wat Midnight Helper does Quietly for You doet, het ook in diezelfde sfeer was. Zo had ik het graag willen zien."*
 - Gebouwd: `Modules/ForeverOverview.lua` met de bouwstenen van `Modules/SettingsWindow.lua`. Test: TESTLIJST "23 dec (Stille hulpjes in de nieuwe stijl)".
-- Voorstel, NIET gebouwd: de pagina's Tools, Alle commando's en Wat is wat ook in deze stijl.
+- Tools, Alle commando's en Wat is wat ook in deze stijl: volgt als klus 17 (Sparring 21-12).
 - Spel: F · Voor wie: N+V (AFGELEID).
 
 ### Forever-route: liften meenemen (Rob, 23 dec) — ⏸️ LATER (Rob via Sparring 21-12)
@@ -52,6 +53,8 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ### Infobalk in één regel, zoals de ForeverCoop-balk (Rob, 14 dec) — ✅ JA, ontwerp B (Rob via Sparring 21-12, letterlijk: *"Ik volg sowieso jouw advies, dus ga voorlopig maar door en toon maar initiatief."*) · GEBOUWD 23 dec · wacht op Robs test
 - 23 dec: Rob zag hem, `/mh infobar` werkt (via Sparring 21-12). De rest van de testpunten staat nog open.
+- 23 dec, klikbaar, Rob (via Sparring 21-12), letterlijk: *"We hebben die infobar nu. Kunnen we de dingen die erop zijn klikbaar maken, zoals level 31, 22%?"* ✅ GEBOUWD 23 dec (klus 16) · wacht op Robs test. Test: TESTLIJST "23 dec (infobalk klikbaar + schakelaars + kratten)".
+- Kan niet: reparateur zoeken in Midnight. MH kent daar geen reparateurs; een klik op gear doet daar niets.
 - Zijn ja was het antwoord op: "Zal ik de bouwchat (1) infobalk B laten bouwen, standaard uit, en (2) het venster 'Volgende baas' voor Twinmap?"
 - Gebouwd: `Modules/InfoBar.lua`, beide spellen, standaard uit. Test: TESTLIJST "23 dec (infobalk van Midnight Helper)".
 - Bron: Rob via Sparring 14-12 (2), letterlijk: *"deze vind ik wel leuk :)"* en *"ja maak er maar een idee van"*.
@@ -2300,7 +2303,7 @@ lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met d
   vullen uit tas en bank" (zonder AH-prijzen). Let op: het tooltip van een getypte krat toont al elke bundel en hoeveel je
   hebt (tas + bank, ForeverCrates.lua punt 1); nieuw is het overzicht over álle kratten en de Favor.
 - Stand: GEBOUWD 23 dec (Bouwchat 23-12), op Robs *"doe de kratten daarna ook maar"* (via Sparring 21-12). Test: TESTLIJST
-  "23 dec (kratten: Favor en wat je nu kunt vullen)".
+  "23 dec (kratten: Favor en wat je nu kunt vullen)". Na Robs screenshot in twee groepen gesplitst (klus 16, 23 dec).
 
 ### Forever: dungeon-ingang — "je hebt nog N quests hier" + eigen dropteller (idee 3 uit Gulli_by) — ✅ JA · GEBOUWD 23 dec · wacht op Robs test
 - 23 dec: Rob zag de melding en de klik naar de questlijst (via Sparring 21-12). De dropteller staat nog open.

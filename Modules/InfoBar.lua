@@ -9,7 +9,13 @@ local _, ns = ...
 	  - Coordinates, frames per second and ping are off by default: the game can show those three itself.
 	  - Drag it anywhere (it remembers its place), Shift+scroll or the setting for the size, right-click for the switch.
 	  - In a fight it fades (or hides, or stays: a setting) and never catches a click.
-	  - Nothing here is secure, so showing, hiding and fading in a fight is allowed.
+	  - The bar itself is not secure, so showing, hiding and fading it in a fight is allowed.
+	  - 23 Dec 2026 (Rob: "Kunnen we de dingen die erop zijn klikbaar maken"): a click on gear sets the arrow to the nearest
+	    repairer (Forever; Midnight Helper knows no repairers in Midnight). A click on the level opens the character window,
+	    a click on the bags the bags. Those two go through a SECURE button that clicks the game's own button: opening them
+	    from our own code taints the player's health bar (ToggleCharacter, measured 25 Nov) and the bag buttons
+	    (OpenAllBags, docs/API_WATCH.md, issue #910). The secure buttons hang on UIParent, never on the bar, are placed
+	    outside fights only, and a state driver hides them in a fight.
 	A part that cannot be read right now is simply not on the bar; /mh infobar why says for every part what it shows, or
 	why it shows nothing. Coordinates in Midnight: NOT measured in the live game (23 Dec 2026); a dungeon gives none.
 	The pictures (Media/InfoBar/icons.tga) are our own drawings, white, coloured here.
@@ -30,6 +36,7 @@ ns.InfoBarSizeBounds = { min = MIN_SIZE, max = MAX_SIZE, default = 1 }
 local bar
 local inFight = false
 local Refresh
+local PlaceClicks -- the secure buttons over the level and the bags
 
 --------------------------------------------------------------------------------
 -- What the player chose: ns.db.infoBar = { on, size, fight, pos, show = { <part> = bool } }
@@ -235,12 +242,38 @@ local function ReadPing()
 	return ns:L("INFOBAR_PING_FMT"):format(math.floor(ms + 0.5))
 end
 
--- In the order on the bar. icon = place in icons.tga. moving = no event says it changed, so it is looked at on a timer;
--- such a part keeps its widest width, or the bar would tremble with every number.
+-- What a click does. Only for /mh infobar why: is the window there after the click?
+local function Shown(name)
+	local f = rawget(_G, name)
+	return type(f) == "table" and f.IsShown ~= nil and f:IsShown() == true
+end
+
+local function CharacterOpen()
+	return Shown("CharacterFrame")
+end
+
+local function BagsOpen()
+	if Shown("ContainerFrameCombinedBags") then
+		return true
+	end
+	return IsBagOpen ~= nil and IsBagOpen(0) and true or false
+end
+
+local function GoRepair()
+	return ns.ForeverRepairGoNearest and ns.ForeverRepairGoNearest()
+end
+
+-- In the order on the bar. click = the tooltip's line about a click; run = our own code does it; target = the game's own
+-- button, clicked by a secure button (keys = the player's key for the same thing). icon = place in icons.tga. moving = no
+-- event says it changed, so it is looked at on a timer; such a part keeps its widest width, or the bar would tremble with
+-- every number.
 local PARTS = {
-	{ id = "level", icon = 0, read = ReadLevel, name = "INFOBAR_P_LEVEL" },
-	{ id = "gear", icon = 1, read = ReadGear, name = "INFOBAR_P_GEAR" },
-	{ id = "bags", icon = 2, read = ReadBags, name = "INFOBAR_P_BAGS" },
+	{ id = "level", icon = 0, read = ReadLevel, name = "INFOBAR_P_LEVEL", click = "INFOBAR_CLICK_LEVEL",
+		target = "CharacterMicroButton", keys = { "TOGGLECHARACTER0" }, isOpen = CharacterOpen },
+	{ id = "gear", icon = 1, read = ReadGear, name = "INFOBAR_P_GEAR", click = ns.IS_FOREVER and "INFOBAR_CLICK_GEAR" or nil,
+		noClick = not ns.IS_FOREVER and "INFOBAR_GEAR_NOREPAIR" or nil, run = ns.IS_FOREVER and GoRepair or nil },
+	{ id = "bags", icon = 2, read = ReadBags, name = "INFOBAR_P_BAGS", click = "INFOBAR_CLICK_BAGS",
+		target = "MainMenuBarBackpackButton", keys = { "OPENALLBAGS", "TOGGLEBACKPACK" }, isOpen = BagsOpen },
 	{ id = "gold", icon = 3, read = ReadGold, name = "INFOBAR_P_GOLD" },
 	{ id = "coords", icon = 4, read = ReadCoords, name = "INFOBAR_P_COORDS", moving = true },
 	{ id = "fps", icon = 5, read = ReadFps, name = "INFOBAR_P_FPS", moving = true },
@@ -296,6 +329,195 @@ local function StopDrag(self)
 	end
 end
 
+--------------------------------------------------------------------------------
+-- Clicks
+--------------------------------------------------------------------------------
+--- The player's own key for what a part's click opens, as the game writes it; nil when there is none.
+local function KeyText(p)
+	for _, action in ipairs(p.keys or {}) do
+		local k = GetBindingKey and GetBindingKey(action)
+		if type(k) == "string" and k ~= "" then
+			local t = GetBindingText and GetBindingText(k)
+			return type(t) == "string" and t ~= "" and t or k
+		end
+	end
+	return nil
+end
+
+local function GameButton(p)
+	local b = p.target and rawget(_G, p.target)
+	return type(b) == "table" and b.Click and b or nil
+end
+
+--- Which part is under the mouse (from half the gap before its picture to half the gap after its text).
+local function PartUnderMouse()
+	local left, scale = bar:GetLeft(), bar:GetEffectiveScale()
+	if not left or not scale or scale == 0 then
+		return nil
+	end
+	local x = GetCursorPosition() / scale - left
+	for _, p in ipairs(PARTS) do
+		local w = bar.parts[p.id]
+		if w.value and w.x0 and x >= w.x0 and x < w.x1 then
+			return p
+		end
+	end
+	return nil
+end
+
+local function HideTip()
+	bar.glow:Hide()
+	bar._tipPart = nil
+	if GameTooltip:IsOwned(bar) then
+		GameTooltip:Hide()
+	end
+end
+
+--- The tooltip of one part (p = nil: of the bar itself), and a soft light behind a part you can click.
+local function ShowTip(p)
+	bar._tipPart = p or false
+	GameTooltip:SetOwner(bar, "ANCHOR_BOTTOM")
+	GameTooltip:SetText(ns:L(p and p.name or "SETWIN_C_INFOBAR"), 1, 0.9, 0.6)
+	local canClick = false
+	if p then
+		GameTooltip:AddLine(ns:L(p.name .. "_DESC"), 0.85, 0.85, 0.85, true)
+		local w = bar.parts[p.id]
+		local key = KeyText(p)
+		key = key and ("  |cffffffff[" .. key .. "]|r") or ""
+		canClick = p.run ~= nil or (w.click ~= nil and w.click:IsShown())
+		if p.click and canClick then
+			GameTooltip:AddLine(ns:L(p.click) .. key, 0.5, 1, 0.5, true)
+		elseif p.click then
+			GameTooltip:AddLine(ns:L("INFOBAR_NOCLICK") .. key, 1, 0.65, 0.24, true)
+		elseif p.noClick then
+			GameTooltip:AddLine(ns:L(p.noClick), 0.7, 0.7, 0.7, true)
+		end
+		GameTooltip:AddLine(" ")
+	end
+	GameTooltip:AddLine(ns:L("INFOBAR_TIP"), 0.6, 0.6, 0.6, true)
+	if ns.AddSwitchOffHint then
+		ns.AddSwitchOffHint(GameTooltip)
+	end
+	GameTooltip:Show()
+	bar.glow:SetShown(canClick)
+	if canClick then
+		local w, c = bar.parts[p.id], Palette()
+		bar.glow:SetVertexColor(c.icon[1], c.icon[2], c.icon[3], 0.18)
+		bar.glow:ClearAllPoints()
+		bar.glow:SetPoint("LEFT", bar, "LEFT", math.max(w.x0, 4), 0)
+		bar.glow:SetWidth(math.max(1, math.min(w.x1, bar:GetWidth() - 4) - math.max(w.x0, 4)))
+	end
+end
+
+local function StartDrag()
+	bar._dragging, bar._dragged = true, true
+	HideTip()
+	bar:StartMoving()
+end
+
+local function Wheel(_, delta)
+	if IsShiftKeyDown() then
+		ns.SetInfoBarSize(ns.InfoBarSize() + (delta > 0 and 0.05 or -0.05))
+		if ns.SyncNativeSetting then
+			ns.SyncNativeSetting("mh_infoBarSize", ns.InfoBarSize())
+		end
+	end
+end
+
+local lastClick = {} -- by part: { open = was the window there after the click } (for /mh infobar why)
+
+--- The secure button over one part. Everything the bar does with the mouse goes on working on it: dragging, Shift+scroll,
+--- right-click, the tooltip. Only the left click is the secure one.
+local function MakeClick(p, w)
+	local target = GameButton(p)
+	if not target then
+		w.clickWhy = ("the game's own button %s is not there"):format(p.target)
+		return nil
+	end
+	if not RegisterStateDriver then
+		w.clickWhy = "this client has no secure state driver"
+		return nil
+	end
+	-- No name: an invisible click area, not a window (lint [25]).
+	local b = CreateFrame("Button", nil, UIParent, "SecureActionButtonTemplate")
+	b:Hide()
+	b:RegisterForClicks("LeftButtonUp", "LeftButtonDown")
+	b:SetAttribute("useOnKeyDown", false) -- on letting go, so a drag is not a click
+	b:SetAttribute("*type1", "click")
+	b:SetAttribute("clickbutton", target)
+	b:RegisterForDrag("LeftButton")
+	b:EnableMouseWheel(true)
+	RegisterStateDriver(b, "visibility", "[combat] hide; nil")
+	b:SetScript("OnDragStart", StartDrag)
+	b:SetScript("OnDragStop", function()
+		StopDrag(bar)
+	end)
+	b:SetScript("OnMouseWheel", Wheel)
+	b:SetScript("OnEnter", function()
+		ShowTip(p)
+	end)
+	b:SetScript("OnLeave", HideTip)
+	b:HookScript("OnMouseUp", function(_, button)
+		if button == "RightButton" and ns.OpenSwitchOffMenu then
+			ns.OpenSwitchOffMenu(bar, { var = "mh_infoBar" })
+		end
+	end)
+	b:HookScript("PostClick", function(_, _, down)
+		if down then
+			return
+		end
+		local c = {}
+		lastClick[p.id] = c
+		C_Timer.After(0.3, function()
+			c.open = p.isOpen()
+		end)
+	end)
+	b:SetScript("OnUpdate", function(self, passed)
+		self.wait = (self.wait or 0) + passed
+		if bar._dragging or self.wait >= 0.2 then
+			self.wait = 0
+			PlaceClicks()
+		end
+	end)
+	w.clickWhy = nil
+	return b
+end
+
+--- Put each secure button over its part, or away. Outside a fight only; in a fight the state driver has hidden them.
+function PlaceClicks()
+	if InCombatLockdown() then
+		return
+	end
+	local live = bar and bar:IsShown() and bar:IsMouseEnabled() and ns.IsInfoBarOn() and not inFight
+	for _, p in ipairs(PARTS) do
+		local w = bar and p.target and bar.parts[p.id]
+		if w then
+			local want = live and w.value ~= nil and w.x0 ~= nil
+			if want and not w.click then
+				w.click = MakeClick(p, w)
+			end
+			local b = w.click
+			local left, bottom = bar:GetLeft(), bar:GetBottom()
+			if b and want and left and bottom then
+				local s = bar:GetEffectiveScale() / UIParent:GetEffectiveScale()
+				local x, y, width, height = (left + w.x0) * s, bottom * s, (w.x1 - w.x0) * s, HEIGHT * s
+				local sig = ("%.1f %.1f %.1f %.1f"):format(x, y, width, height)
+				if b.sig ~= sig then
+					b.sig = sig
+					b:ClearAllPoints()
+					b:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", x, y)
+					b:SetSize(width, height)
+				end
+				b:SetFrameStrata(bar:GetFrameStrata())
+				b:SetFrameLevel(bar:GetFrameLevel() + 5)
+				b:Show()
+			elseif b then
+				b:Hide()
+			end
+		end
+	end
+end
+
 local function Build()
 	if bar then
 		return bar
@@ -308,35 +530,47 @@ local function Build()
 	f:EnableMouse(true)
 	f:EnableMouseWheel(true)
 	f:RegisterForDrag("LeftButton")
-	f:SetScript("OnDragStart", function(self)
-		self._dragging = true
-		self:StartMoving()
-	end)
+	f:SetScript("OnDragStart", StartDrag)
 	f:SetScript("OnDragStop", StopDrag)
-	f:SetScript("OnMouseWheel", function(_, delta)
-		if IsShiftKeyDown() then
-			ns.SetInfoBarSize(ns.InfoBarSize() + (delta > 0 and 0.05 or -0.05))
-			if ns.SyncNativeSetting then
-				ns.SyncNativeSetting("mh_infoBarSize", ns.InfoBarSize())
-			end
-		end
-	end)
+	f:SetScript("OnMouseWheel", Wheel)
 	f:SetScript("OnEnter", function(self)
-		GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
-		GameTooltip:SetText(ns:L("SETWIN_C_INFOBAR"), 1, 0.9, 0.6)
-		GameTooltip:AddLine(ns:L("INFOBAR_TIP"), 0.85, 0.85, 0.85, true)
-		if ns.AddSwitchOffHint then
-			ns.AddSwitchOffHint(GameTooltip)
-		end
-		GameTooltip:Show()
+		ShowTip(PartUnderMouse())
+		self:SetScript("OnUpdate", function()
+			if self._dragging then
+				return
+			end
+			local p = PartUnderMouse()
+			if (p or false) ~= self._tipPart then
+				ShowTip(p)
+			end
+		end)
 	end)
-	f:SetScript("OnLeave", function()
-		GameTooltip:Hide()
+	f:SetScript("OnLeave", function(self)
+		self:SetScript("OnUpdate", nil)
+		HideTip()
+	end)
+	-- A click on a part our own code answers. Letting go after a drag is no click.
+	f:SetScript("OnMouseDown", function(self)
+		self._dragged = nil
+	end)
+	f:SetScript("OnMouseUp", function(self, button)
+		if button ~= "LeftButton" or self._dragged or not self:IsMouseOver() then
+			return
+		end
+		local p = PartUnderMouse()
+		if p and p.run then
+			lastClick[p.id] = { ran = true }
+			p.run()
+		end
 	end)
 	if ns.AttachSwitchOff then
 		ns.AttachSwitchOff(f, { var = "mh_infoBar" })
 	end
 	f.box = ns.RoundBox and ns.RoundBox(f, HEIGHT / 2)
+	f.glow = f:CreateTexture(nil, "BORDER")
+	f.glow:SetTexture(SOLID)
+	f.glow:SetHeight(HEIGHT - 6)
+	f.glow:Hide()
 	f.xpBack = f:CreateTexture(nil, "ARTWORK", nil, 0)
 	f.xpBack:SetTexture(SOLID)
 	f.xpBack:SetVertexColor(0, 0, 0, 0.8)
@@ -400,7 +634,9 @@ local function Fill(onlyMoving)
 			w.icon:SetPoint("LEFT", bar, "LEFT", x, 1)
 			w.text:ClearAllPoints()
 			w.text:SetPoint("LEFT", bar, "LEFT", x + ICON + ICON_GAP, 1)
+			w.x0 = x - GAP / 2
 			x = x + ICON + ICON_GAP + width + GAP
+			w.x1 = x - GAP / 2
 			n = n + 1
 		end
 	end
@@ -423,6 +659,9 @@ local function Appear(n)
 	bar:SetAlpha(n == 0 and 0 or bar._alpha or 1)
 	bar:EnableMouse(n > 0 and not inFight)
 	bar:EnableMouseWheel(n > 0 and not inFight)
+	if n == 0 or inFight then
+		HideTip()
+	end
 end
 
 local ticker
@@ -431,6 +670,7 @@ local function Timer(want)
 		ticker = C_Timer.NewTicker(MOVING_EVERY, function()
 			if bar and bar:IsShown() then
 				Appear(Fill(true))
+				PlaceClicks()
 			end
 		end)
 	elseif not want and ticker then
@@ -448,6 +688,7 @@ function Refresh()
 		if bar then
 			StopDrag(bar)
 			bar:Hide()
+			PlaceClicks()
 		end
 		return
 	end
@@ -462,6 +703,7 @@ function Refresh()
 		Timer(false)
 		StopDrag(f)
 		f:Hide()
+		PlaceClicks()
 		return
 	end
 	if not f._dragging then
@@ -479,6 +721,7 @@ function Refresh()
 	f._alpha = inFight and mode == "fade" and FADED or 1
 	Appear(n)
 	f:Show()
+	PlaceClicks()
 	Timer(moving)
 	if n == 0 then
 		why = "there is nothing to show: no part is on, or none can be read"
@@ -493,6 +736,30 @@ ns.RefreshInfoBar = Refresh
 --------------------------------------------------------------------------------
 -- /mh infobar [why]
 --------------------------------------------------------------------------------
+--- What a click on this part does right now, and what the last one did.
+local function ClickText(p, w)
+	if p.run then
+		return "sets the arrow to the nearest repairer" .. (lastClick[p.id] and ("; clicked, " .. (ns.ForeverRepairWhy
+			and ns.ForeverRepairWhy() or "no answer")) or "; not clicked yet")
+	elseif p.noClick then
+		return "nothing: Midnight Helper knows no repairers in this game"
+	elseif not p.target then
+		return "nothing"
+	end
+	local what = p.id == "level" and "opens the character window" or "opens the bags"
+	local key = "; your key: " .. (KeyText(p) or "none")
+	if not w.click then
+		return ("does nothing now: %s%s"):format(w.clickWhy or "the button is made when the part is on the bar, outside a fight", key)
+	end
+	local target = GameButton(p)
+	local c = lastClick[p.id]
+	return ("%s through the game's button %s (%s)%s; %s%s"):format(what, p.target,
+		target and target.IsEnabled and not target:IsEnabled() and "|cffff5555switched off by the game|r" or "ready",
+		w.click:IsShown() and "" or ", put away now",
+		not c and "not clicked yet" or c.open == nil and "just clicked" or
+			c.open and "after the last click it was open" or "after the last click it was closed", key)
+end
+
 local function Report()
 	Refresh()
 	local s = Settings()
@@ -502,6 +769,9 @@ local function Report()
 			local w = bar.parts[p.id]
 			local shown = w.value and w.text:GetText()
 			print(("  %s: %s"):format(ns:L(p.name), ns.IsInfoBarOn() and (shown or ("nothing, " .. tostring(w.why))) or "-"))
+			if ns.IsInfoBarOn() and w.value then
+				print("     click: " .. ClickText(p, w))
+			end
 		end
 	end
 	local pos = type(s.pos) == "table" and s.pos

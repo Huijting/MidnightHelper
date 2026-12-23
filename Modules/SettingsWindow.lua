@@ -64,7 +64,7 @@ local CARDS = {
 	},
 	SET_SEC_SCREEN = {
 		{ "SETWIN_C_BUTTONS", "toolbox", "mh_moveMode", "mh_openables", "mh_fastMark", "mh_sidePanels", "mh_keyBlockNewMode",
-			"mh_foreverAskBarLayout" },
+			"mh_quickBar", "mh_foreverAskBarLayout" },
 		{ "SETWIN_C_INFOBAR", "home", "mh_infoBar", "mh_infoBarLevel", "mh_infoBarGear", "mh_infoBarBags", "mh_infoBarGold",
 			"mh_infoBarCoords", "mh_infoBarFps", "mh_infoBarPing", "mh_infoBarFight", "mh_infoBarSize" },
 		{ "SETWIN_C_FOREVER", "guide", "mh_foreverDoNowMode", "mh_foreverDoNowKeepCombat", "mh_foreverBrokerText",
@@ -81,7 +81,7 @@ local CARDS = {
 	SET_SEC_WINDOW = {
 		{ "SETWIN_C_LOOK", "settings", "mh_compact", "mh_classicLook", "mh_fontScale", "mh_windowScale" },
 		{ "SETWIN_C_WINDOWS", "home", "mh_openLogin", "mh_homeSolo", "mh_windowsSeveral", "mh_windowsPerChar" },
-		{ "SETWIN_C_BUTTONS", "toolbox", "mh_minimapIcon", "mh_quickBar", "mh_ahShopButton", "mh_ahPresetQty" },
+		{ ns.IS_FOREVER and "SETWIN_C_MINIMAP" or "SETWIN_C_MINIMAPAH", "toolbox", "mh_minimapIcon", "mh_ahShopButton", "mh_ahPresetQty" },
 		{ "SETWIN_C_OTHER", "events", "mh_guideMode", "mh_foreverBlessTip" },
 	},
 	SET_CAT_VAULT = {
