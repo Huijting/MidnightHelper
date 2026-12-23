@@ -1,5 +1,23 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 23 dec (Bouwchat 23-12) — Gear check: enchantnaam in de taal van de speler HERSTELD (beide spellen), wacht op Robs blik
+Vondst van de site-chat, via Sparring 21-12 (klus 8). Alleen op main; geen release. Nieuw bestand `EnchantName.lua` in beide
+toc's: het spel moet HERSTART worden.
+- Fout 1 (Midnight, alle talen behalve Engels): `GearEnchantCheck.lua` las `ENCHANTED_TOOLTIP`. Die staat niet in de
+  GlobalStrings van de client (GEMETEN, wago DB2 12.1.7.71586); alleen `ENCHANTED_TOOLTIP_LINE`. MH zocht dus overal naar het
+  Engelse "Enchanted:". Gevolg (AFGELEID, nagespeeld in de proef): de Gear-check toonde de Engelse naam en de pagina
+  Enchants geen naam. Een Portugese speler zag dus "Arcane Mastery", niet "Arma".
+- Fout 2 (beide spellen): "houd wat na de laatste ' - ' staat" klopt alleen in en, de en it. ptBR zet het slot achteraan
+  (Midnight zou na fout 1 "Arma" tonen; in Forever kon het wel echt: "Braçadeiras"). fr, es, esMX en ru gebruiken een lang streepje,
+  dubbele punt of haakjes: daar bleef de hele lange naam staan. Nu één functie `ns.EnchantShortName`, per clienttaal.
+- De kleur (groen/oranje/geel) had er geen last van: die vergelijkt op enchant-id, niet op de clientnaam. Forever geeft geen
+  advies per enchant, dus daar is geen kleur-oordeel.
+- GEMETEN (proef buiten het spel, echte clientnamen): Midnight 86 enchants in 8 talen, Forever 180 in 7: overal alleen de naam.
+  De echte Gear-check met 88 enchants: in elke taal dezelfde kleuren als in het Engels. Namen die geen enchant van dit soort
+  zijn (runes, armor kits) blijven heel.
+- NIET gemeten: niets in het spel gezien, en geen niet-Engelse client; dat de tooltipregel daar precies
+  ENCHANTED_TOOLTIP_LINE volgt is AFGELEID (in de Engelse client wel gezien, 10 okt).
+
 ## ▶▶▶ 23 dec (Bouwchat 23-12) — baastips Gnomeregan, Razorfen Kraul en Scarlet Monastery verbeterd (alleen Forever), wacht op Robs blik
 18 regels herschreven, 5 nieuw (FDG_GNOMER_5_D4, RFK_3_D3, RFK_8_D3, RFK_8_D4, SM_11_D4), in alle talen. Feiten van Sparring 21-12:
 twee onafhankelijke rondes (maxdps-kill-logs, DB2 1.60.1.71619, Method e.a.); de bouwchat heeft ze niet opnieuw onderzocht.

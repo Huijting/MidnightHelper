@@ -198,6 +198,7 @@ Modules\ForeverQuestHint.lua
 Modules\ForeverDisenchantData.lua
 Modules\ForeverDisenchant.lua
 Modules\ForeverEnchantData.lua
+Modules\EnchantName.lua
 Modules\ForeverEnchantCheck.lua
 # Boxes, pouches and clams: one button, one click opens one (Midnight's module; Rob, 18 Nov 2026: "3 … nu doen").
 Modules\Openables.lua

@@ -543,7 +543,7 @@ end
 
 -- De toegepaste enchant-naam van een slot, gelezen uit de échte item-tooltip
 -- (never-lie: we tonen wat het spel toont, geen ID-gok). De game zet de enchant op een
--- regel met het "Enchanted:"-voorvoegsel (ENCHANTED_TOOLTIP, gelokaliseerd) — dat is een
+-- regel met het "Enchanted:"-voorvoegsel (ENCHANTED_TOOLTIP_LINE, gelokaliseerd) — dat is een
 -- veel betrouwbaarder anker dan op kleur gokken (Midnight kleurt item-stats óók groen,
 -- en tertiaries als "Indestructible" zijn groene namen). We pakken die regel en strippen
 -- het voorvoegsel. nil = niet gevonden (dan tonen we alleen "enchanted").
@@ -555,7 +555,9 @@ local function SlotEnchantText(slotId)
 	if not (data and data.lines) then
 		return nil
 	end
-	local prefix = (ENCHANTED_TOOLTIP or "Enchanted: %s"):gsub("%%s.*$", "")
+	-- 23 Dec 2026: this read ENCHANTED_TOOLTIP, which is not in the client's GlobalStrings (MEASURED, wago DB2
+	-- 12.1.7.71586: only ENCHANTED_TOOLTIP_LINE), so every client looked for the English "Enchanted:".
+	local prefix = (rawget(_G, "ENCHANTED_TOOLTIP_LINE") or "Enchanted: %s"):gsub("%%s.*$", ""):gsub("%s+$", "")
 	if prefix == "" then
 		prefix = "Enchanted:"
 	end
@@ -927,8 +929,8 @@ local function ClientEnchantName(slotId)
 	end
 	t = t:gsub("|A:[^|]*|a", ""):gsub("%s+$", "")
 	-- "Enchant Weapon - Arcane Mastery" -> "Arcane Mastery" (Rob's screenshot, 22 Oct 2026: the slot name is already in
-	-- front of it). Language-neutral: keep what follows the last " - ", whatever the client calls the prefix.
-	t = t:match(".* %- (.+)$") or t
+	-- front of it). Where the slot stands differs per language: see EnchantName.lua.
+	t = ns.EnchantShortName(t)
 	return t ~= "" and t or nil
 end
 

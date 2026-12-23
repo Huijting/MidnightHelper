@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 23 dec 2026 — enchantnamen in je eigen taal
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Speler ziet:    De Gear check toont de naam van je enchant in de taal van je spel, zonder het slot erbij. Alleen anders voor spelers met een niet-Engelse client.
+- Knoplabels:     CHARPANEL_TITLE, FENCH_TITLE
+- Commando's:     /mh enchant (Forever)
+- Spel:           allebei
+
 ## 23 dec 2026 — baastips van drie dungeons verbeterd
 - Tag + commit:   geen tag
 - Status:         alleen op main
