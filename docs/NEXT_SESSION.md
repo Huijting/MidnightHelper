@@ -1,5 +1,16 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 23 dec (Bouwchat 23-12) — voorbeeldplaatjes nieuw instellingenvenster, NIETS gebouwd
+Rob via Sparring 21-12 op de vraag om een voorbeeldplaatje: *"Jabgraag"*. Zijn wens letterlijk: IDEEEN, bovenaan Open.
+- Plaatjes A (rustig), B (modern) en zoeken in B staan op Notion: "Nieuw instellingenvenster: kies A of B". **Wacht op
+  Robs keuze; bouwen pas na zijn ja.** Advies bouwchat: B.
+- Getekend op Robs echte venstermaat (996 x 900, GEMETEN in SavedVariables) met de kleuren van `LOOK_PALETTE` en de
+  enUS-namen. Standen (aan/uit), het aantal zoekresultaten en het lettertype zijn een voorbeeld.
+- Voor het bouwen: de gegevens blijven `SettingsDefs.lua`. Nieuw nodig: een kaart per instelling (veld), het tekenwerk in
+  `SettingsPage.lua`, eigen plaatjes voor schuifje/ronde hoek, zoeken, nieuwe teksten in alle talen. Het paneel van
+  Blizzard (`NativeSettings.lua`) hoeft niet mee. In Forever vallen 63 instellingen weg (bijna de hele dungeon-groep).
+- Duitse namen in B: 12 lange namen getest op het plaatje, passen (soms twee regels). Smal venster: kaarten onder elkaar.
+
 ## ▶▶▶ 23 dec (Bouwchat 23-12) — MH op het tweede scherm van Twinmap (Forever)
 Rob via Sparring 21-12, letterlijk: *"Doe de kleine dingen nu. Ik moet de hele dag werken"*. Het is eindejaarspauze: alleen
 deze klus. ⚠️ Nieuw bestand + toc: spel HERSTARTEN. Niets in het spel gezien; test: TESTLIJST "23 dec".

@@ -26,6 +26,14 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Nieuw instellingenvenster: groepen, schuifjes en zoeken (Rob, 23 dec) — ✅ JA op een VOORBEELDPLAATJE (Rob via Sparring 21-12, letterlijk: *"Jabgraag"*) · plaatjes klaar 23 dec, Rob kiest A of B · BOUWEN: nog geen ja
+- Robs woorden: *"Verder zit ik naar een filmpje te kijken over Daylight UI voor Wow Forever. Wat me vooral interesseert zijn de setup, de instellingen, dus de settings met aan- en uitschuifjes. Hoe gaaf dat eruit ziet. In plaats van een hele lange lijst. Veel beter georganiseerd."*
+- Wat: groepen links, alleen de gekozen groep rechts, verdeeld in kaarten (dungeon-groep: Bosses, Delves, Group & gear check, Tank, Other); schuifjes, schuifbalk, keuzeknop; zoekvak; pijltje "terug naar aanbevolen" bij wat veranderd is. Vergrootglas, inspringen/dimmen en Ctrl+klik blijven.
+- A = rustig, binnen het venster zoals nu. B = de instellingen krijgen het hele venster, kaarten in twee kolommen, uitleg onderin. Advies bouwchat: B.
+- Plaatjes: Notion-kaartje "Nieuw instellingenvenster: kies A of B" (bewust niet in de addon-map).
+- ⚠️ Daylight UI = All Rights Reserved: alleen de indeling bekeken, geen code, plaatjes of lettertypes overnemen; eigen MH-stijl.
+- Spel: M+F · Voor wie: N+V (AFGELEID).
+
 ### Volgende grote versie: 6.0 "Role Call" (Rob, 21 dec) — ✅ JA op de naam (Rob via Sparring 21-12, letterlijk: *"2 jouw advies"*; Sparrings advies: 6.0 "Role Call", zodra de rol-tips voor alle dungeons en raids klaar zijn)
 - Wat: de release waarin de rol-tips (tank / healer / damage) voor alle Forever-dungeons en -raids uitkomen, samen met de rolkeuze in de Boss guide.
 - Wanneer: pas als alle 12 porties rol-tips klaar zijn. Versienummer en tag wachten op Robs letterlijke go.
