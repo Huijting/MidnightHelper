@@ -26,6 +26,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Paneel "Volgende baas" op het tweede scherm van Twinmap (Forever) — ✅ JA (Rob via Sparring 21-12, letterlijk: *"Ik volg sowieso jouw advies, dus ga voorlopig maar door en toon maar initiatief."*) · GEBOUWD 23 dec · wacht op Robs test
+- Zijn ja was het antwoord op: "Zal ik de bouwchat (1) infobalk B laten bouwen, standaard uit, en (2) het venster 'Volgende baas' voor Twinmap?"
+- Gebouwd in `Modules/ForeverTwinmap.lua` + `Modules/ForeverDungeonGuide.lua`. Test: TESTLIJST "23 dec (paneel Volgende baas in Twinmap)".
+- Nog NIET bouwen, eerst Robs test: "Ik heb 30 minuten" en "Classquests" als paneel.
+- Voor wie: N + V. Spel: F.
+
 ### Infobalk in één regel, zoals de ForeverCoop-balk (Rob, 14 dec) — ✅ JA, ontwerp B (Rob via Sparring 21-12, letterlijk: *"Ik volg sowieso jouw advies, dus ga voorlopig maar door en toon maar initiatief."*) · GEBOUWD 23 dec · wacht op Robs test
 - Zijn ja was het antwoord op: "Zal ik de bouwchat (1) infobalk B laten bouwen, standaard uit, en (2) het venster 'Volgende baas' voor Twinmap?"
 - Gebouwd: `Modules/InfoBar.lua`, beide spellen, standaard uit. Test: TESTLIJST "23 dec (infobalk van Midnight Helper)".

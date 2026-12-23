@@ -988,7 +988,7 @@ local function Build()
 	f.hint:SetPoint("BOTTOMLEFT", 20, 16)
 	f.hint:SetPoint("RIGHT", f, "RIGHT", -24, 0)
 	f.hint:SetJustifyH("LEFT")
-	f.hint:SetText(ns:L("FDG_HINT"))
+	f.listCard = listCard
 	f:SetScript("OnShow", function()
 		Fill()
 	end)
@@ -1107,11 +1107,17 @@ Fill = function()
 			f.partFor[selected] = activePart
 		end
 	end
+	-- 23 Dec 2026: with Twinmap loaded and our "Next boss" panel not added yet, the foot also says how to add it. The two
+	-- cards make room for the extra line(s).
+	local twin = ns.ForeverTwinmapPanelHint and ns.ForeverTwinmapPanelHint()
+	f.hint:SetText(ns:L("FDG_HINT") .. (twin and ("\n" .. twin) or ""))
+	local foot = twin and math.max(36, 16 + math.ceil(f.hint:GetStringHeight() or 0) + 6) or 36
+	f.listCard:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 14, foot)
 	-- The tab row (S.Button of the Forever kit), between the dungeon's name and the card.
 	local TAB_H = 28
 	f.card:ClearAllPoints()
 	f.card:SetPoint("TOPLEFT", f, "TOPLEFT", f.rx, -74 - ((#partsList > 0) and TAB_H or 0))
-	f.card:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -14, 36)
+	f.card:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -14, foot)
 	if #partsList > 0 then
 		local room = (f:GetWidth() or W) - f.rx - 14
 		local bw = math.min(130, math.floor((room - (#partsList - 1) * 4) / #partsList))
@@ -1687,28 +1693,40 @@ local cardRole = "no card shown yet" -- for /mh bosses check: which role the car
 --- 21 Dec 2026 (Rob via Sparring 21-12, after testing the role tips; Sparring's advice): the card also shows the role
 --- tip for YOUR role (MyRole: your pick, else group role, else talents), the same line as in the big guide. Only your
 --- role, no "Tips for the other roles", so the card stays small. No role tip for this boss = nothing changes.
-local function BossLines(b, g)
-	local out = {}
+--- 23 Dec 2026: BossParts is shared with the "Next boss" panel of Twinmap (ns.ForeverGuideNextInfo); only the card
+--- writes cardRole, so the panel does not disturb /mh bosses check.
+--- @return { does = { line... }, tip, role, one }, why this role line (or why there is none)
+local function BossParts(b, g)
+	local p = { does = {} }
 	for _, k in ipairs(b.does or {}) do
-		out[#out + 1] = LineText(k)
+		p.does[#p.does + 1] = LineText(k)
 	end
-	if b.tip then
-		out[#out + 1] = TipLine(b.tip)
+	p.tip = b.tip and TipLine(b.tip) or nil
+	p.one = b.one and ns:L("FDG_ONE_SOURCE") or nil
+	if type(b.roles) ~= "table" then
+		return p, "this boss has no role tips"
 	end
-	if type(b.roles) == "table" then
-		local my, why = MyRole()
-		local mine = b.roles[my] and RoleText(b.roles[my], g)
-		if mine then
-			out[#out + 1] = "|cffeeb055" .. RoleWord(my) .. ":|r " .. mine
-			cardRole = tostring(my) .. " — " .. tostring(why)
-		else
-			cardRole = "no " .. tostring(my) .. " tip for this boss — " .. tostring(why)
-		end
-	else
-		cardRole = "this boss has no role tips"
+	local my, why = MyRole()
+	local mine = b.roles[my] and RoleText(b.roles[my], g)
+	if not mine then
+		return p, "no " .. tostring(my) .. " tip for this boss — " .. tostring(why)
 	end
-	if b.one then
-		out[#out + 1] = "|cff9d9d9d" .. ns:L("FDG_ONE_SOURCE") .. "|r"
+	p.role = "|cffeeb055" .. RoleWord(my) .. ":|r " .. mine
+	return p, tostring(my) .. " — " .. tostring(why)
+end
+
+local function BossLines(b, g)
+	local p, roleWhy = BossParts(b, g)
+	cardRole = roleWhy
+	local out = p.does
+	if p.tip then
+		out[#out + 1] = p.tip
+	end
+	if p.role then
+		out[#out + 1] = p.role
+	end
+	if p.one then
+		out[#out + 1] = "|cff9d9d9d" .. p.one .. "|r"
 	end
 	return out
 end
@@ -2574,6 +2592,52 @@ function ns.ForeverRunNextBoss(map)
 		end
 	end
 	return false
+end
+
+--- 23 Dec 2026 (Rob via Sparring 21-12, "Volgende baas" for Twinmap): the dungeon you are in as plain data for
+--- ForeverTwinmap.lua. Same next boss as the guide window (ns.ForeverRunNextBoss), same lines as the small card.
+--- @return { map, dungeon, open = a run is open, allDown, next = { name, part, does, tip, role, one }, roleWhy,
+---   bosses = { { index, name, part, rare, dead, isNext } } }, or nil and why
+function ns.ForeverGuideNextInfo()
+	local map = RunMap()
+	if not map then
+		return nil, InDungeon() and "the boss guide does not have this dungeon" or "you are not in a dungeon or raid"
+	end
+	local g = Data()[map]
+	local listed
+	for _, d in ipairs((Order())) do
+		if d.map == map then
+			listed = d
+		end
+	end
+	local killed = ns.ForeverRunKilled(map)
+	local nextIndex, b = ns.ForeverRunNextBoss(map)
+	local info = { map = map, dungeon = DungeonName(listed or { map = map }), open = killed ~= nil,
+		allDown = nextIndex == false, bosses = {} }
+	if b then
+		info.next, info.roleWhy = BossParts(b, g)
+		info.next.name = BossName(b)
+		info.next.part = b.part and PartName(b.part) or nil
+	end
+	for i, x in ipairs(g.bosses or {}) do
+		info.bosses[i] = { index = i, name = BossName(x), part = x.part and PartName(x.part) or nil, rare = x.rare,
+			dead = killed and killed[i] and true or nil, isNext = i == nextIndex or nil }
+	end
+	return info
+end
+
+--- One short text that changes when ns.ForeverGuideNextInfo would say something else: place, run, deaths, your role.
+function ns.ForeverGuideNextSign()
+	local map = RunMap()
+	if not map then
+		return ""
+	end
+	local killed = ns.ForeverRunKilled(map)
+	local t = { tostring(map), killed and "run" or "no run", (MyRole()) }
+	for i in ipairs(Data()[map].bosses or {}) do
+		t[#t + 1] = killed and killed[i] and "x" or "-"
+	end
+	return table.concat(t, " ")
 end
 
 --- /mh bosses runs [reset]

@@ -4,13 +4,17 @@ local _, ns = ...
 	ForeverTwinmap.lua — WoW Forever: MH on the second screen of Twinmap (only when the player has that addon).
 	Rob via Sparring 21-12, 23 Dec 2026, letterlijk: "Doe de kleine dingen nu. Ik moet de hele dag werken".
 
-	Two things, through Twinmap's own door for other addons (TwinmapAPI.v1, beta; docs/api.md of catubba/twinmap-forever):
+	Three things, through Twinmap's own door for other addons (TwinmapAPI.v1, beta; docs/api.md of catubba/twinmap-forever):
 	  - a feed "Do this now": the first to-do of ForeverDoNow.lua, the rest when the player opens it;
-	  - one mark on Twinmap's map: the place our route arrow points at now (NativeArrow.lua ns.GetActiveArrowLead).
+	  - one mark on Twinmap's map: the place our route arrow points at now (NativeArrow.lua ns.GetActiveArrowLead);
+	  - a panel "Next boss" (Rob via Sparring 21-12, 23 Dec 2026: "Ik volg sowieso jouw advies, dus ga voorlopig maar door
+	    en toon maar initiatief."): in a dungeon the next boss, what he does, the tip, the line for your role and the list
+	    of bosses with what is dead (ForeverDungeonGuide.lua ns.ForeverGuideNextInfo).
 	Twinmap is GPL-3.0-only and MH is MIT: only its documented functions are called, no code of it is in here.
 
-	The player chooses both in Twinmap itself (the feed under Feeds > Choose, the mark under the map's Filters), so MH has
-	no switch of its own. Twinmap sends nothing of other addons in a fight; what changed goes after it.
+	The player chooses all three in Twinmap itself (the feed under Feeds > Choose, the mark under the map's Filters, the
+	panel under Edit layout > Add panel > From your addons), so MH has no switch of its own. How to add the panel stands at
+	the foot of our boss guide, only while Twinmap is loaded and the panel was never opened (ns.ForeverTwinmapPanelHint). Twinmap sends nothing of other addons in a fight; what changed goes after it.
 	Without Twinmap, or with an API that changed, this file does nothing and raises no error: every call is fenced.
 	/mh twinmap = is Twinmap there, are we signed up, what goes out now, and why nothing does.
 ]]
@@ -21,13 +25,16 @@ end
 
 local PREFIX = "|cffffcc00Midnight Helper:|r "
 local MAX_LINES = 12 -- a feed's `lines` holds 12 at most (api.md)
+local MAX_TEXT = 600 -- signs in a panel's text block (api.md)
 local MARK_ICON = "Interface\\Icons\\INV_Misc_Map_01"
 
 local why = "not signed up yet (that happens at login)"
-local api, me, feed, marks
-local feedWhy, marksWhy = "not made", "not made"
+local api, me, feed, marks, panel
+local feedWhy, marksWhy, panelWhy = "not made", "not made", "not made"
 local lastInfo -- the newest list of ForeverDoNow.lua, handed over by its Update
 local lastTarget -- the arrow target Twinmap was last told about
+local lastSign -- the state of the dungeon Twinmap was last told about
+local builds = 0 -- how often Twinmap asked for the panel this session
 
 --- Plain text. Twinmap takes pictures out of a text, so a price in coins would arrive as bare numbers ("1 20 5"): the
 --- coins become the client's own letters first.
@@ -144,6 +151,75 @@ local function BuildMarks(map)
 	return { { key = "arrow", x = t.x, y = t.y, title = t.name } }
 end
 
+--- At most MAX_TEXT signs, cut on a whole UTF-8 sign.
+local function Cut(s)
+	local n = 0
+	for at in s:gmatch("()[\1-\127\194-\244]") do
+		n = n + 1
+		if n == MAX_TEXT then
+			return s:find("[\1-\127\194-\244]", at + 1) and (s:sub(1, at - 1) .. "…") or s
+		end
+	end
+	return s
+end
+
+--- The panel "Next boss" as Twinmap blocks: a new list every time, {} = nothing to show (Twinmap then shows `empty`).
+--- @return blocks, why they are empty
+local function PanelBlocks()
+	if not ns.ForeverGuideNextInfo then
+		return {}, "the boss guide is not loaded"
+	end
+	local info, no = ns.ForeverGuideNextInfo()
+	if not info then
+		return {}, no
+	end
+	local blocks = {}
+	local function text(s, tone)
+		s = Clean(s)
+		if s then
+			blocks[#blocks + 1] = { type = "text", text = Cut(s), tone = tone }
+		end
+	end
+	local name = Clean(info.dungeon)
+	if name then
+		blocks[1] = { type = "heading", text = name }
+	end
+	local b = info.next
+	if b then
+		-- The wing behind the name: before the first kill MH cannot know which wing you came for.
+		text(ns:L("FDG_NEXT_FMT"):format(b.name .. (b.part and (" (" .. b.part .. ")") or "")), "accent")
+		for _, line in ipairs(b.does) do
+			text(line)
+		end
+		text(b.tip, "good")
+		text(b.role, "warn")
+		text(b.one, "dim")
+	elseif info.allDown then
+		text(ns:L("FDG_ALL_DOWN"), "good")
+	end
+	local rows = {}
+	for _, x in ipairs(info.bosses) do
+		rows[#rows + 1] = {
+			key = "boss" .. x.index,
+			what = Clean(x.name) or "?",
+			note = x.rare and Clean((ns:L("FDG_RARE"):gsub("^%((.*)%)$", "%1"))) or nil,
+			done = x.dead,
+			tone = x.isNext and "accent" or nil,
+			group = x.part and Clean(x.part) or nil,
+		}
+	end
+	blocks[#blocks + 1] = { type = "list", key = "bosses", rows = rows }
+	return blocks
+end
+
+--- How to add the panel, for the foot of our boss guide; nil without Twinmap, or once the panel was opened.
+function ns.ForeverTwinmapPanelHint()
+	if not panel or (type(ns.db) == "table" and ns.db.foreverTwinPanelSeen) then
+		return nil
+	end
+	return ns:L("FTWIN_BOSS_HINT_FMT"):format(ns:L("FTWIN_BOSS_TITLE"))
+end
+
 --- Calls a method of something Twinmap gave us. @return ok, result
 local function Ask(obj, method)
 	local fn = type(obj) == "table" and obj[method]
@@ -212,9 +288,29 @@ local function SignUp()
 		icon = MARK_ICON,
 		build = BuildMarks,
 	})
-	if marks and C_Timer and C_Timer.NewTicker then
-		-- The arrow has no event of its own; its target is a cached table, so a look a second costs next to nothing.
+	panel, panelWhy = Make("panel", "Panel", "nextboss", {
+		title = ns:L("FTWIN_BOSS_TITLE"),
+		about = ns:L("FTWIN_BOSS_ABOUT"),
+		empty = ns:L("FTWIN_BOSS_EMPTY"),
+		build = function()
+			builds = builds + 1
+			if type(ns.db) == "table" then
+				ns.db.foreverTwinPanelSeen = true -- he found it: the hint in the boss guide goes away
+			end
+			return (PanelBlocks())
+		end,
+	})
+	if (marks or panel) and C_Timer and C_Timer.NewTicker then
+		-- The arrow has no event of its own; its target is a cached table, so a look a second costs next to nothing. The
+		-- dungeon goes the same way: one look sees a kill (both ways the guide sees one), a new role and a new place.
 		C_Timer.NewTicker(1, function()
+			if panel and ns.ForeverGuideNextSign then
+				local ok, sign = pcall(ns.ForeverGuideNextSign)
+				if ok and sign ~= lastSign then
+					lastSign = sign
+					Ask(panel, "Changed")
+				end
+			end
 			local t = Target()
 			local now = t and ("%d:%.4f:%.4f:%s"):format(t.map, t.x, t.y, tostring(t.name)) or ""
 			if now ~= lastTarget then
@@ -277,6 +373,32 @@ function ns.ForeverTwinmapSlash()
 		end
 	else
 		print("  Mark: " .. marksWhy)
+	end
+
+	if panel then
+		print("  Panel: " .. open(panel, "add it in the app, Edit layout > Add panel > From your addons"))
+		print(("    Twinmap asked for it %d time(s) this session"):format(builds))
+		local ok, blocks, no = pcall(PanelBlocks)
+		if not ok then
+			print("    error: " .. tostring(blocks))
+		elseif #blocks == 0 then
+			print("    nothing: " .. tostring(no))
+		else
+			local info = ns.ForeverGuideNextInfo()
+			print(("    now: map %d; %s; role line: %s"):format(info.map, info.open and "a run is open" or "no open run, so only the list",
+				info.roleWhy or "no next boss"))
+			for _, bl in ipairs(blocks) do
+				if bl.type ~= "list" then
+					print("    - " .. bl.text)
+				else
+					for _, r in ipairs(bl.rows) do
+						print(("    %s %s"):format(r.done and "[x]" or "[ ]", r.what))
+					end
+				end
+			end
+		end
+	else
+		print("  Panel: " .. panelWhy)
 	end
 	print("  What Twinmap itself has of us: /twinmap api")
 end

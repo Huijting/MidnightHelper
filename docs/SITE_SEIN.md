@@ -28,6 +28,15 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 23 dec 2026 — paneel "Volgende baas" op het tweede scherm van Twinmap
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Speler ziet:    Heeft hij de addon Twinmap, dan kan hij daar een paneel van MH toevoegen: de volgende baas in zijn dungeon, wat die doet, een tip, een regel voor zijn rol, en welke bazen dood zijn.
+- Knoplabels:     FTWIN_BOSS_TITLE (toevoegen gaat in Twinmap zelf)
+- Commando's:     /mh twinmap (diagnose)
+- Spel:           Forever
+
 ## 23 dec 2026 — infobalk van Midnight Helper
 - Tag + commit:   geen tag
 - Status:         alleen op main

@@ -35,6 +35,19 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 23 dec (paneel Volgende baas in Twinmap) — FOREVER (na de herstart voor de infobalk is er niets extra nodig; anders `/reload`)
+Nodig: de addon Twinmap én de Twinmap-app op je tweede scherm.
+- [ ] Typ `/mh bosses`. Onder in het venster staat een extra regel: hoe je het paneel in Twinmap toevoegt. Valt er tekst over elkaar? Stuur een screenshot.
+- [ ] In de Twinmap-app: Edit layout > Add panel > From your addons > "Next boss" van Midnight Helper. Heten die knoppen echt zo? Zo niet: stuur een foto.
+- [ ] Je staat niet in een dungeon: in het paneel staat alleen een korte zin dat je een dungeon in moet gaan.
+- [ ] Open `/mh bosses` opnieuw: de extra regel onderin is weg.
+- [ ] Ga een dungeon in. Boven in het paneel staat de dungeon, dan de volgende baas, wat hij doet, een tip en (als die er is) een regel voor jouw rol. Daaronder de lijst met bazen.
+- [ ] Ga een gevecht in: blijft de tekst op het tweede scherm gewoon staan?
+- [ ] Versla een baas. Werkt het paneel daarna bij, vóór het volgende gevecht? Er hoort een vinkje bij hem te staan en bovenaan een nieuwe baas.
+- [ ] Kies in `/mh bosses` een andere rol (als je class er meer heeft): de rolregel in het paneel verandert mee.
+- [ ] In een dungeon met vleugels (Scarlet Monastery) staat vóór je eerste kill de eerste baas van de Graveyard, ook als je in een andere vleugel bent. Dat weten we. Na je eerste kill hoort het te kloppen.
+- [ ] Gaat er iets mis: typ `/mh twinmap` en stuur een screenshot van de chat (het stuk "Panel").
+
 ## 23 dec (infobalk van Midnight Helper) — MIDNIGHT én FOREVER (⚠️ nieuw bestand: spel HERSTARTEN)
 - [ ] Na de herstart zie je géén nieuwe balk: hij staat standaard uit.
 - [ ] Typ `/mh infobar`. Midden boven op je scherm komt een klein balkje met vier plaatjes: level (met procent XP), gear, vrije tasvakjes en goud. Kloppen de getallen? Ziet het er goed uit? Stuur een screenshot.

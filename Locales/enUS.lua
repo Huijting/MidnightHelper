@@ -9808,6 +9808,10 @@ ns._mhLocales.enUS = {
 	FTWIN_FEED_ABOUT = "The first thing to do now for this character, with the rest of the list below it.",
 	FTWIN_MARKS_TITLE = "Route arrow target",
 	FTWIN_MARKS_ABOUT = "The place the Midnight Helper route arrow points at now.",
+	FTWIN_BOSS_TITLE = "Next boss",
+	FTWIN_BOSS_ABOUT = "In a dungeon: the next boss, what he does, the tip, the line for your role, and which bosses are dead.",
+	FTWIN_BOSS_EMPTY = "Go into a dungeon or raid of the Midnight Helper boss guide. The next boss then stands here.",
+	FTWIN_BOSS_HINT_FMT = "Twinmap can show this on your second screen: Edit layout > Add panel > From your addons > %s.",
 	FDONOW_TALENT_FMT = "For %s: %s (a talent, at the earliest at level %d)",
 	-- 17 Nov 2026: shown after FDONOW_TALENT_FMT when MH cannot read the Legacy perk Talented (it gives talent points sooner).
 	FDONOW_TALENTED_HINT = ", up to 5 levels sooner with the Legacy perk Talented",

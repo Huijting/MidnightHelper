@@ -1,5 +1,24 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 23 dec (Bouwchat 23-12) — paneel "Volgende baas" voor Twinmap GEBOUWD (alleen Forever), wacht op Robs test
+Rob via Sparring 21-12, letterlijk: *"Ik volg sowieso jouw advies, dus ga voorlopig maar door en toon maar initiatief."* (de vraag: IDEEEN,
+bovenaan Open). Alleen op main; geen release, tag of upload.
+- `ForeverTwinmap.lua`: `me:Panel("nextboss", …)` (sleutel nooit veranderen). Kop = dungeon, volgende baas (met vleugel),
+  wat hij doet, tip, regel voor jouw rol, bazenlijst met vinkjes. Geen open run = alleen de lijst. Buiten = `empty`-tekst.
+- `ForeverDungeonGuide.lua`: `BossLines` gesplitst; `BossParts` geeft de delen, alleen het kaartje schrijft `cardRole`.
+  Nieuw: `ns.ForeverGuideNextInfo()` (gegevens) en `ns.ForeverGuideNextSign()` (kort teken: plek, run, doden, rol).
+- `Changed()` komt uit de bestaande timer van 1 s die het teken vergelijkt. Zo telt elke kill mee die de gids ziet
+  (ENCOUNTER_END én baas dood gezien), plus rolwissel en in/uit de dungeon.
+- Uitleg "Edit layout > Add panel > From your addons": onderaan de bazengids, alleen met Twinmap geladen en zolang het
+  paneel nooit open was (`ns.db.foreverTwinPanelSeen`). De drie Engelse knopnamen komen uit Twinmaps docs, niet gezien.
+- `/mh twinmap` heeft een deel "Panel": getoond of niet, hoe vaak gevraagd, wat er nu in staat of waarom niets.
+- ⚠️ Bekende grens: in een dungeon met vleugels weet MH vóór de eerste kill niet in welke vleugel je bent (dat deed de gids
+  al). Daarom staat de vleugel achter de naam.
+- GEMETEN (proef buiten het spel, echte gidsdata, nagemaakte Twinmap): 792 pagina's passen binnen Twinmaps grenzen, langste
+  tekst 204 tekens (max 600); kill langs beide wegen, rolwissel, alles dood, buiten, onbekende dungeon, zonder paneel-functie.
+- NIET gemeten: niets in het spel of in de app gezien, ook de extra regel onder in de bazengids niet.
+- Teksten FTWIN_BOSS_* in 7 talen + esMX: eigen vertalingen; geen Italiaans (geen Forever-client).
+
 ## ▶▶▶ 23 dec (Bouwchat 23-12) — infobalk B GEBOUWD (beide spellen, standaard uit), wacht op Robs test
 Rob via Sparring 21-12, letterlijk: *"Ik volg sowieso jouw advies, dus ga voorlopig maar door en toon maar initiatief."* (de vraag: IDEEEN,
 bovenaan Open). Alleen op main; geen release, tag of upload. ⚠️ Nieuw bestand + toc + plaatje: spel HERSTARTEN.

@@ -297,6 +297,8 @@ for k, v in pairs({
 	-- Boss guide (18 Nov 2026): esMX says "calabozo" where esES says "mazmorra" (CLAUDE.md, esMX overlay).
 	FDG_NONE = "MH aún no tiene guía de jefes para este calabozo.",
 	FDG_HINT = "Dentro de un calabozo se abre en ese calabozo. Pon a un jefe como objetivo: MH lo marca. /mh bosses lo abre.",
+	FTWIN_BOSS_ABOUT = "En un calabozo: el siguiente jefe, qué hace, el consejo, la línea para tu rol y qué jefes han muerto.",
+	FTWIN_BOSS_EMPTY = "Entra en un calabozo o banda de la guía de jefes de Midnight Helper. Aquí aparecerá el siguiente jefe.",
 	-- Onyxia's Lair (11 Dec 2026): esMX SpellName (wowf 1.60.1.71346) 18435 "Aliento de llamas" (esES Aliento de llamarada),
 	-- 6346 "Resguardo de miedo" (esES Custodia de miedo), 19633 "Empujar" (esES Mamporro). Other ONY names = esES (measured).
 	FDG_ONY_1_D1 = "Fase 1: lucha en el suelo. Su Aliento de llamas quema a todos los que tiene delante. Su Barrido de cola aparta de un golpe a quien esté detrás de ella.",
