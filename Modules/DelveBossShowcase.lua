@@ -683,6 +683,17 @@ local GENERIC_STORY_NAMES = {
 	["traveler's log"] = true,
 	endeavors = true,
 	["collect your reward!"] = true,
+	-- The description of the delve's own map pin, taken for a story ("Today's story: Bountiful Delve"). MEASURED 23 Dec
+	-- 2026 in wago AreaPOI 12.1.7.71586: every delve pin says "Delve" or "Bountiful Delve", in these words per client.
+	-- ruRU in both capital forms because string.lower leaves Cyrillic alone.
+	["bountiful delve"] = true,
+	["tiefe"] = true, ["großzügige tiefe"] = true, -- deDE
+	["gouffre"] = true, ["gouffre abondant"] = true, -- frFR
+	["profundidad"] = true, ["profundidad pródiga"] = true, -- esES
+	["abismo"] = true, ["abismo abundante"] = true, -- esMX
+	["imersão"] = true, ["imersão abundante"] = true, -- ptBR
+	["scorribanda"] = true, ["scorribanda fruttuosa"] = true, -- itIT
+	["Вылазка"] = true, ["вылазка"] = true, ["Многообещающая вылазка"] = true, ["многообещающая вылазка"] = true, -- ruRU
 }
 
 local lastStoryDebugKey = ""
@@ -980,7 +991,11 @@ local function GetPersistedDelveStory(entryId)
 	end
 	local row = s.storyDaily[entryId]
 	if type(row) == "table" and CanAccessText(row.text) and row.day == GetStoryDayKey() then
-		return StripColorCodes(row.text)
+		local clean = StripColorCodes(row.text)
+		-- A wrong name saved before the filter knew it ("Bountiful Delve") is skipped here, not wiped.
+		if not IsGenericStoryName(clean) then
+			return clean
+		end
 	end
 	return nil
 end

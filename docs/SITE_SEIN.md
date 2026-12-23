@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 23 dec 2026 — delve-coach: twee verhalen erbij, en geen "Bountiful Delve" meer als verhaal
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Speler ziet:    De delve-coach kent nu ook de verhalen "Basalisk Blitz" en "Why Did it Have to Be Snakes?", met de juiste eindbaas en tip. Hij noemt "Bountiful Delve" niet meer als verhaal van vandaag.
+- Knoplabels:     geen
+- Commando's:     geen
+- Spel:           Midnight
+
 ## 23 dec 2026 — de delve-coach werkt in elke taal
 - Tag + commit:   geen tag
 - Status:         alleen op main

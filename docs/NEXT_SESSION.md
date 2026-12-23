@@ -1,5 +1,23 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — delves: twee verhalen, "Bountiful Delve" en dubbele plaatsnamen HERSTELD, wacht op Robs blik
+Klus 12 van Sparring 21-12, deel 1 (punten A, B, D). Alleen Midnight, alleen op main. Geen nieuwe bestanden: `/reload` is genoeg.
+- A, **verandert Engels** (`DelveStoryData.lua`): de kaart schrijft "Basalisk Blitz" en "Why Did it Have to Be Snakes?". Beide
+  spellingen geven nu het verhaal, de baas en de tip. De speler ziet de spelling van de client.
+- B, **verandert Engels** (`DelveBossShowcase.lua`): "Bountiful Delve" is de omschrijving van het kaartpunt zelf. GEMETEN in
+  AreaPOI: 41 delve-punten, en die zeggen alleen "Delve", "Bountiful Delve" of niets. Er is geen vaste clienttekst (GlobalString)
+  voor, dus de woorden per taal staan in `GENERIC_STORY_NAMES`. Een al bewaarde verkeerde naam wordt bij het lezen
+  overgeslagen (`GetPersistedDelveStory`), niet gewist.
+- D (`DelveTipsData.lua`): buiten het Engels moet de naam nu precies gelijk zijn (op een lidwoord na). Dat is niet genoeg: in het
+  Spaans heten Circle of Glory (Skyhold) en The Ring of Glory letterlijk hetzelfde. Daarom tellen zes oude gebieden niet mee, op
+  instance-id (`LOOKALIKE_INSTANCES`). GEMETEN in alle 8 talen: frFR The Umbral Locus, esES Circle of Glory en ruRU Raven's Glory,
+  meer zijn er niet.
+- GEMETEN (proef buiten het spel, 12.1.7.71586): Engels oud = nieuw, behalve A en B. Echte delve-plekken 44 van 44 in elke taal.
+  Verhalen 630 van 630.
+- AFGELEID: dat `GetInstanceInfo` in de open wereld het id van het continent geeft. NIET gemeten: niets in het spel gezien.
+- Gezien, niet veranderd: blijft het spel na middernacht aan, dan kan MH het verhaal van gisteren tonen tot je de kaart weer
+  bekijkt (`poiStoryCache` kent geen dag). En "Tal'aman" (Zuldazar) telt ook in het Engels als Atal'Aman.
+
 ## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — delves in andere talen: verhaal, plek en kamers herkend GEBOUWD, wacht op Robs blik
 Klus 11 van Sparring 21-12, deel 2 (eigen commit). Alleen Midnight, alleen op main. Geen nieuwe bestanden: `/reload` is genoeg.
 - `DelveBossShowcase.lua`: MH leest "Story Variant: ..." op de kaart nu in elke taal (`STORY_LABELS_LOCAL`). Een losse tekst
@@ -13,12 +31,11 @@ Klus 11 van Sparring 21-12, deel 2 (eigen commit). Alleen Midnight, alleen op ma
   blijft dus Engels.
 - GEMETEN (proef buiten het spel, clientteksten 12.1.7.71586): Engels oud = nieuw. Andere talen: verhaalregels 0 → 630 van 630
   (45 regels bij 14 delves), delve-plekken 4 tot 8 → 44 van 44, kamers 0 → 9 van 9.
-- Bekende rest: een Franse plek "Enclave Ombreuse" (The Umbral Locus) heet bijna als The Shadow Enclave en telt daarom mee.
+- De Franse plek "Enclave Ombreuse" (The Umbral Locus) telde nog mee: hersteld in klus 12, zie hierboven.
 - NIET gemeten: niets in het spel gezien, geen niet-Engelse client. Dat `C_Map.GetAreaInfo` daar dezelfde naam geeft als de
   minimap is AFGELEID.
-- VOORSTEL, niet gebouwd (verandert Engels): de kaart schrijft "Basalisk Blitz" en "Why Did it Have to Be Snakes?"; onze lijst
-  spelt ze anders, dus in het Engels vindt MH die twee verhalen niet. En de tekst "Bountiful Delve" kan als verhaal bewaard
-  worden (gezien in SavedVariables, 20 dec).
+- De voorstellen van hier ("Basalisk Blitz", "Why Did it Have to Be Snakes?" en "Bountiful Delve" als verhaal) zijn gebouwd in
+  klus 12, zie hierboven.
 
 ## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — vaste Engelse speltekst: tierset, cosmetics, Dundun, vault GEBOUWD, wacht op Robs blik
 Klus 11 van Sparring 21-12, deel 1. Alleen op main; geen release. Geen nieuwe bestanden: `/reload` is genoeg.

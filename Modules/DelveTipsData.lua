@@ -413,21 +413,34 @@ end
 
 local LEADING_ARTICLES = { "der ", "die ", "das ", "le ", "la ", "les ", "l'", "el ", "los ", "las ", "o ", "a ", "os ", "as ", "il ", "lo ", "gli ", "i " }
 
---- A translated delve name against a zone text. Stricter than namesMatch: the zone must hold the WHOLE delve name (minus a
---- leading article; the client writes both "Die Knardorinsel" and "Knardorinsel"). The other way round, a short zone name
---- that is only part of a delve name, made French Torghast ("Tourment") count as Torment's Rise. MEASURED 23 Dec 2026.
+--- Old places that carry a delve's name on some clients, by instance id (GetInstanceInfo, also in the open world). There
+--- the name alone cannot tell: Spanish calls both Skyhold's Circle of Glory and The Ring of Glory "Círculo de la Gloria".
+--- MEASURED 23 Dec 2026, wago AreaTable + UiMap 12.1.7.71586, all 8 clients: these are the only ones.
+local LOOKALIKE_INSTANCES = {
+	[1669] = true, [1753] = true, -- Argus, Seat of the Triumvirate: The Umbral Locus = frFR "Enclave Ombreuse"
+	[1479] = true, [2472] = true, -- Skyhold: Circle of Glory = esES "Círculo de la Gloria"
+	[1220] = true, [1646] = true, -- Broken Isles, Black Rook Hold: Raven's Glory = ruRU "Арена Славы Ворона"
+}
+
+--- A translated delve name against a zone text. Stricter than namesMatch: the WHOLE name must be the same, minus a leading
+--- article (the client writes both "Die Knardorinsel" and "Knardorinsel"). Part of a name is not enough: that made French
+--- Torghast ("Tourment") count as Torment's Rise and Russian Raven's Glory as The Ring of Glory. MEASURED 23 Dec 2026.
 local function localNameMatches(zoneStr, shown)
 	local function plain(s)
-		return (normalizeDelveName(s):gsub("\226\128\153", "'"):gsub("\194\160", " "))
-	end
-	local zone, name = plain(zoneStr), plain(shown)
-	for _, article in ipairs(LEADING_ARTICLES) do
-		if name:sub(1, #article) == article then
-			name = name:sub(#article + 1)
-			break
+		s = normalizeDelveName(s):gsub("\226\128\153", "'"):gsub("\194\160", " ")
+		for _, article in ipairs(LEADING_ARTICLES) do
+			if s:sub(1, #article) == article then
+				return s:sub(#article + 1)
+			end
 		end
+		return s
 	end
-	return name ~= "" and zone:find(name, 1, true) ~= nil
+	local name = plain(shown)
+	if name == "" or plain(zoneStr) ~= name then
+		return false
+	end
+	local instanceID = GetInstanceInfo and select(8, GetInstanceInfo())
+	return not (instanceID and LOOKALIKE_INSTANCES[instanceID])
 end
 
 local function CollectZoneStrings()

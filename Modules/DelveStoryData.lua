@@ -139,11 +139,13 @@ ns.DELVE_STORY_NAMES_LOCAL = {
 	23 Dec 2026: the world map tooltip ("Geschichtsvariation: <name>") does not always use the name from the table above.
 	These are the names that differ, MEASURED in wago UiWidgetStringSource 12.1.7.71586 (the rows whose English text is
 	"Story Variant: <a story we know>"). Without them the coach showed the name but did not recognise the story.
+	Two English ones as well: the map writes "Basalisk Blitz" (widget text 23126) and "Why Did it Have to Be Snakes?"
+	(21464). The player still sees the client's own spelling; this only links it to the story.
 ]]
 ns.DELVE_STORY_MAP_NAMES_LOCAL = {
 	ACADEMIC_ANTITOXIN = { "Ein wichtiges Gegengift", "Un antidote élémentaire", "Un antídoto elemental", "Um Antídoto Elementar", "Un antidoto elementare", "Стихийное противоядие" },
 	ARENA_CHAMPION = { "Campeões da Arena" },
-	BASILISK_BLITZ = { "Basiliskenblitz", "Bombardeo basilisco", "Batalha dos Basaliscos" },
+	BASILISK_BLITZ = { "Basalisk Blitz", "Basiliskenblitz","Bombardeo basilisco", "Batalha dos Basaliscos" },
 	CAPTURED_WILDLIFE = { "Vida salvaje capturada" },
 	CAUSTIC_CRUSH = { "Едкое сокрушение" },
 	DESCENT_OF_THE_HARANIR = { "Queda dos haranir" },
@@ -157,7 +159,7 @@ ns.DELVE_STORY_MAP_NAMES_LOCAL = {
 	TRAITOR_S_DUE = { "Schuld eines Verräters", "Il Prezzo del Traditore" },
 	TRAPPED = { "Un piège\194\160!" },
 	VENOMOUS_VAPORS = { "Ядовитые пары" },
-	WHY_D_IT_HAVE_TO_BE_SNAKES = { "Warum mussten es ausgerechnet Schlangen sein?", "Des serpents. Fallait que ce soit des serpents\194\160!", "¿Tenían que ser serpientes?", "Perché proprio dei serpenti?", "Ну почему именно змеи?" },
+	WHY_D_IT_HAVE_TO_BE_SNAKES = { "Why Did it Have to Be Snakes?", "Warum mussten es ausgerechnet Schlangen sein?", "Des serpents. Fallait que ce soit des serpents\194\160!", "¿Tenían que ser serpientes?", "Perché proprio dei serpenti?", "Ну почему именно змеи?" },
 }
 
 --- Kleine letters zoals de aanroepers ze maken (WoW's lower() raakt alleen A-Z; zelfde bewerking = zelfde sleutel).

@@ -35,6 +35,11 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 23 dec (delve-coach: verhaal van vandaag) — MIDNIGHT, `/reload` is genoeg
+- [ ] Dit is nieuw, ook in het Engels. Ga een Bountiful delve in zonder eerst op de kaart te kijken. In de delve-coach staat bij "Story vandaag" (Engels: "Today's story") nooit meer "Bountiful Delve". Weet MH het verhaal nog niet, dan vraagt hij je met je muis over de delve op de kaart te gaan.
+- [ ] Dit is nieuw, ook in het Engels. Zie je op de kaart bij Shadowguard Point het verhaal "Basalisk Blitz"? Ga er met je muis overheen en ga de delve in. De coach noemt dan als baas Disciple of Vashnik.
+- [ ] Dit is nieuw, ook in het Engels. Zie je op de kaart bij Twilight Crypts het verhaal "Why Did it Have to Be Snakes?"? Doe hetzelfde. De coach noemt dan als baas Replicating Venomborne.
+
 ## 23 dec (delves in andere talen) — MIDNIGHT, `/reload` is genoeg
 - [ ] Ga op de kaart met je muis over een delve en ga hem daarna in. De delve-coach toont nog gewoon de juiste delve en het verhaal van vandaag, zoals eerst. De fout zat alleen in andere talen; die kun jij niet zien.
 - [ ] Ben je in The Labyrinth of Kindo'jan? De pijl gaat nog steeds eerst naar de kisten in de kamer waar je staat.
