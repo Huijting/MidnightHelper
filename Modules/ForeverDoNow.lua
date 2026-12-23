@@ -309,8 +309,8 @@ local function StatName(k)
 	return k and (k:sub(1, 1) .. k:sub(2):lower()) or "?"
 end
 
---- One sentence for a stat def: "A, then B" or "A and B count the same", plus the Stamina tie when it applies.
-local function StatSentence(def, fmtKey)
+--- The order of a stat def: "A, then B" or "A and B count the same", with what comes before the stats.
+local function StatOrder(def)
 	local main = def and def.main
 	if not (main and main[1]) then
 		return nil
@@ -360,6 +360,16 @@ local function StatSentence(def, fmtKey)
 			lead = ns:L(def.lead == "heal" and "FDONOW_STAT_HEAL" or "FDONOW_STAT_SPELL")
 		end
 		order = ns:L("FDONOW_STATS_LEAD_FMT"):format(lead, order)
+	end
+	return order
+end
+ns.ForeverStatOrder = StatOrder -- 23 Dec 2026: also the stats line in "What to press" (ForeverHowToPlay.lua)
+
+--- One sentence for a stat def, plus the Stamina tie when it applies.
+local function StatSentence(def, fmtKey)
+	local order = StatOrder(def)
+	if not order then
+		return nil
 	end
 	local s = ns:L(fmtKey):format(order)
 	if def.stamTie then

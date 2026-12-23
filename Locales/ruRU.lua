@@ -6633,6 +6633,7 @@ ns._mhLocales.ruRU = {
 	TOOLLP_FDUNG_DESC = "Какие подземелья подходят вашему уровню, где вход и стрелка к нему.",
 	FDONOW_NOBAR_FMT = "Новое, но еще ни на одной панели: %s. Перетащите заклинание из книги заклинаний на панель.",
 	FDONOW_STATS_FMT = "Лучшие характеристики для вас сейчас: %s.",
+	FORDER_STATS_FMT = "Лучшие характеристики (%s): %s.",
 	FDONOW_STATS_TANK_FMT = "Когда вы танкуете: %s.",
 	FDONOW_STATS_THEN_FMT = "%s, затем %s",
 	FDONOW_STATS_EQUAL_FMT = "%s и %s одинаково важны",

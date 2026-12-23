@@ -5279,7 +5279,9 @@ local function RoleLabel(token, i)
 	local trList = tr and tr.ROLES and tr.ROLES[token]
 	local r = ROLES[token] and ROLES[token][i]
 	local title = (trList and trList[i] and trList[i].title) or (r and r.title) or "?"
-	return title:match("^(.-)%s*[:：]") or title
+	-- 23 Dec 2026: the wide colon first made plain, not in a set: a set works per byte, and one byte of it is also in the
+	-- Russian "К", so the Cat was cut to half a letter (found by the offline test of the stats line).
+	return (title:gsub("：", ":")):match("^(.-)%s*:") or title
 end
 
 --- The buttons to draw: { { i = role index, label = short title, icon = file id } }, or nil under 2 playable roles.
@@ -6097,6 +6099,10 @@ local function LayoutIcons(f, data)
 		iconRow(data.seq2)
 		y = y - 3
 	end
+	if data.stats then -- 23 Dec 2026: the best stats of the shown role (OrderData)
+		para(Clean(data.stats), 11, th.dim)
+		y = y - 3
+	end
 	if #data.situ > 0 and foldHeader("situ", ns:L("FORDER_H_SITU"), ns:L("FORDER_H_SITU"), #data.situ) then
 		y = y - 3
 	elseif #data.situ > 0 then
@@ -6210,14 +6216,32 @@ local function OrderData(token, early)
 	local view, viewWhy = RoleView(token, lvl)
 	data.roleView, data.roleToken = view, token
 	local body, why = OrderPanelLines(token, early, data, view)
+	-- 23 Dec 2026 (Rob via Sparring 21-12: "ja doe maar"): one line with the best stats of the role that is SHOWN, so it
+	-- moves with the role buttons. No role shown (the early block, the bare class order) = no sure row = no line. Without
+	-- the Stamina tie sentence: that one stays in "Do this now", this is one line.
+	local r = data.roleShown and ROLES[token] and ROLES[token][data.roleShown]
+	if not r then
+		data.statsWhy = "no line: no role is shown (the early block or the bare class order)"
+	elseif not (ns.ForeverRoleStatDef and ns.ForeverStatOrder) then
+		data.statsWhy = "no line: the stat tables are not loaded"
+	else
+		local ok, def, from = pcall(ns.ForeverRoleStatDef, token, r.band, r.form)
+		local okO, order = pcall(ns.ForeverStatOrder, ok and def or nil)
+		if ok and okO and order then
+			data.stats = ns:L("FORDER_STATS_FMT"):format(RoleLabel(token, data.roleShown), order)
+			data.statsWhy = tostring(from)
+		else
+			data.statsWhy = "no line: " .. tostring((not ok and def) or (not okO and order) or "this role has no row")
+		end
+	end
 	return data, body, why, viewWhy
 end
 
 --- 23 Dec 2026 (Rob via Sparring 21-12: "ik zou graag what to press erbij willen :)"): the same content for Twinmap's
 --- second screen (ForeverTwinmap.lua), as plain rows; also when our own panel is off. Keep on is the WHOLE list here, not
 --- "what you miss now": that screen stands still in a fight, and a buff that runs out there would stay hidden.
---- @return { level, title, role, auto, keepTitle, keep, orders, notes, situTitle, situ, foot, text, roles, picked } or
----   nil and why. roles = the role buttons our panel has now ({ i, label, shown }, empty = none); picked = the one you chose.
+--- @return { level, title, role, auto, keepTitle, keep, orders, notes, stats, situTitle, situ, foot, text, roles, picked }
+---   or nil and why. stats = the line with the best stats of the shown role, or nil. roles = the role buttons our panel has now ({ i, label, shown }, empty = none); picked = the one you chose.
 ---   A row = { name, spell = id, item = id, key, note }; a situ = { text, rows }; `text` only when nothing reads as keys.
 function ns.ForeverOrderInfo()
 	local token = PlayerToken()
@@ -6231,7 +6255,7 @@ function ns.ForeverOrderInfo()
 	local lvl = UnitLevel and UnitLevel("player") or 1
 	local out = { level = lvl, title = ns:L("FORDER_TITLE_FMT"):format(lvl), roleWhy = viewWhy, auto = not data.roleView,
 		role = data.roleShown and RoleLabel(token, data.roleShown) or nil, keep = {}, orders = {}, notes = {}, situ = {},
-		foot = {}, roles = {}, picked = data.roleView }
+		foot = {}, roles = {}, picked = data.roleView, stats = data.stats and Clean(data.stats) or nil }
 	for i, rb in ipairs(RoleButtonList(token, lvl) or {}) do
 		out.roles[i] = { i = rb.i, label = rb.label, shown = rb.i == data.roleShown }
 	end
@@ -6335,7 +6359,7 @@ local function OrderPanelUpdate()
 			or "Interface\\Buttons\\LockButton-Unlocked-Up")
 	end
 	local lvl = UnitLevel and UnitLevel("player") or 1
-	local head, text = ns:L("FORDER_TITLE_FMT"):format(lvl), Format(body)
+	local head, text = ns:L("FORDER_TITLE_FMT"):format(lvl), Format(body) .. (data.stats and ("\n" .. Format(data.stats)) or "")
 	if f._mhGameFont then
 		text = text:gsub("→", "->") -- the game's font has no arrow (Rob's empty squares, 28 Nov)
 	end
@@ -6640,6 +6664,10 @@ function ns.ForeverOrderSlash(arg)
 		print(P .. ("order panel: %s (setting: %s); %s"):format(ns.IsForeverOrderPanelOn() and "on" or "off",
 			mode == nil and "automatic" or (mode and "always on" or "off"), opWhy))
 		print(P .. opRoleWhy)
+		-- asked afresh, so it also answers when our own panel is off (Twinmap shows the same line)
+		local token = PlayerToken()
+		local data = token and OrderData(token)
+		print(P .. ("stats line: %s [%s]"):format(data and data.stats or "none", data and data.statsWhy or "no class yet"))
 		return
 	elseif arg == "roles on" or arg == "roles off" then
 		-- 4 Dec 2026: the role buttons, the same setting as the Keys & macros switch

@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 23 dec 2026 — Forever: beste stats per rol in What to press
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Speler ziet:    Onder de volgorde in "What to press" staat welke stats het beste zijn voor de rol die je bekijkt. Kies je een andere rol, dan verandert de regel mee. Ook in het Twinmap-paneel.
+- Knoplabels:     geen knop; de regel is FORDER_STATS_FMT
+- Commando's:     /mh order why (diagnose)
+- Spel:           Forever
+
 ## 23 dec 2026 — Forever Druid: buffs op voorbijgangers vanuit een vorm
 - Tag + commit:   geen tag
 - Status:         alleen op main

@@ -300,6 +300,7 @@ local function PressBlocks(info)
 	end
 	if info.text then
 		text(info.text)
+		text(info.stats, "dim")
 		trainer()
 		return blocks
 	end
@@ -310,6 +311,7 @@ local function PressBlocks(info)
 	for _, n in ipairs(info.notes) do
 		text(n)
 	end
+	text(info.stats, "dim") -- the best stats of the shown role, under its order
 	-- A situation: its spells with their keys, and under them the whole sentence as a text that wraps. A key that stands
 	-- in the row is not said again in the sentence ("Kick (E) stops it" -> "Kick stops it").
 	if #info.situ > 0 then
@@ -348,7 +350,7 @@ local function PressSign(info, no)
 		return "nothing: " .. tostring(no)
 	end
 	local out = { info.title, tostring(info.role), tostring(info.auto), tostring(info.text), tostring(info.keepTitle),
-		tostring(info.picked), tostring(info.train) }
+		tostring(info.picked), tostring(info.train), tostring(info.stats) }
 	for _, r in ipairs(info.roles) do
 		out[#out + 1] = r.i .. "=" .. r.label
 	end

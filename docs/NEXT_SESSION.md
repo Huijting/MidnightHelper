@@ -1,5 +1,26 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — Forever: beste stats per rol in "What to press", ook op Twinmap GEBOUWD, wacht op Robs test
+Klus 21 van Sparring 21-12. Alleen op main, alleen Forever. Geen nieuwe bestanden: `/reload` is genoeg.
+- **Eén regel onder de volgorde** (`FORDER_STATS_FMT`), klein en gedimd: "Best stats as Bear: Stamina, then Armor, then Agility." Hij hoort bij
+  de rol die getoond wordt, ook bij Automatic, en verandert mee met de rolknop. Op Twinmap dezelfde regel, als tekst die omloopt.
+- **"Do this now", de tooltip en de quest-hint volgen nog steeds de richting.** `ns.ForeverStatDef` is niet aangeraakt.
+- **Eén bron**: `ns.ForeverRoleStatDef(token, tree, form)` in `ForeverMainStats.lua` kiest een rij uit de bestaande tabellen, en
+  `ns.ForeverStatOrder` in `ForeverDoNow.lua` is het stuk van `StatSentence` dat de volgorde maakt. Geen tweede tabel.
+- **Welke rij**: Bear en Cat hun eigen Feral-rij; Prot Paladin zijn tank-rij; Prot Warrior de tank-rij van "When you tank"; geen eigen rij
+  (Arms, Fury, Rogue, Beast Mastery, Marksmanship) = de class-rij. Fury vóór Whirlwind toont Arms, dus ook de regel zegt Arms.
+- **Geen regel** als er geen rol getoond wordt: onder level 10 (het blok voor de eerste levels) en bij de kale class-volgorde (Druid zonder
+  richting en zonder vorm, of Feral die nog geen vorm kent). Daar is geen zekere rij: een lage Druid cast, maar zijn class-rij zegt Strength.
+- **De zin over Stamina bij gelijke stand** staat er bewust niet bij: die blijft in "Do this now". Zo blijft het één regel.
+- `/mh order why`: de regel, welke rij en waarom, of waarom er geen is. Werkt ook met ons paneel uit.
+- **Oude fout meegerepareerd** (`RoleLabel`): in het Russisch waren de rolnamen van de Cat en de Shadow Priest afgekapt tot een kapot teken, ook op
+  de rolknoppen.
+- Bijeffect op Twinmap: het paneel heeft hoogstens 30 blokken en deze regel is er één. Op volle schermen verliest daardoor soms één situatie
+  meer zijn spell-plaatje (test: 3992 i.p.v. 3156 situaties, over 6600 schermen). De zin met de toets blijft altijd staan.
+- GEMETEN buiten het spel, echte modules: 6600 schermen per taal, 8 talen, 0 fouten. "Do this now" is letterlijk gelijk aan ervoor.
+- NIET gemeten: niets in het spel gezien; hoe de regel eruitziet in ons eigen paneel (de lange caster-zinnen lopen daar over meer regels).
+- Vertalingen van ons (nl, de, fr, es, pt, ru).
+
 ## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — Forever Druid: Mark of the Wild en Thorns op een voorbijganger vanuit elke diervorm, en terug GEBOUWD, ✅ Rob getest in Bear, Cat en Travel
 Klus 20 van Sparring 21-12. Alleen op main, alleen Forever. Geen nieuwe bestanden: `/reload` buiten een gevecht is genoeg, de macro's
 worden daarna vanzelf herschreven.

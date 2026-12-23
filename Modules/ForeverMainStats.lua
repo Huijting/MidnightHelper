@@ -326,6 +326,25 @@ function ns.ForeverStatDef(token, as)
 	return stepped, role, (band and ("direction " .. band .. " (same as the class default)") or "class default (no direction chosen)") .. note
 end
 
+--- 23 Dec 2026 (Rob via Sparring 21-12: "ik realiseer me dat ik later meer gear moet meenemen als ik bv ga tanken en of
+--- healen"): the row of a ROLE, whatever this character's direction is, for the stats line in "What to press". Only that
+--- line asks this; "Do this now", the tooltip and the quest hint keep following the direction (ns.ForeverStatDef).
+--- @param band the role's talent tree (1-3); `form` = "bear" / "cat" for the two Feral roles
+--- @return def, which row and why (for /mh order why)
+function ns.ForeverRoleStatDef(token, band, form)
+	if token == "DRUID" and (form == "bear" or form == "cat") then
+		local def, _, from = ns.ForeverStatDef(token, form)
+		return def, "the " .. form .. " row (" .. from .. ")"
+	end
+	if token == "WARRIOR" and band == 3 then
+		return TANK.WARRIOR, "the tank row (Protection)" -- no BY_TREE row: it is the "When you tank" line of Do this now
+	end
+	local row = band and BY_TREE[token] and BY_TREE[token][band]
+	local def, note = ShamanAgilityStep(row or ns.FOREVER_MAIN_STATS[token])
+	return def, (row and ("the row of tree " .. band .. ", " .. tostring(row.role))
+		or ("the class row (tree " .. tostring(band) .. " has no row of its own)")) .. note
+end
+
 --- The tank def for Warrior/Paladin/Druid, else nil.
 function ns.ForeverTankStatDef(token)
 	return TANK[token]

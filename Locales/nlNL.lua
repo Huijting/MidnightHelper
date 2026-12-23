@@ -6605,6 +6605,7 @@ ns._mhLocales.nlNL = {
 	FCQ_ST_LATER_FMT = "Later. Hij begint bij %s, %s.",
 	FCQ_HOWTO_BTN = "\"Doe dit nu\" toont de volgende stap, met een knop voor de pijl (/mh classquest go).",
 	FDONOW_STATS_FMT = "Beste stats voor jou nu: %s.",
+	FORDER_STATS_FMT = "Beste stats als %s: %s.",
 	FDONOW_STATS_TANK_FMT = "Als je tankt: %s.",
 	FDONOW_STATS_THEN_FMT = "%s, dan %s",
 	FDONOW_STATS_EQUAL_FMT = "%s en %s tellen even zwaar",

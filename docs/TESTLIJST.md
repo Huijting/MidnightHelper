@@ -35,6 +35,15 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 23 dec (Beste stats per rol in What to press) — FOREVER, `/reload` is genoeg
+- [ ] Open What to press op je Druid. Onder de volgorde staat klein "Best stats as Cat: …" (of de rol die je ziet).
+- [ ] Klik op de Bear-knop: de regel wordt "Best stats as Bear: Stamina, then Armor, then Agility."
+- [ ] Klik op Restoration: de regel begint met healing, dan Intellect, dan Spirit.
+- [ ] Hetzelfde op Twinmap. De regel staat er helemaal en is niet afgekapt.
+- [ ] "Do this now" verandert niet als je op een rolknop klikt. Dat hoort zo: die volgt je richting.
+- [ ] Is het paneel niet te hoog geworden, en is de regel goed te lezen?
+- [ ] Klopt er iets niet? Typ `/mh order why` en stuur een screenshot.
+
 ## 23 dec (Druid: buffs op voorbijgangers vanuit een vorm) — FOREVER, `/reload` is genoeg
 ✅ GETEST 23 dec, avond (Rob via Sparring 21-12): *"buffen werkt in beer, kat en travel, en terug ook"*. De rest hieronder is nog open.
 - [x] In Bear, Cat en Travel Form: muis op een voorbijganger, één druk: je gaat uit de vorm en hij krijgt de buff.

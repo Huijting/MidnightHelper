@@ -26,6 +26,13 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Beste stats per rol in "What to press", ook op Twinmap (Forever; Rob, 23 dec) — ✅ JA (Rob via Sparring 21-12) · GEBOUWD 23 dec (klus 21) · wacht op Robs test
+- Robs vraag: *"wanneer ik een andere spec kies in what to press dan blift de best stats adviece het zelfde in do this now, klopt dat ?"*
+- Robs ja op één regel per rol in What to press: *"ja doe maar , ik twijfel omdat ik dit heb, zie screen, en ik veel in feral vecht nu op te levelen, ik realiseer me dat ik later meer gear moet meenemen als ik bv ga tanken en of healen"*
+- "Do this now", de tooltip en de quest-hint blijven de richting volgen.
+- Waar: `ns.ForeverRoleStatDef` in `Modules/ForeverMainStats.lua`, getoond via `Modules/ForeverHowToPlay.lua` en `Modules/ForeverTwinmap.lua`. Test: TESTLIJST "23 dec (Beste stats per rol in What to press)".
+- Spel: F · Voor wie: N+V (AFGELEID).
+
 ### Paneel "What to press" op het tweede scherm van Twinmap (Forever; Rob, 23 dec) — ✅ JA (Rob via Sparring 21-12) · GEBOUWD 23 dec · ✅ Rob 23 dec: staat er en werkt, met spell-plaatjes
 - Robs woorden, bij een screenshot van de feed: *"ja, Do this now staat er nu bij zie screen, ik zou graag what to press erbij willen :)"*
 - De feed "Do this now" blijft zoals hij is. Rob: *"Ik vind die grote voor die sleeping bag eigenlijk best wel goed, want die valt echt super op, en die moeten we dus eigenlijk gebruiken."*

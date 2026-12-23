@@ -9819,6 +9819,7 @@ ns._mhLocales.enUS = {
 	-- "Do this now": best stats for you now (ForeverDoNow.lua, 16 Nov 2026). %s = the order; stat names come from the
 	-- client (SPELL_STAT1_NAME …).
 	FDONOW_STATS_FMT = "Best stats for you now: %s.",
+	FORDER_STATS_FMT = "Best stats as %s: %s.",
 	FDONOW_STATS_TANK_FMT = "When you tank: %s.",
 	FDONOW_STATS_THEN_FMT = "%s, then %s",
 	FDONOW_STATS_EQUAL_FMT = "%s and %s count the same",
