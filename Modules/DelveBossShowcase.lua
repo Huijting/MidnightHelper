@@ -786,6 +786,44 @@ local function IsGenericStoryName(name)
 	return false
 end
 
+--- The label in front of the story name in the map tooltip, lower-cased the way string.lower does it. MEASURED 23 Dec 2026
+--- in wago UiWidgetStringSource 12.1.7.71586 (119 rows "Story Variant: ..."). nil on an English client.
+local STORY_LABELS_LOCAL = ({
+	deDE = { "geschichtsvariation" },
+	frFR = { "variante d’histoire" },
+	esES = { "variante de historia" },
+	esMX = { "variante de historia", "variación de historia" },
+	ptBR = { "variante da história" },
+	itIT = { "variante della storia" },
+	ruRU = { "Вариант сюжета", "вариант сюжета" },
+})[(GetLocale and GetLocale()) or "enUS"]
+
+--- The story name from a "Story Variant: <name>" tooltip line (colour codes already gone), or nil for any other line.
+local function StoryVariantFromLine(clean)
+	local key = clean:lower()
+	local hit = key:find("story", 1, true) and key:find("variant", 1, true)
+	if not hit and STORY_LABELS_LOCAL then
+		for _, label in ipairs(STORY_LABELS_LOCAL) do
+			if key:find(label, 1, true) == 1 then
+				hit = true
+				break
+			end
+		end
+	end
+	if not hit then
+		return nil
+	end
+	local variant = clean:match(":%s*(.+)$")
+	return variant ~= "" and variant or nil
+end
+
+--- The filters in IsGenericStoryName know English steps ("Speak with ...", "... defeated", "(Optional) ..."). On another
+--- client such a step passed them and could be shown as today's story. There a loose text only counts as a story when it
+--- is one of Blizzard's own story names (DelveStoryData.lua); the labelled tooltip line needs no such check.
+local function IsUnprovenStory(clean)
+	return STORY_LABELS_LOCAL ~= nil and not (ns.DelveStoryEnglishName and ns.DelveStoryEnglishName(clean))
+end
+
 local activeDelveStorySnapshot = {}
 
 local function StoreDelveStorySnapshot(entryId, storyName, bossEntry, bossIndex)
@@ -1019,14 +1057,10 @@ local function ExtractStoryVariantFromTooltip(tip)
 		local lineObj = _G[tipName .. "TextLeft" .. i]
 		local text = lineObj and lineObj.GetText and lineObj:GetText()
 		if CanAccessText(text) then
-			local clean = StripColorCodes(text)
-			-- We look for "Story Variant: X" (most clients keep this in English).
-			local key = clean:lower()
-			if key:find("story", 1, true) and key:find("variant", 1, true) then
-				local variant = clean:match(":%s*(.+)$")
-				if variant and variant ~= "" then
-					return entryId, variant
-				end
+			-- We look for "Story Variant: X", in the client's own language.
+			local variant = StoryVariantFromLine(StripColorCodes(text))
+			if variant then
+				return entryId, variant
 			end
 		end
 	end
@@ -1040,13 +1074,9 @@ local function ExtractStoryVariantFromTooltipLines(lines)
 	for _, line in ipairs(lines) do
 		local left = line and (line.leftText or line.left or line.text)
 		if CanAccessText(left) then
-			local clean = StripColorCodes(left)
-			local key = clean:lower()
-			if key:find("story", 1, true) and key:find("variant", 1, true) then
-				local variant = clean:match(":%s*(.+)$")
-				if variant and variant ~= "" then
-					return variant
-				end
+			local variant = StoryVariantFromLine(StripColorCodes(left))
+			if variant then
+				return variant
 			end
 		end
 	end
@@ -1277,14 +1307,10 @@ function ns.HookDelveStoryTooltip()
 			for _, line in ipairs(lines) do
 				local left = line and (line.leftText or line.left or line.text)
 				if CanAccessText(left) then
-					local clean = StripColorCodes(left)
-					local key = clean:lower()
-					if key:find("story", 1, true) and key:find("variant", 1, true) then
-						local variant = clean:match(":%s*(.+)$")
-						if variant and variant ~= "" then
-							CacheVariantForPoiId(poiId, variant, "tooltip-data")
-							return
-						end
+					local variant = StoryVariantFromLine(StripColorCodes(left))
+					if variant then
+						CacheVariantForPoiId(poiId, variant, "tooltip-data")
+						return
 					end
 				end
 			end
@@ -1328,7 +1354,7 @@ function ns.CacheDelveStoryFromAreaPoi(poiId, pInfo)
 	for _, field in ipairs({ pInfo.description, pInfo.name }) do
 		if CanAccessText(field) then
 			local clean = StripColorCodes(field)
-			if clean ~= "" and not IsGenericStoryName(clean) then
+			if clean ~= "" and not IsGenericStoryName(clean) and not IsUnprovenStory(clean) then
 				SetPersistedDelveStory(entryId, clean)
 				return
 			end
@@ -1456,7 +1482,7 @@ local function CollectMapPoiStoryCandidates(entryId)
 		end
 	end
 	push(GetPersistedDelveStory(entryId))
-	if out[1] then
+	if out[1] and not IsUnprovenStory(out[1]) then
 		SetPersistedDelveStory(entryId, out[1])
 	end
 	if #out == 0 and poiStoryCache[entryId] then
@@ -1751,6 +1777,17 @@ function ns.GetActiveDelveStoryName()
 	local entry = ns.GetActiveDelveTipEntryForPlayer and ns.GetActiveDelveTipEntryForPlayer()
 	local poi = entry and entry.id and CollectMapPoiStoryCandidates(entry.id) or {}
 	local pri, sec = CollectScenarioStoryCandidates()
+	if STORY_LABELS_LOCAL then
+		for _, list in ipairs({ poi, pri, sec }) do
+			for _, text in ipairs(list) do
+				if not IsUnprovenStory(text) then
+					return text
+				end
+			end
+		end
+		-- A story too new for our list: only the labelled tooltip line may name it.
+		return entry and entry.id and GetPersistedDelveStory(entry.id) or nil
+	end
 	return poi[1] or pri[1] or sec[1]
 end
 
@@ -1845,7 +1882,7 @@ function ns.ResolveDelveStoryBoss(entryId)
 		for _, text in ipairs(list) do
 			if CanAccessText(text) then
 				local clean = StripColorCodes(text)
-				if clean ~= "" and not IsGenericStoryName(clean) then
+				if clean ~= "" and not IsGenericStoryName(clean) and (list == cachedList or not IsUnprovenStory(clean)) then
 					return clean, nil, nil
 				end
 			end

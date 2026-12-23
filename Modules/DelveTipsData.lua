@@ -411,6 +411,25 @@ local function namesMatch(a, b)
 	return false
 end
 
+local LEADING_ARTICLES = { "der ", "die ", "das ", "le ", "la ", "les ", "l'", "el ", "los ", "las ", "o ", "a ", "os ", "as ", "il ", "lo ", "gli ", "i " }
+
+--- A translated delve name against a zone text. Stricter than namesMatch: the zone must hold the WHOLE delve name (minus a
+--- leading article; the client writes both "Die Knardorinsel" and "Knardorinsel"). The other way round, a short zone name
+--- that is only part of a delve name, made French Torghast ("Tourment") count as Torment's Rise. MEASURED 23 Dec 2026.
+local function localNameMatches(zoneStr, shown)
+	local function plain(s)
+		return (normalizeDelveName(s):gsub("\226\128\153", "'"):gsub("\194\160", " "))
+	end
+	local zone, name = plain(zoneStr), plain(shown)
+	for _, article in ipairs(LEADING_ARTICLES) do
+		if name:sub(1, #article) == article then
+			name = name:sub(#article + 1)
+			break
+		end
+	end
+	return name ~= "" and zone:find(name, 1, true) ~= nil
+end
+
 local function CollectZoneStrings()
 	local out = {}
 	local function add(s)
@@ -453,6 +472,13 @@ local function ZoneMatchesDelveEntry(zoneStr, entry)
 		return false, 0
 	end
 	if namesMatch(zoneStr, entry.rosterName) then
+		return true, 4
+	end
+	-- 23 Dec 2026: rosterName is English. On another client the zone text is the delve's name in that language, the one
+	-- our language pack shows too (nameKey). Before this only the Labyrinth, with its own aliases, was recognised there.
+	local shown = ns:GetDelveTipDisplayName(entry)
+	-- By client language, not by "shown differs": French writes Atal’Aman with another apostrophe than our pack.
+	if GetLocale and GetLocale() ~= "enUS" and GetLocale() ~= "enGB" and localNameMatches(zoneStr, shown) then
 		return true, 4
 	end
 	if type(entry.zoneAliases) == "table" then

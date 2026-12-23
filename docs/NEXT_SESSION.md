@@ -1,5 +1,25 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — delves in andere talen: verhaal, plek en kamers herkend GEBOUWD, wacht op Robs blik
+Klus 11 van Sparring 21-12, deel 2 (eigen commit). Alleen Midnight, alleen op main. Geen nieuwe bestanden: `/reload` is genoeg.
+- `DelveBossShowcase.lua`: MH leest "Story Variant: ..." op de kaart nu in elke taal (`STORY_LABELS_LOCAL`). Een losse tekst
+  (een queststap als "Sprecht mit Valeera") telt buiten het Engels alleen als verhaal als we de naam kennen.
+- `DelveStoryData.lua`: 17 verhalen heten op de kaart anders dan in het gesprek; die namen staan in
+  `DELVE_STORY_MAP_NAMES_LOCAL`. Nieuw verhaal in het spel: ook daar kijken.
+- `DelveTipsData.lua`: de delve waar je staat werd buiten het Engels bijna nooit herkend (alleen het Labyrinth), want er werd
+  met de Engelse naam vergeleken. Nu ook met de naam uit ons taalpakket. De plek moet de hele delvenaam bevatten: andersom
+  werd Frans Torghast ("Tourment") een delve.
+- `DelveChestData.lua`: kamers van het Labyrinth via AreaTable-id (`ROOM_AREA`). De Flooded Chamber staat niet in AreaTable en
+  blijft dus Engels.
+- GEMETEN (proef buiten het spel, clientteksten 12.1.7.71586): Engels oud = nieuw. Andere talen: verhaalregels 0 → 630 van 630
+  (45 regels bij 14 delves), delve-plekken 4 tot 8 → 44 van 44, kamers 0 → 9 van 9.
+- Bekende rest: een Franse plek "Enclave Ombreuse" (The Umbral Locus) heet bijna als The Shadow Enclave en telt daarom mee.
+- NIET gemeten: niets in het spel gezien, geen niet-Engelse client. Dat `C_Map.GetAreaInfo` daar dezelfde naam geeft als de
+  minimap is AFGELEID.
+- VOORSTEL, niet gebouwd (verandert Engels): de kaart schrijft "Basalisk Blitz" en "Why Did it Have to Be Snakes?"; onze lijst
+  spelt ze anders, dus in het Engels vindt MH die twee verhalen niet. En de tekst "Bountiful Delve" kan als verhaal bewaard
+  worden (gezien in SavedVariables, 20 dec).
+
 ## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — vaste Engelse speltekst: tierset, cosmetics, Dundun, vault GEBOUWD, wacht op Robs blik
 Klus 11 van Sparring 21-12, deel 1. Alleen op main; geen release. Geen nieuwe bestanden: `/reload` is genoeg.
 - `TierSet.lua`: de bonusregel gaat nu ook via `ITEM_SET_BONUS` en `ITEM_SET_BONUS_GRAY` van de client. Beide zijn nodig: fr
@@ -35,9 +55,8 @@ Klus 10 van Sparring 21-12. Alleen op main; geen release. Geen nieuwe bestanden:
 - `lint_addon.py` [36], zacht: tooltiptekst vergeleken met een vast Engels woord. Bekende plekken staan in
   `_ENGLISH_TIP_KNOWN`; repareer je er een, haal hem daar weg.
 - NIET gemeten: niets in het spel gezien, geen niet-Engelse client.
-- Nog open: DelveBossShowcase (verhaalvariant en queststap), DelveChestData (kamernamen), DelveHistory (reserve via de
-  tracker), OmniumFolio (laatste reserve), ForeverWinterVeil (questtitel; datum vangt op). TierSet, VaultAdvisor, Retrospective,
-  Profession en de Engelse "al verzameld"-regel van Openables zijn afgehandeld: zie het blok van klus 11 hierboven.
+- Nog open: DelveHistory (reserve via de tracker), OmniumFolio (laatste reserve), ForeverWinterVeil (questtitel; datum vangt
+  op). De andere voorstellen van hier zijn afgehandeld: zie de twee blokken van klus 11 hierboven.
 
 ## ▶▶▶ 23 dec (Bouwchat 23-12) — boodschappenlijst: itemnamen in de taal van de speler HERSTELD (alleen Midnight), wacht op Robs blik
 Vondst van de site-chat, via Sparring 21-12 (klus 9). Alleen op main; geen release. Geen nieuwe bestanden: `/reload` is genoeg.

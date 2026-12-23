@@ -135,6 +135,31 @@ ns.DELVE_STORY_NAMES_LOCAL = {
 	WHY_D_IT_HAVE_TO_BE_SNAKES = { "Warum ausgerechnet Schlangen?", "Fallait que ce soit des serpents\194\160!", "¿Por qué serpientes?", "¿Por qué tenían que ser serpientes?", "Por que Tinha que Ser Cobras?", "Ma perché proprio i serpenti?", "Только не змеи!" },
 }
 
+--[[
+	23 Dec 2026: the world map tooltip ("Geschichtsvariation: <name>") does not always use the name from the table above.
+	These are the names that differ, MEASURED in wago UiWidgetStringSource 12.1.7.71586 (the rows whose English text is
+	"Story Variant: <a story we know>"). Without them the coach showed the name but did not recognise the story.
+]]
+ns.DELVE_STORY_MAP_NAMES_LOCAL = {
+	ACADEMIC_ANTITOXIN = { "Ein wichtiges Gegengift", "Un antidote élémentaire", "Un antídoto elemental", "Um Antídoto Elementar", "Un antidoto elementare", "Стихийное противоядие" },
+	ARENA_CHAMPION = { "Campeões da Arena" },
+	BASILISK_BLITZ = { "Basiliskenblitz", "Bombardeo basilisco", "Batalha dos Basaliscos" },
+	CAPTURED_WILDLIFE = { "Vida salvaje capturada" },
+	CAUSTIC_CRUSH = { "Едкое сокрушение" },
+	DESCENT_OF_THE_HARANIR = { "Queda dos haranir" },
+	EGGSPLOSIVE_GROWTH = { "Ei-xplosives Wachstum" },
+	INFILTRATE_AND_AMELIORATE = { "Проникай, совершенствуй" },
+	LEYLINE_TECHNICIAN = { "Técnico de linha do meridiano" },
+	MIRROR_SHINE = { "Brilho espelhado" },
+	OGRE_POWERED = { "Ogro potencializado" },
+	PARTY_CRASHER = { "Imbucati" },
+	SPEAKING_THEIR_LANGUAGE = { "Понятным им языком" },
+	TRAITOR_S_DUE = { "Schuld eines Verräters", "Il Prezzo del Traditore" },
+	TRAPPED = { "Un piège\194\160!" },
+	VENOMOUS_VAPORS = { "Ядовитые пары" },
+	WHY_D_IT_HAVE_TO_BE_SNAKES = { "Warum mussten es ausgerechnet Schlangen sein?", "Des serpents. Fallait que ce soit des serpents\194\160!", "¿Tenían que ser serpientes?", "Perché proprio dei serpenti?", "Ну почему именно змеи?" },
+}
+
 --- Kleine letters zoals de aanroepers ze maken (WoW's lower() raakt alleen A-Z; zelfde bewerking = zelfde sleutel).
 local function StoryLow(name)
 	return (name:lower():gsub("^%s+", ""):gsub("%s+$", ""))
@@ -156,6 +181,15 @@ for suffix, names in pairs(ns.DELVE_STORY_NAMES_LOCAL) do
 		local low = StoryLow(n)
 		if ns.DELVE_STORY_TIP[low] == nil then
 			ns.DELVE_STORY_TIP[low] = key
+		end
+	end
+end
+
+for suffix, names in pairs(ns.DELVE_STORY_MAP_NAMES_LOCAL) do
+	for _, n in ipairs(names) do
+		local low = StoryLow(n)
+		if ns.DELVE_STORY_TIP[low] == nil then
+			ns.DELVE_STORY_TIP[low] = "DELVE_STORY_" .. suffix
 		end
 	end
 end

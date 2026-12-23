@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 23 dec 2026 — de delve-coach werkt in elke taal
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Speler ziet:    Met een niet-Engelse client herkent MH nu in welke delve je staat en welk verhaal er vandaag is. In The Labyrinth of Kindo'jan gaat de pijl eerst naar de kisten in de kamer waar je staat.
+- Knoplabels:     geen
+- Commando's:     geen
+- Spel:           Midnight
+
 ## 23 dec 2026 — cosmetics die je al hebt vallen weg, en tierset en vault in elke taal
 - Tag + commit:   geen tag
 - Status:         alleen op main

@@ -35,6 +35,10 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 23 dec (delves in andere talen) — MIDNIGHT, `/reload` is genoeg
+- [ ] Ga op de kaart met je muis over een delve en ga hem daarna in. De delve-coach toont nog gewoon de juiste delve en het verhaal van vandaag, zoals eerst. De fout zat alleen in andere talen; die kun jij niet zien.
+- [ ] Ben je in The Labyrinth of Kindo'jan? De pijl gaat nog steeds eerst naar de kisten in de kamer waar je staat.
+
 ## 23 dec (cosmetics die je al hebt) — BEIDE SPELLEN, `/reload` is genoeg
 - [ ] Dit is nieuw, ook in het Engels. Heb je een cosmetic in je tas die je moet gebruiken om het uiterlijk te krijgen, en staat er in de tooltip "You've collected this appearance"? Dan biedt MH hem niet meer aan om te leren. Staat er "You haven't collected this appearance", dan biedt MH hem nog wel aan.
 

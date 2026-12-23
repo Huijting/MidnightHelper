@@ -330,6 +330,33 @@ function ns.IsDelveChestDone(chest)
 	return done and true or false
 end
 
+--- The Labyrinth's rooms by AreaTable id (parent 16913), MEASURED 23 Dec 2026 in wago 12.1.7.71586. The Flooded Chamber is
+--- not an area in the game's own list, so it has no name in other languages either.
+local ROOM_AREA = {
+	["Chamber of Rites"] = 17025,
+	["Reliquary"] = 17026,
+	["Central Chamber"] = 17027,
+	["The Catacombs"] = 17028,
+	["Halazzi's Lair"] = 17029,
+	["Jan'alai's Refuge"] = 17030,
+	["Akil'zon's Roost"] = 17031,
+	["Nalorakk's Rest"] = 17032,
+	["The Cave Towers"] = 17033,
+}
+local ENGLISH_CLIENT = ({ enUS = true, enGB = true })[(GetLocale and GetLocale()) or "enUS"] == true
+
+--- The room's name as this client shows it (the minimap's subzone text); our own English name when there is none.
+local function RoomName(room)
+	local area = not ENGLISH_CLIENT and room and ROOM_AREA[room]
+	if area and C_Map and C_Map.GetAreaInfo then
+		local ok, name = pcall(C_Map.GetAreaInfo, area)
+		if ok and type(name) == "string" and name ~= "" then
+			return name
+		end
+	end
+	return room
+end
+
 --- The chests still worth walking to here, nearest first.
 --- @return table list, number|nil mapID, number total, number unknown
 function ns.GetOpenDelveChests()
@@ -363,7 +390,7 @@ function ns.GetOpenDelveChests()
 	skipped = skipped and skipped.mapID == mapID and skipped or nil
 	-- The room you stand in (the minimap's subzone text, "Chamber of Rites", "Central Chamber" - GEMETEN in Rob's video
 	-- 15 Oct). The Labyrinth only opens the rooms a run picks, so a chest in THIS room is one you can certainly reach.
-	-- English names only: on another client language no chest matches and the route stays nearest-first.
+	-- Other client languages: RoomName gives the room's name there (23 Dec 2026; before, no chest matched).
 	local here
 	if GetSubZoneText then
 		local okZ, z = pcall(GetSubZoneText)
@@ -379,7 +406,7 @@ function ns.GetOpenDelveChests()
 	here = Norm(here)
 	local knownRoom = false
 	for i = 1, #chests do
-		if here and Norm(chests[i].room) == here then
+		if here and Norm(RoomName(chests[i].room)) == here then
 			knownRoom = true
 			break
 		end
@@ -406,7 +433,7 @@ function ns.GetOpenDelveChests()
 				d = dx * dx + dy * dy -- squared: we only ever compare these
 			end
 			open[#open + 1] = { x = c.x, y = c.y, quest = c.quest, index = i, dist = d, room = c.room,
-				inRoom = knownRoom and Norm(c.room) == here or nil,
+				inRoom = knownRoom and Norm(RoomName(c.room)) == here or nil,
 				-- Rob's run, 19 Oct 2026 (videos B-D): the arrow sat on Flooded Chamber chests for ~40 minutes; that room
 				-- is behind an ice wall that needs the Fiery Hexmask. Its chests now come after every other open chest.
 				flooded = c.room == "Flooded Chamber" or nil,
@@ -590,7 +617,7 @@ local function PointAtNearest(announce)
 		-- You stand in a room we know, and its chests are all done: say so, because the next one sits in a room this
 		-- run may not open (Rob, 15 Oct, in the Catacombs: the arrow sent him to the Cave Towers' water chest).
 		elseif hereRoom and not c.inRoom then
-			print(("   %s"):format((ns:L("DELVE_CHEST_ROOM_DONE")):format(hereRoom, c.room or "?")))
+			print(("   %s"):format((ns:L("DELVE_CHEST_ROOM_DONE")):format(hereRoom, RoomName(c.room) or "?")))
 		end
 		-- Say it out loud when a chest's state is unreadable. The route then walks you
 		-- past something you may already have opened, and a player who is not told that
