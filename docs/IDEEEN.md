@@ -26,7 +26,13 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Paneel "What to press" op het tweede scherm van Twinmap (Forever; Rob, 23 dec) — ✅ JA (Rob via Sparring 21-12) · GEBOUWD 23 dec · wacht op Robs test
+### Rolknoppen in onze Twinmap-panelen (Forever; Rob, 23 dec) — ✅ JA (Rob via Sparring 21-12) · GEBOUWD 23 dec (klus 19) · wacht op Robs test
+- Robs woorden, bij een screenshot van het paneel: *"What to press staat er nu ook bij, zie screen, alleen waar we nu tegenaan lopen: op het moment dat ik wat de press wil weghalen van mijn gewone scherm (want we hebben natuurlijk nu het extra scherm), dan kan ik niet meer kiezen tussen beer, kat, healer en die andere vorm. Nou zag ik dat, wanneer ik ga kijken bij de guide in Twinmap, dat ik wel daaraan kan klikken, dat ik een stap terug of verder kan, of overslaan kan kiezen. [...] Kunnen wij dat ook?"*
+- Gebouwd: rolknoppen in "What to press" en "Next boss", een knop naar de trainer, en de uitleg onder "When needed" is niet meer afgekapt.
+- Waar: `Modules/ForeverTwinmap.lua`. Test: TESTLIJST "23 dec (knoppen in de Twinmap-panelen + hele uitleg)".
+- Spel: F · Voor wie: N+V (AFGELEID), alleen wie Twinmap heeft.
+
+### Paneel "What to press" op het tweede scherm van Twinmap (Forever; Rob, 23 dec) — ✅ JA (Rob via Sparring 21-12) · GEBOUWD 23 dec · ✅ Rob 23 dec: staat er en werkt, met spell-plaatjes
 - Robs woorden, bij een screenshot van de feed: *"ja, Do this now staat er nu bij zie screen, ik zou graag what to press erbij willen :)"*
 - De feed "Do this now" blijft zoals hij is. Rob: *"Ik vind die grote voor die sleeping bag eigenlijk best wel goed, want die valt echt super op, en die moeten we dus eigenlijk gebruiken."*
 - Gebouwd: `Modules/ForeverTwinmap.lua` + `ns.ForeverOrderInfo` in `Modules/ForeverHowToPlay.lua`. Test: TESTLIJST "23 dec (What to press op Twinmap + drie foutjes)".

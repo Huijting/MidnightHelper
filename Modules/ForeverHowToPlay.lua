@@ -6216,7 +6216,8 @@ end
 --- 23 Dec 2026 (Rob via Sparring 21-12: "ik zou graag what to press erbij willen :)"): the same content for Twinmap's
 --- second screen (ForeverTwinmap.lua), as plain rows; also when our own panel is off. Keep on is the WHOLE list here, not
 --- "what you miss now": that screen stands still in a fight, and a buff that runs out there would stay hidden.
---- @return { level, title, role, auto, keepTitle, keep, orders, notes, situTitle, situ, foot, text } or nil and why.
+--- @return { level, title, role, auto, keepTitle, keep, orders, notes, situTitle, situ, foot, text, roles, picked } or
+---   nil and why. roles = the role buttons our panel has now ({ i, label, shown }, empty = none); picked = the one you chose.
 ---   A row = { name, spell = id, item = id, key, note }; a situ = { text, rows }; `text` only when nothing reads as keys.
 function ns.ForeverOrderInfo()
 	local token = PlayerToken()
@@ -6230,7 +6231,10 @@ function ns.ForeverOrderInfo()
 	local lvl = UnitLevel and UnitLevel("player") or 1
 	local out = { level = lvl, title = ns:L("FORDER_TITLE_FMT"):format(lvl), roleWhy = viewWhy, auto = not data.roleView,
 		role = data.roleShown and RoleLabel(token, data.roleShown) or nil, keep = {}, orders = {}, notes = {}, situ = {},
-		foot = {} }
+		foot = {}, roles = {}, picked = data.roleView }
+	for i, rb in ipairs(RoleButtonList(token, lvl) or {}) do
+		out.roles[i] = { i = rb.i, label = rb.label, shown = rb.i == data.roleShown }
+	end
 	if not data.seq or #data.seq + #data.keep + #data.situ == 0 then
 		out.text = Clean(body)
 		return out

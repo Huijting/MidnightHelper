@@ -35,6 +35,16 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 23 dec (knoppen in de Twinmap-panelen + hele uitleg) — FOREVER, `/reload` is genoeg
+Je hebt de Twinmap-app op je tweede scherm nodig. Een klik in een gevecht wacht tot het gevecht voorbij is (hoogstens 60 seconden).
+- [ ] Zet What to press in het spel uit. In het paneel op Twinmap staan bovenaan knoppen: Bear, Cat, Balance, Restoration. Klik op Bear: de lijst wisselt, en voor Bear staat een ✓. Zie je het ✓-teken goed?
+- [ ] Er staat nu ook een knop "Automatic". Klik erop: MH kiest de rol weer zelf en de knop is weg.
+- [ ] Zet What to press in het spel weer aan. Daar staat dezelfde rol als op Twinmap.
+- [ ] Kijk onder "When needed": elke uitleg staat er nu helemaal, over meer regels, onder de spell met zijn toets. Is er nog iets afgekapt? Stuur een screenshot.
+- [ ] Kun je iets leren bij je trainer? Dan staat onderaan "Take me to my trainer". Klik erop: in het spel wijst de pijl naar je trainer.
+- [ ] In een dungeon, paneel "Next boss": knoppen Tank, Healer en Damage. Klik er een: de tip wisselt mee.
+- [ ] Doet een knop niets? Typ `/mh twinmap` en stuur een screenshot. Daar staat de laatste klik en wat ermee gebeurde.
+
 ## 23 dec (Tools, Alle commando's en Wat is wat in de nieuwe stijl) — FOREVER, `/reload` is genoeg
 Typ `/mh` en klik op het tandwiel rechtsboven. Rechts onderaan staan de knoppen van deze drie pagina's.
 - [ ] Klik op Tools. Je ziet drie kaarten, met per tool uitleg en een knop. Is dit de sfeer die je bedoelde? Stuur een screenshot.
@@ -67,8 +77,9 @@ Typ `/mh` en klik op het tandwiel rechtsboven. Rechts onderaan staan de knoppen 
 
 ## 23 dec (What to press op Twinmap + drie foutjes) — FOREVER, `/reload` is genoeg
 Voor de eerste vijf punten heb je de addon Twinmap én de Twinmap-app op je tweede scherm nodig.
-- [ ] In de Twinmap-app: Edit layout > Add panel > From your addons > "What to press" van Midnight Helper. Je ziet je rol, "Keep on", de volgorde met je toetsen en "When needed". Stuur een screenshot.
-- [ ] Staat er een plaatje bij de spells, of alleen de naam? Dat kon ik niet uitzoeken.
+✅ GEZIEN 23 dec (Rob via Sparring 21-12): het paneel staat op Twinmap en werkt, met spell-plaatjes. De rest blijft open.
+- [x] In de Twinmap-app: Edit layout > Add panel > From your addons > "What to press" van Midnight Helper. Je ziet je rol, "Keep on", de volgorde met je toetsen en "When needed". Stuur een screenshot.
+- [x] Staat er een plaatje bij de spells, of alleen de naam? Ja, er staan plaatjes.
 - [ ] Vergelijk met What to press in het spel: zelfde volgorde en zelfde toetsen? Bij "Keep on" staat op Twinmap altijd de hele lijst. Dat hoort zo, want in een gevecht staat het stil.
 - [ ] Kies in het spel een andere rol (bijvoorbeeld Bear in plaats van Cat). Na een paar tellen staat die rol ook op Twinmap.
 - [ ] Is het paneel leeg of klopt er iets niet: typ `/mh twinmap` en stuur een screenshot van het stuk "Panel What to press".

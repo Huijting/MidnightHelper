@@ -6667,6 +6667,7 @@ ns._mhLocales.ruRU = {
 	FTWIN_BOSS_EMPTY = "Войдите в подземелье или рейд из путеводителя по боссам Midnight Helper. Здесь появится следующий босс.",
 	FTWIN_PRESS_ABOUT = "Порядок для вашего уровня с вашими клавишами, что держать включённым и что нажимать, когда нужно. В бою здесь ничего не меняется.",
 	FTWIN_PRESS_EMPTY = "Пока показывать нечего: Midnight Helper не нашёл ни одного заклинания из вашего порядка с клавишей.",
+	FTWIN_BTN_AUTO = "Автоматически",
 	FTWIN_BOSS_HINT_FMT = "Twinmap может показать это на втором экране: Edit layout > Add panel > From your addons > %s.",
 	FDONOW_TALENT_FMT = "Для %s: %s (талант, не раньше %d-го уровня)",
 	FDONOW_TOOL_FMT = "%s: у вас еще нет предмета \"%s\" (%s).",

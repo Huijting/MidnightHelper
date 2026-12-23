@@ -1,5 +1,25 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — Forever: rolknoppen en trainerknop in onze Twinmap-panelen, uitleg niet meer afgekapt GEBOUWD, wacht op Robs blik
+Klus 19 van Sparring 21-12. Alleen op main, alleen Forever. Geen nieuwe bestanden: `/reload` is genoeg.
+- **What to press op Twinmap**: de rolknoppen van ons eigen paneel, via dezelfde deur (`ns.ForeverOrderRoleClick`), geen tweede opslag.
+  Een ✓ staat voor de rol die nu getoond wordt. Koos je zelf, dan komt er een knop "Automatic" bij (`FTWIN_BTN_AUTO`, nieuw).
+  Werkt ook als ons paneel in het spel uit staat.
+- **Volgende baas op Twinmap**: Tank/Healer/Damage via `ns.ForeverGuideRoleClick`, met dezelfde regel als de kleine bazenkaart
+  (baas heeft rol-tips, class heeft minstens 2 rollen).
+- **Schakelaar "Role buttons"** uit = ook op Twinmap geen knoppen. Dat breekt Robs geval niet: het paneel uitzetten
+  (`foreverOrderPanel`) is een andere instelling dan die schakelaar (`foreverOrderRoleBtns`). Staat hij uit, dan doet een keuze niets.
+- **Trainerknop** (`HOME_FOREVER_BTN_GO`): onderaan, alleen als je nu iets kunt leren en MH een trainer weet. Roept
+  `ns.ForeverTrainerGo` aan. In die keten staat niets beschermds (GEMETEN in de code).
+- **Uitleg onder "When needed"**: Twinmap houdt een rij op één regel en kapt af; een los tekstblok loopt om (GEMETEN in de broncode
+  van de app, `Ext.svelte`). Dus: rij met spell en toets, daaronder de hele zin. De toets staat niet dubbel in de zin.
+  Bij Keep on staat de opmerking ook onder de lijst. Nooit meer een zin in `note`.
+  Hoogstens 30 blokken per paneel: past het niet, dan krijgen de laatste situaties alleen de zin, met de toets erin.
+- `/mh twinmap` toont de knoppen, waarom ze er niet zijn, en de laatste klik met de uitkomst.
+- GEMETEN buiten het spel, echte modules: 6600 schermen per taal, 8 talen, 0 fouten; elke zin staat er heel. Kliks nagedaan via `act`.
+- AFGELEID: het ✓-teken en een lijst zonder titel zien er goed uit in de app; het spel neemt de trainerpijl aan bij een klik vanuit de app.
+- NIET gemeten: niets in het spel of in de app gezien. Vertalingen van `FTWIN_BTN_AUTO` zijn van ons.
+
 ## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — Forever: Tools, Alle commando's en Wat is wat in de stijl van het instellingenvenster GEBOUWD, wacht op Robs blik
 Klus 17 van Sparring 21-12. Alleen op main, alleen Forever. Geen nieuwe bestanden: `/reload` is genoeg.
 - **Tools**: drie kaarten (Buttons & bars, Out in the world, General). Per tool naam, uitleg, commando en een knop Open/Close.
@@ -36,7 +56,7 @@ Klus 16 van Sparring 21-12. Alleen op main. Geen nieuwe bestanden: `/reload` is 
 - GETEST in Forever, Rob 23 dec (via Sparring 21-12), letterlijk: *"klikken werkt, geen foutmelding in gevecht (getest in forever)"*. Dat bewijst niets voor Midnight:
   daar is "geen taint" nog AFGELEID en is er niets in het spel gezien. Vertalingen zijn van ons.
 
-## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — Forever: paneel "What to press" op Twinmap + drie foutjes GEBOUWD, wacht op Robs blik
+## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — Forever: paneel "What to press" op Twinmap (✅ Rob: staat er en werkt) + drie foutjes GEBOUWD, foutjes wachten op Robs blik
 Klus 15 van Sparring 21-12. Alleen Forever, alleen op main. Geen nieuwe bestanden: `/reload` is genoeg.
 - **Twinmap-paneel** (`ForeverTwinmap.lua`, tweede `Panel`, sleutel `press`). De inhoud komt uit `ns.ForeverOrderInfo()` in
   `ForeverHowToPlay.lua`. Die gebruikt dezelfde `OrderData` als ons eigen paneel, dus er is geen tweede kopie van de logica.
@@ -55,9 +75,8 @@ Klus 15 van Sparring 21-12. Alleen Forever, alleen op main. Geen nieuwe bestande
 - GEMETEN buiten het spel, echte modules: paneel 6600 schermen per taal (9 classes, 60 levels, 2 lay-outs, alle rollen) in 8
   talen, 0 fouten tegen de grenzen van Twinmap, nooit leeg. Trainer: 0 regels "X: first X" zonder reden (eerst tientallen).
   Talenten: DB2 TraitDefinition, build 1.60.1.71619. Knop Engels: letter 10, niet meer afgekapt; andere talen 10-13.
-- AFGELEID: Twinmap krijgt van elke spell het nummer. Of de app er een plaatje bij tekent, staat niet in zijn uitleg. Een rij heeft
-  geen eigen veld voor een plaatje. Rob moet kijken.
-- NIET gemeten: niets in het spel of in de Twinmap-app gezien.
+- GEZIEN door Rob 23 dec (via Sparring 21-12): het paneel staat op Twinmap en werkt, mét spell-plaatjes. Zes van de acht
+  uitlegregels waren afgekapt; opgelost in klus 19 (zie boven). De drie foutjes heeft hij nog niet gemeld.
 
 ## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — Forever: Stille hulpjes in de stijl van het instellingenvenster GEBOUWD, wacht op Robs blik
 Klus 14 van Sparring 21-12. Alleen Forever (het venster `/mh settings` zelf hoort er in beide spellen hetzelfde uit te zien).

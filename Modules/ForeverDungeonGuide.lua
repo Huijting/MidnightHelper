@@ -2618,7 +2618,8 @@ end
 
 --- 23 Dec 2026 (Rob via Sparring 21-12, "Volgende baas" for Twinmap): the dungeon you are in as plain data for
 --- ForeverTwinmap.lua. Same next boss as the guide window (ns.ForeverRunNextBoss), same lines as the small card.
---- @return { map, dungeon, open = a run is open, allDown, next = { name, part, does, tip, role, one }, roleWhy,
+--- roles = the role buttons of the small card for that boss ({ role, label, shown }), nil and rolesWhy when it has none.
+--- @return { map, dungeon, open = a run is open, allDown, next = { name, part, does, tip, role, one }, roleWhy, picked,
 ---   bosses = { { index, name, part, rare, dead, isNext } } }, or nil and why
 function ns.ForeverGuideNextInfo()
 	local map = RunMap()
@@ -2640,6 +2641,20 @@ function ns.ForeverGuideNextInfo()
 		info.next, info.roleWhy = BossParts(b, g)
 		info.next.name = BossName(b)
 		info.next.part = b.part and PartName(b.part) or nil
+		local classRoles = ns.ForeverGuideClassRoles and ns.ForeverGuideClassRoles() or {}
+		if type(b.roles) ~= "table" then
+			info.rolesWhy = "this boss has no role tips"
+		elseif #classRoles < 2 then
+			info.rolesWhy = "your class has one role"
+		elseif not (ns.IsForeverOrderRoleButtonsOn and ns.IsForeverOrderRoleButtonsOn()) then
+			info.rolesWhy = "role buttons off (Quiet helpers)"
+		else
+			local shown = MyRole()
+			info.roles, info.picked = {}, (ns.ForeverGuidePickedRole())
+			for i, role in ipairs(classRoles) do
+				info.roles[i] = { role = role, label = RoleWord(role), shown = role == shown }
+			end
+		end
 	end
 	for i, x in ipairs(g.bosses or {}) do
 		info.bosses[i] = { index = i, name = BossName(x), part = x.part and PartName(x.part) or nil, rare = x.rare,
@@ -2655,7 +2670,9 @@ function ns.ForeverGuideNextSign()
 		return ""
 	end
 	local killed = ns.ForeverRunKilled(map)
-	local t = { tostring(map), killed and "run" or "no run", (MyRole()) }
+	local t = { tostring(map), killed and "run" or "no run", (MyRole()),
+		tostring((ns.ForeverGuidePickedRole and ns.ForeverGuidePickedRole())),
+		tostring(ns.IsForeverOrderRoleButtonsOn and ns.IsForeverOrderRoleButtonsOn()) }
 	for i in ipairs(Data()[map].bosses or {}) do
 		t[#t + 1] = killed and killed[i] and "x" or "-"
 	end

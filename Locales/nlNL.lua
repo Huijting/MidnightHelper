@@ -6640,6 +6640,7 @@ ns._mhLocales.nlNL = {
 	FTWIN_BOSS_EMPTY = "Ga een dungeon of raid in die in de bazengids van Midnight Helper staat. Dan staat hier de volgende baas.",
 	FTWIN_PRESS_ABOUT = "De volgorde voor jouw level met jouw toetsen, wat je aan laat staan en wat je indrukt als het nodig is. In een gevecht staat het stil.",
 	FTWIN_PRESS_EMPTY = "Nog niets te laten zien: Midnight Helper vond geen spell uit je volgorde met een toets.",
+	FTWIN_BTN_AUTO = "Automatisch",
 	FTWIN_BOSS_HINT_FMT = "Twinmap kan dit op je tweede scherm laten zien: Edit layout > Add panel > From your addons > %s.",
 	FDONOW_TALENT_FMT = "Voor %s: %s (een talent, op zijn vroegst op level %d)",
 	FDONOW_TALENTED_HINT = ", tot 5 levels eerder met de Legacy-perk Talented",

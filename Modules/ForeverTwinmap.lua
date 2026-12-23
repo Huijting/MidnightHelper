@@ -13,6 +13,13 @@ local _, ns = ...
 	  - a panel "What to press" (Rob via Sparring 21-12, 23 Dec 2026: "ja, Do this now staat er nu bij zie screen, ik zou
 	    graag what to press erbij willen :)"): our own panel's content (ForeverHowToPlay.lua ns.ForeverOrderInfo), as a
 	    cheat sheet: it stands still in a fight, so Keep on is the whole list there, and the role's name is on it.
+	Both panels have buttons (Rob via Sparring 21-12, 23 Dec 2026: with our own panel off "dan kan ik niet meer kiezen
+	tussen beer, kat, healer en die andere vorm ... Kunnen wij dat ook?"): your role, through the same doors as our own
+	buttons (ns.ForeverOrderRoleClick, ns.ForeverGuideRoleClick; no second store), and "to my trainer" when he can teach you
+	something now. Same rule as our own buttons: the switch "Role buttons" off = none here either (then a pick does nothing).
+	A click comes from the app, not from the game: nothing protected may be called, and Twinmap holds it until a fight ends.
+	What the app does with a text (its Ext.svelte, 23 Dec 2026): a row's name and note stay on ONE line and are cut off, a
+	text block wraps. So a sentence never goes in a note here. A button has no pressed look: the shown role gets a tick.
 	Twinmap is GPL-3.0-only and MH is MIT: only its documented functions are called, no code of it is in here.
 
 	The player chooses all four in Twinmap itself (the feed under Feeds > Choose, the mark under the map's Filters, the
@@ -32,7 +39,9 @@ local MAX_TEXT = 600 -- signs in a panel's text block (api.md)
 local MARK_ICON = "Interface\\Icons\\INV_Misc_Map_01"
 
 local why = "not signed up yet (that happens at login)"
-local MAX_NOTE = 200 -- signs in a row's note (api.md)
+local MAX_SAY = 200 -- signs in what act gives back when it did not go (as a row's note)
+local MAX_BLOCKS = 30 -- how many blocks a panel may have, says api.md
+local TICK = "\226\156\147 " -- in front of the role that is shown now
 local PRESS_EVERY = 5 -- seconds: keys on your bars have no signal of ours, so then we look again (as our own panel does)
 local api, me, feed, marks, panel, press
 local feedWhy, marksWhy, panelWhy, pressWhy = "not made", "not made", "not made", "not made"
@@ -44,6 +53,8 @@ local pressBuilds = 0 -- the same for What to press
 local pressInfo, pressNo = nil, "not looked yet" -- the last answer of ns.ForeverOrderInfo
 local pressAt, pressSign -- when that was, and what Twinmap was last told about
 local pressDirty = true -- something of it may have changed (ns.ForeverTwinmapOrderChanged)
+local canAct = false -- does this Twinmap know buttons? (api.Has("actions"))
+local clicks, lastClick = 0, nil -- the clicks that came from the app this session, and what became of the last one
 
 --- Plain text. Twinmap takes pictures out of a text, so a price in coins would arrive as bare numbers ("1 20 5"): the
 --- coins become the client's own letters first.
@@ -172,6 +183,25 @@ local function Cut(s, most)
 	return s
 end
 
+--- Buttons as one block. No block at all when there are none, or when this Twinmap does not know buttons.
+local function AddButtons(blocks, items)
+	if canAct and #items > 0 then
+		blocks[#blocks + 1] = { type = "actions", items = items }
+	end
+end
+
+--- The role buttons: `id` is the field with what our own button hands over. "Automatic" only while you picked one.
+local function RoleItems(roles, id, picked)
+	local items = {}
+	for i, r in ipairs(roles or {}) do
+		items[i] = { key = "role:" .. r[id], label = (r.shown and TICK or "") .. (Clean(r.label) or "?") }
+	end
+	if picked and #items > 0 then
+		items[#items + 1] = { key = "auto", label = ns:L("FTWIN_BTN_AUTO") }
+	end
+	return items
+end
+
 --- The panel "Next boss" as Twinmap blocks: a new list every time, {} = nothing to show (Twinmap then shows `empty`).
 --- @return blocks, why they are empty
 local function PanelBlocks()
@@ -202,6 +232,7 @@ local function PanelBlocks()
 		end
 		text(b.tip, "good")
 		text(b.role, "warn")
+		AddButtons(blocks, RoleItems(info.roles, "role", info.picked))
 		text(b.one, "dim")
 	elseif info.allDown then
 		text(ns:L("FDG_ALL_DOWN"), "good")
@@ -244,18 +275,32 @@ local function PressBlocks(info)
 		end
 	end
 	local function spells(key, title, from)
-		local rows = {}
+		local rows, notes = {}, {}
 		for i, r in ipairs(from) do
-			rows[i] = { key = key .. i, what = what(r), value = Clean(r.key), note = Clean(r.note) }
+			rows[i] = { key = key .. i, what = what(r), value = Clean(r.key) }
+			local note = Clean(r.note)
+			if note then
+				notes[#notes + 1] = (Clean(r.name) or "?") .. ": " .. note
+			end
 		end
 		list(key, title, rows)
+		for _, n in ipairs(notes) do
+			text(n, "dim")
+		end
 	end
 	blocks[1] = { type = "heading", text = Clean(info.title) or "?" }
 	if info.role then
 		text(info.role .. (info.auto and (" (" .. ns:L("FORDER_ROLE_AUTO_WORD") .. ")") or ""), "accent")
 	end
+	AddButtons(blocks, RoleItems(info.roles, "i", info.picked))
+	local function trainer()
+		if info.train then
+			AddButtons(blocks, { { key = "trainer", label = ns:L("HOME_FOREVER_BTN_GO") } })
+		end
+	end
 	if info.text then
 		text(info.text)
+		trainer()
 		return blocks
 	end
 	spells("keep", info.keepTitle, info.keep)
@@ -265,31 +310,35 @@ local function PressBlocks(info)
 	for _, n in ipairs(info.notes) do
 		text(n)
 	end
-	-- A situation: its first spell, all its keys, and the whole sentence under it.
-	local rows, long = {}, {}
+	-- A situation: its spells with their keys, and under them the whole sentence as a text that wraps. A key that stands
+	-- in the row is not said again in the sentence ("Kick (E) stops it" -> "Kick stops it").
+	if #info.situ > 0 then
+		blocks[#blocks + 1] = { type = "heading", text = Clean(info.situTitle) or "?" }
+	end
+	local room = MAX_BLOCKS - #info.foot - 1 -- 1: the trainer's button
 	for i, s in ipairs(info.situ) do
-		local keys, line = {}, Clean(s.text)
-		for _, r in ipairs(s.rows) do
-			local key = Clean(r.key)
-			if key and keys[#keys] ~= key then
-				keys[#keys + 1] = key
+		local line, rows, seen = Clean(s.text), {}, {}
+		-- Two blocks each; when they would not all fit, the last ones go without their row (then the keys stay in the text).
+		if #blocks + 2 + (#info.situ - i) <= room then
+			for j, r in ipairs(s.rows) do
+				local key = Clean(r.key)
+				local id = tostring(r.name) .. tostring(key)
+				if not seen[id] then
+					seen[id] = true
+					rows[#rows + 1] = { key = "situ" .. i .. "-" .. j, what = what(r), value = key }
+					if key and line then
+						line = line:gsub("%s*%(" .. key:gsub("%p", "%%%0") .. "%)", "")
+					end
+				end
 			end
 		end
-		if line and Cut(line, MAX_NOTE) ~= line then
-			long[#long + 1] = line -- too long for a note: as a text of its own under the list, never cut
-		elseif line and s.rows[1] then
-			rows[#rows + 1] = { key = "situ" .. i, what = what(s.rows[1]), value = Clean(table.concat(keys, ", ")), note = line }
-		elseif line then
-			rows[#rows + 1] = { key = "situ" .. i, what = line }
-		end
-	end
-	list("situ", info.situTitle, rows)
-	for _, s in ipairs(long) do
-		text(s)
+		list("situ" .. i, nil, rows)
+		text(line)
 	end
 	for _, s in ipairs(info.foot) do
 		text(s, "dim")
 	end
+	trainer()
 	return blocks
 end
 
@@ -298,7 +347,11 @@ local function PressSign(info, no)
 	if not info then
 		return "nothing: " .. tostring(no)
 	end
-	local out = { info.title, tostring(info.role), tostring(info.auto), tostring(info.text), tostring(info.keepTitle) }
+	local out = { info.title, tostring(info.role), tostring(info.auto), tostring(info.text), tostring(info.keepTitle),
+		tostring(info.picked), tostring(info.train) }
+	for _, r in ipairs(info.roles) do
+		out[#out + 1] = r.i .. "=" .. r.label
+	end
 	local function add(rows)
 		for _, r in ipairs(rows) do
 			out[#out + 1] = ("%s=%s=%s=%s"):format(tostring(r.name), tostring(r.item or r.spell), tostring(r.key), tostring(r.note))
@@ -322,6 +375,23 @@ local function PressSign(info, no)
 	return table.concat(out, "\n")
 end
 
+--- Can the class trainer teach you something now, and do we know where he stands? @return true or false, and why
+local function TrainerNow()
+	if not (ns.ForeverTrainerCompute and ns.ForeverTrainerGo and ns.ForeverProfTrainerNearest) then
+		return false, "the trainer list is not loaded"
+	end
+	local ok, out = pcall(ns.ForeverTrainerCompute, UnitLevel and UnitLevel("player") or 1)
+	local n = ok and type(out) == "table" and #(out.now or {}) or 0
+	if n == 0 then
+		return false, ok and "nothing to learn now" or ("error: " .. tostring(out))
+	end
+	local okN, best = pcall(ns.ForeverProfTrainerNearest) -- no profession = the class trainer, the one ForeverTrainerGo takes
+	if not (okN and best) then
+		return false, n .. " to learn, but Midnight Helper knows no trainer to send you to"
+	end
+	return true, n .. " to learn"
+end
+
 --- Asks What to press again.
 local function PressRead()
 	pressDirty, pressAt = false, GetTime()
@@ -331,6 +401,9 @@ local function PressRead()
 	end
 	local ok, info, no = pcall(ns.ForeverOrderInfo)
 	pressInfo, pressNo = ok and info or nil, ok and no or ("error: " .. tostring(info))
+	if pressInfo then
+		pressInfo.train, pressInfo.trainWhy = TrainerNow()
+	end
 end
 
 --- Old enough to look again? Never in a fight: Twinmap sends nothing then, and what we have is what you went in with.
@@ -391,6 +464,72 @@ local function Make(kind, method, key, def)
 	return made, "made"
 end
 
+--- One click from the app, for both panels. Twinmap only hands over a key that the panel shows now, never in a fight.
+--- @return nothing when it went, or false and a sentence for the player (what api.md asks of `act`)
+local function Act(where, key, role, auto)
+	clicks = clicks + 1
+	lastClick = { at = GetTime(), where = where, key = tostring(key), what = "?" }
+	local function done(what, ok, say)
+		lastClick.what = what
+		if ok == false then
+			return false, say
+		end
+	end
+	local id = type(key) == "string" and key:match("^role:(.+)$")
+	local ok, a, b, c = pcall(function()
+		if id then
+			return role(id)
+		elseif key == "auto" then
+			return auto()
+		elseif key == "trainer" and where == "press" then
+			if ns.ForeverTrainerGo() then
+				return "the arrow points at your trainer"
+			end
+			return "no arrow was set (chat says why)", false,
+				ns._mhWaypointYielded and Cut(Clean(ns:L("ARROW_FGUIDE_YIELD")) or "", MAX_SAY) or nil
+		end
+		return "a button we do not have", false
+	end)
+	if not ok then
+		lastClick.what = "error: " .. tostring(a)
+		error(a, 0) -- Twinmap keeps it and tells the player that it did not go
+	end
+	return done(a, b, c)
+end
+
+local function ActPress(key)
+	return Act("press", key, function(id)
+		ns.ForeverOrderRoleClick(tonumber(id))
+		PressRead()
+		return "role now: " .. tostring(pressInfo and pressInfo.role) .. (pressInfo and pressInfo.auto and " (automatic)" or " (your pick)")
+	end, function()
+		PressRead()
+		local picked = pressInfo and pressInfo.picked
+		if picked then
+			ns.ForeverOrderRoleClick(picked) -- the picked one again = automatic, as on our own panel
+			PressRead()
+		end
+		return "role now: " .. tostring(pressInfo and pressInfo.role) .. " (automatic)"
+	end)
+end
+
+local function ActBoss(key)
+	local function now()
+		local picked = ns.ForeverGuidePickedRole()
+		return "role now: " .. tostring((ns.ForeverGuideMyRole())) .. (picked and " (your pick)" or " (automatic)")
+	end
+	return Act("nextboss", key, function(id)
+		ns.ForeverGuideRoleClick(id)
+		return now()
+	end, function()
+		local picked = ns.ForeverGuidePickedRole()
+		if picked then
+			ns.ForeverGuideRoleClick(picked)
+		end
+		return now()
+	end)
+end
+
 local function SignUp()
 	local root = _G.TwinmapAPI
 	api = type(root) == "table" and root.v1
@@ -409,6 +548,8 @@ local function SignUp()
 		return
 	end
 	me, why = got, "signed up"
+	local okA, has = pcall(api.Has, "actions")
+	canAct = okA and has == true
 	feed, feedWhy = Make("feed", "Feed", "donow", {
 		title = ns:L("FDONOW_TITLE"),
 		about = ns:L("FTWIN_FEED_ABOUT"),
@@ -433,6 +574,7 @@ local function SignUp()
 			end
 			return (PanelBlocks())
 		end,
+		act = canAct and ActBoss or nil,
 	})
 	press, pressWhy = Make("panel", "Panel", "press", {
 		title = ns:L("FORDER_BTN"),
@@ -446,6 +588,7 @@ local function SignUp()
 			pressSign = PressSign(pressInfo, pressNo)
 			return PressBlocks(pressInfo)
 		end,
+		act = canAct and ActPress or nil,
 	})
 	if (marks or panel or press) and C_Timer and C_Timer.NewTicker then
 		-- The arrow has no event of its own; its target is a cached table, so a look a second costs next to nothing. The
@@ -496,6 +639,18 @@ function ns.ForeverTwinmapSlash()
 	connected = okC and connected == true
 	print(("  Twinmap app listening: %s; in a fight: %s (Twinmap holds everything back until the fight ends)."):format(
 		connected and "yes" or "no", InCombatLockdown and InCombatLockdown() and "yes" or "no"))
+	print(("  Buttons: %s; clicks from the app this session: %d"):format(canAct and "yes" or "this Twinmap has none", clicks))
+	if lastClick then
+		print(("    last click: [%s] on %s, %d s ago: %s"):format(lastClick.key, lastClick.where,
+			math.floor(GetTime() - lastClick.at), lastClick.what))
+	end
+	local function buttons(bl)
+		local out = {}
+		for i, it in ipairs(bl.items) do
+			out[i] = "[" .. it.label .. "]"
+		end
+		print("    buttons: " .. table.concat(out, " "))
+	end
 	local function open(handle, where)
 		local ok, shown = Ask(handle, "IsShown")
 		if ok and shown then
@@ -544,8 +699,13 @@ function ns.ForeverTwinmapSlash()
 			local info = ns.ForeverGuideNextInfo()
 			print(("    now: map %d; %s; role line: %s"):format(info.map, info.open and "a run is open" or "no open run, so only the list",
 				info.roleWhy or "no next boss"))
+			if not info.roles then
+				print("    no role buttons: " .. tostring(info.rolesWhy or "no next boss"))
+			end
 			for _, bl in ipairs(blocks) do
-				if bl.type ~= "list" then
+				if bl.type == "actions" then
+					buttons(bl)
+				elseif bl.type ~= "list" then
 					print("    - " .. bl.text)
 				else
 					for _, r in ipairs(bl.rows) do
@@ -571,13 +731,22 @@ function ns.ForeverTwinmapSlash()
 			print("    nothing: " .. tostring(pressNo))
 		else
 			print(("    read %d s ago; role: %s (%s)"):format(math.floor(GetTime() - pressAt), tostring(pressInfo.role), tostring(pressInfo.roleWhy)))
+			if #pressInfo.roles == 0 then
+				print("    no role buttons: " .. (ns.IsForeverOrderRoleButtonsOn() and "under level 10, fewer than 2 roles playable now, or not this class"
+					or "switched off (Role buttons, /mh order roles on)"))
+			end
+			print(("    trainer button: %s (%s)"):format(pressInfo.train and "yes" or "no", tostring(pressInfo.trainWhy)))
 			for _, bl in ipairs(blocks) do
-				if bl.type ~= "list" then
+				if bl.type == "actions" then
+					buttons(bl)
+				elseif bl.type ~= "list" then
 					print("    - " .. bl.text)
 				else
-					print("    " .. tostring(bl.title) .. ":")
+					if bl.title then
+						print("    " .. bl.title .. ":")
+					end
 					for _, r in ipairs(bl.rows) do
-						print(("      %s  [%s]  %s"):format(type(r.what) == "table" and r.what.text or r.what, r.value or "", r.note or ""))
+						print(("      %s  [%s]"):format(type(r.what) == "table" and r.what.text or r.what, r.value or ""))
 					end
 				end
 			end

@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 23 dec 2026 — Forever: knoppen in de Twinmap-panelen
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Speler ziet:    In de panelen "What to press" en "Next boss" op je tweede scherm kies je nu zelf je rol. Kun je iets leren, dan is er een knop naar je trainer. De uitleg bij elke spell staat er helemaal.
+- Knoplabels:     FTWIN_BTN_AUTO, HOME_FOREVER_BTN_GO
+- Commando's:     /mh twinmap
+- Spel:           Forever
+
 ## 23 dec 2026 — Forever: Tools, Alle commando's en Wat is wat in de nieuwe stijl
 - Tag + commit:   geen tag
 - Status:         alleen op main
@@ -45,7 +54,7 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 ## 23 dec 2026 — Forever: What to press op je tweede scherm (Twinmap)
 - Tag + commit:   geen tag
 - Status:         alleen op main
-- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Mag op de site: nee (nog niet uit; Rob zag 23 dec dat het paneel werkt, met spell-plaatjes)
 - Speler ziet:    Heb je Twinmap, dan kun je daar een paneel "What to press" toevoegen: je volgorde met je toetsen, wat je aan laat staan en wat je indrukt als het nodig is. In een gevecht staat het stil. Verder: de trainerlijst toont geen rangen meer van talenten die je niet hebt.
 - Knoplabels:     FORDER_BTN
 - Commando's:     /mh twinmap, /mh trainer
