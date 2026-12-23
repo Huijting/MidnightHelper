@@ -28,6 +28,15 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 23 dec 2026 — baastips van drie dungeons verbeterd
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Speler ziet:    In de boss guide kloppen de tips van Gnomeregan, Razorfen Kraul en Scarlet Monastery beter: 18 regels verbeterd en 5 nieuwe, met afstanden erbij.
+- Knoplabels:     FDG_TITLE
+- Commando's:     /mh bosses
+- Spel:           Forever
+
 ## 23 dec 2026 — kratten: hoeveel Favor, en welke kun je nu al vullen
 - Tag + commit:   geen tag
 - Status:         alleen op main

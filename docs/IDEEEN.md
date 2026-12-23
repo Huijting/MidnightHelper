@@ -117,6 +117,9 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Proef: 25 tips voor 11 SM-bazen. De rest pas na Robs oordeel.
 - Spel: F · Voor wie: N+V (AFGELEID).
 
+### Forever dungeongids: Gnomeregan, Razorfen Kraul en Scarlet Monastery verbeterd (23 dec) — ✅ JA (vaste regel controleronde; Rob via Sparring 21-12, letterlijk: *"Ik volg sowieso jouw advies, dus ga voorlopig maar door en toon maar initiatief."*) · GEBOUWD 23 dec, wacht op test (TESTLIJST "23 dec (baastips …)")
+- Wat: 18 regels verbeterd en 5 nieuwe, waar twee onafhankelijke rondes het over de feiten eens waren.
+
 ### Forever dungeongids: Agathelos, Doan-boek, Whitemane-buit, Ravager-slow, Gizlock-zwaard (wachtlijst 9 + 12-15, 19 dec) — ✅ JA (Rob via Sparring 19-12, letterlijk: *"Ja op advies"*) · GEBOUWD 19 dec, wacht op test (TESTLIJST "19 dec (dungeongids: wachtlijst 9 en 12-15)")
 - 9: FDG_RFK_5_D2 + _T nieuw (Agathelos slaat een speler neer alsof dood; rampage stunt wie dichtbij staat). DGCHECK_R6_B.
 - 12: FDG_SM_7_D4 nieuw (Alliance-quest Past Due, boek uit Doans kamer; de tekst zegt eerlijk dat gidsen het oneens zijn

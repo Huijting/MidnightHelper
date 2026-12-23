@@ -389,7 +389,7 @@ for k, v in pairs({
 	FDGP_ARMORY = "Arsenal",
 	FDG_SM_7_D3 = "El cofre detrás de él guarda la llave Escarlata: la necesitas para las puertas del Arsenal y la Catedral.",
 	-- 19 Dec 2026: quest 96800 = "Atrasado" on esMX (esES "Fuera de plazo"), Wowhead Forever tooltip esMX, GEMETEN
-	FDG_SM_7_D4 = "Alianza: la misión Atrasado pide un libro de su sala. Las guías no se ponen de acuerdo sobre dónde está: unas dicen que lo suelta él, otras que está en la mesa de la derecha de su sala.",
+	FDG_SM_7_D4 = "Alianza: la misión Atrasado pide un libro rojo de su sala. Hay jugadores que lo encontraron en la mesa de la derecha; no parece que lo suelte él.",
 	FDG_BRD_6_D1 = "Un elemental de fuego en el Yunquenegro, sobre una plataforma encima de la lava; una misión de la Alianza y otra de la Horda piden su muerte.",
 	FDG_DIRE_16_D1 = "Un raro: no siempre está; cerca de las rampas junto al Magister Kalendris.",
 	FDGP_SERVICE_GATE = "Entrada de Servicio",

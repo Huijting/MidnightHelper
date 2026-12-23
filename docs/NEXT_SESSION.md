@@ -1,5 +1,16 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 23 dec (Bouwchat 23-12) — baastips Gnomeregan, Razorfen Kraul en Scarlet Monastery verbeterd (alleen Forever), wacht op Robs blik
+18 regels herschreven, 5 nieuw (FDG_GNOMER_5_D4, RFK_3_D3, RFK_8_D3, RFK_8_D4, SM_11_D4), in alle talen. Feiten van Sparring 21-12:
+twee onafhankelijke rondes (maxdps-kill-logs, DB2 1.60.1.71619, Method e.a.); de bouwchat heeft ze niet opnieuw onderzocht.
+Per baas staat de reden in `ForeverDungeonGuideData.lua`. Alleen op main; `/reload` is genoeg.
+- Geen kill-logs voor Blind Hunter, Fallen Champion en Ironspine. RFK_8_D3 komt alleen uit gidsen; SM_3_RT is afgeleid.
+- Namen van mobs en de quest per taal GEMETEN (Wowhead Forever-tooltips); vertalingen van ons (mh-writer).
+- ⚠️ Gemeld aan Sparring, NIET zelf veranderd: FDG_RFK_4_T zegt "blijf uit melee", maar de spin raakt tot 30 yards;
+  FDG_SM_7_RT zegt dat de anderen langs de muren gaan staan, maar of dat ver genoeg is, is niet gemeten; FDG_RFK_6_RH
+  noemt haar heal nog als Magic, en daarover waren de rondes het oneens.
+- ⚠️ Dit bestand zit bijna op de grens van 1500 regels: eerst splitsen vóór het volgende blok.
+
 ## ▶▶▶ 23 dec (Bouwchat 23-12) — kratten: Merchant's Favor per krat + "wat kun je nu vullen" GEBOUWD (alleen Forever), wacht op Robs test
 Idee 2 uit Gulli_by (Robs ja van 28 nov, IDEEEN; alleen het idee, Gulli is GPLv3). Alleen op main; geen release, tag of
 upload. Geen nieuwe bestanden: `/reload` is genoeg (de dungeon-ingang hieronder vraagt nog wel een herstart).

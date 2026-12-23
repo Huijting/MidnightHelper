@@ -581,6 +581,7 @@ ns.FOREVER_DGUIDE = {
 				names = { deDE = "Verflüssigte Ablagerung", frFR = "Retombée visqueuse", esES = "Radiactivo viscoso", esMX = "Radiactivo viscoso", ptBR = "Precipitação Radioativa Viscosa", ruRU = "Липкая муть" },
 				does = { "FDG_GNOMER_2_D1", "FDG_GNOMER_2_D2" },
 				tip = "FDG_GNOMER_2_T",
+				-- 23 Dec 2026 (two independent rounds via Sparring; maxdps.com/forever kill logs = 30 kills, DB2 1.60.1.71619): D2 = Radiation Cloud (10341: 8 yd, 30 s, no poison) from Irradiated Slimes; it only swings itself
 				-- src: plek 2x IV+WH (MOB ook; CQ zegt een gang ernaast); gif 2x MOB+CQ (IV en WT: geen bijzondere vaardigheden); tip 2x IV+WH (MOB, UGT ook)
 			},
 			{ npc = 6235, encounter = 2770, name = "Electrocutioner 6000",
@@ -599,8 +600,9 @@ ns.FOREVER_DGUIDE = {
 			},
 			{ npc = 7800, encounter = 2772, name = "Mekgineer Thermaplugg",
 				names = { deDE = "Robogenieur Thermaplugg", frFR = "Mekgénieur Thermaplugg", esES = "Mekigeniero Termochufe", esMX = "Mekigeniero Termochufe", ptBR = "Mecangenheiro Termaplugue", ruRU = "Мекжинер Термоштепсель" },
-				does = { "FDG_GNOMER_5_D1", "FDG_GNOMER_5_D2", "FDG_GNOMER_5_D3" },
+				does = { "FDG_GNOMER_5_D1", "FDG_GNOMER_5_D2", "FDG_GNOMER_5_D3", "FDG_GNOMER_5_D4" },
 				tip = "FDG_GNOMER_5_T",
+				-- 23 Dec 2026 (two independent rounds via Sparring; maxdps.com/forever kill logs = 30 kills, DB2 1.60.1.71619): D4 = knock back within 10 yd below about 40%
 				roles = { tank = { "FDG_GNOMER_5_RT" }, dps = { "FDG_GNOMER_5_RD" } },
 				-- src: bommen 2x IV+WH (CQ, MOB, WT, UGT, MG ook); sneller bij minder leven 2x CQ+WT (WFDB ook); knop 2x IV+WH (CQ, WT, UGT, MG ook); knockback + threat 2x IV+WT (MG ook); tip 2x CQ+UGT (MG: een ranged)
 			},
@@ -631,13 +633,15 @@ ns.FOREVER_DGUIDE = {
 				names = { deDE = "Aggem Dornfluch", frFR = "Aggem Mantépine", esES = "Aggem Malaespina", esMX = "Aggem Malaespina", ptBR = "Aggem Pragacardo", ruRU = "Аггем Терновое Проклятие" },
 				does = { "FDG_RFK_2_D1" },
 				tip = "FDG_RFK_2_T",
+				-- 23 Dec 2026 (two independent rounds via Sparring; maxdps.com/forever kill logs = 30 kills, DB2 1.60.1.71619): one boar spirit, not several
 				roles = { tank = { "FDG_RFK_2_RT", 8286 }, dps = { "FDG_RFK_2_RD" } },
 				-- src: 2x IV+WH (WT, MOB ook); tip 2x IV+WH (WT ook; MOB: de boar negeren mag ook)
 			},
 			{ npc = 4428, encounter = 2775, name = "Death Speaker Jargba",
 				names = { deDE = "Todessprecher Jargba", frFR = "Nécrorateur Jargba", esES = "Médium Jargba", esMX = "Portavoz de la muerte Jargba", ptBR = "Morta-voz Jargba", ruRU = "Вестник смерти Джаргба" },
-				does = { "FDG_RFK_3_D1", "FDG_RFK_3_D2" },
+				does = { "FDG_RFK_3_D1", "FDG_RFK_3_D2", "FDG_RFK_3_D3" },
 				tip = "FDG_RFK_3_T",
+				-- 23 Dec 2026 (two independent rounds via Sparring; maxdps.com/forever kill logs = 30 kills, DB2 1.60.1.71619): D3 = Razorfen Groundshaker, stun within 20 yd
 				roles = { tank = { "FDG_RFK_3_RT" }, dps = { "FDG_RFK_3_RD" }, healer = { "FDG_RFK_3_RH" } },
 				-- src: twee helpers 2x IV+WH (WT: Acolyte + Groundshaker); hard 2x WH+MOB; mind control 2x IV+WH (WT, MOB ook); CC 2x IV+WH (MOB ook); onderbreken 2x MOB+WT. Kill-volgorde verschilt (IV: helpers eerst, WH/MOB: Jargba eerst), daarom niet in de tip
 			},
@@ -645,6 +649,7 @@ ns.FOREVER_DGUIDE = {
 				names = { deDE = "Oberanführer Rammhauer", frFR = "Seigneur Brusquebroche", esES = "Señor Supremo Colmicarnero", esMX = "Señor supremo Colmicarnero", ptBR = "Lorde Supremo Marretusco", ruRU = "Властитель Таранный Клык" },
 				does = { "FDG_RFK_4_D1", "FDG_RFK_4_D2" },
 				tip = "FDG_RFK_4_T",
+				-- 23 Dec 2026 (two independent rounds via Sparring; maxdps.com/forever kill logs = 30 kills, DB2 1.60.1.71619): Spearhides' Whirling Barrage (8259) reaches 30 yd
 				roles = { dps = { "FDG_RFK_4_RD" }, healer = { "FDG_RFK_4_RH" } },
 				-- src: Spearhides 2x IV+WH (WT ook); spinnen 2x WH+WT (MOB ook); tank hard 2x IV+WH (MOB ook); CC 2x IV+WH (WT, MOB ook); uit melee 2x MOB+WT
 			},
@@ -652,6 +657,7 @@ ns.FOREVER_DGUIDE = {
 				names = { deDE = "Agathelos der Tobende", frFR = "Agathelos l'Enragé", esES = "Agathelos el Furioso", esMX = "Agathelos el Furioso", ptBR = "Agathelos, o Furioso", ruRU = "Агателос Свирепый" },
 				does = { "FDG_RFK_5_D1", "FDG_RFK_5_D2" },
 				tip = "FDG_RFK_5_T",
+				-- 23 Dec 2026 (two independent rounds via Sparring; maxdps.com/forever kill logs = 30 kills, DB2 1.60.1.71619): D2 = Rampage (8285); Left for Dead (8555) was in 0 of 30 kills, so the 19 Dec D2 is gone
 				roles = { dps = { "FDG_RFK_5_RD", 8285 }, healer = { "FDG_RFK_5_RH" } },
 				-- src: hard 2x WH+WT (MOB ook); tip 2x IV+WH. 19 Dec 2026 (DGCHECK_R6_B): D2 = player knocked down as if dead, T = rampage stuns everyone close (Hearthproof RFK; spells 8555/8285 DB2); the old "enrage" D2 and "hybrids" tip replaced
 			},
@@ -659,6 +665,7 @@ ns.FOREVER_DGUIDE = {
 				names = { deDE = "Charlga Klingenflanke", frFR = "Charlga Trancheflanc", esES = "Charlga Filonavaja", esMX = "Charlga Filonavaja", ptBR = "Charlga Talhaflanco", ruRU = "Чарлга Остробок" },
 				does = { "FDG_RFK_6_D1", "FDG_RFK_6_D2" },
 				tip = "FDG_RFK_6_T",
+				-- 23 Dec 2026 (two independent rounds via Sparring; maxdps.com/forever kill logs = 30 kills, DB2 1.60.1.71619): nobody interrupted her lightning; about her Renew the rounds disagreed, so the tip leaves it out
 				roles = { tank = { "FDG_RFK_6_RT" }, dps = { "FDG_RFK_6_RD", 8361 }, healer = { "FDG_RFK_6_RH" } },
 				-- src: bliksem 2x WH+WT (MOB, SK ook); immuun + heal 2x IV+WH (WT, SK ook); uit de hut 2x IV+WH (WT ook); spreiden 2x WH+WT (MOB, SK ook); onderbreken 2x IV+WH (SK ook)
 			},
@@ -671,8 +678,9 @@ ns.FOREVER_DGUIDE = {
 			},
 			{ npc = 4425, name = "Blind Hunter", rare = true,
 				names = { deDE = "Blinder Jäger", frFR = "Chasseur aveugle", esES = "Cazador ciego", esMX = "Cazador ciego", ptBR = "Caçador Cego", ruRU = "Слепой охотник" },
-				does = { "FDG_RFK_8_D1", "FDG_RFK_8_D2" },
+				does = { "FDG_RFK_8_D1", "FDG_RFK_8_D2", "FDG_RFK_8_D3", "FDG_RFK_8_D4" },
 				tip = "FDG_RFK_8_T",
+				-- 23 Dec 2026 (two independent rounds via Sparring; maxdps.com/forever kill logs = 30 kills, DB2 1.60.1.71619): Sonic Burst (8281) 10 yd, Magic; D3 (stun) from guides only, no kill logs for this rare
 				-- src: rare 2x IV+WT (WH, FC, WHT ook); grotten 2x WH+WT (FDJ ook); silence 2x IV+WH (WT ook); tip 2x IV+WH (WT: blijf ver weg)
 			},
 		},
@@ -688,6 +696,7 @@ ns.FOREVER_DGUIDE = {
 				names = { deDE = "Befrager Vishas", frFR = "Interrogateur Vishas", esES = "Interrogador Vishas", esMX = "Interrogador Vishas", ptBR = "Interrogador Vishas", ruRU = "Дознаватель Вишас" },
 				does = { "FDG_SM_1_D1", "FDG_SM_1_D2" },
 				tip = "FDG_SM_1_T",
+				-- 23 Dec 2026 (two independent rounds via Sparring; maxdps.com/forever kill logs = 30 kills, DB2 1.60.1.71619): Torturer almost always, Scryer sometimes
 				-- Role tips (20 Dec 2026, boss guide v2): only lines CONFIRMED or WEAKENED by round B
 				-- (docs/forever/ROLTIPS_SM_B_2026-12-20.md "Safe to write"). A number = a spell id (its name comes from the
 				-- client), { npc = id } = that boss's name in this guide. Vishas tank line: UNSURE in B, left out.
@@ -705,6 +714,7 @@ ns.FOREVER_DGUIDE = {
 				names = { deDE = "Gestürzter Held", frFR = "Champion mort", esES = "Campeón caído", esMX = "Campeón caído", ptBR = "Campeão Caído", ruRU = "Павший воитель" },
 				does = { "FDG_SM_3_D1", "FDG_SM_3_D2" },
 				tip = "FDG_SM_3_T",
+				-- 23 Dec 2026 (two independent rounds via Sparring; maxdps.com/forever kill logs = 30 kills, DB2 1.60.1.71619): Cleave (15496) hits the target and its nearest ally, not a cone; RT is derived from that; no kill logs
 				roles = { tank = { "FDG_SM_3_RT", 15496 }, dps = { "FDG_SM_3_RD", 15496 }, healer = { "FDG_SM_3_RH", 7160 } },
 				-- src: rare 2x IV+WH (WT, FC, WHT ook); cleave 2x IV+WH (WT, GG ook); tip 2x IV+WH (WT ook). 'Sterker bij weinig leven' weggelaten: alleen IV
 			},
@@ -712,6 +722,7 @@ ns.FOREVER_DGUIDE = {
 				names = { deDE = "Eisenrücken", frFR = "Echine-de-fer", esES = "Dorsacerado", esMX = "Dorsacerado", ptBR = "Espinha de Ferro", ruRU = "Железноспин" },
 				does = { "FDG_SM_4_D1", "FDG_SM_4_D2" },
 				tip = "FDG_SM_4_T",
+				-- 23 Dec 2026 (two independent rounds via Sparring; maxdps.com/forever kill logs = 30 kills, DB2 1.60.1.71619): Poison Cloud (3815) = a poison on players within 8 yd, 45 s, not a cloud on the ground; no kill logs
 				-- Ironspine tank line: UNSURE in B (drag him out of the cloud or not), left out.
 				roles = { dps = { "FDG_SM_4_RD", 21007 }, healer = { "FDG_SM_4_RH", 3815 } },
 				-- src: rare 2x IV+WH (WT, FC, WHT ook); vloek 2x IV+WT (WH, GG ook); wolk 2x IV+WH (WT ook); tip 2x IV+WT
@@ -728,6 +739,7 @@ ns.FOREVER_DGUIDE = {
 				names = { deDE = "Hundemeister Loksey", frFR = "Maître-chien Loksey", esES = "Domador de jaurías Loksey", esMX = "Maestro de canes Loksey", ptBR = "Mestre de Matilha Lobato", ruRU = "Псарь Локси" },
 				does = { "FDG_SM_6_D1", "FDG_SM_6_D2" },
 				tip = "FDG_SM_6_T",
+				-- 23 Dec 2026 (two independent rounds via Sparring; maxdps.com/forever kill logs = 30 kills, DB2 1.60.1.71619): Bloodlust (6742) goes to one ally, mostly a hound
 				roles = { tank = { "FDG_SM_6_RT", 6742 }, dps = { "FDG_SM_6_RD" }, healer = { "FDG_SM_6_RH", 6742 } },
 				-- src: honden 2x IV+WH (WT, GG ook); frenzy bij weinig leven 2x IV+WH (WT ook); tip 2x IV+WH (WT, GG, WFDB ook)
 			},
@@ -735,6 +747,7 @@ ns.FOREVER_DGUIDE = {
 				names = { deDE = "Arkanist Doan", frFR = "Arcaniste Doan", esES = "Arcanista Doan", esMX = "Arcanista Doan", ptBR = "Arcanista Doan", ruRU = "Чародей Доан" },
 				does = { "FDG_SM_7_D1", "FDG_SM_7_D2", "FDG_SM_7_D3", "FDG_SM_7_D4" },
 				tip = "FDG_SM_7_T",
+				-- 23 Dec 2026 (two independent rounds via Sparring; maxdps.com/forever kill logs = 30 kills, DB2 1.60.1.71619): no promise about the walls (distance not measured); D4: the book on the table = player reports on Wowhead, not client data
 				-- Doan DPS line: UNSURE in B (can Polymorph be interrupted), left out.
 				roles = { tank = { "FDG_SM_7_RT" }, healer = { "FDG_SM_7_RH", 8988, 13323 } },
 				-- src: schaap + silence 2x IV+WH (WT, GG ook); grote ontploffing 2x IV+WH (WT, GG, WFDB ook); kist + sleutel 2x IV+WH (WT, MOB, FDJ ook); tip 2x IV+WH (WT: de kamer uit)
@@ -768,8 +781,9 @@ ns.FOREVER_DGUIDE = {
 			},
 			{ npc = 3977, encounter = 450, name = "High Inquisitor Whitemane", part = "FDGP_CATHEDRAL",
 				names = { deDE = "Hochinquisitor Whitemane", frFR = "Grand Inquisiteur Whitemane", esES = "Alta inquisidora Melenablanca", esMX = "Alta inquisidora Melenablanca", ptBR = "Alta-inquisidora Cristalba", ruRU = "Верховный инквизитор Вайтмейн" },
-				does = { "FDG_SM_11_D1", "FDG_SM_11_D2", "FDG_SM_11_D3" },
+				does = { "FDG_SM_11_D1", "FDG_SM_11_D2", "FDG_SM_11_D3", "FDG_SM_11_D4" },
 				tip = "FDG_SM_11_T",
+				-- 23 Dec 2026 (two independent rounds via Sparring; maxdps.com/forever kill logs = 30 kills, DB2 1.60.1.71619): D4 = Dominate Mind (14515), 15 s, Magic
 				-- Nothing about damage waking you from Deep Sleep (unsure), per B.
 				roles = { tank = { "FDG_SM_11_RT", { npc = 3976 } }, dps = { "FDG_SM_11_RD", 12039, 22187 },
 					healer = { "FDG_SM_11_RH", 9481 } },

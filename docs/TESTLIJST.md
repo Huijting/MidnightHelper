@@ -35,6 +35,9 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 23 dec (baastips Gnomeregan, Razorfen Kraul, Scarlet Monastery) — FOREVER, `/reload`
+- [ ] Typ `/mh bosses` en open deze drie dungeons. Zijn de regels bij de bazen goed leesbaar en passen ze in het venster? Meer hoef je niet te doen.
+
 ## 23 dec (kratten: Favor en wat je nu kunt vullen) — FOREVER, `/reload`
 - [ ] Open één keer je bank en doe hem weer dicht.
 - [ ] Typ `/mh vendor crates`. Onder de handelaar staat "Kratten die je nu kunt vullen: N" (Engels: "Crates you can fill now: N"), met de dag en tijd waarop MH je bank zag. Daaronder per krat welke bundel je compleet hebt en hoeveel Merchant's Favor hij geeft.
