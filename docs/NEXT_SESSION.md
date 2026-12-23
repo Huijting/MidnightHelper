@@ -23,7 +23,7 @@ worden daarna vanzelf herschreven.
 - NOG NIET gemeld: Aquatic Form, Shift-X en Shift-Z apart, Bear zonder iemand onder de muis (niets), in een gevecht (niets), Wild Buffs en
   MH Smart Buff vanuit een vorm. Een vriendelijke NPC onder de muis telt ook als vriend. Vertalingen van ons.
 
-## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — Forever: rolknoppen en trainerknop in onze Twinmap-panelen, uitleg niet meer afgekapt GEBOUWD, wacht op Robs blik
+## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — Forever: rolknoppen en trainerknop in onze Twinmap-panelen, uitleg niet meer afgekapt GEBOUWD, ✅ Rob getest: rolknoppen in What to press
 Klus 19 van Sparring 21-12. Alleen op main, alleen Forever. Geen nieuwe bestanden: `/reload` is genoeg.
 - **What to press op Twinmap**: de rolknoppen van ons eigen paneel, via dezelfde deur (`ns.ForeverOrderRoleClick`), geen tweede opslag.
   Een ✓ staat voor de rol die nu getoond wordt. Koos je zelf, dan komt er een knop "Automatic" bij (`FTWIN_BTN_AUTO`, nieuw).
@@ -41,7 +41,9 @@ Klus 19 van Sparring 21-12. Alleen op main, alleen Forever. Geen nieuwe bestande
 - `/mh twinmap` toont de knoppen, waarom ze er niet zijn, en de laatste klik met de uitkomst.
 - GEMETEN buiten het spel, echte modules: 6600 schermen per taal, 8 talen, 0 fouten; elke zin staat er heel. Kliks nagedaan via `act`.
 - AFGELEID: het ✓-teken en een lijst zonder titel zien er goed uit in de app; het spel neemt de trainerpijl aan bij een klik vanuit de app.
-- NIET gemeten: niets in het spel of in de app gezien. Vertalingen van `FTWIN_BTN_AUTO` zijn van ons.
+- ✅ GETEST door Rob, 23 dec avond (via Sparring 21-12): *"rolknoppen op Twinmap werken ook, de lijst verandert mee :)"* (What to press).
+- NOG NIET gemeld: de knop "Automatic", de rolknoppen in Next boss, de trainerknop, de hele zinnen onder "When needed", het ✓-teken, en of
+  het werkt met ons paneel in het spel uit. Vertalingen van `FTWIN_BTN_AUTO` zijn van ons.
 
 ## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — Forever: Tools, Alle commando's en Wat is wat in de stijl van het instellingenvenster GEBOUWD, wacht op Robs blik
 Klus 17 van Sparring 21-12. Alleen op main, alleen Forever. Geen nieuwe bestanden: `/reload` is genoeg.

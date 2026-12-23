@@ -45,7 +45,7 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 ## 23 dec 2026 — Forever: knoppen in de Twinmap-panelen
 - Tag + commit:   geen tag
 - Status:         alleen op main
-- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Mag op de site: nee (nog niet uit; Rob testte 23 dec de rolknoppen in What to press: werkt; de rest nog niet)
 - Speler ziet:    In de panelen "What to press" en "Next boss" op je tweede scherm kies je nu zelf je rol. Kun je iets leren, dan is er een knop naar je trainer. De uitleg bij elke spell staat er helemaal.
 - Knoplabels:     FTWIN_BTN_AUTO, HOME_FOREVER_BTN_GO
 - Commando's:     /mh twinmap

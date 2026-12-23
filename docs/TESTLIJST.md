@@ -51,7 +51,10 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 
 ## 23 dec (knoppen in de Twinmap-panelen + hele uitleg) — FOREVER, `/reload` is genoeg
 Je hebt de Twinmap-app op je tweede scherm nodig. Een klik in een gevecht wacht tot het gevecht voorbij is (hoogstens 60 seconden).
-- [ ] Zet What to press in het spel uit. In het paneel op Twinmap staan bovenaan knoppen: Bear, Cat, Balance, Restoration. Klik op Bear: de lijst wisselt, en voor Bear staat een ✓. Zie je het ✓-teken goed?
+✅ GETEST 23 dec, avond (Rob via Sparring 21-12): *"rolknoppen op Twinmap werken ook, de lijst verandert mee :)"*. De rest hieronder is nog open.
+- [x] In het paneel What to press op Twinmap staan bovenaan knoppen: Bear, Cat, Balance, Restoration. Klik er een: de lijst wisselt mee.
+- [ ] Voor de gekozen rol staat een ✓. Zie je dat teken goed?
+- [ ] Zet What to press in het spel uit en klik op Twinmap op een rol: de lijst wisselt nog steeds.
 - [ ] Er staat nu ook een knop "Automatic". Klik erop: MH kiest de rol weer zelf en de knop is weg.
 - [ ] Zet What to press in het spel weer aan. Daar staat dezelfde rol als op Twinmap.
 - [ ] Kijk onder "When needed": elke uitleg staat er nu helemaal, over meer regels, onder de spell met zijn toets. Is er nog iets afgekapt? Stuur een screenshot.
