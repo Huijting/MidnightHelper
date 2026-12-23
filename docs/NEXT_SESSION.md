@@ -1,5 +1,24 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 23 dec (Bouwchat 23-12) — boodschappenlijst: itemnamen in de taal van de speler HERSTELD (alleen Midnight), wacht op Robs blik
+Vondst van de site-chat, via Sparring 21-12 (klus 9). Alleen op main; geen release. Geen nieuwe bestanden: `/reload` is genoeg.
+- Fout: enchantrollen, armor kits en gems stonden in "Klaar voor de raid?" met hun Engelse naam. MH zocht er ook mee in het
+  auction house, gaf hem aan Auctionator en telde er de rollen in tas en post mee. Ook de kopieerbalk op de pagina Enchants.
+  GEMETEN (proef buiten het spel, echte clientnamen): in 7 andere talen vond de oude lijst 0 van 648 gear-regels.
+- Nu: item-id's. `GearEnchantCheck.lua` zoekt bij een rol de item-id's van beide kwaliteiten op in `ns.MH_ENCHANT_IDS` en
+  vraagt de naam aan de client (`EntryName`). Laadt die nog, dan staat er "…"; de lijst vult zich vanzelf. Tellen gaat op id
+  (`GearCounts` in `RaidShoppingList.lua`).
+- Eten: "Hearty" werd alleen in het Engels weggelaten bij het zoeken. Nu zoekt MH in elke taal het gewone gerecht op id
+  (`HEARTY_PLAIN`, 9 gerechten). Komt er een nieuw Hearty-gerecht bij, zet het dan ook daar.
+- GEMETEN (wago DB2 12.1.7.71586): alle 42 adviesnamen horen bij onze id's, beide kwaliteiten heten in elke taal gelijk, en geen
+  ander item heeft de naam van een rol. Proef: 648 van 648 gevonden in alle 8 talen; Engels oud en nieuw gelijk (2424 regels:
+  tekst, zoeknaam, Auctionator, tas, post).
+- Diagnose: `/mh enchants names` toont per regel de naam, de item-id's, het aantal in je tas en de Engelse naam.
+- Nagelopen en in orde: ConsumablesPanel, GuideConsumables, CraftShoppingList en de Forever-modules halen itemnamen al op id op.
+- NIET gemeten: niets in het spel gezien, geen niet-Engelse client, en geen echte zoekopdracht in een auction house.
+- OPEN, niet gebouwd (gemeld aan Sparring): `Openables.lua` (beide spellen) herkent veel items aan Engelse tooltipwoorden;
+  `CraftShoppingList.lua` zoekt het Engelse woord "Discovery"; rollen in de bank tellen niet mee (was al zo, ook in het Engels).
+
 ## ▶▶▶ 23 dec (Bouwchat 23-12) — Gear check: enchantnaam in de taal van de speler HERSTELD (beide spellen), wacht op Robs blik
 Vondst van de site-chat, via Sparring 21-12 (klus 8). Alleen op main; geen release. Nieuw bestand `EnchantName.lua` in beide
 toc's: het spel moet HERSTART worden.

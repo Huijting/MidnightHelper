@@ -4858,6 +4858,14 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		return
 	end
 
+	-- 23 Dec 2026: the names and item ids the shopping list searches with, per client language (RaidShoppingList.lua).
+	if msg == "enchants names" then
+		if ns.PrintShopNames then
+			ns.PrintShopNames()
+		end
+		return
+	end
+
 	-- 5 Oct 2026 (Rob: "een schermpje in plaats van alleen in de tekst"): /mh ready opens the raid
 	-- shopping list window; the old chat lines stay under /mh readycheck and /mh consready.
 	if msg == "ready" then

@@ -35,6 +35,10 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 23 dec (boodschappenlijst in andere talen) — MIDNIGHT, `/reload` is genoeg
+- [ ] Typ `/mh ready`. Onder "Je gear" (het onderste deel) staan bij ontbrekende enchants en gems gewoon de namen, zoals eerst. Klik bij het auction house op zo'n regel: hij zoekt die naam en vindt hem. De fout zat alleen in andere talen; die kun jij niet zien.
+- [ ] Mist er niets op je gear? Typ dan `/mh enchants names`. In de chat staat per slot de naam en het item-nummer waarmee MH zoekt.
+
 ## 23 dec (enchantnamen in andere talen) — MIDNIGHT, spel HERSTARTEN (nieuw bestand)
 - [ ] Open je characterscherm op een character van het hoogste level. In het paneel Gear-check (Engels: "Gear check") staat bij elk slot nog gewoon de naam van je enchant, zoals eerst. De fout zat alleen in andere talen; die kun jij niet zien.
 

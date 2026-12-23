@@ -94,8 +94,7 @@ local function ScanMail()
 	if not g then
 		return
 	end
-	-- byName: enchant scrolls are known to us by NAME only (GearEnchantCheck keeps spell ids for them).
-	local items, byName, complete, seen = {}, {}, true, 0
+	local items, complete, seen = {}, true, 0
 	local ok = pcall(function()
 		local n, total = GetInboxNumItems()
 		n = n or 0
@@ -110,7 +109,7 @@ local function ScanMail()
 			if (itemCount or 0) > 0 and not isGM and (cod or 0) == 0 then
 				for a = 1, (ATTACHMENTS_MAX_RECEIVE or 16) do
 					if not HasInboxItem or HasInboxItem(i, a) then
-						local iname, id, _, count, _, _, isCurrency = GetInboxItem(i, a)
+						local _, id, _, count, _, _, isCurrency = GetInboxItem(i, a)
 						if ns.IsSecretValue and (ns.IsSecretValue(id) or ns.IsSecretValue(count)) then
 							complete = false
 						elseif type(id) == "number" and not isCurrency then
@@ -120,9 +119,6 @@ local function ScanMail()
 							rec.n = rec.n + (tonumber(count) or 1)
 							rec.e = math.min(rec.e, e)
 							items[id] = rec
-							if type(iname) == "string" and iname ~= "" then
-								byName[iname] = rec
-							end
 						elseif id == nil and HasInboxItem then
 							complete = false -- item data not cached yet
 						end
@@ -133,7 +129,7 @@ local function ScanMail()
 	end)
 	ns.db.raidShopMail = ns.db.raidShopMail or {}
 	-- A fresh look at the mailbox replaces everything, including what was "on its way" (bought, not yet seen).
-	ns.db.raidShopMail[g] = { t = time and time() or 0, items = items, byName = byName, complete = ok and complete,
+	ns.db.raidShopMail[g] = { t = time and time() or 0, items = items, complete = ok and complete,
 		mails = seen }
 	if win and win:IsShown() and Refresh then
 		Refresh()
@@ -156,7 +152,7 @@ local function NoteOnWay(itemID, qty)
 		return
 	end
 	ns.db.raidShopMail = ns.db.raidShopMail or {}
-	local s = ns.db.raidShopMail[g] or { t = 0, items = {}, byName = {} }
+	local s = ns.db.raidShopMail[g] or { t = 0, items = {} }
 	ns.db.raidShopMail[g] = s
 	s.onWay = s.onWay or {}
 	local rec = s.onWay[itemID] or { n = 0 }
@@ -293,44 +289,6 @@ local function MailCount(ids)
 	return n
 end
 
---- The same, for an enchant scroll we only know by name.
-local function MailCountByName(name)
-	local s = MailSnap()
-	if not (s and name) then
-		return 0
-	end
-	local now = time and time() or 0
-	local n = 0
-	local rec = s.byName and s.byName[name]
-	if rec and (rec.e or 0) > now then
-		n = n + (rec.n or 0)
-	end
-	for id, w in pairs(s.onWay or {}) do
-		if (w.t or 0) >= (s.t or 0) and ItemName(id) == name then
-			n = n + (w.n or 0)
-		end
-	end
-	return n
-end
-
---- Items in the bags by NAME (enchant scrolls). Bags 0-5: the four bags, the backpack and the reagent bag.
-local function BagCountByName(name)
-	if not (name and C_Container and C_Container.GetContainerNumSlots and C_Container.GetContainerItemInfo) then
-		return 0
-	end
-	local n = 0
-	for bag = 0, 5 do
-		local okN, slots = pcall(C_Container.GetContainerNumSlots, bag)
-		for slot = 1, (okN and tonumber(slots)) or 0 do
-			local ok, info = pcall(C_Container.GetContainerItemInfo, bag, slot)
-			if ok and type(info) == "table" and info.itemID and ItemName(info.itemID) == name then
-				n = n + (info.stackCount or 1)
-			end
-		end
-	end
-	return n
-end
-
 --- Bank + Warband bank: total with everything minus what is in the bags.
 local function BankCount(ids)
 	if type(ids) ~= "table" or not (C_Item and C_Item.GetItemCount) then
@@ -345,6 +303,21 @@ local function BankCount(ids)
 		end
 	end
 	return n
+end
+
+--- One gear row of ns.GetGearShoppingRows: what you have and what is left to buy. By item id, every rank (until 23 Dec
+--- 2026 enchant scrolls were counted by their English name, so another client language never saw a bought scroll).
+--- The bank only counts for kits and gems, as before.
+--- @return number have, number inMail, number inBank, number toBuy
+local function GearCounts(g)
+	local have = 0
+	for _, id in ipairs(g.ids or {}) do
+		local ok, n = pcall(C_Item.GetItemCount, id)
+		have = have + (ok and tonumber(n) or 0)
+	end
+	local inMail = MailCount(g.ids)
+	local inBank = g.iid and BankCount(g.ids) or 0
+	return have, inMail, inBank, math.max(0, (tonumber(g.need) or 0) - have - inMail - inBank)
 end
 
 --------------------------------------------------------------------------------
@@ -376,10 +349,28 @@ end
 --- The name to search for. Rob, 6 Oct 2026 (screenshots): "Hearty Royal Roast" had no listing at all, while a
 --- search for "Royal Roast" found Royal Roast and Impossibly Royal Roast. So for Hearty food we search without the
 --- prefix: that finds the plain dish and, when someone sells one, the Hearty one too (Blizzard's search is a
---- substring search). Only the English prefix is known; other clients search the full name.
+--- substring search). In other languages the word stands elsewhere and changes its ending ("Rôti royal copieux",
+--- "Herzhafter königlicher Braten"), so there we search the plain dish by its own item id (23 Dec 2026). MEASURED, wago
+--- DB2 ItemSparse 12.1.7.71586: every Hearty dish in ConsumablesWowheadData.lua; the plain name is part of the Hearty
+--- one in all 8 languages, except esMX for 268679 (there only the plain dish is found).
+local HEARTY_PLAIN = {
+	[242745] = 242273, -- Blooming Feast
+	[242746] = 242274, -- Champion's Bento
+	[242747] = 242275, -- Royal Roast
+	[266985] = 255845, -- Silvermoon Parade
+	[266996] = 255846, -- Harandar Celebration
+	[268679] = 255847, -- Impossibly Royal Roast
+	[275259] = 275258, -- Venom-Spiced Cutlets
+	[275268] = 275265, -- Loa's Gathering
+	[275269] = 275266, -- Feast of Knowledge
+}
+
 local function SearchName(id)
 	local name = ItemName(id)
 	local short = name and name:match("^Hearty (.+)$")
+	if not short and HEARTY_PLAIN[id] then
+		short = ItemName(HEARTY_PLAIN[id]) -- nil while loading: then the full name, as before
+	end
 	return short or name, short ~= nil
 end
 
@@ -533,12 +524,16 @@ end
 local ShowCopy, SetStatus
 
 local function OnRowClick(row)
-	if row.gearName then
-		-- Gear rows: an enchant scroll we know by name (a gem also has its item id, for the chat link).
+	if row.isGear then
+		-- Gear rows: an enchant scroll, kit or gem (kit and gem also have their item id, for the chat link).
 		if IsModifiedClick and IsModifiedClick("CHATLINK") then
 			if row.itemID then
 				LinkInChat(row.itemID)
 			end
+			return
+		end
+		if not row.gearName then
+			Refresh() -- the client is still loading the name; ITEM_DATA_LOAD_RESULT redraws when it arrives
 			return
 		end
 		SetPendingBuy(row.buyIds, row.gearName, row.toBuy)
@@ -603,8 +598,8 @@ local function ToAuctionator()
 	local terms = {}
 	for _, b in ipairs(win.buyList) do
 		local name, hearty
-		if b.name then
-			name = b.name -- gear: enchant scroll or gem, by its AH name
+		if b.gear then
+			name = b.name or ItemName(b.id) -- gear: enchant scroll, kit or gem, by the name this client gives it
 		else
 			name, hearty = SearchName(b.id)
 		end
@@ -840,7 +835,7 @@ Refresh = function()
 		r:SetPoint("TOPLEFT", win, "TOPLEFT", 16, y)
 		r.itemID = d.itemID
 		r.info = d.info
-		r.gearName, r.gearChoice = nil, nil
+		r.isGear, r.gearName, r.gearChoice = nil, nil, nil
 		r.toBuy, r.buyIds = toBuy, d.ids
 		r.icon:SetTexture(ItemIcon(d.itemID))
 		r.label:SetText(L(d.labelKey))
@@ -901,20 +896,15 @@ Refresh = function()
 		y = y - 6 - win.gearHead:GetStringHeight() - 4
 		for _, g in ipairs(gear) do
 			used = used + 1
-			local have = g.iid and (select(2, pcall(C_Item.GetItemCount, g.iid)) or 0) or BagCountByName(g.name)
-			have = tonumber(have) or 0
-			local ids = g.iid and { g.iid } or nil
-			local inMail = ids and MailCount(ids) or MailCountByName(g.name)
-			local inBank = ids and BankCount(ids) or 0
-			local toBuy = math.max(0, g.need - have - inMail - inBank)
+			local have, inMail, inBank, toBuy = GearCounts(g)
 			if toBuy > 0 then
-				win.buyList[#win.buyList + 1] = { name = g.name, qty = toBuy }
+				win.buyList[#win.buyList + 1] = { gear = true, name = g.name, id = g.ids[1], qty = toBuy }
 			end
 			local r = Row(used)
 			r:ClearAllPoints()
 			r:SetPoint("TOPLEFT", win, "TOPLEFT", 16, y)
-			r.itemID, r.info, r.gearName, r.gearChoice = g.iid, nil, g.name, g.choice
-			r.toBuy, r.buyIds = toBuy, ids
+			r.itemID, r.info, r.isGear, r.gearName, r.gearChoice = g.iid, nil, true, g.name, g.choice
+			r.toBuy, r.buyIds = toBuy, g.ids
 			local icon = g.iid and ItemIcon(g.iid)
 			if not icon and g.sid and C_Spell and C_Spell.GetSpellTexture then
 				local ok, tex = pcall(C_Spell.GetSpellTexture, g.sid)
@@ -922,7 +912,7 @@ Refresh = function()
 			end
 			r.icon:SetTexture(icon or 134400)
 			r.label:SetText(g.choice and (g.label .. " " .. L("RAIDSHOP_GEAR_CHOICE")) or g.label)
-			r.item:SetText(g.name)
+			r.item:SetText(g.name or "…")
 			r.count:SetText(("%d / %d"):format(have, g.need))
 			if have >= g.need then
 				r.status:SetText("|cff40ff40" .. L("RAIDSHOP_ENOUGH") .. "|r")
@@ -1054,10 +1044,7 @@ function ns.RaidShopMissingCount()
 	end
 	local gear = ns.GetGearShoppingRows and select(2, pcall(ns.GetGearShoppingRows)) or nil
 	for _, g in ipairs(type(gear) == "table" and gear or {}) do
-		local have = g.iid and (select(2, pcall(C_Item.GetItemCount, g.iid)) or 0) or BagCountByName(g.name)
-		local ids = g.iid and { g.iid } or nil
-		local away = (ids and MailCount(ids) or MailCountByName(g.name)) + (ids and BankCount(ids) or 0)
-		if (tonumber(g.need) or 0) > (tonumber(have) or 0) + away then
+		if select(4, GearCounts(g)) > 0 then
 			missing = missing + 1
 		end
 	end
@@ -1173,10 +1160,7 @@ local function RaidTerms()
 	end
 	local gear = ns.GetGearShoppingRows and select(2, pcall(ns.GetGearShoppingRows)) or nil
 	for _, g in ipairs(type(gear) == "table" and gear or {}) do
-		local have = g.iid and (select(2, pcall(C_Item.GetItemCount, g.iid)) or 0) or BagCountByName(g.name)
-		local ids = g.iid and { g.iid } or nil
-		local away = (ids and MailCount(ids) or MailCountByName(g.name)) + (ids and BankCount(ids) or 0)
-		local toBuy = (tonumber(g.need) or 0) - (tonumber(have) or 0) - away
+		local toBuy = select(4, GearCounts(g))
 		if toBuy > 0 and g.name and not g.name:find("[;^\"]") then
 			terms[#terms + 1] = { searchString = g.name, isExact = true, quantity = toBuy }
 		end
@@ -1247,6 +1231,7 @@ function ns.AddShopTabs(frame, which)
 	all:SetText(L("SHOP_ALL_AUCTIONATOR"))
 	all:HookScript("OnShow", function(self)
 		self:SetText(L("SHOP_ALL_AUCTIONATOR"))
+		pcall(RaidTerms) -- asks the client for every name now: a name still loading at the click would be left out
 	end)
 	all:SetScript("OnClick", function()
 		local result, n, listName = ns.ShopAllToAuctionator()
@@ -1265,6 +1250,25 @@ function ns.AddShopTabs(frame, which)
 	all:Hide()
 	frame.shopAll = all
 	return tabs
+end
+
+--- `/mh enchants names`: which name and which item ids the shopping list uses on this client (23 Dec 2026). For a player
+--- whose auction house finds nothing. All your enchantable slots, also the ones that already have an enchant.
+function ns.PrintShopNames()
+	print(("|cffffcc00%s|r shopping names, client language %s"):format(L("PRINT_PREFIX"), tostring(GetLocale and GetLocale())))
+	local function line(label, name, ids, have, en)
+		print(("  %s: %s | item %s | in your bags: %s%s"):format(tostring(label),
+			name and ('"' .. name .. '"') or "|cffff8080name still loading, type it again|r",
+			#ids > 0 and table.concat(ids, "/") or "?", tostring(have), en and (" | English: " .. en) or ""))
+	end
+	for _, d in ipairs(ns.GetRaidShoppingData(Mode())) do
+		if d.itemID and not d.info then
+			line(L(d.labelKey), (SearchName(d.itemID)), { d.itemID }, d.have)
+		end
+	end
+	for _, g in ipairs(ns.GetGearShoppingRows and ns.GetGearShoppingRows(true) or {}) do
+		line(g.label, g.name, g.ids, (GearCounts(g)), g.en)
+	end
 end
 
 --- The proven helpers, shared with the craft shopping list (CraftShoppingList.lua, 6 Oct 2026) so both windows count,

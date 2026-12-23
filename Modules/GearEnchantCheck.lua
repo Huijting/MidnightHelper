@@ -574,6 +574,61 @@ local function SlotEnchantText(slotId)
 	return nil
 end
 
+--------------------------------------------------------------------------------
+-- The name to buy an advice entry under (23 Dec 2026, site chat via Sparring). The `ah` names above are English, and a
+-- German or French auction house finds nothing with them. So: the item id, and the name THIS client gives that item.
+-- An enchant scroll's ids come from ns.MH_ENCHANT_IDS (recipe spell -> item, both ranks). MEASURED 23 Dec 2026, wago DB2
+-- ItemSparse 12.1.7.71586: all 18 scroll entries and all 24 item entries carry exactly our `ah` name in English, and both
+-- ranks share one name in all 8 languages. So an English client keeps `ah`: same name, and no wait for the item to load.
+--------------------------------------------------------------------------------
+
+local pendingNames = {} -- [itemID] = true: name asked for, not answered yet (the Enchants tab redraws on the answer)
+
+--- @return table item ids of this entry, best rank first (a kit, gem or shoulder scroll: just its own id)
+local function EntryItemIds(e)
+	if e.iid then
+		return { e.iid }
+	end
+	local found = {}
+	for _, row in pairs(ns.MH_ENCHANT_IDS or {}) do
+		if e.sid and row[4] == e.sid then
+			found[#found + 1] = row
+		end
+	end
+	table.sort(found, function(a, b)
+		return a[3] > b[3]
+	end)
+	local ids = {}
+	for i, row in ipairs(found) do
+		ids[i] = row[5]
+	end
+	return ids
+end
+
+--- @return string|nil the name this client shows and searches; nil while the client is still loading the item
+local function EntryName(e)
+	local loc = GetLocale and GetLocale() or "enUS"
+	if loc == "enUS" or loc == "enGB" then
+		return e.ah
+	end
+	local id = EntryItemIds(e)[1]
+	if not (id and C_Item) then
+		return e.ah
+	end
+	if C_Item.GetItemNameByID then
+		local ok, n = pcall(C_Item.GetItemNameByID, id)
+		if ok and type(n) == "string" and n ~= "" then
+			pendingNames[id] = nil
+			return n
+		end
+	end
+	pendingNames[id] = true
+	if C_Item.RequestLoadItemDataByID then
+		pcall(C_Item.RequestLoadItemDataByID, id)
+	end
+	return nil
+end
+
 -- Rendert een enchant-entry als klikbare link en registreert de AH-naam onder
 -- de link-key ("spell:ID" / "item:ID") in `map` zodat een klik 'm kan kopiëren.
 local function LinkOf(map, e)
@@ -582,7 +637,8 @@ local function LinkOf(map, e)
 	end
 	if e.sid then
 		if map then
-			map["spell:" .. e.sid] = e.ah
+			map["spell:" .. e.sid] = e
+			EntryName(e) -- asks the client for the name now, so a click finds it ready
 		end
 		if ns.GetSpellLinkMarkup then
 			return ns:GetSpellLinkMarkup(e.sid, e.ah)
@@ -590,7 +646,8 @@ local function LinkOf(map, e)
 		return e.ah or ("spell " .. tostring(e.sid))
 	elseif e.iid then
 		if map then
-			map["item:" .. e.iid] = e.ah
+			map["item:" .. e.iid] = e
+			EntryName(e)
 		end
 		if ns.GetItemLinkMarkup then
 			return ns:GetItemLinkMarkup(e.iid, e.ah)
@@ -716,7 +773,7 @@ end
 -- Rapport-regels (gedeeld door paneel + /mh enchants)
 --------------------------------------------------------------------------------
 
--- @param map table|nil  ontvangt link-key → AH-naam (alleen nodig voor 't paneel)
+-- @param map table|nil  ontvangt link-key → advies-entry (alleen nodig voor 't paneel; de naam volgt bij de klik)
 -- @return table lines
 local function BuildReportLines(map)
 	local lines = {}
@@ -1005,8 +1062,11 @@ end
 --- same advice the Enchants tab gives (Recommend/RecommendGem above), so the two can never disagree about the lead
 --- choice. Where the tab offers a choice (head, feet, legs, ring, weapon), `choice` says so: the window shows it
 --- and the Enchants tab keeps all options. Shoulders are in since 25 Oct 2026, like head and feet (Rob).
---- @return table rows { label, name (AH name), iid|nil, sid|nil, need, choice }
-function ns.GetGearShoppingRows()
+--- `name` is what THIS client calls the item (nil while it is still loading: show "…", ask again); `ids` holds every
+--- rank, for counting; `en` is our English name, for the diagnosis only.
+--- @param everySlot boolean|nil true = as if nothing were enchanted (only for `/mh enchants names`)
+--- @return table rows { label, name|nil, en, ids, iid|nil, sid|nil, need, choice }
+function ns.GetGearShoppingRows(everySlot)
 	local rows = {}
 	if not GetInventoryItemLink then
 		return rows
@@ -1054,13 +1114,14 @@ function ns.GetGearShoppingRows()
 			r.label = r.label .. ", " .. label
 			return
 		end
-		r = { label = label, name = e.ah, iid = e.iid, sid = e.sid, need = n, choice = choice }
+		r = { label = label, name = EntryName(e), en = e.ah, ids = EntryItemIds(e), iid = e.iid, sid = e.sid, need = n,
+			choice = choice }
 		byName[e.ah] = r
 		rows[#rows + 1] = r
 	end
 	for _, s in ipairs(SLOTS) do
 		local hasItem, enchanted = SlotState(s.id)
-		if hasItem and not enchanted then
+		if hasItem and (everySlot or not enchanted) then
 			local e, choice = pick(s.id)
 			local label = (s.id == 16 and (_G.WEAPON or "Weapon")) or _G[s.label] or s.label
 			add(label, e, 1, choice)
@@ -1242,7 +1303,8 @@ function ns.BuildGearEnchantPanel(panel)
 	-- Klik op een enchant-link → AH-naam naar de kopieerbalk (val terug op de
 	-- tooltip-handler als we de link niet kennen).
 	body:SetScript("OnHyperlinkClick", function(_, linkData)
-		local name = ui.linkAH and ui.linkAH[linkData]
+		local e = ui.linkAH and ui.linkAH[linkData]
+		local name = e and EntryName(e)
 		if name and name ~= "" then
 			copyBox:SetText(name)
 			copyBox:SetFocus()
@@ -1260,7 +1322,17 @@ function ns.BuildGearEnchantPanel(panel)
 	-- Een enchant op een al-gedragen stuk wisselt het item niet, dus
 	-- PLAYER_EQUIPMENT_CHANGED vuurt niet — UNIT_INVENTORY_CHANGED (speler) wél.
 	ev:RegisterEvent("UNIT_INVENTORY_CHANGED")
-	ev:SetScript("OnEvent", function(_, event, unit)
+	ev:RegisterEvent("ITEM_DATA_LOAD_RESULT") -- a name we asked for (EntryName) arrived: `unit` is the item id then
+	ev:SetScript("OnEvent", function(_, event, unit, loaded)
+		if event == "ITEM_DATA_LOAD_RESULT" then
+			if not (unit and pendingNames[unit]) then
+				return
+			end
+			pendingNames[unit] = nil
+			if loaded == false then
+				return -- no answer: redrawing would only ask again, for ever
+			end
+		end
 		if event == "UNIT_INVENTORY_CHANGED" and unit and unit ~= "player" then
 			return
 		end

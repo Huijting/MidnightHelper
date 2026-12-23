@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 23 dec 2026 — boodschappenlijst zoekt in je eigen taal
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Speler ziet:    De boodschappenlijst toont en zoekt enchants, armor kits en gems nu met de naam uit jouw spel, en telt de rollen die je al hebt. Alleen anders voor spelers met een niet-Engelse client.
+- Knoplabels:     RAIDSHOP_TITLE, RAIDSHOP_GEAR_HEAD, RAIDSHOP_BTN_AUCTIONATOR
+- Commando's:     /mh ready
+- Spel:           Midnight
+
 ## 23 dec 2026 — enchantnamen in je eigen taal
 - Tag + commit:   geen tag
 - Status:         alleen op main
