@@ -28,6 +28,15 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 23 dec 2026 — kratten: hoeveel Favor, en welke kun je nu al vullen
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Speler ziet:    Bij elke krat hoeveel Merchant's Favor hij oplevert. Op de pagina Vinden, bij Kratten inleveren, een lijst met de kratten die hij nu al kan vullen uit tas en bank (de bank zoals hij het laatst open was). Zonder prijzen.
+- Knoplabels:     FCITY_CAT_CRATES, FCRATE_READY_FMT, FCRATE_GIVES_FMT
+- Commando's:     /mh vendor crates, /mh crates (diagnose)
+- Spel:           Forever
+
 ## 23 dec 2026 — quests over bij een dungeon-ingang, en je eigen dropteller per baas
 - Tag + commit:   geen tag
 - Status:         alleen op main

@@ -20,6 +20,10 @@ local _, ns = ...
 	   window with a "Show the way" button (never in combat; the same door for /mh crates test).
 	3. The first-label tip while the quest is not done.
 	4. Find -> In town -> "Deliver crates" (ForeverVendors.lua category "crates"), with your Favor and rank on top.
+	5. 23 Dec 2026 (Rob, 28 Nov: "met 2 en 3 gaan we zeker nog doen"; idea seen at Gulli_by, GPLv3: no code or data):
+	   the Merchant's Favor per crate (ForeverCratesData.lua: AllTheThings, MIT; the same 8 values on Wowhead's quest
+	   pages; NOT in DB2) and, under "Deliver crates", which crates your bags and bank can fill now. No prices. The bank
+	   is a snapshot MH takes while it is open (per character). What a delivery really paid is kept in foreverCrates.paid.
 	Switch in Quiet helpers (FCRATE_SW), on by default. /mh crates prints what MH sees and saves every crate's tooltip lines
 	to MidnightHelperDB.crateProbe (to measure the fill progress the game shows).
 	ForeverLevelingGuide has a crate module (no licence = all rights reserved): nothing taken from it, not opened.
@@ -96,6 +100,65 @@ local function Count(id)
 		return n
 	end
 	return nil
+end
+
+--------------------------------------------------------------------------------
+-- The bank as MH last saw it (23 Dec 2026), per character: only the goods and crates of ForeverCratesData.lua.
+--------------------------------------------------------------------------------
+local function BankSeen()
+	local key = UnitGUID and UnitGUID("player")
+	if type(key) ~= "string" or Secret(key) then
+		return nil, nil
+	end
+	local s = Settings()
+	s.banks = type(s.banks) == "table" and s.banks or {}
+	return s.banks[key], key
+end
+
+local function BagCount(id)
+	local fn = (C_Item and C_Item.GetItemCount) or GetItemCount
+	local ok, n = pcall(fn or error, id)
+	return ok and type(n) == "number" and not Secret(n) and n or nil
+end
+
+--- How many you have, and how many of those are in the bank (nil when the client does not answer).
+local function Have(id)
+	local bags, total = BagCount(id), Count(id)
+	if not bags then
+		return total, 0
+	end
+	local snap = BankSeen()
+	local bank = snap and (snap.n[id] or 0) or math.max(0, (total or bags) - bags)
+	return bags + bank, bank
+end
+
+local bankOpen = false
+local function SaveBank()
+	local _, key = BankSeen()
+	if not (bankOpen and key) then
+		return
+	end
+	local n = {}
+	local function add(id)
+		local bags, total = BagCount(id), Count(id)
+		if bags and total and total > bags then
+			n[id] = total - bags
+		end
+	end
+	for id, c in pairs(ns.FOREVER_CRATES or {}) do
+		add(id)
+		for _, b in ipairs(c.b) do
+			add(b[2])
+		end
+	end
+	Settings().banks[key] = { at = time(), n = n }
+end
+
+--- What a typed or sealed crate gives: Merchant's Favor, or nil when no source knows it.
+local function FavorOf(id)
+	local crate = ns.FOREVER_CRATES and ns.FOREVER_CRATES[id]
+	local e = ns.FOREVER_CRATES_FAVOR and ns.FOREVER_CRATES_FAVOR[crate and crate.sealed or id]
+	return e and e.n or nil
 end
 
 local function ItemName(id)
@@ -204,18 +267,23 @@ local function Lines(id)
 		local any = false
 		for _, b in ipairs(crate.b or {}) do
 			local need, item = b[1], b[2]
-			local have = Count(item)
+			local have, inBank = Have(item)
 			local name = ItemName(item) or ("item " .. item)
 			local enough = have and have >= need
 			any = any or enough
 			local mark = (have == nil and "") or (enough and (" " .. OK_ICON)) or (" " .. NO_ICON)
-			out[#out + 1] = { ns:L("FCRATE_ROW_FMT"):format(need, name, have or 0) .. mark,
+			out[#out + 1] = { ns:L("FCRATE_ROW_FMT"):format(need, name, have or 0)
+				.. (inBank > 0 and (" " .. ns:L("FCRATE_IN_BANK_FMT"):format(inBank)) or "") .. mark,
 				enough and 0.4 or 0.85, enough and 1 or 0.85, enough and 0.4 or 0.85 }
 		end
 		local fname = Favor() or "Merchant's Favor"
-		if crate.quality == 2 then
+		local gives = FavorOf(id)
+		if gives then -- the number already holds the double of a crafted crate: no "gives double" next to it
+			out[#out + 1] = { ns:L("FCRATE_GIVES_FMT"):format(gives, fname), 0.3, 1, 0.3 }
+		elseif crate.quality == 2 then
 			out[#out + 1] = { ns:L("FCRATE_CRAFTED_FMT"):format(fname), 0.3, 1, 0.3 }
-		else
+		end
+		if crate.quality ~= 2 then
 			out[#out + 1] = { ns:L("FCRATE_RAW_FMT"):format(fname), 0.7, 0.7, 0.7 }
 		end
 		return out, ("typed crate %d: %d bundles, %s"):format(id, #(crate.b or {}), any and "one is complete" or "none complete")
@@ -227,6 +295,11 @@ local function Lines(id)
 	local sealed = ns.FOREVER_CRATES_SEALED and ns.FOREVER_CRATES_SEALED[id]
 	if sealed or LABELS[id] then
 		out[#out + 1] = { DeliverLine(), 1, 0.82, 0 }
+		if sealed then
+			local gives, fname = FavorOf(id), Favor() or "Merchant's Favor"
+			out[#out + 1] = gives and { ns:L("FCRATE_GIVES_FMT"):format(gives, fname), 0.3, 1, 0.3 }
+				or { ns:L("FCRATE_GIVES_UNKNOWN_FMT"):format(fname), 0.7, 0.7, 0.7 }
+		end
 		if LABELS[id] then
 			local first = FirstLine()
 			if first then
@@ -348,7 +421,9 @@ local function Show(id, isTest)
 		f.where:SetText(ns:L("FCRATE_NONE"))
 		f.btn:Disable()
 	end
-	f.first:SetText(LABELS[id] and FirstLine() or "")
+	local gives = FavorOf(id)
+	f.first:SetText((LABELS[id] and FirstLine())
+		or (gives and ns:L("FCRATE_GIVES_FMT"):format(gives, Favor() or "Merchant's Favor")) or "")
 	f:Show()
 end
 
@@ -456,6 +531,96 @@ function ns.ForeverCrateFindSub()
 	return table.concat(parts, " · ")
 end
 
+--- 23 Dec 2026: the crates your bags and bank can fill now, for your level: the ones you hold first, then the most
+--- Favor. Rows for the Find page { name, info, why }, the first one is the heading (with how old the bank is).
+--- Second result for /mh crates: { ready, level (too high for you), missing (no complete bundle) }.
+function ns.ForeverCrateReadyRows()
+	local mine = UnitLevel and UnitLevel("player") or 1
+	local fname = Favor() or "Merchant's Favor"
+	local list, n = {}, { ready = 0, level = 0, missing = 0 }
+	for id, c in pairs(ns.FOREVER_CRATES or {}) do
+		local parts = {}
+		for _, b in ipairs(c.b) do
+			local have, inBank = Have(b[2])
+			if have and have >= b[1] then
+				parts[#parts + 1] = ns:L("FCRATE_ROW_FMT"):format(b[1], ItemName(b[2]) or ("item " .. b[2]), have)
+					.. (inBank > 0 and (" " .. ns:L("FCRATE_IN_BANK_FMT"):format(inBank)) or "")
+			end
+		end
+		if #parts == 0 then
+			n.missing = n.missing + 1
+		elseif c.level > mine then
+			n.level = n.level + 1
+		else
+			n.ready = n.ready + 1
+			list[#list + 1] = { id = id, held = (Have(id) or 0) > 0, gives = FavorOf(id) or 0, parts = parts }
+		end
+	end
+	table.sort(list, function(a, b)
+		if a.held ~= b.held then
+			return a.held
+		end
+		if a.gives ~= b.gives then
+			return a.gives > b.gives
+		end
+		return a.id < b.id
+	end)
+	local snap = BankSeen()
+	local bank = snap and ns:L("FCRATE_BANK_SEEN_FMT"):format(date("%Y-%m-%d %H:%M", snap.at)) or ns:L("FCRATE_BANK_NEVER")
+	local rows = { { name = ns:L("FCRATE_READY_FMT"):format(n.ready), info = ns:L("FCRATE_READY_SUB"),
+		why = (n.ready == 0 and (ns:L("FCRATE_READY_NONE") .. " ") or "") .. bank } }
+	for _, e in ipairs(list) do
+		rows[#rows + 1] = { name = ItemName(e.id) or ("item " .. e.id),
+			info = (e.gives > 0 and (ns:L("FCRATE_GIVES_FMT"):format(e.gives, fname) .. " · ") or "")
+				.. ns:L(e.held and "FCRATE_HELD" or "FCRATE_NOT_HELD"),
+			why = table.concat(e.parts, " · ") }
+	end
+	return rows, n
+end
+
+--- What a delivery really paid: the quest and the currency gain arrive as two events, in an order that is not measured.
+local lastQuest, lastGain
+local function Paid()
+	if lastQuest and lastGain and math.abs(lastQuest.t - lastGain.t) <= 3 then
+		local s = Settings()
+		s.paid = type(s.paid) == "table" and s.paid or {}
+		s.paid[lastQuest.q] = lastGain.n
+		lastQuest, lastGain = nil, nil
+	end
+end
+
+local bankEv = CreateFrame("Frame")
+for _, e in ipairs({ "BANKFRAME_OPENED", "BANKFRAME_CLOSED", "BAG_UPDATE_DELAYED", "QUEST_TURNED_IN",
+	"CURRENCY_DISPLAY_UPDATE" }) do
+	pcall(bankEv.RegisterEvent, bankEv, e)
+end
+bankEv:SetScript("OnEvent", function(_, event, a, _, c)
+	if event == "BANKFRAME_OPENED" then
+		bankOpen = true
+		C_Timer.After(0.5, function() -- the slots may arrive a moment after the window
+			pcall(SaveBank)
+		end)
+	elseif event == "BANKFRAME_CLOSED" then
+		bankOpen = false -- the last bag change while it was open is the snapshot
+	elseif event == "BAG_UPDATE_DELAYED" then
+		if bankOpen then
+			pcall(SaveBank)
+		end
+	elseif Secret(a) or Secret(c) then
+		return
+	elseif event == "QUEST_TURNED_IN" then
+		for _, e in pairs(ns.FOREVER_CRATES_FAVOR or {}) do
+			if e.q == a then
+				lastQuest = { q = a, t = GetTime() }
+				Paid()
+			end
+		end
+	elseif a == FAVOR and type(c) == "number" and c > 0 then
+		lastGain = { n = c, t = GetTime() }
+		Paid()
+	end
+end)
+
 --------------------------------------------------------------------------------
 -- /mh crates [test|on|off]
 --------------------------------------------------------------------------------
@@ -502,6 +667,34 @@ function ns.ForeverCratesSlash(arg)
 		fd == nil and "cannot be read" or (fd and "done" or "not done yet")))
 	local r = Nearest()
 	print("   deliver: " .. (r and ("%s, %s, %s"):format(tostring(r.name), tostring(r.zone), Distance(r.dist)) or "none known"))
+	-- 23 Dec 2026: the list under "Deliver crates", and the Favor per delivery quest: our value, what this client says
+	-- (when it has an answer) and what a delivery really paid you.
+	local rows, c = ns.ForeverCrateReadyRows()
+	print(("   you can fill now: %d crate(s); %d more need a higher level, %d have no complete bundle. %s"):format(c.ready,
+		c.level, c.missing, rows[1].why))
+	for i = 2, #rows do
+		print(("      %s: %s (%s)"):format(rows[i].name, rows[i].why, rows[i].info))
+	end
+	print("   the list is on the page of /mh vendor crates")
+	local sealedIds = {}
+	for id in pairs(ns.FOREVER_CRATES_FAVOR or {}) do
+		sealedIds[#sealedIds + 1] = id
+	end
+	table.sort(sealedIds)
+	local ask = (C_QuestInfoSystem and C_QuestInfoSystem.GetQuestRewardCurrencies)
+		or (C_QuestLog and C_QuestLog.GetQuestRewardCurrencies)
+	for _, id in ipairs(sealedIds) do
+		local e = ns.FOREVER_CRATES_FAVOR[id]
+		local says = ask and "no answer" or "cannot be asked"
+		local okA, list = pcall(ask or error, e.q)
+		for _, cur in ipairs(okA and type(list) == "table" and list or {}) do
+			if type(cur) == "table" and cur.currencyID == FAVOR then
+				says = tostring(cur.totalRewardAmount or cur.quantity)
+			end
+		end
+		print(("   favor %d (quality %s): MH %d, client %s, paid to you %s"):format(id,
+			tostring((ns.FOREVER_CRATES_SEALED or {})[id]), e.n, says, tostring((s.paid or {})[e.q] or "not delivered yet")))
+	end
 	-- Every crate in your bags, with its own tooltip lines (to measure what the game shows about filling).
 	local probe = { at = date and date("%Y-%m-%d %H:%M") or "?", items = {} }
 	local n = 0

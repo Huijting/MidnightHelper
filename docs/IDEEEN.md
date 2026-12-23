@@ -2269,13 +2269,14 @@ lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met d
 - Stand: meetronde a-e (mh-research), Rob *"Ja, op A en B."*, GEBOUWD 28 nov (ForeverWritData.lua + ForeverWrits.lua).
   Wacht op Robs test.
 
-### Forever: kratten — Favor per krat en "welke bundel kun je nu al vullen" (idee 2 uit Gulli_by) — ✅ JA, LATER
+### Forever: kratten — Favor per krat en "welke bundel kun je nu al vullen" (idee 2 uit Gulli_by) — ✅ JA · GEBOUWD 23 dec · wacht op Robs test
 - Bron: Rob 28 nov (via Sparring 28-11), letterlijk: *"Ja, ik begin met 1 en met 2 en 3 gaan we zeker nog doen."* Spel: F.
   Voor wie: N. Alleen het idee van Gulli (GPLv3); Favor-waarde per krat uit AllTheThings (MIT).
 - Wat: ForeverCrates uitbreiden met de Merchant's Favor die elke krat oplevert, en een lijst "deze bundels kun je nu al
   vullen uit tas en bank" (zonder AH-prijzen). Let op: het tooltip van een getypte krat toont al elke bundel en hoeveel je
   hebt (tas + bank, ForeverCrates.lua punt 1); nieuw is het overzicht over álle kratten en de Favor.
-- Stand: wacht tot idee 1 af is.
+- Stand: GEBOUWD 23 dec (Bouwchat 23-12), op Robs *"doe de kratten daarna ook maar"* (via Sparring 21-12). Test: TESTLIJST
+  "23 dec (kratten: Favor en wat je nu kunt vullen)".
 
 ### Forever: dungeon-ingang — "je hebt nog N quests hier" + eigen dropteller (idee 3 uit Gulli_by) — ✅ JA · GEBOUWD 23 dec · wacht op Robs test
 - Bron: Rob 28 nov (via Sparring 28-11), letterlijk: *"Ja, ik begin met 1 en met 2 en 3 gaan we zeker nog doen."* Spel: F.

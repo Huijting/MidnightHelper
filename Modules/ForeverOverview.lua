@@ -4246,6 +4246,14 @@ local function FindPlaces(it, dirText)
 			sub = sub .. "  " .. ns:L(it.svc and "FCITY_EMPTY" or "FVEND_EMPTY")
 		end
 		hint = ns:L(it.svc and "FCITY_HINT" or "FVEND_HINT")
+		-- 23 Dec 2026: under the trade representative, the crates your bags and bank can fill now (ForeverCrates.lua).
+		if it.svc == "crates" and ns.ForeverCrateReadyRows then
+			local ok, more = pcall(ns.ForeverCrateReadyRows)
+			for _, e in ipairs(ok and more or {}) do
+				e.extra = true
+				rows[#rows + 1] = e
+			end
+		end
 	elseif it.kind == "rare" then
 		if ns.ForeverRareFindRows then
 			local ok, l, p = pcall(ns.ForeverRareFindRows, it.key)
@@ -4564,7 +4572,11 @@ local function FillFindPage(f, refresh)
 	-- Right: the places.
 	local rows, sub, hint, act = FindPlaces(it, dirText)
 	list.label:SetText(ns.UTF8Upper(it.name or ""))
-	list.head:SetText(ns:L("FOV_FIND_COUNT_FMT"):format(it.name or "?", #rows))
+	local places = 0
+	for _, e in ipairs(rows) do
+		places = places + (e.extra and 0 or 1) -- extra = a line under the places (crates you can fill), not a place
+	end
+	list.head:SetText(ns:L("FOV_FIND_COUNT_FMT"):format(it.name or "?", places))
 	list.sub:SetText(sub)
 	list.hint:SetText(hint)
 	if act then
@@ -5711,7 +5723,7 @@ local CITY_WORDS = {
 	transport = "travel zeppelin zep boat ship ferry tram portal skycutter dock tower",
 	flight = "travel flight master fp taxi gryphon wind rider hippogryph bat fly",
 	-- 21 Nov 2026 (Waylaid Crates).
-	crates = "crate crates waylaid sealed shipping label favor merchant deliver trade",
+	crates = "crate crates waylaid sealed shipping label favor merchant deliver trade fill bundle",
 	-- 28 Nov 2026 (Craftsman's Writs).
 	writs = "writ writs craftsman craftsmans order customer sealed journeyman expert artisan deliver trade",
 }

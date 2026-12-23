@@ -1,5 +1,27 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 23 dec (Bouwchat 23-12) — kratten: Merchant's Favor per krat + "wat kun je nu vullen" GEBOUWD (alleen Forever), wacht op Robs test
+Idee 2 uit Gulli_by (Robs ja van 28 nov, IDEEEN; alleen het idee, Gulli is GPLv3). Alleen op main; geen release, tag of
+upload. Geen nieuwe bestanden: `/reload` is genoeg (de dungeon-ingang hieronder vraagt nog wel een herstart).
+- `ForeverCrates.lua`: de tooltip van een krat en van een Sealed crate zegt hoeveel Favor hij geeft, en per bundel hoeveel er in
+  de bank ligt. Het venster bij een nieuwe Sealed crate noemt de Favor ook.
+- Pagina Vinden → In de stad → Kratten inleveren: onder de handelaar "Kratten die je nu kunt vullen: N", voor jouw level; eerst de
+  kratten die je hebt, dan de meeste Favor. Geen prijzen. `ns.ForeverCrateReadyRows()`.
+- Bank: MH bewaart per character een foto zolang de bank open is (`foreverCrates.banks`), met de datum erbij in de lijst.
+- Favor-waarden: 5/10/15/20 (gewone spullen) en 10/20/30/40 (gemaakte), uit AllTheThings (MIT, vaste commit 3329f27, in
+  `tools/forever_crates.py` en THIRD_PARTY A7). GEMETEN op Wowheads questpagina's: dezelfde waarden. NIET in client-data:
+  questbeloningen staan niet in DB2. Elite en blauwe Sealed crates: geen bron, dus "nog niet bekend".
+- `/mh crates` zet per krat naast elkaar: onze waarde, wat de client zegt, en wat een inlevering je echt gaf
+  (`foreverCrates.paid`, vanaf nu bijgehouden). Klopt er een niet: de client en de echte uitbetaling winnen.
+- Wat is wat gecorrigeerd: Favor komt niet alleen uit kratten en het Shipping Label. You're Hired! (25) en Special Deliveries
+  (30) geven het ook één keer. 25 GEMETEN op Wowhead; 30 uit AllTheThings en één gids. In de/fr/es/pt/ru staan die twee zonder
+  naam: Wowhead heeft er nog geen vertaalde naam voor.
+- GEMETEN (proef buiten het spel, echte data): lijst gelijk aan een tweede telling, bankfoto, ander character, sorteren,
+  betaald-meting, 7 clienttalen met dezelfde %-tekens.
+- NIET gemeten: niets in het spel gezien. Vooral: telt `GetItemCount(id, true)` de bank mee in Forever, en vuren
+  BANKFRAME_OPENED/CLOSED daar.
+- Teksten FCRATE_* en de twee Wat-is-wat-teksten: eigen vertalingen.
+
 ## ▶▶▶ 23 dec (Bouwchat 23-12) — quests over bij de dungeon-ingang + eigen dropteller per baas GEBOUWD (alleen Forever), wacht op Robs test
 Idee 3 uit Gulli_by (Robs ja van 28 nov, IDEEEN; alleen het idee, Gulli is GPLv3). Alleen op main; geen release, tag of
 upload. Twee nieuwe bestanden in `MidnightHelper_Camelot.toc`, dus het spel moet herstart worden.

@@ -35,6 +35,13 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 23 dec (kratten: Favor en wat je nu kunt vullen) — FOREVER, `/reload`
+- [ ] Open één keer je bank en doe hem weer dicht.
+- [ ] Typ `/mh vendor crates`. Onder de handelaar staat "Kratten die je nu kunt vullen: N" (Engels: "Crates you can fill now: N"), met de dag en tijd waarop MH je bank zag. Daaronder per krat welke bundel je compleet hebt en hoeveel Merchant's Favor hij geeft.
+- [ ] Leg spullen voor een krat in je bank en doe hem dicht. In de lijst en in de tooltip van de krat staat dan "(N in de bank)".
+- [ ] Ga met je muis over een krat in je tas. Onderaan staat "Vol en ingeleverd: N Merchant's Favor".
+- [ ] Lever een volle krat in. Kreeg je hetzelfde aantal? Typ daarna `/mh crates` en stuur een screenshot van de chat. Bij die krat staat "paid to you" met wat je echt kreeg.
+
 ## 23 dec (quests bij de dungeon-ingang en de dropteller) — FOREVER, spel HERSTARTEN (nieuwe bestanden)
 - [ ] Typ `/mh dungeons entrance test`. Er komt een melding bovenin beeld: "Dungeonquests over" (Engels: "Dungeon quests left") met de dungeon, het aantal, en hoeveel daarvan in je log staan of op te halen zijn.
 - [ ] Klik op de melding: de questlijst van die dungeon gaat open.

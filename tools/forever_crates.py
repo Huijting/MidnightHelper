@@ -9,6 +9,9 @@ Sources, all GEMETEN by this script on every run (nothing typed over from a summ
   - nether.wowhead.com/forever/tooltip/item/<id>: the crate's own "Fill the crate with any bundle from the following
     list" lines. That list is in the item's spell text, which the client shows in the same tooltip.
   - nether.wowhead.com/forever/tooltip/npc/<id>: the two trade representatives' spawn points.
+  - 23 Dec 2026, Merchant's Favor per sealed crate: AllTheThings' Forever database (MIT; THIRD_PARTY.txt A7/E4), ONE file
+    at a FIXED commit (ATT_COMMIT). Not in DB2 (quest rewards are server data). Which typed crate becomes which sealed
+    crate: the rank word in the DB2 names + the same quality, compared with ATT's own nesting.
 
 Usage (front door): run forever_crates          numbers, writes nothing
                     run forever_crates --emit   write the data file
@@ -19,6 +22,7 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -31,6 +35,28 @@ SEALED = list(range(248765, 248780))
 EMPTY = 248549
 LABELS = {"A": 280179, "H": 280180}
 REPS = {"A": 256390, "H": 256386}
+ATT_COMMIT = "3329f277519c53cebe2369e227c852a3281b904a"
+ATT_PATH = ".contrib/.db/forever/expansion features/waylaid crates.lua"
+RANKS = ("Apprentice", "Journeyman", "Expert", "Artisan")
+MIT = """	AllTheThings is MIT licensed:
+
+MIT License
+
+Copyright (c) 2026 AllTheThings WoW Addon
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without
+limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the
+Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE."""
 BUNDLE = re.compile(r"^-\s*(\d+)\s+(.+?)\s*$")
 
 
@@ -51,6 +77,30 @@ def tip(kind, i):
         return json.loads(data.decode("utf-8"))
     except ValueError:
         return None
+
+
+def att_favor():
+    """{sealed crate: (quest, favor)} and {typed crate: sealed crate}, both read from ATT's file."""
+    url = "https://raw.githubusercontent.com/ATTWoWAddon/AllTheThings/%s/%s" % (ATT_COMMIT, urllib.parse.quote(ATT_PATH))
+    data, _ = gd.fetch(url, os.path.join(gd.CACHE, "att", ATT_COMMIT, "waylaid_crates.lua"), None)
+    favor, nest, quest, sealed, typed = {}, {}, None, None, None
+    for line in data.decode("utf-8").splitlines():
+        m = re.match(r"\s*q\((\d+), \{", line)
+        if m:
+            quest, sealed = int(m.group(1)), None
+        m = re.match(r"\s*qs = (\d+),", line)
+        if m:
+            sealed = int(m.group(1))
+        m = re.match(r"\s*currency\(3402\),\s*-- Merchant's Favor x(\d+)", line)
+        if m and sealed in SEALED:
+            favor[sealed] = (quest, int(m.group(1)))
+        m = re.match(r"\s*i\((\d+), \{", line)
+        if m:
+            typed = int(m.group(1))
+        m = re.match(r"\s*i\((\d+)\),", line)
+        if m and typed in TYPED and int(m.group(1)) in SEALED:
+            nest[typed] = int(m.group(1))
+    return favor, nest
 
 
 def main():
@@ -122,6 +172,20 @@ def main():
                                                             pts))
         reps[side] = (npc, j.get("name"), pts)
 
+    favor, nest = att_favor()
+    becomes = {}
+    for cid, name, _, q, _ in crates:
+        rank = [r for r in RANKS if r in name.split()]
+        hit = [s for s, sname, sq in sealed if len(rank) == 1 and sname == "Sealed %s Crate" % rank[0] and sq == q]
+        if len(hit) != 1 or nest.get(cid) != hit[0] or hit[0] not in favor:
+            problems.append("crate %d %s: DB2 names say %s, ATT says %s, favor %s" % (cid, name, hit, nest.get(cid),
+                                                                                     favor.get(nest.get(cid))))
+            continue
+        becomes[cid] = hit[0]
+    print("favor (ATT %s): %s" % (ATT_COMMIT[:7], " ".join("%d=%d(q%d)" % (s, f, q) for s, (q, f) in
+                                                            sorted(favor.items()))))
+    print("typed crates with a sealed crate and a favor value: %d of %d" % (len(becomes), len(crates)))
+
     # Positive control: the Apprentice Herbs crate must hold 10 Earthroot (2449), measured in its tooltip 21 Nov 2026.
     ctl = [c for c in crates if c[0] == 248682 and any(i == 2449 and n == 10 for n, i, _ in c[4])]
     print("control 248682 has 10 Earthroot (2449):", bool(ctl))
@@ -135,16 +199,23 @@ def main():
         out = ["local _, ns = ...", "",
                "-- GENERATED by tools/forever_crates.py --emit from wago DB2 (Forever %s: ItemSparse, Item) and" % build,
                "-- Wowhead Forever item tooltips (the crate's bundle list). Do not edit by hand.",
+               "--[[", "\tMerchant's Favor per sealed crate: AllTheThings' Forever database,",
+               "\t%s, commit %s." % (ATT_PATH, ATT_COMMIT)] + MIT.split("\n") + ["]]",
                "", "if not ns.IS_FOREVER then", "\treturn", "end", "",
-               "-- [crate item id] = { level = required level, quality = item quality, b = { { count, item id }, ... } }",
+               "-- [crate item id] = { level = required level, quality = item quality, sealed = what it becomes when full,",
+               "--   b = { { count, item id }, ... } }",
                "ns.FOREVER_CRATES = {"]
         for cid, name, lvl, q, bundles in crates:
-            out.append("\t[%d] = { level = %d, quality = %d, b = { %s } }, -- %s" % (
-                cid, lvl, q, ", ".join("{ %d, %d }" % (n, i) for n, i, _ in bundles), name))
+            out.append("\t[%d] = { level = %d, quality = %d, sealed = %d, b = { %s } }, -- %s" % (
+                cid, lvl, q, becomes[cid], ", ".join("{ %d, %d }" % (n, i) for n, i, _ in bundles), name))
         out += ["}", "", "-- Filled and sealed crates: deliver these.",
                 "ns.FOREVER_CRATES_SEALED = {"]
         for sid, name, q in sealed:
             out.append("\t[%d] = %d, -- %s (quality)" % (sid, q, name))
+        out += ["}", "", "-- [sealed crate] = { q = the quest that takes it, n = Merchant's Favor it gives }. No row = not known (the",
+                "-- Elite and the blue sealed crates have no quest or no reward in the source).", "ns.FOREVER_CRATES_FAVOR = {"]
+        for sid, (q, n) in sorted(favor.items()):
+            out.append("\t[%d] = { q = %d, n = %d }," % (sid, q, n))
         out += ["}", ""]
         with io.open(OUT + ".tmp", "w", encoding="utf-8", newline="\n") as f:
             f.write("\n".join(out))
