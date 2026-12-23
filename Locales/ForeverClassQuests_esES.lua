@@ -1533,6 +1533,7 @@ for k, v in pairs({
 	FRANK_WIN_GO_FMT = "Mejorar los marcados (%d)",
 	FRANK_WIN_HINT = "Solo fuera de combate. /mh ranks muestra lo que ve MH.",
 	FRANK_BTN_TIP_CHOOSE = "Mayús-clic: elige botones y barras (también /mh ranks choose).",
+	FRANK_BTN_TIP_DRAG = "Arrastra este botón para moverlo.",
 	-- 19 Nov 2026: the door to the choice window. "Rango" = the client's spell subtext (Spell 1459, Forever). Our own translation.
 	FRANK_CHOOSE_TITLE = "Elige qué hechizos reciben un rango nuevo",
 	FRANK_CHOOSE_DESC = "Abre una ventana: marca qué botones y barras puede poner MH en tu rango más alto, y cuáles no debe tocar nunca. Lo mismo que Mayús-clic en el botón del instructor, o /mh ranks choose.",

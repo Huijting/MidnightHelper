@@ -53,8 +53,9 @@ local function Clean(s)
 	return s ~= "" and s or nil
 end
 
---- What the feed says now, or nil and why. The order of the small window: free talent point, upgrades, the rest.
-local function FeedData()
+--- The to-dos and the tips of the newest list as plain text, or nil and why. The order of the small window: free talent
+--- point, upgrades, the rest.
+local function Lists()
 	if type(lastInfo) ~= "table" then
 		return nil, "Do this now has made no list yet (a few seconds after login)"
 	end
@@ -71,6 +72,27 @@ local function FeedData()
 		for _, text in ipairs(list) do
 			all[#all + 1] = text
 		end
+	end
+	return all, tips
+end
+
+--- The first to-do as plain text and how many there are; nil and why when there is none (Broker.lua, the info bar text).
+function ns.ForeverDoNowFirst()
+	local all, tips = Lists()
+	if not all then
+		return nil, tips
+	end
+	if not all[1] then
+		return nil, "nothing to do now"
+	end
+	return all[1], #all
+end
+
+--- What the feed says now, or nil and why.
+local function FeedData()
+	local all, tips = Lists()
+	if not all then
+		return nil, tips
 	end
 	local out, lines = {}, {}
 	if #all > 0 then
@@ -135,6 +157,9 @@ end
 function ns.ForeverTwinmapDoNow(info)
 	lastInfo = info
 	Ask(feed, "Changed")
+	if ns.RefreshBrokerText then
+		ns.RefreshBrokerText() -- the same first to-do for an info bar (Broker.lua)
+	end
 end
 
 --- Makes one surface. @return the handle or nil, and what became of it

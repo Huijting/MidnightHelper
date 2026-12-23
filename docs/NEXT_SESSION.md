@@ -1,5 +1,24 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 23 dec (Bouwchat 23-12) — Forever: tekst in de infobalk + losse rang-knop GEBOUWD, wacht op Robs test
+Rob via Sparring 21-12, letterlijk: *"Ik volg weer je advies"* (de vraag: IDEEEN, bovenaan Open). Alleen op main; geen
+release, tag of upload. Geen nieuw bestand: `/reload` is genoeg (het instellingenvenster hieronder vraagt wél een herstart).
+- `Broker.lua` `ns.RefreshBrokerText`: zet de eerste to-do (`ns.ForeverDoNowFirst`, ForeverTwinmap.lua) op ons LDB-object.
+  Eerste zin, hooguit 42 tekens. Schakelaar `mh_foreverBrokerText` (`ns.db.foreverBrokerText`, nil = aan). Reden: `/mh donow check`.
+- **Het type blijft "launcher"**, bewust. GEMETEN in hun broncode: ElvUI en Bazooka tonen de tekst van een launcher pas als
+  de speler dat daar aanzet; Titan Panel nooit; Twinmap heeft onze eigen feed; LibDBIcon (minimap) kijkt niet naar tekst of
+  type. "data source" zou de tekst daar wel meteen tonen, maar onze knop bij Titan/Bazooka laten verspringen en bij ElvUI
+  een lege plek geven als er niets te doen is.
+- DaylightUI staat niet op deze pc. Wat het doet (toont obj.text; hangt trainer- en verkoopvenster onder alpha 0, schaal
+  0.001) komt uit Sparrings lezing van de code, niet uit een eigen meting.
+- `ForeverRanks.lua` `Unseen()`: venster open maar alpha of schaal < 0.05 → rang-knop aan UIParent, versleepbaar, plek in
+  `foreverRanks.loose`. `/mh ranks button` toont hem 15 seconden. `/mh ranks`, `/mh trainer check` en `/mh trainer button`
+  noemen een verborgen trainer- of verkoopvenster. Sell junk en Train all blijven waar ze zijn.
+- Teksten SET_FOREVER_BARTEXT_* en FRANK_BTN_TIP_DRAG in en/nl/de/fr/es/pt/ru: eigen vertalingen.
+- GEMETEN (proef buiten het spel, nagemaakte vensters): tekst, inkorten (ook Russisch), aan/uit, niets te doen, Midnight
+  krijgt nooit tekst; knop normaal / verborgen / terug / verslepen / dicht. Check_drift 0.
+- NIET gemeten: niets in het spel gezien; niet met DaylightUI, ElvUI, Bazooka of Titan geprobeerd.
+
 ## ▶▶▶ 23 dec (Bouwchat 23-12) — nieuw instellingenvenster (B) GEBOUWD, wacht op Robs test
 Rob via Sparring 21-12, letterlijk: *"B en met verbeteringen"* (de vraag en de drie verbeteringen: IDEEEN, bovenaan Open).
 Alleen op main; geen release, tag of upload. ⚠️ Nieuw bestand + toc + plaatjes: spel HERSTARTEN. NIETS in het spel gezien.

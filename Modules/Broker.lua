@@ -361,6 +361,85 @@ function ns:RefreshBrokerLocale()
 	end
 end
 
+--------------------------------------------------------------------------------
+-- WoW Forever: the first to-do of "Do this now" as text in an info bar (23 Dec 2026, Rob via Sparring 21-12, letterlijk:
+-- "Ik volg weer je advies"). On by default; the settings switch mh_foreverBrokerText turns it off.
+-- Our object stays a "launcher" (icon + click) on purpose. How the bars treat a launcher with text (their source, 23 Dec):
+--   DaylightUI shows it; ElvUI and Bazooka show it once the player switches the text on for us there; Titan Panel never
+--   does; Twinmap already has our own feed. As a "data source" ElvUI and Bazooka would show it at once, but with nothing
+--   to do ElvUI would show an empty spot, and in Bazooka and Titan our button would jump to the other side of the bar.
+-- LibDBIcon (the minimap button) does not look at the text.
+--------------------------------------------------------------------------------
+local BAR_CHARS = 42
+
+--- The first sentence, cut at a word when it is still too long for a bar. Counts characters, not bytes (Russian).
+local function BarText(s)
+	local first = s:match("^(.-[%.!%?])%s")
+	if first and #first >= 12 then
+		s = first
+	end
+	s = s:gsub("%.$", "")
+	local chars = {}
+	for c in s:gmatch("[^\128-\191][\128-\191]*") do
+		chars[#chars + 1] = c
+	end
+	if #chars <= BAR_CHARS then
+		return s
+	end
+	local cut = table.concat(chars, "", 1, BAR_CHARS - 1)
+	local word = cut:match("^(.+)%s%S*$")
+	if word and #word >= #cut / 2 then
+		cut = word
+	end
+	return (cut:gsub("[%s,;:%(]+$", "")) .. "\226\128\166" -- …
+end
+
+function ns.IsForeverBrokerTextOn()
+	return not (type(ns.db) == "table" and ns.db.foreverBrokerText == false)
+end
+
+--- Puts the text on our object. No text at all (nil) = the bar shows what it always showed: our name or icon.
+function ns.RefreshBrokerText()
+	local obj = ns._mhLDBObject
+	if not (ns.IS_FOREVER and obj) then
+		return
+	end
+	local first = ns.IsForeverBrokerTextOn() and ns.ForeverDoNowFirst and ns.ForeverDoNowFirst()
+	local text = first and BarText(first) or nil
+	if obj.text ~= text then
+		obj.text = text
+	end
+end
+
+function ns.SetForeverBrokerText(on)
+	if type(ns.db) ~= "table" then
+		return
+	end
+	if on then
+		ns.db.foreverBrokerText = nil -- on = the default
+	else
+		ns.db.foreverBrokerText = false
+	end
+	ns.RefreshBrokerText()
+end
+
+--- For /mh donow check: what an info bar gets from us now, and why nothing.
+function ns.ForeverBrokerTextWhy()
+	local obj = ns._mhLDBObject
+	if not obj then
+		return "no button for info bars was made"
+	elseif not ns.IsForeverBrokerTextOn() then
+		return "off (settings: the info bar text)"
+	elseif obj.text then
+		return ("\"%s\" (a bar may want you to switch the text on for Midnight Helper; Titan Panel shows none)"):format(obj.text)
+	end
+	local _, why = nil, "Do this now is not loaded"
+	if ns.ForeverDoNowFirst then
+		_, why = ns.ForeverDoNowFirst()
+	end
+	return "empty: " .. tostring(why)
+end
+
 function ns:InitMinimapBroker()
 	if self._mhMinimapBrokerInited then
 		return
@@ -470,6 +549,7 @@ function ns:InitMinimapBroker()
 	end
 
 	self:RefreshBrokerLocale()
+	ns.RefreshBrokerText()
 	if ns.UpdateVaultReminderPresentation then
 		ns.UpdateVaultReminderPresentation()
 	end

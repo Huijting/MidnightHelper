@@ -780,6 +780,7 @@ for k, v in pairs({
 	FRANK_WIN_GO_FMT = "Улучшить отмеченные (%d)",
 	FRANK_WIN_HINT = "Только вне боя. /mh ranks показывает, что видит MH.",
 	FRANK_BTN_TIP_CHOOSE = "Shift+щелчок: выбрать кнопки и панели (также /mh ranks choose).",
+	FRANK_BTN_TIP_DRAG = "Перетащите эту кнопку, чтобы переместить её.",
 	-- 19 Nov 2026: the door to the choice window. "Уровень" = the client's spell subtext (Spell 1459, Forever). Our own translation.
 	FRANK_CHOOSE_TITLE = "Выбрать, какие заклинания получат новый уровень",
 	FRANK_CHOOSE_DESC = "Открывает окно: отметьте, какие кнопки и панели MH может перевести на ваш высший уровень заклинания, а какие не трогать никогда. То же, что Shift+щелчок по кнопке у наставника или /mh ranks choose.",

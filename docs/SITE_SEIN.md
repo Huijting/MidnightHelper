@@ -28,6 +28,15 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 23 dec 2026 — tekst in de infobalk en losse rang-knop
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Speler ziet:    heb je een addon met een infobalk, dan kan die het eerste punt van "Do this now" tonen (uit te zetten). Verbergt een andere addon het venster van de trainer, dan staat de knop voor oude rangen los op je scherm.
+- Knoplabels:     SET_FOREVER_BARTEXT_TITLE
+- Commando's:     /mh ranks button
+- Spel:           WoW Forever
+
 ## 23 dec 2026 — nieuw instellingenvenster
 - Tag + commit:   geen tag
 - Status:         alleen op main

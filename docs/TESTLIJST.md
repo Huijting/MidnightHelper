@@ -35,6 +35,14 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 23 dec (tekst in de infobalk + losse rang-knop) — FOREVER (`/reload` is genoeg)
+- [ ] Typ `/mh settings`, groep "On-screen buttons", kaart WoW Forever: er staat een schakelaar "Info bar: the first thing to do now". Hij staat aan.
+- [ ] Typ `/mh donow check`. In de chat staat een regel "text in an info bar" met daarachter het eerste punt van "Do this now", of waarom er niets is.
+- [ ] Zet de schakelaar uit en typ het nog eens: nu staat er "off". Zet hem weer aan.
+- [ ] Typ `/mh ranks button`. Midden boven op je scherm staat 15 seconden een knop. Sleep hem ergens anders heen. Typ het nog eens: hij staat waar je hem neerzette.
+- [ ] Ga naar een trainer (zonder extra vensteraddon): alles ziet eruit zoals altijd.
+- [ ] Alleen als je DaylightUI of een infobalk hebt: zie je de tekst in de balk? En bij de trainer, na het leren van een nieuwe rang, de losse knop?
+
 ## 23 dec (nieuw instellingenvenster) — MIDNIGHT én FOREVER (⚠️ nieuw bestand: spel HERSTARTEN)
 - [ ] Midnight: typ `/mh settings`. Er komt een nieuw venster: links groepen met een plaatje, rechts kaarten in twee rijen met schuifjes. Er is één zoekvak. Ziet het er goed uit? Vallen er teksten over elkaar? Stuur een screenshot.
 - [ ] Je oude keuzes staan er nog: kijk bij drie dingen die jij zelf hebt aangepast.

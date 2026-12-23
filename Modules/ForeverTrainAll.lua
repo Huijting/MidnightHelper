@@ -374,6 +374,9 @@ function ns.ForeverTrainAllSlash(arg)
 		print("  no trainer window open now: open one and type this again to see what the button decides there.")
 		return
 	end
+	if ns.ForeverPrintHiddenWindows then
+		ns.ForeverPrintHiddenWindows()
+	end
 	local rows = Rows()
 	local why = WhyNot(rows)
 	if why then

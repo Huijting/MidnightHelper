@@ -1949,6 +1949,9 @@ local function Check()
 	print(("  known %d, learn now %d (%s), needs something first %d, next level %s (%d), other race/faction/talent %d")
 		:format(r.known, #r.now, Money(r.total), #r.needs, tostring(r.nextLevel), #r.next, r.other))
 	print(("  opens by itself at level-up: %s (/mh trainer auto on|off)"):format(Settings().auto and "yes" or "no"))
+	if ns.ForeverPrintHiddenWindows then
+		ns.ForeverPrintHiddenWindows()
+	end
 	if r.data == 0 then
 		print("  no trainer data for this class: the window stays empty on purpose")
 	end

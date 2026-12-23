@@ -10107,6 +10107,8 @@ ns._mhLocales.enUS = {
 	FDONOW_KEEP_COMBAT_OFF = "do this now: hides in a fight and comes back afterwards.",
 	SET_FOREVER_DONOW_COMBAT_TITLE = "\"Do this now\": keep it up in a fight",
 	SET_FOREVER_DONOW_COMBAT_DESC = "WoW Forever: the \"Do this now\" window stays on screen during a fight, as it was when the fight began. [Wear it] is grey until the fight is over. Off = the window hides in a fight and comes back afterwards. Same as /mh donow combat on|off.",
+	SET_FOREVER_BARTEXT_TITLE = "Info bar: the first thing to do now",
+	SET_FOREVER_BARTEXT_DESC = "WoW Forever: do you have an addon with an info bar? Then it can show the first line of \"Do this now\" beside Midnight Helper. Nothing to do, or this switch off: the bar just shows Midnight Helper as before. In some bars you first have to switch on the text for Midnight Helper.",
 	FDONOW_OFF_HOW = "do this now: off. Turn it back on with /mh donow auto (or always), or in Options -> AddOns -> Midnight Helper.",
 	FDONOW_MODE_CHAT_FMT = "do this now: %s.",
 	FDONOW_MODE_AUTO = "only when there is something to do",
@@ -10273,6 +10275,7 @@ ns._mhLocales.enUS = {
 	FRANK_WIN_GO_FMT = "Upgrade checked (%d)",
 	FRANK_WIN_HINT = "Only out of combat. /mh ranks shows what MH sees.",
 	FRANK_BTN_TIP_CHOOSE = "Shift-click: choose which buttons and bars (also /mh ranks choose).",
+	FRANK_BTN_TIP_DRAG = "Drag this button to move it.",
 	-- 19 Nov 2026 (Rob via sparring: "Op beide vragen ja"): a findable door to the choice window, in Quiet helpers and on
 	-- the Keys & macros page. FRANK_CHOOSE_KEYS = search words only (never shown); the rank word per language is the
 	-- client's own spell subtext (Spell 1459 NameSubtext, Forever 1.60.1.70959: Rang / Rango / Grau / Уровень / Rank).

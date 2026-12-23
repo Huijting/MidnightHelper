@@ -1817,6 +1817,7 @@ function ns.ForeverDoNowSlash(arg)
 		local show, why = Decision(info)
 		print(PREFIX .. ("do this now: mode %s; %s - %s"):format(Mode(), show and "shown" or "not shown", why))
 		print(("  to do now: %d; coming up: %d line(s); last update: %s"):format(#info.now, #info.soon, lastWhy))
+		print("  text in an info bar: " .. tostring(ns.ForeverBrokerTextWhy and ns.ForeverBrokerTextWhy() or "not loaded"))
 		print("  Now page (overview): " .. tostring(ns.ForeverOverviewNowWhy and ns.ForeverOverviewNowWhy() or "not loaded"))
 		print(("  keep it up in a fight: %s (in combat now: %s; [Wear it] is grey in a fight)"):format(
 			KeepInCombat() and "on" or "off", tostring(InCombatLockdown and InCombatLockdown() or false)))

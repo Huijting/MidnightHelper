@@ -26,6 +26,13 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Forever: eerste to-do in de infobalk + rang-knop zichtbaar bij DaylightUI (Rob, 23 dec) — ✅ JA (Rob via Sparring 21-12, letterlijk: *"Ik volg weer je advies"*) · GEBOUWD 23 dec · wacht op Robs test
+- Zijn ja was het antwoord op: "Mag de bouwchat na het instellingenvenster ook de tekst voor de infobalk maken, en onze rang-knop zichtbaar houden voor mensen met Daylight?" Beloofd: het is klein, en de tekst kan uit.
+- Infobalk: het eerste punt van "Do this now", kort. Schakelaar "Infobalk: het eerste wat je nu kunt doen" (standaard aan). Niets te doen of uit = de balk toont gewoon Midnight Helper.
+- Rang-knop: is het venster van de trainer wel open maar onzichtbaar (alpha of schaal bijna 0), dan krijgt de knop een eigen losse plek, die je kunt verslepen. Anders verandert er niets.
+- Verkoop-rommel en Train all zijn bewust niet verplaatst. DaylightUI = All Rights Reserved: niets overgenomen.
+- Spel: F · Voor wie: N+V (AFGELEID), alleen wie een infobalk of zo'n vensteraddon heeft.
+
 ### Nieuw instellingenvenster: groepen, schuifjes en zoeken (Rob, 23 dec) — ✅ JA op BOUWEN (Rob via Sparring 21-12, letterlijk: *"B en met verbeteringen"*) · GEBOUWD 23 dec · wacht op Robs test
 - Robs woorden: *"Verder zit ik naar een filmpje te kijken over Daylight UI voor Wow Forever. Wat me vooral interesseert zijn de setup, de instellingen, dus de settings met aan- en uitschuifjes. Hoe gaaf dat eruit ziet. In plaats van een hele lange lijst. Veel beter georganiseerd."*
 - Wat: groepen links, alleen de gekozen groep rechts, verdeeld in kaarten (dungeon-groep: Bosses, Delves, Group & gear check, Tank, Other); schuifjes, schuifbalk, keuzeknop; zoekvak; pijltje "terug naar aanbevolen" bij wat veranderd is. Vergrootglas, inspringen/dimmen en Ctrl+klik blijven.

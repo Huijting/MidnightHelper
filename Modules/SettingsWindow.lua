@@ -61,8 +61,8 @@ local CARDS = {
 	SET_SEC_SCREEN = {
 		{ "SETWIN_C_BUTTONS", "toolbox", "mh_moveMode", "mh_openables", "mh_fastMark", "mh_sidePanels", "mh_keyBlockNewMode",
 			"mh_foreverAskBarLayout" },
-		{ "SETWIN_C_FOREVER", "guide", "mh_foreverDoNowMode", "mh_foreverDoNowKeepCombat", "mh_foreverPartyPanel",
-			"mh_foreverPartyPanelSolo", "mh_foreverWear", "mh_foreverQuestieDb", "mh_foreverToolNeedTip", "mh_foreverRankGlow",
+		{ "SETWIN_C_FOREVER", "guide", "mh_foreverDoNowMode", "mh_foreverDoNowKeepCombat", "mh_foreverBrokerText",
+			"mh_foreverPartyPanel", "mh_foreverPartyPanelSolo", "mh_foreverWear", "mh_foreverQuestieDb", "mh_foreverToolNeedTip", "mh_foreverRankGlow",
 			"mh_foreverAskDirection" },
 		{ "SETWIN_C_FUN", "events", "mh_dailyTip", "mh_levelUpFireworks", "mh_winterLook", "mh_newYearCountdown", "mh_thanksBuff" },
 		{ "SETWIN_C_GAMEVIEW", "world", "mh_damageNumbers", "mh_cameraFar" },

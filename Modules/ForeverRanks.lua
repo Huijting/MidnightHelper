@@ -287,7 +287,54 @@ local function TrainerFrame()
 	end
 end
 
+--------------------------------------------------------------------------------
+-- An addon that draws its own trainer or vendor window (DaylightUI does) can keep the game's window open but invisible:
+-- IsShown() stays true while it is see-through or shrunk to nothing, and our buttons on it vanish with it. Seen from the
+-- window itself, never from an addon's name (23 Dec 2026, Rob via Sparring 21-12: "Ik volg weer je advies").
+--------------------------------------------------------------------------------
+local UNSEEN = 0.05
+
+--- Why a shown window cannot be seen ("alpha 0.00, scale 0.001"), or nil when it can.
+local function Unseen(f)
+	local okA, a = pcall(f.GetEffectiveAlpha, f)
+	local okS, s = pcall(f.GetEffectiveScale, f)
+	if issecretvalue and (issecretvalue(a) or issecretvalue(s)) then
+		return nil
+	end
+	a = okA and tonumber(a) or 1
+	s = okS and tonumber(s) or 1
+	if a < UNSEEN or s < UNSEEN then
+		return ("alpha %.2f, scale %.3f"):format(a, s)
+	end
+	return nil
+end
+
+--- For /mh trainer check, /mh trainer button and /mh ranks: one line per open game window that another addon hides.
+function ns.ForeverPrintHiddenWindows()
+	for _, w in ipairs({
+		{ _G.ClassTrainerFrame, "trainer", "Train all stays on it, so you do not see it (use that addon's own button); the old-rank button gets its own place on the screen" },
+		{ _G.MerchantFrame, "vendor", "our sell-junk button stays on it, so you do not see it (use that addon's own button)" },
+	}) do
+		local f = w[1]
+		local how = f and f.IsShown and f:IsShown() and Unseen(f)
+		if how then
+			print(("  another addon hides the game's %s window (%s): %s."):format(w[2], how, w[3]))
+		end
+	end
+end
+
 local Refresh -- forward
+local preview = false -- /mh ranks button: show the loose button for a moment, without a trainer
+
+--- The button on its own place: where you dragged it, else high in the middle of the screen.
+local function PlaceLoose()
+	local p = Settings().loose
+	local x, y = 0, 250
+	if type(p) == "table" and type(p.x) == "number" and type(p.y) == "number" then
+		x, y = p.x, p.y
+	end
+	btn:SetPoint("CENTER", UIParent, "CENTER", x, y)
+end
 
 local function Fix(all)
 	local list = Scan()
@@ -313,22 +360,41 @@ end
 
 Refresh = function()
 	local tf = TrainerFrame()
-	if not tf then
+	local n = tf and #FreshOnly(Scan()) or 0
+	if n == 0 and not preview then
 		if btn then
 			btn:Hide()
 		end
 		return
 	end
-	local n = #FreshOnly(Scan())
-	if n == 0 then
-		if btn then
-			btn:Hide()
-		end
-		return
-	end
+	-- 23 Dec 2026: on the trainer window, or on its own place when that window is open but cannot be seen.
+	local loose = not tf or Unseen(tf) ~= nil
+	local home = loose and UIParent or tf
 	if not btn then
-		btn = CreateFrame("Button", "MidnightHelperRankUp", tf, "UIPanelButtonTemplate")
+		btn = CreateFrame("Button", "MidnightHelperRankUp", home, "UIPanelButtonTemplate")
 		btn:SetSize(170, 22)
+		btn:SetMovable(true)
+		btn:SetClampedToScreen(true)
+		btn:RegisterForDrag("LeftButton")
+		btn:SetScript("OnDragStart", function(self)
+			if self.loose then
+				self:StartMoving()
+			end
+		end)
+		btn:SetScript("OnDragStop", function(self)
+			if not self.loose then
+				return
+			end
+			self:StopMovingOrSizing()
+			self:SetUserPlaced(false) -- we remember the place ourselves
+			local x, y = self:GetCenter()
+			local ux, uy = UIParent:GetCenter()
+			if x and ux then
+				Settings().loose = { x = math.floor(x - ux + 0.5), y = math.floor(y - uy + 0.5) }
+			end
+			self:ClearAllPoints()
+			PlaceLoose()
+		end)
 		-- 18 Nov 2026: Shift-click opens the choice window (which buttons, which bars); a plain click upgrades the
 		-- just-trained buttons, without the ones you excluded (Scan leaves those out).
 		btn:SetScript("OnClick", function()
@@ -346,27 +412,39 @@ Refresh = function()
 			end
 			GameTooltip:AddLine(ns:L("FRANK_BTN_TIP_BODY"), 0.75, 0.75, 0.75, true)
 			GameTooltip:AddLine(ns:L("FRANK_BTN_TIP_CHOOSE"), 0.6, 0.85, 1, true)
+			if self.loose then
+				GameTooltip:AddLine(ns:L("FRANK_BTN_TIP_DRAG"), 0.6, 0.85, 1, true)
+			end
 			GameTooltip:Show()
 		end)
 		btn:SetScript("OnLeave", function()
 			GameTooltip:Hide()
 		end)
-	elseif btn:GetParent() ~= tf then
-		btn:SetParent(tf)
+	elseif btn:GetParent() ~= home then
+		btn:SetParent(home)
 	end
+	if loose then
+		btn:SetFrameStrata("DIALOG")
+	elseif btn.loose then -- back on the trainer window
+		btn:SetFrameStrata(tf:GetFrameStrata())
+		btn:SetFrameLevel(tf:GetFrameLevel() + 1)
+	end
+	btn.loose = loose
 	btn:ClearAllPoints()
 	-- Under our Train all button (or the game's Train button), so the two never overlap. 30 Nov 2026: Train all moved
 	-- to the bottom LEFT of the window (ForeverTrainAll.lua), so under it this one is left-aligned too.
 	local ours = _G.MidnightHelperTrainAll and _G.MidnightHelperTrainAll:IsShown() and _G.MidnightHelperTrainAll
-	local anchor = ours or _G.ClassTrainerTrainButton or tf.TrainButton
-	if ours then
+	local anchor = ours or _G.ClassTrainerTrainButton or (tf and tf.TrainButton)
+	if loose then
+		PlaceLoose()
+	elseif ours then
 		btn:SetPoint("TOPLEFT", ours, "BOTTOMLEFT", 0, -4)
 	elseif anchor then
 		btn:SetPoint("TOPRIGHT", anchor, "BOTTOMRIGHT", 0, -4)
 	else
 		btn:SetPoint("TOPLEFT", tf, "BOTTOMLEFT", 0, -4)
 	end
-	btn:SetText(ns:L("FRANK_BTN_FMT"):format(n))
+	btn:SetText(ns:L("FRANK_BTN_FMT"):format(math.max(n, 1))) -- 0 only in the preview
 	local fs = btn:GetFontString()
 	btn:SetWidth(math.max(170, math.ceil(((fs and fs:GetStringWidth()) or 120) + 30)))
 	btn:Show()
@@ -533,6 +611,7 @@ ev:SetScript("OnEvent", function(_, event)
 	end
 	if event == "TRAINER_SHOW" then
 		C_Timer.After(0.1, Refresh)
+		C_Timer.After(0.8, Refresh) -- an addon that hides the trainer window may do that a moment later
 		return
 	end
 	if event == "TRAINER_CLOSED" then
@@ -1425,7 +1504,7 @@ wev:SetScript("OnEvent", function(_, event, slot)
 			tostring(lastCursor.c), now - lastCursor.t) or "nothing seen"))
 end)
 
---- /mh ranks [fix | auto on | auto off | glow on | glow off | choose | list | watch]
+--- /mh ranks [fix | auto on | auto off | glow on | glow off | choose | list | button | watch]
 function ns.ForeverRanksSlash(arg)
 	arg = (arg or ""):lower()
 	if arg == "choose" or arg == "window" then
@@ -1442,6 +1521,18 @@ function ns.ForeverRanksSlash(arg)
 		if (FillLearn() or 0) == 0 then
 			print(PREFIX .. ns:L("FRANK_LIST_EMPTY"))
 		end
+		return
+	end
+	if arg == "button" then
+		-- Where the button stands when another addon hides the trainer window; drag it to where you want it.
+		preview = true
+		Refresh()
+		C_Timer.After(15, function()
+			preview = false
+			Refresh()
+		end)
+		print(PREFIX .. "the old-rank button for 15 seconds, on its own place. Drag it where you want it; it only stands there"
+			.. " when another addon hides the game's trainer window.")
 		return
 	end
 	if arg == "watch" then
@@ -1502,6 +1593,11 @@ function ns.ForeverRanksSlash(arg)
 	end
 	pcall(UpdateGlows)
 	print("   edge on the button: " .. glowWhy)
+	pcall(Refresh)
+	print("   upgrade button at the trainer: " .. (not TrainerFrame() and "no trainer window open"
+		or not (btn and btn:IsShown()) and "not needed: no button holds the old rank of a spell you just trained"
+		or btn.loose and "on its own place on the screen" or "under the trainer window"))
+	ns.ForeverPrintHiddenWindows()
 	if spells > 0 and ranked == 0 then
 		print("   none of your spell buttons is in MH's rank list: on a non-English client the list still matches by id.")
 	end

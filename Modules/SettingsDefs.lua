@@ -615,6 +615,12 @@ local function Build()
 		end, function(v)
 			if ns.SetForeverDoNowKeepCombat then ns.SetForeverDoNowKeepCombat(v) end
 		end, true)
+		-- 23 Dec 2026 (Rob via Sparring 21-12: "Ik volg weer je advies"): the first to-do as text in an info bar (Broker.lua).
+		Toggle("mh_foreverBrokerText", "SET_FOREVER_BARTEXT_TITLE", "SET_FOREVER_BARTEXT_DESC", function()
+			return ns.IsForeverBrokerTextOn and ns.IsForeverBrokerTextOn()
+		end, function(v)
+			if ns.SetForeverBrokerText then ns.SetForeverBrokerText(v) end
+		end, true)
 		-- 12 Nov 2026 (Rob, via sparring: "A, eerst klein"): the small Forever group panel (ForeverPartyPanel.lua). Off by
 		-- default; same as /mh partytargets.
 		Toggle("mh_foreverPartyPanel", "SET_FOREVER_PARTY_TITLE", "SET_FOREVER_PARTY_DESC", function()
