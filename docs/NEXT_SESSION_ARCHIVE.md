@@ -60,7 +60,524 @@ Split again on this run: 603 lines moved here from the live file (it had 1624).
 
 Split again on 23 Dec 2026: 232 lines moved here from the live file (it had 1489).
 
+Split again on this run: 515 lines moved here from the live file (it had 1485).
+
 ---
+
+## ▶▶▶ 16 dec (Bouwchat 16-12) — de stand
+
+✅ **5.20.0 STAAT OP CURSEFORGE** (Bouwchat 16-12 (6), GEMETEN 16 dec ~21:12 UTC): Rob via Sparring, letterlijk *"go
+   voor 5.20.0"*; (5) tagde v5.20.0 op 06b2d3b; release-run 49904392108 success; CF-API: 10364350 MidnightHelper-v5.20.0.zip
+   en 10364372 MidnightHelper-v5.20.0-forever.zip, beide status 4. SITE_SEIN bijgewerkt (blok + 6 losse regels).
+   Gather-seed en `/mh selftest` zijn NIET gedaan vóór de tag (go kwam zonder; Sparring: niet blokkeren).
+   b57d1a6 heeft per ongeluk de commit-tekst van 06b2d3b (inhoud: SITE_SEIN "getagd" + handoff); bewust zo gelaten.
+
+🛑 **STAND BIJ HET AFSLUITEN, 16 dec laat (Bouwchat 16-12 (6))** — Rob is 17-19 dec in Londen; pc uit tot zaterdagavond of
+   zondag. Werkmap schoon, alles gepusht (zie `git log -1`).
+   **Rij voor de volgende bouwchat:**
+   1. Dungeon-controleronde verder met **R9** (ST 1096-1158, BRD 1159-1293), dan R10 DIRE, R11 BRS, R12 SCHOLO + STRAT.
+      Werkwijze en brief-sjablonen: `docs/forever/DGCHECK_BOUW_2026-12-16.md`. R1-R8 klaar (R8 B: alleen Gizlock gebouwd).
+      ⚠️ Regelnummers in de rondelijst schuiven: R8 verplaatste een blok binnen MARA (aantal regels gelijk).
+   2. **Winter Veil-gids voor Forever** — Notion-kaartje "Forever: Winter Veil-gids (quests, cadeau 25 dec, Smokywood,
+      pijl)": https://app.notion.com/p/4383ebab867e814ebc99e19e06e2db57. Rob via Sparring, letterlijk: *"Ja, zet het idee
+      maar klaar. Kijk even of het haalbaar is"*. Ronde A gedaan (haalbaar, klein tot middel); quest-id's, NPC's en open
+      punten voor ronde B staan op het kaartje. Rob mat dat C_Calendar Winter Veil toont in Forever. Plan Sparring:
+      zondag ronde B, bouwen, testen, begin volgende week een kleine update.
+   3. Wachtlijst nieuwe spelerteksten voor Rob: zie "NIEUWE SPELERTEKSTEN" hieronder, punt 12-15 zijn nieuw (R7 B, R8 B).
+   **Ideeën, nog NIET gevraagd om te bouwen (na Londen met Rob wegen):**
+   - "This week" (Forever, `ForeverWeek.lua`, holiday-regels uit C_Calendar): Robs screenshot toont "Feast of Winter Veil
+     (until 2/1)" en "Call to Arms: Arathi Basin (until 22/12)". Een US-speler leest "2/1" als 1 februari. Voorstel: de
+     einddatum met de maandnaam van de client, bv. "until 2 Jan".
+   - Slaapzak: andere characters bij Rix Xizzix kopen (nog niet in het spel getest).
+
+🧭 **SLAAPZAK-PIJL VIA DE PASSAGES — GEBOUWD (Bouwchat 16-12 (6)), voor de volgende versie, wacht op test.** Rob via
+   Sparring (zijn zin in IDEEEN) + rechtstreeks: *"polestar gaf wel de juiste richting"*, *"zygor gaat voor"*.
+   `Modules/ForeverClassQuests.lua`: `p.doors` (lijst tussenpunten; `NextDoor` kiest het eerste punt waar je nog niet
+   voorbij bent; `WatchDoor` loopt ze af; `d.say` = chatregel bij dat punt; `ZoneText` vult 1 of meer zonenamen in).
+   Punten in het `SB`-blok: Zygor (pad 51.02,52.41 + 46.10,53.58; dam 40.61,13.54 + 49.50,13.38; kar Hillsbrad 87.58,47.88)
+   en Polestar-KANDIDATEN (rand kamp Stonetalon 39.9,52.2; rivieroever Wetlands 64.4,79.4). Tips per kant (Alliance litter,
+   Horde figurine). 7 talen zelf, check_drift 0, Lua-syntax OK (GEMETEN). AFGELEID, niet in het spel gezien: of "voorbij"
+   bij de rivieroever goed kiest. TESTLIJST "16 dec (slaapzak: pijl via de passages)".
+   ✅ R8 B KLAAR + GEBOUWD (Bouwchat 16-12 (6)): Tinkerer Gizlock (npc 13601) staat nu tussen Razorlash en Vyletongue,
+   `part = "FDGP_PURPLE_SIDE"` (DB2 DungeonEncounter OrderIndex 1500, CQ 9 dec; de MEASURE-noot is beantwoord). Geen
+   teksten veranderd. ZF en ULDA kloppen (B vond CQ 7 nov + IVC 3 dec voor ZF). ULDA_8 MEASURE (aantal spelers op het
+   altaar) blijft open. Rotgrip/Theradras: niets. Optionele nieuwe tekst MARA_L5 = punt 15 van de wachtlijst.
+   R7 B: niets te bouwen; 3 nieuwe spelerteksten (Doan "Past Due", Whitemane/Mograine-loot, SM_L7 vertraging) = punt 12-14
+   van de lijst "NIEUWE SPELERTEKSTEN" (wacht op Rob).
+
+📦 (oud) **RELEASE 5.20.0 KLAARGEZET, NIET GETAGD (Bouwchat 16-12 (5))** — Sparring 16-12; Rob, letterlijk: *"ik wil vanavond
+   een update uitbrengen omdat ik een paar dagen weg ben :)"* = nog GEEN go. Tag alleen met Robs letterlijke zin.
+   - Klaar: beide .toc 5.20.0; Changelog.lua + CHANGELOG_5200_1 t/m _6 (enUS); RELEASE_NOTES.md = docs/CURSEFORGE_5.20.0.md
+     (met Robs regel over Londen en Winter Veil, onderaan); CHANGELOG.md; SITE_SEIN (status "alleen op main");
+     CURSEFORGE_DESCRIPTION.md (rondleiding, Legacy-klik, raids + nagekeken gids, groepspaneel-kleur, afstand/alarm/schild).
+   - Sparring akkoord (16-12): Legacy-knop laten staan (Rob testte hem, 5 vinkjes), geen beta.
+   - Na Robs go, vóór de tag (RELEASE_CHECKLIST): Rob `/reload` in Forever → `run build_gather_seed` (proefrun) →
+     `--write`; Rob `/mh selftest`; dan `git tag v5.20.0` + push tag; daarna SITE_SEIN naar "getagd"/"staat op CurseForge".
+   - Sparring 16-12 (Rob: *"ga nog maar even door …"*): rondes gaan door naast de klare release. Komt Robs go midden in
+     een ronde: stap afmaken of terugzetten (werkmap schoon, lint 0 HARD), dan HEAD taggen; B-bevestigde teksten mogen mee.
+     R7 B loopt (Bouwchat 16-12 (5)); daarna R8-R12.
+   - Perk-zin gerepareerd (Sparring: advies is neutraal): "The tooltip also gives a short tip for your first perk." in
+     RELEASE_NOTES = CURSEFORGE_5.20.0, beschrijving en CHANGELOG_5200_3.
+
+📥 **OPEN VOOR DE OPVOLGER (Bouwchat 16-12 (6))** — laatste commit: zie `git log -1` (na 1744355).
+   1. ✅ **5.20.0 GETAGD** (Rob via Sparring 16-12, letterlijk: *"go voor 5.20.0"*): tag v5.20.0 op 06b2d3b, gepusht
+      16 dec 21:04 UTC; release-run stond toen "queued". TE DOEN: run nakijken
+      (`api.github.com/repos/Huijting/MidnightHelper/actions/runs?per_page=3`: groen?), dan CurseForge-API
+      (`curseforge.com/api/v1/mods/1528577/files`): twee bestanden (gewoon + -forever)? Dan SITE_SEIN naar "staat op
+      CurseForge" + Sparring melden. ⚠️ NIET gedaan vóór de tag: gather-seed opnieuw bouwen (Rob was niet in Forever
+      voor een /reload; de oude seed van 5.19.0 zit erin) en `/mh selftest` (alleen in het spel). Lokale package.ps1 niet
+      gedraaid; de GitHub-run pakt zelf.
+   2. **Dungeons verder met R7 (Scarlet Monastery)**. Bouwchat (5) startte nog twee helpers: R7 B en R8 A (Uldaman,
+      Zul'Farrak, Maraudon). Hun verslagen landen als `docs/forever/DGCHECK_R7_B_2026-12-16.md` en
+      `DGCHECK_R8_A_2026-12-16.md`, maar NIET gecommit. Kijk of ze er zijn (Glob in `docs/forever`). Zijn ze er: lezen,
+      R7 B-correcties bouwen (7 talen, namen per taal meten), R8 B starten. Niet compleet of er niet: die ronde opnieuw
+      starten. Daarna R9-R12 (zie de rondelijst hieronder).
+   3. Werkwijze per ronde: zie `docs/forever/DGCHECK_BOUW_2026-12-16.md` (brief-sjablonen). Spellnamen/npc-namen per taal:
+      `run gamedata db2 SpellName ID=… --game forever --locale deDE` en `run gamedata npc <id> --game forever --locale
+      deDE` (esMX apart meten; wijkt het af, dan een regel in ForeverClassQuests_esMX.lua). Push na elke stap: Rob zet de
+      pc uit.
+
+📥 **OPEN VOOR DE OPVOLGER (Bouwchat 16-12 (4)) — DUNGEON-CONTROLERONDE, ALLE 35**
+   Sparring 16-12 (Rob is 17-19 dec weg; letterlijk: *"We zijn donderdag, vrijdag en zaterdag de hele dag weg … dus er
+   zal er weinig aan de add-on gewerkt worden. Dus we houden in principe bijna 3 dagen over."*): na de 9 nieuwe ook de
+   26 klassieke. A = mh-research-a, B = mh-research (B leest A pas na eigen controle), 3 per ronde. Bouw ALLEEN wat B
+   bevestigt (vaste ja controleronde). Nieuwe spelerteksten NIET bouwen → lijst hieronder, met advies; Rob kiest na
+   terugkomst. Geen release. Meld Sparring na elke ronde in één regel. Verslagen: `docs/forever/DGCHECK_R<n>_{A,B}_2026-12-16.md`,
+   wat gebouwd is: `docs/forever/DGCHECK_BOUW_2026-12-16.md`.
+   - ⚠️ Helpers delen `probe_job.txt` (zelfde session-id): ze overschreven elkaars job. Max 2 helpers tegelijk die de
+     voordeur gebruiken, en zeg in de brief: controleer de "job:"-regel. Ronde B liep 1x tegen 60 beurten: zeg "compact".
+   - Rondes (regels in `Modules/ForeverDungeonGuideData.lua`):
+     ✅ R1 Thanes 51-83, Lordaeron 84-134, Excavation 420-452 · ✅ R2 Dalaran 453-509, Drowned 696-758, Krol'dok 804-854 ·
+     ✅ R3 Alcaz 1057-1095, Blackmaw 1531-1599, Shaper's 1600-1674 (R1-R3: 24 correcties + Robs 4 punten gebouwd, 7 talen + esMX, TESTLIJST "16 dec (dungeongids: controleronde 9 nieuwe dungeons)") ·
+     ⏳ R4 RFC 18-50, WC 135-197, DM 198-254 (A KLAAR: DGCHECK_R4_A, 2 FOUT: DM Miner Johnson Pierce Armor, WC Kresh
+     Dazed) · ✅ R4 B KLAAR + GEBOUWD (Bouwchat 16-12 (5)): DM_3_D2 Pierce Armor (zonder naam), DM_4_D1 (threat-zin
+     weg, vertraging erbij), WC_3_D1 Dazed (naam per taal GEMETEN, spell 1604), WC_8_D2 stun erbij; 7 talen zelf ·
+     R5 SFK 255-317, STOCKS 318-362, BFD 363-419 (A KLAAR:
+     DGCHECK_R5_A) · ✅ R5 B KLAAR + GEBOUWD (Bouwchat 16-12 (5)): SFK_3_T curse weghalen, SFK_6_D1 poison 2 min
+     (DB2 7125 DispelType Poison), SFK_6_D2 vier voidwalkers bij zijn dood (2 gidsen: al op de helft), BFD_5_D2 Frost
+     Nova, BFD_7_D2 "you can interrupt" weg (bronnen botsen); 7 talen zelf · ✅ R6 A+B KLAAR + GEBOUWD: RFK_8_D2/_T
+     (Blind Hunter: de vleermuizen silencen; Amnennar "rug naar de tent" KLOPT) · ⏸️ R7 SM: A KLAAR (DGCHECK_R7_A, 0 FOUT,
+     4 ONZEKER), B NIET gestart — Sparring 16-12: rondes stil tot na de release · nog te doen: R6 GNOMER 510-554,
+     RFK 555-611, RFD 759-803 · ✅ R7 SM 612-695 (A+B, niets te bouwen) · ✅ R8 ULDA 855-911, ZF 912-992, MARA 993-1056 (A+B, Gizlock verplaatst) ·
+     R9 ST 1096-1158, BRD 1159-1293 · R10 DIRE 1294-1416 · R11 BRS 1417-1530 · R12 SCHOLO 1675-1767, STRAT 1768-1893.
+   - **Rob via Sparring 16-12, letterlijk: *"Voor de eerste 4 jaar je advies"*** → GEBOUWD (Bouwchat 16-12 (4)):
+     1. FDG_DAL_8_T + "When his mana runs out, hide behind a wall so the polymorph misses you."
+     2. FDG_KROL_2_T + eigen woorden (Sparring: neutraal, niet van Wowhead): "Near the end of the fight he gets stronger:
+        keep your healing and defensive spells for that moment."
+     3. Blackmaw rares Mopes (npc 247412) en Sabella No-Eyes (npc 269151): eigen kaart, FDG_BMAW_11_* / 12_*; namen per
+        taal GEMETEN (Wowhead Forever tooltip 16 dec: de Miesepeter / Sabella Ohne-Augen, fr Broie-du-noir / Sabella
+        Sans-Regard, es Tristón, esMX Mustio, pt Mopes, ru Куксь / Сабелла Безглазая).
+     4. Blackmaw: Impaan vóór Withermaw.
+   - **NIEUWE SPELERTEKSTEN** — 19 dec, Rob via Sparring 19-12, letterlijk *"Ja op advies"*: 9, 12, 13, 14, 15 ✅
+     GEBOUWD (Bouwchat 19-12); 10 + 11 NEE (tot een tweede bron); 20 + 21 blijven LATER; 19 blijft na metingen. Wat
+     nog open staat: 17 + 18 NEE (17 dec). Lijst met advies:
+     5. ✅ GEBOUWD (Bouwchat 16-12 (5)), Rob via Sparring 16-12, letterlijk: *"Ja, zet die 2 tips maar bij."*
+        THANES_3_D2 "… and stuns them."; EXCAV_4_T begint met "The tank turns it away from the group: its Arcing Smash
+        hits everyone in front of it." (cone GEMETEN in DB2 Spell 8374; dat Relic Guardian hem gebruikt: één bron,
+        Outputlag). 7 talen zelf, namen GEMETEN. IDEEEN + TESTLIJST.
+     6. ✅ GEBOUWD (Bouwchat 16-12 (5); Rob via Sparring: *"nieuwe tip ja"*; namen per taal GEMETEN, esMX eigen regel). (R4 B) WC Pythas, FDG_WC_4_T nu "Ranged: stay away from him." → voorstel "A Druid of the Fang and a Deviate
+        Shambler stand with him: crowd-control the druid and kill the Shambler first. Ranged: stay away from him."
+        (Wowhead WC 27 okt, Method 17 nov). Advies JA: nu staat nergens dat hij helpers heeft.
+     7.+8. ✅ GEBOUWD (Bouwchat 16-12 (5); Rob via Sparring: *"ik volg je advies"*), 7 talen, datafile bijgewerkt.
+     7. (R5 B) SFK Arugal, nieuwe regel FDG_SFK_8_D4 "Stuns people close to him for a few seconds." (Thundershock
+        7803 in DB2; wowforeverinfo 20 okt, Wowhead-gids 11 okt). Vraagt ook een regel in de datafile. Advies JA.
+     8. (R5 B, optioneel) SFK Deathsworn Captain, nieuwe regel FDG_SFK_9_D3 "Cleaves hard: turn him away from the
+        group." (Wowhead 11 okt, Warcraft Tavern, wowforeverguides; Icy Veins zegt niets). Advies: mag, lage prio.
+     9. (R6 B) RFK Agathelos 5_D2: "Now and then he knocks a player down as if dead: that player cannot attack or cast
+        for a moment." en 5_T: "Healer and ranged stand apart from him: his rampage stuns everyone close." (Hearthproof
+        RFK; spells 8555/8285 DB2). Advies JA.
+     10. (R6 B, optioneel) RFD Ragglesnout 5_T "… don't kill a player he controls: stun or crowd-control them instead."
+        (Hearthproof, zelf onzeker). Advies NEE tot een tweede bron.
+     11. (R6 B, optioneel) RFK Aggem 2_T "… and interrupt his heal." (één bron). Advies NEE tot een tweede bron.
+     12. (R7 B) SM Library Doan, nieuwe regel bij FDG_SM_7: "Alliance: the quest Past Due needs a book from his room. If
+         he does not drop it, look on the table to the right." (Wowhead Forever quest 96800 + 4 gidsen; waar het boek ligt
+         verschilt per bron). Advies JA.
+     13. (R7 B) SM Cathedral, nieuwe regel bij FDG_SM_11: "Do not kill Whitemane before she raises Mograine, or his loot is
+         lost." (Wowhead Forever Dungeon Journal, wow-forever.gg; mogelijk één oorsprong). Advies JA.
+     14. (R7 B, optioneel) FDG_SM_L7 Ravager: "two-hand melee (axe with a spin-attack proc that also slows you)" (DB2
+         spell 9632, 80% trager). Advies JA (klein, gemeten).
+     15. (R8 B, optioneel) Maraudon Gizlock-buit, nieuwe rij `{ item = 17719, boss = 13601, role = "FDG_MARA_L5", part =
+         "FDGP_PURPLE_SIDE" }` tussen de rijen van 17744 en 17752, enUS FDG_MARA_L5 = "caster/healer (main-hand sword,
+         +60 spell power)". Item "Inventor's Focal Sword" (Wowhead Forever tooltip 16 dec; 31.74% drop; CQ 9 dec). Advies
+         JA (gemeten, klein); vraagt 7 talen.
+     16. (R10 B) Dire Maul King Gordok, nieuwe regel FDG_DIRE_12_D4: "Only players who were there when the king died
+         can get the chest's bind-on-pickup loot." (Blizzard-hotfix 7 dec, geciteerd op wowforeverguides 8 dec). Advies JA.
+     17. (R10 B) Isalien (encounter 3759) als baas toevoegen? Alleen via de quest (Brazier of Beckoning). Advies NEE. Zo
+         ja, alleen D1 "Quest boss: only appears when summoned with the Brazier of Beckoning; not part of a normal clear."
+     18. (R10 B) Lord Hel'nurath (encounter 2793) toevoegen? Alleen in het warlock Dreadsteed-ritueel; mechanics alleen
+         uit Classic-bronnen. Advies NEE. Zo ja: D1 "Quest boss: only appears in the warlock Dreadsteed ritual in
+         Immol'thar's room."
+     19. (Sparring 17-12, What to Disenchant-idee 2; ALLEEN tekstvoorstel, pas bouwen na meer metingen + Robs ja) De
+         Enchanting-route (`ForeverSkillup*.lua`) zegt nergens dat disenchanten skill geeft (Sparring GEMETEN: grep
+         "disenchant" in ForeverSkill*.lua = 0). Concept enUS: "Disenchant your green items too: that can also raise your
+         Enchanting skill." Meting tot nu toe (Rob): Brown Linen Robe (groen, req 5) gedisenchant bij Enchanting 40 → 41
+         (1 van 1). Nodig: meer metingen (hoe vaak, tot welk niveau). Advies: JA na 3-5 metingen.
+     20. (R11 B) Blackrock Spire: Lord Valthalak (encounter 3070, npc 16042) als optionele baas toevoegen. Alleen D1:
+         "Optional: only there if a player summons him in The Beast's room, at the end of a long quest chain." (DB2 +
+         Wowhead Forever + hotfix 10 dec; tactiek alleen uit Classic-bronnen, dus niet). Advies: mag, lage prio.
+         Mor Grayhoof (3761): B zegt niet toevoegen (geen Forever-bron dat je hem kunt oproepen).
+     21. (R12 B) Stratholme: Jarien and Sothos als optionele baas (encounter 3760, npc 16101 + extraNpc 16102, part
+         FDGP_MAIN_GATE, optional, one; na Balnazzar). D1: "Optional: only for the Dungeon Set 2 quests; summon them in
+         Balnazzar's room with the brazier from those quests." Optioneel D2: "Since the 1 December hotfix their loot goes
+         to the whole group." (DB2 + 4 gidsen nov-dec; hotfix 1 dec). Geen tip (niet gemeten). Advies: mag, lage prio.
+     22. (R12 B) FDG_STRAT_11_D1 preciezer: "Starts as Grand Crusader Dathrohan; at 40% health he turns into the demon
+         Balnazzar." (Blizzard-hotfix 9 dec: "always transform when his health reaches 40%"). Huidige zin "partway
+         through" is niet onwaar. Advies JA (klein, gemeten).
+     (Controleronde rond: R1-R12 klaar, 17 dec.)
+   - **Opvolger starten als je vol zit en Sparring er niet is** (Sparring 16-12, voor 17-19 dec): stuur de ingang
+     "Master-PC MH 16-12" (session_01AezjgkJij8ZZpArayfGzFx) een verzoek met `mcp__claude-code-remote__send_message`
+     (of `SendMessage` naar "Master-PC MH 16-12" als die in ListAgents staat): "Start een opvolger voor Bouwchat …,
+     lees NEXT_SESSION blok OPEN VOOR DE OPVOLGER." Eerst handoff bijwerken en pushen. Niet zelf testen of het werkt
+     (dat start echt een chat); NIET GEMETEN of het van een lokale chat naar de ingang aankomt — controleer daarna met
+     ListAgents of de nieuwe chat draait (geheugen night-handover-verify-new-chat).
+
+✅ **CLIENTNAMEN RAIDGIDS — AF (Bouwchat 16-12 (4))**. Geen release. Verslag + tabel: `docs/forever/RAIDNAMES_2026-12-16.md`.
+   - GEMETEN (DB2 SpellName per locale, Forever build 71427; positieve controle 18435 Flammenatem; scratch raidnames.py
+     liep alle FDG_ONY/BAR/HY-regels van enUS naast de 5 packs + esMX): Onyxia al goed (spells, plaatsen AreaTable,
+     npc 9562/9077). Hyjal: alleen HY_1_D1 Wild Slash + HY_1_D2 Heaven's Wrath nog Engels → zelf gerepareerd.
+     Barrow Deeps: 25 spellnamen in bazen 1-8 nog Engels in alle 5 packs → 2 mh-writers (de/fr/ru en es/pt/esMX),
+     20 sleutels per taal; esMX 11 nieuwe regels (ForeverClassQuests_esMX.lua, na FDG_BAR_L_SHARD). Tweede meting na
+     de bouw: 0 spellnamen meer Engels.
+   - Blijven Engels (NIET te meten): bazen- en add-namen; Wowhead Forever deDE geeft "[Sonya Darkhallow]" en
+     "[Kathris]" (haken = geen vertaling). Corrupted Tears / Avatar + Spirits of Vengeance: spellnaam ≠ bewezen npc-naam.
+     "Blizzard" in ONY_INFO_FIRE en BAR_INFO_UMBRINOTH = het bedrijf.
+   - AFGELEID: Stalagmite Upheaval frFR "Soulèvement de stalagmite" (4 van 5 id's; 1320984 zegt "Agitation des
+     stalagmites"; welke id de cast is niet gemeten). ru: namen soms verbogen binnen «» (bv. «Снежную бурю»).
+   - TESTLIJST "16 dec (raidgids: spellnamen in je eigen taal)".
+   - Volgende: dungeons (zelfde werkwijze) — eerst melden bij Sparring.
+
+📥 **OPEN VOOR DE OPVOLGER (Bouwchat 16-12 (3))**:
+   1. ✅ AF (zie blok hierboven). **Clientnamen in ALLE raidgids-regels (de/fr/es/pt/ru)** — Sparring 16-12: bevestigde regelbreuk, de vaste ja van
+      de controleronde geldt, als hele soort. Eén controle over ALLE `FDG_ONY_*`, `FDG_BAR_*`, `FDG_HY_*` in
+      `Locales/ForeverClassQuests_{deDE,frFR,esES,ptBR,ruRU}.lua` (+ esMX-overrides): elke spellnaam/itemnaam = de
+      naam van die client, gemeten in DB2 per locale (`run gamedata db2 SpellName ID=<id> --game forever --locale deDE`;
+      spell-id's staan in de comments van `Modules/ForeverRaidGuideData.lua` en in `docs/forever/RAIDCHECK_*_B`).
+      Voorbeelden die nu nog Engels staan: Arcane Vulnerability, Arcane Orb, Heartbreak, Passion Nova, Shadow Strike.
+      Al gemeten vandaag (mh-writer): Prismatic Aegis 1291148, Serrated Barb 1287976, Tiger's Fury, Primal Attraction
+      1292375, Arcane Vulnerability 1298674, Shadow Barrage 1305053, Fan of Knives 1292395/6 (id AFGELEID). Bazennamen
+      blijven Engels (geen locale-namen gemeten). Eerst een lijst (welke naam, welke regel, gemeten of niet), dan per
+      raid één mh-writer. Lint, commit, push. Geen release.
+   2. **De 7 nieuwe teksten** — Rob via Sparring 16-12, letterlijk: *"Advies"*. 1-4 GEBOUWD (Bouwchat 16-12 (3)):
+      FDG_ONY_L_HEAD (lootrijen 18423 Alliance / 18422 Horde met `side`; ForeverDungeonGuide.lua filtert lootrijen nu
+      per factie, net als info-regels), FDG_BAR_7_D4 Ravish (spell 1292465, namen per taal GEMETEN: de Hinreißen, fr
+      Capture, es Destruir, pt Devassar, ru Растление), FDG_BAR_8_D4 Avatar (guess), FDG_HY_3_D3 Kathris na Gharalis.
+      esMX: eigen regel voor FDG_ONY_L_HEAD (abalorio). TESTLIJST "16 dec (raidgids: vier nieuwe regels)".
+      **LATER (Rob: Advies)**: 5 = tier-tokens Kathris/Wild King + Tome of Tranquilizing Shot (eerst item-id's meten);
+      6 = eigen bazenkaart Umbrinoth (npc 259913, encounter 3488, 11 spell-id's in RAIDCHECK_BAR_B; loot NIET bevestigd).
+      **NEE**: 7 = geen vervanger voor de datumregel FDG_BAR_INFO_UNBEATEN (blijft verborgen).
+   3. **Dungeons**: nog niet. Alleen na Sparrings ja.
+
+🔎 **RAIDGIDS CONTROLERONDE 16 DEC (Bouwchat 16-12 (3))** — Rob (via /mhtest): *"inmiddels zal er wel meer info zijn dus
+   uitzoeken, dat geld voor elke dungeon en raid"*; Sparring 16-12: eerst de 3 raids, A (mh-research-a) + B (mh-research),
+   bevestigde fouten bouwen, nieuwe spelersteksten eerst aan Sparring, dungeons pas na melding. Geen release.
+   - Verslagen: `docs/forever/RAIDCHECK_{ONY,HYJ,BAR}_{A,B}_2026-12-16.md` (B wint).
+   - **Onyxia GEBOUWD** (A en B eens): FDG_ONY_1_T taunt werkt wél (was "can't be taunted"); FDG_ONY_L2 ring zonder
+     getallen (hotfix 14 dec: +40/+8/+6, Blizzard past items nog aan); FDG_ONY_1_D5 guards bevestigd → guess eraf, tekst
+     "can come in" (niet elke pull). FDG_ONY_1_D6 Knock Away blijft guess (geen log). 7 talen zelf.
+   - **Hyjal GEBOUWD**: 14 sleutels herschreven via mh-writer in 7 talen (INFO_ROUTE, 3_D2, 5_D3, 5_T, 6_T, 7_D3, 8_D2,
+     9_D2, 10_T, 11_D2, 11_D4, 11_D5, 13_D4, L_CASTER). Guess eraf: 3_D2, 3_T, 7_D2, 7_D3, 7_T, 11_D5, 12_D3, 12_T; guess
+     erbij: 5_D3 (alleen MOB). Encounter-id's 3337-3349 in de data (DB2 build 71427, GEMETEN door B) → ook Time-Lost
+     Battalion kan nu een vinkje krijgen (ENCOUNTER_END; of Forever dat stuurt: NIET GEMETEN). Spellnamen per taal
+     GEMETEN (Prismatic Aegis 1291148, Serrated Barb 1287976, Tiger's Fury); "Druid of the Claw" Engels (npc niet in DB2).
+   - **Barrow Deeps GEBOUWD**: bazen 6-8 + Umbrinoth verslagen 15-16 dec (GEMETEN door A en B: WCL/AWF/UM). Guess eraf:
+     INFO_UMBRINOTH_HOW, 3_D4, 5_D4, 6_D1-3, 6_T, 7_D1-3, 7_T, 8_D1, 8_T. Herschreven (mh-writer, 7 talen): INFO_DOOR
+     (alleen wie de broche maakt heeft Honored nodig), INFO_UMBRINOTH_HOW (na Sonya: lijk opwekken, praten, gang in),
+     6_T, 7_D1, 7_T, 8_D2, 8_D3 (8_D2/8_D3 blijven guess: één kill-gids, UM). Sonya encounter = 3490 (DB2, B).
+     Ravus "Torment of the Sayaad" 3485 is AFGELEID → NIET in de data. Spelling Darkhallow GEMETEN. Ronde B kwam niet
+     toe aan bazen 1-5 (behalve 2_D1/D3, 3_D1, 5_T: klopt) en INFO_BLACKMAW → die zijn NIET opnieuw nagelopen.
+     check_drift nlNL: 2 sleutels gemarkeerd. ⚠️ check_drift ziet de ForeverClassQuests_*-packs niet ("onvertaald").
+   - ⚠️ **Open, hele soort** (mh-writer zag het): in de/fr/es/pt/ru staan in OUDERE raidgids-regels nog Engelse
+     spellnamen (Arcane Vulnerability, Arcane Orb, Heartbreak, Passion Nova, Shadow Strike …), terwijl de nieuwe regels
+     de clientnaam hebben. Tegen de clientnaam-regel. Niet gerepareerd; aparte klus (één dekkingscontrole over alle
+     FDG_-regels van de raids).
+   - **Nieuwe teksten, wachten op Sparring** (NIET gebouwd): Head of Onyxia (18423/18422, quest in je hoofdstad); Hyjal
+     Gharalis-start met parels + Kathris tot 40%; tier-tokens Kathris/Wild King + Tome of Tranquilizing Shot.
+   - TESTLIJST "16 dec (raidgids: controleronde Onyxia + Hyjal)".
+
+✅ **DE TWEE KLUSJES VAN DE OPVOLGER — AF (Bouwchat 16-12 (3))**. Geen release.
+   1. /mhtest-antwoorden (Rob: *"Controleer die, en je kunt het dan uit de lijst, denk ik."*): GEMETEN via
+      `run testlist_ingame read`: 52 goed, 0 fout, 3 overgeslagen (renown, oude punten). 52 regels afgevinkt in
+      TESTLIJST.md, `run testlist_ingame` opnieuw gebouwd (630 open). Robs notitie bij Barrow Deeps "8 bazen":
+      *"inmiddels zal er wel meer info zijn dus uitzoeken, dat geld voor elke dungeon en raid"* → nieuwe
+      onderzoeksvraag, naar Sparring (NIET begonnen; ForeverRaidGuideData.lua r.16 noemde al een controleronde ~17 dec).
+      Oude notitie (cf64374e91, geen Goed/Fout): *"ik denk dat ik dit op mijn paladin moet testen ?!?"* — dat punt
+      staat niet meer open in de lijst.
+   2. Verlopen datum (Rob: *"bijvoorbeeld tot 10 december: deze dungeon of deze raid bekeken"*): GEMETEN één spelertekst,
+      FDG_BAR_INFO_UNBEATEN "On 10 December nobody had beaten bosses 6 to 8 yet." (raidgids Barrow Deeps, handwerk-data
+      in ForeverRaidGuideData.lua). Verborgen (uit de info-lijst; sleutel blijft in de packs). Bazen 6-8 houden hun
+      "Assumption:"-label. ForeverWeek.lua ("This week") leest alles live uit de client (GEMETEN in de kop + code), dus
+      daar kan niets verlopen. KEYBLOCK_KEYS_ASK_FMT noemt "9 and 10 December" als gebeurtenis, niet als stand: blijft.
+      TESTLIJST "16 dec (raidgids: verlopen datumregel weg)".
+
+🎓 **LEGACY: WELKE PERK EERST (Bouwchat 16-12 (2))** — Rob via Sparring 16-12: *"ja"*. Geen release.
+   - Bron: ronde A `docs/forever/LEGACY_ADVIES_A_2026-12-16.md` + ronde B (mh-research Opus, via Sparring): Talented
+     vereist Well Rested 5/5 (eerste rang = 6 punten); Talented/Well Rested helpen niet meer vanaf 60 (AFGELEID); reset
+     bij de class trainer (DB2-string), prijs NIET bevestigd → niet genoemd; geen gids geeft advies per class/rol.
+     ⚠️ Rechtgezet door Sparring 16-12 (ronde B letterlijk): de koppeling Well Rested → Talented en de poort op 5
+     punten zijn GEMETEN (DB2 TraitEdge/TraitCond); dat Well Rested daarvoor 5/5 moet zijn is AFGELEID (uit het type
+     koppeling; Method 9 okt en allthings.how 11 nov zeggen hetzelfde). Dus NIET bevestigd, zoals LEGACY_VERIFIED r.370
+     al zei. De spelerstekst blijft.
+   - `ns.ForeverLegacyAdvice()` (ForeverLegacy.lua): alleen als ForeverLegacyNow een regel geeft; perk-namen via
+     C_Spell.GetSpellName(1225472 / 1225478 / 1225474, GEMETEN LEGACY_VERIFIED hfst 9), Engels als terugval. Tweede zin
+     alleen onder level 60. ForeverOverview: veld `advice` op het legacy-item → Now-kaart (mainHover), rij-tooltip, en
+     het Now-rondje (textHover + de secure klik-knop krijgt dezelfde tekst).
+   - NIET in het kleine "Do this now"-venster: dat heeft geen tooltip per regel.
+   - Teksten FLEGACY_ADVICE_FMT / _LOW_FMT in 7 talen, zelf. TESTLIJST "16 dec (Legacy: welke perk eerst …)".
+
+🔕 **QUIET HELPERS: 3 SCHAKELAARS ERBIJ (Bouwchat 16-12 (2))** — Sparring 16-12, met Robs Discord-belofte aan Samtat
+   (12 dec): *"Every line, window and warning has its own switch there."* Geen release.
+   - GEMETEN in ForeverOverview.lua (Quiet-lijst): afstandsband (FRANGE_SW), schild-balk (FSHIELD_SW) en de
+     rondleidingsvraag (FTOUR_OFFER_SW) stonden er al. Ontbraken: het tank-alarm, het aftelcijfer, en het groepspaneel
+     zelf (stond alleen op Dungeons & group, GROUP_SWITCHES). Alle drie toegevoegd na FTOUR_OFFER_SW.
+   - Aftelcijfer: `ns.db.foreverPartyCountdown` (nil/true = aan, false = uit); `ns.SetForeverPartyCountdown` geeft de al
+     gebouwde vakjes ClearDurationText/SetDurationText (lijst durSlots). Nieuwe teksten FTANKALARM_SW_DESC, FPARTY_DUR_SW,
+     FPARTY_DUR_SW_DESC in 7 talen (zelf; de/fr/es/pt/ru-woord voor debuff AFGELEID, niet gemeten in GlobalStrings).
+   - TESTLIJST "16 dec (Quiet helpers: drie nieuwe schakelaars)".
+   - ✅ Daarmee is de bouwchat KLAAR voor vandaag: geen open bouwklus. Volgende stappen hangen af van Robs tests
+     (Legacy-klik, aftelcijfer + colorprobe voor geel/rood, tank-alarm, partyprobe voor idee 2). Legacy-adviesregel:
+     wacht op Robs besluit.
+
+🛡️ **TANK-ALARM + PARTYPROBE (Bouwchat 16-12 (2))** — Rob via Sparring 16-12: *"beide ja"*. Legacy-adviesregel NIET
+   gebouwd (Rob besliste nog niet). Geen release.
+   - GEMETEN (Forever DB2 GlobalStrings 71427, 6 talen): COMBAT_THREAT_DECREASE_2 "Losing Threat" (de Bedrohung sinkt,
+     fr Perte de menace, es Perdiendo amenaza, pt Perdendo ameaça, ru Снижение уровня угрозы), _1 "Changed Target!",
+     UNIT_NAMEPLATES_THREAT_DISPLAY "Aggro Display" (de Aggroanzeige …), _HEALTHBAR_COLOR "Health Bar Color", TANK
+     (de **Schutz**, fr Tank, es/pt Tanque, ru Танк). In de code komen ze uit de client (rawget), Engels als terugval.
+   - ForeverThreat.lua: `ns.ForeverIsTank()` (groepsrol TANK, of Warrior richting 3 = Protection AFGELEID uit de
+     boomvolgorde, of ForeverStatDef-rol "tank" = Prot Paladin / Feral-beer). Ticker 0,25 s alleen in een gevecht;
+     alarm alleen bij een daling op HETZELFDE target (reset bij target-wissel en gevechtsbegin). `ns.db.foreverTankAlarm`
+     nil = niet gekozen = uit. `/mh threat alarm [on|off|test|reset]`; test gaat door dezelfde Fire().
+   - NewChoices.lua kaart "tankalarm" (bodyFn = uitleg + tip), alleen als tank en nog niet gekozen.
+   - `/mh threat partyprobe`: 30 s, vak bovenaan met SetText(naam) per party1-4target; telt name/icon ok/secret/nil per
+     fight/calm in `ns.db.foreverPartyTargetProbe`. Secret wordt nooit vergeleken of aan tekst geplakt.
+   - NIET gemeten: of het alarm in het echt afgaat (status-dalingen in een dungeon), en of het venster van New choices
+     de kaart op een tank laat zien. TESTLIJST "16 dec (tank-alarm + meting doel van groepsleden)".
+   - Niet gedaan (optie voor later): een schakelaar in Quiet helpers; nu alleen de kaart en /mh threat alarm.
+
+⏱️ **AFTELCIJFER OP DE DEBUFFRAND (Bouwchat 16-12 (2))** — Party Target Master idee 1, via Sparring 16-12 na Robs
+   kleurtest (GEMETEN 16 dec, screenshot dungeon: paars bij curse op Ima en Ragnor; TESTLIJST afgevinkt). Geen release.
+   - GEMETEN: het engine-vakje van de rand heeft SetDurationText/SetDurationCooldown/SetDurationBar (Robs
+     foreverColorProbe.slotKeys, 15 dec 22:18). Bron (Gethe forever 71427, Blizzard_CustomAuraButton.lua):
+     `SetDurationText(fontString, options)`; opties binding / textFormatter / textFormat / textColor {curve, property}.
+   - GEBOUWD (ForeverPartyPanel.lua PaintSlot): wit getal met rand (OUTLINE), rechts in de rij op -50 px, op het canvas
+     van het vakje (komt en gaat met de rand). Zonder opties = Blizzards standaardformaat; faalt dat, dan nog één keer met
+     `{}`. `/mh partytargets check` regel "seconds left on the edge".
+   - NIET gebouwd: geel 6 s / rood 3 s. De types van textColor.curve/property en het enum staan niet in de spiegel.
+     colorprobe slaat nu `durationInfo` op (methodes van de binding, C_CurveUtil, C_DurationUtil, Enum-namen met
+     Duration/Curve/Timer). Daarna kan stap 2.
+   - TESTLIJST "16 dec (aftelcijfer op de debuffrand)".
+   - Tank-meting 2 (foreverTankProbe 11:43, zelf gelezen): alleen "target" geeft threat (28 van 29 ok; tanking 21 / niet
+     7; status 2 komt voor). Elke "is zijn doel ik?" (UnitIsUnit x.."target","player") is secret, ook voor target zelf.
+     Advies naar Sparring; niets gebouwd. NIET gemeten: UnitName("partyNtarget").
+
+🖱️ **LEGACY KLIKBAAR IN YOUR PATH (Bouwchat 16-12 (2))** — Rob, letterlijk: *"Kunnen we dat hier ook klikbaar maken, dat
+   hij automatisch dat Legacy Points-venster opent?"*; keuze via Sparring 16-12: *"jou advies"* (B + C). Geen release.
+   - GEMETEN (Gethe forever, build 71427): LegacyMicroButton → `ToggleLegacySystemUI()` → `ToggleFrame(LegacySystemFrame)`
+     (UI-paneel, PortraitFrameTemplate, niet protected). OnShow: geluid, UpdateMicroButtons, punten, talentboom; geen
+     actiebalk/EditMode in de 12 .lua-bestanden. NIET gemeten: UIParent.lua (paneelbeheer, 404 in de spiegel).
+   - B: `ForeverLegacy.lua` maakt één SecureActionButton (type "click", clickbutton = LegacyMicroButton) op UIParent,
+     DIALOG, state driver "[combat] hide; nil". Hij volgt de buitenrand van het Now-rondje + de tekst eronder (OnUpdate
+     0,2 s, alleen buiten een gevecht) en heeft de oude tooltip + groene regel FLEGACY_CLICK_FMT. Alleen als de Now-regel
+     over Legacy gaat (`ns.ForeverLegacyClickFollow`, aangeroepen uit ForeverOverview.lua FillPath). Geen micro-knop =
+     geen klik, tekst blijft. "AnyUp","AnyDown" zoals CharacterForever: of dat één of twee keer schakelt is NIET gemeten
+     (`/mh legacy` zegt "opened" of "did not open").
+   - C: de "Do this now"-regel krijgt FLEGACY_KEY_FMT ("Or press %s.") met de eigen toets TOGGLELEGACYSYSTEM, alleen als
+     er een toets is. Teksten en/nl/de/fr/es/pt/ru, zelf, zonder spelnamen (LEGACY_BUTTON komt van de client); geen itIT.
+   - TESTLIJST "16 dec (Legacy klikbaar in Your path)". IDEEEN bovenaan "Open".
+   - Het bestand `docs/forever/LEGACY_ADVIES_A_2026-12-16.md` (als het er staat) is van de helper van Sparring 16-12.
+
+✂️ **HANDOFF GESPLITST (Bouwchat 16-12)** — regie meldde 1570 regels (grens 1500). `split_handoff --resplit "## ▶▶▶ 12 dec
+   (Bouwchat 12-12) — de stand"`: 668 regels (2 secties vanaf die kop) naar `NEXT_SESSION_ARCHIVE.md`. GEMETEN:
+   hier nu 936 regels, archief 29428 (alleen toegevoegd, niets gewist). Geen nieuwere sectie verwees naar die kop (grep).
+
+🏰 **RAIDGIDS BARROW DEEPS: HONORED + UMBRINOTH (Bouwchat 16-12)** — regie/blue-post-wachter 16 dec; Sparring 16-12
+   akkoord ("eerst de bron meten"). Geen release.
+   - Watchers-rang GEMETEN in Blizzard-data (Forever DB2 build 71427): ItemSparse 277153 Intricate Filigree (nodig voor
+     de broche-quest) MinFactionID 2819 = Faction "The Watchers", MinReputation 5 = Honored. FDG_BAR_INFO_DOOR zegt nu
+     "Honored" i.p.v. "enough". Rangnaam per client = MH's eerder gemeten FACTION_STANDING_LABEL6 (de Wohlwollend, fr
+     Honoré, es/pt Honrado, esMX Honorable, ru Уважение).
+   - Umbrinoth GEMETEN: DungeonEncounter 3488 op map 3052, OrderIndex 9000 (Sonya 3490 = 7000). Blizzard-post zelf
+     gelezen (Kaivax, forum 2452302, 16 dec): "will not be adjusted … intended to be an optional challenge". Naam per
+     client GEMETEN: Umbrinoth in en/de/fr/es/esMX/pt, ru Мраконот. npc-id NIET bekend → geen bazenkaart, maar twee
+     info-regels: FDG_BAR_INFO_UMBRINOTH en FDG_BAR_INFO_UMBRINOTH_HOW (guess = true: "verschijnt pas na de achtste
+     baas"; bron alleen Wowhead-nieuws + spiegels + DB2-volgorde). 7 talen zelf (itIT valt terug op en). check_drift
+     --mark: nlNL gemarkeerd; Forever-packs ziet hij niet ("onvertaald"), zoals eerder. TESTLIJST "16 dec (raidgids …)".
+   - Klus 3 (Sparring: alleen uitzoeken): raid-loot ilvl 65 → 68/70/72. GEMETEN: geen MH-tekst of code noemt 65 voor
+     raid-loot (grep met positieve controle "ilvl 75" en VaultAdvisor MIN_GEAR_ILVL). Wowhead Forever-tooltip 16 dec:
+     Hexcalibur 278661 = ilvl 70, speed 3.40 (past bij de hotfix); Chillhowl's Dominion 279493 = ilvl 75 (klopt met
+     het commentaar r.~181). Loot staat NIET in Forever-DB2 ItemSparse (controle 277153 wel). Niets te bouwen.
+   - C2 nachtcontrole (`ForeverRaidGuideData.lua` map = 249/3052/2981): vals alarm. GEMETEN: die 3 regels zijn de enige
+     `map =` in het bestand en het zijn instance-Map-id's (kop r.13). Advies aan Sparring: het bestand toevoegen aan
+     `MAP_IS_INSTANCE` in `tools/data_check.py` (zoals ForeverDungeons.lua op 15 nov). ✅ GEDAAN na Sparrings ja
+     (controleronde-vaste-ja). GEMETEN `run data_check --c2`: 0 nakijken, instance 28 → 31, map 77 → 74, controles OK.
+   - Daarna: GEEN nieuwe klus (Sparring 16-12). Wacht op Rob.
+
+🧭 **RONDLEIDING MET NEXT, FOREVER (Bouwchat 16-12)** — Rob via Sparring 16-12, letterlijk: *"Dat wil ik ook. Bedenk
+   daar een goed plan voor."* (DropCounter-screenshot), *"forever"*, en *"en over dat ander je advies"* (één keer vanzelf
+   vragen). IDEEEN bovenaan "Open", TESTLIJST "16 dec (rondleiding met Next)". Nieuw bestand → HERSTART.
+   - `Modules/Tour.lua` = DE motor (geen tweede): `ns.RegisterUITour(id, def)`, `ns.StartTour(id)`, `ns.UITourCheck(id)`;
+     stap-velden `open` (tab openen), `frameFn` (1 of 2 frames: kader spant), `title`/`body` als functie, `anchor` ook
+     "LEFT" of een functie. Een stap zonder zichtbaar doel valt uit deze run (de teller krimpt mee). Voortgangsbalk +
+     TOUR_STEP_FMT "Step N of M". Midnight-tour = "midnight", `ns.StartUITour()` werkt zoals vroeger. ⚠️ Raakt ook
+     RETAIL: de oude teller "1 / 5" is nu "Step 1 of 5", en een doel dat bestaat maar verborgen is valt nu uit (eerst
+     kreeg het een kader om niets). ✅ In retail getest door Rob 16-12 (TESTLIJST "16 dec (rondleiding met Next)", laatste punt).
+   - Forever-toc: + `Locales\StartHere.lua` (de woorden Back/Next/Skip/Done, TOUR_CM_*, stonden alleen in de retail-toc:
+     GEMETEN), + `Modules\Tour.lua`, + `Modules\ForeverTour.lua`.
+   - `Modules/ForeverTour.lua`: 14 stappen (jij links, de tabs, zoeken, Now-rij, je pad, Your class, Find, Professions,
+     Dungeons & group, Keys & macros, Characters, tandwiel/Quiet helpers, groepspaneel als het zichtbaar is, "? Tour").
+     Knop "? Tour" in de titelrij links van het tandwiel (ForeverOverview.lua; zoekbalk 70 px smaller). `f.leftCard` toegevoegd.
+   - Eenmalige vraag: StaticPopup (YES/NO van de client) bij de eerste opening van het venster, via ns.WhenCalm (niet in
+     een gevecht/instance). Per ACCOUNT: `MidnightHelperDB.foreverTourAsked` (datum), gezet zodra de vraag verschijnt.
+     De Forever-toc heeft alleen `## SavedVariables: MidnightHelperDB` (GEMETEN r.9), geen per-character-bestand.
+     Schakelaar FTOUR_OFFER_SW (`ns.db.foreverTourOffer == false` = nooit). `/mh tour reset` = opnieuw vragen.
+   - `/mh tour` (Forever: Forever-tour; retail: de Midnight-tour), `/mh tour check`, `/mh tour reset`; "/mh tour" in de
+     spelers-commandolijst (CMDLIST_TOUR).
+   - Teksten: en/nl + de/fr/es/pt (Translations2026, eigen blok) + ru (ruRU.lua), zelf, zonder spelnamen. itIT alleen
+     de twee gedeelde keys (TOUR_STEP_FMT, CMDLIST_TOUR): Forever heeft geen Italiaanse client (GlobalStrings itIT =
+     Engels, GEMETEN 8 en 16 dec), vaste regel; de Forever-only itIT-regels zijn weer weg (Sparring 16-12). NIET GEMETEN:
+     of de StaticPopup boven het venster komt (strata opgetild, AFGELEID), en de stappen in het spel.
+   - ✅ Daarna GEBOUWD (Sparring 16-12, Rob letterlijk: *"Kunnen we hier ook meters kiezen in plaats van yards?"*):
+     afstandsband in meters volgens de routepijl-instelling "Show route distance in meters" (`ns.GetNativeArrowMeters`,
+     zoals ForeverTrainer.lua Distance). Geen nieuwe schakelaar. MH rekent om (×0,9144, afgerond) met een eigen tekst
+     FRANGE_METERS_FMT in 7 talen, want de client heeft geen meters-GlobalString: deDE SPELL_RANGE "%s m Reichweite"
+     plakt alleen "m" op het yard-getal (GEMETEN 71427). Melee/te dichtbij/te ver blijven de client-woorden.
+     TESTLIJST "16 dec (afstandsband + schild-balk)", punt Meters.
+
+🧭 **RONDLEIDING: ROBS TEST (Bouwchat 16-12)** — Rob: rondleiding *"op zich goed"*. Twee punten (via Sparring 16-12):
+   - YOUR PATH, Rob letterlijk: *"Bij 30 [Bash] en 8 meer kan ik er niet op klikken om te kijken wat er werkelijk meer
+     is."* GEMETEN: de hele lijst stond alleen in de tooltip van het level-rondje (ForeverOverview.lua FillNow). Nu:
+     `n.textHover` over naam + "+ N more" met dezelfde tooltip (één spell per regel) + klik = trainer-pagina (met Back).
+     Op "Now": de afgekapte regel (main.title) heel in de tooltip. Nieuwe key FOV_TIP_NODE_CLICK (en/nl/de/fr/es/pt/ru).
+     RONDE 2 (Rob: hover werkt GEMETEN; *"De klik, dat werkt niet."*): textHover is nu een Button (OnClick,
+     RegisterForClicks, framelevel +5) en er is `n.iconBtn` over het icoon (spell-tooltip + klik). Oorzaak van de dode
+     klik NIET GEMETEN (AFGELEID: een Frame met OnMouseUp). `n.sub` loopt nu door (max. 3 regels). Naar het level
+     springen kan de trainer-pagina niet (geen springpunt): gezegd in TESTLIJST.
+   - GROEPSPANEEL-STAP, Rob letterlijk: *"Zet hij hem dan automatisch open, of kunnen we dan een voorbeeld ervoor
+     maken?"* (Sparrings besluit: tijdelijk open in solo-vorm). ForeverPartyPanel.lua: `preview` (niet opgeslagen) in
+     Wanted(); `ns.ForeverPartyPanelPreview(on)` weigert in een gevecht (secure knoppen). Tour.lua: stappen kunnen nu
+     `leave` hebben (bij Next/Back/Skip/Escape/einde en na /mh tour check). ForeverTour.lua: de paneel-stap opent de
+     preview alleen als het paneel niet al echt staat; FTOUR_PARTY_PREVIEW legt het uit (en/nl/de/fr/es/pt/ru). Geen
+     nepspelers of nep-debuffs. TESTLIJST "16 dec (Your path … groepspaneel …)". NIET GEMETEN in het spel.
+
+📦 **AFSTANDSBAND OPTIE A: VAKKEN (Bouwchat 16-12)** — Rob via Sparring 16-12, letterlijk: *"a"* (B vervalt).
+   - ForeverRange.lua Judge: elk antwoord maakt het vak smaller. "Ja" op een grens = dichterbij (hi), "nee" = verder
+     (lo). Grenzen: CheckInteractDistance ~10 en ~28 yd (GEMETEN: antwoorden ook in een gevecht) + de max-range van elke
+     eigen harmful spell. Een "nee" van een spell met minimum-range telt niet (kan ook te dichtbij zijn); een "ja" van
+     zo'n spell telt ook zijn minimum als lo. lo ≥ hi (afronding) → alleen hi. Volgorde: Melee Range → dode zone (zoals
+     het was) → vak ("within 10 yd", "10-28 yd", "28-30 yd"; groen als een spell reikt, oranje als alleen de
+     afstandscheck) → "Out of range". `/mh distance` print de regel "box: lo to hi yd".
+   - Eenheid: FRANGE_YD_FMT = het etiket dat de client zelf voor yards gebruikt (GEMETEN GlobalStrings SPELL_RANGE 71427:
+     en "yd"; de/fr/es/pt "m"; ru "м"). Meters (routepijl-instelling): MH rekent om, FRANGE_M_FMT. FRANGE_WITHIN_FMT
+     in 7 talen. FRANGE_METERS_FMT is weg (vervangen).
+   - `/mh distance items` BLIJFT als alleen-diagnose (B-uitslag in het commentaar; "met item in de tas" blijft NIET
+     GEMETEN).
+
+🧪 **AFSTANDSBAND B: PROBE `/mh distance items` (Bouwchat 16-12)** — Rob via Sparring 16-12, letterlijk: *"ik wil b
+   proberen"*. Stap 1 = alleen meten; de band zelf is NIET veranderd. Stap 2 (de echte 5-yd-band) pas na de meting;
+   zegt IsItemInRange in een gevecht niets of secret, dan valt B af (Sparring legt Rob dan A voor).
+   - Eigen itemlijst, GEMETEN Forever-DB2 71427 (ItemSparse → ItemXItemEffect → ItemEffect.SpellID → SpellMisc.RangeIndex
+     → SpellRange): 4370 Large Copper Bomb 15 yd, 4360 Rough Copper Bomb 20 yd, 4358 Rough Dynamite 30 yd, 1251 Linen
+     Bandage 15 yd (vriendelijk item = controle). Ook gevonden: 4365 Coarse Dynamite 30, 4374 Small Bronze Bomb 20,
+     6451 Heavy Silk Bandage 15. Alleen 15/20/30 dus; voor 5-yd-stappen zijn meer items nodig (later, na de meting).
+   - Probe (ForeverRange.lua ItemProbe): per item IsItemInRange(target) true/false/geen antwoord/secret, GetItemCount,
+     IsItemDataCachedByID (vraagt het laden aan), plus CheckInteractDistance ter vergelijking. SV
+     `foreverRangeItemProbe.inFight / outOfFight`. TESTLIJST "16 dec (afstandsband B: meting met items)".
+   - NIET GEMETEN: of het item in je tas moet zitten, en of een bom (op een plek gegooid) voor een unit antwoordt.
+   - ✅ UITSLAG (Rob in het spel 16 dec 09:11, SV gelezen door Sparring en door mij): alle 4 items "no answer" (nil),
+     in bags 0, data loaded true, zowel buiten (ver weg) als IN een gevecht (binnen ~10 yd: de bommen hadden true
+     moeten zijn). AFGELEID: zonder item in de tas geen antwoord. Met item in de tas: NIET GEMETEN. Dan werkt B alleen
+     voor wie zulke items bij zich heeft. Niets gebouwd; Rob kiest via Sparring: A, of eerst een meting mét item.
+
+❓ **AFSTANDSBAND: EERST VRAGEN, DAN AAN (Bouwchat 16-12)** — Rob via Sparring 16-12, letterlijk: *"Ja, daar ben ik het
+   mee eens. Als die maar wel bij nieuwe gebruikers eerst gevraagd wordt: wil je het hebben, ja of nee?"*
+   - NewChoices.lua: kaart id "distanceband" (head FRANGE_SW, body NEWC_RANGE_BODY, On/Off = ns.SetForeverRange). Geldt
+     alleen als `ns.db.foreverRange == nil` (nog niets gekozen; ook bestaande spelers). Tot de keuze: uit. Eén keer per
+     account (newChoicesSeen), wacht op WhenCalm zoals alle kaarten.
+   - Volgorde: New choices komt bij het inloggen; de rondleidingsvraag wacht tot dat venster dicht is (ForeverTour.lua
+     NewChoicesOpen + OnHide). Andersom wacht New choices zolang de rondleidingsvraag of de rondleiding loopt
+     (`ns.ForeverTourBusy` in OtherQuestionOpen). Nooit tegelijk.
+   - `/mh distance reset` = weer "niet gekozen" (testen: daarna `/mh new`). NEWC_RANGE_BODY in en/nl/de/fr/es/pt/ru.
+   - NIET GEMETEN in het spel.
+
+📐 **AFSTANDSBAND: ROBS TEST + WAAROM IN STAPPEN (Bouwchat 16-12, alleen uitgezocht)** — Rob via Sparring 16-12,
+   letterlijk: *"buitenom en in gevecht afstands meting, maar volgens mij per 5 yards"*. TESTLIJST afgevinkt.
+   - GEMETEN (Robs Forever-SV `foreverRangeProbe`, Druid, 16 dec 08:50 buiten / 08:51 in een gevecht, "Outraged
+     Pillager"): IsSpellInRange en CheckInteractDistance(3/4) geven OOK in een gevecht gewone true/false. Zijn edges:
+     melee-spells (0 yd: Claw/Bash/Growl/Ferocious Bite false, War Stomp/Demoralizing Roar geen antwoord), Feral Charge
+     (Bear) 8-25, Entangling Roots 0-30, Soothe Animal 0-40 (geen antwoord: alleen op beesten), CID 3 ~10, CID 4 ~28.
+     Getoond beide keren "30 yd range" (CID 3 zei in het gevecht al true = binnen ~10 yd).
+   - Waarom stappen: de band toont alleen de KLEINSTE spell-range waar je binnen zit. Voor deze Druid dus "30 yd range"
+     van 5 tot 30 yd; CID 3 (~10) en 4 (~28) worden gemeten maar alleen gebruikt voor de dode zone / als terugval.
+   - Fijner kan op twee manieren (Sparring legt Rob de keuze voor): A) zonder nieuwe data een vak "10-28 yd" uit wat we
+     al meten; B) vaste items met een bekende range via C_Item.IsItemInRange (MageKit's idee; hun itemlijst is ARR, dus
+     eigen lijst uit Forever-DB2). Forever API-docs: IsItemInRange heeft alleen `SecretArguments = "AllowedWhenUntainted"`,
+     geen SecretReturns. Of hij op een vijand IN een gevecht antwoordt: NIET GEMETEN (eerst één probe in het spel).
+
+📏 **AFSTANDSBAND + SCHILD-BALK (Bouwchat 16-12)** — Rob via Sparring 16-12, letterlijk: *"ja doe maar"* (ideeën uit
+   MageKit v1.6.6, All Rights Reserved: alleen het idee). Beide nieuw (HERSTART), Stille helpers, standaard UIT
+   (Sparrings voorstel; Rob kiest na zijn test). IDEEEN bovenaan "Open", TESTLIJST "16 dec (afstandsband + schild-balk)".
+   - `Modules/ForeverRange.lua`: je eigen harmful spells met een bereik uit het spellbook (C_SpellBook + C_Spell.GetSpellInfo
+     min/maxRange), per spell C_Spell.IsSpellInRange; plus CheckInteractDistance 3 (~10 yd) en 4 (~28 yd). Woorden uit
+     de client (GlobalStrings GEMETEN 71427: SPELL_RANGE, MELEE_RANGE, ERR_OUT_OF_RANGE, SPELL_FAILED_TOO_CLOSE).
+     `/mh distance [test|on|off]`; SV `foreverRangeProbe` (in / buiten een gevecht).
+   - `Modules/ForeverShield.lua`: schilden GEMETEN (DB2 71427, SkillLineAbility + SpellMisc/SpellDuration): PW:S 10 ranks
+     30 s, Ice Barrier 4 / Mana Shield 6 = 60 s, Fire Ward 5 / Frost Ward 5 / Shadow Ward 4 = 30 s. Start op je eigen
+     cast (UNIT_SPELLCAST_SUCCEEDED; PW:S alleen als UNIT_SPELLCAST_SENT jou noemde); buiten een gevecht leest hij de
+     buff (echte eindtijd, weg = balk weg). In een gevecht: eigen buffs onleesbaar (GEMETEN 2 dec), dus de klok beslist.
+     Hoeveelheid: UnitGetTotalAbsorbs = `SecretReturns = true` (Forever API-docs, Gethe forever 71427, gelezen) →
+     alleen aan SetText gegeven, nooit vergeleken. `/mh shield [test|on|off]`; SV `foreverShieldProbe`.
+   - API-feiten (Gethe/wow-ui-source forever 1.60.1 (71427), gelezen 16 dec): IsSpellInRange, GetSpellInfo,
+     IsSpellHarmful, C_SpellBook-functies en C_Item.IsItemInRange hebben géén SecretReturns; GetPlayerAuraBySpellID
+     heeft SecretWhenUnitAuraRestricted + RequiresNonSecretAura; CheckInteractDistance staat niet in de docs.
+   - NIET GEMETEN in het spel: of IsSpellInRange/CheckInteractDistance op een vijand in een gevecht antwoorden; of
+     UNIT_SPELLCAST_SENT de doelnaam leesbaar geeft; of de geheime hoeveelheid op de tekst mag. Voidwalker's Sacrifice
+     niet meegenomen (pet-spell, aura niet gemeten).
+
+📦 **WAYLAID CRATES + MAGE STUDY: TESTS TERUG (Bouwchat 16-12)** — Rob via Sparring 16-12, letterlijk: *"ik volg je
+   advies"* (nu testen; goed = site mag). De 11 punten uit TESTLIJST_ARCHIEF (21 nov, "vervallen, niet getest") staan
+   nu in TESTLIJST "16 dec (Forever: Waylaid Crates en mage Study …)". Eerst in de code nagekeken (GEMETEN 16 dec):
+   `/mh crates` en `crates test` (ForeverCrates.lua r.481-531, Core.lua r.4933), tooltipregels FCRATE_*, Find → In town
+   "Deliver crates" en "Library (Study)" (ForeverVendors.lua r.64), Quiet helpers FCRATE_SW (ForeverOverview.lua
+   r.1484), Comprehension-kaartje (ForeverProfGuide.lua r.233-242), Study-tooltip (r.144-154), Do this now
+   FDONOW_STUDY_READY_FMT (ForeverDoNow.lua r.633). SITE_SEIN "21 nov Waylaid Crates": "Mag op de site: na Robs test
+   (16 dec)". Geen release.
+   - Party Target Master (Sparring 16-12): Rob koos idee 1 = aftelcijfer op de debuffrand van het groepspaneel. Bouwen
+     pas NA Robs kleur-test bij een echte poison. Idee 2 (doel van een groepslid) pas na tank-meting 2. Nu niets. Hyjal-tokens en idee 9 B staan op "later", door Rob nog
+     niet gestart.
+
+## ✅ Het vorige lijstje 'Ouder, maar nog niet af' (vervangen bij deze splitsing)
+
+De historie is afgesplitst (2 sep en 6 nov). Deze secties lezen daar nog als OPEN, dus ze
+staan hier bij naam — een openstaand punt mag niet verdwijnen door oud te zijn.
+
+⚠️ Bewust te ruim: de lijst kijkt alleen naar de kop. Is een punt af, zet een stukje van de
+kop met de reden in `KNOWN_DONE` in `tools/split_handoff.py` en draai
+`python "<repo>/tools/_probe.py" run split_handoff --reindex --write`. Niet met de hand
+bewerken: dan loopt de lijst binnen een week uit de pas met het archief.
+
+- ▶▶▶ VOOR MORGEN (4 dec) — eerst doen
+- ▶▶ VOLGENDE BOUWCHAT (21 nov, avond): nieuwe Forever-reeks "leren van Polestar/FlowUp" — punt 4 en 2 GEBOUWD, 1 = B, 3 rust
+- ▶▶ VOLGENDE BOUWCHAT: Forever-overzicht "D" — stap 1 en 3 gebouwd; stap 2 wacht op Robs screenshots (20 nov, avond)
+- ⏭️ VOLGENDE BOUWCHAT (Bouwchat 17-11 (3) draagt over; laatste commit 542715e, alles gepusht, geen release)
+- ▶ OPEN OPDRACHT: `/mh selftest` + vensterlijst (opdracht 7, sparring-chat; Rob: "niks later", dus al op 11 nov)
+- 🔜 OPEN na 28 okt (overdracht naar de bouwchat van 29 okt)
+- 🔜 OPEN na 26 okt (overdracht naar de bouwchat van 27 okt)
+- 🔜 OPEN na 23 okt (overdracht naar de bouwchat van 24 okt)
+- 🌅 VOLGENDE CHAT EERST (stand eind 16 okt; bouwchat gearchiveerd door Rob)
+- 🌅 16 okt — MORGEN EERST (Rob, 15 okt nacht: "onthoud dit dan kunnen we morgen verder")
+- (verslag) 🔴 VOOR MORGEN — Venom Lancer Ori'kassi is geen rare maar een SCENARIO
+- 🔴 9 sep — de weekly-vinkjes rusten op bewijs dat niets waard is (OPEN)
+- 🆕 30 aug — waar komen onaangeleerde recepten vandaan? (OPEN)
+- 🔵 OPEN 29 aug — de SMC-pin zet TWEE waypoints, plus één die niemand vroeg
+- 💡 ROB-VERZOEK 19 AUG — "dit soort info moeten wij ook gaan bieden!!!"
+- 🎯 MORGEN 19 AUG — PRIORITEIT: de EU-seizoensstart
+- ⚠️ OPEN, en het raakt alle vertaalwerk
+- 🌅 MORGENVROEG — twee dingen, en Rob brengt data mee
+- 🔴 De grootste openstaande vraag (Rob, 11 aug)
+- ⏳ Wacht op Rob
+
+📌 Al het afgeronde werk staat in het archief; daar wordt niets meer aan
+toegevoegd. Nieuwe regels horen bovenaan dit bestand.
 
 ## ▶▶▶ 15 dec (Bouwchat 15-12) — de stand
 

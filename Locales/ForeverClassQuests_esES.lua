@@ -1383,6 +1383,9 @@ for k, v in pairs({
 	-- Piedra de hogar (item 6948). Gadgetzan, Bahía del Botín, Vista Eterna: AreaTable 976/35/2255 (esES = esMX).
 	FOV_SUB_QUIET = "Ayudas silenciosas",
 	FOV_SUB_TOOLS = "Herramientas",
+	FOV_G_WORLD = "De viaje",
+	FOV_G_FIGHT = "Combate",
+	CMDLIST_SHORT_PROBE = "Herramientas de medición",
 	FOV_TIP_SUB_TOOLS = "Todas las demás ventanas de Midnight Helper, cada una con su comando y un botón Abrir.",
 	FOV_TIP_SUB_CMDS = "Todos los comandos /mh, cada uno con una línea. Escribe uno en el chat. El cuadro de búsqueda filtra la lista.",
 	FOV_TOOL_OPEN = "Abrir",

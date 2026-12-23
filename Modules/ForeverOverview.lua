@@ -2011,57 +2011,337 @@ local function BuildListPage(f, key, x0, rightW, labelKey, tipKey)
 	return card
 end
 
-local function ToolRow(card, i)
-	local r = card.rows[i]
-	if r then
-		return r
+--------------------------------------------------------------------------------
+-- Card pages (23 Dec 2026, Rob on the Settings window: "Zo wil ik het echt wel hebben"): Tools, Commands and What is what
+-- in the look of the Settings window and Quiet helpers, drawn with the same kit (ns.SettingsKit, SettingsWindow.lua).
+--------------------------------------------------------------------------------
+local CARD_TOP, CARD_RAIL = 38, 168
+
+--- Deal rows over cards. plan = { { title key, icon, id, id, ... }, ... }. A row nobody placed lands on the last card, so a
+--- new tool, command or topic is never lost; an empty card is left out.
+local function Deal(plan, items)
+	local byId, used, cards = {}, {}, {}
+	for _, d in ipairs(items) do
+		byId[d.id] = d
 	end
-	r = CreateFrame("Frame", nil, card.child)
-	r:SetWidth(card.rowW)
-	local sep = r:CreateTexture(nil, "ARTWORK")
-	sep:SetColorTexture(A.edge[1], A.edge[2], A.edge[3], 0.35)
-	sep:SetHeight(1)
-	sep:SetPoint("BOTTOMLEFT")
-	sep:SetPoint("BOTTOMRIGHT")
-	r.icon = r:CreateTexture(nil, "ARTWORK")
-	r.icon:SetSize(28, 28)
-	r.icon:SetPoint("TOPLEFT", 4, -6)
-	r.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
-	r.go = Button(r, 96)
-	r.go:SetHeight(22)
-	r.go:SetPoint("TOPRIGHT", -2, -6)
-	r.go:SetLabel(ns:L("FOV_TOOL_OPEN"))
-	r.name = Text(r, "textB", 14)
-	r.name:SetPoint("TOPLEFT", r.icon, "TOPRIGHT", 10, 2)
-	r.name:SetWidth(card.rowW - 150)
-	r.name:SetWordWrap(false)
-	r.desc = Text(r, "text", 12, A.dim)
-	r.desc:SetPoint("TOPLEFT", r.name, "BOTTOMLEFT", 0, -2)
-	r.desc:SetWidth(card.rowW - 150)
-	r.slash = Text(r, "text", 11, A.later)
-	r.slash:SetPoint("TOPLEFT", r.desc, "BOTTOMLEFT", 0, -2)
-	card.rows[i] = r
-	return r
+	for i, p in ipairs(plan) do
+		local list = {}
+		for k = 3, #p do
+			local d = byId[p[k]]
+			if d and not used[d] then
+				used[d] = true
+				list[#list + 1] = d
+			end
+		end
+		cards[i] = { title = p[1], header = p[1], icon = p[2], items = list }
+	end
+	for _, d in ipairs(items) do
+		if not used[d] then
+			table.insert(cards[#cards].items, d)
+		end
+	end
+	for i = #cards, 1, -1 do
+		if #cards[i].items == 0 then
+			table.remove(cards, i)
+		end
+	end
+	return cards
 end
 
---- Gear → Commands: every /mh command with its one line, grouped as the old command list (CommandList.lua, the same
---- table and the same "is it for this player" rule), with a search box. Type them in chat.
-local function BuildCmdsPage(f, x0, rightW)
-	local card = BuildListPage(f, "cmds", x0, rightW, "CMDLIST_TITLE", "FOV_TIP_SUB_CMDS")
-	local box = CreateFrame("EditBox", nil, card, "InputBoxTemplate")
-	box:SetSize(200, 20)
-	box:SetPoint("TOPRIGHT", -16, -9)
-	box:SetAutoFocus(false)
-	box:SetScript("OnTextChanged", function()
-		ns.ForeverOverviewFill(true)
+--- The row `id` of a page: made once, for the kit knows a row by its table (the light under the mouse, the pulse).
+local function CardRow(card, id)
+	local d = card.defs[id]
+	if not d then
+		d = { id = id, kind = "action" }
+		card.defs[id] = d
+	end
+	return d
+end
+
+local function RailButton(card, i)
+	local b = card.rail[i]
+	if not b then
+		b = ns.SettingsKit.MakeGroupButton(card.view, card, 26)
+		b:SetPoint("TOPLEFT", 8, -(CARD_TOP + (i - 1) * 39))
+		b:SetSize(CARD_RAIL, 37)
+		ns.SettingsKit.Overs(b, card.view)
+		b:SetScript("OnClick", function(self)
+			card.Pick(self._group.header)
+		end)
+		card.rail[i] = b
+	end
+	return b
+end
+
+--- The groups in which something has every typed word, each as one card with a way to its group.
+local function CardHits(card, groups, query)
+	local words, specs, counts = {}, {}, {}
+	for w in query:lower():gmatch("%S+") do
+		words[#words + 1] = w
+	end
+	for _, g in ipairs(groups) do
+		local items = {}
+		for _, one in ipairs(g.cards) do
+			for _, d in ipairs(one.items) do
+				local hay, ok = d.words(), true
+				for _, w in ipairs(words) do
+					ok = ok and hay:find(w, 1, true) ~= nil
+				end
+				if ok then
+					items[#items + 1] = d
+				end
+			end
+		end
+		if #items > 0 then
+			counts[g.header] = #items
+			specs[#specs + 1] = { title = g.header, icon = g.icon, items = items, open = function()
+				card.Pick(g.header)
+			end }
+		end
+	end
+	return specs, counts
+end
+
+local function DrawCardPage(card)
+	local kit, V, o = ns.SettingsKit, card.view, card.o
+	local c, groups = kit.Colors(), o.groups(card)
+	local specs, counts
+	if V.query ~= "" then
+		specs, counts = CardHits(card, groups, V.query)
+	else
+		local sel
+		for _, g in ipairs(groups) do
+			if g.header == card.sel then
+				sel = g
+			end
+		end
+		sel = sel or groups[1]
+		card.sel, specs = sel and sel.header, sel and sel.cards or {}
+	end
+	if card.rail then
+		for i, g in ipairs(groups) do
+			local b = RailButton(card, i)
+			local n = counts and counts[g.header]
+			kit.PaintGroupButton(b, g, not counts and g.header == card.sel, false, n, c)
+			b:SetAlpha(counts and not n and 0.4 or 1)
+			b:Show()
+		end
+		for i = #groups + 1, #card.rail do
+			card.rail[i]:Hide()
+		end
+	end
+	card.child:SetHeight(kit.LayoutCards(V, specs, card.full, counts ~= nil or #specs == 1, c))
+	kit.PaintInfo(V)
+	if card.find then
+		card.find.box:Paint(c.win, c.border)
+		card.find.clear:SetShown(card.search:GetText() ~= "")
+		card.find.hint:SetShown(card.search:GetText() == "")
+		kit.Ink(card.find.hint, c.muted)
+		kit.Ink(card.find.clear.text, c.muted)
+		card.search:SetTextColor(c.body[1], c.body[2], c.body[3])
+		card.none:SetShown(#specs == 0)
+	end
+	if o.draw then
+		o.draw(card, c)
+	end
+	card.sf.UpdateThumb()
+end
+
+--- The round search box at the top right, as in the Settings window: x or Escape empties it.
+local function CardSearch(card, right)
+	local V, box = card.view, CreateFrame("Frame", nil, card)
+	box:SetSize(190, 26)
+	box:SetPoint("TOPRIGHT", -12, -6)
+	box.box = ns.SettingsKit.RoundBox(box, 13)
+	box.icon = box:CreateTexture(nil, "ARTWORK")
+	box.icon:SetSize(13, 13)
+	box.icon:SetPoint("LEFT", 10, -1)
+	box.icon:SetTexture("Interface\\Common\\UI-Searchbox-Icon")
+	local e = CreateFrame("EditBox", nil, box)
+	e:SetPoint("TOPLEFT", 29, -2)
+	e:SetPoint("BOTTOMRIGHT", -26, 2)
+	e:SetAutoFocus(false)
+	e:SetMaxLetters(60)
+	box.hint = Text(box, "text", 13)
+	box.hint:SetPoint("LEFT", e, "LEFT", 1, 0)
+	box.hint:SetText((ns:L("FOV_CMDS_SEARCH"):gsub("%s*:%s*$", "")))
+	local file, size, flags = box.hint:GetFont()
+	if file then
+		e:SetFont(file, size, flags or "")
+	else
+		e:SetFontObject("GameFontHighlight")
+	end
+	box.clear = CreateFrame("Button", nil, box)
+	box.clear:SetSize(22, 22)
+	box.clear:SetPoint("RIGHT", -4, 0)
+	box.clear.text = Text(box.clear, "text", 13)
+	box.clear.text:SetPoint("CENTER")
+	box.clear.text:SetText("x")
+	local function Empty()
+		e:SetText("")
+		e:ClearFocus()
+	end
+	box.clear:SetScript("OnClick", Empty)
+	e:SetScript("OnEscapePressed", Empty)
+	e:SetScript("OnEnterPressed", e.ClearFocus)
+	e:SetScript("OnTextChanged", function(self)
+		local q = (self:GetText() or ""):gsub("^%s+", ""):gsub("%s+$", "")
+		local other = q ~= V.query
+		if other then
+			V.query, V.infoDef = q, nil
+		end
+		V.Draw()
+		if other then
+			card.sf.Reset()
+		end
 	end)
-	box:SetScript("OnEscapePressed", function(self)
-		self:ClearFocus()
-	end)
-	box.hint = Text(card, "text", 11, A.later)
-	box.hint:SetPoint("RIGHT", box, "LEFT", -10, 0)
-	box.hint:SetText(ns:L("FOV_CMDS_SEARCH"))
-	card.search = box
+	card.find, card.search = box, e
+	card.none = Text(right, "text", 13)
+	card.none:SetPoint("TOPLEFT", 12, -6)
+	card.none:SetText(ns:L(card.o.none))
+	card.none:Hide()
+end
+
+--- o = { groups = function(card) → { { header, icon, cards = { { title, icon, items } } } }, rail, none (= with a search box:
+--- the text for "nothing found"), hint (= with a bar at the bottom: its text), view = sizes and fonts for the kit, draw }.
+local function BuildCardPage(f, key, x0, rightW, labelKey, tipKey, o)
+	local card, kit = Card(f.pages[key]), ns.SettingsKit
+	f.pages[key].card = card
+	card:SetPoint("TOPLEFT", f, "TOPLEFT", x0, SUB_TOP)
+	card:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -RIGHT_PAD, 16)
+	card.label = Label(card, ns.UTF8Upper(ns:L(labelKey)), tipKey)
+	if not kit then
+		return card -- SettingsWindow.lua did not load
+	end
+	local INFO, left = 54, o.rail and CARD_RAIL + 12 or 0
+	local right = CreateFrame("Frame", nil, card)
+	right:SetPoint("TOPLEFT", left, -CARD_TOP)
+	right:SetPoint("BOTTOMRIGHT", 0, 0)
+	card.o, card.defs, card.rail = o, {}, o.rail and {} or nil
+	card.sf, card.child = S.Scroll(right, 0, o.hint and INFO + 14 or 8, 50)
+	card.full = rightW - left - 8 - 14 - 4
+	local v = o.view
+	v.body, v.fs, v.pad, v.gap, v.infoMin, v.wrapTitles, v.byHeight = card.child, QuietText, 10, 10, INFO, true, true
+	v.labelFont, v.choiceW = "GameFontNormal", 92
+	v.Draw = function()
+		DrawCardPage(card)
+	end
+	v.Hint = function()
+		return ns:L(o.hint)
+	end
+	card.view = kit.NewView(v)
+	if o.hint then
+		local bar = kit.MakeInfo(card.view, right)
+		bar:SetPoint("BOTTOMLEFT", 8, 8)
+		bar:SetPoint("BOTTOMRIGHT", -12, 8)
+	end
+	if o.none then
+		CardSearch(card, right)
+	end
+	function card.Pick(header)
+		card.sel, card.view.infoDef, card.view.query = header, nil, ""
+		if card.search then
+			card.search:SetText("")
+			card.search:ClearFocus()
+		end
+		card.view.Draw()
+		card.sf.Reset()
+	end
+	return card
+end
+
+local function FillCardPage(card, refresh)
+	if card.view then
+		card.view.Draw()
+		if not refresh then
+			card.sf.Reset()
+		end
+	end
+end
+
+--- Tools: which card a tool is on, by its nameKey.
+local TOOL_CARDS = {
+	{ "SETWIN_C_BUTTONS", "toolbox", "FOV_TOOL_MOVE", "FOV_TOOL_BAR", "NPCOL_BTN", "NPCOL_TIP_NAME", "FPS_TITLE" },
+	{ "FOV_G_WORLD", "world", "FSTUCK_TITLE", "FTIME_TOOL_NAME", "NAV_TOOL_BOARD" },
+	{ "SETWIN_GENERAL", "settings", "FOV_TOOL_NEW", "FOV_TOOL_CHANGELOG", "FOV_Q_ALLSETTINGS" },
+}
+
+local function ToolGroups(card)
+	local list, items = {}, {}
+	if ns.ToolsLaunchpadVisible then
+		local ok, l = pcall(ns.ToolsLaunchpadVisible, TOOLS_ON_TABS)
+		list = ok and type(l) == "table" and l or {}
+	end
+	for _, t in ipairs(TOOL_EXTRAS) do
+		list[#list + 1] = t
+	end
+	for i, t in ipairs(list) do
+		local d = CardRow(card, t.nameKey)
+		d.label = ns:L(t.nameKey)
+		d.note = ns:L(t.descKey) .. (t.slash and ("|n|cffa08a70" .. t.slash .. "|r") or "")
+		-- "Close" = Blizzard's own CLOSE string (the client's language).
+		d.button = function()
+			return (t.isOn and t.isOn()) and (CLOSE or "Close") or ns:L("FOV_TOOL_OPEN")
+		end
+		d.rowClick = false
+		d.fn = function()
+			if t.open then
+				t.open()
+			end
+		end
+		items[i] = d
+	end
+	return { { header = "FOV_SUB_TOOLS", icon = "toolbox", cards = Deal(TOOL_CARDS, items) } }
+end
+
+--- Every /mh command with its one line, grouped as the old command list (CommandList.lua, the same table and the same "is
+--- it for this player" rule), with a search box. The first group is long: four cards. Other groups are one card.
+local CMD_ICONS = { CMDLIST_GRP_MAIN = "home", CMDLIST_GRP_WEEK = "smc_weekly", CMDLIST_GRP_GEAR = "enchants",
+	CMDLIST_GRP_GROUP = "account", CMDLIST_GRP_CONTENT = "dungeons", CMDLIST_GRP_ROUTE = "smc_flight",
+	CMDLIST_GRP_LOOK = "toolbox", CMDLIST_GRP_LOOKUP = "guide", CMDLIST_GRP_PROBE = "addons" }
+local CMD_SHORT = { CMDLIST_GRP_PROBE = "CMDLIST_SHORT_PROBE", CMDLIST_GRP_CONTENT = "FDUNG_BTN" } -- a heading too long for the column on the left
+local CMD_CARDS = { CMDLIST_GRP_MAIN = {
+	{ "SETWIN_C_WINDOWS", "home", "/mh", "/mh overview", "/mh donow", "/mh order", "/mh play", "/mh alts", "/mh rares",
+		"/mh settings", "/mh new", "/mh changelog" },
+	{ "FOV_TAB_KEYS", "macros", "/mh mykeys", "/mh block", "/mh apply", "/mh presses", "/mh macros", "/mh clickheal",
+		"/mh clickcard", "/mh colors" },
+	{ "TAB_FAQ", "guide", "/mh help", "/mh faq", "/mh tour", "/mh report", "/mh survey", "/mh lang" },
+	{ "SETWIN_C_OTHER", "events" },
+} }
+
+local function CmdGroups(card)
+	local groups = {}
+	for _, grp in ipairs(ns.MH_COMMANDS or {}) do
+		local items = {}
+		for _, it in ipairs(grp.items or {}) do
+			if not ns.CommandItemShown or ns.CommandItemShown(it) then
+				local d = CardRow(card, it.cmd)
+				d.label, d.note, d.tip = it.cmd, it.descKey and ns:L(it.descKey) or "", "FOV_CMD_CLICK_TIP"
+				d.words = function()
+					return (it.cmd .. " " .. d.note):lower()
+				end
+				-- 12 dec 2026 (checkup F2): a click puts the command in the chat box (it does NOT run it: many need a word
+				-- after them). Only the command itself: cut at the first argument hint ("[N]", "<name>", "on|off").
+				d.fn = function()
+					local text = it.cmd:match("^(.-)%s+%S*[%[<|]") or it.cmd
+					text = text:gsub("%s+$", "")
+					if text ~= it.cmd then
+						text = text .. " "
+					end
+					if ChatFrame_OpenChat then
+						ChatFrame_OpenChat(text)
+					end
+				end
+				items[#items + 1] = d
+			end
+		end
+		if #items > 0 then
+			local icon = CMD_ICONS[grp.headKey] or "guide"
+			groups[#groups + 1] = { header = CMD_SHORT[grp.headKey] or grp.headKey, icon = icon,
+				cards = Deal(CMD_CARDS[grp.headKey] or { { grp.headKey, icon } }, items) }
+		end
+	end
+	return groups
 end
 
 --- Gear → What is what (28 Nov 2026; Rob via Sparring: "... een soort info-pagina maken voor het forever-gedeelte ..."
@@ -2163,7 +2443,7 @@ local function WiwForMe(t)
 	local _, cls = UnitClass("player")
 	return cls == t.cls
 end
-local WIW_ALLCLASSES = { title = "FWIW_ALLCLASSES", tip = "FWIW_TIP_ALLCLASSES",
+local WIW_ALLCLASSES = { kind = "toggle", name = "FWIW_ALLCLASSES", tip = "FWIW_TIP_ALLCLASSES",
 	get = WiwAllClasses,
 	set = function(on)
 		if ns.db then
@@ -2194,27 +2474,69 @@ local function WiwShow(t)
 	end
 end
 
-local function BuildWiwPage(f, x0, rightW)
-	local card = BuildListPage(f, "wiw", x0, rightW, "FOV_SUB_WIW", "FOV_TIP_SUB_WIW")
-	local box = CreateFrame("EditBox", nil, card, "InputBoxTemplate")
-	box:SetSize(200, 20)
-	box:SetPoint("TOPRIGHT", -16, -9)
-	box:SetAutoFocus(false)
-	box:SetScript("OnTextChanged", function()
-		ns.ForeverOverviewFill(true)
-	end)
-	box:SetScript("OnEscapePressed", function(self)
-		self:ClearFocus()
-	end)
-	box.hint = Text(card, "text", 11, A.later)
-	box.hint:SetPoint("RIGHT", box, "LEFT", -10, 0)
-	box.hint:SetText(ns:L("FOV_CMDS_SEARCH"))
-	card.search = box
-	-- 2 Dec 2026: "show all classes", left of the search field (the Dungeons page's "only mine" switch, same build).
-	card.allcls = MakeSwitch(card, WIW_ALLCLASSES, 240)
-	card.allcls.chip:SetPoint("RIGHT", box.hint, "LEFT", -16, 0)
-	card.allcls.text:SetPoint("RIGHT", card.allcls.chip, "LEFT", -8, 0)
-	card.allcls.text:SetJustifyH("RIGHT")
+--- The words a topic is found by: its title, its text and its extra search words (FWIW_<id>_K), in lower case.
+local function WiwWords(t)
+	return (ns:L("FWIW_" .. t.id .. "_T") .. " " .. ns:L("FWIW_" .. t.id .. "_B") .. " "
+		.. ns:L("FWIW_" .. t.id .. "_K")):lower()
+end
+
+--- 23 Dec 2026: the topics by subject, one group each in the column on the left (Deal: a new one lands in the last).
+local WIW_GROUPS = {
+	{ "FOV_G_WORLD", "world", "REST", "SICK", "DURABILITY", "TRAVEL", "RIDING", "BAGS", "COLORS", "ELITE" },
+	{ "FOV_TAB_CLASS", "academy", "DUALSPEC", "RANKS", "REAGENTS", "CQ", "COMP", "PETS", "PETTRICKS", "PETBEST", "PETRARE",
+		"POISONS" },
+	{ "FOV_TAB_LEGACY", "achievements", "LEGACY", "TALENTED", "CAMP", "SLEEPBAG" },
+	{ "FOV_G_FIGHT", "raids", "STATS", "WEAPONSKILL", "AUTOATTACK", "DISPEL", "ARMOR40" },
+	{ "FOV_TAB_DUNG", "dungeons", "GROUPFIND", "DUNGEONWORDS", "TRIBUTE", "RAIDS" },
+	{ "FOV_SUB_REP", "currency", "FAVOR", "TRADE", "REPUTATION", "PVP", "COINS" },
+	{ "FOV_TAB_PROFS", "professions", "WRITS", "CRATES", "POUCH", "TOOLS", "FIRSTAID" },
+}
+
+local function WiwGroups(card)
+	local items = {}
+	for _, t in ipairs(WIW_TOPICS) do
+		if WiwReady(t) and WiwForMe(t) then
+			local d = CardRow(card, t.id)
+			d.label, d.note = ns:L("FWIW_" .. t.id .. "_T"), ns:L("FWIW_" .. t.id .. "_B")
+			d.button, d.buttonTip, d.rowClick = "FWIW_SHOWME", "FWIW_TIP_SHOWME", false
+			d.words = function()
+				return WiwWords(t)
+			end
+			d.fn = function()
+				WiwShow(t)
+			end
+			items[#items + 1] = d
+		end
+	end
+	local groups = Deal(WIW_GROUPS, items)
+	for _, g in ipairs(groups) do
+		g.cards = { g }
+	end
+	return groups
+end
+
+--- 2 Dec 2026: "show all classes", left of the search box; since 23 Dec the Settings window's slide switch.
+local function DrawWiwSwitch(card, c)
+	local kit, row = ns.SettingsKit, card.allcls
+	if not row then
+		local V = kit.NewView({ body = card, fs = QuietText, pad = 7, rowMin = 26, Draw = card.view.Draw })
+		row = kit.MakeRow(V)
+		V.rows[1] = row
+		row:SetPoint("RIGHT", card.find, "LEFT", -18, 0)
+		row:HookScript("OnEnter", function(self)
+			GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
+			GameTooltip:SetText(ns:L(WIW_ALLCLASSES.name), 1, 0.82, 0.2)
+			GameTooltip:AddLine(ns:L(WIW_ALLCLASSES.tip), 0.9, 0.9, 0.9, true)
+			GameTooltip:Show()
+		end)
+		row:HookScript("OnLeave", function()
+			GameTooltip:Hide()
+		end)
+		card.allcls = row
+	end
+	-- First with room to spare, to know how long the name is; then as wide as it needs.
+	kit.PaintRow(row, WIW_ALLCLASSES, 400, true, c)
+	kit.PaintRow(row, WIW_ALLCLASSES, math.min(280, math.ceil(row.label:GetStringWidth() or 150) + 44), true, c)
 end
 
 --- Questions (FAQ), 12 Dec 2026: the shared list from Modules/Faq.lua in this window's own fonts.
@@ -3041,9 +3363,12 @@ local function Build()
 	BuildWeekPage(f, x0, rightW)
 	BuildRepPage(f, x0, rightW)
 	BuildQuietPage(f, x0, rightW)
-	BuildListPage(f, "tools", x0, rightW, "FOV_SUB_TOOLS", "FOV_TIP_SUB_TOOLS")
-	BuildCmdsPage(f, x0, rightW)
-	BuildWiwPage(f, x0, rightW)
+	BuildCardPage(f, "tools", x0, rightW, "FOV_SUB_TOOLS", "FOV_TIP_SUB_TOOLS", { groups = ToolGroups,
+		view = { noteWide = true } })
+	BuildCardPage(f, "cmds", x0, rightW, "CMDLIST_TITLE", "FOV_TIP_SUB_CMDS", { groups = CmdGroups, rail = true,
+		none = "FOV_SEARCH_NONE", hint = "FOV_TIP_SUB_CMDS", view = { noteInk = "body" } })
+	BuildCardPage(f, "wiw", x0, rightW, "FOV_SUB_WIW", "FOV_TIP_SUB_WIW", { groups = WiwGroups, rail = true,
+		none = "FWIW_NONE", draw = DrawWiwSwitch, view = { noteFont = "GameFontHighlight", noteInk = "body", noteWide = true } })
 	BuildFaqPage(f, x0, rightW)
 	BuildListPage(f, "extras", x0, rightW, "FOV_TAB_EXTRAS", "FOV_TIP_TAB_EXTRAS")
 	-- Find and Professions: distances, names, skills and the tool in your bags change when you change zone, the client
@@ -5363,13 +5688,13 @@ local function FillQuietPage(f, refresh)
 end
 
 --- 23 Dec 2026: a setting changed somewhere else (the Settings window, "Switch this off", everything to recommended):
---- the switches on the open page follow. Not the other pages, and in a fight only this one: it has no secure buttons.
+--- the switches on the open page follow. Not the other pages, and in a fight only the first two: they have no secure buttons.
 function ns.ForeverSwitchesChanged()
 	if not (win and win:IsShown()) then
 		return
 	end
 	local p = win.page
-	if p == "quiet" or ((p == "keys" or p == "profs" or p == "dungeons") and not (InCombatLockdown and InCombatLockdown())) then
+	if p == "quiet" or p == "wiw" or ((p == "keys" or p == "profs" or p == "dungeons") and not (InCombatLockdown and InCombatLockdown())) then
 		pcall(ns.ForeverOverviewFill, true)
 	end
 end
@@ -5419,185 +5744,6 @@ function ns.FocusForeverQuiet(titleKey)
 		return true
 	end
 	return false
-end
-
-local function FillToolsPage(f, refresh)
-	local card = f.pages.tools.card
-	local list = {}
-	if ns.ToolsLaunchpadVisible then
-		local ok, l = pcall(ns.ToolsLaunchpadVisible, TOOLS_ON_TABS)
-		list = ok and type(l) == "table" and l or {}
-	end
-	for _, t in ipairs(TOOL_EXTRAS) do
-		list[#list + 1] = t
-	end
-	local y = 0
-	for i, t in ipairs(list) do
-		local r = ToolRow(card, i)
-		r:ClearAllPoints()
-		r:SetPoint("TOPLEFT", card.child, "TOPLEFT", 0, -y)
-		r.icon:SetTexture(t.icon or 134400)
-		r.name:SetText(ns:L(t.nameKey))
-		r.desc:SetText(ns:L(t.descKey))
-		r.slash:SetText(t.slash or "")
-		-- "Close" = Blizzard's own CLOSE string (the client's language).
-		local function GoText()
-			return (t.isOn and t.isOn()) and (CLOSE or "Close") or ns:L("FOV_TOOL_OPEN")
-		end
-		r.go:SetLabel(GoText())
-		r.go:SetScript("OnClick", function()
-			if t.open then
-				t.open()
-			end
-			r.go:SetLabel(GoText())
-		end)
-		local h = math.max(40, 8 + (r.name:GetStringHeight() or 16) + 2 + (r.desc:GetStringHeight() or 14) + 2
-			+ (r.slash:GetStringHeight() or 12) + 6)
-		r:SetHeight(h)
-		r:Show()
-		y = y + h + 4
-	end
-	for i = #list + 1, #card.rows do
-		card.rows[i]:Hide()
-	end
-	card.child:SetHeight(math.max(10, y))
-	if refresh then
-		card.sf.UpdateThumb()
-	else
-		card.sf.Reset()
-	end
-end
-
-local function FillCmdsPage(f, refresh)
-	local card = f.pages.cmds.card
-	local q = (card.search:GetText() or ""):lower():gsub("^%s+", ""):gsub("%s+$", "") -- F2: trimmed
-	local rows = {}
-	for _, grp in ipairs(ns.MH_COMMANDS or {}) do
-		local items = {}
-		for _, it in ipairs(grp.items or {}) do
-			local shown = not ns.CommandItemShown or ns.CommandItemShown(it)
-			local desc = it.descKey and ns:L(it.descKey) or ""
-			if shown and (q == "" or (it.cmd or ""):lower():find(q, 1, true) or desc:lower():find(q, 1, true)) then
-				items[#items + 1] = { cmd = it.cmd, desc = desc }
-			end
-		end
-		if #items > 0 then
-			rows[#rows + 1] = { head = grp.headKey and ns:L(grp.headKey) or "" }
-			for _, it in ipairs(items) do
-				rows[#rows + 1] = it
-			end
-		end
-	end
-	-- F2: nothing matches the word = one line that says so (like the What-is-what page), not an empty card.
-	if #rows == 0 then
-		rows[1] = { none = true }
-	end
-	local y = 0
-	for i, it in ipairs(rows) do
-		local r = CmdRow(card, i)
-		r:ClearAllPoints()
-		r:SetPoint("TOPLEFT", card.child, "TOPLEFT", 0, -y)
-		local h
-		r._cmd, r._desc = nil, nil
-		if it.none then
-			r.head:Hide()
-			r.cmd:Hide()
-			r.desc:SetText(ns:L("FOV_SEARCH_NONE"))
-			r.desc:Show()
-			h = 26
-		elseif it.head then
-			r.head:SetText(ns.UTF8Upper(it.head))
-			r.head:Show()
-			r.cmd:Hide()
-			r.desc:Hide()
-			h = 26
-		else
-			r.head:Hide()
-			r.cmd:SetText(it.cmd)
-			r.desc:SetText(it.desc)
-			r.cmd:Show()
-			r.desc:Show()
-			r._cmd, r._desc = it.cmd, it.desc
-			h = math.max(18, (r.desc:GetStringHeight() or 14) + 6)
-		end
-		r:SetHeight(h)
-		r:Show()
-		y = y + h
-	end
-	for i = #rows + 1, #card.rows do
-		card.rows[i]:Hide()
-	end
-	card.child:SetHeight(math.max(10, y))
-	if refresh then
-		card.sf.UpdateThumb()
-	else
-		card.sf.Reset()
-	end
-end
-
---- The words a topic is found by: its title, its text and its extra search words (FWIW_<id>_K), in lower case.
-local function WiwWords(t)
-	return (ns:L("FWIW_" .. t.id .. "_T") .. " " .. ns:L("FWIW_" .. t.id .. "_B") .. " "
-		.. ns:L("FWIW_" .. t.id .. "_K")):lower()
-end
-
-local function FillWiwPage(f, refresh)
-	local card = f.pages.wiw.card
-	local q = (card.search:GetText() or ""):lower():gsub("^%s+", ""):gsub("%s+$", "")
-	local list = {}
-	if card.allcls then
-		FillSwitch(card.allcls)
-	end
-	for _, t in ipairs(WIW_TOPICS) do
-		if WiwReady(t) and WiwForMe(t) and (q == "" or WiwWords(t):find(q, 1, true)) then
-			list[#list + 1] = t
-		end
-	end
-	card.items = {}
-	local y = 0
-	for i, t in ipairs(list) do
-		local r = WiwRow(card, i)
-		r:ClearAllPoints()
-		r:SetPoint("TOPLEFT", card.child, "TOPLEFT", 0, -y)
-		r.name:SetText(ns:L("FWIW_" .. t.id .. "_T"))
-		r.body:SetText(ns:L("FWIW_" .. t.id .. "_B"))
-		r.go:SetScript("OnClick", function()
-			WiwShow(t)
-		end)
-		r.flash:Hide()
-		local h = 8 + (r.name:GetStringHeight() or 16) + 6 + (r.body:GetStringHeight() or 14) + 12
-		r:SetHeight(h)
-		r:Show()
-		r._y, r._id = y, t.id
-		card.items[t.id] = r
-		y = y + h + 2
-	end
-	-- Nothing matches the word: say so in the first row's place (no empty card).
-	if #list == 0 then
-		local r = WiwRow(card, 1)
-		r:ClearAllPoints()
-		r:SetPoint("TOPLEFT", card.child, "TOPLEFT", 0, 0)
-		r.name:SetText(ns:L("FWIW_NONE"))
-		r.body:SetText("")
-		r.go:Hide()
-		r.flash:Hide()
-		r:SetHeight(32)
-		r:Show()
-		y = 32
-	else
-		for i = 1, #list do
-			card.rows[i].go:Show()
-		end
-	end
-	for i = math.max(#list, 1) + 1, #card.rows do
-		card.rows[i]:Hide()
-	end
-	card.child:SetHeight(math.max(10, y))
-	if refresh then
-		card.sf.UpdateThumb()
-	else
-		card.sf.Reset()
-	end
 end
 
 --- 6 Dec 2026 (Rob via Sparring: "Ik kies voor optie A"): the Extras page. One row per optional thing (ForeverExtrasList
@@ -5659,36 +5805,30 @@ local function FillExtrasPage(f, refresh)
 	end
 end
 
---- Open What is what on one topic (a search hit): empty the search box, scroll the topic a third from the top and
---- light it up for a moment.
+--- Open What is what on one topic (a search hit): empty the search box, open the topic's group, bring the topic into view
+--- and let it light up. A topic of another class (hidden) only opens the page.
 local function FocusWiwTopic(id)
-	local f = Build()
-	if f.pages.wiw and f.pages.wiw.card and f.pages.wiw.card.search then
-		f.pages.wiw.card.search:SetText("")
+	local card = Build().pages.wiw.card
+	if card.view then
+		card.Pick(card.sel)
+		for _, g in ipairs(WiwGroups(card)) do
+			for _, d in ipairs(g.items) do
+				if d.id == id then
+					card.sel = g.header
+				end
+			end
+		end
 	end
 	ns.ShowForeverOverviewPage("wiw")
-	local tries = 0
 	local function go()
-		local card = f.pages.wiw and f.pages.wiw.card
-		local r = card and card.items and card.items[id]
-		if not (r and r._y and f.page == "wiw") then
+		if not (card.view and win and win.page == "wiw" and card.defs[id]) then
 			return
 		end
-		local sf = card.sf
-		local max = sf:GetVerticalScrollRange() or 0
-		local view = sf:GetHeight() or 0
-		if max < 1 and r._y > view / 3 and tries < 1 and C_Timer and C_Timer.After then
-			tries = tries + 1
-			C_Timer.After(0.05, go)
-			return
-		end
-		sf:SetVerticalScroll(math.min(max, math.max(0, r._y - math.floor(view / 3))))
-		sf.UpdateThumb()
-		r.flash:Show()
+		ns.SettingsKit.ShowRow(card.view, card.defs[id], card.sf)
+		card.sf.UpdateThumb()
+		-- The scroll range can still read 0 in the first frame: the thumb once more a moment later.
 		if C_Timer and C_Timer.After then
-			C_Timer.After(1.5, function()
-				r.flash:Hide()
-			end)
+			C_Timer.After(0.05, card.sf.UpdateThumb)
 		end
 	end
 	if C_Timer and C_Timer.After then
@@ -6287,13 +6427,13 @@ function ns.ForeverOverviewFill(refresh)
 		FillQuietPage(f, refresh)
 		return f
 	elseif f.page == "tools" then
-		FillToolsPage(f, refresh)
+		FillCardPage(f.pages.tools.card, refresh)
 		return f
 	elseif f.page == "cmds" then
-		FillCmdsPage(f, refresh)
+		FillCardPage(f.pages.cmds.card, refresh)
 		return f
 	elseif f.page == "wiw" then
-		FillWiwPage(f, refresh)
+		FillCardPage(f.pages.wiw.card, refresh)
 		return f
 	elseif f.page == "faq" then
 		FillFaqPage(f)

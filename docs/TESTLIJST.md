@@ -35,6 +35,18 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 23 dec (Tools, Alle commando's en Wat is wat in de nieuwe stijl) — FOREVER, `/reload` is genoeg
+Typ `/mh` en klik op het tandwiel rechtsboven. Rechts onderaan staan de knoppen van deze drie pagina's.
+- [ ] Klik op Tools. Je ziet drie kaarten, met per tool uitleg en een knop. Is dit de sfeer die je bedoelde? Stuur een screenshot.
+- [ ] Klik bij "MH verplaatsen op je scherm" (Engels: move MH) op Open. De vakjes "sleep mij" komen in beeld en op de knop staat nu Sluiten. Klik nog eens: weg.
+- [ ] Klik op Alle commando's (All commands). Links staan 7 groepen, rechts kaarten. Klik een paar groepen aan.
+- [ ] Ga met je muis over een commando: de uitleg staat in de balk onderin. Klik erop: het commando staat in je chatvak. Druk op Enter: het werkt.
+- [ ] Typ "arrow" in het ronde zoekvak op die pagina. Links staat een getal bij de groep met treffers. Klik op "Open deze groep". Zoek nog eens en druk op Escape: het zoekvak is leeg.
+- [ ] Klik op Wat is wat (What is what). Links staan 7 groepen. Klik bij een onderwerp op "Laat zien": dat werkt zoals eerst.
+- [ ] Zet "Toon alle classes" aan: er komen onderwerpen van andere classes bij. Zet hem weer uit: weg.
+- [ ] Zoek in de grote zoekbalk bovenin op "durability" en klik op het onderwerp. Wat is wat gaat open op de goede plek en de regel licht even op.
+- [ ] Zijn alle teksten te lezen, zonder dat er iets over elkaar valt? Mis je iets dat er eerst wel stond? Stuur een screenshot.
+
 ## 23 dec (infobalk klikbaar + schakelaars + kratten) — BEIDE SPELLEN, `/reload` is genoeg
 - [ ] Staat de balk uit? Typ `/mh infobar`. Ga met je muis over elk deel: het licht zacht op en de tooltip zegt wat een klik doet.
 - [ ] Klik op je level: je karaktervenster gaat open. Nog een klik: dicht.
@@ -70,7 +82,7 @@ Voor de eerste vijf punten heb je de addon Twinmap én de Twinmap-app op je twee
 - [ ] Zoek bovenin op een schakelaar, bijvoorbeeld "vuurwerk", en klik op de regel. De juiste groep gaat open en de schakelaar licht even op.
 - [ ] Klik linksonder op "Midnight Helper resetten". Er komt eerst een vraag. Klik op nee.
 - [ ] Groep "Op je scherm": zet "Nieuwe indeling: tabbladen rechts" uit en weer aan. Ziet de pagina er in beide indelingen goed uit? Valt er tekst over elkaar? Stuur een screenshot.
-- [ ] Klik ook op Tools, Alle commando's en Wat is wat. Die horen te werken zoals eerst.
+- Tools, Alle commando's en Wat is wat zijn nu ook in deze stijl. Die test staat bovenaan (klus 17).
 
 ## 23 dec (delve-verhaal na de dagelijkse reset) — MIDNIGHT, `/reload` is genoeg
 - [ ] Dit is nieuw, ook in het Engels. Ga op de kaart met je muis over een delve en ga hem in. De delve-coach toont het verhaal van vandaag, zoals eerst.

@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 23 dec 2026 — Forever: Tools, Alle commando's en Wat is wat in de nieuwe stijl
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Speler ziet:    De pagina's Tools, Alle commando's en Wat is wat hebben nu groepen met een plaatje en kaarten, net als de instellingen. Zoeken laat per groep zien hoeveel er gevonden is. Er is niets weggehaald.
+- Knoplabels:     FOV_SUB_TOOLS, FOV_G_WORLD, FOV_G_FIGHT
+- Commando's:     /mh (tandwiel)
+- Spel:           Forever
+
 ## 23 dec 2026 — Forever: What to press op je tweede scherm (Twinmap)
 - Tag + commit:   geen tag
 - Status:         alleen op main

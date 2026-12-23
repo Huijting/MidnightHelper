@@ -149,6 +149,20 @@ local function TipText(d)
 	return s and s ~= d.tip and s or nil
 end
 
+--- A row's name: a ready text (d.label: a command) or a text key.
+local function NameOf(d)
+	return d.label or L(d.name)
+end
+
+--- What the button of an "action" row says; a function for one that changes (Tools: Open / Close). nil = no button, the
+--- whole row is it.
+local function ButtonText(d)
+	if type(d.button) == "function" then
+		return d.button()
+	end
+	return d.button and L(d.button) or nil
+end
+
 --- Through the setting's own setter, exactly as Blizzard's panel does, and mirrored into that panel. `mirror` = the
 --- setting in SettingsDefs.lua that is the same switch (Quiet helpers), which may store another kind of value.
 local function Put(d, v)
@@ -436,6 +450,9 @@ local selected       -- the group shown
 ---   fs(parent, font, justify)   makes a font string (default FS)
 ---   pad, gap, rowMin, infoMin, choiceW   sizes (default: the window's)
 ---   wrapTitles, dots   card names over two lines; false = no room for the "changed" dot on a group
+---   labelFont, noteFont, noteInk, noteWide   rows with a second text under the name (d.note): its fonts and colour, and
+---                   whether that text runs on under the button
+---   byHeight        the columns are balanced by measured height (texts that never change while you look)
 --- Kept here: rows, cards, query (the search text, "" = none), infoDef (the setting the bar explains), notice (one line
 --- for the bar instead, until the next hover).
 local function NewView(v)
@@ -608,6 +625,9 @@ local function Press(row)
 	local d = row._def
 	if d.kind == "action" then
 		d.fn()
+		if type(d.button) == "function" then
+			row._view.Draw()
+		end
 	else
 		OpenChoices(row)
 	end
@@ -641,7 +661,7 @@ local function PaintInfo(V)
 	if V.notice then
 		text = V.notice
 	elseif d then
-		text = Hex(c.header) .. L(d.name) .. "|r"
+		text = Hex(c.header) .. NameOf(d) .. "|r"
 		local tip = TipText(d)
 		if tip then
 			text = text .. "  -  " .. tip
@@ -717,7 +737,7 @@ local function MakeRow(V)
 	row.sep:SetPoint("TOPRIGHT")
 	row.sep:SetHeight(ns.EdgeSize and ns.EdgeSize() or 1)
 	row.sep:SetTexture(SOLID)
-	row.label = V.fs(row, "GameFontHighlight")
+	row.label = V.fs(row, V.labelFont or "GameFontHighlight")
 	row.label:SetWordWrap(true)
 
 	-- The slide switch. A picture, not a button: the whole row is the button.
@@ -855,13 +875,26 @@ local function MakeRow(V)
 		end
 		if d.kind == "toggle" then
 			Write(d, not Value(d))
-		elseif d.kind == "dropdown" or d.kind == "action" then
+		elseif d.kind == "dropdown" or (d.kind == "action" and d.rowClick ~= false) then
 			Press(self)
 		end
 	end)
 	for _, f in ipairs({ row, sl, ch }) do
 		f:SetScript("OnEnter", function()
 			Hover(row)
+			if f == ch and row._def and row._def.buttonTip then
+				Tooltip(ch, ch.text:GetText() or "", L(row._def.buttonTip))
+			end
+		end)
+		-- With a bar the row stays lit, for the bar explains it. Without one the light goes with the mouse.
+		f:SetScript("OnLeave", function()
+			if f == ch then
+				HideTooltip()
+			end
+			if not V.info then
+				V.infoDef = nil
+				row.hover:Hide()
+			end
 		end)
 	end
 	return row
@@ -879,8 +912,10 @@ local function PaintRow(row, d, width, first, c)
 	row.switch:SetShown(toggle)
 	row.slider:SetShown(slider)
 	row.number:SetShown(slider)
-	row.choice:SetShown(not toggle and not slider)
-	local used = toggle and SWITCH_W or slider and (SLIDER_W + NUMBER_W + 4) or row._view.choiceW
+	local label = d.kind == "action" and ButtonText(d) or nil
+	local box = not toggle and not slider and (d.kind ~= "action" or label ~= nil)
+	row.choice:SetShown(box)
+	local used = toggle and SWITCH_W or slider and (SLIDER_W + NUMBER_W + 4) or box and row._view.choiceW or 0
 	if toggle then
 		local sw = row.switch
 		sw.fill:SetVertexColor(unpack(v and c.on or c.dark))
@@ -903,7 +938,7 @@ local function PaintRow(row, d, width, first, c)
 		sl.done:SetVertexColor(unpack(c.accent))
 		sl.knob:SetVertexColor(unpack(c.header))
 		Ink(row.number, c.header)
-	else
+	elseif box then
 		local ch, button = row.choice, d.kind == "action"
 		ch.box:Paint(c.sel, c.border)
 		ch.arrow:SetShown(not button)
@@ -912,10 +947,10 @@ local function PaintRow(row, d, width, first, c)
 		ch.text:SetPoint("LEFT", 9, 0)
 		ch.text:SetPoint("RIGHT", button and -9 or -20, 0)
 		ch.text:SetJustifyH(button and "CENTER" or "LEFT")
-		ch.text:SetText(button and L(d.button) or ValueText(d, v))
+		ch.text:SetText(button and label or ValueText(d, v))
 		Ink(ch.text, c.header)
 	end
-	local x = used + 8
+	local x = used > 0 and used + 8 or 0
 	row.show:SetShown(d.preview ~= nil)
 	if d.preview then
 		row.show.icon:SetVertexColor(unpack(c.header))
@@ -938,12 +973,39 @@ local function PaintRow(row, d, width, first, c)
 	row.sep:SetVertexColor(unpack(c.sep))
 	row.hover:SetVertexColor(unpack(c.hover))
 	row.hover:SetShown(row._view.infoDef == d)
-	Ink(row.label, c.body)
+	local V = row._view
+	-- The name in gold above its note; while searching in the plain colour, so the gold of the found words shows.
+	Ink(row.label, d.note and V.query == "" and c.header or c.body)
 	row.label:ClearAllPoints()
-	row.label:SetPoint("LEFT", indent, 0)
+	row.label:SetPoint(d.note and "TOPLEFT" or "LEFT", indent, d.note and -9 or 0)
 	row.label:SetWidth(math.max(40, width - indent - x))
-	row.label:SetText(Mark(L(d.name), c, row._view.query))
-	local h = math.max(row._view.rowMin, math.ceil(row.label:GetStringHeight() or 0) + 12)
+	row.label:SetText(Mark(NameOf(d), c, V.query))
+	local h = math.ceil(row.label:GetStringHeight() or 0)
+	if row.note then
+		row.note:SetShown(d.note ~= nil)
+	end
+	if d.note then
+		if not row.note then
+			row.note = V.fs(row, V.noteFont or "GameFontHighlightSmall")
+			row.note:SetWordWrap(true)
+		end
+		if box then
+			row.choice:ClearAllPoints()
+			row.choice:SetPoint("TOPRIGHT", 0, -7)
+		end
+		local y = 9 + h + 4
+		if V.noteWide and box then
+			y = math.max(y, 35)
+		end
+		Ink(row.note, c[V.noteInk or "muted"])
+		row.note:ClearAllPoints()
+		row.note:SetPoint("TOPLEFT", indent, -y)
+		row.note:SetWidth(math.max(40, width - indent - (V.noteWide and 0 or x)))
+		row.note:SetText(Mark(d.note, c, V.query))
+		h = math.max(y + math.ceil(row.note:GetStringHeight() or 0) + 10, box and 38 or 0)
+	else
+		h = math.max(V.rowMin, h + 12)
+	end
 	row:SetSize(width, h)
 	return h
 end
@@ -1004,7 +1066,7 @@ end
 
 --- Draw `specs` ({ title, icon, items, open }) as cards over `full` pixels: two columns, or one (`single`). Each card goes
 --- on the column that is shortest so far, counted in rows and not in measured height, so a name that wraps (or an arrow
---- that appears) never makes a card jump to the other side.
+--- that appears) never makes a card jump to the other side (V.byHeight: by measured height).
 --- @return number height of it all
 local function LayoutCards(V, specs, full, single, c)
 	local colW = single and full or math.floor((full - V.gap) / 2)
@@ -1016,7 +1078,8 @@ local function LayoutCards(V, specs, full, single, c)
 			card = MakeCard(V)
 			V.cards[i] = card
 		end
-		local col = (not single and count[2] < count[1]) and 2 or 1
+		local tall = V.byHeight and y or count
+		local col = (not single and tall[2] < tall[1]) and 2 or 1
 		local h
 		h, used = PaintCard(V, card, spec, colW, used, c)
 		card:ClearAllPoints()
@@ -1508,7 +1571,12 @@ local function ShowRow(V, d, scroll)
 	for _, row in ipairs(V.rows) do
 		if row._def == d then
 			local h = scroll:GetHeight() or 0
-			local want = math.max(0, row._card._y + row._y - h * 0.25)
+			local top, tall = row._card._y + row._y, row:GetHeight() or 0
+			local want = math.max(0, top - h * 0.25)
+			-- A long text: as much of it as fits, from its first line.
+			if top + tall + 8 > want + h then
+				want = math.min(top, top + tall + 8 - h)
+			end
 			-- Our own height, not the scroll range: that can still read 0 in the frame the cards were drawn.
 			scroll:SetVerticalScroll(math.min(want, math.max(0, V.body:GetHeight() - h)))
 			PulseRow(row)
@@ -1550,10 +1618,10 @@ do
 	end
 end
 
---- For the Quiet helpers page (ForeverOverview.lua). That file loads before this one, so it asks for the kit when its
+--- For the Quiet helpers, Tools, Commands and What is what pages (ForeverOverview.lua). That file loads before this one, so it asks for the kit when its
 --- window is built, not when it loads.
 ns.SettingsKit = {
 	NewView = NewView, Colors = Colors, Ink = Ink, RoundBox = RoundBox, Overs = Overs, Hover = Hover,
 	MakeInfo = MakeInfo, PaintInfo = PaintInfo, LayoutCards = LayoutCards, ShowRow = ShowRow,
-	MakeGroupButton = MakeGroupButton, PaintGroupButton = PaintGroupButton,
+	MakeGroupButton = MakeGroupButton, PaintGroupButton = PaintGroupButton, MakeRow = MakeRow, PaintRow = PaintRow,
 }

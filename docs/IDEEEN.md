@@ -36,7 +36,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Rob, 23 dec (via Sparring 21-12), letterlijk: *"Ja, de settings zien er super tof uit. Zo wil ik het echt wel hebben."*
 - Robs woorden, na het zien van `/mh settings`: *"Ik vind het echt supertof uitzien. Alleen op een van de manieren had ik toch ook verwacht dat, wanneer ik op het tandwieltje wat Midnight Helper does Quietly for You doet, het ook in diezelfde sfeer was. Zo had ik het graag willen zien."*
 - Gebouwd: `Modules/ForeverOverview.lua` met de bouwstenen van `Modules/SettingsWindow.lua`. Test: TESTLIJST "23 dec (Stille hulpjes in de nieuwe stijl)".
-- Tools, Alle commando's en Wat is wat ook in deze stijl: volgt als klus 17 (Sparring 21-12).
+- Tools, Alle commando's en Wat is wat ook in deze stijl: ✅ GEBOUWD 23 dec (klus 17, Sparring 21-12) · wacht op Robs test. Test: TESTLIJST "23 dec (Tools, Alle commando's en Wat is wat in de nieuwe stijl)".
 - Spel: F · Voor wie: N+V (AFGELEID).
 
 ### Forever-route: liften meenemen (Rob, 23 dec) — ⏸️ LATER (Rob via Sparring 21-12)
