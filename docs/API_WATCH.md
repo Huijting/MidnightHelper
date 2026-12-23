@@ -16777,3 +16777,212 @@ Elke regel: `- [JJJJ-MM-DD]` + emoji + vette kop, met de code-toetsing erin
     Riding bij vier NPC's); de wapenadvies-regel over Mortal Strike uit [2026-12-16]; de voetangel bij `#914` uit
     [2026-12-15]; en de `#911`-regel uit [2026-12-13]. Nieuw voor de sparring-chat, maar klein: de retail-claim over
     `C_Spell.PickupSpell` hierboven is één probe op Robs eigen client waard.
+- [2026-12-23] 🟢 **Nul NIEUWE [MOET GEFIKST], maar wel de inhoudelijkste API-dag sinds de 12.1.7-landing: Blizzard
+  HERNOEMT het hele secret-value-stelsel in de 12.2.0-PTR-build van vannacht. `Enum.SecretTag` (1 waarde) wordt
+  `Enum.SecretCapability` (6 waarden), en de globals `hassecrettag` en `secretwrapwithtag` verdwijnen. MH raakt geen
+  van die namen aan (gemeten 0, mét positieve controle), dus [RAAKT ONS NIET] — maar `issecretvalue` staat 337× in deze
+  addon, en dit is precies het stelsel eromheen. Daarnaast: Blizzard zegt zélf dat het een housing-API beperkt, en ik
+  heb de vlag gevonden die daarbij hoort. En er is een NIEUWE Forever-live-build (1.60.1.71619) waarvan ik de complete
+  UI-delta heb gelezen: twee bestanden, nul API.** Gelezen: de heads van álle zes takken van `Gethe/wow-ui-source`
+  plus de volledige diffs `ptr2` `c774b447` → `a8c7d240` en `forever` `d3c9f5a2` → `2b3f0932` (eerstehands,
+  `git ls-remote` + `git fetch --depth=6` + `git diff`), de tags+heads van `simulationcraft/simc-addon` (eerstehands),
+  de revisie-metadata van de vier API-changes-pagina's én de wiki-`recentchanges` t/m 23 dec 03:15:17 UTC
+  (MediaWiki-API), de buildtabel van `wago.tools/api/builds`, vier DB2-tabellen per build op `wago.tools`, de
+  UI-and-Macro-categorie via `latest.json` plus de drie draden met een nieuwe post, de issuelijst van
+  `Stanzilla/WoWUIBugs`, en de blue posts van 22 dec via Blue Tracker en TheWoWDB.
+  📌 **Methode — en één verandering t.o.v. gisteren.** `curl` wordt door de proxy geweigerd (`connect_rejected`,
+  HTTP 403) voor `warcraft.wiki.gg`, `wago.tools` en `us.forums.blizzard.com`: alle drie vandaag opnieuw gemeten. Die
+  drie dus via Exa mét cache-buster. `git ls-remote`/`git fetch` gaan wél rechtstreeks: die metingen zijn eerstehands.
+  ⚠️ **NIEUW en de moeite van het onthouden waard: `api.github.com` doet het vandaag NIET meer.** De aanroep op
+  `repos/Stanzilla/WoWUIBugs/issues` geeft nu letterlijk *"GitHub access to this repository is not enabled for this
+  session"*. Gisteren was die meting nog eerstehands; vandaag loopt de WoWUIBugs-meting via Exa op de HTML-issuelijst.
+  ✅ **Positieve controle tegen een cache-val, in dezelfde haal, per bron:** (1) de wiki-`recentchanges` loopt door tot
+  **23 dec 03:15:17 UTC**, nieuwer dan álles wat mijn logboek tot gisteren noemde; (2) de UI-and-Macro-lijst heeft als
+  nieuwste `bumped_at` **23 dec 01:44:04 UTC**, óók nieuwer dan gisteren (21 dec 21:37:28); (3) `wago.tools/api/builds`
+  geeft een build van **22 dec 20:14:03**, nieuwer dan de nieuwste van gisteren; (4) de MediaWiki-API meldt per haal
+  *"Unrecognized parameter: nocache"* — dat is het bewijs dat mijn cache-buster de server écht bereikte en niet door
+  een tussenlaag beantwoord werd. Geen van de bronnen gaf dus een oudere snapshot.
+  - 🧬 **[RAAKT ONS NIET] — `Enum.SecretTag` → `Enum.SecretCapability`: het secret-value-stelsel krijgt een nieuwe
+    taxonomie.** Bron: 12.2.0-PTR-build **71601**, `ptr2` = **`a8c7d240`**, commitdatum **22 dec 2026 20:16:29 UTC**
+    (build gedetecteerd **22 dec 20:14:03** op `wago.tools`). Letterlijk gemeten in
+    `Blizzard_APIDocumentationGenerated/SecretTagConstantsDocumentation.lua`: de enum heette `SecretTag` met
+    **1** waarde (`Quantity`, EnumValue 0) en heet nu **`SecretCapability`** met **6** waarden —
+    `Scalar` = 2 (*"A secret number that may be passed to scalar geometry, progress, and curve sinks."*),
+    `Index` = 4 (*"… discrete index sinks such as SetSpriteSheetCell."*), `Format` = 8 (*"… programmable numeric
+    formatters."*), `Toggle` = 16 (*"… conditional selection and draw-toggle sinks."*), `Color` = 32 (*"… color and
+    alpha sinks."*) en `Asset` = 64 (*"… asset sinks such as textures, atlases, and SVGs."*). Het veld `SecretTags`
+    op een return heet nu **`SecretCaps`** en krijgt er een **`SecretCapsPolicy`** bij (`Unconditional` of
+    `RequiresNoSecretArgs`); `SecretReturnTags` en `SecretArgumentsRequiredTags` zijn weg.
+    **De globals, in `FrameScriptDocumentation.lua`:** `hassecrettag` → **`hasanysecretcaps`** en er komt een nieuwe
+    **`hasallsecretcaps`** bij, allebei met een nieuwe signatuur — `(value: any, caps: SecretCapability)` in plaats van
+    `(value: LuaValueReference, secretTag: SecretTag)`. `secretwrapwithtag` → **`secretwrapwithcaps`**, met
+    `caps` als eerste argument. 🔵 **En wat NIET verandert, want dat is hier het belangrijkste:** `hasanysecretvalues`
+    staat er onveranderd in (zelfde argument, zelfde return `isAnyValueSecret`), en `issecretvalue` (regel **323**) en
+    `canaccessvalue` (regel **65**) zijn in dezelfde build ongemoeid.
+    **Toetsing, GEMETEN** (`grep -rn --include=*.lua --include=*.xml --include=*.toc` vanaf de repo-root, minus
+    `./.git`, `./docs`, `./tools`, `./dist`): `SecretTag` **0**, `SecretCapability` **0**, `SecretCaps` **0**,
+    `SecretReturnTags` **0**, `hassecrettag` **0**, `hasanysecretcaps` **0**, `hasallsecretcaps` **0**,
+    `secretwrapwithtag` **0**, `secretwrapwithcaps` **0**, `hasanysecretvalues` **0**, `secretwrap` **0**.
+    ✅ **Positieve controle in dezelfde reikwijdte:** `issecretvalue` **337**, `canaccessvalue` **5**, `C_UnitAuras`
+    **83** — die drie vindt hetzelfde patroon wél, dus de elf nullen hierboven zijn gemeten nullen. MH praat met het
+    secret-stelsel uitsluitend via `issecretvalue`/`canaccessvalue` en `C_Secrets` (18 regels:
+    `ShouldAurasBeSecret` 8×, `HasSecretRestrictions` 8×, `ShouldUnitAuraInstanceBeSecret` 1×) — en `C_Secrets` komt in
+    deze build niet voor in de gewijzigde documentatiebestanden.
+  - 🏠 **[RAAKT ONS NIET] — Blizzard beperkt een housing-API, en ik heb de vlag erbij gevonden.** Blue post
+    *"Midnight: Eclipse PTR Development Notes"*, Linxy, **22 dec 2026 20:05:29 UTC**, letterlijk: *"We're restricting an
+    API that could be used to automatically move decor around with minimal player input. While some addons are using
+    this in a benign manner, there are others that are crossing the line into too much automation. It's important that
+    designing and decorating your house take place in game, not in external tools."* In dezelfde post ook: *"The
+    Guestbook is temporarily unavailable from the Cornerstone. It will return in our next build after the holidays."*
+    en, onder **USER INTERFACE AND ACCESSIBILITY**, exact één regel: *"Improved clarity on quest category and campaign
+    tooltips."*
+    **Welke API, GEMETEN in de build:** in heel de diff 71569 → 71601 krijgen precies **vier** functies
+    `HasRestrictions = true` erbij, en de enige housing-functie daartussen is
+    **`C_HousingExpertModeUI.SetPrecisionIncrementingActive`** — wiens eigen documentatie zegt *"Whilever that type is
+    active and target stays selected, incremental changes of that type will continue to be made every frame"*. Dat die
+    functie is wat Linxy bedoelt is **AFGELEID** (hij noemt geen naam), maar de aansluiting is strak.
+    **Toetsing, GEMETEN:** `C_HousingExpertModeUI` **0**, `SetPrecisionIncrementingActive` **0**, `C_HousingDecor`
+    **0**, `C_HousingGuestbook` **0**, `C_HousingShowcase` **0**, `C_HousingUIShared` **0**, `canViewGuestbook` **0**.
+    Het woord `Housing` geeft **12** treffers en die heb ik stuk voor stuk gelezen: het zijn achievement-ID 15606
+    (`Modules/MidnightAchList.lua:33`), quest-ID 93769 (`Modules/ResetRoutine.lua:122`,
+    `Modules/WeeklyHubProbe.lua:26`), een printregel (`Modules/WeeklyHubProbe.lua:273`) en vijf locale-teksten — geen
+    enkele housing-API-aanroep. MH heeft geen housing-module.
+  - 🧭 **[AL AFGEDEKT] — `C_Navigation` wordt `SecureOnly`, en twee navigatie-events verdwijnen of verschralen.**
+    Gemeten in `InGameNavigationDocumentation.lua` (71569 → 71601): de namespace gaat van `Environment = "All"` naar
+    **`Environment = "SecureOnly"`**, waarbij **`GetNextWaypointForMap` als enige functie expliciet
+    `Environment = "All"` terugkrijgt**. Verder: `GetNearestPartyMemberToken` verliest `HasRestrictions = true`, het
+    event **`NAVIGATION_FRAME_DESTROYED` is helemaal weg**, en `NAVIGATION_FRAME_CREATED` verliest zijn payload
+    (`region`, type `ScriptRegion`).
+    **Toetsing, GEMETEN:** `C_Navigation` geeft **2** treffers, allebei in `Modules/EventProbe.lua` — regel **122** is
+    een commentaarregel over de 12.1-verhuizing en regel **135** is `C_Navigation = { "GetNextWaypointForMap" }`, dus
+    exact de énige functie die `Environment = "All"` houdt. En die probe is dubbel afgedekt: `EventProbe.lua:150`
+    (`local tbl = _G and _G[nsName]`), `:151` (`if type(tbl) ~= "table" then … "ABSENT"`) en `:155`
+    (`seen[fn] = (type(tbl[fn]) == "function") and "function" or "absent"`). `NAVIGATION_FRAME_CREATED` **0** en
+    `NAVIGATION_FRAME_DESTROYED` **0** treffers — MH luistert naar geen van beide.
+  - 🛰️ **[RAAKT ONS NIET] — drie SuperTrack-setters krijgen `HasRestrictions`, en open punt #3 wordt daar NIET groter
+    van.** Gemeten in `SuperTrackManagerDocumentation.lua`: `SetSuperTrackedContent`, `SetSuperTrackedMapPin` en
+    `SetSuperTrackedVignette` krijgen alle drie `HasRestrictions = true` erbij. **Toetsing, GEMETEN:** alle drie
+    **0** treffers in de addon. Wat MH wél aanroept, geteld per functienaam over alle `.lua`:
+    `SetSuperTrackedUserWaypoint` **12**, `SetSuperTrackedQuestID` **2**, `GetSuperTrackedQuestID` **2**,
+    `GetNextWaypointForMap` **1** — géén van de drie beperkte functies. Het open punt van [2026-12-20] blijft dus
+    precies even groot als gisteren, niet groter.
+  - 📐 **GEEN NIEUW DEFECT, en dit is het deel waar ik mezelf moest corrigeren.** Dezelfde build hangt `SecretCaps`-
+    annotaties aan een hele reeks bestaande returns die MH wél aanroept: `C_ScenarioInfo.GetCriteriaInfo`
+    (`quantity`, `totalQuantity`, `duration`, `elapsed` → `Scalar`+`Format`) en `GetScenarioCriteriaProgress`
+    (`actualValue`, `percentValue`), `UnitDetailedThreatSituation`, `GetUnitSpeed` (alle vier de snelheden),
+    `UnitCastingInfo`/`UnitChannelInfo` (`textureID` → `Asset`, `notInterruptible` → `Toggle`),
+    `UnitClass`/`UnitClassBase`/`UnitClassBaseInternal` (`classID` → `Index`+`Format`), `GetRaidTargetIndex`
+    (`result` → `Index`+`Format`), `UnitGetTotalAbsorbs`/`UnitGetIncomingHeals`/`UnitGetTotalHealAbsorbs`, en in
+    `C_UnitAuras` de velden `isBigDefensive`, `isPrivate` en `hasExpirationTime` (→ `Toggle`) plus
+    `GetAuraDispelTypeColor` (→ `Color`, en die verliest tegelijk `SecretWhenCurveSecret`).
+    ⚠️ **Op het eerste gezicht leest dat als "deze returns kunnen nu secret worden". Dat is het NIET**, en ik heb het
+    in de oude build nagelezen in plaats van het aan te nemen: in **71569** stonden die functies al als secret
+    gemarkeerd op functieniveau — `GetUnitSpeed` had `SecretWhenUnitStatsRestricted = true`, `UnitCastingInfo`
+    `SecretWhenUnitSpellCastRestricted = true`, `UnitClass` en `UnitClassBase`
+    `SecretWhenUnitIdentityRestricted = true`, `GetRaidTargetIndex` `SecretReturns = true`, en de drietallen bij
+    `UnitDetailedThreatSituation` droegen al `SecretTags = { Enum.SecretTag.Quantity }`. `SecretCaps` zegt dus wat een
+    secret value nog **mag** (naar welke sinks hij door mag), niet dat er iets nieuw secret wórdt. **GEMETEN:** de
+    functieniveau-vlaggen in beide builds. **AFGELEID:** dat er daarom geen gedragsverandering voor MH in zit — in de
+    client is dat niet na te bouwen, want een secret value kun je hier niet maken.
+    Mee in dezelfde build en wél een echte nieuwe eis, maar niet de onze: `C_QuestLog.GetDistanceSqToQuest` krijgt
+    `RequiresPlayerPositionAccess = true` → **[RAAKT ONS NIET]**, `GetDistanceSqToQuest` **0** treffers (positieve
+    controle: `C_QuestLog` **297**).
+    ⚠️ **12.2.0 is PTR en nog niet live; elk van deze regels kan vóór release nog veranderen (in-game verifiëren).**
+  - 📖 **[RAAKT ONS NIET] — de enige API-bewerking op de wiki gaat over Forever, en het is niet onze functie.**
+    `UIOBJECT GameTooltip`, Kolmar123, **22 dec 2026 21:41:58 UTC**, 18913 → 18972 b, bewerkingssamenvatting letterlijk:
+    *"added setID arg to SetEquipmentSet, as name doesn't work on Forever anymore"*. **Toetsing, GEMETEN:**
+    `SetEquipmentSet` **0** treffers (positieve controle in dezelfde reikwijdte: `SetHyperlink` **33**). De **6**
+    treffers op het ruimere `EquipmentSet` zijn twee ándere functies en allebei afgedekt:
+    `C_EquipmentSet.GetEquipmentSetInfo` op `Modules/BarInventory.lua:151-152`, achter
+    `if kind == "equipmentset" and C_EquipmentSet and C_EquipmentSet.GetEquipmentSetInfo then` + `pcall`, en
+    `C_Container.GetContainerItemEquipmentSetInfo` op `Modules/ForeverDisenchant.lua:188-191`, achter
+    `if not (bag and slot and C_Container and C_Container.GetContainerItemEquipmentSetInfo) then` + `pcall`, met een
+    diagnoseregel op `:836`.
+    De vier API-changes-pagina's zijn byte-voor-byte gelijk aan gisteren: `Patch 12.1.0/API changes` rev **7002968**
+    (8 dec 05:16:24, 66208 b), `12.1.7` rev **7007685** (14 dec 10:08:23, 61602 b), `12.2.0` rev **7011122**
+    (16 dec 14:38:06, 30728 b), `1.60.2` rev **7013534** (19 dec 22:48:22, 14122 b). Ketho heeft de 12.2.0-pagina dus
+    **nog niet** met de build van vannacht bijgewerkt — alles hierboven komt uit de client-bestanden zelf, niet uit de
+    wiki. Ook onveranderd: `Hotfixes` rev **7014450** (22 dec 01:25:32), dus er is **geen** hotfix-artikel nieuwer dan
+    dat van 21 december, en dat had géén UI-sectie (de vorige was die van 7 dec, MSAA/DirectX 11).
+  - 🧰 **SimC-addon: geen nieuwe release sinds `12.1.7-01`.** Eerstehands: de hoogste 12.x-tag is **`12.1.7-01`** =
+    **`52b37fef`** en `git ls-remote --heads` geeft `master` = **`52b37fef`** — dezelfde commit als die tag, en
+    dezelfde als de vier dagen ervoor. Niets te toetsen aan `ItemString` en `ns.BuildSimcProfile` in
+    `Modules/SimcExport.lua` (kopcommentaar: wij volgen `12.1.0-04` plus de race-takken uit `12.1.0-alpha-06`).
+    📌 Deze bron kan per definitie geen verouderde cache teruggeven.
+  - 🗡️ **Forever: er IS een nieuwe live-build, 1.60.1.71619 — en de hele UI-delta is twee bestanden.** Eerstehands:
+    `forever` ging van **`d3c9f5a2`** (1.60.1.**71542**, 18 dec 01:01:32 UTC) naar **`2b3f0932`**
+    (1.60.1.**71619**), commitdatum **22 dec 2026 22:16:25 UTC**; `version.txt` gaat van `1.60.1.71542` naar
+    `1.60.1.71619`. De volledige `git diff --stat` tussen die twee commits is **2 bestanden, 7 regels**:
+    `Interface/AddOns/Blizzard_SettingsDefinitions_Shared/Network.lua` (+6) en `version.txt` (+1/-1). De zes regels
+    zijn letterlijk één nieuw instellingenvinkje:
+    `if GetBuildOption("AllowTCPSelection") then … Settings.SetupCVarCheckbox(category, "userTCPSelection", PREFER_TCP, OPTION_TOOLTIP_PREFER_TCP) … setting:SetCommitFlags(Settings.CommitFlag.KioskProtected)`.
+    **[RAAKT ONS NIET], GEMETEN:** `userTCPSelection` **0**, `PREFER_TCP` **0**, `AllowTCPSelection` **0**,
+    `GetBuildOption` **0**, `KioskProtected` **0**, `CommitFlag` **0** treffers in de addon (positieve controle in
+    dezelfde reikwijdte: `Settings.` **166**, `SetCVar` **25**). Nul API-wijziging in deze build.
+    `forever_ptr` staat onveranderd op **`3b81db76`** (1.60.2.**71567**) en `beta` op **`078d0cf7`**; aan de
+    retail-kant is `live` onveranderd **`1b7e7107`** (12.1.7 **71586**, 18 dec 22:52:02) en `ptr` **`81c2cff5`**.
+    - 🧱 **DB2-vergelijking: vandaag voor het eerst WÉL gelukt, en dat sluit een stuk van de "NIET GEMETEN" van
+      [2026-12-20] en [2026-12-22].** `wago.tools/db2/<tabel>?build=<build>` honoreert de `build`-parameter, en de
+      vergelijking 71542 → 71619 geeft: **`ChrClasses` byte-voor-byte identiek** over alle negen Forever-klassen,
+      inclusief `ArmorTypeMask`, `HasStrengthAttackBonus`, `AttackPowerPerStrength`, `AttackPowerPerAgility`,
+      `PrimaryStatPriority` en `DamageBonusStat` — precies de kolommen waar de stats-zinnen van het wapenadvies op
+      rusten. **`ItemDamageTwoHand` identiek** over de eerste pagina (ilvl 1 t/m 25, alle zeven `Quality`-kolommen).
+      ✅ **Positieve controle dat de `build`-parameter écht werkt** (anders bewijst "identiek" niets): dezelfde URL met
+      `build=12.1.7.71586` geeft volstrekt andere rijen — `ArmorTypeMask` `0x29432` i.p.v. `0x809000` voor Warrior,
+      `Flags` 113, `DefaultSpec` 71, `PrimaryStatPriority` 1 — dus de parameter wordt gelezen en het identieke
+      resultaat voor de twee Forever-builds is een gemeten nul.
+      ⚠️ **NIET GEMETEN, en ik laat het niet weg:** de rest van `ItemDamageTwoHand` voorbij ilvl 25, en helemaal
+      `ItemDamageOneHand`, `SkillRaceClassInfo`, `SpellLevels`, `SpellEquippedItems`, `SpellShapeshiftForm` en de
+      talentbomen 1112/1114/1116. `wago.tools` toont 25 rijen per pagina en `curl` is geblokkeerd, dus een
+      volledige-tabel-diff past hier niet door. Voor die tabellen geldt: geen bewering, in geen van beide richtingen.
+    - ⚔️ **Wapenadvies: niets dat het register raakt** (gelezen: de volledige Forever-build-delta 71619 hierboven, de
+      Mage-tuning van 21 dec, de Eclipse-PTR-notities van 22 dec, de vier API-changes-pagina's, de
+      wiki-`recentchanges` t/m 23 dec 03:15:17, de retail-hotfix van 21 dec, de Forever-hotfix van 18 dec en de
+      UI-Macro-categorie, getoetst tegen de 53 trefwoorden onderaan `docs/forever/WAPENADVIES_FEITEN.md`). De enige
+      Forever-blue-post sinds gisteren is dezelfde Mage-tuning van **21 dec 19:54 UTC**; 📌 die staat op de EU-splitsing
+      van de Blue Tracker onder de titel ***"Mage Tuning Incoming - 23 December"*** en op de US-splitsing onder
+      ***"- December 22"*** — zelfde post, andere datumnotatie per regio, dus geen tweede post. Geen wapen, wand, stat
+      of weapon skill. De 🟠-rijen (BETWIST / NIET GEMETEN) blijven onveranderd open.
+    - 💬 **Forum: drie draden met een nieuwe post sinds gisteren, geen van drieën API.** *"UI Audio Bug"* (`2356609`,
+      laatste post **23 dec 01:44:04 UTC**, speler Tigersmilk) gaat over geluid na een crash; *"Macro to craft a
+      specific item"* (`434654`, post **#10**, **23 dec 01:16:08 UTC**, speler Arawra) is één zin — *"You probably have
+      the wrong spell id or name then."* — als antwoord op *"yea doesnt work in retail i tried"* over de oude
+      `/run PickupSpell(286547)`-truc; en *"Forever: Layerswap Host leaves or kicks and you just phase back"*
+      (`2457329`, post **#3**, **22 dec 21:13:29 UTC**) is de OP die *"Good info I appreciate it"* zegt. Geen blue, geen
+      Lua, geen taint.
+  - 🧪 **[RAAKT ONS NIET] — WoWUIBugs: niets nieuwer dan 21 december.** De issuelijst op `sort:updated-desc` begint met
+    `#916` (*PlayMusic-offsetverzoek*, 21 dec) en `#915` (*[Forever] Focus frame's threat glow is anchored to
+    TargetFrame (1.60.1.71542)*, 21 dec), allebei al gemeld; daarna `#818` (20 dec) en `#914`/`#903` (15 dec). Nul
+    nieuwe issues en nul nieuwe reacties in 24 uur.
+  - 🔢 **Positieve controle op mijn greps, met het bereik er LETTERLIJK bij:**
+    `grep -rn --include=*.lua --include=*.toc --include=*.xml <patroon> .` vanaf de repo-root, minus `./.git`,
+    `./docs`, `./tools` en `./dist`, geteld per **REGEL** (`wc -l`): `CreateFrame` **1340**, `issecretvalue` **337**,
+    `InCombatLockdown` **321**, `C_QuestLog` **297**, `C_Traits` **153**, `UnitName` **149**, `C_CurrencyInfo` **143**,
+    `Minimap` **131**, `GetInstanceInfo` **107**, `hooksecurefunc` **43**, `PlaySound` **36**,
+    `C_Spell.PickupSpell` **24**, `C_SuperTrack` **19**, `UnitFullName` **18**, `C_Navigation` **2**,
+    `PlayMusic` **0**. Elke **0** hierboven is dus een gemeten nul.
+    📌 **Alle zestien tellingen zijn gelijk aan gisteren — nul drift, en dat klopt met de code:** sinds release 6.0.0
+    van 21 dec is er geen enkele commit aan de addon zelf geweest; de twee commits van gisteren en vannacht
+    (`40a261e`, `52ace41`) raken alleen logboeken van de wachters.
+  - 🔵 **CORRECTIE op mijn eigen regel, en het is een telling.** [MOET GEFIKST] #3 heet sinds [2026-12-20] *"de **acht**
+    SuperTrack-setters"*. Vandaag per plek geteld zijn het er **zeven**: `Core.lua:1064`, `UI.lua:1778`,
+    `Modules/CurrencyGuide.lua:174`, `Modules/OmniumFolio.lua:309`, `Modules/DelveTipMarkup.lua:422`,
+    `Modules/TierSet.lua:270` en `Modules/CampaignLeadIn.lua:517` — exact de zeven die mijn eigen regel van gisteren
+    óók al opsomde onder het kopje "alle acht". Het juiste aantal is **7**; "acht" was een verkeerd overgenomen label,
+    geen achtste vindplaats. De zaak zelf verandert er niet door.
+  - 🔴 **[MOET GEFIKST] #2 van [2026-12-20] — ONVERANDERD OPEN: de TOC staat op 16001, de wiki geeft 16002 voor 1.60.2.**
+    Vandaag opnieuw in de bestanden gemeten: `MidnightHelper_Camelot.toc:1` `## Interface: 16001` en
+    `MidnightHelper.toc:2` `## Interface-Camelot: 16001`. Blijft een datum-item voor de release-checklist — het bijt pas
+    als 1.60.2 live gaat, en een datum daarvoor staat nergens. Niet invullen. 📌 De nieuwe live-build van vannacht is
+    **1.60.1**.71619, dus géén 1.60.2: dit punt is vandaag niet dichterbij gekomen.
+  - 🔴 **[MOET GEFIKST] #3 van [2026-12-20] — ONVERANDERD OPEN: de zeven SuperTrack-setters gooien hun returnwaarde
+    weg.** Vandaag per plek nagelezen, alle zeven nog letterlijk een kale `pcall(…)` (zie de correctie hierboven voor de
+    lijst). Wat ik niet weet — geeft de setter `false`, `nil`, of doet hij stil niets? — weet ik nog steeds niet, en de
+    `HasRestrictions` van vannacht zit op drie ándere functies, dus die geeft het antwoord ook niet.
+  - 🔧 **Repo-staat: alleen `docs/API_WATCH.md` aangeraakt.** ⚠️ Wat elders hoort en door een mens moet: de **twee**
+    resterende [MOET GEFIKST] van [2026-12-20] (de TOC-bump naar 16002 en de zeven SuperTrack-`pcall`s) — ongewijzigd
+    open; de twee [MOET GEFIKST] van [2026-12-19] (de Camping-"Clashes"-tekst en de gratis Apprentice Riding bij vier
+    NPC's); de wapenadvies-regel over Mortal Strike uit [2026-12-16]; de voetangel bij `#914` uit [2026-12-15]; en de
+    `#911`-regel uit [2026-12-13]. Nieuw voor de sparring-chat, maar geen defect: als 12.2.0 live gaat verdwijnen
+    `Enum.SecretTag`, `hassecrettag` en `secretwrapwithtag` — MH gebruikt ze niet, maar het is het soort rename dat
+    andere addons breekt, dus een regel waard in de release-notities als Rob dat wil.
