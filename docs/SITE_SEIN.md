@@ -26,6 +26,11 @@ Per regel deze velden (de site-chat vroeg om precies deze):
 Een regel gaat van stand naar stand doordat de bouwchat hem bijwerkt (bij de tag, en als de CurseForge-API het bestand
 toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler ziet" als *(getest door Rob)*.
 
+📌 **Drie vensters staan nagebouwd op de homepage van de site** (site-chat 23 dec 2026, site-commit cf8da211, teksten uit
+v6.0.0): This Week (Midnight), Now (Forever) en de bazenkaart (Forever). Verandert een release zo'n venster of de tekst
+erin, zet dan in de regel hieronder "homepage-voorbeeld aanpassen". Voor de bazenkaart speelt dat al: de baastips en de
+dropteller van 23 dec staan op main en zitten niet in v6.0.0.
+
 ---
 
 ## 23 dec 2026 — baastips van drie dungeons verbeterd
