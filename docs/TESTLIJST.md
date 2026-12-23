@@ -35,6 +35,10 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 23 dec (delve-verhaal na de dagelijkse reset) — MIDNIGHT, `/reload` is genoeg
+- [ ] Dit is nieuw, ook in het Engels. Ga op de kaart met je muis over een delve en ga hem in. De delve-coach toont het verhaal van vandaag, zoals eerst.
+- [ ] Alleen als je toch laat speelt: kijk na middernacht, maar vóór de dagelijkse reset (volgens de wiki 5 uur 's ochtends in de winter), op de kaart bij een delve die je die avond ook bekeek. Staat er nog hetzelfde verhaal? Zo ja, dan klopt onze aanname dat het pas bij de reset wisselt. Staat er al een ander verhaal, zeg het dan.
+
 ## 23 dec (doodskaart in andere talen) — MIDNIGHT, `/reload` is genoeg
 - [ ] Ga je een keer dood door lava, een val of verdrinken? De kaart "Bijna!" (Engels: "Almost!") komt nog zoals eerst. Na een val staat er "Je viel te diep" (Engels: "You fell too far"). De fout zat alleen in andere talen; die kun jij niet zien. Je hoeft er niet expres voor dood te gaan.
 

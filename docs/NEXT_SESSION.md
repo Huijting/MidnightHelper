@@ -1,5 +1,21 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — delves: geen verhaal van gisteren meer, Tal'aman is geen Atal'Aman HERSTELD, wacht op Robs blik
+Klus 13 van Sparring 21-12. Alleen Midnight, alleen op main. Geen nieuwe bestanden: `/reload` is genoeg. **Verandert Engels.**
+- `DelveBossShowcase.lua`, `GetStoryDayKey`: de dag van een verhaal is nu het uur van de volgende dagelijkse reset
+  (`C_DateAndTime.GetSecondsUntilDailyReset` + `GetServerTime`), niet meer de datum van de pc. `poiStoryCache` (kende geen dag) is
+  weg. Na de reset is het verhaal "nog niet bekend" tot de kaart het nieuwe geeft. Geeft de client geen bruikbare tijd: ook "niet
+  bekend". Een run die over de reset heen loopt, houdt zijn eigen verhaal. Verhalen die al bewaard waren met een datum tellen
+  één keer niet mee; ze worden niet gewist.
+- **AFGELEID: dat het verhaal op de dagelijkse reset wisselt.** Bronnen (wiki, Blizzard, DailyDelve) zeggen alleen "elke dag";
+  Robs SavedVariables hebben er geen bewijs voor (166 runs, 1 met een verhaal). De testlijst heeft een punt dat dit meet.
+- `DelveTipsData.lua`, `namesMatch`: een deel van een naam telt alleen nog als het hele woorden zijn (`containsWords`).
+- GEMETEN (proef buiten het spel, 12.1.7.71586, 8 talen): van alle plaatsnamen verandert alleen Tal'aman. Echte delve-plekken
+  44 van 44, verhalen 630 van 630. Dag-proef: om 01:00 blijft het verhaal staan, na de reset niet meer (oud: wel).
+- NIET gemeten: niets in het spel gezien.
+- Gezien, niet veranderd: The Arcway (oude dungeon in Suramar) en heel Eversong Woods tellen in het Engels als The Darkway, door
+  de `zoneAliases` "Arcway" en "Eversong". Dat was al zo.
+
 ## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — doodskaart: lava, verdrinken en vallen in de taal van de speler GEBOUWD, wacht op Robs blik
 Klus 12 van Sparring 21-12, deel 2 (punt C, eigen commit). Alleen Midnight, alleen op main. `/reload` is genoeg.
 - `Retrospective.lua`, `EnvironmentName`: de client geeft een vaste code (Falling, Drowning, Fatigue, Fire, Lava, Slime). Het woord
@@ -24,8 +40,7 @@ Klus 12 van Sparring 21-12, deel 1 (punten A, B, D). Alleen Midnight, alleen op 
 - GEMETEN (proef buiten het spel, 12.1.7.71586): Engels oud = nieuw, behalve A en B. Echte delve-plekken 44 van 44 in elke taal.
   Verhalen 630 van 630.
 - AFGELEID: dat `GetInstanceInfo` in de open wereld het id van het continent geeft. NIET gemeten: niets in het spel gezien.
-- Gezien, niet veranderd: blijft het spel na middernacht aan, dan kan MH het verhaal van gisteren tonen tot je de kaart weer
-  bekijkt (`poiStoryCache` kent geen dag). En "Tal'aman" (Zuldazar) telt ook in het Engels als Atal'Aman.
+- Het verhaal van gisteren en "Tal'aman" (Zuldazar) als Atal'Aman: hersteld in klus 13, zie hierboven.
 
 ## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — delves in andere talen: verhaal, plek en kamers herkend GEBOUWD, wacht op Robs blik
 Klus 11 van Sparring 21-12, deel 2 (eigen commit). Alleen Midnight, alleen op main. Geen nieuwe bestanden: `/reload` is genoeg.

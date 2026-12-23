@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 23 dec 2026 — delve-coach: na de dagelijkse reset geen verhaal van gisteren meer
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Speler ziet:    Laat je het spel aanstaan tot na de dagelijkse reset, dan toont de delve-coach niet meer het verhaal van gisteren. Hij wacht tot de kaart het nieuwe verhaal geeft. De plek Tal'aman in Zuldazar telt niet meer als de delve Atal'Aman.
+- Knoplabels:     geen
+- Commando's:     geen
+- Spel:           Midnight
+
 ## 23 dec 2026 — de doodskaart noemt lava, verdrinken en vallen in de taal van de speler
 - Tag + commit:   geen tag
 - Status:         alleen op main

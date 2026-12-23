@@ -399,13 +399,32 @@ local function normalizeDelveName(s)
 	return s
 end
 
+--- Is `part` in `whole` as whole words? A plain find made Tal'aman (Zuldazar) count as Atal'Aman (23 Dec 2026).
+local function containsWords(whole, part)
+	local from = 1
+	while true do
+		local a, b = whole:find(part, from, true)
+		if not a then
+			return false
+		end
+		local before, after = whole:sub(a - 1, a - 1), whole:sub(b + 1, b + 1)
+		if a == 1 then
+			before = ""
+		end
+		if not before:find("[%w'\128-\255]") and not after:find("[%w\128-\255]") then
+			return true
+		end
+		from = a + 1
+	end
+end
+
 local function namesMatch(a, b)
 	local na = normalizeDelveName(a)
 	local nb = normalizeDelveName(b)
 	if na == "" or nb == "" then
 		return false
 	end
-	if na == nb or na:find(nb, 1, true) or nb:find(na, 1, true) then
+	if na == nb or containsWords(na, nb) or containsWords(nb, na) then
 		return true
 	end
 	return false

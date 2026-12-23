@@ -837,6 +837,20 @@ end
 
 local activeDelveStorySnapshot = {}
 
+--- Which story day it is: the hour of the NEXT daily reset, from the client, so it changes at the reset and not at
+--- midnight on the PC. DERIVED 23 Dec 2026: every source says stories change "daily", none names the moment.
+--- nil = the client gives no usable time (yet): then a story counts as not known, never as yesterday's.
+local function GetStoryDayKey()
+	if C_DateAndTime and C_DateAndTime.GetSecondsUntilDailyReset and GetServerTime then
+		local ok, left = pcall(C_DateAndTime.GetSecondsUntilDailyReset)
+		if not ok or (issecretvalue and issecretvalue(left)) or type(left) ~= "number" or left < 0 or left > 90000 then
+			return nil
+		end
+		return ("reset%d"):format(math.floor((GetServerTime() + left + 1800) / 3600))
+	end
+	return date and date("%Y%m%d") or "0"
+end
+
 local function StoreDelveStorySnapshot(entryId, storyName, bossEntry, bossIndex)
 	if not entryId or not bossIndex then
 		return
@@ -847,6 +861,7 @@ local function StoreDelveStorySnapshot(entryId, storyName, bossEntry, bossIndex)
 		storyName = storyName,
 		bossIndex = bossIndex,
 		bossLabel = bossEntry and bossEntry.label or nil,
+		day = GetStoryDayKey(),
 	}
 	if changed and ns.RefreshDelveCoachLiveContent then
 		pcall(ns.RefreshDelveCoachLiveContent)
@@ -973,16 +988,7 @@ local function GetTipEntryPoiContext(entryId)
 	return entry.poiId, mapIds
 end
 
-local poiStoryCache = {}
-
 local STORY_ZONE_MAPS = { 2393, 2437, 2395, 2424, 2444, 2413, 2405, 2576 }
-
-local function GetStoryDayKey()
-	if date then
-		return date("%Y%m%d")
-	end
-	return "0"
-end
 
 local function GetPersistedDelveStory(entryId)
 	local s = GetDelveCoachSettings()
@@ -990,7 +996,8 @@ local function GetPersistedDelveStory(entryId)
 		return nil
 	end
 	local row = s.storyDaily[entryId]
-	if type(row) == "table" and CanAccessText(row.text) and row.day == GetStoryDayKey() then
+	local day = GetStoryDayKey()
+	if day and type(row) == "table" and CanAccessText(row.text) and row.day == day then
 		local clean = StripColorCodes(row.text)
 		-- A wrong name saved before the filter knew it ("Bountiful Delve") is skipped here, not wiped.
 		if not IsGenericStoryName(clean) then
@@ -1009,14 +1016,14 @@ local function SetPersistedDelveStory(entryId, text)
 		return
 	end
 	local s = GetDelveCoachSettings()
-	if not s then
+	local day = GetStoryDayKey()
+	if not s or not day then
 		return
 	end
 	if type(s.storyDaily) ~= "table" then
 		s.storyDaily = {}
 	end
-	s.storyDaily[entryId] = { text = text, day = GetStoryDayKey() }
-	poiStoryCache[entryId] = text
+	s.storyDaily[entryId] = { text = text, day = day }
 end
 
 local function NormalizeDelveTitle(s)
@@ -1500,9 +1507,6 @@ local function CollectMapPoiStoryCandidates(entryId)
 	if out[1] and not IsUnprovenStory(out[1]) then
 		SetPersistedDelveStory(entryId, out[1])
 	end
-	if #out == 0 and poiStoryCache[entryId] then
-		return { poiStoryCache[entryId] }
-	end
 	return out
 end
 
@@ -1872,6 +1876,10 @@ function ns.ResolveDelveStoryBoss(entryId)
 	end
 
 	local snap = activeDelveStorySnapshot[entryId]
+	-- Yesterday's story is dropped at the reset, except during a run: that run keeps the story it started with.
+	if snap and snap.day ~= GetStoryDayKey() and not (ns.IsDelveInstanceInProgress and ns.IsDelveInstanceInProgress()) then
+		snap = nil
+	end
 	if snap and snap.bossIndex and type(bosses) == "table" and bosses[snap.bossIndex] then
 		return snap.storyName, bosses[snap.bossIndex], snap.bossIndex
 	end
