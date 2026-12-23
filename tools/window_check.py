@@ -46,6 +46,7 @@ EXEMPT = {
     "MidnightHelperForeverDoNow": "own Shift+scroll (ForeverDoNow.lua Build, OnMouseWheel)",
     "MidnightHelperForeverReadyBoard": "own Shift+scroll (ForeverReadyBoard.lua Build, OnMouseWheel): its secure click "
                                        "buttons must be re-placed after a resize, which the DialogPopup sweep cannot do",
+    "MidnightHelperInfoBar": "own Shift+scroll and a size setting (InfoBar.lua Build, OnMouseWheel)",
     # Not a window: does not take the mouse, or is a secure/protected frame, a menu, a test pad or no frame to see.
     "MidnightHelperEventFrame": "event frame, nothing to see",
     "MidnightHelperRolesetTest": "debug probe (ApiProbe.lua), not for players",

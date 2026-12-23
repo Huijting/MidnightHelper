@@ -28,6 +28,15 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 23 dec 2026 — infobalk van Midnight Helper
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Speler ziet:    een klein balkje dat je zelf neerzet, met level en XP, gear, vrije tasvakjes en goud. Coördinaten, fps en ping kunnen erbij. Standaard uit. In een gevecht wordt het vaag.
+- Knoplabels:     SETWIN_C_INFOBAR, SET_INFOBAR_TITLE
+- Commando's:     /mh infobar
+- Spel:           allebei
+
 ## 23 dec 2026 — tekst in de infobalk en losse rang-knop
 - Tag + commit:   geen tag
 - Status:         alleen op main

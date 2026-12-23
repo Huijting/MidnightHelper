@@ -93,6 +93,7 @@ ns.MH_UNLISTED_ON_PURPOSE = {
 	"blockicons", -- 4 Dec 2026: diagnosis of the empty block squares in a form/stance (ForeverBlock.lua IconRule)
 	"xmas", "xmas test", -- 20 Dec 2026: diagnosis + test of the winter coat and New Year countdown (WinterTheme.lua)
 	"barspec", -- 21 Dec 2026: measurement of empty bars after a load on the second talent set (ForeverBarsProbe.lua)
+	"infobar why", -- 23 Dec 2026: per part of the info bar what it shows, or why nothing (InfoBar.lua)
 	"twinmap", -- 23 Dec 2026: diagnosis of what goes to Twinmap's second screen (ForeverTwinmap.lua)
 	"howtolinks", -- 5 Dec 2026: diagnosis of the spell links on How you play (ForeverHowToPlay.lua LinkSpells)
 	"switchoff", -- 13 Dec 2026: diagnosis of the right-click "Switch this off" on cards (SwitchOffMenu.lua)
@@ -364,6 +365,8 @@ ns.MH_COMMANDS = {
 		{ cmd = "/mh framesize", descKey = "CMDLIST_FRAMESIZE", words = "window bigger smaller scale resize" },
 		{ cmd = "/mh panelreset", descKey = "CMDLIST_PANELRESET", words = "side panel back position reset lost" },
 		{ cmd = "/mh bar", descKey = "CMDLIST_BAR", words = "quickbar quick toolbar buttons" },
+		-- 23 Dec 2026: the info bar (InfoBar.lua).
+		{ cmd = "/mh infobar", descKey = "CMDLIST_INFOBAR", words = "info bar infobar databar level xp gold bags durability coordinates fps ping" },
 		{ cmd = "/mh fps", descKey = "CMDLIST_FPS", words = "framerate frames lag performance graphics slow" },
 	} },
 	--- Lookup tools rather than features: they answer a question about your own

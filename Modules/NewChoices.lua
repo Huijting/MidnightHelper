@@ -550,6 +550,12 @@ local CARDS = {
 	end, function(v)
 		ns.SetQuickBarShown(v)
 	end, "mh_quickBar"),
+	-- 23 Dec 2026: the info bar (InfoBar.lua) is off until the player says yes; asked once, as Rob wants for new things.
+	ScreenCard("infobar", "SETWIN_C_INFOBAR", "SET_INFOBAR_DESC", function()
+		return ns.IsInfoBarOn and ns.IsInfoBarOn()
+	end, function(v)
+		ns.SetInfoBar(v)
+	end, "mh_infoBar", true),
 	ScreenCard("fastmark", "SET_MARK_TOGGLE_TITLE", "SET_MARK_TOGGLE_DESC", function()
 		return ns.IsFastMarkEnabled and ns.IsFastMarkEnabled()
 	end, function(v)

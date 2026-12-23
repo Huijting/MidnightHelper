@@ -35,8 +35,20 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 23 dec (infobalk van Midnight Helper) — MIDNIGHT én FOREVER (⚠️ nieuw bestand: spel HERSTARTEN)
+- [ ] Na de herstart zie je géén nieuwe balk: hij staat standaard uit.
+- [ ] Typ `/mh infobar`. Midden boven op je scherm komt een klein balkje met vier plaatjes: level (met procent XP), gear, vrije tasvakjes en goud. Kloppen de getallen? Ziet het er goed uit? Stuur een screenshot.
+- [ ] Onder in het balkje loopt een dun lijntje mee met je XP. Op max level zie je geen procent en geen lijntje.
+- [ ] Sleep het balkje ergens anders heen. Doe Shift+scrollen erop: het wordt groter of kleiner. Typ `/reload`: plek en grootte zijn hetzelfde.
+- [ ] Ga in gevecht: het balkje wordt vaag en je klikt er dwars doorheen. Na het gevecht is het weer gewoon.
+- [ ] Typ `/mh settings`, groep "On-screen buttons", kaart "Info bar". Zet Coordinates, Frames per second en Ping aan. Ze komen erbij.
+- [ ] Midnight, buiten in de wereld: staan er coördinaten? Typ `/mh infobar why` en stuur een screenshot van de chat. (Dit is nog nooit gemeten.)
+- [ ] Ga een dungeon in met Coordinates aan: dat deel valt weg, de rest blijft staan.
+- [ ] Zet op dezelfde kaart "Info bar in a fight" op Hide: in een gevecht is de balk weg, daarna komt hij terug.
+- [ ] Typ weer `/mh infobar`: de balk is weg.
+
 ## 23 dec (tekst in de infobalk + losse rang-knop) — FOREVER (`/reload` is genoeg)
-- [ ] Typ `/mh settings`, groep "On-screen buttons", kaart WoW Forever: er staat een schakelaar "Info bar: the first thing to do now". Hij staat aan.
+- [ ] Typ `/mh settings`, groep "On-screen buttons", kaart WoW Forever: er staat een schakelaar "Info bar of another addon: the first thing to do now". Hij staat aan.
 - [ ] Typ `/mh donow check`. In de chat staat een regel "text in an info bar" met daarachter het eerste punt van "Do this now", of waarom er niets is.
 - [ ] Zet de schakelaar uit en typ het nog eens: nu staat er "off". Zet hem weer aan.
 - [ ] Typ `/mh ranks button`. Midden boven op je scherm staat 15 seconden een knop. Sleep hem ergens anders heen. Typ het nog eens: hij staat waar je hem neerzette.

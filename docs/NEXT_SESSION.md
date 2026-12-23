@@ -1,5 +1,23 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 23 dec (Bouwchat 23-12) — infobalk B GEBOUWD (beide spellen, standaard uit), wacht op Robs test
+Rob via Sparring 21-12, letterlijk: *"Ik volg sowieso jouw advies, dus ga voorlopig maar door en toon maar initiatief."* (de vraag: IDEEEN,
+bovenaan Open). Alleen op main; geen release, tag of upload. ⚠️ Nieuw bestand + toc + plaatje: spel HERSTARTEN.
+- `Modules/InfoBar.lua`: `MidnightHelperInfoBar`. Opslag `ns.db.infoBar` = on, size, fight, pos (in schermmaat), show.
+  Standaard erop: level + XP, gear, vrije tasvakjes, goud. Los aan te zetten: coördinaten, fps, ping (één timer van
+  0,5 s, alleen als er zo'n deel aan staat). Op max level geen XP. Leeg = onzichtbaar en geen muis.
+- Gevecht: vaag (0,35) / weg / blijft staan; in alle drie nooit een klik. Slepen, Shift+scrollen, rechtsklik = uitzetten.
+- Zelfde bron als de waarschuwing: `ns.ForeverDurabilityParts` (Forever), `ns.GetDurabilityState` (Midnight;
+  DurabilityWarn.lua staat NIET in de Camelot-toc). Vrije vakjes telt de balk zelf, alleen gewone tassen.
+- Instellingen `mh_infoBar*`: eigen kaart in "On-screen buttons"; "alles op aanbevolen" laat ze met rust. Eén keer
+  gevraagd bij Nieuwe keuzes. `/mh infobar` = aan/uit, `/mh infobar why` = per deel wat er staat of waarom niet.
+- `SET_FOREVER_BARTEXT_TITLE` heet nu "Info bar of another addon: …", anders waren er twee dingen met de naam Info bar.
+- Plaatje `Media/InfoBar/icons.tga`: eigen tekening. Teksten in 8 talen + esMX: eigen vertalingen.
+- GEMETEN (proef buiten het spel, nagemaakte vensters, beide spellen, 9 talen): alles hierboven, ook geheime waarden, geen
+  plek, slepen dat door een gevecht wordt afgebroken, en de plek die gelijk blijft bij een andere grootte.
+- NIET gemeten: niets in het spel gezien. Of `C_Map.GetPlayerMapPosition` in live Midnight buiten een dungeon een plek
+  geeft, is niet nagekeken; zo niet, dan blijft dat deel weg en zegt `/mh infobar why` waarom.
+
 ## ▶▶▶ 23 dec (Bouwchat 23-12) — drie Forever-baastips hersteld, in alle talen
 Rob via Sparring 21-12, letterlijk: *"Ja en evt wat we meer kunnen doen met twinmap"* (op het voorstel om de twijfelachtige
 baastips te laten nakijken en te herstellen wat echt fout is). Alleen op main. `/reload` is genoeg. Niets in het spel getest.
@@ -12,9 +30,8 @@ Nagekeken door Sparring in twee losse rondes (A Sonnet, B tips-xhigh); de bouwch
 - De andere zeven bekeken zinnen zijn bewust niet gewijzigd.
 - Vertalingen (nl, de, fr, es, pt, ru, esMX) zijn van ons. Geen Italiaans: er is geen Italiaanse Forever-client.
 
-## ▶▶▶ 23 dec (Bouwchat 23-12) — infobalk in één regel: ALLEEN PLAATJES, wacht op Robs keuze A of B
+## ▶▶▶ 23 dec (Bouwchat 23-12) — infobalk: de plaatjes (✅ B gekozen en GEBOUWD, zie hierboven)
 Rob via Sparring 21-12, letterlijk: *"Ja en evt wat we meer kunnen doen met twinmap"* (de vraag: IDEEEN, bovenaan Open).
-Er is NIETS in de addon gebouwd. Bouwen pas na zijn keuze. Kaartje: Notion "Infobalk: kies A of B".
 - A = strook onderaan over de hele breedte; B = los balkje dat je versleept. Advies: B. Beide standaard uit.
 - Te hergebruiken: `ns.GetDurabilityState` (DurabilityWarn.lua, beide spellen); alleen Forever: `ns.ForeverFreeBagSlots`,
   `ns.ForeverBagWarnAt`, `ns.ForeverXPRate`, `ns.ForeverRepairGoNearest`. Slepen en plek bewaren: zie `QuickBar.lua`.

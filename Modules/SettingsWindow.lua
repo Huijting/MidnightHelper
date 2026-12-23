@@ -61,6 +61,8 @@ local CARDS = {
 	SET_SEC_SCREEN = {
 		{ "SETWIN_C_BUTTONS", "toolbox", "mh_moveMode", "mh_openables", "mh_fastMark", "mh_sidePanels", "mh_keyBlockNewMode",
 			"mh_foreverAskBarLayout" },
+		{ "SETWIN_C_INFOBAR", "home", "mh_infoBar", "mh_infoBarLevel", "mh_infoBarGear", "mh_infoBarBags", "mh_infoBarGold",
+			"mh_infoBarCoords", "mh_infoBarFps", "mh_infoBarPing", "mh_infoBarFight", "mh_infoBarSize" },
 		{ "SETWIN_C_FOREVER", "guide", "mh_foreverDoNowMode", "mh_foreverDoNowKeepCombat", "mh_foreverBrokerText",
 			"mh_foreverPartyPanel", "mh_foreverPartyPanelSolo", "mh_foreverWear", "mh_foreverQuestieDb", "mh_foreverToolNeedTip", "mh_foreverRankGlow",
 			"mh_foreverAskDirection" },
@@ -370,6 +372,8 @@ local function RoundBox(frame, r, layer)
 	end
 	return box
 end
+
+ns.RoundBox = RoundBox -- the info bar has the same round corners (InfoBar.lua)
 
 local function Tooltip(owner, title, ...)
 	GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")

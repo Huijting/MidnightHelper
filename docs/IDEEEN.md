@@ -26,7 +26,9 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Infobalk in één regel, zoals de ForeverCoop-balk (Rob, 14 dec) — PLAATJES KLAAR 23 dec · wacht op Robs keuze A of B (NIET bouwen)
+### Infobalk in één regel, zoals de ForeverCoop-balk (Rob, 14 dec) — ✅ JA, ontwerp B (Rob via Sparring 21-12, letterlijk: *"Ik volg sowieso jouw advies, dus ga voorlopig maar door en toon maar initiatief."*) · GEBOUWD 23 dec · wacht op Robs test
+- Zijn ja was het antwoord op: "Zal ik de bouwchat (1) infobalk B laten bouwen, standaard uit, en (2) het venster 'Volgende baas' voor Twinmap?"
+- Gebouwd: `Modules/InfoBar.lua`, beide spellen, standaard uit. Test: TESTLIJST "23 dec (infobalk van Midnight Helper)".
 - Bron: Rob via Sparring 14-12 (2), letterlijk: *"deze vind ik wel leuk :)"* en *"ja maak er maar een idee van"*.
 - 23 dec: Rob via Sparring 21-12, letterlijk: *"Ja en evt wat we meer kunnen doen met twinmap"*. Dat was het antwoord op:
   "Zal ik met alle drie beginnen, waarbij de bouwchat van de infobalk alleen plaatjes maakt?" Dus: alleen plaatjes.

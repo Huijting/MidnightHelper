@@ -31,6 +31,7 @@ local ELEMENTS = {
 	{ name = "MidnightHelperBriefNotice", label = "MOVE_EL_NOTICE" },
 	{ name = "MidnightHelperToast", label = "MOVE_EL_TOAST" },
 	{ name = "MidnightHelperQuickBar", label = "MOVE_EL_QUICKBAR" },
+	{ name = "MidnightHelperInfoBar", label = "MOVE_EL_INFOBAR" }, -- 23 Dec 2026 (InfoBar.lua)
 	{ name = "MidnightHelperMarkBar", label = "MOVE_EL_MARKBAR", drag = "_mhDragHandle" },
 	{ name = "MidnightHelperPartyTargets", label = "MOVE_EL_PARTY" },
 	{ name = "MidnightHelperForeverParty", label = "MOVE_EL_PARTY" }, -- Forever's small group panel (12 Nov 2026)

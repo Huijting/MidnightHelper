@@ -3541,6 +3541,17 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		return
 	end
 
+	-- /mh infobar [why] — the info bar on or off; why = per part what it shows, or why nothing (InfoBar.lua, both games).
+	local infoArg = msg:lower() == "infobar" and "" or msg:lower():match("^infobar%s+(.+)$")
+	if infoArg then
+		if ns.InfoBarSlash then
+			ns.InfoBarSlash(infoArg)
+		else
+			print("|cffffcc00Midnight Helper:|r the info bar is a new file: restart the game once.")
+		end
+		return
+	end
+
 	-- /mh padkeys [go] — where the thumb-pad keys point, and put them on bar 8.
 	if msg == "padkeys" then
 		if ns.MH_PadKeysReport then

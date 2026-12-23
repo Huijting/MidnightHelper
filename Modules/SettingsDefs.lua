@@ -582,6 +582,42 @@ local function Build()
 	end, function(v)
 		if ns.SetDamageNumbers then ns.SetDamageNumbers(v) end
 	end)
+	-- 23 Dec 2026 (Rob via Sparring 21-12, design B): the info bar (InfoBar.lua), both games, off by default. Coordinates,
+	-- fps and ping start off too: the game can show those itself. Not touched by "everything to recommended" (layout).
+	Toggle("mh_infoBar", "SET_INFOBAR_TITLE", "SET_INFOBAR_DESC", function()
+		return ns.IsInfoBarOn and ns.IsInfoBarOn()
+	end, function(v)
+		if ns.SetInfoBar then ns.SetInfoBar(v) end
+	end, false)
+	for _, part in ipairs({
+		{ "mh_infoBarLevel", "level", "INFOBAR_P_LEVEL", true }, { "mh_infoBarGear", "gear", "INFOBAR_P_GEAR", true },
+		{ "mh_infoBarBags", "bags", "INFOBAR_P_BAGS", true }, { "mh_infoBarGold", "gold", "INFOBAR_P_GOLD", true },
+		{ "mh_infoBarCoords", "coords", "INFOBAR_P_COORDS", false }, { "mh_infoBarFps", "fps", "INFOBAR_P_FPS", false },
+		{ "mh_infoBarPing", "ping", "INFOBAR_P_PING", false },
+	}) do
+		Toggle(part[1], part[3], part[3] .. "_DESC", function()
+			return ns.IsInfoBarPartOn and ns.IsInfoBarPartOn(part[2])
+		end, function(v)
+			if ns.SetInfoBarPart then ns.SetInfoBarPart(part[2], v) end
+		end, part[4])
+	end
+	Dropdown("mh_infoBarFight", "SET_INFOBAR_FIGHT_TITLE", "SET_INFOBAR_FIGHT_DESC", "fade", {
+		{ value = "fade", labelKey = "INFOBAR_FIGHT_FADE" },
+		{ value = "hide", labelKey = "INFOBAR_FIGHT_HIDE" },
+		{ value = "stay", labelKey = "INFOBAR_FIGHT_STAY" },
+	}, function()
+		return ns.InfoBarFightMode and ns.InfoBarFightMode() or "fade"
+	end, function(v)
+		if ns.SetInfoBarFightMode then ns.SetInfoBarFightMode(v) end
+	end, "fade")
+	local iB = ns.InfoBarSizeBounds or { min = 0.7, max = 2, default = 1 }
+	Slider("mh_infoBarSize", "SET_INFOBAR_SIZE_TITLE", "SET_INFOBAR_SIZE_DESC", iB.min, iB.max, 0.05, function()
+		return ns.InfoBarSize and ns.InfoBarSize()
+	end, function(v)
+		if ns.SetInfoBarSize then ns.SetInfoBarSize(v) end
+	end, function(v)
+		return ("%d%%"):format(math.floor(v * 100 + 0.5))
+	end, iB.default)
 	-- 16 Nov 2026 (Rob, via sparring: "beide ja"): "Camera further away" (CameraZoom.lua), retail and Forever.
 	-- Not in the Recommended preset: it changes a game setting, and that is the player's choice.
 	Toggle("mh_cameraFar", "SET_CAMERAFAR_TITLE", "SET_CAMERAFAR_DESC", function()
@@ -955,6 +991,9 @@ local function Build()
 		mh_rezLustKeyRaid = "mh_rezLust",
 		mh_vaultChat = "mh_vaultEnabled", mh_vaultMinimap = "mh_vaultEnabled",
 		mh_vaultPing = "mh_vaultEnabled", mh_vaultPopup = "mh_vaultEnabled",
+		mh_infoBarLevel = "mh_infoBar", mh_infoBarGear = "mh_infoBar", mh_infoBarBags = "mh_infoBar",
+		mh_infoBarGold = "mh_infoBar", mh_infoBarCoords = "mh_infoBar", mh_infoBarFps = "mh_infoBar",
+		mh_infoBarPing = "mh_infoBar", mh_infoBarFight = "mh_infoBar", mh_infoBarSize = "mh_infoBar",
 	}
 	-- 3 Nov 2026 (preview plan steps 1-2, Rob: "Stap 1 en 2"): settings whose effect MH can show on demand. Each
 	-- calls a test that already exists and goes through the real path, so what you see is what the game shows (and

@@ -18,6 +18,8 @@ if not es then
 end
 
 for k, v in pairs({
+	-- 23 Dec 2026: the info bar (InfoBar.lua): dungeon = calabozo.
+	INFOBAR_P_COORDS_DESC = "Dónde estás en el mapa. En un calabozo o banda el juego no da ningún lugar, y entonces esta parte no aparece. El juego también puede mostrarlo.",
 	-- 12 Dec 2026: Rogue macro texts. esMX names (Forever DB2 1.60.1.71346, esMX): Flash Powder 5140 = Pólvora cegadora,
 	-- Blinding Powder 5530 = Partículas cegadoras (esES uses "Partículas cegadoras" for Flash Powder!), Vanish 1856 =
 	-- Esfumarse, Sprint 2983 = Sprint, Blind 2094 = Ceguera, Evasion 5277 = Evasión, Preparation 14185 = Preparación.
