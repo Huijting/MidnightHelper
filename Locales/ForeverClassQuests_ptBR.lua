@@ -2481,7 +2481,7 @@ for k, v in pairs({
 	FDG_RFK_3_T = "Use controle de grupo nos dois ajudantes dele, se puder, e interrompa todo feitiço que conseguir.",
 	FDG_RFK_4_D1 = "Dois Couriços do Urzal lutam com ele; eles giram e atingem todos a até 30 metros.",
 	FDG_RFK_4_D2 = "Bate muito forte no tanque.",
-	FDG_RFK_4_T = "Controle ou mate primeiro os dois Couriços; quem ataca à distância e o curandeiro ficam fora do corpo a corpo.",
+	FDG_RFK_4_T = "Controle ou mate primeiro os dois Couriços: o giro deles alcança 30 metros, então ficar fora do corpo a corpo não evita o golpe.",
 	FDG_RFK_5_D1 = "Um javali grande que bate muito forte no tanque.",
 	FDG_RFK_5_D2 = "De vez em quando ele atordoa todos a até 10 metros por alguns segundos.",
 	FDG_RFK_5_T = "O curandeiro e quem ataca à distância ficam longe dele: a fúria dele atordoa todos que estão perto.",

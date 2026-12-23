@@ -1750,7 +1750,7 @@ for k, v in pairs({
 	FDG_RFK_3_T = "Contrôle ses deux assistants si tu peux, et interromps tous les sorts que tu peux.",
 	FDG_RFK_4_D1 = "Deux Lanceurs de Tranchebauge combattent avec lui ; ils tournoient et frappent tous ceux qui sont à moins de 30 mètres.",
 	FDG_RFK_4_D2 = "Frappe très fort le tank.",
-	FDG_RFK_4_T = "Contrôle ou tue d’abord les deux Lanceurs ; les joueurs à distance et le soigneur restent hors de la mêlée.",
+	FDG_RFK_4_T = "Contrôle ou tue d’abord les deux Lanceurs : leur tournoiement porte à 30 mètres, donc rester hors de la mêlée ne permet pas de l’éviter.",
 	FDG_RFK_5_D1 = "Un grand sanglier qui frappe très fort le tank.",
 	FDG_RFK_5_D2 = "De temps en temps, il étourdit tous ceux qui sont à moins de 10 mètres pendant quelques secondes.",
 	FDG_RFK_5_T = "Le soigneur et les distances restent loin de lui : sa furie étourdit tous ceux qui sont près de lui.",

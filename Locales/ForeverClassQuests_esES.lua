@@ -2528,7 +2528,7 @@ for k, v in pairs({
 	FDG_RFK_3_T = "Usa control de masas en sus dos ayudantes si puedes, e interrumpe todos los hechizos que puedas.",
 	FDG_RFK_4_D1 = "Dos Cuerolanza de Rajacieno luchan con él; giran y golpean a todos los que están a menos de 30 metros.",
 	FDG_RFK_4_D2 = "Golpea muy fuerte al tanque.",
-	FDG_RFK_4_T = "Controla o mata primero a los dos Cuerolanza; los de distancia y el sanador se quedan fuera del cuerpo a cuerpo.",
+	FDG_RFK_4_T = "Controla o mata primero a los dos Cuerolanza: su giro alcanza 30 metros, así que quedarse fuera del cuerpo a cuerpo no lo evita.",
 	FDG_RFK_5_D1 = "Un jabalí grande que golpea muy fuerte al tanque.",
 	FDG_RFK_5_D2 = "De vez en cuando aturde durante unos segundos a todos los que están a menos de 10 metros.",
 	FDG_RFK_5_T = "El sanador y los de distancia se quedan lejos de él: su arrasamiento aturde a todos los que están cerca.",

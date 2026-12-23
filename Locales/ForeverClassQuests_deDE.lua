@@ -1759,7 +1759,7 @@ for k, v in pairs({
 	FDG_RFK_3_T = "Setz CC auf seine zwei Helfer, wenn du kannst, und unterbrich jeden Zauber, den du kannst.",
 	FDG_RFK_4_D1 = "Zwei Speerbälge von Razorfen kämpfen mit ihm; sie wirbeln herum und treffen alle im Umkreis von 30 Metern.",
 	FDG_RFK_4_D2 = "Schlägt den Tank sehr hart.",
-	FDG_RFK_4_T = "Setz CC auf die zwei Speerbälge oder töte sie zuerst; Fernkämpfer und Heiler bleiben aus dem Nahkampf heraus.",
+	FDG_RFK_4_T = "Setz CC auf die zwei Speerbälge oder töte sie zuerst: Ihr Wirbeln reicht 30 Meter weit, also hilft es nicht, sich aus dem Nahkampf herauszuhalten.",
 	FDG_RFK_5_D1 = "Ein großer Eber, der den Tank sehr hart schlägt.",
 	FDG_RFK_5_D2 = "Ab und zu betäubt er alle im Umkreis von 10 Metern für ein paar Sekunden.",
 	FDG_RFK_5_T = "Heiler und Fernkämpfer bleiben auf Abstand: Sein Toben betäubt alle in seiner Nähe.",

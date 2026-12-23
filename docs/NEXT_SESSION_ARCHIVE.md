@@ -58,7 +58,241 @@ Split again on this run: 157 lines moved here from the live file (it had 1526).
 
 Split again on this run: 603 lines moved here from the live file (it had 1624).
 
+Split again on 23 Dec 2026: 232 lines moved here from the live file (it had 1489).
+
 ---
+
+## ▶▶▶ 15 dec (Bouwchat 15-12) — de stand
+
+✏️ **DRIE KLEINE SPELTIPS-PUNTEN AF (Bouwchat 15-12 (2))** — punt 4 van de rij (Sparring 15-12; controleronde-vaste-ja:
+   alleen wat al GEMETEN was, ronde B-advies gevolgd). Quiz raakt het niet: die gebruikt alleen S1-S5 en AOE (GEMETEN,
+   PlayCards.lua r.657-661).
+   - Prot 66 HERO1: "lights up" → "its button turns into {SPELL:427453} for 20 seconds" (ronde B 66 r.130-141: 427441
+     aura 332 → 427453, duur 20 s, GEMETEN). Naam nu via de client in alle talen.
+   - Ret 70 W4: "With the talent {SPELL:231663}, {SPELL:20271} also makes…" (Greater Judgment = talent, def 107595,
+     GEMETEN in ronde B 70; of elke build hem neemt blijft NIET GEMETEN, daarom de zin met "talent").
+   - Unholy 252 HERO1: "With {SPELL:444040}, {SPELL:42650} calls all 4 at once, so keep it together with
+     {SPELL:1233448} as above." Apocalypse Now-tekst GEMETEN (ronde B 251 r.55); 42650 en 444040 zijn talenten
+     (TraitDefinition 101335 en 122650, GEMETEN vandaag; controle 279302 = 101238 raakte ook).
+   - en/nl + de/fr/es/pt/it (Translations2026) + ru + esMX (2 regels) zelf vertaald; check_drift --mark (21 regels).
+     TESTLIJST "15 dec (speltips: drie kleine zinnen)".
+   - "Bubbling Cauldron" (243855) OPGELOST: geen nieuwe fout, maar een TERUGGEKEERDE. 87f3802 (10 dec) had 243855 → Toron
+     Rockhoof en 13219 → Jekyll Flandring met de hand in het gegenereerde bestand gezet; de `--emit` van 15 dec zette
+     Zygors oude namen terug (de vangst-regel hieronder las het dus andersom). GEMETEN 15 dec, Wowhead Forever-tooltip:
+     243855 = Toron Rockhoof, Blacksmithing Supplies, 69,47.4; 13219 = Jekyll Flandring, Frostwolf Supply Officer.
+     `tools/forever_repair.py`: Wowheads naam wint nu van Zygor; een verschil komt in de uitvoer en in het rij-commentaar
+     ("Zygor says …"). Hele soort: 353 rijen, precies 2 verschillen (die twee). Opnieuw gegenereerd. Robs test van
+     10 dec (Notion "twee verkeerde npc-namen") geldt weer.
+
+🎨 **KLEUR PER DEBUFFTYPE OP HET FOREVER-GROEPSPANEEL — GEBOUWD (Bouwchat 15-12 (2))** — punt 1 van de rij hieronder.
+   - Bron (GEMETEN, gelezen 15 dec): `Blizzard_CustomAuraButton.lua` in Gethe/wow-ui-source, branch `live`.
+     `AddDispelTypeTexture(texture, options)`, geen return; options via
+     `C_AuraContainerUtil.ProcessCustomAuraButtonDispelTypeTextureOptions` (AuraContainerUtilDocumentation.lua):
+     showWhenHarmful, showWithoutDispelType, style (enum CustomAuraButtonDispelTypeTextureStyle: 0 Border,
+     1 BorderWithIcon, 2 Icon, 3 PreserveAsset, 4 CustomAsset), customDispelColorMap (sleutel = dispelName of "None";
+     toegepast met `color:GetRGBA()`). De engine doet zelf Show/Hide en SetVertexColor per aura, ook in een gevecht.
+     Ook: `SetDispelTypeText(fontString, options)` (+ customDispelTextMap) bestaat; NIET gebruikt.
+   - `ForeverPartyPanel.lua` PaintSlot: de waas en de 4 randstukken zijn nu wit en gaan via `TakeDispelColour` naar de
+     engine (style PreserveAsset + eigen kleurenkaart DT_BAR / DT_WASH; poison groen, curse paars, disease bruin, magic
+     blauw, None/Bleed rood). Ladder: met kaart → zonder kaart (Blizzards eigen tinten) → oude vaste rode kleur.
+     showWithoutDispelType = true, zodat iets zonder type rood blijft (zoals vroeger).
+   - `/mh partytargets check`: nieuwe regel "colour per type" (hoeveel stukken MH-kleur / Blizzard-kleur / rood).
+   - NIET GEMETEN: of de Forever-client dezelfde Blizzard_CustomAuraButton-code heeft als retail live (colorprobe zag de
+     methodes op het slot, dus AFGELEID ja); of CreateColor-objecten door de optie-check komen (anders valt hij terug
+     op Blizzards tinten). Een debuff nabootsen kan niet (de engine maakt die toestand). TESTLIJST "15 dec (kleur per
+     debuff: gebouwd)". De colorprobe blijft staan. Geen release.
+
+⏭️ **VOOR DE OPVOLGER (Bouwchat 15-12 (2)) — DE RIJ** (Bouwchat 15-12 wisselt om de context; alles gepusht t/m de commit
+   die dit blok bevat; geen release).
+   1. ✅ GEBOUWD door Bouwchat 15-12 (2), zie het 🎨-blok hierboven; wacht op Robs test.
+      **Kleur per debufftype op het Forever-groepspaneel** (Rob: *"A+ kleur"*; Sparring 15-12 gaf de opdracht). Uitslag
+      colorprobe (GEMETEN, SV foreverColorProbe 22:18:40, via Sparring): GEEN filter per type (|POISON, |CURSE, |DISEASE,
+      |MAGIC ongeldig; geldig: HARMFUL, |RAID, |RAID_PLAYER_DISPELLABLE, |DISPELLABLE, |RAID_IN_COMBAT, |CROWD_CONTROL,
+      |IMPORTANT). Tellen zegt niets (pool, IsShown secret). MAAR het rode-rand-slot heeft de methodes
+      AddDispelTypeTexture, GetDispelTypeTexture, GetDispelTypeTextureCount, ClearDispelTypeTextures, GetDispelTypeText,
+      ClearDispelTypeText (+ Icon/SpellName/Duration-regio's). AFGELEID: de engine kan zelf het type tonen. Bouw: in
+      `PaintSlot` (ForeverPartyPanel.lua) per slot een DispelTypeTexture (evt. icoon) via die methodes, zodat poison
+      groen / curse paars enz. door de engine getekend wordt, ook in een gevecht. EERST de signatuur van
+      AddDispelTypeTexture vinden (Blizzard_AuraContainer in wow-ui-source, Forever- of retail-tak; let op: Grep in de
+      Forever-Interface-map liep vast, zet een smaller pad). Niet te vinden → één kleine probe. Diagnose in `/mh
+      partytargets check`. TESTLIJST: Rob met een poison op zich, solo-paneel aan. De colorprobe mag blijven of weg.
+   2. Wacht op Rob: tank-alarm meting 2 (`/mh threat tankprobe` v2, als tank in een dungeon).
+   3. Te testen door Rob (TESTLIJST 15 dec): pop-ups in een gevecht, repair-pijl, Faerie Fire-/kat-regels, dispel
+      vanuit Cat Form, groepspaneel solo + rechtsklik poison/Shift curse.
+   4. ✅ Unholy/Prot/Ret AF en "Bubbling Cauldron" (243855) opgelost (zie ✏️ hierboven). Was: vangst "Bubbling Cauldron" (243855)
+      in de repair-lijst.
+
+👥 **FOREVER GROEPSPANEEL: OOK ALLEEN + SLIMME RECHTSKLIK (Bouwchat 15-12)** — Rob via Sparring 15-12 (zie IDEEEN).
+   - `ForeverPartyPanel.lua`: `ns.db.foreverPartyPanelSolo` (standaard uit); Wanted() laat solo toe (één rij,
+     MemberCount = 1). `/mh partytargets solo` (Core.lua; zet ook het paneel zelf aan), instelling
+     `mh_foreverPartyPanelSolo` (SettingsDefs.lua). NIET op de groepskaart van het overzicht (GROUP_SWITCHES): of een
+     derde schakelaar daar past is niet gemeten.
+   - Rechtsklik, ronde 2 (Rob via Sparring 15-12, letterlijk: *"A+ kleur"*): de twee-regels-macro (SMART_RIGHT) is weer
+     WEG. Rob GEMETEN in Cat Form, solo, alleen poison: Forever castte Remove Curse zonder curse (GCD), de poison-regel
+     kwam niet. Ook GEMETEN: een dispel haalt je zelf uit Cat Form (auto-unshift, dus ook formDispel klopt). Nu: Druid
+     DISPELS omgedraaid → rechtsklik = Abolish/Cure Poison, Shift+rechtsklik = Remove Curse. Andere classes ongewijzigd.
+   - KLEUR per debufftype (het "+ kleur"-deel): toen NIET gebouwd; later WEL (15 dec, IDEEEN "A+ kleur"; 19 dec
+     rechtgezet, GEMETEN: `customDispelColorMap` in ForeverPartyPanel.lua r.180). Auras lezen in een gevecht is geweigerd (GEMETEN 12 nov);
+     of Blizzards AuraContainer per type kan filteren of kleuren, is NIET bekend (geen lokale bron gevonden). Aan Sparring
+     voorgelegd; Sparring koos optie 1 (meting eerst). GEBOUWD: `/mh partytargets colorprobe` (ForeverPartyPanel.lua,
+     Core.lua). Test met AuraUtil.IsValidFilterString 14 filters (controles: HARMFUL en HARMFUL|RAID geldig,
+     HARMFUL|NOT_A_REAL_TOKEN_XYZ ongeldig), bouwt buiten een gevecht per geldig filter een onzichtbare testcontainer op
+     "player" en telt zichtbare slots, plus de sleutels van container (+ metatable) en van het eerste rode-rand-slot. SV
+     `foreverColorProbe`, één chatregel. TESTLIJST "15 dec (kleur per debuff: meting)". Kleur zelf: wacht op de uitslag.
+   - 🐞 GEFIKST (Rob's BugSack, eerste run): r.579 "attempt to compare … secret boolean" in CpShown. GEMETEN: IsShown van
+     een engine-aura-slot (Blizzard_AuraContainerFrameProviders.lua:184) is SECRET, ook BUITEN een gevecht (Rob's eerste
+     run, via Sparring). Tellen via IsShown kan dus nooit; de chatregel noemt nu het aantal slot-frames (kids, leesbaar).
+     Nu: issecretvalue → apart
+     geteld, `shown[f] = { shown, secret, kids }`, en elke box in pcall zodat de rest van de probe doorloopt.
+     Dekkingscontrole: de overige IsShown in dit bestand en ForeverThreat gaan over MH's eigen frames (geen engine-slots;
+     niet-secret AFGELEID).
+   - `/mh partytargets check` toont solo aan/uit en de echte type2/spell2 van jouw rij.
+   - GEMETEN: MH zelf toont in Forever solo niets bij een poison (alleen het paneel leest HARMFUL; grep). Wat Rob "ziet als
+     ik een poison op me heb" is dus AFGELEID Blizzards eigen debuff-icoon.
+   - Teksten: FPARTY_SOLO_ON/OFF, SET_FOREVER_PARTY_SOLO_TITLE/DESC; en/nl + de/fr/es/pt (Translations2026) + ru, zelf,
+     zonder spellnamen in de vertalingen (clientnamen niet gemeten).
+
+💧 **DRUID: DISPEL VANUIT CAT/BEAR IN ÉÉN DRUK (Bouwchat 15-12)** — Rob via Sparring 15-12, letterlijk: *"als ik in katvorm
+   ben en ik wil mezelf even snel dispellen, dan moet ik eerst uit katvorm gaan, dan ook weer terug in katvorm gaan.
+   kunnen we dat beter maken ?"* Sparring-advies gevolgd.
+   - `ForeverBlock.lua` BodyRaw: nieuw `def.formDispel = true`. In een bewaakte vorm zonder eigen spell op die toets:
+     `[bonusbar:…,@mouseover,help,nodead]`, `[bonusbar:…,help,nodead]`, `[bonusbar:…,@player]` + de base-dispel. Geen
+     castsequence terug (anders dan formHeal). SKIP_FIELD + ForeverTrainer slaan het veld over.
+   - `ForeverBlock_Druid.lua`: oud blok SHIFT-V (Remove Curse) en SHIFT-C (poison); 12×4 CTRL-E (curse) en SHIFT-Q
+     (poison; de beer houdt Challenging Roar). GEMETEN in de class_check-dump: ~200 tekens, en bij SHIFT-Q
+     "[bonusbar:3] Challenging Roar; [bonusbar:1/2,@mouseover,help,nodead] Abolish Poison; …".
+   - ForeverHowToPlay: eigen Druid-regels FHOWTO_EARLY_POISON_DRUID_FMT (niet in Bear Form) en _CURSE_DRUID_FMT, nu ook
+     in een vorm ("one press leaves the form. Your form key brings you back."). 7 talen zelf. De gedeelde
+     POISON/CURSE-sleutels van andere classes bleven gelijk.
+   - AFGELEID (niet gemeten): dat Forever ook bij een dispel zelf de vorm verlaat (bij Rejuvenation wel GEMETEN door Rob).
+     TESTLIJST "15 dec (Druid: dispel vanuit Cat Form in één druk)". class_check 0 FOUT. Geen release.
+
+🐱 **DRUID KAT: FAERIE FIRE-TIP RUIMER (Bouwchat 15-12)** — Rob via Sparring 15-12, letterlijk: *"Overigens, ik gebruik hem
+   wel, maar dan gewoon wanneer ik uit Prowl ben, dus misschien is dat een handige tip voor erin."* FHOWTO_EARLY_FF_CAT_FMT
+   (ForeverHowToPlay.lua r.2849): "whenever you are not in Prowl, for example right after your opener. Not during Prowl:
+   it breaks Prowl." en/nl + de/fr/es/pt/ru zelf (ForeverClassQuests_<taal>.lua, dezelfde woorden als ervoor; itIT valt
+   terug op en). check_drift --mark: alleen nlNL gemarkeerd; de Forever-packs ziet check_drift niet ("onvertaald"),
+   zoals eerder. TESTLIJST "15 dec (Druid kat: Faerie Fire-tip + regel voor 2+ vijanden)".
+   - Tweede kat-regel (Sparring 15-12, controleronde-vaste-ja; Rob vroeg: *"En vanaf wanneer kan je in katvorm eigenlijk
+     een beetje goed damage doen aan meerdere vijanden?"*; ronde A + B eens: nooit, Swipe is alleen Bear, mask 144, DB2
+     71427; verslagen `Tools\verhuizing\kat_aoe_{A,B}_2026-12-15.md`): nieuwe situatieregel `{ "Swipe",
+     "FHOWTO_EARLY_CAT_AOE_FMT", form = "cat" }` (ForeverHowToPlay.lua, na Dash), alleen als Swipe geleerd is. Toets via
+     KeyOfMap = 4 (AFGELEID, in het spel nameten). Bear Form Ctrl-1 staat NIET in de tekst (geen toets-lookup voor een
+     vorm hier). 7 talen zelf (zelfde vormnamen als de packs; esMX gelijk aan esES, gemeten). Releasepoort class-teksten
+     geldt.
+
+🔧 **FOREVER REPAIR-PIJL: 6 NPC'S ERUIT (Bouwchat 15-12)** — bug van Rob in het spel (Sergeant Ba'sha, Orgrimmar, kan
+   niet repareren; via Sparring 15-12). IDEEEN bovenaan "Open", TESTLIJST "15 dec (repair-pijl: geen Ba'sha meer)".
+   - `tools/forever_repair.py`: `SKIP_NPCS = {npc: (naam, reden)}`, met positieve controle (6 van 6 gevonden in Zygors
+     blok; een oude id wordt gemeld). Gegenereerd: 359 → 353 rijen + `ns.FOREVER_REPAIR_SKIPPED`. `/mh vendor check`
+     (ForeverVendors.lua) toont die lijst met de reden.
+   - Weg (ronde A + B eens): 12799, 12805, 11278, 240568, 242954, 235164. Onzeker en BLIJVEN staan: 2404 Verringtan,
+     Pyrewood 3528/3530/3532, kwartiermeesters 222684-222687. Rob test Kyleen/Verringtan als hij er langskomt.
+   - Vangst bij het opnieuw genereren (verse Wowhead-tooltips): 13219 heet nu "Jorek Ironside" (was "Jekyll
+     Flandring"), 243855 "Bubbling Cauldron" (was "Toron Rockhoof", tag Blacksmithing Supplies, map 2482): VERDACHT, niet
+     nagekeken. ✅ Later dezelfde dag opgelost: andersom gelezen, Zygor zette de oude foute namen terug (zie ✏️ bovenaan). 275622 Kerta the Bold: "Wowhead has no spawns" (was agrees). NIET aangepast.
+   - Vervangers in Orgrimmar die wél repareren volgens Fextralife (Lady Palanseer, Sergeant Thunderhorn) staan NIET in
+     Zygors lijst (GEMETEN, grep). MH voegt ze vanzelf toe zodra iemand er een vendorvenster opent.
+
+🛡️ **TANK-ALARM (idee 1) — UITSLAG 2 VAN DE PROBE (via Sparring 15-12; niets bouwen)** — GEMETEN in Forever-SV
+   `foreverTankProbe`: Rob als DPS in een dungeon (party), 15 dec 09:17-09:18, 30 ticks: plates 393, attackable 273,
+   inCombat 40; threat secret 28 / nil 245 / ok 0; target ok 0 / secret 23 / none 250. Uitslag 1 (wereld, solo, beer =
+   tank): target ok 38 (allemaal "= you"), secret 0.
+   - AFGELEID: valt een mob iemand ANDERS aan (hier de tank), dan is UnitIsUnit(plate-target, "player") secret. In de
+     wereld was "= you" wel leesbaar. "Secret" zou dus zelf het signaal "niet jij" kunnen zijn. NIET bewezen.
+   - Nodig: één meting als TANK in een dungeon (blijft "= you" leesbaar, en wordt het secret als een mob wegloopt?).
+     Sparring vraagt Rob die meting. Tot dan wacht idee 1.
+   - UITSLAG 3 (als tank, dungeon, 09:25, GEMETEN): nameplateN target secret 85 / ok 0, threat secret 83 / nil 83.
+   - WEL leesbaar (Rob zag het, via Sparring): balkjes in de MH-threatmeter in een Forever-dungeon, nadat hij
+     Details_TinyThreat uitzette. Dus UnitDetailedThreatSituation(u, "target") werkt daar. AFGELEID: het secret zit op
+     de nameplate-tokens, niet op threat zelf.
+   - Mogelijke volgende meting (wacht op Robs A/B): dezelfde vraag via target, focus, mouseover, targettarget en
+     party1-4target.
+   - ✅ Rob koos A, via Sparring 15-12, letterlijk: *"voor de volgende keer 2a"*. GEBOUWD (Bouwchat 15-12):
+     `/mh threat tankprobe` (ForeverThreat.lua) meet nu óók per tick, per token (target, focus, mouseover, targettarget,
+     party1-4target): threat ok/secret/nil/error (+ tanking) en target ok/secret/none/error (+ "= you"), max 60 samples
+     in `foreverTankProbe.tokenSamples`, plus UnitThreatSituation("player") in `.overall`. `version = 2` in de SV. Chat:
+     één regel per gezien token. Raid-tokens niet meegenomen. Rob meet de volgende keer dat hij tankt (TESTLIJST "15 dec
+     (tank-alarm meting 2)"); Sparring leest de SV. Niets aan het alarm zelf gebouwd.
+   - Voor later (Rob beslist): OtherMeter() kijkt alleen of een andere meter-addon GELADEN is, niet of zijn venster
+     zichtbaar is. TinyThreat stond aan zonder open venster, en MH week toch opzij.
+
+🛑 **GEEN POP-UPS IN EEN GEVECHT — GEBOUWD (Bouwchat 15-12)** — Rob via Sparring 15-12, letterlijk: *"doe maar alleen 1"*
+   en daarna *"B met rare toast als je die hebt aangezet"*. IDEEEN bovenaan "Open", TESTLIJST "15 dec (geen pop-ups in
+   een gevecht)", SITE_SEIN 15 dec. Geen release.
+   - GEMETEN vóór de bouw (helper-sweep, de hoofdpunten zelf nagegrept met een positieve controle in Calm.lua): zonder
+     gevecht-check waren MidnightToast, BriefNotice, VaultReminder en Retrospective (automatisch openen van Death Recap).
+   - `Calm.lua`: nieuw `ns.AfterFight(key, fn, why)` en `ns.MHInFight()`. Wacht ALLEEN op PLAYER_REGEN_ENABLED (niet op
+     het verlaten van een instance, anders dan WhenCalm), zodat meldingen in een dungeon tussen de pulls nog komen. Zelfde
+     sleutelregel: een nieuwere oproep met dezelfde sleutel vervangt de wachtende. `/mh calm` toont ook wat op het einde
+     van een gevecht wacht; `/mh calm toast` stuurt een testtoast door de gewone deur (Core.lua).
+   - `MidnightToast.lua` ShowNextMidnightToast: in een gevecht blijft de rij staan en loopt na het gevecht verder; alleen
+     een spec met `duringFight` mag (springt voor). `Rares.lua` zet `duringFight` op de rare-toast. `mh_rareAlert` staat
+     standaard AAN (GEMETEN, SettingsDefs.lua r.245 `s.enabled ~= false`, r.994) → voor de meeste spelers komt de rare in
+     een gevecht dus gewoon. Gemeld aan Sparring.
+   - `BriefNotice.lua`, `VaultReminder.lua` (popupDone pas gezet als hij echt toont), `Retrospective.lua` (alleen het
+     automatisch openen van Blizzards recap + de vraag daarna; de dood-toast liep al via de toast-motor). Dat je na je dood
+     meestal al uit het gevecht bent: AFGELEID, niet gemeten.
+   - Zin: FIGHT_PROMISE (Midnight, met rare-melding) en FIGHT_PROMISE_F (Forever, met pull-lampje) als tweede regel onder
+     SET_ALL_INTRO (SettingsPage.lua) en FOV_Q_INTRO (ForeverOverview.lua; de lijst schuift mee, r.5055). en/nl zelf, de
+     rest via mh-writer (Translations2026.lua + ruRU.lua; esMX niet nodig), onze eigen vertaling. check_drift 0, --mark
+     gedaan. Te checken: itIT "luce di pull" is zelf bedacht (geen itIT Forever-pack); deDE gebruikt "seltenem Gegner"
+     (SETTINGS_RARE_ALERT), terwijl SET_LAUNCH_TEST_RARE "Rare-Meldung" zegt. CURSEFORGE_DESCRIPTION.md r.8-9: Rob plakt die zelf op CurseForge (pas bij de volgende release).
+   - NIET gedekt (bewust, combat-hulp): waarschuwingen (FireAccessibleAlert), threat, pull-lampje, baasknopje,
+     ontbrekende buff. Level-up-vuurwerk wacht al (GEMETEN, LevelUpFireworks.lua r.145 ns.WhenCalm). Niet nagelopen door
+     de sweep: o.a. DelveBossCard-trigger, KeyBlock reload/switch-vraag, CraftShopping-vraag (trigger onbekend).
+
+🕰️ **FOREVER 71427: DB2-VERGELIJKING AF — RAAKT ONS NIET** (punt 2 van "VOOR MORGEN (15 dec)"). Wago had hem op 15 dec
+   wel (GEMETEN, `run gamedata builds`: wowf 1.60.1.71427, 14 dec 18:41). De API-wachter deed vannacht al
+   SkillRaceClassInfo, SpellShapeshiftForm en ItemDamageTwoHand t/m ilvl 89 (API_WATCH.md [2026-12-15]). Ik deed de rest,
+   hele CSV's 71346 vs 71427, met positieve controle (één veranderde cel per tabel wordt gezien). GEMETEN:
+   - Identiek (zelfde md5): ChrClasses, ItemDamageOneHand, ItemDamageTwoHand (alle 100 rijen), Talent (432), TalentTab
+     (27), SkillRaceClassInfo, SpellShapeshiftForm, SkillLine, SkillLineAbility.
+   - SpellEquippedItems: 7 rijen erbij (monster-spells 1299876-1308857, o.a. Rupture, Shoot, Mortal Strike). 0 in MH.
+   - SpellLevels: 100 rijen erbij (spells 1250468-1335347, vooral monsters/bazen) + 3 veranderd: 17288 Balnazzar
+     Transform (lvl 30 → 0), 24905 **Moonkin Form (Passive)** (Base/SpellLevel 40 → 0), 1288972 Enrage (1 → 0).
+     Van de nieuwe staat alleen 1291088 Boulder Toss in MH (ForeverRaidGuideData.lua r.223, als id in een
+     commentaar; alleen een rij erbij, niets veranderd).
+   - Moonkin: MH zegt "Moonkin Form is a talent, 40 at the earliest" (ForeverHowToPlay.lua r.125/533/547, ForeverMacros
+     r.872 level = 40). De hoofdspell 24858 en de Talent-tabel bewogen NIET (GEMETEN). Dat 24905 = alleen de passieve
+     aura en de zin dus klopt: AFGELEID. Niets aangepast.
+   - Scripts: scratchpad `forever_diff.py` en `forever_diff2.py` (niet in de repo).
+   - Klasse-tuning onderhoud 15/16 dec (Warrior, Paladin, Priest, Shaman): NIET in deze build te zien (server-kant);
+     de wachters lezen de hotfix-artikelen.
+
+## ✅ Het vorige lijstje 'Ouder, maar nog niet af' (vervangen bij deze splitsing)
+
+De historie is afgesplitst (2 sep en 6 nov). Deze secties lezen daar nog als OPEN, dus ze
+staan hier bij naam — een openstaand punt mag niet verdwijnen door oud te zijn.
+
+⚠️ Bewust te ruim: de lijst kijkt alleen naar de kop. Is een punt af, zet een stukje van de
+kop met de reden in `KNOWN_DONE` in `tools/split_handoff.py` en draai
+`python "<repo>/tools/_probe.py" run split_handoff --reindex --write`. Niet met de hand
+bewerken: dan loopt de lijst binnen een week uit de pas met het archief.
+
+- ▶▶▶ VOOR MORGEN (4 dec) — eerst doen
+- ▶▶ VOLGENDE BOUWCHAT (21 nov, avond): nieuwe Forever-reeks "leren van Polestar/FlowUp" — punt 4 en 2 GEBOUWD, 1 = B, 3 rust
+- ▶▶ VOLGENDE BOUWCHAT: Forever-overzicht "D" — stap 1 en 3 gebouwd; stap 2 wacht op Robs screenshots (20 nov, avond)
+- ⏭️ VOLGENDE BOUWCHAT (Bouwchat 17-11 (3) draagt over; laatste commit 542715e, alles gepusht, geen release)
+- ▶ OPEN OPDRACHT: `/mh selftest` + vensterlijst (opdracht 7, sparring-chat; Rob: "niks later", dus al op 11 nov)
+- 🔜 OPEN na 28 okt (overdracht naar de bouwchat van 29 okt)
+- 🔜 OPEN na 26 okt (overdracht naar de bouwchat van 27 okt)
+- 🔜 OPEN na 23 okt (overdracht naar de bouwchat van 24 okt)
+- 🌅 VOLGENDE CHAT EERST (stand eind 16 okt; bouwchat gearchiveerd door Rob)
+- 🌅 16 okt — MORGEN EERST (Rob, 15 okt nacht: "onthoud dit dan kunnen we morgen verder")
+- (verslag) 🔴 VOOR MORGEN — Venom Lancer Ori'kassi is geen rare maar een SCENARIO
+- 🔴 9 sep — de weekly-vinkjes rusten op bewijs dat niets waard is (OPEN)
+- 🆕 30 aug — waar komen onaangeleerde recepten vandaan? (OPEN)
+- 🔵 OPEN 29 aug — de SMC-pin zet TWEE waypoints, plus één die niemand vroeg
+- 💡 ROB-VERZOEK 19 AUG — "dit soort info moeten wij ook gaan bieden!!!"
+- 🎯 MORGEN 19 AUG — PRIORITEIT: de EU-seizoensstart
+- ⚠️ OPEN, en het raakt alle vertaalwerk
+- 🌅 MORGENVROEG — twee dingen, en Rob brengt data mee
+- 🔴 De grootste openstaande vraag (Rob, 11 aug)
+- ⏳ Wacht op Rob
+
+📌 Al het afgeronde werk staat in het archief; daar wordt niets meer aan
+toegevoegd. Nieuwe regels horen bovenaan dit bestand.
 
 ## ▶▶▶ 14 dec (Bouwchat 14-12) — de stand
 
