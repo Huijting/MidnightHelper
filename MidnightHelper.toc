@@ -302,6 +302,7 @@ Modules\CombatLogLamp.lua
 Modules\MountRunData.lua
 Modules\MountRun.lua
 Modules\SettingsPage.lua
+Modules\SettingsWindow.lua
 Modules\Faq.lua
 Modules\ShardCapAlert.lua
 Modules\WorldContent.lua

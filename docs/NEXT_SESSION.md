@@ -1,15 +1,22 @@
 # Midnight Helper — waar we staan
 
-## ▶▶▶ 23 dec (Bouwchat 23-12) — voorbeeldplaatjes nieuw instellingenvenster, NIETS gebouwd
-Rob via Sparring 21-12 op de vraag om een voorbeeldplaatje: *"Jabgraag"*. Zijn wens letterlijk: IDEEEN, bovenaan Open.
-- Plaatjes A (rustig), B (modern) en zoeken in B staan op Notion: "Nieuw instellingenvenster: kies A of B". **Wacht op
-  Robs keuze; bouwen pas na zijn ja.** Advies bouwchat: B.
-- Getekend op Robs echte venstermaat (996 x 900, GEMETEN in SavedVariables) met de kleuren van `LOOK_PALETTE` en de
-  enUS-namen. Standen (aan/uit), het aantal zoekresultaten en het lettertype zijn een voorbeeld.
-- Voor het bouwen: de gegevens blijven `SettingsDefs.lua`. Nieuw nodig: een kaart per instelling (veld), het tekenwerk in
-  `SettingsPage.lua`, eigen plaatjes voor schuifje/ronde hoek, zoeken, nieuwe teksten in alle talen. Het paneel van
-  Blizzard (`NativeSettings.lua`) hoeft niet mee. In Forever vallen 63 instellingen weg (bijna de hele dungeon-groep).
-- Duitse namen in B: 12 lange namen getest op het plaatje, passen (soms twee regels). Smal venster: kaarten onder elkaar.
+## ▶▶▶ 23 dec (Bouwchat 23-12) — nieuw instellingenvenster (B) GEBOUWD, wacht op Robs test
+Rob via Sparring 21-12, letterlijk: *"B en met verbeteringen"* (de vraag en de drie verbeteringen: IDEEEN, bovenaan Open).
+Alleen op main; geen release, tag of upload. ⚠️ Nieuw bestand + toc + plaatjes: spel HERSTARTEN. NIETS in het spel gezien.
+- `Modules/SettingsWindow.lua` (beide toc's): eigen venster `MidnightHelperSettingsWindow`, een pagina van WindowStack
+  (hoofdvenster of overzicht maakt plaats). Vervangt de pagina "All settings" uit `SettingsPage.lua`; het Settings-tabblad
+  zelf blijft. In Forever ging alles tot nu toe naar Blizzards paneel; nu ook naar dit venster. Blizzards paneel blijft.
+- De instellingen komen nog steeds uit `SettingsDefs.lua`; opslag is niet veranderd. Kaarten: tabel `CARDS`. **Nieuwe
+  instelling = niets doen** (komt op de laatste kaart van zijn groep) of in `CARDS` zetten.
+- Verbeteringen: één zoekvak (het hoofdvenster is dan dicht); "alles op aanbevolen" vraagt altijd eerst
+  (`ns.AskEverythingToRecommended`, ook op het Settings-tabblad); Forever: groepen met 1-2 instellingen samen in "General".
+- Plaatjes: `run make_settings_media` tekent `Media/Settings/*.tga` (eigen vormen). Van DaylightUI is niets overgenomen.
+- Teksten SETWIN_* in 8 talen + esMX: eigen vertalingen. SET_LAUNCH_BODY en FOV_TIP_Q_ALLSETTINGS zijn vervangen.
+- GEMETEN (proef buiten het spel, nagemaakte vensters, echte lijst en teksten, beide spellen, 9 talen): Midnight 100
+  instellingen in 10 groepen, Forever 47 in 6; elke instelling staat er precies één keer; schakelaar, schuifbalk, keuze,
+  pijltje, Ctrl+klik, vergrootglas, zoeken, springen en aanbevolen werken; toegankelijkheid blijft gespaard. Lint HARD 0.
+- NIET gemeten: hoe het er in het spel uitziet, echte tekstbreedtes, echt slepen, en de volgorde van vensters.
+- Gevonden en opgelost: wie als laatste scherm de oude pagina had, kreeg bij `/mh` het instellingenvenster (UI.lua SelectTab).
 
 ## ▶▶▶ 23 dec (Bouwchat 23-12) — MH op het tweede scherm van Twinmap (Forever)
 Rob via Sparring 21-12, letterlijk: *"Doe de kleine dingen nu. Ik moet de hele dag werken"*. Het is eindejaarspauze: alleen

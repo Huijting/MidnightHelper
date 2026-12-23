@@ -35,6 +35,18 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 23 dec (nieuw instellingenvenster) — MIDNIGHT én FOREVER (⚠️ nieuw bestand: spel HERSTARTEN)
+- [ ] Midnight: typ `/mh settings`. Er komt een nieuw venster: links groepen met een plaatje, rechts kaarten in twee rijen met schuifjes. Er is één zoekvak. Ziet het er goed uit? Vallen er teksten over elkaar? Stuur een screenshot.
+- [ ] Je oude keuzes staan er nog: kijk bij drie dingen die jij zelf hebt aangepast.
+- [ ] Klik op een schuifje: het gaat om en er komt een klein pijltje naast. Klik op het pijltje: het staat weer op aanbevolen. Doe het nog eens, maar nu met Ctrl+klik op de regel.
+- [ ] Wijs een instelling aan: onderin staat wat hij doet. Klik op een vergrootglas (bijvoorbeeld bij Route arrow): het voorbeeld verschijnt op je scherm.
+- [ ] Sleep een schuifbalk (Window & display, tekstgrootte): het getal loopt mee en de grootte verandert als je loslaat.
+- [ ] Typ "boss" in het zoekvak. Je ziet alleen wat past. Klik op "Open this group": je komt in die groep. Escape maakt eerst het zoekvak leeg.
+- [ ] Klik linksonder op "Set everything to recommended": er komt eerst een vraag. Klik No: er verandert niets.
+- [ ] Klik linksboven op "Back to Midnight Helper": het gewone MH-venster komt terug. Zoek daar een instelling en klik erop: het nieuwe venster springt naar die regel en de regel licht op.
+- [ ] Forever: typ `/mh settings`. Zelfde venster in koperkleur. De eerste groep heet "General" (taal, gear en meldingen samen).
+- [ ] Forever: klik in het overzicht op de knop naar de instellingen. Het nieuwe venster gaat open, en "Back to Midnight Helper" brengt je terug naar het overzicht.
+
 ## 23 dec (Midnight Helper op het tweede scherm van Twinmap) — FOREVER (⚠️ nieuw bestand: spel HERSTARTEN)
 Nodig: de addon Twinmap én de Twinmap-app op je tweede scherm. In een gevecht verandert er niets op dat scherm; dat hoort zo.
 - [ ] Typ in het spel `/mh twinmap`. In de chat staat: "Twinmap: loaded yes; signed up yes". Staat er "no": stuur een screenshot.

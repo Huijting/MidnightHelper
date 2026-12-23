@@ -1354,7 +1354,7 @@ for k, v in pairs({
 	FOV_Q_PORTRAIT3D_DESC = "No canto superior esquerdo desta janela: seu personagem em 3D, respirando e piscando. Desligado: a imagem plana.",
 	FOV_Q_INTRO = "Isto funciona sozinho enquanto você joga. Desligue o que você não quer. Todo o resto está nas configurações.",
 	FOV_Q_ALLSETTINGS = "Todas as configurações ›",
-	FOV_TIP_Q_ALLSETTINGS = "Abre o Midnight Helper nas configurações do jogo (Opções → AddOns).",
+	SETWIN_OPEN_TIP = "Abre a janela com todas as configurações.",
 	FOV_Q_HEAD_WINDOWS = "Nas janelas do jogo",
 	FOV_Q_HEAD_TOOLTIPS = "Nas dicas de tela",
 	FOV_Q_HEAD_WARN = "Avisos",

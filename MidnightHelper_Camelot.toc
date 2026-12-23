@@ -313,6 +313,7 @@ Modules\SettingsDefs.lua
 Modules\NativeSettings.lua
 Modules\FpsPanel.lua
 Modules\SettingsPage.lua
+Modules\SettingsWindow.lua
 Modules\Faq.lua
 Modules\HomeDashboard.lua
 Modules\NavSearch.lua

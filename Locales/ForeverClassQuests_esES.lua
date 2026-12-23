@@ -1292,7 +1292,7 @@ for k, v in pairs({
 	FOV_TIP_GEAR = "Lo que Midnight Helper hace por ti en silencio (con un interruptor para cada cosa), las demás herramientas y todos los comandos. Haz clic otra vez para volver.",
 	FOV_Q_INTRO = "Esto funciona solo mientras juegas. Desactiva lo que no quieras. Todo lo demás está en la configuración.",
 	FOV_Q_ALLSETTINGS = "Toda la configuración ›",
-	FOV_TIP_Q_ALLSETTINGS = "Abre Midnight Helper en la configuración del juego (Opciones → AddOns).",
+	SETWIN_OPEN_TIP = "Abre la ventana con todos los ajustes.",
 	FOV_Q_HEAD_WINDOWS = "En las ventanas del juego",
 	FOV_Q_HEAD_TOOLTIPS = "En los tooltips",
 	FOV_Q_HEAD_WARN = "Avisos",

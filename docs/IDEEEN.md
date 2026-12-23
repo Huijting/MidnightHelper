@@ -26,9 +26,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Nieuw instellingenvenster: groepen, schuifjes en zoeken (Rob, 23 dec) — ✅ JA op een VOORBEELDPLAATJE (Rob via Sparring 21-12, letterlijk: *"Jabgraag"*) · plaatjes klaar 23 dec, Rob kiest A of B · BOUWEN: nog geen ja
+### Nieuw instellingenvenster: groepen, schuifjes en zoeken (Rob, 23 dec) — ✅ JA op BOUWEN (Rob via Sparring 21-12, letterlijk: *"B en met verbeteringen"*) · GEBOUWD 23 dec · wacht op Robs test
 - Robs woorden: *"Verder zit ik naar een filmpje te kijken over Daylight UI voor Wow Forever. Wat me vooral interesseert zijn de setup, de instellingen, dus de settings met aan- en uitschuifjes. Hoe gaaf dat eruit ziet. In plaats van een hele lange lijst. Veel beter georganiseerd."*
 - Wat: groepen links, alleen de gekozen groep rechts, verdeeld in kaarten (dungeon-groep: Bosses, Delves, Group & gear check, Tank, Other); schuifjes, schuifbalk, keuzeknop; zoekvak; pijltje "terug naar aanbevolen" bij wat veranderd is. Vergrootglas, inspringen/dimmen en Ctrl+klik blijven.
+- Zijn ja was het antwoord op: "Wordt het A of B? En mag de bouwchat het dan meteen bouwen, met mijn drie verbeteringen erbij?" De drie: één zoekvak; "Set everything to recommended" vraagt altijd eerst; in Forever kleine groepen samen.
+- Gebouwd: `Modules/SettingsWindow.lua`, een eigen venster in beide spellen. Test: TESTLIJST "23 dec (nieuw instellingenvenster)".
 - A = rustig, binnen het venster zoals nu. B = de instellingen krijgen het hele venster, kaarten in twee kolommen, uitleg onderin. Advies bouwchat: B.
 - Plaatjes: Notion-kaartje "Nieuw instellingenvenster: kies A of B" (bewust niet in de addon-map).
 - ⚠️ Daylight UI = All Rights Reserved: alleen de indeling bekeken, geen code, plaatjes of lettertypes overnemen; eigen MH-stijl.

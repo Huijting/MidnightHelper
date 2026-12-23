@@ -3411,7 +3411,7 @@ for k, v in pairs({
 	FOV_Q_PORTRAIT3D_DESC = "Oben links in diesem Fenster: dein Charakter in 3D, er atmet und blinzelt. Aus: das flache Bild.",
 	FOV_Q_INTRO = "Das läuft von selbst, während du spielst. Schalte aus, was du nicht willst. Alles andere findest du in den Einstellungen.",
 	FOV_Q_ALLSETTINGS = "Alle Einstellungen ›",
-	FOV_TIP_Q_ALLSETTINGS = "Öffnet Midnight Helper in den Einstellungen des Spiels (Optionen → AddOns).",
+	SETWIN_OPEN_TIP = "Öffnet das Fenster mit allen Einstellungen.",
 	FOV_Q_HEAD_WINDOWS = "An den Fenstern des Spiels",
 	FOV_Q_HEAD_TOOLTIPS = "In Tooltips",
 	FOV_Q_HEAD_WARN = "Warnungen",

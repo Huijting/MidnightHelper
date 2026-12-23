@@ -3428,7 +3428,7 @@ for k, v in pairs({
 	FOV_Q_PORTRAIT3D_DESC = "En haut à gauche de cette fenêtre : ton personnage en 3D, qui respire et cligne des yeux. Désactivé : l'image plate.",
 	FOV_Q_INTRO = "Tout ceci marche tout seul pendant que tu joues. Désactive ce que tu ne veux pas. Tout le reste est dans les paramètres.",
 	FOV_Q_ALLSETTINGS = "Tous les paramètres ›",
-	FOV_TIP_Q_ALLSETTINGS = "Ouvre Midnight Helper dans les paramètres du jeu (Options → AddOns).",
+	SETWIN_OPEN_TIP = "Ouvre la fenêtre avec tous les réglages.",
 	FOV_Q_HEAD_WINDOWS = "Aux fenêtres du jeu",
 	FOV_Q_HEAD_TOOLTIPS = "Dans les infobulles",
 	FOV_Q_HEAD_WARN = "Avertissements",

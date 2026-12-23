@@ -492,7 +492,7 @@ for k, v in pairs({
 	FOV_TIP_TAB_CLASS = "Cómo se juega tu clase, todas tus misiones de clase y Campamento. Cambia arriba en la página.",
 	-- 17 Nov 2026, product plan steps 6-9 (Professions, Dungeons & group, Characters, gear page)
 	-- dungeon = "calabozo" on esMX (esMX.lua header); AddOns = "Accesorios" on esMX (as esMX.lua SET_LAUNCH_HINT).
-	FOV_TIP_Q_ALLSETTINGS = "Abre Midnight Helper en la configuración del juego (Opciones → Accesorios).",
+	SETWIN_OPEN_TIP = "Abre la ventana con toda la configuración.",
 	FOV_TAB_DUNG = "Calabozos y grupo",
 	FOV_TIP_TAB_DUNG = "Qué calabozos van con tu nivel y el camino hasta su entrada, tus bandas bloqueadas y ayuda para tu grupo.",
 	FOV_LABEL_DUNG = "CALABOZOS",

@@ -847,6 +847,7 @@ for k, v in pairs({
 	-- 12 Dec 2026: rewritten for the new English (our own translation, not native-reviewed).
 	SETTINGS_VAULT_REMINDER_ENABLED_TT = "Activa o desactiva todos los recordatorios de la Gran bóveda, para todos tus personajes. Las opciones de recordatorio de abajo solo funcionan mientras esto esté activado.",
 	SET_ALL_BLIZZARD = "Ventana de configuración del juego",
+	SETWIN_C_DELVES = "Abismos",
 	SET_ALL_INTRO = "Toda la configuración de Midnight Helper en una sola página. Pasa el ratón sobre un ajuste para ver qué hace. La ventana de configuración del juego tiene los mismos ajustes; un cambio en una se ve en la otra.",
 	SET_ALL_TITLE = "Toda la configuración",
 	SET_AP_CONSUMABLES_DESC = "Un miembro del grupo con este addon puede abrir en tu pantalla la tabla de flask/comida/runa/poción/healthstone de todo el grupo. Desactivado, se queda cerrada; tu propio chequeo al entrar en el calabozo no cambia.",
@@ -878,7 +879,7 @@ for k, v in pairs({
 	SET_DURA_TOGGLE_DESC = "Un gran aviso en el centro de la pantalla cuando la durabilidad de un objeto baja del límite, al entrar en un calabozo, banda o abismo y en cada comprobación de preparación. /mh durability muestra tus cifras.",
 	SET_HOMESOLO_DESC = "La pestaña Esta semana pone primero los abismos (llaves, fragmentos, Valeera) y oculta el contenido de grupo: Mítico+, las bandas, el jefe de mundo, los buffs de grupo y la misión semanal de calabozo. Las misiones de mundo, las profesiones y la Gran bóveda se quedan. El mismo interruptor está hasta arriba en Esta semana.",
 	SET_LANG_RELOAD_TT = "Elige tu idioma. El addon se adapta al instante; el botón rojo Predeterminados arriba a la derecha restablece todo al estado recomendado. Consejo: tras cambiar, escribe /reload para que esta ventana de configuración también aparezca en el nuevo idioma.",
-	SET_LAUNCH_BODY = "Toda la configuración de Midnight Helper está ahora en una sola página dentro del addon. La ventana de configuración del juego tiene los mismos ajustes, con barra de búsqueda.",
+	SETWIN_LAUNCH_BODY = "Toda la configuración de Midnight Helper está en una sola ventana del addon, con un campo de búsqueda. La ventana de configuración del juego tiene los mismos ajustes.",
 	SET_LAUNCH_HINT = "También puedes acceder en cualquier momento desde Menú del juego (Esc) > Opciones > Accesorios > Midnight Helper, o /mh settings.",
 	SET_LAUNCH_OPEN = "Toda la configuración",
 	SET_REZLUST_ONLYKEY_DESC = "Muestra el panel de Battle res y Hero solo en calabozos míticos, piedras angulares de Mítico+ y bandas, no en otros calabozos ni abismos.",

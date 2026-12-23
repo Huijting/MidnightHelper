@@ -1067,6 +1067,8 @@ local function Normalize(s)
 	return (s:gsub("^ +", ""):gsub(" +$", ""))
 end
 
+ns.SearchNormalize = Normalize -- the settings window searches with the same rules (SettingsWindow.lua)
+
 -- Labels and keywords repeat on every keystroke (the index is rebuilt per query), so their word lists are kept.
 -- A language switch only adds new strings; the cap keeps a long session from growing it without end.
 local wordCache, wordCacheSize = {}, 0

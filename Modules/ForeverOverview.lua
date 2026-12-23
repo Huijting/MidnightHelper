@@ -1790,10 +1790,10 @@ local function BuildQuietPage(f, x0, rightW)
 	card.all:SetHeight(22)
 	card.all:SetPoint("TOPRIGHT", -12, -8)
 	card.all:SetLabel(ns:L("FOV_Q_ALLSETTINGS"))
-	Tip(card.all, ns:L("FOV_Q_ALLSETTINGS"), ns:L("FOV_TIP_Q_ALLSETTINGS"))
+	Tip(card.all, ns:L("FOV_Q_ALLSETTINGS"), ns:L("SETWIN_OPEN_TIP"))
 	card.all:SetScript("OnClick", function()
-		if ns.OpenNativeSettings then
-			ns.OpenNativeSettings()
+		if ns.ShowSettingsWindow then
+			ns.ShowSettingsWindow()
 		end
 	end)
 	card.intro = Text(card, "text", 12, A.dim)
@@ -1858,8 +1858,8 @@ local TOOL_EXTRAS = {
 		open = function() if ns.NewChoicesSlash then ns.NewChoicesSlash("") end end },
 	{ nameKey = "FOV_TOOL_CHANGELOG", descKey = "CMDLIST_CHANGELOG", icon = "Interface\\Icons\\INV_Misc_Book_09",
 		slash = "/mh changelog", open = function() if ns.ShowChangelogWindow then ns:ShowChangelogWindow(true) end end },
-	{ nameKey = "FOV_Q_ALLSETTINGS", descKey = "FOV_TIP_Q_ALLSETTINGS", icon = "Interface\\Icons\\INV_Misc_Gear_01",
-		slash = "/mh settings", open = function() if ns.OpenNativeSettings then ns.OpenNativeSettings() end end },
+	{ nameKey = "FOV_Q_ALLSETTINGS", descKey = "SETWIN_OPEN_TIP", icon = "Interface\\Icons\\INV_Misc_Gear_01",
+		slash = "/mh settings", open = function() if ns.ShowSettingsWindow then ns.ShowSettingsWindow() end end },
 }
 
 local function BuildListPage(f, key, x0, rightW, labelKey, tipKey)

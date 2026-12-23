@@ -4993,6 +4993,17 @@ end
 -- Tab routing: one module frame visible at a time
 --------------------------------------------------------------------------------
 SelectTab = function(tabId)
+	-- 23 Dec 2026: every setting has its own window now (SettingsWindow.lua); the old id still opens it.
+	-- Remembered from before (it was the last open screen): then this is only the main window opening, so the Settings
+	-- tab, which has the button to the window.
+	if tabId == "allsettings" and ns.uiSelectedTab == "allsettings" then
+		tabId = "settings"
+	elseif tabId == "allsettings" then
+		if ns.ShowSettingsWindow then
+			ns.ShowSettingsWindow()
+		end
+		return
+	end
 	-- Legacy ids from before the Toolbox merge (saved tabs, Guide.lua
 	-- navigation, slash commands) route to the matching Toolbox sub-tab.
 	if tabId == "macros" or tabId == "consumables" or tabId == "academy" then
@@ -5182,16 +5193,13 @@ end
 
 ns.SelectTab = SelectTab
 -- WoW Forever (17 Nov 2026): the old window is not shown there any more (ToggleMainWindow/ShowMainUI), so a jump to
--- its Settings screen (/mh settings, minimap right-click, quick bar) opens MH in the game's settings panel instead,
--- and a jump to another screen opens the overview. Retail unchanged.
+-- its Settings screen (/mh settings, minimap right-click, quick bar) opens the settings window (until 23 Dec 2026: the
+-- game's settings panel), and a jump to another screen opens the overview. Retail unchanged.
 if ns.IS_FOREVER then
 	ns.SelectTab = function(tabId)
 		-- "allsettings" too: /mh settings asks for that screen (Core.lua), found 17 Nov 2026 while checking the 5.5.0 notes.
-		if (tabId == "settings" or tabId == "allsettings") and ns.OpenNativeSettings then
-			if ns.HideForeverOverview then
-				ns.HideForeverOverview()
-			end
-			ns.OpenNativeSettings()
+		if (tabId == "settings" or tabId == "allsettings") and ns.ShowSettingsWindow then
+			ns.ShowSettingsWindow()
 			return
 		end
 		return SelectTab(tabId)

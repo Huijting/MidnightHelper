@@ -168,15 +168,8 @@ function ns.OpenSwitchOffMenu(owner, spec, frameToHide)
 		root:CreateButton(L("SWITCHOFF_BTN"), doOff)
 		if spec.var and ns.FocusSetting and FindDef(spec.var) then
 			root:CreateButton(L("SWITCHOFF_SHOW_SETTING"), function()
-				-- 14 Dec 2026 (Rob: "even zoeken waar precies"): Forever has no MH settings page, only Blizzard's panel;
-				-- ask that panel to scroll to the row (ns.OpenNativeSettings; works in Forever, Rob 14 Dec 2026).
-				if ns.IS_FOREVER and ns.OpenNativeSettings then
-					if ns.HideForeverOverview then
-						ns.HideForeverOverview()
-					end
-					ns.OpenNativeSettings(name)
-					return
-				end
+				-- 14 Dec 2026 (Rob: "even zoeken waar precies"): land ON the row. Since 23 Dec 2026 in Forever too, in MH's
+				-- own settings window (it was Blizzard's panel there).
 				if not ns.FocusSetting(spec.var) and ns.SelectTab then
 					ns.SelectTab("allsettings")
 				end

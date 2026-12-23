@@ -28,6 +28,15 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 23 dec 2026 — nieuw instellingenvenster
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Speler ziet:    alle instellingen in één eigen venster: groepen links, kaarten met schuifjes rechts, zoekvak, uitleg onderin en een pijltje terug naar aanbevolen. In WoW Forever stond dit tot nu toe alleen in het Settings-venster van het spel.
+- Knoplabels:     SET_ALL_TITLE, SETWIN_BACK, SETWIN_SEARCH, SET_BTN_RECOMMENDED, SET_SEC_REC_BTN
+- Commando's:     /mh settings
+- Spel:           allebei
+
 ## 23 dec 2026 — "Doe dit nu" en het pijldoel op het tweede scherm van Twinmap
 - Tag + commit:   geen tag
 - Status:         alleen op main

@@ -4355,12 +4355,11 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 	end
 
 	if msg == "settings" then
-		-- 14 Sep 2026 (nummer 3): every setting is on MH's own "All settings" page now; the game's
-		-- Settings window still has them too (Escape > Options > AddOns > Midnight Helper). Open
-		-- ours; the old routes below stay as the fallback.
-		if ns.ShowMainUI and ns.SelectTab then
-			ns:ShowMainUI()
-			ns.SelectTab("allsettings")
+		-- 23 Dec 2026: every setting is in MH's own settings window (SettingsWindow.lua), in both games; the game's
+		-- Settings window still has them too (Escape > Options > AddOns > Midnight Helper). Open ours (again = close);
+		-- the old routes below stay as the fallback.
+		if ns.ShowSettingsWindow then
+			ns.ShowSettingsWindow(true)
 			return
 		end
 		if ns.OpenNativeSettings and ns.OpenNativeSettings() then

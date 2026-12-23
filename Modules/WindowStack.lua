@@ -31,7 +31,7 @@ local PAGES = {
 	"MidnightHelperDelveItemsPopup", "MidnightHelperDelveCuriosPopup", "MidnightHelperGearLadder",
 	"MidnightHelperKeyPressesWindow", "MidnightHelperKeysHub", "MidnightHelperKeysKeyboard", "MidnightHelperMidnightAchList",
 	"MidnightHelperMountRun", "MidnightHelperNameplateColors", "MidnightHelperCourseWindow", "MidnightHelperProfGuide",
-	"MidnightHelperRaidShoppingList", "MidnightHelperShoppingGuide", "MidnightHelperTimePlan",
+	"MidnightHelperRaidShoppingList", "MidnightHelperShoppingGuide", "MidnightHelperTimePlan", "MidnightHelperSettingsWindow",
 	-- Forever
 	"MidnightHelperForeverChars", "MidnightHelperForeverClassQuestWindow", "MidnightHelperForeverCrates",
 	"MidnightHelperForeverDungeonGuide", "MidnightHelperForeverDungeonQuests", "MidnightHelperForeverDungeons",
@@ -191,7 +191,7 @@ local function Fit(b)
 end
 
 UpdateButtons = function(f)
-	if IsHome(f) then
+	if IsHome(f) or f._mhNoStackStrip then -- _mhNoStackStrip: the window has its own way back (SettingsWindow.lua)
 		if f._mhStackStrip then
 			f._mhStackStrip:Hide()
 		end

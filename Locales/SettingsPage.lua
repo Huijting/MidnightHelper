@@ -56,7 +56,7 @@ merge(ns._mhLocales and ns._mhLocales.enUS, {
 	SET_SEC_SCREEN = "On-screen buttons",
 	SET_SEC_ARROW = "Route arrow",
 	SET_SEC_WINDOW = "Window & display",
-	SET_LAUNCH_BODY = "All Midnight Helper settings are on one page inside the addon now. The game's own Settings window has the same settings, with a search box.",
+	SETWIN_LAUNCH_BODY = "Every Midnight Helper setting is in one window of the addon, with a search box. The game's own Settings window has the same settings.",
 	SET_LAUNCH_OPEN = "All settings",
 	-- 14 Sep 2026 (nummer 3): the All settings page.
 	SET_ALL_TITLE = "All settings",
@@ -472,7 +472,7 @@ merge(ns._mhLocales and ns._mhLocales.nlNL, {
 	SET_SEC_SCREEN = "Schermknoppen",
 	SET_SEC_ARROW = "Route-pijl",
 	SET_SEC_WINDOW = "Venster & weergave",
-	SET_LAUNCH_BODY = "Alle instellingen van Midnight Helper staan nu op één pagina in de addon zelf. Het Settings-venster van het spel heeft dezelfde instellingen, mét zoekbalk.",
+	SETWIN_LAUNCH_BODY = "Alle instellingen van Midnight Helper staan in één venster van de addon, met een zoekvak. Het Settings-venster van het spel heeft dezelfde instellingen.",
 	SET_LAUNCH_OPEN = "Alle instellingen",
 	SET_ALL_TITLE = "Alle instellingen",
 	SET_ALL_INTRO = "Alle instellingen van Midnight Helper op één pagina. Beweeg over een instelling om te zien wat hij doet. Het Settings-venster van het spel heeft dezelfde instellingen; wat je in het ene verandert, zie je in het andere.",
