@@ -36,14 +36,17 @@ gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met 
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
 ## 23 dec (Druid: buffs op voorbijgangers vanuit een vorm) — FOREVER, `/reload` is genoeg
-Doe de `/reload` buiten een gevecht en wacht twee tellen. Mouseover moet aan staan (dat is bij jou zo).
-- [ ] Ga in Bear Form. Muis op een voorbijganger, één druk Shift-X: je gaat uit de vorm en hij krijgt Mark of the Wild.
-- [ ] Haal je muis weg, wacht anderhalve seconde, druk nog eens Shift-X: je bent weer Bear.
-- [ ] Hetzelfde in Cat Form en in Travel Form.
-- [ ] Hetzelfde met Shift-Z (Thorns).
+✅ GETEST 23 dec, avond (Rob via Sparring 21-12): *"buffen werkt in beer, kat en travel, en terug ook"*. De rest hieronder is nog open.
+- [x] In Bear, Cat en Travel Form: muis op een voorbijganger, één druk: je gaat uit de vorm en hij krijgt de buff.
+- [x] Muis weg, anderhalve seconde later nog een druk: je bent terug in je vorm.
+- [ ] Hetzelfde in Aquatic Form (in het water).
+- [ ] Shift-X geeft Mark of the Wild, Shift-Z geeft Thorns: werken ze allebei?
 - [ ] Twee mensen achter elkaar: Shift-X op de een, Shift-X op de ander, dan zonder iemand onder je muis: terug in je vorm.
 - [ ] In Bear, niemand onder je muis, Shift-X: er gebeurt niets.
+- [ ] In een gevecht in Bear of Cat, muis op een vriend, Shift-X: er gebeurt niets.
 - [ ] In je gewone vorm, niemand onder je muis (en langer dan 20 seconden na een buff), Shift-X: je bufft jezelf, zoals altijd.
+- [ ] MH Smart Buff vanuit een vorm, muis op iemand: je gaat uit de vorm en hij krijgt de buff.
+- [ ] Wild Buffs (macro-venster), als je die gebruikt: hetzelfde.
 - [ ] Gaat er iets mis? Typ `/mh formbuff` meteen daarna en stuur een screenshot.
 
 ## 23 dec (knoppen in de Twinmap-panelen + hele uitleg) — FOREVER, `/reload` is genoeg

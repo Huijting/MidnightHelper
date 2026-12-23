@@ -1,6 +1,6 @@
 # Midnight Helper — waar we staan
 
-## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — Forever Druid: Mark of the Wild en Thorns op een voorbijganger vanuit elke diervorm, en terug GEBOUWD, wacht op Robs test
+## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — Forever Druid: Mark of the Wild en Thorns op een voorbijganger vanuit elke diervorm, en terug GEBOUWD, ✅ Rob getest in Bear, Cat en Travel
 Klus 20 van Sparring 21-12. Alleen op main, alleen Forever. Geen nieuwe bestanden: `/reload` buiten een gevecht is genoeg, de macro's
 worden daarna vanzelf herschreven.
 - **Shift-X en Shift-Z** (vlag `formBuff` in `ForeverBlock_Druid.lua`, beide tabellen; `FormBuffBody` in `ForeverBlock.lua`), alleen met
@@ -19,7 +19,9 @@ worden daarna vanzelf herschreven.
   met een nagebouwde macro-speler: 60.225 controles, 0 fouten; 7 talen, hoogstens 255 bytes; alle andere toetsen ongewijzigd.
 - Alleen ruRU met Gift of the Wild geleerd én Moonkin: te lang, dan wel de buff maar geen weg terug.
 - NIET bekend: waarom de buff in Travel Form eerst niets deed (vormgegevens zijn gelijk aan Bear). De `/cancelform` omzeilt dat.
-- NIET gemeten: niets in het spel gezien. Een vriendelijke NPC onder de muis telt ook als vriend. Vertalingen van ons.
+- ✅ GETEST door Rob in het spel, 23 dec avond (via Sparring 21-12): *"buffen werkt in beer, kat en travel, en terug ook"*. Dus `/cancelform` lost Travel op en `MHBuff` werkt.
+- NOG NIET gemeld: Aquatic Form, Shift-X en Shift-Z apart, Bear zonder iemand onder de muis (niets), in een gevecht (niets), Wild Buffs en
+  MH Smart Buff vanuit een vorm. Een vriendelijke NPC onder de muis telt ook als vriend. Vertalingen van ons.
 
 ## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — Forever: rolknoppen en trainerknop in onze Twinmap-panelen, uitleg niet meer afgekapt GEBOUWD, wacht op Robs blik
 Klus 19 van Sparring 21-12. Alleen op main, alleen Forever. Geen nieuwe bestanden: `/reload` is genoeg.
