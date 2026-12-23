@@ -6,6 +6,7 @@
 ## Category: User Interface
 ## Notes: Midnight Helper for WoW Forever: one overview with what to do now, your trainer and class quests with an arrow, how your class plays, a boss guide for every dungeon, a key block for all nine classes, buff and bag help, and gear advice.
 ## IconTexture: Interface\AddOns\MidnightHelper\Media\Addon_Icon
+## OptionalDeps: TwinmapForever
 ## SavedVariables: MidnightHelperDB
 ## AddonCompartmentFunc: MidnightHelper_OnAddonCompartmentClick
 ## X-Website: https://github.com/Huijting/MidnightHelper
@@ -256,6 +257,8 @@ Modules\ForeverPetData.lua
 Modules\ForeverPet.lua
 # "Do this now / All caught up / Coming up" (Rob, 12 Nov 2026, via sparring: "Venster 'Doe dit nu'").
 Modules\ForeverDoNow.lua
+# Do this now + our arrow's target on Twinmap's second screen (Rob, 23 Dec 2026, via Sparring: "Doe de kleine dingen nu").
+Modules\ForeverTwinmap.lua
 # New overview, rough style A (Rob, 17 Nov 2026, via sparring: "eerst een ruwe versie van A om te bekijken"). /mh overview
 Modules\ForeverStyle.lua
 Modules\ForeverOverview.lua

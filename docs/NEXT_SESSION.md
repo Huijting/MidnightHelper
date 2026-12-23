@@ -1,5 +1,19 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 23 dec (Bouwchat 23-12) — MH op het tweede scherm van Twinmap (Forever)
+Rob via Sparring 21-12, letterlijk: *"Doe de kleine dingen nu. Ik moet de hele dag werken"*. Het is eindejaarspauze: alleen
+deze klus. ⚠️ Nieuw bestand + toc: spel HERSTARTEN. Niets in het spel gezien; test: TESTLIJST "23 dec".
+- ✅ Nieuw `Modules/ForeverTwinmap.lua` (alleen Camelot-toc, `## OptionalDeps: TwinmapForever`), via de officiële deur
+  `TwinmapAPI.v1` (bèta). A = feed "Do this now" (lijst komt uit `ForeverDoNow.lua` Update → `ns.ForeverTwinmapDoNow`).
+  B = één teken op Twinmaps kaart: het doel van onze pijl (`ns.GetActiveArrowLead`, NativeArrow.lua niet veranderd).
+- Geen knop in MH: de speler kiest beide in Twinmap zelf (feed: Feeds > Choose; teken: kaart > Filters).
+- Diagnose `/mh twinmap` (Engels). Teksten FTWIN_* in 7 talen (eigen vertalingen); geen Italiaans, want geen Forever-client.
+- GEMETEN: Twinmaps grenzen en "niets in gevecht" (gelezen in hun code/docs 1.11.0); offline test met een nagemaakte
+  Twinmap: alles goed, ook zonder Twinmap, met een kapotte API en bij een weigering.
+- AFGELEID, nog te zien: hoe het er in de app uitziet, of de tekens-laag standaard aan staat, of het icoon werkt.
+- Licentie: Twinmap is GPL-3.0-only, MH is MIT. Alleen hun functies aangeroepen, geen regel code overgenomen.
+- NIET gebouwd (bewust): bazenkaart, questroute, "Wat druk je in".
+
 ## ▶▶▶ SLOT 21 dec (Bouwchat 21-12) — lees dit eerst
 🚀 **6.0.0 "Role Call" RELEASE** (Rob via Sparring 21-12, letterlijk: *"1 en 2 oke, 3 kan ik nog niet doen … Daarna go"*):
 beide toc's 6.0.0, CHANGELOG_600_1-7, `RELEASE_NOTES.md` = `docs/CURSEFORGE_6.0.0.md`, CHANGELOG.md, SITE_SEIN,

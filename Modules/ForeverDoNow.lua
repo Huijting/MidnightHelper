@@ -1769,6 +1769,10 @@ local function Update()
 	if ns.ForeverOverviewNowChanged then
 		pcall(ns.ForeverOverviewNowChanged, ns.ForeverDoNowSig(info))
 	end
+	-- 23 Dec 2026: the same list on Twinmap's second screen, when the player has that addon (ForeverTwinmap.lua).
+	if ns.ForeverTwinmapDoNow then
+		pcall(ns.ForeverTwinmapDoNow, info)
+	end
 	-- A new upgrade after you closed the window: it may open again (WEAR_TODO, see closedWear at the top).
 	if WEAR_TODO and forced == false and closedWear then
 		for _, l in ipairs(info.wearLinks or {}) do

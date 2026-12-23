@@ -9743,6 +9743,10 @@ ns._mhLocales.enUS = {
 	FDONOW_HEAD_SOON = "Coming up (next 3 levels)",
 	FDONOW_SOON_LEVEL_FMT = "Level %d: %s",
 	FDONOW_SOON_NONE = "No new trainer spells in the next 3 levels.",
+	-- On the second screen of the Twinmap addon (ForeverTwinmap.lua, 23 Dec 2026). A title 60 characters at most, an ABOUT 200.
+	FTWIN_FEED_ABOUT = "The first thing to do now for this character, with the rest of the list below it.",
+	FTWIN_MARKS_TITLE = "Route arrow target",
+	FTWIN_MARKS_ABOUT = "The place the Midnight Helper route arrow points at now.",
 	FDONOW_TALENT_FMT = "For %s: %s (a talent, at the earliest at level %d)",
 	-- 17 Nov 2026: shown after FDONOW_TALENT_FMT when MH cannot read the Legacy perk Talented (it gives talent points sooner).
 	FDONOW_TALENTED_HINT = ", up to 5 levels sooner with the Legacy perk Talented",

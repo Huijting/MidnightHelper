@@ -768,7 +768,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Bytes: max 151 + 0 (optie 1); muis-over maakt voor deze spells geen verschil (GEMETEN, MO_HELP/MO_HARM).
 - Voor wie: N + V. Spel: F. Werk: klein-middel (AFGELEID). Status: gebouwd 409d734; Druid getest, Rogue/Warrior open.
 
-### Twinmap-achtig MH-scherm op een tweede monitor ("Doe dit nu" + "Wat druk je nu") (idee van Rob, 4 dec) — ⏸️ GEPAUZEERD
+### Twinmap-achtig MH-scherm op een tweede monitor ("Doe dit nu" + "Wat druk je nu") (idee van Rob, 4 dec) — ✅ JA voor de kleine dingen, GEBOUWD 23 dec, TEST OPEN; de rest ⏸️
+- **23 dec:** het kan via de officiële deur van Twinmap (`TwinmapAPI.v1`, bèta), dus zonder eigen programma. Rob, letterlijk
+  (via Sparring 21-12): *"Doe de kleine dingen nu. Ik moet de hele dag werken"*. Gebouwd in `Modules/ForeverTwinmap.lua`
+  (alleen Forever): "Doe dit nu" als feed + het doel van onze pijl als teken op Twinmaps kaart. Diagnose `/mh twinmap`.
+  Nog niet gebouwd: bazenkaart, questroute, "Wat druk je in". Twinmap stuurt in een gevecht niets van andere addons.
 - Wat: een eigen MH-scherm buiten het spel, op een tweede monitor, zoals Twinmap. Toont "Doe dit nu" en "Wat druk je nu".
 - Rob koos optie B (eigen programma) en zei "maak een plan"; daarna, letterlijk (via Sparring 04-12): *"We pauzeren
   eventjes het Twinmap-idee, maar daar kom ik zeker later op terug, want ik vind het super gaaf."*

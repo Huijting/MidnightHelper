@@ -35,6 +35,16 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 23 dec (Midnight Helper op het tweede scherm van Twinmap) — FOREVER (⚠️ nieuw bestand: spel HERSTARTEN)
+Nodig: de addon Twinmap én de Twinmap-app op je tweede scherm. In een gevecht verandert er niets op dat scherm; dat hoort zo.
+- [ ] Typ in het spel `/mh twinmap`. In de chat staat: "Twinmap: loaded yes; signed up yes". Staat er "no": stuur een screenshot.
+- [ ] Twinmap-scherm: open het paneel Feeds, klik Choose en kies "Do this now" van Midnight Helper. Je ziet het eerste ding dat je nu kunt doen (bijvoorbeeld een nieuwe spell bij je trainer), met "+2" als er nog twee zijn. Klik je het open, dan staat de rest eronder.
+- [ ] Vergelijk met het kleine "Do this now"-venster van MH in het spel: staan dezelfde dingen erin? Staan prijzen er goed (met g, s en c)?
+- [ ] Doe één ding van de lijst (leer een spell). Na een paar tellen verandert de tekst op het Twinmap-scherm mee.
+- [ ] Ga buiten in een gewone zone staan en typ `/mh goto 50 50`: de MH-pijl wijst naar het midden van de zone. Op de kaart van Twinmap (dezelfde zone) staat daar een teken. Zie je niets: kijk bij de kaart onder Filters of "Route arrow target" aan staat. Stond dat uit? Zeg het.
+- [ ] Zet de pijl uit (`/mh clear`): het teken verdwijnt.
+- [ ] Zonder Twinmap (zet die addon even uit, `/reload`): MH geeft geen fout en `/mh twinmap` zegt "Twinmap is not loaded".
+
 ## 21 dec (Barrow Deeps: dood → ingang in Winterspring + de Fallen Warden) — FOREVER (`/reload` is genoeg)
 - [ ] Sta in Winterspring en typ `/mh ghost test barrow`. Het "You died"-venster wijst naar de ingang in Winterspring (49.8,47.2) en zegt erbij: "Or talk to the ghostly Fallen Warden near this entrance: he sends your spirit to the raid's other entrance."
 - [ ] Sta op Mount Hyjal en doe hetzelfde: nu de Hyjal-ingang, zonder de Fallen Warden-zin.

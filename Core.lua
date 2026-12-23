@@ -3173,6 +3173,16 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		return
 	end
 
+	-- /mh twinmap — WoW Forever: what goes to Twinmap's second screen, and why nothing does (ForeverTwinmap.lua, 23 Dec 2026).
+	if msg:lower() == "twinmap" then
+		if ns.ForeverTwinmapSlash then
+			ns.ForeverTwinmapSlash()
+		else
+			print("|cffffcc00Midnight Helper:|r /mh twinmap is for WoW: Forever (a new file: restart the game once).")
+		end
+		return
+	end
+
 	-- /mh layer [clear] — WoW Forever: what the game says about layers + how busy it is (ForeverLayer.lua; Rob, 23 Nov 2026
 	-- via sparring: "Ik ga uiteraard weer voor jullie advies." = layer option A + D). Diagnosis only for now.
 	local layerArg = msg:lower() == "layer" and "" or msg:lower():match("^layer%s+(.+)$")

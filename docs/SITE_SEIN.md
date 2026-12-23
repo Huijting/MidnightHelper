@@ -28,6 +28,16 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 23 dec 2026 — "Doe dit nu" en het pijldoel op het tweede scherm van Twinmap
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee (nog niet getest door Rob, niet uit)
+- Speler ziet:    Heeft hij de addon Twinmap, dan kan hij daar op zijn tweede scherm de feed "Do this now" van MH kiezen, en
+                  staat het doel van de MH-pijl op Twinmaps kaart. Zonder Twinmap verandert er niets.
+- Knoplabels:     FDONOW_TITLE, FTWIN_MARKS_TITLE (kiezen gaat in Twinmap zelf)
+- Commando's:     /mh twinmap (diagnose)
+- Spel:           Forever
+
 ## 21 dec 2026 — 6.0.0 "Role Call" (rol-tips voor elke Forever-baas)
 - Tag + commit:   v6.0.0 / 09c876f
 - Status:         staat op CurseForge (GEMETEN 21 dec 2026 14:49 UTC, CurseForge-API mods/1528577/files:
