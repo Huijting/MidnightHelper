@@ -53,12 +53,14 @@ Rob praat in principe alleen met de sparring-chat van die dag; hij wil niet "van
      staat, dan gaat die regel mee met de code, niet "straks even". Een niet-bijgewerkte aantekening is een claim die je
      zélf onwaar hebt gemaakt.
 - **Rob's in-game `/reload` is the final syntax check.** Run the static check first (see Build & verify).
-- **Git & CurseForge are Rob's job.** Give exact commands + checklist; no release push/tag/upload unless Rob says so.
+- **Releases, tags en CurseForge zijn Robs werk; gewoon committen mag Claude zelf.** Give exact commands + checklist; no
+  release push/tag/upload unless Rob says so.
 - **Version bumps & releases only when Rob says "af"/"go"**; no release docs pre-emptively. Big releases: consider
   Beta-first on CurseForge (Cisca-test) — Rob decides.
 
 ## Welke helper voor welk werk
 
+Dit geldt op Robs pc. In een cloud-sessie bestaan deze helpers niet.
 Helpers altijd uit `AddOns/.claude/agents/`, nooit `general-purpose` (geen vaste denkstand).
 - **Uitzoeken** (spelmechaniek, getallen, bronnen, klopt-deze-tekst): `mh-research` (Opus, extra high), `tips-xhigh` voor bazen.
 - **Herschrijven uit klaar onderzoek en vertalen**: `mh-writer` (Opus, medium; mag de genoemde bestanden bewerken).
@@ -77,6 +79,7 @@ wago.tools DB2-CSV (per build, ook Forever) + Wowhead-tooltip-JSON (`nether.wowh
 
 ## ⚠️ Shell-regels
 
+Dit geldt op Robs pc.
 Een toestemmingsregel matcht een commando als TEKST. Wat niet precies zo in de allowlist staat, geeft Rob een prompt.
 
 **Afgedwongen door `tools/bash_guard.py`** (PreToolUse-hook in `AddOns/.claude/settings.json`): geen `&&`, `||`, `;`,
