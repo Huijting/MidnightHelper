@@ -1,5 +1,17 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 23 dec (Bouwchat 23-12) — infobalk in één regel: ALLEEN PLAATJES, wacht op Robs keuze A of B
+Rob via Sparring 21-12, letterlijk: *"Ja en evt wat we meer kunnen doen met twinmap"* (de vraag: IDEEEN, bovenaan Open).
+Er is NIETS in de addon gebouwd. Bouwen pas na zijn keuze. Kaartje: Notion "Infobalk: kies A of B".
+- A = strook onderaan over de hele breedte; B = los balkje dat je versleept. Advies: B. Beide standaard uit.
+- Te hergebruiken: `ns.GetDurabilityState` (DurabilityWarn.lua, beide spellen); alleen Forever: `ns.ForeverFreeBagSlots`,
+  `ns.ForeverBagWarnAt`, `ns.ForeverXPRate`, `ns.ForeverRepairGoNearest`. Slepen en plek bewaren: zie `QuickBar.lua`.
+  Voor Midnight moeten de vrije tasvakjes nog een eigen teller krijgen.
+- Keuzes van de speler: een nieuwe kaart in `CARDS` (SettingsWindow.lua), groep "On-screen buttons".
+- GEMETEN (broncode Forever): het spel toont zelf al coördinaten, fps, ping en vrije tasvakjes als je dat aanzet. Daarom
+  staan coördinaten, fps en ping in het voorstel standaard uit.
+- NIET gemeten: of de coördinaten bij de minimap in live Midnight ook werken.
+
 ## ▶▶▶ 23 dec (Bouwchat 23-12) — Forever: tekst in de infobalk + losse rang-knop GEBOUWD, wacht op Robs test
 Rob via Sparring 21-12, letterlijk: *"Ik volg weer je advies"* (de vraag: IDEEEN, bovenaan Open). Alleen op main; geen
 release, tag of upload. Geen nieuw bestand: `/reload` is genoeg (het instellingenvenster hieronder vraagt wél een herstart).

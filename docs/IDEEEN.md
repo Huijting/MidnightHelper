@@ -26,6 +26,22 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Infobalk in één regel, zoals de ForeverCoop-balk (Rob, 14 dec) — PLAATJES KLAAR 23 dec · wacht op Robs keuze A of B (NIET bouwen)
+- Bron: Rob via Sparring 14-12 (2), letterlijk: *"deze vind ik wel leuk :)"* en *"ja maak er maar een idee van"*.
+- 23 dec: Rob via Sparring 21-12, letterlijk: *"Ja en evt wat we meer kunnen doen met twinmap"*. Dat was het antwoord op:
+  "Zal ik met alle drie beginnen, waarbij de bouwchat van de infobalk alleen plaatjes maakt?" Dus: alleen plaatjes.
+- A = dunne strook onderaan, over de hele breedte. B = los klein balkje dat je versleept. **Advies bouwchat: B.** A ligt over
+  de onderrand (tassen, chat), botst met een andere balk op die plek, en de uiteinden staan op een breed scherm ver uit elkaar.
+- Voorstel voor beide: standaard UIT. Aangezet: level + XP, gear, vrije tasvakjes, goud. Coördinaten, fps en ping kun je
+  erbij zetten. In een gevecht vaag en geen klikken (keuze: vaag / weg / blijven staan).
+- Dubbel werk (GEMETEN in de broncode van Forever): het spel kan zelf coördinaten bij de minimap, fps, ping (tooltip van
+  de menuknop) en vrije tasvakjes tonen. Op Robs schermfoto toont ons venster "Do this now" ook al gear, vrije vakjes en
+  goud. In Midnight heeft MH zo'n vaste regel niet; daar voegt de balk dus het meest toe (AFGELEID).
+- Per spel: XP per uur en "dichtstbijzijnde reparatie" bij klikken kan nu alleen in Forever. Op max level valt de XP weg.
+- Plaatjes: Notion-kaartje "Infobalk: kies A of B" (bewust niet in de addon-map).
+- ⚠️ ForeverCoop heeft geen licentie en DaylightUI is All Rights Reserved: alleen het idee, geen code, plaatjes of lettertype.
+- Voor wie: N + V. Spel: F + M. Werk: middel (AFGELEID).
+
 ### Forever: eerste to-do in de infobalk + rang-knop zichtbaar bij DaylightUI (Rob, 23 dec) — ✅ JA (Rob via Sparring 21-12, letterlijk: *"Ik volg weer je advies"*) · GEBOUWD 23 dec · wacht op Robs test
 - Zijn ja was het antwoord op: "Mag de bouwchat na het instellingenvenster ook de tekst voor de infobalk maken, en onze rang-knop zichtbaar houden voor mensen met Daylight?" Beloofd: het is klein, en de tekst kan uit.
 - Infobalk: het eerste punt van "Do this now", kort. Schakelaar "Infobalk: het eerste wat je nu kunt doen" (standaard aan). Niets te doen of uit = de balk toont gewoon Midnight Helper.
@@ -251,14 +267,6 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   De zin FIGHT_PROMISE / FIGHT_PROMISE_F onder de intro van All settings en Quiet helpers, en in
   CURSEFORGE_DESCRIPTION.md (Rob plakt die zelf op CurseForge).
 - Voor wie: N + V. Spel: F + M.
-
-### Infobalk in één regel, zoals de ForeverCoop-balk (Rob, 14 dec) — ⏸️ GEPARKEERD (niet bouwen)
-- Bron: Rob via Sparring 14-12 (2), letterlijk: *"deze vind ik wel leuk :)"* en *"ja maak er maar een idee van"*.
-- Idee: één smalle balk met coördinaten, level + XP%, vrije tasvakjes, goud, durability %, fps en ping.
-- ⚠️ ForeverCoop heeft geen licentie: alleen het idee, geen code of plaatjes overnemen.
-- Wat MH al heeft (GEMETEN, 15 dec): `Modules/FpsPanel.lua` (`/mh fps`) toont je grafische instellingen. Dat is GEEN
-  fps-teller in een balk. Andere stukjes (tassen vol, durability) bestaan als losse meldingen. Niet nagelopen welke.
-- Voor wie: N + V. Spel: F + M. Werk: middel (AFGELEID).
 
 ### Speltips (speelkaarten) nagekeken tegen 12.1.7 — proef met 3 specs (Sparring, 14 dec) — ✅ JA (Rob via Sparring 14-12: *"3. Ja"*) · GEBOUWD 14 dec, wacht op test (TESTLIJST "14 dec (speelkaarten 12.1.7)")
 - Holy Paladin, Unholy DK, Outlaw: ronde A + B (Opus), verslagen in `docs/speltips_1217/`.
