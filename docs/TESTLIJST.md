@@ -35,6 +35,15 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 23 dec (quests bij de dungeon-ingang en de dropteller) — FOREVER, spel HERSTARTEN (nieuwe bestanden)
+- [ ] Typ `/mh dungeons entrance test`. Er komt een melding bovenin beeld: "Dungeonquests over" (Engels: "Dungeon quests left") met de dungeon, het aantal, en hoeveel daarvan in je log staan of op te halen zijn.
+- [ ] Klik op de melding: de questlijst van die dungeon gaat open.
+- [ ] Loop naar de ingang van een dungeon van jouw level. Vlak bij de ingang komt dezelfde melding, één keer. Blijf je daar, of ga je naar binnen en weer naar buiten, dan komt hij niet nog eens.
+- [ ] Komt hij niet: typ daar `/mh dungeons entrance` en stuur een screenshot van de chat. Dat zegt hoe ver je bent en waarom.
+- [ ] Rechtsklik op de melding: "zet dit uit". In Stille hulpjes, bij Leveling, staat "Quests over bij een dungeon-ingang" dan uit.
+- [ ] Loot een gewone mob en typ `/mh bosses loot`. Er staat dat dit wezen geen baas uit de gids is. Dan werkt het lezen.
+- [ ] Loot een dungeonbaas en open `/mh bosses`, klik zijn naam open. Onder zijn loot staat "Gevallen bij jouw kills (1): ..." (Engels: "Dropped in your kills (1): ..."). Helemaal onderaan staat dat dit je eigen telling is.
+
 ## 23 dec (geld voor je volgende trainerbezoeken) — FOREVER, `/reload` is genoeg
 - [ ] Typ `/mh trainer`. Onder de spells die je nu kunt leren staat een blok "Genoeg geld voor je volgende bezoeken?" (Engels: "Enough money for your next visits?") met maximaal 3 levels. Per level: hoeveel spells, de prijs, en in groen wat je overhoudt of in rood wat je tekortkomt.
 - [ ] Daaronder een grijze zin (dit rekent met je geld van nu) en een regel over riding: ongeveer 100 goud, en hoeveel je nog moet sparen.

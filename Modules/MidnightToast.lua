@@ -669,7 +669,8 @@ function ns.ShowNextMidnightToast()
 	-- summary switch), else all toasts. Hiding goes through the normal dismiss, so the queue moves on.
 	if _G.MidnightHelperToast then
 		_G.MidnightHelperToast._mhSwitchOff = {
-			var = spec.switchVar or "mh_toasts", label = "toast",
+			-- switchQuiet (23 Dec 2026, WoW Forever): a switch of the Quiet helpers page instead of a Settings entry
+			var = not spec.switchQuiet and (spec.switchVar or "mh_toasts") or nil, quiet = spec.switchQuiet, label = "toast",
 			hide = function()
 				if ns.DismissMidnightToast then
 					ns.DismissMidnightToast()

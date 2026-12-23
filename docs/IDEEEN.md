@@ -2277,13 +2277,14 @@ lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met d
   hebt (tas + bank, ForeverCrates.lua punt 1); nieuw is het overzicht over álle kratten en de Favor.
 - Stand: wacht tot idee 1 af is.
 
-### Forever: dungeon-ingang — "je hebt nog N quests hier" + eigen dropteller (idee 3 uit Gulli_by) — ✅ JA, LATER
+### Forever: dungeon-ingang — "je hebt nog N quests hier" + eigen dropteller (idee 3 uit Gulli_by) — ✅ JA · GEBOUWD 23 dec · wacht op Robs test
 - Bron: Rob 28 nov (via Sparring 28-11), letterlijk: *"Ja, ik begin met 1 en met 2 en 3 gaan we zeker nog doen."* Spel: F.
   Voor wie: N. Alleen het idee van Gulli (GPLv3).
 - Wat: bij de ingang van een dungeon een melding "je hebt nog N quests voor deze dungeon" (MH kent de dungeonquests al:
   Dungeons & group → Quests), en een eigen dropteller: hoe vaak een item viel uit jouw eigen kills (geen dropkans van een
   ander, zoals "Your loot (N kills)" bij rares).
-- Stand: wacht tot idee 1 af is.
+- Stand: GEBOUWD 23 dec (Bouwchat 23-12), nu op Robs *"Ik volg sowieso jouw advies, dus ga voorlopig maar door en toon maar
+  initiatief."* (via Sparring 21-12). Test: TESTLIJST "23 dec (quests bij de dungeon-ingang en de dropteller)".
 
 ### Forever: klein sleepbaar schermpje met je volgorde (vooral lage levels) — ✅ JA + GEBOUWD 28 nov
 - Bron: Rob 28 nov (via Sparring 28-11), letterlijk: *"Kan er een klein schermpje komen wat links in de hoek komt of zo,

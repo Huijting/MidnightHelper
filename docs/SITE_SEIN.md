@@ -28,6 +28,15 @@ toont). "Getest" is geen stand: wat Rob in het spel testte, staat in "Speler zie
 
 ---
 
+## 23 dec 2026 — quests over bij een dungeon-ingang, en je eigen dropteller per baas
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Speler ziet:    Bij de ingang van een dungeon één rustige melding: hoeveel quests hij er nog voor heeft, in zijn log of op te halen. Klik opent de lijst. In de boss guide staat onder een baas wat er bij zijn eigen kills viel, geteld vanaf nu, zonder dropkans.
+- Knoplabels:     FDENT_TITLE, FDENT_SW, FBL_LINE_FMT
+- Commando's:     /mh dungeons entrance, /mh dungeons entrance test, /mh bosses loot (diagnose)
+- Spel:           Forever
+
 ## 23 dec 2026 — trainer: genoeg geld voor je volgende bezoeken, en sparen voor riding
 - Tag + commit:   geen tag
 - Status:         alleen op main

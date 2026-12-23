@@ -235,7 +235,7 @@ local function Collect(key)
 				n.total = n.total + 1
 				shown[pairKey] = shown[pairKey] or e.q
 			end
-			out[#out + 1] = { e = e, st = st, why = why }
+			out[#out + 1] = { e = e, st = st, why = why, prevOk = not e.prev or PrevDone(e.prev) }
 		end
 	end
 	return out, n, true
@@ -311,6 +311,36 @@ function ns.ForeverDungeonQuestCounts(key)
 	local _, n, has = Collect(key)
 	if not has or n.total == 0 then
 		return nil
+	end
+	return n
+end
+
+--- 23 Dec 2026 (ForeverDungeonEntrance.lua): what is left for this dungeon that you can do now. log = in your log and not
+--- finished, now = to pick up, inside = you get it inside. Left out: ready (finished, only to hand in), level (QuestieDB
+--- says you are too low), later (chain). unknown = to pick up or inside, but MH cannot see its level.
+function ns.ForeverDungeonQuestsLeft(key)
+	local n = { log = 0, now = 0, inside = 0, ready = 0, level = 0, later = 0, unknown = 0 }
+	local mine = UnitLevel and UnitLevel("player") or 1
+	for _, it in ipairs((Collect(key))) do
+		local st = it.st
+		if st == "log" then
+			local f = C_QuestLog and C_QuestLog.IsComplete
+			local ok, fin = pcall(f or function() end, it.e.q)
+			st = ok and fin == true and "ready" or "log"
+		elseif st == "inside" and not it.prevOk then
+			st = "later"
+		end
+		if st == "now" or st == "inside" then
+			local min = ns.ForeverQuestieMinLevel and ns.ForeverQuestieMinLevel(it.e.q)
+			if min and min > mine then
+				st = "level"
+			elseif not min then
+				n.unknown = n.unknown + 1
+			end
+		end
+		if n[st or ""] then
+			n[st] = n[st] + 1
+		end
 	end
 	return n
 end

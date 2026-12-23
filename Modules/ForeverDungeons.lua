@@ -634,6 +634,12 @@ function ns.ForeverDungeonsSlash(arg)
 		ns.ForeverDungeonQuestsSlash(qArg)
 		return
 	end
+	-- 23 Dec 2026: /mh dungeons entrance [test [KEY]] (ForeverDungeonEntrance.lua).
+	local eArg = arg == "entrance" and "" or arg:match("^entrance%s+(.+)$")
+	if eArg and ns.ForeverDungeonEntranceSlash then
+		ns.ForeverDungeonEntranceSlash(eArg)
+		return
+	end
 	if arg == "check" or arg == "why" then
 		local level = UnitLevel and UnitLevel("player") or 1
 		local fits, web = Fits(level), 0

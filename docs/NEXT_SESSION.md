@@ -1,5 +1,29 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 23 dec (Bouwchat 23-12) — quests over bij de dungeon-ingang + eigen dropteller per baas GEBOUWD (alleen Forever), wacht op Robs test
+Idee 3 uit Gulli_by (Robs ja van 28 nov, IDEEEN; alleen het idee, Gulli is GPLv3). Alleen op main; geen release, tag of
+upload. Twee nieuwe bestanden in `MidnightHelper_Camelot.toc`, dus het spel moet herstart worden.
+- `ForeverDungeonEntrance.lua`: elke 4 s de afstand tot de ingangen uit `ns.FOREVER_DUNGEONS`. Binnen 80 yards (40 in een
+  hoofdstad) één toast, 15 s; klik = de questlijst, bij meer dungeons op één plek de pagina Dungeons & group. Eén keer per
+  bezoek (bezoek voorbij op 250 yards), en niet nog eens binnen 30 minuten. Niet in gevecht, dood of op een vlucht.
+- Wat telt: `ns.ForeverDungeonQuestsLeft(key)` in `ForeverDungeonQuests.lua`: in je log en nog niet af, op te halen, of in de
+  dungeon te krijgen. Niet: andere kant of class, klaar om in te leveren, later in een reeks.
+- Level: onze data heeft geen questlevels. Met QuestieDB erbij leest MH `requiredLevel` live (`ns.ForeverQuestieMinLevel`)
+  en telt te hoge quests niet mee; zonder QuestieDB staat er een grijze zin dat MH het niet kan zien.
+- Eigen keuzes: een dungeon meer dan 2 levels te hoog, of een die je ontgroeid bent IN een hoofdstad (Ragefire, Stockade,
+  Hall of Thanes: daar loop je steeds langs), telt alleen wat al in je log staat.
+- `ForeverBossLoot.lua`: bij LOOT_OPENED per lijk één kill en per item één keer, in `ns.db.foreverBossLoot`. In de boss
+  guide onder de baas: "Dropped in your kills (N): ...", plus één zin onderaan (telt vanaf nu, alleen je eigen lootvenster,
+  geen dropkans). Een lijk met alleen geld telt ook als kill. Loot uit een kist telt niet: die hoort niet bij een baas.
+- Schakelaar FDENT_SW in Stille hulpjes (Leveling), standaard aan; rechtsklik op de toast zet hem ook uit
+  (`switchQuiet`, nieuw in `MidnightToast.lua`).
+- Diagnose: `/mh dungeons entrance [test [KEY]]` en `/mh bosses loot` (noemt ook gewone mobs: zo zie je of het lezen werkt).
+- GEMETEN (proef buiten het spel, echte data): alle regels hierboven; 64 tellingen dungeon x factie gelijk aan een tweede
+  telling; teksten in 7 clienttalen aanwezig met dezelfde %-tekens.
+- NIET gemeten: niets in het spel gezien. Vooral: geeft de kaart een plek binnen in een berg of grot (Blackrock, Wailing
+  Caverns, Deadmines), kloppen 80/40 yards, en geeft Forever `GetLootSourceInfo`.
+- Teksten FDENT_* / FBL_*: eigen vertalingen.
+
 ## ▶▶▶ 23 dec (Bouwchat 23-12) — trainer: geld voor je volgende bezoeken + sparen voor riding GEBOUWD (alleen Forever), wacht op Robs test
 Robs eigen idee van 10 dec (IDEEEN); het "wanneer is nu" kwam van Sparring 21-12 op zijn *"Ik volg sowieso jouw advies, dus
 ga voorlopig maar door en toon maar initiatief."* Alleen op main; geen release, tag of upload.

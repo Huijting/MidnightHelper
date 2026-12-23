@@ -499,6 +499,17 @@ function ns.ForeverQuestieNpcPlace(npc, prefer)
 	return s.m, s.x, s.y, NpcNameOf(L, npc), "QuestieDB"
 end
 
+--- 23 Dec 2026: the level a quest asks for (questMeta.lua field 4, requiredLevel, GEMETEN in QuestieDB on disk), read live;
+--- nil when QuestieDB cannot be read or does not know the quest.
+function ns.ForeverQuestieMinLevel(q)
+	local L = type(q) == "number" and Live()
+	if not L then
+		return nil
+	end
+	local ok, v = pcall(L.Quest.Get, q, "requiredLevel")
+	return ok and type(v) == "number" and v or nil
+end
+
 --- True when QuestieDB knows this NPC only inside an instance: every spawn is its (-1, -1) "inside" mark. GEMETEN 23 Nov
 --- 2026 on Vorrel Sengutz (3981, Scarlet Monastery): that is how it stores a giver who stands in the dungeon, so there is
 --- no place for an arrow, but the row can say "inside". nil when MH has its own place or QuestieDB cannot be read.

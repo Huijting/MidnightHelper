@@ -293,6 +293,9 @@ Modules\ForeverTime.lua
 # Dungeon quests: pick these up first, who gives them, Show the way (Rob, 21 Nov 2026, via sparring: "2 en 1, doe maar").
 Modules\ForeverDungeonQuestsData.lua
 Modules\ForeverDungeonQuests.lua
+# At a dungeon's entrance: quests left for it; and what your own boss kills dropped (Rob, 28 Nov + 23 Dec 2026, via Sparring).
+Modules\ForeverDungeonEntrance.lua
+Modules\ForeverBossLoot.lua
 # "New in this version: your choice" instead of the changelog when there is something to choose (Rob, 12 Nov 2026, via sparring: "Ja, bouw het (Recommended)").
 Modules\NewChoices.lua
 # "Your characters": every character of this account on one row (Rob, 12 Nov 2026, via sparring: "De vijf van het advies, bouwen (Recommended)").

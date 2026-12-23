@@ -1486,6 +1486,11 @@ local QUIET = {
 	Q("FCRATE_SW", "FCRATE_SW_DESC", {
 		get = function() return ns.IsForeverCratesOn and ns.IsForeverCratesOn() end,
 		set = function(on) if ns.SetForeverCrates then ns.SetForeverCrates(on) end end }),
+	-- 23 Dec 2026 (Rob, 28 Nov: "met 2 en 3 gaan we zeker nog doen"): quests left, at a dungeon's entrance
+	-- (ForeverDungeonEntrance.lua). On by default.
+	Q("FDENT_SW", "FDENT_SW_DESC", {
+		get = function() return ns.IsForeverEntranceOn and ns.IsForeverEntranceOn() end,
+		set = function(on) if ns.SetForeverEntrance then ns.SetForeverEntrance(on) end end }),
 	{ head = "FOV_Q_HEAD_TOOLTIPS" },
 	PROF_SWITCHES[1], -- Used for / never usable / quest item
 	-- 25 Nov 2026 (Rob via Sparring: "Kun je het voor beide versies maken"): your other characters in recipe and

@@ -7464,6 +7464,18 @@ ns._mhLocales.enUS = {
 	FDQ_CLASS = "class quest",
 	FDQ_ARROW_FMT = "arrow set to %s (%s) for \"%s\".",
 	FDQ_NOTE = "From Zygor's dungeon quest guides; places not yet checked in the game. Quest levels are not in our data.",
+	-- 23 Dec 2026: quests left at a dungeon entrance + the own drop counter for bosses
+	FDENT_TITLE = "Dungeon quests left",
+	FDENT_ROW_FMT = "%s: %d (%s)",
+	FDENT_LOG_FMT = "%d in your log",
+	FDENT_NOW_FMT = "%d to pick up",
+	FDENT_INSIDE_FMT = "%d inside the dungeon",
+	FDENT_LEVEL_NOTE = "Some may need a higher level; MH cannot see that.",
+	FDENT_CLICK = "Click: open the quest list",
+	FDENT_SW = "Quests left at a dungeon entrance",
+	FDENT_SW_DESC = "When you come to a dungeon's entrance: how many quests you still have for it, in your log or to pick up. Once per visit, never in combat, and nothing when there are none left.",
+	FBL_LINE_FMT = "Dropped in your kills (%d): %s",
+	FBL_NOTE = "\"Dropped in your kills\" is your own count, not a drop chance. MH counts from now on, and only what your own loot window shows.",
 	-- 14 Dec 2026 (idea 5 of 9, Rob via Sparring 14-12: "Ehm, alle 9"): share this dungeon's quests from your log.
 	FDQ_SHARE_FMT = "Share with group (%d)",
 	FDQ_SHARE_TIP = "Offers these quests from your log to your group, one by one:",

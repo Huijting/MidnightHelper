@@ -400,6 +400,8 @@ local function IsWarning(k)
 	return s:find("^Do not") ~= nil or s:find("^Don't") ~= nil or s:find("^Never") ~= nil
 end
 
+local DROPS_MAX = 8 -- items named in "Dropped in your kills"
+
 --- The whole text for one dungeon (one font string: simple, and it wraps).
 --- With `split`, the loot is left out of the text and comes back as a second value: a list of { item = id, text = line }
 --- plus the note line as a third. The window draws those as rows of their own, so each item gets the game's tooltip
@@ -624,6 +626,20 @@ function ns.ForeverDungeonGuideText(map, split)
 				LootBlock(l, false)
 			end
 		end
+		-- 23 Dec 2026: what your own kills of this boss dropped (ForeverBossLoot.lua). Nothing counted yet = no line.
+		local kills, drops = nil, nil
+		if ns.ForeverBossLootOf then
+			kills, drops = ns.ForeverBossLootOf(b)
+		end
+		if kills and #drops > 0 then
+			local t = {}
+			for j = 1, math.min(#drops, DROPS_MAX) do
+				local it = drops[j]
+				t[j] = ItemColor(it.id) .. (ItemName(it.id) or ("#" .. it.id)) .. "|r" .. (it.n > 1 and (" ×" .. it.n) or "")
+			end
+			add("note", ns:L("FBL_LINE_FMT"):format(kills, table.concat(t, ", "))
+				.. (#drops > DROPS_MAX and (" " .. ns:L("FRANK_HOME_MORE_FMT"):format(#drops - DROPS_MAX)) or ""))
+		end
 	end
 	curPart, curOwner = nil, nil -- what follows belongs to no wing and no boss: it shows on every tab
 	if #lootRest > 0 then
@@ -636,6 +652,9 @@ function ns.ForeverDungeonGuideText(map, split)
 	if anyLoot then
 		note = "|cff9d9d9d" .. ns:L("FDG_LOOT_NOTE") .. "|r"
 		add("foot", note)
+	end
+	if ns.ForeverBossLootOf and #(g.bosses or {}) > 0 then
+		add("foot", "|cff9d9d9d" .. ns:L("FBL_NOTE") .. "|r")
 	end
 	-- First value: the whole page as plain text (one line per block), for anything that wants the text alone.
 	local plain = {}
@@ -2011,6 +2030,10 @@ function ns.ForeverDungeonGuideSlash(arg)
 		if ns.ForeverRoomMeterSummary then
 			print("  " .. ns.ForeverRoomMeterSummary() .. " (details: /mh bosses rooms)")
 		end
+		return
+	end
+	if arg == "loot" and ns.ForeverBossLootSlash then
+		ns.ForeverBossLootSlash() -- 23 Dec 2026: the own drop counter (ForeverBossLoot.lua)
 		return
 	end
 	if arg == "runs" or arg == "runs reset" then
