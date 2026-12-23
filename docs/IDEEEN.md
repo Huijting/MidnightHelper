@@ -53,8 +53,8 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ### Infobalk in één regel, zoals de ForeverCoop-balk (Rob, 14 dec) — ✅ JA, ontwerp B (Rob via Sparring 21-12, letterlijk: *"Ik volg sowieso jouw advies, dus ga voorlopig maar door en toon maar initiatief."*) · GEBOUWD 23 dec · wacht op Robs test
 - 23 dec: Rob zag hem, `/mh infobar` werkt (via Sparring 21-12). De rest van de testpunten staat nog open.
-- 23 dec, klikbaar, Rob (via Sparring 21-12), letterlijk: *"We hebben die infobar nu. Kunnen we de dingen die erop zijn klikbaar maken, zoals level 31, 22%?"* ✅ GEBOUWD 23 dec (klus 16) · wacht op Robs test. Test: TESTLIJST "23 dec (infobalk klikbaar + schakelaars + kratten)".
-- Kan niet: reparateur zoeken in Midnight. MH kent daar geen reparateurs; een klik op gear doet daar niets.
+- 23 dec, klikbaar, Rob (via Sparring 21-12), letterlijk: *"We hebben die infobar nu. Kunnen we de dingen die erop zijn klikbaar maken, zoals level 31, 22%?"* ✅ GEBOUWD 23 dec (klus 16) · Forever getest door Rob 23 dec: *"klikken werkt, geen foutmelding in gevecht (getest in forever)"* · Midnight wacht op Robs test. Test: TESTLIJST "23 dec (infobalk klikbaar + schakelaars + kratten)".
+- Kan niet: reparateur zoeken in Midnight. MH kent daar geen reparateurs. Een klik op gear opent daar sinds klus 18 (23 dec) het karaktervenster.
 - Zijn ja was het antwoord op: "Zal ik de bouwchat (1) infobalk B laten bouwen, standaard uit, en (2) het venster 'Volgende baas' voor Twinmap?"
 - Gebouwd: `Modules/InfoBar.lua`, beide spellen, standaard uit. Test: TESTLIJST "23 dec (infobalk van Midnight Helper)".
 - Bron: Rob via Sparring 14-12 (2), letterlijk: *"deze vind ik wel leuk :)"* en *"ja maak er maar een idee van"*.

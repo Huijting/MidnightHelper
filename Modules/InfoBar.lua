@@ -10,9 +10,10 @@ local _, ns = ...
 	  - Drag it anywhere (it remembers its place), Shift+scroll or the setting for the size, right-click for the switch.
 	  - In a fight it fades (or hides, or stays: a setting) and never catches a click.
 	  - The bar itself is not secure, so showing, hiding and fading it in a fight is allowed.
-	  - 23 Dec 2026 (Rob: "Kunnen we de dingen die erop zijn klikbaar maken"): a click on gear sets the arrow to the nearest
-	    repairer (Forever; Midnight Helper knows no repairers in Midnight). A click on the level opens the character window,
-	    a click on the bags the bags. Those two go through a SECURE button that clicks the game's own button: opening them
+	  - 23 Dec 2026 (Rob: "Kunnen we de dingen die erop zijn klikbaar maken"): a click on the level opens the character
+	    window, a click on the bags the bags. A click on gear sets the arrow to the nearest repairer in Forever; Midnight
+	    Helper knows no repairers in Midnight, so there it opens the character window too.
+	    The windows open through a SECURE button that clicks the game's own button: opening them
 	    from our own code taints the player's health bar (ToggleCharacter, measured 25 Nov) and the bag buttons
 	    (OpenAllBags, docs/API_WATCH.md, issue #910). The secure buttons hang on UIParent, never on the bar, are placed
 	    outside fights only, and a state driver hides them in a fight.
@@ -36,7 +37,7 @@ ns.InfoBarSizeBounds = { min = MIN_SIZE, max = MAX_SIZE, default = 1 }
 local bar
 local inFight = false
 local Refresh
-local PlaceClicks -- the secure buttons over the level and the bags
+local PlaceClicks -- the secure buttons over the parts that open a window of the game
 
 --------------------------------------------------------------------------------
 -- What the player chose: ns.db.infoBar = { on, size, fight, pos, show = { <part> = bool } }
@@ -270,8 +271,7 @@ end
 local PARTS = {
 	{ id = "level", icon = 0, read = ReadLevel, name = "INFOBAR_P_LEVEL", click = "INFOBAR_CLICK_LEVEL",
 		target = "CharacterMicroButton", keys = { "TOGGLECHARACTER0" }, isOpen = CharacterOpen },
-	{ id = "gear", icon = 1, read = ReadGear, name = "INFOBAR_P_GEAR", click = ns.IS_FOREVER and "INFOBAR_CLICK_GEAR" or nil,
-		noClick = not ns.IS_FOREVER and "INFOBAR_GEAR_NOREPAIR" or nil, run = ns.IS_FOREVER and GoRepair or nil },
+	{ id = "gear", icon = 1, read = ReadGear, name = "INFOBAR_P_GEAR" }, -- its click: just below, it differs per game
 	{ id = "bags", icon = 2, read = ReadBags, name = "INFOBAR_P_BAGS", click = "INFOBAR_CLICK_BAGS",
 		target = "MainMenuBarBackpackButton", keys = { "OPENALLBAGS", "TOGGLEBACKPACK" }, isOpen = BagsOpen },
 	{ id = "gold", icon = 3, read = ReadGold, name = "INFOBAR_P_GOLD" },
@@ -279,6 +279,16 @@ local PARTS = {
 	{ id = "fps", icon = 5, read = ReadFps, name = "INFOBAR_P_FPS", moving = true },
 	{ id = "ping", icon = 6, read = ReadPing, name = "INFOBAR_P_PING", moving = true },
 }
+for _, p in ipairs(PARTS) do
+	if p.id == "gear" then
+		if ns.IS_FOREVER then
+			p.click, p.run = "INFOBAR_CLICK_GEAR", GoRepair
+		else
+			p.click, p.target = "INFOBAR_CLICK_LEVEL", "CharacterMicroButton"
+			p.keys, p.isOpen = { "TOGGLECHARACTER0" }, CharacterOpen
+		end
+	end
+end
 local ICON_COUNT = 8
 
 --------------------------------------------------------------------------------
@@ -389,8 +399,6 @@ local function ShowTip(p)
 			GameTooltip:AddLine(ns:L(p.click) .. key, 0.5, 1, 0.5, true)
 		elseif p.click then
 			GameTooltip:AddLine(ns:L("INFOBAR_NOCLICK") .. key, 1, 0.65, 0.24, true)
-		elseif p.noClick then
-			GameTooltip:AddLine(ns:L(p.noClick), 0.7, 0.7, 0.7, true)
 		end
 		GameTooltip:AddLine(" ")
 	end
@@ -741,12 +749,10 @@ local function ClickText(p, w)
 	if p.run then
 		return "sets the arrow to the nearest repairer" .. (lastClick[p.id] and ("; clicked, " .. (ns.ForeverRepairWhy
 			and ns.ForeverRepairWhy() or "no answer")) or "; not clicked yet")
-	elseif p.noClick then
-		return "nothing: Midnight Helper knows no repairers in this game"
 	elseif not p.target then
 		return "nothing"
 	end
-	local what = p.id == "level" and "opens the character window" or "opens the bags"
+	local what = p.isOpen == CharacterOpen and "opens the character window" or "opens the bags"
 	local key = "; your key: " .. (KeyText(p) or "none")
 	if not w.click then
 		return ("does nothing now: %s%s"):format(w.clickWhy or "the button is made when the part is on the bar, outside a fight", key)

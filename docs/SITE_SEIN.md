@@ -181,7 +181,7 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 - Tag + commit:   geen tag
 - Status:         alleen op main
 - Mag op de site: nee (nog niet uit, nog niet door Rob getest)
-- Speler ziet:    een klein balkje dat je zelf neerzet, met level en XP, gear, vrije tasvakjes en goud. Coördinaten, fps en ping kunnen erbij. Standaard uit. In een gevecht wordt het vaag. Klik op level = je karakter, op tasvakjes = je tas, en in WoW Forever op gear = de pijl naar de dichtstbijzijnde reparateur.
+- Speler ziet:    een klein balkje dat je zelf neerzet, met level en XP, gear, vrije tasvakjes en goud. Coördinaten, fps en ping kunnen erbij. Standaard uit. In een gevecht wordt het vaag. Klik op level = je karakter, op tasvakjes = je tas. Klik op gear = in WoW Forever de pijl naar de dichtstbijzijnde reparateur *(klikken getest door Rob in Forever)*, in Midnight je karakter.
 - Knoplabels:     SETWIN_C_INFOBAR, SET_INFOBAR_TITLE
 - Commando's:     /mh infobar
 - Spel:           allebei

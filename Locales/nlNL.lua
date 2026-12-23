@@ -4418,7 +4418,6 @@ ns._mhLocales.nlNL = {
 	INFOBAR_CLICK_LEVEL = "Klik: opent je karaktervenster.",
 	INFOBAR_CLICK_BAGS = "Klik: opent je tassen. Shift+klik: allemaal tegelijk.",
 	INFOBAR_CLICK_GEAR = "Klik: de pijl wijst naar de dichtstbijzijnde handelaar die repareert.",
-	INFOBAR_GEAR_NOREPAIR = "Een klik doet hier niets: Midnight Helper kent de reparateurs in dit spel nog niet.",
 	INFOBAR_NOCLICK = "Klikken werkt nu even niet. Je eigen toets wel.",
 	INFOBAR_ON = "Infobalk aan. Sleep hem waar je hem wilt.",
 	INFOBAR_OFF = "Infobalk uit. Terug met /mh infobar",

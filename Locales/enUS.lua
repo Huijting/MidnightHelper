@@ -5410,7 +5410,6 @@ ns._mhLocales.enUS = {
 	INFOBAR_CLICK_LEVEL = "Click: opens your character window.",
 	INFOBAR_CLICK_BAGS = "Click: opens your bags. Shift+click: all of them at once.",
 	INFOBAR_CLICK_GEAR = "Click: the arrow points to the nearest vendor who repairs.",
-	INFOBAR_GEAR_NOREPAIR = "A click does nothing here: Midnight Helper does not know the repairers in this game yet.",
 	INFOBAR_NOCLICK = "Clicking does not work right now. Your own key does.",
 	INFOBAR_ON = "Info bar on. Drag it where you want it.",
 	INFOBAR_OFF = "Info bar off. Back with /mh infobar",

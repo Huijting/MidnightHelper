@@ -17,14 +17,15 @@ Klus 17 van Sparring 21-12. Alleen op main, alleen Forever. Geen nieuwe bestande
   opnieuw getest met de nieuwe bouwstenen: goed, op de bekende `SETWIN_OPEN_TIP` na (zie klus 14, alleen gebruikt in Forever).
 - NIET gemeten: niets in het spel gezien. Drie nieuwe teksten (FOV_G_WORLD, FOV_G_FIGHT, CMDLIST_SHORT_PROBE); vertalingen van ons.
 
-## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — infobalk klikbaar, twee schakelaars op de goede plek, kratten in twee groepen GEBOUWD, wacht op Robs blik
+## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — infobalk klikbaar (✅ Forever getest, Midnight open), twee schakelaars op de goede plek, kratten in twee groepen GEBOUWD
 Klus 16 van Sparring 21-12. Alleen op main. Geen nieuwe bestanden: `/reload` is genoeg.
 - **Infobalk** (`InfoBar.lua`, beide spellen): level opent je karakter, tasvakjes openen je tas, gear in Forever = de pijl naar de
   dichtstbijzijnde reparateur (`ns.ForeverRepairGoNearest`). Goud, coördinaten, fps en ping doen niets.
 - Level en tas gaan NIET via onze eigen code (`ToggleCharacter`/`OpenAllBags` geven taint, 25 nov). Over dat deel ligt een
   onzichtbare secure knop (naast UIParent, weg in een gevecht) die op de eigen knop van het spel klikt: `CharacterMicroButton` en
   `MainMenuBarBackpackButton`. Bestaat die knop niet, dan noemt de tooltip de toets. Plaatsen gebeurt alleen buiten een gevecht.
-- Midnight: MH kent daar geen reparateurs. Een klik op gear doet dus niets, en de tooltip zegt dat.
+- Midnight: MH kent daar geen reparateurs. Sinds klus 18 (23 dec) opent een klik op gear daar het karaktervenster, langs dezelfde
+  secure weg als level. Tooltip en `/mh infobar why` zeggen dat; de tekst INFOBAR_GEAR_NOREPAIR is weg in alle talen.
 - Losse tassen: een klik opent alleen de rugzak, Shift+klik alles (zo doet de knop van het spel het).
 - **Schakelaars**: infobalk staat nu ook op de pagina achter het tandwiel, kaart "Buttons & bars". `mh_quickBar` verhuisde in
   `/mh settings` naar On-screen buttons. De oude kaart heet nu "Minimap & auction house" (Forever: "Minimap").
@@ -32,7 +33,8 @@ Klus 16 van Sparring 21-12. Alleen op main. Geen nieuwe bestanden: `/reload` is 
   kratten waarvoor je alleen de spullen hebt. Ook in `/mh crates`. De afgekapte zin "you do not have this crate yet" is weg.
 - GEMETEN in Blizzards broncode: wat die twee knoppen doen. GEMETEN buiten het spel (nagemaakte vensters, beide spellen, 9
   talen): elk deel, slepen, Shift+scroll, rechtsklik, geen klik in een gevecht, breedte van de kratten-teksten.
-- AFGELEID: dat deze weg geen taint geeft. NIET gemeten: niets in het spel gezien. Vertalingen zijn van ons.
+- GETEST in Forever, Rob 23 dec (via Sparring 21-12), letterlijk: *"klikken werkt, geen foutmelding in gevecht (getest in forever)"*. Dat bewijst niets voor Midnight:
+  daar is "geen taint" nog AFGELEID en is er niets in het spel gezien. Vertalingen zijn van ons.
 
 ## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — Forever: paneel "What to press" op Twinmap + drie foutjes GEBOUWD, wacht op Robs blik
 Klus 15 van Sparring 21-12. Alleen Forever, alleen op main. Geen nieuwe bestanden: `/reload` is genoeg.

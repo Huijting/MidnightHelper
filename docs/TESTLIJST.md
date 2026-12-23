@@ -49,11 +49,15 @@ Typ `/mh` en klik op het tandwiel rechtsboven. Rechts onderaan staan de knoppen 
 
 ## 23 dec (infobalk klikbaar + schakelaars + kratten) — BEIDE SPELLEN, `/reload` is genoeg
 - [ ] Staat de balk uit? Typ `/mh infobar`. Ga met je muis over elk deel: het licht zacht op en de tooltip zegt wat een klik doet.
-- [ ] Klik op je level: je karaktervenster gaat open. Nog een klik: dicht.
-- [ ] Klik op je vrije tasvakjes: je tas gaat open. Gebruik je losse tassen? Dan opent een klik alleen de rugzak en Shift+klik alles.
-- [ ] Belangrijk: ga daarna een gevecht in. Doen je levensbalk en die van je target het gewoon, zonder foutmelding? Zie je er wel een, stuur een screenshot.
-- [ ] FOREVER: klik op je gear (het procent). De pijl wijst naar de dichtstbijzijnde reparateur.
-- [ ] MIDNIGHT: klik op je gear. Er gebeurt niets; de tooltip zegt dat MH daar geen reparateurs kent.
+✅ GETEST in FOREVER 23 dec (Rob via Sparring 21-12, letterlijk: *"klikken werkt, geen foutmelding in gevecht (getest in forever)"*). Voor Midnight bewijst dat niets; die punten staan hieronder open.
+- [x] FOREVER: klik op je level: je karaktervenster gaat open.
+- [x] FOREVER: klik op je vrije tasvakjes: je tas gaat open.
+- [x] FOREVER: klik op je gear (het procent). De pijl wijst naar de dichtstbijzijnde reparateur.
+- [x] FOREVER: ga daarna een gevecht in. Geen foutmelding.
+- [ ] MIDNIGHT: klik op je level: je karaktervenster gaat open. Nog een klik: dicht.
+- [ ] MIDNIGHT: klik op je gear (het procent): ook je karaktervenster gaat open. De tooltip zegt dat ook. (Nieuw, klus 18.)
+- [ ] MIDNIGHT: klik op je vrije tasvakjes: je tas gaat open. Gebruik je losse tassen? Dan opent een klik alleen de rugzak en Shift+klik alles.
+- [ ] MIDNIGHT, belangrijk: ga daarna een gevecht in. Doen je levensbalk en die van je target het gewoon, zonder foutmelding? Zie je er wel een, stuur een screenshot.
 - [ ] Sleep de balk aan het level of de tas, Shift+scroll erop en rechtsklik erop. Dat werkt allemaal nog.
 - [ ] In een gevecht klik je dwars door de balk heen.
 - [ ] Doet een klik niets? Typ `/mh infobar why` en stuur een screenshot van de chat.
