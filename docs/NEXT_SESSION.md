@@ -1,5 +1,28 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — Forever: paneel "What to press" op Twinmap + drie foutjes GEBOUWD, wacht op Robs blik
+Klus 15 van Sparring 21-12. Alleen Forever, alleen op main. Geen nieuwe bestanden: `/reload` is genoeg.
+- **Twinmap-paneel** (`ForeverTwinmap.lua`, tweede `Panel`, sleutel `press`). De inhoud komt uit `ns.ForeverOrderInfo()` in
+  `ForeverHowToPlay.lua`. Die gebruikt dezelfde `OrderData` als ons eigen paneel, dus er is geen tweede kopie van de logica.
+  Het werkt ook als ons eigen paneel uit staat.
+- Twinmap staat stil in een gevecht. Daarom: bij Keep on de HELE lijst (niet "wat je nu mist"), en de rol staat boven de volgorde.
+- Verversen: `ns.ForeverOrderPanelRefresh` zet alleen een vlag; de tik van 1 seconde kijkt dan, en verder elke 5 seconden
+  (toetsen hebben geen eigen seintje). Alleen als het paneel open staat en je niet vecht. Twinmap hoort het pas als er iets anders is.
+- `/mh twinmap` toont het paneel, de rol met de reden, en waarom het leeg is. De feed "Do this now" is NIET aangeraakt (Rob wil hem groot).
+- Weggelaten: de lange uitleg die bij ons alleen in een tooltip staat.
+- **Trainer** (`ForeverTrainer.lua`): 34 spells waarvan rang 1 een talent is (Insect Swarm, Pyroblast, Mortal Strike…) staan in
+  `TALENT_FIRST`. Hun hogere rangen krijgen bij het laden vanzelf `tal`. Heb je het talent niet, dan zie je ze nergens meer.
+  Ook nieuw: wacht rang 3 op rang 2 die zelf al wacht, dan staat er één regel in plaats van twee.
+- **Find-pagina** (`ForeverOverview.lua`): de twee knoppen delen de ruimte naar de lengte van hun tekst.
+- **3D-plaatje** (`ns.ForeverStyle.Beside`, voor de Boss guide én de rares): zoekt een plek die "Do this now" en What to press
+  niet bedekt. Is nergens plek, dan kiest hij de plek die het minst bedekt.
+- GEMETEN buiten het spel, echte modules: paneel 6600 schermen per taal (9 classes, 60 levels, 2 lay-outs, alle rollen) in 8
+  talen, 0 fouten tegen de grenzen van Twinmap, nooit leeg. Trainer: 0 regels "X: first X" zonder reden (eerst tientallen).
+  Talenten: DB2 TraitDefinition, build 1.60.1.71619. Knop Engels: letter 10, niet meer afgekapt; andere talen 10-13.
+- AFGELEID: Twinmap krijgt van elke spell het nummer. Of de app er een plaatje bij tekent, staat niet in zijn uitleg. Een rij heeft
+  geen eigen veld voor een plaatje. Rob moet kijken.
+- NIET gemeten: niets in het spel of in de Twinmap-app gezien.
+
 ## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — Forever: Stille hulpjes in de stijl van het instellingenvenster GEBOUWD, wacht op Robs blik
 Klus 14 van Sparring 21-12. Alleen Forever (het venster `/mh settings` zelf hoort er in beide spellen hetzelfde uit te zien).
 Alleen op main. Geen nieuwe bestanden, geen nieuwe teksten: `/reload` is genoeg.

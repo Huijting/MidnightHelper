@@ -568,13 +568,17 @@ local function BuildFindPage(f, x0, rightW)
 	cat.label = Label(cat, ns:L("FOV_LABEL_FIND"), "FOV_TIP_CARD_FIND")
 	-- 20 Nov 2026 (layout D step 3, mockup D_find.png): "What am I looking for? | Which city?" and a search field above
 	-- the list. MH remembers the last choice (ns.db.foreverFindMode), so no switch in Quiet helpers.
-	local half = math.floor((catW - 28) / 2)
+	-- 23 Dec 2026 (Rob's screenshot: "What am I lookin..."): shared out by the length of the two texts, not half and half.
+	local both = catW - 28
+	local len = strlenutf8 or string.len
+	local nWhat, nCity = len(ns:L("FOV_FIND_MODE_WHAT")), len(ns:L("FOV_FIND_MODE_CITY"))
+	local half = math.floor(both * math.max(0.35, math.min(0.65, nWhat / math.max(1, nWhat + nCity))))
 	cat.modeWhat = Button(cat, half)
 	cat.modeWhat:SetHeight(22)
 	cat.modeWhat:SetPoint("TOPLEFT", 12, -30)
 	cat.modeWhat:SetLabel(ns:L("FOV_FIND_MODE_WHAT"))
 	Tip(cat.modeWhat, ns:L("FOV_FIND_MODE_WHAT"), ns:L("FOV_TIP_FIND_MODE_WHAT"))
-	cat.modeCity = Button(cat, half)
+	cat.modeCity = Button(cat, both - half)
 	cat.modeCity:SetHeight(22)
 	cat.modeCity:SetPoint("LEFT", cat.modeWhat, "RIGHT", 4, 0)
 	cat.modeCity:SetLabel(ns:L("FOV_FIND_MODE_CITY"))

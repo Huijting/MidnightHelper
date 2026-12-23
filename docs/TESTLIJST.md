@@ -35,6 +35,17 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 23 dec (What to press op Twinmap + drie foutjes) — FOREVER, `/reload` is genoeg
+Voor de eerste vijf punten heb je de addon Twinmap én de Twinmap-app op je tweede scherm nodig.
+- [ ] In de Twinmap-app: Edit layout > Add panel > From your addons > "What to press" van Midnight Helper. Je ziet je rol, "Keep on", de volgorde met je toetsen en "When needed". Stuur een screenshot.
+- [ ] Staat er een plaatje bij de spells, of alleen de naam? Dat kon ik niet uitzoeken.
+- [ ] Vergelijk met What to press in het spel: zelfde volgorde en zelfde toetsen? Bij "Keep on" staat op Twinmap altijd de hele lijst. Dat hoort zo, want in een gevecht staat het stil.
+- [ ] Kies in het spel een andere rol (bijvoorbeeld Bear in plaats van Cat). Na een paar tellen staat die rol ook op Twinmap.
+- [ ] Is het paneel leeg of klopt er iets niet: typ `/mh twinmap` en stuur een screenshot van het stuk "Panel What to press".
+- [ ] Typ `/mh trainer` op je Druid. "Insect Swarm: first Insect Swarm" is weg als je dat talent niet hebt.
+- [ ] Open in het overzicht de pagina Find. Op de linkerknop staat nu de hele tekst "What am I looking for?". Is hij groot genoeg om te lezen?
+- [ ] Open `/mh bosses` met het venster "Do this now" ernaast. Ga met je muis over een baas: het 3D-plaatje ligt niet meer over "Do this now".
+
 ## 23 dec (Stille hulpjes in de nieuwe stijl) — FOREVER, `/reload` is genoeg
 - [ ] Typ `/mh` en klik op het tandwiel rechtsboven. De pagina "Stille hulpjes" (Engels: "Quiet helpers") heeft nu links 7 groepen met een plaatje en rechts kaarten met schuifjes, net als `/mh settings`. Is dit de sfeer die je bedoelde? Stuur een screenshot.
 - [ ] Ga met je muis over een schakelaar. De uitleg staat in de balk onderin.
@@ -93,8 +104,9 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 - [ ] Lever een volle krat in. Kreeg je hetzelfde aantal? Typ daarna `/mh crates` en stuur een screenshot van de chat. Bij die krat staat "paid to you" met wat je echt kreeg.
 
 ## 23 dec (quests bij de dungeon-ingang en de dropteller) — FOREVER, spel HERSTARTEN (nieuwe bestanden)
-- [ ] Typ `/mh dungeons entrance test`. Er komt een melding bovenin beeld: "Dungeonquests over" (Engels: "Dungeon quests left") met de dungeon, het aantal, en hoeveel daarvan in je log staan of op te halen zijn.
-- [ ] Klik op de melding: de questlijst van die dungeon gaat open.
+✅ GEZIEN 23 dec (Rob via Sparring 21-12: melding en klik naar de questlijst goed op zijn screenshots). Afgevinkt wat dat dekt; de rest blijft open.
+- [x] Typ `/mh dungeons entrance test`. Er komt een melding bovenin beeld: "Dungeonquests over" (Engels: "Dungeon quests left") met de dungeon, het aantal, en hoeveel daarvan in je log staan of op te halen zijn.
+- [x] Klik op de melding: de questlijst van die dungeon gaat open.
 - [ ] Loop naar de ingang van een dungeon van jouw level. Vlak bij de ingang komt dezelfde melding, één keer. Blijf je daar, of ga je naar binnen en weer naar buiten, dan komt hij niet nog eens.
 - [ ] Komt hij niet: typ daar `/mh dungeons entrance` en stuur een screenshot van de chat. Dat zegt hoe ver je bent en waarom.
 - [ ] Rechtsklik op de melding: "zet dit uit". In Stille hulpjes, groep "Tijdens het levelen", kaart "Routes & vliegen", staat "Quests over bij een dungeon-ingang" dan uit.
@@ -102,7 +114,8 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 - [ ] Loot een dungeonbaas en open `/mh bosses`, klik zijn naam open. Onder zijn loot staat "Gevallen bij jouw kills (1): ..." (Engels: "Dropped in your kills (1): ..."). Helemaal onderaan staat dat dit je eigen telling is.
 
 ## 23 dec (geld voor je volgende trainerbezoeken) — FOREVER, `/reload` is genoeg
-- [ ] Typ `/mh trainer`. Onder de spells die je nu kunt leren staat een blok "Genoeg geld voor je volgende bezoeken?" (Engels: "Enough money for your next visits?") met maximaal 3 levels. Per level: hoeveel spells, de prijs, en in groen wat je overhoudt of in rood wat je tekortkomt.
+✅ GEZIEN 23 dec (Rob via Sparring 21-12: de pagina met het geldplan staat er; Sparring rekende de bedragen na en ze kloppen). Afgevinkt wat dat dekt; de rest blijft open.
+- [x] Typ `/mh trainer`. Onder de spells die je nu kunt leren staat een blok "Genoeg geld voor je volgende bezoeken?" (Engels: "Enough money for your next visits?") met maximaal 3 levels. Per level: hoeveel spells, de prijs, en in groen wat je overhoudt of in rood wat je tekortkomt.
 - [ ] Daaronder een grijze zin (dit rekent met je geld van nu) en een regel over riding: ongeveer 100 goud, en hoeveel je nog moet sparen.
 - [ ] Vallen er teksten over elkaar of worden ze afgekapt? Stuur een screenshot.
 - [ ] Zet het vinkje "100 goud apart houden" aan (klikken op de woorden mag ook). De bedragen erboven veranderen meteen. Na `/reload` staat het vinkje nog aan.
@@ -125,8 +138,9 @@ Nodig: de addon Twinmap én de Twinmap-app op je tweede scherm.
 - [ ] Gaat er iets mis: typ `/mh twinmap` en stuur een screenshot van de chat (het stuk "Panel").
 
 ## 23 dec (infobalk van Midnight Helper) — MIDNIGHT én FOREVER (⚠️ nieuw bestand: spel HERSTARTEN)
+✅ GEZIEN 23 dec (Rob via Sparring 21-12: `/mh infobar` werkt). Afgevinkt wat dat dekt; de rest blijft open.
 - [ ] Na de herstart zie je géén nieuwe balk: hij staat standaard uit.
-- [ ] Typ `/mh infobar`. Midden boven op je scherm komt een klein balkje met vier plaatjes: level (met procent XP), gear, vrije tasvakjes en goud. Kloppen de getallen? Ziet het er goed uit? Stuur een screenshot.
+- [x] Typ `/mh infobar`. Midden boven op je scherm komt een klein balkje met vier plaatjes: level (met procent XP), gear, vrije tasvakjes en goud. Kloppen de getallen? Ziet het er goed uit? Stuur een screenshot.
 - [ ] Onder in het balkje loopt een dun lijntje mee met je XP. Op max level zie je geen procent en geen lijntje.
 - [ ] Sleep het balkje ergens anders heen. Doe Shift+scrollen erop: het wordt groter of kleiner. Typ `/reload`: plek en grootte zijn hetzelfde.
 - [ ] Ga in gevecht: het balkje wordt vaag en je klikt er dwars doorheen. Na het gevecht is het weer gewoon.
@@ -145,6 +159,7 @@ Nodig: de addon Twinmap én de Twinmap-app op je tweede scherm.
 - [ ] Alleen als je DaylightUI of een infobalk hebt: zie je de tekst in de balk? En bij de trainer, na het leren van een nieuwe rang, de losse knop?
 
 ## 23 dec (nieuw instellingenvenster) — MIDNIGHT én FOREVER (⚠️ nieuw bestand: spel HERSTARTEN)
+✅ GEZIEN 23 dec (Rob via Sparring 21-12: letterlijk *"supertof"*, en de schuifjes werken). Afgevinkt wat dat dekt; de rest blijft open.
 - [ ] Midnight: typ `/mh settings`. Er komt een nieuw venster: links groepen met een plaatje, rechts kaarten in twee rijen met schuifjes. Er is één zoekvak. Ziet het er goed uit? Vallen er teksten over elkaar? Stuur een screenshot.
 - [ ] Je oude keuzes staan er nog: kijk bij drie dingen die jij zelf hebt aangepast.
 - [ ] Klik op een schuifje: het gaat om en er komt een klein pijltje naast. Klik op het pijltje: het staat weer op aanbevolen. Doe het nog eens, maar nu met Ctrl+klik op de regel.
@@ -153,13 +168,14 @@ Nodig: de addon Twinmap én de Twinmap-app op je tweede scherm.
 - [ ] Typ "boss" in het zoekvak. Je ziet alleen wat past. Klik op "Open this group": je komt in die groep. Escape maakt eerst het zoekvak leeg.
 - [ ] Klik linksonder op "Set everything to recommended": er komt eerst een vraag. Klik No: er verandert niets.
 - [ ] Klik linksboven op "Back to Midnight Helper": het gewone MH-venster komt terug. Zoek daar een instelling en klik erop: het nieuwe venster springt naar die regel en de regel licht op.
-- [ ] Forever: typ `/mh settings`. Zelfde venster in koperkleur. De eerste groep heet "General" (taal, gear en meldingen samen).
+- [x] Forever: typ `/mh settings`. Zelfde venster in koperkleur. De eerste groep heet "General" (taal, gear en meldingen samen).
 - [ ] Forever: klik in het overzicht op de knop naar de instellingen. Het nieuwe venster gaat open, en "Back to Midnight Helper" brengt je terug naar het overzicht.
 
 ## 23 dec (Midnight Helper op het tweede scherm van Twinmap) — FOREVER (⚠️ nieuw bestand: spel HERSTARTEN)
+✅ GEZIEN 23 dec (Rob via Sparring 21-12: de feed "Do this now" werkt; hij wil hem groot houden). Afgevinkt wat dat dekt; de rest blijft open.
 Nodig: de addon Twinmap én de Twinmap-app op je tweede scherm. In een gevecht verandert er niets op dat scherm; dat hoort zo.
 - [ ] Typ in het spel `/mh twinmap`. In de chat staat: "Twinmap: loaded yes; signed up yes". Staat er "no": stuur een screenshot.
-- [ ] Twinmap-scherm: open het paneel Feeds, klik Choose en kies "Do this now" van Midnight Helper. Je ziet het eerste ding dat je nu kunt doen (bijvoorbeeld een nieuwe spell bij je trainer), met "+2" als er nog twee zijn. Klik je het open, dan staat de rest eronder.
+- [x] Twinmap-scherm: open het paneel Feeds, klik Choose en kies "Do this now" van Midnight Helper. Je ziet het eerste ding dat je nu kunt doen (bijvoorbeeld een nieuwe spell bij je trainer), met "+2" als er nog twee zijn. Klik je het open, dan staat de rest eronder.
 - [ ] Vergelijk met het kleine "Do this now"-venster van MH in het spel: staan dezelfde dingen erin? Staan prijzen er goed (met g, s en c)?
 - [ ] Doe één ding van de lijst (leer een spell). Na een paar tellen verandert de tekst op het Twinmap-scherm mee.
 - [ ] Ga buiten in een gewone zone staan en typ `/mh goto 50 50`: de MH-pijl wijst naar het midden van de zone. Op de kaart van Twinmap (dezelfde zone) staat daar een teken. Zie je niets: kijk bij de kaart onder Filters of "Route arrow target" aan staat. Stond dat uit? Zeg het.

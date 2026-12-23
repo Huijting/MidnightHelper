@@ -396,8 +396,7 @@ function ns.ForeverRareModelHover(owner, npc, name)
 	local f = hoverFrame
 	local token = hoverToken
 	local win = TopWindow(owner) or owner
-	f:ClearAllPoints()
-	f:SetPoint("TOPLEFT", win, "TOPRIGHT", 6, -40)
+	ns.ForeverStyle.Beside(f, win)
 	f.name:SetText(name or "")
 	if SetRareModel(f.m, npc, function()
 		return token == hoverToken and f:IsShown()

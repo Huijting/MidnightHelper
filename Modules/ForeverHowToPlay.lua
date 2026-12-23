@@ -4065,7 +4065,7 @@ local function EarlyBlock(token, opt)
 						end)
 					end
 					if okN and type(nm) == "string" and nm ~= "" then
-						local k = { name = nm, en = "Instant Poison", tex = okT and tex or nil, short = ipShort or "",
+						local k = { name = nm, en = "Instant Poison", item = e[1], tex = okT and tex or nil, short = ipShort or "",
 							code = "D", label = ipRaw and KeyText(ipRaw) or ns:L("FTRAIN_BLOCK_D") }
 						keep[#keep + 1] = k.name .. " (**" .. k.label .. "**)" .. KeepNoteText(k.en, form)
 						if data then
@@ -5273,6 +5273,15 @@ local function RoleView(token, lvl)
 	return i, "your button"
 end
 
+--- A role's short name in the player's language ("Bear"), as its button's tooltip says it.
+local function RoleLabel(token, i)
+	local tr = Translated()
+	local trList = tr and tr.ROLES and tr.ROLES[token]
+	local r = ROLES[token] and ROLES[token][i]
+	local title = (trList and trList[i] and trList[i].title) or (r and r.title) or "?"
+	return title:match("^(.-)%s*[:：]") or title
+end
+
 --- The buttons to draw: { { i = role index, label = short title, icon = file id } }, or nil under 2 playable roles.
 RoleButtonList = function(token, lvl)
 	-- under 10 every character gets the class's own early block (28 Nov 2026, Rob), so no buttons there; GEMETEN in the
@@ -5280,13 +5289,10 @@ RoleButtonList = function(token, lvl)
 	if not ns.IsForeverOrderRoleButtonsOn() or not ROLE_BUTTONS[token] or (tonumber(lvl) or 0) < 10 then
 		return nil
 	end
-	local tr = Translated()
-	local trList = tr and tr.ROLES and tr.ROLES[token]
 	local out = {}
 	for _, i in ipairs(ROLE_BUTTONS[token]) do
 		if RoleViewPlayable(token, i, lvl) then
-			local title = (trList and trList[i] and trList[i].title) or ROLES[token][i].title or "?"
-			out[#out + 1] = { i = i, label = (title:match("^(.-)%s*[:：]") or title),
+			out[#out + 1] = { i = i, label = RoleLabel(token, i),
 				icon = ROLE_ICONS[token] and ROLE_ICONS[token][i] or 134400 }
 		end
 	end
@@ -5609,6 +5615,27 @@ local function ShortSitu(text, ks)
 		words = words + 1
 	end
 	return words > SITU_REST_WORDS and text or q
+end
+
+--- The panel's headers for this data: Keep on, the order row, the "N or more enemies" row (nil without one). The panel
+--- itself and ns.ForeverOrderInfo (the second screen) both read them here.
+local function OrderHeads(data)
+	-- 1 Dec 2026 (Rob via Sparring: Battle Shout under "Keep on" read as "switch on and leave on"; "ja goed zo"):
+	-- stances, auras, forms, aspects and tracking stay on; any buff with a duration (Battle Shout 3 min, GEMETEN DB2
+	-- 71139 SpellMisc 6673 DurationIndex 25 = 180000 ms) gets "put back on when it runs out" in the header.
+	local renew = false
+	for _, k in ipairs(data.keep) do
+		if not KeepIsToggle(k.en) then
+			renew = true
+		end
+	end
+	local function noColon(s)
+		return (Clean(s):gsub("%s*:%s*$", ""))
+	end
+	-- 30 Nov 2026, klus 7: with a second row the first one says "1 enemy"
+	return ns:L(renew and "FORDER_H_KEEP_RENEW" or "FORDER_H_KEEP"),
+		noColon(ns:L(data.seq2 and "FHOWTO_EARLY_ORDER1" or "FHOWTO_EARLY_ORDER")),
+		data.seq2 and #data.seq2 > 0 and noColon(ns:L("FHOWTO_EARLY_ORDER_AOE_FMT"):format(data.seq2min or 2)) or nil
 end
 
 local function PoolFS(f, i, role, size, color)
@@ -5997,16 +6024,8 @@ local function LayoutIcons(f, data)
 		f.roleBtn[j]:Hide()
 	end
 	local keyFmt = ns:L("FHOWTO_EARLY_NEXT_KEY_FMT")
+	local headKeep, headOrder, headOrder2 = OrderHeads(data)
 	if #data.keep > 0 then
-		-- 1 Dec 2026 (Rob via Sparring: Battle Shout under "Keep on" read as "switch on and leave on"; "ja goed zo"):
-		-- stances, auras, forms, aspects and tracking stay on; any buff with a duration (Battle Shout 3 min, GEMETEN DB2
-		-- 71139 SpellMisc 6673 DurationIndex 25 = 180000 ms) gets "put back on when it runs out" in the header.
-		local renew = false
-		for _, k in ipairs(data.keep) do
-			if not KeepIsToggle(k.en) then
-				renew = true
-			end
-		end
 		-- only what is not on you now (true = seen on you; false or unreadable = shown)
 		local miss = {}
 		for _, k in ipairs(data.keep) do
@@ -6015,8 +6034,7 @@ local function LayoutIcons(f, data)
 			end
 		end
 		data.keepMissing = #miss -- for /mh order why
-		local folded = foldHeader("keep", ns:L(renew and "FORDER_H_KEEP_RENEW" or "FORDER_H_KEEP"), ns:L("FORDER_H_KEEP"),
-			#miss)
+		local folded = foldHeader("keep", headKeep, ns:L("FORDER_H_KEEP"), #miss)
 		if not folded then
 			if #miss == 0 then
 				para("|TInterface\\RaidFrame\\ReadyCheck-Ready:14:14|t " .. ns:L("FORDER_KEEP_ALLON"), 12, th.text)
@@ -6064,8 +6082,7 @@ local function LayoutIcons(f, data)
 		y = y - (OP_ICON + 4)
 	end
 	if #data.seq > 0 then
-		-- 30 Nov 2026, klus 7: with a second row the first one says "1 enemy"
-		header((Clean(ns:L(data.seq2 and "FHOWTO_EARLY_ORDER1" or "FHOWTO_EARLY_ORDER")):gsub("%s*:%s*$", "")))
+		header(headOrder)
 		iconRow(data.seq)
 		if data.auto then
 			para(Clean(data.auto), 11, th.dim)
@@ -6075,8 +6092,8 @@ local function LayoutIcons(f, data)
 		end
 		y = y - 3
 	end
-	if data.seq2 and #data.seq2 > 0 then
-		header((Clean(ns:L("FHOWTO_EARLY_ORDER_AOE_FMT"):format(data.seq2min or 2)):gsub("%s*:%s*$", "")))
+	if headOrder2 then
+		header(headOrder2)
 		iconRow(data.seq2)
 		y = y - 3
 	end
@@ -6184,6 +6201,78 @@ local function PanelHeight(f)
 	return math.max(40, (f.head:GetStringHeight() or 12) + (f.body:GetStringHeight() or 12) + 22)
 end
 
+--- What the panel says for this character now, worked out once for whoever shows it: our own panel and the second screen.
+--- @return data (EarlyBlock's keys plus the role), body text or nil, why there is none, why this role
+local function OrderData(token, early)
+	local data = {}
+	-- 4 Dec 2026: the role buttons (RoleView / RoleButtonList)
+	local lvl = UnitLevel and UnitLevel("player") or 1
+	local view, viewWhy = RoleView(token, lvl)
+	data.roleView, data.roleToken = view, token
+	local body, why = OrderPanelLines(token, early, data, view)
+	return data, body, why, viewWhy
+end
+
+--- 23 Dec 2026 (Rob via Sparring 21-12: "ik zou graag what to press erbij willen :)"): the same content for Twinmap's
+--- second screen (ForeverTwinmap.lua), as plain rows; also when our own panel is off. Keep on is the WHOLE list here, not
+--- "what you miss now": that screen stands still in a fight, and a buff that runs out there would stay hidden.
+--- @return { level, title, role, auto, keepTitle, keep, orders, notes, situTitle, situ, foot, text } or nil and why.
+---   A row = { name, spell = id, item = id, key, note }; a situ = { text, rows }; `text` only when nothing reads as keys.
+function ns.ForeverOrderInfo()
+	local token = PlayerToken()
+	if not token then
+		return nil, "no class yet"
+	end
+	local data, body, why, viewWhy = OrderData(token)
+	if not body then
+		return nil, why
+	end
+	local lvl = UnitLevel and UnitLevel("player") or 1
+	local out = { level = lvl, title = ns:L("FORDER_TITLE_FMT"):format(lvl), roleWhy = viewWhy, auto = not data.roleView,
+		role = data.roleShown and RoleLabel(token, data.roleShown) or nil, keep = {}, orders = {}, notes = {}, situ = {},
+		foot = {} }
+	if not data.seq or #data.seq + #data.keep + #data.situ == 0 then
+		out.text = Clean(body)
+		return out
+	end
+	local function rows(list)
+		local r = {}
+		for i, k in ipairs(list or {}) do
+			r[i] = { name = k.name, spell = type(k.show) == "number" and k.show or nil, item = k.item, key = k.label }
+		end
+		return r
+	end
+	local h1, h2
+	out.keepTitle, h1, h2 = OrderHeads(data)
+	out.keep = rows(data.keep)
+	for i, k in ipairs(data.keep) do
+		local note = Clean(KeepNoteText(k.en, data.form)):gsub("^%s+", "")
+		out.keep[i].note = note ~= "" and note or nil
+	end
+	if #data.seq > 0 then
+		out.orders[1] = { title = h1, rows = rows(data.seq) }
+	end
+	if h2 then
+		out.orders[#out.orders + 1] = { title = h2, rows = rows(data.seq2) }
+	end
+	if data.auto then
+		out.notes[1] = Clean(data.auto)
+	end
+	for _, n in ipairs(data.orderNotes or {}) do
+		out.notes[#out.notes + 1] = Clean(n)
+	end
+	out.situTitle = ns:L("FORDER_H_SITU")
+	for i, s in ipairs(data.situ) do
+		out.situ[i] = { text = Clean(s.text), rows = rows(s.ks) }
+	end
+	for _, key in ipairs({ "cq", "learn", "next" }) do
+		if data[key] then
+			out.foot[#out.foot + 1] = Clean(data[key])
+		end
+	end
+	return out
+end
+
 local function OrderPanelUpdate()
 	if not ns.IS_FOREVER then
 		opWhy = "Forever only"
@@ -6216,13 +6305,8 @@ local function OrderPanelUpdate()
 		end
 		return
 	end
-	local data = {}
-	-- 4 Dec 2026: the role buttons (RoleView / RoleButtonList)
-	local lvlNow = UnitLevel and UnitLevel("player") or 1
-	local view, viewWhy = RoleView(token, lvlNow)
-	data.roleView, data.roleToken = view, token
-	local body, why = OrderPanelLines(token, early, data, view)
-	data.roleBtns = RoleButtonList(token, lvlNow)
+	local data, body, why, viewWhy = OrderData(token, early)
+	data.roleBtns = RoleButtonList(token, UnitLevel and UnitLevel("player") or 1)
 	opRoleWhy = ("role buttons: %s; shown role: %s (%s)"):format(
 		not ns.IsForeverOrderRoleButtonsOn() and "off (your choice)"
 			or (data.roleBtns and (#data.roleBtns .. " drawn") or "none (under level 10, fewer than 2 roles playable now, or not this class)"),
@@ -6394,6 +6478,9 @@ function ns.ForeverOrderPanelRefresh()
 	local ok, err = pcall(OrderPanelUpdate)
 	if not ok then
 		opWhy = "error: " .. tostring(err)
+	end
+	if ns.ForeverTwinmapOrderChanged then
+		ns.ForeverTwinmapOrderChanged() -- only a flag: the second screen looks again when it is free
 	end
 end
 

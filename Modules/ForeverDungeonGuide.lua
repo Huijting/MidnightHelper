@@ -729,8 +729,7 @@ local function ShowModel(b)
 	end
 	modelToken = modelToken + 1
 	local token = modelToken
-	f:ClearAllPoints()
-	f:SetPoint("TOPLEFT", win, "TOPRIGHT", 6, -40)
+	ns.ForeverStyle.Beside(f, win)
 	f.name:SetText(BossName(b))
 	local function apply()
 		f.m:ClearModel()

@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 23 dec 2026 — Forever: What to press op je tweede scherm (Twinmap)
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Speler ziet:    Heb je Twinmap, dan kun je daar een paneel "What to press" toevoegen: je volgorde met je toetsen, wat je aan laat staan en wat je indrukt als het nodig is. In een gevecht staat het stil. Verder: de trainerlijst toont geen rangen meer van talenten die je niet hebt.
+- Knoplabels:     FORDER_BTN
+- Commando's:     /mh twinmap, /mh trainer
+- Spel:           Forever
+
 ## 23 dec 2026 — Forever: de pagina Stille hulpjes in de stijl van het nieuwe instellingenvenster
 - Tag + commit:   geen tag
 - Status:         alleen op main

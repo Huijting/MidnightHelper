@@ -26,6 +26,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Paneel "What to press" op het tweede scherm van Twinmap (Forever; Rob, 23 dec) — ✅ JA (Rob via Sparring 21-12) · GEBOUWD 23 dec · wacht op Robs test
+- Robs woorden, bij een screenshot van de feed: *"ja, Do this now staat er nu bij zie screen, ik zou graag what to press erbij willen :)"*
+- De feed "Do this now" blijft zoals hij is. Rob: *"Ik vind die grote voor die sleeping bag eigenlijk best wel goed, want die valt echt super op, en die moeten we dus eigenlijk gebruiken."*
+- Gebouwd: `Modules/ForeverTwinmap.lua` + `ns.ForeverOrderInfo` in `Modules/ForeverHowToPlay.lua`. Test: TESTLIJST "23 dec (What to press op Twinmap + drie foutjes)".
+- Spel: F · Voor wie: N+V (AFGELEID), alleen wie Twinmap heeft.
+
 ### Forever: Stille hulpjes in dezelfde sfeer als het instellingenvenster (Rob, 23 dec) — ✅ JA (Rob via Sparring 21-12) · GEBOUWD 23 dec · wacht op Robs test
 - Robs woorden, na het zien van `/mh settings`: *"Ik vind het echt supertof uitzien. Alleen op een van de manieren had ik toch ook verwacht dat, wanneer ik op het tandwieltje wat Midnight Helper does Quietly for You doet, het ook in diezelfde sfeer was. Zo had ik het graag willen zien."*
 - Gebouwd: `Modules/ForeverOverview.lua` met de bouwstenen van `Modules/SettingsWindow.lua`. Test: TESTLIJST "23 dec (Stille hulpjes in de nieuwe stijl)".
@@ -45,6 +51,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Voor wie: N + V. Spel: F.
 
 ### Infobalk in één regel, zoals de ForeverCoop-balk (Rob, 14 dec) — ✅ JA, ontwerp B (Rob via Sparring 21-12, letterlijk: *"Ik volg sowieso jouw advies, dus ga voorlopig maar door en toon maar initiatief."*) · GEBOUWD 23 dec · wacht op Robs test
+- 23 dec: Rob zag hem, `/mh infobar` werkt (via Sparring 21-12). De rest van de testpunten staat nog open.
 - Zijn ja was het antwoord op: "Zal ik de bouwchat (1) infobalk B laten bouwen, standaard uit, en (2) het venster 'Volgende baas' voor Twinmap?"
 - Gebouwd: `Modules/InfoBar.lua`, beide spellen, standaard uit. Test: TESTLIJST "23 dec (infobalk van Midnight Helper)".
 - Bron: Rob via Sparring 14-12 (2), letterlijk: *"deze vind ik wel leuk :)"* en *"ja maak er maar een idee van"*.
@@ -70,6 +77,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Spel: F · Voor wie: N+V (AFGELEID), alleen wie een infobalk of zo'n vensteraddon heeft.
 
 ### Nieuw instellingenvenster: groepen, schuifjes en zoeken (Rob, 23 dec) — ✅ JA op BOUWEN (Rob via Sparring 21-12, letterlijk: *"B en met verbeteringen"*) · GEBOUWD 23 dec · wacht op Robs test
+- 23 dec: Rob zag het in Forever: *"supertof"*, schuifjes werken (via Sparring 21-12). Midnight nog niet gezien.
 - Robs woorden: *"Verder zit ik naar een filmpje te kijken over Daylight UI voor Wow Forever. Wat me vooral interesseert zijn de setup, de instellingen, dus de settings met aan- en uitschuifjes. Hoe gaaf dat eruit ziet. In plaats van een hele lange lijst. Veel beter georganiseerd."*
 - Wat: groepen links, alleen de gekozen groep rechts, verdeeld in kaarten (dungeon-groep: Bosses, Delves, Group & gear check, Tank, Other); schuifjes, schuifbalk, keuzeknop; zoekvak; pijltje "terug naar aanbevolen" bij wat veranderd is. Vergrootglas, inspringen/dimmen en Ctrl+klik blijven.
 - Zijn ja was het antwoord op: "Wordt het A of B? En mag de bouwchat het dan meteen bouwen, met mijn drie verbeteringen erbij?" De drie: één zoekvak; "Set everything to recommended" vraagt altijd eerst; in Forever kleine groepen samen.
@@ -473,6 +481,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Voor wie: N + V. Spel: F. Werk: groot (AFGELEID).
 
 ### Forever trainer: waarschuw voor geldtekort bij de volgende 2-3 trainerbezoeken + riding-spaargeld (idee van Rob uit Polestar, 10 dec) — ✅ JA (Rob via Sparring 21-12, letterlijk: *"Hebben we niets meer ??"* en *"Ik volg sowieso jouw advies, dus ga voorlopig maar door en toon maar initiatief."*) · GEBOUWD 23 dec · wacht op Robs test
+- 23 dec: Rob zag de pagina; de bedragen kloppen (nagerekend door Sparring 21-12). De rest van de testpunten staat nog open.
 - Gebouwd op de trainerpagina van het overzicht (`/mh trainer`). Het vinkje "100 goud apart houden" staat standaard UIT, per
   character. Test: TESTLIJST "23 dec (geld voor je volgende trainerbezoeken)".
 - Rob via Sparring 10-12, letterlijk: *"Wat ik zie, en dat is van Polestar, staat bij Class Training level 16: … Maar hij
@@ -822,7 +831,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - **23 dec:** het kan via de officiële deur van Twinmap (`TwinmapAPI.v1`, bèta), dus zonder eigen programma. Rob, letterlijk
   (via Sparring 21-12): *"Doe de kleine dingen nu. Ik moet de hele dag werken"*. Gebouwd in `Modules/ForeverTwinmap.lua`
   (alleen Forever): "Doe dit nu" als feed + het doel van onze pijl als teken op Twinmaps kaart. Diagnose `/mh twinmap`.
-  Nog niet gebouwd: bazenkaart, questroute, "Wat druk je in". Twinmap stuurt in een gevecht niets van andere addons.
+  Later op 23 dec ook "Wat druk je in" en "Volgende baas". Nog niet gebouwd: questroute. Rob: de feed werkt. Twinmap stuurt in een gevecht niets van andere addons.
 - Wat: een eigen MH-scherm buiten het spel, op een tweede monitor, zoals Twinmap. Toont "Doe dit nu" en "Wat druk je nu".
 - Rob koos optie B (eigen programma) en zei "maak een plan"; daarna, letterlijk (via Sparring 04-12): *"We pauzeren
   eventjes het Twinmap-idee, maar daar kom ik zeker later op terug, want ik vind het super gaaf."*
@@ -2294,6 +2303,7 @@ lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met d
   "23 dec (kratten: Favor en wat je nu kunt vullen)".
 
 ### Forever: dungeon-ingang — "je hebt nog N quests hier" + eigen dropteller (idee 3 uit Gulli_by) — ✅ JA · GEBOUWD 23 dec · wacht op Robs test
+- 23 dec: Rob zag de melding en de klik naar de questlijst (via Sparring 21-12). De dropteller staat nog open.
 - Bron: Rob 28 nov (via Sparring 28-11), letterlijk: *"Ja, ik begin met 1 en met 2 en 3 gaan we zeker nog doen."* Spel: F.
   Voor wie: N. Alleen het idee van Gulli (GPLv3).
 - Wat: bij de ingang van een dungeon een melding "je hebt nog N quests voor deze dungeon" (MH kent de dungeonquests al:

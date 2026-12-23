@@ -19,6 +19,7 @@ local _, ns = ...
 	  S.Button(parent, w)        a button with :SetLabel(t) and :SetActive(bool)
 	  S.SpellButton(parent, size)               a spell icon with the spell's own tooltip (set .tipSpell)
 	  S.Circle(parent, layerSub)                a round texture (mask)
+	  S.Beside(f, win)           puts a hover picture beside a window, where it covers no other small window of ours
 	  S.Scroll(card, top, bottom, step)          scrolling area with a slim thumb (Shift+wheel stays the window's)
 	  S.Format(body)             **bold** → gold, "- " lines → bullets
 	  S.SpellName(id), S.SpellIcon(id), S.Place(zone, x, y)
@@ -310,6 +311,62 @@ function S.SpellButton(parent, size)
 	f.tex:SetTexCoord(0.08, 0.92, 0.08, 0.92)
 	S.Tip(f)
 	return f
+end
+
+-- 23 Dec 2026 (Rob's screenshot via Sparring 21-12: the boss in 3D lay over "Do this now"): the small windows of ours
+-- that stay on the screen, which a hover picture must not cover.
+local KEEP_FREE = { "MidnightHelperForeverDoNow", "MidnightHelperForeverOrderPanel" }
+
+--- Puts f (a child of UIParent) beside win: right of it as always, or the first place that covers none of KEEP_FREE and
+--- fits on the screen (right low, left, left low, above, under). No free place = the one that covers the least.
+function S.Beside(f, win)
+	f:ClearAllPoints()
+	f:SetPoint("TOPLEFT", win, "TOPRIGHT", 6, -40)
+	local function rect(r)
+		local ok, x, y, w, h = pcall(r.GetRect, r)
+		local s = r.GetEffectiveScale and r:GetEffectiveScale()
+		if ok and x and y and w and h and s then
+			return x * s, y * s, (x + w) * s, (y + h) * s
+		end
+	end
+	local x1, y1, x2, y2 = rect(win)
+	local _, _, sw, sh = rect(UIParent)
+	local s = f:GetEffectiveScale()
+	if not (x1 and sw and s and s > 0) then
+		return "right (no sizes to read)"
+	end
+	local busy = { { x1, y1, x2, y2 } }
+	for _, name in ipairs(KEEP_FREE) do
+		local o = _G[name]
+		if o and o ~= win and o.IsVisible and o:IsVisible() then
+			local a, b, c, d = rect(o)
+			if a then
+				busy[#busy + 1] = { a, b, c, d }
+			end
+		end
+	end
+	local w, h, gap, down = f:GetWidth() * s, f:GetHeight() * s, 6 * s, 40 * s
+	local best, bestCover
+	for _, p in ipairs({
+		{ "right", x2 + gap, y2 - down - h }, { "right low", x2 + gap, y1 },
+		{ "left", x1 - gap - w, y2 - down - h }, { "left low", x1 - gap - w, y1 },
+		{ "above", x1, y2 + gap }, { "under", x1, y1 - gap - h },
+	}) do
+		-- where it would really stand: the frame is clamped to the screen
+		local px = math.max(0, math.min(p[2], sw - w))
+		local py = math.max(0, math.min(p[3], sh - h))
+		local cover = 0
+		for _, o in ipairs(busy) do
+			cover = cover + math.max(0, math.min(px + w, o[3]) - math.max(px, o[1]))
+				* math.max(0, math.min(py + h, o[4]) - math.max(py, o[2]))
+		end
+		if not best or cover < bestCover - 1 then
+			best, bestCover = { p[1], px, py }, cover
+		end
+	end
+	f:ClearAllPoints()
+	f:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", best[2] / s, best[3] / s)
+	return best[1]
 end
 
 function S.Circle(parent, layerSub)

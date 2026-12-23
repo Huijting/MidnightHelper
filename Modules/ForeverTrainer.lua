@@ -191,6 +191,35 @@ local function KeyFor(token, name)
 	return nil
 end
 
+-- 23 Dec 2026 (Rob's screenshot via Sparring 21-12: "Insect Swarm: first Insect Swarm"). Rank 1 of these is a TALENT; the
+-- trainer only teaches the higher ranks, and the data said so for Lacerate alone. Now every row that builds on one gets
+-- its `tal`, so only who took the talent sees it (also in Coming up, Do this now and the money plan).
+-- GEMETEN: every `req` outside the trainer list (all nine classes) looked up in DB2 TraitDefinition, Forever 1.60.1.71619:
+-- these 34 are in it; the start and class-quest spells in the same question (Wrath, Cat Form, Holy Light ...) are not.
+local TALENT_FIRST = {}
+for _, id in ipairs({
+	5570, 407995, 408120, 1328617, -- Druid: Insect Swarm, Primal Bite, Wild Growth, Lacerate
+	19306, 1293241, 1299346, 1310687, -- Hunter: Counterattack, Summon Hawk, Trueshot Aura, Sniper Shot
+	11113, 11366, 11426, 400574, 1312002, 1326079, -- Mage: Blast Wave, Pyroblast, Ice Barrier, Arcane Blast, Ice Lance, Arcane Wrath
+	20375, 20925, 1310911, 1311606, -- Paladin: Seal of Command, Holy Shield, Light's Vigil, Holy Shock
+	15237, 15407, 401859, 402174, -- Priest: Holy Nova, Mind Flay, Prayer of Mending, Penance
+	399956, 1316709, -- Rogue: Mutilate, Death Mark
+	16190, 408521, -- Shaman: Mana Tide Totem, Riptide
+	17877, 18265, 412758, 1293817, -- Warlock: Shadowburn, Siphon Life, Incinerate, Conflagrate
+	12294, 23881, 23922, -- Warrior: Mortal Strike, Bloodthirst, Shield Slam
+}) do
+	TALENT_FIRST[id] = true
+end
+for _, list in pairs(DATA or {}) do
+	local talOf = {}
+	for _, e in ipairs(list) do -- in level order: a rank comes after the one it needs
+		for _, q in ipairs(e.req or {}) do
+			e.tal = e.tal or (TALENT_FIRST[q] and q) or talOf[q]
+		end
+		talOf[e.id] = e.tal
+	end
+end
+
 --- Everything the window and the check need, for this character at this level.
 local function Compute(level)
 	local token = Token()
@@ -253,6 +282,7 @@ local function Compute(level)
 		return true
 	end
 	local avail = {}
+	local waits = {} -- [spell id] = its name, for a row that already stands under "Needs something else first"
 	for _, e in ipairs(list) do
 		if not Fits(e) then
 			out.other = out.other + 1
@@ -272,7 +302,11 @@ local function Compute(level)
 					missing = r
 				end
 			end
-			if missing then
+			if missing and waits[missing] == e.n then
+				-- 23 Dec 2026: rank 3 waits for rank 2, which waits itself: rank 2's line says what comes first
+				waits[e.id] = e.n
+			elseif missing then
+				waits[e.id] = e.n
 				local nm
 				if C_Spell and C_Spell.GetSpellName then
 					local ok, n = pcall(C_Spell.GetSpellName, missing)

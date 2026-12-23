@@ -4,16 +4,19 @@ local _, ns = ...
 	ForeverTwinmap.lua — WoW Forever: MH on the second screen of Twinmap (only when the player has that addon).
 	Rob via Sparring 21-12, 23 Dec 2026, letterlijk: "Doe de kleine dingen nu. Ik moet de hele dag werken".
 
-	Three things, through Twinmap's own door for other addons (TwinmapAPI.v1, beta; docs/api.md of catubba/twinmap-forever):
+	Four things, through Twinmap's own door for other addons (TwinmapAPI.v1, beta; docs/api.md of catubba/twinmap-forever):
 	  - a feed "Do this now": the first to-do of ForeverDoNow.lua, the rest when the player opens it;
 	  - one mark on Twinmap's map: the place our route arrow points at now (NativeArrow.lua ns.GetActiveArrowLead);
 	  - a panel "Next boss" (Rob via Sparring 21-12, 23 Dec 2026: "Ik volg sowieso jouw advies, dus ga voorlopig maar door
 	    en toon maar initiatief."): in a dungeon the next boss, what he does, the tip, the line for your role and the list
-	    of bosses with what is dead (ForeverDungeonGuide.lua ns.ForeverGuideNextInfo).
+	    of bosses with what is dead (ForeverDungeonGuide.lua ns.ForeverGuideNextInfo);
+	  - a panel "What to press" (Rob via Sparring 21-12, 23 Dec 2026: "ja, Do this now staat er nu bij zie screen, ik zou
+	    graag what to press erbij willen :)"): our own panel's content (ForeverHowToPlay.lua ns.ForeverOrderInfo), as a
+	    cheat sheet: it stands still in a fight, so Keep on is the whole list there, and the role's name is on it.
 	Twinmap is GPL-3.0-only and MH is MIT: only its documented functions are called, no code of it is in here.
 
-	The player chooses all three in Twinmap itself (the feed under Feeds > Choose, the mark under the map's Filters, the
-	panel under Edit layout > Add panel > From your addons), so MH has no switch of its own. How to add the panel stands at
+	The player chooses all four in Twinmap itself (the feed under Feeds > Choose, the mark under the map's Filters, the
+	panels under Edit layout > Add panel > From your addons), so MH has no switch of its own. How to add the panel stands at
 	the foot of our boss guide, only while Twinmap is loaded and the panel was never opened (ns.ForeverTwinmapPanelHint). Twinmap sends nothing of other addons in a fight; what changed goes after it.
 	Without Twinmap, or with an API that changed, this file does nothing and raises no error: every call is fenced.
 	/mh twinmap = is Twinmap there, are we signed up, what goes out now, and why nothing does.
@@ -29,12 +32,18 @@ local MAX_TEXT = 600 -- signs in a panel's text block (api.md)
 local MARK_ICON = "Interface\\Icons\\INV_Misc_Map_01"
 
 local why = "not signed up yet (that happens at login)"
-local api, me, feed, marks, panel
-local feedWhy, marksWhy, panelWhy = "not made", "not made", "not made"
+local MAX_NOTE = 200 -- signs in a row's note (api.md)
+local PRESS_EVERY = 5 -- seconds: keys on your bars have no signal of ours, so then we look again (as our own panel does)
+local api, me, feed, marks, panel, press
+local feedWhy, marksWhy, panelWhy, pressWhy = "not made", "not made", "not made", "not made"
 local lastInfo -- the newest list of ForeverDoNow.lua, handed over by its Update
 local lastTarget -- the arrow target Twinmap was last told about
 local lastSign -- the state of the dungeon Twinmap was last told about
 local builds = 0 -- how often Twinmap asked for the panel this session
+local pressBuilds = 0 -- the same for What to press
+local pressInfo, pressNo = nil, "not looked yet" -- the last answer of ns.ForeverOrderInfo
+local pressAt, pressSign -- when that was, and what Twinmap was last told about
+local pressDirty = true -- something of it may have changed (ns.ForeverTwinmapOrderChanged)
 
 --- Plain text. Twinmap takes pictures out of a text, so a price in coins would arrive as bare numbers ("1 20 5"): the
 --- coins become the client's own letters first.
@@ -151,12 +160,12 @@ local function BuildMarks(map)
 	return { { key = "arrow", x = t.x, y = t.y, title = t.name } }
 end
 
---- At most MAX_TEXT signs, cut on a whole UTF-8 sign.
-local function Cut(s)
+--- At most `most` signs (MAX_TEXT), cut on a whole UTF-8 sign.
+local function Cut(s, most)
 	local n = 0
 	for at in s:gmatch("()[\1-\127\194-\244]") do
 		n = n + 1
-		if n == MAX_TEXT then
+		if n == (most or MAX_TEXT) then
 			return s:find("[\1-\127\194-\244]", at + 1) and (s:sub(1, at - 1) .. "…") or s
 		end
 	end
@@ -210,6 +219,131 @@ local function PanelBlocks()
 	end
 	blocks[#blocks + 1] = { type = "list", key = "bosses", rows = rows }
 	return blocks
+end
+
+--- The panel "What to press" as Twinmap blocks: a new list every time, {} = nothing to show.
+local function PressBlocks(info)
+	local blocks = {}
+	if not info then
+		return blocks
+	end
+	local function text(s, tone)
+		s = Clean(s)
+		if s then
+			blocks[#blocks + 1] = { type = "text", text = Cut(s), tone = tone }
+		end
+	end
+	-- The name goes along with the id: Twinmap shows it when it does not know the spell itself.
+	local function what(r)
+		local name = Clean(r.name) or "?"
+		return (r.item and { item = r.item, text = name }) or (r.spell and { spell = r.spell, text = name }) or name
+	end
+	local function list(key, title, rows)
+		if #rows > 0 then
+			blocks[#blocks + 1] = { type = "list", key = key, title = Clean(title), rows = rows }
+		end
+	end
+	local function spells(key, title, from)
+		local rows = {}
+		for i, r in ipairs(from) do
+			rows[i] = { key = key .. i, what = what(r), value = Clean(r.key), note = Clean(r.note) }
+		end
+		list(key, title, rows)
+	end
+	blocks[1] = { type = "heading", text = Clean(info.title) or "?" }
+	if info.role then
+		text(info.role .. (info.auto and (" (" .. ns:L("FORDER_ROLE_AUTO_WORD") .. ")") or ""), "accent")
+	end
+	if info.text then
+		text(info.text)
+		return blocks
+	end
+	spells("keep", info.keepTitle, info.keep)
+	for i, o in ipairs(info.orders) do
+		spells("order" .. i, o.title, o.rows)
+	end
+	for _, n in ipairs(info.notes) do
+		text(n)
+	end
+	-- A situation: its first spell, all its keys, and the whole sentence under it.
+	local rows, long = {}, {}
+	for i, s in ipairs(info.situ) do
+		local keys, line = {}, Clean(s.text)
+		for _, r in ipairs(s.rows) do
+			local key = Clean(r.key)
+			if key and keys[#keys] ~= key then
+				keys[#keys + 1] = key
+			end
+		end
+		if line and Cut(line, MAX_NOTE) ~= line then
+			long[#long + 1] = line -- too long for a note: as a text of its own under the list, never cut
+		elseif line and s.rows[1] then
+			rows[#rows + 1] = { key = "situ" .. i, what = what(s.rows[1]), value = Clean(table.concat(keys, ", ")), note = line }
+		elseif line then
+			rows[#rows + 1] = { key = "situ" .. i, what = line }
+		end
+	end
+	list("situ", info.situTitle, rows)
+	for _, s in ipairs(long) do
+		text(s)
+	end
+	for _, s in ipairs(info.foot) do
+		text(s, "dim")
+	end
+	return blocks
+end
+
+--- One text that differs when anything on the panel differs.
+local function PressSign(info, no)
+	if not info then
+		return "nothing: " .. tostring(no)
+	end
+	local out = { info.title, tostring(info.role), tostring(info.auto), tostring(info.text), tostring(info.keepTitle) }
+	local function add(rows)
+		for _, r in ipairs(rows) do
+			out[#out + 1] = ("%s=%s=%s=%s"):format(tostring(r.name), tostring(r.item or r.spell), tostring(r.key), tostring(r.note))
+		end
+	end
+	add(info.keep)
+	for _, o in ipairs(info.orders) do
+		out[#out + 1] = o.title
+		add(o.rows)
+	end
+	for _, n in ipairs(info.notes) do
+		out[#out + 1] = n
+	end
+	for _, s in ipairs(info.situ) do
+		out[#out + 1] = s.text
+		add(s.rows)
+	end
+	for _, s in ipairs(info.foot) do
+		out[#out + 1] = s
+	end
+	return table.concat(out, "\n")
+end
+
+--- Asks What to press again.
+local function PressRead()
+	pressDirty, pressAt = false, GetTime()
+	if not ns.ForeverOrderInfo then
+		pressInfo, pressNo = nil, "How you play is not loaded"
+		return
+	end
+	local ok, info, no = pcall(ns.ForeverOrderInfo)
+	pressInfo, pressNo = ok and info or nil, ok and no or ("error: " .. tostring(info))
+end
+
+--- Old enough to look again? Never in a fight: Twinmap sends nothing then, and what we have is what you went in with.
+local function PressStale()
+	if pressAt and InCombatLockdown and InCombatLockdown() then
+		return false
+	end
+	return pressDirty or not pressAt or GetTime() - pressAt >= PRESS_EVERY
+end
+
+--- ForeverHowToPlay.lua says that our own panel was drawn again: a level, a spell, a form, a role, your group.
+function ns.ForeverTwinmapOrderChanged()
+	pressDirty = true
 end
 
 --- How to add the panel, for the foot of our boss guide; nil without Twinmap, or once the panel was opened.
@@ -300,7 +434,20 @@ local function SignUp()
 			return (PanelBlocks())
 		end,
 	})
-	if (marks or panel) and C_Timer and C_Timer.NewTicker then
+	press, pressWhy = Make("panel", "Panel", "press", {
+		title = ns:L("FORDER_BTN"),
+		about = ns:L("FTWIN_PRESS_ABOUT"),
+		empty = ns:L("FTWIN_PRESS_EMPTY"),
+		build = function()
+			pressBuilds = pressBuilds + 1
+			if PressStale() then
+				PressRead()
+			end
+			pressSign = PressSign(pressInfo, pressNo)
+			return PressBlocks(pressInfo)
+		end,
+	})
+	if (marks or panel or press) and C_Timer and C_Timer.NewTicker then
 		-- The arrow has no event of its own; its target is a cached table, so a look a second costs next to nothing. The
 		-- dungeon goes the same way: one look sees a kill (both ways the guide sees one), a new role and a new place.
 		C_Timer.NewTicker(1, function()
@@ -309,6 +456,16 @@ local function SignUp()
 				if ok and sign ~= lastSign then
 					lastSign = sign
 					Ask(panel, "Changed")
+				end
+			end
+			-- What to press: only while the app shows it, at most once a second and only when something may have changed.
+			if press and PressStale() then
+				local ok, shown = Ask(press, "IsShown")
+				if not ok or shown then
+					PressRead()
+					if PressSign(pressInfo, pressNo) ~= pressSign then
+						Ask(press, "Changed")
+					end
 				end
 			end
 			local t = Target()
@@ -399,6 +556,34 @@ function ns.ForeverTwinmapSlash()
 		end
 	else
 		print("  Panel: " .. panelWhy)
+	end
+
+	if press then
+		print("  Panel What to press: " .. open(press, "add it in the app, Edit layout > Add panel > From your addons"))
+		print(("    Twinmap asked for it %d time(s) this session"):format(pressBuilds))
+		if PressStale() then
+			PressRead()
+		end
+		local ok, blocks = pcall(PressBlocks, pressInfo)
+		if not ok then
+			print("    error: " .. tostring(blocks))
+		elseif #blocks == 0 then
+			print("    nothing: " .. tostring(pressNo))
+		else
+			print(("    read %d s ago; role: %s (%s)"):format(math.floor(GetTime() - pressAt), tostring(pressInfo.role), tostring(pressInfo.roleWhy)))
+			for _, bl in ipairs(blocks) do
+				if bl.type ~= "list" then
+					print("    - " .. bl.text)
+				else
+					print("    " .. tostring(bl.title) .. ":")
+					for _, r in ipairs(bl.rows) do
+						print(("      %s  [%s]  %s"):format(type(r.what) == "table" and r.what.text or r.what, r.value or "", r.note or ""))
+					end
+				end
+			end
+		end
+	else
+		print("  Panel What to press: " .. pressWhy)
 	end
 	print("  What Twinmap itself has of us: /twinmap api")
 end
