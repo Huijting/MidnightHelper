@@ -1050,18 +1050,30 @@ end
 -- (a) one general line for every Discovery, (b) the exact task where we know it. The (b) facts come from mh-research
 -- (research chat, 9 Oct): Wowhead NPC 247420 comments, warcraft.wiki.gg, wow-professions - sources from 12.0.x, not yet
 -- confirmed for 12.1, so Rob checks at the cauldron (TESTLIJST). Recipe id 1230876 MEASURED in Rob's SavedVariables.
--- ⚠️ (a) matches the English word "Discovery" in Blizzard's source text, so on a non-English client only the (b) rows
--- show. The localized word is not measured.
+-- (a) looks for the word "Discovery" as this client writes it (23 Dec 2026; before, only the English word, so other
+-- languages never saw the line). MEASURED in wago DB2 12.1.7.71586: the source texts (SourceInfo) use the same word as the
+-- client's own BATTLE_PET_SOURCE_11 in every language; Russian writes a second word as well.
 local DISCOVERY_HOW = {
 	[1230876] = "CRAFTSHOP_DISC_MAGISTERS", -- Flask of the Magisters
 }
+
+local function IsDiscovery(source)
+	if source:find("Discovery", 1, true) then
+		return true
+	end
+	local word = BATTLE_PET_SOURCE_11
+	if type(word) == "string" and word ~= "" and source:find(word, 1, true) then
+		return true
+	end
+	return GetLocale() == "ruRU" and source:find("Открытие", 1, true) ~= nil
+end
 
 local function DiscoveryHow(e)
 	local key = e.recipeID and DISCOVERY_HOW[e.recipeID]
 	if key then
 		return L(key)
 	end
-	if e.source and e.source:find("Discovery", 1, true) then
+	if e.source and IsDiscovery(e.source) then
 		return L("CRAFTSHOP_DISCOVERY_HOW")
 	end
 end

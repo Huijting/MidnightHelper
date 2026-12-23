@@ -35,6 +35,13 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 23 dec (enchants op je bank tellen mee) — MIDNIGHT, `/reload` is genoeg
+- [ ] Dit is nieuw, ook in het Engels. Leg een enchantrol of gem die in de lijst van `/mh ready` staat op je bank. Typ daarna weer `/mh ready`: bij die regel staat "+1 op de bank" (Engels: "+1 in bank"), en je hoeft hem niet meer te kopen.
+
+## 23 dec (openbare spullen in andere talen) — BEIDE SPELLEN, `/reload` is genoeg
+- [ ] Heb je iets in je tas dat je kunt openen of leren (een kistje, een zakje crests, een recept)? MH biedt het nog aan zoals eerst. De fout zat alleen in andere talen; die kun jij niet zien.
+- [ ] Mist er iets? Typ `/mh open` en stuur een screenshot van de chat.
+
 ## 23 dec (boodschappenlijst in andere talen) — MIDNIGHT, `/reload` is genoeg
 - [ ] Typ `/mh ready`. Onder "Je gear" (het onderste deel) staan bij ontbrekende enchants en gems gewoon de namen, zoals eerst. Klik bij het auction house op zo'n regel: hij zoekt die naam en vindt hem. De fout zat alleen in andere talen; die kun jij niet zien.
 - [ ] Mist er niets op je gear? Typ dan `/mh enchants names`. In de chat staat per slot de naam en het item-nummer waarmee MH zoekt.

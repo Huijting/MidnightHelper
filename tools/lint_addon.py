@@ -763,6 +763,44 @@ def check_tooltip_secret_guard(root):
 check_tooltip_secret_guard.judged = 0
 
 
+_ENGLISH_TIP_RE = re.compile(
+    r"\b(?:text|lower|txt|t|left|clean|line|leftText)(?::lower\(\))?:(?:find|match)\(\s*\"([^\"]*)\"")
+# Known on 23 Dec 2026 (file, literal): the English rules an English client uses, or already sent to Rob as a proposal.
+_ENGLISH_TIP_KNOWN = {
+    ("Openables.lua", "use:"), ("Openables.lua", "open to"), ("Openables.lua", "collect%s+%d"),
+    ("Openables.lua", "teaches you"), ("Openables.lua", "knowledge"), ("Openables.lua", "study"),
+    ("Openables.lua", "read"), ("Openables.lua", "this appearance"), ("Openables.lua", "collection"),
+    ("Openables.lua", "have collected this appearance"),
+    ("VaultAdvisor.lua", "unique"),  # only after the client's own ITEM_UNIQUE
+}
+
+
+def _english_tip_words(line):
+    """The literals a Lua line compares tooltip text with, when they hold an English word of 3+ letters."""
+    code = line.split("--", 1)[0]
+    return [w for w in _ENGLISH_TIP_RE.findall(code) if re.search(r"[A-Za-z]{3}", re.sub(r"%.|\|[A-Za-z]\w*", "", w))]
+
+
+def check_english_tooltip_words(root):
+    """[36] (klus 10, Sparring 21-12, 23 Dec 2026). A module that reads tooltip lines (`leftText`) and compares one with a
+    fixed English word finds nothing on a German or French client: Openables.lua missed crest packs, study items and
+    mounts there. Use an id, item class or the client's own GlobalString. SOFT. Returns (hits, control_ok)."""
+    control_ok = (_english_tip_words('if lower:find("teaches you", 1, true) then') == ["teaches you"]
+                  and not _english_tip_words('if text:find(ITEM_OPENABLE, 1, true) then')
+                  and not _english_tip_words('local n = t:match("^(%d+)/(%d+)$")')
+                  and not _english_tip_words('-- lower:find("teaches you")'))
+    hits = []
+    for path in sorted(set(glob.glob(os.path.join(root, "*.lua")) + module_files(root))):
+        lines = read_lines(path)
+        if not any("leftText" in l for l in lines):
+            continue
+        for n, line in enumerate(lines, 1):
+            for w in _english_tip_words(line):
+                if (os.path.basename(path), w) not in _ENGLISH_TIP_KNOWN:
+                    hits.append((os.path.relpath(path, root).replace("\\", "/"), n, w))
+    return hits, control_ok
+
+
 def check_global_leaks(root):
     """[33] (code review A3, 5 Dec 2026): a name set at the top of a file without `local` lands in _G, where any other
     addon can overwrite it or be overwritten by it. Returns (hits, control_ok)."""
@@ -2213,6 +2251,18 @@ def main() -> int:
         hard += len(ts) + (0 if ts_ok else 1)
     except Exception as exc:  # noqa: BLE001
         print(f"\n[35] Tooltip secret guard: NOT CHECKED — {type(exc).__name__}: {exc}")
+        soft += 1
+
+    # [36] Tooltip text compared with a fixed English word (klus 10, 23 Dec 2026). SOFT.
+    try:
+        et, et_ok = check_english_tooltip_words(root)
+        print(f"\n[36] Tooltip text compared with a fixed English word (blind on other client languages): {len(et)}  "
+              f"(SOFT; control {'OK' if et_ok else 'FAILED'})")
+        for rel, n, w in et[:40]:
+            print(f"     SOFT  {rel}:{n}  \"{w}\"")
+        soft += (1 if et else 0) + (0 if et_ok else 1)
+    except Exception as exc:  # noqa: BLE001
+        print(f"\n[36] English tooltip words: NOT CHECKED — {type(exc).__name__}: {exc}")
         soft += 1
 
     print("=" * 70)

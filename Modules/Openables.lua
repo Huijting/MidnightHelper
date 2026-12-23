@@ -28,8 +28,7 @@ end
 -- | "knowledge" (professie-studie-item: "Use: Study to increase your X Knowledge by N")
 -- | "learn" ("Use: Teaches you …" — mount/pet/toy/recept, makkelijk te vergeten in je tas)
 -- | nil. Alle drie gebruik je met dezelfde klik (SecureActionButton item). De detectie is
--- tooltip-tekst-gebaseerd (Engelse client — Rob/testers spelen Engels); later te
--- lokaliseren indien nodig.
+-- tooltip-tekst-gebaseerd: Engels in SlotKind zelf, de andere talen via USE_WORDS (23 dec 2026).
 -- An UNMET requirement (wrong level, missing profession, wrong class, too little rep…)
 -- renders RED in the tooltip — language-independent, unlike matching "Requires …" text.
 -- We can't act on such an item, so it must not clutter the list (a Cooking recipe on a
@@ -74,6 +73,117 @@ local function IsLockedLine(text)
 	end
 	local bare = LOCKED:gsub("%s*%(.-%)%s*$", "")
 	return bare ~= "" and text == bare
+end
+
+-- What a "Use: ..." line says in the other client languages (23 Dec 2026; until then only the English words were known, so
+-- a German player was not offered a crest pack, a study item or an unlearned mount). MEASURED in Blizzard's own data per
+-- language, not translated by us: wago DB2 12.1.7.71586 and 1.60.1.71619, Spell and ItemSparse descriptions of the items
+-- the English words find. Lower case, plain text. string.lower does not touch accented or Russian letters: a first
+-- letter with an accent is left out or written as its capital, and the Russian words keep their capital. "#" = a number; the noun after it (the
+-- crest word) keeps potions out ("Fornisce 10 Intelletto", "Obtienes 10 p. de restitucion").
+-- English clients never read this table: their rules are the ones inside SlotKind, unchanged.
+local USE_WORDS = {
+	deDE = {
+		open = { "\195\150ffnen, um ", "\195\150ffnet die kiste, um " },
+		collect = { "sammelt #" },
+		learn = { "lehrt euch", "bildet euch " },
+		knowledge = { "studieren, um euer ", "studiert, um euer ", "studiert dies, um euer ", "lernt, um euer " },
+		appearance = { "diese vorlage eurer sammlung" },
+	},
+	frFR = {
+		open = { " ouvrir pour ", "ouvrez pour ", "ouvrez-la pour ", "ouvrez-le pour " },
+		collect = { "obtenez # \195\169cus", "obtient # \195\169cus", "cup\195\168re # \195\169cus" },
+		learn = { "vous apprend ", "vous apprenez \195\160 ", "vous enseigne " },
+		knowledge = { "vous \195\169tudiez afin d", "lisez pour en apprendre" },
+		appearance = { "cette apparence \195\160 votre collection" },
+	},
+	esES = {
+		open = { "brelo para ", "brela para ", "brelas para ", "abre esto para ", "lo abres para " },
+		collect = { "recoge # blason", "recoges # blason", "consigue # blason", "consigues # blason" },
+		learn = { "te ense\195\177a ", "ense\195\177a a confeccionar ", "ense\195\177a a hacer ", "ense\195\177a a encantar ",
+			"ense\195\177a a crear ", "ense\195\177a c\195\179mo ser ", "ense\195\177a primeros auxilios " },
+		knowledge = { "estudia para aumentar ", "estudias para aumentar " },
+		appearance = { "esta apariencia a tu colecci" },
+	},
+	esMX = {
+		open = { "abrir para ", "abre para ", "brela para ", "brelo para " },
+		collect = { "recolecta # emblema", "recolecta # crestalborada", "obtienes # emblema", "recoge # " },
+		learn = { "te ense\195\177a ", "ense\195\177a a encantar " },
+		knowledge = { "estudia para aumentar " },
+		appearance = { "esta apariencia a tu colecci" },
+	},
+	ptBR = {
+		open = { " abra para ", " abre para " },
+		collect = { "coleta # bras", "colete # bras", "obt\195\169m # bras" },
+		learn = { "ensina a ", "ensina voc\195\170 a ", "ensina como ", "ensina minera", "ensina primeiros cuidados " },
+		knowledge = { "estuda para aumentar " },
+		appearance = { "esta apar\195\170ncia \195\160 sua cole" },
+	},
+	itIT = {
+		open = { "all'apertura fornisce ", "da aprire per ", "apri per " },
+		collect = { "fornisce # emblem", "recupera # emblem" },
+		learn = { "ti insegna", "apprendi come " },
+		knowledge = { "da studiare per aumentare " },
+		appearance = { "questo aspetto alla tua collezione" },
+	},
+	ruRU = {
+		-- With the ": " of "Использование: ", so "Содержит" (contains) further on in a potion's text does not count.
+		open = { ": Содержит ", ": Открыть контейнер", ": Открыть, чтобы получить" },
+		collect = { ": Получить # герб", ": Получить # греб", ": Получить # %S+ герб", ": Получить # %S+ греб", ": Дает # греб" },
+		learn = { "Обучает ", "Обучение ", "Учит " },
+		knowledge = { "Изучить, повышая " },
+		appearance = { "эту иллюзию для трансмогрификации в" },
+	},
+}
+local LOCAL_WORDS = USE_WORDS[(GetLocale and GetLocale()) or "enUS"]
+
+local function HasWord(lower, words)
+	for _, w in ipairs(words) do
+		if w:find("#", 1, true) then
+			-- Only the words with a "#" are Lua patterns (the "%S+" in Russian = one word in between); the rest is plain text.
+			if lower:find((w:gsub("#", "%%d+"))) then
+				return true
+			end
+		elseif lower:find(w, 1, true) then
+			return true
+		end
+	end
+	return false
+end
+
+--- The same question as the English rules in SlotKind, for a client in another language.
+--- A line Blizzard left in English on such a client ("Benutzen: Teaches you how ...", GEMETEN in 9 to 157 items per
+--- language) keeps its English words, so those count here too.
+--- @return string|nil "openable" | "learn" | "knowledge" | "appearance"
+local function LocalUseKind(text, lower)
+	if not LOCAL_WORDS then
+		return nil
+	end
+	-- The client's own whole line for a cosmetic ("Use: Add this appearance to your Warband collection.").
+	if type(ITEM_COSMETIC_LEARN) == "string" and ITEM_COSMETIC_LEARN ~= "" and text:find(ITEM_COSMETIC_LEARN, 1, true) then
+		return "appearance"
+	end
+	local use = ITEM_SPELL_TRIGGER_ONUSE -- "Benutzen:", "Utiliser :", ...
+	if type(use) ~= "string" or use == "" or not text:find(use, 1, true) then
+		return nil
+	end
+	lower = lower:gsub("\194\160", " ") -- French writes a hard space between a number and its noun
+	if HasWord(lower, LOCAL_WORDS.open) or HasWord(lower, LOCAL_WORDS.collect) then
+		return "openable"
+	elseif HasWord(lower, LOCAL_WORDS.learn) or lower:find("teaches you", 1, true) then
+		return "learn"
+	elseif HasWord(lower, LOCAL_WORDS.knowledge) then
+		return "knowledge"
+	elseif HasWord(lower, LOCAL_WORDS.appearance) then
+		return "appearance"
+	end
+	return nil
+end
+
+--- "You've collected this appearance", as this client writes it (other languages only; see LocalUseKind).
+local function IsCollectedLine(text)
+	return LOCAL_WORDS ~= nil and (text == TRANSMOGRIFY_TOOLTIP_APPEARANCE_KNOWN
+		or text == TRANSMOGRIFY_TOOLTIP_ITEM_UNKNOWN_APPEARANCE_KNOWN)
 end
 
 local function SlotKind(bag, slot)
@@ -151,6 +261,15 @@ local function SlotKind(bag, slot)
 					and (lower:find("study", 1, true) or lower:find("read", 1, true)) then
 					kind = "knowledge"
 				end
+			end
+			local lk = LocalUseKind(text, lower) -- nil on an English client
+			if lk == "appearance" then
+				appearanceUse = appearanceUse or not equippable
+			elseif lk and not kind then
+				kind = lk
+			end
+			if IsCollectedLine(text) then
+				alreadyCollected = true
 			end
 			-- Cosmetic transmog appearance (collect-by-use). Track it like a learn item so it
 			-- isn't forgotten — but only while UNcollected (Rob's Void-Touched Winter Belt, 14
@@ -778,6 +897,7 @@ function ns.OpenablesSlash(arg)
 	print(P .. ("open: %s; %d to open now, %d locked (Pick Lock or a key first, not offered), %d for a higher level; in combat: %s"):format(
 		Enabled() and "on" or "off (/mh open on)", lastScan.open, lastScan.locked, lastScan.lowLevel,
 		tostring(InCombatLockdown and InCombatLockdown() or false)))
+	print(("  use-texts: %s"):format(LOCAL_WORDS and ("client language " .. GetLocale()) or "English words"))
 	if ns.PlayerDeadOrGhost and ns.PlayerDeadOrGhost() then
 		print("  button hidden: you are dead or a ghost (it comes back when you live again)")
 	end

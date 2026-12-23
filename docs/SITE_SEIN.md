@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 23 dec 2026 — openbare spullen herkend in elke taal, en enchants op de bank tellen mee
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Speler ziet:    Met een niet-Engelse client biedt MH nu ook crest-zakjes, leerboeken, studie-items en cosmetics aan om te openen of te leren. In de boodschappenlijst tellen enchants, armor kits en gems op je bank mee (Midnight, alle talen).
+- Knoplabels:     RAIDSHOP_IN_BANK_FMT
+- Commando's:     /mh open, /mh ready
+- Spel:           allebei (de boodschappenlijst alleen Midnight)
+
 ## 23 dec 2026 — boodschappenlijst zoekt in je eigen taal
 - Tag + commit:   geen tag
 - Status:         alleen op main

@@ -307,7 +307,7 @@ end
 
 --- One gear row of ns.GetGearShoppingRows: what you have and what is left to buy. By item id, every rank (until 23 Dec
 --- 2026 enchant scrolls were counted by their English name, so another client language never saw a bought scroll).
---- The bank only counts for kits and gems, as before.
+--- The bank counts for every row (enchant scrolls since 23 Dec 2026; before, only kits and gems), like the food above it.
 --- @return number have, number inMail, number inBank, number toBuy
 local function GearCounts(g)
 	local have = 0
@@ -316,7 +316,7 @@ local function GearCounts(g)
 		have = have + (ok and tonumber(n) or 0)
 	end
 	local inMail = MailCount(g.ids)
-	local inBank = g.iid and BankCount(g.ids) or 0
+	local inBank = BankCount(g.ids)
 	return have, inMail, inBank, math.max(0, (tonumber(g.need) or 0) - have - inMail - inBank)
 end
 

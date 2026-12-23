@@ -1,5 +1,28 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 23 dec (Bouwchat 23-12) — vaste Engelse speltekst: Openables, "Discovery" en rollen in de bank GEBOUWD, wacht op Robs blik
+Klus 10 van Sparring 21-12. Alleen op main; geen release. Geen nieuwe bestanden: `/reload` is genoeg.
+- `Openables.lua` (beide spellen): buiten het Engels herkende hij bijna alleen "rechtsklik om te openen". Nu ook crest-zakjes,
+  leerboeken, studie-items en cosmetics. Eerst de GlobalStrings van de client (`ITEM_SPELL_TRIGGER_ONUSE`,
+  `ITEM_COSMETIC_LEARN`, "al verzameld"); voor de rest woorden per taal in `USE_WORDS`, GEMETEN in Spell en ItemSparse.
+- GEMETEN (proef buiten het spel, DB2 12.1.7.71586 en 1.60.1.71619): Engels oud en nieuw gelijk (56240 + 7992 teksten).
+  Van wat Engels vindt (Midnight ~9877, Forever ~2300) vindt elke andere taal nu 99% of meer; dat was 0 tot 2.
+- Bekende resten: artefactboeken en "Collect 100 Dragon Isles Supplies" in enkele talen; in ru worden een paar items te
+  veel "openbaar" genoemd (spell 134923, 370384). In Forever fr/ru tellen meer spreukboeken als leerbaar dan in het Engels.
+- `/mh open` zegt nu ook in welke taal hij de teksten leest.
+- `CraftShoppingList.lua`: "Discovery" gaat via `BATTLE_PET_SOURCE_11` van de client (ru ook "Открытие"). Van 1175
+  bronteksten mist hij er 0 (es/esMX/pt/it) of 10 (de/fr/ru: de treatises).
+- `RaidShoppingList.lua`: rollen, kits en gems in de bank tellen mee, met "+N op de bank". Dit verandert Engels ook (bewust).
+  Proef: 9 gear-regels in 8 talen goed.
+- `lint_addon.py` [36], zacht: tooltiptekst vergeleken met een vast Engels woord. Bekende plekken staan in
+  `_ENGLISH_TIP_KNOWN`; repareer je er een, haal hem daar weg.
+- NIET gemeten: niets in het spel gezien, geen niet-Engelse client.
+- VOORSTEL, niet gebouwd (bij Sparring): TierSet ("Set:" → `ITEM_SET_BONUS`), DelveBossShowcase (verhaalvariant en queststap),
+  DelveChestData (kamernamen), DelveHistory (reserve via de tracker), VaultAdvisor ("Adventurer", "Token"/"Merit"),
+  Retrospective ("Falling"), Profession ("Dundun"), OmniumFolio (laatste reserve), ForeverWinterVeil (questtitel; datum vangt op).
+- VONDST, niet veranderd: in het Engels zoekt Openables naar "have collected this appearance", maar de client schrijft
+  "You've collected this appearance". Die regel raakt dus nooit (GEMETEN in GlobalStrings).
+
 ## ▶▶▶ 23 dec (Bouwchat 23-12) — boodschappenlijst: itemnamen in de taal van de speler HERSTELD (alleen Midnight), wacht op Robs blik
 Vondst van de site-chat, via Sparring 21-12 (klus 9). Alleen op main; geen release. Geen nieuwe bestanden: `/reload` is genoeg.
 - Fout: enchantrollen, armor kits en gems stonden in "Klaar voor de raid?" met hun Engelse naam. MH zocht er ook mee in het
@@ -16,8 +39,7 @@ Vondst van de site-chat, via Sparring 21-12 (klus 9). Alleen op main; geen relea
 - Diagnose: `/mh enchants names` toont per regel de naam, de item-id's, het aantal in je tas en de Engelse naam.
 - Nagelopen en in orde: ConsumablesPanel, GuideConsumables, CraftShoppingList en de Forever-modules halen itemnamen al op id op.
 - NIET gemeten: niets in het spel gezien, geen niet-Engelse client, en geen echte zoekopdracht in een auction house.
-- OPEN, niet gebouwd (gemeld aan Sparring): `Openables.lua` (beide spellen) herkent veel items aan Engelse tooltipwoorden;
-  `CraftShoppingList.lua` zoekt het Engelse woord "Discovery"; rollen in de bank tellen niet mee (was al zo, ook in het Engels).
+- De drie open punten van hier (Openables, "Discovery", rollen in de bank) zijn gebouwd: zie het blok hierboven.
 
 ## ▶▶▶ 23 dec (Bouwchat 23-12) — Gear check: enchantnaam in de taal van de speler HERSTELD (beide spellen), wacht op Robs blik
 Vondst van de site-chat, via Sparring 21-12 (klus 8). Alleen op main; geen release. Nieuw bestand `EnchantName.lua` in beide
