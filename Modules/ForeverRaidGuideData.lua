@@ -89,7 +89,7 @@ G[249] = {
 				"FDG_ONY_1_D1", -- phase 1: WT + IV + WH + fextra; Flame Breath 18435 front cone, Tail Sweep 15847 rear cone (TT)
 				"FDG_ONY_1_D2", -- 65% air, fireballs, whelps, fire line across the room: WT + WH + fextra (+ IV), Fireball 18392 TT
 				"FDG_ONY_1_D3", -- 40% lands, roar fears, cracks erupt: WT + IV + WH + fextra
-				"FDG_ONY_1_D4", -- Fear Ward / Tremor Totem on the tank in phase 3: WT + IV + WH + fextra
+				"FDG_ONY_1_D4", -- Fear Ward / Tremor Totem on the tank in phase 3: WT + IV + WH + fextra; totem = own party, 30 yd (DB2 8143/8146, 23 Dec A + B)
 				-- phase-2 guards: 11 Dec A only (guess). 16 Dec CONFIRMED by RAIDCHECK_ONY A + B (pullplan/NAG logs, Campfire,
 				-- conquestcapped, 5+ sources); not on every pull (B: ~70%) -> text says "can come in". guess removed.
 				"FDG_ONY_1_D5",
@@ -323,7 +323,7 @@ G[2981] = {
 		},
 		{ part = "FDGP_HY_LAST", npc = 250078, encounter = 3348, name = "Nythus the Dreambound",
 			does = {
-				"FDG_HY_12_D1", -- Unstable Dream 1270810 raid buff: TT + CC
+				"FDG_HY_12_D1", -- Unstable Dream 1270810 raid buff: TT + CC; +15% damage taken (DB2, 23 Dec A + B); haste 15% (TT) or 20% (DB2) -> no number
 				"FDG_HY_12_D2", -- Dreamless Waking 1270648: Nythus stunned, double damage (TT; phase also CC)
 				"FDG_HY_12_D3", -- Emerald Lightning 1270262: TT + MOB + WFB + WBF (B; was guess)
 			},

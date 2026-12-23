@@ -289,7 +289,7 @@ ns.FOREVER_DGUIDE = {
 				does = { "FDG_SFK_1_D1" },
 				tip = "FDG_SFK_1_T",
 				roles = { dps = { "FDG_SFK_1_RD", 7295 }, healer = { "FDG_SFK_1_RH", 7127 } },
-				-- src: drain 2x IV+WFDB (MOB en WH: niet gevaarlijk); tip 2x IV+MOB (WH ook)
+				-- src: drain 2x IV+WFDB (MOB en WH: niet gevaarlijk); 23 Dec: A = any player, B = mostly the tank -> text says "a player"; tip 2x IV+MOB (WH ook)
 			},
 			{ npc = 3886, encounter = 2749, name = "Razorclaw the Butcher",
 				names = { deDE = "Klingenklaue der Metzger", frFR = "Tranchegriffe le Boucher", esES = "Zarpador el Carnicero", esMX = "Zarpador el Carnicero", ptBR = "Garraguda, o Açougueiro", ruRU = "Остроклык Мясник" },

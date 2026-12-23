@@ -300,7 +300,7 @@ for k, v in pairs({
 	-- Onyxia's Lair (11 Dec 2026): esMX SpellName (wowf 1.60.1.71346) 18435 "Aliento de llamas" (esES Aliento de llamarada),
 	-- 6346 "Resguardo de miedo" (esES Custodia de miedo), 19633 "Empujar" (esES Mamporro). Other ONY names = esES (measured).
 	FDG_ONY_1_D1 = "Fase 1: lucha en el suelo. Su Aliento de llamas quema a todos los que tiene delante. Su Barrido de cola aparta de un golpe a quien esté detrás de ella.",
-	FDG_ONY_1_D4 = "Contra su rugido: Resguardo de miedo en el tanque, o un Tótem de tremor cerca de la banda.",
+	FDG_ONY_1_D4 = "Contra su rugido: Resguardo de miedo en el tanque, o un Tótem de tremor de un chamán del grupo del tanque.",
 	FDG_ONY_1_D6 = "Su Empujar reduce la amenaza del tanque.",
 	-- The Barrow Deeps (11 Dec 2026): esMX wowf 1.60.1.71346 ItemSparse 277136 "Broche de los Celadores" (esES de las Celadoras),
 	-- Faction 2819 "Los Vigías" (esES Los Observadores), SpellName 1328906 "Ceguera de amor" (esES Loco de amor); "calabozo".

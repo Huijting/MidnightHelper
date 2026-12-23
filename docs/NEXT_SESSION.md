@@ -1,5 +1,17 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 23 dec (Bouwchat 23-12) — drie Forever-baastips hersteld, in alle talen
+Rob via Sparring 21-12, letterlijk: *"Ja en evt wat we meer kunnen doen met twinmap"* (op het voorstel om de twijfelachtige
+baastips te laten nakijken en te herstellen wat echt fout is). Alleen op main. `/reload` is genoeg. Niets in het spel getest.
+Nagekeken door Sparring in twee losse rondes (A Sonnet, B tips-xhigh); de bouwchat heeft dat niet opnieuw onderzocht.
+- Onyxia `FDG_ONY_1_D4`: FOUT. Een Tremor Totem werkt alleen op de eigen party van de shaman (30 yd), niet "near the raid".
+- Nythus `FDG_HY_12_D1`: onvolledig. Unstable Dream geeft ook 15% meer schade die je krijgt. Het haste-getal is weg:
+  tooltip en gidsen zeggen 15%, DB2 20%.
+- Rethilgore `FDG_SFK_1_D1`: A en B ONEENS (elke speler / meestal de tank). De tekst zegt nu "a player" en dat je het kunt
+  onderbreken, net als `FDG_SFK_1_RD`. Wie hij kiest is in Forever NIET gemeten.
+- De andere zeven bekeken zinnen zijn bewust niet gewijzigd.
+- Vertalingen (nl, de, fr, es, pt, ru, esMX) zijn van ons. Geen Italiaans: er is geen Italiaanse Forever-client.
+
 ## ▶▶▶ 23 dec (Bouwchat 23-12) — infobalk in één regel: ALLEEN PLAATJES, wacht op Robs keuze A of B
 Rob via Sparring 21-12, letterlijk: *"Ja en evt wat we meer kunnen doen met twinmap"* (de vraag: IDEEEN, bovenaan Open).
 Er is NIETS in de addon gebouwd. Bouwen pas na zijn keuze. Kaartje: Notion "Infobalk: kies A of B".
@@ -143,7 +155,7 @@ en 2 (Winter Veil Horde + Powderfuse) afgevinkt; 3 Barrow Deeps blijft open.
   Blackguards, papegaai, vleermuizen, voidwalkers); Hamhock "lightning spell" (id 421 niet zeker: 2,5 s in DB2, bron
   zegt 2 s). FOUT IN ONZE TEKST hersteld (B): FDG_SFK_8_D3 "often the tank" weg, in 7 talen (bronnen: willekeurige
   speler). OPEN (B, onzeker, niet aangeraakt): FDG_SFK_9_D2/_T (Deathsworn Captain "two helpers"; 1 bron),
-  FDG_SFK_1_D1 (drain op de tank? bronnen "a player"), FDG_SFK_5_D1 (aantal vleermuizen), FDG_DM_6_T (doodvolgorde).
+  FDG_SFK_1_D1 (✅ 23 dec: tekst zegt nu "a player"), FDG_SFK_5_D1 (aantal vleermuizen), FDG_DM_6_T (doodvolgorde).
 - ✅ GEBOUWD portie 1 (RFC, Thanes, Lordaeron, WC): B = docs/forever/ROLTIPS_P1_B_2026-12-21.md (29 CONFIRMED, 17
   WEAKEN, 0 WRONG, 13 UNSURE eruit; 22/22 ids in Forever DB2 + 25 extra, controle 8690). 46 rol-tips op 22 bazen.
   Twee kandidaat-ids (Sleep 700/8040, Cleave, Sinister Strike, Healing Touch) = geen %s maar een gewoon woord
