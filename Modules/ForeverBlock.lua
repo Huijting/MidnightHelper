@@ -42,7 +42,7 @@ local MACRO_ICON = "INV_MISC_QUESTIONMARK"
 --- keys12 keeps its old keys (the switch refuses 12x4 for it, so this is only a safety net).
 --- Every spell name a keys table names, in a stable order (fields that are not spells are skipped).
 local SKIP_FIELD = { open = true, bang = true, why = true, cmd = true, pair = true, swapNote = true, guardFree = true,
-	guard = true, formHeal = true, formDispel = true } -- formHeal: its spell has its own key (Rejuvenation), C only borrows it in a form
+	guard = true, formHeal = true, formDispel = true, formBuff = true } -- formHeal: its spell has its own key (Rejuvenation), C only borrows it in a form
 local function KeyNames(keys)
 	local list, seen = {}, {}
 	local function add(v)
@@ -710,11 +710,220 @@ function ns.ForeverHealButtonReport()
 	return out
 end
 
+--------------------------------------------------------------------------------
+-- 23 Dec 2026 (Rob via Sparring 21-12: "daar hebben we Mark of the Wild en Thorns, die wij op mensen kunnen geven als ze
+-- langslopen ... Maar dat werkt natuurlijk niet als ik in beer vorm ben, of in kat vorm ben, of in travel vorm ben ... En
+-- het liefst ook weer terug in de vorm waar ik uitkom."): the buff keys (def.formBuff), only with mouseover on.
+--   /click MHBuff                       remembers the form, or goes back into it, or casts the key's own spell
+--   /cancelform [<friend under mouse>]  out of the animal form, not in a fight
+--   /stopmacro [bonusbar:1/2/3]         still a bear or cat (a fight): nothing, the form guard of 27 Nov
+--   /cast [@mouseover,help,nodead] ...  the buff
+-- GEMETEN: buffs and forms all have a 1.5 s global cooldown (DB2 71619 StartRecoveryTime of 1126, 467, 21849, 5487, 9634,
+-- 768, 783, 1066), so one press cannot do both; the NEXT press without a friend under the mouse goes back. After
+-- /cancelform the same press sees no form any more and its /cast works (Rob, 30 Nov). /cancelform, /stopmacro and /click
+-- take [conditions], and the pre-click snippet runs before the button acts (Blizzard's Forever SlashCommands.lua and
+-- SecureHandlers.lua, read 23 Dec 2026). Why the buff did not leave Travel Form by itself is not known (its form flags
+-- are the same as the bear's, DB2); the /cancelform makes that question moot. Moonkin and Tree Form may cast these buffs
+-- (DB2 SpellShapeshift), so only animal forms are left; their numbers on the form bar come from the client.
+-- The button casts by type="spell" (macrotext does nothing in Forever, see MHDruidHeal). One button for both keys, so
+-- Shift-X on someone, Shift-Z on them, then either key goes back. Memory: gone when any form is on, or after 20 s.
+--------------------------------------------------------------------------------
+local BUFF_BTN = "MHBuff"
+local BUFF_KEEP = 20 -- seconds the form stays remembered (out of a fight; after a fight it goes at once when too old)
+local ANIMAL = { [768] = true, [5487] = true, [9634] = true, [783] = true, [1066] = true } -- Cat, Bear, Dire Bear, Travel, Aquatic
+local buffBtn, buffHdr, buffBtnWhy = nil, nil, "not built yet (only for a Druid with an animal form and mouseover on)"
+local buffClicks, buffLastClick, buffAt = 0, "never this session", nil
+
+--- The animal forms on your form bar. @return a short macro condition for "in one of them", the exact one ("form:1/3"),
+--- { [number] = client name }; nil when there is none (or the client cannot say).
+local function AnimalForms()
+	if not (GetNumShapeshiftForms and GetShapeshiftFormInfo) then
+		return nil
+	end
+	local okN, n = pcall(GetNumShapeshiftForms)
+	local list, names, other = {}, {}, false
+	for i = 1, (okN and tonumber(n)) or 0 do
+		local ok, _, _, _, sid = pcall(GetShapeshiftFormInfo, i)
+		if ok and sid and ANIMAL[sid] then
+			list[#list + 1] = i
+			names[i] = ClientName(sid)
+		else
+			other = true
+		end
+	end
+	if #list == 0 then
+		return nil
+	end
+	local exact = "form:" .. table.concat(list, "/")
+	return other and exact or "form", exact, names
+end
+ns.ForeverAnimalForms = AnimalForms -- also ForeverMacros.lua (Wild Buffs) and ForeverSmartBuff.lua
+
+local function BuffForget()
+	if buffBtn and buffAt and not (InCombatLockdown and InCombatLockdown()) and GetTime() - buffAt >= BUFF_KEEP - 0.5 then
+		buffAt = nil
+		buffBtn:SetAttribute("mhpending", nil)
+	end
+end
+
+--- Build the button once and give this key its own spell (out of a fight). Its name when /click can use it, else nil.
+local function BuffButton(mouse, base, exact, names)
+	if not (CreateFrame and RegisterStateDriver and SecureHandlerWrapScript and UIParent) then
+		buffBtnWhy = "no secure state driver in this client: no way back into the form"
+		return nil
+	end
+	if InCombatLockdown and InCombatLockdown() then
+		return buffBtn and BUFF_BTN or nil -- it keeps what it holds
+	end
+	if not buffBtn then
+		local okB, b = pcall(CreateFrame, "Button", BUFF_BTN, UIParent, "SecureActionButtonTemplate")
+		local okH, h = pcall(CreateFrame, "Frame", nil, UIParent, "SecureHandlerStateTemplate")
+		if not (okB and b and okH and h) then
+			buffBtnWhy = "CreateFrame failed: " .. tostring(okB and h or b)
+			return nil
+		end
+		b:SetSize(1, 1)
+		b:SetPoint("TOPLEFT", UIParent, "TOPLEFT", -50, 50) -- off screen: only the macro clicks it
+		b:RegisterForClicks("AnyUp", "AnyDown")
+		b:SetAttribute("type", "spell") -- no unit: your target, else you, as a plain /cast
+		b:SetAttribute("useOnKeyDown", false) -- /click sends an up-click (see MHDruidHeal)
+		b:HookScript("OnClick", function(self, button)
+			buffClicks = buffClicks + 1
+			local function A(k)
+				local ok, v = pcall(self.GetAttribute, self, k)
+				return ok and v or nil
+			end
+			buffLastClick = ("%s, %s: %s, the button cast: %s"):format(date and date("%H:%M:%S") or "?",
+				button == "RightButton" and "Shift-Z" or "Shift-X", tostring(A("mhlast")), tostring(A("spell") or "nothing"))
+			if A("mhlast") == "out" then
+				buffAt = GetTime()
+				if C_Timer and C_Timer.After then
+					C_Timer.After(BUFF_KEEP, BuffForget)
+				end
+			end
+		end)
+		h:SetFrameRef("btn", b)
+		-- any form is on (your own key, or the way back worked): forget
+		h:SetAttribute("_onstate-mhform", [[
+			if newstate == "in" then
+				self:GetFrameRef("btn"):SetAttribute("mhpending", nil)
+			end
+		]])
+		-- out = a friend under the mouse, in an animal form: remember it, cast nothing (the macro leaves it and buffs)
+		-- keep = a friend, no animal form (or a fight): cast nothing here, the macro buffs
+		-- back = nobody, no form, no fight: into the remembered form; none remembered = the key's own spell
+		local okW, errW = pcall(SecureHandlerWrapScript, b, "OnClick", h, [[
+			local s = SecureCmdOptionParse(self:GetAttribute("mhrule") or "")
+			local want
+			if s == "out" then
+				self:SetAttribute("mhpending", GetShapeshiftForm())
+			elseif s ~= "keep" then
+				local p = s == "back" and self:GetAttribute("mhpending")
+				want = p and self:GetAttribute("mhform-" .. p)
+				if want then
+					s = "back into the form"
+				else
+					s = "own spell"
+					want = SecureCmdOptionParse(self:GetAttribute("mhbase-" .. button) or "")
+				end
+			end
+			if want == "" then
+				want = nil
+			end
+			self:SetAttribute("mhlast", s)
+			self:SetAttribute("spell", want)
+		]])
+		if not okW then
+			buffBtnWhy = "SecureHandlerWrapScript failed: " .. tostring(errW)
+			return nil
+		end
+		RegisterStateDriver(h, "mhform", "[form] in; out")
+		buffBtn, buffHdr = b, h
+	end
+	local rule = "[nocombat,@mouseover,help,nodead," .. exact .. "] out; [@mouseover,help,nodead] keep; [nocombat,noform] back; none"
+	if buffBtn:GetAttribute("mhrule") ~= rule then
+		buffBtn:SetAttribute("mhpending", nil) -- a new form moved the numbers
+		buffBtn:SetAttribute("mhrule", rule)
+	end
+	for i = 1, 10 do
+		buffBtn:SetAttribute("mhform-" .. i, names[i])
+	end
+	buffBtn:SetAttribute("mhbase-" .. mouse, base)
+	buffBtnWhy = "ready"
+	return BUFF_BTN
+end
+
+local ev20 = CreateFrame("Frame")
+ev20:RegisterEvent("PLAYER_REGEN_ENABLED")
+ev20:SetScript("OnEvent", BuffForget)
+
+local MACRO_MAX = 255
+local formBuffWhy = {} -- key -> why its macro is what it is (/mh formbuff)
+
+--- The macro of a buff key that works from an animal form, or nil = the key's normal macro.
+local function FormBuffBody(cls, key, def)
+	if not MouseoverOn() then
+		formBuffWhy[key] = "mouseover is off: the normal macro"
+		return nil
+	end
+	local short, exact, names = AnimalForms()
+	if not short then
+		formBuffWhy[key] = "no animal form on your form bar: the normal macro"
+		return nil
+	end
+	local a, aId, b, bId, cond
+	if def.pair then
+		a, aId = First(def.pair.first)
+		b, bId = First(def.pair.second)
+		cond = def.pair.cond:match("^%[(.-)%]")
+	else
+		b, bId = FirstFor(cls, key, def.base)
+	end
+	if not (a or b) then
+		return nil
+	end
+	if not b then
+		b, bId, a, aId = a, aId, nil, nil
+	end
+	local guard = cls.formGuard and not def.open and FormGuardOn() and cls.baseGuard and cls.baseGuard:match("^%[no(.-)%]$")
+	local function lines(btn)
+		local mo = "@mouseover,help,nodead"
+		local rest = btn and "" or "[]"
+		local t = {}
+		if a then
+			t[1] = "[" .. mo .. "," .. cond .. "]" .. (btn and "" or "[" .. cond .. "]") .. " " .. a
+		end
+		t[#t + 1] = "[" .. mo .. "]" .. rest .. " " .. b
+		return (btn and "\n/click " .. btn .. (def.formBuff ~= "LeftButton" and " " .. def.formBuff or "") or "")
+			.. "\n/cancelform [nocombat," .. mo .. "," .. short .. "]"
+			.. (guard and "\n/stopmacro [" .. guard .. "]" or "") .. "\n/cast " .. table.concat(t, "; ")
+	end
+	local ng = guard and "no" .. guard or nil
+	local base = (a and "[" .. (ng and ng .. "," or "") .. cond .. "] " .. a .. "; " or "") .. (ng and "[" .. ng .. "] " or "") .. b
+	local ids = a and { aId, bId } or { bId }
+	local btn = BuffButton(def.formBuff, base, exact, names)
+	if btn then
+		local cast = lines(btn)
+		for _, tip in ipairs({ a and "#showtooltip [" .. cond .. "] " .. a .. "; " .. b or "#showtooltip " .. b, "#showtooltip " .. b }) do
+			if #tip + #cast <= MACRO_MAX then
+				formBuffWhy[key] = "from an animal form, and back"
+				return tip .. cast, ids, ids[1]
+			end
+		end
+	end
+	local cast = "#showtooltip" .. lines(nil)
+	if #cast <= MACRO_MAX then
+		formBuffWhy[key] = "from an animal form, not back: " .. (btn and "too long for a macro (255)" or buffBtnWhy)
+		return cast, ids, ids[1]
+	end
+	formBuffWhy[key] = "too long for a macro (255): the normal macro"
+	return nil
+end
+
 local BodyRaw
 --- The macro body for one key, the spell ids it uses, and the spell to show on the picture. nil when nothing is known.
 --- A macro may hold 255 characters (GEMETEN: client string MACROFRAME_CHAR_LIMIT "%d/255", Forever 70862). When the
---- mouseover parts make a key longer than that, that key is built without them.
-local MACRO_MAX = 255
+--- mouseover parts make a key longer than that, that key is built without them. (MACRO_MAX: above FormBuffBody)
 -- 30 Nov 2026 (release check C1, Sparring: "behandel de grens als 255 BYTES"): #body in Lua counts BYTES, so a Russian
 -- name (2 bytes a letter) counts double: safe whichever way the client counts. Still too long without mouseover (the
 -- Druid's C with its castsequence: 295 bytes in ruRU, GEMETEN by the release check)? Then without the castsequence:
@@ -805,6 +1014,12 @@ BodyRaw = function(cls, key)
 		show = show or id
 		local bang = (def.bang == true or (type(def.bang) == "table" and en and def.bang[en])) and "!" or ""
 		return bang .. name
+	end
+	if def.formBuff then
+		local body, bIds, bShow = FormBuffBody(cls, key, def)
+		if body then
+			return body, bIds, bShow
+		end
 	end
 	if def.pair then
 		-- 16 Nov 2026: the pair keys (paladin blessings: "[group] Greater …; normal …") get mouseover too; before, this
@@ -1099,6 +1314,57 @@ BodyRaw = function(cls, key)
 end
 ns.ForeverMacroBody = function(key)
 	return Body(ClassTable(), key)
+end
+
+--- /mh formbuff: what the buff keys do from an animal form, and why (CLAUDE.md: a module that can be silent needs this).
+function ns.ForeverFormBuffReport()
+	local out = {}
+	local cls = ClassTable()
+	local short, exact, names = AnimalForms()
+	local function A(k)
+		if not buffBtn then
+			return nil
+		end
+		local ok, v = pcall(buffBtn.GetAttribute, buffBtn, k)
+		return ok and v or nil
+	end
+	local f = {}
+	for i = 1, 10 do
+		if names and names[i] then
+			f[#f + 1] = i .. " " .. names[i]
+		end
+	end
+	out[1] = ("mouseover: %s; form guard: %s; animal forms on your bar: %s (%s)"):format(MouseoverOn() and "on" or "OFF",
+		FormGuardOn() and "on" or "off", #f > 0 and table.concat(f, ", ") or "none", tostring(short))
+	local now = GetShapeshiftForm and GetShapeshiftForm() or 0
+	out[2] = ("form now: %s; in a fight: %s; friend under the mouse: %s"):format(tostring(now),
+		InCombatLockdown and InCombatLockdown() and "yes" or "no",
+		SecureCmdOptionParse and SecureCmdOptionParse("[@mouseover,help,nodead] yes; no") or "?")
+	local p = A("mhpending")
+	out[3] = ("button %s: %s; remembered form: %s"):format(BUFF_BTN, buffBtnWhy, p and (tostring(names and names[p]) .. " (" .. p .. ")") or "none")
+	out[4] = ("clicks this session: %d; last: %s"):format(buffClicks, buffLastClick)
+	local n = 0
+	for key, def in pairs(cls and cls.keys or {}) do
+		if def.formBuff then
+			n = n + 1
+			local body = Body(cls, key)
+			local idx = ns.ForeverOwnMacro and ns.ForeverOwnMacro(key)
+			local has = idx and GetMacroBody and GetMacroBody(idx)
+			out[#out + 1] = key .. ": " .. tostring(formBuffWhy[key] or "spell not learned") .. "; the macro in the game: "
+				.. (not has and "none" or has == body and "up to date" or "OLD, /reload out of a fight")
+			out[#out + 1] = "  " .. (body and body:gsub("\n", " | ") or "-")
+			if A("mhbase-" .. def.formBuff) then
+				out[#out + 1] = "  nobody under the mouse: " .. A("mhbase-" .. def.formBuff)
+			end
+		end
+	end
+	if n == 0 then
+		out[#out + 1] = "your class has no buff key like this (Druid only)"
+	end
+	if type(ns.db) == "table" then
+		ns.db.foreverFormBuffProbe = { at = time and time() or 0, exact = exact, lines = out } -- for the build chat after a /reload
+	end
+	return out
 end
 
 --------------------------------------------------------------------------------
@@ -1623,7 +1889,7 @@ function ns.ForeverBlockUnlisted()
 				add(v.second)
 			elseif field == "cmd" then
 				add(v.needs)
-			elseif field ~= "open" and field ~= "bang" and field ~= "why" then -- why = the 12x4 reason text, no spell
+			elseif field ~= "open" and field ~= "bang" and field ~= "why" and field ~= "formBuff" then -- why = the 12x4 reason text, no spell
 				add(v)
 			end
 		end
@@ -1886,6 +2152,8 @@ pcall(ev.RegisterEvent, ev, "TRAIT_CONFIG_UPDATED")
 -- LEARNED_SPELL_IN_SKILL_LINE fires for a spell a QUEST teaches is not measured; SPELLS_CHANGED fires for every change.
 -- It comes in bursts, so one rewrite a second after the burst (EditMacro only runs when a body really changed).
 ev:RegisterEvent("SPELLS_CHANGED")
+-- 23 Dec 2026: the buff keys name your forms by their number on the form bar (AnimalForms); a new form moves them
+pcall(ev.RegisterEvent, ev, "UPDATE_SHAPESHIFT_FORMS")
 local queued = false
 ev:SetScript("OnEvent", function(_, event)
 	if event == "PLAYER_REGEN_ENABLED" and swapWait then

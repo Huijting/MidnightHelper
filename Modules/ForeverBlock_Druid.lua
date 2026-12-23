@@ -72,10 +72,16 @@ ns.FOREVER_BLOCK_CLASSES.DRUID = {
 		["C"] = { base = "Healing Touch", formHeal = "Rejuvenation" },
 		["F2"] = { base = "Regrowth" },
 		["F4"] = { base = "Rejuvenation" },
-		["SHIFT-Z"] = { base = "Thorns" },
+		-- 23 Dec 2026 (Rob via Sparring 21-12: buffing people who walk by "werkt natuurlijk niet als ik in beer vorm ben, of
+		-- in kat vorm ben, of in travel vorm ben. Kunnen we dat wel zo maken"): formBuff = with mouseover on, one press leaves
+		-- the animal form and buffs the friend under the mouse; the next press with nobody there goes back into that form.
+		-- Nobody under the mouse in Bear or Cat Form: nothing, as before. The value = the mouse button the macro clicks
+		-- "MHBuff" with, one per key (ForeverBlock.lua FormBuffBody).
+		["SHIFT-Z"] = { base = "Thorns", formBuff = "RightButton" },
 		-- 30 Nov 2026 (Druid check T8, Rob: "ik volg uiteraard je advies"): Gift of the Wild (a book, Wild Berries) only
 		-- in a group; alone Mark of the Wild. Before, Shift-X cast Gift of the Wild always once you had read the book.
-		["SHIFT-X"] = { pair = { cond = "[group]", first = "Gift of the Wild", second = "Mark of the Wild" } },
+		["SHIFT-X"] = { pair = { cond = "[group]", first = "Gift of the Wild", second = "Mark of the Wild" },
+			formBuff = "LeftButton" },
 		-- 26 Nov 2026 (Fable check): + Walk on Air, so a Skyborne Druid gets a race spell here too.
 		["SHIFT-E"] = { all = { "Shadowmeld", "War Stomp", "Walk on Air" } },
 		["CTRL-1"] = { open = true, base = { "Dire Bear Form", "Bear Form" } },
@@ -117,9 +123,11 @@ ns.FOREVER_BLOCK_CLASSES.DRUID = {
 		["SHIFT-E"] = { all = { "Shadowmeld", "War Stomp", "Walk on Air" }, why = "your race spell" },
 		["SHIFT-R"] = { cat = "Prowl", base = "Soothe Animal", why = "get past enemies: Prowl as cat, Soothe Animal on a beast" },
 		["SHIFT-F"] = { all = "Faerie Fire", why = "pull and weaken, next to Growl; works in almost every form" },
-		["SHIFT-Z"] = { base = "Thorns", why = "buff that hurts what hits you: second small defensive" },
+		["SHIFT-Z"] = { base = "Thorns", formBuff = "RightButton", -- 23 Dec 2026: see SHIFT-Z in the old block
+			why = "buff that hurts what hits you: second small defensive (with mouseover on also from an animal form, on a friend under your mouse)" },
 		["SHIFT-X"] = { pair = { cond = "[group]", first = "Gift of the Wild", second = "Mark of the Wild" },
-			why = "armor and stats buff, before a fight: Gift of the Wild in a group, Mark of the Wild alone" },
+			formBuff = "LeftButton",
+			why = "armor and stats buff, before a fight: Gift of the Wild in a group, Mark of the Wild alone (with mouseover on also from an animal form, on a friend under your mouse)" },
 		["SHIFT-C"] = { base = "Regrowth", why = "quick heal, next to Healing Touch on C" },
 		["SHIFT-V"] = { base = "Hibernate", why = "second crowd control: puts a beast or dragonkin to sleep" },
 		["CTRL-1"] = { open = true, base = { "Dire Bear Form", "Bear Form" }, why = "Bear Form: the same key in and out" },

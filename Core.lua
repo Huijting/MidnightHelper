@@ -1876,6 +1876,13 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		end
 		return
 	end
+	-- /mh formbuff — Forever Druid: the buff keys from an animal form (ForeverBlock.lua FormBuffBody, 23 Dec 2026).
+	if msg == "formbuff" then
+		for _, line in ipairs(ns.ForeverFormBuffReport and ns.ForeverFormBuffReport() or { "only in WoW Forever." }) do
+			print(("|cffffcc00%s|r %s"):format(ns:L("PRINT_PREFIX"), line))
+		end
+		return
+	end
 	if msg == "overview" then
 		if ns.ToggleForeverOverview then
 			ns.ToggleForeverOverview()

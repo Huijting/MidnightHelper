@@ -35,6 +35,17 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 23 dec (Druid: buffs op voorbijgangers vanuit een vorm) — FOREVER, `/reload` is genoeg
+Doe de `/reload` buiten een gevecht en wacht twee tellen. Mouseover moet aan staan (dat is bij jou zo).
+- [ ] Ga in Bear Form. Muis op een voorbijganger, één druk Shift-X: je gaat uit de vorm en hij krijgt Mark of the Wild.
+- [ ] Haal je muis weg, wacht anderhalve seconde, druk nog eens Shift-X: je bent weer Bear.
+- [ ] Hetzelfde in Cat Form en in Travel Form.
+- [ ] Hetzelfde met Shift-Z (Thorns).
+- [ ] Twee mensen achter elkaar: Shift-X op de een, Shift-X op de ander, dan zonder iemand onder je muis: terug in je vorm.
+- [ ] In Bear, niemand onder je muis, Shift-X: er gebeurt niets.
+- [ ] In je gewone vorm, niemand onder je muis (en langer dan 20 seconden na een buff), Shift-X: je bufft jezelf, zoals altijd.
+- [ ] Gaat er iets mis? Typ `/mh formbuff` meteen daarna en stuur een screenshot.
+
 ## 23 dec (knoppen in de Twinmap-panelen + hele uitleg) — FOREVER, `/reload` is genoeg
 Je hebt de Twinmap-app op je tweede scherm nodig. Een klik in een gevecht wacht tot het gevecht voorbij is (hoogstens 60 seconden).
 - [ ] Zet What to press in het spel uit. In het paneel op Twinmap staan bovenaan knoppen: Bear, Cat, Balance, Restoration. Klik op Bear: de lijst wisselt, en voor Bear staat een ✓. Zie je het ✓-teken goed?

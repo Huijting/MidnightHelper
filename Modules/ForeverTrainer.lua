@@ -166,6 +166,7 @@ local function KeyFor(token, name)
 			-- formHeal (29 Nov 2026, Fable check): the Druid's C only borrows Rejuvenation in a form; its key is F4/F.
 			elseif field ~= "cmd" and field ~= "open" and field ~= "bang" and field ~= "why" and field ~= "formHeal"
 				and field ~= "formDispel" -- 15 Dec 2026: a flag (true), not a spell
+				and field ~= "formBuff" -- 23 Dec 2026: a mouse button's name, not a spell
 				and has(v) then
 				if STATE_SPELL[field] then
 					forms[#forms + 1] = StateName(field)

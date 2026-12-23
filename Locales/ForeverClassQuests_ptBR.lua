@@ -1213,7 +1213,7 @@ for k, v in pairs({
 	FOV_TIP_KEYS_SW_MO = "Ligado: curas e buffs do seu bloco de teclas vão para o aliado sob o seu mouse, enraizamentos e controle de grupo para o inimigo sob o seu mouse. Nada sob o mouse: a tecla funciona como antes. O mesmo que /mh mouseover on|off.",
 	-- 27 Nov 2026: the Druid's form guard. Our own translation, not reviewed by a native speaker.
 	FBLOCK_FG_SW = "Druida: teclas de conjurador não fazem nada na forma de urso e de felino",
-	FBLOCK_FG_SW_DESC = "Ligado: uma tecla do bloco cujo feitiço só funciona na sua forma normal (uma cura, por exemplo) não faz nada enquanto você é urso ou felino, para você não sair da forma sem querer. O botão mostra então um ponto de interrogação. Desligado: o jogo tira você da forma, como antes.",
+	FBLOCK_FG_SW_DESC = "Ligado: uma tecla do bloco cujo feitiço só funciona na sua forma normal (uma cura, por exemplo) não faz nada enquanto você é urso ou felino, para você não sair da forma sem querer. O botão mostra então um ponto de interrogação. Desligado: o jogo tira você da forma, como antes. Só um buff para o aliado sob o seu mouse ainda funciona ali (Shift-X e Shift-Z, com o mouseover ligado, fora de combate).",
 	FBLOCK_SG_SW = "Ladino: três tempos de recarga não fazem nada na furtividade",
 	FBLOCK_SG_SW_DESC = "Ligado: as teclas Z, Shift-1 e Q não fazem nada enquanto você está furtivo, para não quebrar a furtividade antes da sua abertura. Desligado: elas funcionam também na furtividade, e tiram você dela.",
 	FBLOCK_SWAP_SW = "Trocar teclas quando você aprende um feitiço melhor",
@@ -1222,7 +1222,7 @@ for k, v in pairs({
 	FBLOCK_SWAP_UPDATE = "Abra /mh block e aperte %s uma vez.",
 	FBLOCK_SWAP_OFF_HINT = "(Teclas e macros → Interruptores: \"Trocar teclas quando você aprende um feitiço melhor\" desliga isso.)",
 	KEYGUIDE_FORMS_HEAD = "Druida: um ? na forma de urso ou de felino",
-	KEYGUIDE_FORMS = "Uma tecla com ponto de interrogação na forma de urso ou de felino tem um feitiço que só funciona na sua forma normal. Apertar ali não faz nada, você continua na forma. Saia da forma primeiro (a mesma tecla de forma de novo). Os seus próprios botões fora do bloco ainda tiram você da forma: é a configuração do jogo autoUnshift. Fora de combate, /run SetCVar(\"autoUnshift\",0) desliga isso, mas para toda a sua conta (cada personagem), e trocar de forma pode ficar mais chato. O MH nunca muda isso.",
+	KEYGUIDE_FORMS = "Uma tecla com ponto de interrogação na forma de urso ou de felino tem um feitiço que só funciona na sua forma normal. Apertar ali não faz nada, você continua na forma. Saia da forma primeiro (a mesma tecla de forma de novo). Os seus próprios botões fora do bloco ainda tiram você da forma: é a configuração do jogo autoUnshift. Fora de combate, /run SetCVar(\"autoUnshift\",0) desliga isso, mas para toda a sua conta (cada personagem), e trocar de forma pode ficar mais chato. O MH nunca muda isso. Com o mouseover ligado, as suas teclas de buff Shift-X e Shift-Z funcionam ali, fora de combate: com um aliado sob o mouse, um toque tira você da forma (da Forma de Viagem também) e dá o buff. O toque seguinte sem ninguém sob o mouse, em até 20 segundos, coloca você de volta nessa forma.",
 	FOV_TIP_SWITCH = "Clique para ligar ou desligar.",
 	FOV_TIP_CYCLE = "Clique para o próximo tamanho, clique direito para o anterior.",
 	CMD_MIDNIGHT_ONLY_FMT = "%s só funciona em World of Warcraft: Midnight, não no WoW Forever.",

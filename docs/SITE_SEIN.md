@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 23 dec 2026 — Forever Druid: buffs op voorbijgangers vanuit een vorm
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Speler ziet:    Met mouseover aan geef je Mark of the Wild (Shift-X) en Thorns (Shift-Z) aan iemand onder je muis, ook als je een beer, kat of reisdier bent. De volgende druk zonder iemand onder je muis zet je terug in je vorm.
+- Knoplabels:     geen nieuwe (KEYGUIDE_FORMS en FBLOCK_FG_SW_DESC zijn aangevuld)
+- Commando's:     /mh formbuff (diagnose)
+- Spel:           Forever
+
 ## 23 dec 2026 — Forever: knoppen in de Twinmap-panelen
 - Tag + commit:   geen tag
 - Status:         alleen op main

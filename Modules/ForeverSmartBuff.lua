@@ -73,7 +73,11 @@ local function Body()
 	end
 	local name = ClientName(id) or english
 	-- #showtooltip without a name: the game shows the first /cast spell (saves room for the hint).
-	local cast = "#showtooltip\n/cast [@mouseover,help,nodead][@target,help,nodead] " .. name
+	-- 23 Dec 2026 (Rob via Sparring 21-12, buffs from every form): a Druid leaves an animal form first, out of a fight and
+	-- only for a friend under the mouse or targeted (ForeverBlock.lua AnimalForms; other classes have no such form).
+	local form = english == "Mark of the Wild" and ns.ForeverAnimalForms and ns.ForeverAnimalForms()
+	local cancel = form and ("/cancelform [nocombat,@mouseover,help,nodead,%s][nocombat,help,nodead,%s]\n"):format(form, form) or ""
+	local cast = "#showtooltip\n" .. cancel .. "/cast [@mouseover,help,nodead][@target,help,nodead] " .. name
 	local body = cast .. "\n/run if not(UnitCanAssist(\"player\",\"mouseover\")or UnitCanAssist(\"player\",\"target\"))then print(\""
 		.. Quoteless(ns:L("FSBUFF_NONE")) .. "\")end"
 	-- A macro holds 255 characters; a long name or a long hint (Cyrillic counts double) can pass it: then no hint line.
@@ -168,7 +172,7 @@ function ns.SetForeverSmartBuff(on)
 end
 
 local ev = CreateFrame("Frame")
-for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_REGEN_ENABLED", "SPELLS_CHANGED" }) do
+for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_REGEN_ENABLED", "SPELLS_CHANGED", "UPDATE_SHAPESHIFT_FORMS" }) do
 	pcall(ev.RegisterEvent, ev, e)
 end
 ev:SetScript("OnEvent", function()

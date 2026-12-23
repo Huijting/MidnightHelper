@@ -99,6 +99,7 @@ ns.MH_UNLISTED_ON_PURPOSE = {
 	"howtolinks", -- 5 Dec 2026: diagnosis of the spell links on How you play (ForeverHowToPlay.lua LinkSpells)
 	"switchoff", -- 13 Dec 2026: diagnosis of the right-click "Switch this off" on cards (SwitchOffMenu.lua)
 	"healbtn", -- 4 Dec 2026: diagnosis of the Forever Druid's secure C-heal button (ForeverBlock.lua HealButton)
+	"formbuff", -- 23 Dec 2026: diagnosis of the Druid's buff keys from an animal form (ForeverBlock.lua FormBuffBody)
 	"mark friends", "mark friend", "tp why", "klikken", "klikken blizz",
 	"toast", "twins", "unlearned", "vignettes", "wb", "whatis", "wiki", "worldboss",
 	-- 5 Nov 2026: measuring the WoW Forever spellbook for the key block (SpellbookDump.lua).

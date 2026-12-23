@@ -434,6 +434,15 @@ local function DruidInnervateTpl()
 	return "#showtooltip {29166}\n" .. cancel .. "\n/cast [@mouseover,help,nodead][help,nodead][@player] {29166}"
 end
 
+-- 23 Dec 2026 (Rob via Sparring 21-12, buffs from every form): out of a fight Wild Buffs leaves an animal form by itself
+-- first (it did nothing in Travel Form). Not Moonkin or Tree Form: these buffs may be cast there (ForeverBlock.lua
+-- AnimalForms). Not for Shift while you do not know Gift of the Wild: that would cost your form for nothing.
+local function DruidWildBuffsTpl()
+	local form = ns.ForeverAnimalForms and ns.ForeverAnimalForms()
+	local cancel = form and ("/cancelform [nocombat,%s%s]\n"):format(TopKnown(21849) and "" or "nomod:shift,", form) or ""
+	return "#showtooltip\n" .. cancel .. "/cast [mod:shift] {21849}; [mod:ctrl,@mouseover,help,nodead][mod:ctrl,help,nodead][mod:ctrl,@player] {467}; [@mouseover,help,nodead][help,nodead][@player] {1126}"
+end
+
 local CLASS_MACROS = {
 	-- WARRIOR
 	{ class = "WARRIOR", key = "taunt", name = "Taunt", need = 355, level = 10, talent = false, warn = "twopress", -- W6
@@ -540,7 +549,8 @@ local CLASS_MACROS = {
 	{ class = "DRUID", key = "rejuv", name = "Rejuvenation", need = 774, level = 4, talent = false, warn = nil, -- NEW
 		tpl = "#showtooltip {774}\n/cast [@mouseover,help,nodead][help,nodead][@player] {774}" },
 	{ class = "DRUID", key = "wildbuffs", name = "Wild Buffs", need = 1126, level = 1, talent = false, warn = nil, -- NEW
-		tpl = "#showtooltip\n/cast [mod:shift] {21849}; [mod:ctrl,@mouseover,help,nodead][mod:ctrl,help,nodead][mod:ctrl,@player] {467}; [@mouseover,help,nodead][help,nodead][@player] {1126}" },
+		tplFn = DruidWildBuffsTpl,
+		tplShort = "#showtooltip\n/cast [mod:shift] {21849}; [mod:ctrl,@mouseover,help,nodead][mod:ctrl,help,nodead][mod:ctrl,@player] {467}; [@mouseover,help,nodead][help,nodead][@player] {1126}" },
 	{ class = "DRUID", key = "travel", name = "Travel", need = 783, level = 30, talent = false, warn = "formbar", -- D2
 		tpl = "#showtooltip\n/cast [swimming] {1066}; [outdoors] {783}; {768}" },
 	{ class = "DRUID", key = "innervate", name = "Innervate", need = 29166, level = 40, talent = false, warn = nil, -- D4

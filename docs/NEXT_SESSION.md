@@ -1,5 +1,26 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — Forever Druid: Mark of the Wild en Thorns op een voorbijganger vanuit elke diervorm, en terug GEBOUWD, wacht op Robs test
+Klus 20 van Sparring 21-12. Alleen op main, alleen Forever. Geen nieuwe bestanden: `/reload` buiten een gevecht is genoeg, de macro's
+worden daarna vanzelf herschreven.
+- **Shift-X en Shift-Z** (vlag `formBuff` in `ForeverBlock_Druid.lua`, beide tabellen; `FormBuffBody` in `ForeverBlock.lua`), alleen met
+  mouseover aan en buiten een gevecht: vriend onder de muis = één druk haalt je uit Bear, Cat, Travel of Aquatic en geeft de buff.
+- **Terug**: de volgende druk zonder iemand onder de muis zet je terug in die vorm. Mét iemand onder de muis bufft hij die ook. De vorm is
+  vergeten zodra je zelf een vorm kiest, of na 20 seconden. Dan doet de toets weer zijn gewone spell. Eén geheugen voor beide toetsen.
+- Niemand onder de muis in Bear/Cat, of een gevecht in Bear/Cat: niets, zoals altijd (Robs wens van 27 nov).
+- **Hoe**: verborgen secure knop `MHBuff` (type="spell", net als `MHDruidHeal`) + `/cancelform [vriend onder de muis]` + `/stopmacro` voor de
+  vorm-bewaking + `/cast`. De nummers van de vormen komen uit de client. Moonkin en Tree Form worden nooit verlaten: daar mag de buff.
+- Mouseover uit: macro letterlijk hetzelfde als voorheen.
+- **Wild Buffs** (macro-venster): gaat buiten een gevecht nu zelf eerst uit een diervorm. **MH Smart Buff**: idem, alleen voor een vriend onder de
+  muis of als target. Daardoor past bij een Druid met een vorm de hint "zet je muis op iemand" niet meer (255 tekens): niemand = stil.
+- Icoon: met mouseover aan blijft het plaatje van deze twee toetsen in Bear/Cat staan, want de toets kan daar nu iets doen.
+- `/mh formbuff`: vormen, knop, onthouden vorm, laatste klik, de macro per toets en waarom; ook in `ns.db.foreverFormBuffProbe`.
+- GEMETEN: buffs en vormen hebben elk 1,5 s global cooldown (DB2 71619), dus terug in dezelfde druk kan niet. Buiten het spel, echte modules
+  met een nagebouwde macro-speler: 60.225 controles, 0 fouten; 7 talen, hoogstens 255 bytes; alle andere toetsen ongewijzigd.
+- Alleen ruRU met Gift of the Wild geleerd én Moonkin: te lang, dan wel de buff maar geen weg terug.
+- NIET bekend: waarom de buff in Travel Form eerst niets deed (vormgegevens zijn gelijk aan Bear). De `/cancelform` omzeilt dat.
+- NIET gemeten: niets in het spel gezien. Een vriendelijke NPC onder de muis telt ook als vriend. Vertalingen van ons.
+
 ## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — Forever: rolknoppen en trainerknop in onze Twinmap-panelen, uitleg niet meer afgekapt GEBOUWD, wacht op Robs blik
 Klus 19 van Sparring 21-12. Alleen op main, alleen Forever. Geen nieuwe bestanden: `/reload` is genoeg.
 - **What to press op Twinmap**: de rolknoppen van ons eigen paneel, via dezelfde deur (`ns.ForeverOrderRoleClick`), geen tweede opslag.

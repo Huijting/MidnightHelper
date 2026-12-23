@@ -26,6 +26,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Druid: Mark of the Wild en Thorns op een voorbijganger vanuit elke vorm, en terug (Forever; Rob, 23 dec) — ✅ JA (Rob via Sparring 21-12) · GEBOUWD 23 dec (klus 20) · wacht op Robs test
+- Robs woorden: *"Ik heb mijn druid, en daar hebben we Mark of the Wild en Thorns, die wij op mensen kunnen geven als ze langslopen, door over ze heen te hooveren en dan de knop in te drukken. Maar dat werkt natuurlijk niet als ik in beer vorm ben, of in kat vorm ben, of in travel vorm ben. Kunnen we dat wel zo maken dat dat wel op die manier kan? [...] En het liefst ook weer terug in de vorm waar ik uitkom."*
+- Gebouwd: één druk uit de vorm en buffen; de volgende druk zonder iemand onder de muis zet je terug. In dezelfde druk kan niet (global cooldown).
+- Waar: `Modules/ForeverBlock.lua` (FormBuffBody). Test: TESTLIJST "23 dec (Druid: buffs op voorbijgangers vanuit een vorm)".
+- Spel: F · Voor wie: Druids met mouseover aan (AFGELEID); mouseover uit verandert niets.
+
 ### Rolknoppen in onze Twinmap-panelen (Forever; Rob, 23 dec) — ✅ JA (Rob via Sparring 21-12) · GEBOUWD 23 dec (klus 19) · wacht op Robs test
 - Robs woorden, bij een screenshot van het paneel: *"What to press staat er nu ook bij, zie screen, alleen waar we nu tegenaan lopen: op het moment dat ik wat de press wil weghalen van mijn gewone scherm (want we hebben natuurlijk nu het extra scherm), dan kan ik niet meer kiezen tussen beer, kat, healer en die andere vorm. Nou zag ik dat, wanneer ik ga kijken bij de guide in Twinmap, dat ik wel daaraan kan klikken, dat ik een stap terug of verder kan, of overslaan kan kiezen. [...] Kunnen wij dat ook?"*
 - Gebouwd: rolknoppen in "What to press" en "Next boss", een knop naar de trainer, en de uitleg onder "When needed" is niet meer afgekapt.
