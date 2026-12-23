@@ -770,8 +770,9 @@ _ENGLISH_TIP_KNOWN = {
     ("Openables.lua", "use:"), ("Openables.lua", "open to"), ("Openables.lua", "collect%s+%d"),
     ("Openables.lua", "teaches you"), ("Openables.lua", "knowledge"), ("Openables.lua", "study"),
     ("Openables.lua", "read"), ("Openables.lua", "this appearance"), ("Openables.lua", "collection"),
-    ("Openables.lua", "have collected this appearance"),
     ("VaultAdvisor.lua", "unique"),  # only after the client's own ITEM_UNIQUE
+    # The English rule; the other languages are handled right next to it (23 Dec 2026).
+    ("TierSet.lua", "Set:"), ("VaultAdvisor.lua", "Adventurer"),
 }
 
 

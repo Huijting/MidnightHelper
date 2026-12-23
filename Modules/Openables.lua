@@ -180,10 +180,13 @@ local function LocalUseKind(text, lower)
 	return nil
 end
 
---- "You've collected this appearance", as this client writes it (other languages only; see LocalUseKind).
+--- "You've collected this appearance", as this client writes it. The whole line, never a part of it: "You haven't
+--- collected this appearance" holds the same words. Since 23 Dec 2026 also in English: the old English rule looked for
+--- "have collected this appearance", which no client writes (MEASURED in GlobalStrings of both games), so a cosmetic
+--- you already had stayed in the list.
 local function IsCollectedLine(text)
-	return LOCAL_WORDS ~= nil and (text == TRANSMOGRIFY_TOOLTIP_APPEARANCE_KNOWN
-		or text == TRANSMOGRIFY_TOOLTIP_ITEM_UNKNOWN_APPEARANCE_KNOWN)
+	return text == TRANSMOGRIFY_TOOLTIP_APPEARANCE_KNOWN
+		or text == TRANSMOGRIFY_TOOLTIP_ITEM_UNKNOWN_APPEARANCE_KNOWN
 end
 
 local function SlotKind(bag, slot)
@@ -277,9 +280,6 @@ local function SlotKind(bag, slot)
 			if not equippable and lower:find("use:", 1, true) and lower:find("this appearance", 1, true)
 				and lower:find("collection", 1, true) then
 				appearanceUse = true
-			end
-			if lower:find("have collected this appearance", 1, true) then
-				alreadyCollected = true
 			end
 		end
 	end

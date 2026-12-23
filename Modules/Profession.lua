@@ -360,13 +360,19 @@ end
 --- paintbrush — so every alt counted as "under 8". Shard of Dundun is currency 3376 per Wowhead.
 --- Same rule as UNALLOYED_ABUNDANCE in Config.lua: the id is only trusted when the name the
 --- client returns says "Dundun". Otherwise nil, and callers show nothing rather than a guess.
+--- 23 Dec 2026: Russian writes the name in its own letters ("Фрагмент Дандана"); the other seven clients all say
+--- "Dundun" (MEASURED, wago CurrencyTypes 3376, 12.1.7.71586).
+local function IsDundunName(name)
+	return name:find("Dundun", 1, true) ~= nil or name:find("Дандан", 1, true) ~= nil
+end
+
 local function GetDundunThisWeek()
 	local id = Config.SHARD_OF_DUNDUN_CURRENCY_ID
 	if not (id and C_CurrencyInfo and C_CurrencyInfo.GetCurrencyInfo) then
 		return nil
 	end
 	local ok, info = pcall(C_CurrencyInfo.GetCurrencyInfo, id)
-	if not (ok and type(info) == "table" and type(info.name) == "string" and info.name:find("Dundun", 1, true)) then
+	if not (ok and type(info) == "table" and type(info.name) == "string" and IsDundunName(info.name)) then
 		return nil
 	end
 	local maxW = tonumber(info.maxWeeklyQuantity) or 0

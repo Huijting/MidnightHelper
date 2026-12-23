@@ -635,6 +635,24 @@ local function GetItemSetMeta(link)
 	return setID, setName, setEquipped or 0, setTotal or 0
 end
 
+--- The track word "Adventurer" as each client writes it in the upgrade line. MEASURED 23 Dec 2026 in wago
+--- ItemNameDescription 14044 (12.1.7.71586): "Aufwertungsgrad: Abenteurer 1/8", French "aventurier ou aventurière".
+local ADVENTURER_TRACK = ({
+	deDE = "Abenteurer",
+	frFR = "aventurier",
+	esES = "aventurero",
+	esMX = "Aventurero",
+	ptBR = "Aventureiro",
+	itIT = "Avventuriero",
+	ruRU = "искатель приключений",
+})[(GetLocale and GetLocale()) or "enUS"]
+
+--- Is this the "Upgrade Level: Adventurer 3/8" line on a client in another language? The word alone is not enough (it
+--- can stand in a flavour text), so the line must also carry the rank "3/8".
+local function IsLocalAdventurerLine(text)
+	return ADVENTURER_TRACK ~= nil and text:find(ADVENTURER_TRACK, 1, true) ~= nil and text:find("%d+/%d+") ~= nil
+end
+
 local function IsAdventureGear(link, name)
 	name = name or GetItemName(link)
 	if name and (name:find("Adventurer", 1, true) or name:find("Adventuring", 1, true)) then
@@ -642,7 +660,7 @@ local function IsAdventureGear(link, name)
 	end
 	local found = false
 	ScanTooltipLines(link, function(text)
-		if text:find("Adventurer", 1, true) then
+		if text:find("Adventurer", 1, true) or IsLocalAdventurerLine(text) then
 			found = true
 			return true
 		end
@@ -885,12 +903,19 @@ function ns.GetLootUpgradeInfo(link)
 	}
 end
 
+--- 23 Dec 2026: the name test is English, and an item you cannot wear does not always come back with an empty slot: the
+--- client can say "INVTYPE_NON_EQUIP_IGNORE". On another client language that slot name answers the question instead.
+local ENGLISH_CLIENT = ({ enUS = true, enGB = true })[(GetLocale and GetLocale()) or "enUS"] == true
+
 local function IsVaultFallbackToken(name, equipLoc, ilvl)
 	if equipLoc and equipLoc ~= "" and (ilvl or 0) >= 200 then
 		return false
 	end
 	name = name or ""
 	if name:find("Token", 1, true) or name:find("Merit", 1, true) then
+		return true
+	end
+	if not ENGLISH_CLIENT and (equipLoc == "INVTYPE_NON_EQUIP_IGNORE" or equipLoc == "INVTYPE_NON_EQUIP") then
 		return true
 	end
 	if not equipLoc or equipLoc == "" then

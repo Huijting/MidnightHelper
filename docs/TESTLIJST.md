@@ -35,6 +35,12 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 23 dec (cosmetics die je al hebt) — BEIDE SPELLEN, `/reload` is genoeg
+- [ ] Dit is nieuw, ook in het Engels. Heb je een cosmetic in je tas die je moet gebruiken om het uiterlijk te krijgen, en staat er in de tooltip "You've collected this appearance"? Dan biedt MH hem niet meer aan om te leren. Staat er "You haven't collected this appearance", dan biedt MH hem nog wel aan.
+
+## 23 dec (tierset, Dundun en vault in andere talen) — MIDNIGHT, `/reload` is genoeg
+- [ ] Draag je een stuk van je tierset? Typ `/mh tier`: de namen van de stukken en de bonussen staan er nog zoals eerst. De fout zat alleen in andere talen; die kun jij niet zien.
+
 ## 23 dec (enchants op je bank tellen mee) — MIDNIGHT, `/reload` is genoeg
 - [ ] Dit is nieuw, ook in het Engels. Leg een enchantrol of gem die in de lijst van `/mh ready` staat op je bank. Typ daarna weer `/mh ready`: bij die regel staat "+1 op de bank" (Engels: "+1 in bank"), en je hoeft hem niet meer te kopen.
 

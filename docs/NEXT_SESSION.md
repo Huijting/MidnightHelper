@@ -1,5 +1,23 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — vaste Engelse speltekst: tierset, cosmetics, Dundun, vault GEBOUWD, wacht op Robs blik
+Klus 11 van Sparring 21-12, deel 1. Alleen op main; geen release. Geen nieuwe bestanden: `/reload` is genoeg.
+- `TierSet.lua`: de bonusregel gaat nu ook via `ITEM_SET_BONUS` en `ITEM_SET_BONUS_GRAY` van de client. Beide zijn nodig: fr
+  schrijft "Complet : %s" als je hem hebt en "(%d) Ensemble : %s" als je hem niet hebt. Engels en Duits zeggen allebei "Set:".
+- `Openables.lua` (beide spellen): **dit verandert Engels, bewust.** Een cosmetic die je al hebt, wordt niet meer aangeboden. De
+  oude regel zocht "have collected this appearance"; de client schrijft "You've collected this appearance".
+- `Profession.lua`: alleen Russisch was fout ("Фрагмент Дандана"); de andere zeven talen zeggen "Dundun".
+- `VaultAdvisor.lua`: de track "Adventurer" per taal, alleen in een regel met een rang ("3/8"). En een item dat je niet kunt
+  dragen telt buiten het Engels als token via zijn slotnaam (`INVTYPE_NON_EQUIP_IGNORE`). Dat laatste is AFGELEID: dat de
+  client die slotnaam bij een vault-token geeft, is niet in het spel gezien.
+- Geen fout, niets veranderd: Retrospective "Falling" (GEMETEN: vaste code van de client, geen tekst), Delves 2403-2405
+  (AFGELEID uit de code: het id gaat voor) en CraftShoppingList 1113 (GEMETEN: 4170 trainerteksten, 0 gemist in 8 talen).
+- GEMETEN (proef buiten het spel met clientteksten, 12.1.7.71586 en 1.60.1.71619): Engels oud = nieuw, behalve de al
+  verzamelde cosmetic (ook 21776 + 3116 gebruiksregels gelijk). Alle andere talen geven dezelfde uitkomst als Engels.
+- NIET gemeten: niets in het spel gezien, geen niet-Engelse client.
+- VOORSTEL, niet gebouwd: de doodskaart (Retrospective) toont buiten het Engels het Engelse woord (Lava, Drowning); de client
+  heeft er een tekst voor: `_G["ACTION_ENVIRONMENTAL_DAMAGE_" .. type:upper()]`.
+
 ## ▶▶▶ 23 dec (Bouwchat 23-12) — vaste Engelse speltekst: Openables, "Discovery" en rollen in de bank GEBOUWD, wacht op Robs blik
 Klus 10 van Sparring 21-12. Alleen op main; geen release. Geen nieuwe bestanden: `/reload` is genoeg.
 - `Openables.lua` (beide spellen): buiten het Engels herkende hij bijna alleen "rechtsklik om te openen". Nu ook crest-zakjes,
@@ -17,11 +35,9 @@ Klus 10 van Sparring 21-12. Alleen op main; geen release. Geen nieuwe bestanden:
 - `lint_addon.py` [36], zacht: tooltiptekst vergeleken met een vast Engels woord. Bekende plekken staan in
   `_ENGLISH_TIP_KNOWN`; repareer je er een, haal hem daar weg.
 - NIET gemeten: niets in het spel gezien, geen niet-Engelse client.
-- VOORSTEL, niet gebouwd (bij Sparring): TierSet ("Set:" → `ITEM_SET_BONUS`), DelveBossShowcase (verhaalvariant en queststap),
-  DelveChestData (kamernamen), DelveHistory (reserve via de tracker), VaultAdvisor ("Adventurer", "Token"/"Merit"),
-  Retrospective ("Falling"), Profession ("Dundun"), OmniumFolio (laatste reserve), ForeverWinterVeil (questtitel; datum vangt op).
-- VONDST, niet veranderd: in het Engels zoekt Openables naar "have collected this appearance", maar de client schrijft
-  "You've collected this appearance". Die regel raakt dus nooit (GEMETEN in GlobalStrings).
+- Nog open: DelveBossShowcase (verhaalvariant en queststap), DelveChestData (kamernamen), DelveHistory (reserve via de
+  tracker), OmniumFolio (laatste reserve), ForeverWinterVeil (questtitel; datum vangt op). TierSet, VaultAdvisor, Retrospective,
+  Profession en de Engelse "al verzameld"-regel van Openables zijn afgehandeld: zie het blok van klus 11 hierboven.
 
 ## ▶▶▶ 23 dec (Bouwchat 23-12) — boodschappenlijst: itemnamen in de taal van de speler HERSTELD (alleen Midnight), wacht op Robs blik
 Vondst van de site-chat, via Sparring 21-12 (klus 9). Alleen op main; geen release. Geen nieuwe bestanden: `/reload` is genoeg.

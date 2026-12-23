@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 23 dec 2026 — cosmetics die je al hebt vallen weg, en tierset en vault in elke taal
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Speler ziet:    MH biedt een cosmetic die je al verzameld hebt niet meer aan om te leren (beide spellen). Met een niet-Engelse client toont MH de bonussen van je tierset en herkent het Adventurer-gear in de Great Vault (Midnight).
+- Knoplabels:     geen
+- Commando's:     /mh open
+- Spel:           allebei (tierset en vault alleen Midnight)
+
 ## 23 dec 2026 — openbare spullen herkend in elke taal, en enchants op de bank tellen mee
 - Tag + commit:   geen tag
 - Status:         alleen op main

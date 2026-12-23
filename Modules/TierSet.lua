@@ -177,6 +177,45 @@ end
 --- which one is live is decided by the COUNT, not by the prefix.
 --- ⚠️ One item, one measurement. At 5/5 the 4-set should lose its prefix too; unverified.
 ---
+--- 23 Dec 2026: "Set:" is English (and German). The other clients write the bonus line with their own two strings,
+--- MEASURED in wago GlobalStrings 12.1.7.71586: ITEM_SET_BONUS for an earned bonus ("Complet : %s", "Conjunto: %s") and
+--- ITEM_SET_BONUS_GRAY for one you do not have yet ("(%d) Ensemble : %s", Italian "Set (%d): %s"). Both are needed.
+--- Without them such a line landed in the list of piece names and the page showed no bonus at all.
+local bonusPatterns
+local function BonusPatterns()
+	if bonusPatterns then
+		return bonusPatterns
+	end
+	bonusPatterns = {}
+	for _, fmt in ipairs({ ITEM_SET_BONUS_GRAY or false, ITEM_SET_BONUS or false }) do
+		if type(fmt) == "string" and fmt:find("%s", 1, true) then
+			-- Russian counts the pieces with a plural mark ("|4предмет:предмета:предметов;"); the client fills it in.
+			local p = fmt:gsub("|4[^;]*;", "\1"):gsub("%%d", "\2"):gsub("%%s", "\3")
+			p = p:gsub("[%^%$%(%)%%%.%[%]%*%+%-%?]", "%%%0")
+			p = p:gsub("\1", ".-"):gsub("\2", "%%d+"):gsub("\3", "(.*)")
+			bonusPatterns[#bonusPatterns + 1] = "^" .. p .. "$"
+		end
+	end
+	return bonusPatterns
+end
+
+--- The text of a set bonus line without its "(4) Set:" in front, or nil when the line is no bonus.
+local function BonusBody(t)
+	if t:match("Set:") then
+		-- Strip the leading "(n)" where the game supplies one -- the earned
+		-- bonus has none -- and then the word "Set:" itself, because our own
+		-- label already says "2-set bonus:" and "Set: Set:" reads as a bug.
+		return (t:gsub("^%s*%(%d+%)%s*", ""):gsub("^%s*[Ss]et:%s*", ""))
+	end
+	for _, p in ipairs(BonusPatterns()) do
+		local body = t:match(p)
+		if body then
+			return body
+		end
+	end
+	return nil
+end
+
 --- @return table|nil { name, have, total, pieces = {names}, bonuses = {text} }
 local function ReadWornTierSet()
 	if not (C_TooltipInfo and C_TooltipInfo.GetInventoryItem) then
@@ -207,12 +246,8 @@ local function ReadWornTierSet()
 								bonuses = {},
 							}
 						end
-					elseif t:match("Set:") then
-						-- Strip the leading "(n)" where the game supplies one -- the earned
-						-- bonus has none -- and then the word "Set:" itself, because our own
-						-- label already says "2-set bonus:" and "Set: Set:" reads as a bug.
-						local body = t:gsub("^%s*%(%d+%)%s*", ""):gsub("^%s*[Ss]et:%s*", "")
-						set.bonuses[#set.bonuses + 1] = body
+					elseif BonusBody(t) then
+						set.bonuses[#set.bonuses + 1] = BonusBody(t)
 					elseif #set.bonuses == 0 then
 						-- Between the set line and the first bonus sit the piece names.
 						set.pieces[#set.pieces + 1] = t
