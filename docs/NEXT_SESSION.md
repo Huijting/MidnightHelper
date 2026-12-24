@@ -10,6 +10,11 @@ go zeg :)"*. Die zin is niet de go.
   het keuzevenster en de groet pas na "What else is new?" (AFGELEID uit `NewChoices.lua`).
 - **Twinmap 1.13.0**: GEMETEN door lezen, `ForeverTwinmap.lua` past nog; `Api.lua` van Twinmap is niet veranderd. Niet in het spel gezien.
 - **Poort**: class_check 0 FOUT, 0 NAKIJKEN (24 dec). Controleronde A+B op de nieuwe class-teksten: `docs/forever/RELEASEPOORT_610_{A,B}_2026-12-24.md`.
+  Allebei klaar. Goed: Ramtusk-tip en de koppeling rol -> stats. FOUT en meteen verbeterd in 7 talen: `KEYGUIDE_FORMS(_HEAD)` en
+  `FBLOCK_FG_SW_DESC` zeiden dat een heal in Bear/Cat niets doet en dat de knop een ? toont. C, de dispel-toetsen en Rebirth/Revive halen je
+  juist uit de vorm (GEMETEN in code). Vertalingen van ons.
+- **Open, geen fout** (na de release): bij Warrior Protection zegt "Do this now" Strength, Agility (levelen) en What to press de tankrij; bij de
+  beer zegt `ForeverHowToPlay.lua` regel 1170 armor vóór Stamina, de nieuwe regel Stamina vóór armor. Nieuwere bronnen steunen de nieuwe regel.
 - **Na de go, in deze volgorde**: Rob `/reload` in Forever; `run build_gather_seed` (proef), dan `--write`; committen en pushen;
   `git tag -a v6.1.0`, tag pushen; twee bestanden op CurseForge nakijken; `docs/SITE_SEIN.md` op getagd en daarna op CurseForge.
 
