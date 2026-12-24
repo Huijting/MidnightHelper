@@ -7,7 +7,7 @@ Gevonden door de site-chat, doorgegeven door Sparring 24-12 (valt onder Robs vas
 - **Verbeterd**: `CURSEFORGE_DESCRIPTION.md` (Role Call), `CHANGELOG_600_1`, de tooltip `FDG_ROLE_BTN_PICK` in 7 talen (vertalingen van ons),
   `docs/SITE_SEIN.md` (6.0.0).
 - **Bewust gelaten**: `docs/CURSEFORGE_6.0.0.md`, het archief van wat toen op CurseForge kwam. De fout staat dus nog in die oude release-tekst.
-- **Nog voor Rob**: de Role Call-alinea opnieuw plakken op CurseForge. De tooltip is niet in het spel gezien; `/reload` is genoeg.
+- ✅ **Geplakt op CurseForge**, Rob 24 dec: *"is reeds geplakt :)"* (zijn woord, niet zelf nagekeken). De tooltip is niet in het spel gezien; `/reload` is genoeg.
 
 ## ▶▶▶ 24 dec (Bouwchat 24-12) — namen uit de spelersteksten GEBOUWD, alleen op main, na 6.1.0
 Rob (via Sparring 24-12), op "Zal ik de bouwchat je naam uit deze twee teksten laten halen?": *"Ja doe maar"*. Gaat mee met de volgende update.
@@ -22,7 +22,7 @@ Rob (via Sparring 24-12), op "Zal ik de bouwchat je naam uit deze twee teksten l
 
 ## ▶▶▶ 24 dec (Bouwchat 24-12) — RELEASE 6.1.0, Robs go: *"reload gedaan en wat mij betreft go !!"* (via Sparring 24-12)
 ✅ **Uit**: tag v6.1.0 op 690dc42, gewone release, geen beta. Beide zips staan op CurseForge (GEMETEN 24 dec 08:24 UTC, details in
-`docs/SITE_SEIN.md`, bovenaan). Nog voor Rob: `CURSEFORGE_DESCRIPTION.md` op de CurseForge-pagina plakken.
+`docs/SITE_SEIN.md`, bovenaan). `CURSEFORGE_DESCRIPTION.md` is door Rob op de CurseForge-pagina geplakt (24 dec).
 - **Klaar**: versie 6.1.0 in beide tocs, `RELEASE_NOTES.md` = `docs/CURSEFORGE_6.1.0.md`, CHANGELOG_610_1 t/m _11, `CHANGELOG.md`,
   `CURSEFORGE_DESCRIPTION.md` (Rob plakt die zelf op CurseForge).
 - **Kerstgroet**: bovenaan de release-tekst (Engels) en als eerste regel onder "Version 6.1.0" in What's new, in 8 talen
