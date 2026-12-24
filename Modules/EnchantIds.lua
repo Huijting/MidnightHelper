@@ -122,3 +122,8 @@ ns.MH_DK_RUNEFORGES = {
 	[6244] = "Rune of Unending Thirst", -- spell 326977
 	[6245] = "Rune of the Apocalypse", -- spell 327082
 }
+--- The same runes' spells (the ids in the comments above), for the game's own tooltip in the Gear check.
+ns.MH_DK_RUNEFORGE_SPELLS = {
+	[3368] = 53344, [3370] = 53343, [3847] = 62158, [6241] = 326805,
+	[6242] = 326855, [6243] = 326911, [6244] = 326977, [6245] = 327082,
+}

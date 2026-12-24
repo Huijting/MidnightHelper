@@ -996,7 +996,9 @@ end
 --- "unknown" (we cannot tell: an enchant id we never measured, or advice that needs a stat we could not read),
 --- "optional" (no longer used: shoulders count as "missing" since 25 Oct 2026), "noadvice" (a Death Knight's
 --- runeforge: MH gives a DK no weapon advice, so no verdict).
---- @return table|nil rows { slotId, label, state, name, rank } — nil when nothing could be read
+--- For the tooltip on the row (24 Dec 2026): itemId = the scroll or kit of this enchant, spellId = a runeforge's spell,
+--- unread = true when it is "unknown" only because a stat could not be read.
+--- @return table|nil rows { slotId, label, state, name, rank, itemId, spellId, unread } — nil when nothing could be read
 function ns.GetGearEnchantSlots()
 	if not GetInventoryItemLink then
 		return nil
@@ -1015,9 +1017,11 @@ function ns.GetGearEnchantSlots()
 			else
 				local known = ns.MH_ENCHANT_IDS and ns.MH_ENCHANT_IDS[enchantID]
 				row.name = ClientEnchantName(s.id) or (known and known[2])
+				row.itemId = known and known[5]
 				if s.id == 16 and classToken == "DEATHKNIGHT" then
 					row.state = "noadvice"
 					row.name = row.name or (ns.MH_DK_RUNEFORGES and ns.MH_DK_RUNEFORGES[enchantID])
+					row.spellId = ns.MH_DK_RUNEFORGE_SPELLS and ns.MH_DK_RUNEFORGE_SPELLS[enchantID]
 				elseif known and known[1] == "RANGED_WEAPON" then
 					-- A scope on a bow or gun: MH has no scope advice, so no verdict either way.
 					row.state = "noadvice"
@@ -1032,6 +1036,7 @@ function ns.GetGearEnchantSlots()
 						row.state = "other"
 					else
 						row.state = "unknown"
+						row.unread = true
 					end
 				end
 			end
@@ -1039,6 +1044,70 @@ function ns.GetGearEnchantSlots()
 		end
 	end
 	return #rows > 0 and rows or nil
+end
+
+--- What the Enchants tab recommends for this slot, one enchant per line, and whether it is a choice. It is the tab's own
+--- text (Recommend), cut into lines, so the two can never say something different. nil = MH has no advice here.
+local function AdviceLines(slotId)
+	-- A map, so LinkOf asks the client for names that are still loading (the panel draws the tooltip again then).
+	local text = Recommend(slotId, TopStat(), {})
+	if not text then
+		return nil, false
+	end
+	local pick, choice = ns:L("ENCHANT_PICK") .. " ", false
+	while true do
+		local a, b = text:find(pick, 1, true)
+		if not a then
+			break
+		end
+		text, choice = text:sub(1, a - 1) .. text:sub(b + 1), true
+	end
+	text = text:gsub("|h|r%s*/%s*", "|h|r\n"):gsub("|h|r%s%s+", "|h|r\n"):gsub("|H.-|h(.-)|h", "%1")
+	local lines = {}
+	for line in text:gmatch("[^\n]+") do
+		lines[#lines + 1] = line
+	end
+	return lines, choice
+end
+
+--- The tooltip of one line in the Gear check beside the character window (Rob, 24 Dec 2026: "in midnight zie ik de
+--- enchants namen ... kunnen die ook tooltips krijgen ?"). The game's own tooltip of the enchant that is on it; what MH
+--- recommends when it is missing, another one, or one we cannot judge.
+--- @param tt table a tooltip that already has its owner; the caller shows it
+--- @param row table a row of ns.GetGearEnchantSlots()
+function ns.FillGearEnchantTooltip(tt, row)
+	local own = false
+	if row.itemId and tt.SetItemByID then
+		own = pcall(tt.SetItemByID, tt, row.itemId)
+	elseif row.spellId and tt.SetSpellByID then
+		own = pcall(tt.SetSpellByID, tt, row.spellId)
+	end
+	if not own or (tt:NumLines() or 0) == 0 then
+		if row.state == "missing" then
+			tt:AddLine(ns:L("CHARPANEL_SLOT_MISSING_FMT"):format(row.label), 1, 0.42, 0.42)
+		else
+			tt:AddLine(("%s: %s"):format(row.label, row.name or "?"), 1, 0.9, 0.6)
+		end
+	else
+		tt:AddLine(" ")
+	end
+	if row.state == "noadvice" then
+		tt:AddLine(ns:L("CHARTIP_NOADVICE"), 0.85, 0.83, 0.78, true)
+	elseif row.state == "unknown" then
+		tt:AddLine(ns:L(row.unread and "CHARTIP_UNREAD" or "CHARTIP_UNKNOWN"), 1, 0.95, 0.3, true)
+	end
+	if row.state == "missing" or row.state == "other" or row.state == "unknown" then
+		local lines, choice = AdviceLines(row.slotId)
+		if lines then
+			tt:AddLine(ns:L(choice and "CHARTIP_ADVICE_PICK" or "CHARTIP_ADVICE"), 0.35, 1, 0.45, true)
+			for _, line in ipairs(lines) do
+				tt:AddLine(line, 1, 1, 1, true)
+			end
+		else
+			tt:AddLine(ns:L("CHARTIP_NOADVICE"), 0.85, 0.83, 0.78, true)
+		end
+	end
+	tt:AddLine(ns:L("CHARTIP_CLICK"), 0.6, 0.6, 0.6, true)
 end
 
 --- Per socketed slot with an empty socket: { label, count }. Same count as the Enchants tab (EmptySocketCount).

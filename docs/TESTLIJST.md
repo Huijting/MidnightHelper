@@ -35,6 +35,15 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 24 dec (tooltips in de Gear check, level van de infobalk) — MIDNIGHT, `/reload` is genoeg
+✅ GOEDGEKEURD 24 dec (Rob via Sparring 24-12, letterlijk, met screenshot): *"fyi in midnight En ook het lvl in de info bar is weg :) Dus goed gekeurd"*. Op de screenshot: Holy Paladin, level 90, muis op "Shoulders: no enchant".
+- [x] Ga in je characterscherm met je muis over een RODE regel in de Gear check. Je ziet welke enchant MH aanraadt.
+- [ ] Muis op een GROENE regel: je ziet de tooltip van het spel zelf, met wat de enchant doet.
+- [ ] Muis op een ORANJE regel: dezelfde tooltip, met daaronder wat MH aanraadt.
+- [ ] Klik op zo'n regel: het tabblad Enchants gaat open, zoals eerst.
+- [x] Je bent level 90: het level staat niet meer op de infobalk.
+- [ ] Ga in `/mh settings` met je muis over de schakelaar van het level. De uitleg zegt dat het op het hoogste level vanzelf weggaat, behalve als het het enige deel is dat je koos.
+
 ## 23 dec (Beste stats per rol in What to press) — FOREVER, `/reload` is genoeg
 - [ ] Open What to press op je Druid. Onder de volgorde staat klein "Best stats as Cat: …" (of de rol die je ziet).
 - [ ] Klik op de Bear-knop: de regel wordt "Best stats as Bear: Stamina, then Armor, then Agility."
@@ -90,10 +99,11 @@ Typ `/mh` en klik op het tandwiel rechtsboven. Rechts onderaan staan de knoppen 
 - [x] FOREVER: klik op je vrije tasvakjes: je tas gaat open.
 - [x] FOREVER: klik op je gear (het procent). De pijl wijst naar de dichtstbijzijnde reparateur.
 - [x] FOREVER: ga daarna een gevecht in. Geen foutmelding.
-- [ ] MIDNIGHT: klik op je level: je karaktervenster gaat open. Nog een klik: dicht.
-- [ ] MIDNIGHT: klik op je gear (het procent): ook je karaktervenster gaat open. De tooltip zegt dat ook. (Nieuw, klus 18.)
-- [ ] MIDNIGHT: klik op je vrije tasvakjes: je tas gaat open. Gebruik je losse tassen? Dan opent een klik alleen de rugzak en Shift+klik alles.
-- [ ] MIDNIGHT, belangrijk: ga daarna een gevecht in. Doen je levensbalk en die van je target het gewoon, zonder foutmelding? Zie je er wel een, stuur een screenshot.
+📌 Rob 24 dec (via Sparring 24-12), letterlijk: *"verder geen fouten in midnight en alles werkt zoals we zouden verwachten"*. Dat was het antwoord op de vraag: klik op level, gear en tas, ga dan een gevecht in, zie je een fout? De vier Midnight-punten hieronder zijn daarmee af. Voor de andere Midnight-punten in deze lijst: Rob 24 dec, geen fouten gemeld in Midnight, niet los nagelopen.
+- [x] MIDNIGHT: klik op je level: je karaktervenster gaat open. Nog een klik: dicht. (Op max level is dit deel sinds 24 dec weg.)
+- [x] MIDNIGHT: klik op je gear (het procent): ook je karaktervenster gaat open. De tooltip zegt dat ook. (Nieuw, klus 18.)
+- [x] MIDNIGHT: klik op je vrije tasvakjes: je tas gaat open. Gebruik je losse tassen? Dan opent een klik alleen de rugzak en Shift+klik alles.
+- [x] MIDNIGHT, belangrijk: ga daarna een gevecht in. Doen je levensbalk en die van je target het gewoon, zonder foutmelding? Zie je er wel een, stuur een screenshot.
 - [ ] Sleep de balk aan het level of de tas, Shift+scroll erop en rechtsklik erop. Dat werkt allemaal nog.
 - [ ] In een gevecht klik je dwars door de balk heen.
 - [ ] Doet een klik niets? Typ `/mh infobar why` en stuur een screenshot van de chat.
@@ -159,7 +169,8 @@ Voor de eerste vijf punten heb je de addon Twinmap én de Twinmap-app op je twee
 - [ ] Mist er niets op je gear? Typ dan `/mh enchants names`. In de chat staat per slot de naam en het item-nummer waarmee MH zoekt.
 
 ## 23 dec (enchantnamen in andere talen) — MIDNIGHT, spel HERSTARTEN (nieuw bestand)
-- [ ] Open je characterscherm op een character van het hoogste level. In het paneel Gear-check (Engels: "Gear check") staat bij elk slot nog gewoon de naam van je enchant, zoals eerst. De fout zat alleen in andere talen; die kun jij niet zien.
+✅ GEZIEN 24 dec (Robs screenshot, Engelse client): de namen staan er.
+- [x] Open je characterscherm op een character van het hoogste level. In het paneel Gear-check (Engels: "Gear check") staat bij elk slot nog gewoon de naam van je enchant, zoals eerst. De fout zat alleen in andere talen; die kun jij niet zien.
 
 ## 23 dec (baastips Gnomeregan, Razorfen Kraul, Scarlet Monastery) — FOREVER, `/reload`
 - [ ] Typ `/mh bosses` en open deze drie dungeons. Zijn de regels bij de bazen goed leesbaar en passen ze in het venster? Meer hoef je niet te doen.

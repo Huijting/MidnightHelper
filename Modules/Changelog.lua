@@ -19,6 +19,7 @@ local CHANGELOG_ENTRIES = {
 			"CHANGELOG_610_8",
 			"CHANGELOG_610_9",
 			"CHANGELOG_610_10",
+			"CHANGELOG_610_11",
 		},
 	},
 	{

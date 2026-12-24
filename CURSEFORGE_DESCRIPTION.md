@@ -201,7 +201,8 @@ who just hit 90 or are coming back after a break:
   side.
 - **Your gear and Great Vault**: what your upgrade tracks mean, which vault choice is best for you, and *My gear: what
   now?*: what you can upgrade right now with the crests you hold, and the next step up, in small steps. Next to your
-  character window, every enchant in colour: ours, another one, or missing, with a shopping list for what you lack and
+  character window, every enchant in colour: ours, another one, or missing. Hover over one to see what it does or which
+  one we recommend, with a shopping list for what you lack and
   a step-by-step guide to buying it (silver or gold) and putting it on. Want the exact best set? `/mh export` for the
   Armory on midnighthelper.com, `/mh raidbots` for Raidbots Top Gear.
 - **Delves, dungeons and raids**: routes, boss tips and coaches that open by themselves, for all 15 delves, and a floor

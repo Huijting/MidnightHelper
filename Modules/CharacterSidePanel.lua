@@ -95,7 +95,8 @@ local function AddSlotLines(out)
 		if r.state == "ours" and r.rank == 1 then
 			text = text .. " " .. (ns:SafeL("CHARPANEL_SLOT_RANK1") or "")
 		end
-		out[#out + 1] = { text = text, color = STATE_COLOR[r.state] or "soft", onClick = open }
+		out[#out + 1] = { text = text, color = STATE_COLOR[r.state] or "soft", onClick = open,
+			tooltip = ns.FillGearEnchantTooltip and function(tt) ns.FillGearEnchantTooltip(tt, r) end }
 	end
 	local okS, sockets = pcall(ns.GetGearEmptySocketSlots)
 	for _, s in ipairs(okS and sockets or {}) do

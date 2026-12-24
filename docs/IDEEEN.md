@@ -26,6 +26,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Tooltips op de enchantregels in de Gear check (Midnight; Rob, 24 dec) — ✅ JA · GEBOUWD 24 dec · ✅ goedgekeurd door Rob 24 dec (rode regel gezien)
+- Robs vraag (via Sparring 24-12), letterlijk: *"in midnight zie ik de enchants namen, zie screen, kunnen die ook tooltips krijgen ?"*
+- Gebouwd: `ns.FillGearEnchantTooltip` in `Modules/GearEnchantCheck.lua`, getoond door `Modules/SidePanel.lua`. Het advies is de tekst van het tabblad Enchants. Test: TESTLIJST "24 dec (tooltips in de Gear check, level van de infobalk)"; groen, oranje en de klik staan nog open.
+- Niet gebouwd: tooltip op de regels over lege sockets.
+- Spel: M · Voor wie: N+V (AFGELEID).
+
 ### Beste stats per rol in "What to press", ook op Twinmap (Forever; Rob, 23 dec) — ✅ JA (Rob via Sparring 21-12) · GEBOUWD 23 dec (klus 21) · wacht op Robs test
 - Robs vraag: *"wanneer ik een andere spec kies in what to press dan blift de best stats adviece het zelfde in do this now, klopt dat ?"*
 - Robs ja op één regel per rol in What to press: *"ja doe maar , ik twijfel omdat ik dit heb, zie screen, en ik veel in feral vecht nu op te levelen, ik realiseer me dat ik later meer gear moet meenemen als ik bv ga tanken en of healen"*
@@ -60,7 +66,8 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ### Infobalk in één regel, zoals de ForeverCoop-balk (Rob, 14 dec) — ✅ JA, ontwerp B (Rob via Sparring 21-12, letterlijk: *"Ik volg sowieso jouw advies, dus ga voorlopig maar door en toon maar initiatief."*) · GEBOUWD 23 dec · wacht op Robs test
 - 23 dec: Rob zag hem, `/mh infobar` werkt (via Sparring 21-12). De rest van de testpunten staat nog open.
-- 23 dec, klikbaar, Rob (via Sparring 21-12), letterlijk: *"We hebben die infobar nu. Kunnen we de dingen die erop zijn klikbaar maken, zoals level 31, 22%?"* ✅ GEBOUWD 23 dec (klus 16) · Forever getest door Rob 23 dec: *"klikken werkt, geen foutmelding in gevecht (getest in forever)"* · Midnight wacht op Robs test. Test: TESTLIJST "23 dec (infobalk klikbaar + schakelaars + kratten)".
+- 23 dec, klikbaar, Rob (via Sparring 21-12), letterlijk: *"We hebben die infobar nu. Kunnen we de dingen die erop zijn klikbaar maken, zoals level 31, 22%?"* ✅ GEBOUWD 23 dec (klus 16) · Forever getest door Rob 23 dec: *"klikken werkt, geen foutmelding in gevecht (getest in forever)"* · Midnight ✅ Rob 24 dec: *"verder geen fouten in midnight en alles werkt zoals we zouden verwachten"*. Test: TESTLIJST "23 dec (infobalk klikbaar + schakelaars + kratten)".
+- 24 dec, Rob (via Sparring 24-12), letterlijk: *"misschien moeten we als we lvl 90 zijn dat stukje van de infobar afhalen 🙂"* ✅ GEBOUWD 24 dec, alleen Midnight · ✅ Rob 24 dec: *"En ook het lvl in de info bar is weg :) Dus goed gekeurd"*. Blijft staan als level het enige gekozen deel is.
 - Kan niet: reparateur zoeken in Midnight. MH kent daar geen reparateurs. Een klik op gear opent daar sinds klus 18 (23 dec) het karaktervenster.
 - Zijn ja was het antwoord op: "Zal ik de bouwchat (1) infobalk B laten bouwen, standaard uit, en (2) het venster 'Volgende baas' voor Twinmap?"
 - Gebouwd: `Modules/InfoBar.lua`, beide spellen, standaard uit. Test: TESTLIJST "23 dec (infobalk van Midnight Helper)".

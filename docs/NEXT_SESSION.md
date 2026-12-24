@@ -3,7 +3,7 @@
 ## ▶▶▶ 24 dec (Bouwchat 24-12) — RELEASE 6.1.0 KLAARGEZET, GEEN TAG: wacht op Robs letterlijke "go"
 Rob: *"vandaag een update uitbrengen met een kerst groet erin en de beste wensen voor 2027 :) Maar pas als we klaar zijn vandaag als ik
 go zeg :)"*. Die zin is niet de go.
-- **Klaar**: versie 6.1.0 in beide tocs, `RELEASE_NOTES.md` = `docs/CURSEFORGE_6.1.0.md`, CHANGELOG_610_1 t/m _10, `CHANGELOG.md`,
+- **Klaar**: versie 6.1.0 in beide tocs, `RELEASE_NOTES.md` = `docs/CURSEFORGE_6.1.0.md`, CHANGELOG_610_1 t/m _11, `CHANGELOG.md`,
   `CURSEFORGE_DESCRIPTION.md` (Rob plakt die zelf op CurseForge).
 - **Kerstgroet**: bovenaan de release-tekst (Engels) en als eerste regel onder "Version 6.1.0" in What's new, in 8 talen
   (`CHANGELOG_GREET_2026`, veld `greet` in `Modules/Changelog.lua`). Vertalingen van ons. Wie een nieuwe keuze krijgt (de infobalk) ziet eerst
@@ -13,6 +13,11 @@ go zeg :)"*. Die zin is niet de go.
   Allebei klaar. Goed: Ramtusk-tip en de koppeling rol -> stats. FOUT en meteen verbeterd in 7 talen: `KEYGUIDE_FORMS(_HEAD)` en
   `FBLOCK_FG_SW_DESC` zeiden dat een heal in Bear/Cat niets doet en dat de knop een ? toont. C, de dispel-toetsen en Rebirth/Revive halen je
   juist uit de vorm (GEMETEN in code). Vertalingen van ons.
+- **24 dec, tooltips in de Gear check (Midnight)**: `ns.FillGearEnchantTooltip` (GearEnchantCheck.lua) vult, `SidePanel.lua` toont (`tooltip=` op een
+  regel met `onClick`). Advies = de tekst van `Recommend`, geen tweede tabel. Komt itemdata te laat binnen, dan tekent hij opnieuw, hoogstens 8 keer.
+- **24 dec, infobalk (Midnight)**: level weg op max level, blijft als het het enige gekozen deel is. Forever ongewijzigd.
+  Allebei ✅ Rob 24 dec: *"Dus goed gekeurd"* (rode regel en level gezien). Nog niet door Rob gezien: groene en oranje regel, de klik.
+  Getest buiten het spel met de echte modules in 8 talen. Vertalingen van ons. Geen nieuwe bestanden: `/reload` is genoeg.
 - **Open, geen fout** (na de release): bij Warrior Protection zegt "Do this now" Strength, Agility (levelen) en What to press de tankrij; bij de
   beer zegt `ForeverHowToPlay.lua` regel 1170 armor vóór Stamina, de nieuwe regel Stamina vóór armor. Nieuwere bronnen steunen de nieuwe regel.
 - **Na de go, in deze volgorde**: Rob `/reload` in Forever; `run build_gather_seed` (proef), dan `--write`; committen en pushen;

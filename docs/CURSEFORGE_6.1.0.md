@@ -9,7 +9,7 @@ Want updates sooner? There are regular beta versions. In the CurseForge app, ope
 ## Both games
 
 - **A new settings window.** Every setting in its own window (`/mh settings`): groups on the left, cards with switches on the right, a search box, and a short explanation at the bottom. A small arrow puts a setting back to what we recommend.
-- **Info bar.** A small bar with your level and XP, your gear, your free bag slots and your gold. Coordinates, fps and ping can be added. Drag it where you want it. Click your level or your bag slots to open your character or your bags. It is off until you switch it on: `/mh infobar`.
+- **Info bar.** A small bar with your level and XP, your gear, your free bag slots and your gold. Coordinates, fps and ping can be added. Drag it where you want it. Click your level or your bag slots to open your character or your bags. In Midnight the level leaves the bar once you are at the highest level; click your gear to open your character. It is off until you switch it on: `/mh infobar`.
 - **Cosmetics you already have** are no longer offered to learn.
 - **Playing in another language than English?** The Gear check shows your enchants by the name your own game uses, and more things in your bags that you can open or learn are recognised.
 
@@ -30,6 +30,7 @@ Want updates sooner? There are regular beta versions. In the CurseForge app, ope
 
 ## Midnight
 
+- **What does that enchant do?** In the Gear check beside your character window, hover over a line: you see the game's own tooltip of the enchant. Is it missing, or not our advice? Then you see which one we recommend.
 - **Shopping list.** Enchants, armor kits and gems in your bank now count too. In other languages than English, the list shows and searches for the names your own game uses.
 - **Delves in every language.** Midnight Helper now knows which delve you are in and which story is up today in every game language. Two stories were added, and yesterday's story goes away at the daily reset.
 - **Also right in every language now:** your tier set bonuses, Adventurer gear in the Great Vault, and what killed you (lava, drowning, fire) on the death card.

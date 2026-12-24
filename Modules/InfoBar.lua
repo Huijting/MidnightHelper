@@ -17,6 +17,9 @@ local _, ns = ...
 	    from our own code taints the player's health bar (ToggleCharacter, measured 25 Nov) and the bag buttons
 	    (OpenAllBags, docs/API_WATCH.md, issue #910). The secure buttons hang on UIParent, never on the bar, are placed
 	    outside fights only, and a state driver hides them in a fight.
+	  - 24 Dec 2026 (Rob: "misschien moeten we als we lvl 90 zijn dat stukje van de infobar afhalen"): in Midnight the level
+	    leaves the bar at the highest level. Gear opens the same window there. It stays when it is the only part chosen,
+	    or the bar would be empty. Forever keeps it: there it is the only click to the character window.
 	A part that cannot be read right now is simply not on the bar; /mh infobar why says for every part what it shows, or
 	why it shows nothing. Coordinates in Midnight: NOT measured in the live game (23 Dec 2026); a dungeon gives none.
 	The pictures (Media/InfoBar/icons.tga) are our own drawings, white, coloured here.
@@ -121,14 +124,28 @@ end
 
 local xpPart -- 0..1 for the line under the bar; nil = no line
 
+--- Is any other part than the level switched on?
+local function OtherPartOn()
+	for id in pairs(DEFAULT_SHOWN) do
+		if id ~= "level" and ns.IsInfoBarPartOn(id) then
+			return true
+		end
+	end
+	return false
+end
+
 local function ReadLevel()
 	xpPart = nil
 	local level = Num(UnitLevel("player"))
 	if not level or level < 1 then
 		return nil, "the game gives no level yet"
 	end
+	local atMax = AtMaxLevel(level)
+	if atMax and not ns.IS_FOREVER and OtherPartOn() then
+		return nil, "you are at the highest level, so it leaves the bar (it stays when it is the only part you chose)"
+	end
 	local text = ns:L("INFOBAR_LEVEL_FMT"):format(level)
-	if AtMaxLevel(level) or (IsXPUserDisabled and IsXPUserDisabled()) then
+	if atMax or (IsXPUserDisabled and IsXPUserDisabled()) then
 		return text
 	end
 	local cur, max = Num(UnitXP("player")), Num(UnitXPMax("player"))
@@ -280,6 +297,10 @@ local PARTS = {
 	{ id = "ping", icon = 6, read = ReadPing, name = "INFOBAR_P_PING", moving = true },
 }
 for _, p in ipairs(PARTS) do
+	p.desc = p.name .. "_DESC"
+	if p.id == "level" and not ns.IS_FOREVER then
+		p.desc = "INFOBAR_P_LEVEL_DESC_MAX" -- Midnight: it leaves the bar at the highest level
+	end
 	if p.id == "gear" then
 		if ns.IS_FOREVER then
 			p.click, p.run = "INFOBAR_CLICK_GEAR", GoRepair
@@ -390,7 +411,7 @@ local function ShowTip(p)
 	GameTooltip:SetText(ns:L(p and p.name or "SETWIN_C_INFOBAR"), 1, 0.9, 0.6)
 	local canClick = false
 	if p then
-		GameTooltip:AddLine(ns:L(p.name .. "_DESC"), 0.85, 0.85, 0.85, true)
+		GameTooltip:AddLine(ns:L(p.desc), 0.85, 0.85, 0.85, true)
 		local w = bar.parts[p.id]
 		local key = KeyText(p)
 		key = key and ("  |cffffffff[" .. key .. "]|r") or ""

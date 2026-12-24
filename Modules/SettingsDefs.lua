@@ -602,7 +602,9 @@ local function Build()
 		{ "mh_infoBarCoords", "coords", "INFOBAR_P_COORDS", false }, { "mh_infoBarFps", "fps", "INFOBAR_P_FPS", false },
 		{ "mh_infoBarPing", "ping", "INFOBAR_P_PING", false },
 	}) do
-		Toggle(part[1], part[3], part[3] .. "_DESC", function()
+		-- In Midnight the level leaves the bar at the highest level (InfoBar.lua, 24 Dec 2026); its text says so.
+		local desc = part[2] == "level" and not ns.IS_FOREVER and "INFOBAR_P_LEVEL_DESC_MAX" or part[3] .. "_DESC"
+		Toggle(part[1], part[3], desc, function()
 			return ns.IsInfoBarPartOn and ns.IsInfoBarPartOn(part[2])
 		end, function(v)
 			if ns.SetInfoBarPart then ns.SetInfoBarPart(part[2], v) end

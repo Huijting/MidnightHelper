@@ -6,7 +6,7 @@ All notable changes to this project are documented in this file.
 
 📌 **2026-12-24, KLAARGEZET, NOG NIET GETAGD** (Rob: *"vandaag een update uitbrengen met een kerst groet erin en de beste
 wensen voor 2027 :) Maar pas als we klaar zijn vandaag als ik go zeg :)"*). Minor-bump: nieuwe functies in beide spellen.
-Commits v6.0.0..HEAD. In-game: CHANGELOG_610_1 t/m _10, plus de vertaalde groet CHANGELOG_GREET_2026 (veld `greet` in
+Commits v6.0.0..HEAD. In-game: CHANGELOG_610_1 t/m _11, plus de vertaalde groet CHANGELOG_GREET_2026 (veld `greet` in
 Modules/Changelog.lua). `RELEASE_NOTES.md` = `docs/CURSEFORGE_6.1.0.md` (byte-gelijk). Nieuwe bestanden (herstart, beide
 spellen): SettingsWindow, InfoBar, EnchantName; Forever ook ForeverTwinmap, ForeverBossLoot, ForeverDungeonEntrance.
 
@@ -17,7 +17,8 @@ spellen): SettingsWindow, InfoBar, EnchantName; Forever ook ForeverTwinmap, Fore
   en rang-knop (c8326fc); overzichtspagina's in de nieuwe stijl (66c7d6b, a0fb4db).
 - **Forever bazengids**: tips verbeterd (4f2d6f6, a168676, d7c15ac, 7bf3b4e).
 - **Midnight**: boodschappenlijst in de clienttaal en bank telt mee (ed3d168, 20a3578); delves in elke taal (c86db68, 52197dc,
-  7f17d1e); doodskaart (43a4962); tierset, Dundun en vault (b5fe7f5).
+  7f17d1e); doodskaart (43a4962); tierset, Dundun en vault (b5fe7f5). 24 dec: tooltips op de enchantregels in de Gear
+  check; het level gaat op max level van de infobalk (alleen Midnight).
 - Intern (niet in de spelersnotities): `/mh formbuff`, `/mh order why`, `/mh twinmap`, wachters, regie, handoff.
 
 ## 6.0.0 — Role Call

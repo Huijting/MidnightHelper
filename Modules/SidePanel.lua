@@ -81,6 +81,58 @@ local COLORS = {
 }
 
 --------------------------------------------------------------------------------
+-- A tooltip on a row (24 Dec 2026): def.tooltip = function(tt) fills it, we give it an owner and show it.
+--------------------------------------------------------------------------------
+local tipRow -- the row whose tooltip is on screen
+local tipLeft = 0 -- how often it may still be drawn again for data that came in late
+local tipQueued = false
+local tipEvents = CreateFrame("Frame")
+
+local function DrawRowTip(row)
+	GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
+	local ok = pcall(row._mhTip, GameTooltip)
+	if ok then
+		GameTooltip:Show()
+	else
+		GameTooltip:Hide()
+	end
+end
+
+local function HideRowTip(row)
+	if tipRow ~= row then
+		return
+	end
+	tipRow = nil
+	tipEvents:UnregisterAllEvents()
+	if GameTooltip:IsOwned(row) then
+		GameTooltip:Hide()
+	end
+end
+
+local function ShowRowTip(row)
+	tipRow, tipLeft = row, 8
+	-- The game fills in an item it was still loading by drawing its own tooltip again, and that drops our lines. So we
+	-- draw it once more shortly after (at most 8 times per hover).
+	pcall(tipEvents.RegisterEvent, tipEvents, "TOOLTIP_DATA_UPDATE")
+	pcall(tipEvents.RegisterEvent, tipEvents, "ITEM_DATA_LOAD_RESULT")
+	DrawRowTip(row)
+end
+
+tipEvents:SetScript("OnEvent", function()
+	if tipQueued or not tipRow or tipLeft <= 0 then
+		return
+	end
+	tipQueued = true
+	tipLeft = tipLeft - 1
+	C_Timer.After(0.1, function()
+		tipQueued = false
+		if tipRow and tipRow._mhTip and GameTooltip:IsOwned(tipRow) then
+			DrawRowTip(tipRow)
+		end
+	end)
+end)
+
+--------------------------------------------------------------------------------
 -- Panel construction
 --------------------------------------------------------------------------------
 function ns.CreateSidePanel(opts)
@@ -153,7 +205,8 @@ function ns.CreateSidePanel(opts)
 	f._title:SetTextColor(1, 0.9, 0.55)
 	f._titleKey = opts.titleKey
 
-	--- Replace the panel's content. lines = { { text=, color=, onClick= }, ... }
+	--- Replace the panel's content. lines = { { text=, color=, onClick=, tooltip= }, ... }; tooltip needs an onClick
+	--- (a row without one lets the mouse through, for dragging).
 	function f:SetLines(lines)
 		lines = lines or {}
 		local scale = (ns.GetContentFontScale and ns.GetContentFontScale()) or 1
@@ -177,6 +230,7 @@ function ns.CreateSidePanel(opts)
 				row.fs:SetWidth(innerW)
 				row.fs:SetJustifyH("LEFT")
 				row.fs:SetWordWrap(true)
+				row:SetScript("OnHide", HideRowTip)
 				self._lines[i] = row
 			end
 			if row then
@@ -190,6 +244,7 @@ function ns.CreateSidePanel(opts)
 					row:SetPoint("TOPLEFT", self, "TOPLEFT", self._padX, y)
 					row:SetScript("OnClick", def.onClick)
 					row:EnableMouse(def.onClick ~= nil)
+					row._mhTip = def.onClick and def.tooltip or nil
 					-- A clickable row used to look exactly like a dead one. Rob had the
 					-- profession panel open on 2026-07-22 and asked where he was
 					-- supposed to click -- the action was there, with nothing saying so.
@@ -206,18 +261,30 @@ function ns.CreateSidePanel(opts)
 							if SetCursor then
 								SetCursor("Interface\\CURSOR\\Point")
 							end
+							if self._mhTip then
+								ShowRowTip(self)
+							end
 						end)
 						row:SetScript("OnLeave", function(self)
 							self.fs:SetTextColor(base[1], base[2], base[3])
 							if ResetCursor then
 								ResetCursor()
 							end
+							HideRowTip(self)
 						end)
 					else
 						row:SetScript("OnEnter", nil)
 						row:SetScript("OnLeave", nil)
 					end
 					row:Show()
+					-- Redrawn under the mouse (you put on another item): the tooltip belongs to the new line too.
+					if tipRow == row then
+						if row._mhTip then
+							DrawRowTip(row)
+						else
+							HideRowTip(row)
+						end
+					end
 					y = y - row:GetHeight() - 6
 				else
 					row:Hide()

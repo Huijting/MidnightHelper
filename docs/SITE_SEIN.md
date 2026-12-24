@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 24 dec 2026 — tooltips op de enchantregels in de Gear check
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee (nog niet uit)
+- Speler ziet:    Ga je in de Gear check naast je characterscherm met je muis over een regel, dan zie je wat die enchant doet. Mist er een, of is het niet ons advies, dan zie je welke we aanraden *(rode regel getest door Rob)*.
+- Knoplabels:     CHARTIP_ADVICE, CHARTIP_ADVICE_PICK
+- Commando's:     geen
+- Spel:           Midnight
+
 ## 23 dec 2026 — Forever: beste stats per rol in What to press
 - Tag + commit:   geen tag
 - Status:         alleen op main
@@ -208,7 +217,7 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 - Tag + commit:   geen tag
 - Status:         alleen op main
 - Mag op de site: nee (nog niet uit, nog niet door Rob getest)
-- Speler ziet:    een klein balkje dat je zelf neerzet, met level en XP, gear, vrije tasvakjes en goud. Coördinaten, fps en ping kunnen erbij. Standaard uit. In een gevecht wordt het vaag. Klik op level = je karakter, op tasvakjes = je tas. Klik op gear = in WoW Forever de pijl naar de dichtstbijzijnde reparateur *(klikken getest door Rob in Forever)*, in Midnight je karakter.
+- Speler ziet:    een klein balkje dat je zelf neerzet, met level en XP, gear, vrije tasvakjes en goud. Coördinaten, fps en ping kunnen erbij. Standaard uit. In een gevecht wordt het vaag. Klik op level = je karakter, op tasvakjes = je tas. Klik op gear = in WoW Forever de pijl naar de dichtstbijzijnde reparateur *(klikken getest door Rob in Forever en Midnight)*, in Midnight je karakter. In Midnight gaat het level op het hoogste level vanzelf van de balk *(getest door Rob)*.
 - Knoplabels:     SETWIN_C_INFOBAR, SET_INFOBAR_TITLE
 - Commando's:     /mh infobar
 - Spel:           allebei
