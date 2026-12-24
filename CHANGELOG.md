@@ -2,6 +2,24 @@
 
 All notable changes to this project are documented in this file.
 
+## 6.1.0
+
+📌 **2026-12-24, KLAARGEZET, NOG NIET GETAGD** (Rob: *"vandaag een update uitbrengen met een kerst groet erin en de beste
+wensen voor 2027 :) Maar pas als we klaar zijn vandaag als ik go zeg :)"*). Minor-bump: nieuwe functies in beide spellen.
+Commits v6.0.0..HEAD. In-game: CHANGELOG_610_1 t/m _10, plus de vertaalde groet CHANGELOG_GREET_2026 (veld `greet` in
+Modules/Changelog.lua). `RELEASE_NOTES.md` = `docs/CURSEFORGE_6.1.0.md` (byte-gelijk). Nieuwe bestanden (herstart, beide
+spellen): SettingsWindow, InfoBar, EnchantName; Forever ook ForeverTwinmap, ForeverBossLoot, ForeverDungeonEntrance.
+
+- **Beide spellen**: nieuw instellingenvenster (9f816e7); infobalk (dbaeebd, 5f8a851, 03115c8); verzamelde cosmetics vallen
+  weg (b5fe7f5); openbare spullen (20a3578) en enchantnamen (2e62d94) in de taal van de client.
+- **Forever**: Twinmap-feed, pijldoel en panelen (373f144, 3496f09, 75763d9, a88d829); beste stats per rol (d437346); Druid-buffs
+  vanuit een vorm (09e7ea6); trainer-geldplan (ed4167e); quests bij de ingang + dropteller (ff6b69b); kratten (2e54308); infobalk-tekst
+  en rang-knop (c8326fc); overzichtspagina's in de nieuwe stijl (66c7d6b, a0fb4db).
+- **Forever bazengids**: tips verbeterd (4f2d6f6, a168676, d7c15ac, 7bf3b4e).
+- **Midnight**: boodschappenlijst in de clienttaal en bank telt mee (ed3d168, 20a3578); delves in elke taal (c86db68, 52197dc,
+  7f17d1e); doodskaart (43a4962); tierset, Dundun en vault (b5fe7f5).
+- Intern (niet in de spelersnotities): `/mh formbuff`, `/mh order why`, `/mh twinmap`, wachters, regie, handoff.
+
 ## 6.0.0 — Role Call
 
 📌 **2026-12-21, RELEASE (Rob via Sparring 21-12, letterlijk: "1 en 2 oke, 3 kan ik nog niet doen\n\nDaarna go"; gewone

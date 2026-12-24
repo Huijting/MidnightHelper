@@ -1,5 +1,18 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 24 dec (Bouwchat 24-12) — RELEASE 6.1.0 KLAARGEZET, GEEN TAG: wacht op Robs letterlijke "go"
+Rob: *"vandaag een update uitbrengen met een kerst groet erin en de beste wensen voor 2027 :) Maar pas als we klaar zijn vandaag als ik
+go zeg :)"*. Die zin is niet de go.
+- **Klaar**: versie 6.1.0 in beide tocs, `RELEASE_NOTES.md` = `docs/CURSEFORGE_6.1.0.md`, CHANGELOG_610_1 t/m _10, `CHANGELOG.md`,
+  `CURSEFORGE_DESCRIPTION.md` (Rob plakt die zelf op CurseForge).
+- **Kerstgroet**: bovenaan de release-tekst (Engels) en als eerste regel onder "Version 6.1.0" in What's new, in 8 talen
+  (`CHANGELOG_GREET_2026`, veld `greet` in `Modules/Changelog.lua`). Vertalingen van ons. Wie een nieuwe keuze krijgt (de infobalk) ziet eerst
+  het keuzevenster en de groet pas na "What else is new?" (AFGELEID uit `NewChoices.lua`).
+- **Twinmap 1.13.0**: GEMETEN door lezen, `ForeverTwinmap.lua` past nog; `Api.lua` van Twinmap is niet veranderd. Niet in het spel gezien.
+- **Poort**: class_check 0 FOUT, 0 NAKIJKEN (24 dec). Controleronde A+B op de nieuwe class-teksten: `docs/forever/RELEASEPOORT_610_{A,B}_2026-12-24.md`.
+- **Na de go, in deze volgorde**: Rob `/reload` in Forever; `run build_gather_seed` (proef), dan `--write`; committen en pushen;
+  `git tag -a v6.1.0`, tag pushen; twee bestanden op CurseForge nakijken; `docs/SITE_SEIN.md` op getagd en daarna op CurseForge.
+
 ## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — Forever: beste stats per rol in "What to press", ook op Twinmap GEBOUWD, wacht op Robs test
 Klus 21 van Sparring 21-12. Alleen op main, alleen Forever. Geen nieuwe bestanden: `/reload` is genoeg.
 - **Eén regel onder de volgorde** (`FORDER_STATS_FMT`), klein en gedimd: "Best stats as Bear: Stamina, then Armor, then Agility." Hij hoort bij

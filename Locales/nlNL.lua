@@ -4092,6 +4092,7 @@ ns._mhLocales.nlNL = {
 	CHANGELOG_CB_NEVER = "Changelog permanent verbergen",
 	CHANGELOG_OLDER = "Oudere versies",
 	CHANGELOG_NEWONLY = "Alleen wat nieuw is",
+	CHANGELOG_GREET_2026 = "Fijne kerst en de beste wensen voor 2027! Bedankt dat je dit jaar met Midnight Helper speelde.",
 	CHANGELOG_ASK = "Klopt er iets niet in deze lijst, of mist er iets voor jouw klasse? Eén persoon schrijft deze addon — zeg het op Discord of GitHub, dan wordt het gerepareerd.",
 	CHANGELOG_120_1 = "Compact Leveling Advisor-paneel toegevoegd met level-brackets en tabbladen (Rotatie / Verdediging / Talentfocus).",
 	CHANGELOG_120_2 = "Consumables-sectie verbeterd: toont alleen bruikbare items op je huidige level en meldt volgende unlocks.",

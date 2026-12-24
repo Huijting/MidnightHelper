@@ -4276,6 +4276,7 @@ ns._mhLocales.enUS = {
 	CHANGELOG_CB_NEVER = "Permanently hide changelog",
 	CHANGELOG_OLDER = "Older versions",
 	CHANGELOG_NEWONLY = "Only what is new",
+	CHANGELOG_GREET_2026 = "Merry Christmas, and all the best for 2027! Thank you for playing with Midnight Helper this year.",
 	CHANGELOG_ASK = "Something in this list wrong, or missing for your class? One person writes this addon — say so on Discord or GitHub, and it gets fixed.",
 	CHANGELOG_120_1 = "Added compact Leveling Advisor panel with per-level brackets and tabs (Rotation / Defensives / Talent focus).",
 	CHANGELOG_120_2 = "Improved consumables section: only shows usable items at your current level and explains next unlocks.",
@@ -4353,6 +4354,16 @@ ns._mhLocales.enUS = {
 	-- 5.18.1, 6 Dec 2026 (Rob via Sparring 06-12: "go voor 5.18.1"). Player things only.
 	-- 5.18.5, 10 Dec 2026 (Rob via Sparring 10-12: "doe er nu maar in, daarna een release"). Player things only.
 	-- 5.19.0, 12 Dec 2026 (Rob via Sparring 12-12: "letterlijk go"). Player things only.
+	CHANGELOG_610_1 = "Both games: a new settings window with every setting, a search box and a short explanation (/mh settings).",
+	CHANGELOG_610_2 = "Both games: an info bar with your level, gear, free bag slots and gold. Drag it anywhere, click its parts. Off until you switch it on (/mh infobar).",
+	CHANGELOG_610_3 = "Forever: What to press shows the best stats for the role you are looking at.",
+	CHANGELOG_610_4 = "Forever Druid: with mouseover on and outside a fight, Shift-X and Shift-Z buff the friend under your mouse from an animal form too. Press again with nobody under your mouse and you are back in your form.",
+	CHANGELOG_610_5 = "Forever boss guide: more than 30 tips improved, and under a boss you see what dropped in your own kills, counted from now on.",
+	CHANGELOG_610_6 = "Forever: at a dungeon's entrance you see how many quests you still have for it. The trainer page shows if you have enough money for your next visits and for riding.",
+	CHANGELOG_610_7 = "Forever: every Waylaid Crate shows how much Merchant's Favor it gives, and Find lists the crates you can fill right now.",
+	CHANGELOG_610_8 = "Forever, with the Twinmap addon: Do this now, What to press and Next boss on your second screen.",
+	CHANGELOG_610_9 = "Midnight: enchants, armor kits and gems in your bank count in the shopping list. Delve stories, tier sets and the Great Vault are now recognised in every game language.",
+	CHANGELOG_610_10 = "Both games: cosmetics you already have are no longer offered, and the Gear check names your enchants in your own language.",
 	CHANGELOG_600_1 = "Forever boss guide (Role Call): a tip for your role (Tank, Healer, Damage) for every boss in all 28 dungeons and the 3 raids. Pick your role with the buttons in the guide: it is the same choice as in What to press.",
 	CHANGELOG_600_2 = "Forever boss guide: a tab per wing, and every boss is a card you can fold open or shut. Your target opens by itself.",
 	CHANGELOG_600_3 = "Forever: search for a boss and a small card opens with only that boss and the tip for your role, with role buttons. The card for your target in a dungeon shows it too.",

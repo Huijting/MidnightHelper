@@ -64,6 +64,7 @@ from Retail to **Forever** and install it there as well. You get help made for l
   need now (pet, poisons, totems, demons, Cat Form), the panel says so, with *Show the way*. Drag it where you like,
   size it with Shift+scroll, lock it with the lock. On by itself under level 10; switch it on for any level on the
   *Keys & macros* tab or with `/mh order`.
+  Under the order stands which stats are best for the role you are looking at.
 - **Which weapon?** for every class: which weapon kinds suit you, which you can already use, and where you learn the
   others, for your level and race. The stats line says what counts most for you first: weapon damage per second, or
   spell damage and healing. Picked up a new weapon type? It says where to learn it, why it hits weakly at first, and
@@ -79,7 +80,7 @@ from Retail to **Forever** and install it there as well. You get help made for l
   and the key it lands on; *Show the way* points the arrow to your nearest class trainer who can teach you something
   (218 trainers known). Learn a spell that opens new trainer spells (Cat Form opens Shred) and MH tells you at once.
   At the trainer: *Train all* (it asks for a second click), a cross above your trainer, spells from a class quest marked
-  as such, and *You just learned*, a short list that asks per spell: on your bars now, later or never. A button that still
+  as such, what your next 3 levels with new spells cost and how much you still need for riding, and *You just learned*, a short list that asks per spell: on your bars now, later or never. A button that still
   casts an old rank gets a calm orange edge. Which weapons you may learn and where: `/mh weapons`.
 
 #### Keys, macros and buffs
@@ -137,6 +138,8 @@ from Retail to **Forever** and install it there as well. You get help made for l
   button per dungeon with what to pick up first and from whom. Have the QuestieDB addon? MH then uses its places where
   it has none of its own. MH warns you when nobody gets XP because someone in the group is more than 12 levels above
   the enemies.
+- **Your own drops**: the boss guide shows what dropped in your own kills, and at a dungeon's entrance MH says how many
+  quests you still have for it.
 - **Group check**: at a ready check a window shows who misses a class buff (and who can give it), plus your own
   elixir, food, weapon buff, potions and healthstone. Click a buff you can give to cast it. A small group panel (off
   until you turn it on): click a player to target them, right-click to cast your dispel on them. Its edge takes the
@@ -149,6 +152,7 @@ from Retail to **Forever** and install it there as well. You get help made for l
 
 - **Your characters**: all your characters in one window, with level, gold (and the total), professions and how many
   spells wait for them at the trainer, plus your reputations and currencies and what is on this week.
+- **A second screen**: with the Twinmap addon, *Do this now*, *What to press* and *Next boss* can stand there.
 - **XP per hour** and the time to your next level, under the XP bar of the overview. Log out outside an inn and MH
   shows the nearest place to rest, so your rested XP builds faster.
 
@@ -166,6 +170,9 @@ from Retail to **Forever** and install it there as well. You get help made for l
   screen says so. In Forever it is a window that stays until you choose: what you gain in big letters, a big icon to
   wear it, or *Not this one*. Rather have the short message, or nothing? Choose *Window*, *Notice* or *Off* in the
   settings.
+- **Info bar** (off until you switch it on, `/mh infobar`): a small bar with your level and XP, gear, free bag slots and
+  gold. Drag it anywhere.
+- **All settings in one window** (`/mh settings`), with a search box and a short explanation for each.
 - **Damage numbers over enemies**: one switch turns the game's own floating damage and healing numbers on or off
   (Midnight: Settings; Forever: Quiet helpers). It shows the game's real setting and waits until a fight is over.
 - **Top macros per class and spec**, ready to make with one click.

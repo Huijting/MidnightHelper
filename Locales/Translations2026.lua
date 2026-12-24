@@ -9936,10 +9936,15 @@ if ns._mhLocales and ns._mhLocales.itIT then fill("itIT", {
 --- and CHANGELOG_CB_UNTIL_NEXT exist in all seven packs. This is chrome, so it follows chrome.
 --- ⚠️ Ours, not reviewed by native speakers. deDE is the weakest: German cannot carry the
 --- English verbless opener, so it reads more written than the other four.
+if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", { CHANGELOG_GREET_2026 = "Frohe Weihnachten und alles Gute für 2027! Danke, dass du dieses Jahr mit Midnight Helper gespielt hast." }) end
 if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", { CHANGELOG_ASK = "Stimmt etwas in dieser Liste nicht, oder fehlt etwas für deine Klasse? Dieses Addon schreibt eine einzige Person — sag es auf Discord oder GitHub, dann wird es behoben." }) end
+if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", { CHANGELOG_GREET_2026 = "Joyeux Noël et meilleurs vœux pour 2027 ! Merci d'avoir joué avec Midnight Helper cette année." }) end
 if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", { CHANGELOG_ASK = "Quelque chose de faux dans cette liste, ou qui manque pour ta classe ? Cet addon est écrit par une seule personne — dis-le sur Discord ou GitHub, et ce sera corrigé." }) end
+if ns._mhLocales and ns._mhLocales.esES then fill("esES", { CHANGELOG_GREET_2026 = "¡Feliz Navidad y mis mejores deseos para 2027! Gracias por jugar con Midnight Helper este año." }) end
 if ns._mhLocales and ns._mhLocales.esES then fill("esES", { CHANGELOG_ASK = "¿Hay algo mal en esta lista, o falta algo para tu clase? Este addon lo escribe una sola persona — dilo en Discord o GitHub, y se arregla." }) end
+if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", { CHANGELOG_GREET_2026 = "Feliz Natal e tudo de bom em 2027! Obrigado por jogar com o Midnight Helper este ano." }) end
 if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", { CHANGELOG_ASK = "Tem alguma coisa errada nesta lista, ou faltando para a sua classe? Este addon é escrito por uma pessoa só — avise no Discord ou no GitHub, e será corrigido." }) end
+if ns._mhLocales and ns._mhLocales.itIT then fill("itIT", { CHANGELOG_GREET_2026 = "Buon Natale e i migliori auguri per il 2027! Grazie per aver giocato con Midnight Helper quest'anno." }) end
 if ns._mhLocales and ns._mhLocales.itIT then fill("itIT", { CHANGELOG_ASK = "C'è qualcosa di sbagliato in questa lista, o che manca per la tua classe? Questo addon lo scrive una persona sola — dillo su Discord o GitHub, e viene sistemato." }) end
 
 

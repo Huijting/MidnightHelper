@@ -4,6 +4,24 @@ local changelogFrame
 
 local CHANGELOG_ENTRIES = {
 	{
+		version = "6.1.0",
+		-- 24 Dec 2026 (Rob: "met een kerst groet erin en de beste wensen voor 2027 :)"). The one line of an entry that is
+		-- translated: it stands above the list, without a dash.
+		greet = "CHANGELOG_GREET_2026",
+		lines = {
+			"CHANGELOG_610_1",
+			"CHANGELOG_610_2",
+			"CHANGELOG_610_3",
+			"CHANGELOG_610_4",
+			"CHANGELOG_610_5",
+			"CHANGELOG_610_6",
+			"CHANGELOG_610_7",
+			"CHANGELOG_610_8",
+			"CHANGELOG_610_9",
+			"CHANGELOG_610_10",
+		},
+	},
+	{
 		version = "6.0.0",
 		lines = {
 			-- 21 Dec 2026, "Role Call" (Rob via Sparring 21-12: "1 en 2 oke, 3 kan ik nog niet doen ... Daarna go").
@@ -1632,6 +1650,9 @@ local function BuildChangelogBodyText()
 		local e = CHANGELOG_ENTRIES[i]
 		local head = COLOR_SECTION .. ns:L("CHANGELOG_VERSION_FMT"):format(e.version) .. ":|r"
 		local lines = { head }
+		if e.greet then
+			lines[#lines + 1] = COLOR_BULLET .. ns:L(e.greet) .. "|r"
+		end
 		for j = 1, #(e.lines or {}) do
 			local lineKey = e.lines[j]
 			local lineText = (ns.SafeL and ns:SafeL(lineKey)) or ns:L(lineKey)
