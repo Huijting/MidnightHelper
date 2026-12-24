@@ -4,8 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## 6.1.0
 
-📌 **2026-12-24, KLAARGEZET, NOG NIET GETAGD** (Rob: *"vandaag een update uitbrengen met een kerst groet erin en de beste
-wensen voor 2027 :) Maar pas als we klaar zijn vandaag als ik go zeg :)"*). Minor-bump: nieuwe functies in beide spellen.
+📌 **2026-12-24, RELEASE (Rob via Sparring 24-12, letterlijk: "reload gedaan en wat mij betreft go !!"; gewone release, geen
+beta).** Minor-bump: nieuwe functies in beide spellen. Gather-seed opnieuw: 179 plekken op 10 kaarten.
 Commits v6.0.0..HEAD. In-game: CHANGELOG_610_1 t/m _11, plus de vertaalde groet CHANGELOG_GREET_2026 (veld `greet` in
 Modules/Changelog.lua). `RELEASE_NOTES.md` = `docs/CURSEFORGE_6.1.0.md` (byte-gelijk). Nieuwe bestanden (herstart, beide
 spellen): SettingsWindow, InfoBar, EnchantName; Forever ook ForeverTwinmap, ForeverBossLoot, ForeverDungeonEntrance.

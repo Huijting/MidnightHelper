@@ -1,8 +1,7 @@
 # Midnight Helper — waar we staan
 
-## ▶▶▶ 24 dec (Bouwchat 24-12) — RELEASE 6.1.0 KLAARGEZET, GEEN TAG: wacht op Robs letterlijke "go"
-Rob: *"vandaag een update uitbrengen met een kerst groet erin en de beste wensen voor 2027 :) Maar pas als we klaar zijn vandaag als ik
-go zeg :)"*. Die zin is niet de go.
+## ▶▶▶ 24 dec (Bouwchat 24-12) — RELEASE 6.1.0, Robs go: *"reload gedaan en wat mij betreft go !!"* (via Sparring 24-12)
+Gewone release, geen beta. Of hij op CurseForge staat: `docs/SITE_SEIN.md`, bovenaan.
 - **Klaar**: versie 6.1.0 in beide tocs, `RELEASE_NOTES.md` = `docs/CURSEFORGE_6.1.0.md`, CHANGELOG_610_1 t/m _11, `CHANGELOG.md`,
   `CURSEFORGE_DESCRIPTION.md` (Rob plakt die zelf op CurseForge).
 - **Kerstgroet**: bovenaan de release-tekst (Engels) en als eerste regel onder "Version 6.1.0" in What's new, in 8 talen
@@ -10,7 +9,7 @@ go zeg :)"*. Die zin is niet de go.
   het keuzevenster en de groet pas na "What else is new?" (AFGELEID uit `NewChoices.lua`).
 - **Twinmap 1.13.0**: GEMETEN door lezen, `ForeverTwinmap.lua` past nog; `Api.lua` van Twinmap is niet veranderd.
   Robs screenshot 24 dec: het paneel What to press werkt, met rolknoppen, ✓, statsregel en de nieuwe Druid-teksten. Volgens de ingang is 1.13.0
-  geïnstalleerd; de versie staat niet op de screenshot. Gezien, niet goedgekeurd. Rob `/reload` voor de verzamelplekken: nog niet bevestigd.
+  geïnstalleerd; de versie staat niet op de screenshot. Gezien, niet goedgekeurd.
 - **Poort**: class_check 0 FOUT, 0 NAKIJKEN (24 dec). Controleronde A+B op de nieuwe class-teksten: `docs/forever/RELEASEPOORT_610_{A,B}_2026-12-24.md`.
   Allebei klaar. Goed: Ramtusk-tip en de koppeling rol -> stats. FOUT en meteen verbeterd in 7 talen: `KEYGUIDE_FORMS(_HEAD)` en
   `FBLOCK_FG_SW_DESC` zeiden dat een heal in Bear/Cat niets doet en dat de knop een ? toont. C, de dispel-toetsen en Rebirth/Revive halen je
@@ -22,8 +21,7 @@ go zeg :)"*. Die zin is niet de go.
   Getest buiten het spel met de echte modules in 8 talen. Vertalingen van ons. Geen nieuwe bestanden: `/reload` is genoeg.
 - **Open, geen fout** (na de release): bij Warrior Protection zegt "Do this now" Strength, Agility (levelen) en What to press de tankrij; bij de
   beer zegt `ForeverHowToPlay.lua` regel 1170 armor vóór Stamina, de nieuwe regel Stamina vóór armor. Nieuwere bronnen steunen de nieuwe regel.
-- **Na de go, in deze volgorde**: Rob `/reload` in Forever; `run build_gather_seed` (proef), dan `--write`; committen en pushen;
-  `git tag -a v6.1.0`, tag pushen; twee bestanden op CurseForge nakijken; `docs/SITE_SEIN.md` op getagd en daarna op CurseForge.
+- **Verzamelplekken**: na Robs `/reload` in Forever opnieuw gemaakt, 179 plekken op 10 kaarten (was 164 op 9).
 
 ## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — Forever: beste stats per rol in "What to press", ook op Twinmap GEBOUWD, wacht op Robs test
 Klus 21 van Sparring 21-12. Alleen op main, alleen Forever. Geen nieuwe bestanden: `/reload` is genoeg.
