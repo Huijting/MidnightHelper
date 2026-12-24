@@ -1417,6 +1417,49 @@ def check_private_names(root: str):
     return hits, info
 
 
+# [37] The names of the people and chats behind MH, inside a Lua string (24 Dec 2026, Rob via Sparring 24-12: "Ja doe
+# maar"; "(Rob, 15 Oct)" and "(Rob, live)" stood in two tips players read, in 8 languages). Comments may name a source;
+# a string may not. Case-sensitive on purpose: "rob" is a plain English word.
+PEOPLE_RX = re.compile(r"(?<!\w)(Rob|Robs|Cisca|Carola|René|Sparring|Bouwchat|(?<!github\.com/)Huijting)(?!\w)")
+# Strings that name someone on purpose: (file, exact part of the string) -> why.
+PEOPLE_OK = {}
+_LUA_TOKEN_RX = re.compile(r'''--\[(=*)\[.*?\]\1\]|--[^\n]*|(?P<s>\[(?P<e>=*)\[.*?\](?P=e)\]'''
+                           r'''|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')''', re.S)
+
+
+def people_in_strings(text: str):
+    """@return [(line, name, string)] for every Lua string literal (comments skipped) that names one of us."""
+    out = []
+    for m in _LUA_TOKEN_RX.finditer(text):
+        s = m.group("s")
+        hit = PEOPLE_RX.search(s) if s else None
+        if hit:
+            out.append((text.count("\n", 0, m.start("s") + hit.start()) + 1, hit.group(1), s))
+    return out
+
+
+def check_people_names(root: str):
+    """@return hits [(rel, line, name, string)], control_ok, files"""
+    ctl = people_in_strings('-- Rob, "Rob"\nx = "a (Rob, live)" --[[ "Cisca" ]]\ny = "rob the Robot"\nz = [[by Cisca]]')
+    ok = [(n, w) for n, w, _ in ctl] == [(2, "Rob"), (4, "Cisca")]
+    hits, files = [], 0
+    for rel in private_files(root):
+        path = os.path.join(root, rel)
+        if rel.endswith(".lua"):
+            with open(path, encoding="utf-8", errors="replace") as fh:
+                found = people_in_strings(fh.read())
+        elif rel in ("RELEASE_NOTES.md", "CURSEFORGE_DESCRIPTION.md"):
+            with open(path, encoding="utf-8", errors="replace") as fh:
+                found = [(n, PEOPLE_RX.search(l).group(1), l) for n, l in enumerate(fh, 1) if PEOPLE_RX.search(l)]
+        else:
+            continue
+        files += 1
+        for n, w, s in found:
+            if not any(f == rel.replace("\\", "/") and part in s for f, part in PEOPLE_OK):
+                hits.append((rel, n, w, s))
+    return hits, ok, files
+
+
 def check_class(root) -> int:
     """[31] Run tools/class_check.py when a Forever file changed (git status); return the number of SOFT notes."""
     import subprocess
@@ -2264,6 +2307,19 @@ def main() -> int:
         soft += (1 if et else 0) + (0 if et_ok else 1)
     except Exception as exc:  # noqa: BLE001
         print(f"\n[36] English tooltip words: NOT CHECKED — {type(exc).__name__}: {exc}")
+        soft += 1
+
+    # [37] Our own names in a string players can read (Rob via Sparring 24-12, 24 Dec 2026). HARD.
+    try:
+        pn, pn_ok, pn_files = check_people_names(root)
+        print(f"\n[37] Names of the people behind MH in a string: {len(pn)}  "
+              f"({pn_files} files; control {'OK' if pn_ok else 'FAILED'})")
+        for rel, n, w, s in pn[:60]:
+            at = max(0, s.find(w) - 50)
+            print(f"     HARD  {rel}:{n}  ...{s[at:at + 110]!r}")
+        hard += len(pn) + (0 if pn_ok else 1)
+    except Exception as exc:  # noqa: BLE001
+        print(f"\n[37] Names in strings: NOT CHECKED — {type(exc).__name__}: {exc}")
         soft += 1
 
     print("=" * 70)

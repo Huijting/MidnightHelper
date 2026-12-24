@@ -39,7 +39,7 @@ SKIP_NPCS = {
     # Rounds A and B agree. Unsure and KEPT (in-game test asked): 2404 Verringtan, 3528/3530/3532 Pyrewood (Alliance,
     # day only), 222684-222687 Emerald Wardens quartermasters.
     # npc: (name as Wowhead gives it, why)
-    12799: ("Sergeant Ba'sha", "the old PvP quartermaster: no title, sells nothing, does not repair (Rob in game, 15 Dec 2026)"),
+    12799: ("Sergeant Ba'sha", "the old PvP quartermaster: no title, sells nothing, does not repair (seen in game, 15 Dec 2026)"),
     12805: ("Officer Areyn", "the old PvP quartermaster, like Sergeant Ba'sha in Orgrimmar: sells nothing"),
     11278: ("Magnus Frostwake", "a ghost in Caer Darrow: you only see him after the Scholomance quest chain (Spectral Essence)"),
     240568: ("Haunted Anvil", "in the Karazhan Crypts village, which is not open in WoW: Forever"),

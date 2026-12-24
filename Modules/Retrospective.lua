@@ -741,7 +741,7 @@ local function StandDownCLEU(reason)
 	while #log > 10 do
 		table.remove(log, 1)
 	end
-	print(("|cffffcc00%s|r combat log refused here (%s) — %s (%s), difficultyID %s (%s). Death recap off here; tell Rob."):format(
+	print(("|cffffcc00%s|r combat log refused here (%s) — %s (%s), difficultyID %s (%s). Death recap off here; tell us."):format(
 		ns:L("PRINT_PREFIX"), tostring(reason),
 		tostring(iname), tostring(itype), tostring(diffID), tostring(diffName)
 	))

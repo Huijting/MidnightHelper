@@ -33,6 +33,16 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 24 dec 2026 — geen namen van testers meer in de uitleg
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee, niet als nieuws. De gids-tekst op de site mag de namen nu al weglaten (Rob, letterlijk: "Ja doe maar")
+- Speler ziet:    De uitleg zelf is gelijk. Weg zijn "(Rob, …)" en "(Carola, …)" in de delve-gids van The Labyrinth of Kindo'jan en
+                  bij Faithbreaker Ger'lok. Bij het Details-profiel staat nu "de maker van Midnight Helper".
+- Knoplabels:     geen (teksten DELVE_TIP_LABYRINTH_BOSS, CODEX_LABYRINTH_BODY, RITUAL_BOSS_GERLOK_STEPS, DETAILS_INTRO)
+- Commando's:     geen
+- Spel:           Midnight
+
 ## 24 dec 2026 — 6.1.0 (nieuw instellingenvenster, infobalk, veel nieuwe hulp voor Forever, kerstgroet)
 - Tag + commit:   v6.1.0 / 690dc42
 - Status:         staat op CurseForge (GEMETEN 24 dec 2026 08:24 UTC, CurseForge-API mods/1528577/files:

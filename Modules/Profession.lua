@@ -2254,7 +2254,7 @@ function ns.PrintUnlearnedProbe()
 		end
 	end
 	if not ids then
-		say("|cffff6666No recipe list|r. With the window open that is a finding, not a dead end — tell Rob.")
+		say("|cffff6666No recipe list|r. With the window open that is a finding, not a dead end — tell us.")
 		return
 	end
 

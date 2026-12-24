@@ -710,7 +710,7 @@ local function PtTick()
 		ptTimer = nil
 		pr.done = date and date("%Y-%m-%d %H:%M")
 		box:Hide()
-		print(P .. "party target probe done. Did you see the names in the box? Tell Sparring, then /reload (foreverPartyTargetProbe).")
+		print(P .. "party target probe done. Did you see the names in the box? Tell us, then /reload (foreverPartyTargetProbe).")
 		ptProbe = nil
 	end
 end

@@ -1,5 +1,16 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 24 dec (Bouwchat 24-12) — namen uit de spelersteksten GEBOUWD, alleen op main, na 6.1.0
+Rob (via Sparring 24-12), op "Zal ik de bouwchat je naam uit deze twee teksten laten halen?": *"Ja doe maar"*. Gaat mee met de volgende update.
+- **Weg in alle talen**: "(Rob, …)" in `DELVE_TIP_LABYRINTH_BOSS` en `RITUAL_BOSS_GERLOK_STEPS`. Bron staat nu in een comment.
+- **Ook gevonden, zelfde behandeling**: spelersnaam Carola in `DELVE_TIP_LABYRINTH_BOSS` en `CODEX_LABYRINTH_BODY` (waar de zin een naam nodig had:
+  "een speler"); "the profile Rob uses" in `DETAILS_INTRO` is nu "the profile the maker of Midnight Helper uses"; 9 regels in `Modules/`
+  (vooral diagnose in de chat, zoals "tell Rob") en 2 plekken in de bron ervan (`data/consumables_wowhead.json`, `tools/forever_repair.py`).
+- **Bewust gebleven**: bedankjes aan spelers in What's new (`CHANGELOG_*`), "Blizzard, 18 Dec" als bron, de GitHub-link en codecomments.
+- **Lint [37], HARD**: Rob, Cisca, Carola, René, Sparring, Bouwchat of Huijting in een Lua-string, `RELEASE_NOTES.md` of `CURSEFORGE_DESCRIPTION.md`.
+  Een nieuwe spelersnaam kent hij niet: die moet in `PEOPLE_RX`.
+- GEMETEN: 471 bestanden, 0 treffers meer; drift 0. Niet in het spel gezien. Vertalingen van ons. `/reload` is genoeg.
+
 ## ▶▶▶ 24 dec (Bouwchat 24-12) — RELEASE 6.1.0, Robs go: *"reload gedaan en wat mij betreft go !!"* (via Sparring 24-12)
 ✅ **Uit**: tag v6.1.0 op 690dc42, gewone release, geen beta. Beide zips staan op CurseForge (GEMETEN 24 dec 08:24 UTC, details in
 `docs/SITE_SEIN.md`, bovenaan). Nog voor Rob: `CURSEFORGE_DESCRIPTION.md` op de CurseForge-pagina plakken.

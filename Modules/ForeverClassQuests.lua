@@ -3700,7 +3700,7 @@ do
 	local function Best(p)
 		local known, x, y = Spot(p.id, p.m)
 		if x then
-			return x, y, "Rob measured"
+			return x, y, "measured in game"
 		end
 		local hx, hy, why
 		if ns.ForeverHandyNotesPlace then

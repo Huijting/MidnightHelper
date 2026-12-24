@@ -383,7 +383,7 @@ function ns.MH_BarInventory()
 				end
 			end
 		else
-			out.api.activeLayoutName = "(a Blizzard preset — nothing of Rob's to read)"
+			out.api.activeLayoutName = "(a Blizzard preset — nothing of your own to read)"
 		end
 	end
 

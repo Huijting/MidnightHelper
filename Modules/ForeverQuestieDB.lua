@@ -319,7 +319,7 @@ local function Probe()
 			differs and (" (after Era->Forever %.2f)"):format(b.convMedian) or ""))
 	end
 	for _, s in ipairs(run.spots) do
-		print(("  Rob measured, NPC %d on map %d: %s%s"):format(s.npc, s.map, s.result,
+		print(("  Measured in game, NPC %d on map %d: %s%s"):format(s.npc, s.map, s.result,
 			s.raw and (", %.2f away%s"):format(s.raw, s.conv and s.conv ~= s.raw and (" (after Era->Forever %.2f)"):format(s.conv) or "") or ""))
 	end
 	print(("  Close = under %.1f. Done. /reload writes it to MidnightHelperDB.questieDbProbe."):format(CLOSE))

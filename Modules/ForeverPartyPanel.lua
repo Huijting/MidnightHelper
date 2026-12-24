@@ -827,7 +827,7 @@ function ns.ForeverColorProbe()
 			filled[#filled + 1] = ("%s=%d slot(s), %d secret"):format(f:gsub("^HARMFUL|", ""), s.kids or 0, s.secret or 0)
 		end
 	end
-	print(PREFIX .. ("colour probe (%s): valid filters: %s; slot frames per filter: %s (whether a slot shows is secret, so MH counts the frames, not what you see). Saved (foreverColorProbe): /reload, then tell Sparring."):format(
+	print(PREFIX .. ("colour probe (%s): valid filters: %s; slot frames per filter: %s (whether a slot shows is secret, so MH counts the frames, not what you see). Saved (foreverColorProbe): /reload to write it, then tell us."):format(
 		r.inCombat and "in a fight" or "out of a fight", #valid > 0 and table.concat(valid, ", ") or "none",
 		#filled > 0 and table.concat(filled, ", ") or "none"))
 end

@@ -367,7 +367,7 @@ ns.FOREVER_REPAIR_SPOTS = {
 -- /mh vendor check lists these with the reason.
 ns.FOREVER_REPAIR_SKIPPED = {
 	[11278] = { name = "Magnus Frostwake", why = "a ghost in Caer Darrow: you only see him after the Scholomance quest chain (Spectral Essence)" },
-	[12799] = { name = "Sergeant Ba'sha", why = "the old PvP quartermaster: no title, sells nothing, does not repair (Rob in game, 15 Dec 2026)" },
+	[12799] = { name = "Sergeant Ba'sha", why = "the old PvP quartermaster: no title, sells nothing, does not repair (seen in game, 15 Dec 2026)" },
 	[12805] = { name = "Officer Areyn", why = "the old PvP quartermaster, like Sergeant Ba'sha in Orgrimmar: sells nothing" },
 	[235164] = { name = "G00 DV-1B3 Generator", why = "an Engineering device players put down themselves, not a fixed vendor" },
 	[240568] = { name = "Haunted Anvil", why = "in the Karazhan Crypts village, which is not open in WoW: Forever" },

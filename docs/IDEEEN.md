@@ -26,6 +26,10 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Geen namen van testers in teksten voor spelers (beide spellen; Sparring 24-12, 24 dec) — ✅ JA · GEBOUWD 24 dec, na 6.1.0
+- Robs ja, letterlijk: *"Ja doe maar"*. Weg uit alle talen; lint [37] houdt het tegen. Details: `NEXT_SESSION.md`, 24 dec.
+- Spel: M+F · Voor wie: N+V (AFGELEID).
+
 ### Plaatje en toets bij Healing Potion in het Twinmap-paneel "What to press" (Forever; Sparring 24-12, 24 dec) — na 6.1.0, geen fout
 - Gezien op Robs screenshot: bij Healing Potion staan geen plaatje en geen toets rechts. De toets staat wel in de zin (Alt-X).
 - Geen vraag van Rob; Sparring zag het. Waar: `Modules/ForeverTwinmap.lua` + `ns.ForeverOrderInfo` in `Modules/ForeverHowToPlay.lua`. Oorzaak nog niet uitgezocht.
