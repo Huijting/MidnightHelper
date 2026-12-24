@@ -8,7 +8,9 @@ go zeg :)"*. Die zin is niet de go.
 - **Kerstgroet**: bovenaan de release-tekst (Engels) en als eerste regel onder "Version 6.1.0" in What's new, in 8 talen
   (`CHANGELOG_GREET_2026`, veld `greet` in `Modules/Changelog.lua`). Vertalingen van ons. Wie een nieuwe keuze krijgt (de infobalk) ziet eerst
   het keuzevenster en de groet pas na "What else is new?" (AFGELEID uit `NewChoices.lua`).
-- **Twinmap 1.13.0**: GEMETEN door lezen, `ForeverTwinmap.lua` past nog; `Api.lua` van Twinmap is niet veranderd. Niet in het spel gezien.
+- **Twinmap 1.13.0**: GEMETEN door lezen, `ForeverTwinmap.lua` past nog; `Api.lua` van Twinmap is niet veranderd.
+  Robs screenshot 24 dec: het paneel What to press werkt, met rolknoppen, ✓, statsregel en de nieuwe Druid-teksten. Volgens de ingang is 1.13.0
+  geïnstalleerd; de versie staat niet op de screenshot. Gezien, niet goedgekeurd. Rob `/reload` voor de verzamelplekken: nog niet bevestigd.
 - **Poort**: class_check 0 FOUT, 0 NAKIJKEN (24 dec). Controleronde A+B op de nieuwe class-teksten: `docs/forever/RELEASEPOORT_610_{A,B}_2026-12-24.md`.
   Allebei klaar. Goed: Ramtusk-tip en de koppeling rol -> stats. FOUT en meteen verbeterd in 7 talen: `KEYGUIDE_FORMS(_HEAD)` en
   `FBLOCK_FG_SW_DESC` zeiden dat een heal in Bear/Cat niets doet en dat de knop een ? toont. C, de dispel-toetsen en Rebirth/Revive halen je

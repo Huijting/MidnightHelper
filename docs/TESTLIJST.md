@@ -45,11 +45,12 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 - [ ] Ga in `/mh settings` met je muis over de schakelaar van het level. De uitleg zegt dat het op het hoogste level vanzelf weggaat, behalve als het het enige deel is dat je koos.
 
 ## 23 dec (Beste stats per rol in What to press) — FOREVER, `/reload` is genoeg
+👁️ GEZIEN op Robs screenshot 24 dec (via Sparring 24-12, Druid level 31, zonder woorden erbij: gezien, niet goedgekeurd). Niet gezien: de regel in het paneel in het spel zelf.
 - [ ] Open What to press op je Druid. Onder de volgorde staat klein "Best stats as Cat: …" (of de rol die je ziet).
 - [ ] Klik op de Bear-knop: de regel wordt "Best stats as Bear: Stamina, then Armor, then Agility."
 - [ ] Klik op Restoration: de regel begint met healing, dan Intellect, dan Spirit.
-- [ ] Hetzelfde op Twinmap. De regel staat er helemaal en is niet afgekapt.
-- [ ] "Do this now" verandert niet als je op een rolknop klikt. Dat hoort zo: die volgt je richting.
+- [x] Hetzelfde op Twinmap. De regel staat er helemaal en is niet afgekapt. *(gezien op Robs screenshot 24 dec, rol Restoration)*
+- [x] "Do this now" verandert niet als je op een rolknop klikt. Dat hoort zo: die volgt je richting. *(gezien op Robs screenshot 24 dec: Restoration gekozen, Do this now zegt Stamina, Armor, Agility)*
 - [ ] Is het paneel niet te hoog geworden, en is de regel goed te lezen?
 - [ ] Klopt er iets niet? Typ `/mh order why` en stuur een screenshot.
 
@@ -70,18 +71,20 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 ## 23 dec (knoppen in de Twinmap-panelen + hele uitleg) — FOREVER, `/reload` is genoeg
 Je hebt de Twinmap-app op je tweede scherm nodig. Een klik in een gevecht wacht tot het gevecht voorbij is (hoogstens 60 seconden).
 ✅ GETEST 23 dec, avond (Rob via Sparring 21-12): *"rolknoppen op Twinmap werken ook, de lijst verandert mee :)"*. De rest hieronder is nog open.
+👁️ GEZIEN op Robs screenshot 24 dec (via Sparring 24-12, Druid level 31, zonder woorden erbij: gezien, niet goedgekeurd). Niet gezien: een klik op Automatic (de knop staat er wel) en de trainerknop.
 - [x] In het paneel What to press op Twinmap staan bovenaan knoppen: Bear, Cat, Balance, Restoration. Klik er een: de lijst wisselt mee.
-- [ ] Voor de gekozen rol staat een ✓. Zie je dat teken goed?
+- [x] Voor de gekozen rol staat een ✓. Zie je dat teken goed? *(gezien op Robs screenshot 24 dec)*
 - [ ] Zet What to press in het spel uit en klik op Twinmap op een rol: de lijst wisselt nog steeds.
 - [ ] Er staat nu ook een knop "Automatic". Klik erop: MH kiest de rol weer zelf en de knop is weg.
 - [ ] Zet What to press in het spel weer aan. Daar staat dezelfde rol als op Twinmap.
-- [ ] Kijk onder "When needed": elke uitleg staat er nu helemaal, over meer regels, onder de spell met zijn toets. Is er nog iets afgekapt? Stuur een screenshot.
+- [x] *(gezien op Robs screenshot 24 dec, rol Restoration)* Kijk onder "When needed": elke uitleg staat er nu helemaal, over meer regels, onder de spell met zijn toets. Is er nog iets afgekapt? Stuur een screenshot.
 - [ ] Kun je iets leren bij je trainer? Dan staat onderaan "Take me to my trainer". Klik erop: in het spel wijst de pijl naar je trainer.
 - [ ] In een dungeon, paneel "Next boss": knoppen Tank, Healer en Damage. Klik er een: de tip wisselt mee.
 - [ ] Doet een knop niets? Typ `/mh twinmap` en stuur een screenshot. Daar staat de laatste klik en wat ermee gebeurde.
 
 ## 23 dec (Tools, Alle commando's en Wat is wat in de nieuwe stijl) — FOREVER, `/reload` is genoeg
 Typ `/mh` en klik op het tandwiel rechtsboven. Rechts onderaan staan de knoppen van deze drie pagina's.
+👁️ GEZIEN op Robs screenshot 24 dec (via Sparring 24-12, Druid level 31, zonder woorden erbij: gezien, niet goedgekeurd). Alle commando's: 7 groepen links, een kaart rechts, de uitlegbalk onderin, geen tekst over elkaar (groep Measurement tools). Niet gezien: Tools, Wat is wat en de klikken.
 - [ ] Klik op Tools. Je ziet drie kaarten, met per tool uitleg en een knop. Is dit de sfeer die je bedoelde? Stuur een screenshot.
 - [ ] Klik bij "MH verplaatsen op je scherm" (Engels: move MH) op Open. De vakjes "sleep mij" komen in beeld en op de knop staat nu Sluiten. Klik nog eens: weg.
 - [ ] Klik op Alle commando's (All commands). Links staan 7 groepen, rechts kaarten. Klik een paar groepen aan.

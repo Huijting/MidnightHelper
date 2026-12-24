@@ -26,6 +26,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Plaatje en toets bij Healing Potion in het Twinmap-paneel "What to press" (Forever; Sparring 24-12, 24 dec) — na 6.1.0, geen fout
+- Gezien op Robs screenshot: bij Healing Potion staan geen plaatje en geen toets rechts. De toets staat wel in de zin (Alt-X).
+- Geen vraag van Rob; Sparring zag het. Waar: `Modules/ForeverTwinmap.lua` + `ns.ForeverOrderInfo` in `Modules/ForeverHowToPlay.lua`. Oorzaak nog niet uitgezocht.
+- Spel: F · Voor wie: N+V (AFGELEID), alleen wie Twinmap heeft.
+
 ### Tooltips op de enchantregels in de Gear check (Midnight; Rob, 24 dec) — ✅ JA · GEBOUWD 24 dec · ✅ goedgekeurd door Rob 24 dec (rode regel gezien)
 - Robs vraag (via Sparring 24-12), letterlijk: *"in midnight zie ik de enchants namen, zie screen, kunnen die ook tooltips krijgen ?"*
 - Gebouwd: `ns.FillGearEnchantTooltip` in `Modules/GearEnchantCheck.lua`, getoond door `Modules/SidePanel.lua`. Het advies is de tekst van het tabblad Enchants. Test: TESTLIJST "24 dec (tooltips in de Gear check, level van de infobalk)"; groen, oranje en de klik staan nog open.
