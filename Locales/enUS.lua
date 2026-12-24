@@ -4372,7 +4372,7 @@ ns._mhLocales.enUS = {
 	CHANGELOG_610_9 = "Midnight: enchants, armor kits and gems in your bank count in the shopping list. Delve stories, tier sets and the Great Vault are now recognised in every game language.",
 	CHANGELOG_610_10 = "Both games: cosmetics you already have are no longer offered, and the Gear check names your enchants in your own language.",
 	CHANGELOG_610_11 = "Midnight, Gear check beside your character window: hover over a line to see what that enchant does, or which one we recommend.",
-	CHANGELOG_600_1 = "Forever boss guide (Role Call): a tip for your role (Tank, Healer, Damage) for every boss in all 28 dungeons and the 3 raids. Pick your role with the buttons in the guide: it is the same choice as in What to press.",
+	CHANGELOG_600_1 = "Forever boss guide (Role Call): tips for your role (Tank, Healer, Damage) for many bosses in the 28 dungeons and the 3 raids. Pick your role with the buttons in the guide: it is the same choice as in What to press.",
 	CHANGELOG_600_2 = "Forever boss guide: a tab per wing, and every boss is a card you can fold open or shut. Your target opens by itself.",
 	CHANGELOG_600_3 = "Forever: search for a boss and a small card opens with only that boss and the tip for your role, with role buttons. The card for your target in a dungeon shows it too.",
 	CHANGELOG_600_4 = "Both games: a switch Damage numbers over enemies turns the game's own floating damage and healing numbers on or off. Midnight: Settings. Forever: Quiet helpers.",
@@ -8302,7 +8302,7 @@ ns._mhLocales.enUS = {
 	-- (docs/forever/ROLTIPS_SM_B_2026-12-20.md). %s = a spell name or a boss name, filled in from the client, so every
 	-- language shows its own game names.
 	FDG_ROLE_OTHERS = "Tips for the other roles",
-	FDG_ROLE_BTN_PICK = "Click: the tips for this role stand on top of every boss card.",
+	FDG_ROLE_BTN_PICK = "Click: the tips for this role come first on the boss cards. Not every boss has a tip for every role.",
 	FDG_ROLE_BTN_MINE = "Shown now, because you picked it. Click again: the guide picks by itself again (your group role, otherwise your talents).",
 	FDG_ROLE_BTN_AUTO = "Shown now, picked by itself: your group role, otherwise your talents.",
 	FDG_ROLE_BTN_SHARED = "One choice for both: a role you pick here also changes the role buttons of \"What to press\" (if your class has them there), and the other way round.",

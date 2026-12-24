@@ -1824,7 +1824,7 @@ for k, v in pairs({
 	FDG_SM_L12 = "soigneur (masse pour la main droite, +94 aux soins)",
 	-- 20 Dec 2026: role tips, Scarlet Monastery (boss guide v2). Translated by us (mh-writer), not native-reviewed.
 	FDG_ROLE_OTHERS = "Conseils pour les autres rôles",
-	FDG_ROLE_BTN_PICK = "Clic : les conseils pour ce rôle s'affichent en haut de chaque fiche de boss.",
+	FDG_ROLE_BTN_PICK = "Clic : les conseils pour ce rôle s'affichent en premier sur les fiches de boss. Tous les boss n'ont pas un conseil pour chaque rôle.",
 	FDG_ROLE_BTN_MINE = "Affiché maintenant, parce que tu l'as choisi. Clique encore : le guide choisit de nouveau tout seul (ton rôle de groupe, sinon tes talents).",
 	FDG_ROLE_BTN_AUTO = "Affiché maintenant, choisi tout seul : ton rôle de groupe, sinon tes talents.",
 	FDG_ROLE_BTN_SHARED = "Un seul choix pour les deux : un rôle choisi ici change aussi les boutons de rôle de \"Sur quoi appuyer\" (si ta classe en a là-bas), et inversement.",

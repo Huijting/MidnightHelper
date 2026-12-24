@@ -2559,7 +2559,7 @@ for k, v in pairs({
 	FDG_SM_L12 = "curandeiro (maça de mão principal, +94 de cura)",
 	-- 20 Dec 2026: role tips, Scarlet Monastery (boss guide v2). Translated by us (mh-writer), not native-reviewed.
 	FDG_ROLE_OTHERS = "Dicas para os outros papéis",
-	FDG_ROLE_BTN_PICK = "Clique: as dicas para este papel ficam no topo de cada ficha de chefe.",
+	FDG_ROLE_BTN_PICK = "Clique: as dicas para este papel aparecem primeiro nas fichas de chefe. Nem todo chefe tem uma dica para cada papel.",
 	FDG_ROLE_BTN_MINE = "Mostrado agora porque você escolheu. Clique de novo: o guia volta a escolher sozinho (seu papel no grupo, senão seus talentos).",
 	FDG_ROLE_BTN_AUTO = "Mostrado agora, escolhido sozinho: seu papel no grupo, senão seus talentos.",
 	FDG_ROLE_BTN_SHARED = "Uma escolha só para os dois: um papel que você escolhe aqui também muda os botões de função de \"O que apertar\" (se sua classe tiver lá), e vice-versa.",

@@ -1833,7 +1833,7 @@ for k, v in pairs({
 	FDG_SM_L12 = "Heiler (Streitkolben für die Waffenhand, +94 Heilung)",
 	-- 20 Dec 2026: role tips, Scarlet Monastery (boss guide v2). Translated by us (mh-writer), not native-reviewed.
 	FDG_ROLE_OTHERS = "Tipps für die anderen Rollen",
-	FDG_ROLE_BTN_PICK = "Klick: Die Tipps für diese Rolle stehen oben auf jeder Bosskarte.",
+	FDG_ROLE_BTN_PICK = "Klick: Die Tipps für diese Rolle stehen auf den Bosskarten an erster Stelle. Nicht jeder Boss hat einen Tipp für jede Rolle.",
 	FDG_ROLE_BTN_MINE = "Jetzt gezeigt, weil du sie gewählt hast. Noch einmal klicken: Der Führer wählt wieder selbst (deine Gruppenrolle, sonst deine Talente).",
 	FDG_ROLE_BTN_AUTO = "Jetzt gezeigt, von selbst gewählt: deine Gruppenrolle, sonst deine Talente.",
 	FDG_ROLE_BTN_SHARED = "Eine Wahl für beide: Eine Rolle, die du hier wählst, ändert auch die Rollenknöpfe von \"Was du drückst\" (wenn deine Klasse dort welche hat), und umgekehrt.",

@@ -1,5 +1,14 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 24 dec (Bouwchat 24-12) — "elke baas heeft een tip per rol" klopte niet, tekst VERBETERD, alleen op main, na 6.1.0
+Gevonden door de site-chat, doorgegeven door Sparring 24-12 (valt onder Robs vaste ja voor bevestigde fouten).
+- **GEMETEN** (databestanden geladen in Lua): 291 bazen op 31 kaarten; 83 met tips voor drie rollen, 101 voor twee, 72 voor één, 35 zonder.
+  Tank 157, Healer 196, Damage 170. Elke baas heeft wel een algemene tip.
+- **Verbeterd**: `CURSEFORGE_DESCRIPTION.md` (Role Call), `CHANGELOG_600_1`, de tooltip `FDG_ROLE_BTN_PICK` in 7 talen (vertalingen van ons),
+  `docs/SITE_SEIN.md` (6.0.0).
+- **Bewust gelaten**: `docs/CURSEFORGE_6.0.0.md`, het archief van wat toen op CurseForge kwam. De fout staat dus nog in die oude release-tekst.
+- **Nog voor Rob**: de Role Call-alinea opnieuw plakken op CurseForge. De tooltip is niet in het spel gezien; `/reload` is genoeg.
+
 ## ▶▶▶ 24 dec (Bouwchat 24-12) — namen uit de spelersteksten GEBOUWD, alleen op main, na 6.1.0
 Rob (via Sparring 24-12), op "Zal ik de bouwchat je naam uit deze twee teksten laten halen?": *"Ja doe maar"*. Gaat mee met de volgende update.
 - **Weg in alle talen**: "(Rob, …)" in `DELVE_TIP_LABYRINTH_BOSS` en `RITUAL_BOSS_GERLOK_STEPS`. Bron staat nu in een comment.

@@ -129,7 +129,7 @@ from Retail to **Forever** and install it there as well. You get help made for l
 - **A boss guide for all 28 dungeons and 3 raids** (Onyxia's Lair, The Barrow Deeps, Hyjal Summit), because WoW
   Forever has no Dungeon Journal: who the bosses are, what they do, and the items worth knowing, with a tab per wing
   and every boss on a card you can fold open or shut. Spell names are in your game's language.
-- **Role Call: a tip for your role.** Every boss has a tip for Tanks, Healers and Damage dealers, and the guide shows
+- **Role Call: tips for your role.** Many bosses have tips for Tanks, Healers or Damage dealers, and the guide shows
   yours first. Pick your role yourself with the buttons in the guide: it is the same choice as in *What to press*,
   so picking it in one place changes the other too. Search for a boss in the search bar, or target one in a dungeon,
   and a small card shows only that boss with the tip for your role, with small role buttons of its own. Hover a boss

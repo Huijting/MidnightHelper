@@ -275,15 +275,17 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 - Commando's:     /mh twinmap (diagnose)
 - Spel:           Forever
 
-## 21 dec 2026 — 6.0.0 "Role Call" (rol-tips voor elke Forever-baas)
+## 21 dec 2026 — 6.0.0 "Role Call" (rol-tips voor veel Forever-bazen)
 - Tag + commit:   v6.0.0 / 09c876f
 - Status:         staat op CurseForge (GEMETEN 21 dec 2026 14:49 UTC, CurseForge-API mods/1528577/files:
                   MidnightHelper-v6.0.0.zip 14:40:50 (12.0.7-12.1.7) en MidnightHelper-v6.0.0-forever.zip 14:42:49
                   (1.60.1), status 4 zoals 5.21.x; release-actie run 50824202721 groen; GitHub-release heeft beide zips)
 - Mag op de site: ja zodra de status "staat op CurseForge" is (Robs go, letterlijk: "1 en 2 oke, 3 kan ik nog niet
                   doen … Daarna go")
-- Speler ziet:    Zie `RELEASE_NOTES.md` (= `docs/CURSEFORGE_6.0.0.md`). Kort: Forever bazengids met een tip per rol
-                  (Tank/Healer/Damage) voor elke baas in alle 28 dungeons en 3 raids; zelf je rol kiezen (zelfde keuze
+- Speler ziet:    Zie `RELEASE_NOTES.md` (= `docs/CURSEFORGE_6.0.0.md`). Kort: Forever bazengids met tips per rol
+                  (Tank/Healer/Damage) voor veel bazen in de 28 dungeons en 3 raids (24 dec verbeterd: hier stond "elke
+                  baas", ook in de release-tekst van 6.0.0. GEMETEN: van 291 bazen 83 met drie rollen, 101 met twee, 72 met
+                  één, 35 zonder); zelf je rol kiezen (zelfde keuze
                   als What to press); tab per wing, bazen als kaarten die vouwen; zoeken op een baas = klein kaartje met
                   rolknoppen; slaapzak-regel in Do this now; Winter Veil stap 1 voor de Horde (Durotar) + Powderfuse
                   Port; Barrow Deeps-ingang in Winterspring + Fallen Warden in het doodsvenster. Beide spellen: schakelaar
