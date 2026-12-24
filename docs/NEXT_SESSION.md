@@ -1,7 +1,8 @@
 # Midnight Helper — waar we staan
 
 ## ▶▶▶ 24 dec (Bouwchat 24-12) — RELEASE 6.1.0, Robs go: *"reload gedaan en wat mij betreft go !!"* (via Sparring 24-12)
-Gewone release, geen beta. Of hij op CurseForge staat: `docs/SITE_SEIN.md`, bovenaan.
+✅ **Uit**: tag v6.1.0 op 690dc42, gewone release, geen beta. Beide zips staan op CurseForge (GEMETEN 24 dec 08:24 UTC, details in
+`docs/SITE_SEIN.md`, bovenaan). Nog voor Rob: `CURSEFORGE_DESCRIPTION.md` op de CurseForge-pagina plakken.
 - **Klaar**: versie 6.1.0 in beide tocs, `RELEASE_NOTES.md` = `docs/CURSEFORGE_6.1.0.md`, CHANGELOG_610_1 t/m _11, `CHANGELOG.md`,
   `CURSEFORGE_DESCRIPTION.md` (Rob plakt die zelf op CurseForge).
 - **Kerstgroet**: bovenaan de release-tekst (Engels) en als eerste regel onder "Version 6.1.0" in What's new, in 8 talen

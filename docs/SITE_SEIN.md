@@ -33,217 +33,232 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 24 dec 2026 — 6.1.0 (nieuw instellingenvenster, infobalk, veel nieuwe hulp voor Forever, kerstgroet)
+- Tag + commit:   v6.1.0 / 690dc42
+- Status:         staat op CurseForge (GEMETEN 24 dec 2026 08:24 UTC, CurseForge-API mods/1528577/files:
+                  MidnightHelper-v6.1.0.zip id 10570321, 08:16:00 (12.0.7-12.1.7) en MidnightHelper-v6.1.0-forever.zip
+                  id 10570363, 08:17:41 (1.60.1), allebei releaseType 1 en status 4, zoals 6.0.0; release-actie run
+                  51543252106 groen; GitHub-release heeft beide zips)
+- Mag op de site: ja zodra de status "staat op CurseForge" is (Robs go, letterlijk: "reload gedaan en wat mij betreft go !!")
+- Speler ziet:    Zie `RELEASE_NOTES.md` (= `docs/CURSEFORGE_6.1.0.md`). De regels van 23 en 24 dec hieronder zitten er
+                  allemaal in; wat Rob wel en niet testte, staat per regel.
+- Knoplabels:     zie de regels hieronder
+- Commando's:     /mh settings, /mh infobar
+- Spel:           allebei
+- Let op: na de update het spel herstarten (nieuwe bestanden). **homepage-voorbeeld aanpassen**: de bazenkaart (Forever)
+  heeft nu verbeterde baastips en onder een baas wat er bij je eigen kills viel.
+
 ## 24 dec 2026 — tooltips op de enchantregels in de Gear check
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit)
+- Tag + commit:   v6.1.0 / 690dc42
+- Status:         staat op CurseForge (zie de regel 6.1.0 bovenaan)
+- Mag op de site: ja zodra de status "staat op CurseForge" is
 - Speler ziet:    Ga je in de Gear check naast je characterscherm met je muis over een regel, dan zie je wat die enchant doet. Mist er een, of is het niet ons advies, dan zie je welke we aanraden *(rode regel getest door Rob)*.
 - Knoplabels:     CHARTIP_ADVICE, CHARTIP_ADVICE_PICK
 - Commando's:     geen
 - Spel:           Midnight
 
 ## 23 dec 2026 — Forever: beste stats per rol in What to press
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Tag + commit:   v6.1.0 / 690dc42
+- Status:         staat op CurseForge (zie de regel 6.1.0 bovenaan)
+- Mag op de site: ja zodra de status "staat op CurseForge" is (nog niet door Rob getest)
 - Speler ziet:    Onder de volgorde in "What to press" staat welke stats het beste zijn voor de rol die je bekijkt. Kies je een andere rol, dan verandert de regel mee. Ook in het Twinmap-paneel.
 - Knoplabels:     geen knop; de regel is FORDER_STATS_FMT
 - Commando's:     /mh order why (diagnose)
 - Spel:           Forever
 
 ## 23 dec 2026 — Forever Druid: buffs op voorbijgangers vanuit een vorm
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit; Rob testte 23 dec Bear, Cat en Travel, en terug: werkt)
+- Tag + commit:   v6.1.0 / 690dc42
+- Status:         staat op CurseForge (zie de regel 6.1.0 bovenaan)
+- Mag op de site: ja zodra de status "staat op CurseForge" is (Rob testte 23 dec Bear, Cat en Travel, en terug: werkt)
 - Speler ziet:    Met mouseover aan geef je Mark of the Wild (Shift-X) en Thorns (Shift-Z) aan iemand onder je muis, ook als je een beer, kat of reisdier bent. De volgende druk zonder iemand onder je muis zet je terug in je vorm.
 - Knoplabels:     geen nieuwe (KEYGUIDE_FORMS en FBLOCK_FG_SW_DESC zijn aangevuld)
 - Commando's:     /mh formbuff (diagnose)
 - Spel:           Forever
 
 ## 23 dec 2026 — Forever: knoppen in de Twinmap-panelen
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit; Rob testte 23 dec de rolknoppen in What to press: werkt; de rest nog niet)
+- Tag + commit:   v6.1.0 / 690dc42
+- Status:         staat op CurseForge (zie de regel 6.1.0 bovenaan)
+- Mag op de site: ja zodra de status "staat op CurseForge" is (Rob testte 23 dec de rolknoppen in What to press: werkt; de rest nog niet)
 - Speler ziet:    In de panelen "What to press" en "Next boss" op je tweede scherm kies je nu zelf je rol. Kun je iets leren, dan is er een knop naar je trainer. De uitleg bij elke spell staat er helemaal.
 - Knoplabels:     FTWIN_BTN_AUTO, HOME_FOREVER_BTN_GO
 - Commando's:     /mh twinmap
 - Spel:           Forever
 
 ## 23 dec 2026 — Forever: Tools, Alle commando's en Wat is wat in de nieuwe stijl
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Tag + commit:   v6.1.0 / 690dc42
+- Status:         staat op CurseForge (zie de regel 6.1.0 bovenaan)
+- Mag op de site: ja zodra de status "staat op CurseForge" is (nog niet door Rob getest)
 - Speler ziet:    De pagina's Tools, Alle commando's en Wat is wat hebben nu groepen met een plaatje en kaarten, net als de instellingen. Zoeken laat per groep zien hoeveel er gevonden is. Er is niets weggehaald.
 - Knoplabels:     FOV_SUB_TOOLS, FOV_G_WORLD, FOV_G_FIGHT
 - Commando's:     /mh (tandwiel)
 - Spel:           Forever
 
 ## 23 dec 2026 — Forever: What to press op je tweede scherm (Twinmap)
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit; Rob zag 23 dec dat het paneel werkt, met spell-plaatjes)
+- Tag + commit:   v6.1.0 / 690dc42
+- Status:         staat op CurseForge (zie de regel 6.1.0 bovenaan)
+- Mag op de site: ja zodra de status "staat op CurseForge" is (Rob zag 23 dec dat het paneel werkt, met spell-plaatjes)
 - Speler ziet:    Heb je Twinmap, dan kun je daar een paneel "What to press" toevoegen: je volgorde met je toetsen, wat je aan laat staan en wat je indrukt als het nodig is. In een gevecht staat het stil. Verder: de trainerlijst toont geen rangen meer van talenten die je niet hebt.
 - Knoplabels:     FORDER_BTN
 - Commando's:     /mh twinmap, /mh trainer
 - Spel:           Forever
 
 ## 23 dec 2026 — Forever: de pagina Stille hulpjes in de stijl van het nieuwe instellingenvenster
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Tag + commit:   v6.1.0 / 690dc42
+- Status:         staat op CurseForge (zie de regel 6.1.0 bovenaan)
+- Mag op de site: ja zodra de status "staat op CurseForge" is (nog niet door Rob getest)
 - Speler ziet:    Achter het tandwiel staan de schakelaars niet meer in één lange lijst. Er zijn groepen met een plaatje, kaarten met schuifjes en een uitlegbalk onderin. Een schakelaar die ook in de instellingen staat, gaat daar meteen mee om.
 - Knoplabels:     FOV_LABEL_QUIET, FOV_Q_ALLSETTINGS, SET_RESET_BTN
 - Commando's:     /mh (tandwiel), /mh settings
 - Spel:           Forever
 
 ## 23 dec 2026 — delve-coach: na de dagelijkse reset geen verhaal van gisteren meer
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Tag + commit:   v6.1.0 / 690dc42
+- Status:         staat op CurseForge (zie de regel 6.1.0 bovenaan)
+- Mag op de site: ja zodra de status "staat op CurseForge" is (nog niet door Rob getest)
 - Speler ziet:    Laat je het spel aanstaan tot na de dagelijkse reset, dan toont de delve-coach niet meer het verhaal van gisteren. Hij wacht tot de kaart het nieuwe verhaal geeft. De plek Tal'aman in Zuldazar telt niet meer als de delve Atal'Aman.
 - Knoplabels:     geen
 - Commando's:     geen
 - Spel:           Midnight
 
 ## 23 dec 2026 — de doodskaart noemt lava, verdrinken en vallen in de taal van de speler
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Tag + commit:   v6.1.0 / 690dc42
+- Status:         staat op CurseForge (zie de regel 6.1.0 bovenaan)
+- Mag op de site: ja zodra de status "staat op CurseForge" is (nog niet door Rob getest)
 - Speler ziet:    Met een niet-Engelse client noemt de doodskaart de oorzaak (lava, verdrinken, vuur, slijm, uitputting) met het woord uit het spel zelf, niet meer in het Engels.
 - Knoplabels:     geen
 - Commando's:     geen
 - Spel:           Midnight
 
 ## 23 dec 2026 — delve-coach: twee verhalen erbij, en geen "Bountiful Delve" meer als verhaal
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Tag + commit:   v6.1.0 / 690dc42
+- Status:         staat op CurseForge (zie de regel 6.1.0 bovenaan)
+- Mag op de site: ja zodra de status "staat op CurseForge" is (nog niet door Rob getest)
 - Speler ziet:    De delve-coach kent nu ook de verhalen "Basalisk Blitz" en "Why Did it Have to Be Snakes?", met de juiste eindbaas en tip. Hij noemt "Bountiful Delve" niet meer als verhaal van vandaag.
 - Knoplabels:     geen
 - Commando's:     geen
 - Spel:           Midnight
 
 ## 23 dec 2026 — de delve-coach werkt in elke taal
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Tag + commit:   v6.1.0 / 690dc42
+- Status:         staat op CurseForge (zie de regel 6.1.0 bovenaan)
+- Mag op de site: ja zodra de status "staat op CurseForge" is (nog niet door Rob getest)
 - Speler ziet:    Met een niet-Engelse client herkent MH nu in welke delve je staat en welk verhaal er vandaag is. In The Labyrinth of Kindo'jan gaat de pijl eerst naar de kisten in de kamer waar je staat.
 - Knoplabels:     geen
 - Commando's:     geen
 - Spel:           Midnight
 
 ## 23 dec 2026 — cosmetics die je al hebt vallen weg, en tierset en vault in elke taal
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Tag + commit:   v6.1.0 / 690dc42
+- Status:         staat op CurseForge (zie de regel 6.1.0 bovenaan)
+- Mag op de site: ja zodra de status "staat op CurseForge" is (nog niet door Rob getest)
 - Speler ziet:    MH biedt een cosmetic die je al verzameld hebt niet meer aan om te leren (beide spellen). Met een niet-Engelse client toont MH de bonussen van je tierset en herkent het Adventurer-gear in de Great Vault (Midnight).
 - Knoplabels:     geen
 - Commando's:     /mh open
 - Spel:           allebei (tierset en vault alleen Midnight)
 
 ## 23 dec 2026 — openbare spullen herkend in elke taal, en enchants op de bank tellen mee
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Tag + commit:   v6.1.0 / 690dc42
+- Status:         staat op CurseForge (zie de regel 6.1.0 bovenaan)
+- Mag op de site: ja zodra de status "staat op CurseForge" is (nog niet door Rob getest)
 - Speler ziet:    Met een niet-Engelse client biedt MH nu ook crest-zakjes, leerboeken, studie-items en cosmetics aan om te openen of te leren. In de boodschappenlijst tellen enchants, armor kits en gems op je bank mee (Midnight, alle talen).
 - Knoplabels:     RAIDSHOP_IN_BANK_FMT
 - Commando's:     /mh open, /mh ready
 - Spel:           allebei (de boodschappenlijst alleen Midnight)
 
 ## 23 dec 2026 — boodschappenlijst zoekt in je eigen taal
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Tag + commit:   v6.1.0 / 690dc42
+- Status:         staat op CurseForge (zie de regel 6.1.0 bovenaan)
+- Mag op de site: ja zodra de status "staat op CurseForge" is (nog niet door Rob getest)
 - Speler ziet:    De boodschappenlijst toont en zoekt enchants, armor kits en gems nu met de naam uit jouw spel, en telt de rollen die je al hebt. Alleen anders voor spelers met een niet-Engelse client.
 - Knoplabels:     RAIDSHOP_TITLE, RAIDSHOP_GEAR_HEAD, RAIDSHOP_BTN_AUCTIONATOR
 - Commando's:     /mh ready
 - Spel:           Midnight
 
 ## 23 dec 2026 — enchantnamen in je eigen taal
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Tag + commit:   v6.1.0 / 690dc42
+- Status:         staat op CurseForge (zie de regel 6.1.0 bovenaan)
+- Mag op de site: ja zodra de status "staat op CurseForge" is (nog niet door Rob getest)
 - Speler ziet:    De Gear check toont de naam van je enchant in de taal van je spel, zonder het slot erbij. Alleen anders voor spelers met een niet-Engelse client.
 - Knoplabels:     CHARPANEL_TITLE, FENCH_TITLE
 - Commando's:     /mh enchant (Forever)
 - Spel:           allebei
 
 ## 23 dec 2026 — baastips van drie dungeons verbeterd
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Tag + commit:   v6.1.0 / 690dc42
+- Status:         staat op CurseForge (zie de regel 6.1.0 bovenaan)
+- Mag op de site: ja zodra de status "staat op CurseForge" is (nog niet door Rob getest)
 - Speler ziet:    In de boss guide kloppen de tips van Gnomeregan, Razorfen Kraul en Scarlet Monastery beter: 18 regels verbeterd en 5 nieuwe, met afstanden erbij.
 - Knoplabels:     FDG_TITLE
 - Commando's:     /mh bosses
 - Spel:           Forever
 
 ## 23 dec 2026 — kratten: hoeveel Favor, en welke kun je nu al vullen
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Tag + commit:   v6.1.0 / 690dc42
+- Status:         staat op CurseForge (zie de regel 6.1.0 bovenaan)
+- Mag op de site: ja zodra de status "staat op CurseForge" is (nog niet door Rob getest)
 - Speler ziet:    Bij elke krat hoeveel Merchant's Favor hij oplevert. Op de pagina Vinden, bij Kratten inleveren, een lijst met de kratten die hij heeft en nu kan vullen uit tas en bank (de bank zoals hij het laatst open was), en apart de kratten waarvoor hij alleen de spullen heeft. Zonder prijzen.
 - Knoplabels:     FCITY_CAT_CRATES, FCRATE_READY_FMT, FCRATE_GOODS_FMT, FCRATE_GIVES_FMT
 - Commando's:     /mh vendor crates, /mh crates (diagnose)
 - Spel:           Forever
 
 ## 23 dec 2026 — quests over bij een dungeon-ingang, en je eigen dropteller per baas
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Tag + commit:   v6.1.0 / 690dc42
+- Status:         staat op CurseForge (zie de regel 6.1.0 bovenaan)
+- Mag op de site: ja zodra de status "staat op CurseForge" is (nog niet door Rob getest)
 - Speler ziet:    Bij de ingang van een dungeon één rustige melding: hoeveel quests hij er nog voor heeft, in zijn log of op te halen. Klik opent de lijst. In de boss guide staat onder een baas wat er bij zijn eigen kills viel, geteld vanaf nu, zonder dropkans.
 - Knoplabels:     FDENT_TITLE, FDENT_SW, FBL_LINE_FMT
 - Commando's:     /mh dungeons entrance, /mh dungeons entrance test, /mh bosses loot (diagnose)
 - Spel:           Forever
 
 ## 23 dec 2026 — trainer: genoeg geld voor je volgende bezoeken, en sparen voor riding
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Tag + commit:   v6.1.0 / 690dc42
+- Status:         staat op CurseForge (zie de regel 6.1.0 bovenaan)
+- Mag op de site: ja zodra de status "staat op CurseForge" is (nog niet door Rob getest)
 - Speler ziet:    Op de trainerpagina staat voor de volgende 3 levels met nieuwe spells wat ze kosten en of zijn geld van nu genoeg is. Plus hoeveel hij nog moet sparen voor riding, met een vinkje om dat geld apart te houden (standaard uit).
 - Knoplabels:     FTRAIN_PLAN_HEAD, FTRAIN_RIDE_KEEP
 - Commando's:     /mh trainer, /mh trainer check (diagnose)
 - Spel:           Forever
 
 ## 23 dec 2026 — paneel "Volgende baas" op het tweede scherm van Twinmap
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Tag + commit:   v6.1.0 / 690dc42
+- Status:         staat op CurseForge (zie de regel 6.1.0 bovenaan)
+- Mag op de site: ja zodra de status "staat op CurseForge" is (nog niet door Rob getest)
 - Speler ziet:    Heeft hij de addon Twinmap, dan kan hij daar een paneel van MH toevoegen: de volgende baas in zijn dungeon, wat die doet, een tip, een regel voor zijn rol, en welke bazen dood zijn.
 - Knoplabels:     FTWIN_BOSS_TITLE (toevoegen gaat in Twinmap zelf)
 - Commando's:     /mh twinmap (diagnose)
 - Spel:           Forever
 
 ## 23 dec 2026 — infobalk van Midnight Helper
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Tag + commit:   v6.1.0 / 690dc42
+- Status:         staat op CurseForge (zie de regel 6.1.0 bovenaan)
+- Mag op de site: ja zodra de status "staat op CurseForge" is (nog niet door Rob getest)
 - Speler ziet:    een klein balkje dat je zelf neerzet, met level en XP, gear, vrije tasvakjes en goud. Coördinaten, fps en ping kunnen erbij. Standaard uit. In een gevecht wordt het vaag. Klik op level = je karakter, op tasvakjes = je tas. Klik op gear = in WoW Forever de pijl naar de dichtstbijzijnde reparateur *(klikken getest door Rob in Forever en Midnight)*, in Midnight je karakter. In Midnight gaat het level op het hoogste level vanzelf van de balk *(getest door Rob)*.
 - Knoplabels:     SETWIN_C_INFOBAR, SET_INFOBAR_TITLE
 - Commando's:     /mh infobar
 - Spel:           allebei
 
 ## 23 dec 2026 — tekst in de infobalk en losse rang-knop
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Tag + commit:   v6.1.0 / 690dc42
+- Status:         staat op CurseForge (zie de regel 6.1.0 bovenaan)
+- Mag op de site: ja zodra de status "staat op CurseForge" is (nog niet door Rob getest)
 - Speler ziet:    heb je een addon met een infobalk, dan kan die het eerste punt van "Do this now" tonen (uit te zetten). Verbergt een andere addon het venster van de trainer, dan staat de knop voor oude rangen los op je scherm.
 - Knoplabels:     SET_FOREVER_BARTEXT_TITLE
 - Commando's:     /mh ranks button
 - Spel:           WoW Forever
 
 ## 23 dec 2026 — nieuw instellingenvenster
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee (nog niet uit, nog niet door Rob getest)
+- Tag + commit:   v6.1.0 / 690dc42
+- Status:         staat op CurseForge (zie de regel 6.1.0 bovenaan)
+- Mag op de site: ja zodra de status "staat op CurseForge" is (nog niet door Rob getest)
 - Speler ziet:    alle instellingen in één eigen venster: groepen links, kaarten met schuifjes rechts, zoekvak, uitleg onderin en een pijltje terug naar aanbevolen. In WoW Forever stond dit tot nu toe alleen in het Settings-venster van het spel.
 - Knoplabels:     SET_ALL_TITLE, SETWIN_BACK, SETWIN_SEARCH, SET_BTN_RECOMMENDED, SET_SEC_REC_BTN
 - Commando's:     /mh settings
 - Spel:           allebei
 
 ## 23 dec 2026 — "Doe dit nu" en het pijldoel op het tweede scherm van Twinmap
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee (nog niet getest door Rob, niet uit)
+- Tag + commit:   v6.1.0 / 690dc42
+- Status:         staat op CurseForge (zie de regel 6.1.0 bovenaan)
+- Mag op de site: ja zodra de status "staat op CurseForge" is (nog niet getest door Rob)
 - Speler ziet:    Heeft hij de addon Twinmap, dan kan hij daar op zijn tweede scherm de feed "Do this now" van MH kiezen, en
                   staat het doel van de MH-pijl op Twinmaps kaart. Zonder Twinmap verandert er niets.
 - Knoplabels:     FDONOW_TITLE, FTWIN_MARKS_TITLE (kiezen gaat in Twinmap zelf)
