@@ -30,6 +30,21 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Robs ja, letterlijk: *"Ja doe maar"*. Weg uit alle talen; lint [37] houdt het tegen. Details: `NEXT_SESSION.md`, 24 dec.
 - Spel: M+F · Voor wie: N+V (AFGELEID).
 
+### Onderwerpen die Zygor heeft en MH niet (beide spellen; klus 4 van Sparring 25-12, 25 dec) — alleen een lijst, niets gebouwd
+- Alleen de titels van de gidsen vergeleken. Geen tekst, coördinaten of route gelezen of overgenomen. "Niet in MH" = de naam staat niet in onze code of
+  Engelse teksten (GEMETEN op naam; andere namen uit dezelfde zoekactie werden wel gevonden).
+- **Forever, advies ja:** 1. feesten naast Winter Veil (Lunar Festival, Love is in the Air, Midsummer, Children's Week, Hallow's End): MH toont alleen wat in
+  de kalender van het spel staat, en heeft alleen voor Winter Veil een eigen uitleg.
+- **Forever, advies later:** 2. verzamel-pets: welke er zijn en waar (MH noemt er een paar bij rares en reputatie). 3. Lockpicking van 1 tot 300 voor de
+  rogue: waar oefen je op welk punt. 4. de Dalaran Sewer Key (City of Dalaran): bestaat echt, staat niet in
+  onze spelersteksten, wel in `docs/forever/DUNGEONGIDS_DATA2A_2026-11-18.md`. Wordt uitgezocht (klus 5, 25 dec).
+- **Midnight, advies later:** 5. pets van Midnight: overzicht en waar je ze haalt. 6. welke vis je waar vangt. 7. kleine verhaallijnen: Pet Wranglin',
+  The Crimson Rogue, Assault and Strike Back (Val en Naigtal).
+- **Advies nee:** de levelroute per zone (daar zijn Zygor en de Forever Leveling Guide voor) en de raids en toegangsquests die uit het oude Classic
+  of Season of Discovery lijken te komen (AFGELEID; Zygor heeft ze nog in de lijst staan).
+- **Heeft MH al:** de drie nieuwe Forever-dungeons (Alcaz Prison, Blackmaw Hold, Shaper's Terrace), reputaties, class quests, hunter-pets, beroepen,
+  The Coreway Advance, War of Light and Shadow, Lorewalking.
+
 ### Forever Hardcore, live op 4 februari 2027: wat moet MH daar anders doen? (Forever; bouwchat, 25 dec, uit de PTR-wachter van 17 dec)
 - Dood is daar voorgoed. GEMETEN: MH kent Hardcore niet. Wat daar dan niet klopt: het doodscherm met "run back to your corpse" en de Spirit Healer
   (`ForeverTravel.lua`), en de Paladin-tip over Divine Intervention ("you die yourself", zonder waarschuwing voor Hardcore).

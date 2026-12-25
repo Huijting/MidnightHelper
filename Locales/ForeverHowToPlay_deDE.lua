@@ -78,14 +78,14 @@ ns.FOREVER_HOWTOPLAY_L.deDE = {
 - **Einen Dungeon tanken** geht ab deinem ersten: Ragefireabgrund (Horde) ab Stufe 13, die Halle der Thanen (in einer Allianz-Stadt, für beide offen) ab 13, die Höhlen des Wehklagens ab 15, die Todesminen ab 17. Die Klassenquest mit 10 gibt dir Verteidigungshaltung, Spott und Rüstung zerreißen. In Forever erhöht Verteidigungshaltung deine gesamte Bedrohung um 80%, also bleiben die Gegner bei dir.
 - **Wann es leicht wird:** mit 14-16 durch Rache und Schildblock, und richtig mit 40 durch Schildschlag (ein Talent) und Plattenpanzer.
 - **Talente:** Mit Schutz-Talenten levelst und tankst du mit einem Satz. Hast du als Waffen oder Furor gelevelt? Dann gibt dir die **Zweite Talentspezialisierung** (ab 40) einen zweiten Satz zum Tanken. Siehe „Talente: zurücksetzen und zweite Spezialisierung“ unten.
-- **Werte zum Tanken:** zuerst Ausdauer. Beim Rest sind sich die Guides uneinig: Einer stellt Verteidigung ans Ende, ein anderer will Verteidigung früh auf 440. Für Bedrohung: Trefferwert und Waffenkunde.]] },
+- **Werte zum Tanken:** zuerst Ausdauer, dann Rüstung, dann Beweglichkeit. Verteidigung auf 440 zu bringen ist nur für Schlachtzugsbosse auf Stufe 60 ein Thema, und die Guides sind sich darüber uneinig. Für Bedrohung: Trefferwert und Waffenkunde.]] },
 		DRUID = { title = "Als Druide leveln und tanken", body = [[
 - **Leveln:** Die Guides nehmen Wilder Kampf: den Bären ab Stufe 10, die Katze ab 20. Talente in Wilder Kampf wirken für beide, also levelst du als Katze und tankst als Bär mit denselben Talenten. Du brauchst keinen Schild und keine zweite Waffe.
 - **Deine Waffe zählt in einer Gestalt.** Blizzard: In Bärengestalt, Katzengestalt und Terrorbärengestalt macht dein automatischer Angriff den Schaden pro Sekunde der Waffe, die du hältst; die Gestalt bestimmt das Tempo. Verzauberungen und Procs auf der Waffe wirken auch. Behalte also die Waffe mit dem meisten Schaden pro Sekunde, auch zum Tanken.
 - **Einen Dungeon tanken** geht ab deinem ersten: Ragefireabgrund (Horde) ab Stufe 13, die Halle der Thanen (in einer Allianz-Stadt, für beide offen) ab 13. Bärengestalt kommt aus der Klassenquest mit 10, mit Knurren und Zermalmen. In Forever macht Bärengestalt viel mehr Bedrohung als im alten Spiel.
 - **Wann es leicht wird:** Prankenhieb mit 16 (mehr Gegner auf einmal), Aufschlitzen mit 25 (ein Talent), und richtig mit 40 durch Terrorbärengestalt und Urtümlicher Biss (ein Talent).
 - **Heilen in einer Gruppe?** Dafür brauchst du Wiederherstellungs-Talente und Ausrüstung mit Intelligenz: Die **Zweite Talentspezialisierung** (ab 40) gibt dir einen zweiten Satz. Siehe „Talente: zurücksetzen und zweite Spezialisierung“ unten.
-- **Werte zum Tanken:** Die Guides sind sich uneinig. Zum Überleben: Rüstung, dann Verteidigung bis 440, dann Ausdauer, dann Beweglichkeit. Für Bedrohung: Waffenschaden, dann Beweglichkeit, dann Stärke. Ein anderer Guide sagt beim Leveln: Waffenschaden, Stärke, Beweglichkeit.]] },
+- **Werte zum Tanken:** zuerst Ausdauer, dann Rüstung, dann Beweglichkeit. Verteidigung auf 440 zu bringen ist nur für Schlachtzugsbosse auf Stufe 60 ein Thema, und die Guides sind sich darüber uneinig. Für Bedrohung: Waffenschaden, dann Stärke, dann Beweglichkeit.]] },
 	},
 	DRUID = {
 		{ "Was er kann", [[

@@ -8,6 +8,9 @@
   op de PTR 1.60.2, Bastion alleen Physical; pas nakijken als dat live gaat.
 - **1b en 1c: voorbereid, NIET toegepast**: `docs/VOORSTEL_WACHTER_ZIJTAK_2026-12-25.md` (oude en nieuwe tekst). Wacht op Robs eigen woorden in de
   bouwchat. Oorzaak GEMETEN voor 25 dec: de cloud geeft elke run een eigen tak en de wachter volgde die regel in plaats van "push naar main".
+- **2. Stats om te tanken (Forever)**: `docs/forever/TANK_STATS_AB_2026-12-25.md`. GEBOUWD: de regel "Stats for tanking" bij Warrior en Druid (Level and
+  tank) zegt nu Stamina, armor, Agility, in alle talen die dit venster heeft (vertalingen van ons). Niet in het spel gezien. NIET gebouwd: een eigen rij voor
+  Warrior Protection in `BY_TREE`; A en B verschillen (levelen of tanken voorop), keuze voor Rob. Open meting: leest MH de groene "+Armor"-regel?
 - **3. Healing Potion op Twinmap**: `StoneLines` in `ForeverHowToPlay.lua` gaf wel het plaatje aan ons eigen paneel, maar geen itemnummer en geen
   toets aan `ns.ForeverOrderInfo`. Nu wel, ook voor de Healthstone. GEMETEN: Twinmap neemt `item` aan (`Api.lua`). Niet in het spel gezien.
 
@@ -60,8 +63,8 @@ Rob (via Sparring 24-12), op "Zal ik de bouwchat je naam uit deze twee teksten l
 - **24 dec, infobalk (Midnight)**: level weg op max level, blijft als het het enige gekozen deel is. Forever ongewijzigd.
   Allebei ✅ Rob 24 dec: *"Dus goed gekeurd"* (rode regel en level gezien). Nog niet door Rob gezien: groene en oranje regel, de klik.
   Getest buiten het spel met de echte modules in 8 talen. Vertalingen van ons. Geen nieuwe bestanden: `/reload` is genoeg.
-- **Open, geen fout** (na de release): bij Warrior Protection zegt "Do this now" Strength, Agility (levelen) en What to press de tankrij; bij de
-  beer zegt `ForeverHowToPlay.lua` regel 1170 armor vóór Stamina, de nieuwe regel Stamina vóór armor. Nieuwere bronnen steunen de nieuwe regel.
+- **Open, geen fout** (na de release): bij Warrior Protection zegt "Do this now" Strength, Agility (levelen) en What to press de tankrij. De regel bij de
+  beer (armor vóór Stamina) is op 25 dec verbeterd, zie klus 2 bovenaan.
 - **Verzamelplekken**: na Robs `/reload` in Forever opnieuw gemaakt, 179 plekken op 10 kaarten (was 164 op 9).
 
 ## ▶▶▶ 23 dec (Bouwchat 23-12 (2)) — Forever: beste stats per rol in "What to press", ook op Twinmap GEBOUWD, wacht op Robs test

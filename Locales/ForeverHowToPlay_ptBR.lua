@@ -77,14 +77,14 @@ ns.FOREVER_HOWTOPLAY_L.ptBR = {
 - **Tanquear uma masmorra** funciona desde a primeira: Cavernas Ígneas (Horda) a partir do nível 13, Salão dos Thanes (numa cidade da Aliança, aberto às duas facções) a partir do 13, Caverna Ululante a partir do 15, Minas Mortas a partir do 17. A missão de classe do 10 lhe dá Postura de Defesa, Provocar e Fender Armadura. No Forever, Postura de Defesa aumenta toda a sua ameaça em 80%, então os inimigos ficam em você.
 - **Quando fica fácil:** no 14-16 com Revanche e Levantar Escudo, e de verdade no 40 com Escudada (um talento) e Armadura de Placa.
 - **Talentos:** com talentos de Proteção você sobe de nível e tanqueia com um conjunto só. Subiu de nível como Armas ou Fúria? Então a **Segunda Especialização de Talentos** (a partir do 40) lhe dáum segundo conjunto para tanquear. Veja "Talentos: redefinir e segunda especialização" abaixo.
-- **Atributos para tanquear:** Vigor primeiro. Os guias não concordam sobre o resto: um coloca Defesa por último, outro quer Defesa até 440 cedo. Para ameaça: Acerto e Aptidão.]] },
+- **Atributos para tanquear:** Vigor primeiro, depois Armadura, depois Agilidade. Levar Defesa a 440 só interessa para chefes de raide no nível 60, e os guias não concordam sobre isso. Para ameaça: Acerto e Aptidão.]] },
 		DRUID = { title = "Suba de nível e tanqueie como Druida", body = [[
 - **Subir de nível:** os guias escolhem Combate Feral: o urso a partir do nível 10, o felino a partir do 20. Talentos de Combate Feral servem para os dois, então você sobe de nível como felino e tanqueia como urso com os mesmos talentos. Você não precisa de escudo nem de uma segunda arma.
 - **Sua arma conta numa forma.** Blizzard: em Forma de Urso, Forma de Felino e Forma de Urso Hediondo, seu ataque automático causa o dano por segundo da arma que você segura; a forma define a velocidade. Encantamentos e procs na arma também funcionam. Então fique com a arma com mais dano por segundo, também para tanquear.
 - **Tanquear uma masmorra** funciona desde a primeira: Cavernas Ígneas (Horda) a partir do nível 13, Salão dos Thanes (numa cidade da Aliança, aberto às duas facções) a partir do 13. Forma de Urso vem da missão de classe do 10, com Rosnar e Malho. No Forever, Forma de Urso gera muito mais ameaça do que no jogo antigo.
 - **Quando fica fácil:** Patada no 16 (mais inimigos de uma vez), Lacerar no 25 (um talento), e de verdade no 40 com Forma de Urso Hediondo e Mordida Primeva (um talento).
 - **Curar em grupo?** Isso precisa de talentos de Restauração e equipamento com Intelecto: a **Segunda Especialização de Talentos** (a partir do 40) lhe dáum segundo conjunto. Veja "Talentos: redefinir e segunda especialização" abaixo.
-- **Atributos para tanquear:** os guias não concordam. Para sobreviver: Armadura, depois Defesa até 440, depois Vigor, depois Agilidade. Para ameaça: dano da arma, depois Agilidade, depois Força. Outro guia diz dano da arma, Força, Agilidade enquanto você sobe de nível.]] },
+- **Atributos para tanquear:** Vigor primeiro, depois Armadura, depois Agilidade. Levar Defesa a 440 só interessa para chefes de raide no nível 60, e os guias não concordam sobre isso. Para ameaça: dano da arma, depois Força, depois Agilidade.]] },
 	},
 	DRUID = {
 		{ "O que ele faz", [[

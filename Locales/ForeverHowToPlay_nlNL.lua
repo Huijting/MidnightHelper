@@ -70,14 +70,14 @@ ns.FOREVER_HOWTOPLAY_L.nlNL = {
 - **Een dungeon tanken** gaat vanaf je eerste: Ragefire Chasm (Horde) vanaf level 13, de Hall of Thanes (in een Alliance-stad, open voor beide) vanaf 13, Wailing Caverns vanaf 15, de Deadmines vanaf 17. De class-quest op 10 geeft je Defensive Stance, Taunt en Sunder Armor. In Forever maakt Defensive Stance al je threat 80% hoger, dus vijanden blijven bij jou.
 - **Wanneer het makkelijk wordt:** op 14-16 met Revenge en Shield Block, en echt op 40 met Shield Slam (een talent) en Plate Mail.
 - **Talenten:** met Protection-talenten level en tank je met één set. Levelde je als Arms of Fury? Dan geeft **Dual Spec** (vanaf 40) je een tweede set om te tanken. Zie "Talenten: resetten en Dual Spec" hieronder.
-- **Stats om te tanken:** eerst Stamina. Over de rest zijn de gidsen het oneens: de ene zet Defense als laatste, een andere wil Defense vroeg tot 440. Voor threat: hit en expertise.]] },
+- **Stats om te tanken:** eerst Stamina, dan armor, dan Agility. Defense tot 440 is alleen iets voor raidbazen op level 60, en de gidsen zijn het daar niet over eens. Voor threat: hit en expertise.]] },
 		DRUID = { title = "Levelen en tanken als Druid", body = [[
 - **Levelen:** de gidsen kiezen Feral: de Bear vanaf level 10, de Cat vanaf 20. Feral-talenten werken voor allebei, dus je levelt als Cat en tankt als Bear met dezelfde talenten. Je hebt geen schild en geen tweede wapen nodig.
 - **Je wapen telt in een form.** Blizzard: in Bear Form, Cat Form en Dire Bear Form doet je auto attack de damage per second van het wapen dat je vasthoudt; de form bepaalt de snelheid. Enchants en procs op het wapen werken ook. Houd dus het wapen met de meeste damage per second, ook om te tanken.
 - **Een dungeon tanken** gaat vanaf je eerste: Ragefire Chasm (Horde) vanaf level 13, de Hall of Thanes (in een Alliance-stad, open voor beide) vanaf 13. Bear Form komt uit de class-quest op 10, met Growl en Maul. In Forever maakt Bear Form veel meer threat dan in het oude spel.
 - **Wanneer het makkelijk wordt:** Swipe op 16 (meer vijanden tegelijk), Lacerate op 25 (een talent), en echt op 40 met Dire Bear Form en Primal Bite (een talent).
 - **Healen in een groep?** Daarvoor heb je Restoration-talenten en Intellect-gear nodig: **Dual Spec** (vanaf 40) geeft je een tweede set. Zie "Talenten: resetten en Dual Spec" hieronder.
-- **Stats om te tanken:** de gidsen zijn het oneens. Om te overleven: armor, dan Defense tot 440, dan Stamina, dan Agility. Voor threat: wapenschade, dan Agility, dan Strength. Een andere gids zegt wapenschade, Strength, Agility terwijl je levelt.]] },
+- **Stats om te tanken:** eerst Stamina, dan armor, dan Agility. Defense tot 440 is alleen iets voor raidbazen op level 60, en de gidsen zijn het daar niet over eens. Voor threat: wapenschade, dan Strength, dan Agility.]] },
 	},
 	DRUID = {
 		{ "Wat hij doet", [[

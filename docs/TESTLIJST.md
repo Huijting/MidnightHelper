@@ -35,6 +35,10 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 25 dec (stats om te tanken, Warrior en Druid) — FOREVER, `/reload` is genoeg
+- [ ] Open op een Druid of Warrior het venster How you play, bij het stuk "Level and tank as a Druid" (of Warrior). De laatste regel, "Stats for tanking", zegt
+      nu: eerst Stamina, dan armor, dan Agility. Defense 440 wordt alleen nog genoemd voor raidbazen op level 60.
+
 ## 25 dec (Healing Potion op Twinmap) — FOREVER, `/reload` is genoeg
 - [ ] Zorg dat er een Healing Potion in je tas zit en op een knop van je balk staat. Kijk op Twinmap naar het paneel "What to press". Bij "When needed"
       staat de potion nu met een plaatje, en rechts de toets.

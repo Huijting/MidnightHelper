@@ -79,14 +79,14 @@ ns.FOREVER_HOWTOPLAY_L.esMX = {
 - **Tanquear un calabozo** funciona desde el primero: Sima Ígnea (Horda) desde el nivel 13, el Salón de Señores Feudales (en una ciudad de la Alianza, abierto a ambas facciones) desde el 13, Cuevas de los Lamentos desde el 15, Minas de la Muerte desde el 17. La misión de clase del 10 te da Actitud defensiva, Provocar y Hender armadura. En Forever, Actitud defensiva aumenta toda tu amenaza un 80%, así que los enemigos se quedan contigo.
 - **Cuándo se vuelve fácil:** en el 14-16 con Revancha y Bloqueo con escudo, y de verdad en el 40 con Embate con escudo (un talento) y Malla de placas.
 - **Talentos:** con talentos de Protección subes de nivel y tanqueas con un solo juego. ¿Subiste de nivel como Armas o Furia? Entonces la **segunda especialización de talentos** (desde el 40) te da un segundo juego para tanquear. Mira "Talentos: reiniciar y segunda especialización" más abajo.
-- **Estadísticas para tanquear:** primero Aguante. En el resto las guías no se ponen de acuerdo: una pone Defensa al final, otra quiere Defensa hasta 440 pronto. Para la amenaza: Golpe y Pericia.]] },
+- **Estadísticas para tanquear:** primero Aguante, luego Armadura, luego Agilidad. Subir Defensa a 440 solo es para los jefes de banda a nivel 60, y las guías no se ponen de acuerdo. Para la amenaza: Golpe y Pericia.]] },
 		DRUID = { title = "Sube de nivel y tanquea como Druida", body = [[
 - **Subir de nivel:** las guías eligen Combate feral: el oso desde el nivel 10, el felino desde el 20. Los talentos de Combate feral sirven para los dos, así que subes de nivel como felino y tanqueas como oso con los mismos talentos. No necesitas escudo ni una segunda arma.
 - **Tu arma cuenta en una forma.** Blizzard: en Forma de oso, Forma felina y Forma de oso temible, tu ataque automático hace el daño por segundo del arma que llevas; la forma marca la velocidad. Los encantamientos y procs del arma también funcionan. Así que quédate con el arma de más daño por segundo, también para tanquear.
 - **Tanquear un calabozo** funciona desde el primero: Sima Ígnea (Horda) desde el nivel 13, el Salón de Señores Feudales (en una ciudad de la Alianza, abierto a ambas facciones) desde el 13. Forma de oso llega con la misión de clase del 10, con Bramido y Magullar. En Forever, Forma de oso genera mucha más amenaza que en el juego antiguo.
 - **Cuándo se vuelve fácil:** Flagelo en el 16 (más enemigos a la vez), Lacerar en el 25 (un talento), y de verdad en el 40 con Forma de oso temible y Mordedura primigenia (un talento).
 - **¿Curar en grupo?** Para eso necesitas talentos de Restauración y equipo con Intelecto: la **segunda especialización de talentos** (desde el 40) te da un segundo juego. Mira "Talentos: reiniciar y segunda especialización" más abajo.
-- **Estadísticas para tanquear:** las guías no se ponen de acuerdo. Para sobrevivir: Armadura, luego Defensa hasta 440, luego Aguante, luego Agilidad. Para la amenaza: daño del arma, luego Agilidad, luego Fuerza. Otra guía dice daño del arma, Fuerza, Agilidad mientras subes de nivel.]] },
+- **Estadísticas para tanquear:** primero Aguante, luego Armadura, luego Agilidad. Subir Defensa a 440 solo es para los jefes de banda a nivel 60, y las guías no se ponen de acuerdo. Para la amenaza: daño del arma, luego Fuerza, luego Agilidad.]] },
 	},
 	DRUID = {
 		{ "Qué hace", [[

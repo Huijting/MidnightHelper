@@ -1160,14 +1160,14 @@ local PLANS = {
 - **Tanking a dungeon** works from your first one: Ragefire Chasm (Horde) from level 13, the Hall of Thanes (in an Alliance city, open to both) from 13, Wailing Caverns from 15, the Deadmines from 17. The class quest at 10 gives you Defensive Stance, Taunt and Sunder Armor. In Forever, Defensive Stance raises all your threat by 80%, so enemies stay on you.
 - **When it gets easy:** at 14-16 with Revenge and Shield Block, and properly at 40 with Shield Slam (a talent) and Plate Mail.
 - **Talents:** with Protection talents you level and tank with one set. Did you level as Arms or Fury? Then **Dual Spec** (from 40) gives you a second set for tanking. See "Talents: reset and Dual Spec" below.
-- **Stats for tanking:** Stamina first. The guides disagree on the rest: one puts Defense last, another wants Defense up to 440 early. For threat: hit and expertise.]] },
+- **Stats for tanking:** Stamina first, then armor, then Agility. Getting Defense to 440 is only about raid bosses at level 60, and the guides disagree on it. For threat: hit and expertise.]] },
 	DRUID = { title = "Level and tank as a Druid", body = [[
 - **Levelling:** the guides pick Feral: the bear from level 10, the cat from 20. Feral talents work for both, so you level as a cat and tank as a bear with the same talents. You need no shield and no second weapon.
 - **Your weapon counts in a form.** Blizzard: in Bear, Cat and Dire Bear Form your auto attack does the damage per second of the weapon you hold; the form sets the speed. Enchants and procs on the weapon work too. So keep the weapon with the most damage per second, also for tanking.
 - **Tanking a dungeon** works from your first one: Ragefire Chasm (Horde) from level 13, the Hall of Thanes (in an Alliance city, open to both) from 13. Bear Form comes from the class quest at 10, with Growl and Maul. In Forever, Bear Form makes a lot more threat than in the old game.
 - **When it gets easy:** Swipe at 16 (more enemies at once), Lacerate at 25 (a talent), and properly at 40 with Dire Bear Form and Primal Bite (a talent).
 - **Healing in a group?** That needs Restoration talents and Intellect gear: **Dual Spec** (from 40) gives you a second set. See "Talents: reset and Dual Spec" below.
-- **Stats for tanking:** the guides disagree. For surviving: armor, then Defense up to 440, then Stamina, then Agility. For threat: weapon damage, then Agility, then Strength. Another guide says weapon damage, Strength, Agility while you level.]] },
+- **Stats for tanking:** Stamina first, then armor, then Agility. Getting Defense to 440 is only about raid bosses at level 60, and the guides disagree on it. For threat: weapon damage, then Strength, then Agility.]] },
 }
 ns.FOREVER_HOWTOPLAY_PLANS = PLANS -- the offline check reads it
 
