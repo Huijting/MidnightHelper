@@ -11,6 +11,9 @@
 - **2. Stats om te tanken (Forever)**: `docs/forever/TANK_STATS_AB_2026-12-25.md`. GEBOUWD: de regel "Stats for tanking" bij Warrior en Druid (Level and
   tank) zegt nu Stamina, armor, Agility, in alle talen die dit venster heeft (vertalingen van ons). Niet in het spel gezien. NIET gebouwd: een eigen rij voor
   Warrior Protection in `BY_TREE`; A en B verschillen (levelen of tanken voorop), keuze voor Rob. Open meting: leest MH de groene "+Armor"-regel?
+- **5. Alleen uitgezocht, niets gebouwd**: `docs/forever/DALARAN_SLEUTEL_EN_FEESTEN_2026-12-25.md`. Lunar Festival 2 tot 16 feb 2027, Love is in the Air 11 tot
+  16 feb (GEMETEN in de Forever-client; Blizzard heeft nog niets aangekondigd). Fout in onze data, nog open: `ForeverDungeonQuestsData.lua` mist bij
+  City of Dalaran de Horde-quest 96984, die de sleutel geeft. Wacht op Robs keuze.
 - **3. Healing Potion op Twinmap**: `StoneLines` in `ForeverHowToPlay.lua` gaf wel het plaatje aan ons eigen paneel, maar geen itemnummer en geen
   toets aan `ns.ForeverOrderInfo`. Nu wel, ook voor de Healthstone. GEMETEN: Twinmap neemt `item` aan (`Api.lua`). Niet in het spel gezien.
 
