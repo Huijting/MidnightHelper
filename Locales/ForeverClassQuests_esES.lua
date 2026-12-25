@@ -768,6 +768,7 @@ for k, v in pairs({
 	FOV_FIND_CITY_TOWNS = "Otros lugares",
 	FOV_FIND_CITY_HERE = "Estás aquí.",
 	FOV_FIND_CITY_WALK = "El camino: a pie o en montura, está en este continente.",
+	FOV_FIND_CITY_NOWAY = "MH no conoce ninguna ruta a este lugar desde donde estás ahora.",
 	FOV_FIND_CITY_HINT = "Lugares con posada que MH conoce. Un lugar de cada tipo: el más cercano. Barcos, zepelines y portales tienen cada uno su propia línea.",
 	FOV_FIND_CITY_ROUTE_FMT = "Ruta a %s",
 	FOV_TIP_FIND_CITY_ROUTE = "Pone la flecha en la posada de esta ciudad. La línea bajo el nombre de la ciudad te dice el camino.",

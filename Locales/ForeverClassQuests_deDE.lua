@@ -2811,6 +2811,7 @@ for k, v in pairs({
 	FOV_FIND_CITY_TOWNS = "Andere Orte",
 	FOV_FIND_CITY_HERE = "Du bist hier.",
 	FOV_FIND_CITY_WALK = "Der Weg dorthin: lauf oder reite, es liegt auf diesem Kontinent.",
+	FOV_FIND_CITY_NOWAY = "MH kennt von hier aus keine Route zu diesem Ort.",
 	FOV_FIND_CITY_HINT = "Orte mit einem Gasthaus, die MH kennt. Ein Ort pro Art: der nächste. Schiffe, Zeppeline und Portale bekommen je eine eigene Zeile.",
 	FOV_FIND_CITY_ROUTE_FMT = "Route nach %s",
 	FOV_TIP_FIND_CITY_ROUTE = "Setzt den Pfeil auf das Gasthaus dieser Stadt. Die Zeile unter dem Namen der Stadt sagt dir den Weg dorthin.",

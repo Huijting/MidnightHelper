@@ -35,6 +35,13 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 25 dec (een stad in de zoekbalk) — FOREVER, `/reload` is genoeg
+- [ ] Typ in de zoekbalk bovenin `orgri`. Bovenaan staat "Route to Orgrimmar", daaronder "Orgrimmar" zelf, daaronder de plekken in de stad.
+- [ ] Klik op "Route to Orgrimmar" (of druk op Enter). Het tabblad Find gaat open op Orgrimmar, de weg erheen staat onder de naam, en de pijl gaat aan.
+- [ ] Sta je al bij de inn van Orgrimmar? Doe het dan nog eens. Onder de naam staat "You are here." en er komt geen nieuwe pijl.
+- [ ] Typ een klein plaatsje, bijvoorbeeld `cross` (The Crossroads). Ook daar staat de route bovenaan.
+- [ ] Typ daarna `mining` en klik erop. Find laat Mining zien en blijft niet op de stad staan.
+
 ## 25 dec (Protection Warrior: tanken voorop) — FOREVER, `/reload` is genoeg
 - [ ] Op een Warrior met de richting Protection (`/mh direction`): Do this now zegt "Best stats for you now: Stamina, then Armor, then Agility". De losse
       regel "When you tank" is weg, want dat is nu dezelfde regel. What to press (Protection) en How you play zeggen hetzelfde.

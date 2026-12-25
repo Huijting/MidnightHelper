@@ -12,6 +12,11 @@
   september; hij volgt nu 12.2. **Nakijken 26 dec na 05:40:** staat zijn regel op `main`? Oorzaak GEMETEN voor 25 dec: de cloud geeft elke run een eigen tak en de wachter volgde die regel in plaats van "push naar main".
 - **2. Stats om te tanken (Forever)**: `docs/forever/TANK_STATS_AB_2026-12-25.md`. GEBOUWD: de regel "Stats for tanking" bij Warrior en Druid (Level and
   tank) zegt nu Stamina, armor, Agility, in alle talen die dit venster heeft (vertalingen van ons). Niet in het spel gezien. Open meting: leest MH de groene "+Armor"-regel?
+- **8. Stad intikken = "Route to <stad>" bovenaan, GEBOUWD** (Forever; Robs woorden in `IDEEEN.md`). `SearchRows` in `ForeverOverview.lua` maakt per plaats
+  van "Which city?" twee rijen: de route en de stad zelf. `NavSearch.lua` kreeg een extra veld `match` (zoeken op de stadsnaam in plaats van op de
+  tekst van de rij); Midnight-rijen hebben dat veld niet. Klik en knop gaan allebei door `ns.ForeverCityArrow`; lukt de pijl niet of ben je er al, dan
+  staat dat 20 seconden onder de naam van de stad. Nieuwe tekst `FOV_FIND_CITY_NOWAY` (vertalingen van ons). Meteen hersteld: een andere
+  zoekhit liet Find op "Which city?" staan. Offline getest, niet in het spel gezien.
 - **5. Alleen uitgezocht, niets gebouwd**: `docs/forever/DALARAN_SLEUTEL_EN_FEESTEN_2026-12-25.md`. Lunar Festival 2 tot 16 feb 2027, Love is in the Air 11 tot
   16 feb (GEMETEN in de Forever-client; Blizzard heeft nog niets aangekondigd). Rob zei ja op de feesten (*"b en ja"*, via Sparring): begin eind januari 2027,
   Lunar Festival zonder de Elder-route, eerst data en quests opnieuw nakijken. Zie `IDEEEN.md`.

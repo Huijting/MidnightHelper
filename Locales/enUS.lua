@@ -6498,6 +6498,7 @@ ns._mhLocales.enUS = {
 	FOV_FIND_CITY_TOWNS = "Other towns",
 	FOV_FIND_CITY_HERE = "You are here.",
 	FOV_FIND_CITY_WALK = "The way there: walk or ride, it is on this continent.",
+	FOV_FIND_CITY_NOWAY = "MH knows no route to this place from where you are now.",
 	FOV_FIND_CITY_HINT = "Towns with an inn that MH knows. One place of each kind: the nearest. Boats, zeppelins and portals each get a line of their own.",
 	FOV_FIND_CITY_ROUTE_FMT = "Route to %s",
 	FOV_TIP_FIND_CITY_ROUTE = "Sets the arrow to this city's inn. The line under the city's name tells you the way there.",

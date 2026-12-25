@@ -2802,6 +2802,7 @@ for k, v in pairs({
 	FOV_FIND_CITY_TOWNS = "Autres lieux",
 	FOV_FIND_CITY_HERE = "Tu es ici.",
 	FOV_FIND_CITY_WALK = "Le chemin : à pied ou sur ta monture, c'est sur ce continent.",
+	FOV_FIND_CITY_NOWAY = "MH ne connaît pas d'itinéraire vers ce lieu depuis l'endroit où tu es.",
 	FOV_FIND_CITY_HINT = "Les lieux avec une auberge que MH connaît. Un endroit par type : le plus proche. Bateaux, zeppelins et portails ont chacun leur propre ligne.",
 	FOV_FIND_CITY_ROUTE_FMT = "Route vers %s",
 	FOV_TIP_FIND_CITY_ROUTE = "Place la flèche sur l'auberge de cette ville. La ligne sous le nom de la ville te donne le chemin.",

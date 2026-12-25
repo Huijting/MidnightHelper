@@ -4749,6 +4749,12 @@ local function FindModeHead(cat, city)
 	return q
 end
 
+local CITY_NOTE_SECONDS = 20 -- how long the reason stays in the line under the city's name
+--- Within this many yards of the inn you are in that town.
+local function CityHere(c)
+	return c.dist ~= nil and c.dist < 250
+end
+
 --- "Which city?": left your cities and the other towns (ns.ForeverFindCities), right the chosen city's services
 --- (ns.ForeverCityServiceRows) with "Route to <city>" and the way there once at the top.
 local function FillCityPage(f, refresh)
@@ -4810,6 +4816,7 @@ local function FillCityPage(f, refresh)
 			btn.tipTitle, btn.tipBody = e.name, e.zone
 			btn:SetScript("OnClick", function()
 				ns.db.foreverFindCity = e.key
+				f.cityNote = nil
 				ns.ForeverOverviewFill()
 			end)
 			btn.bg:SetColorTexture(r, g, b, btn.sel and 0.22 or 0)
@@ -4847,12 +4854,17 @@ local function FillCityPage(f, refresh)
 	list.head:SetText(sel.zone and (sel.name .. " · " .. sel.zone) or sel.name)
 	-- The way there, once for the whole city (ForeverTravel.lua: Hearthstone / teleports / boats + "(about N min)").
 	local sub
-	if ns.ForeverTravelSentence then
+	local note = f.cityNote -- why the arrow did not go on, or "You are here." (ns.ForeverCityArrow)
+	if note and note.key == sel.key and (GetTime and GetTime() or 0) - note.at < CITY_NOTE_SECONDS then
+		sub = "|cffffcc66" .. note.text .. "|r"
+	elseif ns.ForeverTravelSentence then
 		local ok, s, walk = pcall(ns.ForeverTravelSentence, sel.map, sel.x, sel.y)
 		if ok and type(s) == "string" and s ~= "" then
 			sub = "|cff71d5ff" .. ns:L("FWEAP_ROUTE_LABEL") .. " " .. s .. "|r"
 		elseif ok and walk then
-			sub = ns:L(sel.dist and sel.dist < 250 and "FOV_FIND_CITY_HERE" or "FOV_FIND_CITY_WALK")
+			sub = ns:L(CityHere(sel) and "FOV_FIND_CITY_HERE" or "FOV_FIND_CITY_WALK")
+		else
+			sub = ns:L("FOV_FIND_CITY_NOWAY") -- never an empty line: no route from here, or your position is hidden
 		end
 	end
 	list.sub:SetText(sub or "")
@@ -4861,9 +4873,7 @@ local function FillCityPage(f, refresh)
 	list.act:SetLabel(label)
 	list.act.tipTitle, list.act.tipBody = label, ns:L("FOV_TIP_FIND_CITY_ROUTE")
 	list.act:SetScript("OnClick", function()
-		if ns.ForeverCityGo then
-			ns.ForeverCityGo(sel.key)
-		end
+		ns.ForeverCityArrow(sel.key)
 	end)
 	list.act:Show()
 	local y = 0
@@ -5913,6 +5923,52 @@ function ns.ShowForeverFind(kind, key)
 	ns.ShowForeverOverviewPage("find")
 end
 
+--- The arrow to a city's inn: the "Route to <city>" button and the search bar's row go through here. When no arrow
+--- comes, the line under the city's name says why, not only the chat (25 Dec 2026). skipHere (the search row): in that
+--- town already = say so and set no arrow; the button still points to the inn. Returns true when the arrow is set.
+function ns.ForeverCityArrow(key, skipHere)
+	local f = Build()
+	f.cityNote = nil
+	local text
+	if skipHere and ns.ForeverFindCities then
+		for _, c in ipairs((ns.ForeverFindCities())) do
+			if c.key == key and CityHere(c) then
+				text = ns:L("FOV_FIND_CITY_HERE")
+			end
+		end
+	end
+	local went = false
+	if not text then
+		went = ns.ForeverCityGo ~= nil and ns.ForeverCityGo(key) == true
+		if not went then
+			-- Both texts are written to follow the chat prefix, so they start small: a capital here.
+			text = ns:L(ns._mhWaypointYielded and "ARROW_FGUIDE_YIELD" or "FVEND_NO_WAYPOINT")
+				:gsub("^[\1-\127\194-\244][\128-\191]*", ns.UTF8Upper)
+		end
+	end
+	if text then
+		f.cityNote = { key = key, text = text, at = GetTime and GetTime() or 0 }
+	end
+	ns.ForeverOverviewFill(true)
+	return went
+end
+
+--- Open Find → "Which city?" on one city (search bar, 25 Dec 2026); route = also set the arrow to it.
+function ns.ShowForeverCity(key, route)
+	local f = Build()
+	ns.db = ns.db or {}
+	ns.db.foreverFindMode, ns.db.foreverFindCity = "city", key
+	f.cityNote, f.findScrolled = nil, nil
+	local box = f.pages.find.cat.search
+	if (box:GetText() or "") ~= "" then
+		box:SetText("") -- an old filter would hide the city in the left list
+	end
+	ns.ShowForeverOverviewPage("find")
+	if route then
+		ns.ForeverCityArrow(key, true)
+	end
+end
+
 --------------------------------------------------------------------------------
 -- Search (18 Nov 2026, step 1 of the search plan: docs/forever/ZOEKBALK_EN_VALUTA_2026-11-18.md). Everything the
 -- overview can show, as rows for NavSearch.lua's matcher: tabs and pages, every Find item (class trainer,
@@ -5953,10 +6009,11 @@ local function SearchRows()
 		return searchCache
 	end
 	local rows = {}
-	-- label, keys, go, tier ("action"/"nav"/"content"), context, cat, order (places: rank by distance)
-	local function row(label, keys, go, tier, context, cat, order)
+	-- label, keys, go, tier ("action"/"nav"/"content"), context, cat, order (places: rank by distance), match (the name
+	-- to match on instead of the label)
+	local function row(label, keys, go, tier, context, cat, order, match)
 		if type(label) == "string" and label ~= "" and go then
-			rows[#rows + 1] = { label, keys, go, tier, context, cat, order }
+			rows[#rows + 1] = { label, keys, go, tier, context, cat, order, match }
 		end
 	end
 	local function page(p)
@@ -6008,6 +6065,9 @@ local function SearchRows()
 			end
 			local function openItem()
 				local f = Build()
+				if type(ns.db) == "table" then
+					ns.db.foreverFindMode = nil -- 25 Dec 2026: else the tab stayed on "Which city?" and hid what you asked for
+				end
 				f.find = { kind = kind, key = key }
 				ns.ShowForeverOverviewPage("find")
 			end
@@ -6029,6 +6089,30 @@ local function SearchRows()
 					end, "content", (it.name or "") .. " · " .. (p.info or "") .. " · " .. wayWord,
 						isRare and "rare" or "place", rank)
 				end
+			end
+		end
+	end
+
+	-- Cities (25 Dec 2026, Rob via Sparring 25-12, dictated: "Ik tik bovenin Okrimai en dan vind ik niet in eerste
+	-- instantie de route naar Okrimai"): every place of "Which city?" gives "Route to <city>" first (matched on the city's
+	-- name, so above the places in it) and the city itself under it.
+	if ns.ForeverFindCities then
+		local okC, cities = pcall(ns.ForeverFindCities)
+		local fmt = ns:L("FOV_FIND_CITY_ROUTE_FMT")
+		local routeWords = "route to " .. fmt:gsub("%%s", " ") .. " "
+		for rank, c in ipairs(okC and type(cities) == "table" and cities or {}) do
+			local key = c.key
+			if type(c.name) == "string" and c.name ~= "" then
+				local words = (c.inn and c.inn.town or "") .. " " .. (c.zone or "")
+				local where = c.zone and (c.zone .. " · ") or ""
+				row(fmt:format(c.name), routeWords .. words, function()
+					ns.ShowForeverCity(key, true)
+				end, "action",
+					where .. (CityHere(c) and ns:L("FOV_FIND_CITY_HERE") or wayWord), "place", rank, c.name)
+				row(c.name, "city town " .. words, function()
+					ns.ShowForeverCity(key)
+				end, "nav",
+					where .. ns:L("FOV_FIND_MODE_CITY"), "find", rank, c.name)
 			end
 		end
 	end
@@ -6238,7 +6322,7 @@ end
 --- NavSearch.lua calls this in Forever with its own `add` (label, keys, go, tier, context, cat) and the tier values.
 function ns.ForeverSearchIndex(add, tiers)
 	for _, r in ipairs(SearchRows()) do
-		add(r[1], r[2], r[3], tiers[r[4]] or tiers.nav, r[5], r[6], r[7])
+		add(r[1], r[2], r[3], tiers[r[4]] or tiers.nav, r[5], r[6], r[7], r[8])
 	end
 end
 

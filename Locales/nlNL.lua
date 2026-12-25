@@ -5340,6 +5340,7 @@ ns._mhLocales.nlNL = {
 	FOV_FIND_CITY_TOWNS = "Andere plaatsen",
 	FOV_FIND_CITY_HERE = "Je bent hier.",
 	FOV_FIND_CITY_WALK = "De weg erheen: lopen of rijden, het ligt op dit continent.",
+	FOV_FIND_CITY_NOWAY = "MH kent geen route hierheen vanaf waar je nu bent.",
 	FOV_FIND_CITY_HINT = "Plaatsen met een herberg die MH kent. Eén plek per soort: de dichtstbijzijnde. Boten, zeppelins en portals krijgen elk een eigen regel.",
 	FOV_FIND_CITY_ROUTE_FMT = "Route naar %s",
 	FOV_TIP_FIND_CITY_ROUTE = "Zet de pijl op de herberg van deze stad. De regel onder de naam van de stad zegt hoe je er komt.",

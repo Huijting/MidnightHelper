@@ -108,7 +108,9 @@ local function BuildNavIndex()
 	--- @param context string|nil dim text after the label ("Eversong Woods"), also searchable
 	--- @param cat string|nil category for the "@cat" filter (tab/mount/rare/treasure/boss/tool/codex/command/place)
 	--- @param order number|nil tie-break before the alphabet (Forever places: nearest first, 18 Nov 2026)
-	local function add(label, keys, go, tier, context, cat, order)
+	--- @param match string|nil the name to match on instead of the label ("Route to Orgrimmar" is found and ranked as
+	--- "Orgrimmar"; Forever cities, 25 Dec 2026). Midnight rows have none.
+	local function add(label, keys, go, tier, context, cat, order, match)
 		if type(label) ~= "string" or label == "" then
 			return
 		end
@@ -121,6 +123,7 @@ local function BuildNavIndex()
 			tier = tier or TIER_NAV,
 			cat = cat,
 			order = order,
+			match = match,
 		}
 	end
 	local function tab(labelKey, id, keys)
@@ -1366,7 +1369,7 @@ local MIN_SCORE = 0.45
 --- Score of one entry for the typed words, or nil when it is no match. `typo` allows a typo against the NAME
 --- only: the keywords and tooltips are many times longer, and a typo hit in a tooltip is rarely what you meant.
 local function ScoreEntry(e, terms, flatQuery, typo)
-	local labelWords, restWords = Words(e.label), Words(e.keys)
+	local labelWords, restWords = Words(e.match or e.label), Words(e.keys)
 	local total, missed = 0, 0
 	for i = 1, #terms do
 		local t = terms[i]
@@ -1400,6 +1403,8 @@ local function ScoreEntry(e, terms, flatQuery, typo)
 			score = score + 2
 		elseif flat:sub(1, #flatQuery) == flatQuery then
 			score = score + 1.2
+		elseif e.match and #flatQuery >= 3 and (" " .. table.concat(labelWords, " ")):find(" " .. table.concat(terms, " "), 1, true) then
+			score = score + 1.2 -- "cross" for "The Crossroads": the start of any word of a city's name
 		elseif #flatQuery >= 3 and flat:find(flatQuery, 1, true) then
 			score = score + 0.3
 		end

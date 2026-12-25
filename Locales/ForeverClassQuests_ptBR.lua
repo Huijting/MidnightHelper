@@ -730,6 +730,7 @@ for k, v in pairs({
 	FOV_FIND_CITY_TOWNS = "Outros lugares",
 	FOV_FIND_CITY_HERE = "Você está aqui.",
 	FOV_FIND_CITY_WALK = "O caminho: a pé ou montado, fica neste continente.",
+	FOV_FIND_CITY_NOWAY = "O MH não conhece nenhuma rota para este lugar a partir de onde você está.",
 	FOV_FIND_CITY_HINT = "Lugares com estalagem que o MH conhece. Um lugar de cada tipo: o mais próximo. Barcos, zepelins e portais têm cada um sua própria linha.",
 	FOV_FIND_CITY_ROUTE_FMT = "Rota para %s",
 	FOV_TIP_FIND_CITY_ROUTE = "Põe a seta na estalagem desta cidade. A linha sob o nome da cidade diz o caminho até lá.",

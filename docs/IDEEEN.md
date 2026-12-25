@@ -26,6 +26,15 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Een stad intikken in de zoekbalk geeft meteen de route (Forever; Rob via Sparring 25-12, 25 dec) — ✅ JA · GEBOUWD 25 dec · wacht op Robs test
+- Rob, gedicteerd ("Okrimai" = Orgrimmar): *"Ik tik bovenin Okrimai en dan vind ik niet in eerste instantie de route naar Okrimai. Dan moet ik
+  echt naar het tabblad Find, dan Okrimai aanklikken en dan Route to Okrimai. Op zich kan dat natuurlijk wel maar het zou handiger zijn als die ook
+  standaard, als ik ook weer maar intik, aan kan geven"*.
+- Voor alle plaatsen van "Which city?", ook op een deel van de naam. Details: `NEXT_SESSION.md`, 25 dec, punt 8.
+- **Midnight, alleen gemeld, niets gebouwd:** daar staat de route er al voor Silvermoon, je hoofdstad en elke plek achter een portal (GEMETEN in de
+  code). Wel een klein gat: ben je er al, dan staat dat alleen in de chat (`TravelPlaces.lua`, `T.GoToPlace`).
+- Spel: F · Voor wie: N+V (AFGELEID).
+
 ### Geen namen van testers in teksten voor spelers (beide spellen; Sparring 24-12, 24 dec) — ✅ JA · GEBOUWD 24 dec, na 6.1.0
 - Robs ja, letterlijk: *"Ja doe maar"*. Weg uit alle talen; lint [37] houdt het tegen. Details: `NEXT_SESSION.md`, 24 dec.
 - Spel: M+F · Voor wie: N+V (AFGELEID).
