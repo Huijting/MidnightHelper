@@ -30,9 +30,15 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Robs ja, letterlijk: *"Ja doe maar"*. Weg uit alle talen; lint [37] houdt het tegen. Details: `NEXT_SESSION.md`, 24 dec.
 - Spel: M+F · Voor wie: N+V (AFGELEID).
 
-### Plaatje en toets bij Healing Potion in het Twinmap-paneel "What to press" (Forever; Sparring 24-12, 24 dec) — na 6.1.0, geen fout
+### Forever Hardcore, live op 4 februari 2027: wat moet MH daar anders doen? (Forever; bouwchat, 25 dec, uit de PTR-wachter van 17 dec)
+- Dood is daar voorgoed. GEMETEN: MH kent Hardcore niet. Wat daar dan niet klopt: het doodscherm met "run back to your corpse" en de Spirit Healer
+  (`ForeverTravel.lua`), en de Paladin-tip over Divine Intervention ("you die yourself", zonder waarschuwing voor Hardcore).
+- Voorstel: in januari op de PTR nakijken hoe de client Hardcore meldt, dan die plekken aanpassen. Nog niets gebouwd.
+- Spel: F · Voor wie: N+V (AFGELEID), alleen wie Hardcore speelt · Werk: klein tot middel (AFGELEID).
+
+### Plaatje en toets bij Healing Potion in het Twinmap-paneel "What to press" (Forever; Sparring 24-12, 24 dec) — GEBOUWD 25 dec · wacht op Robs test
 - Gezien op Robs screenshot: bij Healing Potion staan geen plaatje en geen toets rechts. De toets staat wel in de zin (Alt-X).
-- Geen vraag van Rob; Sparring zag het. Waar: `Modules/ForeverTwinmap.lua` + `ns.ForeverOrderInfo` in `Modules/ForeverHowToPlay.lua`. Oorzaak nog niet uitgezocht.
+- Oorzaak: `StoneLines` in `Modules/ForeverHowToPlay.lua` gaf het itemnummer en de toets niet door. Ook gemaakt voor de Healthstone. Test: TESTLIJST "25 dec".
 - Spel: F · Voor wie: N+V (AFGELEID), alleen wie Twinmap heeft.
 
 ### Tooltips op de enchantregels in de Gear check (Midnight; Rob, 24 dec) — ✅ JA · GEBOUWD 24 dec · ✅ goedgekeurd door Rob 24 dec (rode regel gezien)

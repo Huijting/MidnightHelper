@@ -1,13 +1,24 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 25 dec (Bouwchat 25-12) — vier kerstklussen (Robs ja via Sparring 25-12: *"hij mag het nu al doen … ga door tot je echt niet meer zonder me kan"*)
+- **1a. Zes oude PTR-regels staan op main**, op datum. Zijtakken staan er nog. Gelezen, per regel (GEMETEN in de code, tenzij anders gezegd):
+  18 nov en 30 nov: ingehaald (12.1.7 is live). 8 dec: niets (piratenraid zonder naam of datum). 13 dec: Riptide 8 s en Chain Heal 50% kloppen al in
+  `ForeverHowToPlay.lua`; Iron Will, manakosten en Mortal Strike-getallen noemen we niet. 17 dec: **Forever Hardcore gaat 4 feb 2027 live en MH weet er niets
+  van** (o.a. het doodscherm met corpse run, en de tip over Divine Intervention: "you die yourself"): zie `IDEEEN.md`. 20 dec: Sunder en Expose Armor worden één effect
+  op de PTR 1.60.2, Bastion alleen Physical; pas nakijken als dat live gaat.
+- **1b en 1c: voorbereid, NIET toegepast**: `docs/VOORSTEL_WACHTER_ZIJTAK_2026-12-25.md` (oude en nieuwe tekst). Wacht op Robs eigen woorden in de
+  bouwchat. Oorzaak GEMETEN voor 25 dec: de cloud geeft elke run een eigen tak en de wachter volgde die regel in plaats van "push naar main".
+- **3. Healing Potion op Twinmap**: `StoneLines` in `ForeverHowToPlay.lua` gaf wel het plaatje aan ons eigen paneel, maar geen itemnummer en geen
+  toets aan `ns.ForeverOrderInfo`. Nu wel, ook voor de Healthstone. GEMETEN: Twinmap neemt `item` aan (`Api.lua`). Niet in het spel gezien.
+
 ## ▶▶▶ 25 dec (Bouwchat 25-12) — ochtendronde, geen bouwwerk
 - `run event_snapshot --write` gedaan (live 71586, ptr 71238, forever 71619; GEMETEN).
 - **Zygor heeft veel nieuwe gidsdata** (zelfde versienummers, 9.6 en 1.6). Midnight: `ZygorLevelingCommonMID.lua` +8404/-6523. Forever: o.a. gidsen voor
   Alcaz Prison, Blackmaw Hold en Shaper's Terrace, mounts, pets, en beroepen verplaatst naar één bestand. NIET naast onze data gelegd: dat is
   een eigen klus. (PTR-wachter: zie het punt hieronder.) ⚠️ De kopie van `zygor_watch` staat al op de nieuwe stand: een nieuwe run toont dit verschil niet meer. Vergelijk met de gidsen zelf.
 - **PTR-wachter pusht soms alleen naar een zijtak** (`claude/keen-thompson-*`), niet naar main. Zijn regel van 25 dec is overgezet (367368f). GEMETEN:
-  nog zes regels staan alleen op een zijtak: 18 nov (572923f), 30 nov (1bfe661), 8 dec (cb75789), 13 dec (82af63e), 17 dec (41535f4), 20 dec
-  (64915c5). Niet overgezet, alleen gemeld. "Geen regel op main" betekent bij hem dus niet "niet gedraaid": kijk ook op de zijtakken.
+  nog zes regels stonden alleen op een zijtak: 18 nov (572923f), 30 nov (1bfe661), 8 dec (cb75789), 13 dec (82af63e), 17 dec (41535f4), 20 dec
+  (64915c5). Later op 25 dec overgezet, zie hierboven. "Geen regel op main" betekent bij hem dus niet "niet gedraaid": kijk ook op de zijtakken.
 
 ## ▶▶▶ 24 dec (Bouwchat 24-12) — "elke baas heeft een tip per rol" klopte niet, tekst VERBETERD, alleen op main, na 6.1.0
 Gevonden door de site-chat, doorgegeven door Sparring 24-12 (valt onder Robs vaste ja voor bevestigde fouten).

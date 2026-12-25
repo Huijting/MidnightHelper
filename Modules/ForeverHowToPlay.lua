@@ -1350,7 +1350,10 @@ local function StoneLines(token)
 	if stone then
 		local nm = itemName(stone)
 		if nm then
-			local k = { name = nm, tex = itemIcon(stone), short = short or "", code = "" }
+			-- 25 Dec 2026 (Rob's screenshot: Healing Potion on Twinmap had no icon and no key): `item` and `label` are what
+			-- ns.ForeverOrderInfo hands on; our own panel draws `tex` and `short`.
+			local k = { name = nm, item = stone, tex = itemIcon(stone), short = short or "", code = "",
+				label = raw and KeyText(raw) or nil }
 			if raw then
 				line("FHOWTO_EARLY_ITEM_FMT", k, nm, "**" .. KeyText(raw) .. "**")
 			else
@@ -1380,7 +1383,7 @@ local function StoneLines(token)
 			end)
 		end
 		if mk then
-			local k = { name = mk, show = makeId, short = (raw and short) or "", code = "" }
+			local k = { name = mk, show = makeId, short = (raw and short) or "", code = "", label = raw and KeyText(raw) or nil }
 			if raw then
 				line("FHOWTO_EARLY_HSMAKE_FMT", k, "**" .. KeyText(raw) .. "**", mk)
 			else
@@ -1397,7 +1400,8 @@ local function StoneLines(token)
 			local pShort, pRaw = ns.LiveKeyForAction(function(_, kind, id)
 				return kind == "item" and potSet[id]
 			end)
-			local k = { name = nm, tex = itemIcon(pot), short = pShort or "", code = "" }
+			local k = { name = nm, item = pot, tex = itemIcon(pot), short = pShort or "", code = "",
+				label = pRaw and KeyText(pRaw) or nil } -- item, label: see the healthstone above
 			if pRaw then
 				line("FHOWTO_EARLY_ITEM_FMT", k, nm, "**" .. KeyText(pRaw) .. "**")
 			else

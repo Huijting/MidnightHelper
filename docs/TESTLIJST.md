@@ -35,6 +35,12 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 25 dec (Healing Potion op Twinmap) — FOREVER, `/reload` is genoeg
+- [ ] Zorg dat er een Healing Potion in je tas zit en op een knop van je balk staat. Kijk op Twinmap naar het paneel "What to press". Bij "When needed"
+      staat de potion nu met een plaatje, en rechts de toets.
+- [ ] Haal de potion van je balk. Het plaatje blijft, de toets is weg, en de zin zegt dat hij nog op geen toets staat.
+- [ ] Alleen met een Healthstone in je tas: die heeft ook een plaatje en een toets.
+
 ## 24 dec (tooltips in de Gear check, level van de infobalk) — MIDNIGHT, `/reload` is genoeg
 ✅ GOEDGEKEURD 24 dec (Rob via Sparring 24-12, letterlijk, met screenshot): *"fyi in midnight En ook het lvl in de info bar is weg :) Dus goed gekeurd"*. Op de screenshot: Holy Paladin, level 90, muis op "Shoulders: no enchant".
 - [x] Ga in je characterscherm met je muis over een RODE regel in de Gear check. Je ziet welke enchant MH aanraadt.
