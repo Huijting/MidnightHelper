@@ -10343,7 +10343,7 @@ ns._mhLocales.enUS = {
 	FWV_GREENCH = "Level 30+: find the Strange Snowman in the Alterac Mountains, then kill the Abominable Greench (elite, bring a group). The last quest of this chain gives a Smokywood Pastures Special Gift.",
 	FWV_METZEN = "Level 40+: open the Smokywood Satchel for Reindeer Dust and free Metzen; reward: 5 Preserved Holly. He is listed in Searing Gorge and in Tanaris: go to the nearest one first.",
 	FWV_HERO = "Level 40+, for a master cook: put 1 Deeprock Salt and 5 gold into the Holly Preserver for 5 Preserved Holly.",
-	FWV_GIFTS = "From December 25: open your presents under the tree in Ironforge or Orgrimmar. Some need level 10, 20 or 40. The hour they appear is not known yet. New in Forever: A Winter Veil Gift; what is in it is not known yet.",
+	FWV_GIFTS = "From December 25: open your presents under the tree in Ironforge or Orgrimmar. Level 1: Carefully Wrapped Present (5 Winter Veil Cookies) and Gently Shaken Gift. Level 10: Festive Gift (Wand of Holiday Cheer). Level 20: Gaily Wrapped Present (a pet). Level 40: Ticking Present. New in Forever: A Winter Veil Gift; what is in it is not known yet.",
 	-- 19 Dec 2026 (Rob via Sparring 19-12: "Allebei, ja."): what the feast is, on top of the window. Period: DB2 Holidays
 	-- 141 + Blizzard News 15 Dec 2026; where and the presents: Blizzard News 15 Dec 2026 (two research rounds agreed).
 	FWV_OPEN_BTN = "Open the Winter Veil guide",

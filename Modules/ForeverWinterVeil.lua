@@ -11,8 +11,11 @@ local _, ns = ...
 	  approx = true : the report gives a RANGE; x/y is its midpoint (AFGELEID), the arrow lands near, not on, the NPC.
 	  cand   = true : one source only (Zygor/Polestar/warcrafttavern); a CANDIDATE until Rob has stood there (CLAUDE.md).
 	OPEN, not measured (Rob measures in game, see the report, "Wat Rob in het spel moet meten"):
-	  - the hour the presents appear on 25 Dec (not in the client: Holidays 141 has one phase only);
-	  - who gives quest 99145 "A Winter Veil Gift" and what item 286210 holds; the id of "Carefully Wrapped Present";
+	  - FOR 2027: the hour the presents appear on 25 Dec (not in the client: Holidays 141 has one phase only). Known: they
+	    were there on 25 Dec 2026 in the evening (Rob, Orgrimmar, 21:29);
+	  - who gives quest 99145 "A Winter Veil Gift" and what item 286210 holds;
+	  - a present that shows level 60: Rob met one and could open it at 21. Name not seen, no source knows it, so the guide
+	    does not name it. (Only one Forever item is called "Carefully Wrapped Present": 21191.)
 	  - which Stormwind cluster is right for Khole (55,59.6 or 62.2,70.4); Metzen: Wowhead Forever NPC page + 6 sources
 	    list both SG and Tanaris (19 Dec 2026); whether both spawns are active at the same time is OPEN;
 	  - (21 Dec: Durotar + Powderfuse Port added from guides; exact spots still to be seen by Rob);
@@ -99,7 +102,12 @@ local STEPS = {
 		pinsA = { "metzenSG", "metzenTan" }, pinsH = { "metzenSG", "metzenTan" } },
 	{ key = "hero", lvl = 40, quests = { 8763, 8799 }, -- Cooking 300 (tooltip + Polestar "l185,300")
 		pinsA = { "hollyIF", "hollyOrg" }, pinsH = { "hollyOrg", "hollyIF" } },
-	{ key = "gifts", lvl = 1, quests = { 8767, 8788 }, -- A/H Gently Shaken Gift; also 8768, 8769, 8803; hour of 25 Dec OPEN; 99145 OPEN
+	-- Presents, quest / item (25 Dec 2026: names GEMETEN in Forever build 71619 and Wowhead Forever; levels 1, 10 and 20 of the
+	-- first three seen by Rob, 40 and the Gently Shaken Gift from five Forever guides):
+	--   1 Carefully Wrapped Present 8744 / 21191: 5x Winter Veil Cookie 21254 (Rob's tooltip)
+	--   1 Gently Shaken Gift 8767 A, 8788 H / 21270    10 Festive Gift 8803 / 21363: Wand of Holiday Cheer 21328
+	--  20 Gaily Wrapped Present 8768 / 21310: one of four pets (Rob: Snowman Kit 21309)    40 Ticking Present 8769 / 21327
+	{ key = "gifts", lvl = 1, quests = { 8767, 8788 }, -- 99145 OPEN
 		pinsA = { "gwIF" }, pinsH = { "gwOrg" }, from = { month = 12, day = 25 } },
 }
 

@@ -200,3 +200,20 @@ Zygor en HandyNotes zijn alleen KANDIDATEN.
 - De Lump of Coal-quest (level 40, foreverchanges 15-12).
 - De Wondervolt in de Riverglades.
 - De client-namen per taal.
+
+## Aanvulling 25 dec 2026 (Robs metingen, Shaman level 21, Orgrimmar)
+
+| Level | Cadeau | Quest | Item | Inhoud |
+|---|---|---|---|---|
+| 1 | Carefully Wrapped Present | 8744 | 21191 | 5 Winter Veil Cookies (21254). GEMETEN, Robs tooltip |
+| 1 | Gently Shaken Gift | 8767 (A), 8788 (H) | 21270 | eten of drinken volgens gidsen; Rob noemde hem niet |
+| 10 | Festive Gift | 8803 | 21363 | Wand of Holiday Cheer (21328). Gidsen; Rob kreeg hem (welk cadeau: AFGELEID) |
+| 20 | Gaily Wrapped Present | 8768 | 21310 | 1 van 4 pets. Gidsen; Rob kreeg de Snowman Kit (21309) |
+| 40 | Ticking Present | 8769 | 21327 | niet gezien door Rob |
+
+- Level 1, 10 en 20 bij de eerste drie: GEMETEN (Robs screenshots). De rest: wowforever.be, outputlag (18-12), mmonerds (21-12), metammo (19-12);
+  almostgaming geeft dezelfde levels. Vaak overgenomen uit Classic.
+- Uur: ze lagen er op 25-12 om 21:29. Wanneer ze verschenen, blijft OPEN voor 2027.
+- "Level 60": Rob kwam er een tegen en kon hem openen. Geen bron kent hem, naam en quest OPEN. Questlevels staan niet in de tooltip en
+  questnamen niet in de DB2, dus een tweede quest met dezelfde naam is niet uit te sluiten. Er is maar één item met de naam Carefully Wrapped Present.
+- 99145: inhoud en gever nog steeds OPEN.

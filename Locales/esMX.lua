@@ -1247,6 +1247,7 @@ for k, v in pairs({
 	FWV_PRESENTS_H = "Nivel 1+: Regalos del invierno. Pregunta al Operador Formavillosa en Durotar, junto a la torre de zepelines a las afueras de Orgrimmar, el camino hasta Gran Padre Invierno.",
 	FWV_TREATS = "Nivel 10+: lleva 5x Galleta de jengibre y 1x Leche fría como el hielo a Gran Padre Invierno. El puesto vende la receta y Especias festivas; también necesitas 5x Huevo pequeño. Recompensa: Caja con obsequio de Pastos de Bosquehumeante.",
 	FWV_REASON_H = "Nivel 10+: Furmund, luego Sagorne Zanca Cresta en Orgrimmar y luego Cairne Pezuña de Sangre en Cima del Trueno.",
+	FWV_GIFTS = "Desde el 25 de diciembre: abre tus regalos bajo el árbol de Forjaz u Orgrimmar. Nivel 1: Presente envuelto con cuidado (5x Galleta de Festival de Invierno) y Obsequio ligeramente agitado. Nivel 10: Obsequio festivo (Varita de felicidad del recreo). Nivel 20: Presente con envoltorio alegre (una mascota). Nivel 40: Presente que hace tic-tac. Nuevo en Forever: Un obsequio del Festival de Invierno; aún no se sabe qué contiene.",
 	-- 19 Dec 2026: retail Codex card Feast of Winter Veil 2026. The esES text (Translations2026.lua) with the words the
 	-- esMX RETAIL client says differently, MEASURED 19 Dec 2026 (wago 12.1.7.71586 + Wowhead retail esMX tooltip):
 	-- Throw Bow 286660 "Arrojar lazo" (esES "Lanzar lazo"), Petite Snow Buddy 286661 "Compañero níveo pequeño",

@@ -35,8 +35,16 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 25 dec (Winter Veil: de cadeaus) — FOREVER, `/reload` is genoeg
+- [x] Zijn de cadeaus er, en kun je ze openen op 21? ✅ Rob 25 dec, via Sparring, letterlijk: *"Ik kon die van 10 en 20 openen. Ik kwam er een van 60
+      tegen, die kon ik ook openen. Toen moest ik vijf Gingerbread nog iets kopen, en toen kon ik ook een inleveren, dus dat ging ook. Level 1 heb ik
+      geopend. Het is nu 21:29."* De koekjes inleveren (Treats for Greatfather Winter) werkt dus ook.
+- [ ] `/mh winterveil`, de stap met de cadeaus: daar staan nu de namen per level (1, 10, 20 en 40), met wat erin zit. Past de tekst in het venster?
+- [ ] Kom je dat cadeau van 60 nog eens tegen, bijvoorbeeld op een ander character: maak een screenshot van de naam. Die kennen we nog niet.
+
 ## 25 dec (een stad in de zoekbalk) — FOREVER, `/reload` is genoeg
-- [ ] Typ in de zoekbalk bovenin `orgri`. Bovenaan staat "Route to Orgrimmar", daaronder "Orgrimmar" zelf, daaronder de plekken in de stad.
+- [x] Typ in de zoekbalk bovenin `orgri`. Bovenaan staat "Route to Orgrimmar", daaronder "Orgrimmar" zelf, daaronder de plekken in de stad.
+  ✅ Rob 25 dec, via Sparring, letterlijk (gedicteerd; bedoeld: orgri): *"En Orkri intikken, dat werkt inderdaad goed"*. Alleen het intikken.
 - [ ] Klik op "Route to Orgrimmar" (of druk op Enter). Het tabblad Find gaat open op Orgrimmar, de weg erheen staat onder de naam, en de pijl gaat aan.
 - [ ] Sta je al bij de inn van Orgrimmar? Doe het dan nog eens. Onder de naam staat "You are here." en er komt geen nieuwe pijl.
 - [ ] Typ een klein plaatsje, bijvoorbeeld `cross` (The Crossroads). Ook daar staat de route bovenaan.
@@ -604,7 +612,7 @@ Bazengids (`/mh bosses`, of target een baas in de dungeon).
 - [ ] `/mh winterveil go 5`: Strange Snowman in Alterac Mountains (35.4, 72.5).
 - [ ] `/mh winterveil go 6`: Metzen. Waar staat hij echt (Searing Gorge, Tanaris of allebei)? (19 dec: stap 6 zegt nu "He is listed in Searing Gorge and in Tanaris: go to the nearest one first." Let op: de pijl kiest Searing Gorge, behalve als je al in Tanaris bent.)
 - [ ] Startpagina (Home): banner "Feast of Winter Veil is on" + max. 3 stappen onder "This week".
-- [ ] Meten: uur cadeaus op 25-12 (kijk rond 00:00 en 06:00), wie quest 99145 geeft + inhoud item 286210, Khole-plek in Stormwind, Wonderform Operator voor Horde.
+- [ ] Meten: uur cadeaus op 25-12 (pas weer in 2027; op 25 dec 2026 lagen ze er om 21:29), wie quest 99145 geeft + inhoud item 286210, Khole-plek in Stormwind, Wonderform Operator voor Horde.
 - [ ] (19 dec, nieuw) Op een Duitse, Franse, Spaanse, Portugese of Russische client: `/mh winterveil` toont de stappen in die taal, met de namen zoals jouw spel ze toont (bv. Duits "Altvater Winter", "Winterhauchfest"). Past de tekst in het venster? Een Italiaanse client ziet Engels (Forever heeft geen Italiaans).
 
 ## 17 dec (disenchant: set-items en looks bewaren) — FOREVER (`/reload` is genoeg)

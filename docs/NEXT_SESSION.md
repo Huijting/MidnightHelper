@@ -14,9 +14,12 @@
   tank) zegt nu Stamina, armor, Agility, in alle talen die dit venster heeft (vertalingen van ons). Niet in het spel gezien. Open meting: leest MH de groene "+Armor"-regel?
 - **8. Stad intikken = "Route to <stad>" bovenaan, GEBOUWD** (Forever; Robs woorden in `IDEEEN.md`). `SearchRows` in `ForeverOverview.lua` maakt per plaats
   van "Which city?" twee rijen: de route en de stad zelf. `NavSearch.lua` kreeg een extra veld `match` (zoeken op de stadsnaam in plaats van op de
-  tekst van de rij); Midnight-rijen hebben dat veld niet. Klik en knop gaan allebei door `ns.ForeverCityArrow`; lukt de pijl niet of ben je er al, dan
+  tekst van de rij); Midnight-rijen hebben dat veld niet. Rob 25 dec: het intikken werkt. Klik en knop gaan allebei door `ns.ForeverCityArrow`; lukt de pijl niet of ben je er al, dan
   staat dat 20 seconden onder de naam van de stad. Nieuwe tekst `FOV_FIND_CITY_NOWAY` (vertalingen van ons). Meteen hersteld: een andere
   zoekhit liet Find op "Which city?" staan. Offline getest, niet in het spel gezien.
+- **9. Winter Veil-cadeaus kloppen nu** (Robs meting, via Sparring 25-12). `FWV_GIFTS` noemt in alle talen het cadeau per level: 1, 10, 20 en 40, met de namen
+  uit de client (zinnen vertaald door ons; esMX heeft een eigen regel). Inhoud alleen bij 1, 10 en 20. Id's en bronnen: onderaan
+  `docs/forever/WINTERVEIL_B_2026-12-17.md`. OPEN: het uur (2027), 99145, en een cadeau van "level 60" dat Rob zag: geen bron kent het, dus niet in de gids.
 - **5. Alleen uitgezocht, niets gebouwd**: `docs/forever/DALARAN_SLEUTEL_EN_FEESTEN_2026-12-25.md`. Lunar Festival 2 tot 16 feb 2027, Love is in the Air 11 tot
   16 feb (GEMETEN in de Forever-client; Blizzard heeft nog niets aangekondigd). Rob zei ja op de feesten (*"b en ja"*, via Sparring): begin eind januari 2027,
   Lunar Festival zonder de Elder-route, eerst data en quests opnieuw nakijken. Zie `IDEEEN.md`.
@@ -1119,7 +1122,7 @@ Rob is 17-19 dec in Londen; push na elke ronde. Sparring 17-12 = session_01Aezjg
      staat in Searing Gorge 68.8,34.2 óf Tanaris 73.4,48.1; Horde-keten lvl 10 = Furmund → Sagorne Creststrider 13417
      (Orgrimmar 38.6,36.2, niet TB) → 7061 → Cairne; er zijn 10 Smokywood-verkopers in 5 steden (IF, SW, Org, TB, UC) +
      startquests 7023 SW, 7021 TB, 7024 UC (verkopers GEMETEN, quests AFGELEID).
-   - OPEN: het uur van de cadeaus op 25 dec (niet in de client); wie quest 99145 geeft en wat in item 286210 zit;
+   - OPEN: het uur van de cadeaus op 25 dec (niet in de client; 25 dec 2026 om 21:29 lagen ze er, verder pas in 2027); wie quest 99145 geeft en wat in item 286210 zit;
      id van Carefully Wrapped Present.
    - MH nu (GEMETEN): de GameNews-regel `ev_winterveil_26` staat alleen in de retail-toc, niet in
      `MidnightHelper_Camelot.toc` (zelf nagemeten 17 dec: ForeverWeek r.99 en ForeverVendorSpots r.105 wel, GameNews
