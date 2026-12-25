@@ -1,7 +1,8 @@
 # Voorstel: de PTR-wachter altijd naar main, en de regisseur kijkt ook op de zijtakken
 
-Bouwchat 25-12. **Status: NIET toegepast.** Robs ja kwam via Sparring 25-12. `CLAUDE.md` zegt: opdrachten, recepten en
-instellingen alleen op Robs EIGEN woorden in de chat die het doet. Dit bestand is de oude en de nieuwe tekst, klaar om te plakken.
+Bouwchat 25-12. **Status 25 dec: deel C is TOEGEPAST, deel B wacht op Rob.** Rob typte zelf in de bouwchat: *"pas het wachter-voorstel"*.
+Deel B lukt niet vanuit een chat: de routine is niet door een chat gemaakt, dus alleen Rob kan hem wijzigen (de weigering is GEMETEN).
+Rob: open <https://claude.ai/code/routines/trig_018jpghYW8vRpDsj9qkWWD8f>, zoek het stuk onder **Oud** en zet het stuk onder **Nieuw** ervoor in de plaats.
 
 ## Oorzaak
 

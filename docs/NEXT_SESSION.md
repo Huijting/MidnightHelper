@@ -6,18 +6,23 @@
   `ForeverHowToPlay.lua`; Iron Will, manakosten en Mortal Strike-getallen noemen we niet. 17 dec: **Forever Hardcore gaat 4 feb 2027 live en MH weet er niets
   van** (o.a. het doodscherm met corpse run, en de tip over Divine Intervention: "you die yourself"): zie `IDEEEN.md`. 20 dec: Sunder en Expose Armor worden één effect
   op de PTR 1.60.2, Bastion alleen Physical; pas nakijken als dat live gaat.
-- **1b en 1c: voorbereid, NIET toegepast**: `docs/VOORSTEL_WACHTER_ZIJTAK_2026-12-25.md` (oude en nieuwe tekst). Wacht op Robs eigen woorden in de
-  bouwchat. Oorzaak GEMETEN voor 25 dec: de cloud geeft elke run een eigen tak en de wachter volgde die regel in plaats van "push naar main".
+- **1c TOEGEPAST, 1b wacht op Rob** (Rob zelf in de bouwchat: *"pas het wachter-voorstel"*). 1c: `REGIE.md` hoofdstuk 6 stap 2, de regisseur kijkt nu ook
+  op de zijtakken. 1b (de opdracht van de PTR-wachter): een chat mag die routine niet wijzigen (geweigerd: niet door een chat gemaakt). Rob plakt de
+  tekst zelf: `docs/VOORSTEL_WACHTER_ZIJTAK_2026-12-25.md`, deel B. Tot dan kan de wachter weer naar een zijtak pushen. Oorzaak GEMETEN voor 25 dec: de cloud geeft elke run een eigen tak en de wachter volgde die regel in plaats van "push naar main".
 - **2. Stats om te tanken (Forever)**: `docs/forever/TANK_STATS_AB_2026-12-25.md`. GEBOUWD: de regel "Stats for tanking" bij Warrior en Druid (Level and
-  tank) zegt nu Stamina, armor, Agility, in alle talen die dit venster heeft (vertalingen van ons). Niet in het spel gezien. NIET gebouwd: een eigen rij voor
-  Warrior Protection in `BY_TREE`; A en B verschillen (levelen of tanken voorop), keuze voor Rob. Open meting: leest MH de groene "+Armor"-regel?
+  tank) zegt nu Stamina, armor, Agility, in alle talen die dit venster heeft (vertalingen van ons). Niet in het spel gezien. Open meting: leest MH de groene "+Armor"-regel?
 - **5. Alleen uitgezocht, niets gebouwd**: `docs/forever/DALARAN_SLEUTEL_EN_FEESTEN_2026-12-25.md`. Lunar Festival 2 tot 16 feb 2027, Love is in the Air 11 tot
-  16 feb (GEMETEN in de Forever-client; Blizzard heeft nog niets aangekondigd). De feesten wachten op Robs keuze.
+  16 feb (GEMETEN in de Forever-client; Blizzard heeft nog niets aangekondigd). Rob zei ja op de feesten (*"b en ja"*, via Sparring): begin eind januari 2027,
+  Lunar Festival zonder de Elder-route, eerst data en quests opnieuw nakijken. Zie `IDEEEN.md`.
 - **6. Sleutel van City of Dalaran GEBOUWD** (besluit van Sparring 25-12 namens Rob, geen uitspraak van Rob zelf). Bovenaan de bazengids van City of
   Dalaran (`info` bij [2959]; `ForeverDungeonGuide.lua` toont die regels nu ook bij dungeons): Horde = sleutel, quest, één per groep volgens spelers;
   Alliance = eerlijk "niet zeker". Quest 96984 staat in de Horde-lijst, zonder NPC of plek (die is niet gemeten). Vertalingen van ons, namen uit de
   client. ⚠️ De rij is met de hand in `ForeverDungeonQuestsData.lua` gezet en staat ook in het script (`QUEST_EXTRA`): niet opnieuw gegenereerd,
   want dan komt ook alle nieuwe Zygor-data mee. Niet in het spel gezien.
+- **7. Protection Warrior: tanken voorop, GEBOUWD** (Rob via Sparring 25-12: *"b en ja"*). `BY_TREE.WARRIOR[3]` in `ForeverMainStats.lua`: Stamina 1, Agility
+  0,5, Strength 0,5, Attack Power 0,23, Armor 0,03. Alle getallen AFGELEID. Geldt voor de tooltip, de questbeloning en Do this now; What to press leest nu
+  dezelfde rij en How you play zei het al zo. Arms, Fury en zonder richting: gelijk gebleven. Geen nieuwe zinnen nodig: de regel wordt gemaakt uit
+  teksten die al vertaald zijn. Niet in het spel gezien.
 - **3. Healing Potion op Twinmap**: `StoneLines` in `ForeverHowToPlay.lua` gaf wel het plaatje aan ons eigen paneel, maar geen itemnummer en geen
   toets aan `ns.ForeverOrderInfo`. Nu wel, ook voor de Healthstone. GEMETEN: Twinmap neemt `item` aan (`Api.lua`). Niet in het spel gezien.
 

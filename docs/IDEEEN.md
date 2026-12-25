@@ -39,7 +39,10 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   rogue: waar oefen je op welk punt. 4. de Dalaran Sewer Key (City of Dalaran): **GEBOUWD 25 dec** (besluit
   van Sparring namens Rob), met Horde-quest 96984 erbij; wacht op Robs test.
 - **Uitgezocht 25 dec** (Lunar Festival 2 tot 16 feb, Love is in the Air 11 tot 16 feb, en de sleutel): `docs/forever/DALARAN_SLEUTEL_EN_FEESTEN_2026-12-25.md`.
-  Lunar Festival is middel (groot met alle Elders), Love is in the Air klein tot middel. Of de feesten gebouwd worden, kiest Rob.
+  Lunar Festival is middel (groot met alle Elders), Love is in the Air klein tot middel. 
+  **JA voor allebei** (Rob via Sparring 25-12, letterlijk, 25 dec: *"b en ja"*, op "wil je daar een gids voor? Mijn advies: ja, eind januari beginnen").
+  **Begin eind januari 2027**, eerst data en quests opnieuw nakijken. Lunar Festival zonder de Elder-route.
+- **Protection Warrior, stats voor tanken voorop** (Rob via Sparring 25-12, 25 dec: *"b en ja"*, de b): **GEBOUWD 25 dec**, wacht op Robs test.
 - **Midnight, advies later:** 5. pets van Midnight: overzicht en waar je ze haalt. 6. welke vis je waar vangt. 7. kleine verhaallijnen: Pet Wranglin',
   The Crimson Rogue, Assault and Strike Back (Val en Naigtal).
 - **Advies nee:** de levelroute per zone (daar zijn Zygor en de Forever Leveling Guide voor) en de raids en toegangsquests die uit het oude Classic

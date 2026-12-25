@@ -50,7 +50,7 @@ end
 ns.FOREVER_MAIN_STATS = {
 	-- 14 Dec 2026 (Sparring 14-12 (2), keuze a; AP_GEWICHT_STR_{A,B}_2026-12-14.md): green "+Attack Power" counts 0.45 per
 	-- point (1 Strength = 2 AP, ChrClasses GEMETEN; 20+ sims/guides 0.41-0.5, AFGELEID 0.45 so Strength wins a tie). One
-	-- row for all three trees: Protection uses this row too (TANK.WARRIOR below is text only, GEMETEN in the code).
+	-- row for Arms, Fury and no direction; Protection has its own tank row since 25 Dec 2026 (BY_TREE.WARRIOR[3]).
 	WARRIOR = { main = { "STRENGTH", "AGILITY" }, stamTie = true, lead = "dps", minor = { ATTACK_POWER = 0.45 } },
 	-- 6 Dec 2026 (Rob via Sparring 06-12: "alles ja"): the same `minor` rule as the Shaman (Agility gives a Paladin crit
 	-- and armor, no attack power, like the Shaman); the Shaman's weights, not researched for the Paladin on their own.
@@ -135,6 +135,15 @@ ns.FOREVER_MAIN_STATS = {
 	   Agility advice for Balance/Resto Druid, and gives Affliction Warlocks Spirit.
 ]]
 local BY_TREE = {
+	-- Warrior: only Protection differs (25 Dec 2026; Rob via Sparring 25-12: "b en ja", B = tank first). Before, a Protection
+	-- Warrior got the damage row in the tooltip, the quest hint and Do this now. Order = TANK.WARRIOR (Stamina, Armor,
+	-- Agility). Weights per point (Stamina = 1), all AFGELEID, no Forever sim for this found
+	-- (docs/forever/TANK_STATS_AB_2026-12-25.md, round B): Agility 0.5 (second main stat), Strength 0.5, Attack Power 0.23
+	-- (1 Strength = 2 attack power), Armor 0.03. No row for Arms and Fury = the class row above.
+	WARRIOR = {
+		[3] = { role = "tank", main = { "STAMINA", "AGILITY" }, stamTie = false, armor = true,
+			minor = { STRENGTH = 0.5, ATTACK_POWER = 0.23, ARMOR = 0.03 } },
+	},
 	-- Hunter: only Survival differs (25 Nov 2026, Sparring's research: melee build, Agility then Strength, melee weapon
 	-- DPS first). Beast Mastery and Marksmanship = the class row above (no row here = the class default).
 	HUNTER = {
@@ -335,9 +344,6 @@ function ns.ForeverRoleStatDef(token, band, form)
 	if token == "DRUID" and (form == "bear" or form == "cat") then
 		local def, _, from = ns.ForeverStatDef(token, form)
 		return def, "the " .. form .. " row (" .. from .. ")"
-	end
-	if token == "WARRIOR" and band == 3 then
-		return TANK.WARRIOR, "the tank row (Protection)" -- no BY_TREE row: it is the "When you tank" line of Do this now
 	end
 	local row = band and BY_TREE[token] and BY_TREE[token][band]
 	local def, note = ShamanAgilityStep(row or ns.FOREVER_MAIN_STATS[token])

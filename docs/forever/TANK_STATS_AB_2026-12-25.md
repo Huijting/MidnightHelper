@@ -15,8 +15,11 @@ Klus 2 van Sparring 25-12. Twee rondes (A en B, los van elkaar), client 1.60.1.7
 De regel "Stats for tanking" bij Warrior en Druid in `Modules/ForeverHowToPlay.lua` (PLANS) en 7 vertaalbestanden.
 Oud bij de Druid: "armor, then Defense up to 440, then Stamina" en "Agility, then Strength" voor threat. Beide fout.
 
-## Niet gebouwd: een eigen rij voor Warrior Protection (A en B verschillen)
-Nu gebruikt een Protection Warrior in de tooltip en de quest-hint de damage-rij: Strength 1, Agility 0,5, Stamina alleen bij gelijke stand.
+## Een eigen rij voor Warrior Protection (A en B verschilden)
+✅ **GEBOUWD later op 25 dec: voorstel B, tanken voorop.** Rob via Sparring 25-12, letterlijk: *"b en ja"*. `BY_TREE.WARRIOR[3]` in
+`Modules/ForeverMainStats.lua`. De getallen zijn AFGELEID. Hieronder de afweging van toen.
+
+Toen gebruikte een Protection Warrior in de tooltip en de quest-hint de damage-rij: Strength 1, Agility 0,5, Stamina alleen bij gelijke stand.
 "Do this now" toont die rij, met daaronder "When you tank" met Stamina voorop. "What to press" toont de tankrij. Dat is geen fout in de feiten,
 maar twee situaties: alleen levelen en tanken.
 
@@ -30,7 +33,7 @@ maar twee situaties: alleen levelen en tanken.
 | Armor | niet genoemd | 0,03 |
 
 In beide voorstellen telt Stamina echt mee. De gewichten zijn AFGELEID; geen van beide vond een Forever-sim voor levelen als Protection.
-Wat het zwaarst telt (alleen levelen of tanken) is een keuze voor Rob.
+Wat het zwaarst telt (alleen levelen of tanken) was een keuze voor Rob: tanken.
 
 ## Open, alleen in het spel te meten
 1. **Groene "+Armor" op een item:** `ForeverQuestHint.lua` `Armor()` leest alleen `RESISTANCE0_NAME`. De client heeft ook `ITEM_MOD_EXTRA_ARMOR_SHORT`

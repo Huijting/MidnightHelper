@@ -486,8 +486,8 @@ function ns.ForeverIsTank()
 		end
 	end
 	local _, token = UnitClass("player")
-	-- Warrior: Protection is tree 3 (AFGELEID from the tree order Arms, Fury, Protection; ForeverMainStats has no tank
-	-- row for it, the Warrior's class row is used for every tree).
+	-- Warrior: Protection is tree 3 (AFGELEID from the tree order Arms, Fury, Protection). Since 25 Dec 2026
+	-- ForeverMainStats has a tank row for it too; this check stays for its own reason text.
 	if token == "WARRIOR" and ns.GetForeverDirection then
 		local okD, band = pcall(ns.GetForeverDirection)
 		if okD and band == 3 then

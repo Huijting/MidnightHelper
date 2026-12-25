@@ -35,6 +35,13 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 25 dec (Protection Warrior: tanken voorop) — FOREVER, `/reload` is genoeg
+- [ ] Op een Warrior met de richting Protection (`/mh direction`): Do this now zegt "Best stats for you now: Stamina, then Armor, then Agility". De losse
+      regel "When you tank" is weg, want dat is nu dezelfde regel. What to press (Protection) en How you play zeggen hetzelfde.
+- [ ] Houd je muis op een stuk gear met meer Stamina dan wat je draagt. De groene MH-regel noemt het nu beter, ook als je er een klein beetje Strength
+      voor inlevert. (1 Stamina telt als 2 Strength; die getallen hebben we beredeneerd, niet gemeten.)
+- [ ] Zet de richting op Arms of Fury: daar is niets veranderd, Strength staat voorop.
+
 ## 25 dec (de sleutel van City of Dalaran) — FOREVER, `/reload` is genoeg
 - [ ] Typ `/mh bosses` en kies City of Dalaran. Op een Horde-character staat bovenaan: je hebt de Dalaran Sewer Key nodig, hij hoort bij de quest Heart of
       Disruption, en volgens spelers is één sleutel per groep genoeg. Op een Alliance-character staat er dat we het niet zeker weten.

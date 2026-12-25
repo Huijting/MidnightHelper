@@ -133,8 +133,11 @@ Dit is de hele opdracht. Het recept op de pc en de dagelijkse wachter in de clou
 1. Beide repo's ophalen (de site-repo als die er is; zo niet, zeg dat). Lees wat er sinds het vorige verslag op
    `main` kwam: `git log` vanaf de datum in blok 0. Noteer van de site-repo de datum van de laatste push: de
    site-chat pusht alleen met Robs ja, dus wat jij ziet kan dagen oud zijn. Zeg in je verslag hoe oud.
-2. De zes wachter-bestanden: heeft elk een regel van vandaag (de ideeënbus: van afgelopen zondag)? Geen regel =
-   "niet gedraaid", nooit "niets gevonden". Staat er een `[MOET GEFIKST]`, `[RAAKT ONS]` of "nakijken", dan is dat nieuws.
+2. De zes wachter-bestanden: heeft elk een regel van vandaag (de ideeënbus: van afgelopen zondag)? Geen regel op `main`?
+   Kijk eerst op de zijtakken: `git fetch origin`, dan `git for-each-ref --sort=-committerdate --no-merged origin/main
+   refs/remotes/origin/claude` en van elke tak van vandaag `git log -1 --stat`. Staat de regel daar, meld dan "gedraaid,
+   staat alleen op tak X (commit Y)". Pas als hij daar ook niet staat: "niet gedraaid". Nooit "niets gevonden".
+   Staat er een `[MOET GEFIKST]`, `[RAAKT ONS]` of "nakijken", dan is dat nieuws.
 3. Slaat een wachter iets bewust over dat inmiddels wél van ons is? Lees wat ze "overgeslagen" noemen.
 4. De lange bestanden meten tegen hun grens: `docs/NEXT_SESSION.md` (1500), dit bestand (200), `CLAUDE.md` (350),
    en in de site-repo het overdrachtsbriefje. Neem elke grens uit de plek die hem afdwingt, niet uit dit bestand:
