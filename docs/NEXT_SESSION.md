@@ -4,7 +4,10 @@
 - `run event_snapshot --write` gedaan (live 71586, ptr 71238, forever 71619; GEMETEN).
 - **Zygor heeft veel nieuwe gidsdata** (zelfde versienummers, 9.6 en 1.6). Midnight: `ZygorLevelingCommonMID.lua` +8404/-6523. Forever: o.a. gidsen voor
   Alcaz Prison, Blackmaw Hold en Shaper's Terrace, mounts, pets, en beroepen verplaatst naar één bestand. NIET naast onze data gelegd: dat is
-  een eigen klus. ⚠️ De kopie van `zygor_watch` staat al op de nieuwe stand: een nieuwe run toont dit verschil niet meer. Vergelijk met de gidsen zelf.
+  een eigen klus. (PTR-wachter: zie het punt hieronder.) ⚠️ De kopie van `zygor_watch` staat al op de nieuwe stand: een nieuwe run toont dit verschil niet meer. Vergelijk met de gidsen zelf.
+- **PTR-wachter pusht soms alleen naar een zijtak** (`claude/keen-thompson-*`), niet naar main. Zijn regel van 25 dec is overgezet (367368f). GEMETEN:
+  nog zes regels staan alleen op een zijtak: 18 nov (572923f), 30 nov (1bfe661), 8 dec (cb75789), 13 dec (82af63e), 17 dec (41535f4), 20 dec
+  (64915c5). Niet overgezet, alleen gemeld. "Geen regel op main" betekent bij hem dus niet "niet gedraaid": kijk ook op de zijtakken.
 
 ## ▶▶▶ 24 dec (Bouwchat 24-12) — "elke baas heeft een tip per rol" klopte niet, tekst VERBETERD, alleen op main, na 6.1.0
 Gevonden door de site-chat, doorgegeven door Sparring 24-12 (valt onder Robs vaste ja voor bevestigde fouten).
