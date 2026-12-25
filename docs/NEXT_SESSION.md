@@ -1,5 +1,11 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 25 dec (Bouwchat 25-12) — ochtendronde, geen bouwwerk
+- `run event_snapshot --write` gedaan (live 71586, ptr 71238, forever 71619; GEMETEN).
+- **Zygor heeft veel nieuwe gidsdata** (zelfde versienummers, 9.6 en 1.6). Midnight: `ZygorLevelingCommonMID.lua` +8404/-6523. Forever: o.a. gidsen voor
+  Alcaz Prison, Blackmaw Hold en Shaper's Terrace, mounts, pets, en beroepen verplaatst naar één bestand. NIET naast onze data gelegd: dat is
+  een eigen klus. ⚠️ De kopie van `zygor_watch` staat al op de nieuwe stand: een nieuwe run toont dit verschil niet meer. Vergelijk met de gidsen zelf.
+
 ## ▶▶▶ 24 dec (Bouwchat 24-12) — "elke baas heeft een tip per rol" klopte niet, tekst VERBETERD, alleen op main, na 6.1.0
 Gevonden door de site-chat, doorgegeven door Sparring 24-12 (valt onder Robs vaste ja voor bevestigde fouten).
 - **GEMETEN** (databestanden geladen in Lua): 291 bazen op 31 kaarten; 83 met tips voor drie rollen, 101 voor twee, 72 voor één, 35 zonder.

@@ -1,11 +1,11 @@
 {
  "source": "https://github.com/Gethe/wow-ui-source/tree/<branch>/Interface/AddOns/Blizzard_APIDocumentationGenerated",
- "fetched": "2026-12-17",
+ "fetched": "2026-12-25",
  "branches": {
   "live": {
-   "build": "12.1.7 (71423)",
-   "commit": "ff5f9e75ada8a1114ee161bf83b6ae7dcf80dd32",
-   "commit_date": "2026-12-12T01:01:14Z",
+   "build": "12.1.7 (71586)",
+   "commit": "1b7e7107d1f403ecbffa334516e711861f8eb15e",
+   "commit_date": "2026-12-18T23:01:28Z",
    "files": 650,
    "events": [
     "ACCOUNT_CHARACTER_CURRENCY_DATA_RECEIVED",
@@ -3661,9 +3661,9 @@
    ]
   },
   "forever": {
-   "build": "1.60.1 (71427)",
-   "commit": "28a0b3411eda620d36866662e04400b8d27cdd2f",
-   "commit_date": "2026-12-14T18:46:20Z",
+   "build": "1.60.1 (71619)",
+   "commit": "2b3f09328bec9bc7ccc08aa3a15090d0307d86ac",
+   "commit_date": "2026-12-22T22:16:25Z",
    "files": 643,
    "events": [
     "ACCOUNT_CHARACTER_CURRENCY_DATA_RECEIVED",
