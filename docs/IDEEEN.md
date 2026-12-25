@@ -36,10 +36,10 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - **Forever, advies ja:** 1. feesten naast Winter Veil (Lunar Festival, Love is in the Air, Midsummer, Children's Week, Hallow's End): MH toont alleen wat in
   de kalender van het spel staat, en heeft alleen voor Winter Veil een eigen uitleg.
 - **Forever, advies later:** 2. verzamel-pets: welke er zijn en waar (MH noemt er een paar bij rares en reputatie). 3. Lockpicking van 1 tot 300 voor de
-  rogue: waar oefen je op welk punt. 4. de Dalaran Sewer Key (City of Dalaran): **uitgezocht 25 dec, advies
-  nu ja, werk klein**: hij bestaat, MH noemt hem niet, en bij de Horde mist quest 96984 die hem geeft.
+  rogue: waar oefen je op welk punt. 4. de Dalaran Sewer Key (City of Dalaran): **GEBOUWD 25 dec** (besluit
+  van Sparring namens Rob), met Horde-quest 96984 erbij; wacht op Robs test.
 - **Uitgezocht 25 dec** (Lunar Festival 2 tot 16 feb, Love is in the Air 11 tot 16 feb, en de sleutel): `docs/forever/DALARAN_SLEUTEL_EN_FEESTEN_2026-12-25.md`.
-  Lunar Festival is middel (groot met alle Elders), Love is in the Air klein tot middel. Of het gebouwd wordt, kiest Rob.
+  Lunar Festival is middel (groot met alle Elders), Love is in the Air klein tot middel. Of de feesten gebouwd worden, kiest Rob.
 - **Midnight, advies later:** 5. pets van Midnight: overzicht en waar je ze haalt. 6. welke vis je waar vangt. 7. kleine verhaallijnen: Pet Wranglin',
   The Crimson Rogue, Assault and Strike Back (Val en Naigtal).
 - **Advies nee:** de levelroute per zone (daar zijn Zygor en de Forever Leveling Guide voor) en de raids en toegangsquests die uit het oude Classic

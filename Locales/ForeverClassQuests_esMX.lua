@@ -434,6 +434,8 @@ for k, v in pairs({
 	FDG_SCHOLO_6_D3 = "Para una misión, usa primero el Libro de Memorias del Alma sobre él: lo vuelve mortal.",
 	FDG_SCHOLO_7_D1 = "Opcional: solo para las misiones del conjunto de calabozo 2; invócalo en la sala de Ras Murmuhielo con el brasero de esas misiones.",
 	FDG_STRAT_7_D1 = "Guarda su caja fuerte en el Bastión Escarlata; contiene el Medallón de fe para una misión de Aurius.",
+	FDG_DAL_INFO_KEY = "Horda: para entrar por las cloacas necesitas la Llave de las Cloacas de Dalaran. Viene con la misión El corazón de la perturbación.",
+	FDG_DAL_INFO_ALLY = "Alianza: la misión El corazón de la perturbación también da la Llave de las Cloacas de Dalaran. No estamos seguros de que la necesites para entrar.",
 	FDG_DAL_2_D1 = "Opcional: aparece cuando usas el Tomo de Dalaran sobre una runa morada en las cloacas, pasado el primer jefe.",
 	FDG_DAL_2_D2 = "El tomo se hace con el Tomo oscuro de la mesa de Arugal en el Castillo de Colmillo Oscuro, en un cristal azul de Molino Ámbar.",
 	FDG_GNOMER_1_D1 = "Opcional: solo aparece en un evento: habla con la Maestra Destructora Emi Plomocorto en la cueva cerca de la entrada.",

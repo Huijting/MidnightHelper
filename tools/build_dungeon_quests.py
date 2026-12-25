@@ -93,6 +93,10 @@ QUEST_FIX = {("Horde", "SCHOLO", 5803): 5804}
 # 1 Dec 2026 (mh-research, Sparring 01-12: "ja, onder de vaste ja"): 3527 The Prophecy of Mosh'aru stood under LBRS,
 # ST and ZF; its tablets 1-2 drop from Zul'Farrak bosses (DB2 DungeonEncounter 596/593, MapID 209, GEMETEN).
 QUEST_ONLY_IN = {3527: "ZF"}
+# A quest Zygor's guide does not list: key -> [(the listed quest it comes after, quest id, side)]. No giver or place: only
+# what our own rounds confirmed. 25 Dec 2026 (Sparring 25-12): 96984 Heart of Disruption (Horde) gives the Dalaran Sewer
+# Key; docs/forever/DALARAN_SLEUTEL_EN_FEESTEN_2026-12-25.md (quest tooltip + Spoken prev 92434).
+QUEST_EXTRA = {"DALARAN": [(92434, 96984, "Horde")]}
 # A |goto on an instance map (no UiMap of type zone): the quest is picked up inside.
 INSTANCE_ZONES = {"Zul'Farrak"}
 
@@ -254,6 +258,10 @@ def main():
                 continue
             merged[e["q"]] = dict(e)
             order.append(e["q"])
+        for after, q, side in QUEST_EXTRA.get(key, ()):
+            if q not in merged:
+                merged[q] = {"q": q, "side": side, "inside": False, "classes": None}
+                order.insert(order.index(after) + 1 if after in order else len(order), q)
         lines.append("\t%s = {" % key)
         for q in order:
             e = merged[q]

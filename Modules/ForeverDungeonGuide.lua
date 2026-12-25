@@ -431,9 +431,9 @@ function ns.ForeverDungeonGuideText(map, split)
 		parts[#parts + 1] = " "
 	end
 	-- A raid (11 Dec 2026): where the entrance is, the lines about the raid itself (how to get in), and a note while
-	-- MH has no bosses for it yet.
-	if g.raid then
-		local ent = EntranceLine(RaidRow(map))
+	-- MH has no bosses for it yet. 25 Dec 2026: a dungeon with info lines shows them too (City of Dalaran: the key).
+	if g.raid or g.info then
+		local ent = g.raid and EntranceLine(RaidRow(map))
 		if ent then
 			parts[#parts + 1] = ent
 		end
@@ -445,7 +445,7 @@ function ns.ForeverDungeonGuideText(map, split)
 				parts[#parts + 1] = LineText(x)
 			end
 		end
-		if #(g.bosses or {}) == 0 then
+		if g.raid and #(g.bosses or {}) == 0 then
 			parts[#parts + 1] = " "
 			parts[#parts + 1] = "|cff9d9d9d" .. ns:L("FDG_RAID_SOON") .. "|r"
 		end

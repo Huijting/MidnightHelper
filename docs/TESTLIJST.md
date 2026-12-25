@@ -35,6 +35,13 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 25 dec (de sleutel van City of Dalaran) — FOREVER, `/reload` is genoeg
+- [ ] Typ `/mh bosses` en kies City of Dalaran. Op een Horde-character staat bovenaan: je hebt de Dalaran Sewer Key nodig, hij hoort bij de quest Heart of
+      Disruption, en volgens spelers is één sleutel per groep genoeg. Op een Alliance-character staat er dat we het niet zeker weten.
+- [ ] Typ op een Horde-character `/mh dungeons quests check DALARAN`. Heart of Disruption (96984) staat in de lijst, na Blood in the Streets. In het
+      questvenster van die dungeon staat hij ook, zonder plek: die kennen we nog niet.
+- [ ] Doe je deze quest? Kijk dan bij wie je hem aanneemt en of je de sleutel meteen krijgt. Dat vullen we dan in.
+
 ## 25 dec (stats om te tanken, Warrior en Druid) — FOREVER, `/reload` is genoeg
 - [ ] Open op een Druid of Warrior het venster How you play, bij het stuk "Level and tank as a Druid" (of Warrior). De laatste regel, "Stats for tanking", zegt
       nu: eerst Stamina, dan armor, dan Agility. Defense 440 wordt alleen nog genoemd voor raidbazen op level 60.

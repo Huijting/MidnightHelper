@@ -1,6 +1,8 @@
 # Forever: de sleutel van Dalaran, Lunar Festival en Love is in the Air (25 dec 2026)
 
-Klus 5 van Sparring 25-12: alleen uitzoeken, niets gebouwd. Twee rondes (A en B, los van elkaar), client 1.60.1.71619. Niets uit Zygor.
+✅ Later op 25 dec (klus 6): deel A is GEBOUWD, zie `docs/NEXT_SESSION.md`. De feesten (B, C, D) niet.
+
+Klus 5 van Sparring 25-12: alleen uitzoeken. Twee rondes (A en B, los van elkaar), client 1.60.1.71619. Niets uit Zygor.
 GEMETEN = gezien in de genoemde bron. AFGELEID = beredeneerd.
 
 ## Kort
@@ -27,7 +29,7 @@ GEMETEN = gezien in de genoemde bron. AFGELEID = beredeneerd.
 - Wat de tweede dichte deur binnen opent, en of je een verloren sleutel terug kunt krijgen.
 - Vanaf welk level de quests te krijgen zijn: de bronnen zeggen 24 of 30.
 
-**Wat MH nu heeft** (GEMETEN in de code)
+**Wat MH had vóór klus 6** (GEMETEN in de code)
 - De quests staan in `Modules/ForeverDungeonQuestsData.lua`, maar **bij de Horde ontbreekt 96984**, net de quest met de sleutel.
 - Nergens staat dat je een sleutel nodig hebt.
 

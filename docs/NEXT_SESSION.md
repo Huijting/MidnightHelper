@@ -12,8 +12,12 @@
   tank) zegt nu Stamina, armor, Agility, in alle talen die dit venster heeft (vertalingen van ons). Niet in het spel gezien. NIET gebouwd: een eigen rij voor
   Warrior Protection in `BY_TREE`; A en B verschillen (levelen of tanken voorop), keuze voor Rob. Open meting: leest MH de groene "+Armor"-regel?
 - **5. Alleen uitgezocht, niets gebouwd**: `docs/forever/DALARAN_SLEUTEL_EN_FEESTEN_2026-12-25.md`. Lunar Festival 2 tot 16 feb 2027, Love is in the Air 11 tot
-  16 feb (GEMETEN in de Forever-client; Blizzard heeft nog niets aangekondigd). Fout in onze data, nog open: `ForeverDungeonQuestsData.lua` mist bij
-  City of Dalaran de Horde-quest 96984, die de sleutel geeft. Wacht op Robs keuze.
+  16 feb (GEMETEN in de Forever-client; Blizzard heeft nog niets aangekondigd). De feesten wachten op Robs keuze.
+- **6. Sleutel van City of Dalaran GEBOUWD** (besluit van Sparring 25-12 namens Rob, geen uitspraak van Rob zelf). Bovenaan de bazengids van City of
+  Dalaran (`info` bij [2959]; `ForeverDungeonGuide.lua` toont die regels nu ook bij dungeons): Horde = sleutel, quest, één per groep volgens spelers;
+  Alliance = eerlijk "niet zeker". Quest 96984 staat in de Horde-lijst, zonder NPC of plek (die is niet gemeten). Vertalingen van ons, namen uit de
+  client. ⚠️ De rij is met de hand in `ForeverDungeonQuestsData.lua` gezet en staat ook in het script (`QUEST_EXTRA`): niet opnieuw gegenereerd,
+  want dan komt ook alle nieuwe Zygor-data mee. Niet in het spel gezien.
 - **3. Healing Potion op Twinmap**: `StoneLines` in `ForeverHowToPlay.lua` gaf wel het plaatje aan ons eigen paneel, maar geen itemnummer en geen
   toets aan `ns.ForeverOrderInfo`. Nu wel, ook voor de Healthstone. GEMETEN: Twinmap neemt `item` aan (`Api.lua`). Niet in het spel gezien.
 

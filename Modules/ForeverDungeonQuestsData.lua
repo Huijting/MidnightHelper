@@ -104,6 +104,7 @@ ns.FOREVER_DUNGEON_QUESTS = {
 		{ q = 93680, en = "Key to the City", side = "Horde", npc = 2410, m = 1424, x = 61.60, y = 20.84 },
 		{ q = 545, en = "Dalaran Patrols", side = "Horde", npc = 2410, m = 1424, x = 61.60, y = 20.84, prev = 544 },
 		{ q = 92434, en = "Blood in the Streets", side = "Horde", npc = 2410, m = 1424, x = 61.60, y = 20.84 },
+		{ q = 96984, en = "Heart of Disruption", side = "Horde", prev = 92434 },
 		{ q = 96986, en = "The Grave Knight", side = "Horde", npc = 2278, m = 1424, x = 62.60, y = 20.60 },
 		{ q = 96987, en = "Opportunistic Education", side = "Horde", npc = 268743, inside = true },
 		{ q = 97287, en = "Shrewd Negotiations", side = "Horde", npc = 269127, m = 1421, x = 68.60, y = 45.20 },

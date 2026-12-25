@@ -506,6 +506,9 @@ ns.FOREVER_DGUIDE = {
 		},
 	},
 	[2959] = { -- DAL
+		-- src: item 277507 + quest tooltip 96984 (measured 25 Dec 2026); one key per group: Wowhead 26 Nov + warcraft.wiki.gg + forum
+		-- players, not Blizzard; Alliance need disputed: docs/forever/DALARAN_SLEUTEL_EN_FEESTEN_2026-12-25.md
+		info = { { "FDG_DAL_INFO_KEY", side = "Horde" }, { "FDG_DAL_INFO_GROUP", side = "Horde" }, { "FDG_DAL_INFO_ALLY", side = "Alliance" } },
 		bosses = {
 			{ npc = 247126, encounter = 3311, name = "Atrexis the Grave Knight", recheck = true,
 				names = { deDE = "Atrexis der Grabritter", frFR = "Atrexis le Chevalier de la tombe", esES = "Atrexis el Caballero de la Tumba", esMX = "Atrexis, el Caballero de la tumba", ptBR = "Atrexis, o Cavaleiro da Sepultura", ruRU = "Атрексий Могильный Рыцарь" },
