@@ -6,9 +6,10 @@
   `ForeverHowToPlay.lua`; Iron Will, manakosten en Mortal Strike-getallen noemen we niet. 17 dec: **Forever Hardcore gaat 4 feb 2027 live en MH weet er niets
   van** (o.a. het doodscherm met corpse run, en de tip over Divine Intervention: "you die yourself"): zie `IDEEEN.md`. 20 dec: Sunder en Expose Armor worden één effect
   op de PTR 1.60.2, Bastion alleen Physical; pas nakijken als dat live gaat.
-- **1c TOEGEPAST, 1b wacht op Rob** (Rob zelf in de bouwchat: *"pas het wachter-voorstel"*). 1c: `REGIE.md` hoofdstuk 6 stap 2, de regisseur kijkt nu ook
-  op de zijtakken. 1b (de opdracht van de PTR-wachter): een chat mag die routine niet wijzigen (geweigerd: niet door een chat gemaakt). Rob plakt de
-  tekst zelf: `docs/VOORSTEL_WACHTER_ZIJTAK_2026-12-25.md`, deel B. Tot dan kan de wachter weer naar een zijtak pushen. Oorzaak GEMETEN voor 25 dec: de cloud geeft elke run een eigen tak en de wachter volgde die regel in plaats van "push naar main".
+- **1b en 1c TOEGEPAST** (Rob zelf in de bouwchat: *"pas het wachter-voorstel"*). 1c: `REGIE.md` hoofdstuk 6 stap 2, de regisseur kijkt nu ook
+  op de zijtakken. 1b (de opdracht van de PTR-wachter): Rob plakte hem zelf (*"geplakt"*, 25 dec), want een chat mag die routine niet
+  wijzigen. GEMETEN: de nieuwe tekst is teruggelezen en staat er goed in. Ook verouderde regels eruit: het zoeken naar een PTR van 12.1.5 en BlizzCon van
+  september; hij volgt nu 12.2. **Nakijken 26 dec na 05:40:** staat zijn regel op `main`? Oorzaak GEMETEN voor 25 dec: de cloud geeft elke run een eigen tak en de wachter volgde die regel in plaats van "push naar main".
 - **2. Stats om te tanken (Forever)**: `docs/forever/TANK_STATS_AB_2026-12-25.md`. GEBOUWD: de regel "Stats for tanking" bij Warrior en Druid (Level and
   tank) zegt nu Stamina, armor, Agility, in alle talen die dit venster heeft (vertalingen van ons). Niet in het spel gezien. Open meting: leest MH de groene "+Armor"-regel?
 - **5. Alleen uitgezocht, niets gebouwd**: `docs/forever/DALARAN_SLEUTEL_EN_FEESTEN_2026-12-25.md`. Lunar Festival 2 tot 16 feb 2027, Love is in the Air 11 tot

@@ -1,8 +1,9 @@
 # Voorstel: de PTR-wachter altijd naar main, en de regisseur kijkt ook op de zijtakken
 
-Bouwchat 25-12. **Status 25 dec: deel C is TOEGEPAST, deel B wacht op Rob.** Rob typte zelf in de bouwchat: *"pas het wachter-voorstel"*.
+Bouwchat 25-12. **Status 25 dec: deel B en deel C zijn TOEGEPAST.** Rob typte zelf in de bouwchat: *"pas het wachter-voorstel"*.
 Deel B lukt niet vanuit een chat: de routine is niet door een chat gemaakt, dus alleen Rob kan hem wijzigen (de weigering is GEMETEN).
-Rob: open <https://claude.ai/code/routines/trig_018jpghYW8vRpDsj9qkWWD8f>, zoek het stuk onder **Oud** en zet het stuk onder **Nieuw** ervoor in de plaats.
+Rob plakte de hele nieuwe opdracht zelf (*"geplakt"*); teruggelezen en goed. Daarin zijn ook de oude regels over een PTR van 12.1.5 en BlizzCon van
+september vervangen (hij volgt nu 12.2). Of het werkt, blijkt bij de eerste run: 26 dec, 05:40.
 
 ## Oorzaak
 
