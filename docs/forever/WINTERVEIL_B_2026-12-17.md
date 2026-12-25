@@ -213,7 +213,10 @@ Zygor en HandyNotes zijn alleen KANDIDATEN.
 
 - Level 1, 10 en 20 bij de eerste drie: GEMETEN (Robs screenshots). De rest: wowforever.be, outputlag (18-12), mmonerds (21-12), metammo (19-12);
   almostgaming geeft dezelfde levels. Vaak overgenomen uit Classic.
-- Uur: ze lagen er op 25-12 om 21:29. Wanneer ze verschenen, blijft OPEN voor 2027.
+- Uur: ze lagen er op 25-12 om 21:29 (Rob). Volgens kami-labs.fr was de eerste EU-melding van de Green Helper Box om 10:23 Parijse tijd, dus ze lagen er
+  al in de ochtend (AFGELEID, via Sparring, bron niet zelf gelezen). Het precieze uur blijft OPEN voor 2027.
+- Green Helper Box komt uit de Gaily Wrapped Present (GEMETEN, Robs tooltip). Gebruiken geeft "This spell is not available to you": meerdere meldingen op
+  Blizzards forum (us, topics 2460645 en 2460649), geen antwoord van Blizzard gevonden (via Sparring).
 - "Level 60": Rob kwam er een tegen en kon hem openen. Geen bron kent hem, naam en quest OPEN. Questlevels staan niet in de tooltip en
   questnamen niet in de DB2, dus een tweede quest met dezelfde naam is niet uit te sluiten. Er is maar één item met de naam Carefully Wrapped Present.
 - 99145: inhoud en gever nog steeds OPEN.

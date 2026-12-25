@@ -41,6 +41,8 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
       geopend. Het is nu 21:29."* De koekjes inleveren (Treats for Greatfather Winter) werkt dus ook.
 - [ ] `/mh winterveil`, de stap met de cadeaus: daar staan nu de namen per level (1, 10, 20 en 40), met wat erin zit. Past de tekst in het venster?
 - [ ] Kom je dat cadeau van 60 nog eens tegen, bijvoorbeeld op een ander character: maak een screenshot van de naam. Die kennen we nog niet.
+- ℹ️ Geen test: de Green Helper Box (tooltip van Rob: "From Gaily Wrapped Present") geeft "This spell is not available to you". Ook andere spelers melden
+      dat op Blizzards forum (us, 25 dec, topics 2460645 en 2460649; via Sparring). Het ligt dus niet aan MH. Nog geen antwoord van Blizzard gevonden.
 
 ## 25 dec (een stad in de zoekbalk) — FOREVER, `/reload` is genoeg
 - [x] Typ in de zoekbalk bovenin `orgri`. Bovenaan staat "Route to Orgrimmar", daaronder "Orgrimmar" zelf, daaronder de plekken in de stad.
@@ -60,6 +62,8 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 ## 25 dec (de sleutel van City of Dalaran) — FOREVER, `/reload` is genoeg
 - [ ] Typ `/mh bosses` en kies City of Dalaran. Op een Horde-character staat bovenaan: je hebt de Dalaran Sewer Key nodig, hij hoort bij de quest Heart of
       Disruption, en volgens spelers is één sleutel per groep genoeg. Op een Alliance-character staat er dat we het niet zeker weten.
+      👁 GEZIEN, niet goedgekeurd: Rob, screenshot 25 dec avond (via Sparring), zonder oordeel erbij. De Horde-tekst staat er heel op. De Alliance-tekst en
+      de quest in de lijst zijn nog niet gezien.
 - [ ] Typ op een Horde-character `/mh dungeons quests check DALARAN`. Heart of Disruption (96984) staat in de lijst, na Blood in the Streets. In het
       questvenster van die dungeon staat hij ook, zonder plek: die kennen we nog niet.
 - [ ] Doe je deze quest? Kijk dan bij wie je hem aanneemt en of je de sleutel meteen krijgt. Dat vullen we dan in.
@@ -612,7 +616,7 @@ Bazengids (`/mh bosses`, of target een baas in de dungeon).
 - [ ] `/mh winterveil go 5`: Strange Snowman in Alterac Mountains (35.4, 72.5).
 - [ ] `/mh winterveil go 6`: Metzen. Waar staat hij echt (Searing Gorge, Tanaris of allebei)? (19 dec: stap 6 zegt nu "He is listed in Searing Gorge and in Tanaris: go to the nearest one first." Let op: de pijl kiest Searing Gorge, behalve als je al in Tanaris bent.)
 - [ ] Startpagina (Home): banner "Feast of Winter Veil is on" + max. 3 stappen onder "This week".
-- [ ] Meten: uur cadeaus op 25-12 (pas weer in 2027; op 25 dec 2026 lagen ze er om 21:29), wie quest 99145 geeft + inhoud item 286210, Khole-plek in Stormwind, Wonderform Operator voor Horde.
+- [ ] Meten: uur cadeaus op 25-12 (pas weer in 2027; op 25 dec 2026 lagen ze er al in de ochtend, zie het Winter Veil-rapport), wie quest 99145 geeft + inhoud item 286210, Khole-plek in Stormwind, Wonderform Operator voor Horde.
 - [ ] (19 dec, nieuw) Op een Duitse, Franse, Spaanse, Portugese of Russische client: `/mh winterveil` toont de stappen in die taal, met de namen zoals jouw spel ze toont (bv. Duits "Altvater Winter", "Winterhauchfest"). Past de tekst in het venster? Een Italiaanse client ziet Engels (Forever heeft geen Italiaans).
 
 ## 17 dec (disenchant: set-items en looks bewaren) — FOREVER (`/reload` is genoeg)

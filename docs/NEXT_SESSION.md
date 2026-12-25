@@ -19,7 +19,7 @@
   zoekhit liet Find op "Which city?" staan. Offline getest, niet in het spel gezien.
 - **9. Winter Veil-cadeaus kloppen nu** (Robs meting, via Sparring 25-12). `FWV_GIFTS` noemt in alle talen het cadeau per level: 1, 10, 20 en 40, met de namen
   uit de client (zinnen vertaald door ons; esMX heeft een eigen regel). Inhoud alleen bij 1, 10 en 20. Id's en bronnen: onderaan
-  `docs/forever/WINTERVEIL_B_2026-12-17.md`. OPEN: het uur (2027), 99145, en een cadeau van "level 60" dat Rob zag: geen bron kent het, dus niet in de gids.
+  `docs/forever/WINTERVEIL_B_2026-12-17.md`. OPEN: het uur (2027; ze lagen er al in de ochtend), 99145, en een cadeau van "level 60" dat Rob zag: geen bron kent het, dus niet in de gids.
 - **5. Alleen uitgezocht, niets gebouwd**: `docs/forever/DALARAN_SLEUTEL_EN_FEESTEN_2026-12-25.md`. Lunar Festival 2 tot 16 feb 2027, Love is in the Air 11 tot
   16 feb (GEMETEN in de Forever-client; Blizzard heeft nog niets aangekondigd). Rob zei ja op de feesten (*"b en ja"*, via Sparring): begin eind januari 2027,
   Lunar Festival zonder de Elder-route, eerst data en quests opnieuw nakijken. Zie `IDEEEN.md`.
@@ -27,7 +27,7 @@
   Dalaran (`info` bij [2959]; `ForeverDungeonGuide.lua` toont die regels nu ook bij dungeons): Horde = sleutel, quest, één per groep volgens spelers;
   Alliance = eerlijk "niet zeker". Quest 96984 staat in de Horde-lijst, zonder NPC of plek (die is niet gemeten). Vertalingen van ons, namen uit de
   client. ⚠️ De rij is met de hand in `ForeverDungeonQuestsData.lua` gezet en staat ook in het script (`QUEST_EXTRA`): niet opnieuw gegenereerd,
-  want dan komt ook alle nieuwe Zygor-data mee. Niet in het spel gezien.
+  want dan komt ook alle nieuwe Zygor-data mee. Horde-tekst GEZIEN door Rob (25 dec, screenshot, geen oordeel); Alliance en de questlijst niet.
 - **7. Protection Warrior: tanken voorop, GEBOUWD** (Rob via Sparring 25-12: *"b en ja"*). `BY_TREE.WARRIOR[3]` in `ForeverMainStats.lua`: Stamina 1, Agility
   0,5, Strength 0,5, Attack Power 0,23, Armor 0,03. Alle getallen AFGELEID. Geldt voor de tooltip, de questbeloning en Do this now; What to press leest nu
   dezelfde rij en How you play zei het al zo. Arms, Fury en zonder richting: gelijk gebleven. Geen nieuwe zinnen nodig: de regel wordt gemaakt uit
