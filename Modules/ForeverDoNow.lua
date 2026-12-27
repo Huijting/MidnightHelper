@@ -94,6 +94,16 @@ end
 ns.IsForeverDoNowKeepCombatOn = KeepInCombat
 ns.SetForeverDoNowKeepCombat = SetKeepInCombat
 
+--- Changed here (the gear, /mh donow): Blizzard's panel, MH's settings window and Quiet helpers show the new value.
+local function TellSettings(var, v)
+	if ns.SyncNativeSetting then
+		ns.SyncNativeSetting(var, v)
+	end
+	if ns.RefreshAllSettingsPanel then
+		pcall(ns.RefreshAllSettingsPanel)
+	end
+end
+
 local function SpellName(id)
 	if C_Spell and C_Spell.GetSpellName then
 		local ok, n = pcall(C_Spell.GetSpellName, id)
@@ -1053,7 +1063,8 @@ local function Build()
 		return win
 	end
 	local f = CreateFrame("Frame", "MidnightHelperForeverDoNow", UIParent, "BackdropTemplate")
-	if ns.AttachSwitchOff then ns.AttachSwitchOff(f, { var = "mh_foreverDoNowMode", offValue = "off" }) end -- right-click
+	if ns.AttachSwitchOff then ns.AttachSwitchOff(f, { var = "mh_foreverDoNowMode", offValue = "off",
+		quiet = "SET_FOREVER_DONOW_TITLE" }) end -- right-click
 	f:SetSize(W, 120)
 	f:SetFrameStrata("MEDIUM")
 	f:SetClampedToScreen(true)
@@ -1153,9 +1164,7 @@ local function Build()
 		it:SetScript("OnClick", function(self)
 			menu:Hide()
 			SetMode(self.mode)
-			if ns.SyncNativeSetting then
-				ns.SyncNativeSetting("mh_foreverDoNowMode", Mode())
-			end
+			TellSettings("mh_foreverDoNowMode", Mode())
 			if self.mode == "off" then
 				print(PREFIX .. ns:L("FDONOW_OFF_HOW"))
 			else
@@ -1178,9 +1187,7 @@ local function Build()
 			menu:Hide()
 			local v = not KeepInCombat()
 			SetKeepInCombat(v)
-			if ns.SyncNativeSetting then
-				ns.SyncNativeSetting("mh_foreverDoNowKeepCombat", v)
-			end
+			TellSettings("mh_foreverDoNowKeepCombat", v)
 			print(PREFIX .. ns:L(v and "FDONOW_KEEP_COMBAT_ON" or "FDONOW_KEEP_COMBAT_OFF"))
 		end)
 		menu.items[#menu.items + 1] = it
@@ -1807,16 +1814,12 @@ function ns.ForeverDoNowSlash(arg)
 	arg = (arg or ""):lower()
 	if arg == "auto" or arg == "always" or arg == "off" then
 		SetMode(arg)
-		if ns.SyncNativeSetting then
-			ns.SyncNativeSetting("mh_foreverDoNowMode", Mode())
-		end
+		TellSettings("mh_foreverDoNowMode", Mode())
 		print(PREFIX .. ns:L("FDONOW_MODE_CHAT_FMT"):format(ns:L("FDONOW_MODE_" .. arg:upper())))
 	elseif arg == "combat on" or arg == "combat off" then
 		local v = (arg == "combat on")
 		SetKeepInCombat(v)
-		if ns.SyncNativeSetting then
-			ns.SyncNativeSetting("mh_foreverDoNowKeepCombat", v)
-		end
+		TellSettings("mh_foreverDoNowKeepCombat", v)
 		print(PREFIX .. ns:L(v and "FDONOW_KEEP_COMBAT_ON" or "FDONOW_KEEP_COMBAT_OFF"))
 	elseif arg == "check" or arg == "why" then
 		local ok, info = pcall(Collect)

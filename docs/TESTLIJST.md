@@ -66,9 +66,17 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 - [ ] Typ `/mh talent card test`. Links op het scherm komt een kaartje "New point: put it in ...". Je kunt het verslepen, en de knop opent de pagina.
 - [ ] Ga een level omhoog met een vrij talentpunt. Het kaartje komt vanzelf, na het gevecht en niet in een dungeon. Geef je het punt uit, dan gaat het weg.
       Kwam het niet? Typ `/mh talent card` en stuur een screenshot: daar staat de reden.
-- [ ] De gouden rand in het talentvenster (`/mh talent glow test`): zet hiervoor eerst CharacterScape UIT, want die heeft een eigen talentvenster en onze
-      rand zoekt alleen het gewone venster van het spel. Polestar en Zygor doen ook iets met dat venster, dus een rand daar hoeft niet van ons te zijn.
-      `/mh talent glow` zegt of het gewone venster open is en of onze rand aan staat.
+- [ ] De gouden rand in het talentvenster, tweede poging (27 dec 's avonds zag Rob niets; de rand is nu dikker en ligt boven het hele venster):
+      1. Laat CharacterScape uit. Doe `/reload`. 2. Typ `/mh talent glow test`. 3. Open binnen een minuut zelf je talentvenster en kijk een paar
+      tellen. Om één talent hoort een dikke gouden rand met een zwarte lijn te knipperen. 4. Doe daarna weer `/reload`, ook als je niets zag: dan
+      kan de bouwchat precies lezen wat er gebeurde. Zie je hem wel: ligt hij goed om het talent, en zit hij nergens in de weg?
+
+## 27 dec (Do this now: schakelaar in het MH-venster) — FOREVER, `/reload` is genoeg
+- [ ] Open MH, klik op het tandwiel, dan Quiet helpers. Bovenaan staat "Do this now" window, met een keuze: Auto, Always of Off. Kies Off: het
+      venstertje gaat weg. Kies Always: het komt terug. Past de tekst op de knop?
+- [ ] Direct eronder staat "keep it up in a fight". Zet die om en kijk bij All settings: daar staat hetzelfde.
+- [ ] Typ `do this now` in de zoekbalk van MH. Je vindt de schakelaar, en een klik brengt je naar die regel.
+- [ ] Klik met rechts op het venstertje en kies uitzetten. De melding noemt nu Quiet helpers als plek om het weer aan te zetten.
 
 ## 27 dec (goudquest van de week: eerst meten) — FOREVER, `/reload` is genoeg
 - [ ] Ga naar Pix Xizzix in Booty Bay (de questgever van "In Demand"). Klik hem aan en laat zijn venster open. Typ `/mh week`, en daarna nog een keer.
@@ -1247,7 +1255,7 @@ Portie 6: de speelkaarten van Elemental, Enhancement en Restoration Shaman zijn 
 Idee 2: in het talentvenster knippert een gouden rand om het talent dat "Do this now" noemt.
 - [ ] Heb je een vrij talentpunt? Open zelf je talentvenster (toets N). Om één talent zit een knipperende gouden rand.
       Is dat hetzelfde talent als de regel "Talent point: put it in …" in Do this now?
-- [ ] Geen vrij punt? Open het talentvenster en typ `/mh talent glow test`. Dan staat de rand er 30 seconden, op het
+- [ ] Geen vrij punt? Open het talentvenster en typ `/mh talent glow test`. Dan staat de rand er 60 seconden, op het
       volgende talent van je lijst.
 - [ ] Geen rand te zien? Typ `/mh talent glow` en stuur de regels uit de chat (vooral de regel "edge: …").
 - [ ] Sluit het venster: de rand is weg. Geen rode foutmelding (BugSack)?

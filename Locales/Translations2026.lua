@@ -26312,7 +26312,9 @@ if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 	SET_FOREVER_DONOW_COMBAT_DESC = "WoW Forever: das Fenster \"Mach das jetzt\" bleibt im Kampf auf dem Bildschirm, so wie es zu Beginn des Kampfes war. [Anlegen] ist grau, bis der Kampf vorbei ist. Aus = das Fenster verschwindet im Kampf und kommt danach zurück. Dasselbe wie /mh donow combat on|off.",
 	SET_FOREVER_BARTEXT_TITLE = "Infoleiste eines anderen Addons: was du jetzt als Erstes tun kannst",
 	SET_FOREVER_BARTEXT_DESC = "WoW Forever: Hast du ein Addon mit einer Infoleiste? Dann kann sie die erste Zeile von \"Mach das jetzt\" bei Midnight Helper zeigen. Nichts zu tun oder dieser Schalter aus: Die Leiste zeigt einfach Midnight Helper, wie vorher. In manchen Leisten musst du den Text für Midnight Helper erst einschalten.",
-	FDONOW_OFF_HOW = "mach das jetzt: aus. Schalte es wieder ein mit /mh donow auto (oder always) oder unter Optionen -> AddOns -> Midnight Helper.",
+	FDONOW_OFF_HOW = "mach das jetzt: aus. Schalte es wieder ein in MH unter dem Zahnradknopf -> Stille Helfer -> Fenster \"Mach das jetzt\", mit /mh donow auto (oder always) oder unter Optionen -> AddOns -> Midnight Helper.",
+	FDONOW_CHIP_AUTO = "Auto",
+	FDONOW_CHIP_ALWAYS = "Immer",
 }) end
 if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 	FDONOW_GEAR_TIP = "Quand cette fenêtre s'affiche : seulement quand il y a quelque chose à faire, toujours, ou désactivé, et si elle reste affichée en combat. La croix la masque seulement jusqu'à ta prochaine connexion.",
@@ -26324,7 +26326,9 @@ if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 	SET_FOREVER_DONOW_COMBAT_DESC = "WoW Forever : la fenêtre « Fais ça maintenant » reste à l'écran pendant un combat, telle qu'elle était au début du combat. [Équiper] est grisé jusqu'à la fin du combat. Désactivé = la fenêtre disparaît en combat et revient ensuite. Identique à /mh donow combat on|off.",
 	SET_FOREVER_BARTEXT_TITLE = "Barre d'infos d'un autre addon : la première chose à faire maintenant",
 	SET_FOREVER_BARTEXT_DESC = "WoW Forever : tu as un addon avec une barre d'infos ? Elle peut alors afficher la première ligne de « Fais ça maintenant » à côté de Midnight Helper. Rien à faire, ou cette option désactivée : la barre affiche simplement Midnight Helper, comme avant. Dans certaines barres, il faut d'abord activer le texte pour Midnight Helper.",
-	FDONOW_OFF_HOW = "fais ça maintenant : désactivé. Réactive-le avec /mh donow auto (ou always), ou dans Options -> AddOns -> Midnight Helper.",
+	FDONOW_OFF_HOW = "fais ça maintenant : désactivé. Réactive-le dans MH, bouton engrenage -> Aides discrètes -> Fenêtre « Fais ça maintenant », avec /mh donow auto (ou always), ou dans Options -> AddOns -> Midnight Helper.",
+	FDONOW_CHIP_AUTO = "Auto",
+	FDONOW_CHIP_ALWAYS = "Toujours",
 }) end
 if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 	FDONOW_GEAR_TIP = "Cuándo aparece esta ventana: solo cuando hay algo que hacer, siempre o desactivado, y si se queda en pantalla en combate. La cruz solo la oculta hasta tu próxima conexión.",
@@ -26336,7 +26340,9 @@ if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 	SET_FOREVER_DONOW_COMBAT_DESC = "WoW Forever: la ventana \"Haz esto ahora\" se queda en pantalla durante el combate, tal como estaba al empezar. [Equipar] está en gris hasta que termina el combate. Desactivado = la ventana se oculta en combate y vuelve después. Lo mismo que /mh donow combat on|off.",
 	SET_FOREVER_BARTEXT_TITLE = "Barra de información de otro addon: lo primero que puedes hacer ahora",
 	SET_FOREVER_BARTEXT_DESC = "WoW Forever: ¿tienes un addon con una barra de información? Entonces puede mostrar la primera línea de \"Haz esto ahora\" junto a Midnight Helper. Si no hay nada que hacer, o con esta opción desactivada, la barra muestra solo Midnight Helper, como antes. En algunas barras primero tienes que activar el texto de Midnight Helper.",
-	FDONOW_OFF_HOW = "haz esto ahora: desactivado. Vuelve a activarlo con /mh donow auto (o always), o en Opciones -> AddOns -> Midnight Helper.",
+	FDONOW_OFF_HOW = "haz esto ahora: desactivado. Vuelve a activarlo en MH, botón del engranaje -> Ayudas silenciosas -> Ventana \"Haz esto ahora\", con /mh donow auto (o always), o en Opciones -> AddOns -> Midnight Helper.",
+	FDONOW_CHIP_AUTO = "Auto",
+	FDONOW_CHIP_ALWAYS = "Siempre",
 }) end
 if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 	FDONOW_GEAR_TIP = "Quando esta janela aparece: só quando há algo para fazer, sempre ou desligado, e se ela fica na tela em combate. O X só a esconde até o seu próximo login.",
@@ -26348,7 +26354,9 @@ if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 	SET_FOREVER_DONOW_COMBAT_DESC = "WoW Forever: a janela \"Faça isto agora\" fica na tela durante o combate, do jeito que estava no começo. [Equipar] fica cinza até o combate acabar. Desligado = a janela some em combate e volta depois. O mesmo que /mh donow combat on|off.",
 	SET_FOREVER_BARTEXT_TITLE = "Barra de informações de outro addon: a primeira coisa a fazer agora",
 	SET_FOREVER_BARTEXT_DESC = "WoW Forever: você tem um addon com uma barra de informações? Então ela pode mostrar a primeira linha de \"Faça isto agora\" ao lado do Midnight Helper. Sem nada a fazer, ou com esta opção desligada, a barra mostra só o Midnight Helper, como antes. Em algumas barras, primeiro é preciso ligar o texto do Midnight Helper.",
-	FDONOW_OFF_HOW = "faça isto agora: desligado. Ligue de volta com /mh donow auto (ou always), ou em Opções -> AddOns -> Midnight Helper.",
+	FDONOW_OFF_HOW = "faça isto agora: desligado. Ligue de volta no MH, botão de engrenagem -> Ajudantes silenciosos -> Janela \"Faça isto agora\", com /mh donow auto (ou always), ou em Opções -> AddOns -> Midnight Helper.",
+	FDONOW_CHIP_AUTO = "Auto",
+	FDONOW_CHIP_ALWAYS = "Sempre",
 }) end
 
 -- Max-level popup (MaxLevelWelcome.lua), 16 Nov 2026. Our own translations, not native-reviewed.

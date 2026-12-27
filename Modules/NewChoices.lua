@@ -344,6 +344,9 @@ local CARDS = {
 						if ns.SyncNativeSetting then
 							ns.SyncNativeSetting("mh_foreverDoNowMode", ns.ForeverDoNowMode())
 						end
+						if ns.RefreshAllSettingsPanel then
+							pcall(ns.RefreshAllSettingsPanel)
+						end
 						if m == "off" then
 							print(PREFIX .. ns:L("FDONOW_OFF_HOW"))
 						else

@@ -3934,6 +3934,15 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
 - Stand:         GEBOUWD 27 dec, alleen op main, niet in het spel gezien. Naam, level en plek van Wowhead Forever (GEMETEN):
                  npc 10820, level 60 elite, Eastern Plaguelands 34.4, 20.8; npc 1849, level 58, Western Plaguelands 62.0, 59.4.
 
+### Forever: de schakelaar van "Do this now" ook in het MH-venster
+- Voor wie:      wie het venstertje kwijt is of het weg wil hebben
+- Moment:        als je in MH bij de instellingen zoekt
+- Spel:          Forever
+- Bron:          Rob, 27 dec 2026: het venstertje was bij hem weg en hij vond de schakelaar niet
+- Bouwt op:      `Modules/ForeverOverview.lua` (Quiet helpers) en `Modules/ForeverDoNow.lua`
+- Rob zegt:      JA, 27 dec 2026, via Sparring 27-12, letterlijk: *"Ja, het is handig. Die kunnen we ook in het venster zetten bij de settings"*
+- Stand:         GEBOUWD 27 dec, alleen op main, niet in het spel gezien. Bovenaan Quiet helpers, met "keep it up in a fight" eronder.
+
 ### Forever: "staat er geen ! bij de class-questgever? Zet laag-level quests aan"
 - Voor wie:      allebei (wie een class quest liet liggen en doorlevelde)
 - Moment:        als de class-questroute je naar de NPC stuurt die de quest GEEFT, en die quest voor jou grijs is
@@ -3977,3 +3986,5 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
                  Demonology, Holy Paladin, Discipline). 27 dec ook Subtlety (Wowhead; Rob stuurde zelf
                  foto's van de pagina) en Elemental (eerst Elemental; advies van Sparring, geen eigen zin van Rob, terug te draaien). Alle 27 richtingen
                  hebben nu een volgorde; de eerlijke regel blijft als vangnet.
+                 De gouden rand in het talentvenster (gebouwd 14 dec) zag Rob niet: *"Nee, de glow-test werkt niet. Ik zie ervan niks glow"*
+                 (27 dec, via Sparring 27-12). 27 dec dikker gemaakt en boven het venster gelegd; oorzaak niet bewezen, wacht op zijn test.

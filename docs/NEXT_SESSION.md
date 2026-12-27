@@ -18,11 +18,22 @@
   MH opent Blizzards talentvenster nergens. Vertalingen van ons. Offline getest (alle 27 richtingen, kaartje, pagina). De pagina is in het spel gezien
   (Robs foto's 27 dec, Warrior 3 en Druid 31), het kaartje niet. DONE klopt op de Druid (31, beer; via Sparring: foto van het talentvenster, 22 punten =
   11 stappen; talentnamen AFGELEID uit iconen en aantallen), andere characters niet nagekeken. Op level 32 hoort Leader of the Pack te komen. Dat venster lijkt van
-  CharacterScape (AFGELEID), dus de gouden rand is nog niet getest. Daarna aangepast (advies van Sparring, geen woorden van Rob):
+  CharacterScape (AFGELEID). Daarna aangepast (advies van Sparring, geen woorden van Rob):
   NOW alleen met een vrij punt, anders NEXT (`FOV_CHIP_NEXT`); onder je eerste talentlevel een zin (`FTPAGE_FIRST_FMT`): level 10, min je rang van Talented (GEMETEN,
   DB2 71619 TraitCurrencySource 3820: 10, en 9/8/7/6/5 bij rang 1-5); is die rang niet leesbaar, dan staat "up to 5 levels sooner" erbij; en "to rank N"
   (`FTPAGE_TO_RANK_FMT`) bij stappen die een talent niet volmaken of die terugkomen. Deze drie zijn offline getest, nog niet in het spel gezien.
-  AFGELEID: het nieuwe punt kan iets later komen dan het level, dus het kaartje kijkt vier keer (2 s, dan elke 3 s). 
+  AFGELEID: het nieuwe punt kan iets later komen dan het level, dus het kaartje kijkt vier keer (2 s, dan elke 3 s).
+- **Gouden rand in het talentvenster: AANGEPAST, OORZAAK NIET BEWEZEN** (Rob via Sparring 27-12: *"Nee, de glow-test werkt niet. Ik zie ervan niks glow"*,
+  CharacterScape uit). GEMETEN in zijn SV: venster open, knop gevonden. GEMETEN in Blizzards broncode (Gethe `forever`, 1.60.1.71619): talentknoppen op level ~1500,
+  andere delen van het venster tot 5510, de knoppen zitten in een kader dat afknipt. De oude rand (knop + 10) had volgens die code zichtbaar moeten zijn, dus de laag
+  alleen verklaart het niet. Nu: strata HIGH, level 9000, 4 px goud op 8 px zwart, 8 px buiten de knop; weg als de knop buiten beeld is gescrold. Nog steeds aan
+  UIParent, niets aan Blizzards venster. "shown on ..." staat er alleen als de rand echt aan is. `/mh talent glow test` duurt 60 s en bewaart in
+  `ns.db.foreverTalentGlowProbe`: `outcomes` (tellingen), `first`/`last` met knop, rand, venster en kader (shown, visible, alpha, strata, level, schaal, plek) en
+  `addons`. **Na Robs test eerst dat lezen.** Offline getest, niet in het spel.
+- **"Do this now" in Quiet helpers GEBOUWD** (Rob via Sparring 27-12: *"Ja, het is handig. Die kunnen we ook in het venster zetten bij de settings"*): bovenaan
+  "While levelling", keuze Auto / Always / Off, met "keep it up in a fight" eronder. Zelfde opslag als Settings en Blizzards paneel; tandwiel op het venstertje en
+  `/mh donow` verversen de pagina ook. Rechtsklik en `FDONOW_OFF_HOW` noemen Quiet helpers. GEMETEN: hij stond ook al in MH's eigen All settings
+  (kaart "SETWIN_C_FOREVER"), maar Rob vond hem niet. Nieuw veld `short` = de korte tekst op een smalle keuzeknop. Vertalingen van ons. Offline getest, niet in het spel.
 - **Klus C stap 3: negen volgordes erbij** (`docs/forever/TALENT_ORDER_{A,B}{1,2,3}_*_2026-12-27.md`): Fury, Marksmanship, Survival, Assassination, Arcane, Fire,
   Demonology, Holy Paladin, Discipline. GEMETEN: ronde A en B hebben bij acht precies dezelfde lijst (script vergeleek ze), id's/rijen/voorwaarden kloppen in DB2 71619.
   Arcane is daarna door een blinde ronde B4 gelezen (TALENT_ORDER_B4_ARCANE): zelfde lijst, 51 van 51, wel allebei via zoektekst. De pagina Talents zegt bij Marksmanship nu dat Sniper Shot niet in de volgorde zit (veld skips, FTPAGE_SKIPS_FMT). Holy en Discipline zijn healer-sets: onder 40 blijft de levelvolgorde

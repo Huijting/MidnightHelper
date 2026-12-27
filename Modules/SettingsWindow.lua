@@ -947,7 +947,7 @@ local function PaintRow(row, d, width, first, c)
 		ch.text:SetPoint("LEFT", 9, 0)
 		ch.text:SetPoint("RIGHT", button and -9 or -20, 0)
 		ch.text:SetJustifyH(button and "CENTER" or "LEFT")
-		ch.text:SetText(button and label or ValueText(d, v))
+		ch.text:SetText(button and label or d.short and d.short(v) or ValueText(d, v))
 		Ink(ch.text, c.header)
 	end
 	local x = used > 0 and used + 8 or 0

@@ -52,6 +52,8 @@ local function FindQuiet(key)
 	end
 end
 
+--- 27 Dec 2026: a spec with both `var` and `quiet` switches off through the Settings entry (it knows `offValue`), but names
+--- and opens the Quiet helpers row: that page is one click away in MH's own window (Rob did not find the other one).
 --- spec: a var string, or { var= (Settings entry), quiet= (Forever Quiet helpers title key), offValue=,
 --- set=function(), name=key, where=key|text, hide=function(frame), label=text for /mh switchoff }.
 local function Normalize(spec)
@@ -79,7 +81,7 @@ end
 --- "/mh settings -> Section -> Name" for a Settings entry; the spec's own `where` otherwise.
 local function WhereOf(spec)
 	local d, header = FindDef(spec.var)
-	if d then
+	if d and not FindQuiet(spec.quiet) then
 		return L("SWITCHOFF_WHERE_SETTINGS_FMT"):format(L(header), L(d.name))
 	end
 	if FindQuiet(spec.quiet) then
@@ -171,7 +173,7 @@ function ns.OpenSwitchOffMenu(owner, spec, frameToHide)
 	MenuUtil.CreateContextMenu(owner, function(_, root)
 		root:CreateTitle(name)
 		root:CreateButton(L("SWITCHOFF_BTN"), doOff)
-		if spec.var and ns.FocusSetting and FindDef(spec.var) then
+		if spec.var and ns.FocusSetting and FindDef(spec.var) and not FindQuiet(spec.quiet) then
 			root:CreateButton(L("SWITCHOFF_SHOW_SETTING"), function()
 				-- 14 Dec 2026 (Rob: "even zoeken waar precies"): land ON the row. Since 23 Dec 2026 in Forever too, in MH's
 				-- own settings window (it was Blizzard's panel there).

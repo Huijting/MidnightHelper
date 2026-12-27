@@ -1249,9 +1249,16 @@ end
 	  That it has .TalentsFrame with GetTalentButtonByNodeID = AFGELEID (Blizzard's retail talent UI), NOT measured in
 	  Forever: every call is type-checked, and /mh talent glow prints which path found the button (or why none).
 	- Same switch as the line (Quiet helpers). No text, so nothing to translate.
-	- Test without a free point: open the talent window, /mh talent glow test (30 s, through the same drawing code). ]]
+	- Test without a free point: open the talent window, /mh talent glow test (60 s, through the same drawing code). ]]
+--[[ 27 Dec 2026 (Rob via Sparring 27-12: "Nee, de glow-test werkt niet. Ik zie ervan niks glow"): the button WAS found
+	(his SV), yet no edge was seen. Cause NOT proven. Blizzard's own source for Forever (1.60.1.71619) puts the talent
+	buttons around level 1500 of the window's strata, other parts of the window up to 5510. So the edge now lies above the
+	whole window (GLOW_LEVEL, strata HIGH), is thicker, sits outside Blizzard's own golden button art and has a dark rim.
+	The line in /mh talent glow says "shown" only when the edge really is, and the test saves what it saw. ]]
 local GLOW_POLL = 0.4
-local glow, glowPoller
+local GLOW_OUT, GLOW_RIM, GLOW_LINE, GLOW_LEVEL = 8, 8, 4, 9000 -- a frame level stops at 10000
+local GLOW_TEST_S = 60
+local glow, glowPoller, glowProbe
 local glowWhy, glowPath = "not run yet", nil
 local glowTestUntil = 0
 
@@ -1261,28 +1268,108 @@ local function GlowFrame()
 	end
 	glow = CreateFrame("Frame", nil, UIParent)
 	glow:Hide()
-	glow.lines = {}
-	for i, pts in ipairs({ { "TOPLEFT", "TOPRIGHT" }, { "BOTTOMLEFT", "BOTTOMRIGHT" }, { "TOPLEFT", "BOTTOMLEFT" },
-		{ "TOPRIGHT", "BOTTOMRIGHT" } }) do
-		local t = glow:CreateTexture(nil, "OVERLAY")
-		t:SetColorTexture(1, 0.82, 0, 1)
-		t:SetPoint(pts[1], glow, pts[1])
-		t:SetPoint(pts[2], glow, pts[2])
-		if i <= 2 then
-			t:SetHeight(3)
-		else
-			t:SetWidth(3)
+	local function Ring(inset, thick, sub, r, g, b)
+		for i, pts in ipairs({ { "TOPLEFT", "TOPRIGHT" }, { "BOTTOMLEFT", "BOTTOMRIGHT" }, { "TOPLEFT", "BOTTOMLEFT" },
+			{ "TOPRIGHT", "BOTTOMRIGHT" } }) do
+			local t = glow:CreateTexture(nil, "OVERLAY", nil, sub)
+			t:SetColorTexture(r, g, b, 1)
+			for _, p in ipairs(pts) do
+				t:SetPoint(p, glow, p, p:find("LEFT") and inset or -inset, p:find("TOP") and -inset or inset)
+			end
+			if i <= 2 then
+				t:SetHeight(thick)
+			else
+				t:SetWidth(thick)
+			end
 		end
-		glow.lines[i] = t
 	end
+	Ring(0, GLOW_RIM, 0, 0, 0, 0)
+	Ring((GLOW_RIM - GLOW_LINE) / 2, GLOW_LINE, 1, 1, 0.82, 0)
 	local ag = glow:CreateAnimationGroup()
 	ag:SetLooping("BOUNCE")
 	local a = ag:CreateAnimation("Alpha")
 	a:SetFromAlpha(1)
-	a:SetToAlpha(0.35)
+	a:SetToAlpha(0.5)
 	a:SetDuration(0.7)
 	glow.pulse = ag
 	return glow
+end
+
+--- Where a frame is, in screen pixels: left, bottom, width, height (nil when it has no place).
+local function ScreenRect(f)
+	local ok, l, b, w, h = pcall(f.GetRect, f)
+	local s = f:GetEffectiveScale()
+	if ok and l and b and w and h and s then
+		return l * s, b * s, w * s, h * s
+	end
+end
+
+--- Is the middle of the button inside the part of the window that shows talents? Blizzard cuts off what is outside it;
+--- our edge is not cut off. Not measurable = yes.
+local function InView(btn, tf)
+	local view = type(tf) == "table" and tf.ButtonsParent
+	if type(view) ~= "table" or not view.GetRect then
+		return true
+	end
+	local l, b, w, h = ScreenRect(btn)
+	local vl, vb, vw, vh = ScreenRect(view)
+	if not (l and vl) then
+		return true
+	end
+	local x, y = l + w / 2, b + h / 2
+	return x >= vl and x <= vl + vw and y >= vb and y <= vb + vh
+end
+
+--- What a frame is like right now, for the saved test (plain values only).
+local function Snap(f)
+	if type(f) ~= "table" or not f.IsShown then
+		return "none"
+	end
+	local s = {}
+	local function Read(key, method)
+		local ok, v = pcall(function()
+			local x = f[method](f)
+			return type(x) == "number" and math.floor(x * 1000 + 0.5) / 1000 or x
+		end)
+		if ok then
+			s[key] = v
+		else
+			s[key] = "error"
+		end
+	end
+	Read("shown", "IsShown")
+	Read("visible", "IsVisible")
+	Read("alpha", "GetEffectiveAlpha")
+	Read("strata", "GetFrameStrata")
+	Read("level", "GetFrameLevel")
+	Read("scale", "GetScale")
+	Read("effScale", "GetEffectiveScale")
+	local ok, l, b, w, h = pcall(ScreenRect, f)
+	s.rect = ok and l and ("%.0f, %.0f, %.0f x %.0f"):format(l, b, w, h) or "no place"
+	return s
+end
+
+--- One look during the test: counted per outcome; the first and the last one are kept whole.
+local function RecordGlow(btn)
+	local p = glowProbe
+	if not (p and type(ns.db) == "table") then
+		return
+	end
+	local f = _G.PlayerSpellsFrame
+	local tf = f and f.TalentsFrame
+	local s = { why = glowWhy, path = glowPath, at = time and time() or nil, button = Snap(btn), edge = Snap(glow),
+		window = Snap(f), view = Snap(type(tf) == "table" and tf.ButtonsParent or nil) }
+	p.why, p.path, p.at = s.why, s.path, s.at
+	p.looks = p.looks + 1
+	local key = tostring(glowWhy)
+	p.outcomes[key] = (p.outcomes[key] or 0) + 1
+	if btn and type(p.first) ~= "table" then
+		p.first = s
+	end
+	if btn or type(p.last) ~= "table" then
+		p.last = s
+	end
+	ns.db.foreverTalentGlowProbe = p
 end
 
 --- The talent button for a node in the open talent window, or nil + why. Read-only calls on Blizzard's frames.
@@ -1339,7 +1426,7 @@ local function UpdateTalentGlow()
 	local test = GetTime and GetTime() < glowTestUntil
 	local f = _G.PlayerSpellsFrame
 	local shown = f and f.IsShown and f:IsShown()
-	local btn, why, path
+	local btn, why, path, name
 	if not shown then
 		why = "talent window closed"
 	elseif InCombatLockdown and InCombatLockdown() then
@@ -1353,26 +1440,48 @@ local function UpdateTalentGlow()
 		else
 			btn, why, path = TalentButton(st.step.node)
 			if btn then
-				why = ("on %s (step %d, node %d)%s"):format(tostring(st.name), st.index or 0, st.step.node,
+				name = ("%s (step %d, node %d)%s"):format(tostring(st.name), st.index or 0, st.step.node,
 					test and " - TEST" or "")
 			end
 		end
 	end
-	glowWhy, glowPath = why, path
-	if btn and btn:IsVisible() then
+	local draw = false
+	if btn and not btn:IsVisible() then
+		why = "no edge: found " .. name .. ", but the game's button is not visible"
+	elseif btn and not InView(btn, f.TalentsFrame) then
+		why = "no edge: found " .. name .. ", but it is outside the visible part of the window"
+	elseif btn then
+		draw = true
 		local g = GlowFrame()
+		local strata = btn:GetFrameStrata()
+		if strata == "BACKGROUND" or strata == "LOW" or strata == "MEDIUM" then
+			strata = "HIGH"
+		end
 		g:ClearAllPoints()
-		g:SetPoint("TOPLEFT", btn, "TOPLEFT", -3, 3)
-		g:SetPoint("BOTTOMRIGHT", btn, "BOTTOMRIGHT", 3, -3)
-		g:SetFrameStrata(btn:GetFrameStrata())
-		g:SetFrameLevel(btn:GetFrameLevel() + 10)
+		g:SetPoint("TOPLEFT", btn, "TOPLEFT", -GLOW_OUT, GLOW_OUT)
+		g:SetPoint("BOTTOMRIGHT", btn, "BOTTOMRIGHT", GLOW_OUT, -GLOW_OUT)
+		g:SetFrameStrata(strata)
+		g:SetFrameLevel(GLOW_LEVEL)
 		if not g:IsShown() then
 			g:Show()
 			g.pulse:Play()
 		end
-	else
+		if not g:IsVisible() then
+			why = "NOT seen: the edge for " .. name .. " is on, but something above it hides it"
+		elseif not ScreenRect(g) then
+			why = "NOT seen: the edge for " .. name .. " is on, but has no place on the screen"
+		else
+			why = "shown on " .. name
+		end
+	end
+	if not draw then
 		HideGlow()
 	end
+	glowWhy, glowPath = why, path
+	if test then
+		RecordGlow(btn)
+	end
+	return btn
 end
 
 local function StartGlowPoller()
@@ -1392,6 +1501,9 @@ local function StartGlowPoller()
 			local ok, err = pcall(UpdateTalentGlow)
 			if not ok then
 				HideGlow("error: " .. tostring(err))
+				if GetTime() < glowTestUntil then
+					RecordGlow(nil)
+				end
 			end
 		elseif glow and glow:IsShown() then
 			HideGlow("talent window closed")
@@ -1409,13 +1521,21 @@ end
 
 --- /mh talent glow [test]
 local function GlowSlash(arg)
-	if arg == "glow test" then
-		glowTestUntil = (GetTime and GetTime() or 0) + 30
-		print(PREFIX .. "talent window edge: TEST for 30 s, also without an unused point. Open your talent window.")
+	glowProbe = { looks = 0, outcomes = {}, test = (arg == "glow test"), addons = {} }
+	for _, a in ipairs({ "CharacterForever", "ZygorGuidesViewerForever", "BlizzMove", "Polestar" }) do
+		glowProbe.addons[a] = C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.IsAddOnLoaded(a) and true or false
 	end
-	local ok, err = pcall(UpdateTalentGlow)
+	if arg == "glow test" then
+		glowTestUntil = (GetTime and GetTime() or 0) + GLOW_TEST_S
+		print(PREFIX .. ("talent window edge: TEST for %d s, also without an unused point. Open your talent window. What it"
+			.. " sees is saved; /reload afterwards."):format(GLOW_TEST_S))
+	end
+	local ok, btn = pcall(UpdateTalentGlow)
 	if not ok then
-		HideGlow("error: " .. tostring(err))
+		HideGlow("error: " .. tostring(btn))
+	end
+	if not ok or arg ~= "glow test" then
+		RecordGlow(ok and btn or nil) -- in a test UpdateTalentGlow records by itself
 	end
 	local f = _G.PlayerSpellsFrame
 	local tf = f and type(f.TalentsFrame) == "table" and f.TalentsFrame or nil
@@ -1429,8 +1549,12 @@ local function GlowSlash(arg)
 			.. " addon (CharacterScape has one).")
 	end
 	print("  edge: " .. tostring(glowWhy) .. (glowPath and (" (found via " .. glowPath .. ")") or ""))
-	if type(ns.db) == "table" then
-		ns.db.foreverTalentGlowProbe = { why = glowWhy, path = glowPath, at = time and time() or nil }
+	for _, x in ipairs({ { "button", ok and btn or nil }, { "edge", glow } }) do
+		local s = Snap(x[2])
+		if type(s) == "table" then
+			print(("  %s: shown %s, visible %s, %s %s, scale %s, place %s"):format(x[1], tostring(s.shown), tostring(s.visible),
+				tostring(s.strata), tostring(s.level), tostring(s.effScale), s.rect))
+		end
 	end
 end
 

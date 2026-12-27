@@ -1485,6 +1485,19 @@ local QUIET = {
 		set = function(on) if ns.SetForeverEnchantCheck then ns.SetForeverEnchantCheck(on) end end }),
 	KeySwitch("SET_FOREVER_BARLAYOUT_TITLE"), -- offer the MH bar layout
 	{ head = "FOV_Q_HEAD_LEVELING" },
+	-- 27 Dec 2026 (Rob via Sparring 27-12: "Ja, het is handig. Die kunnen we ook in het venster zetten bij de settings"):
+	-- the Do this now window. Same names as in SettingsDefs.lua, so Settings and Blizzard's panel follow (QuietGroups).
+	-- `short` = what the narrow button says; the list says it in full.
+	{ title = "SET_FOREVER_DONOW_TITLE", tip = "SET_FOREVER_DONOW_DESC", cycle = { "auto", "always", "off" },
+		get = function() return ns.ForeverDoNowMode and ns.ForeverDoNowMode() or "auto" end,
+		set = function(v) if ns.SetForeverDoNowMode then ns.SetForeverDoNowMode(v) end end,
+		fmt = function(v) return ns:L("FDONOW_MODE_" .. tostring(v):upper()) end,
+		short = function(v)
+			return ns:L((v == "always" and "FDONOW_CHIP_ALWAYS") or (v == "off" and "SET_PICKUP_CHIP_OFF") or "FDONOW_CHIP_AUTO")
+		end },
+	Q("SET_FOREVER_DONOW_COMBAT_TITLE", "SET_FOREVER_DONOW_COMBAT_DESC", {
+		get = function() return ns.IsForeverDoNowKeepCombatOn and ns.IsForeverDoNowKeepCombatOn() end,
+		set = function(on) if ns.SetForeverDoNowKeepCombat then ns.SetForeverDoNowKeepCombat(on) end end }),
 	Q("SET_FOREVER_DIRECTION_TITLE", "SET_FOREVER_DIRECTION_DESC", {
 		get = function() return ns.IsForeverDirectionAskOn and ns.IsForeverDirectionAskOn() end,
 		set = function(on) if ns.SetForeverDirectionAsk then ns.SetForeverDirectionAsk(on) end end }),
@@ -1805,6 +1818,8 @@ local QUIET = {
 -- 21 Nov 2026 (Rob via sparring: "spar"/"ore"/"herb"/"glow" must find the sparkle and the ore and herb switches): extra
 -- search words, English like the other search words; the switch's own title and text are searched in every language.
 local QUIET_WORDS = {
+	SET_FOREVER_DONOW_TITLE = "do this now donow window popup list todo to do gone missing show hide always auto",
+	SET_FOREVER_DONOW_COMBAT_TITLE = "do this now donow window fight combat keep hide",
 	FTCARD_SW = "talent talents point points build level up ding card popup",
 	WINTER_SW = "winter christmas xmas holly snow hat theme look decoration",
 	SET_DMGNUM_TITLE = "damage numbers floating combat text fct healing numbers scrolling text",
@@ -1843,7 +1858,8 @@ end
 --- A row nobody put here lands by itself on the last card of the group that has its `head` in `heads`.
 local QUIET_GROUPS = {
 	{ "FOV_Q_HEAD_LEVELING", "starthere", { "FOV_Q_HEAD_LEVELING" },
-		{ "FOV_Q_HEAD_LEVELING", "starthere", "SET_FOREVER_DIRECTION_TITLE", "FTALENT_SW", "FTCARD_SW", "FTALENT_HEALEARLY_SW",
+		{ "FOV_Q_HEAD_LEVELING", "starthere", "SET_FOREVER_DONOW_TITLE", "SET_FOREVER_DONOW_COMBAT_TITLE",
+				"SET_FOREVER_DIRECTION_TITLE", "FTALENT_SW", "FTCARD_SW", "FTALENT_HEALEARLY_SW",
 			"FOV_Q_QUESTHINT", "FCQWIN_SW", "FSTUCK_SW", "FWB_SW", "FXPRATE_SW", "FREST_SW" },
 		{ "SETWIN_C_ROUTES", "smc_flight", "SET_ARROWSIZE_TITLE", "SET_ARROWUNIT_TITLE", "FROUTE_SW", "FFLY_SW", "FDEATH_SW",
 			"FDENT_SW", "FCRATE_SW" } },
@@ -1893,7 +1909,7 @@ local function QuietGroups()
 			if q.action then
 				it.kind, it.fn, it.button, it.get = "action", q.fn, "FOV_TOOL_OPEN", function() end
 			elseif q.cycle then
-				it.kind, it.fmt, it.options = "dropdown", q.fmt, {}
+				it.kind, it.fmt, it.short, it.options = "dropdown", q.fmt, q.short, {}
 				for n, v in ipairs(q.cycle) do
 					it.options[n] = { value = v, text = function() return q.fmt(v) end }
 				end

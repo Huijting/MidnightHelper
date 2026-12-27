@@ -33,6 +33,17 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 27 dec 2026 — Forever: "Do this now" aan en uit in het MH-venster
+- Tag + commit:   geen tag / de commit van deze regel
+- Status:         alleen op main
+- Mag op de site: nee, nog niet uit
+- Speler ziet:    Bij het tandwiel, onder Quiet helpers, kies je wanneer het venstertje "Do this now" er staat: auto, altijd of uit, en of het in een
+                  gevecht blijft staan. Legt de site uit waar je het aanzet, noem dan ook deze plek. Niet getest in het spel.
+                  Ook: de gouden rand in het talentvenster is dikker gemaakt. Rob zag de oude niet; noem de rand nog niet op de site.
+- Knoplabels:     SET_FOREVER_DONOW_TITLE, SET_FOREVER_DONOW_COMBAT_TITLE, FDONOW_CHIP_AUTO, FDONOW_CHIP_ALWAYS, SET_PICKUP_CHIP_OFF
+- Commando's:     /mh donow auto|always|off, /mh talent glow test
+- Spel:           Forever
+
 ## 27 dec 2026 — Forever: pijlen die naast de plek wezen, hersteld
 - Tag + commit:   geen tag / de commit van deze regel
 - Status:         alleen op main
