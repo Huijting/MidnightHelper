@@ -11,6 +11,9 @@ local _, ns = ...
 	disagreed or had no Wowhead point and are left out (listed in docs/forever/RARES_2026-11-18.md, 29 Nov section).
 	level nil = "??" (much stronger than you). Who can attack it is NOT known for these: shown for both sides.
 	Names: English (other clients NOT measured). Not seen in game.
+	Added BY HAND, 27 Dec 2026 (Rob via Sparring 27-12: "ik volg je advies op."): 10820 Duke Ragereaver and 1849
+	Dreadwhisper. Name, level, elite and place from Wowhead Forever only (tooltip JSON, 27 Dec 2026): a real Wowhead
+	spawn point near the middle of its spawns. A new run of rares_build.py must keep these two.
 ]]
 
 if not ns.IS_FOREVER then
@@ -128,6 +131,7 @@ ns.FOREVER_RARES_ALL = {
 	{ npc = 1948, name = "Snarlmane", map = 1421, x = 65.6, y = 23.7, level = 23 },
 	{ npc = 1847, name = "Foulmane", map = 1422, x = 45.4, y = 52.2, level = 52 },
 	{ npc = 1848, name = "Lord Maldazzar", map = 1422, x = 51.4, y = 79.4, level = 56 },
+	{ npc = 1849, name = "Dreadwhisper", map = 1422, x = 62.0, y = 59.4, level = 58 },
 	{ npc = 1844, name = "Foreman Marcrid", map = 1422, x = 47.0, y = 34.2, level = 58 },
 	{ npc = 1850, name = "Putridius", map = 1422, x = 43.4, y = 67.8, level = 58, elite = true },
 	{ npc = 1885, name = "Scarlet Smith", map = 1422, x = 45.2, y = 13.6, level = 59 },
@@ -145,6 +149,7 @@ ns.FOREVER_RARES_ALL = {
 	{ npc = 10822, name = "Warlord Thresh'jin", map = 1423, x = 67.4, y = 21.4, level = 58 },
 	{ npc = 10828, name = "High General Abbendis", map = 1423, x = 85.4, y = 84.6, level = 59, elite = true },
 	{ npc = 10823, name = "Zul'Brin Warpbranch", map = 1423, x = 71.6, y = 16.4, level = 59 },
+	{ npc = 10820, name = "Duke Ragereaver", map = 1423, x = 34.4, y = 20.8, level = 60, elite = true },
 	{ npc = 243893, name = "High General Abbendis", map = 1423, x = 80.0, y = 74.0, level = 60, elite = true },
 	{ npc = 10824, name = "Ranger Lord Hawkspear", map = 1423, x = 52.4, y = 17.6, level = 60 },
 	{ npc = 243046, name = "Scarlet Captain", map = 1423, x = 67.4, y = 83.2, level = 60, elite = true },

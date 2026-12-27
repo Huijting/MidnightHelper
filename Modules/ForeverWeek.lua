@@ -303,6 +303,91 @@ function ns.ForeverWeekStatus()
 	return week and ns:L("FWEEK_STATUS_FMT"):format(week) or nil
 end
 
+--------------------------------------------------------------------------------
+-- 27 Dec 2026 (Rob via Sparring 27-12: "Door eerst B ma en dan door naar A."): the weekly gold quest "In Demand".
+-- MEASURING ONLY, the player sees no line yet: we do not know whether the client says which one is active this week.
+-- Ids, giver and place from Wowhead Forever tooltips (27 Dec 2026). There may be more than these four; the window of the
+-- quest giver (open it, then /mh week) shows the ids we do not have.
+--------------------------------------------------------------------------------
+local IN_DEMAND = { 96075, 96076, 96087, 96088 }
+local BOOTY_BAY = 1434 -- the zone map Pix Xizzix (npc 227853) stands on
+
+local function Ask(fn, ...)
+	if type(fn) ~= "function" then
+		return "no API"
+	end
+	local ok, v = pcall(fn, ...)
+	if not ok then
+		return "error"
+	end
+	if Secret(v) then
+		return "secret"
+	end
+	return v
+end
+
+--- A list of quests from the client as "id title" lines; a word when it gave no list.
+local function QuestList(v)
+	if type(v) ~= "table" then
+		return { tostring(v) }
+	end
+	local out = {}
+	for _, q in ipairs(v) do
+		local id, title = q, nil
+		if type(q) == "table" then
+			id = q.questID
+			title = q.title or q.questName
+		end
+		if Secret(id) or Secret(title) then
+			out[#out + 1] = "secret"
+		else
+			title = title or (type(id) == "number" and Ask(C_QuestLog and C_QuestLog.GetTitleForQuestID, id)) or "?"
+			out[#out + 1] = tostring(id) .. " " .. tostring(title)
+		end
+	end
+	if #out == 0 then
+		out[1] = "empty"
+	end
+	return out
+end
+
+local function InDemandProbe()
+	local out = {}
+	local function say(line)
+		out[#out + 1] = line
+		print("   " .. line)
+	end
+	print(PREFIX .. "In Demand (weekly gold quest), measuring only:")
+	local log, task, line, gossip = C_QuestLog or {}, C_TaskQuest or {}, C_QuestLine or {}, C_GossipInfo or {}
+	for _, id in ipairs(IN_DEMAND) do
+		say(("%d %s | in log %s | done %s | active %s"):format(id, tostring(Ask(log.GetTitleForQuestID, id)),
+			tostring(Ask(log.IsOnQuest, id)), tostring(Ask(log.IsQuestFlaggedCompleted, id)), tostring(Ask(task.IsActive, id))))
+	end
+	Ask(line.RequestQuestLinesForMap, BOOTY_BAY) -- the answer comes later: a second /mh week shows it
+	for _, m in ipairs({
+		{ "map quest lines", line.GetAvailableQuestLines },
+		{ "map forced quests", line.GetForceVisibleQuests },
+		{ "map quests", log.GetQuestsOnMap },
+		{ "map tasks", task.GetQuestsOnMap },
+	}) do
+		say(m[1] .. ": " .. table.concat(QuestList(Ask(m[2], BOOTY_BAY)), "; "))
+	end
+	-- The quest giver's window, when it is open right now.
+	local gossipOpen = _G.GossipFrame and _G.GossipFrame:IsShown()
+	local questOpen = _G.QuestFrame and _G.QuestFrame:IsShown()
+	if gossipOpen then
+		say("window, offered: " .. table.concat(QuestList(Ask(gossip.GetAvailableQuests)), "; "))
+		say("window, yours: " .. table.concat(QuestList(Ask(gossip.GetActiveQuests)), "; "))
+	end
+	if questOpen then
+		say(("window, this quest: %s %s"):format(tostring(Ask(_G.GetQuestID)), tostring(Ask(_G.GetTitleText))))
+	end
+	if not gossipOpen and not questOpen then
+		say("no quest giver window open (open it at Pix Xizzix in Booty Bay, then type /mh week)")
+	end
+	return out
+end
+
 --- /mh week: the raw answers, in chat and in ns.db.foreverWeekDump (read the SavedVariables after /reload).
 function ns.ForeverWeekSlash()
 	AskCalendar()
@@ -346,6 +431,7 @@ function ns.ForeverWeekSlash()
 		dump.raids[#dump.raids + 1] = line
 		print("   " .. line)
 	end
+	dump.inDemand = InDemandProbe()
 	if ns.db then
 		ns.db.foreverWeekDump = dump
 	end

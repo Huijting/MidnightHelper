@@ -35,6 +35,16 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 27 dec (goudquest van de week: eerst meten) — FOREVER, `/reload` is genoeg
+- [ ] Ga naar Pix Xizzix in Booty Bay (de questgever van "In Demand"). Klik hem aan en laat zijn venster open. Typ `/mh week`, en daarna nog een keer.
+      Stuur een screenshot van de chat, of doe `/reload` en zeg het: dan lees ik het zelf. MH laat hier nog niets van zien op de startpagina.
+- [ ] Doe `/mh week` ook een keer twee maal ver weg van Booty Bay. Zo zien we of het spel op afstand zegt welke quest er deze week is.
+
+## 27 dec (twee rares erbij) — FOREVER, `/reload` is genoeg
+- [ ] Typ in de zoekbalk bovenin `ragereaver`. Je ziet Duke Ragereaver, level 60 elite, in Eastern Plaguelands. Zoek ook `dreadwhisper`: level 58, in
+      Western Plaguelands. Ze staan ook op het tabblad Find, onder Rares, bij hun zone.
+- [ ] Alleen als je er toch bent: klopt de plek waar de pijl je heen stuurt? Een rare staat er niet altijd.
+
 ## 27 dec (class quest: staat er geen "!"?) — FOREVER, `/reload` is genoeg
 - [ ] Neem een character met een class quest die je nog niet hebt aangenomen en die ver onder je level ligt (een grijze quest). Zet in het menu van het
       vergrootglas bij je minimap "Low-Level Quests" UIT. Bij de class quest staat nu een oranje regel: het kan zijn dat je geen "!" ziet, zet dat filter aan.

@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 27 dec 2026 — Forever: twee rares erbij
+- Tag + commit:   geen tag / de commit van deze regel
+- Status:         alleen op main
+- Mag op de site: nee, nog niet uit
+- Speler ziet:    Duke Ragereaver (Eastern Plaguelands) en Dreadwhisper (Western Plaguelands) staan nu ook bij de rares. Niet getest in het spel.
+- Knoplabels:     geen nieuwe
+- Commando's:     geen nieuwe (zoekbalk: ragereaver)
+- Spel:           Forever
+
 ## 27 dec 2026 — Forever: tip als je geen "!" ziet bij de class-questgever
 - Tag + commit:   geen tag / de commit van deze regel
 - Status:         alleen op main

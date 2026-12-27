@@ -3912,7 +3912,20 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
                  Positieve controle zelfde ronde: grep `Undermine Real` vindt `enUS.lua:6866`, `Scholomance` vindt
                  `ForeverHowToPlay.lua` e.a.; `ForeverWeek.lua` regel 13-14 noemt alleen PvP-rank-cap en writs.
                  Uitkomst: bestaat niet.
-- Rob zegt:      (open)
+- Rob zegt:      JA, 27 dec 2026, via Sparring 27-12, letterlijk (gedicteerd): *"Door eerst B ma en dan door naar A."* (dit is A).
+                 Afspraak: eerst meten of de client zegt welke actief is; kan dat niet, dan niets verzinnen en opties geven.
+- Stand:         27 dec alleen de METING gebouwd (`/mh week`, blok "In Demand"); de speler ziet nog geen regel.
+                 GEMETEN (Wowhead Forever): 96075 Blackrock Legal Records, 96076 Ancient Elven Curiosities, 96087 Plague
+                 Records, 96088 Titan Relics; gever Pix Xizzix (npc 227853), Booty Bay. Onbekend: of er meer dan vier zijn, en
+                 of de client op afstand zegt welke er deze week is.
+
+### Forever: twee rares erbij, Duke Ragereaver en Dreadwhisper
+- Spel:          Forever
+- Bron:          ochtendronde 27 dec (ze stonden wel in HandyNotes: WoW Forever v8, niet in MH)
+- Rob zegt:      JA, 27 dec 2026, via Sparring 27-12, letterlijk: *"ik volg je advies op."* (vraag: "Zullen we die toevoegen?
+                 Mijn advies is ja, nadat de Bouwchat ze op Wowhead heeft nagekeken.")
+- Stand:         GEBOUWD 27 dec, alleen op main, niet in het spel gezien. Naam, level en plek van Wowhead Forever (GEMETEN):
+                 npc 10820, level 60 elite, Eastern Plaguelands 34.4, 20.8; npc 1849, level 58, Western Plaguelands 62.0, 59.4.
 
 ### Forever: "staat er geen ! bij de class-questgever? Zet laag-level quests aan"
 - Voor wie:      allebei (wie een class quest liet liggen en doorlevelde)

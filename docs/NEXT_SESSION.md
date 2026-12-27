@@ -6,6 +6,11 @@
   dan zwijgt hij; `/mh classquest` zegt waarom. Tekst `FCQ_HIDDEN_FMT` (vertalingen van ons; de filternaam komt uit de client). GEMETEN in Blizzards
   Forever-broncode: beide functies en het event `MINIMAP_UPDATE_TRACKING` bestaan. NIET GEMETEN: klopt "grijs" voor een quest die niet in je log zit,
   en komt de "!" echt terug (bron: een GM op Blizzards forum). Offline getest: 9 gevallen goed.
+- **Twee rares erbij** (*"ik volg je advies op."*): Duke Ragereaver (10820) en Dreadwhisper (1849) in `ForeverRaresAll.lua`, met de hand, plek en level
+  GEMETEN op Wowhead Forever. ⚠️ Een nieuwe run van `rares_build.py` moet ze houden (staat in de kop). Niet in het spel gezien.
+- **A, goudquest van de week "In Demand": alleen de METING gebouwd** in `/mh week` (`InDemandProbe`, ook in `ns.db.foreverWeekDump.inDemand`). De speler
+  ziet nog niets. Vier quest-id's GEMETEN op Wowhead; of de client zegt welke actief is, weten we pas na Robs test bij Pix Xizzix in Booty Bay. Opties
+  en advies liggen bij Sparring 27-12.
 - **`tools/fcq_check` hersteld**: hij gaf 170 fouten doordat de testomgeving geen `unpack` kende (het spel wel). Nu 0 fouten op 1,1 miljoen stappen, en
   elke class draait apart naast de andere: 73 in plaats van 248 seconden.
 
