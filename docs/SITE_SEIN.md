@@ -40,6 +40,7 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 - Speler ziet:    Bij het tandwiel, onder Quiet helpers, kies je wanneer het venstertje "Do this now" er staat: auto, altijd of uit, en of het in een
                   gevecht blijft staan. Legt de site uit waar je het aanzet, noem dan ook deze plek. Niet getest in het spel.
                   Ook: de gouden rand in het talentvenster is dikker gemaakt *(getest door Rob, in testmodus; bij een echt vrij punt nog niet)*.
+                  Hij staat nu ook op de talentpagina van de addon CharacterScape. Dat laatste is niet getest in het spel.
 - Knoplabels:     SET_FOREVER_DONOW_TITLE, SET_FOREVER_DONOW_COMBAT_TITLE, FDONOW_CHIP_AUTO, FDONOW_CHIP_ALWAYS, SET_PICKUP_CHIP_OFF
 - Commando's:     /mh donow auto|always|off, /mh talent glow test
 - Spel:           Forever

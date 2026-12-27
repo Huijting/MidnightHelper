@@ -3989,3 +3989,5 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
                  De gouden rand in het talentvenster (gebouwd 14 dec) zag Rob niet: *"Nee, de glow-test werkt niet. Ik zie ervan niks glow"*
                  (27 dec, via Sparring 27-12). 27 dec dikker gemaakt en boven het venster gelegd. Daarna Rob: *"die werkt"*
                  (27 dec, via Sparring 27-12, foto, testmodus). Oorzaak van de oude niet bewezen. Open: de rand bij een echt vrij punt (level 32, Druid).
+                 27 dec ook voor CharacterScape GEBOUWD, alleen op main, niet in het spel gezien (Rob, via Sparring 27-12, gedicteerd: *"Kunnen we
+                 het ook niet zo bouwen dat het bij CharacterScape, die AddOn, ook werkt? Want ik heb in principe het altijd aanstaan."*)

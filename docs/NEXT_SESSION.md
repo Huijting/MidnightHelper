@@ -32,6 +32,12 @@
   `addons`. **In het spel gezien** (27 dec, via Sparring 27-12: *"die werkt"*, met foto; Druid, Leader of the Pack, CharacterScape uit). GEMETEN in zijn SV:
   59 van de 60 keer "shown", één keer venster dicht; knop zichtbaar, MEDIUM, level 1549, zelfde schaal als onze rand (0.64), binnen het kader; BlizzMove en
   Polestar aan. Dat verklaart de oude, onzichtbare rand niet; niet verder gezocht. OPEN: de rand bij een echt vrij punt (level 32 op de Druid, samen met NOW en het kaartje).
+- **Dezelfde rand op de talentpagina van CharacterScape: GEBOUWD, niet in het spel gezien** (Rob via Sparring 27-12: *"Kunnen we het ook niet zo bouwen dat het
+  bij CharacterScape, die AddOn, ook werkt? Want ik heb in principe het altijd aanstaan."*). Zelfde tekencode en test (`UpdateTalentGlow`). GEMETEN in hun code (map
+  `CharacterForever`, 0.17.1): de pagina heeft geen globale naam, dus `ScapePage` zoekt onder `CharacterFrame` naar `.key == "talents"` met `.specTabs`; elke talentknop
+  heeft `.node.ID`. Alleen lezen, niets aan hun addon, geen code overgenomen. Staat hun addon uit of verandert die, dan geen rand; `/mh talent glow` zegt waarom (regel
+  "CharacterScape: ..."). In een gevecht weg, ook in hun losse gevechtsvenster. Blizzards eigen venster gaat voor. Probe: veld `scape`. Offline getest met een
+  nagemaakte pagina; dat zegt niets over de echte client.
 - **"Do this now" in Quiet helpers GEBOUWD** (Rob via Sparring 27-12: *"Ja, het is handig. Die kunnen we ook in het venster zetten bij de settings"*): bovenaan
   "While levelling", keuze Auto / Always / Off, met "keep it up in a fight" eronder. Zelfde opslag als Settings en Blizzards paneel; tandwiel op het venstertje en
   `/mh donow` verversen de pagina ook. Rechtsklik en `FDONOW_OFF_HOW` noemen Quiet helpers. GEMETEN: hij stond ook al in MH's eigen All settings

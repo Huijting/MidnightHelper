@@ -1255,12 +1255,19 @@ end
 	buttons around level 1500 of the window's strata, other parts of the window up to 5510. So the edge now lies above the
 	whole window (GLOW_LEVEL, strata HIGH), is thicker, sits outside Blizzard's own golden button art and has a dark rim.
 	The line in /mh talent glow says "shown" only when the edge really is, and the test saves what it saw. ]]
+--[[ 27 Dec 2026 (Rob via Sparring 27-12: "Kunnen we het ook niet zo bouwen dat het bij CharacterScape, die AddOn, ook
+	werkt? Want ik heb in principe het altijd aanstaan."): the same edge on the talent page of CharacterScape (folder
+	CharacterForever). We only READ its frames, nothing of it is changed or copied. Its page has no global name, so we look
+	for it under CharacterFrame by what it carries (.key "talents" + .specTabs; each talent button has .node.ID). GEMETEN in
+	its code, 0.17.1. Does it change or is it off: no edge, and /mh talent glow says why. ]]
 local GLOW_POLL = 0.4
 local GLOW_OUT, GLOW_RIM, GLOW_LINE, GLOW_LEVEL = 8, 8, 4, 9000 -- a frame level stops at 10000
 local GLOW_TEST_S = 60
 local glow, glowPoller, glowProbe
 local glowWhy, glowPath = "not run yet", nil
 local glowTestUntil = 0
+local SCAPE = "CharacterForever"
+local scapePage -- CharacterScape's talent page, once found
 
 local function GlowFrame()
 	if glow then
@@ -1358,7 +1365,7 @@ local function RecordGlow(btn)
 	local f = _G.PlayerSpellsFrame
 	local tf = f and f.TalentsFrame
 	local s = { why = glowWhy, path = glowPath, at = time and time() or nil, button = Snap(btn), edge = Snap(glow),
-		window = Snap(f), view = Snap(type(tf) == "table" and tf.ButtonsParent or nil) }
+		window = Snap(f), view = Snap(type(tf) == "table" and tf.ButtonsParent or nil), scape = Snap(scapePage) }
 	p.why, p.path, p.at = s.why, s.path, s.at
 	p.looks = p.looks + 1
 	local key = tostring(glowWhy)
@@ -1412,6 +1419,71 @@ local function TalentButton(node)
 	return nil, ("no button found for node %d"):format(node)
 end
 
+--- The children of a frame that we may look at (never a forbidden one).
+local function Children(f)
+	local out = {}
+	if type(f) == "table" and f.GetChildren then
+		for _, c in ipairs({ f:GetChildren() }) do
+			if not (c.IsForbidden and c:IsForbidden()) then
+				out[#out + 1] = c
+			end
+		end
+	end
+	return out
+end
+
+--- CharacterScape's talent page when it is open, or nil + why. Read-only.
+local function ScapePage()
+	if not (C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.IsAddOnLoaded(SCAPE)) then
+		return nil, "CharacterScape is not on"
+	end
+	if not scapePage then
+		local cf = _G.CharacterFrame
+		if not (cf and cf.IsShown and cf:IsShown()) then
+			return nil, "CharacterScape's window is closed"
+		end
+		for _, body in ipairs(Children(cf)) do
+			for _, p in ipairs(Children(body)) do
+				if p.key == "talents" and type(p.specTabs) == "table" then
+					scapePage = p
+					break
+				end
+			end
+			if scapePage then
+				break
+			end
+		end
+	end
+	if not scapePage then
+		return nil, "CharacterScape's talent page not found (not opened yet, or CharacterScape has changed)"
+	end
+	if not scapePage:IsVisible() then
+		return nil, "CharacterScape's talent page is closed"
+	end
+	return scapePage
+end
+
+--- The button for a node on CharacterScape's open talent page, or nil + why. It keeps old buttons hidden: only visible.
+local function ScapeButton(page, node)
+	for _, tree in ipairs(Children(page)) do
+		for _, b in ipairs(Children(tree)) do
+			if type(b.node) == "table" and b.node.ID == node and b:IsVisible() then
+				return b, nil, "CharacterScape's talent page"
+			end
+		end
+	end
+	return nil, ("no button found for node %d on CharacterScape's talent page"):format(node)
+end
+
+--- Is a talent window open: the game's own, or CharacterScape's page? Second value: that page.
+local function TalentWindowOpen()
+	local f = _G.PlayerSpellsFrame
+	local own = f and f.IsShown and f:IsShown() or false
+	local ok, page = pcall(ScapePage)
+	page = ok and page or nil
+	return own or page ~= nil, page
+end
+
 local function HideGlow(why)
 	if glow and glow:IsShown() then
 		glow.pulse:Stop()
@@ -1425,7 +1497,7 @@ end
 local function UpdateTalentGlow()
 	local test = GetTime and GetTime() < glowTestUntil
 	local f = _G.PlayerSpellsFrame
-	local shown = f and f.IsShown and f:IsShown()
+	local shown, page = TalentWindowOpen()
 	local btn, why, path, name
 	if not shown then
 		why = "talent window closed"
@@ -1439,6 +1511,11 @@ local function UpdateTalentGlow()
 			why = "no talent to name (" .. tostring(st.why) .. ")"
 		else
 			btn, why, path = TalentButton(st.step.node)
+			if page and not (btn and btn:IsVisible()) then
+				btn, why, path = ScapeButton(page, st.step.node)
+			else
+				page = nil
+			end
 			if btn then
 				name = ("%s (step %d, node %d)%s"):format(tostring(st.name), st.index or 0, st.step.node,
 					test and " - TEST" or "")
@@ -1448,7 +1525,7 @@ local function UpdateTalentGlow()
 	local draw = false
 	if btn and not btn:IsVisible() then
 		why = "no edge: found " .. name .. ", but the game's button is not visible"
-	elseif btn and not InView(btn, f.TalentsFrame) then
+	elseif btn and not page and not InView(btn, f.TalentsFrame) then
 		why = "no edge: found " .. name .. ", but it is outside the visible part of the window"
 	elseif btn then
 		draw = true
@@ -1496,8 +1573,7 @@ local function StartGlowPoller()
 			return
 		end
 		acc = 0
-		local f = _G.PlayerSpellsFrame
-		if f and f.IsShown and f:IsShown() then
+		if TalentWindowOpen() then
 			local ok, err = pcall(UpdateTalentGlow)
 			if not ok then
 				HideGlow("error: " .. tostring(err))
@@ -1544,10 +1620,11 @@ local function GlowSlash(arg)
 		f and "yes" or "no", tostring(f and f.IsShown and f:IsShown() or false), tf and "yes" or "no",
 		(tf and type(tf.GetTalentButtonByNodeID) == "function") and "yes" or "no"))
 	if not (f and f.IsShown and f:IsShown()) then
-		-- 27 Dec 2026: with CharacterScape on, its own talent tree opens instead (AFGELEID from its code)
-		print("  the game's own talent window is not open. The edge only shows there, not in the talent window of another"
-			.. " addon (CharacterScape has one).")
+		print("  the game's own talent window is not open.")
 	end
+	-- 27 Dec 2026: with CharacterScape on, its own talent page opens instead; the edge shows there too
+	local okP, page, pageWhy = pcall(ScapePage)
+	print("  CharacterScape: " .. ((okP and page) and "talent page open" or tostring(okP and pageWhy or page)))
 	print("  edge: " .. tostring(glowWhy) .. (glowPath and (" (found via " .. glowPath .. ")") or ""))
 	for _, x in ipairs({ { "button", ok and btn or nil }, { "edge", glow } }) do
 		local s = Snap(x[2])

@@ -72,6 +72,9 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
       tellen. Om één talent hoort een dikke gouden rand met een zwarte lijn te knipperen. 4. Doe daarna weer `/reload`, ook als je niets zag: dan
       kan de bouwchat precies lezen wat er gebeurde. Zie je hem wel: ligt hij goed om het talent, en zit hij nergens in de weg?
       ✅ 27 dec, Rob (via Sparring 27-12): "die werkt". Zijn foto toont de rand om Leader of the Pack op de Druid. Testmodus, CharacterScape uit.
+- [ ] De gouden rand in CharacterScape: zet CharacterScape aan en doe `/reload`. Typ `/mh talent glow test`. Open binnen een minuut de talenten in
+      het venster van CharacterScape. Om één talent hoort dezelfde gouden rand te knipperen. Klik ook een andere pagina aan (spellbook): dan is hij weg.
+      Zie je niets? Doe `/reload` en zeg het, dan lees ik wat er gebeurde.
 
 ## 27 dec (Do this now: schakelaar in het MH-venster) — FOREVER, `/reload` is genoeg
 - [ ] Open MH, klik op het tandwiel, dan Quiet helpers. Bovenaan staat "Do this now" window, met een keuze: Auto, Always of Off. Kies Off: het
