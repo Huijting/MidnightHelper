@@ -33,6 +33,16 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 27 dec 2026 — Forever: meer dungeonquests
+- Tag + commit:   geen tag / de commit van deze regel
+- Status:         alleen op main
+- Mag op de site: nee, nog niet uit
+- Speler ziet:    Alcaz Prison, Blackmaw Hold en The Shaper's Terrace hebben nu ook een questlijst: wie geeft de quest, waar, en welke quests je eerst
+                  buiten de dungeon moet doen ("Leads to: ..."). Een paar losse quests erbij voor Razorfen Downs, Uldaman en Maraudon. Niet getest in het spel.
+- Knoplabels:     FDQ_LEAD_FMT
+- Commando's:     /mh dungeons quests
+- Spel:           Forever
+
 ## 27 dec 2026 — Forever: "Do this now" aan en uit in het MH-venster
 - Tag + commit:   geen tag / de commit van deze regel
 - Status:         alleen op main

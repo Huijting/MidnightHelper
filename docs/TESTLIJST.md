@@ -35,6 +35,13 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 27 dec (ontbrekende dungeonquests) — FOREVER, eerst het spel HERSTARTEN (nieuw bestand)
+- [ ] Typ `/mh dungeons quests alcaz`. Er opent een venster met quests voor Alcaz Prison. Bij een aanloopquest staat op de tweede regel "Aanloop naar: ..."
+      (Engels: "Leads to: ..."). Die doe je buiten de dungeon. Quests die nog niet kunnen, staan grijs onder "Later in een reeks".
+- [ ] Typ ook `/mh dungeons quests blackmaw` en `/mh dungeons quests shapers`. Ze hebben nu een lijst. Zijn de namen van de quests en npc's goed?
+- [ ] Alleen als je er level voor hebt (Alcaz 46+, Blackmaw 45+, Shaper's 55+): druk op "Weg" bij een quest. Staat de npc daar, en geeft die de quest?
+- [ ] Alleen als je er toch bent: Demar Brant in Riverglades (66.6,81.0) geeft Eye of Mugg, buiten Krol'dok Stronghold. Klopt dat?
+
 ## 27 dec (plekken die op de oude kaart stonden) — FOREVER, `/reload` is genoeg
 - [x] Alliance, tot 2 januari: typ `/mh winterveil`. Bij stap 1 wijst de pijl in Stormwind naar de Wonderform Operator op 67.7,71.6. Staat die daar?
       ✅ Robs foto, 27 dec (via Sparring 27-12): bij de NPC staat 67.73, 71.60 in beeld, met een gele "!" erboven. De zonenaam staat niet op de foto;

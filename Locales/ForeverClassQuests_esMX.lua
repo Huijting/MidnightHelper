@@ -352,7 +352,7 @@ for k, v in pairs({
 	FDQ_TIP_BTN_FMT = "Las misiones que debes recoger antes de entrar, quién las da y dónde.\nRecoger ahora: %d · en tu registro de misiones: %d · dentro del calabozo: %d · más tarde en una cadena: %d · hechas: %d (de %d).",
 	FDQ_SEC_INSIDE = "Estas las consigues dentro del calabozo",
 	FDQ_NONE = "Nuestra fuente (las guías de misiones de calabozo de Zygor) no tiene misiones para este calabozo.",
-	FDQ_NOTE = "De las guías de misiones de calabozo de Zygor; los lugares aún no se han comprobado en el juego. Los niveles de las misiones no están en nuestros datos.",
+	FDQ_NOTE = "De las guías de misiones de calabozo de Zygor y de Wowhead; los lugares aún no se han comprobado en el juego. Los niveles de las misiones no están en nuestros datos.",
 	FDENT_TITLE = "Misiones de calabozo",
 	FDENT_INSIDE_FMT = "%d dentro del calabozo",
 	FDENT_SW = "Misiones pendientes en la entrada de un calabozo",

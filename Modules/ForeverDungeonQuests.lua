@@ -15,6 +15,9 @@ local _, ns = ...
 	  inside  picked up inside the dungeon (Zygor's "_Inside the ... Dungeon:_" step)
 	  later   Spoken's `prev` is not done yet ("After: …")
 	  now     everything else: go and pick it up
+	27 Dec 2026: rows from ForeverDungeonQuestsOwn.lua (own rounds, not Zygor) can have `lead` = the dungeon quest this one
+	leads to. You do it outside, so it is shown in the list ("Leads to: …") but is no quest of the dungeon itself: not for
+	ForeverDungeonForQuest, ForeverDungeonQuestsInLog or the log count at the entrance.
 	Two rows with the same English title (Zygor's "|or" variants, e.g. The Glowing Shard 3366/6981) count as one: once
 	one is done or in the log, the other is not offered again.
 	NOT measured: quest levels (not in the data), Zygor's coordinates in game, and whether every `prev` is the real one.
@@ -256,7 +259,7 @@ function ns.ForeverDungeonQuestsInLog(map)
 	for _, d in ipairs(ns.FOREVER_DUNGEONS or {}) do
 		if d.map == map then
 			for _, e in ipairs(Data()[d.key] or {}) do
-				if not seen[e.q] and ForMe(e, side, class) and InLog(e.q) then
+				if not e.lead and not seen[e.q] and ForMe(e, side, class) and InLog(e.q) then
 					seen[e.q] = true
 					local objs = {}
 					if C_QuestLog and C_QuestLog.GetQuestObjectives then
@@ -289,7 +292,9 @@ function ns.ForeverDungeonForQuest(q)
 		questDungeon = {}
 		for _, d in ipairs(ns.FOREVER_DUNGEONS or {}) do
 			for _, e in ipairs(Data()[d.key] or {}) do
-				questDungeon[e.q] = questDungeon[e.q] or d.key
+				if not e.lead then
+					questDungeon[e.q] = questDungeon[e.q] or d.key
+				end
 			end
 		end
 	end
@@ -327,11 +332,14 @@ function ns.ForeverDungeonQuestsLeft(key)
 			local f = C_QuestLog and C_QuestLog.IsComplete
 			local ok, fin = pcall(f or function() end, it.e.q)
 			st = ok and fin == true and "ready" or "log"
+			if it.e.lead then
+				st = nil -- done outside, not in this dungeon
+			end
 		elseif st == "inside" and not it.prevOk then
 			st = "later"
 		end
 		if st == "now" or st == "inside" then
-			local min = ns.ForeverQuestieMinLevel and ns.ForeverQuestieMinLevel(it.e.q)
+			local min = ns.ForeverQuestieMinLevel and ns.ForeverQuestieMinLevel(it.e.q) or it.e.min
 			if min and min > mine then
 				st = "level"
 			elseif not min then
@@ -431,17 +439,22 @@ local function FollowNext()
 end
 ns.ForeverDungeonQuestFollow = FollowNext -- for the scratch test
 
+--- A quest's title when only its id is known: the English one of this dungeon's list is the fallback.
+local function TitleOf(q, key)
+	local en
+	for _, x in ipairs(Data()[key] or {}) do
+		if x.q == q then
+			en = x.en
+		end
+	end
+	return Title(q, en)
+end
+
 --- The second line of a row: who and where, or why there is no place.
-local function Where(it)
+local function WhereBase(it)
 	local e = it.e
 	if it.st == "later" then
-		local p
-		for _, x in ipairs(Data()[it.key] or {}) do
-			if x.q == e.prev then
-				p = x.en
-			end
-		end
-		return ns:L("FDQ_AFTER_FMT"):format(Title(e.prev, p))
+		return ns:L("FDQ_AFTER_FMT"):format(TitleOf(e.prev, it.key))
 	end
 	local who = NpcName(e)
 	if e.inside then
@@ -466,6 +479,15 @@ local function Where(it)
 	end
 	return first and (first .. " · " .. ns:L("FDQ_NO_PLACE")) or ns:L("FDQ_NO_PLACE")
 end
+
+local function Where(it)
+	local s = WhereBase(it)
+	if it.e.lead then
+		s = s .. " · " .. ns:L("FDQ_LEAD_FMT"):format(TitleOf(it.e.lead, it.key))
+	end
+	return s
+end
+ns.ForeverDungeonQuestWhere = Where -- for the scratch test
 
 --------------------------------------------------------------------------------
 -- Window (Shift+scroll and Escape via RegisterMidnightDialogPopup)
@@ -851,7 +873,8 @@ function ns.ForeverDungeonQuestsSlash(arg)
 			n.done))
 	for _, it in ipairs(list) do
 		local e = it.e
-		print(("  %s %d %s: %s%s"):format(it.st or "skip", e.q, Title(e.q, e.en), it.why,
+		print(("  %s %d %s: %s%s%s"):format(it.st or "skip", e.q, Title(e.q, e.en), it.why,
+			e.lead and (" · outside, leads to %d"):format(e.lead) or "",
 			e.m and (" · map %d %.1f,%.1f"):format(e.m, e.x, e.y) or ""))
 	end
 	-- 14 Dec 2026, idea 5: the share button's decision and reason

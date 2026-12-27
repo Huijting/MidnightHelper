@@ -26,11 +26,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Plekken op de oude kaart herstellen en ontbrekende dungeonquests toevoegen (Forever; bouwchat, 27 dec, uit de Zygor-vergelijking) — a GEBOUWD 27 dec · b wacht op een ja
+### Plekken op de oude kaart herstellen en ontbrekende dungeonquests toevoegen (Forever; bouwchat, 27 dec, uit de Zygor-vergelijking) — ✅ JA · a en b GEBOUWD 27 dec · wacht op Robs test
 - **a. Plekken herstellen: GEBOUWD 27 dec**, wacht op Robs test. Geen eigen ja van Rob: Sparring 27-12 liet het bouwen op zijn vaste regel dat bevestigde fouten
   meteen gemaakt mogen worden, en meldt het achteraf. In Eastern Plaguelands, Mulgore, Redridge en Stormwind stonden sommige rares en npc's op de Classic-kaart.
-- **b. Questlijst voor Alcaz Prison, Blackmaw Hold en The Shaper's Terrace, plus losse quests, advies ja, daarna:** uit Wowhead en onze eigen documenten, niet uit
-  Zygor. Eerst ronde A en B. Werk: middel (AFGELEID). Shaman-quest 95753 (Challenge of the Desert Wolf) gaat hierin mee.
+- **b. Questlijst voor Alcaz Prison, Blackmaw Hold en The Shaper's Terrace, plus losse quests: GEBOUWD 27 dec.** Robs ja (via Sparring 27-12, gedicteerd): *"ik wil
+  dan graag wel de ontbrekende Dunsikwest toevoegen"*. Uit Wowhead en andere bronnen, niet uit Zygor, na ronde A en B. Shaman-quest 95753 (Challenge of the Desert
+  Wolf) is NIET gebouwd: de bronnen zijn het oneens over wie hem kan doen. Wat nog meer is weggelaten staat in `NEXT_SESSION.md`, 27 dec.
 - Details: `docs/forever/ZYGOR_VERGELIJKING_2026-12-27.md`. Spel: F · Voor wie: N+V (AFGELEID).
 
 ### Een stad intikken in de zoekbalk geeft meteen de route (Forever; Rob via Sparring 25-12, 25 dec) — ✅ JA · GEBOUWD 25 dec · wacht op Robs test

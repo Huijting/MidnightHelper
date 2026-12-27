@@ -38,6 +38,25 @@
   heeft `.node.ID`. Alleen lezen, niets aan hun addon, geen code overgenomen. Staat hun addon uit of verandert die, dan geen rand; `/mh talent glow` zegt waarom (regel
   "CharacterScape: ..."). In een gevecht weg, ook in hun losse gevechtsvenster. Blizzards eigen venster gaat voor. Probe: veld `scape`. Offline getest met een
   nagemaakte pagina; dat zegt niets over de echte client.
+- **Ontbrekende dungeonquests GEBOUWD, niet in het spel gezien** (Rob via Sparring 27-12, gedicteerd: *"ik wil dan graag wel de ontbrekende Dunsikwest toevoegen"*).
+  Nieuw bestand `Modules/ForeverDungeonQuestsOwn.lua` (met de hand; laadt na het gegenereerde Data-bestand en vult dat aan, dus een nieuwe run van
+  `build_dungeon_quests` gooit niets weg). 53 rijen: Alcaz 15, Blackmaw 24, Shaper's Terrace 6, Razorfen Downs 2, Uldaman 2, Maraudon 3, Krol'dok 1 (Eye of Mugg had
+  geen questgever en stond ten onrechte op "binnen"). Bronnen: Wowhead, warcraft.wiki.gg, outof.games en gidsen, niets uit Zygor; ronde A en een losse ronde B
+  (`docs/forever/DGQUESTS_{A1,B1,A2,B2}_*_2026-12-27.md`). GEMETEN: alle titels en npc-namen komen uit Wowheads Forever-tooltips. Veld `lead` = aanloopquest: wel in de
+  lijst ("Leads to: ...", `FDQ_LEAD_FMT`), niet als quest van de dungeon zelf. Veld `min` = level, als QuestieDB er niet is. `FDQ_NOTE` noemt nu ook Wowhead.
+  Vertalingen van ons. Offline getest.
+  WEGGELATEN: wat je pas na de dungeon doet; Blackmaw Pouches (herhaalbaar, 96246); In Demand (96088, klus A); 93604 Agamaggan's Blood (doel ligt buiten de dungeon);
+  93341 en 93394 (niet bewezen dat ze eerst moeten); 94891, 94974, 94981, 94969 en 95056 bij Krol'dok (alleen ronde B, niet uitgezocht); **Shaman 95753**: de bronnen
+  zijn het oneens over de kant (alleen Alliance, of beide) en over de quest ervoor. MET TWIJFEL ERIN: de Paladin-quests 93030/99187 (class alleen uit databases en
+  zoekresultaten). NIET GETOOND: gidsen zeggen dat 92066 en 92070 Timbermaw Hold op Neutral vragen.
+- **Andere bron voor de negen volgordes van timesaver.gg en wowforeverguides: UITGEZOCHT, niets gebouwd** (`docs/forever/TALENT_BRONNEN_ANDERS_2026-12-27.md`). Alle negen
+  staan ook volledig op classicwowforever.com (Garazon, 23 dec, CC BY 4.0, met naamsvermelding). Verschil per volgorde, in punten van de 51: Holy Paladin 5, Discipline 5,
+  Restoration Druid 8, Protection Warrior 9, Elemental 9, Marksmanship 10 (met Sniper Shot op 40), Survival 10, Assassination 10 (Mutilate op 40 in plaats van 56),
+  Demonology 22 (andere tweede boom). Die site zegt zelf dat het pad niet in het spel is getest. Pagina's gelezen via een samenvattende tool: vóór het bouwen elke
+  pagina één keer echt nalezen en de id's in DB2 opzoeken. Wacht op Robs keuze.
+- **Releasepoort nagekeken** (27 dec): class_check 0 FOUT, 0 NAKIJKEN. Sinds v6.1.0 veranderden bij de class-teksten alleen de tankregels van Warrior en Druid
+  (ronde A en B, 25 dec) en de talentvolgordes (ronde A en B, 27 dec). OPEN vóór een release: Robs keuze over timesaver.gg en wowforeverguides, zijn go, een
+  versienummer, de releaseteksten, en `build_gather_seed` na zijn `/reload` in Forever.
 - **"Do this now" in Quiet helpers GEBOUWD** (Rob via Sparring 27-12: *"Ja, het is handig. Die kunnen we ook in het venster zetten bij de settings"*): bovenaan
   "While levelling", keuze Auto / Always / Off, met "keep it up in a fight" eronder. Zelfde opslag als Settings en Blizzards paneel; tandwiel op het venstertje en
   `/mh donow` verversen de pagina ook. Rechtsklik en `FDONOW_OFF_HOW` noemen Quiet helpers. GEMETEN: hij stond ook al in MH's eigen All settings
@@ -52,7 +71,7 @@
 - **Plekken op de oude Classic-kaart HERSTELD** (a uit de Zygor-vergelijking; opdracht van Sparring op Robs vaste regel, Rob hoort het achteraf). Winter Veil in
   Stormwind (Khole, Wonderform Operator), Caretaker Alen, Jase Farlane, Miranda Breechlock en negen rares staan nu op hun Forever-punt van Wowhead. Craftsman Wilhelm blijft
   `unsure`. Mazzranache, Boulderheart, Rohh en Kazon zijn niet bewezen en dus niet verplaatst. Nieuwe controle: `run forever_frames` (internet nodig, niet in de lint);
-  **draai hem na elke nieuwe Forever-plek en na `rares_build.py`**. Details: deel 3 van het verslag hieronder. In het spel gezien (Robs foto's, 27 dec): de Wonderform Operator (67.73,71.60) en Khole (62.30,70.42), die hebben geen "~" meer. De rest nog niet, en ook de gids `/mh winterveil` en de MH-pijl na de fix niet. b (dungeonquests, plus Shaman 95753) wacht op Rob.
+  **draai hem na elke nieuwe Forever-plek en na `rares_build.py`**. Details: deel 3 van het verslag hieronder. In het spel gezien (Robs foto's, 27 dec): de Wonderform Operator (67.73,71.60) en Khole (62.30,70.42), die hebben geen "~" meer. De rest nog niet, en ook de gids `/mh winterveil` en de MH-pijl na de fix niet. b (dungeonquests) is daarna gebouwd, zie hieronder; Shaman 95753 niet.
 - **Zygor Forever naast onze data gelegd** (opdracht van Sparring, niet van Rob): `docs/forever/ZYGOR_VERGELIJKING_2026-12-27.md`. GEMETEN op dat moment:
   (1) Alcaz Prison, Blackmaw Hold en The Shaper's Terrace hebben geen questlijst in MH (44 quests), en er missen losse quests bij Razorfen Downs, Uldaman en
   Maraudon. (2) Een aantal plekken staat nog op de oude Classic-kaart, vooral in Eastern Plaguelands: acht npc's zeker (vier rares, drie verkopers, Miranda
