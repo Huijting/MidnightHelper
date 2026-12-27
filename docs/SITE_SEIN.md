@@ -33,6 +33,20 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 25 dec 2026 — Forever: zes kleine dingen (alsnog opgeschreven op 27 dec)
+- Tag + commit:   geen tag / 53adefe, 1f542d6, 26e4a4f, 766a971, e41c6c4, 1086147
+- Status:         alleen op main
+- Mag op de site: nee, nog niet uit
+- Speler ziet:    1. Typ een stad in de zoekbalk en "Route to <stad>" staat bovenaan *(intikken getest door Rob, de klik nog niet)*.
+                  2. De Winter Veil-gids noemt de cadeaus bij naam, per level (1, 10, 20 en 40).
+                  3. De bazengids van City of Dalaran zegt welke sleutel je nodig hebt en van welke quest hij komt (Alliance: niet zeker).
+                  4. Protection Warrior: het gear-advies zet tanken voorop (Stamina, dan Armor, dan Agility).
+                  5. How you play, Druid en Warrior: de stats om te tanken zijn verbeterd (Stamina, armor, Agility).
+                  6. What to press op Twinmap: Healing Potion en Healthstone hebben een plaatje en een toets.
+- Knoplabels:     FOV_FIND_CITY_ROUTE_FMT, FOV_FIND_CITY_NOWAY, FWV_GIFTS, FDG_DAL_INFO_KEY, FDG_DAL_INFO_ALLY
+- Commando's:     /mh winterveil, /mh bosses
+- Spel:           Forever
+
 ## 24 dec 2026 — geen namen van testers meer in de uitleg
 - Tag + commit:   geen tag
 - Status:         alleen op main

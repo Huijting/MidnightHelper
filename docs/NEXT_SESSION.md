@@ -1,5 +1,18 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 27 dec (Bouwchat 27-12) — ochtendronde (26 dec niet gewerkt), geen bouwwerk
+- **PTR-wachter is goed**: zijn regels van 26 en 27 dec staan op `main` (4d1949d, 03ff066; GEMETEN). De nieuwe zijtak
+  `claude/festive-newton-eo3yxr` heeft niets dat niet op `main` staat. Klus 1b van 25 dec is daarmee klaar.
+- Wachters en nachtcontrole: niets nieuws dat MH raakt. Builds gelijk, snapshot actueel. Open blijven de twee punten van 20 dec (TOC 16002 en
+  SuperTrack), voor als 1.60.2 live gaat, en de twee van 19 dec (Camping-tekst, gratis Apprentice Riding).
+- **Nieuw antwoord in de Forever-vragenlijst (F4, cijfer 5)**: wil talentadvies bij elk level. Dat zit er al in, maar deze speler vond het niet. Zie `SURVEY_RESULTS.md`.
+- **Kandidaat, niets gebouwd**: HandyNotes: WoW Forever v8 heeft twee rares die MH mist (GEMETEN: npc 10820 Duke Ragereaver, Eastern
+  Plaguelands; 1849 Dreadwhisper, Western Plaguelands) en bij veel rares wat ze laten vallen. Niet naast Wowhead gelegd.
+- **Zygor Forever** is weer veranderd (versie blijft 1.6): quests Strange Pylons (92914) en Fragments of the Pylons (96010) in de dungeongidsen,
+  de Horde-route 50-51, en meer. Niet naast onze data gelegd; hoort bij dezelfde open klus als 25 dec. De kopie staat al op de nieuwe stand.
+- **Twinmap 1.14.0** staat in de map (was 1.13.0). GEMETEN door lezen: `Register`, `Has` en "actions" bestaan nog in `Api.lua`. Niet in het spel gezien.
+- `SITE_SEIN.md`: de zes dingen van 25 dec stonden er niet in, nu wel. De ideeënbus heeft twee nieuwe voorstellen (onderaan `IDEEEN.md`).
+
 ## ▶▶▶ 25 dec (Bouwchat 25-12) — vier kerstklussen (Robs ja via Sparring 25-12: *"hij mag het nu al doen … ga door tot je echt niet meer zonder me kan"*)
 - **1a. Zes oude PTR-regels staan op main**, op datum. Zijtakken staan er nog. Gelezen, per regel (GEMETEN in de code, tenzij anders gezegd):
   18 nov en 30 nov: ingehaald (12.1.7 is live). 8 dec: niets (piratenraid zonder naam of datum). 13 dec: Riptide 8 s en Chain Heal 50% kloppen al in

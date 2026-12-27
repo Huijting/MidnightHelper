@@ -175,6 +175,7 @@ website. AFGELEID uit de twee mails (leesbare regel naast het DATA-blok), niet u
 | F1 | 18 nov 09:33 | FI / en | Druid / 20-39 | een paar dagen | **3** | now, road | trainer, play | 💬 wens, zie onder |
 | F2 | 28 nov 07:43 | CA / en | — / 20-39 | net geïnstalleerd | — | route, gear, road | site | — |
 | F3 | 30 nov 10:16 | BR / en | Druid / 20-39 | een paar dagen | **3** | trainer, road | keys | 💬 wens, zie onder |
+| F4 | 26 dec 09:55 | FI / en | Druid / 40-59 | sinds Forever uit is | **5** | start, route, gear, road | trainer, play, site | 💬 wens, zie onder |
 
 - **F1, de wens (letterlijk):** *"at Shaman we got rank 1 earth shock in different action bar and many ranks healing
   spells as all healers got, I would like to choose which action bar spells I want to upgrade."* Dus: zelf kiezen
@@ -192,4 +193,8 @@ website. AFGELEID uit de twee mails (leesbare regel naast het DATA-blok), niet u
   bedoelt, weten we niet. `keys` (nooit) = Toetsenblok per class (AFGELEID uit de leesbare regel). Rob kiest of het
   een idee wordt.
 - **Niet meegeteld:** 16 nov 10:42, nl/NL, Paladin, `from: sitechattest`, "Verder nog: TEST" — test van de site-chat.
-- **Cijfer Forever nu:** **3,0** (2 cijfers: 2× 3, F1 en F3). Te weinig om iets over te zeggen.
+- **F4, de wens (letterlijk, bijgeteld 27 dec, ochtendronde):** *"I am looking leveling talents for all my characters, midnight helper should
+  suggest talent build, every time you lvl up it should show, where to put talents, first ofc it ask what you wana be,
+  healer/dps/tank/melee or caster"* GEMETEN in de code: dit bestaat al, "Talent point: put it in ..." in Do this now
+  (`ForeverTalentNext.lua`, aan vanaf het begin) en de keuze van je richting (`/mh direction`). Deze speler vond het niet.
+- **Cijfer Forever nu:** **3,7** (3 cijfers: 1x 5 en 2x 3; 11/3). Te weinig om iets over te zeggen.
