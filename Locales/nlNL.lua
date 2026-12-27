@@ -5541,6 +5541,7 @@ ns._mhLocales.nlNL = {
 	FTPAGE_NOORDER_FMT = "MH heeft nog geen talentvolgorde voor %s. MH laat alleen een volgorde zien die uit een goede bron komt.",
 	FTPAGE_HAVE_FMT = "Voor jouw class heeft MH wel een volgorde voor: %s.",
 	FTPAGE_SOURCE_FMT = "Volgorde van: %s.",
+	FTPAGE_SKIPS_FMT = "Deze volgorde slaat %s over. De meeste andere sites nemen het wel, rond level %d tot %d.",
 	FTALENT_NOORDER_FMT = "Je hebt een ongebruikt talentpunt. MH heeft nog geen talentvolgorde voor %s, dus deze keuze is aan jou.",
 	FTCARD_PUT_FMT = "Nieuw punt: zet het in %s",
 	FTCARD_BTN = "Hele volgorde",

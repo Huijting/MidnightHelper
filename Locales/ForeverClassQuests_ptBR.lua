@@ -966,6 +966,7 @@ for k, v in pairs({
 	FTPAGE_NOORDER_FMT = "O MH ainda não tem uma ordem de talentos para %s. O MH só mostra uma ordem que vem de uma boa fonte.",
 	FTPAGE_HAVE_FMT = "Para a sua classe, o MH tem uma ordem para: %s.",
 	FTPAGE_SOURCE_FMT = "Ordem de: %s.",
+	FTPAGE_SKIPS_FMT = "Esta ordem deixa de fora %s. A maioria dos outros sites escolhe esse talento, por volta do nível %d ao %d.",
 	FTALENT_NOORDER_FMT = "Você tem um ponto de talento não usado. O MH ainda não tem uma ordem de talentos para %s, então esta escolha é sua.",
 	FTCARD_PUT_FMT = "Ponto novo: coloque em %s",
 	FTCARD_BTN = "Ordem completa",

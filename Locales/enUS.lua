@@ -6713,6 +6713,7 @@ ns._mhLocales.enUS = {
 	FTPAGE_NOORDER_FMT = "MH has no talent order for %s yet. MH only shows an order that comes from a good source.",
 	FTPAGE_HAVE_FMT = "For your class MH does have an order for: %s.",
 	FTPAGE_SOURCE_FMT = "Order from: %s.",
+	FTPAGE_SKIPS_FMT = "This order leaves out %s. Most other sites take it, around level %d to %d.",
 	FTALENT_NOORDER_FMT = "You have an unused talent point. MH has no talent order for %s yet, so this choice is yours.",
 	FTCARD_PUT_FMT = "New point: put it in %s",
 	FTCARD_BTN = "Whole order",

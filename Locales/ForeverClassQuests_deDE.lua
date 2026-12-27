@@ -3046,6 +3046,7 @@ for k, v in pairs({
 	FTPAGE_NOORDER_FMT = "MH hat noch keine Talent-Reihenfolge für %s. MH zeigt nur eine Reihenfolge aus einer guten Quelle.",
 	FTPAGE_HAVE_FMT = "Für deine Klasse hat MH eine Reihenfolge für: %s.",
 	FTPAGE_SOURCE_FMT = "Reihenfolge von: %s.",
+	FTPAGE_SKIPS_FMT = "Diese Reihenfolge lässt %s aus. Die meisten anderen Seiten nehmen es, etwa auf Stufe %d bis %d.",
 	FTALENT_NOORDER_FMT = "Du hast einen freien Talentpunkt. MH hat noch keine Talent-Reihenfolge für %s, also entscheidest du selbst.",
 	FTCARD_PUT_FMT = "Neuer Punkt: Setz ihn in %s",
 	FTCARD_BTN = "Ganze Reihenfolge",

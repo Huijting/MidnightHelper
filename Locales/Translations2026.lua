@@ -24942,6 +24942,7 @@ if ns._mhLocales and ns._mhLocales.itIT then fill("itIT", {
 	FTPAGE_NOORDER_FMT = "MH non ha ancora un ordine dei talenti per %s. MH mostra solo un ordine che viene da una buona fonte.",
 	FTPAGE_HAVE_FMT = "Per la tua classe MH ha un ordine per: %s.",
 	FTPAGE_SOURCE_FMT = "Ordine da: %s.",
+	FTPAGE_SKIPS_FMT = "Quest'ordine lascia fuori %s. La maggior parte degli altri siti lo prende, più o meno dal livello %d al %d.",
 	FTALENT_NOORDER_FMT = "Hai un punto talento non usato. MH non ha ancora un ordine dei talenti per %s, quindi la scelta è tua.",
 	FTCARD_PUT_FMT = "Nuovo punto: mettilo in %s",
 	FTCARD_BTN = "Ordine completo",

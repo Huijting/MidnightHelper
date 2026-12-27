@@ -5730,6 +5730,7 @@ local function FillTalentsPage(f, refresh)
 			lines[1] = ns:L("FTPAGE_UNREAD")
 		end
 		lines[#lines + 1] = ns.ForeverTalentSourceHint(p.src)
+		lines[#lines + 1] = p.skips -- on top of the list: at the bottom you would have to scroll for it
 		stand = table.concat(lines, "\n")
 		source = ns:L("FTPAGE_SOURCE_FMT"):format(p.order.source)
 	elseif p.title then

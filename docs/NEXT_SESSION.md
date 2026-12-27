@@ -19,9 +19,9 @@
   AFGELEID: het nieuwe punt kan iets later komen dan het level, dus het kaartje kijkt vier keer (2 s, dan elke 3 s). 
 - **Klus C stap 3: negen volgordes erbij** (`docs/forever/TALENT_ORDER_{A,B}{1,2,3}_*_2026-12-27.md`): Fury, Marksmanship, Survival, Assassination, Arcane, Fire,
   Demonology, Holy Paladin, Discipline. GEMETEN: ronde A en B hebben bij acht precies dezelfde lijst (script vergeleek ze), id's/rijen/voorwaarden kloppen in DB2 71619.
-  Arcane komt alleen uit ronde A (Wowhead), een tweede site eindigt op dezelfde rangen. Holy en Discipline zijn healer-sets: onder 40 blijft de levelvolgorde
+  Arcane is daarna door een blinde ronde B4 gelezen (TALENT_ORDER_B4_ARCANE): zelfde lijst, 51 van 51, wel allebei via zoektekst. De pagina Talents zegt bij Marksmanship nu dat Sniper Shot niet in de volgorde zit (veld skips, FTPAGE_SKIPS_FMT). Holy en Discipline zijn healer-sets: onder 40 blijft de levelvolgorde
   (Retribution, Shadow), vanaf 40 of met "I heal dungeons from the start" de healervolgorde. `FTALENT_HEAL_NOORDER` komt nu nergens meer langs.
-  OPEN 1: Subtlety en Elemental, de rondes kozen een andere bron; ligt bij Sparring, tot dan de eerlijke regel. OPEN 2, VÓÓR EEN RELEASE: zes nieuwe volgordes komen van
+  OPEN 1: Subtlety en Elemental, de rondes kozen een andere bron; ligt bij Sparring, tot dan de eerlijke regel. Subtlety van Wowhead mag volgens DB2 (TALENT_SUBTLETY_CHECK_2026-12-27.md); een reactie op de pagina (alleen via zoektekst gezien) zegt dat de ingebouwde build Remorseless Attacks en Efficient Strikes pas op 52-56 neemt. Pagina in een browser bekijken voor je hem bouwt. OPEN 2, VÓÓR EEN RELEASE: zes nieuwe volgordes komen van
   timesaver.gg (verkoopt boosts; voorwaarden: "personal, non-commercial use", zegt niets over builds); twee oudere volgordes in MH noemen die site al. Rob moet weten dat we ze
   noemen. guildorder.com verbiedt overnemen en is NIET gebruikt. OPEN 3: Blizzard kondigt class-wijzigingen in januari aan, dan opnieuw nalopen.
 - **`tools/fcq_check` hersteld**: hij gaf 170 fouten doordat de testomgeving geen `unpack` kende (het spel wel). Nu 0 fouten op 1,1 miljoen stappen, en

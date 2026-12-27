@@ -419,10 +419,12 @@ local ORDERS = {
 			S(105004, 1299346, "Trueshot Aura", 1),
 			S(105002, 19485, "Mortal Shots", 4),
 		} },
-		-- Marksmanship (band 2): 15/36/0.
+		-- Marksmanship (band 2): 15/36/0. `skips` = a talent this order leaves out while most other sites take it: one line on
+		-- the Talents page (Sparring 27-12: "in /mh talent kijkt bijna niemand"). Id and levels: rounds A and B.
 		-- 27 Dec 2026, rounds A and B (docs/forever/TALENT_ORDER_*_2026-12-27.md); ids, gates, prerequisites GEMETEN in DB2 71619.
 		[2] = { source = "timesaver.gg, Marksmanship levelling build (5 Dec 2026)",
-			note = "This order never takes Sniper Shot: its author puts those points in damage that always works while levelling. Most other guides take Sniper Shot at 40 to 47.", steps = {
+			note = "This order never takes Sniper Shot: its author puts those points in damage that always works while levelling. Most other guides take Sniper Shot at 40 to 47.",
+			skips = { spell = 1310687, name = "Sniper Shot", from = 40, to = 47 }, steps = {
 			S(105011, 19426, "Lethal Attacks", 5),
 			S(105008, 1223984, "Careful Aim", 5),
 			S(105005, 415405, "Rapid Killing", 2),
@@ -644,7 +646,7 @@ local ORDERS = {
 			S(105803, 18462, "Arcane Meditation", 3),
 			S(105765, 11190, "Improved Cone of Cold", 3),
 		} },
-		-- Arcane (band 1): 36/12/3. Read in round A only; GrindClassic (13 Dec, from Mobalytics) ends on the same ranks.
+		-- Arcane (band 1): 36/12/3. Rounds A and B4 (blind) read the same list, both through search text.
 		-- 27 Dec 2026, rounds A and B (docs/forever/TALENT_ORDER_*_2026-12-27.md); ids, gates, prerequisites GEMETEN in DB2 71619.
 		[1] = { source = "Wowhead, Arcane levelling guide by Foolipe (5 Dec 2026)",
 			note = "Most guides level as Frost.", steps = {
@@ -1055,7 +1057,7 @@ end
 --- 27 Dec 2026 (Rob via Sparring 27-12: "Ja, dat is een goed idee. Laten we het doen."; a player in the Forever survey
 --- looked for a talent build and never found this): the whole order for the Talents page (ForeverOverview.lua). Same
 --- ORDERS, same Order() and same next step as the Do this now line; its switch and a free point do not matter here.
---- @return { title, chosen, order, src, free, readable, done, total, index, rows = { { name, spell, have, to, from, till, state } }, others }
+--- @return { title, chosen, order, src, free, readable, skips, done, total, index, rows = { { name, spell, have, to, from, till, state } }, others }
 function ns.ForeverTalentPage()
 	local order, band, src, cls = Order()
 	local function TreeTitle(b, isBear)
@@ -1078,6 +1080,10 @@ function ns.ForeverTalentPage()
 		return page
 	end
 	page.total = #order.steps
+	if order.skips then
+		local k = order.skips
+		page.skips = ns:L("FTPAGE_SKIPS_FMT"):format(SpellName(k.spell, k.name), k.from, k.to)
+	end
 	page.readable = st.config ~= nil
 	local level = UnitLevel and UnitLevel("player") or 0
 	local point, reached = 0, {}
