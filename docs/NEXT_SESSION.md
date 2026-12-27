@@ -16,7 +16,9 @@
   startpagina, op de plek waar anders Back staat. (2) Kaartje bij een nieuw level (`CardAsk` > `CardRun`), schakelaar `FTCARD_SW`, standaard aan, via `ns.WhenCalm`;
   `/mh talent card` en `/mh talent card test`. (3) Geen volgorde = dat zeggen, in Do this now en op de pagina, alleen bij een vrij punt; het kaartje blijft dan weg.
   MH opent Blizzards talentvenster nergens. Vertalingen van ons. Offline getest (alle 27 richtingen, kaartje, pagina). De pagina is in het spel gezien
-  (Robs foto's 27 dec, Warrior 3 en Druid 31; of DONE klopt is nog niet gezegd), het kaartje niet. Daarna aangepast (advies van Sparring, geen woorden van Rob):
+  (Robs foto's 27 dec, Warrior 3 en Druid 31), het kaartje niet. DONE klopt op de Druid (31, beer; via Sparring: foto van het talentvenster, 22 punten =
+  11 stappen; talentnamen AFGELEID uit iconen en aantallen), andere characters niet nagekeken. Op level 32 hoort Leader of the Pack te komen. Dat venster lijkt van
+  CharacterScape (AFGELEID), dus de gouden rand is nog niet getest. Daarna aangepast (advies van Sparring, geen woorden van Rob):
   NOW alleen met een vrij punt, anders NEXT (`FOV_CHIP_NEXT`); onder je eerste talentlevel een zin (`FTPAGE_FIRST_FMT`): level 10, min je rang van Talented (GEMETEN,
   DB2 71619 TraitCurrencySource 3820: 10, en 9/8/7/6/5 bij rang 1-5); is die rang niet leesbaar, dan staat "up to 5 levels sooner" erbij; en "to rank N"
   (`FTPAGE_TO_RANK_FMT`) bij stappen die een talent niet volmaken of die terugkomen. Deze drie zijn offline getest, nog niet in het spel gezien.

@@ -49,9 +49,11 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
       (57.0,43.6). Een rare staat er niet altijd.
 
 ## 27 dec (talenten: pagina en kaartje) — FOREVER, `/reload` is genoeg
-- [ ] Open MH. Op de startpagina staat links, boven je level, een knop Talents. Klik erop. Bovenaan kies je wat je wilt spelen, daaronder staat de hele
+- [x] Open MH. Op de startpagina staat links, boven je level, een knop Talents. Klik erop. Bovenaan kies je wat je wilt spelen, daaronder staat de hele
       volgorde: DONE is wat je hebt, LATER komt later. Klopt DONE met wat je echt hebt in het talentvenster? (De pagina zelf is gezien op Robs foto's
-      van 27 dec, Warrior 3 en Druid 31, en ziet er goed uit. Alleen deze vraag staat nog open.)
+      van 27 dec, Warrior 3 en Druid 31, en ziet er goed uit.) ✅ 27 dec: DONE klopt op de Druid (level 31, beer): Robs foto van het talentvenster
+      (22 punten, 0 vrij) past precies bij de 11 gehaalde stappen. Alleen op dit ene character gecontroleerd.
+- [ ] Druid (beer), zodra je level 32 wordt: het kaartje en NOW horen allebei Leader of the Pack te noemen.
 - [ ] De volgende stap heet NOW (goud) als je een vrij talentpunt hebt, en NEXT als je er geen hebt. Kijk een keer zonder en een keer met een vrij punt.
 - [ ] Op een character onder level 10 staat boven de lijst: "Your first talent point comes at level 10." Heb je de Legacy-perk Talented, dan staat er
       een lager level (9 tot 5). Klopt dat?
