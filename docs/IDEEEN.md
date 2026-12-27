@@ -3879,3 +3879,62 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
                  2 andere sites); Hyjal-ingang 70,62 (4 sites, klopt met onze gok). Geest komt uit in Winterspring
                  (wowforever.gg 18 dec). AFGELEID: dat 281400 de geest is (er is ook 265729 zonder plek), en dat de
                  client de naam Engels toont (Wowhead heeft in geen taal een vertaling). Kerkhof: geen bron.
+
+- [2026-12-27] 💡 **Ideeënbus** — 2 voorstellen; gelezen: CurseForge-reacties (API via Exa: nieuwste 11 dec, al
+  verwerkt op 13 dec; niets nieuws), GitHub-issues Huijting/MidnightHelper (0 sinds 13 dec; positieve controle: de lijst
+  geeft wél issue #5 van 8 aug), Blizzard-hotfixes Midnight 21 dec en Forever 17/18 dec (Wowhead Blue Tracker), Kaivax'
+  "A Letter From the WoW Forever Team" (19 dec), Blizzard-forum Forever US (13, 19, 21 en 26 dec), PCGames.de over de
+  Forever-weekquest (24 dec). Geen Reddit-pagina zelf geopend (alleen via artikelen). Afgevallen na meting: Midnight
+  Voidcache van de Traveling Raven boven de cap + vervangende kist in de post na de reset (21 dec; staat al als
+  watch-notitie in `docs/PTR_12.0.7_DATA.md:1324`, en een nieuwsregel zou vóór Robs keuze al verlopen zijn), Kaivax'
+  brief (geen spelwijziging), Krol'dok-ogres die stenen gooien bij kiten (forum 19 dec; niet bevestigd, niet te meten),
+  Green Helper Box "spell not available" (forum 26 dec; een bug, geen prereq bekend), Forever-goud verdienen (24 dec;
+  prijzen niet te meten).
+
+### Forever: de goud-weekquest van deze week ("In Demand") in "This week in Forever"
+- Voor wie:      allebei (nieuweling op 60 weet niet dat hij bestaat; veteraan: "welke dungeons deze week, en deed ik hem al?")
+- Moment:        na de wekelijkse reset, op de startpagina bij "This week in Forever"
+- Spel:          Forever
+- Bron:          PCGames.de, "WoW: Forever's new weekly quest has players questioning whether their time is worth anything",
+                 https://www.pcgames.de/World-of-Warcraft-Spiel-42971/News/Forever-Gold-Farm-weekly-Quests-Nerf-Dungeons-1563191/
+                 (24 dec 2026): na de reset van 22/23 dec is de weekquest "In Demand - Plague Records" (Stratholme +
+                 Scholomance, zak met wisselend goud; ~50% kreeg 10 goud volgens Wowhead-data). Wowhead-nieuws ~23 dec
+                 (`docs/PTR_12.0.7_DATA.md:1345`): "voor het eerst sinds launch" deze quest → de goud-weekquest wisselt.
+- Bouwt op:      `Modules/ForeverWeek.lua` (reset-tijden, kalender, raid-lockouts, vaste regels per week)
+- Data:          nog te meten — quest-ID's van de In Demand-reeks en of de client zegt welke deze week actief is
+                 (C_QuestLog.IsQuestFlaggedCompleted per ID kan wel "al gedaan"; welke er "aan" staat is onbekend)
+- Vindbaar:      startpagina, blok "This week in Forever" (geen commando nodig); `/mh week` toont de ruwe antwoorden
+- Werk:          klein (één regel, als de ID's gemeten zijn) tot middel (als de actieve quest niet uit de client komt)
+- Site:          nee
+- Bestaat al?:   grep `In Demand|Plague Records|weekly gold|gold quest` in `Modules/`, `Locales/enUS.lua`: niets in code
+                 (één losse hit "in demand" in de Enchanting-tekst `enUS.lua:10980`, iets anders). Alleen een
+                 watch-notitie "dekkingsgat zonder bestaand trackingpunt" in `docs/PTR_12.0.7_DATA.md:1345`.
+                 Positieve controle zelfde ronde: grep `Undermine Real` vindt `enUS.lua:6866`, `Scholomance` vindt
+                 `ForeverHowToPlay.lua` e.a.; `ForeverWeek.lua` regel 13-14 noemt alleen PvP-rank-cap en writs.
+                 Uitkomst: bestaat niet.
+- Rob zegt:      (open)
+
+### Forever: "staat er geen ! bij de class-questgever? Zet laag-level quests aan"
+- Voor wie:      allebei (wie een class quest liet liggen en doorlevelde)
+- Moment:        als de class-questroute je naar de NPC stuurt die de quest GEEFT, en die quest voor jou grijs is
+- Spel:          Forever
+- Bron:          Blizzard-forum US (Bug Report), "Paladin quest 'The Tome of divinity' bugged and unfinishable",
+                 https://us.forums.blizzard.com/en/wow/t/paladin-quest-the-tome-of-divinity-bugged-and-unfinishable/2449144
+                 (13-14 dec 2026): na een ticket zegt een GM "show low level quests" aanzetten, en de quest stond er
+                 weer. Zelfde forum, "Warrior class quest: Yorus does not offer The Rethban Gauntlet"
+                 https://us.forums.blizzard.com/en/wow/t/warrior-class-quest-yorus-does-not-offer-the-rethban-gauntlet-furen-offers-nothing/2449158
+                 (13 dec 2026): level 27, "no quest is offered" (oorzaak niet bekend).
+- Bouwt op:      `Modules/ForeverClassQuests.lua` (stap "not in log → go to the NPC who gives it", met pijl)
+- Data:          nog te meten — hoe de Forever-client het filter "Low Level Quests" aan/uit zegt (tracking-API of
+                 CVar), en het questlevel per class-quest (wago DB2 of de client), om te weten wanneer hij grijs is
+- Vindbaar:      in de regel van de class-questroute zelf, op het moment dat je naar de questgever loopt (zelfde
+                 kamer als de knop); in `/mh classquest` de beslissing en de reden
+- Werk:          klein tot middel
+- Site:          nee
+- Bestaat al?:   grep `low.level quest|trivial|lowlevel|hidden quest|grey quest|minimap.*track|GetTrackingInfo|IsQuestTrivial`
+                 in `Modules/Forever*.lua`, `Modules/`, `Locales/enUS.lua`: geen tip over verborgen quests (alleen
+                 `ForeverSkillup.lua:29` maxTrivialLevel voor beroepen, `NPCOL_TRIVIAL` over vijanden, en
+                 `FWIW_COLORS_B` die kleuren uitlegt maar niet zegt dat grijze quests verborgen kunnen zijn).
+                 Positieve controle zelfde ronde: `Tome of Divinity|1786` vindt 3 hits in `ForeverClassQuests.lua`,
+                 `Minimap\\Tracking` vindt `ForeverDoNow.lua:1351`. Uitkomst: bestaat niet.
+- Rob zegt:      (open)
