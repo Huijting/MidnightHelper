@@ -23,13 +23,15 @@
   DB2 71619 TraitCurrencySource 3820: 10, en 9/8/7/6/5 bij rang 1-5); is die rang niet leesbaar, dan staat "up to 5 levels sooner" erbij; en "to rank N"
   (`FTPAGE_TO_RANK_FMT`) bij stappen die een talent niet volmaken of die terugkomen. Deze drie zijn offline getest, nog niet in het spel gezien.
   AFGELEID: het nieuwe punt kan iets later komen dan het level, dus het kaartje kijkt vier keer (2 s, dan elke 3 s).
-- **Gouden rand in het talentvenster: AANGEPAST, OORZAAK NIET BEWEZEN** (Rob via Sparring 27-12: *"Nee, de glow-test werkt niet. Ik zie ervan niks glow"*,
+- **Gouden rand in het talentvenster: WERKT in testmodus, OORZAAK VAN DE OUDE NIET BEWEZEN** (Rob via Sparring 27-12: *"Nee, de glow-test werkt niet. Ik zie ervan niks glow"*,
   CharacterScape uit). GEMETEN in zijn SV: venster open, knop gevonden. GEMETEN in Blizzards broncode (Gethe `forever`, 1.60.1.71619): talentknoppen op level ~1500,
   andere delen van het venster tot 5510, de knoppen zitten in een kader dat afknipt. De oude rand (knop + 10) had volgens die code zichtbaar moeten zijn, dus de laag
   alleen verklaart het niet. Nu: strata HIGH, level 9000, 4 px goud op 8 px zwart, 8 px buiten de knop; weg als de knop buiten beeld is gescrold. Nog steeds aan
   UIParent, niets aan Blizzards venster. "shown on ..." staat er alleen als de rand echt aan is. `/mh talent glow test` duurt 60 s en bewaart in
   `ns.db.foreverTalentGlowProbe`: `outcomes` (tellingen), `first`/`last` met knop, rand, venster en kader (shown, visible, alpha, strata, level, schaal, plek) en
-  `addons`. **Na Robs test eerst dat lezen.** Offline getest, niet in het spel.
+  `addons`. **In het spel gezien** (27 dec, via Sparring 27-12: *"die werkt"*, met foto; Druid, Leader of the Pack, CharacterScape uit). GEMETEN in zijn SV:
+  59 van de 60 keer "shown", één keer venster dicht; knop zichtbaar, MEDIUM, level 1549, zelfde schaal als onze rand (0.64), binnen het kader; BlizzMove en
+  Polestar aan. Dat verklaart de oude, onzichtbare rand niet; niet verder gezocht. OPEN: de rand bij een echt vrij punt (level 32 op de Druid, samen met NOW en het kaartje).
 - **"Do this now" in Quiet helpers GEBOUWD** (Rob via Sparring 27-12: *"Ja, het is handig. Die kunnen we ook in het venster zetten bij de settings"*): bovenaan
   "While levelling", keuze Auto / Always / Off, met "keep it up in a fight" eronder. Zelfde opslag als Settings en Blizzards paneel; tandwiel op het venstertje en
   `/mh donow` verversen de pagina ook. Rechtsklik en `FDONOW_OFF_HOW` noemen Quiet helpers. GEMETEN: hij stond ook al in MH's eigen All settings

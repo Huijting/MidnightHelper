@@ -3987,4 +3987,5 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
                  foto's van de pagina) en Elemental (eerst Elemental; advies van Sparring, geen eigen zin van Rob, terug te draaien). Alle 27 richtingen
                  hebben nu een volgorde; de eerlijke regel blijft als vangnet.
                  De gouden rand in het talentvenster (gebouwd 14 dec) zag Rob niet: *"Nee, de glow-test werkt niet. Ik zie ervan niks glow"*
-                 (27 dec, via Sparring 27-12). 27 dec dikker gemaakt en boven het venster gelegd; oorzaak niet bewezen, wacht op zijn test.
+                 (27 dec, via Sparring 27-12). 27 dec dikker gemaakt en boven het venster gelegd. Daarna Rob: *"die werkt"*
+                 (27 dec, via Sparring 27-12, foto, testmodus). Oorzaak van de oude niet bewezen. Open: de rand bij een echt vrij punt (level 32, Druid).

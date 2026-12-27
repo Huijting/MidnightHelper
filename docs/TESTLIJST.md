@@ -53,7 +53,8 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
       volgorde: DONE is wat je hebt, LATER komt later. Klopt DONE met wat je echt hebt in het talentvenster? (De pagina zelf is gezien op Robs foto's
       van 27 dec, Warrior 3 en Druid 31, en ziet er goed uit.) ✅ 27 dec: DONE klopt op de Druid (level 31, beer): Robs foto van het talentvenster
       (22 punten, 0 vrij) past precies bij de 11 gehaalde stappen. Alleen op dit ene character gecontroleerd.
-- [ ] Druid (beer), zodra je level 32 wordt: het kaartje en NOW horen allebei Leader of the Pack te noemen.
+- [ ] Druid (beer), zodra je level 32 wordt: het kaartje en NOW horen allebei Leader of the Pack te noemen. Open dan ook je talentvenster:
+      de gouden rand hoort er vanzelf om te staan, zonder testcommando.
 - [ ] De volgende stap heet NOW (goud) als je een vrij talentpunt hebt, en NEXT als je er geen hebt. Kijk een keer zonder en een keer met een vrij punt.
 - [ ] Op een character onder level 10 staat boven de lijst: "Your first talent point comes at level 10." Heb je de Legacy-perk Talented, dan staat er
       een lager level (9 tot 5). Klopt dat?
@@ -66,10 +67,11 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 - [ ] Typ `/mh talent card test`. Links op het scherm komt een kaartje "New point: put it in ...". Je kunt het verslepen, en de knop opent de pagina.
 - [ ] Ga een level omhoog met een vrij talentpunt. Het kaartje komt vanzelf, na het gevecht en niet in een dungeon. Geef je het punt uit, dan gaat het weg.
       Kwam het niet? Typ `/mh talent card` en stuur een screenshot: daar staat de reden.
-- [ ] De gouden rand in het talentvenster, tweede poging (27 dec 's avonds zag Rob niets; de rand is nu dikker en ligt boven het hele venster):
+- [x] De gouden rand in het talentvenster, tweede poging (27 dec 's avonds zag Rob niets; de rand is nu dikker en ligt boven het hele venster):
       1. Laat CharacterScape uit. Doe `/reload`. 2. Typ `/mh talent glow test`. 3. Open binnen een minuut zelf je talentvenster en kijk een paar
       tellen. Om één talent hoort een dikke gouden rand met een zwarte lijn te knipperen. 4. Doe daarna weer `/reload`, ook als je niets zag: dan
       kan de bouwchat precies lezen wat er gebeurde. Zie je hem wel: ligt hij goed om het talent, en zit hij nergens in de weg?
+      ✅ 27 dec, Rob (via Sparring 27-12): "die werkt". Zijn foto toont de rand om Leader of the Pack op de Druid. Testmodus, CharacterScape uit.
 
 ## 27 dec (Do this now: schakelaar in het MH-venster) — FOREVER, `/reload` is genoeg
 - [ ] Open MH, klik op het tandwiel, dan Quiet helpers. Bovenaan staat "Do this now" window, met een keuze: Auto, Always of Off. Kies Off: het
