@@ -3967,4 +3967,6 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
                  Bouwchat na B en A deze drie stappen laten bouwen, met het kaartje bij een nieuw level standaard aan?")
 - Stand:         27 dec stap 1 (pagina Talents), stap 2 (kaartje) en de eerlijke regel GEBOUWD, alleen op main, niet in het spel gezien.
                  Stap 3 GEBOUWD, ook alleen op main: negen volgordes erbij (Fury, Marksmanship, Survival, Assassination, Arcane, Fire,
-                 Demonology, Holy Paladin, Discipline). Subtlety en Elemental wachten op een keuze; daar blijft de eerlijke regel.
+                 Demonology, Holy Paladin, Discipline). 27 dec ook Subtlety (Wowhead; Rob stuurde zelf
+                 foto's van de pagina) en Elemental (eerst Elemental; advies van Sparring, geen eigen zin van Rob, terug te draaien). Alle 27 richtingen
+                 hebben nu een volgorde; de eerlijke regel blijft als vangnet.

@@ -137,7 +137,7 @@ local ORDERS = {
 	-- 3 Restoration; every edge and row gate checked; bouwchat re-checked 129403→104743, 129384→104724, 129413→104753).
 	SHAMAN = {
 		-- Enhancement (band 2): Mobalytics "WoW Forever Shaman Leveling Guide" by Tiqqle, "1-60 Enhance / Water Shield
-		-- First", 13 Nov 2026 (4/36/11). Spec: 6 of 7 guides level as Enhancement (timesaver.gg alone: Elemental).
+		-- First", 13 Nov 2026 (4/36/11). Spec (21 Nov): 6 of 7 guides level as Enhancement.
 		[2] = { source = "Mobalytics, Shaman levelling guide by Tiqqle (13 Nov 2026)",
 			note = "6 of 7 guides level as Enhancement. Levels 10-24 agree everywhere; after that stillsixty takes Flurry "
 				.. "first and Stormstrike only at 40 (the game's own data still says 40 for Stormstrike: if the game "
@@ -186,6 +186,31 @@ local ORDERS = {
 			S(104731, 16176, "Ancestral Healing", 3),
 			S(104753, 16255, "Thundering Strikes", 5),
 			S(104756, 17485, "Ancestral Knowledge", 5),
+		} },
+		-- Elemental (band 1): 41/5/5, Elemental talents first. 27 Dec 2026 via Sparring 27-12 (its advice, no sentence of
+		-- Rob's own). Rounds A2 and B5 (docs/forever/TALENT_ORDER_*_2026-12-27.md); ids, gates, prerequisites GEMETEN in DB2 71619.
+		[1] = { source = "wowforeverguides.com, Elemental levelling order by Harenil (24 Dec 2026)",
+			note = "Elemental talents first. Wowhead and timesaver.gg start in Restoration for mana. Which one levels faster is not measured. Most guides level as Enhancement.", steps = {
+			S(104773, 16039, "Convection", 5),
+			S(104771, 16578, "Elemental Alacrity", 3),
+			S(104772, 16035, "Concussion", 2),
+			S(104768, 16164, "Elemental Focus", 1),
+			S(104772, 16035, "Concussion", 5),
+			S(104767, 16040, "Reverberation", 1),
+			S(104762, 1222988, "Earthbound", 1),
+			S(104763, 29062, "Eye of the Storm", 3),
+			S(104767, 16040, "Reverberation", 2),
+			S(104760, 16120, "Call of Thunder", 1),
+			S(104759, 408438, "Lightning Overload", 3),
+			S(104761, 28999, "Elemental Reach", 1),
+			S(104766, 16089, "Elemental Fury", 5),
+			S(104758, 16166, "Lightning Mastery", 1),
+			S(104753, 16255, "Thundering Strikes", 5),
+			S(104767, 16040, "Reverberation", 5),
+			S(104761, 28999, "Elemental Reach", 2),
+			S(104770, 16038, "Call of Flame", 3),
+			S(104765, 28996, "Elemental Warding", 3),
+			S(104729, 16179, "Tidal Focus", 5),
 		} },
 	},
 	-- Warrior, tree 1117 (mh-research 21 Nov 2026, DB2 71037; tab 1 Arms, 2 Fury, 3 Protection; edges and row gates
@@ -469,7 +494,7 @@ local ORDERS = {
 		} },
 	},
 	-- Rogue, tree 1111 (mh-research 21 Nov 2026, DB2 71037; tab 1 Assassination, 2 Combat, 3 Subtlety; edges and row
-	-- gates checked; bouwchat re-checked 130470→105741, 130453→105724). No second order (no clear group advice).
+	-- gates checked; bouwchat re-checked 130470→105741, 130453→105724). The other two directions: 27 Dec 2026.
 	ROGUE = {
 		-- Combat (band 2): Mobalytics "Rogue Leveling Guide" by Djexde (12 Nov 2026), 16/35/0; his Combat guide of
 		-- 5 Nov gives the same order.
@@ -528,6 +553,34 @@ local ORDERS = {
 			S(105713, 14113, "Improved Poisons", 5),
 			S(105709, 399956, "Mutilate", 1),
 			S(105760, 14057, "Opportunity", 4),
+		} },
+		-- Subtlety (band 3): 7/13/31. 27 Dec 2026: round A2 and Rob's own screenshot of the page's Talent Order agree on every
+		-- level (via Sparring 27-12); ids, gates, prerequisites GEMETEN in DB2 71619.
+		[3] = { source = "Wowhead, Subtlety levelling guide by warstry (24 Dec 2026)",
+			note = "The guides differ a lot for Subtlety; timesaver.gg mixes in much more Combat and has no Death Mark. Most guides level as Combat.", steps = {
+			S(105741, 13732, "Efficient Strikes", 2),
+			S(105723, 14144, "Remorseless Attacks", 2),
+			S(105760, 14057, "Opportunity", 5),
+			S(105745, 14082, "Dirty Deeds", 2),
+			S(105756, 13975, "Camouflage", 3),
+			S(105752, 14171, "Serrated Blades", 3),
+			S(105743, 14183, "Premeditation", 1),
+			S(105755, 13976, "Initiative", 1),
+			S(105754, 14278, "Ghostly Strike", 1),
+			S(105755, 13976, "Initiative", 3),
+			S(105753, 13981, "Elusiveness", 2),
+			S(105748, 16511, "Hemorrhage", 1),
+			S(105746, 14185, "Preparation", 1),
+			S(105757, 1224782, "Dirty Tricks", 2),
+			S(110867, 1310728, "Quick Getaway", 1),
+			S(105750, 1329286, "Boot Knife", 5),
+			S(110866, 1316709, "Death Mark", 1),
+			S(105708, 14162, "Coup de Grace", 3),
+			S(105722, 14138, "Malice", 5),
+			S(105738, 13713, "Deflection", 3),
+			S(113398, 13712, "Lightning Reflexes", 2),
+			S(105735, 14251, "Riposte", 1),
+			S(105736, 13742, "Endurance", 2),
 		} },
 	},
 	-- Priest, tree 1114 (mh-research 21 Nov 2026, DB2 71037; tab 1 Discipline, 2 Holy, 3 Shadow; edges and row gates

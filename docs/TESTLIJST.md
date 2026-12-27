@@ -39,8 +39,7 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 - [ ] Open MH. Op de startpagina staat links, boven je level, een knop Talents. Klik erop. Bovenaan kies je wat je wilt spelen, daaronder staat de hele
       volgorde: DONE is wat je hebt, NOW is wat nu komt (goud), LATER komt daarna. Klopt DONE met wat je echt hebt?
 - [ ] Klik op die pagina een andere richting aan (en zet hem daarna terug). De lijst verandert mee. Een Druid heeft ook een knop voor de beer.
-- [ ] Kies op een Shaman Elemental (of op een Rogue Subtlety). MH zegt eerlijk dat er nog geen volgorde is, en voor welke richtingen wel.
-- [ ] Nieuwe volgordes: Fury, Marksmanship, Survival, Assassination, Arcane, Fire, Demonology. Kies er een op een character met die class. Er staat een lijst,
+- [ ] Nieuwe volgordes: Fury, Marksmanship, Survival, Assassination, Subtlety, Elemental, Arcane, Fire, Demonology. Kies er een op een character met die class. Er staat een lijst,
       met onderaan de bron. Kun je het talent bij NOW in het spel ook echt kiezen?
 - [ ] Hunter, richting Marksmanship: boven de lijst staat een zin dat deze volgorde Sniper Shot overslaat en dat de meeste andere sites het wel nemen.
 - [ ] Holy Paladin of Discipline Priest: onder level 40 zie je de levelvolgorde (Retribution of Shadow), vanaf 40 de healervolgorde.
