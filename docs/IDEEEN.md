@@ -3966,5 +3966,5 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
 - Rob zegt:      JA, 27 dec 2026, via Sparring 27-12, letterlijk: *"Ja, dat is een goed idee. Laten we het doen."* (vraag: "Zal ik de
                  Bouwchat na B en A deze drie stappen laten bouwen, met het kaartje bij een nieuw level standaard aan?")
 - Stand:         27 dec stap 1 (pagina Talents), stap 2 (kaartje) en de eerlijke regel GEBOUWD, alleen op main, niet in het spel gezien.
-                 Stap 3 loopt: volgordes zoeken voor Fury, Marksmanship, Survival, Assassination, Subtlety, Elemental, Arcane, Fire en
-                 Demonology (en Holy Paladin en Discipline als er een goede bron is). Geen goede bron = de eerlijke regel blijft.
+                 Stap 3 GEBOUWD, ook alleen op main: negen volgordes erbij (Fury, Marksmanship, Survival, Assassination, Arcane, Fire,
+                 Demonology, Holy Paladin, Discipline). Subtlety en Elemental wachten op een keuze; daar blijft de eerlijke regel.

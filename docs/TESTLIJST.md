@@ -39,7 +39,10 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 - [ ] Open MH. Op de startpagina staat links, boven je level, een knop Talents. Klik erop. Bovenaan kies je wat je wilt spelen, daaronder staat de hele
       volgorde: DONE is wat je hebt, NOW is wat nu komt (goud), LATER komt daarna. Klopt DONE met wat je echt hebt?
 - [ ] Klik op die pagina een andere richting aan (en zet hem daarna terug). De lijst verandert mee. Een Druid heeft ook een knop voor de beer.
-- [ ] Kies op een Warrior Fury. MH zegt eerlijk dat er nog geen volgorde is, en voor welke richtingen wel.
+- [ ] Kies op een Shaman Elemental (of op een Rogue Subtlety). MH zegt eerlijk dat er nog geen volgorde is, en voor welke richtingen wel.
+- [ ] Nieuwe volgordes: Fury, Marksmanship, Survival, Assassination, Arcane, Fire, Demonology. Kies er een op een character met die class. Er staat een lijst,
+      met onderaan de bron. Kun je het talent bij NOW in het spel ook echt kiezen?
+- [ ] Holy Paladin of Discipline Priest: onder level 40 zie je de levelvolgorde (Retribution of Shadow), vanaf 40 de healervolgorde.
 - [ ] Typ `/mh talent card test`. Links op het scherm komt een kaartje "New point: put it in ...". Je kunt het verslepen, en de knop opent de pagina.
 - [ ] Ga een level omhoog met een vrij talentpunt. Het kaartje komt vanzelf, na het gevecht en niet in een dungeon. Geef je het punt uit, dan gaat het weg.
       Kwam het niet? Typ `/mh talent card` en stuur een screenshot: daar staat de reden.

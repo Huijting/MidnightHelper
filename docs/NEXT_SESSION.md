@@ -16,8 +16,14 @@
   startpagina, op de plek waar anders Back staat. (2) Kaartje bij een nieuw level (`CardAsk` > `CardRun`), schakelaar `FTCARD_SW`, standaard aan, via `ns.WhenCalm`;
   `/mh talent card` en `/mh talent card test`. (3) Geen volgorde = dat zeggen, in Do this now en op de pagina, alleen bij een vrij punt; het kaartje blijft dan weg.
   MH opent Blizzards talentvenster nergens. Vertalingen van ons. Offline getest (alle 27 richtingen, kaartje, pagina), niet in het spel gezien.
-  AFGELEID: het nieuwe punt kan iets later komen dan het level, dus het kaartje kijkt vier keer (2 s, dan elke 3 s). OPEN: negen richtingen zonder volgorde
-  (Fury, Marksmanship, Survival, Assassination, Subtlety, Elemental, Arcane, Fire, Demonology); onderzoek met ronde A en B volgt.
+  AFGELEID: het nieuwe punt kan iets later komen dan het level, dus het kaartje kijkt vier keer (2 s, dan elke 3 s). 
+- **Klus C stap 3: negen volgordes erbij** (`docs/forever/TALENT_ORDER_{A,B}{1,2,3}_*_2026-12-27.md`): Fury, Marksmanship, Survival, Assassination, Arcane, Fire,
+  Demonology, Holy Paladin, Discipline. GEMETEN: ronde A en B hebben bij acht precies dezelfde lijst (script vergeleek ze), id's/rijen/voorwaarden kloppen in DB2 71619.
+  Arcane komt alleen uit ronde A (Wowhead), een tweede site eindigt op dezelfde rangen. Holy en Discipline zijn healer-sets: onder 40 blijft de levelvolgorde
+  (Retribution, Shadow), vanaf 40 of met "I heal dungeons from the start" de healervolgorde. `FTALENT_HEAL_NOORDER` komt nu nergens meer langs.
+  OPEN 1: Subtlety en Elemental, de rondes kozen een andere bron; ligt bij Sparring, tot dan de eerlijke regel. OPEN 2, VÓÓR EEN RELEASE: zes nieuwe volgordes komen van
+  timesaver.gg (verkoopt boosts; voorwaarden: "personal, non-commercial use", zegt niets over builds); twee oudere volgordes in MH noemen die site al. Rob moet weten dat we ze
+  noemen. guildorder.com verbiedt overnemen en is NIET gebruikt. OPEN 3: Blizzard kondigt class-wijzigingen in januari aan, dan opnieuw nalopen.
 - **`tools/fcq_check` hersteld**: hij gaf 170 fouten doordat de testomgeving geen `unpack` kende (het spel wel). Nu 0 fouten op 1,1 miljoen stappen, en
   elke class draait apart naast de andere: 73 in plaats van 248 seconden.
 
