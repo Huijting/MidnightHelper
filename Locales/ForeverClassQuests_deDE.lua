@@ -3035,6 +3035,22 @@ for k, v in pairs({
 	-- 22 Nov 2026: added to the talent line (no button any more); %s = the player's own key.
 	FTALENT_KEY_FMT = "Talente öffnest du mit %s.",
 	FTALENT_KEY_NONE = "Keine Taste öffnet die Talente: leg eine fest oder nimm die Talente-Schaltfläche des Spiels.",
+	-- 27 Dec 2026: the Talents page and the card at a new level (ForeverTalentNext.lua, ForeverOverview.lua).
+	FTPAGE_TIP = "Die ganze Talent-Reihenfolge für das, was du spielen willst: was du hast, was jetzt kommt und was später kommt.",
+	FTPAGE_ORDER_FMT = "Talent-Reihenfolge: %s",
+	FTPAGE_STAND_FMT = "%d von %d Schritten fertig. Freie Talentpunkte: %d.",
+	FTPAGE_POINT_FMT = "Punkt %d",
+	FTPAGE_POINTS_FMT = "Punkte %d bis %d",
+	FTPAGE_ALLDONE = "Du hast alle Schritte dieser Reihenfolge.",
+	FTPAGE_UNREAD = "MH kann deine Talente gerade nicht lesen und weiß deshalb nicht, welche Schritte du schon hast.",
+	FTPAGE_NOORDER_FMT = "MH hat noch keine Talent-Reihenfolge für %s. MH zeigt nur eine Reihenfolge aus einer guten Quelle.",
+	FTPAGE_HAVE_FMT = "Für deine Klasse hat MH eine Reihenfolge für: %s.",
+	FTPAGE_SOURCE_FMT = "Reihenfolge von: %s.",
+	FTALENT_NOORDER_FMT = "Du hast einen freien Talentpunkt. MH hat noch keine Talent-Reihenfolge für %s, also entscheidest du selbst.",
+	FTCARD_PUT_FMT = "Neuer Punkt: Setz ihn in %s",
+	FTCARD_BTN = "Ganze Reihenfolge",
+	FTCARD_SW = "Karte mit deinem nächsten Talent bei einer neuen Stufe",
+	FTCARD_SW_DESC = "Bei einer neuen Stufe sagt eine kleine Karte, in welches Talent dein neuer Punkt kommt, aus der Reihenfolge für deine gewählte Richtung. Nur wenn du wirklich einen freien Punkt hast, und nie im Kampf oder in einem Dungeon: dann wartet sie. Sie verschwindet, wenn du den Punkt ausgibst. Aus: keine Karte.",
 	-- 22 Nov 2026: where you get a reagent (ForeverReagentSource.lua). Seller, zone + distance; profession; seller. Our own translation, not reviewed by a native speaker.
 	FSRC_BUY_FMT = "MH: Verkauft von %s (%s)",
 	FSRC_GATHER_FMT = "MH: Gesammelt mit %s",

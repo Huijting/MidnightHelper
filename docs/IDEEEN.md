@@ -3954,3 +3954,17 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
 - Stand:         GEBOUWD 27 dec, alleen op main, niet in het spel gezien. De tip staat bij de class quest zelf (kaartje, Do this now,
                  pagina Class quests) en alleen als de client zegt dat het filter uit staat EN dat de quest grijs is. Hij zegt "kan",
                  nooit dat dit de oorzaak is. `/mh classquest` print de beslissing en de reden.
+
+### Forever: talenten makkelijker te vinden (pagina, kaartje bij een nieuw level, ontbrekende volgordes)
+- Voor wie:      wie levelt en niet weet waar het talentpunt in moet
+- Moment:        bij een nieuw level, en als je zelf de hele volgorde wilt zien
+- Spel:          Forever
+- Bron:          Forever-vragenlijst, 26 dec 2026 (Druid, level 40-59, cijfer 5), letterlijk: "I am looking leveling talents for all my
+                 characters, midnight helper should suggest talent build, every time you lvl up it should show, where to put talents,
+                 first ofc it ask what you wana be, healer/dps/tank/melee or caster"
+- Bouwt op:      `Modules/ForeverTalentNext.lua` (ORDERS, de regel in Do this now, de gouden rand) en `Modules/ForeverDirection.lua`
+- Rob zegt:      JA, 27 dec 2026, via Sparring 27-12, letterlijk: *"Ja, dat is een goed idee. Laten we het doen."* (vraag: "Zal ik de
+                 Bouwchat na B en A deze drie stappen laten bouwen, met het kaartje bij een nieuw level standaard aan?")
+- Stand:         27 dec stap 1 (pagina Talents), stap 2 (kaartje) en de eerlijke regel GEBOUWD, alleen op main, niet in het spel gezien.
+                 Stap 3 loopt: volgordes zoeken voor Fury, Marksmanship, Survival, Assassination, Subtlety, Elemental, Arcane, Fire en
+                 Demonology (en Holy Paladin en Discipline als er een goede bron is). Geen goede bron = de eerlijke regel blijft.

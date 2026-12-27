@@ -402,6 +402,10 @@ function ns.ForeverDirectionChanged()
 	if ns.ForeverBlockDirectionChanged then
 		pcall(ns.ForeverBlockDirectionChanged)
 	end
+	-- 27 Dec 2026: the Talents page and the level card follow it too (ForeverTalentNext.lua).
+	if ns.ForeverTalentCardRefresh then
+		pcall(ns.ForeverTalentCardRefresh)
+	end
 end
 
 local laterThisSession = false

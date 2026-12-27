@@ -11,6 +11,13 @@
 - **A, goudquest van de week "In Demand": alleen de METING gebouwd** in `/mh week` (`InDemandProbe`, ook in `ns.db.foreverWeekDump.inDemand`). De speler
   ziet nog niets. Vier quest-id's GEMETEN op Wowhead; of de client zegt welke actief is, weten we pas na Robs test bij Pix Xizzix in Booty Bay. Opties
   en advies liggen bij Sparring 27-12.
+- **Klus C, talenten makkelijker te vinden: stap 1, 2 en de eerlijke regel GEBOUWD** (*"Ja, dat is een goed idee. Laten we het doen."*). Alles leest dezelfde
+  `ORDERS` in `ForeverTalentNext.lua`. (1) Pagina Talents onder Your class (`BuildTalentsPage`/`FillTalentsPage`, `ns.ForeverTalentPage`), met een knop links op de
+  startpagina, op de plek waar anders Back staat. (2) Kaartje bij een nieuw level (`CardAsk` > `CardRun`), schakelaar `FTCARD_SW`, standaard aan, via `ns.WhenCalm`;
+  `/mh talent card` en `/mh talent card test`. (3) Geen volgorde = dat zeggen, in Do this now en op de pagina, alleen bij een vrij punt; het kaartje blijft dan weg.
+  MH opent Blizzards talentvenster nergens. Vertalingen van ons. Offline getest (alle 27 richtingen, kaartje, pagina), niet in het spel gezien.
+  AFGELEID: het nieuwe punt kan iets later komen dan het level, dus het kaartje kijkt vier keer (2 s, dan elke 3 s). OPEN: negen richtingen zonder volgorde
+  (Fury, Marksmanship, Survival, Assassination, Subtlety, Elemental, Arcane, Fire, Demonology); onderzoek met ronde A en B volgt.
 - **`tools/fcq_check` hersteld**: hij gaf 170 fouten doordat de testomgeving geen `unpack` kende (het spel wel). Nu 0 fouten op 1,1 miljoen stappen, en
   elke class draait apart naast de andere: 73 in plaats van 248 seconden.
 

@@ -3039,6 +3039,22 @@ FDG_BMAW_9_D1 = "Редкий противник: бывает не всегда
 	-- 22 Nov 2026: added to the talent line (no button any more); %s = the player's own key.
 	FTALENT_KEY_FMT = "Таланты открываются клавишей %s.",
 	FTALENT_KEY_NONE = "Для талантов не назначена клавиша: назначьте ее или нажмите кнопку талантов в игре.",
+	-- 27 Dec 2026: the Talents page and the card at a new level (ForeverTalentNext.lua, ForeverOverview.lua).
+	FTPAGE_TIP = "Весь порядок талантов для того, как вы хотите играть: что у вас есть, что идет сейчас и что будет позже.",
+	FTPAGE_ORDER_FMT = "Порядок талантов: %s",
+	FTPAGE_STAND_FMT = "Готово шагов: %d из %d. Неиспользованных очков талантов: %d.",
+	FTPAGE_POINT_FMT = "очко %d",
+	FTPAGE_POINTS_FMT = "очки с %d по %d",
+	FTPAGE_ALLDONE = "У вас есть все шаги этого порядка.",
+	FTPAGE_UNREAD = "MH сейчас не может прочитать ваши таланты, поэтому не знает, какие шаги у вас уже есть.",
+	FTPAGE_NOORDER_FMT = "Для направления «%s» у MH пока нет порядка талантов. MH показывает только порядок из надежного источника.",
+	FTPAGE_HAVE_FMT = "Для вашего класса у MH есть порядок для: %s.",
+	FTPAGE_SOURCE_FMT = "Источник порядка: %s.",
+	FTALENT_NOORDER_FMT = "У вас есть неиспользованное очко таланта. Для направления «%s» у MH пока нет порядка талантов, так что выбор за вами.",
+	FTCARD_PUT_FMT = "Новое очко: вложите его в %s",
+	FTCARD_BTN = "Весь порядок",
+	FTCARD_SW = "Карточка со следующим талантом на новом уровне",
+	FTCARD_SW_DESC = "На новом уровне маленькая карточка подсказывает, в какой талант вложить новое очко, по порядку для выбранного направления. Только если у вас действительно есть неиспользованное очко, и никогда в бою или в подземелье: тогда она ждет. Она исчезает, когда вы потратите очко. Выкл.: без карточки.",
 	-- 22 Nov 2026: where you get a reagent (ForeverReagentSource.lua). Seller, zone + distance; profession; seller. Our own translation, not reviewed by a native speaker.
 	FSRC_BUY_FMT = "MH: Продает %s (%s)",
 	FSRC_GATHER_FMT = "MH: Добывается профессией «%s»",

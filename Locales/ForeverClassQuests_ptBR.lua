@@ -955,6 +955,22 @@ for k, v in pairs({
 	-- 22 Nov 2026: added to the talent line (no button any more); %s = the player's own key.
 	FTALENT_KEY_FMT = "Abra os talentos com %s.",
 	FTALENT_KEY_NONE = "Nenhuma tecla abre os talentos: defina uma ou use o botão de talentos do jogo.",
+	-- 27 Dec 2026: the Talents page and the card at a new level (ForeverTalentNext.lua, ForeverOverview.lua).
+	FTPAGE_TIP = "Toda a ordem de talentos para o que você quer jogar: o que você tem, o que vem agora e o que vem depois.",
+	FTPAGE_ORDER_FMT = "Ordem de talentos: %s",
+	FTPAGE_STAND_FMT = "%d de %d etapas feitas. Pontos de talento não usados: %d.",
+	FTPAGE_POINT_FMT = "ponto %d",
+	FTPAGE_POINTS_FMT = "pontos %d a %d",
+	FTPAGE_ALLDONE = "Você tem todas as etapas desta ordem.",
+	FTPAGE_UNREAD = "O MH não consegue ler os seus talentos agora, então não sabe quais etapas você já tem.",
+	FTPAGE_NOORDER_FMT = "O MH ainda não tem uma ordem de talentos para %s. O MH só mostra uma ordem que vem de uma boa fonte.",
+	FTPAGE_HAVE_FMT = "Para a sua classe, o MH tem uma ordem para: %s.",
+	FTPAGE_SOURCE_FMT = "Ordem de: %s.",
+	FTALENT_NOORDER_FMT = "Você tem um ponto de talento não usado. O MH ainda não tem uma ordem de talentos para %s, então esta escolha é sua.",
+	FTCARD_PUT_FMT = "Ponto novo: coloque em %s",
+	FTCARD_BTN = "Ordem completa",
+	FTCARD_SW = "Cartão com o seu próximo talento em um novo nível",
+	FTCARD_SW_DESC = "Em um novo nível, um cartão pequeno diz em qual talento vai o seu ponto novo, pela ordem do caminho que você escolheu. Só quando você tem mesmo um ponto não usado, e nunca em combate ou em uma masmorra: aí ele espera. Ele some quando você gasta o ponto. Desligado: sem cartão.",
 	-- 22 Nov 2026: where you get a reagent (ForeverReagentSource.lua). Seller, zone + distance; profession; seller. Our own translation, not reviewed by a native speaker.
 	FSRC_BUY_FMT = "MH: Vendido por %s (%s)",
 	FSRC_GATHER_FMT = "MH: Coletado com %s",

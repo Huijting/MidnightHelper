@@ -5530,6 +5530,22 @@ ns._mhLocales.nlNL = {
 	-- 22 Nov 2026: added to the talent line (no button any more); %s = the player's own key.
 	FTALENT_KEY_FMT = "Open Talents met %s.",
 	FTALENT_KEY_NONE = "Geen toets opent Talents: stel er een in, of gebruik de Talents-knop van het spel.",
+	-- 27 Dec 2026: the Talents page and the card at a new level (ForeverTalentNext.lua, ForeverOverview.lua).
+	FTPAGE_TIP = "De hele talentvolgorde voor wat je wilt spelen: wat je hebt, wat nu komt en wat later komt.",
+	FTPAGE_ORDER_FMT = "Talentvolgorde: %s",
+	FTPAGE_STAND_FMT = "%d van %d stappen klaar. Ongebruikte talentpunten: %d.",
+	FTPAGE_POINT_FMT = "punt %d",
+	FTPAGE_POINTS_FMT = "punt %d tot %d",
+	FTPAGE_ALLDONE = "Je hebt alle stappen van deze volgorde.",
+	FTPAGE_UNREAD = "MH kan je talents nu niet lezen, dus hij weet niet welke stappen je al hebt.",
+	FTPAGE_NOORDER_FMT = "MH heeft nog geen talentvolgorde voor %s. MH laat alleen een volgorde zien die uit een goede bron komt.",
+	FTPAGE_HAVE_FMT = "Voor jouw class heeft MH wel een volgorde voor: %s.",
+	FTPAGE_SOURCE_FMT = "Volgorde van: %s.",
+	FTALENT_NOORDER_FMT = "Je hebt een ongebruikt talentpunt. MH heeft nog geen talentvolgorde voor %s, dus deze keuze is aan jou.",
+	FTCARD_PUT_FMT = "Nieuw punt: zet het in %s",
+	FTCARD_BTN = "Hele volgorde",
+	FTCARD_SW = "Kaartje met je volgende talent bij een nieuw level",
+	FTCARD_SW_DESC = "Bij een nieuw level zegt een klein kaartje in welk talent je nieuwe punt gaat, uit de volgorde voor de richting die je koos. Alleen als je echt een ongebruikt punt hebt, en nooit in een gevecht of een dungeon: dan wacht het. Het gaat weg als je het punt uitgeeft. Uit: geen kaartje.",
 	-- 22 Nov 2026: where you get a reagent (ForeverReagentSource.lua). Seller, zone + distance; profession; seller.
 	FSRC_BUY_FMT = "MH: Te koop bij %s (%s)",
 	FSRC_GATHER_FMT = "MH: Te verzamelen met %s",

@@ -729,16 +729,24 @@ end
 
 --- The decision: { free, step, cur, max, name, order, band, src, why }.
 --- ignoreFree (14 Dec 2026, "/mh talent glow test"): name the next step even without an unused point.
-function ns.ForeverTalentNextState(ignoreFree)
+--- ignoreSwitch (27 Dec 2026): the Talents page and the level card do not follow the switch of the Do this now line.
+function ns.ForeverTalentNextState(ignoreFree, ignoreSwitch)
 	local st = {}
-	if not ns.IsForeverTalentNextOn() then
+	if not ignoreSwitch and not ns.IsForeverTalentNextOn() then
 		st.why = "switched off (Quiet helpers)"
 		return st
 	end
 	local order, band, src, cls = Order()
 	st.band, st.src, st.class = band, src, cls
 	if not order then
+		-- 27 Dec 2026: say so instead of staying silent (ForeverTalentNextLine), but only with a free point
+		st.noOrder = true
 		st.why = "no talent order for this class and tree yet"
+		local cfg = Config(TREE[cls])
+		if cfg then
+			st.config = cfg
+			st.free = FreePoints(cfg, TREE[cls])
+		end
 		return st
 	end
 	st.order = order
@@ -814,12 +822,88 @@ local function KeySentence()
 	return ns:L("FTALENT_KEY_FMT"):format(key)
 end
 
+--- 27 Dec 2026 (Rob via Sparring 27-12: "Ja, dat is een goed idee. Laten we het doen."; a player in the Forever survey
+--- looked for a talent build and never found this): the whole order for the Talents page (ForeverOverview.lua). Same
+--- ORDERS, same Order() and same next step as the Do this now line; its switch and a free point do not matter here.
+--- @return { title, chosen, order, src, free, readable, done, total, index, rows = { { name, spell, have, to, from, till, state } }, others }
+function ns.ForeverTalentPage()
+	local order, band, src, cls = Order()
+	local function TreeTitle(b, isBear)
+		local n = ns.ForeverSpecName and ns.ForeverSpecName(cls, b) or ("#" .. tostring(b))
+		return isBear and ns:L("FDIR_DRUID_BEAR_FMT"):format(n) or n
+	end
+	local byClass = ORDERS[cls] or {}
+	local page = { order = order, src = src, band = band, rows = {}, others = {}, done = 0, total = 0,
+		title = TreeTitle(band, order ~= nil and order == byClass.bear) }
+	if not order then
+		for b = 1, 3 do
+			if byClass[b] then
+				page.others[#page.others + 1] = TreeTitle(b)
+			end
+		end
+	end
+	local st = ns.ForeverTalentNextState(true, true)
+	page.free, page.why = st.free, st.why
+	if not order then
+		return page
+	end
+	page.total = #order.steps
+	page.readable = st.config ~= nil
+	local level = UnitLevel and UnitLevel("player") or 0
+	local point, reached = 0, {}
+	for i, s in ipairs(order.steps) do
+		local have
+		if st.config then
+			have = Ranks(st.config, s.node)
+			if have == nil then
+				page.readable = false
+			end
+		end
+		local from = point + 1
+		point = point + math.max(1, s.to - (reached[s.node] or 0))
+		reached[s.node] = s.to
+		local row = { name = SpellName(s.spell, s.name), spell = s.spell, have = have and math.min(have, s.to), to = s.to,
+			from = from, till = point, state = "later" }
+		if have and have >= s.to then
+			row.state = "done"
+			page.done = page.done + 1
+		end
+		page.rows[i] = row
+	end
+	page.index = st.step and st.index or nil
+	if not page.index and not st.config and level < 10 then
+		page.index = 1 -- no points yet: the order starts at its first step
+	end
+	if page.index and page.rows[page.index] then
+		page.rows[page.index].state = "now"
+	end
+	return page
+end
+
+--- The sentence that belongs to where the order came from (healer, no direction), or nil.
+local function SourceHint(src)
+	if src == "healer, under 40: levelling tree" then
+		-- 1 Dec 2026 (B): the explanation where the talent advice is, with the switch's name
+		return ns:L("FTALENT_HEAL_LEVEL")
+	elseif src == "healer, no healer order yet: levelling tree" then
+		return ns:L("FTALENT_HEAL_NOORDER")
+	elseif src ~= "your direction" then
+		return ns:L("FTALENT_NO_DIR")
+	end
+	return nil
+end
+ns.ForeverTalentSourceHint = SourceHint
+
 --- The Do this now line, or nil. Second value: the spell id (for the tooltip).
 function ns.ForeverTalentNextLine()
 	if InCombatLockdown and InCombatLockdown() then
 		return nil
 	end
 	local ok, st = pcall(ns.ForeverTalentNextState)
+	if ok and type(st) == "table" and st.noOrder and (st.free or 0) > 0 then
+		local tree = ns.ForeverSpecName and ns.ForeverSpecName(st.class, st.band) or "?"
+		return ns:L("FTALENT_NOORDER_FMT"):format(tree) .. " " .. KeySentence()
+	end
 	if not (ok and type(st) == "table" and st.step) then
 		return nil
 	end
@@ -836,13 +920,9 @@ function ns.ForeverTalentNextLine()
 	else
 		s = ns:L("FTALENT_NEXT_FMT"):format(link, st.cur + 1, st.max)
 	end
-	if st.src == "healer, under 40: levelling tree" then
-		-- 1 Dec 2026 (B): the explanation where the talent advice is, with the switch's name
-		s = s .. " " .. ns:L("FTALENT_HEAL_LEVEL")
-	elseif st.src == "healer, no healer order yet: levelling tree" then
-		s = s .. " " .. ns:L("FTALENT_HEAL_NOORDER")
-	elseif st.src ~= "your direction" then
-		s = s .. " " .. ns:L("FTALENT_NO_DIR")
+	local hint = SourceHint(st.src)
+	if hint then
+		s = s .. " " .. hint
 	end
 	return s .. " " .. KeySentence(), st.step.spell
 end
@@ -1034,16 +1114,264 @@ local function GlowSlash(arg)
 	print(("  PlayerSpellsFrame: %s, shown: %s, TalentsFrame: %s, GetTalentButtonByNodeID: %s"):format(
 		f and "yes" or "no", tostring(f and f.IsShown and f:IsShown() or false), tf and "yes" or "no",
 		(tf and type(tf.GetTalentButtonByNodeID) == "function") and "yes" or "no"))
+	if not (f and f.IsShown and f:IsShown()) then
+		-- 27 Dec 2026: with CharacterScape on, its own talent tree opens instead (AFGELEID from its code)
+		print("  the game's own talent window is not open. The edge only shows there, not in the talent window of another"
+			.. " addon (CharacterScape has one).")
+	end
 	print("  edge: " .. tostring(glowWhy) .. (glowPath and (" (found via " .. glowPath .. ")") or ""))
 	if type(ns.db) == "table" then
 		ns.db.foreverTalentGlowProbe = { why = glowWhy, path = glowPath, at = time and time() or nil }
 	end
 end
 
---- /mh talent [glow | glow test]: what MH reads, which order, and why this talent (or why nothing).
+--------------------------------------------------------------------------------
+-- 27 Dec 2026 (Rob via Sparring 27-12: "Ja, dat is een goed idee. Laten we het doen."): a small card at a NEW LEVEL with
+-- the talent the new point goes in. Only when a point is really free and MH has an order; after a fight and outside
+-- dungeons (ns.WhenCalm, Samtat's complaint of 6 and 12 Dec). It goes away by itself when the point is spent. Own switch
+-- in Quiet helpers (FTCARD_SW), on by default: ns.db.foreverTalentCard ~= false. It never opens Blizzard's talent window.
+-- /mh talent card = the decision and why; /mh talent card test = the same road without a free point.
+--------------------------------------------------------------------------------
+local CARD_W, CARD_ICON, CARD_LEFT = 340, 40, 62
+local CARD_TRIES, CARD_RETRY_S = 4, 3 -- the new point can arrive a moment after the level (AFGELEID)
+local card, cardFree
+local cardWhy = "no new level yet this session"
+
+function ns.IsForeverTalentCardOn()
+	return not (type(ns.db) == "table" and ns.db.foreverTalentCard == false)
+end
+
+function ns.SetForeverTalentCard(on)
+	if type(ns.db) ~= "table" then
+		return
+	end
+	-- plain branches (lint [29])
+	if on then
+		ns.db.foreverTalentCard = nil
+	else
+		ns.db.foreverTalentCard = false
+		if card then
+			card:Hide()
+		end
+	end
+end
+
+--- The state to show, or nil + why not.
+local function CardDecide(ignoreFree)
+	if not ns.IsForeverTalentCardOn() then
+		return nil, "switched off (Quiet helpers)"
+	end
+	local ok, st = pcall(ns.ForeverTalentNextState, ignoreFree, true)
+	if not (ok and type(st) == "table") then
+		return nil, "error: " .. tostring(st)
+	end
+	if not st.step then
+		return nil, tostring(st.why), st.free == 0
+	end
+	return st, tostring(st.why)
+end
+
+local function CardBuild()
+	if card then
+		return card
+	end
+	local f = CreateFrame("Frame", "MidnightHelperForeverTalentCard", UIParent, "BackdropTemplate")
+	if ns.RegisterMidnightDialogPopup then
+		ns.RegisterMidnightDialogPopup(f) -- Shift+scroll = size (every MH window), Escape closes
+	end
+	if ns.AttachSwitchOff then ns.AttachSwitchOff(f, { quiet = "FTCARD_SW" }) end -- right-click: switch this off
+	f:SetSize(CARD_W, 130)
+	f:SetFrameStrata("MEDIUM")
+	f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = ns.EdgeSize() })
+	local pos = type(ns.db) == "table" and ns.db.foreverTalentCardPos
+	if type(pos) == "table" and pos[1] then
+		f:SetPoint(pos[1], UIParent, pos[2] or pos[1], pos[3] or 0, pos[4] or 0)
+	else
+		f:SetPoint("LEFT", UIParent, "LEFT", 40, -100) -- under the class quest card's first place
+	end
+	f:EnableMouse(true)
+	f:SetMovable(true)
+	f:SetClampedToScreen(true)
+	f:RegisterForDrag("LeftButton")
+	f:SetScript("OnDragStart", f.StartMoving)
+	f:SetScript("OnDragStop", function(self)
+		self:StopMovingOrSizing()
+		if type(ns.db) == "table" then
+			local p, _, rp, x, y = self:GetPoint(1)
+			ns.db.foreverTalentCardPos = { p, rp, x, y }
+		end
+	end)
+	local Style = ns.ForeverStyle
+	local t = Style.T()
+	local r, g, b = Style.Accent()
+	f.icon = Style.SpellButton(f, CARD_ICON)
+	f.icon:SetPoint("TOPLEFT", 12, -12)
+	local function line(role, size, color, w)
+		local fs = Style.Text(f, role, size, color)
+		fs._mhSkinned = true -- its own font and colour: the window skin leaves it alone
+		fs:SetJustifyV("TOP")
+		fs:SetWidth(w)
+		return fs
+	end
+	f.head = line("head2", 13, { r, g, b }, CARD_W - CARD_LEFT - 32) -- free of the cross
+	f.title = line("head2", 18, t.gold, CARD_W - CARD_LEFT - 12)
+	f.body = line("text", 14, t.text, CARD_W - 24)
+	local close = CreateFrame("Button", nil, f, "UIPanelCloseButton")
+	close:SetPoint("TOPRIGHT", 2, 2)
+	close:SetScale(0.8)
+	f.go = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+	f.go:SetSize(130, 22)
+	f.go:SetPoint("BOTTOMRIGHT", -10, 10)
+	f.go:SetText(ns:L("FTCARD_BTN"))
+	f.go:SetScript("OnClick", function()
+		if ns.ShowForeverOverviewPage then
+			ns.ShowForeverOverviewPage("talents")
+		end
+	end)
+	function f:Fit()
+		self.head:ClearAllPoints()
+		self.head:SetPoint("TOPLEFT", CARD_LEFT, -12)
+		local y = 12 + (self.head:GetStringHeight() or 13) + 2
+		self.title:ClearAllPoints()
+		self.title:SetPoint("TOPLEFT", CARD_LEFT, -y)
+		y = math.max(y + (self.title:GetStringHeight() or 18), 12 + CARD_ICON) + 10
+		self.body:ClearAllPoints()
+		self.body:SetPoint("TOPLEFT", 12, -y)
+		y = y + (self.body:GetStringHeight() or 14) + 8
+		local label = self.go:GetFontString()
+		self.go:SetWidth(math.max(130, (label and label:GetStringWidth() or 0) + 24))
+		self:SetHeight(y + 22 + 10)
+	end
+	Style.SkinOnShow(f)
+	-- After the skin: its first pass draws a gold border, its late pass (0.1 s) sets the fonts again.
+	f:HookScript("OnShow", function(self)
+		self:SetBackdropBorderColor(r, g, b, 1)
+		self:Fit()
+		C_Timer.After(0.15, function()
+			if self:IsShown() then
+				self:Fit()
+			end
+		end)
+	end)
+	f:Hide()
+	card = f
+	return f
+end
+
+local function CardFill(st)
+	local f = CardBuild()
+	f.icon.tipSpell = st.step.spell
+	local Style = ns.ForeverStyle
+	f.icon.tex:SetTexture(Style.SpellIcon and Style.SpellIcon(st.step.spell) or 134400)
+	local level = ns:L("FOV_LEVEL_FMT"):format(UnitLevel("player") or 0)
+	f.head:SetText(ns.UTF8Upper and ns.UTF8Upper(level) or level)
+	f.title:SetText(ns:L("FTCARD_PUT_FMT"):format(st.name))
+	local parts = {}
+	if (st.free or 0) > 1 then
+		parts[1] = ns:L("FTALENT_NEXT_MANY_FMT"):format(st.free, st.name, st.cur + 1, st.max)
+	else
+		parts[1] = ("%d/%d."):format(st.cur + 1, st.max)
+	end
+	parts[#parts + 1] = SourceHint(st.src)
+	parts[#parts + 1] = KeySentence()
+	f.body:SetText(table.concat(parts, " "))
+	f:Fit()
+	return f
+end
+
+local CardAsk -- forward
+
+local function CardRun(ignoreFree, tries)
+	local st, why, noPoint = CardDecide(ignoreFree)
+	if not st then
+		cardWhy = "no card: " .. why
+		if noPoint and tries > 1 and C_Timer and C_Timer.After then
+			C_Timer.After(CARD_RETRY_S, function()
+				CardAsk("a new level", ignoreFree, tries - 1)
+			end)
+		end
+		return
+	end
+	cardFree = ignoreFree
+	CardFill(st):Show()
+	cardWhy = "shown: " .. tostring(st.name) .. " (" .. why .. ")"
+end
+
+CardAsk = function(reason, ignoreFree, tries)
+	local function run()
+		CardRun(ignoreFree, tries or 1)
+	end
+	if not ns.WhenCalm then
+		run()
+	elseif not ns.WhenCalm("talent card", run, "talent card: " .. reason) then
+		cardWhy = reason .. ": waits until you are out of the fight or the dungeon (/mh calm)"
+	end
+end
+
+do
+	local pending = false
+	local function Refresh()
+		pending = false
+		if InCombatLockdown and InCombatLockdown() then
+			return -- PLAYER_REGEN_ENABLED comes back here
+		end
+		if ns.ForeverOverviewRefreshPage then
+			pcall(ns.ForeverOverviewRefreshPage, "talents")
+		end
+		if card and card:IsShown() then
+			local st, why = CardDecide(cardFree)
+			if st then
+				CardFill(st)
+			else
+				card:Hide()
+				cardWhy = "gone: " .. why
+			end
+		end
+	end
+	local function Soon()
+		if not pending and C_Timer and C_Timer.After then
+			pending = true
+			C_Timer.After(0.3, Refresh)
+		end
+	end
+	ns.ForeverTalentCardRefresh = Soon -- a new direction (ForeverDirection.lua)
+	local ev = CreateFrame("Frame")
+	for _, e in ipairs({ "PLAYER_LEVEL_UP", "TRAIT_CONFIG_UPDATED", "TRAIT_TREE_CURRENCY_INFO_UPDATED",
+		"PLAYER_TALENT_UPDATE", "PLAYER_REGEN_ENABLED" }) do
+		pcall(ev.RegisterEvent, ev, e)
+	end
+	ev:SetScript("OnEvent", function(_, event)
+		if event == "PLAYER_LEVEL_UP" and C_Timer and C_Timer.After then
+			C_Timer.After(2, function()
+				CardAsk("a new level", false, CARD_TRIES)
+			end)
+		end
+		Soon()
+	end)
+end
+
+--- /mh talent card [test]
+local function CardSlash(arg)
+	if arg == "card test" then
+		CardAsk("test", true, 1)
+	end
+	print(PREFIX .. "talent card at a new level: " .. (ns.IsForeverTalentCardOn() and "on" or "off") .. " (Quiet helpers).")
+	print("  last time: " .. cardWhy)
+	local st, why = CardDecide(false)
+	print("  a new level now would show: " .. (st and tostring(st.name) or "nothing") .. " - " .. tostring(why))
+	if type(ns.db) == "table" then
+		ns.db.foreverTalentCardProbe = { last = cardWhy, now = why, at = time and time() or nil }
+	end
+end
+
+--- /mh talent [glow | glow test | card | card test]: what MH reads, which order, and why this talent (or why nothing).
 function ns.ForeverTalentSlash(arg)
 	if arg == "glow" or arg == "glow test" then
 		GlowSlash(arg)
+		return
+	end
+	if arg == "card" or arg == "card test" then
+		CardSlash(arg)
 		return
 	end
 	local st = ns.ForeverTalentNextState()

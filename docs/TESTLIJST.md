@@ -35,6 +35,18 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 27 dec (talenten: pagina en kaartje) — FOREVER, `/reload` is genoeg
+- [ ] Open MH. Op de startpagina staat links, boven je level, een knop Talents. Klik erop. Bovenaan kies je wat je wilt spelen, daaronder staat de hele
+      volgorde: DONE is wat je hebt, NOW is wat nu komt (goud), LATER komt daarna. Klopt DONE met wat je echt hebt?
+- [ ] Klik op die pagina een andere richting aan (en zet hem daarna terug). De lijst verandert mee. Een Druid heeft ook een knop voor de beer.
+- [ ] Kies op een Warrior Fury. MH zegt eerlijk dat er nog geen volgorde is, en voor welke richtingen wel.
+- [ ] Typ `/mh talent card test`. Links op het scherm komt een kaartje "New point: put it in ...". Je kunt het verslepen, en de knop opent de pagina.
+- [ ] Ga een level omhoog met een vrij talentpunt. Het kaartje komt vanzelf, na het gevecht en niet in een dungeon. Geef je het punt uit, dan gaat het weg.
+      Kwam het niet? Typ `/mh talent card` en stuur een screenshot: daar staat de reden.
+- [ ] De gouden rand in het talentvenster (`/mh talent glow test`): zet hiervoor eerst CharacterScape UIT, want die heeft een eigen talentvenster en onze
+      rand zoekt alleen het gewone venster van het spel. Polestar en Zygor doen ook iets met dat venster, dus een rand daar hoeft niet van ons te zijn.
+      `/mh talent glow` zegt of het gewone venster open is en of onze rand aan staat.
+
 ## 27 dec (goudquest van de week: eerst meten) — FOREVER, `/reload` is genoeg
 - [ ] Ga naar Pix Xizzix in Booty Bay (de questgever van "In Demand"). Klik hem aan en laat zijn venster open. Typ `/mh week`, en daarna nog een keer.
       Stuur een screenshot van de chat, of doe `/reload` en zeg het: dan lees ik het zelf. MH laat hier nog niets van zien op de startpagina.

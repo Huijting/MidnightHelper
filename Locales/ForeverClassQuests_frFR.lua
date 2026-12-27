@@ -3027,6 +3027,22 @@ for k, v in pairs({
 	-- 22 Nov 2026: added to the talent line (no button any more); %s = the player's own key.
 	FTALENT_KEY_FMT = "Ouvre les talents avec %s.",
 	FTALENT_KEY_NONE = "Aucune touche n'ouvre les talents : attribues-en une ou utilise le bouton des talents du jeu.",
+	-- 27 Dec 2026: the Talents page and the card at a new level (ForeverTalentNext.lua, ForeverOverview.lua).
+	FTPAGE_TIP = "Tout l'ordre des talents pour ce que tu veux jouer : ce que tu as, ce qui vient maintenant et ce qui vient plus tard.",
+	FTPAGE_ORDER_FMT = "Ordre des talents : %s",
+	FTPAGE_STAND_FMT = "%d étapes sur %d faites. Points de talent non utilisés : %d.",
+	FTPAGE_POINT_FMT = "point %d",
+	FTPAGE_POINTS_FMT = "points %d à %d",
+	FTPAGE_ALLDONE = "Tu as toutes les étapes de cet ordre.",
+	FTPAGE_UNREAD = "MH ne peut pas lire tes talents pour l'instant, il ne sait donc pas quelles étapes tu as déjà.",
+	FTPAGE_NOORDER_FMT = "MH n'a pas encore d'ordre de talents pour %s. MH ne montre qu'un ordre qui vient d'une bonne source.",
+	FTPAGE_HAVE_FMT = "Pour ta classe, MH a un ordre pour : %s.",
+	FTPAGE_SOURCE_FMT = "Ordre tiré de : %s.",
+	FTALENT_NOORDER_FMT = "Tu as un point de talent non utilisé. MH n'a pas encore d'ordre de talents pour %s, donc ce choix est le tien.",
+	FTCARD_PUT_FMT = "Nouveau point : mets-le dans %s",
+	FTCARD_BTN = "Tout l'ordre",
+	FTCARD_SW = "Carte avec ton prochain talent à un nouveau niveau",
+	FTCARD_SW_DESC = "À un nouveau niveau, une petite carte dit dans quel talent va ton nouveau point, d'après l'ordre de la voie que tu as choisie. Seulement si tu as vraiment un point non utilisé, et jamais en combat ou dans un donjon : elle attend alors. Elle disparaît quand tu dépenses le point. Désactivé : pas de carte.",
 	-- 22 Nov 2026: where you get a reagent (ForeverReagentSource.lua). Seller, zone + distance; profession; seller. Our own translation, not reviewed by a native speaker.
 	FSRC_BUY_FMT = "MH : Vendu par %s (%s)",
 	FSRC_GATHER_FMT = "MH : Se récolte avec %s",

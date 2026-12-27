@@ -255,6 +255,7 @@ local TABS = {
 local GROUPS = {
 	class = {
 		{ page = "play", key = "FOV_TAB_PLAY", tip = "FOV_TIP_TAB_PLAY" },
+		{ page = "talents", key = "FTALENT_BTN", tip = "FTPAGE_TIP" }, -- 27 Dec 2026 (BuildTalentsPage)
 		{ page = "cq", key = "FOV_TAB_CQ", tip = "FOV_TIP_TAB_CQ" },
 		{ page = "camp", key = "FOV_TAB_CAMP", tip = "FOV_TIP_TAB_CAMP" },
 		-- (6 Dec 2026, "optie A": Extras sat here; since 7 Dec it is a tab of its own, see TABS)
@@ -1323,6 +1324,64 @@ local function CharRow(card, i)
 	return r
 end
 
+--- "Talents" page (27 Dec 2026, Rob via Sparring 27-12: "Ja, dat is een goed idee. Laten we het doen."): on top what you
+--- want to play (the direction buttons, with the bear), below it the whole talent order: what you have, what comes now and
+--- what comes later. All data from ForeverTalentNext.lua (ns.ForeverTalentPage). It never opens the game's talent window.
+local function BuildTalentsPage(f, x0, rightW)
+	local page = f.pages.talents
+	local card = Card(page)
+	card:SetPoint("TOPLEFT", f, "TOPLEFT", x0, SUB_TOP)
+	card:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -RIGHT_PAD, 16)
+	card.label = Label(card, ns.UTF8Upper(ns:L("FTALENT_BTN")), "FTPAGE_TIP")
+	card.sf, card.child = S.Scroll(card, 36, 10, 40)
+	card.child:SetWidth(rightW - 30)
+	card.ask = Text(card.child, "head", 17, A.gold)
+	card.title = Text(card.child, "head", 17, A.gold)
+	card.stand = Text(card.child, "text", 14)
+	card.source = Text(card.child, "text", 12, A.dim)
+	card.opts, card.rows = {}, {}
+	for i = 1, 4 do
+		local b = Button(card.child, 170)
+		b.line = Text(card.child, "text", 13, A.dim)
+		b:SetScript("OnClick", function(self)
+			if self.click then
+				self.click()
+			end
+		end)
+		card.opts[i] = b
+	end
+	page.card = card
+end
+
+local TALENT_ROW_H = 36
+local function TalentRow(card, i)
+	local row = card.rows[i]
+	if row then
+		return row
+	end
+	row = CreateFrame("Frame", nil, card.child)
+	row:SetHeight(TALENT_ROW_H - 4)
+	row.bg = row:CreateTexture(nil, "BACKGROUND")
+	row.bg:SetAllPoints()
+	row.bg:SetColorTexture(A.gold[1], A.gold[2], A.gold[3], 0.14)
+	row.icon = SpellButton(row, 26)
+	row.icon:SetPoint("LEFT", 6, 0)
+	row.chip = S.Chip(row, "", nil, 64)
+	row.chip:SetPoint("RIGHT", -6, 0)
+	row.rank = Text(row, "textB", 14)
+	row.rank:SetPoint("RIGHT", row.chip, "LEFT", -12, 0)
+	row.points = Text(row, "text", 12, A.dim)
+	row.points:SetPoint("RIGHT", row.chip, "LEFT", -56, 0)
+	row.points:SetJustifyH("RIGHT")
+	row.name = Text(row, "textB", 15)
+	row.name:SetPoint("LEFT", row.icon, "RIGHT", 10, 0)
+	row.name:SetPoint("RIGHT", row.points, "LEFT", -8, 0)
+	row.name:SetWordWrap(false)
+	row.hover = HoverOver(row, row.name)
+	card.rows[i] = row
+	return row
+end
+
 --- "This week" page (step 8): the whole list of ForeverWeek.lua (resets, today's events, raids, PvP, writs) in one card.
 local function BuildWeekPage(f, x0, rightW)
 	local page = f.pages.week
@@ -1433,6 +1492,10 @@ local QUIET = {
 	Q("FTALENT_SW", "FTALENT_SW_DESC", {
 		get = function() return ns.IsForeverTalentNextOn and ns.IsForeverTalentNextOn() end,
 		set = function(on) if ns.SetForeverTalentNext then ns.SetForeverTalentNext(on) end end }),
+	-- 27 Dec 2026 (Rob via Sparring 27-12: "Ja, dat is een goed idee."): a card at a new level (ForeverTalentNext.lua).
+	Q("FTCARD_SW", "FTCARD_SW_DESC", {
+		get = function() return ns.IsForeverTalentCardOn and ns.IsForeverTalentCardOn() end,
+		set = function(on) if ns.SetForeverTalentCard then ns.SetForeverTalentCard(on) end end }),
 	-- 1 Dec 2026 (Rob via Sparring 01-12, "a en b"): a healer direction levels with a levelling order until 40 (Dual
 	-- Spec); this switch (per character, off by default) shows the healer order from the start (ForeverTalentNext.lua).
 	Q("FTALENT_HEALEARLY_SW", "FTALENT_HEALEARLY_SW_DESC", {
@@ -1742,6 +1805,7 @@ local QUIET = {
 -- 21 Nov 2026 (Rob via sparring: "spar"/"ore"/"herb"/"glow" must find the sparkle and the ore and herb switches): extra
 -- search words, English like the other search words; the switch's own title and text are searched in every language.
 local QUIET_WORDS = {
+	FTCARD_SW = "talent talents point points build level up ding card popup",
 	WINTER_SW = "winter christmas xmas holly snow hat theme look decoration",
 	SET_DMGNUM_TITLE = "damage numbers floating combat text fct healing numbers scrolling text",
 	NEWYEAR_SW = "new year newyear countdown clock midnight fireworks december 31",
@@ -1779,7 +1843,7 @@ end
 --- A row nobody put here lands by itself on the last card of the group that has its `head` in `heads`.
 local QUIET_GROUPS = {
 	{ "FOV_Q_HEAD_LEVELING", "starthere", { "FOV_Q_HEAD_LEVELING" },
-		{ "FOV_Q_HEAD_LEVELING", "starthere", "SET_FOREVER_DIRECTION_TITLE", "FTALENT_SW", "FTALENT_HEALEARLY_SW",
+		{ "FOV_Q_HEAD_LEVELING", "starthere", "SET_FOREVER_DIRECTION_TITLE", "FTALENT_SW", "FTCARD_SW", "FTALENT_HEALEARLY_SW",
 			"FOV_Q_QUESTHINT", "FCQWIN_SW", "FSTUCK_SW", "FWB_SW", "FXPRATE_SW", "FREST_SW" },
 		{ "SETWIN_C_ROUTES", "smc_flight", "SET_ARROWSIZE_TITLE", "SET_ARROWUNIT_TITLE", "FROUTE_SW", "FFLY_SW", "FDEATH_SW",
 			"FDENT_SW", "FCRATE_SW" } },
@@ -2999,7 +3063,7 @@ local function Build()
 	f.page = "now"
 	f.lastInGroup = {}
 	f.pages = {}
-	for _, key in ipairs({ "now", "play", "cq", "camp", "extras", "legacy", "trainer", "find", "keys", "profs", "dungeons", "chars", "week", "rep", "quiet", "tools", "cmds", "wiw", "faq" }) do
+	for _, key in ipairs({ "now", "play", "talents", "cq", "camp", "extras", "legacy", "trainer", "find", "keys", "profs", "dungeons", "chars", "week", "rep", "quiet", "tools", "cmds", "wiw", "faq" }) do
 		local p = CreateFrame("Frame", nil, f)
 		p:SetAllPoints(f)
 		p:Hide()
@@ -3157,6 +3221,17 @@ local function Build()
 		end
 	end)
 	f.backBtn:Hide()
+	-- 27 Dec 2026: "Talents" on the start page, in the place of "Back" (which never shows there at the same time).
+	f.talentsBtn = Button(left, LEFT_W - 32)
+	f.talentsBtn:SetHeight(24)
+	f.talentsBtn:SetPoint("CENTER", f.backBtn)
+	f.talentsBtn:SetLabel(ns:L("FTALENT_BTN"))
+	Tip(f.talentsBtn, ns:L("FTALENT_BTN"), ns:L("FTPAGE_TIP"))
+	f.talentsBtn:SetScript("OnClick", function()
+		backTo = { page = "now" }
+		ns.ShowForeverOverviewPage("talents")
+	end)
+	f.talentsBtn:Hide()
 	f:HookScript("OnHide", function()
 		backTo = nil
 	end)
@@ -3358,6 +3433,7 @@ local function Build()
 
 	BuildClassQuestPage(f, x0, rightW)
 	BuildPlayPage(f, x0, rightW)
+	BuildTalentsPage(f, x0, rightW)
 	BuildTrainerPage(f, x0, rightW)
 	BuildFindPage(f, x0, rightW)
 	BuildKeysPage(f, x0, rightW)
@@ -5598,6 +5674,109 @@ local function FillCharsPage(f, refresh)
 	end
 end
 
+local function FillTalentsPage(f, refresh)
+	local card = f.pages.talents.card
+	local child = card.child
+	local w = child:GetWidth()
+	local y = 0
+	local function Put(fs, text, gap)
+		fs:SetShown(text ~= nil)
+		if not text then
+			return
+		end
+		fs:ClearAllPoints()
+		fs:SetPoint("TOPLEFT", 6, -y)
+		fs:SetWidth(w - 12)
+		fs:SetText(text)
+		y = y + (fs:GetStringHeight() or 14) + gap
+	end
+	Put(card.ask, ns:L("FDIR_ASK_TITLE"), 8)
+	local okD, opts = pcall(ns.ForeverDirectionCardButtons)
+	opts = okD and type(opts) == "table" and opts or {}
+	for i, b in ipairs(card.opts) do
+		local o = opts[i]
+		b:SetShown(o ~= nil)
+		b.line:SetShown(o ~= nil)
+		if o then
+			b:ClearAllPoints()
+			b:SetPoint("TOPLEFT", 6, -y)
+			b:SetLabel(o.text)
+			b:SetActive(o.current)
+			b.click = o.click
+			b.line:ClearAllPoints()
+			b.line:SetPoint("TOPLEFT", 188, -y - 3)
+			b.line:SetWidth(w - 194)
+			b.line:SetText(o.line or "")
+			y = y + math.max(24, (b.line:GetStringHeight() or 13) + 3) + 6
+		end
+	end
+	y = y + 8
+	local ok, p = pcall(ns.ForeverTalentPage)
+	if not (ok and type(p) == "table") then
+		p = { rows = {}, others = {} }
+	end
+	local orderHead, stand, source
+	if p.order then
+		orderHead = ns:L("FTPAGE_ORDER_FMT"):format(p.title)
+		local lines = {}
+		if p.readable then
+			lines[1] = ns:L("FTPAGE_STAND_FMT"):format(p.done, p.total, p.free or 0)
+			if p.done == p.total then
+				lines[2] = ns:L("FTPAGE_ALLDONE")
+			end
+		elseif (UnitLevel("player") or 0) < 10 then
+			lines[1] = ns:L("FDIR_NO_POINTS")
+		else
+			lines[1] = ns:L("FTPAGE_UNREAD")
+		end
+		lines[#lines + 1] = ns.ForeverTalentSourceHint(p.src)
+		stand = table.concat(lines, "\n")
+		source = ns:L("FTPAGE_SOURCE_FMT"):format(p.order.source)
+	elseif p.title then
+		orderHead = ns:L("FTPAGE_ORDER_FMT"):format(p.title)
+		stand = ns:L("FTPAGE_NOORDER_FMT"):format(p.title)
+		if #p.others > 0 then
+			stand = stand .. "\n" .. ns:L("FTPAGE_HAVE_FMT"):format(table.concat(p.others, ", "))
+		end
+	else
+		stand = ns:L("FTPAGE_UNREAD")
+	end
+	Put(card.title, orderHead, 4)
+	Put(card.stand, stand, 10)
+	local LOOK = { done = { "FOV_CHIP_DONE", A.done }, now = { "FOV_CHIP_NOW", A.gold }, later = { "FOV_CHIP_LATER", A.later } }
+	for i, e in ipairs(p.rows) do
+		local row = TalentRow(card, i)
+		row:ClearAllPoints()
+		row:SetPoint("TOPLEFT", 0, -y)
+		row:SetPoint("RIGHT", child, "RIGHT", 0, 0)
+		row.bg:SetShown(e.state == "now")
+		row.icon.tex:SetTexture(S.SpellIcon(e.spell))
+		row.icon.tipSpell, row.hover.tipSpell = e.spell, e.spell
+		row.name:SetText(e.name)
+		local c = S.LINK or A.text
+		row.name:SetTextColor(c[1], c[2], c[3])
+		row.points:SetText(e.from == e.till and ns:L("FTPAGE_POINT_FMT"):format(e.from)
+			or ns:L("FTPAGE_POINTS_FMT"):format(e.from, e.till))
+		row.rank:SetText(("%s/%d"):format(e.have or (p.readable and "?" or "-"), e.to))
+		local look = LOOK[e.state] or LOOK.later
+		row.chip.t:SetText(ns:L(look[1]))
+		row.chip:SetColor(look[2][1], look[2][2], look[2][3])
+		row:Show()
+		y = y + TALENT_ROW_H
+	end
+	for i = #p.rows + 1, #card.rows do
+		card.rows[i]:Hide()
+	end
+	y = y + 6
+	Put(card.source, source, 4)
+	child:SetHeight(math.max(10, y))
+	if refresh then
+		card.sf.UpdateThumb()
+	else
+		card.sf.Reset()
+	end
+end
+
 local function FillWeekPage(f, refresh)
 	local card = f.pages.week.card
 	local rows = {}
@@ -6489,6 +6668,7 @@ function ns.ForeverOverviewFill(refresh)
 			f.backBtn.tipBody = ns:L("FOV_TIP_BACK_FMT"):format(ns:L(PAGE_LABEL[backTo.page] or "FOV_TAB_NOW"))
 		end
 		f.backBtn:SetShown(show)
+		f.talentsBtn:SetShown(f.page == "now" and not show)
 	end
 	if f.page == "find" then
 		FillFindPage(f, refresh)
@@ -6534,6 +6714,9 @@ function ns.ForeverOverviewFill(refresh)
 		return f
 	elseif f.page == "play" then
 		FillPlayPage(f)
+		return f
+	elseif f.page == "talents" then
+		FillTalentsPage(f, refresh)
 		return f
 	elseif f.page == "trainer" then
 		FillTrainerPage(f, level, refresh)

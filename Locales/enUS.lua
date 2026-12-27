@@ -6702,6 +6702,22 @@ ns._mhLocales.enUS = {
 	-- 22 Nov 2026: added to the talent line (no button any more); %s = the player's own key.
 	FTALENT_KEY_FMT = "Open Talents with %s.",
 	FTALENT_KEY_NONE = "No key opens Talents: set one, or use the game's own Talents button.",
+	-- 27 Dec 2026: the Talents page and the card at a new level (ForeverTalentNext.lua, ForeverOverview.lua).
+	FTPAGE_TIP = "The whole talent order for what you want to play: what you have, what comes now and what comes later.",
+	FTPAGE_ORDER_FMT = "Talent order: %s",
+	FTPAGE_STAND_FMT = "%d of %d steps done. Unused talent points: %d.",
+	FTPAGE_POINT_FMT = "point %d",
+	FTPAGE_POINTS_FMT = "points %d to %d",
+	FTPAGE_ALLDONE = "You have every step of this order.",
+	FTPAGE_UNREAD = "MH cannot read your talents right now, so it does not know which steps you have.",
+	FTPAGE_NOORDER_FMT = "MH has no talent order for %s yet. MH only shows an order that comes from a good source.",
+	FTPAGE_HAVE_FMT = "For your class MH does have an order for: %s.",
+	FTPAGE_SOURCE_FMT = "Order from: %s.",
+	FTALENT_NOORDER_FMT = "You have an unused talent point. MH has no talent order for %s yet, so this choice is yours.",
+	FTCARD_PUT_FMT = "New point: put it in %s",
+	FTCARD_BTN = "Whole order",
+	FTCARD_SW = "Card with your next talent at a new level",
+	FTCARD_SW_DESC = "At a new level a small card says which talent your new point goes in, from the order for the direction you chose. Only when you really have an unused point, and never in a fight or a dungeon: then it waits. It goes away when you spend the point. Off: no card.",
 	-- 22 Nov 2026: where you get a reagent (ForeverReagentSource.lua). Seller, zone + distance; profession; seller.
 	FSRC_BUY_FMT = "MH: Sold by %s (%s)",
 	FSRC_GATHER_FMT = "MH: Gathered with %s",
