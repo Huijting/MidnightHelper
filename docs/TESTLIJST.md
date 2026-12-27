@@ -35,11 +35,21 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 27 dec (class quest: staat er geen "!"?) — FOREVER, `/reload` is genoeg
+- [ ] Neem een character met een class quest die je nog niet hebt aangenomen en die ver onder je level ligt (een grijze quest). Zet in het menu van het
+      vergrootglas bij je minimap "Low-Level Quests" UIT. Bij de class quest staat nu een oranje regel: het kan zijn dat je geen "!" ziet, zet dat filter aan.
+      Je ziet hem op het kaartje, bij Do this now op de startpagina, en op de pagina Class quests.
+- [ ] Zet "Low-Level Quests" AAN. De oranje regel gaat vanzelf weg.
+- [ ] Loop naar de questgever: zie je de "!" nu wel, en zag je hem met het filter uit niet? Dat hebben we nog niet kunnen meten.
+- [ ] Zie je de regel niet terwijl je hem wel verwacht? Typ `/mh classquest` en stuur een screenshot. Daar staat "no-! tip" met de reden.
+
 ## 25 dec (Winter Veil: de cadeaus) — FOREVER, `/reload` is genoeg
 - [x] Zijn de cadeaus er, en kun je ze openen op 21? ✅ Rob 25 dec, via Sparring, letterlijk: *"Ik kon die van 10 en 20 openen. Ik kwam er een van 60
       tegen, die kon ik ook openen. Toen moest ik vijf Gingerbread nog iets kopen, en toen kon ik ook een inleveren, dus dat ging ook. Level 1 heb ik
       geopend. Het is nu 21:29."* De koekjes inleveren (Treats for Greatfather Winter) werkt dus ook.
-- [ ] `/mh winterveil`, de stap met de cadeaus: daar staan nu de namen per level (1, 10, 20 en 40), met wat erin zit. Past de tekst in het venster?
+- [x] `/mh winterveil`, de stap met de cadeaus: daar staan nu de namen per level (1, 10, 20 en 40), met wat erin zit. Past de tekst in het venster?
+      ✅ Rob 27 dec, via Sparring 27-12, letterlijk (gedicteerd): *"Die reload en die winterfill hadden we al eerder gedaan, dus die kunnen we
+      afstrepen."* Over hoe de tekst eruitzag zei Rob niets.
 - [ ] Kom je dat cadeau van 60 nog eens tegen, bijvoorbeeld op een ander character: maak een screenshot van de naam. Die kennen we nog niet.
 - ℹ️ Geen test: de Green Helper Box (tooltip van Rob: "From Gaily Wrapped Present") geeft "This spell is not available to you". Ook andere spelers melden
       dat op Blizzards forum (us, 25 dec, topics 2460645 en 2460649; via Sparring). Het ligt dus niet aan MH. Nog geen antwoord van Blizzard gevonden.

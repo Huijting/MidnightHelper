@@ -6328,6 +6328,8 @@ ns._mhLocales.nlNL = {
 	FBLOCK_TIP_SOON_NOLVL_FMT = "MH: %s — nog niet geleerd. Tot dan doet deze knop niets.",
 	FCQ_LOST_BTN = "Nieuwe halen",
 	FCQ_LOST_BACK_BTN = "Terug naar de stap",
+	-- 27 Dec 2026: NPC, the client's "Tracking", the client's filter name
+	FCQ_HIDDEN_FMT = "Geen ! boven %s? Deze quest is laag voor jouw level, en die kan het spel verbergen. Klik op \"%s\" bij de minimap en zet \"%s\" aan.",
 	FCQ_LOST_HELP_FMT = "Zie je de geest niet meer? %s (%s) helpt je hem weer te zien: quest \"%s\". Haal eerst wat hij vraagt bij %s (quest \"%s\").",
 	FCQ_SALVE_LEFT_FMT = "Doses over: %d, nog nodig: %d.",
 	FCQ_SALVE_COMBAT = "Gebruik de zalf alleen als je NIET in gevecht bent: in een gevecht kost het een dosis maar telt het niet.",

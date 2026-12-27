@@ -3937,4 +3937,7 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
                  `FWIW_COLORS_B` die kleuren uitlegt maar niet zegt dat grijze quests verborgen kunnen zijn).
                  Positieve controle zelfde ronde: `Tome of Divinity|1786` vindt 3 hits in `ForeverClassQuests.lua`,
                  `Minimap\\Tracking` vindt `ForeverDoNow.lua:1351`. Uitkomst: bestaat niet.
-- Rob zegt:      (open)
+- Rob zegt:      JA, 27 dec 2026, via Sparring 27-12, letterlijk (gedicteerd): *"Door eerst B ma en dan door naar A."* (dit is B)
+- Stand:         GEBOUWD 27 dec, alleen op main, niet in het spel gezien. De tip staat bij de class quest zelf (kaartje, Do this now,
+                 pagina Class quests) en alleen als de client zegt dat het filter uit staat EN dat de quest grijs is. Hij zegt "kan",
+                 nooit dat dit de oorzaak is. `/mh classquest` print de beslissing en de reden.

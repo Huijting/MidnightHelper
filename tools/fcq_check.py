@@ -9,11 +9,15 @@ import os
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(TOOLS)
 LUA = r"C:\Users\RobHu\AppData\Local\Programs\Lua\bin\lua.exe"
 MODULE = os.path.join(REPO, "Modules", "ForeverClassQuests.lua")
+# 27 Dec 2026: one process per class, side by side (one process for all took 4 minutes).
+CLASSES = ["DRUID", "WARLOCK", "WARRIOR", "SHAMAN", "ROGUE", "HUNTER", "PALADIN", "PRIEST", "MAGE"]
+WORKERS = max(1, (os.cpu_count() or 4) - 2)  # leave two cores for the game and the pc
 
 
 def has_key(text, key):
@@ -21,21 +25,36 @@ def has_key(text, key):
 
 
 def main():
-    res = subprocess.run([LUA, os.path.join(TOOLS, "fcq_check.lua"), MODULE],
-                         capture_output=True, text=True, encoding="utf-8", errors="replace")
-    used = []
-    for line in res.stdout.splitlines():
-        if line.startswith("KEY:"):
-            used.append(line[4:])
-        else:
-            print(line)
-    if res.stderr.strip():
-        print("STDERR:", res.stderr.strip())
-    bad = res.returncode != 0 or "ERROR " in res.stdout
+    def one(cls):
+        return cls, subprocess.run([LUA, os.path.join(TOOLS, "fcq_check.lua"), MODULE, cls],
+                                   capture_output=True, text=True, encoding="utf-8", errors="replace")
+    used, bad, total = set(), False, 0
+    with ThreadPoolExecutor(WORKERS) as pool:
+        for cls, res in pool.map(one, CLASSES):
+            errors = 0
+            for line in res.stdout.splitlines():
+                if line.startswith("KEY:"):
+                    used.add(line[4:])
+                elif line.startswith("ERROR "):
+                    errors += 1
+                    if errors <= 5:
+                        print(line)
+                else:
+                    print(line)
+            if res.stderr.strip():
+                print("STDERR:", res.stderr.strip())
+            m = re.search(r"^runs (\d+), errors (\d+)", res.stdout, re.M)
+            runs = int(m.group(1)) if m else 0
+            total += runs
+            # a class that walked almost nothing is a broken check, not a clean one
+            if res.returncode != 0 or errors or runs < 1000 or int(m.group(2)):
+                bad = True
+                print(f"{cls}: FAIL ({errors} errors, {runs} runs, exit {res.returncode})")
+    print(f"all classes: {total} runs")
 
     mod = open(MODULE, encoding="utf-8").read()
     written = set(re.findall(r'"(FCQ_[A-Z0-9_]+)"', mod))
-    keys = sorted(written | set(used))
+    keys = sorted(written | used)
     for loc in ("enUS", "nlNL"):
         text = open(os.path.join(REPO, "Locales", loc + ".lua"), encoding="utf-8").read()
         missing = [k for k in keys if not has_key(text, k)]

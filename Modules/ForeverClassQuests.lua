@@ -3950,6 +3950,91 @@ local function StepWhat(s)
 	return ns:L("FCQ_TURN_FMT"):format(NpcName(p), Where(p))
 end
 
+--------------------------------------------------------------------------------
+-- 27 Dec 2026 (IDEEEN "no ! at the class quest giver"; Rob via Sparring: "Door eerst B ma en dan door naar A."): the game
+-- can hide the ! of a quest that is low level (grey) for you. GEMETEN in Blizzard's Forever UI source 1.60.1.71619:
+-- C_Minimap.IsTrackingHiddenQuests, C_QuestLog.IsQuestTrivial, Enum.MinimapTrackingFilter.TrivialQuests (a normal choice in
+-- the minimap's tracking menu). That switching it on brings the ! back is a game master's advice on Blizzard's forum
+-- (13-14 Dec 2026, The Tome of Divinity), so the line says "can". Only for a real giver, and only when the client says
+-- both: this quest is grey AND the filter is off. Not known = no line; /mh classquest prints the reason.
+--------------------------------------------------------------------------------
+local HiddenLine
+do
+	--- A client call that may be missing, fail or answer with a secret value. @return the value, or nil
+	local function Ask(tbl, fn, ...)
+		local f = tbl and tbl[fn]
+		if type(f) ~= "function" then
+			return nil
+		end
+		local ok, v = pcall(f, ...)
+		if not ok or (issecretvalue and issecretvalue(v)) then
+			return nil
+		end
+		return v
+	end
+
+	--- The filter's name as this client's own menu shows it, or nil.
+	local function FilterName()
+		local want = Enum and Enum.MinimapTrackingFilter and Enum.MinimapTrackingFilter.TrivialQuests
+		if want then
+			for i = 1, Ask(C_Minimap, "GetNumTrackingTypes") or 0 do
+				local filter = Ask(C_Minimap, "GetTrackingFilter", i)
+				if type(filter) == "table" and filter.filterID == want then
+					local info = Ask(C_Minimap, "GetTrackingInfo", i)
+					if type(info) == "table" and type(info.name) == "string" and info.name ~= "" then
+						return info.name
+					end
+				end
+			end
+		end
+		local g = _G.MINIMAP_TRACKING_TRIVIAL_QUESTS
+		return type(g) == "string" and g ~= "" and g or nil
+	end
+
+	--- @return line or nil, why (for /mh classquest)
+	HiddenLine = function(s)
+		local p = s and s.place
+		if not s or s.kind ~= "get" then
+			return nil, "this step is not getting a quest"
+		end
+		if not (p and p.npc) or p.pickup then
+			return nil, "this quest does not come from an NPC with a !"
+		end
+		local shown = Ask(C_Minimap, "IsTrackingHiddenQuests")
+		if shown == nil then
+			return nil, "the client does not say whether low-level quests are shown"
+		end
+		if shown then
+			return nil, "low-level quests are already shown"
+		end
+		if not QuestTitle(s.q) then
+			return nil, "low-level quests are hidden; quest data not loaded yet, so grey or not is unknown"
+		end
+		local grey = Ask(C_QuestLog, "IsQuestTrivial", s.q)
+		if grey == nil then
+			return nil, "low-level quests are hidden; the client does not say whether this quest is grey"
+		end
+		if not grey then
+			return nil, "low-level quests are hidden, but this quest is not grey for you"
+		end
+		local name = FilterName()
+		if not name then
+			return nil, "grey and hidden, but the client gave no name for the filter"
+		end
+		local menu = type(_G.TRACKING) == "string" and _G.TRACKING or "Tracking"
+		return ns:L("FCQ_HIDDEN_FMT"):format(NpcName(p), menu, name), "grey for you, and low-level quests are hidden"
+	end
+
+	--- For /mh classquest: the raw answers about one quest (quest level and grey range only help to read them).
+	function ns.ForeverCQHiddenRaw(q)
+		return ("low-level quests shown: %s; quest %s grey: %s, quest level %s, grey range %s, filter name: %s"):format(
+			tostring(Ask(C_Minimap, "IsTrackingHiddenQuests")), tostring(q), tostring(Ask(C_QuestLog, "IsQuestTrivial", q)),
+			tostring(Ask(C_QuestLog, "GetQuestDifficultyLevel", q)), tostring(Ask(C_QuestLog, "GetTrivialRange")),
+			tostring(FilterName()))
+	end
+end
+ns.ForeverCQHiddenLine = HiddenLine -- for the scratch test
+
 local function StepText(c, s)
 	-- 6 Dec 2026: a chain for every class does not say "class quest"
 	return ns:L(c.general and "FCQ_GEN_LINE_FMT" or "FCQ_LINE_FMT"):format(ChainName(c), c.level, StepWhat(s))
@@ -4056,7 +4141,8 @@ end
 function ns.ForeverClassQuestNow()
 	local c, s = NowPick()
 	if c then
-		return StepText(c, s), s, c.low == true
+		local hidden = HiddenLine(s)
+		return StepText(c, s) .. (hidden and (" " .. hidden) or ""), s, c.low == true
 	end
 	return nil
 end
@@ -4082,6 +4168,7 @@ function ns.ForeverClassQuestNowParts()
 	end
 	out.item, out.need = s.item, s.need
 	out.salve = SalveLine(s)
+	out.hidden = HiddenLine(s) -- 27 Dec 2026: no ! above the giver?
 	if p and p.areas then
 		out.zone = out.zone .. " · " .. ns:L("FCQ_AREAS_FMT"):format(p.areas)
 	end
@@ -4141,6 +4228,10 @@ local function CardData()
 		-- 7 Dec 2026 (Rob: "Haal hem bij Cortello's Riddle" while the scroll itself has that name): a place where you
 		-- pick up the item that starts the quest says so
 		who = ns:L(p and p.pickup and "FCQ_CARD_PICKUP_FMT" or "FCQ_CARD_GET_FMT"):format(NpcName(p))
+		local hidden = HiddenLine(s)
+		if hidden then
+			who = who .. "\n|cffffb060" .. hidden .. "|r"
+		end
 	elseif s.kind == "turn" then
 		who = ns:L("FOV_CQ_TURN_FMT"):format(NpcName(p))
 	elseif s.kind == "use" then
@@ -4626,6 +4717,12 @@ function ns.ForeverClassQuestSlash(arg)
 		if s and s.place and s.place.src then
 			print(("    place of %s from: %s"):format(NpcName(s.place), s.place.src))
 		end
+		-- 27 Dec 2026: the "no ! above the giver" line, its reason and the raw answers
+		if s and s.kind == "get" then
+			local hidden, hiddenWhy = HiddenLine(s)
+			print(("    no-! tip: %s (%s)"):format(hidden and "SHOWN" or "not shown", hiddenWhy))
+			print("      " .. ns.ForeverCQHiddenRaw(s.q))
+		end
 		-- 6 Dec 2026 (Cozy Sleeping Bag): what the sources do not agree on, said here instead of guessed
 		if c.general then
 			local on, onWhy = ExtraOn(c)
@@ -4706,6 +4803,7 @@ function ns.ForeverClassQuestList()
 		if e.state == "now" then
 			p = s.place
 			e.kind = s.kind
+			e.hidden = HiddenLine(s)
 			-- 19 Nov 2026 (tooltips, Rob: "Op beide vragen ja"): the quest of this step and the item a "use" step names, so
 			-- the page can show the game's own tooltips for them.
 			e.quest = s.q
@@ -5178,6 +5276,7 @@ do
 	local ev = CreateFrame("Frame")
 	for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "QUEST_LOG_UPDATE", "QUEST_ACCEPTED", "QUEST_TURNED_IN",
 		"PLAYER_LEVEL_UP", "SPELLS_CHANGED", "BAG_UPDATE_DELAYED", "QUEST_DATA_LOAD_RESULT",
+		"MINIMAP_UPDATE_TRACKING", -- 27 Dec 2026: low-level quests switched on = the no-! tip goes away
 		-- 26 Nov 2026: the way-there line depends on where you stand, a new zone can change it.
 		"ZONE_CHANGED_NEW_AREA", "ZONE_CHANGED", "TAXIMAP_CLOSED",
 		-- 30 Nov 2026 (klus 11): a step that changed during a fight is followed after it

@@ -26410,6 +26410,8 @@ if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 	FBLOCK_TIP_SOON_NOLVL_FMT = "MH: %s — noch nicht gelernt. Bis dahin macht diese Taste nichts.",
 	FCQ_LOST_BTN = "Neues holen",
 	FCQ_LOST_BACK_BTN = "Zurück zum Schritt",
+	-- 27 Dec 2026: NPC, the client's "Tracking", the client's filter name
+	FCQ_HIDDEN_FMT = "Kein ! über %s? Diese Quest ist für dich niedrigstufig, und solche kann das Spiel ausblenden. Klick an der Minikarte auf „%s“ und schalte „%s“ ein.",
 	FCQ_LOST_HELP_FMT = "Siehst du den Geist nicht mehr? %s (%s) hilft dir, ihn wieder zu sehen: Quest „%s“. Hol zuerst, was er verlangt, bei %s (Quest „%s“).",
 	FCQ_SALVE_LEFT_FMT = "Dosen übrig: %d, noch nötig: %d.",
 	FCQ_SALVE_COMBAT = "Benutze die Salbe nur, wenn du NICHT im Kampf bist: im Kampf kostet sie eine Dosis, zählt aber nicht.",
@@ -26479,6 +26481,8 @@ if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 	FBLOCK_TIP_SOON_NOLVL_FMT = "MH : %s — pas encore appris. D'ici là, ce bouton ne fait rien.",
 	FCQ_LOST_BTN = "En chercher un autre",
 	FCQ_LOST_BACK_BTN = "Retour à l'étape",
+	-- 27 Dec 2026: NPC, the client's "Tracking", the client's filter name
+	FCQ_HIDDEN_FMT = "Pas de ! au-dessus de %s ? Cette quête est de bas niveau pour toi, et le jeu peut les cacher. Clique sur « %s » près de la minicarte et active « %s ».",
 	FCQ_LOST_HELP_FMT = "Tu ne vois plus l'esprit ? %s (%s) t'aide à le revoir : quête « %s ». Va d'abord chercher ce qu'il demande auprès de %s (quête « %s »).",
 	FCQ_SALVE_LEFT_FMT = "Doses restantes : %d, encore nécessaires : %d.",
 	FCQ_SALVE_COMBAT = "N'utilise le baume que hors combat : en combat, il consomme une dose sans compter.",
@@ -26548,6 +26552,8 @@ if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 	FBLOCK_TIP_SOON_NOLVL_FMT = "MH: %s — aún no aprendido. Hasta entonces este botón no hace nada.",
 	FCQ_LOST_BTN = "Conseguir otro",
 	FCQ_LOST_BACK_BTN = "Volver al paso",
+	-- 27 Dec 2026: NPC, the client's "Tracking", the client's filter name
+	FCQ_HIDDEN_FMT = "¿No hay un ! sobre %s? Esta misión es de nivel bajo para ti, y el juego puede ocultarlas. Haz clic en «%s» junto al minimapa y activa «%s».",
 	FCQ_LOST_HELP_FMT = "¿Ya no ves al espíritu? %s (%s) te ayuda a verlo de nuevo: misión «%s». Primero consigue lo que te pide de %s (misión «%s»).",
 	FCQ_SALVE_LEFT_FMT = "Dosis restantes: %d, aún necesarias: %d.",
 	FCQ_SALVE_COMBAT = "Usa el ungüento solo FUERA de combate: en combate gasta una dosis pero no cuenta.",
@@ -26617,6 +26623,8 @@ if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 	FBLOCK_TIP_SOON_NOLVL_FMT = "MH: %s — ainda não aprendido. Até lá este botão não faz nada.",
 	FCQ_LOST_BTN = "Pegar outro",
 	FCQ_LOST_BACK_BTN = "Voltar ao passo",
+	-- 27 Dec 2026: NPC, the client's "Tracking", the client's filter name
+	FCQ_HIDDEN_FMT = "Não há um ! acima de %s? Esta missão é de nível baixo para você, e o jogo pode escondê-las. Clique em “%s” no minimapa e ative “%s”.",
 	FCQ_LOST_HELP_FMT = "Não vê mais o espírito? %s (%s) ajuda você a vê-lo de novo: missão “%s”. Primeiro pegue o que ele pede com %s (missão “%s”).",
 	FCQ_SALVE_LEFT_FMT = "Doses restantes: %d, ainda faltam: %d.",
 	FCQ_SALVE_COMBAT = "Use o unguento só FORA de combate: em combate gasta uma dose mas não conta.",

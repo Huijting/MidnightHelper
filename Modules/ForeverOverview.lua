@@ -160,6 +160,10 @@ local function NowItems()
 		if not what and cq.npc then
 			what = (cq.kind == "turn" and ns:L("FOV_CQ_TURN_FMT") or ns:L("FOV_CQ_GET_FMT")):format(cq.npc)
 		end
+		-- 27 Dec 2026: the ! above the giver can be hidden for a low-level quest (ForeverClassQuests.lua, HiddenLine)
+		if cq.hidden then
+			what = (what and (what .. "\n") or "") .. cq.hidden
+		end
 		rich.classquest = {
 			kind = "classquest",
 			-- 6 Dec 2026: a chain for every class (Cozy Sleeping Bag) is not a class quest
@@ -4020,7 +4024,7 @@ local function FillClassQuestPage(f, level)
 			row.chip.t:SetText(ns:L("FOV_CHIP_NOW"))
 			row.chip:SetColor(r, g, b)
 			row.chip.tipTitle, row.chip.tipBody = ns:L("FOV_CHIP_NOW"), ns:L("FOV_TIP_CQP_NOW")
-			row.what:SetText(StepLine(e) or "")
+			row.what:SetText((StepLine(e) or "") .. (e.hidden and (" |cffffb060" .. e.hidden .. "|r") or ""))
 			row.what:SetTextColor(A.text[1], A.text[2], A.text[3])
 		else
 			row.ring:SetColorTexture(A.later[1], A.later[2], A.later[3], 1)

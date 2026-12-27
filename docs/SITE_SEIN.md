@@ -33,6 +33,16 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 27 dec 2026 — Forever: tip als je geen "!" ziet bij de class-questgever
+- Tag + commit:   geen tag / de commit van deze regel
+- Status:         alleen op main
+- Mag op de site: nee, nog niet uit
+- Speler ziet:    Is een class quest grijs voor je en staat het filter "Low-Level Quests" uit, dan zegt MH bij die quest dat je misschien geen
+                  "!" ziet, en waar je het filter aanzet. MH zegt niet dat dit altijd de oorzaak is. Niet getest in het spel.
+- Knoplabels:     FCQ_HIDDEN_FMT
+- Commando's:     /mh classquest
+- Spel:           Forever
+
 ## 25 dec 2026 — Forever: zes kleine dingen (alsnog opgeschreven op 27 dec)
 - Tag + commit:   geen tag / 53adefe, 1f542d6, 26e4a4f, 766a971, e41c6c4, 1086147
 - Status:         alleen op main

@@ -3,7 +3,10 @@
 -- 1-60, and every quest state (nothing / each quest in the log, earlier ones done, complete or not / everything done).
 -- Any Lua error is printed with its case. Prints KEY: lines for the locale keys used, which the .py checks against
 -- enUS + nlNL. It proves the code paths run, NOT that quest ids, places or names are right: only the game proves those.
+-- arg[2] (27 Dec 2026): only this class; fcq_check.py runs one process per class side by side.
 local path = arg[1]
+local ONLY = arg[2]
+unpack = unpack or table.unpack -- WoW has the global unpack, this Lua (5.4) does not
 local used = {}
 local S = { done = {}, log = {}, complete = false }
 local CUR = {}
@@ -62,7 +65,7 @@ local RACES = {
 	Alliance = { { "Human", 1 }, { "Dwarf", 3 }, { "NightElf", 4 }, { "Gnome", 7 }, { "Skyborne", 95 } },
 	Horde = { { "Orc", 2 }, { "Scourge", 5 }, { "Tauren", 6 }, { "Troll", 8 }, { "Skyborne", 96 } },
 }
-for _, cls in ipairs({ "DRUID", "WARLOCK", "WARRIOR", "SHAMAN", "ROGUE", "HUNTER", "PALADIN", "PRIEST", "MAGE" }) do
+for _, cls in ipairs(ONLY and { ONLY } or { "DRUID", "WARLOCK", "WARRIOR", "SHAMAN", "ROGUE", "HUNTER", "PALADIN", "PRIEST", "MAGE" }) do
 	for _, faction in ipairs({ "Alliance", "Horde" }) do
 		for _, r in ipairs(RACES[faction]) do
 			cases[#cases + 1] = { cls, faction, r[1], r[2] }

@@ -1,6 +1,15 @@
 # Midnight Helper — waar we staan
 
-## ▶▶▶ 27 dec (Bouwchat 27-12) — ochtendronde (26 dec niet gewerkt), geen bouwwerk
+## ▶▶▶ 27 dec (Bouwchat 27-12) — bouwwerk, alleen op main (Rob via Sparring 27-12: volgorde B, A, daarna talenten vindbaar)
+- **B, tip "geen ! bij de class-questgever" GEBOUWD** (*"Door eerst B ma en dan door naar A."*). `HiddenLine` in `ForeverClassQuests.lua`: alleen als de
+  stap "haal de quest" is, `C_Minimap.IsTrackingHiddenQuests()` false zegt en `C_QuestLog.IsQuestTrivial(id)` true. Kan de client iets niet zeggen,
+  dan zwijgt hij; `/mh classquest` zegt waarom. Tekst `FCQ_HIDDEN_FMT` (vertalingen van ons; de filternaam komt uit de client). GEMETEN in Blizzards
+  Forever-broncode: beide functies en het event `MINIMAP_UPDATE_TRACKING` bestaan. NIET GEMETEN: klopt "grijs" voor een quest die niet in je log zit,
+  en komt de "!" echt terug (bron: een GM op Blizzards forum). Offline getest: 9 gevallen goed.
+- **`tools/fcq_check` hersteld**: hij gaf 170 fouten doordat de testomgeving geen `unpack` kende (het spel wel). Nu 0 fouten op 1,1 miljoen stappen, en
+  elke class draait apart naast de andere: 73 in plaats van 248 seconden.
+
+## ▶▶▶ 27 dec (Bouwchat 27-12) — ochtendronde (26 dec niet gewerkt)
 - **PTR-wachter is goed**: zijn regels van 26 en 27 dec staan op `main` (4d1949d, 03ff066; GEMETEN). De nieuwe zijtak
   `claude/festive-newton-eo3yxr` heeft niets dat niet op `main` staat. Klus 1b van 25 dec is daarmee klaar.
 - Wachters en nachtcontrole: niets nieuws dat MH raakt. Builds gelijk, snapshot actueel. Open blijven de twee punten van 20 dec (TOC 16002 en

@@ -9504,6 +9504,8 @@ ns._mhLocales.enUS = {
 	FBLOCK_TIP_SOON_NOLVL_FMT = "MH: %s — not learned yet. Until then this button does nothing.",
 	FCQ_LOST_BTN = "Get a new one",
 	FCQ_LOST_BACK_BTN = "Back to the step",
+	-- 27 Dec 2026: NPC, the client's "Tracking", the client's filter name
+	FCQ_HIDDEN_FMT = "No ! above %s? This quest is low level for you, and the game can hide those. Click \"%s\" at the minimap and turn on \"%s\".",
 	-- helper NPC, zone, helper quest, item giver, item quest (Tiev Mordune for Call of Water)
 	FCQ_LOST_HELP_FMT = "Can't see the spirit any more? %s (%s) helps you see it again: quest \"%s\". First get what he asks for from %s (quest \"%s\").",
 	FCQ_SALVE_LEFT_FMT = "Doses left: %d, still needed: %d.",
