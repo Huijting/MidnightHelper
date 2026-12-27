@@ -49,7 +49,7 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 - Mag op de site: nee, nog niet uit
 - Speler ziet:    Een pagina Talents (knop op de startpagina): kies wat je wilt spelen en zie de hele talentvolgorde, met wat je hebt, wat nu komt en
                   wat later komt. Er zijn volgordes voor alle 27 richtingen. Bij een nieuw level zegt een klein kaartje waar je punt in gaat; uit te zetten in Quiet helpers. Heeft MH voor een
-                  richting nog geen volgorde, dan zegt hij dat. Niet getest in het spel.
+                  richting nog geen volgorde, dan zegt hij dat. De pagina is in het spel gezien (27 dec), het kaartje nog niet.
 - Knoplabels:     FTALENT_BTN, FTCARD_BTN, FTCARD_SW
 - Commando's:     /mh talent
 - Spel:           Forever

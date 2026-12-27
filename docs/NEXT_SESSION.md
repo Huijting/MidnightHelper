@@ -15,7 +15,11 @@
   `ORDERS` in `ForeverTalentNext.lua`. (1) Pagina Talents onder Your class (`BuildTalentsPage`/`FillTalentsPage`, `ns.ForeverTalentPage`), met een knop links op de
   startpagina, op de plek waar anders Back staat. (2) Kaartje bij een nieuw level (`CardAsk` > `CardRun`), schakelaar `FTCARD_SW`, standaard aan, via `ns.WhenCalm`;
   `/mh talent card` en `/mh talent card test`. (3) Geen volgorde = dat zeggen, in Do this now en op de pagina, alleen bij een vrij punt; het kaartje blijft dan weg.
-  MH opent Blizzards talentvenster nergens. Vertalingen van ons. Offline getest (alle 27 richtingen, kaartje, pagina), niet in het spel gezien.
+  MH opent Blizzards talentvenster nergens. Vertalingen van ons. Offline getest (alle 27 richtingen, kaartje, pagina). De pagina is in het spel gezien
+  (Robs foto's 27 dec, Warrior 3 en Druid 31; of DONE klopt is nog niet gezegd), het kaartje niet. Daarna aangepast (advies van Sparring, geen woorden van Rob):
+  NOW alleen met een vrij punt, anders NEXT (`FOV_CHIP_NEXT`); onder je eerste talentlevel een zin (`FTPAGE_FIRST_FMT`): level 10, min je rang van Talented (GEMETEN,
+  DB2 71619 TraitCurrencySource 3820: 10, en 9/8/7/6/5 bij rang 1-5); is die rang niet leesbaar, dan staat "up to 5 levels sooner" erbij; en "to rank N"
+  (`FTPAGE_TO_RANK_FMT`) bij stappen die een talent niet volmaken of die terugkomen. Deze drie zijn offline getest, nog niet in het spel gezien.
   AFGELEID: het nieuwe punt kan iets later komen dan het level, dus het kaartje kijkt vier keer (2 s, dan elke 3 s). 
 - **Klus C stap 3: negen volgordes erbij** (`docs/forever/TALENT_ORDER_{A,B}{1,2,3}_*_2026-12-27.md`): Fury, Marksmanship, Survival, Assassination, Arcane, Fire,
   Demonology, Holy Paladin, Discipline. GEMETEN: ronde A en B hebben bij acht precies dezelfde lijst (script vergeleek ze), id's/rijen/voorwaarden kloppen in DB2 71619.

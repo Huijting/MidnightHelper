@@ -5724,10 +5724,11 @@ local function FillTalentsPage(f, refresh)
 			if p.done == p.total then
 				lines[2] = ns:L("FTPAGE_ALLDONE")
 			end
-		elseif (UnitLevel("player") or 0) < 10 then
-			lines[1] = ns:L("FDIR_NO_POINTS")
-		else
+		elseif not p.first then
 			lines[1] = ns:L("FTPAGE_UNREAD")
+		end
+		if p.first then
+			lines[#lines + 1] = ns:L("FTPAGE_FIRST_FMT"):format(p.first, p.firstHint and ns:L("FDONOW_TALENTED_HINT") or "")
 		end
 		lines[#lines + 1] = ns.ForeverTalentSourceHint(p.src)
 		lines[#lines + 1] = p.skips -- on top of the list: at the bottom you would have to scroll for it
@@ -5744,7 +5745,8 @@ local function FillTalentsPage(f, refresh)
 	end
 	Put(card.title, orderHead, 4)
 	Put(card.stand, stand, 10)
-	local LOOK = { done = { "FOV_CHIP_DONE", A.done }, now = { "FOV_CHIP_NOW", A.gold }, later = { "FOV_CHIP_LATER", A.later } }
+	local LOOK = { done = { "FOV_CHIP_DONE", A.done }, now = { "FOV_CHIP_NOW", A.gold },
+		next = { "FOV_CHIP_NEXT", A.text }, later = { "FOV_CHIP_LATER", A.later } }
 	for i, e in ipairs(p.rows) do
 		local row = TalentRow(card, i)
 		row:ClearAllPoints()
@@ -5756,8 +5758,9 @@ local function FillTalentsPage(f, refresh)
 		row.name:SetText(e.name)
 		local c = S.LINK or A.text
 		row.name:SetTextColor(c[1], c[2], c[3])
-		row.points:SetText(e.from == e.till and ns:L("FTPAGE_POINT_FMT"):format(e.from)
-			or ns:L("FTPAGE_POINTS_FMT"):format(e.from, e.till))
+		local pts = e.from == e.till and ns:L("FTPAGE_POINT_FMT"):format(e.from)
+			or ns:L("FTPAGE_POINTS_FMT"):format(e.from, e.till)
+		row.points:SetText(e.part and (ns:L("FTPAGE_TO_RANK_FMT"):format(e.to) .. " · " .. pts) or pts)
 		row.rank:SetText(("%s/%d"):format(e.have or (p.readable and "?" or "-"), e.to))
 		local look = LOOK[e.state] or LOOK.later
 		row.chip.t:SetText(ns:L(look[1]))

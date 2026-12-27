@@ -24937,6 +24937,8 @@ if ns._mhLocales and ns._mhLocales.itIT then fill("itIT", {
 	FTPAGE_STAND_FMT = "%d passi su %d fatti. Punti talento non usati: %d.",
 	FTPAGE_POINT_FMT = "punto %d",
 	FTPAGE_POINTS_FMT = "punti da %d a %d",
+	FTPAGE_TO_RANK_FMT = "fino a rank %d",
+	FTPAGE_FIRST_FMT = "Il tuo primo punto talento arriva al livello %d%s.",
 	FTPAGE_ALLDONE = "Hai tutti i passi di quest'ordine.",
 	FTPAGE_UNREAD = "MH non riesce a leggere i tuoi talenti in questo momento, quindi non sa quali passi hai già.",
 	FTPAGE_NOORDER_FMT = "MH non ha ancora un ordine dei talenti per %s. MH mostra solo un ordine che viene da una buona fonte.",

@@ -31,6 +31,7 @@ local TREE = { WARRIOR = 1117, PALADIN = 1100, HUNTER = 1091, ROGUE = 1111, PRIE
 	WARLOCK = 1116, DRUID = 1089 }
 -- Class talent point currency (GEMETEN 17 Nov 2026, TraitCurrencySource → currency 3820, ForeverMacros.lua Talented note).
 local TALENT_CURRENCY = 3820
+local FIRST_POINT_LEVEL = 10
 
 -- The tree a class levels with when no direction is chosen (band numbers as ForeverDirection / the role texts).
 -- 21 Nov 2026: the same tree How you play names for levelling (ForeverHowToPlay.lua role texts, GEMETEN by grep):
@@ -1110,7 +1111,8 @@ end
 --- 27 Dec 2026 (Rob via Sparring 27-12: "Ja, dat is een goed idee. Laten we het doen."; a player in the Forever survey
 --- looked for a talent build and never found this): the whole order for the Talents page (ForeverOverview.lua). Same
 --- ORDERS, same Order() and same next step as the Do this now line; its switch and a free point do not matter here.
---- @return { title, chosen, order, src, free, readable, skips, done, total, index, rows = { { name, spell, have, to, from, till, state } }, others }
+--- @return { title, chosen, order, src, free, readable, skips, done, total, index, first, firstHint,
+---   rows = { { name, spell, have, to, from, till, state, part } }, others }
 function ns.ForeverTalentPage()
 	local order, band, src, cls = Order()
 	local function TreeTitle(b, isBear)
@@ -1139,11 +1141,15 @@ function ns.ForeverTalentPage()
 	end
 	page.readable = st.config ~= nil
 	local level = UnitLevel and UnitLevel("player") or 0
-	local point, reached = 0, {}
+	local point, reached, seen, spent = 0, {}, {}, false
+	for _, s in ipairs(order.steps) do
+		seen[s.node] = (seen[s.node] or 0) + 1
+	end
 	for i, s in ipairs(order.steps) do
-		local have
+		local have, max
 		if st.config then
-			have = Ranks(st.config, s.node)
+			have, max = Ranks(st.config, s.node)
+			spent = spent or (have or 0) > 0
 			if have == nil then
 				page.readable = false
 			end
@@ -1153,6 +1159,9 @@ function ns.ForeverTalentPage()
 		reached[s.node] = s.to
 		local row = { name = SpellName(s.spell, s.name), spell = s.spell, have = have and math.min(have, s.to), to = s.to,
 			from = from, till = point, state = "later" }
+		-- "0/2" is how far THIS step goes, not the talent's own maximum: the page says so in words where the two differ
+		-- (Improved Thunder Clap stood there as 0/2 and again as 0/3, Rob's screenshot of 27 Dec 2026).
+		row.part = seen[s.node] > 1 or (max ~= nil and s.to < max)
 		if have and have >= s.to then
 			row.state = "done"
 			page.done = page.done + 1
@@ -1164,7 +1173,18 @@ function ns.ForeverTalentPage()
 		page.index = 1 -- no points yet: the order starts at its first step
 	end
 	if page.index and page.rows[page.index] then
-		page.rows[page.index].state = "now"
+		-- 27 Dec 2026 (Rob's screenshots, level 3 and 31 without a point): "now" only when you can really do it now, like
+		-- the Do this now line; without a free point (or when it is not readable) the same step is "next".
+		page.rows[page.index].state = (st.free or 0) > 0 and "now" or "next"
+	end
+	-- The level of your first point: 10, or sooner with the Legacy perk Talented (GEMETEN 27 Dec 2026, DB2 1.60.1.71619,
+	-- TraitCurrencySource of currency 3820: level 10 up to 60, and 9/8/7/6/5 for Talented rank 1-5).
+	if (st.free or 0) < 1 and not spent then
+		local rank = ns.ForeverTalentedRank and ns.ForeverTalentedRank()
+		local first = FIRST_POINT_LEVEL - (rank or 0)
+		if level < first then
+			page.first, page.firstHint = first, rank == nil
+		end
 	end
 	return page
 end
