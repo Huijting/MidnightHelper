@@ -17397,3 +17397,136 @@ Elke regel: `- [JJJJ-MM-DD]` + emoji + vette kop, met de code-toetsing erin
     [MOET GEFIKST] van [2026-12-19] (de Camping-"Clashes"-tekst en de gratis Apprentice Riding bij vier NPC's); de
     wapenadvies-regel over Mortal Strike uit [2026-12-16]; de voetangel bij `#914` uit [2026-12-15]; en de
     `#911`-regel uit [2026-12-13]. Geen nieuwe punten vandaag.
+- [2026-12-27] 🟢 **Nul NIEUWE [MOET GEFIKST]. Zesde dag op rij geen nieuwe client-build, en nul bewerkingen aan álle
+  API-pagina's van de wiki — maar wél één nieuw item: een NIEUWE post in de GUID-obfuscatiedraad (`2436176`, post #20,
+  **26 dec 13:27:18 UTC**) die beweert dat de 12.1.7-wijziging óók Vuhdo's weergave gebroken heeft. Getoetst aan onze
+  code: [RAAKT ONS NIET], gemeten. Verder nul nieuwe forumdraden, nul nieuwe WoWUIBugs-issues, nul blue posts.**
+  Gelezen: de heads van álle veertien takken van `Gethe/wow-ui-source` plus de tags+heads van `simulationcraft/simc-addon`
+  (beide eerstehands via `git ls-remote`), de buildtabel `wago.tools/builds` over alle producten, de revisie-metadata van
+  de zes API-/hotfix-pagina's van de wiki, de volledige `recentchanges` van ns 0 over 27 dec 02:43:17 → 26 dec 17:44 UTC,
+  de UI-and-Macro-categorie via `latest.json` plus de volledige draad `2436176` post voor post, de issuelijst van
+  `Stanzilla/WoWUIBugs` inclusief issue `#917` zelf, de artikelindex van `news.blizzard.com/en-us/world-of-warcraft`, en de
+  blue posts via `groups/community-manager/posts.json` (datumprecies).
+  📌 **Methode — onveranderd, en vandaag met een BETERE wiki-meting.** `curl` wordt door de proxy geweigerd (HTTP 403,
+  `connect_rejected`) voor `warcraft.wiki.gg`, `wago.tools` én `us.forums.blizzard.com`: alle drie vandaag opnieuw gemeten,
+  met de proxy-regel er letterlijk bij (*"this session's network settings don't allow this host"*). Die drie dus via Exa
+  mét cache-buster. `git ls-remote` gaat wél rechtstreeks: die metingen zijn eerstehands. ⚠️ `api.github.com` weigert
+  `Stanzilla/WoWUIBugs` nog steeds (vandaag opnieuw HTTP **403**), dus die meting loopt via Exa op de HTML-issuelijst.
+  🆕 **Nieuw vandaag:** in plaats van alléén de `recentchanges` van ns 0 door te spitten op titels die met `API ` beginnen,
+  vraag ik de wiki nu direct om **álle** API-pagina's gesorteerd op laatste bewerking
+  (`list=search&srsearch=intitle:API&srsort=last_edit_desc`, ns 0). Dat dekt de hele verzameling i.p.v. een tijdvenster.
+  ⚠️ **En meteen een valkuil erbij, die ik hier opschrijf zodat een latere run hem niet voor een meting aanziet:** de
+  regex-variant `intitle:/^API /` geeft `totalhits: 0`. Dat is **GEEN gemeten nul** — die zoeksyntaxis wordt door deze
+  wiki niet ondersteund. De gewone term-variant geeft **383** treffers. Een nul uit de regex-vorm betekent niets.
+  ✅ **Positieve controle tegen een cache-val, in dezelfde haal, per bron:** (1) de wiki-`recentchanges` loopt door tot
+  **27 dec 02:43:17 UTC**, nieuwer dan álles wat mijn logboek tot gisteren noemde; (2) de UI-and-Macro-lijst heeft als
+  nieuwste `bumped_at` **26 dec 13:27:18 UTC**, nieuwer dan de 25 dec 19:05:26 van gisteren; (3) de MediaWiki-API meldt per
+  haal *"Unrecognized parameter: nocache"* — bewijs dat mijn cache-buster de server écht bereikte; (4) de twee
+  wiki-methoden (`prop=revisions` per pagina en `list=search` over alle 383) geven voor vier pagina's **exact dezelfde
+  tijdstempel** terug, dus ze bevestigen elkaar onafhankelijk; (5) `git ls-remote` kan per definitie geen oudere snapshot
+  geven. ⚠️ Waar ik **gelijk** aan gisteren meet (de buildtabel, de blue posts, de SimC-tags, `#917`) is dat géén
+  cache-val maar echte stilstand: de buildtabel wordt onafhankelijk bevestigd door `git ls-remote`, en de blue-postmeting
+  is datumprecies i.p.v. "x dagen geleden".
+  - 💬 **[RAAKT ONS NIET] — het enige nieuwe item van vandaag: post #20 in de GUID-obfuscatiedraad, over Vuhdo.** De draad
+    *"Retail - 12.1.7 - NPCtime addon broken"* (`2436176`) ging van 19 naar **20** posts. Post **#20** (speler Drusyn,
+    **26 dec 13:27:18 UTC**), letterlijk en volledig: *"Not me. Apparently the changes broke the way that Vuhdo can
+    display so I just don't heal now 🙁"*, als antwoord op post #19. Dat is een **tweedehands spelerbewering zonder enig
+    detail** — geen functienaam, geen foutmelding, geen Blizzard-bevestiging, en zelfs niet duidelijk wélke van de
+    12.1.7-wijzigingen bedoeld wordt. Ik weet dus **niet** wat er bij Vuhdo stuk zou zijn en verzin dat niet.
+    **Wat ik wél kan toetsen is de wijziging waar de draad over gaat — de GUID-obfuscatie — en die raakt ons niet.** De
+    gebroken addons lezen het **laatste** veld van een GUID (`spawnUID`, veld 7), waar de spawn-tijd in zat. Gemeten:
+    `grep -rn --include=*.lua -E 'select\(7, *strsplit\("-"|spawnUID|spawnuid|spawnTime|SpawnTime' .` (minus `./.git`,
+    `./docs`, `./tools`, `./dist`) geeft **nul** code-treffers; de enige twee treffers zijn COMMENTAAR dat uitlegt wat
+    veld 7 is (`Modules/VignetteCapture.lua:45`, `Modules/Rares.lua:1031`). MH leest uit een GUID uitsluitend **veld 6**,
+    de npcID. ✅ **Positieve controle in dezelfde reikwijdte, met exact dezelfde patroonvorm:** `select(6, *strsplit("-"`
+    geeft wél treffers — `Modules/VignetteCapture.lua`, `Modules/Rares.lua` (2×), `Modules/DelveBossShowcase.lua` en
+    `Modules/QuestDiff.lua` — dus mijn patroon vindt `select(N, strsplit("-", guid))` aantoonbaar, en de nul op veld 7 is
+    een gemeten nul. 📌 De code wist dit al: `Modules/SpotLog.lua:246` draagt het commentaar *"fields 2-5 loose: 12.1.7
+    obfuscates the server id"* en `Modules/ResetRoutine.lua:654` *"WoW 12.x: NPC-GUID's kunnen 'secret' zijn → een secret
+    string indexeren/parsen (guid:match)"*. ⚠️ Nog steeds **nul** blue posts over de GUID-obfuscatie, 25 dagen na de
+    12.1.7-landing, en post #19 meldt dat de NPCtime-auteur zelf opgeeft (*"Yuyuli's only advice... was that we would have
+    to camp it the 'classic era' way"*) — die post van 24 dec behandelde mijn regel van 25 dec al; ik herhaal hem niet.
+  - 🧊 **[RAAKT ONS NIET] — nul nieuwe client-builds, gemeten op twee onafhankelijke manieren, zesde dag op rij.**
+    Eerstehands via `git ls-remote`: `live` = **`1b7e7107`** (12.1.7 **71586**), `ptr` = **`81c2cff5`**, `ptr2` =
+    **`a8c7d240`** (12.2.0 **71601**), `beta` = **`078d0cf7`**, `forever` = **`2b3f0932`** (1.60.1 **71619**) en
+    `forever_ptr` = **`3b81db76`** (1.60.2 **71567**) — alle zes byte-voor-byte dezelfde commit als de vijf dagen ervoor.
+    Tweede meting: `wago.tools/builds` heeft als nieuwste rij over álle producten **1.60.1.71619 (`wowf`), gedetecteerd
+    22 dec 22:01:07**, daarna 12.2.0.71601 (`wowxptr`, 22 dec 20:14:03). In ruim 102 uur dus geen build bijgekomen, en dus
+    ook geen nieuwe API-documentatie om te lezen.
+  - 📖 **[RAAKT ONS NIET] — nul bewerkingen aan de API-pagina's van de wiki, nu gemeten over ALLE 383 in plaats van over
+    een tijdvenster.** De nieuwste bewerking aan welke `API`-pagina dan ook is **`Patch 1.60.2/API changes`,
+    19 dec 22:48:22 UTC**, daarna `World of Warcraft API` (18 dec 13:59:08), `Patch 12.2.0/API changes` (16 dec 14:38:06),
+    `ScriptObject HousingCatalogSearcher` (16 dec 08:43:10), `World of Warcraft API/Classic` (16 dec 08:07:51) en `Events`
+    (16 dec 07:48:04). Dus **acht dagen** zonder enige API-paginabewerking. Hetzelfde voor de UIOBJECT-kant (**56**
+    pagina's): nieuwste is **`UIOBJECT GameTooltip`, 22 dec 21:41:58 UTC**, daarna `UIOBJECT ScriptRegion`
+    (16 dec 08:18:30) — vijf dagen stil. De zes pagina's die ik per revisie volg zijn byte-voor-byte gelijk aan gisteren:
+    `Patch 12.1.0/API changes` rev **7002968** (8 dec 05:16:24, 66208 b), `12.1.7` rev **7007685** (14 dec 10:08:23,
+    61602 b), `12.2.0` rev **7011122** (16 dec 14:38:06, 30728 b), `1.60.1` rev **7003303** (8 dec 12:39:31, 122556 b),
+    `1.60.2` rev **7013534** (19 dec 22:48:22, 14122 b) en `Hotfixes` rev **7014450** (22 dec 01:25:32, 525008 b). Ketho
+    heeft de 12.2.0-pagina dus nóg steeds niet bijgewerkt met de build van 22 dec, en er is **geen** hotfix-artikel
+    nieuwer dan dat van 21 december. Daarnaast de `recentchanges` van ns 0 doorgelopen over **27 dec 02:43:17 →
+    26 dec 17:44** (aansluitend op de haal van gisteren, die tot 26 dec 03:28:06 liep; het gat 17:44 → 03:28 wordt gedekt
+    door de twee zoekvragen hierboven, die niet aan een venster gebonden zijn): **nul** paginatitels die met `API ` of
+    `UIOBJECT ` beginnen.
+  - 🐛 **[RAAKT ONS NIET] — WoWUIBugs: nul nieuwe issues, en `#917` staat nog precies zoals gisteren.** De lijst begint
+    onveranderd bij **`#917`** *"[Forever] CHAT_MSG_OPENING for mining or herbing not firing"*, `updated_at` nog steeds
+    **26 dec 04:33:24 UTC**, **state open, nul reacties, geen label, geen Blizzard-antwoord**. Mijn regel van gisteren
+    (`CHAT_MSG_OPENING` = **0** treffers in MH, positieve controle via `CHAT_MSG_LOOT`) staat dus ongewijzigd; ik herhaal
+    hem niet. Daaronder `#916` (21 dec), `#915` (21 dec), `#914` (15 dec) — alle drie al behandeld.
+  - 🔵 **[RAAKT ONS NIET] — nul blue posts sinds 22 december, datumprecies gemeten, vijfde dag op rij.** Via
+    `groups/community-manager/posts.json` is de nieuwste CM-post nog steeds **22 dec 20:05:29 UTC** (Linxy, *Midnight:
+    Eclipse PTR Development Notes* #11), daarna 22 dec 19:49:18 en 19:25:02. Kruiscontrole op de artikelindex van
+    `news.blizzard.com`: de twee nieuwste hotfix-artikelen zijn onveranderd *"Hotfixes: December 21, 2026"* en *"WoW:
+    Forever Hotfixes - December 18, 2026"*, dus geen enkel nieuw hotfix-artikel in beide takken. Geen UI-, addon- of
+    API-sectie om te lezen, en niets over secure frames, taint of secret values.
+  - 🧰 **SimC-addon: geen nieuwe release sinds `12.1.7-01`.** Eerstehands: de hoogste 12.x-tag is **`12.1.7-01`** =
+    **`52b37fef`** en `git ls-remote --heads` geeft `master` = **`52b37fef`** — dezelfde commit als die tag, en dezelfde
+    als gisteren. Nul releases in de laatste 7 dagen, dus niets te toetsen aan `ItemString` / `ns.BuildSimcProfile` in
+    `Modules/SimcExport.lua`. ✅ Positieve controle in dezelfde haal: het tagfilter vindt **37** 12.x-tags
+    (`12.0.0-01` t/m `12.1.7-01`), dus de lijst is wél binnengekomen en "geen nieuwere" is gemeten, niet leeg.
+  - 🗡️ **Forever: geen nieuwe client-build, dus geen DB2-vergelijking.** `forever` staat onveranderd op **`2b3f0932`**
+    = **1.60.1.71619**. De opdracht uit `docs/WATCHER_FOREVER.md` om de DB2-rijen te vergelijken geldt *bij een nieuwe
+    build*; die is er niet, dus vandaag **geen** nieuwe DB2-meting en **geen** bewering in welke richting dan ook.
+    ⚠️ Nog steeds **NIET GEMETEN**, ongewijzigd: `ItemDamageTwoHand` voorbij ilvl 25, `ItemDamageOneHand`,
+    `SkillRaceClassInfo`, `SpellLevels`, `SpellEquippedItems`, `SpellShapeshiftForm` en de talentbomen 1112/1114/1116.
+    - ⚔️ **Wapenadvies: niets dat het register raakt** (gelezen: de zes takhoofden van `wow-ui-source`, de buildtabel van
+      `wago.tools`, de zes API-/hotfix-pagina's van de wiki plus de twee titelzoekvragen over alle 383 API- en 56
+      UIOBJECT-pagina's, de `recentchanges` van ns 0 over 27 dec 02:43:17 → 26 dec 17:44, de blue posts t/m
+      22 dec 20:05:29, de artikelindex van `news.blizzard.com`, de UI-Macro-categorie inclusief post #20 van `2436176`, en
+      de issuelijst van WoWUIBugs, getoetst tegen de **53** trefwoorden onderaan `docs/forever/WAPENADVIES_FEITEN.md`).
+      Geen enkel trefwoord raakt: post #20 gaat over healframes (geen wapen, geen stat, geen weapon skill). De laatste
+      Blizzard-uitspraak over Forever blijft de Mage-tuning van **21 dec 18:54:02 UTC**. De 🟠-rijen (BETWIST / NIET
+      GEMETEN) blijven onveranderd open.
+  - 🔢 **Positieve controle op mijn greps, met het bereik er LETTERLIJK bij:**
+    `grep -rn --include=*.lua --include=*.toc --include=*.xml <patroon> .` vanaf de repo-root, minus `./.git`,
+    `./docs`, `./tools` en `./dist`, geteld per **REGEL** (`wc -l`): `CreateFrame` **1367**, `issecretvalue` **345**,
+    `InCombatLockdown` **330**, `C_QuestLog` **299**, `C_Traits` **153**, `UnitName` **149**, `Minimap` **144**,
+    `C_CurrencyInfo` **143**, `UnitGUID` **115**, `GetInstanceInfo` **109**, `C_UnitAuras` **83**, `hooksecurefunc`
+    **43**, `PlaySound` **36**, `C_Spell.PickupSpell` **24**, `C_SuperTrack` **19**, `C_Secrets` **18**, `UnitFullName`
+    **18**, `canaccessvalue` **5**, `C_Navigation` **2**, `PlayMusic` **0** en `CHAT_MSG_OPENING` **0**. Elke **0**
+    hierboven is dus een gemeten nul.
+    📌 **Drift t.o.v. gisteren: NUL regels** — alle twintig tellingen staan op exact hetzelfde getal. ⚠️ En anders dan
+    gisteren is dat vandaag géén raadsel: `git log --since="2026-12-26 04:00" --name-only` geeft **zeven** commits en
+    **nul** daarvan raakt code — het zijn uitsluitend `docs/`-bestanden (`NACHTCONTROLE.md`,
+    `NACHTCONTROLE_ACTIONS.json/.md`, `REGIE.md`, `CONTENT_WATCH.md`, `PTR_12.0.7_DATA.md`, `PTR_12.1_WATCH.md`,
+    `API_WATCH.md`), allemaal van de wachters zelf. Nul code-commits, dus nul drift is hier de verwachte uitkomst en geen
+    aanwijzing dat mijn greps stilvielen — de positieve controle hierboven bewijst dat ze wél meten.
+  - 🔴 **[MOET GEFIKST] #2 van [2026-12-20] — ONVERANDERD OPEN: de TOC staat op 16001, de wiki geeft 16002 voor 1.60.2.**
+    Vandaag opnieuw in de bestanden gemeten: `MidnightHelper_Camelot.toc:1` `## Interface: 16001` en
+    `MidnightHelper.toc:2` `## Interface-Camelot: 16001`, beide bestanden op `## Version: 6.1.0` — dus 6.1.0 ligt met
+    16001 bij spelers. Nog steeds niet fout: het bijt pas als 1.60.2 live gaat, en een datum daarvoor staat nergens. Het
+    punt hoort in de release-checklist voor de **volgende** versie; niet nu invullen. 📌 `forever_ptr` staat nog steeds
+    op 1.60.2.**71567** van 19 dec en de live-tak op 1.60.**1**.71619: dit punt is vandaag niet dichterbij gekomen.
+  - 🔴 **[MOET GEFIKST] #3 van [2026-12-20] — ONVERANDERD OPEN: de zeven SuperTrack-setters gooien hun returnwaarde weg.**
+    Vandaag per plek nagelezen, alle zeven nog letterlijk een kale `pcall(…)` en alle zeven op dezelfde regel als
+    gisteren: `Core.lua:1064`, `UI.lua:1778`, `Modules/CurrencyGuide.lua:174`, `Modules/OmniumFolio.lua:309`,
+    `Modules/DelveTipMarkup.lua:422`, `Modules/TierSet.lua:305` (alle zes `SetSuperTrackedUserWaypoint, true`) en
+    `Modules/CampaignLeadIn.lua:517` (`SetSuperTrackedQuestID, questID`). Alle zeven staan wél achter een
+    `if C_SuperTrack and C_SuperTrack.Set…`-guard, dus het is geen crash-risico; wat verloren gaat is het antwoord op
+    *"is het superdoel echt gezet?"*. Wat ik niet weet — geeft de setter `false`, `nil`, of doet hij stil niets? — weet
+    ik nog steeds niet, en er is deze week geen bron bijgekomen die dat zegt. Niet invullen met een gok.
+  - 🔧 **Repo-staat: alleen `docs/API_WATCH.md` aangeraakt.** ⚠️ Wat elders hoort en door een mens moet: de **twee**
+    resterende [MOET GEFIKST] van [2026-12-20] (de TOC-bump naar 16002 en de zeven SuperTrack-`pcall`s); de twee
+    [MOET GEFIKST] van [2026-12-19] (de Camping-"Clashes"-tekst en de gratis Apprentice Riding bij vier NPC's); de
+    wapenadvies-regel over Mortal Strike uit [2026-12-16]; de voetangel bij `#914` uit [2026-12-15]; en de
+    `#911`-regel uit [2026-12-13]. Geen nieuwe punten vandaag.
