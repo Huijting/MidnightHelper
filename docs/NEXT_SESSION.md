@@ -24,6 +24,11 @@
   **Subtlety en Elemental ook GEBOUWD**, dus alle 27 richtingen hebben een volgorde (de eerlijke regel is nu vangnet). Subtlety = Wowhead (warstry, 24 dec): ronde A2 en Robs foto's van de pagina zijn op alle levels gelijk. Elemental = wowforeverguides (Harenil, 24 dec), eerst Elemental: ronde A2 en B5; keuze op advies van Sparring, zonder letterlijke zin van Rob, terug te draaien. Niet in het spel gezien. Ook VÓÓR EEN RELEASE: de voorwaarden van wowforeverguides zeggen "Read, link and use it for personal reference" (geen verbod, geen licentie), en de site zegt zelf dat AI helpt bij de teksten en dat de volgorde niet in het spel is getest. OPEN 2, VÓÓR EEN RELEASE: zes nieuwe volgordes komen van
   timesaver.gg (verkoopt boosts; voorwaarden: "personal, non-commercial use", zegt niets over builds); twee oudere volgordes in MH noemen die site al. Rob moet weten dat we ze
   noemen. guildorder.com verbiedt overnemen en is NIET gebruikt. OPEN 3: Blizzard kondigt class-wijzigingen in januari aan, dan opnieuw nalopen.
+- **Zygor Forever naast onze data gelegd, NIETS GEBOUWD** (opdracht van Sparring, niet van Rob): `docs/forever/ZYGOR_VERGELIJKING_2026-12-27.md`. GEMETEN:
+  (1) Alcaz Prison, Blackmaw Hold en The Shaper's Terrace hebben geen questlijst in MH (44 quests), en er missen losse quests bij Razorfen Downs, Uldaman en
+  Maraudon. (2) Een aantal plekken staat nog op de oude Classic-kaart, vooral in Eastern Plaguelands: acht npc's zeker (vier rares, drie verkopers, Miranda
+  Breechlock), negen rares waarschijnlijk, en twee npc's van Winter Veil in Stormwind. De omrekening komt uit DB2, tegenproef gedaan. ⚠️ `rares_build.py` zet de oude punten anders terug.
+  Reparateurs, stadsplekken en trainers: geen verschil. Vullen en herstellen alleen via eigen bronnen, na een ja.
 - **`tools/fcq_check` hersteld**: hij gaf 170 fouten doordat de testomgeving geen `unpack` kende (het spel wel). Nu 0 fouten op 1,1 miljoen stappen, en
   elke class draait apart naast de andere: 73 in plaats van 248 seconden.
 
@@ -36,7 +41,7 @@
 - **Kandidaat, niets gebouwd**: HandyNotes: WoW Forever v8 heeft twee rares die MH mist (GEMETEN: npc 10820 Duke Ragereaver, Eastern
   Plaguelands; 1849 Dreadwhisper, Western Plaguelands) en bij veel rares wat ze laten vallen. Niet naast Wowhead gelegd.
 - **Zygor Forever** is weer veranderd (versie blijft 1.6): quests Strange Pylons (92914) en Fragments of the Pylons (96010) in de dungeongidsen,
-  de Horde-route 50-51, en meer. Niet naast onze data gelegd; hoort bij dezelfde open klus als 25 dec. De kopie staat al op de nieuwe stand.
+  de Horde-route 50-51, en meer. Later op 27 dec naast onze data gelegd, zie het blok bovenaan. De kopie staat al op de nieuwe stand.
 - **Twinmap 1.14.0** staat in de map (was 1.13.0). GEMETEN door lezen: `Register`, `Has` en "actions" bestaan nog in `Api.lua`. Niet in het spel gezien.
 - `SITE_SEIN.md`: de zes dingen van 25 dec stonden er niet in, nu wel. De ideeënbus heeft twee nieuwe voorstellen (onderaan `IDEEEN.md`).
 
@@ -78,8 +83,8 @@
 ## ▶▶▶ 25 dec (Bouwchat 25-12) — ochtendronde, geen bouwwerk
 - `run event_snapshot --write` gedaan (live 71586, ptr 71238, forever 71619; GEMETEN).
 - **Zygor heeft veel nieuwe gidsdata** (zelfde versienummers, 9.6 en 1.6). Midnight: `ZygorLevelingCommonMID.lua` +8404/-6523. Forever: o.a. gidsen voor
-  Alcaz Prison, Blackmaw Hold en Shaper's Terrace, mounts, pets, en beroepen verplaatst naar één bestand. NIET naast onze data gelegd: dat is
-  een eigen klus. (PTR-wachter: zie het punt hieronder.) ⚠️ De kopie van `zygor_watch` staat al op de nieuwe stand: een nieuwe run toont dit verschil niet meer. Vergelijk met de gidsen zelf.
+  Alcaz Prison, Blackmaw Hold en Shaper's Terrace, mounts, pets, en beroepen verplaatst naar één bestand. Forever is op 27 dec naast onze data
+  gelegd (`docs/forever/ZYGOR_VERGELIJKING_2026-12-27.md`), Midnight NIET. (PTR-wachter: zie het punt hieronder.) ⚠️ De kopie van `zygor_watch` staat al op de nieuwe stand: een nieuwe run toont dit verschil niet meer. Vergelijk met de gidsen zelf.
 - **PTR-wachter pusht soms alleen naar een zijtak** (`claude/keen-thompson-*`), niet naar main. Zijn regel van 25 dec is overgezet (367368f). GEMETEN:
   nog zes regels stonden alleen op een zijtak: 18 nov (572923f), 30 nov (1bfe661), 8 dec (cb75789), 13 dec (82af63e), 17 dec (41535f4), 20 dec
   (64915c5). Later op 25 dec overgezet, zie hierboven. "Geen regel op main" betekent bij hem dus niet "niet gedraaid": kijk ook op de zijtakken.

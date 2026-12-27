@@ -26,6 +26,13 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Plekken op de oude kaart herstellen en ontbrekende dungeonquests toevoegen (Forever; bouwchat, 27 dec, uit de Zygor-vergelijking) — wacht op een ja, niets gebouwd
+- **a. Plekken herstellen, advies ja, eerst:** in Eastern Plaguelands, Mulgore, Redridge en Stormwind staan sommige rares en npc's op de Classic-kaart, dus de
+  pijl wijst verkeerd. Winter Veil in Stormwind hoort erbij. Werk: klein (AFGELEID).
+- **b. Questlijst voor Alcaz Prison, Blackmaw Hold en The Shaper's Terrace, plus losse quests, advies ja, daarna:** uit Wowhead en onze eigen documenten, niet uit
+  Zygor. Eerst ronde A en B. Werk: middel (AFGELEID).
+- Details: `docs/forever/ZYGOR_VERGELIJKING_2026-12-27.md`. Spel: F · Voor wie: N+V (AFGELEID).
+
 ### Een stad intikken in de zoekbalk geeft meteen de route (Forever; Rob via Sparring 25-12, 25 dec) — ✅ JA · GEBOUWD 25 dec · wacht op Robs test
 - Rob, gedicteerd ("Okrimai" = Orgrimmar): *"Ik tik bovenin Okrimai en dan vind ik niet in eerste instantie de route naar Okrimai. Dan moet ik
   echt naar het tabblad Find, dan Okrimai aanklikken en dan Route to Okrimai. Op zich kan dat natuurlijk wel maar het zou handiger zijn als die ook
