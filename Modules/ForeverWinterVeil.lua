@@ -19,7 +19,7 @@ local _, ns = ...
 	  - Metzen: Wowhead Forever NPC page + 6 sources list both SG and Tanaris (19 Dec 2026); whether both spawns are active at the same time is OPEN;
 	  - CLOSED 27 Dec 2026: Stormwind has other map edges in Forever than in Classic (DB2 UiMapAssignment). Wowhead's two
 	    clusters for Khole and for the Operator are the same spot twice, old map and Forever map; only the Forever one is
-	    used now (tools/forever_frames.py). Not seen in game;
+	    used now (tools/forever_frames.py). Both are seen in game there (Rob's photos, 27 Dec);
 	  - (21 Dec: Durotar + Powderfuse Port added from guides; exact spots still to be seen by Rob);
 	  - the game names in de/fr/es/pt/it/ru: NOT measured per client yet, so those packs fall back to English (ns:L).
 
@@ -49,12 +49,12 @@ local P = {
 	gwOrg = { npc = 13445, name = "Greatfather Winter", map = 1454, x = 52.5, y = 69.2 }, -- Zygor + foreverchanges + warcrafttavern; GEMETEN 17-12
 	-- The ten Smokywood Pastures vendors: one per city here (the quest giver of step 2 is also a vendor)
 	wulmort = { npc = 13433, name = "Wulmort Jinglepocket", map = 1455, x = 33.7, y = 67.3 }, -- warcrafttavern; GEMETEN 17-12
-	khole = { npc = 13435, name = "Khole Jinglepocket", map = 1453, x = 62.2, y = 70.4, approx = true, cand = true }, -- Wowhead 62.2,70.2-70.6; its other cluster 55,59.6 is the old Classic map (27 Dec 2026)
+	khole = { npc = 13435, name = "Khole Jinglepocket", map = 1453, x = 62.2, y = 70.4 }, -- SEEN in game 27 Dec 2026 (Rob's photo: 62.30,70.42); Wowhead 62.2,70.2-70.6; its other cluster 55,59.6 is the old Classic map (27 Dec 2026)
 	kaymard = { npc = 13418, name = "Kaymard Copperpinch", map = 1454, x = 53.3, y = 66.5 }, -- Zygor + warcrafttavern; GEMETEN 17-12
 	whulwert = { npc = 13431, name = "Whulwert Copperpinch", map = 1456, x = 44.0, y = 58.3, approx = true }, -- range 43.4-44.6, 57.4-59.2
 	nardstrum = { npc = 13429, name = "Nardstrum Copperpinch", map = 1458, x = 67.9, y = 39.2, approx = true }, -- range 67.2-68.6, 38.4-40
 	-- Step 1
-	operator = { npc = 15732, name = "Wonderform Operator", map = 1453, x = 67.7, y = 71.6, approx = true, cand = true }, -- Wowhead 67.4-67.8,71.4-71.8; its other cluster 61.9,61 is the old Classic map (27 Dec 2026); tooltip shows 1 zone only; start npc from Polestar (AFGELEID)
+	operator = { npc = 15732, name = "Wonderform Operator", map = 1453, x = 67.7, y = 71.6 }, -- SEEN in game 27 Dec 2026 (Rob's photo: 67.73,71.60, a yellow "!" above the NPC); Wowhead 67.4-67.8,71.4-71.8; its other cluster 61.9,61 is the old Classic map (27 Dec 2026); tooltip shows 1 zone only; start npc from Polestar (AFGELEID)
 	-- 21 Dec 2026 (mh-research; Sparring 21-12, Rob: "we doen ze allemaal voor deze release"). Next to every PX-238 Winter
 	-- Wondervolt (object 180796) stands npc 15732. Horde: Durotar by the Orgrimmar zeppelin tower, 50.0,13.5
 	-- (warcrafttavern + guide.wow4ever.se 2 players + Wowhead npc page "Durotar (2)"). Powderfuse Port (neutral; the

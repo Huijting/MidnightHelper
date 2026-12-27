@@ -36,8 +36,13 @@ gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met 
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
 ## 27 dec (plekken die op de oude kaart stonden) — FOREVER, `/reload` is genoeg
-- [ ] Alliance, tot 2 januari: typ `/mh winterveil`. Bij stap 1 wijst de pijl in Stormwind naar de Wonderform Operator op 67.7,71.6. Staat die daar?
-- [ ] Alliance: bij stap 2 staat Khole Jinglepocket in Stormwind nu nog maar één keer, op 62.2,70.4. Staat Khole daar?
+- [x] Alliance, tot 2 januari: typ `/mh winterveil`. Bij stap 1 wijst de pijl in Stormwind naar de Wonderform Operator op 67.7,71.6. Staat die daar?
+      ✅ Robs foto, 27 dec (via Sparring 27-12): bij de NPC staat 67.73, 71.60 in beeld, met een gele "!" erboven. De zonenaam staat niet op de foto;
+      dat het Stormwind is, is AFGELEID uit de coördinaten.
+- [x] Alliance: staat Khole Jinglepocket in Stormwind op 62.2,70.4?
+      ✅ Robs foto, 27 dec (via Sparring 27-12): bij de NPC staat 62.30, 70.42 in beeld.
+- [ ] Alliance: nog niet getest zijn de gids en de pijl zelf (Rob liep erheen met een /way). Typ `/mh winterveil`: Khole staat er bij stap 2 nog maar
+      één keer, bij Khole en de Wonderform Operator staat geen "~" meer, en de knop Arrow brengt je erheen.
 - [ ] Alleen als je er toch bent (Eastern Plaguelands, Light's Hope): typ `/mh vendor`. Caretaker Alen (70.0,53.6) en Jase Farlane (70.8,48.2) kunnen nu ook
       gekozen worden. Klopt de pijl?
 - [ ] Alleen als je er toch bent: negen rares staan op een nieuwe plek, bijvoorbeeld Enforcer Emilgund in Mulgore (41.0,26.6) en Dro'zem in Redridge

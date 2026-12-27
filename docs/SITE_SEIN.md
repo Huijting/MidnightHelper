@@ -38,7 +38,7 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 - Status:         alleen op main
 - Mag op de site: nee, nog niet uit
 - Speler ziet:    De pijl gaat nu naar de goede plek bij twee Winter Veil-npc's in Stormwind, een klant van de Craftsman's Writs en negen rares in Eastern
-                  Plaguelands, Mulgore en Redridge. Twee verkopers bij Light's Hope doen nu ook mee. Noemt de site zelf plekken van deze npc's, kijk ze dan na. Niet getest in het spel.
+                  Plaguelands, Mulgore en Redridge. Twee verkopers bij Light's Hope doen nu ook mee. Noemt de site zelf plekken van deze npc's, kijk ze dan na. De twee Winter Veil-plekken zijn in het spel gezien, de rest niet.
 - Knoplabels:     geen nieuwe
 - Commando's:     /mh winterveil, /mh vendor
 - Spel:           Forever

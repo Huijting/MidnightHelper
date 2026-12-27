@@ -27,7 +27,7 @@
 - **Plekken op de oude Classic-kaart HERSTELD** (a uit de Zygor-vergelijking; opdracht van Sparring op Robs vaste regel, Rob hoort het achteraf). Winter Veil in
   Stormwind (Khole, Wonderform Operator), Caretaker Alen, Jase Farlane, Miranda Breechlock en negen rares staan nu op hun Forever-punt van Wowhead. Craftsman Wilhelm blijft
   `unsure`. Mazzranache, Boulderheart, Rohh en Kazon zijn niet bewezen en dus niet verplaatst. Nieuwe controle: `run forever_frames` (internet nodig, niet in de lint);
-  **draai hem na elke nieuwe Forever-plek en na `rares_build.py`**. Details: deel 3 van het verslag hieronder. Niet in het spel gezien. b (dungeonquests, plus Shaman 95753) wacht op Rob.
+  **draai hem na elke nieuwe Forever-plek en na `rares_build.py`**. Details: deel 3 van het verslag hieronder. In het spel gezien (Robs foto's, 27 dec): de Wonderform Operator (67.73,71.60) en Khole (62.30,70.42), die hebben geen "~" meer. De rest nog niet, en ook de gids `/mh winterveil` en de MH-pijl na de fix niet. b (dungeonquests, plus Shaman 95753) wacht op Rob.
 - **Zygor Forever naast onze data gelegd** (opdracht van Sparring, niet van Rob): `docs/forever/ZYGOR_VERGELIJKING_2026-12-27.md`. GEMETEN op dat moment:
   (1) Alcaz Prison, Blackmaw Hold en The Shaper's Terrace hebben geen questlijst in MH (44 quests), en er missen losse quests bij Razorfen Downs, Uldaman en
   Maraudon. (2) Een aantal plekken staat nog op de oude Classic-kaart, vooral in Eastern Plaguelands: acht npc's zeker (vier rares, drie verkopers, Miranda
