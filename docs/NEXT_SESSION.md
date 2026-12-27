@@ -24,7 +24,11 @@
   **Subtlety en Elemental ook GEBOUWD**, dus alle 27 richtingen hebben een volgorde (de eerlijke regel is nu vangnet). Subtlety = Wowhead (warstry, 24 dec): ronde A2 en Robs foto's van de pagina zijn op alle levels gelijk. Elemental = wowforeverguides (Harenil, 24 dec), eerst Elemental: ronde A2 en B5; keuze op advies van Sparring, zonder letterlijke zin van Rob, terug te draaien. Niet in het spel gezien. Ook VÓÓR EEN RELEASE: de voorwaarden van wowforeverguides zeggen "Read, link and use it for personal reference" (geen verbod, geen licentie), en de site zegt zelf dat AI helpt bij de teksten en dat de volgorde niet in het spel is getest. OPEN 2, VÓÓR EEN RELEASE: zes nieuwe volgordes komen van
   timesaver.gg (verkoopt boosts; voorwaarden: "personal, non-commercial use", zegt niets over builds); twee oudere volgordes in MH noemen die site al. Rob moet weten dat we ze
   noemen. guildorder.com verbiedt overnemen en is NIET gebruikt. OPEN 3: Blizzard kondigt class-wijzigingen in januari aan, dan opnieuw nalopen.
-- **Zygor Forever naast onze data gelegd, NIETS GEBOUWD** (opdracht van Sparring, niet van Rob): `docs/forever/ZYGOR_VERGELIJKING_2026-12-27.md`. GEMETEN:
+- **Plekken op de oude Classic-kaart HERSTELD** (a uit de Zygor-vergelijking; opdracht van Sparring op Robs vaste regel, Rob hoort het achteraf). Winter Veil in
+  Stormwind (Khole, Wonderform Operator), Caretaker Alen, Jase Farlane, Miranda Breechlock en negen rares staan nu op hun Forever-punt van Wowhead. Craftsman Wilhelm blijft
+  `unsure`. Mazzranache, Boulderheart, Rohh en Kazon zijn niet bewezen en dus niet verplaatst. Nieuwe controle: `run forever_frames` (internet nodig, niet in de lint);
+  **draai hem na elke nieuwe Forever-plek en na `rares_build.py`**. Details: deel 3 van het verslag hieronder. Niet in het spel gezien. b (dungeonquests, plus Shaman 95753) wacht op Rob.
+- **Zygor Forever naast onze data gelegd** (opdracht van Sparring, niet van Rob): `docs/forever/ZYGOR_VERGELIJKING_2026-12-27.md`. GEMETEN op dat moment:
   (1) Alcaz Prison, Blackmaw Hold en The Shaper's Terrace hebben geen questlijst in MH (44 quests), en er missen losse quests bij Razorfen Downs, Uldaman en
   Maraudon. (2) Een aantal plekken staat nog op de oude Classic-kaart, vooral in Eastern Plaguelands: acht npc's zeker (vier rares, drie verkopers, Miranda
   Breechlock), negen rares waarschijnlijk, en twee npc's van Winter Veil in Stormwind. De omrekening komt uit DB2, tegenproef gedaan. ⚠️ `rares_build.py` zet de oude punten anders terug.
@@ -1178,7 +1182,7 @@ Rob is 17-19 dec in Londen; push na elke ronde. Sparring 17-12 = session_01Aezjg
      for the Season per kant, lvl 30 Greench, lvl 40 Metzen, Cooking 300 Hero of the Day, 25 dec cadeaus + 99145,
      verkoper-pins). ~16-20 enUS-teksten + 6 talen, ~30 coördinaten, spelnamen per taal nog meten. Engelse
      conceptteksten in het verslag.
-   - **Rob meet in het spel:** uur van de cadeaus op 25 dec (EU, kijk rond 00:00 en 06:00); Stormwind-plek Khole/Guchie;
+   - **Rob meet in het spel:** uur van de cadeaus op 25 dec (EU, kijk rond 00:00 en 06:00); Stormwind-plek Khole/Guchie (27 dec: beantwoord uit DB2, 62.2,70.4);
      waar Metzen staat; wie 99145 geeft + inhoud 286210; level op 7043/6983; titel/eventID in de ForeverWeek-debug.
    - Bouwen pas op Robs ja (via Sparring). Krap voor 25 dec: kan in een cloud-chat (zie ☁️-blok bovenaan).
 - Ideeën zonder vraag (This week-datum, slaapzak andere characters) pas na Londen met Rob.

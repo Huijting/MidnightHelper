@@ -14,6 +14,10 @@ local _, ns = ...
 	Added BY HAND, 27 Dec 2026 (Rob via Sparring 27-12: "ik volg je advies op."): 10820 Duke Ragereaver and 1849
 	Dreadwhisper. Name, level, elite and place from Wowhead Forever only (tooltip JSON, 27 Dec 2026): a real Wowhead
 	spawn point near the middle of its spawns. A new run of rares_build.py must keep these two.
+	Moved BY HAND, 27 Dec 2026: 5787, 10822, 10823, 10824, 10825, 10826, 10827, 10828 and 214456 stood on the OLD Classic map
+	(Mulgore, Eastern Plaguelands and Redridge have other edges in Forever, DB2 UiMapAssignment). Each now has the Wowhead
+	point nearest to its converted place. A new run of rares_build.py must not put the old ones back: run
+	tools/forever_frames.py after it (0 OLD expected).
 ]]
 
 if not ns.IS_FOREVER then
@@ -36,7 +40,7 @@ ns.FOREVER_RARES_ALL = {
 	{ npc = 5786, name = "Snagglespear", map = 1412, x = 48.8, y = 71.9, level = 9 },
 	{ npc = 276109, name = "Snarlsnout", map = 1412, x = 32.9, y = 63.8, level = 10 },
 	{ npc = 5807, name = "The Rake", map = 1412, x = 49.9, y = 26.3, level = 10 },
-	{ npc = 5787, name = "Enforcer Emilgund", map = 1412, x = 40.4, y = 15.8, level = 11 },
+	{ npc = 5787, name = "Enforcer Emilgund", map = 1412, x = 41.0, y = 26.6, level = 11 },
 	{ npc = 5785, name = "Sister Hatelash", map = 1412, x = 37.6, y = 20.6, level = 11, elite = true },
 	{ npc = 276105, name = "Stormherald Ukta", map = 1412, x = 60.2, y = 58.6, level = 12 },
 	{ npc = 276108, name = "Thornstarter Igleg", map = 1412, x = 59.3, y = 31.1, level = 12 },
@@ -142,16 +146,16 @@ ns.FOREVER_RARES_ALL = {
 	{ npc = 1851, name = "The Husk", map = 1422, x = 64.0, y = 37.2, level = 62 },
 	{ npc = 1839, name = "Scarlet High Clerist", map = 1422, x = 54.4, y = 23.8, level = 63, elite = true },
 	{ npc = 10817, name = "Duggan Wildhammer", map = 1423, x = 29.8, y = 80.4, level = 55 },
-	{ npc = 10827, name = "Deathspeaker Selendre", map = 1423, x = 40.8, y = 50.6, level = 56 },
-	{ npc = 10825, name = "Gish the Unmoving", map = 1423, x = 59.8, y = 53.4, level = 56 },
+	{ npc = 10827, name = "Deathspeaker Selendre", map = 1423, x = 35.0, y = 41.6, level = 56 },
+	{ npc = 10825, name = "Gish the Unmoving", map = 1423, x = 51.6, y = 45.4, level = 56 },
 	{ npc = 10821, name = "Hed'mush the Rotting", map = 1423, x = 58.1, y = 40.7, level = 57 },
-	{ npc = 10826, name = "Lord Darkscythe", map = 1423, x = 37.0, y = 26.4, level = 57 },
-	{ npc = 10822, name = "Warlord Thresh'jin", map = 1423, x = 67.4, y = 21.4, level = 58 },
-	{ npc = 10828, name = "High General Abbendis", map = 1423, x = 85.4, y = 84.6, level = 59, elite = true },
-	{ npc = 10823, name = "Zul'Brin Warpbranch", map = 1423, x = 71.6, y = 16.4, level = 59 },
+	{ npc = 10826, name = "Lord Darkscythe", map = 1423, x = 32.0, y = 20.2, level = 57 },
+	{ npc = 10822, name = "Warlord Thresh'jin", map = 1423, x = 60.2, y = 15.0, level = 58 },
+	{ npc = 10828, name = "High General Abbendis", map = 1423, x = 76.4, y = 73.2, level = 59, elite = true },
+	{ npc = 10823, name = "Zul'Brin Warpbranch", map = 1423, x = 62.8, y = 11.4, level = 59 },
 	{ npc = 10820, name = "Duke Ragereaver", map = 1423, x = 34.4, y = 20.8, level = 60, elite = true },
 	{ npc = 243893, name = "High General Abbendis", map = 1423, x = 80.0, y = 74.0, level = 60, elite = true },
-	{ npc = 10824, name = "Ranger Lord Hawkspear", map = 1423, x = 52.4, y = 17.6, level = 60 },
+	{ npc = 10824, name = "Ranger Lord Hawkspear", map = 1423, x = 45.9, y = 11.9, level = 60 },
 	{ npc = 243046, name = "Scarlet Captain", map = 1423, x = 67.4, y = 83.2, level = 60, elite = true },
 	{ npc = 14279, name = "Creepthess", map = 1424, x = 34.4, y = 57.4, level = 24 },
 	{ npc = 211951, name = "Koartul", map = 1424, x = 61.0, y = 33.6, level = 25, elite = true },
@@ -225,7 +229,7 @@ ns.FOREVER_RARES_ALL = {
 	{ npc = 14270, name = "Squiddic", map = 1433, x = 39.0, y = 52.7, level = 19 },
 	{ npc = 14269, name = "Seeker Aqualon", map = 1433, x = 53.6, y = 56.3, level = 21 },
 	{ npc = 616, name = "Chatter", map = 1433, x = 51.3, y = 41.6, level = 23 },
-	{ npc = 214456, name = "Dro'zem the Blasphemous", map = 1433, x = 62.6, y = 44.2, level = 23, elite = true },
+	{ npc = 214456, name = "Dro'zem the Blasphemous", map = 1433, x = 57.0, y = 43.6, level = 23, elite = true },
 	{ npc = 14273, name = "Boulderheart", map = 1433, x = 87.4, y = 67.4, level = 25 },
 	{ npc = 947, name = "Rohh the Silent", map = 1433, x = 76.2, y = 40.6, level = 26 },
 	{ npc = 584, name = "Kazon", map = 1433, x = 35.8, y = 8.6, level = 27 },

@@ -45,6 +45,8 @@ MAP = {
     "UNDERCITY": 1458, "WESTERN_PLAGUELANDS": 1422, "WESTFALL": 1436, "WETLANDS": 1437, "ZEPHRAS_ISLE": 2521,
     "MOUNT_HYJAL": 2482, "RIVERGLADES": 2548, "SHENDRALAS": 2652, "BLACKROCK_MOUNTAIN": 33,
 }
+# ATT took this place from Wowhead's OLD Classic map; Wowhead also has the Forever point (tools/forever_frames.py, 27 Dec 2026).
+PLACE_FIX = {11536: ((81.4, 60.0), (71.6, 50.2))}  # npc -> (ATT's place, the Forever place)
 PROFS = {"ALCHEMY", "BLACKSMITHING", "ENGINEERING", "LEATHERWORKING", "TAILORING"}
 
 
@@ -122,6 +124,11 @@ def main(argv):
                                                                         tiers[3]))
     if len(writs) != 150:
         gd.die("expected 150 writs (DB2 ItemSparse 264011-264160), got %d" % len(writs))
+    for w in writs:
+        old, new = PLACE_FIX.get(w.get("npc"), (None, None))
+        if old and (w.get("x"), w.get("y")) == old:
+            w["x"], w["y"] = new
+            print("place of npc %d moved from the old map: %s -> %s" % (w["npc"], old, new))
     names, far = {}, []
     for w in writs:
         key = ("npc", w["npc"]) if w.get("npc") else (("object", w["obj"]) if w.get("obj") else None)
@@ -165,6 +172,8 @@ def main(argv):
         "\tNo npc and no obj = ATT does not know the customer yet (\"TODO: Wowhead doesn't list the customer yet\").",
         "\tSource: AllTheThings' Forever database, %s, commit %s." % (ATT_PATH, COMMIT),
         "\t  ATT took its customers and places from Wowhead (its commit messages): one source, not two.",
+        "\t  Not ATT's: the place of npc %s (ATT has the old Classic map; tools/forever_frames.py, 27 Dec 2026)." % ", ".join(
+            map(str, sorted(PLACE_FIX))),
         "\tCustomer names per language: Wowhead Forever npc/object tooltips (%s)." % ", ".join(LOCALES),
         "\tAllTheThings is MIT licensed:",
         "",

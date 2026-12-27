@@ -92,6 +92,7 @@ GEMETEN = gezien in een bron met naam en datum. AFGELEID = beredeneerd.
 **Wat Rob in het spel moet meten:**
 1. Hoe laat de cadeaus op 25 dec verschijnen (EU-realmtijd). Kijk rond 00:00 en rond 06:00.
 2. Welk Stormwind-cluster klopt voor Khole en Guchie: 55,60 of 62.2,70.2. De tooltip geeft beide.
+   **Beantwoord 27 dec: 62.2,70.4** (het andere punt is dezelfde plek op de oude Classic-kaart, omgerekend met DB2). In het spel nog niet gezien.
 3. Waar Metzen nu staat: SG, Tanaris, of allebei.
 4. 99145: wie de quest geeft, en wat er in item 286210 zit.
 5. Het level op de questtekst van 7043/6983. Polestar zegt 35; de tooltip noemt mogelijk 60.

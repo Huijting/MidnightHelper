@@ -44,6 +44,24 @@ A = Alliance, H = Horde (kant volgens Zygor, niet apart nagekeken).
 - Bij de quests die beide hebben: geen verschil in kant of plek.
 
 ## 3. Plekken op de oude Classic-kaart
+✅ **HERSTELD op 27 dec, alleen op main** (opdracht van Sparring op Robs vaste regel voor bevestigde fouten; Rob had dit verslag toen nog niet gezien). De nieuwe plekken
+zijn echte Wowhead-punten, niet die van Zygor. Niet in het spel gezien.
+- **Verplaatst (GEMETEN):** Khole (alleen nog 62.2,70.4), Wonderform Operator (67.7,71.6: Wowhead heeft twee groepen van drie punten, precies elkaars omrekening),
+  Caretaker Alen (70.0,53.6), Jase Farlane (70.8,48.2) en Miranda Breechlock (71.6,50.2). De twee verkopers doen nu mee met de pijl.
+- **Craftsman Wilhelm blijft `unsure`:** Wowhead heeft alleen het oude punt. In de rij staat nu het omgerekende punt 71.2,49.7 (AFGELEID); de winkelpijl slaat hem over.
+- **Negen rares verplaatst:** Emilgund 41.0,26.6 · Selendre 35.0,41.6 · Gish 51.6,45.4 · Darkscythe 32.0,20.2 · Thresh'jin 60.2,15.0 · Abbendis 76.4,73.2 ·
+  Zul'Brin 62.8,11.4 · Hawkspear 45.9,11.9 · Dro'zem 57.0,43.6. Eis: de echte verschuiving legt meer van zijn Wowhead-punten op elkaar dan elk van
+  33 verkeerde richtingen, en vlak bij ons punt lagen alleen oude punten. Darkscythe is de zwakste (23 tegen hooguit 22).
+- **Niet bewezen, dus laten staan:** Mazzranache (1 tegen 1), Boulderheart (17 tegen 17), Rohh (42 tegen 45) en Kazon (2 tegen 4). Duggan Wildhammer: geen Wowhead-punt bij de
+  omgerekende plek. Snagglespear schuift maar 1,7.
+- **Buiten npc's en rares:** 48 plekken zonder npc (brievenbussen, vluchtpunten, herbergen, ingangen, voorwerpen) staan op zo'n kaart. Geen ervan is aantoonbaar oud. Goed: Tower of
+  Ilgalar in Redridge (Wowhead heeft Morganth daar op 73.9-75.2, 48-49.5). **Niet te bewijzen met onze bronnen:** de kist van Lucius (Redridge 46.95,44.69), twee visplekken
+  (Stormwind 55.2,69.7; Redridge 24.6,56.3), de dungeoningangen van de Stockade en Stratholme, en losse class-quest-voorwerpen in Stormwind en Mulgore.
+- **Vaste controle:** `run forever_frames` (`tools/forever_frames.py`). Na de reparatie: 412 plekken, 0 oud, 5 met de hand beoordeeld, 211 niet te
+  beslissen omdat Wowhead geen tweede punt heeft. Hij heeft het internet nodig en zit daarom niet in de lint: draai hem na nieuwe Forever-plekken.
+
+De tabellen hieronder zijn de stand van vóór de reparatie.
+
 **Hoe dit zit.** GEMETEN in DB2 (`UiMapAssignment`, Classic Era 1.15.9.71313 tegen Forever): vier kaarten hebben in Forever andere randen: Mulgore (1412),
 Eastern Plaguelands (1423), Redridge (1433) en Stormwind (1453). Dezelfde plek heeft daar dus andere cijfers. Wowhead toont voor veel NPC's beide
 punten door elkaar. Dat was al bekend (`FOREVER_PROF_TRAINERS_2026-11-08.md`), maar niet overal toegepast.

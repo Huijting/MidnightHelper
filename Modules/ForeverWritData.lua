@@ -8,6 +8,7 @@ local _, ns = ...
 	No npc and no obj = ATT does not know the customer yet ("TODO: Wowhead doesn't list the customer yet").
 	Source: AllTheThings' Forever database, .contrib/.db/forever/expansion features/craftsman's writs.lua, commit 61f8b93f20ef66202fb644302b78002aadb1d0af.
 	  ATT took its customers and places from Wowhead (its commit messages): one source, not two.
+	  Not ATT's: the place of npc 11536 (ATT has the old Classic map; tools/forever_frames.py, 27 Dec 2026).
 	Customer names per language: Wowhead Forever npc/object tooltips (deDE, frFR, esES, esMX, ptBR, ruRU).
 	AllTheThings is MIT licensed:
 
@@ -169,7 +170,7 @@ ns.FOREVER_WRITS = {
 	[264144] = { q = 94344, p = "TAILORING", t = 3, item = 18258, n = 1 }, -- Gordok Ogre Suit
 	[264145] = { q = 94345, p = "LEATHERWORKING", t = 3, item = 15053, n = 1 }, -- Volcanic Breastplate
 	[264146] = { q = 94346, p = "LEATHERWORKING", t = 3, item = 15094, n = 1, npc = 257743, map = 1430, x = 47, y = 75.2 }, -- Runic Leather Headband
-	[264147] = { q = 94347, p = "LEATHERWORKING", t = 3, item = 15084, n = 1, npc = 11536, map = 1423, x = 81.4, y = 60 }, -- Wicked Leather Bracers
+	[264147] = { q = 94347, p = "LEATHERWORKING", t = 3, item = 15084, n = 1, npc = 11536, map = 1423, x = 71.6, y = 50.2 }, -- Wicked Leather Bracers
 	[264148] = { q = 94348, p = "LEATHERWORKING", t = 3, item = 15075, n = 1 }, -- Chimeric Vest
 	[264149] = { q = 94349, p = "LEATHERWORKING", t = 3, item = 15080, n = 1 }, -- Heavy Scorpid Helm
 	[264150] = { q = 94350, p = "LEATHERWORKING", t = 3, item = 15092, n = 1, npc = 262016, map = 1422, x = 38, y = 72.6 }, -- Runic Leather Bracers

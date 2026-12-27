@@ -35,6 +35,14 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 27 dec (plekken die op de oude kaart stonden) — FOREVER, `/reload` is genoeg
+- [ ] Alliance, tot 2 januari: typ `/mh winterveil`. Bij stap 1 wijst de pijl in Stormwind naar de Wonderform Operator op 67.7,71.6. Staat die daar?
+- [ ] Alliance: bij stap 2 staat Khole Jinglepocket in Stormwind nu nog maar één keer, op 62.2,70.4. Staat Khole daar?
+- [ ] Alleen als je er toch bent (Eastern Plaguelands, Light's Hope): typ `/mh vendor`. Caretaker Alen (70.0,53.6) en Jase Farlane (70.8,48.2) kunnen nu ook
+      gekozen worden. Klopt de pijl?
+- [ ] Alleen als je er toch bent: negen rares staan op een nieuwe plek, bijvoorbeeld Enforcer Emilgund in Mulgore (41.0,26.6) en Dro'zem in Redridge
+      (57.0,43.6). Een rare staat er niet altijd.
+
 ## 27 dec (talenten: pagina en kaartje) — FOREVER, `/reload` is genoeg
 - [ ] Open MH. Op de startpagina staat links, boven je level, een knop Talents. Klik erop. Bovenaan kies je wat je wilt spelen, daaronder staat de hele
       volgorde: DONE is wat je hebt, NOW is wat nu komt (goud), LATER komt daarna. Klopt DONE met wat je echt hebt?
