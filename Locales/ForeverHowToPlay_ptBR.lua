@@ -498,7 +498,7 @@ Antes da luta, como conjurador: Marca do Indomado (**Shift-X**) e Espinhos (**Sh
 A partir do nível 20 (Forma de Felino, de uma missão; Garra, Espreitar e Rasgar vêm junto, Despedaçar você compra com o treinador da sua classe). Para subir de nível, é a primeira escolha dos guias: eles dizem que é a mais rápida e a mais tranquila. O felino usa **Energia**, que enche sozinha. Seus golpes dão **Pontos de Combo** (até 5); um **finalizador** gasta todos eles.
 **Ordem simples:**
 Antes da luta, como conjurador: Marca do Indomado (**Shift-X**) e Espinhos (**Shift-Z**).
-1. Espreitar (**Shift-R**), depois abra com Despedaçar (**3**) por trás, ou com Garra (**1**) pela frente. A partir do 32: Assolar (bloco D) por trás em vez de Despedaçar. **Espreitar** = andar escondido, para o inimigo não ver você.
+1. Espreitar (**Shift-R**), depois abra com Despedaçar (**3**) por trás, ou com Garra (**1**) pela frente. A partir do 32: Assolar (**3**, a mesma tecla enquanto você estiver em Espreitar) por trás em vez de Despedaçar. **Espreitar** = andar escondido, para o inimigo não ver você.
 2. Estraçalhar (**2**, a partir do 24), mas não quando o inimigo está quase morto.
 3. Garra (**1**) para Pontos de Combo; Despedaçar (**3**) quando você está atrás do inimigo.
 4. Com 4-5 Pontos de Combo: Rasgar (**4**) se o inimigo ainda vai viver muito; senão, Mordida Feroz (**X**, a partir do 24).
@@ -507,7 +507,7 @@ Antes da luta, como conjurador: Marca do Indomado (**Shift-X**) e Espinhos (**Sh
 - 10: nada novo para esta função (o felino chega no 20).
 - 20: Forma de Felino (**Ctrl-2**), Garra (**1**), Rasgar (**4**), Espreitar (**Shift-R**) com a missão; Despedaçar (**3**, por trás) com o treinador da sua classe. Investida Feral (**E**, um talento): como felino, você salta para trás do inimigo. Presságio de Clareza é passivo: não tem tecla.
 - 30: Líder do Bando (um talento). Antes disso: Estraçalhar (**2**) e Mordida Feroz (**X**) no 24, Arremetida (**R**) no 26, Acovardar (**F**) no 28.
-- 40: Poder Cambiante (**Q**, um talento): custa mana (mais da metade da sua mana base) e dá 40 de Energia, recarga de 8 segundos, só como felino. Antes disso: Assolar (bloco D) no 32, Pulo do Gato (**V**, a partir de Espreitar e por trás do inimigo, um atordoamento) no 36. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis.
+- 40: Poder Cambiante (**Q**, um talento): custa mana (mais da metade da sua mana base) e dá 40 de Energia, recarga de 8 segundos, só como felino. Antes disso: Assolar (**3**, enquanto você estiver em Espreitar) no 32, Pulo do Gato (**V**, a partir de Espreitar e por trás do inimigo, um atordoamento) no 36. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis.
 - 50: graus mais fortes de Mordida Feroz, Rasgar e Despedaçar; nada novo para esta função.
 - 60: graus mais fortes de novo; nada novo para esta função.
 **Erros de iniciante:**

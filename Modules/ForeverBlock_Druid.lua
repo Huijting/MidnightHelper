@@ -22,8 +22,15 @@ end
 ns.FOREVER_BLOCK_CLASSES = ns.FOREVER_BLOCK_CLASSES or {}
 
 ns.FOREVER_BLOCK_CLASSES.DRUID = {
+	-- 28 Dec 2026 (Rob, level 32, a photo of Ravage's tooltip: "Die komt niet op mijn balk voor"; via Sparring 28-12):
+	-- prowl = the cat while prowling, BEFORE cat (the first clause that fits wins). Not "[bonusbar:2]": that Prowl is bar 2
+	-- is AFGELEID and Rob's test of it was dropped. "[stealth]" does not depend on a bar number, and with 1/2 next to it a
+	-- night elf's Shadowmeld out of Cat Form never counts. AFGELEID that Forever's [stealth] is true in Prowl; if it is
+	-- not, the key is simply Shred, as before. MH writes what it sees in ns.db.foreverProwlSeen (ForeverBlock.lua). No
+	-- `guards`: the cat state has that already, and the heal key reads only plain bonusbar states with it.
 	states = {
 		{ name = "bear", cond = "[bonusbar:3]", guards = true },
+		{ name = "prowl", cond = "[stealth,bonusbar:1/2]" },
 		{ name = "cat", cond = "[bonusbar:1/2]", guards = true },
 		{ name = "swim", cond = "[swimming]" },
 	},
@@ -36,7 +43,7 @@ ns.FOREVER_BLOCK_CLASSES.DRUID = {
 	keys = {
 		["1"] = { bear = "Maul", cat = "Claw", base = "Wrath" },
 		["2"] = { bear = "Lacerate", cat = "Rake", base = "Moonfire" },
-		["3"] = { bear = "Primal Bite", cat = "Shred", base = "Starfire" },
+		["3"] = { bear = "Primal Bite", prowl = "Ravage", cat = "Shred", base = "Starfire" }, -- no Ravage yet: Shred
 		-- 27 Nov 2026 (Rob via Sparring 27-11: "Ja, ik gebruik 12 keer 4 en swipe mag inderdaad op 4."; as a tank Shift-1
 		-- needed two fingers): Swipe moved from Shift-1 to 4, where the bear had nothing. Here too, so the texts (How you
 		-- play) say one key for every layout.
@@ -88,13 +95,13 @@ ns.FOREVER_BLOCK_CLASSES.DRUID = {
 		["CTRL-2"] = { open = true, base = "Cat Form" },
 		["CTRL-3"] = { open = true, base = "Moonkin Form" },
 	},
-	toBlockD = { "Teleport: Moonglade", "Track Humanoids", "Ravage", "Elune's Light" },
+	toBlockD = { "Teleport: Moonglade", "Track Humanoids", "Elune's Light" },
 	-- 12 x 4 (Forever, 24 Nov 2026; /mh block style 12x4). From docs/forever/KEYBLOCK12_DRUID.md (mh-research,
 	-- checked by a second helper). Rob via Sparring 24-11: "laat een agent uitzoeken welke spells logisch zijn per class".
 	keys12 = {
 		["1"] = { bear = "Maul", cat = "Claw", base = "Wrath", why = "main attack in every shape: Wrath, Maul as bear, Claw as cat" },
 		["2"] = { bear = "Lacerate", cat = "Rake", base = "Moonfire", why = "rotation: Moonfire, Lacerate as bear, Rake as cat" },
-		["3"] = { bear = "Primal Bite", cat = "Shred", base = "Starfire", why = "rotation: Starfire, Primal Bite as bear, Shred from behind" },
+		["3"] = { bear = "Primal Bite", prowl = "Ravage", cat = "Shred", base = "Starfire", why = "rotation: Starfire, Primal Bite as bear, Shred from behind (Ravage while you are in Prowl)" },
 		["4"] = { bear = "Swipe", cat = "Rip", base = "Insect Swarm", why = "Swipe hits up to 3 nearby enemies as bear; Rip finishes as cat; Insect Swarm as caster" },
 		["Q"] = { bear = "Enrage", cat = "Shifting Power", base = "Tranquility", why = "big cooldown: Tranquility, Enrage as bear, Shifting Power as cat" },
 		["E"] = { bear = "Feral Charge", cat = "Feral Charge", why = "kick key: in Bear Form Feral Charge stops a cast (in Cat Form it only leaps behind the enemy); a caster druid has none" },

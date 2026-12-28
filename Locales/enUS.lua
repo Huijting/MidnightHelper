@@ -10127,7 +10127,7 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_PURGE_FMT = "A magic buff on an enemy? %s (%s) takes it off.",
 	-- 2 Dec 2026 (stack a rest: CC and other fight buttons, Opus A + Opus B, B over A; Rob via Sparring: "Ik volg jouw
 	-- advies"). MOCK: names = Taunt, then Mocking Blow and its key, after = Battle Stance, Defensive Stance.
-	-- POUNCE: after = Ravage, Shred.
+	-- POUNCE: after = Ravage when you know it, else Shred (28 Dec 2026). RAVAGE: Ravage, its key, Shred, Shred.
 	-- 2 Dec 2026 (stack b A+B, Rob: "Begin maar met b"): Keep on notes (KEEP_NOTE)
 	FHOWTO_EARLY_KEEP_MOONKIN = "(no heals in it: press it again to leave it first)",
 	FHOWTO_EARLY_KEEP_POISON = "(on both weapons)",
@@ -10137,7 +10137,8 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_BLIND_FMT = "In trouble, or need to bandage in a fight? %s (%s): the enemy wanders off for up to 10 seconds. Any damage wakes it, also your bleeds and poisons.",
 	FHOWTO_EARLY_FTRAP_FMT = "A second enemy coming at you? %s (%s) at your feet before it arrives: the first enemy to step on it is frozen for 10 seconds or more. Any damage breaks it, also from your pet. In a group: only for the enemy the group picks.",
 	FHOWTO_EARLY_ROOTS_FMT = "A second enemy, or one you want to keep away? %s (%s) on it while it is still away from you: it cannot move or hit you from there (it can still cast). Damage can break it.",
-	FHOWTO_EARLY_POUNCE_FMT = "A caster, or an enemy you want stopped? %s (%s) from Prowl, behind it: a 2-second stun and a bleed. For damage, %s or %s opens better.",
+	FHOWTO_EARLY_RAVAGE_FMT = "Opening from Prowl, behind the enemy? %s (%s) hits much harder than %s. Out of Prowl this key is %s again.",
+	FHOWTO_EARLY_POUNCE_FMT = "A caster, or an enemy you want stopped? %s (%s) from Prowl, behind it: a 2-second stun and a bleed. For damage, %s opens better.",
 	FHOWTO_EARLY_BEHIND_FMT = "%s only works from behind the enemy; once the enemy faces you, use %s.",
 	-- 4 Dec 2026 (order check A + B): situation lines for spells that were steps of the row
 	FHOWTO_EARLY_SCORCH_FMT = "Enemy close, or you have to move soon? %s (%s) instead of %s: a shorter cast.",

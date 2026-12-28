@@ -499,7 +499,7 @@ Vor dem Kampf, als Zauberwirker: Mal der Wildnis (**Shift-X**) und Dornen (**Shi
 Ab Stufe 20 (Katzengestalt, aus einer Quest; Klaue, Schleichen und Zerfetzen bekommst du dazu, Schreddern kaufst du bei deinem Lehrer). Zum Leveln ist sie die erste Wahl der Guides: Sie nennen sie die schnellste und die angenehmste. Die Katze nutzt **Energie**, die sich von selbst füllt. Deine Treffer geben **Combopunkte** (bis zu 5); ein **Finisher** verbraucht sie alle.
 **Einfache Reihenfolge:**
 Vor dem Kampf, als Zauberwirker: Mal der Wildnis (**Shift-X**) und Dornen (**Shift-Z**).
-1. Schleichen (**Shift-R**), dann von hinten mit Schreddern (**3**) eröffnen, oder von vorn mit Klaue (**1**). Ab 32: Verheeren (Block D) von hinten statt Schreddern. **Schleichen** = sich anschleichen, damit der Gegner dich nicht sieht.
+1. Schleichen (**Shift-R**), dann von hinten mit Schreddern (**3**) eröffnen, oder von vorn mit Klaue (**1**). Ab 32: Verheeren (**3**, dieselbe Taste, solange du schleichst) von hinten statt Schreddern. **Schleichen** = sich anschleichen, damit der Gegner dich nicht sieht.
 2. Krallenhieb (**2**, ab 24), aber nicht, wenn der Gegner fast tot ist.
 3. Klaue (**1**) für Combopunkte; Schreddern (**3**), wenn du hinter dem Gegner stehst.
 4. Bei 4-5 Combopunkten: Zerfetzen (**4**), wenn der Gegner noch lange lebt, sonst Wilder Biss (**X**, ab 24).
@@ -508,7 +508,7 @@ Vor dem Kampf, als Zauberwirker: Mal der Wildnis (**Shift-X**) und Dornen (**Shi
 - 10: nichts Neues für diese Rolle (die Katze kommt mit 20).
 - 20: Katzengestalt (**Ctrl-2**), Klaue (**1**), Zerfetzen (**4**), Schleichen (**Shift-R**) mit der Quest; Schreddern (**3**, von hinten) bei deinem Lehrer. Wilde Attacke (**E**, ein Talent): Als Katze springst du hinter den Gegner. Omen der Klarsicht ist passiv: keine Taste.
 - 30: Rudelführer (ein Talent). Davor: Krallenhieb (**2**) und Wilder Biss (**X**) mit 24, Spurt (**R**) mit 26, Ducken (**F**) mit 28.
-- 40: Machtverschiebung (**Q**, ein Talent): kostet Mana (über die Hälfte deines Grundmanas) und gibt 40 Energie, Abklingzeit 8 Sekunden, nur als Katze. Davor: Verheeren (Block D) mit 32, Anspringen (**V**, aus Schleichen und hinter dem Gegner, eine Betäubung) mit 36. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
+- 40: Machtverschiebung (**Q**, ein Talent): kostet Mana (über die Hälfte deines Grundmanas) und gibt 40 Energie, Abklingzeit 8 Sekunden, nur als Katze. Davor: Verheeren (**3**, solange du schleichst) mit 32, Anspringen (**V**, aus Schleichen und hinter dem Gegner, eine Betäubung) mit 36. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
 - 50: stärkere Ränge von Wilder Biss, Zerfetzen und Schreddern; nichts Neues für diese Rolle.
 - 60: wieder stärkere Ränge; nichts Neues für diese Rolle.
 **Anfängerfehler:**

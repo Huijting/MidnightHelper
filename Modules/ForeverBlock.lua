@@ -2534,6 +2534,44 @@ local function RecheckIcons()
 	end
 end
 
+--- 28 Dec 2026 (Ravage on 3 while you prowl): what the game says about "[stealth,bonusbar:1/2]" now, and which spell the
+--- key's own macro picks. SecureCmdOptionParse is the game's own reading of the /cast line, so this is a measurement.
+--- nil for a class without a prowl state.
+local function ProwlLook()
+	local cls = ClassTable()
+	local cond
+	for _, st in ipairs(cls and cls.states or {}) do
+		cond = st.name == "prowl" and st.cond or cond
+	end
+	if not (cond and SecureCmdOptionParse) then
+		return nil
+	end
+	local r = { at = time and time() or 0, bar = GetBonusBarOffset and GetBonusBarOffset() or nil,
+		stealth = SecureCmdOptionParse("[stealth] yes; no"), state = SecureCmdOptionParse(cond .. " yes; no") }
+	for key, def in pairs(cls.keys) do
+		if def.prowl then
+			local idx = OwnMacro(key)
+			local body = idx and idx > 0 and GetMacroBody and GetMacroBody(idx)
+			local line = body and body:match("\n/cast ([^\n]+)")
+			r.key, r.casts = key, line and (SecureCmdOptionParse(line) or "nothing") or "no macro for this key"
+			r.current = body and body == Body(cls, key) or false
+		end
+	end
+	return r
+end
+
+--- Kept by itself on every change of Prowl or form, the last look with and without Prowl.
+local prowlEv = CreateFrame("Frame")
+pcall(prowlEv.RegisterEvent, prowlEv, "UPDATE_STEALTH")
+pcall(prowlEv.RegisterEvent, prowlEv, "UPDATE_SHAPESHIFT_FORM")
+prowlEv:SetScript("OnEvent", function()
+	local ok, r = pcall(ProwlLook)
+	if ok and r and type(ns.db) == "table" and (r.stealth == "yes" or r.bar == 1 or r.bar == 2) then
+		ns.db.foreverProwlSeen = ns.db.foreverProwlSeen or {}
+		ns.db.foreverProwlSeen[r.stealth == "yes" and "prowl" or "cat"] = r
+	end
+end)
+
 --- /mh blockicons: per MH block button, empty or not, and why.
 function ns.ForeverBlockIconReport()
 	local out = { ("bonus bar now: %s; %d buttons hooked"):format(tostring(GetBonusBarOffset and GetBonusBarOffset()),
@@ -2544,6 +2582,11 @@ function ns.ForeverBlockIconReport()
 			end
 			return n
 		end)()) }
+	local okP, p = pcall(ProwlLook)
+	if okP and p then
+		out[#out + 1] = ("Prowl: [stealth] %s, in Cat Form with it: %s; key %s casts now: %s%s"):format(tostring(p.stealth),
+			tostring(p.state), tostring(p.key), tostring(p.casts), p.current and "" or " (OLD macro, /reload out of a fight)")
+	end
 	RecheckIcons()
 	local rows = {}
 	for b, r in pairs(lastIcon) do

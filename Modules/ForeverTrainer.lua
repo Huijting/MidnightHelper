@@ -114,7 +114,7 @@ end
 
 -- A key that holds the spell only in a form or stance says which one, in the client's own spell name (24 Nov 2026,
 -- Rob's Druid: Maul is on 1 only in Bear Form; outside it 1 is Wrath). Weapon states (gun/bow) are no form: not shown.
-local STATE_SPELL = { bear = "Bear Form", cat = "Cat Form", stealth = "Stealth", battle = "Battle Stance",
+local STATE_SPELL = { bear = "Bear Form", cat = "Cat Form", prowl = "Prowl", stealth = "Stealth", battle = "Battle Stance",
 	defensive = "Defensive Stance", berserker = "Berserker Stance" }
 
 local function StateName(state)

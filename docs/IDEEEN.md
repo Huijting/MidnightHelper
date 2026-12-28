@@ -26,12 +26,22 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Druid: Ravage op je balk en in What to press (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · wacht op Robs test
+- Rob via Sparring 28-12: *"Die komt niet op mijn balk voor, en die komt ook niet bij 'met wat Press voor'. Ik denk: als ik dit toch gekregen heb, zou je toch bijna denken: het is beter, moet zijn, dan wat ik had."*
+- Toets 3 is Ravage in Prowl, anders Shred; een eigen regel in What to press. Test: TESTLIJST "28 dec (Ravage, en het plaatje van de buff-macro)".
+- Spel: F · Voor wie: N+V (AFGELEID).
+
+### MH Smart Buff en MH Smart Bless: geen vraagteken meer (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · wacht op Robs test
+- Rob via Sparring 28-12: *"Wat er ook gebeurt, mijn MH Smart Buff blijft een vraagteken geven, ook al pas ik me aan naar het Mark of the Wild-teekentje en netjes opslaan."*
+- De macro krijgt het plaatje van je eigen buff of zegen. Test: TESTLIJST, zelfde sectie.
+- Spel: F · Voor wie: N+V (AFGELEID).
+
 ### Trainerpagina: tekst past niet, en de Smart Buff-macro is niet te vinden (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · wacht op Robs test
 - Rob via Sparring 28-12, gedicteerd: *"die tekst past er niet in. Eigenlijk is het enige wat in die test hoeft: passief of passive"* en *"Maar welke is het? Want ik zie er niet staan."*
 - Eén of twee woorden in het vakje, de uitleg in de tooltip. MH opent het macrovenster op het tweede tabblad met de macro geselecteerd, en zegt dat in de chat. Test: TESTLIJST "28 dec (trainerpagina en macrovenster)".
 - Spel: F · Voor wie: N+V (AFGELEID).
 
-### MH Smart Buff kiest zelf de goede rank (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · wacht op Robs test
+### MH Smart Buff kiest zelf de goede rank (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · ❌ grens klopt nog niet, wacht op een nieuwe meting
 - Rob via Sparring 28-12: *"Dus ik heb rank 4 nu staan. Valt dat te automatiseren, dat hij automatisch de goede rank geeft, of is dat te veel en te lastig werk?"* Op het voorstel: *"ja graag"*.
 - Mark of the Wild, Power Word: Fortitude en Arcane Intellect: de hoogste rank die op het level van de ander werkt, muis eerst, dan doelwit. Test: TESTLIJST "28 dec (Smart Buff kiest zelf de rank)".
 - Later, pas als dit werkt: hetzelfde voor de bufftoetsen van het toetsenblok.

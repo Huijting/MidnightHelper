@@ -1,5 +1,21 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 28 dec (Bouwchat 28-12) — Ravage op 3 in Prowl; de buff-macro's met een eigen plaatje; het Smart Buff-logboek hersteld (Forever, NA 6.2.0, alleen op main)
+- Rob via Sparring 28-12, met foto: *"ik kreeg een nieuw spel, onder andere Ravage of Ravage, hoe je het ook noemen wilt. Die komt niet op mijn balk voor, en die komt ook niet bij 'met wat Press voor'. Ik denk: als ik dit toch
+  gekregen heb, zou je toch bijna denken: het is beter, moet zijn, dan wat ik had."* En: *"Wat er ook gebeurt, mijn MH Smart Buff blijft een vraagteken geven, ook al pas ik me aan naar het Mark of the Wild-teekentje en netjes opslaan."* Geen go voor een release.
+- **1. Ravage GEBOUWD.** Toets 3 is Ravage zolang je in Prowl bent, anders Shred, in beide indelingen; zonder Ravage blijft het Shred. Conditie `[stealth,bonusbar:1/2]`, niet `[bonusbar:2]` (dat Prowl balk 2 is, is nooit gemeten).
+  AFGELEID dat Forevers `[stealth]` in Prowl waar is; zo niet, dan blijft 3 gewoon Shred. MH meet het zelf: `ns.db.foreverProwlSeen` (`prowl` en `cat`: balk, stealth, wat de macro van 3 kiest), ook in `/mh blockicons`.
+  Eigen regel onder "Order now" in What to press; How you play, de trainerpagina ("3 (Prowl)") en de Pounce-regel (noemt Ravage als je het kent, anders Shred) kloppen mee. Alle talen, vertalingen van ons.
+- GEMETEN: Wowhead Forever: Ravage 435% + 42, Shred 200% + 32, beide 60 Energy. Robs client zegt 435% + 183 en 50 Energy; waarom is niet gemeten.
+- **2. Vraagteken GEBOUWD.** GEMETEN: MH gaf bij elke EditMacro het vraagteken (134400) mee en schreef zo over Robs keuze heen. Nu gaat het plaatje van de buff mee; Smart Bless krijgt het plaatje van de gekozen zegen, zonder keuze
+  Blessing of Might. Een bestaande macro komt na `/reload` vanzelf goed (als de schakelaar aan staat). Bekend: gaat je muis van iemand af, dan blijft het zegen-plaatje staan tot de volgende speler. Een eigen plaatje kiezen wordt nog steeds overschreven.
+- **3. Smart Buff-rank: NIET GOED, OPEN.** Robs log spreekt "learn level - 10" tegen: rank 3 (level 20) was "too low" bij level 19, 17 en 15. Rob: *"level 14, 15 en 22, en ze kregen allemaal een buff."* Maar bij elke "worked" ontbraken level en
+  unit, dus de log bewijst de echte grens niet. `LEVEL_GAP` is daarom NIET veranderd. Waarom ze ontbraken is niet bewezen: de naam die het spel bij de cast geeft paste bij niemand; Blizzards documentatie zegt dat die naam soms geheim is.
+- **Logboek hersteld**: per druk nu altijd wie en welk level (zeker via de naam, anders wie de macro zou kiezen, en dat staat erbij als gok), welke knop op de balk het was (MH-macro bij naam, andere alleen de soort), en de rank die op dat moment
+  in de macro stond. Is `macroRank` anders dan `rank`, dan kwam de druk van een andere toets. Oude regels zonder `by` zijn van vóór 28 dec en tellen niet mee.
+- Offline: 456 controles (Ravage, 8 talen, 2 indelingen) en 4262 (Smart Buff) goed; class_check 0 fout, 0 nakijken. Smart Bless' plaatje is niet los getest. In het spel nog niets gezien. `/reload` is genoeg, geen Undo + Place.
+- Voor de volgende release: de class-teksten van de Druid zijn veranderd, dus eerst een controleronde.
+
 ## ▶▶▶ 28 dec (Bouwchat 28-12) — trainerpagina: korte woorden; macrovenster op het goede tabblad (Forever, NA 6.2.0, alleen op main)
 - Rob via Sparring 28-12, gedicteerd: *"die tekst past er niet in. Eigenlijk is het enige wat in die test hoeft: passief of passive"* en, over MH Smart Buff: *"Maar welke is het? Want ik zie er niet staan."* Geen go voor een release.
 - **1. Trainerpagina GEBOUWD.** In het vakje rechts staat nu één of twee woorden (`FTRAIN_PASSIVE`, `FTRAIN_NO_KEY_SHORT`, `FTRAIN_OWN_BAR_SHORT`); de uitleg staat in de tooltip (`whereTip`). De twee "niet op het blok"-teksten
@@ -18,6 +34,7 @@
 - **GEBOUWD** in `ForeverSmartBuff.lua`, `/reload` is genoeg. De macro noemt de hoogste rank die werkt op de vriend onder de muis, anders op het doelwit. Hoogste rank = alleen de naam, zoals eerst; lager = `Naam(Rank N)` in de
   woorden van de client. Eén rank tegelijk is genoeg: de muis gaat voor het doelwit. Tien keer per seconde (buiten een gevecht, alleen met de schakelaar aan) kijkt MH of de muis weg is; er wordt alleen geschreven als de rank verandert.
 - Begin van een gevecht: terug naar de hoogste rank. Een foutmelding is beter dan stil een zwakke buff op een hoge speler. Level onleesbaar of -1: hoogste rank. De schakelaar blijft standaard UIT; uitleg in 8 talen (vertalingen van ons).
+- 🔴 **Tegengesproken door Robs log, zelfde dag: zie de sectie over Ravage hierboven, punt 3. De rank staat NIET op goed.**
 - **De grens "learn level - 10" is AFGELEID** (oude Classic-regel; geen bron voor Forever gevonden, ook geen DB2-veld). Mark of the Wild rank 1-7 werkt dan vanaf level 1/1/10/20/30/40/50. Daarom houdt MH de laatste 40 keer bij in
   `ns.db.foreverRankLimit`: rank, level van de ander, "worked" of "too low", geen namen. Ook met de schakelaar uit, en ook bij een losse spell of een toets van het blok. Klopt de grens niet: `LEVEL_GAP` aanpassen.
 - GEMETEN: de levels van alle 18 ranks (DB2 1.60.1.71619 SpellLevels = `ForeverTrainerData.lua`); de foutmelding is `SPELL_FAILED_LOWLEVEL`, "Target is too low level"; `Naam(Rank N)` zonder spatie is wat Blizzards eigen code in een macro zet

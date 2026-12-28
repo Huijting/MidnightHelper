@@ -490,7 +490,7 @@ Vóór het gevecht, als caster: Mark of the Wild (**Shift-X**) en Thorns (**Shif
 Vanaf level 20 (Cat Form, uit een quest; Claw, Prowl en Rip krijg je erbij, Shred koop je bij je trainer). Om te levelen is dit de eerste keus van de gidsen: ze noemen hem de snelste en de soepelste. De Cat gebruikt **Energy**, die vanzelf vol loopt. Je klappen geven **combo points** (tot 5); een **finisher** gebruikt ze allemaal.
 **Simpele volgorde:**
 Vóór het gevecht, als caster: Mark of the Wild (**Shift-X**) en Thorns (**Shift-Z**).
-1. Prowl (**Shift-R**), open dan met Shred (**3**) van achteren, of met Claw (**1**) van voren. Vanaf 32: Ravage (blok D) van achteren in plaats van Shred. **Prowl** = sluipen, zodat de vijand je niet ziet.
+1. Prowl (**Shift-R**), open dan met Shred (**3**) van achteren, of met Claw (**1**) van voren. Vanaf 32: Ravage (**3**, dezelfde toets zolang je in Prowl bent) van achteren in plaats van Shred. **Prowl** = sluipen, zodat de vijand je niet ziet.
 2. Rake (**2**, vanaf 24), maar niet als de vijand bijna dood is.
 3. Claw (**1**) voor combo points; Shred (**3**) als je achter de vijand staat.
 4. Bij 4-5 combo points: Rip (**4**) als de vijand nog lang leeft, anders Ferocious Bite (**X**, vanaf 24).
@@ -499,7 +499,7 @@ Vóór het gevecht, als caster: Mark of the Wild (**Shift-X**) en Thorns (**Shif
 - 10: niets nieuws voor deze rol (de Cat komt op 20).
 - 20: Cat Form (**Ctrl-2**), Claw (**1**), Rip (**4**), Prowl (**Shift-R**) met de quest; Shred (**3**, van achteren) bij je trainer. Feral Charge (**E**, een talent): als Cat spring je achter de vijand. Omen of Clarity is passief: geen toets.
 - 30: Leader of the Pack (een talent). Daarvoor: Rake (**2**) en Ferocious Bite (**X**) op 24, Dash (**R**) op 26, Cower (**F**) op 28.
-- 40: Shifting Power (**Q**, een talent): kost mana (ruim de helft van je basismana) en geeft 40 Energy, cooldown 8 seconden, alleen als Cat. Daarvoor: Ravage (blok D) op 32, Pounce (**V**, vanuit Prowl en achter de vijand, een stun) op 36. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
+- 40: Shifting Power (**Q**, een talent): kost mana (ruim de helft van je basismana) en geeft 40 Energy, cooldown 8 seconden, alleen als Cat. Daarvoor: Ravage (**3**, zolang je in Prowl bent) op 32, Pounce (**V**, vanuit Prowl en achter de vijand, een stun) op 36. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
 - 50: sterkere ranks van Ferocious Bite, Rip en Shred; niets nieuws voor deze rol.
 - 60: weer sterkere ranks; niets nieuws voor deze rol.
 **Beginnersfouten:**

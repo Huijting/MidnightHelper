@@ -500,7 +500,7 @@ Avant le combat, sous ta forme normale : Marque du fauve (**Shift-X**) et Epines
 Dès le niveau 20 (Forme de félin, via une quête ; Griffe, Rôder et Déchirure viennent avec, et tu achètes Lambeau chez ton maître de classe). Pour monter de niveau, c'est le premier choix des guides : ils le disent le plus rapide et le plus agréable. Le félin utilise l'**Énergie**, qui se remplit toute seule. Tes coups te donnent des **points de combo** (jusqu'à 5) ; un **coup de grâce** les utilise tous.
 **Ordre simple :**
 Avant le combat, sous ta forme normale : Marque du fauve (**Shift-X**) et Epines (**Shift-Z**).
-1. Rôder (**Shift-R**), puis ouvre avec Lambeau (**3**) par derrière, ou avec Griffe (**1**) de face. Dès 32 : Ravage (bloc D) par derrière au lieu de Lambeau. **Rôder** = avancer en douce, pour que l'ennemi ne te voie pas.
+1. Rôder (**Shift-R**), puis ouvre avec Lambeau (**3**) par derrière, ou avec Griffe (**1**) de face. Dès 32 : Ravage (**3**, la même touche tant que tu es en Rôder) par derrière au lieu de Lambeau. **Rôder** = avancer en douce, pour que l'ennemi ne te voie pas.
 2. Griffure (**2**, dès 24), mais pas quand l'ennemi est presque mort.
 3. Griffe (**1**) pour les points de combo ; Lambeau (**3**) quand tu es derrière l'ennemi.
 4. À 4-5 points de combo : Déchirure (**4**) si l'ennemi va vivre longtemps, sinon Morsure féroce (**X**, dès 24).
@@ -509,7 +509,7 @@ Avant le combat, sous ta forme normale : Marque du fauve (**Shift-X**) et Epines
 - 10 : rien de nouveau pour ce rôle (le félin arrive au 20).
 - 20 : Forme de félin (**Ctrl-2**), Griffe (**1**), Déchirure (**4**), Rôder (**Shift-R**) avec la quête ; Lambeau (**3**, par derrière) chez ton maître de classe. Charge farouche (**E**, un talent) : en félin, tu bondis derrière l'ennemi. Augure de clarté est passif : pas de touche.
 - 30 : Chef de la meute (un talent). Avant ça : Griffure (**2**) et Morsure féroce (**X**) au 24, Célérité (**R**) au 26, Dérobade (**F**) au 28.
-- 40 : Puissance fluctuante (**Q**, un talent) : coûte du mana (plus de la moitié de ton mana de base) et donne 40 Énergie, cooldown 8 secondes, en félin seulement. Avant ça : Ravage (bloc D) au 32, Traquenard (**V**, depuis Rôder et dans le dos de l'ennemi, un étourdissement) au 36. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.
+- 40 : Puissance fluctuante (**Q**, un talent) : coûte du mana (plus de la moitié de ton mana de base) et donne 40 Énergie, cooldown 8 secondes, en félin seulement. Avant ça : Ravage (**3**, tant que tu es en Rôder) au 32, Traquenard (**V**, depuis Rôder et dans le dos de l'ennemi, un étourdissement) au 36. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.
 - 50 : rangs plus forts de Morsure féroce, Déchirure et Lambeau ; rien de nouveau pour ce rôle.
 - 60 : encore des rangs plus forts ; rien de nouveau pour ce rôle.
 **Erreurs de débutant :**

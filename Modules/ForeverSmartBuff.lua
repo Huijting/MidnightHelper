@@ -29,6 +29,8 @@ local _, ns = ...
 	    than a weak buff that lands without a word on a high player.
 	  - The limit "spell level - 10" is the old Classic rule: AFGELEID, no source for Forever (mh-research, 28 Dec). So MH
 	    keeps what really happens in ns.db.foreverRankLimit (rank, their level, worked or "too low"); /mh smartbuff shows it.
+	    🔴 Rob's first log SPEAKS AGAINST it: rank 3 (learned at 20) was "too low" with a level 19, 17 and 15 under the
+	    mouse. But every "worked" had no level, so the real limit is still not known: LEVEL_GAP stays until a clean log.
 	  - Spell levels: GEMETEN, DB2 wowf 1.60.1.71619 SpellLevels = the learn levels in ForeverTrainerData.lua (all 18 ranks).
 	  - Player posts say a loose spell on the bar takes the right rank by itself and a macro does not (us 2423628): not
 	    measured; the same log settles it, because it hears every road (UNIT_SPELLCAST_SUCCEEDED names the rank).
@@ -44,7 +46,7 @@ local PREFIX = "|cffffcc00Midnight Helper:|r "
 local MACRO = "MH Smart Buff"
 local BUFF = { MAGE = "Arcane Intellect", PRIEST = "Power Word: Fortitude", DRUID = "Mark of the Wild" }
 
-local written, why = nil, "not written yet"
+local written, writtenIcon, why = nil, nil, "not written yet"
 local LEVEL_GAP = 10 -- a rank works from its own level minus this (AFGELEID, see the header)
 local LOG_MAX = 40
 local topId -- the highest rank you know (read again on every event, not on every tick)
@@ -66,6 +68,21 @@ local function ClientName(id)
 		end
 	end
 	return nil
+end
+
+--- 28 Dec 2026 (Rob: "blijft een vraagteken geven, ook al pas ik me aan"): the macro's own picture = your buff. MH wrote the
+--- question mark with every new text; #showtooltip then shows a spell only while a clause fits (a friend is there).
+--- The question mark is only left when the client gives no picture.
+local function BuffIcon(id)
+	local english = ClassBuff()
+	local ids = english and ns.FOREVER_SPELL_IDS and ns.FOREVER_SPELL_IDS[english]
+	id = id or (ids and ids[1])
+	local fn = (C_Spell and C_Spell.GetSpellTexture) or GetSpellTexture
+	local ok, tex = pcall(fn or error, id)
+	if ok and tex and not (issecretvalue and issecretvalue(tex)) then
+		return tex
+	end
+	return 134400
 end
 
 local function Quoteless(s)
@@ -219,7 +236,8 @@ local function Write(pick)
 		why = "no macro API"
 		return
 	end
-	local body, _, r = Body(pick)
+	local body, id, r = Body(pick)
+	local icon = BuffIcon(id)
 	if not body then
 		why = r
 		return
@@ -228,7 +246,7 @@ local function Write(pick)
 		why = ("too long for a macro (%d characters)"):format(#body)
 		return
 	end
-	if body == written then
+	if body == written and icon == writtenIcon then
 		return
 	end
 	local ok, idx = pcall(GetMacroIndexByName, MACRO)
@@ -236,9 +254,9 @@ local function Write(pick)
 		why = "the macro \"" .. MACRO .. "\" does not exist (switch it on again to make it)"
 		return
 	end
-	local okE, err = pcall(EditMacro, idx, MACRO, 134400, body)
+	local okE, err = pcall(EditMacro, idx, MACRO, icon, body)
 	if okE then
-		written = body
+		written, writtenIcon = body, icon
 		why = "written " .. (date and date("%H:%M:%S") or "") .. " — " .. r
 	else
 		why = "EditMacro error: " .. tostring(err)
@@ -253,7 +271,7 @@ local function Make()
 	if ok and type(idx) == "number" and idx > 0 then
 		return true
 	end
-	pcall(CreateMacro, MACRO, 134400, "#showtooltip\n/run print(\"MH\")", true)
+	pcall(CreateMacro, MACRO, BuffIcon(), "#showtooltip\n/run print(\"MH\")", true)
 	-- 28 Dec 2026: "no error" is not "it exists". Look, so MH never says it made a macro that is not there.
 	ok, idx = pcall(GetMacroIndexByName, MACRO)
 	if not (ok and type(idx) == "number" and idx > 0) then
@@ -312,37 +330,91 @@ end)
 
 --------------------------------------------------------------------------------
 -- The measurement of the level limit (see the header). Hears your class buff on every road: this macro, a loose spell, a
--- key of the block. Keeps numbers only: rank, their level, what happened. No names.
+-- key of the block. Keeps numbers only: rank, their level, what happened. No names of players.
+-- 28 Dec 2026, second version: in Rob's first log every "worked" had no level and no unit, so it proved nothing. The name
+-- the game gives with the cast matched nobody, and MH did not keep why. Now:
+--   by    = how MH knows who it went to: "name" (sure), or why not and that it is a guess (who the macro would pick)
+--   heard = the event the rank came from; road = the button on your bar you pressed (an MH macro by its name)
+--   macroRank = the rank in the macro at that moment: another one than `rank` = the press came from somewhere else
 --------------------------------------------------------------------------------
-local sent -- { id, level, unit, t } of the last try
+local sent -- the last try: { id, level, unit, by, heard, road, macroRank, guid, t }
+local tries = {} -- the same tries by cast id, so two quick presses are not mixed up
+local pressed -- { slot, t }: the last button used on a bar
 
-local function Log(id, level, result, unit)
+--- Which button was that? A macro of MH by name, anything else only by kind.
+local function Road()
+	if not (pressed and GetTime() - pressed.t < 1) then
+		return "no bar button seen"
+	end
+	local ok, kind = pcall(GetActionInfo or error, pressed.slot)
+	kind = ok and Clean(kind) or nil
+	if kind == "macro" then
+		local okT, name = pcall(GetActionText or error, pressed.slot)
+		name = okT and Clean(name) or nil
+		return type(name) == "string" and name:find("^MH ") and name or "another macro"
+	end
+	return kind == "spell" and "a loose spell" or ("a button: " .. tostring(kind))
+end
+
+local function Log(id, result, try)
 	if type(ns.db) ~= "table" or not id then
 		return
 	end
 	local log = type(ns.db.foreverRankLimit) == "table" and ns.db.foreverRankLimit or {}
 	ns.db.foreverRankLimit = log
-	log[#log + 1] = { at = time and time() or 0, id = id, rank = RankIndex(id), spellLevel = RankLevel(id), level = level,
-		result = result, unit = unit, top = topId and RankIndex(topId) or nil, macro = On() }
+	log[#log + 1] = { at = time and time() or 0, id = id, rank = RankIndex(id), spellLevel = RankLevel(id),
+		level = try.level, result = result, unit = try.unit, by = try.by, heard = try.heard, road = try.road,
+		macroRank = try.macroRank, top = topId and RankIndex(topId) or nil, macro = On() }
 	while #log > LOG_MAX do
 		table.remove(log, 1)
 	end
 end
 
---- Who a cast went to, by the name the game gives with it. nil when that cannot be read or is someone else.
+--- Who a cast went to, by the name the game gives with it: unit, how. unit is nil when the name cannot be read or is
+--- someone else.
 local function UnitNamed(name)
-	name = Clean(name)
-	if type(name) ~= "string" or name == "" then
-		return nil
+	if name == nil then
+		return nil, "no name"
+	elseif Clean(name) == nil then
+		return nil, "secret name"
+	elseif type(name) ~= "string" or name == "" then
+		return nil, "empty name"
 	end
 	for _, u in ipairs({ "mouseover", "target", "player" }) do
 		local ok, n, realm = pcall(UnitName, u)
 		n, realm = ok and Clean(n) or nil, ok and Clean(realm) or nil
 		if n and (n == name or (realm and n .. "-" .. realm == name)) then
-			return u
+			return u, "name"
 		end
 	end
-	return nil
+	return nil, "someone else"
+end
+
+--- One try of a cast, with everything the log needs. `name` only at UNIT_SPELLCAST_SENT.
+local function Try(heard, id, guid, name)
+	local unit, by = nil, "no name with this event"
+	if heard == "sent" then
+		unit, by = UnitNamed(name)
+	end
+	if not unit and by ~= "someone else" then
+		unit = Receiver()
+		by = by .. (unit and ": guess" or ": guess, nobody there = yourself")
+		unit = unit or "player"
+	end
+	return { id = id, unit = unit, level = unit and LevelOf(unit), by = by, heard = heard, road = Road(),
+		macroRank = On() and lastPick and RankIndex(lastPick) or nil, guid = guid, t = GetTime() }
+end
+
+local function Keep(try)
+	sent = try
+	for g, x in pairs(tries) do
+		if GetTime() - x.t > 5 then
+			tries[g] = nil
+		end
+	end
+	if try.guid then
+		tries[try.guid] = try
+	end
 end
 
 local function OnCast(event, ...)
@@ -353,41 +425,42 @@ local function OnCast(event, ...)
 			return
 		end
 		-- The rank: from the cast that was just sent or failed, else the one in the macro (then "?" is in the result).
-		local unit = Receiver()
 		if sent and GetTime() - sent.t < 1 then
 			if not sent.low then
 				sent.low = true
-				Log(sent.id, sent.level or (unit and LevelOf(unit)), "too low", sent.unit or unit)
+				Log(sent.id, "too low", sent)
 			end
 		elseif On() and lastPick then
-			Log(lastPick, unit and LevelOf(unit), "too low? (rank taken from the macro)", unit)
+			Log(lastPick, "too low? (rank taken from the macro)", Try("error only", lastPick))
 		end
 		return
 	end
 	if event == "UNIT_SPELLCAST_SENT" then
-		local _, name, _, id = ...
+		local _, name, guid, id = ...
 		id = Clean(id)
 		if id and RankIndex(id) then
-			local unit = UnitNamed(name)
-			sent = { id = id, unit = unit, level = unit and LevelOf(unit), t = GetTime() }
+			Keep(Try("sent", id, Clean(guid), name))
 		end
 		return
 	end
-	local _, _, id = ...
-	id = Clean(id)
+	local _, guid, id = ...
+	id, guid = Clean(id), Clean(guid)
 	if not (id and RankIndex(id)) then
 		return
 	end
 	if event == "UNIT_SPELLCAST_FAILED" then
-		if not (sent and sent.id == id and GetTime() - sent.t < 1) then
-			local unit = Receiver()
-			sent = { id = id, unit = unit, level = unit and LevelOf(unit), t = GetTime() }
+		if not (guid and tries[guid]) and not (sent and sent.id == id and GetTime() - sent.t < 1) then
+			Keep(Try("failed", id, guid))
 		end
 	else
-		local mine = sent and GetTime() - sent.t < 3 and sent or nil
-		Log(id, mine and mine.level, "worked" .. ((mine and mine.id ~= id) and (" (asked for " .. mine.id .. ")") or ""),
-			mine and mine.unit)
-		sent = nil
+		local mine = (guid and tries[guid]) or (sent and GetTime() - sent.t < 3 and sent) or Try("succeeded only", id, guid)
+		Log(id, "worked" .. (mine.id ~= id and (" (asked for " .. mine.id .. ")") or ""), mine)
+		if guid then
+			tries[guid] = nil
+		end
+		if sent == mine then
+			sent = nil
+		end
 	end
 end
 
@@ -401,6 +474,13 @@ end
 castEv:SetScript("OnEvent", function(_, event, ...)
 	OnCast(event, ...)
 end)
+if ClassBuff() and hooksecurefunc and type(UseAction) == "function" then
+	-- only looks: which slot was used and when (AFGELEID that every bar press in Forever goes through UseAction; when it
+	-- does not, the log says "no bar button seen")
+	hooksecurefunc("UseAction", function(slot)
+		pressed = { slot = slot, t = GetTime() }
+	end)
+end
 
 function ns.IsForeverSmartBuffOn()
 	return On()
@@ -485,8 +565,9 @@ function ns.ForeverSmartBuffSlash(arg)
 		print(("  casts seen: %d (their level · rank · what happened)"):format(#log))
 		for i = math.max(1, #log - 5), #log do
 			local e = log[i]
-			print(("    level %s · rank %s (learned at %s) · %s"):format(tostring(e.level or "?"), tostring(e.rank or "?"),
-				tostring(e.spellLevel or "?"), tostring(e.result)))
+			print(("    level %s (%s, by %s) · rank %s (learned at %s; the macro had %s) · %s · %s"):format(tostring(e.level or "?"),
+				tostring(e.unit or "?"), tostring(e.by or "?"), tostring(e.rank or "?"), tostring(e.spellLevel or "?"),
+				tostring(e.macroRank or "?"), tostring(e.road or "?"), tostring(e.result)))
 		end
 	end
 	local okB, mBody = false, nil

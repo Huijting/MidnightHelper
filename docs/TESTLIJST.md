@@ -35,6 +35,15 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 28 dec (Ravage, en het plaatje van de buff-macro) — FOREVER, `/reload` is genoeg
+- [ ] Druid met Ravage: ga in Cat Form en dan in Prowl. Toets 3 laat nu Ravage zien. Uit Prowl is het weer Shred. Je hoeft geen Undo + Place te doen.
+- [ ] Sluip achter een vijand en druk 3: Ravage gaat af. Daarna, uit Prowl, is 3 weer Shred.
+- [ ] What to press, als kat: onder "Order now" staat een regel over Ravage vanuit Prowl, met toets 3. Duidelijk?
+- [ ] Trainerpagina: bij Ravage staat "3 (Prowl)".
+- [ ] Laat 3 toch Shred zien in Prowl? Typ in Prowl `/mh blockicons` en doe `/reload`. MH heeft dan bewaard wat het spel zei.
+- [ ] MH Smart Buff: na de `/reload` heeft de knop het plaatje van je eigen buff (Druid: Mark of the Wild), ook als er niemand onder je muis is. Geen vraagteken meer.
+- [ ] Paladin, MH Smart Bless: het plaatje van de zegen die hij gaat geven; is er nog geen keuze, dan Blessing of Might.
+
 ## 28 dec (trainerpagina en macrovenster) — FOREVER, `/reload` is genoeg
 - [ ] Open MH, de pagina van je class trainer (de lijst met wat je kunt leren). Bij een passieve spell staat rechts alleen "passive", en de prijs is helemaal te lezen. Bij andere spells zonder toets staat "no key" of "own bar".
 - [ ] Ga met je muis over dat woord: de uitleg ("Works by itself, no key.") staat in de tooltip. Duidelijk?
@@ -42,6 +51,8 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 - [ ] Paladin: hetzelfde met de slimme zegen ("MH Smart Bless").
 
 ## 28 dec (Smart Buff kiest zelf de rank) — FOREVER, Druid, Priest of Mage, `/reload` is genoeg
+      ❌ NOG NIET GOED (28 dec, gemeten in Robs log): rank 3 was "too low" bij level 19, 17 en 15. Rob: "level 14, 15 en 22, en ze kregen allemaal een buff." De log zei niet bij wie het wél lukte. Die is nu hersteld.
+- [ ] NIEUWE METING, na `/reload`: geef met de knop MH Smart Buff een buff aan een paar spelers van verschillend level, vooral tussen 10 en 25. Doe daarna nog een `/reload`. Dan lezen wij de echte grens.
 - [ ] EERST DE MACRO: tandwiel, Quiet helpers, "Smart Buff macro" aan. Het macrovenster gaat open op het tweede tabblad (met de naam van je character): sleep "MH Smart Buff" naar een knop op je balk. Stond hij al aan, dan hoeft dit niet: de knop werkt door.
 - [ ] Zoek een speler met een laag level (voor je Druid met rank 4: iemand onder level 20). Zet je muis op die speler of klik hem aan, en druk één keer. Krijgt die Mark of the Wild, zonder "Target is too low level"?
 - [ ] Laat hem aangeklikt en typ `/mh smartbuff`. Bij "gets it now" staan zijn naam, zijn level, de rank en waarom. Klopt dat met wat je zag?

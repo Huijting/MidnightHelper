@@ -502,7 +502,7 @@ Antes del combate, como lanzador: Marca de lo salvaje (**Shift-X**) y Espinas (*
 Desde el nivel 20 (Forma felina, de una misión; Zarpa, Acechar y Destripar vienen con ella, Triturar lo compras a tu instructor). Para subir de nivel es la primera opción de las guías: dicen que es la más rápida y la más cómoda. El felino usa **Energía**, que se rellena sola. Tus golpes te dan **puntos de combo** (hasta 5); un **remate** los gasta todos.
 **Orden sencillo:**
 Antes del combate, como lanzador: Marca de lo salvaje (**Shift-X**) y Espinas (**Shift-Z**).
-1. Acechar (**Shift-R**), y luego abre con Triturar (**3**) por la espalda, o con Zarpa (**1**) de frente. Desde el 32: Devastar (bloque D) por la espalda en lugar de Triturar. **Acechar** = moverte a escondidas, para que el enemigo no te vea.
+1. Acechar (**Shift-R**), y luego abre con Triturar (**3**) por la espalda, o con Zarpa (**1**) de frente. Desde el 32: Devastar (**3**, la misma tecla mientras estés en Acechar) por la espalda en lugar de Triturar. **Acechar** = moverte a escondidas, para que el enemigo no te vea.
 2. Arañazo (**2**, desde el 24), pero no cuando el enemigo está casi muerto.
 3. Zarpa (**1**) para puntos de combo; Triturar (**3**) cuando estás detrás del enemigo.
 4. Con 4-5 puntos de combo: Destripar (**4**) si el enemigo va a vivir mucho; si no, Mordedura feroz (**X**, desde el 24).
@@ -511,7 +511,7 @@ Antes del combate, como lanzador: Marca de lo salvaje (**Shift-X**) y Espinas (*
 - 10: nada nuevo para este rol (el felino llega en el 20).
 - 20: Forma felina (**Ctrl-2**), Zarpa (**1**), Destripar (**4**), Acechar (**Shift-R**) con la misión; Triturar (**3**, por la espalda) de tu instructor. Carga feral (**E**, un talento): como felino saltas detrás del enemigo. Augurio de claridad es pasivo: no tiene tecla.
 - 30: Líder de la manada (un talento). Antes: Arañazo (**2**) y Mordedura feroz (**X**) en el 24, Diligencia (**R**) en el 26, Pavor (**F**) en el 28.
-- 40: Poder cambiante (**Q**, un talento): cuesta maná (más de la mitad de tu maná base) y da 40 de Energía, reutilización de 8 segundos, solo como felino. Antes: Devastar (bloque D) en el 32, Lanzarse (**V**, desde Acechar y por la espalda del enemigo, un aturdimiento) en el 36. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
+- 40: Poder cambiante (**Q**, un talento): cuesta maná (más de la mitad de tu maná base) y da 40 de Energía, reutilización de 8 segundos, solo como felino. Antes: Devastar (**3**, mientras estés en Acechar) en el 32, Lanzarse (**V**, desde Acechar y por la espalda del enemigo, un aturdimiento) en el 36. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
 - 50: rangos más fuertes de Mordedura feroz, Destripar y Triturar; nada nuevo para este rol.
 - 60: otra vez rangos más fuertes; nada nuevo para este rol.
 **Errores de principiante:**

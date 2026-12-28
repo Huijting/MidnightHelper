@@ -515,7 +515,7 @@ Before the fight, as a caster: Mark of the Wild (**Shift-X**) and Thorns (**Shif
 From level 20 (Cat Form, from a quest; Claw, Prowl and Rip come with it, Shred you buy at your trainer). For levelling it is the guides' first choice: they call it the fastest and the smoothest. The cat uses **Energy**, which fills up by itself. Your hits give **combo points** (up to 5); a **finisher** spends them all.
 **Simple order:**
 Before the fight, as a caster: Mark of the Wild (**Shift-X**) and Thorns (**Shift-Z**).
-1. Prowl (**Shift-R**), then open with Shred (**3**) from behind, or Claw (**1**) from the front. From 32: Ravage (block D) from behind instead of Shred. **Prowl** = sneak, so the enemy does not see you.
+1. Prowl (**Shift-R**), then open with Shred (**3**) from behind, or Claw (**1**) from the front. From 32: Ravage (**3**, the same key as long as you are in Prowl) from behind instead of Shred. **Prowl** = sneak, so the enemy does not see you.
 2. Rake (**2**, from 24), but not when the enemy is almost dead.
 3. Claw (**1**) for combo points; Shred (**3**) when you stand behind the enemy.
 4. At 4-5 combo points: Rip (**4**) if the enemy will live long, otherwise Ferocious Bite (**X**, from 24).
@@ -524,7 +524,7 @@ Before the fight, as a caster: Mark of the Wild (**Shift-X**) and Thorns (**Shif
 - 10: nothing new for this role (the cat comes at 20).
 - 20: Cat Form (**Ctrl-2**), Claw (**1**), Rip (**4**), Prowl (**Shift-R**) with the quest; Shred (**3**, from behind) at your trainer. Feral Charge (**E**, a talent): as a cat you leap behind the enemy. Omen of Clarity is passive: no key.
 - 30: Leader of the Pack (a talent). Before that: Rake (**2**) and Ferocious Bite (**X**) at 24, Dash (**R**) at 26, Cower (**F**) at 28.
-- 40: Shifting Power (**Q**, a talent): costs mana (more than half your base mana) and gives 40 Energy, cooldown 8 seconds, cat only. Before that: Ravage (block D) at 32, Pounce (**V**, from Prowl and behind the enemy, a stun) at 36. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
+- 40: Shifting Power (**Q**, a talent): costs mana (more than half your base mana) and gives 40 Energy, cooldown 8 seconds, cat only. Before that: Ravage (**3**, while you are in Prowl) at 32, Pounce (**V**, from Prowl and behind the enemy, a stun) at 36. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
 - 50: stronger ranks of Ferocious Bite, Rip and Shred; nothing new for this role.
 - 60: stronger ranks again; nothing new for this role.
 **Beginner mistakes:**
@@ -2852,7 +2852,12 @@ local ORDER_EXTRA = {
 		-- the cat Faerie Fire is no step of the row (it stood right after Prowl when Shred was not bought yet) but a line:
 		-- after your opener. The bear keeps it as its pull (this skip is per form, see `skip` in EarlyBlock).
 		{ "Faerie Fire", "FHOWTO_EARLY_FF_CAT_FMT", form = "cat" },
-		{ "Pounce", "FHOWTO_EARLY_POUNCE_FMT", form = "cat", after = { 6785, 5221 } }, -- Ravage, Shred (stack a rest A+B)
+		-- 28 Dec 2026 (Rob: "die komt ook niet bij 'met wat Press voor'"): Ravage has its own line, right under the row
+		-- (order), because key 3's picture is Shred. GEMETEN: DB2 71619 Attributes_0 0x20000 (only from stealth) on Ravage
+		-- and Pounce, not on Shred; Wowhead Forever 6785 435% + 42 against 6800 200% + 32 (both 60 Energy).
+		{ "Ravage", "FHOWTO_EARLY_RAVAGE_FMT", form = "cat", after = { 5221, 5221 }, order = true }, -- Shred, Shred
+		-- a table in `after` = the first of these you know, else the last: Ravage took Shred's place on 3 in Prowl
+		{ "Pounce", "FHOWTO_EARLY_POUNCE_FMT", form = "cat", after = { { "Ravage", "Shred" } } }, -- (stack a rest A+B)
 		-- 2 Dec 2026 (emergency buttons A+B): Barkskin in every form (physical damage only); Tranquility for the healer
 		-- in a group; Rebirth in a group (30 min, a seed); poison/curse (until 15 Dec 2026 caster only; now also in a form,
 		-- see below). Frenzied Regeneration already has the Bear's "Low on health?" line.
@@ -4589,6 +4594,14 @@ local function EarlyBlock(token, opt)
 				args[#args + 1] = "**" .. k.label .. "**"
 				-- s.after (30 Nov 2026): client names that come AFTER the spell and its key (Holy Shock, Judgement)
 				for _, id in ipairs(s.after or {}) do
+					if type(id) == "table" then -- 28 Dec 2026: English names, the first one you know (any rank), else the last
+						local pick
+						for _, n in ipairs(id) do
+							local ids = ns.FOREVER_SPELL_IDS and ns.FOREVER_SPELL_IDS[n] or {}
+							pick = pick or (KnownAny(ids) and ids[1])
+						end
+						id = pick or (ns.FOREVER_SPELL_IDS and ns.FOREVER_SPELL_IDS[id[#id]] or {})[1] or 0
+					end
 					args[#args + 1] = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(id)) or EnglishOf(id) or "?"
 				end
 				-- s.order (6 Dec 2026, point SH: "waar de speler het ziet"): the line stands right under the 1-enemy row

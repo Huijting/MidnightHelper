@@ -217,7 +217,21 @@ local function BuildSmart()
 	return smart
 end
 
-local macroBody, macroWhy = nil, "not written yet"
+local macroBody, macroIcon, macroWhy = nil, nil, "not written yet"
+
+--- 28 Dec 2026 (Rob: "blijft een vraagteken geven", on Smart Buff; the same here): the picture of the blessing chosen now,
+--- and Blessing of Might while there is no choice. Never the question mark, unless the client gives no picture.
+--- Known limit: when the mouse leaves someone, the picture stays until the next friend or target.
+local function SmartIcon()
+	local fn = (C_Spell and C_Spell.GetSpellTexture) or GetSpellTexture
+	for _, id in ipairs({ smartSpell or 19740, 19740 }) do
+		local ok, tex = pcall(fn or error, id)
+		if ok and Clean(tex) then
+			return tex
+		end
+	end
+	return 134400
+end
 
 --- Write the line into the macro the player presses. nil line = a /run line that says why nothing happens.
 local function WriteMacro(line)
@@ -236,7 +250,8 @@ local function WriteMacro(line)
 		macroWhy = ("line too long for a macro (%d characters)"):format(#body)
 		return
 	end
-	if body == macroBody then
+	local icon = SmartIcon()
+	if body == macroBody and icon == macroIcon then
 		return
 	end
 	local ok, idx = pcall(GetMacroIndexByName, SMART_MACRO)
@@ -244,9 +259,9 @@ local function WriteMacro(line)
 		macroWhy = "the macro \"" .. SMART_MACRO .. "\" does not exist (/mh blesstip button on makes it)"
 		return
 	end
-	local okE, err = pcall(EditMacro, idx, SMART_MACRO, 134400, body)
+	local okE, err = pcall(EditMacro, idx, SMART_MACRO, icon, body)
 	if okE then
-		macroBody = body
+		macroBody, macroIcon = body, icon
 		macroWhy = "written " .. (date and date("%H:%M:%S") or "")
 	else
 		macroWhy = "EditMacro error: " .. tostring(err)
@@ -322,7 +337,7 @@ local function SmartMacro()
 	if ok and type(idx) == "number" and idx > 0 then
 		return true
 	end
-	pcall(CreateMacro, SMART_MACRO, 134400, "#showtooltip\n/run print(\"MH\")", true)
+	pcall(CreateMacro, SMART_MACRO, SmartIcon(), "#showtooltip\n/run print(\"MH\")", true)
 	ok, idx = pcall(GetMacroIndexByName, SMART_MACRO) -- 28 Dec 2026: really there? "no error" does not prove it
 	if not (ok and type(idx) == "number" and idx > 0) then
 		return false
