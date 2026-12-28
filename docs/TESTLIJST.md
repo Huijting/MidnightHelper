@@ -35,6 +35,14 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 28 dec (Smart Buff kiest zelf de rank) — FOREVER, Druid, Priest of Mage, `/reload` is genoeg
+- [ ] EERST DE MACRO: tandwiel, Quiet helpers, "Smart Buff macro" aan. Het macrovenster gaat open: sleep "MH Smart Buff" naar een knop op je balk. Stond hij al aan, dan hoeft dit niet: de knop werkt door.
+- [ ] Zoek een speler met een laag level (voor je Druid met rank 4: iemand onder level 20). Zet je muis op die speler of klik hem aan, en druk één keer. Krijgt die Mark of the Wild, zonder "Target is too low level"?
+- [ ] Laat hem aangeklikt en typ `/mh smartbuff`. Bij "gets it now" staan zijn naam, zijn level, de rank en waarom. Klopt dat met wat je zag?
+- [ ] Klik daarna jezelf aan en druk weer. Jij hoort je hoogste rank te krijgen, niet de lage.
+- [ ] Meting, met een LOSSE spell: sleep Mark of the Wild uit je spellbook naar een lege knop, klik een speler met een laag level aan en druk. Lukt het ook, of krijg je de foutmelding? MH onthoudt het zelf; daarna `/reload`.
+- [ ] Lukt het bij iemand toch niet: typ `/mh smartbuff` en doe `/reload`. MH heeft dan de rank en het level onthouden, en wij passen de grens aan.
+
 ## 28 dec (oordeel naast het dobbelvenster) — FOREVER, eerst het spel HERSTARTEN (nieuw bestand)
 - [ ] ALLEEN: stop wat gear in je tas en typ `/mh roll test`. In het midden staan 20 seconden lang tot vier nepvensters met een item. Links ernaast staat per item een kleine regel, zoals
       "MH: +4 Strength ..." (groen), "MH: niet beter dan wat je draagt ..." (grijs) of "MH: een Druid kan dit nooit gebruiken." (rood). Past de tekst, en is het duidelijk?
@@ -42,6 +50,8 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
       what you wear (main stats for a Druid, Feral Combat: bear (tank))" staat links ernaast, twee regels, past. NIET gezien: groen, rood, "kan niet beoordelen", de tooltip ernaast, een echte roll.
       Rob, 28 dec, op de vraag van Sparring of het stuk tussen haakjes korter moet: "Ik volg je advies." Gedaan, zie de volgende regel.
 - [ ] ALLEEN, `/reload` is genoeg: typ nog eens `/mh roll test`. De grijze regel is korter: "MH: not better than what you wear (as a bear tank)." Andere classes: "as a Frost Mage", "as an Arms Warrior". Zo goed?
+      👀 Robs tweede foto, 28 dec (via Sparring 28-12), met de zin "ik heb nu geen andere gear bij me :)": de korte grijze regel staat bij Fishing Pole en Skinning Knife en past, op twee regels. Hij schreef niet letterlijk
+      dat het goed is. NIET gezien: groen, geel, rood, "kan niet beoordelen", de tooltip ernaast, een echte roll. Dat wacht tot hij andere gear heeft of een dungeon doet.
 - [ ] Zelfde test, ook `/reload`: de groene regel ("MH: +4 Strength over what you wear (as a bear tank).") en de gele ("about equal to what you wear: ... (as a bear tank). No need to swap. ...") zijn nu ook kort. Ga met je muis over
       hetzelfde item in je tas: de tooltip houdt de lange uitleg ("main stats for a Druid, ..."). Klopt dat? (Groen of geel zie je alleen als er zo'n item in je tas zit.)
 - [ ] ALLEEN: ga met je muis over hetzelfde item in je tas. Zegt de tooltip hetzelfde? (Bij "niet beter" zegt de tooltip niets, dat klopt.)

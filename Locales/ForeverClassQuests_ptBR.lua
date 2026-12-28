@@ -1013,7 +1013,7 @@ for k, v in pairs({
 	-- ForeverHowToPlay_ptBR (Arcane Intellect: SpellName 1459 = Inteligência Arcana, ranks 2+ = Intelecto Arcano; the
 	-- later name is used here); bênção inteligente / bloco de teclas / mouseover as in this pack. "MH Smart Buff" = macro name, kept.
 	FSBUFF_SW = "Macro Smart Buff (primeiro o mouse, senão o alvo)",
-	FSBUFF_SW_DESC = "Para um Mago, Sacerdote ou Druida: o MH cria uma macro, \"MH Smart Buff\", com o seu buff de classe (Intelecto Arcano, Palavra de Poder: Fortitude ou Marca do Indomado). Ela dá o buff ao jogador aliado sob o seu mouse, ou senão ao seu alvo. Coloque-a na barra que quiser. O MH a mantém atualizada, fora de combate. Os Paladinos têm a bênção inteligente para isso. O modo mouseover do bloco de teclas faz o mesmo nas próprias teclas.",
+	FSBUFF_SW_DESC = "Para um Mago, Sacerdote ou Druida: o MH cria uma macro, \"MH Smart Buff\", com o seu buff de classe (Intelecto Arcano, Palavra de Poder: Fortitude ou Marca do Indomado). Ela dá o buff ao jogador aliado sob o seu mouse, ou senão ao seu alvo. Coloque-a na barra que quiser. Num jogador de nível baixo, ela escolhe o grau mais alto que funciona nele; em combate, usa sempre o seu grau mais alto. O MH a mantém atualizada, fora de combate. Os Paladinos têm a bênção inteligente para isso. O modo mouseover do bloco de teclas faz o mesmo nas próprias teclas.",
 	FSBUFF_ON_FMT = "Macro \"%s\" criada com %s: arraste-a para uma barra. Ela dá o buff ao jogador sob o seu mouse, ou senão ao seu alvo.",
 	FSBUFF_OFF = "O Smart Buff está desligado. A macro fica; você pode apagá-la.",
 	FSBUFF_NOCLASS = "A sua classe não tem um buff longo para outros jogadores, então não há macro Smart Buff. Mago, Sacerdote e Druida têm um; os Paladinos usam a bênção inteligente.",

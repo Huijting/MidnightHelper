@@ -33,6 +33,16 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 28 dec 2026 — MH Smart Buff kiest zelf de rank
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    De macro "MH Smart Buff" (Druid, Priest, Mage) geeft een speler met een laag level de hoogste rank die op die speler werkt. In een gevecht altijd je hoogste rank.
+                  (Nog niet getest door Rob; de levelgrens is afgeleid.)
+- Knoplabels:     FSBUFF_SW (schakelaar in Quiet helpers, standaard uit)
+- Commando's:     /mh smartbuff
+- Spel:           Forever
+
 ## 28 dec 2026 — oordeel naast het dobbelvenster
 - Tag + commit:   geen tag
 - Status:         alleen op main

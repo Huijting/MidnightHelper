@@ -20,6 +20,18 @@ local _, ns = ...
 	Overlap: the key block's mouseover mode (ForeverBlock.lua MO_HELP, /mh mouseover on) already puts these buffs on the
 	mouse on their block keys. This is one macro to put anywhere, also without the key block.
 	Off by default (players choose). Switch in Quiet helpers, diagnosis /mh smartbuff.
+	28 Dec 2026 (Rob via Sparring 28-12, on "target is too low" with rank 4 of Mark of the Wild; on the proposal: "ja graag"):
+	the macro now names the highest rank that works on the friend under your mouse, else on your target. The highest rank
+	stays the plain name (as before); a lower one is Name(Rank N) in the client's own words ("Mal der Wildnis(Rang 2)").
+	  - One rank is enough: the mouse goes before the target, so only one of the two can get the buff. A light check (ten
+	    times a second, out of a fight) puts the rank back when the mouse leaves someone; no event does that for sure.
+	  - At the start of a fight the macro goes back to the highest rank: it cannot change after that, and an error is better
+	    than a weak buff that lands without a word on a high player.
+	  - The limit "spell level - 10" is the old Classic rule: AFGELEID, no source for Forever (mh-research, 28 Dec). So MH
+	    keeps what really happens in ns.db.foreverRankLimit (rank, their level, worked or "too low"); /mh smartbuff shows it.
+	  - Spell levels: GEMETEN, DB2 wowf 1.60.1.71619 SpellLevels = the learn levels in ForeverTrainerData.lua (all 18 ranks).
+	  - Player posts say a loose spell on the bar takes the right rank by itself and a macro does not (us 2423628): not
+	    measured; the same log settles it, because it hears every road (UNIT_SPELLCAST_SUCCEEDED names the rank).
 	NOT measured: the [help,nodead] chain with two units in one clause list in Forever (Smart Bless uses two clauses with
 	a spell each; this uses one spell after two conditions — the same macro syntax, AFGELEID).
 ]]
@@ -33,6 +45,9 @@ local MACRO = "MH Smart Buff"
 local BUFF = { MAGE = "Arcane Intellect", PRIEST = "Power Word: Fortitude", DRUID = "Mark of the Wild" }
 
 local written, why = nil, "not written yet"
+local LEVEL_GAP = 10 -- a rank works from its own level minus this (AFGELEID, see the header)
+local LOG_MAX = 40
+local topId -- the highest rank you know (read again on every event, not on every tick)
 
 local function On()
 	return type(ns.db) == "table" and ns.db.foreverSmartBuff == true
@@ -57,8 +72,99 @@ local function Quoteless(s)
 	return (tostring(s or ""):gsub("[\"\\|]", ""))
 end
 
---- The macro body for now: body, spell id (nil when not learned), reason.
-local function Body()
+local function Clean(v)
+	if v == nil or (issecretvalue and issecretvalue(v)) then
+		return nil
+	end
+	return v
+end
+
+--- The client's own word for the rank of a spell id ("Rank 2", "Rang 2"), or nil while it is not loaded.
+local function RankText(id)
+	local fn = (C_Spell and C_Spell.GetSpellSubtext) or GetSpellSubtext
+	local ok, s = pcall(fn or error, id)
+	s = ok and Clean(s) or nil
+	return type(s) == "string" and s ~= "" and s or nil
+end
+
+local rankLevel
+--- The level of a rank (its learn level = its spell level, see the header).
+local function RankLevel(id)
+	if not rankLevel then
+		rankLevel = {}
+		for _, list in pairs(ns.FOREVER_TRAINER_SPELLS or {}) do
+			for _, e in ipairs(list) do
+				if type(e.id) == "number" then
+					rankLevel[e.id] = e.l
+				end
+			end
+		end
+	end
+	return rankLevel[id]
+end
+
+local function RankIndex(id)
+	local english = ClassBuff()
+	local ids = english and ns.FOREVER_SPELL_IDS and ns.FOREVER_SPELL_IDS[english]
+	for i, v in ipairs(ids or {}) do
+		if v == id then
+			return i, ids
+		end
+	end
+	return nil, ids
+end
+
+--- A friend who can get the buff: what [help,nodead] asks. An unreadable "dead" counts as alive.
+local function IsFriend(unit)
+	local ok, v = pcall(UnitCanAssist, "player", unit)
+	if not (ok and Clean(v)) then
+		return false
+	end
+	local okD, dead = pcall(UnitIsDeadOrGhost, unit)
+	return not (okD and Clean(dead))
+end
+
+--- Who gets the buff when you press now: "mouseover", "target" or nil. The same order as the macro.
+local function Receiver()
+	return (IsFriend("mouseover") and "mouseover") or (IsFriend("target") and "target") or nil
+end
+
+local function LevelOf(unit)
+	local ok, l = pcall(UnitLevel, unit)
+	l = ok and Clean(l) or nil
+	return type(l) == "number" and l > 0 and l or nil
+end
+
+--- The rank for the one who gets it now: spell id, unit, level, reason. The highest rank when there is no reason to go lower.
+local function PickRank()
+	local unit = Receiver()
+	if not topId then
+		return nil, unit, nil, "not learned yet"
+	elseif not unit then
+		return topId, nil, nil, "no friend under the mouse or targeted: your highest rank"
+	end
+	local level = LevelOf(unit)
+	if not level then
+		return topId, unit, nil, "level not readable: your highest rank"
+	end
+	local top, ids = RankIndex(topId)
+	for i = top or 0, 1, -1 do
+		local need = RankLevel(ids[i])
+		if not need then
+			break
+		elseif i == 1 or need - LEVEL_GAP <= level then
+			if i == top then
+				return topId, unit, level, ("your highest rank (%d) works from level %d"):format(i, math.max(1, need - LEVEL_GAP))
+			end
+			return ids[i], unit, level, ("rank %d works from level %d, rank %d only from level %d (learn level - %d, not measured)")
+				:format(i, math.max(1, need - LEVEL_GAP), i + 1, RankLevel(ids[i + 1]) - LEVEL_GAP, LEVEL_GAP)
+		end
+	end
+	return topId, unit, level, "rank levels unknown: your highest rank"
+end
+
+--- The macro body for now: body, spell id (nil when not learned), reason. `pick` = the rank to cast (nil = the highest).
+local function Body(pick)
 	local english = ClassBuff()
 	if not english then
 		return nil, nil, "this class has no buff for others"
@@ -71,7 +177,19 @@ local function Body()
 		return "#showtooltip\n/run print(\"" .. Quoteless(ns:L("FSBUFF_NOTYET_FMT"):format(shown)) .. "\")", nil,
 			english .. " not learned yet"
 	end
-	local name = ClientName(id) or english
+	local name, rankWhy = ClientName(id) or english, ""
+	if pick and pick ~= id then
+		-- The name of that rank itself: on ptBR rank 1 of Arcane Intellect has another name than the later ranks.
+		local low, sub = ClientName(pick), RankText(pick)
+		if low and sub then
+			name, id = low .. "(" .. sub .. ")", pick
+		else
+			rankWhy = ", the client has no rank text yet for " .. pick .. ": the highest rank"
+			if C_Spell and C_Spell.RequestLoadSpellData then
+				pcall(C_Spell.RequestLoadSpellData, pick) -- SPELL_TEXT_UPDATE then writes again
+			end
+		end
+	end
 	-- #showtooltip without a name: the game shows the first /cast spell (saves room for the hint).
 	-- 23 Dec 2026 (Rob via Sparring 21-12, buffs from every form): a Druid leaves an animal form first, out of a fight and
 	-- only for a friend under the mouse or targeted (ForeverBlock.lua AnimalForms; other classes have no such form).
@@ -82,12 +200,13 @@ local function Body()
 		.. Quoteless(ns:L("FSBUFF_NONE")) .. "\")end"
 	-- A macro holds 255 characters; a long name or a long hint (Cyrillic counts double) can pass it: then no hint line.
 	if #body > 255 then
-		return cast, id, "known: " .. name .. " (" .. id .. "), without the hint line (too long)"
+		return cast, id, "known: " .. name .. " (" .. id .. "), without the hint line (too long)" .. rankWhy
 	end
-	return body, id, "known: " .. name .. " (" .. id .. ")"
+	return body, id, "known: " .. name .. " (" .. id .. ")" .. rankWhy
 end
 
-local function Write()
+--- `pick` = the rank for whoever gets it now (nil = the highest).
+local function Write(pick)
 	if not On() then
 		why = "switched off"
 		return
@@ -100,7 +219,7 @@ local function Write()
 		why = "no macro API"
 		return
 	end
-	local body, _, r = Body()
+	local body, _, r = Body(pick)
 	if not body then
 		why = r
 		return
@@ -141,6 +260,145 @@ local function Make()
 	return okC
 end
 
+local tick = CreateFrame("Frame")
+tick:Hide()
+local lastPick, sinceTick = nil, 0
+local fighting = false -- from PLAYER_REGEN_DISABLED: no lower rank in the last frames before the lock
+local lowered -- the last time a lower rank was chosen, for /mh smartbuff (typing takes the mouse off the player)
+
+--- Choose and write. force = also when the choice is the same (a spell learned, a rank text loaded). top = the highest rank.
+local function Refresh(force, top)
+	if not On() then
+		tick:Hide()
+		return
+	end
+	tick:Show()
+	if InCombatLockdown and InCombatLockdown() then
+		lastPick = nil
+		why = "in combat: the last text stays"
+		return
+	end
+	if fighting and not force then
+		return
+	end
+	if force then
+		local english = ClassBuff()
+		topId = english and ns.ForeverKnownSpell and ns.ForeverKnownSpell(english) or nil
+	end
+	local id, unit, level, reason = PickRank()
+	if top or fighting then
+		id = topId
+	end
+	if id == lastPick and not force then
+		return
+	end
+	lastPick = id
+	if id and id ~= topId then
+		lowered = ("%s, level %d: rank %d (%s) %s"):format(unit, level, RankIndex(id) or 0, date and date("%H:%M:%S") or "", reason)
+	end
+	Write(id)
+end
+
+tick:SetScript("OnUpdate", function(_, elapsed)
+	sinceTick = sinceTick + elapsed
+	if sinceTick >= 0.1 then
+		sinceTick = 0
+		Refresh()
+	end
+end)
+
+--------------------------------------------------------------------------------
+-- The measurement of the level limit (see the header). Hears your class buff on every road: this macro, a loose spell, a
+-- key of the block. Keeps numbers only: rank, their level, what happened. No names.
+--------------------------------------------------------------------------------
+local sent -- { id, level, unit, t } of the last try
+
+local function Log(id, level, result, unit)
+	if type(ns.db) ~= "table" or not id then
+		return
+	end
+	local log = type(ns.db.foreverRankLimit) == "table" and ns.db.foreverRankLimit or {}
+	ns.db.foreverRankLimit = log
+	log[#log + 1] = { at = time and time() or 0, id = id, rank = RankIndex(id), spellLevel = RankLevel(id), level = level,
+		result = result, unit = unit, top = topId and RankIndex(topId) or nil, macro = On() }
+	while #log > LOG_MAX do
+		table.remove(log, 1)
+	end
+end
+
+--- Who a cast went to, by the name the game gives with it. nil when that cannot be read or is someone else.
+local function UnitNamed(name)
+	name = Clean(name)
+	if type(name) ~= "string" or name == "" then
+		return nil
+	end
+	for _, u in ipairs({ "mouseover", "target", "player" }) do
+		local ok, n, realm = pcall(UnitName, u)
+		n, realm = ok and Clean(n) or nil, ok and Clean(realm) or nil
+		if n and (n == name or (realm and n .. "-" .. realm == name)) then
+			return u
+		end
+	end
+	return nil
+end
+
+local function OnCast(event, ...)
+	if event == "UI_ERROR_MESSAGE" then
+		local _, msg = ...
+		msg = Clean(msg)
+		if msg == nil or msg ~= SPELL_FAILED_LOWLEVEL then
+			return
+		end
+		-- The rank: from the cast that was just sent or failed, else the one in the macro (then "?" is in the result).
+		local unit = Receiver()
+		if sent and GetTime() - sent.t < 1 then
+			if not sent.low then
+				sent.low = true
+				Log(sent.id, sent.level or (unit and LevelOf(unit)), "too low", sent.unit or unit)
+			end
+		elseif On() and lastPick then
+			Log(lastPick, unit and LevelOf(unit), "too low? (rank taken from the macro)", unit)
+		end
+		return
+	end
+	if event == "UNIT_SPELLCAST_SENT" then
+		local _, name, _, id = ...
+		id = Clean(id)
+		if id and RankIndex(id) then
+			local unit = UnitNamed(name)
+			sent = { id = id, unit = unit, level = unit and LevelOf(unit), t = GetTime() }
+		end
+		return
+	end
+	local _, _, id = ...
+	id = Clean(id)
+	if not (id and RankIndex(id)) then
+		return
+	end
+	if event == "UNIT_SPELLCAST_FAILED" then
+		if not (sent and sent.id == id and GetTime() - sent.t < 1) then
+			local unit = Receiver()
+			sent = { id = id, unit = unit, level = unit and LevelOf(unit), t = GetTime() }
+		end
+	else
+		local mine = sent and GetTime() - sent.t < 3 and sent or nil
+		Log(id, mine and mine.level, "worked" .. ((mine and mine.id ~= id) and (" (asked for " .. mine.id .. ")") or ""),
+			mine and mine.unit)
+		sent = nil
+	end
+end
+
+local castEv = CreateFrame("Frame")
+if ClassBuff() then
+	pcall(castEv.RegisterEvent, castEv, "UI_ERROR_MESSAGE")
+	for _, e in ipairs({ "UNIT_SPELLCAST_SENT", "UNIT_SPELLCAST_SUCCEEDED", "UNIT_SPELLCAST_FAILED" }) do
+		pcall(castEv.RegisterUnitEvent, castEv, e, "player")
+	end
+end
+castEv:SetScript("OnEvent", function(_, event, ...)
+	OnCast(event, ...)
+end)
+
 function ns.IsForeverSmartBuffOn()
 	return On()
 end
@@ -156,7 +414,7 @@ function ns.SetForeverSmartBuff(on)
 	if on then
 		ns.db.foreverSmartBuff = true
 		if Make() then
-			Write()
+			Refresh(true)
 			local id = ns.ForeverKnownSpell and ns.ForeverKnownSpell(english)
 			print(PREFIX .. ns:L("FSBUFF_ON_FMT"):format(MACRO, (id and ClientName(id)) or english))
 			if ShowMacroFrame then
@@ -167,17 +425,36 @@ function ns.SetForeverSmartBuff(on)
 		end
 	else
 		ns.db.foreverSmartBuff = nil
+		tick:Hide()
 		print(PREFIX .. ns:L("FSBUFF_OFF"))
 	end
 end
 
 local ev = CreateFrame("Frame")
-for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_REGEN_ENABLED", "SPELLS_CHANGED", "UPDATE_SHAPESHIFT_FORMS" }) do
+for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_REGEN_ENABLED", "SPELLS_CHANGED", "UPDATE_SHAPESHIFT_FORMS",
+	"PLAYER_REGEN_DISABLED", "UPDATE_MOUSEOVER_UNIT", "PLAYER_TARGET_CHANGED", "SPELL_TEXT_UPDATE" }) do
 	pcall(ev.RegisterEvent, ev, e)
 end
-ev:SetScript("OnEvent", function()
-	if On() then
-		Write()
+ev:SetScript("OnEvent", function(_, event, id)
+	if event == "PLAYER_REGEN_DISABLED" then
+		fighting = true
+	elseif event == "PLAYER_REGEN_ENABLED" then
+		fighting = false
+	elseif event == "PLAYER_ENTERING_WORLD" then
+		fighting = (InCombatLockdown and InCombatLockdown()) and true or false
+	end
+	if not On() then
+		return
+	end
+	if event == "UPDATE_MOUSEOVER_UNIT" or event == "PLAYER_TARGET_CHANGED" then
+		Refresh()
+	elseif event == "SPELL_TEXT_UPDATE" then
+		if Clean(id) and id == lastPick then
+			Refresh(true)
+		end
+	else
+		-- PLAYER_REGEN_DISABLED comes just before the lock: the last moment to put the highest rank back.
+		Refresh(true, event == "PLAYER_REGEN_DISABLED")
 	end
 end)
 
@@ -189,10 +466,26 @@ function ns.ForeverSmartBuffSlash(arg)
 		return
 	end
 	local english, cls = ClassBuff()
-	local body, id, r = Body()
+	topId = english and ns.ForeverKnownSpell and ns.ForeverKnownSpell(english) or nil
+	local pick, unit, level, rankWhy = PickRank()
+	local body, id, r = Body(pick)
 	print(PREFIX .. ("smart buff: %s, class %s, buff %s"):format(On() and "ON" or "off", tostring(cls),
 		english or "none (no macro for this class)"))
 	print("  now: " .. tostring(r) .. (id and (" · client name: " .. tostring(ClientName(id))) or ""))
+	if english then
+		local okN, who = pcall(UnitName, unit or "none")
+		print(("  gets it now: %s%s, level %s → rank %s: %s"):format(unit or "nobody",
+			(unit and okN and Clean(who)) and (" (" .. who .. ")") or "", tostring(level or "?"),
+			tostring(pick and RankIndex(pick) or "?"), rankWhy))
+		print("  last lower rank this session: " .. (lowered or "none"))
+		local log = type(ns.db) == "table" and type(ns.db.foreverRankLimit) == "table" and ns.db.foreverRankLimit or {}
+		print(("  casts seen: %d (their level · rank · what happened)"):format(#log))
+		for i = math.max(1, #log - 5), #log do
+			local e = log[i]
+			print(("    level %s · rank %s (learned at %s) · %s"):format(tostring(e.level or "?"), tostring(e.rank or "?"),
+				tostring(e.spellLevel or "?"), tostring(e.result)))
+		end
+	end
 	local okB, mBody = false, nil
 	if GetMacroIndexByName and GetMacroBody then
 		local okI, idx = pcall(GetMacroIndexByName, MACRO)

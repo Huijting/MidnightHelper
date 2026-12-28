@@ -1,5 +1,20 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 28 dec (Bouwchat 28-12) — MH Smart Buff kiest zelf de rank (Forever, NA 6.2.0, alleen op main)
+- Rob via Sparring 28-12: *"Net wil ik één andere speler Mark of the Wild geven, maar dan zegt hij op een gegeven moment: 'target is too low.' Dus ik heb rank 4 nu staan. Valt dat te automatiseren, dat hij
+  automatisch de goede rank geeft, of is dat te veel en te lastig werk?"* Op het voorstel (uitzoeken en bouwen in MH Smart Buff, voor Druid, Priest en Mage): *"ja graag"*. Geen go voor een release.
+- **GEBOUWD** in `ForeverSmartBuff.lua`, `/reload` is genoeg. De macro noemt de hoogste rank die werkt op de vriend onder de muis, anders op het doelwit. Hoogste rank = alleen de naam, zoals eerst; lager = `Naam(Rank N)` in de
+  woorden van de client. Eén rank tegelijk is genoeg: de muis gaat voor het doelwit. Tien keer per seconde (buiten een gevecht, alleen met de schakelaar aan) kijkt MH of de muis weg is; er wordt alleen geschreven als de rank verandert.
+- Begin van een gevecht: terug naar de hoogste rank. Een foutmelding is beter dan stil een zwakke buff op een hoge speler. Level onleesbaar of -1: hoogste rank. De schakelaar blijft standaard UIT; uitleg in 8 talen (vertalingen van ons).
+- **De grens "learn level - 10" is AFGELEID** (oude Classic-regel; geen bron voor Forever gevonden, ook geen DB2-veld). Mark of the Wild rank 1-7 werkt dan vanaf level 1/1/10/20/30/40/50. Daarom houdt MH de laatste 40 keer bij in
+  `ns.db.foreverRankLimit`: rank, level van de ander, "worked" of "too low", geen namen. Ook met de schakelaar uit, en ook bij een losse spell of een toets van het blok. Klopt de grens niet: `LEVEL_GAP` aanpassen.
+- GEMETEN: de levels van alle 18 ranks (DB2 1.60.1.71619 SpellLevels = `ForeverTrainerData.lua`); de foutmelding is `SPELL_FAILED_LOWLEVEL`, "Target is too low level"; `Naam(Rank N)` zonder spatie is wat Blizzards eigen code in een macro zet
+  (branch forever, `Blizzard_SpellBookItem.lua`); `UnitLevel` heeft in Blizzards documentatie geen "secret"-vlag. Op ptBR heet rank 1 van Arcane Intellect anders, daarom komt de naam van de gekozen rank zelf. Offline: 4246 controles goed
+  (7 talen, 3 classes, level 1-60), langste macro 254 van 255 tekens.
+- **Volgens spelers (niet gemeten)** kiest het spel zelf een lagere rank bij een LOSSE spell op de balk, en niet bij een macro (us.forums 2423628, 20 nov). Andere spelers spreken het tegen. De meting hierboven beslist het: staat er "worked (asked for ...)"
+  of een lagere rank dan de hoogste, dan is het zo.
+- NIET gedaan: het toetsenblok (Shift-Z e.d.) geeft nog de hoogste rank; dat komt pas als dit werkt. In het spel is nog niets gezien.
+
 ## ▶▶▶ 28 dec (Bouwchat 28-12) — oordeel naast het dobbelvenster (Forever, NA 6.2.0, alleen op main)
 - Robs idee 2, via Sparring 28-12: *"Hulp bij loot rolls. Bij het dobbelvenster staat dan 'beter dan wat je draagt' of 'niet voor jouw class'. MH kan spullen al vergelijken, dus dit lijkt me
   kleiner werk."* en: *"alleen 2"*. Geen go voor een release, tag of versienummer.
@@ -20,7 +35,8 @@
   Offline: 368 controles goed (elke class, elke richting, elke taal). `/reload` is genoeg.
 - **Groen en geel ook kort, zelfde dag.** Sparring vroeg: *"Zal ik de Bouwchat de groene en gele regel naast het dobbelvenster ook laten inkorten?"* Rob: *"ja"*. `ns.ForeverGearTipTextShort` (alleen `ForeverLootRoll.lua`
   roept die aan) zet de korte reden aan. De tooltip, quest-beloning, Wear it en de pickup-melding houden de lange tekst (`WhoFor`): offline vergeleken met de vorige commit, alle 10 returnwaarden gelijk (5049 controles
-  goed). Ook "de extra stats wegen zwaarder voor ..." wordt naast het dobbelvenster kort; "meer armor/DPS, geen verschil in stats" bleef. Niet in het spel gezien. `/reload` is genoeg.
+  goed). Ook "de extra stats wegen zwaarder voor ..." wordt naast het dobbelvenster kort; "meer armor/DPS, geen verschil in stats" bleef. `/reload` is genoeg.
+- **Robs tweede foto, 28 dec**: de korte grijze regel staat er en past. Groen, geel, rood, "kan niet beoordelen", de tooltip ernaast en een echte roll zijn nog niet gezien (hij had geen andere gear bij zich).
 
 ## ▶▶▶ 28 dec (Bouwchat 28-12) — RELEASE 6.2.0 (tag v6.2.0)
 - Robs go, via Sparring 28-12, letterlijk: *"ik heb het geluid al getest en gehoord, mooi, dus bij deze een GO voor een release"*. Gewone release, geen beta. Het nummer en "alle spelers" stonden in de vraag van Sparring.

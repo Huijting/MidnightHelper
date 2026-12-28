@@ -26,6 +26,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### MH Smart Buff kiest zelf de goede rank (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · wacht op Robs test
+- Rob via Sparring 28-12: *"Dus ik heb rank 4 nu staan. Valt dat te automatiseren, dat hij automatisch de goede rank geeft, of is dat te veel en te lastig werk?"* Op het voorstel: *"ja graag"*.
+- Mark of the Wild, Power Word: Fortitude en Arcane Intellect: de hoogste rank die op het level van de ander werkt, muis eerst, dan doelwit. Test: TESTLIJST "28 dec (Smart Buff kiest zelf de rank)".
+- Later, pas als dit werkt: hetzelfde voor de bufftoetsen van het toetsenblok.
+- Spel: F · Voor wie: N+V (AFGELEID).
+
 ### Hulp bij loot rolls (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · wacht op Robs test
 - Het idee zoals Rob het koos, via Sparring 28-12: *"Hulp bij loot rolls. Bij het dobbelvenster staat dan 'beter dan wat je draagt' of 'niet voor jouw class'. MH kan spullen al vergelijken, dus
   dit lijkt me kleiner werk."* Rob: *"alleen 2"*.
