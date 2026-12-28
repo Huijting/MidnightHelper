@@ -100,7 +100,8 @@ Uma **forma** é cada um desses corpos. Numa forma, muitas das suas teclas fazem
 - **V** = Raízes Enredantes (8): prende um inimigo no lugar.
 - **X** = Enredamento (10).
 - **Shift-E** = o feitiço da sua raça (Fusão Sombria para um Elfo Noturno, Pisada de Guerra para um Tauren, Andar no Ar para um Celonato).
-- **Nível 10, Forma de Urso** (de uma missão, com Malho e Rosnar): **Ctrl-1** transforma você em urso. Como urso: **1** = Malho, **F** = Rosnar. Rugido Desmoralizante (**Shift-2**) você compra com o treinador da sua classe.]] },
+- **Nível 10, Forma de Urso** (de uma missão, com Malho e Rosnar): **Ctrl-1** transforma você em urso. Como urso: **1** = Malho, **F** = Rosnar. Rugido Desmoralizante (**Shift-2**) você compra com o treinador da sua classe.
+- **Um buff a partir da Forma de Urso, Forma de Felino ou Forma de Viagem**: primeiro ligue "Mouseover no bloco de teclas" (Teclas e macros → Interruptores). Depois, fora de combate, ponha o mouse sobre um amigo e aperte **Shift-X** ou **Shift-Z**: você sai da forma e seu amigo recebe o buff. Tire o mouse do seu amigo, espere uns dois segundos e aperte a tecla de novo (em até 20 segundos): você volta para a sua forma.]] },
 		{ "Ordem simples (conjurador)", [[
 Marca do Indomado (Shift-X) e Espinhos (Shift-Z, a partir do 6) antes de uma luta. Primeiro Fogo Lunar (2), depois Ira (1) até o inimigo morrer. Pouca vida? Rejuvenescer (F4) ou Toque de Cura (C).]] },
 		{ "O que vem depois", [[

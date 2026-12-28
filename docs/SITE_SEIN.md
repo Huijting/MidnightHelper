@@ -33,6 +33,16 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 28 dec 2026 — vuurwerkgeluid bij nieuwjaar, Druid-uitleg in How you play
+- Tag + commit:   geen tag / de commit van deze regel
+- Status:         alleen op main
+- Mag op de site: nee, nog niet uit
+- Speler ziet:    Het vuurwerk om middernacht op 31 december heeft nu drie knallen, een geluid uit het spel zelf; bij een level-up blijft het stil. In Forever legt How you
+                  play de Druid uit hoe je vanuit Bear, Cat of Travel Form een buff geeft en teruggaat (de schakelaar mouseover moet aan). Niet getest in het spel.
+- Knoplabels:     NEWYEAR_SW, FOV_KEYS_SW_MO
+- Commando's:     /mh xmas, /mh xmas test
+- Spel:           geluid allebei, Druid-uitleg alleen Forever
+
 ## 28 dec 2026 — kerstversiering weg, nieuwjaar blijft
 - Tag + commit:   geen tag / de commit van deze regel
 - Status:         alleen op main

@@ -26,7 +26,17 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Kerstversiering weg na kerst, nieuwjaar blijft (beide spellen; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec · wacht op Robs test
+### Vuurwerkgeluid bij nieuwjaar (beide spellen; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec · wacht op Robs test
+- Rob via Sparring 28-12, gedicteerd: *"Bij het vuurwerk kunnen we daar ook echt vuurwerkgeluid hebben. Op zich is dat leuk, niet noodzakelijk, maar het zou wel leuk zijn."*
+- Eén knal per ronde, een geluid uit het spel zelf (SoundKit 9983). Niet bij een level-up. Test: TESTLIJST "28 dec (vuurwerkgeluid ...)".
+- Spel: M+F · Voor wie: N+V (AFGELEID).
+
+### Druid: buff geven vanuit een diervorm en terug, beter uitleggen (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec · wacht op Robs test
+- Rob via Sparring 28-12, gedicteerd: *"Hebben we dat eigenlijk wel aan iedereen goed verteld, dat het op die manier werkt voor een druid? [...] Dus als ik een buff geef, druk ik nog een keer op die buff-knop als ik mijn muis eraf gehaald heb."*
+- Eén punt erbij in How you play van de Druid, in alle talen, met de schakelaar die daarvoor aan moet.
+- Spel: F · Voor wie: N+V (AFGELEID).
+
+### Kerstversiering weg na kerst, nieuwjaar blijft (beide spellen; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec · ✅ Forever goed (Rob 28 dec), Midnight nog niet gezien
 - Rob via Sparring 28-12, gedicteerd: *"Wat ik graag wil bij deze update, is dat onze kerstversiering verdwijnt met de sneeuw en dergelijke, want kerstmis is
   voorbij. We laten alleen maar het nieuwjaar, vuurwerk en dergelijke erin staan."*
 - Muts, hulst, lint en sneeuw: 15 t/m 26 december (de einddag koos Sparring). Aftellen en vuurwerk op 31 december: niet veranderd. Test: TESTLIJST "28 dec".

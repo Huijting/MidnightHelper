@@ -93,7 +93,8 @@ Een **form** is zo'n vorm. In een form doen veel van je toetsen iets anders. MH'
 - **V** = Entangling Roots (8): houdt een vijand op zijn plek.
 - **X** = Nature's Grasp (10).
 - **Shift-E** = je race-spell (Shadowmeld voor een Night Elf, War Stomp voor een Tauren, Walk on Air voor een Skyborne).
-- **Level 10, Bear Form** (uit een quest, met Maul en Growl): **Ctrl-1** maakt je een Bear. Als Bear: **1** = Maul, **F** = Growl. Demoralizing Roar (**Shift-2**) koop je bij je trainer.]] },
+- **Level 10, Bear Form** (uit een quest, met Maul en Growl): **Ctrl-1** maakt je een Bear. Als Bear: **1** = Maul, **F** = Growl. Demoralizing Roar (**Shift-2**) koop je bij je trainer.
+- **Een buff geven vanuit Bear, Cat of Travel Form**: zet eerst "Mouseover op het toetsenblok" aan (Toetsen & macro's → Schakelaars). Zet dan buiten een gevecht je muis op een vriend en druk op **Shift-X** of **Shift-Z**: je gaat uit je form en je vriend krijgt de buff. Haal je muis van je vriend af, wacht ongeveer twee seconden en druk nog een keer op de toets (binnen 20 seconden): je zit weer in je form.]] },
 		{ "Simpele volgorde (caster)", [[
 Mark of the Wild (Shift-X) en Thorns (Shift-Z, vanaf 6) op vóór een gevecht. Eerst Moonfire (2), dan Wrath (1) tot de vijand dood is. Weinig health? Rejuvenation (F4) of Healing Touch (C).]] },
 		{ "Wat er later komt", [[

@@ -7,7 +7,7 @@ local _, ns = ...
 	vuurwerk, evt met geluid 🙂". Our own version: nothing taken from that addon (licence not measured).
 	- Picture: Blizzard's own Interface\Cooldown\star4 (GEMETEN in Forever ManifestInterfaceData 1.60.1.70938, FileDataID
 	  131010; retail has it too), coloured, three bursts, ~2.5 s. No mouse, nothing to click away, fades by itself.
-	- No sound. The first version played SOUNDKIT.UI_EPICLOOT_TOAST; Rob, the same night: "het geluid is een tik, maar wow
+	- No sound at a level-up (the New Year show at the bottom does have one, 28 Dec 2026). The first version played SOUNDKIT.UI_EPICLOOT_TOAST; Rob, the same night: "het geluid is een tik, maar wow
 	  zelf geeft natuurlijk al een DING geluid dus geluid is niet nodig en mag weg". Sound and its switch removed.
 	- Players choose: one switch, ON by default (Settings, and /mh fireworks on|off).
 	- Not in a fight and not in an instance: then it waits until both are over (Calm.lua, 6 Dec 2026, /mh calm).
@@ -154,15 +154,50 @@ end
 --- 20 Dec 2026: the New Year fireworks (WinterTheme.lua): `rounds` times the same three bursts, 2.8 s apart. NOT behind
 --- the level-up switch (that one is about level-ups; the countdown has its own switch) and NOT through the calm wait
 --- here: the caller (WinterTheme Celebrate) already went through ns.WhenCalm.
+--- 28 Dec 2026 (Rob via Sparring 28-12: "Bij het vuurwerk kunnen we daar ook echt vuurwerkgeluid hebben"): one bang per
+--- round, with its first burst. Only here, never in Play(): a level-up stays silent (Rob, 16 Nov). SoundKit 9983 = the
+--- game's own six g_fireworkboomgeneral files, one at random; GEMETEN in SoundKit and SoundKitEntry of both games (12.1.7.71586
+--- and 1.60.1.71619): same files, volume 0.69. On the SFX channel, so with the game's sound effects off you hear nothing.
+local BANG = 9983
+local bangs, bangsPlayed, bangWhy = 0, 0, nil
+
+local function Bang()
+	bangs = bangs + 1
+	if not PlaySound then
+		bangWhy = "no PlaySound in this client"
+		return
+	end
+	local ok, willPlay = pcall(PlaySound, BANG, "SFX")
+	if ok and willPlay then
+		bangsPlayed = bangsPlayed + 1
+	else
+		bangWhy = ok and "the game did not play it (sound or sound effects off?)" or ("error: " .. tostring(willPlay))
+	end
+end
+
 function ns.PlayFireworksShow(rounds)
 	rounds = math.max(1, math.min(5, tonumber(rounds) or 1))
+	bangs, bangsPlayed, bangWhy = 0, 0, nil
+	local function Round()
+		Play()
+		Bang()
+	end
 	for r = 1, rounds do
 		if r == 1 or not (C_Timer and C_Timer.After) then
-			Play()
+			Round()
 		else
-			C_Timer.After((r - 1) * 2.8, Play)
+			C_Timer.After((r - 1) * 2.8, Round)
 		end
 	end
+end
+
+--- /mh xmas: which sound, and what the game said about it in the last show.
+function ns.FireworksSoundReport()
+	local s = ("SoundKit %d (firework boom), one per round, SFX channel"):format(BANG)
+	if bangs == 0 then
+		return s .. "; not asked for yet this session"
+	end
+	return s .. ("; last show: %d asked, %d played by the game%s"):format(bangs, bangsPlayed, bangWhy and (", " .. bangWhy) or "")
 end
 
 --- Settings (SettingsDefs.lua) and /mh fireworks.

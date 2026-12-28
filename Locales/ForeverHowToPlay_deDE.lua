@@ -101,7 +101,8 @@ Eine **Gestalt** ist eine dieser Formen. In einer Gestalt machen viele deiner Ta
 - **V** = Wucherwurzeln (8): hält einen Gegner an seinem Platz fest.
 - **X** = Griff der Natur (10).
 - **Shift-E** = der Zauber deines Volkes (Nachtelf: Schattenmimik, Tauren: Kriegsdonner, Himmelsgeborener: Luftwandeln).
-- **Stufe 10, Bärengestalt** (aus einer Quest, mit Zermalmen und Knurren): **Ctrl-1** verwandelt dich in einen Bären. Als Bär: **1** = Zermalmen, **F** = Knurren. Demoralisierendes Gebrüll (**Shift-2**) kaufst du bei deinem Lehrer.]] },
+- **Stufe 10, Bärengestalt** (aus einer Quest, mit Zermalmen und Knurren): **Ctrl-1** verwandelt dich in einen Bären. Als Bär: **1** = Zermalmen, **F** = Knurren. Demoralisierendes Gebrüll (**Shift-2**) kaufst du bei deinem Lehrer.
+- **Ein Buff aus Bärengestalt, Katzengestalt oder Reisegestalt**: Schalte zuerst „Mouseover auf dem Tastenblock“ ein (Tasten & Makros → Schalter). Halte dann außerhalb eines Kampfes die Maus auf einen Freund und drück **Shift-X** oder **Shift-Z**: Du verlässt die Gestalt und dein Freund bekommt den Buff. Nimm die Maus von deinem Freund weg, warte etwa zwei Sekunden und drück die Taste noch einmal (innerhalb von 20 Sekunden): Du bist wieder in deiner Gestalt.]] },
 		{ "Einfache Reihenfolge (Zauberwirker)", [[
 Mal der Wildnis (Shift-X) und Dornen (Shift-Z, ab 6) vor einem Kampf anlegen. Mondfeuer (2) zuerst, dann Zorn (1), bis der Gegner tot ist. Wenig Gesundheit? Verjüngung (F4) oder Heilende Berührung (C).]] },
 		{ "Was später kommt", [[

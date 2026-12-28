@@ -102,7 +102,8 @@ Une **forme** est l'une de ces apparences. Dans une forme, beaucoup de tes touch
 - **V** = Sarments (8) : immobilise un ennemi sur place.
 - **X** = Emprise de la nature (10).
 - **Shift-E** = ton sort racial (Camouflage dans l'ombre pour un Elfe de la nuit, Choc martial pour un Tauren, Marche sur l’air pour un Éolide).
-- **Niveau 10, Forme d’ours** (via une quête, avec Mutiler et Grondement) : **Ctrl-1** te transforme en ours. En ours : **1** = Mutiler, **F** = Grondement. Rugissement démoralisant (**Shift-2**), tu l'achètes chez ton maître de classe.]] },
+- **Niveau 10, Forme d’ours** (via une quête, avec Mutiler et Grondement) : **Ctrl-1** te transforme en ours. En ours : **1** = Mutiler, **F** = Grondement. Rugissement démoralisant (**Shift-2**), tu l'achètes chez ton maître de classe.
+- **Un buff depuis la Forme d’ours, la Forme de félin ou la Forme de voyage** : active d'abord « Mouseover sur le bloc de touches » (Touches & macros → Interrupteurs). Ensuite, hors combat, mets ta souris sur un ami et appuie sur **Shift-X** ou **Shift-Z** : tu quittes la forme et ton ami reçoit le buff. Retire ta souris de ton ami, attends environ deux secondes et appuie encore une fois sur la touche (dans les 20 secondes) : tu es de nouveau dans ta forme.]] },
 		{ "Ordre simple (forme normale)", [[
 Marque du fauve (Shift-X) et Epines (Shift-Z, dès 6) avant un combat. D'abord Eclat lunaire (2), puis Colère (1) jusqu'à ce que l'ennemi soit mort. Peu de vie ? Récupération (F4) ou Toucher guérisseur (C).]] },
 		{ "Ce qui vient plus tard", [[

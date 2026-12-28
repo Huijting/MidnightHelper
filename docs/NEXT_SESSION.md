@@ -1,5 +1,23 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 28 dec (Bouwchat 28-12) — vuurwerkgeluid bij nieuwjaar, en de Druid-uitleg in How you play (alleen op main)
+- **Vuurwerkgeluid GEBOUWD (beide spellen)**. Rob via Sparring 28-12, gedicteerd: *"Bij het vuurwerk kunnen we daar ook echt vuurwerkgeluid hebben. Op zich is dat leuk, niet noodzakelijk, maar het zou wel leuk zijn."* Eén knal per ronde, dus drie, tegelijk met de eerste sterren
+  (`ns.PlayFireworksShow` in `LevelUpFireworks.lua`). Alleen bij nieuwjaar en `/mh xmas test`; een level-up en `/mh fireworks test` blijven stil (Rob, 16 nov).
+  Die afbakening is de invulling van Sparring.
+- Geluid: SoundKit **9983**, het spel kiest zelf uit zes `g_fireworkboomgeneral`-bestanden. GEMETEN in SoundKit en SoundKitEntry van beide spellen (12.1.7.71586 en
+  1.60.1.71619): dezelfde zes bestanden, volume 0,69. Kanaal SFX: geluid uit = niets. `/mh xmas` zegt welk geluid, hoe vaak gevraagd en hoe vaak het spel het speelde.
+- GEMETEN, offline: 3 knallen op 0, 2,8 en 5,6 s, level-up stil, en geluid uit of een fout wordt eerlijk gemeld (8 controles, plus de 35 van het winterdeel).
+  NIET GEMETEN: hoe het klinkt en hoe hard, in het spel.
+- **Druid-uitleg GEBOUWD (Forever)**. Rob: *"Hebben we dat eigenlijk wel aan iedereen goed verteld, dat het op die manier werkt voor een druid?"* Het stond alleen in de lange tekst van Keys & macros (`KEYGUIDE_FORMS`). Nu ook als laatste punt van "Levels 1-10:
+  your buttons" in How you play: schakelaar aan, muis op een vriend, Shift-X of Shift-Z, muis eraf, twee tellen wachten (1,5 s global cooldown), binnen 20 seconden nog eens. ⚠️ Mouseover staat standaard UIT
+  (`foreverMouseover == true` in `ForeverBlock.lua`), daarom noemt de regel de schakelaar. Aquatic staat er niet bij: niet getest. Alle talen, vertalingen van ons.
+- **Robs reload** (via Sparring 28-12): *"Ik heb een reload gedaan, alles werkt zoals we het verwacht hebben."* GEMETEN: de SavedVariables van Forever zijn van 28 dec 11:25, na commit eafb4a6 (11:20); die van Midnight
+  van 24 dec. Dus Forever is gezien, Midnight nog niet.
+- **Verzamelplekken voor de release**: proefrun van `build_gather_seed` geeft 179 plekken op 10 kaarten. Nog NIET geschreven: de kop van het script zegt "only at a release,
+  on Rob's release go". Bij de go: `run build_gather_seed --write`, na een laatste `/reload` in Forever.
+- Releasetekst: bij City of Dalaran alleen "On Horde, the boss guide says which key ..."; op Alliance weten we het niet zeker.
+- `/reload` is genoeg. Geen tag, geen versienummer.
+
 ## ▶▶▶ 28 dec (Bouwchat 28-12) — kerstversiering weg, nieuwjaar blijft (beide spellen, alleen op main)
 - Rob via Sparring 28-12, gedicteerd: *"Wat ik graag wil bij deze update, is dat onze kerstversiering verdwijnt met de sneeuw en dergelijke, want kerstmis is
   voorbij. We laten alleen maar het nieuwjaar, vuurwerk en dergelijke erin staan."*

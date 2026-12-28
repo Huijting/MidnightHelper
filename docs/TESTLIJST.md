@@ -35,9 +35,18 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 28 dec (vuurwerkgeluid + Druid-uitleg) — `/reload` is genoeg
+- [ ] MIDNIGHT + FOREVER, met geluid aan: typ `/mh xmas test`. Na tien tellen komt het vuurwerk, met drie knallen, één per ronde. Is het niet te hard?
+- [ ] Hoor je niets? Typ `/mh xmas`. De laatste regel zegt welk geluid het is, en of het spel het heeft afgespeeld.
+- [ ] Typ `/mh fireworks test` (het vuurwerk van een level-up). Dat hoort stil te zijn.
+- [ ] FOREVER, Druid: open How you play, stuk "Levels 1-10: your buttons". Het laatste punt gaat over een buff geven vanuit Bear, Cat of Travel Form, en terug.
+      Is het duidelijk, en past de tekst?
+
 ## 28 dec (kerstversiering weg, nieuwjaar blijft) — MIDNIGHT + FOREVER, `/reload` is genoeg
-- [ ] Doe `/reload`. De muts, de hulst, het lint en de sneeuw zijn weg, in Midnight en in Forever.
-- [ ] Typ `/mh xmas test`. Het klokje telt tien tellen af, daarna komen het vuurwerk en "Happy New Year!". Dat hoort hetzelfde te zijn als eerst.
+- [x] FOREVER: doe `/reload`. De muts, de hulst, het lint en de sneeuw zijn weg.
+      ✅ Rob, 28 dec (via Sparring 28-12): "Ik heb een reload gedaan, alles werkt zoals we het verwacht hebben." Dat het Forever was, is gemeten aan het opgeslagen bestand (11:25).
+- [x] FOREVER: typ `/mh xmas test`. Het klokje telt tien tellen af, daarna komen het vuurwerk en "Happy New Year!". ✅ Rob, 28 dec, zelfde zin; hij noemt het vuurwerk.
+- [ ] MIDNIGHT: hetzelfde, `/reload` en `/mh xmas test`. (Midnight is sinds 24 dec niet opgeslagen, dus nog niet gezien.)
 
 ## 27 dec (ontbrekende dungeonquests) — FOREVER, eerst het spel HERSTARTEN (nieuw bestand)
 - [ ] Typ `/mh dungeons quests alcaz`. Er opent een venster met quests voor Alcaz Prison. Bij een aanloopquest staat op de tweede regel "Aanloop naar: ..."

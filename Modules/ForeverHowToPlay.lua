@@ -108,7 +108,8 @@ A **form** is one of those shapes. In a form, many of your keys do something els
 - **V** = Entangling Roots (8): holds an enemy in place.
 - **X** = Nature's Grasp (10).
 - **Shift-E** = your race spell (Shadowmeld for a Night Elf, War Stomp for a Tauren, Walk on Air for a Skyborne).
-- **Level 10, Bear Form** (from a quest, with Maul and Growl): **Ctrl-1** turns you into a bear. As a bear: **1** = Maul, **F** = Growl. Buy Demoralizing Roar (**Shift-2**) at your trainer.]] },
+- **Level 10, Bear Form** (from a quest, with Maul and Growl): **Ctrl-1** turns you into a bear. As a bear: **1** = Maul, **F** = Growl. Buy Demoralizing Roar (**Shift-2**) at your trainer.
+- **A buff from Bear, Cat or Travel Form**: first switch on "Mouseover on the key block" (Keys & macros → Switches). Then, outside a fight, put your mouse on a friend and press **Shift-X** or **Shift-Z**: you leave the form and your friend gets the buff. Take your mouse off your friend, wait about two seconds and press the key again (within 20 seconds): you are back in your form.]] },
 		{ "Simple order (caster)", [[
 Mark of the Wild (Shift-X) and Thorns (Shift-Z, from 6) on before a fight. Moonfire (2) first, then Wrath (1) until the enemy is dead. Low on health? Rejuvenation (F4) or Healing Touch (C).]] },
 		{ "What comes later", [[

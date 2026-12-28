@@ -566,4 +566,5 @@ function ns.HandleXmasCommand(arg)
 	print(P .. ("New Year countdown: switch %s; clock = your computer (%s); now: %s."):format(
 		CountdownOn() and "on" or "off", date("%d %b %H:%M:%S", Now()), state))
 	print(P .. ("  fireworks: %s. /mh xmas test = the last 10 seconds and the fireworks, now."):format(lastFire))
+	print(P .. "  firework sound: " .. (ns.FireworksSoundReport and ns.FireworksSoundReport() or "not loaded") .. ".")
 end

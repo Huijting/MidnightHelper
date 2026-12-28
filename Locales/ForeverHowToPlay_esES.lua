@@ -104,7 +104,8 @@ Una **forma** es una de esas figuras. En una forma, muchas de tus teclas hacen o
 - **V** = Enredaderas (8): deja a un enemigo quieto en su sitio.
 - **X** = Gracia de la naturaleza (10).
 - **Shift-E** = el hechizo de tu raza (Fusión de las Sombras para un Elfo de la noche, Pisotón de guerra para un Tauren, Caminar sobre el aire para un Cielonato).
-- **Nivel 10, Forma de oso** (de una misión, con Machaque y Bramido): **Ctrl-1** te convierte en oso. Como oso: **1** = Machaque, **F** = Bramido. Clamor desmoralizador (**Shift-2**) lo compras a tu instructor.]] },
+- **Nivel 10, Forma de oso** (de una misión, con Machaque y Bramido): **Ctrl-1** te convierte en oso. Como oso: **1** = Machaque, **F** = Bramido. Clamor desmoralizador (**Shift-2**) lo compras a tu instructor.
+- **Un buff desde Forma de oso, Forma felina o Forma de viaje**: primero activa "Mouseover en el bloque de teclas" (Teclas y macros → Interruptores). Después, fuera de combate, pon el ratón sobre un amigo y pulsa **Shift-X** o **Shift-Z**: sales de la forma y tu amigo recibe el buff. Quita el ratón de tu amigo, espera unos dos segundos y pulsa la tecla otra vez (en menos de 20 segundos): vuelves a tu forma.]] },
 		{ "Orden sencillo (lanzador)", [[
 Marca de lo salvaje (Shift-X) y Espinas (Shift-Z, desde el 6) puestas antes de un combate. Primero Fuegolunar (2), luego Cólera (1) hasta que el enemigo muera. ¿Poca salud? Rejuvenecimiento (F4) o Toque curativo (C).]] },
 		{ "Lo que llega después", [[
