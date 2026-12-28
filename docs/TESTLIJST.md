@@ -36,8 +36,9 @@ gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met 
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
 ## 28 dec (vuurwerkgeluid + Druid-uitleg) — `/reload` is genoeg
-- [ ] MIDNIGHT + FOREVER, met geluid aan: typ `/mh xmas test`. Na tien tellen komt het vuurwerk, met drie knallen, één per ronde. Is het niet te hard?
-- [ ] Hoor je niets? Typ `/mh xmas`. De laatste regel zegt welk geluid het is, en of het spel het heeft afgespeeld.
+- [x] MIDNIGHT + FOREVER, met geluid aan: typ `/mh xmas test`. Na tien tellen komt het vuurwerk, met drie knallen, één per ronde. Is het niet te hard?
+      ✅ Rob, 28 dec (via Sparring 28-12): "ik heb het geluid al getest en gehoord, mooi, dus bij deze een GO voor een release". In welk spel zei Rob niet.
+- [x] (niet nodig, Rob hoorde het) Hoor je niets? Typ `/mh xmas`. De laatste regel zegt welk geluid het is, en of het spel het heeft afgespeeld.
 - [ ] Typ `/mh fireworks test` (het vuurwerk van een level-up). Dat hoort stil te zijn.
 - [ ] FOREVER, Druid: open How you play, stuk "Levels 1-10: your buttons". Het laatste punt gaat over een buff geven vanuit Bear, Cat of Travel Form, en terug.
       Is het duidelijk, en past de tekst?

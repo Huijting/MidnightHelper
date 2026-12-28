@@ -1,24 +1,32 @@
 # Midnight Helper — waar we staan
 
-## ▶▶▶ 28 dec (Bouwchat 28-12) — vuurwerkgeluid bij nieuwjaar, en de Druid-uitleg in How you play (alleen op main)
+## ▶▶▶ 28 dec (Bouwchat 28-12) — RELEASE 6.2.0 (tag v6.2.0)
+- Robs go, via Sparring 28-12, letterlijk: *"ik heb het geluid al getest en gehoord, mooi, dus bij deze een GO voor een release"*. Gewone release, geen beta. Het nummer en "alle spelers" stonden in de vraag van Sparring.
+- Klaargezet: versie in beide tocs, `CHANGELOG_620_1` t/m `_10`, nieuwjaarsgroet `CHANGELOG_GREET_2027` (vertalingen van ons), `RELEASE_NOTES.md` =
+  `docs/CURSEFORGE_6.2.0.md`, `CHANGELOG.md`. In Forever is een herstart nodig (`ForeverDungeonQuestsOwn.lua`), in Midnight niet.
+- `CURSEFORGE_DESCRIPTION.md` is veranderd (pagina Talents, bron van acht talentvolgordes): Rob moet hem opnieuw plakken.
+- CurseForge: nog niet gemeten.
+- OPEN na de release: Rob zag Midnight sinds 24 dec niet meer (GEMETEN aan de SavedVariables; het geluid kan hij daar gehoord hebben, dat zei hij niet).
+  Niet in het spel gezien: het echte talentkaartje bij een level-up, de rand bij een vrij punt, de npc-plekken van de nieuwe dungeonquests, en de Druid-uitleg.
+
+## ▶▶▶ 28 dec (Bouwchat 28-12) — vuurwerkgeluid bij nieuwjaar, en de Druid-uitleg in How you play (zit in 6.2.0)
 - **Vuurwerkgeluid GEBOUWD (beide spellen)**. Rob via Sparring 28-12, gedicteerd: *"Bij het vuurwerk kunnen we daar ook echt vuurwerkgeluid hebben. Op zich is dat leuk, niet noodzakelijk, maar het zou wel leuk zijn."* Eén knal per ronde, dus drie, tegelijk met de eerste sterren
   (`ns.PlayFireworksShow` in `LevelUpFireworks.lua`). Alleen bij nieuwjaar en `/mh xmas test`; een level-up en `/mh fireworks test` blijven stil (Rob, 16 nov).
   Die afbakening is de invulling van Sparring.
 - Geluid: SoundKit **9983**, het spel kiest zelf uit zes `g_fireworkboomgeneral`-bestanden. GEMETEN in SoundKit en SoundKitEntry van beide spellen (12.1.7.71586 en
   1.60.1.71619): dezelfde zes bestanden, volume 0,69. Kanaal SFX: geluid uit = niets. `/mh xmas` zegt welk geluid, hoe vaak gevraagd en hoe vaak het spel het speelde.
 - GEMETEN, offline: 3 knallen op 0, 2,8 en 5,6 s, level-up stil, en geluid uit of een fout wordt eerlijk gemeld (8 controles, plus de 35 van het winterdeel).
-  NIET GEMETEN: hoe het klinkt en hoe hard, in het spel.
+  In het spel gehoord door Rob (28 dec, via Sparring 28-12): *"ik heb het geluid al getest en gehoord, mooi, dus bij deze een GO voor een release"*. In welk spel zei Rob niet.
 - **Druid-uitleg GEBOUWD (Forever)**. Rob: *"Hebben we dat eigenlijk wel aan iedereen goed verteld, dat het op die manier werkt voor een druid?"* Het stond alleen in de lange tekst van Keys & macros (`KEYGUIDE_FORMS`). Nu ook als laatste punt van "Levels 1-10:
   your buttons" in How you play: schakelaar aan, muis op een vriend, Shift-X of Shift-Z, muis eraf, twee tellen wachten (1,5 s global cooldown), binnen 20 seconden nog eens. ⚠️ Mouseover staat standaard UIT
   (`foreverMouseover == true` in `ForeverBlock.lua`), daarom noemt de regel de schakelaar. Aquatic staat er niet bij: niet getest. Alle talen, vertalingen van ons.
 - **Robs reload** (via Sparring 28-12): *"Ik heb een reload gedaan, alles werkt zoals we het verwacht hebben."* GEMETEN: de SavedVariables van Forever zijn van 28 dec 11:25, na commit eafb4a6 (11:20); die van Midnight
   van 24 dec. Dus Forever is gezien, Midnight nog niet.
-- **Verzamelplekken voor de release**: proefrun van `build_gather_seed` geeft 179 plekken op 10 kaarten. Nog NIET geschreven: de kop van het script zegt "only at a release,
-  on Rob's release go". Bij de go: `run build_gather_seed --write`, na een laatste `/reload` in Forever.
+- **Verzamelplekken**: geschreven met `run build_gather_seed --write` na Robs go: 179 plekken op 10 kaarten, gelijk aan 6.1.0.
 - Releasetekst: bij City of Dalaran alleen "On Horde, the boss guide says which key ..."; op Alliance weten we het niet zeker.
-- `/reload` is genoeg. Geen tag, geen versienummer.
+- `/reload` is genoeg.
 
-## ▶▶▶ 28 dec (Bouwchat 28-12) — kerstversiering weg, nieuwjaar blijft (beide spellen, alleen op main)
+## ▶▶▶ 28 dec (Bouwchat 28-12) — kerstversiering weg, nieuwjaar blijft (beide spellen, zit in 6.2.0)
 - Rob via Sparring 28-12, gedicteerd: *"Wat ik graag wil bij deze update, is dat onze kerstversiering verdwijnt met de sneeuw en dergelijke, want kerstmis is
   voorbij. We laten alleen maar het nieuwjaar, vuurwerk en dergelijke erin staan."*
 - **GEBOUWD** in `WinterTheme.lua` (`InSeason`): muts, hulst, lint en sneeuw alleen nog van 15 t/m 26 december; volgend jaar vanzelf terug. De dag 26 december
@@ -33,7 +41,7 @@
   foto's (gezien door Sparring, niet door mij): `/mh dungeons quests blackmaw`, het testkaartje op level 31, en de bronregel bij Warrior Protection en Druid beer.
   Van de gouden rand in CharacterScape is geen foto. Niet getest: de npc-plekken, het echte kaartje bij een level-up, de rand bij een echt vrij punt.
 
-## ▶▶▶ 28 dec (Bouwchat 28-12) — acht talentvolgordes van een andere bron, Demonology weg (alleen op main)
+## ▶▶▶ 28 dec (Bouwchat 28-12) — acht talentvolgordes van een andere bron, Demonology weg (zit in 6.2.0)
 - Rob via Sparring 28-12: *"Ik volg je advies"* (op: acht volgordes overzetten naar classicwowforever.com, en Demonology voorlopig weghalen).
 - **Overgezet** in `ForeverTalentNext.lua`: Holy Paladin, Discipline, Restoration Druid, Protection Warrior, Elemental, Marksmanship, Survival, Assassination.
   Bron: Garazon, 23 dec 2026, CC BY 4.0. Naam, link, licentie en "adapted" staan in `source` (functie `CWF`), dus onderaan de pagina Talents en in `/mh talent`; ook in
@@ -62,7 +70,7 @@
   in het zichtbare deel alleen aanhalingstekens, ongeveer 1000 regels NIET gezien (Horde levelling netto 111 regels korter).
 - Release: nog geen go. De keuze over de talentvolgordes is gemaakt en gebouwd (blok hierboven). Wacht op Robs tests, versienummer, Beta of iedereen, en zijn letterlijke go.
 
-## ▶▶▶ 27 dec (Bouwchat 27-12) — bouwwerk, alleen op main (Rob via Sparring 27-12: volgorde B, A, daarna talenten vindbaar)
+## ▶▶▶ 27 dec (Bouwchat 27-12) — bouwwerk, zit in 6.2.0 (Rob via Sparring 27-12: volgorde B, A, daarna talenten vindbaar)
 - **B, tip "geen ! bij de class-questgever" GEBOUWD** (*"Door eerst B ma en dan door naar A."*). `HiddenLine` in `ForeverClassQuests.lua`: alleen als de
   stap "haal de quest" is, `C_Minimap.IsTrackingHiddenQuests()` false zegt en `C_QuestLog.IsQuestTrivial(id)` true. Kan de client iets niet zeggen,
   dan zwijgt hij; `/mh classquest` zegt waarom. Tekst `FCQ_HIDDEN_FMT` (vertalingen van ons; de filternaam komt uit de client). GEMETEN in Blizzards

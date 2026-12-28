@@ -26,7 +26,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Vuurwerkgeluid bij nieuwjaar (beide spellen; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec · wacht op Robs test
+### Vuurwerkgeluid bij nieuwjaar (beide spellen; Rob, 28 dec) — ✅ AF · GEBOUWD 28 dec · Rob: "getest en gehoord, mooi" · in 6.2.0
 - Rob via Sparring 28-12, gedicteerd: *"Bij het vuurwerk kunnen we daar ook echt vuurwerkgeluid hebben. Op zich is dat leuk, niet noodzakelijk, maar het zou wel leuk zijn."*
 - Eén knal per ronde, een geluid uit het spel zelf (SoundKit 9983). Niet bij een level-up. Test: TESTLIJST "28 dec (vuurwerkgeluid ...)".
 - Spel: M+F · Voor wie: N+V (AFGELEID).
@@ -3948,7 +3948,7 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
 - Bron:          ochtendronde 27 dec (ze stonden wel in HandyNotes: WoW Forever v8, niet in MH)
 - Rob zegt:      JA, 27 dec 2026, via Sparring 27-12, letterlijk: *"ik volg je advies op."* (vraag: "Zullen we die toevoegen?
                  Mijn advies is ja, nadat de Bouwchat ze op Wowhead heeft nagekeken.")
-- Stand:         GEBOUWD 27 dec, alleen op main, niet in het spel gezien. Naam, level en plek van Wowhead Forever (GEMETEN):
+- Stand:         GEBOUWD 27 dec, in 6.2.0, niet in het spel gezien. Naam, level en plek van Wowhead Forever (GEMETEN):
                  npc 10820, level 60 elite, Eastern Plaguelands 34.4, 20.8; npc 1849, level 58, Western Plaguelands 62.0, 59.4.
 
 ### Forever: de schakelaar van "Do this now" ook in het MH-venster
@@ -3958,7 +3958,7 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
 - Bron:          Rob, 27 dec 2026: het venstertje was bij hem weg en hij vond de schakelaar niet
 - Bouwt op:      `Modules/ForeverOverview.lua` (Quiet helpers) en `Modules/ForeverDoNow.lua`
 - Rob zegt:      JA, 27 dec 2026, via Sparring 27-12, letterlijk: *"Ja, het is handig. Die kunnen we ook in het venster zetten bij de settings"*
-- Stand:         GEBOUWD 27 dec, alleen op main, niet in het spel gezien. Bovenaan Quiet helpers, met "keep it up in a fight" eronder.
+- Stand:         GEBOUWD 27 dec, in 6.2.0, niet in het spel gezien. Bovenaan Quiet helpers, met "keep it up in a fight" eronder.
 
 ### Forever: "staat er geen ! bij de class-questgever? Zet laag-level quests aan"
 - Voor wie:      allebei (wie een class quest liet liggen en doorlevelde)
@@ -3984,7 +3984,7 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
                  Positieve controle zelfde ronde: `Tome of Divinity|1786` vindt 3 hits in `ForeverClassQuests.lua`,
                  `Minimap\\Tracking` vindt `ForeverDoNow.lua:1351`. Uitkomst: bestaat niet.
 - Rob zegt:      JA, 27 dec 2026, via Sparring 27-12, letterlijk (gedicteerd): *"Door eerst B ma en dan door naar A."* (dit is B)
-- Stand:         GEBOUWD 27 dec, alleen op main, niet in het spel gezien. De tip staat bij de class quest zelf (kaartje, Do this now,
+- Stand:         GEBOUWD 27 dec, in 6.2.0, niet in het spel gezien. De tip staat bij de class quest zelf (kaartje, Do this now,
                  pagina Class quests) en alleen als de client zegt dat het filter uit staat EN dat de quest grijs is. Hij zegt "kan",
                  nooit dat dit de oorzaak is. `/mh classquest` print de beslissing en de reden.
 
@@ -3998,13 +3998,13 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
 - Bouwt op:      `Modules/ForeverTalentNext.lua` (ORDERS, de regel in Do this now, de gouden rand) en `Modules/ForeverDirection.lua`
 - Rob zegt:      JA, 27 dec 2026, via Sparring 27-12, letterlijk: *"Ja, dat is een goed idee. Laten we het doen."* (vraag: "Zal ik de
                  Bouwchat na B en A deze drie stappen laten bouwen, met het kaartje bij een nieuw level standaard aan?")
-- Stand:         27 dec stap 1 (pagina Talents), stap 2 (kaartje) en de eerlijke regel GEBOUWD, alleen op main, niet in het spel gezien.
-                 Stap 3 GEBOUWD, ook alleen op main: negen volgordes erbij (Fury, Marksmanship, Survival, Assassination, Arcane, Fire,
+- Stand:         27 dec stap 1 (pagina Talents), stap 2 (kaartje) en de eerlijke regel GEBOUWD, in 6.2.0, niet in het spel gezien.
+                 Stap 3 GEBOUWD, ook in 6.2.0: negen volgordes erbij (Fury, Marksmanship, Survival, Assassination, Arcane, Fire,
                  Demonology, Holy Paladin, Discipline). 27 dec ook Subtlety (Wowhead; Rob stuurde zelf
                  foto's van de pagina) en Elemental (eerst Elemental; advies van Sparring, geen eigen zin van Rob, terug te draaien). 28 dec acht volgordes van
                  classicwowforever.com en Demonology weg (Rob via Sparring 28-12: *"Ik volg je advies"*): 26 van de 27 hebben er een.
                  De gouden rand in het talentvenster (gebouwd 14 dec) zag Rob niet: *"Nee, de glow-test werkt niet. Ik zie ervan niks glow"*
                  (27 dec, via Sparring 27-12). 27 dec dikker gemaakt en boven het venster gelegd. Daarna Rob: *"die werkt"*
                  (27 dec, via Sparring 27-12, foto, testmodus). Oorzaak van de oude niet bewezen. Open: de rand bij een echt vrij punt (level 32, Druid).
-                 27 dec ook voor CharacterScape GEBOUWD, alleen op main, niet in het spel gezien (Rob, via Sparring 27-12, gedicteerd: *"Kunnen we
+                 27 dec ook voor CharacterScape GEBOUWD, in 6.2.0, niet in het spel gezien (Rob, via Sparring 27-12, gedicteerd: *"Kunnen we
                  het ook niet zo bouwen dat het bij CharacterScape, die AddOn, ook werkt? Want ik heb in principe het altijd aanstaan."*)
