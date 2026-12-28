@@ -528,7 +528,7 @@ local function WhoFor(token)
 	return cls
 end
 
---- 28 Dec 2026 (Rob via Sparring 28-12: "Ik volg je advies"): the SHORT wording of WhoFor, only for the "not better" line
+--- 28 Dec 2026 (Rob via Sparring 28-12: "Ik volg je advies"): the SHORT wording of WhoFor, only for the lines
 --- beside a loot roll: "as a bear tank", "as a Frost Mage", "as a Druid" (no direction). The tooltip keeps WhoFor.
 local function AsWho(token)
 	local band, tree
@@ -550,6 +550,16 @@ local function AsWho(token)
 	return (text:gsub("^as a ([AEIOU])", "as an %1")) -- English only: "as an Arms Warrior"
 end
 
+-- 28 Dec 2026 (Rob via Sparring 28-12: "ja"): true only while ns.ForeverGearTipTextShort runs (the loot roll): the green and
+-- the "about equal" line then say AsWho between the brackets. Everyone else gets the full reason, as before.
+local shortWho = false
+local function WhyFor(token, key)
+	if shortWho then
+		return AsWho(token)
+	end
+	return ns:L(key):format(WhoFor(token))
+end
+
 --- 26 Nov 2026: the "about equal" line: every stat that changes (also the ones MH does not weigh for this role, like
 --- Intellect for a Feral Druid: you see what you give up), Armor and weapon damage.
 local SIDE_STATS = { "STRENGTH", "AGILITY", "STAMINA", "INTELLECT", "SPIRIT" }
@@ -565,7 +575,7 @@ local function SideText(row, token)
 	if row.darm and row.darm ~= 0 then
 		parts[#parts + 1] = ("%+d %s"):format(row.darm, (type(ARMOR) == "string" and ARMOR) or "Armor")
 	end
-	return ns:L("FGEAR_SIDE_FMT"):format(table.concat(parts, ", "), ns:L("FQH_WHY_MAIN_FMT"):format(WhoFor(token)))
+	return ns:L("FGEAR_SIDE_FMT"):format(table.concat(parts, ", "), WhyFor(token, "FQH_WHY_MAIN_FMT"))
 end
 
 --- "+3 Strength, +12 Armor" and the reason, for a row { stats, worn, ds, dsta, darm }. Shared by the quest hint and
@@ -619,7 +629,7 @@ local function Explain(row, main, stamTie, token)
 		if row.ds == 0 and row.dsta == 0 then
 			why = (row.ddps and row.ddps >= 0.05) and ns:L("FQH_WHY_DPS") or ns:L("FQH_WHY_ARMOR")
 		else
-			why = ns:L("FQH_WHY_MAIN_FMT"):format(WhoFor(token))
+			why = WhyFor(token, "FQH_WHY_MAIN_FMT")
 		end
 	else
 		-- 6 Dec 2026 (controleronde B G1/G3): with `minor` stats, "no stat difference" only when NO stat changes at all
@@ -636,9 +646,9 @@ local function Explain(row, main, stamTie, token)
 		if not statDiff and not spellDiff then
 			why = (row.ddps and row.ddps >= 0.05) and ns:L("FQH_WHY_DPS") or ns:L("FQH_WHY_ARMOR")
 		elseif mainDiff > 1e-6 and row.ds > 0 then
-			why = ns:L("FQH_WHY_MAIN_FMT"):format(WhoFor(token))
+			why = WhyFor(token, "FQH_WHY_MAIN_FMT")
 		else
-			why = ns:L("FQH_WHY_MINOR_FMT"):format(WhoFor(token))
+			why = WhyFor(token, "FQH_WHY_MINOR_FMT")
 		end
 	end
 	return parts, why
@@ -1367,6 +1377,17 @@ function ns.ForeverGearTipText(link)
 	-- ForeverWear.lua): the inventory slot it would replace (the weaker ring, the empty off-hand ...), for "Wear it".
 	-- 6th (25 Nov 2026): " You lose the enchant …" or "", for the pickup notice.
 	return ns:L("FGEAR_TIP_FMT"):format(gains, why) .. lose, nil, gains, why, row.worn and row.worn.slot, lose
+end
+
+--- The same verdict and the same 10 returns, with the short reason: only for the line beside a loot roll.
+function ns.ForeverGearTipTextShort(link)
+	shortWho = true
+	local res = { pcall(ns.ForeverGearTipText, link) }
+	shortWho = false
+	if not res[1] then
+		error(res[2], 0)
+	end
+	return unpack(res, 2, 11)
 end
 
 --- 14 Dec 2026 (Feral bear, option C; Rob via Sparring 14-12: "Anders zien A en C goed uit voor mij"): the same verdict

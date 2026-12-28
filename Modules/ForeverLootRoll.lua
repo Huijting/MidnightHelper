@@ -6,7 +6,8 @@ local _, ns = ...
 	Rob, 28 Dec 2026 (via Sparring 28-12, idea 2, his "alleen 2"): "Hulp bij loot rolls. Bij het dobbelvenster staat dan
 	'beter dan wat je draagt' of 'niet voor jouw class'." The verdict is the one the item tooltip already gives
 	(ns.ForeverGearTipText, ForeverQuestHint.lua; "a … can never use this", ForeverItemTips.lua), so the two never disagree.
-	New here is only that "not better" and "MH can't judge this" are said out loud: at a roll silence tells you nothing.
+	New here is only that "not better" and "MH can't judge this" are said out loud (at a roll silence tells you nothing),
+	and that the reason between the brackets is short: "as a bear tank" (ns.ForeverGearTipTextShort).
 
 	MH never rolls and presses nothing. It does not hook or write to Blizzard's frames: while a roll is open it looks a few
 	times per second which roll windows are on screen (their .rollID) and puts its own frame beside them.
@@ -95,10 +96,10 @@ local function Verdict(link)
 	if not ok or not name then
 		return "wait", nil, "item not loaded"
 	end
-	if not ns.ForeverGearTipText then
+	if not ns.ForeverGearTipTextShort then
 		return "quiet", nil, "gear check not loaded"
 	end
-	local text, why, _, _, _, _, side, spellsLost, enchCost, notBetter = ns.ForeverGearTipText(link)
+	local text, why, _, _, _, _, side, spellsLost, enchCost, notBetter = ns.ForeverGearTipTextShort(link)
 	why = text and "better" or tostring(why)
 	if why:find("^not gear") or equipLoc == "INVTYPE_BODY" then
 		return "quiet", nil, "not gear MH judges (" .. tostring(equipLoc) .. ")"

@@ -32,6 +32,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Een korte regel naast elk dobbelvenster, hetzelfde oordeel als de tooltip. Kan MH het niet beoordelen, dan zegt het dat. MH dobbelt nooit zelf. Standaard aan (advies van Sparring),
   eigen schakelaar. Test: TESTLIJST "28 dec (oordeel naast het dobbelvenster)".
 - 28 dec, na Robs foto: de regel "niet beter" is korter, "(as a bear tank)" in plaats van "(main stats for a Druid, Feral Combat: bear (tank))". Rob, via Sparring 28-12: *"Ik volg je advies."* Gebouwd, wacht op zijn test.
+- 28 dec, daarna: ook de groene en de gele regel naast het dobbelvenster kort; de tooltip houdt de lange uitleg. Rob, via Sparring 28-12: *"ja"*. Gebouwd, wacht op zijn test.
 - Spel: F · Voor wie: N+V (AFGELEID).
 
 ### Vuurwerkgeluid bij nieuwjaar (beide spellen; Rob, 28 dec) — ✅ AF · GEBOUWD 28 dec · Rob: "getest en gehoord, mooi" · in 6.2.0

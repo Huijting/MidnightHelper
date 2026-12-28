@@ -42,6 +42,8 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
       what you wear (main stats for a Druid, Feral Combat: bear (tank))" staat links ernaast, twee regels, past. NIET gezien: groen, rood, "kan niet beoordelen", de tooltip ernaast, een echte roll.
       Rob, 28 dec, op de vraag van Sparring of het stuk tussen haakjes korter moet: "Ik volg je advies." Gedaan, zie de volgende regel.
 - [ ] ALLEEN, `/reload` is genoeg: typ nog eens `/mh roll test`. De grijze regel is korter: "MH: not better than what you wear (as a bear tank)." Andere classes: "as a Frost Mage", "as an Arms Warrior". Zo goed?
+- [ ] Zelfde test, ook `/reload`: de groene regel ("MH: +4 Strength over what you wear (as a bear tank).") en de gele ("about equal to what you wear: ... (as a bear tank). No need to swap. ...") zijn nu ook kort. Ga met je muis over
+      hetzelfde item in je tas: de tooltip houdt de lange uitleg ("main stats for a Druid, ..."). Klopt dat? (Groen of geel zie je alleen als er zo'n item in je tas zit.)
 - [ ] ALLEEN: ga met je muis over hetzelfde item in je tas. Zegt de tooltip hetzelfde? (Bij "niet beter" zegt de tooltip niets, dat klopt.)
 - [ ] IN EEN GROEP, dungeon: er valt gear en het dobbelvenster komt onderin beeld. Staat links ernaast een regel van MH? Verdwijnt die als je hebt gekozen? Kun je alle knoppen nog gewoon indrukken?
 - [ ] IN EEN GROEP: gebeurt het ook goed als het gevecht nog bezig is, en als er twee of meer items tegelijk komen?

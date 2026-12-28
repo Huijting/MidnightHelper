@@ -17,7 +17,10 @@
 - **Robs foto, 28 dec** (via Sparring, zonder tekst, dus nog geen goedkeuring): de grijze regel staat netjes naast twee nepvensters en past. Groen, rood, "kan niet beoordelen" en een echte roll zijn niet gezien.
 - **Kortere regel GEBOUWD, zelfde dag.** Sparring vroeg: *"Zal ik de Bouwchat de regel laten inkorten tot 'MH: not better than what you wear (as a bear tank).'?"* Rob: *"Ik volg je advies."* Alleen de regel
   "niet beter" (`FROLL_NO_FMT`): `AsWho` in `ForeverQuestHint.lua` met `FROLL_AS_FMT`, `_TREE_FMT`, `_BEAR`, `_CAT`, 8 talen (vertalingen van ons; esMX heeft geen eigen regel nodig). Zonder richting: "as a Druid".
-  De tooltip, groen en "ongeveer gelijk" houden de lange tekst (`WhoFor`): daar ging Robs ja niet over. Offline: 368 controles goed (elke class, elke richting, elke taal). `/reload` is genoeg.
+  Offline: 368 controles goed (elke class, elke richting, elke taal). `/reload` is genoeg.
+- **Groen en geel ook kort, zelfde dag.** Sparring vroeg: *"Zal ik de Bouwchat de groene en gele regel naast het dobbelvenster ook laten inkorten?"* Rob: *"ja"*. `ns.ForeverGearTipTextShort` (alleen `ForeverLootRoll.lua`
+  roept die aan) zet de korte reden aan. De tooltip, quest-beloning, Wear it en de pickup-melding houden de lange tekst (`WhoFor`): offline vergeleken met de vorige commit, alle 10 returnwaarden gelijk (5049 controles
+  goed). Ook "de extra stats wegen zwaarder voor ..." wordt naast het dobbelvenster kort; "meer armor/DPS, geen verschil in stats" bleef. Niet in het spel gezien. `/reload` is genoeg.
 
 ## ▶▶▶ 28 dec (Bouwchat 28-12) — RELEASE 6.2.0 (tag v6.2.0)
 - Robs go, via Sparring 28-12, letterlijk: *"ik heb het geluid al getest en gehoord, mooi, dus bij deze een GO voor een release"*. Gewone release, geen beta. Het nummer en "alle spelers" stonden in de vraag van Sparring.
