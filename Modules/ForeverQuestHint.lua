@@ -528,6 +528,28 @@ local function WhoFor(token)
 	return cls
 end
 
+--- 28 Dec 2026 (Rob via Sparring 28-12: "Ik volg je advies"): the SHORT wording of WhoFor, only for the "not better" line
+--- beside a loot roll: "as a bear tank", "as a Frost Mage", "as a Druid" (no direction). The tooltip keeps WhoFor.
+local function AsWho(token)
+	local band, tree
+	if ns.GetForeverDirection then
+		local ok, b, t = pcall(ns.GetForeverDirection)
+		if ok and b and type(t) == "string" and t ~= "" then
+			band, tree = b, t
+		end
+	end
+	if token == "DRUID" and (forcedAs or band == 2) then
+		local bear = forcedAs == "bear"
+		if not forcedAs and ns.ForeverFeralBear then
+			bear = ns.ForeverFeralBear()
+		end
+		return ns:L(bear and "FROLL_AS_BEAR" or "FROLL_AS_CAT")
+	end
+	local text = ns:L(tree and "FROLL_AS_TREE_FMT" or "FROLL_AS_FMT")
+		:gsub("<(%a+)>", { class = ClassName(token), tree = tree })
+	return (text:gsub("^as a ([AEIOU])", "as an %1")) -- English only: "as an Arms Warrior"
+end
+
 --- 26 Nov 2026: the "about equal" line: every stat that changes (also the ones MH does not weigh for this role, like
 --- Intellect for a Feral Druid: you see what you give up), Armor and weapon damage.
 local SIDE_STATS = { "STRENGTH", "AGILITY", "STAMINA", "INTELLECT", "SPIRIT" }
@@ -1266,7 +1288,7 @@ function ns.ForeverGearTipText(link)
 		if GetInventoryItemLink and GetInventoryItemLink("player", slot) == link then
 			-- 10th return, see below. Two slots (ring, one-hand weapon): a second one could still be better, so not certain.
 			return nil, "you wear it", nil, nil, nil, nil, nil, nil, nil, #slots == 1
-				and ns:L("FROLL_NO_FMT"):format(ns:L("FQH_WHY_MAIN_FMT"):format(WhoFor(Token()))) or nil
+				and ns:L("FROLL_NO_FMT"):format(AsWho(Token())) or nil
 		end
 	end
 	local token = Token()
@@ -1336,7 +1358,7 @@ function ns.ForeverGearTipText(link)
 			(unk and curSpellW > 0) and ("; spell line MH does not weigh here: " .. unk) or ""),
 			nil, nil, nil, nil, (row.side and not enchCost) and SideText(row, token) or nil, nil,
 			enchCost and ns:L("FGEAR_ENCH_COST_FMT"):format(enchCost) or nil,
-			sure and ns:L("FROLL_NO_FMT"):format(ns:L("FQH_WHY_MAIN_FMT"):format(WhoFor(token))) or nil
+			sure and ns:L("FROLL_NO_FMT"):format(AsWho(token)) or nil
 	end
 	local parts, why = Explain(row, main, stamTie, token)
 	local gains = table.concat(parts, ", ")

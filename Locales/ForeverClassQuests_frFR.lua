@@ -3048,10 +3048,14 @@ for k, v in pairs({
 	FTCARD_BTN = "Tout l'ordre",
 	FTCARD_SW = "Carte avec ton prochain talent à un nouveau niveau",
 	FTCARD_SW_DESC = "À un nouveau niveau, une petite carte dit dans quel talent va ton nouveau point, d'après l'ordre de la voie que tu as choisie. Seulement si tu as vraiment un point non utilisé, et jamais en combat ou dans un donjon : elle attend alors. Elle disparaît quand tu dépenses le point. Désactivé : pas de carte.",
-	-- 28 Dec 2026: the verdict beside a loot roll window (ForeverLootRoll.lua). %s = FQH_WHY_MAIN_FMT. Our own translation, not reviewed by a native speaker.
+	-- 28 Dec 2026: the verdict beside a loot roll window (ForeverLootRoll.lua). %s = one of the FROLL_AS_ texts. Our own translation, not reviewed by a native speaker.
 	FROLL_SW = "Avis à côté d'un jet de butin",
 	FROLL_SW_DESC = "Quand ton groupe lance les dés pour une pièce d'équipement, une petite ligne à côté de la fenêtre du jet la compare à ce que tu portes : meilleure, à peu près pareille, pas meilleure, ou jamais pour ta classe. C'est le même avis que dans l'infobulle de l'objet. Si MH ne peut pas juger un objet, il le dit. MH ne lance jamais les dés pour toi. Désactivé : pas de ligne.",
 	FROLL_NO_FMT = "MH: pas mieux que ce que tu portes (%s).",
+	FROLL_AS_FMT = "en tant que <class>",
+	FROLL_AS_TREE_FMT = "en tant que <class>, <tree>",
+	FROLL_AS_BEAR = "en ours tank",
+	FROLL_AS_CAT = "en chat",
 	FROLL_NO_EFFECT = "Il y a aussi un effet spécial, et MH ne les compte pas tous.",
 	FROLL_RED = "MH: tu ne peux pas utiliser ceci pour l'instant. La ligne rouge de l'infobulle dit pourquoi.",
 	FROLL_UNSURE = "MH: impossible de juger cet objet pour toi. Regarde son infobulle.",

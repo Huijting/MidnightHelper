@@ -13,7 +13,11 @@
   /reload, `ns.db.foreverRollLog`); `/mh roll test` = 20 seconden nepvensters met gear uit de tas, door dezelfde deur. 8 talen, vertalingen van ons; esMX zegt "tiro" (GEMETEN, GlobalStrings).
 - GEMETEN: Blizzards broncode (branch forever): `GroupLootFrame1-4` en `GamepadGroupLootRollFrame` hebben `.rollID`, en de knoppen zijn gewone knoppen, geen beveiligde. In Robs opgeslagen
   data van dungeons staat een leesbare itemlink bij echte rolls. Offline test: 35 controles goed (o.a. vijf rolls tegelijk, geheime link, later geladen item, switch uit, na een reload).
-- AFGELEID: dat het in een gevecht goed gaat. NIET GEMETEN: de itemlink in een raid (is die geheim, dan toont MH niets en zegt `/mh roll` dat), en hoe het er in het spel uitziet.
+- AFGELEID: dat het in een gevecht goed gaat. NIET GEMETEN: de itemlink in een raid (is die geheim, dan toont MH niets en zegt `/mh roll` dat).
+- **Robs foto, 28 dec** (via Sparring, zonder tekst, dus nog geen goedkeuring): de grijze regel staat netjes naast twee nepvensters en past. Groen, rood, "kan niet beoordelen" en een echte roll zijn niet gezien.
+- **Kortere regel GEBOUWD, zelfde dag.** Sparring vroeg: *"Zal ik de Bouwchat de regel laten inkorten tot 'MH: not better than what you wear (as a bear tank).'?"* Rob: *"Ik volg je advies."* Alleen de regel
+  "niet beter" (`FROLL_NO_FMT`): `AsWho` in `ForeverQuestHint.lua` met `FROLL_AS_FMT`, `_TREE_FMT`, `_BEAR`, `_CAT`, 8 talen (vertalingen van ons; esMX heeft geen eigen regel nodig). Zonder richting: "as a Druid".
+  De tooltip, groen en "ongeveer gelijk" houden de lange tekst (`WhoFor`): daar ging Robs ja niet over. Offline: 368 controles goed (elke class, elke richting, elke taal). `/reload` is genoeg.
 
 ## ▶▶▶ 28 dec (Bouwchat 28-12) — RELEASE 6.2.0 (tag v6.2.0)
 - Robs go, via Sparring 28-12, letterlijk: *"ik heb het geluid al getest en gehoord, mooi, dus bij deze een GO voor een release"*. Gewone release, geen beta. Het nummer en "alle spelers" stonden in de vraag van Sparring.

@@ -38,6 +38,10 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 ## 28 dec (oordeel naast het dobbelvenster) — FOREVER, eerst het spel HERSTARTEN (nieuw bestand)
 - [ ] ALLEEN: stop wat gear in je tas en typ `/mh roll test`. In het midden staan 20 seconden lang tot vier nepvensters met een item. Links ernaast staat per item een kleine regel, zoals
       "MH: +4 Strength ..." (groen), "MH: niet beter dan wat je draagt ..." (grijs) of "MH: een Druid kan dit nooit gebruiken." (rood). Past de tekst, en is het duidelijk?
+      👀 Robs foto, 28 dec (via Sparring 28-12; foto zonder tekst, dus nog GEEN goedkeuring): twee nepvensters (Fishing Pole, Skinning Knife), Engelse client. De grijze regel "not better than
+      what you wear (main stats for a Druid, Feral Combat: bear (tank))" staat links ernaast, twee regels, past. NIET gezien: groen, rood, "kan niet beoordelen", de tooltip ernaast, een echte roll.
+      Rob, 28 dec, op de vraag van Sparring of het stuk tussen haakjes korter moet: "Ik volg je advies." Gedaan, zie de volgende regel.
+- [ ] ALLEEN, `/reload` is genoeg: typ nog eens `/mh roll test`. De grijze regel is korter: "MH: not better than what you wear (as a bear tank)." Andere classes: "as a Frost Mage", "as an Arms Warrior". Zo goed?
 - [ ] ALLEEN: ga met je muis over hetzelfde item in je tas. Zegt de tooltip hetzelfde? (Bij "niet beter" zegt de tooltip niets, dat klopt.)
 - [ ] IN EEN GROEP, dungeon: er valt gear en het dobbelvenster komt onderin beeld. Staat links ernaast een regel van MH? Verdwijnt die als je hebt gekozen? Kun je alle knoppen nog gewoon indrukken?
 - [ ] IN EEN GROEP: gebeurt het ook goed als het gevecht nog bezig is, en als er twee of meer items tegelijk komen?
