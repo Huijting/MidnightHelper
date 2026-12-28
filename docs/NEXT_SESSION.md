@@ -1,5 +1,20 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 28 dec (Bouwchat 28-12) — kerstversiering weg, nieuwjaar blijft (beide spellen, alleen op main)
+- Rob via Sparring 28-12, gedicteerd: *"Wat ik graag wil bij deze update, is dat onze kerstversiering verdwijnt met de sneeuw en dergelijke, want kerstmis is
+  voorbij. We laten alleen maar het nieuwjaar, vuurwerk en dergelijke erin staan."*
+- **GEBOUWD** in `WinterTheme.lua` (`InSeason`): muts, hulst, lint en sneeuw alleen nog van 15 t/m 26 december; volgend jaar vanzelf terug. De dag 26 december
+  is de invulling van Sparring, niet Robs woorden. Klokje, vuurwerk en `/mh xmas test` zijn niet aangeraakt. `WINTER_SW_DESC` aangepast in alle talen (van ons),
+  ook de tekst van `/mh xmas`. De Winter Veil-gids en de Codex-kaart blijven t/m 2 januari: dat is het feest van het spel zelf.
+- GEMETEN, offline met een nepklok: 14 dec uit, 15, 25 en 26 dec aan, 27, 28 en 31 dec en 1 jan uit; om 0:00 op 27 dec gaat het vanzelf uit; op 31 dec het klokje
+  vanaf 22:00 en om 0:00 één keer het vuurwerk. Met de oude regel faalt dezelfde test. NIET GEMETEN: in het spel. `/reload` is genoeg.
+- Wie 6.1.0 heeft, houdt de versiering tot en met 2 januari, tenzij er eerder een nieuwe versie uitkomt.
+- ⚠️ `CHANGELOG_GREET_2026` ("Merry Christmas ...") hoort bij 6.1.0: geef de volgende versie in `Modules/Changelog.lua` geen `greet` met deze sleutel, en neem de
+  groet ook niet over in `RELEASE_NOTES.md`.
+- **Robs test van vandaag** (via Sparring 28-12: *"volgens mij is alles goed: alle punten die we hebben, alle vierde punten"*): vier punten in Forever. Op zijn
+  foto's (gezien door Sparring, niet door mij): `/mh dungeons quests blackmaw`, het testkaartje op level 31, en de bronregel bij Warrior Protection en Druid beer.
+  Van de gouden rand in CharacterScape is geen foto. Niet getest: de npc-plekken, het echte kaartje bij een level-up, de rand bij een echt vrij punt.
+
 ## ▶▶▶ 28 dec (Bouwchat 28-12) — acht talentvolgordes van een andere bron, Demonology weg (alleen op main)
 - Rob via Sparring 28-12: *"Ik volg je advies"* (op: acht volgordes overzetten naar classicwowforever.com, en Demonology voorlopig weghalen).
 - **Overgezet** in `ForeverTalentNext.lua`: Holy Paladin, Discipline, Restoration Druid, Protection Warrior, Elemental, Marksmanship, Survival, Assassination.
@@ -61,13 +76,13 @@
   `addons`. **In het spel gezien** (27 dec, via Sparring 27-12: *"die werkt"*, met foto; Druid, Leader of the Pack, CharacterScape uit). GEMETEN in zijn SV:
   59 van de 60 keer "shown", één keer venster dicht; knop zichtbaar, MEDIUM, level 1549, zelfde schaal als onze rand (0.64), binnen het kader; BlizzMove en
   Polestar aan. Dat verklaart de oude, onzichtbare rand niet; niet verder gezocht. OPEN: de rand bij een echt vrij punt (level 32 op de Druid, samen met NOW en het kaartje).
-- **Dezelfde rand op de talentpagina van CharacterScape: GEBOUWD, niet in het spel gezien** (Rob via Sparring 27-12: *"Kunnen we het ook niet zo bouwen dat het
+- **Dezelfde rand op de talentpagina van CharacterScape: GEBOUWD; Rob 28 dec in testmodus: "alles goed", zonder foto** (Rob via Sparring 27-12: *"Kunnen we het ook niet zo bouwen dat het
   bij CharacterScape, die AddOn, ook werkt? Want ik heb in principe het altijd aanstaan."*). Zelfde tekencode en test (`UpdateTalentGlow`). GEMETEN in hun code (map
   `CharacterForever`, 0.17.1): de pagina heeft geen globale naam, dus `ScapePage` zoekt onder `CharacterFrame` naar `.key == "talents"` met `.specTabs`; elke talentknop
   heeft `.node.ID`. Alleen lezen, niets aan hun addon, geen code overgenomen. Staat hun addon uit of verandert die, dan geen rand; `/mh talent glow` zegt waarom (regel
   "CharacterScape: ..."). In een gevecht weg, ook in hun losse gevechtsvenster. Blizzards eigen venster gaat voor. Probe: veld `scape`. Offline getest met een
   nagemaakte pagina; dat zegt niets over de echte client.
-- **Ontbrekende dungeonquests GEBOUWD, niet in het spel gezien** (Rob via Sparring 27-12, gedicteerd: *"ik wil dan graag wel de ontbrekende Dunsikwest toevoegen"*).
+- **Ontbrekende dungeonquests GEBOUWD; het venster van Blackmaw is in het spel gezien (28 dec), de npc-plekken niet** (Rob via Sparring 27-12, gedicteerd: *"ik wil dan graag wel de ontbrekende Dunsikwest toevoegen"*).
   Nieuw bestand `Modules/ForeverDungeonQuestsOwn.lua` (met de hand; laadt na het gegenereerde Data-bestand en vult dat aan, dus een nieuwe run van
   `build_dungeon_quests` gooit niets weg). 53 rijen: Alcaz 15, Blackmaw 24, Shaper's Terrace 6, Razorfen Downs 2, Uldaman 2, Maraudon 3, Krol'dok 1 (Eye of Mugg had
   geen questgever en stond ten onrechte op "binnen"). Bronnen: Wowhead, warcraft.wiki.gg, outof.games en gidsen, niets uit Zygor; ronde A en een losse ronde B
@@ -976,7 +991,7 @@ Robs letterlijke go.
   *"en de kerst sfeer is goed"*). NIEUW `Modules/WinterTheme.lua` (beide toc's, na LevelUpFireworks) + `Media/Winter/*.tga`
   (7 bestanden, gekopieerd uit de kluis E:\ComfyMCP\mh_kerst\00_KLUIS_goedgekeurd via scratch kerst_tga.py; TGA met
   oorsprong linksboven zoals Addon_Icon.tga, teruggelezen = de PNG, GEMETEN).
-  A winterjasje 15 dec-2 jan (pc-datum, zoals de Codex-kaart): muts-logo (ns.MHLogoPath; UI.lua titel, Broker
+  A winterjasje 15 dec-2 jan (⚠️ sinds 28 dec t/m 26 dec, zie bovenaan; pc-datum, zoals de Codex-kaart): muts-logo (ns.MHLogoPath; UI.lua titel, Broker
   minimap), hulst + lint ACHTER het hoofdvenster (ns.WinterDecorate in UI.lua en ForeverOverview.lua: alleen het deel
   buiten de rand zichtbaar), sneeuw 5 px onder de knoptekst (ns.WinterSnowButton: Midnight ns.tabButtons, Forever
   S.Button). B aftellen: 31 dec vanaf 22:00 PC-klok (bewust niet de realmklok), klokje MidnightHelperNewYearClock

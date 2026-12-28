@@ -3035,7 +3035,7 @@ function ns:EnsureMainUI()
 	titleIcon:SetSize(24, 24)
 	titleIcon:SetTexture("Interface\\AddOns\\MidnightHelper\\Media\\Addon_Icon")
 	titleIcon:SetPoint("TOPLEFT", titleBar, "TOPLEFT", 12, -(TITLE_BAR_HEIGHT - 24) / 2)
-	-- 20 Dec 2026: the winter coat (WinterTheme.lua) puts the hat logo here and holly around this window, 15 Dec - 2 Jan.
+	-- 20 Dec 2026: the winter coat (WinterTheme.lua) puts the hat logo here and holly around this window, 15 - 26 Dec.
 	ns.MHTitleIcon = titleIcon
 	if ns.MHLogoPath then
 		titleIcon:SetTexture(ns.MHLogoPath())

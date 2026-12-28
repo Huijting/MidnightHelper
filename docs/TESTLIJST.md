@@ -35,10 +35,17 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 28 dec (kerstversiering weg, nieuwjaar blijft) — MIDNIGHT + FOREVER, `/reload` is genoeg
+- [ ] Doe `/reload`. De muts, de hulst, het lint en de sneeuw zijn weg, in Midnight en in Forever.
+- [ ] Typ `/mh xmas test`. Het klokje telt tien tellen af, daarna komen het vuurwerk en "Happy New Year!". Dat hoort hetzelfde te zijn als eerst.
+
 ## 27 dec (ontbrekende dungeonquests) — FOREVER, eerst het spel HERSTARTEN (nieuw bestand)
 - [ ] Typ `/mh dungeons quests alcaz`. Er opent een venster met quests voor Alcaz Prison. Bij een aanloopquest staat op de tweede regel "Aanloop naar: ..."
       (Engels: "Leads to: ..."). Die doe je buiten de dungeon. Quests die nog niet kunnen, staan grijs onder "Later in een reeks".
-- [ ] Typ ook `/mh dungeons quests blackmaw` en `/mh dungeons quests shapers`. Ze hebben nu een lijst. Zijn de namen van de quests en npc's goed?
+- [x] Typ `/mh dungeons quests blackmaw`. Opent het venster met een lijst, en past de tekst?
+      ✅ Rob, 28 dec (via Sparring 28-12): "volgens mij is alles goed". Op zijn foto: "Done already: 0 of 19", 2 quests binnen en 11 onder "Later in a chain". De
+      bovenste rijen staan niet op de foto.
+- [ ] Typ ook `/mh dungeons quests shapers`. Zijn daar, en bij Blackmaw, de namen van de quests en npc's goed?
 - [ ] Alleen als je er level voor hebt (Alcaz 46+, Blackmaw 45+, Shaper's 55+): druk op "Weg" bij een quest. Staat de npc daar, en geeft die de quest?
 - [ ] Alleen als je er toch bent: Demar Brant in Riverglades (66.6,81.0) geeft Eye of Mugg, buiten Krol'dok Stronghold. Klopt dat?
 
@@ -71,11 +78,15 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
       met onderaan de bron. Kun je het talent bij NOW (met een vrij punt) in het spel ook echt kiezen?
 - [ ] (28 dec) Hunter, richting Marksmanship, pagina Talents: Sniper Shot staat in de lijst, bij punt 31 (level 40). De zin dat hij wordt overgeslagen is weg.
       Onderaan staat de bron: Classic WoW Forever, met link en "CC BY 4.0". Past die lange regel netjes op de pagina?
+- [x] (28 dec) Warrior, richting Protection, pagina Talents: de lange bronregel onderaan past. ✅ Rob, 28 dec (via Sparring 28-12): "volgens mij is alles goed".
+      Op zijn foto's: twee regels bij Warrior Protection, en de bron van de Druid (beer) past ook.
 - [ ] (28 dec) Warlock, richting Demonology, pagina Talents: er staat dat MH nog geen volgorde heeft, en dat Affliction en Destruction er wel een hebben. Geen lijst.
       Bij een nieuw level komt er dan ook geen kaartje.
 - [ ] (28 dec) Alleen met een Hunter, richting Survival, op level 25 tot 29: kun je Counterattack dan al kiezen? De gegevens zeggen ja, het spel moet het bewijzen.
 - [ ] Holy Paladin of Discipline Priest: onder level 40 zie je de levelvolgorde (Retribution of Shadow), vanaf 40 de healervolgorde.
-- [ ] Typ `/mh talent card test`. Links op het scherm komt een kaartje "New point: put it in ...". Je kunt het verslepen, en de knop opent de pagina.
+- [x] Typ `/mh talent card test`. Links op het scherm komt een kaartje "New point: put it in ...".
+      ✅ Rob, 28 dec (via Sparring 28-12): "volgens mij is alles goed". Op zijn foto: Leader of the Pack, level 31, de tekst past.
+- [ ] Datzelfde testkaartje: je kunt het verslepen, en de knop opent de pagina Talents. (Niet apart genoemd op 28 dec.)
 - [ ] Ga een level omhoog met een vrij talentpunt. Het kaartje komt vanzelf, na het gevecht en niet in een dungeon. Geef je het punt uit, dan gaat het weg.
       Kwam het niet? Typ `/mh talent card` en stuur een screenshot: daar staat de reden.
 - [x] De gouden rand in het talentvenster, tweede poging (27 dec 's avonds zag Rob niets; de rand is nu dikker en ligt boven het hele venster):
@@ -83,8 +94,10 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
       tellen. Om één talent hoort een dikke gouden rand met een zwarte lijn te knipperen. 4. Doe daarna weer `/reload`, ook als je niets zag: dan
       kan de bouwchat precies lezen wat er gebeurde. Zie je hem wel: ligt hij goed om het talent, en zit hij nergens in de weg?
       ✅ 27 dec, Rob (via Sparring 27-12): "die werkt". Zijn foto toont de rand om Leader of the Pack op de Druid. Testmodus, CharacterScape uit.
-- [ ] De gouden rand in CharacterScape: zet CharacterScape aan en doe `/reload`. Typ `/mh talent glow test`. Open binnen een minuut de talenten in
-      het venster van CharacterScape. Om één talent hoort dezelfde gouden rand te knipperen. Klik ook een andere pagina aan (spellbook): dan is hij weg.
+- [x] De gouden rand in CharacterScape: zet CharacterScape aan en doe `/reload`. Typ `/mh talent glow test`. Open binnen een minuut de talenten in
+      het venster van CharacterScape. Om één talent hoort dezelfde gouden rand te knipperen.
+      ✅ Rob, 28 dec (via Sparring 28-12): "volgens mij is alles goed". Zonder foto, in testmodus.
+- [ ] Klik daarna in CharacterScape een andere pagina aan (spellbook): dan is de rand weg. (Niet apart genoemd op 28 dec.)
       Zie je niets? Doe `/reload` en zeg het, dan lees ik wat er gebeurde.
 
 ## 27 dec (Do this now: schakelaar in het MH-venster) — FOREVER, `/reload` is genoeg
@@ -599,7 +612,7 @@ de wat is nieuw heeft niets"*): `/reload` is genoeg (geen nieuwe bestanden).
 ✅ GEZIEN 20 dec (Rob via Sparring 20-12): Forever ronde 3, letterlijk *"Nee, is goed zo."* (screenshot Class quests met
 hulst, effen lijn en sneeuw); Midnight, letterlijk *"midnight had ik bekeken en daar stond de hulst ook goed"*. Afgevinkt:
 wat hij zag. Open: "What's new" 5.21.1, kleine vensters, QuickBar-muts, sneeuw op de Midnight-tabs, /mh xmas regel 2,
-klokje, schakelaars, 31 dec en 2 jan.
+klokje, schakelaars en 31 dec. ⚠️ Sinds 28 dec is de versiering weg: de open punten over muts, hulst en sneeuw kunnen pas weer vanaf 15 december.
 - [x] Minimapknop: de muts zit nu óp het logo, linksboven, niet meer los ernaast.
 - [x] Hulst in ÁLLE grotere MH-vensters, ook "What's new" (de changelog), Boss guide, Winter Veil, Settings en de andere vensters. De hoeken zijn ~1,5x groter en zitten duidelijk in de hoeken. Knoppen (ook de X) en kaarten liggen erbovenop.
 - [ ] Kleine vensters (meldingen, het nieuwjaarsklokje) krijgen géén hulst.
@@ -615,7 +628,7 @@ klokje, schakelaars, 31 dec en 2 jan.
 - [ ] Typ `/mh xmas test`: bovenaan in beeld een klokje "New Year in 0:10" dat aftelt. Bij 0:00: drie keer vuurwerk en "Happy New Year!" (15 seconden). Daarna weg. In een gevecht wacht het tot het gevecht voorbij is.
 - [ ] Het klokje: slepen kan, Shift + scrollen maakt het groter of kleiner, rechtsklik = weg.
 - [ ] Zet in Settings (Midnight) of Quiet helpers (Forever) **Winter look** uit: muts, hulst en sneeuw zijn meteen weg. Weer aan: terug. Ook **New Year countdown** staat daar.
-- [ ] Op 31 december vanaf 22:00 (klok van je pc) komt het klokje vanzelf; om 0:00 vuurwerk. Na 2 januari is het winterjasje vanzelf weg.
+- [ ] Op 31 december vanaf 22:00 (klok van je pc) komt het klokje vanzelf; om 0:00 vuurwerk. (Het winterjasje stopt sinds 28 dec al na 26 december.)
 
 ## 20 dec (Boss guide: nieuwe opmaak) — FOREVER (`/reload` is genoeg)
 Open `/mh bosses` en kies **Scarlet Monastery** (daarna een paar andere, ook een raid).

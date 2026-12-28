@@ -33,12 +33,23 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 28 dec 2026 — kerstversiering weg, nieuwjaar blijft
+- Tag + commit:   geen tag / de commit van deze regel
+- Status:         alleen op main
+- Mag op de site: nee, nog niet uit
+- Speler ziet:    De kerstmuts, hulst en sneeuw staan er voortaan van 15 t/m 26 december (was t/m 2 januari). Het aftellen naar nieuwjaar en het vuurwerk op
+                  31 december blijven. Noemt de site "15 dec tot 2 jan" bij de winterlook, pas dat dan aan zodra deze versie uit is. De Winter Veil-gids blijft t/m
+                  2 januari. Niet getest in het spel.
+- Knoplabels:     WINTER_SW, NEWYEAR_SW
+- Commando's:     /mh xmas, /mh xmas test
+- Spel:           allebei
+
 ## 27 dec 2026 — Forever: meer dungeonquests
 - Tag + commit:   geen tag / de commit van deze regel
 - Status:         alleen op main
 - Mag op de site: nee, nog niet uit
 - Speler ziet:    Alcaz Prison, Blackmaw Hold en The Shaper's Terrace hebben nu ook een questlijst: wie geeft de quest, waar, en welke quests je eerst
-                  buiten de dungeon moet doen ("Leads to: ..."). Een paar losse quests erbij voor Razorfen Downs, Uldaman en Maraudon. Niet getest in het spel.
+                  buiten de dungeon moet doen ("Leads to: ..."). Een paar losse quests erbij voor Razorfen Downs, Uldaman en Maraudon. *(Venster van Blackmaw gezien door Rob, 28 dec; de npc-plekken niet getest.)*
 - Knoplabels:     FDQ_LEAD_FMT
 - Commando's:     /mh dungeons quests
 - Spel:           Forever
@@ -50,7 +61,7 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 - Speler ziet:    Bij het tandwiel, onder Quiet helpers, kies je wanneer het venstertje "Do this now" er staat: auto, altijd of uit, en of het in een
                   gevecht blijft staan. Legt de site uit waar je het aanzet, noem dan ook deze plek. Niet getest in het spel.
                   Ook: de gouden rand in het talentvenster is dikker gemaakt *(getest door Rob, in testmodus; bij een echt vrij punt nog niet)*.
-                  Hij staat nu ook op de talentpagina van de addon CharacterScape. Dat laatste is niet getest in het spel.
+                  Hij staat nu ook op de talentpagina van de addon CharacterScape. Dat laatste keurde Rob op 28 dec goed, in testmodus.
 - Knoplabels:     SET_FOREVER_DONOW_TITLE, SET_FOREVER_DONOW_COMBAT_TITLE, FDONOW_CHIP_AUTO, FDONOW_CHIP_ALWAYS, SET_PICKUP_CHIP_OFF
 - Commando's:     /mh donow auto|always|off, /mh talent glow test
 - Spel:           Forever
@@ -72,7 +83,7 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 - Speler ziet:    Een pagina Talents (knop op de startpagina): kies wat je wilt spelen en zie de hele talentvolgorde, met wat je hebt, wat nu komt en
                   wat later komt. Er zijn volgordes voor 26 van de 27 richtingen; Demonology Warlock heeft er nog geen (28 dec). Acht volgordes komen van classicwowforever.com
                   (Garazon, CC BY 4.0): noemt de site zo'n volgorde, dan ook naam, link en licentie. Bij een nieuw level zegt een klein kaartje waar je punt in gaat; uit te zetten in Quiet helpers. Heeft MH voor een
-                  richting nog geen volgorde, dan zegt hij dat. De pagina is in het spel gezien (27 dec), het kaartje nog niet.
+                  richting nog geen volgorde, dan zegt hij dat. De pagina is in het spel gezien (27 dec), het kaartje in testmodus (28 dec); bij een echt nieuw level nog niet.
 - Knoplabels:     FTALENT_BTN, FTCARD_BTN, FTCARD_SW
 - Commando's:     /mh talent
 - Spel:           Forever

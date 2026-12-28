@@ -2855,7 +2855,7 @@ local function Build()
 	f:SetSize(W, H)
 	f:SetPoint("CENTER", 0, 60)
 	f:SetFrameStrata("DIALOG")
-	-- 20 Dec 2026: holly and a copper ribbon around the overview, 15 Dec - 2 Jan (WinterTheme.lua).
+	-- 20 Dec 2026: holly and a copper ribbon around the overview, 15 - 26 Dec (WinterTheme.lua).
 	if ns.WinterDecorate then
 		ns.WinterDecorate(f, "forever", "Forever overview")
 	end

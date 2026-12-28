@@ -29256,7 +29256,7 @@ if ns._mhLocales and ns._mhLocales.itIT then fill("itIT", {
 -- (esMX: calabozo, abismo, in esMX.lua). No other game names.
 if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 	WINTER_SW = "Winterlook",
-	WINTER_SW_DESC = "Vom 15. Dezember bis zum 2. Januar: eine Weihnachtsmütze auf dem Logo von Midnight Helper, Stechpalme und ein Band um das Hauptfenster und ein Streifen Schnee auf den Knöpfen. Nichts davon liegt über Text. Nach dem 2. Januar ist es von selbst weg.",
+	WINTER_SW_DESC = "Vom 15. bis zum 26. Dezember: eine Weihnachtsmütze auf dem Logo von Midnight Helper, Stechpalme und ein Band um das Hauptfenster und ein Streifen Schnee auf den Knöpfen. Nichts davon liegt über Text. Nach dem 26. Dezember ist es von selbst weg.",
 	NEWYEAR_SW = "Countdown zu Neujahr",
 	NEWYEAR_SW_DESC = "Am 31. Dezember ab 22:00 (die Uhr deines Computers): eine kleine Uhr, die bis Mitternacht herunterzählt, und um 0:00 ein Feuerwerk. Sie bleibt weg, solange du im Kampf bist oder in einem Dungeon, einer Tiefe oder einem Schlachtzug. Probier es aus: /mh xmas test",
 	NEWYEAR_LEFT_FMT = "Neujahr in %s",
@@ -29265,7 +29265,7 @@ if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 }) end
 if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 	WINTER_SW = "Look d'hiver",
-	WINTER_SW_DESC = "Du 15 décembre au 2 janvier : un bonnet de Noël sur le logo de Midnight Helper, du houx et un ruban autour de la fenêtre principale, et une bande de neige sur les boutons. Rien de tout cela ne cache du texte. Après le 2 janvier, tout disparaît tout seul.",
+	WINTER_SW_DESC = "Du 15 au 26 décembre : un bonnet de Noël sur le logo de Midnight Helper, du houx et un ruban autour de la fenêtre principale, et une bande de neige sur les boutons. Rien de tout cela ne cache du texte. Après le 26 décembre, tout disparaît tout seul.",
 	NEWYEAR_SW = "Compte à rebours du Nouvel An",
 	NEWYEAR_SW_DESC = "Le 31 décembre à partir de 22 h 00 (l'horloge de ton ordinateur) : une petite horloge qui compte jusqu'à minuit, et un feu d'artifice à 0 h 00. Elle reste cachée pendant un combat, ou dans un donjon, un gouffre ou un raid. Essaie : /mh xmas test",
 	NEWYEAR_LEFT_FMT = "Nouvel An dans %s",
@@ -29274,7 +29274,7 @@ if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 }) end
 if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 	WINTER_SW = "Aspecto de invierno",
-	WINTER_SW_DESC = "Del 15 de diciembre al 2 de enero: un gorro de Navidad en el logo de Midnight Helper, acebo y una cinta alrededor de la ventana principal, y una franja de nieve en los botones. Nada de esto tapa texto. Después del 2 de enero desaparece solo.",
+	WINTER_SW_DESC = "Del 15 al 26 de diciembre: un gorro de Navidad en el logo de Midnight Helper, acebo y una cinta alrededor de la ventana principal, y una franja de nieve en los botones. Nada de esto tapa texto. Después del 26 de diciembre desaparece solo.",
 	NEWYEAR_SW = "Cuenta atrás de Año Nuevo",
 	NEWYEAR_SW_DESC = "El 31 de diciembre desde las 22:00 (el reloj de tu ordenador): un relojito que cuenta hasta medianoche y fuegos artificiales a las 0:00. No aparece mientras estás en combate, ni en una mazmorra, profundidad o banda. Pruébalo: /mh xmas test",
 	NEWYEAR_LEFT_FMT = "Año Nuevo en %s",
@@ -29283,7 +29283,7 @@ if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 }) end
 if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 	WINTER_SW = "Visual de inverno",
-	WINTER_SW_DESC = "De 15 de dezembro a 2 de janeiro: um gorro de Natal no logo do Midnight Helper, azevinho e uma fita em volta da janela principal, e uma faixa de neve nos botões. Nada disso cobre texto. Depois de 2 de janeiro, some sozinho.",
+	WINTER_SW_DESC = "De 15 a 26 de dezembro: um gorro de Natal no logo do Midnight Helper, azevinho e uma fita em volta da janela principal, e uma faixa de neve nos botões. Nada disso cobre texto. Depois de 26 de dezembro, some sozinho.",
 	NEWYEAR_SW = "Contagem regressiva de Ano-Novo",
 	NEWYEAR_SW_DESC = "Em 31 de dezembro a partir das 22:00 (o relógio do seu computador): um reloginho que conta até a meia-noite e fogos de artifício às 0:00. Ele não aparece enquanto você está em combate, nem em uma masmorra, imersão ou raide. Experimente: /mh xmas test",
 	NEWYEAR_LEFT_FMT = "Ano-Novo em %s",
@@ -29292,7 +29292,7 @@ if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 }) end
 if ns._mhLocales and ns._mhLocales.itIT then fill("itIT", {
 	WINTER_SW = "Aspetto invernale",
-	WINTER_SW_DESC = "Dal 15 dicembre al 2 gennaio: un cappello di Natale sul logo di Midnight Helper, agrifoglio e un nastro intorno alla finestra principale, e una striscia di neve sui pulsanti. Niente di tutto ciò copre il testo. Dopo il 2 gennaio sparisce da solo.",
+	WINTER_SW_DESC = "Dal 15 al 26 dicembre: un cappello di Natale sul logo di Midnight Helper, agrifoglio e un nastro intorno alla finestra principale, e una striscia di neve sui pulsanti. Niente di tutto ciò copre il testo. Dopo il 26 dicembre sparisce da solo.",
 	NEWYEAR_SW = "Conto alla rovescia di Capodanno",
 	NEWYEAR_SW_DESC = "Il 31 dicembre dalle 22:00 (l'orologio del tuo computer): un piccolo orologio che conta fino a mezzanotte e fuochi d'artificio alle 0:00. Non compare mentre sei in combattimento, o in un dungeon, una scorribanda o un'incursione. Provalo: /mh xmas test",
 	NEWYEAR_LEFT_FMT = "Capodanno tra %s",

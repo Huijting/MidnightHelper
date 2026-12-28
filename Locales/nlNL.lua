@@ -363,7 +363,7 @@ ns._mhLocales.nlNL = {
 	MAXLVL_LATER = "Later",
 	-- Winterjasje + aftellen naar oud en nieuw (WinterTheme.lua, 20 dec 2026).
 	WINTER_SW = "Winterjasje",
-	WINTER_SW_DESC = "Van 15 december tot 2 januari: een kerstmuts op het logo van Midnight Helper, hulst en een lint rond het hoofdvenster, en een randje sneeuw op de knoppen. Niets ervan ligt over tekst. Na 2 januari is het vanzelf weg.",
+	WINTER_SW_DESC = "Van 15 tot en met 26 december: een kerstmuts op het logo van Midnight Helper, hulst en een lint rond het hoofdvenster, en een randje sneeuw op de knoppen. Niets ervan ligt over tekst. Na 26 december is het vanzelf weg.",
 	NEWYEAR_SW = "Aftellen naar oud en nieuw",
 	NEWYEAR_SW_DESC = "Op 31 december vanaf 22:00 (de klok van je computer): een klein klokje dat aftelt tot middernacht, en vuurwerk om 0:00. Het blijft weg in een gevecht, of in een dungeon, delve of raid. Probeer het: /mh xmas test",
 	NEWYEAR_LEFT_FMT = "Nieuwjaar over %s",

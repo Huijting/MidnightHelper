@@ -6,15 +6,18 @@ local _, ns = ...
 	Rob, 20 Dec 2026 (via Sparring 20-12), letterlijk: "a en b", "graag ook voor de midnight versie :)", and about the
 	pictures: "en de kerst sfeer is goed". For 5.21.1.
 
-	A) The winter coat, only from 15 December to 2 January (the PC's date, date("*t"): the same clock the Codex uses for
-	   its Winter Veil card, MidnightCodexData.lua InShowWindow):
+	A) The winter coat, only from 15 to 26 December (the PC's date, date("*t"): the same clock the Codex uses for its
+	   Winter Veil card, MidnightCodexData.lua InShowWindow). Until 28 Dec 2026 it ran to 2 January; Rob, 28 Dec (via
+	   Sparring 28-12): "dat onze kerstversiering verdwijnt met de sneeuw en dergelijke, want kerstmis is voorbij. We
+	   laten alleen maar het nieuwjaar, vuurwerk en dergelijke erin staan." The day, 26 December, is Sparring's choice.
+	   The game's own feast (Winter Veil guide, Codex card) still runs to 2 January: not this file.
 	   - a Christmas hat over the logo (minimap button, the Midnight title bar, the QuickBar's MH button): the normal
 	     logo stays, the hat is its own picture tilted over the top-left edge;
 	   - holly in the corners and a thin ribbon on the edge of the main window (Midnight gold, Forever copper);
 	   - a line of snow on the top edge of the buttons (Midnight's tab buttons, every button of the Forever kit).
 	   READABLE: the corners hang mostly outside the window (only ~13x6 px of holly inside), the ribbon is 6 px on the
 	   edge line, the snow sits on top of the button (3 px above, 1 px inside). Mouse goes through all of it.
-	   After 2 January everything is gone by itself. Switch: Settings and Quiet helpers ("Winter look"), on by default.
+	   After 26 December everything is gone by itself. Switch: Settings and Quiet helpers ("Winter look"), on by default.
 	B) The New Year countdown: on 31 December from 22:00 a small clock until midnight; at 0:00 the level-up fireworks,
 	   three times. Time = YOUR computer's clock (date/time), not the realm's: the new year is when it is midnight where
 	   you are, and the realm clock of an EU or US realm can be hours off for a player elsewhere.
@@ -66,14 +69,14 @@ local function CountdownOn()
 	return not (ns.db and ns.db.newYearCountdown == false)
 end
 
---- 15 Dec - 2 Jan by the PC's date (wraps the year).
+--- 15 - 26 Dec by the PC's date, both days included. The New Year part (B) does not look at this.
 local function InSeason(t)
 	t = t or (date and date("*t"))
 	if type(t) ~= "table" then
 		return false
 	end
 	local md = t.month * 100 + t.day
-	return md >= 1215 or md <= 102
+	return md >= 1215 and md <= 1226
 end
 
 local function WinterActive()
@@ -503,7 +506,7 @@ ev:SetScript("OnEvent", function()
 	if C_Timer and C_Timer.NewTicker then
 		C_Timer.NewTicker(1, function()
 			Tick()
-			-- The coat goes on or off by itself when the date crosses 15 Dec or 2 Jan while you play.
+			-- The coat goes on or off by itself when the date crosses into 15 Dec or 27 Dec while you play.
 			local active = WinterActive()
 			if active ~= wasActive then
 				wasActive = active
@@ -555,7 +558,7 @@ function ns.HandleXmasCommand(arg)
 	for _ in pairs(snowy) do
 		nSnow = nSnow + 1
 	end
-	print(P .. ("Winter look: switch %s; today %d %s by your computer's date, season 15 Dec - 2 Jan: %s -> %s."):format(
+	print(P .. ("Winter look: switch %s; today %d %s by your computer's date, season 15 - 26 Dec: %s -> %s."):format(
 		WinterOn() and "on" or "off", t.day, date("%b"), InSeason(t) and "yes" or "no",
 		WinterActive() and "ON" or "off"))
 	print(P .. ("  hats: %s; holly windows: %d (%s); buttons with snow: %d."):format(

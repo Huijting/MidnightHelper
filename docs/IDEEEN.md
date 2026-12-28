@@ -26,6 +26,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Kerstversiering weg na kerst, nieuwjaar blijft (beide spellen; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec · wacht op Robs test
+- Rob via Sparring 28-12, gedicteerd: *"Wat ik graag wil bij deze update, is dat onze kerstversiering verdwijnt met de sneeuw en dergelijke, want kerstmis is
+  voorbij. We laten alleen maar het nieuwjaar, vuurwerk en dergelijke erin staan."*
+- Muts, hulst, lint en sneeuw: 15 t/m 26 december (de einddag koos Sparring). Aftellen en vuurwerk op 31 december: niet veranderd. Test: TESTLIJST "28 dec".
+- Spel: M+F · Voor wie: N+V (AFGELEID).
+
 ### Plekken op de oude kaart herstellen en ontbrekende dungeonquests toevoegen (Forever; bouwchat, 27 dec, uit de Zygor-vergelijking) — ✅ JA · a en b GEBOUWD 27 dec · wacht op Robs test
 - **a. Plekken herstellen: GEBOUWD 27 dec**, wacht op Robs test. Geen eigen ja van Rob: Sparring 27-12 liet het bouwen op zijn vaste regel dat bevestigde fouten
   meteen gemaakt mogen worden, en meldt het achteraf. In Eastern Plaguelands, Mulgore, Redridge en Stormwind stonden sommige rares en npc's op de Classic-kaart.
@@ -190,7 +196,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Spel: F · Voor wie: N (AFGELEID).
 
 ### Kerstthema: winterjasje + aftellen naar oud en nieuw, beide spellen (Rob, 20 dec) — ✅ JA (Rob via Sparring 20-12, letterlijk: *"a en b"*, *"graag ook voor de midnight versie :)"*, over de plaatjes *"en de kerst sfeer is goed"*) · GEBOUWD 20 dec, wacht op test (TESTLIJST "20 dec (kerst: …)")
-- A: logo met kerstmuts, hulst-hoeken + lint (Midnight goud, Forever koper), sneeuw op knoppen; 15 dec - 2 jan (pc-datum).
+- A: logo met kerstmuts, hulst-hoeken + lint (Midnight goud, Forever koper), sneeuw op knoppen; 15 dec - 2 jan (pc-datum). ⚠️ Sinds 28 dec t/m 26 dec, zie bovenaan Open.
 - B: 31 dec vanaf 22:00 een klokje tot middernacht (pc-klok), om 0:00 vuurwerk; stil in gevecht/instance.
 - Beide met een schakelaar; `/mh xmas` (diagnose) en `/mh xmas test`. Voor 5.21.1 (vóór ~23 dec).
 - Spel: M+F · Voor wie: N+V (AFGELEID).
