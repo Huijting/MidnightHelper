@@ -26,6 +26,15 @@
   unit, dus de log bewijst de echte grens niet. `LEVEL_GAP` is daarom NIET veranderd. Waarom ze ontbraken is niet bewezen: de naam die het spel bij de cast geeft paste bij niemand; Blizzards documentatie zegt dat die naam soms geheim is.
 - **Logboek hersteld**: per druk nu altijd wie en welk level (zeker via de naam, anders wie de macro zou kiezen, en dat staat erbij als gok), welke knop op de balk het was (MH-macro bij naam, andere alleen de soort), en de rank die op dat moment
   in de macro stond. Is `macroRank` anders dan `rank`, dan kwam de druk van een andere toets. Oude regels zonder `by` zijn van vóór 28 dec en tellen niet mee.
+- **Robs tweede log (19:43 tot 20:42), gemeten door Sparring 28-12**: 6 keer rank 4, allemaal "worked", "someone else", geen level. Rob: *"Ik heb er een paar gebuffed, maar ik weet alleen niet welk level ze waren."* Ook hieruit volgt geen grens.
+- **Waarschijnlijke oorzaak GEVONDEN: de ACHTERNAAM, niet de realm.** GEMETEN (`foreverNameProbe`): in Forever is de tweede waarde van `UnitName` de achternaam, en de hele naam heeft een spatie ertussen; de realm is leeg. MH vergeleek met een streepje,
+  dus een hele naam paste nooit, ook die van jezelf niet. AFGELEID dat het spel bij de cast de hele naam geeft; de volgende log laat het zien.
+- **Logboek, derde versie GEBOUWD.** `by` = "name" (hele naam, zeker), "first name only" of "name without realm" (minder zeker), of "someone else: guess": dan staan level en unit erbij van wie de macro op dat moment zou kiezen. Nieuw veld `shape`: streepje,
+  spatie, op wie het begin lijkt, was er een muis of doelwit. Nooit een naam. Oude regels zonder `shape` tellen niet mee voor de grens.
+- **Leren van "too low" GEBOUWD** (voorstel van Sparring 28-12, NIET Robs woorden): tot de volgende `/reload` kiest MH voor dat level en lager een lagere rank dan de rank die te hoog was. De tweede druk werkt dan. Alleen als `by` = "name" en het level leesbaar is;
+  nooit van een gok, een voornaam of twee casts door elkaar. Een zekere "worked" haalt het weer weg. In een gevecht verandert de macro niet. `/mh smartbuff` toont wat geleerd is, en waarom een "too low" niets leerde. `LEVEL_GAP` is niet veranderd.
+  Klopt de achternaam-verklaring niet, dan leert MH dus niets, maar het logboek zegt dan waarom. Offline: 5073 controles goed. In het spel nog niet gezien; `/reload` is genoeg.
+- **OPEN, zelfde soort fout, NIETS veranderd**: `ForeverShield.lua` vergelijkt de naam bij de cast met alleen je voornaam. Klopt de verklaring hierboven, dan herkent MH een Power Word: Shield op jezelf niet als je jezelf als doelwit hebt (AFGELEID).
 - Offline: 456 controles (Ravage, 8 talen, 2 indelingen) en 4262 (Smart Buff) goed; class_check 0 fout, 0 nakijken. Smart Bless' plaatje is niet los getest. In het spel alleen Ravage op toets 3 gezien (zie boven). `/reload` is genoeg, geen Undo + Place.
 - Voor de volgende release: de class-teksten van de Druid zijn veranderd, dus eerst een controleronde.
 

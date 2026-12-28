@@ -31,6 +31,8 @@ local _, ns = ...
 	    keeps what really happens in ns.db.foreverRankLimit (rank, their level, worked or "too low"); /mh smartbuff shows it.
 	    🔴 Rob's first log SPEAKS AGAINST it: rank 3 (learned at 20) was "too low" with a level 19, 17 and 15 under the
 	    mouse. But every "worked" had no level, so the real limit is still not known: LEVEL_GAP stays until a clean log.
+	  - So MH also learns, until the next /reload: "too low" for rank R on a friend of level L = a lower rank than R for
+	    level L and below. Only when the name with the cast says for sure who it was for. The next press then works.
 	  - Spell levels: GEMETEN, DB2 wowf 1.60.1.71619 SpellLevels = the learn levels in ForeverTrainerData.lua (all 18 ranks).
 	  - Player posts say a loose spell on the bar takes the right rank by itself and a macro does not (us 2423628): not
 	    measured; the same log settles it, because it hears every road (UNIT_SPELLCAST_SUCCEEDED names the rank).
@@ -50,6 +52,8 @@ local written, writtenIcon, why = nil, nil, "not written yet"
 local LEVEL_GAP = 10 -- a rank works from its own level minus this (AFGELEID, see the header)
 local LOG_MAX = 40
 local topId -- the highest rank you know (read again on every event, not on every tick)
+local learned = {} -- this session only: rank -> { level = the highest level the game called "too low", at }
+local learnNote -- why the last "too low" taught nothing, for /mh smartbuff
 
 local function On()
 	return type(ns.db) == "table" and ns.db.foreverSmartBuff == true
@@ -152,6 +156,16 @@ local function LevelOf(unit)
 	return type(l) == "number" and l > 0 and l or nil
 end
 
+--- The learned rank that rules out rank i for this level, or nil. A rank that is too high rules out every higher one too.
+local function TooHigh(i, level)
+	for r = 1, i do
+		if learned[r] and level <= learned[r].level then
+			return r
+		end
+	end
+	return nil
+end
+
 --- The rank for the one who gets it now: spell id, unit, level, reason. The highest rank when there is no reason to go lower.
 local function PickRank()
 	local unit = Receiver()
@@ -169,8 +183,12 @@ local function PickRank()
 		local need = RankLevel(ids[i])
 		if not need then
 			break
-		elseif i == 1 or need - LEVEL_GAP <= level then
-			if i == top then
+		elseif i == 1 or (need - LEVEL_GAP <= level and not TooHigh(i, level)) then
+			local r = i < top and RankLevel(ids[i + 1]) - LEVEL_GAP <= level and TooHigh(i + 1, level)
+			if r then
+				return ids[i], unit, level, ("learned: the game said \"too low\" for rank %d at level %d (%s)")
+					:format(r, learned[r].level, learned[r].at)
+			elseif i == top then
 				return topId, unit, level, ("your highest rank (%d) works from level %d"):format(i, math.max(1, need - LEVEL_GAP))
 			end
 			return ids[i], unit, level, ("rank %d works from level %d, rank %d only from level %d (learn level - %d, not measured)")
@@ -333,7 +351,11 @@ end)
 -- key of the block. Keeps numbers only: rank, their level, what happened. No names of players.
 -- 28 Dec 2026, second version: in Rob's first log every "worked" had no level and no unit, so it proved nothing. The name
 -- the game gives with the cast matched nobody, and MH did not keep why. Now:
---   by    = how MH knows who it went to: "name" (sure), or why not and that it is a guess (who the macro would pick)
+-- Third version, same day: again no level, six times "someone else". The likely reason (AFGELEID): in Forever UnitName's
+-- second value is the SURNAME (GEMETEN, foreverNameProbe), joined with a space; MH joined it with a dash, like a realm.
+--   by    = how MH knows who it went to: "name" (the whole name, sure), "first name only" / "name without realm" (less
+--           sure), or why not and that it is a guess (who the macro would pick)
+--   shape = what the name looked like and who was there, never the name itself
 --   heard = the event the rank came from; road = the button on your bar you pressed (an MH macro by its name)
 --   macroRank = the rank in the macro at that moment: another one than `rank` = the press came from somewhere else
 --------------------------------------------------------------------------------
@@ -364,14 +386,37 @@ local function Log(id, result, try)
 	ns.db.foreverRankLimit = log
 	log[#log + 1] = { at = time and time() or 0, id = id, rank = RankIndex(id), spellLevel = RankLevel(id),
 		level = try.level, result = result, unit = try.unit, by = try.by, heard = try.heard, road = try.road,
-		macroRank = try.macroRank, top = topId and RankIndex(topId) or nil, macro = On() }
+		macroRank = try.macroRank, shape = try.shape, top = topId and RankIndex(topId) or nil, macro = On() }
 	while #log > LOG_MAX do
 		table.remove(log, 1)
 	end
 end
 
---- Who a cast went to, by the name the game gives with it: unit, how. unit is nil when the name cannot be read or is
---- someone else.
+--- A unit's name in the forms the game may use: first name, the second value (Forever: surname, else a realm), whole names.
+local function NamesOf(unit)
+	local ok, first, second = pcall(UnitName, unit)
+	first, second = ok and Clean(first) or nil, ok and Clean(second) or nil
+	if type(first) ~= "string" or first == "" then
+		return nil
+	end
+	local whole = {}
+	if type(second) == "string" and second ~= "" then
+		local sep = Constants and Constants.CharacterNameSeparatorConsts
+			and Constants.CharacterNameSeparatorConsts.CHARACTERNAME_SURNAME_SEPARATOR
+		whole[first .. " " .. second] = true
+		whole[first .. "-" .. second] = true
+		if type(sep) == "string" then
+			whole[first .. sep .. second] = true
+		end
+	else
+		second = nil
+		whole[first] = true
+	end
+	return first, second, whole
+end
+
+--- Who a cast went to, by the name the game gives with it: unit, how. Only "name" is sure. unit is nil when the name
+--- cannot be read or is someone else.
 local function UnitNamed(name)
 	if name == nil then
 		return nil, "no name"
@@ -380,32 +425,108 @@ local function UnitNamed(name)
 	elseif type(name) ~= "string" or name == "" then
 		return nil, "empty name"
 	end
-	for _, u in ipairs({ "mouseover", "target", "player" }) do
-		local ok, n, realm = pcall(UnitName, u)
-		n, realm = ok and Clean(n) or nil, ok and Clean(realm) or nil
-		if n and (n == name or (realm and n .. "-" .. realm == name)) then
+	local units = { "mouseover", "target", "player" }
+	for _, u in ipairs(units) do
+		local first, _, whole = NamesOf(u)
+		if first and whole[name] then
 			return u, "name"
+		end
+	end
+	for _, u in ipairs(units) do
+		if NamesOf(u) == name then
+			return u, "first name only"
+		end
+	end
+	local base = name:match("^(.+)%-[^%-]+$")
+	for _, u in ipairs(base and units or {}) do
+		local first, _, whole = NamesOf(u)
+		if first and (whole[base] or first == base) then
+			return u, "name without realm"
 		end
 	end
 	return nil, "someone else"
 end
 
+--- What the name looked like and who was there: yes/no only, never (a part of) the name.
+local function Shape(name)
+	local function There(u)
+		local ok, there = pcall(UnitExists or error, u)
+		return IsFriend(u) and "friend" or (ok and Clean(there) and "not a friend") or "nobody"
+	end
+	local s = "mouse " .. There("mouseover") .. ", target " .. There("target")
+	if Clean(name) == nil or type(name) ~= "string" or name == "" then
+		return s
+	end
+	local starts = "nobody"
+	for _, u in ipairs({ "mouseover", "target", "player" }) do
+		local first = NamesOf(u)
+		if first and name:sub(1, #first) == first then
+			starts = u
+			break
+		end
+	end
+	return ("dash %s, space %s, starts like %s, %s"):format(name:find("-", 1, true) and "yes" or "no",
+		name:find(" ", 1, true) and "yes" or "no", starts, s)
+end
+
 --- One try of a cast, with everything the log needs. `name` only at UNIT_SPELLCAST_SENT.
 local function Try(heard, id, guid, name)
-	local unit, by = nil, "no name with this event"
+	local unit, by, shape = nil, "no name with this event", nil
 	if heard == "sent" then
 		unit, by = UnitNamed(name)
+		shape = Shape(name)
 	end
-	if not unit and by ~= "someone else" then
+	if not unit then
 		unit = Receiver()
-		by = by .. (unit and ": guess" or ": guess, nobody there = yourself")
-		unit = unit or "player"
+		if by == "someone else" then
+			by = by .. (unit and ": guess" or ", nobody under the mouse or targeted") -- it was not you: no guess then
+		else
+			by = by .. (unit and ": guess" or ": guess, nobody there = yourself")
+			unit = unit or "player"
+		end
 	end
-	return { id = id, unit = unit, level = unit and LevelOf(unit), by = by, heard = heard, road = Road(),
+	return { id = id, unit = unit, level = unit and LevelOf(unit), by = by, heard = heard, road = Road(), shape = shape,
 		macroRank = On() and lastPick and RankIndex(lastPick) or nil, guid = guid, t = GetTime() }
 end
 
+--- The game said "too low" to this try. Remember it only when it is certain who it was for.
+local function Learn(try)
+	local rank = RankIndex(try.id)
+	local at = date and date("%H:%M:%S") or ""
+	if try.by ~= "name" then
+		learnNote = ("%s: not sure who it was for (%s)"):format(at, tostring(try.by))
+	elseif not (rank and try.level) then
+		learnNote = at .. ": their level could not be read"
+	elseif try.mixed then
+		learnNote = at .. ": two casts at once, not sure which one it was"
+	elseif rank == 1 then
+		learnNote = at .. ": it was rank 1, there is nothing lower"
+	else
+		if not learned[rank] or learned[rank].level < try.level then
+			learned[rank] = { level = try.level, at = at }
+		end
+		learnNote = nil
+		Refresh() -- out of a fight the macro changes now; in a fight it stays, and PLAYER_REGEN_ENABLED writes it
+	end
+end
+
+--- A sure "worked" is stronger than what was learned: this rank (and lower ones) does work from this level.
+local function Unlearn(rank, try)
+	if try.by ~= "name" or not (rank and try.level) then
+		return
+	end
+	for r = 1, rank do
+		if learned[r] and learned[r].level >= try.level then
+			learned[r] = nil
+		end
+	end
+end
+
 local function Keep(try)
+	-- An error has no cast id. Another cast still open, for someone of another level: it could belong to either.
+	if sent and not sent.low and GetTime() - sent.t < 1 and (sent.level ~= try.level or sent.by ~= try.by or sent.id ~= try.id) then
+		try.mixed = true
+	end
 	sent = try
 	for g, x in pairs(tries) do
 		if GetTime() - x.t > 5 then
@@ -429,9 +550,12 @@ local function OnCast(event, ...)
 			if not sent.low then
 				sent.low = true
 				Log(sent.id, "too low", sent)
+				Learn(sent)
 			end
 		elseif On() and lastPick then
-			Log(lastPick, "too low? (rank taken from the macro)", Try("error only", lastPick))
+			local try = Try("error only", lastPick)
+			Log(lastPick, "too low? (rank taken from the macro)", try)
+			Learn(try) -- never sure: only notes why nothing was learned
 		end
 		return
 	end
@@ -455,6 +579,7 @@ local function OnCast(event, ...)
 	else
 		local mine = (guid and tries[guid]) or (sent and GetTime() - sent.t < 3 and sent) or Try("succeeded only", id, guid)
 		Log(id, "worked" .. (mine.id ~= id and (" (asked for " .. mine.id .. ")") or ""), mine)
+		Unlearn(RankIndex(id), mine)
 		if guid then
 			tries[guid] = nil
 		end
@@ -561,6 +686,20 @@ function ns.ForeverSmartBuffSlash(arg)
 			(unit and okN and Clean(who)) and (" (" .. who .. ")") or "", tostring(level or "?"),
 			tostring(pick and RankIndex(pick) or "?"), rankWhy))
 		print("  last lower rank this session: " .. (lowered or "none"))
+		local any = false
+		for r = 1, #(ns.FOREVER_SPELL_IDS[english] or {}) do
+			if learned[r] then
+				any = true
+				print(("  learned until /reload: no rank %d or higher for level %d and lower (the game said \"too low\", %s)")
+					:format(r, learned[r].level, learned[r].at))
+			end
+		end
+		if not any then
+			print("  learned until /reload: nothing")
+		end
+		if learnNote then
+			print("  last \"too low\" taught nothing, " .. learnNote)
+		end
 		local log = type(ns.db) == "table" and type(ns.db.foreverRankLimit) == "table" and ns.db.foreverRankLimit or {}
 		print(("  casts seen: %d (their level · rank · what happened)"):format(#log))
 		for i = math.max(1, #log - 5), #log do
@@ -568,6 +707,9 @@ function ns.ForeverSmartBuffSlash(arg)
 			print(("    level %s (%s, by %s) · rank %s (learned at %s; the macro had %s) · %s · %s"):format(tostring(e.level or "?"),
 				tostring(e.unit or "?"), tostring(e.by or "?"), tostring(e.rank or "?"), tostring(e.spellLevel or "?"),
 				tostring(e.macroRank or "?"), tostring(e.road or "?"), tostring(e.result)))
+			if e.shape then
+				print("      the name with the cast: " .. e.shape)
+			end
 		end
 	end
 	local okB, mBody = false, nil

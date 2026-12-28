@@ -48,9 +48,10 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Eén of twee woorden in het vakje, de uitleg in de tooltip. MH opent het macrovenster op het tweede tabblad met de macro geselecteerd, en zegt dat in de chat. Test: TESTLIJST "28 dec (trainerpagina en macrovenster)".
 - Spel: F · Voor wie: N+V (AFGELEID).
 
-### MH Smart Buff kiest zelf de goede rank (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · ❌ grens klopt nog niet, wacht op een nieuwe meting
+### MH Smart Buff kiest zelf de goede rank (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · ❌ grens klopt nog niet, MH leert nu van "too low", wacht op een nieuwe meting
 - Rob via Sparring 28-12: *"Dus ik heb rank 4 nu staan. Valt dat te automatiseren, dat hij automatisch de goede rank geeft, of is dat te veel en te lastig werk?"* Op het voorstel: *"ja graag"*.
 - Mark of the Wild, Power Word: Fortitude en Arcane Intellect: de hoogste rank die op het level van de ander werkt, muis eerst, dan doelwit. Test: TESTLIJST "28 dec (Smart Buff kiest zelf de rank)".
+- 28 dec, daarna: bij "too low" onthoudt MH dat tot de volgende `/reload` en kiest een lagere rank, dus de tweede druk werkt. Voorstel van Sparring 28-12, niet Robs woorden. Gebouwd, wacht op zijn test.
 - Later, pas als dit werkt: hetzelfde voor de bufftoetsen van het toetsenblok.
 - Spel: F · Voor wie: N+V (AFGELEID).
 
