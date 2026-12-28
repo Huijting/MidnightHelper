@@ -6,6 +6,13 @@
 - **1. Ravage GEBOUWD.** Toets 3 is Ravage zolang je in Prowl bent, anders Shred, in beide indelingen; zonder Ravage blijft het Shred. Conditie `[stealth,bonusbar:1/2]`, niet `[bonusbar:2]` (dat Prowl balk 2 is, is nooit gemeten).
   AFGELEID dat Forevers `[stealth]` in Prowl waar is; zo niet, dan blijft 3 gewoon Shred. MH meet het zelf: `ns.db.foreverProwlSeen` (`prowl` en `cat`: balk, stealth, wat de macro van 3 kiest), ook in `/mh blockicons`.
   Eigen regel onder "Order now" in What to press; How you play, de trainerpagina ("3 (Prowl)") en de Pounce-regel (noemt Ravage als je het kent, anders Shred) kloppen mee. Alle talen, vertalingen van ons.
+- **Ravage ook als KNOP in "Order now" GEBOUWD, zelfde dag** (MH-venster en Twinmap). Rob via Sparring, met foto's: *"Ik zie dat bij TwinMap wel verteld wordt dat we Revit moeten gebruiken, maar dat je dat niet bij de knoppen daar ziet
+  in Order Now. [...] Nee, ook bij Order Now bij ons zie ik het niet."* (Revit = Ravage.) Oorzaak: de rij nam één stap per toets. Nu `ORDER_OPENER` in `ForeverHowToPlay.lua`: Prowl, Ravage (3), Shred (3), Claw (1), Rake (2), Rip (4),
+  alleen als je Ravage kent en de macro van 3 hem in Prowl geeft. De twee regels onder de rij bleven. Offline: 3144 controles goed (8 talen, 2 indelingen, in en uit Prowl, venster = Twinmap-lijst). Zes knoppen zijn 258 van 280 punten breed.
+- **Rogue heeft hetzelfde gat, NIETS veranderd** (offline gemeten, level 34): de rij is Stealth en dan meteen Backstab of Sinister Strike. Garrote (1), Ambush (2, alleen Assassination) en Cheap Shot (V) staan alleen als regel onder "When needed".
+  Advies aan Sparring: Garrote als knop na Stealth, in alle drie de richtingen; Ambush en Cheap Shot als regel laten. Wacht op Robs ja.
+- **Robs test, 28 dec**: toets 3 wordt Ravage als hij sluipt. Rob, letterlijk: *"Ja, op mijn balk ging het allemaal goed."* `foreverProwlSeen` stond nog niet in zijn SavedVariables, dus wat `[stealth]` precies zegt is nog niet gelezen.
+  Het plaatje van MH Smart Buff noemde hij niet: open.
 - GEMETEN: Wowhead Forever: Ravage 435% + 42, Shred 200% + 32, beide 60 Energy. Robs client zegt 435% + 183 en 50 Energy; waarom is niet gemeten.
 - **2. Vraagteken GEBOUWD.** GEMETEN: MH gaf bij elke EditMacro het vraagteken (134400) mee en schreef zo over Robs keuze heen. Nu gaat het plaatje van de buff mee; Smart Bless krijgt het plaatje van de gekozen zegen, zonder keuze
   Blessing of Might. Een bestaande macro komt na `/reload` vanzelf goed (als de schakelaar aan staat). Bekend: gaat je muis van iemand af, dan blijft het zegen-plaatje staan tot de volgende speler. Een eigen plaatje kiezen wordt nog steeds overschreven.
@@ -13,7 +20,7 @@
   unit, dus de log bewijst de echte grens niet. `LEVEL_GAP` is daarom NIET veranderd. Waarom ze ontbraken is niet bewezen: de naam die het spel bij de cast geeft paste bij niemand; Blizzards documentatie zegt dat die naam soms geheim is.
 - **Logboek hersteld**: per druk nu altijd wie en welk level (zeker via de naam, anders wie de macro zou kiezen, en dat staat erbij als gok), welke knop op de balk het was (MH-macro bij naam, andere alleen de soort), en de rank die op dat moment
   in de macro stond. Is `macroRank` anders dan `rank`, dan kwam de druk van een andere toets. Oude regels zonder `by` zijn van vóór 28 dec en tellen niet mee.
-- Offline: 456 controles (Ravage, 8 talen, 2 indelingen) en 4262 (Smart Buff) goed; class_check 0 fout, 0 nakijken. Smart Bless' plaatje is niet los getest. In het spel nog niets gezien. `/reload` is genoeg, geen Undo + Place.
+- Offline: 456 controles (Ravage, 8 talen, 2 indelingen) en 4262 (Smart Buff) goed; class_check 0 fout, 0 nakijken. Smart Bless' plaatje is niet los getest. In het spel alleen Ravage op toets 3 gezien (zie boven). `/reload` is genoeg, geen Undo + Place.
 - Voor de volgende release: de class-teksten van de Druid zijn veranderd, dus eerst een controleronde.
 
 ## ▶▶▶ 28 dec (Bouwchat 28-12) — trainerpagina: korte woorden; macrovenster op het goede tabblad (Forever, NA 6.2.0, alleen op main)

@@ -28,6 +28,8 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ### Druid: Ravage op je balk en in What to press (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · wacht op Robs test
 - Rob via Sparring 28-12: *"Die komt niet op mijn balk voor, en die komt ook niet bij 'met wat Press voor'. Ik denk: als ik dit toch gekregen heb, zou je toch bijna denken: het is beter, moet zijn, dan wat ik had."*
+- Toets 3 op de balk: ✅ getest door Rob, 28 dec: *"Ja, op mijn balk ging het allemaal goed."*
+- Daarna: *"Nee, ook bij Order Now bij ons zie ik het niet."* Ravage is nu ook een knop in "Order now", in MH en in Twinmap. Wacht op Robs test.
 - Toets 3 is Ravage in Prowl, anders Shred; een eigen regel in What to press. Test: TESTLIJST "28 dec (Ravage, en het plaatje van de buff-macro)".
 - Spel: F · Voor wie: N+V (AFGELEID).
 

@@ -2673,6 +2673,13 @@ local ORDER_BEHIND = {
 	DRUID = { { "Shred", "Claw" } },
 }
 
+-- 28 Dec 2026 (Rob via Sparring: Ravage stood in the line under the row, "Nee, ook bij Order Now bij ons zie ik het niet"):
+-- an opener that shares its key with a later step. The row takes one step per key, so it never got its own button. It goes
+-- right before that step, only when the key's own macro casts it in that state (now.state) and you know it.
+local ORDER_OPENER = {
+	DRUID = { { "Ravage", before = "Shred", form = "cat", state = "prowl" } },
+}
+
 --- true/false = the main hand is / is not a dagger; nil = unreadable (then nothing leaves the row)
 local function MainHandDagger()
 	local id = GetInventoryItemID and GetInventoryItemID("player", 16)
@@ -3944,6 +3951,26 @@ local function EarlyBlock(token, opt)
 						end
 					end
 					behindNotes[#behindNotes + 1] = { kb, kf }
+				end
+			end
+		end
+		-- 28 Dec 2026 (ORDER_OPENER): two steps on one key on purpose, so this goes around the one-step-per-key rule above
+		for _, o in ipairs(ORDER_OPENER[token] or {}) do
+			local st = now.state and now.state[o.state]
+			local k = o.form == form and st and st[o[1]]
+			local at
+			for i, x in ipairs(seqK) do
+				if x.en == o[1] then
+					k = nil -- already a step
+				elseif x.en == o.before then
+					at = at or i
+				end
+			end
+			if k and at and k.code == seqK[at].code then
+				table.insert(seq, at, k.name .. " (**" .. k.label .. "**)")
+				table.insert(seqK, at, k)
+				if data then
+					table.insert(data.seq, at, k)
 				end
 			end
 		end

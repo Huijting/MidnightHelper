@@ -36,7 +36,9 @@ gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met 
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
 ## 28 dec (Ravage, en het plaatje van de buff-macro) — FOREVER, `/reload` is genoeg
-- [ ] Druid met Ravage: ga in Cat Form en dan in Prowl. Toets 3 laat nu Ravage zien. Uit Prowl is het weer Shred. Je hoeft geen Undo + Place te doen.
+- [x] Druid met Ravage: ga in Cat Form en dan in Prowl. Toets 3 laat nu Ravage zien. Uit Prowl is het weer Shred. Je hoeft geen Undo + Place te doen.
+      ✅ Rob, 28 dec (via Sparring): "Ja, op mijn balk ging het allemaal goed."
+- [ ] What to press, als kat: in de rij "Order now" staat Ravage (3) nu als eigen knop, na Prowl en vóór Shred (3). Zes knoppen op één rij. In Twinmap staat hij op dezelfde plek.
 - [ ] Sluip achter een vijand en druk 3: Ravage gaat af. Daarna, uit Prowl, is 3 weer Shred.
 - [ ] What to press, als kat: onder "Order now" staat een regel over Ravage vanuit Prowl, met toets 3. Duidelijk?
 - [ ] Trainerpagina: bij Ravage staat "3 (Prowl)".
