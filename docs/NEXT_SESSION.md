@@ -18,7 +18,7 @@
   (`FHOWTO_EARLY_GARROTE_FRONT_FMT`). AFGELEID: dat één van de twee punten in Dirty Deeds al genoeg is.
 - Voor de volgende release: ook de Rogue hoort nu in de controleronde.
 - **Robs test, 28 dec**: toets 3 wordt Ravage als hij sluipt. Rob, letterlijk: *"Ja, op mijn balk ging het allemaal goed."* `foreverProwlSeen` stond nog niet in zijn SavedVariables, dus wat `[stealth]` precies zegt is nog niet gelezen.
-  Het plaatje van MH Smart Buff noemde hij niet: open.
+  Plaatje van MH Smart Buff, later die dag: *"Ja, het plaatje van de smart buffers weg."* Sparring leest dat als: het vraagteken is weg. De rank is nog open: Rob buft spelers van hoger en lager level en doet daarna `/reload`.
 - GEMETEN: Wowhead Forever: Ravage 435% + 42, Shred 200% + 32, beide 60 Energy. Robs client zegt 435% + 183 en 50 Energy; waarom is niet gemeten.
 - **2. Vraagteken GEBOUWD.** GEMETEN: MH gaf bij elke EditMacro het vraagteken (134400) mee en schreef zo over Robs keuze heen. Nu gaat het plaatje van de buff mee; Smart Bless krijgt het plaatje van de gekozen zegen, zonder keuze
   Blessing of Might. Een bestaande macro komt na `/reload` vanzelf goed (als de schakelaar aan staat). Bekend: gaat je muis van iemand af, dan blijft het zegen-plaatje staan tot de volgende speler. Een eigen plaatje kiezen wordt nog steeds overschreven.
@@ -79,6 +79,8 @@
   roept die aan) zet de korte reden aan. De tooltip, quest-beloning, Wear it en de pickup-melding houden de lange tekst (`WhoFor`): offline vergeleken met de vorige commit, alle 10 returnwaarden gelijk (5049 controles
   goed). Ook "de extra stats wegen zwaarder voor ..." wordt naast het dobbelvenster kort; "meer armor/DPS, geen verschil in stats" bleef. `/reload` is genoeg.
 - **Robs tweede foto, 28 dec**: de korte grijze regel staat er en past. Groen, geel, rood, "kan niet beoordelen", de tooltip ernaast en een echte roll zijn nog niet gezien (hij had geen andere gear bij zich).
+- **Robs derde foto, 28 dec** (en `foreverRollLog`, gelezen door Sparring): vier nepvensters, alles past. Ook de blauwe regel ("As a cat (damage) this would be better.") en de zin over een speciaal effect zijn gezien.
+  "as a bear tank" klopt: `foreverFeralBear` staat aan; de Cat-knop in What to press is een aparte keuze. Nog niet gezien: groen, geel, rood, een echte roll.
 
 ## ▶▶▶ 28 dec (Bouwchat 28-12) — RELEASE 6.2.0 (tag v6.2.0)
 - Robs go, via Sparring 28-12, letterlijk: *"ik heb het geluid al getest en gehoord, mooi, dus bij deze een GO voor een release"*. Gewone release, geen beta. Het nummer en "alle spelers" stonden in de vraag van Sparring.

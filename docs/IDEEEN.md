@@ -38,7 +38,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - In alle drie de richtingen, vanaf level 14, ook in Twinmap. Test: TESTLIJST "28 dec (Ravage, en het plaatje van de buff-macro)".
 - Spel: F · Voor wie: N+V (AFGELEID).
 
-### MH Smart Buff en MH Smart Bless: geen vraagteken meer (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · wacht op Robs test
+### MH Smart Buff en MH Smart Bless: geen vraagteken meer (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · ✅ Smart Buff goed (Rob 28 dec), Smart Bless nog niet gezien
 - Rob via Sparring 28-12: *"Wat er ook gebeurt, mijn MH Smart Buff blijft een vraagteken geven, ook al pas ik me aan naar het Mark of the Wild-teekentje en netjes opslaan."*
 - De macro krijgt het plaatje van je eigen buff of zegen. Test: TESTLIJST, zelfde sectie.
 - Spel: F · Voor wie: N+V (AFGELEID).

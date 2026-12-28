@@ -46,7 +46,8 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 - [ ] What to press, als kat: onder "Order now" staat een regel over Ravage vanuit Prowl, met toets 3. Duidelijk?
 - [ ] Trainerpagina: bij Ravage staat "3 (Prowl)".
 - [ ] Laat 3 toch Shred zien in Prowl? Typ in Prowl `/mh blockicons` en doe `/reload`. MH heeft dan bewaard wat het spel zei.
-- [ ] MH Smart Buff: na de `/reload` heeft de knop het plaatje van je eigen buff (Druid: Mark of the Wild), ook als er niemand onder je muis is. Geen vraagteken meer.
+- [x] MH Smart Buff: na de `/reload` heeft de knop het plaatje van je eigen buff (Druid: Mark of the Wild), ook als er niemand onder je muis is. Geen vraagteken meer.
+      ✅ Rob, 28 dec (via Sparring 28-12): "Ja, het plaatje van de smart buffers weg." Sparring leest dat als: het vraagteken is weg, en heeft Rob gevraagd het te zeggen als hij iets anders bedoelt.
 - [ ] Paladin, MH Smart Bless: het plaatje van de zegen die hij gaat geven; is er nog geen keuze, dan Blessing of Might.
 
 ## 28 dec (trainerpagina en macrovenster) — FOREVER, `/reload` is genoeg
@@ -74,6 +75,9 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 - [ ] ALLEEN, `/reload` is genoeg: typ nog eens `/mh roll test`. De grijze regel is korter: "MH: not better than what you wear (as a bear tank)." Andere classes: "as a Frost Mage", "as an Arms Warrior". Zo goed?
       👀 Robs tweede foto, 28 dec (via Sparring 28-12), met de zin "ik heb nu geen andere gear bij me :)": de korte grijze regel staat bij Fishing Pole en Skinning Knife en past, op twee regels. Hij schreef niet letterlijk
       dat het goed is. NIET gezien: groen, geel, rood, "kan niet beoordelen", de tooltip ernaast, een echte roll. Dat wacht tot hij andere gear heeft of een dungeon doet.
+      👀 Robs derde foto, 28 dec (via Sparring 28-12), Druid level 32, met de zin "ik heb ook deze even gedaan" (nog geen goedkeuring): vier nepvensters, de teksten passen in het kader. Gezien: de grijze regel, de blauwe regel
+      "As a cat (damage) this would be better." (Sanguine Cuffs) en de zin over het speciale effect (Polished Walking Staff). "as a bear tank" is geen fout: `foreverFeralBear` staat aan voor dit character (gemeten door Sparring);
+      de Cat-knop in What to press is een aparte keuze. NIET gezien: groen, geel, rood, een echte roll.
 - [ ] Zelfde test, ook `/reload`: de groene regel ("MH: +4 Strength over what you wear (as a bear tank).") en de gele ("about equal to what you wear: ... (as a bear tank). No need to swap. ...") zijn nu ook kort. Ga met je muis over
       hetzelfde item in je tas: de tooltip houdt de lange uitleg ("main stats for a Druid, ..."). Klopt dat? (Groen of geel zie je alleen als er zo'n item in je tas zit.)
 - [ ] ALLEEN: ga met je muis over hetzelfde item in je tas. Zegt de tooltip hetzelfde? (Bij "niet beter" zegt de tooltip niets, dat klopt.)
